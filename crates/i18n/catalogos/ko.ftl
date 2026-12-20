@@ -1812,6 +1812,14 @@ t-8863374c = 이 휴대폰은 고른 것만 받아요.
 # tr: 이 휴대폰을 PC에서 아직 허용해야 해요: PC에서 기기를 여세요.
 t-66eff14a = 이 휴대폰을 PC에서 아직 허용해야 해요: PC에서 기기를 여세요.
 
+# pt: Fica para depois
+# tr: 나중에
+t-0126fde0 = 나중에
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: PC에 음악이 생기면 다음 동기화 때 자동으로 옵니다.
+t-fc329adb = PC에 음악이 생기면 다음 동기화 때 자동으로 옵니다.
+
 # pt: Ler o QR do PC
 # tr: PC의 QR 스캔
 t-0cce3bfe = PC의 QR 스캔
@@ -1824,9 +1832,9 @@ t-483b3936 = PC에서 기기를 여세요. 그다음 여기서 그곳에 표시�
 # tr: 시작되지 않나요? PC가 켜져 있고 Audiophile이 열려 있으며, 둘 다 같은 Wi-Fi에 있는지 확인하세요.
 t-6f24c95a = 시작되지 않나요? PC가 켜져 있고 Audiophile이 열려 있으며, 둘 다 같은 Wi-Fi에 있는지 확인하세요.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: PC에는 아직 보낼 음악이 준비되지 않았어요. 그쪽에서 무언가 다운로드한 뒤 다시 시도하세요.
-t-2022dd39 = PC에는 아직 보낼 음악이 준비되지 않았어요. 그쪽에서 무언가 다운로드한 뒤 다시 시도하세요.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: PC에는 아직 보낼 음악이 없지만 괜찮아요. 그곳에 음악이 생기면 자동으로 옵니다.
+t-2a366391 = PC에는 아직 보낼 음악이 없지만 괜찮아요. 그곳에 음악이 생기면 자동으로 옵니다.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: PC가 이미 모바일 데이터로 응답했어요.
@@ -4276,6 +4284,10 @@ t-1a71ebec = 어쿠스틱
 # tr: 컬렉션에 추가
 t-e069843a = 컬렉션에 추가
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: 이제 폴더는 하나뿐입니다: {p}. 어떤 파일도 옮겨지지 않았습니다.
+t-c4dbbc7a = 이제 폴더는 하나뿐입니다: { $p }. 어떤 파일도 옮겨지지 않았습니다.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: 이전
 t-7f5df705 = 이전
+
+# pt: As pastas voltaram a ser como antes.
+# tr: 폴더가 예전 상태로 돌아갔습니다.
+t-85c74add = 폴더가 예전 상태로 돌아갔습니다.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: 앞으로의 별점은 파일(FLAC, Ogg, MP3, WAV)에도 기록돼요. 이전 별점은 데이터베이스에만 남아요.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: 정렬할 때 무시할 단어
 t-800dd4f0 = 정렬할 때 무시할 단어
+
+# pt: Pasta da coleção
+# tr: 컬렉션 폴더
+t-3da4a715 = 컬렉션 폴더
 
 # pt: Pasta que não vai aos aparelhos
 # tr: 기기로 보내지 않는 폴더
@@ -5000,13 +5020,13 @@ t-9b73f133 = 계정에 들어갔어요. 이제 네트워크가 검색에 응답�
 # tr: 계정이 저장됐어요. 이제 연결해서 네트워크가 응답하는지 확인하세요.
 t-d5f93e74 = 계정이 저장됐어요. 이제 연결해서 네트워크가 응답하는지 확인하세요.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: 선택한 폴더에는 다른 사람이 볼 수 있는 파일이 없어요. 다른 폴더를 고르거나 다시 스캔하세요.
-t-20d22c9d = 선택한 폴더에는 다른 사람이 볼 수 있는 파일이 없어요. 다른 폴더를 고르거나 다시 스캔하세요.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: 폴더를 골랐어요. 이제 앱이 파일을 읽어야 해요.
 t-05cfb0bc = 폴더를 골랐어요. 이제 앱이 파일을 읽어야 해요.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: 폴더가 지금은 비어 있지만 괜찮아요. 내려받은 것은 여기에 들어가고 공유됩니다. Soulseek에서는 각자 가진 것을 나눕니다.
+t-af995304 = 폴더가 지금은 비어 있지만 괜찮아요. 내려받은 것은 여기에 들어가고 공유됩니다. Soulseek에서는 각자 가진 것을 나눕니다.
 
 # pt: A rede respondeu às suas buscas.
 # tr: 네트워크가 검색에 응답했어요.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = 내 라이브러리의 좋아요
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: 다운로드 중이에요. 상대방이 바쁘면 그 사람의 대기열에서 차례를 기다려요.
 t-cf14c961 = 다운로드 중이에요. 상대방이 바쁘면 그 사람의 대기열에서 차례를 기다려요.
+
+# pt: Buscar a sugestão
+# tr: 추천 가져오기
+t-1c12756c = 추천 가져오기
 
 # pt: Buscar outra
 # tr: 다른 것 검색
@@ -5088,9 +5112,13 @@ t-bfeeed51 = 네트워크에 연결하는 중…
 # tr: 이퀄라이저
 t-cfd3613c = 이퀄라이저
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: 음악 폴더를 고르세요. 다른 사람은 그 안의 내용만 봐요.
-t-92e363fb = 음악 폴더를 고르세요. 다른 사람은 그 안의 내용만 봐요.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: 비어 있어도 괜찮으니 컬렉션 폴더를 고르세요. 자동으로 공유되며, 다른 사람은 그 안에 있는 것만 봅니다.
+t-47dd8803 = 비어 있어도 괜찮으니 컬렉션 폴더를 고르세요. 자동으로 공유되며, 다른 사람은 그 안에 있는 것만 봅니다.
+
+# pt: Escolher a pasta da coleção
+# tr: 컬렉션 폴더 선택
+t-77696d25 = 컬렉션 폴더 선택
 
 # pt: Escolher outra
 # tr: 다른 것 고르기
@@ -5160,6 +5188,14 @@ t-ddb02b96 = 찾지 못했나요? 아티스트 이름이나 제목의 일부만 
 # tr: 필요 없어요: 음악은 이미 당신의 파일이에요
 t-254583f4 = 필요 없어요: 음악은 이미 당신의 파일이에요
 
+# pt: Não preciso agora
+# tr: 지금은 필요 없어요
+t-5a4239ab = 지금은 필요 없어요
+
+# pt: Não uso celular
+# tr: 휴대폰은 쓰지 않아요
+t-1ce798cb = 휴대폰은 쓰지 않아요
+
 # pt: Não uso o Spotify
 # tr: Spotify를 사용하지 않아요
 t-340d1b3e = Spotify를 사용하지 않아요
@@ -5228,9 +5264,9 @@ t-59c589d8 = 집 밖에서 음악을 요청하거나 받으려면 PC가 켜져 �
 # tr: 페어링됨. 이제 휴대폰에서 지금 동기화를 누르세요.
 t-84c4905a = 페어링됨. 이제 휴대폰에서 지금 동기화를 누르세요.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: 페어링됨. 아직 보낼 음악이 준비되지 않았어요: 휴대폰은 파이프라인에서 나오는 것을 받아요.
-t-f3fde1f6 = 페어링됨. 아직 보낼 음악이 준비되지 않았어요: 휴대폰은 파이프라인에서 나오는 것을 받아요.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: 페어링됨. 아직 보낼 음악이 없습니다. 음악이 생기면 다음 동기화 때 휴대폰이 자동으로 받습니다.
+t-41fa01f3 = 페어링됨. 아직 보낼 음악이 없습니다. 음악이 생기면 다음 동기화 때 휴대폰이 자동으로 받습니다.
 
 # pt: Parear o celular
 # tr: 휴대폰 페어링
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = 그래서 같은 검색 결과도 날마다 달라지고, 상대방
 # tr: 먼저 파이프라인을 켜세요: 도착하는 것을 정리해서 컬렉션에 넣어 줘요.
 t-1c8d741f = 먼저 파이프라인을 켜세요: 도착하는 것을 정리해서 컬렉션에 넣어 줘요.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: 마음에 드는 곡을 검색하고 결과 중 하나를 다운로드하세요.
-t-9be7b6b7 = 마음에 드는 곡을 검색하고 결과 중 하나를 다운로드하세요.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: 좋아하는 노래를 찾아 결과 중 하나를 내려받으세요. 아이디어가 없나요? Nine Inch Nails의 The Slip을 들어보세요. 밴드가 직접 앨범을 무료로 공개했어요.
+t-63dedd6a = 좋아하는 노래를 찾아 결과 중 하나를 내려받으세요. 아이디어가 없나요? Nine Inch Nails의 The Slip을 들어보세요. 밴드가 직접 앨범을 무료로 공개했어요.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -5300,9 +5336,9 @@ t-d7a55e28 = 웹사이트가 목록이 담긴 파일을 만들면, 앱이 다운
 # tr: 앱이 다운로드한 곡은 이미 재생됐어요.
 t-d3ac08c1 = 앱이 다운로드한 곡은 이미 재생됐어요.
 
-# pt: Ver as pastas
+# pt: Ver a pasta
 # tr: 폴더 보기
-t-c5e8a3ba = 폴더 보기
+t-8ec7aae6 = 폴더 보기
 
 # pt: Ver na Esteira
 # tr: 파이프라인에서 보기
@@ -5323,6 +5359,14 @@ t-21418bb7 = 기기 보기
 # pt: Você compartilha {a0}.
 # tr: {a0}을(를) 공유하고 있어요.
 t-8be4fdc3 = { $a0 }을(를) 공유하고 있어요.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: 지금은 필요 없다고 하셨어요. 필요할 때 언제든 다시 오세요.
+t-f6e64587 = 지금은 필요 없다고 하셨어요. 필요할 때 언제든 다시 오세요.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: 앱과 함께 휴대폰을 쓰지 않는다고 하셨어요. 마음이 바뀌면 언제든 다시 오세요.
+t-60a0ab40 = 앱과 함께 휴대폰을 쓰지 않는다고 하셨어요. 마음이 바뀌면 언제든 다시 오세요.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: 사용하지 않는다고 하셨죠. 마음이 바뀌면 여기로 돌아오세요.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = 중복된 곡은 두 번 들어가지 않아요
 # tr: 재생목록에 놓기
 t-eb21abcf = 재생목록에 놓기
 
-# pt: Adicionar outra pasta
-# tr: 다른 폴더 추가
-t-9bda48ef = 다른 폴더 추가
-
 # pt: Boas-vindas ao Audiophile
 # tr: Audiophile에 오신 것을 환영해요
 t-350315b8 = Audiophile에 오신 것을 환영해요
@@ -6229,9 +6269,9 @@ t-89f5f1fb = 강조 색상 · { $a0 }
 # tr: 나만의 방식으로
 t-d5bf689e = 나만의 방식으로
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: 폴더를 하나 이상 선택하세요. Audiophile이 태그와 커버를 읽고 변경 사항을 계속 따라가요. 나중에 설정 → 컬렉션에서 바꿀 수 있어요.
-t-d772df1d = 폴더를 하나 이상 선택하세요. Audiophile이 태그와 커버를 읽고 변경 사항을 계속 따라가요. 나중에 설정 → 컬렉션에서 바꿀 수 있어요.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: 비어 있어도 좋으니 폴더를 하나만 고르세요. Audiophile이 그 폴더의 음악을 읽고, 내려받은 것을 정리된 상태로 그 안에 저장하며, Soulseek에서 공유합니다. 나중에 설정 → 컬렉션에서 바꿀 수 있어요.
+t-df1ead2b = 비어 있어도 좋으니 폴더를 하나만 고르세요. Audiophile이 그 폴더의 음악을 읽고, 내려받은 것을 정리된 상태로 그 안에 저장하며, Soulseek에서 공유합니다. 나중에 설정 → 컬렉션에서 바꿀 수 있어요.
 
 # pt: IDIOMA
 # tr: 언어
@@ -6264,6 +6304,10 @@ t-b2226d04 = 테마
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: 테마와 강조 색상. 곡이 재생 중이면 색상은 커버에서 가져오고, 이 색상은 커버에 색이 없을 때 적용돼요. 모든 설정은 설정 → 모양에 있어요.
 t-dd0422d1 = 테마와 강조 색상. 곡이 재생 중이면 색상은 커버에서 가져오고, 이 색상은 커버에 색이 없을 때 적용돼요. 모든 설정은 설정 → 모양에 있어요.
+
+# pt: Trocar a pasta
+# tr: 폴더 변경
+t-a02ffebe = 폴더 변경
 
 # pt: Um pedido
 # tr: 부탁 하나
@@ -6749,6 +6793,14 @@ t-fd28706a = 3시간
 # tr: 6시간
 t-b07506d9 = 6시간
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: 라이브러리가 {a0}을(를) 더 이상 읽지 않습니다 (파일은 그대로 둡니다)
+t-8823d62c = 라이브러리가 { $a0 }을(를) 더 이상 읽지 않습니다 (파일은 그대로 둡니다)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: 라이브러리가 이제 이 폴더를 읽습니다
+t-4ff89e20 = 라이브러리가 이제 이 폴더를 읽습니다
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: 큰 커버. 마우스를 올리면 컨트롤이 나타나요
 t-b2415983 = 큰 커버. 마우스를 올리면 컨트롤이 나타나요
@@ -6824,6 +6876,10 @@ t-d71d9096 = 폴더 추가…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 음악이 있는 폴더를 추가하세요. 앱이 태그를 읽고 컬렉션을 구성해요
 t-a3775fe0 = 음악이 있는 폴더를 추가하세요. 앱이 태그를 읽고 컬렉션을 구성해요
+
+# pt: Agora não
+# tr: 지금은 안 할래요
+t-800b43bc = 지금은 안 할래요
 
 # pt: Agora: {nome_atual}
 # tr: 현재: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = 클릭하여 변경
 # tr: 곡 목록 열
 t-e25f6a17 = 곡 목록 열
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: 합치기 전 상태로 돌아갑니다. 파일을 옮기지 않았으니 잃는 것은 없어요
+t-b7bdcd37 = 합치기 전 상태로 돌아갑니다. 파일을 옮기지 않았으니 잃는 것은 없어요
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: 기기에서 이 컴퓨터가 표시되는 방식 · {nome}
 t-03cd6f83 = 기기에서 이 컴퓨터가 표시되는 방식 · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = 정리하기 전에 각 파일을 디코딩해 확인해요
 # tr: 성능
 t-910686cd = 성능
 
+# pt: Desfazer
+# tr: 실행 취소
+t-76ce2857 = 실행 취소
+
 # pt: Desfazer o último
 # tr: 마지막 작업 취소
 t-8b59f4ba = 마지막 작업 취소
@@ -7217,9 +7281,17 @@ t-403a53cb = 곡 사이
 # tr: 오류
 t-f28d9b5e = 오류
 
+# pt: Escolha a pasta da coleção
+# tr: 컬렉션 폴더를 고르세요
+t-93f9f74f = 컬렉션 폴더를 고르세요
+
 # pt: Escolher
 # tr: 선택
 t-26bb8824 = 선택
+
+# pt: Escolher…
+# tr: 선택…
+t-a8394a30 = 선택…
 
 # pt: Esconder faixas repetidas
 # tr: 중복된 곡 숨기기
@@ -7352,6 +7424,10 @@ t-7f7a310a = 설치 및 업데이트
 # pt: Ir até a faixa tocando
 # tr: 재생 중인 곡으로 이동
 t-0ae3c0d7 = 재생 중인 곡으로 이동
+
+# pt: Juntar
+# tr: 합치기
+t-295a8351 = 합치기
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB 온라인 가사 다운로드
@@ -7585,6 +7661,14 @@ t-e067294d = 확인하지 못했어요: { $e }
 # tr: Nicotine+는 더 이상 자동으로 로그인되지 않고, 이 앱이 이전 앱 대신 Windows와 함께 시작되며 “연결 프로그램”에 등록돼요. 앱이 다시 시작돼요
 t-7a2c4a4f = Nicotine+는 더 이상 자동으로 로그인되지 않고, 이 앱이 이전 앱 대신 Windows와 함께 시작되며 “연결 프로그램”에 등록돼요. 앱이 다시 시작돼요
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek이 {a0}을(를) 더 이상 공유하지 않습니다
+t-01011464 = Soulseek이 { $a0 }을(를) 더 이상 공유하지 않습니다
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek이 이제 이 폴더를 공유합니다
+t-2940a29e = Soulseek이 이제 이 폴더를 공유합니다
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: 휴대폰이 페어링하고, 앨범을 요청하고, 플레이어를 제어하고, 완료된 항목을 받아요
 t-7b0954da = 휴대폰이 페어링하고, 앨범을 요청하고, 플레이어를 제어하고, 완료된 항목을 받아요
@@ -7628,6 +7712,10 @@ t-8642aa40 = 앨범을 구성하는 기준
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: 휴대폰으로 보낼 형식이에요. Opus는 같은 음질에서 가장 작아요
 t-9dd503a4 = 휴대폰으로 보낼 형식이에요. Opus는 같은 음질에서 가장 작아요
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: 내려받는 것은 이제 {a0}이(가) 아니라 여기로 옵니다
+t-8b4ac370 = 내려받는 것은 이제 { $a0 }이(가) 아니라 여기로 옵니다
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: 여기서 들은 음악을 휴대폰이 합산하도록 전달해요
@@ -7684,6 +7772,10 @@ t-361b9cad = 정리 및 변환
 # pt: Original
 # tr: 원본
 t-a2fe7692 = 원본
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: 진행 중인 다운로드는 {a0}에서 빠져나와 앱 내부 폴더로 옮겨집니다
+t-c49d20ba = 진행 중인 다운로드는 { $a0 }에서 빠져나와 앱 내부 폴더로 옮겨집니다
 
 # pt: Ouvir os sons
 # tr: 소리 들어 보기
@@ -8045,13 +8137,13 @@ t-955dffb5 = 이동 효과를 짧은 전환으로 바꿔요. 여기서 바꾸기
 # tr: 변경
 t-028d417a = 변경
 
-# pt: Trocar a pasta
-# tr: 폴더 변경
-t-a02ffebe = 폴더 변경
-
 # pt: Trocar os apps
 # tr: 앱 전환
 t-cfb96a48 = 앱 전환
+
+# pt: Trocar…
+# tr: 바꾸기…
+t-ea0c265a = 바꾸기…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: 여기의 모든 설정은 바로 적용되고 저장돼요.
@@ -8064,6 +8156,10 @@ t-0319af46 = Windows 배율 위에 모든 것이 함께 커집니다 · 현재 {
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: 모두 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
 t-b7efc892 = 모두 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: 모든 것이 이제 {p} 폴더를 사용합니다. 어떤 파일도 제자리를 떠나지 않으며, 실행 취소할 수 있어요.
+t-63976daf = 모든 것이 이제 { $p } 폴더를 사용합니다. 어떤 파일도 제자리를 떠나지 않으며, 실행 취소할 수 있어요.
 
 # pt: Título e artista
 # tr: 제목과 아티스트
@@ -8089,9 +8185,17 @@ t-8f3617d9 = 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, �
 # tr: 아티스트 앞에 장르 폴더를 둬요
 t-6f3d6a0a = 아티스트 앞에 장르 폴더를 둬요
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: 비어 있어도 괜찮은 폴더 하나: 앱이 여기서 읽고, 내려받은 것을 저장하며, Soulseek에서 공유합니다
+t-adcabc23 = 비어 있어도 괜찮은 폴더 하나: 앱이 여기서 읽고, 내려받은 것을 저장하며, Soulseek에서 공유합니다
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: ReplayGain 태그로 모든 곡을 같은 음량으로 재생해요. 앨범 기준은 음반의 다이내믹스를 보존해요
 t-dac4143e = ReplayGain 태그로 모든 곡을 같은 음량으로 재생해요. 앨범 기준은 음반의 다이내믹스를 보존해요
+
+# pt: Usar uma pasta só para tudo
+# tr: 모든 것에 폴더 하나 사용
+t-3f78014b = 모든 것에 폴더 하나 사용
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt 또는 Win과 함께 키를 누르세요. Esc로 취소해요.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = 기본값으로 되돌리기
 # pt: Voltar de onde parou
 # tr: 마지막 위치에서 이어서
 t-9d756b49 = 마지막 위치에서 이어서
+
+# pt: Voltar às pastas separadas
+# tr: 따로 된 폴더로 되돌리기
+t-9c7eff09 = 따로 된 폴더로 되돌리기
 
 # pt: Volume igual
 # tr: 음량 균일화
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = 아이콘 { $a0 }개
 # tr: {e}. 문제를 고칠 때까지 앱은 기본 테마를 사용해요
 t-27e9e1a9 = { $e }. 문제를 고칠 때까지 앱은 기본 테마를 사용해요
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · 내려받은 것을 받고, Soulseek이 공유하는 폴더입니다
+t-2047bc87 = { $n } · 내려받은 것을 받고, Soulseek이 공유하는 폴더입니다
+
 # pt: {p} · desligada
 # tr: {p} · 꺼짐
 t-8c40c430 = { $p } · 꺼짐
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · 내려받은 것이 여기에 정리되어 도착합니다 (컬렉션에서 변경)
+t-8ea7db4b = { $p } · 내려받은 것이 여기에 정리되어 도착합니다 (컬렉션에서 변경)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 선택되지 않음
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = 소스 선택 · { $a0 }
 # tr: 선택 사항, 격리, 오류가 여기에 표시돼요.
 t-233ada8c = 선택 사항, 격리, 오류가 여기에 표시돼요.
 
-# pt: Escolher a pasta da coleção
-# tr: 컬렉션 폴더 선택
-t-77696d25 = 컬렉션 폴더 선택
-
 # pt: Escolher coleção
 # tr: 컬렉션 선택
 t-2cb3e982 = 컬렉션 선택
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 }곡
 # pt: {esperando} esperando você
 # tr: {esperando}건이 대기 중
 t-bd94470e = { $esperando }건이 대기 중
-
-# pt: Agora não
-# tr: 지금은 안 할래요
-t-800b43bc = 지금은 안 할래요
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: 무작위 값이에요. 누구의 것인지 알지 않고도 두 보고서가 같은 곳에서 왔는지 알 수 있게 해 줘요.
@@ -9029,6 +9137,10 @@ t-6669962a = Soulseek 네트워크는 앱이 음악을 찾고 다운로드하는
 # tr: 라이브러리에서 추가
 t-c7515538 = 라이브러리에서 추가
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: 아직 여기에 음악이 없어요. Soulseek에서 내려받거나 Spotify에서 가져오세요. 모든 것이 컬렉션 폴더에 도착해 이 화면에 나타납니다.
+t-c2d76ebb = 아직 여기에 음악이 없어요. Soulseek에서 내려받거나 Spotify에서 가져오세요. 모든 것이 컬렉션 폴더에 도착해 이 화면에 나타납니다.
+
 # pt: Artistas da sua coleção
 # tr: 내 컬렉션의 아티스트
 t-75072678 = 내 컬렉션의 아티스트
@@ -9056,6 +9168,10 @@ t-77973a27 = 좋은 아침이에요
 # pt: Chegaram há pouco
 # tr: 방금 도착
 t-56a4ce51 = 방금 도착
+
+# pt: Como começar
+# tr: 시작하기
+t-82d9b110 = 시작하기
 
 # pt: Continue de onde parou
 # tr: 이어서 듣기
@@ -11825,9 +11941,9 @@ t-a12cab6f = 내려받기 대기 중인 항목이 없어요
 # tr: 없음, 내려받기
 t-f7fef35c = 없음, 내려받기
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: Soulseek은 접속자가 바뀌어요: 다른 때에는 될 수도 있어요
-t-a7b781b5 = Soulseek은 접속자가 바뀌어요: 다른 때에는 될 수도 있어요
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: Soulseek에서 접속 중인 사람이 바뀌니, 일주일 뒤에 제가 알아서 다시 시도할게요
+t-77ffcf9a = Soulseek에서 접속 중인 사람이 바뀌니, 일주일 뒤에 제가 알아서 다시 시도할게요
 
 # pt: Não achadas: {a0}
 # tr: 찾지 못함: {a0}

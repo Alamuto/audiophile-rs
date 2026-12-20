@@ -1812,6 +1812,14 @@ t-8863374c = این گوشی فقط چیزی را می‌گیرد که شما ا
 # tr: هنوز باید این گوشی روی کامپیوتر مجاز شود: آنجا دستگاه‌ها را باز کنید.
 t-66eff14a = هنوز باید این گوشی روی کامپیوتر مجاز شود: آنجا دستگاه‌ها را باز کنید.
 
+# pt: Fica para depois
+# tr: بعداً
+t-0126fde0 = بعداً
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: برای وقتی که رایانه موسیقی داشته باشد: در همگام‌سازی بعدی خودش می‌رسد.
+t-fc329adb = برای وقتی که رایانه موسیقی داشته باشد: در همگام‌سازی بعدی خودش می‌رسد.
+
 # pt: Ler o QR do PC
 # tr: اسکن QR کامپیوتر
 t-0cce3bfe = اسکن QR کامپیوتر
@@ -1824,9 +1832,9 @@ t-483b3936 = روی کامپیوتر، دستگاه‌ها را باز کنید.
 # tr: شروع نمی‌شود؟ بررسی کنید که کامپیوتر روشن و Audiophile باز باشد و هر دو در یک Wi-Fi باشند.
 t-6f24c95a = شروع نمی‌شود؟ بررسی کنید که کامپیوتر روشن و Audiophile باز باشد و هر دو در یک Wi-Fi باشند.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: کامپیوتر هنوز موسیقی آماده برای ارسال ندارد. آنجا چیزی دانلود کنید و دوباره امتحان کنید.
-t-2022dd39 = کامپیوتر هنوز موسیقی آماده برای ارسال ندارد. آنجا چیزی دانلود کنید و دوباره امتحان کنید.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: رایانه هنوز موسیقی‌ای برای ارسال ندارد و اشکالی ندارد: وقتی موسیقی‌ای آنجا برسد، خودش می‌آید.
+t-2a366391 = رایانه هنوز موسیقی‌ای برای ارسال ندارد و اشکالی ندارد: وقتی موسیقی‌ای آنجا برسد، خودش می‌آید.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: کامپیوتر قبلاً از طریق داده‌های همراه پاسخ داده است.
@@ -4276,6 +4284,10 @@ t-1a71ebec = آکوستیک
 # tr: افزودن به مجموعه
 t-e069843a = افزودن به مجموعه
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: حالا فقط یک پوشه است: {p}. هیچ فایلی جابه‌جا نشد.
+t-c4dbbc7a = حالا فقط یک پوشه است: { $p }. هیچ فایلی جابه‌جا نشد.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: قبلی
 t-7f5df705 = قبلی
+
+# pt: As pastas voltaram a ser como antes.
+# tr: پوشه‌ها دوباره مثل قبل شدند.
+t-85c74add = پوشه‌ها دوباره مثل قبل شدند.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: ستاره‌های بعدی در فایل‌ها هم نوشته می‌شوند (FLAC، Ogg، MP3، WAV). قدیمی‌ها فقط در پایگاه داده می‌مانند.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: کلمه‌ای که هنگام مرتب‌سازی نادیده گرفته می‌شود
 t-800dd4f0 = کلمه‌ای که هنگام مرتب‌سازی نادیده گرفته می‌شود
+
+# pt: Pasta da coleção
+# tr: پوشهٔ مجموعه
+t-3da4a715 = پوشهٔ مجموعه
 
 # pt: Pasta que não vai aos aparelhos
 # tr: پوشه‌ای که به دستگاه‌ها نمی‌رود
@@ -5000,13 +5020,13 @@ t-9b73f133 = حساب وارد شد. هنوز باید ببینیم شبکه ب�
 # tr: حساب ذخیره شده است. هنوز باید وصل شوید و ببینید شبکه پاسخ می‌دهد یا نه.
 t-d5f93e74 = حساب ذخیره شده است. هنوز باید وصل شوید و ببینید شبکه پاسخ می‌دهد یا نه.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: پوشه انتخاب‌شده هیچ فایلی ندارد که دیگران بتوانند ببینند. پوشه دیگری انتخاب کنید یا دوباره بخوانید.
-t-20d22c9d = پوشه انتخاب‌شده هیچ فایلی ندارد که دیگران بتوانند ببینند. پوشه دیگری انتخاب کنید یا دوباره بخوانید.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: پوشه انتخاب شده است. برنامه هنوز باید فایل‌های آن را بخواند.
 t-05cfb0bc = پوشه انتخاب شده است. برنامه هنوز باید فایل‌های آن را بخواند.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: فعلاً پوشه خالی است و اشکالی ندارد: هر چیزی که دانلود کنید وارد آن می‌شود و اشتراک‌گذاری می‌شود. در Soulseek هر کس آنچه دارد را به اشتراک می‌گذارد.
+t-af995304 = فعلاً پوشه خالی است و اشکالی ندارد: هر چیزی که دانلود کنید وارد آن می‌شود و اشتراک‌گذاری می‌شود. در Soulseek هر کس آنچه دارد را به اشتراک می‌گذارد.
 
 # pt: A rede respondeu às suas buscas.
 # tr: شبکه به جستجوهای شما پاسخ داد.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = دوست داشته شد، در کتابخانه شما
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: در حال دانلود. اگر فرد مشغول باشد، در صف خودش نوبت می‌گیرد.
 t-cf14c961 = در حال دانلود. اگر فرد مشغول باشد، در صف خودش نوبت می‌گیرد.
+
+# pt: Buscar a sugestão
+# tr: دریافت پیشنهاد
+t-1c12756c = دریافت پیشنهاد
 
 # pt: Buscar outra
 # tr: جستجوی دیگر
@@ -5088,9 +5112,13 @@ t-bfeeed51 = در حال ورود به شبکه…
 # tr: اکوالایزر
 t-cfd3613c = اکوالایزر
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: یک پوشه موسیقی انتخاب کنید. دیگران فقط آنچه داخل آن است را می‌بینند.
-t-92e363fb = یک پوشه موسیقی انتخاب کنید. دیگران فقط آنچه داخل آن است را می‌بینند.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: پوشهٔ مجموعه را انتخاب کنید، حتی اگر خالی باشد: خودش به اشتراک گذاشته می‌شود و دیگران فقط آنچه داخلش است را می‌بینند.
+t-47dd8803 = پوشهٔ مجموعه را انتخاب کنید، حتی اگر خالی باشد: خودش به اشتراک گذاشته می‌شود و دیگران فقط آنچه داخلش است را می‌بینند.
+
+# pt: Escolher a pasta da coleção
+# tr: انتخاب پوشه مجموعه
+t-77696d25 = انتخاب پوشه مجموعه
 
 # pt: Escolher outra
 # tr: انتخاب دیگری
@@ -5160,6 +5188,14 @@ t-ddb02b96 = چیزی پیدا نکردید؟ فقط نام هنرمند یا ب
 # tr: لازم نیست: موسیقی از قبل فایل شماست
 t-254583f4 = لازم نیست: موسیقی از قبل فایل شماست
 
+# pt: Não preciso agora
+# tr: فعلاً نه
+t-5a4239ab = فعلاً نه
+
+# pt: Não uso celular
+# tr: از تلفن استفاده نمی‌کنم
+t-1ce798cb = از تلفن استفاده نمی‌کنم
+
 # pt: Não uso o Spotify
 # tr: از Spotify استفاده نمی‌کنم
 t-340d1b3e = از Spotify استفاده نمی‌کنم
@@ -5228,9 +5264,9 @@ t-59c589d8 = برای درخواست یا دریافت موسیقی دور از 
 # tr: جفت شد. حالا روی گوشی، روی همگام‌سازی اکنون ضربه بزنید.
 t-84c4905a = جفت شد. حالا روی گوشی، روی همگام‌سازی اکنون ضربه بزنید.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: جفت شد. هنوز موسیقی آماده ارسال نیست: گوشی چیزی را می‌گیرد که از خط پردازش خارج می‌شود.
-t-f3fde1f6 = جفت شد. هنوز موسیقی آماده ارسال نیست: گوشی چیزی را می‌گیرد که از خط پردازش خارج می‌شود.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: جفت شد. هنوز موسیقی‌ای برای ارسال نیست: وقتی موسیقی‌ای برسد، تلفن در همگام‌سازی بعدی خودش آن را دریافت می‌کند.
+t-41fa01f3 = جفت شد. هنوز موسیقی‌ای برای ارسال نیست: وقتی موسیقی‌ای برسد، تلفن در همگام‌سازی بعدی خودش آن را دریافت می‌کند.
 
 # pt: Parear o celular
 # tr: جفت‌سازی گوشی
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = به همین دلیل همان جستجو از روزی به رو�
 # tr: اول خط پردازش را روشن کنید: آن است که آنچه می‌رسد را مرتب می‌کند و در مجموعه شما می‌گذارد.
 t-1c8d741f = اول خط پردازش را روشن کنید: آن است که آنچه می‌رسد را مرتب می‌کند و در مجموعه شما می‌گذارد.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: آهنگی را که دوست دارید جستجو کنید و یکی از نتایج را دانلود کنید.
-t-9be7b6b7 = آهنگی را که دوست دارید جستجو کنید و یکی از نتایج را دانلود کنید.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: یک آهنگ موردعلاقه‌تان را پیدا کنید و یکی از نتایج را دانلود کنید. ایده‌ای ندارید؟ The Slip از Nine Inch Nails را امتحان کنید: خود گروه آلبوم را رایگان منتشر کرده است.
+t-63dedd6a = یک آهنگ موردعلاقه‌تان را پیدا کنید و یکی از نتایج را دانلود کنید. ایده‌ای ندارید؟ The Slip از Nine Inch Nails را امتحان کنید: خود گروه آلبوم را رایگان منتشر کرده است.
 
 # pt: Retrospectiva
 # tr: گزارش سالانه
@@ -5300,9 +5336,9 @@ t-d7a55e28 = یک سایت فایلی با فهرست‌های شما می‌س�
 # tr: آهنگی که برنامه دانلود کرده، قبلاً پخش شده است.
 t-d3ac08c1 = آهنگی که برنامه دانلود کرده، قبلاً پخش شده است.
 
-# pt: Ver as pastas
-# tr: دیدن پوشه‌ها
-t-c5e8a3ba = دیدن پوشه‌ها
+# pt: Ver a pasta
+# tr: دیدن پوشه
+t-8ec7aae6 = دیدن پوشه
 
 # pt: Ver na Esteira
 # tr: دیدن در خط پردازش
@@ -5323,6 +5359,14 @@ t-21418bb7 = دیدن دستگاه‌ها
 # pt: Você compartilha {a0}.
 # tr: شما {a0} را به اشتراک می‌گذارید.
 t-8be4fdc3 = شما { $a0 } را به اشتراک می‌گذارید.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: گفته بودید که فعلاً لازم ندارید. هر وقت خواستید، فقط به اینجا برگردید.
+t-f6e64587 = گفته بودید که فعلاً لازم ندارید. هر وقت خواستید، فقط به اینجا برگردید.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: گفته بودید که از تلفن با برنامه استفاده نمی‌کنید. اگر نظرتان عوض شد، فقط به اینجا برگردید.
+t-60a0ab40 = گفته بودید که از تلفن با برنامه استفاده نمی‌کنید. اگر نظرتان عوض شد، فقط به اینجا برگردید.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: گفتید از آن استفاده نمی‌کنید. اگر نظرتان عوض شد، فقط به اینجا برگردید.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = آهنگ‌های تکراری دوبار اضافه نمی‌شو�
 # tr: رها کردن روی یک لیست پخش
 t-eb21abcf = رها کردن روی یک لیست پخش
 
-# pt: Adicionar outra pasta
-# tr: افزودن پوشه دیگر
-t-9bda48ef = افزودن پوشه دیگر
-
 # pt: Boas-vindas ao Audiophile
 # tr: به Audiophile خوش آمدید
 t-350315b8 = به Audiophile خوش آمدید
@@ -6229,9 +6269,9 @@ t-89f5f1fb = تأکید · { $a0 }
 # tr: به سلیقه شما
 t-d5bf689e = به سلیقه شما
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: یک یا چند پوشه انتخاب کنید. Audiophile برچسب‌ها و کاورها را می‌خواند و تغییرات آن‌ها را دنبال می‌کند. بعداً می‌توانید در تنظیمات ← مجموعه عوضش کنید.
-t-d772df1d = یک یا چند پوشه انتخاب کنید. Audiophile برچسب‌ها و کاورها را می‌خواند و تغییرات آن‌ها را دنبال می‌کند. بعداً می‌توانید در تنظیمات ← مجموعه عوضش کنید.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: یک پوشه انتخاب کنید، حتی اگر خالی باشد. Audiophile موسیقی آن را می‌خواند، آنچه دانلود می‌کنید را از قبل مرتب‌شده داخلش ذخیره می‌کند و در Soulseek به اشتراک می‌گذارد. بعداً می‌توانید آن را در تنظیمات ← مجموعه تغییر دهید.
+t-df1ead2b = یک پوشه انتخاب کنید، حتی اگر خالی باشد. Audiophile موسیقی آن را می‌خواند، آنچه دانلود می‌کنید را از قبل مرتب‌شده داخلش ذخیره می‌کند و در Soulseek به اشتراک می‌گذارد. بعداً می‌توانید آن را در تنظیمات ← مجموعه تغییر دهید.
 
 # pt: IDIOMA
 # tr: زبان
@@ -6264,6 +6304,10 @@ t-b2226d04 = پوسته
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: پوسته و رنگ تأکید. وقتی آهنگی پخش می‌شود، رنگ از کاور می‌آید؛ این یکی وقتی اعمال می‌شود که کاور رنگی نداشته باشد. همه چیز در تنظیمات ← ظاهر است.
 t-dd0422d1 = پوسته و رنگ تأکید. وقتی آهنگی پخش می‌شود، رنگ از کاور می‌آید؛ این یکی وقتی اعمال می‌شود که کاور رنگی نداشته باشد. همه چیز در تنظیمات ← ظاهر است.
+
+# pt: Trocar a pasta
+# tr: تغییر پوشه
+t-a02ffebe = تغییر پوشه
 
 # pt: Um pedido
 # tr: یک درخواست
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: کتابخانه دیگر {a0} را نمی‌خواند (فایل‌ها همان‌جا می‌مانند)
+t-8823d62c = کتابخانه دیگر { $a0 } را نمی‌خواند (فایل‌ها همان‌جا می‌مانند)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: کتابخانه از این پس این پوشه را می‌خواند
+t-4ff89e20 = کتابخانه از این پس این پوشه را می‌خواند
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: کاور بزرگ؛ با قرار گرفتن ماوس روی آن، کنترل‌ها ظاهر می‌شوند
 t-b2415983 = کاور بزرگ؛ با قرار گرفتن ماوس روی آن، کنترل‌ها ظاهر می‌شوند
@@ -6824,6 +6876,10 @@ t-d71d9096 = افزودن پوشه…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: پوشه‌ای که موسیقی‌تان در آن است را اضافه کنید؛ برنامه برچسب‌ها را می‌خواند و مجموعه را می‌سازد
 t-a3775fe0 = پوشه‌ای که موسیقی‌تان در آن است را اضافه کنید؛ برنامه برچسب‌ها را می‌خواند و مجموعه را می‌سازد
+
+# pt: Agora não
+# tr: الان نه
+t-800b43bc = الان نه
 
 # pt: Agora: {nome_atual}
 # tr: اکنون: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = برای تغییر کلیک کنید
 # tr: ستون‌های فهرست آهنگ‌ها
 t-e25f6a17 = ستون‌های فهرست آهنگ‌ها
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: مثل قبل از ادغام. هیچ فایلی جابه‌جا نشده، پس چیزی گم نمی‌شود
+t-b7bdcd37 = مثل قبل از ادغام. هیچ فایلی جابه‌جا نشده، پس چیزی گم نمی‌شود
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: دستگاه این کامپیوتر را چگونه نشان می‌دهد · {nome}
 t-03cd6f83 = دستگاه این کامپیوتر را چگونه نشان می‌دهد · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = هر فایل را پیش از سازمان‌دهی رمزگشای
 # tr: کارایی
 t-910686cd = کارایی
 
+# pt: Desfazer
+# tr: بازگردانی
+t-76ce2857 = بازگردانی
+
 # pt: Desfazer o último
 # tr: واگرد آخرین مورد
 t-8b59f4ba = واگرد آخرین مورد
@@ -7217,9 +7281,17 @@ t-403a53cb = بین آهنگ‌ها
 # tr: خطاها
 t-f28d9b5e = خطاها
 
+# pt: Escolha a pasta da coleção
+# tr: پوشهٔ مجموعه را انتخاب کنید
+t-93f9f74f = پوشهٔ مجموعه را انتخاب کنید
+
 # pt: Escolher
 # tr: انتخاب
 t-26bb8824 = انتخاب
+
+# pt: Escolher…
+# tr: انتخاب…
+t-a8394a30 = انتخاب…
 
 # pt: Esconder faixas repetidas
 # tr: پنهان کردن آهنگ‌های تکراری
@@ -7352,6 +7424,10 @@ t-7f7a310a = نصب و به‌روزرسانی‌ها
 # pt: Ir até a faixa tocando
 # tr: رفتن به آهنگ در حال پخش
 t-0ae3c0d7 = رفتن به آهنگ در حال پخش
+
+# pt: Juntar
+# tr: ادغام
+t-295a8351 = ادغام
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB دانلود متن ترانه آنلاین
@@ -7585,6 +7661,14 @@ t-e067294d = بررسی نشد: { $e }
 # tr: Nicotine+ دیگر خودکار وارد نمی‌شود، این برنامه به‌جای قدیمی با Windows شروع می‌شود و به «باز کردن با» اضافه می‌شود. برنامه دوباره راه‌اندازی می‌شود
 t-7a2c4a4f = Nicotine+ دیگر خودکار وارد نمی‌شود، این برنامه به‌جای قدیمی با Windows شروع می‌شود و به «باز کردن با» اضافه می‌شود. برنامه دوباره راه‌اندازی می‌شود
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek دیگر {a0} را به اشتراک نمی‌گذارد
+t-01011464 = Soulseek دیگر { $a0 } را به اشتراک نمی‌گذارد
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek از این پس این پوشه را به اشتراک می‌گذارد
+t-2940a29e = Soulseek از این پس این پوشه را به اشتراک می‌گذارد
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: گوشی جفت می‌شود، آلبوم درخواست می‌کند، پخش‌کننده را کنترل می‌کند و آماده‌ها را دریافت می‌کند
 t-7b0954da = گوشی جفت می‌شود، آلبوم درخواست می‌کند، پخش‌کننده را کنترل می‌کند و آماده‌ها را دریافت می‌کند
@@ -7628,6 +7712,10 @@ t-8642aa40 = آنچه یک آلبوم را می‌سازد
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: آنچه به گوشی می‌رود؛ Opus کوچک‌ترین با همان کیفیت است
 t-9dd503a4 = آنچه به گوشی می‌رود؛ Opus کوچک‌ترین با همان کیفیت است
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: هر چه دانلود کنید اینجا می‌رسد، نه دیگر در {a0}
+t-8b4ac370 = هر چه دانلود کنید اینجا می‌رسد، نه دیگر در { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: آنچه اینجا گوش می‌دهید، تا گوشی جمع بزند
@@ -7684,6 +7772,10 @@ t-361b9cad = سازمان‌دهی و تبدیل
 # pt: Original
 # tr: اصلی
 t-a2fe7692 = اصلی
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: دانلودهای در حال انجام از {a0} خارج شده و به پوشهٔ داخلی برنامه منتقل می‌شوند
+t-c49d20ba = دانلودهای در حال انجام از { $a0 } خارج شده و به پوشهٔ داخلی برنامه منتقل می‌شوند
 
 # pt: Ouvir os sons
 # tr: شنیدن صداها
@@ -8045,13 +8137,13 @@ t-955dffb5 = جابه‌جایی‌ها را با گذارهای کوتاه عو
 # tr: تغییر
 t-028d417a = تغییر
 
-# pt: Trocar a pasta
-# tr: تغییر پوشه
-t-a02ffebe = تغییر پوشه
-
 # pt: Trocar os apps
 # tr: تعویض برنامه‌ها
 t-cfb96a48 = تعویض برنامه‌ها
+
+# pt: Trocar…
+# tr: تغییر…
+t-ea0c265a = تغییر…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: هر چیز اینجا فوراً اعمال و ذخیره می‌شود.
@@ -8064,6 +8156,10 @@ t-0319af46 = همه‌چیز با هم بزرگ می‌شود، روی مقیا�
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: همه‌چیز قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
 t-b7efc892 = همه‌چیز قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: همه‌چیز از این پس پوشهٔ {p} را استفاده می‌کند. هیچ فایلی از جایش خارج نمی‌شود و می‌توان بازگرداند.
+t-63976daf = همه‌چیز از این پس پوشهٔ { $p } را استفاده می‌کند. هیچ فایلی از جایش خارج نمی‌شود و می‌توان بازگرداند.
 
 # pt: Título e artista
 # tr: عنوان و هنرمند
@@ -8089,9 +8185,17 @@ t-8f3617d9 = یک پوشهٔ دیگر با قالب دیگر (مثلاً همه 
 # tr: یک پوشه ژانر پیش از هنرمند
 t-6f3d6a0a = یک پوشه ژانر پیش از هنرمند
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: یک پوشه، حتی اگر خالی باشد: برنامه از آن می‌خواند، دانلودها را داخلش ذخیره می‌کند و در Soulseek به اشتراک می‌گذارد
+t-adcabc23 = یک پوشه، حتی اگر خالی باشد: برنامه از آن می‌خواند، دانلودها را داخلش ذخیره می‌کند و در Soulseek به اشتراک می‌گذارد
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: با برچسب‌های ReplayGain همه چیز را با یک صدا پخش می‌کند. «بر اساس آلبوم» پویایی دیسک را حفظ می‌کند
 t-dac4143e = با برچسب‌های ReplayGain همه چیز را با یک صدا پخش می‌کند. «بر اساس آلبوم» پویایی دیسک را حفظ می‌کند
+
+# pt: Usar uma pasta só para tudo
+# tr: استفاده از یک پوشه برای همه‌چیز
+t-3f78014b = استفاده از یک پوشه برای همه‌چیز
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl، Alt یا Win را همراه با یک کلید بزنید. Esc لغو می‌کند.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = بازگشت به پیش‌فرض‌ها
 # pt: Voltar de onde parou
 # tr: ادامه از همان‌جا که ماندید
 t-9d756b49 = ادامه از همان‌جا که ماندید
+
+# pt: Voltar às pastas separadas
+# tr: بازگشت به پوشه‌های جدا
+t-9c7eff09 = بازگشت به پوشه‌های جدا
 
 # pt: Volume igual
 # tr: یکسان‌سازی صدا
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } آیکون
 # tr: {e}. تا وقتی درست نکنید برنامه از پوسته پیش‌فرض استفاده می‌کند
 t-27e9e1a9 = { $e }. تا وقتی درست نکنید برنامه از پوسته پیش‌فرض استفاده می‌کند
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · آنچه دانلود می‌کنید را دریافت می‌کند و همان پوشه‌ای است که Soulseek به اشتراک می‌گذارد
+t-2047bc87 = { $n } · آنچه دانلود می‌کنید را دریافت می‌کند و همان پوشه‌ای است که Soulseek به اشتراک می‌گذارد
+
 # pt: {p} · desligada
 # tr: {p} · خاموش
 t-8c40c430 = { $p } · خاموش
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · آنچه دانلود می‌کنید اینجا مرتب‌شده می‌رسد (در مجموعه تغییرش دهید)
+t-8ea7db4b = { $p } · آنچه دانلود می‌کنید اینجا مرتب‌شده می‌رسد (در مجموعه تغییرش دهید)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · انتخاب نشده
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = یک منبع انتخاب کنید · { $a0 }
 # tr: انتخاب‌ها، قرنطینه‌ها و خطاها اینجا نمایش داده می‌شوند.
 t-233ada8c = انتخاب‌ها، قرنطینه‌ها و خطاها اینجا نمایش داده می‌شوند.
 
-# pt: Escolher a pasta da coleção
-# tr: انتخاب پوشه مجموعه
-t-77696d25 = انتخاب پوشه مجموعه
-
 # pt: Escolher coleção
 # tr: انتخاب مجموعه
 t-2cb3e982 = انتخاب مجموعه
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } آهنگ
 # pt: {esperando} esperando você
 # tr: {esperando} در انتظار شما
 t-bd94470e = { $esperando } در انتظار شما
-
-# pt: Agora não
-# tr: الان نه
-t-800b43bc = الان نه
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: تصادفی. به من نشان می‌دهد که دو گزارش از یک جا آمده‌اند، بدون اینکه بدانم از چه کسی هستند.
@@ -9029,6 +9137,10 @@ t-6669962a = شبکه Soulseek همان جایی است که برنامه از �
 # tr: افزودن از کتابخانه
 t-c7515538 = افزودن از کتابخانه
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: هنوز موسیقی‌ای اینجا نیست. از Soulseek دانلود کنید یا از Spotify بیاورید: همه‌چیز به پوشهٔ مجموعه می‌رسد و در این صفحه نمایش داده می‌شود.
+t-c2d76ebb = هنوز موسیقی‌ای اینجا نیست. از Soulseek دانلود کنید یا از Spotify بیاورید: همه‌چیز به پوشهٔ مجموعه می‌رسد و در این صفحه نمایش داده می‌شود.
+
 # pt: Artistas da sua coleção
 # tr: هنرمندان مجموعه شما
 t-75072678 = هنرمندان مجموعه شما
@@ -9056,6 +9168,10 @@ t-77973a27 = صبح بخیر
 # pt: Chegaram há pouco
 # tr: تازه رسیده‌ها
 t-56a4ce51 = تازه رسیده‌ها
+
+# pt: Como começar
+# tr: شروع کار
+t-82d9b110 = شروع کار
 
 # pt: Continue de onde parou
 # tr: ادامه از همان‌جا که ماندید
@@ -11825,9 +11941,9 @@ t-a12cab6f = چیزی در انتظار دانلود نیست
 # tr: هیچ‌کدام، دانلود کن
 t-f7fef35c = هیچ‌کدام، دانلود کن
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: کاربران Soulseek می‌آیند و می‌روند: شاید دفعهٔ دیگر جواب دهد
-t-a7b781b5 = کاربران Soulseek می‌آیند و می‌روند: شاید دفعهٔ دیگر جواب دهد
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: در Soulseek آنلاین بودن افراد تغییر می‌کند: یک هفته دیگر خودم دوباره امتحان می‌کنم
+t-77ffcf9a = در Soulseek آنلاین بودن افراد تغییر می‌کند: یک هفته دیگر خودم دوباره امتحان می‌کنم
 
 # pt: Não achadas: {a0}
 # tr: پیدا نشد: {a0}

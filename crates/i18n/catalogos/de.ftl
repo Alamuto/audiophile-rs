@@ -1812,6 +1812,14 @@ t-8863374c = Dieses Handy bekommt nur, was du ausgewählt hast.
 # tr: Du musst dieses Handy noch am PC freigeben: Öffne dort Geräte.
 t-66eff14a = Du musst dieses Handy noch am PC freigeben: Öffne dort Geräte.
 
+# pt: Fica para depois
+# tr: Später
+t-0126fde0 = Später
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Bleibt, bis der PC Musik hat: sie kommt bei der nächsten Synchronisierung von allein.
+t-fc329adb = Bleibt, bis der PC Musik hat: sie kommt bei der nächsten Synchronisierung von allein.
+
 # pt: Ler o QR do PC
 # tr: QR-Code des PCs scannen
 t-0cce3bfe = QR-Code des PCs scannen
@@ -1824,9 +1832,9 @@ t-483b3936 = Öffne am PC Geräte. Scanne dann hier den Code, der dort angezeigt
 # tr: Startet es nicht? Prüfe, ob der PC an ist, Audiophile offen ist und beide im selben WLAN sind.
 t-6f24c95a = Startet es nicht? Prüfe, ob der PC an ist, Audiophile offen ist und beide im selben WLAN sind.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: Der PC hat noch keine fertige Musik zum Senden. Lade dort etwas herunter und versuche es erneut.
-t-2022dd39 = Der PC hat noch keine fertige Musik zum Senden. Lade dort etwas herunter und versuche es erneut.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: Der PC hat noch keine Musik zum Senden, das ist in Ordnung: sobald dort welche ankommt, kommt sie von allein.
+t-2a366391 = Der PC hat noch keine Musik zum Senden, das ist in Ordnung: sobald dort welche ankommt, kommt sie von allein.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: Der PC hat bereits über mobile Daten geantwortet.
@@ -4276,6 +4284,10 @@ t-1a71ebec = Akustisch
 # tr: Zur Sammlung hinzufügen
 t-e069843a = Zur Sammlung hinzufügen
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Jetzt gibt es nur noch einen Ordner: {p}. Keine Datei wurde verschoben.
+t-c4dbbc7a = Jetzt gibt es nur noch einen Ordner: { $p }. Keine Datei wurde verschoben.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Zurück
 t-7f5df705 = Zurück
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Die Ordner sind wieder so, wie sie vorher waren.
+t-85c74add = Die Ordner sind wieder so, wie sie vorher waren.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: Neue Sterne werden auch in die Dateien geschrieben (FLAC, Ogg, MP3, WAV). Ältere bleiben nur in der Datenbank.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Beim Sortieren ignoriertes Wort
 t-800dd4f0 = Beim Sortieren ignoriertes Wort
+
+# pt: Pasta da coleção
+# tr: Sammlungsordner
+t-3da4a715 = Sammlungsordner
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Ordner, der nicht an die Geräte geht
@@ -5000,13 +5020,13 @@ t-9b73f133 = Das Konto ist angemeldet. Jetzt bleibt zu prüfen, ob das Netz auf 
 # tr: Das Konto ist gespeichert. Als Nächstes verbinden und prüfen, ob das Netz antwortet.
 t-d5f93e74 = Das Konto ist gespeichert. Als Nächstes verbinden und prüfen, ob das Netz antwortet.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: Der gewählte Ordner enthält keine Dateien, die andere sehen können. Wähle einen anderen oder lies ihn erneut ein.
-t-20d22c9d = Der gewählte Ordner enthält keine Dateien, die andere sehen können. Wähle einen anderen oder lies ihn erneut ein.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: Der Ordner ist gewählt. Die App muss seine Dateien noch lesen.
 t-05cfb0bc = Der Ordner ist gewählt. Die App muss seine Dateien noch lesen.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: Der Ordner ist vorerst leer, und das ist in Ordnung: Was du herunterlädst, landet darin und wird geteilt. Im Soulseek teilt jeder, was er hat.
+t-af995304 = Der Ordner ist vorerst leer, und das ist in Ordnung: Was du herunterlädst, landet darin und wird geteilt. Im Soulseek teilt jeder, was er hat.
 
 # pt: A rede respondeu às suas buscas.
 # tr: Das Netz hat auf deine Suchen geantwortet.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = Favorisiert, in deiner Bibliothek
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Wird heruntergeladen. Ist die Person beschäftigt, wartet es in ihrer Warteschlange.
 t-cf14c961 = Wird heruntergeladen. Ist die Person beschäftigt, wartet es in ihrer Warteschlange.
+
+# pt: Buscar a sugestão
+# tr: Vorschlag holen
+t-1c12756c = Vorschlag holen
 
 # pt: Buscar outra
 # tr: Andere suchen
@@ -5088,9 +5112,13 @@ t-bfeeed51 = Verbindung zum Netz…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Wähle einen Musikordner. Andere sehen nur, was darin liegt.
-t-92e363fb = Wähle einen Musikordner. Andere sehen nur, was darin liegt.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Wähle den Sammlungsordner, auch wenn er leer ist: Er wird automatisch geteilt, und andere sehen nur, was darin liegt.
+t-47dd8803 = Wähle den Sammlungsordner, auch wenn er leer ist: Er wird automatisch geteilt, und andere sehen nur, was darin liegt.
+
+# pt: Escolher a pasta da coleção
+# tr: Sammlungsordner auswählen
+t-77696d25 = Sammlungsordner auswählen
 
 # pt: Escolher outra
 # tr: Andere wählen
@@ -5160,6 +5188,14 @@ t-ddb02b96 = Nichts gefunden? Versuch nur den Künstler oder einen Teil des Tite
 # tr: Nicht nötig: Die Musik ist schon eine Datei von dir
 t-254583f4 = Nicht nötig: Die Musik ist schon eine Datei von dir
 
+# pt: Não preciso agora
+# tr: Jetzt nicht
+t-5a4239ab = Jetzt nicht
+
+# pt: Não uso celular
+# tr: Ich nutze kein Handy
+t-1ce798cb = Ich nutze kein Handy
+
 # pt: Não uso o Spotify
 # tr: Ich nutze Spotify nicht
 t-340d1b3e = Ich nutze Spotify nicht
@@ -5228,9 +5264,9 @@ t-59c589d8 = Um Musik unterwegs anzufragen oder zu empfangen, muss der PC an sei
 # tr: Gekoppelt. Tippe jetzt auf dem Handy auf Jetzt synchronisieren.
 t-84c4905a = Gekoppelt. Tippe jetzt auf dem Handy auf Jetzt synchronisieren.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Gekoppelt. Es ist noch keine Musik zum Senden fertig: Das Handy bekommt, was aus der Pipeline kommt.
-t-f3fde1f6 = Gekoppelt. Es ist noch keine Musik zum Senden fertig: Das Handy bekommt, was aus der Pipeline kommt.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Gekoppelt. Es gibt noch keine Musik zum Senden: Sobald welche da ist, empfängt das Handy sie bei der nächsten Synchronisierung automatisch.
+t-41fa01f3 = Gekoppelt. Es gibt noch keine Musik zum Senden: Sobald welche da ist, empfängt das Handy sie bei der nächsten Synchronisierung automatisch.
 
 # pt: Parear o celular
 # tr: Handy koppeln
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = Deshalb ändert sich dieselbe Suche von einem Tag zum anderen, und 
 # tr: Schalte zuerst die Pipeline ein: Sie räumt auf, was ankommt, und legt es in deine Sammlung.
 t-1c8d741f = Schalte zuerst die Pipeline ein: Sie räumt auf, was ankommt, und legt es in deine Sammlung.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Suche einen Song, den du magst, und lade eines der Ergebnisse herunter.
-t-9be7b6b7 = Suche einen Song, den du magst, und lade eines der Ergebnisse herunter.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Suche ein Lied, das dir gefällt, und lade eines der Ergebnisse herunter. Keine Idee? Probier The Slip von Nine Inch Nails: Die Band selbst hat das Album kostenlos freigegeben.
+t-63dedd6a = Suche ein Lied, das dir gefällt, und lade eines der Ergebnisse herunter. Keine Idee? Probier The Slip von Nine Inch Nails: Die Band selbst hat das Album kostenlos freigegeben.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -5300,9 +5336,9 @@ t-d7a55e28 = Eine Website erstellt eine Datei mit deinen Listen, und die App fin
 # tr: Ein Song, den die App geladen hat, wurde schon abgespielt.
 t-d3ac08c1 = Ein Song, den die App geladen hat, wurde schon abgespielt.
 
-# pt: Ver as pastas
+# pt: Ver a pasta
 # tr: Ordner anzeigen
-t-c5e8a3ba = Ordner anzeigen
+t-8ec7aae6 = Ordner anzeigen
 
 # pt: Ver na Esteira
 # tr: In der Pipeline anzeigen
@@ -5323,6 +5359,14 @@ t-21418bb7 = Geräte anzeigen
 # pt: Você compartilha {a0}.
 # tr: Du teilst {a0}.
 t-8be4fdc3 = Du teilst { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: Du hast gesagt, dass du es jetzt nicht brauchst. Wenn du willst, komm einfach hierher zurück.
+t-f6e64587 = Du hast gesagt, dass du es jetzt nicht brauchst. Wenn du willst, komm einfach hierher zurück.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: Du hast gesagt, dass du das Handy nicht mit der App nutzt. Wenn du es dir anders überlegst, komm einfach hierher zurück.
+t-60a0ab40 = Du hast gesagt, dass du das Handy nicht mit der App nutzt. Wenn du es dir anders überlegst, komm einfach hierher zurück.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: Du hast gesagt, du nutzt es nicht. Wenn du deine Meinung änderst, komm einfach hierher zurück.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = Doppelte Titel werden nicht zweimal aufgenommen
 # tr: In einer Playlist ablegen
 t-eb21abcf = In einer Playlist ablegen
 
-# pt: Adicionar outra pasta
-# tr: Weiteren Ordner hinzufügen
-t-9bda48ef = Weiteren Ordner hinzufügen
-
 # pt: Boas-vindas ao Audiophile
 # tr: Willkommen bei Audiophile
 t-350315b8 = Willkommen bei Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = AKZENT · { $a0 }
 # tr: Nach deinem Geschmack
 t-d5bf689e = Nach deinem Geschmack
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Wähle einen oder mehrere Ordner. Audiophile liest die Tags und Cover und folgt allen Änderungen darin. Du kannst das später unter Einstellungen → Sammlung ändern.
-t-d772df1d = Wähle einen oder mehrere Ordner. Audiophile liest die Tags und Cover und folgt allen Änderungen darin. Du kannst das später unter Einstellungen → Sammlung ändern.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Wähle einen einzigen Ordner, auch wenn er leer ist. Audiophile liest die Musik darin, speichert darin, was du herunterlädst, bereits sortiert, und teilt ihn im Soulseek. Du kannst ihn später unter Einstellungen → Sammlung ändern.
+t-df1ead2b = Wähle einen einzigen Ordner, auch wenn er leer ist. Audiophile liest die Musik darin, speichert darin, was du herunterlädst, bereits sortiert, und teilt ihn im Soulseek. Du kannst ihn später unter Einstellungen → Sammlung ändern.
 
 # pt: IDIOMA
 # tr: SPRACHE
@@ -6264,6 +6304,10 @@ t-b2226d04 = DESIGN
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Design und Akzentfarbe. Während ein Titel läuft, kommt die Farbe vom Cover; diese hier gilt, wenn das Cover keine Farbe hat. Alles findest du unter Einstellungen → Darstellung.
 t-dd0422d1 = Design und Akzentfarbe. Während ein Titel läuft, kommt die Farbe vom Cover; diese hier gilt, wenn das Cover keine Farbe hat. Alles findest du unter Einstellungen → Darstellung.
+
+# pt: Trocar a pasta
+# tr: Ordner wechseln
+t-a02ffebe = Ordner wechseln
 
 # pt: Um pedido
 # tr: Eine Bitte
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 Std.
 # tr: 6 Std.
 t-b07506d9 = 6 Std.
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: Die Bibliothek liest {a0} nicht mehr (die Dateien bleiben, wo sie sind)
+t-8823d62c = Die Bibliothek liest { $a0 } nicht mehr (die Dateien bleiben, wo sie sind)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: Die Bibliothek liest jetzt diesen Ordner
+t-4ff89e20 = Die Bibliothek liest jetzt diesen Ordner
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: Das große Cover; die Steuerelemente erscheinen, wenn die Maus darüber ist
 t-b2415983 = Das große Cover; die Steuerelemente erscheinen, wenn die Maus darüber ist
@@ -6824,6 +6876,10 @@ t-d71d9096 = Ordner hinzufügen…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Füge den Ordner hinzu, in dem deine Musik liegt; die App liest die Tags und baut die Sammlung auf
 t-a3775fe0 = Füge den Ordner hinzu, in dem deine Musik liegt; die App liest die Tags und baut die Sammlung auf
+
+# pt: Agora não
+# tr: Jetzt nicht
+t-800b43bc = Jetzt nicht
 
 # pt: Agora: {nome_atual}
 # tr: Aktuell: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = Klicken zum Ändern
 # tr: Spalten der Titelliste
 t-e25f6a17 = Spalten der Titelliste
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: Wie es vor dem Zusammenführen war. Es wurde keine Datei verschoben, also geht nichts verloren
+t-b7bdcd37 = Wie es vor dem Zusammenführen war. Es wurde keine Datei verschoben, also geht nichts verloren
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Wie das Gerät diesen Computer anzeigt · {nome}
 t-03cd6f83 = Wie das Gerät diesen Computer anzeigt · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = Dekodiert jede Datei vor dem Ordnen
 # tr: Leistung
 t-910686cd = Leistung
 
+# pt: Desfazer
+# tr: Rückgängig
+t-76ce2857 = Rückgängig
+
 # pt: Desfazer o último
 # tr: Letzte rückgängig machen
 t-8b59f4ba = Letzte rückgängig machen
@@ -7217,9 +7281,17 @@ t-403a53cb = Zwischen den Titeln
 # tr: Fehler
 t-f28d9b5e = Fehler
 
+# pt: Escolha a pasta da coleção
+# tr: Sammlungsordner wählen
+t-93f9f74f = Sammlungsordner wählen
+
 # pt: Escolher
 # tr: Auswählen
 t-26bb8824 = Auswählen
+
+# pt: Escolher…
+# tr: Wählen…
+t-a8394a30 = Wählen…
 
 # pt: Esconder faixas repetidas
 # tr: Doppelte Titel ausblenden
@@ -7352,6 +7424,10 @@ t-7f7a310a = Installation und Updates
 # pt: Ir até a faixa tocando
 # tr: Zum laufenden Titel springen
 t-0ae3c0d7 = Zum laufenden Titel springen
+
+# pt: Juntar
+# tr: Zusammenführen
+t-295a8351 = Zusammenführen
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB: Songtexte online herunterladen
@@ -7585,6 +7661,14 @@ t-e067294d = Prüfung nicht möglich: { $e }
 # tr: Nicotine+ meldet sich nicht mehr selbst an, diese App startet mit Windows anstelle der alten und erscheint in „Öffnen mit“. Die App startet neu
 t-7a2c4a4f = Nicotine+ meldet sich nicht mehr selbst an, diese App startet mit Windows anstelle der alten und erscheint in „Öffnen mit“. Die App startet neu
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek teilt {a0} nicht mehr
+t-01011464 = Soulseek teilt { $a0 } nicht mehr
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek teilt jetzt diesen Ordner
+t-2940a29e = Soulseek teilt jetzt diesen Ordner
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: Das Smartphone koppelt sich, fragt Alben an, steuert den Player und empfängt die fertigen
 t-7b0954da = Das Smartphone koppelt sich, fragt Alben an, steuert den Player und empfängt die fertigen
@@ -7628,6 +7712,10 @@ t-8642aa40 = Was ein Album ausmacht
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: Was aufs Handy kommt; Opus ist bei gleicher Qualität am kleinsten
 t-9dd503a4 = Was aufs Handy kommt; Opus ist bei gleicher Qualität am kleinsten
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: Was du herunterlädst, kommt hierher und nicht mehr nach {a0}
+t-8b4ac370 = Was du herunterlädst, kommt hierher und nicht mehr nach { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: Was du hier hörst, damit das Smartphone es dazuzählen kann
@@ -7684,6 +7772,10 @@ t-361b9cad = Ordnen und konvertieren
 # pt: Original
 # tr: Original
 t-a2fe7692 = Original
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Laufende Downloads verlassen {a0} und wandern in einen internen App-Ordner
+t-c49d20ba = Laufende Downloads verlassen { $a0 } und wandern in einen internen App-Ordner
 
 # pt: Ouvir os sons
 # tr: Töne anhören
@@ -8045,13 +8137,13 @@ t-955dffb5 = Ersetzt Bewegungen durch kurze Übergänge. Folgt Windows, bis du e
 # tr: Wechseln
 t-028d417a = Wechseln
 
-# pt: Trocar a pasta
-# tr: Ordner wechseln
-t-a02ffebe = Ordner wechseln
-
 # pt: Trocar os apps
 # tr: Apps wechseln
 t-cfb96a48 = Apps wechseln
+
+# pt: Trocar…
+# tr: Ändern…
+t-ea0c265a = Ändern…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Alles hier gilt sofort und wird gespeichert.
@@ -8064,6 +8156,10 @@ t-0319af46 = Alles wächst gemeinsam, zusätzlich zur Windows-Skalierung · jetz
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Alles ist schon bei der Pipeline angefragt: siehe Pipeline-Ansicht
 t-b7efc892 = Alles ist schon bei der Pipeline angefragt: siehe Pipeline-Ansicht
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Alles nutzt jetzt den Ordner {p}. Keine Datei verlässt ihren Platz, und man kann es rückgängig machen.
+t-63976daf = Alles nutzt jetzt den Ordner { $p }. Keine Datei verlässt ihren Platz, und man kann es rückgängig machen.
 
 # pt: Título e artista
 # tr: Titel und Künstler
@@ -8089,9 +8185,17 @@ t-8f3617d9 = Ein zusätzlicher Ordner in einem anderen Format (z. B. alles auch 
 # tr: Ein Genre-Ordner vor dem Künstler
 t-6f3d6a0a = Ein Genre-Ordner vor dem Künstler
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: Ein Ordner, auch wenn leer: Die App liest daraus, speichert darin, was du herunterlädst, und teilt ihn im Soulseek
+t-adcabc23 = Ein Ordner, auch wenn leer: Die App liest daraus, speichert darin, was du herunterlädst, und teilt ihn im Soulseek
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Nutzt ReplayGain-Tags, um alles in gleicher Lautstärke abzuspielen. „Pro Album“ bewahrt die Dynamik der Platte
 t-dac4143e = Nutzt ReplayGain-Tags, um alles in gleicher Lautstärke abzuspielen. „Pro Album“ bewahrt die Dynamik der Platte
+
+# pt: Usar uma pasta só para tudo
+# tr: Einen Ordner für alles verwenden
+t-3f78014b = Einen Ordner für alles verwenden
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Verwende Ctrl, Alt oder Win zusammen mit einer Taste. Esc bricht ab.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = Auf Standard zurücksetzen
 # pt: Voltar de onde parou
 # tr: Dort weitermachen, wo du aufgehört hast
 t-9d756b49 = Dort weitermachen, wo du aufgehört hast
+
+# pt: Voltar às pastas separadas
+# tr: Zurück zu getrennten Ordnern
+t-9c7eff09 = Zurück zu getrennten Ordnern
 
 # pt: Volume igual
 # tr: Gleiche Lautstärke
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } Symbole
 # tr: {e}. Die App verwendet das Standarddesign, bis du es korrigierst
 t-27e9e1a9 = { $e }. Die App verwendet das Standarddesign, bis du es korrigierst
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · empfängt, was du herunterlädst, und ist der Ordner, den Soulseek teilt
+t-2047bc87 = { $n } · empfängt, was du herunterlädst, und ist der Ordner, den Soulseek teilt
+
 # pt: {p} · desligada
 # tr: {p} · aus
 t-8c40c430 = { $p } · aus
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · Was du herunterlädst, landet hier sortiert (ändern unter Sammlung)
+t-8ea7db4b = { $p } · Was du herunterlädst, landet hier sortiert (ändern unter Sammlung)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · nicht gewählt
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = Wähle eine Quelle · { $a0 }
 # tr: Auswahlen, Quarantänen und Fehler erscheinen hier.
 t-233ada8c = Auswahlen, Quarantänen und Fehler erscheinen hier.
 
-# pt: Escolher a pasta da coleção
-# tr: Sammlungsordner auswählen
-t-77696d25 = Sammlungsordner auswählen
-
 # pt: Escolher coleção
 # tr: Sammlung auswählen
 t-2cb3e982 = Sammlung auswählen
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } Titel
 # pt: {esperando} esperando você
 # tr: {esperando} warten auf dich
 t-bd94470e = { $esperando } warten auf dich
-
-# pt: Agora não
-# tr: Jetzt nicht
-t-800b43bc = Jetzt nicht
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Zufällig. So erkenne ich, dass zwei Berichte vom selben Gerät kamen, ohne zu wissen, von wem.
@@ -9029,6 +9137,10 @@ t-6669962a = Das Soulseek-Netz ist der Weg, über den die App Musik findet und h
 # tr: Aus der Bibliothek hinzufügen
 t-c7515538 = Aus der Bibliothek hinzufügen
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Hier gibt es noch keine Musik. Lade sie über Soulseek herunter oder bring sie von Spotify mit: Alles landet im Sammlungsordner und erscheint auf diesem Bildschirm.
+t-c2d76ebb = Hier gibt es noch keine Musik. Lade sie über Soulseek herunter oder bring sie von Spotify mit: Alles landet im Sammlungsordner und erscheint auf diesem Bildschirm.
+
 # pt: Artistas da sua coleção
 # tr: Künstler in deiner Sammlung
 t-75072678 = Künstler in deiner Sammlung
@@ -9056,6 +9168,10 @@ t-77973a27 = Guten Morgen
 # pt: Chegaram há pouco
 # tr: Gerade angekommen
 t-56a4ce51 = Gerade angekommen
+
+# pt: Como começar
+# tr: So fängst du an
+t-82d9b110 = So fängst du an
 
 # pt: Continue de onde parou
 # tr: Dort weitermachen, wo du aufgehört hast
@@ -11825,9 +11941,9 @@ t-a12cab6f = Nichts wartet auf den Download
 # tr: Keiner, herunterladen
 t-f7fef35c = Keiner, herunterladen
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: Bei Soulseek kommen und gehen die Leute: Ein anderer Zeitpunkt kann klappen
-t-a7b781b5 = Bei Soulseek kommen und gehen die Leute: Ein anderer Zeitpunkt kann klappen
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: Im Soulseek ändert sich, wer online ist: Ich versuche es in einer Woche von allein noch einmal
+t-77ffcf9a = Im Soulseek ändert sich, wer online ist: Ich versuche es in einer Woche von allein noch einmal
 
 # pt: Não achadas: {a0}
 # tr: Nicht gefunden: {a0}

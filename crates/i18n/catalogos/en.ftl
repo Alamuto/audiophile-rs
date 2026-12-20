@@ -1809,6 +1809,14 @@ t-8863374c = This phone only gets what you chose.
 # tr: This phone still needs to be allowed on the PC: open Devices there.
 t-66eff14a = This phone still needs to be allowed on the PC: open Devices there.
 
+# pt: Fica para depois
+# tr: Later
+t-0126fde0 = Later
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Stays for when the PC has music: it arrives on its own at the next sync.
+t-fc329adb = Stays for when the PC has music: it arrives on its own at the next sync.
+
 # pt: Ler o QR do PC
 # tr: Scan the PC's QR
 t-0cce3bfe = Scan the PC's QR
@@ -1821,9 +1829,9 @@ t-483b3936 = On the PC, open Devices. Then scan the code shown there from here.
 # tr: Not starting? Check that the PC is on with Audiophile open, and that both are on the same Wi-Fi.
 t-6f24c95a = Not starting? Check that the PC is on with Audiophile open, and that both are on the same Wi-Fi.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: The PC has no music ready to send yet. Download something there and try again.
-t-2022dd39 = The PC has no music ready to send yet. Download something there and try again.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: The PC has no music to send yet, and that's fine: when some arrives there, it comes over on its own.
+t-2a366391 = The PC has no music to send yet, and that's fine: when some arrives there, it comes over on its own.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: The PC has already answered over mobile data.
@@ -4273,6 +4281,10 @@ t-1a71ebec = Acoustic
 # tr: Add to collection
 t-e069843a = Add to collection
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Now it's one folder only: {p}. No file moved.
+t-c4dbbc7a = Now it's one folder only: { $p }. No file moved.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4280,6 +4292,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Previous
 t-7f5df705 = Previous
+
+# pt: As pastas voltaram a ser como antes.
+# tr: The folders are back to how they were.
+t-85c74add = The folders are back to how they were.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: New ratings also go into the files (FLAC, Ogg, MP3, WAV). Old ones stay only in the database.
@@ -4548,6 +4564,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Word ignored when sorting
 t-800dd4f0 = Word ignored when sorting
+
+# pt: Pasta da coleção
+# tr: Collection folder
+t-3da4a715 = Collection folder
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Folder that doesn't go to devices
@@ -4997,13 +5017,13 @@ t-9b73f133 = The account got in. Now let's see if the network answers searches.
 # tr: The account is saved. Next: connect and see if the network answers.
 t-d5f93e74 = The account is saved. Next: connect and see if the network answers.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: The folder you chose has no files others can see. Choose another one, or scan it again.
-t-20d22c9d = The folder you chose has no files others can see. Choose another one, or scan it again.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: The folder is chosen. The app still has to read its files.
 t-05cfb0bc = The folder is chosen. The app still has to read its files.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: The folder is empty for now, and that's fine: whatever you download goes into it and gets shared. On Soulseek, everyone shares what they have.
+t-af995304 = The folder is empty for now, and that's fine: whatever you download goes into it and gets shared. On Soulseek, everyone shares what they have.
 
 # pt: A rede respondeu às suas buscas.
 # tr: The network answered your searches.
@@ -5020,6 +5040,10 @@ t-5f646ea1 = Loved, in your library
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Downloading. If the person is busy, it waits its turn in their queue.
 t-cf14c961 = Downloading. If the person is busy, it waits its turn in their queue.
+
+# pt: Buscar a sugestão
+# tr: Get suggestion
+t-1c12756c = Get suggestion
 
 # pt: Buscar outra
 # tr: Search for another
@@ -5085,9 +5109,13 @@ t-bfeeed51 = Joining the network…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Choose a music folder. Others only see what's inside it.
-t-92e363fb = Choose a music folder. Others only see what's inside it.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Choose the collection folder, even if empty: it's shared on its own, and others see only what's inside it.
+t-47dd8803 = Choose the collection folder, even if empty: it's shared on its own, and others see only what's inside it.
+
+# pt: Escolher a pasta da coleção
+# tr: Choose the collection folder
+t-77696d25 = Choose the collection folder
 
 # pt: Escolher outra
 # tr: Choose another
@@ -5157,6 +5185,14 @@ t-ddb02b96 = Nothing found? Try just the artist, or only part of the title. On t
 # tr: Not needed: the music is already a file of yours
 t-254583f4 = Not needed: the music is already a file of yours
 
+# pt: Não preciso agora
+# tr: Not now
+t-5a4239ab = Not now
+
+# pt: Não uso celular
+# tr: I don't use a phone
+t-1ce798cb = I don't use a phone
+
 # pt: Não uso o Spotify
 # tr: I don't use Spotify
 t-340d1b3e = I don't use Spotify
@@ -5225,9 +5261,9 @@ t-59c589d8 = To request or receive music away from home, the PC has to be on, wi
 # tr: Paired. Now, on the phone, tap Sync now.
 t-84c4905a = Paired. Now, on the phone, tap Sync now.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Paired. There's no music ready to send yet: the phone gets what comes out of the Pipeline.
-t-f3fde1f6 = Paired. There's no music ready to send yet: the phone gets what comes out of the Pipeline.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Paired. There's no music to send yet: when some arrives, the phone gets it on its own at the next sync.
+t-41fa01f3 = Paired. There's no music to send yet: when some arrives, the phone gets it on its own at the next sync.
 
 # pt: Parear o celular
 # tr: Pair your phone
@@ -5249,9 +5285,9 @@ t-c2bc0e3d = That's why the same search changes from one day to the next, and wh
 # tr: First turn on the Pipeline: it tidies up what arrives and puts it in your collection.
 t-1c8d741f = First turn on the Pipeline: it tidies up what arrives and puts it in your collection.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Search for a song you like and download one of the results.
-t-9be7b6b7 = Search for a song you like and download one of the results.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Find a song you like and download one of the results. No idea? Try The Slip, by Nine Inch Nails: the band itself released the album for free.
+t-63dedd6a = Find a song you like and download one of the results. No idea? Try The Slip, by Nine Inch Nails: the band itself released the album for free.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -5297,9 +5333,9 @@ t-d7a55e28 = A website creates a file with your lists, and the app finds it by i
 # tr: A song downloaded by the app has already played.
 t-d3ac08c1 = A song downloaded by the app has already played.
 
-# pt: Ver as pastas
-# tr: See the folders
-t-c5e8a3ba = See the folders
+# pt: Ver a pasta
+# tr: See the folder
+t-8ec7aae6 = See the folder
 
 # pt: Ver na Esteira
 # tr: See in the Pipeline
@@ -5320,6 +5356,14 @@ t-21418bb7 = See the devices
 # pt: Você compartilha {a0}.
 # tr: You're sharing {a0}.
 t-8be4fdc3 = You're sharing { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: You said you don't need it now. Whenever you want, just come back here.
+t-f6e64587 = You said you don't need it now. Whenever you want, just come back here.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: You said you don't use the phone with the app. If you change your mind, just come back here.
+t-60a0ab40 = You said you don't use the phone with the app. If you change your mind, just come back here.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: You said you don't use it. If you change your mind, just come back here.
@@ -6202,10 +6246,6 @@ t-bf2cbd00 = Duplicate tracks don't go in twice
 # tr: Drop on a playlist
 t-eb21abcf = Drop on a playlist
 
-# pt: Adicionar outra pasta
-# tr: Add another folder
-t-9bda48ef = Add another folder
-
 # pt: Boas-vindas ao Audiophile
 # tr: Welcome to Audiophile
 t-350315b8 = Welcome to Audiophile
@@ -6226,9 +6266,9 @@ t-89f5f1fb = ACCENT · { $a0 }
 # tr: Your way
 t-d5bf689e = Your way
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Pick one or more folders. Audiophile reads the tags and covers and keeps up with whatever changes in them. You can change this later in Settings → Collection.
-t-d772df1d = Pick one or more folders. Audiophile reads the tags and covers and keeps up with whatever changes in them. You can change this later in Settings → Collection.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Choose a single folder, even if empty. Audiophile reads the music in it, keeps what you download in it already organized, and shares it on Soulseek. You can change it later in Settings → Collection.
+t-df1ead2b = Choose a single folder, even if empty. Audiophile reads the music in it, keeps what you download in it already organized, and shares it on Soulseek. You can change it later in Settings → Collection.
 
 # pt: IDIOMA
 # tr: LANGUAGE
@@ -6261,6 +6301,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Theme and accent color. With a song playing, the color comes from the cover; this one applies when the cover has no color. Everything is in Settings → Appearance.
 t-dd0422d1 = Theme and accent color. With a song playing, the color comes from the cover; this one applies when the cover has no color. Everything is in Settings → Appearance.
+
+# pt: Trocar a pasta
+# tr: Change folder
+t-a02ffebe = Change folder
 
 # pt: Um pedido
 # tr: A request
@@ -6746,6 +6790,14 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: The library stops reading {a0} (the files stay where they are)
+t-8823d62c = The library stops reading { $a0 } (the files stay where they are)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: The library now reads this folder
+t-4ff89e20 = The library now reads this folder
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: The big cover; the controls appear when the mouse is over it
 t-b2415983 = The big cover; the controls appear when the mouse is over it
@@ -6821,6 +6873,10 @@ t-d71d9096 = Add folder…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Add the folder where your music lives; the app reads the tags and builds the collection
 t-a3775fe0 = Add the folder where your music lives; the app reads the tags and builds the collection
+
+# pt: Agora não
+# tr: Not now
+t-800b43bc = Not now
 
 # pt: Agora: {nome_atual}
 # tr: Now: {nome_atual}
@@ -7034,6 +7090,10 @@ t-93d79a3b = Click to change
 # tr: Track list columns
 t-e25f6a17 = Track list columns
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: As it was before merging. No file was moved, so nothing is lost
+t-b7bdcd37 = As it was before merging. No file was moved, so nothing is lost
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: How the device shows this computer · {nome}
 t-03cd6f83 = How the device shows this computer · { $nome }
@@ -7142,6 +7202,10 @@ t-4e967ac3 = Decodes each file before organizing
 # tr: Performance
 t-910686cd = Performance
 
+# pt: Desfazer
+# tr: Undo
+t-76ce2857 = Undo
+
 # pt: Desfazer o último
 # tr: Undo the last one
 t-8b59f4ba = Undo the last one
@@ -7214,9 +7278,17 @@ t-403a53cb = Between tracks
 # tr: Errors
 t-f28d9b5e = Errors
 
+# pt: Escolha a pasta da coleção
+# tr: Choose the collection folder
+t-93f9f74f = Choose the collection folder
+
 # pt: Escolher
 # tr: Choose
 t-26bb8824 = Choose
+
+# pt: Escolher…
+# tr: Choose…
+t-a8394a30 = Choose…
 
 # pt: Esconder faixas repetidas
 # tr: Hide duplicate tracks
@@ -7349,6 +7421,10 @@ t-7f7a310a = Installation and updates
 # pt: Ir até a faixa tocando
 # tr: Go to the playing track
 t-0ae3c0d7 = Go to the playing track
+
+# pt: Juntar
+# tr: Merge
+t-295a8351 = Merge
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB download lyrics online
@@ -7582,6 +7658,14 @@ t-e067294d = Couldn't check: { $e }
 # tr: Nicotine+ stops signing in by itself, this app starts with Windows instead of the old one and joins "Open with". The app restarts
 t-7a2c4a4f = Nicotine+ stops signing in by itself, this app starts with Windows instead of the old one and joins "Open with". The app restarts
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek stops sharing {a0}
+t-01011464 = Soulseek stops sharing { $a0 }
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek now shares this folder
+t-2940a29e = Soulseek now shares this folder
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: The phone pairs, requests albums, controls the player and receives the ready ones
 t-7b0954da = The phone pairs, requests albums, controls the player and receives the ready ones
@@ -7625,6 +7709,10 @@ t-8642aa40 = What makes an album
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: What goes to the phone; Opus is the smallest at the same quality
 t-9dd503a4 = What goes to the phone; Opus is the smallest at the same quality
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: Whatever you download arrives here, and no longer in {a0}
+t-8b4ac370 = Whatever you download arrives here, and no longer in { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: What you listen to here, for the phone to add up
@@ -7681,6 +7769,10 @@ t-361b9cad = Organize and convert
 # pt: Original
 # tr: Original
 t-a2fe7692 = Original
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Downloads in progress leave {a0} and move to an internal app folder
+t-c49d20ba = Downloads in progress leave { $a0 } and move to an internal app folder
 
 # pt: Ouvir os sons
 # tr: Hear the sounds
@@ -8042,13 +8134,13 @@ t-955dffb5 = Swaps movement for short transitions. Follows Windows until you cha
 # tr: Change
 t-028d417a = Change
 
-# pt: Trocar a pasta
-# tr: Change folder
-t-a02ffebe = Change folder
-
 # pt: Trocar os apps
 # tr: Switch the apps
 t-cfb96a48 = Switch the apps
+
+# pt: Trocar…
+# tr: Change…
+t-ea0c265a = Change…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Everything here applies right away and is saved.
@@ -8061,6 +8153,10 @@ t-0319af46 = Everything grows together, on top of the Windows scaling · now { $
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Everything has been requested from the pipeline: follow it on the Pipeline screen
 t-b7efc892 = Everything has been requested from the pipeline: follow it on the Pipeline screen
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Everything now uses the folder {p}. No file leaves its place, and you can undo it.
+t-63976daf = Everything now uses the folder { $p }. No file leaves its place, and you can undo it.
 
 # pt: Título e artista
 # tr: Title and artist
@@ -8086,9 +8182,17 @@ t-8f3617d9 = One more folder, in another format (e.g. everything also in MP3, wh
 # tr: A genre folder before the artist
 t-6f3d6a0a = A genre folder before the artist
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: One folder only, even if empty: the app reads from it, keeps what you download in it and shares it on Soulseek
+t-adcabc23 = One folder only, even if empty: the app reads from it, keeps what you download in it and shares it on Soulseek
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Uses ReplayGain tags to play everything at the same volume. By album keeps the record's dynamics
 t-dac4143e = Uses ReplayGain tags to play everything at the same volume. By album keeps the record's dynamics
+
+# pt: Usar uma pasta só para tudo
+# tr: Use one folder for everything
+t-3f78014b = Use one folder for everything
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Use Ctrl, Alt or Win together with a key. Esc cancels.
@@ -8141,6 +8245,10 @@ t-8810f8d9 = Reset to defaults
 # pt: Voltar de onde parou
 # tr: Resume where you left off
 t-9d756b49 = Resume where you left off
+
+# pt: Voltar às pastas separadas
+# tr: Go back to separate folders
+t-9c7eff09 = Go back to separate folders
 
 # pt: Volume igual
 # tr: Volume leveling
@@ -8266,9 +8374,17 @@ t-ed3e8ed2 = { $a0 } icons
 # tr: {e}. The app is using the default theme until you fix it
 t-27e9e1a9 = { $e }. The app is using the default theme until you fix it
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · receives what you download and is the one Soulseek shares
+t-2047bc87 = { $n } · receives what you download and is the one Soulseek shares
+
 # pt: {p} · desligada
 # tr: {p} · off
 t-8c40c430 = { $p } · off
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · what you download arrives organized here (change it in Collection)
+t-8ea7db4b = { $p } · what you download arrives organized here (change it in Collection)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · not chosen
@@ -8510,10 +8626,6 @@ t-d5e9b3d5 = Choose a source · { $a0 }
 # tr: Choices, quarantines and errors show up here.
 t-233ada8c = Choices, quarantines and errors show up here.
 
-# pt: Escolher a pasta da coleção
-# tr: Choose the collection folder
-t-77696d25 = Choose the collection folder
-
 # pt: Escolher coleção
 # tr: Choose collection
 t-2cb3e982 = Choose collection
@@ -8681,10 +8793,6 @@ t-eed181eb = { $a0 }/{ $a1 } tracks
 # pt: {esperando} esperando você
 # tr: {esperando} waiting for you
 t-bd94470e = { $esperando } waiting for you
-
-# pt: Agora não
-# tr: Not now
-t-800b43bc = Not now
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Random. It lets me know that two reports came from the same place, without knowing whose they are
@@ -9026,6 +9134,10 @@ t-6669962a = The Soulseek network is where the app finds and downloads music.
 # tr: Add from library
 t-c7515538 = Add from library
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: There's no music here yet. Download from Soulseek or bring some from Spotify: everything arrives in the collection folder and shows up on this screen.
+t-c2d76ebb = There's no music here yet. Download from Soulseek or bring some from Spotify: everything arrives in the collection folder and shows up on this screen.
+
 # pt: Artistas da sua coleção
 # tr: Artists in your collection
 t-75072678 = Artists in your collection
@@ -9053,6 +9165,10 @@ t-77973a27 = Good morning
 # pt: Chegaram há pouco
 # tr: Just arrived
 t-56a4ce51 = Just arrived
+
+# pt: Como começar
+# tr: Getting started
+t-82d9b110 = Getting started
 
 # pt: Continue de onde parou
 # tr: Pick up where you left off
@@ -11822,9 +11938,9 @@ t-a12cab6f = Nothing waiting to download
 # tr: None, download it
 t-f7fef35c = None, download it
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: People on Soulseek come and go: it may work at another time
-t-a7b781b5 = People on Soulseek come and go: it may work at another time
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: On Soulseek, who is online changes: I'll try again on my own in a week
+t-77ffcf9a = On Soulseek, who is online changes: I'll try again on my own in a week
 
 # pt: Não achadas: {a0}
 # tr: Not found: {a0}

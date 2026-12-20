@@ -1812,6 +1812,14 @@ t-8863374c = Този телефон получава само това, кое�
 # tr: Трябва още да разрешиш този телефон на компютъра: отвори Устройства там.
 t-66eff14a = Трябва още да разрешиш този телефон на компютъра: отвори Устройства там.
 
+# pt: Fica para depois
+# tr: Оставете за по-късно
+t-0126fde0 = Оставете за по-късно
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Остава за по-късно, когато PC-то има музика: тя ще дойде сама при следващото синхронизиране.
+t-fc329adb = Остава за по-късно, когато PC-то има музика: тя ще дойде сама при следващото синхронизиране.
+
 # pt: Ler o QR do PC
 # tr: Сканирай QR кода на PC
 t-0cce3bfe = Сканирай QR кода на PC
@@ -1824,9 +1832,9 @@ t-483b3936 = На компютъра отвори Устройства. Посл
 # tr: Не стартира? Провери дали компютърът е включен, с отворен Audiophile, и дали и двете са в една Wi-Fi мрежа.
 t-6f24c95a = Не стартира? Провери дали компютърът е включен, с отворен Audiophile, и дали и двете са в една Wi-Fi мрежа.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: Компютърът още няма готова музика за изпращане. Изтегли нещо там и опитай пак.
-t-2022dd39 = Компютърът още няма готова музика за изпращане. Изтегли нещо там и опитай пак.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: PC-то още няма музика за изпращане и това е нормално: когато там се появи такава, тя ще дойде сама.
+t-2a366391 = PC-то още няма музика за изпращане и това е нормално: когато там се появи такава, тя ще дойде сама.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: Компютърът вече отговори през мобилни данни.
@@ -4276,6 +4284,10 @@ t-1a71ebec = Акустична
 # tr: Добави към колекцията
 t-e069843a = Добави към колекцията
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Сега е само една папка: {p}. Никой файл не е преместен.
+t-c4dbbc7a = Сега е само една папка: { $p }. Никой файл не е преместен.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Предишна
 t-7f5df705 = Предишна
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Папките са отново такива, каквито бяха.
+t-85c74add = Папките са отново такива, каквито бяха.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: Следващите звезди се записват и във файловете (FLAC, Ogg, MP3, WAV). Старите остават само в базата.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Дума, пренебрегвана при сортиране
 t-800dd4f0 = Дума, пренебрегвана при сортиране
+
+# pt: Pasta da coleção
+# tr: Папка на колекцията
+t-3da4a715 = Папка на колекцията
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Папка, която не отива към устройствата
@@ -5000,13 +5020,13 @@ t-9b73f133 = Акаунтът влезе. Остава да видим дали 
 # tr: Акаунтът е запазен. Остава да се свържеш и да видиш дали мрежата отговаря.
 t-d5f93e74 = Акаунтът е запазен. Остава да се свържеш и да видиш дали мрежата отговаря.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: Избраната папка няма файлове, които другите да виждат. Избери друга или сканирай отново.
-t-20d22c9d = Избраната папка няма файлове, които другите да виждат. Избери друга или сканирай отново.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: Папката е избрана. Остава приложението да прочете файловете ѝ.
 t-05cfb0bc = Папката е избрана. Остава приложението да прочете файловете ѝ.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: Папката засега е празна и това е наред: каквото свалите, ще влезе в нея и ще бъде споделено. В Soulseek всеки споделя каквото има.
+t-af995304 = Папката засега е празна и това е наред: каквото свалите, ще влезе в нея и ще бъде споделено. В Soulseek всеки споделя каквото има.
 
 # pt: A rede respondeu às suas buscas.
 # tr: Мрежата отговори на твоите търсения.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = Харесано в библиотеката ти
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Изтегля се. Ако човекът е зает, чака реда си в неговата опашка.
 t-cf14c961 = Изтегля се. Ако човекът е зает, чака реда си в неговата опашка.
+
+# pt: Buscar a sugestão
+# tr: Вземи предложението
+t-1c12756c = Вземи предложението
 
 # pt: Buscar outra
 # tr: Търси друга
@@ -5088,9 +5112,13 @@ t-bfeeed51 = Влизане в мрежата…
 # tr: Еквалайзер
 t-cfd3613c = Еквалайзер
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Избери музикална папка. Другите виждат само това, което е в нея.
-t-92e363fb = Избери музикална папка. Другите виждат само това, което е в нея.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Изберете папката на колекцията, дори и празна: тя се споделя сама, а другите виждат само това, което е в нея.
+t-47dd8803 = Изберете папката на колекцията, дори и празна: тя се споделя сама, а другите виждат само това, което е в нея.
+
+# pt: Escolher a pasta da coleção
+# tr: Избор на папка на колекцията
+t-77696d25 = Избор на папка на колекцията
 
 # pt: Escolher outra
 # tr: Избери друга
@@ -5160,6 +5188,14 @@ t-ddb02b96 = Не намери? Опитай само изпълнителя и�
 # tr: Не е нужно: песента вече е твой файл
 t-254583f4 = Не е нужно: песента вече е твой файл
 
+# pt: Não preciso agora
+# tr: Не сега
+t-5a4239ab = Не сега
+
+# pt: Não uso celular
+# tr: Не използвам телефон
+t-1ce798cb = Не използвам телефон
+
 # pt: Não uso o Spotify
 # tr: Не ползвам Spotify
 t-340d1b3e = Не ползвам Spotify
@@ -5228,9 +5264,9 @@ t-59c589d8 = За да заявиш или получиш музика дале�
 # tr: Сдвоено. Сега, в телефона, докосни Синхронизирай сега.
 t-84c4905a = Сдвоено. Сега, в телефона, докосни Синхронизирай сега.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Сдвоено. Още няма готова музика за изпращане: телефонът получава каквото излезе от Конвейера.
-t-f3fde1f6 = Сдвоено. Още няма готова музика за изпращане: телефонът получава каквото излезе от Конвейера.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Сдвоено. Още няма музика за изпращане: когато се появи, телефонът ще я получи сам при следващото синхронизиране.
+t-41fa01f3 = Сдвоено. Още няма музика за изпращане: когато се появи, телефонът ще я получи сам при следващото синхронизиране.
 
 # pt: Parear o celular
 # tr: Сдвои телефона
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = Затова същото търсене се променя от �
 # tr: Първо включи Конвейера: той подрежда какво пристига и го слага в твоята колекция.
 t-1c8d741f = Първо включи Конвейера: той подрежда какво пристига и го слага в твоята колекция.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Потърси песен, която харесваш, и изтегли един от резултатите.
-t-9be7b6b7 = Потърси песен, която харесваш, и изтегли един от резултатите.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Потърсете песен, която харесвате, и свалете някой от резултатите. Нямате идея? Пробвайте The Slip от Nine Inch Nails: самата група пусна албума безплатно.
+t-63dedd6a = Потърсете песен, която харесвате, и свалете някой от резултатите. Нямате идея? Пробвайте The Slip от Nine Inch Nails: самата група пусна албума безплатно.
 
 # pt: Retrospectiva
 # tr: Годишен обзор
@@ -5300,9 +5336,9 @@ t-d7a55e28 = Един сайт създава файл със списъците
 # tr: Песен, изтеглена от приложението, вече е пусната.
 t-d3ac08c1 = Песен, изтеглена от приложението, вече е пусната.
 
-# pt: Ver as pastas
-# tr: Виж папките
-t-c5e8a3ba = Виж папките
+# pt: Ver a pasta
+# tr: Виж папката
+t-8ec7aae6 = Виж папката
 
 # pt: Ver na Esteira
 # tr: Виж в Конвейера
@@ -5323,6 +5359,14 @@ t-21418bb7 = Виж устройствата
 # pt: Você compartilha {a0}.
 # tr: Споделяш {a0}.
 t-8be4fdc3 = Споделяш { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: Казахте, че засега не ви е нужно. Когато поискате, просто се върнете тук.
+t-f6e64587 = Казахте, че засега не ви е нужно. Когато поискате, просто се върнете тук.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: Казахте, че не използвате телефона с приложението. Ако си промените мнението, просто се върнете тук.
+t-60a0ab40 = Казахте, че не използвате телефона с приложението. Ако си промените мнението, просто се върнете тук.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: Каза, че не го ползваш. Ако си промениш мнението, просто се върни тук.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = Повтарящите се песни не влизат два п�
 # tr: Пуснете върху плейлист
 t-eb21abcf = Пуснете върху плейлист
 
-# pt: Adicionar outra pasta
-# tr: Добави друга папка
-t-9bda48ef = Добави друга папка
-
 # pt: Boas-vindas ao Audiophile
 # tr: Добре дошли в Audiophile
 t-350315b8 = Добре дошли в Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = АКЦЕНТ · { $a0 }
 # tr: По ваш вкус
 t-d5bf689e = По ваш вкус
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Изберете една или повече папки. Audiophile чете таговете и кориците и следи какво се променя в тях. Можете да го смените по-късно в Настройки → Колекция.
-t-d772df1d = Изберете една или повече папки. Audiophile чете таговете и кориците и следи какво се променя в тях. Можете да го смените по-късно в Настройки → Колекция.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Изберете една папка, дори и празна. Audiophile чете музиката в нея, пази там свалените неща, вече подредени, и я споделя в Soulseek. По-късно можете да я смените в Настройки → Колекция.
+t-df1ead2b = Изберете една папка, дори и празна. Audiophile чете музиката в нея, пази там свалените неща, вече подредени, и я споделя в Soulseek. По-късно можете да я смените в Настройки → Колекция.
 
 # pt: IDIOMA
 # tr: ЕЗИК
@@ -6264,6 +6304,10 @@ t-b2226d04 = ТЕМА
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
 t-dd0422d1 = Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
+
+# pt: Trocar a pasta
+# tr: Смени папката
+t-a02ffebe = Смени папката
 
 # pt: Um pedido
 # tr: Молба
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 ч
 # tr: 6 ч
 t-b07506d9 = 6 ч
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: Библиотеката спира да чете {a0} (файловете остават там, където са)
+t-8823d62c = Библиотеката спира да чете { $a0 } (файловете остават там, където са)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: Библиотеката започва да чете тази папка
+t-4ff89e20 = Библиотеката започва да чете тази папка
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: Голямата корица; контролите се появяват, когато мишката е върху нея
 t-b2415983 = Голямата корица; контролите се появяват, когато мишката е върху нея
@@ -6824,6 +6876,10 @@ t-d71d9096 = Добави папка…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Добавете папката, където е вашата музика; приложението чете таговете и изгражда колекцията
 t-a3775fe0 = Добавете папката, където е вашата музика; приложението чете таговете и изгражда колекцията
+
+# pt: Agora não
+# tr: Не сега
+t-800b43bc = Не сега
 
 # pt: Agora: {nome_atual}
 # tr: Сега: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = Щракнете, за да смените
 # tr: Колони на списъка с песни
 t-e25f6a17 = Колони на списъка с песни
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: Както беше преди обединяването. Никой файл не е преместен, така че нищо не се губи
+t-b7bdcd37 = Както беше преди обединяването. Никой файл не е преместен, така че нищо не се губи
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Как устройството показва този компютър · {nome}
 t-03cd6f83 = Как устройството показва този компютър · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = Декодира всеки файл преди подреждан�
 # tr: Производителност
 t-910686cd = Производителност
 
+# pt: Desfazer
+# tr: Отмени
+t-76ce2857 = Отмени
+
 # pt: Desfazer o último
 # tr: Отмени последното
 t-8b59f4ba = Отмени последното
@@ -7217,9 +7281,17 @@ t-403a53cb = Между песните
 # tr: Грешки
 t-f28d9b5e = Грешки
 
+# pt: Escolha a pasta da coleção
+# tr: Изберете папката на колекцията
+t-93f9f74f = Изберете папката на колекцията
+
 # pt: Escolher
 # tr: Избери
 t-26bb8824 = Избери
+
+# pt: Escolher…
+# tr: Избери…
+t-a8394a30 = Избери…
 
 # pt: Esconder faixas repetidas
 # tr: Скриване на повтарящите се песни
@@ -7352,6 +7424,10 @@ t-7f7a310a = Инсталиране и актуализации
 # pt: Ir até a faixa tocando
 # tr: Към свирещата песен
 t-0ae3c0d7 = Към свирещата песен
+
+# pt: Juntar
+# tr: Обедини
+t-295a8351 = Обедини
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB: изтегляне на текстове онлайн
@@ -7585,6 +7661,14 @@ t-e067294d = Не можа да се провери: { $e }
 # tr: Nicotine+ спира да влиза сам, това приложение стартира с Windows вместо старото и се добавя към „Отваряне с“. Приложението се рестартира
 t-7a2c4a4f = Nicotine+ спира да влиза сам, това приложение стартира с Windows вместо старото и се добавя към „Отваряне с“. Приложението се рестартира
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek спира да споделя {a0}
+t-01011464 = Soulseek спира да споделя { $a0 }
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek започва да споделя тази папка
+t-2940a29e = Soulseek започва да споделя тази папка
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: Телефонът се сдвоява, поръчва албуми, управлява плейъра и получава готовите
 t-7b0954da = Телефонът се сдвоява, поръчва албуми, управлява плейъра и получава готовите
@@ -7628,6 +7712,10 @@ t-8642aa40 = Какво образува албум
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: Какво отива в телефона; Opus е най-малък при същото качество
 t-9dd503a4 = Какво отива в телефона; Opus е най-малък при същото качество
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: Всичко, което свалите, идва тук, а не вече в {a0}
+t-8b4ac370 = Всичко, което свалите, идва тук, а не вече в { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: Какво слушате тук, за да го добави телефонът
@@ -7684,6 +7772,10 @@ t-361b9cad = Подреждане и конвертиране
 # pt: Original
 # tr: Оригинал
 t-a2fe7692 = Оригинал
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Свалянията в ход излизат от {a0} и отиват в една вътрешна папка на приложението
+t-c49d20ba = Свалянията в ход излизат от { $a0 } и отиват в една вътрешна папка на приложението
 
 # pt: Ouvir os sons
 # tr: Чуй звуците
@@ -8045,13 +8137,13 @@ t-955dffb5 = Заменя движението с кратки преходи. �
 # tr: Смени
 t-028d417a = Смени
 
-# pt: Trocar a pasta
-# tr: Смени папката
-t-a02ffebe = Смени папката
-
 # pt: Trocar os apps
 # tr: Смяна на приложенията
 t-cfb96a48 = Смяна на приложенията
+
+# pt: Trocar…
+# tr: Смени…
+t-ea0c265a = Смени…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Всичко тук важи веднага и се запазва.
@@ -8064,6 +8156,10 @@ t-0319af46 = Всичко расте заедно, над мащаба на Wind
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Всичко вече е поискано от конвейера: следете на екрана Конвейер
 t-b7efc892 = Всичко вече е поискано от конвейера: следете на екрана Конвейер
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Всичко вече използва папката {p}. Никой файл не се мести и може да се отмени.
+t-63976daf = Всичко вече използва папката { $p }. Никой файл не се мести и може да се отмени.
 
 # pt: Título e artista
 # tr: Заглавие и изпълнител
@@ -8089,9 +8185,17 @@ t-8f3617d9 = Още една папка, в друг формат (напр. в�
 # tr: Папка с жанр преди изпълнителя
 t-6f3d6a0a = Папка с жанр преди изпълнителя
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: Една папка, дори и празна: приложението чете от нея, пази там свалените неща и я споделя в Soulseek
+t-adcabc23 = Една папка, дори и празна: приложението чете от нея, пази там свалените неща и я споделя в Soulseek
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Използва таговете на ReplayGain, за да пуска всичко с една и съща сила на звука. По албум запазва динамиката на диска
 t-dac4143e = Използва таговете на ReplayGain, за да пуска всичко с една и съща сила на звука. По албум запазва динамиката на диска
+
+# pt: Usar uma pasta só para tudo
+# tr: Използване на една папка за всичко
+t-3f78014b = Използване на една папка за всичко
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Използвайте Ctrl, Alt или Win заедно с клавиш. Esc отказва.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = Връщане към стандартните
 # pt: Voltar de onde parou
 # tr: Продължи от мястото, където спряхте
 t-9d756b49 = Продължи от мястото, където спряхте
+
+# pt: Voltar às pastas separadas
+# tr: Връщане към отделните папки
+t-9c7eff09 = Връщане към отделните папки
 
 # pt: Volume igual
 # tr: Изравняване на звука
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } икони
 # tr: {e}. Приложението използва стандартната тема, докато не поправите
 t-27e9e1a9 = { $e }. Приложението използва стандартната тема, докато не поправите
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · получава свалените неща и е тази, която Soulseek споделя
+t-2047bc87 = { $n } · получава свалените неща и е тази, която Soulseek споделя
+
 # pt: {p} · desligada
 # tr: {p} · изключено
 t-8c40c430 = { $p } · изключено
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · свалените неща идват тук подредени (смени в Колекция)
+t-8ea7db4b = { $p } · свалените неща идват тук подредени (смени в Колекция)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · не е избрано
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = Изберете източник · { $a0 }
 # tr: Изборите, карантините и грешките се показват тук.
 t-233ada8c = Изборите, карантините и грешките се показват тук.
 
-# pt: Escolher a pasta da coleção
-# tr: Избор на папка на колекцията
-t-77696d25 = Избор на папка на колекцията
-
 # pt: Escolher coleção
 # tr: Избор на колекция
 t-2cb3e982 = Избор на колекция
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } песни
 # pt: {esperando} esperando você
 # tr: {esperando} ви чакат
 t-bd94470e = { $esperando } ви чакат
-
-# pt: Agora não
-# tr: Не сега
-t-800b43bc = Не сега
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Случаен. Показва ми, че два доклада са дошли от едно и също място, без да знам чии са.
@@ -9029,6 +9137,10 @@ t-6669962a = Мрежата Soulseek е мястото, където прило�
 # tr: Добави от библиотеката
 t-c7515538 = Добави от библиотеката
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Още няма музика тук. Свалете от Soulseek или донесете от Spotify: всичко стига в папката на колекцията и се показва на този екран.
+t-c2d76ebb = Още няма музика тук. Свалете от Soulseek или донесете от Spotify: всичко стига в папката на колекцията и се показва на този екран.
+
 # pt: Artistas da sua coleção
 # tr: Изпълнители от вашата колекция
 t-75072678 = Изпълнители от вашата колекция
@@ -9056,6 +9168,10 @@ t-77973a27 = Добро утро
 # pt: Chegaram há pouco
 # tr: Пристигнали наскоро
 t-56a4ce51 = Пристигнали наскоро
+
+# pt: Como começar
+# tr: Как да започнете
+t-82d9b110 = Как да започнете
 
 # pt: Continue de onde parou
 # tr: Продължете от мястото, където спряхте
@@ -11825,9 +11941,9 @@ t-a12cab6f = Нищо не чака за сваляне
 # tr: Нито една, свали
 t-f7fef35c = Нито една, свали
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: В Soulseek хората идват и си отиват: друг път може да се получи
-t-a7b781b5 = В Soulseek хората идват и си отиват: друг път може да се получи
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: В Soulseek се сменя кой е на линия: ще опитам отново сам след една седмица
+t-77ffcf9a = В Soulseek се сменя кой е на линия: ще опитам отново сам след една седмица
 
 # pt: Não achadas: {a0}
 # tr: Не са намерени: {a0}

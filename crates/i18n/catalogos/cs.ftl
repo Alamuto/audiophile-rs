@@ -1812,6 +1812,14 @@ t-8863374c = Tento telefon dostane jen to, co jste vybrali.
 # tr: Ještě je potřeba povolit tento telefon v PC: otevřete tam Zařízení.
 t-66eff14a = Ještě je potřeba povolit tento telefon v PC: otevřete tam Zařízení.
 
+# pt: Fica para depois
+# tr: Nechat na později
+t-0126fde0 = Nechat na později
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Počká, až bude mít PC hudbu: při další synchronizaci přijde samo.
+t-fc329adb = Počká, až bude mít PC hudbu: při další synchronizaci přijde samo.
+
 # pt: Ler o QR do PC
 # tr: Naskenovat QR kód z PC
 t-0cce3bfe = Naskenovat QR kód z PC
@@ -1824,9 +1832,9 @@ t-483b3936 = V PC otevřete Zařízení. Potom odsud načtěte kód, který se t
 # tr: Nezačíná to? Zkontrolujte, zda je PC zapnuté s otevřeným Audiophile a zda jsou obě zařízení ve stejné Wi-Fi.
 t-6f24c95a = Nezačíná to? Zkontrolujte, zda je PC zapnuté s otevřeným Audiophile a zda jsou obě zařízení ve stejné Wi-Fi.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: PC zatím nemá hudbu připravenou k odeslání. Stáhněte tam něco a zkuste to znovu.
-t-2022dd39 = PC zatím nemá hudbu připravenou k odeslání. Stáhněte tam něco a zkuste to znovu.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: PC zatím nemá žádnou hudbu k odeslání, a nic se neděje: jakmile nějaká dorazí, přijde sama.
+t-2a366391 = PC zatím nemá žádnou hudbu k odeslání, a nic se neděje: jakmile nějaká dorazí, přijde sama.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: PC už odpovědělo přes mobilní data.
@@ -4276,6 +4284,10 @@ t-1a71ebec = Akustická
 # tr: Přidat do sbírky
 t-e069843a = Přidat do sbírky
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Teď je to jen jedna složka: {p}. Žádný soubor se nepřesunul.
+t-c4dbbc7a = Teď je to jen jedna složka: { $p }. Žádný soubor se nepřesunul.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Předchozí
 t-7f5df705 = Předchozí
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Složky jsou zase takové, jaké byly.
+t-85c74add = Složky jsou zase takové, jaké byly.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: Nová hodnocení se zapisují i do souborů (FLAC, Ogg, MP3, WAV). Stará zůstávají jen v databázi.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Slovo ignorované při řazení
 t-800dd4f0 = Slovo ignorované při řazení
+
+# pt: Pasta da coleção
+# tr: Složka kolekce
+t-3da4a715 = Složka kolekce
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Složka, která nejde do zařízení
@@ -5000,13 +5020,13 @@ t-9b73f133 = Účet se přihlásil. Zbývá ověřit, zda síť odpovídá na hl
 # tr: Účet je uložen. Zbývá se připojit a ověřit, zda síť odpovídá.
 t-d5f93e74 = Účet je uložen. Zbývá se připojit a ověřit, zda síť odpovídá.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: Vybraná složka neobsahuje žádné soubory, které by ostatní mohli vidět. Vyberte jinou nebo ji znovu načtěte.
-t-20d22c9d = Vybraná složka neobsahuje žádné soubory, které by ostatní mohli vidět. Vyberte jinou nebo ji znovu načtěte.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: Složka je vybrána. Aplikace ještě musí načíst její soubory.
 t-05cfb0bc = Složka je vybrána. Aplikace ještě musí načíst její soubory.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: Složka je zatím prázdná, a to nevadí: cokoli si stáhnete, se do ní uloží a bude sdíleno. V Soulseeku každý sdílí to, co má.
+t-af995304 = Složka je zatím prázdná, a to nevadí: cokoli si stáhnete, se do ní uloží a bude sdíleno. V Soulseeku každý sdílí to, co má.
 
 # pt: A rede respondeu às suas buscas.
 # tr: Síť odpověděla na vaše hledání.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = Oblíbeno ve vaší knihovně
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Stahuje se. Pokud je člověk zaneprázdněn, čeká ve své frontě na řadu.
 t-cf14c961 = Stahuje se. Pokud je člověk zaneprázdněn, čeká ve své frontě na řadu.
+
+# pt: Buscar a sugestão
+# tr: Získat návrh
+t-1c12756c = Získat návrh
 
 # pt: Buscar outra
 # tr: Hledat jiné
@@ -5088,9 +5112,13 @@ t-bfeeed51 = Připojování k síti…
 # tr: Ekvalizér
 t-cfd3613c = Ekvalizér
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Vyberte hudební složku. Ostatní vidí jen to, co je uvnitř.
-t-92e363fb = Vyberte hudební složku. Ostatní vidí jen to, co je uvnitř.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Vyberte složku kolekce, i když je prázdná: sdílí se sama a ostatní vidí jen to, co je uvnitř.
+t-47dd8803 = Vyberte složku kolekce, i když je prázdná: sdílí se sama a ostatní vidí jen to, co je uvnitř.
+
+# pt: Escolher a pasta da coleção
+# tr: Vybrat složku sbírky
+t-77696d25 = Vybrat složku sbírky
 
 # pt: Escolher outra
 # tr: Vybrat jinou
@@ -5160,6 +5188,14 @@ t-ddb02b96 = Nic nenalezeno? Zkuste jen interpreta nebo část názvu. Na Wishli
 # tr: Není potřeba: hudba je už váš soubor
 t-254583f4 = Není potřeba: hudba je už váš soubor
 
+# pt: Não preciso agora
+# tr: Teď ne
+t-5a4239ab = Teď ne
+
+# pt: Não uso celular
+# tr: Nepoužívám telefon
+t-1ce798cb = Nepoužívám telefon
+
 # pt: Não uso o Spotify
 # tr: Nepoužívám Spotify
 t-340d1b3e = Nepoužívám Spotify
@@ -5228,9 +5264,9 @@ t-59c589d8 = Abyste mohli vyžádat nebo přijmout hudbu mimo domov, PC musí b�
 # tr: Spárováno. Teď v telefonu klepněte na Synchronizovat teď.
 t-84c4905a = Spárováno. Teď v telefonu klepněte na Synchronizovat teď.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Spárováno. Zatím tu není hudba připravená k odeslání: telefon dostane to, co vyjde z Pipeline.
-t-f3fde1f6 = Spárováno. Zatím tu není hudba připravená k odeslání: telefon dostane to, co vyjde z Pipeline.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Spárováno. Zatím není žádná hudba k odeslání: až nějaká přijde, telefon ji při další synchronizaci dostane sám.
+t-41fa01f3 = Spárováno. Zatím není žádná hudba k odeslání: až nějaká přijde, telefon ji při další synchronizaci dostane sám.
 
 # pt: Parear o celular
 # tr: Spárovat telefon
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = Proto se stejné hledání mění z jednoho dne na druhý a stahov�
 # tr: Nejdřív zapněte Pipeline: ta upravuje to, co přichází, a dává to do vaší sbírky.
 t-1c8d741f = Nejdřív zapněte Pipeline: ta upravuje to, co přichází, a dává to do vaší sbírky.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Hledejte píseň, která se vám líbí, a stáhněte jeden z výsledků.
-t-9be7b6b7 = Hledejte píseň, která se vám líbí, a stáhněte jeden z výsledků.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Najděte písničku, která se vám líbí, a stáhněte jeden z výsledků. Nemáte nápad? Zkuste The Slip od Nine Inch Nails: kapela sama uvolnila album zdarma.
+t-63dedd6a = Najděte písničku, která se vám líbí, a stáhněte jeden z výsledků. Nemáte nápad? Zkuste The Slip od Nine Inch Nails: kapela sama uvolnila album zdarma.
 
 # pt: Retrospectiva
 # tr: Shrnutí roku
@@ -5300,9 +5336,9 @@ t-d7a55e28 = Web vytvoří soubor s vašimi seznamy a aplikace ho sama najde ve 
 # tr: Píseň stažená aplikací už byla přehrána.
 t-d3ac08c1 = Píseň stažená aplikací už byla přehrána.
 
-# pt: Ver as pastas
-# tr: Zobrazit složky
-t-c5e8a3ba = Zobrazit složky
+# pt: Ver a pasta
+# tr: Zobrazit složku
+t-8ec7aae6 = Zobrazit složku
 
 # pt: Ver na Esteira
 # tr: Zobrazit v Pipeline
@@ -5323,6 +5359,14 @@ t-21418bb7 = Zobrazit zařízení
 # pt: Você compartilha {a0}.
 # tr: Sdílíte {a0}.
 t-8be4fdc3 = Sdílíte { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: Řekl(a) jste, že to teď nepotřebujete. Až budete chtít, stačí se sem vrátit.
+t-f6e64587 = Řekl(a) jste, že to teď nepotřebujete. Až budete chtít, stačí se sem vrátit.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: Řekl(a) jste, že telefon s aplikací nepoužíváte. Pokud si to rozmyslíte, stačí se sem vrátit.
+t-60a0ab40 = Řekl(a) jste, že telefon s aplikací nepoužíváte. Pokud si to rozmyslíte, stačí se sem vrátit.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: Řekli jste, že to nepoužíváte. Pokud si to rozmyslíte, stačí se sem vrátit.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = Duplicitní skladby se nepřidají dvakrát
 # tr: Pustit na playlist
 t-eb21abcf = Pustit na playlist
 
-# pt: Adicionar outra pasta
-# tr: Přidat další složku
-t-9bda48ef = Přidat další složku
-
 # pt: Boas-vindas ao Audiophile
 # tr: Vítejte v Audiophile
 t-350315b8 = Vítejte v Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = ZVÝRAZNĚNÍ · { $a0 }
 # tr: Po vašem
 t-d5bf689e = Po vašem
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Vyberte jednu nebo více složek. Audiophile přečte štítky a obaly a sleduje, co se v nich změní. Později to můžete změnit v Nastavení → Sbírka.
-t-d772df1d = Vyberte jednu nebo více složek. Audiophile přečte štítky a obaly a sleduje, co se v nich změní. Později to můžete změnit v Nastavení → Sbírka.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Vyberte jednu složku, i když je prázdná. Audiophile čte hudbu v ní, ukládá do ní, co stáhnete, už uspořádané, a sdílí ji v Soulseeku. Později to můžete změnit v Nastavení → Kolekce.
+t-df1ead2b = Vyberte jednu složku, i když je prázdná. Audiophile čte hudbu v ní, ukládá do ní, co stáhnete, už uspořádané, a sdílí ji v Soulseeku. Později to můžete změnit v Nastavení → Kolekce.
 
 # pt: IDIOMA
 # tr: JAZYK
@@ -6264,6 +6304,10 @@ t-b2226d04 = MOTIV
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Motiv a barva zvýraznění. Když hraje skladba, barva vychází z obalu; tato platí, když obal žádnou barvu nemá. Vše najdete v Nastavení → Vzhled.
 t-dd0422d1 = Motiv a barva zvýraznění. Když hraje skladba, barva vychází z obalu; tato platí, když obal žádnou barvu nemá. Vše najdete v Nastavení → Vzhled.
+
+# pt: Trocar a pasta
+# tr: Změnit složku
+t-a02ffebe = Změnit složku
 
 # pt: Um pedido
 # tr: Žádost
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: Knihovna přestane číst {a0} (soubory zůstanou tam, kde jsou)
+t-8823d62c = Knihovna přestane číst { $a0 } (soubory zůstanou tam, kde jsou)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: Knihovna začne číst tuto složku
+t-4ff89e20 = Knihovna začne číst tuto složku
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: Velký obal; ovládací prvky se zobrazí, když je nad ním myš
 t-b2415983 = Velký obal; ovládací prvky se zobrazí, když je nad ním myš
@@ -6824,6 +6876,10 @@ t-d71d9096 = Přidat složku…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Přidejte složku, kde máte hudbu; aplikace přečte štítky a sestaví sbírku
 t-a3775fe0 = Přidejte složku, kde máte hudbu; aplikace přečte štítky a sestaví sbírku
+
+# pt: Agora não
+# tr: Teď ne
+t-800b43bc = Teď ne
 
 # pt: Agora: {nome_atual}
 # tr: Nyní: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = Kliknutím změníte
 # tr: Sloupce seznamu skladeb
 t-e25f6a17 = Sloupce seznamu skladeb
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: Jak to bylo před sloučením. Žádný soubor nebyl přesunut, takže se nic neztratí
+t-b7bdcd37 = Jak to bylo před sloučením. Žádný soubor nebyl přesunut, takže se nic neztratí
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Jak zařízení zobrazuje tento počítač · {nome}
 t-03cd6f83 = Jak zařízení zobrazuje tento počítač · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = Před uspořádáním dekóduje každý soubor
 # tr: Výkon
 t-910686cd = Výkon
 
+# pt: Desfazer
+# tr: Vrátit zpět
+t-76ce2857 = Vrátit zpět
+
 # pt: Desfazer o último
 # tr: Vrátit poslední
 t-8b59f4ba = Vrátit poslední
@@ -7217,9 +7281,17 @@ t-403a53cb = Mezi skladbami
 # tr: Chyby
 t-f28d9b5e = Chyby
 
+# pt: Escolha a pasta da coleção
+# tr: Vyberte složku kolekce
+t-93f9f74f = Vyberte složku kolekce
+
 # pt: Escolher
 # tr: Vybrat
 t-26bb8824 = Vybrat
+
+# pt: Escolher…
+# tr: Vybrat…
+t-a8394a30 = Vybrat…
 
 # pt: Esconder faixas repetidas
 # tr: Skrýt duplicitní skladby
@@ -7352,6 +7424,10 @@ t-7f7a310a = Instalace a aktualizace
 # pt: Ir até a faixa tocando
 # tr: Přejít na hrající skladbu
 t-0ae3c0d7 = Přejít na hrající skladbu
+
+# pt: Juntar
+# tr: Sloučit
+t-295a8351 = Sloučit
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB stahovat texty online
@@ -7585,6 +7661,14 @@ t-e067294d = Hledání se nepovedlo: { $e }
 # tr: Nicotine+ se přestane přihlašovat sám, tato aplikace se místo staré spouští s Windows a přidá se do „Otevřít v aplikaci“. Aplikace se restartuje
 t-7a2c4a4f = Nicotine+ se přestane přihlašovat sám, tato aplikace se místo staré spouští s Windows a přidá se do „Otevřít v aplikaci“. Aplikace se restartuje
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek přestane sdílet {a0}
+t-01011464 = Soulseek přestane sdílet { $a0 }
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek začne sdílet tuto složku
+t-2940a29e = Soulseek začne sdílet tuto složku
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: Telefon se páruje, žádá alba, ovládá přehrávač a přijímá hotové
 t-7b0954da = Telefon se páruje, žádá alba, ovládá přehrávač a přijímá hotové
@@ -7628,6 +7712,10 @@ t-8642aa40 = Co tvoří album
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: Co jde do telefonu; Opus je nejmenší při stejné kvalitě
 t-9dd503a4 = Co jde do telefonu; Opus je nejmenší při stejné kvalitě
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: Vše, co si stáhnete, přijde sem, a už ne do {a0}
+t-8b4ac370 = Vše, co si stáhnete, přijde sem, a už ne do { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: Co tady posloucháte, aby si to telefon sečetl
@@ -7684,6 +7772,10 @@ t-361b9cad = Organizovat a převádět
 # pt: Original
 # tr: Originál
 t-a2fe7692 = Originál
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Probíhající stahování se přesunou z {a0} do interní složky aplikace
+t-c49d20ba = Probíhající stahování se přesunou z { $a0 } do interní složky aplikace
 
 # pt: Ouvir os sons
 # tr: Poslechnout zvuky
@@ -8045,13 +8137,13 @@ t-955dffb5 = Nahradí pohyb krátkými přechody. Řídí se Windows, dokud to t
 # tr: Změnit
 t-028d417a = Změnit
 
-# pt: Trocar a pasta
-# tr: Změnit složku
-t-a02ffebe = Změnit složku
-
 # pt: Trocar os apps
 # tr: Přepnout aplikace
 t-cfb96a48 = Přepnout aplikace
+
+# pt: Trocar…
+# tr: Změnit…
+t-ea0c265a = Změnit…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Vše tady platí hned a ukládá se.
@@ -8064,6 +8156,10 @@ t-0319af46 = Vše roste společně, nad měřítkem Windows · nyní { $a0 } %
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Vše už je zažádáno v pipeline: sledujte na obrazovce Pipeline
 t-b7efc892 = Vše už je zažádáno v pipeline: sledujte na obrazovce Pipeline
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Vše nyní používá složku {p}. Žádný soubor se neposune a lze to vrátit zpět.
+t-63976daf = Vše nyní používá složku { $p }. Žádný soubor se neposune a lze to vrátit zpět.
 
 # pt: Título e artista
 # tr: Název a interpret
@@ -8089,9 +8185,17 @@ t-8f3617d9 = Další složka v jiném formátu (např. vše také v MP3, které 
 # tr: Složka žánru před interpretem
 t-6f3d6a0a = Složka žánru před interpretem
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: Jedna složka, i když prázdná: aplikace z ní čte, ukládá do ní stažené a sdílí ji v Soulseeku
+t-adcabc23 = Jedna složka, i když prázdná: aplikace z ní čte, ukládá do ní stažené a sdílí ji v Soulseeku
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Používá štítky ReplayGain, aby vše hrálo stejně hlasitě. Podle alba zachová dynamiku desky
 t-dac4143e = Používá štítky ReplayGain, aby vše hrálo stejně hlasitě. Podle alba zachová dynamiku desky
+
+# pt: Usar uma pasta só para tudo
+# tr: Používat jednu složku pro všechno
+t-3f78014b = Používat jednu složku pro všechno
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Použijte Ctrl, Alt nebo Win spolu s klávesou. Esc zruší.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = Obnovit výchozí
 # pt: Voltar de onde parou
 # tr: Pokračovat, kde jste skončili
 t-9d756b49 = Pokračovat, kde jste skončili
+
+# pt: Voltar às pastas separadas
+# tr: Vrátit se k odděleným složkám
+t-9c7eff09 = Vrátit se k odděleným složkám
 
 # pt: Volume igual
 # tr: Vyrovnání hlasitosti
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = ikon: { $a0 }
 # tr: {e}. Aplikace používá výchozí motiv, dokud to neopravíte
 t-27e9e1a9 = { $e }. Aplikace používá výchozí motiv, dokud to neopravíte
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · přijímá, co si stáhnete, a je to ta složka, kterou Soulseek sdílí
+t-2047bc87 = { $n } · přijímá, co si stáhnete, a je to ta složka, kterou Soulseek sdílí
+
 # pt: {p} · desligada
 # tr: {p} · vypnuto
 t-8c40c430 = { $p } · vypnuto
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · co si stáhnete, přijde sem uspořádané (změnit v Kolekci)
+t-8ea7db4b = { $p } · co si stáhnete, přijde sem uspořádané (změnit v Kolekci)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · nevybráno
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = Vyberte zdroj · { $a0 }
 # tr: Volby, karantény a chyby se zobrazí tady.
 t-233ada8c = Volby, karantény a chyby se zobrazí tady.
 
-# pt: Escolher a pasta da coleção
-# tr: Vybrat složku sbírky
-t-77696d25 = Vybrat složku sbírky
-
 # pt: Escolher coleção
 # tr: Vybrat sbírku
 t-2cb3e982 = Vybrat sbírku
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } skladeb
 # pt: {esperando} esperando você
 # tr: {esperando} čeká na vás
 t-bd94470e = { $esperando } čeká na vás
-
-# pt: Agora não
-# tr: Teď ne
-t-800b43bc = Teď ne
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Náhodné. Díky němu poznám, že dvě hlášení přišla ze stejného místa, aniž bych věděl, čí jsou.
@@ -9029,6 +9137,10 @@ t-6669962a = Síť Soulseek je místo, kde aplikace hudbu najde a stahuje.
 # tr: Přidat z knihovny
 t-c7515538 = Přidat z knihovny
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Zatím tu není žádná hudba. Stáhněte ji ze Soulseeku nebo přineste ze Spotify: vše dorazí do složky kolekce a zobrazí se na této obrazovce.
+t-c2d76ebb = Zatím tu není žádná hudba. Stáhněte ji ze Soulseeku nebo přineste ze Spotify: vše dorazí do složky kolekce a zobrazí se na této obrazovce.
+
 # pt: Artistas da sua coleção
 # tr: Interpreti z vaší sbírky
 t-75072678 = Interpreti z vaší sbírky
@@ -9056,6 +9168,10 @@ t-77973a27 = Dobré ráno
 # pt: Chegaram há pouco
 # tr: Právě přišlo
 t-56a4ce51 = Právě přišlo
+
+# pt: Como começar
+# tr: Jak začít
+t-82d9b110 = Jak začít
 
 # pt: Continue de onde parou
 # tr: Pokračujte, kde jste skončili
@@ -11825,9 +11941,9 @@ t-a12cab6f = Nic nečeká na stažení
 # tr: Žádná, stáhnout
 t-f7fef35c = Žádná, stáhnout
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: Na Soulseek se lidé střídají: jindy to může vyjít
-t-a7b781b5 = Na Soulseek se lidé střídají: jindy to může vyjít
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: Na Soulseeku se mění, kdo je online: zkusím to sám znovu za týden
+t-77ffcf9a = Na Soulseeku se mění, kdo je online: zkusím to sám znovu za týden
 
 # pt: Não achadas: {a0}
 # tr: Nenalezeno: {a0}

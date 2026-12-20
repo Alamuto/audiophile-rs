@@ -1812,6 +1812,14 @@ t-8863374c = Bu telefon yalnızca seçtiklerini alır.
 # tr: Bu telefonun PC'de hâlâ izin verilmesi gerekiyor: orada Cihazlar'ı aç.
 t-66eff14a = Bu telefonun PC'de hâlâ izin verilmesi gerekiyor: orada Cihazlar'ı aç.
 
+# pt: Fica para depois
+# tr: Sonra
+t-0126fde0 = Sonra
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Bilgisayarda müzik olduğunda bekler: bir sonraki senkronizasyonda kendiliğinden gelir.
+t-fc329adb = Bilgisayarda müzik olduğunda bekler: bir sonraki senkronizasyonda kendiliğinden gelir.
+
 # pt: Ler o QR do PC
 # tr: PC'nin QR'ını tara
 t-0cce3bfe = PC'nin QR'ını tara
@@ -1824,9 +1832,9 @@ t-483b3936 = PC'de Cihazlar'ı aç. Sonra oradaki kodu buradan tara.
 # tr: Başlamıyor mu? PC'nin açık olduğunu ve Audiophile'ın çalıştığını, ikisinin de aynı Wi-Fi'da olduğunu kontrol et.
 t-6f24c95a = Başlamıyor mu? PC'nin açık olduğunu ve Audiophile'ın çalıştığını, ikisinin de aynı Wi-Fi'da olduğunu kontrol et.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: PC'nin gönderilecek hazır müziği yok. Orada bir şey indir ve tekrar dene.
-t-2022dd39 = PC'nin gönderilecek hazır müziği yok. Orada bir şey indir ve tekrar dene.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: Bilgisayarda henüz gönderilecek müzik yok, sorun değil: oraya bir müzik geldiğinde kendiliğinden gelecek.
+t-2a366391 = Bilgisayarda henüz gönderilecek müzik yok, sorun değil: oraya bir müzik geldiğinde kendiliğinden gelecek.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: PC mobil veriyle zaten yanıt verdi.
@@ -4276,6 +4284,10 @@ t-1a71ebec = Akustik
 # tr: Koleksiyona ekle
 t-e069843a = Koleksiyona ekle
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Artık tek bir klasör var: {p}. Hiçbir dosya taşınmadı.
+t-c4dbbc7a = Artık tek bir klasör var: { $p }. Hiçbir dosya taşınmadı.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Önceki
 t-7f5df705 = Önceki
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Klasörler eskisi gibi geri döndü.
+t-85c74add = Klasörler eskisi gibi geri döndü.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: Yeni puanlar dosyalara da yazılır (FLAC, Ogg, MP3, WAV). Eskiler yalnızca veritabanında kalır.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Sıralarken yok sayılan sözcük
 t-800dd4f0 = Sıralarken yok sayılan sözcük
+
+# pt: Pasta da coleção
+# tr: Koleksiyon klasörü
+t-3da4a715 = Koleksiyon klasörü
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Cihazlara gitmeyen klasör
@@ -5000,13 +5020,13 @@ t-9b73f133 = Hesap girdi. Şimdi ağın aramalara yanıt verip vermediğine bakm
 # tr: Hesap kaydedildi. Şimdi bağlanıp ağın yanıt verip vermediğine bakmak gerekiyor.
 t-d5f93e74 = Hesap kaydedildi. Şimdi bağlanıp ağın yanıt verip vermediğine bakmak gerekiyor.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: Seçilen klasörde başkalarının görebileceği hiçbir dosya yok. Başka bir klasör seç ya da yeniden tara.
-t-20d22c9d = Seçilen klasörde başkalarının görebileceği hiçbir dosya yok. Başka bir klasör seç ya da yeniden tara.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: Klasör seçildi. Uygulamanın dosyalarını okuması gerekiyor.
 t-05cfb0bc = Klasör seçildi. Uygulamanın dosyalarını okuması gerekiyor.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: Klasör şimdilik boş, sorun değil: indirdiklerin bu klasöre girer ve paylaşılır. Soulseek'te herkes sahip olduğunu paylaşır.
+t-af995304 = Klasör şimdilik boş, sorun değil: indirdiklerin bu klasöre girer ve paylaşılır. Soulseek'te herkes sahip olduğunu paylaşır.
 
 # pt: A rede respondeu às suas buscas.
 # tr: Ağ aramalarına yanıt verdi.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = Beğendim, kitaplığında
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: İndiriliyor. Kişi meşgulse, onun sırasında bekler.
 t-cf14c961 = İndiriliyor. Kişi meşgulse, onun sırasında bekler.
+
+# pt: Buscar a sugestão
+# tr: Öneriyi al
+t-1c12756c = Öneriyi al
 
 # pt: Buscar outra
 # tr: Başka ara
@@ -5088,9 +5112,13 @@ t-bfeeed51 = Ağa bağlanılıyor…
 # tr: Ekolayzır
 t-cfd3613c = Ekolayzır
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Bir müzik klasörü seç. Diğerleri yalnızca içindekileri görür.
-t-92e363fb = Bir müzik klasörü seç. Diğerleri yalnızca içindekileri görür.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Boş olsa bile koleksiyon klasörünü seçin: kendiliğinden paylaşılır ve başkaları yalnızca içindekileri görür.
+t-47dd8803 = Boş olsa bile koleksiyon klasörünü seçin: kendiliğinden paylaşılır ve başkaları yalnızca içindekileri görür.
+
+# pt: Escolher a pasta da coleção
+# tr: Koleksiyon klasörünü seç
+t-77696d25 = Koleksiyon klasörünü seç
 
 # pt: Escolher outra
 # tr: Başka birini seç
@@ -5160,6 +5188,14 @@ t-ddb02b96 = Bulamadın mı? Yalnızca sanatçıyı ya da başlığın bir kısm
 # tr: Gerek yok: müzik zaten senin dosyan
 t-254583f4 = Gerek yok: müzik zaten senin dosyan
 
+# pt: Não preciso agora
+# tr: Şimdi değil
+t-5a4239ab = Şimdi değil
+
+# pt: Não uso celular
+# tr: Telefon kullanmıyorum
+t-1ce798cb = Telefon kullanmıyorum
+
 # pt: Não uso o Spotify
 # tr: Spotify kullanmıyorum
 t-340d1b3e = Spotify kullanmıyorum
@@ -5228,9 +5264,9 @@ t-59c589d8 = Evin dışında müzik istemek ya da almak için PC'nin açık ve A
 # tr: Eşleştirildi. Şimdi telefonda Şimdi eşitle'ye dokun.
 t-84c4905a = Eşleştirildi. Şimdi telefonda Şimdi eşitle'ye dokun.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Eşleştirildi. Henüz gönderilecek hazır müzik yok: telefon işlem hattından çıkanı alır.
-t-f3fde1f6 = Eşleştirildi. Henüz gönderilecek hazır müzik yok: telefon işlem hattından çıkanı alır.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Eşleşti. Henüz gönderilecek müzik yok: bir müzik geldiğinde telefon bir sonraki senkronizasyonda bunu kendiliğinden alır.
+t-41fa01f3 = Eşleşti. Henüz gönderilecek müzik yok: bir müzik geldiğinde telefon bir sonraki senkronizasyonda bunu kendiliğinden alır.
 
 # pt: Parear o celular
 # tr: Telefonu eşleştir
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = Bu yüzden aynı arama günden güne değişir ve bir indirme sıra
 # tr: Önce işlem hattını aç: gelenleri düzenler ve koleksiyonuna koyar.
 t-1c8d741f = Önce işlem hattını aç: gelenleri düzenler ve koleksiyonuna koyar.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Sevdiğin bir şarkı ara ve sonuçlardan birini indir.
-t-9be7b6b7 = Sevdiğin bir şarkı ara ve sonuçlardan birini indir.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Sevdiğiniz bir şarkı arayın ve sonuçlardan birini indirin. Fikriniz yok mu? Nine Inch Nails'in The Slip albümünü deneyin: grubun kendisi albümü ücretsiz yayımladı.
+t-63dedd6a = Sevdiğiniz bir şarkı arayın ve sonuçlardan birini indirin. Fikriniz yok mu? Nine Inch Nails'in The Slip albümünü deneyin: grubun kendisi albümü ücretsiz yayımladı.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -5300,9 +5336,9 @@ t-d7a55e28 = Bir site listelerini içeren bir dosya oluşturur ve uygulama onu D
 # tr: Uygulamanın indirdiği bir şarkı zaten çaldı.
 t-d3ac08c1 = Uygulamanın indirdiği bir şarkı zaten çaldı.
 
-# pt: Ver as pastas
-# tr: Klasörleri gör
-t-c5e8a3ba = Klasörleri gör
+# pt: Ver a pasta
+# tr: Klasörü gör
+t-8ec7aae6 = Klasörü gör
 
 # pt: Ver na Esteira
 # tr: İşlem hattında gör
@@ -5323,6 +5359,14 @@ t-21418bb7 = Cihazları gör
 # pt: Você compartilha {a0}.
 # tr: {a0} paylaşıyorsun.
 t-8be4fdc3 = { $a0 } paylaşıyorsun.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: Şimdi ihtiyacınız olmadığını söylediniz. İstediğinizde buraya dönmeniz yeterli.
+t-f6e64587 = Şimdi ihtiyacınız olmadığını söylediniz. İstediğinizde buraya dönmeniz yeterli.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: Uygulamayla telefon kullanmadığınızı söylediniz. Fikrinizi değiştirirseniz buraya dönmeniz yeterli.
+t-60a0ab40 = Uygulamayla telefon kullanmadığınızı söylediniz. Fikrinizi değiştirirseniz buraya dönmeniz yeterli.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: Kullanmadığını söyledin. Fikrin değişirse buraya dönmen yeterli.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = Yinelenen parçalar iki kez eklenmez
 # tr: Bir çalma listesine bırak
 t-eb21abcf = Bir çalma listesine bırak
 
-# pt: Adicionar outra pasta
-# tr: Başka klasör ekle
-t-9bda48ef = Başka klasör ekle
-
 # pt: Boas-vindas ao Audiophile
 # tr: Audiophile'a hoş geldiniz
 t-350315b8 = Audiophile'a hoş geldiniz
@@ -6229,9 +6269,9 @@ t-89f5f1fb = VURGU · { $a0 }
 # tr: Sizin tarzınızda
 t-d5bf689e = Sizin tarzınızda
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Bir veya daha fazla klasör seçin. Audiophile etiketleri ve kapakları okur ve onlarda olan değişiklikleri izler. Sonradan Ayarlar → Koleksiyon'dan değiştirebilirsiniz.
-t-d772df1d = Bir veya daha fazla klasör seçin. Audiophile etiketleri ve kapakları okur ve onlarda olan değişiklikleri izler. Sonradan Ayarlar → Koleksiyon'dan değiştirebilirsiniz.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Boş olsa bile yalnızca bir klasör seçin. Audiophile, içindeki müziği okur, indirdiklerinizi düzenlenmiş olarak içinde saklar ve Soulseek'te paylaşır. Daha sonra Ayarlar → Koleksiyon bölümünden değiştirebilirsiniz.
+t-df1ead2b = Boş olsa bile yalnızca bir klasör seçin. Audiophile, içindeki müziği okur, indirdiklerinizi düzenlenmiş olarak içinde saklar ve Soulseek'te paylaşır. Daha sonra Ayarlar → Koleksiyon bölümünden değiştirebilirsiniz.
 
 # pt: IDIOMA
 # tr: DİL
@@ -6264,6 +6304,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
 t-dd0422d1 = Tema ve vurgu rengi. Bir şarkı çalarken renk kapaktan gelir; bu renk, kapakta renk olmadığında geçerlidir. Her şey Ayarlar → Görünüm'de.
+
+# pt: Trocar a pasta
+# tr: Klasörü değiştir
+t-a02ffebe = Klasörü değiştir
 
 # pt: Um pedido
 # tr: Bir istek
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 sa
 # tr: 6 sa
 t-b07506d9 = 6 sa
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: Kitaplık {a0} klasörünü okumayı bırakır (dosyalar olduğu yerde kalır)
+t-8823d62c = Kitaplık { $a0 } klasörünü okumayı bırakır (dosyalar olduğu yerde kalır)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: Kitaplık artık bu klasörü okur
+t-4ff89e20 = Kitaplık artık bu klasörü okur
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: Büyük kapak; fare üzerindeyken denetimler görünür
 t-b2415983 = Büyük kapak; fare üzerindeyken denetimler görünür
@@ -6824,6 +6876,10 @@ t-d71d9096 = Klasör ekle…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Müziklerinizin bulunduğu klasörü ekleyin; uygulama etiketleri okur ve koleksiyonu oluşturur
 t-a3775fe0 = Müziklerinizin bulunduğu klasörü ekleyin; uygulama etiketleri okur ve koleksiyonu oluşturur
+
+# pt: Agora não
+# tr: Şimdi değil
+t-800b43bc = Şimdi değil
 
 # pt: Agora: {nome_atual}
 # tr: Şu an: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = Değiştirmek için tıklayın
 # tr: Parça listesi sütunları
 t-e25f6a17 = Parça listesi sütunları
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: Birleştirmeden önceki hali. Hiçbir dosya taşınmadı, bu yüzden hiçbir şey kaybolmaz
+t-b7bdcd37 = Birleştirmeden önceki hali. Hiçbir dosya taşınmadı, bu yüzden hiçbir şey kaybolmaz
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Cihazın bu bilgisayarı gösterme biçimi · {nome}
 t-03cd6f83 = Cihazın bu bilgisayarı gösterme biçimi · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = Düzenlemeden önce her dosyanın kodunu çözer
 # tr: Performans
 t-910686cd = Performans
 
+# pt: Desfazer
+# tr: Geri al
+t-76ce2857 = Geri al
+
 # pt: Desfazer o último
 # tr: Sonuncuyu geri al
 t-8b59f4ba = Sonuncuyu geri al
@@ -7217,9 +7281,17 @@ t-403a53cb = Parçalar arasında
 # tr: Hatalar
 t-f28d9b5e = Hatalar
 
+# pt: Escolha a pasta da coleção
+# tr: Koleksiyon klasörünü seçin
+t-93f9f74f = Koleksiyon klasörünü seçin
+
 # pt: Escolher
 # tr: Seç
 t-26bb8824 = Seç
+
+# pt: Escolher…
+# tr: Seç…
+t-a8394a30 = Seç…
 
 # pt: Esconder faixas repetidas
 # tr: Yinelenen parçaları gizle
@@ -7352,6 +7424,10 @@ t-7f7a310a = Kurulum ve güncellemeler
 # pt: Ir até a faixa tocando
 # tr: Çalan parçaya git
 t-0ae3c0d7 = Çalan parçaya git
+
+# pt: Juntar
+# tr: Birleştir
+t-295a8351 = Birleştir
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB sözleri çevrimiçi indir
@@ -7585,6 +7661,14 @@ t-e067294d = Aranamadı: { $e }
 # tr: Nicotine+ kendiliğinden girişi bırakır, bu uygulama eskisinin yerine Windows ile başlar ve "Birlikte aç"a eklenir. Uygulama yeniden başlar
 t-7a2c4a4f = Nicotine+ kendiliğinden girişi bırakır, bu uygulama eskisinin yerine Windows ile başlar ve "Birlikte aç"a eklenir. Uygulama yeniden başlar
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek {a0} klasörünü paylaşmayı bırakır
+t-01011464 = Soulseek { $a0 } klasörünü paylaşmayı bırakır
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek artık bu klasörü paylaşır
+t-2940a29e = Soulseek artık bu klasörü paylaşır
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: Telefon eşleşir, albüm ister, oynatıcıyı yönetir ve hazır olanları alır
 t-7b0954da = Telefon eşleşir, albüm ister, oynatıcıyı yönetir ve hazır olanları alır
@@ -7628,6 +7712,10 @@ t-8642aa40 = Albümü ne oluşturur
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: Telefona gidecek biçim; Opus, aynı kalitede en küçük olanıdır
 t-9dd503a4 = Telefona gidecek biçim; Opus, aynı kalitede en küçük olanıdır
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: İndirdiklerin artık {a0} yerine buraya gelir
+t-8b4ac370 = İndirdiklerin artık { $a0 } yerine buraya gelir
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: Burada dinledikleriniz, telefonun toplaması için
@@ -7684,6 +7772,10 @@ t-361b9cad = Düzenle ve dönüştür
 # pt: Original
 # tr: Orijinal
 t-a2fe7692 = Orijinal
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Devam eden indirmeler {a0} klasöründen çıkar ve uygulamanın iç klasörüne geçer
+t-c49d20ba = Devam eden indirmeler { $a0 } klasöründen çıkar ve uygulamanın iç klasörüne geçer
 
 # pt: Ouvir os sons
 # tr: Sesleri dinle
@@ -8045,13 +8137,13 @@ t-955dffb5 = Kaydırmaları kısa geçişlerle değiştirir. Siz buradan değiş
 # tr: Değiştir
 t-028d417a = Değiştir
 
-# pt: Trocar a pasta
-# tr: Klasörü değiştir
-t-a02ffebe = Klasörü değiştir
-
 # pt: Trocar os apps
 # tr: Uygulamaları değiştir
 t-cfb96a48 = Uygulamaları değiştir
+
+# pt: Trocar…
+# tr: Değiştir…
+t-ea0c265a = Değiştir…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Buradaki her şey hemen uygulanır ve kaydedilir.
@@ -8064,6 +8156,10 @@ t-0319af46 = Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an 
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Her şey işlem hattından zaten istendi: İşlem hattı ekranından izleyin
 t-b7efc892 = Her şey işlem hattından zaten istendi: İşlem hattı ekranından izleyin
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Her şey artık {p} klasörünü kullanır. Hiçbir dosya yerinden çıkmaz ve geri alınabilir.
+t-63976daf = Her şey artık { $p } klasörünü kullanır. Hiçbir dosya yerinden çıkmaz ve geri alınabilir.
 
 # pt: Título e artista
 # tr: Başlık ve sanatçı
@@ -8089,9 +8185,17 @@ t-8f3617d9 = Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her
 # tr: Sanatçıdan önce bir tür klasörü
 t-6f3d6a0a = Sanatçıdan önce bir tür klasörü
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: Boş olsa bile tek bir klasör: uygulama ondan okur, indirdiklerinizi içinde saklar ve Soulseek'te paylaşır
+t-adcabc23 = Boş olsa bile tek bir klasör: uygulama ondan okur, indirdiklerinizi içinde saklar ve Soulseek'te paylaşır
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Her şeyi aynı ses düzeyinde çalmak için ReplayGain etiketlerini kullanır. Albüme göre, plağın dinamiklerini korur
 t-dac4143e = Her şeyi aynı ses düzeyinde çalmak için ReplayGain etiketlerini kullanır. Albüme göre, plağın dinamiklerini korur
+
+# pt: Usar uma pasta só para tudo
+# tr: Her şey için tek klasör kullan
+t-3f78014b = Her şey için tek klasör kullan
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Ctrl, Alt veya Win tuşunu bir tuşla birlikte kullanın. Esc iptal eder.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = Varsayılanlara dön
 # pt: Voltar de onde parou
 # tr: Kaldığın yerden devam et
 t-9d756b49 = Kaldığın yerden devam et
+
+# pt: Voltar às pastas separadas
+# tr: Ayrı klasörlere dön
+t-9c7eff09 = Ayrı klasörlere dön
 
 # pt: Volume igual
 # tr: Eşit ses
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } simge
 # tr: {e}. Siz düzeltene kadar uygulama varsayılan temayı kullanıyor
 t-27e9e1a9 = { $e }. Siz düzeltene kadar uygulama varsayılan temayı kullanıyor
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · indirdiklerini alır ve Soulseek'in paylaştığı klasördür
+t-2047bc87 = { $n } · indirdiklerini alır ve Soulseek'in paylaştığı klasördür
+
 # pt: {p} · desligada
 # tr: {p} · kapalı
 t-8c40c430 = { $p } · kapalı
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · indirdikleriniz buraya düzenlenmiş olarak gelir (Koleksiyon'da değiştirin)
+t-8ea7db4b = { $p } · indirdikleriniz buraya düzenlenmiş olarak gelir (Koleksiyon'da değiştirin)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · seçilmedi
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = Bir kaynak seçin · { $a0 }
 # tr: Seçimler, karantinalar ve hatalar burada görünür.
 t-233ada8c = Seçimler, karantinalar ve hatalar burada görünür.
 
-# pt: Escolher a pasta da coleção
-# tr: Koleksiyon klasörünü seç
-t-77696d25 = Koleksiyon klasörünü seç
-
 # pt: Escolher coleção
 # tr: Koleksiyon seç
 t-2cb3e982 = Koleksiyon seç
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } parça
 # pt: {esperando} esperando você
 # tr: {esperando} tane sizi bekliyor
 t-bd94470e = { $esperando } tane sizi bekliyor
-
-# pt: Agora não
-# tr: Şimdi değil
-t-800b43bc = Şimdi değil
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Rastgele. İki raporun aynı yerden geldiğini, kimin olduğunu bilmeden anlamamı sağlar.
@@ -9029,6 +9137,10 @@ t-6669962a = Soulseek ağı, uygulamanın müziği bulup indirdiği yoldur.
 # tr: Kitaplıktan ekle
 t-c7515538 = Kitaplıktan ekle
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Burada henüz müzik yok. Soulseek'ten indirin ya da Spotify'dan getirin: her şey koleksiyon klasörüne gelir ve bu ekranda görünür.
+t-c2d76ebb = Burada henüz müzik yok. Soulseek'ten indirin ya da Spotify'dan getirin: her şey koleksiyon klasörüne gelir ve bu ekranda görünür.
+
 # pt: Artistas da sua coleção
 # tr: Koleksiyonunuzdaki sanatçılar
 t-75072678 = Koleksiyonunuzdaki sanatçılar
@@ -9056,6 +9168,10 @@ t-77973a27 = Günaydın
 # pt: Chegaram há pouco
 # tr: Yeni geldi
 t-56a4ce51 = Yeni geldi
+
+# pt: Como começar
+# tr: Başlarken
+t-82d9b110 = Başlarken
 
 # pt: Continue de onde parou
 # tr: Kaldığın yerden devam et
@@ -11825,9 +11941,9 @@ t-a12cab6f = İndirmeyi bekleyen yok
 # tr: Hiçbiri, indir
 t-f7fef35c = Hiçbiri, indir
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: Soulseek'te kullanıcılar gelip gider: başka bir zaman işe yarayabilir
-t-a7b781b5 = Soulseek'te kullanıcılar gelip gider: başka bir zaman işe yarayabilir
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: Soulseek'te kimin çevrimiçi olduğu değişiyor: bir hafta sonra kendim tekrar deneyeceğim
+t-77ffcf9a = Soulseek'te kimin çevrimiçi olduğu değişiyor: bir hafta sonra kendim tekrar deneyeceğim
 
 # pt: Não achadas: {a0}
 # tr: Bulunamayanlar: {a0}

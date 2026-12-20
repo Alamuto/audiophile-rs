@@ -1812,6 +1812,14 @@ t-8863374c = 這支手機只接收你選擇的內容。
 # tr: 還需要在電腦上允許這支手機：請在那邊打開「裝置」。
 t-66eff14a = 還需要在電腦上允許這支手機：請在那邊打開「裝置」。
 
+# pt: Fica para depois
+# tr: 稍後再說
+t-0126fde0 = 稍後再說
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: 等電腦有音樂後再說：下次同步時會自動送達。
+t-fc329adb = 等電腦有音樂後再說：下次同步時會自動送達。
+
 # pt: Ler o QR do PC
 # tr: 掃描電腦的 QR 碼
 t-0cce3bfe = 掃描電腦的 QR 碼
@@ -1824,9 +1832,9 @@ t-483b3936 = 在電腦上打開「裝置」，然後在這裡掃描那邊顯示�
 # tr: 無法開始？請確認電腦已開機並開啟 Audiophile，且兩者在同一個 Wi-Fi 下。
 t-6f24c95a = 無法開始？請確認電腦已開機並開啟 Audiophile，且兩者在同一個 Wi-Fi 下。
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: 電腦上還沒有可以傳送的音樂。請先在那邊下載一些內容，再試一次。
-t-2022dd39 = 電腦上還沒有可以傳送的音樂。請先在那邊下載一些內容，再試一次。
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: 電腦上暫時還沒有可傳送的音樂，沒關係：那邊有音樂時，它會自動送過來。
+t-2a366391 = 電腦上暫時還沒有可傳送的音樂，沒關係：那邊有音樂時，它會自動送過來。
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: 電腦已經透過行動數據做出回應。
@@ -4276,6 +4284,10 @@ t-1a71ebec = 原聲
 # tr: 加入收藏
 t-e069843a = 加入收藏
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: 現在只剩一個資料夾：{p}。沒有任何檔案被移動。
+t-c4dbbc7a = 現在只剩一個資料夾：{ $p }。沒有任何檔案被移動。
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: 上一首
 t-7f5df705 = 上一首
+
+# pt: As pastas voltaram a ser como antes.
+# tr: 資料夾已恢復原樣。
+t-85c74add = 資料夾已恢復原樣。
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: 之後的星等也會寫入檔案（FLAC、Ogg、MP3、WAV）。先前的只會留在資料庫中。
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: 排序時忽略的字詞
 t-800dd4f0 = 排序時忽略的字詞
+
+# pt: Pasta da coleção
+# tr: 收藏資料夾
+t-3da4a715 = 收藏資料夾
 
 # pt: Pasta que não vai aos aparelhos
 # tr: 不會傳到裝置的資料夾
@@ -5000,13 +5020,13 @@ t-9b73f133 = 帳號已登入。接下來需要確認網路能否回應搜尋。
 # tr: 帳號已儲存。接下來需要連線，並確認網路能否回應。
 t-d5f93e74 = 帳號已儲存。接下來需要連線，並確認網路能否回應。
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: 所選資料夾中沒有其他人可以看到的檔案。請選擇其他資料夾，或重新掃描。
-t-20d22c9d = 所選資料夾中沒有其他人可以看到的檔案。請選擇其他資料夾，或重新掃描。
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: 資料夾已選取。App 仍需讀取其中的檔案。
 t-05cfb0bc = 資料夾已選取。App 仍需讀取其中的檔案。
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: 資料夾暫時是空的，沒關係：你下載的內容會放進這裡並被分享。在 Soulseek 上，每個人都分享自己擁有的內容。
+t-af995304 = 資料夾暫時是空的，沒關係：你下載的內容會放進這裡並被分享。在 Soulseek 上，每個人都分享自己擁有的內容。
 
 # pt: A rede respondeu às suas buscas.
 # tr: 網路已回應你的搜尋。
@@ -5023,6 +5043,10 @@ t-5f646ea1 = 已喜愛，在你的音樂庫中
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: 正在下載。如果對方忙碌，它會在對方的佇列中等待。
 t-cf14c961 = 正在下載。如果對方忙碌，它會在對方的佇列中等待。
+
+# pt: Buscar a sugestão
+# tr: 取得推薦
+t-1c12756c = 取得推薦
 
 # pt: Buscar outra
 # tr: 搜尋其他
@@ -5088,9 +5112,13 @@ t-bfeeed51 = 正在加入網路……
 # tr: 等化器
 t-cfd3613c = 等化器
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: 選擇一個音樂資料夾。其他人只能看到其中的內容。
-t-92e363fb = 選擇一個音樂資料夾。其他人只能看到其中的內容。
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: 請選擇收藏資料夾，即使是空的也可以：它會自動分享，其他人只會看到其中的內容。
+t-47dd8803 = 請選擇收藏資料夾，即使是空的也可以：它會自動分享，其他人只會看到其中的內容。
+
+# pt: Escolher a pasta da coleção
+# tr: 選擇收藏資料夾
+t-77696d25 = 選擇收藏資料夾
 
 # pt: Escolher outra
 # tr: 選擇其他
@@ -5160,6 +5188,14 @@ t-ddb02b96 = 找不到？試試只搜尋藝人，或標題的一部分。在願�
 # tr: 不需要：音樂已經是你的檔案了
 t-254583f4 = 不需要：音樂已經是你的檔案了
 
+# pt: Não preciso agora
+# tr: 暫時不需要
+t-5a4239ab = 暫時不需要
+
+# pt: Não uso celular
+# tr: 我不用手機
+t-1ce798cb = 我不用手機
+
 # pt: Não uso o Spotify
 # tr: 我不用 Spotify
 t-340d1b3e = 我不用 Spotify
@@ -5228,9 +5264,9 @@ t-59c589d8 = 要在外出時請求或接收音樂，電腦需要開機並開啟 
 # tr: 已配對。現在，在手機上點選「立即同步」。
 t-84c4905a = 已配對。現在，在手機上點選「立即同步」。
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: 已配對。目前還沒有可以傳送的音樂：手機會接收從處理管線輸出的內容。
-t-f3fde1f6 = 已配對。目前還沒有可以傳送的音樂：手機會接收從處理管線輸出的內容。
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: 已配對。暫時還沒有可傳送的音樂：有音樂時，手機會在下次同步時自動收到。
+t-41fa01f3 = 已配對。暫時還沒有可傳送的音樂：有音樂時，手機會在下次同步時自動收到。
 
 # pt: Parear o celular
 # tr: 配對手機
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = 因此同一個搜尋每天都會有變化，而且如果對方關�
 # tr: 請先開啟處理管線：它會整理到達的內容，並放入你的收藏。
 t-1c8d741f = 請先開啟處理管線：它會整理到達的內容，並放入你的收藏。
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: 搜尋一首你喜歡的歌曲，並下載其中一個結果。
-t-9be7b6b7 = 搜尋一首你喜歡的歌曲，並下載其中一個結果。
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: 找一首你喜歡的歌，下載其中一個結果。沒有頭緒？試試 Nine Inch Nails 的 The Slip：樂團本人已免費發布這張專輯。
+t-63dedd6a = 找一首你喜歡的歌，下載其中一個結果。沒有頭緒？試試 Nine Inch Nails 的 The Slip：樂團本人已免費發布這張專輯。
 
 # pt: Retrospectiva
 # tr: 年度回顧
@@ -5300,9 +5336,9 @@ t-d7a55e28 = 某個網站會產生包含你清單的檔案，App 會自動在下
 # tr: App 下載的一首歌曲已經播放過了。
 t-d3ac08c1 = App 下載的一首歌曲已經播放過了。
 
-# pt: Ver as pastas
+# pt: Ver a pasta
 # tr: 查看資料夾
-t-c5e8a3ba = 查看資料夾
+t-8ec7aae6 = 查看資料夾
 
 # pt: Ver na Esteira
 # tr: 在處理管線中查看
@@ -5323,6 +5359,14 @@ t-21418bb7 = 查看裝置
 # pt: Você compartilha {a0}.
 # tr: 你正在分享 {a0}。
 t-8be4fdc3 = 你正在分享 { $a0 }。
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: 你說暫時不需要。想用的時候，回到這裡就行。
+t-f6e64587 = 你說暫時不需要。想用的時候，回到這裡就行。
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: 你說不用手機搭配這款應用程式。如果改變主意，回到這裡就行。
+t-60a0ab40 = 你說不用手機搭配這款應用程式。如果改變主意，回到這裡就行。
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: 你說過不用它。如果改變主意，回到這裡即可。
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = 重複的曲目不會加入兩次
 # tr: 拖放到播放清單
 t-eb21abcf = 拖放到播放清單
 
-# pt: Adicionar outra pasta
-# tr: 新增其他資料夾
-t-9bda48ef = 新增其他資料夾
-
 # pt: Boas-vindas ao Audiophile
 # tr: 歡迎使用 Audiophile
 t-350315b8 = 歡迎使用 Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = 強調色 · { $a0 }
 # tr: 照你的方式
 t-d5bf689e = 照你的方式
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: 選擇一個或多個資料夾。Audiophile 會讀取標籤與封面，並持續追蹤其中的變動。之後可在「設定 → 收藏」中更改。
-t-d772df1d = 選擇一個或多個資料夾。Audiophile 會讀取標籤與封面，並持續追蹤其中的變動。之後可在「設定 → 收藏」中更改。
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: 只選擇一個資料夾，即使是空的。Audiophile 會讀取其中的音樂，把你下載的內容整理好後保存在裡面，並在 Soulseek 上分享。之後可以在「設定 → 收藏」中更改。
+t-df1ead2b = 只選擇一個資料夾，即使是空的。Audiophile 會讀取其中的音樂，把你下載的內容整理好後保存在裡面，並在 Soulseek 上分享。之後可以在「設定 → 收藏」中更改。
 
 # pt: IDIOMA
 # tr: 語言
@@ -6264,6 +6304,10 @@ t-b2226d04 = 主題
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: 主題與強調色。播放音樂時，色彩取自封面；此設定在封面沒有色彩時使用。所有選項都在「設定 → 外觀」中。
 t-dd0422d1 = 主題與強調色。播放音樂時，色彩取自封面；此設定在封面沒有色彩時使用。所有選項都在「設定 → 外觀」中。
+
+# pt: Trocar a pasta
+# tr: 更換資料夾
+t-a02ffebe = 更換資料夾
 
 # pt: Um pedido
 # tr: 一個請求
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 小時
 # tr: 6 小時
 t-b07506d9 = 6 小時
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: 音樂庫將不再讀取 {a0}（檔案保持原位）
+t-8823d62c = 音樂庫將不再讀取 { $a0 }（檔案保持原位）
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: 音樂庫現在開始讀取此資料夾
+t-4ff89e20 = 音樂庫現在開始讀取此資料夾
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: 大封面；滑鼠移上去時會顯示控制項
 t-b2415983 = 大封面；滑鼠移上去時會顯示控制項
@@ -6824,6 +6876,10 @@ t-d71d9096 = 新增資料夾…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 新增存放音樂的資料夾；App 會讀取標籤並建立收藏
 t-a3775fe0 = 新增存放音樂的資料夾；App 會讀取標籤並建立收藏
+
+# pt: Agora não
+# tr: 暫不
+t-800b43bc = 暫不
 
 # pt: Agora: {nome_atual}
 # tr: 目前：{nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = 點一下以變更
 # tr: 曲目清單欄位
 t-e25f6a17 = 曲目清單欄位
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: 恢復合併前的樣子。沒有移動任何檔案，因此不會遺失任何內容
+t-b7bdcd37 = 恢復合併前的樣子。沒有移動任何檔案，因此不會遺失任何內容
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: 裝置顯示這台電腦的方式 · {nome}
 t-03cd6f83 = 裝置顯示這台電腦的方式 · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = 整理前先解碼每個檔案
 # tr: 效能
 t-910686cd = 效能
 
+# pt: Desfazer
+# tr: 復原
+t-76ce2857 = 復原
+
 # pt: Desfazer o último
 # tr: 復原上一個
 t-8b59f4ba = 復原上一個
@@ -7217,9 +7281,17 @@ t-403a53cb = 曲目之間
 # tr: 錯誤
 t-f28d9b5e = 錯誤
 
+# pt: Escolha a pasta da coleção
+# tr: 選擇收藏資料夾
+t-93f9f74f = 選擇收藏資料夾
+
 # pt: Escolher
 # tr: 選擇
 t-26bb8824 = 選擇
+
+# pt: Escolher…
+# tr: 選擇…
+t-a8394a30 = 選擇…
 
 # pt: Esconder faixas repetidas
 # tr: 隱藏重複的曲目
@@ -7352,6 +7424,10 @@ t-7f7a310a = 安裝與更新
 # pt: Ir até a faixa tocando
 # tr: 前往正在播放的曲目
 t-0ae3c0d7 = 前往正在播放的曲目
+
+# pt: Juntar
+# tr: 合併
+t-295a8351 = 合併
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB 線上下載歌詞
@@ -7585,6 +7661,14 @@ t-e067294d = 無法檢查：{ $e }
 # tr: Nicotine+ 將不再自動登入，此 App 會取代舊版隨 Windows 啟動，並加入「開啟方式」。App 會重新啟動
 t-7a2c4a4f = Nicotine+ 將不再自動登入，此 App 會取代舊版隨 Windows 啟動，並加入「開啟方式」。App 會重新啟動
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek 將不再分享 {a0}
+t-01011464 = Soulseek 將不再分享 { $a0 }
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek 現在開始分享此資料夾
+t-2940a29e = Soulseek 現在開始分享此資料夾
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: 手機可配對、請求專輯、控制播放器並接收「完成」中的內容
 t-7b0954da = 手機可配對、請求專輯、控制播放器並接收「完成」中的內容
@@ -7628,6 +7712,10 @@ t-8642aa40 = 什麼構成一張專輯
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: 傳送到手機的格式；Opus 在相同音質下最小
 t-9dd503a4 = 傳送到手機的格式；Opus 在相同音質下最小
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: 你下載的內容將保存到這裡，不再保存到 {a0}
+t-8b4ac370 = 你下載的內容將保存到這裡，不再保存到 { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: 你在這裡聽的內容，讓手機能夠合計
@@ -7684,6 +7772,10 @@ t-361b9cad = 整理與轉換
 # pt: Original
 # tr: 原始
 t-a2fe7692 = 原始
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: 進行中的下載將從 {a0} 移出，轉到應用程式內部的資料夾
+t-c49d20ba = 進行中的下載將從 { $a0 } 移出，轉到應用程式內部的資料夾
 
 # pt: Ouvir os sons
 # tr: 試聽音效
@@ -8045,13 +8137,13 @@ t-955dffb5 = 以簡短的轉場取代位移動畫。在你於此變更前會跟�
 # tr: 更換
 t-028d417a = 更換
 
-# pt: Trocar a pasta
-# tr: 更換資料夾
-t-a02ffebe = 更換資料夾
-
 # pt: Trocar os apps
 # tr: 切換 App
 t-cfb96a48 = 切換 App
+
+# pt: Trocar…
+# tr: 變更…
+t-ea0c265a = 變更…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: 這裡的所有設定都會立即生效並儲存。
@@ -8064,6 +8156,10 @@ t-0319af46 = 在 Windows 縮放之上整體放大 · 目前 { $a0 }%
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: 全部已向處理管線請求：在處理管線畫面查看
 t-b7efc892 = 全部已向處理管線請求：在處理管線畫面查看
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: 所有內容現在都使用 {p} 資料夾。沒有任何檔案離開原位，並且可以復原。
+t-63976daf = 所有內容現在都使用 { $p } 資料夾。沒有任何檔案離開原位，並且可以復原。
 
 # pt: Título e artista
 # tr: 標題與藝人
@@ -8089,9 +8185,17 @@ t-8f3617d9 = 另一個資料夾，使用其他格式（例如全部也轉為 MP3
 # tr: 在藝人前加一層曲風資料夾
 t-6f3d6a0a = 在藝人前加一層曲風資料夾
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: 一個資料夾，即使是空的：應用程式從中讀取，把你下載的內容保存其中，並在 Soulseek 上分享
+t-adcabc23 = 一個資料夾，即使是空的：應用程式從中讀取，把你下載的內容保存其中，並在 Soulseek 上分享
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: 使用 ReplayGain 標籤，讓所有內容以相同音量播放。依專輯則保留唱片的動態
 t-dac4143e = 使用 ReplayGain 標籤，讓所有內容以相同音量播放。依專輯則保留唱片的動態
+
+# pt: Usar uma pasta só para tudo
+# tr: 所有內容使用一個資料夾
+t-3f78014b = 所有內容使用一個資料夾
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: 請搭配 Ctrl、Alt 或 Win 與另一個按鍵。按 Esc 取消。
@@ -8144,6 +8248,10 @@ t-8810f8d9 = 還原為預設值
 # pt: Voltar de onde parou
 # tr: 從上次停下的地方繼續
 t-9d756b49 = 從上次停下的地方繼續
+
+# pt: Voltar às pastas separadas
+# tr: 恢復為獨立的資料夾
+t-9c7eff09 = 恢復為獨立的資料夾
 
 # pt: Volume igual
 # tr: 音量平衡
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } 個圖示
 # tr: {e}。在你修正之前，App 會使用預設主題
 t-27e9e1a9 = { $e }。在你修正之前，App 會使用預設主題
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · 接收你下載的內容，也是 Soulseek 分享的資料夾
+t-2047bc87 = { $n } · 接收你下載的內容，也是 Soulseek 分享的資料夾
+
 # pt: {p} · desligada
 # tr: {p} · 已關閉
 t-8c40c430 = { $p } · 已關閉
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · 你下載的內容會整理後保存到這裡（可在收藏中更改）
+t-8ea7db4b = { $p } · 你下載的內容會整理後保存到這裡（可在收藏中更改）
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 未選擇
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = 選擇來源 · { $a0 }
 # tr: 選擇、隔離項目與錯誤會顯示在這裡。
 t-233ada8c = 選擇、隔離項目與錯誤會顯示在這裡。
 
-# pt: Escolher a pasta da coleção
-# tr: 選擇收藏資料夾
-t-77696d25 = 選擇收藏資料夾
-
 # pt: Escolher coleção
 # tr: 選擇收藏
 t-2cb3e982 = 選擇收藏
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } 首曲目
 # pt: {esperando} esperando você
 # tr: {esperando} 項等你處理
 t-bd94470e = { $esperando } 項等你處理
-
-# pt: Agora não
-# tr: 暫不
-t-800b43bc = 暫不
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: 隨機值。用來讓我知道兩份回報來自同一個地方，但不會知道是誰的。
@@ -9029,6 +9137,10 @@ t-6669962a = Soulseek 網路是 App 尋找並下載音樂所經過的管道。
 # tr: 從媒體庫加入
 t-c7515538 = 從媒體庫加入
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: 這裡還沒有音樂。從 Soulseek 下載，或從 Spotify 匯入：所有內容都會進入收藏資料夾，並顯示在此畫面。
+t-c2d76ebb = 這裡還沒有音樂。從 Soulseek 下載，或從 Spotify 匯入：所有內容都會進入收藏資料夾，並顯示在此畫面。
+
 # pt: Artistas da sua coleção
 # tr: 你收藏中的藝人
 t-75072678 = 你收藏中的藝人
@@ -9056,6 +9168,10 @@ t-77973a27 = 早安
 # pt: Chegaram há pouco
 # tr: 剛送達
 t-56a4ce51 = 剛送達
+
+# pt: Como começar
+# tr: 開始使用
+t-82d9b110 = 開始使用
 
 # pt: Continue de onde parou
 # tr: 從上次停下的地方繼續
@@ -11825,9 +11941,9 @@ t-a12cab6f = 沒有等待下載的項目
 # tr: 無，下載
 t-f7fef35c = 無，下載
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: Soulseek 上的使用者會不斷變動：換個時間可能就行得通
-t-a7b781b5 = Soulseek 上的使用者會不斷變動：換個時間可能就行得通
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: Soulseek 上在線的人會變化：一週後我會自己再試一次
+t-77ffcf9a = Soulseek 上在線的人會變化：一週後我會自己再試一次
 
 # pt: Não achadas: {a0}
 # tr: 找不到：{a0}

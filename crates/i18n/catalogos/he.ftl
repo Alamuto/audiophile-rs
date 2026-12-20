@@ -1812,6 +1812,14 @@ t-8863374c = הטלפון הזה מקבל רק מה שבחרת.
 # tr: עדיין צריך לאשר את הטלפון הזה במחשב: פתח שם מכשירים.
 t-66eff14a = עדיין צריך לאשר את הטלפון הזה במחשב: פתח שם מכשירים.
 
+# pt: Fica para depois
+# tr: אחר כך
+t-0126fde0 = אחר כך
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: זה יישאר לזמן שבו למחשב יהיה מוזיקה: היא תגיע לבד בסנכרון הבא.
+t-fc329adb = זה יישאר לזמן שבו למחשב יהיה מוזיקה: היא תגיע לבד בסנכרון הבא.
+
 # pt: Ler o QR do PC
 # tr: סריקת קוד ה-QR של המחשב
 t-0cce3bfe = סריקת קוד ה-QR של המחשב
@@ -1824,9 +1832,9 @@ t-483b3936 = במחשב, פתח מכשירים. אחר כך סרוק מכאן א
 # tr: לא מתחיל? בדוק שהמחשב דלוק עם Audiophile פתוח, ושהשניים באותה רשת Wi-Fi.
 t-6f24c95a = לא מתחיל? בדוק שהמחשב דלוק עם Audiophile פתוח, ושהשניים באותה רשת Wi-Fi.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: למחשב עדיין אין מוזיקה מוכנה לשליחה. הורד שם משהו ונסה שוב.
-t-2022dd39 = למחשב עדיין אין מוזיקה מוכנה לשליחה. הורד שם משהו ונסה שוב.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: למחשב עדיין אין מוזיקה לשלוח, וזה בסדר: כשתגיע לשם מוזיקה, היא תישלח לבד.
+t-2a366391 = למחשב עדיין אין מוזיקה לשלוח, וזה בסדר: כשתגיע לשם מוזיקה, היא תישלח לבד.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: המחשב כבר ענה דרך נתונים ניידים.
@@ -4276,6 +4284,10 @@ t-1a71ebec = אקוסטי
 # tr: הוספה לאוסף
 t-e069843a = הוספה לאוסף
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: עכשיו יש תיקייה אחת בלבד: {p}. לא הועבר אף קובץ.
+t-c4dbbc7a = עכשיו יש תיקייה אחת בלבד: { $p }. לא הועבר אף קובץ.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: הקודם
 t-7f5df705 = הקודם
+
+# pt: As pastas voltaram a ser como antes.
+# tr: התיקיות חזרו להיות כמו קודם.
+t-85c74add = התיקיות חזרו להיות כמו קודם.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: דירוגים חדשים נכתבים גם לקבצים (FLAC, Ogg, MP3, WAV). הישנים נשארים רק במסד הנתונים.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: מילה שמתעלמים ממנה במיון
 t-800dd4f0 = מילה שמתעלמים ממנה במיון
+
+# pt: Pasta da coleção
+# tr: תיקיית האוסף
+t-3da4a715 = תיקיית האוסף
 
 # pt: Pasta que não vai aos aparelhos
 # tr: תיקייה שלא נשלחת למכשירים
@@ -5000,13 +5020,13 @@ t-9b73f133 = החשבון נכנס. נשאר לבדוק אם הרשת עונה �
 # tr: החשבון נשמר. נשאר להתחבר ולבדוק אם הרשת עונה.
 t-d5f93e74 = החשבון נשמר. נשאר להתחבר ולבדוק אם הרשת עונה.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: התיקייה שנבחרה לא מכילה קבצים שאחרים יכולים לראות. בחר אחרת, או סרוק שוב.
-t-20d22c9d = התיקייה שנבחרה לא מכילה קבצים שאחרים יכולים לראות. בחר אחרת, או סרוק שוב.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: התיקייה נבחרה. נשאר לאפליקציה לקרוא את הקבצים שבה.
 t-05cfb0bc = התיקייה נבחרה. נשאר לאפליקציה לקרוא את הקבצים שבה.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: התיקייה ריקה לעת עתה, וזה בסדר: כל מה שתוריד ייכנס אליה ויהיה משותף. ב-Soulseek כל אחד משתף את מה שיש לו.
+t-af995304 = התיקייה ריקה לעת עתה, וזה בסדר: כל מה שתוריד ייכנס אליה ויהיה משותף. ב-Soulseek כל אחד משתף את מה שיש לו.
 
 # pt: A rede respondeu às suas buscas.
 # tr: הרשת ענתה לחיפושים שלך.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = אהבתי, בספרייה שלך
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: מוריד. אם האדם עסוק, זה ממתין לתורו בתור שלו.
 t-cf14c961 = מוריד. אם האדם עסוק, זה ממתין לתורו בתור שלו.
+
+# pt: Buscar a sugestão
+# tr: קבל הצעה
+t-1c12756c = קבל הצעה
 
 # pt: Buscar outra
 # tr: חפש אחר
@@ -5088,9 +5112,13 @@ t-bfeeed51 = מתחבר לרשת…
 # tr: אקולייזר
 t-cfd3613c = אקולייזר
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: בחר תיקיית מוזיקה. האחרים רואים רק מה שנמצא בתוכה.
-t-92e363fb = בחר תיקיית מוזיקה. האחרים רואים רק מה שנמצא בתוכה.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת אוטומטית, והאחרים רואים רק מה שנמצא בתוכה.
+t-47dd8803 = בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת אוטומטית, והאחרים רואים רק מה שנמצא בתוכה.
+
+# pt: Escolher a pasta da coleção
+# tr: בחירת תיקיית האוסף
+t-77696d25 = בחירת תיקיית האוסף
 
 # pt: Escolher outra
 # tr: בחר אחרת
@@ -5160,6 +5188,14 @@ t-ddb02b96 = לא נמצא? נסה רק את האמן, או חלק מהכותר�
 # tr: לא צריך: המוזיקה כבר קובץ שלך
 t-254583f4 = לא צריך: המוזיקה כבר קובץ שלך
 
+# pt: Não preciso agora
+# tr: לא עכשיו
+t-5a4239ab = לא עכשיו
+
+# pt: Não uso celular
+# tr: אני לא משתמש בטלפון
+t-1ce798cb = אני לא משתמש בטלפון
+
 # pt: Não uso o Spotify
 # tr: אני לא משתמש ב-Spotify
 t-340d1b3e = אני לא משתמש ב-Spotify
@@ -5228,9 +5264,9 @@ t-59c589d8 = כדי לבקש או לקבל מוזיקה מחוץ לבית, המ�
 # tr: מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
 t-84c4905a = מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: מצומד. עדיין אין מוזיקה מוכנה לשליחה: הטלפון מקבל מה שיוצא מפס הייצור.
-t-f3fde1f6 = מצומד. עדיין אין מוזיקה מוכנה לשליחה: הטלפון מקבל מה שיוצא מפס הייצור.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: מותאם. עדיין אין מוזיקה לשלוח: כשתגיע מוזיקה, הטלפון יקבל אותה לבד בסנכרון הבא.
+t-41fa01f3 = מותאם. עדיין אין מוזיקה לשלוח: כשתגיע מוזיקה, הטלפון יקבל אותה לבד בסנכרון הבא.
 
 # pt: Parear o celular
 # tr: צימוד הטלפון
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = לכן אותו חיפוש משתנה מיום ליום, והורד
 # tr: הדלק קודם את פס הייצור: הוא מסדר את מה שמגיע ומכניס אותו לאוסף שלך.
 t-1c8d741f = הדלק קודם את פס הייצור: הוא מסדר את מה שמגיע ומכניס אותו לאוסף שלך.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: חפש שיר שאתה אוהב והורד אחת מהתוצאות.
-t-9be7b6b7 = חפש שיר שאתה אוהב והורד אחת מהתוצאות.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: חפש שיר שאתה אוהב והורד אחת מהתוצאות. אין לך רעיון? נסה את The Slip של Nine Inch Nails: הלהקה עצמה שחררה את האלבום בחינם.
+t-63dedd6a = חפש שיר שאתה אוהב והורד אחת מהתוצאות. אין לך רעיון? נסה את The Slip של Nine Inch Nails: הלהקה עצמה שחררה את האלבום בחינם.
 
 # pt: Retrospectiva
 # tr: סיכום שנה
@@ -5300,9 +5336,9 @@ t-d7a55e28 = אתר יוצר קובץ עם הרשימות שלך, והאפליק
 # tr: שיר שהורד באפליקציה כבר התנגן.
 t-d3ac08c1 = שיר שהורד באפליקציה כבר התנגן.
 
-# pt: Ver as pastas
-# tr: הצג את התיקיות
-t-c5e8a3ba = הצג את התיקיות
+# pt: Ver a pasta
+# tr: הצג את התיקייה
+t-8ec7aae6 = הצג את התיקייה
 
 # pt: Ver na Esteira
 # tr: הצג בפס הייצור
@@ -5323,6 +5359,14 @@ t-21418bb7 = הצג את המכשירים
 # pt: Você compartilha {a0}.
 # tr: אתה משתף את {a0}.
 t-8be4fdc3 = אתה משתף את { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: אמרת שאתה לא צריך את זה עכשיו. כשתרצה, פשוט חזור לכאן.
+t-f6e64587 = אמרת שאתה לא צריך את זה עכשיו. כשתרצה, פשוט חזור לכאן.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: אמרת שאתה לא משתמש בטלפון עם האפליקציה. אם תשנה את דעתך, פשוט חזור לכאן.
+t-60a0ab40 = אמרת שאתה לא משתמש בטלפון עם האפליקציה. אם תשנה את דעתך, פשוט חזור לכאן.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: אמרת שאתה לא משתמש בזה. אם תשנה את דעתך, פשוט חזור לכאן.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = רצועות כפולות לא נכנסות פעמיים
 # tr: שחררו על פלייליסט
 t-eb21abcf = שחררו על פלייליסט
 
-# pt: Adicionar outra pasta
-# tr: הוספת תיקייה נוספת
-t-9bda48ef = הוספת תיקייה נוספת
-
 # pt: Boas-vindas ao Audiophile
 # tr: ברוכים הבאים ל-Audiophile
 t-350315b8 = ברוכים הבאים ל-Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = צבע בולט · { $a0 }
 # tr: בדרך שלכם
 t-d5bf689e = בדרך שלכם
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: בחרו תיקייה אחת או יותר. Audiophile קורא את התגיות והעטיפות ועוקב אחר כל שינוי בהן. אפשר לשנות אחר כך בהגדרות ← אוסף.
-t-d772df1d = בחרו תיקייה אחת או יותר. Audiophile קורא את התגיות והעטיפות ועוקב אחר כל שינוי בהן. אפשר לשנות אחר כך בהגדרות ← אוסף.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: בחר תיקייה אחת בלבד, גם אם היא ריקה. Audiophile קורא את המוזיקה שבה, שומר בה את מה שתוריד כבר מסודר, ומשתף אותה ב-Soulseek. אפשר לשנות אותה אחר כך בהגדרות ← אוסף.
+t-df1ead2b = בחר תיקייה אחת בלבד, גם אם היא ריקה. Audiophile קורא את המוזיקה שבה, שומר בה את מה שתוריד כבר מסודר, ומשתף אותה ב-Soulseek. אפשר לשנות אותה אחר כך בהגדרות ← אוסף.
 
 # pt: IDIOMA
 # tr: שפה
@@ -6264,6 +6304,10 @@ t-b2226d04 = ערכת נושא
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
 t-dd0422d1 = ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
+
+# pt: Trocar a pasta
+# tr: החלף תיקייה
+t-a02ffebe = החלף תיקייה
 
 # pt: Um pedido
 # tr: בקשה
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 שע׳
 # tr: 6 שע׳
 t-b07506d9 = 6 שע׳
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: הספרייה מפסיקה לקרוא את {a0} (הקבצים נשארים במקומם)
+t-8823d62c = הספרייה מפסיקה לקרוא את { $a0 } (הקבצים נשארים במקומם)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: הספרייה מתחילה לקרוא את התיקייה הזו
+t-4ff89e20 = הספרייה מתחילה לקרוא את התיקייה הזו
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: העטיפה הגדולה; הפקדים מופיעים כשהעכבר מעליה
 t-b2415983 = העטיפה הגדולה; הפקדים מופיעים כשהעכבר מעליה
@@ -6824,6 +6876,10 @@ t-d71d9096 = הוספת תיקייה…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: הוסיפו את התיקייה שבה נמצאת המוזיקה שלכם; האפליקציה קוראת את התגיות ובונה את האוסף
 t-a3775fe0 = הוסיפו את התיקייה שבה נמצאת המוזיקה שלכם; האפליקציה קוראת את התגיות ובונה את האוסף
+
+# pt: Agora não
+# tr: לא עכשיו
+t-800b43bc = לא עכשיו
 
 # pt: Agora: {nome_atual}
 # tr: כעת: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = לחצו כדי להחליף
 # tr: עמודות רשימת הרצועות
 t-e25f6a17 = עמודות רשימת הרצועות
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: כמו שהיה לפני האיחוד. לא הועבר אף קובץ, אז שום דבר לא אובד
+t-b7bdcd37 = כמו שהיה לפני האיחוד. לא הועבר אף קובץ, אז שום דבר לא אובד
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: איך המכשיר מציג את המחשב הזה · {nome}
 t-03cd6f83 = איך המכשיר מציג את המחשב הזה · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = מפענח כל קובץ לפני הארגון
 # tr: ביצועים
 t-910686cd = ביצועים
 
+# pt: Desfazer
+# tr: בטל
+t-76ce2857 = בטל
+
 # pt: Desfazer o último
 # tr: ביטול האחרון
 t-8b59f4ba = ביטול האחרון
@@ -7217,9 +7281,17 @@ t-403a53cb = בין רצועות
 # tr: שגיאות
 t-f28d9b5e = שגיאות
 
+# pt: Escolha a pasta da coleção
+# tr: בחר את תיקיית האוסף
+t-93f9f74f = בחר את תיקיית האוסף
+
 # pt: Escolher
 # tr: בחירה
 t-26bb8824 = בחירה
+
+# pt: Escolher…
+# tr: בחר…
+t-a8394a30 = בחר…
 
 # pt: Esconder faixas repetidas
 # tr: הסתרת רצועות כפולות
@@ -7352,6 +7424,10 @@ t-7f7a310a = התקנה ועדכונים
 # pt: Ir até a faixa tocando
 # tr: מעבר לרצועה המתנגנת
 t-0ae3c0d7 = מעבר לרצועה המתנגנת
+
+# pt: Juntar
+# tr: אחד
+t-295a8351 = אחד
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB הורדת מילים מהרשת
@@ -7585,6 +7661,14 @@ t-e067294d = לא ניתן לבדוק: { $e }
 # tr: Nicotine+ מפסיק להתחבר מעצמו, האפליקציה הזו עולה עם Windows במקום הישנה ומצטרפת ל"פתיחה באמצעות". האפליקציה תופעל מחדש
 t-7a2c4a4f = Nicotine+ מפסיק להתחבר מעצמו, האפליקציה הזו עולה עם Windows במקום הישנה ומצטרפת ל"פתיחה באמצעות". האפליקציה תופעל מחדש
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek מפסיק לשתף את {a0}
+t-01011464 = Soulseek מפסיק לשתף את { $a0 }
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek מתחיל לשתף את התיקייה הזו
+t-2940a29e = Soulseek מתחיל לשתף את התיקייה הזו
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: הטלפון מבצע צימוד, מבקש אלבומים, שולט בנגן ומקבל את המוכנים
 t-7b0954da = הטלפון מבצע צימוד, מבקש אלבומים, שולט בנגן ומקבל את המוכנים
@@ -7628,6 +7712,10 @@ t-8642aa40 = מה יוצר אלבום
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: מה שנשלח לטלפון; Opus הוא הקטן ביותר עם אותה איכות
 t-9dd503a4 = מה שנשלח לטלפון; Opus הוא הקטן ביותר עם אותה איכות
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: כל מה שתוריד יגיע לכאן, ולא עוד ל-{a0}
+t-8b4ac370 = כל מה שתוריד יגיע לכאן, ולא עוד ל-{ $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: מה שאתם שומעים כאן, כדי שהטלפון יסכם
@@ -7684,6 +7772,10 @@ t-361b9cad = ארגון והמרה
 # pt: Original
 # tr: מקורי
 t-a2fe7692 = מקורי
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: הורדות שמתבצעות כעת יוצאות מ-{a0} ועוברות לתיקייה פנימית של האפליקציה
+t-c49d20ba = הורדות שמתבצעות כעת יוצאות מ-{ $a0 } ועוברות לתיקייה פנימית של האפליקציה
 
 # pt: Ouvir os sons
 # tr: השמעת הצלילים
@@ -8045,13 +8137,13 @@ t-955dffb5 = מחליף תזוזות במעברים קצרים. עוקב אחר 
 # tr: החלפה
 t-028d417a = החלפה
 
-# pt: Trocar a pasta
-# tr: החלף תיקייה
-t-a02ffebe = החלף תיקייה
-
 # pt: Trocar os apps
 # tr: החלפת האפליקציות
 t-cfb96a48 = החלפת האפליקציות
+
+# pt: Trocar…
+# tr: החלף…
+t-ea0c265a = החלף…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: כל מה שכאן חל מיד ונשמר.
@@ -8064,6 +8156,10 @@ t-0319af46 = הכול גדל יחד, מעל קנה המידה של Windows · כ
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: הכול כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
 t-b7efc892 = הכול כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: הכול משתמש כעת בתיקייה {p}. אף קובץ לא יוצא ממקומו, ואפשר לבטל.
+t-63976daf = הכול משתמש כעת בתיקייה { $p }. אף קובץ לא יוצא ממקומו, ואפשר לבטל.
 
 # pt: Título e artista
 # tr: שם ואמן
@@ -8089,9 +8185,17 @@ t-8f3617d9 = תיקייה נוספת, בפורמט אחר (למשל הכול ג�
 # tr: תיקיית ז'אנר לפני האמן
 t-6f3d6a0a = תיקיית ז'אנר לפני האמן
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: תיקייה אחת בלבד, גם אם היא ריקה: האפליקציה קוראת ממנה, שומרת בה את מה שתוריד ומשתפת אותה ב-Soulseek
+t-adcabc23 = תיקייה אחת בלבד, גם אם היא ריקה: האפליקציה קוראת ממנה, שומרת בה את מה שתוריד ומשתפת אותה ב-Soulseek
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: משתמש בתגיות ReplayGain כדי להשמיע הכול באותה עוצמה. לפי אלבום שומר על הדינמיקה של התקליט
 t-dac4143e = משתמש בתגיות ReplayGain כדי להשמיע הכול באותה עוצמה. לפי אלבום שומר על הדינמיקה של התקליט
+
+# pt: Usar uma pasta só para tudo
+# tr: שימוש בתיקייה אחת לכל דבר
+t-3f78014b = שימוש בתיקייה אחת לכל דבר
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: השתמשו ב-Ctrl, Alt או Win יחד עם מקש. Esc מבטל.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = איפוס לברירות המחדל
 # pt: Voltar de onde parou
 # tr: המשך מהמקום שבו עצרתם
 t-9d756b49 = המשך מהמקום שבו עצרתם
+
+# pt: Voltar às pastas separadas
+# tr: חזרה לתיקיות נפרדות
+t-9c7eff09 = חזרה לתיקיות נפרדות
 
 # pt: Volume igual
 # tr: איזון עוצמה
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } סמלים
 # tr: {e}. האפליקציה משתמשת בערכת הנושא הרגילה עד שתתקנו
 t-27e9e1a9 = { $e }. האפליקציה משתמשת בערכת הנושא הרגילה עד שתתקנו
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · מקבלת את מה שאתה מוריד והיא התיקייה ש-Soulseek משתף
+t-2047bc87 = { $n } · מקבלת את מה שאתה מוריד והיא התיקייה ש-Soulseek משתף
+
 # pt: {p} · desligada
 # tr: {p} · כבוי
 t-8c40c430 = { $p } · כבוי
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · מה שתוריד מגיע לכאן מסודר (שנה באוסף)
+t-8ea7db4b = { $p } · מה שתוריד מגיע לכאן מסודר (שנה באוסף)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · לא נבחר
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = בחירת מקור · { $a0 }
 # tr: בחירות, הסגרים ושגיאות מופיעים כאן.
 t-233ada8c = בחירות, הסגרים ושגיאות מופיעים כאן.
 
-# pt: Escolher a pasta da coleção
-# tr: בחירת תיקיית האוסף
-t-77696d25 = בחירת תיקיית האוסף
-
 # pt: Escolher coleção
 # tr: בחירת אוסף
 t-2cb3e982 = בחירת אוסף
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } רצועות
 # pt: {esperando} esperando você
 # tr: {esperando} ממתינים לכם
 t-bd94470e = { $esperando } ממתינים לכם
-
-# pt: Agora não
-# tr: לא עכשיו
-t-800b43bc = לא עכשיו
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: אקראי. זה מאפשר לדעת ששני דיווחים הגיעו מאותו מקום, בלי לדעת ממי הם.
@@ -9029,6 +9137,10 @@ t-6669962a = רשת Soulseek היא הדרך שבה האפליקציה מוצא�
 # tr: הוספה מהספרייה
 t-c7515538 = הוספה מהספרייה
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: עדיין אין כאן מוזיקה. הורד מ-Soulseek או הבא מ-Spotify: הכול מגיע לתיקיית האוסף ומופיע במסך הזה.
+t-c2d76ebb = עדיין אין כאן מוזיקה. הורד מ-Soulseek או הבא מ-Spotify: הכול מגיע לתיקיית האוסף ומופיע במסך הזה.
+
 # pt: Artistas da sua coleção
 # tr: אמנים מהאוסף שלכם
 t-75072678 = אמנים מהאוסף שלכם
@@ -9056,6 +9168,10 @@ t-77973a27 = בוקר טוב
 # pt: Chegaram há pouco
 # tr: הגיעו לאחרונה
 t-56a4ce51 = הגיעו לאחרונה
+
+# pt: Como começar
+# tr: איך מתחילים
+t-82d9b110 = איך מתחילים
 
 # pt: Continue de onde parou
 # tr: המשיכו מהמקום שבו עצרתם
@@ -11825,9 +11941,9 @@ t-a12cab6f = אין כלום שמחכה להורדה
 # tr: אף אחד, הורד
 t-f7fef35c = אף אחד, הורד
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: ב-Soulseek אנשים נכנסים ויוצאים: אולי זה יצליח בפעם אחרת
-t-a7b781b5 = ב-Soulseek אנשים נכנסים ויוצאים: אולי זה יצליח בפעם אחרת
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: ב-Soulseek משתנה מי מחובר: אנסה שוב לבד בעוד שבוע
+t-77ffcf9a = ב-Soulseek משתנה מי מחובר: אנסה שוב לבד בעוד שבוע
 
 # pt: Não achadas: {a0}
 # tr: לא נמצאו: {a0}

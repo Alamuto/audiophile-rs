@@ -1812,6 +1812,14 @@ t-8863374c = Den här telefonen får bara det du har valt.
 # tr: Du måste fortfarande godkänna den här telefonen på datorn: öppna Enheter där.
 t-66eff14a = Du måste fortfarande godkänna den här telefonen på datorn: öppna Enheter där.
 
+# pt: Fica para depois
+# tr: Senare
+t-0126fde0 = Senare
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Väntar tills datorn har musik: den kommer av sig själv vid nästa synkronisering.
+t-fc329adb = Väntar tills datorn har musik: den kommer av sig själv vid nästa synkronisering.
+
 # pt: Ler o QR do PC
 # tr: Skanna PC:ns QR-kod
 t-0cce3bfe = Skanna PC:ns QR-kod
@@ -1824,9 +1832,9 @@ t-483b3936 = På datorn, öppna Enheter. Skanna sedan koden som visas där häri
 # tr: Startar det inte? Kontrollera att datorn är på med Audiophile öppet och att båda är på samma Wi-Fi.
 t-6f24c95a = Startar det inte? Kontrollera att datorn är på med Audiophile öppet och att båda är på samma Wi-Fi.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: Datorn har ingen musik redo att skicka än. Ladda ner något där och försök igen.
-t-2022dd39 = Datorn har ingen musik redo att skicka än. Ladda ner något där och försök igen.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: Datorn har ingen musik att skicka än, och det är lugnt: när någon kommer dit kommer den av sig själv.
+t-2a366391 = Datorn har ingen musik att skicka än, och det är lugnt: när någon kommer dit kommer den av sig själv.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: Datorn har redan svarat via mobildata.
@@ -4276,6 +4284,10 @@ t-1a71ebec = Akustisk
 # tr: Lägg till i samlingen
 t-e069843a = Lägg till i samlingen
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Nu är det bara en mapp: {p}. Inga filer har flyttats.
+t-c4dbbc7a = Nu är det bara en mapp: { $p }. Inga filer har flyttats.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Föregående
 t-7f5df705 = Föregående
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Mapparna är tillbaka som de var.
+t-85c74add = Mapparna är tillbaka som de var.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: Nya betyg skrivs också in i filerna (FLAC, Ogg, MP3, WAV). Gamla finns bara i databasen.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Ord som ignoreras vid sortering
 t-800dd4f0 = Ord som ignoreras vid sortering
+
+# pt: Pasta da coleção
+# tr: Samlingsmapp
+t-3da4a715 = Samlingsmapp
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Mapp som inte skickas till enheterna
@@ -5000,13 +5020,13 @@ t-9b73f133 = Kontot kom in. Nu återstår att se om nätverket svarar på sökni
 # tr: Kontot är sparat. Nu återstår att ansluta och se om nätverket svarar.
 t-d5f93e74 = Kontot är sparat. Nu återstår att ansluta och se om nätverket svarar.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: Den valda mappen har inga filer som andra kan se. Välj en annan eller skanna om.
-t-20d22c9d = Den valda mappen har inga filer som andra kan se. Välj en annan eller skanna om.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: Mappen är vald. Appen måste fortfarande läsa dess filer.
 t-05cfb0bc = Mappen är vald. Appen måste fortfarande läsa dess filer.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: Mappen är tom för tillfället, och det är lugnt: det du laddar ner hamnar i den och delas. På Soulseek delar var och en det den har.
+t-af995304 = Mappen är tom för tillfället, och det är lugnt: det du laddar ner hamnar i den och delas. På Soulseek delar var och en det den har.
 
 # pt: A rede respondeu às suas buscas.
 # tr: Nätverket svarade på dina sökningar.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = Älskad, i ditt bibliotek
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
 t-cf14c961 = Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
+
+# pt: Buscar a sugestão
+# tr: Hämta förslaget
+t-1c12756c = Hämta förslaget
 
 # pt: Buscar outra
 # tr: Sök efter en annan
@@ -5088,9 +5112,13 @@ t-bfeeed51 = Ansluter till nätverket…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Välj en musikmapp. Andra ser bara det som finns inuti den.
-t-92e363fb = Välj en musikmapp. Andra ser bara det som finns inuti den.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Välj samlingsmappen, även om den är tom: den delas automatiskt, och andra ser bara det som finns i den.
+t-47dd8803 = Välj samlingsmappen, även om den är tom: den delas automatiskt, och andra ser bara det som finns i den.
+
+# pt: Escolher a pasta da coleção
+# tr: Välj samlingens mapp
+t-77696d25 = Välj samlingens mapp
 
 # pt: Escolher outra
 # tr: Välj en annan
@@ -5160,6 +5188,14 @@ t-ddb02b96 = Hittade du inget? Prova bara artisten, eller en del av titeln. På 
 # tr: Behövs inte: musiken är redan en fil för dig
 t-254583f4 = Behövs inte: musiken är redan en fil för dig
 
+# pt: Não preciso agora
+# tr: Inte nu
+t-5a4239ab = Inte nu
+
+# pt: Não uso celular
+# tr: Jag använder inte mobil
+t-1ce798cb = Jag använder inte mobil
+
 # pt: Não uso o Spotify
 # tr: Jag använder inte Spotify
 t-340d1b3e = Jag använder inte Spotify
@@ -5228,9 +5264,9 @@ t-59c589d8 = För att begära eller ta emot musik utanför hemmet måste datorn 
 # tr: Ihopparad. Tryck nu på Synkronisera nu i telefonen.
 t-84c4905a = Ihopparad. Tryck nu på Synkronisera nu i telefonen.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Ihopparad. Det finns ingen musik redo att skicka än: telefonen får det som kommer ut ur Pipeline.
-t-f3fde1f6 = Ihopparad. Det finns ingen musik redo att skicka än: telefonen får det som kommer ut ur Pipeline.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Parkopplad. Det finns ännu ingen musik att skicka: när något kommer får mobilen det av sig själv vid nästa synkronisering.
+t-41fa01f3 = Parkopplad. Det finns ännu ingen musik att skicka: när något kommer får mobilen det av sig själv vid nästa synkronisering.
 
 # pt: Parear o celular
 # tr: Para ihop telefonen
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = Därför ändras samma sökning från dag till dag, och en nedladdn
 # tr: Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
 t-1c8d741f = Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Sök efter en låt du gillar och ladda ner ett av resultaten.
-t-9be7b6b7 = Sök efter en låt du gillar och ladda ner ett av resultaten.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Sök efter en låt du gillar och ladda ner ett av resultaten. Ingen idé? Prova The Slip av Nine Inch Nails: bandet släppte själva albumet gratis.
+t-63dedd6a = Sök efter en låt du gillar och ladda ner ett av resultaten. Ingen idé? Prova The Slip av Nine Inch Nails: bandet släppte själva albumet gratis.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -5300,9 +5336,9 @@ t-d7a55e28 = En webbplats skapar en fil med dina listor, och appen hittar den sj
 # tr: En låt som appen laddat ner har redan spelats.
 t-d3ac08c1 = En låt som appen laddat ner har redan spelats.
 
-# pt: Ver as pastas
-# tr: Visa mapparna
-t-c5e8a3ba = Visa mapparna
+# pt: Ver a pasta
+# tr: Visa mappen
+t-8ec7aae6 = Visa mappen
 
 # pt: Ver na Esteira
 # tr: Visa i Pipeline
@@ -5323,6 +5359,14 @@ t-21418bb7 = Visa enheterna
 # pt: Você compartilha {a0}.
 # tr: Du delar {a0}.
 t-8be4fdc3 = Du delar { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: Du sa att du inte behöver det nu. När du vill är det bara att komma tillbaka hit.
+t-f6e64587 = Du sa att du inte behöver det nu. När du vill är det bara att komma tillbaka hit.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: Du sa att du inte använder mobilen med appen. Om du ändrar dig är det bara att komma tillbaka hit.
+t-60a0ab40 = Du sa att du inte använder mobilen med appen. Om du ändrar dig är det bara att komma tillbaka hit.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: Du sa att du inte använder den. Om du ändrar dig, kom bara tillbaka hit.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = Dubbletter läggs inte till två gånger
 # tr: Släpp på en spellista
 t-eb21abcf = Släpp på en spellista
 
-# pt: Adicionar outra pasta
-# tr: Lägg till en mapp till
-t-9bda48ef = Lägg till en mapp till
-
 # pt: Boas-vindas ao Audiophile
 # tr: Välkommen till Audiophile
 t-350315b8 = Välkommen till Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = ACCENT · { $a0 }
 # tr: På ditt sätt
 t-d5bf689e = På ditt sätt
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Välj en eller flera mappar. Audiophile läser taggar och omslag och följer med i vad som ändras i dem. Du kan ändra det senare i Inställningar → Samling.
-t-d772df1d = Välj en eller flera mappar. Audiophile läser taggar och omslag och följer med i vad som ändras i dem. Du kan ändra det senare i Inställningar → Samling.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Välj en enda mapp, även om den är tom. Audiophile läser musiken i den, sparar det du laddar ner i den redan ordnat och delar den på Soulseek. Du kan ändra det senare under Inställningar → Samling.
+t-df1ead2b = Välj en enda mapp, även om den är tom. Audiophile läser musiken i den, sparar det du laddar ner i den redan ordnat och delar den på Soulseek. Du kan ändra det senare under Inställningar → Samling.
 
 # pt: IDIOMA
 # tr: SPRÅK
@@ -6264,6 +6304,10 @@ t-b2226d04 = THEME
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
 t-dd0422d1 = Tema och accentfärg. När en låt spelas kommer färgen från omslaget; den här gäller när omslaget saknar färg. Allt finns i Inställningar → Utseende.
+
+# pt: Trocar a pasta
+# tr: Byt mapp
+t-a02ffebe = Byt mapp
 
 # pt: Um pedido
 # tr: En begäran
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: Biblioteket slutar läsa {a0} (filerna ligger kvar där de är)
+t-8823d62c = Biblioteket slutar läsa { $a0 } (filerna ligger kvar där de är)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: Biblioteket läser nu den här mappen
+t-4ff89e20 = Biblioteket läser nu den här mappen
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: Stort omslag; kontrollerna visas när musen är över det
 t-b2415983 = Stort omslag; kontrollerna visas när musen är över det
@@ -6824,6 +6876,10 @@ t-d71d9096 = Lägg till mapp…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Lägg till mappen där din musik finns; appen läser taggarna och bygger samlingen
 t-a3775fe0 = Lägg till mappen där din musik finns; appen läser taggarna och bygger samlingen
+
+# pt: Agora não
+# tr: Inte nu
+t-800b43bc = Inte nu
 
 # pt: Agora: {nome_atual}
 # tr: Nu: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = Klicka för att ändra
 # tr: Kolumner i låtlistan
 t-e25f6a17 = Kolumner i låtlistan
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: Som det var innan sammanslagningen. Inga filer flyttades, så ingenting går förlorat
+t-b7bdcd37 = Som det var innan sammanslagningen. Inga filer flyttades, så ingenting går förlorat
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Hur enheten visar den här datorn · {nome}
 t-03cd6f83 = Hur enheten visar den här datorn · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = Avkodar varje fil innan den organiseras
 # tr: Prestanda
 t-910686cd = Prestanda
 
+# pt: Desfazer
+# tr: Ångra
+t-76ce2857 = Ångra
+
 # pt: Desfazer o último
 # tr: Ångra den senaste
 t-8b59f4ba = Ångra den senaste
@@ -7217,9 +7281,17 @@ t-403a53cb = Mellan låtar
 # tr: Fel
 t-f28d9b5e = Fel
 
+# pt: Escolha a pasta da coleção
+# tr: Välj samlingsmappen
+t-93f9f74f = Välj samlingsmappen
+
 # pt: Escolher
 # tr: Välj
 t-26bb8824 = Välj
+
+# pt: Escolher…
+# tr: Välj…
+t-a8394a30 = Välj…
 
 # pt: Esconder faixas repetidas
 # tr: Dölj dubblettlåtar
@@ -7352,6 +7424,10 @@ t-7f7a310a = Installation och uppdateringar
 # pt: Ir até a faixa tocando
 # tr: Gå till låten som spelas
 t-0ae3c0d7 = Gå till låten som spelas
+
+# pt: Juntar
+# tr: Slå ihop
+t-295a8351 = Slå ihop
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB hämta texter online
@@ -7585,6 +7661,14 @@ t-e067294d = Det gick inte att söka: { $e }
 # tr: Nicotine+ slutar logga in av sig själv, den här appen startar med Windows i stället för den gamla och läggs till i "Öppna med". Appen startar om
 t-7a2c4a4f = Nicotine+ slutar logga in av sig själv, den här appen startar med Windows i stället för den gamla och läggs till i "Öppna med". Appen startar om
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek slutar dela {a0}
+t-01011464 = Soulseek slutar dela { $a0 }
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek delar nu den här mappen
+t-2940a29e = Soulseek delar nu den här mappen
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: Mobilen paras ihop, ber om album, styr spelaren och tar emot de färdiga
 t-7b0954da = Mobilen paras ihop, ber om album, styr spelaren och tar emot de färdiga
@@ -7628,6 +7712,10 @@ t-8642aa40 = Vad som utgör ett album
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: Det som går till mobilen; Opus är minst vid samma kvalitet
 t-9dd503a4 = Det som går till mobilen; Opus är minst vid samma kvalitet
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: Det du laddar ner kommer hit, och inte längre till {a0}
+t-8b4ac370 = Det du laddar ner kommer hit, och inte längre till { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: Det du lyssnar på här, så att mobilen kan räkna ihop det
@@ -7684,6 +7772,10 @@ t-361b9cad = Organisera och konvertera
 # pt: Original
 # tr: Original
 t-a2fe7692 = Original
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Pågående nedladdningar lämnar {a0} och går till en intern app-mapp
+t-c49d20ba = Pågående nedladdningar lämnar { $a0 } och går till en intern app-mapp
 
 # pt: Ouvir os sons
 # tr: Lyssna på ljuden
@@ -8045,13 +8137,13 @@ t-955dffb5 = Byter rörelser mot korta övergångar. Följer Windows tills du ä
 # tr: Byt
 t-028d417a = Byt
 
-# pt: Trocar a pasta
-# tr: Byt mapp
-t-a02ffebe = Byt mapp
-
 # pt: Trocar os apps
 # tr: Byt apparna
 t-cfb96a48 = Byt apparna
+
+# pt: Trocar…
+# tr: Byt…
+t-ea0c265a = Byt…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Allt här gäller direkt och sparas.
@@ -8064,6 +8156,10 @@ t-0319af46 = Allt växer tillsammans, ovanpå Windows skalning · nu { $a0 } %
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Allt är redan begärt från pipelinen: följ det i Pipeline-vyn
 t-b7efc892 = Allt är redan begärt från pipelinen: följ det i Pipeline-vyn
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Allt använder nu mappen {p}. Inga filer lämnar sin plats, och det går att ångra.
+t-63976daf = Allt använder nu mappen { $p }. Inga filer lämnar sin plats, och det går att ångra.
 
 # pt: Título e artista
 # tr: Titel och artist
@@ -8089,9 +8185,17 @@ t-8f3617d9 = En extra mapp i ett annat format (t.ex. allt också i MP3, som spel
 # tr: En genremapp före artisten
 t-6f3d6a0a = En genremapp före artisten
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: En enda mapp, även om den är tom: appen läser från den, sparar det du laddar ner i den och delar den på Soulseek
+t-adcabc23 = En enda mapp, även om den är tom: appen läser från den, sparar det du laddar ner i den och delar den på Soulseek
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Använder ReplayGain-taggar för att spela allt med samma volym. Per album bevarar skivans dynamik
 t-dac4143e = Använder ReplayGain-taggar för att spela allt med samma volym. Per album bevarar skivans dynamik
+
+# pt: Usar uma pasta só para tudo
+# tr: Använd en mapp för allt
+t-3f78014b = Använd en mapp för allt
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Använd Ctrl, Alt eller Win tillsammans med en tangent. Esc avbryter.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = Återställ till standard
 # pt: Voltar de onde parou
 # tr: Fortsätt där du slutade
 t-9d756b49 = Fortsätt där du slutade
+
+# pt: Voltar às pastas separadas
+# tr: Tillbaka till separata mappar
+t-9c7eff09 = Tillbaka till separata mappar
 
 # pt: Volume igual
 # tr: Jämn volym
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } ikoner
 # tr: {e}. Appen använder standardtemat tills du rättar det
 t-27e9e1a9 = { $e }. Appen använder standardtemat tills du rättar det
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · tar emot det du laddar ner och är den mapp som Soulseek delar
+t-2047bc87 = { $n } · tar emot det du laddar ner och är den mapp som Soulseek delar
+
 # pt: {p} · desligada
 # tr: {p} · av
 t-8c40c430 = { $p } · av
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · det du laddar ner kommer hit ordnat (ändra under Samling)
+t-8ea7db4b = { $p } · det du laddar ner kommer hit ordnat (ändra under Samling)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · inte vald
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = Välj en källa · { $a0 }
 # tr: Val, karantäner och fel visas här.
 t-233ada8c = Val, karantäner och fel visas här.
 
-# pt: Escolher a pasta da coleção
-# tr: Välj samlingens mapp
-t-77696d25 = Välj samlingens mapp
-
 # pt: Escolher coleção
 # tr: Välj samling
 t-2cb3e982 = Välj samling
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } låtar
 # pt: {esperando} esperando você
 # tr: {esperando} väntar på dig
 t-bd94470e = { $esperando } väntar på dig
-
-# pt: Agora não
-# tr: Inte nu
-t-800b43bc = Inte nu
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Slumpmässig. Den visar att två rapporter kom från samma ställe, utan att jag vet vem de är från.
@@ -9029,6 +9137,10 @@ t-6669962a = Soulseek-nätverket är vägen som appen hittar och laddar ner musi
 # tr: Lägg till från biblioteket
 t-c7515538 = Lägg till från biblioteket
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Det finns ingen musik här än. Ladda ner från Soulseek eller ta med från Spotify: allt hamnar i samlingsmappen och visas på den här skärmen.
+t-c2d76ebb = Det finns ingen musik här än. Ladda ner från Soulseek eller ta med från Spotify: allt hamnar i samlingsmappen och visas på den här skärmen.
+
 # pt: Artistas da sua coleção
 # tr: Artister i din samling
 t-75072678 = Artister i din samling
@@ -9056,6 +9168,10 @@ t-77973a27 = God morgon
 # pt: Chegaram há pouco
 # tr: Nyss anlända
 t-56a4ce51 = Nyss anlända
+
+# pt: Como começar
+# tr: Så här börjar du
+t-82d9b110 = Så här börjar du
 
 # pt: Continue de onde parou
 # tr: Fortsätt där du slutade
@@ -11825,9 +11941,9 @@ t-a12cab6f = Inget väntar på nedladdning
 # tr: Ingen, ladda ner
 t-f7fef35c = Ingen, ladda ner
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: På Soulseek kommer och går folk: det kan funka en annan gång
-t-a7b781b5 = På Soulseek kommer och går folk: det kan funka en annan gång
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: På Soulseek ändras vem som är online: jag försöker igen själv om en vecka
+t-77ffcf9a = På Soulseek ändras vem som är online: jag försöker igen själv om en vecka
 
 # pt: Não achadas: {a0}
 # tr: Hittades inte: {a0}

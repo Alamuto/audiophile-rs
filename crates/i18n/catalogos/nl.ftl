@@ -1812,6 +1812,14 @@ t-8863374c = Deze telefoon krijgt alleen wat je hebt gekozen.
 # tr: Deze telefoon moet nog op de pc worden toegestaan: open daar Apparaten.
 t-66eff14a = Deze telefoon moet nog op de pc worden toegestaan: open daar Apparaten.
 
+# pt: Fica para depois
+# tr: Later
+t-0126fde0 = Later
+
+# pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
+# tr: Blijft staan tot de pc muziek heeft: hij komt vanzelf bij de volgende synchronisatie.
+t-fc329adb = Blijft staan tot de pc muziek heeft: hij komt vanzelf bij de volgende synchronisatie.
+
 # pt: Ler o QR do PC
 # tr: QR-code van de pc scannen
 t-0cce3bfe = QR-code van de pc scannen
@@ -1824,9 +1832,9 @@ t-483b3936 = Open op de pc Apparaten. Scan daarna vanaf hier de code die daar ve
 # tr: Start het niet? Controleer of de pc aan staat met Audiophile open, en of beide op hetzelfde wifi-netwerk zitten.
 t-6f24c95a = Start het niet? Controleer of de pc aan staat met Audiophile open, en of beide op hetzelfde wifi-netwerk zitten.
 
-# pt: O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo.
-# tr: De pc heeft nog geen muziek klaarstaan om te sturen. Download daar iets en probeer het opnieuw.
-t-2022dd39 = De pc heeft nog geen muziek klaarstaan om te sturen. Download daar iets en probeer het opnieuw.
+# pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
+# tr: De pc heeft nog geen muziek om te sturen, en dat is prima: zodra er daar een komt, komt hij vanzelf.
+t-2a366391 = De pc heeft nog geen muziek om te sturen, en dat is prima: zodra er daar een komt, komt hij vanzelf.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: De pc heeft al geantwoord via mobiele data.
@@ -4276,6 +4284,10 @@ t-1a71ebec = Akoestisch
 # tr: Aan collectie toevoegen
 t-e069843a = Aan collectie toevoegen
 
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Nu is het één map: {p}. Er is geen bestand verplaatst.
+t-c4dbbc7a = Nu is het één map: { $p }. Er is geen bestand verplaatst.
+
 # pt: Alt+
 # tr: Alt+
 t-b2f68f75 = Alt+
@@ -4283,6 +4295,10 @@ t-b2f68f75 = Alt+
 # pt: Anterior
 # tr: Vorige
 t-7f5df705 = Vorige
+
+# pt: As pastas voltaram a ser como antes.
+# tr: De mappen zijn weer zoals ze waren.
+t-85c74add = De mappen zijn weer zoals ze waren.
 
 # pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
 # tr: Nieuwe sterren gaan ook naar de bestanden (FLAC, Ogg, MP3, WAV). Oude blijven alleen in de database.
@@ -4551,6 +4567,10 @@ t-3e3d06ab = PageUp
 # pt: Palavra ignorada ao ordenar
 # tr: Woord dat bij het sorteren wordt genegeerd
 t-800dd4f0 = Woord dat bij het sorteren wordt genegeerd
+
+# pt: Pasta da coleção
+# tr: Verzamelmap
+t-3da4a715 = Verzamelmap
 
 # pt: Pasta que não vai aos aparelhos
 # tr: Map die niet naar apparaten gaat
@@ -5000,13 +5020,13 @@ t-9b73f133 = Het account is ingelogd. Nu moet nog worden gecontroleerd of het ne
 # tr: Het account is opgeslagen. Nu nog verbinden en kijken of het netwerk reageert.
 t-d5f93e74 = Het account is opgeslagen. Nu nog verbinden en kijken of het netwerk reageert.
 
-# pt: A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo.
-# tr: De gekozen map heeft geen bestanden die anderen kunnen zien. Kies een andere of scan opnieuw.
-t-20d22c9d = De gekozen map heeft geen bestanden die anderen kunnen zien. Kies een andere of scan opnieuw.
-
 # pt: A pasta está escolhida. Falta o app ler os arquivos dela.
 # tr: De map is gekozen. De app moet de bestanden er nog lezen.
 t-05cfb0bc = De map is gekozen. De app moet de bestanden er nog lezen.
+
+# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
+# tr: De map is voorlopig leeg, en dat is prima: wat je downloadt komt erin en wordt gedeeld. Op Soulseek deelt iedereen wat hij heeft.
+t-af995304 = De map is voorlopig leeg, en dat is prima: wat je downloadt komt erin en wordt gedeeld. Op Soulseek deelt iedereen wat hij heeft.
 
 # pt: A rede respondeu às suas buscas.
 # tr: Het netwerk heeft op je zoekopdrachten gereageerd.
@@ -5023,6 +5043,10 @@ t-5f646ea1 = Favoriet, in je bibliotheek
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
 t-cf14c961 = Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
+
+# pt: Buscar a sugestão
+# tr: Suggestie ophalen
+t-1c12756c = Suggestie ophalen
 
 # pt: Buscar outra
 # tr: Ander zoeken
@@ -5088,9 +5112,13 @@ t-bfeeed51 = Verbinden met het netwerk…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha uma pasta de música. Os outros veem só o que estiver dentro dela.
-# tr: Kies een muziekmap. Anderen zien alleen wat erin staat.
-t-92e363fb = Kies een muziekmap. Anderen zien alleen wat erin staat.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
+# tr: Kies de verzamelmap, ook als die leeg is: die wordt vanzelf gedeeld, en anderen zien alleen wat erin staat.
+t-47dd8803 = Kies de verzamelmap, ook als die leeg is: die wordt vanzelf gedeeld, en anderen zien alleen wat erin staat.
+
+# pt: Escolher a pasta da coleção
+# tr: De collectiemap kiezen
+t-77696d25 = De collectiemap kiezen
 
 # pt: Escolher outra
 # tr: Andere kiezen
@@ -5160,6 +5188,14 @@ t-ddb02b96 = Niets gevonden? Probeer alleen de artiest, of een deel van de titel
 # tr: Niet nodig: de muziek is al een bestand van jou
 t-254583f4 = Niet nodig: de muziek is al een bestand van jou
 
+# pt: Não preciso agora
+# tr: Nu niet
+t-5a4239ab = Nu niet
+
+# pt: Não uso celular
+# tr: Ik gebruik geen telefoon
+t-1ce798cb = Ik gebruik geen telefoon
+
 # pt: Não uso o Spotify
 # tr: Ik gebruik Spotify niet
 t-340d1b3e = Ik gebruik Spotify niet
@@ -5228,9 +5264,9 @@ t-59c589d8 = Om buitenshuis muziek aan te vragen of te ontvangen, moet de pc aan
 # tr: Gekoppeld. Tik nu op de telefoon op Nu synchroniseren.
 t-84c4905a = Gekoppeld. Tik nu op de telefoon op Nu synchroniseren.
 
-# pt: Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira.
-# tr: Gekoppeld. Er staat nog geen muziek klaar om te sturen: de telefoon krijgt wat uit de Pipeline komt.
-t-f3fde1f6 = Gekoppeld. Er staat nog geen muziek klaar om te sturen: de telefoon krijgt wat uit de Pipeline komt.
+# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
+# tr: Gekoppeld. Er is nog geen muziek om te sturen: zodra er een komt, ontvangt de telefoon die vanzelf bij de volgende synchronisatie.
+t-41fa01f3 = Gekoppeld. Er is nog geen muziek om te sturen: zodra er een komt, ontvangt de telefoon die vanzelf bij de volgende synchronisatie.
 
 # pt: Parear o celular
 # tr: De telefoon koppelen
@@ -5252,9 +5288,9 @@ t-c2bc0e3d = Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een 
 # tr: Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
 t-1c8d741f = Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
 
-# pt: Procure uma música de que você gosta e baixe um dos resultados.
-# tr: Zoek een nummer dat je leuk vindt en download een van de resultaten.
-t-9be7b6b7 = Zoek een nummer dat je leuk vindt en download een van de resultaten.
+# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
+# tr: Zoek een nummer dat je leuk vindt en download een van de resultaten. Geen idee? Probeer The Slip van Nine Inch Nails: de band zelf heeft het album gratis vrijgegeven.
+t-63dedd6a = Zoek een nummer dat je leuk vindt en download een van de resultaten. Geen idee? Probeer The Slip van Nine Inch Nails: de band zelf heeft het album gratis vrijgegeven.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -5300,9 +5336,9 @@ t-d7a55e28 = Een website maakt een bestand met je lijsten, en de app vindt het z
 # tr: Een nummer dat de app heeft gedownload, is al afgespeeld.
 t-d3ac08c1 = Een nummer dat de app heeft gedownload, is al afgespeeld.
 
-# pt: Ver as pastas
-# tr: Mappen bekijken
-t-c5e8a3ba = Mappen bekijken
+# pt: Ver a pasta
+# tr: De map bekijken
+t-8ec7aae6 = De map bekijken
 
 # pt: Ver na Esteira
 # tr: Bekijken in de Pipeline
@@ -5323,6 +5359,14 @@ t-21418bb7 = Apparaten bekijken
 # pt: Você compartilha {a0}.
 # tr: Je deelt {a0}.
 t-8be4fdc3 = Je deelt { $a0 }.
+
+# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
+# tr: Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
+t-f6e64587 = Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
+
+# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
+# tr: Je zei dat je de telefoon niet met de app gebruikt. Als je van gedachten verandert, kom je hier gewoon terug.
+t-60a0ab40 = Je zei dat je de telefoon niet met de app gebruikt. Als je van gedachten verandert, kom je hier gewoon terug.
 
 # pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
 # tr: Je zei dat je het niet gebruikt. Als je van gedachte verandert, kom dan hier terug.
@@ -6205,10 +6249,6 @@ t-bf2cbd00 = Dubbele nummers komen niet twee keer binnen
 # tr: Neerzetten op een afspeellijst
 t-eb21abcf = Neerzetten op een afspeellijst
 
-# pt: Adicionar outra pasta
-# tr: Nog een map toevoegen
-t-9bda48ef = Nog een map toevoegen
-
 # pt: Boas-vindas ao Audiophile
 # tr: Welkom bij Audiophile
 t-350315b8 = Welkom bij Audiophile
@@ -6229,9 +6269,9 @@ t-89f5f1fb = ACCENT · { $a0 }
 # tr: Op jouw manier
 t-d5bf689e = Op jouw manier
 
-# pt: Escolha uma ou mais pastas. O Audiophile lê as tags e as capas e acompanha o que mudar nelas. Dá para trocar depois em Configurações → Coleção.
-# tr: Kies een of meer mappen. Audiophile leest de tags en covers en houdt bij wat erin verandert. Je kunt dit later wijzigen in Instellingen → Collectie.
-t-d772df1d = Kies een of meer mappen. Audiophile leest de tags en covers en houdt bij wat erin verandert. Je kunt dit later wijzigen in Instellingen → Collectie.
+# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
+# tr: Kies één map, ook als die leeg is. Audiophile leest de muziek erin, bewaart erin wat je downloadt, al georganiseerd, en deelt die op Soulseek. Je kunt dit later wijzigen onder Instellingen → Collectie.
+t-df1ead2b = Kies één map, ook als die leeg is. Audiophile leest de muziek erin, bewaart erin wat je downloadt, al georganiseerd, en deelt die op Soulseek. Je kunt dit later wijzigen onder Instellingen → Collectie.
 
 # pt: IDIOMA
 # tr: TAAL
@@ -6264,6 +6304,10 @@ t-b2226d04 = THEMA
 # pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
 # tr: Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
 t-dd0422d1 = Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
+
+# pt: Trocar a pasta
+# tr: Map wijzigen
+t-a02ffebe = Map wijzigen
 
 # pt: Um pedido
 # tr: Een verzoek
@@ -6749,6 +6793,14 @@ t-fd28706a = 3 u
 # tr: 6 u
 t-b07506d9 = 6 u
 
+# pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
+# tr: De bibliotheek leest {a0} niet meer (de bestanden blijven waar ze zijn)
+t-8823d62c = De bibliotheek leest { $a0 } niet meer (de bestanden blijven waar ze zijn)
+
+# pt: A biblioteca passa a ler esta pasta
+# tr: De bibliotheek leest nu deze map
+t-4ff89e20 = De bibliotheek leest nu deze map
+
 # pt: A capa grande; os controles aparecem com o mouse em cima
 # tr: De grote cover; de bediening verschijnt als de muis erboven staat
 t-b2415983 = De grote cover; de bediening verschijnt als de muis erboven staat
@@ -6824,6 +6876,10 @@ t-d71d9096 = Map toevoegen…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Voeg de map toe waar je muziek staat; de app leest de tags en bouwt de collectie op
 t-a3775fe0 = Voeg de map toe waar je muziek staat; de app leest de tags en bouwt de collectie op
+
+# pt: Agora não
+# tr: Niet nu
+t-800b43bc = Niet nu
 
 # pt: Agora: {nome_atual}
 # tr: Nu: {nome_atual}
@@ -7037,6 +7093,10 @@ t-93d79a3b = Klik om te wijzigen
 # tr: Kolommen van de nummerlijst
 t-e25f6a17 = Kolommen van de nummerlijst
 
+# pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+# tr: Zoals het was voor het samenvoegen. Er is geen bestand verplaatst, dus er gaat niets verloren
+t-b7bdcd37 = Zoals het was voor het samenvoegen. Er is geen bestand verplaatst, dus er gaat niets verloren
+
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Hoe het apparaat deze computer toont · {nome}
 t-03cd6f83 = Hoe het apparaat deze computer toont · { $nome }
@@ -7145,6 +7205,10 @@ t-4e967ac3 = Decodeert elk bestand voordat het wordt geordend
 # tr: Prestaties
 t-910686cd = Prestaties
 
+# pt: Desfazer
+# tr: Ongedaan maken
+t-76ce2857 = Ongedaan maken
+
 # pt: Desfazer o último
 # tr: De laatste ongedaan maken
 t-8b59f4ba = De laatste ongedaan maken
@@ -7217,9 +7281,17 @@ t-403a53cb = Tussen nummers
 # tr: Fouten
 t-f28d9b5e = Fouten
 
+# pt: Escolha a pasta da coleção
+# tr: Kies de verzamelmap
+t-93f9f74f = Kies de verzamelmap
+
 # pt: Escolher
 # tr: Kiezen
 t-26bb8824 = Kiezen
+
+# pt: Escolher…
+# tr: Kiezen…
+t-a8394a30 = Kiezen…
 
 # pt: Esconder faixas repetidas
 # tr: Dubbele nummers verbergen
@@ -7352,6 +7424,10 @@ t-7f7a310a = Installatie en updates
 # pt: Ir até a faixa tocando
 # tr: Naar het nummer dat speelt gaan
 t-0ae3c0d7 = Naar het nummer dat speelt gaan
+
+# pt: Juntar
+# tr: Samenvoegen
+t-295a8351 = Samenvoegen
 
 # pt: LRCLIB baixar letras online
 # tr: LRCLIB songteksten online downloaden
@@ -7585,6 +7661,14 @@ t-e067294d = Controleren mislukt: { $e }
 # tr: Nicotine+ meldt zich niet meer vanzelf aan, deze app start met Windows in plaats van de oude en komt in “Openen met”. De app start opnieuw
 t-7a2c4a4f = Nicotine+ meldt zich niet meer vanzelf aan, deze app start met Windows in plaats van de oude en komt in “Openen met”. De app start opnieuw
 
+# pt: O Soulseek deixa de compartilhar {a0}
+# tr: Soulseek deelt {a0} niet meer
+t-01011464 = Soulseek deelt { $a0 } niet meer
+
+# pt: O Soulseek passa a compartilhar esta pasta
+# tr: Soulseek deelt nu deze map
+t-2940a29e = Soulseek deelt nu deze map
+
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: De telefoon koppelt, vraagt albums aan, bedient de speler en ontvangt wat klaar is
 t-7b0954da = De telefoon koppelt, vraagt albums aan, bedient de speler en ontvangt wat klaar is
@@ -7628,6 +7712,10 @@ t-8642aa40 = Wat een album vormt
 # pt: O que vai para o celular; o Opus é o menor com a mesma qualidade
 # tr: Wat naar de telefoon gaat; Opus is het kleinst bij dezelfde kwaliteit
 t-9dd503a4 = Wat naar de telefoon gaat; Opus is het kleinst bij dezelfde kwaliteit
+
+# pt: O que você baixar chega aqui, e não mais em {a0}
+# tr: Wat je downloadt komt hier, en niet meer in {a0}
+t-8b4ac370 = Wat je downloadt komt hier, en niet meer in { $a0 }
 
 # pt: O que você ouve aqui, para o celular somar
 # tr: Waar je hier naar luistert, zodat de telefoon het kan optellen
@@ -7684,6 +7772,10 @@ t-361b9cad = Ordenen en converteren
 # pt: Original
 # tr: Origineel
 t-a2fe7692 = Origineel
+
+# pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
+# tr: Lopende downloads verlaten {a0} en gaan naar een interne map van de app
+t-c49d20ba = Lopende downloads verlaten { $a0 } en gaan naar een interne map van de app
 
 # pt: Ouvir os sons
 # tr: De geluiden beluisteren
@@ -8045,13 +8137,13 @@ t-955dffb5 = Vervangt verplaatsingen door korte overgangen. Volgt Windows tot je
 # tr: Wijzigen
 t-028d417a = Wijzigen
 
-# pt: Trocar a pasta
-# tr: Map wijzigen
-t-a02ffebe = Map wijzigen
-
 # pt: Trocar os apps
 # tr: De apps wisselen
 t-cfb96a48 = De apps wisselen
+
+# pt: Trocar…
+# tr: Wijzigen…
+t-ea0c265a = Wijzigen…
 
 # pt: Tudo aqui vale na hora e fica salvo.
 # tr: Alles hier geldt meteen en wordt opgeslagen.
@@ -8064,6 +8156,10 @@ t-0319af46 = Alles groeit mee, bovenop de schaal van Windows · nu { $a0 }%
 # pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
 # tr: Alles is al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
 t-b7efc892 = Alles is al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
+
+# pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
+# tr: Alles gebruikt nu de map {p}. Geen enkel bestand verlaat zijn plek, en je kunt het ongedaan maken.
+t-63976daf = Alles gebruikt nu de map { $p }. Geen enkel bestand verlaat zijn plek, en je kunt het ongedaan maken.
 
 # pt: Título e artista
 # tr: Titel en artiest
@@ -8089,9 +8185,17 @@ t-8f3617d9 = Een extra map, in een ander formaat (bijv. alles ook in MP3, dat ov
 # tr: Een genremap vóór de artiest
 t-6f3d6a0a = Een genremap vóór de artiest
 
+# pt: Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+# tr: Eén map, ook als die leeg is: de app leest eruit, bewaart erin wat je downloadt en deelt die op Soulseek
+t-adcabc23 = Eén map, ook als die leeg is: de app leest eruit, bewaart erin wat je downloadt en deelt die op Soulseek
+
 # pt: Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
 # tr: Gebruikt ReplayGain-tags om alles op hetzelfde volume af te spelen. Per album behoudt de dynamiek van de plaat
 t-dac4143e = Gebruikt ReplayGain-tags om alles op hetzelfde volume af te spelen. Per album behoudt de dynamiek van de plaat
+
+# pt: Usar uma pasta só para tudo
+# tr: Eén map voor alles gebruiken
+t-3f78014b = Eén map voor alles gebruiken
 
 # pt: Use Ctrl, Alt ou Win junto com uma tecla. Esc cancela.
 # tr: Gebruik Ctrl, Alt of Win samen met een toets. Esc annuleert.
@@ -8144,6 +8248,10 @@ t-8810f8d9 = Standaardwaarden herstellen
 # pt: Voltar de onde parou
 # tr: Verdergaan waar je was gebleven
 t-9d756b49 = Verdergaan waar je was gebleven
+
+# pt: Voltar às pastas separadas
+# tr: Terug naar aparte mappen
+t-9c7eff09 = Terug naar aparte mappen
 
 # pt: Volume igual
 # tr: Gelijk volume
@@ -8269,9 +8377,17 @@ t-ed3e8ed2 = { $a0 } pictogrammen
 # tr: {e}. De app gebruikt het standaardthema tot je het herstelt
 t-27e9e1a9 = { $e }. De app gebruikt het standaardthema tot je het herstelt
 
+# pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
+# tr: {n} · ontvangt wat je downloadt en is de map die Soulseek deelt
+t-2047bc87 = { $n } · ontvangt wat je downloadt en is de map die Soulseek deelt
+
 # pt: {p} · desligada
 # tr: {p} · uit
 t-8c40c430 = { $p } · uit
+
+# pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
+# tr: {p} · wat je downloadt komt hier georganiseerd binnen (wijzig in Collectie)
+t-8ea7db4b = { $p } · wat je downloadt komt hier georganiseerd binnen (wijzig in Collectie)
 
 # pt: {sub} · não escolhida
 # tr: {sub} · niet gekozen
@@ -8513,10 +8629,6 @@ t-d5e9b3d5 = Kies een bron · { $a0 }
 # tr: Keuzes, quarantaines en fouten verschijnen hier.
 t-233ada8c = Keuzes, quarantaines en fouten verschijnen hier.
 
-# pt: Escolher a pasta da coleção
-# tr: De collectiemap kiezen
-t-77696d25 = De collectiemap kiezen
-
 # pt: Escolher coleção
 # tr: Collectie kiezen
 t-2cb3e982 = Collectie kiezen
@@ -8684,10 +8796,6 @@ t-eed181eb = { $a0 }/{ $a1 } nummers
 # pt: {esperando} esperando você
 # tr: {esperando} wachten op jou
 t-bd94470e = { $esperando } wachten op jou
-
-# pt: Agora não
-# tr: Niet nu
-t-800b43bc = Niet nu
 
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Willekeurig. Zo weet ik dat twee rapporten van dezelfde plek kwamen, zonder te weten van wie.
@@ -9029,6 +9137,10 @@ t-6669962a = Het Soulseek-netwerk is de weg waarlangs de app muziek vindt en dow
 # tr: Toevoegen uit bibliotheek
 t-c7515538 = Toevoegen uit bibliotheek
 
+# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Er is hier nog geen muziek. Download via Soulseek of haal uit Spotify: alles komt in de verzamelmap en verschijnt op dit scherm.
+t-c2d76ebb = Er is hier nog geen muziek. Download via Soulseek of haal uit Spotify: alles komt in de verzamelmap en verschijnt op dit scherm.
+
 # pt: Artistas da sua coleção
 # tr: Artiesten uit je collectie
 t-75072678 = Artiesten uit je collectie
@@ -9056,6 +9168,10 @@ t-77973a27 = Goedemorgen
 # pt: Chegaram há pouco
 # tr: Net binnengekomen
 t-56a4ce51 = Net binnengekomen
+
+# pt: Como começar
+# tr: Aan de slag
+t-82d9b110 = Aan de slag
 
 # pt: Continue de onde parou
 # tr: Ga verder waar je was gebleven
@@ -11825,9 +11941,9 @@ t-a12cab6f = Niets wacht op downloaden
 # tr: Geen, download het
 t-f7fef35c = Geen, download het
 
-# pt: No Soulseek muda quem está ligado: outra hora pode dar certo
-# tr: Op Soulseek komen en gaan mensen: een andere keer kan het wel lukken
-t-a7b781b5 = Op Soulseek komen en gaan mensen: een andere keer kan het wel lukken
+# pt: No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana
+# tr: Op Soulseek verandert wie online is: ik probeer het over een week vanzelf opnieuw
+t-77ffcf9a = Op Soulseek verandert wie online is: ik probeer het over een week vanzelf opnieuw
 
 # pt: Não achadas: {a0}
 # tr: Niet gevonden: {a0}
