@@ -210,5 +210,7 @@ class Preferencias(ctx: Context) {
     var guiaLembreteVisto by bool("guia_lembrete_visto", false)
     var guiaPermitiu by texto("guia_permitiu", "")
     var guiaRecebeu by texto("guia_recebeu", "")
+    /** "Fica para depois": o PC ainda não tinha música para mandar. */
+    var guiaReceberDepois by texto("guia_receber_depois", "")
     var guiaFora by texto("guia_fora", "")
 }

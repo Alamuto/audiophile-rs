@@ -137,15 +137,28 @@ impl Casca {
         };
         let util = (largura - 72.0 - 16.0).max(320.0);
         let editando = self.inicio_editando;
-        let botao = self.botao(
-            "tocar_tudo",
-            Some("shuffle"),
-            tr!("Tocar tudo no aleatório"),
-            true,
-            v,
-            cx,
-            Acao::TocarTudo,
-        );
+        // coleção vazia: não há o que tocar; o botão leva ao tutorial, que diz como começar
+        let botao = if self.contagens.faixas == 0 && self.varredura.is_none() {
+            self.botao(
+                "tocar_tudo",
+                Some("graduation-cap"),
+                tr!("Como começar"),
+                true,
+                v,
+                cx,
+                Acao::Guia(crate::guia_ui::AcaoGuia::Abrir),
+            )
+        } else {
+            self.botao(
+                "tocar_tudo",
+                Some("shuffle"),
+                tr!("Tocar tudo no aleatório"),
+                true,
+                v,
+                cx,
+                Acao::TocarTudo,
+            )
+        };
         let b_editar = self.botao(
             "inicio_editar",
             Some(if editando { "check" } else { "sliders-horizontal" }),
@@ -972,8 +985,14 @@ impl Casca {
             .flex()
             .flex_col()
             .gap(px(12.0))
-            .child(tipo(div(), t().tipo.title2).child(tr!("Sua coleção")))
             .child(linha)
+            .when(c.faixas == 0 && self.varredura.is_none(), |d| {
+                d.child(
+                    tipo(div(), t().tipo.callout).text_color(v.fraco()).child(tr!(
+                        "Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela."
+                    )),
+                )
+            })
             // a varredura andando (a primeira, de uma coleção grande, leva um tempo): diz que está lendo
             .when_some(
                 self.varredura

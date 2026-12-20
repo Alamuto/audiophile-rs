@@ -218,10 +218,11 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
                         Box(Modifier.fillMaxWidth(fr).fillMaxHeight().background(acento))
                     }
                 }
-                feito -> Vendo(Icones.circleCheck, tr("A música do PC já está neste celular."), Tokens.tomOk)
+                f.recebeu -> Vendo(Icones.circleCheck, tr("A música do PC já está neste celular."), Tokens.tomOk)
+                feito -> Vendo(Icones.circleCheck, tr("Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização."), Tokens.tomOk)
                 pc.erroSync != null -> Vendo(Icones.circleAlert, trf("A última tentativa parou: {motivo}", "motivo" to pc.erroSync), Tokens.tomWarn)
                 pc.adiadaPeloRelay -> Vendo(Icones.clock, tr("A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora."), Tokens.tomWarn)
-                pc.quandoSync > 0 -> Vendo(Icones.clock, tr("O PC ainda não tem música pronta para mandar. Baixe algo por lá e tente de novo."), Tokens.tomWarn)
+                pc.quandoSync > 0 -> Vendo(Icones.clock, tr("O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha."))
                 else -> Vendo(Icones.download, tr("Toque em Sincronizar agora e deixe o app aberto na primeira vez."))
             }
             if (f.feito(PassoGuia.Parear) && !pc.sincronizando) {
@@ -230,6 +231,7 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
                         estado.prefs.sincronizar = true
                         Sincronizacao.agoraPeloUsuario(ctx)
                     }
+                    if (!feito && pc.quandoSync > 0 && pc.erroSync == null) Chip(tr("Fica para depois"), false) { Guia.adiarReceber() }
                 }
             }
             if (!feito && f.feito(PassoGuia.Parear)) SeNaoDer(tr("Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi."))

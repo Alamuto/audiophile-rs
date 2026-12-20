@@ -303,9 +303,9 @@ impl Casca {
         cx: &mut Context<Self>,
     ) -> Div {
         let mut acoes = div().flex().flex_wrap().items_center().gap(px(10.0));
-        const IDS: [&str; 2] = ["guia_b0", "guia_b1"];
+        const IDS: [&str; 3] = ["guia_b0", "guia_b1", "guia_b2"];
         let n_botoes = self.guia_botoes(q, f).len();
-        for (i, b) in self.guia_botoes(q, f).into_iter().take(2).enumerate() {
+        for (i, b) in self.guia_botoes(q, f).into_iter().take(3).enumerate() {
             let BotaoGuia { icone, rotulo, acao } = b;
             let principal = i == 0 && !sit.resolvido();
             acoes = acoes.child(self.botao(IDS[i], Some(icone), rotulo, principal, v, cx, acao));

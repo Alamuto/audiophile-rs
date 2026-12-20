@@ -552,3 +552,11 @@ Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas
    faixas do mesmo álbum numa busca de álbum com `faltam`, e "não achado" só volta sozinho depois de 7 dias (até 3
    vezes). Medida (`cargo test -p engine ritmo -- --nocapture`, 500 faixas falsas, 3 em 10 sem resultado, 8 min por
    download): antes 500 buscas e 8,7 h; depois 180 buscas e 0,9 h.
+3. **Tutorial sem beco para quem chega sem nada.** Percorrido num perfil vazio (`--portatil`, capturas por
+   `PrintWindow`, demos novas `--abrir guia_vazio` e `guia_vazio_celular`). Travas achadas: pasta vazia ficava em
+   "atenção" para sempre; Baixar não tinha sugestão nem saída; Celular sem celular não terminava; no celular, Receber
+   esperava música que o PC não tinha; o Início vazio oferecia "Tocar tudo no aleatório" e repetia "Sua coleção".
+   Agora: pasta lida (mesmo vazia) conta como compartilhada; Baixar tem "Buscar a sugestão" (The Slip, do Nine Inch
+   Nails, liberado de graça pela banda) e "Não preciso agora"; Celular tem "Não uso celular"; pular só vale quando a
+   pessoa diz (`Marcas::baixar_pulado`/`celular_pulado`); no celular, "Fica para depois" em Receber; Início vazio
+   mostra "Como começar". A tela de estatísticas vazia não foi vista (o `--abrir` não abre essa tela).

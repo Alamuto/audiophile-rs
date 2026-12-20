@@ -45,6 +45,10 @@ pub struct Marcas {
     pub compartilhou: bool,
     /// Uma música baixada pelo app já tocou (a música pode sair da coleção depois).
     pub tocou: bool,
+    /// A pessoa disse que não precisa baixar agora (quem só quer tocar o que já tem).
+    pub baixar_pulado: bool,
+    /// A pessoa disse que não usa o celular com o app.
+    pub celular_pulado: bool,
 }
 
 /// O que a última tentativa de usar a conta mostrou, nesta sessão.
@@ -111,15 +115,18 @@ impl Fatos {
             // quem já baixava antes do tutorial existir: música que chegou prova que a rede respondia
             Passo::Conta if self.marcas.respondeu_para.is_empty() && self.do_banco.baixadas.pedidos > 0 => Feito,
             Passo::Conta => Falta,
+            // uma pasta vazia também vale: o que chegar nela passa a ser compartilhado (quem começa sem música
+            // não tem o que mostrar ainda, e não pode ficar parado aqui)
             Passo::Compartilhar => match self.compartilhados {
-                Some(n) if n > 0 => Feito,
-                Some(_) if self.tem_pasta => Atencao,
+                Some(n) if n > 0 || self.tem_pasta => Feito,
                 None if self.tem_pasta && self.marcas.compartilhou => Feito,
                 _ => Falta,
             },
             Passo::Baixar if self.marcas.tocou || self.do_banco.baixadas.tocou => Feito,
+            Passo::Baixar if self.marcas.baixar_pulado => Pulado,
             Passo::Baixar => Falta,
             Passo::Celular if self.do_banco.sincronizados > 0 => Feito,
+            Passo::Celular if self.marcas.celular_pulado => Pulado,
             Passo::Celular => Falta,
         }
     }
@@ -153,8 +160,8 @@ impl Fatos {
     pub fn marcas_novas(&self) -> Option<Marcas> {
         let mut m = self.marcas.clone();
         m.tocou |= self.do_banco.baixadas.tocou;
-        if let Some(n) = self.compartilhados {
-            m.compartilhou = n > 0;
+        if self.compartilhados.is_some() {
+            m.compartilhou = self.tem_pasta;
         }
         (m != self.marcas).then_some(m)
     }
@@ -265,13 +272,14 @@ mod testes {
     }
 
     #[test]
-    fn compartilhar_precisa_de_arquivo_de_fato() {
+    fn compartilhar_precisa_de_pasta_lida_mesmo_vazia() {
         let mut f = com_conta();
         f.compartilhados = Some(0);
         assert_eq!(f.situacao(Passo::Compartilhar), Falta);
-        // escolheu uma pasta vazia
+        // quem chega sem música escolhe a pasta da coleção vazia: vale, e fica valendo
         f.tem_pasta = true;
-        assert_eq!(f.situacao(Passo::Compartilhar), Atencao);
+        assert_eq!(f.situacao(Passo::Compartilhar), Feito);
+        assert!(f.marcas_novas().unwrap().compartilhou);
         // a pasta ainda não foi lida nesta sessão: só vale se já foi antes
         f.compartilhados = None;
         assert_eq!(f.situacao(Passo::Compartilhar), Falta);
@@ -301,6 +309,26 @@ mod testes {
         assert_eq!(f.situacao(Passo::Celular), Falta);
         f.do_banco.sincronizados = 1;
         assert_eq!(f.situacao(Passo::Celular), Feito);
+    }
+
+    #[test]
+    fn quem_chega_sem_nada_termina_sem_beco() {
+        // sem música, sem Spotify, sem celular: cada passo tem saída, e pular só vale quando a pessoa diz
+        let mut f = com_conta();
+        f.spotify_pulado = true;
+        f.marcas.respondeu_para = "ouvinte".into();
+        f.tem_pasta = true;
+        f.compartilhados = Some(0);
+        assert_eq!(f.proximo(), Some(Passo::Baixar));
+        f.marcas.baixar_pulado = true;
+        assert_eq!(f.situacao(Passo::Baixar), Pulado);
+        assert_eq!(f.proximo(), Some(Passo::Celular));
+        f.marcas.celular_pulado = true;
+        assert!(f.completo());
+        assert!(!f.lembrar(100 * DIA));
+        // baixou e tocou depois: é feito, não pulado
+        f.do_banco.baixadas.tocou = true;
+        assert_eq!(f.situacao(Passo::Baixar), Feito);
     }
 
     #[test]
@@ -340,6 +368,8 @@ mod testes {
             respondeu_para: "ouvinte".into(),
             compartilhou: true,
             tocou: true,
+            baixar_pulado: true,
+            celular_pulado: false,
         };
         {
             let motor = Motor::abrir(Locais::em(&dir)).unwrap();

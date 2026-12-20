@@ -160,6 +160,10 @@ impl Destino {
     }
 }
 
+/// O primeiro download sugerido a quem chega sem música: um álbum que a própria banda liberou de graça (2008,
+/// Creative Commons) e que é fácil de achar no Soulseek.
+pub const SUGESTAO: &str = "Nine Inch Nails The Slip";
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoGuia {
     /// Abre o tutorial (do menu, do fim das boas-vindas ou do lembrete).
@@ -172,6 +176,10 @@ pub enum AcaoGuia {
     LerPastas,
     TocarBaixada(i64),
     PularSpotify(bool),
+    /// "Não preciso agora": pula o passo (Baixar ou Celular), ou desfaz.
+    Pular(Passo, bool),
+    /// Busca a sugestão de primeiro download.
+    Sugestao,
     Topico(Topico),
     /// A ajuda num diálogo, no lugar da dúvida.
     Ver(Topico),
@@ -453,6 +461,12 @@ impl Casca {
             },
             Passo::Conta => self.guia_frase_conta(f),
             Passo::Compartilhar => match (sit, f.compartilhados) {
+                (Situacao::Feito, Some(0)) => (
+                    Bom,
+                    s(tr!(
+                        "A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem."
+                    )),
+                ),
                 (Situacao::Feito, Some(n)) => (
                     Bom,
                     trf!(
@@ -462,12 +476,6 @@ impl Casca {
                 ),
                 (Situacao::Feito, None) => (Bom, s(tr!("Você já compartilha músicas."))),
                 _ if self.slsk.compartilhado.0 && f.tem_pasta => (Andando, s(tr!("Lendo as pastas compartilhadas…"))),
-                (Situacao::Atencao, _) => (
-                    Atencao,
-                    s(tr!(
-                        "A pasta escolhida não tem nenhum arquivo que os outros possam ver. Escolha outra, ou leia de novo."
-                    )),
-                ),
                 _ if f.tem_pasta => (
                     Neutro,
                     s(tr!("A pasta está escolhida. Falta o app ler os arquivos dela.")),
@@ -538,6 +546,14 @@ impl Casca {
     fn guia_frase_baixar(&self, f: &Fatos) -> (TomGuia, String) {
         use TomGuia::*;
         let s = |t: &str| t.to_owned();
+        if f.situacao(Passo::Baixar) == Situacao::Pulado {
+            return (
+                Neutro,
+                s(tr!(
+                    "Você disse que não precisa agora. Quando quiser, é só voltar aqui."
+                )),
+            );
+        }
         match self.guia_estagio(f) {
             Estagio::Tocou => (Bom, s(tr!("Uma música baixada pelo app já tocou."))),
             Estagio::SemEsteira => (
@@ -548,7 +564,9 @@ impl Casca {
             ),
             Estagio::Pedir => (
                 Neutro,
-                s(tr!("Procure uma música de que você gosta e baixe um dos resultados.")),
+                s(tr!(
+                    "Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça."
+                )),
             ),
             Estagio::Baixando => (
                 Andando,
@@ -575,6 +593,14 @@ impl Casca {
         let s = |t: &str| t.to_owned();
         if f.situacao(Passo::Celular) == Situacao::Feito {
             return (Bom, s(tr!("O celular já terminou uma sincronização.")));
+        }
+        if f.situacao(Passo::Celular) == Situacao::Pulado {
+            return (
+                Neutro,
+                s(tr!(
+                    "Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui."
+                )),
+            );
         }
         if self.guia.demo.is_none()
             && self
@@ -605,7 +631,7 @@ impl Casca {
             return (
                 Neutro,
                 s(tr!(
-                    "Pareado. Ainda não há música pronta para mandar: o celular recebe o que sai da Esteira."
+                    "Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização."
                 )),
             );
         }
@@ -710,7 +736,7 @@ impl Casca {
             Passo::Compartilhar => {
                 let ir = AcaoGuia::Ir(p, Destino::Compartilhar);
                 match sit {
-                    Situacao::Feito => vec![b("folder-open", tr!("Ver as pastas"), ir)],
+                    Situacao::Feito => vec![b("folder-open", tr!("Ver a pasta"), ir)],
                     _ if f.tem_pasta => vec![
                         b("refresh-cw", tr!("Ler de novo"), AcaoGuia::LerPastas),
                         b("folder-plus", tr!("Escolher outra"), ir),
@@ -721,8 +747,17 @@ impl Casca {
             Passo::Baixar => {
                 let esteira = |r| b("workflow", r, AcaoGuia::Ir(p, Destino::Esteira));
                 let buscar = |r| b("search", r, AcaoGuia::Ir(p, Destino::Buscar));
+                let pular = b("x", tr!("Não preciso agora"), AcaoGuia::Pular(p, true));
+                if sit == Situacao::Pulado {
+                    return vec![buscar(tr!("Buscar uma música"))];
+                }
                 match self.guia_estagio(f) {
-                    Estagio::Tocou | Estagio::Pedir => vec![buscar(tr!("Buscar uma música"))],
+                    Estagio::Tocou => vec![buscar(tr!("Buscar uma música"))],
+                    Estagio::Pedir => vec![
+                        buscar(tr!("Buscar uma música")),
+                        b("sparkles", tr!("Buscar a sugestão"), AcaoGuia::Sugestao),
+                        pular,
+                    ],
                     Estagio::SemEsteira => vec![esteira(tr!("Ligar a Esteira"))],
                     Estagio::Pronta => {
                         let mut v = Vec::new();
@@ -738,15 +773,21 @@ impl Casca {
                     _ => vec![esteira(tr!("Ver na Esteira"))],
                 }
             }
-            Passo::Celular => vec![b(
-                "smartphone",
-                if f.do_banco.pareados > 0 {
-                    tr!("Ver os aparelhos")
-                } else {
-                    tr!("Parear o celular")
-                },
-                AcaoGuia::Ir(p, Destino::Aparelhos),
-            )],
+            Passo::Celular => {
+                let mut v = vec![b(
+                    "smartphone",
+                    if f.do_banco.pareados > 0 {
+                        tr!("Ver os aparelhos")
+                    } else {
+                        tr!("Parear o celular")
+                    },
+                    AcaoGuia::Ir(p, Destino::Aparelhos),
+                )];
+                if sit == Situacao::Falta && f.do_banco.pareados == 0 {
+                    v.push(b("x", tr!("Não uso celular"), AcaoGuia::Pular(p, true)));
+                }
+                v
+            }
         }
     }
 
@@ -791,6 +832,23 @@ impl Casca {
                 let sim = *sim;
                 let _ = self.motor.mudar_config(|c| c.interface.spotify_dispensado = sim);
                 self.guia.aberto = None;
+            }
+            AcaoGuia::Pular(p, sim) => {
+                let mut m = self.guia.marcas.clone();
+                match p {
+                    Passo::Baixar => m.baixar_pulado = *sim,
+                    Passo::Celular => m.celular_pulado = *sim,
+                    _ => {}
+                }
+                self.guia_guardar(m);
+                self.guia.aberto = None;
+            }
+            AcaoGuia::Sugestao => {
+                self.guia_levar(Passo::Baixar, Destino::Buscar, window, cx);
+                self.slsk
+                    .campo_busca
+                    .update(cx, |s, cx| s.set_value(SUGESTAO, window, cx));
+                self.executar_slsk(&AcaoSlsk::Buscar, window, cx);
             }
             AcaoGuia::Topico(t) => {
                 self.guia.topico = (self.guia.topico != Some(*t)).then_some(*t);
@@ -930,6 +988,14 @@ impl Casca {
                 f.compartilhados = Some(214);
                 f.marcas.tocou = true;
                 f.do_banco.pareados = 1;
+            }
+            // quem chega sem nada: sem Spotify, a pasta da coleção vazia, sem celular
+            "guia_vazio" | "guia_vazio_celular" => {
+                f.spotify_pulado = true;
+                f.marcas.respondeu_para = f.conta.clone();
+                f.tem_pasta = true;
+                f.compartilhados = Some(0);
+                f.marcas.baixar_pulado = qual == "guia_vazio_celular";
             }
             "guia_lembrete" => {
                 self.guia.lembrete = true;

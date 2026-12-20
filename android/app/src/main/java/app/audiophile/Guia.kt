@@ -20,6 +20,8 @@ data class FatosGuia(
     val pareado: Boolean = false,
     val permitido: Boolean = false,
     val recebeu: Boolean = false,
+    /** A pessoa deixou para quando o PC tiver música (um PC novo, sem nada, não pode travar o passo). */
+    val adiou: Boolean = false,
     val escolheu: Boolean = false,
     val fora: Boolean = false,
     val conviteEm: Long = 0,
@@ -28,7 +30,7 @@ data class FatosGuia(
     fun feito(p: PassoGuia): Boolean =
         when (p) {
             PassoGuia.Parear -> pareado && permitido
-            PassoGuia.Receber -> pareado && recebeu
+            PassoGuia.Receber -> pareado && (recebeu || adiou)
             PassoGuia.Escolher -> pareado && escolheu
             PassoGuia.Fora -> pareado && fora
         }
@@ -72,6 +74,7 @@ object Guia {
                 else -> prova(p.guiaPermitiu) || recebeu
             },
             recebeu = recebeu,
+            adiou = prova(p.guiaReceberDepois),
             escolheu = estado.pc.escolha.atual?.tudo == false,
             fora = prova(p.guiaFora),
             conviteEm = p.guiaConviteEm,
@@ -115,6 +118,11 @@ object Guia {
     /** Uma sincronização foi até o fim e há música do PC neste aparelho. */
     fun recebeu() {
         if (chave.isNotEmpty()) estado.prefs.guiaRecebeu = chave
+    }
+
+    /** O PC ainda não tem música: o passo fica para depois, sem travar o tutorial. */
+    fun adiarReceber() {
+        if (chave.isNotEmpty()) estado.prefs.guiaReceberDepois = chave
     }
 
     /** Pelos dados móveis, sem Wi-Fi nem cabo. */
