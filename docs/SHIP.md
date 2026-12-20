@@ -464,16 +464,18 @@ versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
   antes de qualquer rede. É uma causa possível, não provada, das falhas de ligação celular ↔ PC.
 - **Novidades** saiu do celular.
 
-### 1.1.0 preparada para teste (19/12), não publicada
+### 1.1.0 preparada para teste (19/12, refeita em 20/12), não publicada
 
-Spotify, escolha do celular e tutorial (abaixo). Notas em `docs/NOTAS-1.1.0.md`. Zip `b654e323…b999` (assinatura
-confere, `--version` 1.1.0, sem caminhos locais, abre num perfil vazio); apk `3e88c671…fb82`, certificado
+Spotify, escolha do celular e tutorial (abaixo). Notas em `docs/NOTAS-1.1.0.md`. Zip `7d14ede7…222e` (assinatura
+confere, `--version` 1.1.0, sem caminhos locais, abre num perfil vazio); apk `838df48a…792d`, certificado
 `5132e8c5…89e5`, versionCode 10100 (daqui em diante: maior×10000 + menor×100 + correção). No emulador, instala por cima
 da 1.0.10 e abre. Se o teste pedir correção, os dois pacotes são refeitos.
 
 - **`audiophile --help` migrava o banco do usuário.** Qualquer opção desconhecida abria o motor no perfil real. Em 19/12
   isso, rodado durante o desenvolvimento, levou um banco de verdade à versão 12, que a 1.0.10 instalada não abre.
   Corrigido: ajuda e opções desconhecidas não abrem o motor. Em teste, sempre `--dados PASTA` ou `--portatil PASTA`.
+- **Fechar vai para a área de notificação (20/12).** Um segundo tratador de fechar no `main.rs` anulava o da bandeja. E só há
+  uma cópia por perfil, também depois de instalar e com a primeira ainda abrindo. Conferido no `.exe` do pacote.
 - **Estatísticas no PC (20/12).** Tela nova ao lado de Você; a conta foi para `core-store::estatisticas` e o celular usa a mesma. O que toca no celular fica de fora: só chegam contagens sem data.
 - **Voltar da 1.1.0 para a 1.0.x não funciona** com o mesmo banco (versão 12; a 1.0.10 vai até a 10).
 
