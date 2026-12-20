@@ -328,6 +328,15 @@ impl Banco {
         Ok(n)
     }
 
+    /// Todas as consultas que a esteira já buscou (sem repetir).
+    pub fn esteira_consultas(&self) -> Res<Vec<String>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT DISTINCT consulta FROM pedidos WHERE consulta IS NOT NULL")?;
+        let v = st.query_map([], |r| r.get(0))?.collect::<Result<Vec<String>, _>>()?;
+        Ok(v)
+    }
+
     pub fn esteira_meta(&self, chave: &str) -> Res<Option<String>> {
         Ok(self
             .conn

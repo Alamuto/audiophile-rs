@@ -536,3 +536,11 @@ porta em que o PC não atende em IPv4.
   iroh 1.6 lista o soquete IPv4 primeiro.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
+
+## Depois da 1.1.0
+
+Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas em `docs/NOTAS-1.1.1.md`):
+
+1. **Buscas automáticas fora da aba Buscar.** As buscas da esteira usavam o mesmo pedido do cliente Soulseek que as
+   da tela, e a tela abria uma aba para todo `BuscaIniciada` (e gravava no histórico). Agora o pedido leva `auto`; a
+   tela ignora essas e o histórico não as grava. Uma vez por perfil, o histórico perde as consultas que a esteira já fez.

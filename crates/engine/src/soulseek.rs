@@ -28,6 +28,7 @@ impl Motor {
         }
         let pasta = self.soulseek_pasta();
         std::fs::create_dir_all(&pasta)?;
+        self.soulseek_limpar_historico();
         let c = slsk_client::Cliente::iniciar(self.config().soulseek, pasta)?;
         let original = c.eventos();
         let (tx, rx) = async_channel::unbounded();
@@ -46,6 +47,34 @@ impl Motor {
         *self.0.soulseek_eventos.lock().unwrap() = Some(rx.clone());
         *g = Some(c);
         Ok(rx)
+    }
+
+    /// Até a 1.1.0 as buscas da esteira entravam no histórico da tela de busca. Uma vez por perfil, tira de
+    /// lá o que a esteira buscou.
+    fn soulseek_limpar_historico(&self) {
+        const FEITO: &str = "historico_sem_esteira";
+        if self.com_banco(|b| b.esteira_meta(FEITO)).ok().flatten().is_some() {
+            return;
+        }
+        let Ok(consultas) = self.com_banco(|b| b.esteira_consultas()) else {
+            return;
+        };
+        let da_esteira: std::collections::HashSet<String> = consultas
+            .iter()
+            .map(|c| slsk_client::busca::tratar(c).limpo.to_lowercase())
+            .collect();
+        let antes = self.config().soulseek.busca.historico.len();
+        let r = self.mudar_config(|c| {
+            c.soulseek
+                .busca
+                .historico
+                .retain(|h| !da_esteira.contains(&h.to_lowercase()))
+        });
+        if r.is_ok() {
+            let tiradas = antes - self.config().soulseek.busca.historico.len();
+            tracing::info!("histórico de buscas: {tiradas} buscas da esteira tiradas");
+            let _ = self.com_banco(|b| b.definir_esteira_meta(FEITO, "1"));
+        }
     }
 
     /// Derruba o cliente (sai da rede, grava a lista de transferências).
@@ -103,5 +132,45 @@ impl Motor {
             return Ok(());
         }
         self.mudar_config(|c| c.soulseek = nova)
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use crate::{Locais, Motor};
+    use core_store::esteira::NovoPedido;
+
+    #[test]
+    fn historico_perde_so_o_que_a_esteira_buscou_e_uma_vez() {
+        let dir = std::env::temp_dir().join(format!("audiophile-slsk-hist-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let m = Motor::abrir(Locais::em(&dir)).unwrap();
+        m.com_banco(|b| {
+            b.criar_pedido(&NovoPedido {
+                tipo: "faixas",
+                origem: "spotify",
+                estado: "novo",
+                titulo: "x",
+                pasta_fonte: None,
+                arquivos: "[]",
+                consulta: Some("Green Day 21 Guns"),
+                candidato: "{}",
+                chave_idem: None,
+                motivo: "",
+            })
+            .map(|_| ())
+        })
+        .unwrap();
+        m.mudar_config(|c| c.soulseek.busca.historico = vec!["green day 21 guns".into(), "Radiohead".into()])
+            .unwrap();
+        m.soulseek_limpar_historico();
+        assert_eq!(m.config().soulseek.busca.historico, ["Radiohead"]);
+        // a pessoa busca o mesmo depois: fica
+        m.mudar_config(|c| c.soulseek.busca.historico.insert(0, "Green Day 21 Guns".into()))
+            .unwrap();
+        m.soulseek_limpar_historico();
+        assert_eq!(m.config().soulseek.busca.historico.len(), 2);
+        drop(m);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

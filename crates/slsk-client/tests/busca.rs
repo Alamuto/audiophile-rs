@@ -171,3 +171,26 @@ async fn busca_sem_conexao_falha_com_motivo() {
     let e = esperar(&c, |e| matches!(e, Evento::BuscaFalhou { .. })).await;
     assert!(matches!(e, Evento::BuscaFalhou { token: t, ref motivo } if t == token && motivo == "busca vazia"));
 }
+
+#[tokio::test]
+async fn busca_da_esteira_nao_entra_no_historico_e_vem_marcada() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (a, _p) = cliente(&fs, "ana").await;
+    let mut b = Cru::entrar(&fs, "bia").await;
+    let token = a.novo_token();
+    a.pedir(Pedido::Buscar {
+        token,
+        termo: "Miles Davis".into(),
+        modo: Modo::Global,
+        auto: true,
+    });
+    let e = esperar(&a, |e| matches!(e, Evento::BuscaIniciada { .. } | Evento::Config(_))).await;
+    assert!(
+        matches!(e, Evento::BuscaIniciada { token: t, auto: true, .. } if t == token),
+        "nada de histórico novo: {e:?}"
+    );
+    // a busca anda normalmente
+    let (_, t, _) = responder(&mut b).await;
+    assert_eq!(t, token);
+    esperar(&a, |e| matches!(e, Evento::Resultados { .. })).await;
+}

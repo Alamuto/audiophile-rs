@@ -74,6 +74,7 @@ impl Cliente {
             token,
             termo: termo.to_owned(),
             modo,
+            auto: false,
         });
         token
     }

@@ -145,6 +145,7 @@ impl Rede for RedeMotor {
             token,
             termo: termo.to_owned(),
             modo: slsk_client::busca::Modo::Global,
+            auto: true,
         });
         Ok(token)
     }

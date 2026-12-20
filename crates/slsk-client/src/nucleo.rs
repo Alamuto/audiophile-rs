@@ -54,6 +54,8 @@ pub enum Pedido {
         token: u32,
         termo: String,
         modo: Modo,
+        /// feita pela esteira: não vira aba nem entra no histórico
+        auto: bool,
     },
     /// para de aceitar resultados (a aba fechou)
     PararBusca {
@@ -143,6 +145,8 @@ pub enum Evento {
         token: u32,
         termo: Termo,
         modo: Modo,
+        /// feita pela esteira (a tela de busca não mostra)
+        auto: bool,
     },
     Resultados {
         token: u32,
@@ -636,7 +640,12 @@ impl Nucleo {
                 self.atualizar_limite_download();
                 self.verificar_fila();
             }
-            Pedido::Buscar { token, termo, modo } => self.buscar(token, &termo, modo),
+            Pedido::Buscar {
+                token,
+                termo,
+                modo,
+                auto,
+            } => self.buscar(token, &termo, modo, auto),
             Pedido::PararBusca { token } => {
                 if let Some(b) = self.buscas.get_mut(&token) {
                     if b.desejo.is_some() {
@@ -785,7 +794,7 @@ impl Nucleo {
 
     // ---------- buscas ----------
 
-    fn buscar(&mut self, token: u32, termo: &str, modo: Modo) {
+    fn buscar(&mut self, token: u32, termo: &str, modo: Modo, auto: bool) {
         let t = busca::tratar(termo);
         if t.transmitido.is_empty() {
             self.emitir(Evento::BuscaFalhou {
@@ -794,7 +803,7 @@ impl Nucleo {
             });
             return;
         }
-        if self.config.busca.historico_ligado {
+        if self.config.busca.historico_ligado && !auto {
             let h = &mut self.config.busca.historico;
             h.retain(|x| *x != t.limpo);
             h.insert(0, t.limpo.clone());
@@ -816,6 +825,7 @@ impl Nucleo {
             token,
             termo: t.clone(),
             modo: modo.clone(),
+            auto,
         });
         self.enviar_busca(token, &t, &modo);
     }

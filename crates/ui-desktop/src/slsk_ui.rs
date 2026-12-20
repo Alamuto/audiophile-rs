@@ -1001,7 +1001,9 @@ impl Casca {
             }
             Evento::Porta(r) => self.slsk.porta = Some(r),
             Evento::BuscaIniciada { token, .. } if self.slsk.teste.e_este(token) => {}
-            Evento::BuscaIniciada { token, termo, modo } => {
+            // as da esteira aparecem nos Downloads e no progresso dela, não aqui
+            Evento::BuscaIniciada { auto: true, .. } => {}
+            Evento::BuscaIniciada { token, termo, modo, .. } => {
                 if !self.slsk.buscas.iter().any(|b| b.token == token) {
                     let nova = self.nova_busca(token, termo.limpo, modo);
                     self.slsk.buscas.push(nova);
