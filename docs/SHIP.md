@@ -544,3 +544,11 @@ Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas
 1. **Buscas automáticas fora da aba Buscar.** As buscas da esteira usavam o mesmo pedido do cliente Soulseek que as
    da tela, e a tela abria uma aba para todo `BuscaIniciada` (e gravava no histórico). Agora o pedido leva `auto`; a
    tela ignora essas e o histórico não as grava. Uma vez por perfil, o histórico perde as consultas que a esteira já fez.
+2. **"Sincronização" lenta = Trazer do Spotify.** O perfil deste PC nunca usou a importação (0 itens; nenhum pedido novo
+   desde 16/12; compartilha 869 arquivos) e a captura diz "Nada compartilhado ainda": era o perfil novo de outra
+   pessoa, baixando uma lista do Spotify. Causas: a esteira fazia no máximo 60 buscas por hora (1 a cada 5 s, 4
+   juntas); o Spotify só abria pedido novo com menos de 6 andando, contando os que baixavam; e cada faixa era uma
+   busca. Agora: limites `LimitesBusca::ATUAL` (1 a cada 3 s, 6 juntas, 180/h), até 6 buscando e 40 andando,
+   faixas do mesmo álbum numa busca de álbum com `faltam`, e "não achado" só volta sozinho depois de 7 dias (até 3
+   vezes). Medida (`cargo test -p engine ritmo -- --nocapture`, 500 faixas falsas, 3 em 10 sem resultado, 8 min por
+   download): antes 500 buscas e 8,7 h; depois 180 buscas e 0,9 h.

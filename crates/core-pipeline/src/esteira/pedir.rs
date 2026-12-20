@@ -30,10 +30,49 @@ use crate::texto::tokens;
 /// Segundos juntando respostas de uma busca.
 pub const JANELA_S: f64 = 12.0;
 pub const MAX_RESPOSTAS: usize = 300;
-/// Limites próprios e conservadores para não abusar da rede: 1 busca a cada 5 s, 60 por hora, 4 juntas.
-pub const INTERVALO_MIN_S: f64 = 5.0;
-pub const POR_HORA: usize = 60;
-pub const MAX_ATIVAS: usize = 4;
+/// Limites próprios para não abusar da rede (o servidor do Soulseek derruba quem busca em rajada).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LimitesBusca {
+    /// segundos entre o começo de uma busca e o da próxima
+    pub intervalo_s: f64,
+    /// buscas juntando respostas ao mesmo tempo
+    pub juntas: usize,
+    /// buscas por hora (janela corrida)
+    pub por_hora: usize,
+}
+
+impl LimitesBusca {
+    /// Até a 1.1.0: 1 a cada 5 s, 4 juntas, 60 por hora. Uma lista grande levava o dia inteiro.
+    pub const ANTES: LimitesBusca = LimitesBusca {
+        intervalo_s: 5.0,
+        juntas: 4,
+        por_hora: 60,
+    };
+    /// Desde a 1.1.1: 1 a cada 3 s, 6 juntas, 180 por hora (3 por minuto em média), bem abaixo do que os
+    /// clientes comuns fazem com a wishlist e ainda educado com a rede.
+    pub const ATUAL: LimitesBusca = LimitesBusca {
+        intervalo_s: 3.0,
+        juntas: 6,
+        por_hora: 180,
+    };
+
+    /// Pode começar mais uma busca agora? `recentes`: começos da última hora, do mais antigo ao mais novo.
+    pub fn pode(&self, agora: f64, ativas: usize, recentes: &VecDeque<f64>) -> Result<(), String> {
+        if ativas >= self.juntas {
+            return Err("muitas buscas ao mesmo tempo; espere uma terminar".into());
+        }
+        if recentes.back().is_some_and(|t| agora - t < self.intervalo_s) {
+            return Err("busca muito seguida; espere uns segundos".into());
+        }
+        if recentes.iter().filter(|t| agora - **t <= 3600.0).count() >= self.por_hora {
+            return Err("limite de buscas por hora atingido".into());
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+pub const INTERVALO_MIN_S: f64 = LimitesBusca::ATUAL.intervalo_s;
 /// Downloads falhando há tanto tempo trocam de fonte (o cliente tenta de novo sozinho em várias falhas).
 pub const CARENCIA_FALHA_S: f64 = 120.0;
 /// Transferências que sumiram da lista (tiradas pelo usuário) há tanto tempo trocam de fonte.
@@ -76,16 +115,7 @@ impl Buscas {
         while self.recentes.front().is_some_and(|t| agora - t > 3600.0) {
             self.recentes.pop_front();
         }
-        if self.ativas.len() >= MAX_ATIVAS {
-            return Err("muitas buscas ao mesmo tempo; espere uma terminar".into());
-        }
-        if self.recentes.back().is_some_and(|t| agora - t < INTERVALO_MIN_S) {
-            return Err("busca muito seguida; espere uns segundos".into());
-        }
-        if self.recentes.len() >= POR_HORA {
-            return Err("limite de buscas por hora atingido".into());
-        }
-        Ok(())
+        LimitesBusca::ATUAL.pode(agora, self.ativas.len(), &self.recentes)
     }
 }
 

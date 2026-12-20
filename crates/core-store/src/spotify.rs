@@ -96,8 +96,10 @@ pub struct Andamento {
     pub conferir: usize,
     /// escolhidos para baixar que ainda não foram pedidos
     pub na_fila: usize,
-    /// pedidos andando na esteira
+    /// pedidos andando na esteira (buscando, baixando, conferindo)
     pub andando: usize,
+    /// desses, os que ainda vão buscar ou estão buscando
+    pub buscando: usize,
     /// a esteira achou mais de um resultado e espera a pessoa
     pub escolher: usize,
     /// álbuns na lista de desejos
@@ -381,6 +383,17 @@ impl Banco {
 
     // ------------------------------------------------------------------ a fila
 
+    /// O que não foi achado há mais de `antes` (segundos Unix) volta para a fila, se foi pedido menos de
+    /// `max_tentativas` vezes. Devolve quantos.
+    pub fn spotify_devolver_vencidos(&self, antes: i64, max_tentativas: u32) -> Res<usize> {
+        Ok(self.conn.execute(
+            "UPDATE spotify_itens SET pedido = '' WHERE situacao = 'falta' AND baixar = 1 AND pedido <> ''
+                AND pedido_em < ?1 AND tentativas < ?2
+                AND pedido IN (SELECT id FROM pedidos WHERE estado IN ('sem_resultado', 'erro'))",
+            params![antes, max_tentativas],
+        )?)
+    }
+
     /// Os próximos a pedir: curtidas, depois playlists, depois álbuns.
     pub fn spotify_proximos(&self, limite: usize) -> Res<Vec<Item>> {
         self.spotify_consulta(
@@ -422,6 +435,10 @@ impl Banco {
             na_fila: um("SELECT COUNT(*) FROM spotify_itens WHERE situacao = 'falta' AND baixar = 1 AND pedido = ''")?,
             andando: no_estado(
                 "'novo', 'buscando', 'na_fila', 'baixando', 'verificando', 'importando', 'convertendo'",
+            )?,
+            buscando: um(
+                "SELECT COUNT(DISTINCT p.id) FROM spotify_itens i JOIN pedidos p ON p.id = i.pedido
+                  WHERE i.situacao = 'falta' AND p.estado IN ('novo', 'buscando')",
             )?,
             escolher: no_estado("'escolhendo', 'quarentena'")?,
             desejos: no_estado("'na_wishlist'")?,

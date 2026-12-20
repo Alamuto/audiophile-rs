@@ -23,8 +23,8 @@ use crate::verificar;
 
 mod pedir;
 pub use pedir::{
-    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, PedidoDeBusca, Progresso, album_da_pasta,
-    alvos_de_melhoria, faixa_do_arquivo, nome_baixado, titulo_de_busca,
+    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, JANELA_S, LimitesBusca, PedidoDeBusca,
+    Progresso, album_da_pasta, alvos_de_melhoria, faixa_do_arquivo, nome_baixado, titulo_de_busca,
 };
 
 /// O relógio da esteira, em segundos Unix (os testes trocam).

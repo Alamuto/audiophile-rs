@@ -138,10 +138,17 @@ pub struct Busca {
     pub com_perdas: bool,
     pub origem: String,
     pub chave_idem: Option<String>,
+    /// Busca de álbum que só quer estas faixas (títulos): da pasta escolhida vêm só elas.
+    pub faltam: Vec<String>,
 }
 
 impl Busca {
     pub fn como_pedido(&self) -> PedidoDeBusca<'_> {
+        let mut extra = serde_json::Map::new();
+        if !self.faltam.is_empty() {
+            let v = self.faltam.iter().map(|t| serde_json::json!({"titulo": t})).collect();
+            extra.insert("faltam".into(), serde_json::Value::Array(v));
+        }
         PedidoDeBusca {
             consulta: &self.consulta,
             tipo: self.tipo,
@@ -150,7 +157,7 @@ impl Busca {
             com_perdas: self.com_perdas,
             origem: &self.origem,
             chave_idem: self.chave_idem.as_deref(),
-            extra: Default::default(),
+            extra,
         }
     }
 }

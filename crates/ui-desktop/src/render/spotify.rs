@@ -795,7 +795,7 @@ impl Casca {
             );
             avisos.push(Self::linha_ajuste(
                 trf!("Não achadas: {a0}", a0 = num(a.nao_achados)),
-                tr!("No Soulseek muda quem está ligado: outra hora pode dar certo"),
+                tr!("No Soulseek muda quem está ligado: eu tento de novo sozinho daqui a uma semana"),
                 b,
                 v,
             ));

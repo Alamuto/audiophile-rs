@@ -40,8 +40,15 @@ pub const HISTORICO: &str = "\0historico";
 /// A pasta de playlists onde entram as trazidas.
 pub const PASTA: &str = "Spotify";
 
-/// Pedidos do Spotify andando ao mesmo tempo: sobra busca para o que a pessoa pedir.
-const ANDANDO_MAX: usize = 6;
+/// Pedidos do Spotify ainda buscando ao mesmo tempo: sobra busca para o que a pessoa pedir. Quem já está
+/// baixando não ocupa vaga de busca (até a 1.1.0 ocupava, e seis downloads lentos paravam a fila).
+const BUSCANDO_MAX: usize = 6;
+/// Pedidos do Spotify andando ao todo (buscando, baixando, conferindo).
+const ANDANDO_MAX: usize = 40;
+/// O que não foi achado volta sozinho para a fila depois disto, até [`TENTATIVAS_MAX`] vezes; antes disso,
+/// só com "Tentar de novo".
+const DE_NOVO_DEPOIS_S: i64 = 7 * 86_400;
+const TENTATIVAS_MAX: u32 = 3;
 /// Com menos que isto livre no disco da coleção, a fila espera.
 const ESPACO_MINIMO: u64 = 5 << 30;
 /// Um FLAC de CD, em média (bytes por segundo), e a duração de quem não traz uma.
@@ -718,38 +725,42 @@ impl Motor {
         }
     }
 
-    /// Um lote: até [`ANDANDO_MAX`] andando, sem passar do limite do dia. O pedido fica anotado no banco, então
-    /// fechar o app no meio não perde nem repete nada.
+    /// Um lote: até [`BUSCANDO_MAX`] buscando e [`ANDANDO_MAX`] andando, sem passar do limite do dia. Faixas
+    /// do mesmo álbum vão numa busca só. O pedido fica anotado no banco, então fechar o app no meio não perde
+    /// nem repete nada; o que não foi achado só volta sozinho depois de [`DE_NOVO_DEPOIS_S`].
     fn spotify_lote(&self, agora: i64, mut pedir: impl FnMut(&Busca) -> Result<String, String>) -> Res<usize> {
-        let a = self.com_banco(|b| b.spotify_andamento(hoje(agora)))?;
         let f = self.spotify_fila();
         if f.pausada {
             return Ok(0);
         }
+        self.com_banco(|b| b.spotify_devolver_vencidos(agora - DE_NOVO_DEPOIS_S, TENTATIVAS_MAX))?;
+        let a = self.com_banco(|b| b.spotify_andamento(hoje(agora)))?;
+        let vagas = BUSCANDO_MAX
+            .saturating_sub(a.buscando)
+            .min(ANDANDO_MAX.saturating_sub(a.andando));
+        if vagas == 0 {
+            return Ok(0);
+        }
+        let fila = self.com_banco(|b| b.spotify_proximos(FILA_OLHADA))?;
         let mut hoje_ = a.hoje;
         let mut n = 0;
-        let vagas = ANDANDO_MAX.saturating_sub(a.andando);
-        for i in self.com_banco(|b| b.spotify_proximos(vagas))? {
+        for mut g in agrupar(fila, vagas) {
+            let resta = f.limite.saturating_sub(hoje_);
             // um álbum maior que o limite inteiro vai sozinho, no começo do dia
-            if hoje_ > 0 && hoje_ + peso(&i) > f.limite {
+            if hoje_ > 0 && peso(&g[0]) > resta {
                 break;
             }
-            let quem = i.artistas.first().cloned().unwrap_or_default();
-            let b = Busca {
-                consulta: format!("{quem} {}", casar::para_busca(&i.titulo)).trim().to_owned(),
-                tipo: if i.album_todo { Tipo::Album } else { Tipo::Faixa },
-                auto: true,
-                // só os álbuns ficam na lista de desejos: milhares de faixas tomariam todas as buscas
-                wishlist: i.album_todo,
-                com_perdas: false,
-                origem: "spotify".into(),
-                chave_idem: Some(format!("spotify:{}:{}", i.id, i.tentativas)),
-            };
+            if g.len() > 1 {
+                g.truncate(resta.max(1));
+            }
+            let b = busca_do_grupo(&g);
             match pedir(&b) {
                 Ok(id) => {
-                    self.com_banco(|b| b.spotify_pedido(i.id, &id, agora))?;
-                    hoje_ += peso(&i);
-                    n += 1;
+                    for i in &g {
+                        self.com_banco(|b| b.spotify_pedido(i.id, &id, agora))?;
+                        hoje_ += peso(i);
+                    }
+                    n += g.len();
                 }
                 Err(e) => {
                     warn!("Spotify: pedido recusado: {e}");
@@ -758,6 +769,88 @@ impl Motor {
             }
         }
         Ok(n)
+    }
+}
+
+/// Quantos itens da fila o lote olha para juntar os do mesmo álbum.
+const FILA_OLHADA: usize = 5_000;
+
+/// A chave de álbum de uma faixa (vazia: não junta).
+fn chave_album(i: &Item) -> String {
+    if i.album_todo || i.album.trim().is_empty() {
+        return String::new();
+    }
+    let quem = i.artistas.first().map(|a| a.to_lowercase()).unwrap_or_default();
+    format!("{quem}\0{}", casar::para_busca(&i.album).to_lowercase())
+}
+
+/// Até `vagas` grupos, na ordem da fila: as faixas do mesmo álbum juntas (no máximo
+/// 40 por grupo, como ao completar um álbum), o resto sozinho.
+fn agrupar(fila: Vec<Item>, vagas: usize) -> Vec<Vec<Item>> {
+    const POR_GRUPO: usize = 40;
+    let mut por_chave: HashMap<String, Vec<usize>> = HashMap::new();
+    for (n, i) in fila.iter().enumerate() {
+        let k = chave_album(i);
+        if !k.is_empty() {
+            por_chave.entry(k).or_default().push(n);
+        }
+    }
+    let mut usado = vec![false; fila.len()];
+    let mut grupos: Vec<Vec<usize>> = Vec::new();
+    for n in 0..fila.len() {
+        if grupos.len() >= vagas {
+            break;
+        }
+        if usado[n] {
+            continue;
+        }
+        let k = chave_album(&fila[n]);
+        let g: Vec<usize> = match por_chave.get(&k) {
+            Some(v) if !k.is_empty() => v.iter().copied().filter(|&x| !usado[x]).take(POR_GRUPO).collect(),
+            _ => vec![n],
+        };
+        for &x in &g {
+            usado[x] = true;
+        }
+        grupos.push(g);
+    }
+    let mut fila: Vec<Option<Item>> = fila.into_iter().map(Some).collect();
+    grupos
+        .into_iter()
+        .map(|g| g.into_iter().filter_map(|x| fila[x].take()).collect())
+        .collect()
+}
+
+/// A busca de um grupo: a faixa sozinha, o álbum inteiro salvo, ou o álbum querendo só algumas faixas.
+fn busca_do_grupo(g: &[Item]) -> Busca {
+    let i = &g[0];
+    let quem = i.artistas.first().cloned().unwrap_or_default();
+    let sozinho = g.len() == 1;
+    let (consulta, tipo) = if i.album_todo {
+        (casar::para_busca(&i.titulo), Tipo::Album)
+    } else if sozinho {
+        (casar::para_busca(&i.titulo), Tipo::Faixa)
+    } else {
+        (casar::para_busca(&i.album), Tipo::Album)
+    };
+    Busca {
+        consulta: format!("{quem} {consulta}").trim().to_owned(),
+        tipo,
+        auto: true,
+        // só os álbuns salvos ficam na lista de desejos: milhares de faixas tomariam todas as buscas
+        wishlist: i.album_todo,
+        com_perdas: false,
+        origem: "spotify".into(),
+        chave_idem: Some(if sozinho {
+            format!("spotify:{}:{}", i.id, i.tentativas)
+        } else {
+            format!("spotify-album:{}:{}:{}", i.id, g.len(), i.tentativas)
+        }),
+        faltam: if sozinho {
+            Vec::new()
+        } else {
+            g.iter().map(|x| x.titulo.clone()).collect()
+        },
     }
 }
 

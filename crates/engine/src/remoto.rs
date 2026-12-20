@@ -544,6 +544,7 @@ impl Hub for HubMotor {
                     com_perdas: permitir_perdas,
                     origem: "celular".into(),
                     chave_idem: None,
+                    faltam: Vec::new(),
                 };
                 self.sobre(AcaoRemota::Pedir(b))
             }
@@ -618,6 +619,7 @@ impl Hub for HubMotor {
                     com_perdas: permitir_perdas,
                     origem: "celular".into(),
                     chave_idem: chave,
+                    faltam: Vec::new(),
                 };
                 self.sobre(AcaoRemota::Pedir(b))
             }
