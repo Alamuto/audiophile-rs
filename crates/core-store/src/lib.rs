@@ -10,13 +10,16 @@ use std::time::Duration;
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 
 pub mod aparelhos;
+pub mod catalogo;
 pub mod consultas;
+pub mod copias;
 pub mod diretorios;
 pub mod estatisticas;
 pub mod esteira;
 pub mod guia;
 pub mod migracao;
 pub mod religar;
+pub mod remoto;
 pub mod servicos;
 pub mod sincronia;
 pub mod spotify;
@@ -41,6 +44,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0010_faixas_saidas.sql"),
     include_str!("../migracoes/0011_spotify.sql"),
     include_str!("../migracoes/0012_rodada.sql"),
+    include_str!("../migracoes/0013_streaming.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -49,6 +53,9 @@ pub enum Erro {
     Sqlite(#[from] rusqlite::Error),
     #[error("o banco é da versão {banco}, mais nova que este programa ({programa})")]
     VersaoFutura { banco: u32, programa: u32 },
+    /// Não deu para copiar o banco antes de migrar: nada foi mudado.
+    #[error("não deu para guardar uma cópia da biblioteca antes de atualizar ({0}); nada foi mudado")]
+    SemCopia(String),
 }
 
 pub type Res<T> = Result<T, Erro>;
@@ -309,9 +316,19 @@ pub(crate) fn agora_s() -> i64 {
 }
 
 impl Banco {
-    /// Abre (ou cria) o banco e aplica as migrações pendentes.
+    /// Abre (ou cria) o banco e aplica as migrações pendentes. Antes de migrar um banco que já existia, guarda
+    /// uma cópia dele ([`copias`]); sem a cópia, não migra. Uma volta pedida a uma cópia acontece aqui.
     pub fn abrir(caminho: &Path) -> Res<Self> {
+        if copias::atender_volta(caminho).is_err() {
+            // o banco de agora vale; sem isto a mesma falha se repetiria a cada abertura
+            let _ = copias::pedir_volta(caminho, None);
+        }
         let conn = Connection::open(caminho)?;
+        conn.busy_timeout(Duration::from_secs(5))?;
+        let atual: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
+        if atual > 0 && atual < MIGRACOES.len() as u32 {
+            copias::fazer(&conn, caminho, atual)?;
+        }
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         Self::preparar(conn)
@@ -625,6 +642,10 @@ impl Banco {
                 Err(e) => return Err(e.into()),
             }
         }
+        tx.execute(
+            "UPDATE remoto SET local = ?2 || substr(local, length(?1) + 1) WHERE substr(local, 1, length(?1)) = ?1",
+            params![a, n],
+        )?;
         tx.commit()?;
         Ok(faixas)
     }

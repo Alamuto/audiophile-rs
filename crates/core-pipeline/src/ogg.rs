@@ -115,6 +115,14 @@ impl Pagina {
     }
 }
 
+impl EscritorOgg<std::io::BufWriter<std::fs::File>> {
+    /// Manda ao arquivo as páginas já fechadas; devolve quantos bytes ele tem.
+    pub fn escoar(&mut self) -> io::Result<u64> {
+        self.saida.flush()?;
+        Ok(self.saida.get_ref().metadata()?.len())
+    }
+}
+
 fn invalido(msg: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, msg.to_owned())
 }

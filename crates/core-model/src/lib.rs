@@ -18,8 +18,10 @@ pub enum Permission {
     Request,
     /// Controlar a reprodução do computador.
     RemoteControl,
-    /// Receber músicas e ouvir por streaming.
+    /// Receber músicas (as baixadas).
     Receive,
+    /// Ouvir a coleção do computador por streaming (2.0).
+    Listen,
     /// Mudar a conta do Soulseek, pastas e configurações. Só o próprio computador.
     Admin,
 }
@@ -212,6 +214,8 @@ pub enum Event {
         /// playlists ou "Amei" mudaram (e não só a fila)
         library: bool,
     },
+    /// O streaming para os aparelhos mudou (alguém começou ou parou de ouvir, chegou histórico). R11.
+    StreamingChanged,
     /// A lista de aparelhos mudou (pareou, conectou, desconectou, permitido, revogado). R5.
     DevicesChanged,
     /// Um aparelho pediu para a reprodução do PC fazer algo (controle remoto, R5.2). Quem toca (a

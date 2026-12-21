@@ -8369,6 +8369,7 @@ dependencies = [
  "blake3",
  "core-model",
  "core-store",
+ "flate2",
  "futures-util",
  "iroh",
  "jiff",

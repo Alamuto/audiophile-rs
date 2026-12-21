@@ -261,6 +261,8 @@ pub struct EscritorOpus {
     /// Quadros de áudio de verdade a 48 kHz recebidos.
     reais: u64,
     na_pagina: u64,
+    /// Bytes de áudio já codificados.
+    bytes: u64,
     pacote: Vec<u8>,
     terminado: bool,
 }
@@ -382,6 +384,7 @@ impl EscritorOpus {
             codificados: 0,
             reais: 0,
             na_pagina: 0,
+            bytes: 0,
             pacote: vec![0; PACOTE_MAX],
             terminado: false,
         })
@@ -424,6 +427,7 @@ impl EscritorOpus {
                 }
             }
             let n = self.cod.codificar(&quadro, &mut self.pacote)?;
+            self.bytes += n as u64;
             let fim_do_pacote = self.codificados + QUADRO as u64;
             let og = self.ogg.as_mut().expect("aberto");
             match final_ {
@@ -447,6 +451,22 @@ impl EscritorOpus {
         }
         self.a48.drain(..inteiros);
         Ok(())
+    }
+
+    /// Põe no disco o que já foi codificado e diz quantos bytes o arquivo parcial tem: quem toca enquanto a conversão
+    /// anda lê até aí.
+    pub fn escoar(&mut self) -> io::Result<u64> {
+        self.ogg.as_mut().expect("aberto").escoar()
+    }
+
+    /// Bytes de áudio já codificados (perto do tamanho do arquivo).
+    pub fn escritos(&self) -> u64 {
+        self.bytes
+    }
+
+    /// O arquivo que está sendo escrito (vira o destino em [`terminar`](Self::terminar)).
+    pub fn parcial(&self) -> &Path {
+        &self.parcial
     }
 
     /// Fecha o arquivo: esvazia o reamostrador, completa o atraso do codificador com silêncio, grava a

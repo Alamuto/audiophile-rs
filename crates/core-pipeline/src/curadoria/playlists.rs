@@ -208,6 +208,24 @@ fn fontes(colecao: &Path, app: &[ListaDoApp]) -> Vec<Fonte> {
     v
 }
 
+/// As playlists do PC com o nome que elas têm no celular e os arquivos de cada uma (o catálogo da 2.0).
+pub fn todas(colecao: &Path, app: &[ListaDoApp]) -> Vec<(String, Vec<PathBuf>)> {
+    fontes(colecao, app)
+        .into_iter()
+        .filter_map(|f| {
+            let faixas = match &f.origem {
+                Origem::App(i) => app[*i].faixas.clone(),
+                Origem::Arquivo(p) => {
+                    let base = p.parent().unwrap_or(colecao);
+                    let v = entradas(p).ok()?.0.into_iter().filter(|(_, t)| !t.contains("://"));
+                    v.map(|(_, t)| resolver(&t, base)).collect()
+                }
+            };
+            Some((f.nome, faixas))
+        })
+        .collect()
+}
+
 /// (linhas `#EXTINF` da faixa, caminho como está escrito).
 type Linha = (Vec<String>, String);
 
