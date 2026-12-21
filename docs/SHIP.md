@@ -537,6 +537,13 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
+## 2.0.0 publicada (21/12)
+
+Notas em `docs/NOTAS-2.0.0.md`. CI verde (ubuntu, windows, android) no commit `d26815f`. Zip `96f8b669…1d86` (assinado,
+`--version` 2.0.0, sem caminhos locais, abre num perfil novo), apk `9b66c6ff…125b`, certificado `5132e8c5…89e5`,
+versionCode 20000; no emulador, atualizou da 1.1.1 e abriu. `latest` = v2.0.0. As frases novas do tutorial estão só em
+português e inglês. Falta provar: celular de verdade, 4G e a rede real do Soulseek.
+
 ## 1.1.1 publicada (20/12)
 
 Notas em `docs/NOTAS-1.1.1.md`. CI verde (ubuntu, windows, android) no commit `42fcb08`. Downloads reconferidos: zip
