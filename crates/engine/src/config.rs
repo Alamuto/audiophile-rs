@@ -31,6 +31,8 @@ pub struct Config {
     pub esteira: Esteira,
     /// aparelhos (celular, outro PC) pelo canal iroh (R5)
     pub rede: Rede,
+    /// o celular ouve a coleção daqui (R11)
+    pub streaming: crate::streaming::Streaming,
     /// procurar versões novas do app (R8.8)
     pub atualizacoes: Atualizacoes,
     /// relatos ao desenvolvedor
@@ -661,6 +663,7 @@ impl Default for Config {
             soulseek: slsk_client::ConfigSoulseek::default(),
             esteira: Esteira::default(),
             rede: Rede::default(),
+            streaming: Default::default(),
             atualizacoes: Atualizacoes::default(),
             feedback: Feedback::default(),
         }

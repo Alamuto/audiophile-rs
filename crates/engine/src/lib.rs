@@ -24,6 +24,7 @@ pub mod servicos;
 pub mod sincronia;
 pub mod soulseek;
 pub mod spotify;
+pub mod streaming;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -147,6 +148,8 @@ struct Interno {
     remoto: Mutex<Option<Arc<remoto::Remoto>>>,
     /// O que está tocando, contado pela interface (para o controle remoto).
     tocando: Mutex<Option<serde_json::Value>>,
+    /// O que os aparelhos ouvem daqui (R11).
+    streaming: streaming::Estado,
     /// A interface executa os comandos de reprodução dos aparelhos.
     controle_remoto: std::sync::atomic::AtomicBool,
     /// Catálogo para completar álbum e álbuns que faltam (o MusicBrainz; trocável no ensaio sem internet).
@@ -196,6 +199,7 @@ impl Motor {
             curadoria: Mutex::new(curadoria::Estado::default()),
             remoto: Mutex::new(None),
             tocando: Mutex::new(None),
+            streaming: streaming::Estado::default(),
             controle_remoto: std::sync::atomic::AtomicBool::new(false),
             catalogo: Mutex::new(None),
         })))

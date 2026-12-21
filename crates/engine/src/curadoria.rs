@@ -292,12 +292,12 @@ impl Motor {
 /// O pedido ao Windows para não suspender (`SetThreadExecutionState`). A tela pode apagar; só o sono do
 /// sistema é adiado. Em outros sistemas não faz nada.
 #[derive(Default)]
-struct Acordado {
+pub(crate) struct Acordado {
     ativo: bool,
 }
 
 impl Acordado {
-    fn atualizar(&mut self, ocupado: bool) -> bool {
+    pub(crate) fn atualizar(&mut self, ocupado: bool) -> bool {
         if ocupado == self.ativo {
             return self.ativo;
         }

@@ -595,7 +595,7 @@ fn celular_escolhe_musicas_uma_a_uma() {
 
         // o PC diz que sabe da escolha; o celular antigo ignora, o novo não tenta num PC antigo
         let eu = ap.chamar(Operacao::Eu).await.unwrap();
-        assert_eq!(eu["recursos"], json!(["escolha"]));
+        assert_eq!(eu["recursos"], json!(["escolha", "ouvir"]));
         let tudo = eu["selecao"].clone();
 
         // só uma música, antes da primeira rodada: o álbum vai em parte e o pedido chega a "No celular"

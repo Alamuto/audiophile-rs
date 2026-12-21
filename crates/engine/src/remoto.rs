@@ -16,9 +16,9 @@ use core_pipeline::estados::Estado;
 use core_pipeline::pedidos::Pedido;
 use serde_json::{Value, json};
 use sync::aparelhos::Aparelho;
-use sync::protocolo::{AcaoBiblioteca, ErroRemoto, Operacao, TipoBusca, VERSAO, codigos};
+use sync::protocolo::{AcaoBiblioteca, ErroRemoto, Operacao, Qualidade, TipoBusca, VERSAO, codigos};
 use sync::selecao::Selecao;
-use sync::servidor::{Aviso, ConfigServidor, Hub, Servidor};
+use sync::servidor::{Aviso, ConfigServidor, Fonte, Hub, PedidoColecao, Servidor};
 use tracing::{info, warn};
 
 use crate::escolha::NaoGravou;
@@ -153,6 +153,7 @@ impl Motor {
                     }
                 }
             })?;
+        self.vigiar_o_sono(remoto.parar.clone());
         *self.0.remoto.lock().unwrap() = Some(remoto);
         self.avisar(Event::DevicesChanged);
         Ok(true)
@@ -684,6 +685,10 @@ impl Hub for HubMotor {
             Operacao::HistoricoPc { desde, limite } => {
                 let limite = if limite == 0 { 5_000 } else { limite.min(20_000) } as usize;
                 let h = m.com_banco(|b| b.historico_desde(desde, limite)).map_err(interno)?;
+                let cheio = h.len() == limite;
+                let ultimo = h.last().map_or(desde, |r| r.quando);
+                // o que o próprio aparelho tocou ele já tem
+                let h: Vec<_> = h.into_iter().filter(|r| r.aparelho != a.nome).collect();
                 Ok(json!({
                     "plays": h.iter().map(|r| json!({
                         "when": r.quando,
@@ -693,7 +698,8 @@ impl Hub for HubMotor {
                         "artists": r.artistas,
                         "album": r.album,
                     })).collect::<Vec<_>>(),
-                    "more": h.len() == limite,
+                    "more": cheio,
+                    "last": ultimo,
                 }))
             }
             Operacao::EstatisticasPc => {
@@ -843,12 +849,36 @@ impl Hub for HubMotor {
                 Ok(v)
             }
             Operacao::Capas { hashes } => Ok(m.capas_do_catalogo(&hashes)),
+            Operacao::Preparar {
+                tocando,
+                de_fora,
+                faixas,
+                qualidade,
+            } => {
+                m.aparelho_tocando(a, &tocando, de_fora.then_some(qualidade));
+                m.preparar_para_ouvir(&faixas, qualidade);
+                Ok(json!({"ok": true}))
+            }
+            Operacao::Ouvidas { vezes } => {
+                let n = m.registrar_ouvidas_do_aparelho(a, &vezes).map_err(interno)?;
+                Ok(json!({"novas": n}))
+            }
+            Operacao::Amar { faixas, amada } => {
+                let n = m.amar_do_catalogo(&faixas, amada).map_err(interno)?;
+                Ok(json!({"mudou": n}))
+            }
+            Operacao::Conferir { arquivos } => Ok(json!({"tem": m.conferir_arquivos(&arquivos)})),
             // tratadas pelo servidor
             Operacao::Saude
             | Operacao::Parear { .. }
             | Operacao::Eu
             | Operacao::Eventos { .. }
             | Operacao::Arquivo { .. }
+            | Operacao::Diagnostico
+            | Operacao::Medir { .. }
+            | Operacao::Colecao { .. }
+            | Operacao::Capa { .. }
+            | Operacao::Ouvir { .. }
             | Operacao::Aparelhos
             | Operacao::ConfirmarRemocao => Err(erro(codigos::PROIBIDO, "não por aqui")),
         }
@@ -859,6 +889,29 @@ impl Hub for HubMotor {
         let (p, t) = g.get(&a.id)?.get(hash)?.clone();
         // ainda é o mesmo arquivo?
         (std::fs::metadata(&p).ok()?.len() == t).then_some((p, t))
+    }
+
+    fn ouvir(&self, _a: &Aparelho, faixa: &str, q: Qualidade) -> Result<Fonte, ErroRemoto> {
+        self.m.fonte_de(faixa, q)
+    }
+
+    fn colecao(&self, a: &Aparelho, p: &PedidoColecao) -> Result<(Value, Vec<u8>), ErroRemoto> {
+        self.m.pagina_do_catalogo(a, p)
+    }
+
+    fn capa(&self, _a: &Aparelho, hash: &str, lado: u32) -> Option<Vec<u8>> {
+        if !sync::catalogo::id_de_faixa(hash) {
+            return None;
+        }
+        let dir = self.m.locais().capas();
+        if lado <= core_library::capas::GRADE_PX {
+            return core_library::capas::pequena(&dir, hash, lado.max(32));
+        }
+        std::fs::read(core_library::capas::miniatura(&dir, hash)).ok()
+    }
+
+    fn ouvindo(&self, a: &Aparelho, faixa: Option<(&str, Qualidade)>) {
+        self.m.aparelho_ouvindo(a, faixa);
     }
 
     fn aviso(&self, a: Aviso) {

@@ -354,7 +354,7 @@ impl Casca {
                 "Meu celular",
                 "android",
                 EstadoAparelho::Permitido,
-                &["pedir", "controlar", "receber"],
+                &["pedir", "controlar", "receber", "ouvir"],
                 Some(agora - 20),
                 escolha,
             ),

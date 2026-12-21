@@ -21,7 +21,7 @@ const LARGURA_QR: f32 = 300.0;
 /// O lado do QR desenhado.
 const LADO_QR: f32 = 212.0;
 
-const PERMISSOES: [(Permission, &str, &str); 3] = [
+const PERMISSOES: [(Permission, &str, &str); 4] = [
     (Permission::Request, "search", tr_chave!("Pedir álbuns")),
     (
         Permission::RemoteControl,
@@ -29,6 +29,7 @@ const PERMISSOES: [(Permission, &str, &str); 3] = [
         tr_chave!("Controlar o player"),
     ),
     (Permission::Receive, "download", tr_chave!("Receber músicas")),
+    (Permission::Listen, "headphones", tr_chave!("Ouvir a coleção")),
 ];
 
 const MAIS: [u32; 5] = [0, 25, 50, 100, 200];
