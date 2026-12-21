@@ -47,7 +47,7 @@ object Atualizador {
 
     fun versaoInstalada(ctx: Context): String = ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "0"
 
-    /** "1.2.10" > "1.2.9"; o "v" da tag e sufixos como "-beta" não atrapalham. */
+    /** "1.2.10" > "1.2.9"; o "v" da tag não atrapalha. */
     fun maisNova(a: String, b: String): Boolean {
         fun partes(s: String) = s.trimStart('v', 'V').substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
         val x = partes(a)
@@ -56,7 +56,8 @@ object Atualizador {
             val d = x.getOrElse(i) { 0 } - y.getOrElse(i) { 0 }
             if (d != 0) return d > 0
         }
-        return false
+        // mesmos números: a final é mais nova que a prévia ("2.0.0" > "2.0.0-previa.1")
+        return '-' in b && '-' !in a
     }
 
     private fun ler(url: String): String {
