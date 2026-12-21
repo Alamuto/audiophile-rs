@@ -585,3 +585,20 @@ Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas
    tela da Esteira, para quem tem pastas separadas, continua como na 1.1.0. O celular não mostra pastas do PC.
    Conferido na tela (perfil com pastas separadas: prévia; depois de juntar: uma linha + desfazer); as boas-vindas
    novas não foram vistas na tela (precisam de clique).
+5. **Tutorial do PC testado de ponta a ponta.** App de verdade em perfis descartáveis, com o servidor falso do exemplo
+   `palco` (`cargo run -p slsk-client --example palco`). Casos, achados, correções e o que falta provar em
+   `docs/TUTORIAL-TESTE.md`. A Esteira também não recria mais vazia a pasta da coleção que sumiu.
+6. **O Soulseek compartilha só música e o que acompanha o disco** (decisão do usuário, 20/12). Antes saía qualquer
+   arquivo da pasta. As extensões moram num lugar só, `core_model::arquivos`, e valem para a biblioteca, a importação e
+   o compartilhamento (`ACOMPANHANTES`: jpg, jpeg, png, webp, cue, log, lrc, m3u, m3u8, txt, nfo, pdf, accurip, md5,
+   sfv, ffp; o `.nfo` passou a vir também na importação). Regra, em `slsk_client::compartilhar::escanear`:
+   - áudio que o app reconhece sai sempre;
+   - acompanhante só sai numa pasta de disco: com música direto nela, com `CD1`/`Disc 2`... com música dentro, ou nas
+     pastas `Scans`, `Artwork`, `Encarte`, `Lyrics`... de um disco;
+   - a pasta escolhida nunca é um disco: música solta na raiz sai, o resto da raiz não. Quem compartilhar direto a
+     pasta de um álbum só manda as músicas;
+   - ocultos, de sistema, temporários, parciais, downloads pela metade e pastas de trabalho da esteira não saem;
+   - pasta sem nada a compartilhar não mostra nem o nome.
+   Busca, navegação, conteúdo de pasta e pedido de envio leem só esse índice, refeito em memória a cada abertura; em
+   disco há só o cache dos atributos de áudio, então não existe índice antigo para migrar. Os filtros "Não
+   compartilhar" da pessoa tiram mais, nunca põem de volta.
