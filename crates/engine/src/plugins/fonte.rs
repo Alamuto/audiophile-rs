@@ -112,6 +112,9 @@ pub struct Fonte {
 
 impl Fonte {
     pub fn nova(casa: Plugins, recebidos: Recebidos, onde: Arc<dyn Onde>) -> Self {
+        if let Some(r) = recebidos() {
+            super::usar::varrer(&r.join(".plugins"));
+        }
         Fonte {
             casa,
             recebidos,

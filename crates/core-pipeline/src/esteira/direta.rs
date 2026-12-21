@@ -202,9 +202,15 @@ impl Esteira {
         }
         self.direta_baixando(p, fonte, 1.0)?;
         let n = audio.len();
+        // de um link que ninguém soube dizer o que era: o nome do que chegou diz mais que o endereço
+        let titulo = pasta
+            .file_name()
+            .filter(|_| e_link(&p.titulo))
+            .map(|n| n.to_string_lossy().into_owned());
         self.pedidos.alterar(
             &p.id,
             &Mudar {
+                titulo,
                 pasta_fonte: Some(pasta),
                 arquivos: (p.tipo == TipoPedido::Faixas).then_some(audio),
                 ..Default::default()

@@ -44,6 +44,22 @@ impl Bancada {
     }
 }
 
+/// O app fechou no meio de um download: a pasta dele não serve mais. As de menos de um dia ficam (pode haver
+/// outro programa aberto com os mesmos recebidos).
+pub(super) fn varrer(raiz: &Path) {
+    for e in std::fs::read_dir(raiz).into_iter().flatten().flatten() {
+        let velha = e
+            .metadata()
+            .and_then(|m| m.modified())
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_some_and(|t| t > Duration::from_secs(24 * 3600));
+        if velha {
+            let _ = std::fs::remove_dir_all(e.path());
+        }
+    }
+}
+
 impl Drop for Bancada {
     fn drop(&mut self) {
         let _ = std::fs::remove_dir_all(&self.0);
