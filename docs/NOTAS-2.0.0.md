@@ -1,0 +1,41 @@
+# Audiophile 2.0.0
+
+## Português
+
+**Atualize o PC e o celular.** Um com a 2.0 e o outro com a 1.1 continuam pareando, sincronizando e pedindo música como antes; só ouvir direto do PC precisa dos dois na 2.0.
+
+- **A coleção inteira do PC toca no celular, sem baixar.** Ela aparece na biblioteca do celular junto com o que já está nele: busca, artistas, álbuns, playlists e fila são os mesmos. Toque em qualquer música e ela vem do PC na hora. O PC precisa estar ligado, com o Audiophile aberto.
+- **Em casa e fora.** Em casa vai o arquivo original; fora, uma versão leve em Opus. Os dois são ajustáveis, com economia de dados e o total gasto no mês. Quando não há caminho direto entre o celular e o PC, a música passa cifrada por um relay, a até 96 kbps, só para ouvir.
+- **O celular guarda sozinho o que você mais ouve.** As 200 músicas mais ouvidas (de 50 a 1.000, à sua escolha) e todas as "Amei" ficam baixadas em Opus 160 e tocam sem internet. O que você ouviu há pouco pesa mais. As baixadas vêm só no Wi-Fi, param antes de encher o celular e nunca passam pelo relay.
+- **Você ainda escolhe à mão.** "Baixar no celular" está no menu e na página do álbum. O que você já tinha escolhido na 1.1 continua valendo, somado às 200 e às "Amei". A tela agora se chama "Baixado no celular".
+- **Espaço de volta, só com o seu sim.** Quem recebia "Tudo" vê, na primeira abertura, quanto espaço dá para liberar. Nada sai antes de você confirmar. Cada arquivo é conferido com o PC na hora: só sai o que o PC tem igual. Música que não veio do PC fica como está.
+- **Pedidos** continuam indo para o PC e, quando chegam, ficam "Pronto para ouvir". Se quiser a música também no celular, ligue "Baixar no celular também" ao pedir.
+- **O celular guarda um trecho do que você ouve** (até 5 GB, ajustável) e carrega as próximas da fila, para a rede ruim não cortar o som. Se a rede cair, ele espera e continua de onde parou.
+- **O PC não dorme com o app aberto**, se houver um celular pareado; a tela pode apagar. Na bateria, só enquanto alguém ouve. Dá para mudar em Configurações › Aparelhos.
+- **O PC mostra quem está ouvindo** em Aparelhos, e o que toca no celular entra nas suas estatísticas.
+- **Diagnóstico da conexão**, no celular: diz se a música vem direto ou pelo relay, por quê, e quanto tempo ela leva para começar.
+- **Relay próprio e Tailscale** para quem quer mais: o guia está em `docs/FORA-DE-CASA.md`.
+- **Cópia de segurança antes de mudar o banco.** O PC e o celular copiam a biblioteca sozinhos antes de atualizá-la, e guardam as 3 últimas cópias. Para voltar: no PC, Configurações › Avançado › Cópias da biblioteca; no celular, Configurações › Sobre.
+- O tutorial ganhou o capítulo de ouvir sem baixar. No celular, os estados dos pedidos agora aparecem no seu idioma.
+
+**Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o próprio app avisa, ou instale o `Audiophile-2.0.0.apk` por cima.
+
+## English
+
+**Update both the PC and the phone.** With one on 2.0 and the other on 1.1, pairing, syncing and requests keep working as before; only listening straight from the PC needs both on 2.0.
+
+- **Your PC's whole collection plays on the phone, without downloading.** It shows up in the phone's library next to what is already there: search, artists, albums, playlists and queue are the same. Tap any song and it comes from the PC right away. The PC has to be on, with Audiophile open.
+- **At home and away.** At home you get the original file; away, a lighter Opus version. Both can be changed, with a data saver and the total used this month. When there is no direct path between the phone and the PC, the music goes encrypted through a relay, at up to 96 kbps, for listening only.
+- **The phone keeps what you play most by itself.** Your 200 most played songs (50 to 1,000, your choice) and all your loved songs stay downloaded in Opus 160 and play offline. Recent plays count more. Downloads run on Wi-Fi only, stop before the phone fills up and never go through the relay.
+- **You can still pick by hand.** "Download to phone" is in the menu and on the album page. What you had chosen in 1.1 still applies, on top of the 200 and your loved songs. The screen is now called "Downloaded to phone".
+- **Space back, only when you say yes.** If you used to receive "All", the first launch shows how much space you can free. Nothing is removed before you confirm. Each file is checked with the PC at that moment: only what the PC has an identical copy of is removed. Music that didn't come from the PC stays as it is.
+- **Requests** still go to the PC and become "Ready to play" when they arrive. If you want the music on the phone as well, turn on "Download to the phone too" when requesting.
+- **The phone keeps part of what you play** (up to 5 GB, adjustable) and loads the next songs in the queue, so a bad network doesn't cut the sound. If the network drops, it waits and carries on from where it stopped.
+- **The PC stays awake while the app is open**, if a phone is paired; the screen can turn off. On battery, only while someone is listening. Change it in Settings › Devices.
+- **The PC shows who is listening** in Devices, and what plays on the phone counts in your stats.
+- **Connection diagnostics**, on the phone: tells you whether the music comes directly or through the relay, why, and how long it takes to start.
+- **Your own relay, and Tailscale**, for those who want more: the guide is in `docs/FORA-DE-CASA.md` (in Portuguese).
+- **A backup before the library changes.** The PC and the phone copy the library on their own before upgrading it, and keep the last 3 copies. To go back: on the PC, Settings › Advanced › Library copies; on the phone, Settings › About.
+- The tutorial has a new chapter on listening without downloading. On the phone, request states now show in your language.
+
+**Install:** on the computer, the update appears in Settings › System (or download the zip). On the phone, the app itself tells you, or install `Audiophile-2.0.0.apk` over the old one.
