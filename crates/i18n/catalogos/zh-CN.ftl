@@ -11377,10 +11377,6 @@ t-752ec18d = 规则
 # tr: 支持 .fext 或 .zip。安装前应用会显示它的作用
 t-adb78637 = 支持 .fext 或 .zip。安装前应用会显示它的作用
 
-# pt: Solte aqui o arquivo do plugin
-# tr: 将插件文件拖放到这里
-t-883fbce8 = 将插件文件拖放到这里
-
 # pt: Suas regras
 # tr: 你的规则
 t-a95345d7 = 你的规则

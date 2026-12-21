@@ -11377,10 +11377,6 @@ t-752ec18d = Regeln
 # tr: Erlaubt sind .fext und .zip. Die App zeigt vor der Installation, was es tut
 t-adb78637 = Erlaubt sind .fext und .zip. Die App zeigt vor der Installation, was es tut
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Plugin-Datei hier ablegen
-t-883fbce8 = Plugin-Datei hier ablegen
-
 # pt: Suas regras
 # tr: Deine Regeln
 t-a95345d7 = Deine Regeln

@@ -11377,10 +11377,6 @@ t-752ec18d = Regras
 # tr: Serve .fext ou .zip. A aplicação mostra o que ele faz antes de instalar
 t-adb78637 = Serve .fext ou .zip. A aplicação mostra o que ele faz antes de instalar
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Largue aqui o ficheiro do plugin
-t-883fbce8 = Largue aqui o ficheiro do plugin
-
 # pt: Suas regras
 # tr: As suas regras
 t-a95345d7 = As suas regras

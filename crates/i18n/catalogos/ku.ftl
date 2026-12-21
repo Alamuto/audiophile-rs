@@ -11377,10 +11377,6 @@ t-752ec18d = Rêzik
 # tr: .fext an .zip dibe. Sepan berî sazkirinê nîşan dide ku ew çi dike
 t-adb78637 = {""}.fext an .zip dibe. Sepan berî sazkirinê nîşan dide ku ew çi dike
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Pela pêvekê li vir berde
-t-883fbce8 = Pela pêvekê li vir berde
-
 # pt: Suas regras
 # tr: Rêzikên te
 t-a95345d7 = Rêzikên te

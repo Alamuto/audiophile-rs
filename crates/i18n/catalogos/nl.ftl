@@ -11377,10 +11377,6 @@ t-752ec18d = Regels
 # tr: Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
 t-adb78637 = Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Sleep het plug-inbestand hierheen
-t-883fbce8 = Sleep het plug-inbestand hierheen
-
 # pt: Suas regras
 # tr: Jouw regels
 t-a95345d7 = Jouw regels

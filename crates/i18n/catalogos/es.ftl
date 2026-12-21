@@ -11377,10 +11377,6 @@ t-752ec18d = Reglas
 # tr: Sirve .fext o .zip. La app muestra lo que hace antes de instalar
 t-adb78637 = Sirve .fext o .zip. La app muestra lo que hace antes de instalar
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Suelta aquí el archivo del plugin
-t-883fbce8 = Suelta aquí el archivo del plugin
-
 # pt: Suas regras
 # tr: Tus reglas
 t-a95345d7 = Tus reglas

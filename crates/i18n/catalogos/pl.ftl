@@ -11377,10 +11377,6 @@ t-752ec18d = Reguły
 # tr: Może być .fext lub .zip. Aplikacja pokaże, co robi, przed instalacją
 t-adb78637 = Może być .fext lub .zip. Aplikacja pokaże, co robi, przed instalacją
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Upuść tutaj plik wtyczki
-t-883fbce8 = Upuść tutaj plik wtyczki
-
 # pt: Suas regras
 # tr: Twoje reguły
 t-a95345d7 = Twoje reguły

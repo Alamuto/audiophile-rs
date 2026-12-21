@@ -11377,10 +11377,6 @@ t-752ec18d = Kurallar
 # tr: .fext ya da .zip olur. Uygulama kurmadan önce ne yaptığını gösterir
 t-adb78637 = {""}.fext ya da .zip olur. Uygulama kurmadan önce ne yaptığını gösterir
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Eklenti dosyasını buraya bırak
-t-883fbce8 = Eklenti dosyasını buraya bırak
-
 # pt: Suas regras
 # tr: Senin kuralların
 t-a95345d7 = Senin kuralların

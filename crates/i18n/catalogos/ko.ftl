@@ -11377,10 +11377,6 @@ t-752ec18d = 규칙
 # tr: .fext 또는 .zip을 쓸 수 있습니다. 설치 전에 무엇을 하는지 보여 줍니다
 t-adb78637 = {""}.fext 또는 .zip을 쓸 수 있습니다. 설치 전에 무엇을 하는지 보여 줍니다
 
-# pt: Solte aqui o arquivo do plugin
-# tr: 플러그인 파일을 여기에 놓으세요
-t-883fbce8 = 플러그인 파일을 여기에 놓으세요
-
 # pt: Suas regras
 # tr: 내 규칙
 t-a95345d7 = 내 규칙

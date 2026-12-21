@@ -11377,10 +11377,6 @@ t-752ec18d = Regler
 # tr: .fext eller .zip går bra. Appen visar vad det gör före installationen
 t-adb78637 = {""}.fext eller .zip går bra. Appen visar vad det gör före installationen
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Släpp tilläggets fil här
-t-883fbce8 = Släpp tilläggets fil här
-
 # pt: Suas regras
 # tr: Dina regler
 t-a95345d7 = Dina regler

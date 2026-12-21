@@ -11377,10 +11377,6 @@ t-752ec18d = Pravidla
 # tr: Stačí .fext nebo .zip. Aplikace před instalací ukáže, co dělá
 t-adb78637 = Stačí .fext nebo .zip. Aplikace před instalací ukáže, co dělá
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Přetáhněte sem soubor pluginu
-t-883fbce8 = Přetáhněte sem soubor pluginu
-
 # pt: Suas regras
 # tr: Vaše pravidla
 t-a95345d7 = Vaše pravidla

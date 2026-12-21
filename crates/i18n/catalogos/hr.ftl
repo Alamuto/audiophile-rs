@@ -11377,10 +11377,6 @@ t-752ec18d = Pravila
 # tr: Može .fext ili .zip. Aplikacija prije instalacije pokazuje što radi
 t-adb78637 = Može .fext ili .zip. Aplikacija prije instalacije pokazuje što radi
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Ispusti ovdje datoteku dodatka
-t-883fbce8 = Ispusti ovdje datoteku dodatka
-
 # pt: Suas regras
 # tr: Tvoja pravila
 t-a95345d7 = Tvoja pravila

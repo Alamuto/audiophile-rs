@@ -11377,10 +11377,6 @@ t-752ec18d = Quy tắc
 # tr: Dùng được .fext hoặc .zip. Ứng dụng cho biết nó làm gì trước khi cài
 t-adb78637 = Dùng được .fext hoặc .zip. Ứng dụng cho biết nó làm gì trước khi cài
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Thả tệp plugin vào đây
-t-883fbce8 = Thả tệp plugin vào đây
-
 # pt: Suas regras
 # tr: Quy tắc của bạn
 t-a95345d7 = Quy tắc của bạn

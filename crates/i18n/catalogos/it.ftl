@@ -11377,10 +11377,6 @@ t-752ec18d = Regole
 # tr: Va bene .fext o .zip. L'app mostra cosa fa prima di installare
 t-adb78637 = Va bene .fext o .zip. L'app mostra cosa fa prima di installare
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Trascina qui il file del plugin
-t-883fbce8 = Trascina qui il file del plugin
-
 # pt: Suas regras
 # tr: Le tue regole
 t-a95345d7 = Le tue regole

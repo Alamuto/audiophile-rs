@@ -11377,10 +11377,6 @@ t-752ec18d = Règles
 # tr: Accepte .fext ou .zip. L'application montre ce qu'il fait avant d'installer
 t-adb78637 = Accepte .fext ou .zip. L'application montre ce qu'il fait avant d'installer
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Déposez ici le fichier du plugin
-t-883fbce8 = Déposez ici le fichier du plugin
-
 # pt: Suas regras
 # tr: Vos règles
 t-a95345d7 = Vos règles

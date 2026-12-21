@@ -11377,10 +11377,6 @@ t-752ec18d = ルール
 # tr: .fext か .zip に対応。インストール前に動作内容を表示します
 t-adb78637 = {""}.fext か .zip に対応。インストール前に動作内容を表示します
 
-# pt: Solte aqui o arquivo do plugin
-# tr: プラグインのファイルをここにドロップ
-t-883fbce8 = プラグインのファイルをここにドロップ
-
 # pt: Suas regras
 # tr: 自分のルール
 t-a95345d7 = 自分のルール
