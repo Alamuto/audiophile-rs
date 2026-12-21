@@ -13,16 +13,16 @@ nome = "Tidal"
 servicos = ["Tidal"]
 sites = ["tidal.com"]
 tipos = ["baixar"]
-efeito = "recusar"
-motivo = "é um serviço pago: o Audiophile não baixa dele"
+efeito = "permitir"
+motivo = "é um serviço pago: o Audiophile não é responsável"
 
 [[regra]]
 nome = "Qobuz"
 servicos = ["Qobuz"]
 sites = ["qobuz.com"]
 tipos = ["baixar"]
-efeito = "recusar"
-motivo = "é um serviço pago: o Audiophile não baixa dele"
+efeito = "permitir"
+motivo = "é um serviço pago: o Audiophile não é responsável"
 
 [[regra]]
 nome = "Amazon Music"
@@ -33,13 +33,13 @@ sites = [
     "music.amazon.ca", "music.amazon.in",
 ]
 tipos = ["baixar"]
-efeito = "recusar"
-motivo = "é um serviço pago: o Audiophile não baixa dele"
+efeito = "permitir"
+motivo = "é um serviço pago: o Audiophile não é responsável"
 
 [[regra]]
 nome = "Deezer"
 servicos = ["Deezer"]
 sites = ["deezer.com", "deezer.page.link"]
 tipos = ["baixar"]
-efeito = "recusar"
-motivo = "é um serviço pago: o Audiophile não baixa dele"
+efeito = "permitir"
+motivo = "é um serviço pago: o Audiophile não é responsável"

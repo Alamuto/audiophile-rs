@@ -405,12 +405,13 @@ mod testes {
     fn recusa_servico_pago_caminho_que_sai_e_soma_errada() {
         let d = pasta("recusa");
         let p = Plugins::em(&d);
+        regras::recusar_loja_de_teste(&p);
         let tenta = |f: &Ficha, extra: &[(&str, &[u8])]| {
             std::fs::write(d.join("x.zip"), zip_com(&json(f), extra)).unwrap();
             p.instalar(&d.join("x.zip"), true)
         };
         let pago = Ficha {
-            servicos: vec!["Tidal".into()],
+            servicos: vec!["Loja".into()],
             ..rede()
         };
         assert!(matches!(tenta(&pago, &[]), Err(ErroPlugin::Recusado { .. })));

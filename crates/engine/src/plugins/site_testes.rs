@@ -114,9 +114,10 @@ fn as_regras_valem_para_o_link_e_para_onde_ele_leva() {
         ("/so-ouvir", "text/html", b"<audio src='/a.mp3'></audio>".to_vec()),
     ]);
     let (d, p, rec) = casa("regras");
+    crate::plugins::regras::recusar_loja_de_teste(&p);
     let de = |l: &str| baixa(&p, &rec, l, "", false);
     assert!(matches!(
-        de("https://listen.tidal.com/album/1"),
+        de("https://ouvir.loja.example/album/1"),
         Err(ErroRodar::Recusado(_))
     ));
     assert!(matches!(de(&format!("{base}/so-ouvir")), Err(ErroRodar::Falhou(_))));

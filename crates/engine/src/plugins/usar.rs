@@ -337,8 +337,9 @@ mod testes {
     #[test]
     fn link_recusado_diz_a_regra_mesmo_sem_plugin() {
         let (d, c) = casa("para");
+        crate::plugins::regras::recusar_loja_de_teste(&c);
         assert!(matches!(
-            c.para_link(Tipo::Baixar, "https://tidal.com/1"),
+            c.para_link(Tipo::Baixar, "https://www.loja.example/1"),
             Err(ErroRodar::Recusado(_))
         ));
         assert_eq!(

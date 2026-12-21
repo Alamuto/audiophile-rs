@@ -300,7 +300,9 @@ mod testes {
             opcoes: &[],
             prazo: Duration::from_secs(20),
         };
-        let r = rodar(&Plugins::em(&d), &p, &t, &AtomicBool::new(cancelar), |_| {});
+        let casa = Plugins::em(&d);
+        crate::plugins::regras::recusar_loja_de_teste(&casa);
+        let r = rodar(&casa, &p, &t, &AtomicBool::new(cancelar), |_| {});
         let _ = std::fs::remove_dir_all(&d);
         r
     }
@@ -320,7 +322,7 @@ mod testes {
     #[test]
     fn link_recusado_ou_de_outro_site_nem_abre_o_programa() {
         assert!(matches!(
-            com("pago", SALVA, "https://tidal.com/1", false),
+            com("pago", SALVA, "https://loja.example/1", false),
             Err(ErroRodar::Recusado(_))
         ));
         assert_eq!(

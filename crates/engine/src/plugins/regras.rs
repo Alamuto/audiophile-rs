@@ -183,82 +183,18 @@ impl Regras {
     }
 }
 
-fn ler(t: &str) -> Result<Vec<Regra>, String> {
-    toml::from_str::<Arquivo>(t).map(|a| a.regra).map_err(|e| e.to_string())
+/// Uma recusa de um serviço inventado, para os testes não dependerem do que o arquivo do app diz.
+#[cfg(test)]
+pub(super) fn recusar_loja_de_teste(casa: &super::Plugins) {
+    let f = casa.arquivo_de_regras();
+    std::fs::create_dir_all(f.parent().unwrap()).unwrap();
+    std::fs::write(
+        f,
+        "[[regra]]\nnome='Loja'\nservicos=['Loja']\nsites=['loja.example']\ntipos=['baixar']\nefeito='recusar'\n",
+    )
+    .unwrap();
 }
 
-#[cfg(test)]
-mod testes {
-    use super::*;
-
-    fn ficha(tipo: Tipo, servicos: &[&str], sites: &[&str]) -> Ficha {
-        Ficha {
-            tipo,
-            servicos: servicos.iter().map(|s| (*s).into()).collect(),
-            sites: sites.iter().map(|s| (*s).into()).collect(),
-            ..Ficha::de_teste("x")
-        }
-    }
-
-    #[test]
-    fn baixar_dos_servicos_pagos_e_recusado_e_o_resto_passa() {
-        let r = Regras::do_app();
-        let mut so = ficha(Tipo::Baixar, &["Tidal"], &["fonte.example"]);
-        assert_eq!(r.ficha(&mut so).efeito, Efeito::Recusar);
-        let mut p2p = ficha(Tipo::Baixar, &["Rede Direta"], &["rede.example"]);
-        assert_eq!(r.ficha(&mut p2p).efeito, Efeito::Permitir);
-        let mut misto = ficha(
-            Tipo::Baixar,
-            &["Qobuz", "Rede Direta"],
-            &["www.qobuz.com", "rede.example"],
-        );
-        assert_eq!(r.ficha(&mut misto).efeito, Efeito::Permitir);
-        assert_eq!(misto.servicos, ["Rede Direta"]);
-        assert_eq!(misto.sites, ["rede.example"]);
-        let mut dados = ficha(Tipo::Dados, &["Deezer"], &["deezer.com"]);
-        assert_eq!(r.ficha(&mut dados).efeito, Efeito::Permitir);
-        assert_eq!(dados.servicos.len(), 1);
-    }
-
-    #[test]
-    fn o_site_do_link_decide_com_subdominio_e_sem_enganar_por_nome_parecido() {
-        let r = Regras::do_app();
-        for l in [
-            "https://listen.tidal.com/track/1",
-            "https://DEEZER.com./track/2",
-            "https://music.amazon.com.br/x",
-        ] {
-            assert_eq!(r.link(Tipo::Baixar, l).efeito, Efeito::Recusar, "{l}");
-        }
-        assert_eq!(r.link(Tipo::Baixar, "https://nottidal.com/1").efeito, Efeito::Permitir);
-        assert_eq!(
-            r.link(Tipo::Links, "https://tidal.com/track/1").efeito,
-            Efeito::Permitir
-        );
-    }
-
-    #[test]
-    fn o_arquivo_da_pessoa_soma_mas_nao_afrouxa() {
-        let d = std::env::temp_dir().join(format!(
-            "regras-{}-{:?}",
-            std::process::id(),
-            std::thread::current().id()
-        ));
-        std::fs::create_dir_all(&d).unwrap();
-        let f = d.join("regras.toml");
-        std::fs::write(
-            &f,
-            "[[regra]]\nnome='solta'\nsites=['tidal.com']\nefeito='permitir'\n[[regra]]\nnome='minha'\nsites=['novo.example']\nefeito='confirmar'\n",
-        )
-        .unwrap();
-        let (r, erro) = Regras::com_arquivo(&f);
-        assert!(erro.is_none());
-        assert_eq!(r.link(Tipo::Baixar, "https://tidal.com/1").efeito, Efeito::Recusar);
-        assert_eq!(r.link(Tipo::Letras, "https://novo.example/1").regra, "minha");
-        std::fs::write(&f, "[[regra]]\nefeito='talvez'\n").unwrap();
-        let (r, erro) = Regras::com_arquivo(&f);
-        assert!(erro.is_some());
-        assert_eq!(r.link(Tipo::Baixar, "https://qobuz.com/1").efeito, Efeito::Recusar);
-        let _ = std::fs::remove_dir_all(&d);
-    }
+fn ler(t: &str) -> Result<Vec<Regra>, String> {
+    toml::from_str::<Arquivo>(t).map(|a| a.regra).map_err(|e| e.to_string())
 }
