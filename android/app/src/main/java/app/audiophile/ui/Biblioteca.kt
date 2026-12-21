@@ -306,7 +306,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
 /** A ficha "Baixadas": liga e desliga por cima das outras. */
 @Composable
 private fun FichaBaixadas(ligada: Boolean, acao: () -> Unit) {
-    val fundo by androidx.compose.animation.animateColorAsState(if (ligada) acento else cores.surfaceRaised, label = "baixadas")
+    val fundo by androidx.compose.animation.animateColorAsState(if (ligada) acento else cores.peca, label = "baixadas")
     val cor = if (ligada) app.audiophile.tema.LocalPaleta.current.sobreAcento else cores.text
     Row(
         Modifier.height(34.dp).clip(CircleShape).background(fundo).toque(0.95f, tr("Baixadas"), acao = acao).padding(horizontal = Tokens.x3),

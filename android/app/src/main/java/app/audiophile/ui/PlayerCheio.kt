@@ -181,6 +181,7 @@ fun PlayerCheio(c: Colecao) {
             }
             Spacer(Modifier.height(Tokens.x4))
             Andamento()
+            t.erro?.let { Texto(it, Tokens.tipoCaption, Color.White, linhas = 3, modifier = Modifier.padding(top = Tokens.x2)) }
             Spacer(Modifier.height(Tokens.x2))
             Controles()
             Spacer(Modifier.height(Tokens.x3))
@@ -379,7 +380,7 @@ private fun Saida(qualidade: String) {
                 when {
                     a.qualidade == null -> null
                     a.doCache -> tr("guardada no celular")
-                    a.lugar == "casa" -> tr("do PC, em casa")
+                    a.lugar == "local" -> tr("do PC, em casa")
                     a.lugar == "direto" -> tr("do PC, direto")
                     a.lugar == "relay" -> tr("do PC, pelo relay")
                     else -> tr("do PC")

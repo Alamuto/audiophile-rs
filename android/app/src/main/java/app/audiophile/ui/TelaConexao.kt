@@ -194,7 +194,7 @@ fun TelaConexao(nav: Navegacao, pad: PaddingValues) {
                     val (icone, cor, titulo, texto) =
                         when {
                             lig != Ligacao.Ok -> Camada(Icones.wifiOff, Tokens.tomError, lig.rotulo, tr("O PC precisa estar ligado, com internet e com o Audiophile aberto."))
-                            l == "casa" -> Camada(Icones.house, Tokens.tomOk, tr("Em casa"), tr("O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet."))
+                            l == "local" -> Camada(Icones.house, Tokens.tomOk, tr("Em casa"), tr("O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet."))
                             l == "direto" -> Camada(Icones.globe, Tokens.tomOk, tr("Direto pela internet"), tr("O celular achou o PC de fora de casa, sem ninguém no meio."))
                             l == "relay" -> Camada(Icones.cloud, Tokens.tomWarn, tr("Pelo relay"), motivoDoRelay(aqui, la) + "\n" + tr("A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto."))
                             else -> Camada(Icones.loaderCircle, cores.textMuted, tr("Vendo o caminho…"), "")

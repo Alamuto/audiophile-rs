@@ -53,7 +53,9 @@ object Capas {
     suspend fun imagem(hash: String, grande: Boolean): ImageBitmap? {
         naMemoria(hash, grande)?.let { return it }
         return withContext(Dispatchers.IO) {
-            val p = daqui(hash, grande) ?: return@withContext null
+            val p = daqui(hash, grande)
+            // sem o PC, a miniatura no lugar da grande (e sem guardar: a grande entra quando der)
+            if (p == null) return@withContext estado.caminhoCapa(hash, false)?.takeIf { grande }?.let { BitmapFactory.decodeFile(it) }?.asImageBitmap()
             val b = BitmapFactory.decodeFile(p) ?: return@withContext null
             b.asImageBitmap().also { imagens.put("$hash/$grande", it) }
         }

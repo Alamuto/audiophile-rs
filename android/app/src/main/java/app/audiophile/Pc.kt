@@ -59,7 +59,16 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private val pasta = File(ctx.filesDir, "aparelho").apply { mkdirs() }.absolutePath
     var info by mutableStateOf<PcInfo?>(runCatching { pcPareado(pasta) }.getOrNull())
         private set
-    var ligacao by mutableStateOf(if (info == null) Ligacao.SemPc else Ligacao.Conectando)
+    private var ligacaoDeAgora by mutableStateOf(if (info == null) Ligacao.SemPc else Ligacao.Conectando)
+    var ligacao: Ligacao
+        get() = ligacaoDeAgora
+        set(v) {
+            ligacaoDeAgora = v
+            if (v != Ligacao.Conectando) sumiu = v != Ligacao.Ok
+        }
+
+    /** A última tentativa falhou: continua `true` durante as novas tentativas, para a tela não piscar. */
+    var sumiu by mutableStateOf(false)
         private set
     var caminho by mutableStateOf("")
         private set
@@ -191,9 +200,15 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     if (ligacao == Ligacao.Revogado) break
                     // a rede mudou (redeMudou): tenta já, sem esperar o resto da espera
                     if (withTimeoutOrNull(espera) { acordar.receive() } != null) espera = 2_000L
-                    else espera = (espera * 2).coerceAtMost(60_000L)
+                    else espera = (espera * 2).coerceAtMost(if (e.tocador.esperandoPc) 8_000L else 60_000L)
                 }
             }
+    }
+
+    /** A música está parada à espera do PC: não deixa para daqui a um minuto. */
+    fun tentarJa() {
+        conectar()
+        acordar.trySend(Unit)
     }
 
     private val acordar = Channel<Unit>(Channel.CONFLATED)

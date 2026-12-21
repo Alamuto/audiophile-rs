@@ -210,7 +210,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     fun noCelular(f: FaixaInfo): Boolean = !f.doPc || f.local != null
 
     /** O PC responde, ou ainda se está vendo se responde (ao abrir o app, nada fica cinza à toa). */
-    val alcance: Boolean get() = e.pc.podeOuvir || e.pc.ligacao == Ligacao.Conectando
+    val alcance: Boolean get() = e.pc.podeOuvir || e.pc.ligacao == Ligacao.Conectando && !e.pc.sumiu
 
     // ── de onde sai o som (roda na linha de carga do player) ──
 
@@ -220,12 +220,19 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         f.local?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { marcar(id, null, "", false) } }
         val inteiras = (cache.cache?.getKeys() ?: emptySet()).filter { it.startsWith("$id@") && it.endsWith("@${f.rev}") && cache.inteira(it) }
         val guardada = inteiras.mapNotNull { k -> Qualidade.de(k.split('@')[1])?.let { it to k } }.minByOrNull { it.first }
+        // já se sabe que o PC não responde: não adianta esperar o proxy insistir
+        if (e.pc.sumiu) {
+            guardada?.let { return usarGuardada(id, it) }
+            throw IOException("sem contato com o PC")
+        }
         val s = runBlocking { withTimeoutOrNull(15_000) { prepararSom() } }
         if (s == null) {
             guardada?.let { return usarGuardada(id, it) }
             throw IOException("sem contato com o PC")
         }
         val novo = emUso != id
+        // com a conexão ainda nascendo não se sabe se é em casa: espera um pouco, para a primeira faixa não sair pior
+        if (novo) aparelho?.let { ap -> for (k in 1..15) if (ap.lugar().isEmpty()) Thread.sleep(200) else break }
         val fl = s.fluxo(id, preferencia(), pausasRecentes(), novo)
         val q = Qualidade.de(fl.qualidade) ?: Qualidade.Opus160
         // já ouvida inteira, nesta qualidade ou numa melhor: não gasta rede
@@ -235,10 +242,11 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         return DeOnde.Rede(fl.url, "$id@${fl.qualidade}@${f.rev}")
     }
 
-    /** A conversão no PC acabou: agora se sabe o tamanho, e dá para pular. Espera até 40 s. Bloqueia. */
-    fun esperarInteira(id: String): Boolean {
+    /** A conversão no PC acabou: agora se sabe o tamanho, e dá para pular. Espera até 3 min; `continua` diz se ainda vale a pena. Bloqueia. */
+    fun esperarInteira(id: String, continua: () -> Boolean): Boolean {
         val s = som ?: return false
-        repeat(80) {
+        repeat(360) {
+            if (!continua()) return false
             val url = s.fluxo(id, preferencia(), pausasRecentes(), false).url
             val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
             val tam =

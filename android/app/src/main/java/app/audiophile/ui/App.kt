@@ -429,7 +429,8 @@ private fun MiniPlayer(c: Colecao) {
             Spacer(Modifier.width(Tokens.x3))
             Column(Modifier.weight(1f)) {
                 Texto(f.titulo, Tokens.tipoCallout, Color.White, peso = 600)
-                Texto(f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
+                // o que impede a música de tocar toma o lugar do artista
+                Texto(if (t.esperandoPc) tr("Esperando o PC…") else t.erro ?: f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
             }
             // R7.8: o "+" (pôr numa playlist) fica sempre; o outro botão é o escolhido nos ajustes
             BotaoIcone(Icones.circlePlus, tr("Adicionar a uma playlist"), Color.White) {

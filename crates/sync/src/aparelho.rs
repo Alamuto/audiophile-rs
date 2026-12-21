@@ -639,7 +639,19 @@ impl Cliente {
 
     /// "local", "direto", "relay" ou "" (sem conexão).
     pub fn lugar(&self) -> &'static str {
-        self.viva().map_or("", |c| ponto::lugar(&self.ponto(), &c))
+        let Some(c) = self.viva() else { return "" };
+        let ep = self.ponto();
+        let l = ponto::lugar(&ep, &c);
+        // uma VPN dos dois lados (Tailscale) pode ser o único caminho vivo mesmo em casa: os dois na mesma sub-rede
+        // e respondendo rápido
+        if l == "direto" && ponto::atraso_ms(&c).is_some_and(|ms| ms < 30) {
+            let meus: Vec<_> = ep.addr().ip_addrs().map(|a| a.ip()).collect();
+            let dele: Vec<_> = self.pc.lock().unwrap().ip_addrs().map(|a| a.ip()).collect();
+            if ponto::mesma_sub_rede(&meus, &dele) {
+                return "local";
+            }
+        }
+        l
     }
 
     /// O atraso de ida e volta do caminho de agora, em ms.

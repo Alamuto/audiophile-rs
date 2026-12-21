@@ -17,6 +17,13 @@ import androidx.media3.datasource.cache.CacheEvictor
 import androidx.media3.datasource.cache.CacheSpan
 import androidx.media3.datasource.cache.ContentMetadata
 import androidx.media3.datasource.cache.SimpleCache
+import androidx.media3.extractor.DefaultExtractorsFactory
+import androidx.media3.extractor.Extractor
+import androidx.media3.extractor.ExtractorInput
+import androidx.media3.extractor.ExtractorOutput
+import androidx.media3.extractor.ExtractorsFactory
+import androidx.media3.extractor.PositionHolder
+import androidx.media3.extractor.SeekMap
 import app.audiophile.Registro
 import java.io.File
 import java.io.IOException
@@ -161,5 +168,45 @@ class CacheDeSom(ctx: Context, maximo: Long) {
     fun esvaziar() {
         val c = cache ?: return
         for (k in c.keys.toList()) runCatching { c.removeResource(k) }
+    }
+}
+
+/**
+ * A faixa que o PC ainda está convertendo chega sem tamanho, e o ExoPlayer a trata como uma transmissão ao vivo: sem
+ * duração, sem barra na tela de bloqueio e com a posição escondida da sessão. A duração se sabe pelo catálogo: põe ela
+ * no lugar da que falta.
+ */
+@OptIn(UnstableApi::class)
+class ComDuracao(private val duracaoMs: (String) -> Long) : ExtractorsFactory {
+    private val comum = DefaultExtractorsFactory()
+
+    override fun createExtractors(): Array<Extractor> = comum.createExtractors()
+
+    override fun createExtractors(uri: Uri, cab: Map<String, List<String>>): Array<Extractor> {
+        val v = comum.createExtractors(uri, cab)
+        val ms = if (uri.scheme == ESQUEMA_PC) uri.lastPathSegment?.let(duracaoMs) ?: 0L else 0L
+        return if (ms <= 0) v else Array(v.size) { Envolto(v[it], ms * 1000) }
+    }
+
+    private class Envolto(private val x: Extractor, private val us: Long) : Extractor {
+        override fun sniff(i: ExtractorInput) = x.sniff(i)
+
+        override fun getSniffFailureDetails() = x.sniffFailureDetails
+
+        override fun init(o: ExtractorOutput) =
+            x.init(
+                object : ExtractorOutput by o {
+                    override fun seekMap(m: SeekMap) = o.seekMap(if (m.durationUs == C.TIME_UNSET) SeekMap.Unseekable(us) else m)
+                }
+            )
+
+        override fun read(i: ExtractorInput, p: PositionHolder) = x.read(i, p)
+
+        override fun seek(pos: Long, us: Long) = x.seek(pos, us)
+
+        override fun release() = x.release()
+
+        // o player pergunta a classe de verdade (o MP3 tem um caso só dele)
+        override fun getUnderlyingImplementation(): Extractor = x.underlyingImplementation
     }
 }

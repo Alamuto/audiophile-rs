@@ -30,6 +30,7 @@ import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.MediaSession
 import app.audiophile.tocar.BitPerfeito
+import app.audiophile.tocar.ComDuracao
 import app.audiophile.tocar.FonteDoPc
 import app.audiophile.tocar.ProcessadorGanho
 import app.audiophile.tocar.uriDoPc
@@ -68,7 +69,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             .setHandleAudioBecomingNoisy(true)
             // a música pode vir da rede com a tela apagada
             .setWakeMode(C.WAKE_MODE_NETWORK)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(FonteDoPc.Fabrica(ctx, { e.streaming.cache.cache }) { e.streaming.origem(it) }))
+            .setMediaSourceFactory(DefaultMediaSourceFactory(FonteDoPc.Fabrica(ctx, { e.streaming.cache.cache }) { e.streaming.origem(it) }, ComDuracao { duracaoDe(Streaming.PREFIXO + it) }))
             // guarda até 5 min à frente: um túnel ou um elevador não param a música
             .setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(60_000, 300_000, 1_500, 4_000).build())
             .build()
@@ -237,10 +238,19 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                     contarAoPc()
                 }
 
+                override fun onPositionDiscontinuity(de: Player.PositionInfo, para: Player.PositionInfo, motivo: Int) {
+                    // pulou (na tela, no fone, na notificação): carregar agora não é culpa da rede
+                    if (motivo != Player.DISCONTINUITY_REASON_AUTO_TRANSITION) soava = false
+                }
+
                 override fun onPlaybackStateChanged(st: Int) {
                     // parou no meio para carregar (não vale o começo da faixa nem um pulo da pessoa)
                     if (st == Player.STATE_BUFFERING && soava && player.playWhenReady && idAtual != null) e.streaming.parouParaCarregar()
                     soava = st == Player.STATE_READY
+                    if (st == Player.STATE_READY) {
+                        esperandoPc = false
+                        erro = null
+                    }
                     // R7.8: o bloco repetido era o fim da fila
                     val rb = blocoRepetido ?: return
                     if (st == Player.STATE_ENDED && caminhos.lastOrNull()?.let { blocoDe[it] } == rb) {
@@ -274,7 +284,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         carregando = player.playbackState == Player.STATE_BUFFERING
         repetir = player.repeatMode
         val d = player.duration
-        if (d != C.TIME_UNSET && d > 0) durMs = d
+        // sem a duração do player, a da biblioteca (nunca a da faixa anterior)
+        durMs = if (d != C.TIME_UNSET && d > 0) d else player.currentMediaItem?.let { duracaoDe(it.mediaId) } ?: 0L
         posMs = player.currentPosition
         if (tocando) seguir() else salvar()
         val chave = caminhos.getOrNull(pos) to tocando
@@ -534,7 +545,13 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         carregando = true
         buscaPendente =
             e.escopo.launch {
-                val deu = withContext(Dispatchers.IO) { e.streaming.esperarInteira(id) }
+                val aviso = launch {
+                    delay(1_500)
+                    app.audiophile.ui.Ui.avisar(tr("O PC ainda está preparando esta faixa: pula assim que der"))
+                }
+                val tarefa = coroutineContext
+                val deu = withContext(Dispatchers.IO) { runCatching { e.streaming.esperarInteira(id) { tarefa.isActive } }.getOrDefault(false) }
+                aviso.cancel()
                 if (!deu || idAtual != id) return@launch ler()
                 // reabrir a faixa: agora com o tamanho, ela aceita pular
                 val k = player.currentMediaItemIndex
@@ -547,6 +564,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     }
 
     // ── a música que vem do PC ──
+
+    private fun duracaoDe(caminho: String): Long = e.colecao?.let { c -> c.porCaminho[caminho]?.let { c.faixas[it].duracaoMs.toLong() } } ?: 0L
 
     /** O ID da faixa atual no PC, se ela é de lá. */
     val idAtual: String? get() = player.currentMediaItem?.mediaId?.takeIf { it.startsWith(Streaming.PREFIXO) }?.removePrefix(Streaming.PREFIXO)
@@ -584,6 +603,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             player.play()
         } else {
             esperandoPc = true
+            e.pc.tentarJa()
             erro = tr("Sem contato com o PC. A música continua sozinha quando ele voltar.")
         }
         return true
@@ -664,6 +684,10 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             (f.capa ?: a.capa)?.let { h -> if (f.doPc || e.caminhoCapa(h, true) != null) m.setArtworkUri(app.audiophile.fora.ProvedorCapas.uri(h, true)) }
         } else {
             m.setTitle(File(caminho).nameWithoutExtension)
+        }
+        // o carro mostra a seta de "baixada" (EXTRA_DOWNLOAD_STATUS = STATUS_DOWNLOADED)
+        if (f != null && f.doPc && f.local != null) {
+            m.setExtras(android.os.Bundle().apply { putLong("android.media.extra.DOWNLOAD_STATUS", 2L) })
         }
         val uri = if (caminho.startsWith(Streaming.PREFIXO)) uriDoPc(caminho.removePrefix(Streaming.PREFIXO)) else Uri.fromFile(File(caminho))
         return MediaItem.Builder().setMediaId(caminho).setUri(uri).setMediaMetadata(m.build()).build()

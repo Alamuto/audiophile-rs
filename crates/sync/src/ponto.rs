@@ -267,24 +267,38 @@ fn na_mesma_rede(ip: std::net::IpAddr, meus: &[std::net::IpAddr]) -> bool {
         .any(|m| matches!(m, std::net::IpAddr::V6(b) if a.segments()[..4] == b.segments()[..4]))
 }
 
+/// Os dois lados têm um endereço IPv4 privado na mesma rede /24?
+pub fn mesma_sub_rede(a: &[std::net::IpAddr], b: &[std::net::IpAddr]) -> bool {
+    let redes = |v: &[std::net::IpAddr]| -> Vec<[u8; 3]> {
+        v.iter()
+            .filter_map(|i| match i {
+                std::net::IpAddr::V4(i) if i.is_private() => i.octets().first_chunk::<3>().copied(),
+                _ => None,
+            })
+            .collect()
+    };
+    let b = redes(b);
+    redes(a).iter().any(|r| b.contains(r))
+}
+
 /// Como [`caminho`], separando a rede de casa do direto pela internet: "local", "direto", "relay" ou "".
 pub fn lugar(ep: &Endpoint, conn: &iroh::endpoint::Connection) -> &'static str {
     let paths = conn.paths();
-    let Some(p) = paths.iter().find(|p| p.is_selected()) else {
-        return "";
-    };
-    if p.is_relay() {
-        return "relay";
+    // logo ao conectar o iroh ainda não escolheu: vale o que já respondeu
+    match paths.iter().find(|p| p.is_selected()) {
+        Some(p) if p.is_relay() => return "relay",
+        Some(_) => {}
+        None if paths.iter().any(|p| !p.is_relay()) => {}
+        None if paths.iter().next().is_some() => return "relay",
+        None => return "",
     }
-    let iroh::TransportAddr::Ip(a) = p.remote_addr() else {
-        return "direto";
-    };
     let meus: Vec<_> = ep.addr().ip_addrs().map(|s| s.ip()).collect();
-    if na_mesma_rede(a.ip(), &meus) {
-        "local"
-    } else {
-        "direto"
-    }
+    // com uma VPN ligada dos dois lados (Tailscale, Radmin), o iroh pode preferir o endereço dela mesmo em casa:
+    // basta um caminho vivo pela rede local
+    let em_casa = paths
+        .iter()
+        .any(|p| matches!(p.remote_addr(), iroh::TransportAddr::Ip(a) if na_mesma_rede(a.ip(), &meus)));
+    if em_casa { "local" } else { "direto" }
 }
 
 /// O tempo de ida e volta do caminho em uso, em ms.
@@ -395,5 +409,20 @@ mod testes {
         assert_eq!(k1.public(), k2.public());
         assert_eq!(std::fs::read(&a).unwrap().len(), 32);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn mesma_sub_rede_so_com_ipv4_privado() {
+        let v = |s: &str| {
+            s.split(' ')
+                .map(|x| x.parse().unwrap())
+                .collect::<Vec<std::net::IpAddr>>()
+        };
+        assert!(mesma_sub_rede(
+            &v("100.70.0.1 192.168.0.7"),
+            &v("26.1.1.1 192.168.0.190")
+        ));
+        assert!(!mesma_sub_rede(&v("10.0.2.16"), &v("192.168.0.190")));
+        assert!(!mesma_sub_rede(&v("177.1.1.1"), &v("177.1.1.2")));
     }
 }
