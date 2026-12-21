@@ -935,7 +935,6 @@ _YouTube Music metadata fetcher._
 - `class _TlsFallbackSession` — A `requests.Session` that retries once over curl_cffi's TLS stack when the
 - `def _first_isrc`
 - `def _extract_amazon_album_url`
-- `class _DirectAmazonClient` — Direct Amazon Music DMLS/Widevine client — no proxy server needed.
 - `class AmazonAdapter` — Amazon Music adapter using a community stream proxy pool.
 - `def _diagnose` — Run with: python -m antra.sources.amazon
 - `def __init__`
@@ -977,7 +976,6 @@ _YouTube Music metadata fetcher._
 - `def should_retry_download`
 - `def _process_download`
 - `def _decrypt_file` — Decrypt via ffmpeg.
-- `def _decrypt_cenc_python` — Pure-Python AES-CTR CENC decryption: the fallback for when ffmpeg's
 - `def _finalize_audio` — Remux to .flac if lossless FLAC is wrapped in M4A container.
 - `def _is_lossless_output`
 - `def _is_playable_without_decryption`
@@ -986,7 +984,6 @@ _YouTube Music metadata fetcher._
 
 ## `antra/sources/apple.py` (1806 linhas): não adotar
 
-- `class _DirectAppleClient` — Direct Apple Music WebPlayback + Widevine CDM client — no proxy server needed.
 - `class AppleAdapter` — Apple Music adapter.
 - `def __init__`
 - `def is_configured`
@@ -1020,11 +1017,8 @@ _YouTube Music metadata fetcher._
 - `def download`
 - `def should_retry_download`
 - `def _process_download`
-- `def _download_and_decrypt_cenc_hls` — Download Apple Music HLS CENC stream and decrypt with Python AES-CTR.
 - `def _iter_sample_entries` — Yield (offset, size, fourcc) for each entry in the first stsd box.
-- `def _cenc_scheme_of` — Encryption scheme from sinf/schm, e.g. b'cenc' (CTR) or b'cbcs' (CBC).
 - `def _retype_sample_entries` — Point each encrypted sample entry at its real codec and disarm sinf.
-- `def _decrypt_cenc_python` — Pure-Python AES-CTR CENC decryption for CMAF/fMP4 streams.
 - `def _rewrite_hls_playlist`
 - `def _resolve_playlist`
 - `def _select_lossless_variant_url`
@@ -1163,10 +1157,8 @@ _Extra cross-platform link resolvers for OdesliEnricher (AUDIT-API-1)._
 
 - `def ids_from_links` — Platform ids from track URLs, keyed like OdesliEnricher's other resolvers.
 - `def _spotify_url`
-- `def squigly_links`
 - `def unitune_links`
 - `def musicbrainz_links`
-- `def resolve_extra` — Squigly -> MusicBrainz -> Unitune, stopping once an Amazon id is found.
 
 ## `antra/sources/netease.py` (291 linhas): não adotar
 
@@ -1385,18 +1377,6 @@ _Verify that a downloaded file actually contains the requested recording._
 - `def verify_file` — Check the audio in ``file_path`` against the store preview of the track.
 - `def is_mismatch`
 - `def rate`
-
-## `antra/utils/cenc.py` (219 linhas): não adotar
-
-_AES-CTR ('cenc' scheme) decryption of fragmented-MP4 samples, in memory._
-
-- `def _read_box` — (size, type, header_len) for the box at ``pos``, or None if unreadable.
-- `def _find_first`
-- `def _parse_senc` — Return [(iv_bytes, subsamples_or_None), ...].
-- `def _parse_trun` — Return (data_offset_or_None, [sample_sizes], has_per_sample_sizes).
-- `def _parse_tfhd_default_size` — default_sample_size from a tfhd box body, or None when absent.
-- `def _decrypt`
-- `def decrypt_cenc_ctr_inplace` — Decrypt every 'cenc' (AES-CTR) sample in ``raw`` in place.
 
 ## `antra/utils/cleanup.py` (137 linhas): já temos
 
