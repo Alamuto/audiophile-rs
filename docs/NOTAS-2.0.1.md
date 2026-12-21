@@ -10,6 +10,7 @@ Correções no PC. O celular não muda em nada além do número da versão.
 - **Link de playlist:** o app avisa que ali vai o link de uma música ou de um álbum, em vez de mostrar "exit code: 1".
 - **Soulseek:** a rede ignora o nome de alguns artistas, e a busca volta vazia. A tela agora explica isso e sugere procurar só pelo nome da música ou do álbum.
 - **Editar informações** já começa por um plugin que funciona sem link, quando há um.
+- **Abas repetidas:** "Tocando agora" e as ferramentas ficam numa aba só. As repetidas de antes somem ao abrir o app.
 - O nome do artista não aparece mais com ";" na tela dos plugins.
 
 ## English
@@ -22,4 +23,5 @@ Fixes on the PC. Nothing changes on the phone besides the version number.
 - **Playlist links:** the app tells you to paste a song or album link instead of showing "exit code: 1".
 - **Soulseek:** the network ignores the names of some artists, and the search comes back empty. The screen now explains this and suggests searching only by the song or album name.
 - **Edit info** now starts with a plugin that works without a link, when there is one.
+- **Repeated tabs:** "Now playing" and the tools stay in a single tab. Old repeated ones go away when you open the app.
 - Artist names no longer show a ";" on the plugins screen.

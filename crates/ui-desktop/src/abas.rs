@@ -124,6 +124,7 @@ impl Abas {
             let _ = a.ferramenta(tela);
         }
         a.lista[a.ativa].lugar.tela = tela;
+        a.sem_repetidas();
         a.sem_historico = true;
         a
     }
@@ -267,6 +268,39 @@ impl Abas {
         }
     }
 
+    /// O "Tocando agora" e as ferramentas ficam numa aba só, a ativa de preferência. Uma aba de trás que virou
+    /// "Tocando agora" volta para onde estava antes; sem ter para onde voltar, ou repetida, ela sai.
+    pub fn sem_repetidas(&mut self) {
+        let unica = |t: Tela| t == Tela::Tocando || e_ferramenta(t);
+        if self.lista[self.ativa].lugar.tela == Tela::Tocando {
+            for (i, a) in self.lista.iter_mut().enumerate() {
+                while i != self.ativa
+                    && a.lugar.tela == Tela::Tocando
+                    && let Some(l) = a.atras.pop().or(a.fixa.map(Lugar::de))
+                {
+                    a.lugar = l;
+                }
+            }
+        }
+        let mut vistas = vec![self.lista[self.ativa].lugar.tela];
+        let mut i = 0;
+        while i < self.lista.len() {
+            let a = &self.lista[i];
+            let t = a.lugar.tela;
+            if i != self.ativa && a.fixa.is_none() && unica(t) {
+                if vistas.contains(&t) {
+                    self.lista.remove(i);
+                    if i < self.ativa {
+                        self.ativa -= 1;
+                    }
+                    continue;
+                }
+                vistas.push(t);
+            }
+            i += 1;
+        }
+    }
+
     /// Para a sessão: os lugares das abas abertas pelo usuário (as fixas sempre existem).
     pub fn abertas(&self) -> impl Iterator<Item = &Aba> {
         self.lista.iter().filter(|a| a.fixa.is_none())
@@ -333,6 +367,7 @@ impl Casca {
         // com Ctrl, `seguir` abre a aba nova já com o lugar que está na tela (a de antes fica onde
         // estava); sem Ctrl, a ativa acompanha
         let _ = self.abas.seguir(agora, ctrl);
+        self.abas.sem_repetidas();
         self.abas.sem_historico = false;
         self.sessao_mudou = true;
         let _ = (window, cx);
@@ -356,6 +391,7 @@ impl Casca {
             AcaoAba::Nova(l) => self.abas.abrir(*l),
             AcaoAba::Ferramenta(t) => self.abas.ferramenta(*t),
         };
+        self.abas.sem_repetidas();
         if let Efeito::Ir(l) = ef {
             self.ir_lugar(l, window, cx);
         }
@@ -366,6 +402,7 @@ impl Casca {
     pub fn voltar_na_aba(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         match self.abas.voltar() {
             Efeito::Ir(l) => {
+                self.abas.sem_repetidas();
                 self.ir_lugar(l, window, cx);
                 true
             }
@@ -534,6 +571,30 @@ mod testes {
         a.ativar(0);
         assert_eq!(a.ativar(b), Efeito::Ir(Lugar::de(Tela::Buscar)));
         assert!(a.atual().atras.is_empty());
+    }
+
+    #[test]
+    fn tocando_agora_nunca_se_repete() {
+        let toc = Lugar::de(Tela::Tocando);
+        let conta = |a: &Abas, t: Tela| a.lista.iter().filter(|x| x.lugar.tela == t).count();
+        let mut a = Abas::default();
+        for _ in 0..3 {
+            // em cada volta: abre a ferramenta e vai dela ao que está tocando
+            a.ferramenta(Tela::Config);
+            a.sem_historico = false;
+            a.sem_repetidas();
+            a.seguir(toc, false);
+            a.sem_repetidas();
+        }
+        assert_eq!((conta(&a, Tela::Tocando), conta(&a, Tela::Config)), (1, 1));
+        assert_eq!(a.atual().lugar, toc);
+        assert_eq!(a.lista.len(), 5);
+        // uma sessão antiga, já cheia de repetidas, abre limpa; dois álbuns abertos de propósito ficam
+        let s = ["tocando", "config", "tocando", "tocando", "albuns", "albuns"].map(|k| (k.to_owned(), 0));
+        let a = Abas::da_sessao(&s, 6, Tela::Tocando);
+        assert_eq!((conta(&a, Tela::Tocando), conta(&a, Tela::Config)), (1, 1));
+        assert_eq!(conta(&a, Tela::Albuns), 2);
+        assert_eq!(a.atual().lugar, toc);
     }
 
     #[test]
