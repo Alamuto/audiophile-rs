@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pozastavit
 # tr: Playlisty
 t-3c235368 = Playlisty
 
+# pt: Plugins
+# tr: Pluginy
+t-847d7bcb = Pluginy
+
 # pt: Postas na fila
 # tr: Zařazeno do fronty
 t-6220a706 = Zařazeno do fronty
@@ -5352,10 +5356,6 @@ t-fec31eac = Složky, kontrola, převod, metadata a správa sbírky
 # tr: Ploché
 t-a4c58c67 = Ploché
 
-# pt: Plugins
-# tr: Pluginy
-t-847d7bcb = Pluginy
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Například: feat.  ·  ft.  ·  &  ·  ;  (v případě potřeby s mezerami kolem)
 t-a38598b2 = Například: feat.  ·  ft.  ·  &  ·  ;  (v případě potřeby s mezerami kolem)
@@ -5619,6 +5619,10 @@ t-33790b36 = Uloženo do { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Už to tak bylo: nic se nezapsalo
 t-271da448 = Už to tak bylo: nic se nezapsalo
+
+# pt: Nada encontrado
+# tr: Nic nenalezeno
+t-386b1912 = Nic nenalezeno
 
 # pt: Número da faixa
 # tr: Číslo skladby
@@ -6940,6 +6944,14 @@ t-792a934b = Nainstalováno: { $nome }
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Program vytvořil někdo jiný a na vašem počítači běží s vašimi oprávněními: instalujte ho, jen pokud autorovi věříte.
 t-2e99a0b2 = Program vytvořil někdo jiný a na vašem počítači běží s vašimi oprávněními: instalujte ho, jen pokud autorovi věříte.
+
+# pt: Nome ou link
+# tr: Název nebo odkaz
+t-528e0e48 = Název nebo odkaz
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Vyžádáno: sledujte v Pipeline
+t-fdea283c = Vyžádáno: sledujte v Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Otevřít Právě hraje
@@ -9845,6 +9857,10 @@ t-910cc5df = Až fronta skončí, aplikace se zavře
 # tr: Platí jen pro tuto frontu. Aplikace se zavře, jen když se vše stáhlo a zpracování stojí.
 t-4d364add = Platí jen pro tuto frontu. Aplikace se zavře, jen když se vše stáhlo a zpracování stojí.
 
+# pt: Antes: {a0}
+# tr: Předtím: {a0}
+t-ffc034c3 = Předtím: { $a0 }
+
 # pt: Editar informações
 # tr: Upravit informace
 t-453c2f24 = Upravit informace
@@ -9880,6 +9896,10 @@ t-eb377c7f = Odebrat obal
 # pt: Trocar a capa
 # tr: Změnit obal
 t-ffb34aac = Změnit obal
+
+# pt: Voltar ao que estava
+# tr: Vrátit původní hodnotu
+t-619633a4 = Vrátit původní hodnotu
 
 # pt: separe com ;
 # tr: oddělte pomocí ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = pravidlo aplikace
 # pt: regra sua
 # tr: vaše pravidlo
 t-8587a753 = vaše pravidlo
+
+# pt: Abrir no navegador
+# tr: Otevřít v prohlížeči
+t-d1956197 = Otevřít v prohlížeči
+
+# pt: Abrir os plugins
+# tr: Otevřít pluginy
+t-fc48c9d7 = Otevřít pluginy
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Porovnejte text z každého pluginu se současným a nechte si nejlepší.
+t-ec9bd8cf = Porovnejte text z každého pluginu se současným a nechte si nejlepší.
+
+# pt: Copiar o link
+# tr: Kopírovat odkaz
+t-f0330892 = Kopírovat odkaz
+
+# pt: Dados
+# tr: Údaje
+t-3aa754d8 = Údaje
+
+# pt: Escolha uma faixa
+# tr: Vyberte skladbu
+t-47c346b8 = Vyberte skladbu
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Nainstalujte nebo zapněte plugin v Nastavení, v části Pluginy.
+t-44b4a529 = Nainstalujte nebo zapněte plugin v Nastavení, v části Pluginy.
+
+# pt: Letra atual
+# tr: Současný text
+t-c2e93976 = Současný text
+
+# pt: Músicas
+# tr: Skladby
+t-41af9026 = Skladby
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Žádný zapnutý plugin to nenašel.
+t-47e4e7ce = Žádný zapnutý plugin to nenašel.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Žádný zapnutý plugin tohle neumí
+t-d9e778f3 = Žádný zapnutý plugin tohle neumí
+
+# pt: Não deu certo
+# tr: Nepovedlo se
+t-bd5d2f05 = Nepovedlo se
+
+# pt: Perguntando aos plugins
+# tr: Dotazování pluginů
+t-c96e61ad = Dotazování pluginů
+
+# pt: Pode levar alguns segundos.
+# tr: Může to trvat několik sekund.
+t-84524be9 = Může to trvat několik sekund.
+
+# pt: Procurar
+# tr: Hledat
+t-bf378159 = Hledat
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Vyhledejte skladbu nebo vložte odkaz. Co přinesete, projde přes Pipeline.
+t-deaecabe = Vyhledejte skladbu nebo vložte odkaz. Co přinesete, projde přes Pipeline.
+
+# pt: Sincronizada
+# tr: Synchronizovaný
+t-31adee86 = Synchronizovaný
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Přehrajte skladbu nebo použijte její nabídku.
+t-27b000bd = Přehrajte skladbu nebo použijte její nabídku.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Název, album, rok a obal. Nic se nezapíše, dokud neuložíte.
+t-c5316bbf = Název, album, rok a obal. Nic se nezapíše, dokud neuložíte.
+
+# pt: Usar e gravar no arquivo
+# tr: Použít a zapsat do souboru
+t-bb1317c2 = Použít a zapsat do souboru
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Podívejte se, kde všude skladba je, podle názvu nebo odkazu.
+t-f40f2c1d = Podívejte se, kde všude skladba je, podle názvu nebo odkazu.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Stejná skladba uložená víckrát. Co odeberete, jde do koše aplikace.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Klikněte pravým tlačítkem na skladbu nebo album, abyste je sem 
 # tr: Se zpracováním
 t-ea5ee7b7 = Se zpracováním
 
+# pt: Comparar as letras dos plugins
+# tr: Porovnat texty z pluginů
+t-82268aa5 = Porovnat texty z pluginů
+
 # pt: Conferir no Verificador
 # tr: Ověřit v Kontrole
 t-bbc55d88 = Ověřit v Kontrole
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Další možnosti
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB tohle nemá. Vedle skladby dejte soubor .lrc se stejným názvem a zobrazí se tu, synchronizovaný.
 t-3caeccc2 = LRCLIB tohle nemá. Vedle skladby dejte soubor .lrc se stejným názvem a zobrazí se tu, synchronizovaný.
+
+# pt: Onde mais está
+# tr: Kde ještě je
+t-807644f3 = Kde ještě je
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Dotazujeme se LRCLIB, otevřené sbírky synchronizovaných textů.

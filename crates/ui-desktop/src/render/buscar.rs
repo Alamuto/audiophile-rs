@@ -5,7 +5,7 @@
 use super::colecao::VAO;
 use super::colecao::{cor_do_nome, cor_do_nome_girada};
 use super::*;
-use crate::buscar_ui::{ABA_CATALOGO, ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
+use crate::buscar_ui::{ABA_CATALOGO, ABA_PLUGINS, ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
 
 /// O que a busca achou (calculado a cada quadro: a coleção já tem os índices prontos).
 struct Achados {
@@ -416,6 +416,7 @@ impl Casca {
                 corpo = corpo.child(Self::entrar(grade, 1, p));
             }
             ABA_CATALOGO => corpo = corpo.child(self.aba_catalogo(q, p, util, v, cx)),
+            ABA_PLUGINS => corpo = corpo.child(self.aba_plugins(q, p, v, cx)),
             _ => {
                 corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, true, v, cx), 1, p));
             }
@@ -433,6 +434,7 @@ impl Casca {
                 icone: match i {
                     ABA_SOULSEEK => Some("radio"),
                     ABA_CATALOGO => Some("library"),
+                    ABA_PLUGINS => Some("plug"),
                     _ => None,
                 },
                 // aqui as vazias ficam (mostram 0): a busca diz o que não achou

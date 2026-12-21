@@ -4612,6 +4612,10 @@ t-dc1d8f69 = השהיה
 # tr: פלייליסטים
 t-3c235368 = פלייליסטים
 
+# pt: Plugins
+# tr: תוספים
+t-847d7bcb = תוספים
+
 # pt: Postas na fila
 # tr: נוספו לתור
 t-6220a706 = נוספו לתור
@@ -5352,10 +5356,6 @@ t-fec31eac = תיקיות, בדיקה, המרה, מטא-נתונים וניהו�
 # tr: שטוח
 t-a4c58c67 = שטוח
 
-# pt: Plugins
-# tr: תוספים
-t-847d7bcb = תוספים
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: לדוגמה: feat.  ·  ft.  ·  &  ·  ;  (עם רווחים מסביב, אם צריך)
 t-a38598b2 = לדוגמה: feat.  ·  ft.  ·  &  ·  ;  (עם רווחים מסביב, אם צריך)
@@ -5619,6 +5619,10 @@ t-33790b36 = נשמר ב-{ $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: כבר היה כך: לא נכתב דבר
 t-271da448 = כבר היה כך: לא נכתב דבר
+
+# pt: Nada encontrado
+# tr: לא נמצא דבר
+t-386b1912 = לא נמצא דבר
 
 # pt: Número da faixa
 # tr: מספר הרצועה
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } הותקן
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: זו תוכנה שיצר מישהו אחר והיא פועלת במחשב שלך עם ההרשאות שלך: כדאי להתקין רק אם יש לך אמון ביוצר.
 t-2e99a0b2 = זו תוכנה שיצר מישהו אחר והיא פועלת במחשב שלך עם ההרשאות שלך: כדאי להתקין רק אם יש לך אמון ביוצר.
+
+# pt: Nome ou link
+# tr: שם או קישור
+t-528e0e48 = שם או קישור
+
+# pt: Pedido: acompanhe na Esteira
+# tr: התבקש: אפשר לעקוב בפס הייצור
+t-fdea283c = התבקש: אפשר לעקוב בפס הייצור
 
 # pt: Abrir Tocando agora
 # tr: פתיחת "מתנגן עכשיו"
@@ -9845,6 +9857,10 @@ t-910cc5df = כשהתור מסתיים, האפליקציה נסגרת
 # tr: רק לתור הזה. האפליקציה נסגרת רק אם הכול ירד והעיבוד נעצר.
 t-4d364add = רק לתור הזה. האפליקציה נסגרת רק אם הכול ירד והעיבוד נעצר.
 
+# pt: Antes: {a0}
+# tr: לפני: {a0}
+t-ffc034c3 = לפני: { $a0 }
+
 # pt: Editar informações
 # tr: עריכת מידע
 t-453c2f24 = עריכת מידע
@@ -9880,6 +9896,10 @@ t-eb377c7f = הסרת העטיפה
 # pt: Trocar a capa
 # tr: החלפת העטיפה
 t-ffb34aac = החלפת העטיפה
+
+# pt: Voltar ao que estava
+# tr: חזרה למה שהיה
+t-619633a4 = חזרה למה שהיה
 
 # pt: separe com ;
 # tr: יש להפריד עם ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = כלל של האפליקציה
 # pt: regra sua
 # tr: כלל שלך
 t-8587a753 = כלל שלך
+
+# pt: Abrir no navegador
+# tr: פתיחה בדפדפן
+t-d1956197 = פתיחה בדפדפן
+
+# pt: Abrir os plugins
+# tr: פתיחת התוספים
+t-fc48c9d7 = פתיחת התוספים
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: השוו את המילים מכל תוסף לנוכחיות ובחרו את הטובות ביותר.
+t-ec9bd8cf = השוו את המילים מכל תוסף לנוכחיות ובחרו את הטובות ביותר.
+
+# pt: Copiar o link
+# tr: העתקת הקישור
+t-f0330892 = העתקת הקישור
+
+# pt: Dados
+# tr: נתונים
+t-3aa754d8 = נתונים
+
+# pt: Escolha uma faixa
+# tr: בחרו שיר
+t-47c346b8 = בחרו שיר
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: התקינו או הפעילו תוסף בהגדרות, במקטע תוספים.
+t-44b4a529 = התקינו או הפעילו תוסף בהגדרות, במקטע תוספים.
+
+# pt: Letra atual
+# tr: המילים הנוכחיות
+t-c2e93976 = המילים הנוכחיות
+
+# pt: Músicas
+# tr: שירים
+t-41af9026 = שירים
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: אף תוסף פעיל לא מצא את זה.
+t-47e4e7ce = אף תוסף פעיל לא מצא את זה.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: אין תוסף פעיל שעושה את זה
+t-d9e778f3 = אין תוסף פעיל שעושה את זה
+
+# pt: Não deu certo
+# tr: זה לא הצליח
+t-bd5d2f05 = זה לא הצליח
+
+# pt: Perguntando aos plugins
+# tr: שואלים את התוספים
+t-c96e61ad = שואלים את התוספים
+
+# pt: Pode levar alguns segundos.
+# tr: זה עשוי לקחת כמה שניות.
+t-84524be9 = זה עשוי לקחת כמה שניות.
+
+# pt: Procurar
+# tr: חיפוש
+t-bf378159 = חיפוש
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: חפשו שיר או הדביקו קישור. מה שתביאו עובר דרך פס הייצור.
+t-deaecabe = חפשו שיר או הדביקו קישור. מה שתביאו עובר דרך פס הייצור.
+
+# pt: Sincronizada
+# tr: מסונכרנות
+t-31adee86 = מסונכרנות
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: נגנו שיר או השתמשו בתפריט שלו.
+t-27b000bd = נגנו שיר או השתמשו בתפריט שלו.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: שם, אלבום, שנה ועטיפה. דבר לא נכתב לפני שתשמרו.
+t-c5316bbf = שם, אלבום, שנה ועטיפה. דבר לא נכתב לפני שתשמרו.
+
+# pt: Usar e gravar no arquivo
+# tr: שימוש וכתיבה לקובץ
+t-bb1317c2 = שימוש וכתיבה לקובץ
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: ראו היכן עוד נמצא שיר, לפי שם או קישור.
+t-f40f2c1d = ראו היכן עוד נמצא שיר, לפי שם או קישור.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: אותו שיר שמור יותר מפעם אחת. מה שיוסר יעבור לסל המיחזור של האפליקציה.
@@ -13817,6 +13921,10 @@ t-ff75b175 = לחצו לחיצה ימנית על רצועה או אלבום כד
 # tr: עם עיבוד
 t-ea5ee7b7 = עם עיבוד
 
+# pt: Comparar as letras dos plugins
+# tr: השוואת המילים מהתוספים
+t-82268aa5 = השוואת המילים מהתוספים
+
 # pt: Conferir no Verificador
 # tr: בדיקה בבודק
 t-bbc55d88 = בדיקה בבודק
@@ -13860,6 +13968,10 @@ t-e0a98dcc = אפשרויות נוספות
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: ל-LRCLIB אין את השיר הזה. שימו קובץ .lrc עם אותו שם ליד השיר, והוא יופיע כאן מסונכרן.
 t-3caeccc2 = ל-LRCLIB אין את השיר הזה. שימו קובץ .lrc עם אותו שם ליד השיר, והוא יופיע כאן מסונכרן.
+
+# pt: Onde mais está
+# tr: היכן עוד הוא נמצא
+t-807644f3 = היכן עוד הוא נמצא
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: שואלים את LRCLIB, מאגר פתוח של מילים מסונכרנות.

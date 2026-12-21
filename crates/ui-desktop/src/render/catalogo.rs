@@ -7,7 +7,7 @@ use super::plugins::etiqueta;
 use super::*;
 use crate::catalogo_ui::{AcaoCatalogo, acao as a};
 
-fn quadrado(icone: &'static str, redondo: bool, v: &V) -> Div {
+pub(super) fn quadrado(icone: &'static str, redondo: bool, v: &V) -> Div {
     let d = div()
         .size(px(44.0))
         .flex_none()
@@ -52,7 +52,7 @@ impl Lista {
 
 impl Casca {
     /// Uma linha de catálogo, que acende sob o cursor.
-    fn linha_de_fora(&mut self, id: (&'static str, usize), v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(super) fn linha_de_fora(&mut self, id: (&'static str, usize), v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let hk = format!("h_{}{}", id.0, id.1);
         let h = self.v(&hk, 0.0);
         div()
@@ -72,7 +72,7 @@ impl Casca {
             }))
     }
 
-    fn textos_catalogo(titulo: &str, sub: &str, v: &V) -> Div {
+    pub(super) fn textos_catalogo(titulo: &str, sub: &str, v: &V) -> Div {
         div()
             .flex_1()
             .min_w_0()

@@ -18,6 +18,7 @@
 - **Relay próprio e Tailscale** para quem quer mais: o guia está em `docs/FORA-DE-CASA.md`.
 - **Cópia de segurança antes de mudar o banco.** O PC e o celular copiam a biblioteca sozinhos antes de atualizá-la, e guardam as 3 últimas cópias. Para voltar: no PC, Configurações › Avançado › Cópias da biblioteca; no celular, Configurações › Sobre.
 - **Plugins.** Configurações › Plugins instala programas à parte (`.fext` ou `.zip`) para letras, dados, links e downloads. O app mostra o que o plugin faz antes de instalar. O que cada serviço pode fica num arquivo de texto, `regras.toml`, que você pode completar com as suas regras.
+- **Usar os plugins.** No menu Você › Plugins, ou na aba Plugins da busca: procurar e trazer músicas, comparar letras, corrigir informações vendo o antes de cada campo, e saber onde mais uma música está.
 - **Baixar por um link.** Cole o link de uma música ou de um álbum (no celular, também pelo Compartilhar). O app tenta primeiro o próprio site, se ele oferecer o arquivo; depois os seus plugins; por fim, o Soulseek.
 - **Verificador.** Solte arquivos de qualquer pasta e veja o espectro da faixa inteira, se o arquivo está íntegro e se é sem perdas de verdade.
 - **Editor de informações** de uma ou de várias faixas, com capa e volume.
@@ -48,6 +49,7 @@
 - **Your own relay, and Tailscale**, for those who want more: the guide is in `docs/FORA-DE-CASA.md` (in Portuguese).
 - **A backup before the library changes.** The PC and the phone copy the library on their own before upgrading it, and keep the last 3 copies. To go back: on the PC, Settings › Advanced › Library copies; on the phone, Settings › About.
 - **Plugins.** Settings › Plugins installs separate programs (`.fext` or `.zip`) for lyrics, data, links and downloads. The app shows what a plugin does before installing it. What each service may do is in a text file, `regras.toml`, which you can extend with your own rules.
+- **Use your plugins.** Under You › Plugins, or in the Plugins tab of the search: find and get songs, compare lyrics, fix data seeing the previous value of each field, and see where else a song is.
 - **Download from a link.** Paste the link of a song or album (on the phone, Share works too). The app tries the site itself first, if it offers the file; then your plugins; and finally Soulseek.
 - **Checker.** Drop files from any folder to see the spectrum of the whole track, whether the file is intact and whether it is truly lossless.
 - **Information editor** for one or many tracks, with cover and volume.

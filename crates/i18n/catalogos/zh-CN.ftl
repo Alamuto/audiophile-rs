@@ -4612,6 +4612,10 @@ t-dc1d8f69 = 暂停
 # tr: 歌单
 t-3c235368 = 歌单
 
+# pt: Plugins
+# tr: 插件
+t-847d7bcb = 插件
+
 # pt: Postas na fila
 # tr: 已加入队列
 t-6220a706 = 已加入队列
@@ -5352,10 +5356,6 @@ t-fec31eac = 文件夹、校验、转换、元数据和整理
 # tr: 平坦
 t-a4c58c67 = 平坦
 
-# pt: Plugins
-# tr: 插件
-t-847d7bcb = 插件
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: 例如：feat.  ·  ft.  ·  &  ·  ;  （如有需要，前后加空格）
 t-a38598b2 = 例如：feat.  ·  ft.  ·  &  ·  ;  （如有需要，前后加空格）
@@ -5619,6 +5619,10 @@ t-33790b36 = 已保存到 { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: 内容未变:没有写入任何内容
 t-271da448 = 内容未变:没有写入任何内容
+
+# pt: Nada encontrado
+# tr: 未找到任何内容
+t-386b1912 = 未找到任何内容
 
 # pt: Número da faixa
 # tr: 音轨号
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } 已安装
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: 这是他人制作的程序,会以你的权限在电脑上运行:只有信任制作者时才安装。
 t-2e99a0b2 = 这是他人制作的程序,会以你的权限在电脑上运行:只有信任制作者时才安装。
+
+# pt: Nome ou link
+# tr: 名称或链接
+t-528e0e48 = 名称或链接
+
+# pt: Pedido: acompanhe na Esteira
+# tr: 已请求：可在流水线中查看
+t-fdea283c = 已请求：可在流水线中查看
 
 # pt: Abrir Tocando agora
 # tr: 打开“正在播放”
@@ -9845,6 +9857,10 @@ t-910cc5df = 队列结束时关闭应用
 # tr: 仅对此队列有效。只有全部下载完成且处理已停止时,应用才会关闭。
 t-4d364add = 仅对此队列有效。只有全部下载完成且处理已停止时,应用才会关闭。
 
+# pt: Antes: {a0}
+# tr: 之前：{a0}
+t-ffc034c3 = 之前：{ $a0 }
+
 # pt: Editar informações
 # tr: 编辑信息
 t-453c2f24 = 编辑信息
@@ -9880,6 +9896,10 @@ t-eb377c7f = 移除封面
 # pt: Trocar a capa
 # tr: 更换封面
 t-ffb34aac = 更换封面
+
+# pt: Voltar ao que estava
+# tr: 恢复原来的内容
+t-619633a4 = 恢复原来的内容
 
 # pt: separe com ;
 # tr: 用 ; 分隔
@@ -11428,6 +11448,90 @@ t-85dc7d82 = 应用规则
 # pt: regra sua
 # tr: 你的规则
 t-8587a753 = 你的规则
+
+# pt: Abrir no navegador
+# tr: 在浏览器中打开
+t-d1956197 = 在浏览器中打开
+
+# pt: Abrir os plugins
+# tr: 打开插件
+t-fc48c9d7 = 打开插件
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: 将每个插件的歌词与当前歌词比较，留下最好的。
+t-ec9bd8cf = 将每个插件的歌词与当前歌词比较，留下最好的。
+
+# pt: Copiar o link
+# tr: 复制链接
+t-f0330892 = 复制链接
+
+# pt: Dados
+# tr: 数据
+t-3aa754d8 = 数据
+
+# pt: Escolha uma faixa
+# tr: 选择一首曲目
+t-47c346b8 = 选择一首曲目
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: 请在设置的“插件”部分安装或启用一个。
+t-44b4a529 = 请在设置的“插件”部分安装或启用一个。
+
+# pt: Letra atual
+# tr: 当前歌词
+t-c2e93976 = 当前歌词
+
+# pt: Músicas
+# tr: 歌曲
+t-41af9026 = 歌曲
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: 已启用的插件都没有找到。
+t-47e4e7ce = 已启用的插件都没有找到。
+
+# pt: Nenhum plugin ligado faz isto
+# tr: 没有已启用的插件能做这件事
+t-d9e778f3 = 没有已启用的插件能做这件事
+
+# pt: Não deu certo
+# tr: 没有成功
+t-bd5d2f05 = 没有成功
+
+# pt: Perguntando aos plugins
+# tr: 正在询问插件
+t-c96e61ad = 正在询问插件
+
+# pt: Pode levar alguns segundos.
+# tr: 可能需要几秒钟。
+t-84524be9 = 可能需要几秒钟。
+
+# pt: Procurar
+# tr: 搜索
+t-bf378159 = 搜索
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: 搜索歌曲或粘贴链接。你带来的内容会经过流水线。
+t-deaecabe = 搜索歌曲或粘贴链接。你带来的内容会经过流水线。
+
+# pt: Sincronizada
+# tr: 已同步
+t-31adee86 = 已同步
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: 播放一首歌，或使用它的菜单。
+t-27b000bd = 播放一首歌，或使用它的菜单。
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: 标题、专辑、年份和封面。在你保存之前不会写入任何内容。
+t-c5316bbf = 标题、专辑、年份和封面。在你保存之前不会写入任何内容。
+
+# pt: Usar e gravar no arquivo
+# tr: 使用并写入文件
+t-bb1317c2 = 使用并写入文件
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: 按名称或链接查看一首歌还在哪里。
+t-f40f2c1d = 按名称或链接查看一首歌还在哪里。
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: 同一首歌曲保存了多次。移除的内容会进入应用的回收站。
@@ -13817,6 +13921,10 @@ t-ff75b175 = 右键点击歌曲或专辑，即可放到这里。
 # tr: 经过处理
 t-ea5ee7b7 = 经过处理
 
+# pt: Comparar as letras dos plugins
+# tr: 比较各插件的歌词
+t-82268aa5 = 比较各插件的歌词
+
 # pt: Conferir no Verificador
 # tr: 在检查器中检查
 t-bbc55d88 = 在检查器中检查
@@ -13860,6 +13968,10 @@ t-e0a98dcc = 更多选项
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB 没有这首的歌词。把同名的 .lrc 文件放在歌曲旁边，它就会同步显示在这里。
 t-3caeccc2 = LRCLIB 没有这首的歌词。把同名的 .lrc 文件放在歌曲旁边，它就会同步显示在这里。
+
+# pt: Onde mais está
+# tr: 还在哪里
+t-807644f3 = 还在哪里
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: 正在询问 LRCLIB，一个开放的同步歌词库。

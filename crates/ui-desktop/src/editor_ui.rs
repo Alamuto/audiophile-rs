@@ -23,6 +23,8 @@ const CAPA_MAX: usize = 20 * 1024 * 1024;
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoEditor {
     Abrir(Vec<String>),
+    /// Abre e já preenche com o primeiro plugin de dados.
+    AbrirComSugestao(String),
     CapaEscolher,
     /// Uma imagem escolhida ou solta sobre a capa.
     CapaDe(PathBuf),
@@ -32,6 +34,8 @@ pub enum AcaoEditor {
     /// O menu dos plugins de dados.
     Sugestoes,
     Sugerir(String),
+    /// Volta um campo ao que está no arquivo.
+    Voltar(Campo),
 }
 
 pub struct EditorTags {
@@ -43,6 +47,8 @@ pub struct EditorTags {
     pub capa_nova: Option<MudarCapa>,
     /// Lendo os arquivos.
     pub lendo: bool,
+    /// Ao terminar de ler, pergunta ao primeiro plugin de dados.
+    sugerir: bool,
     /// Gravando ou medindo: quantos já foram.
     pub feitos: Option<Arc<AtomicUsize>>,
     pub cancelar: Arc<AtomicBool>,
@@ -85,6 +91,12 @@ impl Casca {
     pub fn executar_editor(&mut self, a: &AcaoEditor, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoEditor::Abrir(v) => self.editor_abrir(v, window, cx),
+            AcaoEditor::AbrirComSugestao(c) => {
+                self.editor_abrir(std::slice::from_ref(c), window, cx);
+                if let Some(e) = self.editor.as_mut() {
+                    e.sugerir = true;
+                }
+            }
             AcaoEditor::CapaEscolher => {
                 if std::mem::replace(&mut self.escolhendo, true) {
                     return;
@@ -118,6 +130,15 @@ impl Casca {
             }
             AcaoEditor::CapaSalvar => self.editor_capa_salvar(cx),
             AcaoEditor::MedirVolume => self.editor_medir(cx),
+            AcaoEditor::Voltar(c) => {
+                if let Some(e) = &self.editor
+                    && let Some(Some(antes)) = e.antes.get(c)
+                    && let Some((_, ent)) = e.campos.iter().find(|x| x.0 == *c)
+                {
+                    let antes = antes.clone();
+                    ent.update(cx, |s, cx| s.set_value(antes, window, cx));
+                }
+            }
             AcaoEditor::Sugestoes => {
                 let itens: Vec<ItemSuspenso> = self
                     .motor
@@ -160,6 +181,7 @@ impl Casca {
             capa: None,
             capa_nova: None,
             lendo: true,
+            sugerir: false,
             feitos: None,
             cancelar: Arc::default(),
         });
@@ -188,6 +210,11 @@ impl Casca {
                     });
                 }
                 e.antes = antes;
+                if std::mem::take(&mut e.sugerir)
+                    && let Some(p) = me.motor.plugins().ativos(Tipo::Dados).first()
+                {
+                    me.editor_sugerir(&p.ficha.id, window, cx);
+                }
                 cx.notify();
             });
         })
@@ -385,19 +412,25 @@ impl Casca {
                 e.lendo = false;
                 match r {
                     Ok((tags, capa)) => {
+                        let mut trouxe = false;
                         for (c, ent) in &e.campos {
                             if let Some(v) = tags.get(c).filter(|v| !v.is_empty()) {
+                                trouxe |= ent.read(cx).value().as_ref() != v.as_str();
                                 ent.update(cx, |s, cx| s.set_value(v.clone(), window, cx));
                             }
                         }
                         if e.capa.is_none()
                             && let Some(i) = capa
                         {
+                            trouxe = true;
                             e.capa = imagem(i.dados.clone());
                             e.capa_nova = Some(MudarCapa::Trocar {
                                 dados: i.dados,
                                 mime: i.mime,
                             });
+                        }
+                        if !trouxe {
+                            me.avisar(tr!("Nada encontrado"), false);
                         }
                     }
                     Err(x) => me.listas.erro_dialogo = Some(x.to_string()),

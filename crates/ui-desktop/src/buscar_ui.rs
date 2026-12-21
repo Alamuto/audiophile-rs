@@ -8,7 +8,7 @@ use gpui_kit::{Context, Window};
 use crate::app::{Casca, Tela};
 
 /// As abas de resultado, na ordem em que aparecem.
-pub const ABAS: [&str; 7] = [
+pub const ABAS: [&str; 8] = [
     tr_chave!("Tudo"),
     tr_chave!("Faixas"),
     tr_chave!("Álbuns"),
@@ -16,9 +16,11 @@ pub const ABAS: [&str; 7] = [
     tr_chave!("Playlists"),
     tr_chave!("Catálogo"),
     "Soulseek",
+    tr_chave!("Plugins"),
 ];
 pub const ABA_CATALOGO: usize = 5;
 pub const ABA_SOULSEEK: usize = 6;
+pub const ABA_PLUGINS: usize = 7;
 
 /// Quantos meses sem tocar fazem um álbum "esquecido".
 const ESQUECIDO_S: i64 = 180 * 86_400;

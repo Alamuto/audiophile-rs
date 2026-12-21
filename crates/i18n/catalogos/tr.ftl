@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Duraklat
 # tr: Çalma listeleri
 t-3c235368 = Çalma listeleri
 
+# pt: Plugins
+# tr: Eklentiler
+t-847d7bcb = Eklentiler
+
 # pt: Postas na fila
 # tr: Sıraya eklenenler
 t-6220a706 = Sıraya eklenenler
@@ -5352,10 +5356,6 @@ t-fec31eac = Klasörler, denetim, dönüştürme, üst veri ve düzenleme
 # tr: Düz
 t-a4c58c67 = Düz
 
-# pt: Plugins
-# tr: Eklentiler
-t-847d7bcb = Eklentiler
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Örneğin: feat.  ·  ft.  ·  &  ·  ;  (gerekirse çevresinde boşluklarla)
 t-a38598b2 = Örneğin: feat.  ·  ft.  ·  &  ·  ;  (gerekirse çevresinde boşluklarla)
@@ -5619,6 +5619,10 @@ t-33790b36 = { $a0 } konumuna kaydedildi
 # pt: Já estava assim: nada foi gravado
 # tr: Zaten böyleydi: hiçbir şey yazılmadı
 t-271da448 = Zaten böyleydi: hiçbir şey yazılmadı
+
+# pt: Nada encontrado
+# tr: Hiçbir şey bulunamadı
+t-386b1912 = Hiçbir şey bulunamadı
 
 # pt: Número da faixa
 # tr: Parça numarası
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } kuruldu
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Başka birinin yaptığı bir programdır ve bilgisayarında senin izinlerinle çalışır: yalnızca yapana güveniyorsan kur.
 t-2e99a0b2 = Başka birinin yaptığı bir programdır ve bilgisayarında senin izinlerinle çalışır: yalnızca yapana güveniyorsan kur.
+
+# pt: Nome ou link
+# tr: Ad veya bağlantı
+t-528e0e48 = Ad veya bağlantı
+
+# pt: Pedido: acompanhe na Esteira
+# tr: İstendi: İşlem hattından izleyin
+t-fdea283c = İstendi: İşlem hattından izleyin
 
 # pt: Abrir Tocando agora
 # tr: Şimdi çalıyor'u aç
@@ -9845,6 +9857,10 @@ t-910cc5df = Sıra bitince uygulama kapanır
 # tr: Yalnızca bu sıra için geçerli. Uygulama ancak her şey indiyse ve işlem hattı durduysa kapanır.
 t-4d364add = Yalnızca bu sıra için geçerli. Uygulama ancak her şey indiyse ve işlem hattı durduysa kapanır.
 
+# pt: Antes: {a0}
+# tr: Önce: {a0}
+t-ffc034c3 = Önce: { $a0 }
+
 # pt: Editar informações
 # tr: Bilgileri düzenle
 t-453c2f24 = Bilgileri düzenle
@@ -9880,6 +9896,10 @@ t-eb377c7f = Kapağı kaldır
 # pt: Trocar a capa
 # tr: Kapağı değiştir
 t-ffb34aac = Kapağı değiştir
+
+# pt: Voltar ao que estava
+# tr: Önceki haline döndür
+t-619633a4 = Önceki haline döndür
 
 # pt: separe com ;
 # tr: ; ile ayır
@@ -11428,6 +11448,90 @@ t-85dc7d82 = uygulama kuralı
 # pt: regra sua
 # tr: senin kuralın
 t-8587a753 = senin kuralın
+
+# pt: Abrir no navegador
+# tr: Tarayıcıda aç
+t-d1956197 = Tarayıcıda aç
+
+# pt: Abrir os plugins
+# tr: Eklentileri aç
+t-fc48c9d7 = Eklentileri aç
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Her eklentinin sözlerini mevcut olanla karşılaştırın ve en iyisini seçin.
+t-ec9bd8cf = Her eklentinin sözlerini mevcut olanla karşılaştırın ve en iyisini seçin.
+
+# pt: Copiar o link
+# tr: Bağlantıyı kopyala
+t-f0330892 = Bağlantıyı kopyala
+
+# pt: Dados
+# tr: Veriler
+t-3aa754d8 = Veriler
+
+# pt: Escolha uma faixa
+# tr: Bir parça seçin
+t-47c346b8 = Bir parça seçin
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Ayarlar'da, Eklentiler bölümünden bir tane kurun veya açın.
+t-44b4a529 = Ayarlar'da, Eklentiler bölümünden bir tane kurun veya açın.
+
+# pt: Letra atual
+# tr: Mevcut sözler
+t-c2e93976 = Mevcut sözler
+
+# pt: Músicas
+# tr: Şarkılar
+t-41af9026 = Şarkılar
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Açık eklentilerden hiçbiri bunu bulamadı.
+t-47e4e7ce = Açık eklentilerden hiçbiri bunu bulamadı.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Bunu yapan açık bir eklenti yok
+t-d9e778f3 = Bunu yapan açık bir eklenti yok
+
+# pt: Não deu certo
+# tr: Olmadı
+t-bd5d2f05 = Olmadı
+
+# pt: Perguntando aos plugins
+# tr: Eklentilere soruluyor
+t-c96e61ad = Eklentilere soruluyor
+
+# pt: Pode levar alguns segundos.
+# tr: Birkaç saniye sürebilir.
+t-84524be9 = Birkaç saniye sürebilir.
+
+# pt: Procurar
+# tr: Ara
+t-bf378159 = Ara
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Bir şarkı arayın veya bağlantı yapıştırın. Getirdikleriniz İşlem hattından geçer.
+t-deaecabe = Bir şarkı arayın veya bağlantı yapıştırın. Getirdikleriniz İşlem hattından geçer.
+
+# pt: Sincronizada
+# tr: Eşzamanlı
+t-31adee86 = Eşzamanlı
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Bir şarkı çalın veya menüsünü kullanın.
+t-27b000bd = Bir şarkı çalın veya menüsünü kullanın.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Başlık, albüm, yıl ve kapak. Siz kaydetmeden hiçbir şey yazılmaz.
+t-c5316bbf = Başlık, albüm, yıl ve kapak. Siz kaydetmeden hiçbir şey yazılmaz.
+
+# pt: Usar e gravar no arquivo
+# tr: Kullan ve dosyaya yaz
+t-bb1317c2 = Kullan ve dosyaya yaz
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Bir şarkının başka nerede olduğunu adıyla veya bağlantısıyla görün.
+t-f40f2c1d = Bir şarkının başka nerede olduğunu adıyla veya bağlantısıyla görün.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Aynı şarkı birden çok kez saklanmış. Kaldırdıkların uygulamanın çöp kutusuna gider.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Buraya koymak için bir parçaya veya albüme sağ tıklayın.
 # tr: İşlemeyle
 t-ea5ee7b7 = İşlemeyle
 
+# pt: Comparar as letras dos plugins
+# tr: Eklentilerin sözlerini karşılaştır
+t-82268aa5 = Eklentilerin sözlerini karşılaştır
+
 # pt: Conferir no Verificador
 # tr: Denetleyicide kontrol et
 t-bbc55d88 = Denetleyicide kontrol et
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Diğer seçenekler
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB'de bu yok. Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkronize olarak görünsün.
 t-3caeccc2 = LRCLIB'de bu yok. Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkronize olarak görünsün.
+
+# pt: Onde mais está
+# tr: Başka nerede var
+t-807644f3 = Başka nerede var
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Açık bir senkronize şarkı sözü arşivi olan LRCLIB'e soruluyor.

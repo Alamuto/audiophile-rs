@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pausa
 # tr: Playlist
 t-3c235368 = Playlist
 
+# pt: Plugins
+# tr: Plugin
+t-847d7bcb = Plugin
+
 # pt: Postas na fila
 # tr: Messi in coda
 t-6220a706 = Messi in coda
@@ -5352,10 +5356,6 @@ t-fec31eac = Cartelle, controllo, conversione, metadati e cura
 # tr: Piatto
 t-a4c58c67 = Piatto
 
-# pt: Plugins
-# tr: Plugin
-t-847d7bcb = Plugin
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Per esempio: feat.  ·  ft.  ·  &  ·  ;  (con spazi intorno, se serve)
 t-a38598b2 = Per esempio: feat.  ·  ft.  ·  &  ·  ;  (con spazi intorno, se serve)
@@ -5619,6 +5619,10 @@ t-33790b36 = Salvato in { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Era già così: non è stato scritto nulla
 t-271da448 = Era già così: non è stato scritto nulla
+
+# pt: Nada encontrado
+# tr: Nessun risultato
+t-386b1912 = Nessun risultato
 
 # pt: Número da faixa
 # tr: Numero della traccia
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } installato
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: È un programma fatto da altri e gira sul tuo computer con i tuoi permessi: installalo solo se ti fidi di chi l'ha fatto.
 t-2e99a0b2 = È un programma fatto da altri e gira sul tuo computer con i tuoi permessi: installalo solo se ti fidi di chi l'ha fatto.
+
+# pt: Nome ou link
+# tr: Nome o link
+t-528e0e48 = Nome o link
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Richiesto: seguilo nella Pipeline
+t-fdea283c = Richiesto: seguilo nella Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Apri In riproduzione
@@ -9845,6 +9857,10 @@ t-910cc5df = Quando la coda finisce, l'app si chiude
 # tr: Vale solo per questa coda. L'app si chiude solo se tutto è stato scaricato e la catena si è fermata.
 t-4d364add = Vale solo per questa coda. L'app si chiude solo se tutto è stato scaricato e la catena si è fermata.
 
+# pt: Antes: {a0}
+# tr: Prima: {a0}
+t-ffc034c3 = Prima: { $a0 }
+
 # pt: Editar informações
 # tr: Modifica informazioni
 t-453c2f24 = Modifica informazioni
@@ -9880,6 +9896,10 @@ t-eb377c7f = Togli la copertina
 # pt: Trocar a capa
 # tr: Cambia la copertina
 t-ffb34aac = Cambia la copertina
+
+# pt: Voltar ao que estava
+# tr: Torna a com'era
+t-619633a4 = Torna a com'era
 
 # pt: separe com ;
 # tr: separa con ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = regola dell'app
 # pt: regra sua
 # tr: regola tua
 t-8587a753 = regola tua
+
+# pt: Abrir no navegador
+# tr: Apri nel browser
+t-d1956197 = Apri nel browser
+
+# pt: Abrir os plugins
+# tr: Apri i plugin
+t-fc48c9d7 = Apri i plugin
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Confronta il testo di ogni plugin con quello attuale e tieni il migliore.
+t-ec9bd8cf = Confronta il testo di ogni plugin con quello attuale e tieni il migliore.
+
+# pt: Copiar o link
+# tr: Copia il link
+t-f0330892 = Copia il link
+
+# pt: Dados
+# tr: Dati
+t-3aa754d8 = Dati
+
+# pt: Escolha uma faixa
+# tr: Scegli un brano
+t-47c346b8 = Scegli un brano
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Installane o attivane uno in Impostazioni, sezione Plugin.
+t-44b4a529 = Installane o attivane uno in Impostazioni, sezione Plugin.
+
+# pt: Letra atual
+# tr: Testo attuale
+t-c2e93976 = Testo attuale
+
+# pt: Músicas
+# tr: Canzoni
+t-41af9026 = Canzoni
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Nessun plugin attivo ha trovato questo.
+t-47e4e7ce = Nessun plugin attivo ha trovato questo.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Nessun plugin attivo fa questo
+t-d9e778f3 = Nessun plugin attivo fa questo
+
+# pt: Não deu certo
+# tr: Non ha funzionato
+t-bd5d2f05 = Non ha funzionato
+
+# pt: Perguntando aos plugins
+# tr: Sto chiedendo ai plugin
+t-c96e61ad = Sto chiedendo ai plugin
+
+# pt: Pode levar alguns segundos.
+# tr: Può richiedere qualche secondo.
+t-84524be9 = Può richiedere qualche secondo.
+
+# pt: Procurar
+# tr: Cerca
+t-bf378159 = Cerca
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Cerca una canzone o incolla un link. Ciò che porti passa dalla Pipeline.
+t-deaecabe = Cerca una canzone o incolla un link. Ciò che porti passa dalla Pipeline.
+
+# pt: Sincronizada
+# tr: Sincronizzato
+t-31adee86 = Sincronizzato
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Riproduci una canzone o usa il suo menu.
+t-27b000bd = Riproduci una canzone o usa il suo menu.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Titolo, album, anno e copertina. Nulla viene scritto finché non salvi.
+t-c5316bbf = Titolo, album, anno e copertina. Nulla viene scritto finché non salvi.
+
+# pt: Usar e gravar no arquivo
+# tr: Usa e scrivi nel file
+t-bb1317c2 = Usa e scrivi nel file
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Scopri dove altro si trova una canzone, per nome o per link.
+t-f40f2c1d = Scopri dove altro si trova una canzone, per nome o per link.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Lo stesso brano salvato più di una volta. Ciò che togli va nel cestino dell'app.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Clicca con il tasto destro su un brano o un album per metterlo qui.
 # tr: Con elaborazione
 t-ea5ee7b7 = Con elaborazione
 
+# pt: Comparar as letras dos plugins
+# tr: Confronta i testi dei plugin
+t-82268aa5 = Confronta i testi dei plugin
+
 # pt: Conferir no Verificador
 # tr: Controlla nel Verificatore
 t-bbc55d88 = Controlla nel Verificatore
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Altre opzioni
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB non ha questo testo. Metti un file .lrc con lo stesso nome accanto al brano e comparirà qui, sincronizzato.
 t-3caeccc2 = LRCLIB non ha questo testo. Metti un file .lrc con lo stesso nome accanto al brano e comparirà qui, sincronizzato.
+
+# pt: Onde mais está
+# tr: Dove altro si trova
+t-807644f3 = Dove altro si trova
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Interrogo LRCLIB, un archivio aperto di testi sincronizzati.

@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pause
 # tr: Playlists
 t-3c235368 = Playlists
 
+# pt: Plugins
+# tr: Plugins
+t-847d7bcb = Plugins
+
 # pt: Postas na fila
 # tr: Puestas en la cola
 t-6220a706 = Puestas en la cola
@@ -5352,10 +5356,6 @@ t-fec31eac = Carpetas, verificación, conversión, metadatos y curaduría
 # tr: Plana
 t-a4c58c67 = Plana
 
-# pt: Plugins
-# tr: Plugins
-t-847d7bcb = Plugins
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Por ejemplo: feat.  ·  ft.  ·  &  ·  ;  (con espacios alrededor, si hace falta)
 t-a38598b2 = Por ejemplo: feat.  ·  ft.  ·  &  ·  ;  (con espacios alrededor, si hace falta)
@@ -5619,6 +5619,10 @@ t-33790b36 = Guardado en { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Ya estaba así: no se grabó nada
 t-271da448 = Ya estaba así: no se grabó nada
+
+# pt: Nada encontrado
+# tr: No se encontró nada
+t-386b1912 = No se encontró nada
 
 # pt: Número da faixa
 # tr: Número de pista
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } instalado
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
 t-2e99a0b2 = Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
+
+# pt: Nome ou link
+# tr: Nombre o enlace
+t-528e0e48 = Nombre o enlace
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Pedido: síguelo en el Pipeline
+t-fdea283c = Pedido: síguelo en el Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Abrir Reproduciendo ahora
@@ -9845,6 +9857,10 @@ t-910cc5df = Cuando la cola acabe, la app se cierra
 # tr: Vale solo para esta cola. La app solo se cierra si todo se descargó y la cadena se detuvo.
 t-4d364add = Vale solo para esta cola. La app solo se cierra si todo se descargó y la cadena se detuvo.
 
+# pt: Antes: {a0}
+# tr: Antes: {a0}
+t-ffc034c3 = Antes: { $a0 }
+
 # pt: Editar informações
 # tr: Editar información
 t-453c2f24 = Editar información
@@ -9880,6 +9896,10 @@ t-eb377c7f = Quitar la portada
 # pt: Trocar a capa
 # tr: Cambiar la portada
 t-ffb34aac = Cambiar la portada
+
+# pt: Voltar ao que estava
+# tr: Volver a lo que estaba
+t-619633a4 = Volver a lo que estaba
 
 # pt: separe com ;
 # tr: separa con ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = regla de la app
 # pt: regra sua
 # tr: regla tuya
 t-8587a753 = regla tuya
+
+# pt: Abrir no navegador
+# tr: Abrir en el navegador
+t-d1956197 = Abrir en el navegador
+
+# pt: Abrir os plugins
+# tr: Abrir los plugins
+t-fc48c9d7 = Abrir los plugins
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Compara la letra de cada plugin con la actual y quédate con la mejor.
+t-ec9bd8cf = Compara la letra de cada plugin con la actual y quédate con la mejor.
+
+# pt: Copiar o link
+# tr: Copiar el enlace
+t-f0330892 = Copiar el enlace
+
+# pt: Dados
+# tr: Datos
+t-3aa754d8 = Datos
+
+# pt: Escolha uma faixa
+# tr: Elige una canción
+t-47c346b8 = Elige una canción
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Instala o activa uno en Configuración, en la sección Plugins.
+t-44b4a529 = Instala o activa uno en Configuración, en la sección Plugins.
+
+# pt: Letra atual
+# tr: Letra actual
+t-c2e93976 = Letra actual
+
+# pt: Músicas
+# tr: Canciones
+t-41af9026 = Canciones
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Ningún plugin activo encontró esto.
+t-47e4e7ce = Ningún plugin activo encontró esto.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Ningún plugin activo hace esto
+t-d9e778f3 = Ningún plugin activo hace esto
+
+# pt: Não deu certo
+# tr: No funcionó
+t-bd5d2f05 = No funcionó
+
+# pt: Perguntando aos plugins
+# tr: Preguntando a los plugins
+t-c96e61ad = Preguntando a los plugins
+
+# pt: Pode levar alguns segundos.
+# tr: Puede tardar unos segundos.
+t-84524be9 = Puede tardar unos segundos.
+
+# pt: Procurar
+# tr: Buscar
+t-bf378159 = Buscar
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Busca una canción o pega un enlace. Lo que traigas pasa por el Pipeline.
+t-deaecabe = Busca una canción o pega un enlace. Lo que traigas pasa por el Pipeline.
+
+# pt: Sincronizada
+# tr: Sincronizada
+t-31adee86 = Sincronizada
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Reproduce una canción o usa su menú.
+t-27b000bd = Reproduce una canción o usa su menú.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Título, álbum, año y portada. No se guarda nada hasta que tú guardes.
+t-c5316bbf = Título, álbum, año y portada. No se guarda nada hasta que tú guardes.
+
+# pt: Usar e gravar no arquivo
+# tr: Usar y guardar en el archivo
+t-bb1317c2 = Usar y guardar en el archivo
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Mira dónde más está una canción, por nombre o por enlace.
+t-f40f2c1d = Mira dónde más está una canción, por nombre o por enlace.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: La misma canción guardada más de una vez. Lo que quites va a la papelera de la app.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Haz clic derecho en una pista o álbum para ponerlo aquí.
 # tr: Con procesamiento
 t-ea5ee7b7 = Con procesamiento
 
+# pt: Comparar as letras dos plugins
+# tr: Comparar las letras de los plugins
+t-82268aa5 = Comparar las letras de los plugins
+
 # pt: Conferir no Verificador
 # tr: Comprobar en el Verificador
 t-bbc55d88 = Comprobar en el Verificador
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Más opciones
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB no tiene esta. Pon un archivo .lrc con el mismo nombre junto a la canción y aparecerá aquí, sincronizada.
 t-3caeccc2 = LRCLIB no tiene esta. Pon un archivo .lrc con el mismo nombre junto a la canción y aparecerá aquí, sincronizada.
+
+# pt: Onde mais está
+# tr: Dónde más está
+t-807644f3 = Dónde más está
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Preguntando a LRCLIB, un archivo abierto de letras sincronizadas.

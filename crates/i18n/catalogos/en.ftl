@@ -4609,6 +4609,10 @@ t-dc1d8f69 = Pause
 # tr: Playlists
 t-3c235368 = Playlists
 
+# pt: Plugins
+# tr: Plugins
+t-847d7bcb = Plugins
+
 # pt: Postas na fila
 # tr: Queued
 t-6220a706 = Queued
@@ -5349,10 +5353,6 @@ t-fec31eac = Folders, checking, conversion, metadata and curation
 # tr: Flat
 t-a4c58c67 = Flat
 
-# pt: Plugins
-# tr: Plugins
-t-847d7bcb = Plugins
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: For example: feat.  ·  ft.  ·  &  ·  ;  (with spaces around them, if needed)
 t-a38598b2 = For example: feat.  ·  ft.  ·  &  ·  ;  (with spaces around them, if needed)
@@ -5616,6 +5616,10 @@ t-33790b36 = Saved to { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Already like that: nothing was written
 t-271da448 = Already like that: nothing was written
+
+# pt: Nada encontrado
+# tr: Nothing found
+t-386b1912 = Nothing found
 
 # pt: Número da faixa
 # tr: Track number
@@ -6937,6 +6941,14 @@ t-792a934b = { $nome } installed
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
 t-2e99a0b2 = It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
+
+# pt: Nome ou link
+# tr: Name or link
+t-528e0e48 = Name or link
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Requested: follow it in the Pipeline
+t-fdea283c = Requested: follow it in the Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Open Now playing
@@ -9842,6 +9854,10 @@ t-910cc5df = When the queue ends, the app closes
 # tr: Only for this queue. The app only closes if everything has downloaded and the pipeline has stopped.
 t-4d364add = Only for this queue. The app only closes if everything has downloaded and the pipeline has stopped.
 
+# pt: Antes: {a0}
+# tr: Before: {a0}
+t-ffc034c3 = Before: { $a0 }
+
 # pt: Editar informações
 # tr: Edit information
 t-453c2f24 = Edit information
@@ -9877,6 +9893,10 @@ t-eb377c7f = Remove the cover
 # pt: Trocar a capa
 # tr: Change the cover
 t-ffb34aac = Change the cover
+
+# pt: Voltar ao que estava
+# tr: Revert to what it was
+t-619633a4 = Revert to what it was
 
 # pt: separe com ;
 # tr: separate with ;
@@ -11425,6 +11445,90 @@ t-85dc7d82 = app rule
 # pt: regra sua
 # tr: your rule
 t-8587a753 = your rule
+
+# pt: Abrir no navegador
+# tr: Open in browser
+t-d1956197 = Open in browser
+
+# pt: Abrir os plugins
+# tr: Open plugins
+t-fc48c9d7 = Open plugins
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Compare each plugin's lyrics with the current ones and keep the best.
+t-ec9bd8cf = Compare each plugin's lyrics with the current ones and keep the best.
+
+# pt: Copiar o link
+# tr: Copy link
+t-f0330892 = Copy link
+
+# pt: Dados
+# tr: Data
+t-3aa754d8 = Data
+
+# pt: Escolha uma faixa
+# tr: Choose a track
+t-47c346b8 = Choose a track
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Install or turn one on in Settings, under Plugins.
+t-44b4a529 = Install or turn one on in Settings, under Plugins.
+
+# pt: Letra atual
+# tr: Current lyrics
+t-c2e93976 = Current lyrics
+
+# pt: Músicas
+# tr: Songs
+t-41af9026 = Songs
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: No enabled plugin found this.
+t-47e4e7ce = No enabled plugin found this.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: No enabled plugin does this
+t-d9e778f3 = No enabled plugin does this
+
+# pt: Não deu certo
+# tr: That didn't work
+t-bd5d2f05 = That didn't work
+
+# pt: Perguntando aos plugins
+# tr: Asking the plugins
+t-c96e61ad = Asking the plugins
+
+# pt: Pode levar alguns segundos.
+# tr: This may take a few seconds.
+t-84524be9 = This may take a few seconds.
+
+# pt: Procurar
+# tr: Search
+t-bf378159 = Search
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Search for a song or paste a link. What you bring goes through the Pipeline.
+t-deaecabe = Search for a song or paste a link. What you bring goes through the Pipeline.
+
+# pt: Sincronizada
+# tr: Synced
+t-31adee86 = Synced
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Play a song, or use its menu.
+t-27b000bd = Play a song, or use its menu.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Title, album, year and cover. Nothing is written until you save.
+t-c5316bbf = Title, album, year and cover. Nothing is written until you save.
+
+# pt: Usar e gravar no arquivo
+# tr: Use and write to the file
+t-bb1317c2 = Use and write to the file
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: See where else a song is, by name or by link.
+t-f40f2c1d = See where else a song is, by name or by link.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: The same song stored more than once. What you remove goes to the app's trash.
@@ -13814,6 +13918,10 @@ t-ff75b175 = Right-click a track or album to put it here.
 # tr: With processing
 t-ea5ee7b7 = With processing
 
+# pt: Comparar as letras dos plugins
+# tr: Compare the plugins' lyrics
+t-82268aa5 = Compare the plugins' lyrics
+
 # pt: Conferir no Verificador
 # tr: Check in the Checker
 t-bbc55d88 = Check in the Checker
@@ -13857,6 +13965,10 @@ t-e0a98dcc = More options
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB doesn't have this one. Put a .lrc file with the same name next to the song and it shows up here, synced.
 t-3caeccc2 = LRCLIB doesn't have this one. Put a .lrc file with the same name next to the song and it shows up here, synced.
+
+# pt: Onde mais está
+# tr: Where else it is
+t-807644f3 = Where else it is
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Asking LRCLIB, an open collection of synced lyrics.

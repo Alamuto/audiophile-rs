@@ -586,6 +586,33 @@ impl Casca {
             self.executar(&Acao::Editor(crate::editor_ui::AcaoEditor::Abrir(v)), window, cx);
             return;
         }
+        // `sugerir:N`: o editor da faixa N, já com o plugin de dados
+        if let (Some(n), Some(c)) = (qual.strip_prefix("sugerir:"), self.colecao.clone())
+            && let Some(f) = c.faixas.get(n.parse::<usize>().unwrap_or(0))
+        {
+            let acao = crate::editor_ui::AcaoEditor::AbrirComSugestao(f.caminho.clone());
+            self.executar(&Acao::Editor(acao), window, cx);
+            return;
+        }
+        // `procurar:N`: a tela dos plugins na aba N; `procurar:N:TEXTO` já procura
+        if let Some(r) = qual.strip_prefix("procurar:") {
+            use crate::procurar_ui::{ABAS, AcaoProcurar};
+            let (n, q) = r.split_once(':').unwrap_or((r, ""));
+            self.ir_pela_aba(Tela::Plugins, window, cx);
+            let aba = ABAS[n.parse().unwrap_or(0).min(ABAS.len() - 1)];
+            self.executar_procurar(&AcaoProcurar::Aba(aba), cx);
+            // as abas de faixa trabalham na primeira da coleção
+            let primeira = self.colecao.as_ref().and_then(|c| c.faixas.first());
+            self.procurar.alvo = primeira.map(|f| crate::procurar_ui::Alvo {
+                caminho: f.caminho.clone(),
+                titulo: f.titulo.clone(),
+                artista: f.artistas_texto(),
+            });
+            let campo = self.procurar.campo.clone();
+            campo.update(cx, |s, cx| s.set_value(q.to_owned(), window, cx));
+            self.executar_procurar(&AcaoProcurar::Ir, cx);
+            return;
+        }
         // `plugins`: a seção; `plugins:ARQUIVO` pergunta se instala
         if let Some(r) = qual.strip_prefix("plugins") {
             self.ir(Tela::Config);

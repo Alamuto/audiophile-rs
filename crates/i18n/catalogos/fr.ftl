@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pause
 # tr: Playlists
 t-3c235368 = Playlists
 
+# pt: Plugins
+# tr: Plugins
+t-847d7bcb = Plugins
+
 # pt: Postas na fila
 # tr: Ajoutés à la file
 t-6220a706 = Ajoutés à la file
@@ -5352,10 +5356,6 @@ t-fec31eac = Dossiers, vérification, conversion, métadonnées et curation
 # tr: Plat
 t-a4c58c67 = Plat
 
-# pt: Plugins
-# tr: Plugins
-t-847d7bcb = Plugins
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Par exemple : feat.  ·  ft.  ·  &  ·  ;  (avec des espaces autour, si nécessaire)
 t-a38598b2 = Par exemple : feat.  ·  ft.  ·  &  ·  ;  (avec des espaces autour, si nécessaire)
@@ -5619,6 +5619,10 @@ t-33790b36 = Enregistré dans { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Déjà ainsi : rien n'a été écrit
 t-271da448 = Déjà ainsi : rien n'a été écrit
+
+# pt: Nada encontrado
+# tr: Rien trouvé
+t-386b1912 = Rien trouvé
 
 # pt: Número da faixa
 # tr: Numéro de piste
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } installé
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: C'est un programme fait par quelqu'un d'autre, qui s'exécute sur votre ordinateur avec vos droits : installez-le seulement si vous faites confiance à son auteur.
 t-2e99a0b2 = C'est un programme fait par quelqu'un d'autre, qui s'exécute sur votre ordinateur avec vos droits : installez-le seulement si vous faites confiance à son auteur.
+
+# pt: Nome ou link
+# tr: Nom ou lien
+t-528e0e48 = Nom ou lien
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Demandé : suivez-le dans le Pipeline
+t-fdea283c = Demandé : suivez-le dans le Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Ouvrir En lecture
@@ -9845,6 +9857,10 @@ t-910cc5df = Quand la file se termine, l'application se ferme
 # tr: Seulement pour cette file. L'application ne se ferme que si tout est téléchargé et que la chaîne est arrêtée.
 t-4d364add = Seulement pour cette file. L'application ne se ferme que si tout est téléchargé et que la chaîne est arrêtée.
 
+# pt: Antes: {a0}
+# tr: Avant : {a0}
+t-ffc034c3 = Avant : { $a0 }
+
 # pt: Editar informações
 # tr: Modifier les informations
 t-453c2f24 = Modifier les informations
@@ -9880,6 +9896,10 @@ t-eb377c7f = Retirer la pochette
 # pt: Trocar a capa
 # tr: Changer la pochette
 t-ffb34aac = Changer la pochette
+
+# pt: Voltar ao que estava
+# tr: Revenir à ce que c'était
+t-619633a4 = Revenir à ce que c'était
 
 # pt: separe com ;
 # tr: séparez avec ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = règle de l'application
 # pt: regra sua
 # tr: votre règle
 t-8587a753 = votre règle
+
+# pt: Abrir no navegador
+# tr: Ouvrir dans le navigateur
+t-d1956197 = Ouvrir dans le navigateur
+
+# pt: Abrir os plugins
+# tr: Ouvrir les plugins
+t-fc48c9d7 = Ouvrir les plugins
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Comparez les paroles de chaque plugin avec les actuelles et gardez les meilleures.
+t-ec9bd8cf = Comparez les paroles de chaque plugin avec les actuelles et gardez les meilleures.
+
+# pt: Copiar o link
+# tr: Copier le lien
+t-f0330892 = Copier le lien
+
+# pt: Dados
+# tr: Données
+t-3aa754d8 = Données
+
+# pt: Escolha uma faixa
+# tr: Choisissez un titre
+t-47c346b8 = Choisissez un titre
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Installez ou activez-en un dans Paramètres, section Plugins.
+t-44b4a529 = Installez ou activez-en un dans Paramètres, section Plugins.
+
+# pt: Letra atual
+# tr: Paroles actuelles
+t-c2e93976 = Paroles actuelles
+
+# pt: Músicas
+# tr: Chansons
+t-41af9026 = Chansons
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Aucun plugin activé n'a trouvé ceci.
+t-47e4e7ce = Aucun plugin activé n'a trouvé ceci.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Aucun plugin activé ne fait cela
+t-d9e778f3 = Aucun plugin activé ne fait cela
+
+# pt: Não deu certo
+# tr: Ça n'a pas marché
+t-bd5d2f05 = Ça n'a pas marché
+
+# pt: Perguntando aos plugins
+# tr: Interrogation des plugins
+t-c96e61ad = Interrogation des plugins
+
+# pt: Pode levar alguns segundos.
+# tr: Cela peut prendre quelques secondes.
+t-84524be9 = Cela peut prendre quelques secondes.
+
+# pt: Procurar
+# tr: Rechercher
+t-bf378159 = Rechercher
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Cherchez une chanson ou collez un lien. Ce que vous apportez passe par le Pipeline.
+t-deaecabe = Cherchez une chanson ou collez un lien. Ce que vous apportez passe par le Pipeline.
+
+# pt: Sincronizada
+# tr: Synchronisées
+t-31adee86 = Synchronisées
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Lancez une chanson ou utilisez son menu.
+t-27b000bd = Lancez une chanson ou utilisez son menu.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Titre, album, année et pochette. Rien n'est écrit avant que vous enregistriez.
+t-c5316bbf = Titre, album, année et pochette. Rien n'est écrit avant que vous enregistriez.
+
+# pt: Usar e gravar no arquivo
+# tr: Utiliser et écrire dans le fichier
+t-bb1317c2 = Utiliser et écrire dans le fichier
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Voyez où se trouve aussi une chanson, par nom ou par lien.
+t-f40f2c1d = Voyez où se trouve aussi une chanson, par nom ou par lien.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Le même titre stocké plusieurs fois. Ce que vous retirez va dans la corbeille de l'application.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Faites un clic droit sur un titre ou un album pour le placer ici.
 # tr: Avec traitement
 t-ea5ee7b7 = Avec traitement
 
+# pt: Comparar as letras dos plugins
+# tr: Comparer les paroles des plugins
+t-82268aa5 = Comparer les paroles des plugins
+
 # pt: Conferir no Verificador
 # tr: Vérifier dans le Vérificateur
 t-bbc55d88 = Vérifier dans le Vérificateur
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Plus d'options
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB n'a pas celui-ci. Placez un fichier .lrc du même nom à côté du morceau et il apparaît ici, synchronisé.
 t-3caeccc2 = LRCLIB n'a pas celui-ci. Placez un fichier .lrc du même nom à côté du morceau et il apparaît ici, synchronisé.
+
+# pt: Onde mais está
+# tr: Où la trouver ailleurs
+t-807644f3 = Où la trouver ailleurs
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Interrogation de LRCLIB, un fonds ouvert de paroles synchronisées.

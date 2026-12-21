@@ -4612,6 +4612,10 @@ t-dc1d8f69 = 一時停止
 # tr: プレイリスト
 t-3c235368 = プレイリスト
 
+# pt: Plugins
+# tr: プラグイン
+t-847d7bcb = プラグイン
+
 # pt: Postas na fila
 # tr: キューに追加済み
 t-6220a706 = キューに追加済み
@@ -5352,10 +5356,6 @@ t-fec31eac = フォルダー、チェック、変換、メタデータ、キュ�
 # tr: フラット
 t-a4c58c67 = フラット
 
-# pt: Plugins
-# tr: プラグイン
-t-847d7bcb = プラグイン
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: 例: feat.  ·  ft.  ·  &  ·  ;  (必要なら前後にスペースを入れます)
 t-a38598b2 = 例: feat.  ·  ft.  ·  &  ·  ;  (必要なら前後にスペースを入れます)
@@ -5619,6 +5619,10 @@ t-33790b36 = { $a0 } に保存しました
 # pt: Já estava assim: nada foi gravado
 # tr: 変更がないため、何も書き込みませんでした
 t-271da448 = 変更がないため、何も書き込みませんでした
+
+# pt: Nada encontrado
+# tr: 見つかりませんでした
+t-386b1912 = 見つかりませんでした
 
 # pt: Número da faixa
 # tr: トラック番号
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } をインストールしました
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: これは第三者が作ったプログラムで、あなたの権限でこのPC上で動作します。作者を信頼できる場合だけインストールしてください。
 t-2e99a0b2 = これは第三者が作ったプログラムで、あなたの権限でこのPC上で動作します。作者を信頼できる場合だけインストールしてください。
+
+# pt: Nome ou link
+# tr: 名前またはリンク
+t-528e0e48 = 名前またはリンク
+
+# pt: Pedido: acompanhe na Esteira
+# tr: リクエストしました。パイプラインで確認できます
+t-fdea283c = リクエストしました。パイプラインで確認できます
 
 # pt: Abrir Tocando agora
 # tr: 再生中を開く
@@ -9845,6 +9857,10 @@ t-910cc5df = キューが終わったらアプリを終了する
 # tr: このキューだけに適用されます。すべてダウンロードされ、処理が止まっている場合にのみ終了します。
 t-4d364add = このキューだけに適用されます。すべてダウンロードされ、処理が止まっている場合にのみ終了します。
 
+# pt: Antes: {a0}
+# tr: 変更前: {a0}
+t-ffc034c3 = 変更前: { $a0 }
+
 # pt: Editar informações
 # tr: 情報を編集
 t-453c2f24 = 情報を編集
@@ -9880,6 +9896,10 @@ t-eb377c7f = ジャケットを外す
 # pt: Trocar a capa
 # tr: ジャケットを変更
 t-ffb34aac = ジャケットを変更
+
+# pt: Voltar ao que estava
+# tr: 元に戻す
+t-619633a4 = 元に戻す
 
 # pt: separe com ;
 # tr: ; で区切る
@@ -11428,6 +11448,90 @@ t-85dc7d82 = アプリのルール
 # pt: regra sua
 # tr: 自分のルール
 t-8587a753 = 自分のルール
+
+# pt: Abrir no navegador
+# tr: ブラウザで開く
+t-d1956197 = ブラウザで開く
+
+# pt: Abrir os plugins
+# tr: プラグインを開く
+t-fc48c9d7 = プラグインを開く
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: 各プラグインの歌詞を現在のものと比べて、いちばん良いものを選べます。
+t-ec9bd8cf = 各プラグインの歌詞を現在のものと比べて、いちばん良いものを選べます。
+
+# pt: Copiar o link
+# tr: リンクをコピー
+t-f0330892 = リンクをコピー
+
+# pt: Dados
+# tr: データ
+t-3aa754d8 = データ
+
+# pt: Escolha uma faixa
+# tr: 曲を選んでください
+t-47c346b8 = 曲を選んでください
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: 設定の「プラグイン」でインストールするか、オンにしてください。
+t-44b4a529 = 設定の「プラグイン」でインストールするか、オンにしてください。
+
+# pt: Letra atual
+# tr: 現在の歌詞
+t-c2e93976 = 現在の歌詞
+
+# pt: Músicas
+# tr: 曲
+t-41af9026 = 曲
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: オンになっているプラグインでは見つかりませんでした。
+t-47e4e7ce = オンになっているプラグインでは見つかりませんでした。
+
+# pt: Nenhum plugin ligado faz isto
+# tr: これができるプラグインがオンになっていません
+t-d9e778f3 = これができるプラグインがオンになっていません
+
+# pt: Não deu certo
+# tr: うまくいきませんでした
+t-bd5d2f05 = うまくいきませんでした
+
+# pt: Perguntando aos plugins
+# tr: プラグインに問い合わせ中
+t-c96e61ad = プラグインに問い合わせ中
+
+# pt: Pode levar alguns segundos.
+# tr: 数秒かかることがあります。
+t-84524be9 = 数秒かかることがあります。
+
+# pt: Procurar
+# tr: 検索
+t-bf378159 = 検索
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: 曲を検索するか、リンクを貼り付けてください。取り込んだものはパイプラインを通ります。
+t-deaecabe = 曲を検索するか、リンクを貼り付けてください。取り込んだものはパイプラインを通ります。
+
+# pt: Sincronizada
+# tr: 同期あり
+t-31adee86 = 同期あり
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: 曲を再生するか、曲のメニューを使ってください。
+t-27b000bd = 曲を再生するか、曲のメニューを使ってください。
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: タイトル、アルバム、年、ジャケット。保存するまで何も書き込まれません。
+t-c5316bbf = タイトル、アルバム、年、ジャケット。保存するまで何も書き込まれません。
+
+# pt: Usar e gravar no arquivo
+# tr: 使用してファイルに書き込む
+t-bb1317c2 = 使用してファイルに書き込む
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: 曲がほかにどこにあるか、名前かリンクで調べます。
+t-f40f2c1d = 曲がほかにどこにあるか、名前かリンクで調べます。
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: 同じ曲が複数保存されています。外したものはアプリのごみ箱に入ります。
@@ -13817,6 +13921,10 @@ t-ff75b175 = 曲またはアルバムを右クリックして、ここに追加�
 # tr: 処理あり
 t-ea5ee7b7 = 処理あり
 
+# pt: Comparar as letras dos plugins
+# tr: プラグインの歌詞を比較
+t-82268aa5 = プラグインの歌詞を比較
+
 # pt: Conferir no Verificador
 # tr: チェッカーで確認
 t-bbc55d88 = チェッカーで確認
@@ -13860,6 +13968,10 @@ t-e0a98dcc = その他のオプション
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIBにはこの曲の歌詞がありません。曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
 t-3caeccc2 = LRCLIBにはこの曲の歌詞がありません。曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
+
+# pt: Onde mais está
+# tr: ほかにどこにあるか
+t-807644f3 = ほかにどこにあるか
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: 同期歌詞のオープンなコレクション、LRCLIBに問い合わせています。

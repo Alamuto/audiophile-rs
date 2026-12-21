@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pauza
 # tr: Playlisty
 t-3c235368 = Playlisty
 
+# pt: Plugins
+# tr: Wtyczki
+t-847d7bcb = Wtyczki
+
 # pt: Postas na fila
 # tr: Dodane do kolejki
 t-6220a706 = Dodane do kolejki
@@ -5352,10 +5356,6 @@ t-fec31eac = Foldery, kontrola, konwersja, metadane i kuracja
 # tr: Płaski
 t-a4c58c67 = Płaski
 
-# pt: Plugins
-# tr: Wtyczki
-t-847d7bcb = Wtyczki
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Na przykład: feat.  ·  ft.  ·  &  ·  ;  (ze spacjami wokół, jeśli trzeba)
 t-a38598b2 = Na przykład: feat.  ·  ft.  ·  &  ·  ;  (ze spacjami wokół, jeśli trzeba)
@@ -5619,6 +5619,10 @@ t-33790b36 = Zapisano w { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Już tak było: niczego nie zapisano
 t-271da448 = Już tak było: niczego nie zapisano
+
+# pt: Nada encontrado
+# tr: Nic nie znaleziono
+t-386b1912 = Nic nie znaleziono
 
 # pt: Número da faixa
 # tr: Numer utworu
@@ -6940,6 +6944,14 @@ t-792a934b = Zainstalowano { $nome }
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: To program stworzony przez kogoś innego i działa na twoim komputerze z twoimi uprawnieniami: instaluj go tylko, jeśli ufasz autorowi.
 t-2e99a0b2 = To program stworzony przez kogoś innego i działa na twoim komputerze z twoimi uprawnieniami: instaluj go tylko, jeśli ufasz autorowi.
+
+# pt: Nome ou link
+# tr: Nazwa lub link
+t-528e0e48 = Nazwa lub link
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Zamówiono: śledź w Potoku
+t-fdea283c = Zamówiono: śledź w Potoku
 
 # pt: Abrir Tocando agora
 # tr: Otwórz Teraz odtwarzane
@@ -9845,6 +9857,10 @@ t-910cc5df = Gdy kolejka się skończy, aplikacja się zamknie
 # tr: Dotyczy tylko tej kolejki. Aplikacja zamknie się tylko, jeśli wszystko się pobrało, a przetwarzanie stanęło.
 t-4d364add = Dotyczy tylko tej kolejki. Aplikacja zamknie się tylko, jeśli wszystko się pobrało, a przetwarzanie stanęło.
 
+# pt: Antes: {a0}
+# tr: Wcześniej: {a0}
+t-ffc034c3 = Wcześniej: { $a0 }
+
 # pt: Editar informações
 # tr: Edytuj informacje
 t-453c2f24 = Edytuj informacje
@@ -9880,6 +9896,10 @@ t-eb377c7f = Usuń okładkę
 # pt: Trocar a capa
 # tr: Zmień okładkę
 t-ffb34aac = Zmień okładkę
+
+# pt: Voltar ao que estava
+# tr: Przywróć poprzednią wartość
+t-619633a4 = Przywróć poprzednią wartość
 
 # pt: separe com ;
 # tr: oddziel znakiem ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = reguła aplikacji
 # pt: regra sua
 # tr: twoja reguła
 t-8587a753 = twoja reguła
+
+# pt: Abrir no navegador
+# tr: Otwórz w przeglądarce
+t-d1956197 = Otwórz w przeglądarce
+
+# pt: Abrir os plugins
+# tr: Otwórz wtyczki
+t-fc48c9d7 = Otwórz wtyczki
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Porównaj tekst z każdej wtyczki z obecnym i zostaw najlepszy.
+t-ec9bd8cf = Porównaj tekst z każdej wtyczki z obecnym i zostaw najlepszy.
+
+# pt: Copiar o link
+# tr: Kopiuj link
+t-f0330892 = Kopiuj link
+
+# pt: Dados
+# tr: Dane
+t-3aa754d8 = Dane
+
+# pt: Escolha uma faixa
+# tr: Wybierz utwór
+t-47c346b8 = Wybierz utwór
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Zainstaluj lub włącz wtyczkę w Ustawieniach, w sekcji Wtyczki.
+t-44b4a529 = Zainstaluj lub włącz wtyczkę w Ustawieniach, w sekcji Wtyczki.
+
+# pt: Letra atual
+# tr: Obecny tekst
+t-c2e93976 = Obecny tekst
+
+# pt: Músicas
+# tr: Utwory
+t-41af9026 = Utwory
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Żadna włączona wtyczka tego nie znalazła.
+t-47e4e7ce = Żadna włączona wtyczka tego nie znalazła.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Żadna włączona wtyczka tego nie robi
+t-d9e778f3 = Żadna włączona wtyczka tego nie robi
+
+# pt: Não deu certo
+# tr: Nie udało się
+t-bd5d2f05 = Nie udało się
+
+# pt: Perguntando aos plugins
+# tr: Pytanie wtyczek
+t-c96e61ad = Pytanie wtyczek
+
+# pt: Pode levar alguns segundos.
+# tr: To może potrwać kilka sekund.
+t-84524be9 = To może potrwać kilka sekund.
+
+# pt: Procurar
+# tr: Szukaj
+t-bf378159 = Szukaj
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Wyszukaj utwór lub wklej link. To, co sprowadzisz, przechodzi przez Potok.
+t-deaecabe = Wyszukaj utwór lub wklej link. To, co sprowadzisz, przechodzi przez Potok.
+
+# pt: Sincronizada
+# tr: Zsynchronizowany
+t-31adee86 = Zsynchronizowany
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Odtwórz utwór lub użyj jego menu.
+t-27b000bd = Odtwórz utwór lub użyj jego menu.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Tytuł, album, rok i okładka. Nic nie zostanie zapisane, dopóki nie zapiszesz.
+t-c5316bbf = Tytuł, album, rok i okładka. Nic nie zostanie zapisane, dopóki nie zapiszesz.
+
+# pt: Usar e gravar no arquivo
+# tr: Użyj i zapisz w pliku
+t-bb1317c2 = Użyj i zapisz w pliku
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Zobacz, gdzie jeszcze jest utwór, po nazwie lub linku.
+t-f40f2c1d = Zobacz, gdzie jeszcze jest utwór, po nazwie lub linku.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Ten sam utwór zapisany więcej niż raz. To, co usuniesz, trafi do kosza aplikacji.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Kliknij prawym przyciskiem utwór lub album, aby umieścić go tuta
 # tr: Z przetwarzaniem
 t-ea5ee7b7 = Z przetwarzaniem
 
+# pt: Comparar as letras dos plugins
+# tr: Porównaj teksty z wtyczek
+t-82268aa5 = Porównaj teksty z wtyczek
+
 # pt: Conferir no Verificador
 # tr: Sprawdź w Kontrolerze
 t-bbc55d88 = Sprawdź w Kontrolerze
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Więcej opcji
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB nie ma tego utworu. Umieść plik .lrc o tej samej nazwie obok utworu, a pojawi się tutaj zsynchronizowany.
 t-3caeccc2 = LRCLIB nie ma tego utworu. Umieść plik .lrc o tej samej nazwie obok utworu, a pojawi się tutaj zsynchronizowany.
+
+# pt: Onde mais está
+# tr: Gdzie jeszcze jest
+t-807644f3 = Gdzie jeszcze jest
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Pytanie LRCLIB, otwarty zbiór zsynchronizowanych tekstów.

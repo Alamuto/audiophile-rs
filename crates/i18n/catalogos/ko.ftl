@@ -4612,6 +4612,10 @@ t-dc1d8f69 = 일시정지
 # tr: 재생목록
 t-3c235368 = 재생목록
 
+# pt: Plugins
+# tr: 플러그인
+t-847d7bcb = 플러그인
+
 # pt: Postas na fila
 # tr: 대기열에 추가됨
 t-6220a706 = 대기열에 추가됨
@@ -5352,10 +5356,6 @@ t-fec31eac = 폴더, 확인, 변환, 메타데이터, 큐레이션
 # tr: 평탄
 t-a4c58c67 = 평탄
 
-# pt: Plugins
-# tr: 플러그인
-t-847d7bcb = 플러그인
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: 예: feat.  ·  ft.  ·  &  ·  ;  (필요하면 앞뒤에 공백 포함)
 t-a38598b2 = 예: feat.  ·  ft.  ·  &  ·  ;  (필요하면 앞뒤에 공백 포함)
@@ -5619,6 +5619,10 @@ t-33790b36 = { $a0 }에 저장했습니다
 # pt: Já estava assim: nada foi gravado
 # tr: 이미 같은 상태라 아무것도 쓰지 않았습니다
 t-271da448 = 이미 같은 상태라 아무것도 쓰지 않았습니다
+
+# pt: Nada encontrado
+# tr: 찾은 것이 없습니다
+t-386b1912 = 찾은 것이 없습니다
 
 # pt: Número da faixa
 # tr: 트랙 번호
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } 설치됨
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 권한으로 실행됩니다. 만든 사람을 믿을 때만 설치하세요.
 t-2e99a0b2 = 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 권한으로 실행됩니다. 만든 사람을 믿을 때만 설치하세요.
+
+# pt: Nome ou link
+# tr: 이름 또는 링크
+t-528e0e48 = 이름 또는 링크
+
+# pt: Pedido: acompanhe na Esteira
+# tr: 요청됨: 파이프라인에서 확인하세요
+t-fdea283c = 요청됨: 파이프라인에서 확인하세요
 
 # pt: Abrir Tocando agora
 # tr: 재생 중 화면 열기
@@ -9845,6 +9857,10 @@ t-910cc5df = 대기열이 끝나면 앱이 종료됩니다
 # tr: 이 대기열에만 적용됩니다. 모두 다운로드되고 처리가 멈춘 경우에만 앱이 종료됩니다.
 t-4d364add = 이 대기열에만 적용됩니다. 모두 다운로드되고 처리가 멈춘 경우에만 앱이 종료됩니다.
 
+# pt: Antes: {a0}
+# tr: 이전: {a0}
+t-ffc034c3 = 이전: { $a0 }
+
 # pt: Editar informações
 # tr: 정보 편집
 t-453c2f24 = 정보 편집
@@ -9880,6 +9896,10 @@ t-eb377c7f = 커버 제거
 # pt: Trocar a capa
 # tr: 커버 바꾸기
 t-ffb34aac = 커버 바꾸기
+
+# pt: Voltar ao que estava
+# tr: 원래대로 되돌리기
+t-619633a4 = 원래대로 되돌리기
 
 # pt: separe com ;
 # tr: ; 로 구분
@@ -11428,6 +11448,90 @@ t-85dc7d82 = 앱 규칙
 # pt: regra sua
 # tr: 내 규칙
 t-8587a753 = 내 규칙
+
+# pt: Abrir no navegador
+# tr: 브라우저에서 열기
+t-d1956197 = 브라우저에서 열기
+
+# pt: Abrir os plugins
+# tr: 플러그인 열기
+t-fc48c9d7 = 플러그인 열기
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: 각 플러그인의 가사를 현재 가사와 비교하고 가장 좋은 것을 고르세요.
+t-ec9bd8cf = 각 플러그인의 가사를 현재 가사와 비교하고 가장 좋은 것을 고르세요.
+
+# pt: Copiar o link
+# tr: 링크 복사
+t-f0330892 = 링크 복사
+
+# pt: Dados
+# tr: 데이터
+t-3aa754d8 = 데이터
+
+# pt: Escolha uma faixa
+# tr: 곡을 선택하세요
+t-47c346b8 = 곡을 선택하세요
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: 설정의 플러그인에서 하나를 설치하거나 켜세요.
+t-44b4a529 = 설정의 플러그인에서 하나를 설치하거나 켜세요.
+
+# pt: Letra atual
+# tr: 현재 가사
+t-c2e93976 = 현재 가사
+
+# pt: Músicas
+# tr: 노래
+t-41af9026 = 노래
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: 켜진 플러그인에서 찾지 못했습니다.
+t-47e4e7ce = 켜진 플러그인에서 찾지 못했습니다.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: 이 작업을 하는 켜진 플러그인이 없습니다
+t-d9e778f3 = 이 작업을 하는 켜진 플러그인이 없습니다
+
+# pt: Não deu certo
+# tr: 잘되지 않았습니다
+t-bd5d2f05 = 잘되지 않았습니다
+
+# pt: Perguntando aos plugins
+# tr: 플러그인에 묻는 중
+t-c96e61ad = 플러그인에 묻는 중
+
+# pt: Pode levar alguns segundos.
+# tr: 몇 초 걸릴 수 있습니다.
+t-84524be9 = 몇 초 걸릴 수 있습니다.
+
+# pt: Procurar
+# tr: 찾기
+t-bf378159 = 찾기
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: 노래를 찾거나 링크를 붙여 넣으세요. 가져온 것은 파이프라인을 거칩니다.
+t-deaecabe = 노래를 찾거나 링크를 붙여 넣으세요. 가져온 것은 파이프라인을 거칩니다.
+
+# pt: Sincronizada
+# tr: 동기화됨
+t-31adee86 = 동기화됨
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: 노래를 재생하거나 곡 메뉴를 사용하세요.
+t-27b000bd = 노래를 재생하거나 곡 메뉴를 사용하세요.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: 제목, 앨범, 연도, 커버. 저장하기 전에는 아무것도 기록되지 않습니다.
+t-c5316bbf = 제목, 앨범, 연도, 커버. 저장하기 전에는 아무것도 기록되지 않습니다.
+
+# pt: Usar e gravar no arquivo
+# tr: 사용하고 파일에 기록
+t-bb1317c2 = 사용하고 파일에 기록
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: 노래가 또 어디에 있는지 이름이나 링크로 확인하세요.
+t-f40f2c1d = 노래가 또 어디에 있는지 이름이나 링크로 확인하세요.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: 같은 곡이 여러 번 저장되어 있습니다. 제거한 것은 앱 휴지통으로 갑니다.
@@ -13817,6 +13921,10 @@ t-ff75b175 = 곡이나 앨범을 오른쪽 클릭해서 여기에 놓으세요.
 # tr: 처리 적용
 t-ea5ee7b7 = 처리 적용
 
+# pt: Comparar as letras dos plugins
+# tr: 플러그인 가사 비교
+t-82268aa5 = 플러그인 가사 비교
+
 # pt: Conferir no Verificador
 # tr: 검사기에서 확인
 t-bbc55d88 = 검사기에서 확인
@@ -13860,6 +13968,10 @@ t-e0a98dcc = 더 보기
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB에는 이 곡이 없어요. 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 동기화되어 표시돼요.
 t-3caeccc2 = LRCLIB에는 이 곡이 없어요. 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 동기화되어 표시돼요.
+
+# pt: Onde mais está
+# tr: 또 어디에 있는지
+t-807644f3 = 또 어디에 있는지
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: 동기화 가사를 모아 둔 공개 데이터베이스인 LRCLIB에 묻는 중…

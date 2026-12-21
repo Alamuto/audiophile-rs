@@ -4612,6 +4612,10 @@ t-dc1d8f69 = إيقاف مؤقت
 # tr: قوائم التشغيل
 t-3c235368 = قوائم التشغيل
 
+# pt: Plugins
+# tr: الإضافات
+t-847d7bcb = الإضافات
+
 # pt: Postas na fila
 # tr: أُضيفت إلى قائمة الانتظار
 t-6220a706 = أُضيفت إلى قائمة الانتظار
@@ -5352,10 +5356,6 @@ t-fec31eac = المجلدات والفحص والتحويل والبيانات �
 # tr: مسطّح
 t-a4c58c67 = مسطّح
 
-# pt: Plugins
-# tr: الإضافات
-t-847d7bcb = الإضافات
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: مثال: feat.  ·  ft.  ·  &  ·  ;  (مع مسافات حولها إن لزم)
 t-a38598b2 = مثال: feat.  ·  ft.  ·  &  ·  ;  (مع مسافات حولها إن لزم)
@@ -5619,6 +5619,10 @@ t-33790b36 = حُفظ في { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: كان كذلك أصلًا: لم يُكتب شيء
 t-271da448 = كان كذلك أصلًا: لم يُكتب شيء
+
+# pt: Nada encontrado
+# tr: لم يُعثر على شيء
+t-386b1912 = لم يُعثر على شيء
 
 # pt: Número da faixa
 # tr: رقم المقطع
@@ -6940,6 +6944,14 @@ t-792a934b = تم تثبيت { $nome }
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: هذا برنامج صنعه شخص آخر ويعمل على حاسوبك بصلاحياتك: ثبّته فقط إن كنت تثق بمن صنعه.
 t-2e99a0b2 = هذا برنامج صنعه شخص آخر ويعمل على حاسوبك بصلاحياتك: ثبّته فقط إن كنت تثق بمن صنعه.
+
+# pt: Nome ou link
+# tr: الاسم أو الرابط
+t-528e0e48 = الاسم أو الرابط
+
+# pt: Pedido: acompanhe na Esteira
+# tr: تم الطلب: تابعه في خط المعالجة
+t-fdea283c = تم الطلب: تابعه في خط المعالجة
 
 # pt: Abrir Tocando agora
 # tr: فتح «قيد التشغيل»
@@ -9845,6 +9857,10 @@ t-910cc5df = عند انتهاء القائمة يُغلق التطبيق
 # tr: لهذه القائمة فقط. لا يُغلق التطبيق إلا إذا نُزّل كل شيء وتوقفت المعالجة.
 t-4d364add = لهذه القائمة فقط. لا يُغلق التطبيق إلا إذا نُزّل كل شيء وتوقفت المعالجة.
 
+# pt: Antes: {a0}
+# tr: قبل: {a0}
+t-ffc034c3 = قبل: { $a0 }
+
 # pt: Editar informações
 # tr: تحرير المعلومات
 t-453c2f24 = تحرير المعلومات
@@ -9880,6 +9896,10 @@ t-eb377c7f = إزالة الغلاف
 # pt: Trocar a capa
 # tr: تغيير الغلاف
 t-ffb34aac = تغيير الغلاف
+
+# pt: Voltar ao que estava
+# tr: الرجوع إلى ما كان
+t-619633a4 = الرجوع إلى ما كان
 
 # pt: separe com ;
 # tr: افصل بعلامة ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = قاعدة التطبيق
 # pt: regra sua
 # tr: قاعدتك
 t-8587a753 = قاعدتك
+
+# pt: Abrir no navegador
+# tr: فتح في المتصفح
+t-d1956197 = فتح في المتصفح
+
+# pt: Abrir os plugins
+# tr: فتح الإضافات
+t-fc48c9d7 = فتح الإضافات
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: قارن كلمات كل إضافة بالكلمات الحالية واحتفظ بالأفضل.
+t-ec9bd8cf = قارن كلمات كل إضافة بالكلمات الحالية واحتفظ بالأفضل.
+
+# pt: Copiar o link
+# tr: نسخ الرابط
+t-f0330892 = نسخ الرابط
+
+# pt: Dados
+# tr: البيانات
+t-3aa754d8 = البيانات
+
+# pt: Escolha uma faixa
+# tr: اختر أغنية
+t-47c346b8 = اختر أغنية
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: ثبّت إضافة أو فعّلها من الإعدادات، في قسم الإضافات.
+t-44b4a529 = ثبّت إضافة أو فعّلها من الإعدادات، في قسم الإضافات.
+
+# pt: Letra atual
+# tr: الكلمات الحالية
+t-c2e93976 = الكلمات الحالية
+
+# pt: Músicas
+# tr: الأغاني
+t-41af9026 = الأغاني
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: لم تجد أي إضافة مفعّلة هذا.
+t-47e4e7ce = لم تجد أي إضافة مفعّلة هذا.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: لا توجد إضافة مفعّلة تفعل هذا
+t-d9e778f3 = لا توجد إضافة مفعّلة تفعل هذا
+
+# pt: Não deu certo
+# tr: لم ينجح ذلك
+t-bd5d2f05 = لم ينجح ذلك
+
+# pt: Perguntando aos plugins
+# tr: جارٍ سؤال الإضافات
+t-c96e61ad = جارٍ سؤال الإضافات
+
+# pt: Pode levar alguns segundos.
+# tr: قد يستغرق ذلك بضع ثوانٍ.
+t-84524be9 = قد يستغرق ذلك بضع ثوانٍ.
+
+# pt: Procurar
+# tr: بحث
+t-bf378159 = بحث
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: ابحث عن أغنية أو الصق رابطًا. ما تجلبه يمر عبر خط المعالجة.
+t-deaecabe = ابحث عن أغنية أو الصق رابطًا. ما تجلبه يمر عبر خط المعالجة.
+
+# pt: Sincronizada
+# tr: متزامنة
+t-31adee86 = متزامنة
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: شغّل أغنية أو استخدم قائمتها.
+t-27b000bd = شغّل أغنية أو استخدم قائمتها.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: العنوان والألبوم والسنة والغلاف. لا يُكتب شيء قبل أن تحفظ.
+t-c5316bbf = العنوان والألبوم والسنة والغلاف. لا يُكتب شيء قبل أن تحفظ.
+
+# pt: Usar e gravar no arquivo
+# tr: استخدام وكتابة في الملف
+t-bb1317c2 = استخدام وكتابة في الملف
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: اعرف أين توجد الأغنية أيضًا، بالاسم أو بالرابط.
+t-f40f2c1d = اعرف أين توجد الأغنية أيضًا، بالاسم أو بالرابط.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: الأغنية نفسها محفوظة أكثر من مرة. ما تزيله يذهب إلى سلة مهملات التطبيق.
@@ -13817,6 +13921,10 @@ t-ff75b175 = انقر بالزر الأيمن على أغنية أو ألبوم 
 # tr: مع المعالجة
 t-ea5ee7b7 = مع المعالجة
 
+# pt: Comparar as letras dos plugins
+# tr: مقارنة كلمات الإضافات
+t-82268aa5 = مقارنة كلمات الإضافات
+
 # pt: Conferir no Verificador
 # tr: تحقّق في الفاحص
 t-bbc55d88 = تحقّق في الفاحص
@@ -13860,6 +13968,10 @@ t-e0a98dcc = خيارات أخرى
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
 t-3caeccc2 = لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
+
+# pt: Onde mais está
+# tr: أين توجد أيضًا
+t-807644f3 = أين توجد أيضًا
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: نسأل LRCLIB، وهو مجموعة مفتوحة من الكلمات المتزامنة.

@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pauzeren
 # tr: Afspeellijsten
 t-3c235368 = Afspeellijsten
 
+# pt: Plugins
+# tr: Plug-ins
+t-847d7bcb = Plug-ins
+
 # pt: Postas na fila
 # tr: In de wachtrij gezet
 t-6220a706 = In de wachtrij gezet
@@ -5352,10 +5356,6 @@ t-fec31eac = Mappen, controle, conversie, metadata en beheer
 # tr: Vlak
 t-a4c58c67 = Vlak
 
-# pt: Plugins
-# tr: Plug-ins
-t-847d7bcb = Plug-ins
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Bijvoorbeeld: feat.  ·  ft.  ·  &  ·  ;  (met spaties eromheen, indien nodig)
 t-a38598b2 = Bijvoorbeeld: feat.  ·  ft.  ·  &  ·  ;  (met spaties eromheen, indien nodig)
@@ -5619,6 +5619,10 @@ t-33790b36 = Opgeslagen in { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Was al zo: er is niets geschreven
 t-271da448 = Was al zo: er is niets geschreven
+
+# pt: Nada encontrado
+# tr: Niets gevonden
+t-386b1912 = Niets gevonden
 
 # pt: Número da faixa
 # tr: Tracknummer
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } geïnstalleerd
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Dit programma is door iemand anders gemaakt en draait op je computer met jouw rechten: installeer het alleen als je de maker vertrouwt.
 t-2e99a0b2 = Dit programma is door iemand anders gemaakt en draait op je computer met jouw rechten: installeer het alleen als je de maker vertrouwt.
+
+# pt: Nome ou link
+# tr: Naam of link
+t-528e0e48 = Naam of link
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Aangevraagd: volg het in de Pipeline
+t-fdea283c = Aangevraagd: volg het in de Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Nu afspelen openen
@@ -9845,6 +9857,10 @@ t-910cc5df = Als de wachtrij klaar is, sluit de app
 # tr: Geldt alleen voor deze wachtrij. De app sluit alleen als alles is gedownload en de verwerking stilstaat.
 t-4d364add = Geldt alleen voor deze wachtrij. De app sluit alleen als alles is gedownload en de verwerking stilstaat.
 
+# pt: Antes: {a0}
+# tr: Eerder: {a0}
+t-ffc034c3 = Eerder: { $a0 }
+
 # pt: Editar informações
 # tr: Informatie bewerken
 t-453c2f24 = Informatie bewerken
@@ -9880,6 +9896,10 @@ t-eb377c7f = Hoes verwijderen
 # pt: Trocar a capa
 # tr: Hoes wijzigen
 t-ffb34aac = Hoes wijzigen
+
+# pt: Voltar ao que estava
+# tr: Terug naar wat het was
+t-619633a4 = Terug naar wat het was
 
 # pt: separe com ;
 # tr: scheiden met ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = regel van de app
 # pt: regra sua
 # tr: jouw regel
 t-8587a753 = jouw regel
+
+# pt: Abrir no navegador
+# tr: Openen in browser
+t-d1956197 = Openen in browser
+
+# pt: Abrir os plugins
+# tr: Plug-ins openen
+t-fc48c9d7 = Plug-ins openen
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Vergelijk de songtekst van elke plug-in met de huidige en houd de beste.
+t-ec9bd8cf = Vergelijk de songtekst van elke plug-in met de huidige en houd de beste.
+
+# pt: Copiar o link
+# tr: Link kopiëren
+t-f0330892 = Link kopiëren
+
+# pt: Dados
+# tr: Gegevens
+t-3aa754d8 = Gegevens
+
+# pt: Escolha uma faixa
+# tr: Kies een nummer
+t-47c346b8 = Kies een nummer
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Installeer of activeer er een in Instellingen, bij Plug-ins.
+t-44b4a529 = Installeer of activeer er een in Instellingen, bij Plug-ins.
+
+# pt: Letra atual
+# tr: Huidige songtekst
+t-c2e93976 = Huidige songtekst
+
+# pt: Músicas
+# tr: Nummers
+t-41af9026 = Nummers
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Geen actieve plug-in heeft dit gevonden.
+t-47e4e7ce = Geen actieve plug-in heeft dit gevonden.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Geen actieve plug-in doet dit
+t-d9e778f3 = Geen actieve plug-in doet dit
+
+# pt: Não deu certo
+# tr: Dat lukte niet
+t-bd5d2f05 = Dat lukte niet
+
+# pt: Perguntando aos plugins
+# tr: Plug-ins worden gevraagd
+t-c96e61ad = Plug-ins worden gevraagd
+
+# pt: Pode levar alguns segundos.
+# tr: Dit kan een paar seconden duren.
+t-84524be9 = Dit kan een paar seconden duren.
+
+# pt: Procurar
+# tr: Zoeken
+t-bf378159 = Zoeken
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Zoek een nummer of plak een link. Wat je binnenhaalt gaat door de Pipeline.
+t-deaecabe = Zoek een nummer of plak een link. Wat je binnenhaalt gaat door de Pipeline.
+
+# pt: Sincronizada
+# tr: Gesynchroniseerd
+t-31adee86 = Gesynchroniseerd
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Speel een nummer af of gebruik het menu ervan.
+t-27b000bd = Speel een nummer af of gebruik het menu ervan.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Titel, album, jaar en hoes. Er wordt niets geschreven voordat je opslaat.
+t-c5316bbf = Titel, album, jaar en hoes. Er wordt niets geschreven voordat je opslaat.
+
+# pt: Usar e gravar no arquivo
+# tr: Gebruiken en in het bestand schrijven
+t-bb1317c2 = Gebruiken en in het bestand schrijven
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Bekijk waar een nummer nog meer staat, op naam of link.
+t-f40f2c1d = Bekijk waar een nummer nog meer staat, op naam of link.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Hetzelfde nummer meer dan eens opgeslagen. Wat je weghaalt, gaat naar de prullenbak van de app.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Klik met de rechtermuisknop op een nummer of album om het hier neer
 # tr: Met verwerking
 t-ea5ee7b7 = Met verwerking
 
+# pt: Comparar as letras dos plugins
+# tr: Songteksten van de plug-ins vergelijken
+t-82268aa5 = Songteksten van de plug-ins vergelijken
+
 # pt: Conferir no Verificador
 # tr: Nakijken in Controle
 t-bbc55d88 = Nakijken in Controle
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Meer opties
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB heeft deze niet. Zet een .lrc-bestand met dezelfde naam naast het nummer en hij verschijnt hier, gesynchroniseerd.
 t-3caeccc2 = LRCLIB heeft deze niet. Zet een .lrc-bestand met dezelfde naam naast het nummer en hij verschijnt hier, gesynchroniseerd.
+
+# pt: Onde mais está
+# tr: Waar het nog meer staat
+t-807644f3 = Waar het nog meer staat
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: LRCLIB raadplegen, een open verzameling gesynchroniseerde songteksten.

@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pausa
 # tr: Spellistor
 t-3c235368 = Spellistor
 
+# pt: Plugins
+# tr: Tillägg
+t-847d7bcb = Tillägg
+
 # pt: Postas na fila
 # tr: Lagda i kön
 t-6220a706 = Lagda i kön
@@ -5352,10 +5356,6 @@ t-fec31eac = Mappar, kontroll, konvertering, metadata och kurering
 # tr: Platt
 t-a4c58c67 = Platt
 
-# pt: Plugins
-# tr: Tillägg
-t-847d7bcb = Tillägg
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
 t-a38598b2 = Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
@@ -5619,6 +5619,10 @@ t-33790b36 = Sparat i { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Var redan så: inget skrevs
 t-271da448 = Var redan så: inget skrevs
+
+# pt: Nada encontrado
+# tr: Inget hittades
+t-386b1912 = Inget hittades
 
 # pt: Número da faixa
 # tr: Spårnummer
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } installerat
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
 t-2e99a0b2 = Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
+
+# pt: Nome ou link
+# tr: Namn eller länk
+t-528e0e48 = Namn eller länk
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Begärt: följ det i Pipeline
+t-fdea283c = Begärt: följ det i Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Öppna Spelas nu
@@ -9845,6 +9857,10 @@ t-910cc5df = När kön är klar stängs appen
 # tr: Gäller bara den här kön. Appen stängs bara om allt har laddats ner och bearbetningen har stannat.
 t-4d364add = Gäller bara den här kön. Appen stängs bara om allt har laddats ner och bearbetningen har stannat.
 
+# pt: Antes: {a0}
+# tr: Tidigare: {a0}
+t-ffc034c3 = Tidigare: { $a0 }
+
 # pt: Editar informações
 # tr: Redigera information
 t-453c2f24 = Redigera information
@@ -9880,6 +9896,10 @@ t-eb377c7f = Ta bort omslaget
 # pt: Trocar a capa
 # tr: Byt omslag
 t-ffb34aac = Byt omslag
+
+# pt: Voltar ao que estava
+# tr: Återställ till det som var
+t-619633a4 = Återställ till det som var
 
 # pt: separe com ;
 # tr: avgränsa med ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = appens regel
 # pt: regra sua
 # tr: din regel
 t-8587a753 = din regel
+
+# pt: Abrir no navegador
+# tr: Öppna i webbläsaren
+t-d1956197 = Öppna i webbläsaren
+
+# pt: Abrir os plugins
+# tr: Öppna tillägg
+t-fc48c9d7 = Öppna tillägg
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Jämför varje tilläggs låttext med den nuvarande och behåll den bästa.
+t-ec9bd8cf = Jämför varje tilläggs låttext med den nuvarande och behåll den bästa.
+
+# pt: Copiar o link
+# tr: Kopiera länken
+t-f0330892 = Kopiera länken
+
+# pt: Dados
+# tr: Data
+t-3aa754d8 = Data
+
+# pt: Escolha uma faixa
+# tr: Välj en låt
+t-47c346b8 = Välj en låt
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Installera eller slå på ett i Inställningar, under Tillägg.
+t-44b4a529 = Installera eller slå på ett i Inställningar, under Tillägg.
+
+# pt: Letra atual
+# tr: Nuvarande låttext
+t-c2e93976 = Nuvarande låttext
+
+# pt: Músicas
+# tr: Låtar
+t-41af9026 = Låtar
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Inget aktivt tillägg hittade detta.
+t-47e4e7ce = Inget aktivt tillägg hittade detta.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Inget aktivt tillägg gör detta
+t-d9e778f3 = Inget aktivt tillägg gör detta
+
+# pt: Não deu certo
+# tr: Det gick inte
+t-bd5d2f05 = Det gick inte
+
+# pt: Perguntando aos plugins
+# tr: Frågar tilläggen
+t-c96e61ad = Frågar tilläggen
+
+# pt: Pode levar alguns segundos.
+# tr: Det kan ta några sekunder.
+t-84524be9 = Det kan ta några sekunder.
+
+# pt: Procurar
+# tr: Sök
+t-bf378159 = Sök
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Sök efter en låt eller klistra in en länk. Det du hämtar går genom Pipeline.
+t-deaecabe = Sök efter en låt eller klistra in en länk. Det du hämtar går genom Pipeline.
+
+# pt: Sincronizada
+# tr: Synkad
+t-31adee86 = Synkad
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Spela en låt eller använd dess meny.
+t-27b000bd = Spela en låt eller använd dess meny.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Titel, album, år och omslag. Inget skrivs förrän du sparar.
+t-c5316bbf = Titel, album, år och omslag. Inget skrivs förrän du sparar.
+
+# pt: Usar e gravar no arquivo
+# tr: Använd och skriv till filen
+t-bb1317c2 = Använd och skriv till filen
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Se var mer en låt finns, efter namn eller länk.
+t-f40f2c1d = Se var mer en låt finns, efter namn eller länk.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Samma låt sparad mer än en gång. Det du tar bort hamnar i appens papperskorg.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Högerklicka på en låt eller ett album för att lägga det här.
 # tr: Med bearbetning
 t-ea5ee7b7 = Med bearbetning
 
+# pt: Comparar as letras dos plugins
+# tr: Jämför tilläggens låttexter
+t-82268aa5 = Jämför tilläggens låttexter
+
 # pt: Conferir no Verificador
 # tr: Kontrollera i Granskaren
 t-bbc55d88 = Kontrollera i Granskaren
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Fler alternativ
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB har inte den här. Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
 t-3caeccc2 = LRCLIB har inte den här. Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
+
+# pt: Onde mais está
+# tr: Var mer den finns
+t-807644f3 = Var mer den finns
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Frågar LRCLIB, ett öppet arkiv med synkade texter.

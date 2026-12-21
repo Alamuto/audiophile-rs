@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pausar
 # tr: Playlists
 t-3c235368 = Playlists
 
+# pt: Plugins
+# tr: Plugins
+t-847d7bcb = Plugins
+
 # pt: Postas na fila
 # tr: Adicionadas à fila
 t-6220a706 = Adicionadas à fila
@@ -5352,10 +5356,6 @@ t-fec31eac = Pastas, verificação, conversão, metadados e curadoria
 # tr: Plano
 t-a4c58c67 = Plano
 
-# pt: Plugins
-# tr: Plugins
-t-847d7bcb = Plugins
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços à volta, se necessário)
 t-a38598b2 = Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços à volta, se necessário)
@@ -5619,6 +5619,10 @@ t-33790b36 = Gravado em { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Já estava assim: nada foi gravado
 t-271da448 = Já estava assim: nada foi gravado
+
+# pt: Nada encontrado
+# tr: Nada encontrado
+t-386b1912 = Nada encontrado
 
 # pt: Número da faixa
 # tr: Número da faixa
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } instalado
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: É um programa feito por outra pessoa e corre no seu computador com as suas permissões: instale-o só se confia em quem o fez.
 t-2e99a0b2 = É um programa feito por outra pessoa e corre no seu computador com as suas permissões: instale-o só se confia em quem o fez.
+
+# pt: Nome ou link
+# tr: Nome ou ligação
+t-528e0e48 = Nome ou ligação
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Pedido: acompanhe no Pipeline
+t-fdea283c = Pedido: acompanhe no Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Abrir A reproduzir
@@ -9845,6 +9857,10 @@ t-910cc5df = Quando a fila acabar, a aplicação fecha
 # tr: Vale só para esta fila. A aplicação só fecha se tudo tiver sido transferido e a esteira tiver parado.
 t-4d364add = Vale só para esta fila. A aplicação só fecha se tudo tiver sido transferido e a esteira tiver parado.
 
+# pt: Antes: {a0}
+# tr: Antes: {a0}
+t-ffc034c3 = Antes: { $a0 }
+
 # pt: Editar informações
 # tr: Editar informações
 t-453c2f24 = Editar informações
@@ -9880,6 +9896,10 @@ t-eb377c7f = Tirar a capa
 # pt: Trocar a capa
 # tr: Trocar a capa
 t-ffb34aac = Trocar a capa
+
+# pt: Voltar ao que estava
+# tr: Voltar ao que estava
+t-619633a4 = Voltar ao que estava
 
 # pt: separe com ;
 # tr: separe com ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = regra da aplicação
 # pt: regra sua
 # tr: regra sua
 t-8587a753 = regra sua
+
+# pt: Abrir no navegador
+# tr: Abrir no navegador
+t-d1956197 = Abrir no navegador
+
+# pt: Abrir os plugins
+# tr: Abrir os plugins
+t-fc48c9d7 = Abrir os plugins
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Compare a letra de cada plugin com a atual e fique com a melhor.
+t-ec9bd8cf = Compare a letra de cada plugin com a atual e fique com a melhor.
+
+# pt: Copiar o link
+# tr: Copiar a ligação
+t-f0330892 = Copiar a ligação
+
+# pt: Dados
+# tr: Dados
+t-3aa754d8 = Dados
+
+# pt: Escolha uma faixa
+# tr: Escolha uma faixa
+t-47c346b8 = Escolha uma faixa
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Instale ou ligue um em Definições, na secção Plugins.
+t-44b4a529 = Instale ou ligue um em Definições, na secção Plugins.
+
+# pt: Letra atual
+# tr: Letra atual
+t-c2e93976 = Letra atual
+
+# pt: Músicas
+# tr: Músicas
+t-41af9026 = Músicas
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Nenhum plugin ligado encontrou isto.
+t-47e4e7ce = Nenhum plugin ligado encontrou isto.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Nenhum plugin ligado faz isto
+t-d9e778f3 = Nenhum plugin ligado faz isto
+
+# pt: Não deu certo
+# tr: Não resultou
+t-bd5d2f05 = Não resultou
+
+# pt: Perguntando aos plugins
+# tr: A perguntar aos plugins
+t-c96e61ad = A perguntar aos plugins
+
+# pt: Pode levar alguns segundos.
+# tr: Pode demorar alguns segundos.
+t-84524be9 = Pode demorar alguns segundos.
+
+# pt: Procurar
+# tr: Procurar
+t-bf378159 = Procurar
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Procure uma música ou cole uma ligação. O que trouxer passa pelo Pipeline.
+t-deaecabe = Procure uma música ou cole uma ligação. O que trouxer passa pelo Pipeline.
+
+# pt: Sincronizada
+# tr: Sincronizada
+t-31adee86 = Sincronizada
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Toque uma música ou use o menu dela.
+t-27b000bd = Toque uma música ou use o menu dela.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Título, álbum, ano e capa. Nada é gravado antes de guardar.
+t-c5316bbf = Título, álbum, ano e capa. Nada é gravado antes de guardar.
+
+# pt: Usar e gravar no arquivo
+# tr: Usar e gravar no ficheiro
+t-bb1317c2 = Usar e gravar no ficheiro
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Veja onde mais está uma música, pelo nome ou pela ligação.
+t-f40f2c1d = Veja onde mais está uma música, pelo nome ou pela ligação.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: A mesma música guardada mais de uma vez. O que tirar vai para a reciclagem da aplicação.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Clique com o botão direito numa faixa ou álbum para o colocar aqu
 # tr: Com processamento
 t-ea5ee7b7 = Com processamento
 
+# pt: Comparar as letras dos plugins
+# tr: Comparar as letras dos plugins
+t-82268aa5 = Comparar as letras dos plugins
+
 # pt: Conferir no Verificador
 # tr: Conferir no Verificador
 t-bbc55d88 = Conferir no Verificador
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Mais opções
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: O LRCLIB não tem esta. Coloque um ficheiro .lrc com o mesmo nome junto à música e ela aparece aqui, sincronizada.
 t-3caeccc2 = O LRCLIB não tem esta. Coloque um ficheiro .lrc com o mesmo nome junto à música e ela aparece aqui, sincronizada.
+
+# pt: Onde mais está
+# tr: Onde mais está
+t-807644f3 = Onde mais está
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: A perguntar ao LRCLIB, um acervo aberto de letras sincronizadas.

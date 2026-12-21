@@ -15,6 +15,8 @@ use super::{Efeito, Plugin, Plugins, Tipo};
 use crate::Motor;
 
 const PRAZO_CURTO: Duration = Duration::from_secs(60);
+/// Resultados de cada plugin numa procura.
+const MAX_RESULTADOS: usize = 60;
 const PRAZO_BAIXAR: Duration = Duration::from_secs(6 * 3600);
 
 /// Pasta temporária que some no fim.
@@ -94,6 +96,18 @@ pub struct Achado {
     pub links: Vec<(String, String)>,
 }
 
+/// Uma música que um plugin achou por palavras.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Resultado {
+    pub titulo: String,
+    pub artista: String,
+    pub album: String,
+    /// Como o plugin escreve ("FLAC 24/96").
+    pub qualidade: String,
+    pub link: String,
+    pub plugin: String,
+}
+
 impl Plugins {
     /// Os ligados deste tipo que podem trabalhar aqui.
     pub fn ativos(&self, tipo: Tipo) -> Vec<Plugin> {
@@ -135,38 +149,130 @@ impl Plugins {
         Bancada::em(&self.raiz.join("tmp"))
     }
 
+    fn letra_de(&self, p: &Plugin, arquivo: &Path, cancelar: &AtomicBool) -> Option<String> {
+        let b = self.bancada().ok()?;
+        let copia = b.copia_de(arquivo).ok()?;
+        let t = Trabalho {
+            link: "",
+            arquivo: &copia,
+            saida: &b.0,
+            opcoes: &self.opcoes_de(p),
+            prazo: PRAZO_CURTO,
+        };
+        if let Err(e) = rodar(self, p, &t, cancelar, |_| {}) {
+            debug!(plugin = %p.ficha.id, erro = %e, "letra");
+            return None;
+        }
+        arquivos(&b.0)
+            .into_iter()
+            .filter(|f| com_extensao(f, &["lrc", "txt"]))
+            .find_map(|f| std::fs::read_to_string(f).ok())
+            .filter(|t| !t.trim().is_empty())
+            .inspect(|_| info!(plugin = %p.ficha.id, "letra por plugin"))
+    }
+
     /// A letra (texto do `.lrc` ou simples) pelo primeiro plugin que a trouxer.
     pub fn letra(&self, arquivo: &Path, cancelar: &AtomicBool) -> Option<String> {
-        for p in self.ativos(Tipo::Letras) {
-            let achou = || -> Option<String> {
-                let b = self.bancada().ok()?;
-                let copia = b.copia_de(arquivo).ok()?;
-                let t = Trabalho {
-                    link: "",
-                    arquivo: &copia,
-                    saida: &b.0,
-                    opcoes: &self.opcoes_de(&p),
-                    prazo: PRAZO_CURTO,
-                };
-                if let Err(e) = rodar(self, &p, &t, cancelar, |_| {}) {
-                    debug!(plugin = %p.ficha.id, erro = %e, "letra");
-                    return None;
-                }
-                arquivos(&b.0)
-                    .into_iter()
-                    .filter(|f| com_extensao(f, &["lrc", "txt"]))
-                    .find_map(|f| std::fs::read_to_string(f).ok())
-                    .filter(|t| !t.trim().is_empty())
-            };
-            if let Some(l) = achou() {
-                info!(plugin = %p.ficha.id, "letra por plugin");
-                return Some(l);
-            }
+        self.ativos(Tipo::Letras)
+            .into_iter()
+            .take_while(|_| !cancelar.load(Ordering::Relaxed))
+            .find_map(|p| self.letra_de(&p, arquivo, cancelar))
+    }
+
+    /// A letra de cada plugin que a tiver: (nome do plugin, texto).
+    pub fn letras(&self, arquivo: &Path, cancelar: &AtomicBool) -> Vec<(String, String)> {
+        self.ativos(Tipo::Letras)
+            .into_iter()
+            .take_while(|_| !cancelar.load(Ordering::Relaxed))
+            .filter_map(|p| Some((p.ficha.nome.clone(), self.letra_de(&p, arquivo, cancelar)?)))
+            .collect()
+    }
+
+    /// Procura por palavras em todos os plugins de baixar que sabem procurar. Quem não sabe listar entra com um
+    /// resultado só: a própria procura. O erro só volta se ninguém respondeu.
+    pub fn procurar(&self, q: &str, cancelar: &AtomicBool) -> Result<Vec<Resultado>, ErroRodar> {
+        let regras = self.regras().0;
+        let (mut v, mut erro, mut foi) = (Vec::new(), None, false);
+        for mut p in self.ativos(Tipo::Baixar) {
+            let Some(m) = p.ficha.busca.clone() else { continue };
             if cancelar.load(Ordering::Relaxed) {
-                return None;
+                return Err(ErroRodar::Cancelado);
+            }
+            let link = core_meta::links::com_consulta(&m, q);
+            let nome = p.ficha.nome.clone();
+            if let Err(e) = pode(&regras, &p, &link) {
+                erro = Some(e);
+                continue;
+            }
+            let Some(lista) = p.ficha.lista.take() else {
+                foi = true;
+                v.push(Resultado {
+                    titulo: q.to_owned(),
+                    link,
+                    plugin: nome,
+                    ..Default::default()
+                });
+                continue;
+            };
+            p.ficha.args = lista;
+            let b = self.bancada().map_err(|e| ErroRodar::Falhou(e.to_string()))?;
+            let t = Trabalho {
+                link: &link,
+                arquivo: Path::new(""),
+                saida: &b.0,
+                opcoes: &self.opcoes_de(&p),
+                prazo: PRAZO_CURTO,
+            };
+            let mut deste: Vec<Resultado> = Vec::new();
+            match rodar(self, &p, &t, cancelar, |a| {
+                if let Aviso::Resultado(r) = a
+                    && deste.len() < MAX_RESULTADOS
+                {
+                    deste.push(Resultado {
+                        plugin: nome.clone(),
+                        ..r.clone()
+                    });
+                }
+            }) {
+                Ok(_) => foi = true,
+                Err(ErroRodar::Cancelado) => return Err(ErroRodar::Cancelado),
+                Err(e) => erro = Some(e),
+            }
+            // o que as regras recusam nem aparece
+            v.extend(deste.into_iter().filter(|r| pode(&regras, &p, &r.link).is_ok()));
+        }
+        match erro {
+            Some(e) if !foi && v.is_empty() => Err(e),
+            _ => Ok(v),
+        }
+    }
+
+    /// Onde mais está uma música, pelo nome: os links públicos dela e o que os plugins de links dizem deles.
+    pub fn onde_mais(&self, consulta: &str, cancelar: &AtomicBool) -> Result<Achado, ErroRodar> {
+        use super::fonte::{Internet, Onde};
+        self.juntar_lugares(Internet.links(consulta, true), cancelar)
+    }
+
+    fn juntar_lugares(&self, achados: Vec<String>, cancelar: &AtomicBool) -> Result<Achado, ErroRodar> {
+        let mut r = Achado::default();
+        for l in &achados {
+            match self.links(l, cancelar) {
+                Ok(a) => {
+                    r = a;
+                    break;
+                }
+                Err(ErroRodar::Cancelado) => return Err(ErroRodar::Cancelado),
+                Err(e) => debug!(erro = %e, "links"),
             }
         }
-        None
+        for l in achados {
+            if !r.links.iter().any(|(_, x)| *x == l)
+                && let Some(s) = super::regras::site_do_link(&l)
+            {
+                r.links.push((s, l));
+            }
+        }
+        Ok(r)
     }
 
     /// Roda um plugin de dados numa cópia e entrega a cópia já com as etiquetas dele a `ler`.
@@ -331,6 +437,40 @@ mod testes {
         // desligado, não roda
         c.ligar("l", false).unwrap();
         assert!(c.letra(&m, &nao).is_none());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[cfg(windows)]
+    const LISTA: &str = "@echo off\r\necho @audiophile {\"event\":\"result\",\"title\":\"Sol\",\"quality\":\"FLAC\",\"url\":\"https://rede.example/1\"}\r\necho @audiophile {\"event\":\"result\",\"title\":\"Lua\",\"url\":\"https://loja.example/2\"}\r\n";
+    #[cfg(unix)]
+    const LISTA: &str = "#!/bin/sh\necho '@audiophile {\"event\":\"result\",\"title\":\"Sol\",\"quality\":\"FLAC\",\"url\":\"https://rede.example/1\"}'\necho '@audiophile {\"event\":\"result\",\"title\":\"Lua\",\"url\":\"https://loja.example/2\"}'\n";
+
+    #[test]
+    fn a_procura_lista_e_tira_o_link_de_que_o_plugin_nao_cuida() {
+        let (d, c) = casa("procura");
+        let mut f = ficha("r", Tipo::Baixar, &["{url}"]);
+        f.busca = Some("https://rede.example/s?q={query}".into());
+        f.lista = Some(vec!["--listar".into(), "{url}".into()]);
+        instalar(&c, &f, LISTA);
+        let nao = AtomicBool::new(false);
+        let r = c.procurar("sol", &nao).unwrap();
+        assert_eq!(r.len(), 1);
+        assert_eq!((r[0].titulo.as_str(), r[0].qualidade.as_str()), ("Sol", "FLAC"));
+        assert_eq!(r[0].plugin, f.nome);
+        // sem saber listar: um resultado só, a própria procura
+        f.lista = None;
+        instalar(&c, &f, LISTA);
+        let r = c.procurar("sol", &nao).unwrap();
+        assert_eq!(r[0].link, "https://rede.example/s?q=sol");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn os_lugares_de_uma_musica_valem_mesmo_sem_plugin_que_os_conheca() {
+        let (d, c) = casa("lugares");
+        let l = "https://rede.example/1".to_owned();
+        let r = c.juntar_lugares(vec![l.clone()], &AtomicBool::new(false)).unwrap();
+        assert_eq!(r.links, [("rede.example".to_owned(), l)]);
         let _ = std::fs::remove_dir_all(&d);
     }
 

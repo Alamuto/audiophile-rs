@@ -1614,6 +1614,22 @@ impl Casca {
                     true,
                     false,
                 ));
+                use crate::procurar_ui::AcaoProcurar;
+                let casa = self.motor.plugins();
+                if !casa.ativos(engine::plugins::Tipo::Letras).is_empty() {
+                    extras.push(item(
+                        "plug",
+                        tr!("Comparar as letras dos plugins").into(),
+                        Acao::Procurar(AcaoProcurar::Letras(c.clone())),
+                    ));
+                }
+                if !casa.ativos(engine::plugins::Tipo::Links).is_empty() {
+                    extras.push(item(
+                        "link",
+                        tr!("Onde mais está").into(),
+                        Acao::Procurar(AcaoProcurar::OndeMais(c.clone())),
+                    ));
+                }
                 if self.motor.letra_online(&c).is_some_and(|g| g.achou && !g.instrumental) {
                     extras.push(item(
                         "file-text",

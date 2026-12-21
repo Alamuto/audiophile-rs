@@ -70,6 +70,9 @@ pub struct Ficha {
     /// Extensão nossa: um endereço com `{query}` para o plugin que sabe procurar por palavras.
     #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
     pub busca: Option<String>,
+    /// Extensão nossa: os argumentos para só listar o que `search` achou, um evento `result` por música.
+    #[serde(rename = "list", default, skip_serializing_if = "Option::is_none")]
+    pub lista: Option<Vec<String>>,
     #[serde(default)]
     pub sha256: Option<BTreeMap<String, String>>,
 }
@@ -116,6 +119,12 @@ impl Ficha {
             .is_some_and(|b| !b.starts_with("https://") || !b.contains("{query}"))
         {
             return Err("extension.json: a busca precisa ser um endereço https com {query}".into());
+        }
+        if f.lista
+            .as_ref()
+            .is_some_and(|l| f.busca.is_none() || !l.iter().any(|a| a.contains("{url}")))
+        {
+            return Err("extension.json: a lista precisa de search e de {url} nos argumentos".into());
         }
         if f.executavel.values().any(|p| !caminho_seguro(p)) {
             return Err("extension.json: o programa precisa ficar dentro do pacote".into());

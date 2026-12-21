@@ -22,6 +22,14 @@ impl Casca {
         let feitos = e.feitos.as_ref().map(|f| f.load(Ordering::Relaxed));
         let (tem_capa, capa) = (e.capa.is_some(), e.capa.clone());
         let campos = e.campos.clone();
+        // o que mudou, com o valor do arquivo: um clique volta
+        let mudados: std::collections::BTreeMap<_, String> = campos
+            .iter()
+            .filter_map(|(c, ent)| {
+                let antes = e.antes.get(c)?.as_ref()?;
+                (!lendo && ent.read(cx).value().as_ref() != antes.as_str()).then(|| (*c, antes.clone()))
+            })
+            .collect();
         let nome = e.caminhos[0]
             .file_name()
             .map(|x| x.to_string_lossy().into_owned())
@@ -148,7 +156,25 @@ impl Casca {
                     .flex()
                     .justify_between()
                 }))
-                .child(self.campo(ent, None, v).flex_none().w_full());
+                .child(self.campo(ent, None, v).flex_none().w_full())
+                .when_some(mudados.get(c).cloned(), |d, antes| {
+                    let c = *c;
+                    let era = if antes.is_empty() { "—".to_owned() } else { antes };
+                    d.child(
+                        tipo(div(), t().tipo.caption)
+                            .id(SharedString::from(format!("ed_voltar_{c:?}")))
+                            .pt(px(4.0))
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .cursor_pointer()
+                            .text_color(v.ac())
+                            .botao_a11y(tr!("Voltar ao que estava"))
+                            .child(ico("rotate-ccw", 12.0, v.ac()))
+                            .child(div().min_w_0().truncate().child(trf!("Antes: {a0}", a0 = era)))
+                            .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoEditor::Voltar(c)), w, cx))),
+                    )
+                });
             let curto = matches!(c, Campo::Data | Campo::Genero | Campo::Faixa | Campo::Disco);
             if curto {
                 dupla = match dupla.take() {

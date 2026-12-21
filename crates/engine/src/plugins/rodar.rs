@@ -29,6 +29,8 @@ pub enum Aviso {
     Salvo(PathBuf),
     /// serviço e link
     Links(Vec<(String, String)>),
+    /// uma música que a procura achou
+    Resultado(super::usar::Resultado),
     Erro(String),
     Registro(String),
 }
@@ -63,6 +65,16 @@ pub fn ler_linha(linha: &str) -> Aviso {
                 .filter(|(_, l)| l.starts_with("https://"))
                 .collect(),
         ),
+        "result" if t("url").starts_with("https://") && !t("title").is_empty() => {
+            Aviso::Resultado(super::usar::Resultado {
+                titulo: t("title"),
+                artista: t("artist"),
+                album: t("album"),
+                qualidade: t("quality"),
+                link: t("url"),
+                plugin: String::new(),
+            })
+        }
         "error" => Aviso::Erro(t("message")),
         _ => solta(),
     }

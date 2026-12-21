@@ -4612,6 +4612,10 @@ t-dc1d8f69 = توقف
 # tr: لیست‌های پخش
 t-3c235368 = لیست‌های پخش
 
+# pt: Plugins
+# tr: افزونه‌ها
+t-847d7bcb = افزونه‌ها
+
 # pt: Postas na fila
 # tr: به صف اضافه شد
 t-6220a706 = به صف اضافه شد
@@ -5352,10 +5356,6 @@ t-fec31eac = پوشه‌ها، بررسی، تبدیل، فراداده و گز�
 # tr: تخت
 t-a4c58c67 = تخت
 
-# pt: Plugins
-# tr: افزونه‌ها
-t-847d7bcb = افزونه‌ها
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: مثلاً: feat.  ·  ft.  ·  &  ·  ;  (در صورت نیاز با فاصله دو طرف)
 t-a38598b2 = مثلاً: feat.  ·  ft.  ·  &  ·  ;  (در صورت نیاز با فاصله دو طرف)
@@ -5619,6 +5619,10 @@ t-33790b36 = در { $a0 } ذخیره شد
 # pt: Já estava assim: nada foi gravado
 # tr: از پیش همین بود: چیزی نوشته نشد
 t-271da448 = از پیش همین بود: چیزی نوشته نشد
+
+# pt: Nada encontrado
+# tr: چیزی پیدا نشد
+t-386b1912 = چیزی پیدا نشد
 
 # pt: Número da faixa
 # tr: شمارهٔ قطعه
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } نصب شد
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: این برنامه را شخص دیگری ساخته و با دسترسی‌های شما روی رایانه‌تان اجرا می‌شود: تنها اگر به سازنده اعتماد دارید نصبش کنید.
 t-2e99a0b2 = این برنامه را شخص دیگری ساخته و با دسترسی‌های شما روی رایانه‌تان اجرا می‌شود: تنها اگر به سازنده اعتماد دارید نصبش کنید.
+
+# pt: Nome ou link
+# tr: نام یا پیوند
+t-528e0e48 = نام یا پیوند
+
+# pt: Pedido: acompanhe na Esteira
+# tr: درخواست شد: در خط پردازش دنبال کنید
+t-fdea283c = درخواست شد: در خط پردازش دنبال کنید
 
 # pt: Abrir Tocando agora
 # tr: باز کردن «در حال پخش»
@@ -9845,6 +9857,10 @@ t-910cc5df = وقتی صف پایان یافت، برنامه بسته می‌ش
 # tr: تنها برای همین صف. برنامه فقط وقتی بسته می‌شود که همه چیز بارگیری شده و پردازش ایستاده باشد.
 t-4d364add = تنها برای همین صف. برنامه فقط وقتی بسته می‌شود که همه چیز بارگیری شده و پردازش ایستاده باشد.
 
+# pt: Antes: {a0}
+# tr: قبل: {a0}
+t-ffc034c3 = قبل: { $a0 }
+
 # pt: Editar informações
 # tr: ویرایش اطلاعات
 t-453c2f24 = ویرایش اطلاعات
@@ -9880,6 +9896,10 @@ t-eb377c7f = برداشتن جلد
 # pt: Trocar a capa
 # tr: تغییر جلد
 t-ffb34aac = تغییر جلد
+
+# pt: Voltar ao que estava
+# tr: بازگشت به حالت قبل
+t-619633a4 = بازگشت به حالت قبل
 
 # pt: separe com ;
 # tr: با ; جدا کنید
@@ -11428,6 +11448,90 @@ t-85dc7d82 = قانون برنامه
 # pt: regra sua
 # tr: قانون شما
 t-8587a753 = قانون شما
+
+# pt: Abrir no navegador
+# tr: باز کردن در مرورگر
+t-d1956197 = باز کردن در مرورگر
+
+# pt: Abrir os plugins
+# tr: باز کردن افزونه‌ها
+t-fc48c9d7 = باز کردن افزونه‌ها
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: متن هر افزونه را با متن فعلی مقایسه کنید و بهترین را نگه دارید.
+t-ec9bd8cf = متن هر افزونه را با متن فعلی مقایسه کنید و بهترین را نگه دارید.
+
+# pt: Copiar o link
+# tr: کپی پیوند
+t-f0330892 = کپی پیوند
+
+# pt: Dados
+# tr: داده‌ها
+t-3aa754d8 = داده‌ها
+
+# pt: Escolha uma faixa
+# tr: یک آهنگ انتخاب کنید
+t-47c346b8 = یک آهنگ انتخاب کنید
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: در تنظیمات، بخش افزونه‌ها، یکی را نصب یا روشن کنید.
+t-44b4a529 = در تنظیمات، بخش افزونه‌ها، یکی را نصب یا روشن کنید.
+
+# pt: Letra atual
+# tr: متن فعلی
+t-c2e93976 = متن فعلی
+
+# pt: Músicas
+# tr: آهنگ‌ها
+t-41af9026 = آهنگ‌ها
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: هیچ افزونهٔ روشنی این را پیدا نکرد.
+t-47e4e7ce = هیچ افزونهٔ روشنی این را پیدا نکرد.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: هیچ افزونهٔ روشنی این کار را نمی‌کند
+t-d9e778f3 = هیچ افزونهٔ روشنی این کار را نمی‌کند
+
+# pt: Não deu certo
+# tr: انجام نشد
+t-bd5d2f05 = انجام نشد
+
+# pt: Perguntando aos plugins
+# tr: در حال پرسیدن از افزونه‌ها
+t-c96e61ad = در حال پرسیدن از افزونه‌ها
+
+# pt: Pode levar alguns segundos.
+# tr: ممکن است چند ثانیه طول بکشد.
+t-84524be9 = ممکن است چند ثانیه طول بکشد.
+
+# pt: Procurar
+# tr: جستجو
+t-bf378159 = جستجو
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: آهنگی را جستجو کنید یا پیوندی بچسبانید. آنچه بیاورید از خط پردازش می‌گذرد.
+t-deaecabe = آهنگی را جستجو کنید یا پیوندی بچسبانید. آنچه بیاورید از خط پردازش می‌گذرد.
+
+# pt: Sincronizada
+# tr: هماهنگ
+t-31adee86 = هماهنگ
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: آهنگی پخش کنید یا از منوی آن استفاده کنید.
+t-27b000bd = آهنگی پخش کنید یا از منوی آن استفاده کنید.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: عنوان، آلبوم، سال و جلد. تا ذخیره نکنید چیزی نوشته نمی‌شود.
+t-c5316bbf = عنوان، آلبوم، سال و جلد. تا ذخیره نکنید چیزی نوشته نمی‌شود.
+
+# pt: Usar e gravar no arquivo
+# tr: استفاده و نوشتن در فایل
+t-bb1317c2 = استفاده و نوشتن در فایل
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: ببینید یک آهنگ دیگر کجا هست، با نام یا پیوند.
+t-f40f2c1d = ببینید یک آهنگ دیگر کجا هست، با نام یا پیوند.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: یک آهنگ که بیش از یک بار ذخیره شده. آنچه بردارید به سطل زبالهٔ برنامه می‌رود.
@@ -13817,6 +13921,10 @@ t-ff75b175 = روی یک آهنگ یا آلبوم کلیک راست کنید ت�
 # tr: با پردازش
 t-ea5ee7b7 = با پردازش
 
+# pt: Comparar as letras dos plugins
+# tr: مقایسهٔ متن افزونه‌ها
+t-82268aa5 = مقایسهٔ متن افزونه‌ها
+
 # pt: Conferir no Verificador
 # tr: بررسی در بررسی‌کننده
 t-bbc55d88 = بررسی در بررسی‌کننده
@@ -13860,6 +13968,10 @@ t-e0a98dcc = گزینه‌های بیشتر
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB این را ندارد. یک فایل .lrc با همان نام کنار آهنگ بگذارید تا اینجا، همگام‌شده، نمایش داده شود.
 t-3caeccc2 = LRCLIB این را ندارد. یک فایل .lrc با همان نام کنار آهنگ بگذارید تا اینجا، همگام‌شده، نمایش داده شود.
+
+# pt: Onde mais está
+# tr: دیگر کجا هست
+t-807644f3 = دیگر کجا هست
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: در حال پرسش از LRCLIB، مجموعهٔ باز متن‌های همگام‌شده.

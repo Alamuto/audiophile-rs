@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pause
 # tr: Playlists
 t-3c235368 = Playlists
 
+# pt: Plugins
+# tr: Plugins
+t-847d7bcb = Plugins
+
 # pt: Postas na fila
 # tr: Zur Warteschlange hinzugefügt
 t-6220a706 = Zur Warteschlange hinzugefügt
@@ -5352,10 +5356,6 @@ t-fec31eac = Ordner, Prüfung, Konvertierung, Metadaten und Kuratierung
 # tr: Flach
 t-a4c58c67 = Flach
 
-# pt: Plugins
-# tr: Plugins
-t-847d7bcb = Plugins
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Zum Beispiel: feat.  ·  ft.  ·  &  ·  ;  (bei Bedarf mit Leerzeichen drumherum)
 t-a38598b2 = Zum Beispiel: feat.  ·  ft.  ·  &  ·  ;  (bei Bedarf mit Leerzeichen drumherum)
@@ -5619,6 +5619,10 @@ t-33790b36 = Gespeichert unter { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: War schon so: nichts wurde geschrieben
 t-271da448 = War schon so: nichts wurde geschrieben
+
+# pt: Nada encontrado
+# tr: Nichts gefunden
+t-386b1912 = Nichts gefunden
 
 # pt: Número da faixa
 # tr: Titelnummer
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } installiert
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Das Programm stammt von jemand anderem und läuft mit deinen Rechten auf deinem Computer: Installiere es nur, wenn du der Quelle vertraust.
 t-2e99a0b2 = Das Programm stammt von jemand anderem und läuft mit deinen Rechten auf deinem Computer: Installiere es nur, wenn du der Quelle vertraust.
+
+# pt: Nome ou link
+# tr: Name oder Link
+t-528e0e48 = Name oder Link
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Angefordert: in der Pipeline verfolgen
+t-fdea283c = Angefordert: in der Pipeline verfolgen
 
 # pt: Abrir Tocando agora
 # tr: Wiedergabe öffnen
@@ -9845,6 +9857,10 @@ t-910cc5df = Wenn die Warteschlange fertig ist, schließt die App
 # tr: Gilt nur für diese Warteschlange. Die App schließt nur, wenn alles geladen ist und die Verarbeitung steht.
 t-4d364add = Gilt nur für diese Warteschlange. Die App schließt nur, wenn alles geladen ist und die Verarbeitung steht.
 
+# pt: Antes: {a0}
+# tr: Vorher: {a0}
+t-ffc034c3 = Vorher: { $a0 }
+
 # pt: Editar informações
 # tr: Informationen bearbeiten
 t-453c2f24 = Informationen bearbeiten
@@ -9880,6 +9896,10 @@ t-eb377c7f = Cover entfernen
 # pt: Trocar a capa
 # tr: Cover ändern
 t-ffb34aac = Cover ändern
+
+# pt: Voltar ao que estava
+# tr: Zurück zum vorherigen Wert
+t-619633a4 = Zurück zum vorherigen Wert
 
 # pt: separe com ;
 # tr: mit ; trennen
@@ -11428,6 +11448,90 @@ t-85dc7d82 = Regel der App
 # pt: regra sua
 # tr: deine Regel
 t-8587a753 = deine Regel
+
+# pt: Abrir no navegador
+# tr: Im Browser öffnen
+t-d1956197 = Im Browser öffnen
+
+# pt: Abrir os plugins
+# tr: Plugins öffnen
+t-fc48c9d7 = Plugins öffnen
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Vergleiche den Songtext jedes Plugins mit dem aktuellen und behalte den besten.
+t-ec9bd8cf = Vergleiche den Songtext jedes Plugins mit dem aktuellen und behalte den besten.
+
+# pt: Copiar o link
+# tr: Link kopieren
+t-f0330892 = Link kopieren
+
+# pt: Dados
+# tr: Daten
+t-3aa754d8 = Daten
+
+# pt: Escolha uma faixa
+# tr: Wähle einen Titel
+t-47c346b8 = Wähle einen Titel
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Installiere oder aktiviere eins in den Einstellungen unter Plugins.
+t-44b4a529 = Installiere oder aktiviere eins in den Einstellungen unter Plugins.
+
+# pt: Letra atual
+# tr: Aktueller Songtext
+t-c2e93976 = Aktueller Songtext
+
+# pt: Músicas
+# tr: Songs
+t-41af9026 = Songs
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Kein aktives Plugin hat das gefunden.
+t-47e4e7ce = Kein aktives Plugin hat das gefunden.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Kein aktives Plugin kann das
+t-d9e778f3 = Kein aktives Plugin kann das
+
+# pt: Não deu certo
+# tr: Das hat nicht geklappt
+t-bd5d2f05 = Das hat nicht geklappt
+
+# pt: Perguntando aos plugins
+# tr: Plugins werden gefragt
+t-c96e61ad = Plugins werden gefragt
+
+# pt: Pode levar alguns segundos.
+# tr: Das kann ein paar Sekunden dauern.
+t-84524be9 = Das kann ein paar Sekunden dauern.
+
+# pt: Procurar
+# tr: Suchen
+t-bf378159 = Suchen
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Suche einen Song oder füge einen Link ein. Was du holst, läuft durch die Pipeline.
+t-deaecabe = Suche einen Song oder füge einen Link ein. Was du holst, läuft durch die Pipeline.
+
+# pt: Sincronizada
+# tr: Synchronisiert
+t-31adee86 = Synchronisiert
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Spiele einen Song oder nutze sein Menü.
+t-27b000bd = Spiele einen Song oder nutze sein Menü.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Titel, Album, Jahr und Cover. Nichts wird geschrieben, bevor du speicherst.
+t-c5316bbf = Titel, Album, Jahr und Cover. Nichts wird geschrieben, bevor du speicherst.
+
+# pt: Usar e gravar no arquivo
+# tr: Verwenden und in die Datei schreiben
+t-bb1317c2 = Verwenden und in die Datei schreiben
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Sieh, wo es einen Song noch gibt, per Name oder Link.
+t-f40f2c1d = Sieh, wo es einen Song noch gibt, per Name oder Link.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Derselbe Titel mehrfach gespeichert. Was du entfernst, kommt in den Papierkorb der App.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Klicke mit der rechten Maustaste auf einen Titel oder ein Album, um
 # tr: Mit Verarbeitung
 t-ea5ee7b7 = Mit Verarbeitung
 
+# pt: Comparar as letras dos plugins
+# tr: Songtexte der Plugins vergleichen
+t-82268aa5 = Songtexte der Plugins vergleichen
+
 # pt: Conferir no Verificador
 # tr: Im Prüfer prüfen
 t-bbc55d88 = Im Prüfer prüfen
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Weitere Optionen
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB hat das nicht. Lege eine .lrc-Datei mit demselben Namen neben den Song, dann erscheint er hier, synchronisiert.
 t-3caeccc2 = LRCLIB hat das nicht. Lege eine .lrc-Datei mit demselben Namen neben den Song, dann erscheint er hier, synchronisiert.
+
+# pt: Onde mais está
+# tr: Wo es ihn noch gibt
+t-807644f3 = Wo es ihn noch gibt
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Frage LRCLIB ab, eine offene Sammlung synchronisierter Texte.

@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Пауза
 # tr: Плейлисти
 t-3c235368 = Плейлисти
 
+# pt: Plugins
+# tr: Приставки
+t-847d7bcb = Приставки
+
 # pt: Postas na fila
 # tr: Добавени в опашката
 t-6220a706 = Добавени в опашката
@@ -5352,10 +5356,6 @@ t-fec31eac = Папки, проверка, конвертиране, метад�
 # tr: Плоска
 t-a4c58c67 = Плоска
 
-# pt: Plugins
-# tr: Приставки
-t-847d7bcb = Приставки
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Например: feat.  ·  ft.  ·  &  ·  ;  (с интервали около тях, ако е нужно)
 t-a38598b2 = Например: feat.  ·  ft.  ·  &  ·  ;  (с интервали около тях, ако е нужно)
@@ -5619,6 +5619,10 @@ t-33790b36 = Записано в { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Вече беше така: нищо не е записано
 t-271da448 = Вече беше така: нищо не е записано
+
+# pt: Nada encontrado
+# tr: Нищо не е намерено
+t-386b1912 = Нищо не е намерено
 
 # pt: Número da faixa
 # tr: Номер на песента
@@ -6940,6 +6944,14 @@ t-792a934b = Инсталирано: { $nome }
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Това е програма, направена от друг човек, и работи на компютъра ти с твоите права: инсталирай я само ако вярваш на автора.
 t-2e99a0b2 = Това е програма, направена от друг човек, и работи на компютъра ти с твоите права: инсталирай я само ако вярваш на автора.
+
+# pt: Nome ou link
+# tr: Име или връзка
+t-528e0e48 = Име или връзка
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Заявено: следете в Конвейера
+t-fdea283c = Заявено: следете в Конвейера
 
 # pt: Abrir Tocando agora
 # tr: Отвори „Сега свири“
@@ -9845,6 +9857,10 @@ t-910cc5df = Когато опашката свърши, приложениет�
 # tr: Важи само за тази опашка. Приложението се затваря само ако всичко е свалено и обработката е спряла.
 t-4d364add = Важи само за тази опашка. Приложението се затваря само ако всичко е свалено и обработката е спряла.
 
+# pt: Antes: {a0}
+# tr: Преди: {a0}
+t-ffc034c3 = Преди: { $a0 }
+
 # pt: Editar informações
 # tr: Редактирай сведенията
 t-453c2f24 = Редактирай сведенията
@@ -9880,6 +9896,10 @@ t-eb377c7f = Махни обложката
 # pt: Trocar a capa
 # tr: Смени обложката
 t-ffb34aac = Смени обложката
+
+# pt: Voltar ao que estava
+# tr: Върни както беше
+t-619633a4 = Върни както беше
 
 # pt: separe com ;
 # tr: разделяй с ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = правило на приложението
 # pt: regra sua
 # tr: твое правило
 t-8587a753 = твое правило
+
+# pt: Abrir no navegador
+# tr: Отвори в браузъра
+t-d1956197 = Отвори в браузъра
+
+# pt: Abrir os plugins
+# tr: Отвори приставките
+t-fc48c9d7 = Отвори приставките
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Сравнете текста от всяка приставка с текущия и запазете най-добрия.
+t-ec9bd8cf = Сравнете текста от всяка приставка с текущия и запазете най-добрия.
+
+# pt: Copiar o link
+# tr: Копирай връзката
+t-f0330892 = Копирай връзката
+
+# pt: Dados
+# tr: Данни
+t-3aa754d8 = Данни
+
+# pt: Escolha uma faixa
+# tr: Изберете песен
+t-47c346b8 = Изберете песен
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Инсталирайте или включете приставка в Настройки, в раздел Приставки.
+t-44b4a529 = Инсталирайте или включете приставка в Настройки, в раздел Приставки.
+
+# pt: Letra atual
+# tr: Текущ текст
+t-c2e93976 = Текущ текст
+
+# pt: Músicas
+# tr: Песни
+t-41af9026 = Песни
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Никоя включена приставка не намери това.
+t-47e4e7ce = Никоя включена приставка не намери това.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Никоя включена приставка не прави това
+t-d9e778f3 = Никоя включена приставка не прави това
+
+# pt: Não deu certo
+# tr: Не се получи
+t-bd5d2f05 = Не се получи
+
+# pt: Perguntando aos plugins
+# tr: Питаме приставките
+t-c96e61ad = Питаме приставките
+
+# pt: Pode levar alguns segundos.
+# tr: Може да отнеме няколко секунди.
+t-84524be9 = Може да отнеме няколко секунди.
+
+# pt: Procurar
+# tr: Търси
+t-bf378159 = Търси
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Потърсете песен или поставете връзка. Това, което донесете, минава през Конвейера.
+t-deaecabe = Потърсете песен или поставете връзка. Това, което донесете, минава през Конвейера.
+
+# pt: Sincronizada
+# tr: Синхронизиран
+t-31adee86 = Синхронизиран
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Пуснете песен или използвайте менюто ѝ.
+t-27b000bd = Пуснете песен или използвайте менюто ѝ.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Заглавие, албум, година и обложка. Нищо не се записва, преди да запазите.
+t-c5316bbf = Заглавие, албум, година и обложка. Нищо не се записва, преди да запазите.
+
+# pt: Usar e gravar no arquivo
+# tr: Използвай и запиши във файла
+t-bb1317c2 = Използвай и запиши във файла
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Вижте къде още има песен, по име или по връзка.
+t-f40f2c1d = Вижте къде още има песен, по име или по връзка.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Една и съща песен, запазена повече от веднъж. Премахнатото отива в кошчето на приложението.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Щракнете с десния бутон върху песен �
 # tr: С обработка
 t-ea5ee7b7 = С обработка
 
+# pt: Comparar as letras dos plugins
+# tr: Сравни текстовете от приставките
+t-82268aa5 = Сравни текстовете от приставките
+
 # pt: Conferir no Verificador
 # tr: Провери в Проверка
 t-bbc55d88 = Провери в Проверка
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Още опции
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB няма това. Сложете файл .lrc със същото име до песента и тя ще се показва тук, синхронизирана.
 t-3caeccc2 = LRCLIB няма това. Сложете файл .lrc със същото име до песента и тя ще се показва тук, синхронизирана.
+
+# pt: Onde mais está
+# tr: Къде още я има
+t-807644f3 = Къде още я има
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Търсим в LRCLIB, отворена колекция от синхронизирани текстове.

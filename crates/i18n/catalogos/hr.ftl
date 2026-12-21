@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Pauziraj
 # tr: Playliste
 t-3c235368 = Playliste
 
+# pt: Plugins
+# tr: Dodaci
+t-847d7bcb = Dodaci
+
 # pt: Postas na fila
 # tr: Stavljeno u red čekanja
 t-6220a706 = Stavljeno u red čekanja
@@ -5352,10 +5356,6 @@ t-fec31eac = Mape, provjera, pretvorba, metapodaci i kuracija
 # tr: Ravno
 t-a4c58c67 = Ravno
 
-# pt: Plugins
-# tr: Dodaci
-t-847d7bcb = Dodaci
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Na primjer: feat.  ·  ft.  ·  &  ·  ;  (s razmacima oko njih, ako treba)
 t-a38598b2 = Na primjer: feat.  ·  ft.  ·  &  ·  ;  (s razmacima oko njih, ako treba)
@@ -5619,6 +5619,10 @@ t-33790b36 = Spremljeno u { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Već je bilo tako: ništa nije zapisano
 t-271da448 = Već je bilo tako: ništa nije zapisano
+
+# pt: Nada encontrado
+# tr: Ništa nije pronađeno
+t-386b1912 = Ništa nije pronađeno
 
 # pt: Número da faixa
 # tr: Broj pjesme
@@ -6940,6 +6944,14 @@ t-792a934b = Instalirano: { $nome }
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: To je program koji je napravio netko drugi i radi na tvom računalu s tvojim ovlastima: instaliraj ga samo ako vjeruješ autoru.
 t-2e99a0b2 = To je program koji je napravio netko drugi i radi na tvom računalu s tvojim ovlastima: instaliraj ga samo ako vjeruješ autoru.
+
+# pt: Nome ou link
+# tr: Naziv ili poveznica
+t-528e0e48 = Naziv ili poveznica
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Zatraženo: pratite u Pipelineu
+t-fdea283c = Zatraženo: pratite u Pipelineu
 
 # pt: Abrir Tocando agora
 # tr: Otvori Trenutačno svira
@@ -9845,6 +9857,10 @@ t-910cc5df = Kad red završi, aplikacija se zatvara
 # tr: Vrijedi samo za ovaj red. Aplikacija se zatvara samo ako se sve preuzelo i obrada je stala.
 t-4d364add = Vrijedi samo za ovaj red. Aplikacija se zatvara samo ako se sve preuzelo i obrada je stala.
 
+# pt: Antes: {a0}
+# tr: Prije: {a0}
+t-ffc034c3 = Prije: { $a0 }
+
 # pt: Editar informações
 # tr: Uredi podatke
 t-453c2f24 = Uredi podatke
@@ -9880,6 +9896,10 @@ t-eb377c7f = Ukloni omot
 # pt: Trocar a capa
 # tr: Promijeni omot
 t-ffb34aac = Promijeni omot
+
+# pt: Voltar ao que estava
+# tr: Vrati na prijašnje
+t-619633a4 = Vrati na prijašnje
 
 # pt: separe com ;
 # tr: odvoji znakom ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = pravilo aplikacije
 # pt: regra sua
 # tr: tvoje pravilo
 t-8587a753 = tvoje pravilo
+
+# pt: Abrir no navegador
+# tr: Otvori u pregledniku
+t-d1956197 = Otvori u pregledniku
+
+# pt: Abrir os plugins
+# tr: Otvori dodatke
+t-fc48c9d7 = Otvori dodatke
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Usporedite tekst svakog dodatka s trenutačnim i zadržite najbolji.
+t-ec9bd8cf = Usporedite tekst svakog dodatka s trenutačnim i zadržite najbolji.
+
+# pt: Copiar o link
+# tr: Kopiraj poveznicu
+t-f0330892 = Kopiraj poveznicu
+
+# pt: Dados
+# tr: Podaci
+t-3aa754d8 = Podaci
+
+# pt: Escolha uma faixa
+# tr: Odaberite pjesmu
+t-47c346b8 = Odaberite pjesmu
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Instalirajte ili uključite dodatak u Postavkama, u odjeljku Dodaci.
+t-44b4a529 = Instalirajte ili uključite dodatak u Postavkama, u odjeljku Dodaci.
+
+# pt: Letra atual
+# tr: Trenutačni tekst
+t-c2e93976 = Trenutačni tekst
+
+# pt: Músicas
+# tr: Pjesme
+t-41af9026 = Pjesme
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Nijedan uključeni dodatak to nije našao.
+t-47e4e7ce = Nijedan uključeni dodatak to nije našao.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Nijedan uključeni dodatak to ne radi
+t-d9e778f3 = Nijedan uključeni dodatak to ne radi
+
+# pt: Não deu certo
+# tr: Nije uspjelo
+t-bd5d2f05 = Nije uspjelo
+
+# pt: Perguntando aos plugins
+# tr: Pitamo dodatke
+t-c96e61ad = Pitamo dodatke
+
+# pt: Pode levar alguns segundos.
+# tr: Može potrajati nekoliko sekundi.
+t-84524be9 = Može potrajati nekoliko sekundi.
+
+# pt: Procurar
+# tr: Traži
+t-bf378159 = Traži
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Potražite pjesmu ili zalijepite poveznicu. Ono što donesete prolazi kroz Pipeline.
+t-deaecabe = Potražite pjesmu ili zalijepite poveznicu. Ono što donesete prolazi kroz Pipeline.
+
+# pt: Sincronizada
+# tr: Sinkroniziran
+t-31adee86 = Sinkroniziran
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Pustite pjesmu ili upotrijebite njezin izbornik.
+t-27b000bd = Pustite pjesmu ili upotrijebite njezin izbornik.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Naslov, album, godina i omot. Ništa se ne zapisuje dok ne spremite.
+t-c5316bbf = Naslov, album, godina i omot. Ništa se ne zapisuje dok ne spremite.
+
+# pt: Usar e gravar no arquivo
+# tr: Upotrijebi i zapiši u datoteku
+t-bb1317c2 = Upotrijebi i zapiši u datoteku
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Pogledajte gdje se još nalazi pjesma, po nazivu ili poveznici.
+t-f40f2c1d = Pogledajte gdje se još nalazi pjesma, po nazivu ili poveznici.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Ista pjesma spremljena više puta. Ono što ukloniš ide u koš aplikacije.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Kliknite desnom tipkom na pjesmu ili album da ih stavite ovdje.
 # tr: S obradom
 t-ea5ee7b7 = S obradom
 
+# pt: Comparar as letras dos plugins
+# tr: Usporedi tekstove dodataka
+t-82268aa5 = Usporedi tekstove dodataka
+
 # pt: Conferir no Verificador
 # tr: Provjeri u Provjeri
 t-bbc55d88 = Provjeri u Provjeri
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Više mogućnosti
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB nema ovu. Stavite datoteku .lrc s istim imenom uz pjesmu i pojavit će se ovdje, sinkronizirana.
 t-3caeccc2 = LRCLIB nema ovu. Stavite datoteku .lrc s istim imenom uz pjesmu i pojavit će se ovdje, sinkronizirana.
+
+# pt: Onde mais está
+# tr: Gdje se još nalazi
+t-807644f3 = Gdje se još nalazi
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Pitam LRCLIB, otvoreni skup sinkroniziranih stihova.

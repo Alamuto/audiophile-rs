@@ -325,6 +325,7 @@ impl Casca {
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
             ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
             ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),
+            ItemSuspenso::novo("plug", tr!("Plugins"), Acao::Ir(Tela::Plugins)),
             ItemSuspenso::novo("copy-check", tr!("Repetidas"), Acao::Ir(Tela::Repetidas)),
             ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
             ItemSuspenso::novo(

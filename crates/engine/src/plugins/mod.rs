@@ -10,7 +10,7 @@ pub mod fonte;
 pub mod regras;
 pub mod rodar;
 mod site;
-mod usar;
+pub mod usar;
 
 use std::io::{Cursor, Read, Seek};
 use std::path::{Path, PathBuf};

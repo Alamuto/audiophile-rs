@@ -4612,6 +4612,10 @@ t-dc1d8f69 = 暫停
 # tr: 播放清單
 t-3c235368 = 播放清單
 
+# pt: Plugins
+# tr: 外掛
+t-847d7bcb = 外掛
+
 # pt: Postas na fila
 # tr: 已加入佇列
 t-6220a706 = 已加入佇列
@@ -5352,10 +5356,6 @@ t-fec31eac = 資料夾、檢查、轉換、中繼資料與整理
 # tr: 平面
 t-a4c58c67 = 平面
 
-# pt: Plugins
-# tr: 外掛
-t-847d7bcb = 外掛
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: 例如：feat.  ·  ft.  ·  &  ·  ;（必要時前後加空格）
 t-a38598b2 = 例如：feat.  ·  ft.  ·  &  ·  ;（必要時前後加空格）
@@ -5619,6 +5619,10 @@ t-33790b36 = 已儲存到 { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: 內容未變:沒有寫入任何內容
 t-271da448 = 內容未變:沒有寫入任何內容
+
+# pt: Nada encontrado
+# tr: 找不到任何內容
+t-386b1912 = 找不到任何內容
 
 # pt: Número da faixa
 # tr: 曲目編號
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } 已安裝
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: 這是他人製作的程式,會以你的權限在電腦上執行:只有信任製作者時才安裝。
 t-2e99a0b2 = 這是他人製作的程式,會以你的權限在電腦上執行:只有信任製作者時才安裝。
+
+# pt: Nome ou link
+# tr: 名稱或連結
+t-528e0e48 = 名稱或連結
+
+# pt: Pedido: acompanhe na Esteira
+# tr: 已要求：可在處理管線中查看
+t-fdea283c = 已要求：可在處理管線中查看
 
 # pt: Abrir Tocando agora
 # tr: 開啟播放中頁面
@@ -9845,6 +9857,10 @@ t-910cc5df = 佇列結束時關閉應用程式
 # tr: 僅對此佇列有效。只有全部下載完成且處理已停止時,應用程式才會關閉。
 t-4d364add = 僅對此佇列有效。只有全部下載完成且處理已停止時,應用程式才會關閉。
 
+# pt: Antes: {a0}
+# tr: 之前：{a0}
+t-ffc034c3 = 之前：{ $a0 }
+
 # pt: Editar informações
 # tr: 編輯資訊
 t-453c2f24 = 編輯資訊
@@ -9880,6 +9896,10 @@ t-eb377c7f = 移除封面
 # pt: Trocar a capa
 # tr: 更換封面
 t-ffb34aac = 更換封面
+
+# pt: Voltar ao que estava
+# tr: 還原為原本的內容
+t-619633a4 = 還原為原本的內容
 
 # pt: separe com ;
 # tr: 用 ; 分隔
@@ -11428,6 +11448,90 @@ t-85dc7d82 = 應用程式規則
 # pt: regra sua
 # tr: 你的規則
 t-8587a753 = 你的規則
+
+# pt: Abrir no navegador
+# tr: 在瀏覽器中開啟
+t-d1956197 = 在瀏覽器中開啟
+
+# pt: Abrir os plugins
+# tr: 開啟外掛
+t-fc48c9d7 = 開啟外掛
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: 將每個外掛的歌詞與目前的歌詞比較，留下最好的。
+t-ec9bd8cf = 將每個外掛的歌詞與目前的歌詞比較，留下最好的。
+
+# pt: Copiar o link
+# tr: 複製連結
+t-f0330892 = 複製連結
+
+# pt: Dados
+# tr: 資料
+t-3aa754d8 = 資料
+
+# pt: Escolha uma faixa
+# tr: 選擇一首曲目
+t-47c346b8 = 選擇一首曲目
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: 請在設定的「外掛」部分安裝或啟用一個。
+t-44b4a529 = 請在設定的「外掛」部分安裝或啟用一個。
+
+# pt: Letra atual
+# tr: 目前的歌詞
+t-c2e93976 = 目前的歌詞
+
+# pt: Músicas
+# tr: 歌曲
+t-41af9026 = 歌曲
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: 已啟用的外掛都沒有找到。
+t-47e4e7ce = 已啟用的外掛都沒有找到。
+
+# pt: Nenhum plugin ligado faz isto
+# tr: 沒有已啟用的外掛能做這件事
+t-d9e778f3 = 沒有已啟用的外掛能做這件事
+
+# pt: Não deu certo
+# tr: 沒有成功
+t-bd5d2f05 = 沒有成功
+
+# pt: Perguntando aos plugins
+# tr: 正在詢問外掛
+t-c96e61ad = 正在詢問外掛
+
+# pt: Pode levar alguns segundos.
+# tr: 可能需要幾秒鐘。
+t-84524be9 = 可能需要幾秒鐘。
+
+# pt: Procurar
+# tr: 搜尋
+t-bf378159 = 搜尋
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: 搜尋歌曲或貼上連結。你帶來的內容會經過處理管線。
+t-deaecabe = 搜尋歌曲或貼上連結。你帶來的內容會經過處理管線。
+
+# pt: Sincronizada
+# tr: 已同步
+t-31adee86 = 已同步
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: 播放一首歌，或使用它的選單。
+t-27b000bd = 播放一首歌，或使用它的選單。
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: 標題、專輯、年份和封面。在你儲存之前不會寫入任何內容。
+t-c5316bbf = 標題、專輯、年份和封面。在你儲存之前不會寫入任何內容。
+
+# pt: Usar e gravar no arquivo
+# tr: 使用並寫入檔案
+t-bb1317c2 = 使用並寫入檔案
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: 依名稱或連結查看一首歌還在哪裡。
+t-f40f2c1d = 依名稱或連結查看一首歌還在哪裡。
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: 同一首歌曲儲存了多次。移除的內容會進入應用程式的資源回收筒。
@@ -13817,6 +13921,10 @@ t-ff75b175 = 在曲目或專輯上按右鍵，即可放到這裡。
 # tr: 有處理
 t-ea5ee7b7 = 有處理
 
+# pt: Comparar as letras dos plugins
+# tr: 比較各外掛的歌詞
+t-82268aa5 = 比較各外掛的歌詞
+
 # pt: Conferir no Verificador
 # tr: 在檢查器中檢查
 t-bbc55d88 = 在檢查器中檢查
@@ -13860,6 +13968,10 @@ t-e0a98dcc = 更多選項
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB 沒有這首歌的歌詞。請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步顯示在這裡。
 t-3caeccc2 = LRCLIB 沒有這首歌的歌詞。請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步顯示在這裡。
+
+# pt: Onde mais está
+# tr: 還在哪裡
+t-807644f3 = 還在哪裡
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: 正在詢問 LRCLIB，一個同步歌詞的開放資料庫。

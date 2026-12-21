@@ -46,6 +46,7 @@ pub use inicio::Prateleiras;
 mod catalogo;
 mod downloads;
 mod editor;
+mod procurar;
 mod repetidas;
 mod servicos;
 mod slsk;
@@ -532,6 +533,7 @@ impl Casca {
             Tela::Feedback => self.tela_feedback(p, v, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
             Tela::Verificador => self.tela_verificador(p, v, cx),
+            Tela::Plugins => self.tela_plugins(p, v, cx),
             Tela::Repetidas => self.tela_repetidas(p, v, cx),
             Tela::Guia => self.tela_guia(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {

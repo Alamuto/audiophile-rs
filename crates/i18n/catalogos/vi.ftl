@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Tạm dừng
 # tr: Playlist
 t-3c235368 = Playlist
 
+# pt: Plugins
+# tr: Plugin
+t-847d7bcb = Plugin
+
 # pt: Postas na fila
 # tr: Đã thêm vào danh sách chờ
 t-6220a706 = Đã thêm vào danh sách chờ
@@ -5352,10 +5356,6 @@ t-fec31eac = Thư mục, kiểm tra, chuyển đổi, siêu dữ liệu và qu�
 # tr: Phẳng
 t-a4c58c67 = Phẳng
 
-# pt: Plugins
-# tr: Plugin
-t-847d7bcb = Plugin
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Ví dụ: feat.  ·  ft.  ·  &  ·  ;  (có khoảng trắng xung quanh, nếu cần)
 t-a38598b2 = Ví dụ: feat.  ·  ft.  ·  &  ·  ;  (có khoảng trắng xung quanh, nếu cần)
@@ -5619,6 +5619,10 @@ t-33790b36 = Đã lưu vào { $a0 }
 # pt: Já estava assim: nada foi gravado
 # tr: Vốn đã như vậy: không ghi gì cả
 t-271da448 = Vốn đã như vậy: không ghi gì cả
+
+# pt: Nada encontrado
+# tr: Không tìm thấy gì
+t-386b1912 = Không tìm thấy gì
 
 # pt: Número da faixa
 # tr: Số bài
@@ -6940,6 +6944,14 @@ t-792a934b = Đã cài đặt { $nome }
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Đây là chương trình do người khác làm và chạy trên máy tính của bạn với quyền của bạn: chỉ cài nếu bạn tin người làm ra nó.
 t-2e99a0b2 = Đây là chương trình do người khác làm và chạy trên máy tính của bạn với quyền của bạn: chỉ cài nếu bạn tin người làm ra nó.
+
+# pt: Nome ou link
+# tr: Tên hoặc liên kết
+t-528e0e48 = Tên hoặc liên kết
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Đã yêu cầu: theo dõi trong Pipeline
+t-fdea283c = Đã yêu cầu: theo dõi trong Pipeline
 
 # pt: Abrir Tocando agora
 # tr: Mở Đang phát
@@ -9845,6 +9857,10 @@ t-910cc5df = Khi hàng đợi kết thúc, ứng dụng sẽ đóng
 # tr: Chỉ áp dụng cho hàng đợi này. Ứng dụng chỉ đóng nếu mọi thứ đã tải xong và quá trình xử lý đã dừng.
 t-4d364add = Chỉ áp dụng cho hàng đợi này. Ứng dụng chỉ đóng nếu mọi thứ đã tải xong và quá trình xử lý đã dừng.
 
+# pt: Antes: {a0}
+# tr: Trước: {a0}
+t-ffc034c3 = Trước: { $a0 }
+
 # pt: Editar informações
 # tr: Sửa thông tin
 t-453c2f24 = Sửa thông tin
@@ -9880,6 +9896,10 @@ t-eb377c7f = Bỏ ảnh bìa
 # pt: Trocar a capa
 # tr: Đổi ảnh bìa
 t-ffb34aac = Đổi ảnh bìa
+
+# pt: Voltar ao que estava
+# tr: Trở lại như cũ
+t-619633a4 = Trở lại như cũ
 
 # pt: separe com ;
 # tr: phân cách bằng ;
@@ -11428,6 +11448,90 @@ t-85dc7d82 = quy tắc của ứng dụng
 # pt: regra sua
 # tr: quy tắc của bạn
 t-8587a753 = quy tắc của bạn
+
+# pt: Abrir no navegador
+# tr: Mở trong trình duyệt
+t-d1956197 = Mở trong trình duyệt
+
+# pt: Abrir os plugins
+# tr: Mở plugin
+t-fc48c9d7 = Mở plugin
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: So sánh lời của từng plugin với lời hiện tại và giữ bản tốt nhất.
+t-ec9bd8cf = So sánh lời của từng plugin với lời hiện tại và giữ bản tốt nhất.
+
+# pt: Copiar o link
+# tr: Sao chép liên kết
+t-f0330892 = Sao chép liên kết
+
+# pt: Dados
+# tr: Dữ liệu
+t-3aa754d8 = Dữ liệu
+
+# pt: Escolha uma faixa
+# tr: Chọn một bài
+t-47c346b8 = Chọn một bài
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Cài hoặc bật một plugin trong Cài đặt, mục Plugin.
+t-44b4a529 = Cài hoặc bật một plugin trong Cài đặt, mục Plugin.
+
+# pt: Letra atual
+# tr: Lời hiện tại
+t-c2e93976 = Lời hiện tại
+
+# pt: Músicas
+# tr: Bài hát
+t-41af9026 = Bài hát
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Không plugin đang bật nào tìm thấy.
+t-47e4e7ce = Không plugin đang bật nào tìm thấy.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Không có plugin đang bật nào làm được việc này
+t-d9e778f3 = Không có plugin đang bật nào làm được việc này
+
+# pt: Não deu certo
+# tr: Không thành công
+t-bd5d2f05 = Không thành công
+
+# pt: Perguntando aos plugins
+# tr: Đang hỏi các plugin
+t-c96e61ad = Đang hỏi các plugin
+
+# pt: Pode levar alguns segundos.
+# tr: Có thể mất vài giây.
+t-84524be9 = Có thể mất vài giây.
+
+# pt: Procurar
+# tr: Tìm
+t-bf378159 = Tìm
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Tìm một bài hát hoặc dán liên kết. Những gì bạn mang về sẽ đi qua Pipeline.
+t-deaecabe = Tìm một bài hát hoặc dán liên kết. Những gì bạn mang về sẽ đi qua Pipeline.
+
+# pt: Sincronizada
+# tr: Đồng bộ
+t-31adee86 = Đồng bộ
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Phát một bài hát hoặc dùng menu của bài đó.
+t-27b000bd = Phát một bài hát hoặc dùng menu của bài đó.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Tên, album, năm và bìa. Không ghi gì trước khi bạn lưu.
+t-c5316bbf = Tên, album, năm và bìa. Không ghi gì trước khi bạn lưu.
+
+# pt: Usar e gravar no arquivo
+# tr: Dùng và ghi vào tệp
+t-bb1317c2 = Dùng và ghi vào tệp
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Xem bài hát còn có ở đâu, theo tên hoặc liên kết.
+t-f40f2c1d = Xem bài hát còn có ở đâu, theo tên hoặc liên kết.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Cùng một bài hát được lưu nhiều lần. Những gì bạn bỏ sẽ vào thùng rác của ứng dụng.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Nhấp chuột phải vào một bài hát hoặc album để đặ
 # tr: Có xử lý
 t-ea5ee7b7 = Có xử lý
 
+# pt: Comparar as letras dos plugins
+# tr: So sánh lời của các plugin
+t-82268aa5 = So sánh lời của các plugin
+
 # pt: Conferir no Verificador
 # tr: Kiểm tra trong Trình kiểm tra
 t-bbc55d88 = Kiểm tra trong Trình kiểm tra
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Tùy chọn khác
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB chưa có bài này. Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó sẽ hiện ở đây, đồng bộ theo nhịp.
 t-3caeccc2 = LRCLIB chưa có bài này. Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó sẽ hiện ở đây, đồng bộ theo nhịp.
+
+# pt: Onde mais está
+# tr: Còn có ở đâu
+t-807644f3 = Còn có ở đâu
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: Đang hỏi LRCLIB, kho lời bài hát đồng bộ mở.

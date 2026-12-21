@@ -51,6 +51,7 @@ pub enum Tela {
     Feedback,
     Spotify,
     Verificador,
+    Plugins,
     Repetidas,
     Guia,
     Config,
@@ -59,7 +60,7 @@ pub enum Tela {
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 21] = [
+    pub const TODAS: [Tela; 22] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -78,6 +79,7 @@ impl Tela {
         Tela::Feedback,
         Tela::Spotify,
         Tela::Verificador,
+        Tela::Plugins,
         Tela::Repetidas,
         Tela::Guia,
         Tela::Config,
@@ -116,6 +118,7 @@ impl Tela {
             Tela::Feedback => tr!("Feedback"),
             Tela::Spotify => tr!("Trazer do Spotify"),
             Tela::Verificador => tr!("Verificador"),
+            Tela::Plugins => tr!("Plugins"),
             Tela::Repetidas => tr!("Repetidas"),
             Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
@@ -142,6 +145,7 @@ impl Tela {
             Tela::Feedback => "feedback",
             Tela::Spotify => "spotify",
             Tela::Verificador => "verificador",
+            Tela::Plugins => "plugins",
             Tela::Repetidas => "repetidas",
             Tela::Guia => "guia",
             Tela::Config => "config",
@@ -172,6 +176,7 @@ impl Tela {
             Tela::Feedback => "megaphone",
             Tela::Spotify => "heart",
             Tela::Verificador => "scan-search",
+            Tela::Plugins => "plug",
             Tela::Repetidas => "copy-check",
             Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
@@ -196,6 +201,7 @@ impl Tela {
             | Tela::Feedback
             | Tela::Spotify
             | Tela::Verificador
+            | Tela::Plugins
             | Tela::Repetidas
             | Tela::Guia => "",
             Tela::Tocando => tr!("Ctrl J"),
@@ -363,6 +369,7 @@ pub enum Acao {
     Spotify(crate::spotify_ui::AcaoSpotify),
     Plugins(crate::plugins_ui::AcaoPlugins),
     Verificador(crate::verificador_ui::AcaoVerificador),
+    Procurar(crate::procurar_ui::AcaoProcurar),
     Editor(crate::editor_ui::AcaoEditor),
     Downloads(crate::downloads_ui::AcaoDownloads),
     Nomes(crate::nomes_ui::AcaoNomes),
@@ -481,6 +488,7 @@ pub struct Casca {
     pub spotify: crate::spotify_ui::SpotifyUi,
     pub plugins: crate::plugins_ui::PluginsUi,
     pub verificador: crate::verificador_ui::VerificadorUi,
+    pub procurar: crate::procurar_ui::ProcurarUi,
     pub editor: Option<crate::editor_ui::EditorTags>,
     pub downloads_ui: crate::downloads_ui::DownloadsUi,
     pub nomes_ui: crate::nomes_ui::NomesUi,
@@ -899,6 +907,7 @@ impl Casca {
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Procurar uma configuração")));
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
+        let procurar = crate::procurar_ui::ProcurarUi::novo(window, cx);
         let esteira = crate::esteira_ui::EsteiraUi::novo();
         let guia = crate::guia_ui::GuiaUi::novo(&motor);
         let feedback = crate::feedback_ui::FeedbackUi::novo(&motor.correio(), window, cx);
@@ -978,6 +987,7 @@ impl Casca {
             spotify: Default::default(),
             plugins: Default::default(),
             verificador: Default::default(),
+            procurar,
             editor: None,
             downloads_ui: Default::default(),
             nomes_ui: Default::default(),
@@ -1685,6 +1695,18 @@ impl Casca {
             Acao::Nomes(a) => self.executar_nomes(a, window, cx),
             Acao::Editor(a) => self.executar_editor(a, window, cx),
             Acao::Verificador(a) => self.executar_verificador(a, window, cx),
+            Acao::Procurar(crate::procurar_ui::AcaoProcurar::Instalar) => {
+                self.ir_pela_aba(Tela::Config, window, cx);
+                self.secao_config = crate::config_ui::Secao::Plugins;
+            }
+            Acao::Procurar(a) => {
+                use crate::procurar_ui::AcaoProcurar::{Letras, OndeMais};
+                if matches!(a, Letras(_) | OndeMais(_)) {
+                    self.fechar_menu();
+                    self.ir_pela_aba(Tela::Plugins, window, cx);
+                }
+                self.executar_procurar(a, cx);
+            }
             Acao::Estatisticas(a) => self.executar_estatisticas(*a, cx),
             Acao::Guia(a) => self.executar_guia(a, window, cx),
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),

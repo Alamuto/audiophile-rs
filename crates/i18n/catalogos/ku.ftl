@@ -4612,6 +4612,10 @@ t-dc1d8f69 = Raweste
 # tr: Lîsteyên lêdanê
 t-3c235368 = Lîsteyên lêdanê
 
+# pt: Plugins
+# tr: Pêvek
+t-847d7bcb = Pêvek
+
 # pt: Postas na fila
 # tr: Ketine rêzê
 t-6220a706 = Ketine rêzê
@@ -5352,10 +5356,6 @@ t-fec31eac = Peldank, kontrol, vegerandin, metadata û kuratorî
 # tr: Wek
 t-a4c58c67 = Wek
 
-# pt: Plugins
-# tr: Pêvek
-t-847d7bcb = Pêvek
-
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Mînak: feat.  ·  ft.  ·  &  ·  ;  (bi valahiyan li dora wan, heke hewce be)
 t-a38598b2 = Mînak: feat.  ·  ft.  ·  &  ·  ;  (bi valahiyan li dora wan, heke hewce be)
@@ -5619,6 +5619,10 @@ t-33790b36 = Di { $a0 } de hat tomarkirin
 # pt: Já estava assim: nada foi gravado
 # tr: Jixwe wiha bû: tiştek nehat nivîsîn
 t-271da448 = Jixwe wiha bû: tiştek nehat nivîsîn
+
+# pt: Nada encontrado
+# tr: Tiştek nehat dîtin
+t-386b1912 = Tiştek nehat dîtin
 
 # pt: Número da faixa
 # tr: Hejmara stranê
@@ -6940,6 +6944,14 @@ t-792a934b = { $nome } hat sazkirin
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Ev bername ji aliyê kesekî din ve hatiye çêkirin û bi destûrên te li ser komputera te dixebite: tenê heke bi çêkerê bawer î, wê saz bike.
 t-2e99a0b2 = Ev bername ji aliyê kesekî din ve hatiye çêkirin û bi destûrên te li ser komputera te dixebite: tenê heke bi çêkerê bawer î, wê saz bike.
+
+# pt: Nome ou link
+# tr: Nav an girêdan
+t-528e0e48 = Nav an girêdan
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Hat xwestin: di Boriya PC de bişopîne
+t-fdea283c = Hat xwestin: di Boriya PC de bişopîne
 
 # pt: Abrir Tocando agora
 # tr: Niha lê dide veke
@@ -9845,6 +9857,10 @@ t-910cc5df = Dema rêz qediya, sepan tê girtin
 # tr: Tenê ji bo vê rêzê ye. Sepan tenê dema her tişt hatibe daxistin û pêvajo sekinîbe tê girtin.
 t-4d364add = Tenê ji bo vê rêzê ye. Sepan tenê dema her tişt hatibe daxistin û pêvajo sekinîbe tê girtin.
 
+# pt: Antes: {a0}
+# tr: Berê: {a0}
+t-ffc034c3 = Berê: { $a0 }
+
 # pt: Editar informações
 # tr: Agahiyan sererast bike
 t-453c2f24 = Agahiyan sererast bike
@@ -9880,6 +9896,10 @@ t-eb377c7f = Bergê rake
 # pt: Trocar a capa
 # tr: Bergê biguherîne
 t-ffb34aac = Bergê biguherîne
+
+# pt: Voltar ao que estava
+# tr: Vegere ya berê
+t-619633a4 = Vegere ya berê
 
 # pt: separe com ;
 # tr: bi ; veqetîne
@@ -11428,6 +11448,90 @@ t-85dc7d82 = rêzika sepanê
 # pt: regra sua
 # tr: rêzika te
 t-8587a753 = rêzika te
+
+# pt: Abrir no navegador
+# tr: Di gerokê de veke
+t-d1956197 = Di gerokê de veke
+
+# pt: Abrir os plugins
+# tr: Pêvekan veke
+t-fc48c9d7 = Pêvekan veke
+
+# pt: Compare a letra de cada plugin com a atual e fique com a melhor.
+# tr: Gotinên her pêvekê bi yên niha re bide ber hev û yên herî baş bihêle.
+t-ec9bd8cf = Gotinên her pêvekê bi yên niha re bide ber hev û yên herî baş bihêle.
+
+# pt: Copiar o link
+# tr: Girêdanê kopî bike
+t-f0330892 = Girêdanê kopî bike
+
+# pt: Dados
+# tr: Dane
+t-3aa754d8 = Dane
+
+# pt: Escolha uma faixa
+# tr: Stranekê hilbijêre
+t-47c346b8 = Stranekê hilbijêre
+
+# pt: Instale ou ligue um em Configurações, na seção Plugins.
+# tr: Di Mîhengan de, di beşa Pêvekan de yekê saz bike an veke.
+t-44b4a529 = Di Mîhengan de, di beşa Pêvekan de yekê saz bike an veke.
+
+# pt: Letra atual
+# tr: Gotinên niha
+t-c2e93976 = Gotinên niha
+
+# pt: Músicas
+# tr: Stran
+t-41af9026 = Stran
+
+# pt: Nenhum plugin ligado achou isto.
+# tr: Tu pêveka vekirî ev nedît.
+t-47e4e7ce = Tu pêveka vekirî ev nedît.
+
+# pt: Nenhum plugin ligado faz isto
+# tr: Tu pêveka vekirî vê nake
+t-d9e778f3 = Tu pêveka vekirî vê nake
+
+# pt: Não deu certo
+# tr: Neçû serî
+t-bd5d2f05 = Neçû serî
+
+# pt: Perguntando aos plugins
+# tr: Ji pêvekan tê pirsîn
+t-c96e61ad = Ji pêvekan tê pirsîn
+
+# pt: Pode levar alguns segundos.
+# tr: Dibe ku çend saniyeyan bikişîne.
+t-84524be9 = Dibe ku çend saniyeyan bikişîne.
+
+# pt: Procurar
+# tr: Lêgerîn
+t-bf378159 = Lêgerîn
+
+# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
+# tr: Li stranekê bigere an girêdanekê pê ve bike. Ya ku tu bînî di Boriya PC re derbas dibe.
+t-deaecabe = Li stranekê bigere an girêdanekê pê ve bike. Ya ku tu bînî di Boriya PC re derbas dibe.
+
+# pt: Sincronizada
+# tr: Hevdemkirî
+t-31adee86 = Hevdemkirî
+
+# pt: Toque uma música, ou use o menu dela.
+# tr: Stranekê lê bide an menuya wê bi kar bîne.
+t-27b000bd = Stranekê lê bide an menuya wê bi kar bîne.
+
+# pt: Título, álbum, ano e capa. Nada é gravado antes de você salvar.
+# tr: Sernav, album, sal û berg. Heta tu tomar nekî tiştek nayê nivîsîn.
+t-c5316bbf = Sernav, album, sal û berg. Heta tu tomar nekî tiştek nayê nivîsîn.
+
+# pt: Usar e gravar no arquivo
+# tr: Bi kar bîne û di pelê de binivîse
+t-bb1317c2 = Bi kar bîne û di pelê de binivîse
+
+# pt: Veja onde mais uma música está, pelo nome ou pelo link.
+# tr: Bibîne stranek li ku derê din heye, bi nav an bi girêdan.
+t-f40f2c1d = Bibîne stranek li ku derê din heye, bi nav an bi girêdan.
 
 # pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
 # tr: Heman stran ji carekê zêdetir parastî ye. Ya ku tu rakî diçe çopa sepanê.
@@ -13817,6 +13921,10 @@ t-ff75b175 = Ji bo danîna vir, li stranekê an albûmekê bi düymeya rastê bi
 # tr: Bi pêvajoyê
 t-ea5ee7b7 = Bi pêvajoyê
 
+# pt: Comparar as letras dos plugins
+# tr: Gotinên pêvekan bide ber hev
+t-82268aa5 = Gotinên pêvekan bide ber hev
+
 # pt: Conferir no Verificador
 # tr: Di Kontrolkerê de kontrol bike
 t-bbc55d88 = Di Kontrolkerê de kontrol bike
@@ -13860,6 +13968,10 @@ t-e0a98dcc = Vebijarkên din
 # pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
 # tr: LRCLIB ev nade. Pelekî .lrc bi heman navî li kêleka stranê deyne û ew li vir xuya dibe, hevdemî.
 t-3caeccc2 = LRCLIB ev nade. Pelekî .lrc bi heman navî li kêleka stranê deyne û ew li vir xuya dibe, hevdemî.
+
+# pt: Onde mais está
+# tr: Li ku derê din heye
+t-807644f3 = Li ku derê din heye
 
 # pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
 # tr: LRCLIB tê pirsîn, berhevokeke vekirî ya gotinên hevdemî.
