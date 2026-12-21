@@ -1,4 +1,4 @@
-# Próxima versão (capas e fotos)
+# Audiophile 2.1.0
 
 ## Português
 
@@ -18,6 +18,15 @@
 - Fotos de artistas que já tinham sido baixadas, mas não apareciam (eram PNG com nome de JPEG), agora aparecem.
 - **Celular:** mostra a capa escolhida no PC e a foto de cada artista.
 
+- **Navegador dos plugins.** Alguns plugins precisam de um navegador sem janela. Em Configurações › Plugins você escolhe o pacote de um, e o app o entrega só a esses plugins. Ele não baixa, não procura e não usa nenhum navegador do computador; sem pacote, o plugin não roda e o pedido segue para o próximo caminho. Um de cada vez, fechado no fim. O formato está em `docs/NAVEGADOR-DOS-PLUGINS.md`.
+- **Lista de bloqueio.** Em Configurações › Plugins: navegadores e programas que os plugins não podem usar. Vale assim que você salva.
+- **Plugins mais completos.** Retomam um download parado, dizem a qualidade e a conferem com o que chegou, avisam quando falta um programa de que precisam, conferem se o serviço está no ar e mostram o site, a velocidade máxima e as novidades ao instalar.
+- **Esteira:** diz quando passou um pedido ao Soulseek e recomenda o ffmpeg quando ele falta.
+
+Os textos novos estão em português e inglês; nos outros idiomas aparecem em inglês por enquanto.
+
+**Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o próprio app avisa, ou instale o `Audiophile-2.1.0.apk` por cima.
+
 ## English
 
 - **Fewer albums without a cover.** When each song on an album carries a different image, the app compares them:
@@ -35,3 +44,12 @@
   has none. A download plugin can leave the cover next to the song, even as WebP.
 - Artist photos that were downloaded but did not show (PNG files named as JPEG) now show.
 - **Phone:** shows the cover picked on the PC and each artist's photo.
+
+- **Plugin browser.** Some plugins need a headless browser. In Settings › Plugins you pick a browser package, and the app hands it only to those plugins. It never downloads, looks for or uses a browser installed on the computer; without a package, the plugin doesn't run and the request moves on. One at a time, closed at the end. The format is in `docs/NAVEGADOR-DOS-PLUGINS.md` (in Portuguese).
+- **Block list.** In Settings › Plugins: browsers and programs plugins may not use. It applies as soon as you save.
+- **More complete plugins.** They resume a stopped download, state the quality and have it checked against what arrived, tell you when a program they need is missing, check whether their service is up, and show the site, top speed and what's new when you install them.
+- **Pipeline:** tells you when a request moved on to Soulseek, and recommends ffmpeg when it is missing.
+
+New texts are in Portuguese and English; other languages show them in English for now.
+
+**Install:** on the computer, the update appears in Settings › System (or download the zip). On the phone, the app itself tells you, or install `Audiophile-2.1.0.apk` over the old one.
