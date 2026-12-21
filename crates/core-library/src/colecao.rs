@@ -622,6 +622,45 @@ impl Colecao {
         v
     }
 
+    /// Grupos da mesma gravação guardada mais de uma vez: mesmo título, mesmos artistas e duração a até
+    /// 2 s. Em cada grupo a de melhor qualidade vem primeiro; os grupos seguem a ordem alfabética.
+    pub fn repetidas(&self) -> Vec<Vec<usize>> {
+        let f = &self.faixas;
+        let mut por: HashMap<(String, String), Vec<usize>> = HashMap::new();
+        for (i, x) in f.iter().enumerate() {
+            if !x.titulo.trim().is_empty() && !x.artistas.is_empty() && x.duracao_ms > 0 {
+                por.entry((dobrar(&x.titulo), dobrar(&x.artistas_texto())))
+                    .or_default()
+                    .push(i);
+            }
+        }
+        let mut saida = Vec::new();
+        for (k, mut v) in por.into_iter().filter(|(_, v)| v.len() > 1) {
+            v.sort_by_key(|&i| f[i].duracao_ms);
+            // corta onde a duração salta: versão de rádio e versão do disco não são a mesma
+            let mut grupo: Vec<usize> = Vec::new();
+            for i in v {
+                if grupo.first().is_some_and(|&g| f[i].duracao_ms - f[g].duracao_ms > 2000) {
+                    saida.push((k.clone(), std::mem::take(&mut grupo)));
+                }
+                grupo.push(i);
+            }
+            saida.push((k, grupo));
+        }
+        saida.retain(|(_, g)| g.len() > 1);
+        for (_, g) in &mut saida {
+            g.sort_by_key(|&i| {
+                (
+                    std::cmp::Reverse((f[i].bits, f[i].taxa, f[i].kbps)),
+                    f[i].copia_de.is_some(),
+                    f[i].caminho.clone(),
+                )
+            });
+        }
+        saida.sort();
+        saida.into_iter().map(|(_, g)| g).collect()
+    }
+
     /// Tira as repetidas (mesmo título, mesmos artistas, duração a menos de 2 s), ficando com a de
     /// melhor qualidade, na posição da primeira que apareceu.
     pub fn sem_duplicadas(&self, v: &mut Vec<usize>) {
@@ -1486,5 +1525,31 @@ mod testes_duplicadas {
             vec![3, 2, 4],
             "a de 24 bits toma o lugar; a ao vivo dura mais e fica"
         );
+    }
+
+    #[test]
+    fn grupos_de_repetidas_com_a_melhor_primeiro() {
+        let c = Colecao::montar(
+            vec![
+                l(1, "Tenderly", "Coletânea", 399_000, 16),
+                l(2, "Almost Blue", "Coletânea", 250_000, 16),
+                l(3, "tenderly", "Original", 399_800, 24),
+                l(4, "Tenderly", "Ao vivo", 460_000, 24),
+                l(5, "Almost Blue", "Coletânea", 250_500, 16),
+            ],
+            &[],
+            &[],
+            &[],
+        );
+        let ids: Vec<Vec<i64>> = c
+            .repetidas()
+            .iter()
+            .map(|g| g.iter().map(|&i| c.faixas[i].id).collect())
+            .collect();
+        assert_eq!(ids, vec![vec![2, 5], vec![3, 1]]);
+        let csv = crate::playlist_io::exportar_colecao(&c.faixas, crate::playlist_io::Formato::Csv, None);
+        assert_eq!(csv.lines().count(), 6);
+        let colunas = csv.lines().next().unwrap().split(',').count();
+        assert!(csv.lines().all(|x| x.split(',').count() == colunas));
     }
 }

@@ -144,9 +144,201 @@ fn palavras(texto: &str, inicio: u64) -> (String, Vec<Palavra>) {
     (linha, v)
 }
 
-/// Interpreta LRC (simples ou rico) ou texto puro. `None` se não houver texto nenhum.
+/// Tempo do TTML: `1:02.345`, `00:01:02.5`, `62.3s`, `1500ms`, `2m`, ou segundos soltos.
+fn tempo_ttml(s: &str) -> Option<u64> {
+    let s = s.trim();
+    let numero = |x: &str| x.trim().parse::<f64>().ok().filter(|v| v.is_finite() && *v >= 0.0);
+    let seg = if let Some(x) = s.strip_suffix("ms") {
+        numero(x)? / 1000.0
+    } else if let Some(x) = s.strip_suffix('s') {
+        numero(x)?
+    } else if let Some(x) = s.strip_suffix('m') {
+        numero(x)? * 60.0
+    } else if let Some(x) = s.strip_suffix('h') {
+        numero(x)? * 3600.0
+    } else {
+        s.split(':').try_fold(0.0, |soma, p| Some(soma * 60.0 + numero(p)?))?
+    };
+    Some((seg * 1000.0).round() as u64)
+}
+
+fn atributo<'a>(tag: &'a str, nome: &str) -> Option<&'a str> {
+    let mut resto = tag;
+    while let Some(i) = resto.find(nome) {
+        let antes = resto[..i].chars().next_back();
+        let depois = resto[i + nome.len()..].trim_start();
+        if antes.is_some_and(char::is_whitespace)
+            && let Some(v) = depois.strip_prefix('=')
+        {
+            let v = v.trim_start();
+            let aspa = v.chars().next().filter(|c| matches!(c, '"' | '\''))?;
+            return v[1..].split(aspa).next();
+        }
+        resto = &resto[i + nome.len()..];
+    }
+    None
+}
+
+fn sem_entidades(s: &str) -> String {
+    if !s.contains('&') {
+        return s.to_owned();
+    }
+    let mut out = String::new();
+    let mut resto = s;
+    while let Some(i) = resto.find('&') {
+        out.push_str(&resto[..i]);
+        resto = &resto[i..];
+        let lida = resto.find(';').filter(|f| *f <= 9).and_then(|f| {
+            let c = match &resto[1..f] {
+                "amp" => '&',
+                "lt" => '<',
+                "gt" => '>',
+                "quot" => '"',
+                "apos" => '\'',
+                n => {
+                    let n = n.strip_prefix('#')?;
+                    let v = match n.strip_prefix(['x', 'X']) {
+                        Some(h) => u32::from_str_radix(h, 16).ok()?,
+                        None => n.parse().ok()?,
+                    };
+                    char::from_u32(v)?
+                }
+            };
+            Some((c, f + 1))
+        });
+        let (c, n) = lida.unwrap_or(('&', 1));
+        out.push(c);
+        resto = &resto[n..];
+    }
+    out.push_str(resto);
+    out
+}
+
+/// TTML (o XML de legendas que alguns serviços usam): cada `<p>` é uma linha, cada `<span begin>` uma
+/// palavra. Traduções e transliterações ficam de fora.
+fn ttml(texto: &str) -> Option<Letra> {
+    let mut linhas: Vec<Linha> = Vec::new();
+    let mut soltas: Vec<String> = Vec::new();
+    // a linha aberta: o início (se tem) e as palavras já lidas
+    let mut aberta: Option<(Option<u64>, Vec<Palavra>)> = None;
+    let mut spans: Vec<(Option<u64>, bool)> = Vec::new();
+    let mut resto = texto;
+    while let Some(i) = resto.find('<') {
+        let (antes, daqui) = resto.split_at(i);
+        if let Some((inicio, palavras)) = aberta.as_mut()
+            && !antes.is_empty()
+            && !spans.iter().any(|s| s.1)
+        {
+            let bruto = sem_entidades(antes);
+            // quebra de linha do arquivo não é texto; um espaço entre palavras é
+            let t = if bruto.trim().is_empty() {
+                if bruto.contains('\n') { "" } else { " " }.to_owned()
+            } else {
+                bruto
+            };
+            let quando = spans.iter().rev().find_map(|s| s.0);
+            match (palavras.last_mut(), quando) {
+                (_, _) if t.is_empty() => {}
+                (Some(p), q) if q.is_none() || q == Some(p.inicio_ms) => p.texto.push_str(&t),
+                (_, q) => palavras.push(Palavra {
+                    inicio_ms: q.or(*inicio).unwrap_or(0),
+                    texto: t,
+                }),
+            }
+        }
+        if let Some(r) = daqui.strip_prefix("<!--") {
+            resto = r.split_once("-->").map_or("", |x| x.1);
+            continue;
+        }
+        let Some(f) = daqui.find('>') else { break };
+        let tag = &daqui[1..f];
+        resto = &daqui[f + 1..];
+        let fecha = tag.starts_with('/');
+        let nome = tag
+            .trim_start_matches('/')
+            .split(|c: char| c.is_whitespace() || c == '/')
+            .next()
+            .unwrap_or_default();
+        let nome = nome.rsplit(':').next().unwrap_or(nome);
+        match (nome, fecha) {
+            ("p", false) if !tag.ends_with('/') => {
+                spans.clear();
+                aberta = Some((atributo(tag, "begin").and_then(tempo_ttml), Vec::new()));
+            }
+            ("p", true) => {
+                let Some((inicio, mut ps)) = aberta.take() else {
+                    continue;
+                };
+                if let Some(p) = ps.first_mut() {
+                    p.texto = p.texto.trim_start().to_owned();
+                }
+                if let Some(p) = ps.last_mut() {
+                    p.texto = p.texto.trim_end().to_owned();
+                }
+                ps.retain(|p| !p.texto.is_empty());
+                let linha = ps
+                    .iter()
+                    .map(|p| p.texto.as_str())
+                    .collect::<String>()
+                    .trim()
+                    .to_owned();
+                let varias = ps.len() > 1;
+                match inicio.or(ps.first().map(|p| p.inicio_ms).filter(|t| *t > 0)) {
+                    _ if linha.is_empty() => {}
+                    Some(t) => linhas.push(Linha {
+                        inicio_ms: t,
+                        texto: linha,
+                        palavras: if varias { ps } else { Vec::new() },
+                    }),
+                    None => soltas.push(linha),
+                }
+            }
+            ("span", false) if !tag.ends_with('/') => {
+                let papel = atributo(tag, "role")
+                    .or_else(|| atributo(tag, "ttm:role"))
+                    .unwrap_or("");
+                spans.push((
+                    atributo(tag, "begin").and_then(tempo_ttml),
+                    matches!(papel, "x-translation" | "x-roman"),
+                ));
+            }
+            ("span", true) => {
+                spans.pop();
+            }
+            ("br", _) => {
+                if let Some(p) = aberta.as_mut().and_then(|a| a.1.last_mut()) {
+                    p.texto.push(' ');
+                }
+            }
+            _ => {}
+        }
+    }
+    if linhas.is_empty() {
+        return (!soltas.is_empty()).then_some(Letra::Simples(soltas));
+    }
+    linhas.sort_by_key(|l| l.inicio_ms);
+    Some(Letra::Sincronizada(linhas))
+}
+
+fn e_ttml(texto: &str) -> bool {
+    let t = texto.trim_start();
+    if !t.starts_with('<') {
+        return false;
+    }
+    let mut fim = t.len().min(2000);
+    while !t.is_char_boundary(fim) {
+        fim -= 1;
+    }
+    let t = &t[..fim];
+    t.contains("<tt ") || t.contains("<tt>") || t.contains("<tt:tt")
+}
+
+/// Interpreta LRC (simples ou rico), TTML ou texto puro. `None` se não houver texto nenhum.
 pub fn interpretar(texto: &str) -> Option<Letra> {
     let texto = texto.trim_start_matches('\u{feff}');
+    if e_ttml(texto) {
+        return ttml(texto);
+    }
     let mut offset: i64 = 0;
     let mut linhas: Vec<Linha> = Vec::new();
     let mut simples: Vec<String> = Vec::new();
@@ -310,12 +502,14 @@ pub fn arquivo_lrc(musica: &Path) -> std::path::PathBuf {
     musica.with_extension("lrc")
 }
 
-/// Lê a letra de uma música: o `.lrc` ao lado vence (é o que o usuário editou), depois a das tags.
+/// Lê a letra de uma música: o `.lrc` (ou `.ttml`) ao lado vence (é o que o usuário editou), depois a das tags.
 pub fn ler(musica: &Path) -> Option<(Letra, Origem)> {
-    if let Ok(bytes) = std::fs::read(arquivo_lrc(musica)) {
-        let texto = String::from_utf8(bytes.clone()).unwrap_or_else(|_| latin1(&bytes));
-        if let Some(l) = interpretar(&texto) {
-            return Some((l, Origem::ArquivoLrc));
+    for p in [arquivo_lrc(musica), musica.with_extension("ttml")] {
+        if let Ok(bytes) = std::fs::read(p) {
+            let texto = String::from_utf8(bytes.clone()).unwrap_or_else(|_| latin1(&bytes));
+            if let Some(l) = interpretar(&texto) {
+                return Some((l, Origem::ArquivoLrc));
+            }
         }
     }
     let texto = das_tags(musica)?;
@@ -447,5 +641,26 @@ mod testes {
         assert_eq!(o, Origem::ArquivoLrc);
         assert_eq!(sinc(l)[0].texto, "Coração");
         let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn ttml_por_palavra_e_por_linha() {
+        let x = r#"<?xml version="1.0"?>
+<tt xmlns="http://www.w3.org/ns/ttml" xmlns:ttm="x"><head/><body><div>
+  <p begin="00:01:02.500" end="1:05.000">
+    <span begin="62.5s">Céu</span> <span begin="1:03.1">&amp; mar</span><span ttm:role="x-translation">Sky</span>
+  </p>
+  <p begin="500ms">Antes<br/>de tudo</p>
+</div></body></tt>"#;
+        let l = sinc(interpretar(x).unwrap());
+        assert_eq!((l[0].inicio_ms, l[0].texto.as_str()), (500, "Antes de tudo"));
+        assert!(l[0].palavras.is_empty());
+        assert_eq!((l[1].inicio_ms, l[1].texto.as_str()), (62_500, "Céu & mar"));
+        assert_eq!(l[1].palavras[1].inicio_ms, 63_100);
+        assert_eq!(
+            interpretar("<tt><p>uma</p><p>duas</p></tt>"),
+            Some(Letra::Simples(vec!["uma".into(), "duas".into()]))
+        );
+        assert_eq!(interpretar("<3 amor"), Some(Letra::Simples(vec!["<3 amor".into()])));
     }
 }

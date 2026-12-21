@@ -23,6 +23,8 @@ use crate::Motor;
 #[derive(Debug, Clone)]
 pub enum Pedido {
     Letra(FaixaSemLetra),
+    /// Procura mesmo que já haja uma guardada. A de antes só sai se vier outra.
+    LetraDeNovo(FaixaSemLetra),
     Artista(String),
     /// Configuração mudou: recomeça a fila.
     Acordar,
@@ -191,6 +193,14 @@ impl Fundo {
                     debug!(erro = %e, "letra da faixa tocando");
                 }
             }
+            Pedido::LetraDeNovo(f) => {
+                if let Resultado::SemRede(e) = self.procurar_letra(&f, true) {
+                    self.motor.avisar(Event::Problem {
+                        message: i18n::trf!("Não deu para procurar a letra: {e}", e = e),
+                    });
+                    self.motor.avisar(Event::LyricsFound { path: f.caminho });
+                }
+            }
             Pedido::Artista(nome) if c.imagens_de_artistas => {
                 let _ = self.artista(&nome);
             }
@@ -275,6 +285,10 @@ impl Fundo {
         {
             return Resultado::Feito;
         }
+        self.procurar_letra(f, false)
+    }
+
+    fn procurar_letra(&mut self, f: &FaixaSemLetra, de_novo: bool) -> Resultado {
         let dur = (f.duracao_ms / 1000) as u32;
         match core_meta::lrclib::buscar(&f.artistas, &f.titulo, &f.album, dur) {
             Ok(achada) => {
@@ -300,7 +314,12 @@ impl Fundo {
                     achou,
                     quando: agora_s(),
                 };
-                let _ = self.motor.com_banco(|b| b.gravar_letra_online(&f.caminho, &g));
+                let guardar = achou
+                    || !de_novo
+                    || !matches!(self.motor.com_banco(|b| b.letra_online(&f.caminho)), Ok(Some(v)) if v.achou);
+                if guardar {
+                    let _ = self.motor.com_banco(|b| b.gravar_letra_online(&f.caminho, &g));
+                }
                 if achou {
                     debug!(faixa = %f.caminho, "letra baixada");
                 }

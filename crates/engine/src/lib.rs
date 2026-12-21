@@ -636,6 +636,15 @@ impl Motor {
         Ok(())
     }
 
+    /// Grava a coleção inteira num arquivo (o formato vem do nome). Devolve quantas faixas foram.
+    pub fn exportar_colecao(&self, colecao: &core_library::colecao::Colecao, destino: &Path) -> Res<usize> {
+        use core_library::playlist_io::{Formato, exportar_colecao};
+        let formato = Formato::do_caminho(destino)
+            .ok_or_else(|| Erro::Arquivo("use .m3u8, .xspf, .csv, .json ou .txt".into()))?;
+        std::fs::write(destino, exportar_colecao(&colecao.faixas, formato, Some(destino)))?;
+        Ok(colecao.faixas.len())
+    }
+
     /// Lê um arquivo de playlist, acha as faixas na coleção e cria a playlist com elas (o nome vem do
     /// arquivo). Devolve o id criado e o que não foi achado.
     pub fn importar_playlist(

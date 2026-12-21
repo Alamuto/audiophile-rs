@@ -1599,13 +1599,28 @@ impl Casca {
                     } else {
                         tr!("Ocultar faixa").into()
                     },
-                    Acao::Pagina(AcaoPagina::Ocultar(c)),
+                    Acao::Pagina(AcaoPagina::Ocultar(c.clone())),
                 ));
                 let texto = match m.artista.as_deref().filter(|a| !a.is_empty()) {
                     Some(a) => format!("{} — {a}", m.titulo),
                     None => m.titulo.clone(),
                 };
                 extras.push(item("share-2", tr!("Compartilhar").into(), Acao::Copiar(texto)));
+                extras.push((
+                    "text-quote",
+                    tr!("Procurar a letra de novo").into(),
+                    Acao::LetraDeNovo(c.clone()),
+                    true,
+                    true,
+                    false,
+                ));
+                if self.motor.letra_online(&c).is_some_and(|g| g.achou && !g.instrumental) {
+                    extras.push(item(
+                        "file-text",
+                        tr!("Gravar a letra no arquivo").into(),
+                        Acao::LetraNoArquivo(c),
+                    ));
+                }
             }
             // "Ir para…" some quando já se está na página (o álbum aberto, o artista aberto)
             let album_aberto = match (self.detalhe.as_ref(), self.colecao.as_ref()) {

@@ -60,6 +60,7 @@ mod pacote;
 mod paginas_ui;
 mod plugins_ui;
 mod render;
+mod repetidas_ui;
 mod servicos_ui;
 mod sessao;
 mod sistema;

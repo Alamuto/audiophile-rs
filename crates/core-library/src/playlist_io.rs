@@ -193,6 +193,86 @@ fn csv_linhas(texto: &str) -> Vec<Vec<String>> {
     linhas
 }
 
+/// A coleção inteira num arquivo. A planilha e o JSON levam tudo que o app sabe de cada faixa; os outros
+/// formatos saem como uma playlist.
+pub fn exportar_colecao(faixas: &[crate::colecao::Faixa], formato: Formato, destino: Option<&Path>) -> String {
+    match formato {
+        Formato::Csv => {
+            let mut s = String::from(
+                "titulo,artista,album,artista_do_album,genero,ano,disco,faixa,duracao_s,formato,bits,hz,kbps,nota,amada,tocadas,caminho\n",
+            );
+            for f in faixas {
+                let texto = [
+                    f.titulo_ou_arquivo().to_owned(),
+                    f.artistas.join("; "),
+                    f.album.clone(),
+                    f.artistas_album.join("; "),
+                    f.generos.join("; "),
+                ];
+                let numero = |n: u32| if n == 0 { String::new() } else { n.to_string() };
+                let resto = [
+                    numero(f.ano),
+                    numero(f.disco),
+                    numero(f.numero),
+                    f.duracao_ms.div_ceil(1000).to_string(),
+                    csv_campo(&f.formato),
+                    numero(f.bits),
+                    numero(f.taxa),
+                    numero(f.kbps),
+                    numero(f.nota),
+                    u8::from(f.amada).to_string(),
+                    f.tocada_vezes.to_string(),
+                    csv_campo(&f.caminho),
+                ];
+                let linha: Vec<String> = texto.iter().map(|t| csv_campo(t)).chain(resto).collect();
+                s.push_str(&linha.join(","));
+                s.push('\n');
+            }
+            s
+        }
+        Formato::Json => {
+            let v: Vec<serde_json::Value> = faixas
+                .iter()
+                .map(|f| {
+                    serde_json::json!({
+                        "titulo": f.titulo_ou_arquivo(),
+                        "artistas": f.artistas,
+                        "album": f.album,
+                        "artistas_do_album": f.artistas_album,
+                        "generos": f.generos,
+                        "ano": f.ano,
+                        "disco": f.disco,
+                        "faixa": f.numero,
+                        "duracao_ms": f.duracao_ms,
+                        "formato": f.formato,
+                        "bits": f.bits,
+                        "hz": f.taxa,
+                        "kbps": f.kbps,
+                        "nota": f.nota,
+                        "amada": f.amada,
+                        "tocadas": f.tocada_vezes,
+                        "caminho": f.caminho,
+                    })
+                })
+                .collect();
+            serde_json::to_string_pretty(&v).unwrap_or_default()
+        }
+        _ => {
+            let v: Vec<Entrada> = faixas
+                .iter()
+                .map(|f| Entrada {
+                    caminho: f.caminho.clone(),
+                    titulo: f.titulo_ou_arquivo().to_owned(),
+                    artista: f.artistas.join("; "),
+                    album: f.album.clone(),
+                    duracao_ms: f.duracao_ms,
+                })
+                .collect();
+            exportar("Audiophile", &v, formato, destino)
+        }
+    }
+}
+
 /// O texto do arquivo exportado. No M3U8 os caminhos ficam relativos à pasta do arquivo quando a
 /// faixa está abaixo dela (assim a pasta pode mudar de lugar ou ir para o celular inteira).
 pub fn exportar(nome: &str, faixas: &[Entrada], formato: Formato, destino: Option<&Path>) -> String {

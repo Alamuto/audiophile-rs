@@ -332,6 +332,38 @@ fn trocar_capa(p: &Path, c: &MudarCapa) -> Result<bool, String> {
     }
 }
 
+/// Põe a letra (LRC, TTML ou texto) dentro do arquivo, no lugar da que houver.
+pub fn gravar_letra(p: &Path, letra: &str) -> Result<bool, String> {
+    if !editavel(p) {
+        return Err(i18n::tr!("este formato não guarda informações que dê para editar").into());
+    }
+    na_copia(p, |copia| {
+        let linhas = |l: &mut Vec<Vec<u8>>| {
+            let tirou = core_library::flac_comentario::trocar(l, "UNSYNCEDLYRICS", &[]);
+            core_library::flac_comentario::trocar(l, "LYRICS", &[letra.to_owned()]) | tirou
+        };
+        match extensao(copia).as_str() {
+            "flac" => core_library::flac_comentario::editar(copia, linhas).map_err(|e| e.to_string()),
+            "opus" => crate::ogg::editar_tags(copia, linhas).map_err(|e| e.to_string()),
+            _ => no_lofty(copia, |tag| {
+                use lofty::tag::ItemKey;
+                // no MP3 a letra mora no USLT; nos outros, em LYRICS
+                let k = if tag.tag_type() == lofty::tag::TagType::Id3v2 {
+                    ItemKey::UnsyncLyrics
+                } else {
+                    ItemKey::Lyrics
+                };
+                if tag.get_string(k) == Some(letra) {
+                    return false;
+                }
+                tag.remove_key(ItemKey::Lyrics);
+                tag.remove_key(ItemKey::UnsyncLyrics);
+                tag.insert_text(k, letra.to_owned())
+            }),
+        }
+    })
+}
+
 /// Mede o volume (EBU R128) e grava as etiquetas da faixa. O ajuste do álbum vem depois, com
 /// [`crate::sonoridade::aplicar_album`]. `Ok(false)`: silêncio, ou já estava igual.
 pub fn medir_volume(p: &Path, cancelar: &AtomicBool) -> Result<bool, String> {
@@ -449,6 +481,19 @@ mod testes {
         let x = t.0.join("a.txt");
         std::fs::write(&x, b"x").unwrap();
         assert!(aplicar(&x, &edicao(&[(Campo::Titulo, "Oi")])).is_err());
+    }
+
+    #[test]
+    fn a_letra_vai_para_dentro_do_arquivo() {
+        let t = Tmp::new("editor-letra");
+        let f = flac(&t.0.join("a.flac"), 0.2);
+        let w = wav(&t.0.join("a.wav"), 44_100, 1, 16, &[0; 4000]);
+        for p in [f, w] {
+            assert!(gravar_letra(&p, "[00:01.00]Oi").unwrap());
+            assert!(!gravar_letra(&p, "[00:01.00]Oi").unwrap());
+            let (l, _) = core_meta::letras::ler(&p).unwrap_or_else(|| panic!("{}", p.display()));
+            assert!(l.sincronizada());
+        }
     }
 
     #[test]

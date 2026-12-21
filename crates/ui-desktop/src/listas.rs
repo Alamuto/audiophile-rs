@@ -379,7 +379,7 @@ pub enum NoArvore {
     Playlist(i64),
 }
 
-fn pasta_de_musica() -> PathBuf {
+pub fn pasta_de_musica() -> PathBuf {
     std::env::var_os("USERPROFILE")
         .map(|h| PathBuf::from(h).join("Music"))
         .filter(|p| p.is_dir())

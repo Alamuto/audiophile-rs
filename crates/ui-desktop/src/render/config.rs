@@ -1929,6 +1929,51 @@ impl Casca {
                 .child(barra)
                 .into_any_element();
         }
+        let mut formatos = div().flex().gap(px(8.0));
+        for (id, f) in [
+            ("exp_csv", core_library::playlist_io::Formato::Csv),
+            ("exp_json", core_library::playlist_io::Formato::Json),
+            ("exp_m3u8", core_library::playlist_io::Formato::M3u8),
+        ] {
+            formatos = formatos.child(self.botao(
+                id,
+                None,
+                &f.extensao().to_uppercase(),
+                false,
+                v,
+                cx,
+                Acao::Repetidas(crate::repetidas_ui::AcaoRepetidas::Exportar(f)),
+            ));
+        }
+        let exportar = self.linha_cfg(
+            "cfg_exportar",
+            "file-down",
+            tr!("Exportar a coleção"),
+            tr!("A lista das suas faixas numa planilha, em JSON ou como playlist"),
+            Some(formatos.into_any_element()),
+            None,
+            v,
+            cx,
+        );
+        let repetidas_b = self.botao(
+            "cfg_repetidas",
+            Some("copy-check"),
+            tr!("Ver"),
+            false,
+            v,
+            cx,
+            Acao::Ir(Tela::Repetidas),
+        );
+        let repetidas = self.linha_cfg(
+            "cfg_repetidas_l",
+            "copy-check",
+            tr!("Músicas repetidas"),
+            tr!("Compare as versões e fique com a melhor"),
+            Some(repetidas_b.into_any_element()),
+            None,
+            v,
+            cx,
+        );
         let obs = self.op_cfg(
             "cfg_observar",
             "eye",
@@ -2065,7 +2110,11 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Qualidade"),
-                linhas: self.linhas_conferencia(v, cx),
+                linhas: {
+                    let mut l = self.linhas_conferencia(v, cx);
+                    l.push(repetidas);
+                    l
+                },
             },
             Bloco {
                 titulo: tr!("Álbuns, artistas e ordem"),
@@ -2073,7 +2122,11 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Listas"),
-                linhas: self.linhas_listas(v, cx),
+                linhas: {
+                    let mut l = self.linhas_listas(v, cx);
+                    l.push(exportar);
+                    l
+                },
             },
             Bloco {
                 titulo: tr!("Telas da lateral"),

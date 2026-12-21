@@ -517,6 +517,17 @@ impl Casca {
             self.esteira_recarregar(cx);
             return;
         }
+        // `repetidas`: a tela; `repetidas_ficar`: a pergunta da primeira
+        if qual == "repetidas" || qual == "repetidas_ficar" {
+            self.ir(Tela::Repetidas);
+            if let (true, Some(g), Some(c)) = (qual != "repetidas", self.repetidas(), self.colecao.clone())
+                && let Some(&i) = g.first().and_then(|g| g.first())
+            {
+                let acao = crate::repetidas_ui::AcaoRepetidas::Ficar(c.faixas[i].id);
+                self.executar(&Acao::Repetidas(acao), window, cx);
+            }
+            return;
+        }
         // `verificador`: a tela; `verificador:CAMINHO` já confere
         if let Some(r) = qual.strip_prefix("verificador") {
             self.ir(Tela::Verificador);

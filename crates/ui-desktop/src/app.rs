@@ -51,6 +51,7 @@ pub enum Tela {
     Feedback,
     Spotify,
     Verificador,
+    Repetidas,
     Guia,
     Config,
 }
@@ -58,7 +59,7 @@ pub enum Tela {
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 20] = [
+    pub const TODAS: [Tela; 21] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -77,6 +78,7 @@ impl Tela {
         Tela::Feedback,
         Tela::Spotify,
         Tela::Verificador,
+        Tela::Repetidas,
         Tela::Guia,
         Tela::Config,
     ];
@@ -114,6 +116,7 @@ impl Tela {
             Tela::Feedback => tr!("Feedback"),
             Tela::Spotify => tr!("Trazer do Spotify"),
             Tela::Verificador => tr!("Verificador"),
+            Tela::Repetidas => tr!("Repetidas"),
             Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
         }
@@ -139,6 +142,7 @@ impl Tela {
             Tela::Feedback => "feedback",
             Tela::Spotify => "spotify",
             Tela::Verificador => "verificador",
+            Tela::Repetidas => "repetidas",
             Tela::Guia => "guia",
             Tela::Config => "config",
         }
@@ -168,6 +172,7 @@ impl Tela {
             Tela::Feedback => "megaphone",
             Tela::Spotify => "heart",
             Tela::Verificador => "scan-search",
+            Tela::Repetidas => "copy-check",
             Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
         }
@@ -186,7 +191,13 @@ impl Tela {
             Tela::Playlists => tr!("Ctrl 8"),
             Tela::Soulseek => tr!("Ctrl 2"),
             Tela::Comunidade => tr!("Ctrl 0"),
-            Tela::Pastas | Tela::Estatisticas | Tela::Feedback | Tela::Spotify | Tela::Verificador | Tela::Guia => "",
+            Tela::Pastas
+            | Tela::Estatisticas
+            | Tela::Feedback
+            | Tela::Spotify
+            | Tela::Verificador
+            | Tela::Repetidas
+            | Tela::Guia => "",
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
             Tela::Aparelhos => tr!("Ctrl D"),
@@ -353,6 +364,9 @@ pub enum Acao {
     Plugins(crate::plugins_ui::AcaoPlugins),
     Verificador(crate::verificador_ui::AcaoVerificador),
     Editor(crate::editor_ui::AcaoEditor),
+    Repetidas(crate::repetidas_ui::AcaoRepetidas),
+    LetraDeNovo(String),
+    LetraNoArquivo(String),
     Estatisticas(crate::estatisticas_ui::AcaoEstatisticas),
     Guia(crate::guia_ui::AcaoGuia),
 }
@@ -465,6 +479,7 @@ pub struct Casca {
     pub plugins: crate::plugins_ui::PluginsUi,
     pub verificador: crate::verificador_ui::VerificadorUi,
     pub editor: Option<crate::editor_ui::EditorTags>,
+    pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
     pub foco: FocusHandle,
@@ -958,6 +973,7 @@ impl Casca {
             plugins: Default::default(),
             verificador: Default::default(),
             editor: None,
+            repetidas_ui: Default::default(),
             estatisticas: Default::default(),
             guia,
             foco: cx.focus_handle(),
@@ -1652,6 +1668,9 @@ impl Casca {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
             Acao::Plugins(a) => self.executar_plugins(a, cx),
+            Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
+            Acao::LetraDeNovo(c) => self.letra_de_novo(c, cx),
+            Acao::LetraNoArquivo(c) => self.letra_no_arquivo(c, cx),
             Acao::Editor(a) => self.executar_editor(a, window, cx),
             Acao::Verificador(a) => self.executar_verificador(a, window, cx),
             Acao::Estatisticas(a) => self.executar_estatisticas(*a, cx),
