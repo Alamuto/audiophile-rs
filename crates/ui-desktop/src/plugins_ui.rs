@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use engine::plugins::regras::Regra;
+use engine::plugins::servico::Saude;
 use engine::plugins::{Efeito, Estado, Ficha, FichaNavegador, Plugin, Situacao, Tipo};
 use gpui_kit::{Context, PathPromptOptions};
 use i18n::{tr, trf};
@@ -39,6 +40,12 @@ pub enum AcaoPlugins {
     /// Os plugins de baixar antes do Soulseek.
     Primeiro(bool),
     Juntos(usize),
+    /// KB/s; 0: sem limite.
+    Limite(u64),
+    /// Pergunta ao plugin se o serviço funciona agora.
+    Conferir(String),
+    /// Abre o site do plugin.
+    Site(String),
 }
 
 /// O que a tela mostra, lido do disco de tempos em tempos (as regras mudam num editor à parte).
@@ -50,6 +57,8 @@ pub struct Quadro {
     pub erro_regras: Option<String>,
     pub navegador: Situacao,
     pub erro_bloqueio: Option<String>,
+    /// id → programa exigido que falta
+    pub faltas: std::collections::HashMap<String, String>,
     lido: Instant,
 }
 
@@ -64,6 +73,27 @@ pub struct PluginsUi {
     pub quadro: Option<std::rc::Rc<Quadro>>,
     /// Lendo ou instalando um pacote.
     pub trabalhando: bool,
+    /// id → o que o serviço respondeu (verdadeiro: funciona)
+    pub saude: std::collections::HashMap<String, (bool, String)>,
+    pub conferindo: std::collections::HashSet<String>,
+}
+
+/// O endereço do site do plugin, se a descrição traz um.
+pub fn site_de(descricao: &str) -> Option<String> {
+    descricao
+        .split_whitespace()
+        .map(|p| p.trim_matches(|c: char| matches!(c, '(' | ')' | '<' | '>' | ',' | ';')))
+        .find(|p| p.starts_with("https://") && p.len() > "https://".len())
+        .map(str::to_owned)
+}
+
+fn frase_da_saude(s: Saude) -> (bool, String) {
+    match s {
+        Saude::Funciona => (true, tr!("Funcionando agora").to_owned()),
+        Saude::Servicos(v) if v.is_empty() => (false, tr!("Nenhum serviço funcionando agora").to_owned()),
+        Saude::Servicos(v) => (true, trf!("Funcionando agora: {s}", s = v.join(", "))),
+        Saude::Fora(m) => (false, trf!("Fora do ar agora: {m}", m = m)),
+    }
 }
 
 pub fn nome_do_tipo(t: Tipo) -> &'static str {
@@ -116,6 +146,22 @@ fn pergunta(f: &Ficha, aviso: Option<String>) -> String {
         }
         t.push_str("\n\n");
         t.push_str(&trf!("Sites que ele declara: {s}", s = s));
+    }
+    if !f.requer.is_empty() {
+        t.push_str("\n\n");
+        t.push_str(&trf!(
+            "Precisa destes programas instalados: {p}",
+            p = f.requer.join(", ")
+        ));
+    }
+    let novidades = f.novidades.trim();
+    if !novidades.is_empty() {
+        let mut n: String = novidades.chars().take(600).collect();
+        if n.len() < novidades.len() {
+            n.push('…');
+        }
+        t.push_str("\n\n");
+        t.push_str(&trf!("Novidades: {n}", n = n));
     }
     if f.navegador {
         t.push_str("\n\n");
@@ -175,6 +221,11 @@ impl Casca {
             erro_regras,
             navegador: casa.navegador(),
             erro_bloqueio: casa.bloqueios().erro,
+            faltas: casa
+                .listar()
+                .iter()
+                .filter_map(|p| Some((p.ficha.id.clone(), casa.falta_programa(&p.ficha)?)))
+                .collect(),
             lido: Instant::now(),
         });
         self.plugins.quadro = Some(q.clone());
@@ -244,6 +295,35 @@ impl Casca {
             AcaoPlugins::Juntos(n) => {
                 let r = self.motor.plugins().juntos(*n);
                 self.plugin_gravou(r);
+            }
+            AcaoPlugins::Limite(n) => {
+                let r = self.motor.plugins().limitar(*n);
+                self.plugin_gravou(r);
+            }
+            AcaoPlugins::Site(u) => crate::config_ui::abrir_no_sistema(std::path::Path::new(u)),
+            AcaoPlugins::Conferir(id) => {
+                let q = self.plugins_quadro();
+                let Some(p) = q.plugins.iter().find(|p| &p.ficha.id == id).cloned() else {
+                    return;
+                };
+                if !self.plugins.conferindo.insert(id.clone()) {
+                    return;
+                }
+                let (casa, id) = (self.motor.plugins(), id.clone());
+                cx.spawn(async move |this, cx| {
+                    let r = cx
+                        .background_executor()
+                        .spawn(async move { casa.conferir(&p, &std::sync::atomic::AtomicBool::new(false)) })
+                        .await;
+                    let _ = this.update(cx, |me, cx| {
+                        me.plugins.conferindo.remove(&id);
+                        if let Some(s) = r {
+                            me.plugins.saude.insert(id, frase_da_saude(s));
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
             }
             AcaoPlugins::Remover(id) => {
                 let q = self.plugins_quadro();

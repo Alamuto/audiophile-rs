@@ -3877,6 +3877,14 @@ t-5511750c = the plugin stopped with an error and did not say which one ({ $e })
 # tr: {plugin} needs the plugin browser. Choose its file in Settings › Plugins
 t-4d16bc2a = { $plugin } needs the plugin browser. Choose its file in Settings › Plugins
 
+# pt: {plugin} precisa do programa {programa}, que não está instalado
+# tr: {plugin} needs the program {programa}, which isn't installed
+t-7bf1a8e9 = { $plugin } needs the program { $programa }, which isn't installed
+
+# pt: o serviço não respondeu o esperado
+# tr: the service didn't answer as expected
+t-9498fdd6 = the service didn't answer as expected
+
 # pt: a página tem {a0} músicas: use o link de um disco só
 # tr: the page has {a0} songs: use the link of a single album
 t-2be813b7 = the page has { $a0 } songs: use the link of a single album
@@ -3888,6 +3896,10 @@ t-f50fc880 = the site doesn't offer the file for download
 # pt: o site respondeu {a0}
 # tr: the site answered {a0}
 t-90213e25 = the site answered { $a0 }
+
+# pt: o plugin prometia {p} bits e trouxe {v}
+# tr: the plugin promised {p} bits and brought {v}
+t-97ac61a8 = the plugin promised { $p } bits and brought { $v }
 
 # pt: o plugin terminou sem trazer nenhum arquivo
 # tr: the plugin finished without bringing any file
@@ -7006,6 +7018,18 @@ t-18b4134c = It looks for lyrics.
 # tr: Left out: {s}
 t-11ae3bb3 = Left out: { $s }
 
+# pt: Fora do ar agora: {m}
+# tr: Down right now: {m}
+t-2cbaca20 = Down right now: { $m }
+
+# pt: Funcionando agora
+# tr: Working right now
+t-40b9c0d9 = Working right now
+
+# pt: Funcionando agora: {s}
+# tr: Working right now: {s}
+t-02df449c = Working right now: { $s }
+
 # pt: Instalar
 # tr: Install
 t-3f2e391f = Install
@@ -7030,6 +7054,14 @@ t-9fba25b8 = Lyrics
 # tr: Links
 t-9202088e = Links
 
+# pt: Nenhum serviço funcionando agora
+# tr: No service working right now
+t-f533b240 = No service working right now
+
+# pt: Novidades: {n}
+# tr: What's new: {n}
+t-68a679ce = What's new: { $n }
+
 # pt: Não deu para remover: {e}
 # tr: Couldn't remove: {e}
 t-43647167 = Couldn't remove: { $e }
@@ -7037,6 +7069,10 @@ t-43647167 = Couldn't remove: { $e }
 # pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
 # tr: Plugins that need it won't open until you choose another one.
 t-246b1337 = Plugins that need it won't open until you choose another one.
+
+# pt: Precisa destes programas instalados: {p}
+# tr: Needs these programs installed: {p}
+t-84e008b4 = Needs these programs installed: { $p }
 
 # pt: Remover
 # tr: Remove
@@ -11594,6 +11630,10 @@ t-cb3d1cb6 = Albums missing from { $artista }
 # tr: “{nome}” imported
 t-f40cab2c = “{ $nome }” imported
 
+# pt: Abrir o site do plugin
+# tr: Open the plugin's website
+t-742af1e9 = Open the plugin's website
+
 # pt: Ao mesmo tempo
 # tr: At the same time
 t-933c3135 = At the same time
@@ -11601,6 +11641,10 @@ t-933c3135 = At the same time
 # pt: Baixar primeiro pelos plugins
 # tr: Download through plugins first
 t-2781b730 = Download through plugins first
+
+# pt: Conferir o serviço agora
+# tr: Check the service now
+t-67003ffc = Check the service now
 
 # pt: Editar
 # tr: Edit
@@ -11614,6 +11658,10 @@ t-f4bb09b3 = Choose file
 # tr: Choose file…
 t-dbd736cd = Choose file…
 
+# pt: Falta um programa
+# tr: Missing a program
+t-93caf61a = Missing a program
+
 # pt: Instalados
 # tr: Installed
 t-cb51f753 = Installed
@@ -11621,6 +11669,10 @@ t-cb51f753 = Installed
 # pt: Lista de bloqueio
 # tr: Block list
 t-ea7c5121 = Block list
+
+# pt: Livre
+# tr: No limit
+t-de816d39 = No limit
 
 # pt: Navegador
 # tr: Browser
@@ -11670,6 +11722,10 @@ t-5f775124 = Plugins are separate programs: they bring more places to look for l
 # tr: Needs the browser
 t-fb57e412 = Needs the browser
 
+# pt: Precisa do programa {p}, que não está instalado
+# tr: Needs the program {p}, which isn't installed
+t-89d184ab = Needs the program { $p }, which isn't installed
+
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: How many requests the plugins download together
 t-c5814c7d = How many requests the plugins download together
@@ -11705,6 +11761,14 @@ t-ed3e76ff = All types
 # pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
 # tr: A text file with what each service may do. It applies as soon as you save
 t-2c7485d3 = A text file with what each service may do. It applies as soon as you save
+
+# pt: Vale para os plugins que aceitam um limite
+# tr: Applies to plugins that accept a limit
+t-bfc4c342 = Applies to plugins that accept a limit
+
+# pt: Velocidade máxima
+# tr: Maximum speed
+t-605dd82b = Maximum speed
 
 # pt: regra do app
 # tr: app rule

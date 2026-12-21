@@ -32,6 +32,10 @@ pub(super) fn etiqueta(texto: &str, tom: Cor) -> Div {
         .child(texto.to_owned())
 }
 
+fn q_saude(me: &Casca, id: &str) -> Option<(bool, String)> {
+    me.plugins.saude.get(id).cloned()
+}
+
 impl Casca {
     pub(super) fn blocos_plugins(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         let q = self.plugins_quadro();
@@ -79,8 +83,14 @@ impl Casca {
         let f = &p.ficha;
         let recusado = p.decisao.efeito == Efeito::Recusar;
         let ligado = !recusado && !q.estado.desligados.contains(&f.id);
+        let saude = q_saude(self, &f.id);
+        let falta = q.faltas.get(&f.id);
         let sub = if recusado {
             p.decisao.frase()
+        } else if let Some(prog) = falta {
+            trf!("Precisa do programa {p}, que não está instalado", p = prog)
+        } else if let Some((_, s)) = &saude {
+            s.clone()
         } else if f.sites.is_empty() {
             f.descricao.clone()
         } else {
@@ -106,6 +116,34 @@ impl Casca {
             cx,
             a(AcaoPlugins::Remover(f.id.clone())),
         );
+        let pode_conferir = !recusado && (!f.status.is_empty() || f.endereco_status.is_some());
+        let conferir = pode_conferir.then(|| {
+            if self.plugins.conferindo.contains(&f.id) {
+                Self::girando(16.0, v).into_any_element()
+            } else {
+                self.mini_botao(
+                    ("plugin_conferir", i),
+                    "activity",
+                    tr!("Conferir o serviço agora"),
+                    false,
+                    v,
+                    cx,
+                    a(AcaoPlugins::Conferir(f.id.clone())),
+                )
+                .into_any_element()
+            }
+        });
+        let site = crate::plugins_ui::site_de(&f.descricao).map(|u| {
+            self.mini_botao(
+                ("plugin_site", i),
+                "external-link",
+                tr!("Abrir o site do plugin"),
+                false,
+                v,
+                cx,
+                a(AcaoPlugins::Site(u)),
+            )
+        });
         let tem_opcoes = ligado && !f.opcoes.is_empty();
         let mut opcoes = div().flex().flex_wrap().gap(px(8.0));
         for (n, o) in f.opcoes.iter().enumerate().filter(|_| tem_opcoes) {
@@ -158,12 +196,20 @@ impl Casca {
                 let tom = if tem { v.acento } else { t().tom_aviso };
                 d.child(etiqueta(tr!("Precisa do navegador"), tom))
             })
+            .when(falta.is_some() && !recusado, |d| {
+                d.child(etiqueta(tr!("Falta um programa"), t().tom_aviso))
+            })
             .child(
                 tipo(div(), t().tipo.caption)
                     .flex_none()
                     .text_color(v.tenue())
                     .child(f.versao.clone()),
             );
+        let tom_sub = match &saude {
+            Some((false, _)) => hsla(t().tom_erro),
+            _ if falta.is_some() => hsla(t().tom_aviso),
+            _ => v.tenue(),
+        };
         let cor_i = if ligado { v.ac() } else { v.tenue() };
         let linha = div()
             .flex()
@@ -190,11 +236,13 @@ impl Casca {
                     .child(nome)
                     .child(
                         tipo(div(), t().tipo.caption)
-                            .text_color(v.tenue())
+                            .text_color(tom_sub)
                             .truncate()
                             .child(sub.clone()),
                     ),
             )
+            .children(site)
+            .children(conferir)
             .child(tirar)
             .child(chave);
         let el = div()
@@ -344,6 +392,27 @@ impl Casca {
                 v,
                 cx,
             );
+            const LIMITES: [u64; 4] = [0, 1024, 5 * 1024, 20 * 1024];
+            let atual = LIMITES.iter().position(|n| *n == q.estado.limite_kbps).unwrap_or(0);
+            let limite = self.segmentos(
+                "plugin_limite",
+                &[("", tr!("Livre")), ("", "1 MB/s"), ("", "5 MB/s"), ("", "20 MB/s")],
+                atual,
+                72.0,
+                LIMITES.iter().map(|n| a(AcaoPlugins::Limite(*n))).collect(),
+                v,
+                cx,
+            );
+            linhas.push(self.linha_cfg(
+                "plugin_limite_l",
+                "gauge",
+                tr!("Velocidade máxima"),
+                tr!("Vale para os plugins que aceitam um limite"),
+                Some(limite.into_any_element()),
+                None,
+                v,
+                cx,
+            ));
             linhas.push(self.linha_cfg(
                 "plugin_juntos_l",
                 "layers-2",
