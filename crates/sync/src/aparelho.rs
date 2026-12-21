@@ -34,6 +34,8 @@ pub const ESPERA_FLUXO: Duration = Duration::from_secs(10);
 const MUDA: Duration = Duration::from_secs(4);
 /// ...e por este, se nem o relay religou.
 const RELAY_PRESO: Duration = Duration::from_secs(2);
+/// Quanto esperar pelos pacotes que já vinham quando a rede mudou, em `largar_se_muda`.
+const A_CAMINHO: Duration = Duration::from_millis(300);
 /// Tempo sem chegar um byte de um arquivo antes de desistir dele (o PC vivo mas parado: disco
 /// dormindo, unidade de rede caída). A próxima rodada retoma da parte.
 pub const ESPERA_BYTES: Duration = Duration::from_secs(60);
@@ -468,7 +470,6 @@ impl Cliente {
     /// se não chegar nem um pacote em `MUDA`, larga: quem estava esperando conecta de novo na hora.
     async fn largar_se_muda(&self) {
         let Some(c) = self.viva() else { return };
-        let antes = c.stats().udp_rx.datagrams;
         let pergunta = async {
             let (mut s, mut r) = c.open_bi().await.ok()?;
             quadro::escrever(&mut s, &Chamada::agora(Operacao::Eu)).await.ok()?;
@@ -476,8 +477,16 @@ impl Cliente {
             quadro::ler::<Resposta>(&mut r).await.ok()
         };
         tokio::pin!(pergunta);
+        // o que já estava a caminho quando a rede sumiu ainda chega: não prova que a conexão vive
+        if tokio::time::timeout(A_CAMINHO, &mut pergunta).await.is_ok() {
+            return;
+        }
+        let antes = c.stats().udp_rx.datagrams;
         let muda = |c: &Connection| c.stats().udp_rx.datagrams == antes;
-        if tokio::time::timeout(RELAY_PRESO, &mut pergunta).await.is_ok() {
+        if tokio::time::timeout(RELAY_PRESO - A_CAMINHO, &mut pergunta)
+            .await
+            .is_ok()
+        {
             return;
         }
         let ep = self.ponto();
