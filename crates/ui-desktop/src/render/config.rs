@@ -956,7 +956,7 @@ impl Casca {
 
     /// Fichas de uma lista de palavras, com "×" em cada uma e "+" no fim.
     fn fichas(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
-        const IDS: [&str; 6] = ["fx_sep", "fx_nao", "fx_pre", "fx_ign", "fx_nome", "fx_atu"];
+        const IDS: [&str; 7] = ["fx_sep", "fx_nao", "fx_pre", "fx_ign", "fx_nome", "fx_atu", "fx_rel"];
         let base = match l {
             Lista::Separadores => 0,
             Lista::NaoSeparar => 1,
@@ -964,6 +964,7 @@ impl Casca {
             Lista::IgnorarRede => 3,
             Lista::NomePc => 4,
             Lista::EnderecoAtualizacoes => 5,
+            Lista::RelayProprio => 6,
         };
         let itens = l.ler(&self.motor.config());
         let mut d = div().flex().flex_wrap().gap(px(6.0)).px(px(54.0)).pb(px(12.0));
@@ -3505,6 +3506,137 @@ impl Casca {
             v,
             cx,
         );
+        use engine::streaming::PcAcordado;
+        let st = self.motor.config().streaming;
+        const QUANDO: [PcAcordado; 3] = [PcAcordado::Sempre, PcAcordado::Ouvindo, PcAcordado::Nunca];
+        let seg = self
+            .segmentos(
+                "acordado",
+                &[
+                    ("", tr!("Com o app aberto")),
+                    ("", tr!("Só ouvindo")),
+                    ("", tr!("Nunca")),
+                ],
+                QUANDO.iter().position(|q| *q == st.pc_acordado).unwrap_or(0),
+                132.0,
+                QUANDO.iter().map(|q| c(AcaoConfig::PcAcordado(*q))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
+        let acordado = self.linha_cfg(
+            "cfg_pc_acordado",
+            "laptop",
+            tr!("PC acordado"),
+            tr!("O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve"),
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        const GB: [u32; 4] = [2, 5, 10, 20];
+        let mut opcoes = GB.to_vec();
+        if !opcoes.contains(&st.cache_gb) {
+            opcoes.push(st.cache_gb);
+            opcoes.sort_unstable();
+        }
+        let nomes: Vec<(&'static str, String)> = opcoes.iter().map(|n| ("", format!("{n} GB"))).collect();
+        let seg = self
+            .segmentos_prontos(
+                "cache_ouvir",
+                &nomes,
+                opcoes.iter().position(|n| *n == st.cache_gb).unwrap_or(0),
+                64.0,
+                opcoes.iter().map(|n| c(AcaoConfig::CacheDoStreaming(*n))).collect(),
+                v,
+                cx,
+            )
+            .into_any_element();
+        let limpar = self
+            .botao(
+                "cfg_cache_ouvir_x",
+                Some("trash-2"),
+                tr!("Esvaziar"),
+                false,
+                v,
+                cx,
+                c(AcaoConfig::EsvaziarCacheDoStreaming),
+            )
+            .into_any_element();
+        let usado = match self.cache_ouvir {
+            Some((quando, n)) if quando.elapsed().as_secs() < 5 => n,
+            _ => {
+                let n = self.motor.cache_de_ouvir_bytes();
+                self.cache_ouvir = Some((Instant::now(), n));
+                n
+            }
+        } as f64
+            / 1_048_576.0;
+        let cache = self.linha_cfg(
+            "cfg_cache_ouvir",
+            "database",
+            tr!("Espaço das conversões"),
+            &trf!(
+                "As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso",
+                mb = usado.ceil() as u64
+            ),
+            Some(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .child(seg)
+                    .child(limpar)
+                    .into_any_element(),
+            ),
+            None,
+            v,
+            cx,
+        );
+        let mudar = tipo(div(), t().tipo.callout)
+            .text_color(v.ac())
+            .child(tr!("Mudar"))
+            .into_any_element();
+        let situacao = match self.motor.remoto().and_then(|r| r.servidor().relay_ligado()) {
+            _ if cfg.relay.is_empty() => {
+                tr!("Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu").to_owned()
+            }
+            Some(true) => trf!("{relay} · ligado", relay = cfg.relay),
+            _ => trf!("{relay} · sem resposta por enquanto; os públicos ajudam", relay = cfg.relay),
+        };
+        let relay = self.linha_cfg(
+            "cfg_relay",
+            "server",
+            tr!("Relay próprio"),
+            &situacao,
+            Some(mudar),
+            Some(c(AcaoConfig::NovoItem(Lista::RelayProprio))),
+            v,
+            cx,
+        );
+        let ver = self
+            .botao(
+                "cfg_relay_guia",
+                Some("external-link"),
+                tr!("Abrir o guia"),
+                false,
+                v,
+                cx,
+                Acao::Servico(crate::servicos_ui::AcaoServico::AbrirUrl(
+                    "https://github.com/Alamuto/audiophile-rs/blob/main/docs/FORA-DE-CASA.md".into(),
+                )),
+            )
+            .into_any_element();
+        let guia_relay = self.linha_cfg(
+            "cfg_relay_ajuda",
+            "book-open",
+            tr!("Ouvir fora de casa"),
+            tr!("Como o celular acha o PC, o Tailscale e como montar um relay próprio"),
+            Some(ver),
+            None,
+            v,
+            cx,
+        );
         let ign = self.linha_cfg(
             "cfg_rede_ignorar",
             "folder-x",
@@ -3527,7 +3659,15 @@ impl Casca {
                 linhas: vec![canal, aceitar, nome, abrir],
             },
             Bloco {
-                titulo: tr!("Sincronização"),
+                titulo: tr!("Ouvir no celular"),
+                linhas: vec![acordado, cache],
+            },
+            Bloco {
+                titulo: tr!("Fora de casa"),
+                linhas: vec![relay, guia_relay],
+            },
+            Bloco {
+                titulo: tr!("Baixado no celular"),
                 linhas: vec![ign],
             },
         ]

@@ -199,6 +199,10 @@ impl Casca {
                     let atual = self.motor.config().rede.nome;
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
+                if *l == crate::config_ui::Lista::RelayProprio {
+                    let atual = self.motor.config().rede.relay;
+                    e.update(cx, |s, cx| s.set_value(atual, window, cx));
+                }
                 if *l == crate::config_ui::Lista::EnderecoAtualizacoes {
                     let atual = self.motor.config().atualizacoes.endereco;
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));

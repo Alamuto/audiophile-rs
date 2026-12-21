@@ -443,6 +443,8 @@ pub enum Lista {
     NomePc,
     /// `[atualizacoes] endereco` (R8.8): um valor só.
     EnderecoAtualizacoes,
+    /// `[rede] relay` (R11.8): um valor só.
+    RelayProprio,
 }
 
 impl Lista {
@@ -452,6 +454,7 @@ impl Lista {
             Lista::NaoSeparar => c.biblioteca.nao_separar.clone(),
             Lista::Prefixos => c.biblioteca.prefixos_ordem.clone(),
             Lista::IgnorarRede => c.rede.ignorar.clone(),
+            Lista::RelayProprio => [c.rede.relay.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
             Lista::NomePc => [c.rede.nome.clone()].into_iter().filter(|x| !x.is_empty()).collect(),
             Lista::EnderecoAtualizacoes => [c.atualizacoes.endereco.clone()]
                 .into_iter()
@@ -465,7 +468,9 @@ impl Lista {
             Lista::Separadores => &mut c.biblioteca.separadores_artista,
             Lista::NaoSeparar => &mut c.biblioteca.nao_separar,
             Lista::Prefixos => &mut c.biblioteca.prefixos_ordem,
-            Lista::IgnorarRede | Lista::NomePc | Lista::EnderecoAtualizacoes => &mut c.rede.ignorar,
+            Lista::IgnorarRede | Lista::NomePc | Lista::EnderecoAtualizacoes | Lista::RelayProprio => {
+                &mut c.rede.ignorar
+            }
         }
     }
 
@@ -477,6 +482,7 @@ impl Lista {
             Lista::IgnorarRede => tr!("Pasta que não vai aos aparelhos"),
             Lista::NomePc => tr!("Nome do PC nos aparelhos"),
             Lista::EnderecoAtualizacoes => tr!("Endereço das atualizações"),
+            Lista::RelayProprio => tr!("Relay próprio"),
         }
     }
 
@@ -487,6 +493,7 @@ impl Lista {
             Lista::Prefixos => tr!("Uma palavra: The, Los, Os…"),
             Lista::IgnorarRede => tr!("O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)"),
             Lista::NomePc => tr!("Vazio usa o nome do computador"),
+            Lista::RelayProprio => tr!("https://relay.exemplo.org · vazio usa os públicos"),
             Lista::EnderecoAtualizacoes => tr!("https://api.github.com/repos/DONO/REPO/releases · vazio desliga"),
         }
     }
@@ -636,6 +643,11 @@ pub enum AcaoConfig {
     AtalhosPadrao,
     NivelLog(&'static str),
     AbrirDados,
+    /// Quando o PC fica acordado por causa dos aparelhos (R11).
+    PcAcordado(engine::streaming::PcAcordado),
+    /// Espaço do cache das conversões para o celular (GB).
+    CacheDoStreaming(u32),
+    EsvaziarCacheDoStreaming,
     /// Voltar o banco a uma cópia (R11): o primeiro clique arma, o segundo fecha o app e volta.
     VoltarCopia(PathBuf),
     /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
@@ -1179,6 +1191,19 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.logs.nivel = n);
             }
             AcaoConfig::AbrirDados => abrir_no_sistema(&self.motor.locais().dados),
+            AcaoConfig::PcAcordado(q) => {
+                let q = *q;
+                let _ = self.motor.mudar_config(|c| c.streaming.pc_acordado = q);
+            }
+            AcaoConfig::CacheDoStreaming(n) => {
+                let n = *n;
+                let _ = self.motor.mudar_config(|c| c.streaming.cache_gb = n);
+            }
+            AcaoConfig::EsvaziarCacheDoStreaming => {
+                self.motor.esvaziar_cache_de_ouvir();
+                self.cache_ouvir = None;
+                self.tocar_som(Som::Chegou);
+            }
             AcaoConfig::VoltarCopia(p) => {
                 if self.volta_armada.as_ref() != Some(p) {
                     self.volta_armada = Some(p.clone());
@@ -1816,6 +1841,30 @@ impl Casca {
                 self.atualizacao = Default::default();
                 self.tocar_som(Som::Chegou);
                 self.fechar_dialogo(window, cx);
+            }
+            Some((Some(Lista::RelayProprio), _)) => {
+                let texto = self
+                    .campos_servico
+                    .first()
+                    .map(|e| e.read(cx).value().trim().to_owned())
+                    .unwrap_or_default();
+                if !texto.is_empty() && sync::ponto::ler_relay(&texto).is_none() {
+                    self.listas.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let _ = self.motor.mudar_config(|c| c.rede.relay = texto);
+                self.tocar_som(Som::Chegou);
+                self.fechar_dialogo(window, cx);
+                // aplica no canal já aberto, fora da linha da interface (fala com a rede)
+                if self.motor.remoto().is_some() {
+                    let m = self.motor.clone();
+                    std::thread::spawn(move || {
+                        if let Err(e) = m.remoto_ligar() {
+                            tracing::warn!(erro = %e, "relay próprio");
+                        }
+                    });
+                }
             }
             Some((Some(Lista::NomePc), _)) => {
                 let texto = self

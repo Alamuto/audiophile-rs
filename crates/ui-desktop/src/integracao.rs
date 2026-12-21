@@ -232,6 +232,15 @@ impl Casca {
                 self.aparelhos.sujo = true;
                 self.aparelhos_recarregar(cx);
             }
+            Event::StreamingChanged => {
+                self.aparelhos.ouvindo = self
+                    .motor
+                    .ouvintes()
+                    .into_iter()
+                    .map(|o| (o.aparelho.clone(), o))
+                    .collect();
+                cx.notify();
+            }
             Event::SpotifyChanged { library } => self.spotify_mudou(library, cx),
             Event::RemoteCommand { device, command } => {
                 let c = match command {

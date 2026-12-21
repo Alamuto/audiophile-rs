@@ -147,6 +147,16 @@ pub fn atender_volta(banco: &Path) -> Res<bool> {
         let _ = std::fs::remove_file(&pedido);
         return Ok(false);
     };
+    // alguém ainda está com o banco aberto (no Windows o arquivo não sairia do lugar): nada foi mexido, tenta depois
+    #[cfg(windows)]
+    if banco.exists() {
+        use std::os::windows::fs::OpenOptionsExt;
+        std::fs::OpenOptions::new()
+            .read(true)
+            .share_mode(0)
+            .open(banco)
+            .map_err(falhou)?;
+    }
     let novo = banco.with_extension("volta");
     std::fs::copy(&copia.arquivo, &novo).map_err(falhou)?;
     if banco.exists() {

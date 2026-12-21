@@ -85,6 +85,16 @@ fn tem(nome: &str) -> bool {
 }
 
 fn main() {
+    // R11: a volta a uma cópia do banco, pedida por um app que está saindo. Não abre nada além daquele arquivo
+    if let Some(b) = arg("--so-voltar") {
+        for _ in 0..60 {
+            if core_store::copias::atender_volta(std::path::Path::new(&b)).is_ok() {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(500));
+        }
+        return;
+    }
     // R8.10: árabe, persa e hebraico ainda saem com as letras invertidas no GPUI (questionário R8, item 11)
     i18n::sem_escrita_da_direita();
     // `--portatil PASTA`: banco, config e sessão numa pasta só (capturas e testes sem tocar nos dados reais)
@@ -373,9 +383,12 @@ fn main() {
         });
     // saiu pelo caminho normal: um pânico numa linha à parte não conta como queda
     engine::trilha::encerrar();
-    // "Voltar a uma cópia" (Configurações): agora, com o app fechado, para a versão anterior já achar o banco dela
-    if let Err(e) = core_store::copias::atender_volta(&banco) {
-        tracing::warn!(erro = %e, "a volta à cópia fica para a próxima abertura");
+    // "Voltar a uma cópia" (Configurações): outro processo espera este sair e faz a troca, para a versão anterior já
+    // achar o banco dela. Se ele não conseguir, a volta acontece na próxima abertura
+    if core_store::copias::volta_pedida(&banco).is_some()
+        && let Ok(exe) = std::env::current_exe()
+    {
+        let _ = std::process::Command::new(exe).arg("--so-voltar").arg(&banco).spawn();
     }
 }
 

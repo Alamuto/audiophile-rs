@@ -741,6 +741,8 @@ pub struct Casca {
     pub avisar_atalhos: bool,
     /// A cópia do banco com o primeiro clique em "Voltar" dado: o segundo fecha o app e volta.
     pub volta_armada: Option<PathBuf>,
+    /// Quanto o cache das conversões ocupava, e quando foi lido (a tela não relê a pasta a cada quadro).
+    pub cache_ouvir: Option<(Instant, u64)>,
     // R3.6: Soulseek
     pub slsk: crate::slsk_ui::Slsk,
     pub social: crate::social_ui::Social,
@@ -1160,6 +1162,7 @@ impl Casca {
             observador: None,
             avisar_atalhos: false,
             volta_armada: None,
+            cache_ouvir: None,
             slsk,
             social,
             esteira,

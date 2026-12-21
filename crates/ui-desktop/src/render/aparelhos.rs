@@ -33,7 +33,7 @@ const PERMISSOES: [(Permission, &str, &str); 4] = [
 ];
 
 const MAIS: [u32; 5] = [0, 25, 50, 100, 200];
-const MAIS_MUSICAS: [u32; 5] = [0, 50, 100, 200, 500];
+const MAIS_MUSICAS: [u32; 6] = [0, 50, 100, 200, 500, 1000];
 /// Fichas das músicas marcadas uma a uma, no máximo (o resto vira "e mais N").
 const FICHAS: usize = 120;
 const LIMITES_GB: [u64; 6] = [0, 8, 16, 32, 64, 128];
@@ -612,6 +612,24 @@ impl Casca {
         if ap.estado != EstadoAparelho::Permitido {
             return c;
         }
+        if self.aparelhos.antigos.contains(&ap.id) {
+            c = c.child(
+                div()
+                    .p(px(10.0))
+                    .rounded(px(t().raio.medium))
+                    .bg(hsla(com_alfa(AMBAR, 0.12)))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .child(ico("circle-alert", 16.0, hsla(AMBAR)))
+                    .child(tipo(div(), t().tipo.caption).flex_1().min_w_0().text_color(v.texto()).child(tr!(
+                        "O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando."
+                    ))),
+            );
+        }
+        if let Some(l) = self.linha_ouvindo(i, ap, v) {
+            c = c.child(l);
+        }
         // permissões
         let mut fichas = div().flex().flex_wrap().gap(px(6.0));
         for (j, (perm, _, nome)) in PERMISSOES.iter().enumerate() {
@@ -692,7 +710,7 @@ impl Casca {
                             .child(
                                 tipo(div(), t().tipo.micro)
                                     .text_color(v.tenue())
-                                    .child(tr!("O QUE VAI")),
+                                    .child(tr!("BAIXADO NO CELULAR")),
                             )
                             .child(tipo(div(), t().tipo.callout).text_color(v.texto()).child(resumo(&s))),
                     )
@@ -725,6 +743,71 @@ impl Casca {
             );
         }
         c.child(bloco)
+    }
+
+    /// "Ouvindo agora" (R11), ou o que tocou por último no aparelho.
+    fn linha_ouvindo(&mut self, i: usize, ap: &Aparelho, v: &V) -> Option<Div> {
+        let agora = self.aparelhos.ouvindo.get(&ap.id).cloned();
+        let chave = format!("ap_ouvindo{i}");
+        self.alvo(&chave, "smooth", if agora.is_some() { 1.0 } else { 0.0 });
+        let k = self.v(&chave, 0.0).clamp(0.0, 1.0);
+        let (capa, sobre, titulo, sub, cor_sobre) = match &agora {
+            Some(o) => {
+                let mut sub = vec![o.artistas.clone()];
+                sub.push(match o.qualidade {
+                    None => tr!("Baixada no celular").to_owned(),
+                    Some(q) => match q.bits() {
+                        0 => tr!("Qualidade original").to_owned(),
+                        b => format!("Opus {} kbps", b / 1000),
+                    },
+                });
+                sub.push(match (o.qualidade, o.caminho.as_str()) {
+                    (None, _) | (_, "") => String::new(),
+                    (_, "local") => tr!("na rede de casa").to_owned(),
+                    (_, "relay") => tr!("pelo relay").to_owned(),
+                    _ => tr!("fora de casa, direto").to_owned(),
+                });
+                sub.retain(|x| !x.is_empty());
+                let capa = Some(o.capa.clone()).filter(|x| !x.is_empty());
+                (capa, tr!("OUVINDO AGORA"), o.titulo.clone(), sub.join(" · "), v.ac())
+            }
+            None => {
+                let (titulo, artistas, quando) = self.aparelhos.ultimas.get(&ap.id)?.clone();
+                let ha = ha_quanto(quando.max(0) as u64);
+                (
+                    None,
+                    tr!("OUVIU POR ÚLTIMO"),
+                    titulo,
+                    format!("{artistas} · {ha}"),
+                    v.tenue(),
+                )
+            }
+        };
+        Some(
+            div()
+                .flex()
+                .items_center()
+                .gap(px(12.0))
+                .p(px(8.0))
+                .rounded(px(t().raio.medium))
+                .bg(v.ac_a(0.08 * k))
+                .child(self.capa(capa.as_deref(), 44.0, t().raio.small, v))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .flex()
+                        .flex_col()
+                        .child(tipo(div(), t().tipo.micro).text_color(cor_sobre).child(sobre))
+                        .child(tipo(div(), t().tipo.callout).truncate().child(titulo))
+                        .child(
+                            tipo(div(), t().tipo.caption)
+                                .truncate()
+                                .text_color(v.fraco())
+                                .child(sub),
+                        ),
+                ),
+        )
     }
 
     // ------------------------------------------------------------------ diálogo da escolha
@@ -895,7 +978,7 @@ impl Casca {
             .gap(px(6.0))
             .child(self.ficha_ap(
                 "esc_curtidas".into(),
-                tr!("Curtidas"),
+                tr!("Todas as “Amei”"),
                 s.curtidas,
                 v,
                 cx,
@@ -980,7 +1063,7 @@ impl Casca {
             cx,
         );
         corpo = corpo
-            .child(titulo(tr!("MÚSICAS MAIS TOCADAS")))
+            .child(titulo(tr!("MÚSICAS MAIS OUVIDAS")))
             .child(div().flex().child(mais_musicas))
             .child(titulo(tr!("ÁLBUNS MAIS TOCADOS")))
             .child(div().flex().child(mais))
@@ -1020,13 +1103,13 @@ impl Casca {
         div()
             .flex()
             .flex_col()
-            .child(tipo(div(), t().tipo.headline).child(trf!("O que vai para {nome}", nome = nome)))
+            .child(tipo(div(), t().tipo.headline).child(trf!("Baixado em {nome}", nome = nome)))
             .child(
                 tipo(div(), t().tipo.body)
                     .pt(px(6.0))
                     .pb(px(12.0))
                     .text_color(v.fraco())
-                    .child(tr!("As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.")),
+                    .child(tr!("O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.")),
             )
             .child(
                 div()

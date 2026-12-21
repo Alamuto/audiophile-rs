@@ -395,7 +395,13 @@ mod testes {
     fn relay_proprio_so_com_https() {
         assert!(ler_relay(" https://relay.exemplo.org ").is_some());
         assert!(ler_relay("http://127.0.0.1:3340").is_some());
-        for ruim in ["", "relay.exemplo.org", "http://relay.exemplo.org", "ftp://a.b", "https://"] {
+        for ruim in [
+            "",
+            "relay.exemplo.org",
+            "http://relay.exemplo.org",
+            "ftp://a.b",
+            "https://",
+        ] {
             assert!(ler_relay(ruim).is_none(), "{ruim}");
         }
     }

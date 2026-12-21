@@ -83,9 +83,7 @@ impl Celular {
         let cliente = Cliente::abrir(chave, rede, addr, Some(&dir.join(FILA)))
             .await
             .map_err(|e| ErroRemoto::novo(codigos::INDISPONIVEL, e))?;
-        cliente
-            .usar_relay(pc.relay.as_deref().and_then(ponto::ler_relay))
-            .await;
+        cliente.usar_relay(pc.relay.as_deref().and_then(ponto::ler_relay)).await;
         Ok(Self {
             dir: dir.to_owned(),
             pc: Mutex::new(pc),
@@ -156,7 +154,9 @@ impl Celular {
         }
         self.pc.lock().unwrap().relay = relay.clone();
         let _ = gravar_json(&self.dir.join(PC), &self.pc());
-        self.cliente.usar_relay(relay.as_deref().and_then(ponto::ler_relay)).await;
+        self.cliente
+            .usar_relay(relay.as_deref().and_then(ponto::ler_relay))
+            .await;
     }
 
     /// Os endereços diretos que o PC mandou no `eu`: no cliente (disca direto) e no `pc.json` (vale na

@@ -32,6 +32,12 @@ pub struct AparelhosUi {
     /// Quem está conectado agora: id → "direto" ou "relay".
     pub conectados: HashMap<String, &'static str>,
     pub convite: Option<Convite>,
+    /// Quem ouve a coleção agora (R11): id → o quê.
+    pub ouvindo: HashMap<String, engine::streaming::Ouvinte>,
+    /// O que cada aparelho ouviu por último: id → (título, artistas, quando).
+    pub ultimas: HashMap<String, (String, String, i64)>,
+    /// Permitidos que já conectaram com um app de antes da 2.0.
+    pub antigos: std::collections::HashSet<String>,
     /// Artistas (pastas dos prontos) e playlists, para a escolha.
     pub opcoes: (Vec<String>, Vec<String>),
     pub carregando: bool,
@@ -98,7 +104,7 @@ pub fn ordem(e: EstadoAparelho) -> u8 {
     }
 }
 
-/// "Tudo", "2 artistas, 1 playlist e as 50 músicas mais tocadas", com o limite.
+/// "Tudo", "2 artistas, 1 playlist e as 50 músicas mais ouvidas", com o limite.
 pub fn resumo(s: &Selecao) -> String {
     use crate::slsk_ui::plural;
     let mut partes = Vec::new();
@@ -127,13 +133,13 @@ pub fn resumo(s: &Selecao) -> String {
         partes.push(plural(playlists.len(), tr!("playlist"), tr!("playlists")));
     }
     if s.curtidas {
-        partes.push(tr!("as curtidas").to_owned());
+        partes.push(tr!("as “Amei”").to_owned());
     }
     if s.pedidos {
         partes.push(tr!("os pedidos do celular").to_owned());
     }
     if s.mais_musicas > 0 {
-        partes.push(trf!("as {a0} músicas mais tocadas", a0 = s.mais_musicas));
+        partes.push(trf!("as {a0} músicas mais ouvidas", a0 = s.mais_musicas));
     }
     if s.mais_tocadas > 0 {
         partes.push(trf!("os {a0} álbuns mais tocados", a0 = s.mais_tocadas));
@@ -200,11 +206,33 @@ impl Casca {
                         None => (HashMap::new(), None),
                     };
                     let opcoes = motor.opcoes_de_escolha();
-                    (lista, andamento, conectados, convite, opcoes)
+                    let ouvindo: HashMap<_, _> =
+                        motor.ouvintes().into_iter().map(|o| (o.aparelho.clone(), o)).collect();
+                    let ultimas: HashMap<_, _> = lista
+                        .iter()
+                        .filter_map(|a| {
+                            let r = motor.com_banco(|b| b.historico_ultima_de(&a.nome)).ok().flatten()?;
+                            let vozes: Vec<_> = r.artistas.split(';').filter(|x| !x.trim().is_empty()).collect();
+                            Some((a.id.clone(), (r.titulo.clone(), vozes.join(", "), r.quando)))
+                        })
+                        .collect();
+                    let antigos = lista
+                        .iter()
+                        .filter(|a| a.tipo == "android" && a.visto.is_some() && motor.app_do_aparelho(&a.id).is_none())
+                        .map(|a| a.id.clone())
+                        .collect();
+                    (
+                        lista,
+                        andamento,
+                        conectados,
+                        convite,
+                        opcoes,
+                        (ouvindo, ultimas, antigos),
+                    )
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                let (lista, andamento, conectados, convite, opcoes) = r;
+                let (lista, andamento, conectados, convite, opcoes, escuta) = r;
                 // um aparelho novo pedindo para parear: avisa onde quer que esteja (a primeira leitura
                 // só conta, não avisa)
                 let pendentes = |l: &[Aparelho]| -> Vec<String> {
@@ -241,6 +269,7 @@ impl Casca {
                     qr,
                 });
                 a.opcoes = opcoes;
+                (a.ouvindo, a.ultimas, a.antigos) = escuta;
                 if me.aparelhos.sujo && me.tela == Tela::Aparelhos {
                     me.aparelhos_recarregar(cx);
                 } else if me.tela == Tela::Aparelhos {
@@ -378,6 +407,22 @@ impl Casca {
             ),
         ];
         a.conectados = [("b".to_owned(), "direto")].into_iter().collect();
+        a.ouvindo = [(
+            "b".to_owned(),
+            engine::streaming::Ouvinte {
+                aparelho: "b".into(),
+                nome: "Meu celular".into(),
+                faixa: String::new(),
+                titulo: "Roads".into(),
+                artistas: "Portishead".into(),
+                capa: String::new(),
+                qualidade: Some(sync::protocolo::Qualidade::Opus160),
+                caminho: "direto".into(),
+            },
+        )]
+        .into_iter()
+        .collect();
+        a.antigos = ["c".to_owned()].into_iter().collect();
         a.andamento = [
             (
                 "b".to_owned(),
@@ -655,7 +700,7 @@ mod testes {
         };
         assert_eq!(
             resumo(&s),
-            "1 música, 2 playlists, as curtidas e as 200 músicas mais tocadas"
+            "1 música, 2 playlists, as “Amei” e as 200 músicas mais ouvidas"
         );
         let nada = Selecao {
             tudo: false,

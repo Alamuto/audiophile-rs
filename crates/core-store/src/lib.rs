@@ -682,6 +682,19 @@ impl Banco {
         )?)
     }
 
+    /// A última reprodução de um aparelho.
+    pub fn historico_ultima_de(&self, aparelho: &str) -> Res<Option<Reproducao>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT faixa_id, caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho
+                 FROM historico WHERE aparelho = ?1 ORDER BY quando DESC, id DESC LIMIT 1",
+                [aparelho],
+                Reproducao::da_linha,
+            )
+            .optional()?)
+    }
+
     /// As últimas reproduções, da mais nova para a mais velha.
     pub fn historico(&self, limite: usize) -> Res<Vec<Reproducao>> {
         let mut st = self.conn.prepare(
