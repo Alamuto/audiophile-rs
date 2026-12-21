@@ -3828,10 +3828,6 @@ t-340669cb = pakketversie die Audiophile niet kent
 # tr: {plugin} heeft geen versie voor deze computer
 t-609f4f27 = { $plugin } heeft geen versie voor deze computer
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: dit is een betaalde dienst: Audiophile downloadt er niet van
-t-8a5c3b5f = dit is een betaalde dienst: Audiophile downloadt er niet van
-
 # pt: nenhum plugin cuida desse link
 # tr: geen enkele plug-in behandelt deze link
 t-883044d9 = geen enkele plug-in behandelt deze link
@@ -11360,10 +11356,6 @@ t-72b24dcd = Om bevestiging vragen
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Plug-ins zijn aparte programma's: ze geven meer plekken om songteksten, gegevens en muziek te zoeken.
 t-5f775124 = Plug-ins zijn aparte programma's: ze geven meer plekken om songteksten, gegevens en muziek te zoeken.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Heeft een aparte browser nodig: werkt hier mogelijk niet
-t-242eb9c1 = Heeft een aparte browser nodig: werkt hier mogelijk niet
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Hoeveel aanvragen de plug-ins tegelijk downloaden

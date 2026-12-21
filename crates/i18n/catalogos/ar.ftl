@@ -3828,10 +3828,6 @@ t-340669cb = إصدار حزمة لا يعرفه Audiophile
 # tr: لا يوجد إصدار من {plugin} لهذا الحاسوب
 t-609f4f27 = لا يوجد إصدار من { $plugin } لهذا الحاسوب
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: هذه خدمة مدفوعة: لا ينزّل Audiophile منها
-t-8a5c3b5f = هذه خدمة مدفوعة: لا ينزّل Audiophile منها
-
 # pt: nenhum plugin cuida desse link
 # tr: لا توجد إضافة تتعامل مع هذا الرابط
 t-883044d9 = لا توجد إضافة تتعامل مع هذا الرابط
@@ -11360,10 +11356,6 @@ t-72b24dcd = طلب التأكيد
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: الإضافات برامج مستقلة: توفّر أماكن أكثر للبحث عن الكلمات والبيانات والموسيقى.
 t-5f775124 = الإضافات برامج مستقلة: توفّر أماكن أكثر للبحث عن الكلمات والبيانات والموسيقى.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: تحتاج إلى متصفح مستقل: قد لا تعمل هنا
-t-242eb9c1 = تحتاج إلى متصفح مستقل: قد لا تعمل هنا
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: عدد الطلبات التي تنزّلها الإضافات معًا

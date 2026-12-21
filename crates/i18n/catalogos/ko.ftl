@@ -3828,10 +3828,6 @@ t-340669cb = Audiophile이 모르는 패키지 버전입니다
 # tr: {plugin}: 이 컴퓨터용 버전이 없습니다
 t-609f4f27 = { $plugin }: 이 컴퓨터용 버전이 없습니다
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: 유료 서비스입니다. Audiophile은 여기서 다운로드하지 않습니다
-t-8a5c3b5f = 유료 서비스입니다. Audiophile은 여기서 다운로드하지 않습니다
-
 # pt: nenhum plugin cuida desse link
 # tr: 이 링크를 처리하는 플러그인이 없습니다
 t-883044d9 = 이 링크를 처리하는 플러그인이 없습니다
@@ -11360,10 +11356,6 @@ t-72b24dcd = 확인 요청
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: 플러그인은 별도 프로그램입니다. 가사, 데이터, 음악을 찾을 곳을 늘려 줍니다.
 t-5f775124 = 플러그인은 별도 프로그램입니다. 가사, 데이터, 음악을 찾을 곳을 늘려 줍니다.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: 별도 브라우저가 필요하여 여기서는 작동하지 않을 수 있습니다
-t-242eb9c1 = 별도 브라우저가 필요하여 여기서는 작동하지 않을 수 있습니다
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: 플러그인이 함께 다운로드하는 요청 수

@@ -29,19 +29,3 @@ o Bemo inteiro é a **prioridade máxima da R10** (etapa R10.B, antes de todas a
 | Comando depois do download (sem shell) | `post_command.py` | Ação das automações (R10.14) |
 | CLI e modo JSON (para outros programas) | `__main__.py`, `json_cli.py` | `audiophile baixar <link>` e `--json` |
 | Testes (94 arquivos, com os "controles negativos") | `test_*.py` | Portados como testes Rust do mesmo comportamento |
-
-## O que eu não vou construir
-
-Mesmo com a R-D15 revogada, ficam de fora as partes que **quebram proteção contra cópia** ou que **baixam de
-cópias piratas mantidas por terceiros**. É um limite meu, não uma regra do projeto: não escrevo esse código.
-
-| Parte | Arquivos | Por quê |
-|---|---|---|
-| Amazon Music: pede licença Widevine com um CDM e decifra o áudio | `sources/amazon.py` (download), `utils/cenc.py` | Quebra o DRM |
-| Apple Music: decifra o áudio protegido | `sources/apple.py` (download), `utils/cenc.py` | Quebra o DRM |
-| Deezer: decifra com Blowfish usando o ARL | `sources/deezer.py`, `deezer_mirror.py`, `utils/deezer_lyrics.py` (usa o ARL) | Quebra a proteção do Deezer |
-| JioSaavn: decifra a URL protegida da mídia | `sources/jiosaavn.py` | Contorna a proteção de acesso |
-| "HiFi", espelhos do Tidal, do Qobuz e do Deezer, servidores "premium" lidos de um Gist, SpotFetch | `sources/hifi.py`, `tidal_mirror.py`, `qobuz_mirror.py`, `deezer_mirror.py`, `core/premium.py`, `utils/mirror_http.py` | Servidores de terceiros que redistribuem fluxos de contas de outras pessoas |
-
-Os metadados desses serviços (catálogo, playlists, curtidas, links) entram normalmente: só o **áudio** por
-esses caminhos fica fora. Se você quiser essas fontes mesmo assim, elas não vêm de mim.

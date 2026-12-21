@@ -3828,10 +3828,6 @@ t-340669cb = نسخهٔ بسته برای Audiophile ناشناخته است
 # tr: {plugin} برای این رایانه نسخه‌ای ندارد
 t-609f4f27 = { $plugin } برای این رایانه نسخه‌ای ندارد
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: سرویسی پولی است: Audiophile از آن بارگیری نمی‌کند
-t-8a5c3b5f = سرویسی پولی است: Audiophile از آن بارگیری نمی‌کند
-
 # pt: nenhum plugin cuida desse link
 # tr: هیچ افزونه‌ای به این پیوند رسیدگی نمی‌کند
 t-883044d9 = هیچ افزونه‌ای به این پیوند رسیدگی نمی‌کند
@@ -11360,10 +11356,6 @@ t-72b24dcd = درخواست تأیید
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: افزونه‌ها برنامه‌هایی جداگانه‌اند: جاهای بیشتری برای جست‌وجوی متن ترانه، داده و موسیقی می‌آورند.
 t-5f775124 = افزونه‌ها برنامه‌هایی جداگانه‌اند: جاهای بیشتری برای جست‌وجوی متن ترانه، داده و موسیقی می‌آورند.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: به مرورگری جداگانه نیاز دارد: شاید اینجا کار نکند
-t-242eb9c1 = به مرورگری جداگانه نیاز دارد: شاید اینجا کار نکند
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: افزونه‌ها چند درخواست را با هم بارگیری کنند

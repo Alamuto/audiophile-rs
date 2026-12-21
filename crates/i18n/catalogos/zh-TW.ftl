@@ -3828,10 +3828,6 @@ t-340669cb = Audiophile 不認識的套件版本
 # tr: {plugin} 沒有適用於這台電腦的版本
 t-609f4f27 = { $plugin } 沒有適用於這台電腦的版本
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: 這是付費服務:Audiophile 不從中下載
-t-8a5c3b5f = 這是付費服務:Audiophile 不從中下載
-
 # pt: nenhum plugin cuida desse link
 # tr: 沒有外掛能處理此連結
 t-883044d9 = 沒有外掛能處理此連結
@@ -11360,10 +11356,6 @@ t-72b24dcd = 要求確認
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: 外掛是獨立程式:為尋找歌詞、資料和音樂提供更多來源。
 t-5f775124 = 外掛是獨立程式:為尋找歌詞、資料和音樂提供更多來源。
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: 需要另外的瀏覽器:在這裡可能無法使用
-t-242eb9c1 = 需要另外的瀏覽器:在這裡可能無法使用
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: 外掛同時下載的點播數量

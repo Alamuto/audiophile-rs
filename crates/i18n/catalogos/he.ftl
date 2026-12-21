@@ -3828,10 +3828,6 @@ t-340669cb = גרסת חבילה ש-Audiophile אינו מכיר
 # tr: ל-{plugin} אין גרסה למחשב הזה
 t-609f4f27 = ל-{ $plugin } אין גרסה למחשב הזה
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: זה שירות בתשלום: Audiophile אינו מוריד ממנו
-t-8a5c3b5f = זה שירות בתשלום: Audiophile אינו מוריד ממנו
-
 # pt: nenhum plugin cuida desse link
 # tr: אין תוסף שמטפל בקישור הזה
 t-883044d9 = אין תוסף שמטפל בקישור הזה
@@ -11360,10 +11356,6 @@ t-72b24dcd = לבקש אישור
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: תוספים הם תוכנות נפרדות: הם מוסיפים מקומות לחיפוש מילים, נתונים ומוזיקה.
 t-5f775124 = תוספים הם תוכנות נפרדות: הם מוסיפים מקומות לחיפוש מילים, נתונים ומוזיקה.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: דורש דפדפן נפרד: ייתכן שלא יפעל כאן
-t-242eb9c1 = דורש דפדפן נפרד: ייתכן שלא יפעל כאן
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: כמה בקשות התוספים מורידים יחד

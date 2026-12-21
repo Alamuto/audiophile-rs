@@ -3828,10 +3828,6 @@ t-340669cb = Audiophileが対応していないパッケージのバージョン
 # tr: {plugin} にはこのPC用のバージョンがありません
 t-609f4f27 = { $plugin } にはこのPC用のバージョンがありません
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: 有料サービスのため、Audiophileではダウンロードしません
-t-8a5c3b5f = 有料サービスのため、Audiophileではダウンロードしません
-
 # pt: nenhum plugin cuida desse link
 # tr: このリンクに対応するプラグインがありません
 t-883044d9 = このリンクに対応するプラグインがありません
@@ -11360,10 +11356,6 @@ t-72b24dcd = 確認を求める
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: プラグインは別のプログラムです。歌詞、データ、音楽を探す場所を増やせます。
 t-5f775124 = プラグインは別のプログラムです。歌詞、データ、音楽を探す場所を増やせます。
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: 別のブラウザーが必要なため、ここでは動かない場合があります
-t-242eb9c1 = 別のブラウザーが必要なため、ここでは動かない場合があります
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: プラグインが同時にダウンロードするリクエスト数

@@ -3828,10 +3828,6 @@ t-340669cb = Audiophile'ın tanımadığı paket sürümü
 # tr: {plugin} için bu bilgisayara uygun sürüm yok
 t-609f4f27 = { $plugin } için bu bilgisayara uygun sürüm yok
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: ücretli bir hizmet: Audiophile buradan indirmez
-t-8a5c3b5f = ücretli bir hizmet: Audiophile buradan indirmez
-
 # pt: nenhum plugin cuida desse link
 # tr: bu bağlantıyla ilgilenen eklenti yok
 t-883044d9 = bu bağlantıyla ilgilenen eklenti yok
@@ -11360,10 +11356,6 @@ t-72b24dcd = Onay iste
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Eklentiler ayrı programlardır: şarkı sözü, bilgi ve müzik aramak için daha çok yer sunar.
 t-5f775124 = Eklentiler ayrı programlardır: şarkı sözü, bilgi ve müzik aramak için daha çok yer sunar.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Ayrı bir tarayıcı gerektirir: burada çalışmayabilir
-t-242eb9c1 = Ayrı bir tarayıcı gerektirir: burada çalışmayabilir
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Eklentilerin birlikte indirdiği istek sayısı

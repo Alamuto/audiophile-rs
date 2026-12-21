@@ -3828,10 +3828,6 @@ t-340669cb = paketversion som Audiophile inte känner till
 # tr: {plugin} har ingen version för den här datorn
 t-609f4f27 = { $plugin } har ingen version för den här datorn
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: det är en betaltjänst: Audiophile laddar inte ner därifrån
-t-8a5c3b5f = det är en betaltjänst: Audiophile laddar inte ner därifrån
-
 # pt: nenhum plugin cuida desse link
 # tr: inget tillägg hanterar den här länken
 t-883044d9 = inget tillägg hanterar den här länken
@@ -11360,10 +11356,6 @@ t-72b24dcd = Be om bekräftelse
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Tillägg är separata program: de ger fler ställen att söka låttexter, data och musik.
 t-5f775124 = Tillägg är separata program: de ger fler ställen att söka låttexter, data och musik.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Behöver en separat webbläsare: kanske inte fungerar här
-t-242eb9c1 = Behöver en separat webbläsare: kanske inte fungerar här
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Hur många begäranden tilläggen laddar ner samtidigt

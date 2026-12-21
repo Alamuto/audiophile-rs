@@ -3828,10 +3828,6 @@ t-340669cb = guhertoya pakêtê ya ku Audiophile nas nake
 # tr: ji bo vê komputerê guhertoya {plugin} tune
 t-609f4f27 = ji bo vê komputerê guhertoya { $plugin } tune
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: ev xizmeteke bi pere ye: Audiophile jê danaxe
-t-8a5c3b5f = ev xizmeteke bi pere ye: Audiophile jê danaxe
-
 # pt: nenhum plugin cuida desse link
 # tr: tu pêvek bi vê girêdanê re mijûl nabe
 t-883044d9 = tu pêvek bi vê girêdanê re mijûl nabe
@@ -11360,10 +11356,6 @@ t-72b24dcd = Piştrastkirinê bixwaze
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Pêvek bernameyên cuda ne: cihên zêdetir ji bo lêgerîna gotin, dane û muzîkê tînin.
 t-5f775124 = Pêvek bernameyên cuda ne: cihên zêdetir ji bo lêgerîna gotin, dane û muzîkê tînin.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Gerokeke cuda hewce dike: dibe ku li vir nexebite
-t-242eb9c1 = Gerokeke cuda hewce dike: dibe ku li vir nexebite
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Pêvek çend daxwazan bi hev re dadixin

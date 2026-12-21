@@ -3828,10 +3828,6 @@ t-340669cb = Audiophile 不认识的插件包版本
 # tr: {plugin} 没有适用于这台电脑的版本
 t-609f4f27 = { $plugin } 没有适用于这台电脑的版本
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: 这是付费服务:Audiophile 不从中下载
-t-8a5c3b5f = 这是付费服务:Audiophile 不从中下载
-
 # pt: nenhum plugin cuida desse link
 # tr: 没有插件能处理此链接
 t-883044d9 = 没有插件能处理此链接
@@ -11360,10 +11356,6 @@ t-72b24dcd = 要求确认
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: 插件是独立程序:为查找歌词、资料和音乐提供更多来源。
 t-5f775124 = 插件是独立程序:为查找歌词、资料和音乐提供更多来源。
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: 需要单独的浏览器:在这里可能无法使用
-t-242eb9c1 = 需要单独的浏览器:在这里可能无法使用
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: 插件同时下载的点播数量

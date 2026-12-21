@@ -3829,10 +3829,6 @@ t-340669cb = package version that Audiophile doesn't know
 # tr: {plugin} has no version for this computer
 t-609f4f27 = { $plugin } has no version for this computer
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: it's a paid service: Audiophile doesn't download from it
-t-8a5c3b5f = it's a paid service: Audiophile doesn't download from it
-
 # pt: nenhum plugin cuida desse link
 # tr: no plugin handles this link
 t-883044d9 = no plugin handles this link
@@ -11493,10 +11489,6 @@ t-72b24dcd = Ask for confirmation
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Plugins are separate programs: they bring more places to look for lyrics, data and music.
 t-5f775124 = Plugins are separate programs: they bring more places to look for lyrics, data and music.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Needs a separate browser: it may not work here
-t-242eb9c1 = Needs a separate browser: it may not work here
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: How many requests the plugins download together

@@ -3828,10 +3828,6 @@ t-340669cb = versione del pacchetto sconosciuta ad Audiophile
 # tr: {plugin} non ha una versione per questo computer
 t-609f4f27 = { $plugin } non ha una versione per questo computer
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: è un servizio a pagamento: Audiophile non scarica da lì
-t-8a5c3b5f = è un servizio a pagamento: Audiophile non scarica da lì
-
 # pt: nenhum plugin cuida desse link
 # tr: nessun plugin gestisce questo link
 t-883044d9 = nessun plugin gestisce questo link
@@ -11360,10 +11356,6 @@ t-72b24dcd = Chiedi conferma
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: I plugin sono programmi a parte: aggiungono luoghi dove cercare testi, dati e musica.
 t-5f775124 = I plugin sono programmi a parte: aggiungono luoghi dove cercare testi, dati e musica.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Richiede un browser a parte: qui potrebbe non funzionare
-t-242eb9c1 = Richiede un browser a parte: qui potrebbe non funzionare
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Quante richieste scaricano insieme i plugin

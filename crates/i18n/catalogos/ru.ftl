@@ -3828,10 +3828,6 @@ t-340669cb = версия пакета, которую Audiophile не знае�
 # tr: у {plugin} нет версии для этого компьютера
 t-609f4f27 = у { $plugin } нет версии для этого компьютера
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: это платный сервис: Audiophile с него не скачивает
-t-8a5c3b5f = это платный сервис: Audiophile с него не скачивает
-
 # pt: nenhum plugin cuida desse link
 # tr: ни один плагин не обрабатывает эту ссылку
 t-883044d9 = ни один плагин не обрабатывает эту ссылку
@@ -11360,10 +11356,6 @@ t-72b24dcd = Спрашивать подтверждение
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Плагины — отдельные программы: они добавляют места для поиска текстов, данных и музыки.
 t-5f775124 = Плагины — отдельные программы: они добавляют места для поиска текстов, данных и музыки.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Нужен отдельный браузер: здесь может не работать
-t-242eb9c1 = Нужен отдельный браузер: здесь может не работать
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Сколько заказов плагины скачивают одновременно

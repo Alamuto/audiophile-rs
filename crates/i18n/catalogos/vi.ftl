@@ -3828,10 +3828,6 @@ t-340669cb = phiên bản gói mà Audiophile không biết
 # tr: {plugin} không có phiên bản cho máy tính này
 t-609f4f27 = { $plugin } không có phiên bản cho máy tính này
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: đây là dịch vụ trả phí: Audiophile không tải từ đó
-t-8a5c3b5f = đây là dịch vụ trả phí: Audiophile không tải từ đó
-
 # pt: nenhum plugin cuida desse link
 # tr: không plugin nào xử lý liên kết này
 t-883044d9 = không plugin nào xử lý liên kết này
@@ -11360,10 +11356,6 @@ t-72b24dcd = Yêu cầu xác nhận
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Plugin là các chương trình riêng: thêm nơi để tìm lời bài hát, dữ liệu và nhạc.
 t-5f775124 = Plugin là các chương trình riêng: thêm nơi để tìm lời bài hát, dữ liệu và nhạc.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Cần một trình duyệt riêng: có thể không hoạt động ở đây
-t-242eb9c1 = Cần một trình duyệt riêng: có thể không hoạt động ở đây
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Số yêu cầu plugin tải cùng lúc

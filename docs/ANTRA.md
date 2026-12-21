@@ -11,27 +11,17 @@ O Antra é um app de computador (Python, com interface em Go/Wails e Svelte) que
 Apple Music, Amazon, Tidal, Qobuz, Deezer ou YouTube e entrega arquivos FLAC/ALAC/AAC/MP3 etiquetados numa
 pasta `Artista/Álbum`. São 64.511 linhas de Python e 15.896 de Go.
 
-O núcleo dele é **baixar o áudio dos serviços pagos de streaming**. Ele faz isso de três formas:
-- servidores "espelho" privados (`tidal_mirror`, `qobuz_mirror`, `deezer_mirror`), cujos endereços chegam
-  por um manifesto em caminho secreto (`endpoint_manifest.py`) ou por um Gist "premium" (`premium.py`);
-- token de conta do Deezer (ARL) com decriptação Blowfish (`sources/deezer.py`);
-- decriptação AES-CTR do DRM CENC do Apple Music e da Amazon (`utils/cenc.py`, `sources/apple.py`,
-  `sources/amazon.py`).
+## Antes de qualquer porte
 
-## Duas barreiras antes de qualquer porte
-
-1. **Licença.** O Antra é **Elastic License 2.0**, que não é compatível com a GPL-3.0-or-later do Audiophile
+**Licença.** O Antra é **Elastic License 2.0**, que não é compatível com a GPL-3.0-or-later do Audiophile
    (decisão A18). Nenhuma linha dele entra no nosso código. O que entra são ideias, regras e números
    medidos, reescritos do zero em Rust a partir da documentação pública de cada serviço.
-2. **A parte de download.** Contornar DRM e usar contas compartilhadas dos serviços pagos não entra no
-   Audiophile, nem como plugin. O Audiophile continua obtendo música pelo Soulseek (R3) e pela biblioteca do
-   usuário. Os módulos dessa parte ficam no veredito "não adotar".
 
 ## Vereditos
 
 - **Adotar a ideia**: traz algo que não temos e vale a pena reescrever.
 - **Já temos**: repete algo do Audiophile Python (app3), da R1/R2 em Rust ou do plano, igual ou pior.
-- **Não adotar**: fora do produto (download de streaming, DRM, APIs privadas) ou sem valor para nós.
+- **Não adotar**: fora do produto ou sem valor para nós.
 
 ### Letras e metadados: o que mais interessa
 
@@ -44,7 +34,6 @@ O núcleo dele é **baixar o áudio dos serviços pagos de streaming**. Ele faz 
 | `core/metadata_enricher.py` (920) | **adotar a ideia, em parte** (R2.6 e R4) | a ordem (dados da origem → Deezer público → iTunes Search → MusicBrainz → letras → capa maior) e a regra "só preenche lacunas, nunca sobrescreve". `_clean_search_title` tira "(Remaster 2011)", "(Dolby Atmos)" só da consulta. `_upgrade_artwork` (capa de 3000×3000 do iTunes) vira opção da R4. Para nós o MusicBrainz vem primeiro, porque é a fonte com IDs estáveis |
 | `core/musicbrainz_fetcher.py`, `utils/musicbrainz.py` | **já temos** | o `enricher.py` do app3 faz mais (MBIDs, AcoustID, cache, limite de 1 pedido/s, revisão); vai para o `core-meta` |
 | `core/isrc_enricher.py`, `core/isrc_cache.py` | **não adotar** | pega o ISRC por um token anônimo do web player do Spotify (TOTP), uma API privada. Para nós o ISRC vem das tags, do MusicBrainz ou do AcoustID |
-| `utils/deezer_lyrics.py` | **não adotar** | letras por uma conta Deezer compartilhada num espelho |
 | `utils/replaygain.py` (282) | **já temos** | o player lê ReplayGain desde a R2.1 e o app3 mede; a medição BS.1770 vai para a R4, nativa, sem ffmpeg |
 | `utils/tagger.py` (1059) | **já temos** | leitura com `lofty` na R1; gravação na R2.5 (avaliações) e R4. Duas ideias anotadas: proveniência no arquivo (`_write_antra_provenance`) e `.lrc` ao lado do áudio para outros players (`_write_lyrics_sidecars`), ambas opcionais |
 | `utils/sidecars.py` (553) | **adotar a ideia** (R4, opcional) | `.cue`, `.nfo` e `.json` por pasta, com a regra de só escrever numa pasta que a importação cobriu inteira (`filter_to_covered`) |
@@ -97,8 +86,6 @@ O núcleo dele é **baixar o áudio dos serviços pagos de streaming**. Ele faz 
 | `core/spotify.py`, `core/spotify_fetcher.py`, `core/apple_fetcher.py`, `core/amazon_music_fetcher.py`, `core/soundcloud_fetcher.py`, `core/youtube_music_fetcher.py`, `core/external_music_fetcher.py`, `core/track_collector.py`, `core/discovery.py`, `core/availability.py` | **não adotar**, salvo a lista de faixas | tiram a lista de faixas de páginas dos serviços. Só a leitura de playlist pública pela API oficial vale, e já está acima |
 | `core/spotify_partner.py`, `core/spotfetch_fetcher.py`, `core/apple_library.py` | **não adotar** | APIs privadas do web player e terceiros |
 | `core/podcast.py` (1138) | **não adotar** | baixa podcasts do Spotify |
-| `sources/amazon.py`, `sources/apple.py`, `sources/deezer.py`, `sources/deezer_mirror.py`, `sources/qobuz.py`, `sources/qobuz_mirror.py`, `sources/tidal.py`, `sources/tidal_mirror.py`, `sources/hifi.py`, `sources/jiosaavn.py`, `sources/netease.py`, `sources/youtube.py`, `sources/base.py` | **não adotar** | download dos serviços de streaming (espelhos, contas compartilhadas, decriptação) |
-| `utils/cenc.py`, `core/endpoint_manifest.py`, `core/premium.py`, `utils/mirror_http.py` | **não adotar** | decriptação de DRM e endereços secretos dos espelhos |
 | `sources/soulseek.py` (1031), `utils/slskd_manager.py`, `utils/slskd_onboarding.py` | **já temos** | o Antra usa o `slskd` por HTTP; o Audiophile tem o protocolo embutido (prova 3 da R0, R3). A pontuação de candidatos (formato, bits, taxa, nome) já existe no ranqueamento do app3 |
 
 ## Como o Antra melhora o Audiophile

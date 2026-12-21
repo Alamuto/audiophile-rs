@@ -420,12 +420,6 @@ mod testes {
         let soma = Some([(ficha::plataforma().to_owned(), "00".to_owned())].into());
         assert!(tenta(&Ficha { sha256: soma, ..rede() }, &[]).is_err());
         assert!(p.listar().is_empty());
-        // só as regras impedem: quem pede um navegador à parte entra, e a tela avisa
-        let nav = Ficha {
-            navegador: true,
-            ..rede()
-        };
-        assert!(tenta(&nav, &[]).is_ok());
         let _ = std::fs::remove_dir_all(&d);
     }
 

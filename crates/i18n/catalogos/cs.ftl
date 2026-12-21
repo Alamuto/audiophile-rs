@@ -3828,10 +3828,6 @@ t-340669cb = verze balíčku, kterou Audiophile nezná
 # tr: {plugin} nemá verzi pro tento počítač
 t-609f4f27 = { $plugin } nemá verzi pro tento počítač
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: je to placená služba: Audiophile z ní nestahuje
-t-8a5c3b5f = je to placená služba: Audiophile z ní nestahuje
-
 # pt: nenhum plugin cuida desse link
 # tr: tento odkaz žádný plugin neobsluhuje
 t-883044d9 = tento odkaz žádný plugin neobsluhuje
@@ -11360,10 +11356,6 @@ t-72b24dcd = Žádat potvrzení
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Pluginy jsou samostatné programy: přinášejí další místa pro hledání textů, údajů a hudby.
 t-5f775124 = Pluginy jsou samostatné programy: přinášejí další místa pro hledání textů, údajů a hudby.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Potřebuje samostatný prohlížeč: tady nemusí fungovat
-t-242eb9c1 = Potřebuje samostatný prohlížeč: tady nemusí fungovat
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Kolik žádostí pluginy stahují najednou

@@ -77,8 +77,6 @@ impl Casca {
         let ligado = !recusado && !q.estado.desligados.contains(&f.id);
         let sub = if recusado {
             p.decisao.frase()
-        } else if f.navegador {
-            tr!("Precisa de um navegador à parte: aqui pode não funcionar").to_owned()
         } else if f.sites.is_empty() {
             f.descricao.clone()
         } else {

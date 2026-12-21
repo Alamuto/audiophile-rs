@@ -3828,10 +3828,6 @@ t-340669cb = verzija paketa koju Audiophile ne poznaje
 # tr: {plugin} nema verziju za ovo računalo
 t-609f4f27 = { $plugin } nema verziju za ovo računalo
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: to je plaćena usluga: Audiophile s nje ne preuzima
-t-8a5c3b5f = to je plaćena usluga: Audiophile s nje ne preuzima
-
 # pt: nenhum plugin cuida desse link
 # tr: nijedan dodatak ne obrađuje ovu poveznicu
 t-883044d9 = nijedan dodatak ne obrađuje ovu poveznicu
@@ -11360,10 +11356,6 @@ t-72b24dcd = Traži potvrdu
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Dodaci su zasebni programi: donose više mjesta za traženje tekstova, podataka i glazbe.
 t-5f775124 = Dodaci su zasebni programi: donose više mjesta za traženje tekstova, podataka i glazbe.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Treba zaseban preglednik: ovdje možda neće raditi
-t-242eb9c1 = Treba zaseban preglednik: ovdje možda neće raditi
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Koliko zahtjeva dodaci preuzimaju zajedno

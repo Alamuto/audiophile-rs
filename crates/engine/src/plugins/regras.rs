@@ -84,11 +84,8 @@ pub struct Decisao {
     pub motivo: String,
 }
 
-/// O motivo das regras do app, para o catálogo: o arquivo de dados guarda a mesma frase.
-const _MOTIVO: &str = i18n::tr_chave!("é um serviço pago: o Audiophile não baixa dele");
-
 impl Decisao {
-    /// "Tidal: é um serviço pago…", no idioma da pessoa.
+    /// O nome da regra e o motivo dela, no idioma da pessoa.
     pub fn frase(&self) -> String {
         match self.motivo.trim() {
             "" => self.regra.clone(),

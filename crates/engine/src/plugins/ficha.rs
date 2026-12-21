@@ -64,9 +64,6 @@ pub struct Ficha {
     pub opcoes: Vec<Opcao>,
     #[serde(rename = "env", default)]
     pub ambiente: BTreeMap<String, String>,
-    /// Foi feito para um navegador à parte, que o app não traz.
-    #[serde(rename = "browser", default)]
-    pub navegador: bool,
     /// Extensão nossa: um endereço com `{query}` para o plugin que sabe procurar por palavras.
     #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
     pub busca: Option<String>,

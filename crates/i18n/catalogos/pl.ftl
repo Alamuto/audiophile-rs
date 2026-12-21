@@ -3828,10 +3828,6 @@ t-340669cb = wersja pakietu nieznana Audiophile
 # tr: {plugin} nie ma wersji dla tego komputera
 t-609f4f27 = { $plugin } nie ma wersji dla tego komputera
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: to płatny serwis: Audiophile z niego nie pobiera
-t-8a5c3b5f = to płatny serwis: Audiophile z niego nie pobiera
-
 # pt: nenhum plugin cuida desse link
 # tr: żadna wtyczka nie obsługuje tego linku
 t-883044d9 = żadna wtyczka nie obsługuje tego linku
@@ -11360,10 +11356,6 @@ t-72b24dcd = Pytaj o potwierdzenie
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Wtyczki to osobne programy: dają więcej miejsc do szukania tekstów, danych i muzyki.
 t-5f775124 = Wtyczki to osobne programy: dają więcej miejsc do szukania tekstów, danych i muzyki.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Wymaga osobnej przeglądarki: tutaj może nie działać
-t-242eb9c1 = Wymaga osobnej przeglądarki: tutaj może nie działać
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Ile zamówień wtyczki pobierają naraz

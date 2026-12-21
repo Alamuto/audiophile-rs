@@ -3828,10 +3828,6 @@ t-340669cb = версия на пакета, която Audiophile не позн
 # tr: {plugin} няма версия за този компютър
 t-609f4f27 = { $plugin } няма версия за този компютър
 
-# pt: é um serviço pago: o Audiophile não baixa dele
-# tr: това е платена услуга: Audiophile не сваля от нея
-t-8a5c3b5f = това е платена услуга: Audiophile не сваля от нея
-
 # pt: nenhum plugin cuida desse link
 # tr: никоя приставка не обработва тази връзка
 t-883044d9 = никоя приставка не обработва тази връзка
@@ -11360,10 +11356,6 @@ t-72b24dcd = Искай потвърждение
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Приставките са отделни програми: дават повече места за търсене на текстове, данни и музика.
 t-5f775124 = Приставките са отделни програми: дават повече места за търсене на текстове, данни и музика.
-
-# pt: Precisa de um navegador à parte: aqui pode não funcionar
-# tr: Нужен е отделен браузър: тук може да не работи
-t-242eb9c1 = Нужен е отделен браузър: тук може да не работи
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Колко поръчки свалят приставките заедно
