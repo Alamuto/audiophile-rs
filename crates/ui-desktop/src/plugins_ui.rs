@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
 use engine::plugins::regras::Regra;
-use engine::plugins::{Efeito, Estado, Ficha, Plugin, Tipo};
+use engine::plugins::{Efeito, Estado, Ficha, FichaNavegador, Plugin, Situacao, Tipo};
 use gpui_kit::{Context, PathPromptOptions};
 use i18n::{tr, trf};
 
@@ -28,6 +28,14 @@ pub enum AcaoPlugins {
     Remover(String),
     RemoverJa(String),
     Regras,
+    /// O arquivo do que o app não pode usar.
+    Bloqueio,
+    NavegadorEscolher,
+    /// Um pacote de navegador escolhido: lê a ficha e pergunta.
+    NavegadorAbrir(PathBuf),
+    NavegadorInstalar(PathBuf),
+    NavegadorRemover,
+    NavegadorRemoverJa,
     /// Os plugins de baixar antes do Soulseek.
     Primeiro(bool),
     Juntos(usize),
@@ -40,6 +48,8 @@ pub struct Quadro {
     pub estado: Estado,
     pub regras: Vec<Regra>,
     pub erro_regras: Option<String>,
+    pub navegador: Situacao,
+    pub erro_bloqueio: Option<String>,
     lido: Instant,
 }
 
@@ -74,6 +84,17 @@ pub fn icone_do_tipo(t: Tipo) -> &'static str {
     }
 }
 
+fn pergunta_do_navegador(f: &FichaNavegador) -> String {
+    format!(
+        "{}\n\n{}",
+        trf!(
+            "Versão {v}. Os plugins que precisam de um navegador passam a abrir este.",
+            v = f.versao
+        ),
+        tr!("É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.")
+    )
+}
+
 fn pergunta(f: &Ficha, aviso: Option<String>) -> String {
     let faz = match f.tipo {
         Tipo::Baixar => tr!("Ele baixa músicas dos sites que declara."),
@@ -95,6 +116,12 @@ fn pergunta(f: &Ficha, aviso: Option<String>) -> String {
         }
         t.push_str("\n\n");
         t.push_str(&trf!("Sites que ele declara: {s}", s = s));
+    }
+    if f.navegador {
+        t.push_str("\n\n");
+        t.push_str(tr!(
+            "Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela."
+        ));
     }
     if let Some(a) = aviso {
         t.push_str("\n\n");
@@ -146,6 +173,8 @@ impl Casca {
             estado: casa.estado(),
             regras: regras.todas().to_vec(),
             erro_regras,
+            navegador: casa.navegador(),
+            erro_bloqueio: casa.bloqueios().erro,
             lido: Instant::now(),
         });
         self.plugins.quadro = Some(q.clone());
@@ -239,8 +268,92 @@ impl Casca {
                 Ok(f) => crate::config_ui::abrir_no_sistema(&f),
                 Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
             },
+            AcaoPlugins::Bloqueio => match self.motor.plugins().criar_bloqueio() {
+                Ok(f) => crate::config_ui::abrir_no_sistema(&f),
+                Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+            },
+            AcaoPlugins::NavegadorEscolher => {
+                if std::mem::replace(&mut self.escolhendo, true) {
+                    return;
+                }
+                let rx = cx.prompt_for_paths(PathPromptOptions {
+                    files: true,
+                    directories: false,
+                    multiple: false,
+                    prompt: Some(tr!("Abrir").into()),
+                });
+                cx.spawn(async move |this, cx| {
+                    let r = rx.await;
+                    let _ = this.update(cx, |me, cx| {
+                        me.escolhendo = false;
+                        if let Ok(Ok(Some(v))) = r
+                            && let Some(p) = v.into_iter().next()
+                        {
+                            me.navegador_pacote(p, false, cx);
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            AcaoPlugins::NavegadorAbrir(p) => self.navegador_pacote(p.clone(), false, cx),
+            AcaoPlugins::NavegadorInstalar(p) => self.navegador_pacote(p.clone(), true, cx),
+            AcaoPlugins::NavegadorRemover => self.abrir_dialogo_simples(Dialogo::Fazer {
+                icone: "trash-2",
+                titulo: tr!("Remover o navegador dos plugins?").into(),
+                texto: tr!("Os plugins que precisam dele deixam de abrir até você escolher outro.").into(),
+                botao: tr!("Remover").into(),
+                acao: Box::new(Acao::Plugins(AcaoPlugins::NavegadorRemoverJa)),
+            }),
+            AcaoPlugins::NavegadorRemoverJa => {
+                self.plugins.quadro = None;
+                if let Err(e) = self.motor.plugins().remover_navegador() {
+                    self.avisar(trf!("Não deu para remover: {e}", e = e), true);
+                }
+            }
         }
         cx.notify();
+    }
+
+    /// Lê o pacote e pergunta; com `instalar`, a pessoa já disse sim.
+    fn navegador_pacote(&mut self, p: PathBuf, instalar: bool, cx: &mut Context<Self>) {
+        if std::mem::replace(&mut self.plugins.trabalhando, true) {
+            return;
+        }
+        let casa = self.motor.plugins();
+        cx.spawn(async move |this, cx| {
+            let p2 = p.clone();
+            let r = cx
+                .background_executor()
+                .spawn(async move {
+                    if instalar {
+                        casa.instalar_navegador(&p2)
+                    } else {
+                        casa.espiar_navegador(&p2)
+                    }
+                })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.plugins.trabalhando = false;
+                match r {
+                    Ok(f) if instalar => {
+                        me.plugins.quadro = None;
+                        me.tocar_som(Som::Chegou);
+                        me.avisar(trf!("{nome} instalado", nome = f.nome), false);
+                    }
+                    Ok(f) => me.abrir_dialogo_simples(Dialogo::Fazer {
+                        icone: "globe",
+                        titulo: trf!("Usar {nome} como navegador dos plugins?", nome = f.nome),
+                        texto: pergunta_do_navegador(&f),
+                        botao: tr!("Usar este").into(),
+                        acao: Box::new(Acao::Plugins(AcaoPlugins::NavegadorInstalar(p))),
+                    }),
+                    Err(e) => me.avisar(trf!("Não deu para instalar: {e}", e = e), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
     }
 
     fn plugin_gravou(&mut self, r: std::io::Result<()>) {

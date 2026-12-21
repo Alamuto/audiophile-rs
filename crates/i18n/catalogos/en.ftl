@@ -3773,6 +3773,14 @@ t-a644312c = now signs in on its own at startup
 # tr: no account set up; sign in under Soulseek › Account
 t-dcf833a7 = no account set up; sign in under Soulseek › Account
 
+# pt: Lista de bloqueio com erro
+# tr: Block list has an error
+t-a278c1b0 = Block list has an error
+
+# pt: bloqueado em bloqueio.toml
+# tr: blocked in bloqueio.toml
+t-88a1e233 = blocked in bloqueio.toml
+
 # pt: escolha a pasta da coleção primeiro
 # tr: choose the collection folder first
 t-e8148594 = choose the collection folder first
@@ -3829,6 +3837,30 @@ t-340669cb = package version that Audiophile doesn't know
 # tr: {plugin} has no version for this computer
 t-609f4f27 = { $plugin } has no version for this computer
 
+# pt: isto não é um pacote de navegador
+# tr: this is not a browser package
+t-71b10fdf = this is not a browser package
+
+# pt: isto não é um pacote de navegador: falta o browser.json
+# tr: this is not a browser package: browser.json is missing
+t-4b217e6e = this is not a browser package: browser.json is missing
+
+# pt: o navegador dos plugins estava ocupado com outro pedido
+# tr: the plugin browser was busy with another request
+t-dd88809d = the plugin browser was busy with another request
+
+# pt: o programa do navegador não confere com a ficha (SHA-256)
+# tr: the browser program doesn't match its manifest (SHA-256)
+t-01c21b32 = the browser program doesn't match its manifest (SHA-256)
+
+# pt: o programa do navegador não está no pacote
+# tr: the browser program isn't in the package
+t-65d2b767 = the browser program isn't in the package
+
+# pt: um plugin está usando o navegador agora; tente quando ele terminar
+# tr: a plugin is using the browser right now; try again when it finishes
+t-0d3f6c43 = a plugin is using the browser right now; try again when it finishes
+
 # pt: nenhum plugin cuida desse link
 # tr: no plugin handles this link
 t-883044d9 = no plugin handles this link
@@ -3840,6 +3872,10 @@ t-33c26c0f = the plugin took too long
 # pt: o plugin parou com um erro e não disse qual ({e})
 # tr: the plugin stopped with an error and did not say which one ({e})
 t-5511750c = the plugin stopped with an error and did not say which one ({ $e })
+
+# pt: {plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins
+# tr: {plugin} needs the plugin browser. Choose its file in Settings › Plugins
+t-4d16bc2a = { $plugin } needs the plugin browser. Choose its file in Settings › Plugins
 
 # pt: a página tem {a0} músicas: use o link de um disco só
 # tr: the page has {a0} songs: use the link of a single album
@@ -6942,6 +6978,10 @@ t-ab6a51e0 = It downloads music from the sites it declares.
 # tr: It tells where else the music of a link can be found.
 t-0c9589e2 = It tells where else the music of a link can be found.
 
+# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
+# tr: It needs the plugin browser, which you choose on this same screen.
+t-f7ff214b = It needs the plugin browser, which you choose on this same screen.
+
 # pt: Ele procura dados das músicas.
 # tr: It looks for song data.
 t-3bc1d9f5 = It looks for song data.
@@ -6978,9 +7018,21 @@ t-9fba25b8 = Lyrics
 # tr: Links
 t-9202088e = Links
 
+# pt: Não deu para remover: {e}
+# tr: Couldn't remove: {e}
+t-43647167 = Couldn't remove: { $e }
+
+# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
+# tr: Plugins that need it won't open until you choose another one.
+t-246b1337 = Plugins that need it won't open until you choose another one.
+
 # pt: Remover
 # tr: Remove
 t-66a25ebd = Remove
+
+# pt: Remover o navegador dos plugins?
+# tr: Remove the plugin browser?
+t-037722e8 = Remove the plugin browser?
 
 # pt: Remover {nome}?
 # tr: Remove {nome}?
@@ -6998,6 +7050,18 @@ t-2d047098 = These are programs made by other people and they run on your comput
 # tr: Only the program goes away. Its options are kept in case you install it again.
 t-5f5de022 = Only the program goes away. Its options are kept in case you install it again.
 
+# pt: Usar este
+# tr: Use this one
+t-ed3ae28d = Use this one
+
+# pt: Usar {nome} como navegador dos plugins?
+# tr: Use {nome} as the plugin browser?
+t-e57ed2d3 = Use { $nome } as the plugin browser?
+
+# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
+# tr: Version {v}. Plugins that need a browser will open this one.
+t-576810c6 = Version { $v }. Plugins that need a browser will open this one.
+
 # pt: {nome} instalado
 # tr: {nome} installed
 t-792a934b = { $nome } installed
@@ -7005,6 +7069,10 @@ t-792a934b = { $nome } installed
 # pt: {n} plugins instalados
 # tr: {n} plugins installed
 t-399695a3 = { $n } plugins installed
+
+# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
+# tr: It's a program and runs on your computer with your permissions: use it only if you trust who made it.
+t-cb8ca839 = It's a program and runs on your computer with your permissions: use it only if you trust who made it.
 
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
@@ -11466,13 +11534,45 @@ t-39461426 = Edit
 # tr: Choose file
 t-f4bb09b3 = Choose file
 
+# pt: Escolher arquivo…
+# tr: Choose file…
+t-dbd736cd = Choose file…
+
 # pt: Instalados
 # tr: Installed
 t-cb51f753 = Installed
 
+# pt: Lista de bloqueio
+# tr: Block list
+t-ea7c5121 = Block list
+
+# pt: Navegador
+# tr: Browser
+t-f9f2cc02 = Browser
+
+# pt: Navegador dos plugins
+# tr: Plugin browser
+t-bca48438 = Plugin browser
+
+# pt: Navegadores e programas que os plugins não podem usar. Vale assim que você salva
+# tr: Browsers and programs that plugins can't use. Takes effect as soon as you save
+t-d3f8d2ab = Browsers and programs that plugins can't use. Takes effect as soon as you save
+
 # pt: Nenhum plugin instalado
 # tr: No plugins installed
 t-ff232526 = No plugins installed
+
+# pt: Nenhum. O app não traz nem procura um: escolha o .zip ou o browser.json dele
+# tr: None. The app doesn't include or look for one: choose its .zip or browser.json
+t-20fa37ce = None. The app doesn't include or look for one: choose its .zip or browser.json
+
+# pt: O arquivo de {nome} sumiu. Escolha de novo
+# tr: The file for {nome} is gone. Choose it again
+t-c75276b4 = The file for { $nome } is gone. Choose it again
+
+# pt: O arquivo do navegador sumiu. Escolha de novo
+# tr: The browser file is gone. Choose it again
+t-e8f85e88 = The browser file is gone. Choose it again
 
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Your rules file has an error and isn't being applied. The app's rules still are.
@@ -11489,6 +11589,10 @@ t-72b24dcd = Ask for confirmation
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Plugins are separate programs: they bring more places to look for lyrics, data and music.
 t-5f775124 = Plugins are separate programs: they bring more places to look for lyrics, data and music.
+
+# pt: Precisa do navegador
+# tr: Needs the browser
+t-fb57e412 = Needs the browser
 
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: How many requests the plugins download together
@@ -11509,6 +11613,10 @@ t-1edd5395 = Drop one or more plugins here
 # pt: Suas regras
 # tr: Your rules
 t-a95345d7 = Your rules
+
+# pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
+# tr: It has an error, and until you fix it no plugin can use a browser. {e}
+t-27863f3a = It has an error, and until you fix it no plugin can use a browser. { $e }
 
 # pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
 # tr: Every request tries the download plugins. Soulseek steps in when they don't have it or fail

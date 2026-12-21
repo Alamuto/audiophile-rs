@@ -1,6 +1,6 @@
 //! Configurações → Plugins.
 
-use engine::plugins::{Efeito, Plugin};
+use engine::plugins::{Efeito, Plugin, Situacao};
 
 use super::config::{Bloco, Linha};
 use super::*;
@@ -63,6 +63,10 @@ impl Casca {
             Bloco {
                 titulo: tr!("Instalar"),
                 linhas: vec![self.linha_instalar_plugin(v, cx)],
+            },
+            Bloco {
+                titulo: tr!("Navegador"),
+                linhas: vec![self.linha_navegador(&q, v, cx)],
             },
             Bloco {
                 titulo: tr!("Regras"),
@@ -147,6 +151,12 @@ impl Casca {
                 etiqueta(tr!("Recusado"), t().tom_erro)
             } else {
                 etiqueta(nome_do_tipo(f.tipo), v.acento)
+            })
+            .when(f.navegador && !recusado, |d| {
+                // em tom de aviso enquanto falta: assim ele não abre
+                let tem = matches!(q.navegador, Situacao::Pronto(_));
+                let tom = if tem { v.acento } else { t().tom_aviso };
+                d.child(etiqueta(tr!("Precisa do navegador"), tom))
             })
             .child(
                 tipo(div(), t().tipo.caption)
@@ -248,6 +258,66 @@ impl Casca {
         l
     }
 
+    fn linha_navegador(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Linha {
+        let (icone, sub) = match &q.navegador {
+            Situacao::Nenhum => (
+                "globe",
+                tr!("Nenhum. O app não traz nem procura um: escolha o .zip ou o browser.json dele").to_owned(),
+            ),
+            Situacao::Pronto(n) => ("globe", format!("{} · {}", n.ficha.nome, n.ficha.versao)),
+            Situacao::Ausente(nome) => (
+                "circle-alert",
+                if nome.is_empty() {
+                    tr!("O arquivo do navegador sumiu. Escolha de novo").to_owned()
+                } else {
+                    trf!("O arquivo de {nome} sumiu. Escolha de novo", nome = nome)
+                },
+            ),
+            Situacao::Bloqueado(nome, motivo) => ("circle-alert", format!("{nome} · {motivo}")),
+        };
+        let controle = if self.plugins.trabalhando {
+            Self::girando(18.0, v).into_any_element()
+        } else {
+            let escolher = self.botao(
+                "navegador_escolher",
+                Some("folder-open"),
+                tr!("Escolher arquivo…"),
+                false,
+                v,
+                cx,
+                a(AcaoPlugins::NavegadorEscolher),
+            );
+            let tirar = (q.navegador != Situacao::Nenhum).then(|| {
+                self.mini_botao(
+                    ("navegador_tirar", 0),
+                    "trash-2",
+                    tr!("Remover"),
+                    false,
+                    v,
+                    cx,
+                    a(AcaoPlugins::NavegadorRemover),
+                )
+            });
+            div()
+                .flex()
+                .items_center()
+                .gap(px(8.0))
+                .children(tirar)
+                .child(escolher)
+                .into_any_element()
+        };
+        self.linha_cfg(
+            "plugin_navegador",
+            icone,
+            tr!("Navegador dos plugins"),
+            &sub,
+            Some(controle),
+            None,
+            v,
+            cx,
+        )
+    }
+
     /// Quem baixa primeiro, e quantos de cada vez.
     fn linhas_pedidos_plugin(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let sim = q.estado.primeiro;
@@ -333,6 +403,38 @@ impl Casca {
                     .into_any_element(),
             });
         }
+        let abrir = self.botao(
+            "plugin_bloqueio",
+            Some("file-pen"),
+            tr!("Editar"),
+            false,
+            v,
+            cx,
+            a(AcaoPlugins::Bloqueio),
+        );
+        let (icone, sub) = match &q.erro_bloqueio {
+            Some(e) => (
+                "circle-alert",
+                trf!(
+                    "Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}",
+                    e = e
+                ),
+            ),
+            None => (
+                "ban",
+                tr!("Navegadores e programas que os plugins não podem usar. Vale assim que você salva").to_owned(),
+            ),
+        };
+        linhas.push(self.linha_cfg(
+            "plugin_bloqueio_l",
+            icone,
+            tr!("Lista de bloqueio"),
+            &sub,
+            Some(abrir.into_any_element()),
+            None,
+            v,
+            cx,
+        ));
         for r in &q.regras {
             let tom = match r.efeito {
                 Efeito::Recusar => t().tom_erro,

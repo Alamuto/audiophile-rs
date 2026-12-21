@@ -613,16 +613,20 @@ impl Casca {
             self.executar_procurar(&AcaoProcurar::Ir, cx);
             return;
         }
-        // `plugins`: a seção; `plugins:ARQUIVO` pergunta se instala
+        // `plugins`: a seção; `plugins:ARQUIVO` e `plugins_navegador:ARQUIVO` perguntam se instala
         if let Some(r) = qual.strip_prefix("plugins") {
             self.ir(Tela::Config);
             self.secao_config = crate::config_ui::Secao::Plugins;
-            if let Some(a) = r.strip_prefix(':') {
-                self.executar(
-                    &Acao::Plugins(crate::plugins_ui::AcaoPlugins::Abrir(a.into())),
-                    window,
-                    cx,
-                );
+            if r == "_fim" {
+                self.rolar_config_fim = 3;
+            }
+            use crate::plugins_ui::AcaoPlugins;
+            let abrir = r.strip_prefix(':').map(|a| AcaoPlugins::Abrir(a.into()));
+            let navegador = r
+                .strip_prefix("_navegador:")
+                .map(|a| AcaoPlugins::NavegadorAbrir(a.into()));
+            if let Some(a) = abrir.or(navegador) {
+                self.executar(&Acao::Plugins(a), window, cx);
             }
             return;
         }
