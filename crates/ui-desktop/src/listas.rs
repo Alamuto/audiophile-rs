@@ -214,6 +214,8 @@ pub enum Dialogo {
     },
     /// O editor de informações (o estado fica em `Casca::editor`).
     Editar,
+    /// Hora marcada e o que fazer quando a fila de downloads acabar.
+    PlanoDownloads,
     /// Uma pergunta sobre qualquer ação do app (sem o vermelho do apagar).
     Fazer {
         icone: &'static str,
@@ -825,6 +827,7 @@ impl Casca {
                 self.fazer_confirmado(&acao);
             }
             Some(Dialogo::Editar) => self.editor_salvar(window, cx),
+            Some(Dialogo::PlanoDownloads) => self.downloads_confirmar_plano(window, cx),
             Some(Dialogo::Fazer { acao, .. }) => {
                 let acao = (**acao).clone();
                 self.fechar_dialogo(window, cx);

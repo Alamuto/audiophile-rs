@@ -517,6 +517,21 @@ impl Casca {
             self.esteira_recarregar(cx);
             return;
         }
+        // `plano_downloads`: o diálogo sobre a aba de downloads; `plano_marcado`: com hora e ação marcadas
+        if qual == "plano_downloads" || qual == "plano_marcado" {
+            use crate::downloads_ui::{AcaoDownloads, AoTerminar};
+            self.abrir_para_captura("soulseek_downloads", window, cx);
+            self.downloads_ui.depois = AoTerminar::Avisar;
+            if qual == "plano_marcado" {
+                let _ = self.motor.soulseek_mudar(|c| {
+                    c.transferencias.comecar_em = engine::soulseek::proxima_hora("23:59").unwrap_or(0);
+                });
+                self.downloads_ui.pouco_espaco = Some(900_000_000);
+            } else {
+                self.executar(&Acao::Downloads(AcaoDownloads::Plano), window, cx);
+            }
+            return;
+        }
         // `repetidas`: a tela; `repetidas_ficar`: a pergunta da primeira
         if qual == "repetidas" || qual == "repetidas_ficar" {
             self.ir(Tela::Repetidas);
@@ -2577,6 +2592,7 @@ impl Casca {
                 let (a, b, c) = (titulo.clone(), texto.clone(), botao.clone());
                 (440.0, self.dialogo_confirmar(&a, &b, &c, v, cx))
             }
+            Dialogo::PlanoDownloads => (560.0, self.dialogo_plano_downloads(v, cx)),
             Dialogo::Editar => (720.0, self.dialogo_editar(v, altura, cx)),
             Dialogo::Fazer {
                 icone,

@@ -494,6 +494,12 @@ impl Motor {
         self.0.esteira.lock().unwrap().as_ref().and_then(|l| l.controle.atual())
     }
 
+    /// Há pedido sendo buscado, baixado, conferido ou convertido agora.
+    pub fn esteira_ocupada(&self) -> bool {
+        self.pedidos(500)
+            .is_ok_and(|v| v.iter().any(|p| OCUPADO.contains(&p.estado)))
+    }
+
     /// Pedidos, os mais recentes primeiro.
     pub fn pedidos(&self, limite: usize) -> Res<Vec<Pedido>> {
         let salvos = self.com_banco(|b| b.pedidos(&[], limite))?;

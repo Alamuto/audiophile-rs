@@ -96,6 +96,8 @@ impl Casca {
         })
         .detach();
 
+        self.downloads_vigiar(window, cx);
+
         // fechar vai para a bandeja, se pedido; senão, sai. A janela guarda um tratador só: não registrar outro
         let motor = self.motor.clone();
         let hwnd = self.hwnd;

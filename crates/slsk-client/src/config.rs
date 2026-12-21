@@ -189,6 +189,8 @@ pub struct Transferencias {
     pub ao_terminar: String,
     /// comando ao terminar uma pasta
     pub ao_terminar_pasta: String,
+    /// a fila de downloads espera até esta hora (época em segundos; 0: sem hora marcada)
+    pub comecar_em: i64,
     pub agrupar_downloads: Agrupar,
     pub agrupar_envios: Agrupar,
 }
@@ -254,6 +256,7 @@ impl Default for Transferencias {
                 .collect(),
             ao_terminar: String::new(),
             ao_terminar_pasta: String::new(),
+            comecar_em: 0,
             agrupar_downloads: Agrupar::Pasta,
             agrupar_envios: Agrupar::Pasta,
         }

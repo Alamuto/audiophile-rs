@@ -11,6 +11,36 @@ pub use slsk_client::{ConfigSoulseek, Estado, Evento, Pedido, PedidoSocial, SEM_
 
 use crate::{Motor, Res};
 
+/// A próxima vez que o relógio marcar `texto` ("22:30", "7:05"), em segundos da época: hoje, ou amanhã se a
+/// hora já passou.
+pub fn proxima_hora(texto: &str) -> Option<i64> {
+    proxima_hora_apos(texto, &jiff::ZonedDateTime::now())
+}
+
+fn proxima_hora_apos(texto: &str, agora: &jiff::ZonedDateTime) -> Option<i64> {
+    let (h, m) = texto.trim().split_once([':', 'h'])?;
+    let dois = |s: &str| (s.len() <= 2).then(|| s.parse::<i8>().ok()).flatten();
+    let hora = jiff::civil::Time::new(dois(h)?, if m.is_empty() { 0 } else { dois(m)? }, 0, 0).ok()?;
+    let hoje = agora.with().time(hora).build().ok()?;
+    let alvo = if hoje > *agora {
+        hoje
+    } else {
+        agora.tomorrow().ok()?.with().time(hora).build().ok()?
+    };
+    Some(alvo.timestamp().as_second())
+}
+
+/// "22:30", no relógio do computador.
+pub fn hora_local(epoca: i64) -> String {
+    jiff::Timestamp::from_second(epoca)
+        .map(|t| {
+            t.to_zoned_datetime(jiff::tz::TimeZone::system())
+                .strftime("%H:%M")
+                .to_string()
+        })
+        .unwrap_or_default()
+}
+
 impl Motor {
     /// Pasta dos arquivos do Soulseek (lista de transferências, cache do compartilhamento).
     pub fn soulseek_pasta(&self) -> std::path::PathBuf {
@@ -153,6 +183,20 @@ impl Motor {
 mod testes {
     use crate::{Locais, Motor};
     use core_store::esteira::NovoPedido;
+
+    #[test]
+    fn hora_marcada_e_hoje_ou_amanha() {
+        let agora: jiff::ZonedDateTime = "2026-12-21T22:00:00-03:00[America/Sao_Paulo]".parse().unwrap();
+        let s = agora.timestamp().as_second();
+        let f = |t: &str| super::proxima_hora_apos(t, &agora);
+        assert_eq!(f("22:30"), Some(s + 1800));
+        assert_eq!(f(" 7:05 "), Some(s + 9 * 3600 + 300));
+        assert_eq!(f("22:00"), Some(s + 86_400));
+        assert_eq!(f("23h"), Some(s + 3600));
+        for ruim in ["", "24:00", "9", "ab:cd", "10:75", "-1:00"] {
+            assert_eq!(f(ruim), None, "{ruim}");
+        }
+    }
 
     #[test]
     fn historico_perde_so_o_que_a_esteira_buscou_e_uma_vez() {

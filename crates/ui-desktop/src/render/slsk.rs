@@ -1778,6 +1778,10 @@ impl Casca {
             .values()
             .filter(|t| matches!(t.estado, EstadoTransf::Pausada | EstadoTransf::Falhou(_)))
             .count();
+        let mapa_falhas = mapa
+            .values()
+            .filter(|t| matches!(t.estado, EstadoTransf::Falhou(_)))
+            .count();
         let vel = self.slsk.velocidade(envios);
         let mut partes = Vec::new();
         if ativos > 0 {
@@ -1828,6 +1832,33 @@ impl Casca {
                     .into_any_element(),
                 );
             }
+            let falhas = mapa_falhas > 0;
+            if falhas {
+                acoes.push(
+                    self.mini_botao(
+                        ("slsk_copiar_falhas", 0),
+                        "copy",
+                        tr!("Copiar a lista do que falhou"),
+                        false,
+                        v,
+                        cx,
+                        Acao::Downloads(crate::downloads_ui::AcaoDownloads::CopiarFalhas),
+                    )
+                    .into_any_element(),
+                );
+            }
+            acoes.push(
+                self.mini_botao(
+                    ("slsk_plano", 0),
+                    "timer",
+                    tr!("Plano da fila: hora e o que fazer no fim"),
+                    false,
+                    v,
+                    cx,
+                    Acao::Downloads(crate::downloads_ui::AcaoDownloads::Plano),
+                )
+                .into_any_element(),
+            );
             acoes.push(
                 self.botao(
                     "slsk_abrir_dl",
@@ -1874,17 +1905,21 @@ impl Casca {
             .gap(px(10.0))
             .child(
                 div()
-                    .w(px(240.0))
+                    .w(px(190.0))
+                    .flex_none()
                     .child(Self::campo_slsk(&self.slsk.filtro, "list-filter", v)),
             )
             .child(
                 tipo(div(), t().tipo.caption)
                     .flex_1()
+                    .min_w_0()
+                    .truncate()
                     .text_color(v.fraco())
                     .font_features(tnum())
                     .child(resumo),
             )
             .children(acoes);
+        let avisos = (!envios).then(|| self.avisos_downloads(v, cx)).flatten();
         let corpo = if total == 0 {
             if envios {
                 Self::vazio_slsk(
@@ -1949,6 +1984,7 @@ impl Casca {
             .flex_col()
             .gap(px(12.0))
             .child(barra)
+            .children(avisos)
             .child(div().flex_1().min_h_0().child(corpo))
     }
 
