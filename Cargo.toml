@@ -26,7 +26,7 @@ members = [
 exclude = ["vendor"]
 
 [workspace.package]
-version = "2.0.0-previa.1"
+version = "2.0.0-previa.2"
 edition = "2024"
 license = "GPL-3.0-or-later"
 rust-version = "1.98"
