@@ -67,6 +67,7 @@ import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
 import app.audiophile.Colecao
 import app.audiophile.Origem
+import app.audiophile.Qualidade
 import app.audiophile.estado
 import app.audiophile.tema.Icones
 import app.audiophile.tema.LocalPaleta
@@ -370,6 +371,20 @@ private fun Saida(qualidade: String) {
         when {
             t.saida != null -> EtiquetaClara("bit-perfect", true)
             t.ganhoDb != null -> EtiquetaClara("RG ${"%+.1f".format(t.ganhoDb)} dB", false)
+        }
+        estado.streaming.agora?.let { a ->
+            Spacer(Modifier.width(Tokens.x2))
+            // R11: por onde o som chega. O formato ao lado é o do arquivo do PC
+            val onde =
+                when {
+                    a.qualidade == null -> null
+                    a.doCache -> tr("guardada no celular")
+                    a.lugar == "casa" -> tr("do PC, em casa")
+                    a.lugar == "direto" -> tr("do PC, direto")
+                    a.lugar == "relay" -> tr("do PC, pelo relay")
+                    else -> tr("do PC")
+                }
+            if (onde != null) EtiquetaClara(if (a.qualidade == Qualidade.Original) onde else "${a.qualidade?.rotulo} · $onde", false)
         }
     }
     t.saida?.let { Texto(it, Tokens.tipoMicro, Color.White.copy(alpha = 0.6f)) }

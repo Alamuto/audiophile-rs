@@ -282,7 +282,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                     if (f.numero > 0u) add(tr("Faixa") to "${f.numero}")
                     if (f.generos.isNotEmpty()) add(tr("Gêneros") to f.generos.joinToString(", "))
                     add(tr("Arquivo") to al.qualidade)
-                    add("De onde veio" to f.caminho)
+                    add(tr("De onde veio") to (if (f.doPc) f.local ?: tr("Só no PC: toca pela rede") else f.caminho))
                 }
                 items(pares.size, key = { "c$it" }) { k ->
                     Column(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2)) {

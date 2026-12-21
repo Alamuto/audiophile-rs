@@ -204,7 +204,13 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     // ── o que dá para tocar agora ──
 
     /** Toca neste momento: tem o arquivo, está no cache, ou o PC está ao alcance. */
-    fun tocavel(f: FaixaInfo): Boolean = !f.doPc || f.local != null || e.pc.podeOuvir || f.caminho.removePrefix(PREFIXO) in guardadas
+    fun tocavel(f: FaixaInfo): Boolean = noCelular(f) || alcance || f.caminho.removePrefix(PREFIXO) in guardadas
+
+    /** O arquivo está no aparelho (veio do PC ou é dele). */
+    fun noCelular(f: FaixaInfo): Boolean = !f.doPc || f.local != null
+
+    /** O PC responde, ou ainda se está vendo se responde (ao abrir o app, nada fica cinza à toa). */
+    val alcance: Boolean get() = e.pc.podeOuvir || e.pc.ligacao == Ligacao.Conectando
 
     // ── de onde sai o som (roda na linha de carga do player) ──
 

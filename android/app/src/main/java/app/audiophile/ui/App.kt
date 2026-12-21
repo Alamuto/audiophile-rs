@@ -124,6 +124,9 @@ sealed interface Tela {
     /** As músicas de um álbum do PC, para escolher só algumas. */
     data class EscolhaAlbum(val pasta: String) : Tela
 
+    /** R11.8: por onde o celular fala com o PC, e por quê. */
+    data object Conexao : Tela
+
     data object Historico : Tela
 
     data object Feedback : Tela
@@ -267,6 +270,7 @@ fun App() {
                         Tela.Escolha -> TelaEscolha(nav, pad)
                         is Tela.EscolhaLista -> TelaEscolhaLista(tela.tipo, nav, pad)
                         is Tela.EscolhaAlbum -> TelaEscolhaAlbum(tela.pasta, nav, pad)
+                        Tela.Conexao -> TelaConexao(nav, pad)
                         Tela.Historico -> TelaHistorico(c, nav, pad)
                         Tela.ImportarAuxio -> TelaImportarAuxio(nav, pad)
                         Tela.Feedback -> TelaFeedback(nav, pad)

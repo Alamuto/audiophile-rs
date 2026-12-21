@@ -219,6 +219,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
         item(key = "auxio") { Opcao(Icones.upload, tr("Trazer do Auxio Plus"), tr("Estatísticas, playlists e configurações do backup dele")) { nav.abrir(Tela.ImportarAuxio) } }
 
         }
+        if (grupo == "ouvir") ajustesDeOuvir(nav, ctx) { escolha = it }
         if (grupo == "pc") {
         item(key = "est") { Interruptor(Icones.chartBar, tr("Estatísticas junto com o PC"), tr("Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui"), p.enviarEstatisticas) { p.enviarEstatisticas = it } }
         item(key = "pls") { Interruptor(Icones.listMusic, tr("Mandar playlists ao PC"), tr("As playlists daqui aparecem no PC"), p.enviarPlaylists) { p.enviarPlaylists = it } }
@@ -260,6 +261,7 @@ val GRUPOS =
         GrupoConfig("aparencia", trChave("Aparência e idioma"), Icones.palette),
         GrupoConfig("reproducao", trChave("Reprodução"), Icones.audioWaveform),
         GrupoConfig("biblioteca", trChave("Biblioteca"), Icones.library),
+        GrupoConfig("ouvir", trChave("Ouvir a coleção do PC"), Icones.cloud),
         GrupoConfig("pc", trChave("PC e sincronização"), Icones.monitor),
         GrupoConfig("atualizacoes", trChave("Atualizações"), Icones.download),
         GrupoConfig("sobre", trChave("Sobre"), Icones.info),
@@ -272,6 +274,7 @@ private fun resumoDoGrupo(g: String): String {
         "aparencia" -> listOf(p.tema.rotulo, p.acento.rotulo, nomeIdioma(p.idioma)).joinToString(" · ")
         "reproducao" -> listOf(tr("ReplayGain") + ": " + p.modoGanho.rotulo, if (p.bitPerfeito) tr("bit-perfect") else null).filterNotNull().joinToString(" · ")
         "biblioteca" -> if (p.pastas.isEmpty()) tr("Pasta Música do aparelho") else plural(p.pastas.size, tr("pasta"), tr("pastas"))
+        "ouvir" -> trf("Em casa: {a} · fora: {b}", "a" to app.audiophile.Qualidade.de(p.somEmCasa)?.rotulo, "b" to app.audiophile.Qualidade.de(p.somFora)?.rotulo)
         "pc" -> estado.pc.info?.nome ?: tr("Nenhum PC")
         "atualizacoes" ->
             when (val s = app.audiophile.Atualizador.situacao) {

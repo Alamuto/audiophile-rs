@@ -156,7 +156,7 @@ fun LinhaDaEscolha(abrir: () -> Unit) {
 }
 
 @Composable
-private fun Topo(titulo: String, nav: Navegacao, acao: (@Composable () -> Unit)? = null) {
+internal fun Topo(titulo: String, nav: Navegacao, acao: (@Composable () -> Unit)? = null) {
     Row(
         Modifier.windowInsetsPadding(WindowInsets.statusBars).fillMaxWidth().padding(start = Tokens.x2, end = Tokens.x2, top = Tokens.x3, bottom = Tokens.x2),
         verticalAlignment = Alignment.CenterVertically,

@@ -407,7 +407,9 @@ fun DialogoDetalhes(c: Colecao, caminho: String) {
     Dialogo({ Ui.detalhes = null }) {
         Texto(f.titulo, Tokens.tipoTitle2, linhas = 2)
         Spacer(Modifier.height(Tokens.x3))
-        val tam = File(caminho).length()
+        // R11: a faixa do PC tem o arquivo só se foi baixada
+        val arquivo = if (f.doPc) f.local else caminho
+        val tam = arquivo?.let { File(it).length() } ?: 0L
         val linhas =
             listOfNotNull(
                 tr("Artistas") to f.artistas.joinToString(", "),
@@ -419,9 +421,9 @@ fun DialogoDetalhes(c: Colecao, caminho: String) {
                 tr("Qualidade") to (info?.let { x -> "${x.formato.uppercase()} · ${if (x.bits > 0u) "${x.bits} bits · " else ""}${x.taxa} Hz" } ?: f.qualidade),
                 info?.rgFaixaGanho?.let { tr("ReplayGain faixa") to "%+.2f dB".format(it) },
                 info?.rgAlbumGanho?.let { tr("ReplayGain álbum") to "%+.2f dB".format(it) },
-                "Tamanho" to "%.1f MB".format(tam / 1_048_576.0),
-                "Tocada" to plural(f.tocadas.toInt(), tr("vez"), tr("vezes")),
-                "Arquivo" to caminho,
+                if (tam > 0) tr("Tamanho") to "%.1f MB".format(tam / 1_048_576.0) else null,
+                tr("Tocada") to plural(f.tocadas.toInt(), tr("vez"), tr("vezes")),
+                tr("Arquivo") to (arquivo ?: tr("Só no PC: toca pela rede")),
             )
         for ((k, v) in linhas) {
             Row(Modifier.padding(vertical = 3.dp)) {

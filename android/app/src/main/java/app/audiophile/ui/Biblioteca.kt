@@ -115,24 +115,27 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         if (prefixo == null) emptyList() else Fixar.resolver(c, nav).filter { it.chave.startsWith(prefixo) }
     }
 
+    val so = estado.prefs.soBaixadas && c.temDoPc
     val albuns =
-        remember(c, ordem) {
-            val idx = c.albuns.indices.toList()
+        remember(c, ordem, so) {
+            val idx = c.albuns.indices.filter { !so || it in c.albunsBaixados }
             when (ordem) {
                 Ordem.Recentes -> idx.sortedByDescending { maxOf(c.albuns[it].tocadoEm, c.albuns[it].adicionado) }
-                Ordem.Adicionados -> c.albunsNovos
+                Ordem.Adicionados -> c.albunsNovos.filter { !so || it in c.albunsBaixados }
                 Ordem.Alfabetica -> idx.sortedWith { a, b -> porNome.compare(c.albuns[a].titulo, c.albuns[b].titulo) }
                 Ordem.MaisTocados -> idx.sortedByDescending { c.albuns[it].tocadas }
             }
         }
     val artistas =
-        remember(c, ordem) {
-            if (ordem == Ordem.Alfabetica) c.artistas.indices.sortedWith { a, b -> porNome.compare(c.artistas[a].nome, c.artistas[b].nome) }
-            else c.artistasPrincipais
+        remember(c, ordem, so) {
+            val r =
+                if (ordem == Ordem.Alfabetica) c.artistas.indices.sortedWith { a, b -> porNome.compare(c.artistas[a].nome, c.artistas[b].nome) }
+                else c.artistasPrincipais
+            if (so) r.filter { a -> c.artistas[a].faixas.any { it.toInt() in c.baixadas } } else r
         }
     val faixas =
-        remember(c, ordem) {
-            val idx = c.faixas.indices.toList()
+        remember(c, ordem, so) {
+            val idx = c.faixas.indices.filter { !so || it in c.baixadas }
             when (ordem) {
                 Ordem.Recentes -> idx.sortedByDescending { c.faixas[it].tocadaEm }
                 Ordem.Adicionados -> idx.sortedByDescending { c.faixas[it].adicionadaEm }
@@ -163,6 +166,15 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 contentPadding = PaddingValues(horizontal = Tokens.x4, vertical = Tokens.x3),
                 horizontalArrangement = Arrangement.spacedBy(Tokens.x2),
             ) {
+                if (c.temDoPc) {
+                    // R11: vale para todas as fichas; é o que toca sem o PC
+                    item(key = "baixadas") {
+                        FichaBaixadas(so) {
+                            view.tato(Tato.Tique)
+                            estado.prefs.soBaixadas = !so
+                        }
+                    }
+                }
                 items(fichas, key = { it }) { f -> Chip(f.rotulo, filtro == f) { filtro = f } }
             }
         }
@@ -270,7 +282,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                         Ordem.MaisTocados -> estado.playlists.sortedByDescending { p -> p.faixas.sumOf { cm -> c.porCaminho[cm]?.let { c.faixas[it].tocadas.toInt() } ?: 0 } }
                         else -> estado.playlists
                     }
-                items(pls.filter { Fixar.playlist(it.id) !in fixadas }, key = { "p${it.id}" }) { p ->
+                items(pls.filter { p -> Fixar.playlist(p.id) !in fixadas && (!so || p.faixas.any { c.porCaminho[it] in c.baixadas }) }, key = { "p${it.id}" }) { p ->
                     ComFixar(Fixar.playlist(p.id).takeIf { it !in fixadas }, p.nome, organizar) {
                         LinhaColecao(p.nome, "Playlist · ${plural(p.faixas.size, tr("faixa"), tr("faixas"))}", { CapaPilha(p.faixas.size, it, pequena = true) { m -> CapaPlaylist(c, p.faixas, m) } }, longo = { Ui.acoes = Alvo.Playlist(p.id) }) {
                             nav.abrir(Tela.Playlist(p.id))
@@ -279,7 +291,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 }
             }
             Filtro.Generos ->
-                items(c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }.filter { Fixar.genero(c.info.generos[it].nome) !in fixadas }, key = { "g$it" }) { i ->
+                items(c.info.generos.indices.sortedByDescending { c.info.generos[it].faixas.size }.filter { g -> Fixar.genero(c.info.generos[g].nome) !in fixadas && (!so || c.info.generos[g].faixas.any { it.toInt() in c.baixadas }) }, key = { "g$it" }) { i ->
                     val g = c.info.generos[i]
                     ComFixar(Fixar.genero(g.nome).takeIf { it !in fixadas }, g.nome, organizar) {
                         LinhaColecao(g.nome, plural(g.faixas.size, tr("faixa"), tr("faixas")), { CapaGenero(g.nome, corDoGenero(g.nome), it, pequena = true) }) {
@@ -288,6 +300,21 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     }
                 }
         }
+    }
+}
+
+/** A ficha "Baixadas": liga e desliga por cima das outras. */
+@Composable
+private fun FichaBaixadas(ligada: Boolean, acao: () -> Unit) {
+    val fundo by androidx.compose.animation.animateColorAsState(if (ligada) acento else cores.surfaceRaised, label = "baixadas")
+    val cor = if (ligada) app.audiophile.tema.LocalPaleta.current.sobreAcento else cores.text
+    Row(
+        Modifier.height(34.dp).clip(CircleShape).background(fundo).toque(0.95f, tr("Baixadas"), acao = acao).padding(horizontal = Tokens.x3),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icones.circleArrowDown, null, Modifier.size(16.dp), tint = cor)
+        Spacer(Modifier.width(Tokens.x2))
+        Texto(tr("Baixadas"), Tokens.tipoCallout, cor)
     }
 }
 

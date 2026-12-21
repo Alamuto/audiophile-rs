@@ -62,6 +62,10 @@ class Colecao(val info: ColecaoInfo, recentesCaminhos: List<String>) {
         info.generos.indices.map { g -> g to info.generos[g].faixas.sumOf { info.faixas[it.toInt()].tocadas.toLong() } }
             .filter { it.second > 0 }.sortedByDescending { it.second }.map { it.first }
     }
+    /** Ficha "Baixadas" (R11): só o que tem o arquivo no aparelho. */
+    val baixadas: Set<Int> by lazy { info.faixas.indices.filter { info.faixas[it].let { f -> !f.doPc || f.local != null } }.toSet() }
+    val temDoPc: Boolean by lazy { info.faixas.any { it.doPc } }
+    val albunsBaixados: Set<Int> by lazy { baixadas.mapTo(HashSet()) { info.faixas[it].album.toInt() } }
     val amadas: List<Int> by lazy { info.faixas.indices.filter { info.faixas[it].amada } }
     val duracaoTotalMs: Long by lazy { info.faixas.sumOf { it.duracaoMs.toLong() } }
 

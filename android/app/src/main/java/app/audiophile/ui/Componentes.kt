@@ -145,6 +145,21 @@ fun Etiqueta(texto: String, destaque: Boolean = false) {
     }
 }
 
+/** R11: onde a faixa está. Baixada tem a seta; só no PC não tem nada; fora de alcance, a nuvem cortada. */
+@Composable
+private fun Selo(f: uniffi.audiophile_nucleo.FaixaInfo) {
+    if (!f.doPc) return
+    val s = estado.streaming
+    val (i, t, cor) =
+        when {
+            f.local != null -> Triple(Icones.circleArrowDown, tr("Baixada neste celular"), acento)
+            !s.tocavel(f) -> Triple(Icones.cloudOff, tr("Só no PC, e ele não responde"), cores.textMuted)
+            else -> return
+        }
+    Icon(i, t, Modifier.size(13.dp), tint = cor)
+    Spacer(Modifier.width(Tokens.x1))
+}
+
 /** Uma faixa numa lista: capa (ou número), título, artistas; a que toca fica no acento. */
 @Composable
 fun LinhaFaixa(
@@ -159,11 +174,12 @@ fun LinhaFaixa(
     val f = c.faixas[i]
     val tocando = estado.tocador.atual == i
     val oculta = f.caminho in estado.prefs.faixasOcultas
+    val toca = estado.streaming.tocavel(f)
     Row(
         Modifier.fillMaxWidth().height(64.dp)
             .background(if (selecionada) acento.copy(alpha = 0.18f) else Color.Transparent)
-            .alpha(if (oculta) 0.45f else 1f)
-            .toque(0.98f, longo = aoSegurar ?: { acoesDaFaixa(c, i) }, acao = aoTocar).padding(start = Tokens.x4),
+            .alpha(if (oculta || !toca) 0.45f else 1f)
+            .toque(0.98f, longo = aoSegurar ?: { acoesDaFaixa(c, i) }, acao = { if (toca) aoTocar() else Ui.avisar(tr("Sem contato com o PC: esta faixa não está no celular")) }).padding(start = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (mostrarCapa) {
@@ -183,6 +199,7 @@ fun LinhaFaixa(
                     Icon(Icones.heartFill, tr("Amada"), Modifier.size(12.dp), tint = acento)
                     Spacer(Modifier.width(Tokens.x1))
                 }
+                Selo(f)
                 Texto(f.artistas.joinToString(", "), Tokens.tipoCaption, cores.textMuted)
             }
         }

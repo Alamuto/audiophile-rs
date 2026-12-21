@@ -40,6 +40,8 @@ USADOS = [
     "loader-circle", "lock", "rotate-ccw",
     # R7.8: tocando agora e mini-player
     "circle-plus",
+    # R11: a coleção do PC
+    "cloud", "cloud-off", "circle-arrow-down", "gauge", "hard-drive", "activity", "globe",
 ]
 CHEIOS = {"play", "pause", "skip-back", "skip-forward", "heart-fill", "star-fill"}
 
