@@ -140,7 +140,7 @@ async fn pareamento_pendente_permitir_e_eu() {
     assert_eq!(ap.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel 9");
     assert_eq!(
         ap.chamar(Operacao::Eu).await.unwrap()["permissoes"],
-        json!(["pedir", "controlar", "receber"])
+        json!(["pedir", "controlar", "receber", "ouvir"])
     );
     let lista = c.pc.aparelhos();
     assert_eq!(lista.len(), 1);

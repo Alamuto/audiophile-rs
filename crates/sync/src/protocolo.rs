@@ -280,10 +280,142 @@ pub enum Operacao {
         #[serde(default)]
         desde: usize,
     },
+
+    // ---- streaming (R11, 2.0) ----
+    /// Como o PC vê a rede dele e esta conexão (a tela "Diagnóstico da conexão").
+    Diagnostico,
+    /// Manda `bytes` quaisquer (até [`MEDIR_MAX`]), para medir a velocidade do caminho em uso.
+    Medir {
+        bytes: u64,
+    },
+    /// A coleção inteira do PC, só o que mudou desde `versao` (fluxo: cabeçalho e uma página comprimida).
+    /// `era`: de qual banco é a versão que o aparelho tem; se não é a do PC, vem tudo de novo.
+    Colecao {
+        #[serde(default)]
+        era: String,
+        #[serde(default)]
+        versao: i64,
+        /// O último ID da página anterior (vazio: a primeira).
+        #[serde(default)]
+        depois: String,
+        /// A versão do app do aparelho, para o PC avisar quando ele precisa ser atualizado.
+        #[serde(default)]
+        app: String,
+    },
+    /// Uma capa pelo hash, maior que a miniatura do catálogo (fluxo: cabeçalho e o JPEG).
+    Capa {
+        hash: String,
+        lado: u32,
+    },
+    /// Uma faixa da coleção para ouvir, a partir do byte `desde` (fluxo: cabeçalho e os bytes). `rev`: de qual
+    /// arquivo são os bytes que o aparelho já tem; se o arquivo mudou, volta `conflict`.
+    Ouvir {
+        faixa: String,
+        #[serde(default)]
+        qualidade: Qualidade,
+        #[serde(default)]
+        desde: u64,
+        #[serde(default, skip_serializing_if = "String::is_empty")]
+        rev: String,
+    },
+    /// O que o aparelho toca agora (`tocando`, vazio: parou; `de_fora`: por streaming, e não de um arquivo dele) e
+    /// as próximas da fila, que o PC converte antes de elas serem pedidas.
+    Preparar {
+        #[serde(default)]
+        tocando: String,
+        #[serde(default)]
+        de_fora: bool,
+        faixas: Vec<String>,
+        #[serde(default)]
+        qualidade: Qualidade,
+    },
+    /// O que tocou no aparelho, para o histórico do PC. Mandar de novo não conta duas vezes.
+    Ouvidas {
+        vezes: Vec<Ouvida>,
+    },
+    /// "Amei" posto ou tirado no aparelho.
+    Amar {
+        faixas: Vec<String>,
+        amada: bool,
+    },
+    /// O PC tem estes arquivos, agora, no disco? (antes de o aparelho apagar os dele)
+    Conferir {
+        arquivos: Vec<RecebidoArquivo>,
+    },
     /// Miniaturas de capas do catálogo (JPEG pequeno, em base64), até 48 por vez.
     Capas {
         hashes: Vec<String>,
     },
+}
+
+/// Teto de [`Operacao::Medir`].
+pub const MEDIR_MAX: u64 = 8 << 20;
+
+/// Em que qualidade ouvir. Da melhor para a mais leve.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize, Default)]
+#[serde(rename_all = "snake_case")]
+pub enum Qualidade {
+    /// O arquivo da coleção, sem mexer (se o celular toca o formato; senão, Opus 256k).
+    Original,
+    Opus256,
+    #[default]
+    Opus160,
+    Opus96,
+    Opus64,
+}
+
+impl Qualidade {
+    pub const TODAS: [Qualidade; 5] = [
+        Qualidade::Original,
+        Qualidade::Opus256,
+        Qualidade::Opus160,
+        Qualidade::Opus96,
+        Qualidade::Opus64,
+    ];
+
+    pub fn nome(self) -> &'static str {
+        match self {
+            Qualidade::Original => "original",
+            Qualidade::Opus256 => "opus256",
+            Qualidade::Opus160 => "opus160",
+            Qualidade::Opus96 => "opus96",
+            Qualidade::Opus64 => "opus64",
+        }
+    }
+
+    pub fn de(s: &str) -> Option<Self> {
+        Self::TODAS.into_iter().find(|q| q.nome() == s)
+    }
+
+    /// Bits por segundo do Opus (0: o original).
+    pub fn bits(self) -> u32 {
+        match self {
+            Qualidade::Original => 0,
+            Qualidade::Opus256 => 256_000,
+            Qualidade::Opus160 => 160_000,
+            Qualidade::Opus96 => 96_000,
+            Qualidade::Opus64 => 64_000,
+        }
+    }
+
+    /// Um nível abaixo (o 64k é o último).
+    pub fn abaixo(self) -> Self {
+        match self {
+            Qualidade::Original => Qualidade::Opus256,
+            Qualidade::Opus256 => Qualidade::Opus160,
+            Qualidade::Opus160 => Qualidade::Opus96,
+            _ => Qualidade::Opus64,
+        }
+    }
+}
+
+/// Uma reprodução no aparelho.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Ouvida {
+    pub faixa: String,
+    /// Começo, em segundos Unix.
+    pub quando: i64,
+    pub ms: u64,
 }
 
 /// Um arquivo que o aparelho tem.
@@ -315,7 +447,14 @@ impl Operacao {
         use Operacao::*;
         match self {
             Saude | Parear { .. } => Acesso::Livre,
-            Eu => Acesso::Conhecido,
+            Eu | Diagnostico => Acesso::Conhecido,
+            Medir { .. }
+            | Colecao { .. }
+            | Capa { .. }
+            | Ouvir { .. }
+            | Preparar { .. }
+            | Ouvidas { .. }
+            | Amar { .. } => Acesso::Exige(Permission::Listen),
             Eventos { .. }
             | Estado
             | Buscar { .. }
@@ -345,6 +484,7 @@ impl Operacao {
             | Manifesto
             | Arquivo { .. }
             | Recebidos { .. }
+            | Conferir { .. }
             | Selecao { .. }
             | PreviaSelecao { .. }
             | Catalogo { .. }
@@ -369,6 +509,8 @@ impl Operacao {
                 | EstatisticasAparelho { .. }
                 | PlaylistsAparelho { .. }
                 | Selecao { .. }
+                | Ouvidas { .. }
+                | Amar { .. }
         )
     }
 

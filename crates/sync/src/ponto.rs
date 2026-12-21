@@ -41,9 +41,60 @@ pub fn chave(arquivo: &Path) -> std::io::Result<SecretKey> {
     Ok(k)
 }
 
+/// As portas UDP do PC (IPv4 e IPv6), as mesmas entre aberturas: com uma porta nova a cada vez, o endereço que o
+/// celular guardou deixava de valer e o roteador abria outra porta (R11.0).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Portas {
+    pub v4: u16,
+    pub v6: u16,
+}
+
+/// Abre o ponto do PC na porta guardada em `arquivo`, ou numa qualquer (que passa a ser a guardada). Se a guardada
+/// estiver ocupada (outro programa, o app de antes fechando), usa outra só desta vez.
+pub async fn abrir_na_porta(
+    chave: SecretKey,
+    rede: Rede,
+    alpns: Vec<Vec<u8>>,
+    arquivo: &Path,
+) -> Result<Endpoint, String> {
+    if !matches!(rede, Rede::Internet | Rede::Local) {
+        return abrir(chave, rede, alpns).await;
+    }
+    let guardada: Option<Portas> = std::fs::read(arquivo)
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok());
+    if let Some(p) = guardada.filter(|p| p.v4 != 0) {
+        match abrir_com(chave.clone(), rede, alpns.clone(), p).await {
+            Ok(ep) => return Ok(ep),
+            Err(e) => tracing::warn!("aparelhos: porta {} ocupada, uso outra desta vez: {e}", p.v4),
+        }
+        return abrir(chave, rede, alpns).await;
+    }
+    let ep = abrir(chave, rede, alpns).await?;
+    let mut p = Portas::default();
+    for s in ep.bound_sockets() {
+        if s.is_ipv4() {
+            p.v4 = s.port();
+        } else {
+            p.v6 = s.port();
+        }
+    }
+    if p.v4 != 0
+        && let Ok(b) = serde_json::to_vec(&p)
+        && let Err(e) = std::fs::write(arquivo, b)
+    {
+        tracing::warn!("aparelhos: não guardei a porta: {e}");
+    }
+    Ok(ep)
+}
+
 /// Abre o ponto iroh com a chave e os ALPN dados.
 pub async fn abrir(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>) -> Result<Endpoint, String> {
-    let b = match rede {
+    abrir_com(chave, rede, alpns, Portas::default()).await
+}
+
+async fn abrir_com(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>, portas: Portas) -> Result<Endpoint, String> {
+    let mut b = match rede {
         Rede::Internet => Endpoint::builder(presets::N0),
         Rede::SoRelay => Endpoint::builder(presets::N0)
             .clear_ip_transports()
@@ -55,6 +106,20 @@ pub async fn abrir(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>) -> Result<
             .bind_addr(a)
             .map_err(|e| format!("endereço {a}: {e}"))?,
     };
+    if portas.v4 != 0 {
+        b = b
+            .bind_addr((std::net::Ipv4Addr::UNSPECIFIED, portas.v4))
+            .map_err(|e| e.to_string())?;
+    }
+    if portas.v6 != 0 {
+        // sem IPv6 na máquina o ponto abre assim mesmo, como no padrão do iroh
+        b = b
+            .bind_addr_with_opts(
+                (std::net::Ipv6Addr::UNSPECIFIED, portas.v6),
+                iroh::endpoint::BindOpts::default().set_is_required(false),
+            )
+            .map_err(|e| e.to_string())?;
+    }
     b.secret_key(chave)
         .transport_config(transporte())
         .alpns(alpns)
@@ -98,6 +163,127 @@ pub fn caminho(conn: &iroh::endpoint::Connection) -> &'static str {
     }
 }
 
+/// De que tipo é um endereço, para o diagnóstico.
+pub fn tipo_de_endereco(ip: std::net::IpAddr) -> &'static str {
+    match ip {
+        std::net::IpAddr::V4(i) => {
+            let o = i.octets();
+            if i.is_loopback() || i.is_link_local() {
+                "interno"
+            } else if i.is_private() {
+                "local"
+            } else if o[0] == 100 && (64..128).contains(&o[1]) {
+                // 100.64/10: o Tailscale usa a mesma faixa do NAT das operadoras
+                "virtual"
+            } else {
+                "publico"
+            }
+        }
+        std::net::IpAddr::V6(i) => {
+            let s = i.segments();
+            if i.is_loopback() || (s[0] & 0xffc0) == 0xfe80 {
+                "interno"
+            } else if (s[0] & 0xfe00) == 0xfc00 {
+                "local"
+            } else {
+                "ipv6"
+            }
+        }
+    }
+}
+
+/// Como um dos lados vê a própria rede (a tela "Diagnóstico da conexão").
+#[derive(Debug, Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
+pub struct Retrato {
+    /// O UDP sai para a internet (sem ele, só relay).
+    pub udp: bool,
+    pub ipv6: bool,
+    /// O roteador ou a operadora troca de porta a cada destino: o furo de NAT costuma falhar.
+    pub nat_dificil: Option<bool>,
+    /// Como a internet vê este lado.
+    pub publico: Option<String>,
+    /// O roteador abriu uma porta (UPnP, PCP, NAT-PMP) e ela tem endereço público.
+    pub porta_aberta: bool,
+    pub relay: Option<String>,
+    pub relay_ms: Option<u64>,
+    /// Endereços em que este lado atende, com o tipo.
+    pub enderecos: Vec<(String, String)>,
+}
+
+/// O retrato da rede de agora. O relatório do iroh leva uns segundos depois de abrir; antes, vem só o que se sabe.
+pub fn retrato(ep: &Endpoint) -> Retrato {
+    use iroh::Watcher;
+    let r = ep.net_report().get();
+    let a = ep.addr();
+    let mut v = Retrato {
+        relay: a
+            .relay_urls()
+            .next()
+            .map(|u| u.host_str().unwrap_or_default().to_owned()),
+        enderecos: a
+            .ip_addrs()
+            .map(|s| (s.to_string(), tipo_de_endereco(s.ip()).to_owned()))
+            .filter(|(_, t)| t != "interno")
+            .collect(),
+        ..Default::default()
+    };
+    if let Some(r) = r {
+        v.udp = r.has_udp();
+        v.ipv6 = r.udp_v6;
+        v.nat_dificil = r.mapping_varies_by_dest();
+        v.publico = r
+            .global_v4
+            .map(|x| x.ip().to_string())
+            .or_else(|| r.global_v6.map(|x| x.ip().to_string()));
+        v.relay_ms = r
+            .preferred_relay
+            .as_ref()
+            .and_then(|u| {
+                r.relay_latency
+                    .iter()
+                    .filter(|(_, x, _)| *x == u)
+                    .map(|(_, _, d)| d)
+                    .min()
+            })
+            .map(|d| d.as_millis() as u64);
+        // o endereço refletido também é público; o que não é ele foi o roteador que abriu
+        let refletido = r.global_v4.map(std::net::SocketAddr::V4);
+        v.porta_aberta = a
+            .ip_addrs()
+            .any(|s| s.is_ipv4() && tipo_de_endereco(s.ip()) == "publico" && Some(*s) != refletido);
+    }
+    v
+}
+
+/// Como [`caminho`], separando a rede de casa do direto pela internet: "local", "direto", "relay" ou "".
+pub fn lugar(conn: &iroh::endpoint::Connection) -> &'static str {
+    let paths = conn.paths();
+    let Some(p) = paths.iter().find(|p| p.is_selected()) else {
+        return "";
+    };
+    if p.is_relay() {
+        return "relay";
+    }
+    let iroh::TransportAddr::Ip(a) = p.remote_addr() else {
+        return "direto";
+    };
+    match tipo_de_endereco(a.ip()) {
+        "local" | "interno" => "local",
+        // dentro de casa o iroh às vezes escolhe o IPv6 público: o atraso diz que é a mesma rede
+        "ipv6" if p.rtt() < std::time::Duration::from_millis(8) => "local",
+        _ => "direto",
+    }
+}
+
+/// O tempo de ida e volta do caminho em uso, em ms.
+pub fn atraso_ms(conn: &iroh::endpoint::Connection) -> Option<u64> {
+    conn.paths()
+        .iter()
+        .find(|p| p.is_selected())
+        .map(|p| p.rtt().as_millis() as u64)
+}
+
 /// Os caminhos que o iroh conhece numa conexão, para o log: `*` o escolhido, e o RTT de cada. Serve para
 /// entender por que um aparelho na mesma rede ficou no relay (o endereço local nem apareceu, ou apareceu
 /// e não respondeu).
@@ -120,6 +306,57 @@ pub fn caminhos_texto(conn: &iroh::endpoint::Connection) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn enderecos_por_tipo() {
+        for (ip, t) in [
+            ("192.168.0.4", "local"),
+            ("100.101.2.3", "virtual"),
+            ("100.200.2.3", "publico"),
+            ("8.8.8.8", "publico"),
+            ("fe80::1", "interno"),
+            ("fd7a::1", "local"),
+            ("2804:14c::1", "ipv6"),
+        ] {
+            assert_eq!(tipo_de_endereco(ip.parse().unwrap()), t, "{ip}");
+        }
+    }
+
+    #[tokio::test]
+    async fn a_porta_do_pc_e_a_mesma_entre_aberturas() {
+        let dir = std::env::temp_dir().join(format!("porta-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let (k, arq) = (chave(&dir.join("k")).unwrap(), dir.join("pc.porta"));
+        let v4 = |e: &Endpoint| {
+            e.bound_sockets()
+                .iter()
+                .find(|s| s.is_ipv4())
+                .map(|s| s.port())
+                .unwrap()
+        };
+        let a = abrir_na_porta(k.clone(), Rede::Local, vec![], &arq).await.unwrap();
+        let p = v4(&a);
+        // ocupada: abre em outra, sem trocar a guardada
+        let b = abrir_na_porta(k.clone(), Rede::Local, vec![], &arq).await.unwrap();
+        assert_ne!(v4(&b), p);
+        b.close().await;
+        a.close().await;
+        drop((a, b));
+        // o sistema pode levar um instante para soltar a porta
+        let mut igual = false;
+        for _ in 0..20 {
+            let c = abrir_na_porta(k.clone(), Rede::Local, vec![], &arq).await.unwrap();
+            igual = v4(&c) == p;
+            c.close().await;
+            if igual {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        }
+        assert!(igual, "a porta guardada volta a ser usada");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn chave_guardada_e_relida() {

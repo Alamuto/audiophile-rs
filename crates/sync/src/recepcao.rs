@@ -173,7 +173,7 @@ fn agora() -> i64 {
 }
 
 /// Caminho seguro dentro da raiz (o PC nunca manda `..`, mas o aparelho confere).
-fn destino(raiz: &Path, rel: &str) -> Option<PathBuf> {
+pub fn destino(raiz: &Path, rel: &str) -> Option<PathBuf> {
     let mut p = raiz.to_path_buf();
     for parte in rel.split('/') {
         if parte.is_empty() || parte == "." || parte == ".." || parte.contains(['\\', ':']) {

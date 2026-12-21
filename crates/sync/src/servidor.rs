@@ -28,7 +28,8 @@ use crate::aparelhos::{Aparelho, EstadoAparelho, PERMISSOES_PADRAO, escrever_per
 use crate::pareamento::{Convite, Pareamento, Recusa, limpar_nome};
 use crate::ponto::{self, Rede};
 use crate::protocolo::{
-    ALPN, Acesso, Chamada, ErroRemoto, EventoRemoto, InicioEventos, Operacao, Resposta, VERSAO, codigos, id_valido,
+    ALPN, Acesso, Chamada, ErroRemoto, EventoRemoto, InicioEventos, MEDIR_MAX, Operacao, Qualidade, Resposta, VERSAO,
+    codigos, id_valido,
 };
 use crate::quadro;
 
@@ -42,6 +43,16 @@ pub const ESPERA_CHAMADA: Duration = Duration::from_secs(30);
 pub const PULSO: Duration = Duration::from_secs(15);
 /// Pedaço da leitura de arquivos.
 const BLOCO: usize = 256 * 1024;
+/// Pedaço do streaming: pequeno, para o começo sair logo e uma troca de faixa não deixar muito no caminho.
+const BLOCO_OUVIR: usize = 32 * 1024;
+/// Faixas tocando ao mesmo tempo por aparelho (a de agora, a seguinte e uma busca de posição no meio).
+pub const FLUXOS_POR_APARELHO: usize = 3;
+/// Quanto um fluxo a mais espera a vez.
+const ESPERA_VEZ: Duration = Duration::from_secs(5);
+/// Sem um byte novo da conversão por este tempo: desiste.
+const ESPERA_CONVERSAO: Duration = Duration::from_secs(30);
+/// Prioridade do streaming no QUIC, acima das baixadas (0) na mesma conexão.
+const PRIORIDADE_OUVIR: i32 = 10;
 
 /// O que o motor faz pelos aparelhos.
 pub trait Hub: Send + Sync + 'static {
@@ -56,7 +67,138 @@ pub trait Hub: Send + Sync + 'static {
     fn arquivo(&self, _aparelho: &Aparelho, _hash: &str) -> Option<(PathBuf, u64)> {
         None
     }
+
+    /// De onde vêm os bytes de uma faixa nesta qualidade (R11.2). Só IDs do catálogo: nunca um caminho.
+    fn ouvir(&self, _aparelho: &Aparelho, _faixa: &str, _q: Qualidade) -> Result<Fonte, ErroRemoto> {
+        Err(ErroRemoto::novo(codigos::NAO_ACHADO, "sem streaming aqui"))
+    }
+
+    /// Uma página do catálogo da coleção (R11.1): o cabeçalho e o corpo comprimido.
+    fn colecao(&self, _aparelho: &Aparelho, _p: &PedidoColecao) -> Result<(Value, Vec<u8>), ErroRemoto> {
+        Err(ErroRemoto::novo(codigos::NAO_ACHADO, "sem catálogo aqui"))
+    }
+
+    /// Uma capa em JPEG, com até `lado` pixels.
+    fn capa(&self, _aparelho: &Aparelho, _hash: &str, _lado: u32) -> Option<Vec<u8>> {
+        None
+    }
+
+    /// Alguém começou (`Some`) ou parou de ouvir por streaming, para a tela e para o PC não dormir.
+    fn ouvindo(&self, _aparelho: &Aparelho, _faixa: Option<(&str, Qualidade)>) {}
 }
+
+/// O pedido de uma página do catálogo ([`Operacao::Colecao`]).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct PedidoColecao {
+    pub era: String,
+    pub versao: i64,
+    pub depois: String,
+    pub app: String,
+}
+
+/// Um arquivo que ainda está sendo convertido: quem converte avança, quem serve espera por mais bytes.
+#[derive(Debug)]
+pub struct Crescendo {
+    tx: watch::Sender<Etapa>,
+}
+
+/// Até onde a conversão foi.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Etapa {
+    Andando(u64),
+    Pronto(u64),
+    Falhou(String),
+}
+
+impl Default for Crescendo {
+    fn default() -> Self {
+        Self {
+            tx: watch::channel(Etapa::Andando(0)).0,
+        }
+    }
+}
+
+impl Crescendo {
+    /// Já há `bytes` no arquivo.
+    pub fn avancou(&self, bytes: u64) {
+        self.tx.send_replace(Etapa::Andando(bytes));
+    }
+
+    /// Terminou: o tamanho final, ou por que falhou.
+    pub fn terminou(&self, r: Result<u64, String>) {
+        self.tx.send_replace(match r {
+            Ok(n) => Etapa::Pronto(n),
+            Err(e) => Etapa::Falhou(e),
+        });
+    }
+
+    /// O tamanho final, se já terminou bem.
+    pub fn tamanho(&self) -> Option<u64> {
+        match *self.tx.borrow() {
+            Etapa::Pronto(n) => Some(n),
+            _ => None,
+        }
+    }
+
+    /// Ainda convertendo?
+    pub fn andando(&self) -> bool {
+        matches!(*self.tx.borrow(), Etapa::Andando(_))
+    }
+
+    /// Espera haver mais que `tenho` bytes. `Ok(false)`: terminou e não há mais.
+    async fn mais_que(&self, tenho: u64) -> Result<bool, String> {
+        let mut rx = self.tx.subscribe();
+        let r = tokio::time::timeout(ESPERA_CONVERSAO, async {
+            rx.wait_for(|e| match e {
+                Etapa::Andando(n) => *n > tenho,
+                Etapa::Pronto(_) | Etapa::Falhou(_) => true,
+            })
+            .await
+            .map(|e| e.clone())
+        })
+        .await;
+        match r {
+            Ok(Ok(Etapa::Andando(_))) => Ok(true),
+            Ok(Ok(Etapa::Pronto(n))) => Ok(n > tenho),
+            Ok(Ok(Etapa::Falhou(e))) => Err(e),
+            Ok(Err(_)) => Err("a conversão foi abandonada".into()),
+            Err(_) => Err("a conversão parou".into()),
+        }
+    }
+}
+
+/// De onde sai o som de uma faixa.
+#[derive(Debug, Clone)]
+pub struct Fonte {
+    /// Aberto antes de responder: uma troca do arquivo no meio não mistura dois.
+    pub arquivo: Arc<std::fs::File>,
+    /// O tamanho, se o arquivo está completo.
+    pub tamanho: Option<u64>,
+    /// A conversão em andamento, quando não está.
+    pub crescendo: Option<Arc<Crescendo>>,
+    /// "audio/flac", "audio/ogg"...
+    pub tipo: String,
+    /// A qualidade que vai de fato (o original que o celular não toca vira Opus).
+    pub qualidade: Qualidade,
+    /// Muda quando o conteúdo muda.
+    pub rev: String,
+    pub duracao_ms: u64,
+}
+
+/// Lê de uma posição sem mexer na do arquivo (vários fluxos dividem a mesma abertura).
+fn ler_em(f: &std::fs::File, buf: &mut [u8], em: u64) -> std::io::Result<usize> {
+    #[cfg(windows)]
+    {
+        std::os::windows::fs::FileExt::seek_read(f, buf, em)
+    }
+    #[cfg(unix)]
+    {
+        std::os::unix::fs::FileExt::read_at(f, buf, em)
+    }
+}
+
+/// O que este PC sabe fazer além do protocolo de base (vai no `eu`).
+pub const RECURSOS: &[&str] = &["escolha", "ouvir"];
 
 /// Avisos para a tela do PC.
 #[derive(Debug, Clone, PartialEq)]
@@ -96,6 +238,8 @@ struct Nucleo {
     conexoes: Mutex<HashMap<String, Vec<Connection>>>,
     eventos: watch::Sender<i64>,
     ritmo: Mutex<HashMap<String, VecDeque<Instant>>>,
+    /// Fluxos de streaming abertos por aparelho.
+    fluxos: Mutex<HashMap<String, Arc<tokio::sync::Semaphore>>>,
     /// O ponto iroh (para dizer ao aparelho os endereços diretos do PC).
     ep: iroh::Endpoint,
 }
@@ -269,13 +413,30 @@ impl Nucleo {
                               "selecao": crate::selecao::Selecao::de(&a.selecao).para_json(),
                               // o que este PC sabe fazer além do protocolo de base (o aparelho não tenta o que
                               // um PC antigo não entenderia)
-                              "recursos": ["escolha"] }),
+                              "versao": env!("CARGO_PKG_VERSION"),
+                              "recursos": RECURSOS }),
             );
         }
         let a = a.ok_or_else(|| interno("sem aparelho"))?;
+        if let Operacao::Diagnostico = c.op {
+            let conn = self.conexoes.lock().unwrap().get(id).and_then(|v| v.last().cloned());
+            return Ok(json!({
+                "versao": env!("CARGO_PKG_VERSION"),
+                "rede": ponto::retrato(&self.ep),
+                "caminho": conn.as_ref().map(ponto::caminho).unwrap_or(""),
+                "atraso_ms": conn.as_ref().and_then(ponto::atraso_ms),
+                "caminhos": conn.as_ref().map(ponto::caminhos_texto).unwrap_or_default(),
+            }));
+        }
         if !matches!(
             c.op,
-            Operacao::Manifesto | Operacao::Recebidos { .. } | Operacao::Catalogo { .. } | Operacao::Capas { .. }
+            Operacao::Manifesto
+                | Operacao::Recebidos { .. }
+                | Operacao::Conferir { .. }
+                | Operacao::Catalogo { .. }
+                | Operacao::Capas { .. }
+                | Operacao::Preparar { .. }
+                | Operacao::Ouvidas { .. }
         ) {
             self.ritmo(id)?;
         }
@@ -418,6 +579,165 @@ impl Nucleo {
         Ok(())
     }
 
+    /// Uma faixa para ouvir (R11.2): o cabeçalho e os bytes a partir de `desde`, mesmo com a conversão andando.
+    async fn ouvir(
+        self: &Arc<Self>,
+        a: &Aparelho,
+        faixa: &str,
+        q: Qualidade,
+        desde: u64,
+        rev: &str,
+        s: &mut SendStream,
+    ) -> Result<(), String> {
+        let vez = {
+            let mut m = self.fluxos.lock().unwrap();
+            m.entry(a.id.clone())
+                .or_insert_with(|| Arc::new(tokio::sync::Semaphore::new(FLUXOS_POR_APARELHO)))
+                .clone()
+        };
+        let recusar = async |s: &mut SendStream, e: ErroRemoto| {
+            quadro::escrever(s, &Resposta::Erro(e)).await.map_err(|e| e.to_string())
+        };
+        let Ok(Ok(_vez)) = tokio::time::timeout(ESPERA_VEZ, vez.acquire_owned()).await else {
+            let e = ErroRemoto::novo(codigos::RITMO, "faixas demais ao mesmo tempo").repetivel(Some(1));
+            return recusar(s, e).await;
+        };
+        let hub = self.hub.clone();
+        let (a2, f2) = (a.clone(), faixa.to_string());
+        let fonte = match tokio::task::spawn_blocking(move || hub.ouvir(&a2, &f2, q)).await {
+            Ok(Ok(f)) => f,
+            Ok(Err(e)) => return recusar(s, e).await,
+            Err(e) => return recusar(s, interno(e)).await,
+        };
+        if !rev.is_empty() && rev != fonte.rev {
+            return recusar(s, ErroRemoto::novo(codigos::CONFLITO, "a faixa mudou no PC")).await;
+        }
+        let tamanho = fonte
+            .tamanho
+            .or_else(|| fonte.crescendo.as_ref().and_then(|c| c.tamanho()));
+        if tamanho.is_some_and(|t| desde > t) {
+            return recusar(s, ErroRemoto::novo(codigos::PEDIDO_INVALIDO, "posição depois do fim")).await;
+        }
+        let _ = s.set_priority(PRIORIDADE_OUVIR);
+        let r: Resposta = Ok(json!({
+            "tamanho": tamanho, "tipo": fonte.tipo, "qualidade": fonte.qualidade, "rev": fonte.rev,
+            "duracao_ms": fonte.duracao_ms,
+        }))
+        .into();
+        quadro::escrever(s, &r).await.map_err(|e| e.to_string())?;
+        self.hub.ouvindo(a, Some((faixa, fonte.qualidade)));
+        let r = Self::mandar(&fonte, tamanho, desde, s).await;
+        if r.is_err() {
+            // sem isto o aparelho tomaria o fim do fluxo pelo fim da música
+            let _ = s.reset(1u32.into());
+        }
+        r
+    }
+
+    async fn mandar(fonte: &Fonte, tamanho: Option<u64>, desde: u64, s: &mut SendStream) -> Result<(), String> {
+        let mut em = desde;
+        loop {
+            if tamanho.is_some_and(|t| em >= t) {
+                return Ok(());
+            }
+            let f = fonte.arquivo.clone();
+            let lido = tokio::task::spawn_blocking(move || {
+                let mut b = vec![0u8; BLOCO_OUVIR];
+                ler_em(&f, &mut b, em).map(|n| {
+                    b.truncate(n);
+                    b
+                })
+            })
+            .await
+            .map_err(|e| e.to_string())?
+            .map_err(|e| e.to_string())?;
+            if !lido.is_empty() {
+                s.write_all(&lido).await.map_err(|e| e.to_string())?;
+                em += lido.len() as u64;
+                continue;
+            }
+            match (&fonte.crescendo, tamanho) {
+                (Some(c), None) => {
+                    if !c.mais_que(em).await? {
+                        return Ok(());
+                    }
+                }
+                _ => return Err("o arquivo encolheu no PC".into()),
+            }
+        }
+    }
+
+    /// Um cabeçalho com o tamanho e o corpo inteiro.
+    async fn corpo(s: &mut SendStream, r: Result<(Value, Vec<u8>), ErroRemoto>) -> Result<(), String> {
+        let (r, corpo) = match r {
+            Ok((mut v, corpo)) => {
+                v["tamanho"] = json!(corpo.len());
+                (Ok(v), corpo)
+            }
+            Err(e) => (Err(e), Vec::new()),
+        };
+        quadro::escrever(s, &Resposta::from(r))
+            .await
+            .map_err(|e| e.to_string())?;
+        s.write_all(&corpo).await.map_err(|e| e.to_string())
+    }
+
+    /// As operações de streaming, que respondem com um fluxo.
+    async fn longo(self: &Arc<Self>, a: &Aparelho, op: &Operacao, s: &mut SendStream) -> Result<(), String> {
+        let hub = self.hub.clone();
+        let a2 = a.clone();
+        match op.clone() {
+            Operacao::Arquivo { hash, desde } => self.arquivo(a, &hash, desde, s).await,
+            Operacao::Ouvir {
+                faixa,
+                qualidade,
+                desde,
+                rev,
+            } => self.ouvir(a, &faixa, qualidade, desde, &rev, s).await,
+            Operacao::Colecao {
+                era,
+                versao,
+                depois,
+                app,
+            } => {
+                let p = PedidoColecao {
+                    era,
+                    versao,
+                    depois,
+                    app,
+                };
+                let r = tokio::task::spawn_blocking(move || hub.colecao(&a2, &p))
+                    .await
+                    .unwrap_or_else(|e| Err(interno(e)));
+                Self::corpo(s, r).await
+            }
+            Operacao::Capa { hash, lado } => {
+                let r = tokio::task::spawn_blocking(move || hub.capa(&a2, &hash, lado))
+                    .await
+                    .ok()
+                    .flatten()
+                    .map(|b| (json!({}), b))
+                    .ok_or_else(|| ErroRemoto::novo(codigos::NAO_ACHADO, "capa não encontrada"));
+                Self::corpo(s, r).await
+            }
+            Operacao::Medir { bytes } => {
+                let n = bytes.min(MEDIR_MAX);
+                quadro::escrever(s, &Resposta::from(Ok(json!({ "tamanho": n }))))
+                    .await
+                    .map_err(|e| e.to_string())?;
+                let b = vec![0x5au8; BLOCO_OUVIR];
+                let mut falta = n as usize;
+                while falta > 0 {
+                    let k = falta.min(b.len());
+                    s.write_all(&b[..k]).await.map_err(|e| e.to_string())?;
+                    falta -= k;
+                }
+                Ok(())
+            }
+            _ => Ok(()),
+        }
+    }
+
     async fn fluxo(self: Arc<Self>, id: String, mut s: SendStream, mut r: RecvStream) {
         let c = match tokio::time::timeout(ESPERA_CHAMADA, quadro::ler::<Chamada>(&mut r)).await {
             Ok(Ok(Some(c))) => c,
@@ -440,10 +760,18 @@ impl Nucleo {
                     let _ = quadro::escrever(&mut s, &Resposta::Erro(e)).await;
                 }
             },
-            Operacao::Arquivo { ref hash, desde } => match self.conferir(&id, &c.op) {
+            Operacao::Arquivo { .. }
+            | Operacao::Ouvir { .. }
+            | Operacao::Colecao { .. }
+            | Operacao::Capa { .. }
+            | Operacao::Medir { .. } => match self.conferir(&id, &c.op) {
                 Ok(Some(a)) => {
-                    if let Err(e) = self.arquivo(&a, hash, desde, &mut s).await {
-                        debug!("arquivo para {id}: {e}");
+                    let ouvia = matches!(c.op, Operacao::Ouvir { .. });
+                    if let Err(e) = self.longo(&a, &c.op, &mut s).await {
+                        debug!("{} para {id}: {e}", c.op.nome());
+                    }
+                    if ouvia {
+                        self.hub.ouvindo(&a, None);
                     }
                 }
                 Ok(None) => {}
@@ -590,7 +918,13 @@ impl Servidor {
         let chave = ponto::chave(&cfg.chave).map_err(|e| format!("chave do PC: {e}"))?;
         let banco = Banco::abrir(&cfg.banco).map_err(|e| format!("banco: {e}"))?;
         let ultimo = banco.remoto_ultimo_evento().unwrap_or(0);
-        let ep = ponto::abrir(chave, cfg.rede, vec![ALPN.to_vec()]).await?;
+        let ep = ponto::abrir_na_porta(
+            chave,
+            cfg.rede,
+            vec![ALPN.to_vec()],
+            &cfg.chave.with_file_name("pc.porta"),
+        )
+        .await?;
         let n = Arc::new(Nucleo {
             ep: ep.clone(),
             banco: Mutex::new(banco),
@@ -601,6 +935,7 @@ impl Servidor {
             conexoes: Mutex::new(HashMap::new()),
             eventos: watch::channel(ultimo).0,
             ritmo: Mutex::new(HashMap::new()),
+            fluxos: Mutex::new(HashMap::new()),
         });
         let router = Router::builder(ep)
             .incoming_filter(filtro_de_entrada())
@@ -725,6 +1060,23 @@ impl Servidor {
             .unwrap()
             .aparelho_renomear(id, &limpar_nome(nome))
             .unwrap_or(false)
+    }
+
+    /// Como este PC vê a rede dele (a tela "Diagnóstico da conexão").
+    pub fn retrato(&self) -> ponto::Retrato {
+        ponto::retrato(self.router.endpoint())
+    }
+
+    /// O atraso até um aparelho conectado, em ms.
+    pub fn atraso_ms(&self, id: &str) -> Option<u64> {
+        let g = self.n.conexoes.lock().unwrap();
+        ponto::atraso_ms(g.get(id)?.last()?)
+    }
+
+    /// Por onde um aparelho conectado fala: "local", "direto" ou "relay".
+    pub fn lugar(&self, id: &str) -> Option<&'static str> {
+        let g = self.n.conexoes.lock().unwrap();
+        Some(ponto::lugar(g.get(id)?.last()?))
     }
 
     /// Quem está conectado agora, com o caminho (direto ou relay).

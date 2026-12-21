@@ -7,11 +7,13 @@
 
 pub mod aparelho;
 pub mod aparelhos;
+pub mod catalogo;
 pub mod celular;
 pub mod manifesto;
 pub mod pareamento;
 pub mod ponto;
 pub mod protocolo;
+pub mod proxy;
 pub mod qr;
 pub mod quadro;
 pub mod recepcao;

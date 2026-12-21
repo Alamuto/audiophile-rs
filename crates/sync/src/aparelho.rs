@@ -569,18 +569,10 @@ impl Cliente {
         }
     }
 
-    /// Abre um fluxo de arquivo: devolve o tamanho total e o fluxo para ler os bytes (R5.3).
-    pub async fn abrir_arquivo(&self, hash: &str, desde: u64) -> Result<(u64, iroh::endpoint::RecvStream), ErroRemoto> {
+    /// Abre um fluxo longo: o cabeçalho e o que vem depois dele.
+    pub async fn abrir_fluxo(&self, op: Operacao) -> Result<(Value, iroh::endpoint::RecvStream), ErroRemoto> {
         let (mut s, mut r) = self.fluxo().await?;
-        quadro::escrever(
-            &mut s,
-            &Chamada::agora(Operacao::Arquivo {
-                hash: hash.into(),
-                desde,
-            }),
-        )
-        .await
-        .map_err(sem_rede)?;
+        quadro::escrever(&mut s, &Chamada::agora(op)).await.map_err(sem_rede)?;
         s.finish().map_err(sem_rede)?;
         // o mesmo prazo dos bytes: o PC abrindo o arquivo num disco que dorme
         let resp: Resposta = tokio::time::timeout(self.espera_bytes, quadro::ler(&mut r))
@@ -588,9 +580,84 @@ impl Cliente {
             .map_err(|_| sem_rede(format!("o PC parou de mandar por {} s", self.espera_bytes.as_secs())))?
             .map_err(sem_rede)?
             .ok_or_else(|| sem_rede("o PC fechou"))?;
-        let v: Value = Result::<Value, ErroRemoto>::from(resp)?;
-        let tamanho = v.get("tamanho").and_then(Value::as_u64).unwrap_or(0);
-        Ok((tamanho, r))
+        Ok((Result::<Value, ErroRemoto>::from(resp)?, r))
+    }
+
+    /// Abre um fluxo de arquivo: devolve o tamanho total e o fluxo para ler os bytes (R5.3).
+    pub async fn abrir_arquivo(&self, hash: &str, desde: u64) -> Result<(u64, iroh::endpoint::RecvStream), ErroRemoto> {
+        let op = Operacao::Arquivo {
+            hash: hash.into(),
+            desde,
+        };
+        let (v, r) = self.abrir_fluxo(op).await?;
+        Ok((v.get("tamanho").and_then(Value::as_u64).unwrap_or(0), r))
+    }
+
+    /// Um fluxo longo inteiro na memória (página do catálogo, capa): o cabeçalho e o corpo.
+    pub async fn baixar_corpo(&self, op: Operacao, max: usize) -> Result<(Value, Vec<u8>), ErroRemoto> {
+        let (v, mut r) = self.abrir_fluxo(op).await?;
+        let n = v.get("tamanho").and_then(Value::as_u64).unwrap_or(0) as usize;
+        if n > max {
+            return Err(ErroRemoto::novo(
+                codigos::PEDIDO_INVALIDO,
+                format!("resposta grande demais ({n} bytes)"),
+            ));
+        }
+        let mut b = Vec::with_capacity(n);
+        let mut buf = vec![0u8; 64 * 1024];
+        while b.len() < n {
+            match tokio::time::timeout(self.espera_bytes, r.read(&mut buf)).await {
+                Ok(Ok(Some(k))) => b.extend_from_slice(&buf[..k]),
+                Ok(Ok(None)) => break,
+                Ok(Err(e)) => return Err(sem_rede(e)),
+                Err(_) => return Err(sem_rede("o PC parou de mandar")),
+            }
+        }
+        if b.len() != n {
+            return Err(sem_rede("a resposta veio pela metade"));
+        }
+        Ok((v, b))
+    }
+
+    /// A velocidade do caminho de agora, em kbit/s, recebendo `bytes` do PC (até 15 s).
+    pub async fn medir(&self, bytes: u64) -> Result<u32, ErroRemoto> {
+        let (_, mut r) = self.abrir_fluxo(Operacao::Medir { bytes }).await?;
+        let t0 = std::time::Instant::now();
+        let mut n = 0u64;
+        let mut buf = vec![0u8; 64 * 1024];
+        while t0.elapsed() < Duration::from_secs(15) {
+            match tokio::time::timeout(Duration::from_secs(10), r.read(&mut buf)).await {
+                Ok(Ok(Some(k))) => n += k as u64,
+                Ok(Ok(None)) => break,
+                Ok(Err(e)) => return Err(sem_rede(e)),
+                Err(_) => break,
+            }
+        }
+        let _ = r.stop(0u32.into());
+        Ok((n as f64 * 8.0 / 1000.0 / t0.elapsed().as_secs_f64().max(0.001)) as u32)
+    }
+
+    /// "local", "direto", "relay" ou "" (sem conexão).
+    pub fn lugar(&self) -> &'static str {
+        self.viva().map_or("", |c| ponto::lugar(&c))
+    }
+
+    /// O atraso de ida e volta do caminho de agora, em ms.
+    pub fn atraso_ms(&self) -> Option<u64> {
+        ponto::atraso_ms(&self.viva()?)
+    }
+
+    /// Como este aparelho vê a rede dele (a tela "Diagnóstico da conexão").
+    pub fn retrato(&self) -> ponto::Retrato {
+        ponto::retrato(&self.ponto())
+    }
+
+    /// Preso no relay, tenta de novo os endereços diretos do PC (no máximo uma vez por minuto).
+    pub async fn tentar_direto(&self) {
+        let v: Vec<_> = self.pc.lock().unwrap().ip_addrs().copied().collect();
+        if !v.is_empty() {
+            self.usar_enderecos(&v).await;
+        }
     }
 
     fn morreu_calada(&self) -> bool {

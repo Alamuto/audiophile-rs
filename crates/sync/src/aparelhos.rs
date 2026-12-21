@@ -40,6 +40,7 @@ pub fn nome_permissao(p: Permission) -> &'static str {
         Permission::Request => "pedir",
         Permission::RemoteControl => "controlar",
         Permission::Receive => "receber",
+        Permission::Listen => "ouvir",
         Permission::Admin => "admin",
     }
 }
@@ -52,6 +53,7 @@ pub fn ler_permissoes(s: &str) -> Vec<Permission> {
             "pedir" => Permission::Request,
             "controlar" => Permission::RemoteControl,
             "receber" => Permission::Receive,
+            "ouvir" => Permission::Listen,
             _ => continue,
         };
         if !v.contains(&p) {
@@ -62,8 +64,9 @@ pub fn ler_permissoes(s: &str) -> Vec<Permission> {
 }
 
 pub fn escrever_permissoes(ps: &[Permission]) -> String {
-    let mut v: Vec<&str> = [Permission::Request, Permission::RemoteControl, Permission::Receive]
-        .into_iter()
+    let mut v: Vec<&str> = PERMISSOES_PADRAO
+        .iter()
+        .copied()
         .filter(|p| ps.contains(p))
         .map(nome_permissao)
         .collect();
@@ -73,7 +76,12 @@ pub fn escrever_permissoes(ps: &[Permission]) -> String {
 
 /// As permissões de um aparelho recém-pareado: tudo o que um aparelho pode ter (o celular do Python
 /// pedia, recebia e acompanhava). O PC pode tirar qualquer uma na tela Aparelhos.
-pub const PERMISSOES_PADRAO: &[Permission] = &[Permission::Request, Permission::RemoteControl, Permission::Receive];
+pub const PERMISSOES_PADRAO: &[Permission] = &[
+    Permission::Request,
+    Permission::RemoteControl,
+    Permission::Receive,
+    Permission::Listen,
+];
 
 /// Um aparelho como o resto do sistema vê.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -128,7 +136,7 @@ mod testes {
         let p = ler_permissoes("receber, pedir,admin,xyz,pedir");
         assert_eq!(p, vec![Permission::Receive, Permission::Request]);
         assert_eq!(escrever_permissoes(&p), "pedir,receber");
-        assert_eq!(escrever_permissoes(PERMISSOES_PADRAO), "pedir,controlar,receber");
+        assert_eq!(escrever_permissoes(PERMISSOES_PADRAO), "pedir,controlar,receber,ouvir");
         assert_eq!(escrever_permissoes(&[Permission::Admin]), "");
     }
 
