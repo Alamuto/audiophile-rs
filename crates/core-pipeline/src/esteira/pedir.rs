@@ -16,7 +16,7 @@ use std::path::{Path, PathBuf};
 
 use serde_json::{Map, Value, json};
 
-use super::{ErroAcao, Esteira};
+use super::{ErroAcao, Esteira, vem_direto};
 use crate::arquivos::{self, dentro_de, mesmo_lugar};
 use crate::busca::discografia;
 use crate::busca::faltando::{self, Catalogo};
@@ -493,7 +493,7 @@ impl Esteira {
         (self.relogio)()
     }
 
-    fn mexer_laudo(&self, id: &str, f: impl FnOnce(&mut Map<String, Value>)) -> Res<Pedido> {
+    pub(super) fn mexer_laudo(&self, id: &str, f: impl FnOnce(&mut Map<String, Value>)) -> Res<Pedido> {
         let p = self.exigir(id)?;
         let mut m = obj(&p.laudo);
         f(&mut m);
@@ -576,6 +576,9 @@ impl Esteira {
     /// Começa (ou recomeça) a busca do pedido. Sem rede ou no limite, espera em Buscando: o relógio tenta
     /// de novo.
     pub(super) fn iniciar_busca(&mut self, p: &Pedido) -> Res<()> {
+        if self.tentar_direta(p)? {
+            return Ok(());
+        }
         let termo = p.consulta.clone().unwrap_or_else(|| p.titulo.clone());
         let agora = self.agora();
         let pessoa = da_pessoa(p) && !self.buscas.pela_pessoa.contains(&p.id);
@@ -649,6 +652,9 @@ impl Esteira {
     /// Chamado de segundo em segundo: junta respostas, fecha buscas, confere downloads e a wishlist.
     pub fn tique(&mut self) {
         let agora = self.agora();
+        if let Err(e) = self.conferir_direta() {
+            tracing::warn!("esteira: plugins: {e}");
+        }
         if let Err(e) = self.coletar(agora, false) {
             tracing::warn!("esteira: buscas: {e}");
         }
@@ -1199,6 +1205,9 @@ impl Esteira {
 
     /// Larga a fonte atual: cancela as transferências, apaga o que chegou dela e anota que já foi tentada.
     fn abandonar_fonte(&mut self, p: &Pedido, motivo: &str, falhou: bool) -> Res<()> {
+        if let Some(d) = &self.direta {
+            d.cancelar(&p.id);
+        }
         let dl = p.laudo.get("download").cloned().unwrap_or(Value::Null);
         let usuario = dl.get("usuario").and_then(Value::as_str).unwrap_or("").to_owned();
         let caminhos: Vec<String> = dl
@@ -1262,6 +1271,9 @@ impl Esteira {
         }
         if let Some(c) = candidato {
             return self.escolher(id, c);
+        }
+        if vem_direto(&p) {
+            return self.trocar_direta(&p);
         }
         self.trocar_interno(&p, "trocado pelo usuário", false)?;
         Ok(self.exigir(id)?)
@@ -1503,6 +1515,9 @@ impl Esteira {
 
     /// Cancelar um pedido buscando ou baixando: encerra a busca e larga a fonte (sem castigo).
     pub(super) fn soltar_rede(&mut self, p: &Pedido) -> Res<()> {
+        if let Some(d) = &self.direta {
+            d.cancelar(&p.id);
+        }
         if let Some(t) = self.buscas.de(&p.id) {
             self.buscas.ativas.remove(&t);
             if let Some(r) = &self.rede {

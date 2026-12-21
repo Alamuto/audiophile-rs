@@ -57,6 +57,10 @@ impl Casca {
                 linhas: instalados,
             },
             Bloco {
+                titulo: tr!("Pedidos"),
+                linhas: self.linhas_pedidos_plugin(&q, v, cx),
+            },
+            Bloco {
                 titulo: tr!("Instalar"),
                 linhas: vec![self.linha_instalar_plugin(v, cx)],
             },
@@ -244,6 +248,46 @@ impl Casca {
             }))
             .into_any_element();
         l
+    }
+
+    /// Quem baixa primeiro, e quantos de cada vez.
+    fn linhas_pedidos_plugin(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        let sim = q.estado.primeiro;
+        let chave = self.chave_liga("plugin_primeiro", sim, true, v);
+        let mut linhas = vec![self.linha_cfg(
+            "plugin_primeiro_l",
+            "list-start",
+            tr!("Baixar primeiro pelos plugins"),
+            tr!("Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham"),
+            Some(chave.into_any_element()),
+            Some(a(AcaoPlugins::Primeiro(!sim))),
+            v,
+            cx,
+        )];
+        if sim {
+            const QUANTOS: [usize; 4] = [1, 2, 3, 4];
+            let atual = QUANTOS.iter().position(|n| *n >= q.estado.juntos).unwrap_or(3);
+            let seg = self.segmentos(
+                "plugin_juntos",
+                &[("circle", "1"), ("circle", "2"), ("circle", "3"), ("circle", "4")],
+                atual,
+                56.0,
+                QUANTOS.iter().map(|n| a(AcaoPlugins::Juntos(*n))).collect(),
+                v,
+                cx,
+            );
+            linhas.push(self.linha_cfg(
+                "plugin_juntos_l",
+                "layers",
+                tr!("Ao mesmo tempo"),
+                tr!("Quantos pedidos os plugins baixam juntos"),
+                Some(seg.into_any_element()),
+                None,
+                v,
+                cx,
+            ));
+        }
+        linhas
     }
 
     fn linhas_regras(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {

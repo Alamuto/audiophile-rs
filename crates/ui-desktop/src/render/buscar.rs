@@ -5,7 +5,7 @@
 use super::colecao::VAO;
 use super::colecao::{cor_do_nome, cor_do_nome_girada};
 use super::*;
-use crate::buscar_ui::{ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
+use crate::buscar_ui::{ABA_CATALOGO, ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
 
 /// O que a busca achou (calculado a cada quadro: a coleção já tem os índices prontos).
 struct Achados {
@@ -29,6 +29,8 @@ impl Casca {
                 Some(k) => self.buscar_categoria(k, &c, p, util, cols, w, v, cx),
                 None => self.buscar_explorar(&c, p, util, v, cx),
             }
+        } else if core_pipeline::esteira::e_link(&q) {
+            self.buscar_link(&q, p, v, cx)
         } else {
             self.buscar_resultados(&q, &c, p, util, cols, w, v, cx)
         };
@@ -63,6 +65,9 @@ impl Casca {
         ));
         if !self.buscas.is_empty() {
             corpo = corpo.child(Self::entrar(self.buscas_recentes(v, cx), 0, p));
+        }
+        if let Some(g) = self.guardados(p, util, v, cx) {
+            corpo = corpo.child(g);
         }
         let gcols = ((util + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
         let gw = (util - 16.0 * (gcols as f32 - 1.0)) / gcols as f32;
@@ -280,6 +285,7 @@ impl Casca {
             Some(a.artistas.len()),
             Some(a.playlists.len()),
             None,
+            None,
         ];
         let aba = self.busca_aba.min(ABAS.len() - 1);
         let mut corpo = div().flex().flex_col().gap(px(26.0));
@@ -409,6 +415,7 @@ impl Casca {
                 }
                 corpo = corpo.child(Self::entrar(grade, 1, p));
             }
+            ABA_CATALOGO => corpo = corpo.child(self.aba_catalogo(q, p, util, v, cx)),
             _ => {
                 corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, true, v, cx), 1, p));
             }
@@ -423,7 +430,11 @@ impl Casca {
             .enumerate()
             .map(|(i, nome)| super::paginas::AbaSub {
                 rotulo: i18n::tr(nome).to_owned(),
-                icone: (i == ABA_SOULSEEK).then_some("radio"),
+                icone: match i {
+                    ABA_SOULSEEK => Some("radio"),
+                    ABA_CATALOGO => Some("library"),
+                    _ => None,
+                },
                 // aqui as vazias ficam (mostram 0): a busca diz o que não achou
                 n: contagem
                     .get(i)
@@ -585,8 +596,21 @@ impl Casca {
 
     /// O convite para buscar o mesmo texto no Soulseek (a aba Soulseek e o fim da aba Tudo).
     fn cartao_soulseek(&mut self, q: &str, grande: bool, v: &V, cx: &mut Context<Self>) -> Div {
+        // com um plugin de baixar, dá para pedir sem escolher: ele tenta primeiro e o Soulseek fica de reserva
+        let pedir = self.motor.traz_por_plugin().then(|| {
+            [
+                ("bus_pedir_f", tr!("Pedir a música"), true),
+                ("bus_pedir_a", tr!("Pedir o álbum"), false),
+            ]
+            .map(|(id, rotulo, faixa)| {
+                let acao = Acao::Catalogo(crate::catalogo_ui::AcaoCatalogo::Trazer(q.to_owned(), faixa));
+                self.botao_dialogo(id, rotulo, super::playlists::Estilo::Secundario, v, cx, acao)
+            })
+        });
         let conectado = self.slsk.conectado();
-        let sub = if conectado {
+        let sub = if pedir.is_some() {
+            tr!("Pedindo, o seu plugin de baixar tenta primeiro. No Soulseek, você escolhe de quem baixar.")
+        } else if conectado {
             tr!("Abre a tela do Soulseek com esta busca; o que você baixar entra na Esteira.")
         } else {
             tr!("O Soulseek está desconectado: a tela dele abre para você entrar e buscar.")
@@ -637,6 +661,7 @@ impl Casca {
                     )
                     .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(sub)),
             )
+            .children(pedir.into_iter().flatten())
             .child(botao)
     }
 

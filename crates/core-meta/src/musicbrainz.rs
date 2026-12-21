@@ -163,6 +163,39 @@ pub fn gravacao_bruta(mbid: &str, inc: &str) -> Res<Option<Value>> {
     consultar(&format!("recording/{mbid}"), &[("inc", inc)])
 }
 
+/// Um grupo de lançamento pelo ID com os `inc` pedidos, cru. `Ok(None)`: não existe.
+pub fn grupo_bruto(mbid: &str, inc: &str) -> Res<Option<Value>> {
+    if !e_mbid(mbid) {
+        return Ok(None);
+    }
+    consultar(&format!("release-group/{mbid}"), &[("inc", inc)])
+}
+
+/// O que o MusicBrainz liga a um endereço. `Ok(None)`: não conhece.
+pub fn pelo_link(link: &str) -> Res<Option<Value>> {
+    consultar(
+        "url",
+        &[
+            ("resource", link),
+            ("inc", "recording-rels+release-rels+release-group-rels"),
+        ],
+    )
+}
+
+/// Busca solta (sem dizer o que é artista e o que é título) em `recording`, `release` ou `release-group`. Crua.
+pub fn procurar(tipo: &str, palavras: &str, limite: u32) -> Res<Value> {
+    let q = escapar_lucene(palavras.trim()).to_lowercase();
+    if q.is_empty() {
+        return Ok(Value::Null);
+    }
+    let limite = limite.to_string();
+    Ok(consultar(
+        tipo,
+        &[("query", q.as_str()), ("limit", limite.as_str()), ("dismax", "true")],
+    )?
+    .unwrap_or_default())
+}
+
 /// O nome do artista como o MusicBrainz escreve o crédito ("A feat. B"): nome + frase de ligação.
 pub fn creditos(v: &Value) -> String {
     v.get("artist-credit")

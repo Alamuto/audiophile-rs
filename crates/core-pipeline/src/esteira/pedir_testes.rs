@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 
 use super::*;
 use crate::busca::{ArquivoFonte, Rede, Resposta, Situacao, Transf};
-use crate::esteira::{Ajustes, BuscarLetra};
+use crate::esteira::{Ajustes, Andamento, BuscarLetra, Direta, Encomenda};
 use crate::pedidos::Pedidos;
 use crate::testes_comuns::{Tmp, flac, gravar_flac};
 
@@ -917,4 +917,134 @@ fn resultados_parciais_e_escolha_durante_a_busca() {
     assert!(a.e.buscas.de(&p.id).is_none(), "a busca aberta foi encerrada");
     a.fim_da_busca();
     assert_ne!(a.p(&p.id).estado, Estado::Buscando);
+}
+
+/// Um plugin de mentira: responde o que o teste mandar.
+#[derive(Clone, Default)]
+struct Plugin(Arc<Mutex<(Vec<Encomenda>, Option<Andamento>)>>);
+
+impl Plugin {
+    fn diz(&self, a: Andamento) {
+        self.0.lock().unwrap().1 = Some(a);
+    }
+}
+
+impl Direta for Plugin {
+    fn comecar(&self, e: Encomenda) -> bool {
+        let mut m = self.0.lock().unwrap();
+        m.0.push(e);
+        m.1 = Some(Andamento::Procurando);
+        true
+    }
+    fn ver(&self, _: &str) -> Option<Andamento> {
+        self.0.lock().unwrap().1.clone()
+    }
+    fn cancelar(&self, _: &str) {
+        self.0.lock().unwrap().1 = None;
+    }
+}
+
+fn com_plugin(nome: &str) -> (Amb, Plugin) {
+    let mut a = Amb::new(nome, vec![r("a"), r("b")]);
+    let p = Plugin::default();
+    a.e = std::mem::replace(
+        &mut a.e,
+        Esteira::new(Pedidos::new(Banco::em_memoria().unwrap()), Ajustes::new(PathBuf::new())),
+    )
+    .com_direta(Box::new(p.clone()));
+    (a, p)
+}
+
+#[test]
+fn o_plugin_vem_primeiro_e_o_que_ele_traz_segue_na_esteira() {
+    let (mut a, plugin) = com_plugin("direta-traz");
+    let p = a.pedir("tower of power t.o.p", true);
+    assert_eq!(p.estado, Estado::Buscando);
+    a.e.tique();
+    assert!(a.rede.m().buscas.is_empty(), "a rede espera o plugin");
+    plugin.diz(Andamento::Baixando("Rede".into(), 0.4));
+    a.e.tique();
+    let q = a.p(&p.id);
+    assert_eq!(q.estado, Estado::Baixando);
+    assert!(vem_direto(&q));
+    let pasta = a.e.ajustes.recebidos.clone().unwrap().join("tower of power t.o.p");
+    for i in 1..=2 {
+        gravar_flac(
+            &pasta.join(format!("{i}.flac")),
+            &vec![0; 4410],
+            &[
+                ("TITLE", &format!("Faixa {i}")),
+                ("ARTIST", "Tower Of Power"),
+                ("ALBUM", "T.O.P"),
+            ],
+        );
+    }
+    plugin.diz(Andamento::Chegou("Rede".into(), pasta));
+    a.e.tique();
+    let linha = a.linha(&p.id);
+    assert_eq!(
+        linha[..5],
+        [
+            Estado::Novo,
+            Estado::Buscando,
+            Estado::Baixando,
+            Estado::Verificando,
+            Estado::Importando
+        ]
+    );
+    assert!(a.rede.m().buscas.is_empty());
+}
+
+#[test]
+fn o_plugin_que_nao_tem_deixa_para_o_soulseek_e_uma_vez_so() {
+    let (mut a, plugin) = com_plugin("direta-nao");
+    let p = a.pedir("tower of power t.o.p", true);
+    plugin.diz(Andamento::Baixando("Rede".into(), 0.4));
+    a.e.tique();
+    plugin.diz(Andamento::Nada("fora do ar".into()));
+    a.e.tique();
+    assert_eq!(a.rede.m().buscas, ["tower of power t.o.p"]);
+    assert!(a.motivos(&p.id).iter().any(|m| m.contains("fora do ar")));
+    a.fim_da_busca();
+    assert_eq!(a.p(&p.id).estado, Estado::NaFila);
+    assert_eq!(plugin.0.lock().unwrap().0.len(), 1);
+}
+
+#[test]
+fn o_link_identificado_vira_palavras_e_o_desconhecido_nao_e_buscado() {
+    let (mut a, plugin) = com_plugin("direta-link");
+    let p = a.pedir("https://loja.example/album/1", true);
+    plugin.diz(Andamento::Identificou {
+        consulta: "tower of power t.o.p".into(),
+        incerto: false,
+    });
+    a.e.tique();
+    let q = a.p(&p.id);
+    assert_eq!(
+        (q.titulo.as_str(), q.consulta.as_deref()),
+        ("tower of power t.o.p", Some("tower of power t.o.p"))
+    );
+    plugin.diz(Andamento::Nada("não tem".into()));
+    a.e.tique();
+    assert_eq!(a.rede.m().buscas, ["tower of power t.o.p"]);
+
+    let p = a.pedir("https://loja.example/album/2", true);
+    plugin.diz(Andamento::Nada("não sei que música é".into()));
+    a.e.tique();
+    assert_eq!(a.p(&p.id).estado, Estado::SemResultado);
+    assert_eq!(a.rede.m().buscas.len(), 1);
+}
+
+#[test]
+fn trocar_a_fonte_larga_o_plugin_e_cancelar_o_encerra() {
+    let (mut a, plugin) = com_plugin("direta-troca");
+    let p = a.pedir("tower of power t.o.p", true);
+    plugin.diz(Andamento::Baixando("Rede".into(), 0.1));
+    a.e.tique();
+    a.e.trocar_fonte(&p.id, None).unwrap();
+    assert_eq!(a.p(&p.id).estado, Estado::Buscando);
+    assert_eq!(a.rede.m().buscas.len(), 1);
+    let q = a.pedir("outra coisa", false);
+    a.e.cancelar(&q.id).unwrap();
+    assert!(plugin.0.lock().unwrap().1.is_none());
 }

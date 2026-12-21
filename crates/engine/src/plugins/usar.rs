@@ -12,8 +12,7 @@ use tracing::{debug, info};
 
 use super::rodar::{Aviso, ErroRodar, Trabalho, pode, rodar};
 use super::{Efeito, Plugin, Plugins, Tipo};
-use crate::esteira::Comando;
-use crate::{Erro, Motor};
+use crate::Motor;
 
 const PRAZO_CURTO: Duration = Duration::from_secs(60);
 const PRAZO_BAIXAR: Duration = Duration::from_secs(6 * 3600);
@@ -200,6 +199,37 @@ impl Plugins {
         })?;
         Ok(a)
     }
+
+    /// Baixa um link com um plugin para uma pasta nova dentro dos recebidos. Nada vai direto para a coleção: quem
+    /// chama entrega a pasta à esteira, que confere como qualquer outro arquivo.
+    pub fn baixar(
+        &self,
+        p: &Plugin,
+        link: &str,
+        recebidos: &Path,
+        nome: &str,
+        cancelar: &AtomicBool,
+        contar: impl FnMut(&Aviso),
+    ) -> Result<PathBuf, ErroRodar> {
+        let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
+        // no mesmo disco dos recebidos, com ponto na frente: a esteira não olha enquanto baixa
+        let b = Bancada::em(&recebidos.join(".plugins")).map_err(falha)?;
+        let t = Trabalho {
+            link,
+            arquivo: Path::new(""),
+            saida: &b.0,
+            opcoes: &self.opcoes_de(p),
+            prazo: PRAZO_BAIXAR,
+        };
+        if rodar(self, p, &t, cancelar, contar)?.is_empty() {
+            return Err(ErroRodar::Falhou(
+                i18n::tr!("o plugin terminou sem trazer nenhum arquivo").to_owned(),
+            ));
+        }
+        let destino = livre(&recebidos.join(nome));
+        std::fs::rename(&b.0, &destino).map_err(falha)?;
+        Ok(destino)
+    }
 }
 
 impl Motor {
@@ -207,39 +237,10 @@ impl Motor {
         Plugins::em(&self.locais().dados)
     }
 
-    /// Baixa um link com um plugin. O que chega vai para os recebidos e entra na esteira, que confere como
-    /// qualquer outro arquivo; nada vai direto para a coleção.
-    pub fn baixar_com_plugin(
-        &self,
-        p: &Plugin,
-        link: &str,
-        cancelar: &AtomicBool,
-        contar: impl FnMut(&Aviso),
-    ) -> crate::Res<PathBuf> {
-        let arq = |e: std::io::Error| Erro::Arquivo(e.to_string());
-        let casa = self.plugins();
-        let recebidos = crate::esteira::ajustes(&self.config())
-            .and_then(|a| a.recebidos)
-            .ok_or_else(|| Erro::Arquivo(i18n::tr!("escolha a pasta da coleção primeiro").to_owned()))?;
-        // no mesmo disco dos recebidos, com ponto na frente: a esteira não olha enquanto baixa
-        let b = Bancada::em(&recebidos.join(".plugins")).map_err(arq)?;
-        let t = Trabalho {
-            link,
-            arquivo: Path::new(""),
-            saida: &b.0,
-            opcoes: &casa.opcoes_de(p),
-            prazo: PRAZO_BAIXAR,
-        };
-        let salvos = rodar(&casa, p, &t, cancelar, contar).map_err(|e| Erro::Arquivo(e.to_string()))?;
-        if salvos.is_empty() {
-            return Err(Erro::Arquivo(
-                i18n::tr!("o plugin terminou sem trazer nenhum arquivo").to_owned(),
-            ));
-        }
-        let destino = livre(&recebidos.join(&p.ficha.id));
-        std::fs::rename(&b.0, &destino).map_err(arq)?;
-        self.esteira(Comando::Avisar(destino.clone(), format!("plugin {}", p.ficha.nome)));
-        Ok(destino)
+    /// Os pedidos tentam primeiro um plugin de baixar.
+    pub fn traz_por_plugin(&self) -> bool {
+        let p = self.plugins();
+        p.estado().primeiro && !p.ativos(Tipo::Baixar).is_empty()
     }
 }
 

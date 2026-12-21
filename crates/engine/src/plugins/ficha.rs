@@ -67,6 +67,9 @@ pub struct Ficha {
     /// Precisa do navegador que o Flacora instala à parte.
     #[serde(rename = "browser", default)]
     pub navegador: bool,
+    /// Extensão nossa: um endereço com `{query}` para o plugin que sabe procurar por palavras.
+    #[serde(rename = "search", default, skip_serializing_if = "Option::is_none")]
+    pub busca: Option<String>,
     #[serde(default)]
     pub sha256: Option<BTreeMap<String, String>>,
 }
@@ -107,6 +110,12 @@ impl Ficha {
         let entrada = f.tipo.entrada();
         if !f.args.iter().any(|a| a.contains(entrada)) {
             return Err(format!("extension.json: os argumentos não usam {entrada}"));
+        }
+        if f.busca
+            .as_deref()
+            .is_some_and(|b| !b.starts_with("https://") || !b.contains("{query}"))
+        {
+            return Err("extension.json: a busca precisa ser um endereço https com {query}".into());
         }
         if f.executavel.values().any(|p| !caminho_seguro(p)) {
             return Err("extension.json: o programa precisa ficar dentro do pacote".into());

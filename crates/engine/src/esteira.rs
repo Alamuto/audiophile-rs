@@ -149,9 +149,18 @@ impl Busca {
             let v = self.faltam.iter().map(|t| serde_json::json!({"titulo": t})).collect();
             extra.insert("faltam".into(), serde_json::Value::Array(v));
         }
+        // o próprio link diz se é de uma faixa ou de um álbum
+        let tipo = match (
+            core_pipeline::esteira::e_link(&self.consulta),
+            core_meta::links::e_de_faixa(&self.consulta),
+        ) {
+            (true, true) => Tipo::Faixa,
+            (true, false) => Tipo::Album,
+            _ => self.tipo,
+        };
         PedidoDeBusca {
             consulta: &self.consulta,
-            tipo: self.tipo,
+            tipo,
             auto: self.auto,
             wishlist: self.wishlist,
             com_perdas: self.com_perdas,
@@ -519,7 +528,14 @@ impl Motor {
     /// A esteira falando com o Soulseek do motor e sabendo o que a coleção já tem.
     pub fn com_soulseek(&self, e: Esteira) -> Esteira {
         let eu = self.clone();
+        let motor = self.clone();
+        let recebidos = Arc::new(move || ajustes(&motor.config()).and_then(|a| a.recebidos));
         e.com_rede(Box::new(crate::rede::RedeMotor(self.clone())))
+            .com_direta(Box::new(crate::plugins::fonte::Fonte::nova(
+                self.plugins(),
+                recebidos,
+                Arc::new(crate::plugins::fonte::Internet),
+            )))
             .com_ja_tenho(Box::new(move |artista, album| {
                 eu.ja_tenho(artista, album, "").is_ok_and(|j| j.na_colecao)
             }))

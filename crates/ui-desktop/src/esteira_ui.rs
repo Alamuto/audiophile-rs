@@ -156,6 +156,8 @@ pub enum AcaoEsteira {
     /// Escolhe a coleção da esteira e liga.
     EscolherColecao,
     Ligar(bool),
+    /// Traz o que está no link copiado.
+    ColarLink,
     Curar(bool),
     AbrirPasta(PathBuf),
     /// Configurações: escolhe a pasta (0 coleção, 1 recebidos, 2 prontos).
@@ -300,6 +302,7 @@ impl Casca {
             AcaoEsteira::Cancelar(id) => self.esteira_mandar(Comando::Cancelar(id.clone())),
             AcaoEsteira::Escolher(id, c) => self.esteira_mandar(Comando::Escolher(id.clone(), c.clone())),
             AcaoEsteira::TrocarFonte(id) => self.esteira_mandar(Comando::TrocarFonte(id.clone(), None)),
+            AcaoEsteira::ColarLink => self.colar_link(cx),
             AcaoEsteira::ParaWishlist(id) => {
                 self.esteira_mandar(Comando::ParaWishlist(id.clone()));
                 self.avisar(
@@ -599,7 +602,8 @@ impl Casca {
     /// pedido existe, ele fica selecionado na tela Esteira. Falso se não
     /// deu para mandar (sem Soulseek ou esteira desligada; o aviso já foi dado).
     pub fn esteira_pedir(&mut self, consulta: String, tipo: Tipo, auto: bool, cx: &mut Context<Self>) -> bool {
-        if !self.slsk.conectado() {
+        let sem_rede = core_pipeline::esteira::e_link(&consulta) || self.motor.traz_por_plugin();
+        if !sem_rede && !self.slsk.conectado() {
             self.avisar(tr!("Conecte ao Soulseek para buscar"), true);
             return false;
         }
@@ -783,7 +787,7 @@ impl Casca {
             return;
         }
         let consulta = format!("{artista} {}", a.titulo);
-        if !(self.motor.esteira_ligada() && self.slsk.conectado()) {
+        if !(self.motor.esteira_ligada() && (self.slsk.conectado() || self.motor.traz_por_plugin())) {
             self.fechar_dialogo(window, cx);
             self.esteira_pronta_para(&[], window, cx);
             self.ir(Tela::Soulseek);

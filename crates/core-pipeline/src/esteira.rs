@@ -21,7 +21,9 @@ use crate::organizar::{self, Ffmpeg};
 use crate::pedidos::{ErroPedido, Mudar, Novo, Pedido, Pedidos, Res, Tipo};
 use crate::verificar;
 
+mod direta;
 mod pedir;
+pub use direta::{Andamento, Direta, Encomenda, e_link, vem_direto};
 pub use pedir::{
     AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, JANELA_AUTO_S, JANELA_S, LimitesBusca,
     PedidoDeBusca, Progresso, album_da_pasta, alvos_de_melhoria, faixa_do_arquivo, nome_baixado, titulo_de_busca,
@@ -213,6 +215,8 @@ pub struct Esteira {
     pub pedidos: Pedidos,
     /// O Soulseek (busca e download); sem ele, pedidos de busca esperam.
     rede: Option<Box<dyn crate::busca::Rede>>,
+    /// Os plugins de baixar: tentados antes da rede.
+    direta: Option<Box<dyn Direta>>,
     buscas: pedir::Buscas,
     relogio: Relogio,
     ja_tenho: Option<JaTenhoFn>,
@@ -235,6 +239,7 @@ impl Esteira {
         Esteira {
             pedidos,
             rede: None,
+            direta: None,
             buscas: pedir::Buscas::default(),
             relogio: pedir::relogio_padrao(),
             ja_tenho: None,
@@ -473,6 +478,9 @@ impl Esteira {
             )));
         };
         self.pedidos.mover(id, alvo, "tentar de novo (usuário)")?;
+        if alvo == Estado::Buscando {
+            self.esquecer_direta(id)?;
+        }
         Ok(self.pedidos.alterar(
             id,
             &Mudar {

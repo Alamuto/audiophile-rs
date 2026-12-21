@@ -313,7 +313,7 @@ impl Pedidos {
                 saidas: saidas.as_deref(),
                 laudo: laudo.as_deref(),
                 tentativas: a.tentativas,
-                consulta: None,
+                consulta: a.consulta.as_deref().map(Some),
                 candidato: candidato.as_deref(),
             },
         )?;
@@ -321,6 +321,13 @@ impl Pedidos {
             return Err(ErroPedido::NaoExiste(id.into()));
         }
         self.exigir(id)
+    }
+
+    /// Avisa quem ouve que o pedido mudou sem mudar de estado (o progresso, o título).
+    pub fn contar(&self, id: &str) -> Res<()> {
+        let p = self.exigir(id)?;
+        self.avisar(&p, Some(p.estado));
+        Ok(())
     }
 
     pub fn linha_do_tempo(&self, id: &str) -> Res<Vec<Evento>> {
@@ -345,6 +352,7 @@ impl Pedidos {
 #[derive(Debug, Clone, Default)]
 pub struct Mudar {
     pub titulo: Option<String>,
+    pub consulta: Option<String>,
     pub pasta_fonte: Option<PathBuf>,
     pub pasta_album: Option<Option<PathBuf>>,
     pub destino: Option<Option<PathBuf>>,

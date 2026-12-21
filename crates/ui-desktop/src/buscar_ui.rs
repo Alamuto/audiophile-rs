@@ -1,5 +1,5 @@
 //! Buscar e Explorar (R7.6). Com texto, a busca mostra os resultados em abas sublinhadas (Tudo,
-//! Faixas, Álbuns, Artistas, Playlists e Soulseek); vazia, explora a coleção por categorias:
+//! Faixas, Álbuns, Artistas, Playlists, Catálogo e Soulseek); vazia, explora a coleção por categorias:
 //! Descobrir, Da sua coleção (chegou agora, esquecidas, nunca tocadas), Gêneros e Décadas.
 
 use core_library::colecao::Colecao;
@@ -8,15 +8,17 @@ use gpui_kit::{Context, Window};
 use crate::app::{Casca, Tela};
 
 /// As abas de resultado, na ordem em que aparecem.
-pub const ABAS: [&str; 6] = [
+pub const ABAS: [&str; 7] = [
     tr_chave!("Tudo"),
     tr_chave!("Faixas"),
     tr_chave!("Álbuns"),
     tr_chave!("Artistas"),
     tr_chave!("Playlists"),
+    tr_chave!("Catálogo"),
     "Soulseek",
 ];
-pub const ABA_SOULSEEK: usize = 5;
+pub const ABA_CATALOGO: usize = 5;
+pub const ABA_SOULSEEK: usize = 6;
 
 /// Quantos meses sem tocar fazem um álbum "esquecido".
 const ESQUECIDO_S: i64 = 180 * 86_400;

@@ -147,6 +147,9 @@ impl Estado {
                 | (Novo, Verificando)
                 | (Novo, NaFila)
                 | (Buscando, SemResultado)
+                // veio por um plugin, sem escolha nem fila; ou não veio, e a busca segue na rede
+                | (Buscando, Baixando)
+                | (Baixando, Buscando)
                 | (SemResultado, NaWishlist | Buscando)
                 | (NaWishlist, Escolhendo | Buscando)
                 // troca de fonte

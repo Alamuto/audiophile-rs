@@ -25,6 +25,9 @@ pub enum AcaoPlugins {
     Remover(String),
     RemoverJa(String),
     Regras,
+    /// Os plugins de baixar antes do Soulseek.
+    Primeiro(bool),
+    Juntos(usize),
 }
 
 /// O que a tela mostra, lido do disco de tempos em tempos (as regras mudam num editor à parte).
@@ -174,6 +177,14 @@ impl Casca {
             }
             AcaoPlugins::Escolha(id, k, valor) => {
                 let r = self.motor.plugins().escolher(id, k, valor);
+                self.plugin_gravou(r);
+            }
+            AcaoPlugins::Primeiro(sim) => {
+                let r = self.motor.plugins().preferir(*sim);
+                self.plugin_gravou(r);
+            }
+            AcaoPlugins::Juntos(n) => {
+                let r = self.motor.plugins().juntos(*n);
                 self.plugin_gravou(r);
             }
             AcaoPlugins::Remover(id) => {

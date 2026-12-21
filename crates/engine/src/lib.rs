@@ -21,6 +21,7 @@ pub mod plugins;
 pub mod rede;
 mod relatos;
 pub mod remoto;
+pub mod salvos;
 pub mod servicos;
 pub mod sincronia;
 pub mod soulseek;

@@ -6,6 +6,7 @@
 
 pub mod estado;
 pub mod ficha;
+pub mod fonte;
 pub mod regras;
 pub mod rodar;
 mod usar;
@@ -113,6 +114,20 @@ impl Plugins {
         } else {
             e.desligados.insert(id.to_owned());
         }
+        e.gravar(&self.arquivo_de_estado())
+    }
+
+    /// Os plugins de baixar antes do Soulseek.
+    pub fn preferir(&self, sim: bool) -> std::io::Result<()> {
+        let mut e = self.estado();
+        e.primeiro = sim;
+        e.gravar(&self.arquivo_de_estado())
+    }
+
+    /// Quantos plugins baixam ao mesmo tempo.
+    pub fn juntos(&self, n: usize) -> std::io::Result<()> {
+        let mut e = self.estado();
+        e.juntos = n.clamp(1, 8);
         e.gravar(&self.arquivo_de_estado())
     }
 

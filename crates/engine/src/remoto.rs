@@ -301,6 +301,11 @@ pub fn vista_pedido(m: &Motor, p: &Pedido, detalhe: bool) -> Value {
 
 fn progresso(m: &Motor, p: &Pedido) -> Option<Value> {
     use core_pipeline::busca::{Rede, Situacao};
+    if core_pipeline::esteira::vem_direto(p) {
+        // o plugin só conta a fração
+        let f = p.laudo.pointer("/direta/progresso").and_then(Value::as_f64)?;
+        return Some(json!({"bytes": (f * 100.0) as u64, "total": 100, "files_done": 0, "files": 0, "speed": 0}));
+    }
     let dl = p.laudo.get("download")?;
     let usuario = dl.get("usuario")?.as_str()?;
     let caminhos: Vec<&str> = dl
@@ -414,6 +419,14 @@ impl HubMotor {
         } else {
             Err(erro(codigos::SOULSEEK, "o PC não está conectado ao Soulseek").repetivel(Some(30)))
         }
+    }
+
+    /// Um link ou um plugin de baixar começam sem o Soulseek.
+    fn exigir_fonte(&self, consulta: &str) -> Result<(), ErroRemoto> {
+        if core_pipeline::esteira::e_link(consulta) || self.m.traz_por_plugin() {
+            return Ok(());
+        }
+        self.exigir_soulseek()
     }
 
     fn estado(&self) -> Result<Value, ErroRemoto> {
@@ -545,7 +558,7 @@ impl Hub for HubMotor {
                 if consulta.trim().is_empty() {
                     return Err(erro(codigos::PEDIDO_INVALIDO, "busca vazia"));
                 }
-                self.exigir_soulseek()?;
+                self.exigir_fonte(&consulta)?;
                 self.limite_de_busca(&a.id)?;
                 let b = Busca {
                     consulta,
@@ -622,7 +635,7 @@ impl Hub for HubMotor {
                         "chave de idempotência com 8 a 80 caracteres",
                     ));
                 }
-                self.exigir_soulseek()?;
+                self.exigir_fonte(&consulta)?;
                 self.limite_de_busca(&a.id)?;
                 let b = Busca {
                     consulta,

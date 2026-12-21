@@ -35,6 +35,7 @@ mod biblioteca_ui;
 mod buscar_ui;
 mod capa;
 mod capas_lru;
+mod catalogo_ui;
 mod conferir_ui;
 mod config_ui;
 mod cor;

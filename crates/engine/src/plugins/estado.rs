@@ -5,12 +5,27 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Estado {
     pub desligados: BTreeSet<String>,
     /// id do plugin → opção → valor
     pub opcoes: BTreeMap<String, BTreeMap<String, String>>,
+    /// Todo pedido tenta primeiro os plugins de baixar; o Soulseek fica de reserva.
+    pub primeiro: bool,
+    /// Quantos plugins baixam ao mesmo tempo.
+    pub juntos: usize,
+}
+
+impl Default for Estado {
+    fn default() -> Self {
+        Estado {
+            desligados: BTreeSet::new(),
+            opcoes: BTreeMap::new(),
+            primeiro: true,
+            juntos: 2,
+        }
+    }
 }
 
 impl Estado {

@@ -3,6 +3,7 @@
 
 use core_pipeline::busca::{Candidato, Confianca};
 use core_pipeline::estados::Estado;
+use core_pipeline::esteira::vem_direto;
 use core_pipeline::pedidos::Pedido;
 use serde_json::Value;
 
@@ -178,6 +179,17 @@ impl Casca {
         } else {
             (tr!("Ligada"), hsla(VERDE))
         };
+        let colar = ligada.then(|| {
+            self.botao(
+                "est_colar",
+                Some("clipboard-paste"),
+                tr!("Colar link"),
+                false,
+                v,
+                cx,
+                e(AcaoEsteira::ColarLink),
+            )
+        });
         let pulso = if atual { pulso_lento() } else { 1.0 };
         let pilula = tipo(div(), t().tipo.callout)
             .h(px(36.0))
@@ -230,7 +242,15 @@ impl Casca {
                 .gap(px(16.0))
                 .pb(px(18.0))
                 .child(Self::cabecalho(tr!("Esteira"), &sub, v))
-                .child(div().flex().items_center().gap(px(10.0)).child(pilula).child(botao)),
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap(px(10.0))
+                        .child(pilula)
+                        .children(colar)
+                        .child(botao),
+                ),
             0,
             p,
         )
@@ -339,6 +359,10 @@ impl Casca {
 
     /// Progresso do download de um pedido pelas transferências do Soulseek: (fração, bytes/s).
     fn progresso_pedido(&self, p: &Pedido) -> Option<(f32, u64)> {
+        if vem_direto(p) {
+            let f = p.laudo.pointer("/direta/progresso").and_then(Value::as_f64)?;
+            return Some((f as f32, 0));
+        }
         let dl = p.laudo.get("download")?;
         let usuario = dl.get("usuario")?.as_str()?;
         let caminhos: Vec<&str> = dl
@@ -636,7 +660,18 @@ impl Casca {
             ));
         }
         let tem_alternativa = candidatos(p).iter().any(|c| !c.alternativas.is_empty()) || candidatos(p).len() > 1;
-        if matches!(est, Estado::NaFila | Estado::Baixando | Estado::Erro) && tem_alternativa {
+        if vem_direto(p) {
+            n_botoes += 1;
+            botoes = botoes.child(self.botao(
+                "est_trocar",
+                Some("radio"),
+                tr!("Usar o Soulseek"),
+                false,
+                v,
+                cx,
+                e(AcaoEsteira::TrocarFonte(id.clone())),
+            ));
+        } else if matches!(est, Estado::NaFila | Estado::Baixando | Estado::Erro) && tem_alternativa {
             n_botoes += 1;
             botoes = botoes.child(self.botao(
                 "est_trocar",
@@ -734,6 +769,9 @@ impl Casca {
         let mut linha = Vec::new();
         if !usuario.is_empty() {
             linha.push(format!("de {usuario}"));
+        }
+        if vem_direto(p) {
+            linha.push(trf!("pelo plugin {a0}", a0 = texto_de(&p.laudo["direta"], "fonte")));
         }
         if n > 0 {
             linha.push(plural(n, tr!("arquivo"), tr!("arquivos")));

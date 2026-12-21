@@ -139,6 +139,7 @@ impl Casca {
             self.downloads_comecar(cx);
         }
         self.downloads_espaco(cx);
+        self.catalogo_ronda(cx);
         if let Some(r) = self.downloads_ui.vigia.olhar(&self.slsk.downloads) {
             self.downloads_acabou(&r, cx);
         }

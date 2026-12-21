@@ -42,6 +42,7 @@ mod plugins;
 mod rolagem;
 mod topo;
 pub use inicio::Prateleiras;
+mod catalogo;
 mod downloads;
 mod editor;
 mod repetidas;
