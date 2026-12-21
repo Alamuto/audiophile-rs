@@ -211,7 +211,12 @@ impl Casca {
                 }
                 e.antes = antes;
                 if std::mem::take(&mut e.sugerir)
-                    && let Some(p) = me.motor.plugins().ativos(Tipo::Dados).first()
+                    && let ps = me.motor.plugins().ativos(Tipo::Dados)
+                    // sem link, quem precisa dele não acharia nada
+                    && let Some(p) = ps
+                        .iter()
+                        .find(|p| !p.ficha.args.iter().any(|a| a.contains("{url}")))
+                        .or(ps.first())
                 {
                     me.editor_sugerir(&p.ficha.id, window, cx);
                 }

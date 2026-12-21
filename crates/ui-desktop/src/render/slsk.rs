@@ -1227,6 +1227,14 @@ impl Casca {
                     false,
                 )
             };
+            let texto = if icone == "search-x" {
+                let dica = tr!(
+                    "A rede também ignora o nome de alguns artistas: nesse caso, procure só pelo nome da música ou do álbum."
+                );
+                format!("{texto} {dica}")
+            } else {
+                texto
+            };
             let extra = (!gira).then(|| {
                 let repetir = self.botao(
                     "slsk_repetir_vazio",

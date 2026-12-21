@@ -6,7 +6,7 @@ use super::catalogo::quadrado;
 use super::plugins::etiqueta;
 use super::*;
 use crate::editor_ui::AcaoEditor;
-use crate::procurar_ui::{ABAS, AcaoProcurar, Alvo, Resposta, acao as a, tem_tempo};
+use crate::procurar_ui::{ABAS, AcaoProcurar, Alvo, Resposta, acao as a, tem_tempo, texto_limpo};
 use crate::servicos_ui::AcaoServico;
 
 /// Linhas da letra mostradas em cada cartão.
@@ -158,11 +158,17 @@ impl Casca {
         };
         let vazia = match &*r {
             Resposta::Musicas(l) => l.is_empty(),
-            Resposta::Letras(l) => l.is_empty(),
+            Resposta::Letras(l, _) => l.is_empty(),
             Resposta::Links(x) => x.links.is_empty(),
         };
         if vazia {
-            let s = tr!("Nenhum plugin ligado achou isto.");
+            let sabem = |p: &engine::plugins::Plugin| p.ficha.busca.is_some();
+            let s = match &*r {
+                Resposta::Musicas(_) if !self.motor.plugins().ativos(Tipo::Baixar).iter().any(sabem) => {
+                    tr!("Os plugins ligados não sabem procurar por nome: eles só recebem links.")
+                }
+                _ => tr!("Nenhum plugin ligado achou isto."),
+            };
             return Self::vazio_slsk("search-x", tr!("Nada encontrado"), s, false, None, v);
         }
         let mut d = div().flex().flex_col().gap(px(10.0));
@@ -193,16 +199,16 @@ impl Casca {
                     d = d.child(linha);
                 }
             }
-            Resposta::Letras(l) => {
-                let agora = self
-                    .procurar_alvo()
-                    .and_then(|f| self.motor.letra_online(&f.caminho))
-                    .and_then(|g| g.sincronizada.or(g.simples));
+            Resposta::Letras(l, atual) => {
+                let agora = atual.clone().or_else(|| {
+                    let g = self.motor.letra_online(&self.procurar_alvo()?.caminho)?;
+                    g.sincronizada.or(g.simples)
+                });
                 let mut grade = div().flex().flex_wrap().gap(px(14.0));
                 if let Some(t) = agora {
                     grade = grade.child(Self::cartao_de_letra(tr!("Letra atual"), &t, None, v));
                 }
-                for (i, (nome, texto)) in l.iter().enumerate() {
+                for (i, (nome, texto)) in l.iter().take(8).enumerate() {
                     let usar = self.botao_usar_letra(i, v, cx);
                     grade = grade.child(Self::cartao_de_letra(nome, texto, Some(usar), v));
                 }
@@ -248,11 +254,21 @@ impl Casca {
     }
 
     fn botao_usar_letra(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
-        self.mini_botao(
-            ("proc_usar", i),
-            "check",
+        const IDS: [&str; 8] = [
+            "proc_usar0",
+            "proc_usar1",
+            "proc_usar2",
+            "proc_usar3",
+            "proc_usar4",
+            "proc_usar5",
+            "proc_usar6",
+            "proc_usar7",
+        ];
+        self.botao(
+            IDS[i.min(IDS.len() - 1)],
+            Some("check"),
             tr!("Usar e gravar no arquivo"),
-            true,
+            false,
             v,
             cx,
             a(AcaoProcurar::UsarLetra(i)),
@@ -261,10 +277,12 @@ impl Casca {
 
     fn cartao_de_letra(nome: &str, texto: &str, usar: Option<Stateful<Div>>, v: &V) -> Div {
         let mut linhas = tipo(div(), t().tipo.callout).flex().flex_col().text_color(v.fraco());
-        for l in texto.lines().take(LINHAS) {
+        // as palavras, sem as marcas de tempo
+        let limpo = core_meta::letras::interpretar(texto).map_or_else(|| texto.to_owned(), |l| texto_limpo(&l));
+        for l in limpo.lines().take(LINHAS) {
             linhas = linhas.child(div().min_h(px(18.0)).truncate().child(l.to_owned()));
         }
-        if texto.lines().count() > LINHAS {
+        if limpo.lines().count() > LINHAS {
             linhas = linhas.child("…");
         }
         div()
@@ -292,9 +310,9 @@ impl Casca {
                             .font_weight(peso(600.0))
                             .child(nome.to_owned()),
                     )
-                    .when(tem_tempo(texto), |d| d.child(etiqueta(tr!("Sincronizada"), t().tom_ok)))
-                    .children(usar),
+                    .when(tem_tempo(texto), |d| d.child(etiqueta(tr!("Sincronizada"), t().tom_ok))),
             )
-            .child(linhas)
+            .child(linhas.flex_1())
+            .children(usar.map(|b| div().flex().child(b)))
     }
 }

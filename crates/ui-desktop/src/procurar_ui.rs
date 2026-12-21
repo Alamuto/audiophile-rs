@@ -9,6 +9,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use core_meta::letras::Letra;
 use core_pipeline::busca::Tipo as Pedido;
 use core_pipeline::esteira::e_link;
 use core_store::servicos::LetraGuardada;
@@ -52,8 +53,8 @@ pub struct Alvo {
 
 pub enum Resposta {
     Musicas(Vec<Resultado>),
-    /// (plugin, letra)
-    Letras(Vec<(String, String)>),
+    /// O que cada plugin trouxe (nome, letra) e a que a música tem hoje.
+    Letras(Vec<(String, String)>, Option<String>),
     Links(Achado),
 }
 
@@ -121,7 +122,7 @@ impl Casca {
             self.atual.as_ref().map(|a| Alvo {
                 caminho: a.caminho.clone(),
                 titulo: a.titulo.clone(),
-                artista: a.artistas.clone(),
+                artista: core_library::delimitado::de_delimitado(&a.artistas).join(", "),
             })
         })
     }
@@ -217,7 +218,10 @@ impl Casca {
                 .spawn(async move {
                     match tarefa {
                         Tarefa::Musicas(q) => casa.procurar(&q, &k2).map(Resposta::Musicas),
-                        Tarefa::Letras(c) => Ok(Resposta::Letras(casa.letras(&c, &k2))),
+                        Tarefa::Letras(c) => {
+                            let atual = core_meta::letras::ler(&c).map(|(l, _)| texto_da_letra(&l));
+                            Ok(Resposta::Letras(casa.letras(&c, &k2), atual))
+                        }
                         Tarefa::Link(l) => casa.links(&l, &k2).map(Resposta::Links),
                         Tarefa::OndeMais(q) => casa.onde_mais(&q, &k2).map(Resposta::Links),
                     }
@@ -238,7 +242,7 @@ impl Casca {
         let (Some(Ok(r)), Some(alvo)) = (self.procurar.resposta.clone(), self.procurar_alvo()) else {
             return;
         };
-        let Resposta::Letras(l) = &*r else { return };
+        let Resposta::Letras(l, _) = &*r else { return };
         let Some((_, texto)) = l.get(i) else { return };
         let (sincronizada, simples) = if tem_tempo(texto) {
             (Some(texto.clone()), None)
@@ -258,13 +262,47 @@ impl Casca {
             Ok(()) => self.letra_no_arquivo(&alvo.caminho, cx),
             Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
         }
-        if self.atual.as_ref().is_some_and(|a| a.caminho == alvo.caminho) {
-            self.letra = None;
-            self.carregar_letra(cx);
-        }
     }
 }
 
 pub fn tem_tempo(letra: &str) -> bool {
     core_meta::letras::interpretar(letra).is_some_and(|x| x.sincronizada())
+}
+
+/// Só as palavras, uma linha por verso.
+pub fn texto_limpo(l: &Letra) -> String {
+    match l {
+        Letra::Sincronizada(v) => v.iter().map(|x| x.texto.as_str()).collect::<Vec<_>>().join("\n"),
+        Letra::Simples(v) => v.join("\n"),
+    }
+}
+
+/// A letra lida, de volta a LRC.
+fn texto_da_letra(l: &Letra) -> String {
+    let Letra::Sincronizada(v) = l else {
+        return texto_limpo(l);
+    };
+    let linha = |x: &core_meta::letras::Linha| {
+        let t = x.inicio_ms;
+        format!(
+            "[{:02}:{:02}.{:02}]{}",
+            t / 60_000,
+            t / 1000 % 60,
+            t % 1000 / 10,
+            x.texto
+        )
+    };
+    v.iter().map(linha).collect::<Vec<_>>().join("\n")
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn a_letra_rica_aparece_so_com_as_palavras() {
+        let l = core_meta::letras::interpretar("[ar:A]\n[00:14.79]<00:14.79>Ola <00:15.70>mundo").unwrap();
+        assert_eq!(texto_limpo(&l).trim(), "Ola mundo");
+        assert!(texto_da_letra(&l).starts_with("[00:14.79]Ola"));
+    }
 }

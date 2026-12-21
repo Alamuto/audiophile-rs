@@ -11510,6 +11510,10 @@ t-d9e778f3 = No enabled plugin does this
 # tr: That didn't work
 t-bd5d2f05 = That didn't work
 
+# pt: Os plugins ligados não sabem procurar por nome: eles só recebem links.
+# tr: Your active plugins cannot search by name: they only take links.
+t-19fee8f1 = Your active plugins cannot search by name: they only take links.
+
 # pt: Perguntando aos plugins
 # tr: Asking the plugins
 t-c96e61ad = Asking the plugins
@@ -11805,6 +11809,10 @@ t-8a109dd1 = The network responded { $n } min ago.
 # pt: A rede respondeu.
 # tr: The network replied.
 t-3121cebd = The network replied.
+
+# pt: A rede também ignora o nome de alguns artistas: nesse caso, procure só pelo nome da música ou do álbum.
+# tr: The network also ignores the names of some artists: in that case, search only by the song or album name.
+t-15273827 = The network also ignores the names of some artists: in that case, search only by the song or album name.
 
 # pt: A senha fica neste computador
 # tr: The password stays on this computer

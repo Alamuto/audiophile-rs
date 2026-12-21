@@ -258,11 +258,20 @@ impl Casca {
             self.avisar(tr!("Não há letra baixada para esta faixa"), true);
             return;
         };
-        let p = PathBuf::from(caminho);
+        let (p, caminho) = (PathBuf::from(caminho), caminho.to_owned());
         cx.spawn(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { core_pipeline::metadados::editor::gravar_letra(&p, &texto) })
+                .spawn(async move {
+                    let r = core_pipeline::metadados::editor::gravar_letra(&p, &texto);
+                    // o `.lrc` ao lado manda na leitura: um antigo esconderia a letra nova
+                    let lado = p.with_extension("lrc");
+                    if lado.is_file() && std::fs::read_to_string(&lado).ok().as_deref() != Some(texto.as_str()) {
+                        std::fs::write(&lado, &texto).map_err(|e| e.to_string())?;
+                        return Ok(true);
+                    }
+                    r
+                })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 match r {
@@ -272,6 +281,11 @@ impl Casca {
                     }
                     Ok(false) => me.avisar(tr!("Já estava assim: nada foi gravado"), false),
                     Err(e) => me.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+                }
+                // só agora o arquivo tem a letra nova
+                if me.atual.as_ref().is_some_and(|a| a.caminho == caminho) {
+                    me.letra = None;
+                    me.carregar_letra(cx);
                 }
                 cx.notify();
             });
