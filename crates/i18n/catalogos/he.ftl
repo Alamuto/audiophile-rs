@@ -220,6 +220,14 @@ t-28cac137 = { $r }: הבחירה שנעשתה כאן נשמרת
 # tr: יורד לטלפון כשיגיע למחשב
 t-1a3a43ed = יורד לטלפון כשיגיע למחשב
 
+# pt: Buscando
+# tr: מחפש
+t-8a309708 = מחפש
+
+# pt: Cancelado
+# tr: בוטל
+t-f91dee43 = בוטל
+
 # pt: Celular
 # tr: טלפון
 t-9a05b141 = טלפון
@@ -228,9 +236,29 @@ t-9a05b141 = טלפון
 # tr: הגיע למחשב: {x}
 t-1c5ae5c6 = הגיע למחשב: { $x }
 
+# pt: Concluído
+# tr: הושלם
+t-31f9c19a = הושלם
+
+# pt: Convertendo
+# tr: ממיר
+t-4f836c96 = ממיר
+
+# pt: Enviando ao celular
+# tr: שולח לטלפון
+t-4c109511 = שולח לטלפון
+
+# pt: Erro
+# tr: שגיאה
+t-9c4a0999 = שגיאה
+
 # pt: Escolha mandada ao PC
 # tr: הבחירה נשלחה למחשב
 t-5d8a0787 = הבחירה נשלחה למחשב
+
+# pt: Esperando escolha
+# tr: ממתין לבחירה שלך
+t-90c6cd4f = ממתין לבחירה שלך
 
 # pt: Esperando o PC permitir
 # tr: ממתין לאישור מהמחשב
@@ -240,9 +268,21 @@ t-3eb7c55c = ממתין לאישור מהמחשב
 # tr: נשאר רק במחשב, מוכן להאזנה
 t-fbd1b83c = נשאר רק במחשב, מוכן להאזנה
 
+# pt: Na wishlist
+# tr: ברשימת המשאלות
+t-6a9ac62f = ברשימת המשאלות
+
 # pt: Nenhum PC pareado
 # tr: אין מחשב מצומד
 t-c749f471 = אין מחשב מצומד
+
+# pt: No celular
+# tr: בטלפון
+t-d2d84950 = בטלפון
+
+# pt: Novo
+# tr: חדש
+t-0a3c3471 = חדש
 
 # pt: Não deu para parear
 # tr: הצימוד נכשל
@@ -251,6 +291,10 @@ t-48d330c9 = הצימוד נכשל
 # pt: O PC tirou o acesso
 # tr: המחשב ביטל את הגישה
 t-bd0e5c89 = המחשב ביטל את הגישה
+
+# pt: Organizando
+# tr: מסדר
+t-866f3edf = מסדר
 
 # pt: PC fora do ar
 # tr: המחשב לא מקוון
@@ -272,6 +316,10 @@ t-548d1ef4 = בקשה נשלחה למחשב: { $rotulo }
 # tr: מוכן להאזנה: {x}
 t-b159e236 = מוכן להאזנה: { $x }
 
+# pt: Quarentena
+# tr: הסגר
+t-28965aed = הסגר
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: מקבל את {album} במלואו מהמחשב ({n})
 t-0b276fe2 = מקבל את { $album } במלואו מהמחשב ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = מקבל את { $album } במלואו מהמחשב ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: אין חיבור: יישלח כשהמחשב יחזור
 t-02016940 = אין חיבור: יישלח כשהמחשב יחזור
+
+# pt: Sem resultado
+# tr: אין תוצאות
+t-a7cc4e29 = אין תוצאות
+
+# pt: Verificando
+# tr: בודק
+t-308d185b = בודק
 
 # pt: o PC não respondeu
 # tr: המחשב לא ענה

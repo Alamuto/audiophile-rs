@@ -828,6 +828,28 @@ private const val SEM_CONTATO = "sem contato com o PC"
 
 fun mensagemRemota(t: Throwable): String? = (t as? ErroAparelho.Remoto)?.mensagem?.let { traduzirMensagem(it) }
 
+/** Os estados de um pedido, que o PC manda por extenso em português: aqui para terem tradução. */
+internal val ESTADOS_DO_PEDIDO =
+    listOf(
+        trChave("Novo"),
+        trChave("Buscando"),
+        trChave("Esperando escolha"),
+        trChave("Na fila"),
+        trChave("Baixando"),
+        trChave("Verificando"),
+        trChave("Organizando"),
+        trChave("Convertendo"),
+        trChave("Enviando ao celular"),
+        trChave("No celular"),
+        trChave("Concluído"),
+        trChave("Pronto"),
+        trChave("Sem resultado"),
+        trChave("Na wishlist"),
+        trChave("Quarentena"),
+        trChave("Cancelado"),
+        trChave("Erro"),
+    )
+
 fun traduzirMensagem(m: String, maiuscula: Boolean = true): String {
     val inteira = tr(m)
     val r = if (inteira != m) inteira else m.split(": ").joinToString(": ") { tr(it) }

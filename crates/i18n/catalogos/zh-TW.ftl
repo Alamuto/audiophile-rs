@@ -220,6 +220,14 @@ t-28cac137 = { $r }：保留你在這裡的選擇
 # tr: 到達電腦後會下載到手機
 t-1a3a43ed = 到達電腦後會下載到手機
 
+# pt: Buscando
+# tr: 正在搜尋
+t-8a309708 = 正在搜尋
+
+# pt: Cancelado
+# tr: 已取消
+t-f91dee43 = 已取消
+
 # pt: Celular
 # tr: 手機
 t-9a05b141 = 手機
@@ -228,9 +236,29 @@ t-9a05b141 = 手機
 # tr: 已送達電腦：{x}
 t-1c5ae5c6 = 已送達電腦：{ $x }
 
+# pt: Concluído
+# tr: 已完成
+t-31f9c19a = 已完成
+
+# pt: Convertendo
+# tr: 正在轉換
+t-4f836c96 = 正在轉換
+
+# pt: Enviando ao celular
+# tr: 正在傳送到手機
+t-4c109511 = 正在傳送到手機
+
+# pt: Erro
+# tr: 錯誤
+t-9c4a0999 = 錯誤
+
 # pt: Escolha mandada ao PC
 # tr: 選擇已傳送至電腦
 t-5d8a0787 = 選擇已傳送至電腦
+
+# pt: Esperando escolha
+# tr: 等待你選擇
+t-90c6cd4f = 等待你選擇
 
 # pt: Esperando o PC permitir
 # tr: 等待電腦允許
@@ -240,9 +268,21 @@ t-3eb7c55c = 等待電腦允許
 # tr: 只留在電腦上，隨時可以聽
 t-fbd1b83c = 只留在電腦上，隨時可以聽
 
+# pt: Na wishlist
+# tr: 在願望清單中
+t-6a9ac62f = 在願望清單中
+
 # pt: Nenhum PC pareado
 # tr: 尚未配對任何電腦
 t-c749f471 = 尚未配對任何電腦
+
+# pt: No celular
+# tr: 在手機上
+t-d2d84950 = 在手機上
+
+# pt: Novo
+# tr: 新增
+t-0a3c3471 = 新增
 
 # pt: Não deu para parear
 # tr: 無法配對
@@ -251,6 +291,10 @@ t-48d330c9 = 無法配對
 # pt: O PC tirou o acesso
 # tr: 電腦已撤銷存取權限
 t-bd0e5c89 = 電腦已撤銷存取權限
+
+# pt: Organizando
+# tr: 正在整理
+t-866f3edf = 正在整理
 
 # pt: PC fora do ar
 # tr: 電腦離線
@@ -272,6 +316,10 @@ t-548d1ef4 = 傳給電腦的請求：{ $rotulo }
 # tr: 可以聽：{x}
 t-b159e236 = 可以聽：{ $x }
 
+# pt: Quarentena
+# tr: 隔離
+t-28965aed = 隔離
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: 正在從電腦接收完整的 {album}（{n}）
 t-0b276fe2 = 正在從電腦接收完整的 { $album }（{ $n }）
@@ -279,6 +327,14 @@ t-0b276fe2 = 正在從電腦接收完整的 { $album }（{ $n }）
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 沒有連線：電腦恢復連線後會送出
 t-02016940 = 沒有連線：電腦恢復連線後會送出
+
+# pt: Sem resultado
+# tr: 沒有結果
+t-a7cc4e29 = 沒有結果
+
+# pt: Verificando
+# tr: 正在檢查
+t-308d185b = 正在檢查
 
 # pt: o PC não respondeu
 # tr: 電腦沒有回應

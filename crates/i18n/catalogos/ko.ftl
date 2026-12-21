@@ -220,6 +220,14 @@ t-28cac137 = { $r }: 여기서 선택한 값이 유지돼요
 # tr: PC에 도착하면 휴대폰에 다운로드됩니다
 t-1a3a43ed = PC에 도착하면 휴대폰에 다운로드됩니다
 
+# pt: Buscando
+# tr: 검색 중
+t-8a309708 = 검색 중
+
+# pt: Cancelado
+# tr: 취소됨
+t-f91dee43 = 취소됨
+
 # pt: Celular
 # tr: 휴대폰
 t-9a05b141 = 휴대폰
@@ -228,9 +236,29 @@ t-9a05b141 = 휴대폰
 # tr: PC에 도착함: {x}
 t-1c5ae5c6 = PC에 도착함: { $x }
 
+# pt: Concluído
+# tr: 완료
+t-31f9c19a = 완료
+
+# pt: Convertendo
+# tr: 변환 중
+t-4f836c96 = 변환 중
+
+# pt: Enviando ao celular
+# tr: 휴대폰으로 보내는 중
+t-4c109511 = 휴대폰으로 보내는 중
+
+# pt: Erro
+# tr: 오류
+t-9c4a0999 = 오류
+
 # pt: Escolha mandada ao PC
 # tr: 선택 내용을 PC로 보냈어요
 t-5d8a0787 = 선택 내용을 PC로 보냈어요
+
+# pt: Esperando escolha
+# tr: 선택 대기 중
+t-90c6cd4f = 선택 대기 중
 
 # pt: Esperando o PC permitir
 # tr: PC의 허용을 기다리는 중
@@ -240,9 +268,21 @@ t-3eb7c55c = PC의 허용을 기다리는 중
 # tr: PC에만 남아 언제든 들을 수 있습니다
 t-fbd1b83c = PC에만 남아 언제든 들을 수 있습니다
 
+# pt: Na wishlist
+# tr: 위시리스트에 있음
+t-6a9ac62f = 위시리스트에 있음
+
 # pt: Nenhum PC pareado
 # tr: 페어링된 PC 없음
 t-c749f471 = 페어링된 PC 없음
+
+# pt: No celular
+# tr: 휴대폰에 있음
+t-d2d84950 = 휴대폰에 있음
+
+# pt: Novo
+# tr: 새 요청
+t-0a3c3471 = 새 요청
 
 # pt: Não deu para parear
 # tr: 페어링하지 못했어요
@@ -251,6 +291,10 @@ t-48d330c9 = 페어링하지 못했어요
 # pt: O PC tirou o acesso
 # tr: PC가 접근 권한을 해제했어요
 t-bd0e5c89 = PC가 접근 권한을 해제했어요
+
+# pt: Organizando
+# tr: 정리 중
+t-866f3edf = 정리 중
 
 # pt: PC fora do ar
 # tr: PC 오프라인
@@ -272,6 +316,10 @@ t-548d1ef4 = PC에 요청함: { $rotulo }
 # tr: 들을 준비 완료: {x}
 t-b159e236 = 들을 준비 완료: { $x }
 
+# pt: Quarentena
+# tr: 격리됨
+t-28965aed = 격리됨
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: PC에서 {album} 전체를 받는 중({n})
 t-0b276fe2 = PC에서 { $album } 전체를 받는 중({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = PC에서 { $album } 전체를 받는 중({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 연결 안 됨: PC가 다시 켜지면 전송돼요
 t-02016940 = 연결 안 됨: PC가 다시 켜지면 전송돼요
+
+# pt: Sem resultado
+# tr: 결과 없음
+t-a7cc4e29 = 결과 없음
+
+# pt: Verificando
+# tr: 확인 중
+t-308d185b = 확인 중
 
 # pt: o PC não respondeu
 # tr: PC가 응답하지 않음

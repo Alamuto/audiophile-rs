@@ -220,6 +220,14 @@ t-28cac137 = { $r }: je keuze hier blijft behouden
 # tr: Wordt op de telefoon gezet zodra het de pc bereikt
 t-1a3a43ed = Wordt op de telefoon gezet zodra het de pc bereikt
 
+# pt: Buscando
+# tr: Zoeken
+t-8a309708 = Zoeken
+
+# pt: Cancelado
+# tr: Geannuleerd
+t-f91dee43 = Geannuleerd
+
 # pt: Celular
 # tr: Telefoon
 t-9a05b141 = Telefoon
@@ -228,9 +236,29 @@ t-9a05b141 = Telefoon
 # tr: Aangekomen op de pc: {x}
 t-1c5ae5c6 = Aangekomen op de pc: { $x }
 
+# pt: Concluído
+# tr: Voltooid
+t-31f9c19a = Voltooid
+
+# pt: Convertendo
+# tr: Converteren
+t-4f836c96 = Converteren
+
+# pt: Enviando ao celular
+# tr: Naar telefoon sturen
+t-4c109511 = Naar telefoon sturen
+
+# pt: Erro
+# tr: Fout
+t-9c4a0999 = Fout
+
 # pt: Escolha mandada ao PC
 # tr: Keuze naar de pc gestuurd
 t-5d8a0787 = Keuze naar de pc gestuurd
+
+# pt: Esperando escolha
+# tr: Wacht op je keuze
+t-90c6cd4f = Wacht op je keuze
 
 # pt: Esperando o PC permitir
 # tr: Wachten tot de pc het toestaat
@@ -240,9 +268,21 @@ t-3eb7c55c = Wachten tot de pc het toestaat
 # tr: Staat alleen op de pc, klaar om te beluisteren
 t-fbd1b83c = Staat alleen op de pc, klaar om te beluisteren
 
+# pt: Na wishlist
+# tr: Op de verlanglijst
+t-6a9ac62f = Op de verlanglijst
+
 # pt: Nenhum PC pareado
 # tr: Geen pc gekoppeld
 t-c749f471 = Geen pc gekoppeld
+
+# pt: No celular
+# tr: Op de telefoon
+t-d2d84950 = Op de telefoon
+
+# pt: Novo
+# tr: Nieuw
+t-0a3c3471 = Nieuw
 
 # pt: Não deu para parear
 # tr: Koppelen mislukt
@@ -251,6 +291,10 @@ t-48d330c9 = Koppelen mislukt
 # pt: O PC tirou o acesso
 # tr: De pc heeft de toegang ingetrokken
 t-bd0e5c89 = De pc heeft de toegang ingetrokken
+
+# pt: Organizando
+# tr: Ordenen
+t-866f3edf = Ordenen
 
 # pt: PC fora do ar
 # tr: Pc offline
@@ -272,6 +316,10 @@ t-548d1ef4 = Verzoek aan de pc: { $rotulo }
 # tr: Klaar om te beluisteren: {x}
 t-b159e236 = Klaar om te beluisteren: { $x }
 
+# pt: Quarentena
+# tr: Quarantaine
+t-28965aed = Quarantaine
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: {album} volledig van de pc ontvangen ({n})
 t-0b276fe2 = { $album } volledig van de pc ontvangen ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = { $album } volledig van de pc ontvangen ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Geen verbinding: wordt verstuurd zodra de pc weer online is
 t-02016940 = Geen verbinding: wordt verstuurd zodra de pc weer online is
+
+# pt: Sem resultado
+# tr: Geen resultaten
+t-a7cc4e29 = Geen resultaten
+
+# pt: Verificando
+# tr: Controleren
+t-308d185b = Controleren
 
 # pt: o PC não respondeu
 # tr: de pc reageerde niet

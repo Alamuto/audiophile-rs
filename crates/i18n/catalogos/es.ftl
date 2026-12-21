@@ -220,6 +220,14 @@ t-28cac137 = { $r }: se queda la opción elegida aquí
 # tr: Se descarga en el móvil cuando llegue al PC
 t-1a3a43ed = Se descarga en el móvil cuando llegue al PC
 
+# pt: Buscando
+# tr: Buscando
+t-8a309708 = Buscando
+
+# pt: Cancelado
+# tr: Cancelado
+t-f91dee43 = Cancelado
+
 # pt: Celular
 # tr: Teléfono
 t-9a05b141 = Teléfono
@@ -228,9 +236,29 @@ t-9a05b141 = Teléfono
 # tr: Llegó al PC: {x}
 t-1c5ae5c6 = Llegó al PC: { $x }
 
+# pt: Concluído
+# tr: Completado
+t-31f9c19a = Completado
+
+# pt: Convertendo
+# tr: Convirtiendo
+t-4f836c96 = Convirtiendo
+
+# pt: Enviando ao celular
+# tr: Enviando al móvil
+t-4c109511 = Enviando al móvil
+
+# pt: Erro
+# tr: Error
+t-9c4a0999 = Error
+
 # pt: Escolha mandada ao PC
 # tr: Elección enviada al PC
 t-5d8a0787 = Elección enviada al PC
+
+# pt: Esperando escolha
+# tr: Esperando tu elección
+t-90c6cd4f = Esperando tu elección
 
 # pt: Esperando o PC permitir
 # tr: Esperando a que el PC lo permita
@@ -240,9 +268,21 @@ t-3eb7c55c = Esperando a que el PC lo permita
 # tr: Solo queda en el PC, listo para escuchar
 t-fbd1b83c = Solo queda en el PC, listo para escuchar
 
+# pt: Na wishlist
+# tr: En la lista de deseos
+t-6a9ac62f = En la lista de deseos
+
 # pt: Nenhum PC pareado
 # tr: Ningún PC vinculado
 t-c749f471 = Ningún PC vinculado
+
+# pt: No celular
+# tr: En el móvil
+t-d2d84950 = En el móvil
+
+# pt: Novo
+# tr: Nuevo
+t-0a3c3471 = Nuevo
 
 # pt: Não deu para parear
 # tr: No se pudo vincular
@@ -251,6 +291,10 @@ t-48d330c9 = No se pudo vincular
 # pt: O PC tirou o acesso
 # tr: El PC quitó el acceso
 t-bd0e5c89 = El PC quitó el acceso
+
+# pt: Organizando
+# tr: Organizando
+t-866f3edf = Organizando
 
 # pt: PC fora do ar
 # tr: PC sin conexión
@@ -272,6 +316,10 @@ t-548d1ef4 = Solicitud al PC: { $rotulo }
 # tr: Listo para escuchar: {x}
 t-b159e236 = Listo para escuchar: { $x }
 
+# pt: Quarentena
+# tr: Cuarentena
+t-28965aed = Cuarentena
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: Recibiendo {album} completo del PC ({n})
 t-0b276fe2 = Recibiendo { $album } completo del PC ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = Recibiendo { $album } completo del PC ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Sin conexión: se enviará cuando el PC vuelva
 t-02016940 = Sin conexión: se enviará cuando el PC vuelva
+
+# pt: Sem resultado
+# tr: Sin resultados
+t-a7cc4e29 = Sin resultados
+
+# pt: Verificando
+# tr: Verificando
+t-308d185b = Verificando
 
 # pt: o PC não respondeu
 # tr: el PC no respondió

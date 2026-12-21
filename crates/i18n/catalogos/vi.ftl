@@ -220,6 +220,14 @@ t-28cac137 = { $r }: giữ lựa chọn đã chọn ở đây
 # tr: Sẽ tải về điện thoại khi đến PC
 t-1a3a43ed = Sẽ tải về điện thoại khi đến PC
 
+# pt: Buscando
+# tr: Đang tìm
+t-8a309708 = Đang tìm
+
+# pt: Cancelado
+# tr: Đã hủy
+t-f91dee43 = Đã hủy
+
 # pt: Celular
 # tr: Điện thoại
 t-9a05b141 = Điện thoại
@@ -228,9 +236,29 @@ t-9a05b141 = Điện thoại
 # tr: Đã đến PC: {x}
 t-1c5ae5c6 = Đã đến PC: { $x }
 
+# pt: Concluído
+# tr: Đã xong
+t-31f9c19a = Đã xong
+
+# pt: Convertendo
+# tr: Đang chuyển đổi
+t-4f836c96 = Đang chuyển đổi
+
+# pt: Enviando ao celular
+# tr: Đang gửi tới điện thoại
+t-4c109511 = Đang gửi tới điện thoại
+
+# pt: Erro
+# tr: Lỗi
+t-9c4a0999 = Lỗi
+
 # pt: Escolha mandada ao PC
 # tr: Đã gửi lựa chọn tới PC
 t-5d8a0787 = Đã gửi lựa chọn tới PC
+
+# pt: Esperando escolha
+# tr: Đang chờ bạn chọn
+t-90c6cd4f = Đang chờ bạn chọn
 
 # pt: Esperando o PC permitir
 # tr: Đang chờ PC cho phép
@@ -240,9 +268,21 @@ t-3eb7c55c = Đang chờ PC cho phép
 # tr: Chỉ còn trên PC, sẵn sàng để nghe
 t-fbd1b83c = Chỉ còn trên PC, sẵn sàng để nghe
 
+# pt: Na wishlist
+# tr: Trong danh sách mong muốn
+t-6a9ac62f = Trong danh sách mong muốn
+
 # pt: Nenhum PC pareado
 # tr: Chưa ghép nối PC nào
 t-c749f471 = Chưa ghép nối PC nào
+
+# pt: No celular
+# tr: Trên điện thoại
+t-d2d84950 = Trên điện thoại
+
+# pt: Novo
+# tr: Mới
+t-0a3c3471 = Mới
 
 # pt: Não deu para parear
 # tr: Không ghép nối được
@@ -251,6 +291,10 @@ t-48d330c9 = Không ghép nối được
 # pt: O PC tirou o acesso
 # tr: PC đã thu hồi quyền truy cập
 t-bd0e5c89 = PC đã thu hồi quyền truy cập
+
+# pt: Organizando
+# tr: Đang sắp xếp
+t-866f3edf = Đang sắp xếp
 
 # pt: PC fora do ar
 # tr: PC ngoại tuyến
@@ -272,6 +316,10 @@ t-548d1ef4 = Yêu cầu gửi tới PC: { $rotulo }
 # tr: Sẵn sàng để nghe: {x}
 t-b159e236 = Sẵn sàng để nghe: { $x }
 
+# pt: Quarentena
+# tr: Cách ly
+t-28965aed = Cách ly
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: Đang nhận trọn {album} từ PC ({n})
 t-0b276fe2 = Đang nhận trọn { $album } từ PC ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = Đang nhận trọn { $album } từ PC ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Không có kết nối: sẽ gửi khi PC trở lại
 t-02016940 = Không có kết nối: sẽ gửi khi PC trở lại
+
+# pt: Sem resultado
+# tr: Không có kết quả
+t-a7cc4e29 = Không có kết quả
+
+# pt: Verificando
+# tr: Đang kiểm tra
+t-308d185b = Đang kiểm tra
 
 # pt: o PC não respondeu
 # tr: máy tính không phản hồi

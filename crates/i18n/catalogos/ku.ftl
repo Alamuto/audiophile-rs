@@ -220,6 +220,14 @@ t-28cac137 = { $r }: bijartina vir dimîne
 # tr: Dema ku digihîje komputerê, li ser telefonê tê daxistin
 t-1a3a43ed = Dema ku digihîje komputerê, li ser telefonê tê daxistin
 
+# pt: Buscando
+# tr: Tê gerîn
+t-8a309708 = Tê gerîn
+
+# pt: Cancelado
+# tr: Hat betalkirin
+t-f91dee43 = Hat betalkirin
+
 # pt: Celular
 # tr: Telefon
 t-9a05b141 = Telefon
@@ -228,9 +236,29 @@ t-9a05b141 = Telefon
 # tr: Gihîşt PC: {x}
 t-1c5ae5c6 = Gihîşt PC: { $x }
 
+# pt: Concluído
+# tr: Qediya
+t-31f9c19a = Qediya
+
+# pt: Convertendo
+# tr: Tê veguhertin
+t-4f836c96 = Tê veguhertin
+
+# pt: Enviando ao celular
+# tr: Ji telefonê re tê şandin
+t-4c109511 = Ji telefonê re tê şandin
+
+# pt: Erro
+# tr: Çewtî
+t-9c4a0999 = Çewtî
+
 # pt: Escolha mandada ao PC
 # tr: Bijartin ji PC re hat şandin
 t-5d8a0787 = Bijartin ji PC re hat şandin
+
+# pt: Esperando escolha
+# tr: Li benda hilbijartina te ye
+t-90c6cd4f = Li benda hilbijartina te ye
 
 # pt: Esperando o PC permitir
 # tr: Li benda destûra PC tê kirin
@@ -240,9 +268,21 @@ t-3eb7c55c = Li benda destûra PC tê kirin
 # tr: Tenê li ser komputerê dimîne, ji bo guhdarîkirinê amade ye
 t-fbd1b83c = Tenê li ser komputerê dimîne, ji bo guhdarîkirinê amade ye
 
+# pt: Na wishlist
+# tr: Di lîsteya xwestekan de
+t-6a9ac62f = Di lîsteya xwestekan de
+
 # pt: Nenhum PC pareado
 # tr: Tu PC nehatiye girêdan
 t-c749f471 = Tu PC nehatiye girêdan
+
+# pt: No celular
+# tr: Li ser telefonê
+t-d2d84950 = Li ser telefonê
+
+# pt: Novo
+# tr: Nû
+t-0a3c3471 = Nû
 
 # pt: Não deu para parear
 # tr: Girêdan nebû
@@ -251,6 +291,10 @@ t-48d330c9 = Girêdan nebû
 # pt: O PC tirou o acesso
 # tr: PC gihîştin ji holê rakir
 t-bd0e5c89 = PC gihîştin ji holê rakir
+
+# pt: Organizando
+# tr: Tê rêzkirin
+t-866f3edf = Tê rêzkirin
 
 # pt: PC fora do ar
 # tr: PC ne girêdayî ye
@@ -272,6 +316,10 @@ t-548d1ef4 = Daxwaz ji PC re: { $rotulo }
 # tr: Amade ji bo guhdarîkirinê: {x}
 t-b159e236 = Amade ji bo guhdarîkirinê: { $x }
 
+# pt: Quarentena
+# tr: Karantîn
+t-28965aed = Karantîn
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: {album} bi tevahî ji PC tê wergirtin ({n})
 t-0b276fe2 = { $album } bi tevahî ji PC tê wergirtin ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = { $album } bi tevahî ji PC tê wergirtin ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Girêdan tune: dema PC vegere tê şandin
 t-02016940 = Girêdan tune: dema PC vegere tê şandin
+
+# pt: Sem resultado
+# tr: Encam tune
+t-a7cc4e29 = Encam tune
+
+# pt: Verificando
+# tr: Tê kontrolkirin
+t-308d185b = Tê kontrolkirin
 
 # pt: o PC não respondeu
 # tr: PC bersiv neda

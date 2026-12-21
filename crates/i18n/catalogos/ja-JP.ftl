@@ -220,6 +220,14 @@ t-28cac137 = { $r }: ここでの選択が維持されます
 # tr: PCに届いたら、スマホにダウンロードされます
 t-1a3a43ed = PCに届いたら、スマホにダウンロードされます
 
+# pt: Buscando
+# tr: 検索中
+t-8a309708 = 検索中
+
+# pt: Cancelado
+# tr: キャンセル済み
+t-f91dee43 = キャンセル済み
+
 # pt: Celular
 # tr: スマホ
 t-9a05b141 = スマホ
@@ -228,9 +236,29 @@ t-9a05b141 = スマホ
 # tr: PCに届きました: {x}
 t-1c5ae5c6 = PCに届きました: { $x }
 
+# pt: Concluído
+# tr: 完了
+t-31f9c19a = 完了
+
+# pt: Convertendo
+# tr: 変換中
+t-4f836c96 = 変換中
+
+# pt: Enviando ao celular
+# tr: スマホに送信中
+t-4c109511 = スマホに送信中
+
+# pt: Erro
+# tr: エラー
+t-9c4a0999 = エラー
+
 # pt: Escolha mandada ao PC
 # tr: 選択をPCに送信しました
 t-5d8a0787 = 選択をPCに送信しました
+
+# pt: Esperando escolha
+# tr: 選択待ち
+t-90c6cd4f = 選択待ち
 
 # pt: Esperando o PC permitir
 # tr: PCの許可を待っています
@@ -240,9 +268,21 @@ t-3eb7c55c = PCの許可を待っています
 # tr: PCにだけ残り、いつでも聴けます
 t-fbd1b83c = PCにだけ残り、いつでも聴けます
 
+# pt: Na wishlist
+# tr: ウィッシュリスト内
+t-6a9ac62f = ウィッシュリスト内
+
 # pt: Nenhum PC pareado
 # tr: ペアリング済みのPCはありません
 t-c749f471 = ペアリング済みのPCはありません
+
+# pt: No celular
+# tr: スマホにあり
+t-d2d84950 = スマホにあり
+
+# pt: Novo
+# tr: 新規
+t-0a3c3471 = 新規
 
 # pt: Não deu para parear
 # tr: ペアリングできませんでした
@@ -251,6 +291,10 @@ t-48d330c9 = ペアリングできませんでした
 # pt: O PC tirou o acesso
 # tr: PCがアクセスを取り消しました
 t-bd0e5c89 = PCがアクセスを取り消しました
+
+# pt: Organizando
+# tr: 整理中
+t-866f3edf = 整理中
 
 # pt: PC fora do ar
 # tr: PCがオフラインです
@@ -272,6 +316,10 @@ t-548d1ef4 = PCにリクエスト: { $rotulo }
 # tr: 聴く準備ができました: {x}
 t-b159e236 = 聴く準備ができました: { $x }
 
+# pt: Quarentena
+# tr: 隔離
+t-28965aed = 隔離
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: {album} を PC からまるごと受信中（{n}）
 t-0b276fe2 = { $album } を PC からまるごと受信中（{ $n }）
@@ -279,6 +327,14 @@ t-0b276fe2 = { $album } を PC からまるごと受信中（{ $n }）
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 接続なし: PCが戻ったら送信されます
 t-02016940 = 接続なし: PCが戻ったら送信されます
+
+# pt: Sem resultado
+# tr: 結果なし
+t-a7cc4e29 = 結果なし
+
+# pt: Verificando
+# tr: 確認中
+t-308d185b = 確認中
 
 # pt: o PC não respondeu
 # tr: PCが応答しません

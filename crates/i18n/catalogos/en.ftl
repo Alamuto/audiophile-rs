@@ -217,6 +217,14 @@ t-28cac137 = { $r }: your choice here stays
 # tr: Downloads to the phone when it reaches the PC
 t-1a3a43ed = Downloads to the phone when it reaches the PC
 
+# pt: Buscando
+# tr: Searching
+t-8a309708 = Searching
+
+# pt: Cancelado
+# tr: Canceled
+t-f91dee43 = Canceled
+
 # pt: Celular
 # tr: Phone
 t-9a05b141 = Phone
@@ -225,9 +233,29 @@ t-9a05b141 = Phone
 # tr: Arrived on the PC: {x}
 t-1c5ae5c6 = Arrived on the PC: { $x }
 
+# pt: Concluído
+# tr: Completed
+t-31f9c19a = Completed
+
+# pt: Convertendo
+# tr: Converting
+t-4f836c96 = Converting
+
+# pt: Enviando ao celular
+# tr: Sending to phone
+t-4c109511 = Sending to phone
+
+# pt: Erro
+# tr: Error
+t-9c4a0999 = Error
+
 # pt: Escolha mandada ao PC
 # tr: Choice sent to the PC
 t-5d8a0787 = Choice sent to the PC
+
+# pt: Esperando escolha
+# tr: Waiting for your choice
+t-90c6cd4f = Waiting for your choice
 
 # pt: Esperando o PC permitir
 # tr: Waiting for the PC to allow it
@@ -237,9 +265,21 @@ t-3eb7c55c = Waiting for the PC to allow it
 # tr: Stays only on the PC, ready to listen
 t-fbd1b83c = Stays only on the PC, ready to listen
 
+# pt: Na wishlist
+# tr: On the wishlist
+t-6a9ac62f = On the wishlist
+
 # pt: Nenhum PC pareado
 # tr: No PC paired
 t-c749f471 = No PC paired
+
+# pt: No celular
+# tr: On the phone
+t-d2d84950 = On the phone
+
+# pt: Novo
+# tr: New
+t-0a3c3471 = New
 
 # pt: Não deu para parear
 # tr: Couldn't pair
@@ -248,6 +288,10 @@ t-48d330c9 = Couldn't pair
 # pt: O PC tirou o acesso
 # tr: The PC removed access
 t-bd0e5c89 = The PC removed access
+
+# pt: Organizando
+# tr: Organizing
+t-866f3edf = Organizing
 
 # pt: PC fora do ar
 # tr: PC offline
@@ -269,6 +313,10 @@ t-548d1ef4 = Request sent to the PC: { $rotulo }
 # tr: Ready to listen: {x}
 t-b159e236 = Ready to listen: { $x }
 
+# pt: Quarentena
+# tr: Quarantine
+t-28965aed = Quarantine
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: Receiving all of {album} from the PC ({n})
 t-0b276fe2 = Receiving all of { $album } from the PC ({ $n })
@@ -276,6 +324,14 @@ t-0b276fe2 = Receiving all of { $album } from the PC ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: No connection: it goes when the PC is back
 t-02016940 = No connection: it goes when the PC is back
+
+# pt: Sem resultado
+# tr: No results
+t-a7cc4e29 = No results
+
+# pt: Verificando
+# tr: Checking
+t-308d185b = Checking
 
 # pt: o PC não respondeu
 # tr: the PC didn't answer

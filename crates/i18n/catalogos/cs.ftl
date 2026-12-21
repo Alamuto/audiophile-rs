@@ -220,6 +220,14 @@ t-28cac137 = { $r }: platí volba provedená tady
 # tr: Stáhne se do telefonu, až dorazí do PC
 t-1a3a43ed = Stáhne se do telefonu, až dorazí do PC
 
+# pt: Buscando
+# tr: Hledá se
+t-8a309708 = Hledá se
+
+# pt: Cancelado
+# tr: Zrušeno
+t-f91dee43 = Zrušeno
+
 # pt: Celular
 # tr: Telefon
 t-9a05b141 = Telefon
@@ -228,9 +236,29 @@ t-9a05b141 = Telefon
 # tr: Dorazilo do PC: {x}
 t-1c5ae5c6 = Dorazilo do PC: { $x }
 
+# pt: Concluído
+# tr: Dokončeno
+t-31f9c19a = Dokončeno
+
+# pt: Convertendo
+# tr: Převádí se
+t-4f836c96 = Převádí se
+
+# pt: Enviando ao celular
+# tr: Odesílá se do telefonu
+t-4c109511 = Odesílá se do telefonu
+
+# pt: Erro
+# tr: Chyba
+t-9c4a0999 = Chyba
+
 # pt: Escolha mandada ao PC
 # tr: Volba odeslána do PC
 t-5d8a0787 = Volba odeslána do PC
+
+# pt: Esperando escolha
+# tr: Čeká na tvůj výběr
+t-90c6cd4f = Čeká na tvůj výběr
 
 # pt: Esperando o PC permitir
 # tr: Čeká se, až to PC povolí
@@ -240,9 +268,21 @@ t-3eb7c55c = Čeká se, až to PC povolí
 # tr: Zůstává jen v PC, připraveno k poslechu
 t-fbd1b83c = Zůstává jen v PC, připraveno k poslechu
 
+# pt: Na wishlist
+# tr: Na seznamu přání
+t-6a9ac62f = Na seznamu přání
+
 # pt: Nenhum PC pareado
 # tr: Žádné spárované PC
 t-c749f471 = Žádné spárované PC
+
+# pt: No celular
+# tr: V telefonu
+t-d2d84950 = V telefonu
+
+# pt: Novo
+# tr: Nové
+t-0a3c3471 = Nové
 
 # pt: Não deu para parear
 # tr: Nepodařilo se spárovat
@@ -251,6 +291,10 @@ t-48d330c9 = Nepodařilo se spárovat
 # pt: O PC tirou o acesso
 # tr: PC odebralo přístup
 t-bd0e5c89 = PC odebralo přístup
+
+# pt: Organizando
+# tr: Třídí se
+t-866f3edf = Třídí se
 
 # pt: PC fora do ar
 # tr: PC je offline
@@ -272,6 +316,10 @@ t-548d1ef4 = Požadavek pro PC: { $rotulo }
 # tr: Připraveno k poslechu: {x}
 t-b159e236 = Připraveno k poslechu: { $x }
 
+# pt: Quarentena
+# tr: Karanténa
+t-28965aed = Karanténa
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: Přijímám celé {album} z PC ({n})
 t-0b276fe2 = Přijímám celé { $album } z PC ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = Přijímám celé { $album } z PC ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Bez připojení: odešle se, až bude PC zpět
 t-02016940 = Bez připojení: odešle se, až bude PC zpět
+
+# pt: Sem resultado
+# tr: Žádné výsledky
+t-a7cc4e29 = Žádné výsledky
+
+# pt: Verificando
+# tr: Kontroluje se
+t-308d185b = Kontroluje se
 
 # pt: o PC não respondeu
 # tr: počítač neodpověděl

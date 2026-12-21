@@ -220,6 +220,14 @@ t-28cac137 = { $r }: burada yaptığınız seçim kalır
 # tr: Bilgisayara ulaştığında telefona indirilecek
 t-1a3a43ed = Bilgisayara ulaştığında telefona indirilecek
 
+# pt: Buscando
+# tr: Aranıyor
+t-8a309708 = Aranıyor
+
+# pt: Cancelado
+# tr: İptal edildi
+t-f91dee43 = İptal edildi
+
 # pt: Celular
 # tr: Telefon
 t-9a05b141 = Telefon
@@ -228,9 +236,29 @@ t-9a05b141 = Telefon
 # tr: PC'ye ulaştı: {x}
 t-1c5ae5c6 = PC'ye ulaştı: { $x }
 
+# pt: Concluído
+# tr: Tamamlandı
+t-31f9c19a = Tamamlandı
+
+# pt: Convertendo
+# tr: Dönüştürülüyor
+t-4f836c96 = Dönüştürülüyor
+
+# pt: Enviando ao celular
+# tr: Telefona gönderiliyor
+t-4c109511 = Telefona gönderiliyor
+
+# pt: Erro
+# tr: Hata
+t-9c4a0999 = Hata
+
 # pt: Escolha mandada ao PC
 # tr: Seçim PC'ye gönderildi
 t-5d8a0787 = Seçim PC'ye gönderildi
+
+# pt: Esperando escolha
+# tr: Seçimini bekliyor
+t-90c6cd4f = Seçimini bekliyor
 
 # pt: Esperando o PC permitir
 # tr: PC'nin izin vermesi bekleniyor
@@ -240,9 +268,21 @@ t-3eb7c55c = PC'nin izin vermesi bekleniyor
 # tr: Yalnızca bilgisayarda kalır, dinlemeye hazır
 t-fbd1b83c = Yalnızca bilgisayarda kalır, dinlemeye hazır
 
+# pt: Na wishlist
+# tr: İstek listesinde
+t-6a9ac62f = İstek listesinde
+
 # pt: Nenhum PC pareado
 # tr: Eşleşmiş PC yok
 t-c749f471 = Eşleşmiş PC yok
+
+# pt: No celular
+# tr: Telefonda
+t-d2d84950 = Telefonda
+
+# pt: Novo
+# tr: Yeni
+t-0a3c3471 = Yeni
 
 # pt: Não deu para parear
 # tr: Eşleştirilemedi
@@ -251,6 +291,10 @@ t-48d330c9 = Eşleştirilemedi
 # pt: O PC tirou o acesso
 # tr: PC erişimi kaldırdı
 t-bd0e5c89 = PC erişimi kaldırdı
+
+# pt: Organizando
+# tr: Düzenleniyor
+t-866f3edf = Düzenleniyor
 
 # pt: PC fora do ar
 # tr: PC çevrimdışı
@@ -272,6 +316,10 @@ t-548d1ef4 = PC'ye istek: { $rotulo }
 # tr: Dinlemeye hazır: {x}
 t-b159e236 = Dinlemeye hazır: { $x }
 
+# pt: Quarentena
+# tr: Karantina
+t-28965aed = Karantina
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: {album} bilgisayardan tamamen alınıyor ({n})
 t-0b276fe2 = { $album } bilgisayardan tamamen alınıyor ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = { $album } bilgisayardan tamamen alınıyor ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Bağlantı yok: PC dönünce gönderilir
 t-02016940 = Bağlantı yok: PC dönünce gönderilir
+
+# pt: Sem resultado
+# tr: Sonuç yok
+t-a7cc4e29 = Sonuç yok
+
+# pt: Verificando
+# tr: Denetleniyor
+t-308d185b = Denetleniyor
 
 # pt: o PC não respondeu
 # tr: bilgisayar yanıt vermedi

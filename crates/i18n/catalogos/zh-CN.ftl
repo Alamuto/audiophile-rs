@@ -220,6 +220,14 @@ t-28cac137 = { $r }：保留此处所做的选择
 # tr: 电脑上有了内容后会下载到手机
 t-1a3a43ed = 电脑上有了内容后会下载到手机
 
+# pt: Buscando
+# tr: 正在搜索
+t-8a309708 = 正在搜索
+
+# pt: Cancelado
+# tr: 已取消
+t-f91dee43 = 已取消
+
 # pt: Celular
 # tr: 手机
 t-9a05b141 = 手机
@@ -228,9 +236,29 @@ t-9a05b141 = 手机
 # tr: 已到达电脑：{x}
 t-1c5ae5c6 = 已到达电脑：{ $x }
 
+# pt: Concluído
+# tr: 已完成
+t-31f9c19a = 已完成
+
+# pt: Convertendo
+# tr: 正在转换
+t-4f836c96 = 正在转换
+
+# pt: Enviando ao celular
+# tr: 正在发送到手机
+t-4c109511 = 正在发送到手机
+
+# pt: Erro
+# tr: 错误
+t-9c4a0999 = 错误
+
 # pt: Escolha mandada ao PC
 # tr: 选择已发送到电脑
 t-5d8a0787 = 选择已发送到电脑
+
+# pt: Esperando escolha
+# tr: 等待你选择
+t-90c6cd4f = 等待你选择
 
 # pt: Esperando o PC permitir
 # tr: 正在等待电脑授权
@@ -240,9 +268,21 @@ t-3eb7c55c = 正在等待电脑授权
 # tr: 仅保留在电脑上，随时可听
 t-fbd1b83c = 仅保留在电脑上，随时可听
 
+# pt: Na wishlist
+# tr: 在愿望单中
+t-6a9ac62f = 在愿望单中
+
 # pt: Nenhum PC pareado
 # tr: 没有已配对的电脑
 t-c749f471 = 没有已配对的电脑
+
+# pt: No celular
+# tr: 在手机上
+t-d2d84950 = 在手机上
+
+# pt: Novo
+# tr: 新建
+t-0a3c3471 = 新建
 
 # pt: Não deu para parear
 # tr: 无法配对
@@ -251,6 +291,10 @@ t-48d330c9 = 无法配对
 # pt: O PC tirou o acesso
 # tr: 电脑已撤销访问权限
 t-bd0e5c89 = 电脑已撤销访问权限
+
+# pt: Organizando
+# tr: 正在整理
+t-866f3edf = 正在整理
 
 # pt: PC fora do ar
 # tr: 电脑不在线
@@ -272,6 +316,10 @@ t-548d1ef4 = 已向电脑发出请求：{ $rotulo }
 # tr: 可以收听：{x}
 t-b159e236 = 可以收听：{ $x }
 
+# pt: Quarentena
+# tr: 隔离
+t-28965aed = 隔离
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: 正在从电脑接收完整的 {album}（{n}）
 t-0b276fe2 = 正在从电脑接收完整的 { $album }（{ $n }）
@@ -279,6 +327,14 @@ t-0b276fe2 = 正在从电脑接收完整的 { $album }（{ $n }）
 # pt: Sem conexão: vai quando o PC voltar
 # tr: 无连接：电脑恢复后会发送
 t-02016940 = 无连接：电脑恢复后会发送
+
+# pt: Sem resultado
+# tr: 没有结果
+t-a7cc4e29 = 没有结果
+
+# pt: Verificando
+# tr: 正在检查
+t-308d185b = 正在检查
 
 # pt: o PC não respondeu
 # tr: 电脑没有响应

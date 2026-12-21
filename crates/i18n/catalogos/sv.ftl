@@ -220,6 +220,14 @@ t-28cac137 = { $r }: ditt val här behålls
 # tr: Hämtas till telefonen när den når datorn
 t-1a3a43ed = Hämtas till telefonen när den når datorn
 
+# pt: Buscando
+# tr: Söker
+t-8a309708 = Söker
+
+# pt: Cancelado
+# tr: Avbruten
+t-f91dee43 = Avbruten
+
 # pt: Celular
 # tr: Mobil
 t-9a05b141 = Mobil
@@ -228,9 +236,29 @@ t-9a05b141 = Mobil
 # tr: Kom fram till PC:n: {x}
 t-1c5ae5c6 = Kom fram till PC:n: { $x }
 
+# pt: Concluído
+# tr: Klar
+t-31f9c19a = Klar
+
+# pt: Convertendo
+# tr: Konverterar
+t-4f836c96 = Konverterar
+
+# pt: Enviando ao celular
+# tr: Skickar till telefonen
+t-4c109511 = Skickar till telefonen
+
+# pt: Erro
+# tr: Fel
+t-9c4a0999 = Fel
+
 # pt: Escolha mandada ao PC
 # tr: Valet skickades till PC:n
 t-5d8a0787 = Valet skickades till PC:n
+
+# pt: Esperando escolha
+# tr: Väntar på ditt val
+t-90c6cd4f = Väntar på ditt val
 
 # pt: Esperando o PC permitir
 # tr: Väntar på att PC:n ska tillåta det
@@ -240,9 +268,21 @@ t-3eb7c55c = Väntar på att PC:n ska tillåta det
 # tr: Ligger bara på datorn, redo att lyssnas på
 t-fbd1b83c = Ligger bara på datorn, redo att lyssnas på
 
+# pt: Na wishlist
+# tr: På önskelistan
+t-6a9ac62f = På önskelistan
+
 # pt: Nenhum PC pareado
 # tr: Ingen PC ihopparad
 t-c749f471 = Ingen PC ihopparad
+
+# pt: No celular
+# tr: I telefonen
+t-d2d84950 = I telefonen
+
+# pt: Novo
+# tr: Ny
+t-0a3c3471 = Ny
 
 # pt: Não deu para parear
 # tr: Det gick inte att para ihop
@@ -251,6 +291,10 @@ t-48d330c9 = Det gick inte att para ihop
 # pt: O PC tirou o acesso
 # tr: PC:n tog bort åtkomsten
 t-bd0e5c89 = PC:n tog bort åtkomsten
+
+# pt: Organizando
+# tr: Sorterar
+t-866f3edf = Sorterar
 
 # pt: PC fora do ar
 # tr: PC:n är offline
@@ -272,6 +316,10 @@ t-548d1ef4 = Begäran till PC:n: { $rotulo }
 # tr: Redo att lyssnas på: {x}
 t-b159e236 = Redo att lyssnas på: { $x }
 
+# pt: Quarentena
+# tr: Karantän
+t-28965aed = Karantän
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: Tar emot hela {album} från datorn ({n})
 t-0b276fe2 = Tar emot hela { $album } från datorn ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = Tar emot hela { $album } från datorn ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Ingen anslutning: skickas när PC:n är tillbaka
 t-02016940 = Ingen anslutning: skickas när PC:n är tillbaka
+
+# pt: Sem resultado
+# tr: Inga resultat
+t-a7cc4e29 = Inga resultat
+
+# pt: Verificando
+# tr: Kontrollerar
+t-308d185b = Kontrollerar
 
 # pt: o PC não respondeu
 # tr: datorn svarade inte

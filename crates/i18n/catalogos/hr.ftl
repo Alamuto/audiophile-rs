@@ -220,6 +220,14 @@ t-28cac137 = { $r }: ostaje izbor napravljen ovdje
 # tr: Preuzet će se na telefon kad stigne na PC
 t-1a3a43ed = Preuzet će se na telefon kad stigne na PC
 
+# pt: Buscando
+# tr: Traženje
+t-8a309708 = Traženje
+
+# pt: Cancelado
+# tr: Otkazano
+t-f91dee43 = Otkazano
+
 # pt: Celular
 # tr: Telefon
 t-9a05b141 = Telefon
@@ -228,9 +236,29 @@ t-9a05b141 = Telefon
 # tr: Stiglo na PC: {x}
 t-1c5ae5c6 = Stiglo na PC: { $x }
 
+# pt: Concluído
+# tr: Dovršeno
+t-31f9c19a = Dovršeno
+
+# pt: Convertendo
+# tr: Pretvaranje
+t-4f836c96 = Pretvaranje
+
+# pt: Enviando ao celular
+# tr: Slanje na telefon
+t-4c109511 = Slanje na telefon
+
+# pt: Erro
+# tr: Greška
+t-9c4a0999 = Greška
+
 # pt: Escolha mandada ao PC
 # tr: Izbor poslan na PC
 t-5d8a0787 = Izbor poslan na PC
+
+# pt: Esperando escolha
+# tr: Čeka tvoj odabir
+t-90c6cd4f = Čeka tvoj odabir
 
 # pt: Esperando o PC permitir
 # tr: Čeka se da PC dopusti
@@ -240,9 +268,21 @@ t-3eb7c55c = Čeka se da PC dopusti
 # tr: Ostaje samo na PC-u, spremno za slušanje
 t-fbd1b83c = Ostaje samo na PC-u, spremno za slušanje
 
+# pt: Na wishlist
+# tr: Na popisu želja
+t-6a9ac62f = Na popisu želja
+
 # pt: Nenhum PC pareado
 # tr: Nema uparenog PC-ja
 t-c749f471 = Nema uparenog PC-ja
+
+# pt: No celular
+# tr: Na telefonu
+t-d2d84950 = Na telefonu
+
+# pt: Novo
+# tr: Novo
+t-0a3c3471 = Novo
 
 # pt: Não deu para parear
 # tr: Uparivanje nije uspjelo
@@ -251,6 +291,10 @@ t-48d330c9 = Uparivanje nije uspjelo
 # pt: O PC tirou o acesso
 # tr: PC je ukinuo pristup
 t-bd0e5c89 = PC je ukinuo pristup
+
+# pt: Organizando
+# tr: Razvrstavanje
+t-866f3edf = Razvrstavanje
 
 # pt: PC fora do ar
 # tr: PC nije dostupan
@@ -272,6 +316,10 @@ t-548d1ef4 = Zahtjev poslan na PC: { $rotulo }
 # tr: Spremno za slušanje: {x}
 t-b159e236 = Spremno za slušanje: { $x }
 
+# pt: Quarentena
+# tr: Karantena
+t-28965aed = Karantena
+
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: Primam cijeli {album} s računala ({n})
 t-0b276fe2 = Primam cijeli { $album } s računala ({ $n })
@@ -279,6 +327,14 @@ t-0b276fe2 = Primam cijeli { $album } s računala ({ $n })
 # pt: Sem conexão: vai quando o PC voltar
 # tr: Nema veze: šalje se kad se PC vrati
 t-02016940 = Nema veze: šalje se kad se PC vrati
+
+# pt: Sem resultado
+# tr: Nema rezultata
+t-a7cc4e29 = Nema rezultata
+
+# pt: Verificando
+# tr: Provjera
+t-308d185b = Provjera
 
 # pt: o PC não respondeu
 # tr: računalo nije odgovorilo
