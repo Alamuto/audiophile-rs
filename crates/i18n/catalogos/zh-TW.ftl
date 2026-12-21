@@ -11577,10 +11577,6 @@ t-c92e617b = 請複製「Application ID」並貼到這裡。這台電腦上必�
 # tr: 請複製「User token」並貼到這裡。
 t-b06a6757 = 請複製「User token」並貼到這裡。
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · 僅限有 MusicBrainz ID 的專輯
-t-a1c2b5c1 = Cover Art Archive · 僅限有 MusicBrainz ID 的專輯
-
 # pt: Criar chave
 # tr: 建立金鑰
 t-e2c66f83 = 建立金鑰

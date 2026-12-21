@@ -11577,10 +11577,6 @@ t-c92e617b = Скопируйте «Application ID» и вставьте сюд�
 # tr: Скопируйте «User token» и вставьте сюда.
 t-b06a6757 = Скопируйте «User token» и вставьте сюда.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · только альбомы с ID MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · только альбомы с ID MusicBrainz
-
 # pt: Criar chave
 # tr: Создать ключ
 t-e2c66f83 = Создать ключ

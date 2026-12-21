@@ -11577,10 +11577,6 @@ t-c92e617b = “Application ID”를 복사해 여기에 붙여넣으세요. 이
 # tr: “User token”을 복사해 여기에 붙여넣으세요.
 t-b06a6757 = “User token”을 복사해 여기에 붙여넣으세요.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · MusicBrainz ID가 있는 앨범만
-t-a1c2b5c1 = Cover Art Archive · MusicBrainz ID가 있는 앨범만
-
 # pt: Criar chave
 # tr: 키 만들기
 t-e2c66f83 = 키 만들기

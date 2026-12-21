@@ -11577,10 +11577,6 @@ t-c92e617b = Kopirajte “Application ID” i zalijepite ovdje. Discord mora bit
 # tr: Kopirajte “User token” i zalijepite ovdje.
 t-b06a6757 = Kopirajte “User token” i zalijepite ovdje.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · samo albumi s MusicBrainz ID-jem
-t-a1c2b5c1 = Cover Art Archive · samo albumi s MusicBrainz ID-jem
-
 # pt: Criar chave
 # tr: Stvori ključ
 t-e2c66f83 = Stvori ključ

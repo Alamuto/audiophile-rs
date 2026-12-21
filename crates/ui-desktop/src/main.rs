@@ -50,6 +50,7 @@ mod fila_ui;
 mod guia_ui;
 mod historia_ui;
 mod ilhas;
+mod imagens_ui;
 mod inicio_ui;
 mod instalar_ui;
 mod instancia;

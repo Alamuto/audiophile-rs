@@ -11577,10 +11577,6 @@ t-c92e617b = העתיקו את ה-“Application ID” והדביקו כאן. Di
 # tr: העתיקו את ה-“User token” והדביקו כאן.
 t-b06a6757 = העתיקו את ה-“User token” והדביקו כאן.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · רק אלבומים עם מזהה MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · רק אלבומים עם מזהה MusicBrainz
-
 # pt: Criar chave
 # tr: יצירת מפתח
 t-e2c66f83 = יצירת מפתח

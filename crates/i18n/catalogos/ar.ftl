@@ -11577,10 +11577,6 @@ t-c92e617b = انسخ «Application ID» والصقه هنا. يجب أن يكو
 # tr: انسخ «User token» والصقه هنا.
 t-b06a6757 = انسخ «User token» والصقه هنا.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · الألبومات التي لها معرّف MusicBrainz فقط
-t-a1c2b5c1 = Cover Art Archive · الألبومات التي لها معرّف MusicBrainz فقط
-
 # pt: Criar chave
 # tr: إنشاء مفتاح
 t-e2c66f83 = إنشاء مفتاح

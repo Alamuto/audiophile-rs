@@ -11577,10 +11577,6 @@ t-c92e617b = “Application ID” kopî bike û li vir bilîze. Divê Discord li
 # tr: “User token” kopî bike û li vir bilîze.
 t-b06a6757 = “User token” kopî bike û li vir bilîze.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · tenê albûmên bi ID ya MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · tenê albûmên bi ID ya MusicBrainz
-
 # pt: Criar chave
 # tr: Mifte çêke
 t-e2c66f83 = Mifte çêke

@@ -11577,10 +11577,6 @@ t-c92e617b = «Application ID» را کپی کنید و اینجا بچسبان�
 # tr: «User token» را کپی کنید و اینجا بچسبانید.
 t-b06a6757 = «User token» را کپی کنید و اینجا بچسبانید.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · فقط آلبوم‌های دارای شناسه MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · فقط آلبوم‌های دارای شناسه MusicBrainz
-
 # pt: Criar chave
 # tr: ساخت کلید
 t-e2c66f83 = ساخت کلید

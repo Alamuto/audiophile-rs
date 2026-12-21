@@ -11577,10 +11577,6 @@ t-c92e617b = 复制“Application ID”并粘贴到这里。这台电脑上需�
 # tr: 复制“User token”并粘贴到这里。
 t-b06a6757 = 复制“User token”并粘贴到这里。
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · 仅限有 MusicBrainz ID 的专辑
-t-a1c2b5c1 = Cover Art Archive · 仅限有 MusicBrainz ID 的专辑
-
 # pt: Criar chave
 # tr: 创建密钥
 t-e2c66f83 = 创建密钥

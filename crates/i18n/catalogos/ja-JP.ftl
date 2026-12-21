@@ -11577,10 +11577,6 @@ t-c92e617b = 「Application ID」をコピーしてここに貼り付けてく�
 # tr: 「User token」をコピーしてここに貼り付けてください。
 t-b06a6757 = 「User token」をコピーしてここに貼り付けてください。
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · MusicBrainz IDのあるアルバムのみ
-t-a1c2b5c1 = Cover Art Archive · MusicBrainz IDのあるアルバムのみ
-
 # pt: Criar chave
 # tr: キーを作成
 t-e2c66f83 = キーを作成

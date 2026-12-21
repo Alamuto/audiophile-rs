@@ -996,11 +996,18 @@ impl Casca {
                 .gap(px(12.0))
                 .pt(px(50.0))
                 .child(Self::com_esteira(
-                    div()
-                        .id("alb_capa")
-                        .rounded(px(t().raio.large))
-                        .shadow(sombra(4, self.escuro()))
-                        .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)),
+                    Self::com_trocar(
+                        div()
+                            .id("alb_capa")
+                            .rounded(px(t().raio.large))
+                            .shadow(sombra(4, self.escuro()))
+                            .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)),
+                        "alb_capa_g",
+                        tr!("Trocar capa"),
+                        crate::imagens_ui::AcaoImagens::Capa(ai),
+                        v,
+                        cx,
+                    ),
                     Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
                     cx,
                 ))
@@ -1040,11 +1047,18 @@ impl Casca {
             .items_end()
             .gap(px(28.0))
             .child(Self::com_esteira(
-                div()
-                    .id("alb_capa2")
-                    .rounded(px(t().raio.large))
-                    .shadow(sombra(4, self.escuro()))
-                    .child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)),
+                Self::com_trocar(
+                    div()
+                        .id("alb_capa2")
+                        .rounded(px(t().raio.large))
+                        .shadow(sombra(4, self.escuro()))
+                        .child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)),
+                    "alb_capa2_g",
+                    tr!("Trocar capa"),
+                    crate::imagens_ui::AcaoImagens::Capa(ai),
+                    v,
+                    cx,
+                ),
                 Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
                 cx,
             ))

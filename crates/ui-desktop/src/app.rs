@@ -373,6 +373,8 @@ pub enum Acao {
     Editor(crate::editor_ui::AcaoEditor),
     Downloads(crate::downloads_ui::AcaoDownloads),
     Nomes(crate::nomes_ui::AcaoNomes),
+    /// trocar a capa de um álbum ou a foto de um artista
+    Imagens(crate::imagens_ui::AcaoImagens),
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
     Catalogo(crate::catalogo_ui::AcaoCatalogo),
     LetraDeNovo(String),
@@ -490,6 +492,7 @@ pub struct Casca {
     pub verificador: crate::verificador_ui::VerificadorUi,
     pub procurar: crate::procurar_ui::ProcurarUi,
     pub editor: Option<crate::editor_ui::EditorTags>,
+    pub imagens: Option<crate::imagens_ui::EditorImagens>,
     pub downloads_ui: crate::downloads_ui::DownloadsUi,
     pub nomes_ui: crate::nomes_ui::NomesUi,
     pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
@@ -989,6 +992,7 @@ impl Casca {
             verificador: Default::default(),
             procurar,
             editor: None,
+            imagens: None,
             downloads_ui: Default::default(),
             nomes_ui: Default::default(),
             repetidas_ui: Default::default(),
@@ -1693,6 +1697,7 @@ impl Casca {
             Acao::LetraNoArquivo(c) => self.letra_no_arquivo(c, cx),
             Acao::Downloads(a) => self.executar_downloads(a, window, cx),
             Acao::Nomes(a) => self.executar_nomes(a, window, cx),
+            Acao::Imagens(a) => self.executar_imagens(a, cx),
             Acao::Editor(a) => self.executar_editor(a, window, cx),
             Acao::Verificador(a) => self.executar_verificador(a, window, cx),
             Acao::Procurar(crate::procurar_ui::AcaoProcurar::Instalar) => {

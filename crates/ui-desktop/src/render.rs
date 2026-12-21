@@ -33,6 +33,7 @@ mod estatisticas;
 mod esteira;
 mod feedback;
 mod guia;
+mod imagens;
 mod inicio;
 mod lateral;
 mod mini;

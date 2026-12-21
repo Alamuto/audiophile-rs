@@ -428,7 +428,7 @@ impl Casca {
             "op_capas",
             "disc-3",
             tr!("Capas que faltam"),
-            tr!("Cover Art Archive · só álbuns com ID do MusicBrainz").into(),
+            tr!("Cover Art Archive · quando as músicas não trazem a capa certa").into(),
             Opcao::Capas,
             true,
             v,

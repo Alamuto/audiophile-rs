@@ -69,7 +69,8 @@ class Colecao(val info: ColecaoInfo, recentesCaminhos: List<String>) {
     val amadas: List<Int> by lazy { info.faixas.indices.filter { info.faixas[it].amada } }
     val duracaoTotalMs: Long by lazy { info.faixas.sumOf { it.duracaoMs.toLong() } }
 
-    fun capaDoArtista(a: ArtistaInfo): String? = a.albuns.firstNotNullOfOrNull { info.albuns[it.toInt()].capa }
+    /** A foto que o PC mandou; sem ela, a capa do primeiro álbum. */
+    fun capaDoArtista(a: ArtistaInfo): String? = a.foto ?: a.albuns.firstNotNullOfOrNull { info.albuns[it.toInt()].capa }
 
     /**
      * Ordena faixas por uma das ordens das configurações (album_songs_sort, artist_songs_sort,

@@ -552,6 +552,22 @@ impl Casca {
                 .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-900.0)));
             return;
         }
+        // `trocar_capa:TÍTULO` e `trocar_foto:NOME`: o diálogo, sobre a página do álbum ou do artista
+        if let Some((qual, nome)) = qual.split_once(':').filter(|x| x.0.starts_with("trocar_")) {
+            use crate::imagens_ui::AcaoImagens;
+            if qual == "trocar_foto" {
+                self.executar(&Acao::AbrirArtistaDoNome(nome.to_owned()), window, cx);
+                self.executar(&Acao::Imagens(AcaoImagens::Foto(nome.to_owned())), window, cx);
+            } else if let Some(ai) = self
+                .colecao
+                .as_ref()
+                .and_then(|c| c.albuns.iter().position(|a| a.titulo == nome))
+            {
+                self.executar(&Acao::AbrirAlbum(ai), window, cx);
+                self.executar(&Acao::Imagens(AcaoImagens::Capa(ai)), window, cx);
+            }
+            return;
+        }
         // `nomes`: o diálogo de pastas e nomes; `nomes:MODELO` com um modelo digitado
         if qual == "nomes" || qual.starts_with("nomes:") {
             use crate::nomes_ui::AcaoNomes;
@@ -2646,6 +2662,7 @@ impl Casca {
             Dialogo::PlanoDownloads => (560.0, self.dialogo_plano_downloads(v, cx)),
             Dialogo::Nomes => (640.0, self.dialogo_nomes(v, cx)),
             Dialogo::Editar => (720.0, self.dialogo_editar(v, altura, cx)),
+            Dialogo::Imagens => (660.0, div().child(self.dialogo_imagens(v, altura, cx))),
             Dialogo::Fazer {
                 icone,
                 titulo,

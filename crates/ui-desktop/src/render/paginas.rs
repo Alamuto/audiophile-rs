@@ -236,13 +236,20 @@ impl Casca {
             .items_center()
             .gap(px(24.0))
             .child(Self::com_esteira(
-                div()
-                    .id("art_foto")
-                    .size(px(128.0))
-                    .flex_none()
-                    .rounded_full()
-                    .shadow(sombra(3, self.escuro()))
-                    .child(self.avatar_grande(&a.nome, 128.0)),
+                Self::com_trocar(
+                    div()
+                        .id("art_foto")
+                        .size(px(128.0))
+                        .flex_none()
+                        .rounded_full()
+                        .shadow(sombra(3, self.escuro()))
+                        .child(self.avatar_grande(&a.nome, 128.0)),
+                    "art_foto_g",
+                    tr!("Trocar foto"),
+                    crate::imagens_ui::AcaoImagens::Foto(a.nome.clone()),
+                    v,
+                    cx,
+                ),
                 Some(crate::esteira_ui::AlvoEsteira::Artista(a.nome.clone())),
                 cx,
             ))

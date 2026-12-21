@@ -11577,10 +11577,6 @@ t-c92e617b = Αντιγράψτε το «Application ID» και επικολλ�
 # tr: Αντιγράψτε το «User token» και επικολλήστε το εδώ.
 t-b06a6757 = Αντιγράψτε το «User token» και επικολλήστε το εδώ.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · μόνο άλμπουμ με ID του MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · μόνο άλμπουμ με ID του MusicBrainz
-
 # pt: Criar chave
 # tr: Δημιουργία κλειδιού
 t-e2c66f83 = Δημιουργία κλειδιού

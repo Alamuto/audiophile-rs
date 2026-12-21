@@ -214,6 +214,8 @@ pub enum Dialogo {
     },
     /// O editor de informações (o estado fica em `Casca::editor`).
     Editar,
+    /// trocar capa ou foto (em `Casca::imagens`)
+    Imagens,
     /// Hora marcada e o que fazer quando a fila de downloads acabar.
     PlanoDownloads,
     /// Pastas e nomes do que chega.
@@ -695,6 +697,9 @@ impl Casca {
         {
             e.cancelar.store(true, std::sync::atomic::Ordering::Relaxed);
         }
+        if let Some(e) = &self.imagens {
+            e.cancelar.store(true, std::sync::atomic::Ordering::Relaxed);
+        }
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
         if self.reduzido {
@@ -829,6 +834,7 @@ impl Casca {
                 self.fazer_confirmado(&acao);
             }
             Some(Dialogo::Editar) => self.editor_salvar(window, cx),
+            Some(Dialogo::Imagens) => self.executar_imagens(&crate::imagens_ui::AcaoImagens::Usar, cx),
             Some(Dialogo::PlanoDownloads) => self.downloads_confirmar_plano(window, cx),
             Some(Dialogo::Nomes) => self.nomes_confirmar(window, cx),
             Some(Dialogo::Fazer { acao, .. }) => {

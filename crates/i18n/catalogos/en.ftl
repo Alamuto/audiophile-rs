@@ -6429,6 +6429,18 @@ t-b1116115 = You already have a plugin that downloads music. Soulseek is optiona
 # tr: It's a network where people swap their own collections. There's no central catalog: each result is a file on someone's computer.
 t-14d92885 = It's a network where people swap their own collections. There's no central catalog: each result is a file on someone's computer.
 
+# pt: Capa trocada. As músicas não foram alteradas.
+# tr: Cover changed. Your songs were not modified.
+t-200c5c0a = Cover changed. Your songs were not modified.
+
+# pt: De volta à escolha automática.
+# tr: Back to the automatic choice.
+t-104aad0f = Back to the automatic choice.
+
+# pt: Foto trocada.
+# tr: Photo changed.
+t-225eb49f = Photo changed.
+
 # pt: Esconder do Início
 # tr: Hide from Home
 t-4c56ab2b = Hide from Home
@@ -8101,6 +8113,10 @@ t-71065778 = Plays
 # pt: Tocar pasta
 # tr: Play folder
 t-851585e5 = Play folder
+
+# pt: Trocar capa
+# tr: Change cover
+t-aff3a515 = Change cover
 
 # pt: Wikipédia
 # tr: Wikipedia
@@ -10766,6 +10782,66 @@ t-2ebde0fb = Back to the tutorial
 # tr: {a} of {b}
 t-c040b39f = { $a } of { $b }
 
+# pt: A busca parou no meio. Confira a internet.
+# tr: The search stopped halfway. Check your internet connection.
+t-807af036 = The search stopped halfway. Check your internet connection.
+
+# pt: A capa fica guardada no app e vale também no celular. Os arquivos das músicas não mudam. A busca envia só o nome do artista e do álbum.
+# tr: The cover is kept in the app and also shows on your phone. Your music files do not change. The search only sends the artist and album names.
+t-cb4f9f62 = The cover is kept in the app and also shows on your phone. Your music files do not change. The search only sends the artist and album names.
+
+# pt: A de agora
+# tr: Current
+t-fed76843 = Current
+
+# pt: A foto fica guardada no app e vale também no celular. A busca envia só o nome do artista.
+# tr: The photo is kept in the app and also shows on your phone. The search only sends the artist name.
+t-86238391 = The photo is kept in the app and also shows on your phone. The search only sends the artist name.
+
+# pt: Automática
+# tr: Automatic
+t-a8be8df2 = Automatic
+
+# pt: Das músicas
+# tr: From your songs
+t-68b5ea3e = From your songs
+
+# pt: Do seu arquivo
+# tr: From your file
+t-ed8056ec = From your file
+
+# pt: Nada encontrado. Você pode usar uma imagem sua.
+# tr: Nothing found. You can use an image of your own.
+t-17e4854a = Nothing found. You can use an image of your own.
+
+# pt: Procurando mais na internet…
+# tr: Looking for more on the internet…
+t-19c565a4 = Looking for more on the internet…
+
+# pt: Procurando nos plugins…
+# tr: Looking in your plugins…
+t-0d0edcec = Looking in your plugins…
+
+# pt: Procurar na internet
+# tr: Search the internet
+t-26c939ef = Search the internet
+
+# pt: Trocar foto
+# tr: Change photo
+t-d6eca054 = Change photo
+
+# pt: Usar esta
+# tr: Use this one
+t-e93adc41 = Use this one
+
+# pt: Usar um arquivo…
+# tr: Use a file…
+t-de5f1461 = Use a file…
+
+# pt: Voltar à automática
+# tr: Back to automatic
+t-0306e92d = Back to automatic
+
 # pt: Adicionar da biblioteca
 # tr: Add from library
 t-c7515538 = Add from library
@@ -11826,9 +11902,9 @@ t-c92e617b = Copy the “Application ID” and paste it here. Discord needs to b
 # tr: Copy the “User token” and paste it here.
 t-b06a6757 = Copy the “User token” and paste it here.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · only albums with a MusicBrainz ID
-t-a1c2b5c1 = Cover Art Archive · only albums with a MusicBrainz ID
+# pt: Cover Art Archive · quando as músicas não trazem a capa certa
+# tr: Cover Art Archive · when your songs do not carry the right cover
+t-70acf494 = Cover Art Archive · when your songs do not carry the right cover
 
 # pt: Criar chave
 # tr: Create key

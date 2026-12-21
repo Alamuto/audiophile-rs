@@ -11577,10 +11577,6 @@ t-c92e617b = “Application ID”yi kopyalayıp buraya yapıştırın. Discord b
 # tr: “User token”ı kopyalayıp buraya yapıştırın.
 t-b06a6757 = “User token”ı kopyalayıp buraya yapıştırın.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · yalnızca MusicBrainz kimliği olan albümler
-t-a1c2b5c1 = Cover Art Archive · yalnızca MusicBrainz kimliği olan albümler
-
 # pt: Criar chave
 # tr: Anahtar oluştur
 t-e2c66f83 = Anahtar oluştur

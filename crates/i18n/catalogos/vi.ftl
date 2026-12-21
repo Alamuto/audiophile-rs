@@ -11577,10 +11577,6 @@ t-c92e617b = Sao chép “Application ID” và dán vào đây. Discord cần �
 # tr: Sao chép “User token” và dán vào đây.
 t-b06a6757 = Sao chép “User token” và dán vào đây.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · chỉ album có ID MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · chỉ album có ID MusicBrainz
-
 # pt: Criar chave
 # tr: Tạo khóa
 t-e2c66f83 = Tạo khóa

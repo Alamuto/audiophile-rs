@@ -11577,10 +11577,6 @@ t-c92e617b = Zkopírujte „Application ID“ a vložte sem. Discord musí být 
 # tr: Zkopírujte „User token“ a vložte sem.
 t-b06a6757 = Zkopírujte „User token“ a vložte sem.
 
-# pt: Cover Art Archive · só álbuns com ID do MusicBrainz
-# tr: Cover Art Archive · jen alba s ID z MusicBrainz
-t-a1c2b5c1 = Cover Art Archive · jen alba s ID z MusicBrainz
-
 # pt: Criar chave
 # tr: Vytvořit klíč
 t-e2c66f83 = Vytvořit klíč

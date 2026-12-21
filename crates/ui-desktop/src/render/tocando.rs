@@ -1743,6 +1743,13 @@ impl Casca {
                         trf!("Achar versão melhor dos {a0} álbuns", a0 = albuns.len()),
                     )
                 };
+                if let [ai] = albuns[..] {
+                    extras.push(item(
+                        "image-plus",
+                        tr!("Trocar capa").into(),
+                        Acao::Imagens(crate::imagens_ui::AcaoImagens::Capa(ai)),
+                    ));
+                }
                 // um grupo à parte (com separador), como o da playlist
                 extras.push((
                     "download",
@@ -1760,7 +1767,12 @@ impl Casca {
                 .filter(|a| !a.is_empty() && !a.eq_ignore_ascii_case(core_library::colecao::varios_artistas()))
             {
                 let rotulo = trf!("Álbuns que faltam de {a}", a = a);
-                extras.push(("disc-3", rotulo, Acao::AlbunsQueFaltam(a), true, false, false));
+                extras.push(("disc-3", rotulo, Acao::AlbunsQueFaltam(a.clone()), true, false, false));
+                extras.push(item(
+                    "user-round",
+                    tr!("Trocar foto").into(),
+                    Acao::Imagens(crate::imagens_ui::AcaoImagens::Foto(a)),
+                ));
             }
             if extras_aberto {
                 itens = extras;
