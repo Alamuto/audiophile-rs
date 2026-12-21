@@ -3,6 +3,8 @@
 //! Quase tudo sai de dados que já existem (o que veio do Spotify, os pedidos, os aparelhos). Só se guarda o que é
 //! um acontecimento e não deixa rastro: a rede ter respondido à conta, a primeira música baixada ter tocado.
 
+use std::path::PathBuf;
+
 use serde::{Deserialize, Serialize};
 
 use crate::{Motor, Res};
@@ -49,6 +51,10 @@ pub struct Marcas {
     pub baixar_pulado: bool,
     /// A pessoa disse que não usa o celular com o app.
     pub celular_pulado: bool,
+    /// A pessoa disse que não quer o Soulseek: sem conta, compartilhar e baixar também ficam de lado.
+    pub conta_pulada: bool,
+    /// A pessoa deixou o compartilhar para depois.
+    pub compartilhar_pulado: bool,
 }
 
 /// O que a última tentativa de usar a conta mostrou, nesta sessão.
@@ -84,6 +90,8 @@ pub struct DoBanco {
     pub baixadas: core_store::guia::Baixadas,
     pub pareados: usize,
     pub sincronizados: usize,
+    /// A pasta da coleção (ou todas as compartilhadas) não está onde devia: apagada, movida, pen drive fora.
+    pub pasta_sumida: Option<PathBuf>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -109,12 +117,13 @@ impl Fatos {
             Passo::Spotify if self.spotify_trouxe => Feito,
             Passo::Spotify if self.spotify_pulado => Pulado,
             Passo::Spotify => Falta,
-            Passo::Conta if self.conta.is_empty() => Falta,
-            Passo::Conta if self.sinal != Sinal::Nenhum => Atencao,
-            Passo::Conta if self.marcas.respondeu_para == self.conta => Feito,
-            // quem já baixava antes do tutorial existir: música que chegou prova que a rede respondia
-            Passo::Conta if self.marcas.respondeu_para.is_empty() && self.do_banco.baixadas.pedidos > 0 => Feito,
+            Passo::Conta if self.conta_provada() => Feito,
+            Passo::Conta if self.marcas.conta_pulada => Pulado,
+            Passo::Conta if !self.conta.is_empty() && self.sinal != Sinal::Nenhum => Atencao,
             Passo::Conta => Falta,
+            Passo::Compartilhar if self.sem_soulseek() || self.marcas.compartilhar_pulado => Pulado,
+            // a pasta escolhida sumiu: dizer "está vazia, e tudo bem" enganaria
+            Passo::Compartilhar if self.tem_pasta && self.do_banco.pasta_sumida.is_some() => Atencao,
             // uma pasta vazia também vale: o que chegar nela passa a ser compartilhado (quem começa sem música
             // não tem o que mostrar ainda, e não pode ficar parado aqui)
             Passo::Compartilhar => match self.compartilhados {
@@ -123,12 +132,26 @@ impl Fatos {
                 _ => Falta,
             },
             Passo::Baixar if self.marcas.tocou || self.do_banco.baixadas.tocou => Feito,
-            Passo::Baixar if self.marcas.baixar_pulado => Pulado,
+            Passo::Baixar if self.marcas.baixar_pulado || self.sem_soulseek() => Pulado,
             Passo::Baixar => Falta,
             Passo::Celular if self.do_banco.sincronizados > 0 => Feito,
             Passo::Celular if self.marcas.celular_pulado => Pulado,
             Passo::Celular => Falta,
         }
+    }
+
+    /// A rede já respondeu a esta conta, e nada nesta sessão diz o contrário.
+    fn conta_provada(&self) -> bool {
+        !self.conta.is_empty()
+            && self.sinal == Sinal::Nenhum
+            && (self.marcas.respondeu_para == self.conta
+                // quem já baixava antes do tutorial existir: música que chegou prova que a rede respondia
+                || self.marcas.respondeu_para.is_empty() && self.do_banco.baixadas.pedidos > 0)
+    }
+
+    /// A pessoa não quer o Soulseek, e não há conta: os passos que dependem dele não se cobram.
+    pub fn sem_soulseek(&self) -> bool {
+        self.marcas.conta_pulada && self.conta.is_empty()
     }
 
     pub fn resolvidos(&self) -> usize {
@@ -142,6 +165,15 @@ impl Fatos {
     /// O primeiro passo por fazer.
     pub fn proximo(&self) -> Option<Passo> {
         Passo::TODOS.into_iter().find(|p| !self.situacao(*p).resolvido())
+    }
+
+    /// O próximo por fazer a partir de `p` (dando a volta): quem deixou um passo para trás não volta a ele a cada
+    /// passo que termina.
+    pub fn proximo_depois(&self, p: Passo) -> Option<Passo> {
+        let i = Passo::TODOS.iter().position(|q| *q == p).unwrap_or(0);
+        (1..=Passo::TODOS.len())
+            .map(|n| Passo::TODOS[(i + n) % Passo::TODOS.len()])
+            .find(|q| !self.situacao(*q).resolvido())
     }
 
     /// O lembrete do Início: uma vez, alguns dias depois do convite, e só se falta algo além do Spotify (quem usa o
@@ -181,16 +213,35 @@ impl Motor {
         self.com_banco(|b| b.definir_esteira_meta(META, &s))
     }
 
+    /// Toca o disco: fora da interface.
     pub fn guia_do_banco(&self) -> Res<DoBanco> {
+        let pasta_sumida = pasta_sumida(&self.config());
         self.com_banco(|b| {
             let (pareados, sincronizados) = b.aparelhos_sincronizados()?;
             Ok(DoBanco {
                 baixadas: b.baixadas_pelo_app()?,
                 pareados,
                 sincronizados,
+                pasta_sumida,
             })
         })
     }
+}
+
+/// A pasta da coleção que não está no lugar; sem ela, a primeira das compartilhadas, se nenhuma estiver.
+fn pasta_sumida(c: &crate::config::Config) -> Option<PathBuf> {
+    let col = &c.biblioteca.colecao;
+    if !col.as_os_str().is_empty() {
+        return (!col.is_dir()).then(|| col.clone());
+    }
+    let t = &c.soulseek.transferencias;
+    let mut pastas = [&t.compartilhadas, &t.so_amigos, &t.de_confianca]
+        .into_iter()
+        .flatten()
+        .map(|p| &p.caminho)
+        .peekable();
+    let primeira = (*pastas.peek()?).clone();
+    pastas.all(|p| !p.is_dir()).then_some(primeira)
 }
 
 #[cfg(test)]
@@ -222,6 +273,7 @@ mod testes {
                 },
                 pareados: 1,
                 sincronizados: 1,
+                pasta_sumida: None,
             },
             ..Default::default()
         }
@@ -332,6 +384,73 @@ mod testes {
     }
 
     #[test]
+    fn sem_soulseek_o_tutorial_termina() {
+        // quem só quer tocar o que já tem: recusar a conta resolve os três passos que dependem dela
+        let mut f = Fatos {
+            spotify_pulado: true,
+            ..Default::default()
+        };
+        f.marcas.conta_pulada = true;
+        for p in [Passo::Conta, Passo::Compartilhar, Passo::Baixar] {
+            assert_eq!(f.situacao(p), Pulado, "{p:?}");
+        }
+        f.marcas.celular_pulado = true;
+        assert!(f.completo());
+        // mudou de ideia: a conta que funciona é feita, e os outros voltam a valer
+        f.conta = "ouvinte".into();
+        assert_eq!(f.situacao(Passo::Baixar), Falta);
+        // com a conta criada e o servidor fora, pular continua valendo
+        f.sinal = Sinal::SemResposta;
+        assert_eq!(f.situacao(Passo::Conta), Pulado);
+        f.sinal = Sinal::Nenhum;
+        f.marcas.respondeu_para = "ouvinte".into();
+        assert_eq!(f.situacao(Passo::Conta), Feito);
+        // compartilhar sozinho também pode ficar para depois
+        f.marcas.compartilhar_pulado = true;
+        assert_eq!(f.situacao(Passo::Compartilhar), Pulado);
+    }
+
+    #[test]
+    fn pasta_que_sumiu_nao_conta_como_vazia() {
+        let mut f = com_conta();
+        f.tem_pasta = true;
+        f.compartilhados = Some(0);
+        assert_eq!(f.situacao(Passo::Compartilhar), Feito);
+        f.do_banco.pasta_sumida = Some("E:/Musica".into());
+        assert_eq!(f.situacao(Passo::Compartilhar), Atencao);
+
+        let dir = std::env::temp_dir().join(format!("audiophile-guia-sumida-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let mut c = crate::config::Config::default();
+        assert_eq!(pasta_sumida(&c), None, "sem pasta escolhida não há o que sumir");
+        // pastas separadas (antes da 1.1.1): basta uma estar no lugar
+        let p = |c: &std::path::Path| slsk_client::config::Pasta {
+            nome: "M".into(),
+            caminho: c.into(),
+        };
+        c.soulseek.transferencias.compartilhadas = vec![p(&dir.join("nao_ha")), p(&dir)];
+        assert_eq!(pasta_sumida(&c), None);
+        c.soulseek.transferencias.compartilhadas.pop();
+        assert_eq!(pasta_sumida(&c), Some(dir.join("nao_ha")));
+        c.biblioteca.colecao = dir.clone();
+        assert_eq!(pasta_sumida(&c), None);
+        std::fs::remove_dir_all(&dir).unwrap();
+        assert_eq!(pasta_sumida(&c), Some(dir));
+    }
+
+    #[test]
+    fn o_seguinte_vem_depois_do_que_terminou() {
+        let mut f = com_conta();
+        f.marcas.respondeu_para = "ouvinte".into();
+        // o Spotify ficou para trás: terminar a conta leva a compartilhar, não de volta a ele
+        assert_eq!(f.proximo(), Some(Passo::Spotify));
+        assert_eq!(f.proximo_depois(Passo::Conta), Some(Passo::Compartilhar));
+        // do último, dá a volta
+        assert_eq!(f.proximo_depois(Passo::Celular), Some(Passo::Spotify));
+        assert_eq!(antigo().proximo_depois(Passo::Conta), None);
+    }
+
+    #[test]
     fn quem_ja_usa_o_app_aparece_feito_e_nao_e_lembrado() {
         let mut f = antigo();
         assert!(f.completo());
@@ -370,6 +489,8 @@ mod testes {
             tocou: true,
             baixar_pulado: true,
             celular_pulado: false,
+            conta_pulada: false,
+            compartilhar_pulado: true,
         };
         {
             let motor = Motor::abrir(Locais::em(&dir)).unwrap();

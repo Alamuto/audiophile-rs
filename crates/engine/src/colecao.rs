@@ -123,6 +123,54 @@ pub fn derivar(c: &mut Config, dados: &Path) {
     }];
 }
 
+/// Por que uma pasta não serve, ou merece um aviso, na hora de escolher.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Problema {
+    /// Tem as coisas da pessoa ou do Windows, e o Soulseek compartilharia todas (não só as músicas).
+    Pessoal,
+    /// O Windows não deixa gravar nela: dá para ouvir, mas o que baixar não chega.
+    SemGravar,
+}
+
+/// Olha a pasta que a pessoa acabou de escolher. Toca o disco.
+pub fn problema(p: &Path) -> Option<Problema> {
+    if contem_alguma(p, &pessoais()) {
+        return Some(Problema::Pessoal);
+    }
+    let teste = p.join(format!(".audiophile-{}.tmp", std::process::id()));
+    let gravou = std::fs::write(&teste, b"").is_ok();
+    let _ = std::fs::remove_file(&teste);
+    (!gravou).then_some(Problema::SemGravar)
+}
+
+/// As pastas da pessoa e do sistema que não são de música.
+fn pessoais() -> Vec<PathBuf> {
+    let do_windows = ["SystemRoot", "ProgramFiles", "ProgramFiles(x86)"]
+        .into_iter()
+        .filter_map(|v| std::env::var_os(v).map(PathBuf::from));
+    [
+        dirs::home_dir(),
+        dirs::document_dir(),
+        dirs::download_dir(),
+        dirs::desktop_dir(),
+        dirs::picture_dir(),
+        dirs::video_dir(),
+        dirs::data_dir(),
+        dirs::data_local_dir(),
+    ]
+    .into_iter()
+    .flatten()
+    .chain(do_windows)
+    .collect()
+}
+
+/// `p` é uma delas, ou tem uma delas dentro (a raiz do disco tem todas). Uma pasta dentro delas serve.
+fn contem_alguma(p: &Path, pessoais: &[PathBuf]) -> bool {
+    let m = |p: &Path| PathBuf::from(p.to_string_lossy().to_lowercase());
+    let p = m(p);
+    pessoais.iter().any(|q| m(q).starts_with(&p))
+}
+
 fn dentro(p: &Path, dados: &Path) -> bool {
     p.starts_with(dados)
 }
@@ -187,7 +235,8 @@ impl Motor {
     }
 
     pub fn colecao_previa(&self) -> Option<Previa> {
-        previa(&self.config(), &self.locais().dados)
+        // juntar passaria a compartilhar a pasta: a que tem coisas da pessoa fica como está
+        previa(&self.config(), &self.locais().dados).filter(|p| !contem_alguma(&p.pasta, &pessoais()))
     }
 
     /// Junta as pastas separadas na da coleção. Só muda a configuração: nenhum arquivo sai do lugar.
@@ -237,6 +286,43 @@ mod testes {
 
     fn dados() -> PathBuf {
         PathBuf::from("C:/dados")
+    }
+
+    #[test]
+    fn pasta_com_coisas_da_pessoa_nao_serve() {
+        let pessoais: Vec<PathBuf> = ["C:/Users/Ana", "C:/Users/Ana/Documents", "C:/Users/Ana/Downloads"]
+            .map(PathBuf::from)
+            .into();
+        for p in [
+            "C:/",
+            "C:/Users",
+            "c:/users/ANA",
+            "C:/Users/Ana/Documents/",
+            "C:/Users/Ana/Downloads",
+        ] {
+            assert!(contem_alguma(Path::new(p), &pessoais), "{p}");
+        }
+        for p in [
+            "C:/Users/Ana/Music",
+            "C:/Users/Ana/Documents/Músicas",
+            "D:/",
+            "D:/music",
+            "C:/Usersx",
+        ] {
+            assert!(!contem_alguma(Path::new(p), &pessoais), "{p}");
+        }
+        // de verdade, neste computador
+        assert_eq!(problema(&dirs::home_dir().unwrap()), Some(Problema::Pessoal));
+    }
+
+    #[test]
+    fn pasta_que_nao_grava_avisa_e_o_teste_nao_deixa_rastro() {
+        let d = std::env::temp_dir().join(format!("audiophile-grava-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        assert_eq!(problema(&d), None);
+        assert_eq!(std::fs::read_dir(&d).unwrap().count(), 0);
+        std::fs::remove_dir_all(&d).unwrap();
+        assert_eq!(problema(&d), Some(Problema::SemGravar));
     }
 
     #[test]

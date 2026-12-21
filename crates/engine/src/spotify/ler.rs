@@ -78,10 +78,11 @@ pub struct Pacote {
 pub enum ErroLeitura {
     #[error("{0}")]
     Io(#[from] std::io::Error),
-    #[error("{0}")]
+    /// Um .zip estragado (ou outra coisa com esse nome): para a pessoa, dá no mesmo que o desconhecido.
+    #[error("Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.")]
     Zip(#[from] zip::result::ZipError),
     /// Não é um arquivo do Exportify nem do Spotify.
-    #[error("não reconheci este arquivo")]
+    #[error("Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.")]
     Desconhecido,
     #[error("o arquivo é grande demais")]
     Grande,
@@ -426,9 +427,20 @@ fn nomes_de<R: Read + Seek>(z: &zip::ZipArchive<R>) -> Vec<String> {
         .collect()
 }
 
-/// Olha só o bastante para saber se o .zip é do Exportify ou do Spotify (para vigiar a pasta Downloads sem
-/// ler o que não interessa).
+/// Olha só o bastante para saber se o arquivo é do Exportify ou do Spotify (para vigiar a pasta Downloads sem
+/// ler o que não interessa). Um .csv é uma playlist exportada sozinha.
 pub fn reconhecer(caminho: &Path) -> Option<Fonte> {
+    if caminho.extension().is_some_and(|e| e.eq_ignore_ascii_case("csv")) {
+        let mut b = Vec::new();
+        std::fs::File::open(caminho)
+            .ok()?
+            .take(16 << 10)
+            .read_to_end(&mut b)
+            .ok()?;
+        let linhas = csv_linhas(&String::from_utf8_lossy(&b));
+        // só o cabeçalho não basta: outro programa pode ter o mesmo número de colunas
+        return (linhas.len() > 1 && tipo_csv(&linhas).is_some()).then_some(Fonte::Exportify);
+    }
     let mut z = abrir(caminho).ok()?;
     let nomes = nomes_de(&z);
     let mut olhados = 0;

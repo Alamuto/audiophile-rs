@@ -100,6 +100,20 @@ impl Motor {
         self.0.soulseek.lock().unwrap().as_ref().map(|c| c.buscar(termo, modo))
     }
 
+    /// A busca de teste do app: não entra nas buscas recentes da pessoa.
+    pub fn soulseek_buscar_teste(&self, termo: &str) -> Option<u32> {
+        self.0.soulseek.lock().unwrap().as_ref().map(|c| {
+            let token = c.novo_token();
+            c.pedir(Pedido::Buscar {
+                token,
+                termo: termo.to_owned(),
+                modo: Modo::Global,
+                auto: true,
+            });
+            token
+        })
+    }
+
     /// Entra na rede com a senha guardada. `false`: falta usuário ou senha.
     pub fn soulseek_conectar(&self) -> bool {
         let senha = self.credenciais().soulseek.senha;

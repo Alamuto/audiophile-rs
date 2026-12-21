@@ -427,7 +427,13 @@ impl Motor {
             let _ = l.tx.send(Comando::Ajustes(a));
             return Ok(true);
         }
-        std::fs::create_dir_all(&a.colecao)?;
+        // recriar a pasta que sumiu (renomeada, apagada, pen drive fora) daria uma coleção vazia: a biblioteca
+        // contaria tudo como apagado, e a remoção chegaria ao celular
+        if !a.colecao.is_dir() {
+            return Err(crate::Erro::Arquivo(
+                i18n::tr!("a pasta da coleção não está no lugar").to_owned(),
+            ));
+        }
         let mut pedidos = Pedidos::new(Banco::abrir(&self.locais().banco())?);
         let eu = self.clone();
         pedidos.ouvir(Box::new(move |p, _| {
@@ -578,6 +584,25 @@ fn solto(arquivo: &Path, downloads: &Path, usuario: Option<&str>) -> bool {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn pasta_que_sumiu_nao_e_recriada_vazia() {
+        let dir = std::env::temp_dir().join(format!("audiophile-esteira-sumida-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let m = Motor::abrir(crate::Locais::em(&dir.join("dados"))).unwrap();
+        let col = dir.join("colecao");
+        m.mudar_config(|c| {
+            c.esteira.ligada = true;
+            c.esteira.colecao = col.clone();
+        })
+        .unwrap();
+        assert!(m.esteira_ligar().is_err());
+        assert!(!m.esteira_ligada() && !col.exists());
+        // a pasta voltou: sobe normalmente
+        std::fs::create_dir_all(&col).unwrap();
+        assert!(m.esteira_ligar().unwrap());
+        m.esteira_desligar();
+    }
 
     #[test]
     fn ajustes_seguem_a_configuracao() {

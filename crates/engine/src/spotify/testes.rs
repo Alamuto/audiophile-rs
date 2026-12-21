@@ -408,6 +408,17 @@ fn vigia_so_reconhece_o_que_terminou_de_baixar() {
     assert_eq!(procurar_em(&d, antes, &mut vistos), None);
     assert_eq!(procurar_em(&d, antes, &mut vistos), Some(d.join("x.zip")));
     assert_eq!(procurar_em(&d, antes, &mut vistos), None);
+    // quem exporta uma playlist só recebe um .csv; os de outros programas não contam
+    std::fs::write(d.join("contas.csv"), "a,b,c,d,e,f,g,h,i,j,k,l\n").unwrap();
+    std::fs::write(d.join("gastos.csv"), "nome,valor\nluz,10\n").unwrap();
+    let (_, csv) = exportacao().into_iter().find(|(n, _)| n.ends_with(".csv")).unwrap();
+    std::fs::write(d.join("festa.csv"), csv).unwrap();
+    assert_eq!(procurar_em(&d, antes, &mut vistos), None);
+    assert_eq!(procurar_em(&d, antes, &mut vistos), Some(d.join("festa.csv")));
+    // um .zip estragado diz o mesmo que um arquivo desconhecido, na língua da pessoa
+    std::fs::write(d.join("ruim.zip"), "PK lixo").unwrap();
+    let e = ler::ler(&d.join("ruim.zip")).unwrap_err().to_string();
+    assert_eq!(e, ler::ErroLeitura::Desconhecido.to_string());
 }
 
 /// Medida do ritmo (retorno de 20/12): 500 faixas de uma lista falsa, sem rede. 3 em 10 buscas não

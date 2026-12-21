@@ -235,6 +235,7 @@ impl Palco {
         let dados = dir.join("dados");
         let motor = Motor::abrir(Locais::em(&dados)).unwrap();
         let pasta_ana = dir.join("ana");
+        std::fs::create_dir_all(dir.join("colecao")).unwrap();
         let cfg = config_slsk(&servidor, "ana", &pasta_ana);
         motor
             .mudar_config(|c| {

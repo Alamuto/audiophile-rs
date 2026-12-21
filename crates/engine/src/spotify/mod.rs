@@ -859,7 +859,7 @@ pub fn pasta_downloads() -> Option<PathBuf> {
     dirs::download_dir()
 }
 
-/// O .zip do Spotify mais novo entre os da pasta, dos que mudaram depois de `desde` e não estão em `vistos`
+/// O arquivo do Spotify (.zip, ou o .csv de uma playlist só) mais novo entre os da pasta, dos que mudaram depois de `desde` e não estão em `vistos`
 /// (que recebe os olhados). Só abre o que parou de crescer: o navegador ainda pode estar gravando.
 pub fn procurar_em(
     pasta: &Path,
@@ -870,7 +870,8 @@ pub fn procurar_em(
     for e in std::fs::read_dir(pasta).ok()?.flatten() {
         let p = e.path();
         let Ok(m) = e.metadata() else { continue };
-        if !m.is_file() || !p.extension().is_some_and(|x| x.eq_ignore_ascii_case("zip")) {
+        let serve = |x: &std::ffi::OsStr| x.eq_ignore_ascii_case("zip") || x.eq_ignore_ascii_case("csv");
+        if !m.is_file() || !p.extension().is_some_and(serve) {
             continue;
         }
         let Ok(quando) = m.modified() else { continue };
