@@ -29,3 +29,7 @@ tracing = "0.1"
 # as páginas do catálogo vão comprimidas (Rust puro, já no workspace); MIT OR Apache-2.0
 flate2 = "1.1"
 qrcode = { version = "0.14", default-features = false }
+
+[dev-dependencies]
+# um relay de verdade no próprio teste (R11.8); a mesma versão que o iroh já traz
+iroh-relay = { version = "1.6", default-features = false, features = ["server"] }

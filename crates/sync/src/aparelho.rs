@@ -161,6 +161,8 @@ pub struct Cliente {
     refeitos: AtomicU32,
     encerrado: AtomicBool,
     pc: Mutex<EndpointAddr>,
+    /// O relay próprio do PC, se ele tem um.
+    relay: Mutex<Option<iroh::RelayUrl>>,
     /// A conexão de agora. Trava curta (nunca atravessa um `await`): ler o caminho ou reaproveitar a
     /// conexão não espera uma tentativa de 30 s em andamento.
     conn: Mutex<Option<Connection>>,
@@ -205,6 +207,7 @@ impl Cliente {
             refeitos: AtomicU32::new(0),
             encerrado: AtomicBool::new(false),
             pc: Mutex::new(pc),
+            relay: Mutex::new(None),
             conn: Mutex::new(None),
             ligando: AMutex::new(()),
             falha: Mutex::new(None),
@@ -254,6 +257,10 @@ impl Cliente {
         }
         match ponto::abrir(self.chave.clone(), self.rede, vec![]).await {
             Ok(novo) => {
+                let relay = self.relay.lock().unwrap().clone();
+                if let Some(u) = relay {
+                    ponto::juntar_relay(&novo, &u).await;
+                }
                 *self.ep.lock().unwrap() = novo.clone();
                 self.refeitos.fetch_add(1, Relaxed);
                 // encerrou enquanto abria: este também sai
@@ -278,6 +285,32 @@ impl Cliente {
     /// A chave pública deste aparelho.
     pub fn id(&self) -> String {
         self.chave.public().to_string()
+    }
+
+    /// O relay próprio do PC (do `eu`): entra no endereço discado, ao lado do que a descoberta achar.
+    pub async fn usar_relay(&self, u: Option<iroh::RelayUrl>) {
+        let antes = std::mem::replace(&mut *self.relay.lock().unwrap(), u.clone());
+        if antes == u {
+            return;
+        }
+        {
+            let mut pc = self.pc.lock().unwrap();
+            let mut a = EndpointAddr::new(pc.id);
+            for r in pc.relay_urls().filter(|r| Some(*r) != antes.as_ref()).chain(u.as_ref()) {
+                a = a.with_relay_url(r.clone());
+            }
+            for e in pc.ip_addrs() {
+                a = a.with_ip_addr(*e);
+            }
+            *pc = a;
+        }
+        let ep = self.ponto();
+        if let Some(a) = &antes {
+            ep.remove_relay(a).await;
+        }
+        if let Some(u) = &u {
+            ponto::juntar_relay(&ep, u).await;
+        }
     }
 
     /// Os endereços diretos do PC (do `eu`): entram no endereço discado. Se a conexão de agora está no

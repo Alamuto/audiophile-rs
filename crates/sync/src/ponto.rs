@@ -22,6 +22,8 @@ pub enum Rede {
     /// Como `Local`, mas preso a um endereço só (testes de estresse: aparelho só IPv6 e PC só IPv4,
     /// para que o único caminho entre os dois seja o "cabo" do teste).
     Fixo(std::net::SocketAddr),
+    /// Sem descoberta, sem IP e sem os relays da n0: só o relay próprio dado depois (testes).
+    SoRelayProprio,
 }
 
 /// Lê a chave guardada ou cria uma (e guarda).
@@ -99,6 +101,9 @@ async fn abrir_com(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>, portas: Po
         Rede::SoRelay => Endpoint::builder(presets::N0)
             .clear_ip_transports()
             .addr_filter(iroh::address_lookup::AddrFilter::relay_only()),
+        Rede::SoRelayProprio => Endpoint::builder(presets::Minimal)
+            .relay_mode(iroh::RelayMode::Custom(iroh::RelayMap::empty()))
+            .clear_ip_transports(),
         Rede::Local => Endpoint::builder(presets::Minimal).relay_mode(iroh::RelayMode::Disabled),
         Rede::Fixo(a) => Endpoint::builder(presets::Minimal)
             .relay_mode(iroh::RelayMode::Disabled)
@@ -189,6 +194,60 @@ pub fn tipo_de_endereco(ip: std::net::IpAddr) -> &'static str {
                 "ipv6"
             }
         }
+    }
+}
+
+/// O endereço de um relay próprio, conferido: `https://` (o certificado é o que dá também a descoberta do endereço
+/// público, sem a qual o caminho direto piora); `http://` só neste computador, para testes.
+pub fn ler_relay(texto: &str) -> Option<iroh::RelayUrl> {
+    let u: iroh::RelayUrl = texto.trim().parse().ok()?;
+    let host = u.host_str().filter(|h| !h.is_empty())?;
+    match u.scheme() {
+        "https" => Some(u),
+        "http" if host == "127.0.0.1" || host == "localhost" => Some(u),
+        _ => None,
+    }
+}
+
+fn config_do_relay(u: &iroh::RelayUrl) -> std::sync::Arc<iroh::RelayConfig> {
+    let quic = (u.scheme() == "https").then(Default::default);
+    std::sync::Arc::new(iroh::RelayConfig::new(u.clone(), quic))
+}
+
+/// Junta o relay próprio aos que o ponto já conhece (o celular: quem escolhe o relay é o PC).
+pub async fn juntar_relay(ep: &Endpoint, u: &iroh::RelayUrl) {
+    ep.insert_relay(u.clone(), config_do_relay(u)).await;
+}
+
+/// O ponto está ligado a este relay agora.
+pub fn ligado_ao_relay(ep: &Endpoint, u: &iroh::RelayUrl) -> bool {
+    use iroh::Watcher;
+    ep.home_relay_status()
+        .get()
+        .iter()
+        .any(|s| s.url() == u && s.is_connected())
+}
+
+/// O PC atende só pelo relay próprio: com os da n0 na lista, o iroh ficaria com o de menor atraso, que pode não ser
+/// o dele. `None` volta aos da n0.
+pub async fn so_este_relay(ep: &Endpoint, u: Option<&iroh::RelayUrl>, antes: Option<&iroh::RelayUrl>) {
+    if let Some(u) = u {
+        juntar_relay(ep, u).await;
+        for n0 in iroh::RelayMode::Default.relay_map().urls::<Vec<_>>() {
+            ep.remove_relay(&n0).await;
+        }
+    } else {
+        relays_da_n0(ep).await;
+    }
+    if let Some(a) = antes.filter(|a| Some(*a) != u) {
+        ep.remove_relay(a).await;
+    }
+}
+
+/// Devolve os relays da n0 à lista (o próprio não respondeu, ou foi tirado).
+pub async fn relays_da_n0(ep: &Endpoint) {
+    for n0 in iroh::RelayMode::Default.relay_map().urls::<Vec<_>>() {
+        juntar_relay(ep, &n0).await;
     }
 }
 
@@ -331,6 +390,15 @@ pub fn caminhos_texto(conn: &iroh::endpoint::Connection) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn relay_proprio_so_com_https() {
+        assert!(ler_relay(" https://relay.exemplo.org ").is_some());
+        assert!(ler_relay("http://127.0.0.1:3340").is_some());
+        for ruim in ["", "relay.exemplo.org", "http://relay.exemplo.org", "ftp://a.b", "https://"] {
+            assert!(ler_relay(ruim).is_none(), "{ruim}");
+        }
+    }
 
     #[test]
     fn mesma_rede_pelo_ipv6_e_pelo_ip_de_casa() {

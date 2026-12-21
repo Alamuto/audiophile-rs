@@ -31,6 +31,9 @@ pub struct PcPareado {
     /// Endereços IP conhecidos (só a rede local precisa; pela internet basta a chave).
     #[serde(default)]
     pub enderecos: Vec<SocketAddr>,
+    /// O relay próprio do PC, se ele tem um (R11.8).
+    #[serde(default)]
+    pub relay: Option<String>,
     /// Último evento lido (para retomar dali).
     #[serde(default)]
     pub cursor: i64,
@@ -80,6 +83,9 @@ impl Celular {
         let cliente = Cliente::abrir(chave, rede, addr, Some(&dir.join(FILA)))
             .await
             .map_err(|e| ErroRemoto::novo(codigos::INDISPONIVEL, e))?;
+        cliente
+            .usar_relay(pc.relay.as_deref().and_then(ponto::ler_relay))
+            .await;
         Ok(Self {
             dir: dir.to_owned(),
             pc: Mutex::new(pc),
@@ -105,6 +111,7 @@ impl Celular {
             pc: convite.pc.clone(),
             nome: convite.nome.clone(),
             enderecos,
+            relay: None,
             cursor: 0,
         };
         let me = Self::conectar(dir, rede, pc).await?;
@@ -132,9 +139,24 @@ impl Celular {
         let eu = matches!(op, Operacao::Eu);
         let v = self.cliente.chamar(op).await?;
         if eu {
+            self.guardar_relay(&v).await;
             self.guardar_enderecos(&v).await;
         }
         Ok(v)
+    }
+
+    async fn guardar_relay(&self, v: &Value) {
+        let relay = v
+            .get("relay")
+            .and_then(Value::as_str)
+            .filter(|u| ponto::ler_relay(u).is_some())
+            .map(str::to_owned);
+        if self.pc.lock().unwrap().relay == relay {
+            return;
+        }
+        self.pc.lock().unwrap().relay = relay.clone();
+        let _ = gravar_json(&self.dir.join(PC), &self.pc());
+        self.cliente.usar_relay(relay.as_deref().and_then(ponto::ler_relay)).await;
     }
 
     /// Os endereços diretos que o PC mandou no `eu`: no cliente (disca direto) e no `pc.json` (vale na

@@ -242,6 +242,8 @@ struct Nucleo {
     fluxos: Mutex<HashMap<String, Arc<tokio::sync::Semaphore>>>,
     /// O ponto iroh (para dizer ao aparelho os endereços diretos do PC).
     ep: iroh::Endpoint,
+    /// O relay próprio do usuário, se houver.
+    relay: Mutex<Option<iroh::RelayUrl>>,
 }
 
 /// Os endereços IP em que o PC atende agora, sem o de loopback. Vão no `eu`: a descoberta pública só
@@ -410,6 +412,7 @@ impl Nucleo {
             return Ok(
                 json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
                               "nome_pc": self.nome, "enderecos": enderecos_diretos(&self.ep),
+                              "relay": self.relay.lock().unwrap().as_ref().map(ToString::to_string),
                               "selecao": crate::selecao::Selecao::de(&a.selecao).para_json(),
                               // o que este PC sabe fazer além do protocolo de base (o aparelho não tenta o que
                               // um PC antigo não entenderia)
@@ -936,6 +939,7 @@ impl Servidor {
             eventos: watch::channel(ultimo).0,
             ritmo: Mutex::new(HashMap::new()),
             fluxos: Mutex::new(HashMap::new()),
+            relay: Mutex::new(None),
         });
         let router = Router::builder(ep)
             .incoming_filter(filtro_de_entrada())
@@ -968,6 +972,41 @@ impl Servidor {
     /// Espera estar alcançável pela internet (relay escolhido). Só faz sentido com `Rede::Internet`.
     pub async fn online(&self) {
         self.router.endpoint().online().await;
+    }
+
+    /// O relay próprio do usuário (R11.8), ou `None` para os públicos da n0. Vale na hora, e os aparelhos ficam
+    /// sabendo pelo `eu`. Sem resposta dele em 30 s, os públicos voltam para a lista: ninguém fica sem caminho.
+    pub async fn usar_relay(&self, u: Option<iroh::RelayUrl>) {
+        let antes = std::mem::replace(&mut *self.n.relay.lock().unwrap(), u.clone());
+        if antes == u {
+            return;
+        }
+        let ep = self.router.endpoint().clone();
+        ponto::so_este_relay(&ep, u.as_ref(), antes.as_ref()).await;
+        let Some(u) = u else { return };
+        let n = Arc::downgrade(&self.n);
+        tokio::spawn(async move {
+            let mut faltas = 0;
+            loop {
+                tokio::time::sleep(Duration::from_secs(5)).await;
+                let Some(n) = n.upgrade() else { return };
+                if ep.is_closed() || n.relay.lock().unwrap().as_ref() != Some(&u) {
+                    return;
+                }
+                faltas = if ponto::ligado_ao_relay(&ep, &u) { 0 } else { faltas + 1 };
+                if faltas == 6 {
+                    tracing::warn!("aparelhos: o relay próprio não respondeu, os públicos voltaram para a lista");
+                    ponto::relays_da_n0(&ep).await;
+                    return;
+                }
+            }
+        });
+    }
+
+    /// O relay próprio está ligado agora (`None`: não há um).
+    pub fn relay_ligado(&self) -> Option<bool> {
+        let u = self.n.relay.lock().unwrap().clone()?;
+        Some(ponto::ligado_ao_relay(self.router.endpoint(), &u))
     }
 
     /// O QR de agora.

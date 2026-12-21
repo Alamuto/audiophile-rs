@@ -87,6 +87,8 @@ pub struct Rede {
     /// Segundos sem mexer num álbum dos prontos antes de ele ir para o aparelho (um álbum ainda sendo
     /// gravado espera a próxima rodada). Avançado; o ensaio da R9 usa 0.
     pub sossego_s: i64,
+    /// Relay próprio (`iroh-relay`, R11.8), `https://...`; vazio = os públicos.
+    pub relay: String,
 }
 
 impl Default for Rede {
@@ -97,6 +99,7 @@ impl Default for Rede {
             aceitar_pareamento: true,
             ignorar: Vec::new(),
             sossego_s: crate::sincronia::QUIETO_S,
+            relay: String::new(),
         }
     }
 }

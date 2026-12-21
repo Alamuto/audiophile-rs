@@ -90,6 +90,7 @@ impl Motor {
         }
         if let Some(r) = self.remoto() {
             r.servidor.aceitar_pareamento(c.rede.aceitar_pareamento);
+            r.rt.block_on(r.servidor.usar_relay(sync::ponto::ler_relay(&c.rede.relay)));
             return Ok(true);
         }
         let rt = tokio::runtime::Builder::new_multi_thread()
@@ -113,6 +114,7 @@ impl Motor {
         });
         let servidor = rt.block_on(Servidor::iniciar(cfg, hub)).map_err(crate::Erro::Arquivo)?;
         servidor.aceitar_pareamento(c.rede.aceitar_pareamento);
+        rt.block_on(servidor.usar_relay(sync::ponto::ler_relay(&c.rede.relay)));
         info!("aparelhos: PC {} esperando", servidor.id());
         let parar = Arc::new(AtomicBool::new(false));
         let remoto = Arc::new(Remoto {
