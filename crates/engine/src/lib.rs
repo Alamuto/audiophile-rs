@@ -242,6 +242,12 @@ impl Motor {
     /// Acesso de leitura ao banco, para consultas que o motor ainda não embrulha.
     /// A coleção montada para as telas (álbuns, artistas, gêneros, pastas), com as regras de artista
     /// da configuração.
+    /// Quanto as capas guardadas ocupam: (tudo, o que nenhuma música usa); com `apagar`, tira o que sobra.
+    pub fn capas_guardadas(&self, apagar: bool) -> Result<(u64, u64), String> {
+        let uso = self.com_banco(|b| Ok(b.capas_em_uso()?)).map_err(|e| e.to_string())?;
+        core_library::capas::sobras(&self.locais().capas(), &uso, apagar).map_err(|e| e.to_string())
+    }
+
     pub fn colecao(&self) -> Res<core_library::colecao::Colecao> {
         let c = self.config();
         let (linhas, pastas) =

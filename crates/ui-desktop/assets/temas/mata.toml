@@ -1,0 +1,36 @@
+[meta]
+nome      = "Mata"
+descricao = "Verde de folha e luz filtrada"
+
+[accent]
+default = "#8CCC66"
+
+[theme.dark]
+bg = "#0B100A"
+surface = "#121810"
+surface-raised = "#192018"
+surface-overlay = "#222A20"
+outline = "#303A2E"
+text = "#EBEEEA"
+text-muted = "#AAB0A9"
+text-faint = "#737972"
+
+[theme.light]
+bg = "#EDF3EC"
+surface = "#FBFCFA"
+surface-raised = "#FBFCFA"
+surface-overlay = "#FBFCFA"
+outline = "#D6DFD4"
+text = "#161D14"
+text-muted = "#4E594C"
+text-faint = "#7F8A7D"
+
+[theme.black]
+bg = "#000000"
+surface = "#090E08"
+surface-raised = "#10160F"
+surface-overlay = "#191F17"
+outline = "#262E25"
+text = "#EBEEEA"
+text-muted = "#AAB0A9"
+text-faint = "#737972"

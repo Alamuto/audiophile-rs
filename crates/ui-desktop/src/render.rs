@@ -36,6 +36,7 @@ mod guia;
 mod inicio;
 mod lateral;
 mod mini;
+mod nomes;
 mod paginas;
 mod playlists;
 mod plugins;

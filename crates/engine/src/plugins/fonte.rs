@@ -1,6 +1,6 @@
-//! Os plugins de baixar como primeira fonte dos pedidos (a [`Direta`] da esteira): cada pedido vira uma linha de
-//! execução que descobre onde a música está, chama o plugin que cuida daquele lugar e entrega a pasta. Se nenhum
-//! serve, diz por quê e a esteira segue para o Soulseek.
+//! O que vem antes do Soulseek nos pedidos (a [`Direta`] da esteira): cada pedido vira uma linha de execução que
+//! descobre onde a música está e entrega a pasta com ela. Um link vem primeiro do próprio site, se ele oferecer o
+//! arquivo; depois, do plugin que cuida daquele lugar. Se nada serve, diz por quê e a esteira segue para a rede.
 
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -14,6 +14,7 @@ use core_pipeline::esteira::{Andamento, Direta, Encomenda, e_link};
 use core_pipeline::texto::tokens;
 use tracing::{info, warn};
 
+use super::regras::site_do_link;
 use super::rodar::{Aviso, ErroRodar};
 use super::{Plugin, Plugins, Tipo};
 
@@ -159,6 +160,15 @@ impl Fonte {
                 std::thread::sleep(Duration::from_millis(1500));
             }
         }
+        if let Some(l) = candidatos.first().filter(|_| !parou()) {
+            match self.do_site(e, l, &consulta, eu) {
+                Ok(x) => return Ok(x),
+                Err(x) => {
+                    info!("o site do link: {x}");
+                    recusa = Some(x.to_string());
+                }
+            }
+        }
         if prontos && !parou() {
             for l in &candidatos {
                 match self.baixar(e, l, &consulta, eu) {
@@ -207,6 +217,29 @@ impl Fonte {
             Some(r) => r,
             None => nao(),
         })
+    }
+
+    /// O arquivo que o próprio site do link oferece.
+    fn do_site(
+        &self,
+        e: &Encomenda,
+        link: &str,
+        nome: &str,
+        eu: &Arc<AtomicBool>,
+    ) -> Result<(String, PathBuf), ErroRodar> {
+        let recebidos = (self.recebidos)()
+            .ok_or_else(|| ErroRodar::Falhou(i18n::tr!("escolha a pasta da coleção primeiro").to_owned()))?;
+        let _vaga = self
+            .mesa
+            .entrar(self.casa.estado().juntos, eu)
+            .ok_or(ErroRodar::Cancelado)?;
+        let quem = site_do_link(link).unwrap_or_default();
+        let quem = quem.trim_start_matches("www.").to_owned();
+        let nome = if e_link(nome) { "" } else { nome };
+        let pasta = self.casa.baixar_do_site(link, &recebidos, nome, e.faixa, eu, |f| {
+            self.mesa.contar(&e.pedido, eu, Andamento::Baixando(quem.clone(), f));
+        })?;
+        Ok((quem, pasta))
     }
 
     fn baixar(
@@ -325,9 +358,9 @@ mod testes {
 
     /// Um plugin que grava `a.flac` com o link que recebeu; com "falha" no link, sai com erro.
     #[cfg(windows)]
-    const BAIXA: &str = "@echo off\r\necho %~1| findstr falha >nul && (echo @flacora {\"event\":\"error\",\"message\":\"fora do ar\"}& exit /b 1)\r\necho @flacora {\"event\":\"progress\",\"value\":0.5}\r\necho %~1> \"%~2\\a.flac\"\r\necho @flacora {\"event\":\"saved\",\"path\":\"a.flac\"}\r\n";
+    const BAIXA: &str = "@echo off\r\necho %~1| findstr falha >nul && (echo @audiophile {\"event\":\"error\",\"message\":\"fora do ar\"}& exit /b 1)\r\necho @audiophile {\"event\":\"progress\",\"value\":0.5}\r\necho %~1> \"%~2\\a.flac\"\r\necho @audiophile {\"event\":\"saved\",\"path\":\"a.flac\"}\r\n";
     #[cfg(unix)]
-    const BAIXA: &str = "#!/bin/sh\ncase \"$1\" in *falha*) echo '@flacora {\"event\":\"error\",\"message\":\"fora do ar\"}'; exit 1;; esac\necho '@flacora {\"event\":\"progress\",\"value\":0.5}'\necho \"$1\" > \"$2/a.flac\"\necho '@flacora {\"event\":\"saved\",\"path\":\"a.flac\"}'\n";
+    const BAIXA: &str = "#!/bin/sh\ncase \"$1\" in *falha*) echo '@audiophile {\"event\":\"error\",\"message\":\"fora do ar\"}'; exit 1;; esac\necho '@audiophile {\"event\":\"progress\",\"value\":0.5}'\necho \"$1\" > \"$2/a.flac\"\necho '@audiophile {\"event\":\"saved\",\"path\":\"a.flac\"}'\n";
 
     fn fonte(nome: &str, com_plugin: bool, busca: Option<&str>, onde: Falso) -> (PathBuf, Fonte) {
         let d = std::env::temp_dir().join(format!("fonte-{nome}-{}", std::process::id()));
@@ -397,8 +430,22 @@ mod testes {
     fn sem_plugin_o_pedido_vai_direto_para_a_rede_e_so_o_link_para_aqui() {
         let (d, f) = fonte("sem", false, None, Falso(None, vec![]));
         assert!(!pedir(&f, "banda sol"));
-        assert!(pedir(&f, "https://loja.example/1"));
-        assert!(matches!(fim(&f), Andamento::Nada(m) if m.contains("link")));
+        let base = crate::plugins::site::testes::servir(vec![("/1", "text/html", b"<p>nada</p>".to_vec())]);
+        assert!(pedir(&f, &format!("{base}/1")));
+        assert!(matches!(fim(&f), Andamento::Nada(m) if m.contains("site")));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn o_site_do_link_vem_antes_do_plugin() {
+        let base = crate::plugins::site::testes::servir(vec![("/sol.flac", "audio/flac", b"do site".to_vec())]);
+        let (d, f) = fonte("site", true, None, Falso(None, vec![]));
+        assert!(pedir(&f, &format!("{base}/sol.flac")));
+        let Andamento::Chegou(quem, pasta) = fim(&f) else {
+            panic!("não veio")
+        };
+        assert_eq!(quem, "127.0.0.1");
+        assert_eq!(std::fs::read_to_string(pasta.join("sol.flac")).unwrap(), "do site");
         let _ = std::fs::remove_dir_all(&d);
     }
 

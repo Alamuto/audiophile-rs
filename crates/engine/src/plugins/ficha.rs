@@ -64,7 +64,7 @@ pub struct Ficha {
     pub opcoes: Vec<Opcao>,
     #[serde(rename = "env", default)]
     pub ambiente: BTreeMap<String, String>,
-    /// Precisa do navegador que o Flacora instala à parte.
+    /// Foi feito para um navegador à parte, que o app não traz.
     #[serde(rename = "browser", default)]
     pub navegador: bool,
     /// Extensão nossa: um endereço com `{query}` para o plugin que sabe procurar por palavras.

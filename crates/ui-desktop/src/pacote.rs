@@ -69,6 +69,76 @@ pub struct Info {
     pub erro: Option<String>,
 }
 
+/// Os temas que vêm com o app: (pasta, tokens.toml). Só viram uma pasta em `temas/` quando escolhidos, e daí em
+/// diante a pessoa pode mudá-los como qualquer outro.
+const PRONTOS: [(&str, &str); 6] = [
+    ("mata", include_str!("../assets/temas/mata.toml")),
+    ("manteiga", include_str!("../assets/temas/manteiga.toml")),
+    ("cacau", include_str!("../assets/temas/cacau.toml")),
+    ("vinho", include_str!("../assets/temas/vinho.toml")),
+    ("oceano", include_str!("../assets/temas/oceano.toml")),
+    ("violeta", include_str!("../assets/temas/violeta.toml")),
+];
+
+/// Os nomes e descrições dos prontos, para o catálogo (o arquivo guarda a mesma frase).
+const _TEXTOS: [&str; 12] = [
+    tr_chave!("Mata"),
+    tr_chave!("Verde de folha e luz filtrada"),
+    tr_chave!("Manteiga"),
+    tr_chave!("Amarelo claro, quente e macio"),
+    tr_chave!("Cacau"),
+    tr_chave!("Marrom de chocolate e caramelo"),
+    tr_chave!("Vinho"),
+    tr_chave!("Tinto escuro com rosa antigo"),
+    tr_chave!("Oceano"),
+    tr_chave!("Azul fundo com espuma"),
+    tr_chave!("Violeta"),
+    tr_chave!("Roxo de fim de tarde"),
+];
+
+/// Os prontos e os instalados. Um pronto que já virou pasta aparece como está nela.
+pub fn todos(temas: &Path) -> Vec<Info> {
+    let instalados = listar(temas);
+    let mut v: Vec<Info> = PRONTOS
+        .iter()
+        .map(|(id, texto)| {
+            let mut i = instalados.iter().find(|i| i.pasta == *id).cloned().unwrap_or(Info {
+                pasta: (*id).into(),
+                nome: (*id).into(),
+                descricao: String::new(),
+                amostra: None,
+                icones: 0,
+                fontes: 0,
+                erro: None,
+            });
+            if i.amostra.is_none() && i.erro.is_none() {
+                ler_tokens(&mut i, texto);
+            }
+            i.nome = i18n::traduzir(&i.nome).to_string();
+            i.descricao = i18n::traduzir(&i.descricao).to_string();
+            i
+        })
+        .collect();
+    v.extend(
+        instalados
+            .into_iter()
+            .filter(|i| PRONTOS.iter().all(|(id, _)| *id != i.pasta)),
+    );
+    v
+}
+
+/// Põe em `temas/` um tema pronto que ainda não está lá.
+pub fn preparar(temas: &Path, pasta: &str) -> std::io::Result<()> {
+    let d = temas.join(pasta);
+    match PRONTOS.iter().find(|(id, _)| *id == pasta) {
+        Some((_, texto)) if !d.exists() => {
+            std::fs::create_dir_all(&d)?;
+            std::fs::write(d.join("tokens.toml"), texto)
+        }
+        _ => Ok(()),
+    }
+}
+
 /// Os pacotes em `temas/`, em ordem de nome.
 pub fn listar(temas: &Path) -> Vec<Info> {
     let Ok(ler) = std::fs::read_dir(temas) else {
@@ -124,7 +194,18 @@ pub fn info(d: &Path) -> Info {
         }
         return i;
     };
-    if let Ok(t) = toml::from_str::<toml::Table>(&texto)
+    ler_tokens(&mut i, &texto);
+    if i.erro.is_none()
+        && let Ok(l) = std::fs::read_to_string(d.join("layout.toml"))
+    {
+        i.erro = crate::layout::ler(&l).1.into_iter().next();
+    }
+    i
+}
+
+/// Nome, descrição e amostra de um tokens.toml.
+fn ler_tokens(i: &mut Info, texto: &str) {
+    if let Ok(t) = toml::from_str::<toml::Table>(texto)
         && let Some(m) = t.get("meta").and_then(|m| m.as_table())
     {
         if let Some(n) = m.get("nome").and_then(|v| v.as_str()) {
@@ -134,16 +215,10 @@ pub fn info(d: &Path) -> Info {
             i.descricao = n.to_owned();
         }
     }
-    match crate::tokens::com_pacote(&texto) {
+    match crate::tokens::com_pacote(texto) {
         Ok(t) => i.amostra = Some(amostra_de(&t)),
         Err(e) => i.erro = Some(erro_legivel(&e)),
     }
-    if i.erro.is_none()
-        && let Ok(l) = std::fs::read_to_string(d.join("layout.toml"))
-    {
-        i.erro = crate::layout::ler(&l).1.into_iter().next();
-    }
-    i
 }
 
 pub fn amostra_de(t: &crate::tokens::Tokens) -> [[crate::cor::Cor; 4]; 2] {
@@ -297,6 +372,22 @@ mod testes {
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(&d).unwrap();
         d
+    }
+
+    #[test]
+    fn os_temas_prontos_carregam_e_so_viram_pasta_quando_escolhidos() {
+        let d = pasta_temp("prontos");
+        let v = todos(&d);
+        assert_eq!(v.len(), PRONTOS.len());
+        for i in &v {
+            assert_eq!(i.erro, None, "{}", i.pasta);
+            assert!(i.amostra.is_some() && !i.descricao.is_empty());
+        }
+        preparar(&d, "mata").unwrap();
+        preparar(&d, "não existe").unwrap();
+        assert_eq!(listar(&d).len(), 1);
+        assert_eq!(todos(&d).len(), PRONTOS.len());
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

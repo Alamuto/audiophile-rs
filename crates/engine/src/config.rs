@@ -130,6 +130,8 @@ pub struct Esteira {
     pub organizar_arquivos: bool,
     /// Ao importar: gêneros pelo mapa compartilhado com o Dopamine.
     pub organizar_generos: bool,
+    /// Pastas e nomes do que chega, por exemplo `{albumartist}/{album}/{track:02d} {title}`; vazio = como veio.
+    pub padrao_nomes: String,
     /// Taxa do Opus nos prontos (ex.: `160k`).
     pub taxa_opus: String,
     /// Formato dos prontos: `opus` (de fábrica), `mp3`, `m4a`... (o celular toca todos).
@@ -211,6 +213,7 @@ impl Default for Esteira {
             quarentena_flac_falso: false,
             organizar_arquivos: true,
             organizar_generos: true,
+            padrao_nomes: String::new(),
             taxa_opus: "160k".into(),
             formato_prontos: "opus".into(),
             qualidade_prontos: String::new(),

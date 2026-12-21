@@ -543,6 +543,26 @@ impl Casca {
             }
             return;
         }
+        // `tema:ID`: aplica um tema pronto e mostra a galeria
+        if let Some(id) = qual.strip_prefix("tema:") {
+            self.abrir_para_captura("config:0", window, cx);
+            let acao = crate::config_ui::AcaoConfig::Pacote(id.to_owned());
+            self.executar(&Acao::Config(acao), window, cx);
+            self.config_rolagem
+                .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-900.0)));
+            return;
+        }
+        // `nomes`: o diálogo de pastas e nomes; `nomes:MODELO` com um modelo digitado
+        if qual == "nomes" || qual.starts_with("nomes:") {
+            use crate::nomes_ui::AcaoNomes;
+            self.abrir_para_captura("config:1", window, cx);
+            self.executar(&Acao::Nomes(AcaoNomes::Abrir), window, cx);
+            let modelo = qual.strip_prefix("nomes:").map(str::to_owned);
+            if let (Some(m), Some((e, _))) = (modelo, &self.nomes_ui.campo) {
+                e.update(cx, |s, cx| s.set_value(m, window, cx));
+            }
+            return;
+        }
         // `verificador`: a tela; `verificador:CAMINHO` já confere
         if let Some(r) = qual.strip_prefix("verificador") {
             self.ir(Tela::Verificador);
@@ -2593,6 +2613,7 @@ impl Casca {
                 (440.0, self.dialogo_confirmar(&a, &b, &c, v, cx))
             }
             Dialogo::PlanoDownloads => (560.0, self.dialogo_plano_downloads(v, cx)),
+            Dialogo::Nomes => (640.0, self.dialogo_nomes(v, cx)),
             Dialogo::Editar => (720.0, self.dialogo_editar(v, altura, cx)),
             Dialogo::Fazer {
                 icone,

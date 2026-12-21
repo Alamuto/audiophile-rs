@@ -46,6 +46,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="audiophile" />
             </intent-filter>
+            <!-- Compartilhar › Audiophile: o link de uma música vira um pedido ao PC -->
+            <intent-filter android:label="@string/tasker_pedir">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/atalhos" />
         </activity>
 

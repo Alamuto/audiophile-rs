@@ -77,6 +77,8 @@ impl Casca {
         let ligado = !recusado && !q.estado.desligados.contains(&f.id);
         let sub = if recusado {
             p.decisao.frase()
+        } else if f.navegador {
+            tr!("Precisa de um navegador à parte: aqui pode não funcionar").to_owned()
         } else if f.sites.is_empty() {
             f.descricao.clone()
         } else {
@@ -269,7 +271,7 @@ impl Casca {
             let atual = QUANTOS.iter().position(|n| *n >= q.estado.juntos).unwrap_or(3);
             let seg = self.segmentos(
                 "plugin_juntos",
-                &[("circle", "1"), ("circle", "2"), ("circle", "3"), ("circle", "4")],
+                &[("", "1"), ("", "2"), ("", "3"), ("", "4")],
                 atual,
                 56.0,
                 QUANTOS.iter().map(|n| a(AcaoPlugins::Juntos(*n))).collect(),
@@ -278,7 +280,7 @@ impl Casca {
             );
             linhas.push(self.linha_cfg(
                 "plugin_juntos_l",
-                "layers",
+                "layers-2",
                 tr!("Ao mesmo tempo"),
                 tr!("Quantos pedidos os plugins baixam juntos"),
                 Some(seg.into_any_element()),

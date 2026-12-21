@@ -146,6 +146,41 @@ fn gravar_atomico(destino: &Path, bytes: &[u8]) -> std::io::Result<()> {
     })
 }
 
+/// Quanto as capas guardadas ocupam: (tudo, só as que nenhuma música usa). Com `apagar`, tira estas. As dos
+/// últimos minutos ficam: podem ser de uma leitura da coleção que ainda não terminou.
+pub fn sobras(dir: &Path, em_uso: &std::collections::HashSet<String>, apagar: bool) -> std::io::Result<(u64, u64)> {
+    let ler = match std::fs::read_dir(dir) {
+        Ok(l) => l,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok((0, 0)),
+        Err(e) => return Err(e),
+    };
+    let (mut tudo, mut sobra) = (0, 0);
+    for e in ler.flatten() {
+        let Ok(m) = e.metadata() else { continue };
+        if !m.is_file() {
+            continue;
+        }
+        tudo += m.len();
+        let nome = e.file_name().to_string_lossy().into_owned();
+        // `hash.jpg`, `hash-512.jpg`, `hash-fundo.png`: só mexe no que este cache criou
+        let Some(hash) = nome.get(..64).filter(|h| h.bytes().all(|b| b.is_ascii_hexdigit())) else {
+            continue;
+        };
+        let nova = m
+            .modified()
+            .ok()
+            .and_then(|t| t.elapsed().ok())
+            .is_none_or(|t| t.as_secs() < 3600);
+        if em_uso.contains(hash) || nova {
+            continue;
+        }
+        if !apagar || std::fs::remove_file(e.path()).is_ok() {
+            sobra += m.len();
+        }
+    }
+    Ok((tudo, sobra))
+}
+
 /// Guarda a capa (se ainda não estiver no cache) e devolve os dados dela para o banco.
 pub fn guardar(dir: &Path, bytes: &[u8]) -> Result<Capa, ErroCapa> {
     let hash = blake3::hash(bytes).to_hex().to_string();
@@ -186,6 +221,34 @@ pub fn guardar(dir: &Path, bytes: &[u8]) -> Result<Capa, ErroCapa> {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn so_sobra_o_que_ninguem_usa_e_e_deste_cache() {
+        let d = std::env::temp_dir().join(format!("capas-sobras-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let (a, b, c) = ("a".repeat(64), "b".repeat(64), "c".repeat(64));
+        let velho = std::time::SystemTime::now() - std::time::Duration::from_secs(7200);
+        for (n, antigo) in [
+            (format!("{a}.jpg"), true),
+            (format!("{b}.jpg"), true),
+            (format!("{b}-fundo.png"), true),
+            (format!("{c}.jpg"), false),
+            ("minha foto.jpg".to_owned(), true),
+        ] {
+            let f = std::fs::File::create(d.join(n)).unwrap();
+            std::io::Write::write_all(&mut &f, b"1234").unwrap();
+            if antigo {
+                f.set_modified(velho).unwrap();
+            }
+        }
+        let uso = [a.clone()].into();
+        assert_eq!(sobras(&d, &uso, false).unwrap(), (20, 8));
+        assert_eq!(sobras(&d, &uso, true).unwrap(), (20, 8));
+        assert_eq!(sobras(&d, &uso, true).unwrap(), (12, 0));
+        assert!(d.join("minha foto.jpg").exists() && d.join(format!("{a}.jpg")).exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn capa_externa_na_ordem_da_pasta_e_sem_caixa() {

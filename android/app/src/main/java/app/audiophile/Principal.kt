@@ -62,12 +62,12 @@ class Principal : ComponentActivity() {
             val escuroSistema = isSystemInDarkTheme()
             val papeis =
                 when (p.tema) {
-                    TemaEscolhido.Escuro -> Tokens.temaDark
-                    TemaEscolhido.Preto -> Tokens.temaBlack
-                    TemaEscolhido.Claro -> Tokens.temaLight
-                    TemaEscolhido.Sistema -> if (escuroSistema) Tokens.temaDark else Tokens.temaLight
+                    TemaEscolhido.Escuro -> p.cores.escuro
+                    TemaEscolhido.Preto -> p.cores.preto
+                    TemaEscolhido.Claro -> p.cores.claro
+                    TemaEscolhido.Sistema -> if (escuroSistema) p.cores.escuro else p.cores.claro
                 }
-            val claro = papeis == Tokens.temaLight
+            val claro = papeis == p.cores.claro
             androidx.compose.runtime.LaunchedEffect(claro) {
                 val barra = if (claro) SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT) else SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = barra, navigationBarStyle = barra)
@@ -80,7 +80,7 @@ class Principal : ComponentActivity() {
                 when {
                     p.acento != AcentoEscolhido.DaCapa -> Color(p.acento.cor)
                     hash != null -> cor.acento
-                    else -> Tokens.acentoPadrao
+                    else -> p.cores.destaque
                 }
             Tema(alvo, papeis) { App() }
         }
@@ -119,6 +119,19 @@ class Principal : ComponentActivity() {
                 estado.aoCarregar { c -> estado.tocador.tocar(c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem(tr("Embaralhando"), tr("Todas as faixas"))); Ui.player = true }
             i.action == "app.audiophile.AMADAS" ->
                 estado.aoCarregar { c -> if (c.amadas.isNotEmpty()) estado.tocador.tocar(c.amadas, 0, de = Origem(tr("Tocando"), tr("Faixas amadas"))); Ui.pendente = { Ui.nav?.abrir(Tela.Amadas) } }
+            i.action == Intent.ACTION_SEND -> {
+                // os apps mandam o link sozinho ou no meio de uma frase
+                val texto = i.getStringExtra(Intent.EXTRA_TEXT).orEmpty().trim()
+                val pedido = linkEm(texto) ?: texto.lineSequence().firstOrNull().orEmpty().take(200)
+                if (pedido.isNotBlank()) {
+                    Ui.player = false
+                    Ui.fila = false
+                    Ui.acoes = null
+                    Ui.pedirAoPc = pedido
+                    Ui.pendente = { Ui.nav?.irPc() }
+                    if (!estado.pc.pareado) Ui.avisar(tr("Pareie com o PC para pedir músicas"))
+                }
+            }
             i.action == "app.audiophile.PEDIR" -> {
                 // o player e as folhas fecham para o pedido ficar à vista
                 Ui.player = false
@@ -130,3 +143,6 @@ class Principal : ComponentActivity() {
         }
     }
 }
+
+/** O primeiro endereço de um texto, sem a pontuação que vier grudada no fim. */
+internal fun linkEm(texto: String): String? = Regex("https?://\\S+").find(texto)?.value?.trimEnd('.', ',', ')', '"', '\'', '!', ';')

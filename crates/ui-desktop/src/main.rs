@@ -58,6 +58,7 @@ mod layout;
 mod listas;
 mod mini;
 mod mola;
+mod nomes_ui;
 mod pacote;
 mod paginas_ui;
 mod plugins_ui;

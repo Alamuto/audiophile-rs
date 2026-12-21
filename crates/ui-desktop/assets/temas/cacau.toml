@@ -1,0 +1,36 @@
+[meta]
+nome      = "Cacau"
+descricao = "Marrom de chocolate e caramelo"
+
+[accent]
+default = "#E99E5E"
+
+[theme.dark]
+bg = "#150C07"
+surface = "#1E140D"
+surface-raised = "#271B13"
+surface-overlay = "#32241B"
+outline = "#433329"
+text = "#F0ECE9"
+text-muted = "#B5ACA6"
+text-faint = "#7F756F"
+
+[theme.light]
+bg = "#F8EFE9"
+surface = "#FEFBF9"
+surface-raised = "#FEFBF9"
+surface-overlay = "#FEFBF9"
+outline = "#E8D9D0"
+text = "#231810"
+text-muted = "#625146"
+text-faint = "#938278"
+
+[theme.black]
+bg = "#000000"
+surface = "#120A06"
+surface-raised = "#1A120C"
+surface-overlay = "#251A14"
+outline = "#352821"
+text = "#F0ECE9"
+text-muted = "#B5ACA6"
+text-faint = "#7F756F"

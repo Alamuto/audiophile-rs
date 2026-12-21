@@ -1,0 +1,20 @@
+package app.audiophile.tema
+
+import androidx.compose.ui.graphics.Color
+import app.audiophile.tr
+import app.audiophile.trChave
+
+/** As combinações de cores prontas, as mesmas do PC (`crates/ui-desktop/assets/temas`). */
+@Suppress("ktlint:standard:max-line-length")
+enum class Combinacao(val rotuloPt: String, val destaque: Color, val escuro: Cores, val claro: Cores, val preto: Cores) {
+    Padrao(trChave("Padrão"), Tokens.acentoPadrao, Tokens.temaDark, Tokens.temaLight, Tokens.temaBlack),
+    Mata(trChave("Mata"), Color(0xFF8CCC66), Cores(Color(0xFF0B100A), Color(0xFF121810), Color(0xFF192018), Color(0xFF222A20), Color(0xFF303A2E), Color(0xFFEBEEEA), Color(0xFFAAB0A9), Color(0xFF737972), Color(0xB3000000)), Cores(Color(0xFFEDF3EC), Color(0xFFFBFCFA), Color(0xFFFBFCFA), Color(0xFFFBFCFA), Color(0xFFD6DFD4), Color(0xFF161D14), Color(0xFF4E594C), Color(0xFF7F8A7D), Color(0x4D000000)), Cores(Color(0xFF000000), Color(0xFF090E08), Color(0xFF10160F), Color(0xFF191F17), Color(0xFF262E25), Color(0xFFEBEEEA), Color(0xFFAAB0A9), Color(0xFF737972), Color(0xCC000000))),
+    Manteiga(trChave("Manteiga"), Color(0xFFF1C955), Cores(Color(0xFF110E06), Color(0xFF19160C), Color(0xFF221E12), Color(0xFF2C271A), Color(0xFF3B3627), Color(0xFFEEEDE8), Color(0xFFB0AEA6), Color(0xFF7A776E), Color(0xB3000000)), Cores(Color(0xFFF4F1E8), Color(0xFFFDFCF9), Color(0xFFFDFCF9), Color(0xFFFDFCF9), Color(0xFFE1DCCE), Color(0xFF1E1A0F), Color(0xFF5A5545), Color(0xFF8B8676), Color(0x4D000000)), Cores(Color(0xFF000000), Color(0xFF0F0C05), Color(0xFF17140B), Color(0xFF201D13), Color(0xFF2F2B1F), Color(0xFFEEEDE8), Color(0xFFB0AEA6), Color(0xFF7A776E), Color(0xCC000000))),
+    Cacau(trChave("Cacau"), Color(0xFFE99E5E), Cores(Color(0xFF150C07), Color(0xFF1E140D), Color(0xFF271B13), Color(0xFF32241B), Color(0xFF433329), Color(0xFFF0ECE9), Color(0xFFB5ACA6), Color(0xFF7F756F), Color(0xB3000000)), Cores(Color(0xFFF8EFE9), Color(0xFFFEFBF9), Color(0xFFFEFBF9), Color(0xFFFEFBF9), Color(0xFFE8D9D0), Color(0xFF231810), Color(0xFF625146), Color(0xFF938278), Color(0x4D000000)), Cores(Color(0xFF000000), Color(0xFF120A06), Color(0xFF1A120C), Color(0xFF251A14), Color(0xFF352821), Color(0xFFF0ECE9), Color(0xFFB5ACA6), Color(0xFF7F756F), Color(0xCC000000))),
+    Vinho(trChave("Vinho"), Color(0xFFEC8398), Cores(Color(0xFF150B0D), Color(0xFF1E1215), Color(0xFF28191D), Color(0xFF332226), Color(0xFF443135), Color(0xFFF1EBEC), Color(0xFFB6ABAD), Color(0xFF807476), Color(0xB3000000)), Cores(Color(0xFFF9EDEF), Color(0xFFFEFBFB), Color(0xFFFEFBFB), Color(0xFFFEFBFB), Color(0xFFE9D7DA), Color(0xFF241619), Color(0xFF644F53), Color(0xFF958084), Color(0x4D000000)), Cores(Color(0xFF000000), Color(0xFF12090B), Color(0xFF1B1013), Color(0xFF26191C), Color(0xFF36272A), Color(0xFFF1EBEC), Color(0xFFB6ABAD), Color(0xFF807476), Color(0xCC000000))),
+    Oceano(trChave("Oceano"), Color(0xFF51C7F1), Cores(Color(0xFF061017), Color(0xFF0C1820), Color(0xFF12202A), Color(0xFF1A2A35), Color(0xFF273946), Color(0xFFE8EEF1), Color(0xFFA6AFB7), Color(0xFF6E7981), Color(0xB3000000)), Cores(Color(0xFFE8F2FA), Color(0xFFF9FCFF), Color(0xFFF9FCFF), Color(0xFFF9FCFF), Color(0xFFCFDFEB), Color(0xFF0E1C26), Color(0xFF455866), Color(0xFF768997), Color(0x4D000000)), Cores(Color(0xFF000000), Color(0xFF050D14), Color(0xFF0B151D), Color(0xFF121E27), Color(0xFF1F2D37), Color(0xFFE8EEF1), Color(0xFFA6AFB7), Color(0xFF6E7981), Color(0xCC000000))),
+    Violeta(trChave("Violeta"), Color(0xFFC699F8), Cores(Color(0xFF100C16), Color(0xFF18141F), Color(0xFF201B29), Color(0xFF2A2434), Color(0xFF393345), Color(0xFFEDECF1), Color(0xFFAFACB6), Color(0xFF797581), Color(0xB3000000)), Cores(Color(0xFFF2EFFA), Color(0xFFFCFBFE), Color(0xFFFCFBFE), Color(0xFFFCFBFE), Color(0xFFDED9EA), Color(0xFF1C1825), Color(0xFF585165), Color(0xFF898296), Color(0x4D000000)), Cores(Color(0xFF000000), Color(0xFF0D0A13), Color(0xFF15121C), Color(0xFF1F1A27), Color(0xFF2D2837), Color(0xFFEDECF1), Color(0xFFAFACB6), Color(0xFF797581), Color(0xCC000000))),
+    ;
+
+    val rotulo get() = tr(rotuloPt)
+}

@@ -1,0 +1,36 @@
+[meta]
+nome      = "Manteiga"
+descricao = "Amarelo claro, quente e macio"
+
+[accent]
+default = "#F1C955"
+
+[theme.dark]
+bg = "#110E06"
+surface = "#19160C"
+surface-raised = "#221E12"
+surface-overlay = "#2C271A"
+outline = "#3B3627"
+text = "#EEEDE8"
+text-muted = "#B0AEA6"
+text-faint = "#7A776E"
+
+[theme.light]
+bg = "#F4F1E8"
+surface = "#FDFCF9"
+surface-raised = "#FDFCF9"
+surface-overlay = "#FDFCF9"
+outline = "#E1DCCE"
+text = "#1E1A0F"
+text-muted = "#5A5545"
+text-faint = "#8B8676"
+
+[theme.black]
+bg = "#000000"
+surface = "#0F0C05"
+surface-raised = "#17140B"
+surface-overlay = "#201D13"
+outline = "#2F2B1F"
+text = "#EEEDE8"
+text-muted = "#B0AEA6"
+text-faint = "#7A776E"

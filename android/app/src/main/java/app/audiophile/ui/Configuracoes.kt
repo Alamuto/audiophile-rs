@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.audiophile.AcaoDaBarra
 import app.audiophile.AcentoEscolhido
+import app.audiophile.tema.Combinacao
 import app.audiophile.ModoCapas
 import app.audiophile.ModoGanho
 import app.audiophile.TemaEscolhido
@@ -116,6 +117,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
 
         if (grupo == "aparencia") {
         item(key = "tema") { Opcao(Icones.moon, tr("Tema"), p.tema.rotulo) { escolha = Escolha(tr("Tema"), TemaEscolhido.entries, p.tema, { it.rotulo }) { p.tema = it } } }
+        item(key = "cores") { Opcao(Icones.palette, tr("Cores"), p.cores.rotulo) { escolha = Escolha(tr("Cores"), Combinacao.entries, p.cores, { it.rotulo }) { p.cores = it } } }
         item(key = "acento") { Opcao(Icones.palette, tr("Cor de destaque"), p.acento.rotulo) { escolha = Escolha(tr("Cor de destaque"), AcentoEscolhido.entries, p.acento, { it.rotulo }) { p.acento = it } } }
         item(key = "cantos") { Interruptor(Icones.layoutGrid, tr("Cantos arredondados"), tr("Nas capas e nos cartões"), p.cantosRedondos) { p.cantosRedondos = it } }
         item(key = "capas") { Opcao(Icones.disc3, tr("Capas"), p.modoCapas.rotulo) { escolha = Escolha(tr("Capas"), ModoCapas.entries, p.modoCapas, { it.rotulo }) { p.modoCapas = it } } }
@@ -343,6 +345,11 @@ private fun <T> FolhaEscolha(e: Escolha<T>, fechar: () -> Unit) {
                     }.padding(horizontal = Tokens.x4),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    if (o is Combinacao) {
+                        // o fundo e o destaque da combinação, na mesma bolinha
+                        Box(Modifier.size(24.dp).clip(CircleShape).background(o.escuro.surfaceOverlay), Alignment.Center) { Box(Modifier.size(12.dp).clip(CircleShape).background(o.destaque)) }
+                        Spacer(Modifier.width(Tokens.x3))
+                    }
                     if (o is AcentoEscolhido && o != AcentoEscolhido.DaCapa) {
                         Box(Modifier.size(20.dp).clip(CircleShape).background(Color(o.cor)))
                         Spacer(Modifier.width(Tokens.x3))

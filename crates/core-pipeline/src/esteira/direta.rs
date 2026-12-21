@@ -1,4 +1,4 @@
-//! A fonte direta: quem traz um pedido sem passar pela busca na rede (um plugin de baixar). Quando existe, é
+//! A fonte direta: quem traz um pedido sem passar pela busca na rede (o site de um link, um plugin de baixar). Quando existe, é
 //! a primeira tentativa de todo pedido; o Soulseek fica de reserva para quando ela não tem ou falha.
 //!
 //! A fonte trabalha por conta própria e o relógio da esteira pergunta como vai: nada aqui espera.
@@ -118,7 +118,7 @@ impl Esteira {
         self.esquecer_direta(&p.id)?;
         if p.estado != Estado::Buscando {
             self.pedidos
-                .mover(&p.id, Estado::Buscando, "procurando pelos plugins")?;
+                .mover(&p.id, Estado::Buscando, "procurando no site do link e nos plugins")?;
         }
         Ok(true)
     }
@@ -133,7 +133,7 @@ impl Esteira {
             match como {
                 // reabriu no meio: começa de novo
                 None if vem_direto(&p) => {
-                    let p = self.pedidos.mover(&p.id, Estado::Buscando, "retomando pelos plugins")?;
+                    let p = self.pedidos.mover(&p.id, Estado::Buscando, "retomando do começo")?;
                     self.iniciar_busca(&p)?;
                 }
                 None | Some(Andamento::Procurando) => {}
@@ -184,7 +184,7 @@ impl Esteira {
         })?;
         if p.estado == Estado::Buscando {
             self.pedidos
-                .mover(&p.id, Estado::Baixando, &format!("baixando pelo plugin {fonte}"))?;
+                .mover(&p.id, Estado::Baixando, &format!("baixando de {fonte}"))?;
         } else {
             self.pedidos.contar(&p.id)?;
         }
@@ -195,7 +195,7 @@ impl Esteira {
         let audio = arquivos::audio_em(&pasta);
         if audio.is_empty() {
             let _ = std::fs::remove_dir_all(&pasta);
-            return self.largar_direta(p, "o plugin não trouxe nenhuma música").map(drop);
+            return self.largar_direta(p, "não veio nenhuma música").map(drop);
         }
         if let Some(d) = &self.direta {
             d.cancelar(&p.id); // já é da esteira
@@ -210,11 +210,8 @@ impl Esteira {
                 ..Default::default()
             },
         )?;
-        self.pedidos.mover(
-            &p.id,
-            Estado::Verificando,
-            &format!("o plugin {fonte} trouxe {n} música(s)"),
-        )?;
+        self.pedidos
+            .mover(&p.id, Estado::Verificando, &format!("{n} música(s) de {fonte}"))?;
         self.andar(&p.id);
         Ok(())
     }
@@ -239,13 +236,10 @@ impl Esteira {
             self.pedidos.mover(
                 &p.id,
                 Estado::Buscando,
-                &format!("o plugin não serviu ({motivo}); buscando no Soulseek"),
+                &format!("não deu certo ({motivo}); buscando no Soulseek"),
             )?;
         } else {
-            self.log(format!(
-                "{}: plugin não serviu ({motivo}); vai para o Soulseek",
-                p.titulo
-            ));
+            self.log(format!("{}: não deu certo ({motivo}); vai para o Soulseek", p.titulo));
         }
         let p = self.exigir(&p.id)?;
         self.iniciar_busca(&p)?;

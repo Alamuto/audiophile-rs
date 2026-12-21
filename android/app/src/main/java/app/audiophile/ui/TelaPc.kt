@@ -311,6 +311,7 @@ private fun Pedir(nav: Navegacao) {
     var perdas by rememberSaveable { mutableStateOf(false) }
     var noCelular by rememberSaveable { mutableStateOf(false) }
     var buscando by remember { mutableStateOf(false) }
+    val link = termo.trim().let { it.startsWith("https://") || it.startsWith("http://") }
     val escopo = rememberCoroutineScope()
     LaunchedEffect(Ui.pedirAoPc) {
         Ui.pedirAoPc?.let {
@@ -328,7 +329,7 @@ private fun Pedir(nav: Navegacao) {
             Icon(Icones.search, null, Modifier.size(20.dp), tint = cores.textMuted)
             Spacer(Modifier.width(Tokens.x2))
             Box(Modifier.weight(1f)) {
-                if (termo.isEmpty()) Texto(tr("Artista e álbum (ou faixa)"), Tokens.tipoBody, cores.textFaint)
+                if (termo.isEmpty()) Texto(tr("Artista e álbum, ou um link"), Tokens.tipoBody, cores.textFaint)
                 BasicTextField(
                     termo,
                     { termo = it },
@@ -344,7 +345,7 @@ private fun Pedir(nav: Navegacao) {
         }
         Spacer(Modifier.height(Tokens.x3))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
-            items(listOf("album" to tr("Álbum"), "faixa" to tr("Faixa"), "artista" to tr("Discografia")), key = { it.first }) { (k, r) -> Chip(r, tipo == k) { tipo = k } }
+            if (!link) items(listOf("album" to tr("Álbum"), "faixa" to tr("Faixa"), "artista" to tr("Discografia")), key = { it.first }) { (k, r) -> Chip(r, tipo == k) { tipo = k } }
             item { Chip(if (perdas) tr("Aceita MP3") else tr("Só sem perdas"), perdas) { perdas = !perdas } }
         }
         if (estado.prefs.pcOuve) {
@@ -361,7 +362,8 @@ private fun Pedir(nav: Navegacao) {
                     pc.pedir(termo.trim(), tipo, perdas, noCelular) { termo = "" }
                 }
             }
-            Box(Modifier.weight(1f)) {
+            // um link já diz qual é a música: não há o que escolher antes
+            if (!link) Box(Modifier.weight(1f)) {
                 BotaoGrande(Icones.list, if (buscando) tr("Procurando…") else tr("Escolher fonte"), false) {
                     if (termo.isBlank() || buscando) return@BotaoGrande
                     foco.clearFocus()
@@ -376,7 +378,7 @@ private fun Pedir(nav: Navegacao) {
             }
         }
         Spacer(Modifier.height(Tokens.x2))
-        Texto(tr("“Pedir” deixa o PC escolher a melhor fonte; “Escolher fonte” mostra as opções com a nota de cada uma."), Tokens.tipoCaption, cores.textFaint, linhas = 3)
+        Texto(if (link) tr("O PC vê que música é e traz do próprio site, se ele oferecer o arquivo, ou de outra fonte.") else tr("“Pedir” deixa o PC escolher a melhor fonte; “Escolher fonte” mostra as opções com a nota de cada uma."), Tokens.tipoCaption, cores.textFaint, linhas = 3)
     }
 }
 

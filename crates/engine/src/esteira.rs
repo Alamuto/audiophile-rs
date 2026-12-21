@@ -202,6 +202,7 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
     a.quarentena_flac_falso = e.quarentena_flac_falso;
     a.organizar_arquivos = e.organizar_arquivos;
     a.organizar_generos = e.organizar_generos;
+    a.padrao_nomes.clone_from(&e.padrao_nomes);
     a.prontos = Some(e.prontos.clone()).filter(|p| !p.as_os_str().is_empty());
     if core_pipeline::conversao::formatos::taxa_bits(&e.taxa_opus).is_some() {
         a.taxa_opus = e.taxa_opus.clone();

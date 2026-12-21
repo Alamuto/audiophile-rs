@@ -45,6 +45,8 @@ ureq = "3"
 sha2 = "0.10"
 # plugins: o site de um link e os pacotes `.fext` cifrados (versões já usadas no workspace)
 url = "2"
+# os links de arquivo de uma página (já usada no workspace); MIT OR Apache-2.0
+regex = "1"
 aes-gcm = "0.10"
 # assinatura dos pacotes (a mesma crate que o iroh já traz); BSD-3-Clause
 ed25519-dalek = "3"

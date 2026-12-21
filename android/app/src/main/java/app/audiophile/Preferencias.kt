@@ -108,6 +108,7 @@ class Preferencias(ctx: Context) {
 
     // ── Aparência (ui, personalize) ──
     var tema by enum("tema", TemaEscolhido.Escuro) // theme, black_theme
+    var cores by enum("cores", app.audiophile.tema.Combinacao.Padrao)
     var acento by enum("acento", AcentoEscolhido.DaCapa) // accent
     var cantosRedondos by bool("cantos_redondos", true) // round_mode
     var capasQuadradas by bool("capas_quadradas", true) // square_covers

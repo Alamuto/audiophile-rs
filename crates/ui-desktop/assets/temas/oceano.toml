@@ -1,0 +1,36 @@
+[meta]
+nome      = "Oceano"
+descricao = "Azul fundo com espuma"
+
+[accent]
+default = "#51C7F1"
+
+[theme.dark]
+bg = "#061017"
+surface = "#0C1820"
+surface-raised = "#12202A"
+surface-overlay = "#1A2A35"
+outline = "#273946"
+text = "#E8EEF1"
+text-muted = "#A6AFB7"
+text-faint = "#6E7981"
+
+[theme.light]
+bg = "#E8F2FA"
+surface = "#F9FCFF"
+surface-raised = "#F9FCFF"
+surface-overlay = "#F9FCFF"
+outline = "#CFDFEB"
+text = "#0E1C26"
+text-muted = "#455866"
+text-faint = "#768997"
+
+[theme.black]
+bg = "#000000"
+surface = "#050D14"
+surface-raised = "#0B151D"
+surface-overlay = "#121E27"
+outline = "#1F2D37"
+text = "#E8EEF1"
+text-muted = "#A6AFB7"
+text-faint = "#6E7981"

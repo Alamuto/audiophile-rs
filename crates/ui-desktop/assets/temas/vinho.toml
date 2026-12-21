@@ -1,0 +1,36 @@
+[meta]
+nome      = "Vinho"
+descricao = "Tinto escuro com rosa antigo"
+
+[accent]
+default = "#EC8398"
+
+[theme.dark]
+bg = "#150B0D"
+surface = "#1E1215"
+surface-raised = "#28191D"
+surface-overlay = "#332226"
+outline = "#443135"
+text = "#F1EBEC"
+text-muted = "#B6ABAD"
+text-faint = "#807476"
+
+[theme.light]
+bg = "#F9EDEF"
+surface = "#FEFBFB"
+surface-raised = "#FEFBFB"
+surface-overlay = "#FEFBFB"
+outline = "#E9D7DA"
+text = "#241619"
+text-muted = "#644F53"
+text-faint = "#958084"
+
+[theme.black]
+bg = "#000000"
+surface = "#12090B"
+surface-raised = "#1B1013"
+surface-overlay = "#26191C"
+outline = "#36272A"
+text = "#F1EBEC"
+text-muted = "#B6ABAD"
+text-faint = "#807476"

@@ -322,9 +322,11 @@ impl Casca {
             tr!("Trazer o álbum deste link")
         };
         let sub = if self.motor.traz_por_plugin() {
-            tr!("O app vê o que é, tenta os seus plugins de baixar e, se não vier, procura no Soulseek.")
+            tr!(
+                "Vem do próprio site, se ele oferecer o arquivo. Senão, o app tenta os seus plugins e depois o Soulseek."
+            )
         } else {
-            tr!("O app vê o que é e procura no Soulseek. Nada é baixado do site do link.")
+            tr!("Vem do próprio site, se ele oferecer o arquivo. Senão, o app procura no Soulseek.")
         };
         let cartao = div()
             .p(px(22.0))

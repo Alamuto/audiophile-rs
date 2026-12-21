@@ -1,4 +1,5 @@
-//! Abre o programa de um plugin e lê o que ele conta (linhas `@flacora {…}`; o resto é registro).
+//! Abre o programa de um plugin e lê o que ele conta (linhas `@audiophile {…}`, ou a marca
+//! antiga do formato `.fext`; o resto é registro).
 
 use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
@@ -35,7 +36,8 @@ pub enum Aviso {
 pub fn ler_linha(linha: &str) -> Aviso {
     let solta = || Aviso::Registro(linha.to_owned());
     let Some(v) = linha
-        .strip_prefix("@flacora ")
+        .strip_prefix("@audiophile ")
+        .or_else(|| linha.strip_prefix("@flacora "))
         .and_then(|j| serde_json::from_str::<Value>(j).ok())
     else {
         return solta();
@@ -151,6 +153,7 @@ pub fn rodar(
     let mut cmd = Command::new(p.pasta.join(programa));
     cmd.args(args)
         .envs(p.ficha.ambiente.iter().map(|(k, x)| (k, preencher(x, &v, None))))
+        .env("AUDIOPHILE_EVENTS", "1")
         .env("FLACORA_EVENTS", "1")
         .current_dir(&dados)
         .stdin(Stdio::null())
@@ -259,7 +262,7 @@ mod testes {
             Aviso::Progresso(1.0)
         );
         assert_eq!(
-            ler_linha(r#"@flacora {"event":"links","links":{"A":"https://a.example","B":"file:///c"}}"#),
+            ler_linha(r#"@audiophile {"event":"links","links":{"A":"https://a.example","B":"file:///c"}}"#),
             Aviso::Links(vec![("A".into(), "https://a.example".into())])
         );
     }
@@ -303,9 +306,9 @@ mod testes {
     }
 
     #[cfg(windows)]
-    const SALVA: &str = "@echo off\r\necho x> \"%~1\\a.flac\"\r\necho @flacora {\"event\":\"saved\",\"path\":\"a.flac\"}\r\necho @flacora {\"event\":\"saved\",\"path\":\"C:/Windows/win.ini\"}\r\n";
+    const SALVA: &str = "@echo off\r\necho x> \"%~1\\a.flac\"\r\necho @audiophile {\"event\":\"saved\",\"path\":\"a.flac\"}\r\necho @audiophile {\"event\":\"saved\",\"path\":\"C:/Windows/win.ini\"}\r\n";
     #[cfg(unix)]
-    const SALVA: &str = "#!/bin/sh\necho x > \"$1/a.flac\"\necho '@flacora {\"event\":\"saved\",\"path\":\"a.flac\"}'\necho '@flacora {\"event\":\"saved\",\"path\":\"/etc/hosts\"}'\n";
+    const SALVA: &str = "#!/bin/sh\necho x > \"$1/a.flac\"\necho '@audiophile {\"event\":\"saved\",\"path\":\"a.flac\"}'\necho '@audiophile {\"event\":\"saved\",\"path\":\"/etc/hosts\"}'\n";
 
     #[test]
     fn devolve_so_o_que_esta_na_pasta_de_saida() {

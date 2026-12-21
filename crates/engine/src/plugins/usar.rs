@@ -18,10 +18,10 @@ const PRAZO_CURTO: Duration = Duration::from_secs(60);
 const PRAZO_BAIXAR: Duration = Duration::from_secs(6 * 3600);
 
 /// Pasta temporária que some no fim.
-struct Bancada(PathBuf);
+pub(super) struct Bancada(pub(super) PathBuf);
 
 impl Bancada {
-    fn em(raiz: &Path) -> std::io::Result<Self> {
+    pub(super) fn em(raiz: &Path) -> std::io::Result<Self> {
         static N: AtomicU64 = AtomicU64::new(0);
         let d = raiz.join(format!("{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed)));
         std::fs::create_dir_all(&d)?;
@@ -245,7 +245,7 @@ impl Motor {
 }
 
 /// O caminho, ou o primeiro "caminho 2", "caminho 3"… que ainda não existe.
-fn livre(p: &Path) -> PathBuf {
+pub(super) fn livre(p: &Path) -> PathBuf {
     let nome = p.file_name().unwrap_or_default().to_string_lossy().into_owned();
     (1..)
         .map(|n| {

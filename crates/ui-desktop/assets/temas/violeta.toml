@@ -1,0 +1,36 @@
+[meta]
+nome      = "Violeta"
+descricao = "Roxo de fim de tarde"
+
+[accent]
+default = "#C699F8"
+
+[theme.dark]
+bg = "#100C16"
+surface = "#18141F"
+surface-raised = "#201B29"
+surface-overlay = "#2A2434"
+outline = "#393345"
+text = "#EDECF1"
+text-muted = "#AFACB6"
+text-faint = "#797581"
+
+[theme.light]
+bg = "#F2EFFA"
+surface = "#FCFBFE"
+surface-raised = "#FCFBFE"
+surface-overlay = "#FCFBFE"
+outline = "#DED9EA"
+text = "#1C1825"
+text-muted = "#585165"
+text-faint = "#898296"
+
+[theme.black]
+bg = "#000000"
+surface = "#0D0A13"
+surface-raised = "#15121C"
+surface-overlay = "#1F1A27"
+outline = "#2D2837"
+text = "#EDECF1"
+text-muted = "#AFACB6"
+text-faint = "#797581"

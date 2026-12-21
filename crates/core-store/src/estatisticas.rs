@@ -143,6 +143,15 @@ pub fn contar<'a>(
 }
 
 impl Banco {
+    /// Os hashes das capas de alguma faixa.
+    pub fn capas_em_uso(&self) -> Res<std::collections::HashSet<String>> {
+        let mut st = self
+            .conn
+            .prepare("SELECT DISTINCT capa FROM faixas WHERE capa IS NOT NULL")?;
+        let v = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
+        Ok(v)
+    }
+
     /// As reproduções de `desde` em diante (0 = todas), da mais nova para a mais velha, para [`contar`].
     pub fn historico_para_contar(&self, desde: i64) -> Res<Vec<Reproducao>> {
         let mut st = self.conn.prepare(

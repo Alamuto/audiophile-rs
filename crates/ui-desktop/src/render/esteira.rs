@@ -771,7 +771,7 @@ impl Casca {
             linha.push(format!("de {usuario}"));
         }
         if vem_direto(p) {
-            linha.push(trf!("pelo plugin {a0}", a0 = texto_de(&p.laudo["direta"], "fonte")));
+            linha.push(trf!("vindo de {a0}", a0 = texto_de(&p.laudo["direta"], "fonte")));
         }
         if n > 0 {
             linha.push(plural(n, tr!("arquivo"), tr!("arquivos")));

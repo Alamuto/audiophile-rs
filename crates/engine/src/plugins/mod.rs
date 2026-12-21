@@ -9,6 +9,7 @@ pub mod ficha;
 pub mod fonte;
 pub mod regras;
 pub mod rodar;
+mod site;
 mod usar;
 
 use std::io::{Cursor, Read, Seek};
@@ -24,7 +25,8 @@ pub use usar::Achado;
 const MAX_ARQUIVOS: usize = 256;
 const MAX_BYTES: u64 = 256 * 1024 * 1024;
 const CABECALHO: &[u8; 5] = b"FEXT\x01";
-/// A chave pública do formato `.fext` (está no código do Flacora): protege contra pacote estragado, não é segredo.
+/// A chave do formato `.fext`, pública: protege contra pacote estragado, não é segredo. É parte do formato, não
+/// pode mudar.
 const CHAVE: &[u8; 32] = b"Flacora extension package key v1";
 
 const EXEMPLO: &str = "\
@@ -59,8 +61,6 @@ pub enum ErroPlugin {
     /// falta a pessoa confirmar
     #[error("{plugin}: {motivo}")]
     Confirmar { plugin: String, motivo: String },
-    #[error("{}", i18n::trf!("{a0} precisa do navegador do Flacora, que o Audiophile não traz", a0 = .0))]
-    Navegador(String),
 }
 
 fn pacote(e: impl std::fmt::Display) -> ErroPlugin {
@@ -225,9 +225,6 @@ impl Plugins {
                 });
             }
             _ => {}
-        }
-        if ficha.navegador {
-            return Err(ErroPlugin::Navegador(plugin));
         }
         let programa = ficha.programa().ok_or_else(|| {
             pacote(i18n::trf!(
@@ -405,7 +402,7 @@ mod testes {
     }
 
     #[test]
-    fn recusa_servico_pago_navegador_caminho_que_sai_e_soma_errada() {
+    fn recusa_servico_pago_caminho_que_sai_e_soma_errada() {
         let d = pasta("recusa");
         let p = Plugins::em(&d);
         let tenta = |f: &Ficha, extra: &[(&str, &[u8])]| {
@@ -417,21 +414,17 @@ mod testes {
             ..rede()
         };
         assert!(matches!(tenta(&pago, &[]), Err(ErroPlugin::Recusado { .. })));
-        assert!(matches!(
-            tenta(
-                &Ficha {
-                    navegador: true,
-                    ..rede()
-                },
-                &[]
-            ),
-            Err(ErroPlugin::Navegador(_))
-        ));
         assert!(tenta(&rede(), &[("../fora.txt", b"x")]).is_err());
         assert!(!d.join("plugins/fora.txt").exists());
         let soma = Some([(ficha::plataforma().to_owned(), "00".to_owned())].into());
         assert!(tenta(&Ficha { sha256: soma, ..rede() }, &[]).is_err());
         assert!(p.listar().is_empty());
+        // só as regras impedem: quem pede um navegador à parte entra, e a tela avisa
+        let nav = Ficha {
+            navegador: true,
+            ..rede()
+        };
+        assert!(tenta(&nav, &[]).is_ok());
         let _ = std::fs::remove_dir_all(&d);
     }
 

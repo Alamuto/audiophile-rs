@@ -22,6 +22,7 @@ use crate::pedidos::{ErroPedido, Mudar, Novo, Pedido, Pedidos, Res, Tipo};
 use crate::verificar;
 
 mod direta;
+mod nomear;
 mod pedir;
 pub use direta::{Andamento, Direta, Encomenda, e_link, vem_direto};
 pub use pedir::{
@@ -60,6 +61,8 @@ pub struct Ajustes {
     pub organizar_arquivos: bool,
     /// Gêneros pelo mapa compartilhado com o Dopamine.
     pub organizar_generos: bool,
+    /// Pastas e nomes do que chega (`{albumartist}/{album}/{track:02d} {title}`); vazio = como veio.
+    pub padrao_nomes: String,
     /// Saída em Opus (o que vai para o celular). Sem ela, o pedido espera em "Convertendo".
     pub prontos: Option<PathBuf>,
     /// Taxa do Opus nos prontos.
@@ -147,6 +150,7 @@ impl Ajustes {
             quarentena_flac_falso: false,
             organizar_arquivos: true,
             organizar_generos: true,
+            padrao_nomes: String::new(),
             prontos: None,
             taxa_opus: "160k".into(),
             formato_prontos: "opus".into(),
@@ -926,6 +930,10 @@ impl Esteira {
         if self.cancelado() {
             return Ok(());
         }
+        // completar um álbum segue a pasta e os nomes que ele já tem
+        if feito.movido && p.laudo.get("no_album").is_none() {
+            self.nomear(&p.id, &mut nota)?;
+        }
         if !resumo.is_empty() {
             nota.push_str("; ");
             nota.push_str(&resumo);
@@ -1263,6 +1271,39 @@ impl Esteira {
                 Ok(false)
             }
         }
+    }
+
+    /// As pastas e os nomes do modelo da pessoa. É melhoria: se não der, o álbum fica como veio.
+    fn nomear(&mut self, id: &str, nota: &mut String) -> Res<()> {
+        let modelo = self.ajustes.padrao_nomes.trim().to_owned();
+        let p = self.exigir(id)?;
+        let Some(pasta) = p.pasta_album.clone().filter(|_| !modelo.is_empty()) else {
+            return Ok(());
+        };
+        let soltas = (p.tipo == Tipo::Faixas).then_some(p.arquivos.as_slice());
+        match nomear::nomear(&pasta, &self.ajustes.colecao, &modelo, soltas) {
+            Ok(r) => {
+                let arquivos = soltas.map(|s| {
+                    s.iter()
+                        .map(|a| r.mudou.get(a).cloned().unwrap_or_else(|| a.clone()))
+                        .collect()
+                });
+                if r.pasta != pasta {
+                    nota.push_str(&format!("; agora em {}", r.pasta.display()));
+                }
+                self.pedidos.alterar(
+                    id,
+                    &Mudar {
+                        destino: Some(Some(r.pasta.clone())),
+                        pasta_album: Some(Some(r.pasta)),
+                        arquivos,
+                        ..Default::default()
+                    },
+                )?;
+            }
+            Err(e) => self.log(format!("{}: não consegui dar os nomes do modelo ({e})", p.titulo)),
+        }
+        Ok(())
     }
 
     /// Importação organizada. É melhoria: nunca derruba a esteira. Devolve o resumo para a linha do tempo.

@@ -1319,7 +1319,7 @@ impl Casca {
                     )
                     .marcado(atual.is_empty()),
                 ];
-                for p in crate::pacote::listar(&self.motor.locais().temas()) {
+                for p in crate::pacote::todos(&self.motor.locais().temas()) {
                     let rotulo = if p.erro.is_some() {
                         trf!("{a0} (com erro)", a0 = p.nome)
                     } else {
@@ -1409,6 +1409,10 @@ impl Casca {
 
     /// Troca o pacote de tema sem reabrir o app.
     pub fn trocar_pacote(&mut self, nome: String, window: &mut Window, cx: &mut Context<Self>) {
+        if let Err(e) = crate::pacote::preparar(&self.motor.locais().temas(), nome.trim()) {
+            self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
+            return;
+        }
         let n = nome.clone();
         if let Err(e) = self.motor.mudar_config(|c| c.interface.pacote = n) {
             self.avisar(trf!("Não deu para gravar: {e}", e = e), true);

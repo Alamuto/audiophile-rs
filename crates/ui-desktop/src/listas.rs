@@ -216,6 +216,8 @@ pub enum Dialogo {
     Editar,
     /// Hora marcada e o que fazer quando a fila de downloads acabar.
     PlanoDownloads,
+    /// Pastas e nomes do que chega.
+    Nomes,
     /// Uma pergunta sobre qualquer ação do app (sem o vermelho do apagar).
     Fazer {
         icone: &'static str,
@@ -654,7 +656,7 @@ impl Casca {
         self.alvo("dialogo", "smooth", 1.0);
     }
 
-    fn campo_de_valor(
+    pub fn campo_de_valor(
         &mut self,
         valor: &str,
         window: &mut Window,
@@ -828,6 +830,7 @@ impl Casca {
             }
             Some(Dialogo::Editar) => self.editor_salvar(window, cx),
             Some(Dialogo::PlanoDownloads) => self.downloads_confirmar_plano(window, cx),
+            Some(Dialogo::Nomes) => self.nomes_confirmar(window, cx),
             Some(Dialogo::Fazer { acao, .. }) => {
                 let acao = (**acao).clone();
                 self.fechar_dialogo(window, cx);

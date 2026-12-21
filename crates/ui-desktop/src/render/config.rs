@@ -1370,7 +1370,7 @@ impl Casca {
         if velho {
             self.pacotes_vistos = (
                 Some(std::time::Instant::now()),
-                crate::pacote::listar(&self.motor.locais().temas()),
+                crate::pacote::todos(&self.motor.locais().temas()),
             );
         }
         let lista = self.pacotes_vistos.1.clone();
@@ -1983,6 +1983,7 @@ impl Casca {
             v,
             cx,
         );
+        let nomes_l = self.linha_nomes(v, cx);
         let bloco_pastas = self.linhas_pasta_da_colecao(&cfg, pastas, add, n_faixas, v, cx);
 
         let sep = self.linha_cfg(
@@ -2106,7 +2107,7 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Atualização"),
-                linhas: vec![atualizar, obs],
+                linhas: vec![atualizar, obs, nomes_l],
             },
             Bloco {
                 titulo: tr!("Qualidade"),
@@ -4675,6 +4676,7 @@ impl Casca {
             v,
             cx,
         );
+        let capas = self.linha_capas_guardadas(v, cx);
         // R11: as cópias que o app fez sozinho antes de mudar a estrutura do banco
         const IDS: [(&str, &str); core_store::copias::GUARDAR] = [
             ("cfg_copia0", "cfg_voltar0"),
@@ -4775,7 +4777,7 @@ impl Casca {
         );
         let mut blocos = vec![Bloco {
             titulo: tr!("Diagnóstico"),
-            linhas: vec![log, dados, desempenho],
+            linhas: vec![log, dados, capas, desempenho],
         }];
         if !copias.is_empty() {
             blocos.push(Bloco {

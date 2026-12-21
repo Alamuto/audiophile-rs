@@ -30,7 +30,10 @@ impl DoLink {
     }
 }
 
-fn partes(link: &str) -> Option<(String, Vec<&str>, Vec<(&str, &str)>)> {
+/// (site, pedaços do caminho, perguntas do endereço)
+type Partes<'a> = (String, Vec<&'a str>, Vec<(&'a str, &'a str)>);
+
+fn partes(link: &str) -> Option<Partes<'_>> {
     let resto = link.trim().split_once("://")?.1;
     let resto = resto.split('#').next()?;
     let (caminho, q) = resto.split_once('?').unwrap_or((resto, ""));
@@ -81,7 +84,16 @@ pub fn e_de_faixa(link: &str) -> bool {
         "music.apple.com" => valor(&q, "i").is_some() || p.contains(&"song"),
         // soundcloud.com/artista/faixa; listas são artista/sets/nome
         "soundcloud.com" => p.len() == 2,
-        _ => p.iter().any(|x| matches!(*x, "track" | "song" | "recording")),
+        _ => {
+            // um arquivo de música, ou a página de uma
+            let arquivo = p.last().is_some_and(|x| {
+                let x = x.to_ascii_lowercase();
+                [".flac", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".aiff"]
+                    .iter()
+                    .any(|e| x.ends_with(e))
+            });
+            arquivo || p.iter().any(|x| matches!(*x, "track" | "song" | "recording"))
+        }
     }
 }
 
