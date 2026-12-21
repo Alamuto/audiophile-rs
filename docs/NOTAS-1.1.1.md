@@ -2,6 +2,8 @@
 
 ## Português
 
+**Atualize o PC e o celular.** Assim os dois ficam na mesma versão.
+
 - A aba Buscar do Soulseek mostra só o que você buscou. As buscas automáticas (esteira, Trazer do Spotify) aparecem nos Downloads e no progresso delas, e saem do histórico de buscas.
 - As buscas automáticas (Trazer do Spotify, esteira, novas tentativas) não arriscam mais a sua conta do Soulseek: vão pelo caminho que o servidor dá para isso, uma a cada 12 minutos, e cada uma vale um álbum inteiro. As suas buscas continuam saindo na hora. O andamento do Spotify diz o ritmo e quanto falta; se as suas buscas começarem a voltar vazias, o app pausa as automáticas sozinho e explica por quê. O que não foi achado espera uma semana antes de tentar de novo sozinho; "Tentar de novo" busca já.
 - O tutorial não trava quem chega sem música: a pasta da coleção vazia já conta como compartilhada (e o app explica por quê), o primeiro download tem uma sugestão e um "Não preciso agora", o PC ganha "Não uso celular", e no celular o passo de receber pode ficar para quando o PC tiver música. O Início vazio leva ao tutorial em vez de "Tocar tudo".
@@ -12,7 +14,12 @@
 - Uma pasta da coleção para tudo: a biblioteca lê dela, o que você baixa chega nela já organizado e o Soulseek a compartilha. O que está baixando e as cópias para o celular ficam em pastas internas do app. Quem já usava pastas separadas vê em Configurações › Coleção o que mudaria e junta com um clique, com "Desfazer". Nenhum arquivo é movido, e quem não juntar continua como antes.
 - Miniplayer: ao arrastar, o painel dos botões anda colado na capa, sem ficar para trás.
 
+**Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o
+próprio app avisa, ou instale o `Audiophile-1.1.1.apk` por cima.
+
 ## English
+
+**Update both the PC and the phone.** That keeps both on the same version.
 
 - The Soulseek Search tab shows only what you searched for. Automatic searches (pipeline, Bring from Spotify) show up in Downloads and in their own progress, and are removed from the search history.
 - Automatic searches (Bring from Spotify, pipeline, retries) no longer put your Soulseek account at risk: they use the channel the server provides for them, one every 12 minutes, and each one covers a whole album. Your own searches still go out right away. The Spotify progress shows the pace and how long is left; if your searches start coming back empty, the app pauses the automatic ones by itself and says why. What was not found waits a week before it is retried on its own; "Try again" searches now.
@@ -23,3 +30,6 @@
 - Bring from Spotify also accepts a loose .csv from Exportify in Downloads, and says clearly which file works.
 - One collection folder for everything: the library reads it, what you download lands there already organized, and Soulseek shares it. Downloads in progress and the copies for the phone live in the app's internal folders. If you used separate folders, Settings › Collection shows what would change and merges them in one click, with "Undo". No file is moved, and if you don't merge, everything keeps working as before.
 - Miniplayer: when you drag it, the button panel moves together with the cover instead of trailing behind.
+
+**Install:** on the computer, the update appears in Settings › System (or download the zip). On the phone, the app
+itself tells you, or install `Audiophile-1.1.1.apk` over the old one.
