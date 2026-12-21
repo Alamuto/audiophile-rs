@@ -13,7 +13,8 @@ importação do Spotify, então vem depois dos dois).
 | 4a | O celular escolhe o que recebe do PC | Pedido do usuário em 19/12. Pronto no código no mesmo dia (ver o fim de `docs/SHIP.md`); falta ver num celular de verdade | 1.1 |
 | 4b | Retorno da 1.1.0 (20/12): buscas automáticas fora da aba Buscar, Trazer do Spotify enxuto, tutorial sem beco para quem chega sem nada, uma pasta da coleção | Pedido do usuário depois de usar a 1.1.0. Publicado em 20/12 (ver "O que entrou na 1.1.1" em `docs/SHIP.md`); tutorial do PC testado de ponta a ponta com servidor falso e corrigido (matriz em `docs/TUTORIAL-TESTE.md`); o Soulseek compartilha só música e o que acompanha o disco (lista única em `core-model/src/arquivos.rs`); falta o celular pareado provar o "Fica para depois" e uma pessoa nova passar pelas boas-vindas novas | 1.1.1 |
 | 5 | R11: celular com streaming (2.0) | Publicada em 21/12 (2.0.0); falta a prova no celular real e no 4G (`docs/ROTEIRO-2.0.0.md`). Plano e decisões em `docs/R11.md` | 2.0 |
-| 6 | Resto da R10 (paridade com o SoulSync) | Como já estava em `docs/R10.md` | depois |
+| 5a | 2.0.1 e 2.1.0: correções, capas e fotos, navegador e lista de bloqueio dos plugins, paridade `.fext` | Publicadas em 21/12 | 2.1 |
+| 6 | Resto da R10 (paridade com o SoulSync) | Ver "Plano depois da 2.1.0" abaixo | 3.0 |
 
 O capítulo de streaming do tutorial (item 4, capítulo 6) já está no código da 2.0.
 
