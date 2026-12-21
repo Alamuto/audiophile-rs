@@ -3,7 +3,9 @@
 //! **um** lote e só pede de novo quando ela muda; nada de uma chamada por item de lista.
 
 mod auxio;
+pub(crate) mod pc;
 pub use auxio::{ConfigAuxio, ImportacaoAuxio, ItemImportado};
+pub use pc::{FaixaDoPcInfo, LeituraDoPc, SituacaoDoPc};
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -13,6 +15,7 @@ use core_library::colecao::{Colecao, TipoArtista};
 use core_library::{capas, varredura};
 use core_store::servicos::LetraGuardada;
 use core_store::{Banco, Reproducao};
+use pc::Montada;
 
 #[derive(Debug, thiserror::Error, uniffi::Error)]
 pub enum ErroBiblioteca {
@@ -44,6 +47,12 @@ pub struct FaixaInfo {
     pub tocadas: u32,
     pub tocada_em: i64,
     pub amada: bool,
+    /// É da coleção do PC (o caminho é `pc:/<id>`).
+    pub do_pc: bool,
+    /// O arquivo dela neste celular. `None` numa faixa do PC: só ouvindo pela rede.
+    pub local: Option<String>,
+    /// O arquivo é do próprio usuário (não veio do PC, nunca é apagado pelo app).
+    pub propria: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
@@ -152,8 +161,10 @@ pub struct Biblioteca {
     /// Uma varredura por vez.
     varrendo: Mutex<()>,
     capas: PathBuf,
-    colecao: Mutex<Option<Arc<Colecao>>>,
+    colecao: Mutex<Option<Arc<Montada>>>,
     config: Mutex<ConfigBiblioteca>,
+    /// Uma conversa por vez com o PC sobre a coleção (ler o catálogo, mandar o que tocou).
+    lendo_pc: tokio::sync::Mutex<()>,
 }
 
 /// As configurações de biblioteca do Auxio que mexem no que entra na coleção.
@@ -294,6 +305,8 @@ impl From<core_store::estatisticas::Contagem> for Contagem {
 
 /// O `aparelho` das reproduções que vieram do PC.
 const ORIGEM_PC: &str = "pc";
+/// Até que hora o histórico do PC já foi lido.
+const LIDO_PC: &str = "pc.historico";
 
 /// Abre (ou cria) a biblioteca na pasta de dados do app.
 #[uniffi::export]
@@ -308,6 +321,7 @@ pub fn abrir_biblioteca(dados: String) -> Result<Arc<Biblioteca>, ErroBiblioteca
         varrendo: Mutex::new(()),
         capas: dir.join("capas"),
         colecao: Mutex::new(None),
+        lendo_pc: tokio::sync::Mutex::new(()),
         config: Mutex::new(ConfigBiblioteca::default()),
     }))
 }
@@ -368,11 +382,11 @@ impl Biblioteca {
         }
     }
 
-    fn montar(&self) -> Result<Arc<Colecao>, ErroBiblioteca> {
+    fn montar(&self) -> Result<Arc<Montada>, ErroBiblioteca> {
         if let Some(c) = self.colecao.lock().unwrap().clone() {
             return Ok(c);
         }
-        let (linhas, raizes) = {
+        let (linhas, raizes, pares) = {
             let b = self.banco.lock().unwrap();
             let linhas = b.linhas_colecao().map_err(falhou)?;
             let raizes: Vec<String> = b
@@ -382,21 +396,96 @@ impl Biblioteca {
                 .filter(|p| p.na_colecao)
                 .map(|p| p.caminho)
                 .collect();
-            (linhas, raizes)
+            (linhas, raizes, b.remoto_locais().map_err(falhou)?)
         };
         let cfg = self.config.lock().unwrap().clone();
-        let linhas: Vec<_> = linhas
+        // o arquivo que é o par de uma faixa do PC não aparece: quem aparece é a faixa, com ele dentro
+        let mut capas_daqui: HashMap<String, String> = HashMap::new();
+        let mut linhas: Vec<_> = linhas
             .into_iter()
-            .filter(|l| !caminho_excluido(&l.caminho, &cfg))
+            .filter(|l| {
+                if let Some((id, _)) = pares.get(&l.caminho) {
+                    if let Some(c) = &l.capa {
+                        capas_daqui.insert(core_store::remoto::caminho_de(id), c.clone());
+                    }
+                    return false;
+                }
+                !caminho_excluido(&l.caminho, &cfg)
+            })
+            .collect();
+        // sem a capa do PC ainda, serve a do arquivo daqui (já está no disco)
+        for l in &mut linhas {
+            if let Some(c) = capas_daqui.get(&l.caminho)
+                && l.capa
+                    .as_deref()
+                    .is_none_or(|h| !capas::miniatura(&self.capas, h).exists())
+            {
+                l.capa = Some(c.clone());
+            }
+        }
+        let locais = pares
+            .into_iter()
+            .map(|(arq, (id, proprio))| (core_store::remoto::caminho_de(&id), (arq, proprio)))
             .collect();
         let seps: Vec<&str> = if cfg.separadores.is_empty() {
             core_library::agrupar::SEPARADORES_PADRAO.to_vec()
         } else {
             cfg.separadores.iter().map(String::as_str).collect()
         };
-        let c = Arc::new(Colecao::montar(linhas, &seps, &[], &raizes));
+        let c = Arc::new(Montada::nova(Colecao::montar(linhas, &seps, &[], &raizes), locais));
         *self.colecao.lock().unwrap() = Some(c.clone());
         Ok(c)
+    }
+
+    /// Cada lista do PC vira (ou atualiza) a playlist comum de mesmo nome, menos a que foi mexida aqui desde a última
+    /// vez.
+    fn aplicar_playlists(&self, listas: Vec<(String, Vec<String>)>) -> Result<u32, ErroBiblioteca> {
+        let estado_arq = self.arquivo_banco.with_file_name("playlists-do-pc.json");
+        let mut estado: HashMap<String, Vec<String>> = std::fs::read(&estado_arq)
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default();
+        // o que a lista tinha pode ter virado faixa do PC desde então
+        for v in estado.values_mut() {
+            *v = self.canonicos(std::mem::take(v));
+        }
+        let mut mudaram = 0u32;
+        for (nome, faixas) in listas {
+            let faixas = self.canonicos(faixas);
+            let chave = nome.to_lowercase();
+            let mut b = self.banco.lock().unwrap();
+            let existente = b
+                .playlists()
+                .map_err(falhou)?
+                .into_iter()
+                .find(|p| p.regras.is_empty() && p.nome.to_lowercase() == chave);
+            match existente {
+                None => {
+                    if faixas.is_empty() {
+                        continue;
+                    }
+                    let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
+                    b.definir_faixas_da_playlist(id, &faixas).map_err(falhou)?;
+                }
+                Some(p) => {
+                    let atuais = b.faixas_da_playlist(p.id).map_err(falhou)?;
+                    let nossa = atuais.is_empty() || estado.get(&chave).is_some_and(|e| *e == atuais);
+                    if !nossa || atuais == faixas {
+                        if atuais == faixas {
+                            estado.insert(chave, faixas);
+                        }
+                        continue;
+                    }
+                    b.definir_faixas_da_playlist(p.id, &faixas).map_err(falhou)?;
+                }
+            }
+            estado.insert(chave, faixas);
+            mudaram += 1;
+        }
+        if let Ok(b) = serde_json::to_vec(&estado) {
+            let _ = std::fs::write(&estado_arq, b);
+        }
+        Ok(mudaram)
     }
 
     fn sujar(&self) {
@@ -419,7 +508,8 @@ impl Biblioteca {
         let mut b = Banco::abrir(&self.arquivo_banco).map_err(falhou)?;
         // acerta a lista de pastas com o banco
         for p in b.pastas().map_err(falhou)? {
-            if !pastas.contains(&p.caminho) {
+            // as pastas virtuais do PC não são do disco
+            if !pastas.contains(&p.caminho) && !p.caminho.starts_with(core_store::remoto::PASTA_PC) {
                 b.remover_pasta(p.id).map_err(falhou)?;
             }
         }
@@ -458,6 +548,7 @@ impl Biblioteca {
             r.erros += rel.erros_leitura as u32;
         }
         drop(b);
+        self.casar_com_o_pc()?;
         self.sujar();
         r.ms = t0.elapsed().as_millis() as u64;
         Ok(r)
@@ -489,16 +580,11 @@ impl Biblioteca {
             })
             .collect();
         arquivos.sort();
-        let estado_arq = self.arquivo_banco.with_file_name("playlists-do-pc.json");
-        let mut estado: HashMap<String, Vec<String>> = std::fs::read(&estado_arq)
-            .ok()
-            .and_then(|b| serde_json::from_slice(&b).ok())
-            .unwrap_or_default();
         let troncos: std::collections::HashSet<String> = arquivos
             .iter()
             .filter_map(|p| p.file_stem().map(|s| s.to_string_lossy().to_lowercase()))
             .collect();
-        let mut mudaram = 0u32;
+        let mut listas = Vec::new();
         for arq in &arquivos {
             let Some(tronco) = arq.file_stem().map(|s| s.to_string_lossy().into_owned()) else {
                 continue;
@@ -516,40 +602,9 @@ impl Biblioteca {
                 .filter(|p| p.is_file())
                 .map(|p| p.to_string_lossy().into_owned())
                 .collect();
-            let chave = nome.to_lowercase();
-            let mut b = self.banco.lock().unwrap();
-            let existente = b
-                .playlists()
-                .map_err(falhou)?
-                .into_iter()
-                .find(|p| p.regras.is_empty() && p.nome.to_lowercase() == chave);
-            match existente {
-                None => {
-                    if faixas.is_empty() {
-                        continue;
-                    }
-                    let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
-                    b.definir_faixas_da_playlist(id, &faixas).map_err(falhou)?;
-                }
-                Some(p) => {
-                    let atuais = b.faixas_da_playlist(p.id).map_err(falhou)?;
-                    let nossa = atuais.is_empty() || estado.get(&chave).is_some_and(|e| *e == atuais);
-                    if !nossa || atuais == faixas {
-                        if atuais == faixas {
-                            estado.insert(chave, faixas);
-                        }
-                        continue;
-                    }
-                    b.definir_faixas_da_playlist(p.id, &faixas).map_err(falhou)?;
-                }
-            }
-            estado.insert(chave, faixas);
-            mudaram += 1;
+            listas.push((nome, faixas));
         }
-        if let Ok(b) = serde_json::to_vec(&estado) {
-            let _ = std::fs::write(&estado_arq, b);
-        }
-        Ok(mudaram)
+        self.aplicar_playlists(listas)
     }
 
     /// Os álbuns que já estão na pasta da música e que a sincronização não pôs lá (do Syncthing, de
@@ -593,6 +648,9 @@ impl Biblioteca {
                 .faixas
                 .iter()
                 .map(|f| FaixaInfo {
+                    do_pc: f.caminho.starts_with(core_store::remoto::PREFIXO),
+                    local: c.locais.get(&f.caminho).map(|l| l.0.clone()),
+                    propria: c.locais.get(&f.caminho).is_some_and(|l| l.1),
                     caminho: f.caminho.clone(),
                     titulo: f.titulo_ou_arquivo().to_owned(),
                     artistas: f.artistas.clone(),
@@ -717,6 +775,7 @@ impl Biblioteca {
 
     /// Os créditos das etiquetas de uma faixa (compositor, produtor...).
     pub fn creditos(&self, caminho: String) -> Vec<CreditoInfo> {
+        let caminho = self.no_disco(&caminho).unwrap_or(caminho);
         self.banco
             .lock()
             .unwrap()
@@ -732,6 +791,7 @@ impl Biblioteca {
 
     /// A forma de onda e o clímax de uma faixa (analisa uma vez; fica em `ondas/` ao lado das capas).
     pub fn onda(&self, caminho: String) -> Option<OndaInfo> {
+        let caminho = self.no_disco(&caminho)?;
         let cache = self.capas.parent()?.join("ondas");
         let o = core_audio::onda::obter(
             &cache,
@@ -784,6 +844,7 @@ impl Biblioteca {
 
     /// Uma faixa tocou (conta como tocada a partir da metade ou de 4 minutos, quem decide é o player).
     pub fn tocou(&self, caminho: String, tocado_ms: u64) -> Result<(), ErroBiblioteca> {
+        let caminho = self.canonico(&caminho);
         let c = self.montar()?;
         let f = c.faixas.iter().find(|f| f.caminho == caminho);
         let agora = agora_s();
@@ -808,11 +869,16 @@ impl Biblioteca {
 
     /// A reprodução mais nova que veio do PC (0 sem nenhuma): de onde pedir as próximas.
     pub fn historico_pc_ultimo(&self) -> i64 {
-        self.banco
-            .lock()
-            .ok()
-            .and_then(|b| b.historico_ultimo(ORIGEM_PC).ok())
-            .unwrap_or(0)
+        self.banco.lock().ok().map_or(0, |b| {
+            // o PC 2.0 pula o que tocou aqui e diz até onde leu: um lote só com pulos não pode voltar sempre
+            let lido = b
+                .ajuste(LIDO_PC)
+                .ok()
+                .flatten()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(0);
+            b.historico_ultimo(ORIGEM_PC).unwrap_or(0).max(lido)
+        })
     }
 
     /// Junta ao histórico daqui as reproduções do PC (a resposta de `historico_pc`): as estatísticas do
@@ -868,6 +934,9 @@ impl Biblioteca {
             .map_err(falhou)?;
             n += 1;
         }
+        if let Some(l) = v["last"].as_i64().filter(|l| *l > ultimo) {
+            b.definir_ajuste(LIDO_PC, &l.to_string()).map_err(falhou)?;
+        }
         Ok(n)
     }
 
@@ -906,12 +975,13 @@ impl Biblioteca {
     }
 
     pub fn amar(&self, caminhos: Vec<String>, amada: bool) -> Result<u32, ErroBiblioteca> {
-        let n = self
-            .banco
-            .lock()
-            .unwrap()
-            .definir_amada(&caminhos, amada)
-            .map_err(falhou)?;
+        let caminhos = self.canonicos(caminhos);
+        let n = {
+            let mut b = self.banco.lock().unwrap();
+            let n = b.definir_amada(&caminhos, amada).map_err(falhou)?;
+            Self::anotar_amei(&b, &caminhos, amada)?;
+            n
+        };
         self.sujar();
         Ok(n as u32)
     }
@@ -942,7 +1012,10 @@ impl Biblioteca {
     /// A letra da faixa sem rede: o `.lrc` ao lado vence, depois a das tags, depois a do LRCLIB já guardada
     /// no banco do app (nunca nos arquivos de música, R-D14).
     pub fn letra(&self, caminho: String) -> Option<LetraInfo> {
-        if let Some((l, origem)) = core_meta::letras::ler(Path::new(&caminho)) {
+        let caminho = self.canonico(&caminho);
+        if let Some(d) = self.no_disco(&caminho)
+            && let Some((l, origem)) = core_meta::letras::ler(Path::new(&d))
+        {
             return Some(letra_info(l, origem.nome()));
         }
         let g = self.banco.lock().unwrap().letra_online(&caminho).ok()??;
@@ -954,7 +1027,11 @@ impl Biblioteca {
     /// dias. A resposta, achando ou não, fica no banco; só saem do aparelho artista, título, álbum e duração.
     pub fn buscar_letra_online(&self, caminho: String) -> Option<LetraInfo> {
         const DE_NOVO_S: i64 = 30 * 86_400;
-        if core_meta::letras::ler(Path::new(&caminho)).is_some() {
+        let caminho = self.canonico(&caminho);
+        if self
+            .no_disco(&caminho)
+            .is_some_and(|d| core_meta::letras::ler(Path::new(&d)).is_some())
+        {
             return None;
         }
         if let Ok(Some(g)) = self.banco.lock().unwrap().letra_online(&caminho)
@@ -1000,6 +1077,7 @@ impl Biblioteca {
     }
 
     pub fn criar_playlist(&self, nome: String, caminhos: Vec<String>) -> Result<i64, ErroBiblioteca> {
+        let caminhos = self.canonicos(caminhos);
         let mut b = self.banco.lock().unwrap();
         let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
         if !caminhos.is_empty() {
@@ -1023,6 +1101,7 @@ impl Biblioteca {
         caminhos: Vec<String>,
         sem_repetir: bool,
     ) -> Result<u32, ErroBiblioteca> {
+        let caminhos = self.canonicos(caminhos);
         let n = self
             .banco
             .lock()
@@ -1034,6 +1113,7 @@ impl Biblioteca {
 
     /// Reordenar ou tirar faixas: a lista nova inteira.
     pub fn definir_faixas_da_playlist(&self, id: i64, caminhos: Vec<String>) -> Result<(), ErroBiblioteca> {
+        let caminhos = self.canonicos(caminhos);
         self.banco
             .lock()
             .unwrap()

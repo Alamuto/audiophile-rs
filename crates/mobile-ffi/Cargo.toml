@@ -43,3 +43,7 @@ tracing-subscriber = { version = "0.3", default-features = false, features = ["s
 [target.'cfg(target_os = "android")'.dependencies]
 # a mesma que o netdev (iroh) já traz
 jni = "0.21"
+
+[dev-dependencies]
+engine = { path = "../engine" }
+core-pipeline = { path = "../core-pipeline" }

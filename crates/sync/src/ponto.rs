@@ -256,8 +256,19 @@ pub fn retrato(ep: &Endpoint) -> Retrato {
     v
 }
 
+/// O endereço do outro lado está na mesma casa que os `meus`? O iroh às vezes escolhe o IPv6 público entre dois
+/// aparelhos do mesmo Wi-Fi: lá os dois têm o mesmo começo (/64).
+fn na_mesma_rede(ip: std::net::IpAddr, meus: &[std::net::IpAddr]) -> bool {
+    if matches!(tipo_de_endereco(ip), "local" | "interno") || meus.contains(&ip) {
+        return true;
+    }
+    let std::net::IpAddr::V6(a) = ip else { return false };
+    meus.iter()
+        .any(|m| matches!(m, std::net::IpAddr::V6(b) if a.segments()[..4] == b.segments()[..4]))
+}
+
 /// Como [`caminho`], separando a rede de casa do direto pela internet: "local", "direto", "relay" ou "".
-pub fn lugar(conn: &iroh::endpoint::Connection) -> &'static str {
+pub fn lugar(ep: &Endpoint, conn: &iroh::endpoint::Connection) -> &'static str {
     let paths = conn.paths();
     let Some(p) = paths.iter().find(|p| p.is_selected()) else {
         return "";
@@ -268,11 +279,11 @@ pub fn lugar(conn: &iroh::endpoint::Connection) -> &'static str {
     let iroh::TransportAddr::Ip(a) = p.remote_addr() else {
         return "direto";
     };
-    match tipo_de_endereco(a.ip()) {
-        "local" | "interno" => "local",
-        // dentro de casa o iroh às vezes escolhe o IPv6 público: o atraso diz que é a mesma rede
-        "ipv6" if p.rtt() < std::time::Duration::from_millis(8) => "local",
-        _ => "direto",
+    let meus: Vec<_> = ep.addr().ip_addrs().map(|s| s.ip()).collect();
+    if na_mesma_rede(a.ip(), &meus) {
+        "local"
+    } else {
+        "direto"
     }
 }
 
@@ -306,6 +317,22 @@ pub fn caminhos_texto(conn: &iroh::endpoint::Connection) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn mesma_rede_pelo_ipv6_e_pelo_ip_de_casa() {
+        let ip = |s: &str| s.parse::<std::net::IpAddr>().unwrap();
+        let meus = [ip("192.168.0.5"), ip("2804:14c:1:2::5"), ip("100.70.1.2")];
+        for (a, e) in [
+            ("192.168.0.9", true),
+            ("2804:14c:1:2:aaaa::9", true),
+            ("2804:14c:1:3::9", false),
+            ("100.70.1.2", true),
+            ("100.70.1.3", false),
+            ("177.10.0.1", false),
+        ] {
+            assert_eq!(na_mesma_rede(ip(a), &meus), e, "{a}");
+        }
+    }
 
     #[test]
     fn enderecos_por_tipo() {

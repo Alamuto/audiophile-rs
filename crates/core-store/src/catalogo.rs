@@ -130,6 +130,15 @@ impl Banco {
         Ok(self.ajuste(ERA)?.unwrap_or_default())
     }
 
+    /// Alguma faixa do catálogo tem arquivo pronto (o campo `r` da linha).
+    pub fn catalogo_com_prontos(&self) -> Res<bool> {
+        Ok(self.conn.query_row(
+            r#"SELECT EXISTS(SELECT 1 FROM catalogo WHERE sumiu = 0 AND dados LIKE '%"r":"%')"#,
+            [],
+            |r| r.get(0),
+        )?)
+    }
+
     pub fn catalogo_versao(&self) -> Res<i64> {
         Ok(self.ajuste(VERSAO)?.and_then(|v| v.parse().ok()).unwrap_or(0))
     }

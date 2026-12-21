@@ -13,6 +13,7 @@ uniffi::setup_scaffolding!();
 
 #[cfg(target_os = "android")]
 mod contexto;
+pub mod ouvir;
 mod relatos;
 
 pub mod biblioteca;
@@ -72,6 +73,7 @@ pub enum Permissao {
     Pedir,
     ControleRemoto,
     Receber,
+    Ouvir,
     Admin,
 }
 
@@ -81,6 +83,7 @@ impl From<Permission> for Permissao {
             Permission::Request => Permissao::Pedir,
             Permission::RemoteControl => Permissao::ControleRemoto,
             Permission::Receive => Permissao::Receber,
+            Permission::Listen => Permissao::Ouvir,
             Permission::Admin => Permissao::Admin,
         }
     }
@@ -472,7 +475,7 @@ pub fn esquecer_pc(pasta: String) -> bool {
 /// O aparelho aberto (pareado, ou pendente esperando o "Permitir" no PC).
 #[derive(uniffi::Object)]
 pub struct Aparelho {
-    cel: Arc<sync::celular::Celular>,
+    pub(crate) cel: Arc<sync::celular::Celular>,
 }
 
 /// Pareia pelo link do QR. Devolve o aparelho e a resposta do PC (JSON; `estado` = `pendente`).

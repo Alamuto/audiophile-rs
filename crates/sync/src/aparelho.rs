@@ -639,7 +639,7 @@ impl Cliente {
 
     /// "local", "direto", "relay" ou "" (sem conexão).
     pub fn lugar(&self) -> &'static str {
-        self.viva().map_or("", |c| ponto::lugar(&c))
+        self.viva().map_or("", |c| ponto::lugar(&self.ponto(), &c))
     }
 
     /// O atraso de ida e volta do caminho de agora, em ms.

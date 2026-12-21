@@ -288,7 +288,7 @@ impl Motor {
         let c = self.config();
         let prontos = c.esteira.prontos.clone();
         let tem_prontos = !prontos.as_os_str().is_empty();
-        if tem_prontos && !prontos.is_dir() && self.com_banco(|b| b.catalogo_versao())? > 0 {
+        if tem_prontos && !prontos.is_dir() && self.com_banco(|b| b.catalogo_com_prontos())? {
             return self.com_banco(|b| b.catalogo_versao());
         }
         let faixas = self.com_banco(|b| b.faixas_do_pc())?;

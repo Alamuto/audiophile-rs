@@ -1076,7 +1076,7 @@ impl Servidor {
     /// Por onde um aparelho conectado fala: "local", "direto" ou "relay".
     pub fn lugar(&self, id: &str) -> Option<&'static str> {
         let g = self.n.conexoes.lock().unwrap();
-        Some(ponto::lugar(g.get(id)?.last()?))
+        Some(ponto::lugar(self.router.endpoint(), g.get(id)?.last()?))
     }
 
     /// Quem está conectado agora, com o caminho (direto ou relay).
