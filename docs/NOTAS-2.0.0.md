@@ -17,6 +17,15 @@
 - **Diagnóstico da conexão**, no celular: diz se a música vem direto ou pelo relay, por quê, e quanto tempo ela leva para começar.
 - **Relay próprio e Tailscale** para quem quer mais: o guia está em `docs/FORA-DE-CASA.md`.
 - **Cópia de segurança antes de mudar o banco.** O PC e o celular copiam a biblioteca sozinhos antes de atualizá-la, e guardam as 3 últimas cópias. Para voltar: no PC, Configurações › Avançado › Cópias da biblioteca; no celular, Configurações › Sobre.
+- **Plugins.** Configurações › Plugins instala programas à parte (`.fext` ou `.zip`) para letras, dados, links e downloads. O app mostra o que o plugin faz antes de instalar. O que cada serviço pode fica num arquivo de texto, `regras.toml`, que você pode completar com as suas regras.
+- **Baixar por um link.** Cole o link de uma música ou de um álbum (no celular, também pelo Compartilhar). O app tenta primeiro o próprio site, se ele oferecer o arquivo; depois os seus plugins; por fim, o Soulseek.
+- **Verificador.** Solte arquivos de qualquer pasta e veja o espectro da faixa inteira, se o arquivo está íntegro e se é sem perdas de verdade.
+- **Editor de informações** de uma ou de várias faixas, com capa e volume.
+- **Repetidas**, lado a lado, para ficar com a melhor versão. E dá para exportar a coleção em planilha, JSON ou playlist.
+- **Catálogo na busca**: peça uma música ou um álbum, guarde para depois e acompanhe artistas para saber dos discos novos.
+- **Plano da fila**: hora para começar os downloads e o que fazer no fim.
+- **Pastas e nomes** do que chega, com prévia, em Configurações › Coleção. Sem escolher nada, tudo fica como chegou.
+- **Seis combinações de cores novas**, no PC e no celular.
 - O tutorial ganhou o capítulo de ouvir sem baixar. No celular, os estados dos pedidos agora aparecem no seu idioma.
 
 **Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o próprio app avisa, ou instale o `Audiophile-2.0.0.apk` por cima.
@@ -38,6 +47,15 @@
 - **Connection diagnostics**, on the phone: tells you whether the music comes directly or through the relay, why, and how long it takes to start.
 - **Your own relay, and Tailscale**, for those who want more: the guide is in `docs/FORA-DE-CASA.md` (in Portuguese).
 - **A backup before the library changes.** The PC and the phone copy the library on their own before upgrading it, and keep the last 3 copies. To go back: on the PC, Settings › Advanced › Library copies; on the phone, Settings › About.
+- **Plugins.** Settings › Plugins installs separate programs (`.fext` or `.zip`) for lyrics, data, links and downloads. The app shows what a plugin does before installing it. What each service may do is in a text file, `regras.toml`, which you can extend with your own rules.
+- **Download from a link.** Paste the link of a song or album (on the phone, Share works too). The app tries the site itself first, if it offers the file; then your plugins; and finally Soulseek.
+- **Checker.** Drop files from any folder to see the spectrum of the whole track, whether the file is intact and whether it is truly lossless.
+- **Information editor** for one or many tracks, with cover and volume.
+- **Duplicates**, side by side, so you can keep the best version. You can also export the collection as a spreadsheet, JSON or playlist.
+- **Catalog in search**: request a song or album, save it for later, and follow artists to hear about new records.
+- **Queue plan**: a time to start downloads and what to do at the end.
+- **Folders and names** for what arrives, with a preview, in Settings › Collection. If you choose nothing, everything stays as it arrived.
+- **Six new color sets**, on the PC and the phone.
 - The tutorial has a new chapter on listening without downloading. On the phone, request states now show in your language.
 
 **Install:** on the computer, the update appears in Settings › System (or download the zip). On the phone, the app itself tells you, or install `Audiophile-2.0.0.apk` over the old one.

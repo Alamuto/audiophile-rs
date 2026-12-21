@@ -476,3 +476,19 @@ atualizar sem esperar o .zip. Fica em Avançado.
 - o progresso sobrevive a fechar o app;
 - o texto está nos 24 idiomas, revisado;
 - o celular tem a versão curta.
+
+## Ferramentas novas da 2.0 (21/12/2026)
+
+Prontos: plugins, Verificador, editor de informações, repetidas, exportar, plano da fila, catálogo, link, pastas e
+nomes com prévia e seis temas. Os textos estão nos 24 idiomas (só o inglês é considerado revisado).
+
+Como funciona:
+- Um link segue esta ordem: site do link (só se ele oferece o arquivo) → plugins de baixar → Soulseek.
+- A única trava sobre o que um plugin pode baixar é o `regras.toml` do app, mais o `plugins/regras.toml` da pessoa.
+  O pacote ainda precisa estar íntegro (ficha válida, SHA-256, nada fora da pasta).
+- Os plugins falam com o app por linhas `@audiophile {json}` na saída.
+
+Falta conferir na tela, no claro e no escuro:
+- [ ] Capas guardadas com sobra e o botão Limpar; editor salvando pela tela; aviso de pouco espaço.
+- [ ] Estados vazio, carregando e erro do Catálogo, das Repetidas e do Verificador.
+- [ ] Celular: Cores, link em Pedir e receber pelo Compartilhar.
