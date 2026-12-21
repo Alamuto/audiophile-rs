@@ -331,7 +331,7 @@ private fun Resumo(c: Colecao) {
             cores.textFaint,
             numeros = true,
         )
-        if (hiRes > 0) Texto(trf("{hiRes} em alta resolução · tudo no aparelho, sem internet", "hiRes" to hiRes), Tokens.tipoCaption, cores.textFaint)
+        if (hiRes > 0) Texto(if (estado.prefs.pcOuve) trf("{hiRes} em alta resolução", "hiRes" to hiRes) else trf("{hiRes} em alta resolução · tudo no aparelho, sem internet", "hiRes" to hiRes), Tokens.tipoCaption, cores.textFaint)
     }
 }
 

@@ -45,7 +45,7 @@ fn porque(p: Passo) -> &'static str {
             )
         }
         Passo::Baixar => tr!("Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona."),
-        Passo::Celular => tr!("O celular recebe as suas músicas e toca sem internet."),
+        Passo::Celular => tr!("O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve."),
     }
 }
 
@@ -73,7 +73,7 @@ fn topico_do(p: Passo) -> Topico {
         Passo::Spotify => Topico::Equivalencias,
         Passo::Conta | Passo::Compartilhar => Topico::Soulseek,
         Passo::Baixar => Topico::Resultados,
-        Passo::Celular => Topico::Fora,
+        Passo::Celular => Topico::Ouvir,
     }
 }
 
@@ -372,14 +372,14 @@ impl Casca {
                 d.child(Self::guia_dica(
                     "list-checks",
                     tr!(
-                        "No celular, em \"O que recebo do PC\", você escolhe o que vai: tudo, ou só alguns artistas e playlists."
+                        "No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado."
                     ),
                     v,
                 ))
                 .child(Self::guia_dica(
                     "wifi-off",
                     tr!(
-                        "Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app."
+                        "Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app."
                     ),
                     v,
                 ))

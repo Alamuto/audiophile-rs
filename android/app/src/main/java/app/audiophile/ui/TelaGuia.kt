@@ -107,16 +107,25 @@ fun TelaGuia(nav: Navegacao, pad: PaddingValues) {
                 tr("Como o Audiophile funciona"),
                 listOf(
                     tr("No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador."),
-                    tr("O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet."),
+                    tr("O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve."),
                 ),
             )
             Duvida(
                 Icones.smartphone,
+                tr("Ouvir no celular sem baixar"),
+                listOf(
+                    tr("A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve."),
+                    tr("As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais."),
+                    tr("O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar."),
+                ),
+            )
+            Duvida(
+                Icones.wifi,
                 tr("O celular fora de casa"),
                 listOf(
-                    tr("O que já foi para o celular toca em qualquer lugar, sem internet."),
-                    tr("Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto."),
-                    tr("O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto."),
+                    tr("O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede."),
+                    tr("Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto."),
+                    tr("Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês."),
                 ),
             )
         }
@@ -133,8 +142,8 @@ fun TelaGuia(nav: Navegacao, pad: PaddingValues) {
 private fun titulo(p: PassoGuia): String =
     when (p) {
         PassoGuia.Parear -> tr("Parear com o PC")
-        PassoGuia.Receber -> tr("Receber a primeira música")
-        PassoGuia.Escolher -> tr("Escolher o que vem")
+        PassoGuia.Receber -> if (estado.prefs.pcOuve) tr("Tocar uma música do PC") else tr("Receber a primeira música")
+        PassoGuia.Escolher -> if (estado.prefs.pcOuve) tr("Escolher o que fica baixado") else tr("Escolher o que vem")
         PassoGuia.Fora -> tr("Usar fora de casa")
     }
 
@@ -189,7 +198,7 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
     val feito = f.feito(p)
     when (p) {
         PassoGuia.Parear -> {
-            Porque(tr("É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia."))
+            Porque(tr("É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele."))
             when {
                 feito -> Vendo(Icones.circleCheck, trf("Pareado com {pc}.", "pc" to (pc.info?.nome ?: tr("PC"))), Tokens.tomOk)
                 pc.ligacao == Ligacao.Revogado -> Vendo(Icones.circleAlert, tr("O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo."), Tokens.tomWarn)
@@ -204,7 +213,23 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
             }
             if (!feito) SeNaoDer(tr("Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo."))
         }
-        PassoGuia.Receber -> {
+        PassoGuia.Receber -> if (estado.prefs.pcOuve) {
+            Porque(tr("A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes."))
+            val tem = estado.colecao?.faixas?.any { it.doPc } == true
+            when {
+                !f.feito(PassoGuia.Parear) -> Vendo(Icones.clock, tr("Primeiro pareie com o PC."))
+                f.recebeu -> Vendo(Icones.circleCheck, tr("A música do PC já toca neste celular."), Tokens.tomOk)
+                feito -> Vendo(Icones.circleCheck, tr("Fica para quando o PC tiver música: ela aparece aqui sozinha."), Tokens.tomOk)
+                tem -> Vendo(Icones.music, tr("Abra a sua biblioteca e toque em qualquer música."))
+                else -> Vendo(Icones.clock, tr("O PC ainda não tem música, e tudo bem: quando chegar alguma por lá, ela aparece aqui sozinha."))
+            }
+            if (f.feito(PassoGuia.Parear) && !feito) {
+                Botoes {
+                    if (tem) Chip(tr("Abrir a biblioteca"), true) { nav.ir(Aba.Biblioteca) } else Chip(tr("Fica para depois"), false) { Guia.adiarReceber() }
+                }
+                SeNaoDer(tr("Não toca? Veja se o PC está ligado, com o Audiophile aberto."))
+            }
+        } else {
             Porque(tr("A música chega como arquivo e toca sem internet."))
             val s = pc.sync
             when {
@@ -237,9 +262,12 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
             if (!feito && f.feito(PassoGuia.Parear)) SeNaoDer(tr("Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi."))
         }
         PassoGuia.Escolher -> {
-            Porque(tr("Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço."))
-            if (feito) Vendo(Icones.circleCheck, tr("Este celular recebe só o que você escolheu."), Tokens.tomOk)
-            if (pc.pareado) Botoes { Chip(tr("O que recebo do PC"), !feito) { nav.abrir(Tela.Escolha) } }
+            Porque(
+                if (estado.prefs.pcOuve) tr("As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.")
+                else tr("Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço."),
+            )
+            if (feito) Vendo(Icones.circleCheck, if (estado.prefs.pcOuve) trf("Fica baixado: {escolha}.", "escolha" to pc.escolha.atual?.let { resumoDaEscolha(it) }.orEmpty()) else tr("Este celular recebe só o que você escolheu."), Tokens.tomOk)
+            if (pc.pareado) Botoes { Chip(tituloDaEscolha(), !feito) { nav.abrir(Tela.Escolha) } }
             else Vendo(Icones.clock, tr("Primeiro pareie com o PC."))
         }
         PassoGuia.Fora -> ForaDeCasa(f, feito)
@@ -260,7 +288,10 @@ private fun ForaDeCasa(f: FatosGuia, feito: Boolean) {
             delay(1500)
         }
     }
-    Porque(tr("O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa."))
+    Porque(
+        if (estado.prefs.pcOuve) tr("A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.")
+        else tr("O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa."),
+    )
     when {
         feito -> Vendo(Icones.circleCheck, tr("O PC já respondeu pelos dados móveis."), Tokens.tomOk)
         !f.feito(PassoGuia.Parear) -> Vendo(Icones.clock, tr("Primeiro pareie com o PC."))

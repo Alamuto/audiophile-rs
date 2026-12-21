@@ -35,17 +35,19 @@ pub enum Topico {
     Resultados,
     Esteira,
     Descobrir,
+    Ouvir,
     Fora,
 }
 
 impl Topico {
-    pub const TODOS: [Topico; 7] = [
+    pub const TODOS: [Topico; 8] = [
         Topico::Ideia,
         Topico::Equivalencias,
         Topico::Soulseek,
         Topico::Resultados,
         Topico::Esteira,
         Topico::Descobrir,
+        Topico::Ouvir,
         Topico::Fora,
     ];
 
@@ -57,6 +59,7 @@ impl Topico {
             Topico::Resultados => tr!("Como escolher um resultado"),
             Topico::Esteira => tr!("O que a Esteira faz"),
             Topico::Descobrir => tr!("Como achar música nova"),
+            Topico::Ouvir => tr!("Ouvir no celular sem baixar"),
             Topico::Fora => tr!("O celular fora de casa"),
         }
     }
@@ -69,7 +72,8 @@ impl Topico {
             Topico::Resultados => "search",
             Topico::Esteira => "workflow",
             Topico::Descobrir => "compass",
-            Topico::Fora => "smartphone",
+            Topico::Ouvir => "smartphone",
+            Topico::Fora => "wifi",
         }
     }
 
@@ -79,7 +83,7 @@ impl Topico {
             Topico::Ideia => vec![
                 tr!("No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador."),
                 tr!(
-                    "O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet."
+                    "O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve."
                 ),
             ],
             Topico::Equivalencias => Vec::new(),
@@ -114,11 +118,26 @@ impl Topico {
                     "\"Completar a discografia\", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser."
                 ),
             ],
-            Topico::Fora => vec![
-                tr!("O que já foi para o celular toca em qualquer lugar, sem internet."),
-                tr!("Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto."),
+            Topico::Ouvir => vec![
                 tr!(
-                    "O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto."
+                    "A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve."
+                ),
+                tr!(
+                    "As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais."
+                ),
+                tr!(
+                    "O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar."
+                ),
+            ],
+            Topico::Fora => vec![
+                tr!(
+                    "O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede."
+                ),
+                tr!(
+                    "Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto."
+                ),
+                tr!(
+                    "Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês."
                 ),
             ],
         }
@@ -136,7 +155,10 @@ pub fn equivalencias() -> Vec<(&'static str, &'static str)> {
         (tr!("Equalizador"), tr!("Configurações › Reprodução")),
         (tr!("Retrospectiva"), tr!("Estatísticas, no topo da janela")),
         (tr!("Spotify Connect"), tr!("O celular controla o que toca no PC")),
-        (tr!("Modo offline"), tr!("Não precisa: a música já é um arquivo seu")),
+        (
+            tr!("Modo offline"),
+            tr!("As mais ouvidas e as “Amei” já ficam no celular"),
+        ),
         (tr!("Seguir artistas"), tr!("Ainda não existe aqui")),
     ]
 }

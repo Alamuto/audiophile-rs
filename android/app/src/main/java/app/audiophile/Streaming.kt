@@ -352,6 +352,8 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     fun passo() {
         val s = som ?: return
         contarDados(s)
+        // tocou de verdade uma música do PC: é a prova do tutorial
+        if (agora != null) Guia.recebeu()
         if (++volta % 6 == 0) {
             val a = aparelho ?: return
             e.escopo.launch {
