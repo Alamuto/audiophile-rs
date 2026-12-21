@@ -40,6 +40,10 @@ t-a4b09184 = PC'deki koleksiyon şu an değişiyor. Biraz sonra tekrar deneyin.
 # tr: PC yanıt vermedi
 t-6609c6df = PC yanıt vermedi
 
+# pt: Tirar {n} do celular?
+# tr: {n} telefondan çıkarılsın mı?
+t-cfca2313 = { $n } telefondan çıkarılsın mı?
+
 # pt: Não deu: {message}
 # tr: Olmadı: {message}
 t-bc1a1d3f = Olmadı: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Parçalar kitaplıkta kalır; yalnızca çalma listesi silinir.
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Eksik parçaları indir (Soulseek)
 t-6d9ac1ec = Eksik parçaları indir (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Daha iyi sürümü indir
-t-0697826a = Daha iyi sürümü indir
 
 # pt: Completar a discografia de {art}
 # tr: {art} diskografisini tamamla
@@ -1748,6 +1748,10 @@ t-4726202c = Kontrol et ve uygula
 # tr: Yazımı kontrol et ya da filtreyi değiştir.
 t-5f26ab61 = Yazımı kontrol et ya da filtreyi değiştir.
 
+# pt: Curtidas
+# tr: Beğenilenler
+t-ab5d87da = Beğenilenler
+
 # pt: Descartar
 # tr: Vazgeç
 t-98568a5a = Vazgeç
@@ -1767,10 +1771,6 @@ t-71c76592 = Ve sonradan oraya girecek olanlar
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Telefon PC'yi ilk bulduğunda okunur. Sonra kaydedilir ve onsuz da seçim yapabilirsin.
 t-41cf2b0a = Telefon PC'yi ilk bulduğunda okunur. Sonra kaydedilir ve onsuz da seçim yapabilirsin.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
-t-da36909c = Önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
 
 # pt: Escolha aplicada
 # tr: Seçim uygulandı
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Tümünü işaretle
 # tr: {x} işaretle
 t-d0b1dffd = { $x } işaretle
 
-# pt: Músicas mais tocadas
-# tr: En çok dinlenen şarkılar
-t-f9df7cbb = En çok dinlenen şarkılar
-
 # pt: Músicas uma a uma
 # tr: Tek tek şarkılar
 t-fa5e5065 = Tek tek şarkılar
@@ -1891,10 +1887,6 @@ t-483c1124 = Yeni hiçbir şey gelmez, telefonda zaten olan kalır.
 # pt: Nada: já está tudo aqui
 # tr: Hiçbir şey: her şey zaten burada
 t-f8339cdb = Hiçbir şey: her şey zaten burada
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: PC'de ve bu telefonda. Liste dinlediklerinle kendiliğinden değişir.
-t-3945aecd = PC'de ve bu telefonda. Liste dinlediklerinle kendiliğinden değişir.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: PC'de kalırlar ve tekrar seçersen geri gelirler. PC'den gelmeyen dokunulmaz.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Başka sayı
 # pt: Para baixar
 # tr: İndirilecek
 t-33619016 = İndirilecek
-
-# pt: Quantas músicas mais tocadas?
-# tr: Kaç en çok dinlenen şarkı?
-t-dd2e1a95 = Kaç en çok dinlenen şarkı?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Kaç en çok dinlenen albüm?
@@ -2180,10 +2168,6 @@ t-2b19231b = Sen seçene kadar her şey gelir. Yalnızca bazı sanatçıları, a
 # tr: Mobil verideysin. Test neredeyse hiç veri harcamaz.
 t-ca55f168 = Mobil verideysin. Test neredeyse hiç veri harcamaz.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: Müziği arayıp indiren PC'dir. Telefon ondan ister ve bir kopya alır.
-t-c9bb9f60 = Müziği arayıp indiren PC'dir. Telefon ondan ister ve bir kopya alır.
-
 # pt:  · direto
 # tr:  · doğrudan
 t-d38f89fb = {""} · doğrudan
@@ -2335,10 +2319,6 @@ t-777900bc = Yalnızca kayıpsız
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Birazdan kendiliğinden yeniden dener.
 t-c6c17d6d = Birazdan kendiliğinden yeniden dener.
-
-# pt: Tirar {n} do celular?
-# tr: {n} telefondan çıkarılsın mı?
-t-cfca2313 = { $n } telefondan çıkarılsın mı?
 
 # pt: Tocando no PC
 # tr: PC'de çalıyor
@@ -3835,14 +3815,6 @@ t-7e24d0ad = sanatçı
 # pt: artistas
 # tr: sanatçı
 t-71f4cd7a = sanatçı
-
-# pt: as curtidas
-# tr: beğenilen şarkılar
-t-0c7b3b08 = beğenilen şarkılar
-
-# pt: as {a0} músicas mais tocadas
-# tr: en çok dinlenen {a0} şarkı
-t-abfc5e84 = en çok dinlenen { $a0 } şarkı
 
 # pt: música
 # tr: şarkı
@@ -5528,10 +5500,6 @@ t-c3603a1c = { $p } klasörünü bulamıyorum. USB bellekte ya da harici diskte 
 # tr: Bulamadın mı? Yalnızca sanatçıyı ya da başlığın bir kısmını dene. İstek listesi'te uygulama aramayı ara sıra senin için tekrarlar.
 t-ddb02b96 = Bulamadın mı? Yalnızca sanatçıyı ya da başlığın bir kısmını dene. İstek listesi'te uygulama aramayı ara sıra senin için tekrarlar.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Gerek yok: müzik zaten senin dosyan
-t-254583f4 = Gerek yok: müzik zaten senin dosyan
-
 # pt: Não preciso agora
 # tr: Şimdi değil
 t-5a4239ab = Şimdi değil
@@ -5551,10 +5519,6 @@ t-340d1b3e = Spotify kullanmıyorum
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Keşfet, sahip olduğun ama neredeyse hiç dinlemediğin müziklerden parçalar çalar.
 t-a2d0e721 = Keşfet, sahip olduğun ama neredeyse hiç dinlemediğin müziklerden parçalar çalar.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PC arar, indirir, düzenler ve çalar. Telefon PC'den seçtiklerinin bir kopyasını alır ve internet olmadan çalar.
-t-913e4a01 = PC arar, indirir, düzenler ve çalar. Telefon PC'den seçtiklerinin bir kopyasını alır ve internet olmadan çalar.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek bağlı değil. Arayabilmek için bağlan.
@@ -5580,10 +5544,6 @@ t-fba5769f = Evin dışındaki telefon
 # tr: Telefon bir eşitlemeyi tamamladı.
 t-5cb4ba1f = Telefon bir eşitlemeyi tamamladı.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Telefon doğrudan PC ile konuşmaya çalışır. Ağ buna izin vermediğinde daha yavaş bir yol kullanır ve büyük müzik doğrudan bağlantıyı bekler.
-t-75da4e11 = Telefon doğrudan PC ile konuşmaya çalışır. Ağ buna izin vermediğinde daha yavaş bir yol kullanır ve büyük müzik doğrudan bağlantıyı bekler.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Hesap adın herkese açık ve başkaları yalnızca paylaştığın klasörleri görür.
 t-876219cb = Hesap adın herkese açık ve başkaları yalnızca paylaştığın klasörleri görür.
@@ -5591,10 +5551,6 @@ t-876219cb = Hesap adın herkese açık ve başkaları yalnızca paylaştığın
 # pt: O que a Esteira faz
 # tr: İşlem hattı ne yapar
 t-ec81ed7a = İşlem hattı ne yapar
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Telefona zaten giden şey internet olmadan her yerde çalar.
-t-777a71f8 = Telefona zaten giden şey internet olmadan her yerde çalar.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Spotify'dan getirdiklerin zaten burada.
@@ -5611,10 +5567,6 @@ t-ff18263a = Sunucu girişi kabul etti ancak hesabı doğrulamadı: aramalar bo�
 # pt: Os botões na barra de baixo
 # tr: Alt çubuktaki düğmeler
 t-e7fffd3f = Alt çubuktaki düğmeler
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Evin dışında müzik istemek ya da almak için PC'nin açık ve Audiophile'ın çalışır olması gerekir.
-t-59c589d8 = Evin dışında müzik istemek ya da almak için PC'nin açık ve Audiophile'ın çalışır olması gerekir.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Eşleştirildi. Şimdi telefonda Şimdi eşitle'ye dokun.
@@ -6349,10 +6301,6 @@ t-ae3f303f = ÖNCE SANATÇILAR
 # tr: Henüz bağlanmadı
 t-d0f67a4b = Henüz bağlanmadı
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Seçenekler toplanır ve telefondan da değiştirebilirsin. Sınır varsa önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
-t-ceb700c2 = Seçenekler toplanır ve telefondan da değiştirebilirsin. Sınır varsa önce şarkılar tek tek gelir, sonra elle seçilen kalanlar, en çok dinlenenler ve en sonunda artanlar.
-
 # pt: Cancelar
 # tr: İptal
 t-ea3d2b54 = İptal
@@ -6376,10 +6324,6 @@ t-d91b964d = Oynatıcıyı yönet
 # pt: Copiar link
 # tr: Bağlantıyı kopyala
 t-596718e9 = Bağlantıyı kopyala
-
-# pt: Curtidas
-# tr: Beğenilenler
-t-ab5d87da = Beğenilenler
 
 # pt: Desligada
 # tr: Kapalı
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Değiştir
 # tr: ÇALMA LİSTELERİNDEN ŞARKILAR
 t-98066a0d = ÇALMA LİSTELERİNDEN ŞARKILAR
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: EN ÇOK DİNLENEN ŞARKILAR
-t-8485b9db = EN ÇOK DİNLENEN ŞARKILAR
-
 # pt: MÚSICAS UMA A UMA
 # tr: TEK TEK ŞARKILAR
 t-32312bc5 = TEK TEK ŞARKILAR
@@ -6461,10 +6401,6 @@ t-bd89126b = Yeni kod
 # tr: Hayır
 t-dffa0840 = Hayır
 
-# pt: O QUE VAI
-# tr: NELER GİDER
-t-ce83c8ff = NELER GİDER
-
 # pt: O canal dos aparelhos está desligado
 # tr: Cihaz kanalı kapalı
 t-04ee9f7e = Cihaz kanalı kapalı
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Cihaz kanalı kapalı
 # pt: O que foi pedido pelo celular
 # tr: Telefondan istenenler
 t-f54694c2 = Telefondan istenenler
-
-# pt: O que vai para {nome}
-# tr: {nome} cihazına giden
-t-553277ce = { $nome } cihazına giden
 
 # pt: Ou digite o código · {a0}
 # tr: Veya kodu yazın · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Ayırıcı içeren ama tek sanatçı olan adlar (Simon & Garfunkel)
 # tr: Notlar
 t-f7e6fb46 = Notlar
 
+# pt: Nunca
+# tr: Asla
+t-d8464a9a = Asla
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Ön yükseltmeyle bile tepe seviyesinin üst sınırı aşmasına asla izin vermez
 t-027fee1d = Ön yükseltmeyle bile tepe seviyesinin üst sınırı aşmasına asla izin vermez
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simüle et
 # pt: Simulação
 # tr: Simülasyon
 t-9b7c6c61 = Simülasyon
-
-# pt: Sincronização
-# tr: Eşitleme
-t-921efe2e = Eşitleme
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Soulseek ve Topluluk'ta, yalnızca müzik durmuşken hafif çanlar
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Geri bildirim
 # tr: Sonrasında üst menüde, Yardım'ın altında kalır.
 t-7de973fa = Sonrasında üst menüde, Yardım'ın altında kalır.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Daha sonra Wi-Fi'dan çıkmayı ve telefondan eşitlemeyi dene. Sonuç uygulamanın eğitiminde orada görünür.
-t-793a5d62 = Daha sonra Wi-Fi'dan çıkmayı ve telefondan eşitlemeyi dene. Sonuç uygulamanın eğitiminde orada görünür.
-
 # pt: Dúvidas rápidas
 # tr: Hızlı sorular
 t-61536cb8 = Hızlı sorular
@@ -9413,10 +9341,6 @@ t-904f0a12 = Tamam
 # tr: Telefona taşı
 t-878ce430 = Telefona taşı
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: Telefonda, "PC'den aldıklarım" altında, neyin geleceğini seçersin: hepsi ya da yalnızca bazı sanatçılar ve çalma listeleri.
-t-53eacf6a = Telefonda, "PC'den aldıklarım" altında, neyin geleceğini seçersin: hepsi ya da yalnızca bazı sanatçılar ve çalma listeleri.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Eşleştirmedin mi? İkisini de aynı Wi-Fi'da tut, iki cihazda da uygulama açık olsun ve yeni bir kod oluştur.
 t-f70f89b0 = Eşleştirmedin mi? İkisini de aynı Wi-Fi'da tut, iki cihazda da uygulama açık olsun ve yeni bir kod oluştur.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Takıldın mı? Kişi bilgisayarını kapatmış olabilir. Boş yer
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Dosya görünmedi mi? Spotify ekranının üstüne sürükle.
 t-09d90ccc = Dosya görünmedi mi? Spotify ekranının üstüne sürükle.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Telefon müziğini alır ve internet olmadan çalar.
-t-862ac8c3 = Telefon müziğini alır ve internet olmadan çalar.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Eğitim seni ilk aramadan telefondaki müziğe kadar götürür.
@@ -11608,10 +11528,6 @@ t-bff69567 = Veri klasöründe kişi başına bir dosyada (Nicotine+ biçimi)
 # pt: Num arquivo por sala
 # tr: Oda başına bir dosyada
 t-03001780 = Oda başına bir dosyada
-
-# pt: Nunca
-# tr: Asla
-t-d8464a9a = Asla
 
 # pt: Não baixar certos arquivos
 # tr: Bazı dosyaları indirme

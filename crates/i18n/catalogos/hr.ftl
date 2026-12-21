@@ -40,6 +40,10 @@ t-a4b09184 = Kolekcija na PC-u upravo se mijenja. Pokušajte ponovno za trenutak
 # tr: PC se nije odazvao
 t-6609c6df = PC se nije odazvao
 
+# pt: Tirar {n} do celular?
+# tr: Ukloniti {n} s telefona?
+t-cfca2313 = Ukloniti { $n } s telefona?
+
 # pt: Não deu: {message}
 # tr: Nije uspjelo: {message}
 t-bc1a1d3f = Nije uspjelo: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Pjesme ostaju u biblioteci; nestaje samo playlista.
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Preuzmi pjesme koje nedostaju (Soulseek)
 t-6d9ac1ec = Preuzmi pjesme koje nedostaju (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Preuzmi bolju verziju
-t-0697826a = Preuzmi bolju verziju
 
 # pt: Completar a discografia de {art}
 # tr: Dovrši diskografiju izvođača {art}
@@ -1748,6 +1748,10 @@ t-4726202c = Provjeri i primijeni
 # tr: Provjerite pravopis ili promijenite filtar.
 t-5f26ab61 = Provjerite pravopis ili promijenite filtar.
 
+# pt: Curtidas
+# tr: Lajkovi
+t-ab5d87da = Lajkovi
+
 # pt: Descartar
 # tr: Odbaci
 t-98568a5a = Odbaci
@@ -1767,10 +1771,6 @@ t-71c76592 = I što u njega uđe kasnije
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Čita se prvi put kad telefon pronađe PC. Poslije se pohranjuje i možete birati i bez njega.
 t-41cf2b0a = Čita se prvi put kad telefon pronađe PC. Poslije se pohranjuje i možete birati i bez njega.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Prvo ulaze pjesme jedna po jedna, zatim ostatak odabran ručno, najslušanije i na kraju što preostane.
-t-da36909c = Prvo ulaze pjesme jedna po jedna, zatim ostatak odabran ručno, najslušanije i na kraju što preostane.
 
 # pt: Escolha aplicada
 # tr: Izbor primijenjen
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Označi sve
 # tr: Označi {x}
 t-d0b1dffd = Označi { $x }
 
-# pt: Músicas mais tocadas
-# tr: Najslušanije pjesme
-t-f9df7cbb = Najslušanije pjesme
-
 # pt: Músicas uma a uma
 # tr: Pjesme jedna po jedna
 t-fa5e5065 = Pjesme jedna po jedna
@@ -1891,10 +1887,6 @@ t-483c1124 = Ništa novo ne stiže, a ono što je već na telefonu ostaje.
 # pt: Nada: já está tudo aqui
 # tr: Ništa: sve je već ovdje
 t-f8339cdb = Ništa: sve je već ovdje
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: Na PC-u i ovom telefonu. Popis se sam mijenja prema onome što slušate.
-t-3945aecd = Na PC-u i ovom telefonu. Popis se sam mijenja prema onome što slušate.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: Na PC-u ostaju i vraćaju se ako ih ponovno odaberete. Ono što nije došlo s PC-a ne dira se.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Drugi broj
 # pt: Para baixar
 # tr: Za preuzimanje
 t-33619016 = Za preuzimanje
-
-# pt: Quantas músicas mais tocadas?
-# tr: Koliko najslušanijih pjesama?
-t-dd2e1a95 = Koliko najslušanijih pjesama?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Koliko najslušanijih albuma?
@@ -2180,10 +2168,6 @@ t-2b19231b = Dolazi sve, dok ne odabereš. Možeš primiti samo neke izvođače,
 # tr: Na mobilnim podacima si. Test potroši gotovo ništa.
 t-ca55f168 = Na mobilnim podacima si. Test potroši gotovo ništa.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: PC je taj koji traži i preuzima glazbu. Telefon ga zamoli i dobije kopiju.
-t-c9bb9f60 = PC je taj koji traži i preuzima glazbu. Telefon ga zamoli i dobije kopiju.
-
 # pt:  · direto
 # tr:  · izravno
 t-d38f89fb = {""} · izravno
@@ -2335,10 +2319,6 @@ t-777900bc = Samo bez gubitaka
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Uskoro će sam pokušati ponovno.
 t-c6c17d6d = Uskoro će sam pokušati ponovno.
-
-# pt: Tirar {n} do celular?
-# tr: Ukloniti {n} s telefona?
-t-cfca2313 = Ukloniti { $n } s telefona?
 
 # pt: Tocando no PC
 # tr: Svira na PC-ju
@@ -3835,14 +3815,6 @@ t-7e24d0ad = izvođač
 # pt: artistas
 # tr: izvođača
 t-71f4cd7a = izvođača
-
-# pt: as curtidas
-# tr: lajkane pjesme
-t-0c7b3b08 = lajkane pjesme
-
-# pt: as {a0} músicas mais tocadas
-# tr: {a0} najslušanijih pjesama
-t-abfc5e84 = { $a0 } najslušanijih pjesama
 
 # pt: música
 # tr: pjesma
@@ -5528,10 +5500,6 @@ t-c3603a1c = Ne mogu pronaći mapu { $p }. Ako je na USB stiku ili vanjskom disk
 # tr: Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
 t-ddb02b96 = Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Nije potrebno: glazba je već tvoja datoteka
-t-254583f4 = Nije potrebno: glazba je već tvoja datoteka
-
 # pt: Não preciso agora
 # tr: Ne sada
 t-5a4239ab = Ne sada
@@ -5551,10 +5519,6 @@ t-340d1b3e = Ne koristim Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Otkrij pušta isječke glazbe koju već imaš, a gotovo je ne slušaš.
 t-a2d0e721 = Otkrij pušta isječke glazbe koju već imaš, a gotovo je ne slušaš.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PC traži, preuzima, sređuje i pušta. Telefon od PC-ja dobije kopiju onoga što odabereš i pušta je bez interneta.
-t-913e4a01 = PC traži, preuzima, sređuje i pušta. Telefon od PC-ja dobije kopiju onoga što odabereš i pušta je bez interneta.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek je odspojen. Poveži ga da možeš tražiti.
@@ -5580,10 +5544,6 @@ t-fba5769f = Telefon izvan kuće
 # tr: Telefon je završio sinkronizaciju.
 t-5cb4ba1f = Telefon je završio sinkronizaciju.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Telefon pokušava izravno razgovarati s PC-jem. Kad mreža to ne dopusti, ide sporijim putem, a velika glazba čeka izravnu vezu.
-t-75da4e11 = Telefon pokušava izravno razgovarati s PC-jem. Kad mreža to ne dopusti, ide sporijim putem, a velika glazba čeka izravnu vezu.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Ime tvog računa je javno, a drugi vide samo mape koje dijeliš.
 t-876219cb = Ime tvog računa je javno, a drugi vide samo mape koje dijeliš.
@@ -5591,10 +5551,6 @@ t-876219cb = Ime tvog računa je javno, a drugi vide samo mape koje dijeliš.
 # pt: O que a Esteira faz
 # tr: Što radi Pipeline
 t-ec81ed7a = Što radi Pipeline
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Ono što je već otišlo na telefon svira bilo gdje, bez interneta.
-t-777a71f8 = Ono što je već otišlo na telefon svira bilo gdje, bez interneta.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Ono što si donio sa Spotifyja već je ovdje.
@@ -5611,10 +5567,6 @@ t-ff18263a = Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraži
 # pt: Os botões na barra de baixo
 # tr: Gumbi na donjoj traci
 t-e7fffd3f = Gumbi na donjoj traci
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Za traženje ili primanje glazbe izvan kuće PC mora biti uključen, s otvorenim Audiophileom.
-t-59c589d8 = Za traženje ili primanje glazbe izvan kuće PC mora biti uključen, s otvorenim Audiophileom.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Upareno. Sad na telefonu dodirni Sinkroniziraj sada.
@@ -6349,10 +6301,6 @@ t-ae3f303f = IZVOĐAČI PRVO
 # tr: Još se nije povezao
 t-d0f67a4b = Još se nije povezao
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Opcije se zbrajaju, a možete ih mijenjati i s telefona. S ograničenjem prvo ulaze pjesme jedna po jedna, zatim ostatak odabran ručno, najslušanije i na kraju što preostane.
-t-ceb700c2 = Opcije se zbrajaju, a možete ih mijenjati i s telefona. S ograničenjem prvo ulaze pjesme jedna po jedna, zatim ostatak odabran ručno, najslušanije i na kraju što preostane.
-
 # pt: Cancelar
 # tr: Odustani
 t-ea3d2b54 = Odustani
@@ -6376,10 +6324,6 @@ t-d91b964d = Upravljaj playerom
 # pt: Copiar link
 # tr: Kopiraj poveznicu
 t-596718e9 = Kopiraj poveznicu
-
-# pt: Curtidas
-# tr: Lajkovi
-t-ab5d87da = Lajkovi
 
 # pt: Desligada
 # tr: Isključeno
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Promijeni
 # tr: PJESME S POPISA
 t-98066a0d = PJESME S POPISA
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: NAJSLUŠANIJE PJESME
-t-8485b9db = NAJSLUŠANIJE PJESME
-
 # pt: MÚSICAS UMA A UMA
 # tr: PJESME JEDNA PO JEDNA
 t-32312bc5 = PJESME JEDNA PO JEDNA
@@ -6461,10 +6401,6 @@ t-bd89126b = Novi kod
 # tr: Ne
 t-dffa0840 = Ne
 
-# pt: O QUE VAI
-# tr: ŠTO IDE
-t-ce83c8ff = ŠTO IDE
-
 # pt: O canal dos aparelhos está desligado
 # tr: Kanal uređaja je isključen
 t-04ee9f7e = Kanal uređaja je isključen
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Kanal uređaja je isključen
 # pt: O que foi pedido pelo celular
 # tr: Što je zatraženo s telefona
 t-f54694c2 = Što je zatraženo s telefona
-
-# pt: O que vai para {nome}
-# tr: Što ide na {nome}
-t-553277ce = Što ide na { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: Ili upišite kod · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Nazivi koji imaju razdjelnik, ali su jedan izvođač (Simon & Garfu
 # tr: Ocjene
 t-f7e6fb46 = Ocjene
 
+# pt: Nunca
+# tr: Nikad
+t-d8464a9a = Nikad
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nikad ne dopušta da vrh prijeđe maksimum, čak ni uz pretpojačanje
 t-027fee1d = Nikad ne dopušta da vrh prijeđe maksimum, čak ni uz pretpojačanje
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simuliraj
 # pt: Simulação
 # tr: Simulacija
 t-9b7c6c61 = Simulacija
-
-# pt: Sincronização
-# tr: Sinkronizacija
-t-921efe2e = Sinkronizacija
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Diskretni zvončići u Soulseeku i Zajednici, samo kad glazba ne svira
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Povratne informacije
 # tr: Nakon toga ostaje u gornjem izborniku, pod Pomoć.
 t-7de973fa = Nakon toga ostaje u gornjem izborniku, pod Pomoć.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Kasnije probaj izaći s Wi-Fi-ja i sinkronizirati s telefona. Rezultat se pojavi tamo, u vodiču aplikacije.
-t-793a5d62 = Kasnije probaj izaći s Wi-Fi-ja i sinkronizirati s telefona. Rezultat se pojavi tamo, u vodiču aplikacije.
-
 # pt: Dúvidas rápidas
 # tr: Brza pitanja
 t-61536cb8 = Brza pitanja
@@ -9413,10 +9341,6 @@ t-904f0a12 = Gotovo
 # tr: Prenesi na telefon
 t-878ce430 = Prenesi na telefon
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: Na telefonu, pod „Što primam s PC-ja“, biraš što dolazi: sve, ili samo neke izvođače i popise.
-t-53eacf6a = Na telefonu, pod „Što primam s PC-ja“, biraš što dolazi: sve, ili samo neke izvođače i popise.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
 t-f70f89b0 = Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Zapeo si? Možda je osoba ugasila računalo. Probaj drugi rezultat 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
 t-09d90ccc = Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Telefon prima tvoju glazbu i pušta je bez interneta.
-t-862ac8c3 = Telefon prima tvoju glazbu i pušta je bez interneta.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Vodič te vodi od prvog pretraživanja do glazbe na telefonu.
@@ -11608,10 +11528,6 @@ t-bff69567 = U jednoj datoteci po osobi, u mapi s podacima (format Nicotine+)
 # pt: Num arquivo por sala
 # tr: U jednoj datoteci po sobi
 t-03001780 = U jednoj datoteci po sobi
-
-# pt: Nunca
-# tr: Nikad
-t-d8464a9a = Nikad
 
 # pt: Não baixar certos arquivos
 # tr: Ne preuzimaj određene datoteke

@@ -40,6 +40,10 @@ t-a4b09184 = Koleksiyona PC niha tê guhertin. Piştî demekê dîsa biceribîne
 # tr: PC bersiv neda
 t-6609c6df = PC bersiv neda
 
+# pt: Tirar {n} do celular?
+# tr: {n} ji telefonê were rakirin?
+t-cfca2313 = { $n } ji telefonê were rakirin?
+
 # pt: Não deu: {message}
 # tr: Nebû: {message}
 t-bc1a1d3f = Nebû: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Stran di pirtûkxaneyê de dimînin; tenê lîste diçe.
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Stranên kêm daxe (Soulseek)
 t-6d9ac1ec = Stranên kêm daxe (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Guhertoyek çêtir dakêşe
-t-0697826a = Guhertoyek çêtir dakêşe
 
 # pt: Completar a discografia de {art}
 # tr: Diskografiya {art} temam bike
@@ -1748,6 +1748,10 @@ t-4726202c = Kontrol bike û bisepîne
 # tr: Rastnivîsê kontrol bike an fîltreyê biguhere.
 t-5f26ab61 = Rastnivîsê kontrol bike an fîltreyê biguhere.
 
+# pt: Curtidas
+# tr: Hezkirin
+t-ab5d87da = Hezkirin
+
 # pt: Descartar
 # tr: Berde
 t-98568a5a = Berde
@@ -1767,10 +1771,6 @@ t-71c76592 = Û ya ku paşê tê nav wê
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Ew cara yekem tê xwendin dema telefon PC bibîne. Paşê tê parastin, û bêyî wî jî dikarî hilbijêrî.
 t-41cf2b0a = Ew cara yekem tê xwendin dema telefon PC bibîne. Paşê tê parastin, û bêyî wî jî dikarî hilbijêrî.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
-t-da36909c = Pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
 
 # pt: Escolha aplicada
 # tr: Hilbijartin hat sepandin
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Hemûyan nîşan bike
 # tr: {x} nîşan bike
 t-d0b1dffd = { $x } nîşan bike
 
-# pt: Músicas mais tocadas
-# tr: Stranên herî zêde hatine guhdarîkirin
-t-f9df7cbb = Stranên herî zêde hatine guhdarîkirin
-
 # pt: Músicas uma a uma
 # tr: Stran yek bi yek
 t-fa5e5065 = Stran yek bi yek
@@ -1891,10 +1887,6 @@ t-483c1124 = Tiştek nû nayê, û ya ku berê li telefonê ye dimîne.
 # pt: Nada: já está tudo aqui
 # tr: Tiştek: hemû berê li vir in
 t-f8339cdb = Tiştek: hemû berê li vir in
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: Li PC û vî telefonî. Lîste bi ya ku tu guhdar dikî xwe diguhere.
-t-3945aecd = Li PC û vî telefonî. Lîste bi ya ku tu guhdar dikî xwe diguhere.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: Li PC dimînin, û heke dîsa hilbijêrî vedigerin. Ya ku ji PC nehatiye dest nayê.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Hejmarek din
 # pt: Para baixar
 # tr: Ji bo daxistinê
 t-33619016 = Ji bo daxistinê
-
-# pt: Quantas músicas mais tocadas?
-# tr: Çend stranên herî zêde hatine guhdarîkirin?
-t-dd2e1a95 = Çend stranên herî zêde hatine guhdarîkirin?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Çend albûmên herî zêde hatine guhdarîkirin?
@@ -2180,10 +2168,6 @@ t-2b19231b = Heta tu hilnebijêrî, hemû tê. Tu dikarî tenê hin hunermend, a
 # tr: Tu li ser daneyên mobîl î. Ceribandin hema hema tiştek nabire.
 t-ca55f168 = Tu li ser daneyên mobîl î. Ceribandin hema hema tiştek nabire.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: PC muzîkê digere û dakêşe. Telefon ji wî dixwaze û kopiyekê distîne.
-t-c9bb9f60 = PC muzîkê digere û dakêşe. Telefon ji wî dixwaze û kopiyekê distîne.
-
 # pt:  · direto
 # tr:  · rasterast
 t-d38f89fb = {""} · rasterast
@@ -2335,10 +2319,6 @@ t-777900bc = Tenê bê windabûn
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Di demek nêzîk de bi xwe dîsa diceribîne.
 t-c6c17d6d = Di demek nêzîk de bi xwe dîsa diceribîne.
-
-# pt: Tirar {n} do celular?
-# tr: {n} ji telefonê were rakirin?
-t-cfca2313 = { $n } ji telefonê were rakirin?
 
 # pt: Tocando no PC
 # tr: Li ser PC lê tê dan
@@ -3835,14 +3815,6 @@ t-7e24d0ad = hunermend
 # pt: artistas
 # tr: hunermend
 t-71f4cd7a = hunermend
-
-# pt: as curtidas
-# tr: stranên hezkirî
-t-0c7b3b08 = stranên hezkirî
-
-# pt: as {a0} músicas mais tocadas
-# tr: {a0} stranên herî zêde hatine guhdarîkirin
-t-abfc5e84 = { $a0 } stranên herî zêde hatine guhdarîkirin
 
 # pt: música
 # tr: stran
@@ -5528,10 +5500,6 @@ t-c3603a1c = Peldanka { $p } nayê dîtin. Heke li ser USB an dîskek derveyî y
 # tr: Tiştek nedît? Tenê hunermend an beşek ji sernavê biceribîne. Di Lîsteya daxwazan de sepan carinan lêgerînê ji bo te dubare dike.
 t-ddb02b96 = Tiştek nedît? Tenê hunermend an beşek ji sernavê biceribîne. Di Lîsteya daxwazan de sepan carinan lêgerînê ji bo te dubare dike.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Ne hewce ye: muzîk berê pela te ye
-t-254583f4 = Ne hewce ye: muzîk berê pela te ye
-
 # pt: Não preciso agora
 # tr: Niha ne hewce ye
 t-5a4239ab = Niha ne hewce ye
@@ -5551,10 +5519,6 @@ t-340d1b3e = Ez Spotify bikar nakim
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Keşfên perçeyên muzîka ku jixwe li cem te heye û tu hema guh nadî lê dide.
 t-a2d0e721 = Keşfên perçeyên muzîka ku jixwe li cem te heye û tu hema guh nadî lê dide.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PC lêgerîn, dakêşan, rêzkirin û lêdanê dike. Telefon ji PC kopiyek ya ku tu hilbijêrî werdigire û bê înternet dilîze.
-t-913e4a01 = PC lêgerîn, dakêşan, rêzkirin û lêdanê dike. Telefon ji PC kopiyek ya ku tu hilbijêrî werdigire û bê înternet dilîze.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek girêdayî nîne. Girêbide da ku bikarî lê bigerî.
@@ -5580,10 +5544,6 @@ t-fba5769f = Telefona li derveyî malê
 # tr: Telefon hevgirtinê qedand.
 t-5cb4ba1f = Telefon hevgirtinê qedand.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Telefon dixwaze rasterast bi PC re biaxive. Dema tor destûr nede, rêyeke hêditir digire, û muzîka mezin li benda girêdana rasterast dimîne.
-t-75da4e11 = Telefon dixwaze rasterast bi PC re biaxive. Dema tor destûr nede, rêyeke hêditir digire, û muzîka mezin li benda girêdana rasterast dimîne.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Navê hesabê te gelemperî ye, û yên din tenê peleyên ku tu parve dikî dibînin.
 t-876219cb = Navê hesabê te gelemperî ye, û yên din tenê peleyên ku tu parve dikî dibînin.
@@ -5591,10 +5551,6 @@ t-876219cb = Navê hesabê te gelemperî ye, û yên din tenê peleyên ku tu pa
 # pt: O que a Esteira faz
 # tr: Boriya PC çi dike
 t-ec81ed7a = Boriya PC çi dike
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Ya ku berê çûye telefonê li her derê bê înternet dilîze.
-t-777a71f8 = Ya ku berê çûye telefonê li her derê bê înternet dilîze.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Ya ku te ji Spotify anî berê li vir e.
@@ -5611,10 +5567,6 @@ t-ff18263a = Server daxwazê qebûl kir, lê hesab piştrast nekir: lêgerîn di
 # pt: Os botões na barra de baixo
 # tr: Bişkojkên di barê jêrîn de
 t-e7fffd3f = Bişkojkên di barê jêrîn de
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Ji bo xwestin an wergirtina muzîkê li derveyî malê, PC divê vebe, bi Audiophile vekirî.
-t-59c589d8 = Ji bo xwestin an wergirtina muzîkê li derveyî malê, PC divê vebe, bi Audiophile vekirî.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Hate cotkirin. Niha, li ser telefonê, li Niha hevgirtin bitikîne.
@@ -6349,10 +6301,6 @@ t-ae3f303f = HUNERMEND PÊŞÎ
 # tr: Hêj nehatiye girêdan
 t-d0f67a4b = Hêj nehatiye girêdan
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Vebijark li hev tên, û tu dikarî ji telefonê jî biguherînî. Bi sînorê, pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
-t-ceb700c2 = Vebijark li hev tên, û tu dikarî ji telefonê jî biguherînî. Bi sînorê, pêşî stran yek bi yek tên, paşê yên din ên bi destan hatine hilbijartin, yên herî zêde hatine guhdarîkirin û di dawiyê de ya ku mabe.
-
 # pt: Cancelar
 # tr: Betal bike
 t-ea3d2b54 = Betal bike
@@ -6376,10 +6324,6 @@ t-d91b964d = Lêderê kontrol bike
 # pt: Copiar link
 # tr: Girêdanê kopî bike
 t-596718e9 = Girêdanê kopî bike
-
-# pt: Curtidas
-# tr: Hezkirin
-t-ab5d87da = Hezkirin
 
 # pt: Desligada
 # tr: Girtî
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Biguherîne
 # tr: STRANIN JI LÎSTEYAN
 t-98066a0d = STRANIN JI LÎSTEYAN
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: STRANÊN HERÎ ZÊDE HATINE GUHDARÎKIRIN
-t-8485b9db = STRANÊN HERÎ ZÊDE HATINE GUHDARÎKIRIN
-
 # pt: MÚSICAS UMA A UMA
 # tr: STRAN YEK BI YEK
 t-32312bc5 = STRAN YEK BI YEK
@@ -6461,10 +6401,6 @@ t-bd89126b = Kodeke nû
 # tr: Na
 t-dffa0840 = Na
 
-# pt: O QUE VAI
-# tr: YA DIÇE
-t-ce83c8ff = YA DIÇE
-
 # pt: O canal dos aparelhos está desligado
 # tr: Kanala cîhazan girtî ye
 t-04ee9f7e = Kanala cîhazan girtî ye
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Kanala cîhazan girtî ye
 # pt: O que foi pedido pelo celular
 # tr: Ya ku ji telefonê hatiye xwestin
 t-f54694c2 = Ya ku ji telefonê hatiye xwestin
-
-# pt: O que vai para {nome}
-# tr: Ya diçe {nome}
-t-553277ce = Ya diçe { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: An jî kodê binivîse · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Navên ku veqetînerek heye lê tenê hunermendek in (Simon & Garfu
 # tr: Not
 t-f7e6fb46 = Not
 
+# pt: Nunca
+# tr: Tu carî
+t-d8464a9a = Tu carî
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Tu car nahêle lûtke ji herî zêde derbas bibe, tevî pêşzêdekirinê
 t-027fee1d = Tu car nahêle lûtke ji herî zêde derbas bibe, tevî pêşzêdekirinê
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simule bike
 # pt: Simulação
 # tr: Simulasyon
 t-9b7c6c61 = Simulasyon
-
-# pt: Sincronização
-# tr: Hevgirtin
-t-921efe2e = Hevgirtin
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Zengilên nerm di Soulseek û Civakê de, tenê dema muzîk rawestayî ye
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Bersiv
 # tr: Piştî wê, ew di menuya jorîn de, di bin Alîkarî de dimîne.
 t-7de973fa = Piştî wê, ew di menuya jorîn de, di bin Alîkarî de dimîne.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Paşê biceribîne ji Wi-Fi derkeve û ji telefonê hevgirtin bike. Encam li wir xuya dike, di tutoriyala sepanê de.
-t-793a5d62 = Paşê biceribîne ji Wi-Fi derkeve û ji telefonê hevgirtin bike. Encam li wir xuya dike, di tutoriyala sepanê de.
-
 # pt: Dúvidas rápidas
 # tr: Pirsên zû
 t-61536cb8 = Pirsên zû
@@ -9413,10 +9341,6 @@ t-904f0a12 = Qediya
 # tr: Bo telefonê bibe
 t-878ce430 = Bo telefonê bibe
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: Li telefonê, di "Ya ku ji PC werdigirim" de, tu hilbijêrî ka çi tê: hemû, an tenê hin hunermend û lîsteyan.
-t-53eacf6a = Li telefonê, di "Ya ku ji PC werdigirim" de, tu hilbijêrî ka çi tê: hemû, an tenê hin hunermend û lîsteyan.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Cotnekirî? Herdu li heman Wi-Fi bihêle, bi sepanê li ser herduyan vekirî, û kodeke nû çêbike.
 t-f70f89b0 = Cotnekirî? Herdu li heman Wi-Fi bihêle, bi sepanê li ser herduyan vekirî, û kodeke nû çêbike.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Sekinî? Dibe ku kes komputera xwe girtibe. Encamek din bi cîhek v
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Pel xuya nebû? Wê li ser dîmena Spotify bavêje.
 t-09d90ccc = Pel xuya nebû? Wê li ser dîmena Spotify bavêje.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Telefon muzîka te werdigire û bê înternet dilîze.
-t-862ac8c3 = Telefon muzîka te werdigire û bê înternet dilîze.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Tutoriyal ji lêgerîna yekem heta muzîka li ser telefonê rê nîşan dide.
@@ -11608,10 +11528,6 @@ t-bff69567 = Di pelekî ji bo her kesî, di peldanka daneyan de (formata Nicotin
 # pt: Num arquivo por sala
 # tr: Di pelekî ji bo her odeyê de
 t-03001780 = Di pelekî ji bo her odeyê de
-
-# pt: Nunca
-# tr: Tu carî
-t-d8464a9a = Tu carî
 
 # pt: Não baixar certos arquivos
 # tr: Hin pelan dakêşe

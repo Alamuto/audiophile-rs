@@ -40,6 +40,10 @@ t-a4b09184 = Bộ sưu tập trên PC đang thay đổi. Thử lại sau một l
 # tr: PC không phản hồi
 t-6609c6df = PC không phản hồi
 
+# pt: Tirar {n} do celular?
+# tr: Gỡ {n} khỏi điện thoại?
+t-cfca2313 = Gỡ { $n } khỏi điện thoại?
+
 # pt: Não deu: {message}
 # tr: Không làm được: {message}
 t-bc1a1d3f = Không làm được: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Các bài hát vẫn ở trong thư viện; chỉ playlist bị xó
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Tải các bài còn thiếu (Soulseek)
 t-6d9ac1ec = Tải các bài còn thiếu (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Tải phiên bản tốt hơn
-t-0697826a = Tải phiên bản tốt hơn
 
 # pt: Completar a discografia de {art}
 # tr: Bổ sung đầy đủ danh sách đĩa nhạc của {art}
@@ -1748,6 +1748,10 @@ t-4726202c = Kiểm tra và áp dụng
 # tr: Kiểm tra chính tả hoặc đổi bộ lọc.
 t-5f26ab61 = Kiểm tra chính tả hoặc đổi bộ lọc.
 
+# pt: Curtidas
+# tr: Đã thích
+t-ab5d87da = Đã thích
+
 # pt: Descartar
 # tr: Bỏ
 t-98568a5a = Bỏ
@@ -1767,10 +1771,6 @@ t-71c76592 = Và những gì được thêm vào sau này
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Lần đầu điện thoại tìm thấy PC thì nó sẽ được đọc. Sau đó nó được lưu lại, và bạn vẫn chọn được ngay cả khi không có PC.
 t-41cf2b0a = Lần đầu điện thoại tìm thấy PC thì nó sẽ được đọc. Sau đó nó được lưu lại, và bạn vẫn chọn được ngay cả khi không có PC.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Trước hết là các bài lẻ từng bài, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
-t-da36909c = Trước hết là các bài lẻ từng bài, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
 
 # pt: Escolha aplicada
 # tr: Đã áp dụng lựa chọn
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Đánh dấu tất cả
 # tr: Đánh dấu {x}
 t-d0b1dffd = Đánh dấu { $x }
 
-# pt: Músicas mais tocadas
-# tr: Bài hát nghe nhiều nhất
-t-f9df7cbb = Bài hát nghe nhiều nhất
-
 # pt: Músicas uma a uma
 # tr: Bài hát từng bài
 t-fa5e5065 = Bài hát từng bài
@@ -1891,10 +1887,6 @@ t-483c1124 = Không có gì mới về, và những gì đã có trên điện t
 # pt: Nada: já está tudo aqui
 # tr: Không có gì: mọi thứ đã có ở đây
 t-f8339cdb = Không có gì: mọi thứ đã có ở đây
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: Trên PC và điện thoại này. Danh sách tự thay đổi theo những gì bạn nghe.
-t-3945aecd = Trên PC và điện thoại này. Danh sách tự thay đổi theo những gì bạn nghe.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: Trên PC các bài vẫn giữ lại, và sẽ về lại nếu bạn chọn lại. Những bài không đến từ PC thì không bị động tới.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Số khác
 # pt: Para baixar
 # tr: Để tải về
 t-33619016 = Để tải về
-
-# pt: Quantas músicas mais tocadas?
-# tr: Bao nhiêu bài nghe nhiều nhất?
-t-dd2e1a95 = Bao nhiêu bài nghe nhiều nhất?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Bao nhiêu album nghe nhiều nhất?
@@ -2180,10 +2168,6 @@ t-2b19231b = Mọi thứ sẽ đến, cho đến khi bạn chọn. Bạn có th�
 # tr: Bạn đang dùng dữ liệu di động. Bài kiểm tra hầu như không tốn gì.
 t-ca55f168 = Bạn đang dùng dữ liệu di động. Bài kiểm tra hầu như không tốn gì.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: PC là bên tìm và tải nhạc. Điện thoại yêu cầu và nhận một bản sao.
-t-c9bb9f60 = PC là bên tìm và tải nhạc. Điện thoại yêu cầu và nhận một bản sao.
-
 # pt:  · direto
 # tr:  · trực tiếp
 t-d38f89fb = {""} · trực tiếp
@@ -2335,10 +2319,6 @@ t-777900bc = Chỉ nhạc lossless
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Sẽ tự thử lại sau ít phút.
 t-c6c17d6d = Sẽ tự thử lại sau ít phút.
-
-# pt: Tirar {n} do celular?
-# tr: Gỡ {n} khỏi điện thoại?
-t-cfca2313 = Gỡ { $n } khỏi điện thoại?
 
 # pt: Tocando no PC
 # tr: Đang phát trên PC
@@ -3835,14 +3815,6 @@ t-7e24d0ad = nghệ sĩ
 # pt: artistas
 # tr: nghệ sĩ
 t-71f4cd7a = nghệ sĩ
-
-# pt: as curtidas
-# tr: các bài đã thích
-t-0c7b3b08 = các bài đã thích
-
-# pt: as {a0} músicas mais tocadas
-# tr: {a0} bài nghe nhiều nhất
-t-abfc5e84 = { $a0 } bài nghe nhiều nhất
 
 # pt: música
 # tr: bài
@@ -5528,10 +5500,6 @@ t-c3603a1c = Không tìm thấy thư mục { $p }. Nếu nó nằm trên USB ho�
 # tr: Không tìm thấy? Thử chỉ tên nghệ sĩ, hoặc một phần tên bài. Trong Wishlist, ứng dụng sẽ lặp lại tìm kiếm cho bạn thỉnh thoảng.
 t-ddb02b96 = Không tìm thấy? Thử chỉ tên nghệ sĩ, hoặc một phần tên bài. Trong Wishlist, ứng dụng sẽ lặp lại tìm kiếm cho bạn thỉnh thoảng.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Không cần thiết: nhạc đã là tệp của bạn
-t-254583f4 = Không cần thiết: nhạc đã là tệp của bạn
-
 # pt: Não preciso agora
 # tr: Chưa cần
 t-5a4239ab = Chưa cần
@@ -5551,10 +5519,6 @@ t-340d1b3e = Tôi không dùng Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Khám phá phát các đoạn nhạc bạn đã có nhưng hầu như không nghe.
 t-a2d0e721 = Khám phá phát các đoạn nhạc bạn đã có nhưng hầu như không nghe.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PC tìm, tải, sắp xếp và phát. Điện thoại nhận từ PC một bản sao của những gì bạn chọn và phát mà không cần internet.
-t-913e4a01 = PC tìm, tải, sắp xếp và phát. Điện thoại nhận từ PC một bản sao của những gì bạn chọn và phát mà không cần internet.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek đang ngắt kết nối. Hãy kết nối để có thể tìm kiếm.
@@ -5580,10 +5544,6 @@ t-fba5769f = Điện thoại khi ở ngoài nhà
 # tr: Điện thoại đã đồng bộ xong.
 t-5cb4ba1f = Điện thoại đã đồng bộ xong.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Điện thoại cố gắng nói chuyện trực tiếp với PC. Khi mạng không cho phép, nó đi đường chậm hơn, và nhạc lớn chờ kết nối trực tiếp.
-t-75da4e11 = Điện thoại cố gắng nói chuyện trực tiếp với PC. Khi mạng không cho phép, nó đi đường chậm hơn, và nhạc lớn chờ kết nối trực tiếp.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Tên tài khoản của bạn là công khai, và người khác chỉ thấy những thư mục bạn chia sẻ.
 t-876219cb = Tên tài khoản của bạn là công khai, và người khác chỉ thấy những thư mục bạn chia sẻ.
@@ -5591,10 +5551,6 @@ t-876219cb = Tên tài khoản của bạn là công khai, và người khác ch
 # pt: O que a Esteira faz
 # tr: Pipeline làm gì
 t-ec81ed7a = Pipeline làm gì
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Những gì đã gửi đến điện thoại sẽ phát ở bất cứ đâu, không cần internet.
-t-777a71f8 = Những gì đã gửi đến điện thoại sẽ phát ở bất cứ đâu, không cần internet.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Những gì bạn mang từ Spotify đã có ở đây.
@@ -5611,10 +5567,6 @@ t-ff18263a = Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài kh
 # pt: Os botões na barra de baixo
 # tr: Các nút ở thanh dưới
 t-e7fffd3f = Các nút ở thanh dưới
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Để yêu cầu hoặc nhận nhạc khi ở ngoài nhà, PC phải bật, với Audiophile đang mở.
-t-59c589d8 = Để yêu cầu hoặc nhận nhạc khi ở ngoài nhà, PC phải bật, với Audiophile đang mở.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Đã ghép nối. Bây giờ, trên điện thoại, chạm Đồng bộ ngay.
@@ -6349,10 +6301,6 @@ t-ae3f303f = NGHỆ SĨ TRƯỚC
 # tr: Chưa kết nối
 t-d0f67a4b = Chưa kết nối
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Các tùy chọn cộng dồn, và bạn cũng có thể đổi chúng từ điện thoại. Khi có giới hạn, các bài lẻ từng bài vào trước, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
-t-ceb700c2 = Các tùy chọn cộng dồn, và bạn cũng có thể đổi chúng từ điện thoại. Khi có giới hạn, các bài lẻ từng bài vào trước, sau đó là phần còn lại được chọn tay, các bài nghe nhiều nhất và cuối cùng là phần còn thừa.
-
 # pt: Cancelar
 # tr: Hủy
 t-ea3d2b54 = Hủy
@@ -6376,10 +6324,6 @@ t-d91b964d = Điều khiển trình phát
 # pt: Copiar link
 # tr: Sao chép liên kết
 t-596718e9 = Sao chép liên kết
-
-# pt: Curtidas
-# tr: Đã thích
-t-ab5d87da = Đã thích
 
 # pt: Desligada
 # tr: Tắt
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Đổi
 # tr: BÀI HÁT TỪ PLAYLIST
 t-98066a0d = BÀI HÁT TỪ PLAYLIST
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: BÀI HÁT NGHE NHIỀU NHẤT
-t-8485b9db = BÀI HÁT NGHE NHIỀU NHẤT
-
 # pt: MÚSICAS UMA A UMA
 # tr: BÀI HÁT TỪNG BÀI
 t-32312bc5 = BÀI HÁT TỪNG BÀI
@@ -6461,10 +6401,6 @@ t-bd89126b = Mã mới
 # tr: Không
 t-dffa0840 = Không
 
-# pt: O QUE VAI
-# tr: NHỮNG GÌ ĐƯỢC GỬI
-t-ce83c8ff = NHỮNG GÌ ĐƯỢC GỬI
-
 # pt: O canal dos aparelhos está desligado
 # tr: Kênh thiết bị đang tắt
 t-04ee9f7e = Kênh thiết bị đang tắt
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Kênh thiết bị đang tắt
 # pt: O que foi pedido pelo celular
 # tr: Những gì được yêu cầu từ điện thoại
 t-f54694c2 = Những gì được yêu cầu từ điện thoại
-
-# pt: O que vai para {nome}
-# tr: Những gì được gửi tới {nome}
-t-553277ce = Những gì được gửi tới { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: Hoặc nhập mã · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Những tên có dấu phân tách nhưng chỉ là một nghệ s�
 # tr: Ghi chú
 t-f7e6fb46 = Ghi chú
 
+# pt: Nunca
+# tr: Không bao giờ
+t-d8464a9a = Không bao giờ
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Không bao giờ để đỉnh vượt quá mức tối đa, kể cả khi có tiền khuếch đại
 t-027fee1d = Không bao giờ để đỉnh vượt quá mức tối đa, kể cả khi có tiền khuếch đại
@@ -8416,10 +8352,6 @@ t-90b472e2 = Mô phỏng
 # pt: Simulação
 # tr: Mô phỏng
 t-9b7c6c61 = Mô phỏng
-
-# pt: Sincronização
-# tr: Đồng bộ
-t-921efe2e = Đồng bộ
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Chuông nhẹ trong Soulseek và Cộng đồng, chỉ khi nhạc đang dừng
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Phản hồi
 # tr: Sau đó nó nằm ở menu trên cùng, dưới Trợ giúp.
 t-7de973fa = Sau đó nó nằm ở menu trên cùng, dưới Trợ giúp.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Lúc khác, hãy thử rời Wi-Fi và đồng bộ từ điện thoại. Kết quả sẽ hiện ở đó, trong hướng dẫn của ứng dụng.
-t-793a5d62 = Lúc khác, hãy thử rời Wi-Fi và đồng bộ từ điện thoại. Kết quả sẽ hiện ở đó, trong hướng dẫn của ứng dụng.
-
 # pt: Dúvidas rápidas
 # tr: Câu hỏi nhanh
 t-61536cb8 = Câu hỏi nhanh
@@ -9413,10 +9341,6 @@ t-904f0a12 = Xong
 # tr: Đưa sang điện thoại
 t-878ce430 = Đưa sang điện thoại
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: Trên điện thoại, ở mục "Những gì tôi nhận từ PC", bạn chọn những gì sẽ đến: tất cả, hoặc chỉ một số nghệ sĩ và danh sách phát.
-t-53eacf6a = Trên điện thoại, ở mục "Những gì tôi nhận từ PC", bạn chọn những gì sẽ đến: tất cả, hoặc chỉ một số nghệ sĩ và danh sách phát.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
 t-f70f89b0 = Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Bị kẹt? Có thể người đó đã tắt máy tính. Thử k�
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Tệp không hiện ra? Kéo thả nó lên màn hình Spotify.
 t-09d90ccc = Tệp không hiện ra? Kéo thả nó lên màn hình Spotify.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Điện thoại nhận nhạc của bạn và phát mà không cần internet.
-t-862ac8c3 = Điện thoại nhận nhạc của bạn và phát mà không cần internet.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Hướng dẫn đưa bạn từ tìm kiếm đầu tiên đến nhạc trên điện thoại.
@@ -11608,10 +11528,6 @@ t-bff69567 = Trong một tệp cho mỗi người, ở thư mục dữ liệu (�
 # pt: Num arquivo por sala
 # tr: Trong một tệp cho mỗi phòng
 t-03001780 = Trong một tệp cho mỗi phòng
-
-# pt: Nunca
-# tr: Không bao giờ
-t-d8464a9a = Không bao giờ
 
 # pt: Não baixar certos arquivos
 # tr: Không tải một số tệp nhất định

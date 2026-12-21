@@ -40,6 +40,10 @@ t-a4b09184 = La collection du PC change en ce moment. Réessayez dans un instant
 # tr: Le PC n'a pas répondu
 t-6609c6df = Le PC n'a pas répondu
 
+# pt: Tirar {n} do celular?
+# tr: Retirer {n} du téléphone ?
+t-cfca2313 = Retirer { $n } du téléphone ?
+
 # pt: Não deu: {message}
 # tr: Échec : {message}
 t-bc1a1d3f = Échec : { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Les titres restent dans la bibliothèque ; seule la playlist dispar
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Télécharger les pistes manquantes (Soulseek)
 t-6d9ac1ec = Télécharger les pistes manquantes (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Télécharger une meilleure version
-t-0697826a = Télécharger une meilleure version
 
 # pt: Completar a discografia de {art}
 # tr: Compléter la discographie de {art}
@@ -1748,6 +1748,10 @@ t-4726202c = Vérifier et appliquer
 # tr: Vérifiez l'orthographe ou changez le filtre.
 t-5f26ab61 = Vérifiez l'orthographe ou changez le filtre.
 
+# pt: Curtidas
+# tr: Morceaux aimés
+t-ab5d87da = Morceaux aimés
+
 # pt: Descartar
 # tr: Abandonner
 t-98568a5a = Abandonner
@@ -1767,10 +1771,6 @@ t-71c76592 = Et ce qui y entrera plus tard
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Il est lu la première fois que le téléphone trouve le PC. Ensuite il est gardé, et vous pouvez choisir même sans lui.
 t-41cf2b0a = Il est lu la première fois que le téléphone trouve le PC. Ensuite il est gardé, et vous pouvez choisir même sans lui.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: D'abord les morceaux un par un, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
-t-da36909c = D'abord les morceaux un par un, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
 
 # pt: Escolha aplicada
 # tr: Sélection appliquée
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Tout cocher
 # tr: Cocher {x}
 t-d0b1dffd = Cocher { $x }
 
-# pt: Músicas mais tocadas
-# tr: Morceaux les plus écoutés
-t-f9df7cbb = Morceaux les plus écoutés
-
 # pt: Músicas uma a uma
 # tr: Morceaux un par un
 t-fa5e5065 = Morceaux un par un
@@ -1891,10 +1887,6 @@ t-483c1124 = Rien de nouveau n'arrive, et ce qui est déjà sur le téléphone r
 # pt: Nada: já está tudo aqui
 # tr: Rien : tout est déjà ici
 t-f8339cdb = Rien : tout est déjà ici
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: Sur le PC et ce téléphone. La liste change toute seule avec ce que vous écoutez.
-t-3945aecd = Sur le PC et ce téléphone. La liste change toute seule avec ce que vous écoutez.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: Sur le PC, ils restent et reviennent si vous les choisissez à nouveau. Ce qui ne vient pas du PC n'est pas touché.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Autre nombre
 # pt: Para baixar
 # tr: À télécharger
 t-33619016 = À télécharger
-
-# pt: Quantas músicas mais tocadas?
-# tr: Combien de morceaux les plus écoutés ?
-t-dd2e1a95 = Combien de morceaux les plus écoutés ?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Combien d'albums les plus écoutés ?
@@ -2180,10 +2168,6 @@ t-2b19231b = Tout arrive, jusqu'à ce que vous choisissiez. Vous pouvez ne recev
 # tr: Vous êtes en données mobiles. Le test consomme presque rien.
 t-ca55f168 = Vous êtes en données mobiles. Le test consomme presque rien.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: C'est le PC qui cherche et télécharge la musique. Le téléphone la lui demande et reçoit une copie.
-t-c9bb9f60 = C'est le PC qui cherche et télécharge la musique. Le téléphone la lui demande et reçoit une copie.
-
 # pt:  · direto
 # tr:  · direct
 t-d38f89fb = {""} · direct
@@ -2335,10 +2319,6 @@ t-777900bc = Sans perte uniquement
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Nouvel essai automatique sous peu.
 t-c6c17d6d = Nouvel essai automatique sous peu.
-
-# pt: Tirar {n} do celular?
-# tr: Retirer {n} du téléphone ?
-t-cfca2313 = Retirer { $n } du téléphone ?
 
 # pt: Tocando no PC
 # tr: En lecture sur le PC
@@ -3835,14 +3815,6 @@ t-7e24d0ad = artiste
 # pt: artistas
 # tr: artistes
 t-71f4cd7a = artistes
-
-# pt: as curtidas
-# tr: les morceaux aimés
-t-0c7b3b08 = les morceaux aimés
-
-# pt: as {a0} músicas mais tocadas
-# tr: les {a0} morceaux les plus écoutés
-t-abfc5e84 = les { $a0 } morceaux les plus écoutés
 
 # pt: música
 # tr: morceau
@@ -5528,10 +5500,6 @@ t-c3603a1c = Je ne trouve pas le dossier { $p }. S'il est sur une clé USB ou un
 # tr: Rien trouvé ? Essayez seulement l'artiste, ou une partie du titre. Sur la Wishlist, l'appli répète la recherche pour vous de temps en temps.
 t-ddb02b96 = Rien trouvé ? Essayez seulement l'artiste, ou une partie du titre. Sur la Wishlist, l'appli répète la recherche pour vous de temps en temps.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Inutile : la musique est déjà un fichier à vous
-t-254583f4 = Inutile : la musique est déjà un fichier à vous
-
 # pt: Não preciso agora
 # tr: Pas maintenant
 t-5a4239ab = Pas maintenant
@@ -5551,10 +5519,6 @@ t-340d1b3e = Je n'utilise pas Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Découvrir joue des extraits de musique que vous avez déjà et que vous n'écoutez presque pas.
 t-a2d0e721 = Découvrir joue des extraits de musique que vous avez déjà et que vous n'écoutez presque pas.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: Le PC cherche, télécharge, range et joue. Le téléphone reçoit du PC une copie de ce que vous choisissez et la joue sans Internet.
-t-913e4a01 = Le PC cherche, télécharge, range et joue. Le téléphone reçoit du PC une copie de ce que vous choisissez et la joue sans Internet.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek est déconnecté. Connecte-le pour pouvoir chercher.
@@ -5580,10 +5544,6 @@ t-fba5769f = Le téléphone hors de chez soi
 # tr: Le téléphone a terminé une synchronisation.
 t-5cb4ba1f = Le téléphone a terminé une synchronisation.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Le téléphone essaie de parler directement au PC. Quand le réseau ne le permet pas, il prend un chemin plus lent, et la grosse musique attend la connexion directe.
-t-75da4e11 = Le téléphone essaie de parler directement au PC. Quand le réseau ne le permet pas, il prend un chemin plus lent, et la grosse musique attend la connexion directe.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Le nom de votre compte est public, et les autres ne voient que les dossiers que vous partagez.
 t-876219cb = Le nom de votre compte est public, et les autres ne voient que les dossiers que vous partagez.
@@ -5591,10 +5551,6 @@ t-876219cb = Le nom de votre compte est public, et les autres ne voient que les 
 # pt: O que a Esteira faz
 # tr: Ce que fait la Pipeline
 t-ec81ed7a = Ce que fait la Pipeline
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Ce qui est déjà parti sur le téléphone se joue partout, sans Internet.
-t-777a71f8 = Ce qui est déjà parti sur le téléphone se joue partout, sans Internet.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Ce que vous avez apporté de Spotify est déjà là.
@@ -5611,10 +5567,6 @@ t-ff18263a = Le serveur a accepté la saisie, mais n'a pas confirmé le compte :
 # pt: Os botões na barra de baixo
 # tr: Les boutons de la barre du bas
 t-e7fffd3f = Les boutons de la barre du bas
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Pour demander ou recevoir de la musique loin de la maison, le PC doit être allumé, avec Audiophile ouvert.
-t-59c589d8 = Pour demander ou recevoir de la musique loin de la maison, le PC doit être allumé, avec Audiophile ouvert.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Couplé. Maintenant, sur le téléphone, touchez Synchroniser maintenant.
@@ -6349,10 +6301,6 @@ t-ae3f303f = ARTISTES D'ABORD
 # tr: Pas encore connecté
 t-d0f67a4b = Pas encore connecté
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Les options se cumulent, et vous pouvez aussi les changer depuis le téléphone. Avec une limite, les morceaux un par un entrent d'abord, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
-t-ceb700c2 = Les options se cumulent, et vous pouvez aussi les changer depuis le téléphone. Avec une limite, les morceaux un par un entrent d'abord, puis le reste choisi à la main, les plus écoutés et enfin ce qui reste.
-
 # pt: Cancelar
 # tr: Annuler
 t-ea3d2b54 = Annuler
@@ -6376,10 +6324,6 @@ t-d91b964d = Contrôler le lecteur
 # pt: Copiar link
 # tr: Copier le lien
 t-596718e9 = Copier le lien
-
-# pt: Curtidas
-# tr: Morceaux aimés
-t-ab5d87da = Morceaux aimés
 
 # pt: Desligada
 # tr: Désactivée
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Modifier
 # tr: MORCEAUX DES PLAYLISTS
 t-98066a0d = MORCEAUX DES PLAYLISTS
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: MORCEAUX LES PLUS ÉCOUTÉS
-t-8485b9db = MORCEAUX LES PLUS ÉCOUTÉS
-
 # pt: MÚSICAS UMA A UMA
 # tr: MORCEAUX UN PAR UN
 t-32312bc5 = MORCEAUX UN PAR UN
@@ -6461,10 +6401,6 @@ t-bd89126b = Nouveau code
 # tr: Non
 t-dffa0840 = Non
 
-# pt: O QUE VAI
-# tr: CE QUI PART
-t-ce83c8ff = CE QUI PART
-
 # pt: O canal dos aparelhos está desligado
 # tr: Le canal des appareils est désactivé
 t-04ee9f7e = Le canal des appareils est désactivé
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Le canal des appareils est désactivé
 # pt: O que foi pedido pelo celular
 # tr: Ce qui a été demandé depuis le téléphone
 t-f54694c2 = Ce qui a été demandé depuis le téléphone
-
-# pt: O que vai para {nome}
-# tr: Ce qui part vers {nome}
-t-553277ce = Ce qui part vers { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: Ou saisissez le code · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Noms qui contiennent un séparateur mais désignent un seul artiste
 # tr: Notes
 t-f7e6fb46 = Notes
 
+# pt: Nunca
+# tr: Jamais
+t-d8464a9a = Jamais
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Ne laisse jamais le pic dépasser le maximum, même avec la pré-amplification
 t-027fee1d = Ne laisse jamais le pic dépasser le maximum, même avec la pré-amplification
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simuler
 # pt: Simulação
 # tr: Simulation
 t-9b7c6c61 = Simulation
-
-# pt: Sincronização
-# tr: Synchronisation
-t-921efe2e = Synchronisation
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Discrets carillons dans Soulseek et Communauté, uniquement quand la musique est à l'arrêt
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Commentaires
 # tr: Ensuite, il reste dans le menu du haut, sous Aide.
 t-7de973fa = Ensuite, il reste dans le menu du haut, sous Aide.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Plus tard, essayez de quitter le Wi-Fi et de synchroniser depuis le téléphone. Le résultat apparaît là, dans le tutoriel de l'appli.
-t-793a5d62 = Plus tard, essayez de quitter le Wi-Fi et de synchroniser depuis le téléphone. Le résultat apparaît là, dans le tutoriel de l'appli.
-
 # pt: Dúvidas rápidas
 # tr: Questions rapides
 t-61536cb8 = Questions rapides
@@ -9413,10 +9341,6 @@ t-904f0a12 = Terminé
 # tr: Envoyer sur le téléphone
 t-878ce430 = Envoyer sur le téléphone
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: Sur le téléphone, dans « Ce que je reçois du PC », vous choisissez ce qui arrive : tout, ou seulement quelques artistes et playlists.
-t-53eacf6a = Sur le téléphone, dans « Ce que je reçois du PC », vous choisissez ce qui arrive : tout, ou seulement quelques artistes et playlists.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Pas couplé ? Gardez les deux sur le même Wi-Fi, avec l'appli ouverte sur les deux, et générez un nouveau code.
 t-f70f89b0 = Pas couplé ? Gardez les deux sur le même Wi-Fi, avec l'appli ouverte sur les deux, et générez un nouveau code.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Bloqué ? La personne a peut-être éteint son ordinateur. Essayez 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Le fichier n'est pas apparu ? Déposez-le sur l'écran Spotify.
 t-09d90ccc = Le fichier n'est pas apparu ? Déposez-le sur l'écran Spotify.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Le téléphone reçoit votre musique et la joue sans Internet.
-t-862ac8c3 = Le téléphone reçoit votre musique et la joue sans Internet.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Le tutoriel vous guide de la première recherche jusqu'à la musique sur le téléphone.
@@ -11608,10 +11528,6 @@ t-bff69567 = Dans un fichier par personne, dans le dossier de données (le forma
 # pt: Num arquivo por sala
 # tr: Dans un fichier par salon
 t-03001780 = Dans un fichier par salon
-
-# pt: Nunca
-# tr: Jamais
-t-d8464a9a = Jamais
 
 # pt: Não baixar certos arquivos
 # tr: Ne pas télécharger certains fichiers

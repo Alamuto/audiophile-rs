@@ -40,6 +40,10 @@ t-a4b09184 = مجموعة الكمبيوتر تتغير الآن. حاول مر�
 # tr: لم يستجب الكمبيوتر
 t-6609c6df = لم يستجب الكمبيوتر
 
+# pt: Tirar {n} do celular?
+# tr: إزالة {n} من الهاتف؟
+t-cfca2313 = إزالة { $n } من الهاتف؟
+
 # pt: Não deu: {message}
 # tr: تعذّر ذلك: {message}
 t-bc1a1d3f = تعذّر ذلك: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = تبقى الأغاني في المكتبة؛ وتُحذف قائم
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: تنزيل المقاطع الناقصة (Soulseek)
 t-6d9ac1ec = تنزيل المقاطع الناقصة (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: تنزيل نسخة أفضل
-t-0697826a = تنزيل نسخة أفضل
 
 # pt: Completar a discografia de {art}
 # tr: استكمال أعمال {art} الكاملة
@@ -1748,6 +1748,10 @@ t-4726202c = راجع وطبّق
 # tr: تحقق من الإملاء أو غيّر المرشح.
 t-5f26ab61 = تحقق من الإملاء أو غيّر المرشح.
 
+# pt: Curtidas
+# tr: الإعجابات
+t-ab5d87da = الإعجابات
+
 # pt: Descartar
 # tr: تجاهل
 t-98568a5a = تجاهل
@@ -1767,10 +1771,6 @@ t-71c76592 = وما سيُضاف إليها لاحقًا
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: يُقرأ أول مرة يجد الهاتف الكمبيوتر. بعدها يُحفظ، ويمكنك الاختيار حتى بدونه.
 t-41cf2b0a = يُقرأ أول مرة يجد الهاتف الكمبيوتر. بعدها يُحفظ، ويمكنك الاختيار حتى بدونه.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
-t-da36909c = تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
 
 # pt: Escolha aplicada
 # tr: تم تطبيق الاختيار
@@ -1868,10 +1868,6 @@ t-1e1c83ae = حدد الكل
 # tr: حدد {x}
 t-d0b1dffd = حدد { $x }
 
-# pt: Músicas mais tocadas
-# tr: الأغاني الأكثر تشغيلًا
-t-f9df7cbb = الأغاني الأكثر تشغيلًا
-
 # pt: Músicas uma a uma
 # tr: الأغاني واحدة واحدة
 t-fa5e5065 = الأغاني واحدة واحدة
@@ -1891,10 +1887,6 @@ t-483c1124 = لا يصل أي جديد، وما هو موجود على الها�
 # pt: Nada: já está tudo aqui
 # tr: لا شيء: كل شيء هنا بالفعل
 t-f8339cdb = لا شيء: كل شيء هنا بالفعل
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: على الكمبيوتر وفي هذا الهاتف. تتغير القائمة وحدها بحسب ما تستمع إليه.
-t-3945aecd = على الكمبيوتر وفي هذا الهاتف. تتغير القائمة وحدها بحسب ما تستمع إليه.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: تبقى على الكمبيوتر، وتعود إن اخترتها من جديد. ما لم يأتِ من الكمبيوتر لا يُمسّ.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = رقم آخر
 # pt: Para baixar
 # tr: للتنزيل
 t-33619016 = للتنزيل
-
-# pt: Quantas músicas mais tocadas?
-# tr: كم أغنية أكثر تشغيلًا؟
-t-dd2e1a95 = كم أغنية أكثر تشغيلًا؟
 
 # pt: Quantos álbuns mais tocados?
 # tr: كم ألبومًا أكثر تشغيلًا؟
@@ -2180,10 +2168,6 @@ t-2b19231b = تصل كل شيء، حتى تختار أنت. يمكنك استل�
 # tr: أنت على بيانات الهاتف المتنقلة. الاختبار يستهلك القليل جدًا.
 t-ca55f168 = أنت على بيانات الهاتف المتنقلة. الاختبار يستهلك القليل جدًا.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: الكمبيوتر هو من يبحث عن الموسيقى ويحمّلها. الهاتف يطلبها منه ويستلم نسخة.
-t-c9bb9f60 = الكمبيوتر هو من يبحث عن الموسيقى ويحمّلها. الهاتف يطلبها منه ويستلم نسخة.
-
 # pt:  · direto
 # tr:  · مباشر
 t-d38f89fb = {""} · مباشر
@@ -2335,10 +2319,6 @@ t-777900bc = بدون فقدان فقط
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: سيعيد المحاولة تلقائيًا بعد قليل.
 t-c6c17d6d = سيعيد المحاولة تلقائيًا بعد قليل.
-
-# pt: Tirar {n} do celular?
-# tr: إزالة {n} من الهاتف؟
-t-cfca2313 = إزالة { $n } من الهاتف؟
 
 # pt: Tocando no PC
 # tr: قيد التشغيل على الكمبيوتر
@@ -3835,14 +3815,6 @@ t-7e24d0ad = فنان
 # pt: artistas
 # tr: فنانون
 t-71f4cd7a = فنانون
-
-# pt: as curtidas
-# tr: الأغاني المعجَب بها
-t-0c7b3b08 = الأغاني المعجَب بها
-
-# pt: as {a0} músicas mais tocadas
-# tr: أكثر {a0} أغانٍ تشغيلًا
-t-abfc5e84 = أكثر { $a0 } أغانٍ تشغيلًا
 
 # pt: música
 # tr: أغنية
@@ -5528,10 +5500,6 @@ t-c3603a1c = لم أجد المجلد { $p }. إن كان على وحدة USB أ
 # tr: لم تجد؟ جرّب الفنان فقط، أو جزءًا من العنوان. في Wishlist، يكرر التطبيق البحث لك من حين لآخر.
 t-ddb02b96 = لم تجد؟ جرّب الفنان فقط، أو جزءًا من العنوان. في Wishlist، يكرر التطبيق البحث لك من حين لآخر.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: لا حاجة لذلك: الأغنية ملف لك بالفعل
-t-254583f4 = لا حاجة لذلك: الأغنية ملف لك بالفعل
-
 # pt: Não preciso agora
 # tr: ليس الآن
 t-5a4239ab = ليس الآن
@@ -5551,10 +5519,6 @@ t-340d1b3e = لا أستخدم Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: «اكتشف» يشغّل مقاطع مما لديك ولا تسمعه إلا نادرًا.
 t-a2d0e721 = «اكتشف» يشغّل مقاطع مما لديك ولا تسمعه إلا نادرًا.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: يبحث الكمبيوتر ويحمّل ويرتّب ويشغّل. يتلقى الهاتف من الكمبيوتر نسخة مما تختاره ويشغّلها بدون إنترنت.
-t-913e4a01 = يبحث الكمبيوتر ويحمّل ويرتّب ويشغّل. يتلقى الهاتف من الكمبيوتر نسخة مما تختاره ويشغّلها بدون إنترنت.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek غير متصل. اتصل لتتمكن من البحث.
@@ -5580,10 +5544,6 @@ t-fba5769f = الهاتف خارج المنزل
 # tr: أنهى الهاتف مزامنة.
 t-5cb4ba1f = أنهى الهاتف مزامنة.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: يحاول الهاتف الاتصال بالكمبيوتر مباشرة. عندما لا تسمح الشبكة بذلك، يسلك طريقًا أبطأ، وتنتظر الموسيقى الكبيرة الاتصال المباشر.
-t-75da4e11 = يحاول الهاتف الاتصال بالكمبيوتر مباشرة. عندما لا تسمح الشبكة بذلك، يسلك طريقًا أبطأ، وتنتظر الموسيقى الكبيرة الاتصال المباشر.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: اسم حسابك عام، ويرى الآخرون فقط المجلدات التي تشاركها.
 t-876219cb = اسم حسابك عام، ويرى الآخرون فقط المجلدات التي تشاركها.
@@ -5591,10 +5551,6 @@ t-876219cb = اسم حسابك عام، ويرى الآخرون فقط المج�
 # pt: O que a Esteira faz
 # tr: ما الذي يفعله خط المعالجة
 t-ec81ed7a = ما الذي يفعله خط المعالجة
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: ما تم إرساله إلى الهاتف يُشغَّل في أي مكان، بدون إنترنت.
-t-777a71f8 = ما تم إرساله إلى الهاتف يُشغَّل في أي مكان، بدون إنترنت.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: ما أحضرته من Spotify موجود هنا بالفعل.
@@ -5611,10 +5567,6 @@ t-ff18263a = قبِل الخادم الإدخال، لكنه لم يؤكد ال�
 # pt: Os botões na barra de baixo
 # tr: الأزرار في الشريط السفلي
 t-e7fffd3f = الأزرار في الشريط السفلي
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: لطلب الموسيقى أو استلامها بعيدًا عن المنزل، يجب أن يكون الكمبيوتر مشغّلًا مع فتح Audiophile.
-t-59c589d8 = لطلب الموسيقى أو استلامها بعيدًا عن المنزل، يجب أن يكون الكمبيوتر مشغّلًا مع فتح Audiophile.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: تم الإقران. الآن، على الهاتف، اضغط مزامنة الآن.
@@ -6349,10 +6301,6 @@ t-ae3f303f = الفنانون أولًا
 # tr: لم يتصل بعد
 t-d0f67a4b = لم يتصل بعد
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: الخيارات تُجمع، ويمكنك تغييرها من الهاتف أيضًا. مع حد، تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
-t-ceb700c2 = الخيارات تُجمع، ويمكنك تغييرها من الهاتف أيضًا. مع حد، تدخل أولًا الأغاني واحدة واحدة، ثم الباقي المختار يدويًا، والأكثر تشغيلًا، وأخيرًا ما تبقى.
-
 # pt: Cancelar
 # tr: إلغاء
 t-ea3d2b54 = إلغاء
@@ -6376,10 +6324,6 @@ t-d91b964d = التحكم في المشغّل
 # pt: Copiar link
 # tr: نسخ الرابط
 t-596718e9 = نسخ الرابط
-
-# pt: Curtidas
-# tr: الإعجابات
-t-ab5d87da = الإعجابات
 
 # pt: Desligada
 # tr: متوقفة
@@ -6429,10 +6373,6 @@ t-a2b99f7e = تغيير
 # tr: أغانٍ من قوائم التشغيل
 t-98066a0d = أغانٍ من قوائم التشغيل
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: الأغاني الأكثر تشغيلًا
-t-8485b9db = الأغاني الأكثر تشغيلًا
-
 # pt: MÚSICAS UMA A UMA
 # tr: الأغاني واحدة واحدة
 t-32312bc5 = الأغاني واحدة واحدة
@@ -6461,10 +6401,6 @@ t-bd89126b = رمز جديد
 # tr: لا
 t-dffa0840 = لا
 
-# pt: O QUE VAI
-# tr: ما يُرسل
-t-ce83c8ff = ما يُرسل
-
 # pt: O canal dos aparelhos está desligado
 # tr: قناة الأجهزة متوقفة
 t-04ee9f7e = قناة الأجهزة متوقفة
@@ -6472,10 +6408,6 @@ t-04ee9f7e = قناة الأجهزة متوقفة
 # pt: O que foi pedido pelo celular
 # tr: ما طُلب من الهاتف
 t-f54694c2 = ما طُلب من الهاتف
-
-# pt: O que vai para {nome}
-# tr: ما يُرسل إلى {nome}
-t-553277ce = ما يُرسل إلى { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: أو اكتب الرمز · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = أسماء فيها فاصل لكنها فنان واحد (Simon & 
 # tr: الملاحظات
 t-f7e6fb46 = الملاحظات
 
+# pt: Nunca
+# tr: أبدًا
+t-d8464a9a = أبدًا
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
 t-027fee1d = لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
@@ -8416,10 +8352,6 @@ t-90b472e2 = محاكاة
 # pt: Simulação
 # tr: المحاكاة
 t-9b7c6c61 = المحاكاة
-
-# pt: Sincronização
-# tr: المزامنة
-t-921efe2e = المزامنة
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: رنّات خفيفة في Soulseek والمجتمع، فقط عندما تكون الموسيقى متوقفة
@@ -9389,10 +9321,6 @@ t-f5d5f602 = ملاحظات
 # tr: بعد ذلك يبقى في القائمة العلوية، تحت المساعدة.
 t-7de973fa = بعد ذلك يبقى في القائمة العلوية، تحت المساعدة.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: لاحقًا، جرّب الخروج من Wi-Fi والمزامنة من الهاتف. تظهر النتيجة هناك، في الدليل التعليمي للتطبيق.
-t-793a5d62 = لاحقًا، جرّب الخروج من Wi-Fi والمزامنة من الهاتف. تظهر النتيجة هناك، في الدليل التعليمي للتطبيق.
-
 # pt: Dúvidas rápidas
 # tr: أسئلة سريعة
 t-61536cb8 = أسئلة سريعة
@@ -9413,10 +9341,6 @@ t-904f0a12 = تم
 # tr: أرسله إلى الهاتف
 t-878ce430 = أرسله إلى الهاتف
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: في الهاتف، ضمن «ما أستلمه من الكمبيوتر»، تختار ما يصل: الكل، أو بعض الفنانين وقوائم التشغيل فقط.
-t-53eacf6a = في الهاتف، ضمن «ما أستلمه من الكمبيوتر»، تختار ما يصل: الكل، أو بعض الفنانين وقوائم التشغيل فقط.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
 t-f70f89b0 = لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
@@ -9428,10 +9352,6 @@ t-f8614a86 = متوقف؟ ربما أطفأ الشخص حاسوبه. جرّب ن
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: لم يظهر الملف؟ أفلته فوق شاشة Spotify.
 t-09d90ccc = لم يظهر الملف؟ أفلته فوق شاشة Spotify.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: يستقبل الهاتف موسيقاك ويشغّلها بدون إنترنت.
-t-862ac8c3 = يستقبل الهاتف موسيقاك ويشغّلها بدون إنترنت.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: يأخذك الدليل التعليمي من أول بحث حتى الموسيقى على الهاتف.
@@ -11608,10 +11528,6 @@ t-bff69567 = في ملف لكل شخص، في مجلد البيانات (صيغ�
 # pt: Num arquivo por sala
 # tr: في ملف لكل غرفة
 t-03001780 = في ملف لكل غرفة
-
-# pt: Nunca
-# tr: أبدًا
-t-d8464a9a = أبدًا
 
 # pt: Não baixar certos arquivos
 # tr: عدم تنزيل ملفات معينة

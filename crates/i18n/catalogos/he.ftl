@@ -40,6 +40,10 @@ t-a4b09184 = האוסף במחשב משתנה עכשיו. נסה שוב בעוד
 # tr: המחשב לא הגיב
 t-6609c6df = המחשב לא הגיב
 
+# pt: Tirar {n} do celular?
+# tr: להסיר {n} מהטלפון?
+t-cfca2313 = להסיר { $n } מהטלפון?
+
 # pt: Não deu: {message}
 # tr: לא הצלחנו: {message}
 t-bc1a1d3f = לא הצלחנו: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = הרצועות נשארות בספרייה; רק הפלייליסט
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: הורדת הרצועות החסרות (Soulseek)
 t-6d9ac1ec = הורדת הרצועות החסרות (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: הורדת גרסה טובה יותר
-t-0697826a = הורדת גרסה טובה יותר
 
 # pt: Completar a discografia de {art}
 # tr: השלמת הדיסקוגרפיה של {art}
@@ -1748,6 +1748,10 @@ t-4726202c = בדיקה והחלה
 # tr: בדוק את האיות או החלף את המסנן.
 t-5f26ab61 = בדוק את האיות או החלף את המסנן.
 
+# pt: Curtidas
+# tr: אהבתי
+t-ab5d87da = אהבתי
+
 # pt: Descartar
 # tr: ביטול
 t-98568a5a = ביטול
@@ -1767,10 +1771,6 @@ t-71c76592 = ומה שייכנס אליו אחר כך
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: הוא נקרא בפעם הראשונה שהטלפון מוצא את המחשב. אחר כך הוא נשמר, ואפשר לבחור גם בלעדיו.
 t-41cf2b0a = הוא נקרא בפעם הראשונה שהטלפון מוצא את המחשב. אחר כך הוא נשמר, ואפשר לבחור גם בלעדיו.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: קודם נכנסים השירים אחד-אחד, אחר כך השאר שנבחר ידנית, המושמעים ביותר ולבסוף מה שנשאר.
-t-da36909c = קודם נכנסים השירים אחד-אחד, אחר כך השאר שנבחר ידנית, המושמעים ביותר ולבסוף מה שנשאר.
 
 # pt: Escolha aplicada
 # tr: הבחירה הוחלה
@@ -1868,10 +1868,6 @@ t-1e1c83ae = סמן הכול
 # tr: סמן את «{x}»
 t-d0b1dffd = סמן את «{ $x }»
 
-# pt: Músicas mais tocadas
-# tr: השירים המושמעים ביותר
-t-f9df7cbb = השירים המושמעים ביותר
-
 # pt: Músicas uma a uma
 # tr: שירים אחד-אחד
 t-fa5e5065 = שירים אחד-אחד
@@ -1891,10 +1887,6 @@ t-483c1124 = שום דבר חדש לא מגיע, ומה שכבר בטלפון נ
 # pt: Nada: já está tudo aqui
 # tr: כלום: הכול כבר כאן
 t-f8339cdb = כלום: הכול כבר כאן
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: במחשב ובטלפון הזה. הרשימה משתנה לבד לפי מה שאתה מאזין לו.
-t-3945aecd = במחשב ובטלפון הזה. הרשימה משתנה לבד לפי מה שאתה מאזין לו.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: במחשב הם נשארים, וחוזרים אם תבחר אותם שוב. מה שלא הגיע מהמחשב לא נוגעים בו.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = מספר אחר
 # pt: Para baixar
 # tr: להורדה
 t-33619016 = להורדה
-
-# pt: Quantas músicas mais tocadas?
-# tr: כמה שירים מושמעים ביותר?
-t-dd2e1a95 = כמה שירים מושמעים ביותר?
 
 # pt: Quantos álbuns mais tocados?
 # tr: כמה אלבומים מושמעים ביותר?
@@ -2180,10 +2168,6 @@ t-2b19231b = הכול מגיע, עד שתבחר. אפשר לקבל רק כמה �
 # tr: אתה על נתונים ניידים. הבדיקה צורכת כמעט כלום.
 t-ca55f168 = אתה על נתונים ניידים. הבדיקה צורכת כמעט כלום.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: המחשב הוא שמחפש ומוריד את המוזיקה. הטלפון מבקש ממנו ומקבל עותק.
-t-c9bb9f60 = המחשב הוא שמחפש ומוריד את המוזיקה. הטלפון מבקש ממנו ומקבל עותק.
-
 # pt:  · direto
 # tr:  · ישיר
 t-d38f89fb = {""} · ישיר
@@ -2335,10 +2319,6 @@ t-777900bc = רק ללא אובדן
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: ינסה שוב בעצמו בעוד רגע.
 t-c6c17d6d = ינסה שוב בעצמו בעוד רגע.
-
-# pt: Tirar {n} do celular?
-# tr: להסיר {n} מהטלפון?
-t-cfca2313 = להסיר { $n } מהטלפון?
 
 # pt: Tocando no PC
 # tr: מתנגן במחשב
@@ -3835,14 +3815,6 @@ t-7e24d0ad = אמן
 # pt: artistas
 # tr: אמנים
 t-71f4cd7a = אמנים
-
-# pt: as curtidas
-# tr: השירים שאהבת
-t-0c7b3b08 = השירים שאהבת
-
-# pt: as {a0} músicas mais tocadas
-# tr: {a0} השירים המושמעים ביותר
-t-abfc5e84 = { $a0 } השירים המושמעים ביותר
 
 # pt: música
 # tr: שיר
@@ -5528,10 +5500,6 @@ t-c3603a1c = לא מצאתי את התיקייה { $p }. אם היא נמצאת 
 # tr: לא נמצא? נסה רק את האמן, או חלק מהכותרת. ברשימת Wishlist האפליקציה חוזרת על החיפוש בשבילך מדי פעם.
 t-ddb02b96 = לא נמצא? נסה רק את האמן, או חלק מהכותרת. ברשימת Wishlist האפליקציה חוזרת על החיפוש בשבילך מדי פעם.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: לא צריך: המוזיקה כבר קובץ שלך
-t-254583f4 = לא צריך: המוזיקה כבר קובץ שלך
-
 # pt: Não preciso agora
 # tr: לא עכשיו
 t-5a4239ab = לא עכשיו
@@ -5551,10 +5519,6 @@ t-340d1b3e = אני לא משתמש ב-Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: גילוי מנגן קטעים ממוזיקה שכבר יש לך וכמעט לא שמעת.
 t-a2d0e721 = גילוי מנגן קטעים ממוזיקה שכבר יש לך וכמעט לא שמעת.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: המחשב מחפש, מוריד, מסדר ומנגן. הטלפון מקבל מהמחשב עותק של מה שאתה בוחר ומנגן ללא אינטרנט.
-t-913e4a01 = המחשב מחפש, מוריד, מסדר ומנגן. הטלפון מקבל מהמחשב עותק של מה שאתה בוחר ומנגן ללא אינטרנט.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek מנותק. התחבר כדי שתוכל לחפש.
@@ -5580,10 +5544,6 @@ t-fba5769f = הטלפון מחוץ לבית
 # tr: הטלפון סיים סנכרון.
 t-5cb4ba1f = הטלפון סיים סנכרון.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: הטלפון מנסה לדבר ישירות עם המחשב. כשהרשת לא מאפשרת, הוא לוקח דרך איטית יותר, והמוזיקה הגדולה ממתינה לחיבור הישיר.
-t-75da4e11 = הטלפון מנסה לדבר ישירות עם המחשב. כשהרשת לא מאפשרת, הוא לוקח דרך איטית יותר, והמוזיקה הגדולה ממתינה לחיבור הישיר.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: שם החשבון שלך ציבורי, ואחרים רואים רק את התיקיות שאתה משתף.
 t-876219cb = שם החשבון שלך ציבורי, ואחרים רואים רק את התיקיות שאתה משתף.
@@ -5591,10 +5551,6 @@ t-876219cb = שם החשבון שלך ציבורי, ואחרים רואים רק
 # pt: O que a Esteira faz
 # tr: מה עושה פס הייצור
 t-ec81ed7a = מה עושה פס הייצור
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: מה שכבר נשלח לטלפון מתנגן בכל מקום, ללא אינטרנט.
-t-777a71f8 = מה שכבר נשלח לטלפון מתנגן בכל מקום, ללא אינטרנט.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: מה שהבאת מ-Spotify כבר כאן.
@@ -5611,10 +5567,6 @@ t-ff18263a = השרת קיבל את הקלט, אך לא אישר את החשבו
 # pt: Os botões na barra de baixo
 # tr: הכפתורים בשורה התחתונה
 t-e7fffd3f = הכפתורים בשורה התחתונה
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: כדי לבקש או לקבל מוזיקה מחוץ לבית, המחשב צריך להיות דלוק, עם Audiophile פתוח.
-t-59c589d8 = כדי לבקש או לקבל מוזיקה מחוץ לבית, המחשב צריך להיות דלוק, עם Audiophile פתוח.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
@@ -6349,10 +6301,6 @@ t-ae3f303f = אמנים קודם
 # tr: עוד לא התחבר
 t-d0f67a4b = עוד לא התחבר
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: האפשרויות מצטברות, ואפשר לשנות אותן גם מהטלפון. עם הגבלה נכנסים קודם השירים אחד-אחד, אחר כך השאר שנבחר ידנית, המושמעים ביותר ולבסוף מה שנשאר.
-t-ceb700c2 = האפשרויות מצטברות, ואפשר לשנות אותן גם מהטלפון. עם הגבלה נכנסים קודם השירים אחד-אחד, אחר כך השאר שנבחר ידנית, המושמעים ביותר ולבסוף מה שנשאר.
-
 # pt: Cancelar
 # tr: ביטול
 t-ea3d2b54 = ביטול
@@ -6376,10 +6324,6 @@ t-d91b964d = שליטה בנגן
 # pt: Copiar link
 # tr: העתקת הקישור
 t-596718e9 = העתקת הקישור
-
-# pt: Curtidas
-# tr: אהבתי
-t-ab5d87da = אהבתי
 
 # pt: Desligada
 # tr: כבויה
@@ -6429,10 +6373,6 @@ t-a2b99f7e = שינוי
 # tr: שירים מפלייליסטים
 t-98066a0d = שירים מפלייליסטים
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: השירים המושמעים ביותר
-t-8485b9db = השירים המושמעים ביותר
-
 # pt: MÚSICAS UMA A UMA
 # tr: שירים אחד-אחד
 t-32312bc5 = שירים אחד-אחד
@@ -6461,10 +6401,6 @@ t-bd89126b = קוד חדש
 # tr: לא
 t-dffa0840 = לא
 
-# pt: O QUE VAI
-# tr: מה נשלח
-t-ce83c8ff = מה נשלח
-
 # pt: O canal dos aparelhos está desligado
 # tr: ערוץ המכשירים כבוי
 t-04ee9f7e = ערוץ המכשירים כבוי
@@ -6472,10 +6408,6 @@ t-04ee9f7e = ערוץ המכשירים כבוי
 # pt: O que foi pedido pelo celular
 # tr: מה שהתבקש מהטלפון
 t-f54694c2 = מה שהתבקש מהטלפון
-
-# pt: O que vai para {nome}
-# tr: מה נשלח אל {nome}
-t-553277ce = מה נשלח אל { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: או הקלידו את הקוד · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = שמות שיש בהם מפריד אבל הם אמן אחד (Simon 
 # tr: הערות
 t-f7e6fb46 = הערות
 
+# pt: Nunca
+# tr: אף פעם
+t-d8464a9a = אף פעם
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: לעולם לא נותן לשיא לעבור את המרבי, גם עם הגברה מוקדמת
 t-027fee1d = לעולם לא נותן לשיא לעבור את המרבי, גם עם הגברה מוקדמת
@@ -8416,10 +8352,6 @@ t-90b472e2 = הדמיה
 # pt: Simulação
 # tr: הדמיה
 t-9b7c6c61 = הדמיה
-
-# pt: Sincronização
-# tr: סנכרון
-t-921efe2e = סנכרון
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: צלצולים עדינים ב-Soulseek ובקהילה, רק כשהמוזיקה עצורה
@@ -9389,10 +9321,6 @@ t-f5d5f602 = משוב
 # tr: אחר כך הוא נשאר בתפריט העליון, תחת עזרה.
 t-7de973fa = אחר כך הוא נשאר בתפריט העליון, תחת עזרה.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: מאוחר יותר נסה לצאת מ-Wi-Fi ולסנכרן מהטלפון. התוצאה מופיעה שם, במדריך של האפליקציה.
-t-793a5d62 = מאוחר יותר נסה לצאת מ-Wi-Fi ולסנכרן מהטלפון. התוצאה מופיעה שם, במדריך של האפליקציה.
-
 # pt: Dúvidas rápidas
 # tr: שאלות מהירות
 t-61536cb8 = שאלות מהירות
@@ -9413,10 +9341,6 @@ t-904f0a12 = בוצע
 # tr: העבר לטלפון
 t-878ce430 = העבר לטלפון
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: בטלפון, תחת "מה שאני מקבל מהמחשב", אתה בוחר מה יגיע: הכול, או רק כמה אמנים ופלייליסטים.
-t-53eacf6a = בטלפון, תחת "מה שאני מקבל מהמחשב", אתה בוחר מה יגיע: הכול, או רק כמה אמנים ופלייליסטים.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
 t-f70f89b0 = לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
@@ -9428,10 +9352,6 @@ t-f8614a86 = נתקעת? אולי האדם כיבה את המחשב שלו. נס
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: הקובץ לא הופיע? גרור אותו אל מסך Spotify.
 t-09d90ccc = הקובץ לא הופיע? גרור אותו אל מסך Spotify.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: הטלפון מקבל את המוזיקה שלך ומנגן ללא אינטרנט.
-t-862ac8c3 = הטלפון מקבל את המוזיקה שלך ומנגן ללא אינטרנט.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: המדריך מוביל אותך מהחיפוש הראשון ועד המוזיקה בטלפון.
@@ -11608,10 +11528,6 @@ t-bff69567 = בקובץ אחד לכל אדם, בתיקיית הנתונים (ה�
 # pt: Num arquivo por sala
 # tr: בקובץ אחד לכל חדר
 t-03001780 = בקובץ אחד לכל חדר
-
-# pt: Nunca
-# tr: אף פעם
-t-d8464a9a = אף פעם
 
 # pt: Não baixar certos arquivos
 # tr: לא להוריד קבצים מסוימים

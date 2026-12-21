@@ -40,6 +40,10 @@ t-a4b09184 = PC의 컬렉션이 지금 바뀌고 있어요. 잠시 후 다시 �
 # tr: PC가 응답하지 않았어요
 t-6609c6df = PC가 응답하지 않았어요
 
+# pt: Tirar {n} do celular?
+# tr: 휴대폰에서 {n}개를 뺄까요?
+t-cfca2313 = 휴대폰에서 { $n }개를 뺄까요?
+
 # pt: Não deu: {message}
 # tr: 실패했어요: {message}
 t-bc1a1d3f = 실패했어요: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = 곡은 라이브러리에 그대로 남고 재생목록만 삭제�
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: 빠진 트랙 다운로드(Soulseek)
 t-6d9ac1ec = 빠진 트랙 다운로드(Soulseek)
-
-# pt: Baixar versão melhor
-# tr: 더 나은 버전 다운로드
-t-0697826a = 더 나은 버전 다운로드
 
 # pt: Completar a discografia de {art}
 # tr: {art}의 디스코그래피 완성하기
@@ -1748,6 +1748,10 @@ t-4726202c = 확인하고 적용
 # tr: 철자를 확인하거나 필터를 바꾸세요.
 t-5f26ab61 = 철자를 확인하거나 필터를 바꾸세요.
 
+# pt: Curtidas
+# tr: 좋아요
+t-ab5d87da = 좋아요
+
 # pt: Descartar
 # tr: 버리기
 t-98568a5a = 버리기
@@ -1767,10 +1771,6 @@ t-71c76592 = 그리고 나중에 그 안에 들어갈 것
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: 휴대폰이 PC를 처음 찾을 때 읽어요. 이후에는 저장되어 PC가 없어도 선택할 수 있어요.
 t-41cf2b0a = 휴대폰이 PC를 처음 찾을 때 읽어요. 이후에는 저장되어 PC가 없어도 선택할 수 있어요.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: 먼저 곡을 하나씩 들어가고, 그다음 직접 고른 나머지, 가장 많이 들은 곡, 마지막으로 남은 것이 들어가요.
-t-da36909c = 먼저 곡을 하나씩 들어가고, 그다음 직접 고른 나머지, 가장 많이 들은 곡, 마지막으로 남은 것이 들어가요.
 
 # pt: Escolha aplicada
 # tr: 선택을 적용했어요
@@ -1868,10 +1868,6 @@ t-1e1c83ae = 모두 체크
 # tr: {x} 체크
 t-d0b1dffd = { $x } 체크
 
-# pt: Músicas mais tocadas
-# tr: 많이 들은 곡
-t-f9df7cbb = 많이 들은 곡
-
 # pt: Músicas uma a uma
 # tr: 곡 하나씩
 t-fa5e5065 = 곡 하나씩
@@ -1891,10 +1887,6 @@ t-483c1124 = 새로 도착하는 것은 없고, 휴대폰에 이미 있는 것�
 # pt: Nada: já está tudo aqui
 # tr: 없음: 이미 모두 여기 있어요
 t-f8339cdb = 없음: 이미 모두 여기 있어요
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: PC와 이 휴대폰에서. 목록은 들은 곡에 따라 자동으로 바뀌어요.
-t-3945aecd = PC와 이 휴대폰에서. 목록은 들은 곡에 따라 자동으로 바뀌어요.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: PC에는 남고, 다시 선택하면 돌아와요. PC에서 온 것이 아니면 건드리지 않아요.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = 다른 숫자
 # pt: Para baixar
 # tr: 다운로드할 것
 t-33619016 = 다운로드할 것
-
-# pt: Quantas músicas mais tocadas?
-# tr: 많이 들은 곡을 몇 곡 담을까요?
-t-dd2e1a95 = 많이 들은 곡을 몇 곡 담을까요?
 
 # pt: Quantos álbuns mais tocados?
 # tr: 많이 들은 앨범을 몇 장 담을까요?
@@ -2180,10 +2168,6 @@ t-2b19231b = 고르기 전까지는 모두 도착해요. 아티스트, 앨범, �
 # tr: 모바일 데이터를 사용 중이에요. 테스트는 거의 데이터를 쓰지 않아요.
 t-ca55f168 = 모바일 데이터를 사용 중이에요. 테스트는 거의 데이터를 쓰지 않아요.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: 음악을 찾고 다운로드하는 것은 PC예요. 휴대폰은 PC에 요청해서 사본을 받아요.
-t-c9bb9f60 = 음악을 찾고 다운로드하는 것은 PC예요. 휴대폰은 PC에 요청해서 사본을 받아요.
-
 # pt:  · direto
 # tr:  · 직접
 t-d38f89fb = {""} · 직접
@@ -2335,10 +2319,6 @@ t-777900bc = 무손실만
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: 잠시 후 자동으로 다시 시도합니다.
 t-c6c17d6d = 잠시 후 자동으로 다시 시도합니다.
-
-# pt: Tirar {n} do celular?
-# tr: 휴대폰에서 {n}개를 뺄까요?
-t-cfca2313 = 휴대폰에서 { $n }개를 뺄까요?
 
 # pt: Tocando no PC
 # tr: PC에서 재생 중
@@ -3835,14 +3815,6 @@ t-7e24d0ad = 아티스트
 # pt: artistas
 # tr: 아티스트
 t-71f4cd7a = 아티스트
-
-# pt: as curtidas
-# tr: 좋아요 누른 곡
-t-0c7b3b08 = 좋아요 누른 곡
-
-# pt: as {a0} músicas mais tocadas
-# tr: 많이 들은 곡 {a0}개
-t-abfc5e84 = 많이 들은 곡 { $a0 }개
 
 # pt: música
 # tr: 곡
@@ -5528,10 +5500,6 @@ t-c3603a1c = { $p } 폴더를 찾을 수 없어요. USB나 외장 하드에 있�
 # tr: 찾지 못했나요? 아티스트 이름이나 제목의 일부만 검색해 보세요. 위시리스트에서는 앱이 가끔 검색을 대신 반복해요.
 t-ddb02b96 = 찾지 못했나요? 아티스트 이름이나 제목의 일부만 검색해 보세요. 위시리스트에서는 앱이 가끔 검색을 대신 반복해요.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: 필요 없어요: 음악은 이미 당신의 파일이에요
-t-254583f4 = 필요 없어요: 음악은 이미 당신의 파일이에요
-
 # pt: Não preciso agora
 # tr: 지금은 필요 없어요
 t-5a4239ab = 지금은 필요 없어요
@@ -5551,10 +5519,6 @@ t-340d1b3e = Spotify를 사용하지 않아요
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: 발견하기는 이미 가지고 있지만 거의 듣지 않는 음악의 일부를 들려줘요.
 t-a2d0e721 = 발견하기는 이미 가지고 있지만 거의 듣지 않는 음악의 일부를 들려줘요.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PC가 검색하고, 다운로드하고, 정리하고, 재생해요. 휴대폰은 고른 것의 사본을 PC에서 받고 인터넷 없이 재생해요.
-t-913e4a01 = PC가 검색하고, 다운로드하고, 정리하고, 재생해요. 휴대폰은 고른 것의 사본을 PC에서 받고 인터넷 없이 재생해요.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek 연결이 끊겼어요. 검색하려면 연결해 주세요.
@@ -5580,10 +5544,6 @@ t-fba5769f = 집 밖의 휴대폰
 # tr: 휴대폰이 동기화를 마쳤어요.
 t-5cb4ba1f = 휴대폰이 동기화를 마쳤어요.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: 휴대폰은 PC와 직접 통신하려고 해요. 네트워크가 허용하지 않으면 더 느린 경로를 쓰고, 큰 음악은 직접 연결을 기다려요.
-t-75da4e11 = 휴대폰은 PC와 직접 통신하려고 해요. 네트워크가 허용하지 않으면 더 느린 경로를 쓰고, 큰 음악은 직접 연결을 기다려요.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: 계정 이름은 공개이며, 다른 사람은 공유하는 폴더만 볼 수 있어요.
 t-876219cb = 계정 이름은 공개이며, 다른 사람은 공유하는 폴더만 볼 수 있어요.
@@ -5591,10 +5551,6 @@ t-876219cb = 계정 이름은 공개이며, 다른 사람은 공유하는 폴더
 # pt: O que a Esteira faz
 # tr: 파이프라인이 하는 일
 t-ec81ed7a = 파이프라인이 하는 일
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: 이미 휴대폰으로 간 것은 인터넷 없이 어디서든 재생돼요.
-t-777a71f8 = 이미 휴대폰으로 간 것은 인터넷 없이 어디서든 재생돼요.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Spotify에서 가져온 것은 이미 여기 있어요.
@@ -5611,10 +5567,6 @@ t-ff18263a = 서버가 입력을 받았지만 계정을 확인하지 못했습�
 # pt: Os botões na barra de baixo
 # tr: 하단 바의 버튼
 t-e7fffd3f = 하단 바의 버튼
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: 집 밖에서 음악을 요청하거나 받으려면 PC가 켜져 있고 Audiophile이 열려 있어야 해요.
-t-59c589d8 = 집 밖에서 음악을 요청하거나 받으려면 PC가 켜져 있고 Audiophile이 열려 있어야 해요.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: 페어링됨. 이제 휴대폰에서 지금 동기화를 누르세요.
@@ -6349,10 +6301,6 @@ t-ae3f303f = 아티스트 우선
 # tr: 아직 연결되지 않았어요
 t-d0f67a4b = 아직 연결되지 않았어요
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: 옵션은 합산되고 휴대폰에서도 바꿀 수 있어요. 제한이 있으면 곡 하나씩이 먼저 들어가고, 그다음 직접 고른 나머지, 많이 들은 곡, 마지막으로 남은 것이 들어가요.
-t-ceb700c2 = 옵션은 합산되고 휴대폰에서도 바꿀 수 있어요. 제한이 있으면 곡 하나씩이 먼저 들어가고, 그다음 직접 고른 나머지, 많이 들은 곡, 마지막으로 남은 것이 들어가요.
-
 # pt: Cancelar
 # tr: 취소
 t-ea3d2b54 = 취소
@@ -6376,10 +6324,6 @@ t-d91b964d = 플레이어 제어
 # pt: Copiar link
 # tr: 링크 복사
 t-596718e9 = 링크 복사
-
-# pt: Curtidas
-# tr: 좋아요
-t-ab5d87da = 좋아요
 
 # pt: Desligada
 # tr: 꺼짐
@@ -6429,10 +6373,6 @@ t-a2b99f7e = 변경
 # tr: 재생목록의 곡
 t-98066a0d = 재생목록의 곡
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: 많이 들은 곡
-t-8485b9db = 많이 들은 곡
-
 # pt: MÚSICAS UMA A UMA
 # tr: 곡 하나씩
 t-32312bc5 = 곡 하나씩
@@ -6461,10 +6401,6 @@ t-bd89126b = 새 코드
 # tr: 아니요
 t-dffa0840 = 아니요
 
-# pt: O QUE VAI
-# tr: 전송 항목
-t-ce83c8ff = 전송 항목
-
 # pt: O canal dos aparelhos está desligado
 # tr: 기기 채널이 꺼져 있어요
 t-04ee9f7e = 기기 채널이 꺼져 있어요
@@ -6472,10 +6408,6 @@ t-04ee9f7e = 기기 채널이 꺼져 있어요
 # pt: O que foi pedido pelo celular
 # tr: 휴대폰에서 요청한 것
 t-f54694c2 = 휴대폰에서 요청한 것
-
-# pt: O que vai para {nome}
-# tr: {nome}(으)로 전송되는 항목
-t-553277ce = { $nome }(으)로 전송되는 항목
 
 # pt: Ou digite o código · {a0}
 # tr: 또는 코드를 입력하세요 · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = 구분자가 있지만 한 아티스트인 이름 (Simon & Garfunke
 # tr: 메모
 t-f7e6fb46 = 메모
 
+# pt: Nunca
+# tr: 안 함
+t-d8464a9a = 안 함
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 프리앰프를 써도 피크가 최대치를 넘지 않게 해요
 t-027fee1d = 프리앰프를 써도 피크가 최대치를 넘지 않게 해요
@@ -8416,10 +8352,6 @@ t-90b472e2 = 시뮬레이션
 # pt: Simulação
 # tr: 시뮬레이션
 t-9b7c6c61 = 시뮬레이션
-
-# pt: Sincronização
-# tr: 동기화
-t-921efe2e = 동기화
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: 음악이 멈춰 있을 때만 Soulseek과 커뮤니티에서 은은한 알림음이 나요
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Feedback
 # tr: 그 후에는 상단 메뉴의 도움말 아래에 남아 있어요.
 t-7de973fa = 그 후에는 상단 메뉴의 도움말 아래에 남아 있어요.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: 나중에 Wi-Fi를 끄고 휴대폰에서 동기화해 보세요. 결과는 앱의 튜토리얼에 나타나요.
-t-793a5d62 = 나중에 Wi-Fi를 끄고 휴대폰에서 동기화해 보세요. 결과는 앱의 튜토리얼에 나타나요.
-
 # pt: Dúvidas rápidas
 # tr: 빠른 질문
 t-61536cb8 = 빠른 질문
@@ -9413,10 +9341,6 @@ t-904f0a12 = 완료
 # tr: 휴대폰으로 보내기
 t-878ce430 = 휴대폰으로 보내기
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: 휴대폰의 "PC에서 받는 것"에서 무엇이 올지 고르세요: 전부, 또는 일부 아티스트와 플레이리스트만요.
-t-53eacf6a = 휴대폰의 "PC에서 받는 것"에서 무엇이 올지 고르세요: 전부, 또는 일부 아티스트와 플레이리스트만요.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: 페어링하지 않았나요? 두 기기를 같은 Wi-Fi에 두고, 둘 다 앱을 연 채로 새 코드를 만드세요.
 t-f70f89b0 = 페어링하지 않았나요? 두 기기를 같은 Wi-Fi에 두고, 둘 다 앱을 연 채로 새 코드를 만드세요.
@@ -9428,10 +9352,6 @@ t-f8614a86 = 멈췄나요? 상대방이 컴퓨터를 껐을 수 있어요. 빈 �
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: 파일이 보이지 않나요? Spotify 화면 위로 끌어다 놓으세요.
 t-09d90ccc = 파일이 보이지 않나요? Spotify 화면 위로 끌어다 놓으세요.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: 휴대폰이 음악을 받아 인터넷 없이 재생해요.
-t-862ac8c3 = 휴대폰이 음악을 받아 인터넷 없이 재생해요.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: 튜토리얼이 첫 검색부터 휴대폰에서 음악을 듣기까지 안내해 줘요.
@@ -11608,10 +11528,6 @@ t-bff69567 = 사용자당 파일 하나로 데이터 폴더에 저장해요 (Nic
 # pt: Num arquivo por sala
 # tr: 방당 파일 하나로
 t-03001780 = 방당 파일 하나로
-
-# pt: Nunca
-# tr: 안 함
-t-d8464a9a = 안 함
 
 # pt: Não baixar certos arquivos
 # tr: 특정 파일 다운로드 안 함

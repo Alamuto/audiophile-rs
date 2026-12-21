@@ -40,6 +40,10 @@ t-a4b09184 = PCのコレクションは今まさに変わっています。少�
 # tr: PCから応答がありません
 t-6609c6df = PCから応答がありません
 
+# pt: Tirar {n} do celular?
+# tr: スマホから{n}件を外しますか？
+t-cfca2313 = スマホから{ $n }件を外しますか？
+
 # pt: Não deu: {message}
 # tr: できませんでした: {message}
 t-bc1a1d3f = できませんでした: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = 曲はライブラリに残ります。プレイリストだけが�
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: 足りないトラックをダウンロード（Soulseek）
 t-6d9ac1ec = 足りないトラックをダウンロード（Soulseek）
-
-# pt: Baixar versão melhor
-# tr: より良いバージョンをダウンロード
-t-0697826a = より良いバージョンをダウンロード
 
 # pt: Completar a discografia de {art}
 # tr: {art}のディスコグラフィを補完
@@ -1748,6 +1748,10 @@ t-4726202c = 確認して適用
 # tr: スペルを確認するか、フィルターを変更してください。
 t-5f26ab61 = スペルを確認するか、フィルターを変更してください。
 
+# pt: Curtidas
+# tr: いいね
+t-ab5d87da = いいね
+
 # pt: Descartar
 # tr: 破棄
 t-98568a5a = 破棄
@@ -1767,10 +1771,6 @@ t-71c76592 = 今後そこに追加されるもの
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: スマホがPCを初めて見つけたときに読み込まれます。その後は保存され、PCがなくても選べます。
 t-41cf2b0a = スマホがPCを初めて見つけたときに読み込まれます。その後は保存され、PCがなくても選べます。
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
-t-da36909c = まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
 
 # pt: Escolha aplicada
 # tr: 選択を適用しました
@@ -1868,10 +1868,6 @@ t-1e1c83ae = すべてチェック
 # tr: {x}をチェック
 t-d0b1dffd = { $x }をチェック
 
-# pt: Músicas mais tocadas
-# tr: よく聴く曲
-t-f9df7cbb = よく聴く曲
-
 # pt: Músicas uma a uma
 # tr: 曲ごと
 t-fa5e5065 = 曲ごと
@@ -1891,10 +1887,6 @@ t-483c1124 = 新しいものは届かず、スマホにあるものはそのま�
 # pt: Nada: já está tudo aqui
 # tr: なし: すでにすべてここにあります
 t-f8339cdb = なし: すでにすべてここにあります
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: PCとこのスマホで。リストはあなたが聴いたものに合わせて自動的に変わります。
-t-3945aecd = PCとこのスマホで。リストはあなたが聴いたものに合わせて自動的に変わります。
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: PCでは残り、もう一度選ぶと戻ってきます。PCから来ていないものには触れません。
@@ -1939,10 +1931,6 @@ t-0c0aba1e = 別の数
 # pt: Para baixar
 # tr: ダウンロード待ち
 t-33619016 = ダウンロード待ち
-
-# pt: Quantas músicas mais tocadas?
-# tr: よく聴く曲をいくつ？
-t-dd2e1a95 = よく聴く曲をいくつ？
 
 # pt: Quantos álbuns mais tocados?
 # tr: よく聴くアルバムをいくつ？
@@ -2180,10 +2168,6 @@ t-2b19231b = 選ぶまで、すべて届きます。アーティスト、アル�
 # tr: モバイルデータを使用中です。テストはほとんど通信量を使いません。
 t-ca55f168 = モバイルデータを使用中です。テストはほとんど通信量を使いません。
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: 曲を探してダウンロードするのはPCです。スマホはPCに頼んで、そのコピーを受け取ります。
-t-c9bb9f60 = 曲を探してダウンロードするのはPCです。スマホはPCに頼んで、そのコピーを受け取ります。
-
 # pt:  · direto
 # tr:  · 直接
 t-d38f89fb = {""} · 直接
@@ -2335,10 +2319,6 @@ t-777900bc = ロスレスのみ
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: まもなく自動で再試行します。
 t-c6c17d6d = まもなく自動で再試行します。
-
-# pt: Tirar {n} do celular?
-# tr: スマホから{n}件を外しますか？
-t-cfca2313 = スマホから{ $n }件を外しますか？
 
 # pt: Tocando no PC
 # tr: PCで再生中
@@ -3835,14 +3815,6 @@ t-7e24d0ad = アーティスト
 # pt: artistas
 # tr: アーティスト
 t-71f4cd7a = アーティスト
-
-# pt: as curtidas
-# tr: いいねした曲
-t-0c7b3b08 = いいねした曲
-
-# pt: as {a0} músicas mais tocadas
-# tr: よく聴く曲 {a0}曲
-t-abfc5e84 = よく聴く曲 { $a0 }曲
 
 # pt: música
 # tr: 曲
@@ -5528,10 +5500,6 @@ t-c3603a1c = フォルダー { $p } が見つかりません。USBメモリや�
 # tr: 見つかりませんか？アーティスト名だけ、またはタイトルの一部だけで試してください。ウィッシュリスト では、アプリが時々あなたに代わって検索を繰り返します。
 t-ddb02b96 = 見つかりませんか？アーティスト名だけ、またはタイトルの一部だけで試してください。ウィッシュリスト では、アプリが時々あなたに代わって検索を繰り返します。
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: 不要です: 曲はすでにあなたのファイルです
-t-254583f4 = 不要です: 曲はすでにあなたのファイルです
-
 # pt: Não preciso agora
 # tr: 今は必要ありません
 t-5a4239ab = 今は必要ありません
@@ -5551,10 +5519,6 @@ t-340d1b3e = Spotify は使っていません
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: 「発見」では、すでに持っていてほとんど聴いていない曲の一部が流れます。
 t-a2d0e721 = 「発見」では、すでに持っていてほとんど聴いていない曲の一部が流れます。
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PCが検索、ダウンロード、整理、再生を行います。スマホは選んだものの複製をPCから受け取り、インターネットなしで再生します。
-t-913e4a01 = PCが検索、ダウンロード、整理、再生を行います。スマホは選んだものの複製をPCから受け取り、インターネットなしで再生します。
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek が切断されています。検索するには接続してください。
@@ -5580,10 +5544,6 @@ t-fba5769f = 外出先のスマホ
 # tr: スマホが同期を完了しました。
 t-5cb4ba1f = スマホが同期を完了しました。
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: スマホはPCと直接通信しようとします。ネットワークが許可しない場合は遅い経路を使い、大きな曲は直接接続を待ちます。
-t-75da4e11 = スマホはPCと直接通信しようとします。ネットワークが許可しない場合は遅い経路を使い、大きな曲は直接接続を待ちます。
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: アカウント名は公開されており、ほかの人に見えるのは共有しているフォルダだけです。
 t-876219cb = アカウント名は公開されており、ほかの人に見えるのは共有しているフォルダだけです。
@@ -5591,10 +5551,6 @@ t-876219cb = アカウント名は公開されており、ほかの人に見え�
 # pt: O que a Esteira faz
 # tr: パイプラインの役割
 t-ec81ed7a = パイプラインの役割
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: スマホにすでに届いたものは、インターネットなしでどこでも再生できます。
-t-777a71f8 = スマホにすでに届いたものは、インターネットなしでどこでも再生できます。
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Spotify から持ってきたものは、すでにここにあります。
@@ -5611,10 +5567,6 @@ t-ff18263a = サーバーは入力を受け付けましたが、アカウント�
 # pt: Os botões na barra de baixo
 # tr: 下部バーのボタン
 t-e7fffd3f = 下部バーのボタン
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: 外出先で曲をリクエストまたは受け取るには、PCの電源が入っていて Audiophile が開いている必要があります。
-t-59c589d8 = 外出先で曲をリクエストまたは受け取るには、PCの電源が入っていて Audiophile が開いている必要があります。
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: ペアリングしました。次にスマホで今すぐ同期をタップしてください。
@@ -6349,10 +6301,6 @@ t-ae3f303f = アーティスト優先
 # tr: まだ接続されていません
 t-d0f67a4b = まだ接続されていません
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: オプションは合算され、スマホからも変更できます。制限がある場合、まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
-t-ceb700c2 = オプションは合算され、スマホからも変更できます。制限がある場合、まず曲を一曲ずつ、次に手動で選んだ残り、再生回数の多いもの、最後に余ったものが入ります。
-
 # pt: Cancelar
 # tr: キャンセル
 t-ea3d2b54 = キャンセル
@@ -6376,10 +6324,6 @@ t-d91b964d = プレーヤーを操作
 # pt: Copiar link
 # tr: リンクをコピー
 t-596718e9 = リンクをコピー
-
-# pt: Curtidas
-# tr: いいね
-t-ab5d87da = いいね
 
 # pt: Desligada
 # tr: オフ
@@ -6429,10 +6373,6 @@ t-a2b99f7e = 変更
 # tr: プレイリストの曲
 t-98066a0d = プレイリストの曲
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: よく聴く曲
-t-8485b9db = よく聴く曲
-
 # pt: MÚSICAS UMA A UMA
 # tr: 曲ごと
 t-32312bc5 = 曲ごと
@@ -6461,10 +6401,6 @@ t-bd89126b = 新しいコード
 # tr: いいえ
 t-dffa0840 = いいえ
 
-# pt: O QUE VAI
-# tr: 送る内容
-t-ce83c8ff = 送る内容
-
 # pt: O canal dos aparelhos está desligado
 # tr: デバイスのチャンネルがオフです
 t-04ee9f7e = デバイスのチャンネルがオフです
@@ -6472,10 +6408,6 @@ t-04ee9f7e = デバイスのチャンネルがオフです
 # pt: O que foi pedido pelo celular
 # tr: スマホからリクエストされたもの
 t-f54694c2 = スマホからリクエストされたもの
-
-# pt: O que vai para {nome}
-# tr: {nome}に送る内容
-t-553277ce = { $nome }に送る内容
 
 # pt: Ou digite o código · {a0}
 # tr: またはコードを入力 · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = 区切り文字を含むが1人のアーティストである名前
 # tr: 評価
 t-f7e6fb46 = 評価
 
+# pt: Nunca
+# tr: しない
+t-d8464a9a = しない
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: プリアンプを使っても、ピークが上限を超えないようにします
 t-027fee1d = プリアンプを使っても、ピークが上限を超えないようにします
@@ -8416,10 +8352,6 @@ t-90b472e2 = シミュレート
 # pt: Simulação
 # tr: シミュレーション
 t-9b7c6c61 = シミュレーション
-
-# pt: Sincronização
-# tr: 同期
-t-921efe2e = 同期
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: 音楽が止まっているときだけ、Soulseekとコミュニティでさりげないチャイムを鳴らします
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Feedback
 # tr: その後は、上部メニューのヘルプの下に残ります。
 t-7de973fa = その後は、上部メニューのヘルプの下に残ります。
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: 後で Wi-Fi をオフにして、スマホから同期してみてください。結果はアプリのチュートリアルに表示されます。
-t-793a5d62 = 後で Wi-Fi をオフにして、スマホから同期してみてください。結果はアプリのチュートリアルに表示されます。
-
 # pt: Dúvidas rápidas
 # tr: クイック質問
 t-61536cb8 = クイック質問
@@ -9413,10 +9341,6 @@ t-904f0a12 = 完了
 # tr: スマホに送る
 t-878ce430 = スマホに送る
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: スマホの「PCから受け取るもの」で、届くものを選びます。すべて、または一部のアーティストやプレイリストだけです。
-t-53eacf6a = スマホの「PCから受け取るもの」で、届くものを選びます。すべて、または一部のアーティストやプレイリストだけです。
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: ペアリングしていませんか？両方を同じWi-Fiに入れ、両方でアプリを開いたまま、新しいコードを作成してください。
 t-f70f89b0 = ペアリングしていませんか？両方を同じWi-Fiに入れ、両方でアプリを開いたまま、新しいコードを作成してください。
@@ -9428,10 +9352,6 @@ t-f8614a86 = 止まっていますか？相手がPCの電源を切った可能�
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: ファイルが表示されませんか？Spotify の画面にドラッグしてください。
 t-09d90ccc = ファイルが表示されませんか？Spotify の画面にドラッグしてください。
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: スマホがあなたの曲を受け取り、インターネットなしで再生します。
-t-862ac8c3 = スマホがあなたの曲を受け取り、インターネットなしで再生します。
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: チュートリアルでは、最初の検索からスマホで曲を聴くまで案内します。
@@ -11608,10 +11528,6 @@ t-bff69567 = 人ごとに1ファイルで、データフォルダーに保存(Ni
 # pt: Num arquivo por sala
 # tr: ルームごとに1ファイル
 t-03001780 = ルームごとに1ファイル
-
-# pt: Nunca
-# tr: しない
-t-d8464a9a = しない
 
 # pt: Não baixar certos arquivos
 # tr: 特定のファイルをダウンロードしない

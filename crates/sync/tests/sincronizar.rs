@@ -34,6 +34,8 @@ enum Confere {
     Disco,
     Antigo,
     Cai,
+    /// Responde uma vez e some: a queda no meio de liberar espaço.
+    CaiNoMeio,
 }
 
 impl Hub for PcFalso {
@@ -96,8 +98,15 @@ impl Hub for PcFalso {
                 }
                 Ok(json!({"ok": true}))
             }
-            Operacao::Conferir { arquivos } => match *self.confere.lock().unwrap() {
-                Confere::Disco => {
+            Operacao::Conferir { arquivos } => match {
+                let mut c = self.confere.lock().unwrap();
+                if *c == Confere::CaiNoMeio {
+                    std::mem::replace(&mut *c, Confere::Cai)
+                } else {
+                    *c
+                }
+            } {
+                Confere::Disco | Confere::CaiNoMeio => {
                     let tem: Vec<bool> = arquivos
                         .iter()
                         .map(|a| manifesto::hash_arquivo(&self.prontos.join(&a.caminho)).is_ok_and(|h| h == a.hash))
@@ -643,6 +652,45 @@ async fn so_sai_o_que_o_pc_confirma_ter() {
         .await
         .unwrap();
     assert!(risingson.is_file());
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn queda_no_meio_de_liberar_espaco_nao_perde_nada() {
+    let c = cena("queda").await;
+    const N: usize = 100;
+    let nome = |i: usize| format!("Grande/Disco/{i:03}.opus");
+    for i in 0..N {
+        escrever(&c.hub.prontos.join(nome(i)), &audio(i as u8, 5_000));
+    }
+    c.rodada().await;
+    // o que é do dono fica na mesma pasta, e o PC nunca ouviu falar
+    let do_dono = c.celular.join("Grande/Disco/meu.opus");
+    escrever(&do_dono, b"meu");
+    *c.hub.so.lock().unwrap() = vec!["Portishead/Dummy/01 Mysterons.opus".to_owned()];
+    let sim = || recepcao::Remocao::DaEscolha {
+        escolha: "x".into(),
+        arquivos: 1000,
+    };
+    *c.hub.confere.lock().unwrap() = Confere::CaiNoMeio;
+    let e = recepcao::sincronizar(&c.ap, &c.celular, sim(), &mut |_: &Progresso| {}).await;
+    assert!(e.is_err());
+    let aqui = |i: usize| c.celular.join(nome(i)).is_file();
+    let ficaram = (0..N).filter(|&i| aqui(i)).count();
+    assert!(ficaram > 0 && ficaram < N, "parou no meio: {ficaram}");
+    // o índice conta a verdade: o que ainda está aqui continua nele, e o que saiu está igual no PC
+    let indice = Indice::ler(&c.celular);
+    for i in 0..N {
+        assert_eq!(aqui(i), indice.arquivos.contains_key(&nome(i)), "{i}");
+        assert!(aqui(i) || c.hub.prontos.join(nome(i)).is_file(), "{i} sumiu dos dois");
+    }
+    // a rede volta: termina o que faltava, e o do dono continua
+    *c.hub.confere.lock().unwrap() = Confere::Disco;
+    recepcao::sincronizar(&c.ap, &c.celular, sim(), &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!((0..N).filter(|&i| aqui(i)).count(), 0);
+    assert!(do_dono.is_file());
     c.fim().await;
 }
 

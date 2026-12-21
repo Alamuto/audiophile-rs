@@ -40,6 +40,10 @@ t-a4b09184 = A coleção do PC está a mudar agora. Tente de novo daqui a pouco.
 # tr: O PC não respondeu
 t-6609c6df = O PC não respondeu
 
+# pt: Tirar {n} do celular?
+# tr: Retirar {n} do telemóvel?
+t-cfca2313 = Retirar { $n } do telemóvel?
+
 # pt: Não deu: {message}
 # tr: Não foi possível: {message}
 t-bc1a1d3f = Não foi possível: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = As faixas continuam na biblioteca; só a playlist desaparece.
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Transferir as faixas em falta (Soulseek)
 t-6d9ac1ec = Transferir as faixas em falta (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Transferir melhor versão
-t-0697826a = Transferir melhor versão
 
 # pt: Completar a discografia de {art}
 # tr: Completar a discografia de {art}
@@ -1748,6 +1748,10 @@ t-4726202c = Confirmar e aplicar
 # tr: Confirme a grafia ou mude o filtro.
 t-5f26ab61 = Confirme a grafia ou mude o filtro.
 
+# pt: Curtidas
+# tr: Curtidas
+t-ab5d87da = Curtidas
+
 # pt: Descartar
 # tr: Descartar
 t-98568a5a = Descartar
@@ -1767,10 +1771,6 @@ t-71c76592 = E o que entrar nela depois
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: É lida na primeira vez que o telemóvel encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 t-41cf2b0a = É lida na primeira vez que o telemóvel encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-t-da36909c = Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
 
 # pt: Escolha aplicada
 # tr: Escolha aplicada
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Marcar todos
 # tr: Marcar {x}
 t-d0b1dffd = Marcar { $x }
 
-# pt: Músicas mais tocadas
-# tr: Músicas mais tocadas
-t-f9df7cbb = Músicas mais tocadas
-
 # pt: Músicas uma a uma
 # tr: Músicas uma a uma
 t-fa5e5065 = Músicas uma a uma
@@ -1891,10 +1887,6 @@ t-483c1124 = Nada novo chega, e o que já está no telemóvel fica.
 # pt: Nada: já está tudo aqui
 # tr: Nada: já está tudo aqui
 t-f8339cdb = Nada: já está tudo aqui
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: No PC e neste telemóvel. A lista muda sozinha com o que ouve.
-t-3945aecd = No PC e neste telemóvel. A lista muda sozinha com o que ouve.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: No PC ficam, e voltam se as escolher de novo. O que não veio do PC não é tocado.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Outro número
 # pt: Para baixar
 # tr: Para descarregar
 t-33619016 = Para descarregar
-
-# pt: Quantas músicas mais tocadas?
-# tr: Quantas músicas mais tocadas?
-t-dd2e1a95 = Quantas músicas mais tocadas?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Quantos álbuns mais tocados?
@@ -2180,10 +2168,6 @@ t-2b19231b = Vem tudo, até escolheres. Podes receber só alguns artistas, álbu
 # tr: Estás em dados móveis. O teste gasta quase nada.
 t-ca55f168 = Estás em dados móveis. O teste gasta quase nada.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: É o PC que procura e transfere a música. O telemóvel pede-lha e recebe uma cópia.
-t-c9bb9f60 = É o PC que procura e transfere a música. O telemóvel pede-lha e recebe uma cópia.
-
 # pt:  · direto
 # tr:  · direto
 t-d38f89fb = {""} · direto
@@ -2335,10 +2319,6 @@ t-777900bc = Só sem perdas
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Volta a tentar sozinho daqui a pouco.
 t-c6c17d6d = Volta a tentar sozinho daqui a pouco.
-
-# pt: Tirar {n} do celular?
-# tr: Retirar {n} do telemóvel?
-t-cfca2313 = Retirar { $n } do telemóvel?
 
 # pt: Tocando no PC
 # tr: A reproduzir no PC
@@ -3835,14 +3815,6 @@ t-7e24d0ad = artista
 # pt: artistas
 # tr: artistas
 t-71f4cd7a = artistas
-
-# pt: as curtidas
-# tr: as que curtiu
-t-0c7b3b08 = as que curtiu
-
-# pt: as {a0} músicas mais tocadas
-# tr: as {a0} músicas mais tocadas
-t-abfc5e84 = as { $a0 } músicas mais tocadas
 
 # pt: música
 # tr: música
@@ -5528,10 +5500,6 @@ t-c3603a1c = Não encontro a pasta { $p }. Se estiver numa pen USB ou num disco 
 # tr: Não encontraste? Tenta só o artista, ou só parte do título. Na Wishlist, a app repete a pesquisa por ti de vez em quando.
 t-ddb02b96 = Não encontraste? Tenta só o artista, ou só parte do título. Na Wishlist, a app repete a pesquisa por ti de vez em quando.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Não é preciso: a música já é um ficheiro teu
-t-254583f4 = Não é preciso: a música já é um ficheiro teu
-
 # pt: Não preciso agora
 # tr: Agora não preciso
 t-5a4239ab = Agora não preciso
@@ -5551,10 +5519,6 @@ t-340d1b3e = Não uso o Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: O Descobrir toca excertos do que já tens e quase não ouves.
 t-a2d0e721 = O Descobrir toca excertos do que já tens e quase não ouves.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: O PC procura, transfere, arruma e toca. O telemóvel recebe do PC uma cópia do que escolheres e toca sem internet.
-t-913e4a01 = O PC procura, transfere, arruma e toca. O telemóvel recebe do PC uma cópia do que escolheres e toca sem internet.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: O Soulseek está desligado. Liga-o para poder pesquisar.
@@ -5580,10 +5544,6 @@ t-fba5769f = O telemóvel fora de casa
 # tr: O telemóvel já terminou uma sincronização.
 t-5cb4ba1f = O telemóvel já terminou uma sincronização.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: O telemóvel tenta falar diretamente com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera pelo caminho direto.
-t-75da4e11 = O telemóvel tenta falar diretamente com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera pelo caminho direto.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: O nome da tua conta é público, e os outros veem só as pastas que partilhares.
 t-876219cb = O nome da tua conta é público, e os outros veem só as pastas que partilhares.
@@ -5591,10 +5551,6 @@ t-876219cb = O nome da tua conta é público, e os outros veem só as pastas que
 # pt: O que a Esteira faz
 # tr: O que faz a Pipeline
 t-ec81ed7a = O que faz a Pipeline
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: O que já foi para o telemóvel toca em qualquer lado, sem internet.
-t-777a71f8 = O que já foi para o telemóvel toca em qualquer lado, sem internet.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: O que trouxeste do Spotify já está aqui.
@@ -5611,10 +5567,6 @@ t-ff18263a = O servidor aceitou a entrada, mas não confirmou a conta: as pesqui
 # pt: Os botões na barra de baixo
 # tr: Os botões na barra de baixo
 t-e7fffd3f = Os botões na barra de baixo
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Para pedir ou receber música longe de casa, o PC tem de estar ligado, com o Audiophile aberto.
-t-59c589d8 = Para pedir ou receber música longe de casa, o PC tem de estar ligado, com o Audiophile aberto.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Emparelhado. Agora, no telemóvel, toca em Sincronizar agora.
@@ -6349,10 +6301,6 @@ t-ae3f303f = ARTISTAS PRIMEIRO
 # tr: Ainda não se ligou
 t-d0f67a4b = Ainda não se ligou
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: As opções somam-se, e dá para mudar também pelo telemóvel. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-t-ceb700c2 = As opções somam-se, e dá para mudar também pelo telemóvel. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-
 # pt: Cancelar
 # tr: Cancelar
 t-ea3d2b54 = Cancelar
@@ -6376,10 +6324,6 @@ t-d91b964d = Controlar o leitor
 # pt: Copiar link
 # tr: Copiar ligação
 t-596718e9 = Copiar ligação
-
-# pt: Curtidas
-# tr: Curtidas
-t-ab5d87da = Curtidas
 
 # pt: Desligada
 # tr: Desativada
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Mudar
 # tr: MÚSICAS DAS PLAYLISTS
 t-98066a0d = MÚSICAS DAS PLAYLISTS
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: MÚSICAS MAIS TOCADAS
-t-8485b9db = MÚSICAS MAIS TOCADAS
-
 # pt: MÚSICAS UMA A UMA
 # tr: MÚSICAS UMA A UMA
 t-32312bc5 = MÚSICAS UMA A UMA
@@ -6461,10 +6401,6 @@ t-bd89126b = Novo código
 # tr: Não
 t-dffa0840 = Não
 
-# pt: O QUE VAI
-# tr: O QUE VAI
-t-ce83c8ff = O QUE VAI
-
 # pt: O canal dos aparelhos está desligado
 # tr: O canal dos dispositivos está desativado
 t-04ee9f7e = O canal dos dispositivos está desativado
@@ -6472,10 +6408,6 @@ t-04ee9f7e = O canal dos dispositivos está desativado
 # pt: O que foi pedido pelo celular
 # tr: O que foi pedido pelo telemóvel
 t-f54694c2 = O que foi pedido pelo telemóvel
-
-# pt: O que vai para {nome}
-# tr: O que vai para {nome}
-t-553277ce = O que vai para { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: Ou escreva o código · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Nomes que têm um separador mas são um só artista (Simon & Garfun
 # tr: Notas
 t-f7e6fb46 = Notas
 
+# pt: Nunca
+# tr: Nunca
+t-d8464a9a = Nunca
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 t-027fee1d = Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simular
 # pt: Simulação
 # tr: Simulação
 t-9b7c6c61 = Simulação
-
-# pt: Sincronização
-# tr: Sincronização
-t-921efe2e = Sincronização
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Sinos discretos no Soulseek e na Comunidade, só com a música parada
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Feedback
 # tr: Depois, fica no menu do topo, em Ajuda.
 t-7de973fa = Depois, fica no menu do topo, em Ajuda.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Mais tarde, experimenta sair do Wi-Fi e sincronizar pelo telemóvel. O resultado aparece lá, no tutorial da app.
-t-793a5d62 = Mais tarde, experimenta sair do Wi-Fi e sincronizar pelo telemóvel. O resultado aparece lá, no tutorial da app.
-
 # pt: Dúvidas rápidas
 # tr: Perguntas rápidas
 t-61536cb8 = Perguntas rápidas
@@ -9413,10 +9341,6 @@ t-904f0a12 = Feito
 # tr: Levar para o telemóvel
 t-878ce430 = Levar para o telemóvel
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: No telemóvel, em «O que recebo do PC», escolhes o que vai: tudo, ou só alguns artistas e listas de reprodução.
-t-53eacf6a = No telemóvel, em «O que recebo do PC», escolhes o que vai: tudo, ou só alguns artistas e listas de reprodução.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Não emparelhaste? Deixa os dois na mesma rede Wi-Fi, com a app aberta nos dois, e gera um código novo.
 t-f70f89b0 = Não emparelhaste? Deixa os dois na mesma rede Wi-Fi, com a app aberta nos dois, e gera um código novo.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Ficaste preso? A pessoa pode ter desligado o computador. Tenta outr
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: O ficheiro não apareceu? Arrasta-o para cima do ecrã do Spotify.
 t-09d90ccc = O ficheiro não apareceu? Arrasta-o para cima do ecrã do Spotify.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: O telemóvel recebe as tuas músicas e toca sem internet.
-t-862ac8c3 = O telemóvel recebe as tuas músicas e toca sem internet.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: O tutorial leva-te da primeira pesquisa até à música no telemóvel.
@@ -11608,10 +11528,6 @@ t-bff69567 = Num ficheiro por pessoa, na pasta de dados (o formato do Nicotine+)
 # pt: Num arquivo por sala
 # tr: Num ficheiro por sala
 t-03001780 = Num ficheiro por sala
-
-# pt: Nunca
-# tr: Nunca
-t-d8464a9a = Nunca
 
 # pt: Não baixar certos arquivos
 # tr: Não transferir certos ficheiros

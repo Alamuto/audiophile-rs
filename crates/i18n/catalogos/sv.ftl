@@ -40,6 +40,10 @@ t-a4b09184 = PC-samlingen ändras just nu. Försök igen om en stund.
 # tr: PC:n svarade inte
 t-6609c6df = PC:n svarade inte
 
+# pt: Tirar {n} do celular?
+# tr: Ta bort {n} från telefonen?
+t-cfca2313 = Ta bort { $n } från telefonen?
+
 # pt: Não deu: {message}
 # tr: Det gick inte: {message}
 t-bc1a1d3f = Det gick inte: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Låtarna finns kvar i biblioteket; bara spellistan försvinner.
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Ladda ner spåren som saknas (Soulseek)
 t-6d9ac1ec = Ladda ner spåren som saknas (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Hämta en bättre version
-t-0697826a = Hämta en bättre version
 
 # pt: Completar a discografia de {art}
 # tr: Komplettera {art}s diskografi
@@ -1748,6 +1748,10 @@ t-4726202c = Kontrollera och tillämpa
 # tr: Kontrollera stavningen eller byt filter.
 t-5f26ab61 = Kontrollera stavningen eller byt filter.
 
+# pt: Curtidas
+# tr: Gillade
+t-ab5d87da = Gillade
+
 # pt: Descartar
 # tr: Kassera
 t-98568a5a = Kassera
@@ -1767,10 +1771,6 @@ t-71c76592 = Och det som kommer dit senare
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Den läses första gången telefonen hittar PC:n. Sedan sparas den, och du kan välja även utan den.
 t-41cf2b0a = Den läses första gången telefonen hittar PC:n. Sedan sparas den, och du kan välja även utan den.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Först kommer låtarna en och en, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
-t-da36909c = Först kommer låtarna en och en, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
 
 # pt: Escolha aplicada
 # tr: Valet tillämpat
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Markera alla
 # tr: Markera {x}
 t-d0b1dffd = Markera { $x }
 
-# pt: Músicas mais tocadas
-# tr: Mest spelade låtar
-t-f9df7cbb = Mest spelade låtar
-
 # pt: Músicas uma a uma
 # tr: Låtar en och en
 t-fa5e5065 = Låtar en och en
@@ -1891,10 +1887,6 @@ t-483c1124 = Inget nytt kommer, och det som redan är i telefonen stannar.
 # pt: Nada: já está tudo aqui
 # tr: Inget: allt finns redan här
 t-f8339cdb = Inget: allt finns redan här
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: På PC:n och i den här telefonen. Listan ändras av sig själv med det du lyssnar på.
-t-3945aecd = På PC:n och i den här telefonen. Listan ändras av sig själv med det du lyssnar på.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: På PC:n finns de kvar och kommer tillbaka om du väljer dem igen. Det som inte kom från PC:n rörs inte.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Annat nummer
 # pt: Para baixar
 # tr: Att ladda ner
 t-33619016 = Att ladda ner
-
-# pt: Quantas músicas mais tocadas?
-# tr: Hur många mest spelade låtar?
-t-dd2e1a95 = Hur många mest spelade låtar?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Hur många mest spelade album?
@@ -2180,10 +2168,6 @@ t-2b19231b = Allt kommer, tills du väljer. Du kan bara få vissa artister, albu
 # tr: Du är på mobildata. Testet förbrukar nästan ingenting.
 t-ca55f168 = Du är på mobildata. Testet förbrukar nästan ingenting.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: Det är datorn som söker efter och laddar ner musiken. Telefonen ber om den och får en kopia.
-t-c9bb9f60 = Det är datorn som söker efter och laddar ner musiken. Telefonen ber om den och får en kopia.
-
 # pt:  · direto
 # tr:  · direkt
 t-d38f89fb = {""} · direkt
@@ -2335,10 +2319,6 @@ t-777900bc = Bara förlustfritt
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Försöker igen av sig själv snart.
 t-c6c17d6d = Försöker igen av sig själv snart.
-
-# pt: Tirar {n} do celular?
-# tr: Ta bort {n} från telefonen?
-t-cfca2313 = Ta bort { $n } från telefonen?
 
 # pt: Tocando no PC
 # tr: Spelas på PC:n
@@ -3835,14 +3815,6 @@ t-7e24d0ad = artist
 # pt: artistas
 # tr: artister
 t-71f4cd7a = artister
-
-# pt: as curtidas
-# tr: de gillade låtarna
-t-0c7b3b08 = de gillade låtarna
-
-# pt: as {a0} músicas mais tocadas
-# tr: de {a0} mest spelade låtarna
-t-abfc5e84 = de { $a0 } mest spelade låtarna
 
 # pt: música
 # tr: låt
@@ -5528,10 +5500,6 @@ t-c3603a1c = Jag hittar inte mappen { $p }. Om den ligger på en USB-sticka elle
 # tr: Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
 t-ddb02b96 = Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Behövs inte: musiken är redan en fil för dig
-t-254583f4 = Behövs inte: musiken är redan en fil för dig
-
 # pt: Não preciso agora
 # tr: Inte nu
 t-5a4239ab = Inte nu
@@ -5551,10 +5519,6 @@ t-340d1b3e = Jag använder inte Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
 t-a2d0e721 = Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: Datorn söker, laddar ner, städar upp och spelar. Telefonen får en kopia av det du väljer från datorn och spelar den utan internet.
-t-913e4a01 = Datorn söker, laddar ner, städar upp och spelar. Telefonen får en kopia av det du väljer från datorn och spelar den utan internet.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek är frånkopplat. Anslut för att kunna söka.
@@ -5580,10 +5544,6 @@ t-fba5769f = Telefonen utanför hemmet
 # tr: Telefonen har avslutat en synkronisering.
 t-5cb4ba1f = Telefonen har avslutat en synkronisering.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Telefonen försöker prata direkt med datorn. När nätverket inte tillåter det tar den en långsammare väg, och stor musik väntar på direktanslutningen.
-t-75da4e11 = Telefonen försöker prata direkt med datorn. När nätverket inte tillåter det tar den en långsammare väg, och stor musik väntar på direktanslutningen.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Ditt kontonamn är offentligt, och andra ser bara de mappar du delar.
 t-876219cb = Ditt kontonamn är offentligt, och andra ser bara de mappar du delar.
@@ -5591,10 +5551,6 @@ t-876219cb = Ditt kontonamn är offentligt, och andra ser bara de mappar du dela
 # pt: O que a Esteira faz
 # tr: Vad Pipeline gör
 t-ec81ed7a = Vad Pipeline gör
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Det som redan har skickats till telefonen spelas överallt, utan internet.
-t-777a71f8 = Det som redan har skickats till telefonen spelas överallt, utan internet.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Det du tog med dig från Spotify finns redan här.
@@ -5611,10 +5567,6 @@ t-ff18263a = Servern tog emot indatan men bekräftade inte kontot: sökningar ka
 # pt: Os botões na barra de baixo
 # tr: Knapparna i det nedre fältet
 t-e7fffd3f = Knapparna i det nedre fältet
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: För att begära eller ta emot musik utanför hemmet måste datorn vara på, med Audiophile öppet.
-t-59c589d8 = För att begära eller ta emot musik utanför hemmet måste datorn vara på, med Audiophile öppet.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Ihopparad. Tryck nu på Synkronisera nu i telefonen.
@@ -6349,10 +6301,6 @@ t-ae3f303f = ARTISTER FÖRST
 # tr: Har inte anslutit ännu
 t-d0f67a4b = Har inte anslutit ännu
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Alternativen adderas, och du kan ändra dem även från telefonen. Med gräns kommer låtarna en och en först, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
-t-ceb700c2 = Alternativen adderas, och du kan ändra dem även från telefonen. Med gräns kommer låtarna en och en först, sedan resten som valts för hand, de mest spelade och sist det som blir kvar.
-
 # pt: Cancelar
 # tr: Avbryt
 t-ea3d2b54 = Avbryt
@@ -6376,10 +6324,6 @@ t-d91b964d = Styra spelaren
 # pt: Copiar link
 # tr: Kopiera länk
 t-596718e9 = Kopiera länk
-
-# pt: Curtidas
-# tr: Gillade
-t-ab5d87da = Gillade
 
 # pt: Desligada
 # tr: Av
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Ändra
 # tr: LÅTAR FRÅN SPELLISTOR
 t-98066a0d = LÅTAR FRÅN SPELLISTOR
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: MEST SPELADE LÅTAR
-t-8485b9db = MEST SPELADE LÅTAR
-
 # pt: MÚSICAS UMA A UMA
 # tr: LÅTAR EN OCH EN
 t-32312bc5 = LÅTAR EN OCH EN
@@ -6461,10 +6401,6 @@ t-bd89126b = Ny kod
 # tr: Nej
 t-dffa0840 = Nej
 
-# pt: O QUE VAI
-# tr: VAD SOM SKICKAS
-t-ce83c8ff = VAD SOM SKICKAS
-
 # pt: O canal dos aparelhos está desligado
 # tr: Enhetskanalen är av
 t-04ee9f7e = Enhetskanalen är av
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Enhetskanalen är av
 # pt: O que foi pedido pelo celular
 # tr: Det som begärts från telefonen
 t-f54694c2 = Det som begärts från telefonen
-
-# pt: O que vai para {nome}
-# tr: Vad som skickas till {nome}
-t-553277ce = Vad som skickas till { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: Eller skriv koden · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Namn som har en avgränsare men är en enda artist (Simon & Garfunk
 # tr: Anteckningar
 t-f7e6fb46 = Anteckningar
 
+# pt: Nunca
+# tr: Aldrig
+t-d8464a9a = Aldrig
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
 t-027fee1d = Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simulera
 # pt: Simulação
 # tr: Simulering
 t-9b7c6c61 = Simulering
-
-# pt: Sincronização
-# tr: Synkronisering
-t-921efe2e = Synkronisering
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Diskreta pling i Soulseek och Community, bara när musiken är stoppad
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Feedback
 # tr: Efteråt finns den kvar i menyn överst, under Hjälp.
 t-7de973fa = Efteråt finns den kvar i menyn överst, under Hjälp.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Prova senare att lämna Wi-Fi och synkronisera från telefonen. Resultatet visas där, i appens guide.
-t-793a5d62 = Prova senare att lämna Wi-Fi och synkronisera från telefonen. Resultatet visas där, i appens guide.
-
 # pt: Dúvidas rápidas
 # tr: Snabba frågor
 t-61536cb8 = Snabba frågor
@@ -9413,10 +9341,6 @@ t-904f0a12 = Klart
 # tr: Ta till telefonen
 t-878ce430 = Ta till telefonen
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: I telefonen, under ”Det jag tar emot från PC:n”, väljer du vad som kommer: allt, eller bara vissa artister och spellistor.
-t-53eacf6a = I telefonen, under ”Det jag tar emot från PC:n”, väljer du vad som kommer: allt, eller bara vissa artister och spellistor.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Inte ihopparad? Ha båda på samma Wi-Fi, med appen öppen på båda, och skapa en ny kod.
 t-f70f89b0 = Inte ihopparad? Ha båda på samma Wi-Fi, med appen öppen på båda, och skapa en ny kod.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Fastnat? Personen kanske stängde av datorn. Prova ett annat result
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Filen dök inte upp? Dra den till Spotify-skärmen.
 t-09d90ccc = Filen dök inte upp? Dra den till Spotify-skärmen.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Telefonen tar emot din musik och spelar den utan internet.
-t-862ac8c3 = Telefonen tar emot din musik och spelar den utan internet.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Guiden tar dig från första sökningen till musiken i telefonen.
@@ -11608,10 +11528,6 @@ t-bff69567 = I en fil per person, i datamappen (Nicotine+-formatet)
 # pt: Num arquivo por sala
 # tr: I en fil per rum
 t-03001780 = I en fil per rum
-
-# pt: Nunca
-# tr: Aldrig
-t-d8464a9a = Aldrig
 
 # pt: Não baixar certos arquivos
 # tr: Hämta inte vissa filer

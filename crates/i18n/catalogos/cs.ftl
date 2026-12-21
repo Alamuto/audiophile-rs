@@ -40,6 +40,10 @@ t-a4b09184 = Kolekce na PC se právě mění. Zkus to za chvíli znovu.
 # tr: PC neodpovědělo
 t-6609c6df = PC neodpovědělo
 
+# pt: Tirar {n} do celular?
+# tr: Odebrat {n} z telefonu?
+t-cfca2313 = Odebrat { $n } z telefonu?
+
 # pt: Não deu: {message}
 # tr: Nepovedlo se: {message}
 t-bc1a1d3f = Nepovedlo se: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = Skladby zůstanou v knihovně; zmizí jen playlist.
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: Stáhnout chybějící skladby (Soulseek)
 t-6d9ac1ec = Stáhnout chybějící skladby (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: Stáhnout lepší verzi
-t-0697826a = Stáhnout lepší verzi
 
 # pt: Completar a discografia de {art}
 # tr: Doplnit diskografii: {art}
@@ -1748,6 +1748,10 @@ t-4726202c = Zkontrolovat a použít
 # tr: Zkontroluj pravopis nebo změň filtr.
 t-5f26ab61 = Zkontroluj pravopis nebo změň filtr.
 
+# pt: Curtidas
+# tr: Lajky
+t-ab5d87da = Lajky
+
 # pt: Descartar
 # tr: Zahodit
 t-98568a5a = Zahodit
@@ -1767,10 +1771,6 @@ t-71c76592 = A co se do něj přidá později
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Načte se při prvním připojení telefonu k PC. Pak se uloží a vybírat můžeš i bez něj.
 t-41cf2b0a = Načte se při prvním připojení telefonu k PC. Pak se uloží a vybírat můžeš i bez něj.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Nejdřív přijdou skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
-t-da36909c = Nejdřív přijdou skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
 
 # pt: Escolha aplicada
 # tr: Výběr použit
@@ -1868,10 +1868,6 @@ t-1e1c83ae = Zaškrtnout vše
 # tr: Zaškrtnout {x}
 t-d0b1dffd = Zaškrtnout { $x }
 
-# pt: Músicas mais tocadas
-# tr: Nejpřehrávanější skladby
-t-f9df7cbb = Nejpřehrávanější skladby
-
 # pt: Músicas uma a uma
 # tr: Skladby po jedné
 t-fa5e5065 = Skladby po jedné
@@ -1891,10 +1887,6 @@ t-483c1124 = Nic nového nepřijde a to, co je už v telefonu, zůstane.
 # pt: Nada: já está tudo aqui
 # tr: Nic: všechno už tu je
 t-f8339cdb = Nic: všechno už tu je
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: Na PC i v tomto telefonu. Seznam se mění sám podle toho, co posloucháš.
-t-3945aecd = Na PC i v tomto telefonu. Seznam se mění sám podle toho, co posloucháš.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: Na PC zůstanou a vrátí se, když je znovu vybereš. To, co nepřišlo z PC, se neruší.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = Jiné číslo
 # pt: Para baixar
 # tr: K stažení
 t-33619016 = K stažení
-
-# pt: Quantas músicas mais tocadas?
-# tr: Kolik nejpřehrávanějších skladeb?
-t-dd2e1a95 = Kolik nejpřehrávanějších skladeb?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Kolik nejpřehrávanějších alb?
@@ -2180,10 +2168,6 @@ t-2b19231b = Přijde všechno, dokud nevyberete. Můžete dostat jen některé i
 # tr: Jste na mobilních datech. Test spotřebuje téměř nic.
 t-ca55f168 = Jste na mobilních datech. Test spotřebuje téměř nic.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: PC je to, co hledá a stahuje hudbu. Telefon ho o ni požádá a dostane kopii.
-t-c9bb9f60 = PC je to, co hledá a stahuje hudbu. Telefon ho o ni požádá a dostane kopii.
-
 # pt:  · direto
 # tr:  · přímo
 t-d38f89fb = {""} · přímo
@@ -2335,10 +2319,6 @@ t-777900bc = Jen bezztrátové
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Brzy to zkusí znovu sám.
 t-c6c17d6d = Brzy to zkusí znovu sám.
-
-# pt: Tirar {n} do celular?
-# tr: Odebrat {n} z telefonu?
-t-cfca2313 = Odebrat { $n } z telefonu?
 
 # pt: Tocando no PC
 # tr: Hraje v PC
@@ -3835,14 +3815,6 @@ t-7e24d0ad = interpret
 # pt: artistas
 # tr: interpreti
 t-71f4cd7a = interpreti
-
-# pt: as curtidas
-# tr: lajkované skladby
-t-0c7b3b08 = lajkované skladby
-
-# pt: as {a0} músicas mais tocadas
-# tr: {a0} nejpřehrávanějších skladeb
-t-abfc5e84 = { $a0 } nejpřehrávanějších skladeb
 
 # pt: música
 # tr: skladba
@@ -5528,10 +5500,6 @@ t-c3603a1c = Nemůžu najít složku { $p }. Pokud je na USB disku nebo externí
 # tr: Nic nenalezeno? Zkuste jen interpreta nebo část názvu. Na Wishlistu aplikace hledání čas od času opakuje za vás.
 t-ddb02b96 = Nic nenalezeno? Zkuste jen interpreta nebo část názvu. Na Wishlistu aplikace hledání čas od času opakuje za vás.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: Není potřeba: hudba je už váš soubor
-t-254583f4 = Není potřeba: hudba je už váš soubor
-
 # pt: Não preciso agora
 # tr: Teď ne
 t-5a4239ab = Teď ne
@@ -5551,10 +5519,6 @@ t-340d1b3e = Nepoužívám Spotify
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Objevovat přehrává úryvky z hudby, kterou už máte, ale skoro neposloucháte.
 t-a2d0e721 = Objevovat přehrává úryvky z hudby, kterou už máte, ale skoro neposloucháte.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: PC hledá, stahuje, upravuje a přehrává. Telefon z PC dostane kopii toho, co vyberete, a přehrává ji bez internetu.
-t-913e4a01 = PC hledá, stahuje, upravuje a přehrává. Telefon z PC dostane kopii toho, co vyberete, a přehrává ji bez internetu.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek je odpojený. Připoj ho, ať můžeš hledat.
@@ -5580,10 +5544,6 @@ t-fba5769f = Telefon mimo domov
 # tr: Telefon dokončil synchronizaci.
 t-5cb4ba1f = Telefon dokončil synchronizaci.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: Telefon se snaží mluvit s PC přímo. Když to síť nedovolí, použije pomalejší cestu a velká hudba čeká na přímé spojení.
-t-75da4e11 = Telefon se snaží mluvit s PC přímo. Když to síť nedovolí, použije pomalejší cestu a velká hudba čeká na přímé spojení.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: Název vašeho účtu je veřejný a ostatní vidí jen složky, které sdílíte.
 t-876219cb = Název vašeho účtu je veřejný a ostatní vidí jen složky, které sdílíte.
@@ -5591,10 +5551,6 @@ t-876219cb = Název vašeho účtu je veřejný a ostatní vidí jen složky, kt
 # pt: O que a Esteira faz
 # tr: Co dělá Pipeline
 t-ec81ed7a = Co dělá Pipeline
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: Co už se dostalo do telefonu, hraje kdekoli, bez internetu.
-t-777a71f8 = Co už se dostalo do telefonu, hraje kdekoli, bez internetu.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Co jste přinesli ze Spotify, už je tady.
@@ -5611,10 +5567,6 @@ t-ff18263a = Server vstup přijal, ale účet nepotvrdil: vyhledávání může 
 # pt: Os botões na barra de baixo
 # tr: Tlačítka na spodní liště
 t-e7fffd3f = Tlačítka na spodní liště
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: Abyste mohli vyžádat nebo přijmout hudbu mimo domov, PC musí být zapnuté s otevřeným Audiophile.
-t-59c589d8 = Abyste mohli vyžádat nebo přijmout hudbu mimo domov, PC musí být zapnuté s otevřeným Audiophile.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Spárováno. Teď v telefonu klepněte na Synchronizovat teď.
@@ -6349,10 +6301,6 @@ t-ae3f303f = NEJDŘÍV INTERPRETI
 # tr: Ještě se nepřipojilo
 t-d0f67a4b = Ještě se nepřipojilo
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: Možnosti se sčítají a můžeš je změnit i z telefonu. S limitem přijdou nejdřív skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
-t-ceb700c2 = Možnosti se sčítají a můžeš je změnit i z telefonu. S limitem přijdou nejdřív skladby po jedné, pak zbytek vybraný ručně, nejpřehrávanější a nakonec to, co zbude.
-
 # pt: Cancelar
 # tr: Zrušit
 t-ea3d2b54 = Zrušit
@@ -6376,10 +6324,6 @@ t-d91b964d = Ovládat přehrávač
 # pt: Copiar link
 # tr: Kopírovat odkaz
 t-596718e9 = Kopírovat odkaz
-
-# pt: Curtidas
-# tr: Lajky
-t-ab5d87da = Lajky
 
 # pt: Desligada
 # tr: Vypnuto
@@ -6429,10 +6373,6 @@ t-a2b99f7e = Změnit
 # tr: SKLADBY Z PLAYLISTŮ
 t-98066a0d = SKLADBY Z PLAYLISTŮ
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: NEJPŘEHRÁVANĚJŠÍ SKLADBY
-t-8485b9db = NEJPŘEHRÁVANĚJŠÍ SKLADBY
-
 # pt: MÚSICAS UMA A UMA
 # tr: SKLADBY PO JEDNÉ
 t-32312bc5 = SKLADBY PO JEDNÉ
@@ -6461,10 +6401,6 @@ t-bd89126b = Nový kód
 # tr: Ne
 t-dffa0840 = Ne
 
-# pt: O QUE VAI
-# tr: CO JDE
-t-ce83c8ff = CO JDE
-
 # pt: O canal dos aparelhos está desligado
 # tr: Kanál zařízení je vypnutý
 t-04ee9f7e = Kanál zařízení je vypnutý
@@ -6472,10 +6408,6 @@ t-04ee9f7e = Kanál zařízení je vypnutý
 # pt: O que foi pedido pelo celular
 # tr: Co bylo vyžádáno z telefonu
 t-f54694c2 = Co bylo vyžádáno z telefonu
-
-# pt: O que vai para {nome}
-# tr: Co jde do: {nome}
-t-553277ce = Co jde do: { $nome }
 
 # pt: Ou digite o código · {a0}
 # tr: Nebo zadejte kód · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = Jména, která obsahují oddělovač, ale jde o jednoho interpreta 
 # tr: Poznámky
 t-f7e6fb46 = Poznámky
 
+# pt: Nunca
+# tr: Nikdy
+t-d8464a9a = Nikdy
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nikdy nenechá špičku překročit maximum, ani s předzesílením
 t-027fee1d = Nikdy nenechá špičku překročit maximum, ani s předzesílením
@@ -8416,10 +8352,6 @@ t-90b472e2 = Simulovat
 # pt: Simulação
 # tr: Simulace
 t-9b7c6c61 = Simulace
-
-# pt: Sincronização
-# tr: Synchronizace
-t-921efe2e = Synchronizace
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: Nenápadné zvonky na Soulseeku a v Komunitě, jen když hudba nehraje
@@ -9389,10 +9321,6 @@ t-f5d5f602 = Zpětná vazba
 # tr: Potom zůstane v horní nabídce pod Nápovědou.
 t-7de973fa = Potom zůstane v horní nabídce pod Nápovědou.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: Později zkuste odpojit Wi-Fi a synchronizovat z telefonu. Výsledek se zobrazí tam, v návodu aplikace.
-t-793a5d62 = Později zkuste odpojit Wi-Fi a synchronizovat z telefonu. Výsledek se zobrazí tam, v návodu aplikace.
-
 # pt: Dúvidas rápidas
 # tr: Rychlé otázky
 t-61536cb8 = Rychlé otázky
@@ -9413,10 +9341,6 @@ t-904f0a12 = Hotovo
 # tr: Přenést do telefonu
 t-878ce430 = Přenést do telefonu
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: V telefonu v „Co přijímám z PC“ vyberete, co přijde: všechno, nebo jen některé interprety a playlisty.
-t-53eacf6a = V telefonu v „Co přijímám z PC“ vyberete, co přijde: všechno, nebo jen některé interprety a playlisty.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nespárovali jste? Nechte obě zařízení ve stejné Wi-Fi, s otevřenou aplikací na obou, a vygenerujte nový kód.
 t-f70f89b0 = Nespárovali jste? Nechte obě zařízení ve stejné Wi-Fi, s otevřenou aplikací na obou, a vygenerujte nový kód.
@@ -9428,10 +9352,6 @@ t-f8614a86 = Zaseklo se to? Možná člověk vypnul počítač. Zkuste jiný vý
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Soubor se neobjevil? Přetáhněte ho na obrazovku Spotify.
 t-09d90ccc = Soubor se neobjevil? Přetáhněte ho na obrazovku Spotify.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: Telefon dostává vaši hudbu a přehrává ji bez internetu.
-t-862ac8c3 = Telefon dostává vaši hudbu a přehrává ji bez internetu.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: Návod vás provede od prvního hledání až po hudbu v telefonu.
@@ -11608,10 +11528,6 @@ t-bff69567 = V jednom souboru na osobu ve složce s daty (formát Nicotine+)
 # pt: Num arquivo por sala
 # tr: V jednom souboru na místnost
 t-03001780 = V jednom souboru na místnost
-
-# pt: Nunca
-# tr: Nikdy
-t-d8464a9a = Nikdy
 
 # pt: Não baixar certos arquivos
 # tr: Nestahovat určité soubory

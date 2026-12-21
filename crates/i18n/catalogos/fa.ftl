@@ -40,6 +40,10 @@ t-a4b09184 = مجموعهٔ کامپیوتر همین حالا در حال تغ�
 # tr: کامپیوتر پاسخ نداد
 t-6609c6df = کامپیوتر پاسخ نداد
 
+# pt: Tirar {n} do celular?
+# tr: {n} از گوشی حذف شود؟
+t-cfca2313 = { $n } از گوشی حذف شود؟
+
 # pt: Não deu: {message}
 # tr: نشد: {message}
 t-bc1a1d3f = نشد: { $message }
@@ -455,10 +459,6 @@ t-dba5aa4b = آهنگ‌ها در کتابخانه می‌مانند؛ فقط ل
 # pt: Baixar as faixas que faltam (Soulseek)
 # tr: دانلود قطعه‌های ناقص (Soulseek)
 t-6d9ac1ec = دانلود قطعه‌های ناقص (Soulseek)
-
-# pt: Baixar versão melhor
-# tr: دانلود نسخه بهتر
-t-0697826a = دانلود نسخه بهتر
 
 # pt: Completar a discografia de {art}
 # tr: تکمیل دیسکوگرافی {art}
@@ -1748,6 +1748,10 @@ t-4726202c = بررسی و اعمال
 # tr: املا را بررسی کنید یا فیلتر را عوض کنید.
 t-5f26ab61 = املا را بررسی کنید یا فیلتر را عوض کنید.
 
+# pt: Curtidas
+# tr: پسندیده‌ها
+t-ab5d87da = پسندیده‌ها
+
 # pt: Descartar
 # tr: صرف‌نظر
 t-98568a5a = صرف‌نظر
@@ -1767,10 +1771,6 @@ t-71c76592 = و آنچه بعداً به آن اضافه شود
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: بار اول که گوشی کامپیوتر را پیدا کند خوانده می‌شود. بعد ذخیره می‌شود و حتی بدون آن هم می‌توانید انتخاب کنید.
 t-41cf2b0a = بار اول که گوشی کامپیوتر را پیدا کند خوانده می‌شود. بعد ذخیره می‌شود و حتی بدون آن هم می‌توانید انتخاب کنید.
-
-# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
-t-da36909c = اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
 
 # pt: Escolha aplicada
 # tr: انتخاب اعمال شد
@@ -1868,10 +1868,6 @@ t-1e1c83ae = علامت زدن همه
 # tr: علامت زدن «{x}»
 t-d0b1dffd = علامت زدن «{ $x }»
 
-# pt: Músicas mais tocadas
-# tr: پرپخش‌ترین آهنگ‌ها
-t-f9df7cbb = پرپخش‌ترین آهنگ‌ها
-
 # pt: Músicas uma a uma
 # tr: آهنگ‌ها یکی‌یکی
 t-fa5e5065 = آهنگ‌ها یکی‌یکی
@@ -1891,10 +1887,6 @@ t-483c1124 = چیز تازه‌ای نمی‌رسد و آنچه از قبل در
 # pt: Nada: já está tudo aqui
 # tr: هیچ: همه‌چیز از قبل اینجاست
 t-f8339cdb = هیچ: همه‌چیز از قبل اینجاست
-
-# pt: No PC e neste celular. A lista muda sozinha com o que você ouve.
-# tr: روی کامپیوتر و این گوشی. فهرست با آنچه گوش می‌دهید خودبه‌خود تغییر می‌کند.
-t-3945aecd = روی کامپیوتر و این گوشی. فهرست با آنچه گوش می‌دهید خودبه‌خود تغییر می‌کند.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: روی کامپیوتر می‌مانند و اگر دوباره انتخابشان کنید برمی‌گردند. آنچه از کامپیوتر نیامده دست‌نخورده می‌ماند.
@@ -1939,10 +1931,6 @@ t-0c0aba1e = عدد دیگر
 # pt: Para baixar
 # tr: برای دانلود
 t-33619016 = برای دانلود
-
-# pt: Quantas músicas mais tocadas?
-# tr: چند آهنگ پرپخش؟
-t-dd2e1a95 = چند آهنگ پرپخش؟
 
 # pt: Quantos álbuns mais tocados?
 # tr: چند آلبوم پرپخش؟
@@ -2180,10 +2168,6 @@ t-2b19231b = همه چیز می‌آید، تا وقتی انتخاب کنید. 
 # tr: شما روی داده‌های همراه هستید. آزمایش تقریباً هیچ مصرفی ندارد.
 t-ca55f168 = شما روی داده‌های همراه هستید. آزمایش تقریباً هیچ مصرفی ندارد.
 
-# pt: É o PC que procura e baixa a música. O celular pede por ele e recebe uma cópia.
-# tr: کامپیوتر است که موسیقی را جستجو و دانلود می‌کند. گوشی از آن می‌خواهد و یک کپی دریافت می‌کند.
-t-c9bb9f60 = کامپیوتر است که موسیقی را جستجو و دانلود می‌کند. گوشی از آن می‌خواهد و یک کپی دریافت می‌کند.
-
 # pt:  · direto
 # tr:  · مستقیم
 t-d38f89fb = {""} · مستقیم
@@ -2335,10 +2319,6 @@ t-777900bc = فقط بدون افت کیفیت
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: کمی بعد خودش دوباره تلاش می‌کند.
 t-c6c17d6d = کمی بعد خودش دوباره تلاش می‌کند.
-
-# pt: Tirar {n} do celular?
-# tr: {n} از گوشی حذف شود؟
-t-cfca2313 = { $n } از گوشی حذف شود؟
 
 # pt: Tocando no PC
 # tr: در حال پخش روی کامپیوتر
@@ -3835,14 +3815,6 @@ t-7e24d0ad = هنرمند
 # pt: artistas
 # tr: هنرمند
 t-71f4cd7a = هنرمند
-
-# pt: as curtidas
-# tr: آهنگ‌های پسندیده
-t-0c7b3b08 = آهنگ‌های پسندیده
-
-# pt: as {a0} músicas mais tocadas
-# tr: {a0} آهنگ پرپخش‌ترین
-t-abfc5e84 = { $a0 } آهنگ پرپخش‌ترین
 
 # pt: música
 # tr: آهنگ
@@ -5528,10 +5500,6 @@ t-c3603a1c = پوشهٔ { $p } را پیدا نکردم. اگر روی فلش ی
 # tr: چیزی پیدا نکردید؟ فقط نام هنرمند یا بخشی از عنوان را امتحان کنید. در Wishlist، برنامه گاهی جستجو را برای شما تکرار می‌کند.
 t-ddb02b96 = چیزی پیدا نکردید؟ فقط نام هنرمند یا بخشی از عنوان را امتحان کنید. در Wishlist، برنامه گاهی جستجو را برای شما تکرار می‌کند.
 
-# pt: Não precisa: a música já é um arquivo seu
-# tr: لازم نیست: موسیقی از قبل فایل شماست
-t-254583f4 = لازم نیست: موسیقی از قبل فایل شماست
-
 # pt: Não preciso agora
 # tr: فعلاً نه
 t-5a4239ab = فعلاً نه
@@ -5551,10 +5519,6 @@ t-340d1b3e = از Spotify استفاده نمی‌کنم
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: کشف، بخش‌هایی از موسیقی‌ای را پخش می‌کند که دارید اما به‌ندرت گوش می‌دهید.
 t-a2d0e721 = کشف، بخش‌هایی از موسیقی‌ای را پخش می‌کند که دارید اما به‌ندرت گوش می‌دهید.
-
-# pt: O PC procura, baixa, arruma e toca. O celular recebe do PC uma cópia do que você escolher e toca sem internet.
-# tr: کامپیوتر جستجو، دانلود، مرتب و پخش می‌کند. گوشی از کامپیوتر نسخه‌ای از آنچه انتخاب می‌کنید می‌گیرد و بدون اینترنت پخش می‌کند.
-t-913e4a01 = کامپیوتر جستجو، دانلود، مرتب و پخش می‌کند. گوشی از کامپیوتر نسخه‌ای از آنچه انتخاب می‌کنید می‌گیرد و بدون اینترنت پخش می‌کند.
 
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek قطع است. وصلش کن تا بتوانی جستجو کنی.
@@ -5580,10 +5544,6 @@ t-fba5769f = گوشی خارج از خانه
 # tr: گوشی همگام‌سازی را تمام کرد.
 t-5cb4ba1f = گوشی همگام‌سازی را تمام کرد.
 
-# pt: O celular tenta falar direto com o PC. Quando a rede não deixa, usa um caminho mais lento, e a música grande espera o caminho direto.
-# tr: گوشی سعی می‌کند مستقیم با کامپیوتر صحبت کند. وقتی شبکه اجازه نمی‌دهد، از مسیر کندتری می‌رود و موسیقی حجیم منتظر اتصال مستقیم می‌ماند.
-t-75da4e11 = گوشی سعی می‌کند مستقیم با کامپیوتر صحبت کند. وقتی شبکه اجازه نمی‌دهد، از مسیر کندتری می‌رود و موسیقی حجیم منتظر اتصال مستقیم می‌ماند.
-
 # pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
 # tr: نام حساب شما عمومی است و دیگران فقط پوشه‌هایی را می‌بینند که به اشتراک می‌گذارید.
 t-876219cb = نام حساب شما عمومی است و دیگران فقط پوشه‌هایی را می‌بینند که به اشتراک می‌گذارید.
@@ -5591,10 +5551,6 @@ t-876219cb = نام حساب شما عمومی است و دیگران فقط پ�
 # pt: O que a Esteira faz
 # tr: خط پردازش چه کاری انجام می‌دهد
 t-ec81ed7a = خط پردازش چه کاری انجام می‌دهد
-
-# pt: O que já foi para o celular toca em qualquer lugar, sem internet.
-# tr: آنچه از قبل به گوشی رفته، همه جا و بدون اینترنت پخش می‌شود.
-t-777a71f8 = آنچه از قبل به گوشی رفته، همه جا و بدون اینترنت پخش می‌شود.
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: آنچه از Spotify آورده‌اید از قبل اینجاست.
@@ -5611,10 +5567,6 @@ t-ff18263a = سرور ورودی را پذیرفت اما حساب را تأیی
 # pt: Os botões na barra de baixo
 # tr: دکمه‌های نوار پایین
 t-e7fffd3f = دکمه‌های نوار پایین
-
-# pt: Para pedir ou receber música longe de casa, o PC precisa estar ligado, com o Audiophile aberto.
-# tr: برای درخواست یا دریافت موسیقی دور از خانه، کامپیوتر باید روشن و Audiophile باز باشد.
-t-59c589d8 = برای درخواست یا دریافت موسیقی دور از خانه، کامپیوتر باید روشن و Audiophile باز باشد.
 
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: جفت شد. حالا روی گوشی، روی همگام‌سازی اکنون ضربه بزنید.
@@ -6349,10 +6301,6 @@ t-ae3f303f = هنرمندان اول
 # tr: هنوز وصل نشده
 t-d0f67a4b = هنوز وصل نشده
 
-# pt: As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar.
-# tr: گزینه‌ها با هم جمع می‌شوند و از گوشی هم می‌توانید عوضشان کنید. با محدودیت، اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
-t-ceb700c2 = گزینه‌ها با هم جمع می‌شوند و از گوشی هم می‌توانید عوضشان کنید. با محدودیت، اول آهنگ‌ها یکی‌یکی می‌آیند، بعد بقیهٔ انتخاب‌شده با دست، پرپخش‌ترین‌ها و در آخر آنچه بماند.
-
 # pt: Cancelar
 # tr: لغو
 t-ea3d2b54 = لغو
@@ -6376,10 +6324,6 @@ t-d91b964d = کنترل پخش‌کننده
 # pt: Copiar link
 # tr: کپی پیوند
 t-596718e9 = کپی پیوند
-
-# pt: Curtidas
-# tr: پسندیده‌ها
-t-ab5d87da = پسندیده‌ها
 
 # pt: Desligada
 # tr: خاموش
@@ -6429,10 +6373,6 @@ t-a2b99f7e = تغییر
 # tr: آهنگ‌های لیست پخش
 t-98066a0d = آهنگ‌های لیست پخش
 
-# pt: MÚSICAS MAIS TOCADAS
-# tr: آهنگ‌های پرپخش‌ترین
-t-8485b9db = آهنگ‌های پرپخش‌ترین
-
 # pt: MÚSICAS UMA A UMA
 # tr: آهنگ‌ها یکی‌یکی
 t-32312bc5 = آهنگ‌ها یکی‌یکی
@@ -6461,10 +6401,6 @@ t-bd89126b = کد جدید
 # tr: خیر
 t-dffa0840 = خیر
 
-# pt: O QUE VAI
-# tr: چه چیزی می‌رود
-t-ce83c8ff = چه چیزی می‌رود
-
 # pt: O canal dos aparelhos está desligado
 # tr: کانال دستگاه‌ها خاموش است
 t-04ee9f7e = کانال دستگاه‌ها خاموش است
@@ -6472,10 +6408,6 @@ t-04ee9f7e = کانال دستگاه‌ها خاموش است
 # pt: O que foi pedido pelo celular
 # tr: آنچه از گوشی خواسته شده
 t-f54694c2 = آنچه از گوشی خواسته شده
-
-# pt: O que vai para {nome}
-# tr: آنچه به {nome} می‌رود
-t-553277ce = آنچه به { $nome } می‌رود
 
 # pt: Ou digite o código · {a0}
 # tr: یا کد را وارد کنید · {a0}
@@ -8013,6 +7945,10 @@ t-c286c4a1 = نام‌هایی که جداکننده دارند اما یک هن
 # tr: یادداشت‌ها
 t-f7e6fb46 = یادداشت‌ها
 
+# pt: Nunca
+# tr: هرگز
+t-d8464a9a = هرگز
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: اجازه نمی‌دهد اوج صدا از حداکثر بگذرد، حتی با پیش‌تقویت
 t-027fee1d = اجازه نمی‌دهد اوج صدا از حداکثر بگذرد، حتی با پیش‌تقویت
@@ -8416,10 +8352,6 @@ t-90b472e2 = شبیه‌سازی
 # pt: Simulação
 # tr: شبیه‌سازی
 t-9b7c6c61 = شبیه‌سازی
-
-# pt: Sincronização
-# tr: همگام‌سازی
-t-921efe2e = همگام‌سازی
 
 # pt: Sinos discretos no Soulseek e na Comunidade, só com a música parada
 # tr: زنگوله‌های ملایم در Soulseek و انجمن، فقط وقتی موسیقی متوقف است
@@ -9389,10 +9321,6 @@ t-f5d5f602 = بازخورد
 # tr: بعد از آن در منوی بالا، زیر راهنما می‌ماند.
 t-7de973fa = بعد از آن در منوی بالا، زیر راهنما می‌ماند.
 
-# pt: Depois, experimente sair do Wi-Fi e sincronizar pelo celular. O resultado aparece lá, no tutorial do app.
-# tr: بعداً امتحان کنید Wi-Fi را قطع کنید و از گوشی همگام‌سازی کنید. نتیجه در آنجا، در آموزش برنامه نشان داده می‌شود.
-t-793a5d62 = بعداً امتحان کنید Wi-Fi را قطع کنید و از گوشی همگام‌سازی کنید. نتیجه در آنجا، در آموزش برنامه نشان داده می‌شود.
-
 # pt: Dúvidas rápidas
 # tr: سؤالات سریع
 t-61536cb8 = سؤالات سریع
@@ -9413,10 +9341,6 @@ t-904f0a12 = انجام شد
 # tr: انتقال به گوشی
 t-878ce430 = انتقال به گوشی
 
-# pt: No celular, em "O que recebo do PC", você escolhe o que vai: tudo, ou só alguns artistas e playlists.
-# tr: در گوشی، زیر «آنچه از کامپیوتر دریافت می‌کنم»، انتخاب می‌کنید چه چیزی بیاید: همه، یا فقط چند هنرمند و پلی‌لیست.
-t-53eacf6a = در گوشی، زیر «آنچه از کامپیوتر دریافت می‌کنم»، انتخاب می‌کنید چه چیزی بیاید: همه، یا فقط چند هنرمند و پلی‌لیست.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: جفت نکرده‌اید؟ هر دو را در یک Wi-Fi نگه دارید، با برنامه باز روی هر دو، و یک کد جدید بسازید.
 t-f70f89b0 = جفت نکرده‌اید؟ هر دو را در یک Wi-Fi نگه دارید، با برنامه باز روی هر دو، و یک کد جدید بسازید.
@@ -9428,10 +9352,6 @@ t-f8614a86 = گیر کرده‌اید؟ شاید فرد کامپیوترش را 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: فایل ظاهر نشد؟ آن را روی صفحه Spotify بکشید و رها کنید.
 t-09d90ccc = فایل ظاهر نشد؟ آن را روی صفحه Spotify بکشید و رها کنید.
-
-# pt: O celular recebe as suas músicas e toca sem internet.
-# tr: گوشی موسیقی شما را می‌گیرد و بدون اینترنت پخش می‌کند.
-t-862ac8c3 = گوشی موسیقی شما را می‌گیرد و بدون اینترنت پخش می‌کند.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: آموزش شما را از اولین جستجو تا موسیقی روی گوشی می‌برد.
@@ -11608,10 +11528,6 @@ t-bff69567 = در یک فایل برای هر نفر، در پوشه داده‌
 # pt: Num arquivo por sala
 # tr: در یک فایل برای هر اتاق
 t-03001780 = در یک فایل برای هر اتاق
-
-# pt: Nunca
-# tr: هرگز
-t-d8464a9a = هرگز
 
 # pt: Não baixar certos arquivos
 # tr: دانلود نکردن برخی فایل‌ها
