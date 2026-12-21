@@ -3873,7 +3873,22 @@ impl Casca {
                 cx,
             ));
         }
+        let ffmpeg = self.linha_cfg(
+            "cfg_est_ffmpeg",
+            "audio-lines",
+            "ffmpeg",
+            if core_pipeline::ffmpeg::achar().is_some() {
+                tr!("Encontrado: o app também confere e converte APE, WMA e DSD")
+            } else {
+                tr!("Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app")
+            },
+            None,
+            None,
+            v,
+            cx,
+        );
         let conferir = vec![
+            ffmpeg,
             self.op_cfg(
                 "cfg_est_verificar",
                 "shield-check",

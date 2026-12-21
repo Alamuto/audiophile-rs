@@ -8650,6 +8650,10 @@ t-3191ad89 = In { $pasta } · uninstall from Windows, in Installed apps; your da
 # tr: Below the artist
 t-d8a4330b = Below the artist
 
+# pt: Encontrado: o app também confere e converte APE, WMA e DSD
+# tr: Found: the app can also check and convert APE, WMA and DSD
+t-fc9d55e3 = Found: the app can also check and convert APE, WMA and DSD
+
 # pt: Enquanto a esteira trabalha, o Windows não suspende
 # tr: While the pipeline works, Windows doesn't sleep
 t-02b501eb = While the pipeline works, Windows doesn't sleep
@@ -9385,6 +9389,10 @@ t-170f5a98 = RATING in FLAC and Ogg, POPM in MP3 and WAV. The audio doesn't chan
 # pt: Recebidos
 # tr: Incoming
 t-f26f4d79 = Incoming
+
+# pt: Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app
+# tr: Recommended for APE, WMA and DSD. In a terminal: winget install Gyan.FFmpeg, then reopen the app
+t-c4056831 = Recommended for APE, WMA and DSD. In a terminal: winget install Gyan.FFmpeg, then reopen the app
 
 # pt: Recomprimir o que já tem perdas
 # tr: Re-encode what's already lossy
