@@ -10,6 +10,7 @@
 - O Soulseek compartilha só as músicas e o que acompanha o disco: letras, capas e scans, encarte, .cue, .log, .nfo, playlists e conferências (.md5, .sfv, .ffp, .accurip). Antes saía qualquer arquivo da pasta. Um PDF, foto ou texto solto na raiz, ou numa pasta sem música, não aparece para ninguém nem pode ser pedido. Nada muda no seu disco.
 - Trazer do Spotify aceita também um .csv solto do Exportify em Downloads e diz com clareza qual arquivo serve.
 - Uma pasta da coleção para tudo: a biblioteca lê dela, o que você baixa chega nela já organizado e o Soulseek a compartilha. O que está baixando e as cópias para o celular ficam em pastas internas do app. Quem já usava pastas separadas vê em Configurações › Coleção o que mudaria e junta com um clique, com "Desfazer". Nenhum arquivo é movido, e quem não juntar continua como antes.
+- Miniplayer: ao arrastar, o painel dos botões anda colado na capa, sem ficar para trás.
 
 ## English
 
@@ -21,3 +22,4 @@
 - Soulseek shares only the music and what comes with the album: lyrics, covers and scans, booklet, .cue, .log, .nfo, playlists and checksums (.md5, .sfv, .ffp, .accurip). Before, any file in the folder went out. A PDF, photo or text loose at the top of the folder, or in a folder without music, is not shown to anyone and cannot be requested. Nothing changes on your disk.
 - Bring from Spotify also accepts a loose .csv from Exportify in Downloads, and says clearly which file works.
 - One collection folder for everything: the library reads it, what you download lands there already organized, and Soulseek shares it. Downloads in progress and the copies for the phone live in the app's internal folders. If you used separate folders, Settings › Collection shows what would change and merges them in one click, with "Undo". No file is moved, and if you don't merge, everything keeps working as before.
+- Miniplayer: when you drag it, the button panel moves together with the cover instead of trailing behind.

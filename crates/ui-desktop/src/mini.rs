@@ -151,6 +151,25 @@ fn encaixar_em(lado: LadoGaveta, mini: Ret, area: Ret, (l, a): (i32, i32), aba: 
     }
 }
 
+/// A gaveta presa ao mini: com isto o lugar dela sai só de onde o mini está, a cada movimento dele.
+#[derive(Clone, Copy, Debug, PartialEq)]
+#[cfg_attr(not(windows), allow(dead_code))]
+pub struct Presa {
+    pub lado: LadoGaveta,
+    pub gaveta: (i32, i32),
+    pub aba: i32,
+    /// 0: toda atrás do mini; 1: toda à vista
+    pub quanto: f32,
+}
+
+#[cfg_attr(not(windows), allow(dead_code))]
+impl Presa {
+    pub fn lugar(&self, mini: Ret, area: Ret) -> Ret {
+        let e = encaixar_em(self.lado, mini, area, self.gaveta, self.aba);
+        e.fechada.ate(e.aberta, self.quanto)
+    }
+}
+
 /// O mini com outro tamanho (a troca de formato): o canto mais perto da borda da tela fica no lugar.
 pub fn ancorar(velho: Ret, (l, a): (i32, i32), area: Ret) -> Ret {
     let esquerda = velho.x + velho.l / 2 < area.x + area.l / 2;
@@ -424,6 +443,7 @@ fn abrir_gaveta(casca: &Entity<Casca>, cx: &mut App) {
         .update(cx, |_, w, _| crate::integracao::hwnd_de(w))
         .unwrap_or_default();
     sistema::sem_ativar(hwnd);
+    sistema::prender_gaveta(dono);
     casca.update(cx, |me, cx| {
         let Some(g) = me.mini_gaveta.as_mut().filter(|g| g.hwnd_mini == dono) else {
             return;
@@ -579,12 +599,21 @@ impl Casca {
         segue
     }
 
-    /// Põe a janela da gaveta onde a mola está, logo atrás do mini.
+    /// Põe a janela da gaveta onde a mola está, logo atrás do mini. Dali em diante ela anda junto com ele
+    /// sozinha (`sistema::por_gaveta`).
     pub(crate) fn mini_por_gaveta(&self) {
         let Some(g) = &self.mini_gaveta else { return };
-        let f = g.mola.pos.clamp(0.0, 1.0);
-        let r = g.encaixe.fechada.ate(g.encaixe.aberta, f);
-        sistema::posicionar(g.hwnd, g.hwnd_mini, r, f > 0.0);
+        if g.hwnd == 0 {
+            return;
+        }
+        let (gaveta, aba) = self.mini_medidas_gaveta(g.escala);
+        let presa = Presa {
+            lado: g.lado(),
+            gaveta,
+            aba,
+            quanto: g.mola.pos.clamp(0.0, 1.0),
+        };
+        sistema::por_gaveta(g.hwnd_mini, g.hwnd, presa);
     }
 
     /// Fora do Windows: a janela da gaveta existe só enquanto aberta.
@@ -695,6 +724,26 @@ mod testes {
         // numa tela em que nada cabe, ainda assim dentro dela
         let toco = Ret::entre(0, 0, 300, 300);
         assert!(contem(toco, encaixar(mini(6, 6), toco, GAVETA, 12).aberta));
+    }
+
+    #[test]
+    fn presa_a_gaveta_anda_o_mesmo_que_o_mini() {
+        for lado in [Cima, Baixo, Esquerda, Direita] {
+            for quanto in [0.0, 0.35, 0.56, 1.0] {
+                let p = Presa {
+                    lado,
+                    gaveta: GAVETA,
+                    aba: 12,
+                    quanto,
+                };
+                let ini = p.lugar(mini(500, 300), TELA);
+                // um arrasto rápido, de saltos grandes e desiguais, longe das bordas
+                for (dx, dy) in [(1, 0), (130, -40), (-77, 211), (600, 90)] {
+                    let r = p.lugar(mini(500 + dx, 300 + dy), TELA);
+                    assert_eq!((r.x - ini.x, r.y - ini.y), (dx, dy), "{lado:?} {quanto}");
+                }
+            }
+        }
     }
 
     #[test]

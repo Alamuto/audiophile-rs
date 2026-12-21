@@ -404,42 +404,191 @@ pub fn area_util(_: isize) -> Option<crate::mini::Ret> {
 /// Nunca rouba o foco.
 #[cfg(windows)]
 pub fn posicionar(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: bool) {
+    if hwnd != 0 {
+        na_janela(move || posicionar_ja(hwnd, atras_de, r, visivel));
+    }
+}
+
+/// O mesmo, nesta linha de execução: só de fora de uma atualização do GPUI (ver [`na_janela`]).
+#[cfg(windows)]
+fn posicionar_ja(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: bool) {
     use windows::Win32::Foundation::{HWND, RECT};
     use windows::Win32::UI::WindowsAndMessaging::{
         GetWindowRect, IsWindowVisible, SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOZORDER,
         SWP_SHOWWINDOW, SetWindowPos,
     };
-    if hwnd == 0 {
-        return;
-    }
-    na_janela(move || {
-        // SAFETY: uma janela que já fechou só faz a chamada falhar
-        unsafe {
-            let h = HWND(hwnd as *mut _);
-            let estreia = visivel && !IsWindowVisible(h).as_bool();
-            let mut f = SWP_NOACTIVATE | SWP_NOOWNERZORDER;
-            f |= if visivel { SWP_SHOWWINDOW } else { SWP_HIDEWINDOW };
-            if atras_de == 0 {
-                f |= SWP_NOZORDER;
-            }
-            let depois = (atras_de != 0).then_some(HWND(atras_de as *mut _));
-            // ao aparecer, o GPUI repõe o lugar em que a janela nasceu: a segunda chamada tem a última palavra
-            for _ in 0..=usize::from(estreia) {
-                // as bordas invisíveis somam por fora
-                let mut j = RECT::default();
-                let Some(c) = ret_janela(hwnd).filter(|_| GetWindowRect(h, &raw mut j).is_ok()) else {
-                    return;
-                };
-                let (x, y) = (r.x - (c.x - j.left), r.y - (c.y - j.top));
-                let (l, a) = (r.l + (j.right - j.left - c.l), r.a + (j.bottom - j.top - c.a));
-                let _ = SetWindowPos(h, depois, x, y, l, a, f);
-            }
+    // SAFETY: uma janela que já fechou só faz a chamada falhar
+    unsafe {
+        let h = HWND(hwnd as *mut _);
+        let estreia = visivel && !IsWindowVisible(h).as_bool();
+        let mut f = SWP_NOACTIVATE | SWP_NOOWNERZORDER;
+        f |= if visivel { SWP_SHOWWINDOW } else { SWP_HIDEWINDOW };
+        if atras_de == 0 {
+            f |= SWP_NOZORDER;
         }
-    });
+        let depois = (atras_de != 0).then_some(HWND(atras_de as *mut _));
+        // ao aparecer, o GPUI repõe o lugar em que a janela nasceu: a segunda chamada tem a última palavra
+        for _ in 0..=usize::from(estreia) {
+            // as bordas invisíveis somam por fora
+            let mut j = RECT::default();
+            let Some(c) = ret_janela(hwnd).filter(|_| GetWindowRect(h, &raw mut j).is_ok()) else {
+                return;
+            };
+            let (x, y) = (r.x - (c.x - j.left), r.y - (c.y - j.top));
+            let (l, a) = (r.l + (j.right - j.left - c.l), r.a + (j.bottom - j.top - c.a));
+            let _ = SetWindowPos(h, depois, x, y, l, a, f);
+        }
+    }
 }
 
 #[cfg(not(windows))]
 pub fn posicionar(_: isize, _: isize, _: crate::mini::Ret, _: bool) {}
+
+/// A gaveta do miniplayer presa ao mini: quem a põe no lugar é a mensagem do Windows que move o mini, na
+/// mesma chamada, e não outra linha de execução nem um quadro seguinte (ela ficava um passo atrás no arrasto).
+#[cfg(windows)]
+mod preso {
+    use std::cell::Cell;
+
+    use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
+    use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass};
+    use windows::Win32::UI::WindowsAndMessaging::{
+        BeginDeferWindowPos, DeferWindowPos, EndDeferWindowPos, GetWindowRect, PostMessageW, SWP_NOACTIVATE,
+        SWP_NOMOVE, SWP_NOOWNERZORDER, SWP_NOSIZE, SWP_NOZORDER, WINDOWPOS, WM_APP, WM_NCDESTROY, WM_WINDOWPOSCHANGED,
+        WM_WINDOWPOSCHANGING,
+    };
+
+    use crate::mini::{Presa, Ret};
+
+    const ID: usize = 0xA0D2;
+    /// "refaça o lugar da gaveta": postada, para rodar fora da atualização do GPUI que a pediu
+    const MSG_REFAZER: u32 = WM_APP + 0x51;
+
+    thread_local! {
+        /// (mini, gaveta, onde ela fica). Só a linha da interface usa.
+        static PRESA: Cell<Option<(isize, isize, Presa)>> = const { Cell::new(None) };
+        /// dentro de [`mover_juntas`]
+        static JUNTAS: Cell<bool> = const { Cell::new(false) };
+    }
+
+    pub fn prender(mini: isize) {
+        // SAFETY: subclasse na linha de execução dona da janela (a da interface)
+        unsafe {
+            let _ = SetWindowSubclass(HWND(mini as *mut _), Some(subclasse), ID, 0);
+        }
+    }
+
+    pub fn por(mini: isize, gaveta: isize, presa: Presa) {
+        PRESA.set(Some((mini, gaveta, presa)));
+        // SAFETY: uma janela que já fechou só faz a chamada falhar
+        unsafe {
+            let _ = PostMessageW(Some(HWND(mini as *mut _)), MSG_REFAZER, WPARAM(0), LPARAM(0));
+        }
+    }
+
+    fn refazer(mini: isize, so_se_visivel: bool) {
+        let Some((_, gaveta, p)) = PRESA.get().filter(|p| p.0 == mini) else {
+            return;
+        };
+        if so_se_visivel && p.quanto <= 0.0 {
+            return;
+        }
+        if let (Some(m), Some(area)) = (super::ret_janela(mini), super::area_util(mini)) {
+            super::posicionar_ja(gaveta, mini, p.lugar(m, area), p.quanto > 0.0);
+        }
+    }
+
+    /// O mini vai andar, com a gaveta à vista: as duas janelas mudam de lugar numa chamada só, para o
+    /// Windows nunca compor um quadro com uma no lugar novo e a outra no velho. Devolve se moveu.
+    fn mover_juntas(hwnd: HWND, w: &WINDOWPOS) -> bool {
+        let h = hwnd.0 as isize;
+        let Some((_, gaveta, p)) = PRESA.get().filter(|p| p.2.quanto > 0.0) else {
+            return false;
+        };
+        if w.flags & (SWP_NOMOVE | SWP_NOSIZE) != SWP_NOSIZE {
+            return false;
+        }
+        let gav = HWND(gaveta as *mut _);
+        let (mut jm, mut jg) = (RECT::default(), RECT::default());
+        let (Some(m), Some(area), Some(g)) = (super::ret_janela(h), super::area_util(h), super::ret_janela(gaveta))
+        else {
+            return false;
+        };
+        // SAFETY: janelas do próprio programa; as que já fecharam só fazem a chamada falhar
+        unsafe {
+            if GetWindowRect(hwnd, &raw mut jm).is_err()
+                || GetWindowRect(gav, &raw mut jg).is_err()
+                || (jm.left, jm.top) == (w.x, w.y)
+            {
+                return false;
+            }
+            let novo = Ret {
+                x: m.x + w.x - jm.left,
+                y: m.y + w.y - jm.top,
+                ..m
+            };
+            let r = p.lugar(novo, area);
+            let f = SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_NOOWNERZORDER;
+            JUNTAS.set(true);
+            let feito = BeginDeferWindowPos(2)
+                .and_then(|d| DeferWindowPos(d, hwnd, None, w.x, w.y, 0, 0, f))
+                .and_then(|d| DeferWindowPos(d, gav, None, r.x - g.x + jg.left, r.y - g.y + jg.top, 0, 0, f))
+                .and_then(|d| EndDeferWindowPos(d));
+            JUNTAS.set(false);
+            feito.is_ok()
+        }
+    }
+
+    unsafe extern "system" fn subclasse(
+        hwnd: HWND,
+        msg: u32,
+        wp: WPARAM,
+        lp: LPARAM,
+        _id: usize,
+        _dados: usize,
+    ) -> LRESULT {
+        let h = hwnd.0 as isize;
+        let e_mini = PRESA.get().is_some_and(|p| p.0 == h);
+        match msg {
+            MSG_REFAZER => {
+                refazer(h, false);
+                return LRESULT(0);
+            }
+            WM_WINDOWPOSCHANGING if e_mini && !JUNTAS.get() => {
+                // SAFETY: nesta mensagem o parâmetro aponta para um WINDOWPOS, que pode ser mudado
+                let w = unsafe { &mut *(lp.0 as *mut WINDOWPOS) };
+                if mover_juntas(hwnd, w) {
+                    w.flags |= SWP_NOMOVE;
+                }
+            }
+            WM_WINDOWPOSCHANGED if e_mini && !JUNTAS.get() => {
+                // SAFETY: nesta mensagem o parâmetro aponta para um WINDOWPOS
+                let f = unsafe { &*(lp.0 as *const WINDOWPOS) }.flags;
+                let nada = SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER;
+                if f & nada != nada {
+                    refazer(h, true);
+                }
+            }
+            // SAFETY: a janela está acabando; a subclasse sai junto
+            WM_NCDESTROY => unsafe {
+                let _ = RemoveWindowSubclass(hwnd, Some(subclasse), ID);
+                if PRESA.get().is_some_and(|p| p.0 == h) {
+                    PRESA.set(None);
+                }
+            },
+            _ => {}
+        }
+        // SAFETY: o resto segue o caminho normal da janela
+        unsafe { DefSubclassProc(hwnd, msg, wp, lp) }
+    }
+}
+#[cfg(windows)]
+pub use preso::{por as por_gaveta, prender as prender_gaveta};
+
+#[cfg(not(windows))]
+pub fn prender_gaveta(_: isize) {}
+#[cfg(not(windows))]
+pub fn por_gaveta(_: isize, _: isize, _: crate::mini::Presa) {}
 
 /// A janela recebe cliques sem ser ativada (nem subir na pilha).
 #[cfg(windows)]
