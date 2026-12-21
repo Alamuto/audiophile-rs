@@ -3837,6 +3837,10 @@ t-883044d9 = no plugin handles this link
 # tr: the plugin took too long
 t-33c26c0f = the plugin took too long
 
+# pt: o plugin parou com um erro e não disse qual ({e})
+# tr: the plugin stopped with an error and did not say which one ({e})
+t-5511750c = the plugin stopped with an error and did not say which one ({ $e })
+
 # pt: a página tem {a0} músicas: use o link de um disco só
 # tr: the page has {a0} songs: use the link of a single album
 t-2be813b7 = the page has { $a0 } songs: use the link of a single album
@@ -6961,6 +6965,10 @@ t-792a934b = { $nome } installed
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
 t-2e99a0b2 = It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
+
+# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
+# tr: This is a playlist link. Paste the link of a song or an album.
+t-a7e0d03d = This is a playlist link. Paste the link of a song or an album.
 
 # pt: Nome ou link
 # tr: Name or link

@@ -178,6 +178,10 @@ impl Casca {
 
     /// Pede o que está num link; o que ele é se descobre já dentro do pedido.
     pub fn pedir_link(&mut self, link: &str, cx: &mut Context<Self>) {
+        if crate::procurar_ui::e_playlist(link) {
+            self.avisar(crate::procurar_ui::aviso_de_playlist(), true);
+            return;
+        }
         let link = core_meta::links::limpar(link);
         if self.esteira_pedir(link, Tipo::Album, true, cx) {
             self.avisar(tr!("Link recebido: vendo que música é"), false);

@@ -213,7 +213,11 @@ pub fn rodar(
             // as saídas fecharam: o programa acabou ou está acabando
             Err(RecvTimeoutError::Disconnected) => match filho.try_wait().map_err(falha)? {
                 Some(s) if s.success() => break,
-                Some(s) => return Err(ErroRodar::Falhou(erro.unwrap_or_else(|| s.to_string()))),
+                Some(s) => {
+                    return Err(ErroRodar::Falhou(erro.unwrap_or_else(|| {
+                        i18n::trf!("o plugin parou com um erro e não disse qual ({e})", e = s)
+                    })));
+                }
                 None => std::thread::sleep(Duration::from_millis(50)),
             },
         }

@@ -191,6 +191,11 @@ impl Casca {
                 None => return,
             },
             _ if texto.is_empty() => return,
+            Tipo::Links if e_playlist(&texto) => {
+                self.procurar.parar();
+                self.procurar.resposta = Some(Err(aviso_de_playlist().into()));
+                return;
+            }
             Tipo::Links if e_link(&texto) => Tarefa::Link(texto),
             Tipo::Links => Tarefa::OndeMais(texto),
             // um link já diz o que é: vai direto para a esteira
@@ -269,6 +274,16 @@ pub fn tem_tempo(letra: &str) -> bool {
     core_meta::letras::interpretar(letra).is_some_and(|x| x.sincronizada())
 }
 
+/// Link de playlist: os plugins de links e os pedidos cuidam de uma música ou de um álbum por vez.
+pub fn e_playlist(link: &str) -> bool {
+    let caminho = link.split(['?', '#']).next().unwrap_or(link).to_lowercase();
+    e_link(link) && caminho.split('/').skip(3).any(|p| p == "playlist" || p == "playlists")
+}
+
+pub fn aviso_de_playlist() -> &'static str {
+    tr!("Este link é de uma playlist. Cole o link de uma música ou de um álbum.")
+}
+
 /// Só as palavras, uma linha por verso.
 pub fn texto_limpo(l: &Letra) -> String {
     match l {
@@ -298,6 +313,15 @@ fn texto_da_letra(l: &Letra) -> String {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn playlist_nao_e_musica() {
+        assert!(e_playlist("https://exemplo.com/playlist/1AB?si=x"));
+        assert!(e_playlist("https://exemplo.com/playlist?list=1"));
+        assert!(!e_playlist("https://exemplo.com/watch?v=1&list=playlist"));
+        assert!(!e_playlist("https://exemplo.com/album/playlist-de-verao"));
+        assert!(!e_playlist("playlist"));
+    }
 
     #[test]
     fn a_letra_rica_aparece_so_com_as_palavras() {
