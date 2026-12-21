@@ -537,7 +537,14 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
-## Depois da 1.1.0
+## 1.1.1 publicada (20/12)
+
+Notas em `docs/NOTAS-1.1.1.md`. CI verde (ubuntu, windows, android) no commit `42fcb08`. Downloads reconferidos: zip
+`bf06e45a…f178` (assinatura confere, `--version` 1.1.1, sem caminhos locais, abre num perfil novo), apk `10761703…7d02`,
+certificado `5132e8c5…89e5`, versionCode 10101; `latest` = v1.1.1. README e guia de `audiophile-releases` atualizados.
+Falta provar: rede real do Soulseek, celular de verdade, arrasto do miniplayer com o mouse.
+
+### O que entrou na 1.1.1 (detalhes)
 
 Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas em `docs/NOTAS-1.1.1.md`):
 
