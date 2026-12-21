@@ -1005,7 +1005,7 @@ impl Casca {
                             .items_center()
                             .gap(px(8.0))
                             .text_color(v.fraco())
-                            .child(ico("loader", 14.0, v.ac()))
+                            .child(ico("loader-circle", 14.0, v.ac()))
                             .child(
                                 tipo(div(), t().tipo.caption)
                                     .font_features(tnum())
