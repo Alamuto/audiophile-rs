@@ -416,6 +416,10 @@ t-ca618224 = お気に入りの曲
 # tr: ペアリングしました。次にPCでこのスマホを許可してください。
 t-d098505c = ペアリングしました。次にPCでこのスマホを許可してください。
 
+# pt: Pareie com o PC para pedir músicas
+# tr: PCとペアリングして音楽をリクエスト
+t-c800217d = PCとペアリングして音楽をリクエスト
+
 # pt: Tocando
 # tr: 再生中
 t-d16db10b = 再生中
@@ -947,6 +951,10 @@ t-58aefb5d = 問題の報告、アイデアの共有、感想をお聞かせく�
 # pt: Cor de destaque
 # tr: アクセントカラー
 t-fb9c5a0a = アクセントカラー
+
+# pt: Cores
+# tr: カラー
+t-2e4e3917 = カラー
 
 # pt: Corta as capas que não são quadradas, em vez de mostrar inteiras
 # tr: 正方形でないジャケットを全体表示せずに切り抜きます
@@ -2452,6 +2460,10 @@ t-f32984b6 = MP3を許可
 # tr: PCで前の曲へ
 t-e1a91355 = PCで前の曲へ
 
+# pt: Artista e álbum, ou um link
+# tr: アーティストとアルバム、またはリンク
+t-59e616cc = アーティストとアルバム、またはリンク
+
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2531,6 +2543,10 @@ t-2db648dd = PCがオフ、またはオフラインです。今行ったリク�
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PCにはないファイルです。スマホのバージョンフォルダに移され、30日後に完全に削除されます。
 t-98f28c4e = PCにはないファイルです。スマホのバージョンフォルダに移され、30日後に完全に削除されます。
+
+# pt: O PC vê que música é e traz do próprio site, se ele oferecer o arquivo, ou de outra fonte.
+# tr: PCが曲を特定し、サイトがファイルを提供していればそこから、なければ別の入手元から取得します。
+t-ee3c7a80 = PCが曲を特定し、サイトがファイルを提供していればそこから、なければ別の入手元から取得します。
 
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: スマホはリクエストも同期も行わなくなります。すでに届いた音楽は残ります。
@@ -3120,6 +3136,22 @@ t-70eb465d = {""}.lrcファイル
 # tr: ファイルのタグ
 t-df019b42 = ファイルのタグ
 
+# pt: cancelado
+# tr: キャンセルしました
+t-d750dca3 = キャンセルしました
+
+# pt: este formato não guarda informações que dê para editar
+# tr: この形式には編集できる情報を保存できません
+t-24489eae = この形式には編集できる情報を保存できません
+
+# pt: este formato não guarda o ajuste de volume
+# tr: この形式には音量調整を保存できません
+t-5106d12f = この形式には音量調整を保存できません
+
+# pt: o arquivo está marcado como somente leitura
+# tr: ファイルが読み取り専用です
+t-3e7fd16b = ファイルが読み取り専用です
+
 # pt: nenhum lançamento publicado nesse endereço
 # tr: そのアドレスで公開されているリリースはありません
 t-7dcaf552 = そのアドレスで公開されているリリースはありません
@@ -3148,9 +3180,21 @@ t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 # tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
 t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: 残すほうのファイルが壊れています: {a0}
+t-63af2b14 = 残すほうのファイルが壊れています: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: ファイルがコレクションのフォルダー外にあります
+t-ef004b3c = ファイルがコレクションのフォルダー外にあります
+
 # pt: a pasta da coleção não está no lugar
 # tr: コレクションのフォルダーが正しい場所にありません
 t-f88295d7 = コレクションのフォルダーが正しい場所にありません
+
+# pt: Não deu para procurar a letra: {e}
+# tr: 歌詞を検索できませんでした: {e}
+t-7d92f0e8 = 歌詞を検索できませんでした: { $e }
 
 # pt: Abrir com
 # tr: このアプリで開く
@@ -3731,6 +3775,86 @@ t-a644312c = 起動時に自動でサインインするようになります
 # pt: sem conta configurada; entre em Soulseek › Conta
 # tr: アカウントが未設定です。Soulseek › アカウントでサインインしてください
 t-dcf833a7 = アカウントが未設定です。Soulseek › アカウントでサインインしてください
+
+# pt: escolha a pasta da coleção primeiro
+# tr: 先にコレクションのフォルダーを選んでください
+t-e8148594 = 先にコレクションのフォルダーを選んでください
+
+# pt: nenhum plugin tem esta música
+# tr: この曲を持つプラグインがありません
+t-a6508216 = この曲を持つプラグインがありません
+
+# pt: não consegui saber que música é a deste link
+# tr: このリンクの曲を特定できませんでした
+t-cf1687e1 = このリンクの曲を特定できませんでした
+
+# pt: isto não é um pacote de plugin
+# tr: プラグインのパッケージではありません
+t-0848d26d = プラグインのパッケージではありません
+
+# pt: o pacote está estragado
+# tr: パッケージが壊れています
+t-41407990 = パッケージが壊れています
+
+# pt: o pacote não tem extension.json
+# tr: パッケージに extension.json がありません
+t-d25d4406 = パッケージに extension.json がありません
+
+# pt: o pacote tem arquivos demais
+# tr: パッケージのファイル数が多すぎます
+t-a08941a7 = パッケージのファイル数が多すぎます
+
+# pt: o pacote tem um caminho que sai da pasta dele
+# tr: パッケージにフォルダー外へ出るパスがあります
+t-cac1be03 = パッケージにフォルダー外へ出るパスがあります
+
+# pt: o pacote é grande demais
+# tr: パッケージが大きすぎます
+t-28854d8a = パッケージが大きすぎます
+
+# pt: o programa do plugin não confere com a ficha (SHA-256)
+# tr: プラグインのプログラムが記載と一致しません (SHA-256)
+t-46907aac = プラグインのプログラムが記載と一致しません (SHA-256)
+
+# pt: o programa do plugin não está no pacote
+# tr: プラグインのプログラムがパッケージにありません
+t-9a0fb4d1 = プラグインのプログラムがパッケージにありません
+
+# pt: versão do pacote que o Audiophile não conhece
+# tr: Audiophileが対応していないパッケージのバージョンです
+t-340669cb = Audiophileが対応していないパッケージのバージョンです
+
+# pt: {plugin} não tem versão para este computador
+# tr: {plugin} にはこのPC用のバージョンがありません
+t-609f4f27 = { $plugin } にはこのPC用のバージョンがありません
+
+# pt: é um serviço pago: o Audiophile não baixa dele
+# tr: 有料サービスのため、Audiophileではダウンロードしません
+t-8a5c3b5f = 有料サービスのため、Audiophileではダウンロードしません
+
+# pt: nenhum plugin cuida desse link
+# tr: このリンクに対応するプラグインがありません
+t-883044d9 = このリンクに対応するプラグインがありません
+
+# pt: o plugin demorou demais
+# tr: プラグインの処理に時間がかかりすぎました
+t-33c26c0f = プラグインの処理に時間がかかりすぎました
+
+# pt: a página tem {a0} músicas: use o link de um disco só
+# tr: ページに{a0}曲あります。1枚のアルバムのリンクを使ってください
+t-2be813b7 = ページに{ $a0 }曲あります。1枚のアルバムのリンクを使ってください
+
+# pt: o site não oferece o arquivo para baixar
+# tr: サイトがファイルのダウンロードを提供していません
+t-f50fc880 = サイトがファイルのダウンロードを提供していません
+
+# pt: o site respondeu {a0}
+# tr: サイトの応答: {a0}
+t-90213e25 = サイトの応答: { $a0 }
+
+# pt: o plugin terminou sem trazer nenhum arquivo
+# tr: プラグインはファイルを取得せずに終了しました
+t-758fc84d = プラグインはファイルを取得せずに終了しました
 
 # pt: a coleção do PC mudou; recomece a lista
 # tr: PCのコレクションが変わりました。リストを最初からやり直してください
@@ -4508,6 +4632,10 @@ t-48ec29c7 = 次の曲
 # tr: モーションを減らす
 t-dc7ce27e = モーションを減らす
 
+# pt: Repetidas
+# tr: 重複
+t-834ed084 = 重複
+
 # pt: Restaurar backup das estrelas e do “amei”
 # tr: 評価とお気に入りのバックアップを復元
 t-86c96e2c = 評価とお気に入りのバックアップを復元
@@ -4575,6 +4703,10 @@ t-5b24e19a = Spotify から取り込む
 # pt: Tutorial
 # tr: チュートリアル
 t-862a694f = チュートリアル
+
+# pt: Verificador
+# tr: チェッカー
+t-aafd9c75 = チェッカー
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: WikipediaとWikimedia Commons
@@ -4748,6 +4880,10 @@ t-2d069d91 = ライブラリに固定しました
 # tr: {a0}年代
 t-9f3d16ef = { $a0 }年代
 
+# pt: Catálogo
+# tr: カタログ
+t-8f98eb48 = カタログ
+
 # pt: Chegou agora
 # tr: たった今追加
 t-ab1087c2 = たった今追加
@@ -4780,9 +4916,33 @@ t-14da8447 = すべて
 # tr: 以前は聴いていたのに、半年以上再生していない曲
 t-e36ee1d7 = 以前は聴いていたのに、半年以上再生していない曲
 
+# pt: Aviso quando sair disco novo de {nome}
+# tr: {nome} の新譜が出たらお知らせします
+t-a62f1404 = { $nome } の新譜が出たらお知らせします
+
+# pt: Copie o link de uma música ou de um álbum e tente de novo
+# tr: 曲またはアルバムのリンクをコピーして、もう一度お試しください
+t-2d471a7d = 曲またはアルバムのリンクをコピーして、もう一度お試しください
+
+# pt: Link recebido: vendo que música é
+# tr: リンクを受け取りました。曲を確認しています
+t-e21f9ed5 = リンクを受け取りました。曲を確認しています
+
 # pt: Não deu para gravar: {e}
 # tr: 保存できませんでした: {e}
 t-7dc8589a = 保存できませんでした: { $e }
+
+# pt: disco novo
+# tr: 新譜
+t-d7c957f7 = 新譜
+
+# pt: discos novos
+# tr: 新譜
+t-bc93d8cf = 新譜
+
+# pt: {a0} de quem você acompanha: veja em Buscar
+# tr: フォロー中のアーティストの{a0}: 検索で確認できます
+t-e6df3fa6 = フォロー中のアーティストの{ $a0 }: 検索で確認できます
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: 「{titulo}」をリクエストしました。パイプラインが検索してダウンロードします
@@ -5040,6 +5200,10 @@ t-a96d12ed = すでにリストにあります。
 # tr: オレンジ
 t-4f91b7be = オレンジ
 
+# pt: Letras, dados, links e downloads por programas à parte
+# tr: 別プログラムによる歌詞、データ、リンク、ダウンロード
+t-b0ebe61a = 別プログラムによる歌詞、データ、リンク、ダウンロード
+
 # pt: Maior
 # tr: 大きく
 t-90114a6b = 大きく
@@ -5187,6 +5351,10 @@ t-fec31eac = フォルダー、チェック、変換、メタデータ、キュ�
 # pt: Plano
 # tr: フラット
 t-a4c58c67 = フラット
+
+# pt: Plugins
+# tr: プラグイン
+t-847d7bcb = プラグイン
 
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: 例: feat.  ·  ft.  ·  &  ·  ;  (必要なら前後にスペースを入れます)
@@ -5360,9 +5528,117 @@ t-07a0dc8a = 曲の終わり
 # tr: {m}分
 t-98d6cd07 = { $m }分
 
+# pt: A fila começa às {a0}. Deixe o app aberto.
+# tr: キューは{a0}に始まります。アプリを開いたままにしてください。
+t-62428cee = キューは{ $a0 }に始まります。アプリを開いたままにしてください。
+
+# pt: Copiado: {a0}
+# tr: コピーしました: {a0}
+t-d9ab3b57 = コピーしました: { $a0 }
+
+# pt: Downloads terminados
+# tr: ダウンロード完了
+t-f2431784 = ダウンロード完了
+
+# pt: Downloads terminados: {a0}
+# tr: ダウンロード完了: {a0}
+t-79e41349 = ダウンロード完了: { $a0 }
+
+# pt: Escreva a hora assim: 22:30
+# tr: 時刻は 22:30 のように入力してください
+t-4956c19b = 時刻は 22:30 のように入力してください
+
+# pt: Fechando o Audiophile
+# tr: Audiophileを終了します
+t-0989b0ce = Audiophileを終了します
+
+# pt: Fechar agora
+# tr: 今すぐ終了
+t-42608a20 = 今すぐ終了
+
+# pt: O app ficou aberto porque algo não baixou: {a0}
+# tr: ダウンロードできなかったものがあるため、アプリは開いたままです: {a0}
+t-3f6762bb = ダウンロードできなかったものがあるため、アプリは開いたままです: { $a0 }
+
+# pt: Os downloads começaram
+# tr: ダウンロードが始まりました
+t-b46d0185 = ダウンロードが始まりました
+
+# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
+# tr: ダウンロードが完了しました。設定どおり、30秒後にアプリを終了します。
+t-c01a1200 = ダウンロードが完了しました。設定どおり、30秒後にアプリを終了します。
+
+# pt: Só restam {a0} no disco dos downloads
+# tr: ダウンロード先のディスクの空きは残り{a0}です
+t-2a1452b7 = ダウンロード先のディスクの空きは残り{ $a0 }です
+
+# pt: baixado
+# tr: ダウンロード済み
+t-3104be15 = ダウンロード済み
+
+# pt: baixados
+# tr: ダウンロード済み
+t-9077ba92 = ダウンロード済み
+
+# pt: download que falhou
+# tr: 失敗したダウンロード
+t-f0441325 = 失敗したダウンロード
+
+# pt: downloads que falharam
+# tr: 失敗したダウンロード
+t-dd18b399 = 失敗したダウンロード
+
+# pt: falharam
+# tr: 失敗
+t-c3256195 = 失敗
+
+# pt: {a0} · {a1}
+# tr: {a0} · {a1}
+t-63a69cd1 = { $a0 } · { $a1 }
+
 # pt: Abrir
 # tr: 開く
 t-5a216c13 = 開く
+
+# pt: Capa salva
+# tr: ジャケットを保存しました
+t-33d2eb63 = ジャケットを保存しました
+
+# pt: Data
+# tr: 日付
+t-3f5279c5 = 日付
+
+# pt: Estes arquivos não guardam informações que dê para editar
+# tr: これらのファイルには編集できる情報を保存できません
+t-09aac542 = これらのファイルには編集できる情報を保存できません
+
+# pt: Gravado em {a0}
+# tr: {a0} に保存しました
+t-33790b36 = { $a0 } に保存しました
+
+# pt: Já estava assim: nada foi gravado
+# tr: 変更がないため、何も書き込みませんでした
+t-271da448 = 変更がないため、何も書き込みませんでした
+
+# pt: Número da faixa
+# tr: トラック番号
+t-6841be6b = トラック番号
+
+# pt: Número do disco
+# tr: ディスク番号
+t-ce9536f4 = ディスク番号
+
+# pt: Use uma imagem JPEG ou PNG de até 20 MB
+# tr: 20 MBまでのJPEGまたはPNG画像を使ってください
+t-df3f0f03 = 20 MBまでのJPEGまたはPNG画像を使ってください
+
+# pt: Vários valores
+# tr: 複数の値
+t-568094c4 = 複数の値
+
+# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
+# tr: {a0}個のファイルに書き込めませんでした。最初の例: {um}
+t-04b4cc86 = { $a0 }個のファイルに書き込めませんでした。最初の例: { $um }
 
 # pt: A busca falhou: {e}
 # tr: 検索に失敗しました: {e}
@@ -6441,6 +6717,58 @@ t-6d08036f = プロファイルを復元ポイント({ $p })に戻しました�
 # tr: ミニプレーヤーを開けませんでした: {e}
 t-45ac1a2d = ミニプレーヤーを開けませんでした: { $e }
 
+# pt: Artista e álbum
+# tr: アーティストとアルバム
+t-6c8bb28a = アーティストとアルバム
+
+# pt: Com o ano
+# tr: 年を含める
+t-fbb212b3 = 年を含める
+
+# pt: Como chegou
+# tr: 届いたまま
+t-9f50196a = 届いたまま
+
+# pt: Disco
+# tr: ディスク
+t-ba204579 = ディスク
+
+# pt: Este modelo tem uma parte que o app não conhece
+# tr: この書式にはアプリが対応していない部分があります
+t-9e6207da = この書式にはアプリが対応していない部分があります
+
+# pt: Não deu para limpar: {e}
+# tr: 整理できませんでした: {e}
+t-95e17ace = 整理できませんでした: { $e }
+
+# pt: O nome do arquivo precisa do título ou do número da faixa
+# tr: ファイル名にはタイトルかトラック番号が必要です
+t-3763c4f2 = ファイル名にはタイトルかトラック番号が必要です
+
+# pt: Outra pasta
+# tr: 別のフォルダー
+t-83c13c8d = 別のフォルダー
+
+# pt: Só o nome do arquivo
+# tr: ファイル名のみ
+t-ecb0d9b8 = ファイル名のみ
+
+# pt: {a0} liberados
+# tr: {a0}を解放しました
+t-02b3a84d = { $a0 }を解放しました
+
+# pt: Amarelo claro, quente e macio
+# tr: あたたかく柔らかい淡い黄色
+t-d9b68815 = あたたかく柔らかい淡い黄色
+
+# pt: Azul fundo com espuma
+# tr: 泡立つ深い青
+t-bc535337 = 泡立つ深い青
+
+# pt: Cacau
+# tr: カカオ
+t-e830a6e8 = カカオ
+
 # pt: Erro de escrita no tokens.toml
 # tr: tokens.tomlの書き込みエラー
 t-4970880a = tokens.tomlの書き込みエラー
@@ -6449,13 +6777,33 @@ t-4970880a = tokens.tomlの書き込みエラー
 # tr: tokens.tomlの書き込みエラー: {a0}
 t-558e0bc7 = tokens.tomlの書き込みエラー: { $a0 }
 
+# pt: Manteiga
+# tr: バター
+t-de98fe0b = バター
+
+# pt: Marrom de chocolate e caramelo
+# tr: チョコレートとキャラメルの茶色
+t-ab77ecdb = チョコレートとキャラメルの茶色
+
+# pt: Mata
+# tr: 森
+t-5c69ceb4 = 森
+
 # pt: O pacote de tema {a0} não foi encontrado; usando o padrão.
 # tr: テーマパック{a0}が見つかりません。既定のテーマを使用します。
 t-18594b81 = テーマパック{ $a0 }が見つかりません。既定のテーマを使用します。
 
+# pt: Oceano
+# tr: 海
+t-b0f124fa = 海
+
 # pt: Pasta vazia: falta o tokens.toml ou o layout.toml
 # tr: フォルダーが空です。tokens.tomlまたはlayout.tomlがありません
 t-ba9db337 = フォルダーが空です。tokens.tomlまたはlayout.tomlがありません
+
+# pt: Roxo de fim de tarde
+# tr: 夕暮れの紫
+t-aa5dff85 = 夕暮れの紫
 
 # pt: Só layout
 # tr: レイアウトのみ
@@ -6465,9 +6813,21 @@ t-dd958f26 = レイアウトのみ
 # tr: {nome}テーマで文字のコントラストが不足しています
 t-6ec32c04 = { $nome }テーマで文字のコントラストが不足しています
 
+# pt: Tinto escuro com rosa antigo
+# tr: 深い赤とくすんだピンク
+t-8a1272e6 = 深い赤とくすんだピンク
+
 # pt: Valor errado em {c}
 # tr: {c}の値が正しくありません
 t-fc58ed83 = { $c }の値が正しくありません
+
+# pt: Verde de folha e luz filtrada
+# tr: 葉の緑と木漏れ日
+t-84b4f669 = 葉の緑と木漏れ日
+
+# pt: Vinho
+# tr: ワイン
+t-9d9adfab = ワイン
 
 # pt: A faixa voltou a aparecer
 # tr: 曲が再び表示されるようになりました
@@ -6521,13 +6881,65 @@ t-e3c3560e = { $a1 }の{ $a0 }
 # tr: ダウンロード
 t-21840a9a = ダウンロード
 
+# pt: Dados das músicas
+# tr: 曲のデータ
+t-322232c7 = 曲のデータ
+
+# pt: Ele baixa músicas dos sites que declara.
+# tr: 記載されたサイトから音楽をダウンロードします。
+t-ab6a51e0 = 記載されたサイトから音楽をダウンロードします。
+
+# pt: Ele diz em que outros lugares está a música de um link.
+# tr: リンクの曲がほかにどこにあるかを調べます。
+t-0c9589e2 = リンクの曲がほかにどこにあるかを調べます。
+
+# pt: Ele procura dados das músicas.
+# tr: 曲のデータを探します。
+t-3bc1d9f5 = 曲のデータを探します。
+
+# pt: Ele procura letras.
+# tr: 歌詞を探します。
+t-18b4134c = 歌詞を探します。
+
 # pt: Instalar
 # tr: インストール
 t-3f2e391f = インストール
 
+# pt: Instalar {nome}?
+# tr: {nome} をインストールしますか?
+t-52d090bf = { $nome } をインストールしますか?
+
 # pt: Letras
 # tr: 歌詞
 t-9fba25b8 = 歌詞
+
+# pt: Links
+# tr: リンク
+t-9202088e = リンク
+
+# pt: Remover
+# tr: 削除
+t-66a25ebd = 削除
+
+# pt: Remover {nome}?
+# tr: {nome} を削除しますか?
+t-72ad693d = { $nome } を削除しますか?
+
+# pt: Sites que ele declara: {s}
+# tr: 記載されたサイト: {s}
+t-c8ebb11f = 記載されたサイト: { $s }
+
+# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
+# tr: 削除されるのはプログラムだけです。再インストールに備えて設定は残ります。
+t-5f5de022 = 削除されるのはプログラムだけです。再インストールに備えて設定は残ります。
+
+# pt: {nome} instalado
+# tr: {nome} をインストールしました
+t-792a934b = { $nome } をインストールしました
+
+# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
+# tr: これは第三者が作ったプログラムで、あなたの権限でこのPC上で動作します。作者を信頼できる場合だけインストールしてください。
+t-2e99a0b2 = これは第三者が作ったプログラムで、あなたの権限でこのPC上で動作します。作者を信頼できる場合だけインストールしてください。
 
 # pt: Abrir Tocando agora
 # tr: 再生中を開く
@@ -7141,6 +7553,18 @@ t-e579ddc6 = Soulseekが切断されています。画面を開くので、サ�
 # tr: おすすめ
 t-133cce52 = おすすめ
 
+# pt: Pedindo, o seu plugin de baixar tenta primeiro. No Soulseek, você escolhe de quem baixar.
+# tr: リクエスト時は、まずダウンロード用プラグインを試します。Soulseekでは入手先を自分で選べます。
+t-1dfc57ea = リクエスト時は、まずダウンロード用プラグインを試します。Soulseekでは入手先を自分で選べます。
+
+# pt: Pedir a música
+# tr: 曲をリクエスト
+t-76fbbaf4 = 曲をリクエスト
+
+# pt: Pedir o álbum
+# tr: アルバムをリクエスト
+t-9d7f8700 = アルバムをリクエスト
+
 # pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
 # tr: コレクションのプレビューを、いちばん良い部分から再生します。あまり聴いていない曲が先に出ます。
 t-eb5598af = コレクションのプレビューを、いちばん良い部分から再生します。あまり聴いていない曲が先に出ます。
@@ -7177,6 +7601,50 @@ t-90798938 = すべて表示
 # tr: ↑ ↓ またはマウスホイールで切り替え · Sで保存 · Enterで全曲再生 · Spaceで一時停止
 t-f0b0b60a = ↑ ↓ またはマウスホイールで切り替え · Sで保存 · Enterで全曲再生 · Spaceで一時停止
 
+# pt: Acompanhar: avisa quando sair disco novo
+# tr: フォロー: 新譜が出たらお知らせ
+t-2db9f3c8 = フォロー: 新譜が出たらお知らせ
+
+# pt: Confira a escrita, ou procure direto no Soulseek.
+# tr: つづりを確認するか、Soulseekで直接検索してください。
+t-aaebc728 = つづりを確認するか、Soulseekで直接検索してください。
+
+# pt: Dispensar
+# tr: 閉じる
+t-ba9d7384 = 閉じる
+
+# pt: Guardados para depois
+# tr: あとで聴く
+t-823b3cad = あとで聴く
+
+# pt: Guardar para depois
+# tr: あとで聴くに保存
+t-cc81f5cd = あとで聴くに保存
+
+# pt: Já na coleção
+# tr: コレクションにあります
+t-d3051f74 = コレクションにあります
+
+# pt: Nada com esse nome no catálogo
+# tr: カタログに該当する名前がありません
+t-09b1da41 = カタログに該当する名前がありません
+
+# pt: No MusicBrainz, a enciclopédia aberta da música.
+# tr: オープンな音楽百科事典MusicBrainzより。
+t-d11f51ed = オープンな音楽百科事典MusicBrainzより。
+
+# pt: O catálogo não respondeu
+# tr: カタログから応答がありません
+t-8db0c0e1 = カタログから応答がありません
+
+# pt: Outro
+# tr: その他
+t-335a3648 = その他
+
+# pt: Parar de acompanhar
+# tr: フォローをやめる
+t-803fb5e4 = フォローをやめる
+
 # pt: Pedido
 # tr: リクエスト済み
 t-017a30b4 = リクエスト済み
@@ -7185,13 +7653,49 @@ t-017a30b4 = リクエスト済み
 # tr: リクエスト
 t-619b6f35 = リクエスト
 
+# pt: Procurando no catálogo
+# tr: カタログを検索中
+t-a019d98c = カタログを検索中
+
+# pt: Saiu de quem você acompanha
+# tr: フォロー中の新着
+t-b88caa7b = フォロー中の新着
+
 # pt: Tentar de novo
 # tr: 再試行
 t-3e4ea7be = 再試行
 
+# pt: Tirar dos guardados
+# tr: 保存から外す
+t-8049c8a3 = 保存から外す
+
 # pt: Trazer
 # tr: 取り込む
 t-49cfe3c3 = 取り込む
+
+# pt: Trazer a música deste link
+# tr: このリンクの曲を取得
+t-b3f33a1f = このリンクの曲を取得
+
+# pt: Trazer o álbum deste link
+# tr: このリンクのアルバムを取得
+t-4c33ae13 = このリンクのアルバムを取得
+
+# pt: Vem do próprio site, se ele oferecer o arquivo. Senão, o app procura no Soulseek.
+# tr: サイトがファイルを提供していれば、そこから取得します。なければSoulseekで探します。
+t-5624ecd7 = サイトがファイルを提供していれば、そこから取得します。なければSoulseekで探します。
+
+# pt: Vem do próprio site, se ele oferecer o arquivo. Senão, o app tenta os seus plugins e depois o Soulseek.
+# tr: サイトがファイルを提供していれば、そこから取得します。なければプラグイン、次にSoulseekを試します。
+t-78a455a6 = サイトがファイルを提供していれば、そこから取得します。なければプラグイン、次にSoulseekを試します。
+
+# pt: Você acompanha
+# tr: フォロー中
+t-6dfbdbce = フォロー中
+
+# pt: Álbuns que faltam
+# tr: 持っていないアルバム
+t-70e7bfb3 = 持っていないアルバム
 
 # pt: ALEMANHA
 # tr: ドイツ
@@ -7561,6 +8065,10 @@ t-2f5ef26a = ディスク上のとおりに、フォルダーごとに表示す�
 # tr: パイプラインが Soulseek で本物のロスレス版を探し、届いて検証を通ったら入れ替えます。古いものは _substituidos へ移ります
 t-26af83b6 = パイプラインが Soulseek で本物のロスレス版を探し、届いて検証を通ったら入れ替えます。古いものは _substituidos へ移ります
 
+# pt: A lista das suas faixas numa planilha, em JSON ou como playlist
+# tr: 曲の一覧を表計算、JSON、プレイリストで書き出し
+t-30d1da6b = 曲の一覧を表計算、JSON、プレイリストで書き出し
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: アプリが描画するバーの代わりに、Windows標準のフレームを使います
 t-66b6ba3b = アプリが描画するバーの代わりに、Windows標準のフレームを使います
@@ -7869,6 +8377,10 @@ t-03cd6f83 = デバイスでのこのコンピューターの表示名 · { $nom
 # tr: スマホがPCを見つける仕組み、Tailscale、自分のリレーの設定方法
 t-2e6ae1df = スマホがPCを見つける仕組み、Tailscale、自分のリレーの設定方法
 
+# pt: Compare as versões e fique com a melhor
+# tr: 比べていちばん良いものを残せます
+t-dd8894c0 = 比べていちばん良いものを残せます
+
 # pt: Completar metadados
 # tr: メタデータを補完
 t-efb46554 = メタデータを補完
@@ -8112,6 +8624,10 @@ t-3b2bf16e = 歪みを防ぐ
 # pt: Exportar
 # tr: エクスポート
 t-af3c240c = エクスポート
+
+# pt: Exportar a coleção
+# tr: コレクションを書き出す
+t-ea801b81 = コレクションを書き出す
 
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: アルバム名が同じ曲は、アーティストが違ってもまとめて表示します
@@ -8368,6 +8884,10 @@ t-37c44b96 = MusicBrainzのメタデータ
 # pt: Médias
 # tr: 中
 t-7c91f033 = 中
+
+# pt: Músicas repetidas
+# tr: 重複した曲
+t-2733e801 = 重複した曲
 
 # pt: Na barra de reprodução, ao lado de tocar
 # tr: 再生バー内、再生ボタンの隣
@@ -9033,6 +9553,10 @@ t-53995d09 = Ctrl、Alt、Winのいずれかとキーを組み合わせてくだ
 # tr: V0 と V2: 可変ビットレート（V0 が最良）; 標準 {q}
 t-593040fc = V0 と V2: 可変ビットレート（V0 が最良）; 標準 { $q }
 
+# pt: Ver
+# tr: 表示
+t-e4bb0022 = 表示
+
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: 偽 FLAC のロスレス版 ({a0})
 t-ae8bc49e = 偽 FLAC のロスレス版 ({ $a0 })
@@ -9277,9 +9801,89 @@ t-d37a11cf = フォルダーを開く
 # tr: 通知
 t-4e42b051 = 通知
 
+# pt: Começar já
+# tr: 今すぐ開始
+t-aa442e1e = 今すぐ開始
+
+# pt: Começar às
+# tr: 開始時刻
+t-7930b024 = 開始時刻
+
+# pt: Fechar o app
+# tr: アプリを終了
+t-964b0a62 = アプリを終了
+
+# pt: O que está na fila espera até essa hora. Deixe vazio para baixar já.
+# tr: キューはこの時刻まで待ちます。すぐにダウンロードするなら空欄のままにしてください。
+t-fa6696a4 = キューはこの時刻まで待ちます。すぐにダウンロードするなら空欄のままにしてください。
+
+# pt: Plano da fila
+# tr: キューの予定
+t-f1ea3c38 = キューの予定
+
 # pt: Pronto
 # tr: 完了
 t-250df077 = 完了
+
+# pt: Quando a fila acabar
+# tr: キューが終わったら
+t-68fe8c3c = キューが終わったら
+
+# pt: Quando a fila acabar, a pasta abre
+# tr: キューが終わったらフォルダーを開く
+t-fd873caa = キューが終わったらフォルダーを開く
+
+# pt: Quando a fila acabar, o app avisa
+# tr: キューが終わったらアプリが知らせる
+t-1fb010e8 = キューが終わったらアプリが知らせる
+
+# pt: Quando a fila acabar, o app fecha
+# tr: キューが終わったらアプリを終了する
+t-910cc5df = キューが終わったらアプリを終了する
+
+# pt: Vale só para esta fila. O app só fecha se tudo tiver baixado e a esteira tiver parado.
+# tr: このキューだけに適用されます。すべてダウンロードされ、処理が止まっている場合にのみ終了します。
+t-4d364add = このキューだけに適用されます。すべてダウンロードされ、処理が止まっている場合にのみ終了します。
+
+# pt: Editar informações
+# tr: 情報を編集
+t-453c2f24 = 情報を編集
+
+# pt: Editar {n} faixas
+# tr: {n}曲を編集
+t-1105fe12 = { $n }曲を編集
+
+# pt: Medir o volume
+# tr: 音量を測定
+t-90614eaf = 音量を測定
+
+# pt: Procurar dados
+# tr: データを検索
+t-5c0a502a = データを検索
+
+# pt: Salvar a capa num arquivo
+# tr: ジャケットをファイルに保存
+t-f395defd = ジャケットをファイルに保存
+
+# pt: Sem capa
+# tr: ジャケットなし
+t-098b44f3 = ジャケットなし
+
+# pt: Só os campos que você mudar são gravados, em todas elas.
+# tr: 変更した項目だけが、すべての曲に書き込まれます。
+t-41072fc5 = 変更した項目だけが、すべての曲に書き込まれます。
+
+# pt: Tirar a capa
+# tr: ジャケットを外す
+t-eb377c7f = ジャケットを外す
+
+# pt: Trocar a capa
+# tr: ジャケットを変更
+t-ffb34aac = ジャケットを変更
+
+# pt: separe com ;
+# tr: ; で区切る
+t-db34e203 = ; で区切る
 
 # pt: {a0} de {a1}
 # tr: {a1}件中{a0}件
@@ -9441,6 +10045,10 @@ t-b750572a = Soulseek画面でアルバムをダウンロードしてくださ�
 # tr: 検索: {c}
 t-ce573740 = 検索: { $c }
 
+# pt: Colar link
+# tr: リンクを貼り付け
+t-2d39964a = リンクを貼り付け
+
 # pt: Conversão: {a0}
 # tr: 変換: {a0}
 t-534eeab1 = 変換: { $a0 }
@@ -9597,6 +10205,10 @@ t-8b09a21e = ソースを変更
 # tr: すべて最新です。Soulseekでダウンロードしたものは自動でここに入ります。
 t-fce2acf5 = すべて最新です。Soulseekでダウンロードしたものは自動でここに入ります。
 
+# pt: Usar o Soulseek
+# tr: Soulseekを使う
+t-896ebd7e = Soulseekを使う
+
 # pt: corte em {a0_f} kHz
 # tr: {a0_f} kHzでカットオフ
 t-76c7e569 = { $a0_f } kHzでカットオフ
@@ -9624,6 +10236,10 @@ t-291a4b55 = 試行
 # pt: tentativas
 # tr: 試行
 t-da644cd2 = 試行
+
+# pt: vindo de {a0}
+# tr: {a0} から取得中
+t-26b851f9 = { $a0 } から取得中
 
 # pt: {a0_f}% de certeza
 # tr: 確信度 {a0_f}%
@@ -10213,6 +10829,18 @@ t-f16b4ab3 = 常に手前に表示(オン)
 # tr: フルウィンドウに戻る
 t-cd8f4932 = フルウィンドウに戻る
 
+# pt: A prévia aparece quando a coleção tiver músicas.
+# tr: コレクションに曲があるとプレビューが表示されます。
+t-1accb867 = コレクションに曲があるとプレビューが表示されます。
+
+# pt: Capas guardadas
+# tr: 保存されたジャケット
+t-df6cc2c7 = 保存されたジャケット
+
+# pt: Como fica
+# tr: 仕上がり
+t-76d4c554 = 仕上がり
+
 # pt: Limpar
 # tr: クリア
 t-d06c222c = クリア
@@ -10221,9 +10849,33 @@ t-d06c222c = クリア
 # tr: 測定中…
 t-31acd889 = 測定中…
 
+# pt: Modelo
+# tr: 書式
+t-0dcd228f = 書式
+
+# pt: O que chega fica com as pastas e os nomes que trouxe
+# tr: 届いたときのフォルダーと名前のままにします
+t-25d1b062 = 届いたときのフォルダーと名前のままにします
+
+# pt: Pastas e nomes
+# tr: フォルダーと名前
+t-aad16c18 = フォルダーと名前
+
 # pt: Usar
 # tr: 使う
 t-e89bbd4e = 使う
+
+# pt: Vale para o que chegar daqui em diante. O que já está na coleção não muda de lugar.
+# tr: これから届くものに適用されます。すでにコレクションにあるものは移動しません。
+t-a1a591ab = これから届くものに適用されます。すでにコレクションにあるものは移動しません。
+
+# pt: {a0} · nada sobrando
+# tr: {a0} · 不要なものはありません
+t-41ad0573 = { $a0 } · 不要なものはありません
+
+# pt: {a0} · {a1} de músicas que já saíram da coleção
+# tr: {a0} · うち{a1}はコレクションにない曲のもの
+t-7873fddd = { $a0 } · うち{ $a1 }はコレクションにない曲のもの
 
 # pt: Arquivo
 # tr: ファイル
@@ -10693,6 +11345,14 @@ t-cb3d1cb6 = { $artista }の足りないアルバム
 # tr: 「{nome}」をインポートしました
 t-f40cab2c = 「{ $nome }」をインポートしました
 
+# pt: Ao mesmo tempo
+# tr: 同時実行数
+t-933c3135 = 同時実行数
+
+# pt: Baixar primeiro pelos plugins
+# tr: 先にプラグインでダウンロード
+t-2781b730 = 先にプラグインでダウンロード
+
 # pt: Editar
 # tr: 編集
 t-39461426 = 編集
@@ -10701,9 +11361,137 @@ t-39461426 = 編集
 # tr: ファイルを選択
 t-f4bb09b3 = ファイルを選択
 
+# pt: Instalados
+# tr: インストール済み
+t-cb51f753 = インストール済み
+
+# pt: Nenhum plugin instalado
+# tr: プラグインはありません
+t-ff232526 = プラグインはありません
+
+# pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
+# tr: ルールファイルに誤りがあるため適用されていません。アプリのルールは有効です。
+t-39b4af52 = ルールファイルに誤りがあるため適用されていません。アプリのルールは有効です。
+
 # pt: Pedidos
 # tr: リクエスト
 t-1a5ac945 = リクエスト
+
+# pt: Pedir confirmação
+# tr: 確認を求める
+t-72b24dcd = 確認を求める
+
+# pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
+# tr: プラグインは別のプログラムです。歌詞、データ、音楽を探す場所を増やせます。
+t-5f775124 = プラグインは別のプログラムです。歌詞、データ、音楽を探す場所を増やせます。
+
+# pt: Precisa de um navegador à parte: aqui pode não funcionar
+# tr: 別のブラウザーが必要なため、ここでは動かない場合があります
+t-242eb9c1 = 別のブラウザーが必要なため、ここでは動かない場合があります
+
+# pt: Quantos pedidos os plugins baixam juntos
+# tr: プラグインが同時にダウンロードするリクエスト数
+t-c5814c7d = プラグインが同時にダウンロードするリクエスト数
+
+# pt: Regras
+# tr: ルール
+t-752ec18d = ルール
+
+# pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
+# tr: .fext か .zip に対応。インストール前に動作内容を表示します
+t-adb78637 = {""}.fext か .zip に対応。インストール前に動作内容を表示します
+
+# pt: Solte aqui o arquivo do plugin
+# tr: プラグインのファイルをここにドロップ
+t-883fbce8 = プラグインのファイルをここにドロップ
+
+# pt: Suas regras
+# tr: 自分のルール
+t-a95345d7 = 自分のルール
+
+# pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
+# tr: すべてのリクエストでダウンロード用プラグインを試します。ないときや失敗したときはSoulseekを使います
+t-921b009d = すべてのリクエストでダウンロード用プラグインを試します。ないときや失敗したときはSoulseekを使います
+
+# pt: Todos os tipos
+# tr: すべての種類
+t-ed3e76ff = すべての種類
+
+# pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
+# tr: 各サービスに許可することを書くテキストファイル。保存するとすぐ適用されます
+t-2c7485d3 = 各サービスに許可することを書くテキストファイル。保存するとすぐ適用されます
+
+# pt: regra do app
+# tr: アプリのルール
+t-85dc7d82 = アプリのルール
+
+# pt: regra sua
+# tr: 自分のルール
+t-8587a753 = 自分のルール
+
+# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
+# tr: 同じ曲が複数保存されています。外したものはアプリのごみ箱に入ります。
+t-419eb8ed = 同じ曲が複数保存されています。外したものはアプリのごみ箱に入ります。
+
+# pt: Cada música da coleção está guardada uma vez só.
+# tr: コレクションの曲はどれも1つだけ保存されています。
+t-9eaccde3 = コレクションの曲はどれも1つだけ保存されています。
+
+# pt: Comparar no Verificador
+# tr: チェッカーで比較
+t-aa22acb7 = チェッカーで比較
+
+# pt: Em álbuns diferentes
+# tr: 別々のアルバム
+t-83393d1e = 別々のアルバム
+
+# pt: Lendo a coleção…
+# tr: コレクションを読み込み中…
+t-250d8a38 = コレクションを読み込み中…
+
+# pt: Melhor qualidade
+# tr: 最高の音質
+t-2fe60c00 = 最高の音質
+
+# pt: Mostrar mais
+# tr: もっと見る
+t-d9f6a0cb = もっと見る
+
+# pt: Nada repetido
+# tr: 重複なし
+t-e4016b51 = 重複なし
+
+# pt: Nenhum álbum tem a mesma faixa duas vezes.
+# tr: 同じトラックが2つあるアルバムはありません。
+t-17be3c6b = 同じトラックが2つあるアルバムはありません。
+
+# pt: Nenhuma faixa aparece em mais de um álbum.
+# tr: 複数のアルバムにあるトラックはありません。
+t-fe48c25c = 複数のアルバムにあるトラックはありません。
+
+# pt: No mesmo álbum
+# tr: 同じアルバム内
+t-d73ed433 = 同じアルバム内
+
+# pt: Sem álbum
+# tr: アルバムなし
+t-9f2e6788 = アルバムなし
+
+# pt: Um instante.
+# tr: 少々お待ちください。
+t-7e2b4ec1 = 少々お待ちください。
+
+# pt: música repetida
+# tr: 重複した曲
+t-7ca4b221 = 重複した曲
+
+# pt: músicas repetidas
+# tr: 重複した曲
+t-f8379321 = 重複した曲
+
+# pt: {a0} · {a1} a mais
+# tr: {a0} · 余分は{a1}
+t-7bfcafac = { $a0 } · 余分は{ $a1 }
 
 # pt:  · {a0} na fila
 # tr:  · キュー{a0}件
@@ -11089,6 +11877,10 @@ t-07cbfa4d = アカウントが別の場所にあります: { $programa } を終
 # tr: 個別にチャット
 t-641ce4a3 = 個別にチャット
 
+# pt: Copiar a lista do que falhou
+# tr: 失敗したものの一覧をコピー
+t-02ede15a = 失敗したものの一覧をコピー
+
 # pt: Criar conta
 # tr: アカウントを作成
 t-72546ccf = アカウントを作成
@@ -11380,6 +12172,10 @@ t-2fc6573c = リストとプロフィールを再リクエスト
 # pt: Perguntando à rede…
 # tr: ネットワークに問い合わせ中…
 t-72954b01 = ネットワークに問い合わせ中…
+
+# pt: Plano da fila: hora e o que fazer no fim
+# tr: キューの予定: 時刻と終了後の動作
+t-a8cf90d6 = キューの予定: 時刻と終了後の動作
 
 # pt: Porta de escuta
 # tr: 待ち受けポート
@@ -13021,6 +13817,10 @@ t-ff75b175 = 曲またはアルバムを右クリックして、ここに追加�
 # tr: 処理あり
 t-ea5ee7b7 = 処理あり
 
+# pt: Conferir no Verificador
+# tr: チェッカーで確認
+t-bbc55d88 = チェッカーで確認
+
 # pt: EM PAUSA
 # tr: 一時停止中
 t-13b1f591 = 一時停止中
@@ -13045,6 +13845,10 @@ t-2f183caf = キュー
 # tr: キュー · {a0}
 t-a54af4ad = キュー · { $a0 }
 
+# pt: Gravar a letra no arquivo
+# tr: 歌詞をファイルに書き込む
+t-8fcadf41 = 歌詞をファイルに書き込む
+
 # pt: Instrumental
 # tr: インストゥルメンタル
 t-19bad85d = インストゥルメンタル
@@ -13065,6 +13869,10 @@ t-13b9406d = 同期歌詞のオープンなコレクション、LRCLIBに問い�
 # tr: 曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
 t-db1e05a1 = 曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
 
+# pt: Procurar a letra de novo
+# tr: 歌詞をもう一度検索
+t-f482308b = 歌詞をもう一度検索
+
 # pt: Repetir só este bloco
 # tr: このブロックだけリピート
 t-ef752c2d = このブロックだけリピート
@@ -13084,6 +13892,10 @@ t-500b0e08 = キューから削除
 # pt: Tirar o bloco da fila
 # tr: ブロックをキューから削除
 t-87570bdc = ブロックをキューから削除
+
+# pt: Ver o espectro
+# tr: スペクトルを見る
+t-390a2152 = スペクトルを見る
 
 # pt: Voltar à linha atual
 # tr: 現在の行に戻る
@@ -13145,6 +13957,70 @@ t-8a7aa373 = 戻る (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt: Arquivo danificado
+# tr: 壊れたファイル
+t-85dc69e2 = 壊れたファイル
+
+# pt: Arquivo íntegro
+# tr: 正常なファイル
+t-bb6ceb89 = 正常なファイル
+
+# pt: Com perdas
+# tr: 非可逆
+t-83be8e63 = 非可逆
+
+# pt: Desenhando o espectro…
+# tr: スペクトルを描画中…
+t-007123be = スペクトルを描画中…
+
+# pt: Diz ter {b} bits, mas só usa {u}
+# tr: {b}ビットとされていますが、実際は{u}ビットだけです
+t-98952983 = { $b }ビットとされていますが、実際は{ $u }ビットだけです
+
+# pt: Escolher arquivos
+# tr: ファイルを選ぶ
+t-02705940 = ファイルを選ぶ
+
+# pt: Este formato já é com perdas: o corte nos agudos é normal nele.
+# tr: この形式はもともと非可逆です。高音の欠けは正常です。
+t-55d52d5a = この形式はもともと非可逆です。高音の欠けは正常です。
+
+# pt: Integridade não conferida
+# tr: 整合性は未確認
+t-5f1b4a07 = 整合性は未確認
+
+# pt: Lendo o arquivo inteiro…
+# tr: ファイル全体を読み込み中…
+t-0c46b52d = ファイル全体を読み込み中…
+
+# pt: Não deu para desenhar o espectro: {e}
+# tr: スペクトルを描画できませんでした: {e}
+t-ce5ddd57 = スペクトルを描画できませんでした: { $e }
+
+# pt: Solte músicas ou uma pasta aqui
+# tr: 曲またはフォルダーをここにドロップ
+t-c85ff353 = 曲またはフォルダーをここにドロップ
+
+# pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
+# tr: MP3をFLACに変換すると高音が失われ、スペクトルの上部がまっすぐ切れて見えます。チェッカーは曲全体を描画し、見つけたことを知らせます。
+t-ba3947c0 = MP3をFLACに変換すると高音が失われ、スペクトルの上部がまっすぐ切れて見えます。チェッカーは曲全体を描画し、見つけたことを知らせます。
+
+# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
+# tr: どのフォルダーのファイルでも、本当に可逆かどうかを確認できます。何も変更しません。
+t-f578d36a = どのフォルダーのファイルでも、本当に可逆かどうかを確認できます。何も変更しません。
+
+# pt: {a0} de {a1} conferidos
+# tr: {a1}件中{a0}件を確認
+t-f205acbd = { $a1 }件中{ $a0 }件を確認
+
+# pt: {a0} · nenhum problema
+# tr: {a0} · 問題なし
+t-6d3b79b8 = { $a0 } · 問題なし
+
+# pt: {a0} · {a1} com problema
+# tr: {a0} · 問題あり{a1}
+t-1f77eef2 = { $a0 } · 問題あり{ $a1 }
+
 # pt: Barras
 # tr: バー
 t-108ef358 = バー
@@ -13161,9 +14037,41 @@ t-761ac970 = ライン
 # tr: ビジュアライザー · {a0}(クリックで切り替え)
 t-db6a89b7 = ビジュアライザー · { $a0 }(クリックで切り替え)
 
+# pt: A coleção está vazia
+# tr: コレクションは空です
+t-bff13d9d = コレクションは空です
+
+# pt: Coleção exportada: {a0}
+# tr: コレクションを書き出しました: {a0}
+t-5cef719a = コレクションを書き出しました: { $a0 }
+
+# pt: Ficar com esta
+# tr: これを残す
+t-09a0e066 = これを残す
+
+# pt: Ficar só com a versão {a0}?
+# tr: {a0} だけを残しますか?
+t-34674dee = { $a0 } だけを残しますか?
+
+# pt: Letra gravada no arquivo
+# tr: 歌詞をファイルに書き込みました
+t-a21a888f = 歌詞をファイルに書き込みました
+
+# pt: Nada foi tirado: {e}
+# tr: 何も外されませんでした: {e}
+t-cf4ebb45 = 何も外されませんでした: { $e }
+
+# pt: Não há letra baixada para esta faixa
+# tr: このトラックのダウンロード済み歌詞はありません
+t-de535dca = このトラックのダウンロード済み歌詞はありません
+
 # pt: Procurando a letra…
 # tr: 歌詞を探しています…
 t-47deaabd = 歌詞を探しています…
+
+# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
+# tr: アプリのごみ箱へ移動: {lista}。評価とお気に入りは残すほうに引き継がれ、プレイリストも更新されます。
+t-22a5d88b = アプリのごみ箱へ移動: { $lista }。評価とお気に入りは残すほうに引き継がれ、プレイリストも更新されます。
 
 # pt: faixa
 # tr: 曲
@@ -13172,6 +14080,10 @@ t-d14c07b0 = 曲
 # pt: faixas
 # tr: 曲
 t-3db037f9 = 曲
+
+# pt: {a0} na lixeira do app
+# tr: {a0}をアプリのごみ箱に入れました
+t-9292b5ed = { $a0 }をアプリのごみ箱に入れました
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: キーとシークレットはそれぞれ32文字の英数字です。APIのページから両方コピーしてください。
@@ -14104,3 +15016,11 @@ t-a69ec6bd = ファイルが大きすぎます
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: テーマパックのtokens.tomlを読み込めませんでした({e})。既定のものを使用します。
 t-f936d01c = テーマパックのtokens.tomlを読み込めませんでした({ $e })。既定のものを使用します。
+
+# pt: Nenhum arquivo de música aí
+# tr: 音楽ファイルがありません
+t-42cd2d0b = 音楽ファイルがありません
+
+# pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
+# tr: 最初の{a0}個を読み込みました。一度に扱える上限です
+t-9841c7c7 = 最初の{ $a0 }個を読み込みました。一度に扱える上限です

@@ -416,6 +416,10 @@ t-ca618224 = Любими песни
 # tr: Сдвоено. Сега разрешете този телефон на PC.
 t-d098505c = Сдвоено. Сега разрешете този телефон на PC.
 
+# pt: Pareie com o PC para pedir músicas
+# tr: Сдвои с компютъра, за да поръчваш музика
+t-c800217d = Сдвои с компютъра, за да поръчваш музика
+
 # pt: Tocando
 # tr: Свири
 t-d16db10b = Свири
@@ -947,6 +951,10 @@ t-58aefb5d = Подай сигнал за проблем, сподели иде�
 # pt: Cor de destaque
 # tr: Акцентен цвят
 t-fb9c5a0a = Акцентен цвят
+
+# pt: Cores
+# tr: Цветове
+t-2e4e3917 = Цветове
 
 # pt: Corta as capas que não são quadradas, em vez de mostrar inteiras
 # tr: Изрязва кориците, които не са квадратни, вместо да ги показва цели
@@ -2452,6 +2460,10 @@ t-f32984b6 = Приемай MP3
 # tr: Предишна на PC
 t-e1a91355 = Предишна на PC
 
+# pt: Artista e álbum, ou um link
+# tr: Изпълнител и албум или връзка
+t-59e616cc = Изпълнител и албум или връзка
+
 # pt: A–Z
 # tr: А–Я
 t-cab5b917 = А–Я
@@ -2531,6 +2543,10 @@ t-2db648dd = PC е изключен или без интернет. Заявки
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Компютърът няма тези файлове. Отиват в папка с версии на телефона и се изтриват окончателно след 30 дни.
 t-98f28c4e = Компютърът няма тези файлове. Отиват в папка с версии на телефона и се изтриват окончателно след 30 дни.
+
+# pt: O PC vê que música é e traz do próprio site, se ele oferecer o arquivo, ou de outra fonte.
+# tr: Компютърът разпознава музиката и я взема от самия сайт, ако той предлага файла, или от друг източник.
+t-ee3c7a80 = Компютърът разпознава музиката и я взема от самия сайт, ако той предлага файла, или от друг източник.
 
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: Телефонът спира да подава заявки и да се синхронизира. Музиката, която вече е пристигнала, остава.
@@ -3120,6 +3136,22 @@ t-70eb465d = {""}.lrc файл
 # tr: тагове на файла
 t-df019b42 = тагове на файла
 
+# pt: cancelado
+# tr: отменено
+t-d750dca3 = отменено
+
+# pt: este formato não guarda informações que dê para editar
+# tr: този формат не пази сведения, които могат да се редактират
+t-24489eae = този формат не пази сведения, които могат да се редактират
+
+# pt: este formato não guarda o ajuste de volume
+# tr: този формат не пази корекция на силата на звука
+t-5106d12f = този формат не пази корекция на силата на звука
+
+# pt: o arquivo está marcado como somente leitura
+# tr: файлът е само за четене
+t-3e7fd16b = файлът е само за четене
+
 # pt: nenhum lançamento publicado nesse endereço
 # tr: няма публикувано издание на този адрес
 t-7dcaf552 = няма публикувано издание на този адрес
@@ -3148,9 +3180,21 @@ t-daf1ff5f = пакетът не съдържа audiophile-desktop.exe
 # tr: пакетът няма валиден подпис от издателя; нищо не е инсталирано
 t-0ed47a2c = пакетът няма валиден подпис от издателя; нищо не е инсталирано
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: версията, която би останала, е повредена: {a0}
+t-63af2b14 = версията, която би останала, е повредена: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: файлът е извън папките на колекцията
+t-ef004b3c = файлът е извън папките на колекцията
+
 # pt: a pasta da coleção não está no lugar
 # tr: папката на колекцията не е на мястото си
 t-f88295d7 = папката на колекцията не е на мястото си
+
+# pt: Não deu para procurar a letra: {e}
+# tr: Текстът не можа да бъде потърсен: {e}
+t-7d92f0e8 = Текстът не можа да бъде потърсен: { $e }
 
 # pt: Abrir com
 # tr: Отваряне с
@@ -3731,6 +3775,86 @@ t-a644312c = отсега влиза само при стартиране
 # pt: sem conta configurada; entre em Soulseek › Conta
 # tr: няма настроен акаунт; влезте в Soulseek › Акаунт
 t-dcf833a7 = няма настроен акаунт; влезте в Soulseek › Акаунт
+
+# pt: escolha a pasta da coleção primeiro
+# tr: първо избери папката на колекцията
+t-e8148594 = първо избери папката на колекцията
+
+# pt: nenhum plugin tem esta música
+# tr: никоя приставка няма тази музика
+t-a6508216 = никоя приставка няма тази музика
+
+# pt: não consegui saber que música é a deste link
+# tr: не стана ясно коя музика е на тази връзка
+t-cf1687e1 = не стана ясно коя музика е на тази връзка
+
+# pt: isto não é um pacote de plugin
+# tr: това не е пакет с приставка
+t-0848d26d = това не е пакет с приставка
+
+# pt: o pacote está estragado
+# tr: пакетът е повреден
+t-41407990 = пакетът е повреден
+
+# pt: o pacote não tem extension.json
+# tr: в пакета няма extension.json
+t-d25d4406 = в пакета няма extension.json
+
+# pt: o pacote tem arquivos demais
+# tr: в пакета има твърде много файлове
+t-a08941a7 = в пакета има твърде много файлове
+
+# pt: o pacote tem um caminho que sai da pasta dele
+# tr: пакетът има път извън собствената си папка
+t-cac1be03 = пакетът има път извън собствената си папка
+
+# pt: o pacote é grande demais
+# tr: пакетът е твърде голям
+t-28854d8a = пакетът е твърде голям
+
+# pt: o programa do plugin não confere com a ficha (SHA-256)
+# tr: програмата на приставката не съвпада с описанието (SHA-256)
+t-46907aac = програмата на приставката не съвпада с описанието (SHA-256)
+
+# pt: o programa do plugin não está no pacote
+# tr: програмата на приставката я няма в пакета
+t-9a0fb4d1 = програмата на приставката я няма в пакета
+
+# pt: versão do pacote que o Audiophile não conhece
+# tr: версия на пакета, която Audiophile не познава
+t-340669cb = версия на пакета, която Audiophile не познава
+
+# pt: {plugin} não tem versão para este computador
+# tr: {plugin} няма версия за този компютър
+t-609f4f27 = { $plugin } няма версия за този компютър
+
+# pt: é um serviço pago: o Audiophile não baixa dele
+# tr: това е платена услуга: Audiophile не сваля от нея
+t-8a5c3b5f = това е платена услуга: Audiophile не сваля от нея
+
+# pt: nenhum plugin cuida desse link
+# tr: никоя приставка не обработва тази връзка
+t-883044d9 = никоя приставка не обработва тази връзка
+
+# pt: o plugin demorou demais
+# tr: приставката отне твърде много време
+t-33c26c0f = приставката отне твърде много време
+
+# pt: a página tem {a0} músicas: use o link de um disco só
+# tr: песни на страницата: {a0}. Използвай връзка към един албум
+t-2be813b7 = песни на страницата: { $a0 }. Използвай връзка към един албум
+
+# pt: o site não oferece o arquivo para baixar
+# tr: сайтът не предлага файла за сваляне
+t-f50fc880 = сайтът не предлага файла за сваляне
+
+# pt: o site respondeu {a0}
+# tr: сайтът отговори {a0}
+t-90213e25 = сайтът отговори { $a0 }
+
+# pt: o plugin terminou sem trazer nenhum arquivo
+# tr: приставката приключи, без да донесе файл
+t-758fc84d = приставката приключи, без да донесе файл
 
 # pt: a coleção do PC mudou; recomece a lista
 # tr: колекцията на PC се промени; започнете списъка отново
@@ -4508,6 +4632,10 @@ t-48ec29c7 = Следваща песен
 # tr: Намаляване на движението
 t-dc7ce27e = Намаляване на движението
 
+# pt: Repetidas
+# tr: Повторения
+t-834ed084 = Повторения
+
 # pt: Restaurar backup das estrelas e do “amei”
 # tr: Възстановяване на резервното копие на звездите и любимите
 t-86c96e2c = Възстановяване на резервното копие на звездите и любимите
@@ -4575,6 +4703,10 @@ t-5b24e19a = Импортирай от Spotify
 # pt: Tutorial
 # tr: Урок
 t-862a694f = Урок
+
+# pt: Verificador
+# tr: Проверка
+t-aafd9c75 = Проверка
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: Уикипедия и Wikimedia Commons
@@ -4748,6 +4880,10 @@ t-2d069d91 = Закачено към Библиотека
 # tr: Годините {a0}
 t-9f3d16ef = Годините { $a0 }
 
+# pt: Catálogo
+# tr: Каталог
+t-8f98eb48 = Каталог
+
 # pt: Chegou agora
 # tr: Току-що пристигнало
 t-ab1087c2 = Току-що пристигнало
@@ -4780,9 +4916,33 @@ t-14da8447 = Всички
 # tr: Слушахте го, но не е пускан от повече от шест месеца
 t-e36ee1d7 = Слушахте го, но не е пускан от повече от шест месеца
 
+# pt: Aviso quando sair disco novo de {nome}
+# tr: Ще разбереш, когато {nome} издаде нещо ново
+t-a62f1404 = Ще разбереш, когато { $nome } издаде нещо ново
+
+# pt: Copie o link de uma música ou de um álbum e tente de novo
+# tr: Копирай връзката на песен или албум и опитай пак
+t-2d471a7d = Копирай връзката на песен или албум и опитай пак
+
+# pt: Link recebido: vendo que música é
+# tr: Връзката е получена: разпознаване на музиката
+t-e21f9ed5 = Връзката е получена: разпознаване на музиката
+
 # pt: Não deu para gravar: {e}
 # tr: Не можа да се запише: {e}
 t-7dc8589a = Не можа да се запише: { $e }
+
+# pt: disco novo
+# tr: нов албум
+t-d7c957f7 = нов албум
+
+# pt: discos novos
+# tr: нови албуми
+t-bc93d8cf = нови албуми
+
+# pt: {a0} de quem você acompanha: veja em Buscar
+# tr: {a0} от следваните: виж в Търсене
+t-e6df3fa6 = { $a0 } от следваните: виж в Търсене
 
 # pt: “{titulo}” pedido: a esteira busca e baixa
 # tr: „{titulo}“ е заявен: конвейерът търси и изтегля
@@ -5040,6 +5200,10 @@ t-a96d12ed = Вече е в списъка.
 # tr: Оранжево
 t-4f91b7be = Оранжево
 
+# pt: Letras, dados, links e downloads por programas à parte
+# tr: Текстове, данни, връзки и сваляне чрез отделни програми
+t-b0ebe61a = Текстове, данни, връзки и сваляне чрез отделни програми
+
 # pt: Maior
 # tr: По-голям
 t-90114a6b = По-голям
@@ -5187,6 +5351,10 @@ t-fec31eac = Папки, проверка, конвертиране, метад�
 # pt: Plano
 # tr: Плоска
 t-a4c58c67 = Плоска
+
+# pt: Plugins
+# tr: Приставки
+t-847d7bcb = Приставки
 
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Например: feat.  ·  ft.  ·  &  ·  ;  (с интервали около тях, ако е нужно)
@@ -5360,9 +5528,117 @@ t-07a0dc8a = в края на песента
 # tr: {m} минути
 t-98d6cd07 = { $m } минути
 
+# pt: A fila começa às {a0}. Deixe o app aberto.
+# tr: Опашката започва в {a0}. Остави приложението отворено.
+t-62428cee = Опашката започва в { $a0 }. Остави приложението отворено.
+
+# pt: Copiado: {a0}
+# tr: Копирано: {a0}
+t-d9ab3b57 = Копирано: { $a0 }
+
+# pt: Downloads terminados
+# tr: Свалянето приключи
+t-f2431784 = Свалянето приключи
+
+# pt: Downloads terminados: {a0}
+# tr: Свалянето приключи: {a0}
+t-79e41349 = Свалянето приключи: { $a0 }
+
+# pt: Escreva a hora assim: 22:30
+# tr: Напиши часа така: 22:30
+t-4956c19b = Напиши часа така: 22:30
+
+# pt: Fechando o Audiophile
+# tr: Audiophile се затваря
+t-0989b0ce = Audiophile се затваря
+
+# pt: Fechar agora
+# tr: Затвори сега
+t-42608a20 = Затвори сега
+
+# pt: O app ficou aberto porque algo não baixou: {a0}
+# tr: Приложението остана отворено, защото нещо не се свали: {a0}
+t-3f6762bb = Приложението остана отворено, защото нещо не се свали: { $a0 }
+
+# pt: Os downloads começaram
+# tr: Свалянето започна
+t-b46d0185 = Свалянето започна
+
+# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
+# tr: Свалянето приключи. Приложението се затваря след 30 секунди, както поиска.
+t-c01a1200 = Свалянето приключи. Приложението се затваря след 30 секунди, както поиска.
+
+# pt: Só restam {a0} no disco dos downloads
+# tr: Остават само {a0} на диска за сваляне
+t-2a1452b7 = Остават само { $a0 } на диска за сваляне
+
+# pt: baixado
+# tr: свален
+t-3104be15 = свален
+
+# pt: baixados
+# tr: свалени
+t-9077ba92 = свалени
+
+# pt: download que falhou
+# tr: неуспешно сваляне
+t-f0441325 = неуспешно сваляне
+
+# pt: downloads que falharam
+# tr: неуспешни сваляния
+t-dd18b399 = неуспешни сваляния
+
+# pt: falharam
+# tr: неуспешни
+t-c3256195 = неуспешни
+
+# pt: {a0} · {a1}
+# tr: {a0} · {a1}
+t-63a69cd1 = { $a0 } · { $a1 }
+
 # pt: Abrir
 # tr: Отвори
 t-5a216c13 = Отвори
+
+# pt: Capa salva
+# tr: Обложката е запазена
+t-33d2eb63 = Обложката е запазена
+
+# pt: Data
+# tr: Дата
+t-3f5279c5 = Дата
+
+# pt: Estes arquivos não guardam informações que dê para editar
+# tr: Тези файлове не пазят сведения, които могат да се редактират
+t-09aac542 = Тези файлове не пазят сведения, които могат да се редактират
+
+# pt: Gravado em {a0}
+# tr: Записано в {a0}
+t-33790b36 = Записано в { $a0 }
+
+# pt: Já estava assim: nada foi gravado
+# tr: Вече беше така: нищо не е записано
+t-271da448 = Вече беше така: нищо не е записано
+
+# pt: Número da faixa
+# tr: Номер на песента
+t-6841be6b = Номер на песента
+
+# pt: Número do disco
+# tr: Номер на диска
+t-ce9536f4 = Номер на диска
+
+# pt: Use uma imagem JPEG ou PNG de até 20 MB
+# tr: Използвай изображение JPEG или PNG до 20 MB
+t-df3f0f03 = Използвай изображение JPEG или PNG до 20 MB
+
+# pt: Vários valores
+# tr: Различни стойности
+t-568094c4 = Различни стойности
+
+# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
+# tr: Файлове, които не можаха да се запишат: {a0}. Първият: {um}
+t-04b4cc86 = Файлове, които не можаха да се запишат: { $a0 }. Първият: { $um }
 
 # pt: A busca falhou: {e}
 # tr: Търсенето не успя: {e}
@@ -6441,6 +6717,58 @@ t-6d08036f = Профилът е върнат към точката за връ�
 # tr: Мини плейърът не можа да се отвори: {e}
 t-45ac1a2d = Мини плейърът не можа да се отвори: { $e }
 
+# pt: Artista e álbum
+# tr: Изпълнител и албум
+t-6c8bb28a = Изпълнител и албум
+
+# pt: Com o ano
+# tr: С годината
+t-fbb212b3 = С годината
+
+# pt: Como chegou
+# tr: Както е дошло
+t-9f50196a = Както е дошло
+
+# pt: Disco
+# tr: Диск
+t-ba204579 = Диск
+
+# pt: Este modelo tem uma parte que o app não conhece
+# tr: Този шаблон има част, която приложението не познава
+t-9e6207da = Този шаблон има част, която приложението не познава
+
+# pt: Não deu para limpar: {e}
+# tr: Почистването не успя: {e}
+t-95e17ace = Почистването не успя: { $e }
+
+# pt: O nome do arquivo precisa do título ou do número da faixa
+# tr: Името на файла трябва да има заглавие или номер на песента
+t-3763c4f2 = Името на файла трябва да има заглавие или номер на песента
+
+# pt: Outra pasta
+# tr: Друга папка
+t-83c13c8d = Друга папка
+
+# pt: Só o nome do arquivo
+# tr: Само името на файла
+t-ecb0d9b8 = Само името на файла
+
+# pt: {a0} liberados
+# tr: Освободени {a0}
+t-02b3a84d = Освободени { $a0 }
+
+# pt: Amarelo claro, quente e macio
+# tr: Светложълто, топло и меко
+t-d9b68815 = Светложълто, топло и меко
+
+# pt: Azul fundo com espuma
+# tr: Дълбоко синьо с пяна
+t-bc535337 = Дълбоко синьо с пяна
+
+# pt: Cacau
+# tr: Какао
+t-e830a6e8 = Какао
+
 # pt: Erro de escrita no tokens.toml
 # tr: Грешка при запис в tokens.toml
 t-4970880a = Грешка при запис в tokens.toml
@@ -6449,13 +6777,33 @@ t-4970880a = Грешка при запис в tokens.toml
 # tr: Грешка при запис в tokens.toml: {a0}
 t-558e0bc7 = Грешка при запис в tokens.toml: { $a0 }
 
+# pt: Manteiga
+# tr: Масло
+t-de98fe0b = Масло
+
+# pt: Marrom de chocolate e caramelo
+# tr: Кафяво на шоколад и карамел
+t-ab77ecdb = Кафяво на шоколад и карамел
+
+# pt: Mata
+# tr: Гора
+t-5c69ceb4 = Гора
+
 # pt: O pacote de tema {a0} não foi encontrado; usando o padrão.
 # tr: Пакетът с тема {a0} не е намерен; използва се стандартният.
 t-18594b81 = Пакетът с тема { $a0 } не е намерен; използва се стандартният.
 
+# pt: Oceano
+# tr: Океан
+t-b0f124fa = Океан
+
 # pt: Pasta vazia: falta o tokens.toml ou o layout.toml
 # tr: Празна папка: липсва tokens.toml или layout.toml
 t-ba9db337 = Празна папка: липсва tokens.toml или layout.toml
+
+# pt: Roxo de fim de tarde
+# tr: Лилаво на късен следобед
+t-aa5dff85 = Лилаво на късен следобед
 
 # pt: Só layout
 # tr: Само оформление
@@ -6465,9 +6813,21 @@ t-dd958f26 = Само оформление
 # tr: Текст без контраст в темата {nome}
 t-6ec32c04 = Текст без контраст в темата { $nome }
 
+# pt: Tinto escuro com rosa antigo
+# tr: Тъмночервено със старинно розово
+t-8a1272e6 = Тъмночервено със старинно розово
+
 # pt: Valor errado em {c}
 # tr: Грешна стойност в {c}
 t-fc58ed83 = Грешна стойност в { $c }
+
+# pt: Verde de folha e luz filtrada
+# tr: Зелено на листа и мека светлина
+t-84b4f669 = Зелено на листа и мека светлина
+
+# pt: Vinho
+# tr: Вино
+t-9d9adfab = Вино
 
 # pt: A faixa voltou a aparecer
 # tr: Песента се показва отново
@@ -6521,13 +6881,65 @@ t-e3c3560e = { $a0 } в { $a1 }
 # tr: Изтегли
 t-21840a9a = Изтегли
 
+# pt: Dados das músicas
+# tr: Данни за песните
+t-322232c7 = Данни за песните
+
+# pt: Ele baixa músicas dos sites que declara.
+# tr: Сваля музика от сайтовете, които посочва.
+t-ab6a51e0 = Сваля музика от сайтовете, които посочва.
+
+# pt: Ele diz em que outros lugares está a música de um link.
+# tr: Казва къде другаде е музиката от връзка.
+t-0c9589e2 = Казва къде другаде е музиката от връзка.
+
+# pt: Ele procura dados das músicas.
+# tr: Търси данни за песните.
+t-3bc1d9f5 = Търси данни за песните.
+
+# pt: Ele procura letras.
+# tr: Търси текстове.
+t-18b4134c = Търси текстове.
+
 # pt: Instalar
 # tr: Инсталирай
 t-3f2e391f = Инсталирай
 
+# pt: Instalar {nome}?
+# tr: Да се инсталира ли {nome}?
+t-52d090bf = Да се инсталира ли { $nome }?
+
 # pt: Letras
 # tr: Текстове
 t-9fba25b8 = Текстове
+
+# pt: Links
+# tr: Връзки
+t-9202088e = Връзки
+
+# pt: Remover
+# tr: Премахни
+t-66a25ebd = Премахни
+
+# pt: Remover {nome}?
+# tr: Да се премахне ли {nome}?
+t-72ad693d = Да се премахне ли { $nome }?
+
+# pt: Sites que ele declara: {s}
+# tr: Посочени сайтове: {s}
+t-c8ebb11f = Посочени сайтове: { $s }
+
+# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
+# tr: Маха се само програмата. Настройките ѝ остават, ако я инсталираш пак.
+t-5f5de022 = Маха се само програмата. Настройките ѝ остават, ако я инсталираш пак.
+
+# pt: {nome} instalado
+# tr: Инсталирано: {nome}
+t-792a934b = Инсталирано: { $nome }
+
+# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
+# tr: Това е програма, направена от друг човек, и работи на компютъра ти с твоите права: инсталирай я само ако вярваш на автора.
+t-2e99a0b2 = Това е програма, направена от друг човек, и работи на компютъра ти с твоите права: инсталирай я само ако вярваш на автора.
 
 # pt: Abrir Tocando agora
 # tr: Отвори „Сега свири“
@@ -7141,6 +7553,18 @@ t-e579ddc6 = Soulseek не е свързан: екранът му се отва�
 # tr: За вас
 t-133cce52 = За вас
 
+# pt: Pedindo, o seu plugin de baixar tenta primeiro. No Soulseek, você escolhe de quem baixar.
+# tr: При поръчка първо опитва твоята приставка за сваляне. В Soulseek ти избираш от кого да свалиш.
+t-1dfc57ea = При поръчка първо опитва твоята приставка за сваляне. В Soulseek ти избираш от кого да свалиш.
+
+# pt: Pedir a música
+# tr: Поръчай песента
+t-76fbbaf4 = Поръчай песента
+
+# pt: Pedir o álbum
+# tr: Поръчай албума
+t-9d7f8700 = Поръчай албума
+
 # pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
 # tr: Откъси от вашата колекция, започващи от най-хубавата част. Каквото сте слушали най-малко, е първо.
 t-eb5598af = Откъси от вашата колекция, започващи от най-хубавата част. Каквото сте слушали най-малко, е първо.
@@ -7177,6 +7601,50 @@ t-90798938 = Виж всички
 # tr: ↑ ↓ или колелцето на мишката сменят · S запазва · Enter пуска цялата песен · Интервал паузира
 t-f0b0b60a = ↑ ↓ или колелцето на мишката сменят · S запазва · Enter пуска цялата песен · Интервал паузира
 
+# pt: Acompanhar: avisa quando sair disco novo
+# tr: Следвай: известява за нов албум
+t-2db9f3c8 = Следвай: известява за нов албум
+
+# pt: Confira a escrita, ou procure direto no Soulseek.
+# tr: Провери изписването или търси направо в Soulseek.
+t-aaebc728 = Провери изписването или търси направо в Soulseek.
+
+# pt: Dispensar
+# tr: Скрий
+t-ba9d7384 = Скрий
+
+# pt: Guardados para depois
+# tr: Запазени за после
+t-823b3cad = Запазени за после
+
+# pt: Guardar para depois
+# tr: Запази за после
+t-cc81f5cd = Запази за после
+
+# pt: Já na coleção
+# tr: Вече е в колекцията
+t-d3051f74 = Вече е в колекцията
+
+# pt: Nada com esse nome no catálogo
+# tr: В каталога няма нищо с това име
+t-09b1da41 = В каталога няма нищо с това име
+
+# pt: No MusicBrainz, a enciclopédia aberta da música.
+# tr: От MusicBrainz, отворената музикална енциклопедия.
+t-d11f51ed = От MusicBrainz, отворената музикална енциклопедия.
+
+# pt: O catálogo não respondeu
+# tr: Каталогът не отговори
+t-8db0c0e1 = Каталогът не отговори
+
+# pt: Outro
+# tr: Друго
+t-335a3648 = Друго
+
+# pt: Parar de acompanhar
+# tr: Спри да следваш
+t-803fb5e4 = Спри да следваш
+
 # pt: Pedido
 # tr: Заявено
 t-017a30b4 = Заявено
@@ -7185,13 +7653,49 @@ t-017a30b4 = Заявено
 # tr: Поръчай
 t-619b6f35 = Поръчай
 
+# pt: Procurando no catálogo
+# tr: Търсене в каталога
+t-a019d98c = Търсене в каталога
+
+# pt: Saiu de quem você acompanha
+# tr: Ново от следваните
+t-b88caa7b = Ново от следваните
+
 # pt: Tentar de novo
 # tr: Опитай отново
 t-3e4ea7be = Опитай отново
 
+# pt: Tirar dos guardados
+# tr: Махни от запазените
+t-8049c8a3 = Махни от запазените
+
 # pt: Trazer
 # tr: Пренеси
 t-49cfe3c3 = Пренеси
+
+# pt: Trazer a música deste link
+# tr: Вземи песента от тази връзка
+t-b3f33a1f = Вземи песента от тази връзка
+
+# pt: Trazer o álbum deste link
+# tr: Вземи албума от тази връзка
+t-4c33ae13 = Вземи албума от тази връзка
+
+# pt: Vem do próprio site, se ele oferecer o arquivo. Senão, o app procura no Soulseek.
+# tr: Идва от самия сайт, ако той предлага файла. Иначе приложението търси в Soulseek.
+t-5624ecd7 = Идва от самия сайт, ако той предлага файла. Иначе приложението търси в Soulseek.
+
+# pt: Vem do próprio site, se ele oferecer o arquivo. Senão, o app tenta os seus plugins e depois o Soulseek.
+# tr: Идва от самия сайт, ако той предлага файла. Иначе приложението опитва приставките ти и после Soulseek.
+t-78a455a6 = Идва от самия сайт, ако той предлага файла. Иначе приложението опитва приставките ти и после Soulseek.
+
+# pt: Você acompanha
+# tr: Следваш
+t-6dfbdbce = Следваш
+
+# pt: Álbuns que faltam
+# tr: Липсващи албуми
+t-70e7bfb3 = Липсващи албуми
 
 # pt: ALEMANHA
 # tr: ГЕРМАНИЯ
@@ -7561,6 +8065,10 @@ t-2f5ef26a = Колекцията, както е на диска, папка п�
 # tr: Конвейерът търси в Soulseek наистина безкомпресионна версия и я сменя, когато пристигне и мине проверката; старата отива в _substituidos
 t-26af83b6 = Конвейерът търси в Soulseek наистина безкомпресионна версия и я сменя, когато пристигне и мине проверката; старата отива в _substituidos
 
+# pt: A lista das suas faixas numa planilha, em JSON ou como playlist
+# tr: Списъкът на песните ти като таблица, JSON или плейлист
+t-30d1da6b = Списъкът на песните ти като таблица, JSON или плейлист
+
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Стандартната рамка на Windows вместо лентата, начертана от приложението
 t-66b6ba3b = Стандартната рамка на Windows вместо лентата, начертана от приложението
@@ -7869,6 +8377,10 @@ t-03cd6f83 = Как устройството показва този компю�
 # tr: Как телефонът намира компютъра, Tailscale и как да настроиш собствен релей
 t-2e6ae1df = Как телефонът намира компютъра, Tailscale и как да настроиш собствен релей
 
+# pt: Compare as versões e fique com a melhor
+# tr: Сравни версиите и запази най-добрата
+t-dd8894c0 = Сравни версиите и запази най-добрата
+
 # pt: Completar metadados
 # tr: Допълване на метаданни
 t-efb46554 = Допълване на метаданни
@@ -8112,6 +8624,10 @@ t-3b2bf16e = Избягване на изкривяване
 # pt: Exportar
 # tr: Експортиране
 t-af3c240c = Експортиране
+
+# pt: Exportar a coleção
+# tr: Изнеси колекцията
+t-ea801b81 = Изнеси колекцията
 
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Песните със същото име на албум остават заедно, дори от различни изпълнители
@@ -8368,6 +8884,10 @@ t-37c44b96 = Метаданни от MusicBrainz
 # pt: Médias
 # tr: Средни
 t-7c91f033 = Средни
+
+# pt: Músicas repetidas
+# tr: Повтарящи се песни
+t-2733e801 = Повтарящи се песни
 
 # pt: Na barra de reprodução, ao lado de tocar
 # tr: В лентата за възпроизвеждане, до бутона за пускане
@@ -9033,6 +9553,10 @@ t-53995d09 = Използвайте Ctrl, Alt или Win заедно с кла�
 # tr: V0 и V2: променлив битрейт (V0 е най-добър); по подразбиране {q}
 t-593040fc = V0 и V2: променлив битрейт (V0 е най-добър); по подразбиране { $q }
 
+# pt: Ver
+# tr: Виж
+t-e4bb0022 = Виж
+
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Безкомпресионна версия на фалшивите FLAC ({a0})
 t-ae8bc49e = Безкомпресионна версия на фалшивите FLAC ({ $a0 })
@@ -9277,9 +9801,89 @@ t-d37a11cf = Отвори папката
 # tr: Известявай
 t-4e42b051 = Известявай
 
+# pt: Começar já
+# tr: Започни сега
+t-aa442e1e = Започни сега
+
+# pt: Começar às
+# tr: Започни в
+t-7930b024 = Започни в
+
+# pt: Fechar o app
+# tr: Затвори приложението
+t-964b0a62 = Затвори приложението
+
+# pt: O que está na fila espera até essa hora. Deixe vazio para baixar já.
+# tr: Опашката чака до този час. Остави празно, за да сваляш сега.
+t-fa6696a4 = Опашката чака до този час. Остави празно, за да сваляш сега.
+
+# pt: Plano da fila
+# tr: План на опашката
+t-f1ea3c38 = План на опашката
+
 # pt: Pronto
 # tr: Готово
 t-250df077 = Готово
+
+# pt: Quando a fila acabar
+# tr: Когато опашката свърши
+t-68fe8c3c = Когато опашката свърши
+
+# pt: Quando a fila acabar, a pasta abre
+# tr: Когато опашката свърши, папката се отваря
+t-fd873caa = Когато опашката свърши, папката се отваря
+
+# pt: Quando a fila acabar, o app avisa
+# tr: Когато опашката свърши, приложението известява
+t-1fb010e8 = Когато опашката свърши, приложението известява
+
+# pt: Quando a fila acabar, o app fecha
+# tr: Когато опашката свърши, приложението се затваря
+t-910cc5df = Когато опашката свърши, приложението се затваря
+
+# pt: Vale só para esta fila. O app só fecha se tudo tiver baixado e a esteira tiver parado.
+# tr: Важи само за тази опашка. Приложението се затваря само ако всичко е свалено и обработката е спряла.
+t-4d364add = Важи само за тази опашка. Приложението се затваря само ако всичко е свалено и обработката е спряла.
+
+# pt: Editar informações
+# tr: Редактирай сведенията
+t-453c2f24 = Редактирай сведенията
+
+# pt: Editar {n} faixas
+# tr: Редактирай песни: {n}
+t-1105fe12 = Редактирай песни: { $n }
+
+# pt: Medir o volume
+# tr: Измери силата на звука
+t-90614eaf = Измери силата на звука
+
+# pt: Procurar dados
+# tr: Потърси данни
+t-5c0a502a = Потърси данни
+
+# pt: Salvar a capa num arquivo
+# tr: Запази обложката във файл
+t-f395defd = Запази обложката във файл
+
+# pt: Sem capa
+# tr: Без обложка
+t-098b44f3 = Без обложка
+
+# pt: Só os campos que você mudar são gravados, em todas elas.
+# tr: Записват се само полетата, които промениш, във всички песни.
+t-41072fc5 = Записват се само полетата, които промениш, във всички песни.
+
+# pt: Tirar a capa
+# tr: Махни обложката
+t-eb377c7f = Махни обложката
+
+# pt: Trocar a capa
+# tr: Смени обложката
+t-ffb34aac = Смени обложката
+
+# pt: separe com ;
+# tr: разделяй с ;
+t-db34e203 = разделяй с ;
 
 # pt: {a0} de {a1}
 # tr: {a0} от {a1}
@@ -9441,6 +10045,10 @@ t-b750572a = Изтеглете албум на екрана на Soulseek: то
 # tr: Търсене: {c}
 t-ce573740 = Търсене: { $c }
 
+# pt: Colar link
+# tr: Постави връзка
+t-2d39964a = Постави връзка
+
 # pt: Conversão: {a0}
 # tr: Конвертиране: {a0}
 t-534eeab1 = Конвертиране: { $a0 }
@@ -9597,6 +10205,10 @@ t-8b09a21e = Смени източника
 # tr: Всичко е актуално. Каквото изтеглите в Soulseek, влиза тук само.
 t-fce2acf5 = Всичко е актуално. Каквото изтеглите в Soulseek, влиза тук само.
 
+# pt: Usar o Soulseek
+# tr: Използвай Soulseek
+t-896ebd7e = Използвай Soulseek
+
 # pt: corte em {a0_f} kHz
 # tr: отрязване при {a0_f} kHz
 t-76c7e569 = отрязване при { $a0_f } kHz
@@ -9624,6 +10236,10 @@ t-291a4b55 = опит
 # pt: tentativas
 # tr: опита
 t-da644cd2 = опита
+
+# pt: vindo de {a0}
+# tr: идва от {a0}
+t-26b851f9 = идва от { $a0 }
 
 # pt: {a0_f}% de certeza
 # tr: {a0_f}% сигурност
@@ -10213,6 +10829,18 @@ t-f16b4ab3 = Винаги отгоре (включено)
 # tr: Обратно към пълния прозорец
 t-cd8f4932 = Обратно към пълния прозорец
 
+# pt: A prévia aparece quando a coleção tiver músicas.
+# tr: Прегледът се появява, когато в колекцията има музика.
+t-1accb867 = Прегледът се появява, когато в колекцията има музика.
+
+# pt: Capas guardadas
+# tr: Запазени обложки
+t-df6cc2c7 = Запазени обложки
+
+# pt: Como fica
+# tr: Как ще изглежда
+t-76d4c554 = Как ще изглежда
+
 # pt: Limpar
 # tr: Изчисти
 t-d06c222c = Изчисти
@@ -10221,9 +10849,33 @@ t-d06c222c = Изчисти
 # tr: Измерване…
 t-31acd889 = Измерване…
 
+# pt: Modelo
+# tr: Шаблон
+t-0dcd228f = Шаблон
+
+# pt: O que chega fica com as pastas e os nomes que trouxe
+# tr: Пристигналото пази своите папки и имена
+t-25d1b062 = Пристигналото пази своите папки и имена
+
+# pt: Pastas e nomes
+# tr: Папки и имена
+t-aad16c18 = Папки и имена
+
 # pt: Usar
 # tr: Използвай
 t-e89bbd4e = Използвай
+
+# pt: Vale para o que chegar daqui em diante. O que já está na coleção não muda de lugar.
+# tr: Важи за това, което пристигне отсега нататък. Вече наличното в колекцията остава на мястото си.
+t-a1a591ab = Важи за това, което пристигне отсега нататък. Вече наличното в колекцията остава на мястото си.
+
+# pt: {a0} · nada sobrando
+# tr: {a0} · нищо излишно
+t-41ad0573 = { $a0 } · нищо излишно
+
+# pt: {a0} · {a1} de músicas que já saíram da coleção
+# tr: {a0} · {a1} от песни, които вече не са в колекцията
+t-7873fddd = { $a0 } · { $a1 } от песни, които вече не са в колекцията
 
 # pt: Arquivo
 # tr: Файл
@@ -10693,6 +11345,14 @@ t-cb3d1cb6 = Албуми, които липсват от { $artista }
 # tr: „{nome}“ е импортиран
 t-f40cab2c = „{ $nome }“ е импортиран
 
+# pt: Ao mesmo tempo
+# tr: Едновременно
+t-933c3135 = Едновременно
+
+# pt: Baixar primeiro pelos plugins
+# tr: Първо сваляй през приставките
+t-2781b730 = Първо сваляй през приставките
+
 # pt: Editar
 # tr: Редактиране
 t-39461426 = Редактиране
@@ -10701,9 +11361,137 @@ t-39461426 = Редактиране
 # tr: Избери файл
 t-f4bb09b3 = Избери файл
 
+# pt: Instalados
+# tr: Инсталирани
+t-cb51f753 = Инсталирани
+
+# pt: Nenhum plugin instalado
+# tr: Няма инсталирани приставки
+t-ff232526 = Няма инсталирани приставки
+
+# pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
+# tr: В твоя файл с правила има грешка и той не важи. Правилата на приложението продължават да важат.
+t-39b4af52 = В твоя файл с правила има грешка и той не важи. Правилата на приложението продължават да важат.
+
 # pt: Pedidos
 # tr: Заявки
 t-1a5ac945 = Заявки
+
+# pt: Pedir confirmação
+# tr: Искай потвърждение
+t-72b24dcd = Искай потвърждение
+
+# pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
+# tr: Приставките са отделни програми: дават повече места за търсене на текстове, данни и музика.
+t-5f775124 = Приставките са отделни програми: дават повече места за търсене на текстове, данни и музика.
+
+# pt: Precisa de um navegador à parte: aqui pode não funcionar
+# tr: Нужен е отделен браузър: тук може да не работи
+t-242eb9c1 = Нужен е отделен браузър: тук може да не работи
+
+# pt: Quantos pedidos os plugins baixam juntos
+# tr: Колко поръчки свалят приставките заедно
+t-c5814c7d = Колко поръчки свалят приставките заедно
+
+# pt: Regras
+# tr: Правила
+t-752ec18d = Правила
+
+# pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
+# tr: Става .fext или .zip. Приложението показва какво прави, преди да го инсталира
+t-adb78637 = Става .fext или .zip. Приложението показва какво прави, преди да го инсталира
+
+# pt: Solte aqui o arquivo do plugin
+# tr: Пусни тук файла на приставката
+t-883fbce8 = Пусни тук файла на приставката
+
+# pt: Suas regras
+# tr: Твоите правила
+t-a95345d7 = Твоите правила
+
+# pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
+# tr: Всяка поръчка опитва приставките за сваляне. Soulseek се включва, когато те нямат или не успеят
+t-921b009d = Всяка поръчка опитва приставките за сваляне. Soulseek се включва, когато те нямат или не успеят
+
+# pt: Todos os tipos
+# tr: Всички видове
+t-ed3e76ff = Всички видове
+
+# pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
+# tr: Текстов файл с това какво може всяка услуга. Важи веднага щом го запазиш
+t-2c7485d3 = Текстов файл с това какво може всяка услуга. Важи веднага щом го запазиш
+
+# pt: regra do app
+# tr: правило на приложението
+t-85dc7d82 = правило на приложението
+
+# pt: regra sua
+# tr: твое правило
+t-8587a753 = твое правило
+
+# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
+# tr: Една и съща песен, запазена повече от веднъж. Премахнатото отива в кошчето на приложението.
+t-419eb8ed = Една и съща песен, запазена повече от веднъж. Премахнатото отива в кошчето на приложението.
+
+# pt: Cada música da coleção está guardada uma vez só.
+# tr: Всяка песен в колекцията е запазена само веднъж.
+t-9eaccde3 = Всяка песен в колекцията е запазена само веднъж.
+
+# pt: Comparar no Verificador
+# tr: Сравни в Проверка
+t-aa22acb7 = Сравни в Проверка
+
+# pt: Em álbuns diferentes
+# tr: В различни албуми
+t-83393d1e = В различни албуми
+
+# pt: Lendo a coleção…
+# tr: Четене на колекцията…
+t-250d8a38 = Четене на колекцията…
+
+# pt: Melhor qualidade
+# tr: Най-добро качество
+t-2fe60c00 = Най-добро качество
+
+# pt: Mostrar mais
+# tr: Покажи още
+t-d9f6a0cb = Покажи още
+
+# pt: Nada repetido
+# tr: Няма повторения
+t-e4016b51 = Няма повторения
+
+# pt: Nenhum álbum tem a mesma faixa duas vezes.
+# tr: Никой албум няма една и съща песен два пъти.
+t-17be3c6b = Никой албум няма една и съща песен два пъти.
+
+# pt: Nenhuma faixa aparece em mais de um álbum.
+# tr: Никоя песен не е в повече от един албум.
+t-fe48c25c = Никоя песен не е в повече от един албум.
+
+# pt: No mesmo álbum
+# tr: В същия албум
+t-d73ed433 = В същия албум
+
+# pt: Sem álbum
+# tr: Без албум
+t-9f2e6788 = Без албум
+
+# pt: Um instante.
+# tr: Един момент.
+t-7e2b4ec1 = Един момент.
+
+# pt: música repetida
+# tr: повтаряща се песен
+t-7ca4b221 = повтаряща се песен
+
+# pt: músicas repetidas
+# tr: повтарящи се песни
+t-f8379321 = повтарящи се песни
+
+# pt: {a0} · {a1} a mais
+# tr: {a0} · {a1} в повече
+t-7bfcafac = { $a0 } · { $a1 } в повече
 
 # pt:  · {a0} na fila
 # tr:  · {a0} в опашката
@@ -11089,6 +11877,10 @@ t-07cbfa4d = Акаунтът е в употреба другаде: затво�
 # tr: Личен чат
 t-641ce4a3 = Личен чат
 
+# pt: Copiar a lista do que falhou
+# tr: Копирай списъка на неуспешните
+t-02ede15a = Копирай списъка на неуспешните
+
 # pt: Criar conta
 # tr: Създай акаунт
 t-72546ccf = Създай акаунт
@@ -11380,6 +12172,10 @@ t-2fc6573c = Поискай списъка и профила отново
 # pt: Perguntando à rede…
 # tr: Пита се мрежата…
 t-72954b01 = Пита се мрежата…
+
+# pt: Plano da fila: hora e o que fazer no fim
+# tr: План на опашката: час и какво да стане накрая
+t-a8cf90d6 = План на опашката: час и какво да стане накрая
 
 # pt: Porta de escuta
 # tr: Порт за слушане
@@ -13021,6 +13817,10 @@ t-ff75b175 = Щракнете с десния бутон върху песен �
 # tr: С обработка
 t-ea5ee7b7 = С обработка
 
+# pt: Conferir no Verificador
+# tr: Провери в Проверка
+t-bbc55d88 = Провери в Проверка
+
 # pt: EM PAUSA
 # tr: НА ПАУЗА
 t-13b1f591 = НА ПАУЗА
@@ -13045,6 +13845,10 @@ t-2f183caf = Опашка
 # tr: Опашка · {a0}
 t-a54af4ad = Опашка · { $a0 }
 
+# pt: Gravar a letra no arquivo
+# tr: Запиши текста във файла
+t-8fcadf41 = Запиши текста във файла
+
 # pt: Instrumental
 # tr: Инструментална
 t-19bad85d = Инструментална
@@ -13065,6 +13869,10 @@ t-13b9406d = Търсим в LRCLIB, отворена колекция от си
 # tr: Сложете файл .lrc със същото име до песента и тя ще се показва тук, синхронизирана.
 t-db1e05a1 = Сложете файл .lrc със същото име до песента и тя ще се показва тук, синхронизирана.
 
+# pt: Procurar a letra de novo
+# tr: Потърси текста отново
+t-f482308b = Потърси текста отново
+
 # pt: Repetir só este bloco
 # tr: Повтори само този блок
 t-ef752c2d = Повтори само този блок
@@ -13084,6 +13892,10 @@ t-500b0e08 = Премахни от опашката
 # pt: Tirar o bloco da fila
 # tr: Премахни блока от опашката
 t-87570bdc = Премахни блока от опашката
+
+# pt: Ver o espectro
+# tr: Виж спектъра
+t-390a2152 = Виж спектъра
 
 # pt: Voltar à linha atual
 # tr: Върни се към текущия ред
@@ -13145,6 +13957,70 @@ t-8a7aa373 = Назад (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt: Arquivo danificado
+# tr: Повреден файл
+t-85dc69e2 = Повреден файл
+
+# pt: Arquivo íntegro
+# tr: Здрав файл
+t-bb6ceb89 = Здрав файл
+
+# pt: Com perdas
+# tr: Със загуби
+t-83be8e63 = Със загуби
+
+# pt: Desenhando o espectro…
+# tr: Рисуване на спектъра…
+t-007123be = Рисуване на спектъра…
+
+# pt: Diz ter {b} bits, mas só usa {u}
+# tr: Обявява {b} бита, а използва само {u}
+t-98952983 = Обявява { $b } бита, а използва само { $u }
+
+# pt: Escolher arquivos
+# tr: Избери файлове
+t-02705940 = Избери файлове
+
+# pt: Este formato já é com perdas: o corte nos agudos é normal nele.
+# tr: Този формат вече е със загуби: срязването на високите е нормално за него.
+t-55d52d5a = Този формат вече е със загуби: срязването на високите е нормално за него.
+
+# pt: Integridade não conferida
+# tr: Целостта не е проверена
+t-5f1b4a07 = Целостта не е проверена
+
+# pt: Lendo o arquivo inteiro…
+# tr: Четене на целия файл…
+t-0c46b52d = Четене на целия файл…
+
+# pt: Não deu para desenhar o espectro: {e}
+# tr: Спектърът не можа да се нарисува: {e}
+t-ce5ddd57 = Спектърът не можа да се нарисува: { $e }
+
+# pt: Solte músicas ou uma pasta aqui
+# tr: Пусни песни или папка тук
+t-c85ff353 = Пусни песни или папка тук
+
+# pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
+# tr: MP3, превърнат във FLAC, губи високите тонове и това личи в спектъра като прав срез горе. Проверката рисува цялата песен и казва какво е открила.
+t-ba3947c0 = MP3, превърнат във FLAC, губи високите тонове и това личи в спектъра като прав срез горе. Проверката рисува цялата песен и казва какво е открила.
+
+# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
+# tr: Виж дали файл от която и да е папка наистина е без загуби. Нищо не се променя.
+t-f578d36a = Виж дали файл от която и да е папка наистина е без загуби. Нищо не се променя.
+
+# pt: {a0} de {a1} conferidos
+# tr: Проверени {a0} от {a1}
+t-f205acbd = Проверени { $a0 } от { $a1 }
+
+# pt: {a0} · nenhum problema
+# tr: {a0} · няма проблеми
+t-6d3b79b8 = { $a0 } · няма проблеми
+
+# pt: {a0} · {a1} com problema
+# tr: {a0} · с проблем: {a1}
+t-1f77eef2 = { $a0 } · с проблем: { $a1 }
+
 # pt: Barras
 # tr: Ленти
 t-108ef358 = Ленти
@@ -13161,9 +14037,41 @@ t-761ac970 = Линии
 # tr: Визуализатор · {a0} (щракни за смяна)
 t-db6a89b7 = Визуализатор · { $a0 } (щракни за смяна)
 
+# pt: A coleção está vazia
+# tr: Колекцията е празна
+t-bff13d9d = Колекцията е празна
+
+# pt: Coleção exportada: {a0}
+# tr: Колекцията е изнесена: {a0}
+t-5cef719a = Колекцията е изнесена: { $a0 }
+
+# pt: Ficar com esta
+# tr: Запази тази
+t-09a0e066 = Запази тази
+
+# pt: Ficar só com a versão {a0}?
+# tr: Да остане само версията {a0}?
+t-34674dee = Да остане само версията { $a0 }?
+
+# pt: Letra gravada no arquivo
+# tr: Текстът е записан във файла
+t-a21a888f = Текстът е записан във файла
+
+# pt: Nada foi tirado: {e}
+# tr: Нищо не е премахнато: {e}
+t-cf4ebb45 = Нищо не е премахнато: { $e }
+
+# pt: Não há letra baixada para esta faixa
+# tr: Няма свален текст за тази песен
+t-de535dca = Няма свален текст за тази песен
+
 # pt: Procurando a letra…
 # tr: Търсим текста…
 t-47deaabd = Търсим текста…
+
+# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
+# tr: Отива в кошчето на приложението: {lista}. Оценката и харесването минават към оставащата, а плейлистите се обновяват.
+t-22a5d88b = Отива в кошчето на приложението: { $lista }. Оценката и харесването минават към оставащата, а плейлистите се обновяват.
 
 # pt: faixa
 # tr: песен
@@ -13172,6 +14080,10 @@ t-d14c07b0 = песен
 # pt: faixas
 # tr: песни
 t-3db037f9 = песни
+
+# pt: {a0} na lixeira do app
+# tr: {a0} в кошчето на приложението
+t-9292b5ed = { $a0 } в кошчето на приложението
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Ключът и тайната са по 32 букви и цифри. Копирайте и двете от страницата на API.
@@ -14104,3 +15016,11 @@ t-a69ec6bd = файлът е твърде голям
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Файлът tokens.toml от темовия пакет не се зареди ({e}); използва се стандартният.
 t-f936d01c = Файлът tokens.toml от темовия пакет не се зареди ({ $e }); използва се стандартният.
+
+# pt: Nenhum arquivo de música aí
+# tr: Там няма музикални файлове
+t-42cd2d0b = Там няма музикални файлове
+
+# pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
+# tr: Взети са първите файлове на брой {a0}: това е границата за веднъж
+t-9841c7c7 = Взети са първите файлове на брой { $a0 }: това е границата за веднъж
