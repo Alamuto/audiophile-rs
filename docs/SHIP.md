@@ -537,6 +537,15 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
+## 2.1.0 publicada (21/12)
+
+Notas em `docs/NOTAS-2.1.0.md`: capas que faltam e foto do artista (Trocar capa/foto, também no celular), navegador dos
+plugins entregue pelo app (contrato em `docs/NAVEGADOR-DOS-PLUGINS.md`) e lista de bloqueio, paridade com o formato `.fext`,
+avisos da Esteira. Textos novos só em PT e EN. Zip `f818f3b6…6215` (assinado, `--version` 2.1.0, sem caminhos locais,
+abre num perfil novo), apk `versionCode` 20100, certificado `5132e8c5…89e5`; no emulador a 2.0.1 oficial atualizou para a
+2.1.0 e abriu sem falhas. CI verde no `8ea6fc0`. Downloads de `latest` iguais aos locais. Não provado: celular real e 4G,
+o navegador dos plugins com um navegador de verdade, downloads reais.
+
 ## 2.0.1 publicada (21/12)
 
 Notas em `docs/NOTAS-2.0.1.md`: correções no PC vindas do uso (plugins, letras, abas, Esteira). Zip `0042c4ba…17da` (assinado,
