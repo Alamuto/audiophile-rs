@@ -2,7 +2,7 @@ name: ci
 on:
   push:
     # texto puro não muda o que é testado
-    paths-ignore: ["**.md", "docs/**"]
+    paths-ignore: ["**.md", "docs/**", "tools/dev/**/*.ps1", "tools/dev/LEIA-ME.md", ".claude/**"]
   pull_request:
 
 # um envio novo no mesmo branch cancela o anterior, que já não interessa
@@ -32,6 +32,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # o histórico deixa ver o que mudou desde o envio anterior
+          fetch-depth: 0
       - name: Linux libs
         if: runner.os == 'Linux'
         # a imagem do GitHub traz a fonte da Microsoft, que às vezes recusa (403) e derruba o update
@@ -48,7 +51,7 @@ jobs:
       - if: matrix.tarefa == 'clippy'
         run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
       - if: matrix.tarefa == 'test'
-        run: python -X utf8 tools/dev/testes.py --juntos 4 --workspace --exclude gpui-nowplaying
+        run: python -X utf8 tools/dev/testes.py --juntos 4 --workspace --exclude gpui-nowplaying --so-se-mudou "${{ github.event.before || github.event.pull_request.base.sha }}"
       - name: Receptor de feedback
         if: matrix.tarefa == 'test' && runner.os == 'Linux'
         run: node --test tools/receptor-feedback/teste.mjs

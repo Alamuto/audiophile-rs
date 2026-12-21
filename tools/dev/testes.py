@@ -24,6 +24,46 @@ if (os.cpu_count() or 1) < 12:
     SOZINHOS.add(("sync", "ouvir"))
 
 
+# mexer em qualquer um destes roda tudo
+GLOBAIS = ("Cargo.lock", "Cargo.toml", "vendor/", ".github/workflows/", "tools/dev/testes.py", ".cargo/", "rust-toolchain")
+
+
+def sozinhos_mudaram(base):
+    """Diz se os testes sozinhos precisam rodar e por quê. Na dúvida, roda (True)."""
+    if not base or set(base) == {"0"}:
+        return True, "sem faixa de commits"
+    d = subprocess.run(["git", "diff", "--name-only", base, "HEAD"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8")
+    m = subprocess.run(["cargo", "metadata", "--format-version", "1", "--no-deps"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8")
+    if d.returncode or m.returncode:
+        return True, "não deu para calcular a faixa"
+    arquivos = [a.strip() for a in d.stdout.splitlines() if a.strip()]
+    raiz = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    for a in arquivos:
+        if a.startswith(GLOBAIS):
+            return True, f"mudou {a}"
+    pacotes = json.loads(m.stdout)["packages"]
+    dir_de = {os.path.normcase(os.path.dirname(x["manifest_path"])): x for x in pacotes}
+    # fecho dos crates locais de que os testes sozinhos dependem
+    fila = [x for x in pacotes if os.path.basename(os.path.dirname(x["manifest_path"])) in {p for p, _ in SOZINHOS}]
+    visto = set()
+    while fila:
+        x = fila.pop()
+        pasta = os.path.normcase(os.path.dirname(x["manifest_path"]))
+        if pasta in visto:
+            continue
+        visto.add(pasta)
+        for dep in x["dependencies"]:
+            alvo = dep.get("path") and dir_de.get(os.path.normcase(os.path.normpath(dep["path"])))
+            if alvo:
+                fila.append(alvo)
+    prefixos = [os.path.relpath(v, os.path.normcase(raiz)).replace("\\", "/") + "/" for v in visto]
+    for a in arquivos:
+        for pref in prefixos:
+            if a.lower().startswith(pref.lower()):
+                return True, f"mudou {a}"
+    return False, "nenhum crate deles (nem dependência local) mudou"
+
+
 FILTRO = []
 
 
@@ -78,12 +118,24 @@ def main():
         i = args.index("--filtro")
         FILTRO.append(args[i + 1])
         del args[i : i + 2]
+    desde = None
+    if "--so-se-mudou" in args:
+        i = args.index("--so-se-mudou")
+        desde = args[i + 1]
+        del args[i : i + 2]
     extra = args or ["--workspace"]
     t0 = time.time()
     progs = compilar(extra)
     t1 = time.time()
     so = [p for p in progs if (p[0], p[1].replace("-", "_")) in SOZINHOS]
     resto = [p for p in progs if p not in so]
+    if desde is not None:
+        rodam, porque = sozinhos_mudaram(desde)
+        if rodam:
+            print(f"testes sozinhos: rodando todos ({porque})")
+        else:
+            print("testes sozinhos PULADOS: " + ", ".join(f"{p[0]}/{p[1]}" for p in so) + f" ({porque})")
+            so = []
     with ThreadPoolExecutor(juntos) as ex:
         res = list(ex.map(rodar, resto))
     res += [rodar(p) for p in so]
