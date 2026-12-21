@@ -28,4 +28,18 @@ um evento `result`.
 `title` e `url` (https, de um site da ficha) são obrigatórios. Sem `list`, a busca mostra uma linha só, que entrega a
 busca inteira ao plugin.
 
+## Navegador
+
+Um plugin que precisa de navegador diz `"browser": true`. O app não traz nenhum: a pessoa escolhe o pacote, e o plugin
+recebe o caminho em `AUDIOPHILE_BROWSER`. Sem navegador, o plugin não abre e o pedido segue. O contrato completo está em
+[NAVEGADOR-DOS-PLUGINS.md](NAVEGADOR-DOS-PLUGINS.md).
+
+Quando um plugin acaba, tudo o que ele abriu é encerrado, com ou sem navegador.
+
+## Bloqueio
+
+O que o app se recusa a usar fica em listas, não no código: a do app e os `.toml` da pasta `plugins/bloqueio` da pessoa
+(Configurações › Plugins › Regras › Lista de bloqueio). Um plugin que casa com elas aparece como recusado, mesmo já
+instalado.
+
 As telas não conhecem nenhum serviço: nomes e links vêm dos plugins, e o que não pode é decidido só pelas regras.
