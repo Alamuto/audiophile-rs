@@ -47,10 +47,13 @@ object Capas {
 
     fun naMemoria(hash: String, grande: Boolean): ImageBitmap? = imagens.get("$hash/$grande")
 
+    /** O arquivo da capa; a que só existe no PC vem de lá. */
+    private suspend fun daqui(hash: String, grande: Boolean): String? = estado.caminhoCapa(hash, grande) ?: estado.streaming.capa(hash, grande)
+
     suspend fun imagem(hash: String, grande: Boolean): ImageBitmap? {
         naMemoria(hash, grande)?.let { return it }
         return withContext(Dispatchers.IO) {
-            val p = estado.caminhoCapa(hash, grande) ?: return@withContext null
+            val p = daqui(hash, grande) ?: return@withContext null
             val b = BitmapFactory.decodeFile(p) ?: return@withContext null
             b.asImageBitmap().also { imagens.put("$hash/$grande", it) }
         }
@@ -58,14 +61,17 @@ object Capas {
 
     suspend fun coresDe(hash: String): CoresDaCapa? {
         synchronized(cores) { if (cores.containsKey(hash)) return cores[hash] }
+        var faltou = true
         val r =
             withContext(Dispatchers.Default) {
-                val p = estado.caminhoCapa(hash, false) ?: return@withContext null
+                val p = daqui(hash, false) ?: return@withContext null
+                faltou = false
                 val o = BitmapFactory.Options().apply { inSampleSize = 8 }
                 val b = BitmapFactory.decodeFile(p, o) ?: return@withContext null
                 extrair(Bitmap.createScaledBitmap(b, 24, 24, true))
             }
-        synchronized(cores) { cores[hash] = r }
+        // a capa que ainda não veio do PC não vira "sem cor" para sempre
+        if (!faltou) synchronized(cores) { cores[hash] = r }
         return r
     }
 

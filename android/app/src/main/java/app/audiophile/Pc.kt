@@ -160,6 +160,11 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     fun pode(p: String) = p in permissoes
 
+    /** Dá para ouvir a coleção do PC agora. */
+    val podeOuvir: Boolean get() = ligacao == Ligacao.Ok && pode("ouvir") && !e.streaming.pcAntigo
+
+    suspend fun aparelhoOuNulo(): Aparelho? = if (info == null) null else runCatching { aparelho() }.getOrNull()
+
     // ── ligação ──
 
     /** Abre (ou reabre) o aparelho e passa a seguir os eventos. Chamado na abertura e ao voltar a rede. */
@@ -202,6 +207,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
         e.escopo.launch {
             Registro.i("rede mudou")
             ap?.let { runCatching { it.redeMudou() } }
+            e.streaming.redeMudou()
             acordar.trySend(Unit)
             conectar()
             retomarSeAdiada()
@@ -284,6 +290,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                         else -> Ligacao.Revogado
                     }
                 if (ligacao == Ligacao.Ok) Guia.falou(ctx)
+                if (ligacao == Ligacao.Ok) withContext(Dispatchers.Main) { e.streaming.ligar(a) }
                 if (ligacao == Ligacao.Ok && withContext(Dispatchers.Main) { escolha.aoLerEu(j) }) escolhaMudou()
                 // o PC acabou de permitir: a primeira sincronização vai já (ligada no pareamento, 14b)
                 if (antes == Ligacao.Pendente && ligacao == Ligacao.Ok && e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
@@ -341,7 +348,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
             // a escolha de um aparelho mudou: se é a deste, lê a nova e troca a rodada em andamento
             "selection.changed" -> if (j.optString("id") == meuId) eu(aparelho())
             "notice" -> Ui.avisar(listOf(j.optString("title"), j.optString("message")).filter { it.isNotBlank() }.joinToString(": "))
-            "library.changed" -> if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = false)
+            "library.changed" -> {
+                e.streaming.mudouNoPc()
+                if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = false)
+            }
         }
     }
 
@@ -445,6 +455,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             pedidos = emptyList()
             permissoes = emptyList()
             escolha.esquecer()
+            e.streaming.esquecer()
             Sincronizacao.cancelar(ctx)
         }
     }
@@ -738,7 +749,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             e.varrer()
         }
         // as playlists do PC chegam como Playlists/*.m3u8: viram playlists aqui (confere os arquivos no disco)
-        val pls = withContext(Dispatchers.IO) { runCatching { e.bib?.importarPlaylistsDoPc(e.pastaSync)?.toInt() ?: 0 }.getOrDefault(0) }
+        val pls = withContext(Dispatchers.IO) { runCatching { e.bib?.takeIf { !it.situacaoDoPc().lida }?.importarPlaylistsDoPc(e.pastaSync)?.toInt() ?: 0 }.getOrDefault(0) }
         if (pls > 0) withContext(Dispatchers.Main) { e.recarregar() }
         if (e.prefs.enviarEstatisticas) {
             enviarEstatisticas()

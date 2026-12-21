@@ -148,7 +148,7 @@ mod testes {
             artistas: ";Artista;".into(),
             album: "Álbum".into(),
             rg_faixa_ganho: Some(-7.5),
-            amada: i % 2 == 0,
+            amada: i.is_multiple_of(2),
             ..Default::default()
         };
         let p = Pagina {

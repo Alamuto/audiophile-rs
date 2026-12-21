@@ -8,6 +8,8 @@ import android.os.ParcelFileDescriptor
 import app.audiophile.estado
 import java.io.File
 import java.io.FileNotFoundException
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * R7.14: capas para o Android Auto (e quem mais mostrar a sessão de mídia). O carro roda em outro
@@ -24,6 +26,8 @@ class ProvedorCapas : ContentProvider() {
         val hash = partes[1]
         if (hash.isEmpty() || hash.length > 128 || !hash.all { it in '0'..'9' || it in 'a'..'f' }) return null
         runCatching { estado.caminhoCapa(hash, grande) }.getOrNull()?.let { c -> File(c).takeIf { it.isFile }?.let { return it } }
+        // só no PC: traz agora (o carro espera pouco)
+        runBlocking { withTimeoutOrNull(4_000) { runCatching { estado.streaming.capa(hash, grande) }.getOrNull() } }?.let { return File(it) }
         // partida a frio (o carro acorda o app): o núcleo ainda está abrindo; lê o cache direto
         val dir = File(context?.filesDir ?: return null, "capas")
         val nomes = if (grande) listOf("$hash-512.jpg") else listOf("$hash-256.jpg", "$hash-512.jpg")
@@ -36,11 +40,7 @@ class ProvedorCapas : ContentProvider() {
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY)
     }
 
-    override fun getType(uri: Uri): String? = when (uri.lastPathSegment?.let { arquivo(uri)?.extension }) {
-        "png" -> "image/png"
-        "webp" -> "image/webp"
-        else -> "image/jpeg"
-    }
+    override fun getType(uri: Uri): String = "image/jpeg"
 
     override fun query(uri: Uri, p: Array<out String>?, s: String?, a: Array<out String>?, o: String?): Cursor? = null
     override fun insert(uri: Uri, v: ContentValues?): Uri? = null

@@ -11,6 +11,7 @@ import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
 import app.audiophile.Principal
+import app.audiophile.Streaming
 import app.audiophile.estado
 import com.google.common.collect.ImmutableList
 import com.google.common.util.concurrent.Futures
@@ -118,7 +119,7 @@ class ServicoTocador : MediaLibraryService() {
     /** Um item pedido por um controle de fora vira um item tocável (com URI). */
     private fun resolver(m: MediaItem): MediaItem? {
         val caminho = m.mediaId.removePrefix(FAIXA)
-        return if (File(caminho).exists()) estado.tocador.item(caminho) else null
+        return if (caminho.startsWith(Streaming.PREFIXO) || File(caminho).exists()) estado.tocador.item(caminho) else null
     }
 
     private fun filhos(id: String): List<MediaItem>? {

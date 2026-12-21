@@ -110,6 +110,7 @@ class Estado(private val ctx: Context) {
     val prefs = Preferencias(ctx)
     val tocador = Tocador(ctx, this)
     val pc = Pc(ctx, this)
+    val streaming = Streaming(ctx, this)
 
     /** As playlists do aparelho (as regulares; as inteligentes são do PC). */
     var playlists by mutableStateOf<List<PlaylistInfo>>(emptyList())
@@ -193,6 +194,7 @@ class Estado(private val ctx: Context) {
 
     init {
         configurar()
+        runCatching { bib?.definirPastaSync(pastaSync) }
         recarregar()
     }
 
@@ -280,13 +282,21 @@ class Estado(private val ctx: Context) {
                         escopo.launch { if (varredura != null) varredura = Varredura(fase, feitos.toInt(), total.toInt()) }
                     }
                 }
-            val r = withContext(Dispatchers.IO) { runCatching { b.varrer(pastas(), tudo, ouvinte) } }
+            val r =
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        b.definirPastaSync(pastaSync)
+                        b.varrer(pastas(), tudo, ouvinte)
+                    }
+                }
             r.onFailure { Registro.e("varredura", it) }
             r.onSuccess { Registro.i("varredura: ${it.encontrados} faixas, ${it.novos} novas, ${it.ms} ms") }
             // as playlists que o PC mandou (Playlists/*.m3u8 na pasta da sincronia)
+            // (com a coleção do PC aqui, as listas vêm no catálogo dela, com as faixas que não estão no celular)
             val pasta = pastaSync
-            withContext(Dispatchers.IO) { runCatching { b.importarPlaylistsDoPc(pasta) } }
+            withContext(Dispatchers.IO) { runCatching { if (!b.situacaoDoPc().lida) b.importarPlaylistsDoPc(pasta) } }
                 .onFailure { Registro.w("playlists do PC", it) }
+            streaming.lerSituacao()
             varredura = null
             recarregar()
         }
@@ -297,6 +307,7 @@ class Estado(private val ctx: Context) {
         escopo.launch {
             withContext(Dispatchers.IO) { runCatching { b.amar(caminhos, amada) } }
             recarregar()
+            streaming.mandar()
         }
     }
 

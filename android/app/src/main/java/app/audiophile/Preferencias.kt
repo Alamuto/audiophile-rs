@@ -89,6 +89,8 @@ class Preferencias(ctx: Context) {
 
     private fun bool(chave: String, padrao: Boolean) = Pref(chave, padrao, { k, d -> p.getBoolean(k, d) }, { k, v -> putBoolean(k, v) })
 
+    private fun inteiro(chave: String, padrao: Int) = Pref(chave, padrao, { k, d -> p.getInt(k, d) }, { k, v -> putInt(k, v) })
+
     private fun longo(chave: String, padrao: Long) = Pref(chave, padrao, { k, d -> p.getLong(k, d) }, { k, v -> putLong(k, v) })
 
     private fun float(chave: String, padrao: Float) = Pref(chave, padrao, { k, d -> p.getFloat(k, d) }, { k, v -> putFloat(k, v) })
@@ -167,6 +169,17 @@ class Preferencias(ctx: Context) {
 
     /** 1.0.1: discos pedidos inteiros ao PC (chave_album): vêm mesmo que o aparelho já tenha parte deles. */
     var albunsInteiros by lista("albuns_inteiros", emptyList())
+
+    // ── ouvir a coleção do PC (R11; os nomes das qualidades são os do fio) ──
+    var somEmCasa by texto("som_em_casa", "original")
+    var somFora by texto("som_fora", "opus160")
+    var economizarDados by bool("economizar_dados", false)
+    var cacheGb by inteiro("cache_gb", 5)
+    /** "2026-12 <bytes nos dados móveis> <bytes pelo relay>". */
+    var dadosDoMes by texto("dados_do_mes", "")
+    var pcAntigo by bool("pc_antigo", false)
+    /** Só o que toca sem o PC (a ficha "Baixadas"). */
+    var soBaixadas by bool("so_baixadas", false)
 
     // ── a escolha do que vem do PC (Escolha.kt): a última que o PC disse, e o rascunho ainda não aplicado ──
     var escolhaNoPc by bool("escolha_no_pc", false)
