@@ -241,7 +241,11 @@ pub enum Operacao {
 
     // ---- sincronização (R5.3/R5.4) ----
     /// O que este aparelho deve ter (álbuns completos, com o BLAKE3 de cada arquivo).
-    Manifesto,
+    /// `livre`: os bytes livres no aparelho; a escolha não passa do que cabe nele.
+    Manifesto {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        livre: Option<u64>,
+    },
     /// Um arquivo pelo hash, a partir do byte `desde` (fluxo longo: cabeçalho e os bytes).
     Arquivo {
         hash: String,
@@ -271,6 +275,8 @@ pub enum Operacao {
         selecao: Value,
         #[serde(default)]
         base: Option<Value>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        livre: Option<u64>,
     },
     /// O que há nos prontos para escolher, em páginas. `versao`: a que o aparelho tem guardada; se ainda é a
     /// mesma, volta só o que muda sempre (as mais tocadas e as curtidas). `desde`: o álbum onde a página começa.
@@ -481,7 +487,7 @@ impl Operacao {
             | EstatisticasAparelho { .. }
             | Playlists
             | PlaylistsAparelho { .. }
-            | Manifesto
+            | Manifesto { .. }
             | Arquivo { .. }
             | Recebidos { .. }
             | Conferir { .. }
@@ -704,7 +710,10 @@ mod testes {
         assert!(!Operacao::Amigos.muda_algo());
         assert_eq!(Operacao::Estado.acesso(), Acesso::Exige(Permission::Request));
         assert_eq!(Operacao::Tocar.acesso(), Acesso::Exige(Permission::RemoteControl));
-        assert_eq!(Operacao::Manifesto.acesso(), Acesso::Exige(Permission::Receive));
+        assert_eq!(
+            Operacao::Manifesto { livre: None }.acesso(),
+            Acesso::Exige(Permission::Receive)
+        );
         assert_eq!(Operacao::ConfirmarRemocao.acesso(), Acesso::SoPc);
         assert_eq!(Operacao::Aparelhos.acesso(), Acesso::SoPc);
         assert!(Operacao::Cancelar { id: "x".into() }.muda_algo());

@@ -360,9 +360,21 @@ t-7f7c2630 = album { $n } od { $total }
 # tr: Ova se pjesma ne može reproducirati ({e})
 t-5ff0ff05 = Ova se pjesma ne može reproducirati ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC još priprema ovu pjesmu: preskočit će čim bude moguće
+t-832f61a9 = PC još priprema ovu pjesmu: preskočit će čim bude moguće
+
 # pt: Rádio de {v}
 # tr: Radio: {v}
 t-6e80cf62 = Radio: { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Nema veze s PC-jem. Glazba se sama nastavlja kad se vrati.
+t-a9008f3b = Nema veze s PC-jem. Glazba se sama nastavlja kad se vrati.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Nema veze s PC-jem: preskočeno na pjesmu koja je na telefonu
+t-491c3632 = Nema veze s PC-jem: preskočeno na pjesmu koja je na telefonu
 
 # pt: Sua seleção
 # tr: Vaš odabir
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain albuma
 # tr: Radio: {titulo}
 t-2c7258a1 = Radio: { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Samo na PC-ju: svira preko mreže
+t-3d9646e5 = Samo na PC-ju: svira preko mreže
+
 # pt: Tirar todas das amadas
 # tr: Ukloni sve iz voljenih
 t-97e7ea1f = Ukloni sve iz voljenih
@@ -531,6 +547,10 @@ t-97e7ea1f = Ukloni sve iz voljenih
 # pt: Toca a seguir
 # tr: Svira sljedeće
 t-388933ae = Svira sljedeće
+
+# pt: Tocada
+# tr: Odsvirano
+t-4332d5db = Odsvirano
 
 # pt: Tocando da playlist
 # tr: Svira s playliste
@@ -567,6 +587,10 @@ t-7e07241f = Otvori player
 # pt: Adicionar a uma playlist
 # tr: Dodaj u playlistu
 t-c7991823 = Dodaj u playlistu
+
+# pt: Esperando o PC…
+# tr: Čeka se PC…
+t-43d7eed4 = Čeka se PC…
 
 # pt: Tirar das amadas
 # tr: Ukloni iz voljenih
@@ -615,6 +639,10 @@ t-6f996cc5 = Dodano
 # pt: Alfabética
 # tr: Abecedno
 t-6e933dea = Abecedno
+
+# pt: Baixadas
+# tr: Preuzeto
+t-e7aa9778 = Preuzeto
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Napravite je i dodajte pjesme iz izbornika radnji
@@ -728,6 +756,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Voljena
 t-9d660d75 = Voljena
 
+# pt: Baixada neste celular
+# tr: Preuzeto na ovom telefonu
+t-f0c36954 = Preuzeto na ovom telefonu
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Više radnji
 # pt: Selecionada
 # tr: Odabrano
 t-ba7471e1 = Odabrano
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Nema veze s PC-jem: ove pjesme nema na telefonu
+t-82d2b87f = Nema veze s PC-jem: ove pjesme nema na telefonu
+
+# pt: Só no PC, e ele não responde
+# tr: Samo na PC-ju, a on ne odgovara
+t-0d914dac = Samo na PC-ju, a on ne odgovara
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC prima pjesmu u izvornoj frekvenciji i dubini bita, bez miješanja i pojačanja. Vrijedi od sljedećeg otvaranja aplikacije.
@@ -803,6 +843,10 @@ t-bef3eebc = Izostavlja melodije zvona, alarme, snimke i audioknjige
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Nakon 3 sekunde, “prethodna” ponovno pokreće pjesmu
 t-7778783a = Nakon 3 sekunde, “prethodna” ponovno pokreće pjesmu
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Kod kuće: {a} · van: {b}
+t-cc55f011 = Kod kuće: { $a } · van: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statistika zajedno s računalom
@@ -911,6 +955,10 @@ t-964caa46 = Ono što je u njima ostaje izvan zbirke
 # pt: Os padrões ( ; / feat. & )
 # tr: Zadano ( ; / feat. & )
 t-88479987 = Zadano ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Slušaj kolekciju s PC-ja
+t-3d1f04a9 = Slušaj kolekciju s PC-ja
 
 # pt: PC e sincronização
 # tr: Računalo i sinkronizacija
@@ -1392,9 +1440,237 @@ t-002be3b1 = Ponovi red čekanja
 # tr: Vaš red čekanja
 t-e013fe96 = Vaš red čekanja
 
+# pt: do PC
+# tr: s PC-ja
+t-a2911265 = s PC-ja
+
+# pt: do PC, direto
+# tr: s PC-ja, izravno
+t-924b155a = s PC-ja, izravno
+
+# pt: do PC, em casa
+# tr: s PC-ja, kod kuće
+t-3f2d8891 = s PC-ja, kod kuće
+
+# pt: do PC, pelo relay
+# tr: s PC-ja, preko relay poslužitelja
+t-5b77d39a = s PC-ja, preko relay poslužitelja
+
+# pt: guardada no celular
+# tr: spremljeno na telefonu
+t-8cba5d03 = spremljeno na telefonu
+
 # pt: sincronizada · {origem}
 # tr: sinkronizirano · {origem}
 t-b7fb14c6 = sinkronizirano · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Glazba ide šifrirana preko pomoćnog poslužitelja, do 96 kbps. Masovna preuzimanja čekaju izravnu vezu.
+t-ebf62060 = Glazba ide šifrirana preko pomoćnog poslužitelja, do 96 kbps. Masovna preuzimanja čekaju izravnu vezu.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Operater mobilne mreže i internet-usluga PC-ja dijele istu adresu među mnogim korisnicima (CGNAT), pa jedna strana ne može naći drugu.
+t-2e34a0d9 = Operater mobilne mreže i internet-usluga PC-ja dijele istu adresu među mnogim korisnicima (CGNAT), pa jedna strana ne može naći drugu.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Mobilni operater mijenja port pri svakoj vezi. Na Wi-Fi-ju obično radi izravno.
+t-b4c4efd9 = Mobilni operater mijenja port pri svakoj vezi. Na Wi-Fi-ju obično radi izravno.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Mreža PC-ja blokira izravnu vezu (UDP). Provjeri vatrozid na PC-ju i na routeru.
+t-0a34e1b1 = Mreža PC-ja blokira izravnu vezu (UDP). Provjeri vatrozid na PC-ju i na routeru.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Mreža na kojoj je telefon blokira izravnu vezu (UDP). Često na Wi-Fi-ju u tvrtki, školi i hotelu.
+t-217fd2ed = Mreža na kojoj je telefon blokira izravnu vezu (UDP). Često na Wi-Fi-ju u tvrtki, školi i hotelu.
+
+# pt: Ainda não se sabe
+# tr: Još nije poznato
+t-c9b5a2ac = Još nije poznato
+
+# pt: As músicas baixadas ficam
+# tr: Preuzeta glazba ostaje
+t-00e7b21d = Preuzeta glazba ostaje
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Do {gb} GB; zauzeto {usado}. Spremljeno svira bez PC-ja
+t-d09d3293 = Do { $gb } GB; zauzeto { $usado }. Spremljeno svira bez PC-ja
+
+# pt: Conexão direta liberada (UDP)
+# tr: Izravna veza dopuštena (UDP)
+t-1970f300 = Izravna veza dopuštena (UDP)
+
+# pt: Dados neste mês
+# tr: Podaci ovog mjeseca
+t-03b45814 = Podaci ovog mjeseca
+
+# pt: Diagnóstico da conexão
+# tr: Dijagnostika veze
+t-752d2b13 = Dijagnostika veze
+
+# pt: Direto pela internet
+# tr: Izravno preko interneta
+t-9a1035d7 = Izravno preko interneta
+
+# pt: Economia de dados
+# tr: Štednja podataka
+t-35e4797a = Štednja podataka
+
+# pt: Em casa
+# tr: Kod kuće
+t-1b48b3ad = Kod kuće
+
+# pt: Espera até a última faixa começar
+# tr: Čekaj da počne zadnja pjesma
+t-d75d443f = Čekaj da počne zadnja pjesma
+
+# pt: Este celular
+# tr: Ovaj telefon
+t-46cdabbc = Ovaj telefon
+
+# pt: Esvaziado
+# tr: Ispraznjeno
+t-e50b7281 = Ispraznjeno
+
+# pt: Esvaziar o que está guardado
+# tr: Isprazni spremljeno
+t-60d2f16f = Isprazni spremljeno
+
+# pt: Esvaziar o que está guardado?
+# tr: Isprazniti spremljeno?
+t-bc11e0f0 = Isprazniti spremljeno?
+
+# pt: Guardar o que eu ouço
+# tr: Spremaj ono što slušam
+t-17421336 = Spremaj ono što slušam
+
+# pt: Ida e volta até o PC
+# tr: Put do PC-ja i natrag
+t-f8a98b67 = Put do PC-ja i natrag
+
+# pt: Medidas
+# tr: Mjerenja
+t-9cb9bd9c = Mjerenja
+
+# pt: Medindo…
+# tr: Mjerenje…
+t-31acd889 = Mjerenje…
+
+# pt: Medir agora
+# tr: Izmjeri sada
+t-694fb982 = Izmjeri sada
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Na mobilnom podatkovnom prometu glazba ide do 96 kbps
+t-e3c57706 = Na mobilnom podatkovnom prometu glazba ide do 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile na PC-ju je stariji od 2.0 i ne šalje kolekciju. Ažuriraj aplikaciju na PC-ju: dotad sve radi kao prije.
+t-aa31648a = Audiophile na PC-ju je stariji od 2.0 i ne šalje kolekciju. Ažuriraj aplikaciju na PC-ju: dotad sve radi kao prije.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC ne dopušta ovom telefonu da sluša kolekciju. Na PC-ju otvori Uređaje i uključi „Slušaj“ za njega.
+t-b36a1bcf = PC ne dopušta ovom telefonu da sluša kolekciju. Na PC-ju otvori Uređaje i uključi „Slušaj“ za njega.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PC mora biti uključen, na internetu i s otvorenim Audiophileom.
+t-ec646a67 = PC mora biti uključen, na internetu i s otvorenim Audiophileom.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Datoteka s PC-ja, netaknuta
+t-9fb6f707 = Datoteka s PC-ja, netaknuta
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Telefon je dosegao PC izvan kuće, bez posrednika.
+t-159c1774 = Telefon je dosegao PC izvan kuće, bez posrednika.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Telefon i PC su na istoj mreži. Glazba ide izravno, bez prolaza kroz internet.
+t-89c93576 = Telefon i PC su na istoj mreži. Glazba ide izravno, bez prolaza kroz internet.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Router PC-ja mijenja port pri svakoj vezi. Uključivanje UPnP-a obično to rješava.
+t-421e876f = Router PC-ja mijenja port pri svakoj vezi. Uključivanje UPnP-a obično to rješava.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Obje strane i dalje traže izravan put. Aplikacija pokušava svake minute dok svira.
+t-5ff18676 = Obje strane i dalje traže izravan put. Aplikacija pokušava svake minute dok svira.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Preslušano preko mreže otkad je otvoreno
+t-6a45b4ca = Preslušano preko mreže otkad je otvoreno
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Zastoji za učitavanje otkad je otvoreno
+t-a252865b = Zastoji za učitavanje otkad je otvoreno
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Upari s PC-jem da odavde slušaš cijelu njegovu kolekciju.
+t-9a5389d7 = Upari s PC-jem da odavde slušaš cijelu njegovu kolekciju.
+
+# pt: Pelo relay
+# tr: Preko relay poslužitelja
+t-cd5f4aa6 = Preko relay poslužitelja
+
+# pt: Perto de {mb} MB por hora
+# tr: Oko {mb} MB po satu
+t-6385fde7 = Oko { $mb } MB po satu
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Kako telefon razgovara s PC-jem i zašto
+t-db8bdc0d = Kako telefon razgovara s PC-jem i zašto
+
+# pt: Porta aberta no roteador
+# tr: Port otvoren na routeru
+t-95fe9679 = Port otvoren na routeru
+
+# pt: Quedas retomadas sem parar a música
+# tr: Prekidi oporavljeni bez zaustavljanja glazbe
+t-57fa2e76 = Prekidi oporavljeni bez zaustavljanja glazbe
+
+# pt: Rede difícil de achar de fora
+# tr: Mreža teško dostupna izvana
+t-71eb4a87 = Mreža teško dostupna izvana
+
+# pt: Relay em uso
+# tr: Relay poslužitelj u upotrebi
+t-143c00fd = Relay poslužitelj u upotrebi
+
+# pt: Som em casa
+# tr: Zvuk kod kuće
+t-90a15430 = Zvuk kod kuće
+
+# pt: Som fora de casa
+# tr: Zvuk izvan kuće
+t-1c344591 = Zvuk izvan kuće
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Samo ono što je spremljeno dok si slušao preko mreže. Preuzeta glazba i tvoja ostaju na telefonu.
+t-4b15774e = Samo ono što je spremljeno dok si slušao preko mreže. Preuzeta glazba i tvoja ostaju na telefonu.
+
+# pt: Velocidade medida
+# tr: Izmjerena brzina
+t-dbb29869 = Izmjerena brzina
+
+# pt: Vendo o caminho…
+# tr: Provjeravam put…
+t-ddb09d41 = Provjeravam put…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} na mobilnoj mreži · {b} preko relay poslužitelja
+t-49ff4396 = { $a } na mobilnoj mreži · { $b } preko relay poslužitelja
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} nije odgovorio na mjerenje
+t-33f67cdb = { $nome } nije odgovorio na mjerenje
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Ovo je maksimum: ako mreža ne stigne, sljedeća pjesma dolazi lakša. Preko relay poslužitelja glazba ide do 96 kbps.
+t-38591ad8 = Ovo je maksimum: ako mreža ne stigne, sljedeća pjesma dolazi lakša. Preko relay poslužitelja glazba ide do 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Izbor se također promijenio na PC-u. Spojila sam oba: provjerite prije primjene.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Vodič povezuje ovaj telefon s tvojim PC-jem i donosi prvu glazbu. 
 # tr: Drugi načini uparivanja
 t-580c8f81 = Drugi načini uparivanja
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Upareno s {pc}.
 t-c06c71a5 = Upareno s { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Kopiraj ID
 # pt: De confiança
 # tr: Pouzdano
 t-4aef7c35 = Pouzdano
-
-# pt: Este celular
-# tr: Ovaj telefon
-t-46cdabbc = Ovaj telefon
 
 # pt: Histórico
 # tr: Povijest
@@ -3292,6 +3560,14 @@ t-28c1e3da = pristup je opozvan na Last.fm-u: prijavite se ponovno
 # tr: token više ne vrijedi: zalijepite novi
 t-bf1cda3d = token više ne vrijedi: zalijepite novi
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: ove pjesme više nema u kolekciji PC-ja
+t-5ef1cd09 = ove pjesme više nema u kolekciji PC-ja
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: datoteka nije dostupna na PC-ju (je li disk spojen?)
+t-be04580d = datoteka nije dostupna na PC-ju (je li disk spojen?)
+
 # pt: Nada para desfazer
 # tr: Nema što poništiti
 t-014be083 = Nema što poništiti
@@ -3372,6 +3648,10 @@ t-e18b8486 = prijenos je nepotpun
 # tr: neispravan ID reda
 t-2f9a9a3a = neispravan ID reda
 
+# pt: a faixa mudou no PC
+# tr: pjesma se promijenila na PC-ju
+t-0ae54c7d = pjesma se promijenila na PC-ju
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: nepoznat uređaj: uparite QR kodom s računala
 t-b3495956 = nepoznat uređaj: uparite QR kodom s računala
@@ -3379,6 +3659,10 @@ t-b3495956 = nepoznat uređaj: uparite QR kodom s računala
 # pt: arquivo fora do que vai para este aparelho
 # tr: datoteka izvan onoga što ide na ovaj uređaj
 t-3f376ee3 = datoteka izvan onoga što ide na ovaj uređaj
+
+# pt: capa não encontrada
+# tr: naslovnica nije pronađena
+t-c61879c0 = naslovnica nije pronađena
 
 # pt: chamadas demais; espere um pouco
 # tr: previše poziva; pričekajte trenutak
@@ -3395,6 +3679,10 @@ t-a6d353fd = ova radnja ne može u red bez mreže
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: ovaj je uređaj opozvan na računalu; uparite ponovno
 t-3414131b = ovaj je uređaj opozvan na računalu; uparite ponovno
+
+# pt: faixas demais ao mesmo tempo
+# tr: previše pjesama istovremeno
+t-58678732 = previše pjesama istovremeno
 
 # pt: falta permitir este aparelho no PC
 # tr: ovaj uređaj još treba dopustiti na računalu
@@ -3419,6 +3707,18 @@ t-a5c6c019 = uparivanje isključeno
 # pt: pedido da fila com mais de 14 dias
 # tr: zahtjev u redu stariji od 14 dana
 t-129e17df = zahtjev u redu stariji od 14 dana
+
+# pt: posição depois do fim
+# tr: pozicija nakon kraja
+t-1142461e = pozicija nakon kraja
+
+# pt: sem catálogo aqui
+# tr: ovdje nema kataloga
+t-e7fc83e1 = ovdje nema kataloga
+
+# pt: sem streaming aqui
+# tr: ovdje nema streaminga
+t-51f12150 = ovdje nema streaminga
 
 # pt: só no próprio PC
 # tr: samo na samom računalu
@@ -6180,6 +6480,10 @@ t-553277ce = Što ide na { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Ili upišite kod · {a0}
 t-7e2947ba = Ili upišite kod · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Slušaj kolekciju
+t-394d0bab = Slušaj kolekciju
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Uparivanje odbijeno u postavkama (Mreža): uključite "prihvati uparivanje" da se prikaže QR kod.

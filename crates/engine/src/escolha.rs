@@ -13,7 +13,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 use sync::aparelhos::Aparelho;
 use sync::manifesto::{self, Regras};
-use sync::selecao::{AlbumPronto, Contexto, Selecao, chave_musica, e_audio, escolher};
+use sync::selecao::{Contexto, Selecao, chave_musica, e_audio};
 
 use crate::{Erro, Motor, Res};
 
@@ -292,8 +292,9 @@ impl Motor {
             .flat_map(|al| al.m.iter().map(|m| format!("{}/{}", al.p, m.f)));
         for (i, rel) in musicas.enumerate() {
             let k = chave_musica(&rel);
-            if let Some(n) = cx.vezes_musica.get(&k).filter(|n| **n > 0) {
-                mais.push((*n, i));
+            let n = cx.pontos_de(&k);
+            if n > 0 {
+                mais.push((n, i));
             }
             if cx.curtidas.contains(&k) {
                 curtidas.push(i);
@@ -324,15 +325,14 @@ impl Motor {
 
     /// O que vai, o que falta baixar e o que sai do aparelho com esta escolha. Não grava nada.
     pub fn previa_da_escolha(&self, a: &Aparelho, s: &Selecao) -> Res<Previa> {
+        self.previa_da_escolha_com(a, s, None)
+    }
+
+    /// Como [`Motor::previa_da_escolha`], sabendo o espaço livre no aparelho.
+    pub fn previa_da_escolha_com(&self, a: &Aparelho, s: &Selecao, livre: Option<u64>) -> Res<Previa> {
         let prontos = self.prontos_ou_erro()?;
         let albuns = self.albuns_prontos(&prontos);
-        let cx = if s.tudo_mesmo() {
-            Contexto::default()
-        } else {
-            self.contexto_da_escolha(a, &prontos)
-        };
-        let vistos: Vec<AlbumPronto> = albuns.iter().map(|(p, v)| AlbumPronto::de(p, v)).collect();
-        let e = escolher(&vistos, s, &cx);
+        let e = self.escolher_para(a, s, &albuns, livre);
         let tem = self.com_banco(|b| b.sync_entregues(&a.id))?;
         let mut r = Previa {
             albuns: e.vao.len(),

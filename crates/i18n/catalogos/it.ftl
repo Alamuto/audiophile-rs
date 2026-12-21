@@ -360,9 +360,21 @@ t-7f7c2630 = album { $n } di { $total }
 # tr: Impossibile riprodurre questo brano ({e})
 t-5ff0ff05 = Impossibile riprodurre questo brano ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: Il PC sta ancora preparando questo brano: passerà appena possibile
+t-832f61a9 = Il PC sta ancora preparando questo brano: passerà appena possibile
+
 # pt: Rádio de {v}
 # tr: Radio di {v}
 t-6e80cf62 = Radio di { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Nessun contatto con il PC. La musica riprende da sola quando torna.
+t-a9008f3b = Nessun contatto con il PC. La musica riprende da sola quando torna.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Nessun contatto con il PC: saltato a un brano presente sul telefono
+t-491c3632 = Nessun contatto con il PC: saltato a un brano presente sul telefono
 
 # pt: Sua seleção
 # tr: La tua selezione
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain album
 # tr: Radio di {titulo}
 t-2c7258a1 = Radio di { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Solo sul PC: riproduce via rete
+t-3d9646e5 = Solo sul PC: riproduce via rete
+
 # pt: Tirar todas das amadas
 # tr: Rimuovi tutti dai preferiti
 t-97e7ea1f = Rimuovi tutti dai preferiti
@@ -531,6 +547,10 @@ t-97e7ea1f = Rimuovi tutti dai preferiti
 # pt: Toca a seguir
 # tr: Riproduci dopo
 t-388933ae = Riproduci dopo
+
+# pt: Tocada
+# tr: Riprodotta
+t-4332d5db = Riprodotta
 
 # pt: Tocando da playlist
 # tr: Riproduzione dalla playlist
@@ -567,6 +587,10 @@ t-7e07241f = Apri il player
 # pt: Adicionar a uma playlist
 # tr: Aggiungi a una playlist
 t-c7991823 = Aggiungi a una playlist
+
+# pt: Esperando o PC…
+# tr: In attesa del PC…
+t-43d7eed4 = In attesa del PC…
 
 # pt: Tirar das amadas
 # tr: Rimuovi dai preferiti
@@ -615,6 +639,10 @@ t-6f996cc5 = Aggiunti
 # pt: Alfabética
 # tr: Alfabetico
 t-6e933dea = Alfabetico
+
+# pt: Baixadas
+# tr: Scaricate
+t-e7aa9778 = Scaricate
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Creane una e aggiungi brani dal foglio delle azioni
@@ -728,6 +756,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Preferito
 t-9d660d75 = Preferito
 
+# pt: Baixada neste celular
+# tr: Scaricata su questo telefono
+t-f0c36954 = Scaricata su questo telefono
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Altre azioni
 # pt: Selecionada
 # tr: Selezionato
 t-ba7471e1 = Selezionato
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Nessun contatto con il PC: questo brano non è sul telefono
+t-82d2b87f = Nessun contatto con il PC: questo brano non è sul telefono
+
+# pt: Só no PC, e ele não responde
+# tr: Solo sul PC, e non risponde
+t-0d914dac = Solo sul PC, e non risponde
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: il DAC riceve il brano alla frequenza e ai bit originali, senza mixaggio né guadagno. Vale dalla prossima apertura dell'app.
@@ -803,6 +843,10 @@ t-bef3eebc = Esclude suonerie, sveglie, registrazioni e audiolibri
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Dopo 3 secondi, “precedente” riavvia il brano
 t-7778783a = Dopo 3 secondi, “precedente” riavvia il brano
+
+# pt: Em casa: {a} · fora: {b}
+# tr: A casa: {a} · fuori: {b}
+t-cc55f011 = A casa: { $a } · fuori: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statistiche insieme al PC
@@ -911,6 +955,10 @@ t-964caa46 = Ciò che contengono resta fuori dalla raccolta
 # pt: Os padrões ( ; / feat. & )
 # tr: Quelli predefiniti ( ; / feat. & )
 t-88479987 = Quelli predefiniti ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Ascolta la collezione del PC
+t-3d1f04a9 = Ascolta la collezione del PC
 
 # pt: PC e sincronização
 # tr: PC e sincronizzazione
@@ -1392,9 +1440,237 @@ t-002be3b1 = Ripeti la coda
 # tr: La tua coda
 t-e013fe96 = La tua coda
 
+# pt: do PC
+# tr: dal PC
+t-a2911265 = dal PC
+
+# pt: do PC, direto
+# tr: dal PC, diretto
+t-924b155a = dal PC, diretto
+
+# pt: do PC, em casa
+# tr: dal PC, a casa
+t-3f2d8891 = dal PC, a casa
+
+# pt: do PC, pelo relay
+# tr: dal PC, tramite il server relay
+t-5b77d39a = dal PC, tramite il server relay
+
+# pt: guardada no celular
+# tr: conservata sul telefono
+t-8cba5d03 = conservata sul telefono
+
 # pt: sincronizada · {origem}
 # tr: sincronizzato · {origem}
 t-b7fb14c6 = sincronizzato · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: La musica passa cifrata da un server di supporto, fino a 96 kbps. I download di massa attendono il percorso diretto.
+t-ebf62060 = La musica passa cifrata da un server di supporto, fino a 96 kbps. I download di massa attendono il percorso diretto.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: L'operatore del telefono e la connessione del PC condividono lo stesso indirizzo tra molti clienti (CGNAT), e uno non trova l'altro.
+t-2e34a0d9 = L'operatore del telefono e la connessione del PC condividono lo stesso indirizzo tra molti clienti (CGNAT), e uno non trova l'altro.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: L'operatore del telefono cambia porta a ogni connessione. Sul Wi-Fi di solito funziona in diretta.
+t-b4c4efd9 = L'operatore del telefono cambia porta a ogni connessione. Sul Wi-Fi di solito funziona in diretta.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: La rete del PC blocca la connessione diretta (UDP). Controlla il firewall del PC e del router.
+t-0a34e1b1 = La rete del PC blocca la connessione diretta (UDP). Controlla il firewall del PC e del router.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: La rete in cui si trova il telefono blocca la connessione diretta (UDP). È comune nel Wi-Fi di aziende, scuole e hotel.
+t-217fd2ed = La rete in cui si trova il telefono blocca la connessione diretta (UDP). È comune nel Wi-Fi di aziende, scuole e hotel.
+
+# pt: Ainda não se sabe
+# tr: Non ancora noto
+t-c9b5a2ac = Non ancora noto
+
+# pt: As músicas baixadas ficam
+# tr: I brani scaricati restano
+t-00e7b21d = I brani scaricati restano
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Fino a {gb} GB; {usado} in uso. Ciò che è conservato suona senza il PC
+t-d09d3293 = Fino a { $gb } GB; { $usado } in uso. Ciò che è conservato suona senza il PC
+
+# pt: Conexão direta liberada (UDP)
+# tr: Connessione diretta consentita (UDP)
+t-1970f300 = Connessione diretta consentita (UDP)
+
+# pt: Dados neste mês
+# tr: Dati questo mese
+t-03b45814 = Dati questo mese
+
+# pt: Diagnóstico da conexão
+# tr: Diagnostica della connessione
+t-752d2b13 = Diagnostica della connessione
+
+# pt: Direto pela internet
+# tr: Diretto via internet
+t-9a1035d7 = Diretto via internet
+
+# pt: Economia de dados
+# tr: Risparmio dati
+t-35e4797a = Risparmio dati
+
+# pt: Em casa
+# tr: A casa
+t-1b48b3ad = A casa
+
+# pt: Espera até a última faixa começar
+# tr: Attendi che inizi l'ultimo brano
+t-d75d443f = Attendi che inizi l'ultimo brano
+
+# pt: Este celular
+# tr: Questo telefono
+t-46cdabbc = Questo telefono
+
+# pt: Esvaziado
+# tr: Svuotato
+t-e50b7281 = Svuotato
+
+# pt: Esvaziar o que está guardado
+# tr: Svuota ciò che è conservato
+t-60d2f16f = Svuota ciò che è conservato
+
+# pt: Esvaziar o que está guardado?
+# tr: Svuotare ciò che è conservato?
+t-bc11e0f0 = Svuotare ciò che è conservato?
+
+# pt: Guardar o que eu ouço
+# tr: Conserva ciò che ascolto
+t-17421336 = Conserva ciò che ascolto
+
+# pt: Ida e volta até o PC
+# tr: Andata e ritorno al PC
+t-f8a98b67 = Andata e ritorno al PC
+
+# pt: Medidas
+# tr: Misurazioni
+t-9cb9bd9c = Misurazioni
+
+# pt: Medindo…
+# tr: Misurazione…
+t-31acd889 = Misurazione…
+
+# pt: Medir agora
+# tr: Misura ora
+t-694fb982 = Misura ora
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Sui dati mobili, la musica arriva fino a 96 kbps
+t-e3c57706 = Sui dati mobili, la musica arriva fino a 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: L'Audiophile sul PC è precedente alla 2.0 e non invia la collezione. Aggiorna il programma sul PC: fino ad allora tutto resta com'era.
+t-aa31648a = L'Audiophile sul PC è precedente alla 2.0 e non invia la collezione. Aggiorna il programma sul PC: fino ad allora tutto resta com'era.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: Il PC non permette a questo telefono di ascoltare la collezione. Sul PC apri Dispositivi e attiva "Ascolta" per esso.
+t-b36a1bcf = Il PC non permette a questo telefono di ascoltare la collezione. Sul PC apri Dispositivi e attiva "Ascolta" per esso.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: Il PC deve essere acceso, online e con Audiophile aperto.
+t-ec646a67 = Il PC deve essere acceso, online e con Audiophile aperto.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Il file del PC, senza modifiche
+t-9fb6f707 = Il file del PC, senza modifiche
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Il telefono ha trovato il PC da fuori casa, senza intermediari.
+t-159c1774 = Il telefono ha trovato il PC da fuori casa, senza intermediari.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Il telefono e il PC sono sulla stessa rete. La musica arriva direttamente, senza passare da internet.
+t-89c93576 = Il telefono e il PC sono sulla stessa rete. La musica arriva direttamente, senza passare da internet.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Il router del PC cambia porta a ogni connessione. Attivare l'UPnP sul router di solito risolve.
+t-421e876f = Il router del PC cambia porta a ogni connessione. Attivare l'UPnP sul router di solito risolve.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Entrambi i lati cercano ancora un percorso diretto. L'app riprova ogni minuto mentre riproduce.
+t-5ff18676 = Entrambi i lati cercano ancora un percorso diretto. L'app riprova ogni minuto mentre riproduce.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Ascoltato via rete da quando è stata aperta
+t-6a45b4ca = Ascoltato via rete da quando è stata aperta
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Pause per il caricamento da quando è stata aperta
+t-a252865b = Pause per il caricamento da quando è stata aperta
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Abbinalo al PC per ascoltare da qui tutta la sua collezione.
+t-9a5389d7 = Abbinalo al PC per ascoltare da qui tutta la sua collezione.
+
+# pt: Pelo relay
+# tr: Tramite server relay
+t-cd5f4aa6 = Tramite server relay
+
+# pt: Perto de {mb} MB por hora
+# tr: Circa {mb} MB all'ora
+t-6385fde7 = Circa { $mb } MB all'ora
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Come il telefono parla con il PC, e perché
+t-db8bdc0d = Come il telefono parla con il PC, e perché
+
+# pt: Porta aberta no roteador
+# tr: Porta aperta sul router
+t-95fe9679 = Porta aperta sul router
+
+# pt: Quedas retomadas sem parar a música
+# tr: Interruzioni recuperate senza fermare la musica
+t-57fa2e76 = Interruzioni recuperate senza fermare la musica
+
+# pt: Rede difícil de achar de fora
+# tr: Rete difficile da raggiungere dall'esterno
+t-71eb4a87 = Rete difficile da raggiungere dall'esterno
+
+# pt: Relay em uso
+# tr: Server relay in uso
+t-143c00fd = Server relay in uso
+
+# pt: Som em casa
+# tr: Suono a casa
+t-90a15430 = Suono a casa
+
+# pt: Som fora de casa
+# tr: Suono fuori casa
+t-1c344591 = Suono fuori casa
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Solo ciò che è stato conservato ascoltando via rete. I brani scaricati e i tuoi restano sul telefono.
+t-4b15774e = Solo ciò che è stato conservato ascoltando via rete. I brani scaricati e i tuoi restano sul telefono.
+
+# pt: Velocidade medida
+# tr: Velocità misurata
+t-dbb29869 = Velocità misurata
+
+# pt: Vendo o caminho…
+# tr: Verifica del percorso…
+t-ddb09d41 = Verifica del percorso…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} su dati mobili · {b} tramite server relay
+t-49ff4396 = { $a } su dati mobili · { $b } tramite server relay
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} non ha risposto alla misurazione
+t-33f67cdb = { $nome } non ha risposto alla misurazione
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: È il massimo: se la rete non regge, il brano successivo arriva più leggero. Tramite server relay, la musica va fino a 96 kbps.
+t-38591ad8 = È il massimo: se la rete non regge, il brano successivo arriva più leggero. Tramite server relay, la musica va fino a 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Anche la scelta è cambiata sul PC. Ho unito le due: controlla prima di applicare.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Il tutorial collega questo telefono al tuo PC e porta la prima musi
 # tr: Altri modi per associare
 t-580c8f81 = Altri modi per associare
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Associato a {pc}.
 t-c06c71a5 = Associato a { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Copia ID
 # pt: De confiança
 # tr: Attendibili
 t-4aef7c35 = Attendibili
-
-# pt: Este celular
-# tr: Questo telefono
-t-46cdabbc = Questo telefono
 
 # pt: Histórico
 # tr: Cronologia
@@ -3292,6 +3560,14 @@ t-28c1e3da = l’accesso è stato revocato su Last.fm: accedi di nuovo
 # tr: il token non è più valido: incollane uno nuovo
 t-bf1cda3d = il token non è più valido: incollane uno nuovo
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: questo brano non è più nella collezione del PC
+t-5ef1cd09 = questo brano non è più nella collezione del PC
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: il file non è raggiungibile sul PC (il disco è collegato?)
+t-be04580d = il file non è raggiungibile sul PC (il disco è collegato?)
+
 # pt: Nada para desfazer
 # tr: Niente da annullare
 t-014be083 = Niente da annullare
@@ -3372,6 +3648,10 @@ t-e18b8486 = trasferimento incompleto
 # tr: ID della coda non valido
 t-2f9a9a3a = ID della coda non valido
 
+# pt: a faixa mudou no PC
+# tr: il brano è cambiato sul PC
+t-0ae54c7d = il brano è cambiato sul PC
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: dispositivo sconosciuto: associalo con il QR del PC
 t-b3495956 = dispositivo sconosciuto: associalo con il QR del PC
@@ -3379,6 +3659,10 @@ t-b3495956 = dispositivo sconosciuto: associalo con il QR del PC
 # pt: arquivo fora do que vai para este aparelho
 # tr: file fuori da ciò che va su questo dispositivo
 t-3f376ee3 = file fuori da ciò che va su questo dispositivo
+
+# pt: capa não encontrada
+# tr: copertina non trovata
+t-c61879c0 = copertina non trovata
 
 # pt: chamadas demais; espere um pouco
 # tr: troppe chiamate; attendi un momento
@@ -3395,6 +3679,10 @@ t-a6d353fd = questa operazione non può andare in coda senza rete
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: questo dispositivo è stato revocato sul PC; associalo di nuovo
 t-3414131b = questo dispositivo è stato revocato sul PC; associalo di nuovo
+
+# pt: faixas demais ao mesmo tempo
+# tr: troppi brani contemporaneamente
+t-58678732 = troppi brani contemporaneamente
 
 # pt: falta permitir este aparelho no PC
 # tr: bisogna ancora consentire questo dispositivo sul PC
@@ -3419,6 +3707,18 @@ t-a5c6c019 = associazione spenta
 # pt: pedido da fila com mais de 14 dias
 # tr: richiesta in coda da più di 14 giorni
 t-129e17df = richiesta in coda da più di 14 giorni
+
+# pt: posição depois do fim
+# tr: posizione oltre la fine
+t-1142461e = posizione oltre la fine
+
+# pt: sem catálogo aqui
+# tr: nessun catalogo qui
+t-e7fc83e1 = nessun catalogo qui
+
+# pt: sem streaming aqui
+# tr: nessuno streaming qui
+t-51f12150 = nessuno streaming qui
 
 # pt: só no próprio PC
 # tr: solo sul PC stesso
@@ -6180,6 +6480,10 @@ t-553277ce = Cosa va a { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Oppure digita il codice · {a0}
 t-7e2947ba = Oppure digita il codice · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Ascolta la collezione
+t-394d0bab = Ascolta la collezione
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Associazione rifiutata nelle impostazioni (Rete): attiva "accetta associazione" per mostrare il QR.

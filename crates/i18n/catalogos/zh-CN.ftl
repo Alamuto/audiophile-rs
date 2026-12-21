@@ -360,9 +360,21 @@ t-7f7c2630 = 第 { $n } / { $total } 张专辑
 # tr: 无法播放这首歌曲（{e}）
 t-5ff0ff05 = 无法播放这首歌曲（{ $e }）
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: 电脑仍在准备这首曲目：准备好后会自动跳过去
+t-832f61a9 = 电脑仍在准备这首曲目：准备好后会自动跳过去
+
 # pt: Rádio de {v}
 # tr: {v}电台
 t-6e80cf62 = { $v }电台
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: 与电脑失去联系。电脑回来后音乐会自动继续。
+t-a9008f3b = 与电脑失去联系。电脑回来后音乐会自动继续。
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: 与电脑失去联系：已跳到这台手机上的曲目
+t-491c3632 = 与电脑失去联系：已跳到这台手机上的曲目
 
 # pt: Sua seleção
 # tr: 你的所选
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain 专辑
 # tr: {titulo}电台
 t-2c7258a1 = { $titulo }电台
 
+# pt: Só no PC: toca pela rede
+# tr: 仅在电脑上：通过网络播放
+t-3d9646e5 = 仅在电脑上：通过网络播放
+
 # pt: Tirar todas das amadas
 # tr: 全部取消喜欢
 t-97e7ea1f = 全部取消喜欢
@@ -531,6 +547,10 @@ t-97e7ea1f = 全部取消喜欢
 # pt: Toca a seguir
 # tr: 下一首播放
 t-388933ae = 下一首播放
+
+# pt: Tocada
+# tr: 已播放
+t-4332d5db = 已播放
 
 # pt: Tocando da playlist
 # tr: 正在播放歌单
@@ -567,6 +587,10 @@ t-7e07241f = 打开播放器
 # pt: Adicionar a uma playlist
 # tr: 添加到歌单
 t-c7991823 = 添加到歌单
+
+# pt: Esperando o PC…
+# tr: 等待电脑…
+t-43d7eed4 = 等待电脑…
 
 # pt: Tirar das amadas
 # tr: 取消喜欢
@@ -615,6 +639,10 @@ t-6f996cc5 = 最近添加
 # pt: Alfabética
 # tr: 按字母顺序
 t-6e933dea = 按字母顺序
+
+# pt: Baixadas
+# tr: 已下载
+t-e7aa9778 = 已下载
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: 可通过操作面板创建并添加歌曲
@@ -728,6 +756,10 @@ t-bda1e2a4 = 专辑 · { $v }
 # tr: 已喜欢
 t-9d660d75 = 已喜欢
 
+# pt: Baixada neste celular
+# tr: 已下载到这台手机
+t-f0c36954 = 已下载到这台手机
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = 更多操作
 # pt: Selecionada
 # tr: 已选择
 t-ba7471e1 = 已选择
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: 与电脑失去联系：这首曲目不在手机上
+t-82d2b87f = 与电脑失去联系：这首曲目不在手机上
+
+# pt: Só no PC, e ele não responde
+# tr: 仅在电脑上，而电脑没有响应
+t-0d914dac = 仅在电脑上，而电脑没有响应
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+：DAC 将以原始采样率和位深接收歌曲，不经混音或增益。下次打开应用后生效。
@@ -803,6 +843,10 @@ t-bef3eebc = 排除铃声、闹钟、录音和有声书
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3 秒后，“上一首”会重新播放当前歌曲
 t-7778783a = 3 秒后，“上一首”会重新播放当前歌曲
+
+# pt: Em casa: {a} · fora: {b}
+# tr: 在家：{a} · 外出：{b}
+t-cc55f011 = 在家：{ $a } · 外出：{ $b }
 
 # pt: Estatísticas junto com o PC
 # tr: 与电脑共享统计
@@ -911,6 +955,10 @@ t-964caa46 = 其中的内容不会进入收藏
 # pt: Os padrões ( ; / feat. & )
 # tr: 默认值（ ; / feat. & ）
 t-88479987 = 默认值（ ; / feat. & ）
+
+# pt: Ouvir a coleção do PC
+# tr: 收听电脑上的收藏
+t-3d1f04a9 = 收听电脑上的收藏
 
 # pt: PC e sincronização
 # tr: 电脑与同步
@@ -1392,9 +1440,237 @@ t-002be3b1 = 队列循环
 # tr: 你的队列
 t-e013fe96 = 你的队列
 
+# pt: do PC
+# tr: 来自电脑
+t-a2911265 = 来自电脑
+
+# pt: do PC, direto
+# tr: 来自电脑，直连
+t-924b155a = 来自电脑，直连
+
+# pt: do PC, em casa
+# tr: 来自电脑，在家
+t-3f2d8891 = 来自电脑，在家
+
+# pt: do PC, pelo relay
+# tr: 来自电脑，经中继
+t-5b77d39a = 来自电脑，经中继
+
+# pt: guardada no celular
+# tr: 保存在手机上
+t-8cba5d03 = 保存在手机上
+
 # pt: sincronizada · {origem}
 # tr: 已同步 · {origem}
 t-b7fb14c6 = 已同步 · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: 音乐经由辅助服务器加密传输，最高 96 kbps。批量下载会等待直连路径。
+t-ebf62060 = 音乐经由辅助服务器加密传输，最高 96 kbps。批量下载会等待直连路径。
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: 手机运营商和电脑的网络供应商都将同一个地址分给许多用户（CGNAT），因此双方无法互相找到。
+t-2e34a0d9 = 手机运营商和电脑的网络供应商都将同一个地址分给许多用户（CGNAT），因此双方无法互相找到。
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: 手机运营商每次连接都会更换端口。在 Wi-Fi 下通常可以直连。
+t-b4c4efd9 = 手机运营商每次连接都会更换端口。在 Wi-Fi 下通常可以直连。
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: 电脑的网络阻止了直连（UDP）。请检查电脑和路由器上的防火墙。
+t-0a34e1b1 = 电脑的网络阻止了直连（UDP）。请检查电脑和路由器上的防火墙。
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: 手机所连的网络阻止了直连（UDP）。在公司、学校和酒店的 Wi-Fi 上很常见。
+t-217fd2ed = 手机所连的网络阻止了直连（UDP）。在公司、学校和酒店的 Wi-Fi 上很常见。
+
+# pt: Ainda não se sabe
+# tr: 尚不清楚
+t-c9b5a2ac = 尚不清楚
+
+# pt: As músicas baixadas ficam
+# tr: 已下载的音乐保存位置
+t-00e7b21d = 已下载的音乐保存位置
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: 最多 {gb} GB，已用 {usado}。已保存的内容无需电脑即可播放
+t-d09d3293 = 最多 { $gb } GB，已用 { $usado }。已保存的内容无需电脑即可播放
+
+# pt: Conexão direta liberada (UDP)
+# tr: 已允许直连（UDP）
+t-1970f300 = 已允许直连（UDP）
+
+# pt: Dados neste mês
+# tr: 本月流量
+t-03b45814 = 本月流量
+
+# pt: Diagnóstico da conexão
+# tr: 连接诊断
+t-752d2b13 = 连接诊断
+
+# pt: Direto pela internet
+# tr: 通过互联网直连
+t-9a1035d7 = 通过互联网直连
+
+# pt: Economia de dados
+# tr: 省流量模式
+t-35e4797a = 省流量模式
+
+# pt: Em casa
+# tr: 在家
+t-1b48b3ad = 在家
+
+# pt: Espera até a última faixa começar
+# tr: 等到最后一首开始播放
+t-d75d443f = 等到最后一首开始播放
+
+# pt: Este celular
+# tr: 这部手机
+t-46cdabbc = 这部手机
+
+# pt: Esvaziado
+# tr: 已清空
+t-e50b7281 = 已清空
+
+# pt: Esvaziar o que está guardado
+# tr: 清空已保存的内容
+t-60d2f16f = 清空已保存的内容
+
+# pt: Esvaziar o que está guardado?
+# tr: 清空已保存的内容？
+t-bc11e0f0 = 清空已保存的内容？
+
+# pt: Guardar o que eu ouço
+# tr: 保存我听过的内容
+t-17421336 = 保存我听过的内容
+
+# pt: Ida e volta até o PC
+# tr: 往返电脑
+t-f8a98b67 = 往返电脑
+
+# pt: Medidas
+# tr: 测量
+t-9cb9bd9c = 测量
+
+# pt: Medindo…
+# tr: 测量中…
+t-31acd889 = 测量中…
+
+# pt: Medir agora
+# tr: 立即测量
+t-694fb982 = 立即测量
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: 使用移动数据时，音乐最高 96 kbps
+t-e3c57706 = 使用移动数据时，音乐最高 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: 电脑上的 Audiophile 版本早于 2.0，不会发送收藏。请在电脑上更新应用。在此之前，一切照旧。
+t-aa31648a = 电脑上的 Audiophile 版本早于 2.0，不会发送收藏。请在电脑上更新应用。在此之前，一切照旧。
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: 电脑不允许这台手机收听收藏。请在电脑上打开"设备"，为它开启"收听"。
+t-b36a1bcf = 电脑不允许这台手机收听收藏。请在电脑上打开"设备"，为它开启"收听"。
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: 电脑需要开机、联网，并且 Audiophile 处于打开状态。
+t-ec646a67 = 电脑需要开机、联网，并且 Audiophile 处于打开状态。
+
+# pt: O arquivo do PC, sem mexer
+# tr: 电脑上的文件（未作改动）
+t-9fb6f707 = 电脑上的文件（未作改动）
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: 手机在外出时直接找到了电脑，中间没有其他节点。
+t-159c1774 = 手机在外出时直接找到了电脑，中间没有其他节点。
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: 手机和电脑在同一网络中。音乐直接传输，不经过互联网。
+t-89c93576 = 手机和电脑在同一网络中。音乐直接传输，不经过互联网。
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: 电脑的路由器每次连接都会更换端口。在路由器上开启 UPnP 通常可以解决。
+t-421e876f = 电脑的路由器每次连接都会更换端口。在路由器上开启 UPnP 通常可以解决。
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: 双方仍在寻找直连路径。播放时每分钟重试一次。
+t-5ff18676 = 双方仍在寻找直连路径。播放时每分钟重试一次。
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: 打开应用后通过网络收听的次数
+t-6a45b4ca = 打开应用后通过网络收听的次数
+
+# pt: PC
+# tr: 电脑
+t-2e000424 = 电脑
+
+# pt: Paradas para carregar, desde que abriu
+# tr: 打开应用后加载停顿的次数
+t-a252865b = 打开应用后加载停顿的次数
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: 与电脑配对后，即可在这里收听电脑上的全部收藏。
+t-9a5389d7 = 与电脑配对后，即可在这里收听电脑上的全部收藏。
+
+# pt: Pelo relay
+# tr: 经中继
+t-cd5f4aa6 = 经中继
+
+# pt: Perto de {mb} MB por hora
+# tr: 每小时约 {mb} MB
+t-6385fde7 = 每小时约 { $mb } MB
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: 手机如何与电脑通信，以及原因
+t-db8bdc0d = 手机如何与电脑通信，以及原因
+
+# pt: Porta aberta no roteador
+# tr: 路由器端口已开放
+t-95fe9679 = 路由器端口已开放
+
+# pt: Quedas retomadas sem parar a música
+# tr: 恢复掉线，音乐不中断
+t-57fa2e76 = 恢复掉线，音乐不中断
+
+# pt: Rede difícil de achar de fora
+# tr: 从外部难以连接的网络
+t-71eb4a87 = 从外部难以连接的网络
+
+# pt: Relay em uso
+# tr: 正在使用中继
+t-143c00fd = 正在使用中继
+
+# pt: Som em casa
+# tr: 家中的声音
+t-90a15430 = 家中的声音
+
+# pt: Som fora de casa
+# tr: 外出时的声音
+t-1c344591 = 外出时的声音
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: 仅包括通过网络收听时保存的内容。已下载的音乐和你自己的音乐仍保存在手机上。
+t-4b15774e = 仅包括通过网络收听时保存的内容。已下载的音乐和你自己的音乐仍保存在手机上。
+
+# pt: Velocidade medida
+# tr: 测得速度
+t-dbb29869 = 测得速度
+
+# pt: Vendo o caminho…
+# tr: 正在检查路径…
+t-ddb09d41 = 正在检查路径…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: 手机网络 {a} · 中继 {b}
+t-49ff4396 = 手机网络 { $a } · 中继 { $b }
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} 没有响应测量
+t-33f67cdb = { $nome } 没有响应测量
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: 这是最高值：如果网络跟不上，下一首会更轻量。经中继时，音乐最高 96 kbps。
+t-38591ad8 = 这是最高值：如果网络跟不上，下一首会更轻量。经中继时，音乐最高 96 kbps。
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: 电脑上的选择也变了。我已合并两者：应用前请先检查。
@@ -1860,10 +2136,6 @@ t-f8033c0c = 教程会把这部手机连接到你的电脑，并带来第一首�
 # tr: 其他配对方式
 t-580c8f81 = 其他配对方式
 
-# pt: PC
-# tr: 电脑
-t-2e000424 = 电脑
-
 # pt: Pareado com {pc}.
 # tr: 已与 {pc} 配对。
 t-c06c71a5 = 已与 { $pc } 配对。
@@ -2263,10 +2535,6 @@ t-42b919e0 = 复制 ID
 # pt: De confiança
 # tr: 受信任
 t-4aef7c35 = 受信任
-
-# pt: Este celular
-# tr: 这部手机
-t-46cdabbc = 这部手机
 
 # pt: Histórico
 # tr: 历史记录
@@ -3292,6 +3560,14 @@ t-28c1e3da = Last.fm 上的访问已被撤销：请重新登录
 # tr: 令牌已失效：请粘贴新的令牌
 t-bf1cda3d = 令牌已失效：请粘贴新的令牌
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: 这首曲目已不在电脑收藏中
+t-5ef1cd09 = 这首曲目已不在电脑收藏中
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: 电脑无法访问该文件（硬盘是否已连接？）
+t-be04580d = 电脑无法访问该文件（硬盘是否已连接？）
+
 # pt: Nada para desfazer
 # tr: 没有可撤销的内容
 t-014be083 = 没有可撤销的内容
@@ -3372,6 +3648,10 @@ t-e18b8486 = 传输未完成
 # tr: 队列 ID 无效
 t-2f9a9a3a = 队列 ID 无效
 
+# pt: a faixa mudou no PC
+# tr: 电脑上的曲目已更改
+t-0ae54c7d = 电脑上的曲目已更改
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: 未知设备：请用电脑上的二维码配对
 t-b3495956 = 未知设备：请用电脑上的二维码配对
@@ -3379,6 +3659,10 @@ t-b3495956 = 未知设备：请用电脑上的二维码配对
 # pt: arquivo fora do que vai para este aparelho
 # tr: 文件不在发往此设备的范围内
 t-3f376ee3 = 文件不在发往此设备的范围内
+
+# pt: capa não encontrada
+# tr: 未找到封面
+t-c61879c0 = 未找到封面
 
 # pt: chamadas demais; espere um pouco
 # tr: 调用太多；请稍等
@@ -3395,6 +3679,10 @@ t-a6d353fd = 此操作无法在无网络时排队
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: 此设备已在电脑上被撤销；请重新配对
 t-3414131b = 此设备已在电脑上被撤销；请重新配对
+
+# pt: faixas demais ao mesmo tempo
+# tr: 同时播放的曲目过多
+t-58678732 = 同时播放的曲目过多
 
 # pt: falta permitir este aparelho no PC
 # tr: 还需要在电脑上允许此设备
@@ -3419,6 +3707,18 @@ t-a5c6c019 = 配对已关闭
 # pt: pedido da fila com mais de 14 dias
 # tr: 队列中的请求已超过 14 天
 t-129e17df = 队列中的请求已超过 14 天
+
+# pt: posição depois do fim
+# tr: 位置超出末尾
+t-1142461e = 位置超出末尾
+
+# pt: sem catálogo aqui
+# tr: 此处没有目录
+t-e7fc83e1 = 此处没有目录
+
+# pt: sem streaming aqui
+# tr: 此处没有流媒体
+t-51f12150 = 此处没有流媒体
 
 # pt: só no próprio PC
 # tr: 仅限电脑本机
@@ -6180,6 +6480,10 @@ t-553277ce = 发送给 { $nome } 的内容
 # pt: Ou digite o código · {a0}
 # tr: 或输入代码 · {a0}
 t-7e2947ba = 或输入代码 · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: 收听收藏
+t-394d0bab = 收听收藏
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: 设置（网络）中已拒绝配对：请开启"接受配对"以显示二维码。

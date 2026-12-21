@@ -360,9 +360,21 @@ t-7f7c2630 = אלבום { $n } מתוך { $total }
 # tr: לא ניתן להשמיע את הרצועה הזו ({e})
 t-5ff0ff05 = לא ניתן להשמיע את הרצועה הזו ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: המחשב עדיין מכין את הרצועה הזו: היא תדלג ברגע שיוכל
+t-832f61a9 = המחשב עדיין מכין את הרצועה הזו: היא תדלג ברגע שיוכל
+
 # pt: Rádio de {v}
 # tr: רדיו של {v}
 t-6e80cf62 = רדיו של { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: אין קשר עם המחשב. המוזיקה תמשיך לבד כשהוא יחזור.
+t-a9008f3b = אין קשר עם המחשב. המוזיקה תמשיך לבד כשהוא יחזור.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: אין קשר עם המחשב: דילגתי לרצועה שנמצאת בטלפון הזה
+t-491c3632 = אין קשר עם המחשב: דילגתי לרצועה שנמצאת בטלפון הזה
 
 # pt: Sua seleção
 # tr: הבחירה שלך
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain לפי אלבום
 # tr: רדיו של {titulo}
 t-2c7258a1 = רדיו של { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: רק במחשב: מתנגן דרך הרשת
+t-3d9646e5 = רק במחשב: מתנגן דרך הרשת
+
 # pt: Tirar todas das amadas
 # tr: הסרת הכול מהאהובות
 t-97e7ea1f = הסרת הכול מהאהובות
@@ -531,6 +547,10 @@ t-97e7ea1f = הסרת הכול מהאהובות
 # pt: Toca a seguir
 # tr: מתנגן הבא
 t-388933ae = מתנגן הבא
+
+# pt: Tocada
+# tr: הושמע
+t-4332d5db = הושמע
 
 # pt: Tocando da playlist
 # tr: מתנגן מפלייליסט
@@ -567,6 +587,10 @@ t-7e07241f = פתיחת הנגן
 # pt: Adicionar a uma playlist
 # tr: הוספה לפלייליסט
 t-c7991823 = הוספה לפלייליסט
+
+# pt: Esperando o PC…
+# tr: ממתין למחשב…
+t-43d7eed4 = ממתין למחשב…
 
 # pt: Tirar das amadas
 # tr: הסרה מהאהובות
@@ -615,6 +639,10 @@ t-6f996cc5 = נוספו
 # pt: Alfabética
 # tr: לפי סדר אלפביתי
 t-6e933dea = לפי סדר אלפביתי
+
+# pt: Baixadas
+# tr: הורד
+t-e7aa9778 = הורד
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: צרו פלייליסט והוסיפו רצועות מגיליון הפעולות
@@ -728,6 +756,10 @@ t-bda1e2a4 = אלבום · { $v }
 # tr: אהובה
 t-9d660d75 = אהובה
 
+# pt: Baixada neste celular
+# tr: הורד לטלפון הזה
+t-f0c36954 = הורד לטלפון הזה
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = עוד פעולות
 # pt: Selecionada
 # tr: נבחר
 t-ba7471e1 = נבחר
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: אין קשר עם המחשב: הרצועה הזו לא נמצאת בטלפון
+t-82d2b87f = אין קשר עם המחשב: הרצועה הזו לא נמצאת בטלפון
+
+# pt: Só no PC, e ele não responde
+# tr: רק במחשב, והוא לא מגיב
+t-0d914dac = רק במחשב, והוא לא מגיב
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: ה-DAC מקבל את הרצועה בקצב ובעומק הסיביות המקוריים, בלי ערבוב ובלי הגברה. נכנס לתוקף בפתיחה הבאה של האפליקציה.
@@ -803,6 +843,10 @@ t-bef3eebc = משמיט צלצולים, התראות, הקלטות וספרי ש
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: אחרי 3 שניות, "הקודם" מתחיל את הרצועה מחדש
 t-7778783a = אחרי 3 שניות, "הקודם" מתחיל את הרצועה מחדש
+
+# pt: Em casa: {a} · fora: {b}
+# tr: בבית: {a} · בחוץ: {b}
+t-cc55f011 = בבית: { $a } · בחוץ: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: סטטיסטיקה משותפת עם המחשב
@@ -911,6 +955,10 @@ t-964caa46 = מה שנמצא בהן נשאר מחוץ לאוסף
 # pt: Os padrões ( ; / feat. & )
 # tr: ברירות המחדל ( ; / feat. & )
 t-88479987 = ברירות המחדל ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: האזן לאוסף של המחשב
+t-3d1f04a9 = האזן לאוסף של המחשב
 
 # pt: PC e sincronização
 # tr: מחשב וסנכרון
@@ -1392,9 +1440,237 @@ t-002be3b1 = חזרה על התור
 # tr: התור שלך
 t-e013fe96 = התור שלך
 
+# pt: do PC
+# tr: מהמחשב
+t-a2911265 = מהמחשב
+
+# pt: do PC, direto
+# tr: מהמחשב, ישירות
+t-924b155a = מהמחשב, ישירות
+
+# pt: do PC, em casa
+# tr: מהמחשב, בבית
+t-3f2d8891 = מהמחשב, בבית
+
+# pt: do PC, pelo relay
+# tr: מהמחשב, דרך ה-relay
+t-5b77d39a = מהמחשב, דרך ה-relay
+
+# pt: guardada no celular
+# tr: שמור בטלפון
+t-8cba5d03 = שמור בטלפון
+
 # pt: sincronizada · {origem}
 # tr: מסונכרן · {origem}
 t-b7fb14c6 = מסונכרן · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: המוזיקה עוברת מוצפנת דרך שרת עזר, בקצב של עד 96 kbps. הורדות גורפות ממתינות לחיבור ישיר.
+t-ebf62060 = המוזיקה עוברת מוצפנת דרך שרת עזר, בקצב של עד 96 kbps. הורדות גורפות ממתינות לחיבור ישיר.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: ספק הסלולר וספק האינטרנט של המחשב חולקים את אותה כתובת בין לקוחות רבים (CGNAT), ואף צד לא מוצא את השני.
+t-2e34a0d9 = ספק הסלולר וספק האינטרנט של המחשב חולקים את אותה כתובת בין לקוחות רבים (CGNAT), ואף צד לא מוצא את השני.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: ספק הסלולר מחליף פורט בכל חיבור. ב-Wi-Fi זה בדרך כלל עובד ישירות.
+t-b4c4efd9 = ספק הסלולר מחליף פורט בכל חיבור. ב-Wi-Fi זה בדרך כלל עובד ישירות.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: הרשת של המחשב חוסמת חיבור ישיר (UDP). בדקו את חומת האש של המחשב ושל הנתב.
+t-0a34e1b1 = הרשת של המחשב חוסמת חיבור ישיר (UDP). בדקו את חומת האש של המחשב ושל הנתב.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: הרשת שהטלפון מחובר אליה חוסמת חיבור ישיר (UDP). זה נפוץ ברשתות Wi-Fi של משרדים, בתי ספר ומלונות.
+t-217fd2ed = הרשת שהטלפון מחובר אליה חוסמת חיבור ישיר (UDP). זה נפוץ ברשתות Wi-Fi של משרדים, בתי ספר ומלונות.
+
+# pt: Ainda não se sabe
+# tr: עדיין לא ידוע
+t-c9b5a2ac = עדיין לא ידוע
+
+# pt: As músicas baixadas ficam
+# tr: המוזיקה שהורדה נשארת
+t-00e7b21d = המוזיקה שהורדה נשארת
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: עד {gb} GB; בשימוש {usado}. מה שנשמר מתנגן בלי המחשב
+t-d09d3293 = עד { $gb } GB; בשימוש { $usado }. מה שנשמר מתנגן בלי המחשב
+
+# pt: Conexão direta liberada (UDP)
+# tr: חיבור ישיר מותר (UDP)
+t-1970f300 = חיבור ישיר מותר (UDP)
+
+# pt: Dados neste mês
+# tr: נתונים החודש
+t-03b45814 = נתונים החודש
+
+# pt: Diagnóstico da conexão
+# tr: אבחון חיבור
+t-752d2b13 = אבחון חיבור
+
+# pt: Direto pela internet
+# tr: ישירות דרך האינטרנט
+t-9a1035d7 = ישירות דרך האינטרנט
+
+# pt: Economia de dados
+# tr: חיסכון בנתונים
+t-35e4797a = חיסכון בנתונים
+
+# pt: Em casa
+# tr: בבית
+t-1b48b3ad = בבית
+
+# pt: Espera até a última faixa começar
+# tr: המתן עד שהרצועה האחרונה תתחיל
+t-d75d443f = המתן עד שהרצועה האחרונה תתחיל
+
+# pt: Este celular
+# tr: הטלפון הזה
+t-46cdabbc = הטלפון הזה
+
+# pt: Esvaziado
+# tr: רוקן
+t-e50b7281 = רוקן
+
+# pt: Esvaziar o que está guardado
+# tr: רוקן את מה שנשמר
+t-60d2f16f = רוקן את מה שנשמר
+
+# pt: Esvaziar o que está guardado?
+# tr: לרוקן את מה שנשמר?
+t-bc11e0f0 = לרוקן את מה שנשמר?
+
+# pt: Guardar o que eu ouço
+# tr: שמור את מה שאני מאזין לו
+t-17421336 = שמור את מה שאני מאזין לו
+
+# pt: Ida e volta até o PC
+# tr: הלוך ושוב למחשב
+t-f8a98b67 = הלוך ושוב למחשב
+
+# pt: Medidas
+# tr: מדידות
+t-9cb9bd9c = מדידות
+
+# pt: Medindo…
+# tr: מודד…
+t-31acd889 = מודד…
+
+# pt: Medir agora
+# tr: מדוד עכשיו
+t-694fb982 = מדוד עכשיו
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: בנתוני סלולר, המוזיקה מגיעה בקצב של עד 96 kbps
+t-e3c57706 = בנתוני סלולר, המוזיקה מגיעה בקצב של עד 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile במחשב ישן מגרסה 2.0 ולא שולח את האוסף. עדכנו את התוכנה במחשב: עד אז, הכול עובד כמו קודם.
+t-aa31648a = Audiophile במחשב ישן מגרסה 2.0 ולא שולח את האוסף. עדכנו את התוכנה במחשב: עד אז, הכול עובד כמו קודם.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: המחשב לא מאפשר לטלפון הזה להאזין לאוסף. במחשב, פתחו התקנים והפעילו "האזנה" עבורו.
+t-b36a1bcf = המחשב לא מאפשר לטלפון הזה להאזין לאוסף. במחשב, פתחו התקנים והפעילו "האזנה" עבורו.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: המחשב חייב להיות דלוק, מחובר לאינטרנט ו-Audiophile פתוח.
+t-ec646a67 = המחשב חייב להיות דלוק, מחובר לאינטרנט ו-Audiophile פתוח.
+
+# pt: O arquivo do PC, sem mexer
+# tr: הקובץ במחשב, ללא שינוי
+t-9fb6f707 = הקובץ במחשב, ללא שינוי
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: הטלפון מצא את המחשב מחוץ לבית, בלי אף מתווך.
+t-159c1774 = הטלפון מצא את המחשב מחוץ לבית, בלי אף מתווך.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: הטלפון והמחשב באותה רשת. המוזיקה מגיעה ישירות, בלי לעבור דרך האינטרנט.
+t-89c93576 = הטלפון והמחשב באותה רשת. המוזיקה מגיעה ישירות, בלי לעבור דרך האינטרנט.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: הנתב של המחשב מחליף פורט בכל חיבור. הפעלת UPnP בו בדרך כלל פותרת את זה.
+t-421e876f = הנתב של המחשב מחליף פורט בכל חיבור. הפעלת UPnP בו בדרך כלל פותרת את זה.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: שני הצדדים עדיין מחפשים נתיב ישיר. האפליקציה מנסה שוב כל דקה בזמן ההשמעה.
+t-5ff18676 = שני הצדדים עדיין מחפשים נתיב ישיר. האפליקציה מנסה שוב כל דקה בזמן ההשמעה.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: הושמע דרך הרשת מאז הפתיחה
+t-6a45b4ca = הושמע דרך הרשת מאז הפתיחה
+
+# pt: PC
+# tr: מחשב
+t-2e000424 = מחשב
+
+# pt: Paradas para carregar, desde que abriu
+# tr: עצירות לטעינה מאז הפתיחה
+t-a252865b = עצירות לטעינה מאז הפתיחה
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: התחבר למחשב כדי להאזין מכאן לכל האוסף שלו.
+t-9a5389d7 = התחבר למחשב כדי להאזין מכאן לכל האוסף שלו.
+
+# pt: Pelo relay
+# tr: דרך ה-relay
+t-cd5f4aa6 = דרך ה-relay
+
+# pt: Perto de {mb} MB por hora
+# tr: בערך {mb} MB לשעה
+t-6385fde7 = בערך { $mb } MB לשעה
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: איך הטלפון מדבר עם המחשב, ולמה
+t-db8bdc0d = איך הטלפון מדבר עם המחשב, ולמה
+
+# pt: Porta aberta no roteador
+# tr: פורט פתוח בנתב
+t-95fe9679 = פורט פתוח בנתב
+
+# pt: Quedas retomadas sem parar a música
+# tr: ניתוקים שהתאוששו בלי לעצור את המוזיקה
+t-57fa2e76 = ניתוקים שהתאוששו בלי לעצור את המוזיקה
+
+# pt: Rede difícil de achar de fora
+# tr: רשת קשה להגעה מבחוץ
+t-71eb4a87 = רשת קשה להגעה מבחוץ
+
+# pt: Relay em uso
+# tr: ה-relay בשימוש
+t-143c00fd = ה-relay בשימוש
+
+# pt: Som em casa
+# tr: צליל בבית
+t-90a15430 = צליל בבית
+
+# pt: Som fora de casa
+# tr: צליל מחוץ לבית
+t-1c344591 = צליל מחוץ לבית
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: רק מה שנשמר בזמן האזנה דרך הרשת. מוזיקה שהורדה והשלכם נשארים בטלפון.
+t-4b15774e = רק מה שנשמר בזמן האזנה דרך הרשת. מוזיקה שהורדה והשלכם נשארים בטלפון.
+
+# pt: Velocidade medida
+# tr: מהירות שנמדדה
+t-dbb29869 = מהירות שנמדדה
+
+# pt: Vendo o caminho…
+# tr: בודק את הנתיב…
+t-ddb09d41 = בודק את הנתיב…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} בנתוני סלולר · {b} דרך ה-relay
+t-49ff4396 = { $a } בנתוני סלולר · { $b } דרך ה-relay
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} לא ענה למדידה
+t-33f67cdb = { $nome } לא ענה למדידה
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: זה המקסימום: אם הרשת לא תספיק, הרצועה הבאה תגיע קלה יותר. דרך ה-relay, המוזיקה מגיעה בקצב של עד 96 kbps.
+t-38591ad8 = זה המקסימום: אם הרשת לא תספיק, הרצועה הבאה תגיע קלה יותר. דרך ה-relay, המוזיקה מגיעה בקצב של עד 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: הבחירה השתנתה גם במחשב. איחדתי את שתיהן: בדוק לפני שמחילים.
@@ -1860,10 +2136,6 @@ t-f8033c0c = המדריך מחבר את הטלפון הזה למחשב שלך ו
 # tr: דרכים אחרות לצמד
 t-580c8f81 = דרכים אחרות לצמד
 
-# pt: PC
-# tr: מחשב
-t-2e000424 = מחשב
-
 # pt: Pareado com {pc}.
 # tr: מצומד עם {pc}.
 t-c06c71a5 = מצומד עם { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = העתקת המזהה
 # pt: De confiança
 # tr: מהימן
 t-4aef7c35 = מהימן
-
-# pt: Este celular
-# tr: הטלפון הזה
-t-46cdabbc = הטלפון הזה
 
 # pt: Histórico
 # tr: היסטוריה
@@ -3292,6 +3560,14 @@ t-28c1e3da = הגישה בוטלה ב-Last.fm: התחברו מחדש
 # tr: האסימון כבר לא תקף: הדביקו חדש
 t-bf1cda3d = האסימון כבר לא תקף: הדביקו חדש
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: הרצועה הזו כבר לא באוסף של המחשב
+t-5ef1cd09 = הרצועה הזו כבר לא באוסף של המחשב
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: אין גישה לקובץ במחשב (הדיסק מחובר?)
+t-be04580d = אין גישה לקובץ במחשב (הדיסק מחובר?)
+
 # pt: Nada para desfazer
 # tr: אין מה לבטל
 t-014be083 = אין מה לבטל
@@ -3372,6 +3648,10 @@ t-e18b8486 = ההעברה לא הושלמה
 # tr: מזהה תור לא תקין
 t-2f9a9a3a = מזהה תור לא תקין
 
+# pt: a faixa mudou no PC
+# tr: הרצועה השתנתה במחשב
+t-0ae54c7d = הרצועה השתנתה במחשב
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: מכשיר לא מוכר: הצמידו דרך ה-QR של המחשב
 t-b3495956 = מכשיר לא מוכר: הצמידו דרך ה-QR של המחשב
@@ -3379,6 +3659,10 @@ t-b3495956 = מכשיר לא מוכר: הצמידו דרך ה-QR של המחשב
 # pt: arquivo fora do que vai para este aparelho
 # tr: קובץ מחוץ למה שנשלח למכשיר הזה
 t-3f376ee3 = קובץ מחוץ למה שנשלח למכשיר הזה
+
+# pt: capa não encontrada
+# tr: עטיפה לא נמצאה
+t-c61879c0 = עטיפה לא נמצאה
 
 # pt: chamadas demais; espere um pouco
 # tr: יותר מדי קריאות; המתינו רגע
@@ -3395,6 +3679,10 @@ t-a6d353fd = אי אפשר להכניס פעולה זו לתור בלי רשת
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: המכשיר הזה בוטל במחשב; הצמידו מחדש
 t-3414131b = המכשיר הזה בוטל במחשב; הצמידו מחדש
+
+# pt: faixas demais ao mesmo tempo
+# tr: יותר מדי רצועות בו-זמנית
+t-58678732 = יותר מדי רצועות בו-זמנית
 
 # pt: falta permitir este aparelho no PC
 # tr: עדיין צריך לאשר את המכשיר הזה במחשב
@@ -3419,6 +3707,18 @@ t-a5c6c019 = הצמדה כבויה
 # pt: pedido da fila com mais de 14 dias
 # tr: בקשה בתור ישנה מ-14 ימים
 t-129e17df = בקשה בתור ישנה מ-14 ימים
+
+# pt: posição depois do fim
+# tr: מיקום אחרי הסוף
+t-1142461e = מיקום אחרי הסוף
+
+# pt: sem catálogo aqui
+# tr: אין קטלוג כאן
+t-e7fc83e1 = אין קטלוג כאן
+
+# pt: sem streaming aqui
+# tr: אין סטרימינג כאן
+t-51f12150 = אין סטרימינג כאן
 
 # pt: só no próprio PC
 # tr: רק במחשב עצמו
@@ -6180,6 +6480,10 @@ t-553277ce = מה נשלח אל { $nome }
 # pt: Ou digite o código · {a0}
 # tr: או הקלידו את הקוד · {a0}
 t-7e2947ba = או הקלידו את הקוד · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: האזן לאוסף
+t-394d0bab = האזן לאוסף
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: הצימוד נדחה בהגדרות (רשת): הפעילו "קבלת צימוד" כדי להציג את קוד ה-QR.

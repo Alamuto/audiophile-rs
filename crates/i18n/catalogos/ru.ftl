@@ -360,9 +360,21 @@ t-7f7c2630 = альбом { $n } из { $total }
 # tr: Не удалось воспроизвести этот трек ({e})
 t-5ff0ff05 = Не удалось воспроизвести этот трек ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC ещё готовит этот трек: он переключится, как только сможет
+t-832f61a9 = PC ещё готовит этот трек: он переключится, как только сможет
+
 # pt: Rádio de {v}
 # tr: Радио: {v}
 t-6e80cf62 = Радио: { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Нет связи с PC. Музыка продолжится сама, когда он вернётся.
+t-a9008f3b = Нет связи с PC. Музыка продолжится сама, когда он вернётся.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Нет связи с PC: переключено на трек, который есть на телефоне
+t-491c3632 = Нет связи с PC: переключено на трек, который есть на телефоне
 
 # pt: Sua seleção
 # tr: Ваш выбор
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain альбома
 # tr: Радио: {titulo}
 t-2c7258a1 = Радио: { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Только на PC: играет по сети
+t-3d9646e5 = Только на PC: играет по сети
+
 # pt: Tirar todas das amadas
 # tr: Убрать все из любимых
 t-97e7ea1f = Убрать все из любимых
@@ -531,6 +547,10 @@ t-97e7ea1f = Убрать все из любимых
 # pt: Toca a seguir
 # tr: Играет следующим
 t-388933ae = Играет следующим
+
+# pt: Tocada
+# tr: Сыграно
+t-4332d5db = Сыграно
 
 # pt: Tocando da playlist
 # tr: Играет из плейлиста
@@ -567,6 +587,10 @@ t-7e07241f = Открыть плеер
 # pt: Adicionar a uma playlist
 # tr: Добавить в плейлист
 t-c7991823 = Добавить в плейлист
+
+# pt: Esperando o PC…
+# tr: Ждём PC…
+t-43d7eed4 = Ждём PC…
 
 # pt: Tirar das amadas
 # tr: Убрать из любимых
@@ -615,6 +639,10 @@ t-6f996cc5 = Добавленные
 # pt: Alfabética
 # tr: По алфавиту
 t-6e933dea = По алфавиту
+
+# pt: Baixadas
+# tr: Загружено
+t-e7aa9778 = Загружено
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Создайте плейлист и добавляйте треки через меню действий
@@ -728,6 +756,10 @@ t-bda1e2a4 = Альбом · { $v }
 # tr: Любимое
 t-9d660d75 = Любимое
 
+# pt: Baixada neste celular
+# tr: Загружено на этот телефон
+t-f0c36954 = Загружено на этот телефон
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Ещё действия
 # pt: Selecionada
 # tr: Выбрано
 t-ba7471e1 = Выбрано
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Нет связи с PC: этого трека нет на телефоне
+t-82d2b87f = Нет связи с PC: этого трека нет на телефоне
+
+# pt: Só no PC, e ele não responde
+# tr: Только на PC, а он не отвечает
+t-0d914dac = Только на PC, а он не отвечает
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: ЦАП получает трек с исходной частотой и разрядностью, без микширования и усиления. Вступает в силу при следующем открытии приложения.
@@ -803,6 +843,10 @@ t-bef3eebc = Исключает рингтоны, будильники, запи
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Через 3 секунды «назад» перезапускает трек
 t-7778783a = Через 3 секунды «назад» перезапускает трек
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Дома: {a} · вне дома: {b}
+t-cc55f011 = Дома: { $a } · вне дома: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Статистика вместе с ПК
@@ -911,6 +955,10 @@ t-964caa46 = Содержимое этих папок не попадает в �
 # pt: Os padrões ( ; / feat. & )
 # tr: Стандартные ( ; / feat. & )
 t-88479987 = Стандартные ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Слушать коллекцию с PC
+t-3d1f04a9 = Слушать коллекцию с PC
 
 # pt: PC e sincronização
 # tr: ПК и синхронизация
@@ -1392,9 +1440,237 @@ t-002be3b1 = Повторять очередь
 # tr: Ваша очередь
 t-e013fe96 = Ваша очередь
 
+# pt: do PC
+# tr: с PC
+t-a2911265 = с PC
+
+# pt: do PC, direto
+# tr: с PC, напрямую
+t-924b155a = с PC, напрямую
+
+# pt: do PC, em casa
+# tr: с PC, дома
+t-3f2d8891 = с PC, дома
+
+# pt: do PC, pelo relay
+# tr: с PC, через relay-сервер
+t-5b77d39a = с PC, через relay-сервер
+
+# pt: guardada no celular
+# tr: сохранено на телефоне
+t-8cba5d03 = сохранено на телефоне
+
 # pt: sincronizada · {origem}
 # tr: синхронизировано · {origem}
 t-b7fb14c6 = синхронизировано · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Музыка идёт зашифрованной через вспомогательный сервер, до 96 kbps. Массовая загрузка ждёт прямого соединения.
+t-ebf62060 = Музыка идёт зашифрованной через вспомогательный сервер, до 96 kbps. Массовая загрузка ждёт прямого соединения.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Оператор телефона и интернет-провайдер PC делят один адрес между многими клиентами (CGNAT), поэтому одна сторона не находит другую.
+t-2e34a0d9 = Оператор телефона и интернет-провайдер PC делят один адрес между многими клиентами (CGNAT), поэтому одна сторона не находит другую.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Оператор телефона меняет порт при каждом подключении. По Wi-Fi обычно работает напрямую.
+t-b4c4efd9 = Оператор телефона меняет порт при каждом подключении. По Wi-Fi обычно работает напрямую.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Сеть PC блокирует прямое соединение (UDP). Проверьте брандмауэр на PC и на роутере.
+t-0a34e1b1 = Сеть PC блокирует прямое соединение (UDP). Проверьте брандмауэр на PC и на роутере.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Сеть, в которой находится телефон, блокирует прямое соединение (UDP). Часто встречается в Wi-Fi офисов, школ и отелей.
+t-217fd2ed = Сеть, в которой находится телефон, блокирует прямое соединение (UDP). Часто встречается в Wi-Fi офисов, школ и отелей.
+
+# pt: Ainda não se sabe
+# tr: Пока неизвестно
+t-c9b5a2ac = Пока неизвестно
+
+# pt: As músicas baixadas ficam
+# tr: Загруженная музыка остаётся
+t-00e7b21d = Загруженная музыка остаётся
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: До {gb} GB; занято {usado}. Сохранённое играет без PC
+t-d09d3293 = До { $gb } GB; занято { $usado }. Сохранённое играет без PC
+
+# pt: Conexão direta liberada (UDP)
+# tr: Прямое соединение разрешено (UDP)
+t-1970f300 = Прямое соединение разрешено (UDP)
+
+# pt: Dados neste mês
+# tr: Трафик за этот месяц
+t-03b45814 = Трафик за этот месяц
+
+# pt: Diagnóstico da conexão
+# tr: Диагностика соединения
+t-752d2b13 = Диагностика соединения
+
+# pt: Direto pela internet
+# tr: Напрямую через интернет
+t-9a1035d7 = Напрямую через интернет
+
+# pt: Economia de dados
+# tr: Экономия трафика
+t-35e4797a = Экономия трафика
+
+# pt: Em casa
+# tr: Дома
+t-1b48b3ad = Дома
+
+# pt: Espera até a última faixa começar
+# tr: Ждать, пока начнётся последний трек
+t-d75d443f = Ждать, пока начнётся последний трек
+
+# pt: Este celular
+# tr: Этот телефон
+t-46cdabbc = Этот телефон
+
+# pt: Esvaziado
+# tr: Очищено
+t-e50b7281 = Очищено
+
+# pt: Esvaziar o que está guardado
+# tr: Очистить сохранённое
+t-60d2f16f = Очистить сохранённое
+
+# pt: Esvaziar o que está guardado?
+# tr: Очистить сохранённое?
+t-bc11e0f0 = Очистить сохранённое?
+
+# pt: Guardar o que eu ouço
+# tr: Сохранять то, что я слушаю
+t-17421336 = Сохранять то, что я слушаю
+
+# pt: Ida e volta até o PC
+# tr: Путь до PC и обратно
+t-f8a98b67 = Путь до PC и обратно
+
+# pt: Medidas
+# tr: Измерения
+t-9cb9bd9c = Измерения
+
+# pt: Medindo…
+# tr: Измерение…
+t-31acd889 = Измерение…
+
+# pt: Medir agora
+# tr: Измерить сейчас
+t-694fb982 = Измерить сейчас
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: По мобильной сети музыка идёт до 96 kbps
+t-e3c57706 = По мобильной сети музыка идёт до 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile на PC старше 2.0 и не отправляет коллекцию. Обновите приложение на PC: до тех пор всё работает как раньше.
+t-aa31648a = Audiophile на PC старше 2.0 и не отправляет коллекцию. Обновите приложение на PC: до тех пор всё работает как раньше.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC не позволяет этому телефону слушать коллекцию. На PC откройте Устройства и включите «Слушать» для него.
+t-b36a1bcf = PC не позволяет этому телефону слушать коллекцию. На PC откройте Устройства и включите «Слушать» для него.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PC должен быть включён, подключён к интернету и с открытым Audiophile.
+t-ec646a67 = PC должен быть включён, подключён к интернету и с открытым Audiophile.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Файл с PC, без изменений
+t-9fb6f707 = Файл с PC, без изменений
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Телефон достучался до PC из-за пределов дома, без посредников.
+t-159c1774 = Телефон достучался до PC из-за пределов дома, без посредников.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Телефон и PC в одной сети. Музыка идёт напрямую, без интернета.
+t-89c93576 = Телефон и PC в одной сети. Музыка идёт напрямую, без интернета.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Роутер PC меняет порт при каждом подключении. Включение UPnP обычно это исправляет.
+t-421e876f = Роутер PC меняет порт при каждом подключении. Включение UPnP обычно это исправляет.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Обе стороны всё ещё ищут прямой путь. Приложение пробует снова каждую минуту, пока играет.
+t-5ff18676 = Обе стороны всё ещё ищут прямой путь. Приложение пробует снова каждую минуту, пока играет.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Прослушано по сети с момента открытия
+t-6a45b4ca = Прослушано по сети с момента открытия
+
+# pt: PC
+# tr: ПК
+t-2e000424 = ПК
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Остановок на загрузку с момента открытия
+t-a252865b = Остановок на загрузку с момента открытия
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Свяжитесь с PC, чтобы слушать отсюда всю его коллекцию.
+t-9a5389d7 = Свяжитесь с PC, чтобы слушать отсюда всю его коллекцию.
+
+# pt: Pelo relay
+# tr: Через relay-сервер
+t-cd5f4aa6 = Через relay-сервер
+
+# pt: Perto de {mb} MB por hora
+# tr: Около {mb} MB в час
+t-6385fde7 = Около { $mb } MB в час
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Как телефон связывается с PC и почему
+t-db8bdc0d = Как телефон связывается с PC и почему
+
+# pt: Porta aberta no roteador
+# tr: Порт открыт на роутере
+t-95fe9679 = Порт открыт на роутере
+
+# pt: Quedas retomadas sem parar a música
+# tr: Обрывы восстановлены без остановки музыки
+t-57fa2e76 = Обрывы восстановлены без остановки музыки
+
+# pt: Rede difícil de achar de fora
+# tr: Сеть трудно найти снаружи
+t-71eb4a87 = Сеть трудно найти снаружи
+
+# pt: Relay em uso
+# tr: Relay-сервер используется
+t-143c00fd = Relay-сервер используется
+
+# pt: Som em casa
+# tr: Звук дома
+t-90a15430 = Звук дома
+
+# pt: Som fora de casa
+# tr: Звук вне дома
+t-1c344591 = Звук вне дома
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Только то, что сохранилось при прослушивании по сети. Загруженная музыка и ваша остаются на телефоне.
+t-4b15774e = Только то, что сохранилось при прослушивании по сети. Загруженная музыка и ваша остаются на телефоне.
+
+# pt: Velocidade medida
+# tr: Измеренная скорость
+t-dbb29869 = Измеренная скорость
+
+# pt: Vendo o caminho…
+# tr: Проверяем путь…
+t-ddb09d41 = Проверяем путь…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} по мобильной сети · {b} через relay-сервер
+t-49ff4396 = { $a } по мобильной сети · { $b } через relay-сервер
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} не ответил на измерение
+t-33f67cdb = { $nome } не ответил на измерение
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Это максимум: если сеть не справляется, следующий трек придёт облегчённым. Через relay-сервер музыка идёт до 96 kbps.
+t-38591ad8 = Это максимум: если сеть не справляется, следующий трек придёт облегчённым. Через relay-сервер музыка идёт до 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Выбор тоже изменился на ПК. Я объединил оба: проверьте перед применением.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Обучение подключает этот телефон к в
 # tr: Другие способы сопряжения
 t-580c8f81 = Другие способы сопряжения
 
-# pt: PC
-# tr: ПК
-t-2e000424 = ПК
-
 # pt: Pareado com {pc}.
 # tr: Сопряжено с {pc}.
 t-c06c71a5 = Сопряжено с { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Копировать ID
 # pt: De confiança
 # tr: Доверенные
 t-4aef7c35 = Доверенные
-
-# pt: Este celular
-# tr: Этот телефон
-t-46cdabbc = Этот телефон
 
 # pt: Histórico
 # tr: История
@@ -3292,6 +3560,14 @@ t-28c1e3da = доступ отозван в Last.fm: войдите снова
 # tr: токен больше не действует: вставьте новый
 t-bf1cda3d = токен больше не действует: вставьте новый
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: этого трека больше нет в коллекции PC
+t-5ef1cd09 = этого трека больше нет в коллекции PC
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: файл недоступен на PC (диск подключён?)
+t-be04580d = файл недоступен на PC (диск подключён?)
+
 # pt: Nada para desfazer
 # tr: Нечего отменять
 t-014be083 = Нечего отменять
@@ -3372,6 +3648,10 @@ t-e18b8486 = передача не завершена
 # tr: неверный ID очереди
 t-2f9a9a3a = неверный ID очереди
 
+# pt: a faixa mudou no PC
+# tr: трек изменился на PC
+t-0ae54c7d = трек изменился на PC
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: неизвестное устройство: выполните сопряжение по QR-коду ПК
 t-b3495956 = неизвестное устройство: выполните сопряжение по QR-коду ПК
@@ -3379,6 +3659,10 @@ t-b3495956 = неизвестное устройство: выполните с�
 # pt: arquivo fora do que vai para este aparelho
 # tr: файл вне того, что идёт на это устройство
 t-3f376ee3 = файл вне того, что идёт на это устройство
+
+# pt: capa não encontrada
+# tr: обложка не найдена
+t-c61879c0 = обложка не найдена
 
 # pt: chamadas demais; espere um pouco
 # tr: слишком много вызовов; подождите немного
@@ -3395,6 +3679,10 @@ t-a6d353fd = эту операцию нельзя поставить в очер
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: это устройство отозвано на ПК; выполните сопряжение заново
 t-3414131b = это устройство отозвано на ПК; выполните сопряжение заново
+
+# pt: faixas demais ao mesmo tempo
+# tr: слишком много треков одновременно
+t-58678732 = слишком много треков одновременно
 
 # pt: falta permitir este aparelho no PC
 # tr: это устройство ещё нужно разрешить на ПК
@@ -3419,6 +3707,18 @@ t-a5c6c019 = сопряжение выключено
 # pt: pedido da fila com mais de 14 dias
 # tr: запрос в очереди старше 14 дней
 t-129e17df = запрос в очереди старше 14 дней
+
+# pt: posição depois do fim
+# tr: позиция за пределами конца
+t-1142461e = позиция за пределами конца
+
+# pt: sem catálogo aqui
+# tr: здесь нет каталога
+t-e7fc83e1 = здесь нет каталога
+
+# pt: sem streaming aqui
+# tr: здесь нет стриминга
+t-51f12150 = здесь нет стриминга
 
 # pt: só no próprio PC
 # tr: только на самом ПК
@@ -6180,6 +6480,10 @@ t-553277ce = Что передаётся на { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Или введите код · {a0}
 t-7e2947ba = Или введите код · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Слушать коллекцию
+t-394d0bab = Слушать коллекцию
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Связывание запрещено в настройках (Сеть): включите «принимать связывание», чтобы показать QR-код.

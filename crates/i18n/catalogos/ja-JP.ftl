@@ -360,9 +360,21 @@ t-7f7c2630 = アルバム { $n } / { $total }
 # tr: この曲を再生できませんでした({e})
 t-5ff0ff05 = この曲を再生できませんでした({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PCがまだこの曲を準備中です。準備ができ次第スキップします
+t-832f61a9 = PCがまだこの曲を準備中です。準備ができ次第スキップします
+
 # pt: Rádio de {v}
 # tr: {v}のラジオ
 t-6e80cf62 = { $v }のラジオ
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: PCと接続できません。PCが戻ると自動的に再生が再開します。
+t-a9008f3b = PCと接続できません。PCが戻ると自動的に再生が再開します。
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: PCと接続できないため、このスマホにある曲にスキップしました
+t-491c3632 = PCと接続できないため、このスマホにある曲にスキップしました
 
 # pt: Sua seleção
 # tr: あなたの選択
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain(アルバム)
 # tr: {titulo}のラジオ
 t-2c7258a1 = { $titulo }のラジオ
 
+# pt: Só no PC: toca pela rede
+# tr: PCでのみ再生可能: ネットワーク経由で再生
+t-3d9646e5 = PCでのみ再生可能: ネットワーク経由で再生
+
 # pt: Tirar todas das amadas
 # tr: すべてお気に入りから外す
 t-97e7ea1f = すべてお気に入りから外す
@@ -531,6 +547,10 @@ t-97e7ea1f = すべてお気に入りから外す
 # pt: Toca a seguir
 # tr: 次に再生
 t-388933ae = 次に再生
+
+# pt: Tocada
+# tr: 再生済み
+t-4332d5db = 再生済み
 
 # pt: Tocando da playlist
 # tr: プレイリストから再生中
@@ -567,6 +587,10 @@ t-7e07241f = プレーヤーを開く
 # pt: Adicionar a uma playlist
 # tr: プレイリストに追加
 t-c7991823 = プレイリストに追加
+
+# pt: Esperando o PC…
+# tr: PCを待っています…
+t-43d7eed4 = PCを待っています…
 
 # pt: Tirar das amadas
 # tr: お気に入りから外す
@@ -615,6 +639,10 @@ t-6f996cc5 = 追加順
 # pt: Alfabética
 # tr: 五十音・ABC順
 t-6e933dea = 五十音・ABC順
+
+# pt: Baixadas
+# tr: ダウンロード済み
+t-e7aa9778 = ダウンロード済み
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: アクションシートから作成して曲を追加できます
@@ -728,6 +756,10 @@ t-bda1e2a4 = アルバム · { $v }
 # tr: お気に入り済み
 t-9d660d75 = お気に入り済み
 
+# pt: Baixada neste celular
+# tr: このスマホにダウンロード済み
+t-f0c36954 = このスマホにダウンロード済み
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = その他の操作
 # pt: Selecionada
 # tr: 選択中
 t-ba7471e1 = 選択中
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: PCと接続できません: この曲はスマホにありません
+t-82d2b87f = PCと接続できません: この曲はスマホにありません
+
+# pt: Só no PC, e ele não responde
+# tr: PCでのみ利用可能ですが、応答がありません
+t-0d914dac = PCでのみ利用可能ですが、応答がありません
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14以降: DACには、ミキシングやゲインなしで、元のサンプルレートとビット深度のまま曲が渡されます。次にアプリを開いたときから有効です。
@@ -803,6 +843,10 @@ t-bef3eebc = 着信音、アラーム、録音、オーディオブックを除�
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3秒経過後は「前へ」で曲の先頭に戻ります
 t-7778783a = 3秒経過後は「前へ」で曲の先頭に戻ります
+
+# pt: Em casa: {a} · fora: {b}
+# tr: 自宅: {a} · 外出先: {b}
+t-cc55f011 = 自宅: { $a } · 外出先: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: PC と統計を共有
@@ -911,6 +955,10 @@ t-964caa46 = 中にあるものはコレクションから除外されます
 # pt: Os padrões ( ; / feat. & )
 # tr: デフォルト( ; / feat. & )
 t-88479987 = デフォルト( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: PCのコレクションを聴く
+t-3d1f04a9 = PCのコレクションを聴く
 
 # pt: PC e sincronização
 # tr: PC と同期
@@ -1392,9 +1440,237 @@ t-002be3b1 = キューをリピート
 # tr: あなたのキュー
 t-e013fe96 = あなたのキュー
 
+# pt: do PC
+# tr: PCから
+t-a2911265 = PCから
+
+# pt: do PC, direto
+# tr: PCから、直接
+t-924b155a = PCから、直接
+
+# pt: do PC, em casa
+# tr: PCから、自宅で
+t-3f2d8891 = PCから、自宅で
+
+# pt: do PC, pelo relay
+# tr: PCから、リレー経由
+t-5b77d39a = PCから、リレー経由
+
+# pt: guardada no celular
+# tr: スマホに保存
+t-8cba5d03 = スマホに保存
+
 # pt: sincronizada · {origem}
 # tr: 同期済み · {origem}
 t-b7fb14c6 = 同期済み · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: 音楽は中継サーバーを経由して暗号化され、最大96 kbpsで届きます。一括ダウンロードは直接接続を待ちます。
+t-ebf62060 = 音楽は中継サーバーを経由して暗号化され、最大96 kbpsで届きます。一括ダウンロードは直接接続を待ちます。
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: スマホの通信会社とPCのインターネット回線は、多くの契約者で同じアドレスを共有しており（CGNAT）、お互いを見つけられません。
+t-2e34a0d9 = スマホの通信会社とPCのインターネット回線は、多くの契約者で同じアドレスを共有しており（CGNAT）、お互いを見つけられません。
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: スマホの通信会社は接続ごとにポートを変えます。Wi-Fiでは通常直接接続できます。
+t-b4c4efd9 = スマホの通信会社は接続ごとにポートを変えます。Wi-Fiでは通常直接接続できます。
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: PCのネットワークが直接接続（UDP）をブロックしています。PCとルーターのファイアウォールを確認してください。
+t-0a34e1b1 = PCのネットワークが直接接続（UDP）をブロックしています。PCとルーターのファイアウォールを確認してください。
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: スマホが接続しているネットワークが直接接続（UDP）をブロックしています。会社・学校・ホテルのWi-Fiでよくあります。
+t-217fd2ed = スマホが接続しているネットワークが直接接続（UDP）をブロックしています。会社・学校・ホテルのWi-Fiでよくあります。
+
+# pt: Ainda não se sabe
+# tr: まだ不明
+t-c9b5a2ac = まだ不明
+
+# pt: As músicas baixadas ficam
+# tr: ダウンロードした曲の保存先
+t-00e7b21d = ダウンロードした曲の保存先
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: 最大{gb} GB、使用中 {usado}。保存済みの曲はPCなしで再生されます
+t-d09d3293 = 最大{ $gb } GB、使用中 { $usado }。保存済みの曲はPCなしで再生されます
+
+# pt: Conexão direta liberada (UDP)
+# tr: 直接接続を許可済み（UDP）
+t-1970f300 = 直接接続を許可済み（UDP）
+
+# pt: Dados neste mês
+# tr: 今月のデータ通信量
+t-03b45814 = 今月のデータ通信量
+
+# pt: Diagnóstico da conexão
+# tr: 接続の診断
+t-752d2b13 = 接続の診断
+
+# pt: Direto pela internet
+# tr: インターネット経由の直接接続
+t-9a1035d7 = インターネット経由の直接接続
+
+# pt: Economia de dados
+# tr: データセーバー
+t-35e4797a = データセーバー
+
+# pt: Em casa
+# tr: 自宅
+t-1b48b3ad = 自宅
+
+# pt: Espera até a última faixa começar
+# tr: 最後の曲が始まるまで待つ
+t-d75d443f = 最後の曲が始まるまで待つ
+
+# pt: Este celular
+# tr: このスマホ
+t-46cdabbc = このスマホ
+
+# pt: Esvaziado
+# tr: 空にしました
+t-e50b7281 = 空にしました
+
+# pt: Esvaziar o que está guardado
+# tr: 保存済みの曲を削除
+t-60d2f16f = 保存済みの曲を削除
+
+# pt: Esvaziar o que está guardado?
+# tr: 保存済みの曲を削除しますか？
+t-bc11e0f0 = 保存済みの曲を削除しますか？
+
+# pt: Guardar o que eu ouço
+# tr: 聴いた曲を保存
+t-17421336 = 聴いた曲を保存
+
+# pt: Ida e volta até o PC
+# tr: PCまでの往復
+t-f8a98b67 = PCまでの往復
+
+# pt: Medidas
+# tr: 測定
+t-9cb9bd9c = 測定
+
+# pt: Medindo…
+# tr: 測定中…
+t-31acd889 = 測定中…
+
+# pt: Medir agora
+# tr: 今すぐ測定
+t-694fb982 = 今すぐ測定
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: モバイルデータでは、音楽は最大96 kbpsで届きます
+t-e3c57706 = モバイルデータでは、音楽は最大96 kbpsで届きます
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: PCのAudiophileは2.0より前のバージョンのため、コレクションを送信しません。PCのアプリを更新してください。それまでは従来どおり動作します。
+t-aa31648a = PCのAudiophileは2.0より前のバージョンのため、コレクションを送信しません。PCのアプリを更新してください。それまでは従来どおり動作します。
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PCがこのスマホにコレクションを聴くことを許可していません。PCで「デバイス」を開き、このスマホの「聴く」をオンにしてください。
+t-b36a1bcf = PCがこのスマホにコレクションを聴くことを許可していません。PCで「デバイス」を開き、このスマホの「聴く」をオンにしてください。
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PCの電源が入っていて、インターネットに接続され、Audiophileが開いている必要があります。
+t-ec646a67 = PCの電源が入っていて、インターネットに接続され、Audiophileが開いている必要があります。
+
+# pt: O arquivo do PC, sem mexer
+# tr: PCのファイル（変更なし）
+t-9fb6f707 = PCのファイル（変更なし）
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: 外出先から、間に誰も介さずにスマホがPCに接続しました。
+t-159c1774 = 外出先から、間に誰も介さずにスマホがPCに接続しました。
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: スマホとPCは同じネットワーク上にあります。音楽はインターネットを経由せず直接届きます。
+t-89c93576 = スマホとPCは同じネットワーク上にあります。音楽はインターネットを経由せず直接届きます。
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: PCのルーターは接続ごとにポートを変えます。ルーターでUPnPをオンにすると通常解決します。
+t-421e876f = PCのルーターは接続ごとにポートを変えます。ルーターでUPnPをオンにすると通常解決します。
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: 両方とも直接接続の経路を探しています。再生中は1分ごとに再試行します。
+t-5ff18676 = 両方とも直接接続の経路を探しています。再生中は1分ごとに再試行します。
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: 起動後にネットワーク経由で聴いた曲
+t-6a45b4ca = 起動後にネットワーク経由で聴いた曲
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: 起動後の読み込み停止回数
+t-a252865b = 起動後の読み込み停止回数
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: PCとペアリングすると、ここからPCのコレクション全体を聴けます。
+t-9a5389d7 = PCとペアリングすると、ここからPCのコレクション全体を聴けます。
+
+# pt: Pelo relay
+# tr: リレー経由
+t-cd5f4aa6 = リレー経由
+
+# pt: Perto de {mb} MB por hora
+# tr: 1時間あたり約{mb} MB
+t-6385fde7 = 1時間あたり約{ $mb } MB
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: スマホがPCと通信する仕組みと理由
+t-db8bdc0d = スマホがPCと通信する仕組みと理由
+
+# pt: Porta aberta no roteador
+# tr: ルーターでポートが開いています
+t-95fe9679 = ルーターでポートが開いています
+
+# pt: Quedas retomadas sem parar a música
+# tr: 再生を止めずに途切れを回復
+t-57fa2e76 = 再生を止めずに途切れを回復
+
+# pt: Rede difícil de achar de fora
+# tr: 外部から見つけにくいネットワーク
+t-71eb4a87 = 外部から見つけにくいネットワーク
+
+# pt: Relay em uso
+# tr: リレー使用中
+t-143c00fd = リレー使用中
+
+# pt: Som em casa
+# tr: 自宅での音
+t-90a15430 = 自宅での音
+
+# pt: Som fora de casa
+# tr: 外出先での音
+t-1c344591 = 外出先での音
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: ネットワーク経由で聴いたときに保存されたものだけ。ダウンロードした曲と自分の曲はスマホに残ります。
+t-4b15774e = ネットワーク経由で聴いたときに保存されたものだけ。ダウンロードした曲と自分の曲はスマホに残ります。
+
+# pt: Velocidade medida
+# tr: 測定速度
+t-dbb29869 = 測定速度
+
+# pt: Vendo o caminho…
+# tr: 経路を確認中…
+t-ddb09d41 = 経路を確認中…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: スマホの回線で{a} · リレー経由で{b}
+t-49ff4396 = スマホの回線で{ $a } · リレー経由で{ $b }
+
+# pt: {nome} não respondeu à medida
+# tr: {nome}は測定に応答しませんでした
+t-33f67cdb = { $nome }は測定に応答しませんでした
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: これが上限です。ネットワークが追いつかない場合、次の曲は軽くなります。リレー経由では、音楽は最大96 kbpsです。
+t-38591ad8 = これが上限です。ネットワークが追いつかない場合、次の曲は軽くなります。リレー経由では、音楽は最大96 kbpsです。
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: PCでも選択が変わりました。両方をまとめました。適用する前に確認してください。
@@ -1860,10 +2136,6 @@ t-f8033c0c = チュートリアルは、このスマホをPCにつなぎ、最�
 # tr: ほかのペアリング方法
 t-580c8f81 = ほかのペアリング方法
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: {pc} とペアリング済みです。
 t-c06c71a5 = { $pc } とペアリング済みです。
@@ -2263,10 +2535,6 @@ t-42b919e0 = IDをコピー
 # pt: De confiança
 # tr: 信頼済み
 t-4aef7c35 = 信頼済み
-
-# pt: Este celular
-# tr: このスマホ
-t-46cdabbc = このスマホ
 
 # pt: Histórico
 # tr: 履歴
@@ -3292,6 +3560,14 @@ t-28c1e3da = Last.fm でアクセスが取り消されました：もう一度�
 # tr: トークンが無効になりました：新しいものを貼り付けてください
 t-bf1cda3d = トークンが無効になりました：新しいものを貼り付けてください
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: この曲はPCのコレクションにもうありません
+t-5ef1cd09 = この曲はPCのコレクションにもうありません
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: PCでファイルにアクセスできません（ドライブは接続されていますか？）
+t-be04580d = PCでファイルにアクセスできません（ドライブは接続されていますか？）
+
 # pt: Nada para desfazer
 # tr: 元に戻すものはありません
 t-014be083 = 元に戻すものはありません
@@ -3372,6 +3648,10 @@ t-e18b8486 = 転送が完了していません
 # tr: 無効なキュー ID
 t-2f9a9a3a = 無効なキュー ID
 
+# pt: a faixa mudou no PC
+# tr: PCで曲が変更されました
+t-0ae54c7d = PCで曲が変更されました
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: 不明なデバイス：PC の QR コードでペアリングしてください
 t-b3495956 = 不明なデバイス：PC の QR コードでペアリングしてください
@@ -3379,6 +3659,10 @@ t-b3495956 = 不明なデバイス：PC の QR コードでペアリングして
 # pt: arquivo fora do que vai para este aparelho
 # tr: このデバイスに送る対象外のファイルです
 t-3f376ee3 = このデバイスに送る対象外のファイルです
+
+# pt: capa não encontrada
+# tr: カバーが見つかりません
+t-c61879c0 = カバーが見つかりません
 
 # pt: chamadas demais; espere um pouco
 # tr: 呼び出しが多すぎます。少し待ってください
@@ -3395,6 +3679,10 @@ t-a6d353fd = この操作はネットワークなしではキューに入れら�
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: このデバイスは PC で取り消されました。もう一度ペアリングしてください
 t-3414131b = このデバイスは PC で取り消されました。もう一度ペアリングしてください
+
+# pt: faixas demais ao mesmo tempo
+# tr: 同時に再生する曲が多すぎます
+t-58678732 = 同時に再生する曲が多すぎます
 
 # pt: falta permitir este aparelho no PC
 # tr: このデバイスをまだ PC で許可する必要があります
@@ -3419,6 +3707,18 @@ t-a5c6c019 = ペアリングはオフです
 # pt: pedido da fila com mais de 14 dias
 # tr: 14 日より古いキューのリクエスト
 t-129e17df = 14 日より古いキューのリクエスト
+
+# pt: posição depois do fim
+# tr: 位置が末尾を超えています
+t-1142461e = 位置が末尾を超えています
+
+# pt: sem catálogo aqui
+# tr: ここにカタログがありません
+t-e7fc83e1 = ここにカタログがありません
+
+# pt: sem streaming aqui
+# tr: ここではストリーミングできません
+t-51f12150 = ここではストリーミングできません
 
 # pt: só no próprio PC
 # tr: PC 本体でのみ
@@ -6180,6 +6480,10 @@ t-553277ce = { $nome }に送る内容
 # pt: Ou digite o código · {a0}
 # tr: またはコードを入力 · {a0}
 t-7e2947ba = またはコードを入力 · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: コレクションを聴く
+t-394d0bab = コレクションを聴く
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: 設定(ネットワーク)でペアリングが拒否されています。QRコードを表示するには「ペアリングを受け付ける」をオンにしてください。

@@ -357,9 +357,21 @@ t-7f7c2630 = album { $n } of { $total }
 # tr: Couldn't play this track ({e})
 t-5ff0ff05 = Couldn't play this track ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: The PC is still preparing this track: it will jump as soon as it can
+t-832f61a9 = The PC is still preparing this track: it will jump as soon as it can
+
 # pt: Rádio de {v}
 # tr: {v} radio
 t-6e80cf62 = { $v } radio
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: No contact with the PC. The music resumes on its own when it comes back.
+t-a9008f3b = No contact with the PC. The music resumes on its own when it comes back.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: No contact with the PC: skipped to a track that is on this phone
+t-491c3632 = No contact with the PC: skipped to a track that is on this phone
 
 # pt: Sua seleção
 # tr: Your selection
@@ -521,6 +533,10 @@ t-97463b53 = ReplayGain album
 # tr: {titulo} radio
 t-2c7258a1 = { $titulo } radio
 
+# pt: Só no PC: toca pela rede
+# tr: Only on the PC: plays over the network
+t-3d9646e5 = Only on the PC: plays over the network
+
 # pt: Tirar todas das amadas
 # tr: Remove all from loved
 t-97e7ea1f = Remove all from loved
@@ -528,6 +544,10 @@ t-97e7ea1f = Remove all from loved
 # pt: Toca a seguir
 # tr: Plays next
 t-388933ae = Plays next
+
+# pt: Tocada
+# tr: Played
+t-4332d5db = Played
 
 # pt: Tocando da playlist
 # tr: Playing from playlist
@@ -564,6 +584,10 @@ t-7e07241f = Open the player
 # pt: Adicionar a uma playlist
 # tr: Add to a playlist
 t-c7991823 = Add to a playlist
+
+# pt: Esperando o PC…
+# tr: Waiting for the PC…
+t-43d7eed4 = Waiting for the PC…
 
 # pt: Tirar das amadas
 # tr: Remove from loved
@@ -612,6 +636,10 @@ t-6f996cc5 = Added
 # pt: Alfabética
 # tr: Alphabetical
 t-6e933dea = Alphabetical
+
+# pt: Baixadas
+# tr: Downloaded
+t-e7aa9778 = Downloaded
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Create one and add tracks from the actions sheet
@@ -725,6 +753,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Loved
 t-9d660d75 = Loved
 
+# pt: Baixada neste celular
+# tr: Downloaded on this phone
+t-f0c36954 = Downloaded on this phone
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -736,6 +768,14 @@ t-ca566016 = More actions
 # pt: Selecionada
 # tr: Selected
 t-ba7471e1 = Selected
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: No contact with the PC: this track is not on the phone
+t-82d2b87f = No contact with the PC: this track is not on the phone
+
+# pt: Só no PC, e ele não responde
+# tr: Only on the PC, and it is not responding
+t-0d914dac = Only on the PC, and it is not responding
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: the DAC gets the track at its original rate and bit depth, with no mixing or gain. Takes effect the next time the app opens.
@@ -800,6 +840,10 @@ t-bef3eebc = Leaves out ringtones, alarms, recordings and audiobooks
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: After 3 seconds, “previous” restarts the track
 t-7778783a = After 3 seconds, “previous” restarts the track
+
+# pt: Em casa: {a} · fora: {b}
+# tr: At home: {a} · away: {b}
+t-cc55f011 = At home: { $a } · away: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statistics shared with the PC
@@ -908,6 +952,10 @@ t-964caa46 = What's in them stays out of the collection
 # pt: Os padrões ( ; / feat. & )
 # tr: The defaults ( ; / feat. & )
 t-88479987 = The defaults ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Listen to the PC collection
+t-3d1f04a9 = Listen to the PC collection
 
 # pt: PC e sincronização
 # tr: PC and sync
@@ -1389,9 +1437,237 @@ t-002be3b1 = Repeat queue
 # tr: Your queue
 t-e013fe96 = Your queue
 
+# pt: do PC
+# tr: from the PC
+t-a2911265 = from the PC
+
+# pt: do PC, direto
+# tr: from the PC, direct
+t-924b155a = from the PC, direct
+
+# pt: do PC, em casa
+# tr: from the PC, at home
+t-3f2d8891 = from the PC, at home
+
+# pt: do PC, pelo relay
+# tr: from the PC, via relay
+t-5b77d39a = from the PC, via relay
+
+# pt: guardada no celular
+# tr: kept on the phone
+t-8cba5d03 = kept on the phone
+
 # pt: sincronizada · {origem}
 # tr: synced · {origem}
 t-b7fb14c6 = synced · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: The music goes encrypted through a helper server, at up to 96 kbps. Bulk downloads wait for the direct path.
+t-ebf62060 = The music goes encrypted through a helper server, at up to 96 kbps. Bulk downloads wait for the direct path.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: The phone carrier and the PC's internet provider both share one address among many customers (CGNAT), so neither side can find the other.
+t-2e34a0d9 = The phone carrier and the PC's internet provider both share one address among many customers (CGNAT), so neither side can find the other.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: The phone carrier changes ports on every connection. On Wi-Fi it usually works directly.
+t-b4c4efd9 = The phone carrier changes ports on every connection. On Wi-Fi it usually works directly.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: The PC's network blocks direct connections (UDP). Check the firewall on the PC and on the router.
+t-0a34e1b1 = The PC's network blocks direct connections (UDP). Check the firewall on the PC and on the router.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: The network the phone is on blocks direct connections (UDP). This is common on office, school and hotel Wi-Fi.
+t-217fd2ed = The network the phone is on blocks direct connections (UDP). This is common on office, school and hotel Wi-Fi.
+
+# pt: Ainda não se sabe
+# tr: Not known yet
+t-c9b5a2ac = Not known yet
+
+# pt: As músicas baixadas ficam
+# tr: Downloaded music stays
+t-00e7b21d = Downloaded music stays
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Up to {gb} GB; {usado} in use. What is kept plays without the PC
+t-d09d3293 = Up to { $gb } GB; { $usado } in use. What is kept plays without the PC
+
+# pt: Conexão direta liberada (UDP)
+# tr: Direct connection allowed (UDP)
+t-1970f300 = Direct connection allowed (UDP)
+
+# pt: Dados neste mês
+# tr: Data this month
+t-03b45814 = Data this month
+
+# pt: Diagnóstico da conexão
+# tr: Connection diagnostics
+t-752d2b13 = Connection diagnostics
+
+# pt: Direto pela internet
+# tr: Direct over the internet
+t-9a1035d7 = Direct over the internet
+
+# pt: Economia de dados
+# tr: Data saver
+t-35e4797a = Data saver
+
+# pt: Em casa
+# tr: At home
+t-1b48b3ad = At home
+
+# pt: Espera até a última faixa começar
+# tr: Wait until the last track started
+t-d75d443f = Wait until the last track started
+
+# pt: Este celular
+# tr: This phone
+t-46cdabbc = This phone
+
+# pt: Esvaziado
+# tr: Emptied
+t-e50b7281 = Emptied
+
+# pt: Esvaziar o que está guardado
+# tr: Empty what is kept
+t-60d2f16f = Empty what is kept
+
+# pt: Esvaziar o que está guardado?
+# tr: Empty what is kept?
+t-bc11e0f0 = Empty what is kept?
+
+# pt: Guardar o que eu ouço
+# tr: Keep what I listen to
+t-17421336 = Keep what I listen to
+
+# pt: Ida e volta até o PC
+# tr: Round trip to the PC
+t-f8a98b67 = Round trip to the PC
+
+# pt: Medidas
+# tr: Measurements
+t-9cb9bd9c = Measurements
+
+# pt: Medindo…
+# tr: Measuring…
+t-31acd889 = Measuring…
+
+# pt: Medir agora
+# tr: Measure now
+t-694fb982 = Measure now
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: On mobile data, music comes at up to 96 kbps
+t-e3c57706 = On mobile data, music comes at up to 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile on the PC is older than 2.0 and does not send the collection. Update the app on the PC: until then, everything works as before.
+t-aa31648a = Audiophile on the PC is older than 2.0 and does not send the collection. Update the app on the PC: until then, everything works as before.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: The PC does not let this phone listen to the collection. On the PC, open Devices and turn on "Listen" for it.
+t-b36a1bcf = The PC does not let this phone listen to the collection. On the PC, open Devices and turn on "Listen" for it.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: The PC must be on, online and with Audiophile open.
+t-ec646a67 = The PC must be on, online and with Audiophile open.
+
+# pt: O arquivo do PC, sem mexer
+# tr: The PC's file, untouched
+t-9fb6f707 = The PC's file, untouched
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: The phone reached the PC from away from home, with nobody in between.
+t-159c1774 = The phone reached the PC from away from home, with nobody in between.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: The phone and the PC are on the same network. Music comes directly, without going over the internet.
+t-89c93576 = The phone and the PC are on the same network. Music comes directly, without going over the internet.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: The PC's router changes ports on every connection. Turning on UPnP on it usually fixes this.
+t-421e876f = The PC's router changes ports on every connection. Turning on UPnP on it usually fixes this.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Both sides are still looking for a direct path. The app tries again every minute while playing.
+t-5ff18676 = Both sides are still looking for a direct path. The app tries again every minute while playing.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Listened over the network since opening
+t-6a45b4ca = Listened over the network since opening
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Stops to load since opening
+t-a252865b = Stops to load since opening
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Pair with the PC to listen to its whole collection from here.
+t-9a5389d7 = Pair with the PC to listen to its whole collection from here.
+
+# pt: Pelo relay
+# tr: Via relay
+t-cd5f4aa6 = Via relay
+
+# pt: Perto de {mb} MB por hora
+# tr: About {mb} MB per hour
+t-6385fde7 = About { $mb } MB per hour
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: How the phone talks to the PC, and why
+t-db8bdc0d = How the phone talks to the PC, and why
+
+# pt: Porta aberta no roteador
+# tr: Port open on the router
+t-95fe9679 = Port open on the router
+
+# pt: Quedas retomadas sem parar a música
+# tr: Drops recovered without stopping the music
+t-57fa2e76 = Drops recovered without stopping the music
+
+# pt: Rede difícil de achar de fora
+# tr: Network hard to reach from outside
+t-71eb4a87 = Network hard to reach from outside
+
+# pt: Relay em uso
+# tr: Relay in use
+t-143c00fd = Relay in use
+
+# pt: Som em casa
+# tr: Sound at home
+t-90a15430 = Sound at home
+
+# pt: Som fora de casa
+# tr: Sound away from home
+t-1c344591 = Sound away from home
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Only what was kept while listening over the network. Downloaded music and your own stay on the phone.
+t-4b15774e = Only what was kept while listening over the network. Downloaded music and your own stay on the phone.
+
+# pt: Velocidade medida
+# tr: Measured speed
+t-dbb29869 = Measured speed
+
+# pt: Vendo o caminho…
+# tr: Checking the path…
+t-ddb09d41 = Checking the path…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} on mobile data · {b} via relay
+t-49ff4396 = { $a } on mobile data · { $b } via relay
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} did not answer the measurement
+t-33f67cdb = { $nome } did not answer the measurement
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: This is the maximum: if the network can't keep up, the next track comes lighter. Via relay, music goes at up to 96 kbps.
+t-38591ad8 = This is the maximum: if the network can't keep up, the next track comes lighter. Via relay, music goes at up to 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: The selection also changed on the PC. I merged both: check before applying.
@@ -1857,10 +2133,6 @@ t-f8033c0c = The tutorial connects this phone to your PC and brings over the fir
 # tr: Other ways to pair
 t-580c8f81 = Other ways to pair
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Paired with {pc}.
 t-c06c71a5 = Paired with { $pc }.
@@ -2260,10 +2532,6 @@ t-42b919e0 = Copy ID
 # pt: De confiança
 # tr: Trusted
 t-4aef7c35 = Trusted
-
-# pt: Este celular
-# tr: This phone
-t-46cdabbc = This phone
 
 # pt: Histórico
 # tr: History
@@ -3289,6 +3557,14 @@ t-28c1e3da = access was revoked on Last.fm: sign in again
 # tr: the token no longer works: paste a new one
 t-bf1cda3d = the token no longer works: paste a new one
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: this track is no longer in the PC collection
+t-5ef1cd09 = this track is no longer in the PC collection
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: the file can't be reached on the PC (is the drive connected?)
+t-be04580d = the file can't be reached on the PC (is the drive connected?)
+
 # pt: Nada para desfazer
 # tr: Nothing to undo
 t-014be083 = Nothing to undo
@@ -3369,6 +3645,10 @@ t-e18b8486 = transfer incomplete
 # tr: invalid queue ID
 t-2f9a9a3a = invalid queue ID
 
+# pt: a faixa mudou no PC
+# tr: the track changed on the PC
+t-0ae54c7d = the track changed on the PC
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: unknown device: pair using the PC's QR code
 t-b3495956 = unknown device: pair using the PC's QR code
@@ -3376,6 +3656,10 @@ t-b3495956 = unknown device: pair using the PC's QR code
 # pt: arquivo fora do que vai para este aparelho
 # tr: file outside what goes to this device
 t-3f376ee3 = file outside what goes to this device
+
+# pt: capa não encontrada
+# tr: cover not found
+t-c61879c0 = cover not found
 
 # pt: chamadas demais; espere um pouco
 # tr: too many calls; wait a moment
@@ -3392,6 +3676,10 @@ t-a6d353fd = this operation can't be queued without a network
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: this device was revoked on the PC; pair again
 t-3414131b = this device was revoked on the PC; pair again
+
+# pt: faixas demais ao mesmo tempo
+# tr: too many tracks at the same time
+t-58678732 = too many tracks at the same time
 
 # pt: falta permitir este aparelho no PC
 # tr: this device still needs to be allowed on the PC
@@ -3416,6 +3704,18 @@ t-a5c6c019 = pairing off
 # pt: pedido da fila com mais de 14 dias
 # tr: queued request older than 14 days
 t-129e17df = queued request older than 14 days
+
+# pt: posição depois do fim
+# tr: position past the end
+t-1142461e = position past the end
+
+# pt: sem catálogo aqui
+# tr: no catalog here
+t-e7fc83e1 = no catalog here
+
+# pt: sem streaming aqui
+# tr: no streaming here
+t-51f12150 = no streaming here
 
 # pt: só no próprio PC
 # tr: only on the PC itself
@@ -6177,6 +6477,10 @@ t-553277ce = What goes to { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Or type the code · {a0}
 t-7e2947ba = Or type the code · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Listen to the collection
+t-394d0bab = Listen to the collection
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Pairing refused in settings (Network): turn on "accept pairing" to show the QR.

@@ -384,10 +384,10 @@ impl HubMotor {
     }
 
     /// O manifesto do aparelho (o que ele deve ter) e a lista do que ele pode pedir.
-    fn manifesto(&self, a: &Aparelho) -> Result<sync::manifesto::Manifesto, ErroRemoto> {
+    fn manifesto(&self, a: &Aparelho, livre: Option<u64>) -> Result<sync::manifesto::Manifesto, ErroRemoto> {
         let man = self
             .m
-            .manifesto_para(a)
+            .manifesto_para_com(a, livre)
             .map_err(|e| erro(codigos::INDISPONIVEL, e.to_string()))?;
         let prontos = self.m.config().esteira.prontos;
         let mapa: std::collections::HashMap<String, (PathBuf, u64)> = man
@@ -780,8 +780,8 @@ impl Hub for HubMotor {
             Operacao::Anterior => self.controle(a, Command::Previous),
             Operacao::Volume { volume } => self.controle(a, Command::SetVolume(volume.clamp(0.0, 1.0))),
             Operacao::Tocando => Ok(m.0.tocando.lock().unwrap().clone().unwrap_or(json!({"playing": false}))),
-            Operacao::Manifesto => {
-                let man = self.manifesto(a)?;
+            Operacao::Manifesto { livre } => {
+                let man = self.manifesto(a, livre)?;
                 serde_json::to_value(&man).map_err(interno)
             }
             Operacao::Recebidos { arquivos, tudo } => {
@@ -805,7 +805,7 @@ impl Hub for HubMotor {
                     })?;
                 Ok(json!({"selecao": s.para_json(), "escolha": s.impressao()}))
             }
-            Operacao::PreviaSelecao { selecao, base } => {
+            Operacao::PreviaSelecao { selecao, base, livre } => {
                 let minha = ler_escolha(selecao)?;
                 let atual = Selecao::de(&a.selecao);
                 // a do PC mudou desde que o celular a leu: junta as duas, e a pessoa confere o resultado
@@ -816,7 +816,7 @@ impl Hub for HubMotor {
                 } else {
                     minha
                 };
-                let p = m.previa_da_escolha(a, &s).map_err(|e| sem_catalogo(m, &e))?;
+                let p = m.previa_da_escolha_com(a, &s, livre).map_err(|e| sem_catalogo(m, &e))?;
                 let mut v = serde_json::to_value(&p).map_err(interno)?;
                 v["selecao"] = s.para_json();
                 v["base"] = atual.para_json();

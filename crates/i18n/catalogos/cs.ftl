@@ -360,9 +360,21 @@ t-7f7c2630 = album { $n } z { $total }
 # tr: Tuto skladbu se nepodařilo přehrát ({e})
 t-5ff0ff05 = Tuto skladbu se nepodařilo přehrát ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC ještě připravuje tuto skladbu: přeskočí, jakmile to bude možné
+t-832f61a9 = PC ještě připravuje tuto skladbu: přeskočí, jakmile to bude možné
+
 # pt: Rádio de {v}
 # tr: Rádio – {v}
 t-6e80cf62 = Rádio – { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Žádné spojení s PC. Hudba se sama obnoví, až se vrátí.
+t-a9008f3b = Žádné spojení s PC. Hudba se sama obnoví, až se vrátí.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Žádné spojení s PC: přeskočeno na skladbu, která je v telefonu
+t-491c3632 = Žádné spojení s PC: přeskočeno na skladbu, která je v telefonu
 
 # pt: Sua seleção
 # tr: Váš výběr
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain – album
 # tr: Rádio – {titulo}
 t-2c7258a1 = Rádio – { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Jen na PC: hraje přes síť
+t-3d9646e5 = Jen na PC: hraje přes síť
+
 # pt: Tirar todas das amadas
 # tr: Odebrat vše z oblíbených
 t-97e7ea1f = Odebrat vše z oblíbených
@@ -531,6 +547,10 @@ t-97e7ea1f = Odebrat vše z oblíbených
 # pt: Toca a seguir
 # tr: Přehraje se jako další
 t-388933ae = Přehraje se jako další
+
+# pt: Tocada
+# tr: Přehráno
+t-4332d5db = Přehráno
 
 # pt: Tocando da playlist
 # tr: Hraje z playlistu
@@ -567,6 +587,10 @@ t-7e07241f = Otevřít přehrávač
 # pt: Adicionar a uma playlist
 # tr: Přidat do playlistu
 t-c7991823 = Přidat do playlistu
+
+# pt: Esperando o PC…
+# tr: Čekání na PC…
+t-43d7eed4 = Čekání na PC…
 
 # pt: Tirar das amadas
 # tr: Odebrat z oblíbených
@@ -615,6 +639,10 @@ t-6f996cc5 = Přidané
 # pt: Alfabética
 # tr: Abecedně
 t-6e933dea = Abecedně
+
+# pt: Baixadas
+# tr: Staženo
+t-e7aa9778 = Staženo
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Vytvořte ho a přidejte skladby v nabídce akcí
@@ -728,6 +756,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Oblíbená
 t-9d660d75 = Oblíbená
 
+# pt: Baixada neste celular
+# tr: Staženo v tomto telefonu
+t-f0c36954 = Staženo v tomto telefonu
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Další akce
 # pt: Selecionada
 # tr: Vybráno
 t-ba7471e1 = Vybráno
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Žádné spojení s PC: tato skladba není v telefonu
+t-82d2b87f = Žádné spojení s PC: tato skladba není v telefonu
+
+# pt: Só no PC, e ele não responde
+# tr: Jen na PC, a ten neodpovídá
+t-0d914dac = Jen na PC, a ten neodpovídá
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC dostává skladbu v původní frekvenci a bitové hloubce, bez míchání a zesílení. Projeví se při příštím otevření aplikace.
@@ -803,6 +843,10 @@ t-bef3eebc = Vynechá vyzvánění, budíky, nahrávky a audioknihy
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Po 3 sekundách „předchozí“ spustí skladbu od začátku
 t-7778783a = Po 3 sekundách „předchozí“ spustí skladbu od začátku
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Doma: {a} · venku: {b}
+t-cc55f011 = Doma: { $a } · venku: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statistiky společně s PC
@@ -911,6 +955,10 @@ t-964caa46 = Co je v nich, zůstane mimo sbírku
 # pt: Os padrões ( ; / feat. & )
 # tr: Výchozí ( ; / feat. & )
 t-88479987 = Výchozí ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Poslouchat sbírku z PC
+t-3d1f04a9 = Poslouchat sbírku z PC
 
 # pt: PC e sincronização
 # tr: PC a synchronizace
@@ -1392,9 +1440,237 @@ t-002be3b1 = Opakovat frontu
 # tr: Vaše fronta
 t-e013fe96 = Vaše fronta
 
+# pt: do PC
+# tr: z PC
+t-a2911265 = z PC
+
+# pt: do PC, direto
+# tr: z PC, přímo
+t-924b155a = z PC, přímo
+
+# pt: do PC, em casa
+# tr: z PC, doma
+t-3f2d8891 = z PC, doma
+
+# pt: do PC, pelo relay
+# tr: z PC, přes relay server
+t-5b77d39a = z PC, přes relay server
+
+# pt: guardada no celular
+# tr: uložené v telefonu
+t-8cba5d03 = uložené v telefonu
+
 # pt: sincronizada · {origem}
 # tr: synchronizováno · {origem}
 t-b7fb14c6 = synchronizováno · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Hudba jde šifrovaně přes pomocný server, až 96 kbps. Hromadné stahování čeká na přímé spojení.
+t-ebf62060 = Hudba jde šifrovaně přes pomocný server, až 96 kbps. Hromadné stahování čeká na přímé spojení.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Operátor telefonu a poskytovatel internetu PC sdílejí stejnou adresu mezi mnoho zákazníků (CGNAT), takže jeden nenajde druhého.
+t-2e34a0d9 = Operátor telefonu a poskytovatel internetu PC sdílejí stejnou adresu mezi mnoho zákazníků (CGNAT), takže jeden nenajde druhého.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Operátor telefonu mění port při každém připojení. Na Wi-Fi to obvykle funguje přímo.
+t-b4c4efd9 = Operátor telefonu mění port při každém připojení. Na Wi-Fi to obvykle funguje přímo.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Síť PC blokuje přímé spojení (UDP). Zkontrolujte firewall v PC i na routeru.
+t-0a34e1b1 = Síť PC blokuje přímé spojení (UDP). Zkontrolujte firewall v PC i na routeru.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Síť, ve které je telefon, blokuje přímé spojení (UDP). Časté na Wi-Fi ve firmě, škole a hotelu.
+t-217fd2ed = Síť, ve které je telefon, blokuje přímé spojení (UDP). Časté na Wi-Fi ve firmě, škole a hotelu.
+
+# pt: Ainda não se sabe
+# tr: Zatím není známo
+t-c9b5a2ac = Zatím není známo
+
+# pt: As músicas baixadas ficam
+# tr: Stažená hudba zůstane
+t-00e7b21d = Stažená hudba zůstane
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Až {gb} GB; použito {usado}. Uložené se přehrají bez PC
+t-d09d3293 = Až { $gb } GB; použito { $usado }. Uložené se přehrají bez PC
+
+# pt: Conexão direta liberada (UDP)
+# tr: Přímé spojení povoleno (UDP)
+t-1970f300 = Přímé spojení povoleno (UDP)
+
+# pt: Dados neste mês
+# tr: Data tento měsíc
+t-03b45814 = Data tento měsíc
+
+# pt: Diagnóstico da conexão
+# tr: Diagnostika připojení
+t-752d2b13 = Diagnostika připojení
+
+# pt: Direto pela internet
+# tr: Přímo přes internet
+t-9a1035d7 = Přímo přes internet
+
+# pt: Economia de dados
+# tr: Úspora dat
+t-35e4797a = Úspora dat
+
+# pt: Em casa
+# tr: Doma
+t-1b48b3ad = Doma
+
+# pt: Espera até a última faixa começar
+# tr: Počkat, až začne poslední skladba
+t-d75d443f = Počkat, až začne poslední skladba
+
+# pt: Este celular
+# tr: Tento telefon
+t-46cdabbc = Tento telefon
+
+# pt: Esvaziado
+# tr: Vyprázdněno
+t-e50b7281 = Vyprázdněno
+
+# pt: Esvaziar o que está guardado
+# tr: Vyprázdnit uložené
+t-60d2f16f = Vyprázdnit uložené
+
+# pt: Esvaziar o que está guardado?
+# tr: Vyprázdnit uložené?
+t-bc11e0f0 = Vyprázdnit uložené?
+
+# pt: Guardar o que eu ouço
+# tr: Ukládat, co poslouchám
+t-17421336 = Ukládat, co poslouchám
+
+# pt: Ida e volta até o PC
+# tr: Cesta tam a zpět k PC
+t-f8a98b67 = Cesta tam a zpět k PC
+
+# pt: Medidas
+# tr: Měření
+t-9cb9bd9c = Měření
+
+# pt: Medindo…
+# tr: Měření…
+t-31acd889 = Měření…
+
+# pt: Medir agora
+# tr: Změřit teď
+t-694fb982 = Změřit teď
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Na mobilních datech hudba jde až 96 kbps
+t-e3c57706 = Na mobilních datech hudba jde až 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile na PC je starší než 2.0 a kolekci neposílá. Aktualizujte aplikaci v PC: do té doby vše funguje jako dřív.
+t-aa31648a = Audiophile na PC je starší než 2.0 a kolekci neposílá. Aktualizujte aplikaci v PC: do té doby vše funguje jako dřív.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC tomuto telefonu neumožňuje poslouchat sbírku. Na PC otevřete Zařízení a zapněte pro něj „Poslouchat“.
+t-b36a1bcf = PC tomuto telefonu neumožňuje poslouchat sbírku. Na PC otevřete Zařízení a zapněte pro něj „Poslouchat“.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PC musí být zapnutý, připojený k internetu a s otevřeným Audiophile.
+t-ec646a67 = PC musí být zapnutý, připojený k internetu a s otevřeným Audiophile.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Soubor z PC, nedotčený
+t-9fb6f707 = Soubor z PC, nedotčený
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Telefon se spojil s PC zvenku domova, bez prostředníka.
+t-159c1774 = Telefon se spojil s PC zvenku domova, bez prostředníka.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Telefon a PC jsou ve stejné síti. Hudba jde přímo, bez průchodu internetem.
+t-89c93576 = Telefon a PC jsou ve stejné síti. Hudba jde přímo, bez průchodu internetem.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Router PC mění port při každém připojení. Zapnutí UPnP to obvykle opraví.
+t-421e876f = Router PC mění port při každém připojení. Zapnutí UPnP to obvykle opraví.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Obě strany ještě hledají přímou cestu. Aplikace to zkouší každou minutu, dokud hraje.
+t-5ff18676 = Obě strany ještě hledají přímou cestu. Aplikace to zkouší každou minutu, dokud hraje.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Posloucháno přes síť od otevření
+t-6a45b4ca = Posloucháno přes síť od otevření
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Zastavení kvůli načítání od otevření
+t-a252865b = Zastavení kvůli načítání od otevření
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Spárujte s PC a poslouchejte odsud celou jeho sbírku.
+t-9a5389d7 = Spárujte s PC a poslouchejte odsud celou jeho sbírku.
+
+# pt: Pelo relay
+# tr: Přes relay server
+t-cd5f4aa6 = Přes relay server
+
+# pt: Perto de {mb} MB por hora
+# tr: Asi {mb} MB za hodinu
+t-6385fde7 = Asi { $mb } MB za hodinu
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Jak telefon mluví s PC a proč
+t-db8bdc0d = Jak telefon mluví s PC a proč
+
+# pt: Porta aberta no roteador
+# tr: Port otevřený na routeru
+t-95fe9679 = Port otevřený na routeru
+
+# pt: Quedas retomadas sem parar a música
+# tr: Výpadky obnoveny bez zastavení hudby
+t-57fa2e76 = Výpadky obnoveny bez zastavení hudby
+
+# pt: Rede difícil de achar de fora
+# tr: Síť těžko dosažitelná zvenku
+t-71eb4a87 = Síť těžko dosažitelná zvenku
+
+# pt: Relay em uso
+# tr: Relay server v provozu
+t-143c00fd = Relay server v provozu
+
+# pt: Som em casa
+# tr: Zvuk doma
+t-90a15430 = Zvuk doma
+
+# pt: Som fora de casa
+# tr: Zvuk mimo domov
+t-1c344591 = Zvuk mimo domov
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Jen to, co se uložilo při poslechu přes síť. Stažená hudba a vaše zůstávají v telefonu.
+t-4b15774e = Jen to, co se uložilo při poslechu přes síť. Stažená hudba a vaše zůstávají v telefonu.
+
+# pt: Velocidade medida
+# tr: Naměřená rychlost
+t-dbb29869 = Naměřená rychlost
+
+# pt: Vendo o caminho…
+# tr: Kontroluji cestu…
+t-ddb09d41 = Kontroluji cestu…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} v mobilní síti · {b} přes relay server
+t-49ff4396 = { $a } v mobilní síti · { $b } přes relay server
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} na měření neodpověděl
+t-33f67cdb = { $nome } na měření neodpověděl
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Tohle je maximum: pokud síť nestíhá, další skladba bude lehčí. Přes relay server hudba jde až 96 kbps.
+t-38591ad8 = Tohle je maximum: pokud síť nestíhá, další skladba bude lehčí. Přes relay server hudba jde až 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Výběr se změnil i na PC. Spojil jsem obojí: zkontroluj to před použitím.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Návod propojí tento telefon s vaším PC a přinese první hudbu.
 # tr: Jiné způsoby párování
 t-580c8f81 = Jiné způsoby párování
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Spárováno s {pc}.
 t-c06c71a5 = Spárováno s { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Kopírovat ID
 # pt: De confiança
 # tr: Důvěryhodné
 t-4aef7c35 = Důvěryhodné
-
-# pt: Este celular
-# tr: Tento telefon
-t-46cdabbc = Tento telefon
 
 # pt: Histórico
 # tr: Historie
@@ -3292,6 +3560,14 @@ t-28c1e3da = přístup byl na Last.fm odvolán: přihlaste se znovu
 # tr: token už neplatí: vložte nový
 t-bf1cda3d = token už neplatí: vložte nový
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: tato skladba už není ve sbírce PC
+t-5ef1cd09 = tato skladba už není ve sbírce PC
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: soubor není na PC dostupný (je disk připojen?)
+t-be04580d = soubor není na PC dostupný (je disk připojen?)
+
 # pt: Nada para desfazer
 # tr: Není co vracet
 t-014be083 = Není co vracet
@@ -3372,6 +3648,10 @@ t-e18b8486 = přenos je neúplný
 # tr: neplatné ID fronty
 t-2f9a9a3a = neplatné ID fronty
 
+# pt: a faixa mudou no PC
+# tr: skladba se na PC změnila
+t-0ae54c7d = skladba se na PC změnila
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: neznámé zařízení: spárujte přes QR kód z PC
 t-b3495956 = neznámé zařízení: spárujte přes QR kód z PC
@@ -3379,6 +3659,10 @@ t-b3495956 = neznámé zařízení: spárujte přes QR kód z PC
 # pt: arquivo fora do que vai para este aparelho
 # tr: soubor mimo to, co jde do tohoto zařízení
 t-3f376ee3 = soubor mimo to, co jde do tohoto zařízení
+
+# pt: capa não encontrada
+# tr: obal nenalezen
+t-c61879c0 = obal nenalezen
 
 # pt: chamadas demais; espere um pouco
 # tr: příliš mnoho volání; chvíli počkejte
@@ -3395,6 +3679,10 @@ t-a6d353fd = tuto operaci nelze bez sítě zařadit do fronty
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: toto zařízení bylo na PC odvoláno; spárujte znovu
 t-3414131b = toto zařízení bylo na PC odvoláno; spárujte znovu
+
+# pt: faixas demais ao mesmo tempo
+# tr: příliš mnoho skladeb najednou
+t-58678732 = příliš mnoho skladeb najednou
 
 # pt: falta permitir este aparelho no PC
 # tr: toto zařízení je ještě potřeba na PC povolit
@@ -3419,6 +3707,18 @@ t-a5c6c019 = párování vypnuto
 # pt: pedido da fila com mais de 14 dias
 # tr: požadavek ve frontě starší než 14 dní
 t-129e17df = požadavek ve frontě starší než 14 dní
+
+# pt: posição depois do fim
+# tr: pozice za koncem
+t-1142461e = pozice za koncem
+
+# pt: sem catálogo aqui
+# tr: tady žádný katalog
+t-e7fc83e1 = tady žádný katalog
+
+# pt: sem streaming aqui
+# tr: tady žádné streamování
+t-51f12150 = tady žádné streamování
 
 # pt: só no próprio PC
 # tr: jen přímo na PC
@@ -6180,6 +6480,10 @@ t-553277ce = Co jde do: { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Nebo zadejte kód · {a0}
 t-7e2947ba = Nebo zadejte kód · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Poslouchat sbírku
+t-394d0bab = Poslouchat sbírku
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Párování je zakázáno v nastavení (Síť): zapněte „přijímat párování“, aby se zobrazil QR kód.

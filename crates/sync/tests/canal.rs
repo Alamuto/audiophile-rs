@@ -155,10 +155,13 @@ async fn pareamento_pendente_permitir_e_eu() {
 async fn permissoes_so_pc_e_revogar() {
     let c = cena("revogar").await;
     let ap = c.pareado("pixel").await;
-    assert_eq!(codigo(ap.chamar(Operacao::Manifesto).await), "ok");
+    assert_eq!(codigo(ap.chamar(Operacao::Manifesto { livre: None }).await), "ok");
     // tirar "receber"
     assert!(c.pc.mudar_permissoes(&ap.id(), &[Permission::Request]));
-    assert_eq!(codigo(ap.chamar(Operacao::Manifesto).await), codigos::PROIBIDO);
+    assert_eq!(
+        codigo(ap.chamar(Operacao::Manifesto { livre: None }).await),
+        codigos::PROIBIDO
+    );
     assert_eq!(codigo(ap.chamar(Operacao::Tocar).await), codigos::PROIBIDO);
     assert_eq!(codigo(ap.chamar(Operacao::Estado).await), "ok");
     // o que é só do PC nunca passa
@@ -200,7 +203,7 @@ async fn limite_de_ritmo_por_aparelho() {
     // o outro aparelho não sofre
     assert_eq!(codigo(b.chamar(Operacao::Estado).await), "ok");
     // a sincronização não conta
-    assert_eq!(codigo(a.chamar(Operacao::Manifesto).await), "ok");
+    assert_eq!(codigo(a.chamar(Operacao::Manifesto { livre: None }).await), "ok");
     a.fechar().await;
     b.fechar().await;
     c.fim().await;

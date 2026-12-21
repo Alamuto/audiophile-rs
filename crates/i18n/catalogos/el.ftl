@@ -360,9 +360,21 @@ t-7f7c2630 = άλμπουμ { $n } από { $total }
 # tr: Δεν ήταν δυνατή η αναπαραγωγή αυτού του κομματιού ({e})
 t-5ff0ff05 = Δεν ήταν δυνατή η αναπαραγωγή αυτού του κομματιού ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: Το PC ακόμα ετοιμάζει αυτό το κομμάτι: θα προχωρήσει μόλις μπορέσει
+t-832f61a9 = Το PC ακόμα ετοιμάζει αυτό το κομμάτι: θα προχωρήσει μόλις μπορέσει
+
 # pt: Rádio de {v}
 # tr: Ραδιόφωνο {v}
 t-6e80cf62 = Ραδιόφωνο { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Χωρίς επαφή με το PC. Η μουσική συνεχίζει μόνη της όταν επιστρέψει.
+t-a9008f3b = Χωρίς επαφή με το PC. Η μουσική συνεχίζει μόνη της όταν επιστρέψει.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Χωρίς επαφή με το PC: πέρασα σε ένα κομμάτι που είναι στο κινητό
+t-491c3632 = Χωρίς επαφή με το PC: πέρασα σε ένα κομμάτι που είναι στο κινητό
 
 # pt: Sua seleção
 # tr: Η επιλογή σας
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain άλμπουμ
 # tr: Ραδιόφωνο {titulo}
 t-2c7258a1 = Ραδιόφωνο { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Μόνο στο PC: παίζει μέσω δικτύου
+t-3d9646e5 = Μόνο στο PC: παίζει μέσω δικτύου
+
 # pt: Tirar todas das amadas
 # tr: Αφαίρεση όλων από τα αγαπημένα
 t-97e7ea1f = Αφαίρεση όλων από τα αγαπημένα
@@ -531,6 +547,10 @@ t-97e7ea1f = Αφαίρεση όλων από τα αγαπημένα
 # pt: Toca a seguir
 # tr: Παίζει στη συνέχεια
 t-388933ae = Παίζει στη συνέχεια
+
+# pt: Tocada
+# tr: Έπαιξε
+t-4332d5db = Έπαιξε
 
 # pt: Tocando da playlist
 # tr: Αναπαραγωγή από λίστα
@@ -567,6 +587,10 @@ t-7e07241f = Άνοιγμα του προγράμματος αναπαραγωγ
 # pt: Adicionar a uma playlist
 # tr: Προσθήκη σε λίστα
 t-c7991823 = Προσθήκη σε λίστα
+
+# pt: Esperando o PC…
+# tr: Αναμονή για το PC…
+t-43d7eed4 = Αναμονή για το PC…
 
 # pt: Tirar das amadas
 # tr: Αφαίρεση από τα αγαπημένα
@@ -615,6 +639,10 @@ t-6f996cc5 = Προστέθηκαν
 # pt: Alfabética
 # tr: Αλφαβητικά
 t-6e933dea = Αλφαβητικά
+
+# pt: Baixadas
+# tr: Κατεβασμένα
+t-e7aa9778 = Κατεβασμένα
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Δημιουργήστε μία και προσθέστε κομμάτια από το φύλλο ενεργειών
@@ -728,6 +756,10 @@ t-bda1e2a4 = Άλμπουμ · { $v }
 # tr: Αγαπημένο
 t-9d660d75 = Αγαπημένο
 
+# pt: Baixada neste celular
+# tr: Κατεβασμένο σε αυτό το κινητό
+t-f0c36954 = Κατεβασμένο σε αυτό το κινητό
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Περισσότερες ενέργειες
 # pt: Selecionada
 # tr: Επιλεγμένο
 t-ba7471e1 = Επιλεγμένο
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Χωρίς επαφή με το PC: αυτό το κομμάτι δεν είναι στο κινητό
+t-82d2b87f = Χωρίς επαφή με το PC: αυτό το κομμάτι δεν είναι στο κινητό
+
+# pt: Só no PC, e ele não responde
+# tr: Μόνο στο PC, και δεν ανταποκρίνεται
+t-0d914dac = Μόνο στο PC, και δεν ανταποκρίνεται
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: το DAC λαμβάνει το κομμάτι στον αρχικό ρυθμό και βάθος bit, χωρίς ανάμιξη ή ενίσχυση. Ισχύει από το επόμενο άνοιγμα της εφαρμογής.
@@ -803,6 +843,10 @@ t-bef3eebc = Αφήνει εκτός ήχους κλήσης, ξυπνητήρι
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Μετά από 3 δευτερόλεπτα, το «προηγούμενο» επανεκκινεί το κομμάτι
 t-7778783a = Μετά από 3 δευτερόλεπτα, το «προηγούμενο» επανεκκινεί το κομμάτι
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Στο σπίτι: {a} · έξω: {b}
+t-cc55f011 = Στο σπίτι: { $a } · έξω: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Στατιστικά μαζί με τον υπολογιστή
@@ -911,6 +955,10 @@ t-964caa46 = Ό,τι περιέχουν μένει εκτός της συλλο�
 # pt: Os padrões ( ; / feat. & )
 # tr: Τα προεπιλεγμένα ( ; / feat. & )
 t-88479987 = Τα προεπιλεγμένα ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Άκου τη συλλογή του PC
+t-3d1f04a9 = Άκου τη συλλογή του PC
 
 # pt: PC e sincronização
 # tr: Υπολογιστής και συγχρονισμός
@@ -1392,9 +1440,237 @@ t-002be3b1 = Επανάληψη ουράς
 # tr: Η ουρά σας
 t-e013fe96 = Η ουρά σας
 
+# pt: do PC
+# tr: από το PC
+t-a2911265 = από το PC
+
+# pt: do PC, direto
+# tr: από το PC, απευθείας
+t-924b155a = από το PC, απευθείας
+
+# pt: do PC, em casa
+# tr: από το PC, στο σπίτι
+t-3f2d8891 = από το PC, στο σπίτι
+
+# pt: do PC, pelo relay
+# tr: από το PC, μέσω relay
+t-5b77d39a = από το PC, μέσω relay
+
+# pt: guardada no celular
+# tr: αποθηκευμένο στο κινητό
+t-8cba5d03 = αποθηκευμένο στο κινητό
+
 # pt: sincronizada · {origem}
 # tr: συγχρονισμένοι · {origem}
 t-b7fb14c6 = συγχρονισμένοι · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Η μουσική περνά κρυπτογραφημένη από έναν βοηθητικό διακομιστή, έως 96 kbps. Οι μαζικές λήψεις περιμένουν την απευθείας σύνδεση.
+t-ebf62060 = Η μουσική περνά κρυπτογραφημένη από έναν βοηθητικό διακομιστή, έως 96 kbps. Οι μαζικές λήψεις περιμένουν την απευθείας σύνδεση.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Ο πάροχος του κινητού και ο πάροχος internet του PC μοιράζονται την ίδια διεύθυνση μεταξύ πολλών πελατών (CGNAT), και ο ένας δεν βρίσκει τον άλλον.
+t-2e34a0d9 = Ο πάροχος του κινητού και ο πάροχος internet του PC μοιράζονται την ίδια διεύθυνση μεταξύ πολλών πελατών (CGNAT), και ο ένας δεν βρίσκει τον άλλον.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Ο πάροχος του κινητού αλλάζει θύρα σε κάθε σύνδεση. Στο Wi-Fi συνήθως λειτουργεί απευθείας.
+t-b4c4efd9 = Ο πάροχος του κινητού αλλάζει θύρα σε κάθε σύνδεση. Στο Wi-Fi συνήθως λειτουργεί απευθείας.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Το δίκτυο του PC μπλοκάρει την απευθείας σύνδεση (UDP). Ελέγξτε το firewall του PC και του router.
+t-0a34e1b1 = Το δίκτυο του PC μπλοκάρει την απευθείας σύνδεση (UDP). Ελέγξτε το firewall του PC και του router.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Το δίκτυο στο οποίο είναι το κινητό μπλοκάρει την απευθείας σύνδεση (UDP). Είναι συνηθισμένο σε Wi-Fi γραφείου, σχολείου και ξενοδοχείου.
+t-217fd2ed = Το δίκτυο στο οποίο είναι το κινητό μπλοκάρει την απευθείας σύνδεση (UDP). Είναι συνηθισμένο σε Wi-Fi γραφείου, σχολείου και ξενοδοχείου.
+
+# pt: Ainda não se sabe
+# tr: Δεν είναι γνωστό ακόμα
+t-c9b5a2ac = Δεν είναι γνωστό ακόμα
+
+# pt: As músicas baixadas ficam
+# tr: Τα κατεβασμένα κομμάτια μένουν
+t-00e7b21d = Τα κατεβασμένα κομμάτια μένουν
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Έως {gb} GB· σε χρήση {usado}. Ό,τι είναι αποθηκευμένο παίζει χωρίς το PC
+t-d09d3293 = Έως { $gb } GB· σε χρήση { $usado }. Ό,τι είναι αποθηκευμένο παίζει χωρίς το PC
+
+# pt: Conexão direta liberada (UDP)
+# tr: Επιτρέπεται απευθείας σύνδεση (UDP)
+t-1970f300 = Επιτρέπεται απευθείας σύνδεση (UDP)
+
+# pt: Dados neste mês
+# tr: Δεδομένα αυτόν τον μήνα
+t-03b45814 = Δεδομένα αυτόν τον μήνα
+
+# pt: Diagnóstico da conexão
+# tr: Διάγνωση σύνδεσης
+t-752d2b13 = Διάγνωση σύνδεσης
+
+# pt: Direto pela internet
+# tr: Απευθείας μέσω internet
+t-9a1035d7 = Απευθείας μέσω internet
+
+# pt: Economia de dados
+# tr: Εξοικονόμηση δεδομένων
+t-35e4797a = Εξοικονόμηση δεδομένων
+
+# pt: Em casa
+# tr: Στο σπίτι
+t-1b48b3ad = Στο σπίτι
+
+# pt: Espera até a última faixa começar
+# tr: Περίμενε να ξεκινήσει το τελευταίο κομμάτι
+t-d75d443f = Περίμενε να ξεκινήσει το τελευταίο κομμάτι
+
+# pt: Este celular
+# tr: Αυτό το κινητό
+t-46cdabbc = Αυτό το κινητό
+
+# pt: Esvaziado
+# tr: Αδειάστηκε
+t-e50b7281 = Αδειάστηκε
+
+# pt: Esvaziar o que está guardado
+# tr: Άδειασμα αποθηκευμένων
+t-60d2f16f = Άδειασμα αποθηκευμένων
+
+# pt: Esvaziar o que está guardado?
+# tr: Άδειασμα αποθηκευμένων;
+t-bc11e0f0 = Άδειασμα αποθηκευμένων;
+
+# pt: Guardar o que eu ouço
+# tr: Κράτα όσα ακούω
+t-17421336 = Κράτα όσα ακούω
+
+# pt: Ida e volta até o PC
+# tr: Διαδρομή μέχρι το PC και πίσω
+t-f8a98b67 = Διαδρομή μέχρι το PC και πίσω
+
+# pt: Medidas
+# tr: Μετρήσεις
+t-9cb9bd9c = Μετρήσεις
+
+# pt: Medindo…
+# tr: Μέτρηση…
+t-31acd889 = Μέτρηση…
+
+# pt: Medir agora
+# tr: Μέτρηση τώρα
+t-694fb982 = Μέτρηση τώρα
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Με δεδομένα κινητού, η μουσική έρχεται έως 96 kbps
+t-e3c57706 = Με δεδομένα κινητού, η μουσική έρχεται έως 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Το Audiophile στο PC είναι παλαιότερο από το 2.0 και δεν στέλνει τη συλλογή. Ενημερώστε το πρόγραμμα στο PC: μέχρι τότε, όλα συνεχίζουν όπως πριν.
+t-aa31648a = Το Audiophile στο PC είναι παλαιότερο από το 2.0 και δεν στέλνει τη συλλογή. Ενημερώστε το πρόγραμμα στο PC: μέχρι τότε, όλα συνεχίζουν όπως πριν.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: Το PC δεν επιτρέπει σε αυτό το κινητό να ακούσει τη συλλογή. Στο PC, ανοίξτε Συσκευές και ενεργοποιήστε το "Άκουσμα" γι' αυτό.
+t-b36a1bcf = Το PC δεν επιτρέπει σε αυτό το κινητό να ακούσει τη συλλογή. Στο PC, ανοίξτε Συσκευές και ενεργοποιήστε το "Άκουσμα" γι' αυτό.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: Το PC πρέπει να είναι ανοιχτό, με internet και με το Audiophile ανοιχτό.
+t-ec646a67 = Το PC πρέπει να είναι ανοιχτό, με internet και με το Audiophile ανοιχτό.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Το αρχείο του PC, αμετάβλητο
+t-9fb6f707 = Το αρχείο του PC, αμετάβλητο
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Το κινητό βρήκε το PC από έξω από το σπίτι, χωρίς κανέναν ενδιάμεσο.
+t-159c1774 = Το κινητό βρήκε το PC από έξω από το σπίτι, χωρίς κανέναν ενδιάμεσο.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Το κινητό και το PC είναι στο ίδιο δίκτυο. Η μουσική έρχεται απευθείας, χωρίς να περνά από το internet.
+t-89c93576 = Το κινητό και το PC είναι στο ίδιο δίκτυο. Η μουσική έρχεται απευθείας, χωρίς να περνά από το internet.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Ο router του PC αλλάζει θύρα σε κάθε σύνδεση. Η ενεργοποίηση του UPnP σε αυτόν συνήθως το διορθώνει.
+t-421e876f = Ο router του PC αλλάζει θύρα σε κάθε σύνδεση. Η ενεργοποίηση του UPnP σε αυτόν συνήθως το διορθώνει.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Και οι δύο πλευρές ψάχνουν ακόμα μια απευθείας διαδρομή. Η εφαρμογή ξαναδοκιμάζει κάθε λεπτό όσο παίζει.
+t-5ff18676 = Και οι δύο πλευρές ψάχνουν ακόμα μια απευθείας διαδρομή. Η εφαρμογή ξαναδοκιμάζει κάθε λεπτό όσο παίζει.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Ακούστηκε μέσω δικτύου, από το άνοιγμα
+t-6a45b4ca = Ακούστηκε μέσω δικτύου, από το άνοιγμα
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Παύσεις για φόρτωση, από το άνοιγμα
+t-a252865b = Παύσεις για φόρτωση, από το άνοιγμα
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Συνδέσου με το PC για να ακούς από εδώ όλη τη συλλογή του.
+t-9a5389d7 = Συνδέσου με το PC για να ακούς από εδώ όλη τη συλλογή του.
+
+# pt: Pelo relay
+# tr: Μέσω relay
+t-cd5f4aa6 = Μέσω relay
+
+# pt: Perto de {mb} MB por hora
+# tr: Περίπου {mb} MB την ώρα
+t-6385fde7 = Περίπου { $mb } MB την ώρα
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Πώς μιλά το κινητό με το PC, και γιατί
+t-db8bdc0d = Πώς μιλά το κινητό με το PC, και γιατί
+
+# pt: Porta aberta no roteador
+# tr: Ανοιχτή θύρα στον router
+t-95fe9679 = Ανοιχτή θύρα στον router
+
+# pt: Quedas retomadas sem parar a música
+# tr: Διακοπές ανακτήθηκαν χωρίς να σταματήσει η μουσική
+t-57fa2e76 = Διακοπές ανακτήθηκαν χωρίς να σταματήσει η μουσική
+
+# pt: Rede difícil de achar de fora
+# tr: Δίκτυο δύσκολο να βρεθεί από έξω
+t-71eb4a87 = Δίκτυο δύσκολο να βρεθεί από έξω
+
+# pt: Relay em uso
+# tr: Relay σε χρήση
+t-143c00fd = Relay σε χρήση
+
+# pt: Som em casa
+# tr: Ήχος στο σπίτι
+t-90a15430 = Ήχος στο σπίτι
+
+# pt: Som fora de casa
+# tr: Ήχος έξω από το σπίτι
+t-1c344591 = Ήχος έξω από το σπίτι
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Μόνο ό,τι αποθηκεύτηκε ακούγοντας μέσω δικτύου. Τα κατεβασμένα και τα δικά σας μένουν στο κινητό.
+t-4b15774e = Μόνο ό,τι αποθηκεύτηκε ακούγοντας μέσω δικτύου. Τα κατεβασμένα και τα δικά σας μένουν στο κινητό.
+
+# pt: Velocidade medida
+# tr: Μετρημένη ταχύτητα
+t-dbb29869 = Μετρημένη ταχύτητα
+
+# pt: Vendo o caminho…
+# tr: Έλεγχος διαδρομής…
+t-ddb09d41 = Έλεγχος διαδρομής…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} στα δεδομένα κινητού · {b} μέσω relay
+t-49ff4396 = { $a } στα δεδομένα κινητού · { $b } μέσω relay
+
+# pt: {nome} não respondeu à medida
+# tr: Ο {nome} δεν απάντησε στη μέτρηση
+t-33f67cdb = Ο { $nome } δεν απάντησε στη μέτρηση
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Είναι το μέγιστο: αν το δίκτυο δεν αντέχει, το επόμενο κομμάτι έρχεται ελαφρύτερο. Μέσω relay, η μουσική πηγαίνει έως 96 kbps.
+t-38591ad8 = Είναι το μέγιστο: αν το δίκτυο δεν αντέχει, το επόμενο κομμάτι έρχεται ελαφρύτερο. Μέσω relay, η μουσική πηγαίνει έως 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Η επιλογή άλλαξε και στο PC. Τις ένωσα: ελέγξτε πριν εφαρμόσετε.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Το σεμινάριο συνδέει αυτό το τηλέφων
 # tr: Άλλοι τρόποι σύζευξης
 t-580c8f81 = Άλλοι τρόποι σύζευξης
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Συζευγμένο με {pc}.
 t-c06c71a5 = Συζευγμένο με { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Αντιγραφή ID
 # pt: De confiança
 # tr: Αξιόπιστο
 t-4aef7c35 = Αξιόπιστο
-
-# pt: Este celular
-# tr: Αυτό το κινητό
-t-46cdabbc = Αυτό το κινητό
 
 # pt: Histórico
 # tr: Ιστορικό
@@ -3292,6 +3560,14 @@ t-28c1e3da = η πρόσβαση ανακλήθηκε στο Last.fm: συνδε
 # tr: το token δεν ισχύει πια: επικολλήστε ένα νέο
 t-bf1cda3d = το token δεν ισχύει πια: επικολλήστε ένα νέο
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: αυτό το κομμάτι δεν είναι πια στη συλλογή του PC
+t-5ef1cd09 = αυτό το κομμάτι δεν είναι πια στη συλλογή του PC
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: το αρχείο δεν είναι προσβάσιμο στο PC (είναι συνδεδεμένος ο δίσκος;)
+t-be04580d = το αρχείο δεν είναι προσβάσιμο στο PC (είναι συνδεδεμένος ο δίσκος;)
+
 # pt: Nada para desfazer
 # tr: Δεν υπάρχει τίποτα για αναίρεση
 t-014be083 = Δεν υπάρχει τίποτα για αναίρεση
@@ -3372,6 +3648,10 @@ t-e18b8486 = η μεταφορά δεν ολοκληρώθηκε
 # tr: μη έγκυρο ID ουράς
 t-2f9a9a3a = μη έγκυρο ID ουράς
 
+# pt: a faixa mudou no PC
+# tr: το κομμάτι άλλαξε στο PC
+t-0ae54c7d = το κομμάτι άλλαξε στο PC
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: άγνωστη συσκευή: κάντε σύζευξη με το QR του υπολογιστή
 t-b3495956 = άγνωστη συσκευή: κάντε σύζευξη με το QR του υπολογιστή
@@ -3379,6 +3659,10 @@ t-b3495956 = άγνωστη συσκευή: κάντε σύζευξη με το 
 # pt: arquivo fora do que vai para este aparelho
 # tr: αρχείο εκτός αυτών που πάνε σε αυτή τη συσκευή
 t-3f376ee3 = αρχείο εκτός αυτών που πάνε σε αυτή τη συσκευή
+
+# pt: capa não encontrada
+# tr: εξώφυλλο δεν βρέθηκε
+t-c61879c0 = εξώφυλλο δεν βρέθηκε
 
 # pt: chamadas demais; espere um pouco
 # tr: πάρα πολλές κλήσεις· περιμένετε λίγο
@@ -3395,6 +3679,10 @@ t-a6d353fd = αυτή η ενέργεια δεν μπαίνει σε ουρά χ
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: αυτή η συσκευή ανακλήθηκε στον υπολογιστή· κάντε ξανά σύζευξη
 t-3414131b = αυτή η συσκευή ανακλήθηκε στον υπολογιστή· κάντε ξανά σύζευξη
+
+# pt: faixas demais ao mesmo tempo
+# tr: πάρα πολλά κομμάτια ταυτόχρονα
+t-58678732 = πάρα πολλά κομμάτια ταυτόχρονα
 
 # pt: falta permitir este aparelho no PC
 # tr: αυτή η συσκευή πρέπει ακόμη να επιτραπεί στον υπολογιστή
@@ -3419,6 +3707,18 @@ t-a5c6c019 = σύζευξη κλειστή
 # pt: pedido da fila com mais de 14 dias
 # tr: αίτημα στην ουρά παλαιότερο από 14 ημέρες
 t-129e17df = αίτημα στην ουρά παλαιότερο από 14 ημέρες
+
+# pt: posição depois do fim
+# tr: θέση μετά το τέλος
+t-1142461e = θέση μετά το τέλος
+
+# pt: sem catálogo aqui
+# tr: χωρίς κατάλογο εδώ
+t-e7fc83e1 = χωρίς κατάλογο εδώ
+
+# pt: sem streaming aqui
+# tr: χωρίς streaming εδώ
+t-51f12150 = χωρίς streaming εδώ
 
 # pt: só no próprio PC
 # tr: μόνο στον ίδιο τον υπολογιστή
@@ -6180,6 +6480,10 @@ t-553277ce = Τι πηγαίνει στο { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Ή πληκτρολογήστε τον κωδικό · {a0}
 t-7e2947ba = Ή πληκτρολογήστε τον κωδικό · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Άκου τη συλλογή
+t-394d0bab = Άκου τη συλλογή
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Η σύζευξη απορρίφθηκε στις ρυθμίσεις (Δίκτυο): ενεργοποιήστε το «αποδοχή σύζευξης» για να εμφανιστεί το QR.

@@ -360,9 +360,21 @@ t-7f7c2630 = album { $n }/{ $total }
 # tr: Không phát được bài hát này ({e})
 t-5ff0ff05 = Không phát được bài hát này ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC vẫn đang chuẩn bị bài này: sẽ chuyển ngay khi sẵn sàng
+t-832f61a9 = PC vẫn đang chuẩn bị bài này: sẽ chuyển ngay khi sẵn sàng
+
 # pt: Rádio de {v}
 # tr: Radio {v}
 t-6e80cf62 = Radio { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Mất kết nối với PC. Nhạc sẽ tự tiếp tục khi PC trở lại.
+t-a9008f3b = Mất kết nối với PC. Nhạc sẽ tự tiếp tục khi PC trở lại.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Mất kết nối với PC: đã chuyển sang bài có trên điện thoại này
+t-491c3632 = Mất kết nối với PC: đã chuyển sang bài có trên điện thoại này
 
 # pt: Sua seleção
 # tr: Lựa chọn của bạn
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain theo album
 # tr: Radio {titulo}
 t-2c7258a1 = Radio { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Chỉ có trên PC: phát qua mạng
+t-3d9646e5 = Chỉ có trên PC: phát qua mạng
+
 # pt: Tirar todas das amadas
 # tr: Bỏ tất cả khỏi mục yêu thích
 t-97e7ea1f = Bỏ tất cả khỏi mục yêu thích
@@ -531,6 +547,10 @@ t-97e7ea1f = Bỏ tất cả khỏi mục yêu thích
 # pt: Toca a seguir
 # tr: Phát tiếp theo
 t-388933ae = Phát tiếp theo
+
+# pt: Tocada
+# tr: Đã phát
+t-4332d5db = Đã phát
 
 # pt: Tocando da playlist
 # tr: Đang phát từ playlist
@@ -567,6 +587,10 @@ t-7e07241f = Mở trình phát
 # pt: Adicionar a uma playlist
 # tr: Thêm vào playlist
 t-c7991823 = Thêm vào playlist
+
+# pt: Esperando o PC…
+# tr: Đang chờ PC…
+t-43d7eed4 = Đang chờ PC…
 
 # pt: Tirar das amadas
 # tr: Bỏ khỏi mục yêu thích
@@ -615,6 +639,10 @@ t-6f996cc5 = Đã thêm
 # pt: Alfabética
 # tr: Theo bảng chữ cái
 t-6e933dea = Theo bảng chữ cái
+
+# pt: Baixadas
+# tr: Đã tải xuống
+t-e7aa9778 = Đã tải xuống
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Tạo playlist và thêm bài hát từ bảng thao tác
@@ -728,6 +756,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Đã yêu thích
 t-9d660d75 = Đã yêu thích
 
+# pt: Baixada neste celular
+# tr: Đã tải xuống trên điện thoại này
+t-f0c36954 = Đã tải xuống trên điện thoại này
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Thêm thao tác
 # pt: Selecionada
 # tr: Đã chọn
 t-ba7471e1 = Đã chọn
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Mất kết nối với PC: bài này không có trên điện thoại
+t-82d2b87f = Mất kết nối với PC: bài này không có trên điện thoại
+
+# pt: Só no PC, e ele não responde
+# tr: Chỉ có trên PC, và PC không phản hồi
+t-0d914dac = Chỉ có trên PC, và PC không phản hồi
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC nhận bài hát ở tần số lấy mẫu và độ sâu bit gốc, không trộn âm và không thay đổi độ lợi. Có hiệu lực từ lần mở ứng dụng tiếp theo.
@@ -803,6 +843,10 @@ t-bef3eebc = Loại bỏ nhạc chuông, báo thức, bản ghi âm và sách n�
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Sau 3 giây, “trước” sẽ phát lại bài từ đầu
 t-7778783a = Sau 3 giây, “trước” sẽ phát lại bài từ đầu
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Ở nhà: {a} · ngoài nhà: {b}
+t-cc55f011 = Ở nhà: { $a } · ngoài nhà: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Thống kê chung với PC
@@ -911,6 +955,10 @@ t-964caa46 = Nội dung trong các thư mục này sẽ không nằm trong bộ 
 # pt: Os padrões ( ; / feat. & )
 # tr: Mặc định ( ; / feat. & )
 t-88479987 = Mặc định ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Nghe bộ sưu tập của PC
+t-3d1f04a9 = Nghe bộ sưu tập của PC
 
 # pt: PC e sincronização
 # tr: PC và đồng bộ
@@ -1392,9 +1440,237 @@ t-002be3b1 = Lặp lại danh sách chờ
 # tr: Danh sách chờ của bạn
 t-e013fe96 = Danh sách chờ của bạn
 
+# pt: do PC
+# tr: từ PC
+t-a2911265 = từ PC
+
+# pt: do PC, direto
+# tr: từ PC, trực tiếp
+t-924b155a = từ PC, trực tiếp
+
+# pt: do PC, em casa
+# tr: từ PC, khi ở nhà
+t-3f2d8891 = từ PC, khi ở nhà
+
+# pt: do PC, pelo relay
+# tr: từ PC, qua relay
+t-5b77d39a = từ PC, qua relay
+
+# pt: guardada no celular
+# tr: lưu trên điện thoại
+t-8cba5d03 = lưu trên điện thoại
+
 # pt: sincronizada · {origem}
 # tr: đã đồng bộ · {origem}
 t-b7fb14c6 = đã đồng bộ · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Nhạc được truyền mã hóa qua máy chủ trung gian, tối đa 96 kbps. Tải hàng loạt sẽ chờ đường truyền trực tiếp.
+t-ebf62060 = Nhạc được truyền mã hóa qua máy chủ trung gian, tối đa 96 kbps. Tải hàng loạt sẽ chờ đường truyền trực tiếp.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Nhà mạng điện thoại và nhà cung cấp internet của PC cùng chia sẻ một địa chỉ cho nhiều khách hàng (CGNAT), nên hai bên không tìm thấy nhau.
+t-2e34a0d9 = Nhà mạng điện thoại và nhà cung cấp internet của PC cùng chia sẻ một địa chỉ cho nhiều khách hàng (CGNAT), nên hai bên không tìm thấy nhau.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Nhà mạng điện thoại đổi cổng mỗi lần kết nối. Trên Wi-Fi thường kết nối trực tiếp được.
+t-b4c4efd9 = Nhà mạng điện thoại đổi cổng mỗi lần kết nối. Trên Wi-Fi thường kết nối trực tiếp được.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Mạng của PC chặn kết nối trực tiếp (UDP). Hãy kiểm tra tường lửa trên PC và bộ định tuyến.
+t-0a34e1b1 = Mạng của PC chặn kết nối trực tiếp (UDP). Hãy kiểm tra tường lửa trên PC và bộ định tuyến.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Mạng mà điện thoại đang dùng chặn kết nối trực tiếp (UDP). Thường gặp ở Wi-Fi công ty, trường học và khách sạn.
+t-217fd2ed = Mạng mà điện thoại đang dùng chặn kết nối trực tiếp (UDP). Thường gặp ở Wi-Fi công ty, trường học và khách sạn.
+
+# pt: Ainda não se sabe
+# tr: Chưa rõ
+t-c9b5a2ac = Chưa rõ
+
+# pt: As músicas baixadas ficam
+# tr: Nhạc đã tải xuống được lưu
+t-00e7b21d = Nhạc đã tải xuống được lưu
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Tối đa {gb} GB; đang dùng {usado}. Nội dung đã lưu phát được mà không cần PC
+t-d09d3293 = Tối đa { $gb } GB; đang dùng { $usado }. Nội dung đã lưu phát được mà không cần PC
+
+# pt: Conexão direta liberada (UDP)
+# tr: Đã cho phép kết nối trực tiếp (UDP)
+t-1970f300 = Đã cho phép kết nối trực tiếp (UDP)
+
+# pt: Dados neste mês
+# tr: Dữ liệu tháng này
+t-03b45814 = Dữ liệu tháng này
+
+# pt: Diagnóstico da conexão
+# tr: Chẩn đoán kết nối
+t-752d2b13 = Chẩn đoán kết nối
+
+# pt: Direto pela internet
+# tr: Trực tiếp qua internet
+t-9a1035d7 = Trực tiếp qua internet
+
+# pt: Economia de dados
+# tr: Tiết kiệm dữ liệu
+t-35e4797a = Tiết kiệm dữ liệu
+
+# pt: Em casa
+# tr: Ở nhà
+t-1b48b3ad = Ở nhà
+
+# pt: Espera até a última faixa começar
+# tr: Chờ đến khi bài cuối cùng bắt đầu
+t-d75d443f = Chờ đến khi bài cuối cùng bắt đầu
+
+# pt: Este celular
+# tr: Điện thoại này
+t-46cdabbc = Điện thoại này
+
+# pt: Esvaziado
+# tr: Đã xóa
+t-e50b7281 = Đã xóa
+
+# pt: Esvaziar o que está guardado
+# tr: Xóa nội dung đã lưu
+t-60d2f16f = Xóa nội dung đã lưu
+
+# pt: Esvaziar o que está guardado?
+# tr: Xóa nội dung đã lưu?
+t-bc11e0f0 = Xóa nội dung đã lưu?
+
+# pt: Guardar o que eu ouço
+# tr: Lưu những gì tôi nghe
+t-17421336 = Lưu những gì tôi nghe
+
+# pt: Ida e volta até o PC
+# tr: Khứ hồi đến PC
+t-f8a98b67 = Khứ hồi đến PC
+
+# pt: Medidas
+# tr: Đo lường
+t-9cb9bd9c = Đo lường
+
+# pt: Medindo…
+# tr: Đang đo…
+t-31acd889 = Đang đo…
+
+# pt: Medir agora
+# tr: Đo ngay
+t-694fb982 = Đo ngay
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Khi dùng dữ liệu di động, nhạc tối đa 96 kbps
+t-e3c57706 = Khi dùng dữ liệu di động, nhạc tối đa 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile trên PC cũ hơn 2.0 nên không gửi được bộ sưu tập. Hãy cập nhật ứng dụng trên PC: cho đến lúc đó, mọi thứ vẫn hoạt động như trước.
+t-aa31648a = Audiophile trên PC cũ hơn 2.0 nên không gửi được bộ sưu tập. Hãy cập nhật ứng dụng trên PC: cho đến lúc đó, mọi thứ vẫn hoạt động như trước.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC không cho điện thoại này nghe bộ sưu tập. Trên PC, mở Thiết bị và bật "Nghe" cho nó.
+t-b36a1bcf = PC không cho điện thoại này nghe bộ sưu tập. Trên PC, mở Thiết bị và bật "Nghe" cho nó.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PC phải được bật, có internet và đang mở Audiophile.
+t-ec646a67 = PC phải được bật, có internet và đang mở Audiophile.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Tệp trên PC, không thay đổi
+t-9fb6f707 = Tệp trên PC, không thay đổi
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Điện thoại kết nối được với PC từ bên ngoài nhà, không qua bên trung gian nào.
+t-159c1774 = Điện thoại kết nối được với PC từ bên ngoài nhà, không qua bên trung gian nào.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Điện thoại và PC cùng mạng. Nhạc được truyền trực tiếp, không đi qua internet.
+t-89c93576 = Điện thoại và PC cùng mạng. Nhạc được truyền trực tiếp, không đi qua internet.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Bộ định tuyến của PC đổi cổng mỗi lần kết nối. Bật UPnP trên đó thường giải quyết được.
+t-421e876f = Bộ định tuyến của PC đổi cổng mỗi lần kết nối. Bật UPnP trên đó thường giải quyết được.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Cả hai bên vẫn đang tìm đường truyền trực tiếp. Ứng dụng thử lại mỗi phút khi đang phát.
+t-5ff18676 = Cả hai bên vẫn đang tìm đường truyền trực tiếp. Ứng dụng thử lại mỗi phút khi đang phát.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Đã nghe qua mạng kể từ khi mở ứng dụng
+t-6a45b4ca = Đã nghe qua mạng kể từ khi mở ứng dụng
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Số lần dừng để tải kể từ khi mở ứng dụng
+t-a252865b = Số lần dừng để tải kể từ khi mở ứng dụng
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Ghép đôi với PC để nghe toàn bộ bộ sưu tập của PC từ đây.
+t-9a5389d7 = Ghép đôi với PC để nghe toàn bộ bộ sưu tập của PC từ đây.
+
+# pt: Pelo relay
+# tr: Qua relay
+t-cd5f4aa6 = Qua relay
+
+# pt: Perto de {mb} MB por hora
+# tr: Khoảng {mb} MB mỗi giờ
+t-6385fde7 = Khoảng { $mb } MB mỗi giờ
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Điện thoại giao tiếp với PC như thế nào, và vì sao
+t-db8bdc0d = Điện thoại giao tiếp với PC như thế nào, và vì sao
+
+# pt: Porta aberta no roteador
+# tr: Cổng đã mở trên bộ định tuyến
+t-95fe9679 = Cổng đã mở trên bộ định tuyến
+
+# pt: Quedas retomadas sem parar a música
+# tr: Khôi phục gián đoạn mà không dừng nhạc
+t-57fa2e76 = Khôi phục gián đoạn mà không dừng nhạc
+
+# pt: Rede difícil de achar de fora
+# tr: Mạng khó tìm thấy từ bên ngoài
+t-71eb4a87 = Mạng khó tìm thấy từ bên ngoài
+
+# pt: Relay em uso
+# tr: Đang dùng relay
+t-143c00fd = Đang dùng relay
+
+# pt: Som em casa
+# tr: Âm thanh khi ở nhà
+t-90a15430 = Âm thanh khi ở nhà
+
+# pt: Som fora de casa
+# tr: Âm thanh khi ở ngoài
+t-1c344591 = Âm thanh khi ở ngoài
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Chỉ gồm những gì đã lưu khi nghe qua mạng. Nhạc đã tải xuống và nhạc của bạn vẫn ở trên điện thoại.
+t-4b15774e = Chỉ gồm những gì đã lưu khi nghe qua mạng. Nhạc đã tải xuống và nhạc của bạn vẫn ở trên điện thoại.
+
+# pt: Velocidade medida
+# tr: Tốc độ đo được
+t-dbb29869 = Tốc độ đo được
+
+# pt: Vendo o caminho…
+# tr: Đang kiểm tra đường truyền…
+t-ddb09d41 = Đang kiểm tra đường truyền…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} trên mạng di động · {b} qua relay
+t-49ff4396 = { $a } trên mạng di động · { $b } qua relay
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} không phản hồi phép đo
+t-33f67cdb = { $nome } không phản hồi phép đo
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Đây là mức tối đa: nếu mạng không đáp ứng kịp, bài tiếp theo sẽ nhẹ hơn. Qua relay, nhạc tối đa 96 kbps.
+t-38591ad8 = Đây là mức tối đa: nếu mạng không đáp ứng kịp, bài tiếp theo sẽ nhẹ hơn. Qua relay, nhạc tối đa 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Lựa chọn cũng đã thay đổi trên PC. Tôi đã gộp cả hai: hãy kiểm tra trước khi áp dụng.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Hướng dẫn kết nối điện thoại này với PC của bạ
 # tr: Các cách ghép nối khác
 t-580c8f81 = Các cách ghép nối khác
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Đã ghép nối với {pc}.
 t-c06c71a5 = Đã ghép nối với { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Sao chép ID
 # pt: De confiança
 # tr: Đáng tin cậy
 t-4aef7c35 = Đáng tin cậy
-
-# pt: Este celular
-# tr: Điện thoại này
-t-46cdabbc = Điện thoại này
 
 # pt: Histórico
 # tr: Lịch sử
@@ -3292,6 +3560,14 @@ t-28c1e3da = quyền truy cập trên Last.fm đã bị thu hồi: hãy đăng n
 # tr: token không còn hiệu lực: dán token mới
 t-bf1cda3d = token không còn hiệu lực: dán token mới
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: bài này không còn trong bộ sưu tập của PC
+t-5ef1cd09 = bài này không còn trong bộ sưu tập của PC
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: không truy cập được tệp trên PC (ổ đĩa đã kết nối chưa?)
+t-be04580d = không truy cập được tệp trên PC (ổ đĩa đã kết nối chưa?)
+
 # pt: Nada para desfazer
 # tr: Không có gì để hoàn tác
 t-014be083 = Không có gì để hoàn tác
@@ -3372,6 +3648,10 @@ t-e18b8486 = truyền chưa xong
 # tr: ID hàng đợi không hợp lệ
 t-2f9a9a3a = ID hàng đợi không hợp lệ
 
+# pt: a faixa mudou no PC
+# tr: bài đã thay đổi trên PC
+t-0ae54c7d = bài đã thay đổi trên PC
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: thiết bị lạ: hãy ghép đôi bằng mã QR của máy tính
 t-b3495956 = thiết bị lạ: hãy ghép đôi bằng mã QR của máy tính
@@ -3379,6 +3659,10 @@ t-b3495956 = thiết bị lạ: hãy ghép đôi bằng mã QR của máy tính
 # pt: arquivo fora do que vai para este aparelho
 # tr: tệp nằm ngoài những gì gửi tới thiết bị này
 t-3f376ee3 = tệp nằm ngoài những gì gửi tới thiết bị này
+
+# pt: capa não encontrada
+# tr: không tìm thấy ảnh bìa
+t-c61879c0 = không tìm thấy ảnh bìa
 
 # pt: chamadas demais; espere um pouco
 # tr: quá nhiều lệnh gọi; chờ một chút
@@ -3395,6 +3679,10 @@ t-a6d353fd = thao tác này không thể xếp hàng khi không có mạng
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: thiết bị này đã bị thu hồi trên máy tính; hãy ghép đôi lại
 t-3414131b = thiết bị này đã bị thu hồi trên máy tính; hãy ghép đôi lại
+
+# pt: faixas demais ao mesmo tempo
+# tr: quá nhiều bài cùng lúc
+t-58678732 = quá nhiều bài cùng lúc
 
 # pt: falta permitir este aparelho no PC
 # tr: vẫn cần cho phép thiết bị này trên máy tính
@@ -3419,6 +3707,18 @@ t-a5c6c019 = ghép đôi đang tắt
 # pt: pedido da fila com mais de 14 dias
 # tr: yêu cầu trong hàng đợi đã quá 14 ngày
 t-129e17df = yêu cầu trong hàng đợi đã quá 14 ngày
+
+# pt: posição depois do fim
+# tr: vị trí vượt quá cuối
+t-1142461e = vị trí vượt quá cuối
+
+# pt: sem catálogo aqui
+# tr: không có danh mục ở đây
+t-e7fc83e1 = không có danh mục ở đây
+
+# pt: sem streaming aqui
+# tr: không có phát trực tuyến ở đây
+t-51f12150 = không có phát trực tuyến ở đây
 
 # pt: só no próprio PC
 # tr: chỉ trên chính máy tính
@@ -6180,6 +6480,10 @@ t-553277ce = Những gì được gửi tới { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Hoặc nhập mã · {a0}
 t-7e2947ba = Hoặc nhập mã · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Nghe bộ sưu tập
+t-394d0bab = Nghe bộ sưu tập
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Việc ghép nối bị từ chối trong cài đặt (Mạng): hãy bật "chấp nhận ghép nối" để hiển thị mã QR.

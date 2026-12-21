@@ -360,9 +360,21 @@ t-7f7c2630 = آلبوم { $n } از { $total }
 # tr: این آهنگ پخش نشد ({e})
 t-5ff0ff05 = این آهنگ پخش نشد ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: کامپیوتر هنوز این آهنگ را آماده می‌کند: هر وقت بتواند می‌پرد
+t-832f61a9 = کامپیوتر هنوز این آهنگ را آماده می‌کند: هر وقت بتواند می‌پرد
+
 # pt: Rádio de {v}
 # tr: رادیوی {v}
 t-6e80cf62 = رادیوی { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: ارتباطی با کامپیوتر نیست. وقتی برگردد، موسیقی خودبه‌خود ادامه می‌یابد.
+t-a9008f3b = ارتباطی با کامپیوتر نیست. وقتی برگردد، موسیقی خودبه‌خود ادامه می‌یابد.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: ارتباطی با کامپیوتر نیست: به آهنگی که روی این گوشی است رفتم
+t-491c3632 = ارتباطی با کامپیوتر نیست: به آهنگی که روی این گوشی است رفتم
 
 # pt: Sua seleção
 # tr: انتخاب شما
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain آلبوم
 # tr: رادیوی {titulo}
 t-2c7258a1 = رادیوی { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: فقط روی کامپیوتر: از طریق شبکه پخش می‌شود
+t-3d9646e5 = فقط روی کامپیوتر: از طریق شبکه پخش می‌شود
+
 # pt: Tirar todas das amadas
 # tr: حذف همه از مورد علاقه‌ها
 t-97e7ea1f = حذف همه از مورد علاقه‌ها
@@ -531,6 +547,10 @@ t-97e7ea1f = حذف همه از مورد علاقه‌ها
 # pt: Toca a seguir
 # tr: بعدی پخش می‌شود
 t-388933ae = بعدی پخش می‌شود
+
+# pt: Tocada
+# tr: پخش شد
+t-4332d5db = پخش شد
 
 # pt: Tocando da playlist
 # tr: پخش از لیست پخش
@@ -567,6 +587,10 @@ t-7e07241f = باز کردن پخش‌کننده
 # pt: Adicionar a uma playlist
 # tr: افزودن به لیست پخش
 t-c7991823 = افزودن به لیست پخش
+
+# pt: Esperando o PC…
+# tr: در انتظار کامپیوتر…
+t-43d7eed4 = در انتظار کامپیوتر…
 
 # pt: Tirar das amadas
 # tr: حذف از مورد علاقه‌ها
@@ -615,6 +639,10 @@ t-6f996cc5 = اضافه‌شده‌ها
 # pt: Alfabética
 # tr: الفبایی
 t-6e933dea = الفبایی
+
+# pt: Baixadas
+# tr: دانلود شده
+t-e7aa9778 = دانلود شده
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: از برگه عملیات یک لیست بسازید و آهنگ اضافه کنید
@@ -728,6 +756,10 @@ t-bda1e2a4 = آلبوم · { $v }
 # tr: مورد علاقه
 t-9d660d75 = مورد علاقه
 
+# pt: Baixada neste celular
+# tr: روی این گوشی دانلود شد
+t-f0c36954 = روی این گوشی دانلود شد
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = عملیات بیشتر
 # pt: Selecionada
 # tr: انتخاب‌شده
 t-ba7471e1 = انتخاب‌شده
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: ارتباطی با کامپیوتر نیست: این آهنگ روی گوشی نیست
+t-82d2b87f = ارتباطی با کامپیوتر نیست: این آهنگ روی گوشی نیست
+
+# pt: Só no PC, e ele não responde
+# tr: فقط روی کامپیوتر، و پاسخ نمی‌دهد
+t-0d914dac = فقط روی کامپیوتر، و پاسخ نمی‌دهد
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC آهنگ را با نرخ نمونه‌برداری و عمق بیت اصلی دریافت می‌کند، بدون میکس و بدون گین. از دفعه بعد که برنامه باز شود اعمال می‌شود.
@@ -803,6 +843,10 @@ t-bef3eebc = زنگ‌ها، هشدارها، ضبط‌ها و کتاب‌های
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: بعد از ۳ ثانیه، «قبلی» آهنگ را از اول پخش می‌کند
 t-7778783a = بعد از ۳ ثانیه، «قبلی» آهنگ را از اول پخش می‌کند
+
+# pt: Em casa: {a} · fora: {b}
+# tr: در خانه: {a} · بیرون: {b}
+t-cc55f011 = در خانه: { $a } · بیرون: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: آمار همراه با رایانه
@@ -911,6 +955,10 @@ t-964caa46 = آنچه در آن‌هاست خارج از مجموعه می‌م�
 # pt: Os padrões ( ; / feat. & )
 # tr: پیش‌فرض‌ها ( ; / feat. & )
 t-88479987 = پیش‌فرض‌ها ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: به مجموعه کامپیوتر گوش بده
+t-3d1f04a9 = به مجموعه کامپیوتر گوش بده
 
 # pt: PC e sincronização
 # tr: رایانه و همگام‌سازی
@@ -1392,9 +1440,237 @@ t-002be3b1 = تکرار صف
 # tr: صف شما
 t-e013fe96 = صف شما
 
+# pt: do PC
+# tr: از کامپیوتر
+t-a2911265 = از کامپیوتر
+
+# pt: do PC, direto
+# tr: از کامپیوتر، مستقیم
+t-924b155a = از کامپیوتر، مستقیم
+
+# pt: do PC, em casa
+# tr: از کامپیوتر، در خانه
+t-3f2d8891 = از کامپیوتر، در خانه
+
+# pt: do PC, pelo relay
+# tr: از کامپیوتر، از طریق رله
+t-5b77d39a = از کامپیوتر، از طریق رله
+
+# pt: guardada no celular
+# tr: روی گوشی ذخیره شده
+t-8cba5d03 = روی گوشی ذخیره شده
+
 # pt: sincronizada · {origem}
 # tr: همگام‌شده · {origem}
 t-b7fb14c6 = همگام‌شده · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: موسیقی به‌صورت رمزشده از یک سرور کمکی و با حداکثر ۹۶ kbps رد می‌شود. دانلودهای انبوه منتظر مسیر مستقیم می‌مانند.
+t-ebf62060 = موسیقی به‌صورت رمزشده از یک سرور کمکی و با حداکثر ۹۶ kbps رد می‌شود. دانلودهای انبوه منتظر مسیر مستقیم می‌مانند.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: اپراتور گوشی و اینترنت کامپیوتر، یک نشانی را بین بسیاری از مشترکان به اشتراک می‌گذارند (CGNAT) و هیچ‌کدام دیگری را پیدا نمی‌کند.
+t-2e34a0d9 = اپراتور گوشی و اینترنت کامپیوتر، یک نشانی را بین بسیاری از مشترکان به اشتراک می‌گذارند (CGNAT) و هیچ‌کدام دیگری را پیدا نمی‌کند.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: اپراتور گوشی در هر اتصال پورت را عوض می‌کند. روی Wi-Fi معمولاً مستقیم کار می‌کند.
+t-b4c4efd9 = اپراتور گوشی در هر اتصال پورت را عوض می‌کند. روی Wi-Fi معمولاً مستقیم کار می‌کند.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: شبکه کامپیوتر اتصال مستقیم (UDP) را مسدود می‌کند. فایروال کامپیوتر و روتر را بررسی کنید.
+t-0a34e1b1 = شبکه کامپیوتر اتصال مستقیم (UDP) را مسدود می‌کند. فایروال کامپیوتر و روتر را بررسی کنید.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: شبکه‌ای که گوشی به آن وصل است اتصال مستقیم (UDP) را مسدود می‌کند. این در Wi-Fi دفتر کار، مدرسه و هتل رایج است.
+t-217fd2ed = شبکه‌ای که گوشی به آن وصل است اتصال مستقیم (UDP) را مسدود می‌کند. این در Wi-Fi دفتر کار، مدرسه و هتل رایج است.
+
+# pt: Ainda não se sabe
+# tr: هنوز معلوم نیست
+t-c9b5a2ac = هنوز معلوم نیست
+
+# pt: As músicas baixadas ficam
+# tr: موسیقی‌های دانلودشده می‌مانند
+t-00e7b21d = موسیقی‌های دانلودشده می‌مانند
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: تا {gb} گیگابایت؛ {usado} در حال استفاده. آنچه ذخیره شده بدون کامپیوتر پخش می‌شود
+t-d09d3293 = تا { $gb } گیگابایت؛ { $usado } در حال استفاده. آنچه ذخیره شده بدون کامپیوتر پخش می‌شود
+
+# pt: Conexão direta liberada (UDP)
+# tr: اتصال مستقیم مجاز است (UDP)
+t-1970f300 = اتصال مستقیم مجاز است (UDP)
+
+# pt: Dados neste mês
+# tr: داده این ماه
+t-03b45814 = داده این ماه
+
+# pt: Diagnóstico da conexão
+# tr: تشخیص اتصال
+t-752d2b13 = تشخیص اتصال
+
+# pt: Direto pela internet
+# tr: مستقیم از طریق اینترنت
+t-9a1035d7 = مستقیم از طریق اینترنت
+
+# pt: Economia de dados
+# tr: صرفه‌جویی در داده
+t-35e4797a = صرفه‌جویی در داده
+
+# pt: Em casa
+# tr: در خانه
+t-1b48b3ad = در خانه
+
+# pt: Espera até a última faixa começar
+# tr: صبر کن تا آخرین آهنگ شروع شود
+t-d75d443f = صبر کن تا آخرین آهنگ شروع شود
+
+# pt: Este celular
+# tr: این گوشی
+t-46cdabbc = این گوشی
+
+# pt: Esvaziado
+# tr: خالی شد
+t-e50b7281 = خالی شد
+
+# pt: Esvaziar o que está guardado
+# tr: خالی کردن آنچه ذخیره شده
+t-60d2f16f = خالی کردن آنچه ذخیره شده
+
+# pt: Esvaziar o que está guardado?
+# tr: آنچه ذخیره شده خالی شود؟
+t-bc11e0f0 = آنچه ذخیره شده خالی شود؟
+
+# pt: Guardar o que eu ouço
+# tr: نگه‌داشتن آنچه گوش می‌دهم
+t-17421336 = نگه‌داشتن آنچه گوش می‌دهم
+
+# pt: Ida e volta até o PC
+# tr: رفت و برگشت تا کامپیوتر
+t-f8a98b67 = رفت و برگشت تا کامپیوتر
+
+# pt: Medidas
+# tr: اندازه‌گیری‌ها
+t-9cb9bd9c = اندازه‌گیری‌ها
+
+# pt: Medindo…
+# tr: در حال اندازه‌گیری…
+t-31acd889 = در حال اندازه‌گیری…
+
+# pt: Medir agora
+# tr: همین حالا اندازه بگیر
+t-694fb982 = همین حالا اندازه بگیر
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: با داده موبایل، موسیقی با حداکثر ۹۶ kbps می‌آید
+t-e3c57706 = با داده موبایل، موسیقی با حداکثر ۹۶ kbps می‌آید
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: نسخه Audiophile روی کامپیوتر از ۲.۰ قدیمی‌تر است و مجموعه را نمی‌فرستد. برنامه را روی کامپیوتر به‌روز کنید: تا آن زمان، همه‌چیز مثل قبل کار می‌کند.
+t-aa31648a = نسخه Audiophile روی کامپیوتر از ۲.۰ قدیمی‌تر است و مجموعه را نمی‌فرستد. برنامه را روی کامپیوتر به‌روز کنید: تا آن زمان، همه‌چیز مثل قبل کار می‌کند.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: کامپیوتر اجازه نمی‌دهد این گوشی مجموعه را گوش دهد. روی کامپیوتر، دستگاه‌ها را باز کنید و «شنیدن» را برای آن روشن کنید.
+t-b36a1bcf = کامپیوتر اجازه نمی‌دهد این گوشی مجموعه را گوش دهد. روی کامپیوتر، دستگاه‌ها را باز کنید و «شنیدن» را برای آن روشن کنید.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: کامپیوتر باید روشن، به اینترنت وصل و Audiophile باز باشد.
+t-ec646a67 = کامپیوتر باید روشن، به اینترنت وصل و Audiophile باز باشد.
+
+# pt: O arquivo do PC, sem mexer
+# tr: فایل کامپیوتر، دست‌نخورده
+t-9fb6f707 = فایل کامپیوتر، دست‌نخورده
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: گوشی کامپیوتر را از بیرون خانه پیدا کرد، بدون هیچ واسطه‌ای.
+t-159c1774 = گوشی کامپیوتر را از بیرون خانه پیدا کرد، بدون هیچ واسطه‌ای.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: گوشی و کامپیوتر در یک شبکه‌اند. موسیقی مستقیم می‌آید، بدون عبور از اینترنت.
+t-89c93576 = گوشی و کامپیوتر در یک شبکه‌اند. موسیقی مستقیم می‌آید، بدون عبور از اینترنت.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: روتر کامپیوتر در هر اتصال پورت را عوض می‌کند. روشن کردن UPnP روی آن معمولاً این را حل می‌کند.
+t-421e876f = روتر کامپیوتر در هر اتصال پورت را عوض می‌کند. روشن کردن UPnP روی آن معمولاً این را حل می‌کند.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: هر دو طرف هنوز دنبال مسیر مستقیم‌اند. برنامه هر دقیقه در حین پخش دوباره تلاش می‌کند.
+t-5ff18676 = هر دو طرف هنوز دنبال مسیر مستقیم‌اند. برنامه هر دقیقه در حین پخش دوباره تلاش می‌کند.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: از زمان باز شدن، از طریق شبکه شنیده شد
+t-6a45b4ca = از زمان باز شدن، از طریق شبکه شنیده شد
+
+# pt: PC
+# tr: کامپیوتر
+t-2e000424 = کامپیوتر
+
+# pt: Paradas para carregar, desde que abriu
+# tr: از زمان باز شدن، توقف برای بارگذاری
+t-a252865b = از زمان باز شدن، توقف برای بارگذاری
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: برای شنیدن کل مجموعه کامپیوتر از اینجا، آن را با کامپیوتر جفت کن.
+t-9a5389d7 = برای شنیدن کل مجموعه کامپیوتر از اینجا، آن را با کامپیوتر جفت کن.
+
+# pt: Pelo relay
+# tr: از طریق رله
+t-cd5f4aa6 = از طریق رله
+
+# pt: Perto de {mb} MB por hora
+# tr: حدود {mb} MB در ساعت
+t-6385fde7 = حدود { $mb } MB در ساعت
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: گوشی چطور و چرا با کامپیوتر حرف می‌زند
+t-db8bdc0d = گوشی چطور و چرا با کامپیوتر حرف می‌زند
+
+# pt: Porta aberta no roteador
+# tr: پورت باز روی روتر
+t-95fe9679 = پورت باز روی روتر
+
+# pt: Quedas retomadas sem parar a música
+# tr: قطعی‌هایی که بدون توقف موسیقی برطرف شد
+t-57fa2e76 = قطعی‌هایی که بدون توقف موسیقی برطرف شد
+
+# pt: Rede difícil de achar de fora
+# tr: شبکه‌ای که از بیرون پیدا کردنش سخت است
+t-71eb4a87 = شبکه‌ای که از بیرون پیدا کردنش سخت است
+
+# pt: Relay em uso
+# tr: رله در حال استفاده
+t-143c00fd = رله در حال استفاده
+
+# pt: Som em casa
+# tr: صدا در خانه
+t-90a15430 = صدا در خانه
+
+# pt: Som fora de casa
+# tr: صدا بیرون از خانه
+t-1c344591 = صدا بیرون از خانه
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: فقط آنچه هنگام شنیدن از طریق شبکه ذخیره شده. موسیقی‌های دانلودشده و موسیقی‌های خودتان روی گوشی می‌مانند.
+t-4b15774e = فقط آنچه هنگام شنیدن از طریق شبکه ذخیره شده. موسیقی‌های دانلودشده و موسیقی‌های خودتان روی گوشی می‌مانند.
+
+# pt: Velocidade medida
+# tr: سرعت اندازه‌گیری‌شده
+t-dbb29869 = سرعت اندازه‌گیری‌شده
+
+# pt: Vendo o caminho…
+# tr: در حال بررسی مسیر…
+t-ddb09d41 = در حال بررسی مسیر…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} روی داده موبایل · {b} از طریق رله
+t-49ff4396 = { $a } روی داده موبایل · { $b } از طریق رله
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} به اندازه‌گیری پاسخ نداد
+t-33f67cdb = { $nome } به اندازه‌گیری پاسخ نداد
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: این حداکثر است: اگر شبکه نتواند برسد، آهنگ بعدی سبک‌تر می‌آید. از طریق رله، موسیقی با حداکثر ۹۶ kbps می‌آید.
+t-38591ad8 = این حداکثر است: اگر شبکه نتواند برسد، آهنگ بعدی سبک‌تر می‌آید. از طریق رله، موسیقی با حداکثر ۹۶ kbps می‌آید.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: انتخاب روی کامپیوتر هم تغییر کرد. هر دو را ادغام کردم: قبل از اعمال بررسی کنید.
@@ -1860,10 +2136,6 @@ t-f8033c0c = آموزش این گوشی را به کامپیوتر شما وصل
 # tr: راه‌های دیگر جفت‌سازی
 t-580c8f81 = راه‌های دیگر جفت‌سازی
 
-# pt: PC
-# tr: کامپیوتر
-t-2e000424 = کامپیوتر
-
 # pt: Pareado com {pc}.
 # tr: به {pc} جفت شد.
 t-c06c71a5 = به { $pc } جفت شد.
@@ -2263,10 +2535,6 @@ t-42b919e0 = کپی شناسه
 # pt: De confiança
 # tr: مورد اعتماد
 t-4aef7c35 = مورد اعتماد
-
-# pt: Este celular
-# tr: این گوشی
-t-46cdabbc = این گوشی
 
 # pt: Histórico
 # tr: تاریخچه
@@ -3292,6 +3560,14 @@ t-28c1e3da = دسترسی در Last.fm لغو شد: دوباره وارد شوی
 # tr: توکن دیگر معتبر نیست: یک توکن جدید بچسبانید
 t-bf1cda3d = توکن دیگر معتبر نیست: یک توکن جدید بچسبانید
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: این آهنگ دیگر در مجموعه کامپیوتر نیست
+t-5ef1cd09 = این آهنگ دیگر در مجموعه کامپیوتر نیست
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: فایل روی کامپیوتر در دسترس نیست (درایو وصل است؟)
+t-be04580d = فایل روی کامپیوتر در دسترس نیست (درایو وصل است؟)
+
 # pt: Nada para desfazer
 # tr: چیزی برای واگرد نیست
 t-014be083 = چیزی برای واگرد نیست
@@ -3372,6 +3648,10 @@ t-e18b8486 = انتقال ناقص است
 # tr: شناسهٔ صف نامعتبر است
 t-2f9a9a3a = شناسهٔ صف نامعتبر است
 
+# pt: a faixa mudou no PC
+# tr: آهنگ روی کامپیوتر تغییر کرده
+t-0ae54c7d = آهنگ روی کامپیوتر تغییر کرده
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: دستگاه ناشناس: با QR رایانه جفت کنید
 t-b3495956 = دستگاه ناشناس: با QR رایانه جفت کنید
@@ -3379,6 +3659,10 @@ t-b3495956 = دستگاه ناشناس: با QR رایانه جفت کنید
 # pt: arquivo fora do que vai para este aparelho
 # tr: پرونده بیرون از چیزی است که به این دستگاه می‌رود
 t-3f376ee3 = پرونده بیرون از چیزی است که به این دستگاه می‌رود
+
+# pt: capa não encontrada
+# tr: کاور پیدا نشد
+t-c61879c0 = کاور پیدا نشد
 
 # pt: chamadas demais; espere um pouco
 # tr: درخواست‌های زیاد؛ کمی صبر کنید
@@ -3395,6 +3679,10 @@ t-a6d353fd = این کار بدون شبکه وارد صف نمی‌شود
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: این دستگاه روی رایانه لغو شد؛ دوباره جفت کنید
 t-3414131b = این دستگاه روی رایانه لغو شد؛ دوباره جفت کنید
+
+# pt: faixas demais ao mesmo tempo
+# tr: آهنگ‌های خیلی زیاد هم‌زمان
+t-58678732 = آهنگ‌های خیلی زیاد هم‌زمان
 
 # pt: falta permitir este aparelho no PC
 # tr: هنوز باید این دستگاه را روی رایانه مجاز کنید
@@ -3419,6 +3707,18 @@ t-a5c6c019 = جفت‌سازی خاموش
 # pt: pedido da fila com mais de 14 dias
 # tr: درخواست در صف قدیمی‌تر از ۱۴ روز
 t-129e17df = درخواست در صف قدیمی‌تر از ۱۴ روز
+
+# pt: posição depois do fim
+# tr: موقعیت بعد از پایان
+t-1142461e = موقعیت بعد از پایان
+
+# pt: sem catálogo aqui
+# tr: کاتالوگی اینجا نیست
+t-e7fc83e1 = کاتالوگی اینجا نیست
+
+# pt: sem streaming aqui
+# tr: استریمی اینجا نیست
+t-51f12150 = استریمی اینجا نیست
 
 # pt: só no próprio PC
 # tr: فقط روی خود رایانه
@@ -6180,6 +6480,10 @@ t-553277ce = آنچه به { $nome } می‌رود
 # pt: Ou digite o código · {a0}
 # tr: یا کد را وارد کنید · {a0}
 t-7e2947ba = یا کد را وارد کنید · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: به مجموعه گوش بده
+t-394d0bab = به مجموعه گوش بده
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: جفت‌سازی در تنظیمات (شبکه) رد شده: برای نمایش QR «پذیرفتن جفت‌سازی» را روشن کنید.

@@ -360,9 +360,21 @@ t-7f7c2630 = albüm { $n }/{ $total }
 # tr: Bu parça çalınamadı ({e})
 t-5ff0ff05 = Bu parça çalınamadı ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC bu parçayı hâlâ hazırlıyor: mümkün olur olmaz atlayacak
+t-832f61a9 = PC bu parçayı hâlâ hazırlıyor: mümkün olur olmaz atlayacak
+
 # pt: Rádio de {v}
 # tr: {v} radyosu
 t-6e80cf62 = { $v } radyosu
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: PC ile bağlantı yok. PC geri gelince müzik kendiliğinden devam eder.
+t-a9008f3b = PC ile bağlantı yok. PC geri gelince müzik kendiliğinden devam eder.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: PC ile bağlantı yok: telefonda olan bir parçaya geçildi
+t-491c3632 = PC ile bağlantı yok: telefonda olan bir parçaya geçildi
 
 # pt: Sua seleção
 # tr: Seçiminiz
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain albüm
 # tr: {titulo} radyosu
 t-2c7258a1 = { $titulo } radyosu
 
+# pt: Só no PC: toca pela rede
+# tr: Yalnızca PC'de: ağ üzerinden çalar
+t-3d9646e5 = Yalnızca PC'de: ağ üzerinden çalar
+
 # pt: Tirar todas das amadas
 # tr: Hepsini beğenilenlerden çıkar
 t-97e7ea1f = Hepsini beğenilenlerden çıkar
@@ -531,6 +547,10 @@ t-97e7ea1f = Hepsini beğenilenlerden çıkar
 # pt: Toca a seguir
 # tr: Sıradaki olarak çalar
 t-388933ae = Sıradaki olarak çalar
+
+# pt: Tocada
+# tr: Çalındı
+t-4332d5db = Çalındı
 
 # pt: Tocando da playlist
 # tr: Çalma listesinden çalıyor
@@ -567,6 +587,10 @@ t-7e07241f = Oynatıcıyı aç
 # pt: Adicionar a uma playlist
 # tr: Çalma listesine ekle
 t-c7991823 = Çalma listesine ekle
+
+# pt: Esperando o PC…
+# tr: PC bekleniyor…
+t-43d7eed4 = PC bekleniyor…
 
 # pt: Tirar das amadas
 # tr: Beğenilenlerden çıkar
@@ -615,6 +639,10 @@ t-6f996cc5 = Eklenenler
 # pt: Alfabética
 # tr: Alfabetik
 t-6e933dea = Alfabetik
+
+# pt: Baixadas
+# tr: İndirilenler
+t-e7aa9778 = İndirilenler
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: İşlemler sayfasından bir tane oluşturup parça ekleyin
@@ -728,6 +756,10 @@ t-bda1e2a4 = Albüm · { $v }
 # tr: Beğenildi
 t-9d660d75 = Beğenildi
 
+# pt: Baixada neste celular
+# tr: Bu telefonda indirildi
+t-f0c36954 = Bu telefonda indirildi
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Diğer işlemler
 # pt: Selecionada
 # tr: Seçildi
 t-ba7471e1 = Seçildi
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: PC ile bağlantı yok: bu parça telefonda değil
+t-82d2b87f = PC ile bağlantı yok: bu parça telefonda değil
+
+# pt: Só no PC, e ele não responde
+# tr: Yalnızca PC'de, ama yanıt vermiyor
+t-0d914dac = Yalnızca PC'de, ama yanıt vermiyor
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC parçayı özgün örnekleme hızı ve bit derinliğinde alır; karıştırma veya kazanç olmaz. Uygulama bir sonraki açıldığında geçerli olur.
@@ -803,6 +843,10 @@ t-bef3eebc = Zil sesleri, alarmlar, kayıtlar ve sesli kitapları dışarıda b�
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3 saniyeden sonra “önceki” parçayı baştan başlatır
 t-7778783a = 3 saniyeden sonra “önceki” parçayı baştan başlatır
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Evde: {a} · dışarıda: {b}
+t-cc55f011 = Evde: { $a } · dışarıda: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Bilgisayarla ortak istatistikler
@@ -911,6 +955,10 @@ t-964caa46 = İçlerindekiler koleksiyonun dışında kalır
 # pt: Os padrões ( ; / feat. & )
 # tr: Varsayılanlar ( ; / feat. & )
 t-88479987 = Varsayılanlar ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: PC koleksiyonunu dinle
+t-3d1f04a9 = PC koleksiyonunu dinle
 
 # pt: PC e sincronização
 # tr: Bilgisayar ve eşitleme
@@ -1392,9 +1440,237 @@ t-002be3b1 = Sırayı tekrarla
 # tr: Sıranız
 t-e013fe96 = Sıranız
 
+# pt: do PC
+# tr: PC'den
+t-a2911265 = PC'den
+
+# pt: do PC, direto
+# tr: PC'den, doğrudan
+t-924b155a = PC'den, doğrudan
+
+# pt: do PC, em casa
+# tr: PC'den, evde
+t-3f2d8891 = PC'den, evde
+
+# pt: do PC, pelo relay
+# tr: PC'den, relay üzerinden
+t-5b77d39a = PC'den, relay üzerinden
+
+# pt: guardada no celular
+# tr: telefonda saklı
+t-8cba5d03 = telefonda saklı
+
 # pt: sincronizada · {origem}
 # tr: eşitlendi · {origem}
 t-b7fb14c6 = eşitlendi · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Müzik, bir destek sunucusu üzerinden şifreli olarak, en fazla 96 kbps ile gelir. Toplu indirmeler doğrudan bağlantıyı bekler.
+t-ebf62060 = Müzik, bir destek sunucusu üzerinden şifreli olarak, en fazla 96 kbps ile gelir. Toplu indirmeler doğrudan bağlantıyı bekler.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Telefon operatörü ile PC'nin internet sağlayıcısı, birçok müşteri arasında aynı adresi paylaşıyor (CGNAT) ve biri diğerini bulamıyor.
+t-2e34a0d9 = Telefon operatörü ile PC'nin internet sağlayıcısı, birçok müşteri arasında aynı adresi paylaşıyor (CGNAT) ve biri diğerini bulamıyor.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Telefon operatörü her bağlantıda bağlantı noktasını değiştiriyor. Wi-Fi'de genellikle doğrudan çalışır.
+t-b4c4efd9 = Telefon operatörü her bağlantıda bağlantı noktasını değiştiriyor. Wi-Fi'de genellikle doğrudan çalışır.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: PC'nin ağı doğrudan bağlantıyı (UDP) engelliyor. PC'nin ve modemin güvenlik duvarını kontrol edin.
+t-0a34e1b1 = PC'nin ağı doğrudan bağlantıyı (UDP) engelliyor. PC'nin ve modemin güvenlik duvarını kontrol edin.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Telefonun bağlı olduğu ağ doğrudan bağlantıyı (UDP) engelliyor. Ofis, okul ve otel Wi-Fi'lerinde yaygındır.
+t-217fd2ed = Telefonun bağlı olduğu ağ doğrudan bağlantıyı (UDP) engelliyor. Ofis, okul ve otel Wi-Fi'lerinde yaygındır.
+
+# pt: Ainda não se sabe
+# tr: Henüz bilinmiyor
+t-c9b5a2ac = Henüz bilinmiyor
+
+# pt: As músicas baixadas ficam
+# tr: İndirilen müzikler kalır
+t-00e7b21d = İndirilen müzikler kalır
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: En fazla {gb} GB; {usado} kullanımda. Saklananlar PC olmadan çalar
+t-d09d3293 = En fazla { $gb } GB; { $usado } kullanımda. Saklananlar PC olmadan çalar
+
+# pt: Conexão direta liberada (UDP)
+# tr: Doğrudan bağlantıya izin verildi (UDP)
+t-1970f300 = Doğrudan bağlantıya izin verildi (UDP)
+
+# pt: Dados neste mês
+# tr: Bu ayki veri
+t-03b45814 = Bu ayki veri
+
+# pt: Diagnóstico da conexão
+# tr: Bağlantı tanılaması
+t-752d2b13 = Bağlantı tanılaması
+
+# pt: Direto pela internet
+# tr: İnternet üzerinden doğrudan
+t-9a1035d7 = İnternet üzerinden doğrudan
+
+# pt: Economia de dados
+# tr: Veri tasarrufu
+t-35e4797a = Veri tasarrufu
+
+# pt: Em casa
+# tr: Evde
+t-1b48b3ad = Evde
+
+# pt: Espera até a última faixa começar
+# tr: Son parça başlayana kadar bekle
+t-d75d443f = Son parça başlayana kadar bekle
+
+# pt: Este celular
+# tr: Bu telefon
+t-46cdabbc = Bu telefon
+
+# pt: Esvaziado
+# tr: Boşaltıldı
+t-e50b7281 = Boşaltıldı
+
+# pt: Esvaziar o que está guardado
+# tr: Saklananları boşalt
+t-60d2f16f = Saklananları boşalt
+
+# pt: Esvaziar o que está guardado?
+# tr: Saklananlar boşaltılsın mı?
+t-bc11e0f0 = Saklananlar boşaltılsın mı?
+
+# pt: Guardar o que eu ouço
+# tr: Dinlediklerimi sakla
+t-17421336 = Dinlediklerimi sakla
+
+# pt: Ida e volta até o PC
+# tr: PC'ye gidiş dönüş
+t-f8a98b67 = PC'ye gidiş dönüş
+
+# pt: Medidas
+# tr: Ölçümler
+t-9cb9bd9c = Ölçümler
+
+# pt: Medindo…
+# tr: Ölçülüyor…
+t-31acd889 = Ölçülüyor…
+
+# pt: Medir agora
+# tr: Şimdi ölç
+t-694fb982 = Şimdi ölç
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Mobil veride müzik en fazla 96 kbps ile gelir
+t-e3c57706 = Mobil veride müzik en fazla 96 kbps ile gelir
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: PC'deki Audiophile 2.0'dan eski ve koleksiyonu göndermiyor. PC'deki programı güncelleyin: o zamana kadar her şey eskisi gibi çalışır.
+t-aa31648a = PC'deki Audiophile 2.0'dan eski ve koleksiyonu göndermiyor. PC'deki programı güncelleyin: o zamana kadar her şey eskisi gibi çalışır.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC bu telefonun koleksiyonu dinlemesine izin vermiyor. PC'de Cihazlar'ı açın ve bu telefon için "Dinle"yi açın.
+t-b36a1bcf = PC bu telefonun koleksiyonu dinlemesine izin vermiyor. PC'de Cihazlar'ı açın ve bu telefon için "Dinle"yi açın.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PC açık, internete bağlı ve Audiophile açık olmalı.
+t-ec646a67 = PC açık, internete bağlı ve Audiophile açık olmalı.
+
+# pt: O arquivo do PC, sem mexer
+# tr: PC'deki dosya, değiştirilmeden
+t-9fb6f707 = PC'deki dosya, değiştirilmeden
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Telefon, aralarında kimse olmadan PC'yi evin dışından buldu.
+t-159c1774 = Telefon, aralarında kimse olmadan PC'yi evin dışından buldu.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Telefon ve PC aynı ağda. Müzik internete uğramadan doğrudan gelir.
+t-89c93576 = Telefon ve PC aynı ağda. Müzik internete uğramadan doğrudan gelir.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: PC'nin modemi her bağlantıda bağlantı noktasını değiştiriyor. Modemde UPnP'yi açmak genellikle bunu çözer.
+t-421e876f = PC'nin modemi her bağlantıda bağlantı noktasını değiştiriyor. Modemde UPnP'yi açmak genellikle bunu çözer.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: İki taraf da hâlâ doğrudan bir yol arıyor. Uygulama çalarken her dakika yeniden dener.
+t-5ff18676 = İki taraf da hâlâ doğrudan bir yol arıyor. Uygulama çalarken her dakika yeniden dener.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Açıldığından beri ağ üzerinden dinlendi
+t-6a45b4ca = Açıldığından beri ağ üzerinden dinlendi
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Açıldığından beri yüklenmek için duraklamalar
+t-a252865b = Açıldığından beri yüklenmek için duraklamalar
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Buradan PC'nin tüm koleksiyonunu dinlemek için PC ile eşleştirin.
+t-9a5389d7 = Buradan PC'nin tüm koleksiyonunu dinlemek için PC ile eşleştirin.
+
+# pt: Pelo relay
+# tr: Relay üzerinden
+t-cd5f4aa6 = Relay üzerinden
+
+# pt: Perto de {mb} MB por hora
+# tr: Saatte yaklaşık {mb} MB
+t-6385fde7 = Saatte yaklaşık { $mb } MB
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Telefon PC ile nasıl ve neden konuşuyor
+t-db8bdc0d = Telefon PC ile nasıl ve neden konuşuyor
+
+# pt: Porta aberta no roteador
+# tr: Modemde açık bağlantı noktası
+t-95fe9679 = Modemde açık bağlantı noktası
+
+# pt: Quedas retomadas sem parar a música
+# tr: Müzik durmadan kurtarılan kopmalar
+t-57fa2e76 = Müzik durmadan kurtarılan kopmalar
+
+# pt: Rede difícil de achar de fora
+# tr: Dışarıdan ulaşması zor ağ
+t-71eb4a87 = Dışarıdan ulaşması zor ağ
+
+# pt: Relay em uso
+# tr: Relay kullanımda
+t-143c00fd = Relay kullanımda
+
+# pt: Som em casa
+# tr: Evde ses
+t-90a15430 = Evde ses
+
+# pt: Som fora de casa
+# tr: Evin dışında ses
+t-1c344591 = Evin dışında ses
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Yalnızca ağ üzerinden dinlerken saklananlar. İndirilen müzikler ve sizinkiler telefonda kalır.
+t-4b15774e = Yalnızca ağ üzerinden dinlerken saklananlar. İndirilen müzikler ve sizinkiler telefonda kalır.
+
+# pt: Velocidade medida
+# tr: Ölçülen hız
+t-dbb29869 = Ölçülen hız
+
+# pt: Vendo o caminho…
+# tr: Yol kontrol ediliyor…
+t-ddb09d41 = Yol kontrol ediliyor…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} mobil ağda · {b} relay üzerinden
+t-49ff4396 = { $a } mobil ağda · { $b } relay üzerinden
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} ölçüme yanıt vermedi
+t-33f67cdb = { $nome } ölçüme yanıt vermedi
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Bu en üst düzeydir: ağ yetişemezse sonraki parça daha hafif gelir. Relay üzerinden müzik en fazla 96 kbps ile gelir.
+t-38591ad8 = Bu en üst düzeydir: ağ yetişemezse sonraki parça daha hafif gelir. Relay üzerinden müzik en fazla 96 kbps ile gelir.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Seçim PC'de de değişti. İkisini birleştirdim: uygulamadan önce kontrol edin.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Eğitim bu telefonu PC'ne bağlar ve ilk müziği getirir. Sonrası
 # tr: Eşleştirmenin diğer yolları
 t-580c8f81 = Eşleştirmenin diğer yolları
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: {pc} ile eşleştirildi.
 t-c06c71a5 = { $pc } ile eşleştirildi.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Kimliği kopyala
 # pt: De confiança
 # tr: Güvenilen
 t-4aef7c35 = Güvenilen
-
-# pt: Este celular
-# tr: Bu telefon
-t-46cdabbc = Bu telefon
 
 # pt: Histórico
 # tr: Geçmiş
@@ -3292,6 +3560,14 @@ t-28c1e3da = Last.fm'de erişim iptal edildi: yeniden giriş yapın
 # tr: belirteç artık geçerli değil: yenisini yapıştırın
 t-bf1cda3d = belirteç artık geçerli değil: yenisini yapıştırın
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: bu parça artık PC koleksiyonunda değil
+t-5ef1cd09 = bu parça artık PC koleksiyonunda değil
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: dosyaya PC'de erişilemiyor (disk bağlı mı?)
+t-be04580d = dosyaya PC'de erişilemiyor (disk bağlı mı?)
+
 # pt: Nada para desfazer
 # tr: Geri alınacak bir şey yok
 t-014be083 = Geri alınacak bir şey yok
@@ -3372,6 +3648,10 @@ t-e18b8486 = aktarım tamamlanmadı
 # tr: geçersiz kuyruk kimliği
 t-2f9a9a3a = geçersiz kuyruk kimliği
 
+# pt: a faixa mudou no PC
+# tr: parça PC'de değişti
+t-0ae54c7d = parça PC'de değişti
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: bilinmeyen cihaz: bilgisayarın QR koduyla eşleyin
 t-b3495956 = bilinmeyen cihaz: bilgisayarın QR koduyla eşleyin
@@ -3379,6 +3659,10 @@ t-b3495956 = bilinmeyen cihaz: bilgisayarın QR koduyla eşleyin
 # pt: arquivo fora do que vai para este aparelho
 # tr: dosya bu cihaza gidenlerin dışında
 t-3f376ee3 = dosya bu cihaza gidenlerin dışında
+
+# pt: capa não encontrada
+# tr: kapak bulunamadı
+t-c61879c0 = kapak bulunamadı
 
 # pt: chamadas demais; espere um pouco
 # tr: çok fazla çağrı; biraz bekleyin
@@ -3395,6 +3679,10 @@ t-a6d353fd = bu işlem ağ olmadan kuyruğa alınamaz
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: bu cihaz bilgisayarda iptal edildi; yeniden eşleyin
 t-3414131b = bu cihaz bilgisayarda iptal edildi; yeniden eşleyin
+
+# pt: faixas demais ao mesmo tempo
+# tr: aynı anda çok fazla parça
+t-58678732 = aynı anda çok fazla parça
 
 # pt: falta permitir este aparelho no PC
 # tr: bu cihaza bilgisayarda hâlâ izin verilmesi gerekiyor
@@ -3419,6 +3707,18 @@ t-a5c6c019 = eşleme kapalı
 # pt: pedido da fila com mais de 14 dias
 # tr: kuyruktaki istek 14 günden eski
 t-129e17df = kuyruktaki istek 14 günden eski
+
+# pt: posição depois do fim
+# tr: konum sondan sonra
+t-1142461e = konum sondan sonra
+
+# pt: sem catálogo aqui
+# tr: burada katalog yok
+t-e7fc83e1 = burada katalog yok
+
+# pt: sem streaming aqui
+# tr: burada streaming yok
+t-51f12150 = burada streaming yok
 
 # pt: só no próprio PC
 # tr: yalnızca bilgisayarın kendisinde
@@ -6180,6 +6480,10 @@ t-553277ce = { $nome } cihazına giden
 # pt: Ou digite o código · {a0}
 # tr: Veya kodu yazın · {a0}
 t-7e2947ba = Veya kodu yazın · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Koleksiyonu dinle
+t-394d0bab = Koleksiyonu dinle
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Eşleştirme ayarlarda (Ağ) reddedilmiş: QR'ı göstermek için "eşleştirmeyi kabul et"i açın.

@@ -218,9 +218,10 @@ impl Celular {
         pasta: &Path,
         remocao: impl Into<recepcao::Remocao>,
         alheios: &std::collections::HashMap<String, usize>,
+        livre: Option<u64>,
         progresso: &mut (impl FnMut(&Progresso) + ?Sized),
     ) -> Result<Relatorio, ErroRemoto> {
-        recepcao::sincronizar_reconhecendo(&self.cliente, pasta, remocao, alheios, progresso).await
+        recepcao::sincronizar_reconhecendo(&self.cliente, pasta, remocao, alheios, livre, progresso).await
     }
 
     /// A rede do aparelho mudou: veja [`Cliente::rede_mudou`].

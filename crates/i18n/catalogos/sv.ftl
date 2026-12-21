@@ -360,9 +360,21 @@ t-7f7c2630 = album { $n } av { $total }
 # tr: Det gick inte att spela den här låten ({e})
 t-5ff0ff05 = Det gick inte att spela den här låten ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: Datorn förbereder fortfarande det här spåret: hoppar så fort den kan
+t-832f61a9 = Datorn förbereder fortfarande det här spåret: hoppar så fort den kan
+
 # pt: Rádio de {v}
 # tr: {v}-radio
 t-6e80cf62 = { $v }-radio
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Ingen kontakt med datorn. Musiken fortsätter av sig själv när den är tillbaka.
+t-a9008f3b = Ingen kontakt med datorn. Musiken fortsätter av sig själv när den är tillbaka.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Ingen kontakt med datorn: hoppade till ett spår som finns i telefonen
+t-491c3632 = Ingen kontakt med datorn: hoppade till ett spår som finns i telefonen
 
 # pt: Sua seleção
 # tr: Ditt urval
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain album
 # tr: {titulo}-radio
 t-2c7258a1 = { $titulo }-radio
 
+# pt: Só no PC: toca pela rede
+# tr: Bara på datorn: spelas över nätverket
+t-3d9646e5 = Bara på datorn: spelas över nätverket
+
 # pt: Tirar todas das amadas
 # tr: Ta bort alla från älskade
 t-97e7ea1f = Ta bort alla från älskade
@@ -531,6 +547,10 @@ t-97e7ea1f = Ta bort alla från älskade
 # pt: Toca a seguir
 # tr: Spelas härnäst
 t-388933ae = Spelas härnäst
+
+# pt: Tocada
+# tr: Spelad
+t-4332d5db = Spelad
 
 # pt: Tocando da playlist
 # tr: Spelas från spellistan
@@ -567,6 +587,10 @@ t-7e07241f = Öppna spelaren
 # pt: Adicionar a uma playlist
 # tr: Lägg till i en spellista
 t-c7991823 = Lägg till i en spellista
+
+# pt: Esperando o PC…
+# tr: Väntar på datorn…
+t-43d7eed4 = Väntar på datorn…
 
 # pt: Tirar das amadas
 # tr: Ta bort från älskade
@@ -615,6 +639,10 @@ t-6f996cc5 = Tillagda
 # pt: Alfabética
 # tr: Alfabetisk
 t-6e933dea = Alfabetisk
+
+# pt: Baixadas
+# tr: Nedladdade
+t-e7aa9778 = Nedladdade
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Skapa en och lägg till låtar från åtgärdsarket
@@ -728,6 +756,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Älskad
 t-9d660d75 = Älskad
 
+# pt: Baixada neste celular
+# tr: Nedladdad i den här telefonen
+t-f0c36954 = Nedladdad i den här telefonen
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Fler åtgärder
 # pt: Selecionada
 # tr: Vald
 t-ba7471e1 = Vald
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Ingen kontakt med datorn: det här spåret finns inte i telefonen
+t-82d2b87f = Ingen kontakt med datorn: det här spåret finns inte i telefonen
+
+# pt: Só no PC, e ele não responde
+# tr: Bara på datorn, och den svarar inte
+t-0d914dac = Bara på datorn, och den svarar inte
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC:en får låten med originalets frekvens och bitdjup, utan mixning eller förstärkning. Gäller från nästa gång appen öppnas.
@@ -803,6 +843,10 @@ t-bef3eebc = Utesluter ringsignaler, alarm, inspelningar och ljudböcker
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Efter 3 sekunder startar ”föregående” om låten
 t-7778783a = Efter 3 sekunder startar ”föregående” om låten
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Hemma: {a} · borta: {b}
+t-cc55f011 = Hemma: { $a } · borta: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statistik tillsammans med datorn
@@ -911,6 +955,10 @@ t-964caa46 = Det som finns i dem hålls utanför samlingen
 # pt: Os padrões ( ; / feat. & )
 # tr: Standardvärdena ( ; / feat. & )
 t-88479987 = Standardvärdena ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Lyssna på datorns samling
+t-3d1f04a9 = Lyssna på datorns samling
 
 # pt: PC e sincronização
 # tr: Dator och synk
@@ -1392,9 +1440,237 @@ t-002be3b1 = Upprepa kön
 # tr: Din kö
 t-e013fe96 = Din kö
 
+# pt: do PC
+# tr: från datorn
+t-a2911265 = från datorn
+
+# pt: do PC, direto
+# tr: från datorn, direkt
+t-924b155a = från datorn, direkt
+
+# pt: do PC, em casa
+# tr: från datorn, hemma
+t-3f2d8891 = från datorn, hemma
+
+# pt: do PC, pelo relay
+# tr: från datorn, via reläservern
+t-5b77d39a = från datorn, via reläservern
+
+# pt: guardada no celular
+# tr: sparad i telefonen
+t-8cba5d03 = sparad i telefonen
+
 # pt: sincronizada · {origem}
 # tr: synkad · {origem}
 t-b7fb14c6 = synkad · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Musiken går krypterad via en hjälpserver, med upp till 96 kbps. Massnedladdningar väntar på den direkta vägen.
+t-ebf62060 = Musiken går krypterad via en hjälpserver, med upp till 96 kbps. Massnedladdningar väntar på den direkta vägen.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Mobiloperatören och datorns internetleverantör delar samma adress mellan många kunder (CGNAT), så ingen av dem hittar den andra.
+t-2e34a0d9 = Mobiloperatören och datorns internetleverantör delar samma adress mellan många kunder (CGNAT), så ingen av dem hittar den andra.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Mobiloperatören byter port vid varje anslutning. På Wi-Fi fungerar det oftast direkt.
+t-b4c4efd9 = Mobiloperatören byter port vid varje anslutning. På Wi-Fi fungerar det oftast direkt.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Datorns nätverk blockerar den direkta anslutningen (UDP). Kontrollera brandväggen på datorn och routern.
+t-0a34e1b1 = Datorns nätverk blockerar den direkta anslutningen (UDP). Kontrollera brandväggen på datorn och routern.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Nätverket telefonen är på blockerar den direkta anslutningen (UDP). Det är vanligt på Wi-Fi på jobbet, i skolan och på hotell.
+t-217fd2ed = Nätverket telefonen är på blockerar den direkta anslutningen (UDP). Det är vanligt på Wi-Fi på jobbet, i skolan och på hotell.
+
+# pt: Ainda não se sabe
+# tr: Inte känt ännu
+t-c9b5a2ac = Inte känt ännu
+
+# pt: As músicas baixadas ficam
+# tr: Nedladdad musik stannar kvar
+t-00e7b21d = Nedladdad musik stannar kvar
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Upp till {gb} GB; {usado} används. Det som är sparat spelas utan datorn
+t-d09d3293 = Upp till { $gb } GB; { $usado } används. Det som är sparat spelas utan datorn
+
+# pt: Conexão direta liberada (UDP)
+# tr: Direkt anslutning tillåten (UDP)
+t-1970f300 = Direkt anslutning tillåten (UDP)
+
+# pt: Dados neste mês
+# tr: Data den här månaden
+t-03b45814 = Data den här månaden
+
+# pt: Diagnóstico da conexão
+# tr: Anslutningsdiagnostik
+t-752d2b13 = Anslutningsdiagnostik
+
+# pt: Direto pela internet
+# tr: Direkt över internet
+t-9a1035d7 = Direkt över internet
+
+# pt: Economia de dados
+# tr: Datasparläge
+t-35e4797a = Datasparläge
+
+# pt: Em casa
+# tr: Hemma
+t-1b48b3ad = Hemma
+
+# pt: Espera até a última faixa começar
+# tr: Vänta tills sista spåret har börjat
+t-d75d443f = Vänta tills sista spåret har börjat
+
+# pt: Este celular
+# tr: Den här mobilen
+t-46cdabbc = Den här mobilen
+
+# pt: Esvaziado
+# tr: Tömd
+t-e50b7281 = Tömd
+
+# pt: Esvaziar o que está guardado
+# tr: Töm det som är sparat
+t-60d2f16f = Töm det som är sparat
+
+# pt: Esvaziar o que está guardado?
+# tr: Tömma det som är sparat?
+t-bc11e0f0 = Tömma det som är sparat?
+
+# pt: Guardar o que eu ouço
+# tr: Spara det jag lyssnar på
+t-17421336 = Spara det jag lyssnar på
+
+# pt: Ida e volta até o PC
+# tr: Tur och retur till datorn
+t-f8a98b67 = Tur och retur till datorn
+
+# pt: Medidas
+# tr: Mätningar
+t-9cb9bd9c = Mätningar
+
+# pt: Medindo…
+# tr: Mäter…
+t-31acd889 = Mäter…
+
+# pt: Medir agora
+# tr: Mät nu
+t-694fb982 = Mät nu
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: På mobildata kommer musiken med upp till 96 kbps
+t-e3c57706 = På mobildata kommer musiken med upp till 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile på datorn är äldre än 2.0 och skickar inte samlingen. Uppdatera programmet på datorn: tills dess fungerar allt som förut.
+t-aa31648a = Audiophile på datorn är äldre än 2.0 och skickar inte samlingen. Uppdatera programmet på datorn: tills dess fungerar allt som förut.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: Datorn tillåter inte att den här telefonen lyssnar på samlingen. Öppna Enheter på datorn och slå på "Lyssna" för den.
+t-b36a1bcf = Datorn tillåter inte att den här telefonen lyssnar på samlingen. Öppna Enheter på datorn och slå på "Lyssna" för den.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: Datorn måste vara på, ansluten till internet och ha Audiophile öppet.
+t-ec646a67 = Datorn måste vara på, ansluten till internet och ha Audiophile öppet.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Datorns fil, orörd
+t-9fb6f707 = Datorns fil, orörd
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Telefonen hittade datorn utifrån, utan någon mellanhand.
+t-159c1774 = Telefonen hittade datorn utifrån, utan någon mellanhand.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Telefonen och datorn är på samma nätverk. Musiken kommer direkt, utan att gå via internet.
+t-89c93576 = Telefonen och datorn är på samma nätverk. Musiken kommer direkt, utan att gå via internet.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Datorns router byter port vid varje anslutning. Att slå på UPnP på den brukar lösa det.
+t-421e876f = Datorns router byter port vid varje anslutning. Att slå på UPnP på den brukar lösa det.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Båda sidor letar fortfarande efter en direkt väg. Appen försöker igen varje minut medan något spelas.
+t-5ff18676 = Båda sidor letar fortfarande efter en direkt väg. Appen försöker igen varje minut medan något spelas.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Lyssnat via nätverket sedan öppningen
+t-6a45b4ca = Lyssnat via nätverket sedan öppningen
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Pauser för laddning sedan öppningen
+t-a252865b = Pauser för laddning sedan öppningen
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Para ihop med datorn för att lyssna på hela dess samling härifrån.
+t-9a5389d7 = Para ihop med datorn för att lyssna på hela dess samling härifrån.
+
+# pt: Pelo relay
+# tr: Via reläservern
+t-cd5f4aa6 = Via reläservern
+
+# pt: Perto de {mb} MB por hora
+# tr: Ungefär {mb} MB per timme
+t-6385fde7 = Ungefär { $mb } MB per timme
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Hur telefonen pratar med datorn, och varför
+t-db8bdc0d = Hur telefonen pratar med datorn, och varför
+
+# pt: Porta aberta no roteador
+# tr: Port öppen på routern
+t-95fe9679 = Port öppen på routern
+
+# pt: Quedas retomadas sem parar a música
+# tr: Avbrott återhämtade utan att musiken stannar
+t-57fa2e76 = Avbrott återhämtade utan att musiken stannar
+
+# pt: Rede difícil de achar de fora
+# tr: Nätverket svårt att nå utifrån
+t-71eb4a87 = Nätverket svårt att nå utifrån
+
+# pt: Relay em uso
+# tr: Reläservern används
+t-143c00fd = Reläservern används
+
+# pt: Som em casa
+# tr: Ljud hemma
+t-90a15430 = Ljud hemma
+
+# pt: Som fora de casa
+# tr: Ljud borta
+t-1c344591 = Ljud borta
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Bara det som sparades när du lyssnade via nätverket. Nedladdad musik och dina egna filer stannar i telefonen.
+t-4b15774e = Bara det som sparades när du lyssnade via nätverket. Nedladdad musik och dina egna filer stannar i telefonen.
+
+# pt: Velocidade medida
+# tr: Uppmätt hastighet
+t-dbb29869 = Uppmätt hastighet
+
+# pt: Vendo o caminho…
+# tr: Kollar vägen…
+t-ddb09d41 = Kollar vägen…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} på mobildata · {b} via reläservern
+t-49ff4396 = { $a } på mobildata · { $b } via reläservern
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} svarade inte på mätningen
+t-33f67cdb = { $nome } svarade inte på mätningen
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Det här är maximum: om nätverket inte hänger med blir nästa spår lättare. Via reläservern går musiken upp till 96 kbps.
+t-38591ad8 = Det här är maximum: om nätverket inte hänger med blir nästa spår lättare. Via reläservern går musiken upp till 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Valet ändrades också på PC:n. Jag slog ihop båda: kontrollera innan du tillämpar.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Guiden kopplar den här telefonen till din dator och hämtar hem de
 # tr: Andra sätt att para ihop
 t-580c8f81 = Andra sätt att para ihop
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Ihopparad med {pc}.
 t-c06c71a5 = Ihopparad med { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = Kopiera ID
 # pt: De confiança
 # tr: Betrodd
 t-4aef7c35 = Betrodd
-
-# pt: Este celular
-# tr: Den här mobilen
-t-46cdabbc = Den här mobilen
 
 # pt: Histórico
 # tr: Historik
@@ -3292,6 +3560,14 @@ t-28c1e3da = åtkomsten återkallades på Last.fm: logga in igen
 # tr: token gäller inte längre: klistra in en ny
 t-bf1cda3d = token gäller inte längre: klistra in en ny
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: det här spåret finns inte längre i datorns samling
+t-5ef1cd09 = det här spåret finns inte längre i datorns samling
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: filen går inte att nå på datorn (är disken ansluten?)
+t-be04580d = filen går inte att nå på datorn (är disken ansluten?)
+
 # pt: Nada para desfazer
 # tr: Inget att ångra
 t-014be083 = Inget att ångra
@@ -3372,6 +3648,10 @@ t-e18b8486 = överföringen är ofullständig
 # tr: ogiltigt kö-ID
 t-2f9a9a3a = ogiltigt kö-ID
 
+# pt: a faixa mudou no PC
+# tr: spåret har ändrats på datorn
+t-0ae54c7d = spåret har ändrats på datorn
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: okänd enhet: parkoppla med datorns QR-kod
 t-b3495956 = okänd enhet: parkoppla med datorns QR-kod
@@ -3379,6 +3659,10 @@ t-b3495956 = okänd enhet: parkoppla med datorns QR-kod
 # pt: arquivo fora do que vai para este aparelho
 # tr: filen hör inte till det som går till den här enheten
 t-3f376ee3 = filen hör inte till det som går till den här enheten
+
+# pt: capa não encontrada
+# tr: omslag hittades inte
+t-c61879c0 = omslag hittades inte
 
 # pt: chamadas demais; espere um pouco
 # tr: för många anrop; vänta en stund
@@ -3395,6 +3679,10 @@ t-a6d353fd = den här åtgärden kan inte köas utan nätverk
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: den här enheten har återkallats på datorn; parkoppla igen
 t-3414131b = den här enheten har återkallats på datorn; parkoppla igen
+
+# pt: faixas demais ao mesmo tempo
+# tr: för många spår samtidigt
+t-58678732 = för många spår samtidigt
 
 # pt: falta permitir este aparelho no PC
 # tr: den här enheten måste fortfarande tillåtas på datorn
@@ -3419,6 +3707,18 @@ t-a5c6c019 = parkoppling avstängd
 # pt: pedido da fila com mais de 14 dias
 # tr: köad begäran äldre än 14 dagar
 t-129e17df = köad begäran äldre än 14 dagar
+
+# pt: posição depois do fim
+# tr: position efter slutet
+t-1142461e = position efter slutet
+
+# pt: sem catálogo aqui
+# tr: ingen katalog här
+t-e7fc83e1 = ingen katalog här
+
+# pt: sem streaming aqui
+# tr: ingen streaming här
+t-51f12150 = ingen streaming här
 
 # pt: só no próprio PC
 # tr: bara på själva datorn
@@ -6180,6 +6480,10 @@ t-553277ce = Vad som skickas till { $nome }
 # pt: Ou digite o código · {a0}
 # tr: Eller skriv koden · {a0}
 t-7e2947ba = Eller skriv koden · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Lyssna på samlingen
+t-394d0bab = Lyssna på samlingen
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Ihopparning nekas i inställningarna (Nätverk): slå på "godta ihopparning" för att visa QR-koden.

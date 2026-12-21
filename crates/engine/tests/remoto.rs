@@ -587,6 +587,7 @@ fn celular_escolhe_musicas_uma_a_uma() {
                 ap.chamar(Operacao::PreviaSelecao {
                     selecao: $s,
                     base: Some($b),
+                    livre: None,
                 })
                 .await
                 .unwrap()

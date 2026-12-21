@@ -360,9 +360,21 @@ t-7f7c2630 = الألبوم { $n } من { $total }
 # tr: تعذّر تشغيل هذه الأغنية ({e})
 t-5ff0ff05 = تعذّر تشغيل هذه الأغنية ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: الكمبيوتر ما زال يجهّز هذا المقطع: سينتقل بمجرد أن يستطيع
+t-832f61a9 = الكمبيوتر ما زال يجهّز هذا المقطع: سينتقل بمجرد أن يستطيع
+
 # pt: Rádio de {v}
 # tr: راديو {v}
 t-6e80cf62 = راديو { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: لا يوجد اتصال بالكمبيوتر. ستستمر الموسيقى تلقائيًا عند عودته.
+t-a9008f3b = لا يوجد اتصال بالكمبيوتر. ستستمر الموسيقى تلقائيًا عند عودته.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: لا يوجد اتصال بالكمبيوتر: انتقلت إلى مقطع موجود على هذا الهاتف
+t-491c3632 = لا يوجد اتصال بالكمبيوتر: انتقلت إلى مقطع موجود على هذا الهاتف
 
 # pt: Sua seleção
 # tr: اختيارك
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain للألبوم
 # tr: راديو {titulo}
 t-2c7258a1 = راديو { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: على الكمبيوتر فقط: يُشغَّل عبر الشبكة
+t-3d9646e5 = على الكمبيوتر فقط: يُشغَّل عبر الشبكة
+
 # pt: Tirar todas das amadas
 # tr: إزالة الكل من المفضلة
 t-97e7ea1f = إزالة الكل من المفضلة
@@ -531,6 +547,10 @@ t-97e7ea1f = إزالة الكل من المفضلة
 # pt: Toca a seguir
 # tr: يُشغَّل تاليًا
 t-388933ae = يُشغَّل تاليًا
+
+# pt: Tocada
+# tr: تم التشغيل
+t-4332d5db = تم التشغيل
 
 # pt: Tocando da playlist
 # tr: التشغيل من قائمة التشغيل
@@ -567,6 +587,10 @@ t-7e07241f = فتح المشغّل
 # pt: Adicionar a uma playlist
 # tr: إضافة إلى قائمة تشغيل
 t-c7991823 = إضافة إلى قائمة تشغيل
+
+# pt: Esperando o PC…
+# tr: في انتظار الكمبيوتر…
+t-43d7eed4 = في انتظار الكمبيوتر…
 
 # pt: Tirar das amadas
 # tr: إزالة من المفضلة
@@ -615,6 +639,10 @@ t-6f996cc5 = المضافة
 # pt: Alfabética
 # tr: أبجدي
 t-6e933dea = أبجدي
+
+# pt: Baixadas
+# tr: تم التنزيل
+t-e7aa9778 = تم التنزيل
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: أنشئ واحدة وأضف أغاني من ورقة الإجراءات
@@ -728,6 +756,10 @@ t-bda1e2a4 = ألبوم · { $v }
 # tr: مفضلة
 t-9d660d75 = مفضلة
 
+# pt: Baixada neste celular
+# tr: تم التنزيل على هذا الهاتف
+t-f0c36954 = تم التنزيل على هذا الهاتف
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = المزيد من الإجراءات
 # pt: Selecionada
 # tr: محدد
 t-ba7471e1 = محدد
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: لا يوجد اتصال بالكمبيوتر: هذا المقطع غير موجود على الهاتف
+t-82d2b87f = لا يوجد اتصال بالكمبيوتر: هذا المقطع غير موجود على الهاتف
+
+# pt: Só no PC, e ele não responde
+# tr: على الكمبيوتر فقط، وهو لا يستجيب
+t-0d914dac = على الكمبيوتر فقط، وهو لا يستجيب
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: يتلقى DAC الأغنية بمعدلها وعمق بتاتها الأصليين، دون مزج أو تضخيم. يسري عند فتح التطبيق في المرة القادمة.
@@ -803,6 +843,10 @@ t-bef3eebc = يستبعد النغمات والمنبهات والتسجيلات
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: بعد 3 ثوانٍ، يعيد «السابق» تشغيل الأغنية من بدايتها
 t-7778783a = بعد 3 ثوانٍ، يعيد «السابق» تشغيل الأغنية من بدايتها
+
+# pt: Em casa: {a} · fora: {b}
+# tr: في المنزل: {a} · خارجه: {b}
+t-cc55f011 = في المنزل: { $a } · خارجه: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: إحصاءات مشتركة مع الحاسوب
@@ -911,6 +955,10 @@ t-964caa46 = ما بداخلها يبقى خارج المجموعة
 # pt: Os padrões ( ; / feat. & )
 # tr: الافتراضية ( ; / feat. & )
 t-88479987 = الافتراضية ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: استمع إلى مجموعة الكمبيوتر
+t-3d1f04a9 = استمع إلى مجموعة الكمبيوتر
 
 # pt: PC e sincronização
 # tr: الحاسوب والمزامنة
@@ -1392,9 +1440,237 @@ t-002be3b1 = تكرار قائمة الانتظار
 # tr: قائمة انتظارك
 t-e013fe96 = قائمة انتظارك
 
+# pt: do PC
+# tr: من الكمبيوتر
+t-a2911265 = من الكمبيوتر
+
+# pt: do PC, direto
+# tr: من الكمبيوتر، مباشرةً
+t-924b155a = من الكمبيوتر، مباشرةً
+
+# pt: do PC, em casa
+# tr: من الكمبيوتر، في المنزل
+t-3f2d8891 = من الكمبيوتر، في المنزل
+
+# pt: do PC, pelo relay
+# tr: من الكمبيوتر، عبر الـ relay
+t-5b77d39a = من الكمبيوتر، عبر الـ relay
+
+# pt: guardada no celular
+# tr: محفوظ على الهاتف
+t-8cba5d03 = محفوظ على الهاتف
+
 # pt: sincronizada · {origem}
 # tr: متزامنة · {origem}
 t-b7fb14c6 = متزامنة · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: تمر الموسيقى مشفّرةً عبر خادم مساعد، بسرعة تصل إلى 96 kbps. التنزيلات الكبيرة تنتظر الاتصال المباشر.
+t-ebf62060 = تمر الموسيقى مشفّرةً عبر خادم مساعد، بسرعة تصل إلى 96 kbps. التنزيلات الكبيرة تنتظر الاتصال المباشر.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: مزوّد خدمة الهاتف ومزوّد إنترنت الكمبيوتر يتشاركان العنوان نفسه بين عملاء كثيرين (CGNAT)، فلا يجد أحدهما الآخر.
+t-2e34a0d9 = مزوّد خدمة الهاتف ومزوّد إنترنت الكمبيوتر يتشاركان العنوان نفسه بين عملاء كثيرين (CGNAT)، فلا يجد أحدهما الآخر.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: مزوّد خدمة الهاتف يغيّر المنفذ مع كل اتصال. على Wi-Fi يعمل عادةً بشكل مباشر.
+t-b4c4efd9 = مزوّد خدمة الهاتف يغيّر المنفذ مع كل اتصال. على Wi-Fi يعمل عادةً بشكل مباشر.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: شبكة الكمبيوتر تحجب الاتصال المباشر (UDP). تحقق من جدار الحماية على الكمبيوتر والموجّه.
+t-0a34e1b1 = شبكة الكمبيوتر تحجب الاتصال المباشر (UDP). تحقق من جدار الحماية على الكمبيوتر والموجّه.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: الشبكة التي يتصل بها الهاتف تحجب الاتصال المباشر (UDP). هذا شائع في شبكات Wi-Fi للمكاتب والمدارس والفنادق.
+t-217fd2ed = الشبكة التي يتصل بها الهاتف تحجب الاتصال المباشر (UDP). هذا شائع في شبكات Wi-Fi للمكاتب والمدارس والفنادق.
+
+# pt: Ainda não se sabe
+# tr: غير معروف بعد
+t-c9b5a2ac = غير معروف بعد
+
+# pt: As músicas baixadas ficam
+# tr: تبقى الموسيقى المنزَّلة
+t-00e7b21d = تبقى الموسيقى المنزَّلة
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: حتى {gb} GB؛ المستخدم منها {usado}. ما هو محفوظ يُشغَّل بدون الكمبيوتر
+t-d09d3293 = حتى { $gb } GB؛ المستخدم منها { $usado }. ما هو محفوظ يُشغَّل بدون الكمبيوتر
+
+# pt: Conexão direta liberada (UDP)
+# tr: الاتصال المباشر مسموح (UDP)
+t-1970f300 = الاتصال المباشر مسموح (UDP)
+
+# pt: Dados neste mês
+# tr: البيانات هذا الشهر
+t-03b45814 = البيانات هذا الشهر
+
+# pt: Diagnóstico da conexão
+# tr: تشخيص الاتصال
+t-752d2b13 = تشخيص الاتصال
+
+# pt: Direto pela internet
+# tr: مباشرةً عبر الإنترنت
+t-9a1035d7 = مباشرةً عبر الإنترنت
+
+# pt: Economia de dados
+# tr: توفير البيانات
+t-35e4797a = توفير البيانات
+
+# pt: Em casa
+# tr: في المنزل
+t-1b48b3ad = في المنزل
+
+# pt: Espera até a última faixa começar
+# tr: انتظر حتى يبدأ المقطع الأخير
+t-d75d443f = انتظر حتى يبدأ المقطع الأخير
+
+# pt: Este celular
+# tr: هذا الهاتف
+t-46cdabbc = هذا الهاتف
+
+# pt: Esvaziado
+# tr: تم الإفراغ
+t-e50b7281 = تم الإفراغ
+
+# pt: Esvaziar o que está guardado
+# tr: إفراغ المحفوظ
+t-60d2f16f = إفراغ المحفوظ
+
+# pt: Esvaziar o que está guardado?
+# tr: هل تريد إفراغ المحفوظ؟
+t-bc11e0f0 = هل تريد إفراغ المحفوظ؟
+
+# pt: Guardar o que eu ouço
+# tr: احفظ ما أستمع إليه
+t-17421336 = احفظ ما أستمع إليه
+
+# pt: Ida e volta até o PC
+# tr: ذهاب وإياب إلى الكمبيوتر
+t-f8a98b67 = ذهاب وإياب إلى الكمبيوتر
+
+# pt: Medidas
+# tr: القياسات
+t-9cb9bd9c = القياسات
+
+# pt: Medindo…
+# tr: جارٍ القياس…
+t-31acd889 = جارٍ القياس…
+
+# pt: Medir agora
+# tr: قِس الآن
+t-694fb982 = قِس الآن
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: على بيانات الهاتف، تصل الموسيقى بسرعة تصل إلى 96 kbps
+t-e3c57706 = على بيانات الهاتف، تصل الموسيقى بسرعة تصل إلى 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: نسخة Audiophile على الكمبيوتر أقدم من 2.0 ولا ترسل المجموعة. حدّث البرنامج على الكمبيوتر: حتى ذلك الحين، كل شيء يعمل كما كان.
+t-aa31648a = نسخة Audiophile على الكمبيوتر أقدم من 2.0 ولا ترسل المجموعة. حدّث البرنامج على الكمبيوتر: حتى ذلك الحين، كل شيء يعمل كما كان.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: الكمبيوتر لا يسمح لهذا الهاتف بالاستماع إلى المجموعة. على الكمبيوتر، افتح الأجهزة وفعّل "استماع" لهذا الهاتف.
+t-b36a1bcf = الكمبيوتر لا يسمح لهذا الهاتف بالاستماع إلى المجموعة. على الكمبيوتر، افتح الأجهزة وفعّل "استماع" لهذا الهاتف.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: يجب أن يكون الكمبيوتر مشغّلًا ومتصلًا بالإنترنت وتطبيق Audiophile مفتوحًا.
+t-ec646a67 = يجب أن يكون الكمبيوتر مشغّلًا ومتصلًا بالإنترنت وتطبيق Audiophile مفتوحًا.
+
+# pt: O arquivo do PC, sem mexer
+# tr: ملف الكمبيوتر، دون تعديل
+t-9fb6f707 = ملف الكمبيوتر، دون تعديل
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: وجد الهاتف الكمبيوتر من خارج المنزل، دون أي وسيط.
+t-159c1774 = وجد الهاتف الكمبيوتر من خارج المنزل، دون أي وسيط.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: الهاتف والكمبيوتر على الشبكة نفسها. تصل الموسيقى مباشرةً دون المرور عبر الإنترنت.
+t-89c93576 = الهاتف والكمبيوتر على الشبكة نفسها. تصل الموسيقى مباشرةً دون المرور عبر الإنترنت.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: موجّه الكمبيوتر يغيّر المنفذ مع كل اتصال. تفعيل UPnP فيه يحل ذلك غالبًا.
+t-421e876f = موجّه الكمبيوتر يغيّر المنفذ مع كل اتصال. تفعيل UPnP فيه يحل ذلك غالبًا.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: ما زال الطرفان يبحثان عن مسار مباشر. يحاول التطبيق مرة أخرى كل دقيقة أثناء التشغيل.
+t-5ff18676 = ما زال الطرفان يبحثان عن مسار مباشر. يحاول التطبيق مرة أخرى كل دقيقة أثناء التشغيل.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: استُمع عبر الشبكة منذ الفتح
+t-6a45b4ca = استُمع عبر الشبكة منذ الفتح
+
+# pt: PC
+# tr: الكمبيوتر
+t-2e000424 = الكمبيوتر
+
+# pt: Paradas para carregar, desde que abriu
+# tr: توقفات للتحميل منذ الفتح
+t-a252865b = توقفات للتحميل منذ الفتح
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: قم بالاقتران مع الكمبيوتر للاستماع إلى مجموعته كاملة من هنا.
+t-9a5389d7 = قم بالاقتران مع الكمبيوتر للاستماع إلى مجموعته كاملة من هنا.
+
+# pt: Pelo relay
+# tr: عبر الـ relay
+t-cd5f4aa6 = عبر الـ relay
+
+# pt: Perto de {mb} MB por hora
+# tr: نحو {mb} MB في الساعة
+t-6385fde7 = نحو { $mb } MB في الساعة
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: كيف يتحدث الهاتف مع الكمبيوتر، ولماذا
+t-db8bdc0d = كيف يتحدث الهاتف مع الكمبيوتر، ولماذا
+
+# pt: Porta aberta no roteador
+# tr: منفذ مفتوح على الموجّه
+t-95fe9679 = منفذ مفتوح على الموجّه
+
+# pt: Quedas retomadas sem parar a música
+# tr: انقطاعات استُعيدت دون إيقاف الموسيقى
+t-57fa2e76 = انقطاعات استُعيدت دون إيقاف الموسيقى
+
+# pt: Rede difícil de achar de fora
+# tr: شبكة يصعب الوصول إليها من الخارج
+t-71eb4a87 = شبكة يصعب الوصول إليها من الخارج
+
+# pt: Relay em uso
+# tr: الـ relay قيد الاستخدام
+t-143c00fd = الـ relay قيد الاستخدام
+
+# pt: Som em casa
+# tr: الصوت في المنزل
+t-90a15430 = الصوت في المنزل
+
+# pt: Som fora de casa
+# tr: الصوت خارج المنزل
+t-1c344591 = الصوت خارج المنزل
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: فقط ما حُفظ أثناء الاستماع عبر الشبكة. تبقى الموسيقى المنزَّلة وموسيقاك على الهاتف.
+t-4b15774e = فقط ما حُفظ أثناء الاستماع عبر الشبكة. تبقى الموسيقى المنزَّلة وموسيقاك على الهاتف.
+
+# pt: Velocidade medida
+# tr: السرعة المقاسة
+t-dbb29869 = السرعة المقاسة
+
+# pt: Vendo o caminho…
+# tr: جارٍ فحص المسار…
+t-ddb09d41 = جارٍ فحص المسار…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} على بيانات الهاتف · {b} عبر الـ relay
+t-49ff4396 = { $a } على بيانات الهاتف · { $b } عبر الـ relay
+
+# pt: {nome} não respondeu à medida
+# tr: لم يرد {nome} على القياس
+t-33f67cdb = لم يرد { $nome } على القياس
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: هذا هو الحد الأقصى: إذا لم تستطع الشبكة اللحاق، يأتي المقطع التالي أخف. عبر الـ relay، تصل الموسيقى بسرعة تصل إلى 96 kbps.
+t-38591ad8 = هذا هو الحد الأقصى: إذا لم تستطع الشبكة اللحاق، يأتي المقطع التالي أخف. عبر الـ relay، تصل الموسيقى بسرعة تصل إلى 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: تغيّر الاختيار أيضًا على الكمبيوتر. دمجت الاثنين: راجعه قبل التطبيق.
@@ -1860,10 +2136,6 @@ t-f8033c0c = يوصّل الدليل التعليمي هذا الهاتف بال
 # tr: طرق أخرى للإقران
 t-580c8f81 = طرق أخرى للإقران
 
-# pt: PC
-# tr: الكمبيوتر
-t-2e000424 = الكمبيوتر
-
 # pt: Pareado com {pc}.
 # tr: مقترن بـ {pc}.
 t-c06c71a5 = مقترن بـ { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = نسخ المعرّف
 # pt: De confiança
 # tr: موثوق
 t-4aef7c35 = موثوق
-
-# pt: Este celular
-# tr: هذا الهاتف
-t-46cdabbc = هذا الهاتف
 
 # pt: Histórico
 # tr: السجل
@@ -3292,6 +3560,14 @@ t-28c1e3da = أُلغي الوصول في Last.fm: سجّل الدخول مجد�
 # tr: لم يعد الرمز صالحًا: الصق رمزًا جديدًا
 t-bf1cda3d = لم يعد الرمز صالحًا: الصق رمزًا جديدًا
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: هذا المقطع لم يعد في مجموعة الكمبيوتر
+t-5ef1cd09 = هذا المقطع لم يعد في مجموعة الكمبيوتر
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: الملف غير متاح على الكمبيوتر (هل القرص متصل؟)
+t-be04580d = الملف غير متاح على الكمبيوتر (هل القرص متصل؟)
+
 # pt: Nada para desfazer
 # tr: لا شيء للتراجع عنه
 t-014be083 = لا شيء للتراجع عنه
@@ -3372,6 +3648,10 @@ t-e18b8486 = النقل غير مكتمل
 # tr: معرّف الطابور غير صالح
 t-2f9a9a3a = معرّف الطابور غير صالح
 
+# pt: a faixa mudou no PC
+# tr: تغيّر المقطع على الكمبيوتر
+t-0ae54c7d = تغيّر المقطع على الكمبيوتر
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: جهاز غير معروف: اقترن عبر رمز QR في الحاسوب
 t-b3495956 = جهاز غير معروف: اقترن عبر رمز QR في الحاسوب
@@ -3379,6 +3659,10 @@ t-b3495956 = جهاز غير معروف: اقترن عبر رمز QR في الح
 # pt: arquivo fora do que vai para este aparelho
 # tr: ملف خارج ما يذهب إلى هذا الجهاز
 t-3f376ee3 = ملف خارج ما يذهب إلى هذا الجهاز
+
+# pt: capa não encontrada
+# tr: لم يُعثر على الغلاف
+t-c61879c0 = لم يُعثر على الغلاف
 
 # pt: chamadas demais; espere um pouco
 # tr: طلبات كثيرة جدًا؛ انتظر قليلًا
@@ -3395,6 +3679,10 @@ t-a6d353fd = لا يمكن وضع هذه العملية في الطابور دو
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: أُلغي هذا الجهاز على الحاسوب؛ اقترن من جديد
 t-3414131b = أُلغي هذا الجهاز على الحاسوب؛ اقترن من جديد
+
+# pt: faixas demais ao mesmo tempo
+# tr: مقاطع كثيرة جدًا في الوقت نفسه
+t-58678732 = مقاطع كثيرة جدًا في الوقت نفسه
 
 # pt: falta permitir este aparelho no PC
 # tr: ما زال يجب السماح لهذا الجهاز على الحاسوب
@@ -3419,6 +3707,18 @@ t-a5c6c019 = الاقتران متوقف
 # pt: pedido da fila com mais de 14 dias
 # tr: طلب في الطابور أقدم من 14 يومًا
 t-129e17df = طلب في الطابور أقدم من 14 يومًا
+
+# pt: posição depois do fim
+# tr: الموضع بعد النهاية
+t-1142461e = الموضع بعد النهاية
+
+# pt: sem catálogo aqui
+# tr: لا يوجد كتالوج هنا
+t-e7fc83e1 = لا يوجد كتالوج هنا
+
+# pt: sem streaming aqui
+# tr: لا يوجد بث هنا
+t-51f12150 = لا يوجد بث هنا
 
 # pt: só no próprio PC
 # tr: على الحاسوب نفسه فقط
@@ -6180,6 +6480,10 @@ t-553277ce = ما يُرسل إلى { $nome }
 # pt: Ou digite o código · {a0}
 # tr: أو اكتب الرمز · {a0}
 t-7e2947ba = أو اكتب الرمز · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: استمع إلى المجموعة
+t-394d0bab = استمع إلى المجموعة
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: الإقران مرفوض في الإعدادات (الشبكة): فعّل «قبول الإقران» لإظهار رمز QR.

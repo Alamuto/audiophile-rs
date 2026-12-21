@@ -360,9 +360,21 @@ t-7f7c2630 = albûm { $n } ji { $total }
 # tr: Ev stran nehat lêdan ({e})
 t-5ff0ff05 = Ev stran nehat lêdan ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC hîn jî vê stranê amade dike: dema ku bikaribe wê derbas dike
+t-832f61a9 = PC hîn jî vê stranê amade dike: dema ku bikaribe wê derbas dike
+
 # pt: Rádio de {v}
 # tr: Radyoya {v}
 t-6e80cf62 = Radyoya { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Têkiliya bi PC re tune. Dema ew vedigere, muzîk bixwe didomîne.
+t-a9008f3b = Têkiliya bi PC re tune. Dema ew vedigere, muzîk bixwe didomîne.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Têkiliya bi PC re tune: ez çûm stranekê ku li ser vê telefonê ye
+t-491c3632 = Têkiliya bi PC re tune: ez çûm stranekê ku li ser vê telefonê ye
 
 # pt: Sua seleção
 # tr: Hilbijartina te
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain a albûmê
 # tr: Radyoya {titulo}
 t-2c7258a1 = Radyoya { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Tenê li PC: bi tora ve dilîze
+t-3d9646e5 = Tenê li PC: bi tora ve dilîze
+
 # pt: Tirar todas das amadas
 # tr: Hemûyan ji hezkiriyan derxe
 t-97e7ea1f = Hemûyan ji hezkiriyan derxe
@@ -531,6 +547,10 @@ t-97e7ea1f = Hemûyan ji hezkiriyan derxe
 # pt: Toca a seguir
 # tr: Piştre lê dide
 t-388933ae = Piştre lê dide
+
+# pt: Tocada
+# tr: Hat lîstin
+t-4332d5db = Hat lîstin
 
 # pt: Tocando da playlist
 # tr: Ji lîsteya lêdanê lê tê dan
@@ -567,6 +587,10 @@ t-7e07241f = Lêderê veke
 # pt: Adicionar a uma playlist
 # tr: Li lîsteyeke lêdanê zêde bike
 t-c7991823 = Li lîsteyeke lêdanê zêde bike
+
+# pt: Esperando o PC…
+# tr: Li PC tê hêvîkirin…
+t-43d7eed4 = Li PC tê hêvîkirin…
 
 # pt: Tirar das amadas
 # tr: Ji hezkiriyan derxe
@@ -615,6 +639,10 @@ t-6f996cc5 = Zêdekirî
 # pt: Alfabética
 # tr: Alfabetîk
 t-6e933dea = Alfabetîk
+
+# pt: Baixadas
+# tr: Daxistî
+t-e7aa9778 = Daxistî
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Ji pelê çalakiyan çêke û stran zêde bike
@@ -728,6 +756,10 @@ t-bda1e2a4 = Albûm · { $v }
 # tr: Hezkirî
 t-9d660d75 = Hezkirî
 
+# pt: Baixada neste celular
+# tr: Li ser vê telefonê hat daxistin
+t-f0c36954 = Li ser vê telefonê hat daxistin
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Çalakiyên zêdetir
 # pt: Selecionada
 # tr: Hilbijartî
 t-ba7471e1 = Hilbijartî
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Têkiliya bi PC re tune: ev stran li ser telefonê nîne
+t-82d2b87f = Têkiliya bi PC re tune: ev stran li ser telefonê nîne
+
+# pt: Só no PC, e ele não responde
+# tr: Tenê li PC, û bersiv nade
+t-0d914dac = Tenê li PC, û bersiv nade
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC stranê bi rêjeya û bitên orîjînal distîne, bê tevlihevî û bê zêdekirin. Ji vekirina din a sepanê dest pê dike.
@@ -803,6 +843,10 @@ t-bef3eebc = Zengil, hişyarker, tomar û pirtûkên bi deng derdixe derve
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Piştî 3 çirkeyan, “ya berê” stranê ji nû ve dide destpêkirin
 t-7778783a = Piştî 3 çirkeyan, “ya berê” stranê ji nû ve dide destpêkirin
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Li malê: {a} · li derve: {b}
+t-cc55f011 = Li malê: { $a } · li derve: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statîstîk bi PC re
@@ -911,6 +955,10 @@ t-964caa46 = Ya tê de ye ji koleksiyonê dernakeve
 # pt: Os padrões ( ; / feat. & )
 # tr: Yên bingehîn ( ; / feat. & )
 t-88479987 = Yên bingehîn ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Berhevoka PC guhdar bike
+t-3d1f04a9 = Berhevoka PC guhdar bike
 
 # pt: PC e sincronização
 # tr: PC û hevdemkirin
@@ -1392,9 +1440,237 @@ t-002be3b1 = Rêzê dubare bike
 # tr: Rêza te
 t-e013fe96 = Rêza te
 
+# pt: do PC
+# tr: ji PC
+t-a2911265 = ji PC
+
+# pt: do PC, direto
+# tr: ji PC, rasterast
+t-924b155a = ji PC, rasterast
+
+# pt: do PC, em casa
+# tr: ji PC, li malê
+t-3f2d8891 = ji PC, li malê
+
+# pt: do PC, pelo relay
+# tr: ji PC, bi relay
+t-5b77d39a = ji PC, bi relay
+
+# pt: guardada no celular
+# tr: li ser telefonê tê parastin
+t-8cba5d03 = li ser telefonê tê parastin
+
 # pt: sincronizada · {origem}
 # tr: hevgirtî · {origem}
 t-b7fb14c6 = hevgirtî · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: Muzîk bi rêya serverekî alîkar, şîfrekirî, heta 96 kbps tê. Daxistinên girseyî li benda girêdana rasterast in.
+t-ebf62060 = Muzîk bi rêya serverekî alîkar, şîfrekirî, heta 96 kbps tê. Daxistinên girseyî li benda girêdana rasterast in.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: Operatora telefonê û pêşkêşvanê înternetê yê PC di navbera gelek bikarhêneran de heman navnîşanê parve dikin (CGNAT), û yek nikare ya din bibîne.
+t-2e34a0d9 = Operatora telefonê û pêşkêşvanê înternetê yê PC di navbera gelek bikarhêneran de heman navnîşanê parve dikin (CGNAT), û yek nikare ya din bibîne.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: Operatora telefonê her girêdanê portê xwe diguhezîne. Li Wi-Fi bi gelemperî rasterast dixebite.
+t-b4c4efd9 = Operatora telefonê her girêdanê portê xwe diguhezîne. Li Wi-Fi bi gelemperî rasterast dixebite.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Tora PC girêdana rasterast (UDP) asteng dike. Agirpêçê ya PC û routerê kontrol bike.
+t-0a34e1b1 = Tora PC girêdana rasterast (UDP) asteng dike. Agirpêçê ya PC û routerê kontrol bike.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Tora ku telefon lê ye girêdana rasterast (UDP) asteng dike. Ev li Wi-Fi yên karê, dibistanê û otêlan gelemperî ye.
+t-217fd2ed = Tora ku telefon lê ye girêdana rasterast (UDP) asteng dike. Ev li Wi-Fi yên karê, dibistanê û otêlan gelemperî ye.
+
+# pt: Ainda não se sabe
+# tr: Hîn nayê zanîn
+t-c9b5a2ac = Hîn nayê zanîn
+
+# pt: As músicas baixadas ficam
+# tr: Muzika daxistî dimîne
+t-00e7b21d = Muzika daxistî dimîne
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Heta {gb} GB; {usado} di bikaranînê de. Ya tê parastin bêyî PC dilîze
+t-d09d3293 = Heta { $gb } GB; { $usado } di bikaranînê de. Ya tê parastin bêyî PC dilîze
+
+# pt: Conexão direta liberada (UDP)
+# tr: Girêdana rasterast destûr e (UDP)
+t-1970f300 = Girêdana rasterast destûr e (UDP)
+
+# pt: Dados neste mês
+# tr: Daneyên vê mehê
+t-03b45814 = Daneyên vê mehê
+
+# pt: Diagnóstico da conexão
+# tr: Tespîta girêdanê
+t-752d2b13 = Tespîta girêdanê
+
+# pt: Direto pela internet
+# tr: Rasterast bi înternetê
+t-9a1035d7 = Rasterast bi înternetê
+
+# pt: Economia de dados
+# tr: Tasarrufa daneyan
+t-35e4797a = Tasarrufa daneyan
+
+# pt: Em casa
+# tr: Li malê
+t-1b48b3ad = Li malê
+
+# pt: Espera até a última faixa começar
+# tr: Li benda destpêkirina stranê dawîn bimîne
+t-d75d443f = Li benda destpêkirina stranê dawîn bimîne
+
+# pt: Este celular
+# tr: Ev telefon
+t-46cdabbc = Ev telefon
+
+# pt: Esvaziado
+# tr: Vala kirin
+t-e50b7281 = Vala kirin
+
+# pt: Esvaziar o que está guardado
+# tr: Ya tê parastin vala bike
+t-60d2f16f = Ya tê parastin vala bike
+
+# pt: Esvaziar o que está guardado?
+# tr: Ya tê parastin vala were kirin?
+t-bc11e0f0 = Ya tê parastin vala were kirin?
+
+# pt: Guardar o que eu ouço
+# tr: Ya ku guhdar dikim biparêze
+t-17421336 = Ya ku guhdar dikim biparêze
+
+# pt: Ida e volta até o PC
+# tr: Vegera bi PC re
+t-f8a98b67 = Vegera bi PC re
+
+# pt: Medidas
+# tr: Pîvan
+t-9cb9bd9c = Pîvan
+
+# pt: Medindo…
+# tr: Tê pîvandin…
+t-31acd889 = Tê pîvandin…
+
+# pt: Medir agora
+# tr: Niha pîve
+t-694fb982 = Niha pîve
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Di daneyên mobîl de muzik heta 96 kbps tê
+t-e3c57706 = Di daneyên mobîl de muzik heta 96 kbps tê
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: Audiophile li PC ji 2.0 kevntir e û berhevokê nasîne. Bernameyê li PC nû bike: heta wê demê, her tişt wek berê dixebite.
+t-aa31648a = Audiophile li PC ji 2.0 kevntir e û berhevokê nasîne. Bernameyê li PC nû bike: heta wê demê, her tişt wek berê dixebite.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC destûr nade ku ev telefon berhevokê guhdar bike. Li PC, Amûran veke û "Guhdarî" ji bo wê vêke.
+t-b36a1bcf = PC destûr nade ku ev telefon berhevokê guhdar bike. Li PC, Amûran veke û "Guhdarî" ji bo wê vêke.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: Divê PC vebe be, bi înternetê ve be û Audiophile vekirî be.
+t-ec646a67 = Divê PC vebe be, bi înternetê ve be û Audiophile vekirî be.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Pelê PC, bê guhertin
+t-9fb6f707 = Pelê PC, bê guhertin
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: Telefon PC ji derveyî malê dît, bêyî kesek di navberê de.
+t-159c1774 = Telefon PC ji derveyî malê dît, bêyî kesek di navberê de.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: Telefon û PC di heman torê de ne. Muzik rasterast tê, bêyî ku bi înternetê re derbas bibe.
+t-89c93576 = Telefon û PC di heman torê de ne. Muzik rasterast tê, bêyî ku bi înternetê re derbas bibe.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: Routerê PC her girêdanê portê xwe diguhezîne. UPnP li ser wî vekirin bi gelemperî vê rast dike.
+t-421e876f = Routerê PC her girêdanê portê xwe diguhezîne. UPnP li ser wî vekirin bi gelemperî vê rast dike.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Her du alî hîn jî li rêyeke rasterast digerin. Serlêdan dema ku dilîze her deqîqeyê dîsa diceribîne.
+t-5ff18676 = Her du alî hîn jî li rêyeke rasterast digerin. Serlêdan dema ku dilîze her deqîqeyê dîsa diceribîne.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Ji vekirinê ve, bi tora ve hat guhdarîkirin
+t-6a45b4ca = Ji vekirinê ve, bi tora ve hat guhdarîkirin
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Ji vekirinê ve, ji bo barkirinê rawestan
+t-a252865b = Ji vekirinê ve, ji bo barkirinê rawestan
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Ji bo ku ji vir berhevoka PC bigihî, bi PC re bi cot bike.
+t-9a5389d7 = Ji bo ku ji vir berhevoka PC bigihî, bi PC re bi cot bike.
+
+# pt: Pelo relay
+# tr: Bi relay
+t-cd5f4aa6 = Bi relay
+
+# pt: Perto de {mb} MB por hora
+# tr: Nêzî {mb} MB her saet
+t-6385fde7 = Nêzî { $mb } MB her saet
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Telefon çawa û çima bi PC re diaxive
+t-db8bdc0d = Telefon çawa û çima bi PC re diaxive
+
+# pt: Porta aberta no roteador
+# tr: Porta vekirî li routerê
+t-95fe9679 = Porta vekirî li routerê
+
+# pt: Quedas retomadas sem parar a música
+# tr: Qetiyên ku bêyî rawestandina muzikê hatin vegerandin
+t-57fa2e76 = Qetiyên ku bêyî rawestandina muzikê hatin vegerandin
+
+# pt: Rede difícil de achar de fora
+# tr: Tora ku ji derve zor digihê
+t-71eb4a87 = Tora ku ji derve zor digihê
+
+# pt: Relay em uso
+# tr: Relay di bikaranînê de
+t-143c00fd = Relay di bikaranînê de
+
+# pt: Som em casa
+# tr: Deng li malê
+t-90a15430 = Deng li malê
+
+# pt: Som fora de casa
+# tr: Deng li derveyî malê
+t-1c344591 = Deng li derveyî malê
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Tenê ya ku dema guhdarîkirina bi tora ve hat parastin. Muzika daxistî û ya te li ser telefonê dimînin.
+t-4b15774e = Tenê ya ku dema guhdarîkirina bi tora ve hat parastin. Muzika daxistî û ya te li ser telefonê dimînin.
+
+# pt: Velocidade medida
+# tr: Leza pîvandî
+t-dbb29869 = Leza pîvandî
+
+# pt: Vendo o caminho…
+# tr: Rê tê kontrolkirin…
+t-ddb09d41 = Rê tê kontrolkirin…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} li ser daneyên mobîl · {b} bi relay
+t-49ff4396 = { $a } li ser daneyên mobîl · { $b } bi relay
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} bersiva pîvanê neda
+t-33f67cdb = { $nome } bersiva pîvanê neda
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Ev herî zêde ye: heke tor nikaribe bigihe, stranên din sivîktir tên. Bi relay, muzik heta 96 kbps tê.
+t-38591ad8 = Ev herî zêde ye: heke tor nikaribe bigihe, stranên din sivîktir tên. Bi relay, muzik heta 96 kbps tê.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: Hilbijartin jî li PC guherî. Min her duyan yek kirin: berî sepandinê kontrol bike.
@@ -1860,10 +2136,6 @@ t-f8033c0c = Tutoriyal vê telefonê bi PC ya te ve girê dide û yekem muzîkê
 # tr: Riyên din ji bo cotkirinê
 t-580c8f81 = Riyên din ji bo cotkirinê
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: Bi {pc} re hate cotkirin.
 t-c06c71a5 = Bi { $pc } re hate cotkirin.
@@ -2263,10 +2535,6 @@ t-42b919e0 = ID kopî bike
 # pt: De confiança
 # tr: Pêbawer
 t-4aef7c35 = Pêbawer
-
-# pt: Este celular
-# tr: Ev telefon
-t-46cdabbc = Ev telefon
 
 # pt: Histórico
 # tr: Dîrok
@@ -3292,6 +3560,14 @@ t-28c1e3da = gihîştin li Last.fm hate betalkirin: dîsa têkeve
 # tr: token êdî ne derbasdar e: yekî nû bizeliqîne
 t-bf1cda3d = token êdî ne derbasdar e: yekî nû bizeliqîne
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: ev stran êdî di berhevoka PC de nîne
+t-5ef1cd09 = ev stran êdî di berhevoka PC de nîne
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: pel li PC nayê gihîştin (dîska girêdayî ye?)
+t-be04580d = pel li PC nayê gihîştin (dîska girêdayî ye?)
+
 # pt: Nada para desfazer
 # tr: Tiştek ji bo betalkirinê tune
 t-014be083 = Tiştek ji bo betalkirinê tune
@@ -3372,6 +3648,10 @@ t-e18b8486 = veguhastin ne temam e
 # tr: nasnameya rêzê nederbasdar e
 t-2f9a9a3a = nasnameya rêzê nederbasdar e
 
+# pt: a faixa mudou no PC
+# tr: stran li PC guherî
+t-0ae54c7d = stran li PC guherî
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: amûra nenas: bi QR-ya komputerê cot bike
 t-b3495956 = amûra nenas: bi QR-ya komputerê cot bike
@@ -3379,6 +3659,10 @@ t-b3495956 = amûra nenas: bi QR-ya komputerê cot bike
 # pt: arquivo fora do que vai para este aparelho
 # tr: pel li derveyî tiştên ku diçin vê amûrê ye
 t-3f376ee3 = pel li derveyî tiştên ku diçin vê amûrê ye
+
+# pt: capa não encontrada
+# tr: berg nehat dîtin
+t-c61879c0 = berg nehat dîtin
 
 # pt: chamadas demais; espere um pouco
 # tr: gelek bang; hinekî bisekine
@@ -3395,6 +3679,10 @@ t-a6d353fd = ev kar bê tor nikare bikeve rêzê
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: ev amûr li ser komputerê hate betalkirin; dîsa cot bike
 t-3414131b = ev amûr li ser komputerê hate betalkirin; dîsa cot bike
+
+# pt: faixas demais ao mesmo tempo
+# tr: gelek stran bi hev re
+t-58678732 = gelek stran bi hev re
 
 # pt: falta permitir este aparelho no PC
 # tr: hîn divê destûr ji vê amûrê re li ser komputerê were dayîn
@@ -3419,6 +3707,18 @@ t-a5c6c019 = cotkirin girtî ye
 # pt: pedido da fila com mais de 14 dias
 # tr: daxwaza di rêzê de ji 14 rojan kevntir e
 t-129e17df = daxwaza di rêzê de ji 14 rojan kevntir e
+
+# pt: posição depois do fim
+# tr: cih piştî dawiyê
+t-1142461e = cih piştî dawiyê
+
+# pt: sem catálogo aqui
+# tr: li vir katalog tune
+t-e7fc83e1 = li vir katalog tune
+
+# pt: sem streaming aqui
+# tr: li vir streaming tune
+t-51f12150 = li vir streaming tune
 
 # pt: só no próprio PC
 # tr: tenê li ser komputerê bixwe
@@ -6180,6 +6480,10 @@ t-553277ce = Ya diçe { $nome }
 # pt: Ou digite o código · {a0}
 # tr: An jî kodê binivîse · {a0}
 t-7e2947ba = An jî kodê binivîse · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Berhevokê guhdar bike
+t-394d0bab = Berhevokê guhdar bike
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Girêdan di mîhengan de hat redkirin (Tor): “girêdanê qebûl bike” veke da ku QR nîşan bide.

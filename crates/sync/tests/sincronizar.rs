@@ -24,12 +24,22 @@ struct PcFalso {
     ocupadas: Mutex<Vec<PathBuf>>,
     /// Só estas músicas (álbum parcial); vazio: tudo.
     so: Mutex<Vec<String>>,
+    /// Como responde ao [`Operacao::Conferir`]: com o que há no disco, como um PC antigo, ou sem rede.
+    confere: Mutex<Confere>,
+}
+
+#[derive(Default, Clone, Copy, PartialEq)]
+enum Confere {
+    #[default]
+    Disco,
+    Antigo,
+    Cai,
 }
 
 impl Hub for PcFalso {
     fn atender(&self, _a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
         match op {
-            Operacao::Manifesto => {
+            Operacao::Manifesto { .. } => {
                 let (mut albuns, extras, adiados) = manifesto::listar(
                     &self.prontos,
                     &Regras {
@@ -85,6 +95,17 @@ impl Hub for PcFalso {
                 }
                 Ok(json!({"ok": true}))
             }
+            Operacao::Conferir { arquivos } => match *self.confere.lock().unwrap() {
+                Confere::Disco => {
+                    let tem: Vec<bool> = arquivos
+                        .iter()
+                        .map(|a| manifesto::hash_arquivo(&self.prontos.join(&a.caminho)).is_ok_and(|h| h == a.hash))
+                        .collect();
+                    Ok(json!({ "tem": tem }))
+                }
+                Confere::Antigo => Err(ErroRemoto::novo(codigos::PEDIDO_INVALIDO, "unknown variant")),
+                Confere::Cai => Err(ErroRemoto::novo(codigos::INDISPONIVEL, "caiu")),
+            },
             _ => Err(ErroRemoto::novo(codigos::PROIBIDO, "x")),
         }
     }
@@ -140,6 +161,7 @@ async fn cena(nome: &str) -> Cena {
         entregues: Default::default(),
         ocupadas: Default::default(),
         so: Default::default(),
+        confere: Default::default(),
     });
     let pc = Servidor::iniciar(
         ConfigServidor {
@@ -459,7 +481,7 @@ async fn album_que_o_aparelho_ja_tem_por_outro_caminho_nao_vem() {
         manifesto::chave_aproximada("Massive Attack", "Mezzanine (Remastered)"),
         2usize,
     )]);
-    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, None, &mut |_: &Progresso| {})
         .await
         .unwrap();
     assert_eq!(r.ja_no_aparelho, 1);
@@ -478,7 +500,7 @@ async fn album_que_o_aparelho_ja_tem_por_outro_caminho_nao_vem() {
 async fn album_incompleto_no_aparelho_vem_inteiro() {
     let c = cena("incompleto").await;
     let alheios = HashMap::from([(manifesto::chave_aproximada("Massive Attack", "Mezzanine"), 1usize)]);
-    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, None, &mut |_: &Progresso| {})
         .await
         .unwrap();
     assert_eq!(r.ja_no_aparelho, 0);
@@ -493,7 +515,7 @@ async fn copia_repetida_que_nos_pusemos_sai_para_as_versoes() {
     let angel = c.celular.join("Massive Attack/Mezzanine/01 Angel.opus");
     assert!(angel.exists());
     let alheios = HashMap::from([(manifesto::chave_aproximada("Massive Attack", "Mezzanine"), 2usize)]);
-    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, &mut |_: &Progresso| {})
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios, None, &mut |_: &Progresso| {})
         .await
         .unwrap();
     assert_eq!((r.ja_no_aparelho, r.duplicatas_tiradas), (1, 3));
@@ -577,15 +599,59 @@ async fn album_parcial_so_e_dispensado_por_quem_tem_o_disco_todo() {
     *c.hub.so.lock().unwrap() = vec!["Massive Attack/Mezzanine/02 Risingson.opus".into()];
     let chave = manifesto::chave_aproximada("Massive Attack", "Mezzanine");
     let alheios = |n: usize| HashMap::from([(chave.clone(), n)]);
-    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios(2), &mut |_: &Progresso| {})
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios(2), None, &mut |_: &Progresso| {})
         .await
         .unwrap();
     assert_eq!((r.ja_no_aparelho, r.albuns_novos), (1, 0));
-    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios(1), &mut |_: &Progresso| {})
+    let r = recepcao::sincronizar_reconhecendo(&c.ap, &c.celular, false, &alheios(1), None, &mut |_: &Progresso| {})
         .await
         .unwrap();
     assert_eq!((r.ja_no_aparelho, r.albuns_novos), (0, 1));
     assert!(c.celular.join("Massive Attack/Mezzanine/02 Risingson.opus").is_file());
     assert!(!c.celular.join("Massive Attack/Mezzanine/01 Angel.opus").exists());
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn so_sai_o_que_o_pc_confirma_ter() {
+    let c = cena("confere").await;
+    c.rodada().await;
+    let so_portishead = vec!["Portishead/Dummy/01 Mysterons.opus".to_owned()];
+    let angel = c.celular.join("Massive Attack/Mezzanine/01 Angel.opus");
+    let risingson = c.celular.join("Massive Attack/Mezzanine/02 Risingson.opus");
+
+    // sem resposta do PC na hora de conferir: nada sai
+    *c.hub.so.lock().unwrap() = so_portishead.clone();
+    *c.hub.confere.lock().unwrap() = Confere::Cai;
+    let e = recepcao::sincronizar(&c.ap, &c.celular, false, &mut |_: &Progresso| {}).await;
+    assert!(e.is_err());
+    assert!(angel.is_file() && risingson.is_file());
+
+    // uma foi mudada no celular: fica, e não é mais nossa; a outra o PC tem igual: sai
+    *c.hub.confere.lock().unwrap() = Confere::Disco;
+    escrever(&risingson, b"etiqueta nova");
+    let r = recepcao::sincronizar(&c.ap, &c.celular, false, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert!(!angel.exists() && risingson.is_file());
+    assert_eq!(r.mantidos, 1);
+    assert!(r.bytes_removidos >= 700_000);
+    assert!(!Indice::ler(&c.celular).arquivos.keys().any(|k| k.contains("Risingson")));
+    // e na rodada seguinte continua lá
+    recepcao::sincronizar(&c.ap, &c.celular, true, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert!(risingson.is_file());
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn pc_antigo_que_nao_confere_continua_como_era() {
+    let c = cena("antigo").await;
+    c.rodada().await;
+    *c.hub.confere.lock().unwrap() = Confere::Antigo;
+    *c.hub.so.lock().unwrap() = vec!["Portishead/Dummy/01 Mysterons.opus".to_owned()];
+    let r = c.rodada().await;
+    assert_eq!((r.removidos, r.mantidos), (3, 0));
     c.fim().await;
 }

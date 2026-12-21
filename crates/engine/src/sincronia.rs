@@ -60,6 +60,12 @@ pub(crate) fn agora_s() -> i64 {
     jiff::Timestamp::now().as_second()
 }
 
+/// Em quanto tempo uma reprodução passa a valer metade nas "mais ouvidas" (decisão de 21/12: 90 dias).
+const MEIA_VIDA_S: f64 = 90.0 * 86_400.0;
+
+/// O que sempre fica livre no aparelho: a sincronização nunca enche o celular.
+pub const RESERVA_NO_APARELHO: u64 = 1 << 30;
+
 /// O caminho relativo aos prontos, com `/`.
 pub fn rel_de(prontos: &Path, p: &Path) -> Option<String> {
     let r = p.strip_prefix(prontos).ok()?;
@@ -175,6 +181,26 @@ impl Motor {
             let mapa = core_pipeline::curadoria::playlists::MapaFaixas::new(&colecao, prontos);
             let dos_prontos =
                 |c: &str| rel_de(prontos, Path::new(c)).or_else(|| rel_de(prontos, &mapa.opus_de(Path::new(c))?));
+            // R11.5: o que tocou há pouco vale mais. Do histórico, cada vez perde metade a cada 90 dias; as vezes sem
+            // data (de antes do histórico) contam como se fossem todas da última
+            let historico = self
+                .com_banco(|b| b.historico_pesado(&a.nome, cx.agora, MEIA_VIDA_S))
+                .unwrap_or_default();
+            for (c, h) in &historico {
+                if let Some(rel) = dos_prontos(c) {
+                    *cx.pontos.entry(chave_musica(&rel)).or_default() += (h.peso * 1000.0).ceil() as u64;
+                }
+            }
+            let sem_data = |vezes: u64, no_historico: u64, ultima: i64| {
+                let n = vezes.saturating_sub(no_historico) as f64;
+                // sem data nenhuma: como se fosse de há um ano
+                let ha = if ultima > 0 {
+                    (agora_s() - ultima).max(0)
+                } else {
+                    365 * 86_400
+                };
+                (n * 1000.0 * 0.5f64.powf(ha as f64 / MEIA_VIDA_S)).ceil() as u64
+            };
             for l in self.com_banco(|b| b.linhas_colecao()).unwrap_or_default() {
                 if (l.tocada_vezes > 0 || l.amada)
                     && let Some(rel) = dos_prontos(&l.caminho)
@@ -185,6 +211,8 @@ impl Motor {
                     }
                     if l.tocada_vezes > 0 {
                         let n = u64::from(l.tocada_vezes);
+                        let no_pc = historico.get(&l.caminho).map_or(0, |h| h.no_pc);
+                        *cx.pontos.entry(k.clone()).or_default() += sem_data(n, no_pc, l.tocada_em);
                         *cx.vezes_musica.entry(k).or_default() += n;
                         if let Some(p) = pasta_de(&rel) {
                             *cx.vezes.entry(p).or_default() += n;
@@ -194,6 +222,8 @@ impl Motor {
             }
             for t in self.com_banco(|b| b.aparelho_tocadas(&a.id)).unwrap_or_default() {
                 let Some(rel) = dos_prontos(&t.caminho) else { continue };
+                let no_aparelho = historico.get(&t.caminho).map_or(0, |h| h.no_aparelho);
+                *cx.pontos.entry(chave_musica(&rel)).or_default() += sem_data(t.vezes, no_aparelho, t.ultima);
                 *cx.vezes_musica.entry(chave_musica(&rel)).or_default() += t.vezes;
                 if let Some(p) = pasta_de(&rel) {
                     *cx.vezes.entry(p.clone()).or_default() += t.vezes;
@@ -203,6 +233,7 @@ impl Motor {
             }
         }
         for (rel, em) in self.com_banco(|b| b.sync_entregues_em(&a.id)).unwrap_or_default() {
+            cx.no_aparelho.insert(chave_musica(&rel));
             if let Some(p) = pasta_de(&rel) {
                 let c = cx.chegou.entry(p).or_insert(em);
                 *c = (*c).min(em);
@@ -313,15 +344,39 @@ impl Motor {
 
     /// O que vai para o aparelho, pela escolha dele (R5.4).
     pub fn escolha_de(&self, a: &Aparelho, albuns: &manifesto::Albuns) -> Escolha {
+        self.escolher_para(a, &Selecao::de(&a.selecao), albuns, None)
+    }
+
+    /// O que vai com esta escolha. `livre`: os bytes livres no aparelho. O que ele já tem não sai por falta de
+    /// espaço: só não entra mais nada além do que cabe, com [`RESERVA_NO_APARELHO`] de folga.
+    pub(crate) fn escolher_para(
+        &self,
+        a: &Aparelho,
+        s: &Selecao,
+        albuns: &manifesto::Albuns,
+        livre: Option<u64>,
+    ) -> Escolha {
         let prontos = self.config().esteira.prontos;
-        let s = Selecao::de(&a.selecao);
         let vistos: Vec<AlbumPronto> = albuns.iter().map(|(p, arqs)| AlbumPronto::de(p, arqs)).collect();
-        let cx = if s.tudo_mesmo() {
+        let teto = livre.map(|l| {
+            let tem = self.com_banco(|b| b.sync_entregues(&a.id)).unwrap_or_default();
+            let ja: u64 = albuns
+                .iter()
+                .flat_map(|(_, v)| v.iter())
+                .filter(|x| tem.contains_key(&x.rel))
+                .map(|x| x.tamanho)
+                .sum();
+            // um teto 0 seria "sem limite"
+            (ja + l.saturating_sub(RESERVA_NO_APARELHO)).max(1)
+        });
+        let cabe_tudo = teto.is_none_or(|t| vistos.iter().map(AlbumPronto::bytes).sum::<u64>() <= t);
+        let mut cx = if s.tudo_mesmo() && cabe_tudo {
             Contexto::default()
         } else {
             self.contexto_da_escolha(a, &prontos)
         };
-        selecao::escolher(&vistos, &s, &cx)
+        cx.teto_bytes = teto;
+        selecao::escolher(&vistos, s, &cx)
     }
 
     /// Acha nos prontos o álbum de `artista` + `album` (pela [`manifesto::chave_aproximada`]: primeiro pelas
@@ -371,6 +426,11 @@ impl Motor {
 
     /// O que o aparelho deve ter agora.
     pub fn manifesto_para(&self, a: &Aparelho) -> Res<Manifesto> {
+        self.manifesto_para_com(a, None)
+    }
+
+    /// Como [`Motor::manifesto_para`], sabendo o espaço livre no aparelho.
+    pub fn manifesto_para_com(&self, a: &Aparelho, livre: Option<u64>) -> Res<Manifesto> {
         let c = self.config();
         let prontos = c.esteira.prontos.clone();
         if prontos.as_os_str().is_empty() || !prontos.is_dir() {
@@ -383,7 +443,7 @@ impl Motor {
         };
         let (mut albuns, extras, mut adiados) = manifesto::listar(&prontos, &regras, agora_s());
         let s = Selecao::de(&a.selecao);
-        let escolha = self.escolha_de(a, &albuns);
+        let escolha = self.escolher_para(a, &s, &albuns, livre);
         // a escolha que não leva nada (vazia, ou a playlist dela sumiu) não esvazia o celular: as pastas do que
         // ele já tem vão como "adiadas", que nem um celular antigo apaga
         if !s.tudo && escolha.vao.is_empty() {

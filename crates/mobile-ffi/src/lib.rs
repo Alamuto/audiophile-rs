@@ -412,6 +412,9 @@ pub struct FimSync {
     pub versionados: u64,
     pub removidos: u64,
     /// Remoção grande esperando confirmação.
+    pub bytes_removidos: u64,
+    /// Saíram da escolha mas ficaram: o PC não confirmou ter o mesmo arquivo, ou ele mudou aqui.
+    pub mantidos: u64,
     pub retidos: u64,
     /// Álbuns que o aparelho já tinha por outro caminho e não vieram de novo.
     pub ja_no_aparelho: u64,
@@ -614,13 +617,14 @@ impl Aparelho {
     /// Uma rodada de sincronização para a pasta da música.
     /// `alheios`: [`crate::biblioteca::Biblioteca::albuns_alheios`] (o que o aparelho já tem e não veio
     /// do PC); vazio, reconhece só pelo caminho. A remoção grande só sai com `confirmar_remocao`, ou com a
-    /// `saida` confirmada na prévia da mesma escolha.
+    /// `saida` confirmada na prévia da mesma escolha. `livre`: os bytes livres no aparelho.
     pub async fn sincronizar(
         &self,
         pasta: String,
         confirmar_remocao: bool,
         saida: Option<SaidaConfirmada>,
         alheios: std::collections::HashMap<String, u32>,
+        livre: Option<u64>,
         ouvinte: Arc<dyn OuvinteSync>,
     ) -> Result<FimSync, ErroAparelho> {
         use sync::recepcao::Remocao;
@@ -641,6 +645,7 @@ impl Aparelho {
                     std::path::Path::new(&pasta),
                     remocao,
                     &alheios,
+                    livre,
                     &mut |p: &sync::recepcao::Progresso| {
                         ouvinte.andamento(AndamentoSync {
                             arquivos_feitos: p.arquivos_feitos,
@@ -662,6 +667,8 @@ impl Aparelho {
                 albuns_novos: r.albuns_novos as u64,
                 versionados: r.versionados as u64,
                 removidos: r.removidos as u64,
+                bytes_removidos: r.bytes_removidos,
+                mantidos: r.mantidos as u64,
                 retidos: r.retidos as u64,
                 ja_no_aparelho: r.ja_no_aparelho as u64,
                 duplicatas_tiradas: r.duplicatas_tiradas as u64,

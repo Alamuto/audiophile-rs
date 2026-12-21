@@ -43,7 +43,7 @@ struct PcTeste {
 impl Hub for PcTeste {
     fn atender(&self, _a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
         match op {
-            Operacao::Manifesto => {
+            Operacao::Manifesto { .. } => {
                 self.manifestos.fetch_add(1, Ordering::SeqCst);
                 let (albuns, extras, adiados) = manifesto::listar(&self.prontos, &Regras::default(), i64::MAX / 2);
                 let m = manifesto::montar(
@@ -249,7 +249,7 @@ async fn pc_que_para(prontos: PathBuf, ate: usize) -> (iroh::Endpoint, iroh::End
                             return;
                         };
                         match c.op {
-                            Operacao::Manifesto => {
+                            Operacao::Manifesto { .. } => {
                                 let (al, ex, ad) = manifesto::listar(&prontos, &Regras::default(), i64::MAX / 2);
                                 let m = manifesto::montar(
                                     al,
@@ -691,7 +691,7 @@ async fn zz_relay_de_verdade() {
 async fn zz_velocidade() {
     async fn medir(rotulo: &str, p: &Pc, ap: &Cliente, nome: &str) {
         let t = Instant::now();
-        let _ = ap.chamar(Operacao::Manifesto).await.unwrap();
+        let _ = ap.chamar(Operacao::Manifesto { livre: None }).await.unwrap();
         let tm = t.elapsed().as_secs_f64();
         let cel = p.dir.join(nome);
         let (r, d, _) = rodada(ap, &cel).await;

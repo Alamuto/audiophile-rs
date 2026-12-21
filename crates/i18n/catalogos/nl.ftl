@@ -360,9 +360,21 @@ t-7f7c2630 = album { $n } van { $total }
 # tr: Dit nummer kan niet worden afgespeeld ({e})
 t-5ff0ff05 = Dit nummer kan niet worden afgespeeld ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: De pc bereidt dit nummer nog voor: springt zodra het kan
+t-832f61a9 = De pc bereidt dit nummer nog voor: springt zodra het kan
+
 # pt: Rádio de {v}
 # tr: Radio van {v}
 t-6e80cf62 = Radio van { $v }
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: Geen contact met de pc. De muziek gaat vanzelf verder als hij terug is.
+t-a9008f3b = Geen contact met de pc. De muziek gaat vanzelf verder als hij terug is.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: Geen contact met de pc: naar een nummer gesprongen dat op de telefoon staat
+t-491c3632 = Geen contact met de pc: naar een nummer gesprongen dat op de telefoon staat
 
 # pt: Sua seleção
 # tr: Jouw selectie
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain per album
 # tr: Radio van {titulo}
 t-2c7258a1 = Radio van { $titulo }
 
+# pt: Só no PC: toca pela rede
+# tr: Alleen op de pc: speelt via het netwerk
+t-3d9646e5 = Alleen op de pc: speelt via het netwerk
+
 # pt: Tirar todas das amadas
 # tr: Alles uit favorieten halen
 t-97e7ea1f = Alles uit favorieten halen
@@ -531,6 +547,10 @@ t-97e7ea1f = Alles uit favorieten halen
 # pt: Toca a seguir
 # tr: Speelt hierna
 t-388933ae = Speelt hierna
+
+# pt: Tocada
+# tr: Afgespeeld
+t-4332d5db = Afgespeeld
 
 # pt: Tocando da playlist
 # tr: Afspelen vanuit afspeellijst
@@ -567,6 +587,10 @@ t-7e07241f = Speler openen
 # pt: Adicionar a uma playlist
 # tr: Toevoegen aan een afspeellijst
 t-c7991823 = Toevoegen aan een afspeellijst
+
+# pt: Esperando o PC…
+# tr: Wachten op de pc…
+t-43d7eed4 = Wachten op de pc…
 
 # pt: Tirar das amadas
 # tr: Uit favorieten halen
@@ -615,6 +639,10 @@ t-6f996cc5 = Toegevoegd
 # pt: Alfabética
 # tr: Alfabetisch
 t-6e933dea = Alfabetisch
+
+# pt: Baixadas
+# tr: Gedownload
+t-e7aa9778 = Gedownload
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: Maak er een en voeg nummers toe via het actiepaneel
@@ -728,6 +756,10 @@ t-bda1e2a4 = Album · { $v }
 # tr: Favoriet
 t-9d660d75 = Favoriet
 
+# pt: Baixada neste celular
+# tr: Gedownload op deze telefoon
+t-f0c36954 = Gedownload op deze telefoon
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = Meer acties
 # pt: Selecionada
 # tr: Geselecteerd
 t-ba7471e1 = Geselecteerd
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: Geen contact met de pc: dit nummer staat niet op de telefoon
+t-82d2b87f = Geen contact met de pc: dit nummer staat niet op de telefoon
+
+# pt: Só no PC, e ele não responde
+# tr: Alleen op de pc, en die reageert niet
+t-0d914dac = Alleen op de pc, en die reageert niet
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: de DAC ontvangt het nummer met de originele samplerate en bitdiepte, zonder mixen of versterking. Geldt vanaf de volgende keer dat de app opent.
@@ -803,6 +843,10 @@ t-bef3eebc = Laat beltonen, alarmen, opnames en luisterboeken weg
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: Na 3 seconden start “vorige” het nummer opnieuw
 t-7778783a = Na 3 seconden start “vorige” het nummer opnieuw
+
+# pt: Em casa: {a} · fora: {b}
+# tr: Thuis: {a} · onderweg: {b}
+t-cc55f011 = Thuis: { $a } · onderweg: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: Statistieken samen met de pc
@@ -911,6 +955,10 @@ t-964caa46 = Wat erin staat, blijft buiten de collectie
 # pt: Os padrões ( ; / feat. & )
 # tr: De standaardwaarden ( ; / feat. & )
 t-88479987 = De standaardwaarden ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: Luister naar de collectie van de pc
+t-3d1f04a9 = Luister naar de collectie van de pc
 
 # pt: PC e sincronização
 # tr: Pc en synchronisatie
@@ -1392,9 +1440,237 @@ t-002be3b1 = Wachtrij herhalen
 # tr: Jouw wachtrij
 t-e013fe96 = Jouw wachtrij
 
+# pt: do PC
+# tr: van de pc
+t-a2911265 = van de pc
+
+# pt: do PC, direto
+# tr: van de pc, direct
+t-924b155a = van de pc, direct
+
+# pt: do PC, em casa
+# tr: van de pc, thuis
+t-3f2d8891 = van de pc, thuis
+
+# pt: do PC, pelo relay
+# tr: van de pc, via de relayserver
+t-5b77d39a = van de pc, via de relayserver
+
+# pt: guardada no celular
+# tr: opgeslagen op de telefoon
+t-8cba5d03 = opgeslagen op de telefoon
+
 # pt: sincronizada · {origem}
 # tr: gesynchroniseerd · {origem}
 t-b7fb14c6 = gesynchroniseerd · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: De muziek komt versleuteld via een hulpserver, tot 96 kbps. Bulkdownloads wachten op de directe route.
+t-ebf62060 = De muziek komt versleuteld via een hulpserver, tot 96 kbps. Bulkdownloads wachten op de directe route.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: De mobiele provider en de internetprovider van de pc delen hetzelfde adres met veel klanten (CGNAT), waardoor ze elkaar niet vinden.
+t-2e34a0d9 = De mobiele provider en de internetprovider van de pc delen hetzelfde adres met veel klanten (CGNAT), waardoor ze elkaar niet vinden.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: De mobiele provider wisselt bij elke verbinding van poort. Op wifi lukt het meestal direct.
+t-b4c4efd9 = De mobiele provider wisselt bij elke verbinding van poort. Op wifi lukt het meestal direct.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: Het netwerk van de pc blokkeert de directe verbinding (UDP). Controleer de firewall van de pc en de router.
+t-0a34e1b1 = Het netwerk van de pc blokkeert de directe verbinding (UDP). Controleer de firewall van de pc en de router.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: Het netwerk waar de telefoon op zit, blokkeert de directe verbinding (UDP). Dat komt vaak voor bij wifi op kantoor, school en hotel.
+t-217fd2ed = Het netwerk waar de telefoon op zit, blokkeert de directe verbinding (UDP). Dat komt vaak voor bij wifi op kantoor, school en hotel.
+
+# pt: Ainda não se sabe
+# tr: Nog niet bekend
+t-c9b5a2ac = Nog niet bekend
+
+# pt: As músicas baixadas ficam
+# tr: Gedownloade muziek blijft staan
+t-00e7b21d = Gedownloade muziek blijft staan
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: Tot {gb} GB; {usado} in gebruik. Wat is opgeslagen, speelt af zonder de pc
+t-d09d3293 = Tot { $gb } GB; { $usado } in gebruik. Wat is opgeslagen, speelt af zonder de pc
+
+# pt: Conexão direta liberada (UDP)
+# tr: Directe verbinding toegestaan (UDP)
+t-1970f300 = Directe verbinding toegestaan (UDP)
+
+# pt: Dados neste mês
+# tr: Data deze maand
+t-03b45814 = Data deze maand
+
+# pt: Diagnóstico da conexão
+# tr: Verbindingsdiagnose
+t-752d2b13 = Verbindingsdiagnose
+
+# pt: Direto pela internet
+# tr: Direct via internet
+t-9a1035d7 = Direct via internet
+
+# pt: Economia de dados
+# tr: Datazuinig
+t-35e4797a = Datazuinig
+
+# pt: Em casa
+# tr: Thuis
+t-1b48b3ad = Thuis
+
+# pt: Espera até a última faixa começar
+# tr: Wachten tot het laatste nummer is begonnen
+t-d75d443f = Wachten tot het laatste nummer is begonnen
+
+# pt: Este celular
+# tr: Deze telefoon
+t-46cdabbc = Deze telefoon
+
+# pt: Esvaziado
+# tr: Geleegd
+t-e50b7281 = Geleegd
+
+# pt: Esvaziar o que está guardado
+# tr: Opgeslagen leegmaken
+t-60d2f16f = Opgeslagen leegmaken
+
+# pt: Esvaziar o que está guardado?
+# tr: Opgeslagen leegmaken?
+t-bc11e0f0 = Opgeslagen leegmaken?
+
+# pt: Guardar o que eu ouço
+# tr: Bewaar wat ik luister
+t-17421336 = Bewaar wat ik luister
+
+# pt: Ida e volta até o PC
+# tr: Heen en terug naar de pc
+t-f8a98b67 = Heen en terug naar de pc
+
+# pt: Medidas
+# tr: Metingen
+t-9cb9bd9c = Metingen
+
+# pt: Medindo…
+# tr: Meten…
+t-31acd889 = Meten…
+
+# pt: Medir agora
+# tr: Nu meten
+t-694fb982 = Nu meten
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: Op mobiele data komt de muziek tot 96 kbps
+t-e3c57706 = Op mobiele data komt de muziek tot 96 kbps
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: De Audiophile op de pc is ouder dan 2.0 en stuurt de collectie niet. Update het programma op de pc: tot die tijd blijft alles zoals het was.
+t-aa31648a = De Audiophile op de pc is ouder dan 2.0 en stuurt de collectie niet. Update het programma op de pc: tot die tijd blijft alles zoals het was.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: De pc laat deze telefoon de collectie niet beluisteren. Open op de pc Apparaten en zet "Luisteren" voor hem aan.
+t-b36a1bcf = De pc laat deze telefoon de collectie niet beluisteren. Open op de pc Apparaten en zet "Luisteren" voor hem aan.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: De pc moet aan staan, online zijn en Audiophile open hebben.
+t-ec646a67 = De pc moet aan staan, online zijn en Audiophile open hebben.
+
+# pt: O arquivo do PC, sem mexer
+# tr: Het bestand van de pc, ongewijzigd
+t-9fb6f707 = Het bestand van de pc, ongewijzigd
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: De telefoon vond de pc van buitenaf, zonder tussenpersoon.
+t-159c1774 = De telefoon vond de pc van buitenaf, zonder tussenpersoon.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: De telefoon en de pc zitten op hetzelfde netwerk. De muziek komt direct, zonder via internet te gaan.
+t-89c93576 = De telefoon en de pc zitten op hetzelfde netwerk. De muziek komt direct, zonder via internet te gaan.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: De router van de pc wisselt bij elke verbinding van poort. UPnP aanzetten op de router lost dit meestal op.
+t-421e876f = De router van de pc wisselt bij elke verbinding van poort. UPnP aanzetten op de router lost dit meestal op.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: Beide kanten zoeken nog naar een directe route. De app probeert het elke minuut opnieuw tijdens het afspelen.
+t-5ff18676 = Beide kanten zoeken nog naar een directe route. De app probeert het elke minuut opnieuw tijdens het afspelen.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: Via het netwerk beluisterd sinds openen
+t-6a45b4ca = Via het netwerk beluisterd sinds openen
+
+# pt: PC
+# tr: Pc
+t-2e000424 = Pc
+
+# pt: Paradas para carregar, desde que abriu
+# tr: Stops om te laden sinds openen
+t-a252865b = Stops om te laden sinds openen
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: Koppel met de pc om vanaf hier de hele collectie te beluisteren.
+t-9a5389d7 = Koppel met de pc om vanaf hier de hele collectie te beluisteren.
+
+# pt: Pelo relay
+# tr: Via de relayserver
+t-cd5f4aa6 = Via de relayserver
+
+# pt: Perto de {mb} MB por hora
+# tr: Ongeveer {mb} MB per uur
+t-6385fde7 = Ongeveer { $mb } MB per uur
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: Hoe de telefoon met de pc praat, en waarom
+t-db8bdc0d = Hoe de telefoon met de pc praat, en waarom
+
+# pt: Porta aberta no roteador
+# tr: Poort open op de router
+t-95fe9679 = Poort open op de router
+
+# pt: Quedas retomadas sem parar a música
+# tr: Onderbrekingen hersteld zonder de muziek te stoppen
+t-57fa2e76 = Onderbrekingen hersteld zonder de muziek te stoppen
+
+# pt: Rede difícil de achar de fora
+# tr: Netwerk moeilijk bereikbaar van buitenaf
+t-71eb4a87 = Netwerk moeilijk bereikbaar van buitenaf
+
+# pt: Relay em uso
+# tr: Relayserver in gebruik
+t-143c00fd = Relayserver in gebruik
+
+# pt: Som em casa
+# tr: Geluid thuis
+t-90a15430 = Geluid thuis
+
+# pt: Som fora de casa
+# tr: Geluid onderweg
+t-1c344591 = Geluid onderweg
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: Alleen wat is opgeslagen tijdens het luisteren via het netwerk. Gedownloade muziek en je eigen muziek blijven op de telefoon.
+t-4b15774e = Alleen wat is opgeslagen tijdens het luisteren via het netwerk. Gedownloade muziek en je eigen muziek blijven op de telefoon.
+
+# pt: Velocidade medida
+# tr: Gemeten snelheid
+t-dbb29869 = Gemeten snelheid
+
+# pt: Vendo o caminho…
+# tr: Pad zoeken…
+t-ddb09d41 = Pad zoeken…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: {a} op mobiele data · {b} via de relayserver
+t-49ff4396 = { $a } op mobiele data · { $b } via de relayserver
+
+# pt: {nome} não respondeu à medida
+# tr: {nome} heeft niet op de meting gereageerd
+t-33f67cdb = { $nome } heeft niet op de meting gereageerd
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: Dit is het maximum: als het netwerk het niet bijhoudt, komt het volgende nummer lichter binnen. Via de relayserver gaat de muziek tot 96 kbps.
+t-38591ad8 = Dit is het maximum: als het netwerk het niet bijhoudt, komt het volgende nummer lichter binnen. Via de relayserver gaat de muziek tot 96 kbps.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: De selectie is ook op de pc veranderd. Ik heb de twee samengevoegd: controleer voor je toepast.
@@ -1860,10 +2136,6 @@ t-f8033c0c = De tutorial koppelt deze telefoon aan je pc en haalt de eerste muzi
 # tr: Andere manieren om te koppelen
 t-580c8f81 = Andere manieren om te koppelen
 
-# pt: PC
-# tr: Pc
-t-2e000424 = Pc
-
 # pt: Pareado com {pc}.
 # tr: Gekoppeld met {pc}.
 t-c06c71a5 = Gekoppeld met { $pc }.
@@ -2263,10 +2535,6 @@ t-42b919e0 = ID kopiëren
 # pt: De confiança
 # tr: Vertrouwd
 t-4aef7c35 = Vertrouwd
-
-# pt: Este celular
-# tr: Deze telefoon
-t-46cdabbc = Deze telefoon
 
 # pt: Histórico
 # tr: Geschiedenis
@@ -3292,6 +3560,14 @@ t-28c1e3da = de toegang is ingetrokken op Last.fm: log opnieuw in
 # tr: het token werkt niet meer: plak een nieuw
 t-bf1cda3d = het token werkt niet meer: plak een nieuw
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: dit nummer staat niet meer in de collectie van de pc
+t-5ef1cd09 = dit nummer staat niet meer in de collectie van de pc
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: het bestand is niet bereikbaar op de pc (is de schijf aangesloten?)
+t-be04580d = het bestand is niet bereikbaar op de pc (is de schijf aangesloten?)
+
 # pt: Nada para desfazer
 # tr: Niets om ongedaan te maken
 t-014be083 = Niets om ongedaan te maken
@@ -3372,6 +3648,10 @@ t-e18b8486 = overdracht onvolledig
 # tr: ongeldige wachtrij-ID
 t-2f9a9a3a = ongeldige wachtrij-ID
 
+# pt: a faixa mudou no PC
+# tr: het nummer is veranderd op de pc
+t-0ae54c7d = het nummer is veranderd op de pc
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: onbekend apparaat: koppel met de QR-code van de pc
 t-b3495956 = onbekend apparaat: koppel met de QR-code van de pc
@@ -3379,6 +3659,10 @@ t-b3495956 = onbekend apparaat: koppel met de QR-code van de pc
 # pt: arquivo fora do que vai para este aparelho
 # tr: bestand valt buiten wat naar dit apparaat gaat
 t-3f376ee3 = bestand valt buiten wat naar dit apparaat gaat
+
+# pt: capa não encontrada
+# tr: hoes niet gevonden
+t-c61879c0 = hoes niet gevonden
 
 # pt: chamadas demais; espere um pouco
 # tr: te veel aanroepen; wacht even
@@ -3395,6 +3679,10 @@ t-a6d353fd = deze bewerking kan zonder netwerk niet in de wachtrij
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: dit apparaat is ingetrokken op de pc; koppel opnieuw
 t-3414131b = dit apparaat is ingetrokken op de pc; koppel opnieuw
+
+# pt: faixas demais ao mesmo tempo
+# tr: te veel nummers tegelijk
+t-58678732 = te veel nummers tegelijk
 
 # pt: falta permitir este aparelho no PC
 # tr: dit apparaat moet nog toegestaan worden op de pc
@@ -3419,6 +3707,18 @@ t-a5c6c019 = koppelen uit
 # pt: pedido da fila com mais de 14 dias
 # tr: verzoek in de wachtrij ouder dan 14 dagen
 t-129e17df = verzoek in de wachtrij ouder dan 14 dagen
+
+# pt: posição depois do fim
+# tr: positie na het einde
+t-1142461e = positie na het einde
+
+# pt: sem catálogo aqui
+# tr: hier geen catalogus
+t-e7fc83e1 = hier geen catalogus
+
+# pt: sem streaming aqui
+# tr: hier geen streaming
+t-51f12150 = hier geen streaming
 
 # pt: só no próprio PC
 # tr: alleen op de pc zelf
@@ -6180,6 +6480,10 @@ t-553277ce = Wat er naar { $nome } gaat
 # pt: Ou digite o código · {a0}
 # tr: Of typ de code · {a0}
 t-7e2947ba = Of typ de code · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: Luister naar de collectie
+t-394d0bab = Luister naar de collectie
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: Koppelen geweigerd in de instellingen (Netwerk): zet "koppelen accepteren" aan om de QR-code te tonen.

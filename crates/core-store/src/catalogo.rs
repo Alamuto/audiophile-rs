@@ -59,6 +59,14 @@ pub struct Mudou {
     pub sumiu: bool,
 }
 
+/// Quanto um arquivo foi ouvido ([`Banco::historico_pesado`]).
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Ouvido {
+    pub peso: f64,
+    pub no_pc: u64,
+    pub no_aparelho: u64,
+}
+
 impl Banco {
     /// Um valor solto.
     pub fn ajuste(&self, chave: &str) -> Res<Option<String>> {
@@ -281,6 +289,24 @@ impl Banco {
         )?)
     }
 
+    /// O histórico de todos os aparelhos somado por arquivo, cada vez valendo metade a cada `meia_vida` segundos; e
+    /// quantas foram neste PC e no aparelho `nome`.
+    pub fn historico_pesado(&self, nome: &str, agora: i64, meia_vida: f64) -> Res<HashMap<String, Ouvido>> {
+        let mut st = self.conn.prepare("SELECT caminho, quando, aparelho FROM historico")?;
+        let mut r: HashMap<String, Ouvido> = HashMap::new();
+        let mut linhas = st.query([])?;
+        while let Some(l) = linhas.next()? {
+            let caminho: String = l.get(0)?;
+            let quando: i64 = l.get(1)?;
+            let aparelho: String = l.get(2)?;
+            let o = r.entry(caminho).or_default();
+            o.peso += 0.5f64.powf((agora - quando).max(0) as f64 / meia_vida);
+            o.no_pc += u64::from(aparelho == "pc");
+            o.no_aparelho += u64::from(aparelho == nome);
+        }
+        Ok(r)
+    }
+
     /// Caminho → ID, de tudo o que está na coleção.
     pub fn catalogo_ids(&self) -> Res<HashMap<String, String>> {
         let mut st = self.conn.prepare("SELECT caminho, id FROM catalogo WHERE sumiu = 0")?;
@@ -301,6 +327,31 @@ mod testes {
             chave: chave.into(),
             dados: dados.into(),
         }
+    }
+
+    #[test]
+    fn historico_perde_metade_a_cada_meia_vida() {
+        let b = Banco::em_memoria().unwrap();
+        for (c, q, ap) in [
+            ("a", 1000, "pc"),
+            ("a", 900, "Celular"),
+            ("b", 800, "Outro"),
+            ("c", 2000, "pc"),
+        ] {
+            b.conn
+                .execute(
+                    "INSERT INTO historico (caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho)
+                     VALUES (?1, '', '', '', 1, ?2, 1, ?3)",
+                    params![c, q, ap],
+                )
+                .unwrap();
+        }
+        let h = b.historico_pesado("Celular", 1000, 100.0).unwrap();
+        assert!((h["a"].peso - 1.5).abs() < 1e-9 && (h["b"].peso - 0.25).abs() < 1e-9);
+        assert_eq!((h["a"].no_pc, h["a"].no_aparelho), (1, 1));
+        assert_eq!((h["b"].no_pc, h["b"].no_aparelho), (0, 0));
+        // uma data no futuro (relógio torto) vale como agora, não mais
+        assert!((h["c"].peso - 1.0).abs() < 1e-9);
     }
 
     #[test]

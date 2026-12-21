@@ -430,7 +430,7 @@ impl Nucleo {
         }
         if !matches!(
             c.op,
-            Operacao::Manifesto
+            Operacao::Manifesto { .. }
                 | Operacao::Recebidos { .. }
                 | Operacao::Conferir { .. }
                 | Operacao::Catalogo { .. }

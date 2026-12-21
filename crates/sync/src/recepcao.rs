@@ -152,6 +152,10 @@ pub struct Relatorio {
     pub albuns_novos: usize,
     pub versionados: usize,
     pub removidos: usize,
+    /// Os bytes que saíram do aparelho.
+    pub bytes_removidos: u64,
+    /// Saíram da escolha, mas ficaram: o PC não confirmou que tem o mesmo arquivo, ou ele foi mudado aqui.
+    pub mantidos: usize,
     /// Remoção grande esperando confirmação.
     pub retidos: usize,
     /// Álbuns que o aparelho já tinha por outro caminho (mesmo artista e álbum): não vieram.
@@ -409,7 +413,7 @@ pub async fn sincronizar(
     remocao: impl Into<Remocao>,
     progresso: &mut (impl FnMut(&Progresso) + ?Sized),
 ) -> Result<Relatorio, ErroRemoto> {
-    sincronizar_reconhecendo(cliente, raiz, remocao, &HashMap::new(), progresso).await
+    sincronizar_reconhecendo(cliente, raiz, remocao, &HashMap::new(), None, progresso).await
 }
 
 /// Como [`sincronizar`], reconhecendo os álbuns que o aparelho já tem e que não fomos nós que pusemos:
@@ -417,12 +421,13 @@ pub async fn sincronizar(
 /// no aparelho fora do nosso índice. Um álbum do manifesto com a mesma chave e pelo menos tantas faixas
 /// de áudio não é baixado; se nós já tínhamos posto uma cópia dele, ela vai para as versões (30 dias).
 /// Álbum incompleto no aparelho continua vindo inteiro. Do álbum parcial (só as músicas escolhidas), só
-/// dispensa quem tem o disco todo.
+/// dispensa quem tem o disco todo. `livre`: os bytes livres no aparelho.
 pub async fn sincronizar_reconhecendo(
     cliente: &Cliente,
     raiz: &Path,
     remocao: impl Into<Remocao>,
     alheios: &HashMap<String, usize>,
+    livre: Option<u64>,
     progresso: &mut (impl FnMut(&Progresso) + ?Sized),
 ) -> Result<Relatorio, ErroRemoto> {
     // uma rodada por vez: duas juntas gravavam na mesma parte (`<hash>.part`), o hash não conferia e nada
@@ -434,7 +439,7 @@ pub async fn sincronizar_reconhecendo(
     vez.parar.store(false, Ordering::Relaxed);
     std::fs::create_dir_all(raiz.join(TRABALHO)).map_err(io)?;
     limpar_versoes(raiz, agora());
-    let v: Value = cliente.chamar(Operacao::Manifesto).await?;
+    let v: Value = cliente.chamar(Operacao::Manifesto { livre }).await?;
     let mut m: Manifesto = serde_json::from_value(v).map_err(|e| ErroRemoto::novo(codigos::INTERNO, e.to_string()))?;
     let mut indice = Indice::ler(raiz);
     let mut r = Relatorio {
@@ -704,22 +709,7 @@ pub async fn sincronizar_reconhecendo(
     if !remocao.deixa(sair.len(), &m.escolha) {
         r.retidos = sair.len();
     } else {
-        for k in sair {
-            if let Some(p) = destino(raiz, &k) {
-                match std::fs::remove_file(&p) {
-                    Ok(()) => r.removidos += 1,
-                    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-                    Err(e) => {
-                        r.erros.push(format!("{k}: {e}"));
-                        continue;
-                    }
-                }
-                if let Some(d) = p.parent() {
-                    podar_vazias(raiz, d.to_path_buf());
-                }
-            }
-            indice.arquivos.remove(&k);
-        }
+        tirar(cliente, raiz, sair, &mut indice, &dia, &mut r).await?;
     }
     indice.gravar(raiz).map_err(io)?;
     // as partes que sobraram de arquivos que saíram do manifesto
@@ -749,6 +739,122 @@ pub async fn sincronizar_reconhecendo(
     prog.atual.clear();
     progresso(&prog);
     Ok(r)
+}
+
+/// Tira do aparelho o que saiu da escolha. **Nada some sem o PC ter o mesmo arquivo:** o conteúdo é conferido aqui (o
+/// hash do que está no disco, não o do índice) e lá (o PC lê o dele), na hora. O que não confere:
+///
+/// - mudou aqui (outra etiqueta, outro som): fica, e passa a ser do dono do aparelho;
+/// - o PC não tem mais: se são poucos, é um álbum apagado ou trocado lá, e vai para as versões (30 dias); se são muitos,
+///   fica tudo no lugar.
+///
+/// Vai por lotes, cada um gravado no índice: cair no meio deixa o resto para a próxima rodada.
+async fn tirar(
+    cliente: &Cliente,
+    raiz: &Path,
+    sair: Vec<String>,
+    indice: &mut Indice,
+    dia: &str,
+    r: &mut Relatorio,
+) -> Result<(), ErroRemoto> {
+    const LOTE: usize = 40;
+    const LOTE_BYTES: u64 = 256 << 20;
+    let muitos = sair.len() > MAX_REMOVER;
+    let mut resto = sair.into_iter().peekable();
+    // um PC antigo não sabe conferir: vale o de antes (a trava e a confirmação da pessoa)
+    let mut pc_confere = true;
+    while resto.peek().is_some() {
+        let mut lote: Vec<(String, PathBuf, u64, String)> = Vec::new();
+        let mut bytes = 0;
+        while lote.len() < LOTE && bytes < LOTE_BYTES {
+            let Some(k) = resto.next() else { break };
+            let Some((_, esperado)) = indice.arquivos.get(&k).cloned() else {
+                continue;
+            };
+            let Some(p) = destino(raiz, &k).filter(|p| p.is_file()) else {
+                indice.arquivos.remove(&k);
+                continue;
+            };
+            let q = p.clone();
+            let feito = tokio::task::spawn_blocking(move || hash_arquivo(&q))
+                .await
+                .map_err(io)?;
+            match feito {
+                Ok(h) if h == esperado => {
+                    let t = std::fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
+                    bytes += t;
+                    lote.push((k, p, t, h));
+                }
+                Ok(_) => {
+                    indice.arquivos.remove(&k);
+                    r.mantidos += 1;
+                }
+                Err(e) => r.erros.push(format!("{k}: {e}")),
+            }
+        }
+        if lote.is_empty() {
+            continue;
+        }
+        let tem: Vec<bool> = if pc_confere {
+            let arquivos = lote
+                .iter()
+                .map(|(k, _, _, h)| RecebidoArquivo {
+                    caminho: k.clone(),
+                    hash: h.clone(),
+                })
+                .collect();
+            match cliente.chamar(Operacao::Conferir { arquivos }).await {
+                Ok(v) => {
+                    let t = v["tem"].as_array().cloned().unwrap_or_default();
+                    (0..lote.len())
+                        .map(|i| t.get(i).and_then(Value::as_bool).unwrap_or(false))
+                        .collect()
+                }
+                Err(e) if e.codigo == codigos::PEDIDO_INVALIDO => {
+                    pc_confere = false;
+                    vec![true; lote.len()]
+                }
+                // sem resposta, sem apagar: fica para a próxima
+                Err(e) => {
+                    indice.gravar(raiz).map_err(io)?;
+                    return Err(e);
+                }
+            }
+        } else {
+            vec![true; lote.len()]
+        };
+        for ((k, p, t, _), tem) in lote.into_iter().zip(tem) {
+            let feito = if tem {
+                std::fs::remove_file(&p)
+            } else if muitos {
+                r.mantidos += 1;
+                continue;
+            } else {
+                let v = raiz
+                    .join(TRABALHO)
+                    .join("versoes")
+                    .join(dia)
+                    .join(k.replace('/', std::path::MAIN_SEPARATOR_STR));
+                if let Some(d) = v.parent() {
+                    std::fs::create_dir_all(d).map_err(io)?;
+                }
+                let _ = std::fs::remove_file(&v);
+                std::fs::rename(&p, &v)
+            };
+            if let Err(e) = feito {
+                r.erros.push(format!("{k}: {e}"));
+                continue;
+            }
+            r.removidos += 1;
+            r.bytes_removidos += t;
+            indice.arquivos.remove(&k);
+            if let Some(d) = p.parent() {
+                podar_vazias(raiz, d.to_path_buf());
+            }
+        }
+        indice.gravar(raiz).map_err(io)?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]

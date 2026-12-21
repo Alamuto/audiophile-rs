@@ -10,8 +10,8 @@
 //! "as N músicas mais tocadas" é `mais_musicas`.
 //!
 //! Com limite de espaço entra primeiro o que foi marcado música por música; depois o resto escolhido à mão
-//! (álbuns, artistas, playlists, curtidas, pedidos do celular); depois as mais tocadas; depois o resto (com
-//! "tudo"). Cada grupo vai do mais tocado para o menos; o que não cabe fica de fora e é contado.
+//! (álbuns, artistas, playlists, pedidos do celular); depois as mais tocadas; depois as curtidas (2.0); depois o
+//! resto (com "tudo"). Cada grupo vai do mais tocado para o menos; o que não cabe fica de fora e é contado.
 //!
 //! A escolha é uma só por aparelho, guardada no PC e editada pelos dois lados. Quem grava diz de qual escolha
 //! partiu; se ela mudou no meio, [`Selecao::juntar`] soma as duas edições e quem edita confere de novo.
@@ -207,6 +207,12 @@ pub struct Contexto {
     /// Vezes tocadas (PC + este aparelho), por álbum e por música.
     pub vezes: HashMap<String, u64>,
     pub vezes_musica: HashMap<String, u64>,
+    /// As mais ouvidas (R11.5): as vezes com peso, que cai com o tempo, em milésimos. Vazio: valem as vezes.
+    pub pontos: HashMap<String, u64>,
+    /// O que o aparelho já tem ([`chave_musica`]).
+    pub no_aparelho: HashSet<String>,
+    /// O que cabe no aparelho agora, além do limite da escolha.
+    pub teto_bytes: Option<u64>,
     /// Última vez tocada **neste aparelho** (segundos).
     pub ultima_no_aparelho: HashMap<String, i64>,
     /// Quando chegou a este aparelho (segundos; o arquivo mais antigo).
@@ -217,6 +223,18 @@ pub struct Contexto {
     pub curtidas: HashSet<String>,
     pub pedidos: HashSet<String>,
     pub agora: i64,
+}
+
+impl Contexto {
+    /// Quanto uma música é ouvida, para pôr em ordem.
+    pub fn pontos_de(&self, musica: &str) -> u64 {
+        let m = if self.pontos.is_empty() {
+            &self.vezes_musica
+        } else {
+            &self.pontos
+        };
+        m.get(musica).copied().unwrap_or(0)
+    }
 }
 
 /// Um álbum dos prontos, como a escolha o vê.
@@ -308,7 +326,7 @@ fn artista_de(pasta: &str) -> String {
 
 /// Um candidato a ir: o álbum inteiro, ou uma música dele.
 struct Candidato<'a> {
-    /// 0 marcada música por música, 1 o resto à mão, 2 mais tocadas, 3 tudo.
+    /// 0 marcada música por música, 1 o resto à mão, 2 mais tocadas, 3 curtidas, 4 tudo.
     prioridade: u8,
     vezes: u64,
     nome: &'a str,
@@ -336,16 +354,25 @@ pub fn escolher(albuns: &[AlbumPronto], s: &Selecao, cx: &Contexto) -> Escolha {
         .map(String::as_str)
         .collect();
     let vezes = |p: &str| cx.vezes.get(p).copied().unwrap_or(0);
-    let vezes_m = |m: &str| cx.vezes_musica.get(m).copied().unwrap_or(0);
+    let vezes_m = |m: &str| cx.pontos_de(m);
     // os mais tocados: os N com mais vezes (pelo menos uma)
-    fn mais(mut v: Vec<(&str, u64)>, n: u32) -> HashSet<&str> {
+    // e a folga: o que o aparelho já tem só sai abaixo de 1,25 N, para uma música na beira da lista não ficar
+    // entrando e saindo
+    fn mais<'a>(mut v: Vec<(&'a str, u64)>, n: u32, tem: &HashSet<String>) -> HashSet<&'a str> {
         v.retain(|x| x.1 > 0);
         v.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
-        v.into_iter().take(n as usize).map(|x| x.0).collect()
+        let n = n as usize;
+        v.into_iter()
+            .take(n + n / 4)
+            .enumerate()
+            .filter(|(i, x)| *i < n || tem.contains(x.0))
+            .map(|(_, x)| x.0)
+            .collect()
     }
     let mais_albuns = mais(
         albuns.iter().map(|a| (a.pasta.as_str(), vezes(&a.pasta))).collect(),
         s.mais_tocadas,
+        &HashSet::new(),
     );
     let mais_musicas = if s.mais_musicas == 0 {
         HashSet::new()
@@ -357,6 +384,7 @@ pub fn escolher(albuns: &[AlbumPronto], s: &Selecao, cx: &Contexto) -> Escolha {
                 .map(|(m, _)| (m.as_str(), vezes_m(m)))
                 .collect(),
             s.mais_musicas,
+            &cx.no_aparelho,
         )
     };
     let limite_limpeza = (s.limpeza_meses > 0).then(|| cx.agora - i64::from(s.limpeza_meses) * 30 * 86_400);
@@ -370,13 +398,12 @@ pub fn escolher(albuns: &[AlbumPronto], s: &Selecao, cx: &Contexto) -> Escolha {
             let prioridade = if a_dedo.contains(m) {
                 achadas += 1;
                 0
-            } else if musicas_de_playlists.contains(m)
-                || (s.curtidas && cx.curtidas.contains(m))
-                || (s.pedidos && cx.pedidos.contains(m))
-            {
+            } else if musicas_de_playlists.contains(m) || (s.pedidos && cx.pedidos.contains(m)) {
                 1
             } else if mais_musicas.contains(m) {
                 2
+            } else if s.curtidas && cx.curtidas.contains(m) {
+                3
             } else {
                 continue;
             };
@@ -406,7 +433,7 @@ pub fn escolher(albuns: &[AlbumPronto], s: &Selecao, cx: &Contexto) -> Escolha {
                         continue;
                     }
                 }
-                3
+                4
             } else {
                 continue;
             };
@@ -425,7 +452,11 @@ pub fn escolher(albuns: &[AlbumPronto], s: &Selecao, cx: &Contexto) -> Escolha {
             .then(b.vezes.cmp(&a.vezes))
             .then(a.nome.cmp(b.nome))
     });
-    let limite = s.limite_mb.saturating_mul(1024 * 1024);
+    let limite = match (s.limite_mb.saturating_mul(1024 * 1024), cx.teto_bytes) {
+        (l, None) => l,
+        (0, Some(t)) => t,
+        (l, Some(t)) => l.min(t),
+    };
     let mut usado = 0u64;
     // por álbum: as músicas que já entraram
     let mut levadas: Vec<HashSet<usize>> = vec![HashSet::new(); albuns.len()];
@@ -748,6 +779,49 @@ mod testes {
         // "tudo" completa todos
         s2.tudo = true;
         assert!(escolher(&com_musicas(), &s2, &cx).parciais.is_empty());
+    }
+
+    #[test]
+    fn mais_ouvidas_valem_pelo_peso_e_tem_folga_para_quem_ja_esta() {
+        let mut cx = Contexto::default();
+        for (m, n, p) in [
+            ("a/um/01 a", 50, 1),
+            ("a/um/02 b", 9, 90),
+            ("a/um/03 c", 8, 80),
+            ("b/dois/01 a", 7, 70),
+            ("b/dois/02 b", 6, 60),
+            ("b/dois/03 c", 5, 50),
+        ] {
+            cx.vezes_musica.insert(m.into(), n);
+            cx.pontos.insert(m.into(), p);
+        }
+        let s = so(|s| s.mais_musicas = 4);
+        // a mais tocada de sempre, que ninguém ouve há tempos, fica de fora
+        let e = escolher(&com_musicas(), &s, &cx);
+        assert!(!e.leva("A/Um/01 a.opus") && e.leva("A/Um/02 b.opus") && !e.leva("B/Dois/03 c.opus"));
+        // a 5ª de 4 (1,25 N) fica se já está no aparelho; não estando, não entra
+        cx.no_aparelho.insert("b/dois/03 c".into());
+        assert!(escolher(&com_musicas(), &s, &cx).leva("B/Dois/03 c.opus"));
+        // a 6ª já passou da folga
+        cx.no_aparelho.insert("a/um/01 a".into());
+        assert!(!escolher(&com_musicas(), &s, &cx).leva("A/Um/01 a.opus"));
+    }
+
+    #[test]
+    fn no_aperto_a_mais_ouvida_vem_antes_da_curtida() {
+        let mut cx = Contexto::default();
+        cx.pontos.insert("a/um/02 b".into(), 9);
+        cx.curtidas.insert("b/dois/01 a".into());
+        let s = so(|s| {
+            s.mais_musicas = 1;
+            s.curtidas = true;
+        });
+        assert!(escolher(&com_musicas(), &s, &cx).leva("B/Dois/01 a.opus"));
+        // só cabe uma no aparelho: o espaço livre dele limita mesmo sem limite na escolha
+        cx.teto_bytes = Some(12 << 20);
+        let e = escolher(&com_musicas(), &s, &cx);
+        assert!(e.leva("A/Um/02 b.opus") && !e.leva("B/Dois/01 a.opus"));
+        assert_eq!(e.musicas_fora_por_espaco, 1);
     }
 
     #[test]

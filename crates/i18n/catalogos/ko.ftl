@@ -360,9 +360,21 @@ t-7f7c2630 = 앨범 { $n }/{ $total }
 # tr: 이 곡을 재생하지 못했어요 ({e})
 t-5ff0ff05 = 이 곡을 재생하지 못했어요 ({ $e })
 
+# pt: O PC ainda está preparando esta faixa: pula assim que der
+# tr: PC가 아직 이 곡을 준비 중입니다. 준비되는 대로 건너뜁니다
+t-832f61a9 = PC가 아직 이 곡을 준비 중입니다. 준비되는 대로 건너뜁니다
+
 # pt: Rádio de {v}
 # tr: {v} 라디오
 t-6e80cf62 = { $v } 라디오
+
+# pt: Sem contato com o PC. A música continua sozinha quando ele voltar.
+# tr: PC와 연결되지 않았습니다. PC가 돌아오면 음악이 자동으로 이어집니다.
+t-a9008f3b = PC와 연결되지 않았습니다. PC가 돌아오면 음악이 자동으로 이어집니다.
+
+# pt: Sem contato com o PC: pulei para uma faixa que está no celular
+# tr: PC와 연결되지 않아 이 휴대폰에 있는 곡으로 넘어갔습니다
+t-491c3632 = PC와 연결되지 않아 이 휴대폰에 있는 곡으로 넘어갔습니다
 
 # pt: Sua seleção
 # tr: 내 선택
@@ -524,6 +536,10 @@ t-97463b53 = ReplayGain 앨범
 # tr: {titulo} 라디오
 t-2c7258a1 = { $titulo } 라디오
 
+# pt: Só no PC: toca pela rede
+# tr: PC에서만: 네트워크로 재생
+t-3d9646e5 = PC에서만: 네트워크로 재생
+
 # pt: Tirar todas das amadas
 # tr: 모두 좋아요에서 제거
 t-97e7ea1f = 모두 좋아요에서 제거
@@ -531,6 +547,10 @@ t-97e7ea1f = 모두 좋아요에서 제거
 # pt: Toca a seguir
 # tr: 다음에 재생
 t-388933ae = 다음에 재생
+
+# pt: Tocada
+# tr: 재생함
+t-4332d5db = 재생함
 
 # pt: Tocando da playlist
 # tr: 재생목록에서 재생 중
@@ -567,6 +587,10 @@ t-7e07241f = 플레이어 열기
 # pt: Adicionar a uma playlist
 # tr: 재생목록에 추가
 t-c7991823 = 재생목록에 추가
+
+# pt: Esperando o PC…
+# tr: PC를 기다리는 중…
+t-43d7eed4 = PC를 기다리는 중…
 
 # pt: Tirar das amadas
 # tr: 좋아요에서 제거
@@ -615,6 +639,10 @@ t-6f996cc5 = 추가됨
 # pt: Alfabética
 # tr: 가나다순
 t-6e933dea = 가나다순
+
+# pt: Baixadas
+# tr: 다운로드됨
+t-e7aa9778 = 다운로드됨
 
 # pt: Crie e adicione faixas pela folha de ações
 # tr: 작업 시트에서 만들고 곡을 추가하세요
@@ -728,6 +756,10 @@ t-bda1e2a4 = 앨범 · { $v }
 # tr: 좋아요함
 t-9d660d75 = 좋아요함
 
+# pt: Baixada neste celular
+# tr: 이 휴대폰에 다운로드됨
+t-f0c36954 = 이 휴대폰에 다운로드됨
+
 # pt: HI-RES
 # tr: HI-RES
 t-03d1fca9 = HI-RES
@@ -739,6 +771,14 @@ t-ca566016 = 더보기
 # pt: Selecionada
 # tr: 선택됨
 t-ba7471e1 = 선택됨
+
+# pt: Sem contato com o PC: esta faixa não está no celular
+# tr: PC와 연결되지 않았습니다: 이 곡은 휴대폰에 없습니다
+t-82d2b87f = PC와 연결되지 않았습니다: 이 곡은 휴대폰에 없습니다
+
+# pt: Só no PC, e ele não responde
+# tr: PC에서만 가능하며, PC가 응답하지 않습니다
+t-0d914dac = PC에서만 가능하며, PC가 응답하지 않습니다
 
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: DAC이 곡을 원래의 샘플링 레이트와 비트 심도로 받으며, 믹싱이나 게인이 없어요. 앱을 다음에 열 때부터 적용돼요.
@@ -803,6 +843,10 @@ t-bef3eebc = 벨소리, 알람, 녹음, 오디오북은 제외해요
 # pt: Depois de 3 segundos, “anterior” reinicia a faixa
 # tr: 3초 후에는 “이전”이 곡을 처음부터 다시 재생해요
 t-7778783a = 3초 후에는 “이전”이 곡을 처음부터 다시 재생해요
+
+# pt: Em casa: {a} · fora: {b}
+# tr: 집: {a} · 외부: {b}
+t-cc55f011 = 집: { $a } · 외부: { $b }
 
 # pt: Estatísticas junto com o PC
 # tr: PC와 통계 함께 쓰기
@@ -911,6 +955,10 @@ t-964caa46 = 이 폴더에 있는 항목은 컬렉션에서 제외돼요
 # pt: Os padrões ( ; / feat. & )
 # tr: 기본값 ( ; / feat. & )
 t-88479987 = 기본값 ( ; / feat. & )
+
+# pt: Ouvir a coleção do PC
+# tr: PC 컬렉션 듣기
+t-3d1f04a9 = PC 컬렉션 듣기
 
 # pt: PC e sincronização
 # tr: PC와 동기화
@@ -1392,9 +1440,237 @@ t-002be3b1 = 대기열 반복
 # tr: 내 대기열
 t-e013fe96 = 내 대기열
 
+# pt: do PC
+# tr: PC에서
+t-a2911265 = PC에서
+
+# pt: do PC, direto
+# tr: PC에서, 직접
+t-924b155a = PC에서, 직접
+
+# pt: do PC, em casa
+# tr: PC에서, 집에서
+t-3f2d8891 = PC에서, 집에서
+
+# pt: do PC, pelo relay
+# tr: PC에서, 릴레이 경유
+t-5b77d39a = PC에서, 릴레이 경유
+
+# pt: guardada no celular
+# tr: 휴대폰에 보관됨
+t-8cba5d03 = 휴대폰에 보관됨
+
 # pt: sincronizada · {origem}
 # tr: 동기화됨 · {origem}
 t-b7fb14c6 = 동기화됨 · { $origem }
+
+# pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+# tr: 음악은 지원 서버를 거쳐 암호화되어 최대 96 kbps로 전송됩니다. 대량 다운로드는 직접 연결을 기다립니다.
+t-ebf62060 = 음악은 지원 서버를 거쳐 암호화되어 최대 96 kbps로 전송됩니다. 대량 다운로드는 직접 연결을 기다립니다.
+
+# pt: A operadora do celular e a internet do PC dividem o mesmo endereço entre muitos clientes (CGNAT), e uma não acha a outra.
+# tr: 휴대폰 통신사와 PC의 인터넷 회선이 많은 고객과 같은 주소를 공유하고 있어(CGNAT), 서로를 찾지 못합니다.
+t-2e34a0d9 = 휴대폰 통신사와 PC의 인터넷 회선이 많은 고객과 같은 주소를 공유하고 있어(CGNAT), 서로를 찾지 못합니다.
+
+# pt: A operadora do celular troca de porta a cada conexão. No Wi-Fi costuma dar direto.
+# tr: 휴대폰 통신사는 연결할 때마다 포트를 바꿉니다. Wi-Fi에서는 보통 직접 연결됩니다.
+t-b4c4efd9 = 휴대폰 통신사는 연결할 때마다 포트를 바꿉니다. Wi-Fi에서는 보통 직접 연결됩니다.
+
+# pt: A rede do PC bloqueia a conexão direta (UDP). Veja o firewall do PC e do roteador.
+# tr: PC의 네트워크가 직접 연결(UDP)을 차단하고 있습니다. PC와 공유기의 방화벽을 확인하세요.
+t-0a34e1b1 = PC의 네트워크가 직접 연결(UDP)을 차단하고 있습니다. PC와 공유기의 방화벽을 확인하세요.
+
+# pt: A rede em que o celular está bloqueia a conexão direta (UDP). É comum em Wi-Fi de empresa, escola e hotel.
+# tr: 휴대폰이 연결된 네트워크가 직접 연결(UDP)을 차단하고 있습니다. 회사, 학교, 호텔 Wi-Fi에서 흔합니다.
+t-217fd2ed = 휴대폰이 연결된 네트워크가 직접 연결(UDP)을 차단하고 있습니다. 회사, 학교, 호텔 Wi-Fi에서 흔합니다.
+
+# pt: Ainda não se sabe
+# tr: 아직 알 수 없음
+t-c9b5a2ac = 아직 알 수 없음
+
+# pt: As músicas baixadas ficam
+# tr: 다운로드한 음악 보관
+t-00e7b21d = 다운로드한 음악 보관
+
+# pt: Até {gb} GB; {usado} em uso. O que está guardado toca sem o PC
+# tr: 최대 {gb} GB, {usado} 사용 중. 보관된 곡은 PC 없이도 재생됩니다
+t-d09d3293 = 최대 { $gb } GB, { $usado } 사용 중. 보관된 곡은 PC 없이도 재생됩니다
+
+# pt: Conexão direta liberada (UDP)
+# tr: 직접 연결 허용됨 (UDP)
+t-1970f300 = 직접 연결 허용됨 (UDP)
+
+# pt: Dados neste mês
+# tr: 이번 달 데이터
+t-03b45814 = 이번 달 데이터
+
+# pt: Diagnóstico da conexão
+# tr: 연결 진단
+t-752d2b13 = 연결 진단
+
+# pt: Direto pela internet
+# tr: 인터넷을 통한 직접 연결
+t-9a1035d7 = 인터넷을 통한 직접 연결
+
+# pt: Economia de dados
+# tr: 데이터 절약
+t-35e4797a = 데이터 절약
+
+# pt: Em casa
+# tr: 집
+t-1b48b3ad = 집
+
+# pt: Espera até a última faixa começar
+# tr: 마지막 곡이 시작될 때까지 기다림
+t-d75d443f = 마지막 곡이 시작될 때까지 기다림
+
+# pt: Este celular
+# tr: 이 휴대폰
+t-46cdabbc = 이 휴대폰
+
+# pt: Esvaziado
+# tr: 비워짐
+t-e50b7281 = 비워짐
+
+# pt: Esvaziar o que está guardado
+# tr: 보관된 항목 비우기
+t-60d2f16f = 보관된 항목 비우기
+
+# pt: Esvaziar o que está guardado?
+# tr: 보관된 항목을 비울까요?
+t-bc11e0f0 = 보관된 항목을 비울까요?
+
+# pt: Guardar o que eu ouço
+# tr: 들은 곡 보관
+t-17421336 = 들은 곡 보관
+
+# pt: Ida e volta até o PC
+# tr: PC까지 왕복
+t-f8a98b67 = PC까지 왕복
+
+# pt: Medidas
+# tr: 측정
+t-9cb9bd9c = 측정
+
+# pt: Medindo…
+# tr: 측정 중…
+t-31acd889 = 측정 중…
+
+# pt: Medir agora
+# tr: 지금 측정
+t-694fb982 = 지금 측정
+
+# pt: Nos dados móveis, a música vem a até 96 kbps
+# tr: 모바일 데이터에서는 음악이 최대 96 kbps로 전송됩니다
+t-e3c57706 = 모바일 데이터에서는 음악이 최대 96 kbps로 전송됩니다
+
+# pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
+# tr: PC의 Audiophile이 2.0 이전 버전이라 컬렉션을 보내지 않습니다. PC에서 앱을 업데이트하세요. 그 전까지는 모든 것이 전과 같이 작동합니다.
+t-aa31648a = PC의 Audiophile이 2.0 이전 버전이라 컬렉션을 보내지 않습니다. PC에서 앱을 업데이트하세요. 그 전까지는 모든 것이 전과 같이 작동합니다.
+
+# pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
+# tr: PC에서 이 휴대폰의 컬렉션 듣기를 허용하지 않았습니다. PC에서 기기를 열고 이 휴대폰의 "듣기"를 켜세요.
+t-b36a1bcf = PC에서 이 휴대폰의 컬렉션 듣기를 허용하지 않았습니다. PC에서 기기를 열고 이 휴대폰의 "듣기"를 켜세요.
+
+# pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
+# tr: PC가 켜져 있고 인터넷에 연결되어 있으며 Audiophile이 열려 있어야 합니다.
+t-ec646a67 = PC가 켜져 있고 인터넷에 연결되어 있으며 Audiophile이 열려 있어야 합니다.
+
+# pt: O arquivo do PC, sem mexer
+# tr: PC의 파일 (변경 없음)
+t-9fb6f707 = PC의 파일 (변경 없음)
+
+# pt: O celular achou o PC de fora de casa, sem ninguém no meio.
+# tr: 집 밖에서 중간에 아무도 거치지 않고 휴대폰이 PC에 연결되었습니다.
+t-159c1774 = 집 밖에서 중간에 아무도 거치지 않고 휴대폰이 PC에 연결되었습니다.
+
+# pt: O celular e o PC estão na mesma rede. A música vem direto, sem passar pela internet.
+# tr: 휴대폰과 PC가 같은 네트워크에 있습니다. 음악이 인터넷을 거치지 않고 직접 전달됩니다.
+t-89c93576 = 휴대폰과 PC가 같은 네트워크에 있습니다. 음악이 인터넷을 거치지 않고 직접 전달됩니다.
+
+# pt: O roteador do PC troca de porta a cada conexão. Ligar o UPnP nele costuma resolver.
+# tr: PC의 공유기가 연결할 때마다 포트를 바꿉니다. 공유기에서 UPnP를 켜면 보통 해결됩니다.
+t-421e876f = PC의 공유기가 연결할 때마다 포트를 바꿉니다. 공유기에서 UPnP를 켜면 보통 해결됩니다.
+
+# pt: Os dois lados ainda procuram um caminho direto. O app tenta de novo a cada minuto enquanto toca.
+# tr: 양쪽 모두 직접 연결 경로를 찾고 있습니다. 재생 중에는 1분마다 다시 시도합니다.
+t-5ff18676 = 양쪽 모두 직접 연결 경로를 찾고 있습니다. 재생 중에는 1분마다 다시 시도합니다.
+
+# pt: Ouvido pela rede, desde que abriu
+# tr: 앱을 연 뒤 네트워크로 들은 곡
+t-6a45b4ca = 앱을 연 뒤 네트워크로 들은 곡
+
+# pt: PC
+# tr: PC
+t-2e000424 = PC
+
+# pt: Paradas para carregar, desde que abriu
+# tr: 앱을 연 뒤 로딩으로 멈춘 횟수
+t-a252865b = 앱을 연 뒤 로딩으로 멈춘 횟수
+
+# pt: Pareie com o PC para ouvir daqui toda a coleção de lá.
+# tr: PC와 페어링하면 여기서 PC의 전체 컬렉션을 들을 수 있습니다.
+t-9a5389d7 = PC와 페어링하면 여기서 PC의 전체 컬렉션을 들을 수 있습니다.
+
+# pt: Pelo relay
+# tr: 릴레이 경유
+t-cd5f4aa6 = 릴레이 경유
+
+# pt: Perto de {mb} MB por hora
+# tr: 시간당 약 {mb} MB
+t-6385fde7 = 시간당 약 { $mb } MB
+
+# pt: Por onde o celular fala com o PC, e por quê
+# tr: 휴대폰이 PC와 통신하는 방법과 이유
+t-db8bdc0d = 휴대폰이 PC와 통신하는 방법과 이유
+
+# pt: Porta aberta no roteador
+# tr: 공유기에서 포트 열림
+t-95fe9679 = 공유기에서 포트 열림
+
+# pt: Quedas retomadas sem parar a música
+# tr: 음악을 멈추지 않고 끊김 복구
+t-57fa2e76 = 음악을 멈추지 않고 끊김 복구
+
+# pt: Rede difícil de achar de fora
+# tr: 밖에서 찾기 어려운 네트워크
+t-71eb4a87 = 밖에서 찾기 어려운 네트워크
+
+# pt: Relay em uso
+# tr: 릴레이 사용 중
+t-143c00fd = 릴레이 사용 중
+
+# pt: Som em casa
+# tr: 집에서의 소리
+t-90a15430 = 집에서의 소리
+
+# pt: Som fora de casa
+# tr: 외부에서의 소리
+t-1c344591 = 외부에서의 소리
+
+# pt: Só o que ficou guardado ao ouvir pela rede. As músicas baixadas e as suas continuam no celular.
+# tr: 네트워크로 들을 때 보관된 것만 해당됩니다. 다운로드한 음악과 직접 추가한 음악은 휴대폰에 그대로 남습니다.
+t-4b15774e = 네트워크로 들을 때 보관된 것만 해당됩니다. 다운로드한 음악과 직접 추가한 음악은 휴대폰에 그대로 남습니다.
+
+# pt: Velocidade medida
+# tr: 측정된 속도
+t-dbb29869 = 측정된 속도
+
+# pt: Vendo o caminho…
+# tr: 경로 확인 중…
+t-ddb09d41 = 경로 확인 중…
+
+# pt: {a} na rede do celular · {b} pelo relay
+# tr: 휴대폰 데이터 {a} · 릴레이 {b}
+t-49ff4396 = 휴대폰 데이터 { $a } · 릴레이 { $b }
+
+# pt: {nome} não respondeu à medida
+# tr: {nome}이(가) 측정에 응답하지 않았습니다
+t-33f67cdb = { $nome }이(가) 측정에 응답하지 않았습니다
+
+# pt: É o máximo: se a rede não der conta, a próxima faixa vem mais leve. Pelo relay, a música vai a até 96 kbps.
+# tr: 이것이 최대치입니다. 네트워크가 따라가지 못하면 다음 곡은 더 가볍게 옵니다. 릴레이 경유 시 음악은 최대 96 kbps입니다.
+t-38591ad8 = 이것이 최대치입니다. 네트워크가 따라가지 못하면 다음 곡은 더 가볍게 옵니다. 릴레이 경유 시 음악은 최대 96 kbps입니다.
 
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: PC에서도 선택이 바뀌었어요. 두 가지를 합쳤어요. 적용하기 전에 확인해 주세요.
@@ -1860,10 +2136,6 @@ t-f8033c0c = 튜토리얼은 이 휴대폰을 PC에 연결하고 첫 음악을 �
 # tr: 다른 페어링 방법
 t-580c8f81 = 다른 페어링 방법
 
-# pt: PC
-# tr: PC
-t-2e000424 = PC
-
 # pt: Pareado com {pc}.
 # tr: {pc}와(과) 페어링됨.
 t-c06c71a5 = { $pc }와(과) 페어링됨.
@@ -2263,10 +2535,6 @@ t-42b919e0 = ID 복사
 # pt: De confiança
 # tr: 신뢰함
 t-4aef7c35 = 신뢰함
-
-# pt: Este celular
-# tr: 이 휴대폰
-t-46cdabbc = 이 휴대폰
 
 # pt: Histórico
 # tr: 기록
@@ -3292,6 +3560,14 @@ t-28c1e3da = Last.fm에서 접근이 취소되었습니다: 다시 로그인하�
 # tr: 토큰이 더 이상 유효하지 않습니다: 새 토큰을 붙여 넣으세요
 t-bf1cda3d = 토큰이 더 이상 유효하지 않습니다: 새 토큰을 붙여 넣으세요
 
+# pt: esta faixa não está mais na coleção do PC
+# tr: 이 곡은 PC 컬렉션에 더 이상 없습니다
+t-5ef1cd09 = 이 곡은 PC 컬렉션에 더 이상 없습니다
+
+# pt: o arquivo não está acessível no PC (o disco está ligado?)
+# tr: PC에서 파일에 접근할 수 없습니다 (드라이브가 연결되어 있나요?)
+t-be04580d = PC에서 파일에 접근할 수 없습니다 (드라이브가 연결되어 있나요?)
+
 # pt: Nada para desfazer
 # tr: 취소할 항목이 없어요
 t-014be083 = 취소할 항목이 없어요
@@ -3372,6 +3648,10 @@ t-e18b8486 = 전송이 완료되지 않았습니다
 # tr: 잘못된 대기열 ID
 t-2f9a9a3a = 잘못된 대기열 ID
 
+# pt: a faixa mudou no PC
+# tr: PC에서 곡이 바뀌었습니다
+t-0ae54c7d = PC에서 곡이 바뀌었습니다
+
 # pt: aparelho desconhecido: pareie pelo QR do PC
 # tr: 알 수 없는 기기: PC의 QR 코드로 페어링하세요
 t-b3495956 = 알 수 없는 기기: PC의 QR 코드로 페어링하세요
@@ -3379,6 +3659,10 @@ t-b3495956 = 알 수 없는 기기: PC의 QR 코드로 페어링하세요
 # pt: arquivo fora do que vai para este aparelho
 # tr: 이 기기로 가는 대상이 아닌 파일
 t-3f376ee3 = 이 기기로 가는 대상이 아닌 파일
+
+# pt: capa não encontrada
+# tr: 커버를 찾을 수 없음
+t-c61879c0 = 커버를 찾을 수 없음
 
 # pt: chamadas demais; espere um pouco
 # tr: 호출이 너무 많습니다. 잠시 기다리세요
@@ -3395,6 +3679,10 @@ t-a6d353fd = 이 작업은 네트워크 없이 대기열에 넣을 수 없습니
 # pt: este aparelho foi revogado no PC; pareie de novo
 # tr: 이 기기는 PC에서 취소되었습니다. 다시 페어링하세요
 t-3414131b = 이 기기는 PC에서 취소되었습니다. 다시 페어링하세요
+
+# pt: faixas demais ao mesmo tempo
+# tr: 동시에 너무 많은 곡
+t-58678732 = 동시에 너무 많은 곡
 
 # pt: falta permitir este aparelho no PC
 # tr: 이 기기를 아직 PC에서 허용해야 합니다
@@ -3419,6 +3707,18 @@ t-a5c6c019 = 페어링 꺼짐
 # pt: pedido da fila com mais de 14 dias
 # tr: 14일이 지난 대기열 요청
 t-129e17df = 14일이 지난 대기열 요청
+
+# pt: posição depois do fim
+# tr: 위치가 끝을 넘었습니다
+t-1142461e = 위치가 끝을 넘었습니다
+
+# pt: sem catálogo aqui
+# tr: 여기에는 카탈로그가 없음
+t-e7fc83e1 = 여기에는 카탈로그가 없음
+
+# pt: sem streaming aqui
+# tr: 여기에서는 스트리밍 없음
+t-51f12150 = 여기에서는 스트리밍 없음
 
 # pt: só no próprio PC
 # tr: PC 자체에서만
@@ -6180,6 +6480,10 @@ t-553277ce = { $nome }(으)로 전송되는 항목
 # pt: Ou digite o código · {a0}
 # tr: 또는 코드를 입력하세요 · {a0}
 t-7e2947ba = 또는 코드를 입력하세요 · { $a0 }
+
+# pt: Ouvir a coleção
+# tr: 컬렉션 듣기
+t-394d0bab = 컬렉션 듣기
 
 # pt: Pareamento recusado nas configurações (Rede): ligue "aceitar pareamento" para mostrar o QR.
 # tr: 설정(네트워크)에서 페어링이 거부됐어요. QR을 표시하려면 “페어링 허용”을 켜세요.
