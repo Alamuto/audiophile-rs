@@ -5941,9 +5941,9 @@ t-b24c635f = The 200 most played and your loved songs are kept on the phone, in 
 # tr: The most played and your loved songs are already kept on the phone
 t-e14129e9 = The most played and your loved songs are already kept on the phone
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Downloading. If the person is busy, it waits its turn in their queue.
-t-cf14c961 = Downloading. If the person is busy, it waits its turn in their queue.
+# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
+# tr: Downloading. On Soulseek it may have to wait its turn in the other person's queue.
+t-3e0ebbfe = Downloading. On Soulseek it may have to wait its turn in the other person's queue.
 
 # pt: Baixar o app
 # tr: Download the app
@@ -5973,6 +5973,10 @@ t-b0c561df = It arrived. The Pipeline is tidying it up.
 # tr: Click "Turn on the channel": the code for the phone shows up next.
 t-9d90e798 = Click "Turn on the channel": the code for the phone shows up next.
 
+# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
+# tr: With one that downloads music, search in the Plugins tab of Search or paste a link. What arrives goes through the Pipeline, like everything else.
+t-87fbde9f = With one that downloads music, search in the Plugins tab of Search or paste a link. What arrives goes through the Pipeline, like everything else.
+
 # pt: Como achar música nova
 # tr: How to find new music
 t-e6abdfa4 = How to find new music
@@ -6000,10 +6004,6 @@ t-f138c5cc = Check your internet connection. The app keeps trying on its own.
 # pt: Corrigir a conta
 # tr: Fix the account
 t-b1a913a0 = Fix the account
-
-# pt: Criar ou entrar
-# tr: Create or sign in
-t-90f95bae = Create or sign in
 
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: After the download it works on its own: checks that the file is complete, fills in the details and cover, and saves it in the right folder.
@@ -6041,6 +6041,10 @@ t-cfd3613c = Equalizer
 # tr: Choose the collection folder, even if empty: it's shared on its own, and others see only the music and what comes with the albums (lyrics, covers, booklet).
 t-e307120a = Choose the collection folder, even if empty: it's shared on its own, and others see only the music and what comes with the albums (lyrics, covers, booklet).
 
+# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
+# tr: Choose where to start. A plugin is a file you install in Settings; Soulseek only asks for a name and a password.
+t-48deb86a = Choose where to start. A plugin is a file you install in Settings; Soulseek only asks for a name and a password.
+
 # pt: Escolher a pasta da coleção
 # tr: Choose the collection folder
 t-77696d25 = Choose the collection folder
@@ -6057,13 +6061,13 @@ t-32d290e2 = Choose a folder
 # tr: Stats, at the top of the window
 t-856e5638 = Stats, at the top of the window
 
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: This step uses Soulseek, which you left aside. If you change your mind, start with the account, in step 2.
-t-c39ea71a = This step uses Soulseek, which you left aside. If you change your mind, start with the account, in step 2.
-
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC keeps all the sound and takes more space. MP3 at 320 already sounds very good and downloads faster.
 t-d830bd91 = FLAC keeps all the sound and takes more space. MP3 at 320 already sounds very good and downloads faster.
+
+# pt: Instalar um plugin
+# tr: Install a plugin
+t-8cb7d3d2 = Install a plugin
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: It's in your collection. Listen to it: the step is marked halfway through the song.
@@ -6121,9 +6125,9 @@ t-ddb02b96 = Nothing found? Try just the artist, or only part of the title. On t
 # tr: Not now
 t-5a4239ab = Not now
 
-# pt: Não quero usar o Soulseek
-# tr: I don't want to use Soulseek
-t-9a9df293 = I don't want to use Soulseek
+# pt: Não quero baixar músicas
+# tr: I don't want to download music
+t-6576c4b0 = I don't want to download music
 
 # pt: Não uso celular
 # tr: I don't use a phone
@@ -6181,6 +6185,10 @@ t-876219cb = Your account name is public, and others only see the folders you sh
 # tr: What the Pipeline does
 t-ec81ed7a = What the Pipeline does
 
+# pt: O que são os plugins
+# tr: What plugins are
+t-5ef8dcf5 = What plugins are
+
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: What you brought from Spotify is already here.
 t-9f543fd6 = What you brought from Spotify is already here.
@@ -6225,9 +6233,9 @@ t-1c670dc6 = Playlists, in the sidebar
 # tr: That's why the same search changes from one day to the next, and why a download may wait its turn or stop if the person turns off their computer.
 t-c2bc0e3d = That's why the same search changes from one day to the next, and why a download may wait its turn or stop if the person turns off their computer.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: First, the Soulseek account: that's how the music arrives.
-t-77f570f1 = First, the Soulseek account: that's how the music arrives.
+# pt: Primeiro escolha de onde a música vem, no passo 2.
+# tr: First choose where the music comes from, in step 2.
+t-42bba1ea = First choose where the music comes from, in step 2.
 
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: First turn on the Pipeline: it tidies up what arrives and puts it in your collection.
@@ -6257,6 +6265,14 @@ t-9ff8fa1d = Follow artists
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
+# tr: They are small programs you install in Settings › Plugins. Each one does one thing: download music, bring lyrics, fix details or find links.
+t-0944958b = They are small programs you install in Settings › Plugins. Each one does one thing: download music, bring lyrics, fix details or find links.
+
+# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
+# tr: Only for people who use Soulseek. If you want to use it, start with step 2.
+t-caa796a4 = Only for people who use Soulseek. If you want to use it, start with step 2.
+
 # pt: Tentar agora
 # tr: Try now
 t-66958387 = Try now
@@ -6277,10 +6293,6 @@ t-ba4ccb02 = Switch account
 # tr: A device is asking to join. Check the name and allow it.
 t-371b0bf5 = A device is asking to join. Check the name and allow it.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: A free name and a password are enough. No email, no sign-up form.
-t-ccdd41fe = A free name and a password are enough. No email, no sign-up form.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: A request stopped and needs you: see why in the Pipeline.
 t-70106ac6 = A request stopped and needs you: see why in the Pipeline.
@@ -6292,6 +6304,10 @@ t-d7a55e28 = A website creates a file with your lists, and the app finds it by i
 # pt: Uma música baixada pelo app já tocou.
 # tr: A song downloaded by the app has already played.
 t-d3ac08c1 = A song downloaded by the app has already played.
+
+# pt: Usar o Soulseek
+# tr: Use Soulseek
+t-896ebd7e = Use Soulseek
 
 # pt: Ver a pasta
 # tr: See the folder
@@ -6317,6 +6333,10 @@ t-21418bb7 = See the devices
 # tr: You're sharing {a0}.
 t-8be4fdc3 = You're sharing { $a0 }.
 
+# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: You set this aside. The app plays the music you put in the collection folder. If you change your mind, just come back here.
+t-5359fd3f = You set this aside. The app plays the music you put in the collection folder. If you change your mind, just come back here.
+
 # pt: Você deixou para depois. Quando quiser, é só voltar aqui.
 # tr: You left this for later. Whenever you want, just come back here.
 t-ef6be262 = You left this for later. Whenever you want, just come back here.
@@ -6324,10 +6344,6 @@ t-ef6be262 = You left this for later. Whenever you want, just come back here.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: You said you don't need it now. Whenever you want, just come back here.
 t-f6e64587 = You said you don't need it now. Whenever you want, just come back here.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: You said you don't want to use Soulseek. The app plays the music you put in the collection folder. If you change your mind, just come back here.
-t-454fa779 = You said you don't want to use Soulseek. The app plays the music you put in the collection folder. If you change your mind, just come back here.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: You said you don't use the phone with the app. If you change your mind, just come back here.
@@ -6340,6 +6356,10 @@ t-6eb45c78 = You said you don't use it. If you change your mind, just come back 
 # pt: Você já compartilha músicas.
 # tr: You're already sharing music.
 t-d8c6ac85 = You're already sharing music.
+
+# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
+# tr: You already have a plugin that downloads music. Soulseek is optional.
+t-b1116115 = You already have a plugin that downloads music. Soulseek is optional.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: It's a network where people swap their own collections. There's no central catalog: each result is a file on someone's computer.
@@ -10222,10 +10242,6 @@ t-8b09a21e = Change source
 # tr: All up to date. What you download on Soulseek comes in here by itself.
 t-fce2acf5 = All up to date. What you download on Soulseek comes in here by itself.
 
-# pt: Usar o Soulseek
-# tr: Use Soulseek
-t-896ebd7e = Use Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: cutoff at {a0_f} kHz
 t-76c7e569 = cutoff at { $a0_f } kHz
@@ -10482,13 +10498,13 @@ t-a5b25764 = Five steps, done on the real screens. The app marks what worked by 
 # tr: Start the tutorial
 t-f491ea95 = Start the tutorial
 
-# pt: Compartilhar uma pasta
-# tr: Share a folder
-t-ae8e47e7 = Share a folder
-
 # pt: Contar
 # tr: Give feedback
 t-f5d5f602 = Give feedback
+
+# pt: De onde vem a música
+# tr: Where the music comes from
+t-c5a7deb9 = Where the music comes from
 
 # pt: Depois, ele fica no menu do topo, em Ajuda.
 # tr: Afterwards, it stays in the top menu, under Help.
@@ -10526,9 +10542,17 @@ t-8fa95745 = On the phone, tap any song: it comes from the PC right away. In “
 # tr: Didn't pair? Keep both on the same Wi-Fi, with the app open on both, and generate a new code.
 t-f70f89b0 = Didn't pair? Keep both on the same Wi-Fi, with the app open on both, and generate a new code.
 
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Stuck? The person may have turned off their computer. Try another result with a free slot.
-t-f8614a86 = Stuck? The person may have turned off their computer. Try another result with a free slot.
+# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
+# tr: Not moving? Try another result, or the other route: a plugin or Soulseek.
+t-ef213606 = Not moving? Try another result, or the other route: a plugin or Soulseek.
+
+# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
+# tr: The app downloads in two ways: the plugins you install and Soulseek. One is enough, and you can use both.
+t-dd46d85f = The app downloads in two ways: the plugins you install and Soulseek. One is enough, and you can use both.
+
+# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
+# tr: The app comes with no plugins: only install ones from people you trust. On Soulseek, the step is marked when someone answers the search.
+t-785033b2 = The app comes with no plugins: only install ones from people you trust. On Soulseek, the step is marked when someone answers the search.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: The file didn't show up? Drop it onto the Spotify screen.
@@ -10574,10 +10598,6 @@ t-7ccaaf3c = I really recommend the tutorial: five steps on the real screens, fr
 # tr: Got stuck on a step? Tell me where: it helps fix it for whoever comes next.
 t-0ddb4146 = Got stuck on a step? Tell me where: it helps fix it for whoever comes next.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: An account that gets in doesn't always work. That's why the step is only marked when someone answers the search.
-t-159d0e29 = An account that gets in doesn't always work. That's why the step is only marked when someone answers the search.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: A large folder takes a few minutes the first time it's read. You can keep using the app.
 t-390e2582 = A large folder takes a few minutes the first time it's read. You can keep using the app.
@@ -10605,10 +10625,6 @@ t-2ebde0fb = Back to the tutorial
 # pt: {a} de {b}
 # tr: {a} of {b}
 t-c040b39f = { $a } of { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: The Soulseek network is where the app finds and downloads music.
-t-6669962a = The Soulseek network is where the app finds and downloads music.
 
 # pt: Adicionar da biblioteca
 # tr: Add from library
@@ -11925,6 +11941,10 @@ t-902552be = With and Without: words or a regular expression. Numbers: >, >=, <,
 # pt: Compartilhando {a0} em {a1}
 # tr: Sharing {a0} in {a1}
 t-c679416f = Sharing { $a0 } in { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Share a folder
+t-ae8e47e7 = Share a folder
 
 # pt: Compartilhar é o combinado
 # tr: Sharing is the deal

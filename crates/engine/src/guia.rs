@@ -17,6 +17,7 @@ const META: &str = "guia";
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Passo {
     Spotify,
+    /// De onde a música vem: um plugin que baixa, ou a conta do Soulseek.
     Conta,
     Compartilhar,
     Baixar,
@@ -27,8 +28,8 @@ impl Passo {
     pub const TODOS: [Passo; 5] = [
         Passo::Spotify,
         Passo::Conta,
-        Passo::Compartilhar,
         Passo::Baixar,
+        Passo::Compartilhar,
         Passo::Celular,
     ];
 }
@@ -92,6 +93,8 @@ pub struct DoBanco {
     pub sincronizados: usize,
     /// A pasta da coleção (ou todas as compartilhadas) não está onde devia: apagada, movida, pen drive fora.
     pub pasta_sumida: Option<PathBuf>,
+    /// Há um plugin de baixar ligado.
+    pub plugins: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -118,6 +121,7 @@ impl Fatos {
             Passo::Spotify if self.spotify_pulado => Pulado,
             Passo::Spotify => Falta,
             Passo::Conta if self.conta_provada() => Feito,
+            Passo::Conta if self.conta.is_empty() && self.do_banco.plugins => Feito,
             Passo::Conta if self.marcas.conta_pulada => Pulado,
             Passo::Conta if !self.conta.is_empty() && self.sinal != Sinal::Nenhum => Atencao,
             Passo::Conta => Falta,
@@ -132,7 +136,7 @@ impl Fatos {
                 _ => Falta,
             },
             Passo::Baixar if self.marcas.tocou || self.do_banco.baixadas.tocou => Feito,
-            Passo::Baixar if self.marcas.baixar_pulado || self.sem_soulseek() => Pulado,
+            Passo::Baixar if self.marcas.baixar_pulado || self.sem_fonte() => Pulado,
             Passo::Baixar => Falta,
             Passo::Celular if self.do_banco.sincronizados > 0 => Feito,
             Passo::Celular if self.marcas.celular_pulado => Pulado,
@@ -149,9 +153,14 @@ impl Fatos {
                 || self.marcas.respondeu_para.is_empty() && self.do_banco.baixadas.pedidos > 0)
     }
 
-    /// A pessoa não quer o Soulseek, e não há conta: os passos que dependem dele não se cobram.
+    /// Não há conta, e a pessoa não quer ou não precisa do Soulseek: o que só serve para ele não se cobra.
     pub fn sem_soulseek(&self) -> bool {
-        self.marcas.conta_pulada && self.conta.is_empty()
+        self.conta.is_empty() && (self.marcas.conta_pulada || self.do_banco.plugins)
+    }
+
+    /// Nem plugin, nem Soulseek: não há de onde baixar.
+    pub fn sem_fonte(&self) -> bool {
+        self.sem_soulseek() && !self.do_banco.plugins
     }
 
     pub fn resolvidos(&self) -> usize {
@@ -216,6 +225,7 @@ impl Motor {
     /// Toca o disco: fora da interface.
     pub fn guia_do_banco(&self) -> Res<DoBanco> {
         let pasta_sumida = pasta_sumida(&self.config());
+        let plugins = !self.plugins().ativos(crate::plugins::Tipo::Baixar).is_empty();
         self.com_banco(|b| {
             let (pareados, sincronizados) = b.aparelhos_sincronizados()?;
             Ok(DoBanco {
@@ -223,6 +233,7 @@ impl Motor {
                 pareados,
                 sincronizados,
                 pasta_sumida,
+                plugins,
             })
         })
     }
@@ -274,6 +285,7 @@ mod testes {
                 pareados: 1,
                 sincronizados: 1,
                 pasta_sumida: None,
+                plugins: false,
             },
             ..Default::default()
         }
@@ -411,6 +423,19 @@ mod testes {
     }
 
     #[test]
+    fn um_plugin_de_baixar_dispensa_o_soulseek() {
+        let mut f = Fatos::default();
+        f.do_banco.plugins = true;
+        assert_eq!(f.situacao(Passo::Conta), Feito);
+        assert_eq!(f.situacao(Passo::Compartilhar), Pulado);
+        assert_eq!(f.situacao(Passo::Baixar), Falta);
+        // quem também cria a conta volta a ver o que é dela
+        f.conta = "ouvinte".into();
+        assert_eq!(f.situacao(Passo::Conta), Falta);
+        assert_eq!(f.situacao(Passo::Compartilhar), Falta);
+    }
+
+    #[test]
     fn pasta_que_sumiu_nao_conta_como_vazia() {
         let mut f = com_conta();
         f.tem_pasta = true;
@@ -442,9 +467,9 @@ mod testes {
     fn o_seguinte_vem_depois_do_que_terminou() {
         let mut f = com_conta();
         f.marcas.respondeu_para = "ouvinte".into();
-        // o Spotify ficou para trás: terminar a conta leva a compartilhar, não de volta a ele
+        // o Spotify ficou para trás: terminar a conta leva ao download, não de volta a ele
         assert_eq!(f.proximo(), Some(Passo::Spotify));
-        assert_eq!(f.proximo_depois(Passo::Conta), Some(Passo::Compartilhar));
+        assert_eq!(f.proximo_depois(Passo::Conta), Some(Passo::Baixar));
         // do último, dá a volta
         assert_eq!(f.proximo_depois(Passo::Celular), Some(Passo::Spotify));
         assert_eq!(antigo().proximo_depois(Passo::Conta), None);

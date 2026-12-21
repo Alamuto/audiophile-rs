@@ -5944,10 +5944,6 @@ t-b24c635f = 播放最多的 200 首與「已喜愛」的歌曲會以高音質�
 # tr: 播放最多的歌曲與「已喜愛」的歌曲已保存在手機上
 t-e14129e9 = 播放最多的歌曲與「已喜愛」的歌曲已保存在手機上
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: 正在下載。如果對方忙碌，它會在對方的佇列中等待。
-t-cf14c961 = 正在下載。如果對方忙碌，它會在對方的佇列中等待。
-
 # pt: Baixar o app
 # tr: 下載應用程式
 t-44127798 = 下載應用程式
@@ -6004,10 +6000,6 @@ t-f138c5cc = 請檢查網路連線。應用程式會自動繼續重試。
 # tr: 修復帳號
 t-b1a913a0 = 修復帳號
 
-# pt: Criar ou entrar
-# tr: 建立或登入
-t-90f95bae = 建立或登入
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: 下載完成後，它會自動運作：檢查檔案是否完整，補齊資訊和封面，並儲存到正確的資料夾。
 t-fd4f35ca = 下載完成後，它會自動運作：檢查檔案是否完整，補齊資訊和封面，並儲存到正確的資料夾。
@@ -6059,10 +6051,6 @@ t-32d290e2 = 選擇資料夾
 # pt: Estatísticas, no topo da janela
 # tr: 統計，在視窗頂部
 t-856e5638 = 統計，在視窗頂部
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: 這一步使用 Soulseek，而你已經擱置了它。如果改變主意，請從第 2 步的帳號開始。
-t-c39ea71a = 這一步使用 Soulseek，而你已經擱置了它。如果改變主意，請從第 2 步的帳號開始。
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC 保留全部聲音，佔用更多空間。320 的 MP3 聽起來已經很好，下載也更快。
@@ -6123,10 +6111,6 @@ t-ddb02b96 = 找不到？試試只搜尋藝人，或標題的一部分。在願�
 # pt: Não preciso agora
 # tr: 暫時不需要
 t-5a4239ab = 暫時不需要
-
-# pt: Não quero usar o Soulseek
-# tr: 我不想使用 Soulseek
-t-9a9df293 = 我不想使用 Soulseek
 
 # pt: Não uso celular
 # tr: 我不用手機
@@ -6228,10 +6212,6 @@ t-1c670dc6 = 播放清單，在側欄中
 # tr: 因此同一個搜尋每天都會有變化，而且如果對方關閉電腦，下載可能會等待或停止。
 t-c2bc0e3d = 因此同一個搜尋每天都會有變化，而且如果對方關閉電腦，下載可能會等待或停止。
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: 首先是 Soulseek 帳號：音樂透過它送達。
-t-77f570f1 = 首先是 Soulseek 帳號：音樂透過它送達。
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: 請先開啟處理管線：它會整理到達的內容，並放入你的收藏。
 t-1c8d741f = 請先開啟處理管線：它會整理到達的內容，並放入你的收藏。
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = 切換帳號
 # tr: 有裝置請求加入。請檢查名稱並允許。
 t-371b0bf5 = 有裝置請求加入。請檢查名稱並允許。
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: 只需要一個未被占用的名稱和一個密碼。不需要電子郵件或註冊表單。
-t-ccdd41fe = 只需要一個未被占用的名稱和一個密碼。不需要電子郵件或註冊表單。
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: 一個請求已停止，需要你處理：請在處理管線中查看原因。
 t-70106ac6 = 一個請求已停止，需要你處理：請在處理管線中查看原因。
@@ -6295,6 +6271,10 @@ t-d7a55e28 = 某個網站會產生包含你清單的檔案，App 會自動在下
 # pt: Uma música baixada pelo app já tocou.
 # tr: App 下載的一首歌曲已經播放過了。
 t-d3ac08c1 = App 下載的一首歌曲已經播放過了。
+
+# pt: Usar o Soulseek
+# tr: 使用 Soulseek
+t-896ebd7e = 使用 Soulseek
 
 # pt: Ver a pasta
 # tr: 查看資料夾
@@ -6327,10 +6307,6 @@ t-ef6be262 = 你先留到以後再做了。隨時回到這裡即可。
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: 你說暫時不需要。想用的時候，回到這裡就行。
 t-f6e64587 = 你說暫時不需要。想用的時候，回到這裡就行。
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: 你說過不想使用 Soulseek。應用程式會播放你放在收藏資料夾中的音樂。如果改變主意，隨時回到這裡即可。
-t-454fa779 = 你說過不想使用 Soulseek。應用程式會播放你放在收藏資料夾中的音樂。如果改變主意，隨時回到這裡即可。
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: 你說不用手機搭配這款應用程式。如果改變主意，回到這裡就行。
@@ -10225,10 +10201,6 @@ t-8b09a21e = 更換來源
 # tr: 已是最新。你在 Soulseek 下載的內容會自動出現在這裡。
 t-fce2acf5 = 已是最新。你在 Soulseek 下載的內容會自動出現在這裡。
 
-# pt: Usar o Soulseek
-# tr: 使用 Soulseek
-t-896ebd7e = 使用 Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: 截止於 {a0_f} kHz
 t-76c7e569 = 截止於 { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = 在真實畫面上完成五個步驟。App 會自動標記哪些步
 # tr: 開始教學
 t-f491ea95 = 開始教學
 
-# pt: Compartilhar uma pasta
-# tr: 分享資料夾
-t-ae8e47e7 = 分享資料夾
-
 # pt: Contar
 # tr: 意見回饋
 t-f5d5f602 = 意見回饋
@@ -10528,10 +10496,6 @@ t-8fa95745 = 在手機上點選任一首歌：它會立刻從電腦傳來。在�
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: 沒有配對？請讓兩台裝置處於同一個 Wi-Fi 下，並在兩邊都開啟 App，然後產生新代碼。
 t-f70f89b0 = 沒有配對？請讓兩台裝置處於同一個 Wi-Fi 下，並在兩邊都開啟 App，然後產生新代碼。
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: 卡住了？對方可能關閉了電腦。試試另一個有空位的結果。
-t-f8614a86 = 卡住了？對方可能關閉了電腦。試試另一個有空位的結果。
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: 檔案沒有出現？把它拖曳到 Spotify 畫面上。
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = 我強烈推薦教學：在真實畫面上完成五個步驟，從�
 # tr: 某一步卡住了嗎？告訴我們是哪一步：這有助於為之後的人修正。
 t-0ddb4146 = 某一步卡住了嗎？告訴我們是哪一步：這有助於為之後的人修正。
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: 能登入的帳號並不總能正常運作。因此只有當有人回應搜尋時，步驟才會被標記。
-t-159d0e29 = 能登入的帳號並不總能正常運作。因此只有當有人回應搜尋時，步驟才會被標記。
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: 大型資料夾在第一次讀取時需要幾分鐘。你仍可以繼續使用 App。
 t-390e2582 = 大型資料夾在第一次讀取時需要幾分鐘。你仍可以繼續使用 App。
@@ -10608,10 +10568,6 @@ t-2ebde0fb = 返回教學
 # pt: {a} de {b}
 # tr: {a} / {b}
 t-c040b39f = { $a } / { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Soulseek 網路是 App 尋找並下載音樂所經過的管道。
-t-6669962a = Soulseek 網路是 App 尋找並下載音樂所經過的管道。
 
 # pt: Adicionar da biblioteca
 # tr: 從媒體庫加入
@@ -11928,6 +11884,10 @@ t-902552be = 「包含」與「不含」：字詞或正規表示式。數字：>
 # pt: Compartilhando {a0} em {a1}
 # tr: 正在分享 {a1} 中的 {a0}
 t-c679416f = 正在分享 { $a1 } 中的 { $a0 }
+
+# pt: Compartilhar uma pasta
+# tr: 分享資料夾
+t-ae8e47e7 = 分享資料夾
 
 # pt: Compartilhar é o combinado
 # tr: 分享是這裡的默契

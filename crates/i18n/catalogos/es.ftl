@@ -5944,10 +5944,6 @@ t-b24c635f = Las 200 más escuchadas y las “Favoritas” se guardan en el móv
 # tr: Las más escuchadas y las “Favoritas” ya se guardan en el móvil
 t-e14129e9 = Las más escuchadas y las “Favoritas” ya se guardan en el móvil
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Descargando. Si la persona está ocupada, espera su turno en la cola.
-t-cf14c961 = Descargando. Si la persona está ocupada, espera su turno en la cola.
-
 # pt: Baixar o app
 # tr: Descargar la app
 t-44127798 = Descargar la app
@@ -6004,10 +6000,6 @@ t-f138c5cc = Revisa tu conexión a internet. La app sigue intentándolo sola.
 # tr: Corregir la cuenta
 t-b1a913a0 = Corregir la cuenta
 
-# pt: Criar ou entrar
-# tr: Crear o entrar
-t-90f95bae = Crear o entrar
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Después de la descarga, trabaja sola: comprueba que el archivo esté completo, completa los datos y la portada, y lo guarda en la carpeta correcta.
 t-fd4f35ca = Después de la descarga, trabaja sola: comprueba que el archivo esté completo, completa los datos y la portada, y lo guarda en la carpeta correcta.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Elegir una carpeta
 # pt: Estatísticas, no topo da janela
 # tr: Estadísticas, arriba de la ventana
 t-856e5638 = Estadísticas, arriba de la ventana
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Este paso usa Soulseek, que dejaste de lado. Si cambias de opinión, empieza por la cuenta, en el paso 2.
-t-c39ea71a = Este paso usa Soulseek, que dejaste de lado. Si cambias de opinión, empieza por la cuenta, en el paso 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC guarda todo el sonido y ocupa más espacio. MP3 de 320 suena muy bien y se descarga más rápido.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = ¿No encontraste nada? Prueba solo el artista, o una parte del tít
 # pt: Não preciso agora
 # tr: Ahora no
 t-5a4239ab = Ahora no
-
-# pt: Não quero usar o Soulseek
-# tr: No quiero usar Soulseek
-t-9a9df293 = No quiero usar Soulseek
 
 # pt: Não uso celular
 # tr: No uso el celular
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Listas, en la barra lateral
 # tr: Por eso la misma búsqueda cambia de un día para otro, y una descarga puede esperar su turno o detenerse si la persona apaga la computadora.
 t-c2bc0e3d = Por eso la misma búsqueda cambia de un día para otro, y una descarga puede esperar su turno o detenerse si la persona apaga la computadora.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Primero la cuenta de Soulseek: por ella llega la música.
-t-77f570f1 = Primero la cuenta de Soulseek: por ella llega la música.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Primero enciende la Pipeline: es la que ordena lo que llega y lo pone en tu colección.
 t-1c8d741f = Primero enciende la Pipeline: es la que ordena lo que llega y lo pone en tu colección.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Cambiar de cuenta
 # tr: Un dispositivo quiere entrar. Revisa el nombre y permítelo.
 t-371b0bf5 = Un dispositivo quiere entrar. Revisa el nombre y permítelo.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Basta con un nombre libre y una contraseña. No pide correo ni formulario de registro.
-t-ccdd41fe = Basta con un nombre libre y una contraseña. No pide correo ni formulario de registro.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Una solicitud se detuvo y necesita de ti: mira el motivo en la Pipeline.
 t-70106ac6 = Una solicitud se detuvo y necesita de ti: mira el motivo en la Pipeline.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Un sitio genera un archivo con tus listas, y la app lo encuentra so
 # pt: Uma música baixada pelo app já tocou.
 # tr: Una canción descargada por la app ya sonó.
 t-d3ac08c1 = Una canción descargada por la app ya sonó.
+
+# pt: Usar o Soulseek
+# tr: Usar Soulseek
+t-896ebd7e = Usar Soulseek
 
 # pt: Ver a pasta
 # tr: Ver la carpeta
@@ -6327,10 +6307,6 @@ t-ef6be262 = Lo dejaste para más tarde. Cuando quieras, solo vuelve aquí.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Dijiste que no lo necesitas ahora. Cuando quieras, solo vuelve aquí.
 t-f6e64587 = Dijiste que no lo necesitas ahora. Cuando quieras, solo vuelve aquí.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Dijiste que no quieres usar Soulseek. La app reproduce la música que pongas en la carpeta de la colección. Si cambias de opinión, solo vuelve aquí.
-t-454fa779 = Dijiste que no quieres usar Soulseek. La app reproduce la música que pongas en la carpeta de la colección. Si cambias de opinión, solo vuelve aquí.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Dijiste que no usas el celular con la app. Si cambias de opinión, solo vuelve aquí.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Cambiar fuente
 # tr: Todo al día. Lo que descargues en Soulseek entra aquí solo.
 t-fce2acf5 = Todo al día. Lo que descargues en Soulseek entra aquí solo.
 
-# pt: Usar o Soulseek
-# tr: Usar Soulseek
-t-896ebd7e = Usar Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: corte en {a0_f} kHz
 t-76c7e569 = corte en { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Cinco pasos, hechos en las pantallas de verdad. La app marca sola l
 # tr: Empezar el tutorial
 t-f491ea95 = Empezar el tutorial
 
-# pt: Compartilhar uma pasta
-# tr: Compartir una carpeta
-t-ae8e47e7 = Compartir una carpeta
-
 # pt: Contar
 # tr: Comentarios
 t-f5d5f602 = Comentarios
@@ -10528,10 +10496,6 @@ t-8fa95745 = En el móvil, toca cualquier canción: viene del PC al instante. En
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: ¿No vinculaste? Deja los dos en la misma Wi-Fi, con la app abierta en ambos, y genera un código nuevo.
 t-f70f89b0 = ¿No vinculaste? Deja los dos en la misma Wi-Fi, con la app abierta en ambos, y genera un código nuevo.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: ¿Se atoró? Puede que la persona haya apagado su computadora. Prueba otro resultado con espacio libre.
-t-f8614a86 = ¿Se atoró? Puede que la persona haya apagado su computadora. Prueba otro resultado con espacio libre.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: ¿No apareció el archivo? Suéltalo encima de la pantalla de Spotify.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Te recomiendo mucho el tutorial: son cinco pasos en las pantallas d
 # tr: ¿Te atascaste en algún paso? Dinos dónde: ayuda a arreglarlo para quien venga después.
 t-0ddb4146 = ¿Te atascaste en algún paso? Dinos dónde: ayuda a arreglarlo para quien venga después.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Una cuenta que entra no siempre funciona. Por eso el paso solo se marca cuando alguien responde a la búsqueda.
-t-159d0e29 = Una cuenta que entra no siempre funciona. Por eso el paso solo se marca cuando alguien responde a la búsqueda.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Una carpeta grande tarda unos minutos en la primera lectura. Puedes seguir usando la app.
 t-390e2582 = Una carpeta grande tarda unos minutos en la primera lectura. Puedes seguir usando la app.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Volver al tutorial
 # pt: {a} de {b}
 # tr: {a} de {b}
 t-c040b39f = { $a } de { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: La red de Soulseek es por donde la app encuentra y descarga música.
-t-6669962a = La red de Soulseek es por donde la app encuentra y descarga música.
 
 # pt: Adicionar da biblioteca
 # tr: Añadir desde la biblioteca
@@ -11928,6 +11884,10 @@ t-902552be = Con y Sin: palabras o expresión regular. Números: >, >=, <, <=, =
 # pt: Compartilhando {a0} em {a1}
 # tr: Compartiendo {a0} en {a1}
 t-c679416f = Compartiendo { $a0 } en { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Compartir una carpeta
+t-ae8e47e7 = Compartir una carpeta
 
 # pt: Compartilhar é o combinado
 # tr: Compartir es lo acordado

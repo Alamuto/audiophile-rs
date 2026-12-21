@@ -5944,10 +5944,6 @@ t-b24c635f = ה-200 הנשמעים ביותר ו“האהובות” נשמרי�
 # tr: הנשמעים ביותר ו“האהובות” כבר נשמרים בטלפון
 t-e14129e9 = הנשמעים ביותר ו“האהובות” כבר נשמרים בטלפון
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: מוריד. אם האדם עסוק, זה ממתין לתורו בתור שלו.
-t-cf14c961 = מוריד. אם האדם עסוק, זה ממתין לתורו בתור שלו.
-
 # pt: Baixar o app
 # tr: הורדת האפליקציה
 t-44127798 = הורדת האפליקציה
@@ -6004,10 +6000,6 @@ t-f138c5cc = בדוק את החיבור לאינטרנט. האפליקציה מ�
 # tr: תיקון החשבון
 t-b1a913a0 = תיקון החשבון
 
-# pt: Criar ou entrar
-# tr: יצירה או כניסה
-t-90f95bae = יצירה או כניסה
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: אחרי ההורדה זה עובד לבד: בודק שהקובץ שלם, משלים פרטים ועטיפה, ושומר בתיקייה הנכונה.
 t-fd4f35ca = אחרי ההורדה זה עובד לבד: בודק שהקובץ שלם, משלים פרטים ועטיפה, ושומר בתיקייה הנכונה.
@@ -6059,10 +6051,6 @@ t-32d290e2 = בחר תיקייה
 # pt: Estatísticas, no topo da janela
 # tr: סטטיסטיקות, בראש החלון
 t-856e5638 = סטטיסטיקות, בראש החלון
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: השלב הזה משתמש ב-Soulseek, שהשארת בצד. אם תחליט אחרת, התחל מהחשבון, בשלב 2.
-t-c39ea71a = השלב הזה משתמש ב-Soulseek, שהשארת בצד. אם תחליט אחרת, התחל מהחשבון, בשלב 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC שומר את כל הצליל ותופס יותר מקום. MP3 ב-320 נשמע טוב מאוד ומוריד מהר יותר.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = לא נמצא? נסה רק את האמן, או חלק מהכותר�
 # pt: Não preciso agora
 # tr: לא עכשיו
 t-5a4239ab = לא עכשיו
-
-# pt: Não quero usar o Soulseek
-# tr: אני לא רוצה להשתמש ב-Soulseek
-t-9a9df293 = אני לא רוצה להשתמש ב-Soulseek
 
 # pt: Não uso celular
 # tr: אני לא משתמש בטלפון
@@ -6228,10 +6212,6 @@ t-1c670dc6 = פלייליסטים, בסרגל הצד
 # tr: לכן אותו חיפוש משתנה מיום ליום, והורדה עשויה לחכות לתורה או להיעצר אם האדם מכבה את המחשב שלו.
 t-c2bc0e3d = לכן אותו חיפוש משתנה מיום ליום, והורדה עשויה לחכות לתורה או להיעצר אם האדם מכבה את המחשב שלו.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: קודם חשבון ה-Soulseek: דרכו מגיעה המוזיקה.
-t-77f570f1 = קודם חשבון ה-Soulseek: דרכו מגיעה המוזיקה.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: הדלק קודם את פס הייצור: הוא מסדר את מה שמגיע ומכניס אותו לאוסף שלך.
 t-1c8d741f = הדלק קודם את פס הייצור: הוא מסדר את מה שמגיע ומכניס אותו לאוסף שלך.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = החלף חשבון
 # tr: מכשיר מבקש להצטרף. בדוק את השם ואשר.
 t-371b0bf5 = מכשיר מבקש להצטרף. בדוק את השם ואשר.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: שם חופשי וסיסמה מספיקים. לא מבקשים אימייל או טופס הרשמה.
-t-ccdd41fe = שם חופשי וסיסמה מספיקים. לא מבקשים אימייל או טופס הרשמה.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: בקשה נעצרה וצריכה אותך: ראה את הסיבה בפס הייצור.
 t-70106ac6 = בקשה נעצרה וצריכה אותך: ראה את הסיבה בפס הייצור.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = אתר יוצר קובץ עם הרשימות שלך, והאפליק
 # pt: Uma música baixada pelo app já tocou.
 # tr: שיר שהורד באפליקציה כבר התנגן.
 t-d3ac08c1 = שיר שהורד באפליקציה כבר התנגן.
+
+# pt: Usar o Soulseek
+# tr: שימוש ב-Soulseek
+t-896ebd7e = שימוש ב-Soulseek
 
 # pt: Ver a pasta
 # tr: הצג את התיקייה
@@ -6327,10 +6307,6 @@ t-ef6be262 = השארת את זה לאחר כך. כשתרצה, פשוט חזור
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: אמרת שאתה לא צריך את זה עכשיו. כשתרצה, פשוט חזור לכאן.
 t-f6e64587 = אמרת שאתה לא צריך את זה עכשיו. כשתרצה, פשוט חזור לכאן.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: אמרת שאינך רוצה להשתמש ב-Soulseek. האפליקציה מנגנת את המוזיקה שתשים בתיקיית האוסף. אם תחליט אחרת, פשוט חזור לכאן.
-t-454fa779 = אמרת שאינך רוצה להשתמש ב-Soulseek. האפליקציה מנגנת את המוזיקה שתשים בתיקיית האוסף. אם תחליט אחרת, פשוט חזור לכאן.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: אמרת שאתה לא משתמש בטלפון עם האפליקציה. אם תשנה את דעתך, פשוט חזור לכאן.
@@ -10225,10 +10201,6 @@ t-8b09a21e = החלפת מקור
 # tr: הכול מעודכן. מה שתורידו ב-Soulseek ייכנס לכאן מעצמו.
 t-fce2acf5 = הכול מעודכן. מה שתורידו ב-Soulseek ייכנס לכאן מעצמו.
 
-# pt: Usar o Soulseek
-# tr: שימוש ב-Soulseek
-t-896ebd7e = שימוש ב-Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: חיתוך ב-{a0_f} kHz
 t-76c7e569 = חיתוך ב-{ $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = חמישה שלבים, שנעשים במסכים האמיתיים. 
 # tr: התחל את המדריך
 t-f491ea95 = התחל את המדריך
 
-# pt: Compartilhar uma pasta
-# tr: שיתוף תיקייה
-t-ae8e47e7 = שיתוף תיקייה
-
 # pt: Contar
 # tr: משוב
 t-f5d5f602 = משוב
@@ -10528,10 +10496,6 @@ t-8fa95745 = בטלפון לחץ על כל שיר: הוא מגיע מהמחשב 
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
 t-f70f89b0 = לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: נתקעת? אולי האדם כיבה את המחשב שלו. נסה תוצאה אחרת עם מקום פנוי.
-t-f8614a86 = נתקעת? אולי האדם כיבה את המחשב שלו. נסה תוצאה אחרת עם מקום פנוי.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: הקובץ לא הופיע? גרור אותו אל מסך Spotify.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = ממליצים בחום על המדריך: חמישה שלבים ב
 # tr: נתקעת באיזשהו שלב? ספר איפה: זה עוזר לתקן למי שיבוא אחריך.
 t-0ddb4146 = נתקעת באיזשהו שלב? ספר איפה: זה עוזר לתקן למי שיבוא אחריך.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: חשבון שנכנס לא תמיד עובד. לכן השלב מסומן רק כשמישהו עונה לחיפוש.
-t-159d0e29 = חשבון שנכנס לא תמיד עובד. לכן השלב מסומן רק כשמישהו עונה לחיפוש.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: תיקייה גדולה לוקחת כמה דקות בקריאה הראשונה. אפשר להמשיך להשתמש באפליקציה.
 t-390e2582 = תיקייה גדולה לוקחת כמה דקות בקריאה הראשונה. אפשר להמשיך להשתמש באפליקציה.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = חזרה למדריך
 # pt: {a} de {b}
 # tr: {a} מתוך {b}
 t-c040b39f = { $a } מתוך { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: רשת Soulseek היא הדרך שבה האפליקציה מוצאת ומורידה מוזיקה.
-t-6669962a = רשת Soulseek היא הדרך שבה האפליקציה מוצאת ומורידה מוזיקה.
 
 # pt: Adicionar da biblioteca
 # tr: הוספה מהספרייה
@@ -11928,6 +11884,10 @@ t-902552be = "עם" ו"בלי": מילים או ביטוי רגולרי. מספ�
 # pt: Compartilhando {a0} em {a1}
 # tr: משתף {a0} ב-{a1}
 t-c679416f = משתף { $a0 } ב-{ $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: שיתוף תיקייה
+t-ae8e47e7 = שיתוף תיקייה
 
 # pt: Compartilhar é o combinado
 # tr: שיתוף הוא ההסכם

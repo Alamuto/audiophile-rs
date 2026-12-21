@@ -27,7 +27,7 @@
 - **Plano da fila**: hora para começar os downloads e o que fazer no fim.
 - **Pastas e nomes** do que chega, com prévia, em Configurações › Coleção. Sem escolher nada, tudo fica como chegou.
 - **Seis combinações de cores novas**, no PC e no celular.
-- O tutorial ganhou o capítulo de ouvir sem baixar. No celular, os estados dos pedidos agora aparecem no seu idioma.
+- O tutorial agora começa por onde você preferir, um plugin que baixa músicas ou o Soulseek, e ganhou o capítulo de ouvir sem baixar. No celular, os estados dos pedidos agora aparecem no seu idioma.
 
 **Instalar:** no computador, a atualização aparece em Configurações › Sistema (ou baixe o zip). No celular, o próprio app avisa, ou instale o `Audiophile-2.0.0.apk` por cima.
 
@@ -58,6 +58,6 @@
 - **Queue plan**: a time to start downloads and what to do at the end.
 - **Folders and names** for what arrives, with a preview, in Settings › Collection. If you choose nothing, everything stays as it arrived.
 - **Six new color sets**, on the PC and the phone.
-- The tutorial has a new chapter on listening without downloading. On the phone, request states now show in your language.
+- The tutorial now starts wherever you prefer, a plugin that downloads music or Soulseek, and has a new chapter on listening without downloading. On the phone, request states now show in your language.
 
 **Install:** on the computer, the update appears in Settings › System (or download the zip). On the phone, the app itself tells you, or install `Audiophile-2.0.0.apk` over the old one.

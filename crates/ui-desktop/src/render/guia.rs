@@ -27,8 +27,8 @@ fn g(a: AcaoGuia) -> Acao {
 fn titulo(p: Passo) -> &'static str {
     match p {
         Passo::Spotify => tr!("Trazer do Spotify"),
-        Passo::Conta => tr!("Conta do Soulseek"),
-        Passo::Compartilhar => tr!("Compartilhar uma pasta"),
+        Passo::Conta => tr!("De onde vem a música"),
+        Passo::Compartilhar => tr!("Compartilhar no Soulseek"),
         Passo::Baixar => tr!("Primeiro download"),
         Passo::Celular => tr!("Levar para o celular"),
     }
@@ -38,7 +38,11 @@ fn titulo(p: Passo) -> &'static str {
 fn porque(p: Passo) -> &'static str {
     match p {
         Passo::Spotify => tr!("Assim você começa com as suas curtidas e playlists, e não do zero."),
-        Passo::Conta => tr!("É pela rede do Soulseek que o app encontra e baixa música."),
+        Passo::Conta => {
+            tr!(
+                "O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois."
+            )
+        }
         Passo::Compartilhar => {
             tr!(
                 "A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha."
@@ -54,13 +58,15 @@ fn se_nao_der(p: Passo) -> &'static str {
     match p {
         Passo::Spotify => tr!("O arquivo não apareceu? Solte-o em cima da tela do Spotify."),
         Passo::Conta => {
-            tr!("Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.")
+            tr!(
+                "O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca."
+            )
         }
         Passo::Compartilhar => {
             tr!("Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.")
         }
         Passo::Baixar => {
-            tr!("Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.")
+            tr!("Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.")
         }
         Passo::Celular => {
             tr!("Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.")
@@ -71,7 +77,8 @@ fn se_nao_der(p: Passo) -> &'static str {
 fn topico_do(p: Passo) -> Topico {
     match p {
         Passo::Spotify => Topico::Equivalencias,
-        Passo::Conta | Passo::Compartilhar => Topico::Soulseek,
+        Passo::Conta => Topico::Plugins,
+        Passo::Compartilhar => Topico::Soulseek,
         Passo::Baixar => Topico::Resultados,
         Passo::Celular => Topico::Ouvir,
     }
@@ -1046,7 +1053,8 @@ impl Destino {
         match self {
             Destino::Spotify => Tela::Spotify,
             Destino::Conta | Destino::Buscar => Tela::Soulseek,
-            Destino::Compartilhar => Tela::Config,
+            Destino::Compartilhar | Destino::Plugins => Tela::Config,
+            Destino::Musicas => Tela::Plugins,
             Destino::Esteira => Tela::Esteira,
             Destino::Aparelhos => Tela::Aparelhos,
         }

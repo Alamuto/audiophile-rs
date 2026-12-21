@@ -5944,10 +5944,6 @@ t-b24c635f = よく聴かれた上位200曲と「お気に入り済み」の曲�
 # tr: よく聴く曲と「お気に入り済み」の曲はすでにスマホに保存されています
 t-e14129e9 = よく聴く曲と「お気に入り済み」の曲はすでにスマホに保存されています
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: ダウンロード中です。相手が忙しい場合は、相手のキューで順番を待ちます。
-t-cf14c961 = ダウンロード中です。相手が忙しい場合は、相手のキューで順番を待ちます。
-
 # pt: Baixar o app
 # tr: アプリをダウンロード
 t-44127798 = アプリをダウンロード
@@ -6004,10 +6000,6 @@ t-f138c5cc = インターネット接続を確認してください。アプリ�
 # tr: アカウントを修復
 t-b1a913a0 = アカウントを修復
 
-# pt: Criar ou entrar
-# tr: 作成またはサインイン
-t-90f95bae = 作成またはサインイン
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: ダウンロード後は自動で処理されます。ファイルが完全かを確認し、情報とカバーを補完して、正しいフォルダに保存します。
 t-fd4f35ca = ダウンロード後は自動で処理されます。ファイルが完全かを確認し、情報とカバーを補完して、正しいフォルダに保存します。
@@ -6059,10 +6051,6 @@ t-32d290e2 = フォルダを選ぶ
 # pt: Estatísticas, no topo da janela
 # tr: 統計はウィンドウ上部にあります
 t-856e5638 = 統計はウィンドウ上部にあります
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: この手順は Soulseek を使います。今は使わない設定になっています。考えが変わったら、手順2のアカウントから始めてください。
-t-c39ea71a = この手順は Soulseek を使います。今は使わない設定になっています。考えが変わったら、手順2のアカウントから始めてください。
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC はすべての音を保持するため、より多くの容量を使います。320 の MP3 でも十分良い音で、ダウンロードも速いです。
@@ -6123,10 +6111,6 @@ t-ddb02b96 = 見つかりませんか？アーティスト名だけ、または�
 # pt: Não preciso agora
 # tr: 今は必要ありません
 t-5a4239ab = 今は必要ありません
-
-# pt: Não quero usar o Soulseek
-# tr: Soulseek は使いたくありません
-t-9a9df293 = Soulseek は使いたくありません
 
 # pt: Não uso celular
 # tr: スマホは使いません
@@ -6228,10 +6212,6 @@ t-1c670dc6 = プレイリスト（サイドバー）
 # tr: 同じ検索でも日によって結果が変わり、相手がPCの電源を切ると、ダウンロードは順番を待つか停止することがあります。
 t-c2bc0e3d = 同じ検索でも日によって結果が変わり、相手がPCの電源を切ると、ダウンロードは順番を待つか停止することがあります。
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: まず Soulseek のアカウントです。音楽はこれを通じて届きます。
-t-77f570f1 = まず Soulseek のアカウントです。音楽はこれを通じて届きます。
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: まずパイプラインをオンにしてください。届いたものを整理して、コレクションに入れてくれます。
 t-1c8d741f = まずパイプラインをオンにしてください。届いたものを整理して、コレクションに入れてくれます。
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = アカウントを切り替える
 # tr: デバイスが参加を求めています。名前を確認して許可してください。
 t-371b0bf5 = デバイスが参加を求めています。名前を確認して許可してください。
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: 空いている名前とパスワードだけで十分です。メールアドレスや登録フォームは不要です。
-t-ccdd41fe = 空いている名前とパスワードだけで十分です。メールアドレスや登録フォームは不要です。
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: リクエストが止まり、あなたの操作が必要です。理由はパイプラインで確認できます。
 t-70106ac6 = リクエストが止まり、あなたの操作が必要です。理由はパイプラインで確認できます。
@@ -6295,6 +6271,10 @@ t-d7a55e28 = サイトがリストを含むファイルを作成し、アプリ�
 # pt: Uma música baixada pelo app já tocou.
 # tr: アプリがダウンロードした曲は、すでに再生されています。
 t-d3ac08c1 = アプリがダウンロードした曲は、すでに再生されています。
+
+# pt: Usar o Soulseek
+# tr: Soulseekを使う
+t-896ebd7e = Soulseekを使う
 
 # pt: Ver a pasta
 # tr: フォルダを見る
@@ -6327,10 +6307,6 @@ t-ef6be262 = 後回しにしてあります。いつでもここに戻ってき�
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: 今は必要ないとのことでした。必要になったら、いつでもここに戻ってきてください。
 t-f6e64587 = 今は必要ないとのことでした。必要になったら、いつでもここに戻ってきてください。
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Soulseek は使わないとのことですね。アプリはコレクションのフォルダーに入れた音楽を再生します。考えが変わったら、ここに戻ってきてください。
-t-454fa779 = Soulseek は使わないとのことですね。アプリはコレクションのフォルダーに入れた音楽を再生します。考えが変わったら、ここに戻ってきてください。
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: アプリでスマホは使わないとのことでした。気が変わったら、いつでもここに戻ってきてください。
@@ -10225,10 +10201,6 @@ t-8b09a21e = ソースを変更
 # tr: すべて最新です。Soulseekでダウンロードしたものは自動でここに入ります。
 t-fce2acf5 = すべて最新です。Soulseekでダウンロードしたものは自動でここに入ります。
 
-# pt: Usar o Soulseek
-# tr: Soulseekを使う
-t-896ebd7e = Soulseekを使う
-
 # pt: corte em {a0_f} kHz
 # tr: {a0_f} kHzでカットオフ
 t-76c7e569 = { $a0_f } kHzでカットオフ
@@ -10485,10 +10457,6 @@ t-a5b25764 = 実際の画面で行う5つのステップです。うまくいっ
 # tr: チュートリアルを開始
 t-f491ea95 = チュートリアルを開始
 
-# pt: Compartilhar uma pasta
-# tr: フォルダーを共有
-t-ae8e47e7 = フォルダーを共有
-
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
@@ -10528,10 +10496,6 @@ t-8fa95745 = スマホでどの曲でもタップしてください。PCから�
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: ペアリングしていませんか？両方を同じWi-Fiに入れ、両方でアプリを開いたまま、新しいコードを作成してください。
 t-f70f89b0 = ペアリングしていませんか？両方を同じWi-Fiに入れ、両方でアプリを開いたまま、新しいコードを作成してください。
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: 止まっていますか？相手がPCの電源を切った可能性があります。空きスロットのある別の結果を試してください。
-t-f8614a86 = 止まっていますか？相手がPCの電源を切った可能性があります。空きスロットのある別の結果を試してください。
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: ファイルが表示されませんか？Spotify の画面にドラッグしてください。
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = このチュートリアルを強くおすすめします。最初�
 # tr: どこかのステップで止まっていますか？場所を教えてください。後から来る人のための修正に役立ちます。
 t-0ddb4146 = どこかのステップで止まっていますか？場所を教えてください。後から来る人のための修正に役立ちます。
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: サインインできたアカウントが、必ずしも動くとは限りません。そのため、ステップは誰かが検索に応答したときだけ完了になります。
-t-159d0e29 = サインインできたアカウントが、必ずしも動くとは限りません。そのため、ステップは誰かが検索に応答したときだけ完了になります。
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: 大きなフォルダは最初の読み取りに数分かかります。アプリは使い続けられます。
 t-390e2582 = 大きなフォルダは最初の読み取りに数分かかります。アプリは使い続けられます。
@@ -10608,10 +10568,6 @@ t-2ebde0fb = チュートリアルに戻る
 # pt: {a} de {b}
 # tr: {a} / {b}
 t-c040b39f = { $a } / { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Soulseek ネットワークは、アプリが音楽を見つけてダウンロードする経路です。
-t-6669962a = Soulseek ネットワークは、アプリが音楽を見つけてダウンロードする経路です。
 
 # pt: Adicionar da biblioteca
 # tr: ライブラリから追加
@@ -11928,6 +11884,10 @@ t-902552be = 「含む」と「含まない」: 単語または正規表現。�
 # pt: Compartilhando {a0} em {a1}
 # tr: {a1}内の{a0}を共有中
 t-c679416f = { $a1 }内の{ $a0 }を共有中
+
+# pt: Compartilhar uma pasta
+# tr: フォルダーを共有
+t-ae8e47e7 = フォルダーを共有
 
 # pt: Compartilhar é o combinado
 # tr: 共有が前提です

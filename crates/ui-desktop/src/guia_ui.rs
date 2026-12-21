@@ -31,6 +31,7 @@ const DESTAQUE: Duration = Duration::from_secs(45);
 pub enum Topico {
     Ideia,
     Equivalencias,
+    Plugins,
     Soulseek,
     Resultados,
     Esteira,
@@ -40,9 +41,10 @@ pub enum Topico {
 }
 
 impl Topico {
-    pub const TODOS: [Topico; 8] = [
+    pub const TODOS: [Topico; 9] = [
         Topico::Ideia,
         Topico::Equivalencias,
+        Topico::Plugins,
         Topico::Soulseek,
         Topico::Resultados,
         Topico::Esteira,
@@ -55,6 +57,7 @@ impl Topico {
         match self {
             Topico::Ideia => tr!("Como o Audiophile funciona"),
             Topico::Equivalencias => tr!("Do Spotify para cá: onde está cada coisa"),
+            Topico::Plugins => tr!("O que são os plugins"),
             Topico::Soulseek => tr!("O que é o Soulseek"),
             Topico::Resultados => tr!("Como escolher um resultado"),
             Topico::Esteira => tr!("O que a Esteira faz"),
@@ -68,6 +71,7 @@ impl Topico {
         match self {
             Topico::Ideia => "lightbulb",
             Topico::Equivalencias => "repeat",
+            Topico::Plugins => "plug",
             Topico::Soulseek => "radio",
             Topico::Resultados => "search",
             Topico::Esteira => "workflow",
@@ -87,6 +91,14 @@ impl Topico {
                 ),
             ],
             Topico::Equivalencias => Vec::new(),
+            Topico::Plugins => vec![
+                tr!(
+                    "São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links."
+                ),
+                tr!(
+                    "Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo."
+                ),
+            ],
             Topico::Soulseek => vec![
                 tr!(
                     "É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém."
@@ -168,6 +180,10 @@ pub fn equivalencias() -> Vec<(&'static str, &'static str)> {
 pub enum Destino {
     Spotify,
     Conta,
+    /// Instalar um plugin.
+    Plugins,
+    /// Procurar nos plugins.
+    Musicas,
     Compartilhar,
     Buscar,
     Esteira,
@@ -180,6 +196,7 @@ impl Destino {
         match self {
             Destino::Spotify => &["sp_exportify"],
             Destino::Conta => &["slsk_criar"],
+            Destino::Plugins | Destino::Musicas => &[],
             Destino::Compartilhar => &["cfg_slsk_add"],
             Destino::Buscar => &["slsk_campo"],
             Destino::Esteira => &["est_ligar_v", "est_colecao"],
@@ -536,7 +553,12 @@ impl Casca {
             },
             Passo::Conta => self.guia_frase_conta(f),
             Passo::Compartilhar => match (sit, f.compartilhados) {
-                (Situacao::Pulado, _) if f.sem_soulseek() => (Neutro, s(Self::guia_sem_conta())),
+                (Situacao::Pulado, _) if f.sem_soulseek() => (
+                    Neutro,
+                    s(tr!(
+                        "Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2."
+                    )),
+                ),
                 (Situacao::Pulado, _) => (
                     Neutro,
                     s(tr!("Você deixou para depois. Quando quiser, é só voltar aqui.")),
@@ -584,27 +606,35 @@ impl Casca {
         }
     }
 
-    /// O que dizer nos passos que dependem da conta que a pessoa não quer.
-    fn guia_sem_conta() -> &'static str {
-        tr!("Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.")
+    /// O que dizer enquanto não há de onde baixar.
+    fn guia_sem_fonte() -> &'static str {
+        tr!("Primeiro escolha de onde a música vem, no passo 2.")
     }
 
     fn guia_frase_conta(&self, f: &Fatos) -> (TomGuia, String) {
         use TomGuia::*;
         let s = |t: &str| t.to_owned();
         let sit = f.situacao(Passo::Conta);
+        if f.conta.is_empty() && f.do_banco.plugins {
+            return (
+                Bom,
+                s(tr!("Você já tem um plugin que baixa músicas. O Soulseek é opcional.")),
+            );
+        }
         if f.sem_soulseek() {
             return (
                 Neutro,
                 s(tr!(
-                    "Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui."
+                    "Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui."
                 )),
             );
         }
         if f.conta.is_empty() {
             return (
                 Neutro,
-                s(tr!("Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.")),
+                s(tr!(
+                    "Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha."
+                )),
             );
         }
         match &self.slsk.estado {
@@ -666,8 +696,8 @@ impl Casca {
     fn guia_frase_baixar(&self, f: &Fatos) -> (TomGuia, String) {
         use TomGuia::*;
         let s = |t: &str| t.to_owned();
-        if f.situacao(Passo::Baixar) == Situacao::Pulado && f.sem_soulseek() {
-            return (Neutro, s(Self::guia_sem_conta()));
+        if f.situacao(Passo::Baixar) == Situacao::Pulado && f.sem_fonte() {
+            return (Neutro, s(Self::guia_sem_fonte()));
         }
         if f.situacao(Passo::Baixar) == Situacao::Pulado {
             return (
@@ -685,10 +715,7 @@ impl Casca {
                     "Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção."
                 )),
             ),
-            Estagio::SemConta if f.conta.is_empty() => (
-                Neutro,
-                s(tr!("Primeiro a conta do Soulseek: é por ela que a música chega.")),
-            ),
+            Estagio::SemConta if f.conta.is_empty() => (Neutro, s(Self::guia_sem_fonte())),
             Estagio::SemConta if matches!(self.slsk.estado, Estado::Conectando) => {
                 (Andando, s(tr!("Entrando na rede…")))
             }
@@ -710,9 +737,7 @@ impl Casca {
             ),
             Estagio::Baixando => (
                 Andando,
-                s(tr!(
-                    "Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela."
-                )),
+                s(tr!("Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.")),
             ),
             Estagio::Arrumando => (Andando, s(tr!("Chegou. A Esteira está arrumando."))),
             Estagio::Parado => (
@@ -839,7 +864,7 @@ impl Casca {
         if chegou.is_some_and(|t| t < CHEGOU) {
             return Estagio::Chegou;
         }
-        if !self.slsk.conectado() {
+        if !self.slsk.conectado() && !f.do_banco.plugins {
             return Estagio::SemConta;
         }
         Estagio::Pedir
@@ -866,9 +891,12 @@ impl Casca {
                 }
             }
             Passo::Conta if f.conta.is_empty() => {
-                let mut v = vec![b("user-plus", tr!("Criar ou entrar"), AcaoGuia::Ir(p, Destino::Conta))];
+                let mut v = vec![
+                    b("plug", tr!("Instalar um plugin"), AcaoGuia::Ir(p, Destino::Plugins)),
+                    b("radio", tr!("Usar o Soulseek"), AcaoGuia::Ir(p, Destino::Conta)),
+                ];
                 if sit == Situacao::Falta {
-                    v.push(b("x", tr!("Não quero usar o Soulseek"), AcaoGuia::Pular(p, true)));
+                    v.push(b("x", tr!("Não quero baixar músicas"), AcaoGuia::Pular(p, true)));
                 }
                 v
             }
@@ -918,8 +946,8 @@ impl Casca {
                 let ir = AcaoGuia::Ir(p, Destino::Compartilhar);
                 if f.sem_soulseek() {
                     return vec![b(
-                        "user-plus",
-                        tr!("Criar ou entrar"),
+                        "radio",
+                        tr!("Usar o Soulseek"),
                         AcaoGuia::Ir(Passo::Conta, Destino::Conta),
                     )];
                 }
@@ -965,26 +993,37 @@ impl Casca {
             }
             Passo::Baixar => {
                 let esteira = |r| b("workflow", r, AcaoGuia::Ir(p, Destino::Esteira));
-                let buscar = |r| b("search", r, AcaoGuia::Ir(p, Destino::Buscar));
+                // quem tem plugin de baixar procura por ele
+                let nos_plugins = f.do_banco.plugins;
+                let onde = if nos_plugins { Destino::Musicas } else { Destino::Buscar };
+                let buscar = |r| b("search", r, AcaoGuia::Ir(p, onde));
                 let pular = b("x", tr!("Não preciso agora"), AcaoGuia::Pular(p, true));
-                let conta = || {
-                    b(
-                        "user-plus",
-                        tr!("Criar ou entrar"),
-                        AcaoGuia::Ir(Passo::Conta, Destino::Conta),
-                    )
+                let fonte = || {
+                    vec![
+                        b(
+                            "plug",
+                            tr!("Instalar um plugin"),
+                            AcaoGuia::Ir(Passo::Conta, Destino::Plugins),
+                        ),
+                        b(
+                            "radio",
+                            tr!("Usar o Soulseek"),
+                            AcaoGuia::Ir(Passo::Conta, Destino::Conta),
+                        ),
+                    ]
                 };
-                if f.sem_soulseek() {
-                    return vec![conta()];
+                if f.sem_fonte() {
+                    return fonte();
                 }
                 if sit == Situacao::Pulado {
                     return vec![buscar(tr!("Buscar uma música"))];
                 }
                 let mut v = match self.guia_estagio(f) {
                     Estagio::Tocou => return vec![buscar(tr!("Buscar uma música"))],
-                    Estagio::SemConta if f.conta.is_empty() => vec![conta()],
+                    Estagio::SemConta if f.conta.is_empty() => fonte(),
                     Estagio::SemConta if matches!(self.slsk.estado, Estado::Conectando) => Vec::new(),
                     Estagio::SemConta => vec![b("plug", tr!("Conectar"), AcaoGuia::Testar)],
+                    Estagio::Pedir if nos_plugins => vec![buscar(tr!("Buscar uma música"))],
                     Estagio::Pedir => vec![
                         buscar(tr!("Buscar uma música")),
                         b("sparkles", tr!("Buscar a sugestão"), AcaoGuia::Sugestao),
@@ -1157,6 +1196,15 @@ impl Casca {
         match d {
             Destino::Spotify => self.ir_pela_aba(Tela::Spotify, window, cx),
             Destino::Conta => self.ir_pela_aba(Tela::Soulseek, window, cx),
+            Destino::Plugins => {
+                self.ir_pela_aba(Tela::Config, window, cx);
+                self.executar(&Acao::Config(AcaoConfig::Secao(Secao::Plugins)), window, cx);
+            }
+            Destino::Musicas => {
+                self.ir_pela_aba(Tela::Plugins, window, cx);
+                let aba = crate::procurar_ui::AcaoProcurar::Aba(engine::plugins::Tipo::Baixar);
+                self.executar_procurar(&aba, cx);
+            }
             Destino::Buscar => {
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
                 self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
@@ -1214,6 +1262,15 @@ impl Casca {
         };
         self.tela = Tela::Guia;
         match qual {
+            "guia_plugin" => {
+                f.conta.clear();
+                f.spotify_pulado = true;
+                f.do_banco.plugins = true;
+            }
+            "guia_fonte" => {
+                f.conta.clear();
+                f.spotify_pulado = true;
+            }
             "guia_conta" => {
                 f.spotify_pulado = true;
                 f.sinal = Sinal::SemResposta;

@@ -5944,10 +5944,6 @@ t-b24c635f = En çok dinlenen 200 ve “Beğenilenler” telefonda, iyi kalitede
 # tr: En çok dinlenenler ve “Beğenilenler” zaten telefonda kalıyor
 t-e14129e9 = En çok dinlenenler ve “Beğenilenler” zaten telefonda kalıyor
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: İndiriliyor. Kişi meşgulse, onun sırasında bekler.
-t-cf14c961 = İndiriliyor. Kişi meşgulse, onun sırasında bekler.
-
 # pt: Baixar o app
 # tr: Uygulamayı indir
 t-44127798 = Uygulamayı indir
@@ -6004,10 +6000,6 @@ t-f138c5cc = İnternet bağlantını kontrol et. Uygulama kendi kendine denemeye
 # tr: Hesabı düzelt
 t-b1a913a0 = Hesabı düzelt
 
-# pt: Criar ou entrar
-# tr: Oluştur veya giriş yap
-t-90f95bae = Oluştur veya giriş yap
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: İndirmeden sonra kendi kendine çalışır: dosyanın eksiksiz olup olmadığını denetler, bilgileri ve kapağı tamamlar ve doğru klasöre kaydeder.
 t-fd4f35ca = İndirmeden sonra kendi kendine çalışır: dosyanın eksiksiz olup olmadığını denetler, bilgileri ve kapağı tamamlar ve doğru klasöre kaydeder.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Klasör seç
 # pt: Estatísticas, no topo da janela
 # tr: İstatistikler, pencerenin üstünde
 t-856e5638 = İstatistikler, pencerenin üstünde
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Bu adım, kenara bıraktığın Soulseek'i kullanıyor. Fikrin değişirse 2. adımdaki hesaptan başla.
-t-c39ea71a = Bu adım, kenara bıraktığın Soulseek'i kullanıyor. Fikrin değişirse 2. adımdaki hesaptan başla.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC tüm sesi korur ve daha çok yer kaplar. 320 MP3 zaten çok iyi duyulur ve daha hızlı iner.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Bulamadın mı? Yalnızca sanatçıyı ya da başlığın bir kısm
 # pt: Não preciso agora
 # tr: Şimdi değil
 t-5a4239ab = Şimdi değil
-
-# pt: Não quero usar o Soulseek
-# tr: Soulseek'i kullanmak istemiyorum
-t-9a9df293 = Soulseek'i kullanmak istemiyorum
 
 # pt: Não uso celular
 # tr: Telefon kullanmıyorum
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Çalma listeleri, kenar çubuğunda
 # tr: Bu yüzden aynı arama günden güne değişir ve bir indirme sırasını bekleyebilir ya da kişi bilgisayarını kapatırsa durabilir.
 t-c2bc0e3d = Bu yüzden aynı arama günden güne değişir ve bir indirme sırasını bekleyebilir ya da kişi bilgisayarını kapatırsa durabilir.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Önce Soulseek hesabı: müzik oradan geliyor.
-t-77f570f1 = Önce Soulseek hesabı: müzik oradan geliyor.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Önce işlem hattını aç: gelenleri düzenler ve koleksiyonuna koyar.
 t-1c8d741f = Önce işlem hattını aç: gelenleri düzenler ve koleksiyonuna koyar.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Hesap değiştir
 # tr: Bir cihaz katılmak istiyor. Adı kontrol et ve izin ver.
 t-371b0bf5 = Bir cihaz katılmak istiyor. Adı kontrol et ve izin ver.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Boş bir ad ve bir şifre yeterli. E-posta ya da kayıt formu istemez.
-t-ccdd41fe = Boş bir ad ve bir şifre yeterli. E-posta ya da kayıt formu istemez.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Bir istek durdu ve sana ihtiyacı var: nedenini işlem hattında gör.
 t-70106ac6 = Bir istek durdu ve sana ihtiyacı var: nedenini işlem hattında gör.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Bir site listelerini içeren bir dosya oluşturur ve uygulama onu D
 # pt: Uma música baixada pelo app já tocou.
 # tr: Uygulamanın indirdiği bir şarkı zaten çaldı.
 t-d3ac08c1 = Uygulamanın indirdiği bir şarkı zaten çaldı.
+
+# pt: Usar o Soulseek
+# tr: Soulseek'i kullan
+t-896ebd7e = Soulseek'i kullan
 
 # pt: Ver a pasta
 # tr: Klasörü gör
@@ -6327,10 +6307,6 @@ t-ef6be262 = Bunu daha sonraya bıraktın. İstediğinde buraya dönmen yeterli.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Şimdi ihtiyacınız olmadığını söylediniz. İstediğinizde buraya dönmeniz yeterli.
 t-f6e64587 = Şimdi ihtiyacınız olmadığını söylediniz. İstediğinizde buraya dönmeniz yeterli.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Soulseek kullanmak istemediğini söyledin. Uygulama, koleksiyon klasörüne koyduğun müzikleri çalar. Fikrin değişirse buraya dönmen yeterli.
-t-454fa779 = Soulseek kullanmak istemediğini söyledin. Uygulama, koleksiyon klasörüne koyduğun müzikleri çalar. Fikrin değişirse buraya dönmen yeterli.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Uygulamayla telefon kullanmadığınızı söylediniz. Fikrinizi değiştirirseniz buraya dönmeniz yeterli.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Kaynağı değiştir
 # tr: Her şey güncel. Soulseek'ten indirdikleriniz buraya kendiliğinden girer.
 t-fce2acf5 = Her şey güncel. Soulseek'ten indirdikleriniz buraya kendiliğinden girer.
 
-# pt: Usar o Soulseek
-# tr: Soulseek'i kullan
-t-896ebd7e = Soulseek'i kullan
-
 # pt: corte em {a0_f} kHz
 # tr: {a0_f} kHz'de kesim
 t-76c7e569 = { $a0_f } kHz'de kesim
@@ -10485,10 +10457,6 @@ t-a5b25764 = Gerçek ekranlarda yapılan beş adım. Uygulama neyin işe yaradı
 # tr: Eğitimi başlat
 t-f491ea95 = Eğitimi başlat
 
-# pt: Compartilhar uma pasta
-# tr: Klasör paylaş
-t-ae8e47e7 = Klasör paylaş
-
 # pt: Contar
 # tr: Geri bildirim
 t-f5d5f602 = Geri bildirim
@@ -10528,10 +10496,6 @@ t-8fa95745 = Telefonda herhangi bir parçaya dokun: hemen bilgisayardan gelir. �
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Eşleştirmedin mi? İkisini de aynı Wi-Fi'da tut, iki cihazda da uygulama açık olsun ve yeni bir kod oluştur.
 t-f70f89b0 = Eşleştirmedin mi? İkisini de aynı Wi-Fi'da tut, iki cihazda da uygulama açık olsun ve yeni bir kod oluştur.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Takıldın mı? Kişi bilgisayarını kapatmış olabilir. Boş yeri olan başka bir sonucu dene.
-t-f8614a86 = Takıldın mı? Kişi bilgisayarını kapatmış olabilir. Boş yeri olan başka bir sonucu dene.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Dosya görünmedi mi? Spotify ekranının üstüne sürükle.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Eğitimi gerçekten öneririm: ilk aramadan telefondaki müziğe ka
 # tr: Bir adımda mı takıldın? Nerede olduğunu söyle: sonrakiler için düzeltmeye yardımcı olur.
 t-0ddb4146 = Bir adımda mı takıldın? Nerede olduğunu söyle: sonrakiler için düzeltmeye yardımcı olur.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Giren bir hesap her zaman çalışmaz. Bu yüzden adım yalnızca biri aramaya yanıt verdiğinde işaretlenir.
-t-159d0e29 = Giren bir hesap her zaman çalışmaz. Bu yüzden adım yalnızca biri aramaya yanıt verdiğinde işaretlenir.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Büyük bir klasörün ilk okunması birkaç dakika sürer. Uygulamayı kullanmaya devam edebilirsin.
 t-390e2582 = Büyük bir klasörün ilk okunması birkaç dakika sürer. Uygulamayı kullanmaya devam edebilirsin.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Eğitime dön
 # pt: {a} de {b}
 # tr: {a} / {b}
 t-c040b39f = { $a } / { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Soulseek ağı, uygulamanın müziği bulup indirdiği yoldur.
-t-6669962a = Soulseek ağı, uygulamanın müziği bulup indirdiği yoldur.
 
 # pt: Adicionar da biblioteca
 # tr: Kitaplıktan ekle
@@ -11928,6 +11884,10 @@ t-902552be = İçeren ve İçermeyen: sözcükler veya düzenli ifade. Sayılar:
 # pt: Compartilhando {a0} em {a1}
 # tr: {a1} içinde {a0} paylaşılıyor
 t-c679416f = { $a1 } içinde { $a0 } paylaşılıyor
+
+# pt: Compartilhar uma pasta
+# tr: Klasör paylaş
+t-ae8e47e7 = Klasör paylaş
 
 # pt: Compartilhar é o combinado
 # tr: Paylaşmak işin kuralı

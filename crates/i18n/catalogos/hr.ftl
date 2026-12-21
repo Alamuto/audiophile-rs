@@ -5944,10 +5944,6 @@ t-b24c635f = 200 najslušanijih i „Voljene“ čuvaju se na telefonu, u dobroj
 # tr: Najslušanije i „Voljene“ već se čuvaju na telefonu
 t-e14129e9 = Najslušanije i „Voljene“ već se čuvaju na telefonu
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Preuzimanje. Ako je osoba zauzeta, čeka svoj red u njezinom redu.
-t-cf14c961 = Preuzimanje. Ako je osoba zauzeta, čeka svoj red u njezinom redu.
-
 # pt: Baixar o app
 # tr: Preuzmi aplikaciju
 t-44127798 = Preuzmi aplikaciju
@@ -6004,10 +6000,6 @@ t-f138c5cc = Provjeri internetsku vezu. Aplikacija sama nastavlja pokušavati.
 # tr: Popravi račun
 t-b1a913a0 = Popravi račun
 
-# pt: Criar ou entrar
-# tr: Stvori ili prijavi se
-t-90f95bae = Stvori ili prijavi se
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Nakon preuzimanja radi samo: provjerava je li datoteka cijela, dopunjuje podatke i naslovnicu te je sprema u pravu mapu.
 t-fd4f35ca = Nakon preuzimanja radi samo: provjerava je li datoteka cijela, dopunjuje podatke i naslovnicu te je sprema u pravu mapu.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Odaberi mapu
 # pt: Estatísticas, no topo da janela
 # tr: Statistika, na vrhu prozora
 t-856e5638 = Statistika, na vrhu prozora
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Ovaj korak koristi Soulseek, koji je ostavljen po strani. Ako se predomisliš, počni od računa, u koraku 2.
-t-c39ea71a = Ovaj korak koristi Soulseek, koji je ostavljen po strani. Ako se predomisliš, počni od računa, u koraku 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC čuva cijeli zvuk i zauzima više prostora. MP3 od 320 zvuči vrlo dobro i preuzima se brže.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wis
 # pt: Não preciso agora
 # tr: Ne sada
 t-5a4239ab = Ne sada
-
-# pt: Não quero usar o Soulseek
-# tr: Ne želim koristiti Soulseek
-t-9a9df293 = Ne želim koristiti Soulseek
 
 # pt: Não uso celular
 # tr: Ne koristim mobitel
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Popisi, u bočnoj traci
 # tr: Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
 t-c2bc0e3d = Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Prvo račun za Soulseek: preko njega glazba dolazi.
-t-77f570f1 = Prvo račun za Soulseek: preko njega glazba dolazi.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
 t-1c8d741f = Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Promijeni račun
 # tr: Uređaj želi ući. Provjeri ime i dopusti.
 t-371b0bf5 = Uređaj želi ući. Provjeri ime i dopusti.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Dovoljni su slobodno ime i lozinka. Ne traži se e-pošta ni obrazac za registraciju.
-t-ccdd41fe = Dovoljni su slobodno ime i lozinka. Ne traži se e-pošta ni obrazac za registraciju.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Jedan zahtjev je stao i treba tebe: razlog vidi u Pipelineu.
 t-70106ac6 = Jedan zahtjev je stao i treba tebe: razlog vidi u Pipelineu.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Stranica stvara datoteku s tvojim popisima, a aplikacija je sama pr
 # pt: Uma música baixada pelo app já tocou.
 # tr: Pjesma koju je aplikacija preuzela već je svirala.
 t-d3ac08c1 = Pjesma koju je aplikacija preuzela već je svirala.
+
+# pt: Usar o Soulseek
+# tr: Koristi Soulseek
+t-896ebd7e = Koristi Soulseek
 
 # pt: Ver a pasta
 # tr: Pogledaj mapu
@@ -6327,10 +6307,6 @@ t-ef6be262 = Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
 t-f6e64587 = Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Ne želiš koristiti Soulseek. Aplikacija reproducira glazbu koju staviš u mapu zbirke. Ako se predomisliš, samo se vrati ovdje.
-t-454fa779 = Ne želiš koristiti Soulseek. Aplikacija reproducira glazbu koju staviš u mapu zbirke. Ako se predomisliš, samo se vrati ovdje.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Rekli ste da ne koristite mobitel s aplikacijom. Ako se predomislite, samo se vratite ovdje.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Promijeni izvor
 # tr: Sve je ažurno. Ono što preuzmete na Soulseeku ulazi ovamo samo.
 t-fce2acf5 = Sve je ažurno. Ono što preuzmete na Soulseeku ulazi ovamo samo.
 
-# pt: Usar o Soulseek
-# tr: Koristi Soulseek
-t-896ebd7e = Koristi Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: odrez na {a0_f} kHz
 t-76c7e569 = odrez na { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Pet koraka, napravljenih na pravim ekranima. Aplikacija sama označ
 # tr: Pokreni vodič
 t-f491ea95 = Pokreni vodič
 
-# pt: Compartilhar uma pasta
-# tr: Podijeli mapu
-t-ae8e47e7 = Podijeli mapu
-
 # pt: Contar
 # tr: Povratne informacije
 t-f5d5f602 = Povratne informacije
@@ -10528,10 +10496,6 @@ t-8fa95745 = Na telefonu dodirni bilo koju pjesmu: dolazi s PC-a odmah. U „Pre
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
 t-f70f89b0 = Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Zapeo si? Možda je osoba ugasila računalo. Probaj drugi rezultat sa slobodnim mjestom.
-t-f8614a86 = Zapeo si? Možda je osoba ugasila računalo. Probaj drugi rezultat sa slobodnim mjestom.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Iskreno ti preporučujem vodič: pet koraka na pravim ekranima, od 
 # tr: Zapeo si na nekom koraku? Reci gdje: pomaže to popraviti za one koji dolaze poslije.
 t-0ddb4146 = Zapeo si na nekom koraku? Reci gdje: pomaže to popraviti za one koji dolaze poslije.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Račun koji se prijavi ne radi uvijek. Zato se korak označava tek kad netko odgovori na pretraživanje.
-t-159d0e29 = Račun koji se prijavi ne radi uvijek. Zato se korak označava tek kad netko odgovori na pretraživanje.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Velika mapa treba nekoliko minuta pri prvom čitanju. Možeš nastaviti koristiti aplikaciju.
 t-390e2582 = Velika mapa treba nekoliko minuta pri prvom čitanju. Možeš nastaviti koristiti aplikaciju.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Natrag na vodič
 # pt: {a} de {b}
 # tr: {a} od {b}
 t-c040b39f = { $a } od { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Mreža Soulseek je put kojim aplikacija pronalazi i preuzima glazbu.
-t-6669962a = Mreža Soulseek je put kojim aplikacija pronalazi i preuzima glazbu.
 
 # pt: Adicionar da biblioteca
 # tr: Dodaj iz biblioteke
@@ -11928,6 +11884,10 @@ t-902552be = S i Bez: riječi ili regularni izraz. Brojevi: >, >=, <, <=, = i !,
 # pt: Compartilhando {a0} em {a1}
 # tr: Dijeli se {a0} u {a1}
 t-c679416f = Dijeli se { $a0 } u { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Podijeli mapu
+t-ae8e47e7 = Podijeli mapu
 
 # pt: Compartilhar é o combinado
 # tr: Dijeljenje je dogovor

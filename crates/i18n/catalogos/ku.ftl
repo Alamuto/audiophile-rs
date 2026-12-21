@@ -5944,10 +5944,6 @@ t-b24c635f = 200 stranên herî zêde guhdarî kirî û “Hezkirî” li ser te
 # tr: Yên herî zêde guhdarî kirî û “Hezkirî” jixwe li ser telefonê tên parastin
 t-e14129e9 = Yên herî zêde guhdarî kirî û “Hezkirî” jixwe li ser telefonê tên parastin
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Tê dakêşandin. Heke kes mijûl be, li benda nobeta xwe di rêzeya wî de dimîne.
-t-cf14c961 = Tê dakêşandin. Heke kes mijûl be, li benda nobeta xwe di rêzeya wî de dimîne.
-
 # pt: Baixar o app
 # tr: Sepanê dakêşe
 t-44127798 = Sepanê dakêşe
@@ -6004,10 +6000,6 @@ t-f138c5cc = Girêdana înternetê kontrol bike. Sepan bi xwe hewl dide.
 # tr: Hesabê rast bike
 t-b1a913a0 = Hesabê rast bike
 
-# pt: Criar ou entrar
-# tr: Çêbike an têkeve
-t-90f95bae = Çêbike an têkeve
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Piştî dakêşanê ew bi xwe dixebite: kontrol dike ka pel temam e, agahî û berg temam dike, û di peleya rast de tomar dike.
 t-fd4f35ca = Piştî dakêşanê ew bi xwe dixebite: kontrol dike ka pel temam e, agahî û berg temam dike, û di peleya rast de tomar dike.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Peleyekê hilbijêre
 # pt: Estatísticas, no topo da janela
 # tr: Statîstîk, li jor pencereyê
 t-856e5638 = Statîstîk, li jor pencereyê
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Ev gav Soulseek bikar tîne, ya ku te da aliyekî. Heke fikra te guhert, ji hesabê dest pê bike, di gava 2yemîn de.
-t-c39ea71a = Ev gav Soulseek bikar tîne, ya ku te da aliyekî. Heke fikra te guhert, ji hesabê dest pê bike, di gava 2yemîn de.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC hemû deng diparêze û cîhê zêdetir digire. MP3 ya 320 jixwe pir baş dilîze û zûtir tê dakêşandin.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Tiştek nedît? Tenê hunermend an beşek ji sernavê biceribîne. 
 # pt: Não preciso agora
 # tr: Niha ne hewce ye
 t-5a4239ab = Niha ne hewce ye
-
-# pt: Não quero usar o Soulseek
-# tr: Ez nexwazim Soulseek bikar bînim
-t-9a9df293 = Ez nexwazim Soulseek bikar bînim
 
 # pt: Não uso celular
 # tr: Ez telefonê bi kar nayînim
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Lîsteyên lêdanê, di barê tenişt de
 # tr: Ji ber vê yekê heman lêgerîn ji rojekê ber bi ya din diguhere, û dakêşan dikare li benda nobeta xwe bimîne an bisekine heke kes komputera xwe bigire.
 t-c2bc0e3d = Ji ber vê yekê heman lêgerîn ji rojekê ber bi ya din diguhere, û dakêşan dikare li benda nobeta xwe bimîne an bisekine heke kes komputera xwe bigire.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Pêşî hesabê Soulseek: muzîk bi wê re tê.
-t-77f570f1 = Pêşî hesabê Soulseek: muzîk bi wê re tê.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Pêşî Boriya PC veke: ew ya ku tê rêz dike û dixe berhevoka te.
 t-1c8d741f = Pêşî Boriya PC veke: ew ya ku tê rêz dike û dixe berhevoka te.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Hesabê biguhere
 # tr: Amûrek dixwaze bikeve. Navê kontrol bike û destûrê bide.
 t-371b0bf5 = Amûrek dixwaze bikeve. Navê kontrol bike û destûrê bide.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Navekî azad û şîfreyek bes e. E-name an forma tomarkirinê naxwaze.
-t-ccdd41fe = Navekî azad û şîfreyek bes e. E-name an forma tomarkirinê naxwaze.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Daxwazek sekinî û hewceyê te ye: sedemê li Boriya PC bibîne.
 t-70106ac6 = Daxwazek sekinî û hewceyê te ye: sedemê li Boriya PC bibîne.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Malperek pelek bi lîsteyên te çêdike, û sepan bi xwe di peleya
 # pt: Uma música baixada pelo app já tocou.
 # tr: Stranek ku sepan daxistiye berê hatiye lêdan.
 t-d3ac08c1 = Stranek ku sepan daxistiye berê hatiye lêdan.
+
+# pt: Usar o Soulseek
+# tr: Soulseekê bi kar bîne
+t-896ebd7e = Soulseekê bi kar bîne
 
 # pt: Ver a pasta
 # tr: Klasorê nîşan bide
@@ -6327,10 +6307,6 @@ t-ef6be262 = Te ev ji bo paşê hişt. Gava bixwazî, tenê vegere vir.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Te got ku niha hewce nake. Gava ku bixwazî, tenê vegere vir.
 t-f6e64587 = Te got ku niha hewce nake. Gava ku bixwazî, tenê vegere vir.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Te got ku tu nexwazî Soulseek bikar bînî. Sepan muzîka ku tu di peldanka koleksiyonê de datînî lêdide. Heke fikra te guhert, tenê vegere vir.
-t-454fa779 = Te got ku tu nexwazî Soulseek bikar bînî. Sepan muzîka ku tu di peldanka koleksiyonê de datînî lêdide. Heke fikra te guhert, tenê vegere vir.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Te got ku telefonê bi sepanê bi kar naynî. Heke fikra te guherî, tenê vegere vir.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Çavkaniyê biguherîne
 # tr: Her tişt nûjen e. Ya tu li Soulseek dadixî bi serê xwe li vir dikeve.
 t-fce2acf5 = Her tişt nûjen e. Ya tu li Soulseek dadixî bi serê xwe li vir dikeve.
 
-# pt: Usar o Soulseek
-# tr: Soulseekê bi kar bîne
-t-896ebd7e = Soulseekê bi kar bîne
-
 # pt: corte em {a0_f} kHz
 # tr: birîn li {a0_f} kHz
 t-76c7e569 = birîn li { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Pênc gav, li ser dîmenên rastîn têne kirin. Sepan bi xwe nîş
 # tr: Tutoriyalê dest pê bike
 t-f491ea95 = Tutoriyalê dest pê bike
 
-# pt: Compartilhar uma pasta
-# tr: Peldankekê parve bike
-t-ae8e47e7 = Peldankekê parve bike
-
 # pt: Contar
 # tr: Bersiv
 t-f5d5f602 = Bersiv
@@ -10528,10 +10496,6 @@ t-8fa95745 = Li ser telefonê li stranekê bitikîne: tavilê ji komputerê tê.
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Cotnekirî? Herdu li heman Wi-Fi bihêle, bi sepanê li ser herduyan vekirî, û kodeke nû çêbike.
 t-f70f89b0 = Cotnekirî? Herdu li heman Wi-Fi bihêle, bi sepanê li ser herduyan vekirî, û kodeke nû çêbike.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Sekinî? Dibe ku kes komputera xwe girtibe. Encamek din bi cîhek vala biceribîne.
-t-f8614a86 = Sekinî? Dibe ku kes komputera xwe girtibe. Encamek din bi cîhek vala biceribîne.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Pel xuya nebû? Wê li ser dîmena Spotify bavêje.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Tutoriyalê pir pêşniyar dikim: pênc gav li ser dîmenên rastî
 # tr: Di gavekê de sekinî? Bêje li ku: ji bo ku ji yên ku dê werin re rast bike alîkar e.
 t-0ddb4146 = Di gavekê de sekinî? Bêje li ku: ji bo ku ji yên ku dê werin re rast bike alîkar e.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Hesabek ku dikeve her dem nexebite. Ji ber vê yekê gav tenê dema kesek li lêgerînê bersiv bide tê nîşankirin.
-t-159d0e29 = Hesabek ku dikeve her dem nexebite. Ji ber vê yekê gav tenê dema kesek li lêgerînê bersiv bide tê nîşankirin.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Peleyek mezin di xwendina yekem de çend deqeyan digire. Tu dikarî bi sepanê bidomînî.
 t-390e2582 = Peleyek mezin di xwendina yekem de çend deqeyan digire. Tu dikarî bi sepanê bidomînî.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Vegere tutoriyalê
 # pt: {a} de {b}
 # tr: {a} ji {b}
 t-c040b39f = { $a } ji { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Tora Soulseek riya ye ku sepan muzîkê pê dibîne û dakêşe.
-t-6669962a = Tora Soulseek riya ye ku sepan muzîkê pê dibîne û dakêşe.
 
 # pt: Adicionar da biblioteca
 # tr: Ji pirtûkxaneyê zêde bike
@@ -11928,6 +11884,10 @@ t-902552be = Bi û Bê: peyv an ifadeya birêkûpêk. Hejmar: >, >=, <, <=, = û
 # pt: Compartilhando {a0} em {a1}
 # tr: {a0} di {a1} de parve dike
 t-c679416f = { $a0 } di { $a1 } de parve dike
+
+# pt: Compartilhar uma pasta
+# tr: Peldankekê parve bike
+t-ae8e47e7 = Peldankekê parve bike
 
 # pt: Compartilhar é o combinado
 # tr: Parvekirin peymana me ye

@@ -5944,10 +5944,6 @@ t-b24c635f = De 200 mest spelade och “Älskade” sparas i telefonen, i bra kv
 # tr: De mest spelade och “Älskade” sparas redan i telefonen
 t-e14129e9 = De mest spelade och “Älskade” sparas redan i telefonen
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
-t-cf14c961 = Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
-
 # pt: Baixar o app
 # tr: Ladda ner appen
 t-44127798 = Ladda ner appen
@@ -6004,10 +6000,6 @@ t-f138c5cc = Kontrollera din internetanslutning. Appen fortsätter att försöka
 # tr: Åtgärda kontot
 t-b1a913a0 = Åtgärda kontot
 
-# pt: Criar ou entrar
-# tr: Skapa eller logga in
-t-90f95bae = Skapa eller logga in
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Efter nedladdningen jobbar den själv: kontrollerar att filen är komplett, fyller i uppgifter och omslag, och sparar den i rätt mapp.
 t-fd4f35ca = Efter nedladdningen jobbar den själv: kontrollerar att filen är komplett, fyller i uppgifter och omslag, och sparar den i rätt mapp.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Välj en mapp
 # pt: Estatísticas, no topo da janela
 # tr: Statistik, högst upp i fönstret
 t-856e5638 = Statistik, högst upp i fönstret
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Det här steget använder Soulseek, som du har lagt åt sidan. Om du ändrar dig, börja med kontot, i steg 2.
-t-c39ea71a = Det här steget använder Soulseek, som du har lagt åt sidan. Om du ändrar dig, börja med kontot, i steg 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Hittade du inget? Prova bara artisten, eller en del av titeln. På 
 # pt: Não preciso agora
 # tr: Inte nu
 t-5a4239ab = Inte nu
-
-# pt: Não quero usar o Soulseek
-# tr: Jag vill inte använda Soulseek
-t-9a9df293 = Jag vill inte använda Soulseek
 
 # pt: Não uso celular
 # tr: Jag använder inte mobil
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Spellistor, i sidofältet
 # tr: Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
 t-c2bc0e3d = Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Först Soulseek-kontot: det är därifrån musiken kommer.
-t-77f570f1 = Först Soulseek-kontot: det är därifrån musiken kommer.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
 t-1c8d741f = Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Byt konto
 # tr: En enhet vill ansluta. Kontrollera namnet och tillåt den.
 t-371b0bf5 = En enhet vill ansluta. Kontrollera namnet och tillåt den.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Ett fritt namn och ett lösenord räcker. Ingen e-post eller registreringsformulär krävs.
-t-ccdd41fe = Ett fritt namn och ett lösenord räcker. Ingen e-post eller registreringsformulär krävs.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: En begäran stannade och behöver dig: se orsaken i Pipeline.
 t-70106ac6 = En begäran stannade och behöver dig: se orsaken i Pipeline.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = En webbplats skapar en fil med dina listor, och appen hittar den sj
 # pt: Uma música baixada pelo app já tocou.
 # tr: En låt som appen laddat ner har redan spelats.
 t-d3ac08c1 = En låt som appen laddat ner har redan spelats.
+
+# pt: Usar o Soulseek
+# tr: Använd Soulseek
+t-896ebd7e = Använd Soulseek
 
 # pt: Ver a pasta
 # tr: Visa mappen
@@ -6327,10 +6307,6 @@ t-ef6be262 = Du sköt upp det. När du vill är det bara att komma tillbaka hit.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Du sa att du inte behöver det nu. När du vill är det bara att komma tillbaka hit.
 t-f6e64587 = Du sa att du inte behöver det nu. När du vill är det bara att komma tillbaka hit.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Du sa att du inte vill använda Soulseek. Appen spelar upp musiken du lägger i samlingsmappen. Om du ändrar dig är det bara att komma tillbaka hit.
-t-454fa779 = Du sa att du inte vill använda Soulseek. Appen spelar upp musiken du lägger i samlingsmappen. Om du ändrar dig är det bara att komma tillbaka hit.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Du sa att du inte använder mobilen med appen. Om du ändrar dig är det bara att komma tillbaka hit.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Byt källa
 # tr: Allt är uppdaterat. Det du hämtar på Soulseek kommer in här av sig själv.
 t-fce2acf5 = Allt är uppdaterat. Det du hämtar på Soulseek kommer in här av sig själv.
 
-# pt: Usar o Soulseek
-# tr: Använd Soulseek
-t-896ebd7e = Använd Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: avskärning vid {a0_f} kHz
 t-76c7e569 = avskärning vid { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Fem steg, gjorda på riktiga skärmar. Appen markerar själv vad so
 # tr: Starta guiden
 t-f491ea95 = Starta guiden
 
-# pt: Compartilhar uma pasta
-# tr: Dela en mapp
-t-ae8e47e7 = Dela en mapp
-
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
@@ -10528,10 +10496,6 @@ t-8fa95745 = Tryck på valfri låt i telefonen: den kommer från datorn direkt. 
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Inte ihopparad? Ha båda på samma Wi-Fi, med appen öppen på båda, och skapa en ny kod.
 t-f70f89b0 = Inte ihopparad? Ha båda på samma Wi-Fi, med appen öppen på båda, och skapa en ny kod.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Fastnat? Personen kanske stängde av datorn. Prova ett annat resultat med ledig plats.
-t-f8614a86 = Fastnat? Personen kanske stängde av datorn. Prova ett annat resultat med ledig plats.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Filen dök inte upp? Dra den till Spotify-skärmen.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Jag rekommenderar verkligen guiden: fem steg på riktiga skärmar, 
 # tr: Fastnade du på något steg? Säg var: det hjälper till att fixa det för dem som kommer efter.
 t-0ddb4146 = Fastnade du på något steg? Säg var: det hjälper till att fixa det för dem som kommer efter.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Ett konto som kommer in fungerar inte alltid. Därför markeras steget först när någon svarar på sökningen.
-t-159d0e29 = Ett konto som kommer in fungerar inte alltid. Därför markeras steget först när någon svarar på sökningen.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: En stor mapp tar några minuter vid första läsningen. Du kan fortsätta använda appen.
 t-390e2582 = En stor mapp tar några minuter vid första läsningen. Du kan fortsätta använda appen.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Tillbaka till guiden
 # pt: {a} de {b}
 # tr: {a} av {b}
 t-c040b39f = { $a } av { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Soulseek-nätverket är vägen som appen hittar och laddar ner musik via.
-t-6669962a = Soulseek-nätverket är vägen som appen hittar och laddar ner musik via.
 
 # pt: Adicionar da biblioteca
 # tr: Lägg till från biblioteket
@@ -11928,6 +11884,10 @@ t-902552be = Med och Utan: ord eller reguljärt uttryck. Tal: >, >=, <, <=, = oc
 # pt: Compartilhando {a0} em {a1}
 # tr: Delar {a0} i {a1}
 t-c679416f = Delar { $a0 } i { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Dela en mapp
+t-ae8e47e7 = Dela en mapp
 
 # pt: Compartilhar é o combinado
 # tr: Att dela är överenskommelsen

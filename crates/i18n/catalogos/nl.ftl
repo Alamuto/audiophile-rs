@@ -5944,10 +5944,6 @@ t-b24c635f = De 200 meest beluisterde en de “Favorieten” worden in goede kwa
 # tr: De meest beluisterde en de “Favorieten” worden al op de telefoon bewaard
 t-e14129e9 = De meest beluisterde en de “Favorieten” worden al op de telefoon bewaard
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
-t-cf14c961 = Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
-
 # pt: Baixar o app
 # tr: Download de app
 t-44127798 = Download de app
@@ -6004,10 +6000,6 @@ t-f138c5cc = Controleer je internetverbinding. De app blijft zelf opnieuw prober
 # tr: Account herstellen
 t-b1a913a0 = Account herstellen
 
-# pt: Criar ou entrar
-# tr: Aanmaken of inloggen
-t-90f95bae = Aanmaken of inloggen
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Na de download werkt het vanzelf: het controleert of het bestand compleet is, vult gegevens en hoes aan en slaat het op in de juiste map.
 t-fd4f35ca = Na de download werkt het vanzelf: het controleert of het bestand compleet is, vult gegevens en hoes aan en slaat het op in de juiste map.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Map kiezen
 # pt: Estatísticas, no topo da janela
 # tr: Statistieken, bovenaan het venster
 t-856e5638 = Statistieken, bovenaan het venster
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Deze stap gebruikt Soulseek, dat je aan de kant hebt gezet. Als je van gedachten verandert, begin dan bij het account, in stap 2.
-t-c39ea71a = Deze stap gebruikt Soulseek, dat je aan de kant hebt gezet. Als je van gedachten verandert, begin dan bij het account, in stap 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC bewaart al het geluid en neemt meer ruimte in. MP3 van 320 klinkt al heel goed en downloadt sneller.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Niets gevonden? Probeer alleen de artiest, of een deel van de titel
 # pt: Não preciso agora
 # tr: Nu niet
 t-5a4239ab = Nu niet
-
-# pt: Não quero usar o Soulseek
-# tr: Ik wil Soulseek niet gebruiken
-t-9a9df293 = Ik wil Soulseek niet gebruiken
 
 # pt: Não uso celular
 # tr: Ik gebruik geen telefoon
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Playlists, in de zijbalk
 # tr: Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 t-c2bc0e3d = Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Eerst het Soulseek-account: daarmee komt de muziek binnen.
-t-77f570f1 = Eerst het Soulseek-account: daarmee komt de muziek binnen.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
 t-1c8d741f = Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Account wisselen
 # tr: Een apparaat wil binnenkomen. Controleer de naam en sta het toe.
 t-371b0bf5 = Een apparaat wil binnenkomen. Controleer de naam en sta het toe.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Een vrije naam en een wachtwoord zijn genoeg. Geen e-mail en geen registratieformulier.
-t-ccdd41fe = Een vrije naam en een wachtwoord zijn genoeg. Geen e-mail en geen registratieformulier.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Een verzoek is gestopt en heeft jou nodig: zie de reden in de Pipeline.
 t-70106ac6 = Een verzoek is gestopt en heeft jou nodig: zie de reden in de Pipeline.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Een website maakt een bestand met je lijsten, en de app vindt het z
 # pt: Uma música baixada pelo app já tocou.
 # tr: Een nummer dat de app heeft gedownload, is al afgespeeld.
 t-d3ac08c1 = Een nummer dat de app heeft gedownload, is al afgespeeld.
+
+# pt: Usar o Soulseek
+# tr: Soulseek gebruiken
+t-896ebd7e = Soulseek gebruiken
 
 # pt: Ver a pasta
 # tr: De map bekijken
@@ -6327,10 +6307,6 @@ t-ef6be262 = Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
 t-f6e64587 = Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Je zei dat je Soulseek niet wilt gebruiken. De app speelt de muziek af die je in de collectiemap zet. Als je van gedachten verandert, kom je gewoon hier terug.
-t-454fa779 = Je zei dat je Soulseek niet wilt gebruiken. De app speelt de muziek af die je in de collectiemap zet. Als je van gedachten verandert, kom je gewoon hier terug.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Je zei dat je de telefoon niet met de app gebruikt. Als je van gedachten verandert, kom je hier gewoon terug.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Bron wijzigen
 # tr: Alles up-to-date. Wat je op Soulseek downloadt, komt hier vanzelf binnen.
 t-fce2acf5 = Alles up-to-date. Wat je op Soulseek downloadt, komt hier vanzelf binnen.
 
-# pt: Usar o Soulseek
-# tr: Soulseek gebruiken
-t-896ebd7e = Soulseek gebruiken
-
 # pt: corte em {a0_f} kHz
 # tr: afkapping bij {a0_f} kHz
 t-76c7e569 = afkapping bij { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Vijf stappen, gedaan op de echte schermen. De app markeert zelf wat
 # tr: De tutorial starten
 t-f491ea95 = De tutorial starten
 
-# pt: Compartilhar uma pasta
-# tr: Een map delen
-t-ae8e47e7 = Een map delen
-
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
@@ -10528,10 +10496,6 @@ t-8fa95745 = Tik op de telefoon op een willekeurig nummer: het komt meteen van d
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
 t-f70f89b0 = Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Vastgelopen? Misschien heeft de persoon zijn computer uitgezet. Probeer een ander resultaat met een vrije plek.
-t-f8614a86 = Vastgelopen? Misschien heeft de persoon zijn computer uitgezet. Probeer een ander resultaat met een vrije plek.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Het bestand verscheen niet? Sleep het naar het Spotify-scherm.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Ik raad de tutorial echt aan: vijf stappen op de echte schermen, va
 # tr: Ben je ergens vastgelopen? Zeg waar: dat helpt om het te verbeteren voor wie na je komt.
 t-0ddb4146 = Ben je ergens vastgelopen? Zeg waar: dat helpt om het te verbeteren voor wie na je komt.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Een account dat binnenkomt werkt niet altijd. Daarom wordt de stap pas gemarkeerd als iemand op de zoekopdracht reageert.
-t-159d0e29 = Een account dat binnenkomt werkt niet altijd. Daarom wordt de stap pas gemarkeerd als iemand op de zoekopdracht reageert.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Een grote map kost bij de eerste keer lezen een paar minuten. Je kunt de app blijven gebruiken.
 t-390e2582 = Een grote map kost bij de eerste keer lezen een paar minuten. Je kunt de app blijven gebruiken.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Terug naar de tutorial
 # pt: {a} de {b}
 # tr: {a} van {b}
 t-c040b39f = { $a } van { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Het Soulseek-netwerk is de weg waarlangs de app muziek vindt en downloadt.
-t-6669962a = Het Soulseek-netwerk is de weg waarlangs de app muziek vindt en downloadt.
 
 # pt: Adicionar da biblioteca
 # tr: Toevoegen uit bibliotheek
@@ -11928,6 +11884,10 @@ t-902552be = Met en Zonder: woorden of een reguliere expressie. Getallen: >, >=,
 # pt: Compartilhando {a0} em {a1}
 # tr: {a0} delen in {a1}
 t-c679416f = { $a0 } delen in { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Een map delen
+t-ae8e47e7 = Een map delen
 
 # pt: Compartilhar é o combinado
 # tr: Delen is de afspraak

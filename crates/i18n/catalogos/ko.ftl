@@ -5944,10 +5944,6 @@ t-b24c635f = 가장 많이 들은 200곡과 “좋아요함” 곡은 좋은 품
 # tr: 많이 들은 곡과 “좋아요함” 곡은 이미 휴대폰에 보관되어 있습니다
 t-e14129e9 = 많이 들은 곡과 “좋아요함” 곡은 이미 휴대폰에 보관되어 있습니다
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: 다운로드 중이에요. 상대방이 바쁘면 그 사람의 대기열에서 차례를 기다려요.
-t-cf14c961 = 다운로드 중이에요. 상대방이 바쁘면 그 사람의 대기열에서 차례를 기다려요.
-
 # pt: Baixar o app
 # tr: 앱 다운로드
 t-44127798 = 앱 다운로드
@@ -6004,10 +6000,6 @@ t-f138c5cc = 인터넷 연결을 확인해 주세요. 앱이 알아서 계속 �
 # tr: 계정 고치기
 t-b1a913a0 = 계정 고치기
 
-# pt: Criar ou entrar
-# tr: 만들기 또는 로그인
-t-90f95bae = 만들기 또는 로그인
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: 다운로드 후에는 스스로 작동해요. 파일이 완전한지 확인하고, 정보와 커버를 채운 뒤 올바른 폴더에 저장해요.
 t-fd4f35ca = 다운로드 후에는 스스로 작동해요. 파일이 완전한지 확인하고, 정보와 커버를 채운 뒤 올바른 폴더에 저장해요.
@@ -6059,10 +6051,6 @@ t-32d290e2 = 폴더 고르기
 # pt: Estatísticas, no topo da janela
 # tr: 통계는 창 위쪽에 있어요
 t-856e5638 = 통계는 창 위쪽에 있어요
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: 이 단계는 Soulseek을 쓰는데, 지금은 꺼 두셨어요. 마음이 바뀌면 2단계 계정부터 시작해 주세요.
-t-c39ea71a = 이 단계는 Soulseek을 쓰는데, 지금은 꺼 두셨어요. 마음이 바뀌면 2단계 계정부터 시작해 주세요.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC은 모든 소리를 보관해서 공간을 더 차지해요. 320 MP3도 꽤 좋은 소리이고 더 빨리 다운로드돼요.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = 찾지 못했나요? 아티스트 이름이나 제목의 일부만 
 # pt: Não preciso agora
 # tr: 지금은 필요 없어요
 t-5a4239ab = 지금은 필요 없어요
-
-# pt: Não quero usar o Soulseek
-# tr: Soulseek은 쓰고 싶지 않아요
-t-9a9df293 = Soulseek은 쓰고 싶지 않아요
 
 # pt: Não uso celular
 # tr: 휴대폰은 쓰지 않아요
@@ -6228,10 +6212,6 @@ t-1c670dc6 = 플레이리스트, 사이드바에서
 # tr: 그래서 같은 검색 결과도 날마다 달라지고, 상대방이 컴퓨터를 끄면 다운로드가 차례를 기다리거나 멈출 수 있어요.
 t-c2bc0e3d = 그래서 같은 검색 결과도 날마다 달라지고, 상대방이 컴퓨터를 끄면 다운로드가 차례를 기다리거나 멈출 수 있어요.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: 먼저 Soulseek 계정이 필요해요. 음악은 이 계정을 통해 도착해요.
-t-77f570f1 = 먼저 Soulseek 계정이 필요해요. 음악은 이 계정을 통해 도착해요.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: 먼저 파이프라인을 켜세요: 도착하는 것을 정리해서 컬렉션에 넣어 줘요.
 t-1c8d741f = 먼저 파이프라인을 켜세요: 도착하는 것을 정리해서 컬렉션에 넣어 줘요.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = 계정 바꾸기
 # tr: 기기가 참여하려고 해요. 이름을 확인하고 허용하세요.
 t-371b0bf5 = 기기가 참여하려고 해요. 이름을 확인하고 허용하세요.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: 사용 가능한 이름과 비밀번호만 있으면 돼요. 이메일이나 가입 양식은 필요 없어요.
-t-ccdd41fe = 사용 가능한 이름과 비밀번호만 있으면 돼요. 이메일이나 가입 양식은 필요 없어요.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: 요청이 멈춰서 당신이 필요해요: 이유는 파이프라인에서 확인하세요.
 t-70106ac6 = 요청이 멈춰서 당신이 필요해요: 이유는 파이프라인에서 확인하세요.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = 웹사이트가 목록이 담긴 파일을 만들면, 앱이 다운
 # pt: Uma música baixada pelo app já tocou.
 # tr: 앱이 다운로드한 곡은 이미 재생됐어요.
 t-d3ac08c1 = 앱이 다운로드한 곡은 이미 재생됐어요.
+
+# pt: Usar o Soulseek
+# tr: Soulseek 사용
+t-896ebd7e = Soulseek 사용
 
 # pt: Ver a pasta
 # tr: 폴더 보기
@@ -6327,10 +6307,6 @@ t-ef6be262 = 나중으로 미뤄 두셨어요. 언제든 여기로 돌아오면 
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: 지금은 필요 없다고 하셨어요. 필요할 때 언제든 다시 오세요.
 t-f6e64587 = 지금은 필요 없다고 하셨어요. 필요할 때 언제든 다시 오세요.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Soulseek을 쓰지 않으신다고 하셨어요. 앱은 컬렉션 폴더에 넣은 음악을 재생해요. 마음이 바뀌면 여기로 돌아오면 돼요.
-t-454fa779 = Soulseek을 쓰지 않으신다고 하셨어요. 앱은 컬렉션 폴더에 넣은 음악을 재생해요. 마음이 바뀌면 여기로 돌아오면 돼요.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: 앱과 함께 휴대폰을 쓰지 않는다고 하셨어요. 마음이 바뀌면 언제든 다시 오세요.
@@ -10225,10 +10201,6 @@ t-8b09a21e = 소스 변경
 # tr: 모두 최신 상태예요. Soulseek에서 다운로드한 항목이 여기에 자동으로 들어와요.
 t-fce2acf5 = 모두 최신 상태예요. Soulseek에서 다운로드한 항목이 여기에 자동으로 들어와요.
 
-# pt: Usar o Soulseek
-# tr: Soulseek 사용
-t-896ebd7e = Soulseek 사용
-
 # pt: corte em {a0_f} kHz
 # tr: {a0_f} kHz에서 컷오프
 t-76c7e569 = { $a0_f } kHz에서 컷오프
@@ -10485,10 +10457,6 @@ t-a5b25764 = 실제 화면에서 하는 다섯 단계예요. 잘 된 단계는 �
 # tr: 튜토리얼 시작
 t-f491ea95 = 튜토리얼 시작
 
-# pt: Compartilhar uma pasta
-# tr: 폴더 공유
-t-ae8e47e7 = 폴더 공유
-
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
@@ -10528,10 +10496,6 @@ t-8fa95745 = 휴대폰에서 아무 곡이나 누르세요. PC에서 바로 옵�
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: 페어링하지 않았나요? 두 기기를 같은 Wi-Fi에 두고, 둘 다 앱을 연 채로 새 코드를 만드세요.
 t-f70f89b0 = 페어링하지 않았나요? 두 기기를 같은 Wi-Fi에 두고, 둘 다 앱을 연 채로 새 코드를 만드세요.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: 멈췄나요? 상대방이 컴퓨터를 껐을 수 있어요. 빈 자리가 있는 다른 결과를 시도하세요.
-t-f8614a86 = 멈췄나요? 상대방이 컴퓨터를 껐을 수 있어요. 빈 자리가 있는 다른 결과를 시도하세요.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: 파일이 보이지 않나요? Spotify 화면 위로 끌어다 놓으세요.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = 튜토리얼을 꼭 추천해요: 첫 검색부터 휴대폰에서 
 # tr: 어떤 단계에서 막혔나요? 어디인지 알려 주세요. 뒤에 오는 사람들을 위해 고치는 데 도움이 돼요.
 t-0ddb4146 = 어떤 단계에서 막혔나요? 어디인지 알려 주세요. 뒤에 오는 사람들을 위해 고치는 데 도움이 돼요.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: 들어가는 계정이 항상 작동하지는 않아요. 그래서 단계는 누군가 검색에 응답했을 때만 표시돼요.
-t-159d0e29 = 들어가는 계정이 항상 작동하지는 않아요. 그래서 단계는 누군가 검색에 응답했을 때만 표시돼요.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: 큰 폴더는 처음 읽을 때 몇 분 걸려요. 앱은 계속 사용할 수 있어요.
 t-390e2582 = 큰 폴더는 처음 읽을 때 몇 분 걸려요. 앱은 계속 사용할 수 있어요.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = 튜토리얼로 돌아가기
 # pt: {a} de {b}
 # tr: {a} / {b}
 t-c040b39f = { $a } / { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Soulseek 네트워크는 앱이 음악을 찾고 다운로드하는 경로예요.
-t-6669962a = Soulseek 네트워크는 앱이 음악을 찾고 다운로드하는 경로예요.
 
 # pt: Adicionar da biblioteca
 # tr: 라이브러리에서 추가
@@ -11928,6 +11884,10 @@ t-902552be = 포함과 제외: 단어 또는 정규식. 숫자: >, >=, <, <=, =,
 # pt: Compartilhando {a0} em {a1}
 # tr: {a1}의 {a0} 공유 중
 t-c679416f = { $a1 }의 { $a0 } 공유 중
+
+# pt: Compartilhar uma pasta
+# tr: 폴더 공유
+t-ae8e47e7 = 폴더 공유
 
 # pt: Compartilhar é o combinado
 # tr: 공유는 약속이에요

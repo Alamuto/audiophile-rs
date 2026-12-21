@@ -5944,10 +5944,6 @@ t-b24c635f = 200 bài nghe nhiều nhất và bài “Đã yêu thích” đư�
 # tr: Bài nghe nhiều nhất và bài “Đã yêu thích” đã được giữ trên điện thoại
 t-e14129e9 = Bài nghe nhiều nhất và bài “Đã yêu thích” đã được giữ trên điện thoại
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Đang tải xuống. Nếu người đó đang bận, nó sẽ chờ đến lượt trong hàng đợi của họ.
-t-cf14c961 = Đang tải xuống. Nếu người đó đang bận, nó sẽ chờ đến lượt trong hàng đợi của họ.
-
 # pt: Baixar o app
 # tr: Tải ứng dụng
 t-44127798 = Tải ứng dụng
@@ -6004,10 +6000,6 @@ t-f138c5cc = Kiểm tra kết nối internet. Ứng dụng sẽ tự thử lại
 # tr: Sửa tài khoản
 t-b1a913a0 = Sửa tài khoản
 
-# pt: Criar ou entrar
-# tr: Tạo hoặc đăng nhập
-t-90f95bae = Tạo hoặc đăng nhập
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Sau khi tải xuống, nó tự làm việc: kiểm tra tệp có đầy đủ không, bổ sung thông tin và ảnh bìa, rồi lưu vào đúng thư mục.
 t-fd4f35ca = Sau khi tải xuống, nó tự làm việc: kiểm tra tệp có đầy đủ không, bổ sung thông tin và ảnh bìa, rồi lưu vào đúng thư mục.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Chọn thư mục
 # pt: Estatísticas, no topo da janela
 # tr: Thống kê, ở đầu cửa sổ
 t-856e5638 = Thống kê, ở đầu cửa sổ
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Bước này dùng Soulseek, bạn đã bỏ qua. Nếu đổi ý, hãy bắt đầu từ tài khoản, ở bước 2.
-t-c39ea71a = Bước này dùng Soulseek, bạn đã bỏ qua. Nếu đổi ý, hãy bắt đầu từ tài khoản, ở bước 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC giữ toàn bộ âm thanh và chiếm nhiều dung lượng hơn. MP3 320 nghe đã rất hay và tải nhanh hơn.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Không tìm thấy? Thử chỉ tên nghệ sĩ, hoặc một phầ
 # pt: Não preciso agora
 # tr: Chưa cần
 t-5a4239ab = Chưa cần
-
-# pt: Não quero usar o Soulseek
-# tr: Tôi không muốn dùng Soulseek
-t-9a9df293 = Tôi không muốn dùng Soulseek
 
 # pt: Não uso celular
 # tr: Tôi không dùng điện thoại
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Danh sách phát, trong thanh bên
 # tr: Vì vậy cùng một tìm kiếm thay đổi từ ngày này sang ngày khác, và một lần tải có thể chờ đến lượt hoặc dừng nếu người đó tắt máy tính.
 t-c2bc0e3d = Vì vậy cùng một tìm kiếm thay đổi từ ngày này sang ngày khác, và một lần tải có thể chờ đến lượt hoặc dừng nếu người đó tắt máy tính.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Trước hết là tài khoản Soulseek: nhạc đến qua đó.
-t-77f570f1 = Trước hết là tài khoản Soulseek: nhạc đến qua đó.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Trước hết hãy bật Pipeline: nó sắp xếp những gì đến và đưa vào bộ sưu tập của bạn.
 t-1c8d741f = Trước hết hãy bật Pipeline: nó sắp xếp những gì đến và đưa vào bộ sưu tập của bạn.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Đổi tài khoản
 # tr: Một thiết bị muốn tham gia. Kiểm tra tên và cho phép.
 t-371b0bf5 = Một thiết bị muốn tham gia. Kiểm tra tên và cho phép.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Chỉ cần một tên trống và mật khẩu. Không cần email hay biểu mẫu đăng ký.
-t-ccdd41fe = Chỉ cần một tên trống và mật khẩu. Không cần email hay biểu mẫu đăng ký.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Một yêu cầu đã dừng và cần bạn: xem lý do trong Pipeline.
 t-70106ac6 = Một yêu cầu đã dừng và cần bạn: xem lý do trong Pipeline.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Một trang web tạo tệp có danh sách của bạn, và ứng d
 # pt: Uma música baixada pelo app já tocou.
 # tr: Một bài hát do ứng dụng tải đã được phát.
 t-d3ac08c1 = Một bài hát do ứng dụng tải đã được phát.
+
+# pt: Usar o Soulseek
+# tr: Dùng Soulseek
+t-896ebd7e = Dùng Soulseek
 
 # pt: Ver a pasta
 # tr: Xem thư mục
@@ -6327,10 +6307,6 @@ t-ef6be262 = Bạn để việc này sau. Khi nào muốn, chỉ cần quay lạ
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Bạn đã nói rằng chưa cần. Khi nào muốn, chỉ cần quay lại đây.
 t-f6e64587 = Bạn đã nói rằng chưa cần. Khi nào muốn, chỉ cần quay lại đây.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Bạn đã nói không muốn dùng Soulseek. Ứng dụng phát nhạc bạn đặt trong thư mục bộ sưu tập. Nếu đổi ý, chỉ cần quay lại đây.
-t-454fa779 = Bạn đã nói không muốn dùng Soulseek. Ứng dụng phát nhạc bạn đặt trong thư mục bộ sưu tập. Nếu đổi ý, chỉ cần quay lại đây.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Bạn đã nói rằng không dùng điện thoại với ứng dụng. Nếu đổi ý, chỉ cần quay lại đây.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Đổi nguồn
 # tr: Mọi thứ đã cập nhật. Những gì bạn tải trên Soulseek sẽ tự vào đây.
 t-fce2acf5 = Mọi thứ đã cập nhật. Những gì bạn tải trên Soulseek sẽ tự vào đây.
 
-# pt: Usar o Soulseek
-# tr: Dùng Soulseek
-t-896ebd7e = Dùng Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: cắt ở {a0_f} kHz
 t-76c7e569 = cắt ở { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Năm bước, làm trên màn hình thật. Ứng dụng tự đán
 # tr: Bắt đầu hướng dẫn
 t-f491ea95 = Bắt đầu hướng dẫn
 
-# pt: Compartilhar uma pasta
-# tr: Chia sẻ một thư mục
-t-ae8e47e7 = Chia sẻ một thư mục
-
 # pt: Contar
 # tr: Phản hồi
 t-f5d5f602 = Phản hồi
@@ -10528,10 +10496,6 @@ t-8fa95745 = Trên điện thoại, chạm vào bất kỳ bài nào: nó đến
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
 t-f70f89b0 = Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Bị kẹt? Có thể người đó đã tắt máy tính. Thử kết quả khác có chỗ trống.
-t-f8614a86 = Bị kẹt? Có thể người đó đã tắt máy tính. Thử kết quả khác có chỗ trống.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Tệp không hiện ra? Kéo thả nó lên màn hình Spotify.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Mình rất khuyên bạn làm hướng dẫn: năm bước trên m
 # tr: Bị kẹt ở một bước nào đó? Hãy cho biết ở đâu: điều đó giúp sửa cho những người đến sau.
 t-0ddb4146 = Bị kẹt ở một bước nào đó? Hãy cho biết ở đâu: điều đó giúp sửa cho những người đến sau.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Tài khoản đăng nhập được không phải lúc nào cũng hoạt động. Vì vậy bước chỉ được đánh dấu khi có người trả lời tìm kiếm.
-t-159d0e29 = Tài khoản đăng nhập được không phải lúc nào cũng hoạt động. Vì vậy bước chỉ được đánh dấu khi có người trả lời tìm kiếm.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Một thư mục lớn cần vài phút ở lần đọc đầu tiên. Bạn có thể tiếp tục dùng ứng dụng.
 t-390e2582 = Một thư mục lớn cần vài phút ở lần đọc đầu tiên. Bạn có thể tiếp tục dùng ứng dụng.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Quay lại hướng dẫn
 # pt: {a} de {b}
 # tr: {a} trên {b}
 t-c040b39f = { $a } trên { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Mạng Soulseek là đường mà ứng dụng tìm và tải nhạc qua đó.
-t-6669962a = Mạng Soulseek là đường mà ứng dụng tìm và tải nhạc qua đó.
 
 # pt: Adicionar da biblioteca
 # tr: Thêm từ thư viện
@@ -11928,6 +11884,10 @@ t-902552be = Có và Không có: từ khóa hoặc biểu thức chính quy. S�
 # pt: Compartilhando {a0} em {a1}
 # tr: Đang chia sẻ {a0} trong {a1}
 t-c679416f = Đang chia sẻ { $a0 } trong { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Chia sẻ một thư mục
+t-ae8e47e7 = Chia sẻ một thư mục
 
 # pt: Compartilhar é o combinado
 # tr: Chia sẻ là quy ước chung

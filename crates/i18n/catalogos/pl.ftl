@@ -5944,10 +5944,6 @@ t-b24c635f = 200 najczęściej słuchanych i „Ulubione” zostają zapisane na
 # tr: Najczęściej słuchane i „Ulubione” już zostają na telefonie
 t-e14129e9 = Najczęściej słuchane i „Ulubione” już zostają na telefonie
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: Pobieranie. Jeśli osoba jest zajęta, czeka na swoją kolej w jej kolejce.
-t-cf14c961 = Pobieranie. Jeśli osoba jest zajęta, czeka na swoją kolej w jej kolejce.
-
 # pt: Baixar o app
 # tr: Pobierz aplikację
 t-44127798 = Pobierz aplikację
@@ -6004,10 +6000,6 @@ t-f138c5cc = Sprawdź połączenie z internetem. Aplikacja sama dalej próbuje.
 # tr: Napraw konto
 t-b1a913a0 = Napraw konto
 
-# pt: Criar ou entrar
-# tr: Utwórz lub zaloguj się
-t-90f95bae = Utwórz lub zaloguj się
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: Po pobraniu działa samo: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę, i zapisuje go we właściwym folderze.
 t-fd4f35ca = Po pobraniu działa samo: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę, i zapisuje go we właściwym folderze.
@@ -6059,10 +6051,6 @@ t-32d290e2 = Wybierz folder
 # pt: Estatísticas, no topo da janela
 # tr: Statystyki, u góry okna
 t-856e5638 = Statystyki, u góry okna
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: Ten krok używa Soulseeka, który jest teraz odłożony. Jeśli zmienisz zdanie, zacznij od konta, w kroku 2.
-t-c39ea71a = Ten krok używa Soulseeka, który jest teraz odłożony. Jeśli zmienisz zdanie, zacznij od konta, w kroku 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = Nic nie znaleziono? Spróbuj samego wykonawcy albo części tytułu
 # pt: Não preciso agora
 # tr: Nie teraz
 t-5a4239ab = Nie teraz
-
-# pt: Não quero usar o Soulseek
-# tr: Nie chcę używać Soulseeka
-t-9a9df293 = Nie chcę używać Soulseeka
 
 # pt: Não uso celular
 # tr: Nie używam telefonu
@@ -6228,10 +6212,6 @@ t-1c670dc6 = Playlisty, na pasku bocznym
 # tr: Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
 t-c2bc0e3d = Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: Najpierw konto Soulseek: przez nie przychodzi muzyka.
-t-77f570f1 = Najpierw konto Soulseek: przez nie przychodzi muzyka.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
 t-1c8d741f = Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = Zmień konto
 # tr: Urządzenie chce dołączyć. Sprawdź nazwę i pozwól.
 t-371b0bf5 = Urządzenie chce dołączyć. Sprawdź nazwę i pozwól.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: Wystarczy wolna nazwa i hasło. Nie wymaga e-maila ani formularza rejestracyjnego.
-t-ccdd41fe = Wystarczy wolna nazwa i hasło. Nie wymaga e-maila ani formularza rejestracyjnego.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: Jedna prośba się zatrzymała i potrzebuje Ciebie: zobacz powód w Potoku.
 t-70106ac6 = Jedna prośba się zatrzymała i potrzebuje Ciebie: zobacz powód w Potoku.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = Strona tworzy plik z Twoimi listami, a aplikacja sama znajduje go w
 # pt: Uma música baixada pelo app já tocou.
 # tr: Utwór pobrany przez aplikację już został odtworzony.
 t-d3ac08c1 = Utwór pobrany przez aplikację już został odtworzony.
+
+# pt: Usar o Soulseek
+# tr: Użyj Soulseek
+t-896ebd7e = Użyj Soulseek
 
 # pt: Ver a pasta
 # tr: Zobacz folder
@@ -6327,10 +6307,6 @@ t-ef6be262 = Zostawiono to na później. Kiedy chcesz, po prostu wróć tutaj.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Mówiłeś, że teraz tego nie potrzebujesz. Kiedy zechcesz, wystarczy tu wrócić.
 t-f6e64587 = Mówiłeś, że teraz tego nie potrzebujesz. Kiedy zechcesz, wystarczy tu wrócić.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Nie chcesz używać Soulseeka. Aplikacja odtwarza muzykę, którą umieścisz w folderze kolekcji. Jeśli zmienisz zdanie, po prostu wróć tutaj.
-t-454fa779 = Nie chcesz używać Soulseeka. Aplikacja odtwarza muzykę, którą umieścisz w folderze kolekcji. Jeśli zmienisz zdanie, po prostu wróć tutaj.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Mówiłeś, że nie używasz telefonu z aplikacją. Jeśli zmienisz zdanie, wystarczy tu wrócić.
@@ -10225,10 +10201,6 @@ t-8b09a21e = Zmień źródło
 # tr: Wszystko aktualne. To, co pobierzesz w Soulseek, trafia tutaj samo.
 t-fce2acf5 = Wszystko aktualne. To, co pobierzesz w Soulseek, trafia tutaj samo.
 
-# pt: Usar o Soulseek
-# tr: Użyj Soulseek
-t-896ebd7e = Użyj Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: odcięcie przy {a0_f} kHz
 t-76c7e569 = odcięcie przy { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = Pięć kroków, wykonanych na prawdziwych ekranach. Aplikacja sama 
 # tr: Zacznij samouczek
 t-f491ea95 = Zacznij samouczek
 
-# pt: Compartilhar uma pasta
-# tr: Udostępnij folder
-t-ae8e47e7 = Udostępnij folder
-
 # pt: Contar
 # tr: Opinie
 t-f5d5f602 = Opinie
@@ -10528,10 +10496,6 @@ t-8fa95745 = Na telefonie dotknij dowolnego utworu: przyjdzie z PC od razu. W �
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nie sparowałeś? Zostaw oba urządzenia w tej samej sieci Wi-Fi, z otwartą aplikacją na obu, i wygeneruj nowy kod.
 t-f70f89b0 = Nie sparowałeś? Zostaw oba urządzenia w tej samej sieci Wi-Fi, z otwartą aplikacją na obu, i wygeneruj nowy kod.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: Utknąłeś? Może osoba wyłączyła komputer. Spróbuj innego wyniku z wolnym miejscem.
-t-f8614a86 = Utknąłeś? Może osoba wyłączyła komputer. Spróbuj innego wyniku z wolnym miejscem.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Plik się nie pojawił? Przeciągnij go na ekran Spotify.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = Naprawdę polecam samouczek: pięć kroków na prawdziwych ekranach
 # tr: Utknąłeś na jakimś kroku? Powiedz gdzie: to pomaga naprawić dla kolejnych osób.
 t-0ddb4146 = Utknąłeś na jakimś kroku? Powiedz gdzie: to pomaga naprawić dla kolejnych osób.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: Konto, które się loguje, nie zawsze działa. Dlatego krok oznacza się dopiero wtedy, gdy ktoś odpowie na wyszukiwanie.
-t-159d0e29 = Konto, które się loguje, nie zawsze działa. Dlatego krok oznacza się dopiero wtedy, gdy ktoś odpowie na wyszukiwanie.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: Duży folder przy pierwszym odczycie potrzebuje kilku minut. Możesz dalej korzystać z aplikacji.
 t-390e2582 = Duży folder przy pierwszym odczycie potrzebuje kilku minut. Możesz dalej korzystać z aplikacji.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = Wróć do samouczka
 # pt: {a} de {b}
 # tr: {a} z {b}
 t-c040b39f = { $a } z { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: Sieć Soulseek to droga, którą aplikacja znajduje i pobiera muzykę.
-t-6669962a = Sieć Soulseek to droga, którą aplikacja znajduje i pobiera muzykę.
 
 # pt: Adicionar da biblioteca
 # tr: Dodaj z biblioteki
@@ -11928,6 +11884,10 @@ t-902552be = Z i Bez: słowa lub wyrażenie regularne. Liczby: >, >=, <, <=, = i
 # pt: Compartilhando {a0} em {a1}
 # tr: Udostępniam {a0} w {a1}
 t-c679416f = Udostępniam { $a0 } w { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: Udostępnij folder
+t-ae8e47e7 = Udostępnij folder
 
 # pt: Compartilhar é o combinado
 # tr: Udostępnianie to umowa

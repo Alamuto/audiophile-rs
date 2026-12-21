@@ -5944,10 +5944,6 @@ t-b24c635f = تُحفظ أكثر 200 أغنية استماعًا و“المفض
 # tr: الأكثر استماعًا و“المفضلة” محفوظة بالفعل على الهاتف
 t-e14129e9 = الأكثر استماعًا و“المفضلة” محفوظة بالفعل على الهاتف
 
-# pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
-# tr: جارٍ التحميل. إذا كان الشخص مشغولًا، ينتظر دوره في قائمته.
-t-cf14c961 = جارٍ التحميل. إذا كان الشخص مشغولًا، ينتظر دوره في قائمته.
-
 # pt: Baixar o app
 # tr: تنزيل التطبيق
 t-44127798 = تنزيل التطبيق
@@ -6004,10 +6000,6 @@ t-f138c5cc = تحقّق من اتصالك بالإنترنت. التطبيق ي�
 # tr: إصلاح الحساب
 t-b1a913a0 = إصلاح الحساب
 
-# pt: Criar ou entrar
-# tr: إنشاء حساب أو تسجيل الدخول
-t-90f95bae = إنشاء حساب أو تسجيل الدخول
-
 # pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
 # tr: بعد التنزيل يعمل وحده: يتأكد أن الملف كامل، ويكمل البيانات والغلاف، ويحفظه في المجلد الصحيح.
 t-fd4f35ca = بعد التنزيل يعمل وحده: يتأكد أن الملف كامل، ويكمل البيانات والغلاف، ويحفظه في المجلد الصحيح.
@@ -6059,10 +6051,6 @@ t-32d290e2 = اختر مجلدًا
 # pt: Estatísticas, no topo da janela
 # tr: الإحصاءات، في أعلى النافذة
 t-856e5638 = الإحصاءات، في أعلى النافذة
-
-# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
-# tr: هذه الخطوة تستخدم Soulseek، الذي تركته جانبًا. إن غيّرت رأيك، ابدأ بالحساب في الخطوة 2.
-t-c39ea71a = هذه الخطوة تستخدم Soulseek، الذي تركته جانبًا. إن غيّرت رأيك، ابدأ بالحساب في الخطوة 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
@@ -6123,10 +6111,6 @@ t-ddb02b96 = لم تجد؟ جرّب الفنان فقط، أو جزءًا من �
 # pt: Não preciso agora
 # tr: ليس الآن
 t-5a4239ab = ليس الآن
-
-# pt: Não quero usar o Soulseek
-# tr: لا أريد استخدام Soulseek
-t-9a9df293 = لا أريد استخدام Soulseek
 
 # pt: Não uso celular
 # tr: لا أستخدم الهاتف
@@ -6228,10 +6212,6 @@ t-1c670dc6 = قوائم التشغيل، في الشريط الجانبي
 # tr: لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
 t-c2bc0e3d = لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
 
-# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
-# tr: أولًا حساب Soulseek: من خلاله تصل الموسيقى.
-t-77f570f1 = أولًا حساب Soulseek: من خلاله تصل الموسيقى.
-
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
 t-1c8d741f = شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
@@ -6280,10 +6260,6 @@ t-ba4ccb02 = تبديل الحساب
 # tr: يطلب جهاز الدخول. تحقق من الاسم واسمح به.
 t-371b0bf5 = يطلب جهاز الدخول. تحقق من الاسم واسمح به.
 
-# pt: Um nome livre e uma senha bastam. Não pede e-mail nem cadastro.
-# tr: يكفي اسم حر وكلمة مرور. لا يطلب بريدًا إلكترونيًا ولا نموذج تسجيل.
-t-ccdd41fe = يكفي اسم حر وكلمة مرور. لا يطلب بريدًا إلكترونيًا ولا نموذج تسجيل.
-
 # pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
 # tr: توقف طلب ويحتاج إليك: اطلع على السبب في خط المعالجة.
 t-70106ac6 = توقف طلب ويحتاج إليك: اطلع على السبب في خط المعالجة.
@@ -6295,6 +6271,10 @@ t-d7a55e28 = يُنشئ موقع ملفًا بقوائمك، ويجده التط
 # pt: Uma música baixada pelo app já tocou.
 # tr: شغّل التطبيق أغنية نزّلها بالفعل.
 t-d3ac08c1 = شغّل التطبيق أغنية نزّلها بالفعل.
+
+# pt: Usar o Soulseek
+# tr: استخدم Soulseek
+t-896ebd7e = استخدم Soulseek
 
 # pt: Ver a pasta
 # tr: عرض المجلد
@@ -6327,10 +6307,6 @@ t-ef6be262 = أرجأت هذا. متى شئت، عُد إلى هنا.
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: قلت إنك لا تحتاج إلى ذلك الآن. متى أردت، ارجع إلى هنا فقط.
 t-f6e64587 = قلت إنك لا تحتاج إلى ذلك الآن. متى أردت، ارجع إلى هنا فقط.
-
-# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: قلت إنك لا تريد استخدام Soulseek. التطبيق يشغّل الموسيقى التي تضعها في مجلد المجموعة. إن غيّرت رأيك، فعُد إلى هنا.
-t-454fa779 = قلت إنك لا تريد استخدام Soulseek. التطبيق يشغّل الموسيقى التي تضعها في مجلد المجموعة. إن غيّرت رأيك، فعُد إلى هنا.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: قلت إنك لا تستخدم الهاتف مع التطبيق. إن غيّرت رأيك، ارجع إلى هنا فقط.
@@ -10225,10 +10201,6 @@ t-8b09a21e = تغيير المصدر
 # tr: كل شيء محدّث. ما تنزّله من Soulseek يدخل هنا تلقائيًا.
 t-fce2acf5 = كل شيء محدّث. ما تنزّله من Soulseek يدخل هنا تلقائيًا.
 
-# pt: Usar o Soulseek
-# tr: استخدم Soulseek
-t-896ebd7e = استخدم Soulseek
-
 # pt: corte em {a0_f} kHz
 # tr: قطع عند {a0_f} kHz
 t-76c7e569 = قطع عند { $a0_f } kHz
@@ -10485,10 +10457,6 @@ t-a5b25764 = خمس خطوات، تُنفَّذ على الشاشات الحقي
 # tr: ابدأ الدليل التعليمي
 t-f491ea95 = ابدأ الدليل التعليمي
 
-# pt: Compartilhar uma pasta
-# tr: مشاركة مجلد
-t-ae8e47e7 = مشاركة مجلد
-
 # pt: Contar
 # tr: ملاحظات
 t-f5d5f602 = ملاحظات
@@ -10528,10 +10496,6 @@ t-8fa95745 = على الهاتف، اضغط على أي أغنية: تأتي م�
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
 t-f70f89b0 = لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
-
-# pt: Não sai do lugar? A pessoa pode ter desligado o computador. Tente outro resultado com vaga livre.
-# tr: متوقف؟ ربما أطفأ الشخص حاسوبه. جرّب نتيجة أخرى فيها مكان شاغر.
-t-f8614a86 = متوقف؟ ربما أطفأ الشخص حاسوبه. جرّب نتيجة أخرى فيها مكان شاغر.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: لم يظهر الملف؟ أفلته فوق شاشة Spotify.
@@ -10577,10 +10541,6 @@ t-7ccaaf3c = أنصحك بشدة بالدليل التعليمي: خمس خطو�
 # tr: توقفت في خطوة ما؟ أخبرني أين: يساعد ذلك على إصلاح الأمر لمن يأتي بعدك.
 t-0ddb4146 = توقفت في خطوة ما؟ أخبرني أين: يساعد ذلك على إصلاح الأمر لمن يأتي بعدك.
 
-# pt: Uma conta que entra nem sempre funciona. Por isso o passo só se marca quando alguém responde à busca.
-# tr: الحساب الذي يدخل لا يعمل دائمًا. لذلك لا تُعلَّم الخطوة إلا عندما يردّ أحد على البحث.
-t-159d0e29 = الحساب الذي يدخل لا يعمل دائمًا. لذلك لا تُعلَّم الخطوة إلا عندما يردّ أحد على البحث.
-
 # pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
 # tr: المجلد الكبير يستغرق بضع دقائق في القراءة الأولى. يمكنك متابعة استخدام التطبيق.
 t-390e2582 = المجلد الكبير يستغرق بضع دقائق في القراءة الأولى. يمكنك متابعة استخدام التطبيق.
@@ -10608,10 +10568,6 @@ t-2ebde0fb = العودة إلى الدليل التعليمي
 # pt: {a} de {b}
 # tr: {a} من {b}
 t-c040b39f = { $a } من { $b }
-
-# pt: É pela rede do Soulseek que o app encontra e baixa música.
-# tr: شبكة Soulseek هي ما يجد التطبيق الموسيقى ويحمّلها عبرها.
-t-6669962a = شبكة Soulseek هي ما يجد التطبيق الموسيقى ويحمّلها عبرها.
 
 # pt: Adicionar da biblioteca
 # tr: إضافة من المكتبة
@@ -11928,6 +11884,10 @@ t-902552be = «يحتوي» و«لا يحتوي»: كلمات أو تعبير ن
 # pt: Compartilhando {a0} em {a1}
 # tr: مشاركة {a0} في {a1}
 t-c679416f = مشاركة { $a0 } في { $a1 }
+
+# pt: Compartilhar uma pasta
+# tr: مشاركة مجلد
+t-ae8e47e7 = مشاركة مجلد
 
 # pt: Compartilhar é o combinado
 # tr: المشاركة هي الاتفاق
