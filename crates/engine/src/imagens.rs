@@ -582,7 +582,7 @@ mod testes {
             v.extend(x.to_le_bytes());
         }
         for i in 0..64 * 64_u32 {
-            let c = if (i % 64) / passo % 2 == 0 { 230 } else { 20 };
+            let c = if ((i % 64) / passo).is_multiple_of(2) { 230 } else { 20 };
             v.extend([c; 3]);
         }
         v

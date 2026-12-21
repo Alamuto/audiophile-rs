@@ -576,7 +576,7 @@ mod testes {
             String::from_utf8(v[0].dados.clone()).unwrap().trim().to_owned()
         };
         assert_eq!((texto(false), texto(true)), ("capa".to_owned(), "foto".to_owned()));
-        assert_eq!(arquivos(m.parent().unwrap()), [m.clone()]);
+        assert_eq!(arquivos(m.parent().unwrap()), std::slice::from_ref(&m));
         c.ligar("i", false).unwrap();
         assert!(c.imagens(&m, false, &nao).is_empty());
         let _ = std::fs::remove_dir_all(&d);
