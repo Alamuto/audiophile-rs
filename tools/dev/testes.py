@@ -1,6 +1,9 @@
 """Roda a suíte inteira com os programas de teste ao mesmo tempo (o `cargo test` roda um de cada vez).
 
-    python -X utf8 tools/dev/testes.py [--juntos N] [argumentos do cargo, como -p engine]
+    python -X utf8 tools/dev/testes.py [--juntos N] [--filtro NOME] [argumentos do cargo, como -p engine]
+
+No Windows, cada programa roda de `target/testes`, sempre com o mesmo nome: no lugar em que o cargo os deixa o
+caminho muda a cada compilação, e o firewall pergunta de novo. `tools/dev/firewall-testes.ps1` libera essa pasta.
 
 Os que medem tempo de verdade (rede e som) rodam depois, sozinhos: com o PC cheio eles estouram o prazo
 sem nada errado. Sai com código 1 se algum teste falhar.
@@ -8,6 +11,7 @@ sem nada errado. Sai com código 1 se algum teste falhar.
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -18,6 +22,9 @@ SOZINHOS = {("sync", "canal"), ("sync", "relay"), ("sync", "ipv6"), ("core-audio
 if (os.cpu_count() or 1) < 12:
     # mede em segundos quanto a música demora a responder: numa máquina fraca (a da CI), só sozinho
     SOZINHOS.add(("sync", "ouvir"))
+
+
+FILTRO = []
 
 
 def compilar(extra):
@@ -34,12 +41,27 @@ def compilar(extra):
     return progs
 
 
+def lugar_fixo(pacote, alvo, exe):
+    if os.name != "nt":
+        return exe
+    raiz = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "target", "testes")
+    os.makedirs(raiz, exist_ok=True)
+    fixo = os.path.join(raiz, f"{pacote}-{alvo}.exe")
+    try:
+        shutil.copyfile(exe, fixo)
+    except OSError:
+        # outra sessão está rodando este mesmo teste
+        return exe
+    return fixo
+
+
 def rodar(prog):
     pacote, alvo, pasta, exe = prog
+    exe = lugar_fixo(pacote, alvo, exe)
     t = time.time()
     env = {**os.environ, "CARGO_MANIFEST_DIR": pasta}
     p = subprocess.run(
-        [exe], cwd=pasta, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf8",
+        [exe, *FILTRO], cwd=pasta, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf8",
         errors="replace",
     )
     return f"{pacote}/{alvo}", time.time() - t, p.returncode, p.stdout
@@ -51,6 +73,10 @@ def main():
     if "--juntos" in args:
         i = args.index("--juntos")
         juntos = int(args[i + 1])
+        del args[i : i + 2]
+    if "--filtro" in args:
+        i = args.index("--filtro")
+        FILTRO.append(args[i + 1])
         del args[i : i + 2]
     extra = args or ["--workspace"]
     t0 = time.time()
