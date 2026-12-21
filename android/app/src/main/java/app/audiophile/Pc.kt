@@ -193,6 +193,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
                             recarregarPedidos()
                             lerCaminho(a)
                             escolha.verOferta()
+                            // as telas da coleção dizem o que está escolhido para baixar
+                            if (e.prefs.pcOuve && caminho != "relay") e.escopo.launch { escolha.carregarCatalogo() }
                             runCatching { a.seguirEventos(Ouvinte()) }.onFailure { tratar(it) }
                             espera = 2_000L
                         }

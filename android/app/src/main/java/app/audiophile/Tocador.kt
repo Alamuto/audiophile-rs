@@ -69,7 +69,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             .setHandleAudioBecomingNoisy(true)
             // a música pode vir da rede com a tela apagada
             .setWakeMode(C.WAKE_MODE_NETWORK)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(FonteDoPc.Fabrica(ctx, { e.streaming.cache.cache }) { e.streaming.origem(it) }, ComDuracao { duracaoDe(Streaming.PREFIXO + it) }))
+            .setMediaSourceFactory(DefaultMediaSourceFactory(FonteDoPc.Fabrica(ctx, { e.streaming.cache.cache }) { id, meio -> e.streaming.origem(id, meio) }, ComDuracao { duracaoDe(Streaming.PREFIXO + it) }))
             // guarda até 5 min à frente: um túnel ou um elevador não param a música
             .setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(60_000, 300_000, 1_500, 4_000).build())
             .build()
@@ -261,6 +261,11 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
                 override fun onPlayerError(x: PlaybackException) {
                     Registro.w("player: ${x.errorCodeName}", x)
+                    // o arquivo baixou ou saiu do celular com a faixa tocando: recomeça a leitura, no mesmo ponto
+                    if (generateSequence<Throwable>(x) { it.cause }.any { it is app.audiophile.tocar.TrocouDeFonte }) {
+                        player.prepare()
+                        return
+                    }
                     if (idAtual != null && x.errorCode in ERROS_DE_REDE && semOPc()) return
                     erro = trf("Não deu para tocar esta faixa ({e})", "e" to x.errorCodeName)
                     // pula a faixa quebrada em vez de parar a fila inteira

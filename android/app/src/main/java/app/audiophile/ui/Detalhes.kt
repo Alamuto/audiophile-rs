@@ -128,6 +128,11 @@ fun Acoes(faixas: List<Int>, c: Colecao, amada: Boolean?, aoAmar: (() -> Unit)?,
             view.tato(Tato.Confirmar)
             if (faixas.isNotEmpty()) t.tocar(faixas, (faixas.indices).random(), embaralhar = true, de = de)
         }
+        val esc = estado.pc.escolha
+        val baixar = remember(c, alvo, esc.catalogo, esc.atual) { alvo?.let { baixarDoAlvo(c, it) } }
+        baixar?.let { b ->
+            BotaoIcone(b.icone, b.rotulo, if (b.marcada) acento else cores.textMuted, 24.dp, b.fazer)
+        }
         if (alvo != null) BotaoIcone(Icones.ellipsis, tr("Mais ações"), cores.textMuted, 24.dp) { Ui.acoes = alvo }
         Spacer(Modifier.weight(1f))
         BotaoTocar(tocandoDaqui && t.tocando) { if (tocandoDaqui) t.alternar() else t.tocar(faixas, 0, de = de) }

@@ -493,7 +493,7 @@ fun FolhaOferta20(nav: Navegacao, fechar: () -> Unit) {
     val esc = estado.pc.escolha
     val ctx = LocalContext.current
     val tudo = esc.atual?.tudo == true
-    val tem by produceState<Pair<Int, Long>?>(null) { value = estado.pc.baixado() }
+    val tem by produceState<Pair<Int, Long>?>(null, estado.pc.quandoSync) { value = estado.pc.baixado() }
     Folha(fechar) {
         Column(Modifier.padding(horizontal = Tokens.x5).padding(bottom = Tokens.x5)) {
             Texto(tr("Ouça tudo sem baixar"), Tokens.tipoTitle1, linhas = 2)

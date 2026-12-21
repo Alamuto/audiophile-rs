@@ -214,10 +214,26 @@ class Streaming(private val ctx: Context, private val e: Estado) {
 
     // ── de onde sai o som (roda na linha de carga do player) ──
 
-    /** Bloqueia por pouco tempo: o player abre cada faixa numa linha dele. */
-    fun origem(id: String): DeOnde {
+    /** De que conteúdo saiu o começo de cada faixa aberta há pouco: o resto tem de sair do mesmo. */
+    private val abertas = LinkedHashMap<String, String>()
+
+    /** Bloqueia por pouco tempo: o player abre cada faixa numa linha dele. [meio]: continua uma leitura já começada. */
+    fun origem(id: String, meio: Boolean): DeOnde {
+        val antes = synchronized(abertas) { abertas[id] }.takeIf { meio }
+        val o = decidir(id, antes)
+        if (antes != null && o.conteudo != antes) throw app.audiophile.tocar.TrocouDeFonte()
+        synchronized(abertas) {
+            abertas.remove(id)
+            abertas[id] = o.conteudo
+            if (abertas.size > 16) abertas.remove(abertas.keys.first())
+        }
+        return o
+    }
+
+    private fun decidir(id: String, antes: String?): DeOnde {
         val f = e.bib?.faixaDoPc(PREFIXO + id) ?: throw IOException("a faixa não está mais na coleção do PC")
-        f.local?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { marcar(id, null, "", false) } }
+        // baixou enquanto tocava pela rede: esta vez acaba pela rede, sem interromper
+        f.local?.takeIf { antes == null || antes == it || e.pc.sumiu }?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { marcar(id, null, "", false) } }
         val inteiras = (cache.cache?.getKeys() ?: emptySet()).filter { it.startsWith("$id@") && it.endsWith("@${f.rev}") && cache.inteira(it) }
         val guardada = inteiras.mapNotNull { k -> Qualidade.de(k.split('@')[1])?.let { it to k } }.minByOrNull { it.first }
         // já se sabe que o PC não responde: não adianta esperar o proxy insistir

@@ -66,7 +66,7 @@ fun acoesDaFaixa(c: Colecao, i: Int) {
 }
 
 /** Uma linha da folha; com `pagina`, abre uma segunda página (o timer para dormir) em vez de agir. */
-private class Acao(val icone: ImageVector, val rotulo: String, val sub: String? = null, val pagina: List<Acao>? = null, val marcada: Boolean = false, val fazer: () -> Unit = {})
+internal class Acao(val icone: ImageVector, val rotulo: String, val sub: String? = null, val pagina: List<Acao>? = null, val marcada: Boolean = false, val fazer: () -> Unit = {})
 
 /**
  * R7.10: o timer para dormir, igual ao do computador: 5, 15, 30, 45 e 60 minutos, no fim da faixa, e
@@ -146,7 +146,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
-                if (estado.prefs.pcOuve) lista.add(2, acaoBaixar(Escolha.OQue.Album(al.titulo, al.artista), fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } }))
+                if (estado.prefs.pcOuve) baixarDoAlvo(c, alvo)?.let { lista.add(2, it) }
                 else lista += Acao(Icones.monitor, tr("Receber o álbum completo do PC")) { pc.receberAlbum(al.artista, al.titulo) }
                 lista += Acao(Icones.sparkles, tr("Pedir versão melhor ao PC")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
                 lista += Acao(Icones.download, tr("Baixar as faixas que faltam (Soulseek)")) { pc.biblioteca("completar", al.artista, al.titulo) }
@@ -167,7 +167,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
             Fixar.artista(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, a.nome) }
-            if (estado.prefs.pcOuve) lista.add(2, acaoBaixar(Escolha.OQue.Artista(a.nome), fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } }))
+            baixarDoAlvo(c, alvo)?.let { lista.add(2, it) }
             if (pc.pareado) lista += Acao(Icones.plus, tr("Pedir ao PC o que falta dele")) { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
         }
         is Alvo.Playlist -> {
@@ -181,7 +181,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { if (fx.isNotEmpty()) t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
-            if (estado.prefs.pcOuve && fx.isNotEmpty()) lista.add(2, acaoBaixar(Escolha.OQue.Playlist(p.nome, fx.map { musicaDaEscolha(c, it) }), fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } }))
+            baixarDoAlvo(c, alvo)?.let { lista.add(2, it) }
             lista += acaoFixar(Fixar.playlist(p.id))
             lista += Acao(Icones.pencil, tr("Renomear")) {
                 Ui.texto = PedidoTexto(tr("Renomear playlist"), p.nome, tr("Renomear")) { n -> estado.playlist { it.renomearPlaylist(p.id, n); tr("Renomeada") } }
@@ -320,10 +320,24 @@ private fun musicaDaEscolha(c: Colecao, i: Int): Escolha.OQue.Musica {
     return Escolha.OQue.Musica(f.titulo, al.titulo, al.artista)
 }
 
+/** O "Baixar no celular" de um álbum, artista ou playlist que tem algo do PC. */
+internal fun baixarDoAlvo(c: Colecao, alvo: Alvo): Acao? {
+    if (!estado.prefs.pcOuve) return null
+    val (q, fx) =
+        when (alvo) {
+            is Alvo.Album -> c.albuns.getOrNull(alvo.i)?.let { Escolha.OQue.Album(it.titulo, it.artista) to c.faixasDoAlbum(alvo.i) }
+            is Alvo.Artista -> c.artistas.getOrNull(alvo.i)?.let { a -> Escolha.OQue.Artista(a.nome) to a.albuns.flatMap { c.faixasDoAlbum(it.toInt()) } }
+            is Alvo.Playlist -> estado.playlists.firstOrNull { it.id == alvo.id }?.let { p -> p.faixas.mapNotNull { c.porCaminho[it] }.let { v -> Escolha.OQue.Playlist(p.nome, v.map { musicaDaEscolha(c, it) }) to v } }
+            else -> null
+        } ?: return null
+    if (fx.none { c.faixas[it].doPc }) return null
+    return acaoBaixar(q, fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } })
+}
+
 /** "Baixar no celular", ou "Não baixar mais" no que já está escolhido. [aqui]: já está tudo no aparelho. */
 private fun acaoBaixar(q: Escolha.OQue, aqui: Boolean): Acao {
     val esc = estado.pc.escolha
-    if (esc.escolhido(q)) return Acao(Icones.x, tr("Não baixar mais"), tr("escolhido por você")) { esc.baixar(q, false) }
+    if (esc.escolhido(q)) return Acao(Icones.circleCheck, tr("Não baixar mais"), tr("escolhido por você"), marcada = true) { esc.baixar(q, false) }
     // já veio pelas mais ouvidas ou pelas "Amei": escolher aqui é garantir que não saia
     return Acao(Icones.download, if (aqui) tr("Manter sempre no celular") else tr("Baixar no celular")) { esc.baixar(q) }
 }

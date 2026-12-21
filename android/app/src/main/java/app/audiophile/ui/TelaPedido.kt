@@ -99,7 +99,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
     val x = p
     val est = x?.optString("state") ?: ""
     val tom = remember(est) { runCatching { estados().firstOrNull { it.nome == est }?.tom }.getOrNull() }
-    val cor = corDoTom(tom)
+    val cor = if (estado.prefs.pcOuve && est in PRONTOS_NO_PC) Tokens.tomOk else corDoTom(tom)
     val candidatos = ordenar(x?.optJSONArray("candidates")?.let { a -> List(a.length()) { a.getJSONObject(it) } } ?: emptyList(), ordem)
 
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
@@ -120,7 +120,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(10.dp).clip(CircleShape).background(cor))
                     Spacer(Modifier.width(Tokens.x2))
-                    Texto(if (estado.prefs.pcOuve && est in PRONTOS_NO_PC) tr("Pronto para ouvir") else x.optString("label"), Tokens.tipoCallout, cor, peso = 600)
+                    Texto(if (estado.prefs.pcOuve && est in PRONTOS_NO_PC) tr("Pronto para ouvir") else app.audiophile.traduzirMensagem(x.optString("label")), Tokens.tipoCallout, cor, peso = 600)
                     if (est == "buscando") Texto(tr(" · procurando no Soulseek"), Tokens.tipoCallout, cores.textMuted)
                 }
                 x.optString("error").takeIf { it.isNotBlank() && it != "null" }?.let { Texto(it, Tokens.tipoCallout, Tokens.tomError, linhas = 4, modifier = Modifier.padding(top = Tokens.x2)) }

@@ -34,15 +34,27 @@ const val ESQUEMA_PC = "audiophile"
 
 fun uriDoPc(id: String): Uri = Uri.Builder().scheme(ESQUEMA_PC).authority("pc").appendPath(id).build()
 
+/** O resto da faixa viria de outro arquivo (baixou, ou saiu do celular, no meio): quem abriu tem de recomeçar a leitura. */
+class TrocouDeFonte : IOException("a faixa mudou de arquivo no meio")
+
 /** De onde sai o som de uma faixa do PC, decidido na hora de abrir. */
 sealed interface DeOnde {
-    data class Arquivo(val caminho: String) : DeOnde
+    /** O mesmo valor, os mesmos bytes: um trecho daqui continua o outro. */
+    val conteudo: String
+
+    data class Arquivo(val caminho: String) : DeOnde {
+        override val conteudo get() = caminho
+    }
 
     /** `chave`: `id@qualidade@rev`, a mesma faixa na mesma qualidade e do mesmo arquivo do PC. */
-    data class Rede(val url: String, val chave: String) : DeOnde
+    data class Rede(val url: String, val chave: String) : DeOnde {
+        override val conteudo get() = chave
+    }
 
     /** Está inteira no cache: não precisa do PC. */
-    data class Guardada(val chave: String) : DeOnde
+    data class Guardada(val chave: String) : DeOnde {
+        override val conteudo get() = chave
+    }
 }
 
 /**
@@ -50,11 +62,11 @@ sealed interface DeOnde {
  * onde tirar: do arquivo que o celular tem, do cache do que já foi ouvido, ou do proxy local.
  */
 @OptIn(UnstableApi::class)
-class FonteDoPc private constructor(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String) -> DeOnde) : DataSource {
+class FonteDoPc private constructor(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String, Boolean) -> DeOnde) : DataSource {
     private var dentro: DataSource? = null
     private val ouvintes = mutableListOf<TransferListener>()
 
-    class Fabrica(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String) -> DeOnde) : DataSource.Factory {
+    class Fabrica(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String, Boolean) -> DeOnde) : DataSource.Factory {
         override fun createDataSource(): DataSource = FonteDoPc(ctx, cache, resolver)
     }
 
@@ -67,7 +79,7 @@ class FonteDoPc private constructor(private val ctx: Context, private val cache:
         val (fonte, alvo) =
             if (spec.uri.scheme != ESQUEMA_PC) comum.createDataSource() to spec
             else {
-                when (val o = resolver(spec.uri.lastPathSegment ?: throw IOException("faixa sem ID"))) {
+                when (val o = resolver(spec.uri.lastPathSegment ?: throw IOException("faixa sem ID"), spec.position > 0)) {
                     is DeOnde.Arquivo -> comum.createDataSource() to spec.withUri(Uri.fromFile(File(o.caminho)))
                     is DeOnde.Guardada -> cacheada(null, Uri.EMPTY, o.chave, spec)
                     is DeOnde.Rede -> cacheada(http(), Uri.parse(o.url), o.chave, spec)

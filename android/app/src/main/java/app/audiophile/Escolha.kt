@@ -127,6 +127,8 @@ class CatalogoPc(val versao: String, val albuns: List<AlbumPc>, val musicas: Lis
         albuns.groupBy { it.pastaArtista.lowercase() }.values
             .map { v -> ArtistaPc(v.first().pastaArtista, v.size, v.sumOf { it.musicas }, v.first()) }
             .sortedBy { semAcento(it.nome) }
+    /** Pela chave de artista + álbum, como o PC compara. */
+    val porChave: Map<String, List<AlbumPc>> = albuns.groupBy { uniffi.audiophile_nucleo.chaveAlbum(it.artista, it.titulo) }
     val porPasta: Map<String, Int> = albuns.indices.associateBy { albuns[it].pasta.lowercase() }
 }
 
@@ -296,7 +298,7 @@ class Escolha(private val pc: Pc, private val e: Estado, private val ctx: androi
 
     private fun pastasDo(c: CatalogoPc, titulo: String, artista: String): List<AlbumPc> {
         val k = uniffi.audiophile_nucleo.chaveAlbum(artista, titulo)
-        return if (k.isEmpty()) emptyList() else c.albuns.filter { uniffi.audiophile_nucleo.chaveAlbum(it.artista, it.titulo) == k }
+        return if (k.isEmpty()) emptyList() else c.porChave[k] ?: emptyList()
     }
 
     private fun musicasDe(c: CatalogoPc, m: OQue.Musica): List<String> {

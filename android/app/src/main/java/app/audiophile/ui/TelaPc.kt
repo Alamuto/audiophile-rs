@@ -575,7 +575,7 @@ internal val PRONTOS_NO_PC = setOf("pronto", "concluido", "sincronizando")
 @Composable
 fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
     val estadoP = p.optString("state")
-    val cor = corDoTom(tons[estadoP])
+    val cor = if (estado.prefs.pcOuve && estadoP in PRONTOS_NO_PC) Tokens.tomOk else corDoTom(tons[estadoP])
     Row(Modifier.fillMaxWidth().toque(0.98f, p.optString("title"), acao = abrir).padding(horizontal = Tokens.x4, vertical = Tokens.x3), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.width(Tokens.tracoStateBand).height(40.dp).clip(RoundedCornerShape(2.dp)).background(cor))
         Spacer(Modifier.width(Tokens.x3))
@@ -586,7 +586,7 @@ fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
                 when {
                     estado.prefs.pcOuve && estadoP in PRONTOS_NO_PC -> if (p.optBoolean("no_celular")) tr("Pronto para ouvir · baixando no celular") else tr("Pronto para ouvir")
                     estadoP == "sincronizando" && estado.pc.adiadaPeloRelay -> tr("Esperando a rede do PC (Sincronizar agora manda pelo relay)")
-                    else -> p.optString("label")
+                    else -> app.audiophile.traduzirMensagem(p.optString("label"))
                 }
             Texto(rotulo, Tokens.tipoCaption, cor)
             p.optJSONObject("progress")?.let { g ->
