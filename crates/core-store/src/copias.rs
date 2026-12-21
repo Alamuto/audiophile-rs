@@ -100,6 +100,19 @@ pub(crate) fn fazer(conn: &Connection, banco: &Path, versao: u32) -> Res<PathBuf
     Ok(alvo)
 }
 
+/// Os bancos já abertos neste processo.
+static ABERTOS: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new());
+
+/// `true` uma vez por banco em cada processo.
+pub(crate) fn primeira_abertura(banco: &Path) -> bool {
+    let mut v = ABERTOS.lock().unwrap_or_else(|e| e.into_inner());
+    if v.iter().any(|p| p == banco) {
+        return false;
+    }
+    v.push(banco.to_path_buf());
+    true
+}
+
 /// Pede a volta a uma cópia na próxima abertura (`None`: desiste do pedido).
 pub fn pedir_volta(banco: &Path, copia: Option<&Copia>) -> std::io::Result<()> {
     let p = pasta(banco).join(PEDIDO);
@@ -212,6 +225,9 @@ mod testes {
         drop(b);
         pedir_volta(&arq, Some(&v[0])).unwrap();
         assert_eq!(volta_pedida(&arq).unwrap().versao, 12);
+        // com o app aberto, mais uma conexão não troca o arquivo por baixo das outras
+        assert_eq!(Banco::abrir(&arq).unwrap().linhas_colecao().unwrap().len(), 2);
+        assert!(atender_volta(&arq).unwrap());
         let b = Banco::abrir(&arq).unwrap();
         let faixas = b.linhas_colecao().unwrap();
         assert_eq!(faixas.len(), 1, "voltou à cópia");

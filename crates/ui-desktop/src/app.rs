@@ -739,6 +739,8 @@ pub struct Casca {
     pub observador: Option<core_library::observar::Observador>,
     /// o usuário acabou de ligar os atalhos: se algum estiver ocupado, avisa
     pub avisar_atalhos: bool,
+    /// A cópia do banco com o primeiro clique em "Voltar" dado: o segundo fecha o app e volta.
+    pub volta_armada: Option<PathBuf>,
     // R3.6: Soulseek
     pub slsk: crate::slsk_ui::Slsk,
     pub social: crate::social_ui::Social,
@@ -1157,6 +1159,7 @@ impl Casca {
             atualizando: false,
             observador: None,
             avisar_atalhos: false,
+            volta_armada: None,
             slsk,
             social,
             esteira,

@@ -4427,6 +4427,48 @@ impl Casca {
             v,
             cx,
         );
+        // R11: as cópias que o app fez sozinho antes de mudar a estrutura do banco
+        const IDS: [(&str, &str); core_store::copias::GUARDAR] = [
+            ("cfg_copia0", "cfg_voltar0"),
+            ("cfg_copia1", "cfg_voltar1"),
+            ("cfg_copia2", "cfg_voltar2"),
+        ];
+        let guardadas = core_store::copias::listar(&self.motor.locais().banco());
+        let mut copias = Vec::new();
+        for (copia, (id, id_botao)) in guardadas.iter().zip(IDS) {
+            let armada = self.volta_armada.as_ref() == Some(&copia.arquivo);
+            let botao = self.botao(
+                id_botao,
+                Some("rotate-ccw"),
+                if armada {
+                    tr!("Fechar e voltar")
+                } else {
+                    tr!("Voltar a esta")
+                },
+                armada,
+                v,
+                cx,
+                c(AcaoConfig::VoltarCopia(copia.arquivo.clone())),
+            );
+            let sub = if armada {
+                tr!("O app fecha e a biblioteca volta a ser a deste dia. A de agora também fica guardada. A música não muda.").to_owned()
+            } else {
+                trf!(
+                    "A biblioteca como estava neste dia · {mb} MB",
+                    mb = (copia.bytes as f64 / 1_048_576.0).ceil() as u64
+                )
+            };
+            copias.push(self.linha_cfg(
+                id,
+                "history",
+                &super::colecao::data_curta(copia.quando),
+                &sub,
+                Some(botao.into_any_element()),
+                None,
+                v,
+                cx,
+            ));
+        }
         let medidas = medir(&self.quadros);
         let quadros = medidas.map_or_else(
             || tr!("Mexa em algo para medir os quadros.").to_owned(),
@@ -4483,16 +4525,21 @@ impl Casca {
             v,
             cx,
         );
-        vec![
-            Bloco {
-                titulo: tr!("Diagnóstico"),
-                linhas: vec![log, dados, desempenho],
-            },
-            Bloco {
-                titulo: tr!("Sobre"),
-                linhas: vec![versao, paises],
-            },
-        ]
+        let mut blocos = vec![Bloco {
+            titulo: tr!("Diagnóstico"),
+            linhas: vec![log, dados, desempenho],
+        }];
+        if !copias.is_empty() {
+            blocos.push(Bloco {
+                titulo: tr!("Cópias da biblioteca"),
+                linhas: copias,
+            });
+        }
+        blocos.extend([Bloco {
+            titulo: tr!("Sobre"),
+            linhas: vec![versao, paises],
+        }]);
+        blocos
     }
 
     // ------------------------------------------------------------------ diálogos

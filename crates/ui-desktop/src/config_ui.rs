@@ -636,6 +636,8 @@ pub enum AcaoConfig {
     AtalhosPadrao,
     NivelLog(&'static str),
     AbrirDados,
+    /// Voltar o banco a uma cópia (R11): o primeiro clique arma, o segundo fecha o app e volta.
+    VoltarCopia(PathBuf),
     /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
     Acento(String),
     TamanhoTexto(f32),
@@ -1177,6 +1179,21 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.logs.nivel = n);
             }
             AcaoConfig::AbrirDados => abrir_no_sistema(&self.motor.locais().dados),
+            AcaoConfig::VoltarCopia(p) => {
+                if self.volta_armada.as_ref() != Some(p) {
+                    self.volta_armada = Some(p.clone());
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                let banco = self.motor.locais().banco();
+                let copia = core_store::copias::listar(&banco).into_iter().find(|c| c.arquivo == *p);
+                self.volta_armada = None;
+                match copia.map(|c| core_store::copias::pedir_volta(&banco, Some(&c))) {
+                    // a volta acontece com tudo fechado (main.rs); se algo ainda segurar o banco, na próxima abertura
+                    Some(Ok(())) => cx.quit(),
+                    _ => self.tocar_som(Som::Atencao),
+                }
+            }
             AcaoConfig::Acento(a) => {
                 let a = a.clone();
                 let _ = self.motor.mudar_config(|c| c.interface.acento = a);

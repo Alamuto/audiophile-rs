@@ -326,6 +326,38 @@ pub fn abrir_biblioteca(dados: String) -> Result<Arc<Biblioteca>, ErroBiblioteca
     }))
 }
 
+/// Uma cópia do banco, feita sozinha antes de uma mudança de estrutura.
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CopiaDaBiblioteca {
+    pub arquivo: String,
+    pub quando: i64,
+    pub bytes: u64,
+}
+
+/// As cópias da biblioteca na pasta de dados do app, da mais nova para a mais velha.
+#[uniffi::export]
+pub fn copias_da_biblioteca(dados: String) -> Vec<CopiaDaBiblioteca> {
+    core_store::copias::listar(&PathBuf::from(dados).join("biblioteca.db"))
+        .into_iter()
+        .map(|c| CopiaDaBiblioteca {
+            arquivo: c.arquivo.to_string_lossy().into_owned(),
+            quando: c.quando,
+            bytes: c.bytes,
+        })
+        .collect()
+}
+
+/// Pede a volta a uma cópia: acontece na próxima vez que o app abrir (o processo tem de recomeçar).
+#[uniffi::export]
+pub fn voltar_a_copia(dados: String, arquivo: String) -> Result<(), ErroBiblioteca> {
+    let banco = PathBuf::from(dados).join("biblioteca.db");
+    let c = core_store::copias::listar(&banco)
+        .into_iter()
+        .find(|c| c.arquivo.to_string_lossy() == arquivo)
+        .ok_or_else(|| falhou("a cópia não existe mais"))?;
+    core_store::copias::pedir_volta(&banco, Some(&c)).map_err(falhou)
+}
+
 fn u(v: &[usize]) -> Vec<u32> {
     v.iter().map(|&i| i as u32).collect()
 }

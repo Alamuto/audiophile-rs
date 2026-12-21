@@ -1,6 +1,7 @@
 package app.audiophile.ui
 
 import app.audiophile.trf
+import app.audiophile.Registro
 import app.audiophile.tr
 import app.audiophile.trChave
 import app.audiophile.Idioma
@@ -243,6 +244,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
             Opcao(Icones.messageSquareHeart, tr("Feedback"), tr("Conte um problema, uma ideia ou o que achou")) { nav.abrir(Tela.Feedback) }
         }
         item(key = "dados") { ChaveDados() }
+        item(key = "copias") { CopiasDaBiblioteca() }
         item(key = "licencas") { Opcao(Icones.textQuote, tr("Licenças"), tr("Figtree (OFL), Lucide (ISC), Media3, ZXing, CameraX (Apache 2.0)")) {} }
         }
         if (grupo == "atualizacoes") {
@@ -251,6 +253,32 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
         }
     }
     escolha?.let { e -> FolhaEscolha(e) { escolha = null } }
+}
+
+/** R11: as cópias que o app fez sozinho antes de mudar a estrutura da biblioteca, e a volta a uma delas. */
+@Composable
+private fun CopiasDaBiblioteca() {
+    val ctx = LocalContext.current
+    val pasta = ctx.filesDir.absolutePath
+    val copias = remember { runCatching { uniffi.audiophile_nucleo.copiasDaBiblioteca(pasta) }.getOrDefault(emptyList()) }
+    for (c in copias) {
+        val dia = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT).format(java.util.Date(c.quando * 1000))
+        Opcao(Icones.history, trf("Voltar à cópia de {dia}", "dia" to dia), trf("A biblioteca do celular como estava · {mb}", "mb" to android.text.format.Formatter.formatShortFileSize(ctx, c.bytes.toLong()))) {
+            Ui.confirmar =
+                Triple(
+                    trf("Voltar à cópia de {dia}?", "dia" to dia),
+                    tr("O app reabre com as playlists, as “Amei” e as estatísticas daquele dia. A biblioteca de agora também fica guardada. Os arquivos de música não mudam."),
+                ) {
+                    runCatching { uniffi.audiophile_nucleo.voltarACopia(pasta, c.arquivo) }
+                        .onSuccess {
+                            // só um processo novo troca o banco: nada pode estar com ele aberto
+                            ctx.startActivity(android.content.Intent.makeRestartActivityTask(ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)!!.component))
+                            Runtime.getRuntime().exit(0)
+                        }
+                        .onFailure { Registro.e("voltar à cópia", it); Ui.avisarErro(tr("Não deu para voltar à cópia")) }
+                }
+        }
+    }
 }
 
 /** Os grupos da primeira tela das configurações (1.0.1: antes era tudo numa lista só). */

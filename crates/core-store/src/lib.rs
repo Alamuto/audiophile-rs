@@ -319,7 +319,8 @@ impl Banco {
     /// Abre (ou cria) o banco e aplica as migrações pendentes. Antes de migrar um banco que já existia, guarda
     /// uma cópia dele ([`copias`]); sem a cópia, não migra. Uma volta pedida a uma cópia acontece aqui.
     pub fn abrir(caminho: &Path) -> Res<Self> {
-        if copias::atender_volta(caminho).is_err() {
+        // só na primeira abertura do processo: com outra conexão viva, trocar o arquivo estragaria o banco
+        if copias::primeira_abertura(caminho) && copias::atender_volta(caminho).is_err() {
             // o banco de agora vale; sem isto a mesma falha se repetiria a cada abertura
             let _ = copias::pedir_volta(caminho, None);
         }

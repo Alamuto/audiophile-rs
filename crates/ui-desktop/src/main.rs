@@ -225,6 +225,7 @@ fn main() {
     let mini = tem("--mini") || mini_trocar;
     let volume = arg("--volume").and_then(|v| v.parse::<f32>().ok());
 
+    let banco = motor.locais().banco();
     gpui_kit::application()
         .with_assets(assets::Recursos)
         .run(move |cx: &mut App| {
@@ -372,6 +373,10 @@ fn main() {
         });
     // saiu pelo caminho normal: um pânico numa linha à parte não conta como queda
     engine::trilha::encerrar();
+    // "Voltar a uma cópia" (Configurações): agora, com o app fechado, para a versão anterior já achar o banco dela
+    if let Err(e) = core_store::copias::atender_volta(&banco) {
+        tracing::warn!(erro = %e, "a volta à cópia fica para a próxima abertura");
+    }
 }
 
 /// Roda um passo da migração no perfil, antes do motor abrir, e guarda o texto para a seção Migração.
