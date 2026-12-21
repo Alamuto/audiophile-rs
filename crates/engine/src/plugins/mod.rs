@@ -23,7 +23,7 @@ pub use regras::{Decisao, Efeito, Regras};
 pub use usar::Achado;
 
 const MAX_ARQUIVOS: usize = 256;
-const MAX_BYTES: u64 = 256 * 1024 * 1024;
+const MAX_BYTES: u64 = 1024 * 1024 * 1024;
 const CABECALHO: &[u8; 5] = b"FEXT\x01";
 /// A chave do formato `.fext`, pública: protege contra pacote estragado, não é segredo. É parte do formato, não
 /// pode mudar.
