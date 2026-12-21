@@ -1071,6 +1071,7 @@ impl Casca {
             Secao::Esteira => self.blocos_esteira(v, cx),
             Secao::Aparelhos => self.blocos_aparelhos(v, cx),
             Secao::Sistema => self.blocos_sistema(v, cx),
+            Secao::Plugins => self.blocos_plugins(v, cx),
             Secao::Avancado => self.blocos_avancado(v, cx),
             Secao::Migracao => self.blocos_migracao(v, cx),
         }

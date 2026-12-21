@@ -1667,6 +1667,22 @@ impl Casca {
                     false,
                 ));
             }
+            if !caminhos.is_empty() {
+                extras.push((
+                    "scan-search",
+                    if uma {
+                        tr!("Ver o espectro").to_owned()
+                    } else {
+                        tr!("Conferir no Verificador").to_owned()
+                    },
+                    Acao::Verificador(crate::verificador_ui::AcaoVerificador::Abrir(
+                        caminhos.iter().map(Into::into).collect(),
+                    )),
+                    true,
+                    m.caminho.is_none(),
+                    false,
+                ));
+            }
             // a esteira sobre a coleção: os álbuns das faixas do menu, sem repetir
             let mut albuns: Vec<usize> = Vec::new();
             if let Some(c) = self.colecao.as_ref() {

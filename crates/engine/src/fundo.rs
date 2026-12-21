@@ -8,6 +8,7 @@
 
 use std::collections::{HashSet, VecDeque};
 use std::path::Path;
+use std::sync::atomic::AtomicBool;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
@@ -277,7 +278,20 @@ impl Fundo {
         let dur = (f.duracao_ms / 1000) as u32;
         match core_meta::lrclib::buscar(&f.artistas, &f.titulo, &f.album, dur) {
             Ok(achada) => {
-                let l = achada.unwrap_or_default();
+                let mut l = achada.unwrap_or_default();
+                // o LRCLIB não tem: os plugins de letra da pessoa tentam
+                if l.vazia()
+                    && !l.instrumental
+                    && let Some(t) = self
+                        .motor
+                        .plugins()
+                        .letra(Path::new(&f.caminho), &AtomicBool::new(false))
+                {
+                    match core_meta::letras::interpretar(&t) {
+                        Some(x) if x.sincronizada() => l.sincronizada = Some(t),
+                        _ => l.simples = Some(t),
+                    }
+                }
                 let achou = !l.vazia();
                 let g = LetraGuardada {
                     sincronizada: l.sincronizada,

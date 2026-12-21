@@ -517,6 +517,28 @@ impl Casca {
             self.esteira_recarregar(cx);
             return;
         }
+        // `verificador`: a tela; `verificador:CAMINHO` já confere
+        if let Some(r) = qual.strip_prefix("verificador") {
+            self.ir(Tela::Verificador);
+            if let Some(a) = r.strip_prefix(':') {
+                let acao = crate::verificador_ui::AcaoVerificador::Abrir(vec![a.into()]);
+                self.executar(&Acao::Verificador(acao), window, cx);
+            }
+            return;
+        }
+        // `plugins`: a seção; `plugins:ARQUIVO` pergunta se instala
+        if let Some(r) = qual.strip_prefix("plugins") {
+            self.ir(Tela::Config);
+            self.secao_config = crate::config_ui::Secao::Plugins;
+            if let Some(a) = r.strip_prefix(':') {
+                self.executar(
+                    &Acao::Plugins(crate::plugins_ui::AcaoPlugins::Abrir(a.into())),
+                    window,
+                    cx,
+                );
+            }
+            return;
+        }
         if qual == "config_esteira" || qual == "config_esteira_fim" {
             if qual.ends_with("_fim") {
                 self.rolar_config_fim = 3;
@@ -2530,6 +2552,16 @@ impl Casca {
                 let (a, b, c) = (titulo.clone(), texto.clone(), botao.clone());
                 (440.0, self.dialogo_confirmar(&a, &b, &c, v, cx))
             }
+            Dialogo::Fazer {
+                icone,
+                titulo,
+                texto,
+                botao,
+                ..
+            } => {
+                let (i, a, b, c) = (*icone, titulo.clone(), texto.clone(), botao.clone());
+                (460.0, self.dialogo_pergunta(i, i == "trash-2", &a, &b, &c, v, cx))
+            }
             Dialogo::Faltando {
                 nome,
                 achadas,
@@ -2658,7 +2690,26 @@ impl Casca {
     }
 
     fn dialogo_confirmar(&mut self, titulo: &str, texto: &str, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
-        let rodape = self.rodape(botao, Estilo::Perigo, false, v, cx);
+        self.dialogo_pergunta("trash-2", true, titulo, texto, botao, v, cx)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn dialogo_pergunta(
+        &mut self,
+        icone: &'static str,
+        perigo: bool,
+        titulo: &str,
+        texto: &str,
+        botao: &str,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let (estilo, tom) = if perigo {
+            (Estilo::Perigo, t().tom_erro)
+        } else {
+            (Estilo::Primario, v.acento)
+        };
+        let rodape = self.rodape(botao, estilo, false, v, cx);
         div()
             .flex()
             .flex_col()
@@ -2671,11 +2722,11 @@ impl Casca {
                             .size(px(44.0))
                             .flex_none()
                             .rounded_full()
-                            .bg(hsla(com_alfa(t().tom_erro, 0.14)))
+                            .bg(hsla(com_alfa(tom, 0.14)))
                             .flex()
                             .items_center()
                             .justify_center()
-                            .child(ico("trash-2", 20.0, hsla(t().tom_erro))),
+                            .child(ico(icone, 20.0, hsla(tom))),
                     )
                     .child(
                         div()

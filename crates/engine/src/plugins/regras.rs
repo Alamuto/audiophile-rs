@@ -35,6 +35,9 @@ pub struct Regra {
     pub efeito: Efeito,
     #[serde(default)]
     pub motivo: String,
+    /// veio com o app (e não do arquivo da pessoa)
+    #[serde(skip)]
+    pub do_app: bool,
 }
 
 impl Regra {
@@ -81,7 +84,18 @@ pub struct Decisao {
     pub motivo: String,
 }
 
+/// O motivo das regras do app, para o catálogo: o arquivo de dados guarda a mesma frase.
+const _MOTIVO: &str = i18n::tr_chave!("é um serviço pago: o Audiophile não baixa dele");
+
 impl Decisao {
+    /// "Tidal: é um serviço pago…", no idioma da pessoa.
+    pub fn frase(&self) -> String {
+        match self.motivo.trim() {
+            "" => self.regra.clone(),
+            m => format!("{}: {}", self.regra, i18n::traduzir(m)),
+        }
+    }
+
     fn livre() -> Self {
         Decisao {
             efeito: Efeito::Permitir,
@@ -96,7 +110,9 @@ pub struct Regras(Vec<Regra>);
 
 impl Regras {
     pub fn do_app() -> Self {
-        Regras(ler(DO_APP).expect("regras.toml do app"))
+        let mut v = ler(DO_APP).expect("regras.toml do app");
+        v.iter_mut().for_each(|r| r.do_app = true);
+        Regras(v)
     }
 
     /// As do app e as do arquivo da pessoa (que pode não existir). Arquivo com erro não passa calado: quem
@@ -112,6 +128,10 @@ impl Regras {
             Err(e) => return (r, Some(e.to_string())),
         }
         (r, None)
+    }
+
+    pub fn todas(&self) -> &[Regra] {
+        &self.0
     }
 
     fn decidir(&self, tipo: Tipo, casa: impl Fn(&Regra) -> bool) -> Decisao {

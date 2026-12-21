@@ -57,6 +57,7 @@ mod mini;
 mod mola;
 mod pacote;
 mod paginas_ui;
+mod plugins_ui;
 mod render;
 mod servicos_ui;
 mod sessao;
@@ -67,6 +68,7 @@ mod social_ui;
 mod sons;
 mod spotify_ui;
 mod tokens;
+mod verificador_ui;
 mod zoom;
 
 use std::borrow::Cow;

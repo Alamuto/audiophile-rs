@@ -324,6 +324,7 @@ impl Casca {
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
             ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
+            ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),
             ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
             ItemSuspenso::novo(
                 "graduation-cap",

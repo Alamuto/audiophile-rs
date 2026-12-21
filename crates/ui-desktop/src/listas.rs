@@ -212,6 +212,14 @@ pub enum Dialogo {
         botao: String,
         acao: Box<AcaoLista>,
     },
+    /// Uma pergunta sobre qualquer ação do app (sem o vermelho do apagar).
+    Fazer {
+        icone: &'static str,
+        titulo: String,
+        texto: String,
+        botao: String,
+        acao: Box<crate::app::Acao>,
+    },
     Faltando {
         nome: String,
         achadas: usize,
@@ -808,6 +816,11 @@ impl Casca {
                 let acao = (**acao).clone();
                 self.fechar_dialogo(window, cx);
                 self.fazer_confirmado(&acao);
+            }
+            Some(Dialogo::Fazer { acao, .. }) => {
+                let acao = (**acao).clone();
+                self.fechar_dialogo(window, cx);
+                self.executar(&acao, window, cx);
             }
             // o Enter nunca manda um relato: só o botão
             Some(Dialogo::Relato | Dialogo::Queda) => {}

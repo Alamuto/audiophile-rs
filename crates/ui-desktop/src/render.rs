@@ -38,6 +38,7 @@ mod lateral;
 mod mini;
 mod paginas;
 mod playlists;
+mod plugins;
 mod rolagem;
 mod topo;
 pub use inicio::Prateleiras;
@@ -47,6 +48,7 @@ mod slsk_cfg;
 mod social;
 mod spotify;
 mod tocando;
+mod verificador;
 pub(crate) mod visual;
 
 gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
@@ -178,7 +180,7 @@ impl Casca {
         }
     }
 
-    fn escuro(&self) -> bool {
+    pub(crate) fn escuro(&self) -> bool {
         cor::luminancia(self.papeis().bg) < 0.2
     }
 
@@ -524,6 +526,7 @@ impl Casca {
             Tela::Estatisticas => self.tela_estatisticas(p, v, largura, cx),
             Tela::Feedback => self.tela_feedback(p, v, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
+            Tela::Verificador => self.tela_verificador(p, v, cx),
             Tela::Guia => self.tela_guia(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);

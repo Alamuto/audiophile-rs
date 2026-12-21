@@ -68,13 +68,13 @@ pub fn ler_linha(linha: &str) -> Aviso {
 
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum ErroRodar {
-    #[error("{regra} {motivo}")]
-    Recusado { regra: String, motivo: String },
-    #[error("este plugin não cuida desse link")]
+    #[error("{0}")]
+    Recusado(String),
+    #[error("{}", i18n::tr!("nenhum plugin cuida desse link"))]
     OutroSite,
-    #[error("cancelado")]
+    #[error("{}", i18n::tr!("cancelado"))]
     Cancelado,
-    #[error("o plugin demorou demais")]
+    #[error("{}", i18n::tr!("o plugin demorou demais"))]
     Demorou,
     #[error("{0}")]
     Falhou(String),
@@ -93,19 +93,15 @@ pub struct Trabalho<'a> {
 
 /// Se o plugin pode receber este trabalho. Separado de [`rodar`] para a tela dizer antes.
 pub fn pode(regras: &Regras, p: &Plugin, link: &str) -> Result<(), ErroRodar> {
-    let recusa = |d: &super::Decisao| ErroRodar::Recusado {
-        regra: d.regra.clone(),
-        motivo: d.motivo.clone(),
-    };
     if p.decisao.efeito == Efeito::Recusar {
-        return Err(recusa(&p.decisao));
+        return Err(ErroRodar::Recusado(p.decisao.frase()));
     }
     if !matches!(p.ficha.tipo, Tipo::Baixar | Tipo::Links) {
         return Ok(());
     }
     let d = regras.link(p.ficha.tipo, link);
     if d.efeito == Efeito::Recusar {
-        return Err(recusa(&d));
+        return Err(ErroRodar::Recusado(d.frase()));
     }
     let site = site_do_link(link).ok_or(ErroRodar::OutroSite)?;
     if p.ficha.sites.iter().any(|s| mesmo_site(s, &site)) {
@@ -322,7 +318,7 @@ mod testes {
     fn link_recusado_ou_de_outro_site_nem_abre_o_programa() {
         assert!(matches!(
             com("pago", SALVA, "https://tidal.com/1", false),
-            Err(ErroRodar::Recusado { .. })
+            Err(ErroRodar::Recusado(_))
         ));
         assert_eq!(
             com("outro", SALVA, "https://x.example/1", false),

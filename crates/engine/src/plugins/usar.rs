@@ -1,0 +1,338 @@
+//! Onde os plugins entram no app: a letra que falta, os dados de um arquivo, os links equivalentes e o
+//! download de um link.
+//!
+//! Plugin de letra ou de dados nunca mexe no arquivo da pessoa: recebe uma cópia numa pasta temporária, e
+//! o app decide o que aproveitar.
+
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::time::Duration;
+
+use tracing::{debug, info};
+
+use super::rodar::{Aviso, ErroRodar, Trabalho, pode, rodar};
+use super::{Efeito, Plugin, Plugins, Tipo};
+use crate::esteira::Comando;
+use crate::{Erro, Motor};
+
+const PRAZO_CURTO: Duration = Duration::from_secs(60);
+const PRAZO_BAIXAR: Duration = Duration::from_secs(6 * 3600);
+
+/// Pasta temporária que some no fim.
+struct Bancada(PathBuf);
+
+impl Bancada {
+    fn em(raiz: &Path) -> std::io::Result<Self> {
+        static N: AtomicU64 = AtomicU64::new(0);
+        let d = raiz.join(format!("{}-{}", std::process::id(), N.fetch_add(1, Ordering::Relaxed)));
+        std::fs::create_dir_all(&d)?;
+        Ok(Bancada(d))
+    }
+
+    fn copia_de(&self, arquivo: &Path) -> std::io::Result<PathBuf> {
+        let nome = arquivo.file_name().ok_or(std::io::ErrorKind::InvalidInput)?;
+        let d = self.0.join(nome);
+        std::fs::copy(arquivo, &d)?;
+        // a cópia herda o "só leitura" do original, e o plugin precisa gravar nela
+        let mut p = std::fs::metadata(&d)?.permissions();
+        #[allow(
+            clippy::permissions_set_readonly_false,
+            reason = "cópia temporária, só deste usuário"
+        )]
+        p.set_readonly(false);
+        let _ = std::fs::set_permissions(&d, p);
+        Ok(d)
+    }
+}
+
+impl Drop for Bancada {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
+    }
+}
+
+fn arquivos(dir: &Path) -> Vec<PathBuf> {
+    let mut v: Vec<PathBuf> = std::fs::read_dir(dir)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_file())
+        .collect();
+    v.sort();
+    v
+}
+
+fn com_extensao(p: &Path, quais: &[&str]) -> bool {
+    p.extension()
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| quais.iter().any(|q| q.eq_ignore_ascii_case(e)))
+}
+
+/// O que um plugin de links disse de uma música.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Achado {
+    pub titulo: String,
+    pub artista: String,
+    pub album: String,
+    /// (serviço, link)
+    pub links: Vec<(String, String)>,
+}
+
+impl Plugins {
+    /// Os ligados deste tipo que podem trabalhar aqui.
+    pub fn ativos(&self, tipo: Tipo) -> Vec<Plugin> {
+        let e = self.estado();
+        self.listar()
+            .into_iter()
+            .filter(|p| {
+                p.ficha.tipo == tipo
+                    && p.decisao.efeito != Efeito::Recusar
+                    && p.ficha.programa().is_some()
+                    && !e.desligados.contains(&p.ficha.id)
+            })
+            .collect()
+    }
+
+    /// O primeiro plugin deste tipo que cuida do link; o erro diz por que nenhum serve.
+    pub fn para_link(&self, tipo: Tipo, link: &str) -> Result<Plugin, ErroRodar> {
+        let (regras, _) = self.regras();
+        // a regra do link vale antes de olhar os plugins: a resposta é a mesma com ou sem eles
+        let d = regras.link(tipo, link);
+        if d.efeito == Efeito::Recusar {
+            return Err(ErroRodar::Recusado(d.frase()));
+        }
+        self.ativos(tipo)
+            .into_iter()
+            .find(|p| pode(&regras, p, link).is_ok())
+            .ok_or(ErroRodar::OutroSite)
+    }
+
+    fn opcoes_de(&self, p: &Plugin) -> Vec<(String, String)> {
+        self.estado()
+            .opcoes
+            .get(&p.ficha.id)
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.clone())).collect())
+            .unwrap_or_default()
+    }
+
+    fn bancada(&self) -> std::io::Result<Bancada> {
+        Bancada::em(&self.raiz.join("tmp"))
+    }
+
+    /// A letra (texto do `.lrc` ou simples) pelo primeiro plugin que a trouxer.
+    pub fn letra(&self, arquivo: &Path, cancelar: &AtomicBool) -> Option<String> {
+        for p in self.ativos(Tipo::Letras) {
+            let achou = || -> Option<String> {
+                let b = self.bancada().ok()?;
+                let copia = b.copia_de(arquivo).ok()?;
+                let t = Trabalho {
+                    link: "",
+                    arquivo: &copia,
+                    saida: &b.0,
+                    opcoes: &self.opcoes_de(&p),
+                    prazo: PRAZO_CURTO,
+                };
+                if let Err(e) = rodar(self, &p, &t, cancelar, |_| {}) {
+                    debug!(plugin = %p.ficha.id, erro = %e, "letra");
+                    return None;
+                }
+                arquivos(&b.0)
+                    .into_iter()
+                    .filter(|f| com_extensao(f, &["lrc", "txt"]))
+                    .find_map(|f| std::fs::read_to_string(f).ok())
+                    .filter(|t| !t.trim().is_empty())
+            };
+            if let Some(l) = achou() {
+                info!(plugin = %p.ficha.id, "letra por plugin");
+                return Some(l);
+            }
+            if cancelar.load(Ordering::Relaxed) {
+                return None;
+            }
+        }
+        None
+    }
+
+    /// Roda um plugin de dados numa cópia e entrega a cópia já com as etiquetas dele a `ler`.
+    pub fn dados<T>(
+        &self,
+        p: &Plugin,
+        arquivo: &Path,
+        link: &str,
+        cancelar: &AtomicBool,
+        ler: impl FnOnce(&Path) -> T,
+    ) -> Result<T, ErroRodar> {
+        let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
+        let b = self.bancada().map_err(falha)?;
+        let copia = b.copia_de(arquivo).map_err(falha)?;
+        let t = Trabalho {
+            link,
+            arquivo: &copia,
+            saida: &b.0,
+            opcoes: &self.opcoes_de(p),
+            prazo: PRAZO_CURTO * 2,
+        };
+        rodar(self, p, &t, cancelar, |_| {})?;
+        Ok(ler(&copia))
+    }
+
+    /// Quem é a música de um link e onde mais ela está.
+    pub fn links(&self, link: &str, cancelar: &AtomicBool) -> Result<Achado, ErroRodar> {
+        let p = self.para_link(Tipo::Links, link)?;
+        let b = self.bancada().map_err(|e| ErroRodar::Falhou(e.to_string()))?;
+        let t = Trabalho {
+            link,
+            arquivo: Path::new(""),
+            saida: &b.0,
+            opcoes: &self.opcoes_de(&p),
+            prazo: PRAZO_CURTO,
+        };
+        let mut a = Achado::default();
+        rodar(self, &p, &t, cancelar, |x| match x {
+            Aviso::Faixa { titulo, artista, album } => {
+                a.titulo.clone_from(titulo);
+                a.artista.clone_from(artista);
+                a.album.clone_from(album);
+            }
+            Aviso::Links(l) => a.links.extend(l.iter().cloned()),
+            _ => {}
+        })?;
+        Ok(a)
+    }
+}
+
+impl Motor {
+    pub fn plugins(&self) -> Plugins {
+        Plugins::em(&self.locais().dados)
+    }
+
+    /// Baixa um link com um plugin. O que chega vai para os recebidos e entra na esteira, que confere como
+    /// qualquer outro arquivo; nada vai direto para a coleção.
+    pub fn baixar_com_plugin(
+        &self,
+        p: &Plugin,
+        link: &str,
+        cancelar: &AtomicBool,
+        contar: impl FnMut(&Aviso),
+    ) -> crate::Res<PathBuf> {
+        let arq = |e: std::io::Error| Erro::Arquivo(e.to_string());
+        let casa = self.plugins();
+        let recebidos = crate::esteira::ajustes(&self.config())
+            .and_then(|a| a.recebidos)
+            .ok_or_else(|| Erro::Arquivo(i18n::tr!("escolha a pasta da coleção primeiro").to_owned()))?;
+        // no mesmo disco dos recebidos, com ponto na frente: a esteira não olha enquanto baixa
+        let b = Bancada::em(&recebidos.join(".plugins")).map_err(arq)?;
+        let t = Trabalho {
+            link,
+            arquivo: Path::new(""),
+            saida: &b.0,
+            opcoes: &casa.opcoes_de(p),
+            prazo: PRAZO_BAIXAR,
+        };
+        let salvos = rodar(&casa, p, &t, cancelar, contar).map_err(|e| Erro::Arquivo(e.to_string()))?;
+        if salvos.is_empty() {
+            return Err(Erro::Arquivo(
+                i18n::tr!("o plugin terminou sem trazer nenhum arquivo").to_owned(),
+            ));
+        }
+        let destino = livre(&recebidos.join(&p.ficha.id));
+        std::fs::rename(&b.0, &destino).map_err(arq)?;
+        self.esteira(Comando::Avisar(destino.clone(), format!("plugin {}", p.ficha.nome)));
+        Ok(destino)
+    }
+}
+
+/// O caminho, ou o primeiro "caminho 2", "caminho 3"… que ainda não existe.
+fn livre(p: &Path) -> PathBuf {
+    let nome = p.file_name().unwrap_or_default().to_string_lossy().into_owned();
+    (1..)
+        .map(|n| {
+            if n == 1 {
+                p.to_path_buf()
+            } else {
+                p.with_file_name(format!("{nome} {n}"))
+            }
+        })
+        .find(|c| !c.exists())
+        .expect("sempre há um nome livre")
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use crate::plugins::Ficha;
+
+    fn casa(nome: &str) -> (PathBuf, Plugins) {
+        let d = std::env::temp_dir().join(format!("usar-{nome}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let p = Plugins::em(&d);
+        (d, p)
+    }
+
+    fn instalar(c: &Plugins, f: &Ficha, script: &str) {
+        let d = c.instalados().join(&f.id);
+        std::fs::create_dir_all(&d).unwrap();
+        std::fs::write(d.join("extension.json"), serde_json::to_string(f).unwrap()).unwrap();
+        let prog = d.join(f.programa().unwrap());
+        std::fs::write(&prog, script).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(prog, std::fs::Permissions::from_mode(0o700)).unwrap();
+        }
+    }
+
+    fn ficha(id: &str, tipo: Tipo, args: &[&str]) -> Ficha {
+        let nome = if cfg!(windows) { "p.cmd" } else { "p.sh" };
+        Ficha {
+            tipo,
+            sites: vec!["rede.example".into()],
+            executavel: [(crate::plugins::ficha::plataforma().to_owned(), nome.to_owned())].into(),
+            args: args.iter().map(|a| (*a).into()).collect(),
+            ..Ficha::de_teste(id)
+        }
+    }
+
+    #[cfg(windows)]
+    const LETRA: &str = "@echo off\r\necho mexi>> \"%~1\"\r\necho [00:01.00]oi> \"%~dpn1.lrc\"\r\n";
+    #[cfg(unix)]
+    const LETRA: &str = "#!/bin/sh\necho mexi >> \"$1\"\necho '[00:01.00]oi' > \"${1%.*}.lrc\"\n";
+
+    #[test]
+    fn a_letra_vem_da_copia_e_o_original_nao_muda() {
+        let (d, c) = casa("letra");
+        instalar(&c, &ficha("l", Tipo::Letras, &["{file}"]), LETRA);
+        let m = d.join("a.flac");
+        std::fs::write(&m, b"original").unwrap();
+        let nao = AtomicBool::new(false);
+        assert_eq!(c.letra(&m, &nao).unwrap().trim(), "[00:01.00]oi");
+        assert_eq!(std::fs::read(&m).unwrap(), b"original");
+        assert!(!d.join("a.lrc").exists());
+        assert!(arquivos(&c.raiz.join("tmp")).is_empty());
+        // desligado, não roda
+        c.ligar("l", false).unwrap();
+        assert!(c.letra(&m, &nao).is_none());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn link_recusado_diz_a_regra_mesmo_sem_plugin() {
+        let (d, c) = casa("para");
+        assert!(matches!(
+            c.para_link(Tipo::Baixar, "https://tidal.com/1"),
+            Err(ErroRodar::Recusado(_))
+        ));
+        assert_eq!(
+            c.para_link(Tipo::Baixar, "https://rede.example/1").unwrap_err(),
+            ErroRodar::OutroSite
+        );
+        instalar(&c, &ficha("r", Tipo::Baixar, &["{url}"]), LETRA);
+        assert_eq!(
+            c.para_link(Tipo::Baixar, "https://rede.example/1").unwrap().ficha.id,
+            "r"
+        );
+        let _ = std::fs::remove_dir_all(&d);
+    }
+}

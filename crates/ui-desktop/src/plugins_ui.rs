@@ -1,0 +1,267 @@
+//! Os plugins nas Configurações: instalar, ligar, escolher as opções e as regras.
+
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use engine::plugins::regras::Regra;
+use engine::plugins::{Efeito, Estado, Ficha, Plugin, Tipo};
+use gpui_kit::{Context, PathPromptOptions};
+use i18n::{tr, trf};
+
+use crate::app::{Acao, Casca};
+use crate::listas::{Dialogo, ItemSuspenso};
+use crate::sons::Som;
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum AcaoPlugins {
+    Escolher,
+    /// Um pacote escolhido ou solto: lê a ficha e pergunta.
+    Abrir(PathBuf),
+    Instalar(PathBuf),
+    Ligar(String, bool),
+    /// O menu de uma opção (plugin, posição da opção).
+    Opcao(String, usize),
+    Escolha(String, String, String),
+    Remover(String),
+    RemoverJa(String),
+    Regras,
+}
+
+/// O que a tela mostra, lido do disco de tempos em tempos (as regras mudam num editor à parte).
+#[derive(Debug, Clone)]
+pub struct Quadro {
+    pub plugins: Vec<Plugin>,
+    pub estado: Estado,
+    pub regras: Vec<Regra>,
+    pub erro_regras: Option<String>,
+    lido: Instant,
+}
+
+impl Quadro {
+    pub fn escolha(&self, id: &str, opcao: &str) -> Option<&str> {
+        self.estado.opcoes.get(id)?.get(opcao).map(String::as_str)
+    }
+}
+
+#[derive(Default)]
+pub struct PluginsUi {
+    pub quadro: Option<std::rc::Rc<Quadro>>,
+    /// Lendo ou instalando um pacote.
+    pub trabalhando: bool,
+}
+
+pub fn nome_do_tipo(t: Tipo) -> &'static str {
+    match t {
+        Tipo::Baixar => tr!("Baixar"),
+        Tipo::Links => tr!("Links"),
+        Tipo::Letras => tr!("Letras"),
+        Tipo::Dados => tr!("Dados das músicas"),
+    }
+}
+
+pub fn icone_do_tipo(t: Tipo) -> &'static str {
+    match t {
+        Tipo::Baixar => "download",
+        Tipo::Links => "link",
+        Tipo::Letras => "text-quote",
+        Tipo::Dados => "tags",
+    }
+}
+
+fn pergunta(f: &Ficha, aviso: Option<String>) -> String {
+    let faz = match f.tipo {
+        Tipo::Baixar => tr!("Ele baixa músicas dos sites que declara."),
+        Tipo::Links => tr!("Ele diz em que outros lugares está a música de um link."),
+        Tipo::Letras => tr!("Ele procura letras."),
+        Tipo::Dados => tr!("Ele procura dados das músicas."),
+    };
+    let mut t = format!(
+        "{faz} {}",
+        tr!(
+            "É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se \
+             você confia em quem fez."
+        )
+    );
+    if !f.sites.is_empty() {
+        let mut s = f.sites.iter().take(4).cloned().collect::<Vec<_>>().join(", ");
+        if f.sites.len() > 4 {
+            s.push('…');
+        }
+        t.push_str("\n\n");
+        t.push_str(&trf!("Sites que ele declara: {s}", s = s));
+    }
+    if let Some(a) = aviso {
+        t.push_str("\n\n");
+        t.push_str(&a);
+    }
+    t
+}
+
+impl Casca {
+    pub fn plugins_quadro(&mut self) -> std::rc::Rc<Quadro> {
+        if let Some(q) = self
+            .plugins
+            .quadro
+            .as_ref()
+            .filter(|q| q.lido.elapsed() < Duration::from_secs(2))
+        {
+            return q.clone();
+        }
+        let casa = self.motor.plugins();
+        let (regras, erro_regras) = casa.regras();
+        let q = std::rc::Rc::new(Quadro {
+            plugins: casa.listar(),
+            estado: casa.estado(),
+            regras: regras.todas().to_vec(),
+            erro_regras,
+            lido: Instant::now(),
+        });
+        self.plugins.quadro = Some(q.clone());
+        q
+    }
+
+    pub fn executar_plugins(&mut self, a: &AcaoPlugins, cx: &mut Context<Self>) {
+        match a {
+            AcaoPlugins::Escolher => {
+                if std::mem::replace(&mut self.escolhendo, true) {
+                    return;
+                }
+                let rx = cx.prompt_for_paths(PathPromptOptions {
+                    files: true,
+                    directories: false,
+                    multiple: false,
+                    prompt: Some(tr!("Abrir").into()),
+                });
+                cx.spawn(async move |this, cx| {
+                    let r = rx.await;
+                    let _ = this.update(cx, |me, cx| {
+                        me.escolhendo = false;
+                        if let Ok(Ok(Some(v))) = r
+                            && let Some(p) = v.first()
+                        {
+                            me.plugin_abrir(p, cx);
+                        }
+                        cx.notify();
+                    });
+                })
+                .detach();
+            }
+            AcaoPlugins::Abrir(p) => self.plugin_abrir(p, cx),
+            AcaoPlugins::Instalar(p) => self.plugin_instalar(p, cx),
+            AcaoPlugins::Ligar(id, sim) => {
+                let r = self.motor.plugins().ligar(id, *sim);
+                self.plugin_gravou(r);
+            }
+            AcaoPlugins::Opcao(id, i) => {
+                let q = self.plugins_quadro();
+                let achado = q.plugins.iter().find(|p| &p.ficha.id == id);
+                let Some(o) = achado.and_then(|p| p.ficha.opcoes.get(*i)) else {
+                    return;
+                };
+                let atual = q.escolha(id, &o.chave).unwrap_or(&o.padrao).to_owned();
+                let itens = o
+                    .escolhas
+                    .iter()
+                    .map(|e| {
+                        let rotulo = if e.rotulo.is_empty() { &e.valor } else { &e.rotulo };
+                        let acao = AcaoPlugins::Escolha(id.clone(), o.chave.clone(), e.valor.clone());
+                        ItemSuspenso::novo("sliders-horizontal", rotulo.clone(), Acao::Plugins(acao))
+                            .marcado(e.valor == atual)
+                    })
+                    .collect();
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x, y, 260.0);
+            }
+            AcaoPlugins::Escolha(id, k, valor) => {
+                let r = self.motor.plugins().escolher(id, k, valor);
+                self.plugin_gravou(r);
+            }
+            AcaoPlugins::Remover(id) => {
+                let q = self.plugins_quadro();
+                let nome = q
+                    .plugins
+                    .iter()
+                    .find(|p| &p.ficha.id == id)
+                    .map_or_else(|| id.clone(), |p| p.ficha.nome.clone());
+                self.abrir_dialogo_simples(Dialogo::Fazer {
+                    icone: "trash-2",
+                    titulo: trf!("Remover {nome}?", nome = nome),
+                    texto: tr!("Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.").into(),
+                    botao: tr!("Remover").into(),
+                    acao: Box::new(Acao::Plugins(AcaoPlugins::RemoverJa(id.clone()))),
+                });
+            }
+            AcaoPlugins::RemoverJa(id) => {
+                let r = self.motor.plugins().remover(id);
+                self.plugin_gravou(r);
+            }
+            AcaoPlugins::Regras => match self.motor.plugins().criar_regras() {
+                Ok(f) => crate::config_ui::abrir_no_sistema(&f),
+                Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+            },
+        }
+        cx.notify();
+    }
+
+    fn plugin_gravou(&mut self, r: std::io::Result<()>) {
+        self.plugins.quadro = None;
+        if let Err(e) = r {
+            self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
+        }
+    }
+
+    fn plugin_abrir(&mut self, p: &Path, cx: &mut Context<Self>) {
+        if std::mem::replace(&mut self.plugins.trabalhando, true) {
+            return;
+        }
+        let (casa, p) = (self.motor.plugins(), p.to_path_buf());
+        cx.spawn(async move |this, cx| {
+            let p2 = p.clone();
+            let r = cx.background_executor().spawn(async move { casa.espiar(&p2) }).await;
+            let _ = this.update(cx, |me, cx| {
+                me.plugins.trabalhando = false;
+                match r {
+                    Ok((f, d)) => {
+                        let aviso = (d.efeito > Efeito::Permitir).then(|| d.frase());
+                        me.abrir_dialogo_simples(Dialogo::Fazer {
+                            icone: "plug",
+                            titulo: trf!("Instalar {nome}?", nome = f.nome),
+                            texto: pergunta(&f, aviso),
+                            botao: tr!("Instalar").into(),
+                            acao: Box::new(Acao::Plugins(AcaoPlugins::Instalar(p))),
+                        });
+                    }
+                    Err(e) => me.avisar(trf!("Não deu para instalar: {e}", e = e), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn plugin_instalar(&mut self, p: &Path, cx: &mut Context<Self>) {
+        if std::mem::replace(&mut self.plugins.trabalhando, true) {
+            return;
+        }
+        let (casa, p) = (self.motor.plugins(), p.to_path_buf());
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move { casa.instalar(&p, true) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.plugins.trabalhando = false;
+                me.plugins.quadro = None;
+                match r {
+                    Ok(p) => {
+                        me.tocar_som(Som::Chegou);
+                        me.avisar(trf!("{nome} instalado", nome = p.ficha.nome), false);
+                    }
+                    Err(e) => me.avisar(trf!("Não deu para instalar: {e}", e = e), true),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+}

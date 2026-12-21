@@ -8,6 +8,7 @@ pub mod conversao;
 pub mod cue;
 pub mod curadoria;
 pub mod espectro;
+pub mod espectrograma;
 pub mod estados;
 pub mod esteira;
 pub mod ffmpeg;

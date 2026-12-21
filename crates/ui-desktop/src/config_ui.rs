@@ -27,13 +27,14 @@ pub enum Secao {
     Esteira,
     Aparelhos,
     Sistema,
+    Plugins,
     Avancado,
     /// R8.7: trazer o que os apps antigos guardam.
     Migracao,
 }
 
 impl Secao {
-    pub const TODAS: [Secao; 11] = [
+    pub const TODAS: [Secao; 12] = [
         Secao::Aparencia,
         Secao::Colecao,
         Secao::Reproducao,
@@ -43,6 +44,7 @@ impl Secao {
         Secao::Esteira,
         Secao::Aparelhos,
         Secao::Sistema,
+        Secao::Plugins,
         Secao::Avancado,
         Secao::Migracao,
     ];
@@ -58,6 +60,7 @@ impl Secao {
             Secao::Esteira => tr!("Esteira"),
             Secao::Aparelhos => tr!("Aparelhos"),
             Secao::Sistema => tr!("Sistema"),
+            Secao::Plugins => tr!("Plugins"),
             Secao::Avancado => tr!("Avançado"),
             Secao::Migracao => tr!("Migração"),
         }
@@ -74,6 +77,7 @@ impl Secao {
             Secao::Esteira => "workflow",
             Secao::Aparelhos => "smartphone",
             Secao::Sistema => "app-window",
+            Secao::Plugins => "plug",
             Secao::Avancado => "wrench",
             Secao::Migracao => "package",
         }
@@ -90,6 +94,7 @@ impl Secao {
             Secao::Esteira => tr!("Pastas, conferência, conversão, metadados e curadoria"),
             Secao::Aparelhos => tr!("Canal, pareamento, nome do PC e o que não vai"),
             Secao::Sistema => tr!("Windows, bandeja, atalhos, instalação e atualizações"),
+            Secao::Plugins => tr!("Letras, dados, links e downloads por programas à parte"),
             Secao::Avancado => tr!("Registros, dados e desempenho"),
             Secao::Migracao => tr!("Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer"),
         }

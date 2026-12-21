@@ -1,0 +1,32 @@
+//! O que a pessoa escolheu para cada plugin: ligado ou não, e as opções dele (`plugins/estado.json`).
+
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::Path;
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Estado {
+    pub desligados: BTreeSet<String>,
+    /// id do plugin → opção → valor
+    pub opcoes: BTreeMap<String, BTreeMap<String, String>>,
+}
+
+impl Estado {
+    pub fn ler(arquivo: &Path) -> Self {
+        std::fs::read_to_string(arquivo)
+            .ok()
+            .and_then(|t| serde_json::from_str(&t).ok())
+            .unwrap_or_default()
+    }
+
+    pub fn gravar(&self, arquivo: &Path) -> std::io::Result<()> {
+        if let Some(p) = arquivo.parent() {
+            std::fs::create_dir_all(p)?;
+        }
+        let tmp = arquivo.with_extension("json.tmp");
+        std::fs::write(&tmp, serde_json::to_vec_pretty(self)?)?;
+        std::fs::rename(&tmp, arquivo)
+    }
+}

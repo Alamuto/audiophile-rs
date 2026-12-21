@@ -4,23 +4,42 @@
 //! [`regras`], um arquivo de dados. Um plugin é um programa de terceiros rodando com os direitos da pessoa:
 //! instalar é sempre um pedido dela, e as regras leem o que ele declara, não o que ele faz por dentro.
 
+pub mod estado;
 pub mod ficha;
 pub mod regras;
 pub mod rodar;
+mod usar;
 
 use std::io::{Cursor, Read, Seek};
 use std::path::{Path, PathBuf};
 
 use sha2::{Digest, Sha256};
 
+pub use estado::Estado;
 pub use ficha::{Ficha, Tipo};
 pub use regras::{Decisao, Efeito, Regras};
+pub use usar::Achado;
 
 const MAX_ARQUIVOS: usize = 256;
 const MAX_BYTES: u64 = 256 * 1024 * 1024;
 const CABECALHO: &[u8; 5] = b"FEXT\x01";
 /// A chave pública do formato `.fext` (está no código do Flacora): protege contra pacote estragado, não é segredo.
 const CHAVE: &[u8; 32] = b"Flacora extension package key v1";
+
+const EXEMPLO: &str = "\
+# Suas regras para os plugins. Somam-se às do app e nunca as afrouxam.
+#
+# efeito: \"avisar\", \"confirmar\" ou \"recusar\"
+# tipos:  \"baixar\", \"links\", \"letras\", \"dados\" (sem a linha = todos)
+#
+# [[regra]]
+# nome = \"Exemplo\"
+# servicos = [\"Nome do serviço\"]
+# sites = [\"exemplo.com\"]
+# tipos = [\"baixar\"]
+# efeito = \"recusar\"
+# motivo = \"a frase que aparece na tela\"
+";
 
 /// Um plugin instalado, já com as regras aplicadas à ficha.
 #[derive(Debug, Clone)]
@@ -39,7 +58,7 @@ pub enum ErroPlugin {
     /// falta a pessoa confirmar
     #[error("{plugin}: {motivo}")]
     Confirmar { plugin: String, motivo: String },
-    #[error("{0} precisa do navegador do Flacora, que o Audiophile não traz")]
+    #[error("{}", i18n::trf!("{a0} precisa do navegador do Flacora, que o Audiophile não traz", a0 = .0))]
     Navegador(String),
 }
 
@@ -69,6 +88,43 @@ impl Plugins {
         Regras::com_arquivo(&self.arquivo_de_regras())
     }
 
+    /// Cria o arquivo de regras da pessoa com um exemplo comentado, se ainda não existe.
+    pub fn criar_regras(&self) -> std::io::Result<PathBuf> {
+        let f = self.arquivo_de_regras();
+        if !f.exists() {
+            std::fs::create_dir_all(&self.raiz)?;
+            std::fs::write(&f, EXEMPLO)?;
+        }
+        Ok(f)
+    }
+
+    fn arquivo_de_estado(&self) -> PathBuf {
+        self.raiz.join("estado.json")
+    }
+
+    pub fn estado(&self) -> Estado {
+        Estado::ler(&self.arquivo_de_estado())
+    }
+
+    pub fn ligar(&self, id: &str, sim: bool) -> std::io::Result<()> {
+        let mut e = self.estado();
+        if sim {
+            e.desligados.remove(id);
+        } else {
+            e.desligados.insert(id.to_owned());
+        }
+        e.gravar(&self.arquivo_de_estado())
+    }
+
+    pub fn escolher(&self, id: &str, opcao: &str, valor: &str) -> std::io::Result<()> {
+        let mut e = self.estado();
+        e.opcoes
+            .entry(id.to_owned())
+            .or_default()
+            .insert(opcao.to_owned(), valor.to_owned());
+        e.gravar(&self.arquivo_de_estado())
+    }
+
     /// A pasta em que o plugin guarda o que é dele.
     pub fn dados_de(&self, id: &str) -> PathBuf {
         self.raiz.join("dados").join(id)
@@ -95,6 +151,16 @@ impl Plugins {
             .collect();
         v.sort_by_key(|p| p.ficha.nome.to_lowercase());
         v
+    }
+
+    /// Lê a ficha de um pacote e diz se ele poderia entrar, sem instalar.
+    pub fn espiar(&self, arquivo: &Path) -> Result<(Ficha, Decisao), ErroPlugin> {
+        let tmp = self.raiz.join(format!("tmp/espiar-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&tmp);
+        std::fs::create_dir_all(&tmp).map_err(pacote)?;
+        let r = self.preparar(arquivo, &tmp, true);
+        let _ = std::fs::remove_dir_all(&tmp);
+        r
     }
 
     /// Instala um pacote. `confirmado`: a pessoa já viu o aviso de uma regra "confirmar".
@@ -127,20 +193,20 @@ impl Plugins {
     fn preparar(&self, arquivo: &Path, tmp: &Path, confirmado: bool) -> Result<(Ficha, Decisao), ErroPlugin> {
         abrir_pacote(arquivo, tmp)?;
         let json = std::fs::read_to_string(tmp.join("extension.json"))
-            .map_err(|_| pacote("o pacote não tem extension.json"))?;
+            .map_err(|_| pacote(i18n::tr!("o pacote não tem extension.json")))?;
         let mut ficha = Ficha::ler(&json).map_err(pacote)?;
         let (regras, _) = self.regras();
         let decisao = regras.ficha(&mut ficha);
         let plugin = ficha.nome.clone();
         match decisao.efeito {
             Efeito::Recusar => {
-                let motivo = format!("{} {}", decisao.regra, decisao.motivo);
+                let motivo = decisao.frase();
                 return Err(ErroPlugin::Recusado { plugin, motivo });
             }
             Efeito::Confirmar if !confirmado => {
                 return Err(ErroPlugin::Confirmar {
                     plugin,
-                    motivo: decisao.motivo,
+                    motivo: decisao.frase(),
                 });
             }
             _ => {}
@@ -148,18 +214,23 @@ impl Plugins {
         if ficha.navegador {
             return Err(ErroPlugin::Navegador(plugin));
         }
-        let programa = ficha
-            .programa()
-            .ok_or_else(|| pacote(format!("{plugin} não tem versão para este computador")))?;
+        let programa = ficha.programa().ok_or_else(|| {
+            pacote(i18n::trf!(
+                "{plugin} não tem versão para este computador",
+                plugin = plugin
+            ))
+        })?;
         let programa = tmp.join(programa);
         if !programa.is_file() {
-            return Err(pacote("o programa do plugin não está no pacote"));
+            return Err(pacote(i18n::tr!("o programa do plugin não está no pacote")));
         }
         if let Some(esperado) = ficha.sha256.as_ref().and_then(|m| m.get(ficha::plataforma())) {
             let bytes = std::fs::read(&programa).map_err(pacote)?;
             let soma: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
             if !soma.eq_ignore_ascii_case(esperado) {
-                return Err(pacote("o programa do plugin não confere com a ficha (SHA-256)"));
+                return Err(pacote(i18n::tr!(
+                    "o programa do plugin não confere com a ficha (SHA-256)"
+                )));
             }
         }
         #[cfg(unix)]
@@ -182,11 +253,11 @@ impl Plugins {
 fn abrir_pacote(arquivo: &Path, destino: &Path) -> Result<(), ErroPlugin> {
     let mut f = std::fs::File::open(arquivo).map_err(pacote)?;
     if f.metadata().map_err(pacote)?.len() > MAX_BYTES {
-        return Err(pacote("o pacote é grande demais"));
+        return Err(pacote(i18n::tr!("o pacote é grande demais")));
     }
     let mut inicio = [0u8; 4];
     f.read_exact(&mut inicio)
-        .map_err(|_| pacote("isto não é um pacote de plugin"))?;
+        .map_err(|_| pacote(i18n::tr!("isto não é um pacote de plugin")))?;
     f.rewind().map_err(pacote)?;
     if &inicio != b"FEXT" {
         return extrair(f, destino);
@@ -195,7 +266,7 @@ fn abrir_pacote(arquivo: &Path, destino: &Path) -> Result<(), ErroPlugin> {
     let mut tudo = Vec::new();
     f.read_to_end(&mut tudo).map_err(pacote)?;
     if tudo.len() < 17 || &tudo[..5] != CABECALHO {
-        return Err(pacote("versão do pacote que o Audiophile não conhece"));
+        return Err(pacote(i18n::tr!("versão do pacote que o Audiophile não conhece")));
     }
     let claro = aes_gcm::Aes256Gcm::new(CHAVE.into())
         .decrypt(
@@ -205,14 +276,14 @@ fn abrir_pacote(arquivo: &Path, destino: &Path) -> Result<(), ErroPlugin> {
                 aad: CABECALHO,
             },
         )
-        .map_err(|_| pacote("o pacote está estragado"))?;
+        .map_err(|_| pacote(i18n::tr!("o pacote está estragado")))?;
     extrair(Cursor::new(claro), destino)
 }
 
 fn extrair(de: impl Read + Seek, destino: &Path) -> Result<(), ErroPlugin> {
-    let mut z = zip::ZipArchive::new(de).map_err(|_| pacote("isto não é um pacote de plugin"))?;
+    let mut z = zip::ZipArchive::new(de).map_err(|_| pacote(i18n::tr!("isto não é um pacote de plugin")))?;
     if z.len() > MAX_ARQUIVOS {
-        return Err(pacote("o pacote tem arquivos demais"));
+        return Err(pacote(i18n::tr!("o pacote tem arquivos demais")));
     }
     let mut resta = MAX_BYTES;
     for i in 0..z.len() {
@@ -221,7 +292,7 @@ fn extrair(de: impl Read + Seek, destino: &Path) -> Result<(), ErroPlugin> {
             .enclosed_name()
             .filter(|n| n.to_str().is_some_and(ficha::caminho_seguro));
         let Some(nome) = nome.filter(|_| !e.is_symlink()) else {
-            return Err(pacote("o pacote tem um caminho que sai da pasta dele"));
+            return Err(pacote(i18n::tr!("o pacote tem um caminho que sai da pasta dele")));
         };
         let alvo = destino.join(nome);
         if e.is_dir() {
@@ -233,7 +304,9 @@ fn extrair(de: impl Read + Seek, destino: &Path) -> Result<(), ErroPlugin> {
         }
         let mut saida = std::fs::File::create(&alvo).map_err(pacote)?;
         let n = std::io::copy(&mut e.by_ref().take(resta + 1), &mut saida).map_err(pacote)?;
-        resta = resta.checked_sub(n).ok_or_else(|| pacote("o pacote é grande demais"))?;
+        resta = resta
+            .checked_sub(n)
+            .ok_or_else(|| pacote(i18n::tr!("o pacote é grande demais")))?;
     }
     Ok(())
 }
@@ -362,6 +435,22 @@ mod testes {
         p.instalar(&d.join("a.zip"), true).unwrap();
         std::fs::write(p.arquivo_de_regras(), regra("recusar")).unwrap();
         assert_eq!(p.listar()[0].decisao.efeito, Efeito::Recusar);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn o_exemplo_de_regras_e_valido_e_as_escolhas_ficam() {
+        let d = pasta("exemplo");
+        let p = Plugins::em(&d);
+        p.criar_regras().unwrap();
+        assert_eq!(p.regras().1, None);
+        p.ligar("a", false).unwrap();
+        p.escolher("a", "formato", "lrc").unwrap();
+        let e = p.estado();
+        assert!(e.desligados.contains("a"));
+        assert_eq!(e.opcoes["a"]["formato"], "lrc");
+        p.ligar("a", true).unwrap();
+        assert!(p.estado().desligados.is_empty());
         let _ = std::fs::remove_dir_all(&d);
     }
 }

@@ -50,6 +50,7 @@ pub enum Tela {
     Estatisticas,
     Feedback,
     Spotify,
+    Verificador,
     Guia,
     Config,
 }
@@ -57,7 +58,7 @@ pub enum Tela {
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 19] = [
+    pub const TODAS: [Tela; 20] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -75,6 +76,7 @@ impl Tela {
         Tela::Estatisticas,
         Tela::Feedback,
         Tela::Spotify,
+        Tela::Verificador,
         Tela::Guia,
         Tela::Config,
     ];
@@ -111,6 +113,7 @@ impl Tela {
             Tela::Estatisticas => tr!("Estatísticas"),
             Tela::Feedback => tr!("Feedback"),
             Tela::Spotify => tr!("Trazer do Spotify"),
+            Tela::Verificador => tr!("Verificador"),
             Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
         }
@@ -135,6 +138,7 @@ impl Tela {
             Tela::Estatisticas => "estatisticas",
             Tela::Feedback => "feedback",
             Tela::Spotify => "spotify",
+            Tela::Verificador => "verificador",
             Tela::Guia => "guia",
             Tela::Config => "config",
         }
@@ -163,6 +167,7 @@ impl Tela {
             Tela::Estatisticas => "chart-no-axes-column",
             Tela::Feedback => "megaphone",
             Tela::Spotify => "heart",
+            Tela::Verificador => "scan-search",
             Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
         }
@@ -181,7 +186,7 @@ impl Tela {
             Tela::Playlists => tr!("Ctrl 8"),
             Tela::Soulseek => tr!("Ctrl 2"),
             Tela::Comunidade => tr!("Ctrl 0"),
-            Tela::Pastas | Tela::Estatisticas | Tela::Feedback | Tela::Spotify | Tela::Guia => "",
+            Tela::Pastas | Tela::Estatisticas | Tela::Feedback | Tela::Spotify | Tela::Verificador | Tela::Guia => "",
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
             Tela::Aparelhos => tr!("Ctrl D"),
@@ -345,6 +350,8 @@ pub enum Acao {
     /// relatos ao desenvolvedor
     Feedback(crate::feedback_ui::AcaoFeedback),
     Spotify(crate::spotify_ui::AcaoSpotify),
+    Plugins(crate::plugins_ui::AcaoPlugins),
+    Verificador(crate::verificador_ui::AcaoVerificador),
     Estatisticas(crate::estatisticas_ui::AcaoEstatisticas),
     Guia(crate::guia_ui::AcaoGuia),
 }
@@ -454,6 +461,8 @@ pub struct Aviso {
 pub struct Casca {
     pub feedback: crate::feedback_ui::FeedbackUi,
     pub spotify: crate::spotify_ui::SpotifyUi,
+    pub plugins: crate::plugins_ui::PluginsUi,
+    pub verificador: crate::verificador_ui::VerificadorUi,
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
     pub foco: FocusHandle,
@@ -944,6 +953,8 @@ impl Casca {
         let mut me = Self {
             feedback,
             spotify: Default::default(),
+            plugins: Default::default(),
+            verificador: Default::default(),
             estatisticas: Default::default(),
             guia,
             foco: cx.focus_handle(),
@@ -1637,6 +1648,8 @@ impl Casca {
         match a {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
+            Acao::Plugins(a) => self.executar_plugins(a, cx),
+            Acao::Verificador(a) => self.executar_verificador(a, window, cx),
             Acao::Estatisticas(a) => self.executar_estatisticas(*a, cx),
             Acao::Guia(a) => self.executar_guia(a, window, cx),
             Acao::Ir(tl) => self.ir_pela_aba(*tl, window, cx),
