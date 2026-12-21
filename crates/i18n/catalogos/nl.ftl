@@ -1656,6 +1656,10 @@ t-35e4797a = Datazuinig
 # tr: Thuis
 t-1b48b3ad = Thuis
 
+# pt: Endereço em uso
+# tr: Adres in gebruik
+t-89938a42 = Adres in gebruik
+
 # pt: Espera até a última faixa começar
 # tr: Wachten tot het laatste nummer is begonnen
 t-d75d443f = Wachten tot het laatste nummer is begonnen
@@ -1704,6 +1708,18 @@ t-e3c57706 = Op mobiele data komt de muziek tot 96 kbps
 # tr: De Audiophile op de pc is ouder dan 2.0 en stuurt de collectie niet. Update het programma op de pc: tot die tijd blijft alles zoals het was.
 t-aa31648a = De Audiophile op de pc is ouder dan 2.0 en stuurt de collectie niet. Update het programma op de pc: tot die tijd blijft alles zoals het was.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 staat uit in Windows op de pc. Open daar Instellingen › Apparaten en kies IPv6 inschakelen: dat helpt de directe verbinding.
+t-b8e593a2 = IPv6 staat uit in Windows op de pc. Open daar Instellingen › Apparaten en kies IPv6 inschakelen: dat helpt de directe verbinding.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 staat uit in heel Windows op de pc. Ingeschakeld helpt het de directe verbinding.
+t-c9014dc0 = IPv6 staat uit in heel Windows op de pc. Ingeschakeld helpt het de directe verbinding.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: De pc heeft geen IPv6: dat komt van de router of de provider. Daarmee gaat de directe verbinding makkelijker.
+t-07d4802e = De pc heeft geen IPv6: dat komt van de router of de provider. Daarmee gaat de directe verbinding makkelijker.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: De pc laat deze telefoon de collectie niet beluisteren. Open op de pc Apparaten en zet "Luisteren" voor hem aan.
 t-b36a1bcf = De pc laat deze telefoon de collectie niet beluisteren. Open op de pc Apparaten en zet "Luisteren" voor hem aan.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = De pc laat deze telefoon de collectie niet beluisteren. Open op de 
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: De pc moet aan staan, online zijn en Audiophile open hebben.
 t-ec646a67 = De pc moet aan staan, online zijn en Audiophile open hebben.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: De pc heeft IPv6, maar het netwerk van deze telefoon niet. Op een ander netwerk kan de directe verbinding werken.
+t-8e7f7646 = De pc heeft IPv6, maar het netwerk van deze telefoon niet. Op een ander netwerk kan de directe verbinding werken.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Het bestand van de pc, ongewijzigd
@@ -5112,6 +5132,10 @@ t-861a66a3 = De app kon niet opnieuw worden gestart: { $e }
 # tr: Windows staat niet toe dat er in deze map wordt geschreven: je kunt horen wat erin staat, maar wat je downloadt komt niet aan. Kies een andere.
 t-d0b93886 = Windows staat niet toe dat er in deze map wordt geschreven: je kunt horen wat erin staat, maar wat je downloadt komt niet aan. Kies een andere.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows heeft IPv6 niet ingeschakeld
+t-3d1f28ba = Windows heeft IPv6 niet ingeschakeld
+
 # pt: O endereço precisa começar com https://
 # tr: Het adres moet beginnen met https://
 t-482c0ec8 = Het adres moet beginnen met https://
@@ -7613,6 +7637,10 @@ t-68170255 = Nu: { $nome_atual } · geldt als de cover geen kleur heeft of cover
 # tr: Hoog
 t-0b909272 = Hoog
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Nog niet te controleren op dit netwerk
+t-61074fb8 = Nog niet te controleren op dit netwerk
+
 # pt: Ainda não procurou nesta sessão
 # tr: In deze sessie nog niet gezocht
 t-2c9de66c = In deze sessie nog niet gezocht
@@ -7953,6 +7981,14 @@ t-76ce2857 = Ongedaan maken
 # tr: De laatste ongedaan maken
 t-8b59f4ba = De laatste ongedaan maken
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Uitgeschakeld in heel Windows door een systeeminstelling. De app verandert die niet
+t-041dbb55 = Uitgeschakeld in heel Windows door een systeeminstelling. De app verandert die niet
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Uitgeschakeld in Windows op deze netwerkadapter. Ingeschakeld helpt het de telefoon de pc direct te bereiken, met beter geluid buitenshuis
+t-15a7dad7 = Uitgeschakeld in Windows op deze netwerkadapter. Ingeschakeld helpt het de telefoon de pc direct te bereiken, met beter geluid buitenshuis
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Uit: alleen al gekoppelde apparaten verbinden
 t-1744711a = Uit: alleen al gekoppelde apparaten verbinden
@@ -8041,6 +8077,10 @@ t-4dd33749 = Dubbele nummers verbergen
 # tr: Ruimte voor conversies
 t-e388d2bb = Ruimte voor conversies
 
+# pt: Esperando o Windows…
+# tr: Wachten op Windows…
+t-b89d29ce = Wachten op Windows…
+
 # pt: Estatísticas do PC
 # tr: Statistieken van de pc
 t-04187dbb = Statistieken van de pc
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Werken ook als de app op de achtergrond draait
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Werken ook als de app op de achtergrond draait · sommige worden al door een ander programma gebruikt
 t-403a87a9 = Werken ook als de app op de achtergrond draait · sommige worden al door een ander programma gebruikt
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Werkt: de telefoon kan deze pc direct bereiken, ook als de provider IPv4 over klanten verdeelt
+t-3dd80ca9 = Werkt: de telefoon kan deze pc direct bereiken, ook als de provider IPv4 over klanten verdeelt
 
 # pt: Ganho
 # tr: Versterking
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Ontbrekende songteksten
 # tr: Aan, maar de collectie ontbreekt
 t-c6530741 = Aan, maar de collectie ontbreekt
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Ingeschakeld in Windows, maar zonder adres: dat komt van de router of de provider
+t-80f08bd8 = Ingeschakeld in Windows, maar zonder adres: dat komt van de router of de provider
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Aan, maar niet gestart (zie het logboek)
 t-051d5c16 = Aan, maar niet gestart (zie het logboek)
+
+# pt: Ligar IPv6
+# tr: IPv6 inschakelen
+t-fb395fcd = IPv6 inschakelen
 
 # pt: Ligar esta saída
 # tr: Deze uitvoer inschakelen

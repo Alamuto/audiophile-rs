@@ -149,6 +149,20 @@ private fun Linha(k: String, v: String?) {
     }
 }
 
+/** De que lado falta IPv6, se falta: é o que mais ajuda a sair do relay. `null`: os dois têm, ou ainda não se sabe. */
+private fun faltaIpv6(aqui: JSONObject?, pc: JSONObject?): String? {
+    val la = pc?.optJSONObject("rede")
+    if (aqui == null || la == null || !aqui.optBoolean("udp") || !la.optBoolean("udp")) return null
+    val noPc =
+        when (pc.optString("ipv6")) {
+            "desligado" -> tr("O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.")
+            "desligado_tudo" -> tr("O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.")
+            "sem_endereco" -> tr("O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.")
+            else -> null
+        }
+    return noPc ?: if (la.optBoolean("ipv6") && !aqui.optBoolean("ipv6")) tr("O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.") else null
+}
+
 private fun simNao(v: Boolean) = if (v) tr("Sim") else tr("Não")
 
 /** Por que está no relay, com o que se sabe dos dois lados. */
@@ -210,10 +224,24 @@ fun TelaConexao(nav: Navegacao, pad: PaddingValues) {
                 }
             }
         }
+        // em casa, ou já direto, não falta nada
+        val falta = if (lugar == "relay") faltaIpv6(aqui, d?.optJSONObject("pc")) else null
+        if (falta != null) {
+            item(key = "ipv6") {
+                Quadro {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icones.info, null, Modifier.size(22.dp), tint = acento)
+                        Spacer(Modifier.width(Tokens.x3))
+                        Texto(falta, Tokens.tipoCallout, linhas = 6)
+                    }
+                }
+            }
+        }
         item(key = "medidas") {
             Quadro {
                 Texto(tr("Medidas"), Tokens.tipoHeadline, modifier = Modifier.padding(bottom = Tokens.x2))
                 val n = s.numeros
+                Linha(tr("Endereço em uso"), when (d?.optString("ip")) { "ipv6" -> "IPv6"; "ipv4" -> "IPv4"; else -> null })
                 Linha(tr("Ida e volta até o PC"), d?.takeIf { !it.isNull("atraso_ms") }?.let { "${it.optLong("atraso_ms")} ms" })
                 Linha(tr("Velocidade medida"), (kbps ?: n?.velocidadeKbps?.toInt()?.takeIf { it > 0 })?.let { if (it >= 1000) "%.1f Mbit/s".format(it / 1000.0) else "$it kbit/s" })
                 Linha(tr("Espera até a última faixa começar"), n?.ultimoInicioMs?.toInt()?.takeIf { it > 0 }?.let { "$it ms" })

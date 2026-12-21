@@ -8,8 +8,12 @@ Atualize o PC primeiro e depois o celular. Os dois copiam a biblioteca antes de 
 4. **Sem internet.** Modo avião: uma das mais ouvidas toca? Uma que não está baixada avisa, em vez de travar?
 5. **Pedir.** Peça um álbum pelo celular. Ele fica "Pronto para ouvir" e toca?
 6. **Tela apagada.** Deixe tocando do PC por 30 minutos com o celular bloqueado e o PC sem ninguém mexer.
-7. **Na rua, no 4G.** Este é o teste que ainda **não foi feito em aparelho de verdade**. Ouça pelo menos 20 minutos andando. Depois abra o Diagnóstico da conexão e mande uma captura: ela diz se foi direto ou pelo relay e quanto demorou para começar.
-8. **Bateria e dados.** No fim do dia, veja o gasto do Audiophile na bateria do Android e os dados do mês no app.
+7. **IPv6 no PC.** Em Configurações › Aparelhos › Fora de casa, a linha "IPv6" diz como está. Se disser "Desligado no
+   Windows nesta placa de rede", "Ligar IPv6" resolve, e só age no seu clique. Depois de alguns segundos ela deve dizer
+   "Funcionando"; se disser "sem endereço", falta ligar no roteador.
+8. **Na rua, no 4G.** Este é o teste que ainda **não foi feito em aparelho de verdade**. Ouça pelo menos 20 minutos andando. Depois abra o Diagnóstico da conexão e mande uma captura: ela diz se foi direto ou pelo relay, se por IPv6 ou IPv4, e quanto demorou para começar. Se foi direto, escolha "Original" para fora de casa e ouça mais dez minutos.
+9. **Trocar de rede tocando.** Saia do Wi-Fi para o 4G no meio de uma música, e volte. Ela não deve parar.
+10. **Bateria e dados.** No fim do dia, veja o gasto do Audiophile na bateria do Android e os dados do mês no app.
 
 ## Se precisar voltar à 1.1.1
 

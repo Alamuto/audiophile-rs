@@ -1,7 +1,7 @@
 //! O caminho direto por IPv6.
 //!
-//! Os testes comuns rodam em qualquer computador, pelo `::1`. O `laboratorio` é um papel (relay, PC ou celular) do
-//! roteiro `tools/rede/ipv6.sh`: no Docker, com dois roteadores e um firewall com estado em cada um.
+//! Os testes comuns rodam em qualquer computador, pelo `::1`. O `laboratorio` é um papel (relay, PC ou celular) dos
+//! roteiros `tools/rede/ipv6.sh` e `reconexao.sh`: no Docker, com dois roteadores e um firewall com estado em cada um.
 
 use std::net::{Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
@@ -13,8 +13,9 @@ use sync::aparelhos::Aparelho;
 use sync::celular::{Celular, PcPareado};
 use sync::ponto::Rede;
 use sync::protocolo::{ErroRemoto, Operacao, Qualidade};
-use sync::proxy::{Preferencia, escolher_qualidade};
+use sync::proxy::{Preferencia, Proxy, escolher_qualidade};
 use sync::servidor::{ConfigServidor, Fonte, Hub, Servidor};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 struct Musica(PathBuf);
 
@@ -40,7 +41,8 @@ impl Hub for Musica {
 async fn pc(dir: &Path, rede: Rede) -> Servidor {
     std::fs::create_dir_all(dir).unwrap();
     let som = dir.join("som.bin");
-    std::fs::write(&som, vec![7u8; 3_000_000]).unwrap();
+    let tamanho = std::env::var("TAMANHO").map_or(3_000_000, |v| v.parse().unwrap());
+    std::fs::write(&som, vec![7u8; tamanho]).unwrap();
     Servidor::iniciar(
         ConfigServidor {
             chave: dir.join("pc.chave"),
@@ -154,6 +156,11 @@ const RELAY: &str = "http://127.0.0.1:3340";
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "um papel do tools/rede/ipv6.sh"]
 async fn laboratorio() {
+    // RUST_LOG=iroh=debug VER=1 mostra o que cada lado fez
+    tracing_subscriber::fmt()
+        .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
+        .with_ansi(false)
+        .init();
     let dir = PathBuf::from(std::env::var("LAB").expect("LAB: a pasta comum"));
     let relay = sync::ponto::ler_relay(RELAY).unwrap();
     match std::env::var("PAPEL").as_deref() {
@@ -198,17 +205,31 @@ async fn celular(dir: &Path) {
     }
     let guardado = Celular::pareado(&casa).unwrap();
     let t0 = Instant::now();
-    let cel = Celular::abrir(&casa, Rede::Laboratorio).await.unwrap();
+    let cel = Arc::new(Celular::abrir(&casa, Rede::Laboratorio).await.unwrap());
     if guardado.enderecos.is_empty() {
         let convite = sync::pareamento::Convite::ler(&guardado.nome).unwrap();
         cel.cliente().parear(&convite, "Pixel", "celular").await.unwrap();
     } else {
         println!("reabriu com {} endereços guardados", guardado.enderecos.len());
     }
+    let proxy = Proxy::iniciar(cel.clone()).await.unwrap();
+    tokio::spawn(tocar(format!("{}/abc?q=original", proxy.base()), t0));
+    // o Android avisa o app quando a rede muda (Pc.kt, `redeMudou`): aqui o roteiro escreve num arquivo
+    let (avisado, aviso) = (cel.clone(), dir.join("rede"));
+    tokio::spawn(async move {
+        let mut antes = None;
+        loop {
+            let agora = std::fs::read(&aviso).ok();
+            if agora != antes {
+                antes = agora;
+                avisado.rede_mudou().await;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    });
     loop {
-        // o que o som sente: 200 kB que têm de chegar
         let t = Instant::now();
-        let r = cel.cliente().medir(200_000).await;
+        let r = cel.chamar(Operacao::Diagnostico).await;
         println!(
             "{:.1} {} {} {} {}",
             t0.elapsed().as_secs_f64(),
@@ -226,5 +247,66 @@ async fn celular(dir: &Path) {
             cel.tentar_direto().await;
         }
         tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+}
+
+/// O player do app no pior caso: o Original de um CD (1 Mbit/s) e só 60 s de reserva (o mínimo dele; costuma ter até 5 min). Escreve
+/// `SOM parou <ms>` a cada parada e `SOM reserva <s>` a cada segundo.
+async fn tocar(url: String, t0: Instant) {
+    let numero = |n: &str, padrao: f64| std::env::var(n).ok().and_then(|v| v.parse().ok()).unwrap_or(padrao);
+    let (por_s, reserva_s) = (numero("RITMO", 125_000.0), numero("RESERVA", 60.0));
+    let resto = url.strip_prefix("http://").unwrap().to_owned();
+    let (host, caminho) = resto.split_once('/').unwrap();
+    let (mut veio, mut tocou, mut parado) = (0u64, 0.0f64, None::<Instant>);
+    let (mut s, mut buf) = (None::<tokio::net::TcpStream>, vec![0u8; 16 * 1024]);
+    let (mut antes, mut dito) = (Instant::now(), Instant::now());
+    loop {
+        let dt = antes.elapsed().as_secs_f64();
+        antes = Instant::now();
+        let reserva = veio as f64 / por_s - tocou;
+        match parado {
+            // como o app: recomeça com 4 s (1,5 s na primeira vez)
+            Some(p) if reserva >= if tocou == 0.0 { 1.5 } else { 4.0 } => {
+                let nome = if tocou == 0.0 { "começou" } else { "parou" };
+                println!(
+                    "SOM {nome} {} em {:.1}",
+                    p.elapsed().as_millis(),
+                    t0.elapsed().as_secs_f64()
+                );
+                parado = None;
+            }
+            Some(_) => {}
+            None if reserva <= dt => parado = Some(Instant::now()),
+            None => tocou += dt,
+        }
+        if dito.elapsed() > Duration::from_secs(1) {
+            dito = Instant::now();
+            println!("SOM reserva {reserva:.0}");
+        }
+        if reserva > reserva_s {
+            tokio::time::sleep(Duration::from_millis(20)).await;
+            continue;
+        }
+        let Some(c) = s.as_mut() else {
+            // sem isto o sistema guardaria mais de 1 MB entre o proxy e o player, e a reserva pareceria nunca cair
+            let c = tokio::net::TcpSocket::new_v4().unwrap();
+            c.set_recv_buffer_size(16 * 1024).unwrap();
+            let mut c = c.connect(host.parse().unwrap()).await.unwrap();
+            let q = format!("GET /{caminho} HTTP/1.1\r\nHost: x\r\nRange: bytes={veio}-\r\n\r\n");
+            c.write_all(q.as_bytes()).await.unwrap();
+            s = Some(c);
+            continue;
+        };
+        match tokio::time::timeout(Duration::from_millis(20), c.read(&mut buf)).await {
+            // o cabeçalho entra na conta: são uns bytes em megas
+            Ok(Ok(n)) if n > 0 => veio += n as u64,
+            Err(_) => {}
+            // o proxy desistiu: o player tenta de novo daqui a um segundo
+            _ => {
+                println!("SOM refez o pedido");
+                s = None;
+                tokio::time::sleep(Duration::from_millis(1000)).await;
+            }
+        }
     }
 }

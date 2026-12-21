@@ -4,7 +4,8 @@ O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O PC
 aberto. Os caminhos, do melhor para o de reserva:
 
 1. **Rede de casa.** Mesma Wi-Fi: vai o arquivo original.
-2. **Direto pela internet.** Os dois lados se ligam sem ninguém no meio. É o que acontece na maioria das redes.
+2. **Direto pela internet.** Os dois lados se ligam sem ninguém no meio, por IPv6 ou IPv4. Vai na qualidade que você
+   escolher, até o arquivo original; o padrão é Opus 160, e ela desce sozinha se a rede não aguentar.
 3. **Relay.** Quando as duas redes bloqueiam a ligação direta, a música passa, cifrada, por um servidor de apoio. Por ele
    só se ouve, a até 96 kbps: baixar em massa espera o caminho direto.
 
@@ -13,10 +14,32 @@ No celular, **Conexão com o PC › Diagnóstico da conexão** mostra por qual d
 ## Ficou no relay? O que costuma resolver
 
 - **Ligue o UPnP** (ou "NAT-PMP"/"PCP") no roteador de casa e reabra o Audiophile no PC.
-- **IPv6** nos dois lados dá caminho direto sem furo de NAT. Muitas operadoras já entregam; às vezes basta ligar no roteador.
+- **Ligue o IPv6 nos dois lados** (veja abaixo). É o que mais ajuda quando a operadora divide o mesmo IPv4 entre clientes.
 - **Tailscale** (grátis para uso pessoal): instale no PC e no celular, com a mesma conta. O endereço dele entra sozinho
   na lista do Audiophile; não há nada para configurar aqui.
 - **As baixadas.** As mais ouvidas e as "Amei" ficam no celular e tocam sem rede nenhuma.
+
+## IPv6
+
+Com IPv6 no PC e no celular, o Audiophile tenta a conexão direta sozinho: ao conectar, quando o celular troca de rede e
+enquanto estiver no relay. Se o endereço mudar ou aparecer com o app aberto, ele se atualiza. Não é preciso abrir porta: os
+dois lados começam a conversa ao mesmo tempo, e cada roteador trata a do outro como resposta.
+
+No PC, **Configurações › Aparelhos › Fora de casa** diz como está:
+
+- **Funcionando.** Nada a fazer.
+- **Desligado no Windows nesta placa de rede.** "Ligar IPv6" liga só nessa placa, com o pedido de administrador do Windows.
+  O app nunca faz isso sozinho. Para desfazer: Propriedades da placa de rede do Windows, desmarque "Protocolo IP Versão 6".
+- **Desligado no Windows inteiro.** Alguém mudou uma configuração do sistema; o app não mexe nela.
+- **Ligado, mas sem endereço.** Quem dá o endereço é o roteador ou a operadora: procure "IPv6" na página do roteador.
+
+No celular, o **Diagnóstico da conexão** mostra se o caminho em uso é IPv6 ou IPv4 e, no relay, de que lado falta IPv6.
+
+## Quando a rede cai ou troca
+
+A música tem pelo menos um minuto de reserva quando a rede é boa, e a conexão volta sozinha do ponto em que parou. Os
+casos comuns (elevador, túnel, Wi-Fi para 4G, sinal que oscila, rede que bloqueia UDP, PC que reinicia ou dorme) são
+testados com `bash tools/rede/reconexao.sh` e `bash tools/rede/ipv6.sh`, numa rede simulada no Docker.
 
 ## Relay próprio (avançado)
 

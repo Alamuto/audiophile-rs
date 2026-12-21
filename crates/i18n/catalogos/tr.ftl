@@ -1656,6 +1656,10 @@ t-35e4797a = Veri tasarrufu
 # tr: Evde
 t-1b48b3ad = Evde
 
+# pt: Endereço em uso
+# tr: Kullanılan adres
+t-89938a42 = Kullanılan adres
+
 # pt: Espera até a última faixa começar
 # tr: Son parça başlayana kadar bekle
 t-d75d443f = Son parça başlayana kadar bekle
@@ -1704,6 +1708,18 @@ t-e3c57706 = Mobil veride müzik en fazla 96 kbps ile gelir
 # tr: PC'deki Audiophile 2.0'dan eski ve koleksiyonu göndermiyor. PC'deki programı güncelleyin: o zamana kadar her şey eskisi gibi çalışır.
 t-aa31648a = PC'deki Audiophile 2.0'dan eski ve koleksiyonu göndermiyor. PC'deki programı güncelleyin: o zamana kadar her şey eskisi gibi çalışır.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6, bilgisayarın Windows'unda kapalı. Orada Ayarlar › Cihazlar'ı aç ve IPv6'yı aç'ı seç: doğrudan bağlantıya yardımcı olur.
+t-b8e593a2 = IPv6, bilgisayarın Windows'unda kapalı. Orada Ayarlar › Cihazlar'ı aç ve IPv6'yı aç'ı seç: doğrudan bağlantıya yardımcı olur.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6, bilgisayarda Windows'un tamamında kapalı. Açılırsa doğrudan bağlantıya yardımcı olur.
+t-c9014dc0 = IPv6, bilgisayarda Windows'un tamamında kapalı. Açılırsa doğrudan bağlantıya yardımcı olur.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: Bilgisayarda IPv6 yok: bunu yönlendirici veya operatör sağlar. Onunla doğrudan bağlantı daha kolaydır.
+t-07d4802e = Bilgisayarda IPv6 yok: bunu yönlendirici veya operatör sağlar. Onunla doğrudan bağlantı daha kolaydır.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC bu telefonun koleksiyonu dinlemesine izin vermiyor. PC'de Cihazlar'ı açın ve bu telefon için "Dinle"yi açın.
 t-b36a1bcf = PC bu telefonun koleksiyonu dinlemesine izin vermiyor. PC'de Cihazlar'ı açın ve bu telefon için "Dinle"yi açın.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC bu telefonun koleksiyonu dinlemesine izin vermiyor. PC'de Cihazl
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC açık, internete bağlı ve Audiophile açık olmalı.
 t-ec646a67 = PC açık, internete bağlı ve Audiophile açık olmalı.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: Bilgisayarda IPv6 var ama bu telefonun ağında yok. Başka bir ağda doğrudan bağlantı çalışabilir.
+t-8e7f7646 = Bilgisayarda IPv6 var ama bu telefonun ağında yok. Başka bir ağda doğrudan bağlantı çalışabilir.
 
 # pt: O arquivo do PC, sem mexer
 # tr: PC'deki dosya, değiştirilmeden
@@ -5112,6 +5132,10 @@ t-861a66a3 = Uygulama yeniden başlatılamadı: { $e }
 # tr: Windows bu klasöre yazmaya izin vermiyor: içindekileri dinleyebilirsin ama indirdiklerin ulaşmayacak. Başka bir klasör seç.
 t-d0b93886 = Windows bu klasöre yazmaya izin vermiyor: içindekileri dinleyebilirsin ama indirdiklerin ulaşmayacak. Başka bir klasör seç.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows IPv6'yı açmadı
+t-3d1f28ba = Windows IPv6'yı açmadı
+
 # pt: O endereço precisa começar com https://
 # tr: Adres https:// ile başlamalı
 t-482c0ec8 = Adres https:// ile başlamalı
@@ -7613,6 +7637,10 @@ t-68170255 = Şu an: { $nome_atual } · kapakta renk olmadığında veya kapak r
 # tr: Tiz
 t-0b909272 = Tiz
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Bu ağda henüz denetlenemedi
+t-61074fb8 = Bu ağda henüz denetlenemedi
+
 # pt: Ainda não procurou nesta sessão
 # tr: Bu oturumda henüz aranmadı
 t-2c9de66c = Bu oturumda henüz aranmadı
@@ -7953,6 +7981,14 @@ t-76ce2857 = Geri al
 # tr: Sonuncuyu geri al
 t-8b59f4ba = Sonuncuyu geri al
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Bir sistem ayarıyla Windows'un tamamında kapalı. Uygulama bunu değiştirmez
+t-041dbb55 = Bir sistem ayarıyla Windows'un tamamında kapalı. Uygulama bunu değiştirmez
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Bu ağ bağdaştırıcısında Windows'ta kapalı. Açılırsa telefonun bilgisayara doğrudan ulaşmasına yardımcı olur, ev dışında daha iyi ses verir
+t-15a7dad7 = Bu ağ bağdaştırıcısında Windows'ta kapalı. Açılırsa telefonun bilgisayara doğrudan ulaşmasına yardımcı olur, ev dışında daha iyi ses verir
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Kapalıyken yalnızca zaten eşleşmiş cihazlar bağlanır
 t-1744711a = Kapalıyken yalnızca zaten eşleşmiş cihazlar bağlanır
@@ -8041,6 +8077,10 @@ t-4dd33749 = Yinelenen parçaları gizle
 # tr: Dönüşümler için alan
 t-e388d2bb = Dönüşümler için alan
 
+# pt: Esperando o Windows…
+# tr: Windows bekleniyor…
+t-b89d29ce = Windows bekleniyor…
+
 # pt: Estatísticas do PC
 # tr: PC istatistikleri
 t-04187dbb = PC istatistikleri
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Uygulama arka plandayken de çalışırlar
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Uygulama arka plandayken de çalışırlar · bazıları zaten başka bir program tarafından kullanılıyor
 t-403a87a9 = Uygulama arka plandayken de çalışırlar · bazıları zaten başka bir program tarafından kullanılıyor
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Çalışıyor: operatör IPv4'ü müşteriler arasında paylaştırsa bile telefon bu bilgisayara doğrudan ulaşabilir
+t-3dd80ca9 = Çalışıyor: operatör IPv4'ü müşteriler arasında paylaştırsa bile telefon bu bilgisayara doğrudan ulaşabilir
 
 # pt: Ganho
 # tr: Kazanç
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Eksik sözler
 # tr: Açık, ama koleksiyon eksik
 t-c6530741 = Açık, ama koleksiyon eksik
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Windows'ta açık ama adres yok: bunu yönlendirici veya operatör sağlar
+t-80f08bd8 = Windows'ta açık ama adres yok: bunu yönlendirici veya operatör sağlar
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Açık, ama başlamadı (günlüğe bakın)
 t-051d5c16 = Açık, ama başlamadı (günlüğe bakın)
+
+# pt: Ligar IPv6
+# tr: IPv6'yı aç
+t-fb395fcd = IPv6'yı aç
 
 # pt: Ligar esta saída
 # tr: Bu çıktıyı aç

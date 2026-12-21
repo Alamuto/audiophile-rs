@@ -30,6 +30,10 @@ pub const ESPERA_CONEXAO: Duration = Duration::from_secs(30);
 pub const ESPERA_RESPOSTA: Duration = Duration::from_secs(60);
 /// Tempo para abrir um fluxo numa conexão aberta (sem crédito do PC = conexão morta que ainda não caiu).
 pub const ESPERA_FLUXO: Duration = Duration::from_secs(10);
+/// Sem nenhum pacote do PC por este tempo depois de trocar de rede, a conexão não seguiu.
+const MUDA: Duration = Duration::from_secs(4);
+/// ...e por este, se nem o relay religou.
+const RELAY_PRESO: Duration = Duration::from_secs(2);
 /// Tempo sem chegar um byte de um arquivo antes de desistir dele (o PC vivo mas parado: disco
 /// dormindo, unidade de rede caída). A próxima rodada retoma da parte.
 pub const ESPERA_BYTES: Duration = Duration::from_secs(60);
@@ -248,10 +252,10 @@ impl Cliente {
     /// Fecha o ponto iroh e abre outro com a mesma identidade. O app do celular fica dias aberto; um ponto
     /// com as portas, o relay ou a descoberta presos num estado ruim não se curava sozinho, e só reabrir o
     /// app resolvia. Chamado com `ligando` na mão.
-    async fn refazer_ponto(&self) {
+    async fn refazer_ponto(&self, espera: Duration) {
         let velho = self.ponto();
         // a mesma chave em dois pontos ao mesmo tempo confunde o relay: o velho sai antes
-        let _ = tokio::time::timeout(Duration::from_secs(5), velho.close()).await;
+        let _ = tokio::time::timeout(espera, tokio::spawn(async move { velho.close().await })).await;
         if self.encerrado.load(Relaxed) {
             return;
         }
@@ -386,17 +390,28 @@ impl Cliente {
         if !self.encerrado.load(Relaxed)
             && ((n > 0 && n.is_multiple_of(FALHAS_PARA_REFAZER)) || self.ponto().is_closed())
         {
-            self.refazer_ponto().await;
+            self.refazer_ponto(Duration::from_secs(5)).await;
         }
-        let ep = self.ponto();
+        let mut ep = self.ponto();
+        let mut preso = None;
         let r = loop {
             let mudou = self.mudou.notified();
+            let preso_em = preso.unwrap_or(pedi + self.espera * 10);
             tokio::select! {
                 r = tokio::time::timeout(self.espera, ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
                     .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))
                     .and_then(|r| r.map_err(sem_rede)),
                 // a rede mudou no meio: recomeça já, com o prazo inteiro
-                _ = mudou => continue,
+                // (sem conexão a perder, basta um segundo; e outra troca não adia o prazo)
+                _ = mudou => preso = preso.or(Some(std::time::Instant::now() + Duration::from_secs(1))),
+                // ...e o relay continua tentando pela rede velha (ver `largar_se_muda`)
+                _ = tokio::time::sleep_until(preso_em.into()) => {
+                    preso = None;
+                    if !ponto::ligado_a_um_relay(&ep) && !self.encerrado.load(Relaxed) {
+                        self.refazer_ponto(Duration::from_millis(500)).await;
+                        ep = self.ponto();
+                    }
+                }
             }
         };
         match r {
@@ -445,6 +460,40 @@ impl Cliente {
         self.tentou_direto.lock().unwrap().take();
         self.ponto().network_change().await;
         self.mudou.notify_waiters();
+        self.largar_se_muda().await;
+    }
+
+    /// Depois de trocar de rede a conexão costuma seguir sozinha no endereço novo. Quando não segue, ninguém avisa:
+    /// tudo ficava preso nela até vencer por silêncio (até 28 s medidos numa rede que oscila). Pergunta algo ao PC e,
+    /// se não chegar nem um pacote em `MUDA`, larga: quem estava esperando conecta de novo na hora.
+    async fn largar_se_muda(&self) {
+        let Some(c) = self.viva() else { return };
+        let antes = c.stats().udp_rx.datagrams;
+        let pergunta = async {
+            let (mut s, mut r) = c.open_bi().await.ok()?;
+            quadro::escrever(&mut s, &Chamada::agora(Operacao::Eu)).await.ok()?;
+            s.finish().ok()?;
+            quadro::ler::<Resposta>(&mut r).await.ok()
+        };
+        tokio::pin!(pergunta);
+        let muda = |c: &Connection| c.stats().udp_rx.datagrams == antes;
+        if tokio::time::timeout(RELAY_PRESO, &mut pergunta).await.is_ok() {
+            return;
+        }
+        let ep = self.ponto();
+        let refazer = muda(&c) && !ponto::ligado_a_um_relay(&ep);
+        if !refazer && (tokio::time::timeout(MUDA - RELAY_PRESO, &mut pergunta).await.is_ok() || !muda(&c)) {
+            return;
+        }
+        tracing::info!("a conexão não seguiu na rede nova: abrindo outra");
+        // quem conectar enquanto isso espera o ponto novo
+        let _g = refazer.then(|| self.ligando.try_lock().ok()).flatten();
+        c.close(0u32.into(), b"parada");
+        // o iroh começa a religar o relay assim que a rede velha some, ainda por ela, e o aviso da nova não interrompe:
+        // são até 10 s presos (ou uma espera de até 16 s entre tentativas). Um ponto novo religa na hora.
+        if _g.is_some() {
+            self.refazer_ponto(Duration::from_millis(500)).await;
+        }
     }
 
     /// "direto", "relay" ou "" (sem conexão).
@@ -458,7 +507,7 @@ impl Cliente {
     /// Manda uma chamada e espera a resposta.
     pub async fn chamar_inteira(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
         let tinha = self.viva().is_some();
-        match self.uma_vez(c).await {
+        let r = match self.uma_vez(c).await {
             // a conexão guardada morreu no meio (o fluxo abriu, mas a resposta não veio): de novo,
             // numa conexão nova. O PC não processa duas vezes o que tem `fila`; o resto é leitura
             // ou ação que o motor confere (cancelar um cancelado é conflito, não duplicata).
@@ -471,10 +520,13 @@ impl Cliente {
                 self.uma_vez(c).await
             }
             r => r,
-        }
+        };
+        r?.into()
     }
 
-    async fn uma_vez(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
+    /// `Err`: o canal falhou. O erro que o PC respondeu vem dentro da `Resposta`: a conexão está boa e fica (um "não
+    /// achei a pasta de prontos" passava por queda, e o celular reconectava sem parar).
+    async fn uma_vez(&self, c: &Chamada) -> Result<Resposta, ErroRemoto> {
         let (mut s, mut r) = self.fluxo().await?;
         quadro::escrever(&mut s, c).await.map_err(sem_rede)?;
         s.finish().map_err(sem_rede)?;
@@ -483,7 +535,7 @@ impl Cliente {
             .map_err(|_| sem_rede("o PC não respondeu"))?
             .map_err(sem_rede)?
             .ok_or_else(|| sem_rede("o PC fechou sem responder"))?;
-        resp.into()
+        Ok(resp)
     }
 
     pub async fn chamar(&self, op: Operacao) -> Result<Value, ErroRemoto> {

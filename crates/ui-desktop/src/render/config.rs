@@ -3614,6 +3614,60 @@ impl Casca {
             v,
             cx,
         );
+        use sync::ipv6::Estado as Ipv6;
+        let ipv6 = match &self.ipv6 {
+            Some((quando, e)) if quando.elapsed().as_secs() < 5 => e.clone(),
+            _ => {
+                let e = match self.motor.remoto() {
+                    Some(r) => r.servidor().ipv6(),
+                    None => sync::ipv6::estado_sem_canal(),
+                };
+                self.ipv6 = Some((Instant::now(), e.clone()));
+                e
+            }
+        };
+        let texto = match &ipv6 {
+            Ipv6::Funciona => {
+                tr!(
+                    "Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes"
+                )
+            }
+            Ipv6::DesligadoNaPlaca { .. } => {
+                tr!(
+                    "Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa"
+                )
+            }
+            Ipv6::DesligadoNoWindows => {
+                tr!("Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela")
+            }
+            Ipv6::SemEndereco => {
+                tr!("Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora")
+            }
+            Ipv6::NaoSei => tr!("Ainda não deu para conferir nesta rede"),
+        };
+        let ligar = match ipv6 {
+            Ipv6::DesligadoNaPlaca { guid } => {
+                let rotulo = if self.ipv6_ligando {
+                    tr!("Esperando o Windows…")
+                } else {
+                    tr!("Ligar IPv6")
+                };
+                Some(
+                    self.botao(
+                        "cfg_ipv6_ligar",
+                        Some("shield"),
+                        rotulo,
+                        false,
+                        v,
+                        cx,
+                        c(AcaoConfig::LigarIpv6(guid)),
+                    )
+                    .into_any_element(),
+                )
+            }
+            _ => None,
+        };
+        let ipv6 = self.linha_cfg("cfg_ipv6", "network", "IPv6", texto, ligar, None, v, cx);
         let ver = self
             .botao(
                 "cfg_relay_guia",
@@ -3664,7 +3718,7 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Fora de casa"),
-                linhas: vec![relay, guia_relay],
+                linhas: vec![ipv6, relay, guia_relay],
             },
             Bloco {
                 titulo: tr!("Baixado no celular"),

@@ -98,24 +98,27 @@ impl Hub for PcFalso {
                 }
                 Ok(json!({"ok": true}))
             }
-            Operacao::Conferir { arquivos } => match {
-                let mut c = self.confere.lock().unwrap();
-                if *c == Confere::CaiNoMeio {
-                    std::mem::replace(&mut *c, Confere::Cai)
-                } else {
-                    *c
+            Operacao::Conferir { arquivos } => {
+                let modo = {
+                    let mut c = self.confere.lock().unwrap();
+                    if *c == Confere::CaiNoMeio {
+                        std::mem::replace(&mut *c, Confere::Cai)
+                    } else {
+                        *c
+                    }
+                };
+                match modo {
+                    Confere::Disco | Confere::CaiNoMeio => {
+                        let tem: Vec<bool> = arquivos
+                            .iter()
+                            .map(|a| manifesto::hash_arquivo(&self.prontos.join(&a.caminho)).is_ok_and(|h| h == a.hash))
+                            .collect();
+                        Ok(json!({ "tem": tem }))
+                    }
+                    Confere::Antigo => Err(ErroRemoto::novo(codigos::PEDIDO_INVALIDO, "unknown variant")),
+                    Confere::Cai => Err(ErroRemoto::novo(codigos::INDISPONIVEL, "caiu")),
                 }
-            } {
-                Confere::Disco | Confere::CaiNoMeio => {
-                    let tem: Vec<bool> = arquivos
-                        .iter()
-                        .map(|a| manifesto::hash_arquivo(&self.prontos.join(&a.caminho)).is_ok_and(|h| h == a.hash))
-                        .collect();
-                    Ok(json!({ "tem": tem }))
-                }
-                Confere::Antigo => Err(ErroRemoto::novo(codigos::PEDIDO_INVALIDO, "unknown variant")),
-                Confere::Cai => Err(ErroRemoto::novo(codigos::INDISPONIVEL, "caiu")),
-            },
+            }
             _ => Err(ErroRemoto::novo(codigos::PROIBIDO, "x")),
         }
     }

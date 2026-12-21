@@ -1656,6 +1656,10 @@ t-35e4797a = חיסכון בנתונים
 # tr: בבית
 t-1b48b3ad = בבית
 
+# pt: Endereço em uso
+# tr: הכתובת בשימוש
+t-89938a42 = הכתובת בשימוש
+
 # pt: Espera até a última faixa começar
 # tr: המתן עד שהרצועה האחרונה תתחיל
 t-d75d443f = המתן עד שהרצועה האחרונה תתחיל
@@ -1704,6 +1708,18 @@ t-e3c57706 = בנתוני סלולר, המוזיקה מגיעה בקצב של ע
 # tr: Audiophile במחשב ישן מגרסה 2.0 ולא שולח את האוסף. עדכנו את התוכנה במחשב: עד אז, הכול עובד כמו קודם.
 t-aa31648a = Audiophile במחשב ישן מגרסה 2.0 ולא שולח את האוסף. עדכנו את התוכנה במחשב: עד אז, הכול עובד כמו קודם.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 כבוי ב-Windows של המחשב. שם, פתחו הגדרות › מכשירים ובחרו הפעלת IPv6: זה עוזר לחיבור הישיר.
+t-b8e593a2 = IPv6 כבוי ב-Windows של המחשב. שם, פתחו הגדרות › מכשירים ובחרו הפעלת IPv6: זה עוזר לחיבור הישיר.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 כבוי בכל Windows במחשב. כשהוא פועל, הוא עוזר לחיבור הישיר.
+t-c9014dc0 = IPv6 כבוי בכל Windows במחשב. כשהוא פועל, הוא עוזר לחיבור הישיר.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: למחשב אין IPv6: הנתב או הספק נותנים אותו. איתו החיבור הישיר קל יותר.
+t-07d4802e = למחשב אין IPv6: הנתב או הספק נותנים אותו. איתו החיבור הישיר קל יותר.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: המחשב לא מאפשר לטלפון הזה להאזין לאוסף. במחשב, פתחו התקנים והפעילו "האזנה" עבורו.
 t-b36a1bcf = המחשב לא מאפשר לטלפון הזה להאזין לאוסף. במחשב, פתחו התקנים והפעילו "האזנה" עבורו.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = המחשב לא מאפשר לטלפון הזה להאזין לאו�
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: המחשב חייב להיות דלוק, מחובר לאינטרנט ו-Audiophile פתוח.
 t-ec646a67 = המחשב חייב להיות דלוק, מחובר לאינטרנט ו-Audiophile פתוח.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: למחשב יש IPv6, אבל לרשת של הטלפון הזה אין. ברשת אחרת החיבור הישיר עשוי לעבוד.
+t-8e7f7646 = למחשב יש IPv6, אבל לרשת של הטלפון הזה אין. ברשת אחרת החיבור הישיר עשוי לעבוד.
 
 # pt: O arquivo do PC, sem mexer
 # tr: הקובץ במחשב, ללא שינוי
@@ -5112,6 +5132,10 @@ t-861a66a3 = לא ניתן להפעיל מחדש את האפליקציה: { $e }
 # tr: Windows לא מאפשר כתיבה לתיקייה הזאת: אפשר להאזין למה שיש בה, אבל מה שתוריד לא יגיע. עדיף לבחור אחרת.
 t-d0b93886 = Windows לא מאפשר כתיבה לתיקייה הזאת: אפשר להאזין למה שיש בה, אבל מה שתוריד לא יגיע. עדיף לבחור אחרת.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows לא הפעיל את IPv6
+t-3d1f28ba = Windows לא הפעיל את IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: הכתובת חייבת להתחיל ב-https://
 t-482c0ec8 = הכתובת חייבת להתחיל ב-https://
@@ -7613,6 +7637,10 @@ t-68170255 = כעת: { $nome_atual } · תקף כשלעטיפה אין צבע א
 # tr: גבוהים
 t-0b909272 = גבוהים
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: עדיין לא ניתן לבדוק ברשת הזו
+t-61074fb8 = עדיין לא ניתן לבדוק ברשת הזו
+
 # pt: Ainda não procurou nesta sessão
 # tr: עדיין לא נבדק בהפעלה הזו
 t-2c9de66c = עדיין לא נבדק בהפעלה הזו
@@ -7953,6 +7981,14 @@ t-76ce2857 = בטל
 # tr: ביטול האחרון
 t-8b59f4ba = ביטול האחרון
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: כבוי בכל Windows בגלל הגדרת מערכת. האפליקציה לא משנה אותה
+t-041dbb55 = כבוי בכל Windows בגלל הגדרת מערכת. האפליקציה לא משנה אותה
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: כבוי ב-Windows בכרטיס הרשת הזה. כשהוא פועל, הוא עוזר לטלפון להגיע ישירות למחשב, עם צליל טוב יותר מחוץ לבית
+t-15a7dad7 = כבוי ב-Windows בכרטיס הרשת הזה. כשהוא פועל, הוא עוזר לטלפון להגיע ישירות למחשב, עם צליל טוב יותר מחוץ לבית
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: כבוי, רק מכשירים שכבר מצומדים מתחברים
 t-1744711a = כבוי, רק מכשירים שכבר מצומדים מתחברים
@@ -8041,6 +8077,10 @@ t-4dd33749 = הסתרת רצועות כפולות
 # tr: מקום להמרות
 t-e388d2bb = מקום להמרות
 
+# pt: Esperando o Windows…
+# tr: ממתין ל-Windows…
+t-b89d29ce = ממתין ל-Windows…
+
 # pt: Estatísticas do PC
 # tr: סטטיסטיקות המחשב
 t-04187dbb = סטטיסטיקות המחשב
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = פועלים גם כשהאפליקציה ברקע
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: פועלים גם כשהאפליקציה ברקע · חלקם כבר בשימוש של תוכנה אחרת
 t-403a87a9 = פועלים גם כשהאפליקציה ברקע · חלקם כבר בשימוש של תוכנה אחרת
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: פועל: הטלפון יכול להגיע ישירות למחשב הזה, גם כשהספק מחלק את ה-IPv4 בין לקוחות
+t-3dd80ca9 = פועל: הטלפון יכול להגיע ישירות למחשב הזה, גם כשהספק מחלק את ה-IPv4 בין לקוחות
 
 # pt: Ganho
 # tr: הגבר
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = מילים חסרות
 # tr: פעיל, אבל האוסף חסר
 t-c6530741 = פעיל, אבל האוסף חסר
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: פועל ב-Windows, אבל בלי כתובת: הנתב או הספק נותנים אותה
+t-80f08bd8 = פועל ב-Windows, אבל בלי כתובת: הנתב או הספק נותנים אותה
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: פעיל, אבל לא עלה (ראו את היומן)
 t-051d5c16 = פעיל, אבל לא עלה (ראו את היומן)
+
+# pt: Ligar IPv6
+# tr: הפעלת IPv6
+t-fb395fcd = הפעלת IPv6
 
 # pt: Ligar esta saída
 # tr: הפעל את הפלט הזה

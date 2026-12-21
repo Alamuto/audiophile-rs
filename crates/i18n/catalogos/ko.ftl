@@ -1656,6 +1656,10 @@ t-35e4797a = 데이터 절약
 # tr: 집
 t-1b48b3ad = 집
 
+# pt: Endereço em uso
+# tr: 사용 중인 주소
+t-89938a42 = 사용 중인 주소
+
 # pt: Espera até a última faixa começar
 # tr: 마지막 곡이 시작될 때까지 기다림
 t-d75d443f = 마지막 곡이 시작될 때까지 기다림
@@ -1704,6 +1708,18 @@ t-e3c57706 = 모바일 데이터에서는 음악이 최대 96 kbps로 전송됩�
 # tr: PC의 Audiophile이 2.0 이전 버전이라 컬렉션을 보내지 않습니다. PC에서 앱을 업데이트하세요. 그 전까지는 모든 것이 전과 같이 작동합니다.
 t-aa31648a = PC의 Audiophile이 2.0 이전 버전이라 컬렉션을 보내지 않습니다. PC에서 앱을 업데이트하세요. 그 전까지는 모든 것이 전과 같이 작동합니다.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: PC의 Windows에서 IPv6가 꺼져 있습니다. PC에서 설정 › 기기를 열고 IPv6 켜기를 선택하세요. 직접 연결에 도움이 됩니다.
+t-b8e593a2 = PC의 Windows에서 IPv6가 꺼져 있습니다. PC에서 설정 › 기기를 열고 IPv6 켜기를 선택하세요. 직접 연결에 도움이 됩니다.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: PC의 Windows 전체에서 IPv6가 꺼져 있습니다. 켜면 직접 연결에 도움이 됩니다.
+t-c9014dc0 = PC의 Windows 전체에서 IPv6가 꺼져 있습니다. 켜면 직접 연결에 도움이 됩니다.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: PC에 IPv6가 없습니다. 공유기나 통신사가 제공합니다. 있으면 직접 연결이 더 쉬워집니다.
+t-07d4802e = PC에 IPv6가 없습니다. 공유기나 통신사가 제공합니다. 있으면 직접 연결이 더 쉬워집니다.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC에서 이 휴대폰의 컬렉션 듣기를 허용하지 않았습니다. PC에서 기기를 열고 이 휴대폰의 "듣기"를 켜세요.
 t-b36a1bcf = PC에서 이 휴대폰의 컬렉션 듣기를 허용하지 않았습니다. PC에서 기기를 열고 이 휴대폰의 "듣기"를 켜세요.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC에서 이 휴대폰의 컬렉션 듣기를 허용하지 않았�
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC가 켜져 있고 인터넷에 연결되어 있으며 Audiophile이 열려 있어야 합니다.
 t-ec646a67 = PC가 켜져 있고 인터넷에 연결되어 있으며 Audiophile이 열려 있어야 합니다.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: PC에는 IPv6가 있지만 이 휴대폰의 네트워크에는 없습니다. 다른 네트워크에서는 직접 연결될 수 있습니다.
+t-8e7f7646 = PC에는 IPv6가 있지만 이 휴대폰의 네트워크에는 없습니다. 다른 네트워크에서는 직접 연결될 수 있습니다.
 
 # pt: O arquivo do PC, sem mexer
 # tr: PC의 파일 (변경 없음)
@@ -5112,6 +5132,10 @@ t-861a66a3 = 앱을 다시 시작하지 못했어요: { $e }
 # tr: Windows가 이 폴더에 쓰기를 허용하지 않아요. 안에 있는 것은 들을 수 있지만, 내려받은 파일은 도착하지 않아요. 다른 폴더를 골라 주세요.
 t-d0b93886 = Windows가 이 폴더에 쓰기를 허용하지 않아요. 안에 있는 것은 들을 수 있지만, 내려받은 파일은 도착하지 않아요. 다른 폴더를 골라 주세요.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows가 IPv6를 켜지 않았습니다
+t-3d1f28ba = Windows가 IPv6를 켜지 않았습니다
+
 # pt: O endereço precisa começar com https://
 # tr: 주소는 https://로 시작해야 해요
 t-482c0ec8 = 주소는 https://로 시작해야 해요
@@ -7613,6 +7637,10 @@ t-68170255 = 현재: { $nome_atual } · 커버에 색이 없거나 커버 색상
 # tr: 고음
 t-0b909272 = 고음
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: 이 네트워크에서는 아직 확인하지 못했습니다
+t-61074fb8 = 이 네트워크에서는 아직 확인하지 못했습니다
+
 # pt: Ainda não procurou nesta sessão
 # tr: 이번 세션에서는 아직 확인하지 않았어요
 t-2c9de66c = 이번 세션에서는 아직 확인하지 않았어요
@@ -7953,6 +7981,14 @@ t-76ce2857 = 실행 취소
 # tr: 마지막 작업 취소
 t-8b59f4ba = 마지막 작업 취소
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: 시스템 설정으로 Windows 전체에서 꺼져 있습니다. 앱은 이 설정을 바꾸지 않습니다
+t-041dbb55 = 시스템 설정으로 Windows 전체에서 꺼져 있습니다. 앱은 이 설정을 바꾸지 않습니다
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: 이 네트워크 어댑터의 Windows IPv6가 꺼져 있습니다. 켜면 휴대폰이 PC에 직접 연결되기 쉬워지고 밖에서 음질이 좋아집니다
+t-15a7dad7 = 이 네트워크 어댑터의 Windows IPv6가 꺼져 있습니다. 켜면 휴대폰이 PC에 직접 연결되기 쉬워지고 밖에서 음질이 좋아집니다
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: 꺼 두면 이미 페어링된 기기만 연결돼요
 t-1744711a = 꺼 두면 이미 페어링된 기기만 연결돼요
@@ -8041,6 +8077,10 @@ t-4dd33749 = 중복된 곡 숨기기
 # tr: 변환 작업 공간
 t-e388d2bb = 변환 작업 공간
 
+# pt: Esperando o Windows…
+# tr: Windows 기다리는 중…
+t-b89d29ce = Windows 기다리는 중…
+
 # pt: Estatísticas do PC
 # tr: PC 통계
 t-04187dbb = PC 통계
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = 앱이 백그라운드에 있어도 작동해요
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: 앱이 백그라운드에 있어도 작동해요 · 일부는 이미 다른 프로그램에서 사용 중이에요
 t-403a87a9 = 앱이 백그라운드에 있어도 작동해요 · 일부는 이미 다른 프로그램에서 사용 중이에요
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: 작동 중: 통신사가 IPv4를 여러 고객과 공유해도 휴대폰이 이 PC에 직접 연결할 수 있습니다
+t-3dd80ca9 = 작동 중: 통신사가 IPv4를 여러 고객과 공유해도 휴대폰이 이 PC에 직접 연결할 수 있습니다
 
 # pt: Ganho
 # tr: 게인
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = 없는 가사
 # tr: 켜져 있지만 컬렉션이 없어요
 t-c6530741 = 켜져 있지만 컬렉션이 없어요
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Windows에서 켜져 있지만 주소가 없습니다. 공유기나 통신사가 제공합니다
+t-80f08bd8 = Windows에서 켜져 있지만 주소가 없습니다. 공유기나 통신사가 제공합니다
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: 켜져 있지만 시작되지 않았어요 (로그를 확인하세요)
 t-051d5c16 = 켜져 있지만 시작되지 않았어요 (로그를 확인하세요)
+
+# pt: Ligar IPv6
+# tr: IPv6 켜기
+t-fb395fcd = IPv6 켜기
 
 # pt: Ligar esta saída
 # tr: 이 출력 켜기

@@ -743,6 +743,10 @@ pub struct Casca {
     pub volta_armada: Option<PathBuf>,
     /// Quanto o cache das conversões ocupava, e quando foi lido (a tela não relê a pasta a cada quadro).
     pub cache_ouvir: Option<(Instant, u64)>,
+    /// O IPv6 deste PC, e quando foi visto.
+    pub ipv6: Option<(Instant, sync::ipv6::Estado)>,
+    /// O pedido de administrador para ligar o IPv6 está aberto.
+    pub ipv6_ligando: bool,
     // R3.6: Soulseek
     pub slsk: crate::slsk_ui::Slsk,
     pub social: crate::social_ui::Social,
@@ -1163,6 +1167,8 @@ impl Casca {
             avisar_atalhos: false,
             volta_armada: None,
             cache_ouvir: None,
+            ipv6: None,
+            ipv6_ligando: false,
             slsk,
             social,
             esteira,

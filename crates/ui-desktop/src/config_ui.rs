@@ -648,6 +648,8 @@ pub enum AcaoConfig {
     /// Espaço do cache das conversões para o celular (GB).
     CacheDoStreaming(u32),
     EsvaziarCacheDoStreaming,
+    /// Liga o IPv6 na placa da internet (o GUID dela), com o pedido de administrador do Windows.
+    LigarIpv6(String),
     /// Voltar o banco a uma cópia (R11): o primeiro clique arma, o segundo fecha o app e volta.
     VoltarCopia(PathBuf),
     /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
@@ -1198,6 +1200,39 @@ impl Casca {
             AcaoConfig::CacheDoStreaming(n) => {
                 let n = *n;
                 let _ = self.motor.mudar_config(|c| c.streaming.cache_gb = n);
+            }
+            AcaoConfig::LigarIpv6(guid) => {
+                if std::mem::replace(&mut self.ipv6_ligando, true) {
+                    return;
+                }
+                let guid = guid.clone();
+                cx.spawn(async move |este, cx| {
+                    let r = cx
+                        .background_executor()
+                        .spawn(async move { sync::ipv6::ligar(&guid) })
+                        .await;
+                    let _ = este.update(cx, |a, cx| {
+                        a.ipv6_ligando = false;
+                        a.ipv6 = None;
+                        match r {
+                            sync::ipv6::Ligar::Feito => a.tocar_som(Som::Chegou),
+                            sync::ipv6::Ligar::Recusado => {}
+                            sync::ipv6::Ligar::Falhou => a.avisar(tr!("O Windows não ligou o IPv6"), true),
+                        }
+                        cx.notify();
+                    });
+                    // o roteador leva uns segundos para dar o endereço
+                    if r == sync::ipv6::Ligar::Feito {
+                        for _ in 0..15 {
+                            cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
+                            let _ = este.update(cx, |a, cx| {
+                                a.ipv6 = None;
+                                cx.notify();
+                            });
+                        }
+                    }
+                })
+                .detach();
             }
             AcaoConfig::EsvaziarCacheDoStreaming => {
                 self.motor.esvaziar_cache_de_ouvir();

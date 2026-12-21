@@ -1656,6 +1656,10 @@ t-35e4797a = Экономия трафика
 # tr: Дома
 t-1b48b3ad = Дома
 
+# pt: Endereço em uso
+# tr: Используемый адрес
+t-89938a42 = Используемый адрес
+
 # pt: Espera até a última faixa começar
 # tr: Ждать, пока начнётся последний трек
 t-d75d443f = Ждать, пока начнётся последний трек
@@ -1704,6 +1708,18 @@ t-e3c57706 = По мобильной сети музыка идёт до 96 kbps
 # tr: Audiophile на PC старше 2.0 и не отправляет коллекцию. Обновите приложение на PC: до тех пор всё работает как раньше.
 t-aa31648a = Audiophile на PC старше 2.0 и не отправляет коллекцию. Обновите приложение на PC: до тех пор всё работает как раньше.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 отключён в Windows на ПК. Откройте там Настройки › Устройства и выберите «Включить IPv6»: это помогает прямому соединению.
+t-b8e593a2 = IPv6 отключён в Windows на ПК. Откройте там Настройки › Устройства и выберите «Включить IPv6»: это помогает прямому соединению.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 отключён во всей Windows на ПК. Если включить, он помогает прямому соединению.
+t-c9014dc0 = IPv6 отключён во всей Windows на ПК. Если включить, он помогает прямому соединению.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: У ПК нет IPv6: его даёт роутер или оператор. С ним прямое соединение установить проще.
+t-07d4802e = У ПК нет IPv6: его даёт роутер или оператор. С ним прямое соединение установить проще.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC не позволяет этому телефону слушать коллекцию. На PC откройте Устройства и включите «Слушать» для него.
 t-b36a1bcf = PC не позволяет этому телефону слушать коллекцию. На PC откройте Устройства и включите «Слушать» для него.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC не позволяет этому телефону слушат
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC должен быть включён, подключён к интернету и с открытым Audiophile.
 t-ec646a67 = PC должен быть включён, подключён к интернету и с открытым Audiophile.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: У ПК есть IPv6, а у сети этого телефона нет. В другой сети прямое соединение может заработать.
+t-8e7f7646 = У ПК есть IPv6, а у сети этого телефона нет. В другой сети прямое соединение может заработать.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Файл с PC, без изменений
@@ -5112,6 +5132,10 @@ t-861a66a3 = Не удалось перезапустить приложение
 # tr: Windows не разрешает запись в эту папку: слушать то, что в ней есть, можно, но скачанное не придёт. Выбери другую.
 t-d0b93886 = Windows не разрешает запись в эту папку: слушать то, что в ней есть, можно, но скачанное не придёт. Выбери другую.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows не включила IPv6
+t-3d1f28ba = Windows не включила IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: Адрес должен начинаться с https://
 t-482c0ec8 = Адрес должен начинаться с https://
@@ -7613,6 +7637,10 @@ t-68170255 = Сейчас: { $nome_atual } · применяется, когда
 # tr: Высокие
 t-0b909272 = Высокие
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Пока не удалось проверить в этой сети
+t-61074fb8 = Пока не удалось проверить в этой сети
+
 # pt: Ainda não procurou nesta sessão
 # tr: В этом сеансе ещё не искали
 t-2c9de66c = В этом сеансе ещё не искали
@@ -7953,6 +7981,14 @@ t-76ce2857 = Отменить
 # tr: Отменить последнее
 t-8b59f4ba = Отменить последнее
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Отключён во всей Windows системной настройкой. Приложение её не меняет
+t-041dbb55 = Отключён во всей Windows системной настройкой. Приложение её не меняет
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Отключён в Windows на этом сетевом адаптере. Если включить, он поможет телефону подключаться к ПК напрямую, с лучшим звуком вне дома
+t-15a7dad7 = Отключён в Windows на этом сетевом адаптере. Если включить, он поможет телефону подключаться к ПК напрямую, с лучшим звуком вне дома
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Выключено — подключаются только уже связанные устройства
 t-1744711a = Выключено — подключаются только уже связанные устройства
@@ -8041,6 +8077,10 @@ t-4dd33749 = Скрывать повторяющиеся треки
 # tr: Место для конвертаций
 t-e388d2bb = Место для конвертаций
 
+# pt: Esperando o Windows…
+# tr: Ожидание Windows…
+t-b89d29ce = Ожидание Windows…
+
 # pt: Estatísticas do PC
 # tr: Статистика ПК
 t-04187dbb = Статистика ПК
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Работают даже при приложении в фоне
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Работают даже при приложении в фоне · некоторые уже используются другой программой
 t-403a87a9 = Работают даже при приложении в фоне · некоторые уже используются другой программой
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Работает: телефон может подключаться к этому ПК напрямую, даже когда оператор делит IPv4 между клиентами
+t-3dd80ca9 = Работает: телефон может подключаться к этому ПК напрямую, даже когда оператор делит IPv4 между клиентами
 
 # pt: Ganho
 # tr: Усиление
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Недостающие тексты
 # tr: Включено, но коллекции нет
 t-c6530741 = Включено, но коллекции нет
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Включён в Windows, но без адреса: его даёт роутер или оператор
+t-80f08bd8 = Включён в Windows, но без адреса: его даёт роутер или оператор
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Включено, но не запустилось (см. журнал)
 t-051d5c16 = Включено, но не запустилось (см. журнал)
+
+# pt: Ligar IPv6
+# tr: Включить IPv6
+t-fb395fcd = Включить IPv6
 
 # pt: Ligar esta saída
 # tr: Включить этот вывод

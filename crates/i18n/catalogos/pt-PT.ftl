@@ -1656,6 +1656,10 @@ t-35e4797a = Poupança de dados
 # tr: Em casa
 t-1b48b3ad = Em casa
 
+# pt: Endereço em uso
+# tr: Endereço em uso
+t-89938a42 = Endereço em uso
+
 # pt: Espera até a última faixa começar
 # tr: Aguardar até a última faixa começar
 t-d75d443f = Aguardar até a última faixa começar
@@ -1704,6 +1708,18 @@ t-e3c57706 = Nos dados móveis, a música chega até 96 kbps
 # tr: O Audiophile do PC é anterior à 2.0 e não envia a coleção. Atualize a aplicação no PC: até lá, tudo continua como antes.
 t-aa31648a = O Audiophile do PC é anterior à 2.0 e não envia a coleção. Atualize a aplicação no PC: até lá, tudo continua como antes.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: O IPv6 está desligado no Windows do PC. Aí, abra Definições › Dispositivos e escolha Ligar IPv6: ajuda a ligação direta.
+t-b8e593a2 = O IPv6 está desligado no Windows do PC. Aí, abra Definições › Dispositivos e escolha Ligar IPv6: ajuda a ligação direta.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: O IPv6 está desligado em todo o Windows do PC. Ligado, ajuda a ligação direta.
+t-c9014dc0 = O IPv6 está desligado em todo o Windows do PC. Ligado, ajuda a ligação direta.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: O PC não tem IPv6: quem o dá é o router ou a operadora. Com ele, a ligação direta é mais fácil.
+t-07d4802e = O PC não tem IPv6: quem o dá é o router ou a operadora. Com ele, a ligação direta é mais fácil.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: O PC não deixa este telemóvel ouvir a coleção. No PC, abra Dispositivos e ative "Ouvir" para ele.
 t-b36a1bcf = O PC não deixa este telemóvel ouvir a coleção. No PC, abra Dispositivos e ative "Ouvir" para ele.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = O PC não deixa este telemóvel ouvir a coleção. No PC, abra Disp
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: O PC tem de estar ligado, com internet e com o Audiophile aberto.
 t-ec646a67 = O PC tem de estar ligado, com internet e com o Audiophile aberto.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: O PC tem IPv6, mas a rede deste telemóvel não. Noutra rede, a ligação direta pode funcionar.
+t-8e7f7646 = O PC tem IPv6, mas a rede deste telemóvel não. Noutra rede, a ligação direta pode funcionar.
 
 # pt: O arquivo do PC, sem mexer
 # tr: O ficheiro do PC, sem mexer
@@ -5112,6 +5132,10 @@ t-861a66a3 = Não foi possível reiniciar a app: { $e }
 # tr: O Windows não permite gravar nesta pasta: consegues ouvir o que lá está, mas o que transferires não vai chegar. Escolhe outra.
 t-d0b93886 = O Windows não permite gravar nesta pasta: consegues ouvir o que lá está, mas o que transferires não vai chegar. Escolhe outra.
 
+# pt: O Windows não ligou o IPv6
+# tr: O Windows não ligou o IPv6
+t-3d1f28ba = O Windows não ligou o IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: O endereço tem de começar por https://
 t-482c0ec8 = O endereço tem de começar por https://
@@ -7613,6 +7637,10 @@ t-68170255 = Agora: { $nome_atual } · aplica-se quando a capa não tem cor ou a
 # tr: Agudos
 t-0b909272 = Agudos
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Ainda não foi possível verificar nesta rede
+t-61074fb8 = Ainda não foi possível verificar nesta rede
+
 # pt: Ainda não procurou nesta sessão
 # tr: Ainda não pesquisou nesta sessão
 t-2c9de66c = Ainda não pesquisou nesta sessão
@@ -7953,6 +7981,14 @@ t-76ce2857 = Anular
 # tr: Anular o último
 t-8b59f4ba = Anular o último
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Desligado em todo o Windows por uma definição do sistema. A app não a altera
+t-041dbb55 = Desligado em todo o Windows por uma definição do sistema. A app não a altera
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Desligado no Windows nesta placa de rede. Ligado, ajuda o telemóvel a chegar diretamente ao PC, com melhor som fora de casa
+t-15a7dad7 = Desligado no Windows nesta placa de rede. Ligado, ajuda o telemóvel a chegar diretamente ao PC, com melhor som fora de casa
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Desativado, só os dispositivos já emparelhados se ligam
 t-1744711a = Desativado, só os dispositivos já emparelhados se ligam
@@ -8041,6 +8077,10 @@ t-4dd33749 = Ocultar faixas repetidas
 # tr: Espaço das conversões
 t-e388d2bb = Espaço das conversões
 
+# pt: Esperando o Windows…
+# tr: À espera do Windows…
+t-b89d29ce = À espera do Windows…
+
 # pt: Estatísticas do PC
 # tr: Estatísticas do PC
 t-04187dbb = Estatísticas do PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Funcionam mesmo com a app em segundo plano
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Funcionam mesmo com a app em segundo plano · alguns já são usados por outro programa
 t-403a87a9 = Funcionam mesmo com a app em segundo plano · alguns já são usados por outro programa
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: A funcionar: o telemóvel pode chegar diretamente a este PC, mesmo quando a operadora partilha o IPv4 entre clientes
+t-3dd80ca9 = A funcionar: o telemóvel pode chegar diretamente a este PC, mesmo quando a operadora partilha o IPv4 entre clientes
 
 # pt: Ganho
 # tr: Ganho
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Letras em falta
 # tr: Ativada, mas falta a coleção
 t-c6530741 = Ativada, mas falta a coleção
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Ligado no Windows, mas sem endereço: quem o dá é o router ou a operadora
+t-80f08bd8 = Ligado no Windows, mas sem endereço: quem o dá é o router ou a operadora
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Ativada, mas não arrancou (veja o registo)
 t-051d5c16 = Ativada, mas não arrancou (veja o registo)
+
+# pt: Ligar IPv6
+# tr: Ligar IPv6
+t-fb395fcd = Ligar IPv6
 
 # pt: Ligar esta saída
 # tr: Ligar esta saída

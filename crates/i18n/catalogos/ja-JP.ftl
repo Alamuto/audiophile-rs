@@ -1656,6 +1656,10 @@ t-35e4797a = データセーバー
 # tr: 自宅
 t-1b48b3ad = 自宅
 
+# pt: Endereço em uso
+# tr: 使用中のアドレス
+t-89938a42 = 使用中のアドレス
+
 # pt: Espera até a última faixa começar
 # tr: 最後の曲が始まるまで待つ
 t-d75d443f = 最後の曲が始まるまで待つ
@@ -1704,6 +1708,18 @@ t-e3c57706 = モバイルデータでは、音楽は最大96 kbpsで届きます
 # tr: PCのAudiophileは2.0より前のバージョンのため、コレクションを送信しません。PCのアプリを更新してください。それまでは従来どおり動作します。
 t-aa31648a = PCのAudiophileは2.0より前のバージョンのため、コレクションを送信しません。PCのアプリを更新してください。それまでは従来どおり動作します。
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: PCのWindowsでIPv6がオフです。PCで「設定 › デバイス」を開き「IPv6をオンにする」を選ぶと、直接接続しやすくなります。
+t-b8e593a2 = PCのWindowsでIPv6がオフです。PCで「設定 › デバイス」を開き「IPv6をオンにする」を選ぶと、直接接続しやすくなります。
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: PCのWindows全体でIPv6がオフです。オンにすると直接接続しやすくなります。
+t-c9014dc0 = PCのWindows全体でIPv6がオフです。オンにすると直接接続しやすくなります。
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: PCにIPv6がありません。ルーターか回線事業者が割り当てます。あると直接接続しやすくなります。
+t-07d4802e = PCにIPv6がありません。ルーターか回線事業者が割り当てます。あると直接接続しやすくなります。
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PCがこのスマホにコレクションを聴くことを許可していません。PCで「デバイス」を開き、このスマホの「聴く」をオンにしてください。
 t-b36a1bcf = PCがこのスマホにコレクションを聴くことを許可していません。PCで「デバイス」を開き、このスマホの「聴く」をオンにしてください。
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PCがこのスマホにコレクションを聴くことを許可�
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PCの電源が入っていて、インターネットに接続され、Audiophileが開いている必要があります。
 t-ec646a67 = PCの電源が入っていて、インターネットに接続され、Audiophileが開いている必要があります。
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: PCにはIPv6がありますが、このスマホのネットワークにはありません。別のネットワークなら直接つながる場合があります。
+t-8e7f7646 = PCにはIPv6がありますが、このスマホのネットワークにはありません。別のネットワークなら直接つながる場合があります。
 
 # pt: O arquivo do PC, sem mexer
 # tr: PCのファイル（変更なし）
@@ -5112,6 +5132,10 @@ t-861a66a3 = アプリを再起動できませんでした: { $e }
 # tr: Windows がこのフォルダーへの書き込みを許可していません。中身は聴けますが、ダウンロードしたものは届きません。別のフォルダーを選んでください。
 t-d0b93886 = Windows がこのフォルダーへの書き込みを許可していません。中身は聴けますが、ダウンロードしたものは届きません。別のフォルダーを選んでください。
 
+# pt: O Windows não ligou o IPv6
+# tr: WindowsがIPv6をオンにしませんでした
+t-3d1f28ba = WindowsがIPv6をオンにしませんでした
+
 # pt: O endereço precisa começar com https://
 # tr: アドレスはhttps://で始まる必要があります
 t-482c0ec8 = アドレスはhttps://で始まる必要があります
@@ -7613,6 +7637,10 @@ t-68170255 = 現在: { $nome_atual } · ジャケットに色がない場合、�
 # tr: 高音
 t-0b909272 = 高音
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: このネットワークではまだ確認できません
+t-61074fb8 = このネットワークではまだ確認できません
+
 # pt: Ainda não procurou nesta sessão
 # tr: このセッションではまだ確認していません
 t-2c9de66c = このセッションではまだ確認していません
@@ -7953,6 +7981,14 @@ t-76ce2857 = 元に戻す
 # tr: 直前の操作を元に戻す
 t-8b59f4ba = 直前の操作を元に戻す
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: システム設定によりWindows全体でオフです。アプリはこの設定を変更しません
+t-041dbb55 = システム設定によりWindows全体でオフです。アプリはこの設定を変更しません
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: このネットワークアダプターではWindowsのIPv6がオフです。オンにするとスマホがPCに直接つながりやすくなり、外出先の音質が上がります
+t-15a7dad7 = このネットワークアダプターではWindowsのIPv6がオフです。オンにするとスマホがPCに直接つながりやすくなり、外出先の音質が上がります
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: オフの場合、ペアリング済みのデバイスだけが接続できます
 t-1744711a = オフの場合、ペアリング済みのデバイスだけが接続できます
@@ -8041,6 +8077,10 @@ t-4dd33749 = 重複した曲を非表示
 # tr: 変換用の空き容量
 t-e388d2bb = 変換用の空き容量
 
+# pt: Esperando o Windows…
+# tr: Windowsを待っています…
+t-b89d29ce = Windowsを待っています…
+
 # pt: Estatísticas do PC
 # tr: PCの統計
 t-04187dbb = PCの統計
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = アプリがバックグラウンドでも動作します
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: アプリがバックグラウンドでも動作します · 一部はすでに別のプログラムで使われています
 t-403a87a9 = アプリがバックグラウンドでも動作します · 一部はすでに別のプログラムで使われています
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: 動作中：事業者がIPv4を利用者間で共有していても、スマホはこのPCに直接つながります
+t-3dd80ca9 = 動作中：事業者がIPv4を利用者間で共有していても、スマホはこのPCに直接つながります
 
 # pt: Ganho
 # tr: ゲイン
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = 不足している歌詞
 # tr: オンですが、コレクションがありません
 t-c6530741 = オンですが、コレクションがありません
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Windowsではオンですが、アドレスがありません。ルーターか回線事業者が割り当てます
+t-80f08bd8 = Windowsではオンですが、アドレスがありません。ルーターか回線事業者が割り当てます
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: オンですが、起動しませんでした(ログを確認してください)
 t-051d5c16 = オンですが、起動しませんでした(ログを確認してください)
+
+# pt: Ligar IPv6
+# tr: IPv6をオンにする
+t-fb395fcd = IPv6をオンにする
 
 # pt: Ligar esta saída
 # tr: この出力をオンにする

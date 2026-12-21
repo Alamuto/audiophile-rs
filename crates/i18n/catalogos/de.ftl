@@ -1656,6 +1656,10 @@ t-35e4797a = Datensparmodus
 # tr: Zuhause
 t-1b48b3ad = Zuhause
 
+# pt: Endereço em uso
+# tr: Verwendete Adresse
+t-89938a42 = Verwendete Adresse
+
 # pt: Espera até a última faixa começar
 # tr: Warten, bis der letzte Titel begonnen hat
 t-d75d443f = Warten, bis der letzte Titel begonnen hat
@@ -1704,6 +1708,18 @@ t-e3c57706 = Im Mobilfunknetz kommt die Musik mit bis zu 96 kbps
 # tr: Der Audiophile auf dem PC ist älter als 2.0 und schickt die Sammlung nicht. Aktualisiere das Programm auf dem PC: bis dahin bleibt alles wie vorher.
 t-aa31648a = Der Audiophile auf dem PC ist älter als 2.0 und schickt die Sammlung nicht. Aktualisiere das Programm auf dem PC: bis dahin bleibt alles wie vorher.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 ist im Windows des PCs ausgeschaltet. Öffne dort Einstellungen › Geräte und wähle „IPv6 einschalten“: Das hilft der direkten Verbindung.
+t-b8e593a2 = IPv6 ist im Windows des PCs ausgeschaltet. Öffne dort Einstellungen › Geräte und wähle „IPv6 einschalten“: Das hilft der direkten Verbindung.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 ist auf dem PC im gesamten Windows ausgeschaltet. Eingeschaltet hilft es der direkten Verbindung.
+t-c9014dc0 = IPv6 ist auf dem PC im gesamten Windows ausgeschaltet. Eingeschaltet hilft es der direkten Verbindung.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: Der PC hat kein IPv6: Das liefert der Router oder der Anbieter. Damit klappt die direkte Verbindung leichter.
+t-07d4802e = Der PC hat kein IPv6: Das liefert der Router oder der Anbieter. Damit klappt die direkte Verbindung leichter.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: Der PC erlaubt diesem Handy nicht, die Sammlung anzuhören. Öffne am PC „Geräte“ und aktiviere „Anhören“ für das Handy.
 t-b36a1bcf = Der PC erlaubt diesem Handy nicht, die Sammlung anzuhören. Öffne am PC „Geräte“ und aktiviere „Anhören“ für das Handy.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = Der PC erlaubt diesem Handy nicht, die Sammlung anzuhören. Öffne 
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: Der PC muss eingeschaltet sein, online sein und den Audiophile geöffnet haben.
 t-ec646a67 = Der PC muss eingeschaltet sein, online sein und den Audiophile geöffnet haben.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: Der PC hat IPv6, das Netz dieses Handys aber nicht. In einem anderen Netz kann die direkte Verbindung klappen.
+t-8e7f7646 = Der PC hat IPv6, das Netz dieses Handys aber nicht. In einem anderen Netz kann die direkte Verbindung klappen.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Die Datei des PCs, unverändert
@@ -5112,6 +5132,10 @@ t-861a66a3 = Die App konnte nicht neu gestartet werden: { $e }
 # tr: Windows erlaubt kein Schreiben in diesen Ordner: Du kannst hören, was darin ist, aber was du herunterlädst, kommt nicht an. Wähl bitte einen anderen.
 t-d0b93886 = Windows erlaubt kein Schreiben in diesen Ordner: Du kannst hören, was darin ist, aber was du herunterlädst, kommt nicht an. Wähl bitte einen anderen.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows hat IPv6 nicht eingeschaltet
+t-3d1f28ba = Windows hat IPv6 nicht eingeschaltet
+
 # pt: O endereço precisa começar com https://
 # tr: Die Adresse muss mit https:// beginnen
 t-482c0ec8 = Die Adresse muss mit https:// beginnen
@@ -7613,6 +7637,10 @@ t-68170255 = Aktuell: { $nome_atual } · gilt, wenn das Cover keine Farbe hat od
 # tr: Höhen
 t-0b909272 = Höhen
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: In diesem Netz noch nicht überprüfbar
+t-61074fb8 = In diesem Netz noch nicht überprüfbar
+
 # pt: Ainda não procurou nesta sessão
 # tr: In dieser Sitzung noch nicht gesucht
 t-2c9de66c = In dieser Sitzung noch nicht gesucht
@@ -7953,6 +7981,14 @@ t-76ce2857 = Rückgängig
 # tr: Letzte rückgängig machen
 t-8b59f4ba = Letzte rückgängig machen
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Durch eine Systemeinstellung im gesamten Windows ausgeschaltet. Die App ändert sie nicht
+t-041dbb55 = Durch eine Systemeinstellung im gesamten Windows ausgeschaltet. Die App ändert sie nicht
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: In Windows für diesen Netzwerkadapter ausgeschaltet. Eingeschaltet hilft es dem Handy, den PC direkt zu erreichen, mit besserem Klang unterwegs
+t-15a7dad7 = In Windows für diesen Netzwerkadapter ausgeschaltet. Eingeschaltet hilft es dem Handy, den PC direkt zu erreichen, mit besserem Klang unterwegs
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Aus: Nur bereits gekoppelte Geräte verbinden sich
 t-1744711a = Aus: Nur bereits gekoppelte Geräte verbinden sich
@@ -8041,6 +8077,10 @@ t-4dd33749 = Doppelte Titel ausblenden
 # tr: Platz für Konvertierungen
 t-e388d2bb = Platz für Konvertierungen
 
+# pt: Esperando o Windows…
+# tr: Warten auf Windows…
+t-b89d29ce = Warten auf Windows…
+
 # pt: Estatísticas do PC
 # tr: PC-Statistiken
 t-04187dbb = PC-Statistiken
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Funktionieren auch, wenn die App im Hintergrund läuft
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Funktionieren auch, wenn die App im Hintergrund läuft · einige werden bereits von einem anderen Programm verwendet
 t-403a87a9 = Funktionieren auch, wenn die App im Hintergrund läuft · einige werden bereits von einem anderen Programm verwendet
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Funktioniert: Das Handy kann diesen PC direkt erreichen, auch wenn der Anbieter IPv4 unter Kunden aufteilt
+t-3dd80ca9 = Funktioniert: Das Handy kann diesen PC direkt erreichen, auch wenn der Anbieter IPv4 unter Kunden aufteilt
 
 # pt: Ganho
 # tr: Verstärkung
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Fehlende Songtexte
 # tr: An, aber die Sammlung fehlt
 t-c6530741 = An, aber die Sammlung fehlt
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: In Windows eingeschaltet, aber ohne Adresse: Die liefert der Router oder der Anbieter
+t-80f08bd8 = In Windows eingeschaltet, aber ohne Adresse: Die liefert der Router oder der Anbieter
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: An, aber nicht gestartet (siehe Protokoll)
 t-051d5c16 = An, aber nicht gestartet (siehe Protokoll)
+
+# pt: Ligar IPv6
+# tr: IPv6 einschalten
+t-fb395fcd = IPv6 einschalten
 
 # pt: Ligar esta saída
 # tr: Diese Ausgabe einschalten

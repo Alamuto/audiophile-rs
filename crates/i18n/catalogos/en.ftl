@@ -1653,6 +1653,10 @@ t-35e4797a = Data saver
 # tr: At home
 t-1b48b3ad = At home
 
+# pt: Endereço em uso
+# tr: Address in use
+t-89938a42 = Address in use
+
 # pt: Espera até a última faixa começar
 # tr: Wait until the last track started
 t-d75d443f = Wait until the last track started
@@ -1701,6 +1705,18 @@ t-e3c57706 = On mobile data, music comes at up to 96 kbps
 # tr: Audiophile on the PC is older than 2.0 and does not send the collection. Update the app on the PC: until then, everything works as before.
 t-aa31648a = Audiophile on the PC is older than 2.0 and does not send the collection. Update the app on the PC: until then, everything works as before.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 is turned off in Windows on the PC. There, open Settings › Devices and choose Turn on IPv6: it helps the direct connection.
+t-b8e593a2 = IPv6 is turned off in Windows on the PC. There, open Settings › Devices and choose Turn on IPv6: it helps the direct connection.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 is turned off in all of Windows on the PC. Turned on, it helps the direct connection.
+t-c9014dc0 = IPv6 is turned off in all of Windows on the PC. Turned on, it helps the direct connection.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: The PC has no IPv6: the router or the carrier provides it. With it, the direct connection is easier.
+t-07d4802e = The PC has no IPv6: the router or the carrier provides it. With it, the direct connection is easier.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: The PC does not let this phone listen to the collection. On the PC, open Devices and turn on "Listen" for it.
 t-b36a1bcf = The PC does not let this phone listen to the collection. On the PC, open Devices and turn on "Listen" for it.
@@ -1708,6 +1724,10 @@ t-b36a1bcf = The PC does not let this phone listen to the collection. On the PC,
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: The PC must be on, online and with Audiophile open.
 t-ec646a67 = The PC must be on, online and with Audiophile open.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: The PC has IPv6, but this phone's network doesn't. On another network, the direct connection may work.
+t-8e7f7646 = The PC has IPv6, but this phone's network doesn't. On another network, the direct connection may work.
 
 # pt: O arquivo do PC, sem mexer
 # tr: The PC's file, untouched
@@ -5109,6 +5129,10 @@ t-861a66a3 = Couldn't restart the app: { $e }
 # tr: Windows doesn't allow writing to this folder: you can listen to what's in it, but what you download won't arrive. Better pick another one.
 t-d0b93886 = Windows doesn't allow writing to this folder: you can listen to what's in it, but what you download won't arrive. Better pick another one.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows did not turn on IPv6
+t-3d1f28ba = Windows did not turn on IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: The address must start with https://
 t-482c0ec8 = The address must start with https://
@@ -7610,6 +7634,10 @@ t-68170255 = Now: { $nome_atual } · applies when the cover has no color or cove
 # tr: Treble
 t-0b909272 = Treble
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Couldn't check on this network yet
+t-61074fb8 = Couldn't check on this network yet
+
 # pt: Ainda não procurou nesta sessão
 # tr: Not checked yet in this session
 t-2c9de66c = Not checked yet in this session
@@ -7950,6 +7978,14 @@ t-76ce2857 = Undo
 # tr: Undo the last one
 t-8b59f4ba = Undo the last one
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Turned off in all of Windows by a system setting. The app doesn't change it
+t-041dbb55 = Turned off in all of Windows by a system setting. The app doesn't change it
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Turned off in Windows on this network adapter. Turned on, it helps the phone reach the PC directly, with better sound away from home
+t-15a7dad7 = Turned off in Windows on this network adapter. Turned on, it helps the phone reach the PC directly, with better sound away from home
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Off, only already paired devices connect
 t-1744711a = Off, only already paired devices connect
@@ -8038,6 +8074,10 @@ t-4dd33749 = Hide duplicate tracks
 # tr: Space for conversions
 t-e388d2bb = Space for conversions
 
+# pt: Esperando o Windows…
+# tr: Waiting for Windows…
+t-b89d29ce = Waiting for Windows…
+
 # pt: Estatísticas do PC
 # tr: PC stats
 t-04187dbb = PC stats
@@ -8121,6 +8161,10 @@ t-9fca3fb2 = Work even with the app in the background
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Work even with the app in the background · some are already used by another program
 t-403a87a9 = Work even with the app in the background · some are already used by another program
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Working: the phone can reach this PC directly, even when the carrier shares IPv4 among customers
+t-3dd80ca9 = Working: the phone can reach this PC directly, even when the carrier shares IPv4 among customers
 
 # pt: Ganho
 # tr: Gain
@@ -8214,9 +8258,17 @@ t-ae0b1fd0 = Missing lyrics
 # tr: On, but the collection is missing
 t-c6530741 = On, but the collection is missing
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Turned on in Windows, but without an address: the router or the carrier provides it
+t-80f08bd8 = Turned on in Windows, but without an address: the router or the carrier provides it
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: On, but didn't start (see the log)
 t-051d5c16 = On, but didn't start (see the log)
+
+# pt: Ligar IPv6
+# tr: Turn on IPv6
+t-fb395fcd = Turn on IPv6
 
 # pt: Ligar esta saída
 # tr: Turn on this output

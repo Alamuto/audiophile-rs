@@ -1108,6 +1108,11 @@ impl Servidor {
         ponto::retrato(self.router.endpoint())
     }
 
+    /// Como está o IPv6 deste PC (ajuda o celular a chegar direto).
+    pub fn ipv6(&self) -> crate::ipv6::Estado {
+        crate::ipv6::estado(self.router.endpoint())
+    }
+
     /// O atraso até um aparelho conectado, em ms.
     pub fn atraso_ms(&self, id: &str) -> Option<u64> {
         let g = self.n.conexoes.lock().unwrap();

@@ -1656,6 +1656,10 @@ t-35e4797a = Štednja podataka
 # tr: Kod kuće
 t-1b48b3ad = Kod kuće
 
+# pt: Endereço em uso
+# tr: Adresa u upotrebi
+t-89938a42 = Adresa u upotrebi
+
 # pt: Espera até a última faixa começar
 # tr: Čekaj da počne zadnja pjesma
 t-d75d443f = Čekaj da počne zadnja pjesma
@@ -1704,6 +1708,18 @@ t-e3c57706 = Na mobilnom podatkovnom prometu glazba ide do 96 kbps
 # tr: Audiophile na PC-ju je stariji od 2.0 i ne šalje kolekciju. Ažuriraj aplikaciju na PC-ju: dotad sve radi kao prije.
 t-aa31648a = Audiophile na PC-ju je stariji od 2.0 i ne šalje kolekciju. Ažuriraj aplikaciju na PC-ju: dotad sve radi kao prije.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 je isključen u Windowsu na PC-u. Tamo otvori Postavke › Uređaji i odaberi Uključi IPv6: pomaže izravnoj vezi.
+t-b8e593a2 = IPv6 je isključen u Windowsu na PC-u. Tamo otvori Postavke › Uređaji i odaberi Uključi IPv6: pomaže izravnoj vezi.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 je isključen u cijelom Windowsu na PC-u. Uključen pomaže izravnoj vezi.
+t-c9014dc0 = IPv6 je isključen u cijelom Windowsu na PC-u. Uključen pomaže izravnoj vezi.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: PC nema IPv6: daje ga usmjerivač ili operater. S njim je izravna veza lakša.
+t-07d4802e = PC nema IPv6: daje ga usmjerivač ili operater. S njim je izravna veza lakša.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC ne dopušta ovom telefonu da sluša kolekciju. Na PC-ju otvori Uređaje i uključi „Slušaj“ za njega.
 t-b36a1bcf = PC ne dopušta ovom telefonu da sluša kolekciju. Na PC-ju otvori Uređaje i uključi „Slušaj“ za njega.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC ne dopušta ovom telefonu da sluša kolekciju. Na PC-ju otvori U
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC mora biti uključen, na internetu i s otvorenim Audiophileom.
 t-ec646a67 = PC mora biti uključen, na internetu i s otvorenim Audiophileom.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: PC ima IPv6, ali mreža ovog telefona nema. Na drugoj mreži izravna veza može raditi.
+t-8e7f7646 = PC ima IPv6, ali mreža ovog telefona nema. Na drugoj mreži izravna veza može raditi.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Datoteka s PC-ja, netaknuta
@@ -5112,6 +5132,10 @@ t-861a66a3 = Aplikacija se nije mogla ponovno pokrenuti: { $e }
 # tr: Windows ne dopušta upis u ovu mapu: možeš slušati što je u njoj, ali ono što preuzmeš neće stići. Odaberi drugu.
 t-d0b93886 = Windows ne dopušta upis u ovu mapu: možeš slušati što je u njoj, ali ono što preuzmeš neće stići. Odaberi drugu.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows nije uključio IPv6
+t-3d1f28ba = Windows nije uključio IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: Adresa mora počinjati s https://
 t-482c0ec8 = Adresa mora počinjati s https://
@@ -7613,6 +7637,10 @@ t-68170255 = Sada: { $nome_atual } · vrijedi kad omot nema boju ili je boja omo
 # tr: Visoki
 t-0b909272 = Visoki
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Na ovoj mreži još nije moguće provjeriti
+t-61074fb8 = Na ovoj mreži još nije moguće provjeriti
+
 # pt: Ainda não procurou nesta sessão
 # tr: U ovoj sesiji još nije provjereno
 t-2c9de66c = U ovoj sesiji još nije provjereno
@@ -7953,6 +7981,14 @@ t-76ce2857 = Poništi
 # tr: Poništi zadnje
 t-8b59f4ba = Poništi zadnje
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Isključeno u cijelom Windowsu postavkom sustava. Aplikacija je ne mijenja
+t-041dbb55 = Isključeno u cijelom Windowsu postavkom sustava. Aplikacija je ne mijenja
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Isključeno u Windowsu na ovom mrežnom adapteru. Uključeno pomaže telefonu da izravno dođe do PC-a, s boljim zvukom izvan kuće
+t-15a7dad7 = Isključeno u Windowsu na ovom mrežnom adapteru. Uključeno pomaže telefonu da izravno dođe do PC-a, s boljim zvukom izvan kuće
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Isključeno, povezuju se samo već upareni uređaji
 t-1744711a = Isključeno, povezuju se samo već upareni uređaji
@@ -8041,6 +8077,10 @@ t-4dd33749 = Sakrij duplicirane pjesme
 # tr: Prostor za pretvorbe
 t-e388d2bb = Prostor za pretvorbe
 
+# pt: Esperando o Windows…
+# tr: Čeka se Windows…
+t-b89d29ce = Čeka se Windows…
+
 # pt: Estatísticas do PC
 # tr: Statistika PC-ja
 t-04187dbb = Statistika PC-ja
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Rade čak i kad je aplikacija u pozadini
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Rade čak i kad je aplikacija u pozadini · neke već koristi drugi program
 t-403a87a9 = Rade čak i kad je aplikacija u pozadini · neke već koristi drugi program
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Radi: telefon može izravno doći do ovog PC-a, čak i kad operater dijeli IPv4 među korisnicima
+t-3dd80ca9 = Radi: telefon može izravno doći do ovog PC-a, čak i kad operater dijeli IPv4 među korisnicima
 
 # pt: Ganho
 # tr: Pojačanje
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Tekstovi koji nedostaju
 # tr: Uključeno, ali zbirka nedostaje
 t-c6530741 = Uključeno, ali zbirka nedostaje
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Uključeno u Windowsu, ali bez adrese: daje je usmjerivač ili operater
+t-80f08bd8 = Uključeno u Windowsu, ali bez adrese: daje je usmjerivač ili operater
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Uključeno, ali se nije pokrenulo (pogledajte zapis)
 t-051d5c16 = Uključeno, ali se nije pokrenulo (pogledajte zapis)
+
+# pt: Ligar IPv6
+# tr: Uključi IPv6
+t-fb395fcd = Uključi IPv6
 
 # pt: Ligar esta saída
 # tr: Uključi ovaj izlaz

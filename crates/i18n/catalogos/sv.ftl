@@ -1656,6 +1656,10 @@ t-35e4797a = Datasparläge
 # tr: Hemma
 t-1b48b3ad = Hemma
 
+# pt: Endereço em uso
+# tr: Adress som används
+t-89938a42 = Adress som används
+
 # pt: Espera até a última faixa começar
 # tr: Vänta tills sista spåret har börjat
 t-d75d443f = Vänta tills sista spåret har börjat
@@ -1704,6 +1708,18 @@ t-e3c57706 = På mobildata kommer musiken med upp till 96 kbps
 # tr: Audiophile på datorn är äldre än 2.0 och skickar inte samlingen. Uppdatera programmet på datorn: tills dess fungerar allt som förut.
 t-aa31648a = Audiophile på datorn är äldre än 2.0 och skickar inte samlingen. Uppdatera programmet på datorn: tills dess fungerar allt som förut.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 är avstängt i datorns Windows. Öppna Inställningar › Enheter där och välj Slå på IPv6: det hjälper den direkta anslutningen.
+t-b8e593a2 = IPv6 är avstängt i datorns Windows. Öppna Inställningar › Enheter där och välj Slå på IPv6: det hjälper den direkta anslutningen.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 är avstängt i hela Windows på datorn. Påslaget hjälper det den direkta anslutningen.
+t-c9014dc0 = IPv6 är avstängt i hela Windows på datorn. Påslaget hjälper det den direkta anslutningen.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: Datorn saknar IPv6: det kommer från routern eller operatören. Med det blir den direkta anslutningen lättare.
+t-07d4802e = Datorn saknar IPv6: det kommer från routern eller operatören. Med det blir den direkta anslutningen lättare.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: Datorn tillåter inte att den här telefonen lyssnar på samlingen. Öppna Enheter på datorn och slå på "Lyssna" för den.
 t-b36a1bcf = Datorn tillåter inte att den här telefonen lyssnar på samlingen. Öppna Enheter på datorn och slå på "Lyssna" för den.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = Datorn tillåter inte att den här telefonen lyssnar på samlingen.
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: Datorn måste vara på, ansluten till internet och ha Audiophile öppet.
 t-ec646a67 = Datorn måste vara på, ansluten till internet och ha Audiophile öppet.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: Datorn har IPv6, men inte den här telefonens nätverk. På ett annat nätverk kan den direkta anslutningen fungera.
+t-8e7f7646 = Datorn har IPv6, men inte den här telefonens nätverk. På ett annat nätverk kan den direkta anslutningen fungera.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Datorns fil, orörd
@@ -5112,6 +5132,10 @@ t-861a66a3 = Det gick inte att starta om appen: { $e }
 # tr: Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
 t-d0b93886 = Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows slog inte på IPv6
+t-3d1f28ba = Windows slog inte på IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: Adressen måste börja med https://
 t-482c0ec8 = Adressen måste börja med https://
@@ -7613,6 +7637,10 @@ t-68170255 = Nu: { $nome_atual } · gäller när omslaget saknar färg eller oms
 # tr: Diskant
 t-0b909272 = Diskant
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Kunde inte kontrolleras på det här nätverket än
+t-61074fb8 = Kunde inte kontrolleras på det här nätverket än
+
 # pt: Ainda não procurou nesta sessão
 # tr: Inte sökt ännu under den här sessionen
 t-2c9de66c = Inte sökt ännu under den här sessionen
@@ -7953,6 +7981,14 @@ t-76ce2857 = Ångra
 # tr: Ångra den senaste
 t-8b59f4ba = Ångra den senaste
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Avstängt i hela Windows av en systeminställning. Appen ändrar den inte
+t-041dbb55 = Avstängt i hela Windows av en systeminställning. Appen ändrar den inte
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Avstängt i Windows på det här nätverkskortet. Påslaget hjälper det telefonen att nå datorn direkt, med bättre ljud utanför hemmet
+t-15a7dad7 = Avstängt i Windows på det här nätverkskortet. Påslaget hjälper det telefonen att nå datorn direkt, med bättre ljud utanför hemmet
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Av: bara redan ihopparade enheter ansluter
 t-1744711a = Av: bara redan ihopparade enheter ansluter
@@ -8041,6 +8077,10 @@ t-4dd33749 = Dölj dubblettlåtar
 # tr: Utrymme för konverteringar
 t-e388d2bb = Utrymme för konverteringar
 
+# pt: Esperando o Windows…
+# tr: Väntar på Windows…
+t-b89d29ce = Väntar på Windows…
+
 # pt: Estatísticas do PC
 # tr: PC-statistik
 t-04187dbb = PC-statistik
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Fungerar även när appen är i bakgrunden
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Fungerar även när appen är i bakgrunden · vissa används redan av ett annat program
 t-403a87a9 = Fungerar även när appen är i bakgrunden · vissa används redan av ett annat program
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Fungerar: telefonen kan nå den här datorn direkt, även när operatören delar IPv4 mellan kunder
+t-3dd80ca9 = Fungerar: telefonen kan nå den här datorn direkt, även när operatören delar IPv4 mellan kunder
 
 # pt: Ganho
 # tr: Förstärkning
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Texter som saknas
 # tr: På, men samlingen saknas
 t-c6530741 = På, men samlingen saknas
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Påslaget i Windows, men utan adress: den kommer från routern eller operatören
+t-80f08bd8 = Påslaget i Windows, men utan adress: den kommer från routern eller operatören
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: På, men startade inte (se loggen)
 t-051d5c16 = På, men startade inte (se loggen)
+
+# pt: Ligar IPv6
+# tr: Slå på IPv6
+t-fb395fcd = Slå på IPv6
 
 # pt: Ligar esta saída
 # tr: Slå på den här utdata

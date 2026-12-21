@@ -30,6 +30,12 @@ struct PcMusica {
 
 impl Hub for PcMusica {
     fn atender(&self, _a: &Aparelho, op: Operacao) -> Result<Value, ErroRemoto> {
+        if matches!(op, Operacao::Catalogo { .. }) {
+            return Err(ErroRemoto::novo(
+                codigos::INDISPONIVEL,
+                "o PC não achou a pasta de prontos",
+            ));
+        }
         Ok(json!({"feito": op.nome()}))
     }
 
@@ -350,6 +356,56 @@ async fn queda_no_meio_continua_do_byte() {
     assert!(r.inteiro && r.corpo == b, "{} de {}", r.corpo.len(), b.len());
     let n = p.numeros();
     assert!(n.retomadas >= 1 && n.falhas == 0, "{n:?}");
+    c.fim().await;
+}
+
+/// "Não achei a pasta de prontos" é resposta do PC, não queda: a conexão, e o que corre nela, continuam.
+#[tokio::test]
+async fn erro_do_pc_nao_derruba_a_conexao() {
+    let (c, _) = cena("erro", false).await;
+    // maior que a janela do canal (16 MB): o fim só chega se a conexão continuar
+    let b = c.faixa("abc", 40_000_000);
+    let op = Operacao::Ouvir {
+        faixa: "abc".into(),
+        qualidade: Qualidade::Original,
+        desde: 0,
+        rev: String::new(),
+    };
+    let (_, mut musica) = c.cel.cliente().abrir_fluxo(op).await.unwrap();
+    let e = c
+        .cel
+        .chamar(Operacao::Catalogo {
+            versao: String::new(),
+            desde: 0,
+        })
+        .await
+        .unwrap_err();
+    assert_eq!(e.codigo, codigos::INDISPONIVEL);
+    let (mut n, mut buf) = (0, vec![0u8; 65536]);
+    while let Some(k) = musica.read(&mut buf).await.expect("a música continua") {
+        n += k;
+    }
+    assert_eq!(n, b.len());
+    c.fim().await;
+}
+
+/// Trocou de rede: a conexão que responde fica; a que emudeceu é largada em segundos, não ao vencer por silêncio.
+#[tokio::test]
+async fn trocar_de_rede_larga_a_conexao_muda() {
+    let (c, cabo) = cena("muda", true).await;
+    let cabo = cabo.unwrap();
+    c.cel.chamar(Operacao::Diagnostico).await.unwrap();
+    c.cel.rede_mudou().await;
+    assert_eq!(c.cel.caminho().await, "direto", "a conexão boa continua");
+    cabo.cortar(true);
+    let t = Instant::now();
+    c.cel.rede_mudou().await;
+    assert_eq!(c.cel.caminho().await, "", "a muda foi largada");
+    assert!(t.elapsed() < Duration::from_secs(8), "{:?}", t.elapsed());
+    cabo.cortar(false);
+    let t = Instant::now();
+    c.cel.chamar(Operacao::Diagnostico).await.unwrap();
+    assert!(t.elapsed() < Duration::from_secs(4), "{:?}", t.elapsed());
     c.fim().await;
 }
 

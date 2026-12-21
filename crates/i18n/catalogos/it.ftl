@@ -1656,6 +1656,10 @@ t-35e4797a = Risparmio dati
 # tr: A casa
 t-1b48b3ad = A casa
 
+# pt: Endereço em uso
+# tr: Indirizzo in uso
+t-89938a42 = Indirizzo in uso
+
 # pt: Espera até a última faixa começar
 # tr: Attendi che inizi l'ultimo brano
 t-d75d443f = Attendi che inizi l'ultimo brano
@@ -1704,6 +1708,18 @@ t-e3c57706 = Sui dati mobili, la musica arriva fino a 96 kbps
 # tr: L'Audiophile sul PC è precedente alla 2.0 e non invia la collezione. Aggiorna il programma sul PC: fino ad allora tutto resta com'era.
 t-aa31648a = L'Audiophile sul PC è precedente alla 2.0 e non invia la collezione. Aggiorna il programma sul PC: fino ad allora tutto resta com'era.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: L'IPv6 è disattivato nel Windows del PC. Lì, apri Impostazioni › Dispositivi e scegli Attiva IPv6: aiuta la connessione diretta.
+t-b8e593a2 = L'IPv6 è disattivato nel Windows del PC. Lì, apri Impostazioni › Dispositivi e scegli Attiva IPv6: aiuta la connessione diretta.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: L'IPv6 è disattivato in tutto il Windows del PC. Attivato, aiuta la connessione diretta.
+t-c9014dc0 = L'IPv6 è disattivato in tutto il Windows del PC. Attivato, aiuta la connessione diretta.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: Il PC non ha l'IPv6: lo fornisce il router o l'operatore. Con esso, la connessione diretta è più facile.
+t-07d4802e = Il PC non ha l'IPv6: lo fornisce il router o l'operatore. Con esso, la connessione diretta è più facile.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: Il PC non permette a questo telefono di ascoltare la collezione. Sul PC apri Dispositivi e attiva "Ascolta" per esso.
 t-b36a1bcf = Il PC non permette a questo telefono di ascoltare la collezione. Sul PC apri Dispositivi e attiva "Ascolta" per esso.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = Il PC non permette a questo telefono di ascoltare la collezione. Su
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: Il PC deve essere acceso, online e con Audiophile aperto.
 t-ec646a67 = Il PC deve essere acceso, online e con Audiophile aperto.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: Il PC ha l'IPv6, ma la rete di questo telefono no. Su un'altra rete la connessione diretta può funzionare.
+t-8e7f7646 = Il PC ha l'IPv6, ma la rete di questo telefono no. Su un'altra rete la connessione diretta può funzionare.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Il file del PC, senza modifiche
@@ -5112,6 +5132,10 @@ t-861a66a3 = Impossibile riavviare l'app: { $e }
 # tr: Windows non consente di scrivere in questa cartella: puoi ascoltare quello che c'è, ma ciò che scarichi non arriverà. Scegline un'altra.
 t-d0b93886 = Windows non consente di scrivere in questa cartella: puoi ascoltare quello che c'è, ma ciò che scarichi non arriverà. Scegline un'altra.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows non ha attivato l'IPv6
+t-3d1f28ba = Windows non ha attivato l'IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: L'indirizzo deve iniziare con https://
 t-482c0ec8 = L'indirizzo deve iniziare con https://
@@ -7613,6 +7637,10 @@ t-68170255 = Ora: { $nome_atual } · vale quando la copertina non ha colore o il
 # tr: Alti
 t-0b909272 = Alti
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Non ancora verificabile su questa rete
+t-61074fb8 = Non ancora verificabile su questa rete
+
 # pt: Ainda não procurou nesta sessão
 # tr: Non ancora controllato in questa sessione
 t-2c9de66c = Non ancora controllato in questa sessione
@@ -7953,6 +7981,14 @@ t-76ce2857 = Annulla
 # tr: Annulla l'ultimo
 t-8b59f4ba = Annulla l'ultimo
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Disattivato in tutto Windows da un'impostazione di sistema. L'app non la modifica
+t-041dbb55 = Disattivato in tutto Windows da un'impostazione di sistema. L'app non la modifica
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Disattivato in Windows su questa scheda di rete. Attivato, aiuta il telefono a raggiungere direttamente il PC, con un suono migliore fuori casa
+t-15a7dad7 = Disattivato in Windows su questa scheda di rete. Attivato, aiuta il telefono a raggiungere direttamente il PC, con un suono migliore fuori casa
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Disattivato, si connettono solo i dispositivi già associati
 t-1744711a = Disattivato, si connettono solo i dispositivi già associati
@@ -8041,6 +8077,10 @@ t-4dd33749 = Nascondi brani duplicati
 # tr: Spazio delle conversioni
 t-e388d2bb = Spazio delle conversioni
 
+# pt: Esperando o Windows…
+# tr: In attesa di Windows…
+t-b89d29ce = In attesa di Windows…
+
 # pt: Estatísticas do PC
 # tr: Statistiche del PC
 t-04187dbb = Statistiche del PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Funzionano anche con l'app in background
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Funzionano anche con l'app in background · alcune sono già usate da un altro programma
 t-403a87a9 = Funzionano anche con l'app in background · alcune sono già usate da un altro programma
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Funziona: il telefono può raggiungere direttamente questo PC, anche quando l'operatore condivide l'IPv4 tra i clienti
+t-3dd80ca9 = Funziona: il telefono può raggiungere direttamente questo PC, anche quando l'operatore condivide l'IPv4 tra i clienti
 
 # pt: Ganho
 # tr: Guadagno
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Testi mancanti
 # tr: Attiva, ma manca la raccolta
 t-c6530741 = Attiva, ma manca la raccolta
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Attivato in Windows, ma senza indirizzo: lo fornisce il router o l'operatore
+t-80f08bd8 = Attivato in Windows, ma senza indirizzo: lo fornisce il router o l'operatore
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Attivo, ma non è partito (vedi il registro)
 t-051d5c16 = Attivo, ma non è partito (vedi il registro)
+
+# pt: Ligar IPv6
+# tr: Attiva IPv6
+t-fb395fcd = Attiva IPv6
 
 # pt: Ligar esta saída
 # tr: Attiva questa uscita

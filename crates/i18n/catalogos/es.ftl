@@ -1656,6 +1656,10 @@ t-35e4797a = Ahorro de datos
 # tr: En casa
 t-1b48b3ad = En casa
 
+# pt: Endereço em uso
+# tr: Dirección en uso
+t-89938a42 = Dirección en uso
+
 # pt: Espera até a última faixa começar
 # tr: Esperar a que empiece la última pista
 t-d75d443f = Esperar a que empiece la última pista
@@ -1704,6 +1708,18 @@ t-e3c57706 = En datos móviles, la música llega a hasta 96 kbps
 # tr: El Audiophile del PC es anterior a la 2.0 y no envía la colección. Actualiza el programa en el PC: hasta entonces, todo sigue como antes.
 t-aa31648a = El Audiophile del PC es anterior a la 2.0 y no envía la colección. Actualiza el programa en el PC: hasta entonces, todo sigue como antes.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: El IPv6 está desactivado en el Windows del PC. Allí, abre Ajustes › Dispositivos y elige Activar IPv6: ayuda a la conexión directa.
+t-b8e593a2 = El IPv6 está desactivado en el Windows del PC. Allí, abre Ajustes › Dispositivos y elige Activar IPv6: ayuda a la conexión directa.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: El IPv6 está desactivado en todo el Windows del PC. Activado, ayuda a la conexión directa.
+t-c9014dc0 = El IPv6 está desactivado en todo el Windows del PC. Activado, ayuda a la conexión directa.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: El PC no tiene IPv6: lo da el router o la operadora. Con él, la conexión directa es más fácil.
+t-07d4802e = El PC no tiene IPv6: lo da el router o la operadora. Con él, la conexión directa es más fácil.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: El PC no deja que este móvil escuche la colección. En el PC, abre Dispositivos y activa "Escuchar" para él.
 t-b36a1bcf = El PC no deja que este móvil escuche la colección. En el PC, abre Dispositivos y activa "Escuchar" para él.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = El PC no deja que este móvil escuche la colección. En el PC, abre
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: El PC tiene que estar encendido, con internet y con Audiophile abierto.
 t-ec646a67 = El PC tiene que estar encendido, con internet y con Audiophile abierto.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: El PC tiene IPv6, pero la red de este móvil no. En otra red, la conexión directa puede funcionar.
+t-8e7f7646 = El PC tiene IPv6, pero la red de este móvil no. En otra red, la conexión directa puede funcionar.
 
 # pt: O arquivo do PC, sem mexer
 # tr: El archivo del PC, sin tocar
@@ -5112,6 +5132,10 @@ t-861a66a3 = No se pudo reiniciar la app: { $e }
 # tr: Windows no deja escribir en esta carpeta: puedes escuchar lo que hay en ella, pero lo que descargues no llegará. Elige otra.
 t-d0b93886 = Windows no deja escribir en esta carpeta: puedes escuchar lo que hay en ella, pero lo que descargues no llegará. Elige otra.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows no activó el IPv6
+t-3d1f28ba = Windows no activó el IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: La dirección debe empezar con https://
 t-482c0ec8 = La dirección debe empezar con https://
@@ -7613,6 +7637,10 @@ t-68170255 = Ahora: { $nome_atual } · se usa cuando la carátula no tiene color
 # tr: Agudos
 t-0b909272 = Agudos
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Aún no se pudo comprobar en esta red
+t-61074fb8 = Aún no se pudo comprobar en esta red
+
 # pt: Ainda não procurou nesta sessão
 # tr: Aún no se ha buscado en esta sesión
 t-2c9de66c = Aún no se ha buscado en esta sesión
@@ -7953,6 +7981,14 @@ t-76ce2857 = Deshacer
 # tr: Deshacer el último
 t-8b59f4ba = Deshacer el último
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Desactivado en todo Windows por un ajuste del sistema. La app no lo cambia
+t-041dbb55 = Desactivado en todo Windows por un ajuste del sistema. La app no lo cambia
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Desactivado en Windows en este adaptador de red. Activado, ayuda al móvil a llegar directo al PC, con mejor sonido fuera de casa
+t-15a7dad7 = Desactivado en Windows en este adaptador de red. Activado, ayuda al móvil a llegar directo al PC, con mejor sonido fuera de casa
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Desactivado, solo se conectan los dispositivos ya vinculados
 t-1744711a = Desactivado, solo se conectan los dispositivos ya vinculados
@@ -8041,6 +8077,10 @@ t-4dd33749 = Ocultar pistas repetidas
 # tr: Espacio de las conversiones
 t-e388d2bb = Espacio de las conversiones
 
+# pt: Esperando o Windows…
+# tr: Esperando a Windows…
+t-b89d29ce = Esperando a Windows…
+
 # pt: Estatísticas do PC
 # tr: Estadísticas del PC
 t-04187dbb = Estadísticas del PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Funcionan incluso con la app en segundo plano
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Funcionan incluso con la app en segundo plano · algunos ya los usa otro programa
 t-403a87a9 = Funcionan incluso con la app en segundo plano · algunos ya los usa otro programa
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Funciona: el móvil puede llegar directo a este PC, incluso cuando la operadora reparte el IPv4 entre clientes
+t-3dd80ca9 = Funciona: el móvil puede llegar directo a este PC, incluso cuando la operadora reparte el IPv4 entre clientes
 
 # pt: Ganho
 # tr: Ganancia
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Letras que faltan
 # tr: Activado, pero falta la colección
 t-c6530741 = Activado, pero falta la colección
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Activado en Windows, pero sin dirección: la da el router o la operadora
+t-80f08bd8 = Activado en Windows, pero sin dirección: la da el router o la operadora
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Activado, pero no arrancó (mira el registro)
 t-051d5c16 = Activado, pero no arrancó (mira el registro)
+
+# pt: Ligar IPv6
+# tr: Activar IPv6
+t-fb395fcd = Activar IPv6
 
 # pt: Ligar esta saída
 # tr: Activar esta salida

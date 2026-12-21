@@ -259,6 +259,12 @@ pub fn ligado_ao_relay(ep: &Endpoint, u: &iroh::RelayUrl) -> bool {
         .any(|s| s.url() == u && s.is_connected())
 }
 
+/// O ponto está ligado a algum relay agora.
+pub fn ligado_a_um_relay(ep: &Endpoint) -> bool {
+    use iroh::Watcher;
+    ep.home_relay_status().get().iter().any(|s| s.is_connected())
+}
+
 /// O PC atende só pelo relay próprio: com os da n0 na lista, o iroh ficaria com o de menor atraso, que pode não ser
 /// o dele. `None` volta aos da n0.
 pub async fn so_este_relay(ep: &Endpoint, u: Option<&iroh::RelayUrl>, antes: Option<&iroh::RelayUrl>) {

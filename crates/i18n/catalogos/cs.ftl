@@ -1656,6 +1656,10 @@ t-35e4797a = Úspora dat
 # tr: Doma
 t-1b48b3ad = Doma
 
+# pt: Endereço em uso
+# tr: Používaná adresa
+t-89938a42 = Používaná adresa
+
 # pt: Espera até a última faixa começar
 # tr: Počkat, až začne poslední skladba
 t-d75d443f = Počkat, až začne poslední skladba
@@ -1704,6 +1708,18 @@ t-e3c57706 = Na mobilních datech hudba jde až 96 kbps
 # tr: Audiophile na PC je starší než 2.0 a kolekci neposílá. Aktualizujte aplikaci v PC: do té doby vše funguje jako dřív.
 t-aa31648a = Audiophile na PC je starší než 2.0 a kolekci neposílá. Aktualizujte aplikaci v PC: do té doby vše funguje jako dřív.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 je ve Windows na PC vypnuté. Otevři tam Nastavení › Zařízení a zvol Zapnout IPv6: pomáhá přímému připojení.
+t-b8e593a2 = IPv6 je ve Windows na PC vypnuté. Otevři tam Nastavení › Zařízení a zvol Zapnout IPv6: pomáhá přímému připojení.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 je na PC vypnuté v celém systému Windows. Zapnuté pomáhá přímému připojení.
+t-c9014dc0 = IPv6 je na PC vypnuté v celém systému Windows. Zapnuté pomáhá přímému připojení.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: PC nemá IPv6: poskytuje ho router nebo operátor. S ním je přímé připojení snazší.
+t-07d4802e = PC nemá IPv6: poskytuje ho router nebo operátor. S ním je přímé připojení snazší.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC tomuto telefonu neumožňuje poslouchat sbírku. Na PC otevřete Zařízení a zapněte pro něj „Poslouchat“.
 t-b36a1bcf = PC tomuto telefonu neumožňuje poslouchat sbírku. Na PC otevřete Zařízení a zapněte pro něj „Poslouchat“.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC tomuto telefonu neumožňuje poslouchat sbírku. Na PC otevřete
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC musí být zapnutý, připojený k internetu a s otevřeným Audiophile.
 t-ec646a67 = PC musí být zapnutý, připojený k internetu a s otevřeným Audiophile.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: PC má IPv6, ale síť tohoto telefonu ne. V jiné síti může přímé připojení fungovat.
+t-8e7f7646 = PC má IPv6, ale síť tohoto telefonu ne. V jiné síti může přímé připojení fungovat.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Soubor z PC, nedotčený
@@ -5112,6 +5132,10 @@ t-861a66a3 = Aplikaci se nepodařilo restartovat: { $e }
 # tr: Windows nedovolí zápis do této složky: můžeš poslouchat, co v ní je, ale to, co stáhneš, nedorazí. Zkus jinou.
 t-d0b93886 = Windows nedovolí zápis do této složky: můžeš poslouchat, co v ní je, ale to, co stáhneš, nedorazí. Zkus jinou.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows nezapnul IPv6
+t-3d1f28ba = Windows nezapnul IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: Adresa musí začínat https://
 t-482c0ec8 = Adresa musí začínat https://
@@ -7613,6 +7637,10 @@ t-68170255 = Nyní: { $nome_atual } · platí, když obal nemá barvu nebo je ba
 # tr: Výšky
 t-0b909272 = Výšky
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: V této síti se to zatím nepodařilo ověřit
+t-61074fb8 = V této síti se to zatím nepodařilo ověřit
+
 # pt: Ainda não procurou nesta sessão
 # tr: V této relaci se ještě nehledalo
 t-2c9de66c = V této relaci se ještě nehledalo
@@ -7953,6 +7981,14 @@ t-76ce2857 = Vrátit zpět
 # tr: Vrátit poslední
 t-8b59f4ba = Vrátit poslední
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Vypnuto v celém systému Windows systémovým nastavením. Aplikace ho nemění
+t-041dbb55 = Vypnuto v celém systému Windows systémovým nastavením. Aplikace ho nemění
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Vypnuto ve Windows na tomto síťovém adaptéru. Zapnuté pomáhá telefonu dostat se přímo k PC, s lepším zvukem mimo domov
+t-15a7dad7 = Vypnuto ve Windows na tomto síťovém adaptéru. Zapnuté pomáhá telefonu dostat se přímo k PC, s lepším zvukem mimo domov
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Při vypnutí se připojují jen už spárovaná zařízení
 t-1744711a = Při vypnutí se připojují jen už spárovaná zařízení
@@ -8041,6 +8077,10 @@ t-4dd33749 = Skrýt duplicitní skladby
 # tr: Místo pro převody
 t-e388d2bb = Místo pro převody
 
+# pt: Esperando o Windows…
+# tr: Čeká se na Windows…
+t-b89d29ce = Čeká se na Windows…
+
 # pt: Estatísticas do PC
 # tr: Statistiky z PC
 t-04187dbb = Statistiky z PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Fungují i s aplikací na pozadí
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Fungují i s aplikací na pozadí · některé už používá jiný program
 t-403a87a9 = Fungují i s aplikací na pozadí · některé už používá jiný program
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Funguje: telefon se k tomuto PC dostane přímo, i když operátor sdílí IPv4 mezi zákazníky
+t-3dd80ca9 = Funguje: telefon se k tomuto PC dostane přímo, i když operátor sdílí IPv4 mezi zákazníky
 
 # pt: Ganho
 # tr: Zisk
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Chybějící texty
 # tr: Zapnuto, ale chybí sbírka
 t-c6530741 = Zapnuto, ale chybí sbírka
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Zapnuto ve Windows, ale bez adresy: poskytuje ji router nebo operátor
+t-80f08bd8 = Zapnuto ve Windows, ale bez adresy: poskytuje ji router nebo operátor
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Zapnuto, ale nespustilo se (viz záznam)
 t-051d5c16 = Zapnuto, ale nespustilo se (viz záznam)
+
+# pt: Ligar IPv6
+# tr: Zapnout IPv6
+t-fb395fcd = Zapnout IPv6
 
 # pt: Ligar esta saída
 # tr: Zapnout tento výstup

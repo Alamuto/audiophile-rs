@@ -1656,6 +1656,10 @@ t-35e4797a = Oszczędzanie danych
 # tr: W domu
 t-1b48b3ad = W domu
 
+# pt: Endereço em uso
+# tr: Używany adres
+t-89938a42 = Używany adres
+
 # pt: Espera até a última faixa começar
 # tr: Czekaj, aż zacznie się ostatni utwór
 t-d75d443f = Czekaj, aż zacznie się ostatni utwór
@@ -1704,6 +1708,18 @@ t-e3c57706 = Przy transmisji komórkowej muzyka idzie do 96 kbps
 # tr: Audiophile na PC jest starszy niż 2.0 i nie wysyła kolekcji. Zaktualizuj aplikację na PC: do tego czasu wszystko działa jak dotąd.
 t-aa31648a = Audiophile na PC jest starszy niż 2.0 i nie wysyła kolekcji. Zaktualizuj aplikację na PC: do tego czasu wszystko działa jak dotąd.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 jest wyłączone w systemie Windows na PC. Otwórz tam Ustawienia › Urządzenia i wybierz „Włącz IPv6”: pomaga to w połączeniu bezpośrednim.
+t-b8e593a2 = IPv6 jest wyłączone w systemie Windows na PC. Otwórz tam Ustawienia › Urządzenia i wybierz „Włącz IPv6”: pomaga to w połączeniu bezpośrednim.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 jest wyłączone w całym systemie Windows na PC. Włączone pomaga w połączeniu bezpośrednim.
+t-c9014dc0 = IPv6 jest wyłączone w całym systemie Windows na PC. Włączone pomaga w połączeniu bezpośrednim.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: PC nie ma IPv6: zapewnia je router lub operator. Dzięki niemu łatwiej o połączenie bezpośrednie.
+t-07d4802e = PC nie ma IPv6: zapewnia je router lub operator. Dzięki niemu łatwiej o połączenie bezpośrednie.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC nie pozwala temu telefonowi słuchać kolekcji. Na PC otwórz Urządzenia i włącz „Słuchaj” dla niego.
 t-b36a1bcf = PC nie pozwala temu telefonowi słuchać kolekcji. Na PC otwórz Urządzenia i włącz „Słuchaj” dla niego.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC nie pozwala temu telefonowi słuchać kolekcji. Na PC otwórz Ur
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC musi być włączony, z dostępem do internetu i z otwartym Audiophile.
 t-ec646a67 = PC musi być włączony, z dostępem do internetu i z otwartym Audiophile.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: PC ma IPv6, ale sieć tego telefonu nie. W innej sieci połączenie bezpośrednie może zadziałać.
+t-8e7f7646 = PC ma IPv6, ale sieć tego telefonu nie. W innej sieci połączenie bezpośrednie może zadziałać.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Plik z PC, nietknięty
@@ -5112,6 +5132,10 @@ t-861a66a3 = Nie udało się zrestartować aplikacji: { $e }
 # tr: Windows nie pozwala zapisywać w tym folderze: możesz słuchać tego, co w nim jest, ale to, co pobierzesz, nie dotrze. Wybierz inny.
 t-d0b93886 = Windows nie pozwala zapisywać w tym folderze: możesz słuchać tego, co w nim jest, ale to, co pobierzesz, nie dotrze. Wybierz inny.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows nie włączył IPv6
+t-3d1f28ba = Windows nie włączył IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: Adres musi zaczynać się od https://
 t-482c0ec8 = Adres musi zaczynać się od https://
@@ -7613,6 +7637,10 @@ t-68170255 = Teraz: { $nome_atual } · działa, gdy okładka nie ma koloru lub k
 # tr: Soprany
 t-0b909272 = Soprany
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Nie udało się jeszcze sprawdzić w tej sieci
+t-61074fb8 = Nie udało się jeszcze sprawdzić w tej sieci
+
 # pt: Ainda não procurou nesta sessão
 # tr: Jeszcze nie sprawdzano w tej sesji
 t-2c9de66c = Jeszcze nie sprawdzano w tej sesji
@@ -7953,6 +7981,14 @@ t-76ce2857 = Cofnij
 # tr: Cofnij ostatnie
 t-8b59f4ba = Cofnij ostatnie
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Wyłączone w całym systemie Windows przez ustawienie systemowe. Aplikacja go nie zmienia
+t-041dbb55 = Wyłączone w całym systemie Windows przez ustawienie systemowe. Aplikacja go nie zmienia
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Wyłączone w systemie Windows na tej karcie sieciowej. Włączone pomaga telefonowi połączyć się bezpośrednio z PC, z lepszym dźwiękiem poza domem
+t-15a7dad7 = Wyłączone w systemie Windows na tej karcie sieciowej. Włączone pomaga telefonowi połączyć się bezpośrednio z PC, z lepszym dźwiękiem poza domem
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Wyłączone: łączą się tylko już sparowane urządzenia
 t-1744711a = Wyłączone: łączą się tylko już sparowane urządzenia
@@ -8041,6 +8077,10 @@ t-4dd33749 = Ukryj powtórzone utwory
 # tr: Miejsce na konwersje
 t-e388d2bb = Miejsce na konwersje
 
+# pt: Esperando o Windows…
+# tr: Czekam na Windows…
+t-b89d29ce = Czekam na Windows…
+
 # pt: Estatísticas do PC
 # tr: Statystyki PC
 t-04187dbb = Statystyki PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Działają nawet, gdy aplikacja jest w tle
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Działają nawet, gdy aplikacja jest w tle · niektóre są już używane przez inny program
 t-403a87a9 = Działają nawet, gdy aplikacja jest w tle · niektóre są już używane przez inny program
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Działa: telefon może połączyć się bezpośrednio z tym PC, nawet gdy operator dzieli IPv4 między klientów
+t-3dd80ca9 = Działa: telefon może połączyć się bezpośrednio z tym PC, nawet gdy operator dzieli IPv4 między klientów
 
 # pt: Ganho
 # tr: Wzmocnienie
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Brakujące teksty
 # tr: Włączone, ale brakuje kolekcji
 t-c6530741 = Włączone, ale brakuje kolekcji
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Włączone w systemie Windows, ale bez adresu: zapewnia go router lub operator
+t-80f08bd8 = Włączone w systemie Windows, ale bez adresu: zapewnia go router lub operator
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Włączone, ale się nie uruchomiło (zobacz log)
 t-051d5c16 = Włączone, ale się nie uruchomiło (zobacz log)
+
+# pt: Ligar IPv6
+# tr: Włącz IPv6
+t-fb395fcd = Włącz IPv6
 
 # pt: Ligar esta saída
 # tr: Włącz to wyjście

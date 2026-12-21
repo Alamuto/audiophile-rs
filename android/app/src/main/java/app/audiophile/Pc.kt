@@ -229,6 +229,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
             acordar.trySend(Unit)
             conectar()
             retomarSeAdiada()
+            // a rede nova pode ter IPv6: tenta sair do relay já, sem esperar a música tocar
+            delay(3_000)
+            ap?.let { a -> runCatching { a.tentarDireto() } }
         }
     }
 

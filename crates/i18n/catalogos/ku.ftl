@@ -1656,6 +1656,10 @@ t-35e4797a = Tasarrufa daneyan
 # tr: Li malê
 t-1b48b3ad = Li malê
 
+# pt: Endereço em uso
+# tr: Navnîşana tê bikaranîn
+t-89938a42 = Navnîşana tê bikaranîn
+
 # pt: Espera até a última faixa começar
 # tr: Li benda destpêkirina stranê dawîn bimîne
 t-d75d443f = Li benda destpêkirina stranê dawîn bimîne
@@ -1704,6 +1708,18 @@ t-e3c57706 = Di daneyên mobîl de muzik heta 96 kbps tê
 # tr: Audiophile li PC ji 2.0 kevntir e û berhevokê nasîne. Bernameyê li PC nû bike: heta wê demê, her tişt wek berê dixebite.
 t-aa31648a = Audiophile li PC ji 2.0 kevntir e û berhevokê nasîne. Bernameyê li PC nû bike: heta wê demê, her tişt wek berê dixebite.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 di Windowsa komputerê de girtî ye. Li wir Mîheng › Amûr veke û IPv6 veke hilbijêre: alîkariya girêdana rasterast dike.
+t-b8e593a2 = IPv6 di Windowsa komputerê de girtî ye. Li wir Mîheng › Amûr veke û IPv6 veke hilbijêre: alîkariya girêdana rasterast dike.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 di tevahiya Windowsa komputerê de girtî ye. Heke vekirî be, alîkariya girêdana rasterast dike.
+t-c9014dc0 = IPv6 di tevahiya Windowsa komputerê de girtî ye. Heke vekirî be, alîkariya girêdana rasterast dike.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: IPv6 ya komputerê tune: router an operator dide. Bi wê, girêdana rasterast hêsantir e.
+t-07d4802e = IPv6 ya komputerê tune: router an operator dide. Bi wê, girêdana rasterast hêsantir e.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC destûr nade ku ev telefon berhevokê guhdar bike. Li PC, Amûran veke û "Guhdarî" ji bo wê vêke.
 t-b36a1bcf = PC destûr nade ku ev telefon berhevokê guhdar bike. Li PC, Amûran veke û "Guhdarî" ji bo wê vêke.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC destûr nade ku ev telefon berhevokê guhdar bike. Li PC, Amûra
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: Divê PC vebe be, bi înternetê ve be û Audiophile vekirî be.
 t-ec646a67 = Divê PC vebe be, bi înternetê ve be û Audiophile vekirî be.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: IPv6 ya komputerê heye, lê ya tora vê telefonê tune. Li toreke din dibe ku girêdana rasterast bixebite.
+t-8e7f7646 = IPv6 ya komputerê heye, lê ya tora vê telefonê tune. Li toreke din dibe ku girêdana rasterast bixebite.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Pelê PC, bê guhertin
@@ -5112,6 +5132,10 @@ t-861a66a3 = Sepan nehat ji nû ve destpêkirin: { $e }
 # tr: Windows destûrê nade nivîsandinê di vê peldankê de: tu dikarî tiştên tê de bibihîzî, lê tiştên tu dakêşî nagihîjin. Ya din hilbijêre.
 t-d0b93886 = Windows destûrê nade nivîsandinê di vê peldankê de: tu dikarî tiştên tê de bibihîzî, lê tiştên tu dakêşî nagihîjin. Ya din hilbijêre.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windowsê IPv6 venekir
+t-3d1f28ba = Windowsê IPv6 venekir
+
 # pt: O endereço precisa começar com https://
 # tr: Navnîşan divê bi https:// dest pê bike
 t-482c0ec8 = Navnîşan divê bi https:// dest pê bike
@@ -7613,6 +7637,10 @@ t-68170255 = Niha: { $nome_atual } · dema berg reng tune be an rengê bergê gi
 # tr: Tîz
 t-0b909272 = Tîz
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Hîn li vê torê nehat kontrolkirin
+t-61074fb8 = Hîn li vê torê nehat kontrolkirin
+
 # pt: Ainda não procurou nesta sessão
 # tr: Di vê danişînê de hêj nehatiye lêgerîn
 t-2c9de66c = Di vê danişînê de hêj nehatiye lêgerîn
@@ -7953,6 +7981,14 @@ t-76ce2857 = Vegerîne
 # tr: Ya dawî betal bike
 t-8b59f4ba = Ya dawî betal bike
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Ji ber mîhengeke pergalê di tevahiya Windowsê de girtî ye. Sepan wê naguherîne
+t-041dbb55 = Ji ber mîhengeke pergalê di tevahiya Windowsê de girtî ye. Sepan wê naguherîne
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Di Windowsê de li ser vê karta torê girtî ye. Heke vekirî be, alîkariya telefonê dike ku rasterast bigihîje komputerê, bi dengê çêtir li derveyî malê
+t-15a7dad7 = Di Windowsê de li ser vê karta torê girtî ye. Heke vekirî be, alîkariya telefonê dike ku rasterast bigihîje komputerê, bi dengê çêtir li derveyî malê
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Girtî, tenê cîhazên berê girêdayî dikevin girêdanê
 t-1744711a = Girtî, tenê cîhazên berê girêdayî dikevin girêdanê
@@ -8041,6 +8077,10 @@ t-4dd33749 = Stranên dubare veşêre
 # tr: Cihê veguherînan
 t-e388d2bb = Cihê veguherînan
 
+# pt: Esperando o Windows…
+# tr: Li benda Windowsê…
+t-b89d29ce = Li benda Windowsê…
+
 # pt: Estatísticas do PC
 # tr: Statîstîkên PC
 t-04187dbb = Statîstîkên PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Tevî sepan di paşperdeyê de jî dixebitin
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Tevî sepan di paşperdeyê de jî dixebitin · hin ji wan berê ji bernameyeke din re ne
 t-403a87a9 = Tevî sepan di paşperdeyê de jî dixebitin · hin ji wan berê ji bernameyeke din re ne
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Dixebite: telefon dikare rasterast bigihîje vê komputerê, heta dema operator IPv4 di nav xerîdaran de parve dike jî
+t-3dd80ca9 = Dixebite: telefon dikare rasterast bigihîje vê komputerê, heta dema operator IPv4 di nav xerîdaran de parve dike jî
 
 # pt: Ganho
 # tr: Zêdekirin
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Şiirên kêm
 # tr: Vekirî, lê koleksiyon kêm e
 t-c6530741 = Vekirî, lê koleksiyon kêm e
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Di Windowsê de vekirî ye, lê bê navnîşan e: router an operator dide
+t-80f08bd8 = Di Windowsê de vekirî ye, lê bê navnîşan e: router an operator dide
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Vekirî, lê dest pê nekir (tomarê bibîne)
 t-051d5c16 = Vekirî, lê dest pê nekir (tomarê bibîne)
+
+# pt: Ligar IPv6
+# tr: IPv6 veke
+t-fb395fcd = IPv6 veke
 
 # pt: Ligar esta saída
 # tr: Vê derketinê veke

@@ -80,6 +80,11 @@ pub fn estado(ep: &iroh::Endpoint) -> Estado {
     decidir(funciona, sistema::desligado_no_windows(), &sistema::placas())
 }
 
+/// Sem o canal dos aparelhos aberto: só o que o sistema diz.
+pub fn estado_sem_canal() -> Estado {
+    decidir(None, sistema::desligado_no_windows(), &sistema::placas())
+}
+
 /// Os argumentos do PowerShell que liga o IPv6 numa placa só. `None` se o GUID não for um GUID: ele entra no comando.
 /// `simular`: só diz o que faria (`-WhatIf`).
 pub fn comando_de_ligar(guid: &str, simular: bool) -> Option<Vec<String>> {

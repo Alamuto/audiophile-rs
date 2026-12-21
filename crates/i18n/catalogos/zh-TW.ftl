@@ -1656,6 +1656,10 @@ t-35e4797a = 省流量模式
 # tr: 在家
 t-1b48b3ad = 在家
 
+# pt: Endereço em uso
+# tr: 正在使用的位址
+t-89938a42 = 正在使用的位址
+
 # pt: Espera até a última faixa começar
 # tr: 等到最後一首開始播放
 t-d75d443f = 等到最後一首開始播放
@@ -1704,6 +1708,18 @@ t-e3c57706 = 使用行動數據時，音樂最高 96 kbps
 # tr: 電腦上的 Audiophile 版本早於 2.0，不會傳送收藏。請在電腦上更新應用程式。在此之前，一切維持原樣。
 t-aa31648a = 電腦上的 Audiophile 版本早於 2.0，不會傳送收藏。請在電腦上更新應用程式。在此之前，一切維持原樣。
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: 電腦的 Windows 中 IPv6 已關閉。請在電腦上開啟「設定 › 裝置」並選擇「開啟 IPv6」：有助於直接連線。
+t-b8e593a2 = 電腦的 Windows 中 IPv6 已關閉。請在電腦上開啟「設定 › 裝置」並選擇「開啟 IPv6」：有助於直接連線。
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: 電腦的整個 Windows 都關閉了 IPv6。開啟後有助於直接連線。
+t-c9014dc0 = 電腦的整個 Windows 都關閉了 IPv6。開啟後有助於直接連線。
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: 電腦沒有 IPv6：由路由器或電信業者提供。有了它，直接連線會更容易。
+t-07d4802e = 電腦沒有 IPv6：由路由器或電信業者提供。有了它，直接連線會更容易。
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: 電腦不允許這支手機聆聽收藏。請在電腦上開啟「裝置」，為它開啟「聆聽」。
 t-b36a1bcf = 電腦不允許這支手機聆聽收藏。請在電腦上開啟「裝置」，為它開啟「聆聽」。
@@ -1711,6 +1727,10 @@ t-b36a1bcf = 電腦不允許這支手機聆聽收藏。請在電腦上開啟「�
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: 電腦需要開機、連上網路，且 Audiophile 處於開啟狀態。
 t-ec646a67 = 電腦需要開機、連上網路，且 Audiophile 處於開啟狀態。
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: 電腦有 IPv6，但這支手機所在的網路沒有。換個網路也許可以直接連線。
+t-8e7f7646 = 電腦有 IPv6，但這支手機所在的網路沒有。換個網路也許可以直接連線。
 
 # pt: O arquivo do PC, sem mexer
 # tr: 電腦上的檔案（未更動）
@@ -5112,6 +5132,10 @@ t-861a66a3 = 無法重新啟動 App：{ $e }
 # tr: Windows 不允許寫入這個資料夾：你可以聽裡面的內容，但下載的內容存不進去。請換一個。
 t-d0b93886 = Windows 不允許寫入這個資料夾：你可以聽裡面的內容，但下載的內容存不進去。請換一個。
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows 未能開啟 IPv6
+t-3d1f28ba = Windows 未能開啟 IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: 位址必須以 https:// 開頭
 t-482c0ec8 = 位址必須以 https:// 開頭
@@ -7613,6 +7637,10 @@ t-68170255 = 目前：{ $nome_atual } · 在封面沒有色彩或已關閉封面
 # tr: 高音
 t-0b909272 = 高音
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: 在此網路中尚無法檢查
+t-61074fb8 = 在此網路中尚無法檢查
+
 # pt: Ainda não procurou nesta sessão
 # tr: 本次工作階段尚未檢查
 t-2c9de66c = 本次工作階段尚未檢查
@@ -7953,6 +7981,14 @@ t-76ce2857 = 復原
 # tr: 復原上一個
 t-8b59f4ba = 復原上一個
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: 系統設定在整個 Windows 中關閉了它。應用程式不會變更該設定
+t-041dbb55 = 系統設定在整個 Windows 中關閉了它。應用程式不會變更該設定
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: 此網路卡的 IPv6 在 Windows 中已關閉。開啟後有助於手機直接連線電腦，外出時音質更好
+t-15a7dad7 = 此網路卡的 IPv6 在 Windows 中已關閉。開啟後有助於手機直接連線電腦，外出時音質更好
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: 關閉時，只有已配對的裝置能連線
 t-1744711a = 關閉時，只有已配對的裝置能連線
@@ -8041,6 +8077,10 @@ t-4dd33749 = 隱藏重複的曲目
 # tr: 轉換用的空間
 t-e388d2bb = 轉換用的空間
 
+# pt: Esperando o Windows…
+# tr: 正在等待 Windows…
+t-b89d29ce = 正在等待 Windows…
+
 # pt: Estatísticas do PC
 # tr: 電腦統計
 t-04187dbb = 電腦統計
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = 即使 App 在背景執行也能運作
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: 即使 App 在背景執行也能運作 · 有些已被其他程式使用
 t-403a87a9 = 即使 App 在背景執行也能運作 · 有些已被其他程式使用
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: 正常：即使電信業者讓多個用戶共用 IPv4，手機也能直接連線這部電腦
+t-3dd80ca9 = 正常：即使電信業者讓多個用戶共用 IPv4，手機也能直接連線這部電腦
 
 # pt: Ganho
 # tr: 增益
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = 缺少的歌詞
 # tr: 已開啟，但缺少收藏
 t-c6530741 = 已開啟，但缺少收藏
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Windows 中已開啟，但沒有位址：由路由器或電信業者提供
+t-80f08bd8 = Windows 中已開啟，但沒有位址：由路由器或電信業者提供
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: 已開啟，但未能啟動（請查看記錄）
 t-051d5c16 = 已開啟，但未能啟動（請查看記錄）
+
+# pt: Ligar IPv6
+# tr: 開啟 IPv6
+t-fb395fcd = 開啟 IPv6
 
 # pt: Ligar esta saída
 # tr: 開啟此輸出

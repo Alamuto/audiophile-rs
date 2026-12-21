@@ -1656,6 +1656,10 @@ t-35e4797a = Tiết kiệm dữ liệu
 # tr: Ở nhà
 t-1b48b3ad = Ở nhà
 
+# pt: Endereço em uso
+# tr: Địa chỉ đang dùng
+t-89938a42 = Địa chỉ đang dùng
+
 # pt: Espera até a última faixa começar
 # tr: Chờ đến khi bài cuối cùng bắt đầu
 t-d75d443f = Chờ đến khi bài cuối cùng bắt đầu
@@ -1704,6 +1708,18 @@ t-e3c57706 = Khi dùng dữ liệu di động, nhạc tối đa 96 kbps
 # tr: Audiophile trên PC cũ hơn 2.0 nên không gửi được bộ sưu tập. Hãy cập nhật ứng dụng trên PC: cho đến lúc đó, mọi thứ vẫn hoạt động như trước.
 t-aa31648a = Audiophile trên PC cũ hơn 2.0 nên không gửi được bộ sưu tập. Hãy cập nhật ứng dụng trên PC: cho đến lúc đó, mọi thứ vẫn hoạt động như trước.
 
+# pt: O IPv6 está desligado no Windows do PC. Lá, abra Configurações › Aparelhos e toque em Ligar IPv6: ajuda a conexão direta.
+# tr: IPv6 đang tắt trong Windows của PC. Trên PC, mở Cài đặt › Thiết bị và chọn Bật IPv6: giúp kết nối trực tiếp.
+t-b8e593a2 = IPv6 đang tắt trong Windows của PC. Trên PC, mở Cài đặt › Thiết bị và chọn Bật IPv6: giúp kết nối trực tiếp.
+
+# pt: O IPv6 está desligado no Windows inteiro do PC. Ligado, ajuda a conexão direta.
+# tr: IPv6 đang tắt trong toàn bộ Windows của PC. Khi bật, nó giúp kết nối trực tiếp.
+t-c9014dc0 = IPv6 đang tắt trong toàn bộ Windows của PC. Khi bật, nó giúp kết nối trực tiếp.
+
+# pt: O PC está sem IPv6: quem dá é o roteador ou a operadora. Com ele, a conexão direta fica mais fácil.
+# tr: PC không có IPv6: bộ định tuyến hoặc nhà mạng cấp. Có nó, kết nối trực tiếp dễ hơn.
+t-07d4802e = PC không có IPv6: bộ định tuyến hoặc nhà mạng cấp. Có nó, kết nối trực tiếp dễ hơn.
+
 # pt: O PC não deixa este celular ouvir a coleção. No PC, abra Aparelhos e ligue "Ouvir" para ele.
 # tr: PC không cho điện thoại này nghe bộ sưu tập. Trên PC, mở Thiết bị và bật "Nghe" cho nó.
 t-b36a1bcf = PC không cho điện thoại này nghe bộ sưu tập. Trên PC, mở Thiết bị và bật "Nghe" cho nó.
@@ -1711,6 +1727,10 @@ t-b36a1bcf = PC không cho điện thoại này nghe bộ sưu tập. Trên PC, 
 # pt: O PC precisa estar ligado, com internet e com o Audiophile aberto.
 # tr: PC phải được bật, có internet và đang mở Audiophile.
 t-ec646a67 = PC phải được bật, có internet và đang mở Audiophile.
+
+# pt: O PC tem IPv6, mas a rede deste celular não. Em outra rede, o direto pode funcionar.
+# tr: PC có IPv6, nhưng mạng của điện thoại này thì không. Ở mạng khác, kết nối trực tiếp có thể hoạt động.
+t-8e7f7646 = PC có IPv6, nhưng mạng của điện thoại này thì không. Ở mạng khác, kết nối trực tiếp có thể hoạt động.
 
 # pt: O arquivo do PC, sem mexer
 # tr: Tệp trên PC, không thay đổi
@@ -5112,6 +5132,10 @@ t-861a66a3 = Không khởi động lại được ứng dụng: { $e }
 # tr: Windows không cho ghi vào thư mục này: bạn vẫn nghe được những gì có trong đó, nhưng phần tải về sẽ không tới nơi. Hãy chọn thư mục khác.
 t-d0b93886 = Windows không cho ghi vào thư mục này: bạn vẫn nghe được những gì có trong đó, nhưng phần tải về sẽ không tới nơi. Hãy chọn thư mục khác.
 
+# pt: O Windows não ligou o IPv6
+# tr: Windows chưa bật IPv6
+t-3d1f28ba = Windows chưa bật IPv6
+
 # pt: O endereço precisa começar com https://
 # tr: Địa chỉ phải bắt đầu bằng https://
 t-482c0ec8 = Địa chỉ phải bắt đầu bằng https://
@@ -7613,6 +7637,10 @@ t-68170255 = Hiện tại: { $nome_atual } · áp dụng khi ảnh bìa không c
 # tr: Âm cao
 t-0b909272 = Âm cao
 
+# pt: Ainda não deu para conferir nesta rede
+# tr: Chưa kiểm tra được trên mạng này
+t-61074fb8 = Chưa kiểm tra được trên mạng này
+
 # pt: Ainda não procurou nesta sessão
 # tr: Chưa kiểm tra trong phiên này
 t-2c9de66c = Chưa kiểm tra trong phiên này
@@ -7953,6 +7981,14 @@ t-76ce2857 = Hoàn tác
 # tr: Hoàn tác lần gần nhất
 t-8b59f4ba = Hoàn tác lần gần nhất
 
+# pt: Desligado no Windows inteiro, por uma configuração do sistema. O app não mexe nela
+# tr: Bị tắt trong toàn bộ Windows bởi một cài đặt hệ thống. Ứng dụng không thay đổi cài đặt đó
+t-041dbb55 = Bị tắt trong toàn bộ Windows bởi một cài đặt hệ thống. Ứng dụng không thay đổi cài đặt đó
+
+# pt: Desligado no Windows nesta placa de rede. Ligado, ajuda o celular a chegar direto ao PC, com som melhor fora de casa
+# tr: Đang tắt trong Windows trên card mạng này. Khi bật, nó giúp điện thoại kết nối trực tiếp với PC, âm thanh tốt hơn khi ra ngoài
+t-15a7dad7 = Đang tắt trong Windows trên card mạng này. Khi bật, nó giúp điện thoại kết nối trực tiếp với PC, âm thanh tốt hơn khi ra ngoài
+
 # pt: Desligado, só os aparelhos já pareados conectam
 # tr: Khi tắt, chỉ các thiết bị đã ghép nối mới kết nối được
 t-1744711a = Khi tắt, chỉ các thiết bị đã ghép nối mới kết nối được
@@ -8041,6 +8077,10 @@ t-4dd33749 = Ẩn bài hát trùng lặp
 # tr: Dung lượng cho chuyển đổi
 t-e388d2bb = Dung lượng cho chuyển đổi
 
+# pt: Esperando o Windows…
+# tr: Đang chờ Windows…
+t-b89d29ce = Đang chờ Windows…
+
 # pt: Estatísticas do PC
 # tr: Thống kê của PC
 t-04187dbb = Thống kê của PC
@@ -8124,6 +8164,10 @@ t-9fca3fb2 = Hoạt động cả khi ứng dụng chạy nền
 # pt: Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa
 # tr: Hoạt động cả khi ứng dụng chạy nền · một số đã được chương trình khác sử dụng
 t-403a87a9 = Hoạt động cả khi ứng dụng chạy nền · một số đã được chương trình khác sử dụng
+
+# pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
+# tr: Đang hoạt động: điện thoại có thể kết nối trực tiếp với PC này, kể cả khi nhà mạng chia sẻ IPv4 giữa các khách hàng
+t-3dd80ca9 = Đang hoạt động: điện thoại có thể kết nối trực tiếp với PC này, kể cả khi nhà mạng chia sẻ IPv4 giữa các khách hàng
 
 # pt: Ganho
 # tr: Độ lợi
@@ -8217,9 +8261,17 @@ t-ae0b1fd0 = Lời bài hát còn thiếu
 # tr: Đang bật, nhưng thiếu bộ sưu tập
 t-c6530741 = Đang bật, nhưng thiếu bộ sưu tập
 
+# pt: Ligado no Windows, mas sem endereço: quem dá é o roteador ou a operadora
+# tr: Đã bật trong Windows nhưng chưa có địa chỉ: bộ định tuyến hoặc nhà mạng cấp
+t-80f08bd8 = Đã bật trong Windows nhưng chưa có địa chỉ: bộ định tuyến hoặc nhà mạng cấp
+
 # pt: Ligado, mas não subiu (veja o registro)
 # tr: Đang bật, nhưng chưa khởi động được (xem nhật ký)
 t-051d5c16 = Đang bật, nhưng chưa khởi động được (xem nhật ký)
+
+# pt: Ligar IPv6
+# tr: Bật IPv6
+t-fb395fcd = Bật IPv6
 
 # pt: Ligar esta saída
 # tr: Bật đầu ra này

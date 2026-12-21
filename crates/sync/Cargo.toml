@@ -46,3 +46,4 @@ windows-sys = { version = "0.61", features = [
 [dev-dependencies]
 # um relay de verdade no próprio teste (R11.8); a mesma versão que o iroh já traz
 iroh-relay = { version = "1.6", default-features = false, features = ["server"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
