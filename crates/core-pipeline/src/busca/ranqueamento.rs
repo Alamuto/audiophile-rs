@@ -417,10 +417,18 @@ fn nota_correspondencia(consulta: &str, pasta: &str, nomes: &[&str], tipo: Tipo)
     if tipo == Tipo::Faixa {
         palheiro.extend(tokens(&nomes.join(" ")));
     }
+    let mut queridas: HashSet<String> = tokens(consulta).into_iter().collect();
+    // "Ao Vivo" e "Live" são a mesma coisa para quem pediu uma versão ao vivo
+    let vivo = |x: &HashSet<String>| x.contains("live") || (x.contains("ao") && x.contains("vivo"));
+    if vivo(&queridas) {
+        queridas.insert("live".into());
+        if vivo(&palheiro) {
+            palheiro.extend(["live", "ao", "vivo"].map(str::to_owned));
+        }
+    }
     let achadas = q.iter().filter(|t| palheiro.contains(*t)).count();
     let mut nota = achadas as f64 / q.len() as f64;
     let mut avisos = Vec::new();
-    let queridas: HashSet<String> = tokens(consulta).into_iter().collect();
     let ruins: Vec<&str> = INDESEJADAS
         .iter()
         .copied()
@@ -880,6 +888,9 @@ pub(crate) mod testes {
         assert_eq!(c[0].fonte.usuario, "studio");
         assert!(c[1].avisos.iter().any(|w| w.contains("versão diferente")));
         assert_eq!(rank("tower of power t.o.p live", &r)[0].fonte.usuario, "live");
+        let c = rank("tower of power t.o.p ao vivo", &r);
+        assert_eq!(c[0].fonte.usuario, "live");
+        assert!(!c[0].avisos.iter().any(|w| w.contains("versão diferente")));
     }
 
     #[test]

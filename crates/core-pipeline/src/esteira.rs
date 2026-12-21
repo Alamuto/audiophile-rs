@@ -450,6 +450,8 @@ impl Esteira {
         Ok(match p.estado {
             Estado::Quarentena => Some(Estado::Verificando),
             Estado::SemResultado | Estado::NaWishlist => Some(Estado::Buscando),
+            // procura de novo em vez de escolher: os plugins e a rede podem ter coisa melhor agora
+            Estado::Escolhendo if p.consulta.is_some() => Some(Estado::Buscando),
             Estado::Erro => {
                 let antes = self
                     .pedidos

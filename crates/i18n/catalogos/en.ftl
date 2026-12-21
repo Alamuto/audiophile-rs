@@ -5657,6 +5657,18 @@ t-bfc9e9f5 = The pipeline didn't start: { $e }
 # tr: In progress
 t-90c43e00 = In progress
 
+# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
+# tr: Each one goes back to the start: first the link's site and your plugins, then Soulseek. With many requests, it can take hours.
+t-d64e07ff = Each one goes back to the start: first the link's site and your plugins, then Soulseek. With many requests, it can take hours.
+
+# pt: Cancelar todos
+# tr: Cancel all
+t-1d9e0395 = Cancel all
+
+# pt: Cancelar {n} pedidos?
+# tr: Cancel {n} requests?
+t-69bca98f = Cancel { $n } requests?
+
 # pt: Coleção da esteira
 # tr: Pipeline collection
 t-47d407bf = Pipeline collection
@@ -5745,6 +5757,10 @@ t-ae07f08a = “{ $nome }” profile ended with problems (code { $a0 }); details
 # tr: Looking for a better version of {a0}: follow it on the Pipeline screen
 t-b3a4e580 = Looking for a better version of { $a0 }: follow it on the Pipeline screen
 
+# pt: Procurar de novo {n} pedidos?
+# tr: Search again for {n} requests?
+t-db29b31f = Search again for { $n } requests?
+
 # pt: Procurar versão melhor
 # tr: Look for a better version
 t-e4c99093 = Look for a better version
@@ -5761,9 +5777,17 @@ t-58f0d64c = Ready
 # tr: Removal confirmed: the Opus files leave ready (they go to the trash)
 t-0a5e2bfa = Removal confirmed: the Opus files leave ready (they go to the trash)
 
+# pt: Rever todos
+# tr: Review all
+t-8f48f994 = Review all
+
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Reviews discarded: the files stay as they are
 t-6750deae = Reviews discarded: the files stay as they are
+
+# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
+# tr: Only the ones waiting for you. The wishlist, the quarantine and your collection stay as they are.
+t-868c64c8 = Only the ones waiting for you. The wishlist, the quarantine and your collection stay as they are.
 
 # pt: Todos
 # tr: All

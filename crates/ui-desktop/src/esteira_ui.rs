@@ -109,6 +109,14 @@ impl EsteiraUi {
         self.pedidos.iter().filter(|p| f.aceita(p.estado)).count()
     }
 
+    /// Os que esperam uma decisão e podem ser revistos ou cancelados juntos. A quarentena pede um olhar em cada um, e
+    /// a wishlist espera de propósito.
+    pub fn em_espera(&self) -> Vec<String> {
+        let vale = |e: Estado| matches!(e, Estado::Escolhendo | Estado::SemResultado | Estado::Erro);
+        let v = self.pedidos.iter().filter(|p| vale(p.estado));
+        v.map(|p| p.id.clone()).collect()
+    }
+
     pub fn selecionado(&self) -> Option<&Pedido> {
         let id = self.sel.as_deref()?;
         self.pedidos.iter().find(|p| p.id == id)
@@ -145,6 +153,9 @@ pub enum AcaoEsteira {
     Filtro(Filtro),
     Selecionar(String),
     TentarDeNovo(String),
+    /// Pergunta antes de mexer em todos os que esperam (`true`: procurar de novo; `false`: cancelar).
+    PerguntarTodos(bool),
+    Todos(bool),
     AceitarQuarentena(String),
     Cancelar(String),
     Escolher(String, String),
@@ -295,6 +306,42 @@ impl Casca {
                         .saltar_para(0.0);
                     self.alvo("est_detalhe", "smooth", 1.0);
                     self.esteira_recarregar(cx);
+                }
+            }
+            AcaoEsteira::PerguntarTodos(rever) => {
+                let n = self.esteira.em_espera().len();
+                let (icone, titulo, texto, botao) = if *rever {
+                    (
+                        "rotate-ccw",
+                        trf!("Procurar de novo {n} pedidos?", n = n),
+                        tr!(
+                            "Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas."
+                        ),
+                        tr!("Rever todos"),
+                    )
+                } else {
+                    (
+                        "x",
+                        trf!("Cancelar {n} pedidos?", n = n),
+                        tr!("Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão."),
+                        tr!("Cancelar todos"),
+                    )
+                };
+                self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+                    icone,
+                    titulo,
+                    texto: texto.to_owned(),
+                    botao: botao.to_owned(),
+                    acao: Box::new(crate::app::Acao::Esteira(AcaoEsteira::Todos(*rever))),
+                });
+            }
+            AcaoEsteira::Todos(rever) => {
+                for id in self.esteira.em_espera() {
+                    self.esteira_mandar(if *rever {
+                        Comando::TentarDeNovo(id)
+                    } else {
+                        Comando::Cancelar(id)
+                    });
                 }
             }
             AcaoEsteira::TentarDeNovo(id) => self.esteira_mandar(Comando::TentarDeNovo(id.clone())),

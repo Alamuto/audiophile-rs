@@ -307,6 +307,14 @@ fn automatico_baixa_e_entra_na_esteira() {
 }
 
 #[test]
+fn quem_espera_escolha_pode_ser_procurado_de_novo() {
+    let mut a = Amb::new("pedir-rever", vec![r("a"), r("b")]);
+    let p = a.pedir("tower of power t.o.p", false);
+    assert_eq!(a.p(&p.id).estado, Estado::Escolhendo);
+    assert_eq!(a.e.tentar_de_novo(&p.id).unwrap().estado, Estado::Buscando);
+}
+
+#[test]
 fn conclusao_percebida_pelo_relogio() {
     let mut a = Amb::new("pedir-relogio", vec![r("a"), r("b")]);
     let p = a.pedir("tower of power t.o.p", true);

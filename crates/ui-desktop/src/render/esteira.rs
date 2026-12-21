@@ -347,6 +347,15 @@ impl Casca {
                     ),
             );
         }
+        if self.esteira.filtro == Filtro::Esperando && self.esteira.em_espera().len() > 1 {
+            for (id, icone, nome, rever) in [
+                ("est_rever_todos", "rotate-ccw", tr!("Rever todos"), true),
+                ("est_cancelar_todos", "x", tr!("Cancelar todos"), false),
+            ] {
+                let acao = Acao::Esteira(AcaoEsteira::PerguntarTodos(rever));
+                d = d.child(self.botao(id, Some(icone), nome, false, v, cx, acao));
+            }
+        }
         if let Some(err) = &self.esteira.erro {
             d = d.child(
                 tipo(div(), t().tipo.caption)
@@ -651,14 +660,14 @@ impl Casca {
         }
         if matches!(
             est,
-            Estado::Erro | Estado::SemResultado | Estado::NaWishlist | Estado::Quarentena
+            Estado::Erro | Estado::SemResultado | Estado::NaWishlist | Estado::Quarentena | Estado::Escolhendo
         ) {
             n_botoes += 1;
             botoes = botoes.child(self.botao(
                 "est_tentar",
                 Some("rotate-ccw"),
                 tr!("Tentar de novo"),
-                est != Estado::Quarentena,
+                !matches!(est, Estado::Quarentena | Estado::Escolhendo),
                 v,
                 cx,
                 e(AcaoEsteira::TentarDeNovo(id.clone())),

@@ -135,7 +135,7 @@ impl Estado {
             // o caminho feliz, um passo por vez
             (Novo, Buscando)
                 | (Buscando, Escolhendo)
-                | (Escolhendo, NaFila)
+                | (Escolhendo, NaFila | Buscando)
                 | (NaFila, Baixando)
                 | (Baixando, Verificando)
                 | (Verificando, Importando)
