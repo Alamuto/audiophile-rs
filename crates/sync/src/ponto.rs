@@ -24,6 +24,8 @@ pub enum Rede {
     Fixo(std::net::SocketAddr),
     /// Sem descoberta, sem IP e sem os relays da n0: só o relay próprio dado depois (testes).
     SoRelayProprio,
+    /// Como `SoRelayProprio`, mas também com IP: a internet inteira de mentira do laboratório (testes).
+    Laboratorio,
 }
 
 /// Lê a chave guardada ou cria uma (e guarda).
@@ -59,7 +61,7 @@ pub async fn abrir_na_porta(
     alpns: Vec<Vec<u8>>,
     arquivo: &Path,
 ) -> Result<Endpoint, String> {
-    if !matches!(rede, Rede::Internet | Rede::Local) {
+    if !matches!(rede, Rede::Internet | Rede::Local | Rede::Laboratorio) {
         return abrir(chave, rede, alpns).await;
     }
     let guardada: Option<Portas> = std::fs::read(arquivo)
@@ -67,12 +69,23 @@ pub async fn abrir_na_porta(
         .and_then(|b| serde_json::from_slice(&b).ok());
     if let Some(p) = guardada.filter(|p| p.v4 != 0) {
         match abrir_com(chave.clone(), rede, alpns.clone(), p).await {
-            Ok(ep) => return Ok(ep),
+            Ok(ep) => {
+                // a primeira abertura foi sem IPv6: agora que há, a porta dele também fica
+                if p.v6 == 0 {
+                    guardar_portas(&ep, arquivo);
+                }
+                return Ok(ep);
+            }
             Err(e) => tracing::warn!("aparelhos: porta {} ocupada, uso outra desta vez: {e}", p.v4),
         }
         return abrir(chave, rede, alpns).await;
     }
     let ep = abrir(chave, rede, alpns).await?;
+    guardar_portas(&ep, arquivo);
+    Ok(ep)
+}
+
+fn guardar_portas(ep: &Endpoint, arquivo: &Path) {
     let mut p = Portas::default();
     for s in ep.bound_sockets() {
         if s.is_ipv4() {
@@ -87,7 +100,6 @@ pub async fn abrir_na_porta(
     {
         tracing::warn!("aparelhos: não guardei a porta: {e}");
     }
-    Ok(ep)
 }
 
 /// Abre o ponto iroh com a chave e os ALPN dados.
@@ -104,6 +116,9 @@ async fn abrir_com(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>, portas: Po
         Rede::SoRelayProprio => Endpoint::builder(presets::Minimal)
             .relay_mode(iroh::RelayMode::Custom(iroh::RelayMap::empty()))
             .clear_ip_transports(),
+        Rede::Laboratorio => {
+            Endpoint::builder(presets::Minimal).relay_mode(iroh::RelayMode::Custom(iroh::RelayMap::empty()))
+        }
         Rede::Local => Endpoint::builder(presets::Minimal).relay_mode(iroh::RelayMode::Disabled),
         Rede::Fixo(a) => Endpoint::builder(presets::Minimal)
             .relay_mode(iroh::RelayMode::Disabled)
@@ -186,14 +201,30 @@ pub fn tipo_de_endereco(ip: std::net::IpAddr) -> &'static str {
         }
         std::net::IpAddr::V6(i) => {
             let s = i.segments();
-            if i.is_loopback() || (s[0] & 0xffc0) == 0xfe80 {
-                "interno"
+            if s[..3] == [0xfd7a, 0x115c, 0xa1e0] {
+                // a faixa do Tailscale
+                "virtual"
             } else if (s[0] & 0xfe00) == 0xfc00 {
                 "local"
-            } else {
+            } else if s[..2] == [0x2001, 0] || s[0] == 0x2002 {
+                // Teredo e 6to4: IPv6 dentro de IPv4, por servidores de terceiros; não servem de caminho direto
+                "tunel"
+            } else if (s[0] & 0xe000) == 0x2000 && s[..2] != [0x2001, 0xdb8] {
                 "ipv6"
+            } else {
+                "interno"
             }
         }
+    }
+}
+
+/// Vale mandar este endereço ao celular? Fora os que só existem neste computador, os túneis (Teredo) e o IPv6 de VPN
+/// (o IPv4 dela já vai).
+pub fn serve_ao_aparelho(ip: std::net::IpAddr) -> bool {
+    match tipo_de_endereco(ip) {
+        "interno" | "tunel" => false,
+        "virtual" => ip.is_ipv4(),
+        _ => true,
     }
 }
 
@@ -257,6 +288,7 @@ pub async fn relays_da_n0(ep: &Endpoint) {
 pub struct Retrato {
     /// O UDP sai para a internet (sem ele, só relay).
     pub udp: bool,
+    /// Tem IPv6 de verdade com a internet (Teredo não conta).
     pub ipv6: bool,
     /// O roteador ou a operadora troca de porta a cada destino: o furo de NAT costuma falhar.
     pub nat_dificil: Option<bool>,
@@ -283,13 +315,15 @@ pub fn retrato(ep: &Endpoint) -> Retrato {
         enderecos: a
             .ip_addrs()
             .map(|s| (s.to_string(), tipo_de_endereco(s.ip()).to_owned()))
-            .filter(|(_, t)| t != "interno")
+            .filter(|(_, t)| t != "interno" && t != "tunel")
             .collect(),
         ..Default::default()
     };
     if let Some(r) = r {
         v.udp = r.has_udp();
-        v.ipv6 = r.udp_v6;
+        v.ipv6 = r.udp_v6
+            && r.global_v6.is_none_or(|x| tipo_de_endereco((*x.ip()).into()) == "ipv6")
+            && v.enderecos.iter().any(|(_, t)| t == "ipv6");
         v.nat_dificil = r.mapping_varies_by_dest();
         v.publico = r
             .global_v4
@@ -318,10 +352,15 @@ pub fn retrato(ep: &Endpoint) -> Retrato {
 /// O endereço do outro lado está na mesma casa que os `meus`? O iroh às vezes escolhe o IPv6 público entre dois
 /// aparelhos do mesmo Wi-Fi: lá os dois têm o mesmo começo (/64).
 fn na_mesma_rede(ip: std::net::IpAddr, meus: &[std::net::IpAddr]) -> bool {
-    if matches!(tipo_de_endereco(ip), "local" | "interno") || meus.contains(&ip) {
+    let tipo = tipo_de_endereco(ip);
+    if tipo == "interno" || (tipo == "local" && ip.is_ipv4()) || meus.contains(&ip) {
         return true;
     }
     let std::net::IpAddr::V6(a) = ip else { return false };
+    // numa VPN todos têm o mesmo começo, em casa ou não
+    if tipo == "virtual" {
+        return false;
+    }
     meus.iter()
         .any(|m| matches!(m, std::net::IpAddr::V6(b) if a.segments()[..4] == b.segments()[..4]))
 }
@@ -358,6 +397,20 @@ pub fn lugar(ep: &Endpoint, conn: &iroh::endpoint::Connection) -> &'static str {
         .iter()
         .any(|p| matches!(p.remote_addr(), iroh::TransportAddr::Ip(a) if na_mesma_rede(a.ip(), &meus)));
     if em_casa { "local" } else { "direto" }
+}
+
+/// "ipv4", "ipv6", ou "" (no relay ou sem caminho): por qual dos dois a música vem.
+pub fn versao_ip(conn: &iroh::endpoint::Connection) -> &'static str {
+    match conn
+        .paths()
+        .iter()
+        .find(|p| p.is_selected())
+        .map(|p| p.remote_addr().clone())
+    {
+        Some(iroh::TransportAddr::Ip(a)) if a.ip().to_canonical().is_ipv6() => "ipv6",
+        Some(iroh::TransportAddr::Ip(_)) => "ipv4",
+        _ => "",
+    }
 }
 
 /// O tempo de ida e volta do caminho em uso, em ms.
@@ -409,13 +462,22 @@ mod testes {
     #[test]
     fn mesma_rede_pelo_ipv6_e_pelo_ip_de_casa() {
         let ip = |s: &str| s.parse::<std::net::IpAddr>().unwrap();
-        let meus = [ip("192.168.0.5"), ip("2804:14c:1:2::5"), ip("100.70.1.2")];
+        let meus = [
+            ip("192.168.0.5"),
+            ip("2804:14c:1:2::5"),
+            ip("100.70.1.2"),
+            ip("fd7a:115c:a1e0::1"),
+            ip("fd12:3456:789a:1::5"),
+        ];
         for (a, e) in [
             ("192.168.0.9", true),
             ("2804:14c:1:2:aaaa::9", true),
             ("2804:14c:1:3::9", false),
             ("100.70.1.2", true),
             ("100.70.1.3", false),
+            ("fd7a:115c:a1e0::7", false),
+            ("fd12:3456:789a:1::9", true),
+            ("fd99:3456:789a:1::9", false),
             ("177.10.0.1", false),
         ] {
             assert_eq!(na_mesma_rede(ip(a), &meus), e, "{a}");
@@ -431,9 +493,28 @@ mod testes {
             ("8.8.8.8", "publico"),
             ("fe80::1", "interno"),
             ("fd7a::1", "local"),
+            ("fd7a:115c:a1e0::1", "virtual"),
             ("2804:14c::1", "ipv6"),
+            ("2001:4860::1", "ipv6"),
+            ("2001:0:53aa:64c::1", "tunel"),
+            ("2002:c000:204::1", "tunel"),
+            ("2001:db8::1", "interno"),
+            ("::1", "interno"),
+            ("ff02::1", "interno"),
         ] {
             assert_eq!(tipo_de_endereco(ip.parse().unwrap()), t, "{ip}");
+        }
+        for (ip, vai) in [
+            ("2804:14c::1", true),
+            ("fd12::1", true),
+            ("192.168.0.4", true),
+            ("100.101.2.3", true),
+            ("fd7a:115c:a1e0::1", false),
+            ("fe80::1", false),
+            ("2001:0:53aa:64c::1", false),
+            ("127.0.0.1", false),
+        ] {
+            assert_eq!(serve_ao_aparelho(ip.parse().unwrap()), vai, "{ip}");
         }
     }
 

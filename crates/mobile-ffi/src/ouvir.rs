@@ -127,7 +127,7 @@ impl Aparelho {
     /// Está no relay: tenta de novo o caminho direto, sem derrubar o que está tocando.
     pub async fn tentar_direto(&self) {
         let cel = self.cel.clone();
-        let _ = RT.spawn(async move { cel.cliente().tentar_direto().await }).await;
+        let _ = RT.spawn(async move { cel.tentar_direto().await }).await;
     }
 
     /// Baixa `bytes` quaisquer do PC e mede: kbit/s.
@@ -149,6 +149,7 @@ impl Aparelho {
             serde_json::json!({
                 "lugar": c.lugar(),
                 "atraso_ms": c.atraso_ms(),
+                "ip": c.versao_ip(),
                 "aqui": aqui,
                 "erro": pc.as_ref().err().map(|e| e.codigo.clone()),
                 "pc": pc.ok(),

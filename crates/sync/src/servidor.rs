@@ -261,7 +261,7 @@ fn enderecos_diretos(ep: &iroh::Endpoint) -> Vec<String> {
             }
         }
     }
-    v.retain(|a| !a.ip().is_loopback() && !a.ip().is_unspecified());
+    v.retain(|a| !a.ip().is_unspecified() && ponto::serve_ao_aparelho(a.ip()));
     v.sort();
     v.dedup();
     v.into_iter().map(|a| a.to_string()).collect()
@@ -428,6 +428,8 @@ impl Nucleo {
                 "rede": ponto::retrato(&self.ep),
                 "caminho": conn.as_ref().map(ponto::caminho).unwrap_or(""),
                 "atraso_ms": conn.as_ref().and_then(ponto::atraso_ms),
+                "ip": conn.as_ref().map(ponto::versao_ip).unwrap_or(""),
+                "ipv6": crate::ipv6::estado(&self.ep).chave(),
                 "caminhos": conn.as_ref().map(ponto::caminhos_texto).unwrap_or_default(),
             }));
         }

@@ -9,6 +9,7 @@ pub mod aparelho;
 pub mod aparelhos;
 pub mod catalogo;
 pub mod celular;
+pub mod ipv6;
 pub mod manifesto;
 pub mod pareamento;
 pub mod ponto;

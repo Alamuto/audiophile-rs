@@ -441,6 +441,8 @@ impl Cliente {
     /// relay ao chegar em casa. Com ele, refaz os endereços e tenta o caminho direto já.
     pub async fn rede_mudou(&self) {
         self.falha.lock().unwrap().take();
+        // rede nova: a tentativa de há pouco não diz nada desta
+        self.tentou_direto.lock().unwrap().take();
         self.ponto().network_change().await;
         self.mudou.notify_waiters();
     }
@@ -690,6 +692,11 @@ impl Cliente {
     /// O atraso de ida e volta do caminho de agora, em ms.
     pub fn atraso_ms(&self) -> Option<u64> {
         ponto::atraso_ms(&self.viva()?)
+    }
+
+    /// "ipv4", "ipv6" ou "" (relay ou sem conexão).
+    pub fn versao_ip(&self) -> &'static str {
+        self.viva().map(|c| ponto::versao_ip(&c)).unwrap_or("")
     }
 
     /// Como este aparelho vê a rede dele (a tela "Diagnóstico da conexão").

@@ -251,6 +251,17 @@ impl Celular {
         self.cliente.rede_mudou().await;
     }
 
+    /// No relay: pergunta de novo os endereços do PC (o IPv6 dele pode ter aparecido ou mudado) e tenta o caminho
+    /// direto, no máximo uma vez por minuto.
+    pub async fn tentar_direto(&self) {
+        if self.cliente.caminho().await != "relay" {
+            return;
+        }
+        if self.chamar(Operacao::Eu).await.is_ok() {
+            self.cliente.tentar_direto().await;
+        }
+    }
+
     /// "direto", "relay" ou "".
     pub async fn caminho(&self) -> &'static str {
         self.cliente.caminho().await

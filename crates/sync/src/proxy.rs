@@ -511,7 +511,7 @@ pub fn escolher_qualidade(lugar: &str, kbps: u32, pausas: u32, p: &Preferencia) 
     }
     let mut q = match lugar {
         "local" => p.em_casa,
-        "direto" => p.fora.max(Qualidade::Opus256),
+        "direto" => p.fora,
         // no relay público, nunca mais que 96k (3.8)
         "relay" => p.fora.max(Qualidade::Opus96),
         // sem conexão ainda: o meio-termo
@@ -615,9 +615,21 @@ mod testes {
         let alto = Preferencia { fora: Original, ..p };
         assert_eq!(
             escolher_qualidade("direto", 0, 0, &alto),
-            Opus256,
-            "o original só em casa"
+            Original,
+            "o que a pessoa escolheu"
         );
+        assert_eq!(
+            escolher_qualidade("direto", 1_000, 0, &alto),
+            Opus256,
+            "a rede não deu conta"
+        );
+        assert_eq!(
+            escolher_qualidade("direto", 50_000, 1, &alto),
+            Opus256,
+            "parou para carregar"
+        );
+        assert_eq!(escolher_qualidade("relay", 50_000, 0, &alto), Opus96);
+        assert_eq!(escolher_qualidade("", 0, 0, &alto), Opus160, "sem saber o caminho");
     }
 
     #[test]
