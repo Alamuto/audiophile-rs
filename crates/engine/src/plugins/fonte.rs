@@ -126,7 +126,8 @@ impl Fonte {
     fn trabalhar(&self, e: &Encomenda, eu: &Arc<AtomicBool>) -> Result<(String, PathBuf), String> {
         let nao = || i18n::tr!("nenhum plugin tem esta música").to_owned();
         let parou = || eu.load(Ordering::Relaxed);
-        let prontos = self.casa.estado().primeiro && !self.casa.ativos(Tipo::Baixar).is_empty();
+        let tem = !self.casa.ativos(Tipo::Baixar).is_empty();
+        let prontos = self.casa.estado().primeiro && tem;
         let mut consulta = e.consulta.trim().to_owned();
         let mut candidatos: Vec<String> = Vec::new();
         let mut recusa = None;
@@ -172,15 +173,17 @@ impl Fonte {
                 }
             }
         }
-        if prontos && !parou() {
-            for l in &candidatos {
+        if tem && !parou() {
+            // o link que a pessoa escolheu vale sempre; os outros lugares, só com os plugins na frente
+            let quantos = if prontos { candidatos.len() } else { 1 };
+            for l in candidatos.iter().take(quantos) {
                 match self.baixar(e, l, &consulta, eu) {
                     Ok(x) => return Ok(x),
                     Err(ErroRodar::OutroSite) => {}
                     Err(x) => recusa = Some(x.to_string()),
                 }
             }
-            if !e_link(&consulta) {
+            if prontos && !e_link(&consulta) {
                 // quem sabe procurar por palavras vem antes: não depende de ninguém ter guardado o link
                 for p in self.casa.ativos(Tipo::Baixar) {
                     if let Some(m) = p.ficha.busca.as_deref().filter(|_| !parou()) {
@@ -477,6 +480,16 @@ mod testes {
         );
         assert!(pedir(&f, "banda sol"));
         assert!(veio(&fim(&f)).contains("https://rede.example/s?q=banda"));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn o_link_escolhido_vai_ao_plugin_mesmo_com_o_soulseek_na_frente() {
+        let (d, f) = fonte("escolhido", true, None, Falso(None, vec![]));
+        f.casa.preferir(false).unwrap();
+        assert!(!pedir(&f, "banda sol"));
+        assert!(pedir(&f, "https://rede.example/1"));
+        assert!(matches!(fim(&f), Andamento::Chegou(..)), "o plugin não trouxe");
         let _ = std::fs::remove_dir_all(&d);
     }
 
