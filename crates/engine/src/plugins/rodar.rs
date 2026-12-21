@@ -205,6 +205,11 @@ pub fn rodar(
                 match &a {
                     Aviso::Salvo(c) => salvos.push(c.clone()),
                     Aviso::Erro(e) => erro = Some(e.clone()),
+                    // quem não fala o protocolo costuma escrever o motivo assim
+                    Aviso::Registro(l) if erro.is_none() => {
+                        let motivo = l.trim().strip_prefix("Error:").map(str::trim);
+                        erro = motivo.filter(|m| !m.is_empty()).map(str::to_owned);
+                    }
                     _ => {}
                 }
                 contar(&a);
@@ -348,6 +353,19 @@ mod testes {
         assert_eq!(
             com("cancela", SALVA, "https://rede.example/1", true),
             Err(ErroRodar::Cancelado)
+        );
+    }
+
+    #[test]
+    fn o_motivo_escrito_na_saida_aparece() {
+        let script = if cfg!(windows) {
+            "@echo Error: only tracks 1>&2\r\n@exit /b 1\r\n"
+        } else {
+            "#!/bin/sh\necho 'Error: only tracks' >&2\nexit 1\n"
+        };
+        assert_eq!(
+            com("motivo", script, "https://rede.example/1", false),
+            Err(ErroRodar::Falhou("only tracks".into()))
         );
     }
 }

@@ -14,6 +14,7 @@ use core_pipeline::busca::Tipo as Pedido;
 use core_pipeline::esteira::e_link;
 use core_store::servicos::LetraGuardada;
 use engine::plugins::Tipo;
+use engine::plugins::rodar::ErroRodar;
 use engine::plugins::usar::{Achado, Resultado};
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::prelude::*;
@@ -191,11 +192,6 @@ impl Casca {
                 None => return,
             },
             _ if texto.is_empty() => return,
-            Tipo::Links if e_playlist(&texto) => {
-                self.procurar.parar();
-                self.procurar.resposta = Some(Err(aviso_de_playlist().into()));
-                return;
-            }
             Tipo::Links if e_link(&texto) => Tarefa::Link(texto),
             Tipo::Links => Tarefa::OndeMais(texto),
             // um link já diz o que é: vai direto para a esteira
@@ -218,20 +214,28 @@ impl Casca {
                 return;
             }
             let k2 = k.clone();
-            let r = cx
-                .background_executor()
-                .spawn(async move {
-                    match tarefa {
+            let r =
+                cx.background_executor()
+                    .spawn(async move {
+                        match tarefa {
                         Tarefa::Musicas(q) => casa.procurar(&q, &k2).map(Resposta::Musicas),
                         Tarefa::Letras(c) => {
                             let atual = core_meta::letras::ler(&c).map(|(l, _)| texto_da_letra(&l));
                             Ok(Resposta::Letras(casa.letras(&c, &k2), atual))
                         }
-                        Tarefa::Link(l) => casa.links(&l, &k2).map(Resposta::Links),
+                        Tarefa::Link(l) => match casa.links(&l, &k2) {
+                            Err(ErroRodar::Falhou(_)) if tem_parte(&l, &["album", "playlist", "playlists"]) => {
+                                Err(ErroRodar::Falhou(
+                                    tr!("Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.")
+                                        .into(),
+                                ))
+                            }
+                            r => r.map(Resposta::Links),
+                        },
                         Tarefa::OndeMais(q) => casa.onde_mais(&q, &k2).map(Resposta::Links),
                     }
-                })
-                .await;
+                    })
+                    .await;
             let _ = this.update(cx, |me, cx| {
                 if me.procurar.trabalhando.as_ref().is_some_and(|x| Arc::ptr_eq(x, &k)) {
                     me.procurar.trabalhando = None;
@@ -274,10 +278,15 @@ pub fn tem_tempo(letra: &str) -> bool {
     core_meta::letras::interpretar(letra).is_some_and(|x| x.sincronizada())
 }
 
-/// Link de playlist: os plugins de links e os pedidos cuidam de uma música ou de um álbum por vez.
-pub fn e_playlist(link: &str) -> bool {
+/// O link tem uma destas partes no caminho?
+fn tem_parte(link: &str, partes: &[&str]) -> bool {
     let caminho = link.split(['?', '#']).next().unwrap_or(link).to_lowercase();
-    e_link(link) && caminho.split('/').skip(3).any(|p| p == "playlist" || p == "playlists")
+    e_link(link) && caminho.split('/').skip(3).any(|p| partes.contains(&p))
+}
+
+/// Link de playlist: um pedido cuida de uma música ou de um álbum por vez.
+pub fn e_playlist(link: &str) -> bool {
+    tem_parte(link, &["playlist", "playlists"])
 }
 
 pub fn aviso_de_playlist() -> &'static str {
@@ -321,6 +330,7 @@ mod testes {
         assert!(!e_playlist("https://exemplo.com/watch?v=1&list=playlist"));
         assert!(!e_playlist("https://exemplo.com/album/playlist-de-verao"));
         assert!(!e_playlist("playlist"));
+        assert!(tem_parte("https://exemplo.com/intl-pt/album/6P?si=O", &["album"]));
     }
 
     #[test]

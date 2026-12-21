@@ -6966,6 +6966,10 @@ t-792a934b = { $nome } installed
 # tr: It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
 t-2e99a0b2 = It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
 
+# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+# tr: This is the link of an album or a playlist. Paste the link of a single song here.
+t-67c3eef5 = This is the link of an album or a playlist. Paste the link of a single song here.
+
 # pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
 # tr: This is a playlist link. Paste the link of a song or an album.
 t-a7e0d03d = This is a playlist link. Paste the link of a song or an album.
