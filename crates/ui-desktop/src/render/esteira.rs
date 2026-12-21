@@ -442,12 +442,17 @@ impl Casca {
             let h = self.v(&chave, 0.0);
             let cor_p = cor_estado(p.estado, v);
             let trabalhando = atual.as_deref() == Some(p.id.as_str())
-                || matches!(p.estado, Estado::Buscando | Estado::Baixando | Estado::Convertendo);
+                || matches!(p.estado, Estado::Buscando | Estado::Baixando | Estado::Convertendo)
+                    && !self.espera_prontos(p.estado);
             let pulso = if trabalhando { pulso_lento() } else { 1.0 };
             let prog = (p.estado == Estado::Baixando)
                 .then(|| self.progresso_pedido(p))
                 .flatten();
-            let mut sub = vec![p.estado.rotulo().to_owned()];
+            let mut sub = vec![if self.espera_prontos(p.estado) {
+                tr!("Na coleção, sem a cópia convertida").to_owned()
+            } else {
+                p.estado.rotulo().to_owned()
+            }];
             if let Some((f, vel)) = prog {
                 sub.push(format!("{:.0}%", f * 100.0));
                 if vel > 0 {
@@ -756,7 +761,19 @@ impl Casca {
                         .child(trf!("Busca: {c}", c = c)),
                 )
             })
+            .when(self.espera_prontos(est), |d| {
+                d.child(
+                    tipo(div(), t().tipo.callout)
+                        .text_color(v.fraco())
+                        .child(tr!("Já dá para ouvir. A cópia convertida só é feita com uma pasta de Prontos, em Configurações › Esteira.")),
+                )
+            })
             .when(n_botoes > 0, |d| d.child(botoes))
+    }
+
+    /// O pedido já está na coleção e só espera a pasta de prontos, que ninguém escolheu.
+    fn espera_prontos(&self, e: Estado) -> bool {
+        e == Estado::Convertendo && self.motor.config().esteira.prontos.as_os_str().is_empty()
     }
 
     fn download_pedido(&self, p: &Pedido, v: &V) -> Div {
@@ -853,6 +870,10 @@ impl Casca {
             let nome = match c.ano {
                 Some(a) => format!("{} — {} ({a})", c.artista, c.album),
                 None => format!("{} — {}", c.artista, c.album),
+            };
+            let nome = match nome.strip_prefix(" — ") {
+                Some(so_album) => so_album.to_owned(),
+                None => nome,
             };
             let avisos = c.avisos.join(" · ");
             let id_p = p.id.clone();

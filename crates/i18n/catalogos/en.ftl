@@ -10166,6 +10166,10 @@ t-82cfb06b = Integrity: { $a0 } damaged
 # tr: Integrity: {a0} checked, no damage
 t-26070ddd = Integrity: { $a0 } checked, no damage
 
+# pt: Já dá para ouvir. A cópia convertida só é feita com uma pasta de Prontos, em Configurações › Esteira.
+# tr: You can already listen to it. The converted copy is only made when a Ready folder is set, in Settings › Pipeline.
+t-2462033d = You can already listen to it. The converted copy is only made when a Ready folder is set, in Settings › Pipeline.
+
 # pt: Laudo
 # tr: Report
 t-5f4f0480 = Report
@@ -10193,6 +10197,10 @@ t-d30b8173 = Timeline
 # pt: Marque ao menos uma
 # tr: Check at least one
 t-4b766b07 = Check at least one
+
+# pt: Na coleção, sem a cópia convertida
+# tr: In your collection, without the converted copy
+t-2ee6ef16 = In your collection, without the converted copy
 
 # pt: Nada ainda
 # tr: Nothing yet
