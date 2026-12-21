@@ -17,6 +17,7 @@ pub mod historia;
 pub mod instalar;
 pub mod logs;
 pub mod migracao;
+pub mod plugins;
 pub mod rede;
 mod relatos;
 pub mod remoto;

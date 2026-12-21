@@ -1,0 +1,45 @@
+# Regras dos plugins que vêm com o app.
+#
+# Cada [[regra]] casa pelo nome do serviço ou pelo site (um site vale também para os subdomínios).
+#   efeito: "permitir", "avisar", "confirmar" ou "recusar"
+#   tipos:  "baixar", "links", "letras", "dados" (vazio = todos)
+#   motivo: a frase que a pessoa lê
+#
+# Quem usa o app acrescenta as suas em `plugins/regras.toml`, na pasta de dados, com o mesmo formato.
+# Lá dá para somar e endurecer; uma regra daqui nunca fica mais fraca por causa do arquivo de lá.
+
+[[regra]]
+nome = "Tidal"
+servicos = ["Tidal"]
+sites = ["tidal.com"]
+tipos = ["baixar"]
+efeito = "recusar"
+motivo = "é um serviço pago: o Audiophile não baixa dele"
+
+[[regra]]
+nome = "Qobuz"
+servicos = ["Qobuz"]
+sites = ["qobuz.com"]
+tipos = ["baixar"]
+efeito = "recusar"
+motivo = "é um serviço pago: o Audiophile não baixa dele"
+
+[[regra]]
+nome = "Amazon Music"
+servicos = ["Amazon Music", "Amazon"]
+sites = [
+    "music.amazon.com", "music.amazon.com.br", "music.amazon.com.mx", "music.amazon.com.au", "music.amazon.co.uk",
+    "music.amazon.co.jp", "music.amazon.de", "music.amazon.fr", "music.amazon.it", "music.amazon.es",
+    "music.amazon.ca", "music.amazon.in",
+]
+tipos = ["baixar"]
+efeito = "recusar"
+motivo = "é um serviço pago: o Audiophile não baixa dele"
+
+[[regra]]
+nome = "Deezer"
+servicos = ["Deezer"]
+sites = ["deezer.com", "deezer.page.link"]
+tipos = ["baixar"]
+efeito = "recusar"
+motivo = "é um serviço pago: o Audiophile não baixa dele"

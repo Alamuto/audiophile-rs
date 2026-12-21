@@ -1,0 +1,336 @@
+//! Abre o programa de um plugin e lê o que ele conta (linhas `@flacora {…}`; o resto é registro).
+
+use std::io::{BufRead, BufReader, Read};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{RecvTimeoutError, channel};
+use std::time::{Duration, Instant};
+
+use serde_json::Value;
+
+use super::ficha::{Tipo, Valores, preencher};
+use super::regras::{Efeito, Regras, mesmo_site, site_do_link};
+use super::{Plugin, Plugins};
+
+const MAX_LINHA: u64 = 1024 * 1024;
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Aviso {
+    Faixa {
+        titulo: String,
+        artista: String,
+        album: String,
+    },
+    Etapa(String),
+    /// 0 a 1
+    Progresso(f32),
+    Salvo(PathBuf),
+    /// serviço e link
+    Links(Vec<(String, String)>),
+    Erro(String),
+    Registro(String),
+}
+
+pub fn ler_linha(linha: &str) -> Aviso {
+    let solta = || Aviso::Registro(linha.to_owned());
+    let Some(v) = linha
+        .strip_prefix("@flacora ")
+        .and_then(|j| serde_json::from_str::<Value>(j).ok())
+    else {
+        return solta();
+    };
+    let t = |k: &str| v[k].as_str().unwrap_or_default().trim().to_owned();
+    match v["event"].as_str().unwrap_or_default() {
+        "track" => Aviso::Faixa {
+            titulo: t("title"),
+            artista: t("artist"),
+            album: t("album"),
+        },
+        "stage" => Aviso::Etapa(t("text")),
+        "progress" => v["value"]
+            .as_f64()
+            .map_or_else(solta, |p| Aviso::Progresso(p.clamp(0.0, 1.0) as f32)),
+        "saved" if !t("path").is_empty() => Aviso::Salvo(t("path").into()),
+        "links" => Aviso::Links(
+            v["links"]
+                .as_object()
+                .into_iter()
+                .flatten()
+                .filter_map(|(s, l)| Some((s.clone(), l.as_str()?.to_owned())))
+                .filter(|(_, l)| l.starts_with("https://"))
+                .collect(),
+        ),
+        "error" => Aviso::Erro(t("message")),
+        _ => solta(),
+    }
+}
+
+#[derive(Debug, thiserror::Error, PartialEq, Eq)]
+pub enum ErroRodar {
+    #[error("{regra} {motivo}")]
+    Recusado { regra: String, motivo: String },
+    #[error("este plugin não cuida desse link")]
+    OutroSite,
+    #[error("cancelado")]
+    Cancelado,
+    #[error("o plugin demorou demais")]
+    Demorou,
+    #[error("{0}")]
+    Falhou(String),
+}
+
+/// O que dar ao plugin.
+pub struct Trabalho<'a> {
+    pub link: &'a str,
+    pub arquivo: &'a Path,
+    /// onde ele pode gravar
+    pub saida: &'a Path,
+    /// (opção, valor escolhido)
+    pub opcoes: &'a [(String, String)],
+    pub prazo: Duration,
+}
+
+/// Se o plugin pode receber este trabalho. Separado de [`rodar`] para a tela dizer antes.
+pub fn pode(regras: &Regras, p: &Plugin, link: &str) -> Result<(), ErroRodar> {
+    let recusa = |d: &super::Decisao| ErroRodar::Recusado {
+        regra: d.regra.clone(),
+        motivo: d.motivo.clone(),
+    };
+    if p.decisao.efeito == Efeito::Recusar {
+        return Err(recusa(&p.decisao));
+    }
+    if !matches!(p.ficha.tipo, Tipo::Baixar | Tipo::Links) {
+        return Ok(());
+    }
+    let d = regras.link(p.ficha.tipo, link);
+    if d.efeito == Efeito::Recusar {
+        return Err(recusa(&d));
+    }
+    let site = site_do_link(link).ok_or(ErroRodar::OutroSite)?;
+    if p.ficha.sites.iter().any(|s| mesmo_site(s, &site)) {
+        Ok(())
+    } else {
+        Err(ErroRodar::OutroSite)
+    }
+}
+
+/// Roda até o fim, contando o que ele diz. Devolve os arquivos salvos, só os que estão mesmo em `saida`.
+pub fn rodar(
+    casa: &Plugins,
+    p: &Plugin,
+    t: &Trabalho<'_>,
+    cancelar: &AtomicBool,
+    mut contar: impl FnMut(&Aviso),
+) -> Result<Vec<PathBuf>, ErroRodar> {
+    pode(&casa.regras().0, p, t.link)?;
+    let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
+    let programa = p
+        .ficha
+        .programa()
+        .ok_or_else(|| ErroRodar::Falhou("sem versão para este computador".into()))?;
+    let dados = casa.dados_de(&p.ficha.id);
+    std::fs::create_dir_all(&dados).map_err(falha)?;
+    std::fs::create_dir_all(t.saida).map_err(falha)?;
+    let (arquivo, saida, pasta) = (
+        t.arquivo.to_string_lossy(),
+        t.saida.to_string_lossy(),
+        dados.to_string_lossy(),
+    );
+    let v = Valores {
+        link: t.link,
+        arquivo: &arquivo,
+        saida: &saida,
+        dados: &pasta,
+    };
+    let mut args: Vec<String> = p.ficha.args.iter().map(|a| preencher(a, &v, None)).collect();
+    for o in &p.ficha.opcoes {
+        let valor = t
+            .opcoes
+            .iter()
+            .find(|(k, x)| *k == o.chave && o.escolhas.iter().any(|e| e.valor == *x))
+            .map_or(o.padrao.as_str(), |(_, x)| x.as_str());
+        args.extend(o.args.iter().map(|a| preencher(a, &v, Some(valor))));
+    }
+    let mut cmd = Command::new(p.pasta.join(programa));
+    cmd.args(args)
+        .envs(p.ficha.ambiente.iter().map(|(k, x)| (k, preencher(x, &v, None))))
+        .env("FLACORA_EVENTS", "1")
+        .current_dir(&dados)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000);
+    }
+    let mut filho = cmd.spawn().map_err(falha)?;
+    let (tx, rx) = channel();
+    if let Some(s) = filho.stdout.take() {
+        ler_saida(s, tx.clone());
+    }
+    if let Some(s) = filho.stderr.take() {
+        ler_saida(s, tx.clone());
+    }
+    drop(tx);
+    let limite = Instant::now() + t.prazo;
+    let (mut salvos, mut erro) = (Vec::new(), None);
+    loop {
+        let parar = if cancelar.load(Ordering::Relaxed) {
+            Some(ErroRodar::Cancelado)
+        } else if Instant::now() >= limite {
+            Some(ErroRodar::Demorou)
+        } else {
+            None
+        };
+        if let Some(e) = parar {
+            encerrar(&mut filho);
+            return Err(e);
+        }
+        match rx.recv_timeout(Duration::from_millis(100)) {
+            Ok(l) => {
+                let a = ler_linha(&l);
+                match &a {
+                    Aviso::Salvo(c) => salvos.push(c.clone()),
+                    Aviso::Erro(e) => erro = Some(e.clone()),
+                    _ => {}
+                }
+                contar(&a);
+            }
+            Err(RecvTimeoutError::Timeout) => {}
+            // as saídas fecharam: o programa acabou ou está acabando
+            Err(RecvTimeoutError::Disconnected) => match filho.try_wait().map_err(falha)? {
+                Some(s) if s.success() => break,
+                Some(s) => return Err(ErroRodar::Falhou(erro.unwrap_or_else(|| s.to_string()))),
+                None => std::thread::sleep(Duration::from_millis(50)),
+            },
+        }
+    }
+    let raiz = t.saida.canonicalize().map_err(falha)?;
+    Ok(salvos
+        .into_iter()
+        .filter_map(|c| t.saida.join(c).canonicalize().ok())
+        .filter(|c| c.starts_with(&raiz) && c.is_file())
+        .collect())
+}
+
+fn ler_saida(s: impl Read + Send + 'static, tx: std::sync::mpsc::Sender<String>) {
+    std::thread::spawn(move || {
+        let mut r = BufReader::new(s);
+        let mut b = Vec::new();
+        loop {
+            b.clear();
+            match r.by_ref().take(MAX_LINHA).read_until(b'\n', &mut b) {
+                Ok(0) | Err(_) => break,
+                Ok(_) => {
+                    let l = String::from_utf8_lossy(&b).trim_end().to_owned();
+                    if !l.is_empty() && tx.send(l).is_err() {
+                        break;
+                    }
+                }
+            }
+        }
+    });
+}
+
+/// Encerra o programa e os que ele abriu.
+fn encerrar(filho: &mut std::process::Child) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let _ = Command::new("taskkill")
+            .args(["/T", "/F", "/PID", &filho.id().to_string()])
+            .creation_flags(0x0800_0000)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status();
+    }
+    let _ = filho.kill();
+    let _ = filho.wait();
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+    use crate::plugins::Ficha;
+
+    #[test]
+    fn as_linhas_viram_avisos() {
+        assert_eq!(ler_linha("oi"), Aviso::Registro("oi".into()));
+        assert_eq!(
+            ler_linha(r#"@flacora {"event":"progress","value":3}"#),
+            Aviso::Progresso(1.0)
+        );
+        assert_eq!(
+            ler_linha(r#"@flacora {"event":"links","links":{"A":"https://a.example","B":"file:///c"}}"#),
+            Aviso::Links(vec![("A".into(), "https://a.example".into())])
+        );
+    }
+
+    fn plugin(d: &Path, script: &str) -> Plugin {
+        let pasta = d.join("p");
+        std::fs::create_dir_all(&pasta).unwrap();
+        let nome = if cfg!(windows) { "p.cmd" } else { "p.sh" };
+        std::fs::write(pasta.join(nome), script).unwrap();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(pasta.join(nome), std::fs::Permissions::from_mode(0o700)).unwrap();
+        }
+        let ficha = Ficha {
+            sites: vec!["rede.example".into()],
+            executavel: [(crate::plugins::ficha::plataforma().to_owned(), nome.to_owned())].into(),
+            args: vec!["{output}".into()],
+            ..Ficha::de_teste("p")
+        };
+        let mut f = ficha.clone();
+        let decisao = Regras::do_app().ficha(&mut f);
+        Plugin { pasta, ficha, decisao }
+    }
+
+    fn com(nome: &str, script: &str, link: &str, cancelar: bool) -> Result<Vec<PathBuf>, ErroRodar> {
+        let d = std::env::temp_dir().join(format!("rodar-{nome}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let p = plugin(&d, script);
+        let t = Trabalho {
+            link,
+            arquivo: Path::new(""),
+            saida: &d.join("saida"),
+            opcoes: &[],
+            prazo: Duration::from_secs(20),
+        };
+        let r = rodar(&Plugins::em(&d), &p, &t, &AtomicBool::new(cancelar), |_| {});
+        let _ = std::fs::remove_dir_all(&d);
+        r
+    }
+
+    #[cfg(windows)]
+    const SALVA: &str = "@echo off\r\necho x> \"%~1\\a.flac\"\r\necho @flacora {\"event\":\"saved\",\"path\":\"a.flac\"}\r\necho @flacora {\"event\":\"saved\",\"path\":\"C:/Windows/win.ini\"}\r\n";
+    #[cfg(unix)]
+    const SALVA: &str = "#!/bin/sh\necho x > \"$1/a.flac\"\necho '@flacora {\"event\":\"saved\",\"path\":\"a.flac\"}'\necho '@flacora {\"event\":\"saved\",\"path\":\"/etc/hosts\"}'\n";
+
+    #[test]
+    fn devolve_so_o_que_esta_na_pasta_de_saida() {
+        let v = com("salva", SALVA, "https://rede.example/1", false).unwrap();
+        assert_eq!(v.len(), 1);
+        assert!(v[0].ends_with("a.flac"));
+    }
+
+    #[test]
+    fn link_recusado_ou_de_outro_site_nem_abre_o_programa() {
+        assert!(matches!(
+            com("pago", SALVA, "https://tidal.com/1", false),
+            Err(ErroRodar::Recusado { .. })
+        ));
+        assert_eq!(
+            com("outro", SALVA, "https://x.example/1", false),
+            Err(ErroRodar::OutroSite)
+        );
+        assert_eq!(
+            com("cancela", SALVA, "https://rede.example/1", true),
+            Err(ErroRodar::Cancelado)
+        );
+    }
+}
