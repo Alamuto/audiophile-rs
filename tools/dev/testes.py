@@ -15,6 +15,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 # programas sensíveis a tempo: (pacote, alvo)
 SOZINHOS = {("sync", "canal"), ("sync", "relay"), ("sync", "ipv6"), ("core-audio", "core_audio")}
+if (os.cpu_count() or 1) < 12:
+    # mede em segundos quanto a música demora a responder: numa máquina fraca (a da CI), só sozinho
+    SOZINHOS.add(("sync", "ouvir"))
 
 
 def compilar(extra):
