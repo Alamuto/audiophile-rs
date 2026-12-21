@@ -1938,7 +1938,7 @@ impl Casca {
             formatos = formatos.child(self.botao(
                 id,
                 None,
-                &f.extensao().to_uppercase(),
+                f.extensao().to_uppercase(),
                 false,
                 v,
                 cx,

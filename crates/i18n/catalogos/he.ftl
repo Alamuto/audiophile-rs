@@ -1236,10 +1236,6 @@ t-64522fca = סימון הכול כאהוב
 # tr: דיסק {d}
 t-ba09aae3 = דיסק { $d }
 
-# pt: Editar
-# tr: עריכה
-t-39461426 = עריכה
-
 # pt: Playlist vazia
 # tr: פלייליסט ריק
 t-90b47090 = פלייליסט ריק
@@ -1691,10 +1687,6 @@ t-f8a98b67 = הלוך ושוב למחשב
 # pt: Medidas
 # tr: מדידות
 t-9cb9bd9c = מדידות
-
-# pt: Medindo…
-# tr: מודד…
-t-31acd889 = מודד…
 
 # pt: Medir agora
 # tr: מדוד עכשיו
@@ -2196,10 +2188,6 @@ t-3d0e194f = הקש על השורות של «הכול» כדי לסמן.
 # tr: כל מה שמוכן במחשב
 t-12cba937 = כל מה שמוכן במחשב
 
-# pt: Usar
-# tr: שימוש
-t-e89bbd4e = שימוש
-
 # pt: Ver as músicas de {x}
 # tr: הצג את השירים של {x}
 t-4728dd2e = הצג את השירים של { $x }
@@ -2464,10 +2452,6 @@ t-f32984b6 = קבלת MP3
 # tr: הקודם במחשב
 t-e1a91355 = הקודם במחשב
 
-# pt: Artista e álbum (ou faixa)
-# tr: אמן ואלבום (או רצועה)
-t-29162074 = אמן ואלבום (או רצועה)
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = מבצע צימוד…
 # pt: Parear
 # tr: צימוד
 t-a9500c90 = צימוד
-
-# pt: Pedidos
-# tr: בקשות
-t-1a5ac945 = בקשות
 
 # pt: Pedir música
 # tr: בקשת מוזיקה
@@ -4800,6 +4780,14 @@ t-14da8447 = הכול
 # tr: הייתם מאזינים, אבל עברו יותר משישה חודשים בלי השמעה
 t-e36ee1d7 = הייתם מאזינים, אבל עברו יותר משישה חודשים בלי השמעה
 
+# pt: Não deu para gravar: {e}
+# tr: לא ניתן לשמור: {e}
+t-7dc8589a = לא ניתן לשמור: { $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: “{titulo}” התבקש: פס הייצור מחפש ומוריד
+t-017d1198 = “{ $titulo }” התבקש: פס הייצור מחפש ומוריד
+
 # pt: A esteira está desligada
 # tr: פס הייצור כבוי
 t-aec9aa37 = פס הייצור כבוי
@@ -5116,10 +5104,6 @@ t-3317e9dd = לא ניתן ליצור את החבילה: { $e }
 # tr: לא ניתן ליצור את החבילה: {e}
 t-361abe6b = לא ניתן ליצור את החבילה: { $e }
 
-# pt: Não deu para gravar: {e}
-# tr: לא ניתן לשמור: {e}
-t-7dc8589a = לא ניתן לשמור: { $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: לא ניתן לקרוא את הפרופיל: {e}.
 t-697d9acd = לא ניתן לקרוא את הפרופיל: { $e }.
@@ -5376,6 +5360,10 @@ t-07a0dc8a = בסוף הרצועה
 # tr: {m} דקות
 t-98d6cd07 = { $m } דקות
 
+# pt: Abrir
+# tr: פתיחה
+t-5a216c13 = פתיחה
+
 # pt: A busca falhou: {e}
 # tr: החיפוש נכשל: {e}
 t-04a15f7c = החיפוש נכשל: { $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = הכול
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: עובר לרשימת המשאלות: פס הייצור מנסה שוב מדי פעם
 t-f6679fc1 = עובר לרשימת המשאלות: פס הייצור מנסה שוב מדי פעם
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: “{titulo}” התבקש: פס הייצור מחפש ומוריד
-t-017d1198 = “{ $titulo }” התבקש: פס הייצור מחפש ומוריד
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: החיפוש הסתובב בלי סוף ולא מצא כלום
@@ -6533,6 +6517,18 @@ t-ea473c47 = { $a0 } ב-"{ $PARA_CELULAR }": סמנו את הפלייליסט ה
 # tr: {a0} ב-{a1}
 t-e3c3560e = { $a0 } ב-{ $a1 }
 
+# pt: Baixar
+# tr: הורדה
+t-21840a9a = הורדה
+
+# pt: Instalar
+# tr: התקנה
+t-3f2e391f = התקנה
+
+# pt: Letras
+# tr: מילים
+t-9fba25b8 = מילים
+
 # pt: Abrir Tocando agora
 # tr: פתיחת "מתנגן עכשיו"
 t-4739c4e3 = פתיחת "מתנגן עכשיו"
@@ -7181,6 +7177,22 @@ t-90798938 = הצג הכול
 # tr: ↑ ↓ או גלגל העכבר מחליפים · S שומר · Enter משמיע במלואה · Space משהה
 t-f0b0b60a = ↑ ↓ או גלגל העכבר מחליפים · S שומר · Enter משמיע במלואה · Space משהה
 
+# pt: Pedido
+# tr: התבקש
+t-017a30b4 = התבקש
+
+# pt: Pedir
+# tr: בקשה
+t-619b6f35 = בקשה
+
+# pt: Tentar de novo
+# tr: ניסיון חוזר
+t-3e4ea7be = ניסיון חוזר
+
+# pt: Trazer
+# tr: העברה
+t-49cfe3c3 = העברה
+
 # pt: ALEMANHA
 # tr: גרמניה
 t-7cbcd1fe = גרמניה
@@ -7440,14 +7452,6 @@ t-61ef8907 = ויקיפדיה
 # pt: Wikipédia (em inglês)
 # tr: ויקיפדיה (באנגלית)
 t-23d6e942 = ויקיפדיה (באנגלית)
-
-# pt: faixa
-# tr: רצועה
-t-d14c07b0 = רצועה
-
-# pt: faixas
-# tr: רצועות
-t-3db037f9 = רצועות
 
 # pt: gênero
 # tr: ז'אנר
@@ -8209,10 +8213,6 @@ t-2fae8c10 = כולל גרסאות מקדימות
 # tr: מותקן במחשב הזה
 t-9ef6b534 = מותקן במחשב הזה
 
-# pt: Instalar
-# tr: התקנה
-t-3f2e391f = התקנה
-
 # pt: Instalar neste PC
 # tr: התקנה במחשב הזה
 t-11ecdb83 = התקנה במחשב הזה
@@ -8244,10 +8244,6 @@ t-e38330e8 = הצלע המרבית בפיקסלים
 # pt: Lembrar onde cada lista estava
 # tr: זכירת המיקום בכל רשימה
 t-8bc61d66 = זכירת המיקום בכל רשימה
-
-# pt: Letras
-# tr: מילים
-t-9fba25b8 = מילים
 
 # pt: Letras em .lrc
 # tr: מילים בקובצי lrc.
@@ -8961,10 +8957,6 @@ t-f90a44d9 = הסר את הפלט הזה
 # tr: נעילת המיקום
 t-eda01912 = נעילת המיקום
 
-# pt: Trazer
-# tr: העברה
-t-49cfe3c3 = העברה
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: מחליף תזוזות במעברים קצרים. עוקב אחר Windows עד שתשנו כאן
 t-955dffb5 = מחליף תזוזות במעברים קצרים. עוקב אחר Windows עד שתשנו כאן
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = “Fulano feat. Beltrano” הופך לשני אמנים. חל מי
 # tr: “The Beatles” נכנס תחת B. השם נשאר כמו שהוא על המסך
 t-6605eeea = “The Beatles” נכנס תחת B. השם נשאר כמו שהוא על המסך
 
+# pt: Abrir a pasta
+# tr: פתיחת התיקייה
+t-d37a11cf = פתיחת התיקייה
+
+# pt: Avisar
+# tr: להתריע
+t-4e42b051 = להתריע
+
+# pt: Pronto
+# tr: סיום
+t-250df077 = סיום
+
+# pt: {a0} de {a1}
+# tr: {a0} מתוך {a1}
+t-b399c9d9 = { $a0 } מתוך { $a1 }
+
 # pt: 4 semanas
 # tr: 4 שבועות
 t-af03f56f = 4 שבועות
@@ -9420,10 +9428,6 @@ t-5cbc1aca = לאשר בכל זאת
 # pt: Baixando
 # tr: מוריד
 t-4811f10b = מוריד
-
-# pt: Baixar
-# tr: הורדה
-t-21840a9a = הורדה
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: הורידו אלבום במסך Soulseek, או בקשו מהטלפון.
@@ -9576,10 +9580,6 @@ t-8e538a2e = בדיקת מטא-נתונים · { $a0 }
 # pt: Sem eventos ainda.
 # tr: אין אירועים עדיין.
 t-0dc98b81 = אין אירועים עדיין.
-
-# pt: Tentar de novo
-# tr: ניסיון חוזר
-t-3e4ea7be = ניסיון חוזר
 
 # pt: Tirar do celular
 # tr: הסרה מהטלפון
@@ -9913,10 +9913,6 @@ t-a5af99fc = המדריך מוביל אותך מהחיפוש הראשון ועד
 # tr: שלב {a} מתוך {b}
 t-ac29b8ed = שלב { $a } מתוך { $b }
 
-# pt: Pedir
-# tr: בקשה
-t-619b6f35 = בקשה
-
 # pt: Precisa de atenção
 # tr: דורש תשומת לב
 t-00d400fa = דורש תשומת לב
@@ -10093,10 +10089,6 @@ t-8228709a = כי אתם שומעים את { $nome }
 # tr: מחפש מוזיקה בתיקיות: {n} קבצים עד כה
 t-6145b563 = מחפש מוזיקה בתיקיות: { $n } קבצים עד כה
 
-# pt: Pronto
-# tr: סיום
-t-250df077 = סיום
-
 # pt: Seus mais tocados
 # tr: המושמעים ביותר שלך
 t-b26c6ec4 = המושמעים ביותר שלך
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = תמיד למעלה (פעיל)
 # tr: חזרה לחלון המלא
 t-cd8f4932 = חזרה לחלון המלא
 
+# pt: Limpar
+# tr: ניקוי
+t-d06c222c = ניקוי
+
+# pt: Medindo…
+# tr: מודד…
+t-31acd889 = מודד…
+
+# pt: Usar
+# tr: שימוש
+t-e89bbd4e = שימוש
+
 # pt: Arquivo
 # tr: קובץ
 t-e7d400cc = קובץ
@@ -10264,10 +10268,6 @@ t-e5b0c99b = מילים: LRCLIB
 # pt: Letra: do arquivo
 # tr: מילים: מהקובץ
 t-198f49df = מילים: מהקובץ
-
-# pt: Limpar
-# tr: ניקוי
-t-d06c222c = ניקוי
 
 # pt: Nada aqui.
 # tr: אין כאן כלום.
@@ -10545,10 +10545,6 @@ t-5351826b = פלייליסט
 # tr: לדרך
 t-fa45ff46 = לדרך
 
-# pt: Pedido
-# tr: התבקש
-t-017a30b4 = התבקש
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: "בקשה" שולחת לפס הייצור: הוא מחפש, מוריד וממשיך עד הטלפון.
 t-a55a6d49 = "בקשה" שולחת לפס הייצור: הוא מחפש, מוריד וממשיך עד הטלפון.
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = אלבומים שחסרים של { $artista }
 # pt: “{nome}” importada
 # tr: “{nome}” יובא
 t-f40cab2c = “{ $nome }” יובא
+
+# pt: Editar
+# tr: עריכה
+t-39461426 = עריכה
+
+# pt: Escolher arquivo
+# tr: בחר קובץ
+t-f4bb09b3 = בחר קובץ
+
+# pt: Pedidos
+# tr: בקשות
+t-1a5ac945 = בקשות
 
 # pt:  · {a0} na fila
 # tr:  · {a0} בתור
@@ -10908,10 +10916,6 @@ t-7653d5f5 = פתוח בנתב ({ $m }).
 # pt: Abrindo as pastas
 # tr: פותח את התיקיות
 t-6810553a = פותח את התיקיות
-
-# pt: Abrir a pasta
-# tr: פתיחת התיקייה
-t-d37a11cf = פתיחת התיקייה
 
 # pt: Abrir a porta no roteador
 # tr: פתיחת הפורט בנתב
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = ההודעות של החדר הזה מופיעות כאן. תגיד
 # tr: מתריע כשנכנס ויוצא
 t-1bd2cad7 = מתריע כשנכנס ויוצא
 
-# pt: Avisar
-# tr: להתריע
-t-4e42b051 = להתריע
-
 # pt: Combina com
 # tr: מתאים ל
 t-192ea183 = מתאים ל
@@ -12661,10 +12661,6 @@ t-0f2295ab = חדרים פתוחים
 # tr: חדרים, הודעות וחברים משתמשים בחשבון ה-Soulseek שלכם
 t-a8fdf470 = חדרים, הודעות וחברים משתמשים בחשבון ה-Soulseek שלכם
 
-# pt: {a0} de {a1}
-# tr: {a0} מתוך {a1}
-t-b399c9d9 = { $a0 } מתוך { $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · חדר פרטי של {dono}
 t-f8638628 = { $a0 } · חדר פרטי של { $dono }
@@ -12744,10 +12740,6 @@ t-e1f37e67 = הורדות Spotify בהשהיה
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: מסומן כמגיע מ-Spotify ולא נשלח ל-Last.fm
 t-9cbe307f = מסומן כמגיע מ-Spotify ולא נשלח ל-Last.fm
-
-# pt: Escolher arquivo
-# tr: בחר קובץ
-t-f4bb09b3 = בחר קובץ
 
 # pt: Esperando a conexão com o Soulseek
 # tr: ממתין לחיבור ל-Soulseek
@@ -13073,10 +13065,6 @@ t-13b9406d = שואלים את LRCLIB, מאגר פתוח של מילים מסו�
 # tr: שימו קובץ .lrc עם אותו שם ליד השיר, והוא יופיע כאן מסונכרן.
 t-db1e05a1 = שימו קובץ .lrc עם אותו שם ליד השיר, והוא יופיע כאן מסונכרן.
 
-# pt: Procurando a letra…
-# tr: מחפש את המילים…
-t-47deaabd = מחפש את המילים…
-
 # pt: Repetir só este bloco
 # tr: חזרה על הבלוק הזה בלבד
 t-ef752c2d = חזרה על הבלוק הזה בלבד
@@ -13172,6 +13160,18 @@ t-761ac970 = קווים
 # pt: Visualizador · {a0} (clique troca)
 # tr: מציג · {a0} (לחיצה מחליפה)
 t-db6a89b7 = מציג · { $a0 } (לחיצה מחליפה)
+
+# pt: Procurando a letra…
+# tr: מחפש את המילים…
+t-47deaabd = מחפש את המילים…
+
+# pt: faixa
+# tr: רצועה
+t-d14c07b0 = רצועה
+
+# pt: faixas
+# tr: רצועות
+t-3db037f9 = רצועות
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: המפתח והסוד בני 32 אותיות ומספרים כל אחד. העתיקו את שניהם מדף ה-API.
@@ -14084,10 +14084,6 @@ t-8724036a = { $u } איבד את הגישה לחדר
 # pt: atenção
 # tr: שימו לב
 t-abed719c = שימו לב
-
-# pt: Abrir
-# tr: פתיחה
-t-5a216c13 = פתיחה
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: לא הצלחתי להביא מ-Spotify: {e}

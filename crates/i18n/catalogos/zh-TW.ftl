@@ -1236,10 +1236,6 @@ t-64522fca = 全部喜愛
 # tr: 光碟 {d}
 t-ba09aae3 = 光碟 { $d }
 
-# pt: Editar
-# tr: 編輯
-t-39461426 = 編輯
-
 # pt: Playlist vazia
 # tr: 空的播放清單
 t-90b47090 = 空的播放清單
@@ -1691,10 +1687,6 @@ t-f8a98b67 = 往返電腦
 # pt: Medidas
 # tr: 測量
 t-9cb9bd9c = 測量
-
-# pt: Medindo…
-# tr: 測量中…
-t-31acd889 = 測量中…
 
 # pt: Medir agora
 # tr: 立即測量
@@ -2196,10 +2188,6 @@ t-3d0e194f = 點按「全部」的列即可勾選。
 # tr: 電腦上準備好的全部內容
 t-12cba937 = 電腦上準備好的全部內容
 
-# pt: Usar
-# tr: 使用
-t-e89bbd4e = 使用
-
 # pt: Ver as músicas de {x}
 # tr: 查看 {x} 的歌曲
 t-4728dd2e = 查看 { $x } 的歌曲
@@ -2464,10 +2452,6 @@ t-f32984b6 = 接受 MP3
 # tr: 電腦上的上一首
 t-e1a91355 = 電腦上的上一首
 
-# pt: Artista e álbum (ou faixa)
-# tr: 藝人與專輯（或曲目）
-t-29162074 = 藝人與專輯（或曲目）
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = 配對中…
 # pt: Parear
 # tr: 配對
 t-a9500c90 = 配對
-
-# pt: Pedidos
-# tr: 請求
-t-1a5ac945 = 請求
 
 # pt: Pedir música
 # tr: 請求音樂
@@ -4800,6 +4780,14 @@ t-14da8447 = 全部
 # tr: 你以前常聽，但已超過六個月沒播放
 t-e36ee1d7 = 你以前常聽，但已超過六個月沒播放
 
+# pt: Não deu para gravar: {e}
+# tr: 無法儲存：{e}
+t-7dc8589a = 無法儲存：{ $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: 已請求「{titulo}」：處理管線會搜尋並下載
+t-017d1198 = 已請求「{ $titulo }」：處理管線會搜尋並下載
+
 # pt: A esteira está desligada
 # tr: 處理管線已關閉
 t-aec9aa37 = 處理管線已關閉
@@ -5116,10 +5104,6 @@ t-3317e9dd = 無法建立套件：{ $e }
 # tr: 無法產生套件：{e}
 t-361abe6b = 無法產生套件：{ $e }
 
-# pt: Não deu para gravar: {e}
-# tr: 無法儲存：{e}
-t-7dc8589a = 無法儲存：{ $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: 無法讀取設定檔：{e}。
 t-697d9acd = 無法讀取設定檔：{ $e }。
@@ -5376,6 +5360,10 @@ t-07a0dc8a = 曲目結束時
 # tr: {m} 分鐘
 t-98d6cd07 = { $m } 分鐘
 
+# pt: Abrir
+# tr: 開啟
+t-5a216c13 = 開啟
+
 # pt: A busca falhou: {e}
 # tr: 搜尋失敗：{e}
 t-04a15f7c = 搜尋失敗：{ $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = 全部
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 會加入願望清單：處理管線會不定時重試
 t-f6679fc1 = 會加入願望清單：處理管線會不定時重試
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: 已請求「{titulo}」：處理管線會搜尋並下載
-t-017d1198 = 已請求「{ $titulo }」：處理管線會搜尋並下載
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 搜尋一直轉圈，什麼都沒找到
@@ -6533,6 +6517,18 @@ t-ea473c47 = { $a0 } 在「{ $PARA_CELULAR }」：請在裝置的選項中勾選
 # tr: {a0} 在 {a1}
 t-e3c3560e = { $a0 } 在 { $a1 }
 
+# pt: Baixar
+# tr: 下載
+t-21840a9a = 下載
+
+# pt: Instalar
+# tr: 安裝
+t-3f2e391f = 安裝
+
+# pt: Letras
+# tr: 歌詞
+t-9fba25b8 = 歌詞
+
 # pt: Abrir Tocando agora
 # tr: 開啟播放中頁面
 t-4739c4e3 = 開啟播放中頁面
@@ -7181,6 +7177,22 @@ t-90798938 = 查看全部
 # tr: ↑ ↓ 或滑鼠滾輪切換 · S 儲存 · Enter 播放完整曲目 · 空白鍵暫停
 t-f0b0b60a = ↑ ↓ 或滑鼠滾輪切換 · S 儲存 · Enter 播放完整曲目 · 空白鍵暫停
 
+# pt: Pedido
+# tr: 已請求
+t-017a30b4 = 已請求
+
+# pt: Pedir
+# tr: 請求
+t-619b6f35 = 請求
+
+# pt: Tentar de novo
+# tr: 再試一次
+t-3e4ea7be = 再試一次
+
+# pt: Trazer
+# tr: 匯入
+t-49cfe3c3 = 匯入
+
 # pt: ALEMANHA
 # tr: 德國
 t-7cbcd1fe = 德國
@@ -7440,14 +7452,6 @@ t-61ef8907 = 維基百科
 # pt: Wikipédia (em inglês)
 # tr: 維基百科（英文）
 t-23d6e942 = 維基百科（英文）
-
-# pt: faixa
-# tr: 首曲目
-t-d14c07b0 = 首曲目
-
-# pt: faixas
-# tr: 首曲目
-t-3db037f9 = 首曲目
 
 # pt: gênero
 # tr: 種曲風
@@ -8209,10 +8213,6 @@ t-2fae8c10 = 包含預先發行版本
 # tr: 已安裝在這台電腦上
 t-9ef6b534 = 已安裝在這台電腦上
 
-# pt: Instalar
-# tr: 安裝
-t-3f2e391f = 安裝
-
 # pt: Instalar neste PC
 # tr: 安裝到這台電腦
 t-11ecdb83 = 安裝到這台電腦
@@ -8244,10 +8244,6 @@ t-e38330e8 = 最長邊（像素）
 # pt: Lembrar onde cada lista estava
 # tr: 記住每個清單的捲動位置
 t-8bc61d66 = 記住每個清單的捲動位置
-
-# pt: Letras
-# tr: 歌詞
-t-9fba25b8 = 歌詞
 
 # pt: Letras em .lrc
 # tr: .lrc 歌詞
@@ -8961,10 +8957,6 @@ t-f90a44d9 = 移除此輸出
 # tr: 鎖定位置
 t-eda01912 = 鎖定位置
 
-# pt: Trazer
-# tr: 匯入
-t-49cfe3c3 = 匯入
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: 以簡短的轉場取代位移動畫。在你於此變更前會跟隨 Windows
 t-955dffb5 = 以簡短的轉場取代位移動畫。在你於此變更前會跟隨 Windows
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = 「甲 feat. 乙」會變成兩位藝人。立即套用到整個收
 # tr: 「The Beatles」會排在 B 之下。畫面上的名稱維持不變
 t-6605eeea = 「The Beatles」會排在 B 之下。畫面上的名稱維持不變
 
+# pt: Abrir a pasta
+# tr: 開啟資料夾
+t-d37a11cf = 開啟資料夾
+
+# pt: Avisar
+# tr: 通知
+t-4e42b051 = 通知
+
+# pt: Pronto
+# tr: 完成
+t-250df077 = 完成
+
+# pt: {a0} de {a1}
+# tr: {a0} / {a1}
+t-b399c9d9 = { $a0 } / { $a1 }
+
 # pt: 4 semanas
 # tr: 4 週
 t-af03f56f = 4 週
@@ -9420,10 +9428,6 @@ t-5cbc1aca = 仍要接受
 # pt: Baixando
 # tr: 下載中
 t-4811f10b = 下載中
-
-# pt: Baixar
-# tr: 下載
-t-21840a9a = 下載
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: 請在 Soulseek 畫面下載專輯，或從手機發出請求。
@@ -9576,10 +9580,6 @@ t-8e538a2e = 中繼資料審核 · { $a0 }
 # pt: Sem eventos ainda.
 # tr: 還沒有事件。
 t-0dc98b81 = 還沒有事件。
-
-# pt: Tentar de novo
-# tr: 再試一次
-t-3e4ea7be = 再試一次
 
 # pt: Tirar do celular
 # tr: 從手機移除
@@ -9913,10 +9913,6 @@ t-a5af99fc = 教學會引導你從第一次搜尋直到在手機上聽到音樂�
 # tr: 第 {a} 步，共 {b} 步
 t-ac29b8ed = 第 { $a } 步，共 { $b } 步
 
-# pt: Pedir
-# tr: 請求
-t-619b6f35 = 請求
-
 # pt: Precisa de atenção
 # tr: 需要注意
 t-00d400fa = 需要注意
@@ -10093,10 +10089,6 @@ t-8228709a = 因為你常聽 { $nome }
 # tr: 正在資料夾中尋找音樂：目前 {n} 個檔案
 t-6145b563 = 正在資料夾中尋找音樂：目前 { $n } 個檔案
 
-# pt: Pronto
-# tr: 完成
-t-250df077 = 完成
-
 # pt: Seus mais tocados
 # tr: 你播放最多的
 t-b26c6ec4 = 你播放最多的
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = 永遠在最上層（開啟）
 # tr: 回到完整視窗
 t-cd8f4932 = 回到完整視窗
 
+# pt: Limpar
+# tr: 清除
+t-d06c222c = 清除
+
+# pt: Medindo…
+# tr: 測量中…
+t-31acd889 = 測量中…
+
+# pt: Usar
+# tr: 使用
+t-e89bbd4e = 使用
+
 # pt: Arquivo
 # tr: 檔案
 t-e7d400cc = 檔案
@@ -10264,10 +10268,6 @@ t-e5b0c99b = 歌詞：LRCLIB
 # pt: Letra: do arquivo
 # tr: 歌詞：來自檔案
 t-198f49df = 歌詞：來自檔案
-
-# pt: Limpar
-# tr: 清除
-t-d06c222c = 清除
 
 # pt: Nada aqui.
 # tr: 這裡沒有內容。
@@ -10545,10 +10545,6 @@ t-5351826b = 播放清單
 # tr: 公路旅行
 t-fa45ff46 = 公路旅行
 
-# pt: Pedido
-# tr: 已請求
-t-017a30b4 = 已請求
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: 「請求」會交給處理管線：它會搜尋、下載，並一路傳到手機。
 t-a55a6d49 = 「請求」會交給處理管線：它會搜尋、下載，並一路傳到手機。
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = { $artista } 缺少的專輯
 # pt: “{nome}” importada
 # tr: 已匯入「{nome}」
 t-f40cab2c = 已匯入「{ $nome }」
+
+# pt: Editar
+# tr: 編輯
+t-39461426 = 編輯
+
+# pt: Escolher arquivo
+# tr: 選擇檔案
+t-f4bb09b3 = 選擇檔案
+
+# pt: Pedidos
+# tr: 請求
+t-1a5ac945 = 請求
 
 # pt:  · {a0} na fila
 # tr:  · 佇列中有 {a0} 個
@@ -10908,10 +10916,6 @@ t-7653d5f5 = 已在路由器上開放（{ $m }）。
 # pt: Abrindo as pastas
 # tr: 正在開啟資料夾
 t-6810553a = 正在開啟資料夾
-
-# pt: Abrir a pasta
-# tr: 開啟資料夾
-t-d37a11cf = 開啟資料夾
 
 # pt: Abrir a porta no roteador
 # tr: 在路由器上開啟連接埠
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = 此房間的訊息會顯示在這裡。打個招呼吧！
 # tr: 上線與離線時通知
 t-1bd2cad7 = 上線與離線時通知
 
-# pt: Avisar
-# tr: 通知
-t-4e42b051 = 通知
-
 # pt: Combina com
 # tr: 相符對象
 t-192ea183 = 相符對象
@@ -12661,10 +12661,6 @@ t-0f2295ab = 個已開啟的房間
 # tr: 房間、訊息與好友使用你的 Soulseek 帳號
 t-a8fdf470 = 房間、訊息與好友使用你的 Soulseek 帳號
 
-# pt: {a0} de {a1}
-# tr: {a0} / {a1}
-t-b399c9d9 = { $a0 } / { $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · {dono} 的私人房間
 t-f8638628 = { $a0 } · { $dono } 的私人房間
@@ -12744,10 +12740,6 @@ t-e1f37e67 = Spotify 下載已暫停
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: 標示為來自 Spotify，且不會傳送到 Last.fm
 t-9cbe307f = 標示為來自 Spotify，且不會傳送到 Last.fm
-
-# pt: Escolher arquivo
-# tr: 選擇檔案
-t-f4bb09b3 = 選擇檔案
 
 # pt: Esperando a conexão com o Soulseek
 # tr: 等待連線到 Soulseek
@@ -13073,10 +13065,6 @@ t-13b9406d = 正在詢問 LRCLIB，一個同步歌詞的開放資料庫。
 # tr: 請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步顯示在這裡。
 t-db1e05a1 = 請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步顯示在這裡。
 
-# pt: Procurando a letra…
-# tr: 正在尋找歌詞…
-t-47deaabd = 正在尋找歌詞…
-
 # pt: Repetir só este bloco
 # tr: 僅重複播放此區塊
 t-ef752c2d = 僅重複播放此區塊
@@ -13172,6 +13160,18 @@ t-761ac970 = 線條
 # pt: Visualizador · {a0} (clique troca)
 # tr: 視覺化效果 · {a0}（點一下切換）
 t-db6a89b7 = 視覺化效果 · { $a0 }（點一下切換）
+
+# pt: Procurando a letra…
+# tr: 正在尋找歌詞…
+t-47deaabd = 正在尋找歌詞…
+
+# pt: faixa
+# tr: 首曲目
+t-d14c07b0 = 首曲目
+
+# pt: faixas
+# tr: 首曲目
+t-3db037f9 = 首曲目
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 金鑰與密鑰各為 32 個字母與數字。請從 API 頁面複製這兩者。
@@ -14084,10 +14084,6 @@ t-8724036a = { $u } 已失去房間存取權
 # pt: atenção
 # tr: 注意
 t-abed719c = 注意
-
-# pt: Abrir
-# tr: 開啟
-t-5a216c13 = 開啟
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: 無法從 Spotify 匯入：{e}

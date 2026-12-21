@@ -1236,10 +1236,6 @@ t-64522fca = Yêu thích tất cả
 # tr: Đĩa {d}
 t-ba09aae3 = Đĩa { $d }
 
-# pt: Editar
-# tr: Chỉnh sửa
-t-39461426 = Chỉnh sửa
-
 # pt: Playlist vazia
 # tr: Playlist trống
 t-90b47090 = Playlist trống
@@ -1691,10 +1687,6 @@ t-f8a98b67 = Khứ hồi đến PC
 # pt: Medidas
 # tr: Đo lường
 t-9cb9bd9c = Đo lường
-
-# pt: Medindo…
-# tr: Đang đo…
-t-31acd889 = Đang đo…
 
 # pt: Medir agora
 # tr: Đo ngay
@@ -2196,10 +2188,6 @@ t-3d0e194f = Chạm vào các dòng “Tất cả” để đánh dấu.
 # tr: Mọi thứ đã sẵn sàng trên PC
 t-12cba937 = Mọi thứ đã sẵn sàng trên PC
 
-# pt: Usar
-# tr: Dùng
-t-e89bbd4e = Dùng
-
 # pt: Ver as músicas de {x}
 # tr: Xem các bài của {x}
 t-4728dd2e = Xem các bài của { $x }
@@ -2464,10 +2452,6 @@ t-f32984b6 = Chấp nhận MP3
 # tr: Bài trước trên PC
 t-e1a91355 = Bài trước trên PC
 
-# pt: Artista e álbum (ou faixa)
-# tr: Nghệ sĩ và album (hoặc bài hát)
-t-29162074 = Nghệ sĩ và album (hoặc bài hát)
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = Đang ghép nối…
 # pt: Parear
 # tr: Ghép nối
 t-a9500c90 = Ghép nối
-
-# pt: Pedidos
-# tr: Yêu cầu
-t-1a5ac945 = Yêu cầu
 
 # pt: Pedir música
 # tr: Yêu cầu nhạc
@@ -4800,6 +4780,14 @@ t-14da8447 = Tất cả
 # tr: Bạn từng nghe, nhưng đã hơn sáu tháng chưa phát
 t-e36ee1d7 = Bạn từng nghe, nhưng đã hơn sáu tháng chưa phát
 
+# pt: Não deu para gravar: {e}
+# tr: Không lưu được: {e}
+t-7dc8589a = Không lưu được: { $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: Đã yêu cầu “{titulo}”: pipeline tìm và tải về
+t-017d1198 = Đã yêu cầu “{ $titulo }”: pipeline tìm và tải về
+
 # pt: A esteira está desligada
 # tr: Pipeline đang tắt
 t-aec9aa37 = Pipeline đang tắt
@@ -5116,10 +5104,6 @@ t-3317e9dd = Không tạo được gói: { $e }
 # tr: Không tạo được gói: {e}
 t-361abe6b = Không tạo được gói: { $e }
 
-# pt: Não deu para gravar: {e}
-# tr: Không lưu được: {e}
-t-7dc8589a = Không lưu được: { $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: Không đọc được hồ sơ: {e}.
 t-697d9acd = Không đọc được hồ sơ: { $e }.
@@ -5376,6 +5360,10 @@ t-07a0dc8a = khi hết bài hát
 # tr: {m} phút
 t-98d6cd07 = { $m } phút
 
+# pt: Abrir
+# tr: Mở
+t-5a216c13 = Mở
+
 # pt: A busca falhou: {e}
 # tr: Tìm kiếm thất bại: {e}
 t-04a15f7c = Tìm kiếm thất bại: { $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = Tất cả
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
 t-f6679fc1 = Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: Đã yêu cầu “{titulo}”: pipeline tìm và tải về
-t-017d1198 = Đã yêu cầu “{ $titulo }”: pipeline tìm và tải về
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Tìm kiếm cứ quay mãi mà không ra kết quả nào
@@ -6533,6 +6517,18 @@ t-ea473c47 = { $a0 } trong "{ $PARA_CELULAR }": hãy đánh dấu playlist đó 
 # tr: {a0} trong {a1}
 t-e3c3560e = { $a0 } trong { $a1 }
 
+# pt: Baixar
+# tr: Tải về
+t-21840a9a = Tải về
+
+# pt: Instalar
+# tr: Cài đặt
+t-3f2e391f = Cài đặt
+
+# pt: Letras
+# tr: Lời bài hát
+t-9fba25b8 = Lời bài hát
+
 # pt: Abrir Tocando agora
 # tr: Mở Đang phát
 t-4739c4e3 = Mở Đang phát
@@ -7181,6 +7177,22 @@ t-90798938 = Xem tất cả
 # tr: ↑ ↓ hoặc con lăn chuột để chuyển · S để lưu · Enter để phát toàn bộ bài · Space để tạm dừng
 t-f0b0b60a = ↑ ↓ hoặc con lăn chuột để chuyển · S để lưu · Enter để phát toàn bộ bài · Space để tạm dừng
 
+# pt: Pedido
+# tr: Đã yêu cầu
+t-017a30b4 = Đã yêu cầu
+
+# pt: Pedir
+# tr: Yêu cầu
+t-619b6f35 = Yêu cầu
+
+# pt: Tentar de novo
+# tr: Thử lại
+t-3e4ea7be = Thử lại
+
+# pt: Trazer
+# tr: Chuyển sang
+t-49cfe3c3 = Chuyển sang
+
 # pt: ALEMANHA
 # tr: ĐỨC
 t-7cbcd1fe = ĐỨC
@@ -7440,14 +7452,6 @@ t-61ef8907 = Wikipedia
 # pt: Wikipédia (em inglês)
 # tr: Wikipedia (tiếng Anh)
 t-23d6e942 = Wikipedia (tiếng Anh)
-
-# pt: faixa
-# tr: bài hát
-t-d14c07b0 = bài hát
-
-# pt: faixas
-# tr: bài hát
-t-3db037f9 = bài hát
 
 # pt: gênero
 # tr: thể loại
@@ -8209,10 +8213,6 @@ t-2fae8c10 = Bao gồm bản phát hành trước
 # tr: Đã cài đặt trên PC này
 t-9ef6b534 = Đã cài đặt trên PC này
 
-# pt: Instalar
-# tr: Cài đặt
-t-3f2e391f = Cài đặt
-
 # pt: Instalar neste PC
 # tr: Cài đặt trên PC này
 t-11ecdb83 = Cài đặt trên PC này
@@ -8244,10 +8244,6 @@ t-e38330e8 = Cạnh tối đa tính bằng pixel
 # pt: Lembrar onde cada lista estava
 # tr: Nhớ vị trí của từng danh sách
 t-8bc61d66 = Nhớ vị trí của từng danh sách
-
-# pt: Letras
-# tr: Lời bài hát
-t-9fba25b8 = Lời bài hát
 
 # pt: Letras em .lrc
 # tr: Lời bài hát dạng .lrc
@@ -8961,10 +8957,6 @@ t-f90a44d9 = Xóa đầu ra này
 # tr: Khóa vị trí
 t-eda01912 = Khóa vị trí
 
-# pt: Trazer
-# tr: Chuyển sang
-t-49cfe3c3 = Chuyển sang
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: Thay chuyển động bằng các hiệu ứng chuyển ngắn. Theo Windows cho đến khi bạn đổi ở đây
 t-955dffb5 = Thay chuyển động bằng các hiệu ứng chuyển ngắn. Theo Windows cho đến khi bạn đổi ở đây
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = “A feat. B” trở thành hai nghệ sĩ. Áp dụng ngay cho to
 # tr: “The Beatles” xếp ở mục B. Tên vẫn giữ nguyên trên màn hình
 t-6605eeea = “The Beatles” xếp ở mục B. Tên vẫn giữ nguyên trên màn hình
 
+# pt: Abrir a pasta
+# tr: Mở thư mục
+t-d37a11cf = Mở thư mục
+
+# pt: Avisar
+# tr: Thông báo
+t-4e42b051 = Thông báo
+
+# pt: Pronto
+# tr: Xong
+t-250df077 = Xong
+
+# pt: {a0} de {a1}
+# tr: {a0}/{a1}
+t-b399c9d9 = { $a0 }/{ $a1 }
+
 # pt: 4 semanas
 # tr: 4 tuần
 t-af03f56f = 4 tuần
@@ -9420,10 +9428,6 @@ t-5cbc1aca = Vẫn chấp nhận
 # pt: Baixando
 # tr: Đang tải
 t-4811f10b = Đang tải
-
-# pt: Baixar
-# tr: Tải về
-t-21840a9a = Tải về
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: Hãy tải một album ở màn hình Soulseek, hoặc yêu cầu từ điện thoại.
@@ -9576,10 +9580,6 @@ t-8e538a2e = Xem xét siêu dữ liệu · { $a0 }
 # pt: Sem eventos ainda.
 # tr: Chưa có sự kiện nào.
 t-0dc98b81 = Chưa có sự kiện nào.
-
-# pt: Tentar de novo
-# tr: Thử lại
-t-3e4ea7be = Thử lại
 
 # pt: Tirar do celular
 # tr: Xóa khỏi điện thoại
@@ -9913,10 +9913,6 @@ t-a5af99fc = Hướng dẫn đưa bạn từ tìm kiếm đầu tiên đến nh�
 # tr: Bước {a} trên {b}
 t-ac29b8ed = Bước { $a } trên { $b }
 
-# pt: Pedir
-# tr: Yêu cầu
-t-619b6f35 = Yêu cầu
-
 # pt: Precisa de atenção
 # tr: Cần chú ý
 t-00d400fa = Cần chú ý
@@ -10093,10 +10089,6 @@ t-8228709a = Vì bạn nghe { $nome }
 # tr: Đang tìm nhạc trong các thư mục: đến giờ {n} tệp
 t-6145b563 = Đang tìm nhạc trong các thư mục: đến giờ { $n } tệp
 
-# pt: Pronto
-# tr: Xong
-t-250df077 = Xong
-
 # pt: Seus mais tocados
 # tr: Nghe nhiều nhất của bạn
 t-b26c6ec4 = Nghe nhiều nhất của bạn
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = Luôn ở trên cùng (bật)
 # tr: Quay lại cửa sổ đầy đủ
 t-cd8f4932 = Quay lại cửa sổ đầy đủ
 
+# pt: Limpar
+# tr: Xóa
+t-d06c222c = Xóa
+
+# pt: Medindo…
+# tr: Đang đo…
+t-31acd889 = Đang đo…
+
+# pt: Usar
+# tr: Dùng
+t-e89bbd4e = Dùng
+
 # pt: Arquivo
 # tr: Tệp
 t-e7d400cc = Tệp
@@ -10264,10 +10268,6 @@ t-e5b0c99b = Lời bài hát: LRCLIB
 # pt: Letra: do arquivo
 # tr: Lời bài hát: từ tệp
 t-198f49df = Lời bài hát: từ tệp
-
-# pt: Limpar
-# tr: Xóa
-t-d06c222c = Xóa
 
 # pt: Nada aqui.
 # tr: Không có gì ở đây.
@@ -10545,10 +10545,6 @@ t-5351826b = PLAYLIST
 # tr: Cho đường dài
 t-fa45ff46 = Cho đường dài
 
-# pt: Pedido
-# tr: Đã yêu cầu
-t-017a30b4 = Đã yêu cầu
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: Yêu cầu sẽ gửi tới pipeline: nó tìm, tải về và đưa đến tận điện thoại.
 t-a55a6d49 = Yêu cầu sẽ gửi tới pipeline: nó tìm, tải về và đưa đến tận điện thoại.
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = Album còn thiếu của { $artista }
 # pt: “{nome}” importada
 # tr: Đã nhập “{nome}”
 t-f40cab2c = Đã nhập “{ $nome }”
+
+# pt: Editar
+# tr: Chỉnh sửa
+t-39461426 = Chỉnh sửa
+
+# pt: Escolher arquivo
+# tr: Chọn tệp
+t-f4bb09b3 = Chọn tệp
+
+# pt: Pedidos
+# tr: Yêu cầu
+t-1a5ac945 = Yêu cầu
 
 # pt:  · {a0} na fila
 # tr:  · {a0} trong hàng đợi
@@ -10908,10 +10916,6 @@ t-7653d5f5 = Đã mở trên router ({ $m }).
 # pt: Abrindo as pastas
 # tr: Đang mở các thư mục
 t-6810553a = Đang mở các thư mục
-
-# pt: Abrir a pasta
-# tr: Mở thư mục
-t-d37a11cf = Mở thư mục
 
 # pt: Abrir a porta no roteador
 # tr: Mở cổng trên bộ định tuyến
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = Tin nhắn của phòng này hiện ở đây. Hãy chào một câ
 # tr: Thông báo khi họ vào và ra
 t-1bd2cad7 = Thông báo khi họ vào và ra
 
-# pt: Avisar
-# tr: Thông báo
-t-4e42b051 = Thông báo
-
 # pt: Combina com
 # tr: Hợp với
 t-192ea183 = Hợp với
@@ -12661,10 +12661,6 @@ t-0f2295ab = phòng đang mở
 # tr: phòng, tin nhắn và bạn bè dùng tài khoản Soulseek của bạn
 t-a8fdf470 = phòng, tin nhắn và bạn bè dùng tài khoản Soulseek của bạn
 
-# pt: {a0} de {a1}
-# tr: {a0}/{a1}
-t-b399c9d9 = { $a0 }/{ $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · phòng riêng của {dono}
 t-f8638628 = { $a0 } · phòng riêng của { $dono }
@@ -12744,10 +12740,6 @@ t-e1f37e67 = Đã tạm dừng tải từ Spotify
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Được đánh dấu là đến từ Spotify và không gửi tới Last.fm
 t-9cbe307f = Được đánh dấu là đến từ Spotify và không gửi tới Last.fm
-
-# pt: Escolher arquivo
-# tr: Chọn tệp
-t-f4bb09b3 = Chọn tệp
 
 # pt: Esperando a conexão com o Soulseek
 # tr: Đang chờ kết nối Soulseek
@@ -13073,10 +13065,6 @@ t-13b9406d = Đang hỏi LRCLIB, kho lời bài hát đồng bộ mở.
 # tr: Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó sẽ hiện ở đây, đồng bộ theo nhịp.
 t-db1e05a1 = Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó sẽ hiện ở đây, đồng bộ theo nhịp.
 
-# pt: Procurando a letra…
-# tr: Đang tìm lời bài hát…
-t-47deaabd = Đang tìm lời bài hát…
-
 # pt: Repetir só este bloco
 # tr: Chỉ lặp lại khối này
 t-ef752c2d = Chỉ lặp lại khối này
@@ -13172,6 +13160,18 @@ t-761ac970 = Đường
 # pt: Visualizador · {a0} (clique troca)
 # tr: Trình hiển thị · {a0} (nhấn để đổi)
 t-db6a89b7 = Trình hiển thị · { $a0 } (nhấn để đổi)
+
+# pt: Procurando a letra…
+# tr: Đang tìm lời bài hát…
+t-47deaabd = Đang tìm lời bài hát…
+
+# pt: faixa
+# tr: bài hát
+t-d14c07b0 = bài hát
+
+# pt: faixas
+# tr: bài hát
+t-3db037f9 = bài hát
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Khóa và bí mật đều gồm 32 chữ và số. Sao chép cả hai từ trang API.
@@ -14084,10 +14084,6 @@ t-8724036a = { $u } đã mất quyền truy cập phòng
 # pt: atenção
 # tr: chú ý
 t-abed719c = chú ý
-
-# pt: Abrir
-# tr: Mở
-t-5a216c13 = Mở
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Không thể đưa từ Spotify: {e}

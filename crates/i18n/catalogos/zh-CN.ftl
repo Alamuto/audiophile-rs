@@ -1236,10 +1236,6 @@ t-64522fca = 全部喜欢
 # tr: 碟 {d}
 t-ba09aae3 = 碟 { $d }
 
-# pt: Editar
-# tr: 编辑
-t-39461426 = 编辑
-
 # pt: Playlist vazia
 # tr: 空歌单
 t-90b47090 = 空歌单
@@ -1691,10 +1687,6 @@ t-f8a98b67 = 往返电脑
 # pt: Medidas
 # tr: 测量
 t-9cb9bd9c = 测量
-
-# pt: Medindo…
-# tr: 测量中…
-t-31acd889 = 测量中…
 
 # pt: Medir agora
 # tr: 立即测量
@@ -2196,10 +2188,6 @@ t-3d0e194f = 点按“全部”的行即可勾选。
 # tr: 电脑上准备好的全部内容
 t-12cba937 = 电脑上准备好的全部内容
 
-# pt: Usar
-# tr: 使用
-t-e89bbd4e = 使用
-
 # pt: Ver as músicas de {x}
 # tr: 查看 {x} 的歌曲
 t-4728dd2e = 查看 { $x } 的歌曲
@@ -2464,10 +2452,6 @@ t-f32984b6 = 接受 MP3
 # tr: 电脑上的上一首
 t-e1a91355 = 电脑上的上一首
 
-# pt: Artista e álbum (ou faixa)
-# tr: 艺人和专辑（或歌曲）
-t-29162074 = 艺人和专辑（或歌曲）
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = 正在配对…
 # pt: Parear
 # tr: 配对
 t-a9500c90 = 配对
-
-# pt: Pedidos
-# tr: 请求
-t-1a5ac945 = 请求
 
 # pt: Pedir música
 # tr: 索取音乐
@@ -4800,6 +4780,14 @@ t-14da8447 = 全部
 # tr: 你以前听过，但已超过六个月没有播放
 t-e36ee1d7 = 你以前听过，但已超过六个月没有播放
 
+# pt: Não deu para gravar: {e}
+# tr: 无法保存：{e}
+t-7dc8589a = 无法保存：{ $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: 已请求“{titulo}”：流水线会搜索并下载
+t-017d1198 = 已请求“{ $titulo }”：流水线会搜索并下载
+
 # pt: A esteira está desligada
 # tr: 流水线已关闭
 t-aec9aa37 = 流水线已关闭
@@ -5116,10 +5104,6 @@ t-3317e9dd = 无法创建包：{ $e }
 # tr: 无法生成软件包：{e}
 t-361abe6b = 无法生成软件包：{ $e }
 
-# pt: Não deu para gravar: {e}
-# tr: 无法保存：{e}
-t-7dc8589a = 无法保存：{ $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: 无法读取配置：{e}。
 t-697d9acd = 无法读取配置：{ $e }。
@@ -5376,6 +5360,10 @@ t-07a0dc8a = 歌曲结束时
 # tr: {m} 分钟
 t-98d6cd07 = { $m } 分钟
 
+# pt: Abrir
+# tr: 打开
+t-5a216c13 = 打开
+
 # pt: A busca falhou: {e}
 # tr: 搜索失败：{e}
 t-04a15f7c = 搜索失败：{ $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = 全部
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 加入心愿单：流水线会不时重试
 t-f6679fc1 = 加入心愿单：流水线会不时重试
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: 已请求“{titulo}”：流水线会搜索并下载
-t-017d1198 = 已请求“{ $titulo }”：流水线会搜索并下载
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 搜索一直转圈，什么也没找到
@@ -6533,6 +6517,18 @@ t-ea473c47 = “{ $PARA_CELULAR }”中的 { $a0 }：在设备的选项中勾选
 # tr: {a1}中的 {a0}
 t-e3c3560e = { $a1 }中的 { $a0 }
 
+# pt: Baixar
+# tr: 下载
+t-21840a9a = 下载
+
+# pt: Instalar
+# tr: 安装
+t-3f2e391f = 安装
+
+# pt: Letras
+# tr: 歌词
+t-9fba25b8 = 歌词
+
 # pt: Abrir Tocando agora
 # tr: 打开“正在播放”
 t-4739c4e3 = 打开“正在播放”
@@ -7181,6 +7177,22 @@ t-90798938 = 查看全部
 # tr: ↑ ↓ 或鼠标滚轮切换 · S 保存 · Enter 播放完整歌曲 · 空格暂停
 t-f0b0b60a = ↑ ↓ 或鼠标滚轮切换 · S 保存 · Enter 播放完整歌曲 · 空格暂停
 
+# pt: Pedido
+# tr: 已请求
+t-017a30b4 = 已请求
+
+# pt: Pedir
+# tr: 索取
+t-619b6f35 = 索取
+
+# pt: Tentar de novo
+# tr: 重试
+t-3e4ea7be = 重试
+
+# pt: Trazer
+# tr: 导入
+t-49cfe3c3 = 导入
+
 # pt: ALEMANHA
 # tr: 德国
 t-7cbcd1fe = 德国
@@ -7440,14 +7452,6 @@ t-61ef8907 = 维基百科
 # pt: Wikipédia (em inglês)
 # tr: 维基百科（英文）
 t-23d6e942 = 维基百科（英文）
-
-# pt: faixa
-# tr: 首歌曲
-t-d14c07b0 = 首歌曲
-
-# pt: faixas
-# tr: 首歌曲
-t-3db037f9 = 首歌曲
 
 # pt: gênero
 # tr: 种曲风
@@ -8209,10 +8213,6 @@ t-2fae8c10 = 包含预发布版本
 # tr: 已安装在这台电脑上
 t-9ef6b534 = 已安装在这台电脑上
 
-# pt: Instalar
-# tr: 安装
-t-3f2e391f = 安装
-
 # pt: Instalar neste PC
 # tr: 安装到这台电脑
 t-11ecdb83 = 安装到这台电脑
@@ -8244,10 +8244,6 @@ t-e38330e8 = 最大边长（像素）
 # pt: Lembrar onde cada lista estava
 # tr: 记住每个列表的位置
 t-8bc61d66 = 记住每个列表的位置
-
-# pt: Letras
-# tr: 歌词
-t-9fba25b8 = 歌词
 
 # pt: Letras em .lrc
 # tr: .lrc 歌词
@@ -8961,10 +8957,6 @@ t-f90a44d9 = 移除此输出
 # tr: 锁定位置
 t-eda01912 = 锁定位置
 
-# pt: Trazer
-# tr: 导入
-t-49cfe3c3 = 导入
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: 用简短的过渡代替位移动画。在你更改之前跟随 Windows
 t-955dffb5 = 用简短的过渡代替位移动画。在你更改之前跟随 Windows
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = “甲 feat. 乙”会变成两位艺人。对整个收藏立即生
 # tr: “The Beatles”归在 B 下。屏幕上的名称保持不变
 t-6605eeea = “The Beatles”归在 B 下。屏幕上的名称保持不变
 
+# pt: Abrir a pasta
+# tr: 打开文件夹
+t-d37a11cf = 打开文件夹
+
+# pt: Avisar
+# tr: 通知
+t-4e42b051 = 通知
+
+# pt: Pronto
+# tr: 完成
+t-250df077 = 完成
+
+# pt: {a0} de {a1}
+# tr: {a0} / {a1}
+t-b399c9d9 = { $a0 } / { $a1 }
+
 # pt: 4 semanas
 # tr: 4 周
 t-af03f56f = 4 周
@@ -9420,10 +9428,6 @@ t-5cbc1aca = 仍然接受
 # pt: Baixando
 # tr: 下载中
 t-4811f10b = 下载中
-
-# pt: Baixar
-# tr: 下载
-t-21840a9a = 下载
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: 在 Soulseek 页面下载一张专辑，或从手机发起请求。
@@ -9576,10 +9580,6 @@ t-8e538a2e = 元数据审核 · { $a0 }
 # pt: Sem eventos ainda.
 # tr: 还没有事件。
 t-0dc98b81 = 还没有事件。
-
-# pt: Tentar de novo
-# tr: 重试
-t-3e4ea7be = 重试
 
 # pt: Tirar do celular
 # tr: 从手机移除
@@ -9913,10 +9913,6 @@ t-a5af99fc = 教程会引导你从第一次搜索直到在手机上听到音乐�
 # tr: 第 {a} 步，共 {b} 步
 t-ac29b8ed = 第 { $a } 步，共 { $b } 步
 
-# pt: Pedir
-# tr: 索取
-t-619b6f35 = 索取
-
 # pt: Precisa de atenção
 # tr: 需要注意
 t-00d400fa = 需要注意
@@ -10093,10 +10089,6 @@ t-8228709a = 因为你常听 { $nome }
 # tr: 正在文件夹中查找音乐：目前 {n} 个文件
 t-6145b563 = 正在文件夹中查找音乐：目前 { $n } 个文件
 
-# pt: Pronto
-# tr: 完成
-t-250df077 = 完成
-
 # pt: Seus mais tocados
 # tr: 你播放最多的
 t-b26c6ec4 = 你播放最多的
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = 始终置顶（已开启）
 # tr: 返回完整窗口
 t-cd8f4932 = 返回完整窗口
 
+# pt: Limpar
+# tr: 清除
+t-d06c222c = 清除
+
+# pt: Medindo…
+# tr: 测量中…
+t-31acd889 = 测量中…
+
+# pt: Usar
+# tr: 使用
+t-e89bbd4e = 使用
+
 # pt: Arquivo
 # tr: 文件
 t-e7d400cc = 文件
@@ -10264,10 +10268,6 @@ t-e5b0c99b = 歌词：LRCLIB
 # pt: Letra: do arquivo
 # tr: 歌词：来自文件
 t-198f49df = 歌词：来自文件
-
-# pt: Limpar
-# tr: 清除
-t-d06c222c = 清除
 
 # pt: Nada aqui.
 # tr: 这里没有内容。
@@ -10545,10 +10545,6 @@ t-5351826b = 歌单
 # tr: 公路旅行
 t-fa45ff46 = 公路旅行
 
-# pt: Pedido
-# tr: 已请求
-t-017a30b4 = 已请求
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: “索取”会交给流水线：它会搜索、下载，并一路送到手机。
 t-a55a6d49 = “索取”会交给流水线：它会搜索、下载，并一路送到手机。
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = { $artista } 缺少的专辑
 # pt: “{nome}” importada
 # tr: 已导入“{nome}”
 t-f40cab2c = 已导入“{ $nome }”
+
+# pt: Editar
+# tr: 编辑
+t-39461426 = 编辑
+
+# pt: Escolher arquivo
+# tr: 选择文件
+t-f4bb09b3 = 选择文件
+
+# pt: Pedidos
+# tr: 请求
+t-1a5ac945 = 请求
 
 # pt:  · {a0} na fila
 # tr:  · {a0} 个在队列中
@@ -10908,10 +10916,6 @@ t-7653d5f5 = 已在路由器上开放（{ $m }）。
 # pt: Abrindo as pastas
 # tr: 正在打开文件夹
 t-6810553a = 正在打开文件夹
-
-# pt: Abrir a pasta
-# tr: 打开文件夹
-t-d37a11cf = 打开文件夹
 
 # pt: Abrir a porta no roteador
 # tr: 在路由器上开放端口
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = 这个房间的消息会显示在这里。打个招呼吧！
 # tr: 上线和下线时通知
 t-1bd2cad7 = 上线和下线时通知
 
-# pt: Avisar
-# tr: 通知
-t-4e42b051 = 通知
-
 # pt: Combina com
 # tr: 匹配对象
 t-192ea183 = 匹配对象
@@ -12661,10 +12661,6 @@ t-0f2295ab = 个已打开的房间
 # tr: 房间、消息和好友使用你的 Soulseek 账号
 t-a8fdf470 = 房间、消息和好友使用你的 Soulseek 账号
 
-# pt: {a0} de {a1}
-# tr: {a0} / {a1}
-t-b399c9d9 = { $a0 } / { $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · {dono} 的私人房间
 t-f8638628 = { $a0 } · { $dono } 的私人房间
@@ -12744,10 +12740,6 @@ t-e1f37e67 = Spotify 下载已暂停
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: 标记为来自 Spotify，且不会发送到 Last.fm
 t-9cbe307f = 标记为来自 Spotify，且不会发送到 Last.fm
-
-# pt: Escolher arquivo
-# tr: 选择文件
-t-f4bb09b3 = 选择文件
 
 # pt: Esperando a conexão com o Soulseek
 # tr: 等待连接 Soulseek
@@ -13073,10 +13065,6 @@ t-13b9406d = 正在询问 LRCLIB，一个开放的同步歌词库。
 # tr: 把同名的 .lrc 文件放在歌曲旁边，它就会同步显示在这里。
 t-db1e05a1 = 把同名的 .lrc 文件放在歌曲旁边，它就会同步显示在这里。
 
-# pt: Procurando a letra…
-# tr: 正在查找歌词…
-t-47deaabd = 正在查找歌词…
-
 # pt: Repetir só este bloco
 # tr: 仅重复此分块
 t-ef752c2d = 仅重复此分块
@@ -13172,6 +13160,18 @@ t-761ac970 = 线条
 # pt: Visualizador · {a0} (clique troca)
 # tr: 可视化 · {a0}（点击切换）
 t-db6a89b7 = 可视化 · { $a0 }（点击切换）
+
+# pt: Procurando a letra…
+# tr: 正在查找歌词…
+t-47deaabd = 正在查找歌词…
+
+# pt: faixa
+# tr: 首歌曲
+t-d14c07b0 = 首歌曲
+
+# pt: faixas
+# tr: 首歌曲
+t-3db037f9 = 首歌曲
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 密钥和密文各为 32 位字母和数字。请从 API 页面复制这两项。
@@ -14084,10 +14084,6 @@ t-8724036a = { $u } 已失去房间访问权限
 # pt: atenção
 # tr: 注意
 t-abed719c = 注意
-
-# pt: Abrir
-# tr: 打开
-t-5a216c13 = 打开
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: 无法从 Spotify 导入：{e}

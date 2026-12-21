@@ -1236,10 +1236,6 @@ t-64522fca = إضافة الكل إلى المفضلة
 # tr: القرص {d}
 t-ba09aae3 = القرص { $d }
 
-# pt: Editar
-# tr: تعديل
-t-39461426 = تعديل
-
 # pt: Playlist vazia
 # tr: قائمة تشغيل فارغة
 t-90b47090 = قائمة تشغيل فارغة
@@ -1691,10 +1687,6 @@ t-f8a98b67 = ذهاب وإياب إلى الكمبيوتر
 # pt: Medidas
 # tr: القياسات
 t-9cb9bd9c = القياسات
-
-# pt: Medindo…
-# tr: جارٍ القياس…
-t-31acd889 = جارٍ القياس…
 
 # pt: Medir agora
 # tr: قِس الآن
@@ -2196,10 +2188,6 @@ t-3d0e194f = اضغط على سطور «الكل» للتحديد.
 # tr: كل ما هو جاهز على الكمبيوتر
 t-12cba937 = كل ما هو جاهز على الكمبيوتر
 
-# pt: Usar
-# tr: استخدم
-t-e89bbd4e = استخدم
-
 # pt: Ver as músicas de {x}
 # tr: عرض أغاني {x}
 t-4728dd2e = عرض أغاني { $x }
@@ -2464,10 +2452,6 @@ t-f32984b6 = قبول MP3
 # tr: السابق على الكمبيوتر
 t-e1a91355 = السابق على الكمبيوتر
 
-# pt: Artista e álbum (ou faixa)
-# tr: الفنان والألبوم (أو الأغنية)
-t-29162074 = الفنان والألبوم (أو الأغنية)
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = جارٍ الإقران…
 # pt: Parear
 # tr: إقران
 t-a9500c90 = إقران
-
-# pt: Pedidos
-# tr: الطلبات
-t-1a5ac945 = الطلبات
 
 # pt: Pedir música
 # tr: طلب موسيقى
@@ -4800,6 +4780,14 @@ t-14da8447 = الكل
 # tr: كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
 t-e36ee1d7 = كنت تستمع إليها، لكنها لم تُشغَّل منذ أكثر من ستة أشهر
 
+# pt: Não deu para gravar: {e}
+# tr: تعذّر الحفظ: {e}
+t-7dc8589a = تعذّر الحفظ: { $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: تم طلب «{titulo}»: يبحث خط المعالجة وينزّل
+t-017d1198 = تم طلب «{ $titulo }»: يبحث خط المعالجة وينزّل
+
 # pt: A esteira está desligada
 # tr: خط المعالجة متوقف
 t-aec9aa37 = خط المعالجة متوقف
@@ -5116,10 +5104,6 @@ t-3317e9dd = تعذّر إنشاء الحزمة: { $e }
 # tr: تعذّر إنشاء الحزمة: {e}
 t-361abe6b = تعذّر إنشاء الحزمة: { $e }
 
-# pt: Não deu para gravar: {e}
-# tr: تعذّر الحفظ: {e}
-t-7dc8589a = تعذّر الحفظ: { $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: تعذّرت قراءة الملف الشخصي: {e}.
 t-697d9acd = تعذّرت قراءة الملف الشخصي: { $e }.
@@ -5376,6 +5360,10 @@ t-07a0dc8a = في نهاية الأغنية
 # tr: {m} دقيقة
 t-98d6cd07 = { $m } دقيقة
 
+# pt: Abrir
+# tr: فتح
+t-5a216c13 = فتح
+
 # pt: A busca falhou: {e}
 # tr: فشل البحث: {e}
 t-04a15f7c = فشل البحث: { $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = الكل
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
 t-f6679fc1 = تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: تم طلب «{titulo}»: يبحث خط المعالجة وينزّل
-t-017d1198 = تم طلب «{ $titulo }»: يبحث خط المعالجة وينزّل
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: ظل البحث يدور دون أن يجد أي شيء
@@ -6533,6 +6517,18 @@ t-ea473c47 = { $a0 } في "{ $PARA_CELULAR }": حدّد قائمة التشغي�
 # tr: {a0} في {a1}
 t-e3c3560e = { $a0 } في { $a1 }
 
+# pt: Baixar
+# tr: تنزيل
+t-21840a9a = تنزيل
+
+# pt: Instalar
+# tr: تثبيت
+t-3f2e391f = تثبيت
+
+# pt: Letras
+# tr: الكلمات
+t-9fba25b8 = الكلمات
+
 # pt: Abrir Tocando agora
 # tr: فتح «قيد التشغيل»
 t-4739c4e3 = فتح «قيد التشغيل»
@@ -7181,6 +7177,22 @@ t-90798938 = عرض الكل
 # tr: ↑ ↓ أو عجلة الفأرة للتبديل · S للحفظ · Enter لتشغيلها كاملة · Space للإيقاف المؤقت
 t-f0b0b60a = ↑ ↓ أو عجلة الفأرة للتبديل · S للحفظ · Enter لتشغيلها كاملة · Space للإيقاف المؤقت
 
+# pt: Pedido
+# tr: تم الطلب
+t-017a30b4 = تم الطلب
+
+# pt: Pedir
+# tr: طلب
+t-619b6f35 = طلب
+
+# pt: Tentar de novo
+# tr: إعادة المحاولة
+t-3e4ea7be = إعادة المحاولة
+
+# pt: Trazer
+# tr: جلب
+t-49cfe3c3 = جلب
+
 # pt: ALEMANHA
 # tr: ألمانيا
 t-7cbcd1fe = ألمانيا
@@ -7440,14 +7452,6 @@ t-61ef8907 = ويكيبيديا
 # pt: Wikipédia (em inglês)
 # tr: ويكيبيديا (بالإنجليزية)
 t-23d6e942 = ويكيبيديا (بالإنجليزية)
-
-# pt: faixa
-# tr: أغنية
-t-d14c07b0 = أغنية
-
-# pt: faixas
-# tr: أغانٍ
-t-3db037f9 = أغانٍ
 
 # pt: gênero
 # tr: نوع
@@ -8209,10 +8213,6 @@ t-2fae8c10 = تضمين الإصدارات التجريبية
 # tr: مثبّت على هذا الكمبيوتر
 t-9ef6b534 = مثبّت على هذا الكمبيوتر
 
-# pt: Instalar
-# tr: تثبيت
-t-3f2e391f = تثبيت
-
 # pt: Instalar neste PC
 # tr: التثبيت على هذا الكمبيوتر
 t-11ecdb83 = التثبيت على هذا الكمبيوتر
@@ -8244,10 +8244,6 @@ t-e38330e8 = أقصى طول للضلع بالبكسل
 # pt: Lembrar onde cada lista estava
 # tr: تذكّر موضع كل قائمة
 t-8bc61d66 = تذكّر موضع كل قائمة
-
-# pt: Letras
-# tr: الكلمات
-t-9fba25b8 = الكلمات
 
 # pt: Letras em .lrc
 # tr: الكلمات بصيغة .lrc
@@ -8961,10 +8957,6 @@ t-f90a44d9 = إزالة هذا المخرج
 # tr: تثبيت الموضع
 t-eda01912 = تثبيت الموضع
 
-# pt: Trazer
-# tr: جلب
-t-49cfe3c3 = جلب
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: يستبدل الحركات بانتقالات قصيرة. يتبع Windows إلى أن تغيّره هنا
 t-955dffb5 = يستبدل الحركات بانتقالات قصيرة. يتبع Windows إلى أن تغيّره هنا
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = «فلان feat. علان» يصبح فنانين اثنين. يس�
 # tr: «The Beatles» تُصنَّف تحت B. ويبقى الاسم كما هو على الشاشة
 t-6605eeea = «The Beatles» تُصنَّف تحت B. ويبقى الاسم كما هو على الشاشة
 
+# pt: Abrir a pasta
+# tr: فتح المجلد
+t-d37a11cf = فتح المجلد
+
+# pt: Avisar
+# tr: تنبيه
+t-4e42b051 = تنبيه
+
+# pt: Pronto
+# tr: تم
+t-250df077 = تم
+
+# pt: {a0} de {a1}
+# tr: {a0} من {a1}
+t-b399c9d9 = { $a0 } من { $a1 }
+
 # pt: 4 semanas
 # tr: 4 أسابيع
 t-af03f56f = 4 أسابيع
@@ -9420,10 +9428,6 @@ t-5cbc1aca = قبول على أي حال
 # pt: Baixando
 # tr: جارٍ التنزيل
 t-4811f10b = جارٍ التنزيل
-
-# pt: Baixar
-# tr: تنزيل
-t-21840a9a = تنزيل
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: نزّل ألبومًا من شاشة Soulseek، أو اطلبه من الهاتف.
@@ -9576,10 +9580,6 @@ t-8e538a2e = مراجعة البيانات الوصفية · { $a0 }
 # pt: Sem eventos ainda.
 # tr: لا أحداث بعد.
 t-0dc98b81 = لا أحداث بعد.
-
-# pt: Tentar de novo
-# tr: إعادة المحاولة
-t-3e4ea7be = إعادة المحاولة
 
 # pt: Tirar do celular
 # tr: إزالة من الهاتف
@@ -9913,10 +9913,6 @@ t-a5af99fc = يأخذك الدليل التعليمي من أول بحث حتى 
 # tr: الخطوة {a} من {b}
 t-ac29b8ed = الخطوة { $a } من { $b }
 
-# pt: Pedir
-# tr: طلب
-t-619b6f35 = طلب
-
 # pt: Precisa de atenção
 # tr: يحتاج إلى انتباه
 t-00d400fa = يحتاج إلى انتباه
@@ -10093,10 +10089,6 @@ t-8228709a = لأنك تستمع إلى { $nome }
 # tr: جارٍ البحث عن الموسيقى في المجلدات: {n} ملفًا حتى الآن
 t-6145b563 = جارٍ البحث عن الموسيقى في المجلدات: { $n } ملفًا حتى الآن
 
-# pt: Pronto
-# tr: تم
-t-250df077 = تم
-
 # pt: Seus mais tocados
 # tr: الأكثر تشغيلًا لديك
 t-b26c6ec4 = الأكثر تشغيلًا لديك
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = دائمًا في الأعلى (مفعّل)
 # tr: العودة إلى النافذة الكاملة
 t-cd8f4932 = العودة إلى النافذة الكاملة
 
+# pt: Limpar
+# tr: مسح
+t-d06c222c = مسح
+
+# pt: Medindo…
+# tr: جارٍ القياس…
+t-31acd889 = جارٍ القياس…
+
+# pt: Usar
+# tr: استخدم
+t-e89bbd4e = استخدم
+
 # pt: Arquivo
 # tr: الملف
 t-e7d400cc = الملف
@@ -10264,10 +10268,6 @@ t-e5b0c99b = الكلمات: LRCLIB
 # pt: Letra: do arquivo
 # tr: الكلمات: من الملف
 t-198f49df = الكلمات: من الملف
-
-# pt: Limpar
-# tr: مسح
-t-d06c222c = مسح
 
 # pt: Nada aqui.
 # tr: لا شيء هنا.
@@ -10545,10 +10545,6 @@ t-5351826b = قائمة تشغيل
 # tr: للطريق
 t-fa45ff46 = للطريق
 
-# pt: Pedido
-# tr: تم الطلب
-t-017a30b4 = تم الطلب
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
 t-a55a6d49 = «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = ألبومات { $artista } الناقصة
 # pt: “{nome}” importada
 # tr: تم استيراد «{nome}»
 t-f40cab2c = تم استيراد «{ $nome }»
+
+# pt: Editar
+# tr: تعديل
+t-39461426 = تعديل
+
+# pt: Escolher arquivo
+# tr: اختر ملفًا
+t-f4bb09b3 = اختر ملفًا
+
+# pt: Pedidos
+# tr: الطلبات
+t-1a5ac945 = الطلبات
 
 # pt:  · {a0} na fila
 # tr:  · {a0} في قائمة الانتظار
@@ -10908,10 +10916,6 @@ t-7653d5f5 = مفتوح على الراوتر ({ $m }).
 # pt: Abrindo as pastas
 # tr: جارٍ فتح المجلدات
 t-6810553a = جارٍ فتح المجلدات
-
-# pt: Abrir a pasta
-# tr: فتح المجلد
-t-d37a11cf = فتح المجلد
 
 # pt: Abrir a porta no roteador
 # tr: فتح المنفذ في الموجّه
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = تظهر رسائل هذه الغرفة هنا. قل مرحبًا!
 # tr: ينبّه عند الدخول والخروج
 t-1bd2cad7 = ينبّه عند الدخول والخروج
 
-# pt: Avisar
-# tr: تنبيه
-t-4e42b051 = تنبيه
-
 # pt: Combina com
 # tr: يتوافق مع
 t-192ea183 = يتوافق مع
@@ -12661,10 +12661,6 @@ t-0f2295ab = غرف مفتوحة
 # tr: الغرف والرسائل والأصدقاء تستخدم حسابك في Soulseek
 t-a8fdf470 = الغرف والرسائل والأصدقاء تستخدم حسابك في Soulseek
 
-# pt: {a0} de {a1}
-# tr: {a0} من {a1}
-t-b399c9d9 = { $a0 } من { $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · غرفة {dono} الخاصة
 t-f8638628 = { $a0 } · غرفة { $dono } الخاصة
@@ -12744,10 +12740,6 @@ t-e1f37e67 = تنزيلات Spotify متوقفة مؤقتًا
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: تُعلَّم كقادمة من Spotify ولا تُرسل إلى Last.fm
 t-9cbe307f = تُعلَّم كقادمة من Spotify ولا تُرسل إلى Last.fm
-
-# pt: Escolher arquivo
-# tr: اختر ملفًا
-t-f4bb09b3 = اختر ملفًا
 
 # pt: Esperando a conexão com o Soulseek
 # tr: في انتظار الاتصال بـ Soulseek
@@ -13073,10 +13065,6 @@ t-13b9406d = نسأل LRCLIB، وهو مجموعة مفتوحة من الكلم�
 # tr: ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
 t-db1e05a1 = ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
 
-# pt: Procurando a letra…
-# tr: جارٍ البحث عن الكلمات…
-t-47deaabd = جارٍ البحث عن الكلمات…
-
 # pt: Repetir só este bloco
 # tr: كرّر هذا المقطع فقط
 t-ef752c2d = كرّر هذا المقطع فقط
@@ -13172,6 +13160,18 @@ t-761ac970 = خطوط
 # pt: Visualizador · {a0} (clique troca)
 # tr: المرئي · {a0} (انقر للتبديل)
 t-db6a89b7 = المرئي · { $a0 } (انقر للتبديل)
+
+# pt: Procurando a letra…
+# tr: جارٍ البحث عن الكلمات…
+t-47deaabd = جارٍ البحث عن الكلمات…
+
+# pt: faixa
+# tr: أغنية
+t-d14c07b0 = أغنية
+
+# pt: faixas
+# tr: أغانٍ
+t-3db037f9 = أغانٍ
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: المفتاح والسر مكوّنان من 32 حرفًا ورقمًا لكلٍّ منهما. انسخهما من صفحة الـ API.
@@ -14084,10 +14084,6 @@ t-8724036a = فقد { $u } الوصول إلى الغرفة
 # pt: atenção
 # tr: تنبيه
 t-abed719c = تنبيه
-
-# pt: Abrir
-# tr: فتح
-t-5a216c13 = فتح
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: تعذّر الإحضار من Spotify: {e}

@@ -416,6 +416,10 @@ t-ca618224 = Beğenilen parçalar
 # tr: Eşleşti. Şimdi bu telefona PC'den izin verin.
 t-d098505c = Eşleşti. Şimdi bu telefona PC'den izin verin.
 
+# pt: Pareie com o PC para pedir músicas
+# tr: Müzik istemek için bilgisayarla eşleştir
+t-c800217d = Müzik istemek için bilgisayarla eşleştir
+
 # pt: Tocando
 # tr: Çalıyor
 t-d16db10b = Çalıyor
@@ -948,6 +952,10 @@ t-58aefb5d = Bir sorunu bildir, bir fikir paylaş ya da ne düşündüğünü s�
 # tr: Vurgu rengi
 t-fb9c5a0a = Vurgu rengi
 
+# pt: Cores
+# tr: Renkler
+t-2e4e3917 = Renkler
+
 # pt: Corta as capas que não são quadradas, em vez de mostrar inteiras
 # tr: Kare olmayan kapakları bütün göstermek yerine kırpar
 t-7e8cbdf9 = Kare olmayan kapakları bütün göstermek yerine kırpar
@@ -1235,10 +1243,6 @@ t-64522fca = Hepsini beğen
 # pt: Disco {d}
 # tr: Disk {d}
 t-ba09aae3 = Disk { $d }
-
-# pt: Editar
-# tr: Düzenle
-t-39461426 = Düzenle
 
 # pt: Playlist vazia
 # tr: Boş çalma listesi
@@ -1691,10 +1695,6 @@ t-f8a98b67 = PC'ye gidiş dönüş
 # pt: Medidas
 # tr: Ölçümler
 t-9cb9bd9c = Ölçümler
-
-# pt: Medindo…
-# tr: Ölçülüyor…
-t-31acd889 = Ölçülüyor…
 
 # pt: Medir agora
 # tr: Şimdi ölç
@@ -2196,10 +2196,6 @@ t-3d0e194f = İşaretlemek için “Tümü” satırlarına dokun.
 # tr: PC'de hazır olan her şey
 t-12cba937 = PC'de hazır olan her şey
 
-# pt: Usar
-# tr: Kullan
-t-e89bbd4e = Kullan
-
 # pt: Ver as músicas de {x}
 # tr: {x} şarkılarını gör
 t-4728dd2e = { $x } şarkılarını gör
@@ -2464,9 +2460,9 @@ t-f32984b6 = MP3'ü kabul et
 # tr: PC'de önceki
 t-e1a91355 = PC'de önceki
 
-# pt: Artista e álbum (ou faixa)
-# tr: Sanatçı ve albüm (veya parça)
-t-29162074 = Sanatçı ve albüm (veya parça)
+# pt: Artista e álbum, ou um link
+# tr: Sanatçı ve albüm ya da bir bağlantı
+t-59e616cc = Sanatçı ve albüm ya da bir bağlantı
 
 # pt: A–Z
 # tr: A–Z
@@ -2548,6 +2544,10 @@ t-2db648dd = PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya gi
 # tr: Bilgisayarda bu dosyalar yok. Telefondaki bir sürüm klasörüne gider ve 30 gün sonra kalıcı olarak silinir.
 t-98f28c4e = Bilgisayarda bu dosyalar yok. Telefondaki bir sürüm klasörüne gider ve 30 gün sonra kalıcı olarak silinir.
 
+# pt: O PC vê que música é e traz do próprio site, se ele oferecer o arquivo, ou de outra fonte.
+# tr: Bilgisayar hangi müzik olduğunu bulur; dosyayı sunuyorsa sitenin kendisinden, yoksa başka bir kaynaktan getirir.
+t-ee3c7a80 = Bilgisayar hangi müzik olduğunu bulur; dosyayı sunuyorsa sitenin kendisinden, yoksa başka bir kaynaktan getirir.
+
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan müzik kalır.
 t-40d983ac = Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan müzik kalır.
@@ -2567,10 +2567,6 @@ t-b840be23 = Eşleştiriliyor…
 # pt: Parear
 # tr: Eşleştir
 t-a9500c90 = Eşleştir
-
-# pt: Pedidos
-# tr: İstekler
-t-1a5ac945 = İstekler
 
 # pt: Pedir música
 # tr: Müzik iste
@@ -3140,6 +3136,22 @@ t-70eb465d = {""}.lrc dosyası
 # tr: dosya etiketleri
 t-df019b42 = dosya etiketleri
 
+# pt: cancelado
+# tr: iptal edildi
+t-d750dca3 = iptal edildi
+
+# pt: este formato não guarda informações que dê para editar
+# tr: bu biçim düzenlenebilir bilgi saklamıyor
+t-24489eae = bu biçim düzenlenebilir bilgi saklamıyor
+
+# pt: este formato não guarda o ajuste de volume
+# tr: bu biçim ses düzeyi ayarı saklamıyor
+t-5106d12f = bu biçim ses düzeyi ayarı saklamıyor
+
+# pt: o arquivo está marcado como somente leitura
+# tr: dosya salt okunur
+t-3e7fd16b = dosya salt okunur
+
 # pt: nenhum lançamento publicado nesse endereço
 # tr: bu adreste yayımlanmış sürüm yok
 t-7dcaf552 = bu adreste yayımlanmış sürüm yok
@@ -3168,9 +3180,21 @@ t-daf1ff5f = pakette audiophile-desktop.exe yok
 # tr: paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
 t-0ed47a2c = paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: kalacak sürüm bozuk: {a0}
+t-63af2b14 = kalacak sürüm bozuk: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: dosya koleksiyon klasörlerinin dışında
+t-ef004b3c = dosya koleksiyon klasörlerinin dışında
+
 # pt: a pasta da coleção não está no lugar
 # tr: koleksiyon klasörü olması gereken yerde değil
 t-f88295d7 = koleksiyon klasörü olması gereken yerde değil
+
+# pt: Não deu para procurar a letra: {e}
+# tr: Şarkı sözü aranamadı: {e}
+t-7d92f0e8 = Şarkı sözü aranamadı: { $e }
 
 # pt: Abrir com
 # tr: Birlikte aç
@@ -3751,6 +3775,86 @@ t-a644312c = açılışta kendiliğinden giriş yapacak
 # pt: sem conta configurada; entre em Soulseek › Conta
 # tr: hesap ayarlanmamış; Soulseek › Hesap altından giriş yapın
 t-dcf833a7 = hesap ayarlanmamış; Soulseek › Hesap altından giriş yapın
+
+# pt: escolha a pasta da coleção primeiro
+# tr: önce koleksiyon klasörünü seç
+t-e8148594 = önce koleksiyon klasörünü seç
+
+# pt: nenhum plugin tem esta música
+# tr: bu müzik hiçbir eklentide yok
+t-a6508216 = bu müzik hiçbir eklentide yok
+
+# pt: não consegui saber que música é a deste link
+# tr: bu bağlantının hangi müzik olduğu anlaşılamadı
+t-cf1687e1 = bu bağlantının hangi müzik olduğu anlaşılamadı
+
+# pt: isto não é um pacote de plugin
+# tr: bu bir eklenti paketi değil
+t-0848d26d = bu bir eklenti paketi değil
+
+# pt: o pacote está estragado
+# tr: paket bozuk
+t-41407990 = paket bozuk
+
+# pt: o pacote não tem extension.json
+# tr: pakette extension.json yok
+t-d25d4406 = pakette extension.json yok
+
+# pt: o pacote tem arquivos demais
+# tr: pakette çok fazla dosya var
+t-a08941a7 = pakette çok fazla dosya var
+
+# pt: o pacote tem um caminho que sai da pasta dele
+# tr: pakette klasörünün dışına çıkan bir yol var
+t-cac1be03 = pakette klasörünün dışına çıkan bir yol var
+
+# pt: o pacote é grande demais
+# tr: paket çok büyük
+t-28854d8a = paket çok büyük
+
+# pt: o programa do plugin não confere com a ficha (SHA-256)
+# tr: eklentinin programı tanımıyla uyuşmuyor (SHA-256)
+t-46907aac = eklentinin programı tanımıyla uyuşmuyor (SHA-256)
+
+# pt: o programa do plugin não está no pacote
+# tr: eklentinin programı pakette yok
+t-9a0fb4d1 = eklentinin programı pakette yok
+
+# pt: versão do pacote que o Audiophile não conhece
+# tr: Audiophile'ın tanımadığı paket sürümü
+t-340669cb = Audiophile'ın tanımadığı paket sürümü
+
+# pt: {plugin} não tem versão para este computador
+# tr: {plugin} için bu bilgisayara uygun sürüm yok
+t-609f4f27 = { $plugin } için bu bilgisayara uygun sürüm yok
+
+# pt: é um serviço pago: o Audiophile não baixa dele
+# tr: ücretli bir hizmet: Audiophile buradan indirmez
+t-8a5c3b5f = ücretli bir hizmet: Audiophile buradan indirmez
+
+# pt: nenhum plugin cuida desse link
+# tr: bu bağlantıyla ilgilenen eklenti yok
+t-883044d9 = bu bağlantıyla ilgilenen eklenti yok
+
+# pt: o plugin demorou demais
+# tr: eklenti çok uzun sürdü
+t-33c26c0f = eklenti çok uzun sürdü
+
+# pt: a página tem {a0} músicas: use o link de um disco só
+# tr: sayfada {a0} şarkı var: tek bir albümün bağlantısını kullan
+t-2be813b7 = sayfada { $a0 } şarkı var: tek bir albümün bağlantısını kullan
+
+# pt: o site não oferece o arquivo para baixar
+# tr: site dosyayı indirmeye sunmuyor
+t-f50fc880 = site dosyayı indirmeye sunmuyor
+
+# pt: o site respondeu {a0}
+# tr: site {a0} yanıtını verdi
+t-90213e25 = site { $a0 } yanıtını verdi
+
+# pt: o plugin terminou sem trazer nenhum arquivo
+# tr: eklenti hiçbir dosya getirmeden bitti
+t-758fc84d = eklenti hiçbir dosya getirmeden bitti
 
 # pt: a coleção do PC mudou; recomece a lista
 # tr: PC'deki koleksiyon değişti; listeyi baştan başlat
@@ -4528,6 +4632,10 @@ t-48ec29c7 = Sonraki parça
 # tr: Hareketi azalt
 t-dc7ce27e = Hareketi azalt
 
+# pt: Repetidas
+# tr: Yinelenenler
+t-834ed084 = Yinelenenler
+
 # pt: Restaurar backup das estrelas e do “amei”
 # tr: Puan ve “beğendim” yedeğini geri yükle
 t-86c96e2c = Puan ve “beğendim” yedeğini geri yükle
@@ -4595,6 +4703,10 @@ t-5b24e19a = Spotify'dan içe aktar
 # pt: Tutorial
 # tr: Eğitim
 t-862a694f = Eğitim
+
+# pt: Verificador
+# tr: Denetleyici
+t-aafd9c75 = Denetleyici
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: Vikipedi ve Wikimedia Commons
@@ -4768,6 +4880,10 @@ t-2d069d91 = Kitaplığa sabitlendi
 # tr: {a0} yılları
 t-9f3d16ef = { $a0 } yılları
 
+# pt: Catálogo
+# tr: Katalog
+t-8f98eb48 = Katalog
+
 # pt: Chegou agora
 # tr: Yeni geldi
 t-ab1087c2 = Yeni geldi
@@ -4799,6 +4915,38 @@ t-14da8447 = Tümü
 # pt: Você ouvia, mas faz mais de seis meses que não toca
 # tr: Dinlerdiniz ama altı aydan uzun süredir çalmıyor
 t-e36ee1d7 = Dinlerdiniz ama altı aydan uzun süredir çalmıyor
+
+# pt: Aviso quando sair disco novo de {nome}
+# tr: {nome} yeni bir şey çıkarınca haber verilecek
+t-a62f1404 = { $nome } yeni bir şey çıkarınca haber verilecek
+
+# pt: Copie o link de uma música ou de um álbum e tente de novo
+# tr: Bir şarkının ya da albümün bağlantısını kopyala ve yeniden dene
+t-2d471a7d = Bir şarkının ya da albümün bağlantısını kopyala ve yeniden dene
+
+# pt: Link recebido: vendo que música é
+# tr: Bağlantı alındı: hangi müzik olduğuna bakılıyor
+t-e21f9ed5 = Bağlantı alındı: hangi müzik olduğuna bakılıyor
+
+# pt: Não deu para gravar: {e}
+# tr: Kaydedilemedi: {e}
+t-7dc8589a = Kaydedilemedi: { $e }
+
+# pt: disco novo
+# tr: yeni albüm
+t-d7c957f7 = yeni albüm
+
+# pt: discos novos
+# tr: yeni albüm
+t-bc93d8cf = yeni albüm
+
+# pt: {a0} de quem você acompanha: veja em Buscar
+# tr: Takip ettiklerinden {a0}: Ara bölümüne bak
+t-e6df3fa6 = Takip ettiklerinden { $a0 }: Ara bölümüne bak
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: “{titulo}” istendi: işlem hattı arar ve indirir
+t-017d1198 = “{ $titulo }” istendi: işlem hattı arar ve indirir
 
 # pt: A esteira está desligada
 # tr: İşlem hattı kapalı
@@ -5052,6 +5200,10 @@ t-a96d12ed = Zaten listede.
 # tr: Turuncu
 t-4f91b7be = Turuncu
 
+# pt: Letras, dados, links e downloads por programas à parte
+# tr: Ayrı programlarla şarkı sözü, bilgi, bağlantı ve indirme
+t-b0ebe61a = Ayrı programlarla şarkı sözü, bilgi, bağlantı ve indirme
+
 # pt: Maior
 # tr: Daha büyük
 t-90114a6b = Daha büyük
@@ -5115,10 +5267,6 @@ t-3317e9dd = Paket oluşturulamadı: { $e }
 # pt: Não deu para gerar o pacote: {e}
 # tr: Paket oluşturulamadı: {e}
 t-361abe6b = Paket oluşturulamadı: { $e }
-
-# pt: Não deu para gravar: {e}
-# tr: Kaydedilemedi: {e}
-t-7dc8589a = Kaydedilemedi: { $e }
 
 # pt: Não deu para ler o perfil: {e}.
 # tr: Profil okunamadı: {e}.
@@ -5203,6 +5351,10 @@ t-fec31eac = Klasörler, denetim, dönüştürme, üst veri ve düzenleme
 # pt: Plano
 # tr: Düz
 t-a4c58c67 = Düz
+
+# pt: Plugins
+# tr: Eklentiler
+t-847d7bcb = Eklentiler
 
 # pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
 # tr: Örneğin: feat.  ·  ft.  ·  &  ·  ;  (gerekirse çevresinde boşluklarla)
@@ -5376,6 +5528,118 @@ t-07a0dc8a = parçanın sonunda
 # tr: {m} dakika
 t-98d6cd07 = { $m } dakika
 
+# pt: A fila começa às {a0}. Deixe o app aberto.
+# tr: Sıra {a0} saatinde başlar. Uygulamayı açık bırak.
+t-62428cee = Sıra { $a0 } saatinde başlar. Uygulamayı açık bırak.
+
+# pt: Copiado: {a0}
+# tr: Kopyalandı: {a0}
+t-d9ab3b57 = Kopyalandı: { $a0 }
+
+# pt: Downloads terminados
+# tr: İndirmeler bitti
+t-f2431784 = İndirmeler bitti
+
+# pt: Downloads terminados: {a0}
+# tr: İndirmeler bitti: {a0}
+t-79e41349 = İndirmeler bitti: { $a0 }
+
+# pt: Escreva a hora assim: 22:30
+# tr: Saati şöyle yaz: 22:30
+t-4956c19b = Saati şöyle yaz: 22:30
+
+# pt: Fechando o Audiophile
+# tr: Audiophile kapanıyor
+t-0989b0ce = Audiophile kapanıyor
+
+# pt: Fechar agora
+# tr: Şimdi kapat
+t-42608a20 = Şimdi kapat
+
+# pt: O app ficou aberto porque algo não baixou: {a0}
+# tr: Bir şey indirilemediği için uygulama açık kaldı: {a0}
+t-3f6762bb = Bir şey indirilemediği için uygulama açık kaldı: { $a0 }
+
+# pt: Os downloads começaram
+# tr: İndirmeler başladı
+t-b46d0185 = İndirmeler başladı
+
+# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
+# tr: İndirmeler bitti. Uygulama istediğin gibi 30 saniye içinde kapanacak.
+t-c01a1200 = İndirmeler bitti. Uygulama istediğin gibi 30 saniye içinde kapanacak.
+
+# pt: Só restam {a0} no disco dos downloads
+# tr: İndirme diskinde yalnızca {a0} kaldı
+t-2a1452b7 = İndirme diskinde yalnızca { $a0 } kaldı
+
+# pt: baixado
+# tr: indirildi
+t-3104be15 = indirildi
+
+# pt: baixados
+# tr: indirildi
+t-9077ba92 = indirildi
+
+# pt: download que falhou
+# tr: başarısız indirme
+t-f0441325 = başarısız indirme
+
+# pt: downloads que falharam
+# tr: başarısız indirme
+t-dd18b399 = başarısız indirme
+
+# pt: falharam
+# tr: başarısız
+t-c3256195 = başarısız
+
+# pt: {a0} · {a1}
+# tr: {a0} · {a1}
+t-63a69cd1 = { $a0 } · { $a1 }
+
+# pt: Abrir
+# tr: Aç
+t-5a216c13 = Aç
+
+# pt: Capa salva
+# tr: Kapak kaydedildi
+t-33d2eb63 = Kapak kaydedildi
+
+# pt: Data
+# tr: Tarih
+t-3f5279c5 = Tarih
+
+# pt: Estes arquivos não guardam informações que dê para editar
+# tr: Bu dosyalar düzenlenebilir bilgi saklamıyor
+t-09aac542 = Bu dosyalar düzenlenebilir bilgi saklamıyor
+
+# pt: Gravado em {a0}
+# tr: {a0} konumuna kaydedildi
+t-33790b36 = { $a0 } konumuna kaydedildi
+
+# pt: Já estava assim: nada foi gravado
+# tr: Zaten böyleydi: hiçbir şey yazılmadı
+t-271da448 = Zaten böyleydi: hiçbir şey yazılmadı
+
+# pt: Número da faixa
+# tr: Parça numarası
+t-6841be6b = Parça numarası
+
+# pt: Número do disco
+# tr: Disk numarası
+t-ce9536f4 = Disk numarası
+
+# pt: Use uma imagem JPEG ou PNG de até 20 MB
+# tr: 20 MB'a kadar JPEG ya da PNG görsel kullan
+t-df3f0f03 = 20 MB'a kadar JPEG ya da PNG görsel kullan
+
+# pt: Vários valores
+# tr: Farklı değerler
+t-568094c4 = Farklı değerler
+
+# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
+# tr: {a0} dosya yazılamadı. İlki: {um}
+t-04b4cc86 = { $a0 } dosya yazılamadı. İlki: { $um }
+
 # pt: A busca falhou: {e}
 # tr: Arama başarısız oldu: {e}
 t-04a15f7c = Arama başarısız oldu: { $e }
@@ -5503,10 +5767,6 @@ t-f5e31faa = Tümü
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: İstek listesine gider: işlem hattı arada bir yeniden dener
 t-f6679fc1 = İstek listesine gider: işlem hattı arada bir yeniden dener
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: “{titulo}” istendi: işlem hattı arar ve indirir
-t-017d1198 = “{ $titulo }” istendi: işlem hattı arar ve indirir
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Arama dönüp durdu ve hiçbir şey bulamadı
@@ -6457,6 +6717,58 @@ t-6d08036f = Profil geri dönüş noktasına döndürüldü ({ $p }).
 # tr: Mini oynatıcı açılamadı: {e}
 t-45ac1a2d = Mini oynatıcı açılamadı: { $e }
 
+# pt: Artista e álbum
+# tr: Sanatçı ve albüm
+t-6c8bb28a = Sanatçı ve albüm
+
+# pt: Com o ano
+# tr: Yılla birlikte
+t-fbb212b3 = Yılla birlikte
+
+# pt: Como chegou
+# tr: Geldiği gibi
+t-9f50196a = Geldiği gibi
+
+# pt: Disco
+# tr: Disk
+t-ba204579 = Disk
+
+# pt: Este modelo tem uma parte que o app não conhece
+# tr: Bu kalıpta uygulamanın tanımadığı bir bölüm var
+t-9e6207da = Bu kalıpta uygulamanın tanımadığı bir bölüm var
+
+# pt: Não deu para limpar: {e}
+# tr: Temizlenemedi: {e}
+t-95e17ace = Temizlenemedi: { $e }
+
+# pt: O nome do arquivo precisa do título ou do número da faixa
+# tr: Dosya adında başlık ya da parça numarası olmalı
+t-3763c4f2 = Dosya adında başlık ya da parça numarası olmalı
+
+# pt: Outra pasta
+# tr: Başka klasör
+t-83c13c8d = Başka klasör
+
+# pt: Só o nome do arquivo
+# tr: Yalnızca dosya adı
+t-ecb0d9b8 = Yalnızca dosya adı
+
+# pt: {a0} liberados
+# tr: {a0} boşaltıldı
+t-02b3a84d = { $a0 } boşaltıldı
+
+# pt: Amarelo claro, quente e macio
+# tr: Açık sarı, sıcak ve yumuşak
+t-d9b68815 = Açık sarı, sıcak ve yumuşak
+
+# pt: Azul fundo com espuma
+# tr: Köpüklü derin mavi
+t-bc535337 = Köpüklü derin mavi
+
+# pt: Cacau
+# tr: Kakao
+t-e830a6e8 = Kakao
+
 # pt: Erro de escrita no tokens.toml
 # tr: tokens.toml yazma hatası
 t-4970880a = tokens.toml yazma hatası
@@ -6465,13 +6777,33 @@ t-4970880a = tokens.toml yazma hatası
 # tr: tokens.toml yazma hatası: {a0}
 t-558e0bc7 = tokens.toml yazma hatası: { $a0 }
 
+# pt: Manteiga
+# tr: Tereyağı
+t-de98fe0b = Tereyağı
+
+# pt: Marrom de chocolate e caramelo
+# tr: Çikolata ve karamel kahvesi
+t-ab77ecdb = Çikolata ve karamel kahvesi
+
+# pt: Mata
+# tr: Orman
+t-5c69ceb4 = Orman
+
 # pt: O pacote de tema {a0} não foi encontrado; usando o padrão.
 # tr: {a0} tema paketi bulunamadı; varsayılan kullanılıyor.
 t-18594b81 = { $a0 } tema paketi bulunamadı; varsayılan kullanılıyor.
 
+# pt: Oceano
+# tr: Okyanus
+t-b0f124fa = Okyanus
+
 # pt: Pasta vazia: falta o tokens.toml ou o layout.toml
 # tr: Klasör boş: tokens.toml veya layout.toml eksik
 t-ba9db337 = Klasör boş: tokens.toml veya layout.toml eksik
+
+# pt: Roxo de fim de tarde
+# tr: Akşamüstü moru
+t-aa5dff85 = Akşamüstü moru
 
 # pt: Só layout
 # tr: Yalnızca yerleşim
@@ -6481,9 +6813,21 @@ t-dd958f26 = Yalnızca yerleşim
 # tr: {nome} temasında kontrastsız metin
 t-6ec32c04 = { $nome } temasında kontrastsız metin
 
+# pt: Tinto escuro com rosa antigo
+# tr: Gül kurusuyla koyu kırmızı
+t-8a1272e6 = Gül kurusuyla koyu kırmızı
+
 # pt: Valor errado em {c}
 # tr: {c} içinde yanlış değer
 t-fc58ed83 = { $c } içinde yanlış değer
+
+# pt: Verde de folha e luz filtrada
+# tr: Yaprak yeşili ve süzülen ışık
+t-84b4f669 = Yaprak yeşili ve süzülen ışık
+
+# pt: Vinho
+# tr: Şarap
+t-9d9adfab = Şarap
 
 # pt: A faixa voltou a aparecer
 # tr: Parça yeniden görünüyor
@@ -6532,6 +6876,70 @@ t-ea473c47 = "{ $PARA_CELULAR }" içinde { $a0 }: telefona gitmesi için cihaz s
 # pt: {a0} em {a1}
 # tr: {a1} içinde {a0}
 t-e3c3560e = { $a1 } içinde { $a0 }
+
+# pt: Baixar
+# tr: İndir
+t-21840a9a = İndir
+
+# pt: Dados das músicas
+# tr: Şarkı bilgileri
+t-322232c7 = Şarkı bilgileri
+
+# pt: Ele baixa músicas dos sites que declara.
+# tr: Bildirdiği sitelerden müzik indirir.
+t-ab6a51e0 = Bildirdiği sitelerden müzik indirir.
+
+# pt: Ele diz em que outros lugares está a música de um link.
+# tr: Bir bağlantıdaki müziğin başka nerede olduğunu söyler.
+t-0c9589e2 = Bir bağlantıdaki müziğin başka nerede olduğunu söyler.
+
+# pt: Ele procura dados das músicas.
+# tr: Şarkı bilgisi arar.
+t-3bc1d9f5 = Şarkı bilgisi arar.
+
+# pt: Ele procura letras.
+# tr: Şarkı sözü arar.
+t-18b4134c = Şarkı sözü arar.
+
+# pt: Instalar
+# tr: Kur
+t-3f2e391f = Kur
+
+# pt: Instalar {nome}?
+# tr: {nome} kurulsun mu?
+t-52d090bf = { $nome } kurulsun mu?
+
+# pt: Letras
+# tr: Sözler
+t-9fba25b8 = Sözler
+
+# pt: Links
+# tr: Bağlantılar
+t-9202088e = Bağlantılar
+
+# pt: Remover
+# tr: Kaldır
+t-66a25ebd = Kaldır
+
+# pt: Remover {nome}?
+# tr: {nome} kaldırılsın mı?
+t-72ad693d = { $nome } kaldırılsın mı?
+
+# pt: Sites que ele declara: {s}
+# tr: Bildirdiği siteler: {s}
+t-c8ebb11f = Bildirdiği siteler: { $s }
+
+# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
+# tr: Yalnızca program gider. Yeniden kurarsan diye seçenekleri saklanır.
+t-5f5de022 = Yalnızca program gider. Yeniden kurarsan diye seçenekleri saklanır.
+
+# pt: {nome} instalado
+# tr: {nome} kuruldu
+t-792a934b = { $nome } kuruldu
+
+# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
+# tr: Başka birinin yaptığı bir programdır ve bilgisayarında senin izinlerinle çalışır: yalnızca yapana güveniyorsan kur.
+t-2e99a0b2 = Başka birinin yaptığı bir programdır ve bilgisayarında senin izinlerinle çalışır: yalnızca yapana güveniyorsan kur.
 
 # pt: Abrir Tocando agora
 # tr: Şimdi çalıyor'u aç
@@ -7145,6 +7553,18 @@ t-e579ddc6 = Soulseek bağlı değil: giriş yapıp arama yapabilmeniz için ekr
 # tr: Sizin için
 t-133cce52 = Sizin için
 
+# pt: Pedindo, o seu plugin de baixar tenta primeiro. No Soulseek, você escolhe de quem baixar.
+# tr: İstekte önce indirme eklentin dener. Soulseek'te kimden indireceğini sen seçersin.
+t-1dfc57ea = İstekte önce indirme eklentin dener. Soulseek'te kimden indireceğini sen seçersin.
+
+# pt: Pedir a música
+# tr: Şarkıyı iste
+t-76fbbaf4 = Şarkıyı iste
+
+# pt: Pedir o álbum
+# tr: Albümü iste
+t-9d7f8700 = Albümü iste
+
 # pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
 # tr: Koleksiyonunuzdan önizlemeler, en iyi bölümden başlar. En az dinledikleriniz önce gelir.
 t-eb5598af = Koleksiyonunuzdan önizlemeler, en iyi bölümden başlar. En az dinledikleriniz önce gelir.
@@ -7180,6 +7600,102 @@ t-90798938 = Tümünü gör
 # pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
 # tr: ↑ ↓ veya fare tekerleği değiştirir · S kaydeder · Enter tamamını çalar · Boşluk duraklatır
 t-f0b0b60a = ↑ ↓ veya fare tekerleği değiştirir · S kaydeder · Enter tamamını çalar · Boşluk duraklatır
+
+# pt: Acompanhar: avisa quando sair disco novo
+# tr: Takip et: yeni albüm çıkınca haber verir
+t-2db9f3c8 = Takip et: yeni albüm çıkınca haber verir
+
+# pt: Confira a escrita, ou procure direto no Soulseek.
+# tr: Yazımı kontrol et ya da doğrudan Soulseek'te ara.
+t-aaebc728 = Yazımı kontrol et ya da doğrudan Soulseek'te ara.
+
+# pt: Dispensar
+# tr: Kapat
+t-ba9d7384 = Kapat
+
+# pt: Guardados para depois
+# tr: Sonrası için saklananlar
+t-823b3cad = Sonrası için saklananlar
+
+# pt: Guardar para depois
+# tr: Sonrası için sakla
+t-cc81f5cd = Sonrası için sakla
+
+# pt: Já na coleção
+# tr: Zaten koleksiyonda
+t-d3051f74 = Zaten koleksiyonda
+
+# pt: Nada com esse nome no catálogo
+# tr: Katalogda bu adda bir şey yok
+t-09b1da41 = Katalogda bu adda bir şey yok
+
+# pt: No MusicBrainz, a enciclopédia aberta da música.
+# tr: Açık müzik ansiklopedisi MusicBrainz'den.
+t-d11f51ed = Açık müzik ansiklopedisi MusicBrainz'den.
+
+# pt: O catálogo não respondeu
+# tr: Katalog yanıt vermedi
+t-8db0c0e1 = Katalog yanıt vermedi
+
+# pt: Outro
+# tr: Diğer
+t-335a3648 = Diğer
+
+# pt: Parar de acompanhar
+# tr: Takibi bırak
+t-803fb5e4 = Takibi bırak
+
+# pt: Pedido
+# tr: İstendi
+t-017a30b4 = İstendi
+
+# pt: Pedir
+# tr: İste
+t-619b6f35 = İste
+
+# pt: Procurando no catálogo
+# tr: Katalogda aranıyor
+t-a019d98c = Katalogda aranıyor
+
+# pt: Saiu de quem você acompanha
+# tr: Takip ettiklerinden yeniler
+t-b88caa7b = Takip ettiklerinden yeniler
+
+# pt: Tentar de novo
+# tr: Yeniden dene
+t-3e4ea7be = Yeniden dene
+
+# pt: Tirar dos guardados
+# tr: Saklananlardan çıkar
+t-8049c8a3 = Saklananlardan çıkar
+
+# pt: Trazer
+# tr: Getir
+t-49cfe3c3 = Getir
+
+# pt: Trazer a música deste link
+# tr: Bu bağlantıdaki şarkıyı getir
+t-b3f33a1f = Bu bağlantıdaki şarkıyı getir
+
+# pt: Trazer o álbum deste link
+# tr: Bu bağlantıdaki albümü getir
+t-4c33ae13 = Bu bağlantıdaki albümü getir
+
+# pt: Vem do próprio site, se ele oferecer o arquivo. Senão, o app procura no Soulseek.
+# tr: Dosyayı sunuyorsa sitenin kendisinden gelir. Sunmuyorsa uygulama Soulseek'te arar.
+t-5624ecd7 = Dosyayı sunuyorsa sitenin kendisinden gelir. Sunmuyorsa uygulama Soulseek'te arar.
+
+# pt: Vem do próprio site, se ele oferecer o arquivo. Senão, o app tenta os seus plugins e depois o Soulseek.
+# tr: Dosyayı sunuyorsa sitenin kendisinden gelir. Sunmuyorsa uygulama eklentilerini, sonra Soulseek'i dener.
+t-78a455a6 = Dosyayı sunuyorsa sitenin kendisinden gelir. Sunmuyorsa uygulama eklentilerini, sonra Soulseek'i dener.
+
+# pt: Você acompanha
+# tr: Takip ettiklerin
+t-6dfbdbce = Takip ettiklerin
+
+# pt: Álbuns que faltam
+# tr: Eksik albümler
+t-70e7bfb3 = Eksik albümler
 
 # pt: ALEMANHA
 # tr: ALMANYA
@@ -7441,14 +7957,6 @@ t-61ef8907 = Vikipedi
 # tr: Vikipedi (İngilizce)
 t-23d6e942 = Vikipedi (İngilizce)
 
-# pt: faixa
-# tr: parça
-t-d14c07b0 = parça
-
-# pt: faixas
-# tr: parça
-t-3db037f9 = parça
-
 # pt: gênero
 # tr: tür
 t-6baf24ed = tür
@@ -7556,6 +8064,10 @@ t-2f5ef26a = Koleksiyon diskteki haliyle, klasör klasör
 # pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
 # tr: İşlem hattı Soulseek'te gerçekten kayıpsız bir sürüm arar, gelip doğrulamayı geçince değiştirir; eskisi _substituidos klasörüne gider
 t-26af83b6 = İşlem hattı Soulseek'te gerçekten kayıpsız bir sürüm arar, gelip doğrulamayı geçince değiştirir; eskisi _substituidos klasörüne gider
+
+# pt: A lista das suas faixas numa planilha, em JSON ou como playlist
+# tr: Parçalarının listesi: tablo, JSON ya da çalma listesi
+t-30d1da6b = Parçalarının listesi: tablo, JSON ya da çalma listesi
 
 # pt: A moldura padrão do Windows no lugar da barra desenhada pelo app
 # tr: Uygulamanın çizdiği çubuk yerine standart Windows çerçevesi
@@ -7865,6 +8377,10 @@ t-03cd6f83 = Cihazın bu bilgisayarı gösterme biçimi · { $nome }
 # tr: Telefonun bilgisayarı nasıl bulduğu, Tailscale ve kendi relay'ini nasıl kuracağın
 t-2e6ae1df = Telefonun bilgisayarı nasıl bulduğu, Tailscale ve kendi relay'ini nasıl kuracağın
 
+# pt: Compare as versões e fique com a melhor
+# tr: Sürümleri karşılaştır ve en iyisini tut
+t-dd8894c0 = Sürümleri karşılaştır ve en iyisini tut
+
 # pt: Completar metadados
 # tr: Üst verileri tamamla
 t-efb46554 = Üst verileri tamamla
@@ -8109,6 +8625,10 @@ t-3b2bf16e = Bozulmayı önle
 # tr: Dışa aktar
 t-af3c240c = Dışa aktar
 
+# pt: Exportar a coleção
+# tr: Koleksiyonu dışa aktar
+t-ea801b81 = Koleksiyonu dışa aktar
+
 # pt: Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes
 # tr: Aynı albüm adlı parçalar, farklı sanatçılardan olsa bile birlikte kalır
 t-51367e4b = Aynı albüm adlı parçalar, farklı sanatçılardan olsa bile birlikte kalır
@@ -8209,10 +8729,6 @@ t-2fae8c10 = Ön sürümleri dahil et
 # tr: Bu PC'de kurulu
 t-9ef6b534 = Bu PC'de kurulu
 
-# pt: Instalar
-# tr: Kur
-t-3f2e391f = Kur
-
 # pt: Instalar neste PC
 # tr: Bu PC'ye kur
 t-11ecdb83 = Bu PC'ye kur
@@ -8244,10 +8760,6 @@ t-e38330e8 = Piksel cinsinden en uzun kenar
 # pt: Lembrar onde cada lista estava
 # tr: Her listenin kaldığı yeri hatırla
 t-8bc61d66 = Her listenin kaldığı yeri hatırla
-
-# pt: Letras
-# tr: Sözler
-t-9fba25b8 = Sözler
 
 # pt: Letras em .lrc
 # tr: .lrc olarak sözler
@@ -8372,6 +8884,10 @@ t-37c44b96 = MusicBrainz üst verileri
 # pt: Médias
 # tr: Orta
 t-7c91f033 = Orta
+
+# pt: Músicas repetidas
+# tr: Yinelenen şarkılar
+t-2733e801 = Yinelenen şarkılar
 
 # pt: Na barra de reprodução, ao lado de tocar
 # tr: Oynatma çubuğunda, çal düğmesinin yanında
@@ -8961,10 +9477,6 @@ t-f90a44d9 = Bu çıktıyı kaldır
 # tr: Konumu kilitle
 t-eda01912 = Konumu kilitle
 
-# pt: Trazer
-# tr: Getir
-t-49cfe3c3 = Getir
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: Kaydırmaları kısa geçişlerle değiştirir. Siz buradan değiştirene kadar Windows'u izler
 t-955dffb5 = Kaydırmaları kısa geçişlerle değiştirir. Siz buradan değiştirene kadar Windows'u izler
@@ -9040,6 +9552,10 @@ t-53995d09 = Ctrl, Alt veya Win tuşunu bir tuşla birlikte kullanın. Esc iptal
 # pt: V0 e V2: taxa variável (V0 a melhor); padrão {q}
 # tr: V0 ve V2: değişken bit hızı (V0 en iyisi); varsayılan {q}
 t-593040fc = V0 ve V2: değişken bit hızı (V0 en iyisi); varsayılan { $q }
+
+# pt: Ver
+# tr: Göster
+t-e4bb0022 = Göster
 
 # pt: Versão sem perdas dos FLAC falsos ({a0})
 # tr: Sahte FLAC'ların kayıpsız sürümü ({a0})
@@ -9277,6 +9793,102 @@ t-6f95c2b2 = “Biri feat. Başkası” iki sanatçı olur. Tüm koleksiyon içi
 # tr: “The Beatles” B altında yer alır. Ad ekranda aynı kalır
 t-6605eeea = “The Beatles” B altında yer alır. Ad ekranda aynı kalır
 
+# pt: Abrir a pasta
+# tr: Klasörü aç
+t-d37a11cf = Klasörü aç
+
+# pt: Avisar
+# tr: Haber ver
+t-4e42b051 = Haber ver
+
+# pt: Começar já
+# tr: Şimdi başla
+t-aa442e1e = Şimdi başla
+
+# pt: Começar às
+# tr: Başlama saati
+t-7930b024 = Başlama saati
+
+# pt: Fechar o app
+# tr: Uygulamayı kapat
+t-964b0a62 = Uygulamayı kapat
+
+# pt: O que está na fila espera até essa hora. Deixe vazio para baixar já.
+# tr: Sıradakiler o saate kadar bekler. Hemen indirmek için boş bırak.
+t-fa6696a4 = Sıradakiler o saate kadar bekler. Hemen indirmek için boş bırak.
+
+# pt: Plano da fila
+# tr: Sıra planı
+t-f1ea3c38 = Sıra planı
+
+# pt: Pronto
+# tr: Bitti
+t-250df077 = Bitti
+
+# pt: Quando a fila acabar
+# tr: Sıra bitince
+t-68fe8c3c = Sıra bitince
+
+# pt: Quando a fila acabar, a pasta abre
+# tr: Sıra bitince klasör açılır
+t-fd873caa = Sıra bitince klasör açılır
+
+# pt: Quando a fila acabar, o app avisa
+# tr: Sıra bitince uygulama haber verir
+t-1fb010e8 = Sıra bitince uygulama haber verir
+
+# pt: Quando a fila acabar, o app fecha
+# tr: Sıra bitince uygulama kapanır
+t-910cc5df = Sıra bitince uygulama kapanır
+
+# pt: Vale só para esta fila. O app só fecha se tudo tiver baixado e a esteira tiver parado.
+# tr: Yalnızca bu sıra için geçerli. Uygulama ancak her şey indiyse ve işlem hattı durduysa kapanır.
+t-4d364add = Yalnızca bu sıra için geçerli. Uygulama ancak her şey indiyse ve işlem hattı durduysa kapanır.
+
+# pt: Editar informações
+# tr: Bilgileri düzenle
+t-453c2f24 = Bilgileri düzenle
+
+# pt: Editar {n} faixas
+# tr: {n} parçayı düzenle
+t-1105fe12 = { $n } parçayı düzenle
+
+# pt: Medir o volume
+# tr: Ses düzeyini ölç
+t-90614eaf = Ses düzeyini ölç
+
+# pt: Procurar dados
+# tr: Bilgi ara
+t-5c0a502a = Bilgi ara
+
+# pt: Salvar a capa num arquivo
+# tr: Kapağı dosyaya kaydet
+t-f395defd = Kapağı dosyaya kaydet
+
+# pt: Sem capa
+# tr: Kapak yok
+t-098b44f3 = Kapak yok
+
+# pt: Só os campos que você mudar são gravados, em todas elas.
+# tr: Yalnızca değiştirdiğin alanlar yazılır, hepsine.
+t-41072fc5 = Yalnızca değiştirdiğin alanlar yazılır, hepsine.
+
+# pt: Tirar a capa
+# tr: Kapağı kaldır
+t-eb377c7f = Kapağı kaldır
+
+# pt: Trocar a capa
+# tr: Kapağı değiştir
+t-ffb34aac = Kapağı değiştir
+
+# pt: separe com ;
+# tr: ; ile ayır
+t-db34e203 = ; ile ayır
+
+# pt: {a0} de {a1}
+# tr: {a0} / {a1}
+t-b399c9d9 = { $a0 } / { $a1 }
+
 # pt: 4 semanas
 # tr: 4 hafta
 t-af03f56f = 4 hafta
@@ -9421,10 +10033,6 @@ t-5cbc1aca = Yine de kabul et
 # tr: İndiriliyor
 t-4811f10b = İndiriliyor
 
-# pt: Baixar
-# tr: İndir
-t-21840a9a = İndir
-
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: Soulseek ekranında bir albüm indirin veya telefondan isteyin.
 t-656fbf8e = Soulseek ekranında bir albüm indirin veya telefondan isteyin.
@@ -9436,6 +10044,10 @@ t-b750572a = Soulseek ekranında bir albüm indirin: bittiğinde buraya girer.
 # pt: Busca: {c}
 # tr: Arama: {c}
 t-ce573740 = Arama: { $c }
+
+# pt: Colar link
+# tr: Bağlantı yapıştır
+t-2d39964a = Bağlantı yapıştır
 
 # pt: Conversão: {a0}
 # tr: Dönüştürme: {a0}
@@ -9577,10 +10189,6 @@ t-8e538a2e = Üst veri düzeltmesi · { $a0 }
 # tr: Henüz olay yok.
 t-0dc98b81 = Henüz olay yok.
 
-# pt: Tentar de novo
-# tr: Yeniden dene
-t-3e4ea7be = Yeniden dene
-
 # pt: Tirar do celular
 # tr: Telefondan kaldır
 t-e19ac28a = Telefondan kaldır
@@ -9596,6 +10204,10 @@ t-8b09a21e = Kaynağı değiştir
 # pt: Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.
 # tr: Her şey güncel. Soulseek'ten indirdikleriniz buraya kendiliğinden girer.
 t-fce2acf5 = Her şey güncel. Soulseek'ten indirdikleriniz buraya kendiliğinden girer.
+
+# pt: Usar o Soulseek
+# tr: Soulseek'i kullan
+t-896ebd7e = Soulseek'i kullan
 
 # pt: corte em {a0_f} kHz
 # tr: {a0_f} kHz'de kesim
@@ -9624,6 +10236,10 @@ t-291a4b55 = deneme
 # pt: tentativas
 # tr: deneme
 t-da644cd2 = deneme
+
+# pt: vindo de {a0}
+# tr: {a0} üzerinden geliyor
+t-26b851f9 = { $a0 } üzerinden geliyor
 
 # pt: {a0_f}% de certeza
 # tr: %{a0_f} kesinlik
@@ -9913,10 +10529,6 @@ t-a5af99fc = Eğitim seni ilk aramadan telefondaki müziğe kadar götürür.
 # tr: {a} / {b}. adım
 t-ac29b8ed = { $a } / { $b }. adım
 
-# pt: Pedir
-# tr: İste
-t-619b6f35 = İste
-
 # pt: Precisa de atenção
 # tr: Dikkat gerektiriyor
 t-00d400fa = Dikkat gerektiriyor
@@ -10093,10 +10705,6 @@ t-8228709a = { $nome } dinlediğiniz için
 # tr: Klasörlerde müzik aranıyor: şimdiye kadar {n} dosya
 t-6145b563 = Klasörlerde müzik aranıyor: şimdiye kadar { $n } dosya
 
-# pt: Pronto
-# tr: Bitti
-t-250df077 = Bitti
-
 # pt: Seus mais tocados
 # tr: En çok çalınanlarınız
 t-b26c6ec4 = En çok çalınanlarınız
@@ -10221,6 +10829,54 @@ t-f16b4ab3 = Her zaman üstte (açık)
 # tr: Tam pencereye dön
 t-cd8f4932 = Tam pencereye dön
 
+# pt: A prévia aparece quando a coleção tiver músicas.
+# tr: Koleksiyonda müzik olunca önizleme görünür.
+t-1accb867 = Koleksiyonda müzik olunca önizleme görünür.
+
+# pt: Capas guardadas
+# tr: Saklanan kapaklar
+t-df6cc2c7 = Saklanan kapaklar
+
+# pt: Como fica
+# tr: Nasıl görünür
+t-76d4c554 = Nasıl görünür
+
+# pt: Limpar
+# tr: Temizle
+t-d06c222c = Temizle
+
+# pt: Medindo…
+# tr: Ölçülüyor…
+t-31acd889 = Ölçülüyor…
+
+# pt: Modelo
+# tr: Kalıp
+t-0dcd228f = Kalıp
+
+# pt: O que chega fica com as pastas e os nomes que trouxe
+# tr: Gelenler kendi klasör ve adlarıyla kalır
+t-25d1b062 = Gelenler kendi klasör ve adlarıyla kalır
+
+# pt: Pastas e nomes
+# tr: Klasörler ve adlar
+t-aad16c18 = Klasörler ve adlar
+
+# pt: Usar
+# tr: Kullan
+t-e89bbd4e = Kullan
+
+# pt: Vale para o que chegar daqui em diante. O que já está na coleção não muda de lugar.
+# tr: Bundan sonra gelenler için geçerli. Koleksiyondakiler yerinden oynamaz.
+t-a1a591ab = Bundan sonra gelenler için geçerli. Koleksiyondakiler yerinden oynamaz.
+
+# pt: {a0} · nada sobrando
+# tr: {a0} · fazlalık yok
+t-41ad0573 = { $a0 } · fazlalık yok
+
+# pt: {a0} · {a1} de músicas que já saíram da coleção
+# tr: {a0} · {a1} koleksiyondan çıkan şarkılardan
+t-7873fddd = { $a0 } · { $a1 } koleksiyondan çıkan şarkılardan
+
 # pt: Arquivo
 # tr: Dosya
 t-e7d400cc = Dosya
@@ -10264,10 +10920,6 @@ t-e5b0c99b = Söz: LRCLIB
 # pt: Letra: do arquivo
 # tr: Söz: dosyadan
 t-198f49df = Söz: dosyadan
-
-# pt: Limpar
-# tr: Temizle
-t-d06c222c = Temizle
 
 # pt: Nada aqui.
 # tr: Burada bir şey yok.
@@ -10545,10 +11197,6 @@ t-5351826b = ÇALMA LİSTESİ
 # tr: Yolculuk için
 t-fa45ff46 = Yolculuk için
 
-# pt: Pedido
-# tr: İstendi
-t-017a30b4 = İstendi
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: İste, işlem hattına gönderir: o arar, indirir ve telefona kadar götürür.
 t-a55a6d49 = İste, işlem hattına gönderir: o arar, indirir ve telefona kadar götürür.
@@ -10696,6 +11344,154 @@ t-cb3d1cb6 = { $artista } sanatçısının eksik albümleri
 # pt: “{nome}” importada
 # tr: “{nome}” içe aktarıldı
 t-f40cab2c = “{ $nome }” içe aktarıldı
+
+# pt: Ao mesmo tempo
+# tr: Aynı anda
+t-933c3135 = Aynı anda
+
+# pt: Baixar primeiro pelos plugins
+# tr: Önce eklentilerle indir
+t-2781b730 = Önce eklentilerle indir
+
+# pt: Editar
+# tr: Düzenle
+t-39461426 = Düzenle
+
+# pt: Escolher arquivo
+# tr: Dosya seç
+t-f4bb09b3 = Dosya seç
+
+# pt: Instalados
+# tr: Kurulu
+t-cb51f753 = Kurulu
+
+# pt: Nenhum plugin instalado
+# tr: Kurulu eklenti yok
+t-ff232526 = Kurulu eklenti yok
+
+# pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
+# tr: Kural dosyanda hata var ve geçerli değil. Uygulamanın kuralları sürüyor.
+t-39b4af52 = Kural dosyanda hata var ve geçerli değil. Uygulamanın kuralları sürüyor.
+
+# pt: Pedidos
+# tr: İstekler
+t-1a5ac945 = İstekler
+
+# pt: Pedir confirmação
+# tr: Onay iste
+t-72b24dcd = Onay iste
+
+# pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
+# tr: Eklentiler ayrı programlardır: şarkı sözü, bilgi ve müzik aramak için daha çok yer sunar.
+t-5f775124 = Eklentiler ayrı programlardır: şarkı sözü, bilgi ve müzik aramak için daha çok yer sunar.
+
+# pt: Precisa de um navegador à parte: aqui pode não funcionar
+# tr: Ayrı bir tarayıcı gerektirir: burada çalışmayabilir
+t-242eb9c1 = Ayrı bir tarayıcı gerektirir: burada çalışmayabilir
+
+# pt: Quantos pedidos os plugins baixam juntos
+# tr: Eklentilerin birlikte indirdiği istek sayısı
+t-c5814c7d = Eklentilerin birlikte indirdiği istek sayısı
+
+# pt: Regras
+# tr: Kurallar
+t-752ec18d = Kurallar
+
+# pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
+# tr: .fext ya da .zip olur. Uygulama kurmadan önce ne yaptığını gösterir
+t-adb78637 = {""}.fext ya da .zip olur. Uygulama kurmadan önce ne yaptığını gösterir
+
+# pt: Solte aqui o arquivo do plugin
+# tr: Eklenti dosyasını buraya bırak
+t-883fbce8 = Eklenti dosyasını buraya bırak
+
+# pt: Suas regras
+# tr: Senin kuralların
+t-a95345d7 = Senin kuralların
+
+# pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
+# tr: Her istekte önce indirme eklentileri denenir. Onlarda yoksa ya da başarısız olurlarsa Soulseek girer
+t-921b009d = Her istekte önce indirme eklentileri denenir. Onlarda yoksa ya da başarısız olurlarsa Soulseek girer
+
+# pt: Todos os tipos
+# tr: Tüm türler
+t-ed3e76ff = Tüm türler
+
+# pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
+# tr: Her hizmetin ne yapabileceğini yazan bir metin dosyası. Kaydettiğin an geçerli olur
+t-2c7485d3 = Her hizmetin ne yapabileceğini yazan bir metin dosyası. Kaydettiğin an geçerli olur
+
+# pt: regra do app
+# tr: uygulama kuralı
+t-85dc7d82 = uygulama kuralı
+
+# pt: regra sua
+# tr: senin kuralın
+t-8587a753 = senin kuralın
+
+# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
+# tr: Aynı şarkı birden çok kez saklanmış. Kaldırdıkların uygulamanın çöp kutusuna gider.
+t-419eb8ed = Aynı şarkı birden çok kez saklanmış. Kaldırdıkların uygulamanın çöp kutusuna gider.
+
+# pt: Cada música da coleção está guardada uma vez só.
+# tr: Koleksiyondaki her şarkı yalnızca bir kez saklanmış.
+t-9eaccde3 = Koleksiyondaki her şarkı yalnızca bir kez saklanmış.
+
+# pt: Comparar no Verificador
+# tr: Denetleyicide karşılaştır
+t-aa22acb7 = Denetleyicide karşılaştır
+
+# pt: Em álbuns diferentes
+# tr: Farklı albümlerde
+t-83393d1e = Farklı albümlerde
+
+# pt: Lendo a coleção…
+# tr: Koleksiyon okunuyor…
+t-250d8a38 = Koleksiyon okunuyor…
+
+# pt: Melhor qualidade
+# tr: En iyi kalite
+t-2fe60c00 = En iyi kalite
+
+# pt: Mostrar mais
+# tr: Daha fazla göster
+t-d9f6a0cb = Daha fazla göster
+
+# pt: Nada repetido
+# tr: Yinelenen yok
+t-e4016b51 = Yinelenen yok
+
+# pt: Nenhum álbum tem a mesma faixa duas vezes.
+# tr: Hiçbir albümde aynı parça iki kez yok.
+t-17be3c6b = Hiçbir albümde aynı parça iki kez yok.
+
+# pt: Nenhuma faixa aparece em mais de um álbum.
+# tr: Hiçbir parça birden çok albümde yok.
+t-fe48c25c = Hiçbir parça birden çok albümde yok.
+
+# pt: No mesmo álbum
+# tr: Aynı albümde
+t-d73ed433 = Aynı albümde
+
+# pt: Sem álbum
+# tr: Albümsüz
+t-9f2e6788 = Albümsüz
+
+# pt: Um instante.
+# tr: Bir saniye.
+t-7e2b4ec1 = Bir saniye.
+
+# pt: música repetida
+# tr: yinelenen şarkı
+t-7ca4b221 = yinelenen şarkı
+
+# pt: músicas repetidas
+# tr: yinelenen şarkı
+t-f8379321 = yinelenen şarkı
+
+# pt: {a0} · {a1} a mais
+# tr: {a0} · {a1} fazla
+t-7bfcafac = { $a0 } · { $a1 } fazla
 
 # pt:  · {a0} na fila
 # tr:  · sırada {a0}
@@ -10909,10 +11705,6 @@ t-7653d5f5 = Router'da açık ({ $m }).
 # tr: Klasörler açılıyor
 t-6810553a = Klasörler açılıyor
 
-# pt: Abrir a pasta
-# tr: Klasörü aç
-t-d37a11cf = Klasörü aç
-
 # pt: Abrir a porta no roteador
 # tr: Yönlendiricide portu aç
 t-b2754037 = Yönlendiricide portu aç
@@ -11084,6 +11876,10 @@ t-07cbfa4d = Hesap başka yerde: { $programa } uygulamasını kapatın
 # pt: Conversar em particular
 # tr: Özel sohbet et
 t-641ce4a3 = Özel sohbet et
+
+# pt: Copiar a lista do que falhou
+# tr: Başarısızların listesini kopyala
+t-02ede15a = Başarısızların listesini kopyala
 
 # pt: Criar conta
 # tr: Hesap oluştur
@@ -11376,6 +12172,10 @@ t-2fc6573c = Listeyi ve profili yeniden iste
 # pt: Perguntando à rede…
 # tr: Ağa soruluyor…
 t-72954b01 = Ağa soruluyor…
+
+# pt: Plano da fila: hora e o que fazer no fim
+# tr: Sıra planı: saat ve sonunda ne yapılacağı
+t-a8cf90d6 = Sıra planı: saat ve sonunda ne yapılacağı
 
 # pt: Porta de escuta
 # tr: Dinleme portu
@@ -12381,10 +13181,6 @@ t-9f4a53c6 = Bu odanın mesajları burada görünür. Merhaba deyin!
 # tr: Girip çıktığında haber verir
 t-1bd2cad7 = Girip çıktığında haber verir
 
-# pt: Avisar
-# tr: Haber ver
-t-4e42b051 = Haber ver
-
 # pt: Combina com
 # tr: Eşleşen
 t-192ea183 = Eşleşen
@@ -12661,10 +13457,6 @@ t-0f2295ab = açık oda
 # tr: odalar, mesajlar ve arkadaşlar Soulseek hesabınızı kullanır
 t-a8fdf470 = odalar, mesajlar ve arkadaşlar Soulseek hesabınızı kullanır
 
-# pt: {a0} de {a1}
-# tr: {a0} / {a1}
-t-b399c9d9 = { $a0 } / { $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · {dono} kullanıcısının özel odası
 t-f8638628 = { $a0 } · { $dono } kullanıcısının özel odası
@@ -12744,10 +13536,6 @@ t-e1f37e67 = Spotify indirmeleri duraklatıldı
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify'dan geldiği olarak işaretlenir ve Last.fm'e gönderilmez
 t-9cbe307f = Spotify'dan geldiği olarak işaretlenir ve Last.fm'e gönderilmez
-
-# pt: Escolher arquivo
-# tr: Dosya seç
-t-f4bb09b3 = Dosya seç
 
 # pt: Esperando a conexão com o Soulseek
 # tr: Soulseek bağlantısı bekleniyor
@@ -13029,6 +13817,10 @@ t-ff75b175 = Buraya koymak için bir parçaya veya albüme sağ tıklayın.
 # tr: İşlemeyle
 t-ea5ee7b7 = İşlemeyle
 
+# pt: Conferir no Verificador
+# tr: Denetleyicide kontrol et
+t-bbc55d88 = Denetleyicide kontrol et
+
 # pt: EM PAUSA
 # tr: DURAKLATILDI
 t-13b1f591 = DURAKLATILDI
@@ -13053,6 +13845,10 @@ t-2f183caf = Sıra
 # tr: Sıra · {a0}
 t-a54af4ad = Sıra · { $a0 }
 
+# pt: Gravar a letra no arquivo
+# tr: Şarkı sözünü dosyaya yaz
+t-8fcadf41 = Şarkı sözünü dosyaya yaz
+
 # pt: Instrumental
 # tr: Enstrümantal
 t-19bad85d = Enstrümantal
@@ -13073,9 +13869,9 @@ t-13b9406d = Açık bir senkronize şarkı sözü arşivi olan LRCLIB'e soruluyo
 # tr: Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkronize olarak görünür.
 t-db1e05a1 = Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkronize olarak görünür.
 
-# pt: Procurando a letra…
-# tr: Şarkı sözü aranıyor…
-t-47deaabd = Şarkı sözü aranıyor…
+# pt: Procurar a letra de novo
+# tr: Şarkı sözünü yeniden ara
+t-f482308b = Şarkı sözünü yeniden ara
 
 # pt: Repetir só este bloco
 # tr: Yalnızca bu bloğu tekrarla
@@ -13096,6 +13892,10 @@ t-500b0e08 = Sıradan çıkar
 # pt: Tirar o bloco da fila
 # tr: Bloğu sıradan çıkar
 t-87570bdc = Bloğu sıradan çıkar
+
+# pt: Ver o espectro
+# tr: Spektrumu göster
+t-390a2152 = Spektrumu göster
 
 # pt: Voltar à linha atual
 # tr: Geçerli satıra dön
@@ -13157,6 +13957,70 @@ t-8a7aa373 = Geri (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt: Arquivo danificado
+# tr: Bozuk dosya
+t-85dc69e2 = Bozuk dosya
+
+# pt: Arquivo íntegro
+# tr: Sağlam dosya
+t-bb6ceb89 = Sağlam dosya
+
+# pt: Com perdas
+# tr: Kayıplı
+t-83be8e63 = Kayıplı
+
+# pt: Desenhando o espectro…
+# tr: Spektrum çiziliyor…
+t-007123be = Spektrum çiziliyor…
+
+# pt: Diz ter {b} bits, mas só usa {u}
+# tr: {b} bit diyor ama yalnızca {u} kullanıyor
+t-98952983 = { $b } bit diyor ama yalnızca { $u } kullanıyor
+
+# pt: Escolher arquivos
+# tr: Dosya seç
+t-02705940 = Dosya seç
+
+# pt: Este formato já é com perdas: o corte nos agudos é normal nele.
+# tr: Bu biçim zaten kayıplı: tizlerdeki kesilme bunda normaldir.
+t-55d52d5a = Bu biçim zaten kayıplı: tizlerdeki kesilme bunda normaldir.
+
+# pt: Integridade não conferida
+# tr: Bütünlük denetlenmedi
+t-5f1b4a07 = Bütünlük denetlenmedi
+
+# pt: Lendo o arquivo inteiro…
+# tr: Dosyanın tamamı okunuyor…
+t-0c46b52d = Dosyanın tamamı okunuyor…
+
+# pt: Não deu para desenhar o espectro: {e}
+# tr: Spektrum çizilemedi: {e}
+t-ce5ddd57 = Spektrum çizilemedi: { $e }
+
+# pt: Solte músicas ou uma pasta aqui
+# tr: Şarkıları ya da bir klasörü buraya bırak
+t-c85ff353 = Şarkıları ya da bir klasörü buraya bırak
+
+# pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
+# tr: FLAC'a çevrilen MP3 tizlerini kaybeder ve bu, spektrumun üstünde düz bir kesik olarak görünür. Denetleyici parçanın tamamını çizer ve ne bulduğunu söyler.
+t-ba3947c0 = FLAC'a çevrilen MP3 tizlerini kaybeder ve bu, spektrumun üstünde düz bir kesik olarak görünür. Denetleyici parçanın tamamını çizer ve ne bulduğunu söyler.
+
+# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
+# tr: Herhangi bir klasördeki dosyanın gerçekten kayıpsız olup olmadığına bak. Hiçbir şey değişmez.
+t-f578d36a = Herhangi bir klasördeki dosyanın gerçekten kayıpsız olup olmadığına bak. Hiçbir şey değişmez.
+
+# pt: {a0} de {a1} conferidos
+# tr: {a0} / {a1} denetlendi
+t-f205acbd = { $a0 } / { $a1 } denetlendi
+
+# pt: {a0} · nenhum problema
+# tr: {a0} · sorun yok
+t-6d3b79b8 = { $a0 } · sorun yok
+
+# pt: {a0} · {a1} com problema
+# tr: {a0} · {a1} sorunlu
+t-1f77eef2 = { $a0 } · { $a1 } sorunlu
+
 # pt: Barras
 # tr: Çubuklar
 t-108ef358 = Çubuklar
@@ -13172,6 +14036,54 @@ t-761ac970 = Çizgiler
 # pt: Visualizador · {a0} (clique troca)
 # tr: Görselleştirici · {a0} (değiştirmek için tıkla)
 t-db6a89b7 = Görselleştirici · { $a0 } (değiştirmek için tıkla)
+
+# pt: A coleção está vazia
+# tr: Koleksiyon boş
+t-bff13d9d = Koleksiyon boş
+
+# pt: Coleção exportada: {a0}
+# tr: Koleksiyon dışa aktarıldı: {a0}
+t-5cef719a = Koleksiyon dışa aktarıldı: { $a0 }
+
+# pt: Ficar com esta
+# tr: Bunu tut
+t-09a0e066 = Bunu tut
+
+# pt: Ficar só com a versão {a0}?
+# tr: Yalnızca {a0} sürümü kalsın mı?
+t-34674dee = Yalnızca { $a0 } sürümü kalsın mı?
+
+# pt: Letra gravada no arquivo
+# tr: Şarkı sözü dosyaya yazıldı
+t-a21a888f = Şarkı sözü dosyaya yazıldı
+
+# pt: Nada foi tirado: {e}
+# tr: Hiçbir şey kaldırılmadı: {e}
+t-cf4ebb45 = Hiçbir şey kaldırılmadı: { $e }
+
+# pt: Não há letra baixada para esta faixa
+# tr: Bu parça için indirilmiş şarkı sözü yok
+t-de535dca = Bu parça için indirilmiş şarkı sözü yok
+
+# pt: Procurando a letra…
+# tr: Şarkı sözü aranıyor…
+t-47deaabd = Şarkı sözü aranıyor…
+
+# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
+# tr: Uygulamanın çöp kutusuna gider: {lista}. Puan ve beğeni kalan sürüme geçer, çalma listeleri güncellenir.
+t-22a5d88b = Uygulamanın çöp kutusuna gider: { $lista }. Puan ve beğeni kalan sürüme geçer, çalma listeleri güncellenir.
+
+# pt: faixa
+# tr: parça
+t-d14c07b0 = parça
+
+# pt: faixas
+# tr: parça
+t-3db037f9 = parça
+
+# pt: {a0} na lixeira do app
+# tr: {a0} uygulamanın çöp kutusunda
+t-9292b5ed = { $a0 } uygulamanın çöp kutusunda
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Anahtar ve sır her biri 32 harf ve rakamdan oluşur. İkisini de API sayfasından kopyala.
@@ -14085,10 +14997,6 @@ t-8724036a = { $u } odaya erişimini kaybetti
 # tr: dikkat
 t-abed719c = dikkat
 
-# pt: Abrir
-# tr: Aç
-t-5a216c13 = Aç
-
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify'dan getirilemedi: {e}
 t-762b1e47 = Spotify'dan getirilemedi: { $e }
@@ -14108,3 +15016,11 @@ t-a69ec6bd = dosya çok büyük
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Tema paketinin tokens.toml dosyası yüklenemedi ({e}); varsayılan kullanılıyor.
 t-f936d01c = Tema paketinin tokens.toml dosyası yüklenemedi ({ $e }); varsayılan kullanılıyor.
+
+# pt: Nenhum arquivo de música aí
+# tr: Orada müzik dosyası yok
+t-42cd2d0b = Orada müzik dosyası yok
+
+# pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
+# tr: İlk {a0} dosya alındı: tek seferde sınır bu
+t-9841c7c7 = İlk { $a0 } dosya alındı: tek seferde sınır bu

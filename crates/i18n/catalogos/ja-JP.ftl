@@ -1236,10 +1236,6 @@ t-64522fca = すべてお気に入りに追加
 # tr: ディスク{d}
 t-ba09aae3 = ディスク{ $d }
 
-# pt: Editar
-# tr: 編集
-t-39461426 = 編集
-
 # pt: Playlist vazia
 # tr: 空のプレイリスト
 t-90b47090 = 空のプレイリスト
@@ -1691,10 +1687,6 @@ t-f8a98b67 = PCまでの往復
 # pt: Medidas
 # tr: 測定
 t-9cb9bd9c = 測定
-
-# pt: Medindo…
-# tr: 測定中…
-t-31acd889 = 測定中…
 
 # pt: Medir agora
 # tr: 今すぐ測定
@@ -2196,10 +2188,6 @@ t-3d0e194f = 「すべて」の行をタップしてチェックします。
 # tr: PCで準備できているすべて
 t-12cba937 = PCで準備できているすべて
 
-# pt: Usar
-# tr: 使う
-t-e89bbd4e = 使う
-
 # pt: Ver as músicas de {x}
 # tr: {x}の曲を見る
 t-4728dd2e = { $x }の曲を見る
@@ -2464,10 +2452,6 @@ t-f32984b6 = MP3を許可
 # tr: PCで前の曲へ
 t-e1a91355 = PCで前の曲へ
 
-# pt: Artista e álbum (ou faixa)
-# tr: アーティストとアルバム(または曲)
-t-29162074 = アーティストとアルバム(または曲)
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = ペアリング中…
 # pt: Parear
 # tr: ペアリング
 t-a9500c90 = ペアリング
-
-# pt: Pedidos
-# tr: リクエスト
-t-1a5ac945 = リクエスト
 
 # pt: Pedir música
 # tr: 音楽をリクエスト
@@ -4800,6 +4780,14 @@ t-14da8447 = すべて
 # tr: 以前は聴いていたのに、半年以上再生していない曲
 t-e36ee1d7 = 以前は聴いていたのに、半年以上再生していない曲
 
+# pt: Não deu para gravar: {e}
+# tr: 保存できませんでした: {e}
+t-7dc8589a = 保存できませんでした: { $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: 「{titulo}」をリクエストしました。パイプラインが検索してダウンロードします
+t-017d1198 = 「{ $titulo }」をリクエストしました。パイプラインが検索してダウンロードします
+
 # pt: A esteira está desligada
 # tr: パイプラインはオフです
 t-aec9aa37 = パイプラインはオフです
@@ -5116,10 +5104,6 @@ t-3317e9dd = パックを作成できませんでした: { $e }
 # tr: パッケージを作成できませんでした: {e}
 t-361abe6b = パッケージを作成できませんでした: { $e }
 
-# pt: Não deu para gravar: {e}
-# tr: 保存できませんでした: {e}
-t-7dc8589a = 保存できませんでした: { $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: プロファイルを読み取れませんでした: {e}。
 t-697d9acd = プロファイルを読み取れませんでした: { $e }。
@@ -5376,6 +5360,10 @@ t-07a0dc8a = 曲の終わり
 # tr: {m}分
 t-98d6cd07 = { $m }分
 
+# pt: Abrir
+# tr: 開く
+t-5a216c13 = 開く
+
 # pt: A busca falhou: {e}
 # tr: 検索に失敗しました: {e}
 t-04a15f7c = 検索に失敗しました: { $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = すべて
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: ウィッシュリストに追加します。パイプラインが時々再試行します
 t-f6679fc1 = ウィッシュリストに追加します。パイプラインが時々再試行します
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: 「{titulo}」をリクエストしました。パイプラインが検索してダウンロードします
-t-017d1198 = 「{ $titulo }」をリクエストしました。パイプラインが検索してダウンロードします
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 検索がぐるぐる回ったまま、何も見つかりませんでした
@@ -6533,6 +6517,18 @@ t-ea473c47 = 「{ $PARA_CELULAR }」の{ $a0 }: スマホに送るには、デ�
 # tr: {a1}の{a0}
 t-e3c3560e = { $a1 }の{ $a0 }
 
+# pt: Baixar
+# tr: ダウンロード
+t-21840a9a = ダウンロード
+
+# pt: Instalar
+# tr: インストール
+t-3f2e391f = インストール
+
+# pt: Letras
+# tr: 歌詞
+t-9fba25b8 = 歌詞
+
 # pt: Abrir Tocando agora
 # tr: 再生中を開く
 t-4739c4e3 = 再生中を開く
@@ -7181,6 +7177,22 @@ t-90798938 = すべて表示
 # tr: ↑ ↓ またはマウスホイールで切り替え · Sで保存 · Enterで全曲再生 · Spaceで一時停止
 t-f0b0b60a = ↑ ↓ またはマウスホイールで切り替え · Sで保存 · Enterで全曲再生 · Spaceで一時停止
 
+# pt: Pedido
+# tr: リクエスト済み
+t-017a30b4 = リクエスト済み
+
+# pt: Pedir
+# tr: リクエスト
+t-619b6f35 = リクエスト
+
+# pt: Tentar de novo
+# tr: 再試行
+t-3e4ea7be = 再試行
+
+# pt: Trazer
+# tr: 取り込む
+t-49cfe3c3 = 取り込む
+
 # pt: ALEMANHA
 # tr: ドイツ
 t-7cbcd1fe = ドイツ
@@ -7440,14 +7452,6 @@ t-61ef8907 = Wikipedia
 # pt: Wikipédia (em inglês)
 # tr: Wikipedia(英語)
 t-23d6e942 = Wikipedia(英語)
-
-# pt: faixa
-# tr: 曲
-t-d14c07b0 = 曲
-
-# pt: faixas
-# tr: 曲
-t-3db037f9 = 曲
 
 # pt: gênero
 # tr: ジャンル
@@ -8209,10 +8213,6 @@ t-2fae8c10 = プレリリースを含める
 # tr: このPCにインストール済み
 t-9ef6b534 = このPCにインストール済み
 
-# pt: Instalar
-# tr: インストール
-t-3f2e391f = インストール
-
 # pt: Instalar neste PC
 # tr: このPCにインストール
 t-11ecdb83 = このPCにインストール
@@ -8244,10 +8244,6 @@ t-e38330e8 = 最大の辺(ピクセル)
 # pt: Lembrar onde cada lista estava
 # tr: 各リストの位置を記憶
 t-8bc61d66 = 各リストの位置を記憶
-
-# pt: Letras
-# tr: 歌詞
-t-9fba25b8 = 歌詞
 
 # pt: Letras em .lrc
 # tr: .lrc形式の歌詞
@@ -8961,10 +8957,6 @@ t-f90a44d9 = この出力を削除
 # tr: 位置を固定
 t-eda01912 = 位置を固定
 
-# pt: Trazer
-# tr: 取り込む
-t-49cfe3c3 = 取り込む
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: 動きを短いトランジションに置き換えます。ここで変更するまでWindowsの設定に従います
 t-955dffb5 = 動きを短いトランジションに置き換えます。ここで変更するまでWindowsの設定に従います
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = 「Fulano feat. Beltrano」は2人のアーティストになりま
 # tr: 「The Beatles」はBの項目に入ります。画面上の名前は変わりません
 t-6605eeea = 「The Beatles」はBの項目に入ります。画面上の名前は変わりません
 
+# pt: Abrir a pasta
+# tr: フォルダーを開く
+t-d37a11cf = フォルダーを開く
+
+# pt: Avisar
+# tr: 通知
+t-4e42b051 = 通知
+
+# pt: Pronto
+# tr: 完了
+t-250df077 = 完了
+
+# pt: {a0} de {a1}
+# tr: {a1}件中{a0}件
+t-b399c9d9 = { $a1 }件中{ $a0 }件
+
 # pt: 4 semanas
 # tr: 4週間
 t-af03f56f = 4週間
@@ -9420,10 +9428,6 @@ t-5cbc1aca = それでも承認
 # pt: Baixando
 # tr: ダウンロード中
 t-4811f10b = ダウンロード中
-
-# pt: Baixar
-# tr: ダウンロード
-t-21840a9a = ダウンロード
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: Soulseek画面でアルバムをダウンロードするか、スマホからリクエストしてください。
@@ -9576,10 +9580,6 @@ t-8e538a2e = メタデータの確認 · { $a0 }
 # pt: Sem eventos ainda.
 # tr: まだイベントはありません。
 t-0dc98b81 = まだイベントはありません。
-
-# pt: Tentar de novo
-# tr: 再試行
-t-3e4ea7be = 再試行
 
 # pt: Tirar do celular
 # tr: スマホから削除
@@ -9913,10 +9913,6 @@ t-a5af99fc = チュートリアルでは、最初の検索からスマホで曲�
 # tr: ステップ {a} / {b}
 t-ac29b8ed = ステップ { $a } / { $b }
 
-# pt: Pedir
-# tr: リクエスト
-t-619b6f35 = リクエスト
-
 # pt: Precisa de atenção
 # tr: 確認が必要です
 t-00d400fa = 確認が必要です
@@ -10093,10 +10089,6 @@ t-8228709a = { $nome }をよく聴いているあなたへ
 # tr: フォルダの音楽を探しています: これまでに {n} ファイル
 t-6145b563 = フォルダの音楽を探しています: これまでに { $n } ファイル
 
-# pt: Pronto
-# tr: 完了
-t-250df077 = 完了
-
 # pt: Seus mais tocados
 # tr: よく再生した曲
 t-b26c6ec4 = よく再生した曲
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = 常に手前に表示(オン)
 # tr: フルウィンドウに戻る
 t-cd8f4932 = フルウィンドウに戻る
 
+# pt: Limpar
+# tr: クリア
+t-d06c222c = クリア
+
+# pt: Medindo…
+# tr: 測定中…
+t-31acd889 = 測定中…
+
+# pt: Usar
+# tr: 使う
+t-e89bbd4e = 使う
+
 # pt: Arquivo
 # tr: ファイル
 t-e7d400cc = ファイル
@@ -10264,10 +10268,6 @@ t-e5b0c99b = 歌詞: LRCLIB
 # pt: Letra: do arquivo
 # tr: 歌詞: ファイルから
 t-198f49df = 歌詞: ファイルから
-
-# pt: Limpar
-# tr: クリア
-t-d06c222c = クリア
 
 # pt: Nada aqui.
 # tr: ここには何もありません。
@@ -10545,10 +10545,6 @@ t-5351826b = プレイリスト
 # tr: ドライブ用
 t-fa45ff46 = ドライブ用
 
-# pt: Pedido
-# tr: リクエスト済み
-t-017a30b4 = リクエスト済み
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: 「リクエスト」はパイプラインに送ります。検索、ダウンロード、スマホへの送信まで進めます。
 t-a55a6d49 = 「リクエスト」はパイプラインに送ります。検索、ダウンロード、スマホへの送信まで進めます。
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = { $artista }の足りないアルバム
 # pt: “{nome}” importada
 # tr: 「{nome}」をインポートしました
 t-f40cab2c = 「{ $nome }」をインポートしました
+
+# pt: Editar
+# tr: 編集
+t-39461426 = 編集
+
+# pt: Escolher arquivo
+# tr: ファイルを選択
+t-f4bb09b3 = ファイルを選択
+
+# pt: Pedidos
+# tr: リクエスト
+t-1a5ac945 = リクエスト
 
 # pt:  · {a0} na fila
 # tr:  · キュー{a0}件
@@ -10908,10 +10916,6 @@ t-7653d5f5 = ルーターで開放済み ({ $m })。
 # pt: Abrindo as pastas
 # tr: フォルダーを開いています
 t-6810553a = フォルダーを開いています
-
-# pt: Abrir a pasta
-# tr: フォルダーを開く
-t-d37a11cf = フォルダーを開く
 
 # pt: Abrir a porta no roteador
 # tr: ルーターのポートを開く
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = このルームのメッセージがここに表示されます。�
 # tr: オンライン/オフラインを通知
 t-1bd2cad7 = オンライン/オフラインを通知
 
-# pt: Avisar
-# tr: 通知
-t-4e42b051 = 通知
-
 # pt: Combina com
 # tr: 共通点
 t-192ea183 = 共通点
@@ -12661,10 +12661,6 @@ t-0f2295ab = 開いているルーム
 # tr: ルーム、メッセージ、フレンドにはSoulseekアカウントを使います
 t-a8fdf470 = ルーム、メッセージ、フレンドにはSoulseekアカウントを使います
 
-# pt: {a0} de {a1}
-# tr: {a1}件中{a0}件
-t-b399c9d9 = { $a1 }件中{ $a0 }件
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · {dono}のプライベートルーム
 t-f8638628 = { $a0 } · { $dono }のプライベートルーム
@@ -12744,10 +12740,6 @@ t-e1f37e67 = Spotify のダウンロードを一時停止中
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify から来た曲として記録され、Last.fm には送信されません
 t-9cbe307f = Spotify から来た曲として記録され、Last.fm には送信されません
-
-# pt: Escolher arquivo
-# tr: ファイルを選択
-t-f4bb09b3 = ファイルを選択
 
 # pt: Esperando a conexão com o Soulseek
 # tr: Soulseek への接続を待っています
@@ -13073,10 +13065,6 @@ t-13b9406d = 同期歌詞のオープンなコレクション、LRCLIBに問い�
 # tr: 曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
 t-db1e05a1 = 曲の隣に同じ名前の.lrcファイルを置くと、同期された状態でここに表示されます。
 
-# pt: Procurando a letra…
-# tr: 歌詞を探しています…
-t-47deaabd = 歌詞を探しています…
-
 # pt: Repetir só este bloco
 # tr: このブロックだけリピート
 t-ef752c2d = このブロックだけリピート
@@ -13172,6 +13160,18 @@ t-761ac970 = ライン
 # pt: Visualizador · {a0} (clique troca)
 # tr: ビジュアライザー · {a0}(クリックで切り替え)
 t-db6a89b7 = ビジュアライザー · { $a0 }(クリックで切り替え)
+
+# pt: Procurando a letra…
+# tr: 歌詞を探しています…
+t-47deaabd = 歌詞を探しています…
+
+# pt: faixa
+# tr: 曲
+t-d14c07b0 = 曲
+
+# pt: faixas
+# tr: 曲
+t-3db037f9 = 曲
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: キーとシークレットはそれぞれ32文字の英数字です。APIのページから両方コピーしてください。
@@ -14084,10 +14084,6 @@ t-8724036a = { $u }がルームへのアクセスを失いました
 # pt: atenção
 # tr: 注意
 t-abed719c = 注意
-
-# pt: Abrir
-# tr: 開く
-t-5a216c13 = 開く
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify から取り込めませんでした：{e}

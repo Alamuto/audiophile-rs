@@ -1236,10 +1236,6 @@ t-64522fca = Hemûyan hez bike
 # tr: Dîsk {d}
 t-ba09aae3 = Dîsk { $d }
 
-# pt: Editar
-# tr: Biguherîne
-t-39461426 = Biguherîne
-
 # pt: Playlist vazia
 # tr: Lîsteya lêdanê vala ye
 t-90b47090 = Lîsteya lêdanê vala ye
@@ -1691,10 +1687,6 @@ t-f8a98b67 = Vegera bi PC re
 # pt: Medidas
 # tr: Pîvan
 t-9cb9bd9c = Pîvan
-
-# pt: Medindo…
-# tr: Tê pîvandin…
-t-31acd889 = Tê pîvandin…
 
 # pt: Medir agora
 # tr: Niha pîve
@@ -2196,10 +2188,6 @@ t-3d0e194f = Ji bo nîşankirinê li rêzên “Hemû” bitikîne.
 # tr: Hemû tiştê ku li PC amade ye
 t-12cba937 = Hemû tiştê ku li PC amade ye
 
-# pt: Usar
-# tr: Bikar bîne
-t-e89bbd4e = Bikar bîne
-
 # pt: Ver as músicas de {x}
 # tr: Stranên {x} bibîne
 t-4728dd2e = Stranên { $x } bibîne
@@ -2464,10 +2452,6 @@ t-f32984b6 = MP3 qebûl bike
 # tr: Ya berê li ser PC
 t-e1a91355 = Ya berê li ser PC
 
-# pt: Artista e álbum (ou faixa)
-# tr: Hunermend û albûm (an stran)
-t-29162074 = Hunermend û albûm (an stran)
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = Tê girêdan…
 # pt: Parear
 # tr: Bigirêde
 t-a9500c90 = Bigirêde
-
-# pt: Pedidos
-# tr: Daxwaz
-t-1a5ac945 = Daxwaz
 
 # pt: Pedir música
 # tr: Muzîkê bixwaze
@@ -4800,6 +4780,14 @@ t-14da8447 = Hemû
 # tr: Te guhdarî dikir, lê ji şeş mehan zêdetir e nehatiye lêdan
 t-e36ee1d7 = Te guhdarî dikir, lê ji şeş mehan zêdetir e nehatiye lêdan
 
+# pt: Não deu para gravar: {e}
+# tr: Nehat tomarkirin: {e}
+t-7dc8589a = Nehat tomarkirin: { $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: “{titulo}” hat xwestin: boriya PC digere û dadixe
+t-017d1198 = “{ $titulo }” hat xwestin: boriya PC digere û dadixe
+
 # pt: A esteira está desligada
 # tr: Boriya PC girtî ye
 t-aec9aa37 = Boriya PC girtî ye
@@ -5116,10 +5104,6 @@ t-3317e9dd = Pakêt nehat çêkirin: { $e }
 # tr: Pakêt nehat çêkirin: {e}
 t-361abe6b = Pakêt nehat çêkirin: { $e }
 
-# pt: Não deu para gravar: {e}
-# tr: Nehat tomarkirin: {e}
-t-7dc8589a = Nehat tomarkirin: { $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: Profîl nehat xwendin: {e}.
 t-697d9acd = Profîl nehat xwendin: { $e }.
@@ -5376,6 +5360,10 @@ t-07a0dc8a = di dawiya stranê de
 # tr: {m} deqe
 t-98d6cd07 = { $m } deqe
 
+# pt: Abrir
+# tr: Veke
+t-5a216c13 = Veke
+
 # pt: A busca falhou: {e}
 # tr: Lêgerîn têk çû: {e}
 t-04a15f7c = Lêgerîn têk çû: { $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = Hemû
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
 t-f6679fc1 = Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: “{titulo}” hat xwestin: boriya PC digere û dadixe
-t-017d1198 = “{ $titulo }” hat xwestin: boriya PC digere û dadixe
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Lêgerîn her zivirî û tiştek nedît
@@ -6533,6 +6517,18 @@ t-ea473c47 = { $a0 } di "{ $PARA_CELULAR }" de: wê lîsteya lêdanê di bijarti
 # tr: {a0} di {a1} de
 t-e3c3560e = { $a0 } di { $a1 } de
 
+# pt: Baixar
+# tr: Dakêşe
+t-21840a9a = Dakêşe
+
+# pt: Instalar
+# tr: Saz bike
+t-3f2e391f = Saz bike
+
+# pt: Letras
+# tr: Şiir
+t-9fba25b8 = Şiir
+
 # pt: Abrir Tocando agora
 # tr: Niha lê dide veke
 t-4739c4e3 = Niha lê dide veke
@@ -7181,6 +7177,22 @@ t-90798938 = Hemûyan bibîne
 # tr: ↑ ↓ an çerxa mişkê diguherînin · S tomar dike · Enter bi tevahî lê dide · Valahî radiweste
 t-f0b0b60a = ↑ ↓ an çerxa mişkê diguherînin · S tomar dike · Enter bi tevahî lê dide · Valahî radiweste
 
+# pt: Pedido
+# tr: Daxwaz kirî
+t-017a30b4 = Daxwaz kirî
+
+# pt: Pedir
+# tr: Daxwaz bike
+t-619b6f35 = Daxwaz bike
+
+# pt: Tentar de novo
+# tr: Dîsa biceribîne
+t-3e4ea7be = Dîsa biceribîne
+
+# pt: Trazer
+# tr: Bîne
+t-49cfe3c3 = Bîne
+
 # pt: ALEMANHA
 # tr: ELMANYA
 t-7cbcd1fe = ELMANYA
@@ -7440,14 +7452,6 @@ t-61ef8907 = Wîkîpediya
 # pt: Wikipédia (em inglês)
 # tr: Wîkîpediya (bi îngilîzî)
 t-23d6e942 = Wîkîpediya (bi îngilîzî)
-
-# pt: faixa
-# tr: stran
-t-d14c07b0 = stran
-
-# pt: faixas
-# tr: stran
-t-3db037f9 = stran
 
 # pt: gênero
 # tr: cure
@@ -8209,10 +8213,6 @@ t-2fae8c10 = Pêşweşanan jî têxe
 # tr: Li ser vî PC sazkirî
 t-9ef6b534 = Li ser vî PC sazkirî
 
-# pt: Instalar
-# tr: Saz bike
-t-3f2e391f = Saz bike
-
 # pt: Instalar neste PC
 # tr: Li ser vî PC saz bike
 t-11ecdb83 = Li ser vî PC saz bike
@@ -8244,10 +8244,6 @@ t-e38330e8 = Aliyê herî mezin bi pîkselan
 # pt: Lembrar onde cada lista estava
 # tr: Bi bîr bîne ka her lîste li ku bû
 t-8bc61d66 = Bi bîr bîne ka her lîste li ku bû
-
-# pt: Letras
-# tr: Şiir
-t-9fba25b8 = Şiir
 
 # pt: Letras em .lrc
 # tr: Şiir wekî .lrc
@@ -8961,10 +8957,6 @@ t-f90a44d9 = Vê derketinê jê bibe
 # tr: Cihê qefil bike
 t-eda01912 = Cihê qefil bike
 
-# pt: Trazer
-# tr: Bîne
-t-49cfe3c3 = Bîne
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: Livînê bi veguhestinên kurt diguherîne. Heta tu li vir biguherînî Windows dişopîne
 t-955dffb5 = Livînê bi veguhestinên kurt diguherîne. Heta tu li vir biguherînî Windows dişopîne
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = “Kesek feat. Kesekî din” dibe du hunermend. Di cih de li tevah
 # tr: “The Beatles” di bin B de ye. Nav li ser dîmenê wekî xwe dimîne
 t-6605eeea = “The Beatles” di bin B de ye. Nav li ser dîmenê wekî xwe dimîne
 
+# pt: Abrir a pasta
+# tr: Peldankê veke
+t-d37a11cf = Peldankê veke
+
+# pt: Avisar
+# tr: Agahdar bike
+t-4e42b051 = Agahdar bike
+
+# pt: Pronto
+# tr: Temam
+t-250df077 = Temam
+
+# pt: {a0} de {a1}
+# tr: {a0} ji {a1}
+t-b399c9d9 = { $a0 } ji { $a1 }
+
 # pt: 4 semanas
 # tr: 4 hefte
 t-af03f56f = 4 hefte
@@ -9420,10 +9428,6 @@ t-5cbc1aca = Dîsa jî qebûl bike
 # pt: Baixando
 # tr: Tê daxistin
 t-4811f10b = Tê daxistin
-
-# pt: Baixar
-# tr: Dakêşe
-t-21840a9a = Dakêşe
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: Albûmekê li dîmena Soulseek dakêşe, an ji telefonê bixwaze.
@@ -9576,10 +9580,6 @@ t-8e538a2e = Vekolîna metadata · { $a0 }
 # pt: Sem eventos ainda.
 # tr: Hêj bûyer tune.
 t-0dc98b81 = Hêj bûyer tune.
-
-# pt: Tentar de novo
-# tr: Dîsa biceribîne
-t-3e4ea7be = Dîsa biceribîne
 
 # pt: Tirar do celular
 # tr: Ji telefonê rake
@@ -9913,10 +9913,6 @@ t-a5af99fc = Tutoriyal ji lêgerîna yekem heta muzîka li ser telefonê rê nî
 # tr: Gav {a} ji {b}
 t-ac29b8ed = Gav { $a } ji { $b }
 
-# pt: Pedir
-# tr: Daxwaz bike
-t-619b6f35 = Daxwaz bike
-
 # pt: Precisa de atenção
 # tr: Hewceyê baldariyê ye
 t-00d400fa = Hewceyê baldariyê ye
@@ -10093,10 +10089,6 @@ t-8228709a = Ji ber ku tu guhdarî { $nome } dikî
 # tr: Li muzîkê di peldankan de tê gerîn · heta niha {n} pel
 t-6145b563 = Li muzîkê di peldankan de tê gerîn · heta niha { $n } pel
 
-# pt: Pronto
-# tr: Temam
-t-250df077 = Temam
-
 # pt: Seus mais tocados
 # tr: Yên te herî zêde lêdayî
 t-b26c6ec4 = Yên te herî zêde lêdayî
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = Her dem li jor (vekirî)
 # tr: Vegere pencereya tijî
 t-cd8f4932 = Vegere pencereya tijî
 
+# pt: Limpar
+# tr: Paqij bike
+t-d06c222c = Paqij bike
+
+# pt: Medindo…
+# tr: Tê pîvandin…
+t-31acd889 = Tê pîvandin…
+
+# pt: Usar
+# tr: Bikar bîne
+t-e89bbd4e = Bikar bîne
+
 # pt: Arquivo
 # tr: Pel
 t-e7d400cc = Pel
@@ -10264,10 +10268,6 @@ t-e5b0c99b = Gotin: LRCLIB
 # pt: Letra: do arquivo
 # tr: Gotin: ji pelê
 t-198f49df = Gotin: ji pelê
-
-# pt: Limpar
-# tr: Paqij bike
-t-d06c222c = Paqij bike
 
 # pt: Nada aqui.
 # tr: Li vir tiştek tune.
@@ -10545,10 +10545,6 @@ t-5351826b = LÎSTE
 # tr: Ji bo rê
 t-fa45ff46 = Ji bo rê
 
-# pt: Pedido
-# tr: Daxwaz kirî
-t-017a30b4 = Daxwaz kirî
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: Daxwaz bike ji boriya PC re dişîne: ew digere, dakêşe û heta telefonê dişopîne.
 t-a55a6d49 = Daxwaz bike ji boriya PC re dişîne: ew digere, dakêşe û heta telefonê dişopîne.
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = Albûmên ku ji { $artista } kêm in
 # pt: “{nome}” importada
 # tr: “{nome}” hat anîn
 t-f40cab2c = “{ $nome }” hat anîn
+
+# pt: Editar
+# tr: Biguherîne
+t-39461426 = Biguherîne
+
+# pt: Escolher arquivo
+# tr: Pel hilbijêre
+t-f4bb09b3 = Pel hilbijêre
+
+# pt: Pedidos
+# tr: Daxwaz
+t-1a5ac945 = Daxwaz
 
 # pt:  · {a0} na fila
 # tr:  · {a0} di rêzê de
@@ -10908,10 +10916,6 @@ t-7653d5f5 = Li rûterê vekirî ye ({ $m }).
 # pt: Abrindo as pastas
 # tr: Peldank vedibin
 t-6810553a = Peldank vedibin
-
-# pt: Abrir a pasta
-# tr: Peldankê veke
-t-d37a11cf = Peldankê veke
 
 # pt: Abrir a porta no roteador
 # tr: Deriyê di routerê de veke
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = Peyamên vê odeyê li vir xuya dibin. Silav bide!
 # tr: Dema tevlê dibin û derdikevin agahdar dike
 t-1bd2cad7 = Dema tevlê dibin û derdikevin agahdar dike
 
-# pt: Avisar
-# tr: Agahdar bike
-t-4e42b051 = Agahdar bike
-
 # pt: Combina com
 # tr: Digel
 t-192ea183 = Digel
@@ -12661,10 +12661,6 @@ t-0f2295ab = odeyên vekirî
 # tr: oda, peyam û heval hesabê te yê Soulseek bikar tînin
 t-a8fdf470 = oda, peyam û heval hesabê te yê Soulseek bikar tînin
 
-# pt: {a0} de {a1}
-# tr: {a0} ji {a1}
-t-b399c9d9 = { $a0 } ji { $a1 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · odeya taybet a {dono}
 t-f8638628 = { $a0 } · odeya taybet a { $dono }
@@ -12744,10 +12740,6 @@ t-e1f37e67 = Dakêşanên Spotify rawestiyan
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Wekî ji Spotify hatî nîşan dide û nayê şandin Last.fm
 t-9cbe307f = Wekî ji Spotify hatî nîşan dide û nayê şandin Last.fm
-
-# pt: Escolher arquivo
-# tr: Pel hilbijêre
-t-f4bb09b3 = Pel hilbijêre
 
 # pt: Esperando a conexão com o Soulseek
 # tr: Li benda girêdana Soulseek
@@ -13073,10 +13065,6 @@ t-13b9406d = LRCLIB tê pirsîn, berhevokeke vekirî ya gotinên hevdemî.
 # tr: Pelekî .lrc bi heman navî li kêleka stranê deyne û ew li vir xuya dibe, hevdemî.
 t-db1e05a1 = Pelekî .lrc bi heman navî li kêleka stranê deyne û ew li vir xuya dibe, hevdemî.
 
-# pt: Procurando a letra…
-# tr: Gotin tê lêgerîn…
-t-47deaabd = Gotin tê lêgerîn…
-
 # pt: Repetir só este bloco
 # tr: Tenê vî blokî dubare bike
 t-ef752c2d = Tenê vî blokî dubare bike
@@ -13172,6 +13160,18 @@ t-761ac970 = Xêt
 # pt: Visualizador · {a0} (clique troca)
 # tr: Dîtinê · {a0} (bitikîne biguhere)
 t-db6a89b7 = Dîtinê · { $a0 } (bitikîne biguhere)
+
+# pt: Procurando a letra…
+# tr: Gotin tê lêgerîn…
+t-47deaabd = Gotin tê lêgerîn…
+
+# pt: faixa
+# tr: stran
+t-d14c07b0 = stran
+
+# pt: faixas
+# tr: stran
+t-3db037f9 = stran
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Mift û nepenî her yek 32 tîp û hejmar in. Herduyan ji rûpela API kopî bike.
@@ -14084,10 +14084,6 @@ t-8724036a = { $u } destûra odeyê ji dest da
 # pt: atenção
 # tr: hişyar be
 t-abed719c = hişyar be
-
-# pt: Abrir
-# tr: Veke
-t-5a216c13 = Veke
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Ji Spotify nehat anîn: {e}

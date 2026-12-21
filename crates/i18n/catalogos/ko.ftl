@@ -1236,10 +1236,6 @@ t-64522fca = 모두 좋아요
 # tr: 디스크 {d}
 t-ba09aae3 = 디스크 { $d }
 
-# pt: Editar
-# tr: 편집
-t-39461426 = 편집
-
 # pt: Playlist vazia
 # tr: 빈 재생목록
 t-90b47090 = 빈 재생목록
@@ -1691,10 +1687,6 @@ t-f8a98b67 = PC까지 왕복
 # pt: Medidas
 # tr: 측정
 t-9cb9bd9c = 측정
-
-# pt: Medindo…
-# tr: 측정 중…
-t-31acd889 = 측정 중…
 
 # pt: Medir agora
 # tr: 지금 측정
@@ -2196,10 +2188,6 @@ t-3d0e194f = ‘전체’ 줄을 눌러 체크하세요.
 # tr: PC에 준비된 모든 것
 t-12cba937 = PC에 준비된 모든 것
 
-# pt: Usar
-# tr: 사용
-t-e89bbd4e = 사용
-
 # pt: Ver as músicas de {x}
 # tr: {x}의 곡 보기
 t-4728dd2e = { $x }의 곡 보기
@@ -2464,10 +2452,6 @@ t-f32984b6 = MP3 허용
 # tr: PC에서 이전 곡
 t-e1a91355 = PC에서 이전 곡
 
-# pt: Artista e álbum (ou faixa)
-# tr: 아티스트와 앨범 (또는 곡)
-t-29162074 = 아티스트와 앨범 (또는 곡)
-
 # pt: A–Z
 # tr: A–Z
 t-cab5b917 = A–Z
@@ -2567,10 +2551,6 @@ t-b840be23 = 페어링 중…
 # pt: Parear
 # tr: 페어링
 t-a9500c90 = 페어링
-
-# pt: Pedidos
-# tr: 요청
-t-1a5ac945 = 요청
 
 # pt: Pedir música
 # tr: 음악 요청
@@ -4800,6 +4780,14 @@ t-14da8447 = 전체
 # tr: 예전엔 들었지만 6개월 넘게 재생하지 않은 곡
 t-e36ee1d7 = 예전엔 들었지만 6개월 넘게 재생하지 않은 곡
 
+# pt: Não deu para gravar: {e}
+# tr: 저장하지 못했어요: {e}
+t-7dc8589a = 저장하지 못했어요: { $e }
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: “{titulo}” 요청됨: 파이프라인이 검색하고 다운로드해요
+t-017d1198 = “{ $titulo }” 요청됨: 파이프라인이 검색하고 다운로드해요
+
 # pt: A esteira está desligada
 # tr: 파이프라인이 꺼져 있어요
 t-aec9aa37 = 파이프라인이 꺼져 있어요
@@ -5116,10 +5104,6 @@ t-3317e9dd = 패키지를 만들지 못했어요: { $e }
 # tr: 패키지를 만들 수 없습니다: {e}
 t-361abe6b = 패키지를 만들 수 없습니다: { $e }
 
-# pt: Não deu para gravar: {e}
-# tr: 저장하지 못했어요: {e}
-t-7dc8589a = 저장하지 못했어요: { $e }
-
 # pt: Não deu para ler o perfil: {e}.
 # tr: 프로필을 읽지 못했어요: {e}.
 t-697d9acd = 프로필을 읽지 못했어요: { $e }.
@@ -5376,6 +5360,10 @@ t-07a0dc8a = 곡이 끝날 때
 # tr: {m}분
 t-98d6cd07 = { $m }분
 
+# pt: Abrir
+# tr: 열기
+t-5a216c13 = 열기
+
 # pt: A busca falhou: {e}
 # tr: 검색에 실패했어요: {e}
 t-04a15f7c = 검색에 실패했어요: { $e }
@@ -5503,10 +5491,6 @@ t-f5e31faa = 전체
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 위시리스트에 추가돼요. 파이프라인이 가끔씩 다시 시도해요
 t-f6679fc1 = 위시리스트에 추가돼요. 파이프라인이 가끔씩 다시 시도해요
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: “{titulo}” 요청됨: 파이프라인이 검색하고 다운로드해요
-t-017d1198 = “{ $titulo }” 요청됨: 파이프라인이 검색하고 다운로드해요
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 검색이 계속 돌기만 하고 아무것도 찾지 못했어요
@@ -6533,6 +6517,18 @@ t-ea473c47 = "{ $PARA_CELULAR }"의 { $a0 }: 휴대폰으로 보내려면 기기
 # tr: {a1}의 {a0}
 t-e3c3560e = { $a1 }의 { $a0 }
 
+# pt: Baixar
+# tr: 다운로드
+t-21840a9a = 다운로드
+
+# pt: Instalar
+# tr: 설치
+t-3f2e391f = 설치
+
+# pt: Letras
+# tr: 가사
+t-9fba25b8 = 가사
+
 # pt: Abrir Tocando agora
 # tr: 재생 중 화면 열기
 t-4739c4e3 = 재생 중 화면 열기
@@ -7181,6 +7177,22 @@ t-90798938 = 모두 보기
 # tr: ↑ ↓ 또는 마우스 휠로 이동 · S 저장 · Enter 전체 재생 · Space 일시정지
 t-f0b0b60a = ↑ ↓ 또는 마우스 휠로 이동 · S 저장 · Enter 전체 재생 · Space 일시정지
 
+# pt: Pedido
+# tr: 요청됨
+t-017a30b4 = 요청됨
+
+# pt: Pedir
+# tr: 요청
+t-619b6f35 = 요청
+
+# pt: Tentar de novo
+# tr: 다시 시도
+t-3e4ea7be = 다시 시도
+
+# pt: Trazer
+# tr: 가져오기
+t-49cfe3c3 = 가져오기
+
 # pt: ALEMANHA
 # tr: 독일
 t-7cbcd1fe = 독일
@@ -7440,14 +7452,6 @@ t-61ef8907 = Wikipedia
 # pt: Wikipédia (em inglês)
 # tr: Wikipedia (영어)
 t-23d6e942 = Wikipedia (영어)
-
-# pt: faixa
-# tr: 곡
-t-d14c07b0 = 곡
-
-# pt: faixas
-# tr: 곡
-t-3db037f9 = 곡
 
 # pt: gênero
 # tr: 장르
@@ -8209,10 +8213,6 @@ t-2fae8c10 = 사전 릴리스 포함
 # tr: 이 PC에 설치됨
 t-9ef6b534 = 이 PC에 설치됨
 
-# pt: Instalar
-# tr: 설치
-t-3f2e391f = 설치
-
 # pt: Instalar neste PC
 # tr: 이 PC에 설치
 t-11ecdb83 = 이 PC에 설치
@@ -8244,10 +8244,6 @@ t-e38330e8 = 한 변의 최대 크기 (픽셀)
 # pt: Lembrar onde cada lista estava
 # tr: 각 목록의 위치 기억
 t-8bc61d66 = 각 목록의 위치 기억
-
-# pt: Letras
-# tr: 가사
-t-9fba25b8 = 가사
 
 # pt: Letras em .lrc
 # tr: .lrc 가사
@@ -8961,10 +8957,6 @@ t-f90a44d9 = 이 출력 삭제
 # tr: 위치 고정
 t-eda01912 = 위치 고정
 
-# pt: Trazer
-# tr: 가져오기
-t-49cfe3c3 = 가져오기
-
 # pt: Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
 # tr: 이동 효과를 짧은 전환으로 바꿔요. 여기서 바꾸기 전까지는 Windows 설정을 따라요
 t-955dffb5 = 이동 효과를 짧은 전환으로 바꿔요. 여기서 바꾸기 전까지는 Windows 설정을 따라요
@@ -9277,6 +9269,22 @@ t-6f95c2b2 = “홍길동 feat. 김철수”는 아티스트 두 명으로 나�
 # tr: “The Beatles”는 B 아래에 표시돼요. 화면에 표시되는 이름은 그대로예요
 t-6605eeea = “The Beatles”는 B 아래에 표시돼요. 화면에 표시되는 이름은 그대로예요
 
+# pt: Abrir a pasta
+# tr: 폴더 열기
+t-d37a11cf = 폴더 열기
+
+# pt: Avisar
+# tr: 알림
+t-4e42b051 = 알림
+
+# pt: Pronto
+# tr: 완료
+t-250df077 = 완료
+
+# pt: {a0} de {a1}
+# tr: {a1} 중 {a0}
+t-b399c9d9 = { $a1 } 중 { $a0 }
+
 # pt: 4 semanas
 # tr: 4주
 t-af03f56f = 4주
@@ -9420,10 +9428,6 @@ t-5cbc1aca = 그래도 수락
 # pt: Baixando
 # tr: 다운로드 중
 t-4811f10b = 다운로드 중
-
-# pt: Baixar
-# tr: 다운로드
-t-21840a9a = 다운로드
 
 # pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
 # tr: Soulseek 화면에서 앨범을 다운로드하거나 휴대폰에서 요청하세요.
@@ -9576,10 +9580,6 @@ t-8e538a2e = 메타데이터 검토 · { $a0 }
 # pt: Sem eventos ainda.
 # tr: 아직 이벤트가 없어요.
 t-0dc98b81 = 아직 이벤트가 없어요.
-
-# pt: Tentar de novo
-# tr: 다시 시도
-t-3e4ea7be = 다시 시도
 
 # pt: Tirar do celular
 # tr: 휴대폰에서 제거
@@ -9913,10 +9913,6 @@ t-a5af99fc = 튜토리얼이 첫 검색부터 휴대폰에서 음악을 듣기�
 # tr: {a} / {b} 단계
 t-ac29b8ed = { $a } / { $b } 단계
 
-# pt: Pedir
-# tr: 요청
-t-619b6f35 = 요청
-
 # pt: Precisa de atenção
 # tr: 주의가 필요해요
 t-00d400fa = 주의가 필요해요
@@ -10093,10 +10089,6 @@ t-8228709a = { $nome }을(를) 들으시니까
 # tr: 폴더에서 음악을 찾는 중: 지금까지 {n}개 파일
 t-6145b563 = 폴더에서 음악을 찾는 중: 지금까지 { $n }개 파일
 
-# pt: Pronto
-# tr: 완료
-t-250df077 = 완료
-
 # pt: Seus mais tocados
 # tr: 가장 많이 재생한 곡
 t-b26c6ec4 = 가장 많이 재생한 곡
@@ -10221,6 +10213,18 @@ t-f16b4ab3 = 항상 위에 표시 (켜짐)
 # tr: 전체 창으로 돌아가기
 t-cd8f4932 = 전체 창으로 돌아가기
 
+# pt: Limpar
+# tr: 지우기
+t-d06c222c = 지우기
+
+# pt: Medindo…
+# tr: 측정 중…
+t-31acd889 = 측정 중…
+
+# pt: Usar
+# tr: 사용
+t-e89bbd4e = 사용
+
 # pt: Arquivo
 # tr: 파일
 t-e7d400cc = 파일
@@ -10264,10 +10268,6 @@ t-e5b0c99b = 가사: LRCLIB
 # pt: Letra: do arquivo
 # tr: 가사: 파일에서
 t-198f49df = 가사: 파일에서
-
-# pt: Limpar
-# tr: 지우기
-t-d06c222c = 지우기
 
 # pt: Nada aqui.
 # tr: 여기엔 아무것도 없어요.
@@ -10545,10 +10545,6 @@ t-5351826b = 재생목록
 # tr: 드라이브용
 t-fa45ff46 = 드라이브용
 
-# pt: Pedido
-# tr: 요청됨
-t-017a30b4 = 요청됨
-
 # pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
 # tr: 요청하면 파이프라인으로 보내져요. 파이프라인이 검색하고, 다운로드하고, 휴대폰까지 전달해요.
 t-a55a6d49 = 요청하면 파이프라인으로 보내져요. 파이프라인이 검색하고, 다운로드하고, 휴대폰까지 전달해요.
@@ -10696,6 +10692,18 @@ t-cb3d1cb6 = { $artista }의 빠진 앨범
 # pt: “{nome}” importada
 # tr: “{nome}”을(를) 가져왔어요
 t-f40cab2c = “{ $nome }”을(를) 가져왔어요
+
+# pt: Editar
+# tr: 편집
+t-39461426 = 편집
+
+# pt: Escolher arquivo
+# tr: 파일 선택
+t-f4bb09b3 = 파일 선택
+
+# pt: Pedidos
+# tr: 요청
+t-1a5ac945 = 요청
 
 # pt:  · {a0} na fila
 # tr:  · 대기 {a0}건
@@ -10908,10 +10916,6 @@ t-7653d5f5 = 라우터에서 열림 ({ $m }).
 # pt: Abrindo as pastas
 # tr: 폴더 여는 중
 t-6810553a = 폴더 여는 중
-
-# pt: Abrir a pasta
-# tr: 폴더 열기
-t-d37a11cf = 폴더 열기
 
 # pt: Abrir a porta no roteador
 # tr: 라우터에서 포트 열기
@@ -12381,10 +12385,6 @@ t-9f4a53c6 = 이 방의 메시지가 여기에 표시돼요. 인사해 보세요
 # tr: 접속하거나 나갈 때 알려 줘요
 t-1bd2cad7 = 접속하거나 나갈 때 알려 줘요
 
-# pt: Avisar
-# tr: 알림
-t-4e42b051 = 알림
-
 # pt: Combina com
 # tr: 공통 항목
 t-192ea183 = 공통 항목
@@ -12661,10 +12661,6 @@ t-0f2295ab = 열린 방
 # tr: 방, 메시지, 친구는 내 Soulseek 계정을 사용해요
 t-a8fdf470 = 방, 메시지, 친구는 내 Soulseek 계정을 사용해요
 
-# pt: {a0} de {a1}
-# tr: {a1} 중 {a0}
-t-b399c9d9 = { $a1 } 중 { $a0 }
-
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · {dono}의 비공개 방
 t-f8638628 = { $a0 } · { $dono }의 비공개 방
@@ -12744,10 +12740,6 @@ t-e1f37e67 = Spotify 다운로드 일시정지됨
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify에서 온 것으로 표시되며 Last.fm으로 보내지 않아요
 t-9cbe307f = Spotify에서 온 것으로 표시되며 Last.fm으로 보내지 않아요
-
-# pt: Escolher arquivo
-# tr: 파일 선택
-t-f4bb09b3 = 파일 선택
 
 # pt: Esperando a conexão com o Soulseek
 # tr: Soulseek 연결을 기다리는 중
@@ -13073,10 +13065,6 @@ t-13b9406d = 동기화 가사를 모아 둔 공개 데이터베이스인 LRCLIB�
 # tr: 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 동기화되어 표시돼요.
 t-db1e05a1 = 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 동기화되어 표시돼요.
 
-# pt: Procurando a letra…
-# tr: 가사를 찾는 중…
-t-47deaabd = 가사를 찾는 중…
-
 # pt: Repetir só este bloco
 # tr: 이 블록만 반복
 t-ef752c2d = 이 블록만 반복
@@ -13172,6 +13160,18 @@ t-761ac970 = 선
 # pt: Visualizador · {a0} (clique troca)
 # tr: 시각화 · {a0} (클릭하면 변경)
 t-db6a89b7 = 시각화 · { $a0 } (클릭하면 변경)
+
+# pt: Procurando a letra…
+# tr: 가사를 찾는 중…
+t-47deaabd = 가사를 찾는 중…
+
+# pt: faixa
+# tr: 곡
+t-d14c07b0 = 곡
+
+# pt: faixas
+# tr: 곡
+t-3db037f9 = 곡
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 키와 시크릿은 각각 영문과 숫자 32자예요. API 페이지에서 둘 다 복사하세요.
@@ -14084,10 +14084,6 @@ t-8724036a = { $u }이(가) 방 접근 권한을 잃음
 # pt: atenção
 # tr: 주의
 t-abed719c = 주의
-
-# pt: Abrir
-# tr: 열기
-t-5a216c13 = 열기
 
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify에서 가져오지 못했어요: {e}
