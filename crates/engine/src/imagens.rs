@@ -45,7 +45,7 @@ pub struct Candidata {
 /// Uma imagem pronta para mostrar e escolher.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Opcao {
-    /// A reduzida, para mostrar.
+    /// A reduzida e quadrada, para mostrar.
     pub imagem: PathBuf,
     /// A inteira, para guardar.
     pub inteira: PathBuf,
@@ -64,6 +64,26 @@ pub struct Disco {
     pub ano: u32,
     pub coletanea: bool,
     pub ids: Vec<i64>,
+}
+
+/// Uma cópia quadrada e pequena da imagem, para a grade de escolher: a tela só recorta em retângulo, e uma foto em
+/// pé passaria dos cantos arredondados. Corta no meio; numa foto em pé, mais para cima, onde costuma estar o rosto.
+fn quadrada(mini: &Path, pasta: &Path) -> Option<PathBuf> {
+    let nome = mini.file_stem()?.to_string_lossy().replace("-512", "");
+    let destino = pasta.join(format!("{nome}-q.jpg"));
+    if destino.exists() {
+        return Some(destino);
+    }
+    let img = image::open(mini).ok()?;
+    let (l, a) = (img.width(), img.height());
+    let lado = l.min(a).max(1);
+    let y = ((a - lado) as f32 * 0.2) as u32;
+    let q = img
+        .crop_imm((l - lado) / 2, y, lado, lado)
+        .resize_exact(256, 256, image::imageops::FilterType::Triangle);
+    std::fs::create_dir_all(pasta).ok()?;
+    q.to_rgb8().save(&destino).ok()?;
+    Some(destino)
 }
 
 /// Como estão as capas da coleção ("artista · álbum").
@@ -225,10 +245,13 @@ impl Motor {
             .chain(das_faixas.iter().cloned());
         let mut v: Vec<Opcao> = Vec::new();
         for h in todas.filter(|h| !h.is_empty()) {
-            let imagem = capas::miniatura(&dir, &h);
-            if imagem.exists() && !v.iter().any(|o| o.imagem == imagem) {
+            let mini = capas::miniatura(&dir, &h);
+            let Some(imagem) = quadrada(&mini, &self.pasta_das_opcoes()) else {
+                continue;
+            };
+            if !v.iter().any(|o| o.imagem == imagem) {
                 let o = Opcao {
-                    inteira: capas::inteira(&dir, &h).unwrap_or_else(|| imagem.clone()),
+                    inteira: capas::inteira(&dir, &h).unwrap_or(mini),
                     imagem,
                     detalhe: String::new(),
                     arquivo: String::new(),
@@ -414,10 +437,10 @@ impl Motor {
         let dir = self.pasta_das_opcoes();
         std::fs::create_dir_all(&dir).ok()?;
         let hash = capas::guardar(&dir, bytes).ok()?.hash;
-        let imagem = capas::miniatura(&dir, &hash);
+        let mini = capas::miniatura(&dir, &hash);
         Some(Opcao {
-            inteira: capas::inteira(&dir, &hash).unwrap_or_else(|| imagem.clone()),
-            imagem,
+            imagem: quadrada(&mini, &dir)?,
+            inteira: capas::inteira(&dir, &hash).unwrap_or(mini),
             detalhe: c.detalhe.clone(),
             arquivo: c.arquivo.clone(),
             origem: c.origem.clone(),

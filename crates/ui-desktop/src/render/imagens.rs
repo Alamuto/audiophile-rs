@@ -95,9 +95,11 @@ impl Casca {
                     .p(px(3.0))
                     .border_2()
                     .border_color(if marcada { v.ac() } else { v.ac_a(0.45 * h) })
+                    .overflow_hidden()
                     .child(
+                        // o lado certo, e não "tudo": uma foto em pé não pode passar do quadro
                         img(o.imagem.clone())
-                            .size_full()
+                            .size(px(LADO - 10.0))
                             .rounded(px(raio))
                             .object_fit(ObjectFit::Cover),
                     )

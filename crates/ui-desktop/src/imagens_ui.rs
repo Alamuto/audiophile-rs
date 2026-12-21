@@ -154,10 +154,19 @@ impl Casca {
             let achadas = cx
                 .background_executor()
                 .spawn(async move {
-                    match &alvo {
-                        Alvo::Capa(d) => m.capas_da_internet(d),
-                        Alvo::Foto(nome) => m.fotos_da_internet(nome),
+                    // o MusicBrainz responde "devagar" (503) com frequência: espera e tenta mais duas vezes
+                    let mut r = Err(core_meta::http::ErroRede::Conexao(String::new()));
+                    for espera in [0, 4, 10] {
+                        std::thread::sleep(std::time::Duration::from_secs(espera));
+                        r = match &alvo {
+                            Alvo::Capa(d) => m.capas_da_internet(d),
+                            Alvo::Foto(nome) => m.fotos_da_internet(nome),
+                        };
+                        if !r.as_ref().is_err_and(|e| e.passageiro()) {
+                            break;
+                        }
                     }
+                    r
                 })
                 .await;
             let mut fim = Busca::Pronta;

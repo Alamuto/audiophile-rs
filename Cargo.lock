@@ -2146,6 +2146,7 @@ dependencies = [
  "ed25519-dalek",
  "feedback",
  "i18n",
+ "image",
  "jiff",
  "libc",
  "regex",

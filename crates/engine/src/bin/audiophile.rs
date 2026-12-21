@@ -448,6 +448,40 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             let lido = core_library::tags::ler(arq);
             println!("gravado; relido: {} estrelas", lido.faixa.nota);
         }
+        "opcoes" if !params.is_empty() => {
+            // `opcoes ÁLBUM` ou `opcoes @ARTISTA`: o que "Trocar capa" e "Trocar foto" achariam na internet
+            let q = params.join(" ");
+            let achadas = match q.strip_prefix('@') {
+                Some(nome) => m.fotos_da_internet(nome),
+                None => {
+                    let col = m.colecao()?;
+                    let Some(a) = col.albuns.iter().find(|a| a.titulo == q) else {
+                        eprintln!("álbum não encontrado: {q}");
+                        return Ok(ExitCode::from(1));
+                    };
+                    m.capas_da_internet(&engine::imagens::Disco::de(&col, a))
+                }
+            };
+            match achadas {
+                Ok(v) => {
+                    for c in &v {
+                        println!("{:?} · {}", c.origem, c.detalhe);
+                    }
+                    println!("{} opções", v.len());
+                    for c in v.iter().take(2) {
+                        match m.baixar_opcao(c) {
+                            Ok(Some(o)) => println!("baixada: {}", o.imagem.display()),
+                            Ok(None) => println!("não abre: {:?}", c.origem),
+                            Err(e) => println!("erro ao baixar: {e}"),
+                        }
+                    }
+                }
+                Err(e) => {
+                    eprintln!("erro: {e}");
+                    return Ok(ExitCode::from(1));
+                }
+            }
+        }
         "capas" => {
             let r = m.resumo_das_capas()?;
             println!("{} álbuns, {} sem capa", r.albuns, r.sem_capa.len());
