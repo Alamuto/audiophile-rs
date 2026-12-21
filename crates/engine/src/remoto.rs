@@ -356,6 +356,14 @@ impl HubMotor {
     }
 
     /// Ação sobre um pedido: devolve o pedido como ficou.
+    /// Pronto para ouvir: o celular toca pelos IDs, sem baixar; e se o pedido está marcado para baixar nele.
+    fn para_ouvir(&self, a: &Aparelho, p: &Pedido, v: &mut Value) {
+        v["no_celular"] = json!(self.m.pedidos_no_celular(&a.id).contains(&p.id));
+        if !p.saidas.is_empty() {
+            v["faixas"] = json!(self.m.faixas_do_pedido(p));
+        }
+    }
+
     fn sobre(&self, a: AcaoRemota) -> Result<Value, ErroRemoto> {
         let ids = self.acao(a)?;
         let id = ids.first().ok_or_else(|| interno("a esteira não devolveu o pedido"))?;
@@ -557,6 +565,7 @@ impl Hub for HubMotor {
                 let n = limite.unwrap_or(cands.len()).min(cands.len());
                 v["candidates"] = Value::Array(cands[..n].to_vec());
                 v["done"] = json!(p.estado != Estado::Buscando);
+                self.para_ouvir(a, &p, &mut v);
                 Ok(v)
             }
             Operacao::Candidato { id } => {
@@ -596,6 +605,7 @@ impl Hub for HubMotor {
                 wishlist,
                 permitir_perdas,
                 chave,
+                no_celular,
                 ..
             } => {
                 let consulta = consulta.unwrap_or_default();
@@ -622,22 +632,42 @@ impl Hub for HubMotor {
                     chave_idem: chave,
                     faltam: Vec::new(),
                 };
-                self.sobre(AcaoRemota::Pedir(b))
+                let mut v = self.sobre(AcaoRemota::Pedir(b))?;
+                if no_celular && let Some(id) = v["id"].as_str().map(str::to_owned) {
+                    m.pedido_no_celular(&a.id, &id, true).map_err(interno)?;
+                    v["no_celular"] = json!(true);
+                }
+                Ok(v)
             }
             Operacao::Pedidos { estados, limite, desde } => {
                 let limite = limite.unwrap_or(100).clamp(1, 500);
                 let todos = m.pedidos(1000).map_err(interno)?;
+                let marcados = m.pedidos_no_celular(&a.id);
                 let v: Vec<Value> = todos
                     .iter()
                     .filter(|p| estados.is_empty() || estados.iter().any(|e| e == p.estado.chave()))
                     .filter(|p| desde.is_none_or(|d| p.atualizado > d))
                     .take(limite)
-                    .map(|p| vista_pedido(m, p, false))
+                    .map(|p| {
+                        let mut v = vista_pedido(m, p, false);
+                        v["no_celular"] = json!(marcados.contains(&p.id));
+                        v
+                    })
                     .collect();
                 let cursor = m.remoto().map(|r| r.servidor().publicar_ultimo()).unwrap_or(0);
                 Ok(json!({"requests": v, "cursor": cursor}))
             }
-            Operacao::Pedido { id } => Ok(vista_pedido(m, &self.pedido(&id)?, true)),
+            Operacao::Pedido { id } => {
+                let p = self.pedido(&id)?;
+                let mut v = vista_pedido(m, &p, true);
+                self.para_ouvir(a, &p, &mut v);
+                Ok(v)
+            }
+            Operacao::PedidoNoCelular { id, sim } => {
+                let p = self.pedido(&id)?;
+                m.pedido_no_celular(&a.id, &p.id, sim).map_err(interno)?;
+                Ok(json!({"ok": true, "no_celular": sim}))
+            }
             Operacao::Cancelar { id } => self.sobre(AcaoRemota::Cancelar(id)),
             Operacao::TentarDeNovo { id } => self.sobre(AcaoRemota::TentarDeNovo(id)),
             Operacao::AceitarQuarentena { id } => self.sobre(AcaoRemota::AceitarQuarentena(id)),

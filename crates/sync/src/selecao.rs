@@ -209,6 +209,9 @@ pub struct Contexto {
     pub vezes_musica: HashMap<String, u64>,
     /// As mais ouvidas (R11.5): as vezes com peso, que cai com o tempo, em milésimos. Vazio: valem as vezes.
     pub pontos: HashMap<String, u64>,
+    /// O que chegou dos pedidos marcados com "Baixar no celular também" (2.0): vale como escolhido à mão, com ou sem
+    /// [`Selecao::pedidos`].
+    pub pedidos_marcados: HashSet<String>,
     /// O que o aparelho já tem ([`chave_musica`]).
     pub no_aparelho: HashSet<String>,
     /// O que cabe no aparelho agora, além do limite da escolha.
@@ -398,7 +401,10 @@ pub fn escolher(albuns: &[AlbumPronto], s: &Selecao, cx: &Contexto) -> Escolha {
             let prioridade = if a_dedo.contains(m) {
                 achadas += 1;
                 0
-            } else if musicas_de_playlists.contains(m) || (s.pedidos && cx.pedidos.contains(m)) {
+            } else if musicas_de_playlists.contains(m)
+                || cx.pedidos_marcados.contains(m)
+                || (s.pedidos && cx.pedidos.contains(m))
+            {
                 1
             } else if mais_musicas.contains(m) {
                 2

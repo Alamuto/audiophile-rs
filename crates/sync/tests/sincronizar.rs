@@ -66,6 +66,7 @@ impl Hub for PcFalso {
                     |_, _| true,
                     |a| manifesto::hash_arquivo(&a.abs).ok(),
                 );
+                m.escolha = "x".into();
                 // o PC de verdade lê artista e álbum das tags; aqui, da pasta "Artista/Álbum"
                 for al in &mut m.albuns {
                     if let Some((ar, nome)) = al.pasta.split_once('/') {
@@ -653,5 +654,39 @@ async fn pc_antigo_que_nao_confere_continua_como_era() {
     *c.hub.so.lock().unwrap() = vec!["Portishead/Dummy/01 Mysterons.opus".to_owned()];
     let r = c.rodada().await;
     assert_eq!((r.removidos, r.mantidos), (3, 0));
+    c.fim().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn muitos_que_o_pc_nao_tem_so_saem_com_o_segundo_sim() {
+    let c = cena("sumiu").await;
+    for i in 0..=MAX_REMOVER {
+        escrever(&c.hub.prontos.join(format!("Velho/Disco/{i}.opus")), &[i as u8; 64]);
+    }
+    c.rodada().await;
+    let ultimo = c.celular.join(format!("Velho/Disco/{MAX_REMOVER}.opus"));
+    std::fs::remove_dir_all(c.hub.prontos.join("Velho")).unwrap();
+    // confirmado na prévia da escolha, mas o PC não tem mais: fica tudo
+    let sim = recepcao::Remocao::DaEscolha {
+        escolha: "x".into(),
+        arquivos: 1000,
+    };
+    let r = recepcao::sincronizar(&c.ap, &c.celular, sim, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!((r.removidos, r.mantidos), (0, MAX_REMOVER + 1), "{r:?}");
+    assert!(ultimo.is_file());
+    // a pessoa manda tirar mesmo assim: vai para as versões, não some
+    let r = recepcao::sincronizar(&c.ap, &c.celular, true, &mut |_: &Progresso| {})
+        .await
+        .unwrap();
+    assert_eq!((r.removidos, r.bytes_removidos), (MAX_REMOVER + 1, 0), "{r:?}");
+    assert!(!ultimo.exists());
+    let dia = std::fs::read_dir(c.celular.join(TRABALHO).join("versoes"))
+        .unwrap()
+        .next()
+        .unwrap()
+        .unwrap();
+    assert!(dia.path().join(format!("Velho/Disco/{MAX_REMOVER}.opus")).is_file());
     c.fim().await;
 }

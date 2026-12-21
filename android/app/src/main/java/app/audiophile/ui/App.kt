@@ -119,6 +119,9 @@ sealed interface Tela {
     /** O que o celular recebe do PC, e as listas para escolher ("musicas", "albuns", "artistas", "playlists"). */
     data object Escolha : Tela
 
+    /** A escolha já com a prévia aberta (a passagem para a 2.0). */
+    data object EscolhaConferir : Tela
+
     data class EscolhaLista(val tipo: String) : Tela
 
     /** As músicas de um álbum do PC, para escolher só algumas. */
@@ -268,6 +271,7 @@ fun App() {
                         Tela.LerQr -> TelaLerQr(nav)
                         Tela.Pc -> TelaPc(c, nav, pad)
                         Tela.Escolha -> TelaEscolha(nav, pad)
+                        Tela.EscolhaConferir -> TelaEscolha(nav, pad, conferirJa = true)
                         is Tela.EscolhaLista -> TelaEscolhaLista(tela.tipo, nav, pad)
                         is Tela.EscolhaAlbum -> TelaEscolhaAlbum(tela.pasta, nav, pad)
                         Tela.Conexao -> TelaConexao(nav, pad)
@@ -329,6 +333,8 @@ fun App() {
         }
         Ui.paraPlaylist?.let { FolhaParaPlaylist(it) }
         Ui.texto?.let { DialogoTexto(it) }
+        var ofertaFechada by remember { mutableStateOf(false) }
+        if (estado.pc.escolha.oferta && !ofertaFechada) FolhaOferta20(nav) { ofertaFechada = true }
         Ui.confirmar?.let { (t, x, a) -> DialogoConfirmar(t, x, a) }
 
         app.audiophile.Feedback.previa?.let { FolhaPrevia(it) }

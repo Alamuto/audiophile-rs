@@ -9,6 +9,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import app.audiophile.ui.Tela
+import app.audiophile.ui.Ui
+import app.audiophile.ui.plural
 import java.io.File
 import java.text.Normalizer
 import kotlinx.coroutines.CompletableDeferred
@@ -135,7 +138,7 @@ enum class EstadoPrevia { Nada, Conferindo, Pronta, Erro }
  * do que há lá e a prévia. O rascunho fica guardado: sem o PC dá para montar a escolha, e ela é conferida e
  * aplicada quando ele volta.
  */
-class Escolha(private val pc: Pc, private val e: Estado, ctx: android.content.Context, pasta: String) {
+class Escolha(private val pc: Pc, private val e: Estado, private val ctx: android.content.Context, pasta: String) {
     private val arquivo = File(pasta, "catalogo.json")
     private val dirCapas = File(ctx.cacheDir, "capas-pc")
 
@@ -201,6 +204,7 @@ class Escolha(private val pc: Pc, private val e: Estado, ctx: android.content.Co
      */
     fun aoLerEu(j: JSONObject): Boolean {
         e.prefs.escolhaNoPc = textos(j, "recursos").contains("escolha")
+        e.prefs.pcOuve = textos(j, "recursos").contains("ouvir")
         val nova = Selecao.de(j.optJSONObject("selecao") ?: return false)
         return valeAgora(nova)
     }
@@ -226,6 +230,160 @@ class Escolha(private val pc: Pc, private val e: Estado, ctx: android.content.Co
         e.prefs.escolhaRascunho = ""
         e.prefs.escolhaNoPc = false
         e.prefs.saidaConfirmada = ""
+        e.prefs.pcOuve = false
+        e.prefs.escolha20 = ""
+        oferta = false
+    }
+
+    // ── da 1.1 para a 2.0 ──
+
+    /** Mostrar "ouça tudo sem baixar": a escolha é de antes da 2.0 e já há música do PC aqui. */
+    var oferta by mutableStateOf(false)
+        private set
+
+    private suspend fun temDoPc() = pc.baixado().first > 0
+
+    /** Vê, depois de falar com o PC, se há o que oferecer. */
+    suspend fun verOferta() {
+        val a = atual
+        oferta = suportada && e.prefs.pcOuve && e.prefs.escolha20.isEmpty() && a != null && !a.igual(da20(a)) && temDoPc()
+    }
+
+    /** A escolha com as mais ouvidas e as "Amei" somadas ao que já foi escolhido, sem o "tudo". */
+    private fun da20(s: Selecao) = s.copy(tudo = false, maisMusicas = s.maisMusicas.takeIf { it > 0 } ?: 200, curtidas = true)
+
+    /** Leva a proposta para o rascunho: nada muda até a pessoa conferir o que sai e confirmar. */
+    fun proporDa20() = editar { da20(it) }
+
+    fun respondeuOferta(aceitou: Boolean) {
+        e.prefs.escolha20 = if (aceitou) "feita" else "recusada"
+        oferta = false
+    }
+
+    /**
+     * Antes da rodada. Num aparelho que ainda não recebeu nada, a escolha começa pelas mais ouvidas e as "Amei": sem isto
+     * o PC mandaria a coleção inteira. `false`: não deu para combinar com o PC, e a rodada fica para depois.
+     */
+    suspend fun prontaParaReceber(): Boolean {
+        if (e.prefs.escolha20.isNotEmpty()) return true
+        // ainda não se sabe com quem se fala (a rodada pode vir antes da tela)
+        if (atual == null || !e.prefs.pcOuve) runCatching { withContext(Dispatchers.Main) { aoLerEu(pc.chamar(JSONObject().put("op", "eu"))) } }.onFailure { return false }
+        val a = atual ?: return true
+        if (!suportada || !e.prefs.pcOuve || !a.igual(Selecao(cru = a.cru)) || temDoPc()) return true
+        val r = runCatching { pc.chamar(JSONObject().put("op", "selecao").put("selecao", da20(a).json()).put("base", a.json()).put("sair", 0)) }
+        val nova = r.getOrNull() ?: return false
+        withContext(Dispatchers.Main) {
+            valeAgora(Selecao.de(nova.optJSONObject("selecao") ?: da20(a).json()))
+            e.prefs.escolha20 = "feita"
+        }
+        return true
+    }
+
+    // ── "Baixar no celular", das telas da coleção ──
+
+    /** O que se manda baixar ou tirar, com o nome que a pessoa vê. */
+    sealed interface OQue {
+        val nome: String
+
+        data class Album(override val nome: String, val artista: String) : OQue
+
+        data class Artista(override val nome: String) : OQue
+
+        data class Playlist(override val nome: String, val faixas: List<Musica>) : OQue
+
+        data class Musica(override val nome: String, val album: String, val artista: String) : OQue
+    }
+
+    private fun pastasDo(c: CatalogoPc, titulo: String, artista: String): List<AlbumPc> {
+        val k = uniffi.audiophile_nucleo.chaveAlbum(artista, titulo)
+        return if (k.isEmpty()) emptyList() else c.albuns.filter { uniffi.audiophile_nucleo.chaveAlbum(it.artista, it.titulo) == k }
+    }
+
+    private fun musicasDe(c: CatalogoPc, m: OQue.Musica): List<String> {
+        val t = semAcento(m.nome)
+        return pastasDo(c, m.album, m.artista).flatMap { a -> c.musicas.subList(a.de, a.ate).filter { semAcento(it.titulo) == t }.map { it.rel } }
+    }
+
+    /** A escolha com isto a mais ([por]) ou a menos. Nula: não está entre os prontos do PC. */
+    private fun com(s: Selecao, c: CatalogoPc, q: OQue, por: Boolean): Selecao? {
+        fun muda(l: List<String>, v: List<String>, chave: (String) -> String = { it.lowercase() }): List<String> {
+            val ks = v.map(chave).toSet()
+            return l.filterNot { chave(it) in ks } + if (por) v.distinct() else emptyList()
+        }
+        return when (q) {
+            is OQue.Album -> pastasDo(c, q.nome, q.artista).map { it.pasta }.ifEmpty { null }?.let { s.copy(albuns = muda(s.albuns, it)) }
+            is OQue.Artista -> {
+                val n = semAcento(q.nome)
+                c.albuns.filter { semAcento(it.artista) == n || semAcento(it.pastaArtista) == n }.map { it.pastaArtista }.distinct().ifEmpty { null }?.let { s.copy(artistas = muda(s.artistas, it)) }
+            }
+            is OQue.Playlist -> {
+                val doPc = c.playlists.firstOrNull { it.nome.equals(q.nome, ignoreCase = true) }
+                if (doPc != null) s.copy(playlistsMusicas = muda(s.playlistsMusicas, listOf(doPc.nome)), playlists = if (por) s.playlists else muda(s.playlists, listOf(doPc.nome)))
+                else q.faixas.flatMap { musicasDe(c, it) }.ifEmpty { null }?.let { s.copy(musicas = muda(s.musicas, it, ::chaveMusica)) }
+            }
+            is OQue.Musica -> musicasDe(c, q).ifEmpty { null }?.let { s.copy(musicas = muda(s.musicas, it, ::chaveMusica)) }
+        }
+    }
+
+    /** Já está escolhido por nome (não conta o que vem pelas mais ouvidas ou pelas "Amei"). Sem o catálogo, não se sabe. */
+    fun escolhido(q: OQue): Boolean {
+        val c = catalogo ?: return false
+        val s = atual ?: return false
+        val sem = com(s, c, q, false) ?: return false
+        return sem.albuns.size < s.albuns.size || sem.artistas.size < s.artistas.size || sem.playlistsMusicas.size < s.playlistsMusicas.size || sem.playlists.size < s.playlists.size || sem.musicas.size < s.musicas.size
+    }
+
+    /** "Baixar no celular" ([por]) ou "Não baixar mais": muda a escolha no PC já, e só pergunta se algo sai do celular. */
+    fun baixar(q: OQue, por: Boolean = true) {
+        e.escopo.launch {
+            if (pc.ligacao != Ligacao.Ok) return@launch Ui.avisar(tr("Sem o PC agora. Tente quando ele voltar."))
+            if (catalogo == null) carregarCatalogo()
+            val c = catalogo ?: return@launch Ui.avisarErro(tr("O PC não respondeu"))
+            val a = atual ?: return@launch
+            if (por && a.tudo) {
+                if (e.prefs.sincronizar) Ui.avisar(tr("Tudo do PC já está na lista de baixar")) else Ui.nav?.abrir(Tela.Escolha)
+                return@launch
+            }
+            // com outra edição em aberto, as duas vão juntas para a tela de conferir
+            val pendente = mudou
+            val nova = com(rascunho, c, q, por) ?: return@launch Ui.avisar(trf("{x} ainda não está pronto no PC para baixar", "x" to q.nome))
+            editar { nova }
+            if (pendente) {
+                Ui.nav?.abrir(Tela.Escolha)
+                return@launch
+            }
+            if (!conferir()) {
+                descartar()
+                return@launch Ui.avisarErro(erroPrevia ?: tr("O PC não respondeu"))
+            }
+            val p = previa ?: return@launch
+            suspend fun gravar() {
+                aplicar()?.let { m ->
+                    descartar()
+                    return Ui.avisarErro(m)
+                }
+                if (!por) return Ui.avisar(trf("{x} não baixa mais; continua para ouvir pelo PC", "x" to q.nome))
+                if (q is OQue.Album) uniffi.audiophile_nucleo.chaveAlbum(q.artista, q.nome).takeIf { it.isNotEmpty() }?.let { e.prefs.albunsInteiros = (e.prefs.albunsInteiros + it).distinct() }
+                if (!e.prefs.sincronizar) {
+                    e.prefs.sincronizar = true
+                    Sincronizacao.agendar(ctx, e.prefs, agora = true)
+                }
+                Ui.avisar(if (e.prefs.sincronizarSoWifi && e.streaming.redeMedida()) trf("{x} baixa quando houver Wi-Fi", "x" to q.nome) else trf("Baixando {x}", "x" to q.nome))
+            }
+            val sai = p.optInt("sair_musicas")
+            when {
+                sai == 0 -> gravar()
+                else -> {
+                    // fechar a pergunta é desistir: o que se grava é a prévia, só com o "sim"
+                    descartar()
+                    Ui.confirmar =
+                        Triple(
+                            trf("Tirar {n} do celular?", "n" to plural(sai, tr("música"), tr("músicas"))),
+                            tr("No PC elas continuam, e dá para ouvir por lá. O que não veio do PC não é tocado."),
+                        ) { e.escopo.launch { gravar() } }
+                }
+            }
+        }
     }
 
     // ── o catálogo ──
@@ -338,7 +496,7 @@ class Escolha(private val pc: Pc, private val e: Estado, ctx: android.content.Co
             val s = rascunho
             estadoPrevia = EstadoPrevia.Conferindo
             erroPrevia = null
-            val r = runCatching { pc.chamar(JSONObject().put("op", "previa_selecao").put("selecao", s.json()).put("base", base.json())) }
+            val r = runCatching { pc.chamar(JSONObject().put("op", "previa_selecao").put("selecao", s.json()).put("base", base.json()).apply { pc.espacoLivre()?.let { put("livre", it.toLong()) } }) }
             // mexeram no meio: esta resposta já não é do que está na tela
             if (rascunho !== s) return false
             r.onSuccess { p ->
@@ -374,6 +532,7 @@ class Escolha(private val pc: Pc, private val e: Estado, ctx: android.content.Co
         }
         val j = r.getOrThrow()
         e.prefs.saidaConfirmada = "${j.optString("escolha")} $sair"
+        if (e.prefs.pcOuve && e.prefs.escolha20.isEmpty()) respondeuOferta(true)
         val nova = Selecao.de(j.optJSONObject("selecao") ?: p.getJSONObject("selecao"))
         rascunho = nova
         valeAgora(nova)

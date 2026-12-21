@@ -124,6 +124,9 @@ pub enum Operacao {
         /// Aceita uma versão com perdas (MP3…) quando não houver sem perdas (1.0.3: o "Aceita MP3" do celular).
         #[serde(default)]
         permitir_perdas: bool,
+        /// "Baixar no celular também" (2.0): o que chegar deste pedido entra no que o aparelho recebe.
+        #[serde(default)]
+        no_celular: bool,
         /// Evita pedir duas vezes o mesmo (8 a 80 caracteres).
         #[serde(default)]
         chave: Option<String>,
@@ -144,6 +147,11 @@ pub enum Operacao {
     },
     Cancelar {
         id: String,
+    },
+    /// "Baixar no celular também", num pedido já feito: marca ou desmarca para este aparelho.
+    PedidoNoCelular {
+        id: String,
+        sim: bool,
     },
     TentarDeNovo {
         id: String,
@@ -470,6 +478,7 @@ impl Operacao {
             | Pedidos { .. }
             | Pedido { .. }
             | Cancelar { .. }
+            | PedidoNoCelular { .. }
             | TentarDeNovo { .. }
             | AceitarQuarentena { .. }
             | Escolher { .. }
@@ -506,6 +515,7 @@ impl Operacao {
             self,
             Pedir { .. }
                 | Cancelar { .. }
+                | PedidoNoCelular { .. }
                 | TentarDeNovo { .. }
                 | AceitarQuarentena { .. }
                 | Escolher { .. }
@@ -673,6 +683,7 @@ mod testes {
                 auto: Some(true),
                 wishlist: true,
                 permitir_perdas: true,
+                no_celular: true,
                 chave: Some("k-12345678".into()),
             },
             Operacao::Volume { volume: 0.5 },
@@ -686,6 +697,11 @@ mod testes {
             let c: Chamada = serde_json::from_str(&s).unwrap();
             assert_eq!(c.op, op, "{s}");
         }
+        // um aparelho da 1.1 pede o manifesto sem campo nenhum; e um PC da 1.1 lê o da 2.0 sem estranhar o campo novo
+        let c: Chamada = serde_json::from_str(r#"{"op":"manifesto"}"#).unwrap();
+        assert_eq!(c.op, Operacao::Manifesto { livre: None });
+        let c: Chamada = serde_json::from_str(r#"{"op":"estado","livre":5}"#).unwrap();
+        assert_eq!(c.op, Operacao::Estado);
         let c: Chamada = serde_json::from_str(r#"{"op":"parear","codigo":"1","nome":"x"}"#).unwrap();
         assert_eq!(
             c.op,

@@ -750,6 +750,35 @@ fn celular_escolhe_musicas_uma_a_uma() {
         let a = m.aparelhos_lista().remove(0);
         let p = m.previa_da_escolha(&a, &s).unwrap();
         assert_eq!((p.musicas, p.albuns, p.sair_musicas), (3, 1, 2));
+
+        // 2.0: sem isso na escolha, o pedido fica só no PC (pronto para ouvir, com as faixas do catálogo)...
+        let v = ap.chamar(Operacao::Pedido { id: pedido.clone() }).await.unwrap();
+        assert_eq!(v["no_celular"], json!(false));
+        assert_eq!(v["faixas"].as_array().unwrap().len(), 3, "{v}");
+        let so_amadas = Selecao {
+            tudo: false,
+            curtidas: true,
+            ..Default::default()
+        };
+        assert_eq!(m.previa_da_escolha(&a, &so_amadas).unwrap().musicas, 1);
+        // ... e marcado com "Baixar no celular também", vai junto
+        ap.chamar(Operacao::PedidoNoCelular {
+            id: pedido.clone(),
+            sim: true,
+        })
+        .await
+        .unwrap();
+        assert_eq!(m.previa_da_escolha(&a, &so_amadas).unwrap().musicas, 4);
+        // com pouco espaço no aparelho, só entra o que cabe com a folga
+        let p = m.previa_da_escolha_com(&a, &so_amadas, Some(1 << 30)).unwrap();
+        assert_eq!(p.baixar_musicas, 0, "{p:?}");
+        ap.chamar(Operacao::PedidoNoCelular {
+            id: pedido.clone(),
+            sim: false,
+        })
+        .await
+        .unwrap();
+        assert_eq!(m.previa_da_escolha(&a, &so_amadas).unwrap().musicas, 1);
         ap.fechar().await;
     });
     m.remoto_desligar();

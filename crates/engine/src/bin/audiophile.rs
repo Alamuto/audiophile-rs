@@ -1991,6 +1991,7 @@ fn aparelho_de_teste(locais: &Locais, params: &[String]) -> engine::Res<ExitCode
                     auto: Some(true),
                     wishlist: false,
                     permitir_perdas: false,
+                    no_celular: false,
                     chave: None,
                 };
                 match cel.chamar_ou_enfileirar(op).await.map_err(erro)? {

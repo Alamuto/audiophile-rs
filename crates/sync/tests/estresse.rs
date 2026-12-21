@@ -489,6 +489,7 @@ async fn fila_grande_com_pc_lento() {
                 auto: None,
                 wishlist: false,
                 permitir_perdas: false,
+                no_celular: false,
                 chave: None,
             })
             .await

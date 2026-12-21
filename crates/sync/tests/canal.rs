@@ -228,6 +228,7 @@ async fn fila_sem_rede_processa_uma_vez() {
             auto: None,
             wishlist: false,
             permitir_perdas: false,
+            no_celular: false,
             chave: None,
         },
     };

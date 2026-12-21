@@ -120,7 +120,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(10.dp).clip(CircleShape).background(cor))
                     Spacer(Modifier.width(Tokens.x2))
-                    Texto(x.optString("label"), Tokens.tipoCallout, cor, peso = 600)
+                    Texto(if (estado.prefs.pcOuve && est in PRONTOS_NO_PC) tr("Pronto para ouvir") else x.optString("label"), Tokens.tipoCallout, cor, peso = 600)
                     if (est == "buscando") Texto(tr(" · procurando no Soulseek"), Tokens.tipoCallout, cores.textMuted)
                 }
                 x.optString("error").takeIf { it.isNotBlank() && it != "null" }?.let { Texto(it, Tokens.tipoCallout, Tokens.tomError, linhas = 4, modifier = Modifier.padding(top = Tokens.x2)) }
@@ -144,6 +144,28 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
                     )
                     Box(Modifier.padding(top = Tokens.x1).fillMaxWidth().height(4.dp).clip(CircleShape).background(cores.surfaceOverlay)) {
                         if (total > 0) Box(Modifier.fillMaxWidth((g.optLong("bytes").toFloat() / total).coerceIn(0f, 1f)).fillMaxHeight().background(cor))
+                    }
+                }
+            }
+        }
+        // o que chegou, para tocar daqui sem baixar
+        val c = estado.colecao
+        val faixas = x.optJSONArray("faixas")?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList()
+        val aqui = if (c == null) emptyList() else faixas.mapNotNull { c.porCaminho[app.audiophile.Streaming.PREFIXO + it] }.sortedWith(compareBy({ c.faixas[it].disco }, { c.faixas[it].numero }))
+        if (estado.prefs.pcOuve && faixas.isNotEmpty()) {
+            item(key = "ouvir") {
+                Column(Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x4)) {
+                    if (aqui.isNotEmpty()) BotaoGrande(Icones.play, tr("Tocar"), true) { estado.tocador.tocar(aqui, 0, de = app.audiophile.Origem(tr("Tocando do pedido"), x.optString("title"))) }
+                    else Texto(tr("Chegou no PC. As faixas aparecem aqui em instantes."), Tokens.tipoCaption, cores.textMuted, linhas = 2)
+                }
+            }
+        }
+        if (estado.prefs.pcOuve && est !in setOf("cancelado", "erro", "no_celular") && x.has("no_celular")) {
+            item(key = "no-celular") {
+                Column(Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x3)) {
+                    LinhaChave(tr("Baixar no celular também"), x.optBoolean("no_celular")) { v ->
+                        p = JSONObject(x.toString()).put("no_celular", v)
+                        pc.pedidoNoCelular(id, v)
                     }
                 }
             }

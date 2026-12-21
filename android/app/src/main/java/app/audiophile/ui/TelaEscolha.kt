@@ -50,6 +50,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -97,7 +98,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-private val MAIS_MUSICAS = listOf(0, 50, 100, 200, 500)
+private val MAIS_MUSICAS = listOf(0, 50, 100, 200, 500, 1000)
 private val MAIS_ALBUNS = listOf(0, 25, 50, 100)
 private val LIMITES_GB = listOf(0L, 4L, 8L, 16L, 32L, 64L)
 
@@ -120,9 +121,9 @@ fun resumoDaEscolha(s: Selecao): String {
             if (s.musicas.isNotEmpty()) add(musicas(s.musicas.size))
             val pls = (s.playlists + s.playlistsMusicas).distinctBy { it.lowercase() }.size
             if (pls > 0) add(qtd(pls, tr("playlist"), tr("playlists")))
-            if (s.curtidas) add(tr("as curtidas"))
+            if (s.curtidas) add(tr("as “Amei”"))
             if (s.pedidos) add(tr("os pedidos do celular"))
-            if (s.maisMusicas > 0) add(trf("as {a0} músicas mais tocadas", "a0" to s.maisMusicas))
+            if (s.maisMusicas > 0) add(trf("as {a0} músicas mais ouvidas", "a0" to s.maisMusicas))
             if (s.maisTocadas > 0) add(trf("os {a0} álbuns mais tocados", "a0" to s.maisTocadas))
         }
     }
@@ -135,19 +136,54 @@ fun resumoDaEscolha(s: Selecao): String {
     return if (s.limiteMb > 0) t + trf(" · até {a0}", "a0" to gb(s.limiteMb)) else t
 }
 
+/** Com um PC 2.0 toda a coleção se ouve; isto é só o que fica guardado aqui. */
+@Composable
+internal fun tituloDaEscolha(): String = if (estado.prefs.pcOuve) tr("Baixado no celular") else tr("O que recebo do PC")
+
+/** Quanto o que veio do PC ocupa, do limite escolhido ou do espaço livre. */
+@Composable
+private fun Medidor(limiteMb: Long) {
+    val pc = estado.pc
+    val ctx = LocalContext.current
+    val tem by produceState<Pair<Int, Long>?>(null, pc.quandoSync, pc.sincronizando) { value = pc.baixado() }
+    val (n, bytes) = tem ?: return
+    val livre = pc.espacoLivre()?.toLong() ?: 0L
+    val teto = if (limiteMb > 0) limiteMb shl 20 else bytes + livre
+    val f by animateFloatAsState(if (teto > 0) (bytes.toDouble() / teto).toFloat().coerceIn(0f, 1f) else 0f, tween(600), label = "espaço")
+    val tam = { b: Long -> Formatter.formatShortFileSize(ctx, b) }
+    Bloco {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Texto(tam(bytes), Tokens.tipoTitle1, numeros = true)
+            Spacer(Modifier.width(Tokens.x2))
+            Texto(musicas(n), Tokens.tipoCallout, cores.textMuted, numeros = true, modifier = Modifier.padding(bottom = 3.dp))
+        }
+        Box(Modifier.padding(vertical = Tokens.x3).fillMaxWidth().height(6.dp).clip(CircleShape).background(cores.peca)) {
+            Box(Modifier.fillMaxWidth(f).height(6.dp).clip(CircleShape).background(if (limiteMb > 0 && bytes > teto) Tokens.tomWarn else acento))
+        }
+        Texto(
+            if (limiteMb > 0) trf("Limite de {a} · {b} livres no celular", "a" to gb(limiteMb), "b" to tam(livre)) else trf("{b} livres no celular", "b" to tam(livre)),
+            Tokens.tipoCaption,
+            cores.textMuted,
+            numeros = true,
+            linhas = 2,
+        )
+        if (estado.prefs.pcOuve) Texto(tr("O resto da coleção você ouve pelo PC, sem ocupar espaço."), Tokens.tipoCaption, cores.textMuted, linhas = 2)
+    }
+}
+
 /** A linha do cartão "Receber a música do PC" que abre a escolha. */
 @Composable
 fun LinhaDaEscolha(abrir: () -> Unit) {
     val esc = estado.pc.escolha
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.peca)
-            .toque(0.98f, tr("O que recebo do PC"), acao = abrir).padding(horizontal = Tokens.x3, vertical = Tokens.x2),
+            .toque(0.98f, tituloDaEscolha(), acao = abrir).padding(horizontal = Tokens.x3, vertical = Tokens.x2),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icones.slidersHorizontal, null, Modifier.size(20.dp), tint = acento)
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
-            Texto(tr("O que recebo do PC"), Tokens.tipoCallout, peso = 600)
+            Texto(tituloDaEscolha(), Tokens.tipoCallout, peso = 600)
             Texto(esc.atual?.let { resumoDaEscolha(it) } ?: tr("Escolher as músicas"), Tokens.tipoCaption, cores.textMuted, linhas = 2)
             if (esc.mudou) Texto(tr("Há mudanças que ainda não foram aplicadas"), Tokens.tipoCaption, Tokens.tomWarn, linhas = 2)
         }
@@ -240,14 +276,14 @@ private fun Quantidades(opcoes: List<Int>, valor: Int, titulo: String, mudar: (I
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TelaEscolha(nav: Navegacao, pad: PaddingValues) {
+fun TelaEscolha(nav: Navegacao, pad: PaddingValues, conferirJa: Boolean = false) {
     val pc = estado.pc
     val esc = pc.escolha
     val s = esc.rascunho
     val c = esc.catalogo
     val ctx = LocalContext.current
     val p = estado.prefs
-    var conferindo by remember { mutableStateOf(false) }
+    var conferindo by rememberSaveable { mutableStateOf(conferirJa) }
     LaunchedEffect(Unit) { pc.conectar() }
     LaunchedEffect(pc.ligacao, esc.suportada) { esc.carregarCatalogo() }
     // a conta do rodapé vem do PC, um instante depois do último toque
@@ -258,7 +294,7 @@ fun TelaEscolha(nav: Navegacao, pad: PaddingValues) {
     }
     Box(Modifier.fillMaxSize().background(cores.bg)) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = pad.calculateBottomPadding() + 120.dp)) {
-            item(key = "topo") { Topo(tr("O que recebo do PC"), nav) }
+            item(key = "topo") { Topo(tituloDaEscolha(), nav) }
             when {
                 pc.ligacao == Ligacao.Ok && !esc.suportada ->
                     item(key = "antigo") {
@@ -282,6 +318,7 @@ fun TelaEscolha(nav: Navegacao, pad: PaddingValues) {
                 item(key = "resumo") { Bloco { Texto(resumoDaEscolha(s), Tokens.tipoBody, linhas = 4) } }
                 return@LazyColumn
             }
+            item(key = "medidor") { Medidor(esc.atual?.limiteMb ?: 0) }
             item(key = "tudo") {
                 Bloco {
                     Interruptor(
@@ -307,15 +344,15 @@ fun TelaEscolha(nav: Navegacao, pad: PaddingValues) {
             }
             item(key = "automaticas") {
                 Bloco {
-                    Texto(tr("Músicas mais tocadas"), Tokens.tipoBody, linhas = 2)
-                    Texto(tr("No PC e neste celular. A lista muda sozinha com o que você ouve."), Tokens.tipoCaption, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = 2.dp, bottom = Tokens.x3))
-                    Quantidades(MAIS_MUSICAS, s.maisMusicas, tr("Quantas músicas mais tocadas?")) { n -> esc.editar { it.copy(maisMusicas = n) } }
+                    Texto(tr("Músicas mais ouvidas"), Tokens.tipoBody, linhas = 2)
+                    Texto(tr("No PC e nos seus aparelhos, com mais peso para o que você ouviu há pouco. A lista muda sozinha."), Tokens.tipoCaption, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = 2.dp, bottom = Tokens.x3))
+                    Quantidades(MAIS_MUSICAS, s.maisMusicas, tr("Quantas músicas mais ouvidas?")) { n -> esc.editar { it.copy(maisMusicas = n) } }
                     Spacer(Modifier.height(Tokens.x5))
                     Texto(tr("Álbuns mais tocados"), Tokens.tipoBody, linhas = 2)
                     Texto(tr("O álbum vem inteiro."), Tokens.tipoCaption, cores.textMuted, linhas = 2, modifier = Modifier.padding(top = 2.dp, bottom = Tokens.x3))
                     Quantidades(MAIS_ALBUNS, s.maisTocadas, tr("Quantos álbuns mais tocados?")) { n -> esc.editar { it.copy(maisTocadas = n) } }
                     Spacer(Modifier.height(Tokens.x3))
-                    Interruptor(Icones.heart, tr("Curtidas"), c?.let { musicas(it.curtidas.size) } ?: tr("As que você curtiu, no PC ou aqui"), s.curtidas) { v -> esc.editar { it.copy(curtidas = v) } }
+                    Interruptor(Icones.heart, tr("Todas as “Amei”"), c?.let { musicas(it.curtidas.size) } ?: tr("As que você curtiu, no PC ou aqui"), s.curtidas) { v -> esc.editar { it.copy(curtidas = v) } }
                     Interruptor(Icones.download, tr("O que eu pedi daqui"), tr("Os pedidos feitos neste celular chegam assim que ficam prontos"), s.pedidos) { v -> esc.editar { it.copy(pedidos = v) } }
                 }
             }
@@ -331,7 +368,7 @@ fun TelaEscolha(nav: Navegacao, pad: PaddingValues) {
                 Bloco {
                     Texto(tr("Limite de espaço no celular"), Tokens.tipoBody, linhas = 2)
                     Texto(
-                        tr("Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais tocadas e, por fim, o que sobrar."),
+                        tr("Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar. Sempre fica 1 GB livre no celular."),
                         Tokens.tipoCaption,
                         cores.textMuted,
                         linhas = 4,
@@ -447,6 +484,43 @@ private fun LinhaPrevia(icone: ImageVector, titulo: String, valor: String, cor: 
     }
 }
 
+/**
+ * A primeira abertura da 2.0 com música do PC já aqui: o que muda, e o convite para liberar o espaço. Nada sai sem a pessoa
+ * ver a conta ([FolhaConferir]) e confirmar.
+ */
+@Composable
+fun FolhaOferta20(nav: Navegacao, fechar: () -> Unit) {
+    val esc = estado.pc.escolha
+    val ctx = LocalContext.current
+    val tudo = esc.atual?.tudo == true
+    val tem by produceState<Pair<Int, Long>?>(null) { value = estado.pc.baixado() }
+    Folha(fechar) {
+        Column(Modifier.padding(horizontal = Tokens.x5).padding(bottom = Tokens.x5)) {
+            Texto(tr("Ouça tudo sem baixar"), Tokens.tipoTitle1, linhas = 2)
+            Texto(tr("A coleção inteira do PC agora toca aqui pela rede, em casa e fora."), Tokens.tipoBody, cores.textMuted, linhas = 4, modifier = Modifier.padding(top = Tokens.x2, bottom = Tokens.x3))
+            LinhaPrevia(Icones.download, tr("Fica baixado, para ouvir sem o PC"), if (tudo) tr("As 200 mais ouvidas e todas as “Amei”") else tr("O que você já escolheu, as 200 mais ouvidas e todas as “Amei”"))
+            tem?.takeIf { tudo && it.second > 0 }?.let { LinhaPrevia(Icones.smartphone, tr("Hoje, no celular"), musicas(it.first) + " · " + Formatter.formatShortFileSize(ctx, it.second)) }
+            Texto(
+                if (tudo) tr("O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC não é tocada.") else tr("Você confere antes de aplicar."),
+                Tokens.tipoCallout,
+                linhas = 6,
+                modifier = Modifier.padding(vertical = Tokens.x3),
+            )
+            BotaoGrande(Icones.check, if (tudo) tr("Ver quanto libera") else tr("Conferir"), true) {
+                esc.proporDa20()
+                fechar()
+                nav.abrir(Tela.EscolhaConferir)
+            }
+            Spacer(Modifier.height(Tokens.x2))
+            BotaoGrande(Icones.x, tr("Deixar como está"), false) {
+                esc.respondeuOferta(false)
+                fechar()
+                Ui.avisar(tr("Dá para mudar depois em Baixado no celular"))
+            }
+        }
+    }
+}
+
 /** A prévia: o que fica, o que baixa e o que sai do celular. Só daqui a escolha é gravada. */
 @Composable
 private fun FolhaConferir(fechar: () -> Unit) {
@@ -463,7 +537,7 @@ private fun FolhaConferir(fechar: () -> Unit) {
     LaunchedEffect(Unit) {
         val andava = estado.pc.sincronizando
         estado.pc.segurarSync()
-        if (andava) esc.conferir()
+        if (andava || esc.estadoPrevia == EstadoPrevia.Nada) esc.conferir()
         parado = true
     }
     DisposableEffect(Unit) { onDispose { estado.pc.soltarSync() } }

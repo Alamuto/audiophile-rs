@@ -371,6 +371,7 @@ impl Palco {
             auto: Some(true),
             wishlist: false,
             permitir_perdas: false,
+            no_celular: false,
             chave: None,
         });
         r["id"]
@@ -573,6 +574,7 @@ fn pedido_sem_rede_vai_ao_reconectar() {
             auto: Some(true),
             wishlist: false,
             permitir_perdas: false,
+            no_celular: false,
             chave: Some("ensaio-offline-dummy".into()),
         }))
         .unwrap();
@@ -633,6 +635,7 @@ fn cancelar_do_celular() {
         auto: Some(false),
         wishlist: false,
         permitir_perdas: false,
+        no_celular: false,
         chave: None,
     });
     let id = r["id"].as_str().unwrap().to_owned();

@@ -192,6 +192,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                             esvaziarFila(a)
                             recarregarPedidos()
                             lerCaminho(a)
+                            escolha.verOferta()
                             runCatching { a.seguirEventos(Ouvinte()) }.onFailure { tratar(it) }
                             espera = 2_000L
                         }
@@ -356,7 +357,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 val novo = runCatching { chamar(JSONObject().put("op", "pedido").put("id", id)) }.getOrNull()
                 if (novo != null) pedidos = if (k >= 0) pedidos.toMutableList().also { it[k] = novo } else listOf(novo) + pedidos
                 if (j.optString("state") in setOf("pronto", "concluido", "sincronizando")) {
-                    Ui.avisar(trf("Chegou no PC: {x}", "x" to (novo?.optString("title")?.ifBlank { null } ?: j.optString("label"))))
+                    // a coleção daqui já ganha as faixas novas, para tocar sem baixar
+                    e.streaming.mudouNoPc()
+                    Ui.avisar(trf(if (e.prefs.pcOuve) trChave("Pronto para ouvir: {x}") else trChave("Chegou no PC: {x}"), "x" to (novo?.optString("title")?.ifBlank { null } ?: j.optString("label"))))
                     if (e.prefs.sincronizar) Sincronizacao.agendar(ctx, e.prefs, agora = true)
                 }
             }
@@ -479,9 +482,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     /** "Pedir": o PC busca e baixa sozinho o melhor candidato de confiança (`auto`); sem um, pede a escolha. */
     /** [aoAceitar]: só quando o PC aceitou (ou o pedido entrou na fila) — a tela limpa o campo aí, não antes. */
-    fun pedir(consulta: String, tipo: String, perdas: Boolean = false, aoAceitar: () -> Unit = {}) =
+    fun pedir(consulta: String, tipo: String, perdas: Boolean = false, noCelular: Boolean = false, aoAceitar: () -> Unit = {}) =
         enviar(
-            JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("auto", true).put("permitir_perdas", perdas)
+            JSONObject().put("op", "pedir").put("consulta", consulta).put("tipo", tipo).put("auto", true).put("permitir_perdas", perdas).put("no_celular", noCelular)
                 .put("chave", chave(consulta + if (perdas) "|perdas" else "", tipo)),
             trf("Pedido ao PC: {consulta}", "consulta" to consulta),
             aoAceitar,
@@ -491,6 +494,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
         enviar(JSONObject().put("op", "pedir").put("candidato", candidato).put("chave", chave(candidato, "c")), trf("Pedido ao PC: {rotulo}", "rotulo" to rotulo))
 
     fun acaoPedido(op: String, id: String, ok: String) = enviar(JSONObject().put("op", op).put("id", id), ok)
+
+    /** "Baixar no celular também", num pedido já feito. */
+    fun pedidoNoCelular(id: String, sim: Boolean) =
+        enviar(
+            JSONObject().put("op", "pedido_no_celular").put("id", id).put("sim", sim),
+            if (sim) tr("Baixa no celular quando chegar no PC") else tr("Fica só no PC, pronto para ouvir"),
+        )
 
     fun escolher(id: String, candidato: String) =
         enviar(JSONObject().put("op", "escolher").put("id", id).put("candidato", candidato), tr("Escolha mandada ao PC"))
@@ -670,6 +680,31 @@ class Pc(private val ctx: Context, private val e: Estado) {
     /** A pessoa mandou tirar o que ficou retido ([FimSync.retidos]): vale para a próxima rodada. */
     @Volatile private var confirmarRetidos = false
 
+    /** Tirar também o que o PC não tem mais ([FimSync.mantidos]): vai para as versões, guardadas por 30 dias. */
+    fun tirarMantidos() {
+        confirmarRetidos = true
+        Sincronizacao.agoraPeloUsuario(ctx)
+    }
+
+    /** Os bytes livres onde a música do PC fica. */
+    fun espacoLivre(): ULong? =
+        runCatching { android.os.StatFs(java.io.File(e.pastaSync).let { if (it.exists()) it else ctx.filesDir }.path).availableBytes.toULong() }.getOrNull()
+
+    /** O que veio do PC para este aparelho: quantas músicas e quantos bytes (`indice.json` da recepção). */
+    suspend fun baixado(): Pair<Int, Long> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val j = JSONObject(java.io.File(e.pastaSync, ".audiophile/indice.json").readText()).getJSONObject("arquivos")
+                var n = 0
+                var b = 0L
+                for (k in j.keys()) {
+                    b += j.getJSONArray(k).getLong(0)
+                    if (k.substringAfterLast('.').lowercase() !in SEM_SOM) n++
+                }
+                n to b
+            }.getOrDefault(0 to 0L)
+        }
+
     /** "Tirar do celular": o que o PC não manda mais e passou da trava de remoção grande. */
     fun tirarRetidos() {
         val u = ultimoSync ?: return
@@ -680,15 +715,18 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     private suspend fun rodadaSync(pelaPessoa: Boolean): FimSync? {
         val a = runCatching { aparelho() }.getOrNull() ?: return null
-        // um pedido feito aqui e já pronto no PC vai mesmo pelo relay: é um álbum (minutos), e esperar o
-        // caminho direto deixava o pedido parado em "Enviando ao celular" o dia todo fora do Wi-Fi do PC
-        // (outro roteador da casa, 4G)
+        // nada em massa pelo relay (R11): longe do PC se ouve, e o que é para baixar espera o caminho direto. Com um
+        // PC anterior à 2.0 não dá para ouvir, então vale o de antes: a pessoa mandou, ou é um pedido já pronto lá
         runCatching { recarregarPedidos() }
         val pedidoEsperando = pedidos.any { it.optString("state") == "sincronizando" && it.optString("origin") == "celular" }
-        val relay = !pelaPessoa && !pedidoEsperando && soPeloRelay(a)
+        val relay = (e.prefs.pcOuve || !pelaPessoa && !pedidoEsperando) && soPeloRelay(a)
         withContext(Dispatchers.Main) { adiadaPeloRelay = relay }
         if (relay) {
             Registro.i("sincronia adiada: só pelo relay")
+            return null
+        }
+        if (!escolha.prontaParaReceber()) {
+            withContext(Dispatchers.Main) { erroSync = tr("O PC não respondeu") }
             return null
         }
         // a rodada é a hora de mandar de novo o que esperava (o estado da tela muda na linha principal)
@@ -715,6 +753,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     tirarRetidos,
                     confirmada,
                     alheios,
+                    espacoLivre(),
                     object : OuvinteSync {
                         override fun andamento(x: AndamentoSync) {
                             e.escopo.launch {
@@ -779,6 +818,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
  * A mensagem de erro do PC no idioma daqui. O protocolo manda em português (as frases estão nos catálogos,
  * tools/i18n/extrair.py as acha); o detalhe técnico depois de ": " fica como veio quando não tem tradução.
  */
+/** O que vem junto e não é música. */
+private val SEM_SOM = setOf("jpg", "jpeg", "png", "webp", "lrc", "m3u8", "m3u", "json", "txt", "cue", "log")
+
 /** O começo da mensagem do núcleo quando não alcança o PC (sync/src/aparelho.rs, `sem_rede`). */
 private const val SEM_CONTATO = "sem contato com o PC"
 

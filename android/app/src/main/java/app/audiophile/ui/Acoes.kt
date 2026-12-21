@@ -43,6 +43,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import app.audiophile.Colecao
+import app.audiophile.Escolha
 import app.audiophile.Origem
 import app.audiophile.estado
 import app.audiophile.tema.Icones
@@ -113,7 +114,8 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) tr("Salva em Salvos") else tr("Salvar")) { if (!salva) salvarNosSalvos(caminhos) }
             lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
-            if (pc.pareado) lista += Acao(Icones.download, tr("Baixar versão melhor"), tr("o PC procura e manda")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
+            if (f.doPc || pc.escolha.escolhido(musicaDaEscolha(c, i))) lista += acaoBaixar(musicaDaEscolha(c, i), f.local != null)
+            if (pc.pareado) lista += Acao(Icones.sparkles, tr("Procurar versão melhor"), tr("o PC procura e manda")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
             lista += Acao(Icones.radio, tr("Começar rádio")) { t.radio(i); Ui.avisar(trf("Rádio de {titulo}", "titulo" to f.titulo)) }
             lista += Acao(Icones.timer, tr("Timer para dormir"), t.rotuloDormir(), pagina = paginaDormir())
             val oculta = f.caminho in estado.prefs.faixasOcultas
@@ -144,7 +146,8 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
-                lista += Acao(Icones.monitor, tr("Receber o álbum completo do PC")) { pc.receberAlbum(al.artista, al.titulo) }
+                if (estado.prefs.pcOuve) lista.add(2, acaoBaixar(Escolha.OQue.Album(al.titulo, al.artista), fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } }))
+                else lista += Acao(Icones.monitor, tr("Receber o álbum completo do PC")) { pc.receberAlbum(al.artista, al.titulo) }
                 lista += Acao(Icones.sparkles, tr("Pedir versão melhor ao PC")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
                 lista += Acao(Icones.download, tr("Baixar as faixas que faltam (Soulseek)")) { pc.biblioteca("completar", al.artista, al.titulo) }
             }
@@ -164,7 +167,8 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
             Fixar.artista(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, a.nome) }
-            if (pc.pareado) lista += Acao(Icones.download, tr("Pedir ao PC o que falta dele")) { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
+            if (estado.prefs.pcOuve) lista.add(2, acaoBaixar(Escolha.OQue.Artista(a.nome), fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } }))
+            if (pc.pareado) lista += Acao(Icones.plus, tr("Pedir ao PC o que falta dele")) { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
         }
         is Alvo.Playlist -> {
             val p = estado.playlists.firstOrNull { it.id == alvo.id } ?: return
@@ -177,6 +181,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { if (fx.isNotEmpty()) t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
+            if (estado.prefs.pcOuve && fx.isNotEmpty()) lista.add(2, acaoBaixar(Escolha.OQue.Playlist(p.nome, fx.map { musicaDaEscolha(c, it) }), fx.all { c.faixas[it].let { f -> !f.doPc || f.local != null } }))
             lista += acaoFixar(Fixar.playlist(p.id))
             lista += Acao(Icones.pencil, tr("Renomear")) {
                 Ui.texto = PedidoTexto(tr("Renomear playlist"), p.nome, tr("Renomear")) { n -> estado.playlist { it.renomearPlaylist(p.id, n); tr("Renomeada") } }
@@ -307,6 +312,20 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             }
         }
     }
+}
+
+private fun musicaDaEscolha(c: Colecao, i: Int): Escolha.OQue.Musica {
+    val f = c.faixas[i]
+    val al = c.albuns[f.album.toInt()]
+    return Escolha.OQue.Musica(f.titulo, al.titulo, al.artista)
+}
+
+/** "Baixar no celular", ou "Não baixar mais" no que já está escolhido. [aqui]: já está tudo no aparelho. */
+private fun acaoBaixar(q: Escolha.OQue, aqui: Boolean): Acao {
+    val esc = estado.pc.escolha
+    if (esc.escolhido(q)) return Acao(Icones.x, tr("Não baixar mais"), tr("escolhido por você")) { esc.baixar(q, false) }
+    // já veio pelas mais ouvidas ou pelas "Amei": escolher aqui é garantir que não saia
+    return Acao(Icones.download, if (aqui) tr("Manter sempre no celular") else tr("Baixar no celular")) { esc.baixar(q) }
 }
 
 private fun compartilhar(ctx: android.content.Context, texto: String) {

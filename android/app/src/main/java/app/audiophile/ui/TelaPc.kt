@@ -309,6 +309,7 @@ private fun Pedir(nav: Navegacao) {
     var termo by rememberSaveable { mutableStateOf("") }
     var tipo by rememberSaveable { mutableStateOf("album") }
     var perdas by rememberSaveable { mutableStateOf(false) }
+    var noCelular by rememberSaveable { mutableStateOf(false) }
     var buscando by remember { mutableStateOf(false) }
     val escopo = rememberCoroutineScope()
     LaunchedEffect(Ui.pedirAoPc) {
@@ -336,7 +337,7 @@ private fun Pedir(nav: Navegacao) {
                     textStyle = estilo(Tokens.tipoBody, cores.text),
                     cursorBrush = SolidColor(acento),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas) { termo = "" } } }),
+                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas, noCelular) { termo = "" } } }),
                 )
             }
             if (termo.isNotEmpty()) BotaoIcone(Icones.x, tr("Limpar"), cores.textMuted, 18.dp) { termo = "" }
@@ -346,13 +347,18 @@ private fun Pedir(nav: Navegacao) {
             items(listOf("album" to tr("Álbum"), "faixa" to tr("Faixa"), "artista" to tr("Discografia")), key = { it.first }) { (k, r) -> Chip(r, tipo == k) { tipo = k } }
             item { Chip(if (perdas) tr("Aceita MP3") else tr("Só sem perdas"), perdas) { perdas = !perdas } }
         }
+        if (estado.prefs.pcOuve) {
+            Spacer(Modifier.height(Tokens.x2))
+            LinhaChave(tr("Baixar no celular também"), noCelular) { noCelular = it }
+            Texto(tr("Desligado, chega ao PC e você ouve daqui sem ocupar espaço."), Tokens.tipoCaption, cores.textMuted, linhas = 2)
+        }
         Spacer(Modifier.height(Tokens.x4))
         Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
             Box(Modifier.weight(1f)) {
                 BotaoGrande(Icones.download, tr("Pedir"), true) {
                     if (termo.isBlank()) return@BotaoGrande
                     foco.clearFocus()
-                    pc.pedir(termo.trim(), tipo, perdas) { termo = "" }
+                    pc.pedir(termo.trim(), tipo, perdas, noCelular) { termo = "" }
                 }
             }
             Box(Modifier.weight(1f)) {
@@ -462,7 +468,7 @@ private fun Sincronia(nav: Navegacao) {
                 } else {
                     if (pc.adiadaPeloRelay) {
                         // não é erro: espera o caminho direto (Pc.adiadaPeloRelay)
-                        Texto(tr("Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. \"Sincronizar agora\" vai assim mesmo."), Tokens.tipoCaption, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
+                        Texto(if (p.pcOuve) tr("Longe do PC agora: dá para ouvir a coleção, e o que falta baixar espera o caminho direto.") else tr("Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. \"Sincronizar agora\" vai assim mesmo."), Tokens.tipoCaption, cores.textMuted, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
                     } else pc.erroSync?.let {
                         // a rodada parou no meio: dizer por quê (antes ficava calado e parecia que nada acontecia)
                         Texto(trf("Não deu para receber: {motivo}", "motivo" to it), Tokens.tipoCaption, Tokens.tomError, linhas = 3, modifier = Modifier.padding(top = Tokens.x2))
@@ -478,6 +484,30 @@ private fun Sincronia(nav: Navegacao) {
                         // o que não veio, com o motivo (fica para a próxima rodada)
                         u.erros.take(3).forEach { Texto(it, Tokens.tipoCaption, cores.textFaint, linhas = 2, modifier = Modifier.padding(top = Tokens.x1)) }
                         if (u.erros.size > 3) Texto(trf("e mais {n}", "n" to u.erros.size - 3), Tokens.tipoCaption, cores.textFaint)
+                    }
+                    // saiu da escolha mas o PC não confirmou que tem: fica aqui, e a pessoa decide
+                    pc.ultimoSync?.mantidos?.toInt()?.takeIf { it > 0 }?.let { n ->
+                        Texto(
+                            trf("{n} ficaram no celular porque o PC não tem mais o mesmo arquivo.", "n" to plural(n, tr("arquivo"), tr("arquivos"))),
+                            Tokens.tipoCaption,
+                            cores.textMuted,
+                            linhas = 3,
+                            modifier = Modifier.padding(top = Tokens.x2),
+                        )
+                        Texto(
+                            tr("Tirar mesmo assim"),
+                            Tokens.tipoCallout,
+                            Tokens.tomError,
+                            peso = 600,
+                            modifier =
+                                Modifier.toque(0.96f, tr("Tirar mesmo assim")) {
+                                    Ui.confirmar =
+                                        Triple(
+                                            trf("Tirar {n} do celular?", "n" to plural(n, tr("arquivo"), tr("arquivos"))),
+                                            tr("O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias."),
+                                        ) { pc.tirarMantidos() }
+                                }.padding(vertical = Tokens.x2),
+                        )
                     }
                     // passou da trava de remoção grande: nada sai sem a pessoa mandar
                     pc.ultimoSync?.retidos?.toInt()?.takeIf { it > 0 }?.let { n ->
@@ -538,6 +568,9 @@ fun Chave(valor: Boolean, mudar: (Boolean) -> Unit) {
     }
 }
 
+/** Já está na coleção do PC: dá para ouvir daqui. */
+internal val PRONTOS_NO_PC = setOf("pronto", "concluido", "sincronizando")
+
 /** Uma linha de pedido: título, estado (na cor do tom) e o andamento quando baixa. */
 @Composable
 fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
@@ -550,8 +583,11 @@ fun LinhaPedido(p: JSONObject, abrir: () -> Unit) {
             Texto(p.optString("title").ifBlank { p.optString("query") }, Tokens.tipoBody)
             // a sincronia automática espera o caminho direto: diz por que ainda não chegou
             val rotulo =
-                if (estadoP == "sincronizando" && estado.pc.adiadaPeloRelay) tr("Esperando a rede do PC (Sincronizar agora manda pelo relay)")
-                else p.optString("label")
+                when {
+                    estado.prefs.pcOuve && estadoP in PRONTOS_NO_PC -> if (p.optBoolean("no_celular")) tr("Pronto para ouvir · baixando no celular") else tr("Pronto para ouvir")
+                    estadoP == "sincronizando" && estado.pc.adiadaPeloRelay -> tr("Esperando a rede do PC (Sincronizar agora manda pelo relay)")
+                    else -> p.optString("label")
+                }
             Texto(rotulo, Tokens.tipoCaption, cor)
             p.optJSONObject("progress")?.let { g ->
                 val total = g.optLong("total")

@@ -252,15 +252,80 @@ impl Motor {
         }
         // o que o celular pediu; as saídas da esteira são relativas aos prontos, as do Audiophile antigo são
         // absolutas
+        let marcados = self.pedidos_no_celular(&a.id);
         for p in self.pedidos(1000).unwrap_or_default() {
-            if p.origem == "celular" {
-                cx.pedidos.extend(p.saidas.iter().filter_map(|s| {
-                    let abs = if s.is_absolute() { s.clone() } else { prontos.join(s) };
-                    Some(chave_musica(&rel_de(prontos, &abs)?))
-                }));
+            let marcado = marcados.contains(&p.id);
+            if p.origem == "celular" || marcado {
+                let chaves: Vec<String> = p
+                    .saidas
+                    .iter()
+                    .filter_map(|s| {
+                        let abs = if s.is_absolute() { s.clone() } else { prontos.join(s) };
+                        Some(chave_musica(&rel_de(prontos, &abs)?))
+                    })
+                    .collect();
+                if marcado {
+                    cx.pedidos_marcados.extend(chaves.iter().cloned());
+                }
+                if p.origem == "celular" {
+                    cx.pedidos.extend(chaves);
+                }
             }
         }
         cx
+    }
+
+    /// Os pedidos marcados com "Baixar no celular também" para este aparelho.
+    pub fn pedidos_no_celular(&self, aparelho: &str) -> HashSet<String> {
+        self.com_banco(|b| b.ajuste(&format!("pedidos_no_celular.{aparelho}")))
+            .ok()
+            .flatten()
+            .and_then(|t| serde_json::from_str(&t).ok())
+            .unwrap_or_default()
+    }
+
+    /// Marca (ou desmarca) um pedido para baixar no aparelho. Os que não existem mais saem da lista.
+    pub fn pedido_no_celular(&self, aparelho: &str, pedido: &str, sim: bool) -> Res<()> {
+        let vivos: HashSet<String> = self.pedidos(1000)?.into_iter().map(|p| p.id).collect();
+        let mut v = self.pedidos_no_celular(aparelho);
+        v.retain(|p| vivos.contains(p) && p != pedido);
+        if sim {
+            v.insert(pedido.to_owned());
+        }
+        let txt = serde_json::to_string(&v).unwrap_or_default();
+        self.com_banco(|b| b.definir_ajuste(&format!("pedidos_no_celular.{aparelho}"), &txt))?;
+        self.escolha_mudou(aparelho);
+        Ok(())
+    }
+
+    /// As faixas da coleção que um pedido pronto trouxe, pelos IDs do catálogo.
+    pub(crate) fn faixas_do_pedido(&self, p: &core_pipeline::pedidos::Pedido) -> Vec<String> {
+        let c = self.config().esteira;
+        // o que acabou de chegar pode ainda não estar no catálogo
+        let _ = self.catalogo_do_celular();
+        let ids = self.com_banco(|b| b.catalogo_ids()).unwrap_or_default();
+        let mapa = core_pipeline::curadoria::playlists::MapaFaixas::new(&c.colecao, &c.prontos);
+        let saidas: HashSet<String> = p
+            .saidas
+            .iter()
+            .filter_map(|s| {
+                let abs = if s.is_absolute() { s.clone() } else { c.prontos.join(s) };
+                Some(chave_musica(&rel_de(&c.prontos, &abs)?))
+            })
+            .collect();
+        let mut v: Vec<(&String, &String)> = ids
+            .iter()
+            .filter(|(caminho, _)| {
+                let caminho = Path::new(caminho.as_str());
+                p.arquivos.iter().any(|a| a == caminho)
+                    || mapa
+                        .opus_de(caminho)
+                        .and_then(|o| rel_de(&c.prontos, &o))
+                        .is_some_and(|r| saidas.contains(&chave_musica(&r)))
+            })
+            .collect();
+        v.sort();
+        v.into_iter().map(|(_, id)| id.clone()).collect()
     }
 
     /// Guarda o que vai para um aparelho e reavalia os pedidos, sem conferir de que escolha se partiu (linha de

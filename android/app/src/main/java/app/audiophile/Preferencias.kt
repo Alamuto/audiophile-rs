@@ -183,6 +183,11 @@ class Preferencias(ctx: Context) {
 
     // ── a escolha do que vem do PC (Escolha.kt): a última que o PC disse, e o rascunho ainda não aplicado ──
     var escolhaNoPc by bool("escolha_no_pc", false)
+    /** O PC é 2.0: manda a coleção para ouvir sem baixar. */
+    var pcOuve by bool("pc_ouve", false)
+
+    /** "feita" ou "recusada": a passagem de "receber tudo" para "as mais ouvidas e as Amei" já foi respondida. */
+    var escolha20 by texto("escolha_20", "")
     var escolhaDoPc by texto("escolha_do_pc", "")
     var escolhaBase by texto("escolha_base", "")
     var escolhaRascunho by texto("escolha_rascunho", "")

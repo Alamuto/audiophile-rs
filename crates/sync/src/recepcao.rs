@@ -709,7 +709,7 @@ pub async fn sincronizar_reconhecendo(
     if !remocao.deixa(sair.len(), &m.escolha) {
         r.retidos = sair.len();
     } else {
-        tirar(cliente, raiz, sair, &mut indice, &dia, &mut r).await?;
+        tirar(cliente, raiz, sair, &remocao, &mut indice, &dia, &mut r).await?;
     }
     indice.gravar(raiz).map_err(io)?;
     // as partes que sobraram de arquivos que saíram do manifesto
@@ -741,112 +741,101 @@ pub async fn sincronizar_reconhecendo(
     Ok(r)
 }
 
-/// Tira do aparelho o que saiu da escolha. **Nada some sem o PC ter o mesmo arquivo:** o conteúdo é conferido aqui (o
-/// hash do que está no disco, não o do índice) e lá (o PC lê o dele), na hora. O que não confere:
+/// Tira do aparelho o que saiu da escolha. **Nada some sem o PC ter o mesmo arquivo:** o PC lê o dele do disco, na hora,
+/// e o daqui também é lido (vale o hash do que está no disco, não o do índice). O que não confere:
 ///
 /// - mudou aqui (outra etiqueta, outro som): fica, e passa a ser do dono do aparelho;
 /// - o PC não tem mais: se são poucos, é um álbum apagado ou trocado lá, e vai para as versões (30 dias); se são muitos,
-///   fica tudo no lugar.
+///   fica tudo no lugar até a pessoa mandar tirar mesmo assim ([`Remocao::Confirmada`]), e aí também vai para as versões.
 ///
 /// Vai por lotes, cada um gravado no índice: cair no meio deixa o resto para a próxima rodada.
 async fn tirar(
     cliente: &Cliente,
     raiz: &Path,
     sair: Vec<String>,
+    remocao: &Remocao,
     indice: &mut Indice,
     dia: &str,
     r: &mut Relatorio,
 ) -> Result<(), ErroRemoto> {
     const LOTE: usize = 40;
-    const LOTE_BYTES: u64 = 256 << 20;
-    let muitos = sair.len() > MAX_REMOVER;
-    let mut resto = sair.into_iter().peekable();
+    let para_versoes = sair.len() <= MAX_REMOVER || *remocao == Remocao::Confirmada;
     // um PC antigo não sabe conferir: vale o de antes (a trava e a confirmação da pessoa)
     let mut pc_confere = true;
-    while resto.peek().is_some() {
-        let mut lote: Vec<(String, PathBuf, u64, String)> = Vec::new();
-        let mut bytes = 0;
-        while lote.len() < LOTE && bytes < LOTE_BYTES {
-            let Some(k) = resto.next() else { break };
-            let Some((_, esperado)) = indice.arquivos.get(&k).cloned() else {
+    for lote in sair.chunks(LOTE) {
+        let mut arquivos: Vec<(RecebidoArquivo, PathBuf)> = Vec::new();
+        for k in lote {
+            let Some((_, hash)) = indice.arquivos.get(k).cloned() else {
                 continue;
             };
-            let Some(p) = destino(raiz, &k).filter(|p| p.is_file()) else {
-                indice.arquivos.remove(&k);
-                continue;
-            };
-            let q = p.clone();
-            let feito = tokio::task::spawn_blocking(move || hash_arquivo(&q))
-                .await
-                .map_err(io)?;
-            match feito {
-                Ok(h) if h == esperado => {
-                    let t = std::fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
-                    bytes += t;
-                    lote.push((k, p, t, h));
+            match destino(raiz, k).filter(|p| p.is_file()) {
+                Some(p) => arquivos.push((
+                    RecebidoArquivo {
+                        caminho: k.clone(),
+                        hash,
+                    },
+                    p,
+                )),
+                None => {
+                    indice.arquivos.remove(k);
                 }
-                Ok(_) => {
-                    indice.arquivos.remove(&k);
-                    r.mantidos += 1;
-                }
-                Err(e) => r.erros.push(format!("{k}: {e}")),
             }
         }
-        if lote.is_empty() {
+        if arquivos.is_empty() {
             continue;
         }
-        let tem: Vec<bool> = if pc_confere {
-            let arquivos = lote
-                .iter()
-                .map(|(k, _, _, h)| RecebidoArquivo {
-                    caminho: k.clone(),
-                    hash: h.clone(),
-                })
-                .collect();
-            match cliente.chamar(Operacao::Conferir { arquivos }).await {
+        let mut tem = vec![true; arquivos.len()];
+        if pc_confere {
+            let pergunta = arquivos.iter().map(|x| x.0.clone()).collect();
+            match cliente.chamar(Operacao::Conferir { arquivos: pergunta }).await {
                 Ok(v) => {
                     let t = v["tem"].as_array().cloned().unwrap_or_default();
-                    (0..lote.len())
-                        .map(|i| t.get(i).and_then(Value::as_bool).unwrap_or(false))
-                        .collect()
+                    for (i, x) in tem.iter_mut().enumerate() {
+                        *x = t.get(i).and_then(Value::as_bool).unwrap_or(false);
+                    }
                 }
-                Err(e) if e.codigo == codigos::PEDIDO_INVALIDO => {
-                    pc_confere = false;
-                    vec![true; lote.len()]
-                }
+                Err(e) if e.codigo == codigos::PEDIDO_INVALIDO => pc_confere = false,
                 // sem resposta, sem apagar: fica para a próxima
                 Err(e) => {
                     indice.gravar(raiz).map_err(io)?;
                     return Err(e);
                 }
             }
-        } else {
-            vec![true; lote.len()]
-        };
-        for ((k, p, t, _), tem) in lote.into_iter().zip(tem) {
-            let feito = if tem {
-                std::fs::remove_file(&p)
-            } else if muitos {
+        }
+        for ((a, p), tem) in arquivos.into_iter().zip(tem) {
+            let k = a.caminho;
+            if !tem && !para_versoes {
                 r.mantidos += 1;
                 continue;
-            } else {
-                let v = raiz
-                    .join(TRABALHO)
-                    .join("versoes")
-                    .join(dia)
-                    .join(k.replace('/', std::path::MAIN_SEPARATOR_STR));
-                if let Some(d) = v.parent() {
-                    std::fs::create_dir_all(d).map_err(io)?;
+            }
+            let q = p.clone();
+            match tokio::task::spawn_blocking(move || hash_arquivo(&q))
+                .await
+                .map_err(io)?
+            {
+                Ok(h) if h == a.hash => {}
+                Ok(_) => {
+                    indice.arquivos.remove(&k);
+                    r.mantidos += 1;
+                    continue;
                 }
-                let _ = std::fs::remove_file(&v);
-                std::fs::rename(&p, &v)
+                Err(e) => {
+                    r.erros.push(format!("{k}: {e}"));
+                    continue;
+                }
+            }
+            let bytes = std::fs::metadata(&p).map(|m| m.len()).unwrap_or(0);
+            let feito = if tem {
+                std::fs::remove_file(&p)
+            } else {
+                para_as_versoes(raiz, dia, &k, &p)
             };
             if let Err(e) = feito {
                 r.erros.push(format!("{k}: {e}"));
                 continue;
             }
             r.removidos += 1;
-            r.bytes_removidos += t;
+            r.bytes_removidos += if tem { bytes } else { 0 };
             indice.arquivos.remove(&k);
             if let Some(d) = p.parent() {
                 podar_vazias(raiz, d.to_path_buf());
@@ -855,6 +844,19 @@ async fn tirar(
         indice.gravar(raiz).map_err(io)?;
     }
     Ok(())
+}
+
+fn para_as_versoes(raiz: &Path, dia: &str, rel: &str, p: &Path) -> std::io::Result<()> {
+    let v = raiz
+        .join(TRABALHO)
+        .join("versoes")
+        .join(dia)
+        .join(rel.replace('/', std::path::MAIN_SEPARATOR_STR));
+    if let Some(d) = v.parent() {
+        std::fs::create_dir_all(d)?;
+    }
+    let _ = std::fs::remove_file(&v);
+    std::fs::rename(p, &v)
 }
 
 #[cfg(test)]
