@@ -224,7 +224,7 @@ impl Casca {
         let mut l = self.linha_cfg(
             "plugin_novo",
             "package",
-            tr!("Solte aqui o arquivo do plugin"),
+            tr!("Solte aqui um ou vários plugins"),
             tr!("Serve .fext ou .zip. O app mostra o que ele faz antes de instalar"),
             Some(controle),
             None,
@@ -244,9 +244,7 @@ impl Casca {
                 d.border_color(hsla(acento)).bg(hsla(com_alfa(acento, 0.08)))
             })
             .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
-                if let Some(x) = p.paths().first() {
-                    me.executar(&a(AcaoPlugins::Abrir(x.clone())), w, cx);
-                }
+                me.executar(&a(AcaoPlugins::AbrirVarios(p.paths().to_vec())), w, cx);
             }))
             .into_any_element();
         l

@@ -18,6 +18,9 @@ pub enum AcaoPlugins {
     /// Um pacote escolhido ou solto: lê a ficha e pergunta.
     Abrir(PathBuf),
     Instalar(PathBuf),
+    /// Vários de uma vez: uma pergunta só, com a lista.
+    AbrirVarios(Vec<PathBuf>),
+    InstalarVarios(Vec<PathBuf>),
     Ligar(String, bool),
     /// O menu de uma opção (plugin, posição da opção).
     Opcao(String, usize),
@@ -100,6 +103,32 @@ fn pergunta(f: &Ficha, aviso: Option<String>) -> String {
     t
 }
 
+/// A pergunta de vários de uma vez: os nomes por tipo, os avisos das regras e os que ficam de fora.
+fn pergunta_de_varios(nomes: &[(Tipo, String)], avisos: &[String], fora: &[String]) -> String {
+    let mut t = tr!(
+        "São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se \
+         você confia em quem fez cada um."
+    )
+    .to_owned();
+    let mut linhas = Vec::new();
+    for tipo in [Tipo::Baixar, Tipo::Letras, Tipo::Dados, Tipo::Links] {
+        let v: Vec<&str> = nomes.iter().filter(|x| x.0 == tipo).map(|x| x.1.as_str()).collect();
+        if !v.is_empty() {
+            linhas.push(format!("{}: {}", nome_do_tipo(tipo), v.join(", ")));
+        }
+    }
+    linhas.extend(avisos.iter().cloned());
+    if !linhas.is_empty() {
+        t.push_str("\n\n");
+        t.push_str(&linhas.join("\n"));
+    }
+    if !fora.is_empty() {
+        t.push_str("\n\n");
+        t.push_str(&trf!("Ficam de fora: {s}", s = fora.join("; ")));
+    }
+    t
+}
+
 impl Casca {
     pub fn plugins_quadro(&mut self) -> std::rc::Rc<Quadro> {
         if let Some(q) = self
@@ -132,17 +161,15 @@ impl Casca {
                 let rx = cx.prompt_for_paths(PathPromptOptions {
                     files: true,
                     directories: false,
-                    multiple: false,
+                    multiple: true,
                     prompt: Some(tr!("Abrir").into()),
                 });
                 cx.spawn(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
-                        if let Ok(Ok(Some(v))) = r
-                            && let Some(p) = v.first()
-                        {
-                            me.plugin_abrir(p, cx);
+                        if let Ok(Ok(Some(v))) = r {
+                            me.plugins_abrir(v, cx);
                         }
                         cx.notify();
                     });
@@ -151,6 +178,8 @@ impl Casca {
             }
             AcaoPlugins::Abrir(p) => self.plugin_abrir(p, cx),
             AcaoPlugins::Instalar(p) => self.plugin_instalar(p, cx),
+            AcaoPlugins::AbrirVarios(v) => self.plugins_abrir(v.clone(), cx),
+            AcaoPlugins::InstalarVarios(v) => self.plugins_instalar(v.clone(), cx),
             AcaoPlugins::Ligar(id, sim) => {
                 let r = self.motor.plugins().ligar(id, *sim);
                 self.plugin_gravou(r);
@@ -221,6 +250,95 @@ impl Casca {
         }
     }
 
+    /// Lê a ficha de todos e pergunta uma vez só, mostrando o que cada um é e os que não servem.
+    fn plugins_abrir(&mut self, v: Vec<PathBuf>, cx: &mut Context<Self>) {
+        if let [p] = v.as_slice() {
+            return self.plugin_abrir(p, cx);
+        }
+        if v.is_empty() || std::mem::replace(&mut self.plugins.trabalhando, true) {
+            return;
+        }
+        let casa = self.motor.plugins();
+        cx.spawn(async move |this, cx| {
+            let lidos = cx.background_executor().spawn(async move {
+                v.into_iter()
+                    .map(|p| {
+                        let r = casa.espiar(&p).map_err(|e| e.to_string());
+                        (p, r)
+                    })
+                    .collect::<Vec<_>>()
+            });
+            let lidos = lidos.await;
+            let _ = this.update(cx, |me, cx| {
+                me.plugins.trabalhando = false;
+                let (mut bons, mut nomes, mut avisos, mut fora) = (vec![], vec![], vec![], vec![]);
+                for (p, r) in lidos {
+                    match r {
+                        Ok((f, d)) if d.efeito == Efeito::Recusar => fora.push(format!("{}: {}", f.nome, d.frase())),
+                        Ok((f, d)) => {
+                            if d.efeito > Efeito::Permitir {
+                                avisos.push(format!("{}: {}", f.nome, d.frase()));
+                            }
+                            nomes.push((f.tipo, f.nome));
+                            bons.push(p);
+                        }
+                        Err(e) => {
+                            let nome = p.file_name().unwrap_or_default().to_string_lossy().into_owned();
+                            fora.push(format!("{nome}: {e}"));
+                        }
+                    }
+                }
+                if bons.is_empty() {
+                    me.avisar(trf!("Não deu para instalar: {e}", e = fora.join("; ")), true);
+                } else {
+                    me.abrir_dialogo_simples(Dialogo::Fazer {
+                        icone: "plug",
+                        titulo: trf!("Instalar {n} plugins?", n = bons.len()),
+                        texto: pergunta_de_varios(&nomes, &avisos, &fora),
+                        botao: tr!("Instalar todos").into(),
+                        acao: Box::new(Acao::Plugins(AcaoPlugins::InstalarVarios(bons))),
+                    });
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn plugins_instalar(&mut self, v: Vec<PathBuf>, cx: &mut Context<Self>) {
+        if std::mem::replace(&mut self.plugins.trabalhando, true) {
+            return;
+        }
+        let casa = self.motor.plugins();
+        cx.spawn(async move |this, cx| {
+            // um por vez: a instalação usa a mesma pasta de passagem
+            let r = cx.background_executor().spawn(async move {
+                v.iter()
+                    .map(|p| {
+                        let nome = p.file_name().unwrap_or_default().to_string_lossy().into_owned();
+                        casa.instalar(p, true).map(|_| ()).map_err(|e| format!("{nome}: {e}"))
+                    })
+                    .collect::<Vec<_>>()
+            });
+            let r = r.await;
+            let _ = this.update(cx, |me, cx| {
+                me.plugins.trabalhando = false;
+                me.plugins.quadro = None;
+                let foram = r.iter().filter(|x| x.is_ok()).count();
+                let erros: Vec<String> = r.into_iter().filter_map(Result::err).collect();
+                if foram > 0 {
+                    me.tocar_som(Som::Chegou);
+                    me.avisar(trf!("{n} plugins instalados", n = foram), false);
+                }
+                if !erros.is_empty() {
+                    me.avisar(trf!("Não deu para instalar: {e}", e = erros.join("; ")), true);
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     fn plugin_abrir(&mut self, p: &Path, cx: &mut Context<Self>) {
         if std::mem::replace(&mut self.plugins.trabalhando, true) {
             return;
@@ -274,5 +392,23 @@ impl Casca {
             });
         })
         .detach();
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn a_pergunta_de_varios_mostra_todos() {
+        let nomes = [
+            (Tipo::Letras, "L1".to_owned()),
+            (Tipo::Baixar, "B".into()),
+            (Tipo::Letras, "L2".into()),
+        ];
+        let t = pergunta_de_varios(&nomes, &["B: cuidado".into()], &["x.zip: quebrado".into()]);
+        for parte in ["L1, L2", "B: cuidado", "x.zip: quebrado"] {
+            assert!(t.contains(parte), "{t}");
+        }
     }
 }

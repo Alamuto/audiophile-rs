@@ -6950,13 +6950,25 @@ t-3bc1d9f5 = It looks for song data.
 # tr: It looks for lyrics.
 t-18b4134c = It looks for lyrics.
 
+# pt: Ficam de fora: {s}
+# tr: Left out: {s}
+t-11ae3bb3 = Left out: { $s }
+
 # pt: Instalar
 # tr: Install
 t-3f2e391f = Install
 
+# pt: Instalar todos
+# tr: Install all
+t-bc3778c2 = Install all
+
 # pt: Instalar {nome}?
 # tr: Install {nome}?
 t-52d090bf = Install { $nome }?
+
+# pt: Instalar {n} plugins?
+# tr: Install {n} plugins?
+t-d1a9d4f0 = Install { $n } plugins?
 
 # pt: Letras
 # tr: Lyrics
@@ -6978,6 +6990,10 @@ t-72ad693d = Remove { $nome }?
 # tr: Sites it declares: {s}
 t-c8ebb11f = Sites it declares: { $s }
 
+# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
+# tr: These are programs made by other people and they run on your computer with your permissions: only install them if you trust whoever made each one.
+t-2d047098 = These are programs made by other people and they run on your computer with your permissions: only install them if you trust whoever made each one.
+
 # pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
 # tr: Only the program goes away. Its options are kept in case you install it again.
 t-5f5de022 = Only the program goes away. Its options are kept in case you install it again.
@@ -6985,6 +7001,10 @@ t-5f5de022 = Only the program goes away. Its options are kept in case you instal
 # pt: {nome} instalado
 # tr: {nome} installed
 t-792a934b = { $nome } installed
+
+# pt: {n} plugins instalados
+# tr: {n} plugins installed
+t-399695a3 = { $n } plugins installed
 
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
@@ -11478,9 +11498,9 @@ t-752ec18d = Rules
 # tr: Accepts .fext or .zip. The app shows what it does before installing
 t-adb78637 = Accepts .fext or .zip. The app shows what it does before installing
 
-# pt: Solte aqui o arquivo do plugin
-# tr: Drop the plugin file here
-t-883fbce8 = Drop the plugin file here
+# pt: Solte aqui um ou vários plugins
+# tr: Drop one or more plugins here
+t-1edd5395 = Drop one or more plugins here
 
 # pt: Suas regras
 # tr: Your rules
