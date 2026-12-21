@@ -553,7 +553,7 @@ impl Casca {
                 _ => (
                     Neutro,
                     s(tr!(
-                        "Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela."
+                        "Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte)."
                     )),
                 ),
             },

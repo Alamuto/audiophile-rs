@@ -4424,9 +4424,9 @@ t-000d480b = Влево
 # tr: Эта папка уже в коллекции (или внутри той, что в ней есть).
 t-7ffb25c1 = Эта папка уже в коллекции (или внутри той, что в ней есть).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Эта папка не подходит: Soulseek будет делиться всем, что в ней есть, а не только музыкой. Выбери папку только с музыкой или создай новую.
-t-94915948 = Эта папка не подходит: Soulseek будет делиться всем, что в ней есть, а не только музыкой. Выбери папку только с музыкой или создай новую.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Эта папка не подходит: в ней лежат и твои личные файлы, а Soulseek раздавал бы всё аудио из неё, даже твои записи. Выбери папку только с музыкой или создай новую.
+t-e78703b4 = Эта папка не подходит: в ней лежат и твои личные файлы, а Soulseek раздавал бы всё аудио из неё, даже твои записи. Выбери папку только с музыкой или создай новую.
 
 # pt: Grande
 # tr: Крупный
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Подключение к сети…
 # tr: Эквалайзер
 t-cfd3613c = Эквалайзер
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Выберите папку коллекции, даже пустую: она будет общей автоматически, а другие увидят только то, что в ней лежит.
-t-47dd8803 = Выберите папку коллекции, даже пустую: она будет общей автоматически, а другие увидят только то, что в ней лежит.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Выбери папку коллекции, даже пустую: она раздаётся сама, а другие видят только музыку и то, что идёт с альбомами (тексты, обложки, буклет).
+t-e307120a = Выбери папку коллекции, даже пустую: она раздаётся сама, а другие видят только музыку и то, что идёт с альбомами (тексты, обложки, буклет).
 
 # pt: Escolher a pasta da coleção
 # tr: Выбрать папку коллекции
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Никто
 # tr: По времени компьютера
 t-7e3129d6 = По времени компьютера
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Имена, которые исключаются; * и ? заменяют что угодно, имя с \\ на конце — папка. Применяется при следующем чтении папок
-t-809ab41e = Имена, которые исключаются; * и ? заменяют что угодно, имя с \ на конце — папка. Применяется при следующем чтении папок
-
 # pt: Notificações
 # tr: Уведомления
 t-48b74a06 = Уведомления
@@ -11500,6 +11496,10 @@ t-6bae180f = Ваше имя в комнате
 # pt: Som nos avisos
 # tr: Звук уведомлений
 t-0ee51557 = Звук уведомлений
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Раздаётся только музыка и то, что идёт с альбомом (тексты, обложки, буклет, .cue, .log). Имена, которые исключаются; * и ? заменяют что угодно, имя с \\ на конце — папка. Применяется при следующем чтении папок
+t-949c1c12 = Раздаётся только музыка и то, что идёт с альбомом (тексты, обложки, буклет, .cue, .log). Имена, которые исключаются; * и ? заменяют что угодно, имя с \ на конце — папка. Применяется при следующем чтении папок
 
 # pt: Também no Windows
 # tr: Также в Windows

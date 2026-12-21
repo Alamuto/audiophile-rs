@@ -4424,9 +4424,9 @@ t-000d480b = Lijevo
 # tr: Ta je mapa već u zbirci (ili unutar one koja jest).
 t-7ffb25c1 = Ta je mapa već u zbirci (ili unutar one koja jest).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Ta mapa nije dobra: Soulseek bi dijelio sve što je u njoj, a ne samo glazbu. Odaberi mapu samo s glazbom ili napravi novu.
-t-94915948 = Ta mapa nije dobra: Soulseek bi dijelio sve što je u njoj, a ne samo glazbu. Odaberi mapu samo s glazbom ili napravi novu.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Ta mapa nije dobra: u njoj su i tvoje stvari, a Soulseek bi dijelio sav zvuk iz nje, čak i tvoje snimke. Odaberi mapu samo s glazbom ili napravi novu.
+t-e78703b4 = Ta mapa nije dobra: u njoj su i tvoje stvari, a Soulseek bi dijelio sav zvuk iz nje, čak i tvoje snimke. Odaberi mapu samo s glazbom ili napravi novu.
 
 # pt: Grande
 # tr: Velika
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Povezivanje s mrežom…
 # tr: Ekvalizator
 t-cfd3613c = Ekvalizator
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Odaberite mapu zbirke, čak i ako je prazna: dijeli se sama, a drugi vide samo ono što je unutra.
-t-47dd8803 = Odaberite mapu zbirke, čak i ako je prazna: dijeli se sama, a drugi vide samo ono što je unutra.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Odaberi mapu zbirke, čak i praznu: dijeli se sama, a drugi vide samo glazbu i ono što ide uz albume (tekstove, omote, knjižicu).
+t-e307120a = Odaberi mapu zbirke, čak i praznu: dijeli se sama, a drugi vide samo glazbu i ono što ide uz albume (tekstove, omote, knjižicu).
 
 # pt: Escolher a pasta da coleção
 # tr: Odaberi mapu zbirke
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Nitko
 # tr: U vremenu računala
 t-7e3129d6 = U vremenu računala
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Nazivi koji se izostavljaju; * i ? odgovaraju bilo čemu, završetak s \\ je mapa. Vrijedi pri sljedećem čitanju mapa
-t-809ab41e = Nazivi koji se izostavljaju; * i ? odgovaraju bilo čemu, završetak s \ je mapa. Vrijedi pri sljedećem čitanju mapa
-
 # pt: Notificações
 # tr: Obavijesti
 t-48b74a06 = Obavijesti
@@ -11500,6 +11496,10 @@ t-6bae180f = Vaše ime u sobi
 # pt: Som nos avisos
 # tr: Zvuk u obavijestima
 t-0ee51557 = Zvuk u obavijestima
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Dijele se samo glazba i ono što ide uz album (tekstovi, omoti, knjižica, .cue, .log). Nazivi koji se izostavljaju; * i ? odgovaraju bilo čemu, završetak s \\ je mapa. Vrijedi pri sljedećem čitanju mapa
+t-949c1c12 = Dijele se samo glazba i ono što ide uz album (tekstovi, omoti, knjižica, .cue, .log). Nazivi koji se izostavljaju; * i ? odgovaraju bilo čemu, završetak s \ je mapa. Vrijedi pri sljedećem čitanju mapa
 
 # pt: Também no Windows
 # tr: Također u sustavu Windows

@@ -4424,9 +4424,9 @@ t-000d480b = 왼쪽
 # tr: 이 폴더는 이미 컬렉션에 있어요 (또는 컬렉션에 있는 폴더 안에 있어요).
 t-7ffb25c1 = 이 폴더는 이미 컬렉션에 있어요 (또는 컬렉션에 있는 폴더 안에 있어요).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: 이 폴더는 안 돼요: Soulseek이 음악뿐 아니라 안의 모든 것을 공유하게 돼요. 음악만 있는 폴더를 고르거나 새 폴더를 만들어 주세요.
-t-94915948 = 이 폴더는 안 돼요: Soulseek이 음악뿐 아니라 안의 모든 것을 공유하게 돼요. 음악만 있는 폴더를 고르거나 새 폴더를 만들어 주세요.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: 이 폴더는 안 돼요. 개인 파일도 들어 있어서 Soulseek이 직접 녹음한 것까지 안의 모든 오디오를 공유하게 돼요. 음악만 있는 폴더를 고르거나 새 폴더를 만들어 주세요.
+t-e78703b4 = 이 폴더는 안 돼요. 개인 파일도 들어 있어서 Soulseek이 직접 녹음한 것까지 안의 모든 오디오를 공유하게 돼요. 음악만 있는 폴더를 고르거나 새 폴더를 만들어 주세요.
 
 # pt: Grande
 # tr: 크게
@@ -5148,9 +5148,9 @@ t-bfeeed51 = 네트워크에 연결하는 중…
 # tr: 이퀄라이저
 t-cfd3613c = 이퀄라이저
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: 비어 있어도 괜찮으니 컬렉션 폴더를 고르세요. 자동으로 공유되며, 다른 사람은 그 안에 있는 것만 봅니다.
-t-47dd8803 = 비어 있어도 괜찮으니 컬렉션 폴더를 고르세요. 자동으로 공유되며, 다른 사람은 그 안에 있는 것만 봅니다.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: 비어 있어도 괜찮으니 컬렉션 폴더를 골라 주세요. 자동으로 공유되고, 다른 사람에게는 음악과 앨범에 딸린 파일(가사, 커버, 부클릿)만 보여요.
+t-e307120a = 비어 있어도 괜찮으니 컬렉션 폴더를 골라 주세요. 자동으로 공유되고, 다른 사람에게는 음악과 앨범에 딸린 파일(가사, 커버, 부클릿)만 보여요.
 
 # pt: Escolher a pasta da coleção
 # tr: 컬렉션 폴더 선택
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = 아무도 없음
 # tr: 컴퓨터 시간 기준
 t-7e3129d6 = 컴퓨터 시간 기준
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: 제외할 이름이에요. *와 ?는 무엇이든 일치하고, \\로 끝나면 폴더예요. 다음 폴더 읽기부터 적용돼요
-t-809ab41e = 제외할 이름이에요. *와 ?는 무엇이든 일치하고, \로 끝나면 폴더예요. 다음 폴더 읽기부터 적용돼요
-
 # pt: Notificações
 # tr: 알림
 t-48b74a06 = 알림
@@ -11500,6 +11496,10 @@ t-6bae180f = 방에서 내 이름
 # pt: Som nos avisos
 # tr: 알림 소리
 t-0ee51557 = 알림 소리
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: 음악과 앨범에 딸린 파일(가사, 커버, 부클릿, .cue, .log)만 공유돼요. 제외할 이름이에요. *와 ?는 무엇이든 일치하고, \\로 끝나면 폴더예요. 다음 폴더 읽기부터 적용돼요
+t-949c1c12 = 음악과 앨범에 딸린 파일(가사, 커버, 부클릿, .cue, .log)만 공유돼요. 제외할 이름이에요. *와 ?는 무엇이든 일치하고, \로 끝나면 폴더예요. 다음 폴더 읽기부터 적용돼요
 
 # pt: Também no Windows
 # tr: Windows에서도

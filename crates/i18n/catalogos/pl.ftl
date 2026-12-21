@@ -4424,9 +4424,9 @@ t-000d480b = Lewo
 # tr: Ten folder jest już w kolekcji (lub wewnątrz folderu, który jest).
 t-7ffb25c1 = Ten folder jest już w kolekcji (lub wewnątrz folderu, który jest).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Ten folder się nie nadaje: Soulseek udostępniłby wszystko, co w nim jest, a nie tylko muzykę. Wybierz folder tylko z muzyką albo utwórz nowy.
-t-94915948 = Ten folder się nie nadaje: Soulseek udostępniłby wszystko, co w nim jest, a nie tylko muzykę. Wybierz folder tylko z muzyką albo utwórz nowy.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Ten folder się nie nadaje: są w nim też Twoje rzeczy, a Soulseek udostępniłby każde nagranie, które w nim jest, nawet Twoje własne. Wybierz folder tylko z muzyką albo utwórz nowy.
+t-e78703b4 = Ten folder się nie nadaje: są w nim też Twoje rzeczy, a Soulseek udostępniłby każde nagranie, które w nim jest, nawet Twoje własne. Wybierz folder tylko z muzyką albo utwórz nowy.
 
 # pt: Grande
 # tr: Duży
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Łączenie z siecią…
 # tr: Korektor
 t-cfd3613c = Korektor
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Wybierz folder kolekcji, nawet pusty: zostanie udostępniony automatycznie, a inni zobaczą tylko to, co się w nim znajduje.
-t-47dd8803 = Wybierz folder kolekcji, nawet pusty: zostanie udostępniony automatycznie, a inni zobaczą tylko to, co się w nim znajduje.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Wybierz folder kolekcji, nawet pusty: udostępnia się sam, a inni widzą tylko muzykę i to, co należy do albumów (teksty, okładki, książeczkę).
+t-e307120a = Wybierz folder kolekcji, nawet pusty: udostępnia się sam, a inni widzą tylko muzykę i to, co należy do albumów (teksty, okładki, książeczkę).
 
 # pt: Escolher a pasta da coleção
 # tr: Wybierz folder kolekcji
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Nikt
 # tr: W czasie komputera
 t-7e3129d6 = W czasie komputera
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Nazwy pomijane; * i ? pasują do czegokolwiek, zakończone \\ to folder. Działa przy następnym czytaniu folderów
-t-809ab41e = Nazwy pomijane; * i ? pasują do czegokolwiek, zakończone \ to folder. Działa przy następnym czytaniu folderów
-
 # pt: Notificações
 # tr: Powiadomienia
 t-48b74a06 = Powiadomienia
@@ -11500,6 +11496,10 @@ t-6bae180f = Twoje imię w pokoju
 # pt: Som nos avisos
 # tr: Dźwięk powiadomień
 t-0ee51557 = Dźwięk powiadomień
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Udostępniana jest tylko muzyka i to, co należy do albumu (teksty, okładki, książeczka, .cue, .log). Nazwy pomijane; * i ? pasują do czegokolwiek, zakończone \\ to folder. Działa przy następnym czytaniu folderów
+t-949c1c12 = Udostępniana jest tylko muzyka i to, co należy do albumu (teksty, okładki, książeczka, .cue, .log). Nazwy pomijane; * i ? pasują do czegokolwiek, zakończone \ to folder. Działa przy następnym czytaniu folderów
 
 # pt: Também no Windows
 # tr: Także w Windows

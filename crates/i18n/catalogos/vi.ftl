@@ -4424,9 +4424,9 @@ t-000d480b = Trái
 # tr: Thư mục này đã có trong bộ sưu tập (hoặc nằm trong một thư mục đã có).
 t-7ffb25c1 = Thư mục này đã có trong bộ sưu tập (hoặc nằm trong một thư mục đã có).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Thư mục này không dùng được: Soulseek sẽ chia sẻ mọi thứ trong đó, không chỉ nhạc. Hãy chọn thư mục chỉ có nhạc, hoặc tạo một thư mục mới.
-t-94915948 = Thư mục này không dùng được: Soulseek sẽ chia sẻ mọi thứ trong đó, không chỉ nhạc. Hãy chọn thư mục chỉ có nhạc, hoặc tạo một thư mục mới.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Thư mục này không dùng được: nó còn chứa đồ cá nhân của bạn, và Soulseek sẽ chia sẻ mọi tệp âm thanh trong đó, kể cả bản ghi âm của bạn. Hãy chọn thư mục chỉ có nhạc, hoặc tạo một thư mục mới.
+t-e78703b4 = Thư mục này không dùng được: nó còn chứa đồ cá nhân của bạn, và Soulseek sẽ chia sẻ mọi tệp âm thanh trong đó, kể cả bản ghi âm của bạn. Hãy chọn thư mục chỉ có nhạc, hoặc tạo một thư mục mới.
 
 # pt: Grande
 # tr: Lớn
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Đang vào mạng…
 # tr: Bộ cân bằng âm
 t-cfd3613c = Bộ cân bằng âm
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Chọn thư mục bộ sưu tập, dù đang trống: thư mục sẽ tự được chia sẻ, và người khác chỉ thấy những gì nằm trong đó.
-t-47dd8803 = Chọn thư mục bộ sưu tập, dù đang trống: thư mục sẽ tự được chia sẻ, và người khác chỉ thấy những gì nằm trong đó.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Chọn thư mục bộ sưu tập, dù còn trống: nó tự được chia sẻ, và người khác chỉ thấy nhạc cùng những gì đi kèm album (lời bài hát, ảnh bìa, sách nhỏ).
+t-e307120a = Chọn thư mục bộ sưu tập, dù còn trống: nó tự được chia sẻ, và người khác chỉ thấy nhạc cùng những gì đi kèm album (lời bài hát, ảnh bìa, sách nhỏ).
 
 # pt: Escolher a pasta da coleção
 # tr: Chọn thư mục bộ sưu tập
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Không ai
 # tr: Theo giờ của máy tính
 t-7e3129d6 = Theo giờ của máy tính
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Các tên bị loại; * và ? khớp với bất kỳ thứ gì, kết thúc bằng \\ là thư mục. Có hiệu lực ở lần đọc thư mục tiếp theo
-t-809ab41e = Các tên bị loại; * và ? khớp với bất kỳ thứ gì, kết thúc bằng \ là thư mục. Có hiệu lực ở lần đọc thư mục tiếp theo
-
 # pt: Notificações
 # tr: Thông báo
 t-48b74a06 = Thông báo
@@ -11500,6 +11496,10 @@ t-6bae180f = Tên của bạn trong một phòng
 # pt: Som nos avisos
 # tr: Âm thanh cho thông báo
 t-0ee51557 = Âm thanh cho thông báo
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Chỉ chia sẻ nhạc và những gì đi kèm album (lời bài hát, ảnh bìa, sách nhỏ, .cue, .log). Các tên bị loại; * và ? khớp với bất kỳ thứ gì, kết thúc bằng \\ là thư mục. Có hiệu lực ở lần đọc thư mục tiếp theo
+t-949c1c12 = Chỉ chia sẻ nhạc và những gì đi kèm album (lời bài hát, ảnh bìa, sách nhỏ, .cue, .log). Các tên bị loại; * và ? khớp với bất kỳ thứ gì, kết thúc bằng \ là thư mục. Có hiệu lực ở lần đọc thư mục tiếp theo
 
 # pt: Também no Windows
 # tr: Cả trong Windows

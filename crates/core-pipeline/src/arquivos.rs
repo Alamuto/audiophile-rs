@@ -3,66 +3,21 @@
 
 use std::path::{Component, Path, PathBuf};
 
-/// Prefixo da pasta oculta onde um álbum é montado antes de ganhar o nome final.
-pub const PREFIXO_IMPORTANDO: &str = ".importando-";
-/// Pastas de trabalho dentro da coleção: nunca são origem de nada.
-pub const PASTAS_INTERNAS: &[&str] = &["_quarentena", "_substituidos", "_lixeira"];
-/// Marca de arquivo em andamento (`musica.part.opus`), renomeado só ao terminar.
-pub const MARCA_PARCIAL: &str = ".part";
+pub use core_model::arquivos::{
+    ACOMPANHANTES, AUDIO_DE_ORIGEM, MARCA_PARCIAL, PASTAS_INTERNAS, PREFIXO_IMPORTANDO, e_acompanhante, extensao,
+    parcial_ou_lixo,
+};
+
 /// Limite por componente do caminho: folga para os 260 caracteres do Windows.
 pub const NOME_MAX: usize = 150;
 
-/// Extensões de áudio que a esteira aceita como origem.
-pub const EXTENSOES_FONTE: &[&str] = &[
-    "flac", "wav", "aiff", "aif", "ape", "wv", "mp3", "aac", "m4a", "ogg", "oga", "opus", "wma", "mka", "alac", "dsf",
-    "dff",
-];
-
-/// O que mais acompanha o álbum na importação (o resto, como `.exe` e `.url`, fica para trás).
-pub const EXTENSOES_JUNTO: &[&str] = &[
-    "jpg", "jpeg", "png", "webp", "cue", "log", "lrc", "m3u", "m3u8", "txt", "pdf", "accurip", "md5", "sfv", "ffp",
-];
-
-pub fn extensao(p: &Path) -> String {
-    p.extension()
-        .and_then(|e| e.to_str())
-        .map(str::to_ascii_lowercase)
-        .unwrap_or_default()
-}
-
 pub fn e_fonte(p: &Path) -> bool {
-    EXTENSOES_FONTE.contains(&extensao(p).as_str())
+    AUDIO_DE_ORIGEM.contains(&extensao(p).as_str())
 }
 
 /// Vai junto na importação (áudio ou acompanhante).
 pub fn fica(p: &Path) -> bool {
-    let e = extensao(p);
-    EXTENSOES_FONTE.contains(&e.as_str()) || EXTENSOES_JUNTO.contains(&e.as_str())
-}
-
-/// Nunca é origem: `._arquivo` do macOS, pastas de trabalho da esteira e `x.part.ext`.
-pub fn parcial_ou_lixo(p: &Path) -> bool {
-    let nome = p.file_name().and_then(|n| n.to_str()).unwrap_or("");
-    if nome.starts_with("._") {
-        return true;
-    }
-    if let Some(pai) = p.parent()
-        && pai.components().any(|c| match c {
-            Component::Normal(s) => {
-                let s = s.to_string_lossy();
-                PASTAS_INTERNAS.contains(&s.as_ref()) || s.starts_with(PREFIXO_IMPORTANDO)
-            }
-            _ => false,
-        })
-    {
-        return true;
-    }
-    // 'faixa.part.flac': a penúltima extensão é a marca
-    let sem_ext = Path::new(nome).file_stem().map(Path::new);
-    sem_ext.is_some_and(|s| {
-        s.extension()
-            .is_some_and(|e| e.eq_ignore_ascii_case(&MARCA_PARCIAL[1..]))
-    })
+    e_fonte(p) || e_acompanhante(p)
 }
 
 const RESERVADOS: &[&str] = &[
@@ -180,16 +135,6 @@ mod testes {
         assert_eq!(limpar_nome("..."), "sem_nome");
         assert_eq!(limpar_nome(&"á".repeat(200)).chars().count(), NOME_MAX);
         assert_eq!(limpar_nome("(1993) Álbum"), "(1993) Álbum");
-    }
-
-    #[test]
-    fn restos_de_trabalho() {
-        assert!(parcial_ou_lixo(Path::new("a/._x.flac")));
-        assert!(parcial_ou_lixo(Path::new("a/x.part.opus")));
-        assert!(parcial_ou_lixo(Path::new("c/.importando-r1/x.flac")));
-        assert!(parcial_ou_lixo(Path::new("c/_quarentena/a/x.flac")));
-        assert!(!parcial_ou_lixo(Path::new("c/partes/x.flac")));
-        assert!(!parcial_ou_lixo(Path::new("c/a/x.flac")));
     }
 
     #[test]

@@ -1664,7 +1664,7 @@ impl Casca {
         if problema == Some(Problema::Pessoal) {
             self.avisar(
                 tr!(
-                    "Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova."
+                    "Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova."
                 ),
                 true,
             );

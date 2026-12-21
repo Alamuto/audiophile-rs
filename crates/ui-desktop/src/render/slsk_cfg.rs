@@ -535,7 +535,7 @@ impl Casca {
             "cfg_slsk_av_filtros_comp",
             "eye-off",
             tr!("Não compartilhar"),
-            tr!("Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas"),
+            tr!("Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas"),
             Texto::FiltrosCompartilhar,
             c,
             v,

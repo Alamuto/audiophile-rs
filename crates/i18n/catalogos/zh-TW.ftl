@@ -4424,9 +4424,9 @@ t-000d480b = 左
 # tr: 這個資料夾已在收藏中（或位於已加入的資料夾內）。
 t-7ffb25c1 = 這個資料夾已在收藏中（或位於已加入的資料夾內）。
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: 這個資料夾不行：Soulseek 會分享裡面的所有內容，而不只是音樂。請選擇只包含音樂的資料夾，或建立一個新的。
-t-94915948 = 這個資料夾不行：Soulseek 會分享裡面的所有內容，而不只是音樂。請選擇只包含音樂的資料夾，或建立一個新的。
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: 這個資料夾不行：裡面也有你的個人檔案，Soulseek 會分享其中的所有音訊，連你自己的錄音也不例外。請選擇只包含音樂的資料夾，或建立一個新的。
+t-e78703b4 = 這個資料夾不行：裡面也有你的個人檔案，Soulseek 會分享其中的所有音訊，連你自己的錄音也不例外。請選擇只包含音樂的資料夾，或建立一個新的。
 
 # pt: Grande
 # tr: 大
@@ -5148,9 +5148,9 @@ t-bfeeed51 = 正在加入網路……
 # tr: 等化器
 t-cfd3613c = 等化器
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: 請選擇收藏資料夾，即使是空的也可以：它會自動分享，其他人只會看到其中的內容。
-t-47dd8803 = 請選擇收藏資料夾，即使是空的也可以：它會自動分享，其他人只會看到其中的內容。
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: 請選擇收藏資料夾，空的也可以：它會自動分享，別人只能看到音樂和專輯附帶的檔案（歌詞、封面、內頁）。
+t-e307120a = 請選擇收藏資料夾，空的也可以：它會自動分享，別人只能看到音樂和專輯附帶的檔案（歌詞、封面、內頁）。
 
 # pt: Escolher a pasta da coleção
 # tr: 選擇收藏資料夾
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = 沒有人
 # tr: 使用電腦的時間
 t-7e3129d6 = 使用電腦的時間
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: 要排除的名稱；* 與 ? 可代表任何內容，以 \\ 結尾的是資料夾。下次讀取資料夾時生效
-t-809ab41e = 要排除的名稱；* 與 ? 可代表任何內容，以 \ 結尾的是資料夾。下次讀取資料夾時生效
-
 # pt: Notificações
 # tr: 通知
 t-48b74a06 = 通知
@@ -11500,6 +11496,10 @@ t-6bae180f = 房間中出現你的名字
 # pt: Som nos avisos
 # tr: 通知音效
 t-0ee51557 = 通知音效
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: 只分享音樂和專輯附帶的檔案（歌詞、封面、內頁、.cue、.log）。要排除的名稱；* 與 ? 可代表任何內容，以 \\ 結尾的是資料夾。下次讀取資料夾時生效
+t-949c1c12 = 只分享音樂和專輯附帶的檔案（歌詞、封面、內頁、.cue、.log）。要排除的名稱；* 與 ? 可代表任何內容，以 \ 結尾的是資料夾。下次讀取資料夾時生效
 
 # pt: Também no Windows
 # tr: 同時在 Windows 中

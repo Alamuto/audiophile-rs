@@ -4424,9 +4424,9 @@ t-000d480b = Sol
 # tr: Bu klasör zaten koleksiyonda (veya koleksiyondaki bir klasörün içinde).
 t-7ffb25c1 = Bu klasör zaten koleksiyonda (veya koleksiyondaki bir klasörün içinde).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Bu klasör olmaz: Soulseek içindeki her şeyi paylaşır, yalnızca müziği değil. Yalnızca müzik içeren bir klasör seç ya da yeni bir tane oluştur.
-t-94915948 = Bu klasör olmaz: Soulseek içindeki her şeyi paylaşır, yalnızca müziği değil. Yalnızca müzik içeren bir klasör seç ya da yeni bir tane oluştur.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Bu klasör olmaz: içinde kişisel dosyaların da var ve Soulseek içindeki bütün sesleri, kendi kayıtlarını bile paylaşır. Yalnızca müzik içeren bir klasör seç ya da yeni bir tane oluştur.
+t-e78703b4 = Bu klasör olmaz: içinde kişisel dosyaların da var ve Soulseek içindeki bütün sesleri, kendi kayıtlarını bile paylaşır. Yalnızca müzik içeren bir klasör seç ya da yeni bir tane oluştur.
 
 # pt: Grande
 # tr: Büyük
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Ağa bağlanılıyor…
 # tr: Ekolayzır
 t-cfd3613c = Ekolayzır
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Boş olsa bile koleksiyon klasörünü seçin: kendiliğinden paylaşılır ve başkaları yalnızca içindekileri görür.
-t-47dd8803 = Boş olsa bile koleksiyon klasörünü seçin: kendiliğinden paylaşılır ve başkaları yalnızca içindekileri görür.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Boş olsa bile koleksiyon klasörünü seç: kendiliğinden paylaşılır ve diğerleri yalnızca müziği ve albümlerle gelenleri görür (sözler, kapaklar, kitapçık).
+t-e307120a = Boş olsa bile koleksiyon klasörünü seç: kendiliğinden paylaşılır ve diğerleri yalnızca müziği ve albümlerle gelenleri görür (sözler, kapaklar, kitapçık).
 
 # pt: Escolher a pasta da coleção
 # tr: Koleksiyon klasörünü seç
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Hiç kimse
 # tr: Bilgisayarın saatiyle
 t-7e3129d6 = Bilgisayarın saatiyle
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Dışarıda kalan adlar; * ve ? her şeyle eşleşir, \\ ile bitiyorsa klasördür. Klasörlerin bir sonraki okunuşunda geçerli olur
-t-809ab41e = Dışarıda kalan adlar; * ve ? her şeyle eşleşir, \ ile bitiyorsa klasördür. Klasörlerin bir sonraki okunuşunda geçerli olur
-
 # pt: Notificações
 # tr: Bildirimler
 t-48b74a06 = Bildirimler
@@ -11500,6 +11496,10 @@ t-6bae180f = Bir odada adınız
 # pt: Som nos avisos
 # tr: Bildirimlerde ses
 t-0ee51557 = Bildirimlerde ses
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Yalnızca müzik ve albümle gelenler paylaşılır (sözler, kapaklar, kitapçık, .cue, .log). Dışarıda kalan adlar; * ve ? her şeyle eşleşir, \\ ile bitiyorsa klasördür. Klasörlerin bir sonraki okunuşunda geçerli olur
+t-949c1c12 = Yalnızca müzik ve albümle gelenler paylaşılır (sözler, kapaklar, kitapçık, .cue, .log). Dışarıda kalan adlar; * ve ? her şeyle eşleşir, \ ile bitiyorsa klasördür. Klasörlerin bir sonraki okunuşunda geçerli olur
 
 # pt: Também no Windows
 # tr: Windows'ta da

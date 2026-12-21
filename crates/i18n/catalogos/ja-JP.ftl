@@ -4424,9 +4424,9 @@ t-000d480b = 左
 # tr: そのフォルダーはすでにコレクションに含まれています(または含まれるフォルダーの中にあります)。
 t-7ffb25c1 = そのフォルダーはすでにコレクションに含まれています(または含まれるフォルダーの中にあります)。
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: このフォルダーは使えません。Soulseek は音楽だけでなく中のすべてを共有してしまいます。音楽だけのフォルダーを選ぶか、新しく作ってください。
-t-94915948 = このフォルダーは使えません。Soulseek は音楽だけでなく中のすべてを共有してしまいます。音楽だけのフォルダーを選ぶか、新しく作ってください。
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: このフォルダーは使えません。個人のファイルも入っていて、Soulseek は中の音声を自分の録音まですべて共有してしまいます。音楽だけのフォルダーを選ぶか、新しく作ってください。
+t-e78703b4 = このフォルダーは使えません。個人のファイルも入っていて、Soulseek は中の音声を自分の録音まですべて共有してしまいます。音楽だけのフォルダーを選ぶか、新しく作ってください。
 
 # pt: Grande
 # tr: 大
@@ -5148,9 +5148,9 @@ t-bfeeed51 = ネットワークに接続しています…
 # tr: イコライザー
 t-cfd3613c = イコライザー
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: 空でも構わないので、コレクションフォルダを選んでください。自動的に共有され、他の人はその中にあるものだけを見られます。
-t-47dd8803 = 空でも構わないので、コレクションフォルダを選んでください。自動的に共有され、他の人はその中にあるものだけを見られます。
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: 空でもかまわないので、コレクションのフォルダーを選んでください。自動で共有され、ほかの人に見えるのは音楽とアルバムの付属ファイル（歌詞、ジャケット、ブックレット）だけです。
+t-e307120a = 空でもかまわないので、コレクションのフォルダーを選んでください。自動で共有され、ほかの人に見えるのは音楽とアルバムの付属ファイル（歌詞、ジャケット、ブックレット）だけです。
 
 # pt: Escolher a pasta da coleção
 # tr: コレクションのフォルダーを選択
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = 誰も許可しない
 # tr: コンピューターの時刻
 t-7e3129d6 = コンピューターの時刻
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: 除外する名前。*と?は任意の文字に一致し、\\で終わるものはフォルダーです。次回のフォルダー読み取りから有効です
-t-809ab41e = 除外する名前。*と?は任意の文字に一致し、\で終わるものはフォルダーです。次回のフォルダー読み取りから有効です
-
 # pt: Notificações
 # tr: 通知
 t-48b74a06 = 通知
@@ -11500,6 +11496,10 @@ t-6bae180f = ルーム内のあなたの名前
 # pt: Som nos avisos
 # tr: 通知音
 t-0ee51557 = 通知音
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: 共有されるのは音楽とアルバムの付属ファイル（歌詞、ジャケット、ブックレット、.cue、.log）だけです。除外する名前。*と?は任意の文字に一致し、\\で終わるものはフォルダーです。次回のフォルダー読み取りから有効です
+t-949c1c12 = 共有されるのは音楽とアルバムの付属ファイル（歌詞、ジャケット、ブックレット、.cue、.log）だけです。除外する名前。*と?は任意の文字に一致し、\で終わるものはフォルダーです。次回のフォルダー読み取りから有効です
 
 # pt: Também no Windows
 # tr: Windowsでも

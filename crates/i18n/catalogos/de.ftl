@@ -4424,9 +4424,9 @@ t-000d480b = Links
 # tr: Dieser Ordner ist bereits in der Sammlung (oder in einem, der es ist).
 t-7ffb25c1 = Dieser Ordner ist bereits in der Sammlung (oder in einem, der es ist).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Dieser Ordner geht nicht: Soulseek würde alles darin teilen, nicht nur die Musik. Wähle einen Ordner nur mit Musik oder erstelle einen neuen.
-t-94915948 = Dieser Ordner geht nicht: Soulseek würde alles darin teilen, nicht nur die Musik. Wähle einen Ordner nur mit Musik oder erstelle einen neuen.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Dieser Ordner geht nicht: Er enthält auch deine persönlichen Dateien, und Soulseek würde alle Audiodateien darin teilen, sogar deine eigenen Aufnahmen. Wähle einen Ordner nur mit Musik oder erstelle einen neuen.
+t-e78703b4 = Dieser Ordner geht nicht: Er enthält auch deine persönlichen Dateien, und Soulseek würde alle Audiodateien darin teilen, sogar deine eigenen Aufnahmen. Wähle einen Ordner nur mit Musik oder erstelle einen neuen.
 
 # pt: Grande
 # tr: Groß
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Verbindung zum Netz…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Wähle den Sammlungsordner, auch wenn er leer ist: Er wird automatisch geteilt, und andere sehen nur, was darin liegt.
-t-47dd8803 = Wähle den Sammlungsordner, auch wenn er leer ist: Er wird automatisch geteilt, und andere sehen nur, was darin liegt.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Wähle den Sammlungsordner, auch wenn er leer ist: Er wird von selbst geteilt, und andere sehen nur die Musik und was zu den Alben gehört (Songtexte, Cover, Booklet).
+t-e307120a = Wähle den Sammlungsordner, auch wenn er leer ist: Er wird von selbst geteilt, und andere sehen nur die Musik und was zu den Alben gehört (Songtexte, Cover, Booklet).
 
 # pt: Escolher a pasta da coleção
 # tr: Sammlungsordner auswählen
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Niemand
 # tr: In der Zeit des Computers
 t-7e3129d6 = In der Zeit des Computers
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Namen, die ausgelassen werden; * und ? passen auf alles, mit \\ am Ende ist es ein Ordner. Gilt beim nächsten Einlesen der Ordner
-t-809ab41e = Namen, die ausgelassen werden; * und ? passen auf alles, mit \ am Ende ist es ein Ordner. Gilt beim nächsten Einlesen der Ordner
-
 # pt: Notificações
 # tr: Benachrichtigungen
 t-48b74a06 = Benachrichtigungen
@@ -11500,6 +11496,10 @@ t-6bae180f = Dein Name in einem Raum
 # pt: Som nos avisos
 # tr: Ton bei Benachrichtigungen
 t-0ee51557 = Ton bei Benachrichtigungen
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Geteilt werden nur Musik und was zum Album gehört (Songtexte, Cover, Booklet, .cue, .log). Namen, die ausgelassen werden; * und ? passen auf alles, mit \\ am Ende ist es ein Ordner. Gilt beim nächsten Einlesen der Ordner
+t-949c1c12 = Geteilt werden nur Musik und was zum Album gehört (Songtexte, Cover, Booklet, .cue, .log). Namen, die ausgelassen werden; * und ? passen auf alles, mit \ am Ende ist es ein Ordner. Gilt beim nächsten Einlesen der Ordner
 
 # pt: Também no Windows
 # tr: Auch in Windows

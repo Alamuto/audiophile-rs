@@ -4424,9 +4424,9 @@ t-000d480b = Izquierda
 # tr: Esa carpeta ya está en la colección (o dentro de una que lo está).
 t-7ffb25c1 = Esa carpeta ya está en la colección (o dentro de una que lo está).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Esta carpeta no sirve: Soulseek compartiría todo lo que hay en ella, no solo la música. Elige una carpeta solo de música, o crea una nueva.
-t-94915948 = Esta carpeta no sirve: Soulseek compartiría todo lo que hay en ella, no solo la música. Elige una carpeta solo de música, o crea una nueva.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Esta carpeta no sirve: también guarda tus cosas, y Soulseek compartiría todo el audio que haya en ella, incluso tus grabaciones. Elige una carpeta solo de música, o crea una nueva.
+t-e78703b4 = Esta carpeta no sirve: también guarda tus cosas, y Soulseek compartiría todo el audio que haya en ella, incluso tus grabaciones. Elige una carpeta solo de música, o crea una nueva.
 
 # pt: Grande
 # tr: Large
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Entrando a la red…
 # tr: Ecualizador
 t-cfd3613c = Ecualizador
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Elige la carpeta de la colección, aunque esté vacía: se comparte sola, y los demás solo ven lo que hay dentro.
-t-47dd8803 = Elige la carpeta de la colección, aunque esté vacía: se comparte sola, y los demás solo ven lo que hay dentro.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Elige la carpeta de la colección, aunque esté vacía: se comparte sola, y los demás solo ven la música y lo que acompaña a los discos (letras, portadas, libreto).
+t-e307120a = Elige la carpeta de la colección, aunque esté vacía: se comparte sola, y los demás solo ven la música y lo que acompaña a los discos (letras, portadas, libreto).
 
 # pt: Escolher a pasta da coleção
 # tr: Elegir la carpeta de la colección
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Nadie
 # tr: En la hora del equipo
 t-7e3129d6 = En la hora del equipo
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \\ es carpeta. Se aplica en la próxima lectura de las carpetas
-t-809ab41e = Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \ es carpeta. Se aplica en la próxima lectura de las carpetas
-
 # pt: Notificações
 # tr: Notificaciones
 t-48b74a06 = Notificaciones
@@ -11500,6 +11496,10 @@ t-6bae180f = Tu nombre en una sala
 # pt: Som nos avisos
 # tr: Sonido en los avisos
 t-0ee51557 = Sonido en los avisos
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Solo se comparte la música y lo que acompaña al disco (letras, portadas, libreto, .cue, .log). Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \\ es carpeta. Se aplica en la próxima lectura de las carpetas
+t-949c1c12 = Solo se comparte la música y lo que acompaña al disco (letras, portadas, libreto, .cue, .log). Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \ es carpeta. Se aplica en la próxima lectura de las carpetas
 
 # pt: Também no Windows
 # tr: También en Windows

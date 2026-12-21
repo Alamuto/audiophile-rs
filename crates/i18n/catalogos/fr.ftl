@@ -4424,9 +4424,9 @@ t-000d480b = Gauche
 # tr: Ce dossier est déjà dans la collection (ou dans un dossier qui l'est).
 t-7ffb25c1 = Ce dossier est déjà dans la collection (ou dans un dossier qui l'est).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Ce dossier ne convient pas : Soulseek partagerait tout ce qu'il contient, pas seulement la musique. Choisis un dossier réservé à la musique, ou crées-en un nouveau.
-t-94915948 = Ce dossier ne convient pas : Soulseek partagerait tout ce qu'il contient, pas seulement la musique. Choisis un dossier réservé à la musique, ou crées-en un nouveau.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Ce dossier ne convient pas : il contient aussi tes affaires, et Soulseek partagerait tout l'audio qui s'y trouve, même tes enregistrements. Choisis un dossier réservé à la musique, ou crées-en un nouveau.
+t-e78703b4 = Ce dossier ne convient pas : il contient aussi tes affaires, et Soulseek partagerait tout l'audio qui s'y trouve, même tes enregistrements. Choisis un dossier réservé à la musique, ou crées-en un nouveau.
 
 # pt: Grande
 # tr: Grand
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Connexion au réseau…
 # tr: Égaliseur
 t-cfd3613c = Égaliseur
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Choisissez le dossier de la collection, même vide : il est partagé automatiquement, et les autres ne voient que ce qu'il contient.
-t-47dd8803 = Choisissez le dossier de la collection, même vide : il est partagé automatiquement, et les autres ne voient que ce qu'il contient.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Choisis le dossier de la collection, même vide : il est partagé tout seul, et les autres ne voient que la musique et ce qui accompagne les albums (paroles, pochettes, livret).
+t-e307120a = Choisis le dossier de la collection, même vide : il est partagé tout seul, et les autres ne voient que la musique et ce qui accompagne les albums (paroles, pochettes, livret).
 
 # pt: Escolher a pasta da coleção
 # tr: Choisir le dossier de la collection
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Personne
 # tr: À l'heure de l'ordinateur
 t-7e3129d6 = À l'heure de l'ordinateur
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Noms exclus ; * et ? correspondent à n'importe quoi, se terminer par \\ désigne un dossier. S'applique à la prochaine lecture des dossiers
-t-809ab41e = Noms exclus ; * et ? correspondent à n'importe quoi, se terminer par \ désigne un dossier. S'applique à la prochaine lecture des dossiers
-
 # pt: Notificações
 # tr: Notifications
 t-48b74a06 = Notifications
@@ -11500,6 +11496,10 @@ t-6bae180f = Votre nom dans un salon
 # pt: Som nos avisos
 # tr: Son des notifications
 t-0ee51557 = Son des notifications
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Seuls la musique et ce qui accompagne l'album sont partagés (paroles, pochettes, livret, .cue, .log). Noms exclus ; * et ? correspondent à n'importe quoi, se terminer par \\ désigne un dossier. S'applique à la prochaine lecture des dossiers
+t-949c1c12 = Seuls la musique et ce qui accompagne l'album sont partagés (paroles, pochettes, livret, .cue, .log). Noms exclus ; * et ? correspondent à n'importe quoi, se terminer par \ désigne un dossier. S'applique à la prochaine lecture des dossiers
 
 # pt: Também no Windows
 # tr: Aussi dans Windows

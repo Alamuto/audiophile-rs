@@ -11,11 +11,7 @@ use lofty::tag::Tag;
 use crate::agrupar::juntar_nomes_com_barra;
 use crate::delimitado::para_delimitado;
 
-/// Extensões que a biblioteca lê: as do Dopamine (mp3, mp4, flac, ogg, m4a, opus, wav) e mais as
-/// que o lofty também entende.
-pub const EXTENSOES: &[&str] = &[
-    "flac", "mp3", "m4a", "mp4", "m4b", "aac", "ogg", "oga", "opus", "wav", "aif", "aiff", "wv", "ape", "mpc", "spx",
-];
+pub use core_model::arquivos::AUDIO_DA_BIBLIOTECA as EXTENSOES;
 
 pub fn e_audio(caminho: &Path) -> bool {
     caminho

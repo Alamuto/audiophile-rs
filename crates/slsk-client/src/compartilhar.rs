@@ -8,6 +8,7 @@ use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::UNIX_EPOCH;
 
+use core_model::arquivos;
 use regex::{Regex, RegexBuilder};
 use slsk_net::proto::pares::{FolderContentsResponse, SharedFileListResponse};
 use slsk_net::proto::tipos::{Arquivo, Pasta as PastaProto, atributo};
@@ -229,19 +230,11 @@ fn gravar_cache(p: &Path, arquivos: &[Entrada], tempos: &HashMap<PathBuf, u128>)
 
 // ---------- atributos de áudio ----------
 
-const EXTENSOES_AUDIO: &[&str] = &[
-    "mp3", "flac", "ogg", "oga", "opus", "m4a", "m4b", "mp4", "aac", "wav", "aif", "aiff", "aifc", "ape", "wv", "mpc",
-    "spx",
-];
-
 /// Atributos como o Nicotine+ manda: sem perda (tem profundidade) → duração, taxa e bits; com perda
 /// → kbps, duração e VBR.
 pub fn atributos(caminho: &Path, tamanho: u64) -> Vec<(u32, u32)> {
-    let ext = caminho
-        .extension()
-        .map(|e| e.to_string_lossy().to_ascii_lowercase())
-        .unwrap_or_default();
-    if tamanho <= 128 || !EXTENSOES_AUDIO.contains(&ext.as_str()) {
+    let ext = arquivos::extensao(caminho);
+    if tamanho <= 128 || !arquivos::AUDIO_DA_BIBLIOTECA.contains(&ext.as_str()) {
         return Vec::new();
     }
     let opcoes = lofty::config::ParseOptions::new()
@@ -321,12 +314,55 @@ fn mp3_vbr(caminho: &Path) -> bool {
 #[cfg(windows)]
 fn escondido(m: &std::fs::Metadata) -> bool {
     use std::os::windows::fs::MetadataExt;
-    m.file_attributes() & 0x2 != 0
+    // oculto, de sistema ou temporário
+    m.file_attributes() & (0x2 | 0x4 | 0x100) != 0
 }
 
 #[cfg(not(windows))]
 fn escondido(_: &std::fs::Metadata) -> bool {
     false
+}
+
+/// Nome que nunca sai daqui: oculto (`.nome`, mas não um disco chamado `...And Justice`), pastas de trabalho da
+/// esteira e downloads pela metade.
+fn nome_de_fora(nome: &str) -> bool {
+    let oculto = nome.starts_with('.') && !nome.starts_with("..");
+    let incompleto = nome
+        .strip_prefix(crate::download::PREFIXO_INCOMPLETO)
+        .is_some_and(|r| r.len() > 32 && r.bytes().take(32).all(|b| b.is_ascii_hexdigit()));
+    oculto || incompleto || arquivos::pasta_de_trabalho(nome)
+}
+
+fn audio_que_sai(nome: &str) -> bool {
+    let p = Path::new(nome);
+    arquivos::e_audio(p) && !nome_de_fora(nome) && !arquivos::parcial_ou_lixo(p)
+}
+
+/// De quem é a pasta, para saber se os acompanhantes (letras, capas, encarte...) saem com a música.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Lugar {
+    /// a pasta escolhida: nunca é um disco, mesmo com música solta nela
+    Raiz,
+    /// dentro de uma pasta que não é disco
+    Fora,
+    /// dentro de um disco: `Scans` e `CD1` são dele, outra pasta não
+    NoDisco,
+    /// dentro de `Scans` e afins de um disco
+    NoAnexo,
+}
+
+/// A pasta tem música direto nela, ou é um álbum de vários discos (`CD1`, `CD2`...).
+fn e_disco(entradas: &[std::fs::DirEntry]) -> bool {
+    let nome = |e: &std::fs::DirEntry| e.file_name().to_string_lossy().into_owned();
+    let audio = |e: &std::fs::DirEntry| {
+        audio_que_sai(&nome(e)) && std::fs::metadata(e.path()).is_ok_and(|m| m.is_file() && !escondido(&m))
+    };
+    entradas.iter().any(audio)
+        || entradas.iter().any(|e| {
+            arquivos::pasta_de_disco(&nome(e))
+                && std::fs::metadata(e.path()).is_ok_and(|m| m.is_dir() && !escondido(&m))
+                && std::fs::read_dir(e.path()).is_ok_and(|d| d.filter_map(Result::ok).any(|e| audio(&e)))
+        })
 }
 
 fn mtime(m: &std::fs::Metadata) -> u128 {
@@ -336,7 +372,9 @@ fn mtime(m: &std::fs::Metadata) -> u128 {
         .map_or(0, |d| d.as_nanos())
 }
 
-/// Varre tudo (bloqueia: rode fora do runtime).
+/// Varre tudo (bloqueia: rode fora do runtime). Só entram no índice as músicas e, nas pastas de disco, o que
+/// as acompanha ([`arquivos::ACOMPANHANTES`]). Busca, navegação e envio leem só o índice: o que fica de fora
+/// não aparece nem pode ser pedido. Os filtros da pessoa tiram mais, nunca põem de volta.
 pub fn escanear(v: &Varredura) -> Indice {
     let (filtro_arquivo, filtro_pasta) = filtros(&v.filtros);
     let cache = v.cache.as_deref().map(ler_cache).unwrap_or_default();
@@ -358,8 +396,8 @@ pub fn escanear(v: &Varredura) -> Indice {
                 n += 1;
                 nome = format!("{base}{n}");
             }
-            let mut pilha: Vec<(PathBuf, String)> = vec![(p.caminho.clone(), nome)];
-            while let Some((real, virtual_)) = pilha.pop() {
+            let mut pilha: Vec<(PathBuf, String, Lugar)> = vec![(p.caminho.clone(), nome, Lugar::Raiz)];
+            while let Some((real, virtual_, lugar)) = pilha.pop() {
                 if ix.por_pasta.contains_key(&virtual_) {
                     continue;
                 }
@@ -376,13 +414,17 @@ pub fn escanear(v: &Varredura) -> Indice {
                         continue;
                     }
                 };
+                // o índice da pasta só nasce com o primeiro arquivo: o nome de uma pasta de documentos também não sai
                 let id_pasta = ix.pastas.len() as u32;
-                ix.pastas.push(PastaIndice {
+                let nova = PastaIndice {
                     virtual_: virtual_.clone(),
                     nivel: Some(*nivel),
                     arquivos: Vec::new(),
-                });
-                ix.por_pasta.insert(virtual_.clone(), id_pasta);
+                };
+                if lugar == Lugar::Raiz {
+                    ix.pastas.push(nova.clone());
+                    ix.por_pasta.insert(virtual_.clone(), id_pasta);
+                }
                 let palavras_pasta: Vec<String> = sem_pontuacao(&virtual_.to_lowercase())
                     .split_whitespace()
                     .map(str::to_owned)
@@ -390,6 +432,19 @@ pub fn escanear(v: &Varredura) -> Indice {
                 let mut filhos = Vec::new();
                 let mut lista: Vec<_> = entradas.filter_map(Result::ok).collect();
                 lista.sort_by_key(std::fs::DirEntry::file_name);
+                let nome_pasta = real.file_name().map(|n| n.to_string_lossy().into_owned());
+                let nome_pasta = nome_pasta.unwrap_or_default();
+                let anexo = lugar == Lugar::NoAnexo
+                    || lugar == Lugar::NoDisco
+                        && (arquivos::pasta_de_anexos(&nome_pasta) || arquivos::pasta_de_disco(&nome_pasta));
+                let disco = lugar != Lugar::Raiz && e_disco(&lista);
+                let dentro = if disco {
+                    Lugar::NoDisco
+                } else if anexo {
+                    Lugar::NoAnexo
+                } else {
+                    Lugar::Fora
+                };
                 for e in lista {
                     let caminho = e.path();
                     let Ok(meta) = std::fs::metadata(&caminho) else {
@@ -399,11 +454,18 @@ pub fn escanear(v: &Varredura) -> Indice {
                         continue;
                     }
                     let nome_arq = e.file_name().to_string_lossy().replace('\\', "@@BACKSLASH@@");
-                    if meta.is_dir() {
-                        filhos.push((caminho, format!("{virtual_}\\{nome_arq}")));
+                    if nome_de_fora(&nome_arq) {
                         continue;
                     }
-                    if !meta.is_file() || !vistos_reais.insert(caminho.clone()) {
+                    if meta.is_dir() {
+                        filhos.push((caminho, format!("{virtual_}\\{nome_arq}"), dentro));
+                        continue;
+                    }
+                    let sai = audio_que_sai(&nome_arq)
+                        || (disco || anexo)
+                            && arquivos::e_acompanhante(&caminho)
+                            && !arquivos::parcial_ou_lixo(Path::new(&nome_arq));
+                    if !sai || !meta.is_file() || !vistos_reais.insert(caminho.clone()) {
                         continue;
                     }
                     let virtual_arq = format!("{virtual_}\\{nome_arq}");
@@ -433,6 +495,10 @@ pub fn escanear(v: &Varredura) -> Indice {
                     }
                     ix.minusculas.insert(virtual_arq.to_lowercase(), id);
                     ix.exato.insert(virtual_arq.clone(), id);
+                    if ix.pastas.len() as u32 == id_pasta {
+                        ix.pastas.push(nova.clone());
+                        ix.por_pasta.insert(virtual_.clone(), id_pasta);
+                    }
                     ix.pastas[id_pasta as usize].arquivos.push(id);
                     ix.arquivos.push(Entrada {
                         virtual_: virtual_arq,
@@ -762,6 +828,137 @@ mod testes {
         // o cache foi gravado e é relido
         let c = ler_cache(&raiz.join("cache.txt"));
         assert_eq!(c.len(), 4);
+        let _ = std::fs::remove_dir_all(raiz);
+    }
+
+    #[test]
+    fn so_musica_e_o_que_acompanha_o_disco() {
+        let raiz = std::env::temp_dir().join(format!("slsk-comp-{}", fastrand::u64(..)));
+        let saem = [
+            "solta.mp3",
+            "A/Disco/01.flac",
+            "A/Disco/01.lrc",
+            "A/Disco/Encarte.PDF",
+            "A/Disco/cover.jpg",
+            "A/Disco/disco.cue",
+            "A/Disco/disco.log",
+            "A/Disco/disco.nfo",
+            "A/Disco/leia.txt",
+            "A/Disco/lista.m3u8",
+            "A/Disco/Scans/600dpi/p1.png",
+            "A/Disco/Scans/frente.webp",
+            "B/Duplo/CD1/01.wma",
+            "B/Duplo/CD1/01.lrc",
+            "B/Duplo/CD2/01.flac",
+            "B/Duplo/Artwork/verso.jpeg",
+            "B/Duplo/folder.jpg",
+        ];
+        let ficam = [
+            // a música solta na raiz não libera o resto da raiz
+            "contrato.pdf",
+            "foto.jpg",
+            "solta.lrc",
+            "Scans/identidade.jpg",
+            "CD1/notas.txt",
+            // pasta sem música, ou que só tem discos dentro
+            "Documentos/senha.txt",
+            "A/diario.txt",
+            // dentro do disco, mas noutra pasta
+            "A/Disco/Trabalho/recibo.pdf",
+            // outras extensões, ocultos, parciais e pastas de trabalho
+            "A/Disco/instalar.exe",
+            "A/Disco/tudo.zip",
+            "A/Disco/carta.docx",
+            "A/Disco/sem_extensao",
+            "A/Disco/02.flac.tmp",
+            "A/Disco/02.part.flac",
+            "A/Disco/._01.flac",
+            "A/Disco/.oculto.jpg",
+            "A/Disco/INCOMPLETE0123456789abcdef0123456789abcdef03.flac",
+            ".importando-x/01.flac",
+            "_quarentena/D/01.flac",
+            "_lixeira/D/cover.jpg",
+        ];
+        for a in saem.iter().chain(&ficam) {
+            let p = raiz.join(a);
+            std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+            std::fs::write(p, b"x").unwrap();
+        }
+        // sem os filtros da pessoa: a regra vale sozinha
+        let mut v = Varredura {
+            grupos: vec![(
+                Nivel::Publico,
+                vec![Pasta {
+                    nome: "M".into(),
+                    caminho: raiz.clone(),
+                }],
+            )],
+            ..Varredura::default()
+        };
+        let ix = escanear(&v);
+        let mut nomes: Vec<String> = ix.arquivos.iter().map(|e| e.virtual_[2..].replace('\\', "/")).collect();
+        nomes.sort();
+        let mut quer: Vec<String> = saem.iter().map(|s| (*s).to_owned()).collect();
+        quer.sort();
+        assert_eq!(nomes, quer);
+        let publico = Permissao::Publico;
+        for a in ficam {
+            let virtual_ = format!("M\\{}", a.replace('/', "\\"));
+            assert!(ix.arquivo(&virtual_, &publico).is_none(), "{a}");
+            assert!(ix.arquivo(&virtual_.to_uppercase(), &publico).is_none(), "{a}");
+        }
+        for termo in ["contrato", "senha", "recibo", "identidade", "docx", "documentos"] {
+            assert!(
+                ix.responder(termo, 100, &publico, Revelar::default(), &[]).0.is_empty(),
+                "{termo}"
+            );
+        }
+        assert_eq!(ix.responder("encarte", 9, &publico, Revelar::default(), &[]).0.len(), 1);
+        // nem o nome da pasta de documentos aparece ao navegar
+        let l = ix.lista(&publico, Revelar::default());
+        assert!(
+            !l.pastas
+                .iter()
+                .any(|p| p.caminho.contains("Documentos") || p.caminho.contains("Trabalho"))
+        );
+        assert!(
+            ix.conteudo(1, "M\\Documentos", &publico, Revelar::default())
+                .pastas
+                .is_empty()
+        );
+        // os filtros da pessoa ainda tiram mais
+        v.filtros = vec!["*.log".into(), "Scans\\".into()];
+        assert_eq!(escanear(&v).arquivos.len(), saem.len() - 3);
+        let _ = std::fs::remove_dir_all(raiz);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn ocultos_e_de_sistema_ficam() {
+        let raiz = std::env::temp_dir().join(format!("slsk-comp-{}", fastrand::u64(..)));
+        std::fs::create_dir_all(raiz.join("D")).unwrap();
+        for n in ["01.flac", "02.flac", "AlbumArt.jpg"] {
+            std::fs::write(raiz.join("D").join(n), b"x").unwrap();
+        }
+        for (n, a) in [("02.flac", "+h"), ("AlbumArt.jpg", "+s")] {
+            let ok = std::process::Command::new("attrib")
+                .arg(a)
+                .arg(raiz.join("D").join(n))
+                .status();
+            assert!(ok.unwrap().success());
+        }
+        let v = Varredura {
+            grupos: vec![(
+                Nivel::Publico,
+                vec![Pasta {
+                    nome: "M".into(),
+                    caminho: raiz.clone(),
+                }],
+            )],
+            ..Varredura::default()
+        };
+        let nomes: Vec<String> = escanear(&v).arquivos.into_iter().map(|e| e.virtual_).collect();
+        assert_eq!(nomes, ["M\\D\\01.flac"]);
         let _ = std::fs::remove_dir_all(raiz);
     }
 

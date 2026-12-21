@@ -4424,9 +4424,9 @@ t-000d480b = Vänster
 # tr: Den mappen finns redan i samlingen (eller i en som finns).
 t-7ffb25c1 = Den mappen finns redan i samlingen (eller i en som finns).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Den här mappen duger inte: Soulseek skulle dela allt som finns i den, inte bara musiken. Välj en mapp med enbart musik, eller skapa en ny.
-t-94915948 = Den här mappen duger inte: Soulseek skulle dela allt som finns i den, inte bara musiken. Välj en mapp med enbart musik, eller skapa en ny.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Den här mappen duger inte: den innehåller även dina egna saker, och Soulseek skulle dela allt ljud i den, till och med dina inspelningar. Välj en mapp med enbart musik, eller skapa en ny.
+t-e78703b4 = Den här mappen duger inte: den innehåller även dina egna saker, och Soulseek skulle dela allt ljud i den, till och med dina inspelningar. Välj en mapp med enbart musik, eller skapa en ny.
 
 # pt: Grande
 # tr: Stor
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Ansluter till nätverket…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Välj samlingsmappen, även om den är tom: den delas automatiskt, och andra ser bara det som finns i den.
-t-47dd8803 = Välj samlingsmappen, även om den är tom: den delas automatiskt, och andra ser bara det som finns i den.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Välj samlingens mapp, även om den är tom: den delas av sig själv, och andra ser bara musiken och det som hör till albumen (låttexter, omslag, häfte).
+t-e307120a = Välj samlingens mapp, även om den är tom: den delas av sig själv, och andra ser bara musiken och det som hör till albumen (låttexter, omslag, häfte).
 
 # pt: Escolher a pasta da coleção
 # tr: Välj samlingens mapp
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Ingen
 # tr: I datorns tid
 t-7e3129d6 = I datorns tid
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \\ betyder mapp. Gäller vid nästa läsning av mapparna
-t-809ab41e = Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \ betyder mapp. Gäller vid nästa läsning av mapparna
-
 # pt: Notificações
 # tr: Aviseringar
 t-48b74a06 = Aviseringar
@@ -11500,6 +11496,10 @@ t-6bae180f = Ditt namn i ett rum
 # pt: Som nos avisos
 # tr: Ljud vid aviseringar
 t-0ee51557 = Ljud vid aviseringar
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Bara musik och det som hör till albumet delas (låttexter, omslag, häfte, .cue, .log). Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \\ betyder mapp. Gäller vid nästa läsning av mapparna
+t-949c1c12 = Bara musik och det som hör till albumet delas (låttexter, omslag, häfte, .cue, .log). Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \ betyder mapp. Gäller vid nästa läsning av mapparna
 
 # pt: Também no Windows
 # tr: Även i Windows

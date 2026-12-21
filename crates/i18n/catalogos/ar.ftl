@@ -4424,9 +4424,9 @@ t-000d480b = يسار
 # tr: هذا المجلد موجود بالفعل في المجموعة (أو داخل مجلد موجود فيها).
 t-7ffb25c1 = هذا المجلد موجود بالفعل في المجموعة (أو داخل مجلد موجود فيها).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: هذا المجلد لا يصلح: سيشارك Soulseek كل ما فيه، وليس الموسيقى فقط. اختر مجلدًا للموسيقى فقط، أو أنشئ مجلدًا جديدًا.
-t-94915948 = هذا المجلد لا يصلح: سيشارك Soulseek كل ما فيه، وليس الموسيقى فقط. اختر مجلدًا للموسيقى فقط، أو أنشئ مجلدًا جديدًا.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: هذا المجلد لا يصلح: فيه أيضًا ملفاتك الشخصية، وسيشارك Soulseek كل ملف صوتي فيه، حتى تسجيلاتك. اختر مجلدًا للموسيقى فقط، أو أنشئ مجلدًا جديدًا.
+t-e78703b4 = هذا المجلد لا يصلح: فيه أيضًا ملفاتك الشخصية، وسيشارك Soulseek كل ملف صوتي فيه، حتى تسجيلاتك. اختر مجلدًا للموسيقى فقط، أو أنشئ مجلدًا جديدًا.
 
 # pt: Grande
 # tr: كبير
@@ -5148,9 +5148,9 @@ t-bfeeed51 = جارٍ الدخول إلى الشبكة…
 # tr: المعادل الصوتي
 t-cfd3613c = المعادل الصوتي
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: اختر مجلد المجموعة حتى وإن كان فارغًا: يُشارَك تلقائيًا، ويرى الآخرون فقط ما يوجد داخله.
-t-47dd8803 = اختر مجلد المجموعة حتى وإن كان فارغًا: يُشارَك تلقائيًا، ويرى الآخرون فقط ما يوجد داخله.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: اختر مجلد المجموعة، حتى لو كان فارغًا: تتم مشاركته تلقائيًا، ولا يرى الآخرون سوى الموسيقى وما يرافق الألبومات (الكلمات والأغلفة والكتيّب).
+t-e307120a = اختر مجلد المجموعة، حتى لو كان فارغًا: تتم مشاركته تلقائيًا، ولا يرى الآخرون سوى الموسيقى وما يرافق الألبومات (الكلمات والأغلفة والكتيّب).
 
 # pt: Escolher a pasta da coleção
 # tr: اختيار مجلد المجموعة
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = لا أحد
 # tr: بتوقيت الكمبيوتر
 t-7e3129d6 = بتوقيت الكمبيوتر
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: أسماء تُستبعد؛ * و? تطابقان أي شيء، والانتهاء بـ \\ يعني مجلدًا. يسري عند قراءة المجلدات التالية
-t-809ab41e = أسماء تُستبعد؛ * و? تطابقان أي شيء، والانتهاء بـ \ يعني مجلدًا. يسري عند قراءة المجلدات التالية
-
 # pt: Notificações
 # tr: التنبيهات
 t-48b74a06 = التنبيهات
@@ -11500,6 +11496,10 @@ t-6bae180f = اسمك في غرفة
 # pt: Som nos avisos
 # tr: صوت التنبيهات
 t-0ee51557 = صوت التنبيهات
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: لا يُشارَك سوى الموسيقى وما يرافق الألبوم (الكلمات والأغلفة والكتيّب و‎.cue و‎.log). أسماء تُستبعد؛ * و? تطابقان أي شيء، والانتهاء بـ \\ يعني مجلدًا. يسري عند قراءة المجلدات التالية
+t-949c1c12 = لا يُشارَك سوى الموسيقى وما يرافق الألبوم (الكلمات والأغلفة والكتيّب و‎.cue و‎.log). أسماء تُستبعد؛ * و? تطابقان أي شيء، والانتهاء بـ \ يعني مجلدًا. يسري عند قراءة المجلدات التالية
 
 # pt: Também no Windows
 # tr: في Windows أيضًا

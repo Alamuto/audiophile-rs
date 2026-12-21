@@ -3,6 +3,8 @@
 //! A interface do computador e o celular falam com o motor **só** por [`Command`] e [`Event`]
 //! (plano, seção 6.1). Assim, tudo que o computador faz o celular pode pedir, com permissão.
 
+pub mod arquivos;
+
 use std::fmt;
 
 /// Identificador estável de um aparelho pareado (chave pública do iroh, em texto).

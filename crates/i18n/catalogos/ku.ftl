@@ -4424,9 +4424,9 @@ t-000d480b = Çep
 # tr: Ev peldank berê di koleksiyonê de ye (an di nav yekê de ye).
 t-7ffb25c1 = Ev peldank berê di koleksiyonê de ye (an di nav yekê de ye).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Ev peldank naxebite: Soulseek dê her tiştê tê de parve bike, ne tenê muzîkê. Peldankek tenê ji bo muzîkê hilbijêre, an yekê nû çêke.
-t-94915948 = Ev peldank naxebite: Soulseek dê her tiştê tê de parve bike, ne tenê muzîkê. Peldankek tenê ji bo muzîkê hilbijêre, an yekê nû çêke.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Ev peldank nabe: tiştên te yên şexsî jî tê de ne, û Soulseek dê her dengê tê de parve bike, heta tomarên te jî. Peldankek tenê ji bo muzîkê hilbijêre, an yekê nû çêke.
+t-e78703b4 = Ev peldank nabe: tiştên te yên şexsî jî tê de ne, û Soulseek dê her dengê tê de parve bike, heta tomarên te jî. Peldankek tenê ji bo muzîkê hilbijêre, an yekê nû çêke.
 
 # pt: Grande
 # tr: Mezin
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Ketina torê…
 # tr: Ekolayzer
 t-cfd3613c = Ekolayzer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Klasora berhevokê hilbijêre, heke vala be jî: ew bi xwe tê parvekirin, û yên din tenê yên ku tê de ne dibînin.
-t-47dd8803 = Klasora berhevokê hilbijêre, heke vala be jî: ew bi xwe tê parvekirin, û yên din tenê yên ku tê de ne dibînin.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Peldanka koleksiyonê hilbijêre, vala be jî: ew bi xwe tê parvekirin, û yên din tenê muzîkê û tiştên bi albûman re dibînin (gotin, berg, pirtûkçe).
+t-e307120a = Peldanka koleksiyonê hilbijêre, vala be jî: ew bi xwe tê parvekirin, û yên din tenê muzîkê û tiştên bi albûman re dibînin (gotin, berg, pirtûkçe).
 
 # pt: Escolher a pasta da coleção
 # tr: Peldanka koleksiyonê hilbijêre
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Kes
 # tr: Di demê komputerê de
 t-7e3129d6 = Di demê komputerê de
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Navên ku derdikevin; * û ? her tiştî dişopînin, bi \\ biqede peldank e. Di xwendina peldankan a pêş de dikeve kar
-t-809ab41e = Navên ku derdikevin; * û ? her tiştî dişopînin, bi \ biqede peldank e. Di xwendina peldankan a pêş de dikeve kar
-
 # pt: Notificações
 # tr: Agahdarî
 t-48b74a06 = Agahdarî
@@ -11500,6 +11496,10 @@ t-6bae180f = Navê te di odeyekê de
 # pt: Som nos avisos
 # tr: Deng li ser agahdariyan
 t-0ee51557 = Deng li ser agahdariyan
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Tenê muzîk û tiştên bi albûmê re tên parvekirin (gotin, berg, pirtûkçe, .cue, .log). Navên ku derdikevin; * û ? her tiştî dişopînin, bi \\ biqede peldank e. Di xwendina peldankan a pêş de dikeve kar
+t-949c1c12 = Tenê muzîk û tiştên bi albûmê re tên parvekirin (gotin, berg, pirtûkçe, .cue, .log). Navên ku derdikevin; * û ? her tiştî dişopînin, bi \ biqede peldank e. Di xwendina peldankan a pêş de dikeve kar
 
 # pt: Também no Windows
 # tr: Di Windows de jî

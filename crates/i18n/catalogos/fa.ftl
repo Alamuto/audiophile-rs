@@ -4424,9 +4424,9 @@ t-000d480b = چپ
 # tr: این پوشه از قبل در مجموعه است (یا داخل پوشه‌ای که هست).
 t-7ffb25c1 = این پوشه از قبل در مجموعه است (یا داخل پوشه‌ای که هست).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: این پوشه کار نمی‌کند: Soulseek همهٔ چیزِ داخلش را به اشتراک می‌گذارد، نه فقط موسیقی را. یک پوشهٔ فقط موسیقی انتخاب کن یا یک پوشهٔ جدید بساز.
-t-94915948 = این پوشه کار نمی‌کند: Soulseek همهٔ چیزِ داخلش را به اشتراک می‌گذارد، نه فقط موسیقی را. یک پوشهٔ فقط موسیقی انتخاب کن یا یک پوشهٔ جدید بساز.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: این پوشه مناسب نیست: چیزهای شخصی‌ات هم در آن است و Soulseek هر فایل صوتی داخلش، حتی ضبط‌های خودت را هم به اشتراک می‌گذارد. یک پوشهٔ فقط موسیقی انتخاب کن یا یک پوشهٔ جدید بساز.
+t-e78703b4 = این پوشه مناسب نیست: چیزهای شخصی‌ات هم در آن است و Soulseek هر فایل صوتی داخلش، حتی ضبط‌های خودت را هم به اشتراک می‌گذارد. یک پوشهٔ فقط موسیقی انتخاب کن یا یک پوشهٔ جدید بساز.
 
 # pt: Grande
 # tr: بزرگ
@@ -5148,9 +5148,9 @@ t-bfeeed51 = در حال ورود به شبکه…
 # tr: اکوالایزر
 t-cfd3613c = اکوالایزر
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: پوشهٔ مجموعه را انتخاب کنید، حتی اگر خالی باشد: خودش به اشتراک گذاشته می‌شود و دیگران فقط آنچه داخلش است را می‌بینند.
-t-47dd8803 = پوشهٔ مجموعه را انتخاب کنید، حتی اگر خالی باشد: خودش به اشتراک گذاشته می‌شود و دیگران فقط آنچه داخلش است را می‌بینند.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: پوشهٔ مجموعه را انتخاب کن، حتی اگر خالی باشد: خودش به اشتراک گذاشته می‌شود و دیگران فقط موسیقی و چیزهای همراه آلبوم‌ها را می‌بینند (متن ترانه، کاور، دفترچه).
+t-e307120a = پوشهٔ مجموعه را انتخاب کن، حتی اگر خالی باشد: خودش به اشتراک گذاشته می‌شود و دیگران فقط موسیقی و چیزهای همراه آلبوم‌ها را می‌بینند (متن ترانه، کاور، دفترچه).
 
 # pt: Escolher a pasta da coleção
 # tr: انتخاب پوشه مجموعه
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = هیچ‌کس
 # tr: به وقت کامپیوتر
 t-7e3129d6 = به وقت کامپیوتر
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: نام‌هایی که کنار گذاشته می‌شوند؛ * و ? هر چیزی را مطابقت می‌دهند، پایان با \\ یعنی پوشه. در خواندن بعدی پوشه‌ها اعمال می‌شود
-t-809ab41e = نام‌هایی که کنار گذاشته می‌شوند؛ * و ? هر چیزی را مطابقت می‌دهند، پایان با \ یعنی پوشه. در خواندن بعدی پوشه‌ها اعمال می‌شود
-
 # pt: Notificações
 # tr: اعلان‌ها
 t-48b74a06 = اعلان‌ها
@@ -11500,6 +11496,10 @@ t-6bae180f = نام شما در یک اتاق
 # pt: Som nos avisos
 # tr: صدا در اعلان‌ها
 t-0ee51557 = صدا در اعلان‌ها
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: فقط موسیقی و چیزهای همراه آلبوم به اشتراک گذاشته می‌شود (متن ترانه، کاور، دفترچه، ‎.cue، ‎.log). نام‌هایی که کنار گذاشته می‌شوند؛ * و ? هر چیزی را مطابقت می‌دهند، پایان با \\ یعنی پوشه. در خواندن بعدی پوشه‌ها اعمال می‌شود
+t-949c1c12 = فقط موسیقی و چیزهای همراه آلبوم به اشتراک گذاشته می‌شود (متن ترانه، کاور، دفترچه، ‎.cue، ‎.log). نام‌هایی که کنار گذاشته می‌شوند؛ * و ? هر چیزی را مطابقت می‌دهند، پایان با \ یعنی پوشه. در خواندن بعدی پوشه‌ها اعمال می‌شود
 
 # pt: Também no Windows
 # tr: در Windows هم

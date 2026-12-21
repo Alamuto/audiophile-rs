@@ -4424,9 +4424,9 @@ t-000d480b = 左
 # tr: 该文件夹已在收藏中（或位于已有的文件夹内）。
 t-7ffb25c1 = 该文件夹已在收藏中（或位于已有的文件夹内）。
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: 这个文件夹不行：Soulseek 会共享里面的全部内容，而不只是音乐。请选择只包含音乐的文件夹，或新建一个。
-t-94915948 = 这个文件夹不行：Soulseek 会共享里面的全部内容，而不只是音乐。请选择只包含音乐的文件夹，或新建一个。
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: 这个文件夹不行：里面也有你的个人文件，Soulseek 会共享其中的所有音频，连你自己的录音也不例外。请选择只包含音乐的文件夹，或新建一个。
+t-e78703b4 = 这个文件夹不行：里面也有你的个人文件，Soulseek 会共享其中的所有音频，连你自己的录音也不例外。请选择只包含音乐的文件夹，或新建一个。
 
 # pt: Grande
 # tr: 大
@@ -5148,9 +5148,9 @@ t-bfeeed51 = 正在加入网络……
 # tr: 均衡器
 t-cfd3613c = 均衡器
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: 请选择收藏文件夹，即使是空的也可以：它会自动共享，其他人只会看到其中的内容。
-t-47dd8803 = 请选择收藏文件夹，即使是空的也可以：它会自动共享，其他人只会看到其中的内容。
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: 请选择收藏文件夹，空的也可以：它会自动共享，别人只能看到音乐和专辑附带的文件（歌词、封面、内页）。
+t-e307120a = 请选择收藏文件夹，空的也可以：它会自动共享，别人只能看到音乐和专辑附带的文件（歌词、封面、内页）。
 
 # pt: Escolher a pasta da coleção
 # tr: 选择收藏文件夹
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = 无人
 # tr: 按电脑时间
 t-7e3129d6 = 按电脑时间
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: 要排除的名称；* 和 ? 匹配任意内容，以 \\ 结尾表示文件夹。下次读取文件夹时生效
-t-809ab41e = 要排除的名称；* 和 ? 匹配任意内容，以 \ 结尾表示文件夹。下次读取文件夹时生效
-
 # pt: Notificações
 # tr: 通知
 t-48b74a06 = 通知
@@ -11500,6 +11496,10 @@ t-6bae180f = 房间中出现你的名字
 # pt: Som nos avisos
 # tr: 提醒声音
 t-0ee51557 = 提醒声音
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: 只共享音乐和专辑附带的文件（歌词、封面、内页、.cue、.log）。要排除的名称；* 和 ? 匹配任意内容，以 \\ 结尾表示文件夹。下次读取文件夹时生效
+t-949c1c12 = 只共享音乐和专辑附带的文件（歌词、封面、内页、.cue、.log）。要排除的名称；* 和 ? 匹配任意内容，以 \ 结尾表示文件夹。下次读取文件夹时生效
 
 # pt: Também no Windows
 # tr: 同时在 Windows 中

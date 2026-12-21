@@ -4424,9 +4424,9 @@ t-000d480b = Left
 # tr: התיקייה הזו כבר באוסף (או בתוך תיקייה שכבר שם).
 t-7ffb25c1 = התיקייה הזו כבר באוסף (או בתוך תיקייה שכבר שם).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: התיקייה הזאת לא מתאימה: Soulseek ישתף את כל מה שיש בה, ולא רק את המוזיקה. בחר תיקייה שמכילה מוזיקה בלבד, או צור תיקייה חדשה.
-t-94915948 = התיקייה הזאת לא מתאימה: Soulseek ישתף את כל מה שיש בה, ולא רק את המוזיקה. בחר תיקייה שמכילה מוזיקה בלבד, או צור תיקייה חדשה.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: התיקייה הזאת לא מתאימה: יש בה גם דברים אישיים שלך, ו-Soulseek ישתף כל קובץ שמע שבה, אפילו הקלטות שלך. בחר תיקייה שמכילה מוזיקה בלבד, או צור תיקייה חדשה.
+t-e78703b4 = התיקייה הזאת לא מתאימה: יש בה גם דברים אישיים שלך, ו-Soulseek ישתף כל קובץ שמע שבה, אפילו הקלטות שלך. בחר תיקייה שמכילה מוזיקה בלבד, או צור תיקייה חדשה.
 
 # pt: Grande
 # tr: גדול
@@ -5148,9 +5148,9 @@ t-bfeeed51 = מתחבר לרשת…
 # tr: אקולייזר
 t-cfd3613c = אקולייזר
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת אוטומטית, והאחרים רואים רק מה שנמצא בתוכה.
-t-47dd8803 = בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת אוטומטית, והאחרים רואים רק מה שנמצא בתוכה.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת מעצמה, ואחרים רואים רק את המוזיקה ואת מה שמצורף לאלבומים (מילים, עטיפות, חוברת).
+t-e307120a = בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת מעצמה, ואחרים רואים רק את המוזיקה ואת מה שמצורף לאלבומים (מילים, עטיפות, חוברת).
 
 # pt: Escolher a pasta da coleção
 # tr: בחירת תיקיית האוסף
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = אף אחד
 # tr: לפי שעון המחשב
 t-7e3129d6 = לפי שעון המחשב
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: שמות שנשארים בחוץ; * ו-? מתאימים לכל דבר, מסתיים ב-\\ זו תיקייה. תקף בקריאה הבאה של התיקיות
-t-809ab41e = שמות שנשארים בחוץ; * ו-? מתאימים לכל דבר, מסתיים ב-\ זו תיקייה. תקף בקריאה הבאה של התיקיות
-
 # pt: Notificações
 # tr: התראות
 t-48b74a06 = התראות
@@ -11500,6 +11496,10 @@ t-6bae180f = השם שלך בחדר
 # pt: Som nos avisos
 # tr: צליל בהתראות
 t-0ee51557 = צליל בהתראות
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: משותפים רק המוזיקה ומה שמצורף לאלבום (מילים, עטיפות, חוברת, ‎.cue, ‎.log). שמות שנשארים בחוץ; * ו-? מתאימים לכל דבר, מסתיים ב-\\ זו תיקייה. תקף בקריאה הבאה של התיקיות
+t-949c1c12 = משותפים רק המוזיקה ומה שמצורף לאלבום (מילים, עטיפות, חוברת, ‎.cue, ‎.log). שמות שנשארים בחוץ; * ו-? מתאימים לכל דבר, מסתיים ב-\ זו תיקייה. תקף בקריאה הבאה של התיקיות
 
 # pt: Também no Windows
 # tr: גם ב-Windows

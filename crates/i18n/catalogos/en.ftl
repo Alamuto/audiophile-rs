@@ -4421,9 +4421,9 @@ t-000d480b = Left
 # tr: That folder is already in the collection (or inside one that is).
 t-7ffb25c1 = That folder is already in the collection (or inside one that is).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: This folder won't work: Soulseek would share everything in it, not just the music. Choose a music-only folder, or create a new one.
-t-94915948 = This folder won't work: Soulseek would share everything in it, not just the music. Choose a music-only folder, or create a new one.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: This folder won't work: it also holds your personal things, and Soulseek would share any audio in it, even your own recordings. Choose a music-only folder, or create a new one.
+t-e78703b4 = This folder won't work: it also holds your personal things, and Soulseek would share any audio in it, even your own recordings. Choose a music-only folder, or create a new one.
 
 # pt: Grande
 # tr: Large
@@ -5145,9 +5145,9 @@ t-bfeeed51 = Joining the network…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Choose the collection folder, even if empty: it's shared on its own, and others see only what's inside it.
-t-47dd8803 = Choose the collection folder, even if empty: it's shared on its own, and others see only what's inside it.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Choose the collection folder, even if empty: it's shared on its own, and others see only the music and what comes with the albums (lyrics, covers, booklet).
+t-e307120a = Choose the collection folder, even if empty: it's shared on its own, and others see only the music and what comes with the albums (lyrics, covers, booklet).
 
 # pt: Escolher a pasta da coleção
 # tr: Choose the collection folder
@@ -11290,10 +11290,6 @@ t-5f16dcb5 = Nobody
 # tr: In the computer's time
 t-7e3129d6 = In the computer's time
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Names left out; * and ? match anything, ending in \\ is a folder. Applies at the next folder read
-t-809ab41e = Names left out; * and ? match anything, ending in \ is a folder. Applies at the next folder read
-
 # pt: Notificações
 # tr: Notifications
 t-48b74a06 = Notifications
@@ -11497,6 +11493,10 @@ t-6bae180f = Your name in a room
 # pt: Som nos avisos
 # tr: Sound on notifications
 t-0ee51557 = Sound on notifications
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Only music and what comes with the album is shared (lyrics, covers, booklet, .cue, .log). Names left out; * and ? match anything, ending in \\ is a folder. Applies at the next folder read
+t-949c1c12 = Only music and what comes with the album is shared (lyrics, covers, booklet, .cue, .log). Names left out; * and ? match anything, ending in \ is a folder. Applies at the next folder read
 
 # pt: Também no Windows
 # tr: Also in Windows

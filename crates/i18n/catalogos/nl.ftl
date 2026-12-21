@@ -4424,9 +4424,9 @@ t-000d480b = Links
 # tr: Die map zit al in de collectie (of in een map die erin zit).
 t-7ffb25c1 = Die map zit al in de collectie (of in een map die erin zit).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Deze map werkt niet: Soulseek zou alles erin delen, niet alleen de muziek. Kies een map met alleen muziek, of maak een nieuwe.
-t-94915948 = Deze map werkt niet: Soulseek zou alles erin delen, niet alleen de muziek. Kies een map met alleen muziek, of maak een nieuwe.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Deze map werkt niet: je eigen spullen staan er ook in, en Soulseek zou alle audio erin delen, zelfs je eigen opnames. Kies een map met alleen muziek, of maak een nieuwe.
+t-e78703b4 = Deze map werkt niet: je eigen spullen staan er ook in, en Soulseek zou alle audio erin delen, zelfs je eigen opnames. Kies een map met alleen muziek, of maak een nieuwe.
 
 # pt: Grande
 # tr: Groot
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Verbinden met het netwerk…
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Kies de verzamelmap, ook als die leeg is: die wordt vanzelf gedeeld, en anderen zien alleen wat erin staat.
-t-47dd8803 = Kies de verzamelmap, ook als die leeg is: die wordt vanzelf gedeeld, en anderen zien alleen wat erin staat.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Kies de collectiemap, ook als die leeg is: hij wordt vanzelf gedeeld, en anderen zien alleen de muziek en wat bij de albums hoort (songteksten, hoezen, boekje).
+t-e307120a = Kies de collectiemap, ook als die leeg is: hij wordt vanzelf gedeeld, en anderen zien alleen de muziek en wat bij de albums hoort (songteksten, hoezen, boekje).
 
 # pt: Escolher a pasta da coleção
 # tr: De collectiemap kiezen
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Niemand
 # tr: In de tijd van de computer
 t-7e3129d6 = In de tijd van de computer
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Namen die worden weggelaten; * en ? komen met alles overeen, eindigend op \\ is een map. Geldt bij de volgende scan van de mappen
-t-809ab41e = Namen die worden weggelaten; * en ? komen met alles overeen, eindigend op \ is een map. Geldt bij de volgende scan van de mappen
-
 # pt: Notificações
 # tr: Meldingen
 t-48b74a06 = Meldingen
@@ -11500,6 +11496,10 @@ t-6bae180f = Je naam in een kamer
 # pt: Som nos avisos
 # tr: Geluid bij meldingen
 t-0ee51557 = Geluid bij meldingen
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Alleen muziek en wat bij het album hoort wordt gedeeld (songteksten, hoezen, boekje, .cue, .log). Namen die worden weggelaten; * en ? komen met alles overeen, eindigend op \\ is een map. Geldt bij de volgende scan van de mappen
+t-949c1c12 = Alleen muziek en wat bij het album hoort wordt gedeeld (songteksten, hoezen, boekje, .cue, .log). Namen die worden weggelaten; * en ? komen met alles overeen, eindigend op \ is een map. Geldt bij de volgende scan van de mappen
 
 # pt: Também no Windows
 # tr: Ook in Windows

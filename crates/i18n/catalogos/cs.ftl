@@ -4424,9 +4424,9 @@ t-000d480b = Doleva
 # tr: Tato složka už ve sbírce je (nebo je uvnitř složky, která tam je).
 t-7ffb25c1 = Tato složka už ve sbírce je (nebo je uvnitř složky, která tam je).
 
-# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Tahle složka nepůjde: Soulseek by sdílel všechno, co v ní je, ne jen hudbu. Vyber složku jen s hudbou, nebo vytvoř novou.
-t-94915948 = Tahle složka nepůjde: Soulseek by sdílel všechno, co v ní je, ne jen hudbu. Vyber složku jen s hudbou, nebo vytvoř novou.
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Tahle složka nepůjde: máš v ní i svoje věci a Soulseek by sdílel veškeré zvukové soubory v ní, i tvoje nahrávky. Vyber složku jen s hudbou, nebo vytvoř novou.
+t-e78703b4 = Tahle složka nepůjde: máš v ní i svoje věci a Soulseek by sdílel veškeré zvukové soubory v ní, i tvoje nahrávky. Vyber složku jen s hudbou, nebo vytvoř novou.
 
 # pt: Grande
 # tr: Velké
@@ -5148,9 +5148,9 @@ t-bfeeed51 = Připojování k síti…
 # tr: Ekvalizér
 t-cfd3613c = Ekvalizér
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só o que estiver dentro dela.
-# tr: Vyberte složku kolekce, i když je prázdná: sdílí se sama a ostatní vidí jen to, co je uvnitř.
-t-47dd8803 = Vyberte složku kolekce, i když je prázdná: sdílí se sama a ostatní vidí jen to, co je uvnitř.
+# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
+# tr: Vyber složku sbírky, i prázdnou: sdílí se sama a ostatní vidí jen hudbu a to, co patří k albům (texty, obaly, booklet).
+t-e307120a = Vyber složku sbírky, i prázdnou: sdílí se sama a ostatní vidí jen hudbu a to, co patří k albům (texty, obaly, booklet).
 
 # pt: Escolher a pasta da coleção
 # tr: Vybrat složku sbírky
@@ -11293,10 +11293,6 @@ t-5f16dcb5 = Nikdo
 # tr: V čase počítače
 t-7e3129d6 = V čase počítače
 
-# pt: Nomes que ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Vynechaná jména; * a ? zastupují cokoli, zakončení \\ je složka. Platí při příštím čtení složek
-t-809ab41e = Vynechaná jména; * a ? zastupují cokoli, zakončení \ je složka. Platí při příštím čtení složek
-
 # pt: Notificações
 # tr: Oznámení
 t-48b74a06 = Oznámení
@@ -11500,6 +11496,10 @@ t-6bae180f = Vaše jméno v místnosti
 # pt: Som nos avisos
 # tr: Zvuk u oznámení
 t-0ee51557 = Zvuk u oznámení
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Sdílí se jen hudba a to, co patří k albu (texty, obaly, booklet, .cue, .log). Vynechaná jména; * a ? zastupují cokoli, zakončení \\ je složka. Platí při příštím čtení složek
+t-949c1c12 = Sdílí se jen hudba a to, co patří k albu (texty, obaly, booklet, .cue, .log). Vynechaná jména; * a ? zastupují cokoli, zakončení \ je složka. Platí při příštím čtení složek
 
 # pt: Também no Windows
 # tr: I ve Windows

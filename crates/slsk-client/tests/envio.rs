@@ -19,7 +19,16 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 const DISCO: &str = "Artista - Disco (2001)";
 
-/// Pasta de música com dois arquivos públicos e um só para amigos.
+/// O que há nas pastas e não pode sair: nem na lista, nem na busca, nem pedido direto.
+const BLOQUEADOS: &[&str] = &[
+    "contrato faixa.pdf",
+    "Documentos\\faixa.txt",
+    "Artista - Disco (2001)\\faixa.exe",
+    "Artista - Disco (2001)\\faixa.part.flac",
+    "_lixeira\\faixa.flac",
+];
+
+/// Pasta de música com três arquivos públicos (e os [`BLOQUEADOS`]) e um só para amigos.
 fn montar(pasta: &Path) -> (PathBuf, PathBuf) {
     let musica = pasta.join("musica");
     std::fs::create_dir_all(musica.join(DISCO)).unwrap();
@@ -27,6 +36,11 @@ fn montar(pasta: &Path) -> (PathBuf, PathBuf) {
     std::fs::write(musica.join(DISCO).join("01 Primeira Faixa.flac"), &um).unwrap();
     std::fs::write(musica.join(DISCO).join("02 Segunda Faixa.flac"), vec![7u8; 1000]).unwrap();
     std::fs::write(musica.join(DISCO).join("03 Terceira Faixa.flac"), vec![9u8; 1000]).unwrap();
+    for b in BLOQUEADOS {
+        let p = b.split('\\').fold(musica.clone(), |p, s| p.join(s));
+        std::fs::create_dir_all(p.parent().unwrap()).unwrap();
+        std::fs::write(p, b"faixa").unwrap();
+    }
     let amigos = pasta.join("amigos");
     std::fs::create_dir_all(&amigos).unwrap();
     std::fs::write(amigos.join("Faixa Secreta.flac"), vec![1u8; 500]).unwrap();
@@ -411,6 +425,17 @@ async fn recusas_fila_e_cancelamento() {
         },
     );
     assert_eq!(negado(&mut b).await.motivo, "File not shared.");
+
+    // o que está na pasta mas não é música nem acompanha um disco: pedir direto pelo caminho não adianta
+    for x in BLOQUEADOS {
+        b.rede.par(
+            "ana",
+            pares::QueueUpload {
+                caminho: format!("Música\\{x}"),
+            },
+        );
+        assert_eq!(negado(&mut b).await.motivo, "File not shared.", "{x}");
+    }
 
     // fila: o primeiro vira pedido (bia não responde), o segundo espera, o terceiro passa do limite
     for n in [

@@ -126,7 +126,7 @@ pub fn derivar(c: &mut Config, dados: &Path) {
 /// Por que uma pasta não serve, ou merece um aviso, na hora de escolher.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Problema {
-    /// Tem as coisas da pessoa ou do Windows, e o Soulseek compartilharia todas (não só as músicas).
+    /// Tem as coisas da pessoa ou do Windows, e o Soulseek compartilharia todo áudio dela (até gravações).
     Pessoal,
     /// O Windows não deixa gravar nela: dá para ouvir, mas o que baixar não chega.
     SemGravar,
