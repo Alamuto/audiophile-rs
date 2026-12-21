@@ -8,7 +8,7 @@ param([switch]$Desfazer)
 $ErrorActionPreference = 'Stop'
 $grupo = 'Audiophile (testes)'
 $eu = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
-if (-not $eu.IsInRole('Administrator')) {
+if (-not $eu.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     $a = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSCommandPath`"")
     if ($Desfazer) { $a += '-Desfazer' }
     $p = Start-Process (Get-Process -Id $PID).Path -Verb RunAs -ArgumentList $a -Wait -PassThru -WindowStyle Hidden
