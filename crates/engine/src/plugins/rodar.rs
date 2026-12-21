@@ -34,6 +34,12 @@ pub enum Aviso {
     Links(Vec<(String, String)>),
     /// uma música que a procura achou
     Resultado(super::usar::Resultado),
+    /// Como ele descreve a qualidade do que traz ("FLAC 24/96").
+    Qualidade(String),
+    /// Um marcador opaco para continuar depois de onde parou.
+    Ponto(String),
+    /// O que funciona agora (resposta ao `status`).
+    Servicos(Vec<String>),
     Erro(String),
     Registro(String),
 }
@@ -79,6 +85,24 @@ pub fn ler_linha(linha: &str) -> Aviso {
             })
         }
         "error" => Aviso::Erro(t("message")),
+        "quality" if !t("text").is_empty() => Aviso::Qualidade(t("text")),
+        "checkpoint" if !t("token").is_empty() && t("token").len() <= 4096 && !t("token").contains('\0') => {
+            Aviso::Ponto(t("token"))
+        }
+        "transfer" => match (v["bytes"].as_u64(), v["total"].as_u64().filter(|n| *n > 0)) {
+            (Some(b), Some(n)) => Aviso::Progresso((b as f64 / n as f64).clamp(0.0, 1.0) as f32),
+            _ => solta(),
+        },
+        "services" => v["services"].as_array().map_or_else(solta, |a| {
+            Aviso::Servicos(
+                a.iter()
+                    .filter_map(|s| s.as_str())
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .map(str::to_owned)
+                    .collect(),
+            )
+        }),
         _ => solta(),
     }
 }
@@ -96,6 +120,8 @@ pub enum ErroRodar {
     /// o nome do plugin
     #[error("{}", i18n::trf!("{plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins", plugin = .0))]
     SemNavegador(String),
+    #[error("{}", i18n::trf!("{plugin} precisa do programa {programa}, que não está instalado", plugin = plugin, programa = programa))]
+    FaltaPrograma { plugin: String, programa: String },
     #[error("{0}")]
     Falhou(String),
 }
@@ -139,7 +165,20 @@ pub fn rodar(
     cancelar: &AtomicBool,
     mut contar: impl FnMut(&Aviso),
 ) -> Result<Vec<PathBuf>, ErroRodar> {
-    pode(&casa.regras().0, p, t.link)?;
+    if t.link.is_empty() && matches!(p.ficha.tipo, Tipo::Baixar | Tipo::Links) {
+        // só a pergunta de status: não há link para as regras olharem, mas um plugin recusado continua recusado
+        if p.decisao.efeito == Efeito::Recusar {
+            return Err(ErroRodar::Recusado(p.decisao.frase()));
+        }
+    } else {
+        pode(&casa.regras().0, p, t.link)?;
+    }
+    if let Some(programa) = casa.falta_programa(&p.ficha) {
+        return Err(ErroRodar::FaltaPrograma {
+            plugin: p.ficha.nome.clone(),
+            programa,
+        });
+    }
     let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
     let programa = p
         .ficha
@@ -176,6 +215,7 @@ pub fn rodar(
     cmd.args(args)
         .envs(p.ficha.ambiente.iter().map(|(k, x)| (k, preencher(x, &v, None))))
         .env("AUDIOPHILE_EVENTS", "1")
+        .env("AUDIOPHILE_VERSION", env!("CARGO_PKG_VERSION"))
         .env("FLACORA_EVENTS", "1")
         .current_dir(&dados)
         .stdin(Stdio::null())
@@ -183,6 +223,12 @@ pub fn rodar(
         .stderr(Stdio::piped());
     super::navegador::ambiente(&mut cmd, navegador.as_ref());
     casa.bloqueios().limpar(&mut cmd);
+    let limite = casa.estado().limite_kbps.saturating_mul(1024);
+    if p.ficha.limita_velocidade && p.ficha.tipo == Tipo::Baixar && limite > 0 {
+        // o nome antigo vale para os pacotes .fext
+        cmd.env("AUDIOPHILE_RATE_LIMIT_BPS", limite.to_string())
+            .env("FLACORA_RATE_LIMIT_BPS", limite.to_string());
+    }
     let mut proc = Processo::abrir(&mut cmd).map_err(falha)?;
     let (tx, rx) = channel();
     if let Some(s) = proc.filho.stdout.take() {
@@ -193,7 +239,7 @@ pub fn rodar(
     }
     drop(tx);
     let limite = Instant::now() + t.prazo;
-    let (mut salvos, mut erro) = (Vec::new(), None);
+    let (mut salvos, mut erro, mut ditos) = (Vec::new(), None, Vec::new());
     let mut fim: Option<(ExitStatus, Instant)> = None;
     let saiu = loop {
         match fim {
@@ -224,10 +270,14 @@ pub fn rodar(
                 match &a {
                     Aviso::Salvo(c) => salvos.push(c.clone()),
                     Aviso::Erro(e) => erro = Some(e.clone()),
-                    // quem não fala o protocolo costuma escrever o motivo assim
-                    Aviso::Registro(l) if erro.is_none() => {
-                        let motivo = l.trim().strip_prefix("Error:").map(str::trim);
-                        erro = motivo.filter(|m| !m.is_empty()).map(str::to_owned);
+                    // quem não fala o protocolo costuma escrever o motivo e os arquivos assim
+                    Aviso::Registro(l) => {
+                        if let Some(c) = salvo_escrito(l) {
+                            ditos.push(c);
+                        } else if erro.is_none() {
+                            let motivo = l.trim().strip_prefix("Error:").map(str::trim);
+                            erro = motivo.filter(|m| !m.is_empty()).map(str::to_owned);
+                        }
                     }
                     _ => {}
                 }
@@ -246,6 +296,9 @@ pub fn rodar(
             i18n::trf!("o plugin parou com um erro e não disse qual ({e})", e = saiu)
         })));
     }
+    if salvos.is_empty() {
+        salvos = ditos;
+    }
     let raiz = t.saida.canonicalize().map_err(falha)?;
     Ok(salvos
         .into_iter()
@@ -254,23 +307,54 @@ pub fn rodar(
         .collect())
 }
 
+/// "Saved <caminho> (…)", de quem não manda o evento `saved`.
+fn salvo_escrito(l: &str) -> Option<PathBuf> {
+    let resto = l.strip_prefix("Saved ")?.trim();
+    let c = if resto.ends_with(')') {
+        resto.rsplit_once(" (").map_or(resto, |(c, _)| c).trim()
+    } else {
+        resto
+    };
+    (!c.is_empty()).then(|| c.into())
+}
+
 fn ler_saida(s: impl Read + Send + 'static, tx: std::sync::mpsc::Sender<String>) {
     std::thread::spawn(move || {
         let mut r = BufReader::new(s);
         let mut b = Vec::new();
-        loop {
+        // \r também termina uma linha: é como as barras de progresso se redesenham
+        while let Ok(n) = ler_ate_fim_de_linha(&mut r, &mut b) {
+            if n == 0 {
+                break;
+            }
+            let l = String::from_utf8_lossy(&b).trim_end().to_owned();
             b.clear();
-            match r.by_ref().take(MAX_LINHA).read_until(b'\n', &mut b) {
-                Ok(0) | Err(_) => break,
-                Ok(_) => {
-                    let l = String::from_utf8_lossy(&b).trim_end().to_owned();
-                    if !l.is_empty() && tx.send(l).is_err() {
-                        break;
-                    }
-                }
+            if !l.is_empty() && tx.send(l).is_err() {
+                break;
             }
         }
     });
+}
+
+/// Lê até `\n` ou `\r`, guardando no máximo [`MAX_LINHA`] bytes; o resto da linha é jogado fora.
+pub(super) fn ler_ate_fim_de_linha(r: &mut impl BufRead, saida: &mut Vec<u8>) -> std::io::Result<usize> {
+    let mut lidos = 0;
+    loop {
+        let buf = r.fill_buf()?;
+        if buf.is_empty() {
+            return Ok(lidos);
+        }
+        let fim = buf.iter().position(|b| matches!(b, b'\n' | b'\r'));
+        let usar = fim.map_or(buf.len(), |i| i + 1);
+        let parte = &buf[..fim.unwrap_or(buf.len())];
+        let cabe = (MAX_LINHA as usize).saturating_sub(saida.len()).min(parte.len());
+        saida.extend_from_slice(&parte[..cabe]);
+        r.consume(usar);
+        lidos += usar;
+        if fim.is_some() {
+            return Ok(lidos);
+        }
+    }
 }
 
 #[cfg(test)]

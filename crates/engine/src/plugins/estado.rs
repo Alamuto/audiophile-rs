@@ -17,6 +17,8 @@ pub struct Estado {
     pub juntos: usize,
     /// Quantos plugins usam o navegador ao mesmo tempo, qualquer que seja `juntos`.
     pub navegadores: usize,
+    /// Velocidade máxima de quem a respeita, em KB/s; 0: sem limite.
+    pub limite_kbps: u64,
 }
 
 impl Default for Estado {
@@ -27,6 +29,7 @@ impl Default for Estado {
             primeiro: true,
             juntos: 2,
             navegadores: 1,
+            limite_kbps: 0,
         }
     }
 }

@@ -11,7 +11,9 @@ pub mod fonte;
 pub mod navegador;
 mod processo;
 pub mod regras;
+mod retomar;
 pub mod rodar;
+pub mod servico;
 mod site;
 pub mod usar;
 
@@ -130,6 +132,13 @@ impl Plugins {
         e.gravar(&self.arquivo_de_estado())
     }
 
+    /// Velocidade máxima, em KB/s, dos plugins que a respeitam; 0: sem limite.
+    pub fn limitar(&self, kbps: u64) -> std::io::Result<()> {
+        let mut e = self.estado();
+        e.limite_kbps = kbps;
+        e.gravar(&self.arquivo_de_estado())
+    }
+
     /// Quantos plugins baixam ao mesmo tempo.
     pub fn juntos(&self, n: usize) -> std::io::Result<()> {
         let mut e = self.estado();
@@ -193,6 +202,7 @@ impl Plugins {
         let r = self.preparar(arquivo, &tmp, confirmado).and_then(|(ficha, decisao)| {
             let pasta = destino.join(&ficha.id);
             trocar(&tmp, &pasta, &destino.join(format!(".velho-{}", ficha.id))).map_err(pacote)?;
+            self.herdar(&ficha);
             Ok(Plugin { pasta, ficha, decisao })
         });
         let _ = std::fs::remove_dir_all(&tmp);
@@ -236,6 +246,34 @@ impl Plugins {
         }
         executavel(&programa);
         Ok((ficha, decisao))
+    }
+
+    /// Um pacote que trocou de id leva o lugar e as escolhas do antigo.
+    fn herdar(&self, nova: &Ficha) {
+        let antigos: Vec<Plugin> = self
+            .listar()
+            .into_iter()
+            .filter(|p| nova.substitui(&p.ficha.id, &p.ficha.nome))
+            .collect();
+        if antigos.is_empty() {
+            return;
+        }
+        let mut e = self.estado();
+        for p in antigos {
+            let id = &p.ficha.id;
+            if e.desligados.remove(id) {
+                e.desligados.insert(nova.id.clone());
+            }
+            if let Some(o) = e.opcoes.remove(id) {
+                e.opcoes.entry(nova.id.clone()).or_insert(o);
+            }
+            let dados = self.dados_de(id);
+            if dados.exists() && !self.dados_de(&nova.id).exists() {
+                let _ = std::fs::rename(dados, self.dados_de(&nova.id));
+            }
+            let _ = self.remover(id);
+        }
+        let _ = e.gravar(&self.arquivo_de_estado());
     }
 
     /// Tira o plugin; a pasta de dados dele fica, para quando voltar.
@@ -354,6 +392,10 @@ fn extrair(de: impl Read + Seek, destino: &Path) -> Result<(), ErroPlugin> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "paridade_testes.rs"]
+mod paridade_testes;
 
 #[cfg(test)]
 mod testes {

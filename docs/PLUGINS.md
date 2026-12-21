@@ -40,6 +40,30 @@ um evento `result`.
 `title` e `url` (https, de um site da ficha) são obrigatórios. Sem `list`, a busca mostra uma linha só, que entrega a
 busca inteira ao plugin.
 
+## Mais campos da ficha
+
+Os mesmos do formato `.fext`. Todos opcionais.
+
+| campo | o que faz |
+|---|---|
+| `resume_args` | argumentos para continuar um download parado. `{checkpoint}` precisa ser um argumento sozinho. O plugin manda `{"event":"checkpoint","token":"…"}` (até 4096 caracteres); a próxima tentativa do mesmo link, com o mesmo plugin, versão e escolhas, recebe a mesma pasta e o marcador. Cancelar descarta; o marcador vale por um dia |
+| `audio_quality`, `quality_by_service`, `audio_quality` e `allow_lower_quality` nas escolhas | `cd`, `hires` ou `best`. Um arquivo sem perdas com menos bits que o pedido (16 para `cd`, 24 para `hires`) faz o pedido seguir para outro caminho, a não ser que a escolha aceite menos. A qualidade por serviço vale quando o nome do serviço está no site do link |
+| `requires` | nomes de programas que precisam estar no PATH. Sem eles, o plugin não abre e o pedido segue; a tela diz qual falta |
+| `status` | argumentos que fazem o plugin mandar `{"event":"services","services":[…]}` com o que funciona agora. Os serviços que as regras recusam não aparecem |
+| `status_url`, `status_response` | um endereço https público, sem usuário nem `#`. `{"type":"health"}` (o padrão) aceita qualquer resposta 2xx; `{"type":"nonempty_array","field":"x"}` exige uma lista não vazia em `x`. Com `status` ou `status_url`, a linha do plugin ganha o botão de conferir |
+| `speed_limit` | o plugin respeita `AUDIOPHILE_RATE_LIMIT_BPS` (e `FLACORA_RATE_LIMIT_BPS`), em bytes por segundo, definido em Plugins › Pedidos |
+| `changelog` | aparece na pergunta antes de instalar |
+| `legacy_fingerprints`, `legacy_name_fingerprints` | SHA-256 (em hexadecimal) do id ou do nome, em minúsculas, de um plugin que este substitui. Ao instalar, o antigo sai, e as escolhas, o ligado/desligado e a pasta de dados passam ao novo |
+| `catalog`, `catalog_only`, `writes_tags` | aceitos e conferidos como no `.fext`. Um plugin `catalog_only` não recebe arquivos e não entra nas listas de dados |
+| `package_format` | aceito; o app não exige versão mínima |
+
+Um link de `description` que comece com `https://` vira o botão do site do plugin.
+
+O app passa sempre `AUDIOPHILE_VERSION`. O `env` da ficha não pode definir nada que mude como os programas carregam ou se
+conectam (`PATH`, `LD_PRELOAD`, `DYLD_*`, `NODE_OPTIONS`, `PYTHONPATH`, proxies, certificados, `TEMP`…), nem o que comece
+com `AUDIOPHILE_` ou `FLACORA_`: a ficha é recusada. Eventos além dos da tabela: `quality` (texto), `transfer` (`bytes`,
+`total`, vira progresso). Linhas terminam em `\n` ou `\r`; quem não manda `saved` pode escrever `Saved caminho (…)`.
+
 ## Navegador
 
 Um plugin que precisa de navegador diz `"browser": true`. O app não traz nenhum: a pessoa escolhe o pacote, e o plugin

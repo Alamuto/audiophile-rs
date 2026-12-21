@@ -20,12 +20,39 @@ pub enum Tipo {
     Dados,
 }
 
+/// A qualidade que um plugin promete trazer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Qualidade {
+    /// 16 bits
+    Cd,
+    /// 24 bits
+    Hires,
+    /// a melhor que houver
+    Best,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Escolha {
     #[serde(rename = "value")]
     pub valor: String,
     #[serde(rename = "label", default)]
     pub rotulo: String,
+    #[serde(rename = "audio_quality", default, skip_serializing_if = "Option::is_none")]
+    pub qualidade: Option<Qualidade>,
+    /// Com esta escolha, vale trazer menos que a qualidade pedida.
+    #[serde(rename = "allow_lower_quality", default, skip_serializing_if = "std::ops::Not::not")]
+    pub aceita_menor: bool,
+}
+
+/// Como ler o endereço de status.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum RespostaStatus {
+    /// Responder 2xx basta.
+    Health,
+    /// O campo precisa ser uma lista com algo dentro.
+    NonemptyArray { field: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -75,6 +102,128 @@ pub struct Ficha {
     pub navegador: bool,
     #[serde(default)]
     pub sha256: Option<BTreeMap<String, String>>,
+    #[serde(rename = "audio_quality", default, skip_serializing_if = "Option::is_none")]
+    pub qualidade: Option<Qualidade>,
+    /// Serviço → qualidade fixa, que vale sobre as escolhas.
+    #[serde(rename = "quality_by_service", default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub qualidade_por_servico: BTreeMap<String, Qualidade>,
+    /// Argumentos para continuar de onde parou; `{checkpoint}` precisa ser um argumento sozinho.
+    #[serde(rename = "resume_args", default, skip_serializing_if = "Vec::is_empty")]
+    pub retomar: Vec<String>,
+    /// Respeita o limite de velocidade (`AUDIOPHILE_RATE_LIMIT_BPS`).
+    #[serde(rename = "speed_limit", default, skip_serializing_if = "std::ops::Not::not")]
+    pub limita_velocidade: bool,
+    #[serde(rename = "changelog", default, skip_serializing_if = "String::is_empty")]
+    pub novidades: String,
+    /// Plugin de dados com catálogo próprio.
+    #[serde(rename = "catalog", default, skip_serializing_if = "std::ops::Not::not")]
+    pub catalogo: bool,
+    /// Só o catálogo: não recebe arquivos.
+    #[serde(rename = "catalog_only", default, skip_serializing_if = "std::ops::Not::not")]
+    pub so_catalogo: bool,
+    /// Grava as etiquetas no arquivo que recebe.
+    #[serde(rename = "writes_tags", default, skip_serializing_if = "std::ops::Not::not")]
+    pub grava_tags: bool,
+    /// Os argumentos que o fazem dizer, num evento `services`, o que funciona agora.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub status: Vec<String>,
+    /// Ou um endereço https público para conferir.
+    #[serde(rename = "status_url", default, skip_serializing_if = "Option::is_none")]
+    pub endereco_status: Option<String>,
+    #[serde(rename = "status_response", default, skip_serializing_if = "Option::is_none")]
+    pub resposta_status: Option<RespostaStatus>,
+    /// Programas que ele espera achar no PATH (`ffmpeg`).
+    #[serde(rename = "requires", default, skip_serializing_if = "Vec::is_empty")]
+    pub requer: Vec<String>,
+    /// SHA-256 dos ids que este pacote substitui.
+    #[serde(rename = "legacy_fingerprints", default, skip_serializing_if = "Vec::is_empty")]
+    pub ids_antigos: Vec<String>,
+    #[serde(rename = "legacy_name_fingerprints", default, skip_serializing_if = "Vec::is_empty")]
+    pub nomes_antigos: Vec<String>,
+    /// Versão do formato do pacote; o app aceita todas.
+    #[serde(rename = "package_format", default, skip_serializing_if = "Option::is_none")]
+    pub formato: Option<u32>,
+}
+
+/// Variáveis que mudam como outro programa carrega ou se conecta: uma ficha não pode defini-las.
+const VARIAVEIS_PROIBIDAS: &[&str] = &[
+    "PATH",
+    "PATHEXT",
+    "LD_PRELOAD",
+    "LD_LIBRARY_PATH",
+    "LD_AUDIT",
+    "LD_DYNAMIC_WEAK",
+    "DYLD_INSERT_LIBRARIES",
+    "DYLD_LIBRARY_PATH",
+    "DYLD_FRAMEWORK_PATH",
+    "DYLD_FORCE_FLAT_NAMESPACE",
+    "PYTHONSTARTUP",
+    "PYTHONPATH",
+    "PYTHONHOME",
+    "NODE_OPTIONS",
+    "NODE_PATH",
+    "JAVA_TOOL_OPTIONS",
+    "_JAVA_OPTIONS",
+    "PERL5OPT",
+    "RUBYOPT",
+    "BASH_ENV",
+    "ENV",
+    "COMSPEC",
+    "SYSTEMROOT",
+    "WINDIR",
+    "TEMP",
+    "TMP",
+    "TMPDIR",
+    "SSL_CERT_FILE",
+    "SSL_CERT_DIR",
+    "REQUESTS_CA_BUNDLE",
+    "CURL_CA_BUNDLE",
+    "NODE_EXTRA_CA_CERTS",
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "ALL_PROXY",
+    "NO_PROXY",
+];
+
+fn variavel_proibida(k: &str) -> bool {
+    let k = k.to_ascii_uppercase();
+    k.is_empty()
+        || k.contains(['=', '\0'])
+        || ["AUDIOPHILE_", "FLACORA_"].iter().any(|p| k.starts_with(p))
+        || VARIAVEIS_PROIBIDAS.contains(&k.as_str())
+}
+
+/// Um nome de site de verdade: letras, números, `-` e `.`, com pelo menos um ponto.
+fn site_valido(s: &str) -> bool {
+    s.contains('.')
+        && !s.starts_with(['.', '-'])
+        && !s.ends_with(['.', '-'])
+        && !s.contains("..")
+        && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
+}
+
+/// Um endereço https sem usuário, senha nem `#`.
+pub(super) fn https_limpo(s: &str) -> bool {
+    url::Url::parse(s).is_ok_and(|u| {
+        u.scheme() == "https"
+            && u.has_host()
+            && u.username().is_empty()
+            && u.password().is_none()
+            && u.fragment().is_none()
+    })
+}
+
+fn hex64(s: &str) -> bool {
+    s.len() == 64 && s.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+/// A impressão de um id (ou nome) antigo, como no formato `.fext`.
+pub fn impressao(id: &str) -> String {
+    use sha2::{Digest, Sha256};
+    Sha256::digest(id.trim().to_ascii_lowercase().as_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
 }
 
 pub fn plataforma() -> &'static str {
@@ -103,7 +252,7 @@ pub(super) fn id_valido(id: &str) -> bool {
 
 impl Ficha {
     pub fn ler(json: &str) -> Result<Self, String> {
-        let f: Ficha = serde_json::from_str(json).map_err(|e| format!("extension.json: {e}"))?;
+        let mut f: Ficha = serde_json::from_str(json).map_err(|e| format!("extension.json: {e}"))?;
         if !id_valido(&f.id) {
             return Err("extension.json: id inválido".into());
         }
@@ -113,8 +262,46 @@ impl Ficha {
         if matches!(f.tipo, Tipo::Baixar | Tipo::Links) && f.sites.is_empty() {
             return Err("extension.json: não diz de que sites cuida".into());
         }
+        if let Some(s) = f.sites.iter().find(|s| !site_valido(s)) {
+            return Err(format!("extension.json: site inválido: {s:?}"));
+        }
+        if f.catalogo && (f.tipo != Tipo::Dados || f.sites.is_empty()) {
+            return Err("extension.json: catálogo só em plugin de dados com sites".into());
+        }
+        if f.so_catalogo && (!f.catalogo || f.grava_tags) {
+            return Err("extension.json: catalog_only precisa de catalog e não grava etiquetas".into());
+        }
+        if f.grava_tags && f.tipo != Tipo::Dados {
+            return Err("extension.json: só plugin de dados grava etiquetas".into());
+        }
+        if f.endereco_status.as_deref().is_some_and(|u| !https_limpo(u)) {
+            return Err("extension.json: status_url precisa ser https, sem usuário nem #".into());
+        }
+        if f.ids_antigos.iter().chain(&f.nomes_antigos).any(|h| !hex64(h)) {
+            return Err("extension.json: impressão antiga inválida".into());
+        }
+        f.ids_antigos
+            .iter_mut()
+            .chain(&mut f.nomes_antigos)
+            .for_each(|h| h.make_ascii_lowercase());
+        if let Some(k) = f.ambiente.keys().find(|k| variavel_proibida(k)) {
+            return Err(format!("extension.json: env não pode definir {k}"));
+        }
+        if !f.retomar.is_empty() && !f.retomar.iter().any(|a| a == "{checkpoint}") {
+            return Err("extension.json: resume_args sem {checkpoint} sozinho".into());
+        }
+        if f.requer
+            .iter()
+            .any(|p| !caminho_seguro(p) || p.contains(['/', '\\']) || p.chars().count() > 64)
+        {
+            return Err("extension.json: requires só aceita nomes de programas".into());
+        }
+        let mut chaves = std::collections::BTreeSet::new();
+        if f.opcoes.iter().any(|o| !chaves.insert(o.chave.trim())) {
+            return Err("extension.json: duas opções com a mesma chave".into());
+        }
         let entrada = f.tipo.entrada();
-        if !f.args.iter().any(|a| a.contains(entrada)) {
+        if !f.so_catalogo && !f.args.iter().any(|a| a.contains(entrada)) {
             return Err(format!("extension.json: os argumentos não usam {entrada}"));
         }
         if f.busca
@@ -139,6 +326,37 @@ impl Ficha {
             return Err("extension.json: opção sem chave ou sem escolhas".into());
         }
         Ok(f)
+    }
+
+    /// A qualidade pedida com estas escolhas, para este serviço; e se vale trazer menos.
+    pub fn qualidade_pedida(&self, escolhas: &[(String, String)], servico: Option<&str>) -> (Option<Qualidade>, bool) {
+        let (mut q, mut menor) = (self.qualidade, false);
+        for o in &self.opcoes {
+            let valor = escolhas
+                .iter()
+                .find(|(k, v)| *k == o.chave && o.escolhas.iter().any(|e| e.valor == *v))
+                .map_or(o.padrao.as_str(), |(_, v)| v.as_str());
+            if let Some(e) = o
+                .escolhas
+                .iter()
+                .find(|e| e.valor == valor)
+                .or(o.escolhas.first().filter(|_| o.padrao.is_empty()))
+            {
+                q = e.qualidade.or(q);
+                menor |= e.aceita_menor;
+            }
+        }
+        let fixa = servico.and_then(|s| {
+            self.qualidade_por_servico
+                .iter()
+                .find(|(k, _)| k.trim().eq_ignore_ascii_case(s.trim()))
+        });
+        (fixa.map(|(_, q)| *q).or(q), menor)
+    }
+
+    /// Substitui um plugin já instalado com este id ou nome (troca de nome do pacote).
+    pub fn substitui(&self, id: &str, nome: &str) -> bool {
+        id != self.id && (self.ids_antigos.contains(&impressao(id)) || self.nomes_antigos.contains(&impressao(nome)))
     }
 
     pub fn programa(&self) -> Option<&str> {

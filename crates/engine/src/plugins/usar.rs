@@ -148,6 +148,7 @@ impl Plugins {
             .into_iter()
             .filter(|p| {
                 p.ficha.tipo == tipo
+                    && !p.ficha.so_catalogo
                     && p.decisao.efeito != Efeito::Recusar
                     && p.ficha.programa().is_some()
                     && !e.desligados.contains(&p.ficha.id)
@@ -169,7 +170,7 @@ impl Plugins {
                 continue;
             }
             // sem navegador, a vez é do próximo que cuide do mesmo site
-            match self.tem_navegador_para(&p.ficha) {
+            match self.pronto_para(&p.ficha) {
                 Ok(()) => return Ok(p),
                 Err(e) => nenhum = e,
             }
@@ -240,7 +241,7 @@ impl Plugins {
             }
             let link = core_meta::links::com_consulta(&m, q);
             let nome = p.ficha.nome.clone();
-            if let Err(e) = pode(&regras, &p, &link).and_then(|()| self.tem_navegador_para(&p.ficha)) {
+            if let Err(e) = pode(&regras, &p, &link).and_then(|()| self.pronto_para(&p.ficha)) {
                 erro = Some(e);
                 continue;
             }
@@ -418,19 +419,79 @@ impl Plugins {
         contar: impl FnMut(&Aviso),
     ) -> Result<PathBuf, ErroRodar> {
         let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
+        let opcoes = self.opcoes_de(p);
         // no mesmo disco dos recebidos, com ponto na frente: a esteira não olha enquanto baixa
-        let b = Bancada::em(&recebidos.join(".plugins")).map_err(falha)?;
+        let raiz = recebidos.join(".plugins");
+        let marca = super::retomar::Marca::de(p, link, &opcoes);
+        let (b, ponto) = match super::retomar::achar(&raiz, &marca) {
+            Some((pasta, ponto)) => (Bancada(pasta), Some(ponto)),
+            None => (Bancada::em(&raiz).map_err(falha)?, None),
+        };
+        let mut p = p.clone();
+        if let Some(ponto) = &ponto {
+            let mais = p
+                .ficha
+                .retomar
+                .iter()
+                .map(|a| if a == "{checkpoint}" { ponto.clone() } else { a.clone() });
+            p.ficha.args.extend(mais);
+        }
         let t = Trabalho {
             link,
             arquivo: Path::new(""),
             saida: &b.0,
-            opcoes: &self.opcoes_de(p),
+            opcoes: &opcoes,
             prazo: PRAZO_BAIXAR,
         };
-        if rodar(self, p, &t, cancelar, contar)?.is_empty() {
+        let mut novo_ponto = None;
+        let mut contar = contar;
+        let r = rodar(self, &p, &t, cancelar, |a| {
+            if let Aviso::Ponto(x) = a {
+                novo_ponto = Some(x.clone());
+            }
+            contar(a);
+        });
+        let salvos = match r {
+            Ok(v) => v,
+            // parou no meio: guarda a pasta e o marcador para a próxima tentativa do mesmo link
+            Err(e) => {
+                if !matches!(e, ErroRodar::Cancelado)
+                    && let Some(x) = novo_ponto.filter(|_| marca.serve())
+                    && super::retomar::guardar(&b.0, &marca, &x).is_ok()
+                {
+                    std::mem::forget(b);
+                }
+                return Err(e);
+            }
+        };
+        super::retomar::esquecer(&b.0);
+        if salvos.is_empty() {
             return Err(ErroRodar::Falhou(
                 i18n::tr!("o plugin terminou sem trazer nenhum arquivo").to_owned(),
             ));
+        }
+        let servico = p
+            .ficha
+            .servicos
+            .iter()
+            .find(|s| super::retomar::do_link(s, link))
+            .cloned();
+        if let (Some(pedida), menor) = p.ficha.qualidade_pedida(&opcoes, servico.as_deref())
+            && !menor
+            && let Some(veio) = salvos.iter().filter_map(|f| bits(f)).min()
+        {
+            let precisa = match pedida {
+                super::ficha::Qualidade::Hires => 24,
+                super::ficha::Qualidade::Cd => 16,
+                super::ficha::Qualidade::Best => 0,
+            };
+            if veio < precisa {
+                return Err(ErroRodar::Falhou(i18n::trf!(
+                    "o plugin prometia {p} bits e trouxe {v}",
+                    p = precisa,
+                    v = veio
+                )));
+            }
         }
         for d in pastas(&b.0) {
             core_pipeline::conversao::capas::ajeitar_da_pasta(&d);
@@ -451,6 +512,15 @@ impl Motor {
         let p = self.plugins();
         p.estado().primeiro && !p.ativos(Tipo::Baixar).is_empty()
     }
+}
+
+/// Os bits de um arquivo sem perdas; os outros não contam.
+fn bits(f: &Path) -> Option<u32> {
+    if !com_extensao(f, &["flac", "wav", "aiff", "aif", "alac", "m4a", "wv", "ape"]) {
+        return None;
+    }
+    let l = core_library::tags::ler(f).faixa;
+    (l.leitura_ok && l.bits > 0).then_some(l.bits)
 }
 
 /// O caminho, ou o primeiro "caminho 2", "caminho 3"… que ainda não existe.
