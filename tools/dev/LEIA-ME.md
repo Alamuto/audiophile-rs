@@ -5,7 +5,7 @@ segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
 
 | Arquivo | Para quê |
 |---|---|
-| `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--dados','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). |
+| `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--portatil','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). |
 | `captura_pid.ps1` | Igual, numa janela já aberta (por PID). |
 | `clicar.ps1` | Abre o app e executa passos (clique, tecla, captura). Cliques sintéticos às vezes não chegam ao GPUI: na dúvida, conferência interativa fica com o usuário. |
 | `medir.ps1` | CPU/memória do app por N segundos (medidas sempre em build release). |
@@ -14,5 +14,6 @@ segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
 | `ed.py` | Edição exata de texto que respeita CRLF/LF do arquivo (muitos arquivos são CRLF). |
 | `icones.py` | Copia ícones Lucide para o `ui-desktop` e os lista em `assets.rs` (ajuste os caminhos no topo). |
 | `folha.py`, `a11y.py` | Monta folha de capturas; lê a árvore de acessibilidade (AccessKit). |
+| `cargo run -p slsk-client --example palco` | Servidor Soulseek falso e uma pessoa que compartilha uma pasta, para testar o app sem a rede de verdade (comandos no topo do arquivo). |
 | `retrato.py` | "Retrato" de um perfil (hash de cada tabela do banco e de cada arquivo) para provar que `migrar desfazer` devolve tudo igual. |
 | `i18n_lotes/` | Tradução em lotes (R8.10): `conferir.py` confere um lote contra a fonte (chaves, `{aN}`, linhas), `auditar.py` procura português esquecido, `juntar_todos.py` passa os lotes para `tools/i18n/extrair.py --juntar`. |
