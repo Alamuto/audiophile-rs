@@ -70,6 +70,9 @@ pub struct Ficha {
     /// Extensão nossa: os argumentos para só listar o que `search` achou, um evento `result` por música.
     #[serde(rename = "list", default, skip_serializing_if = "Option::is_none")]
     pub lista: Option<Vec<String>>,
+    /// Precisa do navegador dos plugins.
+    #[serde(rename = "browser", default)]
+    pub navegador: bool,
     #[serde(default)]
     pub sha256: Option<BTreeMap<String, String>>,
 }
@@ -91,14 +94,17 @@ pub fn caminho_seguro(p: &str) -> bool {
     !p.is_empty() && !p.contains([':', '\0']) && Path::new(p).components().all(|c| matches!(c, Component::Normal(_)))
 }
 
+pub(super) fn id_valido(id: &str) -> bool {
+    (1..=64).contains(&id.len())
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_')
+}
+
 impl Ficha {
     pub fn ler(json: &str) -> Result<Self, String> {
         let f: Ficha = serde_json::from_str(json).map_err(|e| format!("extension.json: {e}"))?;
-        let id_ok = (1..=64).contains(&f.id.len())
-            && f.id
-                .bytes()
-                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-' || b == b'_');
-        if !id_ok {
+        if !id_valido(&f.id) {
             return Err("extension.json: id inválido".into());
         }
         if f.nome.trim().is_empty() {
@@ -169,6 +175,8 @@ pub struct Valores<'a> {
     pub arquivo: &'a str,
     pub saida: &'a str,
     pub dados: &'a str,
+    /// a pasta do navegador, só para quem pediu um
+    pub navegador: Option<&'a str>,
 }
 
 /// Troca as marcas numa passada só: um link que contenha `{output}` fica como está.
@@ -184,6 +192,7 @@ pub fn preencher(modelo: &str, v: &Valores<'_>, escolha: Option<&str>) -> String
             "file" => v.arquivo,
             "output" => v.saida,
             "data" => v.dados,
+            "browser" => v.navegador.unwrap_or(&resto[..=f]),
             "value" => escolha.unwrap_or(&resto[..=f]),
             _ => &resto[..=f],
         });

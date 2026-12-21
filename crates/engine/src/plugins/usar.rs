@@ -64,7 +64,13 @@ pub(super) fn varrer(raiz: &Path) {
 
 impl Drop for Bancada {
     fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
+        // no Windows, um arquivo recém-fechado pode ficar preso por um instante (antivírus)
+        for _ in 0..20 {
+            match std::fs::remove_dir_all(&self.0) {
+                Err(e) if e.kind() != std::io::ErrorKind::NotFound => std::thread::sleep(Duration::from_millis(100)),
+                _ => break,
+            }
+        }
     }
 }
 
@@ -131,10 +137,18 @@ impl Plugins {
         if d.efeito == Efeito::Recusar {
             return Err(ErroRodar::Recusado(d.frase()));
         }
-        self.ativos(tipo)
-            .into_iter()
-            .find(|p| pode(&regras, p, link).is_ok())
-            .ok_or(ErroRodar::OutroSite)
+        let mut nenhum = ErroRodar::OutroSite;
+        for p in self.ativos(tipo) {
+            if pode(&regras, &p, link).is_err() {
+                continue;
+            }
+            // sem navegador, a vez é do próximo que cuide do mesmo site
+            match self.tem_navegador_para(&p.ficha) {
+                Ok(()) => return Ok(p),
+                Err(e) => nenhum = e,
+            }
+        }
+        Err(nenhum)
     }
 
     fn opcoes_de(&self, p: &Plugin) -> Vec<(String, String)> {
@@ -200,7 +214,7 @@ impl Plugins {
             }
             let link = core_meta::links::com_consulta(&m, q);
             let nome = p.ficha.nome.clone();
-            if let Err(e) = pode(&regras, &p, &link) {
+            if let Err(e) = pode(&regras, &p, &link).and_then(|()| self.tem_navegador_para(&p.ficha)) {
                 erro = Some(e);
                 continue;
             }

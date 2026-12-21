@@ -4,21 +4,27 @@
 //! [`regras`], um arquivo de dados. Um plugin é um programa de terceiros rodando com os direitos da pessoa:
 //! instalar é sempre um pedido dela, e as regras leem o que ele declara, não o que ele faz por dentro.
 
+pub mod bloqueio;
 pub mod estado;
 pub mod ficha;
 pub mod fonte;
+pub mod navegador;
+mod processo;
 pub mod regras;
 pub mod rodar;
 mod site;
 pub mod usar;
 
+use std::collections::BTreeMap;
 use std::io::{Cursor, Read, Seek};
 use std::path::{Path, PathBuf};
 
 use sha2::{Digest, Sha256};
 
+pub use bloqueio::Bloqueios;
 pub use estado::Estado;
 pub use ficha::{Ficha, Tipo};
+pub use navegador::{FichaNavegador, Situacao};
 pub use regras::{Decisao, Efeito, Regras};
 pub use usar::Achado;
 
@@ -151,7 +157,7 @@ impl Plugins {
 
     /// Os instalados, por nome. As regras valem de novo a cada leitura: mudar o arquivo muda o que já está aqui.
     pub fn listar(&self) -> Vec<Plugin> {
-        let (regras, _) = self.regras();
+        let (regras, bloqueios) = (self.regras().0, self.bloqueios());
         let mut v: Vec<Plugin> = std::fs::read_dir(self.instalados())
             .into_iter()
             .flatten()
@@ -160,7 +166,7 @@ impl Plugins {
             .filter_map(|d| {
                 let pasta = d.path();
                 let mut ficha = Ficha::ler(&std::fs::read_to_string(pasta.join("extension.json")).ok()?).ok()?;
-                let decisao = regras.ficha(&mut ficha);
+                let decisao = decidir(&regras, &bloqueios, &pasta, &mut ficha);
                 Some(Plugin { pasta, ficha, decisao })
             })
             .collect();
@@ -186,19 +192,7 @@ impl Plugins {
         let _ = std::fs::remove_dir_all(&tmp);
         let r = self.preparar(arquivo, &tmp, confirmado).and_then(|(ficha, decisao)| {
             let pasta = destino.join(&ficha.id);
-            let velha = destino.join(format!(".velho-{}", ficha.id));
-            let _ = std::fs::remove_dir_all(&velha);
-            let tinha = pasta.exists();
-            if tinha {
-                std::fs::rename(&pasta, &velha).map_err(pacote)?;
-            }
-            if let Err(e) = std::fs::rename(&tmp, &pasta) {
-                if tinha {
-                    let _ = std::fs::rename(&velha, &pasta);
-                }
-                return Err(pacote(e));
-            }
-            let _ = std::fs::remove_dir_all(&velha);
+            trocar(&tmp, &pasta, &destino.join(format!(".velho-{}", ficha.id))).map_err(pacote)?;
             Ok(Plugin { pasta, ficha, decisao })
         });
         let _ = std::fs::remove_dir_all(&tmp);
@@ -210,8 +204,7 @@ impl Plugins {
         let json = std::fs::read_to_string(tmp.join("extension.json"))
             .map_err(|_| pacote(i18n::tr!("o pacote não tem extension.json")))?;
         let mut ficha = Ficha::ler(&json).map_err(pacote)?;
-        let (regras, _) = self.regras();
-        let decisao = regras.ficha(&mut ficha);
+        let decisao = decidir(&self.regras().0, &self.bloqueios(), tmp, &mut ficha);
         let plugin = ficha.nome.clone();
         match decisao.efeito {
             Efeito::Recusar => {
@@ -236,20 +229,12 @@ impl Plugins {
         if !programa.is_file() {
             return Err(pacote(i18n::tr!("o programa do plugin não está no pacote")));
         }
-        if let Some(esperado) = ficha.sha256.as_ref().and_then(|m| m.get(ficha::plataforma())) {
-            let bytes = std::fs::read(&programa).map_err(pacote)?;
-            let soma: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
-            if !soma.eq_ignore_ascii_case(esperado) {
-                return Err(pacote(i18n::tr!(
-                    "o programa do plugin não confere com a ficha (SHA-256)"
-                )));
-            }
+        if !soma_confere(&programa, ficha.sha256.as_ref()).map_err(pacote)? {
+            return Err(pacote(i18n::tr!(
+                "o programa do plugin não confere com a ficha (SHA-256)"
+            )));
         }
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            let _ = std::fs::set_permissions(&programa, std::fs::Permissions::from_mode(0o700));
-        }
+        executavel(&programa);
         Ok((ficha, decisao))
     }
 
@@ -259,6 +244,49 @@ impl Plugins {
             return Err(std::io::ErrorKind::InvalidInput.into());
         }
         std::fs::remove_dir_all(self.instalados().join(id))
+    }
+}
+
+/// O bloqueio vale antes das regras de serviço.
+fn decidir(regras: &Regras, bloqueios: &Bloqueios, pasta: &Path, ficha: &mut Ficha) -> Decisao {
+    let d = regras.ficha(ficha);
+    bloqueios.ficha(pasta, ficha).unwrap_or(d)
+}
+
+/// Põe `nova` no lugar de `pasta`; se não der, a de antes volta.
+fn trocar(nova: &Path, pasta: &Path, velha: &Path) -> std::io::Result<()> {
+    let _ = std::fs::remove_dir_all(velha);
+    let tinha = pasta.exists();
+    if tinha {
+        std::fs::rename(pasta, velha)?;
+    }
+    if let Err(e) = std::fs::rename(nova, pasta) {
+        if tinha {
+            let _ = std::fs::rename(velha, pasta);
+        }
+        return Err(e);
+    }
+    let _ = std::fs::remove_dir_all(velha);
+    Ok(())
+}
+
+/// Sem soma na ficha para este computador, vale.
+fn soma_confere(programa: &Path, somas: Option<&BTreeMap<String, String>>) -> std::io::Result<bool> {
+    let Some(esperado) = somas.and_then(|m| m.get(ficha::plataforma())) else {
+        return Ok(true);
+    };
+    let bytes = std::fs::read(programa)?;
+    let soma: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
+    Ok(soma.eq_ignore_ascii_case(esperado))
+}
+
+/// Deixa o arquivo poder rodar (no Windows, todos já podem).
+#[cfg_attr(windows, expect(unused_variables, reason = "só o Unix tem essa permissão"))]
+fn executavel(programa: &Path) {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(programa, std::fs::Permissions::from_mode(0o700));
     }
 }
 
@@ -319,6 +347,10 @@ fn extrair(de: impl Read + Seek, destino: &Path) -> Result<(), ErroPlugin> {
         resta = resta
             .checked_sub(n)
             .ok_or_else(|| pacote(i18n::tr!("o pacote é grande demais")))?;
+        // os programas que o principal abre também precisam poder rodar
+        if e.unix_mode().is_some_and(|m| m & 0o111 != 0) {
+            executavel(&alvo);
+        }
     }
     Ok(())
 }

@@ -3,7 +3,7 @@
 
 use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
+use std::process::{Command, ExitStatus, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{RecvTimeoutError, channel};
 use std::time::{Duration, Instant};
@@ -11,10 +11,13 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 
 use super::ficha::{Tipo, Valores, preencher};
+use super::processo::Processo;
 use super::regras::{Efeito, Regras, mesmo_site, site_do_link};
 use super::{Plugin, Plugins};
 
 const MAX_LINHA: u64 = 1024 * 1024;
+/// O que o programa escreveu antes de sair ainda pode estar chegando.
+const ESVAZIAR: Duration = Duration::from_secs(5);
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Aviso {
@@ -90,6 +93,9 @@ pub enum ErroRodar {
     Cancelado,
     #[error("{}", i18n::tr!("o plugin demorou demais"))]
     Demorou,
+    /// o nome do plugin
+    #[error("{}", i18n::trf!("{plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins", plugin = .0))]
+    SemNavegador(String),
     #[error("{0}")]
     Falhou(String),
 }
@@ -139,6 +145,8 @@ pub fn rodar(
         .ficha
         .programa()
         .ok_or_else(|| ErroRodar::Falhou("sem versão para este computador".into()))?;
+    // declarado antes do processo, some depois dele: o perfil só se apaga com o navegador fechado
+    let navegador = casa.emprestar(&p.ficha, t.prazo, cancelar)?;
     let dados = casa.dados_de(&p.ficha.id);
     std::fs::create_dir_all(&dados).map_err(falha)?;
     std::fs::create_dir_all(t.saida).map_err(falha)?;
@@ -147,11 +155,13 @@ pub fn rodar(
         t.saida.to_string_lossy(),
         dados.to_string_lossy(),
     );
+    let pasta_nav = navegador.as_ref().map(|n| n.pasta().to_string_lossy());
     let v = Valores {
         link: t.link,
         arquivo: &arquivo,
         saida: &saida,
         dados: &pasta,
+        navegador: pasta_nav.as_deref(),
     };
     let mut args: Vec<String> = p.ficha.args.iter().map(|a| preencher(a, &v, None)).collect();
     for o in &p.ficha.opcoes {
@@ -171,33 +181,42 @@ pub fn rodar(
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        cmd.creation_flags(0x0800_0000);
-    }
-    let mut filho = cmd.spawn().map_err(falha)?;
+    super::navegador::ambiente(&mut cmd, navegador.as_ref());
+    casa.bloqueios().limpar(&mut cmd);
+    let mut proc = Processo::abrir(&mut cmd).map_err(falha)?;
     let (tx, rx) = channel();
-    if let Some(s) = filho.stdout.take() {
+    if let Some(s) = proc.filho.stdout.take() {
         ler_saida(s, tx.clone());
     }
-    if let Some(s) = filho.stderr.take() {
+    if let Some(s) = proc.filho.stderr.take() {
         ler_saida(s, tx.clone());
     }
     drop(tx);
     let limite = Instant::now() + t.prazo;
     let (mut salvos, mut erro) = (Vec::new(), None);
-    loop {
-        let parar = if cancelar.load(Ordering::Relaxed) {
-            Some(ErroRodar::Cancelado)
-        } else if Instant::now() >= limite {
-            Some(ErroRodar::Demorou)
-        } else {
-            None
-        };
-        if let Some(e) = parar {
-            encerrar(&mut filho);
-            return Err(e);
+    let mut fim: Option<(ExitStatus, Instant)> = None;
+    let saiu = loop {
+        match fim {
+            // alguém que escapou ainda segura a saída: não vale a pena esperar
+            Some((s, ate)) if Instant::now() >= ate => break s,
+            Some(_) => {}
+            None => {
+                let parar = if cancelar.load(Ordering::Relaxed) {
+                    Some(ErroRodar::Cancelado)
+                } else if Instant::now() >= limite {
+                    Some(ErroRodar::Demorou)
+                } else {
+                    None
+                };
+                if let Some(e) = parar {
+                    return Err(e);
+                }
+                if let Some(s) = proc.acabou().map_err(falha)? {
+                    // quem ele deixou aberto vai junto; sem isto, a saída nunca fecharia
+                    proc.encerrar();
+                    fim = Some((s, Instant::now() + ESVAZIAR));
+                }
+            }
         }
         match rx.recv_timeout(Duration::from_millis(100)) {
             Ok(l) => {
@@ -216,16 +235,16 @@ pub fn rodar(
             }
             Err(RecvTimeoutError::Timeout) => {}
             // as saídas fecharam: o programa acabou ou está acabando
-            Err(RecvTimeoutError::Disconnected) => match filho.try_wait().map_err(falha)? {
-                Some(s) if s.success() => break,
-                Some(s) => {
-                    return Err(ErroRodar::Falhou(erro.unwrap_or_else(|| {
-                        i18n::trf!("o plugin parou com um erro e não disse qual ({e})", e = s)
-                    })));
-                }
-                None => std::thread::sleep(Duration::from_millis(50)),
+            Err(RecvTimeoutError::Disconnected) => match fim {
+                Some((s, _)) => break s,
+                None => std::thread::sleep(Duration::from_millis(20)),
             },
         }
+    };
+    if !saiu.success() {
+        return Err(ErroRodar::Falhou(erro.unwrap_or_else(|| {
+            i18n::trf!("o plugin parou com um erro e não disse qual ({e})", e = saiu)
+        })));
     }
     let raiz = t.saida.canonicalize().map_err(falha)?;
     Ok(salvos
@@ -252,22 +271,6 @@ fn ler_saida(s: impl Read + Send + 'static, tx: std::sync::mpsc::Sender<String>)
             }
         }
     });
-}
-
-/// Encerra o programa e os que ele abriu.
-fn encerrar(filho: &mut std::process::Child) {
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        let _ = Command::new("taskkill")
-            .args(["/T", "/F", "/PID", &filho.id().to_string()])
-            .creation_flags(0x0800_0000)
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status();
-    }
-    let _ = filho.kill();
-    let _ = filho.wait();
 }
 
 #[cfg(test)]

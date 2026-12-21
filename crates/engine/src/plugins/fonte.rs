@@ -517,6 +517,26 @@ mod testes {
     }
 
     #[test]
+    fn sem_navegador_a_esteira_recebe_a_frase_e_segue() {
+        let (d, f) = fonte(
+            "navegador",
+            true,
+            None,
+            Falso(None, vec!["https://rede.example/1".into()]),
+        );
+        let ficha = f.casa.instalados().join("rede/extension.json");
+        let mut p = f.casa.listar()[0].ficha.clone();
+        p.navegador = true;
+        std::fs::write(ficha, serde_json::to_string(&p).unwrap()).unwrap();
+        assert!(pedir(&f, "banda sol"));
+        assert_eq!(
+            fim(&f),
+            Andamento::Nada(ErroRodar::SemNavegador("rede".into()).to_string())
+        );
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
     fn so_serve_o_que_foi_pedido() {
         assert!(mesma_coisa("banda sol", "Banda Sol"));
         assert!(!mesma_coisa("banda sol", "Banda Lua"));

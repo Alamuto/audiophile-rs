@@ -55,7 +55,15 @@ ctrlc = "3"
 
 [target.'cfg(windows)'.dependencies]
 # manter o PC acordado enquanto a esteira trabalha (SetThreadExecutionState); MIT OR Apache-2.0
-windows-sys = { version = "0.61", features = ["Win32_System_Power", "Win32_System_Registry", "Win32_Foundation"] }
+windows-sys = { version = "0.61", features = [
+    "Win32_System_Power", "Win32_System_Registry", "Win32_Foundation",
+    # o programa de um plugin e tudo o que ele abre num Job Object
+    "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp",
+] }
+
+[target.'cfg(unix)'.dependencies]
+# encerrar o grupo de processos de um plugin; já usada no workspace; MIT OR Apache-2.0
+libc = "0.2"
 
 [dev-dependencies]
 # o ensaio de ponta a ponta (R9): servidor Soulseek falso e ruído para os FLAC de teste

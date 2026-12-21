@@ -15,6 +15,8 @@ pub struct Estado {
     pub primeiro: bool,
     /// Quantos plugins baixam ao mesmo tempo.
     pub juntos: usize,
+    /// Quantos plugins usam o navegador ao mesmo tempo, qualquer que seja `juntos`.
+    pub navegadores: usize,
 }
 
 impl Default for Estado {
@@ -24,6 +26,7 @@ impl Default for Estado {
             opcoes: BTreeMap::new(),
             primeiro: true,
             juntos: 2,
+            navegadores: 1,
         }
     }
 }

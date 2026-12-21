@@ -2147,6 +2147,7 @@ dependencies = [
  "feedback",
  "i18n",
  "jiff",
+ "libc",
  "regex",
  "rusqlite",
  "rustfft",

@@ -1,0 +1,9 @@
+# O que o app não usa: nem como navegador dos plugins, nem num plugin que dependa dele. Vale para todo mundo.
+# A pessoa pode somar os dela em `plugins/bloqueio/*.toml`, nunca tirar os daqui.
+#
+# [[bloqueio]]
+# nome = "Navegador Exemplo"
+# contem = ["navegadorexemplo"]   # opcional: sem a linha, procura o nome
+# motivo = "a frase que aparece na tela"
+#
+# Maiúsculas, espaços e sinais não contam: "navegadorexemplo" também acha NAVEGADOR_EXEMPLO_HOME.
