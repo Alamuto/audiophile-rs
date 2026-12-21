@@ -501,7 +501,7 @@ fun FolhaOferta20(nav: Navegacao, fechar: () -> Unit) {
             LinhaPrevia(Icones.download, tr("Fica baixado, para ouvir sem o PC"), if (tudo) tr("As 200 mais ouvidas e todas as “Amei”") else tr("O que você já escolheu, as 200 mais ouvidas e todas as “Amei”"))
             tem?.takeIf { tudo && it.second > 0 }?.let { LinhaPrevia(Icones.smartphone, tr("Hoje, no celular"), musicas(it.first) + " · " + Formatter.formatShortFileSize(ctx, it.second)) }
             Texto(
-                if (tudo) tr("O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC não é tocada.") else tr("Você confere antes de aplicar."),
+                if (tudo) tr("O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC fica como está.") else tr("Você confere antes de aplicar."),
                 Tokens.tipoCallout,
                 linhas = 6,
                 modifier = Modifier.padding(vertical = Tokens.x3),

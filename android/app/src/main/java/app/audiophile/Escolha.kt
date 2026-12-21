@@ -381,7 +381,7 @@ class Escolha(private val pc: Pc, private val e: Estado, private val ctx: androi
                     Ui.confirmar =
                         Triple(
                             trf("Tirar {n} do celular?", "n" to plural(sai, tr("música"), tr("músicas"))),
-                            tr("No PC elas continuam, e dá para ouvir por lá. O que não veio do PC não é tocado."),
+                            tr("No PC elas continuam, e dá para ouvir por lá. O que não veio do PC fica como está."),
                         ) { e.escopo.launch { gravar() } }
                 }
             }

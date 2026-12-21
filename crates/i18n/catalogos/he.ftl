@@ -36,13 +36,41 @@ t-c3c74428 = אין חיבור
 # tr: האוסף במחשב משתנה עכשיו. נסה שוב בעוד רגע.
 t-a4b09184 = האוסף במחשב משתנה עכשיו. נסה שוב בעוד רגע.
 
+# pt: Baixando {x}
+# tr: מוריד {x}
+t-074c1e1d = מוריד { $x }
+
+# pt: No PC elas continuam, e dá para ouvir por lá. O que não veio do PC fica como está.
+# tr: הם נשארים במחשב ואפשר להאזין להם משם. מה שלא הגיע מהמחשב לא נוגעים בו.
+t-306cd7d0 = הם נשארים במחשב ואפשר להאזין להם משם. מה שלא הגיע מהמחשב לא נוגעים בו.
+
 # pt: O PC não respondeu
 # tr: המחשב לא הגיב
 t-6609c6df = המחשב לא הגיב
 
+# pt: Sem o PC agora. Tente quando ele voltar.
+# tr: אין כרגע גישה למחשב. נסה שוב כשיחזור.
+t-7b0b40fe = אין כרגע גישה למחשב. נסה שוב כשיחזור.
+
 # pt: Tirar {n} do celular?
 # tr: להסיר {n} מהטלפון?
 t-cfca2313 = להסיר { $n } מהטלפון?
+
+# pt: Tudo do PC já está na lista de baixar
+# tr: כל מה שמהמחשב כבר ברשימת ההורדה
+t-1b505521 = כל מה שמהמחשב כבר ברשימת ההורדה
+
+# pt: {x} ainda não está pronto no PC para baixar
+# tr: {x} עדיין לא מוכן במחשב להורדה
+t-1eefc8d6 = { $x } עדיין לא מוכן במחשב להורדה
+
+# pt: {x} baixa quando houver Wi-Fi
+# tr: {x} יורד כשיהיה Wi-Fi
+t-10936401 = { $x } יורד כשיהיה Wi-Fi
+
+# pt: {x} não baixa mais; continua para ouvir pelo PC
+# tr: {x} כבר לא יורד; אפשר להמשיך להאזין לו מהמחשב
+t-52db4631 = { $x } כבר לא יורד; אפשר להמשיך להאזין לו מהמחשב
 
 # pt: Não deu: {message}
 # tr: לא הצלחנו: {message}
@@ -188,6 +216,10 @@ t-af39f9f0 = מהירות, גובה צליל ודילוג על שתיקות לא
 # tr: {r}: הבחירה שנעשתה כאן נשמרת
 t-28cac137 = { $r }: הבחירה שנעשתה כאן נשמרת
 
+# pt: Baixa no celular quando chegar no PC
+# tr: יורד לטלפון כשיגיע למחשב
+t-1a3a43ed = יורד לטלפון כשיגיע למחשב
+
 # pt: Celular
 # tr: טלפון
 t-9a05b141 = טלפון
@@ -203,6 +235,10 @@ t-5d8a0787 = הבחירה נשלחה למחשב
 # pt: Esperando o PC permitir
 # tr: ממתין לאישור מהמחשב
 t-3eb7c55c = ממתין לאישור מהמחשב
+
+# pt: Fica só no PC, pronto para ouvir
+# tr: נשאר רק במחשב, מוכן להאזנה
+t-fbd1b83c = נשאר רק במחשב, מוכן להאזנה
 
 # pt: Nenhum PC pareado
 # tr: אין מחשב מצומד
@@ -231,6 +267,10 @@ t-154732d5 = בקשה נשלחה למחשב: גרסה טובה יותר של { $
 # pt: Pedido ao PC: {rotulo}
 # tr: בקשה נשלחה למחשב: {rotulo}
 t-548d1ef4 = בקשה נשלחה למחשב: { $rotulo }
+
+# pt: Pronto para ouvir: {x}
+# tr: מוכן להאזנה: {x}
+t-b159e236 = מוכן להאזנה: { $x }
 
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: מקבל את {album} במלואו מהמחשב ({n})
@@ -460,6 +500,10 @@ t-dba5aa4b = הרצועות נשארות בספרייה; רק הפלייליסט
 # tr: הורדת הרצועות החסרות (Soulseek)
 t-6d9ac1ec = הורדת הרצועות החסרות (Soulseek)
 
+# pt: Baixar no celular
+# tr: הורד לטלפון
+t-5b02bc87 = הורד לטלפון
+
 # pt: Completar a discografia de {art}
 # tr: השלמת הדיסקוגרפיה של {art}
 t-a0787559 = השלמת הדיסקוגרפיה של { $art }
@@ -488,9 +532,17 @@ t-b2313b7a = פס הייצור של המחשב
 # tr: הצמדה לספרייה
 t-dfaba4f4 = הצמדה לספרייה
 
+# pt: Manter sempre no celular
+# tr: שמור תמיד בטלפון
+t-a1e3ec5f = שמור תמיד בטלפון
+
 # pt: Nome da playlist
 # tr: שם הפלייליסט
 t-bfa7b1cb = שם הפלייליסט
+
+# pt: Não baixar mais
+# tr: הפסק הורדה
+t-ad4140bf = הפסק הורדה
 
 # pt: O álbum toca a seguir
 # tr: האלבום יתנגן הבא
@@ -571,6 +623,10 @@ t-7fd024fa = השמעה בערבוב
 # pt: a esteira roda lá
 # tr: פס הייצור פועל שם
 t-7791f975 = פס הייצור פועל שם
+
+# pt: escolhido por você
+# tr: לפי בחירתך
+t-55a04e67 = לפי בחירתך
 
 # pt: o PC procura e manda
 # tr: המחשב מחפש ושולח
@@ -780,6 +836,10 @@ t-82d2b87f = אין קשר עם המחשב: הרצועה הזו לא נמצאת 
 # tr: רק במחשב, והוא לא מגיב
 t-0d914dac = רק במחשב, והוא לא מגיב
 
+# pt: A biblioteca do celular como estava · {mb}
+# tr: ספריית הטלפון כפי שהייתה · {mb}
+t-ae0d452b = ספריית הטלפון כפי שהייתה · { $mb }
+
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: ה-DAC מקבל את הרצועה בקצב ובעומק הסיביות המקוריים, בלי ערבוב ובלי הגברה. נכנס לתוקף בפתיחה הבאה של האפליקציה.
 t-14bdcd12 = Android 14+: ה-DAC מקבל את הרצועה בקצב ובעומק הסיביות המקוריים, בלי ערבוב ובלי הגברה. נכנס לתוקף בפתיחה הבאה של האפליקציה.
@@ -948,6 +1008,14 @@ t-374d87f9 = אין מחשב
 # tr: ב"חזרה על הרצועה", משהה בסוף במקום להתחיל מחדש
 t-60e1669f = ב"חזרה על הרצועה", משהה בסוף במקום להתחיל מחדש
 
+# pt: Não deu para voltar à cópia
+# tr: לא ניתן לחזור לעותק
+t-24620c1a = לא ניתן לחזור לעותק
+
+# pt: O app reabre com as playlists, as “Amei” e as estatísticas daquele dia. A biblioteca de agora também fica guardada. Os arquivos de música não mudam.
+# tr: האפליקציה נפתחת עם רשימות ההשמעה, “האהובות” והסטטיסטיקות של אותו יום. הספרייה הנוכחית נשמרת גם היא. קבצי המוזיקה לא משתנים.
+t-f4892d7c = האפליקציה נפתחת עם רשימות ההשמעה, “האהובות” והסטטיסטיקות של אותו יום. הספרייה הנוכחית נשמרת גם היא. קבצי המוזיקה לא משתנים.
+
 # pt: O que está nelas fica fora da coleção
 # tr: מה שנמצא בהן נשאר מחוץ לאוסף
 t-964caa46 = מה שנמצא בהן נשאר מחוץ לאוסף
@@ -1067,6 +1135,14 @@ t-1772546b = גרסה, משוב ורישיונות
 # pt: Vibração ao tocar
 # tr: רטט בהקשה
 t-a2a96e11 = רטט בהקשה
+
+# pt: Voltar à cópia de {dia}
+# tr: חזור לעותק מ-{dia}
+t-8cae42da = חזור לעותק מ-{ $dia }
+
+# pt: Voltar à cópia de {dia}?
+# tr: לחזור לעותק מ-{dia}?
+t-5b534e7f = לחזור לעותק מ-{ $dia }?
 
 # pt: bit-perfect
 # tr: bit-perfect
@@ -1343,6 +1419,10 @@ t-2de51ea3 = הקישו להצגה או הסתרה; החיצים משנים את
 # pt: Tudo da biblioteca já está no Início.
 # tr: כל מה שבספרייה כבר מופיע בדף הבית.
 t-be8e23df = כל מה שבספרייה כבר מופיע בדף הבית.
+
+# pt: {hiRes} em alta resolução
+# tr: {hiRes} ברזולוציה גבוהה
+t-7c30e631 = { $hiRes } ברזולוציה גבוהה
 
 # pt: {hiRes} em alta resolução · tudo no aparelho, sem internet
 # tr: {hiRes} ברזולוציה גבוהה · הכול במכשיר, בלי אינטרנט
@@ -1672,6 +1752,10 @@ t-33f67cdb = { $nome } לא ענה למדידה
 # tr: זה המקסימום: אם הרשת לא תספיק, הרצועה הבאה תגיע קלה יותר. דרך ה-relay, המוזיקה מגיעה בקצב של עד 96 kbps.
 t-38591ad8 = זה המקסימום: אם הרשת לא תספיק, הרצועה הבאה תגיע קלה יותר. דרך ה-relay, המוזיקה מגיעה בקצב של עד 96 kbps.
 
+# pt: A coleção inteira do PC agora toca aqui pela rede, em casa e fora.
+# tr: כל אוסף המחשב מתנגן עכשיו כאן ברשת, בבית ומחוצה לו.
+t-02e2f140 = כל אוסף המחשב מתנגן עכשיו כאן ברשת, בבית ומחוצה לו.
+
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: הבחירה השתנתה גם במחשב. איחדתי את שתיהן: בדוק לפני שמחילים.
 t-8d071858 = הבחירה השתנתה גם במחשב. איחדתי את שתיהן: בדוק לפני שמחילים.
@@ -1691,6 +1775,10 @@ t-709ad462 = מחיל…
 # pt: Aplicar
 # tr: החל
 t-9d5e19e3 = החל
+
+# pt: As 200 mais ouvidas e todas as “Amei”
+# tr: ה-200 הנשמעים ביותר וכל “האהובות”
+t-13739db3 = ה-200 הנשמעים ביותר וכל “האהובות”
 
 # pt: As músicas delas, e as que entrarem depois
 # tr: השירים שלהם, ואלה שיגיעו אחר כך
@@ -1752,6 +1840,10 @@ t-5f26ab61 = בדוק את האיות או החלף את המסנן.
 # tr: אהבתי
 t-ab5d87da = אהבתי
 
+# pt: Deixar como está
+# tr: להשאיר כמו שזה
+t-8ee8c0da = להשאיר כמו שזה
+
 # pt: Descartar
 # tr: ביטול
 t-98568a5a = ביטול
@@ -1764,6 +1856,10 @@ t-1a62c54c = בטל את כולם
 # tr: בטל את «{x}»
 t-b4d3d0bb = בטל את «{ $x }»
 
+# pt: Dá para mudar depois em Baixado no celular
+# tr: אפשר לשנות את זה אחר כך ב“הורד לטלפון”
+t-cce2f369 = אפשר לשנות את זה אחר כך ב“הורד לטלפון”
+
 # pt: E o que entrar nele depois
 # tr: ומה שייכנס אליו אחר כך
 t-71c76592 = ומה שייכנס אליו אחר כך
@@ -1771,6 +1867,10 @@ t-71c76592 = ומה שייכנס אליו אחר כך
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: הוא נקרא בפעם הראשונה שהטלפון מוצא את המחשב. אחר כך הוא נשמר, ואפשר לבחור גם בלעדיו.
 t-41cf2b0a = הוא נקרא בפעם הראשונה שהטלפון מוצא את המחשב. אחר כך הוא נשמר, ואפשר לבחור גם בלעדיו.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar. Sempre fica 1 GB livre no celular.
+# tr: קודם נכנסים השירים אחד אחד, אחר כך מה שנבחר ידנית, הנשמעים ביותר, “האהובות” ולבסוף מה שנשאר. תמיד נשארים פנויים 1 GB בטלפון.
+t-4dd85b2f = קודם נכנסים השירים אחד אחד, אחר כך מה שנבחר ידנית, הנשמעים ביותר, “האהובות” ולבסוף מה שנשאר. תמיד נשארים פנויים 1 GB בטלפון.
 
 # pt: Escolha aplicada
 # tr: הבחירה הוחלה
@@ -1804,6 +1904,10 @@ t-05dbc78f = חסרים { $a }. הגדר הגבלת מקום או בחר פחו�
 # tr: החישוב במחשב…
 t-4c60560c = החישוב במחשב…
 
+# pt: Fica baixado, para ouvir sem o PC
+# tr: נשאר מורד, להאזנה בלי המחשב
+t-87c406dc = נשאר מורד, להאזנה בלי המחשב
+
 # pt: Fora do limite de espaço
 # tr: מעל הגבלת המקום
 t-da58a5e7 = מעל הגבלת המקום
@@ -1811,6 +1915,10 @@ t-da58a5e7 = מעל הגבלת המקום
 # pt: Guardado aqui. Falta o PC para conferir e aplicar.
 # tr: נשמר כאן. צריך את המחשב כדי לבדוק ולהחיל.
 t-d489c8e7 = נשמר כאן. צריך את המחשב כדי לבדוק ולהחיל.
+
+# pt: Hoje, no celular
+# tr: היום, בטלפון
+t-b2ba5cc8 = היום, בטלפון
 
 # pt: Há mudanças que ainda não foram aplicadas
 # tr: יש שינויים שעוד לא הוחלו
@@ -1848,6 +1956,10 @@ t-3b0dafbc = הפעל עכשיו
 # tr: הגבלת מקום בטלפון
 t-47b7ba59 = הגבלת מקום בטלפון
 
+# pt: Limite de {a} · {b} livres no celular
+# tr: מגבלה {a} · {b} פנויים בטלפון
+t-b4ca0a3c = מגבלה { $a } · { $b } פנויים בטלפון
+
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: ניקוי פעיל: במחשב, מה שהגיע דרך «הכול» ולא הושמע כ־{n} חודשים יוצא מכאן.
 t-318a6590 = ניקוי פעיל: במחשב, מה שהגיע דרך «הכול» ולא הושמע כ־{ $n } חודשים יוצא מכאן.
@@ -1868,6 +1980,10 @@ t-1e1c83ae = סמן הכול
 # tr: סמן את «{x}»
 t-d0b1dffd = סמן את «{ $x }»
 
+# pt: Músicas mais ouvidas
+# tr: השירים הנשמעים ביותר
+t-24cda33f = השירים הנשמעים ביותר
+
 # pt: Músicas uma a uma
 # tr: שירים אחד-אחד
 t-fa5e5065 = שירים אחד-אחד
@@ -1887,6 +2003,10 @@ t-483c1124 = שום דבר חדש לא מגיע, ומה שכבר בטלפון נ
 # pt: Nada: já está tudo aqui
 # tr: כלום: הכול כבר כאן
 t-f8339cdb = כלום: הכול כבר כאן
+
+# pt: No PC e nos seus aparelhos, com mais peso para o que você ouviu há pouco. A lista muda sozinha.
+# tr: במחשב ובמכשירים שלך, עם משקל גדול יותר למה שהאזנת לאחרונה. הרשימה משתנה לבד.
+t-fce70c37 = במחשב ובמכשירים שלך, עם משקל גדול יותר למה שהאזנת לאחרונה. הרשימה משתנה לבד.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: במחשב הם נשארים, וחוזרים אם תבחר אותם שוב. מה שלא הגיע מהמחשב לא נוגעים בו.
@@ -1912,6 +2032,18 @@ t-f6e81d3d = מה ביקשתי מכאן
 # tr: מה שאני מקבל מהמחשב
 t-b4a3fe99 = מה שאני מקבל מהמחשב
 
+# pt: O que você já escolheu, as 200 mais ouvidas e todas as “Amei”
+# tr: מה שכבר בחרת, ה-200 הנשמעים ביותר וכל “האהובות”
+t-c9d71754 = מה שכבר בחרת, ה-200 הנשמעים ביותר וכל “האהובות”
+
+# pt: O resto da coleção você ouve pelo PC, sem ocupar espaço.
+# tr: את שאר האוסף תשמע מהמחשב, בלי לתפוס מקום.
+t-e01ab296 = את שאר האוסף תשמע מהמחשב, בלי לתפוס מקום.
+
+# pt: O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC fica como está.
+# tr: השאר יוצא מהטלפון ומשחרר מקום, אבל רק אחרי שתראה את המספרים ותאשר, ורק מה שהמחשב מאשר שיש לו. מוזיקה שלא הגיעה מהמחשב נשארת ללא נגיעה.
+t-b13226c4 = השאר יוצא מהטלפון ומשחרר מקום, אבל רק אחרי שתראה את המספרים ותאשר, ורק מה שהמחשב מאשר שיש לו. מוזיקה שלא הגיעה מהמחשב נשארת ללא נגיעה.
+
 # pt: O álbum inteiro
 # tr: האלבום השלם
 t-9185d8b6 = האלבום השלם
@@ -1928,9 +2060,17 @@ t-2d0f7b86 = בקשות שנעשות בטלפון הזה מגיעות ברגע �
 # tr: מספר אחר
 t-0c0aba1e = מספר אחר
 
+# pt: Ouça tudo sem baixar
+# tr: להאזין להכול בלי להוריד
+t-2969fd62 = להאזין להכול בלי להוריד
+
 # pt: Para baixar
 # tr: להורדה
 t-33619016 = להורדה
+
+# pt: Quantas músicas mais ouvidas?
+# tr: כמה מהנשמעים ביותר?
+t-53ad3ddd = כמה מהנשמעים ביותר?
 
 # pt: Quantos álbuns mais tocados?
 # tr: כמה אלבומים מושמעים ביותר?
@@ -1992,6 +2132,14 @@ t-4728dd2e = הצג את השירים של { $x }
 # tr: הצג אילו
 t-9025b8e7 = הצג אילו
 
+# pt: Ver quanto libera
+# tr: ראה כמה יתפנה
+t-e58e6e95 = ראה כמה יתפנה
+
+# pt: Você confere antes de aplicar.
+# tr: אתה בודק לפני שמחילים.
+t-5953855c = אתה בודק לפני שמחילים.
+
 # pt: Volte e escolha outro.
 # tr: חזור ובחר אחר.
 t-a2db786e = חזור ובחר אחר.
@@ -1999,6 +2147,10 @@ t-a2db786e = חזור ובחר אחר.
 # pt: e mais {n}
 # tr: ועוד {n}
 t-c82df446 = ועוד { $n }
+
+# pt: {b} livres no celular
+# tr: {b} פנויים בטלפון
+t-cf59e41b = { $b } פנויים בטלפון
 
 # pt: {n} para baixar
 # tr: {n} להורדה
@@ -2032,6 +2184,14 @@ t-cb6c309d = Audiophile נבנה על ידי אדם אחד בזמנו הפנוי
 # tr: רק זה, ולא שום דבר אחר, יוצא מהטלפון. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > באים במקום שמות, קבצים וכתובות.
 t-b7c4b3a0 = רק זה, ולא שום דבר אחר, יוצא מהטלפון. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > באים במקום שמות, קבצים וכתובות.
 
+# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
+# tr: אוסף המחשב מתנגן גם הרחק מהבית, קל יותר לחיסכון בנתונים. הבדיקה הזו בודקת אם המחשב עונה דרך נתוני סלולר.
+t-42ac0e04 = אוסף המחשב מתנגן גם הרחק מהבית, קל יותר לחיסכון בנתונים. הבדיקה הזו בודקת אם המחשב עונה דרך נתוני סלולר.
+
+# pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
+# tr: כל אוסף המחשב מופיע כאן ומתנגן מיד, בלי להוריד קודם.
+t-31172c2b = כל אוסף המחשב מופיע כאן ומתנגן מיד, בלי להוריד קודם.
+
 # pt: A música chega como arquivo e toca sem internet.
 # tr: המוזיקה מגיעה כקבצים ומתנגנת ללא אינטרנט.
 t-3c455485 = המוזיקה מגיעה כקבצים ומתנגנת ללא אינטרנט.
@@ -2039,6 +2199,10 @@ t-3c455485 = המוזיקה מגיעה כקבצים ומתנגנת ללא אינ
 # pt: A música do PC já está neste celular.
 # tr: המוזיקה מהמחשב כבר נמצאת בטלפון הזה.
 t-94f87201 = המוזיקה מהמחשב כבר נמצאת בטלפון הזה.
+
+# pt: A música do PC já toca neste celular.
+# tr: המוזיקה מהמחשב כבר מתנגנת בטלפון הזה.
+t-cdfdc38a = המוזיקה מהמחשב כבר מתנגנת בטלפון הזה.
 
 # pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
 # tr: מוזיקה גדולה ממתינה לחיבור ישיר. ברשת ה-Wi-Fi של המחשב היא מגיעה מיד.
@@ -2048,9 +2212,21 @@ t-524c7723 = מוזיקה גדולה ממתינה לחיבור ישיר. ברש�
 # tr: הניסיון האחרון נעצר: {motivo}
 t-5dee8065 = הניסיון האחרון נעצר: { $motivo }
 
+# pt: Abra a sua biblioteca e toque em qualquer música.
+# tr: פתח את הספרייה שלך ולחץ על כל שיר.
+t-4fedf5ec = פתח את הספרייה שלך ולחץ על כל שיר.
+
+# pt: Abrir a biblioteca
+# tr: פתח את הספרייה
+t-8f5cad10 = פתח את הספרייה
+
 # pt: Abrir o PC
 # tr: פתיחת המחשב
 t-38bfb2c3 = פתיחת המחשב
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
+# tr: ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון ומתנגנים גם בלי אינטרנט. אפשר לשנות את הכמות, להוסיף אמנים, אלבומים ורשימות השמעה, ולהגדיר מגבלת מקום.
+t-c7579176 = ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון ומתנגנים גם בלי אינטרנט. אפשר לשנות את הכמות, להוסיף אמנים, אלבומים ורשימות השמעה, ולהגדיר מגבלת מקום.
 
 # pt: Chamando o PC…
 # tr: מתקשר למחשב…
@@ -2064,6 +2240,10 @@ t-957f9137 = כבה את ה-Wi-Fi של הטלפון לדקה כדי לבדוק.
 # tr: מהצימוד ועד שהמוזיקה מתנגנת כאן. האפליקציה מסמנת לבד מה הצליח.
 t-4a26d2ba = מהצימוד ועד שהמוזיקה מתנגנת כאן. האפליקציה מסמנת לבד מה הצליח.
 
+# pt: Escolher o que fica baixado
+# tr: בחר מה נשאר מורד
+t-ac913cbf = בחר מה נשאר מורד
+
 # pt: Escolher o que vem
 # tr: בחירה מה יגיע
 t-ee8f303c = בחירה מה יגיע
@@ -2076,9 +2256,17 @@ t-8863374c = הטלפון הזה מקבל רק מה שבחרת.
 # tr: עדיין צריך לאשר את הטלפון הזה במחשב: פתח שם מכשירים.
 t-66eff14a = עדיין צריך לאשר את הטלפון הזה במחשב: פתח שם מכשירים.
 
+# pt: Fica baixado: {escolha}.
+# tr: נשאר מורד: {escolha}.
+t-72919745 = נשאר מורד: { $escolha }.
+
 # pt: Fica para depois
 # tr: אחר כך
 t-0126fde0 = אחר כך
+
+# pt: Fica para quando o PC tiver música: ela aparece aqui sozinha.
+# tr: זה ממתין עד שיהיה במחשב מוזיקה: היא תופיע כאן לבד.
+t-69713e2b = זה ממתין עד שיהיה במחשב מוזיקה: היא תופיע כאן לבד.
 
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: זה יישאר לזמן שבו למחשב יהיה מוזיקה: היא תגיע לבד בסנכרון הבא.
@@ -2096,9 +2284,17 @@ t-483b3936 = במחשב, פתח מכשירים. אחר כך סרוק מכאן א
 # tr: לא מתחיל? בדוק שהמחשב דלוק עם Audiophile פתוח, ושהשניים באותה רשת Wi-Fi.
 t-6f24c95a = לא מתחיל? בדוק שהמחשב דלוק עם Audiophile פתוח, ושהשניים באותה רשת Wi-Fi.
 
+# pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
+# tr: לא מתנגן? בדוק שהמחשב דולק ושה-Audiophile פתוח.
+t-9403867d = לא מתנגן? בדוק שהמחשב דולק ושה-Audiophile פתוח.
+
 # pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
 # tr: למחשב עדיין אין מוזיקה לשלוח, וזה בסדר: כשתגיע לשם מוזיקה, היא תישלח לבד.
 t-2a366391 = למחשב עדיין אין מוזיקה לשלוח, וזה בסדר: כשתגיע לשם מוזיקה, היא תישלח לבד.
+
+# pt: O PC ainda não tem música, e tudo bem: quando chegar alguma por lá, ela aparece aqui sozinha.
+# tr: במחשב עוד אין מוזיקה, וזה בסדר: כשיגיע לשם משהו, הוא יופיע כאן לבד.
+t-4326db99 = במחשב עוד אין מוזיקה, וזה בסדר: כשיגיע לשם משהו, הוא יופיע כאן לבד.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: המחשב כבר ענה דרך נתונים ניידים.
@@ -2152,6 +2348,10 @@ t-6f06ac6d = סנכרון עכשיו
 # tr: בדיקה עכשיו
 t-354c3a36 = בדיקה עכשיו
 
+# pt: Tocar uma música do PC
+# tr: השמעת שיר מהמחשב
+t-3082b09f = השמעת שיר מהמחשב
+
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: הקש על סנכרן עכשיו והשאר את האפליקציה פתוחה בפעם הראשונה.
 t-c2534085 = הקש על סנכרן עכשיו והשאר את האפליקציה פתוחה בפעם הראשונה.
@@ -2167,6 +2367,10 @@ t-2b19231b = הכול מגיע, עד שתבחר. אפשר לקבל רק כמה �
 # pt: Você está nos dados móveis. O teste gasta quase nada.
 # tr: אתה על נתונים ניידים. הבדיקה צורכת כמעט כלום.
 t-ca55f168 = אתה על נתונים ניידים. הבדיקה צורכת כמעט כלום.
+
+# pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
+# tr: המחשב הוא שמוצא, מוריד ושומר את המוזיקה. הטלפון מבקש ומאזין דרכו.
+t-bfe8805d = המחשב הוא שמוצא, מוריד ושומר את המוזיקה. הטלפון מבקש ומאזין דרכו.
 
 # pt:  · direto
 # tr:  · ישיר
@@ -2192,6 +2396,10 @@ t-29162074 = אמן ואלבום (או רצועה)
 # tr: A–Z
 t-cab5b917 = A–Z
 
+# pt: Baixar no celular também
+# tr: הורד גם לטלפון
+t-b2e0da68 = הורד גם לטלפון
+
 # pt: Baixar o volume do PC
 # tr: הנמכת עוצמת הקול במחשב
 t-04d71df1 = הנמכת עוצמת הקול במחשב
@@ -2203,6 +2411,10 @@ t-28f62509 = הדבקת הקישור
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: עם Audiophile במחשב אפשר לבקש מכאן אלבומים (הוא מחפש, מוריד ובודק את האיכות), לקבל את המוזיקה בטלפון אוטומטית ולשלוט במה שמתנגן שם. בלי חשבון, בלי ענן: רק המחשב שלך.
 t-3153308c = עם Audiophile במחשב אפשר לבקש מכאן אלבומים (הוא מחפש, מוריד ובודק את האיכות), לקבל את המוזיקה בטלפון אוטומטית ולשלוט במה שמתנגן שם. בלי חשבון, בלי ענן: רק המחשב שלך.
+
+# pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
+# tr: כשהוא כבוי, זה מגיע למחשב ואתה מאזין מכאן בלי לתפוס מקום.
+t-94a8fbc0 = כשהוא כבוי, זה מגיע למחשב ואתה מאזין מכאן בלי לתפוס מקום.
 
 # pt: Discografia
 # tr: דיסקוגרפיה
@@ -2228,6 +2440,10 @@ t-ef5dd88e = חיבור הטלפון למחשב
 # tr: קישור המחשב
 t-82f0b24f = קישור המחשב
 
+# pt: Longe do PC agora: dá para ouvir a coleção, e o que falta baixar espera o caminho direto.
+# tr: כרגע אתה רחוק מהמחשב: אפשר להאזין לאוסף, ומה שנשאר להורדה ממתין לנתיב הישיר.
+t-7700b9d7 = כרגע אתה רחוק מהמחשב: אפשר להאזין לאוסף, ומה שנשאר להורדה ממתין לנתיב הישיר.
+
 # pt: Mexidos por último
 # tr: ששונו לאחרונה
 t-4d22fb77 = ששונו לאחרונה
@@ -2251,6 +2467,10 @@ t-75d21cec = לא ניתן לקבל: { $motivo }
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.
 t-2db648dd = המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.
+
+# pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
+# tr: למחשב אין את הקבצים האלה. הם הולכים לתיקיית גרסאות בטלפון ונמחקים סופית אחרי 30 יום.
+t-98f28c4e = למחשב אין את הקבצים האלה. הם הולכים לתיקיית גרסאות בטלפון ונמחקים סופית אחרי 30 יום.
 
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: הטלפון מפסיק לבקש ולסנכרן. המוזיקה שכבר הגיעה נשארת.
@@ -2279,6 +2499,14 @@ t-1a5ac945 = בקשות
 # pt: Pedir música
 # tr: בקשת מוזיקה
 t-915ea927 = בקשת מוזיקה
+
+# pt: Pronto para ouvir
+# tr: מוכן להאזנה
+t-f01eaa7e = מוכן להאזנה
+
+# pt: Pronto para ouvir · baixando no celular
+# tr: מוכן להאזנה · מוריד לטלפון
+t-a911650e = מוכן להאזנה · מוריד לטלפון
 
 # pt: Próxima no PC
 # tr: הבא במחשב
@@ -2319,6 +2547,10 @@ t-777900bc = רק ללא אובדן
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: ינסה שוב בעצמו בעוד רגע.
 t-c6c17d6d = ינסה שוב בעצמו בעוד רגע.
+
+# pt: Tirar mesmo assim
+# tr: להסיר בכל זאת
+t-59d3b163 = להסיר בכל זאת
 
 # pt: Tocando no PC
 # tr: מתנגן במחשב
@@ -2364,6 +2596,10 @@ t-c2142074 = { $naFila } בקשות ממתינות שהמחשב יחזור
 # tr: {naFila} בקשות בתור: {motivo}. ינסה שוב לבד.
 t-b9254fb1 = { $naFila } בקשות בתור: { $motivo }. ינסה שוב לבד.
 
+# pt: {n} ficaram no celular porque o PC não tem mais o mesmo arquivo.
+# tr: {n} נשארו בטלפון כי למחשב כבר אין את אותו קובץ.
+t-07d269b3 = { $n } נשארו בטלפון כי למחשב כבר אין את אותו קובץ.
+
 # pt: {n} não fazem mais parte da escolha e continuam no celular.
 # tr: {n} כבר לא חלק מהבחירה ונשארים בטלפון.
 t-530557ad = { $n } כבר לא חלק מהבחירה ונשארים בטלפון.
@@ -2395,6 +2631,10 @@ t-f7b36f0e = לאשר בכל זאת
 # pt: Aceito
 # tr: אושר
 t-920b38de = אושר
+
+# pt: Chegou no PC. As faixas aparecem aqui em instantes.
+# tr: זה הגיע למחשב. הרצועות יופיעו כאן עוד רגע.
+t-a2b116f3 = זה הגיע למחשב. הרצועות יופיעו כאן עוד רגע.
 
 # pt: Escolha a fonte
 # tr: בחירת המקור
@@ -2463,6 +2703,10 @@ t-a8187143 = איכות חשודה בספקטרום
 # pt: Tentando de novo
 # tr: מנסה שוב
 t-08520617 = מנסה שוב
+
+# pt: Tocando do pedido
+# tr: מתנגן מהבקשה
+t-ddf21551 = מתנגן מהבקשה
 
 # pt: Trocar a fonte
 # tr: החלפת המקור
@@ -3816,6 +4060,14 @@ t-7e24d0ad = אמן
 # tr: אמנים
 t-71f4cd7a = אמנים
 
+# pt: as {a0} músicas mais ouvidas
+# tr: ה-{a0} הנשמעים ביותר
+t-3f485674 = ה-{ $a0 } הנשמעים ביותר
+
+# pt: as “Amei”
+# tr: ה“אהובות” שלך
+t-d40e0f08 = ה“אהובות” שלך
+
 # pt: música
 # tr: שיר
 t-f702a791 = שיר
@@ -4884,6 +5136,10 @@ t-15b7d664 = הבאה
 # tr: יומנים, נתונים וביצועים
 t-49f3af11 = יומנים, נתונים וביצועים
 
+# pt: Relay próprio
+# tr: ה-relay שלך
+t-a19dc6c4 = ה-relay שלך
+
 # pt: Reprodução
 # tr: השמעה
 t-240131ad = השמעה
@@ -4951,6 +5207,10 @@ t-8e4fbfc6 = Windows, מגש, קיצורי דרך, התקנה ועדכונים
 # pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
 # tr: https://api.github.com/repos/OWNER/REPO/releases · ריק מכבה
 t-2097353e = https://api.github.com/repos/OWNER/REPO/releases · ריק מכבה
+
+# pt: https://relay.exemplo.org · vazio usa os públicos
+# tr: https://relay.example.org · ריק משתמש בציבוריים
+t-78f93f15 = https://relay.example.org · ריק משתמש בציבוריים
 
 # pt: perfil colado
 # tr: פרופיל מודבק
@@ -5292,6 +5552,10 @@ t-dfc0ad41 = "התחל רדיו" בתפריט של שיר יוצר תור של �
 # tr: "השלמת הדיסקוגרפיה" בתפריט של אמן מציג את האלבומים החסרים ומבקש את אלה שתרצה.
 t-855da0be = "השלמת הדיסקוגרפיה" בתפריט של אמן מציג את האלבומים החסרים ומבקש את אלה שתרצה.
 
+# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
+# tr: כל אוסף המחשב מופיע בטלפון ומתנגן מיד, בלי הורדה קודם. בבית מגיע הקובץ המקורי; מחוץ לבית, גרסה קלה.
+t-5d2e827c = כל אוסף המחשב מופיע בטלפון ומתנגן מיד, בלי הורדה קודם. בבית מגיע הקובץ המקורי; מחוץ לבית, גרסה קלה.
+
 # pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
 # tr: החשבון נכנס, אבל אף אחד לא ענה לחיפוש הבדיקה. בדוק מה עלול להפריע.
 t-5a5f65a9 = החשבון נכנס, אבל אף אחד לא ענה לחיפוש הבדיקה. בדוק מה עלול להפריע.
@@ -5327,6 +5591,14 @@ t-23937027 = עדיין לא זמין כאן
 # pt: Amei, na sua biblioteca
 # tr: אהבתי, בספרייה שלך
 t-5f646ea1 = אהבתי, בספרייה שלך
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
+# tr: ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון, באיכות טובה, ומתנגנים גם במטוס. “הורד לטלפון”, בתפריט של אלבום או שיר, שומר עוד.
+t-b24c635f = ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון, באיכות טובה, ומתנגנים גם במטוס. “הורד לטלפון”, בתפריט של אלבום או שיר, שומר עוד.
+
+# pt: As mais ouvidas e as “Amei” já ficam no celular
+# tr: הנשמעים ביותר ו“האהובות” כבר נשמרים בטלפון
+t-e14129e9 = הנשמעים ביותר ו“האהובות” כבר נשמרים בטלפון
 
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: מוריד. אם האדם עסוק, זה ממתין לתורו בתור שלו.
@@ -5411,6 +5683,10 @@ t-eb651ff1 = מ-Spotify לכאן: איפה כל דבר נמצא
 # pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
 # tr: העדף מי שיש לו מקום פנוי: זה מתחיל מיד. האחרים נכנסים לתור.
 t-302a7aa8 = העדף מי שיש לו מקום פנוי: זה מתחיל מיד. האחרים נכנסים לתור.
+
+# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
+# tr: ב“אבחון החיבור”, בטלפון, רואים מאיזה נתיב מגיעה המוזיקה וכמה נתונים נוצלו החודש.
+t-80dfac8e = ב“אבחון החיבור”, בטלפון, רואים מאיזה נתיב מגיעה המוזיקה וכמה נתונים נוצלו החודש.
 
 # pt: Entrando na rede…
 # tr: מתחבר לרשת…
@@ -5520,6 +5796,14 @@ t-340d1b3e = אני לא משתמש ב-Spotify
 # tr: גילוי מנגן קטעים ממוזיקה שכבר יש לך וכמעט לא שמעת.
 t-a2d0e721 = גילוי מנגן קטעים ממוזיקה שכבר יש לך וכמעט לא שמעת.
 
+# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
+# tr: המחשב צריך להיות דולק ו-Audiophile פתוח. כל עוד הוא פתוח, המחשב לא נרדם; המסך עשוי להיכבות.
+t-1d28b035 = המחשב צריך להיות דולק ו-Audiophile פתוח. כל עוד הוא פתוח, המחשב לא נרדם; המסך עשוי להיכבות.
+
+# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
+# tr: המחשב מוצא, מוריד, מסדר ומשמיע. הטלפון מנגן את אוסף המחשב דרך הרשת ושומר את השירים שאתה שומע הכי הרבה.
+t-174815b3 = המחשב מוצא, מוריד, מסדר ומשמיע. הטלפון מנגן את אוסף המחשב דרך הרשת ושומר את השירים שאתה שומע הכי הרבה.
+
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek מנותק. התחבר כדי שתוכל לחפש.
 t-26444cf6 = Soulseek מנותק. התחבר כדי שתוכל לחפש.
@@ -5531,6 +5815,10 @@ t-63bb9cac = Soulseek דחה את הכניסה: { $m }
 # pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
 # tr: הקובץ הגיע. בדוק מה מגיע ולחץ על "הבא ל-Audiophile".
 t-31904d5d = הקובץ הגיע. בדוק מה מגיע ולחץ על "הבא ל-Audiophile".
+
+# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
+# tr: הטלפון מוצא את המחשב לבד, בכל רשת, בלי לפתוח פורט בנתב. מה שהורד מתנגן גם בלי רשת.
+t-b8019f4c = הטלפון מוצא את המחשב לבד, בכל רשת, בלי לפתוח פורט בנתב. מה שהורד מתנגן גם בלי רשת.
 
 # pt: O celular controla o que toca no PC
 # tr: הטלפון שולט במה שמתנגן במחשב
@@ -5568,6 +5856,10 @@ t-ff18263a = השרת קיבל את הקלט, אך לא אישר את החשבו
 # tr: הכפתורים בשורה התחתונה
 t-e7fffd3f = הכפתורים בשורה התחתונה
 
+# pt: Ouvir no celular sem baixar
+# tr: האזנה בטלפון בלי הורדה
+t-dcb892e7 = האזנה בטלפון בלי הורדה
+
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
 t-84c4905a = מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
@@ -5603,6 +5895,10 @@ t-1c8d741f = הדלק קודם את פס הייצור: הוא מסדר את מה
 # pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
 # tr: חפש שיר שאתה אוהב והורד אחת מהתוצאות. אין לך רעיון? נסה את The Slip של Nine Inch Nails: הלהקה עצמה שחררה את האלבום בחינם.
 t-63dedd6a = חפש שיר שאתה אוהב והורד אחת מהתוצאות. אין לך רעיון? נסה את The Slip של Nine Inch Nails: הלהקה עצמה שחררה את האלבום בחינם.
+
+# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
+# tr: כששתי הרשתות לא מאפשרות חיבור ישיר, המוזיקה עוברת מוצפנת דרך שרת relay, עד 96 kbps. אז המורדים ממתינים לנתיב הישיר.
+t-d0a21902 = כששתי הרשתות לא מאפשרות חיבור ישיר, המוזיקה עוברת מוצפנת דרך שרת relay, עד 96 kbps. אז המורדים ממתינים לנתיב הישיר.
 
 # pt: Retrospectiva
 # tr: סיכום שנה
@@ -6301,6 +6597,18 @@ t-ae3f303f = אמנים קודם
 # tr: עוד לא התחבר
 t-d0f67a4b = עוד לא התחבר
 
+# pt: BAIXADO NO CELULAR
+# tr: הורד לטלפון
+t-56614a3a = הורד לטלפון
+
+# pt: Baixada no celular
+# tr: הורד לטלפון
+t-dbb10b6c = הורד לטלפון
+
+# pt: Baixado em {nome}
+# tr: הורד ל-{nome}
+t-989da2cc = הורד ל-{ $nome }
+
 # pt: Cancelar
 # tr: ביטול
 t-ea3d2b54 = ביטול
@@ -6373,6 +6681,10 @@ t-a2b99f7e = שינוי
 # tr: שירים מפלייליסטים
 t-98066a0d = שירים מפלייליסטים
 
+# pt: MÚSICAS MAIS OUVIDAS
+# tr: השירים הנשמעים ביותר
+t-01d338df = השירים הנשמעים ביותר
+
 # pt: MÚSICAS UMA A UMA
 # tr: שירים אחד-אחד
 t-32312bc5 = שירים אחד-אחד
@@ -6401,13 +6713,29 @@ t-bd89126b = קוד חדש
 # tr: לא
 t-dffa0840 = לא
 
+# pt: O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
+# tr: האפליקציה בטלפון הזה ישנה מלפני 2.0: עדכן אותה כדי להאזין לכל האוסף בלי הורדה. כל השאר ממשיך לעבוד.
+t-407e5b87 = האפליקציה בטלפון הזה ישנה מלפני 2.0: עדכן אותה כדי להאזין לכל האוסף בלי הורדה. כל השאר ממשיך לעבוד.
+
 # pt: O canal dos aparelhos está desligado
 # tr: ערוץ המכשירים כבוי
 t-04ee9f7e = ערוץ המכשירים כבוי
 
+# pt: O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.
+# tr: מה שנשמר בטלפון, להאזנה בלי המחשב; שאר האוסף מתנגן ברשת. האפשרויות מצטברות, ואפשר לשנות גם מהטלפון. עם מגבלה נכנסים קודם השירים אחד אחד, אחר כך מה שנבחר ידנית, הנשמעים ביותר, “האהובות” ולבסוף מה שנשאר.
+t-64fde6db = מה שנשמר בטלפון, להאזנה בלי המחשב; שאר האוסף מתנגן ברשת. האפשרויות מצטברות, ואפשר לשנות גם מהטלפון. עם מגבלה נכנסים קודם השירים אחד אחד, אחר כך מה שנבחר ידנית, הנשמעים ביותר, “האהובות” ולבסוף מה שנשאר.
+
 # pt: O que foi pedido pelo celular
 # tr: מה שהתבקש מהטלפון
 t-f54694c2 = מה שהתבקש מהטלפון
+
+# pt: OUVINDO AGORA
+# tr: מתנגן עכשיו
+t-34327fe7 = מתנגן עכשיו
+
+# pt: OUVIU POR ÚLTIMO
+# tr: הושמע לאחרונה
+t-5411fe06 = הושמע לאחרונה
 
 # pt: Ou digite o código · {a0}
 # tr: או הקלידו את הקוד · {a0}
@@ -6440,6 +6768,10 @@ t-d4f2636d = אישור
 # pt: Permitir de novo
 # tr: אישור מחדש
 t-dc465e38 = אישור מחדש
+
+# pt: Qualidade original
+# tr: איכות מקורית
+t-15c38ef8 = איכות מקורית
 
 # pt: Quer parear · pediu {a0}
 # tr: רוצה לבצע צימוד · ביקש {a0}
@@ -6476,6 +6808,10 @@ t-1b498dec = מסיר מהמכשיר את מה שהגיע דרך "הכול" ול
 # pt: Tirar {a0} e salvar
 # tr: הסר {a0} ושמור
 t-7e8f29b6 = הסר { $a0 } ושמור
+
+# pt: Todas as “Amei”
+# tr: כל “האהובות”
+t-73c07f93 = כל “האהובות”
 
 # pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
 # tr: כל מה שבתיקיית המוכנים. מה שמסומן למטה נכנס קודם רק כשיש הגבלת מקום.
@@ -6516,6 +6852,18 @@ t-82ae43ea = מחוברים
 # pt: e mais {a0}
 # tr: ועוד {a0}
 t-7abbef95 = ועוד { $a0 }
+
+# pt: fora de casa, direto
+# tr: מחוץ לבית, ישירות
+t-8da42991 = מחוץ לבית, ישירות
+
+# pt: na rede de casa
+# tr: ברשת הבית
+t-d1cf3caf = ברשת הבית
+
+# pt: pelo relay
+# tr: דרך relay
+t-6caa8c06 = דרך relay
 
 # pt: vale mais {a0} min
 # tr: תקף עוד {a0} דק׳
@@ -7105,6 +7453,10 @@ t-fd28706a = 3 שע׳
 # tr: 6 שע׳
 t-b07506d9 = 6 שע׳
 
+# pt: A biblioteca como estava neste dia · {mb} MB
+# tr: הספרייה כפי שהייתה ביום הזה · {mb} MB
+t-04530aa2 = הספרייה כפי שהייתה ביום הזה · { $mb } MB
+
 # pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
 # tr: הספרייה מפסיקה לקרוא את {a0} (הקבצים נשארים במקומם)
 t-8823d62c = הספרייה מפסיקה לקרוא את { $a0 } (הקבצים נשארים במקומם)
@@ -7152,6 +7504,10 @@ t-592b2dd0 = נפתח ממוזער בכניסה ל-Windows
 # pt: Abrir a pasta de temas
 # tr: פתיחת תיקיית ערכות הנושא
 t-c2eef1d4 = פתיחת תיקיית ערכות הנושא
+
+# pt: Abrir o guia
+# tr: פתח את המדריך
+t-62961b30 = פתח את המדריך
 
 # pt: Abrir site
 # tr: פתיחת האתר
@@ -7245,6 +7601,10 @@ t-ff9a8b47 = אמן / (שנה) אלבום / 01 - רצועה
 # tr: אלה של האפליקציה הולכים לטלפון; אלה של הטלפון חוזרים
 t-de3792ff = אלה של האפליקציה הולכים לטלפון; אלה של הטלפון חוזרים
 
+# pt: As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
+# tr: הגרסאות הקלות שנוצרו לטלפון נשמרות מוכנות לפעם הבאה · {mb} MB בשימוש
+t-da243d07 = הגרסאות הקלות שנוצרו לטלפון נשמרות מוכנות לפעם הבאה · { $mb } MB בשימוש
+
 # pt: As versões para o celular (o Syncthing leva)
 # tr: הגרסאות לטלפון (Syncthing מעביר)
 t-f84ba297 = הגרסאות לטלפון (Syncthing מעביר)
@@ -7288,6 +7648,10 @@ t-69317266 = דירוג
 # pt: Avisos
 # tr: התראות
 t-455c3a0c = התראות
+
+# pt: Baixado no celular
+# tr: הורד לטלפון
+t-6e78351a = הורד לטלפון
 
 # pt: Baixando e conferindo o pacote… o app recomeça sozinho
 # tr: מוריד ובודק את החבילה… האפליקציה תופעל מחדש מעצמה
@@ -7401,6 +7765,10 @@ t-93d79a3b = לחצו כדי להחליף
 # tr: עמודות רשימת הרצועות
 t-e25f6a17 = עמודות רשימת הרצועות
 
+# pt: Com o app aberto
+# tr: כשהאפליקציה פתוחה
+t-a490c5dd = כשהאפליקציה פתוחה
+
 # pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
 # tr: כמו שהיה לפני האיחוד. לא הועבר אף קובץ, אז שום דבר לא אובד
 t-b7bdcd37 = כמו שהיה לפני האיחוד. לא הועבר אף קובץ, אז שום דבר לא אובד
@@ -7408,6 +7776,10 @@ t-b7bdcd37 = כמו שהיה לפני האיחוד. לא הועבר אף קוב�
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: איך המכשיר מציג את המחשב הזה · {nome}
 t-03cd6f83 = איך המכשיר מציג את המחשב הזה · { $nome }
+
+# pt: Como o celular acha o PC, o Tailscale e como montar um relay próprio
+# tr: איך הטלפון מוצא את המחשב, Tailscale ואיך מקימים relay משלך
+t-2e6ae1df = איך הטלפון מוצא את המחשב, Tailscale ואיך מקימים relay משלך
 
 # pt: Completar metadados
 # tr: השלמת מטא-נתונים
@@ -7484,6 +7856,10 @@ t-10d15b45 = Crossfade
 # pt: Curadoria
 # tr: ניהול האוסף
 t-1870e5cf = ניהול האוסף
+
+# pt: Cópias da biblioteca
+# tr: עותקי ספרייה
+t-797d3ed2 = עותקי ספרייה
 
 # pt: Da interface; nomes de músicas, artistas e álbuns ficam como estão
 # tr: של הממשק; שמות שירים, אמנים ואלבומים נשארים כפי שהם
@@ -7605,6 +7981,10 @@ t-a8394a30 = בחר…
 # tr: הסתרת רצועות כפולות
 t-4dd33749 = הסתרת רצועות כפולות
 
+# pt: Espaço das conversões
+# tr: מקום להמרות
+t-e388d2bb = מקום להמרות
+
 # pt: Estatísticas do PC
 # tr: סטטיסטיקות המחשב
 t-04187dbb = סטטיסטיקות המחשב
@@ -7620,6 +8000,10 @@ t-21cdeab0 = פס הייצור פעיל
 # pt: Estilo do visualizador
 # tr: סגנון הוויזואליזציה
 t-9e1f63fb = סגנון הוויזואליזציה
+
+# pt: Esvaziar
+# tr: רוקן
+t-21f47c1e = רוקן
 
 # pt: Evitar distorção
 # tr: מניעת עיוות
@@ -7641,6 +8025,10 @@ t-039b036d = מדבר ישירות עם כרטיס הקול: bit-perfect כשה�
 # tr: יצירה בעצמכם
 t-1140ff87 = יצירה בעצמכם
 
+# pt: Fechar e voltar
+# tr: סגור וחזור
+t-0e364121 = סגור וחזור
+
 # pt: Fechar para a área de notificação
 # tr: סגירה לאזור ההודעות
 t-3b91c2d6 = סגירה לאזור ההודעות
@@ -7652,6 +8040,10 @@ t-f7ca18fb = מסנן
 # pt: Filtro {n}
 # tr: מסנן {n}
 t-166c3c27 = מסנן { $n }
+
+# pt: Fora de casa
+# tr: מחוץ לבית
+t-836c74aa = מחוץ לבית
 
 # pt: Formato dos prontos
 # tr: פורמט הקבצים המוכנים
@@ -7973,6 +8365,10 @@ t-e067294d = לא ניתן לבדוק: { $e }
 # tr: Nicotine+ מפסיק להתחבר מעצמו, האפליקציה הזו עולה עם Windows במקום הישנה ומצטרפת ל"פתיחה באמצעות". האפליקציה תופעל מחדש
 t-7a2c4a4f = Nicotine+ מפסיק להתחבר מעצמו, האפליקציה הזו עולה עם Windows במקום הישנה ומצטרפת ל"פתיחה באמצעות". האפליקציה תופעל מחדש
 
+# pt: O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve
+# tr: המחשב לא נרדם, כדי שהטלפון יוכל להאזין; המסך עשוי להיכבות. על סוללה, רק כל עוד מכשיר מאזין
+t-1b82765b = המחשב לא נרדם, כדי שהטלפון יוכל להאזין; המסך עשוי להיכבות. על סוללה, רק כל עוד מכשיר מאזין
+
 # pt: O Soulseek deixa de compartilhar {a0}
 # tr: Soulseek מפסיק לשתף את {a0}
 t-01011464 = Soulseek מפסיק לשתף את { $a0 }
@@ -7980,6 +8376,10 @@ t-01011464 = Soulseek מפסיק לשתף את { $a0 }
 # pt: O Soulseek passa a compartilhar esta pasta
 # tr: Soulseek מתחיל לשתף את התיקייה הזו
 t-2940a29e = Soulseek מתחיל לשתף את התיקייה הזו
+
+# pt: O app fecha e a biblioteca volta a ser a deste dia. A de agora também fica guardada. A música não muda.
+# tr: האפליקציה נסגרת והספרייה חוזרת למצבה באותו יום. הנוכחית נשמרת גם היא. המוזיקה שלך לא משתנה.
+t-fd1ffdcb = האפליקציה נסגרת והספרייה חוזרת למצבה באותו יום. הנוכחית נשמרת גם היא. המוזיקה שלך לא משתנה.
 
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: הטלפון מבצע צימוד, מבקש אלבומים, שולט בנגן ומקבל את המוכנים
@@ -8089,9 +8489,21 @@ t-a2fe7692 = מקורי
 # tr: הורדות שמתבצעות כעת יוצאות מ-{a0} ועוברות לתיקייה פנימית של האפליקציה
 t-c49d20ba = הורדות שמתבצעות כעת יוצאות מ-{ $a0 } ועוברות לתיקייה פנימית של האפליקציה
 
+# pt: Ouvir fora de casa
+# tr: האזנה מחוץ לבית
+t-382d9a2d = האזנה מחוץ לבית
+
+# pt: Ouvir no celular
+# tr: האזנה בטלפון
+t-dc97795f = האזנה בטלפון
+
 # pt: Ouvir os sons
 # tr: השמעת הצלילים
 t-c5860abd = השמעת הצלילים
+
+# pt: PC acordado
+# tr: המחשב ער
+t-5d19c0ef = המחשב ער
 
 # pt: Pacote
 # tr: חבילה
@@ -8241,6 +8653,10 @@ t-72eb2e1c = איכות הקבצים המוכנים
 # tr: איכות ועטיפה
 t-e75af6bd = איכות ועטיפה
 
+# pt: Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu
+# tr: כשאין נתיב ישיר, המוזיקה עוברת מוצפנת דרך relay ציבוריים. למי שיש שרת, אפשר להשתמש בשלו
+t-75113be2 = כשאין נתיב ישיר, המוזיקה עוברת מוצפנת דרך relay ציבוריים. למי שיש שרת, אפשר להשתמש בשלו
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: כמה האפליקציה רושמת כדי למצוא תקלות. תקף בפתיחה הבאה
 t-d88da3e8 = כמה האפליקציה רושמת כדי למצוא תקלות. תקף בפתיחה הבאה
@@ -8384,6 +8800,10 @@ t-50503df4 = צבעים בלבד
 # pt: Só o título
 # tr: שם בלבד
 t-5b997173 = שם בלבד
+
+# pt: Só ouvindo
+# tr: רק בזמן האזנה
+t-291937a4 = רק בזמן האזנה
 
 # pt: Só vale no formato capa
 # tr: תקף רק בפריסת עטיפה
@@ -8545,6 +8965,10 @@ t-ec2e9f44 = יש לכם כבר את הגרסה החדשה ביותר
 # tr: מחזיר את הפרופיל ואת Windows לנקודת השחזור האחרונה. האפליקציה תופעל מחדש
 t-a0054826 = מחזיר את הפרופיל ואת Windows לנקודת השחזור האחרונה. האפליקציה תופעל מחדש
 
+# pt: Voltar a esta
+# tr: חזור לזה
+t-b9372e81 = חזור לזה
+
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: חזרה למסך, או פתיחה מחדש של האפליקציה, משאירה את הרשימה במקום שבו עצרתם
 t-7547e2ff = חזרה למסך, או פתיחה מחדש של האפליקציה, משאירה את הרשימה במקום שבו עצרתם
@@ -8696,6 +9120,14 @@ t-8c40c430 = { $p } · כבוי
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · מה שתוריד מגיע לכאן מסודר (שנה באוסף)
 t-8ea7db4b = { $p } · מה שתוריד מגיע לכאן מסודר (שנה באוסף)
+
+# pt: {relay} · ligado
+# tr: {relay} · מחובר
+t-b29e0aa9 = { $relay } · מחובר
+
+# pt: {relay} · sem resposta por enquanto; os públicos ajudam
+# tr: {relay} · לא עונה לעת עתה; הציבוריים עוזרים
+t-ae9be0a1 = { $relay } · לא עונה לעת עתה; הציבוריים עוזרים
 
 # pt: {sub} · não escolhida
 # tr: {sub} · לא נבחר
@@ -9321,6 +9753,10 @@ t-f5d5f602 = משוב
 # tr: אחר כך הוא נשאר בתפריט העליון, תחת עזרה.
 t-7de973fa = אחר כך הוא נשאר בתפריט העליון, תחת עזרה.
 
+# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
+# tr: אחר כך נסה לצאת מ-Wi-Fi ולנגן שיר. התוצאה מופיעה שם, במדריך של האפליקציה.
+t-f214ec76 = אחר כך נסה לצאת מ-Wi-Fi ולנגן שיר. התוצאה מופיעה שם, במדריך של האפליקציה.
+
 # pt: Dúvidas rápidas
 # tr: שאלות מהירות
 t-61536cb8 = שאלות מהירות
@@ -9341,6 +9777,10 @@ t-904f0a12 = בוצע
 # tr: העבר לטלפון
 t-878ce430 = העבר לטלפון
 
+# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
+# tr: בטלפון לחץ על כל שיר: הוא מגיע מהמחשב מיד. ב“הורד לטלפון” בוחרים מה נשמר.
+t-8fa95745 = בטלפון לחץ על כל שיר: הוא מגיע מהמחשב מיד. ב“הורד לטלפון” בוחרים מה נשמר.
+
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
 t-f70f89b0 = לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
@@ -9352,6 +9792,10 @@ t-f8614a86 = נתקעת? אולי האדם כיבה את המחשב שלו. נס
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: הקובץ לא הופיע? גרור אותו אל מסך Spotify.
 t-09d90ccc = הקובץ לא הופיע? גרור אותו אל מסך Spotify.
+
+# pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
+# tr: הטלפון מנגן את כל האוסף שלך, בלי הורדה, ושומר את השירים שאתה שומע הכי הרבה.
+t-5b505ee1 = הטלפון מנגן את כל האוסף שלך, בלי הורדה, ושומר את השירים שאתה שומע הכי הרבה.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: המדריך מוביל אותך מהחיפוש הראשון ועד המוזיקה בטלפון.

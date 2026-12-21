@@ -36,13 +36,41 @@ t-c3c74428 = geen verbinding
 # tr: De collectie op de pc verandert nu. Probeer het zo nog eens.
 t-a4b09184 = De collectie op de pc verandert nu. Probeer het zo nog eens.
 
+# pt: Baixando {x}
+# tr: {x} wordt gedownload
+t-074c1e1d = { $x } wordt gedownload
+
+# pt: No PC elas continuam, e dá para ouvir por lá. O que não veio do PC fica como está.
+# tr: Ze blijven op de pc staan, en je kunt ze daar beluisteren. Wat niet van de pc kwam, blijft ongemoeid.
+t-306cd7d0 = Ze blijven op de pc staan, en je kunt ze daar beluisteren. Wat niet van de pc kwam, blijft ongemoeid.
+
 # pt: O PC não respondeu
 # tr: De pc reageerde niet
 t-6609c6df = De pc reageerde niet
 
+# pt: Sem o PC agora. Tente quando ele voltar.
+# tr: De pc is nu niet bereikbaar. Probeer het opnieuw als hij weer beschikbaar is.
+t-7b0b40fe = De pc is nu niet bereikbaar. Probeer het opnieuw als hij weer beschikbaar is.
+
 # pt: Tirar {n} do celular?
 # tr: {n} van de telefoon verwijderen?
 t-cfca2313 = { $n } van de telefoon verwijderen?
+
+# pt: Tudo do PC já está na lista de baixar
+# tr: Alles van de pc staat al op de downloadlijst
+t-1b505521 = Alles van de pc staat al op de downloadlijst
+
+# pt: {x} ainda não está pronto no PC para baixar
+# tr: {x} is op de pc nog niet klaar om te downloaden
+t-1eefc8d6 = { $x } is op de pc nog niet klaar om te downloaden
+
+# pt: {x} baixa quando houver Wi-Fi
+# tr: {x} wordt gedownload zodra er wifi is
+t-10936401 = { $x } wordt gedownload zodra er wifi is
+
+# pt: {x} não baixa mais; continua para ouvir pelo PC
+# tr: {x} wordt niet meer gedownload; je kunt het nog via de pc beluisteren
+t-52db4631 = { $x } wordt niet meer gedownload; je kunt het nog via de pc beluisteren
 
 # pt: Não deu: {message}
 # tr: Mislukt: {message}
@@ -188,6 +216,10 @@ t-af39f9f0 = snelheid, toonhoogte en stiltes overslaan bestaan hier niet
 # tr: {r}: je keuze hier blijft behouden
 t-28cac137 = { $r }: je keuze hier blijft behouden
 
+# pt: Baixa no celular quando chegar no PC
+# tr: Wordt op de telefoon gezet zodra het de pc bereikt
+t-1a3a43ed = Wordt op de telefoon gezet zodra het de pc bereikt
+
 # pt: Celular
 # tr: Telefoon
 t-9a05b141 = Telefoon
@@ -203,6 +235,10 @@ t-5d8a0787 = Keuze naar de pc gestuurd
 # pt: Esperando o PC permitir
 # tr: Wachten tot de pc het toestaat
 t-3eb7c55c = Wachten tot de pc het toestaat
+
+# pt: Fica só no PC, pronto para ouvir
+# tr: Staat alleen op de pc, klaar om te beluisteren
+t-fbd1b83c = Staat alleen op de pc, klaar om te beluisteren
 
 # pt: Nenhum PC pareado
 # tr: Geen pc gekoppeld
@@ -231,6 +267,10 @@ t-154732d5 = Verzoek aan de pc: betere versie van { $album }
 # pt: Pedido ao PC: {rotulo}
 # tr: Verzoek aan de pc: {rotulo}
 t-548d1ef4 = Verzoek aan de pc: { $rotulo }
+
+# pt: Pronto para ouvir: {x}
+# tr: Klaar om te beluisteren: {x}
+t-b159e236 = Klaar om te beluisteren: { $x }
 
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: {album} volledig van de pc ontvangen ({n})
@@ -460,6 +500,10 @@ t-dba5aa4b = De nummers blijven in de bibliotheek; alleen de afspeellijst verdwi
 # tr: Ontbrekende nummers downloaden (Soulseek)
 t-6d9ac1ec = Ontbrekende nummers downloaden (Soulseek)
 
+# pt: Baixar no celular
+# tr: Downloaden naar telefoon
+t-5b02bc87 = Downloaden naar telefoon
+
 # pt: Completar a discografia de {art}
 # tr: Discografie van {art} aanvullen
 t-a0787559 = Discografie van { $art } aanvullen
@@ -488,9 +532,17 @@ t-b2313b7a = Pc-pipeline
 # tr: Vastzetten in bibliotheek
 t-dfaba4f4 = Vastzetten in bibliotheek
 
+# pt: Manter sempre no celular
+# tr: Altijd op de telefoon houden
+t-a1e3ec5f = Altijd op de telefoon houden
+
 # pt: Nome da playlist
 # tr: Naam van de afspeellijst
 t-bfa7b1cb = Naam van de afspeellijst
+
+# pt: Não baixar mais
+# tr: Niet meer downloaden
+t-ad4140bf = Niet meer downloaden
 
 # pt: O álbum toca a seguir
 # tr: Het album speelt hierna
@@ -571,6 +623,10 @@ t-7fd024fa = Willekeurig afspelen
 # pt: a esteira roda lá
 # tr: de pipeline draait daar
 t-7791f975 = de pipeline draait daar
+
+# pt: escolhido por você
+# tr: door jou gekozen
+t-55a04e67 = door jou gekozen
 
 # pt: o PC procura e manda
 # tr: de pc zoekt het op en stuurt het
@@ -780,6 +836,10 @@ t-82d2b87f = Geen contact met de pc: dit nummer staat niet op de telefoon
 # tr: Alleen op de pc, en die reageert niet
 t-0d914dac = Alleen op de pc, en die reageert niet
 
+# pt: A biblioteca do celular como estava · {mb}
+# tr: De bibliotheek van de telefoon zoals die was · {mb}
+t-ae0d452b = De bibliotheek van de telefoon zoals die was · { $mb }
+
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+: de DAC ontvangt het nummer met de originele samplerate en bitdiepte, zonder mixen of versterking. Geldt vanaf de volgende keer dat de app opent.
 t-14bdcd12 = Android 14+: de DAC ontvangt het nummer met de originele samplerate en bitdiepte, zonder mixen of versterking. Geldt vanaf de volgende keer dat de app opent.
@@ -948,6 +1008,14 @@ t-374d87f9 = Geen pc
 # tr: Bij “nummer herhalen” pauzeren aan het einde in plaats van opnieuw beginnen
 t-60e1669f = Bij “nummer herhalen” pauzeren aan het einde in plaats van opnieuw beginnen
 
+# pt: Não deu para voltar à cópia
+# tr: Terugzetten naar de kopie is niet gelukt
+t-24620c1a = Terugzetten naar de kopie is niet gelukt
+
+# pt: O app reabre com as playlists, as “Amei” e as estatísticas daquele dia. A biblioteca de agora também fica guardada. Os arquivos de música não mudam.
+# tr: De app opent weer met de playlists, de “Favorieten” en de statistieken van die dag. De huidige bibliotheek wordt ook bewaard. De muziekbestanden veranderen niet.
+t-f4892d7c = De app opent weer met de playlists, de “Favorieten” en de statistieken van die dag. De huidige bibliotheek wordt ook bewaard. De muziekbestanden veranderen niet.
+
 # pt: O que está nelas fica fora da coleção
 # tr: Wat erin staat, blijft buiten de collectie
 t-964caa46 = Wat erin staat, blijft buiten de collectie
@@ -1067,6 +1135,14 @@ t-1772546b = Versie, feedback en licenties
 # pt: Vibração ao tocar
 # tr: Trillingsfeedback
 t-a2a96e11 = Trillingsfeedback
+
+# pt: Voltar à cópia de {dia}
+# tr: Terug naar de kopie van {dia}
+t-8cae42da = Terug naar de kopie van { $dia }
+
+# pt: Voltar à cópia de {dia}?
+# tr: Terug naar de kopie van {dia}?
+t-5b534e7f = Terug naar de kopie van { $dia }?
 
 # pt: bit-perfect
 # tr: bit-perfect
@@ -1343,6 +1419,10 @@ t-2de51ea3 = Tik om te tonen of te verbergen; de pijlen wijzigen de volgorde.
 # pt: Tudo da biblioteca já está no Início.
 # tr: Alles uit de bibliotheek staat al op Start.
 t-be8e23df = Alles uit de bibliotheek staat al op Start.
+
+# pt: {hiRes} em alta resolução
+# tr: {hiRes} in hoge resolutie
+t-7c30e631 = { $hiRes } in hoge resolutie
 
 # pt: {hiRes} em alta resolução · tudo no aparelho, sem internet
 # tr: {hiRes} in hoge resolutie · alles op het apparaat, zonder internet
@@ -1672,6 +1752,10 @@ t-33f67cdb = { $nome } heeft niet op de meting gereageerd
 # tr: Dit is het maximum: als het netwerk het niet bijhoudt, komt het volgende nummer lichter binnen. Via de relayserver gaat de muziek tot 96 kbps.
 t-38591ad8 = Dit is het maximum: als het netwerk het niet bijhoudt, komt het volgende nummer lichter binnen. Via de relayserver gaat de muziek tot 96 kbps.
 
+# pt: A coleção inteira do PC agora toca aqui pela rede, em casa e fora.
+# tr: De hele collectie van de pc speelt nu hier af via het netwerk, thuis en onderweg.
+t-02e2f140 = De hele collectie van de pc speelt nu hier af via het netwerk, thuis en onderweg.
+
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: De selectie is ook op de pc veranderd. Ik heb de twee samengevoegd: controleer voor je toepast.
 t-8d071858 = De selectie is ook op de pc veranderd. Ik heb de twee samengevoegd: controleer voor je toepast.
@@ -1691,6 +1775,10 @@ t-709ad462 = Toepassen…
 # pt: Aplicar
 # tr: Toepassen
 t-9d5e19e3 = Toepassen
+
+# pt: As 200 mais ouvidas e todas as “Amei”
+# tr: De 200 meest beluisterde en alle “Favorieten”
+t-13739db3 = De 200 meest beluisterde en alle “Favorieten”
 
 # pt: As músicas delas, e as que entrarem depois
 # tr: Hun nummers, en die die later komen
@@ -1752,6 +1840,10 @@ t-5f26ab61 = Controleer de spelling of verander het filter.
 # tr: Likes
 t-ab5d87da = Likes
 
+# pt: Deixar como está
+# tr: Laten zoals het is
+t-8ee8c0da = Laten zoals het is
+
 # pt: Descartar
 # tr: Weggooien
 t-98568a5a = Weggooien
@@ -1764,6 +1856,10 @@ t-1a62c54c = Alles uitvinken
 # tr: {x} uitvinken
 t-b4d3d0bb = { $x } uitvinken
 
+# pt: Dá para mudar depois em Baixado no celular
+# tr: Dat kun je later wijzigen onder Gedownload naar telefoon
+t-cce2f369 = Dat kun je later wijzigen onder Gedownload naar telefoon
+
 # pt: E o que entrar nele depois
 # tr: En wat er later bij komt
 t-71c76592 = En wat er later bij komt
@@ -1771,6 +1867,10 @@ t-71c76592 = En wat er later bij komt
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: Het wordt de eerste keer gelezen als de telefoon de pc vindt. Daarna wordt het bewaard, en je kunt ook zonder de pc kiezen.
 t-41cf2b0a = Het wordt de eerste keer gelezen als de telefoon de pc vindt. Daarna wordt het bewaard, en je kunt ook zonder de pc kiezen.
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar. Sempre fica 1 GB livre no celular.
+# tr: Eerst komen de nummers die één voor één zijn gekozen, daarna de rest die met de hand is gekozen, de meest beluisterde, de “Favorieten” en tot slot wat overblijft. Op de telefoon blijft altijd 1 GB vrij.
+t-4dd85b2f = Eerst komen de nummers die één voor één zijn gekozen, daarna de rest die met de hand is gekozen, de meest beluisterde, de “Favorieten” en tot slot wat overblijft. Op de telefoon blijft altijd 1 GB vrij.
 
 # pt: Escolha aplicada
 # tr: Selectie toegepast
@@ -1804,6 +1904,10 @@ t-05dbc78f = Er mist { $a }. Stel een ruimtelimiet in of kies minder.
 # tr: Bezig met rekenen op de pc…
 t-4c60560c = Bezig met rekenen op de pc…
 
+# pt: Fica baixado, para ouvir sem o PC
+# tr: Blijft gedownload, om te beluisteren zonder de pc
+t-87c406dc = Blijft gedownload, om te beluisteren zonder de pc
+
 # pt: Fora do limite de espaço
 # tr: Over de ruimtelimiet
 t-da58a5e7 = Over de ruimtelimiet
@@ -1811,6 +1915,10 @@ t-da58a5e7 = Over de ruimtelimiet
 # pt: Guardado aqui. Falta o PC para conferir e aplicar.
 # tr: Hier opgeslagen. De pc is nodig om te controleren en toe te passen.
 t-d489c8e7 = Hier opgeslagen. De pc is nodig om te controleren en toe te passen.
+
+# pt: Hoje, no celular
+# tr: Vandaag, op de telefoon
+t-b2ba5cc8 = Vandaag, op de telefoon
 
 # pt: Há mudanças que ainda não foram aplicadas
 # tr: Er zijn wijzigingen die nog niet zijn toegepast
@@ -1848,6 +1956,10 @@ t-3b0dafbc = Nu aanzetten
 # tr: Ruimtelimiet op de telefoon
 t-47b7ba59 = Ruimtelimiet op de telefoon
 
+# pt: Limite de {a} · {b} livres no celular
+# tr: Limiet van {a} · {b} vrij op de telefoon
+t-b4ca0a3c = Limiet van { $a } · { $b } vrij op de telefoon
+
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Opruimen aan: op de pc gaat alles dat via Alles kwam en al {n} maanden niet is gespeeld, hier weg.
 t-318a6590 = Opruimen aan: op de pc gaat alles dat via Alles kwam en al { $n } maanden niet is gespeeld, hier weg.
@@ -1868,6 +1980,10 @@ t-1e1c83ae = Alles aanvinken
 # tr: {x} aanvinken
 t-d0b1dffd = { $x } aanvinken
 
+# pt: Músicas mais ouvidas
+# tr: Meest beluisterde nummers
+t-24cda33f = Meest beluisterde nummers
+
 # pt: Músicas uma a uma
 # tr: Nummers één voor één
 t-fa5e5065 = Nummers één voor één
@@ -1887,6 +2003,10 @@ t-483c1124 = Er komt niets nieuws binnen, en wat al op de telefoon staat blijft.
 # pt: Nada: já está tudo aqui
 # tr: Niets: alles staat hier al
 t-f8339cdb = Niets: alles staat hier al
+
+# pt: No PC e nos seus aparelhos, com mais peso para o que você ouviu há pouco. A lista muda sozinha.
+# tr: Op de pc en je apparaten, met meer gewicht voor wat je onlangs hebt gespeeld. De lijst verandert vanzelf.
+t-fce70c37 = Op de pc en je apparaten, met meer gewicht voor wat je onlangs hebt gespeeld. De lijst verandert vanzelf.
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: Op de pc blijven ze staan, en komen terug als je ze opnieuw kiest. Wat niet van de pc kwam, wordt niet aangeraakt.
@@ -1912,6 +2032,18 @@ t-f6e81d3d = Wat ik hier heb gevraagd
 # tr: Wat ik van de pc ontvang
 t-b4a3fe99 = Wat ik van de pc ontvang
 
+# pt: O que você já escolheu, as 200 mais ouvidas e todas as “Amei”
+# tr: Wat je al hebt gekozen, de 200 meest beluisterde en alle “Favorieten”
+t-c9d71754 = Wat je al hebt gekozen, de 200 meest beluisterde en alle “Favorieten”
+
+# pt: O resto da coleção você ouve pelo PC, sem ocupar espaço.
+# tr: De rest van de collectie beluister je via de pc, zonder ruimte in beslag te nemen.
+t-e01ab296 = De rest van de collectie beluister je via de pc, zonder ruimte in beslag te nemen.
+
+# pt: O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC fica como está.
+# tr: De rest verdwijnt van de telefoon en maakt ruimte vrij, maar pas nadat je de cijfers hebt gezien en bevestigd, en alleen wat de pc bevestigt te hebben. Muziek die niet van de pc kwam, blijft ongemoeid.
+t-b13226c4 = De rest verdwijnt van de telefoon en maakt ruimte vrij, maar pas nadat je de cijfers hebt gezien en bevestigd, en alleen wat de pc bevestigt te hebben. Muziek die niet van de pc kwam, blijft ongemoeid.
+
 # pt: O álbum inteiro
 # tr: Het hele album
 t-9185d8b6 = Het hele album
@@ -1928,9 +2060,17 @@ t-2d0f7b86 = Verzoeken die op deze telefoon worden gedaan, komen binnen zodra ze
 # tr: Ander getal
 t-0c0aba1e = Ander getal
 
+# pt: Ouça tudo sem baixar
+# tr: Alles beluisteren zonder downloaden
+t-2969fd62 = Alles beluisteren zonder downloaden
+
 # pt: Para baixar
 # tr: Om te downloaden
 t-33619016 = Om te downloaden
+
+# pt: Quantas músicas mais ouvidas?
+# tr: Hoeveel meest beluisterde nummers?
+t-53ad3ddd = Hoeveel meest beluisterde nummers?
 
 # pt: Quantos álbuns mais tocados?
 # tr: Hoeveel meest gespeelde albums?
@@ -1992,6 +2132,14 @@ t-4728dd2e = Nummers van { $x } bekijken
 # tr: Bekijk welke
 t-9025b8e7 = Bekijk welke
 
+# pt: Ver quanto libera
+# tr: Zien hoeveel er vrijkomt
+t-e58e6e95 = Zien hoeveel er vrijkomt
+
+# pt: Você confere antes de aplicar.
+# tr: Je controleert het voordat je het toepast.
+t-5953855c = Je controleert het voordat je het toepast.
+
 # pt: Volte e escolha outro.
 # tr: Ga terug en kies een andere.
 t-a2db786e = Ga terug en kies een andere.
@@ -1999,6 +2147,10 @@ t-a2db786e = Ga terug en kies een andere.
 # pt: e mais {n}
 # tr: en nog {n}
 t-c82df446 = en nog { $n }
+
+# pt: {b} livres no celular
+# tr: {b} vrij op de telefoon
+t-cf59e41b = { $b } vrij op de telefoon
 
 # pt: {n} para baixar
 # tr: {n} om te downloaden
@@ -2032,6 +2184,14 @@ t-cb6c309d = Audiophile wordt door één persoon in de vrije tijd gemaakt. Ik zi
 # tr: Alleen dit, en niets anders, verlaat je telefoon. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan in de plaats van namen, bestanden en adressen.
 t-b7c4b3a0 = Alleen dit, en niets anders, verlaat je telefoon. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan in de plaats van namen, bestanden en adressen.
 
+# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
+# tr: De collectie van de pc speelt ook af als je ver van huis bent, lichter om data te sparen. Deze test controleert of de pc antwoordt via mobiele data.
+t-42ac0e04 = De collectie van de pc speelt ook af als je ver van huis bent, lichter om data te sparen. Deze test controleert of de pc antwoordt via mobiele data.
+
+# pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
+# tr: De hele collectie van de pc verschijnt hier en speelt meteen af, zonder eerst te downloaden.
+t-31172c2b = De hele collectie van de pc verschijnt hier en speelt meteen af, zonder eerst te downloaden.
+
 # pt: A música chega como arquivo e toca sem internet.
 # tr: Muziek komt binnen als bestanden en speelt af zonder internet.
 t-3c455485 = Muziek komt binnen als bestanden en speelt af zonder internet.
@@ -2039,6 +2199,10 @@ t-3c455485 = Muziek komt binnen als bestanden en speelt af zonder internet.
 # pt: A música do PC já está neste celular.
 # tr: Muziek van de pc staat al op deze telefoon.
 t-94f87201 = Muziek van de pc staat al op deze telefoon.
+
+# pt: A música do PC já toca neste celular.
+# tr: De muziek van de pc speelt al op deze telefoon.
+t-cdfdc38a = De muziek van de pc speelt al op deze telefoon.
 
 # pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
 # tr: Grote muziek wacht op een directe verbinding. Op hetzelfde wifi-netwerk als de pc komt hij meteen binnen.
@@ -2048,9 +2212,21 @@ t-524c7723 = Grote muziek wacht op een directe verbinding. Op hetzelfde wifi-net
 # tr: De laatste poging stopte: {motivo}
 t-5dee8065 = De laatste poging stopte: { $motivo }
 
+# pt: Abra a sua biblioteca e toque em qualquer música.
+# tr: Open je bibliotheek en tik op een willekeurig nummer.
+t-4fedf5ec = Open je bibliotheek en tik op een willekeurig nummer.
+
+# pt: Abrir a biblioteca
+# tr: Bibliotheek openen
+t-8f5cad10 = Bibliotheek openen
+
 # pt: Abrir o PC
 # tr: De pc openen
 t-38bfb2c3 = De pc openen
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
+# tr: De 200 meest beluisterde en de “Favorieten” worden bewaard en spelen ook zonder internet. Je kunt het aantal wijzigen, artiesten, albums en playlists toevoegen en een opslaglimiet instellen.
+t-c7579176 = De 200 meest beluisterde en de “Favorieten” worden bewaard en spelen ook zonder internet. Je kunt het aantal wijzigen, artiesten, albums en playlists toevoegen en een opslaglimiet instellen.
 
 # pt: Chamando o PC…
 # tr: Verbinden met de pc…
@@ -2064,6 +2240,10 @@ t-957f9137 = Zet de wifi van de telefoon een minuut uit om te testen.
 # tr: Van koppelen tot muziek die hier speelt. De app markeert zelf wat is gelukt.
 t-4a26d2ba = Van koppelen tot muziek die hier speelt. De app markeert zelf wat is gelukt.
 
+# pt: Escolher o que fica baixado
+# tr: Kiezen wat gedownload blijft
+t-ac913cbf = Kiezen wat gedownload blijft
+
 # pt: Escolher o que vem
 # tr: Kies wat binnenkomt
 t-ee8f303c = Kies wat binnenkomt
@@ -2076,9 +2256,17 @@ t-8863374c = Deze telefoon krijgt alleen wat je hebt gekozen.
 # tr: Deze telefoon moet nog op de pc worden toegestaan: open daar Apparaten.
 t-66eff14a = Deze telefoon moet nog op de pc worden toegestaan: open daar Apparaten.
 
+# pt: Fica baixado: {escolha}.
+# tr: Blijft gedownload: {escolha}.
+t-72919745 = Blijft gedownload: { $escolha }.
+
 # pt: Fica para depois
 # tr: Later
 t-0126fde0 = Later
+
+# pt: Fica para quando o PC tiver música: ela aparece aqui sozinha.
+# tr: Dit wacht tot de pc muziek heeft: het verschijnt hier vanzelf.
+t-69713e2b = Dit wacht tot de pc muziek heeft: het verschijnt hier vanzelf.
 
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: Blijft staan tot de pc muziek heeft: hij komt vanzelf bij de volgende synchronisatie.
@@ -2096,9 +2284,17 @@ t-483b3936 = Open op de pc Apparaten. Scan daarna vanaf hier de code die daar ve
 # tr: Start het niet? Controleer of de pc aan staat met Audiophile open, en of beide op hetzelfde wifi-netwerk zitten.
 t-6f24c95a = Start het niet? Controleer of de pc aan staat met Audiophile open, en of beide op hetzelfde wifi-netwerk zitten.
 
+# pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
+# tr: Speelt niet af? Controleer of de pc aan staat, met Audiophile open.
+t-9403867d = Speelt niet af? Controleer of de pc aan staat, met Audiophile open.
+
 # pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
 # tr: De pc heeft nog geen muziek om te sturen, en dat is prima: zodra er daar een komt, komt hij vanzelf.
 t-2a366391 = De pc heeft nog geen muziek om te sturen, en dat is prima: zodra er daar een komt, komt hij vanzelf.
+
+# pt: O PC ainda não tem música, e tudo bem: quando chegar alguma por lá, ela aparece aqui sozinha.
+# tr: De pc heeft nog geen muziek, en dat is prima: zodra er iets binnenkomt, verschijnt het hier vanzelf.
+t-4326db99 = De pc heeft nog geen muziek, en dat is prima: zodra er iets binnenkomt, verschijnt het hier vanzelf.
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: De pc heeft al geantwoord via mobiele data.
@@ -2152,6 +2348,10 @@ t-6f06ac6d = Nu synchroniseren
 # tr: Nu testen
 t-354c3a36 = Nu testen
 
+# pt: Tocar uma música do PC
+# tr: Een nummer van de pc afspelen
+t-3082b09f = Een nummer van de pc afspelen
+
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Tik op Nu synchroniseren en laat de app de eerste keer open.
 t-c2534085 = Tik op Nu synchroniseren en laat de app de eerste keer open.
@@ -2167,6 +2367,10 @@ t-2b19231b = Alles komt binnen, tot je kiest. Je kunt alleen sommige artiesten, 
 # pt: Você está nos dados móveis. O teste gasta quase nada.
 # tr: Je zit op mobiele data. De test verbruikt bijna niets.
 t-ca55f168 = Je zit op mobiele data. De test verbruikt bijna niets.
+
+# pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
+# tr: De pc zoekt, downloadt en bewaart de muziek. De telefoon vraagt erom en speelt het via de pc af.
+t-bfe8805d = De pc zoekt, downloadt en bewaart de muziek. De telefoon vraagt erom en speelt het via de pc af.
 
 # pt:  · direto
 # tr:  · direct
@@ -2192,6 +2396,10 @@ t-29162074 = Artiest en album (of nummer)
 # tr: A–Z
 t-cab5b917 = A–Z
 
+# pt: Baixar no celular também
+# tr: Ook downloaden naar telefoon
+t-b2e0da68 = Ook downloaden naar telefoon
+
 # pt: Baixar o volume do PC
 # tr: Het volume van de pc zachter zetten
 t-04d71df1 = Het volume van de pc zachter zetten
@@ -2203,6 +2411,10 @@ t-28f62509 = Link plakken
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Met Audiophile op je pc vraag je albums van hieruit aan (de pc zoekt, downloadt en controleert de kwaliteit), krijg je de muziek vanzelf op je telefoon en bedien je wat daar speelt. Geen account, geen cloud: alleen je pc.
 t-3153308c = Met Audiophile op je pc vraag je albums van hieruit aan (de pc zoekt, downloadt en controleert de kwaliteit), krijg je de muziek vanzelf op je telefoon en bedien je wat daar speelt. Geen account, geen cloud: alleen je pc.
+
+# pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
+# tr: Als hij uit staat, komt het op de pc terecht en beluister je het vanaf hier zonder ruimte in te nemen.
+t-94a8fbc0 = Als hij uit staat, komt het op de pc terecht en beluister je het vanaf hier zonder ruimte in te nemen.
 
 # pt: Discografia
 # tr: Discografie
@@ -2228,6 +2440,10 @@ t-ef5dd88e = Verbind je telefoon met je pc
 # tr: Link van de pc
 t-82f0b24f = Link van de pc
 
+# pt: Longe do PC agora: dá para ouvir a coleção, e o que falta baixar espera o caminho direto.
+# tr: Nu weg van de pc: je kunt de collectie beluisteren, en wat nog gedownload moet worden, wacht op de directe route.
+t-7700b9d7 = Nu weg van de pc: je kunt de collectie beluisteren, en wat nog gedownload moet worden, wacht op de directe route.
+
 # pt: Mexidos por último
 # tr: Laatst gewijzigd
 t-4d22fb77 = Laatst gewijzigd
@@ -2251,6 +2467,10 @@ t-75d21cec = Ontvangen lukte niet: { $motivo }
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.
 t-2db648dd = De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.
+
+# pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
+# tr: De pc heeft deze bestanden niet. Ze gaan naar een versiemap op de telefoon en worden na 30 dagen definitief verwijderd.
+t-98f28c4e = De pc heeft deze bestanden niet. Ze gaan naar een versiemap op de telefoon en worden na 30 dagen definitief verwijderd.
 
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: De telefoon stopt met aanvragen en synchroniseren. De muziek die al is aangekomen blijft staan.
@@ -2279,6 +2499,14 @@ t-1a5ac945 = Verzoeken
 # pt: Pedir música
 # tr: Muziek aanvragen
 t-915ea927 = Muziek aanvragen
+
+# pt: Pronto para ouvir
+# tr: Klaar om te beluisteren
+t-f01eaa7e = Klaar om te beluisteren
+
+# pt: Pronto para ouvir · baixando no celular
+# tr: Klaar om te beluisteren · downloaden naar telefoon
+t-a911650e = Klaar om te beluisteren · downloaden naar telefoon
 
 # pt: Próxima no PC
 # tr: Volgende op de pc
@@ -2319,6 +2547,10 @@ t-777900bc = Alleen lossless
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: Probeert het zo vanzelf opnieuw.
 t-c6c17d6d = Probeert het zo vanzelf opnieuw.
+
+# pt: Tirar mesmo assim
+# tr: Toch verwijderen
+t-59d3b163 = Toch verwijderen
 
 # pt: Tocando no PC
 # tr: Speelt op de pc
@@ -2364,6 +2596,10 @@ t-c2142074 = { $naFila } verzoek(en) wachten tot de pc weer online is
 # tr: {naFila} verzoek(en) in de wachtrij: {motivo}. Wordt vanzelf opnieuw geprobeerd.
 t-b9254fb1 = { $naFila } verzoek(en) in de wachtrij: { $motivo }. Wordt vanzelf opnieuw geprobeerd.
 
+# pt: {n} ficaram no celular porque o PC não tem mais o mesmo arquivo.
+# tr: {n} bleven op de telefoon omdat de pc niet meer hetzelfde bestand heeft.
+t-07d269b3 = { $n } bleven op de telefoon omdat de pc niet meer hetzelfde bestand heeft.
+
 # pt: {n} não fazem mais parte da escolha e continuam no celular.
 # tr: {n} horen niet meer bij de selectie en blijven op de telefoon.
 t-530557ad = { $n } horen niet meer bij de selectie en blijven op de telefoon.
@@ -2395,6 +2631,10 @@ t-f7b36f0e = Toch accepteren
 # pt: Aceito
 # tr: Geaccepteerd
 t-920b38de = Geaccepteerd
+
+# pt: Chegou no PC. As faixas aparecem aqui em instantes.
+# tr: Aangekomen op de pc. De nummers verschijnen hier zo.
+t-a2b116f3 = Aangekomen op de pc. De nummers verschijnen hier zo.
 
 # pt: Escolha a fonte
 # tr: Kies de bron
@@ -2463,6 +2703,10 @@ t-a8187143 = Verdachte kwaliteit in het spectrum
 # pt: Tentando de novo
 # tr: Opnieuw proberen
 t-08520617 = Opnieuw proberen
+
+# pt: Tocando do pedido
+# tr: Afspelen vanaf het verzoek
+t-ddf21551 = Afspelen vanaf het verzoek
 
 # pt: Trocar a fonte
 # tr: De bron wijzigen
@@ -3816,6 +4060,14 @@ t-7e24d0ad = artiest
 # tr: artiesten
 t-71f4cd7a = artiesten
 
+# pt: as {a0} músicas mais ouvidas
+# tr: de {a0} meest beluisterde nummers
+t-3f485674 = de { $a0 } meest beluisterde nummers
+
+# pt: as “Amei”
+# tr: de “Favorieten”
+t-d40e0f08 = de “Favorieten”
+
 # pt: música
 # tr: nummer
 t-f702a791 = nummer
@@ -4884,6 +5136,10 @@ t-15b7d664 = Volgende
 # tr: Logboeken, gegevens en prestaties
 t-49f3af11 = Logboeken, gegevens en prestaties
 
+# pt: Relay próprio
+# tr: Eigen relay
+t-a19dc6c4 = Eigen relay
+
 # pt: Reprodução
 # tr: Afspelen
 t-240131ad = Afspelen
@@ -4951,6 +5207,10 @@ t-8e4fbfc6 = Windows, systeemvak, sneltoetsen, installatie en updates
 # pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
 # tr: https://api.github.com/repos/OWNER/REPO/releases · leeg zet het uit
 t-2097353e = https://api.github.com/repos/OWNER/REPO/releases · leeg zet het uit
+
+# pt: https://relay.exemplo.org · vazio usa os públicos
+# tr: https://relay.example.org · leeg gebruikt de openbare
+t-78f93f15 = https://relay.example.org · leeg gebruikt de openbare
 
 # pt: perfil colado
 # tr: geplakt profiel
@@ -5292,6 +5552,10 @@ t-dfc0ad41 = "Radio starten" in het menu van een nummer maakt een wachtrij met v
 # tr: "De discografie aanvullen" in het menu van een artiest toont de ontbrekende albums en vraagt die aan die je wilt.
 t-855da0be = "De discografie aanvullen" in het menu van een artiest toont de ontbrekende albums en vraagt die aan die je wilt.
 
+# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
+# tr: De hele collectie van de pc verschijnt op de telefoon en speelt meteen af, zonder eerst te downloaden. Thuis krijg je het originele bestand; onderweg een lichte versie.
+t-5d2e827c = De hele collectie van de pc verschijnt op de telefoon en speelt meteen af, zonder eerst te downloaden. Thuis krijg je het originele bestand; onderweg een lichte versie.
+
 # pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
 # tr: Het account is ingelogd, maar niemand heeft op de testzoekopdracht gereageerd. Kijk wat het kan tegenhouden.
 t-5a5f65a9 = Het account is ingelogd, maar niemand heeft op de testzoekopdracht gereageerd. Kijk wat het kan tegenhouden.
@@ -5327,6 +5591,14 @@ t-23937027 = Hier nog niet beschikbaar
 # pt: Amei, na sua biblioteca
 # tr: Favoriet, in je bibliotheek
 t-5f646ea1 = Favoriet, in je bibliotheek
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
+# tr: De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
+t-b24c635f = De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
+
+# pt: As mais ouvidas e as “Amei” já ficam no celular
+# tr: De meest beluisterde en de “Favorieten” worden al op de telefoon bewaard
+t-e14129e9 = De meest beluisterde en de “Favorieten” worden al op de telefoon bewaard
 
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
@@ -5411,6 +5683,10 @@ t-eb651ff1 = Van Spotify naar hier: waar alles staat
 # pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
 # tr: Geef de voorkeur aan wie een vrije plek heeft: het start meteen. De anderen komen in een wachtrij.
 t-302a7aa8 = Geef de voorkeur aan wie een vrije plek heeft: het start meteen. De anderen komen in een wachtrij.
+
+# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
+# tr: Onder “Verbindingsdiagnose” zie je op de telefoon langs welke weg de muziek binnenkomt en hoeveel data die deze maand heeft gebruikt.
+t-80dfac8e = Onder “Verbindingsdiagnose” zie je op de telefoon langs welke weg de muziek binnenkomt en hoeveel data die deze maand heeft gebruikt.
 
 # pt: Entrando na rede…
 # tr: Verbinden met het netwerk…
@@ -5520,6 +5796,14 @@ t-340d1b3e = Ik gebruik Spotify niet
 # tr: Ontdekken speelt fragmenten van muziek die je al hebt, maar bijna nooit luistert.
 t-a2d0e721 = Ontdekken speelt fragmenten van muziek die je al hebt, maar bijna nooit luistert.
 
+# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
+# tr: De pc moet aan staan, met Audiophile open. Zolang hij open is, slaapt de computer niet; het scherm mag uitgaan.
+t-1d28b035 = De pc moet aan staan, met Audiophile open. Zolang hij open is, slaapt de computer niet; het scherm mag uitgaan.
+
+# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
+# tr: De pc zoekt, downloadt, ordent en speelt af. De telefoon speelt de collectie van de pc af via het netwerk en bewaart de nummers die je het meest beluistert.
+t-174815b3 = De pc zoekt, downloadt, ordent en speelt af. De telefoon speelt de collectie van de pc af via het netwerk en bewaart de nummers die je het meest beluistert.
+
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek is niet verbonden. Maak verbinding om te kunnen zoeken.
 t-26444cf6 = Soulseek is niet verbonden. Maak verbinding om te kunnen zoeken.
@@ -5531,6 +5815,10 @@ t-63bb9cac = Soulseek weigerde de aanmelding: { $m }
 # pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
 # tr: Het bestand is binnen. Bekijk wat er komt en klik op "Naar Audiophile brengen".
 t-31904d5d = Het bestand is binnen. Bekijk wat er komt en klik op "Naar Audiophile brengen".
+
+# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
+# tr: De telefoon vindt de pc vanzelf, op elk netwerk, zonder een poort op de router open te zetten. Wat gedownload is, speelt ook zonder netwerk.
+t-b8019f4c = De telefoon vindt de pc vanzelf, op elk netwerk, zonder een poort op de router open te zetten. Wat gedownload is, speelt ook zonder netwerk.
 
 # pt: O celular controla o que toca no PC
 # tr: De telefoon bestuurt wat er op de pc speelt
@@ -5568,6 +5856,10 @@ t-ff18263a = De server heeft de invoer geaccepteerd, maar het account niet beves
 # tr: De knoppen in de onderbalk
 t-e7fffd3f = De knoppen in de onderbalk
 
+# pt: Ouvir no celular sem baixar
+# tr: Op de telefoon luisteren zonder downloaden
+t-dcb892e7 = Op de telefoon luisteren zonder downloaden
+
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: Gekoppeld. Tik nu op de telefoon op Nu synchroniseren.
 t-84c4905a = Gekoppeld. Tik nu op de telefoon op Nu synchroniseren.
@@ -5603,6 +5895,10 @@ t-1c8d741f = Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het i
 # pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
 # tr: Zoek een nummer dat je leuk vindt en download een van de resultaten. Geen idee? Probeer The Slip van Nine Inch Nails: de band zelf heeft het album gratis vrijgegeven.
 t-63dedd6a = Zoek een nummer dat je leuk vindt en download een van de resultaten. Geen idee? Probeer The Slip van Nine Inch Nails: de band zelf heeft het album gratis vrijgegeven.
+
+# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
+# tr: Als de twee netwerken geen directe verbinding toestaan, gaat de muziek versleuteld via een relayserver, tot 96 kbps. Gedownloade nummers wachten dan op de directe route.
+t-d0a21902 = Als de twee netwerken geen directe verbinding toestaan, gaat de muziek versleuteld via een relayserver, tot 96 kbps. Gedownloade nummers wachten dan op de directe route.
 
 # pt: Retrospectiva
 # tr: Wrapped
@@ -6301,6 +6597,18 @@ t-ae3f303f = ARTIESTEN EERST
 # tr: Nog niet verbonden
 t-d0f67a4b = Nog niet verbonden
 
+# pt: BAIXADO NO CELULAR
+# tr: GEDOWNLOAD NAAR TELEFOON
+t-56614a3a = GEDOWNLOAD NAAR TELEFOON
+
+# pt: Baixada no celular
+# tr: Gedownload naar telefoon
+t-dbb10b6c = Gedownload naar telefoon
+
+# pt: Baixado em {nome}
+# tr: Gedownload naar {nome}
+t-989da2cc = Gedownload naar { $nome }
+
 # pt: Cancelar
 # tr: Annuleren
 t-ea3d2b54 = Annuleren
@@ -6373,6 +6681,10 @@ t-a2b99f7e = Wijzigen
 # tr: NUMMERS UIT AFSPEELLIJSTEN
 t-98066a0d = NUMMERS UIT AFSPEELLIJSTEN
 
+# pt: MÚSICAS MAIS OUVIDAS
+# tr: MEEST BELUISTERDE NUMMERS
+t-01d338df = MEEST BELUISTERDE NUMMERS
+
 # pt: MÚSICAS UMA A UMA
 # tr: NUMMERS ÉÉN VOOR ÉÉN
 t-32312bc5 = NUMMERS ÉÉN VOOR ÉÉN
@@ -6401,13 +6713,29 @@ t-bd89126b = Nieuwe code
 # tr: Nee
 t-dffa0840 = Nee
 
+# pt: O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
+# tr: De app op deze telefoon is van vóór 2.0: werk hem bij om de hele collectie zonder downloaden te beluisteren. De rest blijft werken.
+t-407e5b87 = De app op deze telefoon is van vóór 2.0: werk hem bij om de hele collectie zonder downloaden te beluisteren. De rest blijft werken.
+
 # pt: O canal dos aparelhos está desligado
 # tr: Het apparatenkanaal staat uit
 t-04ee9f7e = Het apparatenkanaal staat uit
 
+# pt: O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.
+# tr: Wat op de telefoon bewaard wordt, om te beluisteren zonder de pc; de rest van de collectie speelt via het netwerk af. De opties tellen op, en je kunt ze ook op de telefoon wijzigen. Met een limiet komen eerst de nummers die één voor één zijn gekozen, daarna de rest die met de hand is gekozen, de meest beluisterde, de “Favorieten” en tot slot wat overblijft.
+t-64fde6db = Wat op de telefoon bewaard wordt, om te beluisteren zonder de pc; de rest van de collectie speelt via het netwerk af. De opties tellen op, en je kunt ze ook op de telefoon wijzigen. Met een limiet komen eerst de nummers die één voor één zijn gekozen, daarna de rest die met de hand is gekozen, de meest beluisterde, de “Favorieten” en tot slot wat overblijft.
+
 # pt: O que foi pedido pelo celular
 # tr: Wat vanaf de telefoon is gevraagd
 t-f54694c2 = Wat vanaf de telefoon is gevraagd
+
+# pt: OUVINDO AGORA
+# tr: NU AAN HET LUISTEREN
+t-34327fe7 = NU AAN HET LUISTEREN
+
+# pt: OUVIU POR ÚLTIMO
+# tr: LAATST BELUISTERD
+t-5411fe06 = LAATST BELUISTERD
 
 # pt: Ou digite o código · {a0}
 # tr: Of typ de code · {a0}
@@ -6440,6 +6768,10 @@ t-d4f2636d = Toestaan
 # pt: Permitir de novo
 # tr: Opnieuw toestaan
 t-dc465e38 = Opnieuw toestaan
+
+# pt: Qualidade original
+# tr: Originele kwaliteit
+t-15c38ef8 = Originele kwaliteit
 
 # pt: Quer parear · pediu {a0}
 # tr: Wil koppelen · vroeg {a0}
@@ -6476,6 +6808,10 @@ t-1b498dec = Haalt van het apparaat wat via "alles" kwam en in die tijd daar nie
 # pt: Tirar {a0} e salvar
 # tr: {a0} verwijderen en opslaan
 t-7e8f29b6 = { $a0 } verwijderen en opslaan
+
+# pt: Todas as “Amei”
+# tr: Alle “Favorieten”
+t-73c07f93 = Alle “Favorieten”
 
 # pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
 # tr: Alles in de map Klaar. Wat hieronder is aangevinkt komt alleen eerst binnen als er een ruimtelimiet is.
@@ -6516,6 +6852,18 @@ t-82ae43ea = online
 # pt: e mais {a0}
 # tr: en {a0} meer
 t-7abbef95 = en { $a0 } meer
+
+# pt: fora de casa, direto
+# tr: buiten huis, direct
+t-8da42991 = buiten huis, direct
+
+# pt: na rede de casa
+# tr: op het thuisnetwerk
+t-d1cf3caf = op het thuisnetwerk
+
+# pt: pelo relay
+# tr: via de relay
+t-6caa8c06 = via de relay
 
 # pt: vale mais {a0} min
 # tr: nog {a0} min geldig
@@ -7105,6 +7453,10 @@ t-fd28706a = 3 u
 # tr: 6 u
 t-b07506d9 = 6 u
 
+# pt: A biblioteca como estava neste dia · {mb} MB
+# tr: De bibliotheek zoals die op deze dag was · {mb} MB
+t-04530aa2 = De bibliotheek zoals die op deze dag was · { $mb } MB
+
 # pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
 # tr: De bibliotheek leest {a0} niet meer (de bestanden blijven waar ze zijn)
 t-8823d62c = De bibliotheek leest { $a0 } niet meer (de bestanden blijven waar ze zijn)
@@ -7152,6 +7504,10 @@ t-592b2dd0 = Opent geminimaliseerd bij het aanmelden in Windows
 # pt: Abrir a pasta de temas
 # tr: De themamap openen
 t-c2eef1d4 = De themamap openen
+
+# pt: Abrir o guia
+# tr: De gids openen
+t-62961b30 = De gids openen
 
 # pt: Abrir site
 # tr: Website openen
@@ -7245,6 +7601,10 @@ t-ff9a8b47 = Artiest / (jaar) Album / 01 - Nummer
 # tr: Die van de app gaan naar de telefoon; die van de telefoon komen terug
 t-de3792ff = Die van de app gaan naar de telefoon; die van de telefoon komen terug
 
+# pt: As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
+# tr: De lichte versies die voor de telefoon zijn gemaakt, blijven klaarstaan voor de volgende keer · {mb} MB in gebruik
+t-da243d07 = De lichte versies die voor de telefoon zijn gemaakt, blijven klaarstaan voor de volgende keer · { $mb } MB in gebruik
+
 # pt: As versões para o celular (o Syncthing leva)
 # tr: De versies voor de telefoon (Syncthing brengt ze over)
 t-f84ba297 = De versies voor de telefoon (Syncthing brengt ze over)
@@ -7288,6 +7648,10 @@ t-69317266 = Beoordeling
 # pt: Avisos
 # tr: Meldingen
 t-455c3a0c = Meldingen
+
+# pt: Baixado no celular
+# tr: Gedownload naar telefoon
+t-6e78351a = Gedownload naar telefoon
 
 # pt: Baixando e conferindo o pacote… o app recomeça sozinho
 # tr: Het pakket downloaden en controleren… de app start vanzelf opnieuw
@@ -7401,6 +7765,10 @@ t-93d79a3b = Klik om te wijzigen
 # tr: Kolommen van de nummerlijst
 t-e25f6a17 = Kolommen van de nummerlijst
 
+# pt: Com o app aberto
+# tr: Terwijl de app open is
+t-a490c5dd = Terwijl de app open is
+
 # pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
 # tr: Zoals het was voor het samenvoegen. Er is geen bestand verplaatst, dus er gaat niets verloren
 t-b7bdcd37 = Zoals het was voor het samenvoegen. Er is geen bestand verplaatst, dus er gaat niets verloren
@@ -7408,6 +7776,10 @@ t-b7bdcd37 = Zoals het was voor het samenvoegen. Er is geen bestand verplaatst, 
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: Hoe het apparaat deze computer toont · {nome}
 t-03cd6f83 = Hoe het apparaat deze computer toont · { $nome }
+
+# pt: Como o celular acha o PC, o Tailscale e como montar um relay próprio
+# tr: Hoe de telefoon de pc vindt, Tailscale en hoe je een eigen relay instelt
+t-2e6ae1df = Hoe de telefoon de pc vindt, Tailscale en hoe je een eigen relay instelt
 
 # pt: Completar metadados
 # tr: Metadata aanvullen
@@ -7484,6 +7856,10 @@ t-10d15b45 = Crossfade
 # pt: Curadoria
 # tr: Beheer
 t-1870e5cf = Beheer
+
+# pt: Cópias da biblioteca
+# tr: Kopieën van de bibliotheek
+t-797d3ed2 = Kopieën van de bibliotheek
 
 # pt: Da interface; nomes de músicas, artistas e álbuns ficam como estão
 # tr: Voor de interface; namen van nummers, artiesten en albums blijven zoals ze zijn
@@ -7605,6 +7981,10 @@ t-a8394a30 = Kiezen…
 # tr: Dubbele nummers verbergen
 t-4dd33749 = Dubbele nummers verbergen
 
+# pt: Espaço das conversões
+# tr: Ruimte voor conversies
+t-e388d2bb = Ruimte voor conversies
+
 # pt: Estatísticas do PC
 # tr: Statistieken van de pc
 t-04187dbb = Statistieken van de pc
@@ -7620,6 +8000,10 @@ t-21cdeab0 = Pipeline aan
 # pt: Estilo do visualizador
 # tr: Stijl van de visualizer
 t-9e1f63fb = Stijl van de visualizer
+
+# pt: Esvaziar
+# tr: Leegmaken
+t-21f47c1e = Leegmaken
 
 # pt: Evitar distorção
 # tr: Clipping voorkomen
@@ -7641,6 +8025,10 @@ t-039b036d = Praat rechtstreeks met de geluidskaart: bit-perfect als het volume 
 # tr: Je eigen maken
 t-1140ff87 = Je eigen maken
 
+# pt: Fechar e voltar
+# tr: Sluiten en terug
+t-0e364121 = Sluiten en terug
+
 # pt: Fechar para a área de notificação
 # tr: Sluiten naar het systeemvak
 t-3b91c2d6 = Sluiten naar het systeemvak
@@ -7652,6 +8040,10 @@ t-f7ca18fb = Filter
 # pt: Filtro {n}
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
+
+# pt: Fora de casa
+# tr: Buiten huis
+t-836c74aa = Buiten huis
 
 # pt: Formato dos prontos
 # tr: Formaat van de klaar-bestanden
@@ -7973,6 +8365,10 @@ t-e067294d = Controleren mislukt: { $e }
 # tr: Nicotine+ meldt zich niet meer vanzelf aan, deze app start met Windows in plaats van de oude en komt in “Openen met”. De app start opnieuw
 t-7a2c4a4f = Nicotine+ meldt zich niet meer vanzelf aan, deze app start met Windows in plaats van de oude en komt in “Openen met”. De app start opnieuw
 
+# pt: O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve
+# tr: De pc slaapt niet, zodat de telefoon kan luisteren; het scherm mag uitgaan. Op accu alleen zolang een apparaat luistert
+t-1b82765b = De pc slaapt niet, zodat de telefoon kan luisteren; het scherm mag uitgaan. Op accu alleen zolang een apparaat luistert
+
 # pt: O Soulseek deixa de compartilhar {a0}
 # tr: Soulseek deelt {a0} niet meer
 t-01011464 = Soulseek deelt { $a0 } niet meer
@@ -7980,6 +8376,10 @@ t-01011464 = Soulseek deelt { $a0 } niet meer
 # pt: O Soulseek passa a compartilhar esta pasta
 # tr: Soulseek deelt nu deze map
 t-2940a29e = Soulseek deelt nu deze map
+
+# pt: O app fecha e a biblioteca volta a ser a deste dia. A de agora também fica guardada. A música não muda.
+# tr: De app sluit en de bibliotheek keert terug naar die van deze dag. De huidige wordt ook bewaard. Je muziek verandert niet.
+t-fd1ffdcb = De app sluit en de bibliotheek keert terug naar die van deze dag. De huidige wordt ook bewaard. Je muziek verandert niet.
 
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: De telefoon koppelt, vraagt albums aan, bedient de speler en ontvangt wat klaar is
@@ -8089,9 +8489,21 @@ t-a2fe7692 = Origineel
 # tr: Lopende downloads verlaten {a0} en gaan naar een interne map van de app
 t-c49d20ba = Lopende downloads verlaten { $a0 } en gaan naar een interne map van de app
 
+# pt: Ouvir fora de casa
+# tr: Buiten huis luisteren
+t-382d9a2d = Buiten huis luisteren
+
+# pt: Ouvir no celular
+# tr: Op de telefoon luisteren
+t-dc97795f = Op de telefoon luisteren
+
 # pt: Ouvir os sons
 # tr: De geluiden beluisteren
 t-c5860abd = De geluiden beluisteren
+
+# pt: PC acordado
+# tr: Pc wakker
+t-5d19c0ef = Pc wakker
 
 # pt: Pacote
 # tr: Pakket
@@ -8241,6 +8653,10 @@ t-72eb2e1c = Kwaliteit van de klaar-bestanden
 # tr: Kwaliteit en hoes
 t-e75af6bd = Kwaliteit en hoes
 
+# pt: Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu
+# tr: Als er geen directe route is, gaat de muziek versleuteld via openbare relays. Wie een server heeft, kan de eigen gebruiken
+t-75113be2 = Als er geen directe route is, gaat de muziek versleuteld via openbare relays. Wie een server heeft, kan de eigen gebruiken
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: Hoeveel de app bijhoudt om fouten te vinden. Geldt de volgende keer dat de app opent
 t-d88da3e8 = Hoeveel de app bijhoudt om fouten te vinden. Geldt de volgende keer dat de app opent
@@ -8384,6 +8800,10 @@ t-50503df4 = Alleen kleuren
 # pt: Só o título
 # tr: Alleen de titel
 t-5b997173 = Alleen de titel
+
+# pt: Só ouvindo
+# tr: Alleen tijdens het luisteren
+t-291937a4 = Alleen tijdens het luisteren
 
 # pt: Só vale no formato capa
 # tr: Geldt alleen in de coverindeling
@@ -8545,6 +8965,10 @@ t-ec2e9f44 = Je hebt al de nieuwste versie
 # tr: Zet het profiel en Windows terug naar het meest recente herstelpunt. De app start opnieuw
 t-a0054826 = Zet het profiel en Windows terug naar het meest recente herstelpunt. De app start opnieuw
 
+# pt: Voltar a esta
+# tr: Terug naar deze
+t-b9372e81 = Terug naar deze
+
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Teruggaan naar een scherm, of de app opnieuw openen, laat de lijst staan waar je was gebleven
 t-7547e2ff = Teruggaan naar een scherm, of de app opnieuw openen, laat de lijst staan waar je was gebleven
@@ -8696,6 +9120,14 @@ t-8c40c430 = { $p } · uit
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · wat je downloadt komt hier georganiseerd binnen (wijzig in Collectie)
 t-8ea7db4b = { $p } · wat je downloadt komt hier georganiseerd binnen (wijzig in Collectie)
+
+# pt: {relay} · ligado
+# tr: {relay} · verbonden
+t-b29e0aa9 = { $relay } · verbonden
+
+# pt: {relay} · sem resposta por enquanto; os públicos ajudam
+# tr: {relay} · reageert voorlopig niet; de openbare helpen
+t-ae9be0a1 = { $relay } · reageert voorlopig niet; de openbare helpen
 
 # pt: {sub} · não escolhida
 # tr: {sub} · niet gekozen
@@ -9321,6 +9753,10 @@ t-f5d5f602 = Feedback
 # tr: Daarna blijft hij staan in het bovenste menu, onder Help.
 t-7de973fa = Daarna blijft hij staan in het bovenste menu, onder Help.
 
+# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
+# tr: Probeer daarna het wifi te verlaten en een nummer af te spelen. Het resultaat verschijnt daar, in de tutorial van de app.
+t-f214ec76 = Probeer daarna het wifi te verlaten en een nummer af te spelen. Het resultaat verschijnt daar, in de tutorial van de app.
+
 # pt: Dúvidas rápidas
 # tr: Snelle vragen
 t-61536cb8 = Snelle vragen
@@ -9341,6 +9777,10 @@ t-904f0a12 = Klaar
 # tr: Naar de telefoon brengen
 t-878ce430 = Naar de telefoon brengen
 
+# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
+# tr: Tik op de telefoon op een willekeurig nummer: het komt meteen van de pc. Onder “Gedownload naar telefoon” kies je wat bewaard blijft.
+t-8fa95745 = Tik op de telefoon op een willekeurig nummer: het komt meteen van de pc. Onder “Gedownload naar telefoon” kies je wat bewaard blijft.
+
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
 t-f70f89b0 = Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
@@ -9352,6 +9792,10 @@ t-f8614a86 = Vastgelopen? Misschien heeft de persoon zijn computer uitgezet. Pro
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Het bestand verscheen niet? Sleep het naar het Spotify-scherm.
 t-09d90ccc = Het bestand verscheen niet? Sleep het naar het Spotify-scherm.
+
+# pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
+# tr: De telefoon speelt je hele collectie af, zonder downloaden, en bewaart de nummers die je het meest beluistert.
+t-5b505ee1 = De telefoon speelt je hele collectie af, zonder downloaden, en bewaart de nummers die je het meest beluistert.
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: De tutorial leidt je van de eerste zoekopdracht naar muziek op de telefoon.

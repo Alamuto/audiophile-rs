@@ -37,9 +37,9 @@ t-a4b09184 = The PC collection is changing right now. Try again in a moment.
 # tr: Downloading {x}
 t-074c1e1d = Downloading { $x }
 
-# pt: No PC elas continuam, e dá para ouvir por lá. O que não veio do PC não é tocado.
+# pt: No PC elas continuam, e dá para ouvir por lá. O que não veio do PC fica como está.
 # tr: They stay on the PC, and you can listen to them from there. Anything that didn't come from the PC is left alone.
-t-cd20b1a6 = They stay on the PC, and you can listen to them from there. Anything that didn't come from the PC is left alone.
+t-306cd7d0 = They stay on the PC, and you can listen to them from there. Anything that didn't come from the PC is left alone.
 
 # pt: O PC não respondeu
 # tr: The PC didn't respond
@@ -2037,9 +2037,9 @@ t-c9d71754 = What you already chose, the 200 most played and all your loved song
 # tr: You listen to the rest of the collection from the PC, without taking up space.
 t-e01ab296 = You listen to the rest of the collection from the PC, without taking up space.
 
-# pt: O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC não é tocada.
+# pt: O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC fica como está.
 # tr: The rest leaves the phone and frees up space, but only after you see the numbers and confirm, and only what the PC confirms it has. Music that didn't come from the PC is left alone.
-t-148a2014 = The rest leaves the phone and frees up space, but only after you see the numbers and confirm, and only what the PC confirms it has. Music that didn't come from the PC is left alone.
+t-b13226c4 = The rest leaves the phone and frees up space, but only after you see the numbers and confirm, and only what the PC confirms it has. Music that didn't come from the PC is left alone.
 
 # pt: O álbum inteiro
 # tr: The whole album

@@ -36,13 +36,41 @@ t-c3c74428 = 无连接
 # tr: 电脑上的收藏库正在变化，请稍后再试。
 t-a4b09184 = 电脑上的收藏库正在变化，请稍后再试。
 
+# pt: Baixando {x}
+# tr: 正在下载 {x}
+t-074c1e1d = 正在下载 { $x }
+
+# pt: No PC elas continuam, e dá para ouvir por lá. O que não veio do PC fica como está.
+# tr: 它们仍保留在电脑上，你可以在电脑上收听。不是来自电脑的内容不会被改动。
+t-306cd7d0 = 它们仍保留在电脑上，你可以在电脑上收听。不是来自电脑的内容不会被改动。
+
 # pt: O PC não respondeu
 # tr: 电脑没有响应
 t-6609c6df = 电脑没有响应
 
+# pt: Sem o PC agora. Tente quando ele voltar.
+# tr: 现在无法连接电脑。等它重新开机后再试。
+t-7b0b40fe = 现在无法连接电脑。等它重新开机后再试。
+
 # pt: Tirar {n} do celular?
 # tr: 从手机移除 {n} 项？
 t-cfca2313 = 从手机移除 { $n } 项？
+
+# pt: Tudo do PC já está na lista de baixar
+# tr: 电脑上的所有内容都已在下载列表中
+t-1b505521 = 电脑上的所有内容都已在下载列表中
+
+# pt: {x} ainda não está pronto no PC para baixar
+# tr: {x} 在电脑上还未准备好下载
+t-1eefc8d6 = { $x } 在电脑上还未准备好下载
+
+# pt: {x} baixa quando houver Wi-Fi
+# tr: {x} 将在连接 Wi-Fi 时下载
+t-10936401 = { $x } 将在连接 Wi-Fi 时下载
+
+# pt: {x} não baixa mais; continua para ouvir pelo PC
+# tr: {x} 不再下载；你仍可在电脑上收听
+t-52db4631 = { $x } 不再下载；你仍可在电脑上收听
 
 # pt: Não deu: {message}
 # tr: 没成功：{message}
@@ -188,6 +216,10 @@ t-af39f9f0 = 这里没有速度、音调和跳过静音
 # tr: {r}：保留此处所做的选择
 t-28cac137 = { $r }：保留此处所做的选择
 
+# pt: Baixa no celular quando chegar no PC
+# tr: 电脑上有了内容后会下载到手机
+t-1a3a43ed = 电脑上有了内容后会下载到手机
+
 # pt: Celular
 # tr: 手机
 t-9a05b141 = 手机
@@ -203,6 +235,10 @@ t-5d8a0787 = 选择已发送到电脑
 # pt: Esperando o PC permitir
 # tr: 正在等待电脑授权
 t-3eb7c55c = 正在等待电脑授权
+
+# pt: Fica só no PC, pronto para ouvir
+# tr: 仅保留在电脑上，随时可听
+t-fbd1b83c = 仅保留在电脑上，随时可听
 
 # pt: Nenhum PC pareado
 # tr: 没有已配对的电脑
@@ -231,6 +267,10 @@ t-154732d5 = 已向电脑发出请求：{ $album } 的更好版本
 # pt: Pedido ao PC: {rotulo}
 # tr: 已向电脑发出请求：{rotulo}
 t-548d1ef4 = 已向电脑发出请求：{ $rotulo }
+
+# pt: Pronto para ouvir: {x}
+# tr: 可以收听：{x}
+t-b159e236 = 可以收听：{ $x }
 
 # pt: Recebendo {album} inteiro do PC ({n})
 # tr: 正在从电脑接收完整的 {album}（{n}）
@@ -460,6 +500,10 @@ t-dba5aa4b = 歌曲仍保留在音乐库中，只会删除歌单。
 # tr: 下载缺少的曲目（Soulseek）
 t-6d9ac1ec = 下载缺少的曲目（Soulseek）
 
+# pt: Baixar no celular
+# tr: 下载到手机
+t-5b02bc87 = 下载到手机
+
 # pt: Completar a discografia de {art}
 # tr: 补全 {art} 的全部专辑
 t-a0787559 = 补全 { $art } 的全部专辑
@@ -488,9 +532,17 @@ t-b2313b7a = 电脑流水线
 # tr: 固定到音乐库
 t-dfaba4f4 = 固定到音乐库
 
+# pt: Manter sempre no celular
+# tr: 始终保留在手机上
+t-a1e3ec5f = 始终保留在手机上
+
 # pt: Nome da playlist
 # tr: 歌单名称
 t-bfa7b1cb = 歌单名称
+
+# pt: Não baixar mais
+# tr: 停止下载
+t-ad4140bf = 停止下载
 
 # pt: O álbum toca a seguir
 # tr: 该专辑将在下一首播放
@@ -571,6 +623,10 @@ t-7fd024fa = 随机播放
 # pt: a esteira roda lá
 # tr: 流水线在那边运行
 t-7791f975 = 流水线在那边运行
+
+# pt: escolhido por você
+# tr: 由你选择的
+t-55a04e67 = 由你选择的
 
 # pt: o PC procura e manda
 # tr: 电脑会查找并发送
@@ -780,6 +836,10 @@ t-82d2b87f = 与电脑失去联系：这首曲目不在手机上
 # tr: 仅在电脑上，而电脑没有响应
 t-0d914dac = 仅在电脑上，而电脑没有响应
 
+# pt: A biblioteca do celular como estava · {mb}
+# tr: 当时的手机音乐库 · {mb}
+t-ae0d452b = 当时的手机音乐库 · { $mb }
+
 # pt: Android 14+: o DAC recebe a faixa na taxa e nos bits originais, sem mistura nem ganho. Vale a partir da próxima abertura do app.
 # tr: Android 14+：DAC 将以原始采样率和位深接收歌曲，不经混音或增益。下次打开应用后生效。
 t-14bdcd12 = Android 14+：DAC 将以原始采样率和位深接收歌曲，不经混音或增益。下次打开应用后生效。
@@ -948,6 +1008,14 @@ t-374d87f9 = 没有电脑
 # tr: “单曲循环”时，播完后暂停，而不是重新开始
 t-60e1669f = “单曲循环”时，播完后暂停，而不是重新开始
 
+# pt: Não deu para voltar à cópia
+# tr: 无法恢复到该副本
+t-24620c1a = 无法恢复到该副本
+
+# pt: O app reabre com as playlists, as “Amei” e as estatísticas daquele dia. A biblioteca de agora também fica guardada. Os arquivos de música não mudam.
+# tr: 应用将重新打开，并恢复当天的播放列表、“已喜欢”的歌曲和统计数据。当前音乐库也会保留。音乐文件不会改变。
+t-f4892d7c = 应用将重新打开，并恢复当天的播放列表、“已喜欢”的歌曲和统计数据。当前音乐库也会保留。音乐文件不会改变。
+
 # pt: O que está nelas fica fora da coleção
 # tr: 其中的内容不会进入收藏
 t-964caa46 = 其中的内容不会进入收藏
@@ -1067,6 +1135,14 @@ t-1772546b = 版本、反馈与许可证
 # pt: Vibração ao tocar
 # tr: 触感反馈
 t-a2a96e11 = 触感反馈
+
+# pt: Voltar à cópia de {dia}
+# tr: 恢复到 {dia} 的副本
+t-8cae42da = 恢复到 { $dia } 的副本
+
+# pt: Voltar à cópia de {dia}?
+# tr: 恢复到 {dia} 的副本？
+t-5b534e7f = 恢复到 { $dia } 的副本？
 
 # pt: bit-perfect
 # tr: bit-perfect
@@ -1343,6 +1419,10 @@ t-2de51ea3 = 点按以显示或隐藏；箭头可调整顺序。
 # pt: Tudo da biblioteca já está no Início.
 # tr: 音乐库中的所有内容都已在首页。
 t-be8e23df = 音乐库中的所有内容都已在首页。
+
+# pt: {hiRes} em alta resolução
+# tr: {hiRes} 高清
+t-7c30e631 = { $hiRes } 高清
 
 # pt: {hiRes} em alta resolução · tudo no aparelho, sem internet
 # tr: {hiRes} 首高分辨率 · 全部在设备上，无需联网
@@ -1672,6 +1752,10 @@ t-33f67cdb = { $nome } 没有响应测量
 # tr: 这是最高值：如果网络跟不上，下一首会更轻量。经中继时，音乐最高 96 kbps。
 t-38591ad8 = 这是最高值：如果网络跟不上，下一首会更轻量。经中继时，音乐最高 96 kbps。
 
+# pt: A coleção inteira do PC agora toca aqui pela rede, em casa e fora.
+# tr: 电脑上的整个音乐库现在可以通过网络在这里播放，无论在家还是在外。
+t-02e2f140 = 电脑上的整个音乐库现在可以通过网络在这里播放，无论在家还是在外。
+
 # pt: A escolha também mudou no PC. Juntei as duas: confira antes de aplicar.
 # tr: 电脑上的选择也变了。我已合并两者：应用前请先检查。
 t-8d071858 = 电脑上的选择也变了。我已合并两者：应用前请先检查。
@@ -1691,6 +1775,10 @@ t-709ad462 = 正在应用…
 # pt: Aplicar
 # tr: 应用
 t-9d5e19e3 = 应用
+
+# pt: As 200 mais ouvidas e todas as “Amei”
+# tr: 播放最多的 200 首和所有“已喜欢”的歌曲
+t-13739db3 = 播放最多的 200 首和所有“已喜欢”的歌曲
 
 # pt: As músicas delas, e as que entrarem depois
 # tr: 他们的歌曲，以及之后加入的歌曲
@@ -1752,6 +1840,10 @@ t-5f26ab61 = 请检查拼写或更换筛选条件。
 # tr: 喜欢
 t-ab5d87da = 喜欢
 
+# pt: Deixar como está
+# tr: 保持现状
+t-8ee8c0da = 保持现状
+
 # pt: Descartar
 # tr: 放弃
 t-98568a5a = 放弃
@@ -1764,6 +1856,10 @@ t-1a62c54c = 全部取消勾选
 # tr: 取消勾选 {x}
 t-b4d3d0bb = 取消勾选 { $x }
 
+# pt: Dá para mudar depois em Baixado no celular
+# tr: 之后可在“下载到手机”中更改
+t-cce2f369 = 之后可在“下载到手机”中更改
+
 # pt: E o que entrar nele depois
 # tr: 以及之后加入其中的内容
 t-71c76592 = 以及之后加入其中的内容
@@ -1771,6 +1867,10 @@ t-71c76592 = 以及之后加入其中的内容
 # pt: Ela é lida na primeira vez que o celular encontra o PC. Depois fica guardada, e dá para escolher mesmo sem ele.
 # tr: 手机第一次找到电脑时会读取。之后会保存下来，即使没有电脑也能选择。
 t-41cf2b0a = 手机第一次找到电脑时会读取。之后会保存下来，即使没有电脑也能选择。
+
+# pt: Entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar. Sempre fica 1 GB livre no celular.
+# tr: 先放入逐首选择的歌曲，然后是手动选择的其余内容、播放最多的歌曲、“已喜欢”的歌曲，最后是剩下的内容。手机上始终保留 1 GB 可用空间。
+t-4dd85b2f = 先放入逐首选择的歌曲，然后是手动选择的其余内容、播放最多的歌曲、“已喜欢”的歌曲，最后是剩下的内容。手机上始终保留 1 GB 可用空间。
 
 # pt: Escolha aplicada
 # tr: 已应用选择
@@ -1804,6 +1904,10 @@ t-05dbc78f = 缺少 { $a }。请设置空间限制或减少选择。
 # tr: 正在电脑上计算…
 t-4c60560c = 正在电脑上计算…
 
+# pt: Fica baixado, para ouvir sem o PC
+# tr: 已下载，无需电脑即可收听
+t-87c406dc = 已下载，无需电脑即可收听
+
 # pt: Fora do limite de espaço
 # tr: 超出空间限制
 t-da58a5e7 = 超出空间限制
@@ -1811,6 +1915,10 @@ t-da58a5e7 = 超出空间限制
 # pt: Guardado aqui. Falta o PC para conferir e aplicar.
 # tr: 已保存在这里。检查和应用需要电脑。
 t-d489c8e7 = 已保存在这里。检查和应用需要电脑。
+
+# pt: Hoje, no celular
+# tr: 今天，在手机上
+t-b2ba5cc8 = 今天，在手机上
 
 # pt: Há mudanças que ainda não foram aplicadas
 # tr: 有尚未应用的更改
@@ -1848,6 +1956,10 @@ t-3b0dafbc = 立即开启
 # tr: 手机空间限制
 t-47b7ba59 = 手机空间限制
 
+# pt: Limite de {a} · {b} livres no celular
+# tr: 上限 {a} · 手机剩余 {b}
+t-b4ca0a3c = 上限 { $a } · 手机剩余 { $b }
+
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: 清理已开启：电脑上，经“全部”进入且 {n} 个月未播放的内容会从这里移出。
 t-318a6590 = 清理已开启：电脑上，经“全部”进入且 { $n } 个月未播放的内容会从这里移出。
@@ -1868,6 +1980,10 @@ t-1e1c83ae = 全部勾选
 # tr: 勾选 {x}
 t-d0b1dffd = 勾选 { $x }
 
+# pt: Músicas mais ouvidas
+# tr: 播放最多的歌曲
+t-24cda33f = 播放最多的歌曲
+
 # pt: Músicas uma a uma
 # tr: 逐首歌曲
 t-fa5e5065 = 逐首歌曲
@@ -1887,6 +2003,10 @@ t-483c1124 = 不会有新内容到达，手机上已有的内容保持不变。
 # pt: Nada: já está tudo aqui
 # tr: 没有：已全部在这里
 t-f8339cdb = 没有：已全部在这里
+
+# pt: No PC e nos seus aparelhos, com mais peso para o que você ouviu há pouco. A lista muda sozinha.
+# tr: 基于电脑和你的设备统计，更看重最近播放的内容。列表会自动更新。
+t-fce70c37 = 基于电脑和你的设备统计，更看重最近播放的内容。列表会自动更新。
 
 # pt: No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado.
 # tr: 在电脑上它们会保留，你重新选择时会再次到达。不是来自电脑的内容不会被改动。
@@ -1912,6 +2032,18 @@ t-f6e81d3d = 我从这里请求的内容
 # tr: 我从电脑接收的内容
 t-b4a3fe99 = 我从电脑接收的内容
 
+# pt: O que você já escolheu, as 200 mais ouvidas e todas as “Amei”
+# tr: 你已选择的内容、播放最多的 200 首以及所有“已喜欢”的歌曲
+t-c9d71754 = 你已选择的内容、播放最多的 200 首以及所有“已喜欢”的歌曲
+
+# pt: O resto da coleção você ouve pelo PC, sem ocupar espaço.
+# tr: 其余音乐库通过电脑收听，不占用空间。
+t-e01ab296 = 其余音乐库通过电脑收听，不占用空间。
+
+# pt: O resto sai do celular e libera espaço, mas só depois de você ver a conta e confirmar, e só o que o PC confirma ter. Música que não veio do PC fica como está.
+# tr: 其余内容会从手机移除以释放空间，但只有在你查看数字并确认后才会执行，而且只会移除电脑确认拥有的内容。不是来自电脑的音乐不会被改动。
+t-b13226c4 = 其余内容会从手机移除以释放空间，但只有在你查看数字并确认后才会执行，而且只会移除电脑确认拥有的内容。不是来自电脑的音乐不会被改动。
+
 # pt: O álbum inteiro
 # tr: 整张专辑
 t-9185d8b6 = 整张专辑
@@ -1928,9 +2060,17 @@ t-2d0f7b86 = 在这部手机上提出的请求会在准备好后立即到达
 # tr: 其他数字
 t-0c0aba1e = 其他数字
 
+# pt: Ouça tudo sem baixar
+# tr: 全部在线收听，无需下载
+t-2969fd62 = 全部在线收听，无需下载
+
 # pt: Para baixar
 # tr: 待下载
 t-33619016 = 待下载
+
+# pt: Quantas músicas mais ouvidas?
+# tr: 要保留多少首播放最多的歌曲？
+t-53ad3ddd = 要保留多少首播放最多的歌曲？
 
 # pt: Quantos álbuns mais tocados?
 # tr: 要多少张播放最多的专辑？
@@ -1992,6 +2132,14 @@ t-4728dd2e = 查看 { $x } 的歌曲
 # tr: 查看是哪些
 t-9025b8e7 = 查看是哪些
 
+# pt: Ver quanto libera
+# tr: 查看可释放的空间
+t-e58e6e95 = 查看可释放的空间
+
+# pt: Você confere antes de aplicar.
+# tr: 应用前可以先确认。
+t-5953855c = 应用前可以先确认。
+
 # pt: Volte e escolha outro.
 # tr: 返回并选择其他内容。
 t-a2db786e = 返回并选择其他内容。
@@ -1999,6 +2147,10 @@ t-a2db786e = 返回并选择其他内容。
 # pt: e mais {n}
 # tr: 还有 {n} 个
 t-c82df446 = 还有 { $n } 个
+
+# pt: {b} livres no celular
+# tr: 手机剩余 {b}
+t-cf59e41b = 手机剩余 { $b }
 
 # pt: {n} para baixar
 # tr: {n} 待下载
@@ -2032,6 +2184,14 @@ t-cb6c309d = Audiophile 由一个人利用业余时间开发。我看不到你�
 # tr: 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
 t-b7c4b3a0 = 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
 
+# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
+# tr: 电脑的音乐库在外出时也能播放，为节省流量会使用较轻的版本。此测试会检查电脑能否通过移动数据响应。
+t-42ac0e04 = 电脑的音乐库在外出时也能播放，为节省流量会使用较轻的版本。此测试会检查电脑能否通过移动数据响应。
+
+# pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
+# tr: 电脑的整个音乐库显示在这里，无需先下载即可立即播放。
+t-31172c2b = 电脑的整个音乐库显示在这里，无需先下载即可立即播放。
+
 # pt: A música chega como arquivo e toca sem internet.
 # tr: 音乐以文件形式到达，没有网络也能播放。
 t-3c455485 = 音乐以文件形式到达，没有网络也能播放。
@@ -2039,6 +2199,10 @@ t-3c455485 = 音乐以文件形式到达，没有网络也能播放。
 # pt: A música do PC já está neste celular.
 # tr: 电脑上的音乐已经在这部手机里了。
 t-94f87201 = 电脑上的音乐已经在这部手机里了。
+
+# pt: A música do PC já toca neste celular.
+# tr: 电脑上的音乐已可在这部手机上播放。
+t-cdfdc38a = 电脑上的音乐已可在这部手机上播放。
 
 # pt: A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
 # tr: 大型音乐需要等待直连。与电脑在同一 Wi-Fi 下，会立即到达。
@@ -2048,9 +2212,21 @@ t-524c7723 = 大型音乐需要等待直连。与电脑在同一 Wi-Fi 下，会
 # tr: 上一次尝试停止了：{motivo}
 t-5dee8065 = 上一次尝试停止了：{ $motivo }
 
+# pt: Abra a sua biblioteca e toque em qualquer música.
+# tr: 打开音乐库，点按任意歌曲。
+t-4fedf5ec = 打开音乐库，点按任意歌曲。
+
+# pt: Abrir a biblioteca
+# tr: 打开音乐库
+t-8f5cad10 = 打开音乐库
+
 # pt: Abrir o PC
 # tr: 打开电脑
 t-38bfb2c3 = 打开电脑
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
+# tr: 播放最多的 200 首和“已喜欢”的歌曲会保存在手机上，即使没有网络也能播放。你可以更改数量，添加艺术家、专辑和播放列表，并设置存储上限。
+t-c7579176 = 播放最多的 200 首和“已喜欢”的歌曲会保存在手机上，即使没有网络也能播放。你可以更改数量，添加艺术家、专辑和播放列表，并设置存储上限。
 
 # pt: Chamando o PC…
 # tr: 正在联系电脑……
@@ -2064,6 +2240,10 @@ t-957f9137 = 为了测试，请关闭手机的 Wi-Fi 一分钟。
 # tr: 从配对到这里开始播放音乐。应用会自动标记哪些步骤成功了。
 t-4a26d2ba = 从配对到这里开始播放音乐。应用会自动标记哪些步骤成功了。
 
+# pt: Escolher o que fica baixado
+# tr: 选择保留下载的内容
+t-ac913cbf = 选择保留下载的内容
+
 # pt: Escolher o que vem
 # tr: 选择要接收的内容
 t-ee8f303c = 选择要接收的内容
@@ -2076,9 +2256,17 @@ t-8863374c = 这部手机只接收你选择的内容。
 # tr: 还需要在电脑上允许这部手机：请在那边打开“设备”。
 t-66eff14a = 还需要在电脑上允许这部手机：请在那边打开“设备”。
 
+# pt: Fica baixado: {escolha}.
+# tr: 保留下载：{escolha}。
+t-72919745 = 保留下载：{ $escolha }。
+
 # pt: Fica para depois
 # tr: 稍后再说
 t-0126fde0 = 稍后再说
+
+# pt: Fica para quando o PC tiver música: ela aparece aqui sozinha.
+# tr: 等电脑有音乐后再说：它会自动出现在这里。
+t-69713e2b = 等电脑有音乐后再说：它会自动出现在这里。
 
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: 等电脑有音乐后再说：下次同步时会自动送达。
@@ -2096,9 +2284,17 @@ t-483b3936 = 在电脑上打开“设备”，然后在这里扫描那边显示�
 # tr: 无法开始？请检查电脑是否开机并打开了 Audiophile，且两者在同一 Wi-Fi 下。
 t-6f24c95a = 无法开始？请检查电脑是否开机并打开了 Audiophile，且两者在同一 Wi-Fi 下。
 
+# pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
+# tr: 无法播放？请检查电脑是否开机且 Audiophile 已打开。
+t-9403867d = 无法播放？请检查电脑是否开机且 Audiophile 已打开。
+
 # pt: O PC ainda não tem música para mandar, e tudo bem: quando chegar alguma por lá, ela vem sozinha.
 # tr: 电脑上暂时还没有可发送的音乐，没关系：那边有音乐时，它会自动送过来。
 t-2a366391 = 电脑上暂时还没有可发送的音乐，没关系：那边有音乐时，它会自动送过来。
+
+# pt: O PC ainda não tem música, e tudo bem: quando chegar alguma por lá, ela aparece aqui sozinha.
+# tr: 电脑暂时还没有音乐，没关系：有新音乐到达后，它会自动出现在这里。
+t-4326db99 = 电脑暂时还没有音乐，没关系：有新音乐到达后，它会自动出现在这里。
 
 # pt: O PC já respondeu pelos dados móveis.
 # tr: 电脑已经通过移动数据做出了响应。
@@ -2152,6 +2348,10 @@ t-6f06ac6d = 立即同步
 # tr: 立即测试
 t-354c3a36 = 立即测试
 
+# pt: Tocar uma música do PC
+# tr: 播放电脑上的一首歌
+t-3082b09f = 播放电脑上的一首歌
+
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: 点击“立即同步”，第一次请保持应用打开。
 t-c2534085 = 点击“立即同步”，第一次请保持应用打开。
@@ -2167,6 +2367,10 @@ t-2b19231b = 在你选择之前，所有内容都会到达。你可以只接收�
 # pt: Você está nos dados móveis. O teste gasta quase nada.
 # tr: 你正在使用移动数据。测试几乎不消耗流量。
 t-ca55f168 = 你正在使用移动数据。测试几乎不消耗流量。
+
+# pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
+# tr: 查找、下载和保存音乐的是电脑。手机发出请求，并通过电脑播放。
+t-bfe8805d = 查找、下载和保存音乐的是电脑。手机发出请求，并通过电脑播放。
 
 # pt:  · direto
 # tr:  · 直连
@@ -2192,6 +2396,10 @@ t-29162074 = 艺人和专辑（或歌曲）
 # tr: A–Z
 t-cab5b917 = A–Z
 
+# pt: Baixar no celular também
+# tr: 也下载到手机
+t-b2e0da68 = 也下载到手机
+
 # pt: Baixar o volume do PC
 # tr: 调低电脑音量
 t-04d71df1 = 调低电脑音量
@@ -2203,6 +2411,10 @@ t-28f62509 = 粘贴链接
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: 配合电脑上的 Audiophile，你可以在这里索取专辑（它会搜索、下载并检查音质），音乐会自动传到手机，还能控制电脑上正在播放的内容。无需账号，没有云端：只有你的电脑。
 t-3153308c = 配合电脑上的 Audiophile，你可以在这里索取专辑（它会搜索、下载并检查音质），音乐会自动传到手机，还能控制电脑上正在播放的内容。无需账号，没有云端：只有你的电脑。
+
+# pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
+# tr: 关机时，歌曲会到达电脑，你可以在这里收听而不占用空间。
+t-94a8fbc0 = 关机时，歌曲会到达电脑，你可以在这里收听而不占用空间。
 
 # pt: Discografia
 # tr: 全部专辑
@@ -2228,6 +2440,10 @@ t-ef5dd88e = 把手机连接到电脑
 # tr: 电脑链接
 t-82f0b24f = 电脑链接
 
+# pt: Longe do PC agora: dá para ouvir a coleção, e o que falta baixar espera o caminho direto.
+# tr: 现在离开了电脑：你可以收听音乐库，待下载的内容将等待直连。
+t-7700b9d7 = 现在离开了电脑：你可以收听音乐库，待下载的内容将等待直连。
+
 # pt: Mexidos por último
 # tr: 最近更新
 t-4d22fb77 = 最近更新
@@ -2251,6 +2467,10 @@ t-75d21cec = 无法接收：{ $motivo }
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
 t-2db648dd = 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
+
+# pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
+# tr: 电脑上没有这些文件。它们会移到手机上的版本文件夹，30 天后永久删除。
+t-98f28c4e = 电脑上没有这些文件。它们会移到手机上的版本文件夹，30 天后永久删除。
 
 # pt: O celular deixa de pedir e de sincronizar. A música que já chegou fica.
 # tr: 手机将不再发出请求和同步。已经传来的音乐会保留。
@@ -2279,6 +2499,14 @@ t-1a5ac945 = 请求
 # pt: Pedir música
 # tr: 索取音乐
 t-915ea927 = 索取音乐
+
+# pt: Pronto para ouvir
+# tr: 可以收听
+t-f01eaa7e = 可以收听
+
+# pt: Pronto para ouvir · baixando no celular
+# tr: 可以收听 · 正在下载到手机
+t-a911650e = 可以收听 · 正在下载到手机
 
 # pt: Próxima no PC
 # tr: 电脑上的下一首
@@ -2319,6 +2547,10 @@ t-777900bc = 仅无损
 # pt: Tenta de novo sozinho daqui a pouco.
 # tr: 稍后会自动重试。
 t-c6c17d6d = 稍后会自动重试。
+
+# pt: Tirar mesmo assim
+# tr: 仍然移除
+t-59d3b163 = 仍然移除
 
 # pt: Tocando no PC
 # tr: 正在电脑上播放
@@ -2364,6 +2596,10 @@ t-c2142074 = { $naFila } 个请求正在等电脑恢复
 # tr: 队列中有 {naFila} 个请求：{motivo}。会自动重试。
 t-b9254fb1 = 队列中有 { $naFila } 个请求：{ $motivo }。会自动重试。
 
+# pt: {n} ficaram no celular porque o PC não tem mais o mesmo arquivo.
+# tr: {n} 项保留在手机上，因为电脑上已没有相同的文件。
+t-07d269b3 = { $n } 项保留在手机上，因为电脑上已没有相同的文件。
+
 # pt: {n} não fazem mais parte da escolha e continuam no celular.
 # tr: {n} 项已不属于选择，将保留在手机上。
 t-530557ad = { $n } 项已不属于选择，将保留在手机上。
@@ -2395,6 +2631,10 @@ t-f7b36f0e = 仍然接受
 # pt: Aceito
 # tr: 已接受
 t-920b38de = 已接受
+
+# pt: Chegou no PC. As faixas aparecem aqui em instantes.
+# tr: 已到达电脑。曲目稍后会显示在这里。
+t-a2b116f3 = 已到达电脑。曲目稍后会显示在这里。
 
 # pt: Escolha a fonte
 # tr: 选择来源
@@ -2463,6 +2703,10 @@ t-a8187143 = 频谱显示音质可疑
 # pt: Tentando de novo
 # tr: 正在重试
 t-08520617 = 正在重试
+
+# pt: Tocando do pedido
+# tr: 正在从请求中播放
+t-ddf21551 = 正在从请求中播放
 
 # pt: Trocar a fonte
 # tr: 更换来源
@@ -3816,6 +4060,14 @@ t-7e24d0ad = 艺人
 # tr: 艺人
 t-71f4cd7a = 艺人
 
+# pt: as {a0} músicas mais ouvidas
+# tr: 播放最多的 {a0} 首
+t-3f485674 = 播放最多的 { $a0 } 首
+
+# pt: as “Amei”
+# tr: “已喜欢”的歌曲
+t-d40e0f08 = “已喜欢”的歌曲
+
 # pt: música
 # tr: 首歌曲
 t-f702a791 = 首歌曲
@@ -4884,6 +5136,10 @@ t-15b7d664 = 下一首
 # tr: 日志、数据与性能
 t-49f3af11 = 日志、数据与性能
 
+# pt: Relay próprio
+# tr: 自有中继
+t-a19dc6c4 = 自有中继
+
 # pt: Reprodução
 # tr: 播放
 t-240131ad = 播放
@@ -4951,6 +5207,10 @@ t-8e4fbfc6 = Windows、托盘、快捷键、安装和更新
 # pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
 # tr: https://api.github.com/repos/DONO/REPO/releases · 留空则关闭
 t-2097353e = https://api.github.com/repos/DONO/REPO/releases · 留空则关闭
+
+# pt: https://relay.exemplo.org · vazio usa os públicos
+# tr: https://relay.example.org · 留空则使用公共中继
+t-78f93f15 = https://relay.example.org · 留空则使用公共中继
 
 # pt: perfil colado
 # tr: 已粘贴的配置
@@ -5292,6 +5552,10 @@ t-dfc0ad41 = 歌曲菜单中的“开始电台”会从你的收藏中创建一�
 # tr: 艺术家菜单中的“补全全部专辑”会显示缺少的专辑，并让你请求想要的专辑。
 t-855da0be = 艺术家菜单中的“补全全部专辑”会显示缺少的专辑，并让你请求想要的专辑。
 
+# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
+# tr: 电脑的整个音乐库显示在手机上，无需先下载即可立即播放。在家时使用原始文件；在外时使用轻量版本。
+t-5d2e827c = 电脑的整个音乐库显示在手机上，无需先下载即可立即播放。在家时使用原始文件；在外时使用轻量版本。
+
 # pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
 # tr: 账号已登录，但没有人响应测试搜索。请检查可能在阻碍的原因。
 t-5a5f65a9 = 账号已登录，但没有人响应测试搜索。请检查可能在阻碍的原因。
@@ -5327,6 +5591,14 @@ t-23937027 = 这里暂时不可用
 # pt: Amei, na sua biblioteca
 # tr: 已喜欢，在你的音乐库中
 t-5f646ea1 = 已喜欢，在你的音乐库中
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
+# tr: 播放最多的 200 首和“已喜欢”的歌曲会以高音质保存在手机上，即使在飞机上也能播放。专辑或歌曲菜单中的“下载到手机”可以保存更多。
+t-b24c635f = 播放最多的 200 首和“已喜欢”的歌曲会以高音质保存在手机上，即使在飞机上也能播放。专辑或歌曲菜单中的“下载到手机”可以保存更多。
+
+# pt: As mais ouvidas e as “Amei” já ficam no celular
+# tr: 播放最多的歌曲和“已喜欢”的歌曲已保存在手机上
+t-e14129e9 = 播放最多的歌曲和“已喜欢”的歌曲已保存在手机上
 
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: 正在下载。如果对方忙，它会在对方的队列中等待。
@@ -5411,6 +5683,10 @@ t-eb651ff1 = 从 Spotify 到这里：每样东西在哪里
 # pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
 # tr: 优先选择有空位的人：会立即开始。其他人会进入队列。
 t-302a7aa8 = 优先选择有空位的人：会立即开始。其他人会进入队列。
+
+# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
+# tr: 在手机的“连接诊断”中，可以查看音乐通过哪条路径到达，以及本月用了多少流量。
+t-80dfac8e = 在手机的“连接诊断”中，可以查看音乐通过哪条路径到达，以及本月用了多少流量。
 
 # pt: Entrando na rede…
 # tr: 正在加入网络……
@@ -5520,6 +5796,14 @@ t-340d1b3e = 我不用 Spotify
 # tr: “发现”会播放你已有但很少听的音乐片段。
 t-a2d0e721 = “发现”会播放你已有但很少听的音乐片段。
 
+# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
+# tr: 电脑需要开机且 Audiophile 处于打开状态。应用打开期间，电脑不会休眠；屏幕可能会关闭。
+t-1d28b035 = 电脑需要开机且 Audiophile 处于打开状态。应用打开期间，电脑不会休眠；屏幕可能会关闭。
+
+# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
+# tr: 电脑负责查找、下载、整理和播放。手机通过网络播放电脑的音乐库，并保存你最常听的歌曲。
+t-174815b3 = 电脑负责查找、下载、整理和播放。手机通过网络播放电脑的音乐库，并保存你最常听的歌曲。
+
 # pt: O Soulseek está desconectado. Conecte para poder buscar.
 # tr: Soulseek 已断开连接。请连接后再搜索。
 t-26444cf6 = Soulseek 已断开连接。请连接后再搜索。
@@ -5531,6 +5815,10 @@ t-63bb9cac = Soulseek 拒绝了登录：{ $m }
 # pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
 # tr: 文件已收到。查看收到的内容，然后点击“导入到 Audiophile”。
 t-31904d5d = 文件已收到。查看收到的内容，然后点击“导入到 Audiophile”。
+
+# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
+# tr: 手机能在任何网络中自动找到电脑，无需在路由器上开放端口。已下载的内容即使没有网络也能播放。
+t-b8019f4c = 手机能在任何网络中自动找到电脑，无需在路由器上开放端口。已下载的内容即使没有网络也能播放。
 
 # pt: O celular controla o que toca no PC
 # tr: 手机控制电脑上播放的内容
@@ -5568,6 +5856,10 @@ t-ff18263a = 服务器已接收输入，但未确认账户：搜索结果可能�
 # tr: 底部栏上的按钮
 t-e7fffd3f = 底部栏上的按钮
 
+# pt: Ouvir no celular sem baixar
+# tr: 在手机上收听，无需下载
+t-dcb892e7 = 在手机上收听，无需下载
+
 # pt: Pareado. Agora, no celular, toque em Sincronizar agora.
 # tr: 已配对。现在，在手机上点击“立即同步”。
 t-84c4905a = 已配对。现在，在手机上点击“立即同步”。
@@ -5603,6 +5895,10 @@ t-1c8d741f = 请先打开处理管线：它会整理到达的内容，并放入�
 # pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
 # tr: 找一首你喜欢的歌，下载其中一个结果。没有头绪？试试 Nine Inch Nails 的 The Slip：乐队本人已免费发布了这张专辑。
 t-63dedd6a = 找一首你喜欢的歌，下载其中一个结果。没有头绪？试试 Nine Inch Nails 的 The Slip：乐队本人已免费发布了这张专辑。
+
+# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
+# tr: 当两个网络无法直连时，音乐会经过加密后通过中继服务器传输，最高 96 kbps。届时已下载的内容将等待直连路径。
+t-d0a21902 = 当两个网络无法直连时，音乐会经过加密后通过中继服务器传输，最高 96 kbps。届时已下载的内容将等待直连路径。
 
 # pt: Retrospectiva
 # tr: 年度总结
@@ -6301,6 +6597,18 @@ t-ae3f303f = 艺人优先
 # tr: 尚未连接
 t-d0f67a4b = 尚未连接
 
+# pt: BAIXADO NO CELULAR
+# tr: 下载到手机
+t-56614a3a = 下载到手机
+
+# pt: Baixada no celular
+# tr: 已下载到手机
+t-dbb10b6c = 已下载到手机
+
+# pt: Baixado em {nome}
+# tr: 已下载到 {nome}
+t-989da2cc = 已下载到 { $nome }
+
 # pt: Cancelar
 # tr: 取消
 t-ea3d2b54 = 取消
@@ -6373,6 +6681,10 @@ t-a2b99f7e = 更改
 # tr: 歌单中的歌曲
 t-98066a0d = 歌单中的歌曲
 
+# pt: MÚSICAS MAIS OUVIDAS
+# tr: 播放最多的歌曲
+t-01d338df = 播放最多的歌曲
+
 # pt: MÚSICAS UMA A UMA
 # tr: 逐首歌曲
 t-32312bc5 = 逐首歌曲
@@ -6401,13 +6713,29 @@ t-bd89126b = 新代码
 # tr: 否
 t-dffa0840 = 否
 
+# pt: O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
+# tr: 此手机上的应用早于 2.0 版：请更新，以便无需下载即可收听整个音乐库。其他功能仍可正常使用。
+t-407e5b87 = 此手机上的应用早于 2.0 版：请更新，以便无需下载即可收听整个音乐库。其他功能仍可正常使用。
+
 # pt: O canal dos aparelhos está desligado
 # tr: 设备通道已关闭
 t-04ee9f7e = 设备通道已关闭
 
+# pt: O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.
+# tr: 保留在手机上以便无电脑收听的内容；其余音乐库通过网络播放。各选项会叠加生效，也可以在手机上更改。设定上限时，先放入逐首选择的歌曲，然后是手动选择的其余内容、播放最多的歌曲、“已喜欢”的歌曲，最后是剩下的内容。
+t-64fde6db = 保留在手机上以便无电脑收听的内容；其余音乐库通过网络播放。各选项会叠加生效，也可以在手机上更改。设定上限时，先放入逐首选择的歌曲，然后是手动选择的其余内容、播放最多的歌曲、“已喜欢”的歌曲，最后是剩下的内容。
+
 # pt: O que foi pedido pelo celular
 # tr: 从手机请求的内容
 t-f54694c2 = 从手机请求的内容
+
+# pt: OUVINDO AGORA
+# tr: 正在播放
+t-34327fe7 = 正在播放
+
+# pt: OUVIU POR ÚLTIMO
+# tr: 最近播放
+t-5411fe06 = 最近播放
 
 # pt: Ou digite o código · {a0}
 # tr: 或输入代码 · {a0}
@@ -6440,6 +6768,10 @@ t-d4f2636d = 允许
 # pt: Permitir de novo
 # tr: 重新允许
 t-dc465e38 = 重新允许
+
+# pt: Qualidade original
+# tr: 原始音质
+t-15c38ef8 = 原始音质
 
 # pt: Quer parear · pediu {a0}
 # tr: 想要配对 · 请求了 {a0}
@@ -6476,6 +6808,10 @@ t-1b498dec = 移除设备上通过"全部"传来、且在这段时间内没有�
 # pt: Tirar {a0} e salvar
 # tr: 移除 {a0} 并保存
 t-7e8f29b6 = 移除 { $a0 } 并保存
+
+# pt: Todas as “Amei”
+# tr: 所有“已喜欢”的歌曲
+t-73c07f93 = 所有“已喜欢”的歌曲
 
 # pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
 # tr: “准备好”文件夹中的全部内容。下方勾选的内容只有在有空间限制时才会先放入。
@@ -6516,6 +6852,18 @@ t-82ae43ea = 在线
 # pt: e mais {a0}
 # tr: 以及另外 {a0}
 t-7abbef95 = 以及另外 { $a0 }
+
+# pt: fora de casa, direto
+# tr: 外出，直连
+t-8da42991 = 外出，直连
+
+# pt: na rede de casa
+# tr: 家庭网络内
+t-d1cf3caf = 家庭网络内
+
+# pt: pelo relay
+# tr: 通过中继
+t-6caa8c06 = 通过中继
 
 # pt: vale mais {a0} min
 # tr: 还有 {a0} 分钟有效
@@ -7105,6 +7453,10 @@ t-fd28706a = 3 小时
 # tr: 6 小时
 t-b07506d9 = 6 小时
 
+# pt: A biblioteca como estava neste dia · {mb} MB
+# tr: 当天的音乐库 · {mb} MB
+t-04530aa2 = 当天的音乐库 · { $mb } MB
+
 # pt: A biblioteca deixa de ler {a0} (os arquivos ficam onde estão)
 # tr: 音乐库将不再读取 {a0}（文件保持原位）
 t-8823d62c = 音乐库将不再读取 { $a0 }（文件保持原位）
@@ -7152,6 +7504,10 @@ t-592b2dd0 = 登录 Windows 时以最小化方式打开
 # pt: Abrir a pasta de temas
 # tr: 打开主题文件夹
 t-c2eef1d4 = 打开主题文件夹
+
+# pt: Abrir o guia
+# tr: 打开指南
+t-62961b30 = 打开指南
 
 # pt: Abrir site
 # tr: 打开网站
@@ -7245,6 +7601,10 @@ t-ff9a8b47 = 艺人 / (年份) 专辑 / 01 - 歌曲
 # tr: 应用中的会发送到手机；手机上的会传回来
 t-de3792ff = 应用中的会发送到手机；手机上的会传回来
 
+# pt: As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
+# tr: 为手机制作的轻量版本已保留，供下次使用 · 正在使用 {mb} MB
+t-da243d07 = 为手机制作的轻量版本已保留，供下次使用 · 正在使用 { $mb } MB
+
 # pt: As versões para o celular (o Syncthing leva)
 # tr: 手机版本（由 Syncthing 传输）
 t-f84ba297 = 手机版本（由 Syncthing 传输）
@@ -7288,6 +7648,10 @@ t-69317266 = 评分
 # pt: Avisos
 # tr: 通知
 t-455c3a0c = 通知
+
+# pt: Baixado no celular
+# tr: 下载到手机
+t-6e78351a = 下载到手机
 
 # pt: Baixando e conferindo o pacote… o app recomeça sozinho
 # tr: 正在下载并校验安装包… 应用将自动重启
@@ -7401,6 +7765,10 @@ t-93d79a3b = 点击更改
 # tr: 歌曲列表的列
 t-e25f6a17 = 歌曲列表的列
 
+# pt: Com o app aberto
+# tr: 应用打开期间
+t-a490c5dd = 应用打开期间
+
 # pt: Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
 # tr: 恢复合并前的样子。没有移动任何文件，因此不会丢失任何内容
 t-b7bdcd37 = 恢复合并前的样子。没有移动任何文件，因此不会丢失任何内容
@@ -7408,6 +7776,10 @@ t-b7bdcd37 = 恢复合并前的样子。没有移动任何文件，因此不会�
 # pt: Como o aparelho mostra este computador · {nome}
 # tr: 设备显示这台电脑的方式 · {nome}
 t-03cd6f83 = 设备显示这台电脑的方式 · { $nome }
+
+# pt: Como o celular acha o PC, o Tailscale e como montar um relay próprio
+# tr: 手机如何找到电脑、Tailscale，以及如何设置自有中继
+t-2e6ae1df = 手机如何找到电脑、Tailscale，以及如何设置自有中继
 
 # pt: Completar metadados
 # tr: 补全元数据
@@ -7484,6 +7856,10 @@ t-10d15b45 = 交叉淡入淡出
 # pt: Curadoria
 # tr: 整理
 t-1870e5cf = 整理
+
+# pt: Cópias da biblioteca
+# tr: 音乐库副本
+t-797d3ed2 = 音乐库副本
 
 # pt: Da interface; nomes de músicas, artistas e álbuns ficam como estão
 # tr: 用于界面；歌曲、艺人和专辑名称保持原样
@@ -7605,6 +7981,10 @@ t-a8394a30 = 选择…
 # tr: 隐藏重复的歌曲
 t-4dd33749 = 隐藏重复的歌曲
 
+# pt: Espaço das conversões
+# tr: 转换空间
+t-e388d2bb = 转换空间
+
 # pt: Estatísticas do PC
 # tr: 电脑统计
 t-04187dbb = 电脑统计
@@ -7620,6 +8000,10 @@ t-21cdeab0 = 流水线已开启
 # pt: Estilo do visualizador
 # tr: 可视化样式
 t-9e1f63fb = 可视化样式
+
+# pt: Esvaziar
+# tr: 清空
+t-21f47c1e = 清空
 
 # pt: Evitar distorção
 # tr: 避免削波失真
@@ -7641,6 +8025,10 @@ t-039b036d = 直接与声卡通信：音量为 100% 且无任何处理时即为 
 # tr: 自己制作
 t-1140ff87 = 自己制作
 
+# pt: Fechar e voltar
+# tr: 关闭并返回
+t-0e364121 = 关闭并返回
+
 # pt: Fechar para a área de notificação
 # tr: 关闭时收到通知区域
 t-3b91c2d6 = 关闭时收到通知区域
@@ -7652,6 +8040,10 @@ t-f7ca18fb = 滤波器
 # pt: Filtro {n}
 # tr: 滤波器 {n}
 t-166c3c27 = 滤波器 { $n }
+
+# pt: Fora de casa
+# tr: 外出
+t-836c74aa = 外出
 
 # pt: Formato dos prontos
 # tr: 已准备文件的格式
@@ -7973,6 +8365,10 @@ t-e067294d = 无法检查：{ $e }
 # tr: Nicotine+ 将不再自动登录，此应用将取代旧应用随 Windows 启动，并加入“打开方式”。应用将重新启动
 t-7a2c4a4f = Nicotine+ 将不再自动登录，此应用将取代旧应用随 Windows 启动，并加入“打开方式”。应用将重新启动
 
+# pt: O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve
+# tr: 电脑不会休眠，以便手机收听；屏幕可能关闭。使用电池时，仅在有设备收听期间保持
+t-1b82765b = 电脑不会休眠，以便手机收听；屏幕可能关闭。使用电池时，仅在有设备收听期间保持
+
 # pt: O Soulseek deixa de compartilhar {a0}
 # tr: Soulseek 将不再共享 {a0}
 t-01011464 = Soulseek 将不再共享 { $a0 }
@@ -7980,6 +8376,10 @@ t-01011464 = Soulseek 将不再共享 { $a0 }
 # pt: O Soulseek passa a compartilhar esta pasta
 # tr: Soulseek 现在开始共享此文件夹
 t-2940a29e = Soulseek 现在开始共享此文件夹
+
+# pt: O app fecha e a biblioteca volta a ser a deste dia. A de agora também fica guardada. A música não muda.
+# tr: 应用关闭后，音乐库将恢复为当天的状态。当前的也会保留。音乐不会改变。
+t-fd1ffdcb = 应用关闭后，音乐库将恢复为当天的状态。当前的也会保留。音乐不会改变。
 
 # pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
 # tr: 手机可配对、索取专辑、控制播放器并接收“已完成”的内容
@@ -8089,9 +8489,21 @@ t-a2fe7692 = 原始
 # tr: 正在进行的下载将从 {a0} 移出，转到应用内部的文件夹
 t-c49d20ba = 正在进行的下载将从 { $a0 } 移出，转到应用内部的文件夹
 
+# pt: Ouvir fora de casa
+# tr: 外出时收听
+t-382d9a2d = 外出时收听
+
+# pt: Ouvir no celular
+# tr: 在手机上收听
+t-dc97795f = 在手机上收听
+
 # pt: Ouvir os sons
 # tr: 试听音效
 t-c5860abd = 试听音效
+
+# pt: PC acordado
+# tr: 电脑保持唤醒
+t-5d19c0ef = 电脑保持唤醒
 
 # pt: Pacote
 # tr: 包
@@ -8241,6 +8653,10 @@ t-72eb2e1c = 已准备文件的音质
 # tr: 音质与封面
 t-e75af6bd = 音质与封面
 
+# pt: Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu
+# tr: 没有直连路径时，音乐会加密后经由公共中继传输。如果你有服务器，可以使用自己的中继
+t-75113be2 = 没有直连路径时，音乐会加密后经由公共中继传输。如果你有服务器，可以使用自己的中继
+
 # pt: Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
 # tr: 应用为排查问题记录多少内容。下次打开时生效
 t-d88da3e8 = 应用为排查问题记录多少内容。下次打开时生效
@@ -8384,6 +8800,10 @@ t-50503df4 = 仅颜色
 # pt: Só o título
 # tr: 仅标题
 t-5b997173 = 仅标题
+
+# pt: Só ouvindo
+# tr: 仅在收听时
+t-291937a4 = 仅在收听时
 
 # pt: Só vale no formato capa
 # tr: 仅在封面布局下生效
@@ -8545,6 +8965,10 @@ t-ec2e9f44 = 你已经是最新版本
 # tr: 将配置和 Windows 恢复到最近的还原点。应用将重新启动
 t-a0054826 = 将配置和 Windows 恢复到最近的还原点。应用将重新启动
 
+# pt: Voltar a esta
+# tr: 返回此项
+t-b9372e81 = 返回此项
+
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: 返回某个页面或重新打开应用时，列表会停留在你离开的位置
 t-7547e2ff = 返回某个页面或重新打开应用时，列表会停留在你离开的位置
@@ -8696,6 +9120,14 @@ t-8c40c430 = { $p } · 已关闭
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · 你下载的内容会整理后保存到这里（可在收藏中更改）
 t-8ea7db4b = { $p } · 你下载的内容会整理后保存到这里（可在收藏中更改）
+
+# pt: {relay} · ligado
+# tr: {relay} · 已连接
+t-b29e0aa9 = { $relay } · 已连接
+
+# pt: {relay} · sem resposta por enquanto; os públicos ajudam
+# tr: {relay} · 暂时无响应；公共中继正在协助
+t-ae9be0a1 = { $relay } · 暂时无响应；公共中继正在协助
 
 # pt: {sub} · não escolhida
 # tr: {sub} · 未选择
@@ -9321,6 +9753,10 @@ t-f5d5f602 = 反馈
 # tr: 之后它会留在顶部菜单中的“帮助”下面。
 t-7de973fa = 之后它会留在顶部菜单中的“帮助”下面。
 
+# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
+# tr: 然后尝试离开 Wi-Fi 并播放一首歌。结果会显示在应用的教程中。
+t-f214ec76 = 然后尝试离开 Wi-Fi 并播放一首歌。结果会显示在应用的教程中。
+
 # pt: Dúvidas rápidas
 # tr: 快速问答
 t-61536cb8 = 快速问答
@@ -9341,6 +9777,10 @@ t-904f0a12 = 完成
 # tr: 发送到手机
 t-878ce430 = 发送到手机
 
+# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
+# tr: 在手机上点按任意歌曲：它会立即从电脑传来。在“下载到手机”中，你可以选择保留的内容。
+t-8fa95745 = 在手机上点按任意歌曲：它会立即从电脑传来。在“下载到手机”中，你可以选择保留的内容。
+
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: 没有配对？请让两台设备处于同一 Wi-Fi 下，并在两边都打开应用，然后生成新代码。
 t-f70f89b0 = 没有配对？请让两台设备处于同一 Wi-Fi 下，并在两边都打开应用，然后生成新代码。
@@ -9352,6 +9792,10 @@ t-f8614a86 = 卡住了？对方可能关闭了电脑。试试另一个有空位�
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: 文件没有出现？把它拖到 Spotify 界面上。
 t-09d90ccc = 文件没有出现？把它拖到 Spotify 界面上。
+
+# pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
+# tr: 手机播放整个音乐库，无需下载，并保留你最常听的歌曲。
+t-5b505ee1 = 手机播放整个音乐库，无需下载，并保留你最常听的歌曲。
 
 # pt: O tutorial leva você da primeira busca até a música no celular.
 # tr: 教程会引导你从第一次搜索直到在手机上听到音乐。
