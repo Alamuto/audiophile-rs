@@ -42,6 +42,7 @@ mod plugins;
 mod rolagem;
 mod topo;
 pub use inicio::Prateleiras;
+mod editor;
 mod servicos;
 mod slsk;
 mod slsk_cfg;

@@ -6,6 +6,7 @@
 //! Nada é gravado na coleção (R-D14): o enriquecedor só mexe nos arquivos convertidos, e só nos campos
 //! vazios.
 
+pub mod editor;
 pub mod enriquecer;
 pub mod fonte;
 pub mod letras;

@@ -1668,6 +1668,11 @@ impl Casca {
                 ));
             }
             if !caminhos.is_empty() {
+                extras.push(item(
+                    "pencil",
+                    tr!("Editar informações").into(),
+                    Acao::Editor(crate::editor_ui::AcaoEditor::Abrir(caminhos.clone())),
+                ));
                 extras.push((
                     "scan-search",
                     if uma {

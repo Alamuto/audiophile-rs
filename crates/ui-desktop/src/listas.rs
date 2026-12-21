@@ -212,6 +212,8 @@ pub enum Dialogo {
         botao: String,
         acao: Box<AcaoLista>,
     },
+    /// O editor de informações (o estado fica em `Casca::editor`).
+    Editar,
     /// Uma pergunta sobre qualquer ação do app (sem o vermelho do apagar).
     Fazer {
         icone: &'static str,
@@ -684,6 +686,11 @@ impl Casca {
             self.listas.dialogo = Some(Dialogo::Servicos);
             return;
         }
+        if matches!(self.listas.dialogo, Some(Dialogo::Editar))
+            && let Some(e) = &self.editor
+        {
+            e.cancelar.store(true, std::sync::atomic::Ordering::Relaxed);
+        }
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
         if self.reduzido {
@@ -817,6 +824,7 @@ impl Casca {
                 self.fechar_dialogo(window, cx);
                 self.fazer_confirmado(&acao);
             }
+            Some(Dialogo::Editar) => self.editor_salvar(window, cx),
             Some(Dialogo::Fazer { acao, .. }) => {
                 let acao = (**acao).clone();
                 self.fechar_dialogo(window, cx);

@@ -526,6 +526,20 @@ impl Casca {
             }
             return;
         }
+        // `editar:N` abre o editor na faixa N; `editar_album:N`, no álbum N
+        if let Some(r) = qual.strip_prefix("editar")
+            && let (Some((tipo, n)), Some(c)) = (r.split_once(':'), self.colecao.clone())
+            && let Ok(n) = n.parse::<usize>()
+        {
+            let fis = if tipo.is_empty() {
+                vec![n]
+            } else {
+                c.albuns[n].faixas.clone()
+            };
+            let v = fis.iter().map(|&f| c.faixas[f].caminho.clone()).collect();
+            self.executar(&Acao::Editor(crate::editor_ui::AcaoEditor::Abrir(v)), window, cx);
+            return;
+        }
         // `plugins`: a seção; `plugins:ARQUIVO` pergunta se instala
         if let Some(r) = qual.strip_prefix("plugins") {
             self.ir(Tela::Config);
@@ -2552,6 +2566,7 @@ impl Casca {
                 let (a, b, c) = (titulo.clone(), texto.clone(), botao.clone());
                 (440.0, self.dialogo_confirmar(&a, &b, &c, v, cx))
             }
+            Dialogo::Editar => (720.0, self.dialogo_editar(v, altura, cx)),
             Dialogo::Fazer {
                 icone,
                 titulo,

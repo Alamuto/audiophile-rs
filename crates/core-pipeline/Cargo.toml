@@ -11,6 +11,7 @@ workspace = true
 
 [dependencies]
 core-model = { path = "../core-model" }
+i18n = { path = "../i18n" }
 core-library = { path = "../core-library" }
 core-store = { path = "../core-store" }
 core-audio = { path = "../core-audio" }
