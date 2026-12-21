@@ -938,7 +938,8 @@ fn walk(p: &Path) -> Vec<String> {
 /// cada um uma vez, sem nenhum parado no meio.
 #[test]
 fn muitos_pedidos_de_uma_vez() {
-    let nomes: Vec<(String, String)> = (0..8).map(|i| (format!("Banda {i}"), format!("Disco {i}"))).collect();
+    // um a mais do que as buscas juntas; cada pedido custa os 10 s entre buscas do app
+    let nomes: Vec<(String, String)> = (0..4).map(|i| (format!("Banda {i}"), format!("Disco {i}"))).collect();
     let faixas: &[&str] = &["Um", "Dois"];
     let albuns: Vec<Album> = nomes
         .iter()
@@ -964,16 +965,16 @@ fn muitos_pedidos_de_uma_vez() {
     for id in &ids {
         p.esperar_estado(id, Estado::Pronto);
     }
-    eprintln!("8 álbuns prontos em {:.1} s", t0.elapsed().as_secs_f64());
+    eprintln!("4 álbuns prontos em {:.1} s", t0.elapsed().as_secs_f64());
     let r = p.sincronizar();
     assert!(r.erros.is_empty(), "{:?}", r.erros);
-    assert_eq!(p.opus_no_celular(), 16, "{:?}", p.no_celular());
+    assert_eq!(p.opus_no_celular(), 8, "{:?}", p.no_celular());
     for id in &ids {
         p.esperar_estado(id, Estado::NoCelular);
     }
     let colecao = p.motor.config().esteira.colecao;
     let flacs = walk(&colecao).into_iter().filter(|f| f.ends_with(".flac")).count();
-    assert_eq!(flacs, 16, "nada duplicado na coleção: {:#?}", walk(&colecao));
+    assert_eq!(flacs, 8, "nada duplicado na coleção: {:#?}", walk(&colecao));
 }
 
 /// O mesmo álbum pedido duas vezes seguidas (toque duplo, ou o celular e o PC): a coleção fica com uma

@@ -573,6 +573,11 @@ impl Esteira {
         self.exigir(&p.id)
     }
 
+    /// Tem uma busca na rede juntando respostas para este pedido.
+    pub(super) fn buscando_na_rede(&self, id: &str) -> bool {
+        self.buscas.ativas.values().any(|c| c.pedido == id)
+    }
+
     /// Começa (ou recomeça) a busca do pedido. Sem rede ou no limite, espera em Buscando: o relógio tenta
     /// de novo.
     pub(super) fn iniciar_busca(&mut self, p: &Pedido) -> Res<()> {

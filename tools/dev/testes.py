@@ -1,0 +1,72 @@
+"""Roda a suíte inteira com os programas de teste ao mesmo tempo (o `cargo test` roda um de cada vez).
+
+    python -X utf8 tools/dev/testes.py [--juntos N] [argumentos do cargo, como -p engine]
+
+Os que medem tempo de verdade (rede e som) rodam depois, sozinhos: com o PC cheio eles estouram o prazo
+sem nada errado. Sai com código 1 se algum teste falhar.
+"""
+
+import json
+import os
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+# programas sensíveis a tempo: (pacote, alvo)
+SOZINHOS = {("sync", "canal"), ("sync", "relay"), ("sync", "ipv6"), ("core-audio", "core_audio")}
+
+
+def compilar(extra):
+    cmd = ["cargo", "test", "--no-run", "--message-format=json-render-diagnostics", *extra]
+    p = subprocess.run(cmd, stdout=subprocess.PIPE, text=True, encoding="utf8")
+    if p.returncode:
+        sys.exit(p.returncode)
+    progs = []
+    for linha in p.stdout.splitlines():
+        m = json.loads(linha)
+        if m.get("reason") == "compiler-artifact" and m["profile"]["test"] and m.get("executable"):
+            pasta = os.path.dirname(m["manifest_path"])
+            progs.append((os.path.basename(pasta), m["target"]["name"], pasta, m["executable"]))
+    return progs
+
+
+def rodar(prog):
+    pacote, alvo, pasta, exe = prog
+    t = time.time()
+    env = {**os.environ, "CARGO_MANIFEST_DIR": pasta}
+    p = subprocess.run(
+        [exe], cwd=pasta, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf8",
+        errors="replace",
+    )
+    return f"{pacote}/{alvo}", time.time() - t, p.returncode, p.stdout
+
+
+def main():
+    args = sys.argv[1:]
+    juntos = 6
+    if "--juntos" in args:
+        i = args.index("--juntos")
+        juntos = int(args[i + 1])
+        del args[i : i + 2]
+    extra = args or ["--workspace"]
+    t0 = time.time()
+    progs = compilar(extra)
+    t1 = time.time()
+    so = [p for p in progs if (p[0], p[1].replace("-", "_")) in SOZINHOS]
+    resto = [p for p in progs if p not in so]
+    with ThreadPoolExecutor(juntos) as ex:
+        res = list(ex.map(rodar, resto))
+    res += [rodar(p) for p in so]
+    ruins = [r for r in res if r[2]]
+    for nome, _, cod, saida in ruins:
+        print(f"\n===== {nome} (código {cod})\n{saida}")
+    print("mais lentos: " + ", ".join(f"{n} {s:.0f} s" for n, s, _, _ in sorted(res, key=lambda r: -r[1])[:5]))
+    passou = sum(int(l.split(" passed")[0].split()[-1]) for r in res for l in r[3].splitlines() if " passed;" in l)
+    print(f"{passou} testes passaram, {len(ruins)} de {len(res)} programas falharam; "
+          f"compilar {t1 - t0:.0f} s, rodar {time.time() - t1:.0f} s")
+    sys.exit(bool(ruins))
+
+
+if __name__ == "__main__":
+    main()

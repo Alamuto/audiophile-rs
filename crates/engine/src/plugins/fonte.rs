@@ -179,6 +179,10 @@ impl Fonte {
             for l in candidatos.iter().take(quantos) {
                 match self.baixar(e, l, &consulta, eu) {
                     Ok(x) => return Ok(x),
+                    Err(ErroRodar::OutroSite) if *l == candidatos[0] => {
+                        let nenhum = i18n::tr!("nenhum plugin ligado atende este site");
+                        recusa = Some(recusa.map_or_else(|| nenhum.to_owned(), |r| format!("{r}; {nenhum}")));
+                    }
                     Err(ErroRodar::OutroSite) => {}
                     Err(x) => recusa = Some(x.to_string()),
                 }

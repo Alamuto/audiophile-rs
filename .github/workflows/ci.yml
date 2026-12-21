@@ -1,13 +1,34 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    # texto puro não muda o que é testado
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+
+# um envio novo no mesmo branch cancela o anterior, que já não interessa
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # sem compilação incremental nem depuração: compila menos e o cache cabe no limite do GitHub
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+
 jobs:
-  test:
+  # o clippy e os testes correm ao mesmo tempo, cada um com o seu cache das dependências
+  rust:
+    name: ${{ matrix.tarefa }} (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
         # o macOS fica em macos.yml, só à mão: a fila do GitHub às vezes não acha máquina, o job sai
         # "cancelado" e reprova o CI (com e-mail) sem nada errado no código
         os: [windows-latest, ubuntu-latest]
+        tarefa: [clippy, test]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -18,11 +39,18 @@ jobs:
           sudo rm -f /etc/apt/sources.list.d/microsoft*
           sudo apt-get update || true
           sudo apt-get install -y libasound2-dev libxkbcommon-dev libxkbcommon-x11-dev libx11-xcb-dev libwayland-dev libvulkan-dev libfontconfig-dev libfreetype-dev
-      - run: cargo fmt --all --check
-      - run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
-      - run: cargo test --workspace --exclude gpui-nowplaying
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.tarefa }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - if: matrix.tarefa == 'clippy'
+        run: cargo fmt --all --check
+      - if: matrix.tarefa == 'clippy'
+        run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
+      - if: matrix.tarefa == 'test'
+        run: python -X utf8 tools/dev/testes.py --juntos 4 --workspace --exclude gpui-nowplaying
       - name: Receptor de feedback
-        if: runner.os == 'Linux'
+        if: matrix.tarefa == 'test' && runner.os == 'Linux'
         run: node --test tools/receptor-feedback/teste.mjs
   android:
     # o núcleo para o celular (arm64 e x86_64) com o NDK que já vem na imagem do GitHub
@@ -30,6 +58,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rustup target add aarch64-linux-android x86_64-linux-android
-      - run: cargo install cargo-ndk --locked --version 4.1.2
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # o binário fica no cache; só instala quando não veio de lá
+      - run: command -v cargo-ndk || cargo install cargo-ndk --locked --version 4.1.2
       # o cargo-ndk acha o NDK pelo ANDROID_NDK_ROOT que o runner já define
       - run: cargo ndk --platform 26 -t arm64-v8a -t x86_64 build -p mobile-ffi --release --lib

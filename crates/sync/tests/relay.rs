@@ -61,8 +61,9 @@ async fn aparelho_chega_ao_pc_so_pelo_relay_proprio() {
     .await
     .unwrap();
     assert_eq!(pc.relay_ligado(), None);
+    // com o PC cheio, o iroh demora a escolher o relay; o app só desiste depois de 30 s
     pc.usar_relay(Some(url.clone())).await;
-    assert!(ate(|| pc.relay_ligado() == Some(true), 15).await, "o PC liga no relay");
+    assert!(ate(|| pc.relay_ligado() == Some(true), 35).await, "o PC liga no relay");
 
     // o aparelho pareou antes e guardou o relay que veio no `eu`
     let guardado = PcPareado {

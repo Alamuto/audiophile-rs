@@ -3777,6 +3777,10 @@ t-dcf833a7 = no account set up; sign in under Soulseek › Account
 # tr: choose the collection folder first
 t-e8148594 = choose the collection folder first
 
+# pt: nenhum plugin ligado atende este site
+# tr: no plugin that is on handles this site
+t-eb592766 = no plugin that is on handles this site
+
 # pt: nenhum plugin tem esta música
 # tr: no plugin has this music
 t-a6508216 = no plugin has this music

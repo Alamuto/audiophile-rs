@@ -1035,6 +1035,13 @@ fn o_link_identificado_vira_palavras_e_o_desconhecido_nao_e_buscado() {
     plugin.diz(Andamento::Nada("não tem".into()));
     a.e.tique();
     assert_eq!(a.rede.m().buscas, ["tower of power t.o.p"]);
+    // a linha do tempo conta que saiu dos plugins, e onde está agora
+    let m = a.motivos(&p.id);
+    assert!(
+        m.iter()
+            .any(|m| m.contains("não tem") && m.contains("buscando no Soulseek")),
+        "{m:?}"
+    );
 
     let p = a.pedir("https://loja.example/album/2", true);
     plugin.diz(Andamento::Nada("não sei que música é".into()));

@@ -1270,8 +1270,8 @@ impl Casca {
         for (i, ev) in self.esteira.linha.iter().rev().enumerate() {
             let cor_e = cor_estado(ev.para, v);
             let texto = match ev.de {
-                Some(de) => format!("{} → {}", de.rotulo(), ev.para.rotulo()),
-                None => ev.para.rotulo().to_owned(),
+                Some(de) if de != ev.para => format!("{} → {}", de.rotulo(), ev.para.rotulo()),
+                _ => ev.para.rotulo().to_owned(),
             };
             d = d.child(
                 div()

@@ -537,6 +537,13 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
+## 2.0.1 publicada (21/12)
+
+Notas em `docs/NOTAS-2.0.1.md`: correções no PC vindas do uso (plugins, letras, abas, Esteira). Zip `0042c4ba…17da` (assinado,
+`--version` 2.0.1, sem caminhos locais, abre num perfil novo), apk `cd5be2fb…32ff`, certificado `5132e8c5…89e5`, versionCode
+20001. CI verde no `09d6fc2`; depois dele só entrou a instalação de vários plugins, com os testes locais. `latest` = v2.0.1.
+Não visto na tela: os botões Rever/Cancelar todos e a pergunta de vários plugins.
+
 ## 2.0.0 publicada (21/12)
 
 Notas em `docs/NOTAS-2.0.0.md`. CI verde (ubuntu, windows, android) no commit `d26815f`. Zip `96f8b669…1d86` (assinado,

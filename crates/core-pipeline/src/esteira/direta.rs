@@ -247,9 +247,22 @@ impl Esteira {
         } else {
             self.log(format!("{}: não deu certo ({motivo}); vai para o Soulseek", p.titulo));
         }
+        let era_busca = p.estado == Estado::Buscando;
         let p = self.exigir(&p.id)?;
         self.iniciar_busca(&p)?;
-        self.exigir(&p.id)
+        let p = self.exigir(&p.id)?;
+        if era_busca && p.estado == Estado::Buscando {
+            // sem isto a tela continuaria dizendo que procura nos plugins
+            let agora = if self.buscando_na_rede(&p.id) {
+                "buscando no Soulseek"
+            } else {
+                "esperando a vez de buscar no Soulseek"
+            };
+            return self
+                .pedidos
+                .mover(&p.id, Estado::Buscando, &format!("não deu certo ({motivo}); {agora}"));
+        }
+        Ok(p)
     }
 
     /// A pessoa prefere o Soulseek para este pedido.

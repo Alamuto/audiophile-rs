@@ -554,8 +554,8 @@ async fn dois_aparelhos_ao_mesmo_tempo() {
 /// passa sem erro; um sono longo derruba a rodada no prazo, e a próxima retoma da parte (não baixa de
 /// novo o que já veio).
 #[tokio::test]
-async fn pc_dorme_no_meio() {
-    let p = pc("dorme", 1, 2, 8_000_000).await; // 16 MB
+async fn soluco_no_meio() {
+    let p = pc("soluco", 1, 2, 8_000_000).await; // 16 MB
     let cabo = Cabo::ligar(p.addr_udp()).await;
     cabo.banda.store(2_000_000, Ordering::SeqCst);
     // soluço: corta 10 s no meio, com o prazo de bytes de verdade
@@ -579,6 +579,14 @@ async fn pc_dorme_no_meio() {
         r.as_ref().map(|r| r.baixados)
     );
     assert_eq!(r.unwrap().baixados, 2);
+    p.fim().await;
+}
+
+#[tokio::test]
+async fn pc_dorme_no_meio() {
+    let p = pc("dorme", 1, 2, 8_000_000).await; // 16 MB
+    let cabo = Cabo::ligar(p.addr_udp()).await;
+    cabo.banda.store(2_000_000, Ordering::SeqCst);
     let ap = Arc::new(p.aparelho(Some(&cabo), Duration::from_secs(5)).await);
     let cel = p.dir.join("cel-dorme");
     let r = {

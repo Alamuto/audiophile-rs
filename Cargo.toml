@@ -52,6 +52,100 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 debug = false
 
+# Os testes geram, convertem e analisam áudio de verdade: otimiza
+# as bibliotecas de áudio e o nosso código de áudio; o resto continua compilando rápido.
+[profile.dev.package.core-audio]
+opt-level = 2
+[profile.dev.package.core-pipeline]
+opt-level = 2
+[profile.dev.package.flacenc]
+opt-level = 2
+debug = false
+[profile.dev.package.rustfft]
+opt-level = 2
+debug = false
+[profile.dev.package.realfft]
+opt-level = 2
+debug = false
+[profile.dev.package.rubato]
+opt-level = 2
+debug = false
+[profile.dev.package.ebur128]
+opt-level = 2
+debug = false
+[profile.dev.package.unsafe-libopus]
+opt-level = 2
+debug = false
+[profile.dev.package.rusty-chromaprint]
+opt-level = 2
+debug = false
+[profile.dev.package.libsqlite3-sys]
+opt-level = 2
+debug = false
+[profile.dev.package.sha1_smol]
+opt-level = 2
+debug = false
+[profile.dev.package.sha2]
+opt-level = 2
+debug = false
+[profile.dev.package.blake3]
+opt-level = 2
+debug = false
+[profile.dev.package.image]
+opt-level = 2
+debug = false
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+debug = false
+[profile.dev.package.miniz_oxide]
+opt-level = 2
+debug = false
+[profile.dev.package.ring]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-bundle-flac]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-bundle-mp3]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-codec-aac]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-codec-alac]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-codec-pcm]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-codec-vorbis]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-common]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-core]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-format-isomp4]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-format-ogg]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-format-riff]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-metadata]
+opt-level = 2
+debug = false
+[profile.dev.package.symphonia-opus]
+opt-level = 2
+debug = false
+
 # Retorno R9, item 20: cópia do gpui-pre-windows com um zoom da interface por cima do DPI do Windows
 # (vendor/gpui-pre-windows/ZOOM.md diz o que mudou; o resto é o original, Apache-2.0).
 [patch.crates-io]

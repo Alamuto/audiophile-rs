@@ -476,14 +476,20 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     assert_eq!(cel.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel");
     // o "eu" traz os endereços diretos do PC; o celular guarda (a porta muda a cada vez que o PC abre)
     let eu = cel.chamar(Operacao::Eu).await.unwrap();
-    let porta = c.pc.endereco().ip_addrs().next().unwrap().port();
+    // o IPv4 e o IPv6 podem ter portas diferentes
+    let portas: Vec<u16> = c.pc.endereco().ip_addrs().map(|a| a.port()).collect();
     let mandados: Vec<std::net::SocketAddr> = eu["enderecos"]
         .as_array()
         .unwrap()
         .iter()
         .map(|e| e.as_str().unwrap().parse().unwrap())
         .collect();
-    assert!(!mandados.is_empty() && mandados.iter().all(|a| a.port() == porta && !a.ip().is_loopback()));
+    assert!(
+        !mandados.is_empty()
+            && mandados
+                .iter()
+                .all(|a| portas.contains(&a.port()) && !a.ip().is_loopback())
+    );
     assert_eq!(Celular::pareado(&dir).unwrap().enderecos, mandados);
     // e a conexão segue (os endereços novos não derrubam nada)
     assert_eq!(cel.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel");

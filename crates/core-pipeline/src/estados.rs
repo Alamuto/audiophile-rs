@@ -134,6 +134,8 @@ impl Estado {
             (self, novo),
             // o caminho feliz, um passo por vez
             (Novo, Buscando)
+                // a busca passou de uma fonte para a outra (dos plugins para o Soulseek)
+                | (Buscando, Buscando)
                 | (Buscando, Escolhendo)
                 | (Escolhendo, NaFila | Buscando)
                 | (NaFila, Baixando)
