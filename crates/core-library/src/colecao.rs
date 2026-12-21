@@ -346,6 +346,7 @@ impl Colecao {
             albuns[a].faixas.push(i);
         }
         let mut copias: Vec<(usize, usize)> = Vec::new();
+        let sem_dados = crate::capa_album::Imagens::default();
         for a in &mut albuns {
             a.faixas.sort_by(|&x, &y| ordem_no_disco(&faixas[x], &faixas[y]));
             let fora = condensar_copias(&faixas, &a.faixas);
@@ -396,19 +397,10 @@ impl Colecao {
                 a.qualidade = m.qualidade();
                 a.hi_res = m.bits > 16 || m.taxa > 48_000;
             }
-            // a capa da maioria: numa coletânea cada faixa traz a do seu disco de origem, e a primeira
-            // que aparecesse virava a da coletânea (retorno R9, item 12: Tom Waits na "Test Speakers")
-            let mut capas: HashMap<&str, usize> = HashMap::new();
-            for &i in &a.faixas {
-                if let Some(c) = faixas[i].capa.as_deref() {
-                    *capas.entry(c).or_default() += 1;
-                }
-            }
-            a.capa = capas
-                .into_iter()
-                .max_by_key(|&(c, n)| (n, std::cmp::Reverse(c)))
-                .filter(|&(_, n)| n * 2 > a.faixas.len() || a.faixas.len() <= 2)
-                .map(|(c, _)| c.to_owned());
+            // numa coletânea cada faixa traz a capa do seu disco de origem, e a primeira que aparecesse virava a da
+            // coletânea (retorno R9, item 12: Tom Waits na "Test Speakers"); ver `capa_album`
+            let capas: Vec<Option<&str>> = a.faixas.iter().map(|&i| faixas[i].capa.as_deref()).collect();
+            a.capa = crate::capa_album::das_faixas(&capas, crate::capa_album::coletanea(&a.artista), &sem_dados).capa;
             a.discos = discos.len().max(1) as u32;
             a.chave_titulo = dobrar(&a.titulo);
             a.chave_artista = dobrar(&a.artista);

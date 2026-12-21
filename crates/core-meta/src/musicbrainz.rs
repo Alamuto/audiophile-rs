@@ -163,6 +163,17 @@ pub fn gravacao_bruta(mbid: &str, inc: &str) -> Res<Option<Value>> {
     consultar(&format!("recording/{mbid}"), &[("inc", inc)])
 }
 
+/// Busca grupos de lançamento com uma consulta pronta. Crua: `{"release-groups": [...]}`.
+pub fn buscar_grupos(consulta: &str, limite: u32) -> Res<Value> {
+    let limite = limite.to_string();
+    Ok(consultar("release-group", &[("query", consulta), ("limit", limite.as_str())])?.unwrap_or_default())
+}
+
+/// As edições de um grupo de lançamento. Crua: `{"releases": [...]}`.
+pub fn lancamentos_do_grupo(grupo: &str) -> Res<Value> {
+    Ok(consultar("release", &[("release-group", grupo), ("limit", "100")])?.unwrap_or_default())
+}
+
 /// Um grupo de lançamento pelo ID com os `inc` pedidos, cru. `Ok(None)`: não existe.
 pub fn grupo_bruto(mbid: &str, inc: &str) -> Res<Option<Value>> {
     if !e_mbid(mbid) {

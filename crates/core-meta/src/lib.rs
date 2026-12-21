@@ -7,6 +7,7 @@
 pub mod acoustid;
 pub mod discord;
 pub mod http;
+pub mod imagens;
 pub mod lastfm;
 pub mod letras;
 pub mod links;

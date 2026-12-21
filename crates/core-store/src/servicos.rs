@@ -191,11 +191,23 @@ impl Banco {
     const COLUNAS_ARTISTA: &'static str =
         "chave, nome, mbid, wikidata, tipo, pais, imagem, imagem_credito, bio, bio_url, bio_idioma, achou, quando";
 
+    /// Os artistas conhecidos com a foto que a pessoa escolheu por cima da automática (e os que só têm a dela).
+    const ARTISTAS: &'static str = "SELECT * FROM (
+        SELECT a.chave, a.nome, a.mbid, a.wikidata, a.tipo, a.pais,
+               CASE WHEN COALESCE(f.imagem, '') <> '' THEN f.imagem ELSE a.imagem END,
+               CASE WHEN COALESCE(f.imagem, '') <> '' THEN f.credito ELSE a.imagem_credito END,
+               a.bio, a.bio_url, a.bio_idioma, a.achou, a.quando
+          FROM artistas_info a LEFT JOIN fotos_artista f ON f.chave = a.chave
+        UNION ALL
+        SELECT chave, '', '', '', '', '', imagem, credito, '', '', '', 0, 0
+          FROM fotos_artista f
+         WHERE imagem <> '' AND NOT EXISTS (SELECT 1 FROM artistas_info a WHERE a.chave = f.chave))";
+
     pub fn artista_info(&self, chave: &str) -> Res<Option<ArtistaInfo>> {
         Ok(self
             .conn
             .query_row(
-                &format!("SELECT {} FROM artistas_info WHERE chave = ?1", Self::COLUNAS_ARTISTA),
+                &format!("{} WHERE chave = ?1", Self::ARTISTAS),
                 [chave],
                 Self::artista_de_linha,
             )
@@ -204,9 +216,7 @@ impl Banco {
 
     /// Todos os artistas conhecidos (a interface carrega de uma vez, junto com a coleção).
     pub fn artistas_info(&self) -> Res<Vec<ArtistaInfo>> {
-        let mut st = self
-            .conn
-            .prepare(&format!("SELECT {} FROM artistas_info", Self::COLUNAS_ARTISTA))?;
+        let mut st = self.conn.prepare(Self::ARTISTAS)?;
         let v = st
             .query_map([], Self::artista_de_linha)?
             .collect::<Result<Vec<_>, _>>()?;

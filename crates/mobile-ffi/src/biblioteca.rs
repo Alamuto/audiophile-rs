@@ -74,6 +74,8 @@ pub struct AlbumInfo {
 #[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct ArtistaInfo {
     pub nome: String,
+    /// a foto que o PC tem dele (hash, pedida como uma capa)
+    pub foto: Option<String>,
     pub albuns: Vec<u32>,
     pub faixas: Vec<u32>,
 }
@@ -675,6 +677,18 @@ impl Biblioteca {
     /// A coleção inteira, num lote.
     pub fn colecao(&self) -> Result<ColecaoInfo, ErroBiblioteca> {
         let c = self.montar()?;
+        let fotos: HashMap<String, String> = self
+            .banco
+            .lock()
+            .ok()
+            .and_then(|b| b.remoto_fotos().ok())
+            .unwrap_or_default()
+            .into_iter()
+            .filter_map(|(nomes, hash)| {
+                let nomes = core_library::delimitado::de_delimitado(&nomes);
+                Some((core_store::dobrar(nomes.iter().find(|n| !n.trim().is_empty())?), hash))
+            })
+            .collect();
         Ok(ColecaoInfo {
             faixas: c
                 .faixas
@@ -721,6 +735,7 @@ impl Biblioteca {
                 .artistas(self.tipo_artista())
                 .iter()
                 .map(|a| ArtistaInfo {
+                    foto: fotos.get(&core_store::dobrar(&a.nome)).cloned(),
                     nome: a.nome.clone(),
                     albuns: u(&a.albuns),
                     faixas: u(&a.faixas),

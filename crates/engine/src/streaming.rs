@@ -271,6 +271,13 @@ fn podar(dir: &Path, max: u64) {
     }
 }
 
+/// O artista que assina a faixa: o primeiro do álbum, ou o primeiro dela.
+fn artista_principal(artistas_album: &str, artistas: &str) -> String {
+    use core_library::delimitado::de_delimitado;
+    let nomes = de_delimitado(artistas_album).into_iter().chain(de_delimitado(artistas));
+    nomes.into_iter().find(|n| !n.trim().is_empty()).unwrap_or_default()
+}
+
 impl Motor {
     fn st(&self) -> &Estado {
         &self.0.streaming
@@ -291,7 +298,12 @@ impl Motor {
         if tem_prontos && !prontos.is_dir() && self.com_banco(|b| b.catalogo_com_prontos())? {
             return self.com_banco(|b| b.catalogo_versao());
         }
+        // a capa que cada faixa mostra sai da coleção montada (pode ter mudado sem ninguém ter aberto a tela)
+        if let Err(e) = self.colecao() {
+            tracing::warn!(erro = %e, "capas para o celular");
+        }
         let faixas = self.com_banco(|b| b.faixas_do_pc())?;
+        let fotos = self.com_banco(|b| b.minis_dos_artistas())?;
         // os prontos que existem, pela chave (o caminho sem a extensão)
         let mut existem: HashMap<String, manifesto::Achado> = HashMap::new();
         if tem_prontos {
@@ -366,6 +378,13 @@ impl Motor {
                 bits: f.bits,
                 kbps: f.kbps,
                 capa: f.capa.clone().unwrap_or_default(),
+                foto: fotos
+                    .get(&crate::fundo::chave_do_artista(&artista_principal(
+                        &f.artistas_album,
+                        &f.artistas,
+                    )))
+                    .map(|x| x.0.clone())
+                    .unwrap_or_default(),
                 rg_faixa_ganho: f.rg_faixa_ganho,
                 rg_faixa_pico: f.rg_faixa_pico,
                 rg_album_ganho: f.rg_album_ganho,

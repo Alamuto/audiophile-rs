@@ -41,6 +41,8 @@ pub struct Remota {
     pub chave: String,
     /// O celular toca o original.
     pub original: bool,
+    /// Hash da foto do artista principal.
+    pub foto: String,
 }
 
 /// O que se sabe de uma faixa do PC, para achar o par dela no celular.
@@ -126,11 +128,18 @@ impl Banco {
                     .execute(params![f.caminho, r.amada])?;
             }
             tx.prepare_cached(
-                "INSERT INTO remoto (id, rel, rev, chave, mapa) VALUES (?1, ?2, ?3, ?4, ?5)
+                "INSERT INTO remoto (id, rel, rev, chave, mapa, foto) VALUES (?1, ?2, ?3, ?4, ?5, ?6)
                  ON CONFLICT(id) DO UPDATE SET rel = excluded.rel, rev = excluded.rev, chave = excluded.chave,
-                    mapa = excluded.mapa",
+                    mapa = excluded.mapa, foto = excluded.foto",
             )?
-            .execute(params![r.id, r.rel, r.rev, r.chave, if r.original { "o" } else { "" }])?;
+            .execute(params![
+                r.id,
+                r.rel,
+                r.rev,
+                r.chave,
+                if r.original { "o" } else { "" },
+                r.foto
+            ])?;
         }
         tx.commit()?;
         Ok(())

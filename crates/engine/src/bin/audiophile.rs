@@ -448,6 +448,17 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             let lido = core_library::tags::ler(arq);
             println!("gravado; relido: {} estrelas", lido.faixa.nota);
         }
+        "capas" => {
+            let r = m.resumo_das_capas()?;
+            println!("{} álbuns, {} sem capa", r.albuns, r.sem_capa.len());
+            for a in &r.sem_capa {
+                println!("  sem capa: {a}");
+            }
+            println!("{} sem uma capa certa (o app procura a oficial)", r.incertas.len());
+            for a in &r.incertas {
+                println!("  incerta: {a}");
+            }
+        }
         "baixar" => {
             let segs: u64 = params.first().and_then(|x| x.parse().ok()).unwrap_or(60);
             let rx = m.assinar();

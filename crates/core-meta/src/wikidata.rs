@@ -21,6 +21,8 @@ pub struct Entidade {
     pub wiki_en: Option<String>,
     /// Todos os artigos: (código do idioma da Wikipédia, título), por exemplo ("de", "Thundercat").
     pub wikis: Vec<(String, String)>,
+    /// A categoria dele no Commons ("Category:…"), com as fotos.
+    pub categoria: Option<String>,
 }
 
 impl Entidade {
@@ -104,6 +106,11 @@ pub fn entidade_de(e: &Value) -> Entidade {
         wiki_pt: link("ptwiki"),
         wiki_en: link("enwiki"),
         wikis,
+        categoria: link("commonswiki").filter(|t| t.starts_with("Category:")).or_else(|| {
+            e.pointer("/claims/P373/0/mainsnak/datavalue/value")
+                .and_then(Value::as_str)
+                .map(|c| format!("Category:{c}"))
+        }),
     }
 }
 
@@ -129,6 +136,7 @@ mod testes_idioma {
         let ja: Vec<String> = e.ordem_resumo("ja-JP").into_iter().map(|x| x.0).collect();
         assert_eq!(ja, vec!["en", "pt"]);
         assert!(e.titulo_em("commons").is_none());
+        assert_eq!(e.categoria.as_deref(), Some("Category:Thundercat"));
     }
 }
 

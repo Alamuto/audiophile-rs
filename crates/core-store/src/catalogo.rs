@@ -89,7 +89,8 @@ impl Banco {
     pub fn faixas_do_pc(&self) -> Res<Vec<FaixaDoPc>> {
         let mut st = self.conn.prepare(
             "SELECT f.caminho, f.tamanho, f.modificado_ns, f.titulo, f.artistas, f.artistas_album, f.album, f.generos,
-                    f.ano, f.disco_numero, f.faixa_numero, f.duracao_ms, f.formato, f.taxa, f.bits, f.kbps, f.capa,
+                    f.ano, f.disco_numero, f.faixa_numero, f.duracao_ms, f.formato, f.taxa, f.bits, f.kbps,
+                    COALESCE(f.capa_vista, f.capa),
                     f.rg_faixa_ganho, f.rg_faixa_pico, f.rg_album_ganho, f.rg_album_pico, f.adicionada_em, f.amada,
                     f.nota
                FROM faixas f JOIN pastas p ON p.id = f.pasta_id

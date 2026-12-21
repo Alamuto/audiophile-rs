@@ -43,6 +43,57 @@ pub fn da_pasta(pasta: &Path) -> Option<PathBuf> {
     })
 }
 
+/// Deixa a capa de uma pasta recém-baixada com um nome e um formato que o app usa (`cover.jpg` ou `.png`): uma em
+/// WebP, ou a única imagem ao lado de uma música só. Com várias músicas, uma imagem sem nome de capa pode ser de
+/// outra coisa e fica como está.
+pub fn ajeitar_da_pasta(pasta: &Path) {
+    if da_pasta(pasta).is_some() {
+        return;
+    }
+    let v: Vec<PathBuf> = std::fs::read_dir(pasta)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_file())
+        .collect();
+    let imagens: Vec<&PathBuf> = v
+        .iter()
+        .filter(|p| EXTENSOES.contains(&extensao(p).as_str()) || extensao(p) == "webp")
+        .collect();
+    let musicas = v.iter().filter(|p| core_library::tags::e_audio(p)).count();
+    let de_capa = |p: &&&PathBuf| {
+        p.file_stem()
+            .is_some_and(|s| NOMES.contains(&s.to_string_lossy().to_lowercase().as_str()))
+    };
+    let qual = imagens
+        .iter()
+        .find(de_capa)
+        .or_else(|| imagens.first().filter(|_| imagens.len() == 1 && musicas == 1));
+    let Some(bytes) = qual.and_then(|p| std::fs::read(p).ok()) else {
+        return;
+    };
+    // pelo conteúdo: a extensão pode mentir
+    let (nome, dados) = match image::guess_format(&bytes) {
+        Ok(image::ImageFormat::Jpeg) => ("cover.jpg", bytes),
+        Ok(image::ImageFormat::Png) => ("cover.png", bytes),
+        _ => {
+            let Ok(img) = image::load_from_memory(&bytes) else {
+                return;
+            };
+            let mut jpg = Vec::new();
+            if image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpg, 92)
+                .encode_image(&img.to_rgb8())
+                .is_err()
+            {
+                return;
+            }
+            ("cover.jpg", jpg)
+        }
+    };
+    let _ = std::fs::write(pasta.join(nome), dados);
+}
+
 pub fn mime_de(p: &Path) -> &'static str {
     if extensao(p) == "png" {
         "image/png"
@@ -170,6 +221,39 @@ mod testes {
             .encode_image(&img)
             .unwrap();
         v
+    }
+
+    #[test]
+    fn a_capa_que_veio_com_outro_nome_ou_formato_passa_a_valer() {
+        let t = Tmp::new("ajeitar");
+        let mut png = Vec::new();
+        image::DynamicImage::new_rgb8(120, 120)
+            .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        let mut webp = Vec::new();
+        image::DynamicImage::new_rgb8(120, 120)
+            .write_to(&mut std::io::Cursor::new(&mut webp), image::ImageFormat::WebP)
+            .unwrap();
+        let caso = |nome: &str, arqs: &[(&str, &[u8])]| {
+            let d = t.0.join(nome);
+            std::fs::create_dir_all(&d).unwrap();
+            for (n, b) in arqs {
+                std::fs::write(d.join(n), b).unwrap();
+            }
+            ajeitar_da_pasta(&d);
+            da_pasta(&d).map(|p| p.file_name().unwrap().to_string_lossy().into_owned())
+        };
+        let disco = caso("disco", &[("1.flac", b"x"), ("2.flac", b"x"), ("Cover.webp", &webp)]);
+        assert_eq!(disco.as_deref(), Some("cover.jpg"));
+        assert_eq!(imagem_da_pasta(&t.0.join("disco")).unwrap().dados[..2], [0xff, 0xd8]);
+        let uma = caso("uma", &[("Sol.opus", b"x"), ("Sol [1].png", &png)]);
+        assert_eq!(uma.as_deref(), Some("cover.png"));
+        // várias músicas e uma imagem qualquer: pode ser a da playlist
+        assert_eq!(
+            caso("lista", &[("1.flac", b"x"), ("2.flac", b"x"), ("lista.png", &png)]),
+            None
+        );
+        assert_eq!(caso("ruim", &[("1.flac", b"x"), ("cover.webp", b"nada")]), None);
     }
 
     #[test]

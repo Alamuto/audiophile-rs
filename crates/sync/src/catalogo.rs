@@ -66,6 +66,9 @@ pub struct FaixaPc {
     pub amada: bool,
     #[serde(rename = "no", skip_serializing_if = "zero")]
     pub nota: u32,
+    /// Hash da foto do artista principal (o do álbum, ou o primeiro da faixa), pedida como uma capa.
+    #[serde(rename = "fa", skip_serializing_if = "zero")]
+    pub foto: String,
     /// O arquivo pronto (Opus) dela, relativo aos prontos: é o caminho que ela tem quando baixada. Vazio: não há.
     #[serde(rename = "r", skip_serializing_if = "zero")]
     pub rel: String,

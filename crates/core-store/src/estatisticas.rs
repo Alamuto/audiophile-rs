@@ -143,11 +143,13 @@ pub fn contar<'a>(
 }
 
 impl Banco {
-    /// Os hashes das capas de alguma faixa.
+    /// Os hashes das capas de alguma faixa, álbum ou artista.
     pub fn capas_em_uso(&self) -> Res<std::collections::HashSet<String>> {
-        let mut st = self
-            .conn
-            .prepare("SELECT DISTINCT capa FROM faixas WHERE capa IS NOT NULL")?;
+        let mut st = self.conn.prepare(
+            "SELECT capa FROM faixas WHERE capa IS NOT NULL
+                 UNION SELECT escolhida FROM capas_album UNION SELECT online FROM capas_album
+                 UNION SELECT mini FROM fotos_artista",
+        )?;
         let v = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
         Ok(v)
     }

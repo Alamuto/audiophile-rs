@@ -86,11 +86,37 @@ fn arquivos(dir: &Path) -> Vec<PathBuf> {
     v
 }
 
+/// A pasta e as de dentro dela.
+fn pastas(raiz: &Path) -> Vec<PathBuf> {
+    let mut v = vec![raiz.to_path_buf()];
+    let mut i = 0;
+    while i < v.len() {
+        let dentro = std::fs::read_dir(&v[i]).into_iter().flatten().flatten();
+        // `file_type` não segue atalhos: nada fora da pasta
+        let novas: Vec<PathBuf> = dentro
+            .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
+            .map(|e| e.path())
+            .collect();
+        v.extend(novas);
+        i += 1;
+    }
+    v
+}
+
 fn com_extensao(p: &Path, quais: &[&str]) -> bool {
     p.extension()
         .and_then(|e| e.to_str())
         .is_some_and(|e| quais.iter().any(|q| q.eq_ignore_ascii_case(e)))
 }
+
+/// Uma imagem que um plugin de dados trouxe.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ImagemDePlugin {
+    pub plugin: String,
+    pub dados: Vec<u8>,
+}
+
+const IMAGENS: &[&str] = &["jpg", "jpeg", "png", "webp"];
 
 /// O que um plugin de links disse de uma música.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -289,6 +315,50 @@ impl Plugins {
         Ok(r)
     }
 
+    /// As imagens que os plugins de dados têm para esta música: a que puseram dentro da cópia e as que deixaram ao
+    /// lado dela. Com `do_artista`, só as soltas chamadas `artist.*`; sem, todas as outras.
+    pub fn imagens(&self, arquivo: &Path, do_artista: bool, cancelar: &AtomicBool) -> Vec<ImagemDePlugin> {
+        use core_pipeline::metadados::editor::capa;
+        let antes = capa(arquivo).map(|i| i.dados);
+        let mut v: Vec<ImagemDePlugin> = Vec::new();
+        for p in self.ativos(Tipo::Dados) {
+            if cancelar.load(Ordering::Relaxed) {
+                break;
+            }
+            let achadas = self.dados(&p, arquivo, "", cancelar, |copia| {
+                let dentro = (!do_artista).then(|| capa(copia)).flatten().map(|i| i.dados);
+                let soltas = copia.parent().map(arquivos).unwrap_or_default();
+                let soltas = soltas.into_iter().filter(|f| {
+                    let artista = f
+                        .file_stem()
+                        .is_some_and(|s| s.to_string_lossy().to_lowercase().starts_with("artist"));
+                    com_extensao(f, IMAGENS)
+                        && artista == do_artista
+                        && std::fs::metadata(f).is_ok_and(|m| m.len() <= 20 * 1024 * 1024)
+                });
+                dentro
+                    .into_iter()
+                    .chain(soltas.filter_map(|f| std::fs::read(f).ok()))
+                    .collect::<Vec<_>>()
+            });
+            match achadas {
+                Ok(l) => {
+                    for dados in l {
+                        // a que a música já tinha não é novidade
+                        if antes.as_ref() != Some(&dados) && !v.iter().any(|x| x.dados == dados) {
+                            v.push(ImagemDePlugin {
+                                plugin: p.ficha.nome.clone(),
+                                dados,
+                            });
+                        }
+                    }
+                }
+                Err(e) => debug!(plugin = %p.ficha.id, erro = %e, "imagem"),
+            }
+        }
+        v
+    }
+
     /// Roda um plugin de dados numa cópia e entrega a cópia já com as etiquetas dele a `ler`.
     pub fn dados<T>(
         &self,
@@ -361,6 +431,9 @@ impl Plugins {
             return Err(ErroRodar::Falhou(
                 i18n::tr!("o plugin terminou sem trazer nenhum arquivo").to_owned(),
             ));
+        }
+        for d in pastas(&b.0) {
+            core_pipeline::conversao::capas::ajeitar_da_pasta(&d);
         }
         let destino = livre(&recebidos.join(nome));
         std::fs::rename(&b.0, &destino).map_err(falha)?;
@@ -476,6 +549,36 @@ mod testes {
         instalar(&c, &f, LISTA);
         let r = c.procurar("sol", &nao).unwrap();
         assert_eq!(r[0].link, "https://rede.example/s?q=sol");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[cfg(windows)]
+    const IMAGEM: &str = "@echo off\r\necho capa> \"%~dp1cover.jpg\"\r\necho foto> \"%~dp1artist.png\"\r\n";
+    #[cfg(unix)]
+    const IMAGEM: &str =
+        "#!/bin/sh\necho capa > \"$(dirname \"$1\")/cover.jpg\"\necho foto > \"$(dirname \"$1\")/artist.png\"\n";
+
+    #[test]
+    fn a_capa_e_a_foto_de_um_plugin_vem_separadas_e_o_original_fica_so() {
+        let (d, c) = casa("imagem");
+        let mut f = ficha("i", Tipo::Dados, &["{file}"]);
+        f.sites.clear();
+        instalar(&c, &f, IMAGEM);
+        let m = d.join("musica");
+        std::fs::create_dir_all(&m).unwrap();
+        let m = m.join("a.flac");
+        std::fs::write(&m, b"original").unwrap();
+        let nao = AtomicBool::new(false);
+        let texto = |artista: bool| {
+            let v = c.imagens(&m, artista, &nao);
+            assert_eq!(v.len(), 1);
+            assert_eq!(v[0].plugin, f.nome);
+            String::from_utf8(v[0].dados.clone()).unwrap().trim().to_owned()
+        };
+        assert_eq!((texto(false), texto(true)), ("capa".to_owned(), "foto".to_owned()));
+        assert_eq!(arquivos(m.parent().unwrap()), [m.clone()]);
+        c.ligar("i", false).unwrap();
+        assert!(c.imagens(&m, false, &nao).is_empty());
         let _ = std::fs::remove_dir_all(&d);
     }
 

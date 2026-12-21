@@ -165,6 +165,7 @@ fn para_gravar(f: &FaixaPc) -> Remota {
         rev: f.rev.clone(),
         chave: identidade(&f.artistas_album, &f.artistas, &f.album, &f.titulo),
         original: f.original,
+        foto: f.foto.clone(),
     }
 }
 

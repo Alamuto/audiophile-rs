@@ -4,6 +4,7 @@ pub mod agrupar;
 pub mod artista;
 pub mod auxio;
 pub mod avaliacao;
+pub mod capa_album;
 pub mod capas;
 pub mod colecao;
 pub mod delimitado;

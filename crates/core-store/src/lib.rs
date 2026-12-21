@@ -17,6 +17,7 @@ pub mod diretorios;
 pub mod estatisticas;
 pub mod esteira;
 pub mod guia;
+pub mod imagens;
 pub mod migracao;
 pub mod religar;
 pub mod remoto;
@@ -45,6 +46,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0011_spotify.sql"),
     include_str!("../migracoes/0012_rodada.sql"),
     include_str!("../migracoes/0013_streaming.sql"),
+    include_str!("../migracoes/0014_imagens.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -213,7 +215,7 @@ pub struct ParaTocar {
     pub rg_album_pico: Option<f64>,
 }
 
-const COLUNAS_PARA_TOCAR: &str = "id, caminho, titulo, artistas, album, ano, formato, duracao_ms, taxa, bits, capa,      rg_faixa_ganho, rg_faixa_pico, rg_album_ganho, rg_album_pico";
+const COLUNAS_PARA_TOCAR: &str = "id, caminho, titulo, artistas, album, ano, formato, duracao_ms, taxa, bits, COALESCE(capa_vista, capa),      rg_faixa_ganho, rg_faixa_pico, rg_album_ganho, rg_album_pico";
 
 fn para_tocar(r: &rusqlite::Row) -> rusqlite::Result<ParaTocar> {
     Ok(ParaTocar {
@@ -434,7 +436,8 @@ impl Banco {
             }
         }
         tx.execute(
-            "DELETE FROM capas WHERE hash NOT IN (SELECT capa FROM faixas WHERE capa IS NOT NULL)",
+            "DELETE FROM capas WHERE hash NOT IN (SELECT capa FROM faixas WHERE capa IS NOT NULL)
+                AND hash NOT IN (SELECT escolhida FROM capas_album UNION SELECT online FROM capas_album)",
             [],
         )?;
         tx.commit()?;

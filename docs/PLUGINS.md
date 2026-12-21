@@ -10,6 +10,18 @@ argumentos e lê o que ele escreve, uma linha por evento: `@audiophile {json}`.
 | `lyrics` | traz a letra | `{file}` | um `.lrc` ou `.txt` ao lado de `{file}` |
 | `metadata` | corrige informações e capa | `{file}` | o próprio `{file}`, que é uma cópia |
 
+## Capas e fotos
+
+O app aproveita as imagens dos plugins sem que eles precisem de nada novo:
+
+- **`metadata`**: a capa que o plugin puser dentro de `{file}`, ou deixar ao lado dele, aparece em "Trocar capa". Quando
+  a internet não tem a capa de um álbum, o app também a pede aos plugins ligados. Uma imagem ao lado chamada
+  `artist.jpg` (ou `.png`, `.webp`) vale como foto do artista em "Trocar foto". Nada disso altera a música da pessoa.
+- **`downloader`**: a capa vai dentro da música ou ao lado dela, em `{output}`, como `cover.jpg`, `cover.png` ou
+  `cover.webp`. Ao lado de uma música só, qualquer nome serve.
+
+JPEG, PNG ou WebP, até 20 MB.
+
 ## Procurar por palavras
 
 Um `downloader` aparece na busca quando a ficha traz `search`, um endereço https com `{query}`. Com `list`, ele também

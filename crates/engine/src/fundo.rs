@@ -18,6 +18,7 @@ use core_store::servicos::{ArtistaInfo, FaixaSemLetra, LancamentoMb, LetraGuarda
 use tracing::{debug, info, warn};
 
 use crate::Motor;
+use crate::imagens::Disco;
 
 /// Pedido com prioridade (o que está na tela).
 #[derive(Debug, Clone)]
@@ -26,6 +27,8 @@ pub enum Pedido {
     /// Procura mesmo que já haja uma guardada. A de antes só sai se vier outra.
     LetraDeNovo(FaixaSemLetra),
     Artista(String),
+    /// Entraram ou mudaram músicas: há o que procurar.
+    ColecaoMudou,
     /// Configuração mudou: recomeça a fila.
     Acordar,
 }
@@ -88,6 +91,10 @@ struct Fundo {
     letras: VecDeque<FaixaSemLetra>,
     lancamentos: VecDeque<String>,
     artistas: VecDeque<String>,
+    /// álbuns cuja capa as faixas não decidem
+    discos: VecDeque<Disco>,
+    /// montar essa fila custa uma leitura da coleção: não de novo antes disto
+    capas_ate: Option<Instant>,
     /// já tentados nesta sessão (para a fila do banco não devolver o mesmo)
     vistos: HashSet<String>,
     /// sem internet: tudo para
@@ -115,6 +122,8 @@ impl Fundo {
             letras: VecDeque::new(),
             lancamentos: VecDeque::new(),
             artistas: VecDeque::new(),
+            discos: VecDeque::new(),
+            capas_ate: None,
             vistos: HashSet::new(),
             pausa_ate: None,
             pausa_servico: [None, None],
@@ -169,6 +178,7 @@ impl Fundo {
     /// Fotos baixadas antes das miniaturas existirem (ou cujas miniaturas sumiram).
     fn completar_miniaturas(&self) {
         let dir = self.motor.locais().artistas();
+        let minis = self.motor.com_banco(|b| b.minis_dos_artistas()).unwrap_or_default();
         for a in self.motor.com_banco(|b| b.artistas_info()).unwrap_or_default() {
             if a.imagem.is_empty() {
                 continue;
@@ -179,8 +189,9 @@ impl Fundo {
                 && core_library::capas::derivar_foto(&f).is_ok()
             {
                 // a tela pode ter guardado "não existe": relê
-                self.motor.avisar(Event::ArtistInfoFound { key: a.chave });
+                self.motor.avisar(Event::ArtistInfoFound { key: a.chave.clone() });
             }
+            self.motor.acertar_mini_de(&a.chave, &a.imagem, minis.get(&a.chave));
         }
     }
 
@@ -204,7 +215,12 @@ impl Fundo {
             Pedido::Artista(nome) if c.imagens_de_artistas => {
                 let _ = self.artista(&nome);
             }
+            Pedido::ColecaoMudou => {
+                self.vazio_ate = None;
+                self.capas_ate = None;
+            }
             Pedido::Acordar => {
+                self.capas_ate = None;
                 self.pausa_ate = None;
                 self.pausa_servico = [None, None];
                 self.vazio_ate = None;
@@ -213,12 +229,12 @@ impl Fundo {
         }
     }
 
-    /// Um item do trabalho de fundo, revezando entre letras, lançamentos e artistas.
+    /// Um item do trabalho de fundo, revezando entre letras, lançamentos, artistas e capas.
     fn um_passo(&mut self) -> Resultado {
         let c = self.motor.config().servicos;
         let mut algum_pausado = false;
-        for _ in 0..3 {
-            self.vez = (self.vez + 1) % 3;
+        for _ in 0..4 {
+            self.vez = (self.vez + 1) % 4;
             let servico = if self.vez == 0 { LRCLIB } else { MB };
             if self.pausa_servico[servico].is_some_and(|(t, _)| Instant::now() < t) {
                 algum_pausado = true;
@@ -226,8 +242,10 @@ impl Fundo {
             }
             let r = match self.vez {
                 0 if c.baixar_letras => self.proxima_letra(),
-                1 if c.metadados_musicbrainz || c.baixar_capas => self.proximo_lancamento(),
+                // o mesmo serviço, um pedido por segundo: um álbum sem capa é mais urgente que a data de um lançamento
+                1 if (c.metadados_musicbrainz || c.baixar_capas) && self.discos.is_empty() => self.proximo_lancamento(),
                 2 if c.imagens_de_artistas => self.proximo_artista(),
+                3 => self.proxima_capa(c.baixar_capas),
                 _ => None,
             };
             match r {
@@ -333,6 +351,51 @@ impl Fundo {
             Err(e) => {
                 debug!(erro = %e, faixa = %f.caminho, "LRCLIB");
                 Resultado::Feito
+            }
+        }
+    }
+
+    /// A capa oficial do próximo álbum que precisa dela. A comparação das imagens é feita mesmo sem baixar nada.
+    fn proxima_capa(&mut self, baixar: bool) -> Option<Resultado> {
+        if self.discos.is_empty() {
+            if self.capas_ate.is_some_and(|t| Instant::now() < t) {
+                return None;
+            }
+            self.capas_ate = Some(Instant::now() + Duration::from_secs(15 * 60));
+            if self.motor.ler_assinaturas().unwrap_or(0) > 0 {
+                self.motor.avisar(Event::CoversChanged { tracks: 1 });
+            }
+            if !baixar {
+                return None;
+            }
+            let v = self.motor.discos_sem_capa_certa(agora_s() - DE_NOVO).ok()?;
+            let novo = |d: &Disco| !self.vistos.contains(&format!("capa:{}", d.chave));
+            self.discos = v.into_iter().filter(novo).collect();
+        }
+        if !baixar {
+            self.discos.clear();
+            return None;
+        }
+        let d = self.discos.pop_front()?;
+        match self.motor.buscar_capa_oficial(&d) {
+            Ok(achou) => {
+                self.vistos.insert(format!("capa:{}", d.chave));
+                debug!(album = %d.titulo, achou, "capa oficial");
+                if achou {
+                    self.motor.avisar(Event::CoversChanged {
+                        tracks: d.ids.len() as u64,
+                    });
+                }
+                Some(Resultado::Feito)
+            }
+            Err(e) if e.passageiro() => {
+                self.discos.push_front(d);
+                Some(Resultado::SemRede(e))
+            }
+            Err(e) => {
+                debug!(erro = %e, album = %d.titulo, "capa oficial");
+                self.vistos.insert(format!("capa:{}", d.chave));
+                Some(Resultado::Feito)
             }
         }
     }
@@ -507,6 +570,7 @@ impl Fundo {
                 let _ = self.motor.com_banco(|b| b.gravar_artista_info(&info));
                 if info.achou {
                     debug!(artista = nome, foto = !info.imagem.is_empty(), "artista");
+                    self.motor.acertar_mini(&chave);
                     self.motor.avisar(Event::ArtistInfoFound { key: chave });
                 }
                 Resultado::Feito

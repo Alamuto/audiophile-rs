@@ -14,6 +14,7 @@ pub mod esteira;
 pub mod fundo;
 pub mod guia;
 pub mod historia;
+pub mod imagens;
 pub mod instalar;
 pub mod logs;
 pub mod migracao;
@@ -249,6 +250,11 @@ impl Motor {
     /// A coleção montada para as telas (álbuns, artistas, gêneros, pastas), com as regras de artista
     /// da configuração.
     pub fn colecao(&self) -> Res<core_library::colecao::Colecao> {
+        Ok(self.colecao_e_duvidas()?.0)
+    }
+
+    /// A coleção e os álbuns (índices) cuja capa as faixas não decidem.
+    pub(crate) fn colecao_e_duvidas(&self) -> Res<(core_library::colecao::Colecao, Vec<usize>)> {
         let c = self.config();
         let (linhas, pastas) =
             self.com_banco(|b| Ok((b.linhas_colecao_por(&c.biblioteca.albuns_por)?, b.pastas()?)))?;
@@ -259,7 +265,8 @@ impl Motor {
         col.aplicar_prefixos(&c.biblioteca.prefixos_ordem);
         col.busca_aproximada = c.biblioteca.busca_aproximada;
         col.esconder_duplicadas = c.biblioteca.esconder_duplicadas;
-        Ok(col)
+        let duvidas = self.acertar_capas(&mut col)?;
+        Ok((col, duvidas))
     }
 
     pub fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> core_store::Res<T>) -> Res<T> {
@@ -337,6 +344,7 @@ impl Motor {
         // o que veio pode ser o que faltava nas listas do Spotify
         if rel.novos + rel.alterados > 0 {
             self.spotify_completar_atras();
+            self.pedir(fundo::Pedido::ColecaoMudou);
         }
         Ok(rel)
     }

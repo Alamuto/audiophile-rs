@@ -58,6 +58,15 @@ pub fn miniatura(dir: &Path, hash: &str) -> PathBuf {
     dir.join(format!("{hash}-{MINIATURA_PX}.jpg"))
 }
 
+/// A imagem inteira de uma capa guardada (a extensão é a do formato dela).
+pub fn inteira(dir: &Path, hash: &str) -> Option<PathBuf> {
+    use image::ImageFormat::{Bmp, Gif, Jpeg, Png, WebP};
+    [Jpeg, Png, WebP, Gif, Bmp]
+        .into_iter()
+        .map(|f| dir.join(format!("{hash}.{}", extensao(f))))
+        .find(|p| p.exists())
+}
+
 /// Lado da miniatura das grades (cartões de até ~200 px em telas de densidade 1,25 a 1,5).
 pub const GRADE_PX: u32 = 256;
 
@@ -81,6 +90,12 @@ pub fn garantir_grade(dir: &Path, hash: &str) -> Option<PathBuf> {
         .ok()?;
     gravar_atomico(&destino, &jpg).ok()?;
     Some(destino)
+}
+
+/// Como a capa guardada se parece; `None` se ela não está aqui ou não abre.
+pub fn assinatura(dir: &Path, hash: &str) -> Option<crate::capa_album::Assinatura> {
+    let img = image::open(garantir_grade(dir, hash)?).ok()?;
+    Some(crate::capa_album::Assinatura::de(&img))
 }
 
 /// Um JPEG pequeno da capa (o celular mostra nas listas de escolher), feito na hora a partir da miniatura.
@@ -117,7 +132,8 @@ pub const FOTO_PX: u32 = 192;
 /// Gera a miniatura (quadrado tirado do terço de cima, onde o rosto costuma estar) e o fundo
 /// desfocado da foto de um artista.
 pub fn derivar_foto(foto: &Path) -> Result<(), ErroCapa> {
-    let img = image::open(foto)?;
+    // pelo conteúdo: no Commons há PNG, e o arquivo daqui se chama sempre `.jpg`
+    let img = ImageReader::open(foto)?.with_guessed_format()?.decode()?;
     let (w, h) = (img.width(), img.height());
     let lado = w.min(h).max(1);
     let x = (w - lado) / 2;

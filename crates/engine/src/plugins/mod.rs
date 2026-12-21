@@ -26,7 +26,7 @@ pub use estado::Estado;
 pub use ficha::{Ficha, Tipo};
 pub use navegador::{FichaNavegador, Situacao};
 pub use regras::{Decisao, Efeito, Regras};
-pub use usar::Achado;
+pub use usar::{Achado, ImagemDePlugin};
 
 const MAX_ARQUIVOS: usize = 256;
 const MAX_BYTES: u64 = 1024 * 1024 * 1024;
