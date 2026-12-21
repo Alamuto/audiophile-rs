@@ -331,6 +331,9 @@ impl Casca {
                 );
             }
             AcaoEsteira::EscolherColecao => {
+                if std::mem::replace(&mut self.escolhendo, true) {
+                    return;
+                }
                 let rx = cx.prompt_for_paths(PathPromptOptions {
                     files: false,
                     directories: true,
@@ -338,9 +341,11 @@ impl Casca {
                     prompt: Some(tr!("Coleção da esteira").into()),
                 });
                 cx.spawn(async move |this, cx| {
-                    let Ok(Ok(Some(pastas))) = rx.await else { return };
-                    let Some(pasta) = pastas.into_iter().next() else { return };
+                    let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
+                        me.escolhendo = false;
+                        let Ok(Ok(Some(pastas))) = r else { return };
+                        let Some(pasta) = pastas.into_iter().next() else { return };
                         let cfg = me.motor.config();
                         if cfg.biblioteca.colecao.as_os_str().is_empty() && !cfg.biblioteca.pastas.is_empty() {
                             // pastas separadas (quem não juntou): como até a 1.1.0, só a da esteira muda
@@ -351,10 +356,7 @@ impl Casca {
                             me.esteira_aplicar(r.map_err(|e| e.to_string()));
                         } else {
                             // a pasta da coleção (1.1.1): a esteira, a biblioteca e o Soulseek passam a usar ela
-                            match me.motor.colecao_definir(pasta) {
-                                Ok(()) => me.colecao_mudou(cx),
-                                Err(e) => me.esteira_aplicar(Err(e.to_string())),
-                            }
+                            me.colecao_escolhida(pasta, cx);
                         }
                         cx.notify();
                     });

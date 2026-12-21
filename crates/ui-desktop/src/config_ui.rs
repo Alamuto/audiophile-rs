@@ -863,6 +863,9 @@ impl Casca {
                 self.soltar_ajuste();
             }
             AcaoConfig::EscolherColecao => {
+                if std::mem::replace(&mut self.escolhendo, true) {
+                    return;
+                }
                 let rx = cx.prompt_for_paths(PathPromptOptions {
                     files: false,
                     directories: true,
@@ -870,15 +873,13 @@ impl Casca {
                     prompt: Some(tr!("Pasta da coleção").into()),
                 });
                 cx.spawn(async move |this, cx| {
-                    let Ok(Ok(Some(pastas))) = rx.await else { return };
-                    let Some(p) = pastas.into_iter().next() else { return };
+                    let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
-                        match me.motor.colecao_definir(p) {
-                            Ok(()) => {
-                                me.tocar_som(Som::Chegou);
-                                me.colecao_mudou(cx);
-                            }
-                            Err(e) => me.avisar(trf!("Não deu para gravar: {e}", e = e), true),
+                        me.escolhendo = false;
+                        if let Ok(Ok(Some(pastas))) = r
+                            && let Some(p) = pastas.into_iter().next()
+                        {
+                            me.colecao_escolhida(p, cx);
                         }
                         cx.notify();
                     });
@@ -1656,8 +1657,40 @@ impl Casca {
 
     /// Revê as pastas da coleção numa thread de trabalho; o progresso chega pelos eventos do motor.
     /// A pasta da coleção mudou (escolhida, juntada ou desfeita): relê a coleção, a esteira e o compartilhado.
+    /// A pessoa escolheu a pasta da coleção: ela vira a pasta de tudo, compartilhada no Soulseek inclusive.
+    pub fn colecao_escolhida(&mut self, p: PathBuf, cx: &mut Context<Self>) {
+        use engine::colecao::Problema;
+        let problema = engine::colecao::problema(&p);
+        if problema == Some(Problema::Pessoal) {
+            self.avisar(
+                tr!(
+                    "Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova."
+                ),
+                true,
+            );
+            self.tocar_som(Som::Atencao);
+            return;
+        }
+        if let Err(e) = self.motor.colecao_definir(p) {
+            self.avisar(trf!("Não deu para gravar: {e}", e = e), true);
+            return;
+        }
+        self.tocar_som(Som::Chegou);
+        self.colecao_mudou(cx);
+        if problema == Some(Problema::SemGravar) {
+            self.avisar(
+                tr!(
+                    "O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra."
+                ),
+                true,
+            );
+        }
+    }
+
     pub fn colecao_mudou(&mut self, cx: &mut Context<Self>) {
-        self.atualizar_colecao(cx);
+        // em silêncio se não há música nova: "nada mudou nas pastas" não diz nada a quem acabou de escolher
+        self.reler_colecao = self.atualizando;
+        self.atualizar_colecao_com(false, cx);
         self.esteira_aplicar(Ok(()));
         if self.motor.config().soulseek.ligado {
             if self.slsk.rx.is_none() {
@@ -1723,6 +1756,9 @@ impl Casca {
                 }
                 me.carregar_colecao(cx);
                 me.reiniciar_observador();
+                if std::mem::take(&mut me.reler_colecao) {
+                    me.atualizar_colecao_com(false, cx);
+                }
                 cx.notify();
             });
         })

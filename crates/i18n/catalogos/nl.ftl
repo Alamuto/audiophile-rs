@@ -2600,6 +2600,10 @@ t-daf1ff5f = het pakket bevat audiophile-desktop.exe niet
 # tr: het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 t-0ed47a2c = het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 
+# pt: a pasta da coleção não está no lugar
+# tr: de collectiemap staat niet op de goede plek
+t-f88295d7 = de collectiemap staat niet op de goede plek
+
 # pt: Abrir com
 # tr: Openen met
 t-1e7a308a = Openen met
@@ -4420,6 +4424,10 @@ t-000d480b = Links
 # tr: Die map zit al in de collectie (of in een map die erin zit).
 t-7ffb25c1 = Die map zit al in de collectie (of in een map die erin zit).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Deze map werkt niet: Soulseek zou alles erin delen, niet alleen de muziek. Kies een map met alleen muziek, of maak een nieuwe.
+t-94915948 = Deze map werkt niet: Soulseek zou alles erin delen, niet alleen de muziek. Kies een map met alleen muziek, of maak een nieuwe.
+
 # pt: Grande
 # tr: Groot
 t-975dcea8 = Groot
@@ -4519,6 +4527,10 @@ t-697d9acd = Het profiel kon niet worden gelezen: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: De app kon niet opnieuw worden gestart: {e}
 t-861a66a3 = De app kon niet opnieuw worden gestart: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows staat niet toe dat er in deze map wordt geschreven: je kunt horen wat erin staat, maar wat je downloadt komt niet aan. Kies een andere.
+t-d0b93886 = Windows staat niet toe dat er in deze map wordt geschreven: je kunt horen wat erin staat, maar wat je downloadt komt niet aan. Kies een andere.
 
 # pt: O endereço precisa começar com https://
 # tr: Het adres moet beginnen met https://
@@ -5032,6 +5044,10 @@ t-af995304 = De map is voorlopig leeg, en dat is prima: wat je downloadt komt er
 # tr: Het netwerk heeft op je zoekopdrachten gereageerd.
 t-5d84ee08 = Het netwerk heeft op je zoekopdrachten gereageerd.
 
+# pt: Agora não
+# tr: Niet nu
+t-800b43bc = Niet nu
+
 # pt: Ainda não existe aqui
 # tr: Hier nog niet beschikbaar
 t-23937027 = Hier nog niet beschikbaar
@@ -5043,6 +5059,10 @@ t-5f646ea1 = Favoriet, in je bibliotheek
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
 t-cf14c961 = Downloaden bezig. Is de persoon bezig, dan wacht het op zijn beurt in zijn wachtrij.
+
+# pt: Baixar o app
+# tr: Download de app
+t-44127798 = Download de app
 
 # pt: Buscar a sugestão
 # tr: Suggestie ophalen
@@ -5056,9 +5076,17 @@ t-336b51d0 = Ander zoeken
 # tr: Zoek een nummer
 t-f482b982 = Zoek een nummer
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: Binnen! De Pipeline wacht ongeveer 2 minuten, voor het geval er meer uit dezelfde map komt, en ordent dan alles.
+t-0b7338bd = Binnen! De Pipeline wacht ongeveer 2 minuten, voor het geval er meer uit dezelfde map komt, en ordent dan alles.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: Aangekomen. De Pipeline ruimt het op.
 t-b0c561df = Aangekomen. De Pipeline ruimt het op.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: Klik op "Het kanaal aanzetten": de code voor de telefoon verschijnt daarna.
+t-9d90e798 = Klik op "Het kanaal aanzetten": de code voor de telefoon verschijnt daarna.
 
 # pt: Como achar música nova
 # tr: Hoe je nieuwe muziek vindt
@@ -5072,9 +5100,17 @@ t-5989d3eb = Hoe je een resultaat kiest
 # tr: Hoe Audiophile werkt
 t-b24fbfe3 = Hoe Audiophile werkt
 
+# pt: Conectar
+# tr: Verbinden
+t-b3212762 = Verbinden
+
 # pt: Configurações › Reprodução
 # tr: Instellingen › Afspelen
 t-8dc9156f = Instellingen › Afspelen
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: Controleer je internetverbinding. De app blijft zelf opnieuw proberen.
+t-f138c5cc = Controleer je internetverbinding. De app blijft zelf opnieuw proberen.
 
 # pt: Corrigir a conta
 # tr: Account herstellen
@@ -5128,17 +5164,17 @@ t-796759a5 = Andere kiezen
 # tr: Map kiezen
 t-32d290e2 = Map kiezen
 
-# pt: Estatísticas, no app do celular
-# tr: Statistieken, in de telefoonapp
-t-3cee6464 = Statistieken, in de telefoonapp
+# pt: Estatísticas, no topo da janela
+# tr: Statistieken, bovenaan het venster
+t-856e5638 = Statistieken, bovenaan het venster
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: Deze stap gebruikt Soulseek, dat je aan de kant hebt gezet. Als je van gedachten verandert, begin dan bij het account, in stap 2.
+t-c39ea71a = Deze stap gebruikt Soulseek, dat je aan de kant hebt gezet. Als je van gedachten verandert, begin dan bij het account, in stap 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC bewaart al het geluid en neemt meer ruimte in. MP3 van 320 klinkt al heel goed en downloadt sneller.
 t-d830bd91 = FLAC bewaart al het geluid en neemt meer ruimte in. MP3 van 320 klinkt al heel goed en downloadt sneller.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: Installeer Audiophile op de telefoon, tik op Koppelen en richt op de code die hier verschijnt.
-t-1a304887 = Installeer Audiophile op de telefoon, tik op Koppelen en richt op de code die hier verschijnt.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: Staat al in je collectie. Luister: de stap wordt gemarkeerd halverwege het nummer.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = Favoriete nummers
 # tr: Bij Spotify staat de muziek op hun servers. Hier is ze van jou: bestanden op je computer.
 t-fcd2c529 = Bij Spotify staat de muziek op hun servers. Hier is ze van jou: bestanden op je computer.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: Open op je Android-telefoon github.com/Alamuto/audiophile-releases, download de .apk en installeer hem. Tik daarna in de app op Koppelen en richt de camera op de code die hier wordt getoond.
+t-12b8a942 = Open op je Android-telefoon github.com/Alamuto/audiophile-releases, download de .apk en installeer hem. Tik daarna in de app op Koppelen en richt de camera op de code die hier wordt getoond.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Aan het eind maakt het de kopie klaar die naar de telefoon gaat. Heeft het jou nodig, dan verschijnt het verzoek onder "Wacht op jou".
 t-b6925e21 = Aan het eind maakt het de kopie klaar die naar de telefoon gaat. Heeft het jou nodig, dan verschijnt het verzoek onder "Wacht op jou".
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: Ik kan de map {p} niet vinden. Staat die op een usb-stick of externe schijf, sluit die dan aan en lees opnieuw. Is hij verplaatst, kies hem dan opnieuw.
+t-c3603a1c = Ik kan de map { $p } niet vinden. Staat die op een usb-stick of externe schijf, sluit die dan aan en lees opnieuw. Is hij verplaatst, kies hem dan opnieuw.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Niets gevonden? Probeer alleen de artiest, of een deel van de titel. Op de Verlanglijst herhaalt de app de zoekopdracht af en toe voor je.
@@ -5191,6 +5235,10 @@ t-254583f4 = Niet nodig: de muziek is al een bestand van jou
 # pt: Não preciso agora
 # tr: Nu niet
 t-5a4239ab = Nu niet
+
+# pt: Não quero usar o Soulseek
+# tr: Ik wil Soulseek niet gebruiken
+t-9a9df293 = Ik wil Soulseek niet gebruiken
 
 # pt: Não uso celular
 # tr: Ik gebruik geen telefoon
@@ -5208,9 +5256,17 @@ t-a2d0e721 = Ontdekken speelt fragmenten van muziek die je al hebt, maar bijna n
 # tr: De pc zoekt, downloadt, ruimt op en speelt af. De telefoon krijgt van de pc een kopie van wat je kiest en speelt die af zonder internet.
 t-913e4a01 = De pc zoekt, downloadt, ruimt op en speelt af. De telefoon krijgt van de pc een kopie van wat je kiest en speelt die af zonder internet.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek is niet verbonden. Maak verbinding om te kunnen zoeken.
+t-26444cf6 = Soulseek is niet verbonden. Maak verbinding om te kunnen zoeken.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek weigerde de aanmelding: {m}
 t-63bb9cac = Soulseek weigerde de aanmelding: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: Het bestand is binnen. Bekijk wat er komt en klik op "Naar Audiophile brengen".
+t-31904d5d = Het bestand is binnen. Bekijk wat er komt en klik op "Naar Audiophile brengen".
 
 # pt: O celular controla o que toca no PC
 # tr: De telefoon bestuurt wat er op de pc speelt
@@ -5284,6 +5340,10 @@ t-1c670dc6 = Playlists, in de zijbalk
 # tr: Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 t-c2bc0e3d = Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: Eerst het Soulseek-account: daarmee komt de muziek binnen.
+t-77f570f1 = Eerst het Soulseek-account: daarmee komt de muziek binnen.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
 t-1c8d741f = Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = Artiesten volgen
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: Nu proberen
+t-66958387 = Nu proberen
+
 # pt: Testar a busca
 # tr: De zoekopdracht testen
 t-c5070567 = De zoekopdracht testen
@@ -5315,6 +5379,10 @@ t-c5070567 = De zoekopdracht testen
 # pt: Tocar agora
 # tr: Nu afspelen
 t-b70ab696 = Nu afspelen
+
+# pt: Trocar de conta
+# tr: Account wisselen
+t-ba4ccb02 = Account wisselen
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Een apparaat wil binnenkomen. Controleer de naam en sta het toe.
@@ -5360,9 +5428,17 @@ t-21418bb7 = Apparaten bekijken
 # tr: Je deelt {a0}.
 t-8be4fdc3 = Je deelt { $a0 }.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier terug.
+t-ef6be262 = Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier terug.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
 t-f6e64587 = Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Je zei dat je Soulseek niet wilt gebruiken. De app speelt de muziek af die je in de collectiemap zet. Als je van gedachten verandert, kom je gewoon hier terug.
+t-454fa779 = Je zei dat je Soulseek niet wilt gebruiken. De app speelt de muziek af die je in de collectiemap zet. Als je van gedachten verandert, kom je gewoon hier terug.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Je zei dat je de telefoon niet met de app gebruikt. Als je van gedachten verandert, kom je hier gewoon terug.
@@ -6313,9 +6389,9 @@ t-a02ffebe = Map wijzigen
 # tr: Een verzoek
 t-58ed8214 = Een verzoek
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: Een speler voor je collectie: het geluid klinkt zoals in het bestand, de covers geven de kleur en niets streeft de muziek voorbij in aandacht. Twee snelle stappen.
-t-156c40e0 = Een speler voor je collectie: het geluid klinkt zoals in het bestand, de covers geven de kleur en niets streeft de muziek voorbij in aandacht. Twee snelle stappen.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: Een speler voor je collectie: het geluid komt eruit zoals het in het bestand staat, de hoezen bepalen de kleur en niets concurreert met de muziek. Het zijn een paar stappen, en je kunt ze overslaan.
+t-883da930 = Een speler voor je collectie: het geluid komt eruit zoals het in het bestand staat, de hoezen bepalen de kleur en niets concurreert met de muziek. Het zijn een paar stappen, en je kunt ze overslaan.
 
 # pt: pula as boas-vindas
 # tr: slaat het welkom over
@@ -6876,10 +6952,6 @@ t-d71d9096 = Map toevoegen…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Voeg de map toe waar je muziek staat; de app leest de tags en bouwt de collectie op
 t-a3775fe0 = Voeg de map toe waar je muziek staat; de app leest de tags en bouwt de collectie op
-
-# pt: Agora não
-# tr: Niet nu
-t-800b43bc = Niet nu
 
 # pt: Agora: {nome_atual}
 # tr: Nu: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = Plak hier de sleutel en het geheim die op de pagina staan.
 # pt: Conectado como {a0}{fila}
 # tr: Verbonden als {a0}{fila}
 t-e5fecfb6 = Verbonden als { $a0 }{ $fila }
-
-# pt: Conectar
-# tr: Verbinden
-t-b3212762 = Verbinden
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: Kopieer de “Application ID” en plak hem hier. Discord moet op deze computer open staan.
@@ -13253,13 +13321,13 @@ t-5a216c13 = Openen
 # tr: Kon niet importeren uit Spotify: {e}
 t-762b1e47 = Kon niet importeren uit Spotify: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: Ik herken dit bestand niet. De .zip of een .csv van Exportify werkt, of de .zip die Spotify stuurt.
+t-f0d4c503 = Ik herken dit bestand niet. De .zip of een .csv van Exportify werkt, of de .zip die Spotify stuurt.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: Klaar: wat je hebt aangevinkt staat al hier.
 t-0e1d78cf = Klaar: wat je hebt aangevinkt staat al hier.
-
-# pt: não reconheci este arquivo
-# tr: dit bestand is niet herkend
-t-bdf5b9bc = dit bestand is niet herkend
 
 # pt: o arquivo é grande demais
 # tr: het bestand is te groot

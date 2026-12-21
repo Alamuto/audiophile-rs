@@ -2600,6 +2600,10 @@ t-daf1ff5f = 套件中沒有 audiophile-desktop.exe
 # tr: 安裝包沒有發布者的有效簽章；未安裝任何內容
 t-0ed47a2c = 安裝包沒有發布者的有效簽章；未安裝任何內容
 
+# pt: a pasta da coleção não está no lugar
+# tr: 收藏資料夾不在原本的位置
+t-f88295d7 = 收藏資料夾不在原本的位置
+
 # pt: Abrir com
 # tr: 開啟方式
 t-1e7a308a = 開啟方式
@@ -4420,6 +4424,10 @@ t-000d480b = 左
 # tr: 這個資料夾已在收藏中（或位於已加入的資料夾內）。
 t-7ffb25c1 = 這個資料夾已在收藏中（或位於已加入的資料夾內）。
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: 這個資料夾不行：Soulseek 會分享裡面的所有內容，而不只是音樂。請選擇只包含音樂的資料夾，或建立一個新的。
+t-94915948 = 這個資料夾不行：Soulseek 會分享裡面的所有內容，而不只是音樂。請選擇只包含音樂的資料夾，或建立一個新的。
+
 # pt: Grande
 # tr: 大
 t-975dcea8 = 大
@@ -4519,6 +4527,10 @@ t-697d9acd = 無法讀取設定檔：{ $e }。
 # pt: Não deu para recomeçar o app: {e}
 # tr: 無法重新啟動 App：{e}
 t-861a66a3 = 無法重新啟動 App：{ $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows 不允許寫入這個資料夾：你可以聽裡面的內容，但下載的內容存不進去。請換一個。
+t-d0b93886 = Windows 不允許寫入這個資料夾：你可以聽裡面的內容，但下載的內容存不進去。請換一個。
 
 # pt: O endereço precisa começar com https://
 # tr: 位址必須以 https:// 開頭
@@ -5032,6 +5044,10 @@ t-af995304 = 資料夾暫時是空的，沒關係：你下載的內容會放進�
 # tr: 網路已回應你的搜尋。
 t-5d84ee08 = 網路已回應你的搜尋。
 
+# pt: Agora não
+# tr: 暫不
+t-800b43bc = 暫不
+
 # pt: Ainda não existe aqui
 # tr: 這裡暫時無法使用
 t-23937027 = 這裡暫時無法使用
@@ -5043,6 +5059,10 @@ t-5f646ea1 = 已喜愛，在你的音樂庫中
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: 正在下載。如果對方忙碌，它會在對方的佇列中等待。
 t-cf14c961 = 正在下載。如果對方忙碌，它會在對方的佇列中等待。
+
+# pt: Baixar o app
+# tr: 下載應用程式
+t-44127798 = 下載應用程式
 
 # pt: Buscar a sugestão
 # tr: 取得推薦
@@ -5056,9 +5076,17 @@ t-336b51d0 = 搜尋其他
 # tr: 搜尋歌曲
 t-f482b982 = 搜尋歌曲
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: 收到了！處理管線會等待約 2 分鐘，看看同一資料夾裡是否還有更多內容，然後統一整理。
+t-0b7338bd = 收到了！處理管線會等待約 2 分鐘，看看同一資料夾裡是否還有更多內容，然後統一整理。
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: 已送達。處理管線正在整理。
 t-b0c561df = 已送達。處理管線正在整理。
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: 點擊「開啟通道」，手機用的配對碼隨後就會出現。
+t-9d90e798 = 點擊「開啟通道」，手機用的配對碼隨後就會出現。
 
 # pt: Como achar música nova
 # tr: 如何找到新音樂
@@ -5072,9 +5100,17 @@ t-5989d3eb = 如何選擇結果
 # tr: Audiophile 如何運作
 t-b24fbfe3 = Audiophile 如何運作
 
+# pt: Conectar
+# tr: 連線
+t-b3212762 = 連線
+
 # pt: Configurações › Reprodução
 # tr: 設定 › 播放
 t-8dc9156f = 設定 › 播放
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: 請檢查網路連線。應用程式會自動繼續重試。
+t-f138c5cc = 請檢查網路連線。應用程式會自動繼續重試。
 
 # pt: Corrigir a conta
 # tr: 修復帳號
@@ -5128,17 +5164,17 @@ t-796759a5 = 選擇其他
 # tr: 選擇資料夾
 t-32d290e2 = 選擇資料夾
 
-# pt: Estatísticas, no app do celular
-# tr: 統計，在手機 App 中
-t-3cee6464 = 統計，在手機 App 中
+# pt: Estatísticas, no topo da janela
+# tr: 統計，在視窗頂部
+t-856e5638 = 統計，在視窗頂部
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: 這一步使用 Soulseek，而你已經擱置了它。如果改變主意，請從第 2 步的帳號開始。
+t-c39ea71a = 這一步使用 Soulseek，而你已經擱置了它。如果改變主意，請從第 2 步的帳號開始。
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC 保留全部聲音，佔用更多空間。320 的 MP3 聽起來已經很好，下載也更快。
 t-d830bd91 = FLAC 保留全部聲音，佔用更多空間。320 的 MP3 聽起來已經很好，下載也更快。
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: 在手機上安裝 Audiophile，點選配對，並對準這裡顯示的代碼。
-t-1a304887 = 在手機上安裝 Audiophile，點選配對，並對準這裡顯示的代碼。
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: 已經在你的收藏中了。聽聽看：這個步驟會在歌曲中間標記。
@@ -5176,9 +5212,17 @@ t-87d6fec9 = 喜愛的歌曲
 # tr: 在 Spotify 上，音樂存放在他們的伺服器上。在這裡，它屬於你：你電腦上的檔案。
 t-fcd2c529 = 在 Spotify 上，音樂存放在他們的伺服器上。在這裡，它屬於你：你電腦上的檔案。
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: 在 Android 手機上，開啟 github.com/Alamuto/audiophile-releases，下載 .apk 並安裝。然後在應用程式中點按「配對」，用相機對準這裡顯示的配對碼。
+t-12b8a942 = 在 Android 手機上，開啟 github.com/Alamuto/audiophile-releases，下載 .apk 並安裝。然後在應用程式中點按「配對」，用相機對準這裡顯示的配對碼。
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: 最後，它會準備要傳送到手機的副本。如果需要你處理，請求會顯示在「等你處理」下。
 t-b6925e21 = 最後，它會準備要傳送到手機的副本。如果需要你處理，請求會顯示在「等你處理」下。
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: 找不到資料夾 {p}。如果它在隨身碟或外接硬碟上，請連接後重新讀取。如果它被移動了，請重新選擇。
+t-c3603a1c = 找不到資料夾 { $p }。如果它在隨身碟或外接硬碟上，請連接後重新讀取。如果它被移動了，請重新選擇。
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: 找不到？試試只搜尋藝人，或標題的一部分。在願望清單中，App 會不時為你重複搜尋。
@@ -5191,6 +5235,10 @@ t-254583f4 = 不需要：音樂已經是你的檔案了
 # pt: Não preciso agora
 # tr: 暫時不需要
 t-5a4239ab = 暫時不需要
+
+# pt: Não quero usar o Soulseek
+# tr: 我不想使用 Soulseek
+t-9a9df293 = 我不想使用 Soulseek
 
 # pt: Não uso celular
 # tr: 我不用手機
@@ -5208,9 +5256,17 @@ t-a2d0e721 = 「探索」會播放你已有但很少聽的音樂片段。
 # tr: 電腦負責搜尋、下載、整理和播放。手機從電腦接收你所選內容的副本，並在沒有網路時播放。
 t-913e4a01 = 電腦負責搜尋、下載、整理和播放。手機從電腦接收你所選內容的副本，並在沒有網路時播放。
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek 已中斷連線。請連線後再搜尋。
+t-26444cf6 = Soulseek 已中斷連線。請連線後再搜尋。
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek 拒絕登入：{m}
 t-63bb9cac = Soulseek 拒絕登入：{ $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: 檔案已收到。查看收到的內容，然後點擊「匯入到 Audiophile」。
+t-31904d5d = 檔案已收到。查看收到的內容，然後點擊「匯入到 Audiophile」。
 
 # pt: O celular controla o que toca no PC
 # tr: 手機控制電腦上播放的內容
@@ -5284,6 +5340,10 @@ t-1c670dc6 = 播放清單，在側欄中
 # tr: 因此同一個搜尋每天都會有變化，而且如果對方關閉電腦，下載可能會等待或停止。
 t-c2bc0e3d = 因此同一個搜尋每天都會有變化，而且如果對方關閉電腦，下載可能會等待或停止。
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: 首先是 Soulseek 帳號：音樂透過它送達。
+t-77f570f1 = 首先是 Soulseek 帳號：音樂透過它送達。
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: 請先開啟處理管線：它會整理到達的內容，並放入你的收藏。
 t-1c8d741f = 請先開啟處理管線：它會整理到達的內容，並放入你的收藏。
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = 追蹤藝人
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: 立即嘗試
+t-66958387 = 立即嘗試
+
 # pt: Testar a busca
 # tr: 測試搜尋
 t-c5070567 = 測試搜尋
@@ -5315,6 +5379,10 @@ t-c5070567 = 測試搜尋
 # pt: Tocar agora
 # tr: 立即播放
 t-b70ab696 = 立即播放
+
+# pt: Trocar de conta
+# tr: 切換帳號
+t-ba4ccb02 = 切換帳號
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: 有裝置請求加入。請檢查名稱並允許。
@@ -5360,9 +5428,17 @@ t-21418bb7 = 查看裝置
 # tr: 你正在分享 {a0}。
 t-8be4fdc3 = 你正在分享 { $a0 }。
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: 你先留到以後再做了。隨時回到這裡即可。
+t-ef6be262 = 你先留到以後再做了。隨時回到這裡即可。
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: 你說暫時不需要。想用的時候，回到這裡就行。
 t-f6e64587 = 你說暫時不需要。想用的時候，回到這裡就行。
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: 你說過不想使用 Soulseek。應用程式會播放你放在收藏資料夾中的音樂。如果改變主意，隨時回到這裡即可。
+t-454fa779 = 你說過不想使用 Soulseek。應用程式會播放你放在收藏資料夾中的音樂。如果改變主意，隨時回到這裡即可。
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: 你說不用手機搭配這款應用程式。如果改變主意，回到這裡就行。
@@ -6313,9 +6389,9 @@ t-a02ffebe = 更換資料夾
 # tr: 一個請求
 t-58ed8214 = 一個請求
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: 專為你的收藏打造的播放器：聲音維持檔案原樣，色彩取自封面，沒有任何東西與音樂爭奪注意力。只需兩個簡單步驟。
-t-156c40e0 = 專為你的收藏打造的播放器：聲音維持檔案原樣，色彩取自封面，沒有任何東西與音樂爭奪注意力。只需兩個簡單步驟。
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: 為你的收藏打造的播放器：聲音保持檔案原樣，封面決定配色，沒有任何東西搶走音樂的注意力。只需幾步，也可以跳過。
+t-883da930 = 為你的收藏打造的播放器：聲音保持檔案原樣，封面決定配色，沒有任何東西搶走音樂的注意力。只需幾步，也可以跳過。
 
 # pt: pula as boas-vindas
 # tr: 略過歡迎畫面
@@ -6876,10 +6952,6 @@ t-d71d9096 = 新增資料夾…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 新增存放音樂的資料夾；App 會讀取標籤並建立收藏
 t-a3775fe0 = 新增存放音樂的資料夾；App 會讀取標籤並建立收藏
-
-# pt: Agora não
-# tr: 暫不
-t-800b43bc = 暫不
 
 # pt: Agora: {nome_atual}
 # tr: 目前：{nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = 請在這裡貼上頁面上顯示的金鑰與密鑰。
 # pt: Conectado como {a0}{fila}
 # tr: 已以 {a0} 連線{fila}
 t-e5fecfb6 = 已以 { $a0 } 連線{ $fila }
-
-# pt: Conectar
-# tr: 連線
-t-b3212762 = 連線
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: 請複製「Application ID」並貼到這裡。這台電腦上必須開啟 Discord。
@@ -13253,13 +13321,13 @@ t-5a216c13 = 開啟
 # tr: 無法從 Spotify 匯入：{e}
 t-762b1e47 = 無法從 Spotify 匯入：{ $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: 無法辨識這個檔案。可以使用 Exportify 的 .zip 或 .csv，或 Spotify 寄出的 .zip。
+t-f0d4c503 = 無法辨識這個檔案。可以使用 Exportify 的 .zip 或 .csv，或 Spotify 寄出的 .zip。
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: 完成：你勾選的內容已經在這裡了。
 t-0e1d78cf = 完成：你勾選的內容已經在這裡了。
-
-# pt: não reconheci este arquivo
-# tr: 無法辨識此檔案
-t-bdf5b9bc = 無法辨識此檔案
 
 # pt: o arquivo é grande demais
 # tr: 檔案太大

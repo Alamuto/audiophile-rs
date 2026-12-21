@@ -2600,6 +2600,10 @@ t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 # tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
 t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
 
+# pt: a pasta da coleção não está no lugar
+# tr: コレクションのフォルダーが正しい場所にありません
+t-f88295d7 = コレクションのフォルダーが正しい場所にありません
+
 # pt: Abrir com
 # tr: このアプリで開く
 t-1e7a308a = このアプリで開く
@@ -4420,6 +4424,10 @@ t-000d480b = 左
 # tr: そのフォルダーはすでにコレクションに含まれています(または含まれるフォルダーの中にあります)。
 t-7ffb25c1 = そのフォルダーはすでにコレクションに含まれています(または含まれるフォルダーの中にあります)。
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: このフォルダーは使えません。Soulseek は音楽だけでなく中のすべてを共有してしまいます。音楽だけのフォルダーを選ぶか、新しく作ってください。
+t-94915948 = このフォルダーは使えません。Soulseek は音楽だけでなく中のすべてを共有してしまいます。音楽だけのフォルダーを選ぶか、新しく作ってください。
+
 # pt: Grande
 # tr: 大
 t-975dcea8 = 大
@@ -4519,6 +4527,10 @@ t-697d9acd = プロファイルを読み取れませんでした: { $e }。
 # pt: Não deu para recomeçar o app: {e}
 # tr: アプリを再起動できませんでした: {e}
 t-861a66a3 = アプリを再起動できませんでした: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows がこのフォルダーへの書き込みを許可していません。中身は聴けますが、ダウンロードしたものは届きません。別のフォルダーを選んでください。
+t-d0b93886 = Windows がこのフォルダーへの書き込みを許可していません。中身は聴けますが、ダウンロードしたものは届きません。別のフォルダーを選んでください。
 
 # pt: O endereço precisa começar com https://
 # tr: アドレスはhttps://で始まる必要があります
@@ -5032,6 +5044,10 @@ t-af995304 = フォルダは今のところ空ですが、問題ありません�
 # tr: ネットワークが検索に応答しました。
 t-5d84ee08 = ネットワークが検索に応答しました。
 
+# pt: Agora não
+# tr: 今はやめておく
+t-800b43bc = 今はやめておく
+
 # pt: Ainda não existe aqui
 # tr: ここではまだ利用できません
 t-23937027 = ここではまだ利用できません
@@ -5043,6 +5059,10 @@ t-5f646ea1 = ライブラリの「お気に入り」
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: ダウンロード中です。相手が忙しい場合は、相手のキューで順番を待ちます。
 t-cf14c961 = ダウンロード中です。相手が忙しい場合は、相手のキューで順番を待ちます。
+
+# pt: Baixar o app
+# tr: アプリをダウンロード
+t-44127798 = アプリをダウンロード
 
 # pt: Buscar a sugestão
 # tr: おすすめを取得
@@ -5056,9 +5076,17 @@ t-336b51d0 = 別の検索
 # tr: 曲を検索
 t-f482b982 = 曲を検索
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: 届きました！ 同じフォルダーから続けて届くかもしれないので、パイプラインは約2分待ってからすべて整理します。
+t-0b7338bd = 届きました！ 同じフォルダーから続けて届くかもしれないので、パイプラインは約2分待ってからすべて整理します。
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: 届きました。パイプラインが整理しています。
 t-b0c561df = 届きました。パイプラインが整理しています。
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: 「チャンネルをオンにする」をクリックすると、スマホ用のコードが表示されます。
+t-9d90e798 = 「チャンネルをオンにする」をクリックすると、スマホ用のコードが表示されます。
 
 # pt: Como achar música nova
 # tr: 新しい音楽の見つけ方
@@ -5072,9 +5100,17 @@ t-5989d3eb = 結果の選び方
 # tr: Audiophile の仕組み
 t-b24fbfe3 = Audiophile の仕組み
 
+# pt: Conectar
+# tr: 接続
+t-b3212762 = 接続
+
 # pt: Configurações › Reprodução
 # tr: 設定 › 再生
 t-8dc9156f = 設定 › 再生
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: インターネット接続を確認してください。アプリは自動で再試行を続けます。
+t-f138c5cc = インターネット接続を確認してください。アプリは自動で再試行を続けます。
 
 # pt: Corrigir a conta
 # tr: アカウントを修復
@@ -5128,17 +5164,17 @@ t-796759a5 = 別のものを選ぶ
 # tr: フォルダを選ぶ
 t-32d290e2 = フォルダを選ぶ
 
-# pt: Estatísticas, no app do celular
-# tr: 統計（スマホアプリ内）
-t-3cee6464 = 統計（スマホアプリ内）
+# pt: Estatísticas, no topo da janela
+# tr: 統計はウィンドウ上部にあります
+t-856e5638 = 統計はウィンドウ上部にあります
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: この手順は Soulseek を使います。今は使わない設定になっています。考えが変わったら、手順2のアカウントから始めてください。
+t-c39ea71a = この手順は Soulseek を使います。今は使わない設定になっています。考えが変わったら、手順2のアカウントから始めてください。
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC はすべての音を保持するため、より多くの容量を使います。320 の MP3 でも十分良い音で、ダウンロードも速いです。
 t-d830bd91 = FLAC はすべての音を保持するため、より多くの容量を使います。320 の MP3 でも十分良い音で、ダウンロードも速いです。
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: スマホに Audiophile をインストールし、ペアリングをタップして、ここに表示されるコードに合わせてください。
-t-1a304887 = スマホに Audiophile をインストールし、ペアリングをタップして、ここに表示されるコードに合わせてください。
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: すでにコレクションにあります。聴いてみてください。ステップは曲の途中で記録されます。
@@ -5176,9 +5212,17 @@ t-87d6fec9 = お気に入りの曲
 # tr: Spotify では、曲は相手のサーバーにあります。ここでは、あなたの曲です。コンピュータ上のファイルです。
 t-fcd2c529 = Spotify では、曲は相手のサーバーにあります。ここでは、あなたの曲です。コンピュータ上のファイルです。
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: Android スマホで github.com/Alamuto/audiophile-releases を開き、.apk をダウンロードしてインストールします。アプリで「ペアリング」をタップし、ここに表示されるコードにカメラを向けてください。
+t-12b8a942 = Android スマホで github.com/Alamuto/audiophile-releases を開き、.apk をダウンロードしてインストールします。アプリで「ペアリング」をタップし、ここに表示されるコードにカメラを向けてください。
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: 最後に、スマホに送るコピーを準備します。あなたの操作が必要な場合は、「あなたの操作待ち」にリクエストが表示されます。
 t-b6925e21 = 最後に、スマホに送るコピーを準備します。あなたの操作が必要な場合は、「あなたの操作待ち」にリクエストが表示されます。
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: フォルダー {p} が見つかりません。USBメモリや外付けドライブにある場合は接続して、もう一度読み込んでください。場所を移動した場合は、もう一度選んでください。
+t-c3603a1c = フォルダー { $p } が見つかりません。USBメモリや外付けドライブにある場合は接続して、もう一度読み込んでください。場所を移動した場合は、もう一度選んでください。
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: 見つかりませんか？アーティスト名だけ、またはタイトルの一部だけで試してください。ウィッシュリスト では、アプリが時々あなたに代わって検索を繰り返します。
@@ -5191,6 +5235,10 @@ t-254583f4 = 不要です: 曲はすでにあなたのファイルです
 # pt: Não preciso agora
 # tr: 今は必要ありません
 t-5a4239ab = 今は必要ありません
+
+# pt: Não quero usar o Soulseek
+# tr: Soulseek は使いたくありません
+t-9a9df293 = Soulseek は使いたくありません
 
 # pt: Não uso celular
 # tr: スマホは使いません
@@ -5208,9 +5256,17 @@ t-a2d0e721 = 「発見」では、すでに持っていてほとんど聴いて�
 # tr: PCが検索、ダウンロード、整理、再生を行います。スマホは選んだものの複製をPCから受け取り、インターネットなしで再生します。
 t-913e4a01 = PCが検索、ダウンロード、整理、再生を行います。スマホは選んだものの複製をPCから受け取り、インターネットなしで再生します。
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek が切断されています。検索するには接続してください。
+t-26444cf6 = Soulseek が切断されています。検索するには接続してください。
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseekがサインインを拒否しました: {m}
 t-63bb9cac = Soulseekがサインインを拒否しました: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: ファイルが届きました。内容を確認して「Audiophile に取り込む」をクリックしてください。
+t-31904d5d = ファイルが届きました。内容を確認して「Audiophile に取り込む」をクリックしてください。
 
 # pt: O celular controla o que toca no PC
 # tr: スマホがPCで再生する内容を操作します
@@ -5284,6 +5340,10 @@ t-1c670dc6 = プレイリスト（サイドバー）
 # tr: 同じ検索でも日によって結果が変わり、相手がPCの電源を切ると、ダウンロードは順番を待つか停止することがあります。
 t-c2bc0e3d = 同じ検索でも日によって結果が変わり、相手がPCの電源を切ると、ダウンロードは順番を待つか停止することがあります。
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: まず Soulseek のアカウントです。音楽はこれを通じて届きます。
+t-77f570f1 = まず Soulseek のアカウントです。音楽はこれを通じて届きます。
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: まずパイプラインをオンにしてください。届いたものを整理して、コレクションに入れてくれます。
 t-1c8d741f = まずパイプラインをオンにしてください。届いたものを整理して、コレクションに入れてくれます。
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = アーティストをフォロー
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: 今すぐ試す
+t-66958387 = 今すぐ試す
+
 # pt: Testar a busca
 # tr: 検索をテスト
 t-c5070567 = 検索をテスト
@@ -5315,6 +5379,10 @@ t-c5070567 = 検索をテスト
 # pt: Tocar agora
 # tr: 今すぐ再生
 t-b70ab696 = 今すぐ再生
+
+# pt: Trocar de conta
+# tr: アカウントを切り替える
+t-ba4ccb02 = アカウントを切り替える
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: デバイスが参加を求めています。名前を確認して許可してください。
@@ -5360,9 +5428,17 @@ t-21418bb7 = デバイスを表示
 # tr: {a0} を共有しています。
 t-8be4fdc3 = { $a0 } を共有しています。
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: 後回しにしてあります。いつでもここに戻ってきてください。
+t-ef6be262 = 後回しにしてあります。いつでもここに戻ってきてください。
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: 今は必要ないとのことでした。必要になったら、いつでもここに戻ってきてください。
 t-f6e64587 = 今は必要ないとのことでした。必要になったら、いつでもここに戻ってきてください。
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Soulseek は使わないとのことですね。アプリはコレクションのフォルダーに入れた音楽を再生します。考えが変わったら、ここに戻ってきてください。
+t-454fa779 = Soulseek は使わないとのことですね。アプリはコレクションのフォルダーに入れた音楽を再生します。考えが変わったら、ここに戻ってきてください。
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: アプリでスマホは使わないとのことでした。気が変わったら、いつでもここに戻ってきてください。
@@ -6313,9 +6389,9 @@ t-a02ffebe = フォルダを変更
 # tr: お願い
 t-58ed8214 = お願い
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: あなたのコレクションのためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決め、音楽の邪魔になるものはありません。2つの簡単なステップです。
-t-156c40e0 = あなたのコレクションのためのプレーヤー。ファイルそのままの音で再生し、ジャケットが色を決め、音楽の邪魔になるものはありません。2つの簡単なステップです。
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: コレクションのためのプレーヤーです。音はファイルのまま再生され、ジャケットが色を決め、音楽の邪魔をするものはありません。数ステップだけで、飛ばすこともできます。
+t-883da930 = コレクションのためのプレーヤーです。音はファイルのまま再生され、ジャケットが色を決め、音楽の邪魔をするものはありません。数ステップだけで、飛ばすこともできます。
 
 # pt: pula as boas-vindas
 # tr: ようこそ画面をスキップ
@@ -6876,10 +6952,6 @@ t-d71d9096 = フォルダーを追加…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 音楽のあるフォルダーを追加してください。アプリがタグを読み取ってコレクションを構築します
 t-a3775fe0 = 音楽のあるフォルダーを追加してください。アプリがタグを読み取ってコレクションを構築します
-
-# pt: Agora não
-# tr: 今はやめておく
-t-800b43bc = 今はやめておく
 
 # pt: Agora: {nome_atual}
 # tr: 現在: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = ページに表示されているキーとシークレットをこ�
 # pt: Conectado como {a0}{fila}
 # tr: {a0}として接続中{fila}
 t-e5fecfb6 = { $a0 }として接続中{ $fila }
-
-# pt: Conectar
-# tr: 接続
-t-b3212762 = 接続
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: 「Application ID」をコピーしてここに貼り付けてください。このコンピューターでDiscordが開いている必要があります。
@@ -13253,13 +13321,13 @@ t-5a216c13 = 開く
 # tr: Spotify から取り込めませんでした：{e}
 t-762b1e47 = Spotify から取り込めませんでした：{ $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: このファイルは認識できません。Exportify の .zip または .csv、あるいは Spotify が送る .zip であれば使えます。
+t-f0d4c503 = このファイルは認識できません。Exportify の .zip または .csv、あるいは Spotify が送る .zip であれば使えます。
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: 完了：チェックした内容はすでにここにあります。
 t-0e1d78cf = 完了：チェックした内容はすでにここにあります。
-
-# pt: não reconheci este arquivo
-# tr: このファイルは認識できませんでした
-t-bdf5b9bc = このファイルは認識できませんでした
 
 # pt: o arquivo é grande demais
 # tr: ファイルが大きすぎます

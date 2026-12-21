@@ -91,6 +91,7 @@ impl Casca {
 
     pub(super) fn tela_guia(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         self.guia_ao_mostrar(cx);
+        self.guia_rolar_ao_passo(cx);
         let f = self.guia_fatos();
         let pronto = f.completo();
         let topo = Self::cabecalho(
@@ -144,6 +145,31 @@ impl Casca {
                         .child(Self::entrar(opinar, 4, p)),
                 ),
         )
+    }
+
+    /// Numa janela baixa, o passo que se abriu pode ficar fora da vista: rola só o que falta.
+    fn guia_rolar_ao_passo(&mut self, cx: &mut Context<Self>) {
+        if !self.guia.mostrar_passo {
+            return;
+        }
+        if let Some(b) = self.guia.caixa_passo.get()
+            && self.v("guia_abre", 1.0) > 0.98
+        {
+            self.guia.mostrar_passo = false;
+            let (r, folga) = (&self.guia.rolagem, 16.0);
+            let area = r.bounds();
+            let (topo, fim) = (
+                f32::from(b.origin.y) - f32::from(area.origin.y) - folga,
+                f32::from(b.origin.y + b.size.height) - f32::from(area.origin.y + area.size.height) + folga,
+            );
+            // o começo do passo manda, se ele for maior que a janela
+            let anda = if topo < 0.0 { topo } else { fim.clamp(0.0, topo) };
+            if anda != 0.0 {
+                let max = f32::from(r.max_offset().y);
+                r.set_offset(point(px(0.0), px((f32::from(r.offset().y) - anda).clamp(-max, 0.0))));
+            }
+        }
+        cx.notify();
     }
 
     fn guia_caixa(v: &V) -> Div {
@@ -281,6 +307,14 @@ impl Casca {
         if aberto {
             let k = self.v("guia_abre", 1.0).clamp(0.0, 1.0);
             let dentro = self.guia_passo_dentro(q, f, sit, (tom, frase), v, cx);
+            let caixa = self.guia.caixa_passo.clone();
+            d = d.relative().child(
+                canvas(move |b, _, _| caixa.set(Some(b)), |_, _, _, _| {})
+                    .absolute()
+                    .top_0()
+                    .left_0()
+                    .size_full(),
+            );
             d = d.child(
                 dentro
                     .pl(px(62.0))

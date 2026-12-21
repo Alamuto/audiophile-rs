@@ -541,7 +541,7 @@ impl Casca {
     /// As ilhas (visualizador e progresso) são pintadas por cima de tudo; o que cobre a janela inteira
     /// (a capa cheia, um diálogo) as esconde, senão a barra de baixo vaza através dele.
     pub(crate) fn ilhas_cobertas(&self) -> bool {
-        self.capa_cheia || self.listas.dialogo.is_some()
+        self.capa_cheia || self.listas.dialogo.is_some() || self.boas_vindas.is_some()
     }
 
     /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
@@ -2143,11 +2143,16 @@ impl Render for Casca {
                     return;
                 }
                 let k = &ev.keystroke;
-                // boas-vindas por cima de tudo: Esc pula (o resto espera)
+                // boas-vindas por cima de tudo: Esc pula (ou fecha o menu), Enter segue, ← volta
                 if me.boas_vindas.is_some() && !me.boas_vindas_fechando && me.listas.dialogo.is_none() {
-                    if k.key == "escape" {
-                        me.passo_boas_vindas(None);
-                        cx.notify();
+                    let menu = me.listas.suspenso.is_some() && !me.listas.suspenso_fechando;
+                    if menu {
+                        if k.key == "escape" {
+                            me.fechar_suspenso();
+                            cx.notify();
+                        }
+                    } else {
+                        me.tecla_boas_vindas(&k.key, w, cx);
                     }
                     return;
                 }
@@ -2214,6 +2219,10 @@ impl Render for Casca {
                         cx.notify();
                         return;
                     }
+                }
+                // tutorial: ↑ ↓ escolhem o passo, Enter faz o que ele pede
+                if me.tela == Tela::Guia && !ctrl && !digitando_agora(me, w, cx) && me.guia_tecla(&k.key, w, cx) {
+                    return;
                 }
                 // Descobrir: setas (ou J/K) trocam de prévia, S salva, Enter toca inteira
                 if me.tela == Tela::Descobrir && !ctrl && !digitando_agora(me, w, cx) {
@@ -2488,6 +2497,12 @@ impl Render for Casca {
         if let Some(d) = dialogo {
             raiz = raiz.child(d);
         }
+        // nas boas-vindas, o menu (o de idiomas) é delas: vai por cima
+        let (suspenso, suspenso_bv) = if boas_vindas.is_some() {
+            (None, suspenso)
+        } else {
+            (suspenso, None)
+        };
         if let Some(s) = suspenso {
             raiz = raiz.child(s);
         }
@@ -2499,6 +2514,9 @@ impl Render for Casca {
         }
         if let Some(b) = boas_vindas {
             raiz = raiz.child(b);
+        }
+        if let Some(s) = suspenso_bv {
+            raiz = raiz.child(s);
         }
         if let Some(a) = aviso {
             raiz = raiz.child(a);

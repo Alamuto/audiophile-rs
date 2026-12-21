@@ -2600,6 +2600,10 @@ t-daf1ff5f = الحزمة لا تحتوي على audiophile-desktop.exe
 # tr: الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
 t-0ed47a2c = الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
 
+# pt: a pasta da coleção não está no lugar
+# tr: المجلد الخاص بالمجموعة ليس في مكانه
+t-f88295d7 = المجلد الخاص بالمجموعة ليس في مكانه
+
 # pt: Abrir com
 # tr: فتح باستخدام
 t-1e7a308a = فتح باستخدام
@@ -4420,6 +4424,10 @@ t-000d480b = يسار
 # tr: هذا المجلد موجود بالفعل في المجموعة (أو داخل مجلد موجود فيها).
 t-7ffb25c1 = هذا المجلد موجود بالفعل في المجموعة (أو داخل مجلد موجود فيها).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: هذا المجلد لا يصلح: سيشارك Soulseek كل ما فيه، وليس الموسيقى فقط. اختر مجلدًا للموسيقى فقط، أو أنشئ مجلدًا جديدًا.
+t-94915948 = هذا المجلد لا يصلح: سيشارك Soulseek كل ما فيه، وليس الموسيقى فقط. اختر مجلدًا للموسيقى فقط، أو أنشئ مجلدًا جديدًا.
+
 # pt: Grande
 # tr: كبير
 t-975dcea8 = كبير
@@ -4519,6 +4527,10 @@ t-697d9acd = تعذّرت قراءة الملف الشخصي: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: تعذّرت إعادة تشغيل التطبيق: {e}
 t-861a66a3 = تعذّرت إعادة تشغيل التطبيق: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: ويندوز لا يسمح بالكتابة في هذا المجلد: يمكنك سماع ما فيه، لكن ما تنزّله لن يصل. اختر مجلدًا آخر.
+t-d0b93886 = ويندوز لا يسمح بالكتابة في هذا المجلد: يمكنك سماع ما فيه، لكن ما تنزّله لن يصل. اختر مجلدًا آخر.
 
 # pt: O endereço precisa começar com https://
 # tr: يجب أن يبدأ العنوان بـ https://
@@ -5032,6 +5044,10 @@ t-af995304 = المجلد فارغ حاليًا، ولا بأس بذلك: ما �
 # tr: ردّت الشبكة على عمليات البحث الخاصة بك.
 t-5d84ee08 = ردّت الشبكة على عمليات البحث الخاصة بك.
 
+# pt: Agora não
+# tr: ليس الآن
+t-800b43bc = ليس الآن
+
 # pt: Ainda não existe aqui
 # tr: غير متاح هنا بعد
 t-23937027 = غير متاح هنا بعد
@@ -5043,6 +5059,10 @@ t-5f646ea1 = أعجبني، في مكتبتك
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: جارٍ التحميل. إذا كان الشخص مشغولًا، ينتظر دوره في قائمته.
 t-cf14c961 = جارٍ التحميل. إذا كان الشخص مشغولًا، ينتظر دوره في قائمته.
+
+# pt: Baixar o app
+# tr: تنزيل التطبيق
+t-44127798 = تنزيل التطبيق
 
 # pt: Buscar a sugestão
 # tr: جلب الاقتراح
@@ -5056,9 +5076,17 @@ t-336b51d0 = ابحث عن غيره
 # tr: ابحث عن أغنية
 t-f482b982 = ابحث عن أغنية
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: وصل! خط المعالجة ينتظر حوالي دقيقتين، لعلّ المزيد يأتي من المجلد نفسه، ثم يرتّب كل شيء.
+t-0b7338bd = وصل! خط المعالجة ينتظر حوالي دقيقتين، لعلّ المزيد يأتي من المجلد نفسه، ثم يرتّب كل شيء.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: وصل الملف. خط المعالجة يرتّبه الآن.
 t-b0c561df = وصل الملف. خط المعالجة يرتّبه الآن.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: انقر على "تشغيل القناة": سيظهر الرمز للهاتف بعد ذلك.
+t-9d90e798 = انقر على "تشغيل القناة": سيظهر الرمز للهاتف بعد ذلك.
 
 # pt: Como achar música nova
 # tr: كيف تجد موسيقى جديدة
@@ -5072,9 +5100,17 @@ t-5989d3eb = كيف تختار نتيجة
 # tr: كيف يعمل Audiophile
 t-b24fbfe3 = كيف يعمل Audiophile
 
+# pt: Conectar
+# tr: اتصال
+t-b3212762 = اتصال
+
 # pt: Configurações › Reprodução
 # tr: الإعدادات › التشغيل
 t-8dc9156f = الإعدادات › التشغيل
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: تحقّق من اتصالك بالإنترنت. التطبيق يواصل المحاولة وحده.
+t-f138c5cc = تحقّق من اتصالك بالإنترنت. التطبيق يواصل المحاولة وحده.
 
 # pt: Corrigir a conta
 # tr: إصلاح الحساب
@@ -5128,17 +5164,17 @@ t-796759a5 = اختر غيره
 # tr: اختر مجلدًا
 t-32d290e2 = اختر مجلدًا
 
-# pt: Estatísticas, no app do celular
-# tr: الإحصاءات، في تطبيق الهاتف
-t-3cee6464 = الإحصاءات، في تطبيق الهاتف
+# pt: Estatísticas, no topo da janela
+# tr: الإحصاءات، في أعلى النافذة
+t-856e5638 = الإحصاءات، في أعلى النافذة
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: هذه الخطوة تستخدم Soulseek، الذي تركته جانبًا. إن غيّرت رأيك، ابدأ بالحساب في الخطوة 2.
+t-c39ea71a = هذه الخطوة تستخدم Soulseek، الذي تركته جانبًا. إن غيّرت رأيك، ابدأ بالحساب في الخطوة 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
 t-d830bd91 = يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: ثبّت Audiophile على الهاتف، واضغط إقران، ووجّهه نحو الرمز الظاهر هنا.
-t-1a304887 = ثبّت Audiophile على الهاتف، واضغط إقران، ووجّهه نحو الرمز الظاهر هنا.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: موجود في مجموعتك بالفعل. استمع إليه: تُعلَّم الخطوة في منتصف الأغنية.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = الأغاني المعجبة
 # tr: في Spotify تبقى الموسيقى على خوادمهم. هنا هي لك: ملفات على حاسوبك.
 t-fcd2c529 = في Spotify تبقى الموسيقى على خوادمهم. هنا هي لك: ملفات على حاسوبك.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: على هاتف Android، افتح github.com/Alamuto/audiophile-releases وحمّل ملف .apk وثبّته. ثم في التطبيق، اضغط على إقران ووجّه الكاميرا إلى الرمز الظاهر هنا.
+t-12b8a942 = على هاتف Android، افتح github.com/Alamuto/audiophile-releases وحمّل ملف .apk وثبّته. ثم في التطبيق، اضغط على إقران ووجّه الكاميرا إلى الرمز الظاهر هنا.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: في النهاية، يجهّز النسخة التي تُرسل إلى الهاتف. إذا احتاج إليك، يظهر الطلب تحت «في انتظارك».
 t-b6925e21 = في النهاية، يجهّز النسخة التي تُرسل إلى الهاتف. إذا احتاج إليك، يظهر الطلب تحت «في انتظارك».
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: لم أجد المجلد {p}. إن كان على وحدة USB أو قرص خارجي، فوصّله وأعد المسح. إن تغيّر مكانه، فاختره من جديد.
+t-c3603a1c = لم أجد المجلد { $p }. إن كان على وحدة USB أو قرص خارجي، فوصّله وأعد المسح. إن تغيّر مكانه، فاختره من جديد.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: لم تجد؟ جرّب الفنان فقط، أو جزءًا من العنوان. في Wishlist، يكرر التطبيق البحث لك من حين لآخر.
@@ -5191,6 +5235,10 @@ t-254583f4 = لا حاجة لذلك: الأغنية ملف لك بالفعل
 # pt: Não preciso agora
 # tr: ليس الآن
 t-5a4239ab = ليس الآن
+
+# pt: Não quero usar o Soulseek
+# tr: لا أريد استخدام Soulseek
+t-9a9df293 = لا أريد استخدام Soulseek
 
 # pt: Não uso celular
 # tr: لا أستخدم الهاتف
@@ -5208,9 +5256,17 @@ t-a2d0e721 = «اكتشف» يشغّل مقاطع مما لديك ولا تسم�
 # tr: يبحث الكمبيوتر ويحمّل ويرتّب ويشغّل. يتلقى الهاتف من الكمبيوتر نسخة مما تختاره ويشغّلها بدون إنترنت.
 t-913e4a01 = يبحث الكمبيوتر ويحمّل ويرتّب ويشغّل. يتلقى الهاتف من الكمبيوتر نسخة مما تختاره ويشغّلها بدون إنترنت.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek غير متصل. اتصل لتتمكن من البحث.
+t-26444cf6 = Soulseek غير متصل. اتصل لتتمكن من البحث.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: رفض Soulseek تسجيل الدخول: {m}
 t-63bb9cac = رفض Soulseek تسجيل الدخول: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: وصل الملف. تحقّق مما وصل، ثم انقر على "إحضار إلى Audiophile".
+t-31904d5d = وصل الملف. تحقّق مما وصل، ثم انقر على "إحضار إلى Audiophile".
 
 # pt: O celular controla o que toca no PC
 # tr: الهاتف يتحكم فيما يُشغَّل على الكمبيوتر
@@ -5284,6 +5340,10 @@ t-1c670dc6 = قوائم التشغيل، في الشريط الجانبي
 # tr: لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
 t-c2bc0e3d = لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: أولًا حساب Soulseek: من خلاله تصل الموسيقى.
+t-77f570f1 = أولًا حساب Soulseek: من خلاله تصل الموسيقى.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
 t-1c8d741f = شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = متابعة الفنانين
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: حاول الآن
+t-66958387 = حاول الآن
+
 # pt: Testar a busca
 # tr: اختبار البحث
 t-c5070567 = اختبار البحث
@@ -5315,6 +5379,10 @@ t-c5070567 = اختبار البحث
 # pt: Tocar agora
 # tr: شغّل الآن
 t-b70ab696 = شغّل الآن
+
+# pt: Trocar de conta
+# tr: تبديل الحساب
+t-ba4ccb02 = تبديل الحساب
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: يطلب جهاز الدخول. تحقق من الاسم واسمح به.
@@ -5360,9 +5428,17 @@ t-21418bb7 = عرض الأجهزة
 # tr: أنت تشارك {a0}.
 t-8be4fdc3 = أنت تشارك { $a0 }.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: أرجأت هذا. متى شئت، عُد إلى هنا.
+t-ef6be262 = أرجأت هذا. متى شئت، عُد إلى هنا.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: قلت إنك لا تحتاج إلى ذلك الآن. متى أردت، ارجع إلى هنا فقط.
 t-f6e64587 = قلت إنك لا تحتاج إلى ذلك الآن. متى أردت، ارجع إلى هنا فقط.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: قلت إنك لا تريد استخدام Soulseek. التطبيق يشغّل الموسيقى التي تضعها في مجلد المجموعة. إن غيّرت رأيك، فعُد إلى هنا.
+t-454fa779 = قلت إنك لا تريد استخدام Soulseek. التطبيق يشغّل الموسيقى التي تضعها في مجلد المجموعة. إن غيّرت رأيك، فعُد إلى هنا.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: قلت إنك لا تستخدم الهاتف مع التطبيق. إن غيّرت رأيك، ارجع إلى هنا فقط.
@@ -6313,9 +6389,9 @@ t-a02ffebe = تغيير المجلد
 # tr: طلب
 t-58ed8214 = طلب
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
-t-156c40e0 = مشغّل لمجموعتك: يصدر الصوت كما هو في الملف، وتمنحه الأغلفة لونه، ولا شيء ينافس الموسيقى على الانتباه. خطوتان سريعتان.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: مشغّل لمجموعتك: يخرج الصوت كما هو في الملف، والأغلفة تحدد اللون، ولا شيء ينافس الموسيقى على الانتباه. بضع خطوات قصيرة، ويمكنك تخطيها.
+t-883da930 = مشغّل لمجموعتك: يخرج الصوت كما هو في الملف، والأغلفة تحدد اللون، ولا شيء ينافس الموسيقى على الانتباه. بضع خطوات قصيرة، ويمكنك تخطيها.
 
 # pt: pula as boas-vindas
 # tr: يتخطى الترحيب
@@ -6876,10 +6952,6 @@ t-d71d9096 = إضافة مجلد…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: أضف المجلد الذي توجد فيه موسيقاك؛ يقرأ التطبيق الوسوم ويبني المجموعة
 t-a3775fe0 = أضف المجلد الذي توجد فيه موسيقاك؛ يقرأ التطبيق الوسوم ويبني المجموعة
-
-# pt: Agora não
-# tr: ليس الآن
-t-800b43bc = ليس الآن
 
 # pt: Agora: {nome_atual}
 # tr: الآن: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = الصق هنا المفتاح والسر الظاهرين في ا�
 # pt: Conectado como {a0}{fila}
 # tr: متصل باسم {a0}{fila}
 t-e5fecfb6 = متصل باسم { $a0 }{ $fila }
-
-# pt: Conectar
-# tr: اتصال
-t-b3212762 = اتصال
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: انسخ «Application ID» والصقه هنا. يجب أن يكون Discord مفتوحًا على هذا الكمبيوتر.
@@ -13253,13 +13321,13 @@ t-5a216c13 = فتح
 # tr: تعذّر الإحضار من Spotify: {e}
 t-762b1e47 = تعذّر الإحضار من Spotify: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: لم أتعرّف على هذا الملف. يناسب ملف .zip أو .csv من Exportify، أو ملف .zip الذي يرسله Spotify.
+t-f0d4c503 = لم أتعرّف على هذا الملف. يناسب ملف .zip أو .csv من Exportify، أو ملف .zip الذي يرسله Spotify.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: تم: ما حدّدته موجود هنا الآن.
 t-0e1d78cf = تم: ما حدّدته موجود هنا الآن.
-
-# pt: não reconheci este arquivo
-# tr: لم أتعرّف على هذا الملف
-t-bdf5b9bc = لم أتعرّف على هذا الملف
 
 # pt: o arquivo é grande demais
 # tr: الملف كبير جدًا

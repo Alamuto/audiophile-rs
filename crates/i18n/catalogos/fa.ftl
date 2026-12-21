@@ -2600,6 +2600,10 @@ t-daf1ff5f = بسته audiophile-desktop.exe را ندارد
 # tr: بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
 t-0ed47a2c = بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
 
+# pt: a pasta da coleção não está no lugar
+# tr: پوشهٔ مجموعه سر جای خودش نیست
+t-f88295d7 = پوشهٔ مجموعه سر جای خودش نیست
+
 # pt: Abrir com
 # tr: باز کردن با
 t-1e7a308a = باز کردن با
@@ -4420,6 +4424,10 @@ t-000d480b = چپ
 # tr: این پوشه از قبل در مجموعه است (یا داخل پوشه‌ای که هست).
 t-7ffb25c1 = این پوشه از قبل در مجموعه است (یا داخل پوشه‌ای که هست).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: این پوشه کار نمی‌کند: Soulseek همهٔ چیزِ داخلش را به اشتراک می‌گذارد، نه فقط موسیقی را. یک پوشهٔ فقط موسیقی انتخاب کن یا یک پوشهٔ جدید بساز.
+t-94915948 = این پوشه کار نمی‌کند: Soulseek همهٔ چیزِ داخلش را به اشتراک می‌گذارد، نه فقط موسیقی را. یک پوشهٔ فقط موسیقی انتخاب کن یا یک پوشهٔ جدید بساز.
+
 # pt: Grande
 # tr: بزرگ
 t-975dcea8 = بزرگ
@@ -4519,6 +4527,10 @@ t-697d9acd = پروفایل خوانده نشد: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: برنامه دوباره راه‌اندازی نشد: {e}
 t-861a66a3 = برنامه دوباره راه‌اندازی نشد: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: ویندوز اجازهٔ نوشتن در این پوشه را نمی‌دهد: می‌توانی آنچه داخلش است را گوش بدهی، ولی آنچه دانلود کنی نمی‌رسد. یکی دیگر را انتخاب کن.
+t-d0b93886 = ویندوز اجازهٔ نوشتن در این پوشه را نمی‌دهد: می‌توانی آنچه داخلش است را گوش بدهی، ولی آنچه دانلود کنی نمی‌رسد. یکی دیگر را انتخاب کن.
 
 # pt: O endereço precisa começar com https://
 # tr: نشانی باید با https:// شروع شود
@@ -5032,6 +5044,10 @@ t-af995304 = فعلاً پوشه خالی است و اشکالی ندارد: ه�
 # tr: شبکه به جستجوهای شما پاسخ داد.
 t-5d84ee08 = شبکه به جستجوهای شما پاسخ داد.
 
+# pt: Agora não
+# tr: الان نه
+t-800b43bc = الان نه
+
 # pt: Ainda não existe aqui
 # tr: اینجا هنوز موجود نیست
 t-23937027 = اینجا هنوز موجود نیست
@@ -5043,6 +5059,10 @@ t-5f646ea1 = دوست داشته شد، در کتابخانه شما
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: در حال دانلود. اگر فرد مشغول باشد، در صف خودش نوبت می‌گیرد.
 t-cf14c961 = در حال دانلود. اگر فرد مشغول باشد، در صف خودش نوبت می‌گیرد.
+
+# pt: Baixar o app
+# tr: دانلود برنامه
+t-44127798 = دانلود برنامه
 
 # pt: Buscar a sugestão
 # tr: دریافت پیشنهاد
@@ -5056,9 +5076,17 @@ t-336b51d0 = جستجوی دیگر
 # tr: جستجوی آهنگ
 t-f482b982 = جستجوی آهنگ
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: رسید! خط پردازش حدود ۲ دقیقه صبر می‌کند تا اگر باز هم از همان پوشه آمد، همه را با هم مرتب کند.
+t-0b7338bd = رسید! خط پردازش حدود ۲ دقیقه صبر می‌کند تا اگر باز هم از همان پوشه آمد، همه را با هم مرتب کند.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: رسید. خط پردازش دارد مرتبش می‌کند.
 t-b0c561df = رسید. خط پردازش دارد مرتبش می‌کند.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: روی «روشن کردن کانال» بزن: کد گوشی بعدش نشان داده می‌شود.
+t-9d90e798 = روی «روشن کردن کانال» بزن: کد گوشی بعدش نشان داده می‌شود.
 
 # pt: Como achar música nova
 # tr: چطور موسیقی جدید پیدا کنیم
@@ -5072,9 +5100,17 @@ t-5989d3eb = چطور یک نتیجه را انتخاب کنیم
 # tr: Audiophile چطور کار می‌کند
 t-b24fbfe3 = Audiophile چطور کار می‌کند
 
+# pt: Conectar
+# tr: اتصال
+t-b3212762 = اتصال
+
 # pt: Configurações › Reprodução
 # tr: تنظیمات › پخش
 t-8dc9156f = تنظیمات › پخش
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: اینترنتت را بررسی کن. برنامه خودش دوباره تلاش می‌کند.
+t-f138c5cc = اینترنتت را بررسی کن. برنامه خودش دوباره تلاش می‌کند.
 
 # pt: Corrigir a conta
 # tr: اصلاح حساب
@@ -5128,17 +5164,17 @@ t-796759a5 = انتخاب دیگری
 # tr: انتخاب پوشه
 t-32d290e2 = انتخاب پوشه
 
-# pt: Estatísticas, no app do celular
-# tr: آمار، در برنامه گوشی
-t-3cee6464 = آمار، در برنامه گوشی
+# pt: Estatísticas, no topo da janela
+# tr: آمار، بالای پنجره
+t-856e5638 = آمار، بالای پنجره
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: این مرحله از Soulseek استفاده می‌کند که کنارش گذاشته‌ای. اگر نظرت عوض شد، از حساب، یعنی مرحلهٔ ۲، شروع کن.
+t-c39ea71a = این مرحله از Soulseek استفاده می‌کند که کنارش گذاشته‌ای. اگر نظرت عوض شد، از حساب، یعنی مرحلهٔ ۲، شروع کن.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC تمام صدا را نگه می‌دارد و فضای بیشتری می‌گیرد. MP3 با ۳۲۰ هم خیلی خوب شنیده می‌شود و سریع‌تر دانلود می‌شود.
 t-d830bd91 = FLAC تمام صدا را نگه می‌دارد و فضای بیشتری می‌گیرد. MP3 با ۳۲۰ هم خیلی خوب شنیده می‌شود و سریع‌تر دانلود می‌شود.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: Audiophile را روی گوشی نصب کنید، روی جفت‌سازی ضربه بزنید و به کدی که اینجا نشان داده می‌شود اشاره کنید.
-t-1a304887 = Audiophile را روی گوشی نصب کنید، روی جفت‌سازی ضربه بزنید و به کدی که اینجا نشان داده می‌شود اشاره کنید.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: از قبل در مجموعه شماست. گوش کنید: مرحله در میانه آهنگ علامت می‌خورد.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = آهنگ‌های موردعلاقه
 # tr: در Spotify موسیقی روی سرورهای آنهاست. اینجا مال شماست: فایل روی کامپیوتر شما.
 t-fcd2c529 = در Spotify موسیقی روی سرورهای آنهاست. اینجا مال شماست: فایل روی کامپیوتر شما.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: روی گوشی اندروید، github.com/Alamuto/audiophile-releases را باز کن، فایل .apk را دانلود و نصب کن. بعد در برنامه روی «جفت‌سازی» بزن و دوربین را رو به کدی که اینجا نشان داده می‌شود بگیر.
+t-12b8a942 = روی گوشی اندروید، github.com/Alamuto/audiophile-releases را باز کن، فایل .apk را دانلود و نصب کن. بعد در برنامه روی «جفت‌سازی» بزن و دوربین را رو به کدی که اینجا نشان داده می‌شود بگیر.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: در پایان، نسخه‌ای را که به گوشی می‌رود آماده می‌کند. اگر به شما نیاز داشته باشد، درخواست زیر «در انتظار شما» ظاهر می‌شود.
 t-b6925e21 = در پایان، نسخه‌ای را که به گوشی می‌رود آماده می‌کند. اگر به شما نیاز داشته باشد، درخواست زیر «در انتظار شما» ظاهر می‌شود.
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: پوشهٔ {p} را پیدا نکردم. اگر روی فلش یا هارد بیرونی است، وصلش کن و دوباره بخوان. اگر جابه‌جا شده، دوباره انتخابش کن.
+t-c3603a1c = پوشهٔ { $p } را پیدا نکردم. اگر روی فلش یا هارد بیرونی است، وصلش کن و دوباره بخوان. اگر جابه‌جا شده، دوباره انتخابش کن.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: چیزی پیدا نکردید؟ فقط نام هنرمند یا بخشی از عنوان را امتحان کنید. در Wishlist، برنامه گاهی جستجو را برای شما تکرار می‌کند.
@@ -5191,6 +5235,10 @@ t-254583f4 = لازم نیست: موسیقی از قبل فایل شماست
 # pt: Não preciso agora
 # tr: فعلاً نه
 t-5a4239ab = فعلاً نه
+
+# pt: Não quero usar o Soulseek
+# tr: نمی‌خواهم از Soulseek استفاده کنم
+t-9a9df293 = نمی‌خواهم از Soulseek استفاده کنم
 
 # pt: Não uso celular
 # tr: از تلفن استفاده نمی‌کنم
@@ -5208,9 +5256,17 @@ t-a2d0e721 = کشف، بخش‌هایی از موسیقی‌ای را پخش م�
 # tr: کامپیوتر جستجو، دانلود، مرتب و پخش می‌کند. گوشی از کامپیوتر نسخه‌ای از آنچه انتخاب می‌کنید می‌گیرد و بدون اینترنت پخش می‌کند.
 t-913e4a01 = کامپیوتر جستجو، دانلود، مرتب و پخش می‌کند. گوشی از کامپیوتر نسخه‌ای از آنچه انتخاب می‌کنید می‌گیرد و بدون اینترنت پخش می‌کند.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek قطع است. وصلش کن تا بتوانی جستجو کنی.
+t-26444cf6 = Soulseek قطع است. وصلش کن تا بتوانی جستجو کنی.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek ورود را رد کرد: {m}
 t-63bb9cac = Soulseek ورود را رد کرد: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: فایل رسید. ببین چه آمده و روی «آوردن به Audiophile» بزن.
+t-31904d5d = فایل رسید. ببین چه آمده و روی «آوردن به Audiophile» بزن.
 
 # pt: O celular controla o que toca no PC
 # tr: گوشی کنترل می‌کند چه چیزی روی کامپیوتر پخش شود
@@ -5284,6 +5340,10 @@ t-1c670dc6 = پلی‌لیست‌ها، در نوار کناری
 # tr: به همین دلیل همان جستجو از روزی به روز دیگر فرق می‌کند، و یک دانلود ممکن است منتظر نوبت بماند یا اگر فرد کامپیوترش را خاموش کند متوقف شود.
 t-c2bc0e3d = به همین دلیل همان جستجو از روزی به روز دیگر فرق می‌کند، و یک دانلود ممکن است منتظر نوبت بماند یا اگر فرد کامپیوترش را خاموش کند متوقف شود.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: اول حساب Soulseek: موسیقی از طریق آن می‌رسد.
+t-77f570f1 = اول حساب Soulseek: موسیقی از طریق آن می‌رسد.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: اول خط پردازش را روشن کنید: آن است که آنچه می‌رسد را مرتب می‌کند و در مجموعه شما می‌گذارد.
 t-1c8d741f = اول خط پردازش را روشن کنید: آن است که آنچه می‌رسد را مرتب می‌کند و در مجموعه شما می‌گذارد.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = دنبال کردن هنرمندان
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: همین حالا امتحان کن
+t-66958387 = همین حالا امتحان کن
+
 # pt: Testar a busca
 # tr: آزمایش جست‌وجو
 t-c5070567 = آزمایش جست‌وجو
@@ -5315,6 +5379,10 @@ t-c5070567 = آزمایش جست‌وجو
 # pt: Tocar agora
 # tr: همین حالا پخش کن
 t-b70ab696 = همین حالا پخش کن
+
+# pt: Trocar de conta
+# tr: تعویض حساب
+t-ba4ccb02 = تعویض حساب
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: یک دستگاه می‌خواهد وارد شود. نام را بررسی کنید و اجازه دهید.
@@ -5360,9 +5428,17 @@ t-21418bb7 = دیدن دستگاه‌ها
 # tr: شما {a0} را به اشتراک می‌گذارید.
 t-8be4fdc3 = شما { $a0 } را به اشتراک می‌گذارید.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: گذاشتی برای بعد. هر وقت خواستی، فقط به اینجا برگرد.
+t-ef6be262 = گذاشتی برای بعد. هر وقت خواستی، فقط به اینجا برگرد.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: گفته بودید که فعلاً لازم ندارید. هر وقت خواستید، فقط به اینجا برگردید.
 t-f6e64587 = گفته بودید که فعلاً لازم ندارید. هر وقت خواستید، فقط به اینجا برگردید.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: گفته بودی که نمی‌خواهی از Soulseek استفاده کنی. برنامه موسیقی‌ای را که در پوشهٔ مجموعه بگذاری پخش می‌کند. اگر نظرت عوض شد، فقط به اینجا برگرد.
+t-454fa779 = گفته بودی که نمی‌خواهی از Soulseek استفاده کنی. برنامه موسیقی‌ای را که در پوشهٔ مجموعه بگذاری پخش می‌کند. اگر نظرت عوض شد، فقط به اینجا برگرد.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: گفته بودید که از تلفن با برنامه استفاده نمی‌کنید. اگر نظرتان عوض شد، فقط به اینجا برگردید.
@@ -6313,9 +6389,9 @@ t-a02ffebe = تغییر پوشه
 # tr: یک درخواست
 t-58ed8214 = یک درخواست
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: پخش‌کننده‌ای برای مجموعه شما: صدا همان‌طور که در فایل است پخش می‌شود، کاورها رنگ می‌دهند و چیزی با موسیقی بر سر توجه رقابت نمی‌کند. دو مرحله سریع.
-t-156c40e0 = پخش‌کننده‌ای برای مجموعه شما: صدا همان‌طور که در فایل است پخش می‌شود، کاورها رنگ می‌دهند و چیزی با موسیقی بر سر توجه رقابت نمی‌کند. دو مرحله سریع.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: یک پخش‌کننده برای مجموعه‌ات: صدا همان‌طور که در فایل است درمی‌آید، کاورها رنگ را تعیین می‌کنند و هیچ‌چیز با موسیقی رقابت نمی‌کند. چند مرحلهٔ کوتاه است و می‌توانی ردشان کنی.
+t-883da930 = یک پخش‌کننده برای مجموعه‌ات: صدا همان‌طور که در فایل است درمی‌آید، کاورها رنگ را تعیین می‌کنند و هیچ‌چیز با موسیقی رقابت نمی‌کند. چند مرحلهٔ کوتاه است و می‌توانی ردشان کنی.
 
 # pt: pula as boas-vindas
 # tr: خوش‌آمدگویی را رد می‌کند
@@ -6876,10 +6952,6 @@ t-d71d9096 = افزودن پوشه…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: پوشه‌ای که موسیقی‌تان در آن است را اضافه کنید؛ برنامه برچسب‌ها را می‌خواند و مجموعه را می‌سازد
 t-a3775fe0 = پوشه‌ای که موسیقی‌تان در آن است را اضافه کنید؛ برنامه برچسب‌ها را می‌خواند و مجموعه را می‌سازد
-
-# pt: Agora não
-# tr: الان نه
-t-800b43bc = الان نه
 
 # pt: Agora: {nome_atual}
 # tr: اکنون: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = کلید و رمزی که در صفحه نمایش داده می‌
 # pt: Conectado como {a0}{fila}
 # tr: وارد شده با نام {a0}{fila}
 t-e5fecfb6 = وارد شده با نام { $a0 }{ $fila }
-
-# pt: Conectar
-# tr: اتصال
-t-b3212762 = اتصال
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: «Application ID» را کپی کنید و اینجا بچسبانید. Discord باید روی این کامپیوتر باز باشد.
@@ -13253,13 +13321,13 @@ t-5a216c13 = باز کردن
 # tr: نتوانستم از Spotify بیاورم: {e}
 t-762b1e47 = نتوانستم از Spotify بیاورم: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: این فایل را نمی‌شناسم. فایل .zip یا .csv از Exportify یا فایل .zip که Spotify می‌فرستد مناسب است.
+t-f0d4c503 = این فایل را نمی‌شناسم. فایل .zip یا .csv از Exportify یا فایل .zip که Spotify می‌فرستد مناسب است.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: تمام: آنچه علامت زدی همین‌جا آماده است.
 t-0e1d78cf = تمام: آنچه علامت زدی همین‌جا آماده است.
-
-# pt: não reconheci este arquivo
-# tr: این فایل شناسایی نشد
-t-bdf5b9bc = این فایل شناسایی نشد
 
 # pt: o arquivo é grande demais
 # tr: فایل خیلی بزرگ است

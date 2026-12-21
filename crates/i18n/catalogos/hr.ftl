@@ -2600,6 +2600,10 @@ t-daf1ff5f = paket ne sadrži audiophile-desktop.exe
 # tr: paket nema valjan potpis izdavača; ništa nije instalirano
 t-0ed47a2c = paket nema valjan potpis izdavača; ništa nije instalirano
 
+# pt: a pasta da coleção não está no lugar
+# tr: mapa zbirke nije tamo gdje bi trebala biti
+t-f88295d7 = mapa zbirke nije tamo gdje bi trebala biti
+
 # pt: Abrir com
 # tr: Otvori pomoću
 t-1e7a308a = Otvori pomoću
@@ -4420,6 +4424,10 @@ t-000d480b = Lijevo
 # tr: Ta je mapa već u zbirci (ili unutar one koja jest).
 t-7ffb25c1 = Ta je mapa već u zbirci (ili unutar one koja jest).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Ta mapa nije dobra: Soulseek bi dijelio sve što je u njoj, a ne samo glazbu. Odaberi mapu samo s glazbom ili napravi novu.
+t-94915948 = Ta mapa nije dobra: Soulseek bi dijelio sve što je u njoj, a ne samo glazbu. Odaberi mapu samo s glazbom ili napravi novu.
+
 # pt: Grande
 # tr: Velika
 t-975dcea8 = Velika
@@ -4519,6 +4527,10 @@ t-697d9acd = Profil se nije mogao pročitati: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: Aplikacija se nije mogla ponovno pokrenuti: {e}
 t-861a66a3 = Aplikacija se nije mogla ponovno pokrenuti: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows ne dopušta upis u ovu mapu: možeš slušati što je u njoj, ali ono što preuzmeš neće stići. Odaberi drugu.
+t-d0b93886 = Windows ne dopušta upis u ovu mapu: možeš slušati što je u njoj, ali ono što preuzmeš neće stići. Odaberi drugu.
 
 # pt: O endereço precisa começar com https://
 # tr: Adresa mora počinjati s https://
@@ -5032,6 +5044,10 @@ t-af995304 = Mapa je zasad prazna, i to je u redu: što god preuzmete, ući će 
 # tr: Mreža je odgovorila na tvoja pretraživanja.
 t-5d84ee08 = Mreža je odgovorila na tvoja pretraživanja.
 
+# pt: Agora não
+# tr: Ne sada
+t-800b43bc = Ne sada
+
 # pt: Ainda não existe aqui
 # tr: Ovdje još nije dostupno
 t-23937027 = Ovdje još nije dostupno
@@ -5043,6 +5059,10 @@ t-5f646ea1 = Voljeno, u tvojoj knjižnici
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Preuzimanje. Ako je osoba zauzeta, čeka svoj red u njezinom redu.
 t-cf14c961 = Preuzimanje. Ako je osoba zauzeta, čeka svoj red u njezinom redu.
+
+# pt: Baixar o app
+# tr: Preuzmi aplikaciju
+t-44127798 = Preuzmi aplikaciju
 
 # pt: Buscar a sugestão
 # tr: Dohvati prijedlog
@@ -5056,9 +5076,17 @@ t-336b51d0 = Traži drugu
 # tr: Traži pjesmu
 t-f482b982 = Traži pjesmu
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: Stiglo je! Pipeline čeka oko 2 minute, za slučaj da dođe još iz iste mape, pa sve posloži.
+t-0b7338bd = Stiglo je! Pipeline čeka oko 2 minute, za slučaj da dođe još iz iste mape, pa sve posloži.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: Stiglo. Pipeline to sređuje.
 t-b0c561df = Stiglo. Pipeline to sređuje.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: Klikni "Uključi kanal": kod za mobitel pojavit će se odmah nakon toga.
+t-9d90e798 = Klikni "Uključi kanal": kod za mobitel pojavit će se odmah nakon toga.
 
 # pt: Como achar música nova
 # tr: Kako pronaći novu glazbu
@@ -5072,9 +5100,17 @@ t-5989d3eb = Kako odabrati rezultat
 # tr: Kako radi Audiophile
 t-b24fbfe3 = Kako radi Audiophile
 
+# pt: Conectar
+# tr: Poveži
+t-b3212762 = Poveži
+
 # pt: Configurações › Reprodução
 # tr: Postavke › Reprodukcija
 t-8dc9156f = Postavke › Reprodukcija
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: Provjeri internetsku vezu. Aplikacija sama nastavlja pokušavati.
+t-f138c5cc = Provjeri internetsku vezu. Aplikacija sama nastavlja pokušavati.
 
 # pt: Corrigir a conta
 # tr: Popravi račun
@@ -5128,17 +5164,17 @@ t-796759a5 = Odaberi drugu
 # tr: Odaberi mapu
 t-32d290e2 = Odaberi mapu
 
-# pt: Estatísticas, no app do celular
-# tr: Statistika, u aplikaciji na telefonu
-t-3cee6464 = Statistika, u aplikaciji na telefonu
+# pt: Estatísticas, no topo da janela
+# tr: Statistika, na vrhu prozora
+t-856e5638 = Statistika, na vrhu prozora
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: Ovaj korak koristi Soulseek, koji je ostavljen po strani. Ako se predomisliš, počni od računa, u koraku 2.
+t-c39ea71a = Ovaj korak koristi Soulseek, koji je ostavljen po strani. Ako se predomisliš, počni od računa, u koraku 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC čuva cijeli zvuk i zauzima više prostora. MP3 od 320 zvuči vrlo dobro i preuzima se brže.
 t-d830bd91 = FLAC čuva cijeli zvuk i zauzima više prostora. MP3 od 320 zvuči vrlo dobro i preuzima se brže.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: Instaliraj Audiophile na telefon, dodirni Upari i usmjeri ga na kod koji se prikazuje ovdje.
-t-1a304887 = Instaliraj Audiophile na telefon, dodirni Upari i usmjeri ga na kod koji se prikazuje ovdje.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: Već je u tvojoj zbirci. Poslušaj: korak se označi na sredini pjesme.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = Voljene pjesme
 # tr: Na Spotifyju glazba živi na njihovim poslužiteljima. Ovdje je tvoja: datoteke na tvom računalu.
 t-fcd2c529 = Na Spotifyju glazba živi na njihovim poslužiteljima. Ovdje je tvoja: datoteke na tvom računalu.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: Na Android mobitelu otvori github.com/Alamuto/audiophile-releases, preuzmi .apk i instaliraj ga. Zatim u aplikaciji dodirni Upari i usmjeri kameru na kod koji se prikazuje ovdje.
+t-12b8a942 = Na Android mobitelu otvori github.com/Alamuto/audiophile-releases, preuzmi .apk i instaliraj ga. Zatim u aplikaciji dodirni Upari i usmjeri kameru na kod koji se prikazuje ovdje.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Na kraju priprema kopiju koja ide na telefon. Ako treba tebe, zahtjev se pojavi pod „Čeka te“.
 t-b6925e21 = Na kraju priprema kopiju koja ide na telefon. Ako treba tebe, zahtjev se pojavi pod „Čeka te“.
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: Ne mogu pronaći mapu {p}. Ako je na USB stiku ili vanjskom disku, priključi ga i skeniraj ponovno. Ako je premještena, odaberi je opet.
+t-c3603a1c = Ne mogu pronaći mapu { $p }. Ako je na USB stiku ili vanjskom disku, priključi ga i skeniraj ponovno. Ako je premještena, odaberi je opet.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
@@ -5191,6 +5235,10 @@ t-254583f4 = Nije potrebno: glazba je već tvoja datoteka
 # pt: Não preciso agora
 # tr: Ne sada
 t-5a4239ab = Ne sada
+
+# pt: Não quero usar o Soulseek
+# tr: Ne želim koristiti Soulseek
+t-9a9df293 = Ne želim koristiti Soulseek
 
 # pt: Não uso celular
 # tr: Ne koristim mobitel
@@ -5208,9 +5256,17 @@ t-a2d0e721 = Otkrij pušta isječke glazbe koju već imaš, a gotovo je ne sluš
 # tr: PC traži, preuzima, sređuje i pušta. Telefon od PC-ja dobije kopiju onoga što odabereš i pušta je bez interneta.
 t-913e4a01 = PC traži, preuzima, sređuje i pušta. Telefon od PC-ja dobije kopiju onoga što odabereš i pušta je bez interneta.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek je odspojen. Poveži ga da možeš tražiti.
+t-26444cf6 = Soulseek je odspojen. Poveži ga da možeš tražiti.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek je odbio prijavu: {m}
 t-63bb9cac = Soulseek je odbio prijavu: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: Datoteka je stigla. Provjeri što dolazi i klikni "Uvezi u Audiophile".
+t-31904d5d = Datoteka je stigla. Provjeri što dolazi i klikni "Uvezi u Audiophile".
 
 # pt: O celular controla o que toca no PC
 # tr: Telefon upravlja onim što svira na PC-ju
@@ -5284,6 +5340,10 @@ t-1c670dc6 = Popisi, u bočnoj traci
 # tr: Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
 t-c2bc0e3d = Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: Prvo račun za Soulseek: preko njega glazba dolazi.
+t-77f570f1 = Prvo račun za Soulseek: preko njega glazba dolazi.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
 t-1c8d741f = Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = Prati izvođače
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: Pokušaj sada
+t-66958387 = Pokušaj sada
+
 # pt: Testar a busca
 # tr: Testiraj pretragu
 t-c5070567 = Testiraj pretragu
@@ -5315,6 +5379,10 @@ t-c5070567 = Testiraj pretragu
 # pt: Tocar agora
 # tr: Pusti odmah
 t-b70ab696 = Pusti odmah
+
+# pt: Trocar de conta
+# tr: Promijeni račun
+t-ba4ccb02 = Promijeni račun
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Uređaj želi ući. Provjeri ime i dopusti.
@@ -5360,9 +5428,17 @@ t-21418bb7 = Vidi uređaje
 # tr: Dijeliš {a0}.
 t-8be4fdc3 = Dijeliš { $a0 }.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
+t-ef6be262 = Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
 t-f6e64587 = Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Ne želiš koristiti Soulseek. Aplikacija reproducira glazbu koju staviš u mapu zbirke. Ako se predomisliš, samo se vrati ovdje.
+t-454fa779 = Ne želiš koristiti Soulseek. Aplikacija reproducira glazbu koju staviš u mapu zbirke. Ako se predomisliš, samo se vrati ovdje.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Rekli ste da ne koristite mobitel s aplikacijom. Ako se predomislite, samo se vratite ovdje.
@@ -6313,9 +6389,9 @@ t-a02ffebe = Promijeni mapu
 # tr: Zahtjev
 t-58ed8214 = Zahtjev
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: Player za vašu zbirku: zvuk izlazi onakav kakav je u datoteci, omoti daju boju i ništa ne odvlači pažnju od glazbe. Dva brza koraka.
-t-156c40e0 = Player za vašu zbirku: zvuk izlazi onakav kakav je u datoteci, omoti daju boju i ništa ne odvlači pažnju od glazbe. Dva brza koraka.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: Player za tvoju zbirku: zvuk izlazi onako kako je u datoteci, naslovnice određuju boju i ništa ne odvlači pozornost od glazbe. Samo nekoliko koraka, a možeš ih preskočiti.
+t-883da930 = Player za tvoju zbirku: zvuk izlazi onako kako je u datoteci, naslovnice određuju boju i ništa ne odvlači pozornost od glazbe. Samo nekoliko koraka, a možeš ih preskočiti.
 
 # pt: pula as boas-vindas
 # tr: preskače dobrodošlicu
@@ -6876,10 +6952,6 @@ t-d71d9096 = Dodaj mapu…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Dodajte mapu u kojoj je vaša glazba; aplikacija čita oznake i gradi zbirku
 t-a3775fe0 = Dodajte mapu u kojoj je vaša glazba; aplikacija čita oznake i gradi zbirku
-
-# pt: Agora não
-# tr: Ne sada
-t-800b43bc = Ne sada
 
 # pt: Agora: {nome_atual}
 # tr: Sada: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = Ovdje zalijepite ključ i tajnu koji se prikazuju na stranici.
 # pt: Conectado como {a0}{fila}
 # tr: Povezano kao {a0}{fila}
 t-e5fecfb6 = Povezano kao { $a0 }{ $fila }
-
-# pt: Conectar
-# tr: Poveži
-t-b3212762 = Poveži
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: Kopirajte “Application ID” i zalijepite ovdje. Discord mora biti otvoren na ovom računalu.
@@ -13253,13 +13321,13 @@ t-5a216c13 = Otvori
 # tr: Nisam mogao uvesti iz Spotifyja: {e}
 t-762b1e47 = Nisam mogao uvesti iz Spotifyja: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: Ne prepoznajem ovu datoteku. Odgovara .zip ili .csv iz Exportifyja ili .zip koji šalje Spotify.
+t-f0d4c503 = Ne prepoznajem ovu datoteku. Odgovara .zip ili .csv iz Exportifyja ili .zip koji šalje Spotify.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: Gotovo: što si označio već je ovdje.
 t-0e1d78cf = Gotovo: što si označio već je ovdje.
-
-# pt: não reconheci este arquivo
-# tr: ova datoteka nije prepoznata
-t-bdf5b9bc = ova datoteka nije prepoznata
 
 # pt: o arquivo é grande demais
 # tr: datoteka je prevelika

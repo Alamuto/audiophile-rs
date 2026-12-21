@@ -2600,6 +2600,10 @@ t-daf1ff5f = paketet innehåller inte audiophile-desktop.exe
 # tr: paketet saknar giltig signatur från utgivaren; inget installerades
 t-0ed47a2c = paketet saknar giltig signatur från utgivaren; inget installerades
 
+# pt: a pasta da coleção não está no lugar
+# tr: samlingsmappen är inte där den ska vara
+t-f88295d7 = samlingsmappen är inte där den ska vara
+
 # pt: Abrir com
 # tr: Öppna med
 t-1e7a308a = Öppna med
@@ -4420,6 +4424,10 @@ t-000d480b = Vänster
 # tr: Den mappen finns redan i samlingen (eller i en som finns).
 t-7ffb25c1 = Den mappen finns redan i samlingen (eller i en som finns).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Den här mappen duger inte: Soulseek skulle dela allt som finns i den, inte bara musiken. Välj en mapp med enbart musik, eller skapa en ny.
+t-94915948 = Den här mappen duger inte: Soulseek skulle dela allt som finns i den, inte bara musiken. Välj en mapp med enbart musik, eller skapa en ny.
+
 # pt: Grande
 # tr: Stor
 t-975dcea8 = Stor
@@ -4519,6 +4527,10 @@ t-697d9acd = Det gick inte att läsa profilen: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: Det gick inte att starta om appen: {e}
 t-861a66a3 = Det gick inte att starta om appen: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
+t-d0b93886 = Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
 
 # pt: O endereço precisa começar com https://
 # tr: Adressen måste börja med https://
@@ -5032,6 +5044,10 @@ t-af995304 = Mappen är tom för tillfället, och det är lugnt: det du laddar n
 # tr: Nätverket svarade på dina sökningar.
 t-5d84ee08 = Nätverket svarade på dina sökningar.
 
+# pt: Agora não
+# tr: Inte nu
+t-800b43bc = Inte nu
+
 # pt: Ainda não existe aqui
 # tr: Inte tillgänglig här än
 t-23937027 = Inte tillgänglig här än
@@ -5043,6 +5059,10 @@ t-5f646ea1 = Älskad, i ditt bibliotek
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
 t-cf14c961 = Laddar ner. Om personen är upptagen väntar det på sin tur i deras kö.
+
+# pt: Baixar o app
+# tr: Ladda ner appen
+t-44127798 = Ladda ner appen
 
 # pt: Buscar a sugestão
 # tr: Hämta förslaget
@@ -5056,9 +5076,17 @@ t-336b51d0 = Sök efter en annan
 # tr: Sök efter en låt
 t-f482b982 = Sök efter en låt
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: Då kom den! Pipelinen väntar i cirka 2 minuter, ifall mer kommer från samma mapp, och ordnar sedan allt.
+t-0b7338bd = Då kom den! Pipelinen väntar i cirka 2 minuter, ifall mer kommer från samma mapp, och ordnar sedan allt.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: Kommit fram. Pipeline städar upp den.
 t-b0c561df = Kommit fram. Pipeline städar upp den.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: Klicka på "Slå på kanalen": koden för mobilen visas strax efter.
+t-9d90e798 = Klicka på "Slå på kanalen": koden för mobilen visas strax efter.
 
 # pt: Como achar música nova
 # tr: Så hittar du ny musik
@@ -5072,9 +5100,17 @@ t-5989d3eb = Så väljer du ett resultat
 # tr: Så fungerar Audiophile
 t-b24fbfe3 = Så fungerar Audiophile
 
+# pt: Conectar
+# tr: Anslut
+t-b3212762 = Anslut
+
 # pt: Configurações › Reprodução
 # tr: Inställningar › Uppspelning
 t-8dc9156f = Inställningar › Uppspelning
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: Kontrollera din internetanslutning. Appen fortsätter att försöka av sig själv.
+t-f138c5cc = Kontrollera din internetanslutning. Appen fortsätter att försöka av sig själv.
 
 # pt: Corrigir a conta
 # tr: Åtgärda kontot
@@ -5128,17 +5164,17 @@ t-796759a5 = Välj en annan
 # tr: Välj en mapp
 t-32d290e2 = Välj en mapp
 
-# pt: Estatísticas, no app do celular
-# tr: Statistik, i telefonappen
-t-3cee6464 = Statistik, i telefonappen
+# pt: Estatísticas, no topo da janela
+# tr: Statistik, högst upp i fönstret
+t-856e5638 = Statistik, högst upp i fönstret
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: Det här steget använder Soulseek, som du har lagt åt sidan. Om du ändrar dig, börja med kontot, i steg 2.
+t-c39ea71a = Det här steget använder Soulseek, som du har lagt åt sidan. Om du ändrar dig, börja med kontot, i steg 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
 t-d830bd91 = FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: Installera Audiophile på telefonen, tryck på Para ihop och rikta kameran mot koden som visas här.
-t-1a304887 = Installera Audiophile på telefonen, tryck på Para ihop och rikta kameran mot koden som visas här.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: Redan i din samling. Lyssna: steget markeras halvvägs in i låten.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = Gillade låtar
 # tr: På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
 t-fcd2c529 = På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: På din Android-mobil, öppna github.com/Alamuto/audiophile-releases, ladda ner .apk-filen och installera den. Tryck sedan på Para ihop i appen och rikta kameran mot koden som visas här.
+t-12b8a942 = På din Android-mobil, öppna github.com/Alamuto/audiophile-releases, ladda ner .apk-filen och installera den. Tryck sedan på Para ihop i appen och rikta kameran mot koden som visas här.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
 t-b6925e21 = Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: Jag hittar inte mappen {p}. Om den ligger på en USB-sticka eller extern hårddisk, anslut den och läs in igen. Om den har flyttats, välj den på nytt.
+t-c3603a1c = Jag hittar inte mappen { $p }. Om den ligger på en USB-sticka eller extern hårddisk, anslut den och läs in igen. Om den har flyttats, välj den på nytt.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
@@ -5191,6 +5235,10 @@ t-254583f4 = Behövs inte: musiken är redan en fil för dig
 # pt: Não preciso agora
 # tr: Inte nu
 t-5a4239ab = Inte nu
+
+# pt: Não quero usar o Soulseek
+# tr: Jag vill inte använda Soulseek
+t-9a9df293 = Jag vill inte använda Soulseek
 
 # pt: Não uso celular
 # tr: Jag använder inte mobil
@@ -5208,9 +5256,17 @@ t-a2d0e721 = Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar
 # tr: Datorn söker, laddar ner, städar upp och spelar. Telefonen får en kopia av det du väljer från datorn och spelar den utan internet.
 t-913e4a01 = Datorn söker, laddar ner, städar upp och spelar. Telefonen får en kopia av det du väljer från datorn och spelar den utan internet.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek är frånkopplat. Anslut för att kunna söka.
+t-26444cf6 = Soulseek är frånkopplat. Anslut för att kunna söka.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek nekade inloggningen: {m}
 t-63bb9cac = Soulseek nekade inloggningen: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: Filen kom fram. Kolla vad som kommer och klicka på "Hämta till Audiophile".
+t-31904d5d = Filen kom fram. Kolla vad som kommer och klicka på "Hämta till Audiophile".
 
 # pt: O celular controla o que toca no PC
 # tr: Telefonen styr vad som spelas på datorn
@@ -5284,6 +5340,10 @@ t-1c670dc6 = Spellistor, i sidofältet
 # tr: Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
 t-c2bc0e3d = Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: Först Soulseek-kontot: det är därifrån musiken kommer.
+t-77f570f1 = Först Soulseek-kontot: det är därifrån musiken kommer.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
 t-1c8d741f = Slå på Pipeline först: den städar upp det som kommer och lägger det i din samling.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = Följ artister
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: Försök nu
+t-66958387 = Försök nu
+
 # pt: Testar a busca
 # tr: Testa sökningen
 t-c5070567 = Testa sökningen
@@ -5315,6 +5379,10 @@ t-c5070567 = Testa sökningen
 # pt: Tocar agora
 # tr: Spela nu
 t-b70ab696 = Spela nu
+
+# pt: Trocar de conta
+# tr: Byt konto
+t-ba4ccb02 = Byt konto
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: En enhet vill ansluta. Kontrollera namnet och tillåt den.
@@ -5360,9 +5428,17 @@ t-21418bb7 = Visa enheterna
 # tr: Du delar {a0}.
 t-8be4fdc3 = Du delar { $a0 }.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: Du sköt upp det. När du vill är det bara att komma tillbaka hit.
+t-ef6be262 = Du sköt upp det. När du vill är det bara att komma tillbaka hit.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Du sa att du inte behöver det nu. När du vill är det bara att komma tillbaka hit.
 t-f6e64587 = Du sa att du inte behöver det nu. När du vill är det bara att komma tillbaka hit.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Du sa att du inte vill använda Soulseek. Appen spelar upp musiken du lägger i samlingsmappen. Om du ändrar dig är det bara att komma tillbaka hit.
+t-454fa779 = Du sa att du inte vill använda Soulseek. Appen spelar upp musiken du lägger i samlingsmappen. Om du ändrar dig är det bara att komma tillbaka hit.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Du sa att du inte använder mobilen med appen. Om du ändrar dig är det bara att komma tillbaka hit.
@@ -6313,9 +6389,9 @@ t-a02ffebe = Byt mapp
 # tr: En begäran
 t-58ed8214 = En begäran
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
-t-156c40e0 = En spelare för din samling: ljudet kommer ut precis som i filen, omslagen ger färgen och inget konkurrerar med musiken om uppmärksamheten. Två snabba steg.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: En spelare för din samling: ljudet kommer ut precis som det är i filen, omslagen styr färgen och inget tävlar med musiken. Det är några få steg, och du kan hoppa över dem.
+t-883da930 = En spelare för din samling: ljudet kommer ut precis som det är i filen, omslagen styr färgen och inget tävlar med musiken. Det är några få steg, och du kan hoppa över dem.
 
 # pt: pula as boas-vindas
 # tr: hoppar över välkomsten
@@ -6876,10 +6952,6 @@ t-d71d9096 = Lägg till mapp…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Lägg till mappen där din musik finns; appen läser taggarna och bygger samlingen
 t-a3775fe0 = Lägg till mappen där din musik finns; appen läser taggarna och bygger samlingen
-
-# pt: Agora não
-# tr: Inte nu
-t-800b43bc = Inte nu
 
 # pt: Agora: {nome_atual}
 # tr: Nu: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = Klistra in nyckeln och hemligheten som visas på sidan här.
 # pt: Conectado como {a0}{fila}
 # tr: Ansluten som {a0}{fila}
 t-e5fecfb6 = Ansluten som { $a0 }{ $fila }
-
-# pt: Conectar
-# tr: Anslut
-t-b3212762 = Anslut
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: Kopiera ”Application ID” och klistra in det här. Discord måste vara öppet på den här datorn.
@@ -13253,13 +13321,13 @@ t-5a216c13 = Öppna
 # tr: Kunde inte hämta från Spotify: {e}
 t-762b1e47 = Kunde inte hämta från Spotify: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.
+t-f0d4c503 = Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: Klart: det du markerade finns redan här.
 t-0e1d78cf = Klart: det du markerade finns redan här.
-
-# pt: não reconheci este arquivo
-# tr: den här filen kändes inte igen
-t-bdf5b9bc = den här filen kändes inte igen
 
 # pt: o arquivo é grande demais
 # tr: filen är för stor

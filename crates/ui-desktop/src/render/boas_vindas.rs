@@ -11,6 +11,22 @@ const PASSOS: usize = 5;
 /// Segundos (desde que o app abriu) em que a aura das boas-vindas se mexe.
 const RESPIRA_S: f32 = 12.0;
 
+/// O fim do caminho, que é o que a pessoa reconhece: um comprido perde o começo, não o nome da pasta.
+fn fim_do_caminho(p: &std::path::Path) -> String {
+    const CABE: usize = 58;
+    let s = p.to_string_lossy();
+    let n = s.chars().count();
+    if n <= CABE {
+        return s.into_owned();
+    }
+    let fim: String = s.chars().skip(n - CABE).collect();
+    // corta numa barra, se sobrar o bastante
+    match fim.find(['\\', '/']) {
+        Some(i) if i + 1 < fim.len() => format!("…{}", &fim[i..]),
+        _ => format!("…{fim}"),
+    }
+}
+
 impl Casca {
     /// Vai a um passo, ou fecha (`None`) e grava que já foram vistas.
     pub fn passo_boas_vindas(&mut self, passo: Option<usize>) {
@@ -31,6 +47,18 @@ impl Casca {
                 self.tocar_som(crate::sons::Som::Chegou);
             }
         }
+    }
+
+    pub(super) fn tecla_boas_vindas(&mut self, tecla: &str, window: &mut Window, cx: &mut Context<Self>) {
+        let passo = self.boas_vindas.unwrap_or(0);
+        match tecla {
+            "escape" => self.passo_boas_vindas(None),
+            "enter" | "right" if passo + 1 < PASSOS => self.passo_boas_vindas(Some(passo + 1)),
+            "enter" => self.executar(&Acao::Guia(crate::guia_ui::AcaoGuia::Abrir), window, cx),
+            "left" if passo > 0 => self.passo_boas_vindas(Some(passo - 1)),
+            _ => return,
+        }
+        cx.notify();
     }
 
     pub(super) fn boas_vindas_vista(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Option<AnyElement> {
@@ -145,6 +173,13 @@ impl Casca {
                                 .items_center()
                                 .gap(px(6.0))
                                 .opacity(0.8 * k)
+                                .child(Self::kbd(tr!("Enter"), v))
+                                .child(
+                                    tipo(div(), t().tipo.caption)
+                                        .text_color(v.tenue())
+                                        .mr(px(10.0))
+                                        .child(tr!("Continuar")),
+                                )
                                 .child(Self::kbd(tr!("Esc"), v))
                                 .child(
                                     tipo(div(), t().tipo.caption)
@@ -238,7 +273,7 @@ impl Casca {
                 tr!("Boas-vindas ao Audiophile"),
                 tr!(
                     "Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada \
-                 disputa atenção com a música. São dois passos rápidos."
+                 disputa atenção com a música. São poucos passos, e dá para pular."
                 ),
                 v,
             ))
@@ -315,7 +350,7 @@ impl Casca {
                                 .flex_1()
                                 .min_w_0()
                                 .truncate()
-                                .child(p.to_string_lossy().into_owned()),
+                                .child(fim_do_caminho(p)),
                         )
                         .child(ico("check", 15.0, hsla(t().tom_ok))),
                 );
@@ -431,5 +466,21 @@ impl Casca {
                     .child(bolinhas),
             )
             .child(pe)
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::fim_do_caminho;
+
+    #[test]
+    fn caminho_comprido_mostra_o_fim() {
+        let f = |s: &str| fim_do_caminho(std::path::Path::new(s));
+        assert_eq!(f("D:\\Música"), "D:\\Música");
+        let c = format!("C:\\Users\\Ana\\{}\\Coleção ♫", "pasta\\".repeat(12));
+        let r = f(&c);
+        assert!(r.starts_with("…\\") && r.ends_with("\\Coleção ♫"), "{r}");
+        // um nome só, sem barra no pedaço que cabe
+        assert!(f(&"é".repeat(90)).starts_with('…'));
     }
 }

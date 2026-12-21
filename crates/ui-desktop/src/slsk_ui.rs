@@ -408,6 +408,8 @@ pub struct Slsk {
     pub laudos: HashMap<IdTransf, Option<Laudinho>>,
     /// conectar assim que o cliente subir (ligado pelo botão)
     pub conectando_desde: Option<Instant>,
+    /// Pediu para sair e entrar com outra conta: o "Desconectado" do meio não conta.
+    pub trocando_conta: bool,
     /// o servidor confirmou que a nossa conta existe (`None`: ainda conferindo)
     pub conta_ativa: Option<bool>,
     /// o diálogo da conta está em "criar" (e não em "já tenho conta")
@@ -484,6 +486,7 @@ impl Slsk {
             novos: HashMap::new(),
             laudos: HashMap::new(),
             conectando_desde: None,
+            trocando_conta: false,
             conta_ativa: None,
             criando: false,
             testar: false,
@@ -858,7 +861,7 @@ pub fn motivo_login(m: &str) -> String {
 }
 
 /// A conta entrou em outro programa: qual, quando dá para saber, e o que fazer.
-fn aviso_substituido(outro: Option<&str>) -> String {
+pub fn aviso_substituido(outro: Option<&str>) -> String {
     match outro {
         Some(p) => trf!(
             "Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.",
@@ -871,7 +874,7 @@ fn aviso_substituido(outro: Option<&str>) -> String {
     }
 }
 
-fn aviso_sem_porta(outro: Option<&str>, erro: &str) -> String {
+pub fn aviso_sem_porta(outro: Option<&str>, erro: &str) -> String {
     match outro {
         Some(p) => trf!(
             "As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.",
@@ -960,6 +963,10 @@ impl Casca {
         match e {
             Evento::Estado(s) => {
                 tracing::info!("soulseek: {}", engine::trilha::nome_da_acao(&s));
+                // a saída da conta de antes não é notícia: a entrada da nova vem logo atrás
+                if std::mem::take(&mut self.slsk.trocando_conta) && matches!(s, Estado::Desconectado) {
+                    return;
+                }
                 let antes = self.slsk.conectado();
                 match &s {
                     Estado::Conectado { usuario, .. } if !antes => {
@@ -1085,6 +1092,7 @@ impl Casca {
                 id, caminho, arquivo, ..
             } => {
                 self.slsk.novos.insert(id, Instant::now());
+                self.guia.chegou = Some(Instant::now());
                 self.verificar_download(id, arquivo, cx);
                 if self.motor.config().soulseek.notificacoes.arquivo_baixado {
                     let nome = caminho.rsplit('\\').next().unwrap_or(&caminho).to_owned();
@@ -1949,7 +1957,7 @@ impl Casca {
         if !self.slsk.conectado() || matches!(self.slsk.teste, TesteBusca::Andando(_)) {
             return;
         }
-        let Some(token) = self.motor.soulseek_buscar(TERMO_TESTE, Modo::Global) else {
+        let Some(token) = self.motor.soulseek_buscar_teste(TERMO_TESTE) else {
             return;
         };
         self.slsk.teste = TesteBusca::Andando(token);
@@ -2005,6 +2013,7 @@ impl Casca {
             return;
         }
         self.guia_trocou_conta(&antes, &usuario);
+        self.guia_pular(engine::guia::Passo::Conta, false);
         self.listas.erro_dialogo = None;
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
@@ -2013,10 +2022,16 @@ impl Casca {
         }
         self.slsk.testar = true;
         self.slsk.teste = TesteBusca::Nenhum;
-        // conecta de novo com a conta nova
-        self.motor.soulseek_pedir(Pedido::Desconectar);
         self.slsk.estado = Estado::Conectando;
         self.slsk.conectando_desde = Some(Instant::now());
+        // com o cliente de pé, sai e entra com a conta nova, já nesta ordem: esperar o diálogo fechar perdia a vez
+        // para o "Desconectado" da saída, e a pessoa ficava fora da rede sem aviso. Sem ele, quem liga e conecta
+        // é o `slsk_tique`.
+        if self.slsk.rx.is_some() {
+            self.motor.soulseek_pedir(Pedido::Desconectar);
+            self.motor.soulseek_conectar();
+            self.slsk.trocando_conta = true;
+        }
     }
 
     /// Teclas com um campo do Soulseek em foco: Enter age, Esc solta o campo. `true`: tratada.
@@ -2058,17 +2073,6 @@ impl Casca {
             self.slsk_ligar(cx);
             self.motor.soulseek_conectar();
             mudou = true;
-        } else if self
-            .slsk
-            .conectando_desde
-            .is_some_and(|t| t.elapsed() < Duration::from_millis(700))
-            && self.slsk.rx.is_some()
-            && self.listas.dialogo.is_none()
-            && matches!(self.slsk.estado, Estado::Conectando)
-        {
-            // o Desconectar do diálogo vai antes: este Conectar entra depois dele
-            self.motor.soulseek_conectar();
-            self.slsk.conectando_desde = Some(Instant::now() - Duration::from_secs(1));
         }
         mudou
     }

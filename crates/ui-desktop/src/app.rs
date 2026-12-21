@@ -602,6 +602,10 @@ pub struct Casca {
     /// R9: arquivos que outras cópias mandaram ("Abrir com"), juntados por um instante (vários de uma vez).
     pub abrir_pendentes: Vec<PathBuf>,
     pub boas_vindas_fechando: bool,
+    /// Uma janela de escolher pasta ou arquivo do Windows já está aberta: o clique repetido não abre outra.
+    pub escolhendo: bool,
+    /// A pasta da coleção mudou com a leitura em andamento: lê de novo quando ela acabar.
+    pub reler_colecao: bool,
     /// O painel que desliza de trás do mini (`mini::Gaveta`), enquanto o mini está aberto.
     pub mini_gaveta: Option<crate::mini::Gaveta>,
     /// Onde o botão desceu na capa do mini: vira arrasto da janela quando o mouse anda.
@@ -1066,6 +1070,8 @@ impl Casca {
             boas_vindas: abrir_boas_vindas.then_some(0),
             abrir_pendentes: Vec::new(),
             boas_vindas_fechando: false,
+            escolhendo: false,
+            reler_colecao: false,
             mini_gaveta: None,
             mini_pega: None,
             mini_arrasto: None,

@@ -2600,6 +2600,10 @@ t-daf1ff5f = pakiet nie zawiera audiophile-desktop.exe
 # tr: pakiet nie ma prawidłowego podpisu wydawcy; nic nie zostało zainstalowane
 t-0ed47a2c = pakiet nie ma prawidłowego podpisu wydawcy; nic nie zostało zainstalowane
 
+# pt: a pasta da coleção não está no lugar
+# tr: folder kolekcji nie jest tam, gdzie powinien
+t-f88295d7 = folder kolekcji nie jest tam, gdzie powinien
+
 # pt: Abrir com
 # tr: Otwórz za pomocą
 t-1e7a308a = Otwórz za pomocą
@@ -4420,6 +4424,10 @@ t-000d480b = Lewo
 # tr: Ten folder jest już w kolekcji (lub wewnątrz folderu, który jest).
 t-7ffb25c1 = Ten folder jest już w kolekcji (lub wewnątrz folderu, który jest).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Ten folder się nie nadaje: Soulseek udostępniłby wszystko, co w nim jest, a nie tylko muzykę. Wybierz folder tylko z muzyką albo utwórz nowy.
+t-94915948 = Ten folder się nie nadaje: Soulseek udostępniłby wszystko, co w nim jest, a nie tylko muzykę. Wybierz folder tylko z muzyką albo utwórz nowy.
+
 # pt: Grande
 # tr: Duży
 t-975dcea8 = Duży
@@ -4519,6 +4527,10 @@ t-697d9acd = Nie udało się odczytać profilu: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: Nie udało się zrestartować aplikacji: {e}
 t-861a66a3 = Nie udało się zrestartować aplikacji: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows nie pozwala zapisywać w tym folderze: możesz słuchać tego, co w nim jest, ale to, co pobierzesz, nie dotrze. Wybierz inny.
+t-d0b93886 = Windows nie pozwala zapisywać w tym folderze: możesz słuchać tego, co w nim jest, ale to, co pobierzesz, nie dotrze. Wybierz inny.
 
 # pt: O endereço precisa começar com https://
 # tr: Adres musi zaczynać się od https://
@@ -5032,6 +5044,10 @@ t-af995304 = Folder jest na razie pusty i nic nie szkodzi: wszystko, co pobierze
 # tr: Sieć odpowiedziała na Twoje wyszukiwania.
 t-5d84ee08 = Sieć odpowiedziała na Twoje wyszukiwania.
 
+# pt: Agora não
+# tr: Nie teraz
+t-800b43bc = Nie teraz
+
 # pt: Ainda não existe aqui
 # tr: Tu jeszcze niedostępne
 t-23937027 = Tu jeszcze niedostępne
@@ -5043,6 +5059,10 @@ t-5f646ea1 = Polubione, w Twojej bibliotece
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: Pobieranie. Jeśli osoba jest zajęta, czeka na swoją kolej w jej kolejce.
 t-cf14c961 = Pobieranie. Jeśli osoba jest zajęta, czeka na swoją kolej w jej kolejce.
+
+# pt: Baixar o app
+# tr: Pobierz aplikację
+t-44127798 = Pobierz aplikację
 
 # pt: Buscar a sugestão
 # tr: Pobierz podpowiedź
@@ -5056,9 +5076,17 @@ t-336b51d0 = Szukaj innego
 # tr: Szukaj utworu
 t-f482b982 = Szukaj utworu
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: Przyszło! Potok czeka około 2 minut, na wypadek gdyby doszło więcej z tego samego folderu, a potem wszystko uporządkuje.
+t-0b7338bd = Przyszło! Potok czeka około 2 minut, na wypadek gdyby doszło więcej z tego samego folderu, a potem wszystko uporządkuje.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: Dotarło. Potok to porządkuje.
 t-b0c561df = Dotarło. Potok to porządkuje.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: Kliknij „Włącz kanał”: kod dla telefonu pojawi się zaraz potem.
+t-9d90e798 = Kliknij „Włącz kanał”: kod dla telefonu pojawi się zaraz potem.
 
 # pt: Como achar música nova
 # tr: Jak znaleźć nową muzykę
@@ -5072,9 +5100,17 @@ t-5989d3eb = Jak wybrać wynik
 # tr: Jak działa Audiophile
 t-b24fbfe3 = Jak działa Audiophile
 
+# pt: Conectar
+# tr: Połącz
+t-b3212762 = Połącz
+
 # pt: Configurações › Reprodução
 # tr: Ustawienia › Odtwarzanie
 t-8dc9156f = Ustawienia › Odtwarzanie
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: Sprawdź połączenie z internetem. Aplikacja sama dalej próbuje.
+t-f138c5cc = Sprawdź połączenie z internetem. Aplikacja sama dalej próbuje.
 
 # pt: Corrigir a conta
 # tr: Napraw konto
@@ -5128,17 +5164,17 @@ t-796759a5 = Wybierz inny
 # tr: Wybierz folder
 t-32d290e2 = Wybierz folder
 
-# pt: Estatísticas, no app do celular
-# tr: Statystyki w aplikacji na telefon
-t-3cee6464 = Statystyki w aplikacji na telefon
+# pt: Estatísticas, no topo da janela
+# tr: Statystyki, u góry okna
+t-856e5638 = Statystyki, u góry okna
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: Ten krok używa Soulseeka, który jest teraz odłożony. Jeśli zmienisz zdanie, zacznij od konta, w kroku 2.
+t-c39ea71a = Ten krok używa Soulseeka, który jest teraz odłożony. Jeśli zmienisz zdanie, zacznij od konta, w kroku 2.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
 t-d830bd91 = FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: Zainstaluj Audiophile na telefonie, dotknij Sparuj i skieruj na kod, który pojawia się tutaj.
-t-1a304887 = Zainstaluj Audiophile na telefonie, dotknij Sparuj i skieruj na kod, który pojawia się tutaj.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: Już jest w Twojej kolekcji. Posłuchaj: krok oznacza się w połowie utworu.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = Ulubione utwory
 # tr: W Spotify muzyka żyje na ich serwerach. Tutaj jest Twoja: pliki na Twoim komputerze.
 t-fcd2c529 = W Spotify muzyka żyje na ich serwerach. Tutaj jest Twoja: pliki na Twoim komputerze.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: Na telefonie z Androidem otwórz github.com/Alamuto/audiophile-releases, pobierz plik .apk i zainstaluj go. Potem w aplikacji dotknij Sparuj i skieruj aparat na kod, który jest tutaj widoczny.
+t-12b8a942 = Na telefonie z Androidem otwórz github.com/Alamuto/audiophile-releases, pobierz plik .apk i zainstaluj go. Potem w aplikacji dotknij Sparuj i skieruj aparat na kod, który jest tutaj widoczny.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Na końcu przygotowuje kopię, która idzie na telefon. Jeśli potrzebuje Ciebie, prośba pojawia się w „Czeka na Ciebie”.
 t-b6925e21 = Na końcu przygotowuje kopię, która idzie na telefon. Jeśli potrzebuje Ciebie, prośba pojawia się w „Czeka na Ciebie”.
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: Nie mogę znaleźć folderu {p}. Jeśli jest na pendrive’ie albo zewnętrznym dysku, podłącz go i przeskanuj ponownie. Jeśli został przeniesiony, wybierz go jeszcze raz.
+t-c3603a1c = Nie mogę znaleźć folderu { $p }. Jeśli jest na pendrive’ie albo zewnętrznym dysku, podłącz go i przeskanuj ponownie. Jeśli został przeniesiony, wybierz go jeszcze raz.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Nic nie znaleziono? Spróbuj samego wykonawcy albo części tytułu. Na liście Wishlist aplikacja od czasu do czasu powtarza wyszukiwanie za Ciebie.
@@ -5191,6 +5235,10 @@ t-254583f4 = Nie trzeba: muzyka jest już Twoim plikiem
 # pt: Não preciso agora
 # tr: Nie teraz
 t-5a4239ab = Nie teraz
+
+# pt: Não quero usar o Soulseek
+# tr: Nie chcę używać Soulseeka
+t-9a9df293 = Nie chcę używać Soulseeka
 
 # pt: Não uso celular
 # tr: Nie używam telefonu
@@ -5208,9 +5256,17 @@ t-a2d0e721 = Odkrywaj odtwarza fragmenty muzyki, którą już masz, a prawie jej
 # tr: Komputer wyszukuje, pobiera, porządkuje i odtwarza. Telefon dostaje od komputera kopię tego, co wybierzesz, i odtwarza ją bez internetu.
 t-913e4a01 = Komputer wyszukuje, pobiera, porządkuje i odtwarza. Telefon dostaje od komputera kopię tego, co wybierzesz, i odtwarza ją bez internetu.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek jest rozłączony. Połącz, żeby móc wyszukiwać.
+t-26444cf6 = Soulseek jest rozłączony. Połącz, żeby móc wyszukiwać.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek odrzucił logowanie: {m}
 t-63bb9cac = Soulseek odrzucił logowanie: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: Plik dotarł. Sprawdź, co przyszło, i kliknij „Przenieś do Audiophile”.
+t-31904d5d = Plik dotarł. Sprawdź, co przyszło, i kliknij „Przenieś do Audiophile”.
 
 # pt: O celular controla o que toca no PC
 # tr: Telefon steruje tym, co gra na komputerze
@@ -5284,6 +5340,10 @@ t-1c670dc6 = Playlisty, na pasku bocznym
 # tr: Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
 t-c2bc0e3d = Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: Najpierw konto Soulseek: przez nie przychodzi muzyka.
+t-77f570f1 = Najpierw konto Soulseek: przez nie przychodzi muzyka.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
 t-1c8d741f = Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = Obserwuj wykonawców
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: Spróbuj teraz
+t-66958387 = Spróbuj teraz
+
 # pt: Testar a busca
 # tr: Przetestuj wyszukiwanie
 t-c5070567 = Przetestuj wyszukiwanie
@@ -5315,6 +5379,10 @@ t-c5070567 = Przetestuj wyszukiwanie
 # pt: Tocar agora
 # tr: Odtwórz teraz
 t-b70ab696 = Odtwórz teraz
+
+# pt: Trocar de conta
+# tr: Zmień konto
+t-ba4ccb02 = Zmień konto
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Urządzenie chce dołączyć. Sprawdź nazwę i pozwól.
@@ -5360,9 +5428,17 @@ t-21418bb7 = Zobacz urządzenia
 # tr: Udostępniasz {a0}.
 t-8be4fdc3 = Udostępniasz { $a0 }.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: Zostawiono to na później. Kiedy chcesz, po prostu wróć tutaj.
+t-ef6be262 = Zostawiono to na później. Kiedy chcesz, po prostu wróć tutaj.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: Mówiłeś, że teraz tego nie potrzebujesz. Kiedy zechcesz, wystarczy tu wrócić.
 t-f6e64587 = Mówiłeś, że teraz tego nie potrzebujesz. Kiedy zechcesz, wystarczy tu wrócić.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Nie chcesz używać Soulseeka. Aplikacja odtwarza muzykę, którą umieścisz w folderze kolekcji. Jeśli zmienisz zdanie, po prostu wróć tutaj.
+t-454fa779 = Nie chcesz używać Soulseeka. Aplikacja odtwarza muzykę, którą umieścisz w folderze kolekcji. Jeśli zmienisz zdanie, po prostu wróć tutaj.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: Mówiłeś, że nie używasz telefonu z aplikacją. Jeśli zmienisz zdanie, wystarczy tu wrócić.
@@ -6313,9 +6389,9 @@ t-a02ffebe = Zmień folder
 # tr: Prośba
 t-58ed8214 = Prośba
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak jak w pliku, okładki nadają kolor i nic nie konkuruje z muzyką o uwagę. Dwa szybkie kroki.
-t-156c40e0 = Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak jak w pliku, okładki nadają kolor i nic nie konkuruje z muzyką o uwagę. Dwa szybkie kroki.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak, jak jest w pliku, okładki nadają kolor i nic nie odciąga uwagi od muzyki. To kilka kroków, które możesz pominąć.
+t-883da930 = Odtwarzacz dla Twojej kolekcji: dźwięk brzmi tak, jak jest w pliku, okładki nadają kolor i nic nie odciąga uwagi od muzyki. To kilka kroków, które możesz pominąć.
 
 # pt: pula as boas-vindas
 # tr: pomija powitanie
@@ -6876,10 +6952,6 @@ t-d71d9096 = Dodaj folder…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Dodaj folder, w którym jest Twoja muzyka; aplikacja czyta tagi i buduje kolekcję
 t-a3775fe0 = Dodaj folder, w którym jest Twoja muzyka; aplikacja czyta tagi i buduje kolekcję
-
-# pt: Agora não
-# tr: Nie teraz
-t-800b43bc = Nie teraz
 
 # pt: Agora: {nome_atual}
 # tr: Teraz: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = Wklej tutaj klucz i sekret ze strony.
 # pt: Conectado como {a0}{fila}
 # tr: Połączono jako {a0}{fila}
 t-e5fecfb6 = Połączono jako { $a0 }{ $fila }
-
-# pt: Conectar
-# tr: Połącz
-t-b3212762 = Połącz
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: Skopiuj „Application ID” i wklej tutaj. Discord musi być otwarty na tym komputerze.
@@ -13253,13 +13321,13 @@ t-5a216c13 = Otwórz
 # tr: Nie udało się zaimportować ze Spotify: {e}
 t-762b1e47 = Nie udało się zaimportować ze Spotify: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: Nie rozpoznaję tego pliku. Pasuje .zip albo plik .csv z Exportify, albo .zip wysłany przez Spotify.
+t-f0d4c503 = Nie rozpoznaję tego pliku. Pasuje .zip albo plik .csv z Exportify, albo .zip wysłany przez Spotify.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: Gotowe: to, co zaznaczyłeś, już tu jest.
 t-0e1d78cf = Gotowe: to, co zaznaczyłeś, już tu jest.
-
-# pt: não reconheci este arquivo
-# tr: nie rozpoznano tego pliku
-t-bdf5b9bc = nie rozpoznano tego pliku
 
 # pt: o arquivo é grande demais
 # tr: plik jest za duży

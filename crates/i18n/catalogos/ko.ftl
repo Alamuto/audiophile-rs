@@ -2600,6 +2600,10 @@ t-daf1ff5f = 패키지에 audiophile-desktop.exe가 없어요
 # tr: 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 t-0ed47a2c = 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 
+# pt: a pasta da coleção não está no lugar
+# tr: 컬렉션 폴더가 있어야 할 곳에 없어요
+t-f88295d7 = 컬렉션 폴더가 있어야 할 곳에 없어요
+
 # pt: Abrir com
 # tr: 연결 프로그램
 t-1e7a308a = 연결 프로그램
@@ -4420,6 +4424,10 @@ t-000d480b = 왼쪽
 # tr: 이 폴더는 이미 컬렉션에 있어요 (또는 컬렉션에 있는 폴더 안에 있어요).
 t-7ffb25c1 = 이 폴더는 이미 컬렉션에 있어요 (또는 컬렉션에 있는 폴더 안에 있어요).
 
+# pt: Essa pasta não serve: o Soulseek compartilharia tudo o que há nela, não só as músicas. Escolha uma pasta só de música, ou crie uma nova.
+# tr: 이 폴더는 안 돼요: Soulseek이 음악뿐 아니라 안의 모든 것을 공유하게 돼요. 음악만 있는 폴더를 고르거나 새 폴더를 만들어 주세요.
+t-94915948 = 이 폴더는 안 돼요: Soulseek이 음악뿐 아니라 안의 모든 것을 공유하게 돼요. 음악만 있는 폴더를 고르거나 새 폴더를 만들어 주세요.
+
 # pt: Grande
 # tr: 크게
 t-975dcea8 = 크게
@@ -4519,6 +4527,10 @@ t-697d9acd = 프로필을 읽지 못했어요: { $e }.
 # pt: Não deu para recomeçar o app: {e}
 # tr: 앱을 다시 시작하지 못했어요: {e}
 t-861a66a3 = 앱을 다시 시작하지 못했어요: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows가 이 폴더에 쓰기를 허용하지 않아요. 안에 있는 것은 들을 수 있지만, 내려받은 파일은 도착하지 않아요. 다른 폴더를 골라 주세요.
+t-d0b93886 = Windows가 이 폴더에 쓰기를 허용하지 않아요. 안에 있는 것은 들을 수 있지만, 내려받은 파일은 도착하지 않아요. 다른 폴더를 골라 주세요.
 
 # pt: O endereço precisa começar com https://
 # tr: 주소는 https://로 시작해야 해요
@@ -5032,6 +5044,10 @@ t-af995304 = 폴더가 지금은 비어 있지만 괜찮아요. 내려받은 것
 # tr: 네트워크가 검색에 응답했어요.
 t-5d84ee08 = 네트워크가 검색에 응답했어요.
 
+# pt: Agora não
+# tr: 지금은 안 할래요
+t-800b43bc = 지금은 안 할래요
+
 # pt: Ainda não existe aqui
 # tr: 여기에서는 아직 사용할 수 없어요
 t-23937027 = 여기에서는 아직 사용할 수 없어요
@@ -5043,6 +5059,10 @@ t-5f646ea1 = 내 라이브러리의 좋아요
 # pt: Baixando. Se a pessoa estiver ocupada, ele espera a vez na fila dela.
 # tr: 다운로드 중이에요. 상대방이 바쁘면 그 사람의 대기열에서 차례를 기다려요.
 t-cf14c961 = 다운로드 중이에요. 상대방이 바쁘면 그 사람의 대기열에서 차례를 기다려요.
+
+# pt: Baixar o app
+# tr: 앱 다운로드
+t-44127798 = 앱 다운로드
 
 # pt: Buscar a sugestão
 # tr: 추천 가져오기
@@ -5056,9 +5076,17 @@ t-336b51d0 = 다른 것 검색
 # tr: 곡 검색
 t-f482b982 = 곡 검색
 
+# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
+# tr: 도착했어요! 같은 폴더에서 더 올 수 있어서 파이프라인이 약 2분 기다린 다음 모두 정리해요.
+t-0b7338bd = 도착했어요! 같은 폴더에서 더 올 수 있어서 파이프라인이 약 2분 기다린 다음 모두 정리해요.
+
 # pt: Chegou. A Esteira está arrumando.
 # tr: 도착했어요. 파이프라인이 정리하고 있어요.
 t-b0c561df = 도착했어요. 파이프라인이 정리하고 있어요.
+
+# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
+# tr: "채널 켜기"를 클릭하면 휴대폰용 코드가 바로 나타나요.
+t-9d90e798 = "채널 켜기"를 클릭하면 휴대폰용 코드가 바로 나타나요.
 
 # pt: Como achar música nova
 # tr: 새 음악을 찾는 방법
@@ -5072,9 +5100,17 @@ t-5989d3eb = 결과를 고르는 방법
 # tr: Audiophile 작동 방식
 t-b24fbfe3 = Audiophile 작동 방식
 
+# pt: Conectar
+# tr: 연결
+t-b3212762 = 연결
+
 # pt: Configurações › Reprodução
 # tr: 설정 › 재생
 t-8dc9156f = 설정 › 재생
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: 인터넷 연결을 확인해 주세요. 앱이 알아서 계속 시도해요.
+t-f138c5cc = 인터넷 연결을 확인해 주세요. 앱이 알아서 계속 시도해요.
 
 # pt: Corrigir a conta
 # tr: 계정 고치기
@@ -5128,17 +5164,17 @@ t-796759a5 = 다른 것 고르기
 # tr: 폴더 고르기
 t-32d290e2 = 폴더 고르기
 
-# pt: Estatísticas, no app do celular
-# tr: 통계, 휴대폰 앱에서
-t-3cee6464 = 통계, 휴대폰 앱에서
+# pt: Estatísticas, no topo da janela
+# tr: 통계는 창 위쪽에 있어요
+t-856e5638 = 통계는 창 위쪽에 있어요
+
+# pt: Este passo usa o Soulseek, que você deixou de lado. Se mudar de ideia, comece pela conta, no passo 2.
+# tr: 이 단계는 Soulseek을 쓰는데, 지금은 꺼 두셨어요. 마음이 바뀌면 2단계 계정부터 시작해 주세요.
+t-c39ea71a = 이 단계는 Soulseek을 쓰는데, 지금은 꺼 두셨어요. 마음이 바뀌면 2단계 계정부터 시작해 주세요.
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC은 모든 소리를 보관해서 공간을 더 차지해요. 320 MP3도 꽤 좋은 소리이고 더 빨리 다운로드돼요.
 t-d830bd91 = FLAC은 모든 소리를 보관해서 공간을 더 차지해요. 320 MP3도 꽤 좋은 소리이고 더 빨리 다운로드돼요.
-
-# pt: Instale o Audiophile no celular, toque em Parear e aponte para o código que aparece aqui.
-# tr: 휴대폰에 Audiophile을 설치하고 페어링을 누른 뒤, 여기 표시된 코드를 가리키세요.
-t-1a304887 = 휴대폰에 Audiophile을 설치하고 페어링을 누른 뒤, 여기 표시된 코드를 가리키세요.
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: 이미 컬렉션에 있어요. 들어 보세요. 단계는 곡의 절반쯤에서 표시돼요.
@@ -5176,9 +5212,17 @@ t-87d6fec9 = 좋아요한 곡
 # tr: Spotify에서는 음악이 그들의 서버에 있어요. 여기서는 당신의 것이에요: 컴퓨터에 있는 파일이요.
 t-fcd2c529 = Spotify에서는 음악이 그들의 서버에 있어요. 여기서는 당신의 것이에요: 컴퓨터에 있는 파일이요.
 
+# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
+# tr: 안드로이드 휴대폰에서 github.com/Alamuto/audiophile-releases를 열고 .apk를 내려받아 설치해 주세요. 그다음 앱에서 페어링을 누르고 여기 보이는 코드에 카메라를 비춰 주세요.
+t-12b8a942 = 안드로이드 휴대폰에서 github.com/Alamuto/audiophile-releases를 열고 .apk를 내려받아 설치해 주세요. 그다음 앱에서 페어링을 누르고 여기 보이는 코드에 카메라를 비춰 주세요.
+
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: 마지막으로 휴대폰에 갈 사본을 준비해요. 당신이 필요하면 요청이 "당신을 기다리는 중"에 나타나요.
 t-b6925e21 = 마지막으로 휴대폰에 갈 사본을 준비해요. 당신이 필요하면 요청이 "당신을 기다리는 중"에 나타나요.
+
+# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
+# tr: {p} 폴더를 찾을 수 없어요. USB나 외장 하드에 있다면 연결하고 다시 검사해 주세요. 위치를 옮기셨다면 다시 골라 주세요.
+t-c3603a1c = { $p } 폴더를 찾을 수 없어요. USB나 외장 하드에 있다면 연결하고 다시 검사해 주세요. 위치를 옮기셨다면 다시 골라 주세요.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: 찾지 못했나요? 아티스트 이름이나 제목의 일부만 검색해 보세요. 위시리스트에서는 앱이 가끔 검색을 대신 반복해요.
@@ -5191,6 +5235,10 @@ t-254583f4 = 필요 없어요: 음악은 이미 당신의 파일이에요
 # pt: Não preciso agora
 # tr: 지금은 필요 없어요
 t-5a4239ab = 지금은 필요 없어요
+
+# pt: Não quero usar o Soulseek
+# tr: Soulseek은 쓰고 싶지 않아요
+t-9a9df293 = Soulseek은 쓰고 싶지 않아요
 
 # pt: Não uso celular
 # tr: 휴대폰은 쓰지 않아요
@@ -5208,9 +5256,17 @@ t-a2d0e721 = 발견하기는 이미 가지고 있지만 거의 듣지 않는 음
 # tr: PC가 검색하고, 다운로드하고, 정리하고, 재생해요. 휴대폰은 고른 것의 사본을 PC에서 받고 인터넷 없이 재생해요.
 t-913e4a01 = PC가 검색하고, 다운로드하고, 정리하고, 재생해요. 휴대폰은 고른 것의 사본을 PC에서 받고 인터넷 없이 재생해요.
 
+# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# tr: Soulseek 연결이 끊겼어요. 검색하려면 연결해 주세요.
+t-26444cf6 = Soulseek 연결이 끊겼어요. 검색하려면 연결해 주세요.
+
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek이 로그인을 거부했어요: {m}
 t-63bb9cac = Soulseek이 로그인을 거부했어요: { $m }
+
+# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
+# tr: 파일이 도착했어요. 들어온 내용을 확인하고 "Audiophile로 가져오기"를 클릭해 주세요.
+t-31904d5d = 파일이 도착했어요. 들어온 내용을 확인하고 "Audiophile로 가져오기"를 클릭해 주세요.
 
 # pt: O celular controla o que toca no PC
 # tr: 휴대폰이 PC에서 재생되는 것을 조작해요
@@ -5284,6 +5340,10 @@ t-1c670dc6 = 플레이리스트, 사이드바에서
 # tr: 그래서 같은 검색 결과도 날마다 달라지고, 상대방이 컴퓨터를 끄면 다운로드가 차례를 기다리거나 멈출 수 있어요.
 t-c2bc0e3d = 그래서 같은 검색 결과도 날마다 달라지고, 상대방이 컴퓨터를 끄면 다운로드가 차례를 기다리거나 멈출 수 있어요.
 
+# pt: Primeiro a conta do Soulseek: é por ela que a música chega.
+# tr: 먼저 Soulseek 계정이 필요해요. 음악은 이 계정을 통해 도착해요.
+t-77f570f1 = 먼저 Soulseek 계정이 필요해요. 음악은 이 계정을 통해 도착해요.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: 먼저 파이프라인을 켜세요: 도착하는 것을 정리해서 컬렉션에 넣어 줘요.
 t-1c8d741f = 먼저 파이프라인을 켜세요: 도착하는 것을 정리해서 컬렉션에 넣어 줘요.
@@ -5308,6 +5368,10 @@ t-9ff8fa1d = 아티스트 팔로우
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
 
+# pt: Tentar agora
+# tr: 지금 시도
+t-66958387 = 지금 시도
+
 # pt: Testar a busca
 # tr: 검색 테스트
 t-c5070567 = 검색 테스트
@@ -5315,6 +5379,10 @@ t-c5070567 = 검색 테스트
 # pt: Tocar agora
 # tr: 지금 재생
 t-b70ab696 = 지금 재생
+
+# pt: Trocar de conta
+# tr: 계정 바꾸기
+t-ba4ccb02 = 계정 바꾸기
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: 기기가 참여하려고 해요. 이름을 확인하고 허용하세요.
@@ -5360,9 +5428,17 @@ t-21418bb7 = 기기 보기
 # tr: {a0}을(를) 공유하고 있어요.
 t-8be4fdc3 = { $a0 }을(를) 공유하고 있어요.
 
+# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
+# tr: 나중으로 미뤄 두셨어요. 언제든 여기로 돌아오면 돼요.
+t-ef6be262 = 나중으로 미뤄 두셨어요. 언제든 여기로 돌아오면 돼요.
+
 # pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
 # tr: 지금은 필요 없다고 하셨어요. 필요할 때 언제든 다시 오세요.
 t-f6e64587 = 지금은 필요 없다고 하셨어요. 필요할 때 언제든 다시 오세요.
+
+# pt: Você disse que não quer usar o Soulseek. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Soulseek을 쓰지 않으신다고 하셨어요. 앱은 컬렉션 폴더에 넣은 음악을 재생해요. 마음이 바뀌면 여기로 돌아오면 돼요.
+t-454fa779 = Soulseek을 쓰지 않으신다고 하셨어요. 앱은 컬렉션 폴더에 넣은 음악을 재생해요. 마음이 바뀌면 여기로 돌아오면 돼요.
 
 # pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
 # tr: 앱과 함께 휴대폰을 쓰지 않는다고 하셨어요. 마음이 바뀌면 언제든 다시 오세요.
@@ -6313,9 +6389,9 @@ t-a02ffebe = 폴더 변경
 # tr: 부탁 하나
 t-58ed8214 = 부탁 하나
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São dois passos rápidos.
-# tr: 내 컬렉션을 위한 플레이어: 소리는 파일 그대로 나오고, 커버가 색을 만들어 주고, 아무것도 음악과 주의를 다투지 않아요. 간단한 두 단계예요.
-t-156c40e0 = 내 컬렉션을 위한 플레이어: 소리는 파일 그대로 나오고, 커버가 색을 만들어 주고, 아무것도 음악과 주의를 다투지 않아요. 간단한 두 단계예요.
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: 컬렉션을 위한 플레이어예요: 소리는 파일에 있는 그대로 나오고, 앨범 커버가 색을 정하고, 음악과 경쟁하는 것은 없어요. 몇 단계뿐이고 건너뛸 수도 있어요.
+t-883da930 = 컬렉션을 위한 플레이어예요: 소리는 파일에 있는 그대로 나오고, 앨범 커버가 색을 정하고, 음악과 경쟁하는 것은 없어요. 몇 단계뿐이고 건너뛸 수도 있어요.
 
 # pt: pula as boas-vindas
 # tr: 환영 화면 건너뛰기
@@ -6876,10 +6952,6 @@ t-d71d9096 = 폴더 추가…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 음악이 있는 폴더를 추가하세요. 앱이 태그를 읽고 컬렉션을 구성해요
 t-a3775fe0 = 음악이 있는 폴더를 추가하세요. 앱이 태그를 읽고 컬렉션을 구성해요
-
-# pt: Agora não
-# tr: 지금은 안 할래요
-t-800b43bc = 지금은 안 할래요
 
 # pt: Agora: {nome_atual}
 # tr: 현재: {nome_atual}
@@ -9876,10 +9948,6 @@ t-d8316440 = 페이지에 표시된 키와 시크릿을 여기에 붙여넣으�
 # pt: Conectado como {a0}{fila}
 # tr: {a0}(으)로 연결됨{fila}
 t-e5fecfb6 = { $a0 }(으)로 연결됨{ $fila }
-
-# pt: Conectar
-# tr: 연결
-t-b3212762 = 연결
 
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: “Application ID”를 복사해 여기에 붙여넣으세요. 이 컴퓨터에서 Discord가 열려 있어야 해요.
@@ -13253,13 +13321,13 @@ t-5a216c13 = 열기
 # tr: Spotify에서 가져오지 못했어요: {e}
 t-762b1e47 = Spotify에서 가져오지 못했어요: { $e }
 
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: 이 파일은 알아볼 수 없어요. Exportify의 .zip이나 .csv, 또는 Spotify가 보내 준 .zip이면 괜찮아요.
+t-f0d4c503 = 이 파일은 알아볼 수 없어요. Exportify의 .zip이나 .csv, 또는 Spotify가 보내 준 .zip이면 괜찮아요.
+
 # pt: Pronto: o que você marcou já está aqui.
 # tr: 완료: 체크한 항목이 이미 여기에 있어요.
 t-0e1d78cf = 완료: 체크한 항목이 이미 여기에 있어요.
-
-# pt: não reconheci este arquivo
-# tr: 이 파일을 인식하지 못했어요
-t-bdf5b9bc = 이 파일을 인식하지 못했어요
 
 # pt: o arquivo é grande demais
 # tr: 파일이 너무 커요

@@ -139,7 +139,7 @@ impl SpotifyUi {
 
 /// Os erros do motor que esta tela mostra traduzidos.
 const _: [&str; 2] = [
-    tr_chave!("não reconheci este arquivo"),
+    tr_chave!("Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda."),
     tr_chave!("o arquivo é grande demais"),
 ];
 
@@ -389,6 +389,9 @@ impl Casca {
             AcaoSpotify::Exportify => cx.open_url(spotify::EXPORTIFY),
             AcaoSpotify::DadosDaConta => cx.open_url(spotify::DADOS_DA_CONTA),
             AcaoSpotify::Escolher => {
+                if std::mem::replace(&mut self.escolhendo, true) {
+                    return;
+                }
                 let rx = cx.prompt_for_paths(PathPromptOptions {
                     files: true,
                     directories: false,
@@ -396,10 +399,14 @@ impl Casca {
                     prompt: Some(tr!("Abrir").into()),
                 });
                 cx.spawn(async move |this, cx| {
-                    let Ok(Ok(Some(v))) = rx.await else { return };
-                    let Some(a) = v.first() else { return };
+                    let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
-                        me.spotify_ler(a, cx);
+                        me.escolhendo = false;
+                        if let Ok(Ok(Some(v))) = r
+                            && let Some(a) = v.first()
+                        {
+                            me.spotify_ler(a, cx);
+                        }
                         cx.notify();
                     });
                 })
