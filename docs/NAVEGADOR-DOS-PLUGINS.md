@@ -155,7 +155,7 @@ O app lê a saída do plugin linha a linha: não deixe o navegador escrever nela
 Use um perfil descartável, para não tocar na coleção nem nas configurações de verdade:
 
 ```powershell
-audiophile_desktop.exe --portatil C:\Temp\perfil-teste --abrir plugins
+audiophile_desktop.exe --portatil (pwsh -File tools/dev/perfil.ps1 -Nome plugins) --abrir plugins
 ```
 
 1. Navegador dos plugins › **Escolher arquivo…**: o `.zip`, ou o `browser.json` de uma pasta. Confira nome e versão.

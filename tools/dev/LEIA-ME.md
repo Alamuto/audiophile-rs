@@ -5,6 +5,7 @@ segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
 
 | Arquivo | Para quê |
 |---|---|
+| `perfil.ps1`, `limpar-testes.ps1` | Perfil de teste em `testes\perfis\AAAA-MM-DD-assunto` e limpeza do que ficou velho. Lugar padrão e regras: [`docs/TESTES.md`](../../docs/TESTES.md). |
 | `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--portatil','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). |
 | `captura_pid.ps1` | Igual, numa janela já aberta (por PID). |
 | `clicar.ps1` | Abre o app e executa passos (clique, tecla, captura). Cliques sintéticos às vezes não chegam ao GPUI: na dúvida, conferência interativa fica com o usuário. |

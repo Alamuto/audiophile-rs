@@ -4,6 +4,8 @@ O app de verdade (build de depuração), em perfis descartáveis (`--portatil`),
 que compartilha música (`cargo run -p slsk-client --example palco`), cliques por mensagem na janela e a tela conferida
 por captura. Nada passou pelo servidor real, pela biblioteca real nem pela conta de ninguém.
 
+Perfis e capturas de teste ficam em `testes\` (ver `docs/TESTES.md`).
+
 Gravidade: **alta** = a pessoa para ou corre risco; **média** = confunde ou engana; **baixa** = acabamento.
 "Como": **tela** = rodado no app; **teste** = provado por teste automático; **código** = só lido no código.
 
