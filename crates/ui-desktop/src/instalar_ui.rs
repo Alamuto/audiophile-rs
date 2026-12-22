@@ -399,6 +399,9 @@ impl Casca {
     }
 
     fn passar_para(&mut self, exe: &Path, cx: &mut Context<Self>) {
+        if crate::sistema::bancada_bloqueia(&format!("passar para {}", exe.display())) {
+            return;
+        }
         let mut args = vec![
             "--instalar".to_string(),
             "--esperar".into(),

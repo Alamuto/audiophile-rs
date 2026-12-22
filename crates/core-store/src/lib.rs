@@ -334,7 +334,38 @@ impl Banco {
         }
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
-        Self::preparar(conn)
+        let b = Self::preparar(conn)?;
+        #[cfg(feature = "bancada")]
+        let b = {
+            let mut b = b;
+            b.disco_da_bancada()?;
+            b
+        };
+        Ok(b)
+    }
+
+    /// A bancada de testes (docs/BANCADA.md) simula o disco: `AUDIOPHILE_BANCADA_DISCO=lento` deixa cada
+    /// consulta mais lenta, `cheio` não deixa o banco crescer mais (o SQLite responde como num disco cheio).
+    /// Sem a variável (o normal), não faz nada.
+    #[cfg(feature = "bancada")]
+    fn disco_da_bancada(&mut self) -> Res<()> {
+        match std::env::var("AUDIOPHILE_BANCADA_DISCO").as_deref() {
+            Ok("lento") => {
+                let _ = self.conn.progress_handler(
+                    400,
+                    Some(|| {
+                        std::thread::sleep(Duration::from_micros(150));
+                        false
+                    }),
+                );
+            }
+            Ok("cheio") => {
+                let n: i64 = self.conn.pragma_query_value(None, "page_count", |r| r.get(0))?;
+                self.conn.pragma_update(None, "max_page_count", n + 4)?;
+            }
+            _ => {}
+        }
+        Ok(())
     }
 
     /// Banco temporário, para testes.

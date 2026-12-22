@@ -2902,12 +2902,18 @@ impl Casca {
             let vv = *v;
             let l2 = lista.clone();
             let baixando: Rc<HashMap<String, EstadoTransf>> = {
-                let u = &self.slsk.usuarios[self.slsk.usuario_sel].nome;
+                // a aba do usuário pode ter fechado entre um quadro e outro (achado da bancada)
+                let u = self
+                    .slsk
+                    .usuarios
+                    .get(self.slsk.usuario_sel)
+                    .map(|x| x.nome.as_str())
+                    .unwrap_or_default();
                 Rc::new(
                     self.slsk
                         .downloads
                         .values()
-                        .filter(|t| &t.usuario == u)
+                        .filter(|t| t.usuario == u)
                         .map(|t| (t.caminho.clone(), t.estado.clone()))
                         .collect(),
                 )

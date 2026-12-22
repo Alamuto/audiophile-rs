@@ -2005,6 +2005,9 @@ impl Casca {
 
 /// Abre uma pasta no gerenciador de arquivos.
 pub fn abrir_no_sistema(p: &std::path::Path) {
+    if crate::sistema::bancada_bloqueia(&format!("abrir pasta {}", p.display())) {
+        return;
+    }
     #[cfg(windows)]
     let r = std::process::Command::new("explorer").arg(p).spawn();
     #[cfg(target_os = "macos")]

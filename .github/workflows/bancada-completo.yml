@@ -1,0 +1,32 @@
+name: bancada-completo
+# O modo completo da bancada (docs/BANCADA.md), só à mão: antes de versões. Até os limites da máquina do GitHub
+# (4 núcleos); na máquina de casa ele roda bem mais rápido (`python -X utf8 tools/dev/bancada.py completo`).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_PROFILE_DEV_DEBUG: 0
+
+jobs:
+  completo:
+    runs-on: windows-latest
+    timeout-minutes: 300
+    env:
+      AUDIOPHILE_TESTES: ${{ github.workspace }}\..\testes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bancada
+          save-if: false
+      - run: python -X utf8 tools/dev/bancada.py completo --perfil-cargo dev --juntos 4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bancada-completo
+          path: ${{ github.workspace }}\..\testes\relatorios
+          if-no-files-found: ignore

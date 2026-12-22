@@ -2120,3 +2120,13 @@ mod testes_selo {
         let _ = std::fs::remove_dir_all(&dir);
     }
 }
+
+/// A bancada de testes (docs/BANCADA.md) ligada: nada sai do processo (Explorer, outro programa, instalador).
+/// Anota o que seria feito e diz para não fazer. Sempre falso sem a feature `bancada`.
+pub fn bancada_bloqueia(o_que: &str) -> bool {
+    if gpui_kit::bancada::ligada() {
+        gpui_kit::bancada::bloquear(o_que.to_string());
+        return true;
+    }
+    false
+}

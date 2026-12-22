@@ -8,7 +8,8 @@ repositório, nunca em commit). Em outra máquina, defina `AUDIOPHILE_TESTES` co
 | Perfis de teste (`--portatil` / `--dados`), um por teste, `AAAA-MM-DD-assunto` | `testes\perfis\` |
 | Capturas de tela | `testes\capturas\` |
 | Cópias de áudio para teste (nunca mover/alterar `D:\music`) | `testes\amostras\` |
-| Temporários | `testes\tmp\` |
+| Temporários | `testes\tmp\` (a bancada usa `testes\tmp\bancada\`) |
+| Relatórios da bancada (JSON + HTML) | `testes\relatorios\` |
 | Programas dos testes de código (`cargo test`) | `target\testes` (já fixo; não mude) |
 
 ## Comandos
@@ -18,7 +19,19 @@ python -X utf8 tools/dev/testes.py                          # testes de código,
 pwsh -File tools/dev/perfil.ps1 -Nome assunto [-Limpo]      # cria e imprime testes\perfis\AAAA-MM-DD-assunto
 pwsh -File tools/dev/limpar-testes.ps1 [-Dias 7] [-Simular] # apaga perfis, tmp e capturas antigos (amostras só com -Tudo)
 pwsh -File tools/dev/firewall-testes.ps1                    # libera target\testes no firewall (uma vez)
+pwsh -File tools/dev/antes-de-enviar.ps1                    # ANTES DE CADA ENVIO (abaixo)
+python -X utf8 tools/dev/bancada.py rapido|completo         # a bancada da interface (docs/BANCADA.md)
+python -X utf8 tools/dev/bancada.py app / canal arvore      # o app inteiro (build próprio com a feature bancada)
+python -X utf8 tools/dev/sem-bancada-no-pacote.py            # prova que a bancada não vai aos pacotes publicados
 ```
+
+## Antes de cada envio ao GitHub (regra do usuário)
+
+Toda sessão roda `pwsh -File tools/dev/antes-de-enviar.ps1` antes de cada `git push`, e só envia se ele terminar
+com "Tudo certo". Ele roda, nesta ordem, e para no primeiro que falhar: `cargo fmt --check`, `cargo clippy` (com
+a feature da bancada), os testes de código dos pacotes afetados desde `origin/main` (e dos que dependem deles;
+`-Tudo` roda todos) e o modo rápido da bancada (~1 min). Envio só de texto: `-SemBancada`. A CI roda o mesmo modo
+rápido num job à parte; o modo completo fica no workflow manual `bancada-completo`, antes de versões.
 
 `perfil.ps1` recusa caminho fora de `testes\` e os dados reais (`%APPDATA%\Audiophile`, `%LOCALAPPDATA%\Audiophile`,
 a coleção). Exemplo: `audiophile_desktop.exe --portatil (pwsh -File tools/dev/perfil.ps1 -Nome plugins)`.
@@ -38,7 +51,8 @@ a coleção). Exemplo: `audiophile_desktop.exe --portatil (pwsh -File tools/dev/
 
 > Teste só em `C:\Users\Alamuto\Documents\projeto audiofilo\testes\` (leia `docs/TESTES.md` do audiophile-rs):
 > perfis por `tools/dev/perfil.ps1 -Nome assunto`, capturas em `capturas\`, áudio de teste em `amostras\`, testes de
-> código por `python -X utf8 tools/dev/testes.py`. Desktop só com `--portatil` e CLI só com `--dados` nessas pastas,
+> código por `python -X utf8 tools/dev/testes.py`; antes de cada `git push`, `pwsh -File tools/dev/antes-de-enviar.ps1`
+> (para no que falhar); a interface se vê e se aciona pelo nome com `tools/dev/bancada.py` (docs/BANCADA.md). Desktop só com `--portatil` e CLI só com `--dados` nessas pastas,
 > nunca o perfil/banco/config real; `D:\music` só leitura; não feche o app do usuário; emulador só `r11_teste`;
 > sem login nem download real no Soulseek; capturas da biblioteca real fora de commit; nunca toque em `regras.toml`
 > nem `bloqueio.toml`.

@@ -17,3 +17,4 @@ Windows, e o miniplayer sem moldura não arrastava. Posta `WM_SYSCOMMAND` com `S
 
 E `WM_MOUSEACTIVATE` (`src/events.rs`): o original sempre ativa a janela clicada. Uma janela com
 `WS_EX_NOACTIVATE` (a gaveta do miniplayer) recebe o clique sem vir para a frente da capa.
+- `sistema_de_texto()` (`src/gpui_windows.rs`): o DirectWrite público, para a bancada rodar a interface sem janela com medidas de texto reais.

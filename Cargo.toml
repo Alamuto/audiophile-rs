@@ -52,6 +52,11 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 debug = false
 
+# A bancada de testes (docs/BANCADA.md) compila à parte (target\bancada): a feature `bancada` muda o GPUI, e no
+# mesmo perfil do `cargo build` normal um recompilaria o outro a cada troca.
+[profile.bancada]
+inherits = "dev"
+
 # Os testes geram, convertem e analisam áudio de verdade: otimiza
 # as bibliotecas de áudio e o nosso código de áudio; o resto continua compilando rápido.
 [profile.dev.package.core-audio]
@@ -150,3 +155,6 @@ debug = false
 # (vendor/gpui-pre-windows/ZOOM.md diz o que mudou; o resto é o original, Apache-2.0).
 [patch.crates-io]
 gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
+# A bancada de testes (docs/BANCADA.md): cópia do gpui-pre que grava o que cada quadro pintou
+# (vendor/gpui-pre/BANCADA.md diz o que mudou; o resto é o original, Apache-2.0).
+gpui-pre = { path = "vendor/gpui-pre" }

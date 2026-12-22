@@ -843,6 +843,9 @@ pub fn casar(consulta: &str, alvo: &str) -> Option<usize> {
 
 /// Abre o gerenciador de arquivos com o arquivo selecionado.
 pub(crate) fn mostrar_na_pasta(caminho: &str) {
+    if crate::sistema::bancada_bloqueia(&format!("mostrar na pasta {caminho}")) {
+        return;
+    }
     // O Explorer só entende `/select,"C:\a b\c.flac"`: o `arg` normal põe as aspas em volta de tudo
     // (`"/select,C:\a b\c.flac"`) e ele abre a pasta Documentos. Barras normais também o confundem.
     #[cfg(windows)]
@@ -2308,8 +2311,9 @@ impl Casca {
 
     /// Abre o menu de contexto de uma faixa da coleção no ponto (x, y) da janela.
     pub fn menu_da_faixa(&mut self, fi: usize, ids: Vec<i64>, x: f32, y: f32) {
-        let Some(c) = &self.colecao else { return };
-        let f = &c.faixas[fi];
+        let Some(f) = self.colecao.as_ref().and_then(|c| c.faixas.get(fi)) else {
+            return;
+        };
         let artista = f.artistas.first().cloned();
         let ids = if ids.is_empty() { vec![f.id] } else { ids };
         self.menu = Some(MenuCtx {

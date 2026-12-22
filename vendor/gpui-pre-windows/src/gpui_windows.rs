@@ -59,4 +59,10 @@ pub(crate) use wrapper::*;
 
 pub use platform::WindowsPlatform;
 
+/// Bancada de testes do Audiophile: o sistema de texto do Windows (DirectWrite), para rodar a interface sem
+/// janela com as medidas de texto de verdade.
+pub fn sistema_de_texto() -> anyhow::Result<std::sync::Arc<dyn gpui::PlatformTextSystem>> {
+    Ok(std::sync::Arc::new(DirectWriteTextSystem::new()?))
+}
+
 pub(crate) use windows::Win32::Foundation::HWND;

@@ -595,6 +595,9 @@ impl Casca {
     /// Os perfis moram no `audiophile` (linha de comando); o app roda o executável que vem junto e avisa no
     /// fim. Uma unidade desconectada é pulada por ele, sem erro.
     fn rodar_perfil(&mut self, nome: String, cx: &mut Context<Self>) {
+        if crate::sistema::bancada_bloqueia(&format!("rodar o perfil {nome}")) {
+            return;
+        }
         if !self.esteira.perfis_rodando.insert(nome.clone()) {
             return;
         }

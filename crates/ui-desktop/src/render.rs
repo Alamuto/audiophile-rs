@@ -39,7 +39,7 @@ mod lateral;
 mod mini;
 mod nomes;
 mod paginas;
-mod playlists;
+pub(crate) mod playlists;
 mod plugins;
 mod rolagem;
 mod topo;

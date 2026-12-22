@@ -6,6 +6,10 @@ license.workspace = true
 rust-version.workspace = true
 description = "Idiomas do Audiófilo (R7.12): catálogos Fluent com chaves geradas do texto em português"
 
+[features]
+# a bancada de testes (docs/BANCADA.md): o pseudo-idioma longo; nunca nos pacotes publicados
+bancada = []
+
 [dependencies]
 fluent-bundle = "0.16"
 unic-langid = "0.9"

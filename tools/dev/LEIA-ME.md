@@ -5,6 +5,9 @@ segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
 
 | Arquivo | Para quê |
 |---|---|
+| `antes-de-enviar.ps1` | **Antes de cada envio ao GitHub**: fmt, clippy, testes afetados e o modo rápido da bancada; para no que falhar. |
+| `bancada.py` | A bancada da interface ([`docs/BANCADA.md`](../../docs/BANCADA.md)): árvore e ações por nome, sem janela ou no app de verdade pelo canal; varredura e aleatório em muitos cenários; relatório em `testes\relatorios`. Substitui `clicar.ps1` e as capturas por coordenada. Só existe no build com a feature `bancada`. |
+| `sem-bancada-no-pacote.py` | Prova que a bancada não vai ao zip do PC nem ao APK (features dos builds, scripts de pacote e, com `--exe`, o binário). Roda no `antes-de-enviar` e no CI. |
 | `perfil.ps1`, `limpar-testes.ps1` | Perfil de teste em `testes\perfis\AAAA-MM-DD-assunto` e limpeza do que ficou velho. Lugar padrão e regras: [`docs/TESTES.md`](../../docs/TESTES.md). |
 | `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--portatil','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). |
 | `captura_pid.ps1` | Igual, numa janela já aberta (por PID). |

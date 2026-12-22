@@ -20,6 +20,7 @@
 //!   audiophile-desktop --mini-trocar       idem, e troca o formato 2 s depois
 //!   audiophile-desktop --demo              roteiro automático; imprime a medida dos quadros e fecha
 //!   audiophile-desktop --estresse          o mesmo roteiro em volta sem fim, trocando de faixa e buscando
+//!   audiophile-desktop --portatil P --bancada  liga o canal de controle da bancada (só no build com a feature `bancada`, docs/BANCADA.md)
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -30,6 +31,9 @@ mod abas;
 mod aparelhos_ui;
 mod app;
 mod assets;
+// a bancada de testes (docs/BANCADA.md): só num build próprio, nunca nos pacotes publicados
+#[cfg(feature = "bancada")]
+mod bancada;
 mod barra_ui;
 mod biblioteca_ui;
 mod buscar_ui;
@@ -94,6 +98,11 @@ fn tem(nome: &str) -> bool {
 }
 
 fn main() {
+    // a bancada de testes sem janela (docs/BANCADA.md): só no programa compilado com a feature `bancada`
+    #[cfg(feature = "bancada")]
+    if let Some(p) = arg("--bancada-sem-janela") {
+        std::process::exit(bancada::sem_janela::rodar(&p));
+    }
     // R11: a volta a uma cópia do banco, pedida por um app que está saindo. Não abre nada além daquele arquivo
     if let Some(b) = arg("--so-voltar") {
         for _ in 0..60 {
@@ -111,6 +120,21 @@ fn main() {
         .map(|d| engine::Locais::em(std::path::Path::new(&d)))
         .unwrap_or_else(engine::Locais::padrao);
     let portatil = arg("--portatil").is_some();
+    // o canal de controle da bancada: só num perfil de teste (`--portatil`), nunca no real
+    let canal = tem("--bancada");
+    if canal {
+        let recusa = match arg("--portatil") {
+            None => Some("--bancada só funciona com --portatil PASTA".to_string()),
+            #[cfg(feature = "bancada")]
+            Some(p) => bancada::canal::recusa(std::path::Path::new(&p)),
+            #[cfg(not(feature = "bancada"))]
+            Some(_) => Some("este programa foi compilado sem a bancada (cargo build --features bancada)".to_string()),
+        };
+        if let Some(r) = recusa {
+            eprintln!("{r}");
+            std::process::exit(2);
+        }
+    }
     sistema::PORTATIL.store(portatil, std::sync::atomic::Ordering::Relaxed);
     if let Some(p) = arg("--portatil") {
         let _ = sistema::PASTA_PORTATIL.set(std::path::PathBuf::from(p));
@@ -384,9 +408,24 @@ fn main() {
                 });
                 cx.new(|_| ilhas::Janela { casca: view, vis, prog })
             });
-            if let Err(e) = aberto {
-                eprintln!("não consegui abrir a janela: {e}");
-                cx.quit();
+            match aberto {
+                Err(e) => {
+                    eprintln!("não consegui abrir a janela: {e}");
+                    cx.quit();
+                }
+                #[cfg(feature = "bancada")]
+                Ok((h, j)) if canal => {
+                    let casca = j.read(cx).casca.downgrade();
+                    let perfil = sistema::PASTA_PORTATIL.get().cloned().unwrap_or_default();
+                    match bancada::canal::ligar(&perfil, h, casca, cx) {
+                        Ok(a) => eprintln!("bancada: canal em {}", a.display()),
+                        Err(e) => {
+                            eprintln!("bancada: {e}");
+                            cx.quit();
+                        }
+                    }
+                }
+                Ok(_) => {}
             }
             cx.activate(true);
         });

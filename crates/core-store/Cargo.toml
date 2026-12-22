@@ -9,6 +9,10 @@ rust-version.workspace = true
 [lints]
 workspace = true
 
+[features]
+# a bancada de testes (docs/BANCADA.md): o disco lento ou cheio simulado; nunca nos pacotes publicados
+bancada = ["rusqlite/hooks"]
+
 [dependencies]
 rusqlite = { version = "0.43", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }

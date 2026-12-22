@@ -167,9 +167,72 @@ pub fn atual() -> &'static str {
     ESTADO.read().unwrap_or_else(|p| p.into_inner()).codigo
 }
 
+static LONGO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Bancada de testes: o pseudo-idioma longo. Cada frase sai uns 40% maior, com letras acentuadas e entre
+/// `⟦` e `⟧`, para a varredura achar o texto que não cabe (sem o `⟧` no fim, o texto foi cortado).
+#[cfg(feature = "bancada")]
+pub fn pseudo_longo(sim: bool) {
+    LONGO.store(sim, std::sync::atomic::Ordering::Relaxed);
+    ESTADO.write().unwrap_or_else(|p| p.into_inner()).cache.clear();
+}
+
+/// Se o pseudo-idioma longo está ligado (sempre falso sem a feature `bancada`).
+fn longo() -> bool {
+    cfg!(feature = "bancada") && LONGO.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// O texto no pseudo-idioma longo (veja [`pseudo_longo`]).
+pub fn alongar(s: &str) -> String {
+    let mut o = String::with_capacity(s.len() * 2 + 8);
+    o.push('⟦');
+    let mut letras = 0usize;
+    let mut chave = 0usize;
+    for c in s.chars() {
+        // as variáveis `{x}` ficam como estão
+        match c {
+            '{' => chave += 1,
+            '}' => chave = chave.saturating_sub(1),
+            _ => {}
+        }
+        if chave == 0 && c.is_alphabetic() {
+            letras += 1;
+        }
+        o.push(if chave > 0 {
+            c
+        } else {
+            match c {
+                'a' => 'á',
+                'e' => 'ê',
+                'i' => 'ï',
+                'o' => 'ö',
+                'u' => 'ü',
+                'A' => 'Å',
+                'E' => 'É',
+                'O' => 'Ø',
+                c => c,
+            }
+        });
+    }
+    for i in 0..letras * 2 / 5 {
+        o.push(if i % 2 == 0 { 'x' } else { 'w' });
+    }
+    o.push('⟧');
+    o
+}
+
 /// Uma frase sem variáveis.
 pub fn tr(pt: &'static str) -> &'static str {
     let k = chave_u32(pt);
+    if longo() {
+        let mut e = ESTADO.write().unwrap_or_else(|p| p.into_inner());
+        if let Some(s) = e.cache.get(&k) {
+            return s;
+        }
+        let feito: &'static str = Box::leak(alongar(pt).into_boxed_str());
+        e.cache.insert(k, feito);
+        return feito;
+    }
     {
         let e = ESTADO.read().unwrap_or_else(|p| p.into_inner());
         if e.bundle.is_none() {
@@ -187,6 +250,9 @@ pub fn tr(pt: &'static str) -> &'static str {
 
 /// Uma frase vinda de fora do código (o celular): o mesmo que `tr`, mas devolve `String`.
 pub fn traduzir(pt: &str) -> String {
+    if longo() {
+        return alongar(pt);
+    }
     let e = ESTADO.read().unwrap_or_else(|p| p.into_inner());
     match formatar(&e, chave_u32(pt), None) {
         // sem argumentos o Fluent escreve `{$x}`: volta ao `{x}` do português
@@ -207,7 +273,7 @@ pub fn trf(pt: &str, args: &[(&str, &dyn std::fmt::Display)]) -> String {
         return s;
     }
     // sem tradução: o próprio português, com as variáveis no lugar
-    let mut s = pt.to_owned();
+    let mut s = if longo() { alongar(pt) } else { pt.to_owned() };
     for (n, v) in args {
         s = s.replace(&format!("{{{n}}}"), &v.to_string());
     }

@@ -1,6 +1,8 @@
 """Roda a suíte inteira com os programas de teste ao mesmo tempo (o `cargo test` roda um de cada vez).
 
-    python -X utf8 tools/dev/testes.py [--juntos N] [--filtro NOME] [argumentos do cargo, como -p engine]
+    python -X utf8 tools/dev/testes.py [--juntos N] [--filtro NOME] [--afetados BASE] [argumentos do cargo, como -p engine]
+
+`--afetados BASE` testa só os pacotes que mudaram desde BASE (um commit, `origin/main`) e os que dependem deles.
 
 No Windows, cada programa roda de `target/testes`, sempre com o mesmo nome: no lugar em que o cargo os deixa o
 caminho muda a cada compilação, e o firewall pergunta de novo. `tools/dev/firewall-testes.ps1` libera essa pasta.
@@ -64,6 +66,37 @@ def sozinhos_mudaram(base):
     return False, "nenhum crate deles (nem dependência local) mudou"
 
 
+def afetados(base):
+    """Os pacotes que um envio desde `base` pode quebrar: os que mudaram e os que dependem deles.
+    None quando é para testar tudo (mudou algo global ou não deu para calcular)."""
+    d = subprocess.run(["git", "diff", "--name-only", base], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8")
+    s = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8")
+    m = subprocess.run(["cargo", "metadata", "--format-version", "1", "--no-deps"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8")
+    if d.returncode or m.returncode:
+        return None
+    arquivos = [a.strip() for a in (d.stdout + s.stdout).splitlines() if a.strip()]
+    if any(a.startswith(GLOBAIS) for a in arquivos):
+        return None
+    raiz = os.path.normcase(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    pacotes = json.loads(m.stdout)["packages"]
+    pasta_de = {x["name"]: os.path.relpath(os.path.normcase(os.path.dirname(x["manifest_path"])), raiz).replace("\\", "/") + "/" for x in pacotes}
+    mudaram = {n for n, pref in pasta_de.items() if any(a.lower().startswith(pref.lower()) for a in arquivos)}
+    nome_de = {os.path.normcase(os.path.dirname(x["manifest_path"])): x["name"] for x in pacotes}
+    quem_usa = {}
+    for x in pacotes:
+        for dep in x["dependencies"]:
+            alvo = dep.get("path") and nome_de.get(os.path.normcase(os.path.normpath(dep["path"])))
+            if alvo:
+                quem_usa.setdefault(alvo, set()).add(x["name"])
+    fila, visto = list(mudaram), set(mudaram)
+    while fila:
+        for u in quem_usa.get(fila.pop(), ()):
+            if u not in visto:
+                visto.add(u)
+                fila.append(u)
+    return sorted(visto)
+
+
 FILTRO = []
 
 
@@ -123,6 +156,23 @@ def main():
         i = args.index("--so-se-mudou")
         desde = args[i + 1]
         del args[i : i + 2]
+    if "--afetados" in args:
+        i = args.index("--afetados")
+        base = args[i + 1]
+        del args[i : i + 2]
+        so = afetados(base)
+        if so is not None:
+            so = [p for p in so if p != "gpui-nowplaying"]
+            if not so:
+                print(f"nenhum pacote mudou desde {base}: sem testes de código")
+                sys.exit(0)
+            print("testes afetados: " + ", ".join(so))
+            args = [a for a in args if a not in ("--workspace",)]
+            args = [x for p in so for x in ("-p", p)] + [a for a in args if not a.startswith("--exclude")]
+            # o --exclude vinha com o nome logo depois
+            args = [a for i, a in enumerate(args) if not (i and args[i - 1] == "--exclude")]
+        else:
+            print("testes afetados: todos")
     extra = args or ["--workspace"]
     t0 = time.time()
     progs = compilar(extra)

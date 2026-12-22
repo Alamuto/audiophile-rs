@@ -804,10 +804,16 @@ fn agrupar(faixas: &[Faixa], nomes: impl Fn(&Faixa) -> Vec<String>) -> Vec<Artis
             if gr.faixas.last() != Some(&i) {
                 gr.faixas.push(i);
             }
-            if !gr.albuns.contains(&f.album_idx) {
+            // a faixa seguinte quase sempre é do mesmo álbum; as repetidas saem no fim (o `contains` a cada
+            // faixa era quadrático: 500 mil faixas levavam minutos, achado da bancada)
+            if gr.albuns.last() != Some(&f.album_idx) {
                 gr.albuns.push(f.album_idx);
             }
         }
+    }
+    for g in &mut grupos {
+        let mut vistos = std::collections::HashSet::with_capacity(g.albuns.len());
+        g.albuns.retain(|a| vistos.insert(*a));
     }
     grupos.sort_by(|a, b| {
         a.nome

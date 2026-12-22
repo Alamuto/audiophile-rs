@@ -435,7 +435,8 @@ impl Casca {
                 let a = self
                     .colecao
                     .as_ref()
-                    .map(|c| c.albuns[0].artista.clone())
+                    .and_then(|c| c.albuns.first())
+                    .map(|a| a.artista.clone())
                     .unwrap_or_default();
                 AlvoEsteira::Artista(a)
             };
@@ -3598,3 +3599,80 @@ impl Casca {
         d.child(rodape)
     }
 }
+
+/// Tudo o que `abrir_para_captura_agora` sabe abrir. A bancada (docs/BANCADA.md) varre esta lista: um
+/// diálogo ou menu novo entra nela aqui, junto do seu caso em `abrir_para_captura_agora`.
+#[cfg_attr(not(feature = "bancada"), allow(dead_code))]
+pub(crate) const CAPTURAS: &[&str] = &[
+    "inicio_editar",
+    "inicio_albuns",
+    "guia",
+    "guia_dialogo",
+    "boas_vindas0",
+    "boas_vindas1",
+    "boas_vindas2",
+    "boas_vindas3",
+    "boas_vindas4",
+    "apagar",
+    "aparelhos",
+    "escolha",
+    "artista_foto",
+    "cfg_atalho",
+    "cfg_item",
+    "chegou",
+    "consertar",
+    "esquecidas",
+    "faixas_sel",
+    "faltam",
+    "faltando",
+    "lastfm",
+    "listenbrainz",
+    "discord",
+    "lastfm_espera",
+    "mais",
+    "menu",
+    "menu_artista",
+    "menu_playlist",
+    "nome",
+    "nova_regras",
+    "nunca",
+    "regras",
+    "servicos",
+    "soulseek_conta",
+    "soulseek_criar",
+    "soulseek_entrar",
+    "soulseek_parado",
+    "soulseek_rede",
+    "abas",
+    "atualizar",
+    "atualizar_baixar",
+    "barra_mais",
+    "comunidade_aviso",
+    "comunidade_nota",
+    "config_aparelhos",
+    "config_esteira",
+    "config_esteira_fim",
+    "fila_blocos",
+    "letra_flut",
+    "menu_dormir",
+    "menu_esteira",
+    "menu_esteira_art",
+    "menu_faixa",
+    "menu_idioma",
+    "menu_nova",
+    "migracao_simular",
+    "migracao_simular_meio",
+    "nomes",
+    "pl_dinamica",
+    "pl_filtro",
+    "plano_downloads",
+    "plano_marcado",
+    "radio",
+    "repetidas",
+    "repetidas_ficar",
+    "soulseek_filtros",
+    "soulseek_novo",
+    "trocar_foto",
+    "soulseek",
+    "soulseek_downloads",
+];

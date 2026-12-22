@@ -1,0 +1,156 @@
+# A bancada de testes da interface
+
+O agente vê e aciona tudo no app pelo nome, sem coordenadas de tela, e roda varreduras e sequências aleatórias
+em dezenas de configurações de computador ao mesmo tempo. Comandos em `tools/dev/bancada.py` (o topo do arquivo
+lista todos); regras de onde testar em [TESTES.md](TESTES.md).
+
+```powershell
+python -X utf8 tools/dev/bancada.py rapido      # ~50 s: todo envio (já incluso em antes-de-enviar.ps1)
+python -X utf8 tools/dev/bancada.py completo    # ~40 min, até os limites: antes de versões
+python -X utf8 tools/dev/bancada.py galeria     # ~5 min: o app de verdade, uma captura de cada caso em 5 configurações
+python -X utf8 tools/dev/bancada.py varrer --cenario padrao --filtro "tela:nova"   # só a parte nova
+python -X utf8 tools/dev/bancada.py limpar      # apaga tudo o que a bancada guarda em testes\tmp\bancada
+python -X utf8 tools/dev/bancada.py app         # o app de verdade num perfil de teste, com o canal ligado
+python -X utf8 tools/dev/bancada.py canal arvore
+python -X utf8 tools/dev/bancada.py canal clicar topo_config
+python -X utf8 tools/dev/bancada.py canal captura config
+```
+
+## O que foi escolhido, e por quê
+
+O que havia de pesquisa (o GPUI desta cópia, o jeito do Zed, AccessKit, Playwright, proptest):
+
+- **GPUI já traz** `TestAppContext`/`HeadlessAppContext`: plataforma de teste, executor determinístico
+  (`TestDispatcher`, semente), relógio simulado (`advance_clock`) e entrada simulada. O `HeadlessAppContext`
+  aceita o sistema de texto real (DirectWrite), então as medidas de texto são as do app. O que falta nele é
+  *ver* a tela: `debug_bounds` só acha elementos marcados um a um com `debug_selector`.
+- **AccessKit** (o GPUI tem): só entram na árvore os elementos com `.role()` e id; o app não marca quase nada
+  (1 `role` em ~70 mil linhas). Marcar tudo seria um trabalho enorme e ainda deixaria o texto de fora.
+- **Playwright** é a referência de testes de interface: localizadores por papel e texto, ações que passam pelo
+  caminho real da entrada, espera pelo estado em vez de sono. **proptest**/fuzz: sequências aleatórias
+  reproduzíveis por semente.
+
+A escolha, em camadas:
+
+1. **Gravador de quadro dentro do GPUI** (`vendor/gpui-pre`, ~250 linhas, `vendor/gpui-pre/BANCADA.md`). Com a
+   bancada ligada, cada quadro guarda cada elemento com id ou área de mouse (caminho de ids, área, parte
+   visível depois dos recortes, se aceita clique, clique direito, arrasto, rolagem, foco, e os papéis e
+   estados de acessibilidade quando há) e cada linha de texto pintada (área, parte visível, se o GPUI a
+   encurtou). Não pede nada às telas: tudo que existe aparece, inclusive o que a acessibilidade não vê.
+   Desligado, custa uma leitura de `AtomicBool` por elemento.
+2. **Árvore e localizadores no estilo Playwright** (`crates/ui-desktop/src/bancada/mod.rs`). Cada elemento
+   tem nome interno estável (o caminho de ids sem as partes que mudam), papel, texto, estado, área e ações.
+   Acha-se por nome (ou o fim dele), por texto ou por `#N`. As ações viram eventos de entrada de verdade
+   (mouse, rolagem, teclas, digitação pelo IME) entregues por `Window::dispatch_event`, a mesma porta do
+   Windows: um clique num botão coberto por um diálogo cai no diálogo, como para o usuário.
+3. **Sem janela, determinístico** (`bancada/sem_janela.rs`, feature `bancada`): a interface inteira no
+   `HeadlessAppContext` com DirectWrite. Nenhum sono nem relógio real para esperar: os quadros são pedidos à
+   mão e o relógio anda 16 ms por quadro (e `relogio_s`, 60 s por padrão, em passos de 10 s no "relógio acelerado").
+4. **Canal de controle do app de verdade** (`bancada/canal.rs`): `--portatil PERFIL --bancada`. Mesma
+   árvore e ações, mais o estado interno e a captura da janela pelo próprio app (PrintWindow).
+5. **Mundo falso e cenários** (`bancada/mundo.rs` e a lista em `bancada.py`): cada cenário é uma combinação
+   das dimensões; o modo completo cobre os pares, não o produto inteiro (o produto daria milhares).
+6. **Processos em paralelo** (um por cenário e fatia), relatório JSON + HTML, cada caso ruim com o comando
+   que o repete.
+
+Por que isto é o estado da arte *para este app*: junta o executor determinístico do próprio GPUI (o que o
+Zed usa) com localizadores e ações reais no estilo Playwright, sobre uma árvore que vem do quadro pintado, não
+de marcações manuais; é o único jeito de ver 100% da tela num GPUI que quase não expõe acessibilidade.
+
+O que ficou de fora, de propósito: **snapshots de imagem** sem janela (o GPUI de teste no Windows não tem
+renderizador sem tela; a árvore cobre o que um diff de imagem pegaria em layout e texto, e a captura real
+vem pelo canal). **Encolher** a sequência aleatória que falhou (o proptest faz): o relatório dá semente e
+número do passo, e o modo `aleatorio --passos N` repete até ali.
+
+## As dimensões
+
+| Dimensão | Como |
+|---|---|
+| Janela e escala | `largura`, `altura`, `escala` 1,0 a 2,5 (a janela de teste do GPUI muda o fator de escala) |
+| Tema, idioma | `tema` escuro/claro/preto; `idioma` qualquer catálogo ou `longo`: o pseudo-idioma (`i18n::pseudo_longo`), cada frase ~40% maior, acentuada e entre `⟦ ⟧` |
+| Tamanho do texto, movimento | `texto` (0,85 a 1,4), `reduzido` |
+| Núcleos | `nucleos`: a afinidade do processo (SetProcessAffinityMask) |
+| Memória | `memoria_mb`: limite do processo por um Job Object do Windows (a alocação falha como de verdade) |
+| Disco | `disco` lento (cada consulta ao SQLite demora mais) ou cheio (`max_page_count`: o SQLite responde como num disco cheio). Variável `AUDIOPHILE_BANCADA_DISCO`, lida só por `core-store` |
+| Rede | Nenhum HTTP sai do PC: `HTTP(S)_PROXY` apontam para 127.0.0.1. `rede` cortada (porta fechada; as buscas na internet ficam desligadas, como no padrão), lenta (o proxy falso segura 2 s) ou perda (metade cai no meio com lixo TLS); nas duas as buscas ligam. No executor de teste uma tarefa de fundo roda na linha principal, então esperas de verdade dentro dela (as tentativas do MusicBrainz) seguram a interface: as demoras são encurtadas e o prazo de travamento sobe para 240 s. Rede entre aparelhos desligada |
+| Soulseek | `soulseek_falso`: o servidor falso de `slsk-net` em 127.0.0.1 com uma conta; nunca a rede real |
+| Biblioteca | 0 a 500 mil faixas geradas no banco (sem áudio), com tags vazias e ilegíveis, nomes de 50 palavras, Unicode combinante, CJK, emoji, escrita da direita, espaços invisíveis, anos 0 e 9999, durações de 0 e 2 dias, capas 1×1, 4000×8 e PNG corrompido. Cache por tamanho e semente em `testes\tmp\bancada\bibliotecas` |
+| Relógio | 16 ms por quadro; `relogio_s` (60 s) depois de cada caso, em passos de 10 s; no aleatório, saltos de 1 s a `relogio_s`. Saltos grandes custam caro: o relógio falso dispara cada temporizador periódico uma vez por intervalo (o de 1 s do app roda ~1800 vezes em meia hora) |
+
+Plugins, navegador e celular falsos não estão nos cenários: o app só fala com eles por rede ou processo, e
+os testes de código deles (`engine/plugins`, `sync`) já usam servidores falsos. O canal cobre o app inteiro.
+
+## O que cada caso mede
+
+Tempo de cada quadro (p50, p95, máximo), memória (em uso e privada), pânicos (com a pilha), travamentos
+(60 s sem quadro), avisos e erros do `tracing`, **texto cortado** (o recorte comeu parte da largura sem
+reticências), **texto fora da janela**, **elemento fora da janela** (passou da borda sem estar numa rolagem),
+textos encurtados com reticências (contados, não são erro) e elementos cobertos.
+
+A varredura passa por todas as telas, todas as seções das configurações e cada diálogo, menu e estado que o
+app sabe abrir sozinho (as chaves de `--abrir`). Com `--explorar N`, em cada caso clica em N elementos
+espalhados, um de cada vez, voltando ao estado do caso. O aleatório escolhe cliques, rolagens, arrastos,
+digitação (com Unicode e texto hostil) e teclas de atalho pela semente.
+
+## Fora dos pacotes publicados
+
+Decisão do usuário (2026-12-21): a bancada é nossa. Vai ao código aberto (`audiophile-rs`), nunca aos pacotes
+do `audiophile-releases` (zip do PC e APK). Tudo dela fica atrás da feature `bancada` do Cargo, desligada por
+padrão: o módulo `bancada` do app (canal e varredura), a gravação dos quadros no `vendor/gpui-pre`
+(`ligada()` é uma constante falsa sem ela), o disco simulado do `core-store` e o pseudo-idioma do `i18n`. O
+`empacotar.ps1` e o APK de release não a ligam. `tools/dev/sem-bancada-no-pacote.py` prova isso em segundos
+(as features dos builds do PC e do celular, os scripts de pacote e, com `--exe`, o próprio binário). Ele roda no
+`antes-de-enviar` e no CI. Para usar o canal no app inteiro, o agente usa um build próprio com a feature
+(`bancada.py app` compila e abre o perfil `bancada`), nunca o pacote publicado. Sem a feature, `--bancada` é
+recusado.
+
+## Onde mexer quando o app cresce
+
+- Tela nova (`Tela::TODAS`) e seção nova da configuração entram sozinhas na varredura e na galeria.
+- Diálogo ou menu novo: uma chave em `CAPTURAS` (render/playlists.rs), junto do seu caso em
+  `abrir_para_captura_agora`. A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
+- Cenário novo: uma linha `cen(...)` em `tools/dev/bancada.py`. Dimensão nova do mundo falso: um campo em
+  `Cenario` (`bancada/mundo.rs`) e o que ele faz em `preparar`/`iniciar`.
+- O código: `bancada/mod.rs` (árvore, nomes, problemas, ações), `canal.rs` (o app de verdade), `mundo.rs`
+  (cenários e bibliotecas sintéticas), `sem_janela.rs` (o app sem janela e o vigia), `modos.rs` (varrer,
+  aleatório, roteiro), `maquina.rs` (núcleos, memória, pilha) e `falsos.rs` (proxy e Soulseek falsos).
+
+## A galeria
+
+`bancada.py galeria` abre o app de verdade (build com a feature) em cinco configurações, três de cada vez, com a
+janela fora da área visível da tela (`--visivel` para ver), e passa por cada caso pelo canal (`ir`), gravando a
+captura, a árvore e os problemas de cada quadro. Sai em `testes\relatorios\galeria-*` (`index.html`, as capturas
+lado a lado por caso e configuração; ~280 MB). É o material para revisar a experiência: um agente de UX/UI
+olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` e `--filtro`.
+
+## O canal de controle
+
+`--bancada` só funciona junto de `--portatil`, recusa os perfis reais e não existe na configuração (só na
+linha de comando). Escuta só em 127.0.0.1, porta livre; a senha (24 bytes do gerador do sistema) é nova a
+cada abertura e fica em `PERFIL\bancada.json` com a porta. Uma linha JSON por pedido:
+`arvore`, `acao`, `esperar` (até um texto aparecer, com prazo), `estado` (tela, menus, fila, esteira,
+Soulseek, configuração), `captura` (PNG em `PERFIL\capturas`), `casos` (a lista da varredura), `ir` (abre um
+caso como a varredura: `tela:…`, `abrir:…`), `janela` (posição e tamanho), `sair`. `bancada.py app` monta um perfil de
+teste com biblioteca gerada, abre o app e espera o canal; `bancada.py canal ...` fala com ele.
+
+## Limites conhecidos
+
+- Sem janela, o executor de teste roda o trabalho de fundo na linha principal (é o que o torna repetível).
+  Trabalho pesado de fundo (montar 100–500 mil faixas com disco lento, gerar o pacote de diagnóstico, simular a
+  migração) aparece como "travou" sem ser travamento no app de verdade: confira a pilha (`preso em`) antes de
+  tratar como defeito. Os da primeira rodada completa (2026-12-22) eram todos desse tipo.
+- Áudio de verdade, celular, plugins e navegador falsos, downloads completos do Soulseek, a bandeja e a segunda
+  janela (mini) não estão nos cenários. Com a bancada ligada nada sai do processo (Explorer, links, outros
+  programas, instalador): fica anotado em `bloqueados` no relatório.
+
+## Achados e correções da primeira rodada (2026-12-22)
+
+- Pânicos: índice em `menu_da_faixa` e no menu da esteira com a coleção vazia, e em `slsk.rs` com a aba do
+  usuário fechada entre dois quadros. Corrigidos.
+- Desempenho: `agrupar` (core-library) fazia um `contains` por faixa na lista de álbuns do artista, quadrático
+  com bibliotecas grandes (500 mil faixas levavam minutos). Agora é linear.
+- A janela de teste do GPUI derrubava o teste nos botões da barra de título (`unimplemented!`); a varredura
+  completa abria dezenas de janelas do Explorer (agora bloqueado).
+- Texto: o marcador do campo do chat da sala ("Mensagem para a sala (/me…") não cabe e é cortado; mudar o texto
+  muda a chave em ~40 catálogos, então ficou registrado. Com o pseudo-idioma longo, vários rótulos estouram
+  (lateral "Arraste para cá para fixar", subtítulos do Início, campos de busca): a lista sai no relatório.

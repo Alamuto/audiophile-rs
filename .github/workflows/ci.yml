@@ -50,11 +50,35 @@ jobs:
         run: cargo fmt --all --check
       - if: matrix.tarefa == 'clippy'
         run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
+      # o código da bancada (docs/BANCADA.md) só compila com a feature: confere à parte, no Windows
+      - if: matrix.tarefa == 'clippy' && runner.os == 'Windows'
+        run: cargo clippy -p ui-desktop --features bancada -- -D warnings
       - if: matrix.tarefa == 'test'
         run: python -X utf8 tools/dev/testes.py --juntos 4 --workspace --exclude gpui-nowplaying --so-se-mudou "${{ github.event.before || github.event.pull_request.base.sha }}"
       - name: Receptor de feedback
         if: matrix.tarefa == 'test' && runner.os == 'Linux'
         run: node --test tools/receptor-feedback/teste.mjs
+  # A bancada de testes da interface, modo rápido (docs/BANCADA.md): todas as telas e diálogos em 4 cenários e
+  # uma sequência aleatória, sem janela. Em paralelo aos outros jobs, com o cache dela
+  bancada:
+    runs-on: windows-latest
+    env:
+      AUDIOPHILE_TESTES: ${{ github.workspace }}\..\testes
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: bancada
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # a bancada nunca vai aos pacotes publicados (zip do PC e APK): só o código aberto a tem
+      - run: python -X utf8 tools/dev/sem-bancada-no-pacote.py
+      - run: python -X utf8 tools/dev/bancada.py rapido --perfil-cargo dev --juntos 4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bancada-rapido
+          path: ${{ github.workspace }}\..\testes\relatorios
+          if-no-files-found: ignore
   android:
     # o núcleo para o celular (arm64 e x86_64) com o NDK que já vem na imagem do GitHub
     runs-on: ubuntu-latest
