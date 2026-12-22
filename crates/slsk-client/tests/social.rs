@@ -278,6 +278,9 @@ async fn privadas_confirmadas_guardadas_e_ignoradas() {
         |e| matches!(e, Evento::Privada { usuario, .. } if usuario == "davi"),
     )
     .await;
+    // o eco acima é local: uma ida e volta pelo servidor garante que ele já guardou a mensagem antes de davi entrar
+    social(&ana, S::ListarSalas);
+    esperar(&ana, |e| matches!(e, Evento::Salas { .. })).await;
     let pasta_davi = pasta_temp("davi");
     let davi = slsk_client::Cliente::iniciar(config(&fs, "davi", &pasta_davi), pasta_davi.clone()).unwrap();
     davi.pedir(Pedido::Conectar { senha: "senha".into() });
