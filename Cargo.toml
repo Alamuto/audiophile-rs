@@ -44,6 +44,21 @@ codegen-units = 1
 # R7.11/R7.12: sem `strip`: no Windows não muda nada (os símbolos ficam no .pdb) e no celular apaga os
 # metadados que o UniFFI lê para gerar o Kotlin
 
+# 5.M2: o núcleo do celular (libaudiophile_nucleo.so) é metade do APK. Otimização de tamanho só nele:
+# `cargo ndk ... build -p mobile-ffi --profile release-celular --lib`. Sem `panic = "abort"`: o motor usa
+# `catch_unwind`. Medido em 2026-12-22 (arm64, sem símbolos): release 50,2 MB; "s" 46,7 MB; "s" com cifra e hash
+# em 3 (este) 47,7 MB; "z" 45,9 MB; LTO inteiro não muda nada (50,2 MB com opt-level 3).
+[profile.release-celular]
+inherits = "release"
+opt-level = "s"
+# cifra e hash do sync (QUIC, blake3) na velocidade inteira
+[profile.release-celular.package.ring]
+opt-level = 3
+[profile.release-celular.package.blake3]
+opt-level = 3
+[profile.release-celular.package.aws-lc-sys]
+opt-level = 3
+
 # R7.11: o cache de compilação passava de 140 GB em target/debug. Depuração só com as linhas (o
 # suficiente para backtraces), e nenhuma informação de depuração nas dependências.
 [profile.dev]

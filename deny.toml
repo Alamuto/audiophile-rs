@@ -1,0 +1,73 @@
+# Política das dependências (cargo deny, https://embarkstudios.github.io/cargo-deny/).
+# O CI roda `cargo deny check` em todo envio (.github/workflows/ci.yml, job `dependencias`).
+# Para conferir aqui: `cargo deny check` (instale com `cargo install cargo-deny --locked`).
+# Revise as exceções abaixo a cada versão: cada uma diz por que está aqui.
+
+[graph]
+# os alvos que publicamos (PC e celular) e o CI no Linux
+targets = [
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-linux-android",
+    "x86_64-linux-android",
+]
+all-features = true
+
+[advisories]
+# avisos de segurança (RUSTSEC) reprovam; "sem manutenção" só os que vêm direto de nós
+unmaintained = "workspace"
+unsound = "all"
+yanked = "deny"
+ignore = [
+    # heapless 0.8 (9 avisos "unsound") vem só do flacenc 0.5.1, a versão mais nova. O codificador FLAC usa as
+    # estruturas sem concorrência; reavaliar quando sair um flacenc com heapless 0.9.
+    { id = "RUSTSEC-2026-0574", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0575", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0576", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0577", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0578", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0579", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0580", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0581", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    { id = "RUSTSEC-2026-0582", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+]
+
+[licenses]
+# compatíveis com a GPL-3.0-or-later do projeto. GPL-2.0-only e LGPL-2.1 só aparecem como alternativa
+# ("MIT OR Apache-2.0 OR ..."), e o cargo deny escolhe a permitida. Uma dependência GPL-3.0-or-later também é
+# compatível: acrescente a licença aqui quando ela aparecer (licença fora do uso dá aviso).
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+# os crates do workspace não vão ao crates.io
+ignore = true
+
+[bans]
+# duplicatas vêm quase todas de terceiros (GPUI, iroh, uniffi): avisam, não reprovam
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+# só o crates.io; os remendos do GPUI são caminhos locais (vendor/), que não contam como fonte
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

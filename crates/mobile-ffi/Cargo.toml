@@ -2,6 +2,7 @@
 name = "mobile-ffi"
 description = "O que o app Android enxerga do núcleo (UniFFI)."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
@@ -36,7 +37,7 @@ thiserror = "2"
 iroh = "1.6"
 tokio = { version = "1", features = ["rt-multi-thread", "time", "sync"] }
 blake3 = "1"
-serde_json = "1"
+serde_json = "1.0.157"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "registry"] }
 

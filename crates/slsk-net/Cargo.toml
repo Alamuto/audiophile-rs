@@ -2,6 +2,7 @@
 name = "slsk-net"
 description = "Conexões Soulseek, rede distribuída, transferências e mapeamento de porta."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true

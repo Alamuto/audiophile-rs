@@ -2,6 +2,7 @@
 name = "slsk-client"
 description = "Buscas, filas, compartilhamento, chat e amigos: a API do Soulseek para o motor."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
@@ -21,7 +22,7 @@ tracing = "0.1"
 fastrand = "2"
 lofty = "0.25"
 jiff = "1"
-serde_json = "1"
+serde_json = "1.0.157"
 
 [dev-dependencies]
 toml = "1.2"

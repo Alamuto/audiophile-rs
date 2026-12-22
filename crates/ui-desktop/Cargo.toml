@@ -2,6 +2,7 @@
 name = "ui-desktop"
 description = "Audiophile para computador: interface GPUI."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
@@ -36,7 +37,7 @@ core-meta = { path = "../core-meta" }
 core-pipeline = { path = "../core-pipeline" }
 image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 toml = "1.2"
 thiserror = "2"
 async-channel = "2"

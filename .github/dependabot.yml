@@ -1,0 +1,21 @@
+# S7: o Android não tem checagem de dependências como o `cargo deny` do Rust (ci.yml, job `dependencias`).
+# O Dependabot abre um pedido por mês com as versões novas do Gradle e das Actions. O Cargo fica de fora: o GPUI
+# fixa versões exatas e o `cargo deny` já reprova quando sai um aviso de segurança.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      android:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      actions:
+        patterns: ["*"]

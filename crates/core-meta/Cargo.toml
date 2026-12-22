@@ -2,6 +2,7 @@
 name = "core-meta"
 description = "MusicBrainz, AcoustID, letras, scrobbling e Discord."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
@@ -14,8 +15,7 @@ core-model = { path = "../core-model" }
 i18n = { path = "../i18n" }
 lofty = "0.25"
 md-5 = "0.10"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 thiserror = "2"
 tracing = "0.1"
 ureq = { version = "3", features = ["json"] }

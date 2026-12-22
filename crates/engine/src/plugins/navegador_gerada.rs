@@ -98,7 +98,16 @@ pub(super) fn montar(pasta: &Path, id: String, nome: String, programa: &str) -> 
     let caminho = pasta.join(programa);
     let soma: String = {
         let mut h = Sha256::new();
-        std::io::copy(&mut std::fs::File::open(&caminho)?, &mut h)?;
+        // o sha2 0.11 não implementa `io::Write`: lê em blocos
+        let mut arq = std::fs::File::open(&caminho)?;
+        let mut buf = vec![0u8; 64 * 1024];
+        loop {
+            let n = std::io::Read::read(&mut arq, &mut buf)?;
+            if n == 0 {
+                break;
+            }
+            h.update(&buf[..n]);
+        }
         h.finalize().iter().map(|b| format!("{b:02x}")).collect()
     };
     let versao = versao_da_pasta(pasta, programa)

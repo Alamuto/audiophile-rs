@@ -2,6 +2,7 @@
 name = "feedback"
 description = "Relatos anônimos: a trilha de passos, a limpeza do que é pessoal, a fila e o envio (PC e celular)."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
@@ -11,7 +12,7 @@ workspace = true
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+serde_json = "1.0.157"
 jiff = "1"
 thiserror = "2"
 tracing = "0.1"

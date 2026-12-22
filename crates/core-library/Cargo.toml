@@ -2,6 +2,7 @@
 name = "core-library"
 description = "Varredura, tags, capas, gêneros e organização da biblioteca."
 version.workspace = true
+publish = false
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
@@ -14,9 +15,9 @@ i18n = { path = "../i18n" }
 core-model = { path = "../core-model" }
 core-store = { path = "../core-store" }
 lofty = "0.25"
-sha2 = "0.10"
+sha2 = "0.11"
 serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1", features = ["preserve_order"] }  # a ordem do mapa de gêneros importa, como no Python
+serde_json = { version = "1.0.157", features = ["preserve_order"] }  # a ordem do mapa de gêneros importa, como no Python
 blake3 = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
 walkdir = "2"

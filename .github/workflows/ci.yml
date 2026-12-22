@@ -4,6 +4,8 @@ on:
     # texto puro não muda o que é testado
     paths-ignore: ["**.md", "docs/**", "tools/dev/**/*.ps1", "tools/dev/LEIA-ME.md", ".claude/**"]
   pull_request:
+  # à mão (Actions › ci › Run workflow): tudo, inclusive a bancada
+  workflow_dispatch:
 
 # um envio novo no mesmo branch cancela o anterior, que já não interessa
 concurrency:
@@ -33,8 +35,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # o histórico deixa ver o que mudou desde o envio anterior
-          fetch-depth: 0
+          # o histórico deixa ver o que mudou desde o envio anterior (só o `test` usa)
+          fetch-depth: ${{ matrix.tarefa == 'test' && 0 || 1 }}
       - name: Linux libs
         if: runner.os == 'Linux'
         # a imagem do GitHub traz a fonte da Microsoft, que às vezes recusa (403) e derruba o update
@@ -46,10 +48,11 @@ jobs:
         with:
           key: ${{ matrix.tarefa }}
           save-if: ${{ github.ref == 'refs/heads/main' }}
-      - if: matrix.tarefa == 'clippy'
+      # o formato e o loopback não dependem do sistema: só no Linux
+      - if: matrix.tarefa == 'clippy' && runner.os == 'Linux'
         run: cargo fmt --all --check
       # testes, exemplos e bancada só escutam no loopback (docs/TESTES.md, "Só loopback")
-      - if: matrix.tarefa == 'clippy'
+      - if: matrix.tarefa == 'clippy' && runner.os == 'Linux'
         run: python -X utf8 tools/dev/so-loopback.py
       - if: matrix.tarefa == 'clippy'
         run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
@@ -61,29 +64,83 @@ jobs:
       - name: Receptor de feedback
         if: matrix.tarefa == 'test' && runner.os == 'Linux'
         run: node --test tools/receptor-feedback/teste.mjs
+  # S7 / 1.D1–1.D4: avisos de segurança (RUSTSEC), licenças, fontes e versões yanked (deny.toml)
+  dependencias:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # binários prontos: sem compilar as ferramentas a cada envio
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny,cargo-audit
+      - run: cargo deny --locked check
+      - run: cargo audit
   # A bancada de testes da interface, modo rápido (docs/BANCADA.md): todas as telas e diálogos em 4 cenários e
   # uma sequência aleatória, sem janela. Em paralelo aos outros jobs, com o cache dela
   bancada:
     runs-on: windows-latest
+    permissions:
+      contents: read
+      # para achar o último CI que passou (gh run list)
+      actions: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # K1: só roda se algo que chega à interface mudou desde o último CI que passou neste ramo (o envio cancelado
+      # pelo seguinte não conta como base). Na dúvida, roda.
+      - id: mudou
+        name: A interface mudou?
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          BASE_PR: ${{ github.event.pull_request.base.sha }}
+        run: |
+          base="$BASE_PR"
+          if [ -z "$base" ]; then
+            base=$(gh run list -R "$GITHUB_REPOSITORY" -w ci.yml -b "$GITHUB_REF_NAME" -s success -L 1 --json headSha -q '.[0].headSha' 2>/dev/null || true)
+          fi
+          rodar=sim; motivo="sem base para comparar"
+          if [ "$EVENTO" = workflow_dispatch ]; then
+            motivo="pedido à mão"
+          elif [ -n "$base" ] && arquivos=$(git diff --name-only "$base" HEAD 2>/dev/null); then
+            rodar=nao; motivo="nada que chega à interface mudou desde ${base:0:7}"
+            while IFS= read -r a; do
+              [ -z "$a" ] && continue
+              case "$a" in
+                tools/dev/bancada*.py|tools/dev/sem-bancada-no-pacote.py) rodar=sim; motivo="mudou $a"; break ;;
+                android/*|crates/mobile-ffi/*|tools/android/*|tools/receptor-feedback/*|tools/dev/*|proofs/*|crates/*/tests/*) ;;
+                docs/*|*.md|deny.toml|.github/dependabot.yml|.github/workflows/macos.yml|.github/workflows/bancada-completo.yml) ;;
+                *) rodar=sim; motivo="mudou $a"; break ;;
+              esac
+            done <<< "$arquivos"
+          fi
+          echo "bancada: $rodar ($motivo)"
+          echo "rodar=$rodar" >> "$GITHUB_OUTPUT"
       # perfis, bibliotecas e relatórios na pasta temporária do runner (o contexto runner só vale nos passos)
-      - run: echo "AUDIOPHILE_TESTES=$env:RUNNER_TEMP\testes" >> $env:GITHUB_ENV
-      - uses: Swatinem/rust-cache@v2
+      - if: steps.mudou.outputs.rodar == 'sim'
+        run: echo "AUDIOPHILE_TESTES=$env:RUNNER_TEMP\testes" >> $env:GITHUB_ENV
+      - if: steps.mudou.outputs.rodar == 'sim'
+        uses: Swatinem/rust-cache@v2
         with:
           key: bancada
           save-if: ${{ github.ref == 'refs/heads/main' }}
       # a bancada nunca vai aos pacotes publicados (zip do PC e APK): só o código aberto a tem
-      - run: python -X utf8 tools/dev/sem-bancada-no-pacote.py
-      - run: python -X utf8 tools/dev/bancada.py rapido --perfil-cargo dev --juntos 4
-      - if: always()
+      - if: steps.mudou.outputs.rodar == 'sim'
+        run: python -X utf8 tools/dev/sem-bancada-no-pacote.py
+      - if: steps.mudou.outputs.rodar == 'sim'
+        run: python -X utf8 tools/dev/bancada.py rapido --perfil-cargo dev --juntos 4
+      - if: always() && steps.mudou.outputs.rodar == 'sim'
         uses: actions/upload-artifact@v4
         with:
           name: bancada-rapido
           path: ${{ runner.temp }}\testes\relatorios
           if-no-files-found: ignore
   android:
-    # o núcleo para o celular (arm64 e x86_64) com o NDK que já vem na imagem do GitHub
+    # o núcleo para o celular com o NDK que já vem na imagem do GitHub, e o APK de depuração (3·7.1): um erro no
+    # Kotlin ou na ligação UniFFI aparece aqui, não na hora de publicar. K2: perfil dev, sem o LTO do release
+    # (o release é do script de publicação, tools/android/dentro.sh)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -93,5 +150,22 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       # o binário fica no cache; só instala quando não veio de lá
       - run: command -v cargo-ndk || cargo install cargo-ndk --locked --version 4.1.2
-      # o cargo-ndk acha o NDK pelo ANDROID_NDK_ROOT que o runner já define
-      - run: cargo ndk --platform 26 -t arm64-v8a -t x86_64 build -p mobile-ffi --release --lib
+      # o cargo-ndk acha o NDK pelo ANDROID_NDK_ROOT que o runner já define. arm64 (o dos celulares) só confere;
+      # x86_64 compila a biblioteca que o APK de depuração leva
+      - run: cargo ndk --platform 26 -t arm64-v8a check -p mobile-ffi --lib
+      - run: cargo ndk --platform 26 -t x86_64 -o android/app/src/main/jniLibs build -p mobile-ffi --lib
+      - name: Kotlin do UniFFI
+        run: |
+          cargo run -q -p mobile-ffi --features bindgen --bin uniffi-bindgen -- generate \
+            --library target/x86_64-linux-android/debug/libaudiophile_nucleo.so \
+            --language kotlin --no-format --out-dir android/app/src/main/java
+          rm -f android/app/src/main/jniLibs/*/libiroh*.so
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - working-directory: android
+        run: ./gradlew --no-daemon --console=plain assembleDebug
