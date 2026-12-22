@@ -3096,6 +3096,10 @@ impl Casca {
                     .map(|(e, (t, s))| Self::embrulhar(e, t, s))
                     .collect(),
             },
+            Bloco {
+                titulo: tr!("Letras"),
+                linhas: vec![self.linha_letras_massa(v, cx)],
+            },
         ]
     }
 

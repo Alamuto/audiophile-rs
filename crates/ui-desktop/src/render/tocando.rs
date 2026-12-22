@@ -1606,6 +1606,11 @@ impl Casca {
                     None => m.titulo.clone(),
                 };
                 extras.push(item("share-2", tr!("Compartilhar").into(), Acao::Copiar(texto)));
+                extras.push(item(
+                    "text-search",
+                    tr!("Procurar uma letra melhor").into(),
+                    Acao::LetraMelhor(c.clone()),
+                ));
                 extras.push((
                     "text-quote",
                     tr!("Procurar a letra de novo").into(),
@@ -1679,6 +1684,28 @@ impl Casca {
             }
             // o que é só do computador, num grupo à parte
             if !m.posicoes.is_empty() {
+                let trocas: Vec<i64> = m
+                    .caminho
+                    .as_ref()
+                    .map(|c| {
+                        self.listas
+                            .trocas
+                            .iter()
+                            .filter(|t| t.para == *c)
+                            .map(|t| t.id)
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                if !trocas.is_empty() {
+                    itens.push((
+                        "undo-2",
+                        tr!("Desfazer a troca").into(),
+                        Acao::Lista(AcaoLista::DesfazerTrocas(trocas)),
+                        true,
+                        true,
+                        false,
+                    ));
+                }
                 itens.push((
                     "circle-minus",
                     tr!("Tirar desta playlist").into(),

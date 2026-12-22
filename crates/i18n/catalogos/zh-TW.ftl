@@ -420,10 +420,6 @@ t-d098505c = 已配對。現在請在電腦上允許這支手機。
 # tr: 與電腦配對後即可點播音樂
 t-c800217d = 與電腦配對後即可點播音樂
 
-# pt: Tocando
-# tr: 播放中
-t-d16db10b = 播放中
-
 # pt: O PC está montando a lista…
 # tr: 電腦正在建立清單…
 t-49ad99a7 = 電腦正在建立清單…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = 請檢查拼寫或更換篩選條件。
 # pt: Curtidas
 # tr: 喜歡
 t-ab5d87da = 喜歡
-
-# pt: Deixar como está
-# tr: 維持現狀
-t-8ee8c0da = 維持現狀
 
 # pt: Descartar
 # tr: 放棄
@@ -6553,6 +6545,10 @@ t-d9fa09fb = 已移到 { $onde }
 # tr: 沒有可播放的內容：播放清單是空的。
 t-c99a7c12 = 沒有可播放的內容：播放清單是空的。
 
+# pt: Nenhuma faixa para substituir
+# tr: 沒有可替換的曲目
+t-44977a3e = 沒有可替換的曲目
+
 # pt: Nome trocado
 # tr: 名稱已變更
 t-19ffb6ea = 名稱已變更
@@ -6589,9 +6585,17 @@ t-6cce1902 = 無法儲存備份：{ $e }
 # tr: 無法刪除：{e}
 t-7e82dac3 = 無法刪除：{ $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: 無法復原：{e}
+t-8660cf8b = 無法復原：{ $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: 無法合併播放清單：{e}
 t-d8b561d4 = 無法合併播放清單：{ $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: 無法搜尋替代曲目：{e}
+t-12df6b66 = 無法搜尋替代曲目：{ $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: 上限必須大於零。
@@ -6641,6 +6645,14 @@ t-02fe62f7 = 移除
 # tr: 要移除找不到的 {a0} 嗎？
 t-90839286 = 要移除找不到的 { $a0 } 嗎？
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: 已復原替換：曲目又變回未找到的那一首
+t-14dee109 = 已復原替換：曲目又變回未找到的那一首
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: 智慧播放清單依規則選擇曲目，沒有可替換的項目。
+t-0b4f7c64 = 智慧播放清單依規則選擇曲目，沒有可替換的項目。
+
 # pt: a raiz
 # tr: 根目錄
 t-54b7717e = 根目錄
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } 在「{ $nome }」{ $extra }
 # tr: 已從播放清單移除 {a0}
 t-16b26f47 = 已從播放清單移除 { $a0 }
 
+# pt: {a0} para escolher
+# tr: {a0} 可供選擇
+t-b7799225 = { $a0 } 可供選擇
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: 已移除 {a0} 個重複項，每組保留最早的一個
 t-a9a76f23 = 已移除 { $a0 } 個重複項，每組保留最早的一個
+
+# pt: {a0} sem par
+# tr: {a0} 無配對
+t-7caef5be = { $a0 } 無配對
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} 已以收藏庫中的副本替換
+t-2c965b5b = { $a0 } 已以收藏庫中的副本替換
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} 項替換已復原
+t-af668d46 = { $a0 } 項替換已復原
 
 # pt: “{a0}” importada: {a1}
 # tr: 已匯入「{a0}」：{a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = 只有這些內容會離開你的電腦，別無其他。它們會�
 # tr: 只是個小細節
 t-f2edd7de = 只是個小細節
 
+# pt: 1 estrela ou mais
+# tr: 1 顆星或以上
+t-7e90384c = 1 顆星或以上
+
+# pt: Alta resolução
+# tr: 高解析度
+t-ec50cb86 = 高解析度
+
+# pt: Com perdas
+# tr: 有損
+t-83be8e63 = 有損
+
+# pt: Limpar filtros
+# tr: 清除篩選
+t-8d4b6457 = 清除篩選
+
+# pt: Qualquer nota
+# tr: 任意評分
+t-25d6a591 = 任意評分
+
+# pt: Qualquer qualidade
+# tr: 任意音質
+t-33b2b191 = 任意音質
+
+# pt: Todos os artistas
+# tr: 所有演出者
+t-1d7ad44f = 所有演出者
+
+# pt: Todos os gêneros
+# tr: 所有類型
+t-a44f96a7 = 所有類型
+
+# pt: Todos os álbuns
+# tr: 所有專輯
+t-d28470ae = 所有專輯
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} 顆星或以上
+t-6b21e2df = { $a0 } 顆星或以上
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: 這個網路之所以存在，是因為人們在分享，而很多人只允許同樣在分享的人下載。
 t-66b92f86 = 這個網路之所以存在，是因為人們在分享，而很多人只允許同樣在分享的人下載。
@@ -10749,6 +10817,10 @@ t-12e9fe14 = 釘選到媒體庫
 # tr: 曲風 · {a0}
 t-eebede2f = 曲風 · { $a0 }
 
+# pt: Ir para o Início
+# tr: 前往首頁
+t-9ebc844d = 前往首頁
+
 # pt: Lista inteligente
 # tr: 智慧清單
 t-56ed3f34 = 智慧清單
@@ -10773,9 +10845,81 @@ t-26eb1f8b = 播放清單
 # tr: 你的媒體庫
 t-8810413c = 你的媒體庫
 
+# pt: Sua biblioteca: ir para o Início
+# tr: 你的音樂庫：前往首頁
+t-5e567330 = 你的音樂庫：前往首頁
+
+# pt: Tocando
+# tr: 播放中
+t-d16db10b = 播放中
+
 # pt: Álbum · {a0}
 # tr: 專輯 · {a0}
 t-99707263 = 專輯 · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: 已取消。{r}
+t-fc7363d1 = 已取消。{ $r }
+
+# pt: Cancelando…
+# tr: 正在取消…
+t-9461bb6f = 正在取消…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: 請開啟網路歌詞或安裝歌詞外掛
+t-1c643108 = 請開啟網路歌詞或安裝歌詞外掛
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: 在 LRCLIB 上（請先安裝歌詞外掛以便在其中搜尋）
+t-9d9fb240 = 在 LRCLIB 上（請先安裝歌詞外掛以便在其中搜尋）
+
+# pt: Parou sem internet ({e}). {r}
+# tr: 無網路，已停止（{e}）。{r}
+t-2b43257c = 無網路，已停止（{ $e }）。{ $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: 先歌詞外掛，再 LRCLIB
+t-0038ad16 = 先歌詞外掛，再 LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: 正在搜尋 {a1} 中的第 {a0} 項 · {a2}
+t-758a7528 = 正在搜尋 { $a1 } 中的第 { $a0 } 項 · { $a2 }
+
+# pt: Procurar letras
+# tr: 搜尋歌詞
+t-35d86796 = 搜尋歌詞
+
+# pt: Só as que faltam
+# tr: 僅缺少的
+t-75104d08 = 僅缺少的
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: 僅歌詞外掛（LRCLIB 搜尋已關閉）
+t-cde97170 = 僅歌詞外掛（LRCLIB 搜尋已關閉）
+
+# pt: Todas sem sincronizada
+# tr: 全部無同步歌詞
+t-ae3e1272 = 全部無同步歌詞
+
+# pt: {a0} já tinham
+# tr: {a0} 已有歌詞
+t-bae2a1eb = { $a0 } 已有歌詞
+
+# pt: {a0} sem letra melhor
+# tr: {a0} 沒有更好的歌詞
+t-54920820 = { $a0 } 沒有更好的歌詞
+
+# pt: {a0} sem tempos
+# tr: {a0} 無時間軸
+t-c58e5307 = { $a0 } 無時間軸
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} 首新的同步歌詞
+t-5a56b9c9 = { $a0 } 首新的同步歌詞
+
+# pt: Última procura: {r}
+# tr: 上次搜尋：{r}
+t-011551c3 = 上次搜尋：{ $r }
 
 # pt: Formato barra
 # tr: 列版面
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 顆星（再點一次即可取消）
 # tr: 1 個未找到 · 解決
 t-f0c896dd = 1 個未找到 · 解決
 
+# pt: 1 substituta para escolher
+# tr: 1 個可選替代曲目
+t-310e7ed3 = 1 個可選替代曲目
+
+# pt: 1 substituta · desfazer
+# tr: 1 個替代 · 復原
+t-2ea1f7af = 1 個替代 · 復原
+
 # pt: 4 faixas
 # tr: 4 首曲目
 t-303330a5 = 4 首曲目
@@ -11033,6 +11185,14 @@ t-e904a454 = 長度
 # tr: 遞減
 t-41c2e990 = 遞減
 
+# pt: Deixar como está
+# tr: 維持現狀
+t-8ee8c0da = 維持現狀
+
+# pt: Desfazer todas as trocas
+# tr: 復原所有替換
+t-c11e5b24 = 復原所有替換
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = 編輯規則
 # tr: 編輯規則…
 t-2b2e618a = 編輯規則…
 
+# pt: Escolha as substitutas
+# tr: 選擇替代曲目
+t-f7ae4de3 = 選擇替代曲目
+
 # pt: Escolha uma playlist à esquerda.
 # tr: 請從左側選擇一個播放清單。
 t-de603032 = 請從左側選擇一個播放清單。
@@ -11076,6 +11240,14 @@ t-fb75d413 = 匯出 { $a0 }
 # pt: Faixas que casam com
 # tr: 符合條件的曲目
 t-b3271972 = 符合條件的曲目
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: 消失後又以同一首歌的另一個副本回來的曲目
+t-2782fe10 = 消失後又以同一首歌的另一個副本回來的曲目
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: 同一首歌可能有多個副本。請選擇要接替它的那一個；不會複製或修改任何檔案，每次替換都可以復原。
+t-57b41dd6 = 同一首歌可能有多個副本。請選擇要接替它的那一個；不會複製或修改任何檔案，每次替換都可以復原。
 
 # pt: Importar playlist…
 # tr: 匯入播放清單…
@@ -11112,6 +11284,10 @@ t-2483f684 = 智慧清單範本
 # pt: Mais de um minuto
 # tr: 超過一分鐘
 t-c05f1c5a = 超過一分鐘
+
+# pt: Manter as trocas
+# tr: 保留替換
+t-38f05512 = 保留替換
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: 手動建立一個，讓智慧清單依規則自動生成，或帶入你已有的 M3U8、XSPF、CSV、JSON 或文字檔。
@@ -11177,6 +11353,18 @@ t-a55a6d49 = 「請求」會交給處理管線：它會搜尋、下載，並一�
 # tr: 動態播放清單
 t-2d5a9c23 = 動態播放清單
 
+# pt: Procurando substitutas…
+# tr: 正在搜尋替代曲目…
+t-7a521d23 = 正在搜尋替代曲目…
+
+# pt: Procurar substituta
+# tr: 尋找替代曲目
+t-e07463af = 尋找替代曲目
+
+# pt: Procurar substitutas para todas
+# tr: 為全部尋找替代曲目
+t-92911095 = 為全部尋找替代曲目
+
 # pt: Renomear…
 # tr: 重新命名…
 t-ed7efd3e = 重新命名…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = 是
 # pt: Sortear outra ordem
 # tr: 重新隨機排序
 t-2a389da7 = 重新隨機排序
+
+# pt: Substituta de “{a0}”
+# tr: 「{a0}」的替代曲目
+t-12b0d902 = 「{ $a0 }」的替代曲目
+
+# pt: TOCANDO DAQUI
+# tr: 正從此處播放
+t-cc68760f = 正從此處播放
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = 無{ $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} 未找到 · 解決
 t-d1524312 = { $a0 } 未找到 · 解決
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} 個可選替代曲目
+t-1481bd5c = { $a0 } 個可選替代曲目
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} 個替代 · 復原
+t-982fd560 = { $a0 } 個替代 · 復原
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: 收藏中有 {a0} {a1}。{a2} 沒有：播放清單已在不含它們的情況下建立。
@@ -13873,6 +14077,10 @@ t-82268aa5 = 比較各外掛的歌詞
 # tr: 在檢查器中檢查
 t-bbc55d88 = 在檢查器中檢查
 
+# pt: Desfazer a troca
+# tr: 復原替換
+t-2448b32b = 復原替換
+
 # pt: EM PAUSA
 # tr: 已暫停
 t-13b1f591 = 已暫停
@@ -13928,6 +14136,10 @@ t-db1e05a1 = 請在歌曲旁放一個同名的 .lrc 檔案，歌詞就會同步�
 # pt: Procurar a letra de novo
 # tr: 重新尋找歌詞
 t-f482308b = 重新尋找歌詞
+
+# pt: Procurar uma letra melhor
+# tr: 尋找更好的歌詞
+t-821dac8f = 尋找更好的歌詞
 
 # pt: Repetir só este bloco
 # tr: 僅重複播放此區塊
@@ -14021,10 +14233,6 @@ t-85dc69e2 = 檔案已損毀
 # tr: 檔案完好
 t-bb6ceb89 = 檔案完好
 
-# pt: Com perdas
-# tr: 有損
-t-83be8e63 = 有損
-
 # pt: Desenhando o espectro…
 # tr: 正在繪製頻譜…
 t-007123be = 正在繪製頻譜…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = 視覺化效果 · { $a0 }（點一下切換）
 # tr: 音樂庫是空的
 t-bff13d9d = 音樂庫是空的
 
+# pt: Achei uma letra (sem tempos)
+# tr: 已找到歌詞（無時間軸）
+t-9a6ab870 = 已找到歌詞（無時間軸）
+
+# pt: Achei uma letra sincronizada
+# tr: 已找到同步歌詞
+t-50a754e7 = 已找到同步歌詞
+
 # pt: Coleção exportada: {a0}
 # tr: 音樂庫已匯出:{a0}
 t-5cef719a = 音樂庫已匯出:{ $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: 此曲目已有同步歌詞
+t-9252cb58 = 此曲目已有同步歌詞
 
 # pt: Ficar com esta
 # tr: 保留這個
@@ -14117,6 +14337,10 @@ t-a21a888f = 歌詞已寫入檔案
 # tr: 沒有移除任何內容:{e}
 t-cf4ebb45 = 沒有移除任何內容:{ $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: 外掛和 LRCLIB 上都沒有更好的歌詞
+t-673e466d = 外掛和 LRCLIB 上都沒有更好的歌詞
+
 # pt: Não há letra baixada para esta faixa
 # tr: 此曲目沒有已下載的歌詞
 t-de535dca = 此曲目沒有已下載的歌詞
@@ -14124,6 +14348,10 @@ t-de535dca = 此曲目沒有已下載的歌詞
 # pt: Procurando a letra…
 # tr: 正在尋找歌詞…
 t-47deaabd = 正在尋找歌詞…
+
+# pt: Procurando uma letra melhor…
+# tr: 正在尋找更好的歌詞…
+t-32f05c5c = 正在尋找更好的歌詞…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: 移入應用程式的資源回收筒:{lista}。評分和喜歡會轉到保留的版本,播放清單也會更新。

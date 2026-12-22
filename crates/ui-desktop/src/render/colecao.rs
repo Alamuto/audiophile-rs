@@ -349,7 +349,7 @@ impl Casca {
             .child(div().mt(px(4.0)).flex().gap(px(10.0)).child(limpar).child(buscar))
     }
 
-    fn colecao_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn colecao_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let b = self.botao(
             "vazia_config",
             Some("folder-open"),
@@ -1940,7 +1940,7 @@ impl Casca {
         .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::OrdenarFaixas(col), w, cx)))
     }
 
-    fn tela_faixas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn tela_faixas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let lista = self.vista_faixas();
         let total = self.colecao.as_ref().map_or(0, |c| c.faixas.len());
         let q = self.filtro_de(Tela::Faixas);
@@ -1948,13 +1948,14 @@ impl Casca {
             .colecao
             .as_ref()
             .map_or(0, |c| lista.iter().map(|&i| c.faixas[i].duracao_ms).sum());
-        let sub = if q.is_empty() && lista.len() == total {
+        let filtrada = !q.is_empty() || self.facetas.ativas() > 0;
+        let sub = if !filtrada && lista.len() == total {
             format!(
                 "{} · {}",
                 plural(total, tr!("faixa"), tr!("faixas")),
                 duracao_longa(dur)
             )
-        } else if q.is_empty() {
+        } else if !filtrada {
             trf!(
                 "{a0} · {a1} repetidas escondidas · {a2}",
                 a0 = plural(lista.len(), tr!("faixa"), tr!("faixas")),
@@ -2004,6 +2005,7 @@ impl Casca {
         };
         let controles = vec![self.campo_filtro(v).into_any_element(), tocar];
         let topo = self.topo(tr!("Faixas"), sub, controles, p, v);
+        let pilulas = Self::entrar(self.pilulas_facetas(v, cx).pb(px(12.0)), 1, p);
         let vista_cfg = self.motor.config().vista;
         let compacta = vista_cfg.faixas_compactas;
         let visiveis: Vec<_> = COLUNAS
@@ -2068,6 +2070,7 @@ impl Casca {
             .flex()
             .flex_col()
             .child(topo)
+            .child(pilulas)
             .child(Self::entrar(div().child(cab), 1, p))
             .child(
                 div()

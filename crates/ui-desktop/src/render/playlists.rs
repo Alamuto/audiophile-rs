@@ -277,12 +277,13 @@ impl Casca {
         // e `config_esteira` (a seção das configurações)
         // R7.3: `letra_flut` mostra a letra flutuante; `radio` liga a rádio da faixa atual; `barra_mais` abre o "Mais"
         // R7.4: `inicio_editar` abre o Início no modo personalizar; `inicio_albuns` com a pílula Álbuns
-        if qual == "inicio_editar" || qual == "inicio_albuns" {
+        // `inicio_faixas`: o Início com a pílula Faixas (a lista com os filtros)
+        if qual == "inicio_editar" || qual == "inicio_albuns" || qual == "inicio_faixas" {
             self.tela = Tela::Inicio;
-            if qual == "inicio_editar" {
-                self.inicio_editando = true;
-            } else {
-                self.inicio_filtro = "albuns";
+            match qual {
+                "inicio_editar" => self.inicio_editando = true,
+                "inicio_albuns" => self.inicio_filtro = "albuns",
+                _ => self.inicio_filtro = "faixas",
             }
             return;
         }
@@ -991,6 +992,48 @@ impl Casca {
                 }
             }
             "consertar" => self.executar(&l(AcaoLista::Consertar), window, cx),
+            // a playlist de faixas faltando da bancada, com a procura de substitutas feita na hora
+            // (a de 24 bits entra sozinha; "Duas Gravações" abre a escolha); sem ela, um exemplo fixo
+            "substitutas" => {
+                let id = self
+                    .listas
+                    .playlists
+                    .iter()
+                    .find(|p| p.nome == "Faltando (bancada)")
+                    .map(|p| p.id);
+                if let Some(id) = id {
+                    self.executar(&l(AcaoLista::Selecionar(id)), window, cx);
+                    if let Ok(r) = self.motor.substitutas(id, None) {
+                        self.depois_das_substitutas(id, r, true);
+                    }
+                }
+                if self.listas.dialogo.is_none() {
+                    use core_store::substitutas::{Falta, Opcao, Par};
+                    let o = |album: &str, dur, formato: &str, bits, taxa| Opcao {
+                        caminho: format!("C:\\musica\\{album}\\03 Duas Gravações.flac"),
+                        titulo: tr!("Duas Gravações").into(),
+                        artista: tr!("Artista da Bancada").into(),
+                        album: album.into(),
+                        duracao_ms: dur,
+                        formato: formato.into(),
+                        bits,
+                        taxa,
+                        kbps: 1000,
+                    };
+                    let f = Falta {
+                        playlist: 0,
+                        de: "C:\\velho\\03 - Duas Gravações.flac".into(),
+                        titulo: tr!("Duas Gravações").into(),
+                        artista: tr!("Artista da Bancada").into(),
+                        par: Par::Varias(vec![
+                            o(tr!("Estúdio"), 180_000, "flac", 16, 44_100),
+                            o(tr!("Ao Vivo"), 262_000, "flac", 24, 48_000),
+                        ]),
+                    };
+                    self.abrir_dialogo_simples(Dialogo::Substitutas(vec![(f, Some(0))]));
+                }
+                self.alvo("dialogo", "smooth", 1.0);
+            }
             "faltando" => {
                 self.listas.dialogo = Some(Dialogo::Faltando {
                     nome: tr!("Rock nacional").into(),
@@ -1246,6 +1289,13 @@ impl Casca {
             ));
         }
         v.push(ItemSuspenso::novo("copy", tr!("Duplicar"), l(AcaoLista::Duplicar(id))));
+        if !inteligente {
+            v.push(ItemSuspenso::novo(
+                "replace-all",
+                tr!("Procurar substitutas para todas"),
+                l(AcaoLista::ProcurarSubstitutas(id, None)),
+            ));
+        }
         // mover: a raiz e cada pasta (a atual marcada)
         let mut primeira = true;
         let mut mover = |icone, rotulo: String, pasta: Option<i64>, nivel: usize, v: &mut Vec<ItemSuspenso>| {
@@ -1687,12 +1737,14 @@ impl Casca {
                     .bg(hsla(com_alfa(t().tom_aviso, 0.12 + 0.08 * h)))
                     .text_color(hsla(t().tom_aviso))
                     .cursor_pointer()
+                    .max_w_full()
+                    .min_w_0()
                     .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
-                    .child(if faltando == 1 {
+                    .child(div().min_w_0().truncate().child(if faltando == 1 {
                         tr!("1 não encontrada · resolver").to_owned()
                     } else {
                         trf!("{a0} não encontradas · resolver", a0 = formatar_num(faltando as u64))
-                    })
+                    }))
                     .tooltip(|w, cx| {
                         Tooltip::new(tr!("Arquivos que saíram da coleção (movidos ou apagados)")).build(w, cx)
                     })
@@ -1701,8 +1753,16 @@ impl Casca {
                         me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::Consertar), w, cx))),
+                    .on_click(cx.listener(|me, _, w, cx| {
+                        if let Some(id) = me.listas.sel {
+                            me.executar(&l(AcaoLista::ProcurarSubstitutas(id, None)), w, cx);
+                        }
+                    })),
             );
+        }
+        if !inteligente {
+            let selos = self.selos_substitutas(v, cx);
+            sub = sub.children(selos);
         }
         let faltam = self.listas.faltam.clone();
         if !faltam.is_empty() {
@@ -1715,11 +1775,29 @@ impl Casca {
             .flex()
             .flex_col()
             .gap(px(6.0))
-            .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(if inteligente {
-                tr!("LISTA INTELIGENTE")
-            } else {
-                tr!("PLAYLIST")
-            }))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .child(tipo(div(), t().tipo.micro).text_color(v.ac()).child(if inteligente {
+                        tr!("LISTA INTELIGENTE")
+                    } else {
+                        tr!("PLAYLIST")
+                    }))
+                    .when(self.lista_tocando == Some(pl.id) && self.atual.is_some(), |d| {
+                        d.child(
+                            tipo(div(), t().tipo.micro)
+                                .id("pl_tocando")
+                                .flex()
+                                .items_center()
+                                .gap(px(4.0))
+                                .text_color(v.ac())
+                                .child(ico("audio-lines", 12.0, v.ac()))
+                                .child(tr!("TOCANDO DAQUI")),
+                        )
+                    }),
+            )
             .child(tipo(div(), t().tipo.title1).line_clamp(3).child(pl.nome.clone()))
             .child(sub);
         if let Some(r) = &regras {
@@ -2051,6 +2129,13 @@ impl Casca {
             ),
         };
         let presente = faixa.is_some();
+        // entrou no lugar de uma que sumiu (dá para desfazer pelo menu)
+        let trocada_de = self
+            .listas
+            .trocas
+            .iter()
+            .find(|t| t.para == it.caminho)
+            .map(|t| t.de.rsplit(['/', '\\']).next().unwrap_or(&t.de).to_owned());
         let num: AnyElement = if tocando {
             ico("audio-lines", 15.0, v.ac()).into_any_element()
         } else if h > 0.5 && presente {
@@ -2159,11 +2244,28 @@ impl Casca {
                     .flex_col()
                     .opacity(if presente { 1.0 } else { 0.6 })
                     .child(
-                        tipo(div(), t().tipo.callout)
-                            .truncate()
-                            .font_weight(peso(if esta { 600.0 } else { 500.0 }))
-                            .text_color(if esta { v.ac() } else { v.texto() })
-                            .child(titulo.clone()),
+                        div()
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .min_w_0()
+                            .child(
+                                tipo(div(), t().tipo.callout)
+                                    .truncate()
+                                    .font_weight(peso(if esta { 600.0 } else { 500.0 }))
+                                    .text_color(if esta { v.ac() } else { v.texto() })
+                                    .child(titulo.clone()),
+                            )
+                            .when_some(trocada_de, |d, de| {
+                                let dica = trf!("Substituta de “{a0}”", a0 = de);
+                                d.child(
+                                    div()
+                                        .id(("pl_trocada", pos))
+                                        .flex_none()
+                                        .child(ico("arrow-right-left", 12.0, hsla(t().tom_ok)))
+                                        .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx)),
+                                )
+                            }),
                     )
                     .child(
                         self.celula_link(
@@ -2217,6 +2319,7 @@ impl Casca {
                 MouseButton::Right,
                 cx.listener({
                     let fi = it.fi;
+                    let caminho = it.caminho.clone();
                     move |me, e: &MouseDownEvent, _, cx| {
                         let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
                         match fi {
@@ -2227,19 +2330,31 @@ impl Casca {
                                 }
                             }
                             None if !inteligente => {
+                                let Some(id) = me.listas.sel else { return };
                                 let itens = vec![
+                                    ItemSuspenso::novo(
+                                        "search",
+                                        tr!("Procurar substituta"),
+                                        l(AcaoLista::ProcurarSubstitutas(id, Some(vec![caminho.clone()]))),
+                                    ),
+                                    ItemSuspenso::novo(
+                                        "replace-all",
+                                        tr!("Procurar substitutas para todas"),
+                                        l(AcaoLista::ProcurarSubstitutas(id, None)),
+                                    ),
                                     ItemSuspenso::novo(
                                         "circle-minus",
                                         tr!("Tirar desta playlist"),
                                         l(AcaoLista::RemoverPosicoes(vec![pos])),
-                                    ),
+                                    )
+                                    .separado(),
                                     ItemSuspenso::novo(
                                         "file-question",
                                         tr!("Tirar todas as não encontradas…"),
                                         l(AcaoLista::TirarFaltando),
                                     ),
                                 ];
-                                me.abrir_suspenso(itens, x, y, 264.0);
+                                me.abrir_suspenso(itens, x, y, 280.0);
                             }
                             None => {}
                         }
@@ -2694,6 +2809,7 @@ impl Casca {
             Dialogo::Soulseek => (500.0, self.dialogo_soulseek(v, cx)),
             Dialogo::RedeSoulseek => (560.0, self.dialogo_rede_slsk(v, cx)),
             Dialogo::Consertar(_) => (640.0, self.dialogo_consertar(v, altura, cx)),
+            Dialogo::Substitutas(_) => (640.0, self.dialogo_substitutas(v, altura, cx)),
             Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
             Dialogo::Relato => (680.0, self.dialogo_relato(v, altura, cx)),
             Dialogo::Queda => (520.0, self.dialogo_queda(v, cx)),
@@ -2910,6 +3026,98 @@ impl Casca {
             .child(div().mt(px(20.0)).flex().justify_end().child(ok))
     }
 
+    /// Selos do cabeçalho da playlist: procurando substitutas, as que pedem escolha e as trocas que dá para
+    /// desfazer (o clique abre "Desfazer todas" e "Manter").
+    fn selos_substitutas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<AnyElement> {
+        let mut out = Vec::new();
+        let sel = self.listas.sel;
+        let selo = |id: &'static str, icone: &'static str, texto: String, cor: crate::cor::Cor, h: f32| {
+            tipo(div(), t().tipo.callout)
+                .id(id)
+                .px(px(8.0))
+                .h(px(24.0))
+                .rounded_full()
+                .flex()
+                .items_center()
+                .gap(px(6.0))
+                .max_w_full()
+                .min_w_0()
+                .bg(hsla(com_alfa(cor, 0.12 + 0.08 * h)))
+                .text_color(hsla(cor))
+                .child(ico(icone, 13.0, hsla(cor)))
+                .child(div().min_w_0().truncate().child(texto))
+        };
+        if sel.is_some() && self.listas.procurando == sel {
+            out.push(
+                selo(
+                    "pl_procurando",
+                    "search",
+                    tr!("Procurando substitutas…").to_owned(),
+                    v.acento,
+                    0.0,
+                )
+                .into_any_element(),
+            );
+        }
+        let n = self.listas.escolher.len();
+        if n > 0 {
+            let h = self.v("h_escolher", 0.0);
+            let texto = if n == 1 {
+                tr!("1 substituta para escolher").to_owned()
+            } else {
+                trf!("{a0} substitutas para escolher", a0 = formatar_num(n as u64))
+            };
+            out.push(
+                selo("pl_escolher", "list-checks", texto.clone(), t().tom_aviso, h)
+                    .cursor_pointer()
+                    .botao_a11y(texto)
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_escolher", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::AbrirEscolhas), w, cx)))
+                    .into_any_element(),
+            );
+        }
+        let trocas = self.listas.trocas.clone();
+        if !trocas.is_empty() {
+            let h = self.v("h_trocas", 0.0);
+            let texto = if trocas.len() == 1 {
+                tr!("1 substituta · desfazer").to_owned()
+            } else {
+                trf!("{a0} substitutas · desfazer", a0 = formatar_num(trocas.len() as u64))
+            };
+            let ids: Vec<i64> = trocas.iter().map(|t| t.id).collect();
+            out.push(
+                selo("pl_trocas", "arrow-right-left", texto.clone(), t().tom_ok, h)
+                    .cursor_pointer()
+                    .tooltip(|w, cx| {
+                        Tooltip::new(tr!("Faixas que sumiram e voltaram por outra cópia da mesma música")).build(w, cx)
+                    })
+                    .botao_a11y(texto)
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_trocas", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, e: &ClickEvent, _, cx| {
+                        let p = e.position();
+                        let itens = vec![
+                            ItemSuspenso::novo(
+                                "undo-2",
+                                tr!("Desfazer todas as trocas"),
+                                l(AcaoLista::DesfazerTrocas(ids.clone())),
+                            ),
+                            ItemSuspenso::novo("check", tr!("Manter as trocas"), l(AcaoLista::ManterTrocas)),
+                        ];
+                        me.abrir_suspenso(itens, f32::from(p.x), f32::from(p.y) + 8.0, 240.0);
+                        cx.notify();
+                    }))
+                    .into_any_element(),
+            );
+        }
+        out
+    }
+
     /// As faixas de playlist que saíram da coleção, cada uma com a cópia que a substitui. Nada muda até
     /// confirmar; a que tem mais de uma versão possível vem desmarcada.
     fn dialogo_consertar(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
@@ -3036,6 +3244,157 @@ impl Casca {
                     .justify_end()
                     .gap(px(10.0))
                     .children(tirar)
+                    .child(cancelar)
+                    .child(ok),
+            )
+    }
+
+    /// As faixas que sumiram e têm mais de uma cópia possível na coleção: a pessoa escolhe qual entra no
+    /// lugar, ou deixa como está. Nenhum arquivo é copiado nem alterado.
+    fn dialogo_substitutas(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+        use core_store::substitutas::Par;
+        let Some(Dialogo::Substitutas(itens)) = self.listas.dialogo.as_ref() else {
+            return div();
+        };
+        let itens = itens.clone();
+        let escolhidas = itens.iter().filter(|(_, j)| j.is_some()).count();
+        let mut lista = div()
+            .id("substitutas_lista")
+            .max_h(px((altura - 320.0).clamp(160.0, 460.0)))
+            .overflow_y_scroll()
+            .mt(px(14.0))
+            .p(px(8.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col()
+            .gap(px(10.0));
+        for (i, (f, escolha)) in itens.iter().enumerate() {
+            let Par::Varias(opcoes) = &f.par else { continue };
+            let arquivo = f.de.rsplit(['/', '\\']).next().unwrap_or(&f.de).to_owned();
+            let mut bloco =
+                div().flex_none().flex().flex_col().gap(px(2.0)).child(
+                    div()
+                        .px(px(8.0))
+                        .flex()
+                        .items_center()
+                        .gap(px(8.0))
+                        .child(ico("file-question", 14.0, hsla(t().tom_aviso)))
+                        .child(tipo(div(), t().tipo.callout).flex_1().min_w_0().truncate().child(
+                            if f.artista.is_empty() {
+                                f.titulo.clone()
+                            } else {
+                                format!("{} · {}", f.titulo, f.artista)
+                            },
+                        ))
+                        .child(
+                            tipo(div(), t().tipo.caption)
+                                .flex_none()
+                                .max_w(px(220.0))
+                                .truncate()
+                                .text_color(v.tenue())
+                                .child(arquivo),
+                        ),
+                );
+            let mut linhas: Vec<(Option<usize>, String, String)> = opcoes
+                .iter()
+                .enumerate()
+                .map(|(j, o)| {
+                    let qual =
+                        core_library::colecao::qualidade(&o.formato, o.bits as u32, o.taxa as u32, o.kbps as u32);
+                    (
+                        Some(j),
+                        format!(
+                            "{} · {}",
+                            o.artista,
+                            if o.album.is_empty() { &o.titulo } else { &o.album }
+                        ),
+                        format!("{qual} · {}", tempo(o.duracao_ms as f64 / 1000.0)),
+                    )
+                })
+                .collect();
+            linhas.push((None, tr!("Deixar como está").to_owned(), String::new()));
+            for (j, rotulo, detalhe) in linhas {
+                let marcada = *escolha == j;
+                let h_chave = format!("h_subst{i}_{}", j.map_or(-1, |j| j as i64));
+                let h = self.v(&h_chave, 0.0);
+                let cor = if marcada { v.ac() } else { v.tenue() };
+                bloco =
+                    bloco.child(
+                        div()
+                            .id(SharedString::from(format!("subst_{i}_{}", j.map_or(-1, |j| j as i64))))
+                            .com_papel(Role::RadioButton, rotulo.clone())
+                            .when(marcada, |d| d.aria_toggled(Toggled::True))
+                            .flex_none()
+                            .ml(px(14.0))
+                            .px(px(8.0))
+                            .py(px(5.0))
+                            .rounded(px(t().raio.small))
+                            .bg(v.ac_a(0.06 * h))
+                            .flex()
+                            .items_center()
+                            .gap(px(10.0))
+                            .cursor_pointer()
+                            .child(ico(if marcada { "circle-dot" } else { "circle" }, 15.0, cor))
+                            .child(
+                                tipo(div(), t().tipo.callout)
+                                    .flex_1()
+                                    .min_w_0()
+                                    .truncate()
+                                    .child(rotulo),
+                            )
+                            .when(!detalhe.is_empty(), |d| {
+                                d.child(
+                                    tipo(div(), t().tipo.caption)
+                                        .flex_none()
+                                        .font_features(tnum())
+                                        .text_color(v.fraco())
+                                        .child(detalhe),
+                                )
+                            })
+                            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                                me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
+                                cx.notify();
+                            }))
+                            .on_click(cx.listener(move |me, _, w, cx| {
+                                me.executar(&l(AcaoLista::EscolherSubstituta(i, j)), w, cx)
+                            })),
+                    );
+            }
+            lista = lista.child(bloco);
+        }
+        let cancelar = self.botao_dialogo(
+            "dlg_cancelar",
+            tr!("Cancelar"),
+            Estilo::Secundario,
+            v,
+            cx,
+            l(AcaoLista::Fechar),
+        );
+        let ok = self.botao_dialogo(
+            "dlg_ok",
+            &trf!("Trocar {n}", n = escolhidas),
+            Estilo::Primario,
+            v,
+            cx,
+            l(AcaoLista::Confirmar),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .child(tipo(div(), t().tipo.headline).child(tr!("Escolha as substitutas")))
+            .child(tipo(div(), t().tipo.body).pt(px(6.0)).text_color(v.fraco()).child(tr!(
+                "Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita."
+            )))
+            .child(lista)
+            .child(
+                div()
+                    .mt(px(20.0))
+                    .flex()
+                    .justify_end()
+                    .gap(px(10.0))
                     .child(cancelar)
                     .child(ok),
             )
@@ -3606,6 +3965,8 @@ impl Casca {
 pub(crate) const CAPTURAS: &[&str] = &[
     "inicio_editar",
     "inicio_albuns",
+    "inicio_faixas",
+    "substitutas",
     "guia",
     "guia_dialogo",
     "boas_vindas0",

@@ -220,6 +220,25 @@ impl Plugins {
             .find_map(|p| self.letra_de(&p, arquivo, cancelar))
     }
 
+    /// A melhor letra dos plugins, na ordem deles: a primeira sincronizada (e para aí); sem nenhuma, a
+    /// primeira simples.
+    pub fn letra_melhor(&self, arquivo: &Path, cancelar: &AtomicBool) -> Option<String> {
+        let mut simples = None;
+        for p in self.ativos(Tipo::Letras) {
+            if cancelar.load(Ordering::Relaxed) {
+                break;
+            }
+            let Some(t) = self.letra_de(&p, arquivo, cancelar) else {
+                continue;
+            };
+            if core_meta::letras::interpretar(&t).is_some_and(|l| l.sincronizada()) {
+                return Some(t);
+            }
+            simples.get_or_insert(t);
+        }
+        simples
+    }
+
     /// A letra de cada plugin que a tiver: (nome do plugin, texto).
     pub fn letras(&self, arquivo: &Path, cancelar: &AtomicBool) -> Vec<(String, String)> {
         self.ativos(Tipo::Letras)

@@ -16,6 +16,7 @@ pub mod guia;
 pub mod historia;
 pub mod imagens;
 pub mod instalar;
+pub mod letras;
 pub mod logs;
 pub mod migracao;
 pub mod plugins;
@@ -157,6 +158,18 @@ struct Interno {
     controle_remoto: std::sync::atomic::AtomicBool,
     /// Catálogo para completar álbum e álbuns que faltam (o MusicBrainz; trocável no ensaio sem internet).
     catalogo: Mutex<Option<Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>>>,
+}
+
+/// O resultado de uma procura de substitutas numa playlist.
+#[derive(Debug, Clone, Default)]
+pub struct Substitutas {
+    /// entradas que mudaram sozinhas
+    pub trocadas: usize,
+    /// ids das trocas (para desfazer)
+    pub trocas: Vec<i64>,
+    /// entradas com mais de uma cópia possível: a pessoa escolhe
+    pub escolher: Vec<core_store::substitutas::Falta>,
+    pub sem_par: usize,
 }
 
 /// O motor. Barato de clonar; todos os clones são o mesmo motor.
@@ -735,6 +748,46 @@ impl Motor {
     pub fn consertar_playlists(&self, trocas: &[core_store::religar::Conserto]) -> Res<usize> {
         let n = self.banco().consertar_playlists(trocas)?;
         info!(n, "playlists consertadas");
+        Ok(n)
+    }
+
+    /// Procura substitutas para as faixas desta playlist cujo arquivo sumiu (`so`: só estes caminhos) e
+    /// troca sozinho as que têm uma cópia certa na coleção. Nunca copia arquivo: só muda o caminho na
+    /// playlist. Devolve as trocas feitas (para desfazer), as que pedem escolha e quantas ficaram sem par.
+    pub fn substitutas(&self, playlist: i64, so: Option<&[String]>) -> Res<Substitutas> {
+        use core_store::substitutas::Par;
+        let faltas = self.banco().procurar_substitutas(playlist, so)?;
+        let mut r = Substitutas::default();
+        for f in faltas {
+            match f.par {
+                Par::Uma(ref o) => {
+                    let ids = self.banco().usar_substituta(playlist, &f.de, &o.caminho)?;
+                    r.trocadas += usize::from(!ids.is_empty());
+                    r.trocas.extend(ids);
+                }
+                Par::Varias(_) => r.escolher.push(f),
+                Par::Nenhuma => r.sem_par += 1,
+            }
+        }
+        if r.trocadas > 0 {
+            info!(playlist, n = r.trocadas, "substitutas nas playlists");
+        }
+        Ok(r)
+    }
+
+    /// A pessoa escolheu a cópia para uma entrada que falta.
+    pub fn usar_substituta(&self, playlist: i64, de: &str, para: &str) -> Res<Vec<i64>> {
+        let ids = self.banco().usar_substituta(playlist, de, para)?;
+        Ok(ids)
+    }
+
+    /// Desfaz trocas; devolve quantas voltaram.
+    pub fn desfazer_trocas(&self, ids: &[i64]) -> Res<usize> {
+        let mut b = self.banco();
+        let mut n = 0;
+        for id in ids {
+            n += usize::from(b.desfazer_troca(*id)?);
+        }
         Ok(n)
     }
 

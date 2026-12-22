@@ -248,6 +248,51 @@ impl Casca {
         cx.notify();
     }
 
+    /// Procura uma letra melhor para a faixa (sincronizada > simples; plugins de letra primeiro, depois o
+    /// LRCLIB) e diz o que achou. Guarda no banco, nunca no arquivo.
+    pub fn letra_melhor(&mut self, caminho: &str, cx: &mut Context<Self>) {
+        let Some(f) = self
+            .colecao
+            .as_ref()
+            .and_then(|c| c.faixas.iter().find(|f| f.caminho == caminho))
+        else {
+            return;
+        };
+        let pedido = core_store::servicos::FaixaSemLetra {
+            caminho: f.caminho.clone(),
+            titulo: f.titulo.clone(),
+            artistas: f.artistas_texto(),
+            album: f.album.clone(),
+            duracao_ms: f.duracao_ms,
+        };
+        self.avisar(tr!("Procurando uma letra melhor…"), false);
+        let motor = self.motor.clone();
+        let c = caminho.to_owned();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move { motor.melhorar_letra(&pedido, &std::sync::atomic::AtomicBool::new(false)) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                use engine::letras::Resultado;
+                match r {
+                    Ok(Resultado::Sincronizada) => me.avisar(tr!("Achei uma letra sincronizada"), false),
+                    Ok(Resultado::Simples) => me.avisar(tr!("Achei uma letra (sem tempos)"), false),
+                    Ok(Resultado::JaTinha) => me.avisar(tr!("Esta faixa já tem letra sincronizada"), false),
+                    Ok(Resultado::Nada) => me.avisar(tr!("Nenhuma letra melhor nos plugins nem no LRCLIB"), false),
+                    Err(e) => me.avisar(trf!("Não deu para procurar a letra: {e}", e = e), true),
+                }
+                // relê a letra da faixa tocando e a da página aberta
+                if me.letra.as_ref().is_some_and(|(x, _)| *x == c) {
+                    me.letra = None;
+                    me.carregar_letra(cx);
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     /// Põe a letra que o app achou dentro do arquivo da música.
     pub fn letra_no_arquivo(&mut self, caminho: &str, cx: &mut Context<Self>) {
         let texto = self

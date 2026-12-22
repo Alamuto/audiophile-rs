@@ -256,6 +256,10 @@ impl ModoTema {
 #[derive(Debug, Clone, PartialEq)]
 pub enum Acao {
     Ir(Tela),
+    /// Os filtros da lista de faixas (artista, álbum, gênero, estrelas, qualidade).
+    Facetas(crate::render::AcaoFacetas),
+    /// "Procurar letras" em massa.
+    Letras(crate::render::AcaoLetras),
     TocarPausar,
     Proxima,
     Anterior,
@@ -378,6 +382,8 @@ pub enum Acao {
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
     Catalogo(crate::catalogo_ui::AcaoCatalogo),
     LetraDeNovo(String),
+    /// Procura uma letra melhor (sincronizada > simples) para a faixa.
+    LetraMelhor(String),
     LetraNoArquivo(String),
     Estatisticas(crate::estatisticas_ui::AcaoEstatisticas),
     Guia(crate::guia_ui::AcaoGuia),
@@ -464,8 +470,11 @@ pub struct Vistas {
     pub albuns: Option<(OrdemAlbum, String, Rc<Vec<usize>>)>,
     pub artistas: Option<(TipoArtista, String, Rc<Vec<usize>>)>,
     pub generos: Option<(String, Rc<Vec<usize>>)>,
-    pub faixas: Option<(ColunaFaixa, bool, String, Rc<Vec<usize>>)>,
+    pub faixas: Option<(ChaveFaixas, Rc<Vec<usize>>)>,
 }
+
+/// O que decide a lista de faixas: coluna, sentido, texto do filtro e as facetas.
+pub type ChaveFaixas = (ColunaFaixa, bool, String, core_library::facetas::Facetas);
 
 #[derive(Debug, Clone)]
 pub struct ItemPaleta {
@@ -500,6 +509,8 @@ pub struct Casca {
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
     pub foco: FocusHandle,
+    /// O título "Sua biblioteca" da lateral (um botão que leva ao Início, alcançável pelo Tab).
+    pub foco_biblioteca: FocusHandle,
     pub motor: Motor,
     pub player: Player,
     rx: async_channel::Receiver<EventoAudio>,
@@ -691,6 +702,8 @@ pub struct Casca {
     /// A fila nasceu de uma playlist: as capas do mosaico dela e os caminhos das faixas. Enquanto toca uma
     /// faixa dela, o ícone da janela é o mosaico da playlist; qualquer outra fila apaga.
     pub icone_playlist: Option<(Vec<String>, HashSet<String>)>,
+    /// A playlist de onde veio a fila que está tocando (a lateral e o cabeçalho dela mostram isso).
+    pub lista_tocando: Option<i64>,
     /// foto e resumo dos artistas, pela chave (nome dobrado)
     pub artistas_info: HashMap<String, Rc<core_store::servicos::ArtistaInfo>>,
     /// letra pedida ao LRCLIB para esta faixa (a tela diz "procurando")
@@ -706,6 +719,11 @@ pub struct Casca {
     /// R7.4: Início (modo personalizar, pílula ativa, carrosséis) e o último clique (para menus)
     pub inicio_editando: bool,
     pub inicio_filtro: &'static str,
+    /// Filtros da lista de faixas além do texto (artista, álbum, gênero, estrelas, qualidade).
+    pub facetas: core_library::facetas::Facetas,
+    /// A procura de letras em massa em curso (e o resumo da última).
+    pub letras_massa: Option<std::sync::Arc<engine::letras::Progresso>>,
+    pub letras_resumo: Option<String>,
     pub rolagens_inicio: HashMap<String, ScrollHandle>,
     pub rolagem_inicio_v: ScrollHandle,
     pub mouse: (f32, f32),
@@ -943,7 +961,7 @@ impl Casca {
         let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 let q = this.filtro.read(cx).value().to_string();
-                this.filtros.insert(this.tela, q);
+                this.filtros.insert(this.tela_do_filtro(), q);
                 cx.notify();
             }
         });
@@ -1003,6 +1021,7 @@ impl Casca {
             estatisticas: Default::default(),
             guia,
             foco: cx.focus_handle(),
+            foco_biblioteca: cx.focus_handle(),
             motor,
             player,
             rx,
@@ -1161,6 +1180,7 @@ impl Casca {
             barra_sistema: motor_barra_sistema,
             icone_capa: None,
             icone_playlist: None,
+            lista_tocando: None,
             artistas_info: HashMap::new(),
             letra_pedida: None,
             letra_instrumental: None,
@@ -1170,6 +1190,9 @@ impl Casca {
             letra_flutuante: false,
             inicio_editando: false,
             inicio_filtro: "tudo",
+            facetas: Default::default(),
+            letras_massa: None,
+            letras_resumo: None,
             rolagens_inicio: HashMap::new(),
             rolagem_inicio_v: ScrollHandle::new(),
             mouse: (0.0, 0.0),
@@ -1342,16 +1365,41 @@ impl Casca {
             return Rc::default();
         };
         let f = self.filtro_de(Tela::Faixas);
-        if let Some((col, d, q, v)) = &self.vistas.faixas
+        if let Some(((col, d, q, fa), v)) = &self.vistas.faixas
             && *col == self.coluna_faixas
             && *d == self.faixas_desc
             && *q == f
+            && *fa == self.facetas
         {
             return v.clone();
         }
-        let v = Rc::new(c.faixas_em(self.coluna_faixas, self.faixas_desc, &f));
-        self.vistas.faixas = Some((self.coluna_faixas, self.faixas_desc, f, v.clone()));
+        let mut v = c.faixas_em(self.coluna_faixas, self.faixas_desc, &f);
+        self.facetas.filtrar(&c.faixas, &mut v);
+        let v = Rc::new(v);
+        self.vistas.faixas = Some((
+            (self.coluna_faixas, self.faixas_desc, f, self.facetas.clone()),
+            v.clone(),
+        ));
         v
+    }
+
+    /// A lista de faixas só com o texto (sem as facetas): de onde saem as opções dos filtros.
+    pub fn faixas_so_texto(&self) -> Vec<usize> {
+        let Some(c) = self.colecao.as_ref() else {
+            return Vec::new();
+        };
+        c.faixas_em(self.coluna_faixas, self.faixas_desc, &self.filtro_de(Tela::Faixas))
+    }
+
+    /// A tela cujo texto o campo de filtro edita: no Início com o chip "Faixas", é a das Faixas (a mesma
+    /// lista da biblioteca).
+    pub fn tela_do_filtro(&self) -> Tela {
+        let inicio = self.tela == Tela::Inicio || (self.tela == Tela::Tocando && self.atual.is_none());
+        if inicio && self.inicio_filtro == "faixas" {
+            Tela::Faixas
+        } else {
+            self.tela
+        }
     }
 
     pub fn rolagem(&mut self, nome: &'static str) -> gpui_kit::UniformListScrollHandle {
@@ -1511,6 +1559,7 @@ impl Casca {
         // a escondida que você escolheu tocar não é pulada
         self.tocar_explicito = Some(v[inicio].caminho.clone());
         self.icone_playlist = None;
+        self.lista_tocando = None;
         let bloco = self.bloco_daqui();
         self.player
             .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), inicio);
@@ -1671,8 +1720,8 @@ impl Casca {
 
     /// Põe no campo de filtro o texto lembrado da tela atual.
     pub fn sincronizar_filtro(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let q = self.filtro_de(self.tela);
-        let ph = match self.tela {
+        let q = self.filtro_de(self.tela_do_filtro());
+        let ph = match self.tela_do_filtro() {
             Tela::Albuns => tr!("Filtrar álbuns"),
             Tela::Artistas => tr!("Filtrar artistas"),
             Tela::Generos => tr!("Filtrar gêneros"),
@@ -1697,6 +1746,7 @@ impl Casca {
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
             Acao::Catalogo(a) => self.executar_catalogo(a, cx),
             Acao::LetraDeNovo(c) => self.letra_de_novo(c, cx),
+            Acao::LetraMelhor(c) => self.letra_melhor(c, cx),
             Acao::LetraNoArquivo(c) => self.letra_no_arquivo(c, cx),
             Acao::Downloads(a) => self.executar_downloads(a, window, cx),
             Acao::Nomes(a) => self.executar_nomes(a, window, cx),
@@ -1736,6 +1786,8 @@ impl Casca {
                 self.fechar_menu();
                 self.executar_fila(a, window, cx);
             }
+            Acao::Facetas(a) => self.executar_facetas(a, window, cx),
+            Acao::Letras(a) => self.executar_letras(a, cx),
             Acao::Inicio(a) => {
                 self.fechar_menu();
                 self.executar_inicio(a, window, cx);
@@ -1850,6 +1902,7 @@ impl Casca {
                 let n = it.len();
                 if self.fila_itens.is_empty() {
                     self.icone_playlist = None;
+                    self.lista_tocando = None;
                     self.player.tocar_fila(it, 0);
                 } else {
                     self.player.tocar_em_seguida(it);
@@ -1870,6 +1923,7 @@ impl Casca {
                 let n = it.len();
                 if self.fila_itens.is_empty() {
                     self.icone_playlist = None;
+                    self.lista_tocando = None;
                     self.player.tocar_fila(it, 0);
                 } else {
                     self.player.adicionar(it);
@@ -1970,7 +2024,7 @@ impl Casca {
             Acao::Esteira(a) => self.executar_esteira(a, window, cx),
             Acao::Aparelhos(a) => self.executar_aparelhos(a, window, cx),
             Acao::LimparFiltro => {
-                self.filtros.remove(&self.tela);
+                self.filtros.remove(&self.tela_do_filtro());
                 self.sincronizar_filtro(window, cx);
             }
             Acao::TocarPausar => self.player.alternar(),
@@ -2053,6 +2107,7 @@ impl Casca {
                     let itens: Vec<Item> = v.iter().map(item_de).collect();
                     if !itens.is_empty() {
                         self.icone_playlist = None;
+                        self.lista_tocando = None;
                         self.player.tocar_fila(itens, 0);
                     }
                 }
@@ -2097,6 +2152,7 @@ impl Casca {
         }
         let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
         self.icone_playlist = None;
+        self.lista_tocando = None;
         self.player
             .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
     }
@@ -2209,8 +2265,17 @@ impl Casca {
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if me.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
-                    // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
-                    let lida = lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho));
+                    // a simples das tags perde para uma sincronizada guardada (o `.lrc` ao lado vence tudo)
+                    let lida = match lida {
+                        Some((l, core_meta::letras::Origem::Tags)) if !l.sincronizada() => {
+                            match me.letra_do_banco_ou_pedir(&caminho) {
+                                Some(g) if g.0.sincronizada() => Some(g),
+                                _ => Some((l, core_meta::letras::Origem::Tags)),
+                            }
+                        }
+                        // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
+                        lida => lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho)),
+                    };
                     me.letra = Some((caminho, lida.map(Rc::new)));
                     cx.notify();
                 }

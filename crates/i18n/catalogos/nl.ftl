@@ -420,10 +420,6 @@ t-d098505c = Gekoppeld. Geef deze telefoon nu toestemming op de pc.
 # tr: Koppel de pc om muziek aan te vragen
 t-c800217d = Koppel de pc om muziek aan te vragen
 
-# pt: Tocando
-# tr: Speelt nu
-t-d16db10b = Speelt nu
-
 # pt: O PC está montando a lista…
 # tr: De pc stelt de lijst samen…
 t-49ad99a7 = De pc stelt de lijst samen…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Controleer de spelling of verander het filter.
 # pt: Curtidas
 # tr: Likes
 t-ab5d87da = Likes
-
-# pt: Deixar como está
-# tr: Laten zoals het is
-t-8ee8c0da = Laten zoals het is
 
 # pt: Descartar
 # tr: Weggooien
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Verplaatst naar { $onde }
 # tr: Niets om af te spelen: de afspeellijst is leeg.
 t-c99a7c12 = Niets om af te spelen: de afspeellijst is leeg.
 
+# pt: Nenhuma faixa para substituir
+# tr: Geen nummer om te vervangen
+t-44977a3e = Geen nummer om te vervangen
+
 # pt: Nome trocado
 # tr: Naam gewijzigd
 t-19ffb6ea = Naam gewijzigd
@@ -6589,9 +6585,17 @@ t-6cce1902 = De back-up kon niet worden opgeslagen: { $e }
 # tr: Verwijderen is mislukt: {e}
 t-7e82dac3 = Verwijderen is mislukt: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Ongedaan maken lukt niet: {e}
+t-8660cf8b = Ongedaan maken lukt niet: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Kon de playlists niet samenvoegen: {e}
 t-d8b561d4 = Kon de playlists niet samenvoegen: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Kan geen vervangers zoeken: {e}
+t-12df6b66 = Kan geen vervangers zoeken: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: De limiet moet groter zijn dan nul.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Verwijderen
 # tr: {a0} niet-gevonden items verwijderen?
 t-90839286 = { $a0 } niet-gevonden items verwijderen?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Wissel ongedaan gemaakt: het nummer is weer het nummer dat niet gevonden is
+t-14dee109 = Wissel ongedaan gemaakt: het nummer is weer het nummer dat niet gevonden is
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Een slimme afspeellijst kiest nummers op regels: er is geen item om te wisselen.
+t-0b4f7c64 = Een slimme afspeellijst kiest nummers op regels: er is geen item om te wisselen.
+
 # pt: a raiz
 # tr: de hoofdmap
 t-54b7717e = de hoofdmap
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
 # tr: {a0} uit de afspeellijst gehaald
 t-16b26f47 = { $a0 } uit de afspeellijst gehaald
 
+# pt: {a0} para escolher
+# tr: {a0} om te kiezen
+t-b7799225 = { $a0 } om te kiezen
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: {a0} dubbele verwijderd; de oudste van elk is bewaard
 t-a9a76f23 = { $a0 } dubbele verwijderd; de oudste van elk is bewaard
+
+# pt: {a0} sem par
+# tr: {a0} zonder match
+t-7caef5be = { $a0 } zonder match
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} vervangen door een kopie uit de collectie
+t-2c965b5b = { $a0 } vervangen door een kopie uit de collectie
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} wissels ongedaan gemaakt
+t-af668d46 = { $a0 } wissels ongedaan gemaakt
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” geïmporteerd: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Alleen dit, en niets meer, gaat van je computer af. Het gaat naar e
 # tr: Het is een detail
 t-f2edd7de = Het is een detail
 
+# pt: 1 estrela ou mais
+# tr: 1 ster of meer
+t-7e90384c = 1 ster of meer
+
+# pt: Alta resolução
+# tr: Hi-res
+t-ec50cb86 = Hi-res
+
+# pt: Com perdas
+# tr: Met verlies
+t-83be8e63 = Met verlies
+
+# pt: Limpar filtros
+# tr: Filters wissen
+t-8d4b6457 = Filters wissen
+
+# pt: Qualquer nota
+# tr: Elke beoordeling
+t-25d6a591 = Elke beoordeling
+
+# pt: Qualquer qualidade
+# tr: Elke kwaliteit
+t-33b2b191 = Elke kwaliteit
+
+# pt: Todos os artistas
+# tr: Alle artiesten
+t-1d7ad44f = Alle artiesten
+
+# pt: Todos os gêneros
+# tr: Alle genres
+t-a44f96a7 = Alle genres
+
+# pt: Todos os álbuns
+# tr: Alle albums
+t-d28470ae = Alle albums
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} sterren of meer
+t-6b21e2df = { $a0 } sterren of meer
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Het netwerk bestaat alleen omdat mensen delen, en veel mensen laten alleen downloaden wie zelf ook deelt.
 t-66b92f86 = Het netwerk bestaat alleen omdat mensen delen, en veel mensen laten alleen downloaden wie zelf ook deelt.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Vastzetten in Bibliotheek
 # tr: Genre · {a0}
 t-eebede2f = Genre · { $a0 }
 
+# pt: Ir para o Início
+# tr: Naar Start
+t-9ebc844d = Naar Start
+
 # pt: Lista inteligente
 # tr: Slimme lijst
 t-56ed3f34 = Slimme lijst
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Afspeellijst
 # tr: Jouw bibliotheek
 t-8810413c = Jouw bibliotheek
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Je bibliotheek: naar Start
+t-5e567330 = Je bibliotheek: naar Start
+
+# pt: Tocando
+# tr: Speelt nu
+t-d16db10b = Speelt nu
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Geannuleerd. {r}
+t-fc7363d1 = Geannuleerd. { $r }
+
+# pt: Cancelando…
+# tr: Annuleren…
+t-9461bb6f = Annuleren…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Zet internetteksten aan of installeer een tekstplugin
+t-1c643108 = Zet internetteksten aan of installeer een tekstplugin
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: Op LRCLIB (installeer eerst een tekstplugin om daar te zoeken)
+t-9d9fb240 = Op LRCLIB (installeer eerst een tekstplugin om daar te zoeken)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Gestopt zonder internet ({e}). {r}
+t-2b43257c = Gestopt zonder internet ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Eerst tekstplugins, daarna LRCLIB
+t-0038ad16 = Eerst tekstplugins, daarna LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Zoeken naar {a0} van {a1} · {a2}
+t-758a7528 = Zoeken naar { $a0 } van { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Teksten zoeken
+t-35d86796 = Teksten zoeken
+
+# pt: Só as que faltam
+# tr: Alleen de ontbrekende
+t-75104d08 = Alleen de ontbrekende
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Alleen tekstplugins (zoeken op LRCLIB staat uit)
+t-cde97170 = Alleen tekstplugins (zoeken op LRCLIB staat uit)
+
+# pt: Todas sem sincronizada
+# tr: Alle zonder gesynchroniseerd
+t-ae3e1272 = Alle zonder gesynchroniseerd
+
+# pt: {a0} já tinham
+# tr: {a0} hadden ze al
+t-bae2a1eb = { $a0 } hadden ze al
+
+# pt: {a0} sem letra melhor
+# tr: {a0} zonder betere tekst
+t-54920820 = { $a0 } zonder betere tekst
+
+# pt: {a0} sem tempos
+# tr: {a0} zonder tijden
+t-c58e5307 = { $a0 } zonder tijden
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} nieuwe gesynchroniseerde
+t-5a56b9c9 = { $a0 } nieuwe gesynchroniseerde
+
+# pt: Última procura: {r}
+# tr: Laatste zoekactie: {r}
+t-011551c3 = Laatste zoekactie: { $r }
 
 # pt: Formato barra
 # tr: Balkindeling
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 ster (klik er nogmaals op om te verwijderen)
 # tr: 1 niet gevonden · oplossen
 t-f0c896dd = 1 niet gevonden · oplossen
 
+# pt: 1 substituta para escolher
+# tr: 1 vervanger om te kiezen
+t-310e7ed3 = 1 vervanger om te kiezen
+
+# pt: 1 substituta · desfazer
+# tr: 1 vervanger · ongedaan maken
+t-2ea1f7af = 1 vervanger · ongedaan maken
+
 # pt: 4 faixas
 # tr: 4 nummers
 t-303330a5 = 4 nummers
@@ -11033,6 +11185,14 @@ t-e904a454 = DUUR
 # tr: Aflopend
 t-41c2e990 = Aflopend
 
+# pt: Deixar como está
+# tr: Laten zoals het is
+t-8ee8c0da = Laten zoals het is
+
+# pt: Desfazer todas as trocas
+# tr: Alle wissels ongedaan maken
+t-c11e5b24 = Alle wissels ongedaan maken
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Regels bewerken
 # tr: Regels bewerken…
 t-2b2e618a = Regels bewerken…
 
+# pt: Escolha as substitutas
+# tr: Kies de vervangers
+t-f7ae4de3 = Kies de vervangers
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Kies links een afspeellijst.
 t-de603032 = Kies links een afspeellijst.
@@ -11076,6 +11240,14 @@ t-fb75d413 = { $a0 } exporteren
 # pt: Faixas que casam com
 # tr: Nummers die overeenkomen met
 t-b3271972 = Nummers die overeenkomen met
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Nummers die verdwenen en terugkwamen als andere kopie van hetzelfde nummer
+t-2782fe10 = Nummers die verdwenen en terugkwamen als andere kopie van hetzelfde nummer
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Er zijn meerdere kopieën die hetzelfde nummer kunnen zijn. Kies de kopie die de plaats inneemt; er wordt geen bestand gekopieerd of gewijzigd, en elke wissel kan ongedaan worden gemaakt.
+t-57b41dd6 = Er zijn meerdere kopieën die hetzelfde nummer kunnen zijn. Kies de kopie die de plaats inneemt; er wordt geen bestand gekopieerd of gewijzigd, en elke wissel kan ongedaan worden gemaakt.
 
 # pt: Importar playlist…
 # tr: Afspeellijst importeren…
@@ -11112,6 +11284,10 @@ t-2483f684 = SJABLONEN VOOR SLIMME LIJSTEN
 # pt: Mais de um minuto
 # tr: Meer dan een minuut
 t-c05f1c5a = Meer dan een minuut
+
+# pt: Manter as trocas
+# tr: Wissels behouden
+t-38f05512 = Wissels behouden
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Maak er een met de hand, laat een slimme lijst zichzelf opbouwen met regels, of haal de lijsten die je al hebt op in M3U8, XSPF, CSV, JSON of tekst.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = Aanvragen stuurt het naar de pipeline: die zoekt, downloadt en bren
 # tr: Dynamische afspeellijst
 t-2d5a9c23 = Dynamische afspeellijst
 
+# pt: Procurando substitutas…
+# tr: Vervangers zoeken…
+t-7a521d23 = Vervangers zoeken…
+
+# pt: Procurar substituta
+# tr: Vervanger zoeken
+t-e07463af = Vervanger zoeken
+
+# pt: Procurar substitutas para todas
+# tr: Vervangers zoeken voor alle
+t-92911095 = Vervangers zoeken voor alle
+
 # pt: Renomear…
 # tr: Hernoemen…
 t-ed7efd3e = Hernoemen…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Ja
 # pt: Sortear outra ordem
 # tr: In een andere volgorde schudden
 t-2a389da7 = In een andere volgorde schudden
+
+# pt: Substituta de “{a0}”
+# tr: Vervanger van “{a0}”
+t-12b0d902 = Vervanger van “{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: NU AFGESPEELD VANAF HIER
+t-cc68760f = NU AFGESPEELD VANAF HIER
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = zonder { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} niet gevonden · oplossen
 t-d1524312 = { $a0 } niet gevonden · oplossen
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} vervangers om te kiezen
+t-1481bd5c = { $a0 } vervangers om te kiezen
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} vervangers · ongedaan maken
+t-982fd560 = { $a0 } vervangers · ongedaan maken
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} in de collectie. {a2} niet: de afspeellijst is zonder die gemaakt.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Songteksten van de plug-ins vergelijken
 # tr: Nakijken in Controle
 t-bbc55d88 = Nakijken in Controle
 
+# pt: Desfazer a troca
+# tr: Wissel ongedaan maken
+t-2448b32b = Wissel ongedaan maken
+
 # pt: EM PAUSA
 # tr: GEPAUZEERD
 t-13b1f591 = GEPAUZEERD
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Zet een .lrc-bestand met dezelfde naam naast het nummer en hij vers
 # pt: Procurar a letra de novo
 # tr: Songtekst opnieuw zoeken
 t-f482308b = Songtekst opnieuw zoeken
+
+# pt: Procurar uma letra melhor
+# tr: Zoek een betere tekst
+t-821dac8f = Zoek een betere tekst
 
 # pt: Repetir só este bloco
 # tr: Alleen dit blok herhalen
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Beschadigd bestand
 # tr: Bestand in orde
 t-bb6ceb89 = Bestand in orde
 
-# pt: Com perdas
-# tr: Met verlies
-t-83be8e63 = Met verlies
-
 # pt: Desenhando o espectro…
 # tr: Spectrum tekenen…
 t-007123be = Spectrum tekenen…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Visualizer · { $a0 } (klik om te wisselen)
 # tr: De collectie is leeg
 t-bff13d9d = De collectie is leeg
 
+# pt: Achei uma letra (sem tempos)
+# tr: Tekst gevonden (zonder tijden)
+t-9a6ab870 = Tekst gevonden (zonder tijden)
+
+# pt: Achei uma letra sincronizada
+# tr: Gesynchroniseerde tekst gevonden
+t-50a754e7 = Gesynchroniseerde tekst gevonden
+
 # pt: Coleção exportada: {a0}
 # tr: Collectie geëxporteerd: {a0}
 t-5cef719a = Collectie geëxporteerd: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Dit nummer heeft al een gesynchroniseerde tekst
+t-9252cb58 = Dit nummer heeft al een gesynchroniseerde tekst
 
 # pt: Ficar com esta
 # tr: Deze houden
@@ -14117,6 +14337,10 @@ t-a21a888f = Songtekst in het bestand geschreven
 # tr: Er is niets verwijderd: {e}
 t-cf4ebb45 = Er is niets verwijderd: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Geen betere tekst in de plugins of op LRCLIB
+t-673e466d = Geen betere tekst in de plugins of op LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: Geen gedownloade songtekst voor dit nummer
 t-de535dca = Geen gedownloade songtekst voor dit nummer
@@ -14124,6 +14348,10 @@ t-de535dca = Geen gedownloade songtekst voor dit nummer
 # pt: Procurando a letra…
 # tr: De songtekst zoeken…
 t-47deaabd = De songtekst zoeken…
+
+# pt: Procurando uma letra melhor…
+# tr: Zoeken naar een betere tekst…
+t-32f05c5c = Zoeken naar een betere tekst…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Gaat naar de prullenbak van de app: {lista}. De beoordeling en favoriet gaan over op de versie die blijft, en afspeellijsten worden bijgewerkt.

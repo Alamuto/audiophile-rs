@@ -113,7 +113,18 @@ impl Casca {
             artistas: Default::default(),
         };
         let parecidas = core_library::parecidas::parecidas(&c, fi, 20, 7, &evitar);
-        let letra = core_meta::letras::ler(std::path::Path::new(&caminho)).or_else(|| {
+        let lida = core_meta::letras::ler(std::path::Path::new(&caminho));
+        // a sincronizada guardada vence a simples das tags (o `.lrc` ao lado vence tudo)
+        let simples_das_tags = lida
+            .as_ref()
+            .is_some_and(|(l, o)| *o == Origem::Tags && !l.sincronizada());
+        let guardada_sinc = simples_das_tags
+            .then(|| self.motor.letra_online(&caminho))
+            .flatten()
+            .filter(|g| g.achou)
+            .and_then(|g| g.sincronizada.as_deref().and_then(core_meta::letras::interpretar))
+            .map(|l| (l, Origem::Lrclib));
+        let letra = guardada_sinc.or(lida).or_else(|| {
             let g = self.motor.letra_online(&caminho)?;
             if !g.achou {
                 return None;

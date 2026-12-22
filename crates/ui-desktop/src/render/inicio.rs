@@ -224,6 +224,25 @@ impl Casca {
             );
         }
 
+        // chip "Faixas": a tela Faixas da biblioteca (a mesma, com os filtros dela) no lugar das prateleiras
+        if filtro == "faixas" && !editando {
+            let faixas = if self.colecao.as_ref().is_some_and(|c| !c.faixas.is_empty()) {
+                self.tela_faixas(p, v, cx)
+            } else {
+                self.colecao_vazia(Tela::Faixas, p, v, cx)
+            };
+            return div()
+                .size_full()
+                .flex()
+                .flex_col()
+                .gap(px(18.0))
+                .child(Self::entrar(
+                    div().flex().flex_col().gap(px(18.0)).child(topo).child(pilulas),
+                    0,
+                    p,
+                ))
+                .child(div().flex_1().min_h_0().child(faixas));
+        }
         self.spotify_reler(cx);
         let mut corpo = div().flex().flex_col().gap(px(30.0)).pb(px(40.0));
         corpo = corpo.child(Self::entrar(

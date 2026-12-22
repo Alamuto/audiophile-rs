@@ -420,10 +420,6 @@ t-d098505c = Ihopparad. Tillåt nu den här mobilen på PC:n.
 # tr: Parkoppla med datorn för att begära musik
 t-c800217d = Parkoppla med datorn för att begära musik
 
-# pt: Tocando
-# tr: Spelas nu
-t-d16db10b = Spelas nu
-
 # pt: O PC está montando a lista…
 # tr: Datorn bygger listan…
 t-49ad99a7 = Datorn bygger listan…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Kontrollera stavningen eller byt filter.
 # pt: Curtidas
 # tr: Gillade
 t-ab5d87da = Gillade
-
-# pt: Deixar como está
-# tr: Lämna som den är
-t-8ee8c0da = Lämna som den är
 
 # pt: Descartar
 # tr: Kassera
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Flyttad till { $onde }
 # tr: Inget att spela: spellistan är tom.
 t-c99a7c12 = Inget att spela: spellistan är tom.
 
+# pt: Nenhuma faixa para substituir
+# tr: Inget spår att ersätta
+t-44977a3e = Inget spår att ersätta
+
 # pt: Nome trocado
 # tr: Namnet ändrades
 t-19ffb6ea = Namnet ändrades
@@ -6589,9 +6585,17 @@ t-6cce1902 = Det gick inte att spara säkerhetskopian: { $e }
 # tr: Det gick inte att ta bort: {e}
 t-7e82dac3 = Det gick inte att ta bort: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Kunde inte ångra: {e}
+t-8660cf8b = Kunde inte ångra: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Kunde inte slå ihop spellistorna: {e}
 t-d8b561d4 = Kunde inte slå ihop spellistorna: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Kunde inte söka efter ersättare: {e}
+t-12df6b66 = Kunde inte söka efter ersättare: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Gränsen måste vara större än noll.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Ta bort
 # tr: Ta bort {a0} som inte hittades?
 t-90839286 = Ta bort { $a0 } som inte hittades?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Byte ångrat: spåret blev igen det som inte hittades
+t-14dee109 = Byte ångrat: spåret blev igen det som inte hittades
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: En smart spellista väljer spår efter regler: det finns ingen post att byta.
+t-0b4f7c64 = En smart spellista väljer spår efter regler: det finns ingen post att byta.
+
 # pt: a raiz
 # tr: roten
 t-54b7717e = roten
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } i ”{ $nome }”{ $extra }
 # tr: {a0} borttagna från spellistan
 t-16b26f47 = { $a0 } borttagna från spellistan
 
+# pt: {a0} para escolher
+# tr: {a0} att välja på
+t-b7799225 = { $a0 } att välja på
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: {a0} dubbletter togs bort; den äldsta av varje behölls
 t-a9a76f23 = { $a0 } dubbletter togs bort; den äldsta av varje behölls
+
+# pt: {a0} sem par
+# tr: {a0} utan match
+t-7caef5be = { $a0 } utan match
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} bytta mot en kopia från samlingen
+t-2c965b5b = { $a0 } bytta mot en kopia från samlingen
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} byten ångrade
+t-af668d46 = { $a0 } byten ångrade
 
 # pt: “{a0}” importada: {a1}
 # tr: ”{a0}” importerades: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Bara detta, och inget mer, lämnar din dator. Det går till en priv
 # tr: Det är en detalj
 t-f2edd7de = Det är en detalj
 
+# pt: 1 estrela ou mais
+# tr: 1 stjärna eller mer
+t-7e90384c = 1 stjärna eller mer
+
+# pt: Alta resolução
+# tr: Hög upplösning
+t-ec50cb86 = Hög upplösning
+
+# pt: Com perdas
+# tr: Med förluster
+t-83be8e63 = Med förluster
+
+# pt: Limpar filtros
+# tr: Rensa filter
+t-8d4b6457 = Rensa filter
+
+# pt: Qualquer nota
+# tr: Valfritt betyg
+t-25d6a591 = Valfritt betyg
+
+# pt: Qualquer qualidade
+# tr: Valfri kvalitet
+t-33b2b191 = Valfri kvalitet
+
+# pt: Todos os artistas
+# tr: Alla artister
+t-1d7ad44f = Alla artister
+
+# pt: Todos os gêneros
+# tr: Alla genrer
+t-a44f96a7 = Alla genrer
+
+# pt: Todos os álbuns
+# tr: Alla album
+t-d28470ae = Alla album
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} stjärnor eller mer
+t-6b21e2df = { $a0 } stjärnor eller mer
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Nätverket finns bara för att folk delar, och många låter bara den som också delar ladda ner.
 t-66b92f86 = Nätverket finns bara för att folk delar, och många låter bara den som också delar ladda ner.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Fäst i Bibliotek
 # tr: Genre · {a0}
 t-eebede2f = Genre · { $a0 }
 
+# pt: Ir para o Início
+# tr: Gå till Start
+t-9ebc844d = Gå till Start
+
 # pt: Lista inteligente
 # tr: Smart lista
 t-56ed3f34 = Smart lista
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Spellista
 # tr: Ditt bibliotek
 t-8810413c = Ditt bibliotek
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Ditt bibliotek: gå till Start
+t-5e567330 = Ditt bibliotek: gå till Start
+
+# pt: Tocando
+# tr: Spelas nu
+t-d16db10b = Spelas nu
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Avbröts. {r}
+t-fc7363d1 = Avbröts. { $r }
+
+# pt: Cancelando…
+# tr: Avbryter…
+t-9461bb6f = Avbryter…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Slå på internettexter eller installera ett textplugin
+t-1c643108 = Slå på internettexter eller installera ett textplugin
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: På LRCLIB (installera ett textplugin först för att söka där)
+t-9d9fb240 = På LRCLIB (installera ett textplugin först för att söka där)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Stoppades utan internet ({e}). {r}
+t-2b43257c = Stoppades utan internet ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Först textplugin, sedan LRCLIB
+t-0038ad16 = Först textplugin, sedan LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Söker {a0} av {a1} · {a2}
+t-758a7528 = Söker { $a0 } av { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Sök texter
+t-35d86796 = Sök texter
+
+# pt: Só as que faltam
+# tr: Bara de som saknas
+t-75104d08 = Bara de som saknas
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Bara textplugin (sökning på LRCLIB är av)
+t-cde97170 = Bara textplugin (sökning på LRCLIB är av)
+
+# pt: Todas sem sincronizada
+# tr: Alla utan synkroniserad
+t-ae3e1272 = Alla utan synkroniserad
+
+# pt: {a0} já tinham
+# tr: {a0} hade redan
+t-bae2a1eb = { $a0 } hade redan
+
+# pt: {a0} sem letra melhor
+# tr: {a0} utan bättre text
+t-54920820 = { $a0 } utan bättre text
+
+# pt: {a0} sem tempos
+# tr: {a0} utan tidskoder
+t-c58e5307 = { $a0 } utan tidskoder
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} nya synkroniserade
+t-5a56b9c9 = { $a0 } nya synkroniserade
+
+# pt: Última procura: {r}
+# tr: Senaste sökning: {r}
+t-011551c3 = Senaste sökning: { $r }
 
 # pt: Formato barra
 # tr: Fältformat
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 stjärna (klicka igen för att ta bort)
 # tr: 1 hittades inte · åtgärda
 t-f0c896dd = 1 hittades inte · åtgärda
 
+# pt: 1 substituta para escolher
+# tr: 1 ersättare att välja
+t-310e7ed3 = 1 ersättare att välja
+
+# pt: 1 substituta · desfazer
+# tr: 1 ersättare · ångra
+t-2ea1f7af = 1 ersättare · ångra
+
 # pt: 4 faixas
 # tr: 4 låtar
 t-303330a5 = 4 låtar
@@ -11033,6 +11185,14 @@ t-e904a454 = LÄNGD
 # tr: Fallande
 t-41c2e990 = Fallande
 
+# pt: Deixar como está
+# tr: Lämna som den är
+t-8ee8c0da = Lämna som den är
+
+# pt: Desfazer todas as trocas
+# tr: Ångra alla byten
+t-c11e5b24 = Ångra alla byten
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Redigera regler
 # tr: Redigera regler…
 t-2b2e618a = Redigera regler…
 
+# pt: Escolha as substitutas
+# tr: Välj ersättare
+t-f7ae4de3 = Välj ersättare
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Välj en spellista till vänster.
 t-de603032 = Välj en spellista till vänster.
@@ -11076,6 +11240,14 @@ t-fb75d413 = Exportera { $a0 }
 # pt: Faixas que casam com
 # tr: Låtar som matchar
 t-b3271972 = Låtar som matchar
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Spår som försvann och kom tillbaka som en annan kopia av samma låt
+t-2782fe10 = Spår som försvann och kom tillbaka som en annan kopia av samma låt
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Det kan finnas fler än en kopia av samma låt. Välj den som tar dess plats; ingen fil kopieras eller ändras, och varje byte kan ångras.
+t-57b41dd6 = Det kan finnas fler än en kopia av samma låt. Välj den som tar dess plats; ingen fil kopieras eller ändras, och varje byte kan ångras.
 
 # pt: Importar playlist…
 # tr: Importera spellista…
@@ -11112,6 +11284,10 @@ t-2483f684 = MALLAR FÖR SMARTA LISTOR
 # pt: Mais de um minuto
 # tr: Över en minut
 t-c05f1c5a = Över en minut
+
+# pt: Manter as trocas
+# tr: Behåll byten
+t-38f05512 = Behåll byten
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Bygg en för hand, låt en smart lista bygga sig själv utifrån regler, eller hämta de du redan har i M3U8, XSPF, CSV, JSON eller text.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = Be om skickar den till pipelinen: den söker, hämtar och för den 
 # tr: Dynamisk spellista
 t-2d5a9c23 = Dynamisk spellista
 
+# pt: Procurando substitutas…
+# tr: Söker efter ersättare…
+t-7a521d23 = Söker efter ersättare…
+
+# pt: Procurar substituta
+# tr: Sök ersättare
+t-e07463af = Sök ersättare
+
+# pt: Procurar substitutas para todas
+# tr: Sök ersättare för alla
+t-92911095 = Sök ersättare för alla
+
 # pt: Renomear…
 # tr: Byt namn…
 t-ed7efd3e = Byt namn…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Ja
 # pt: Sortear outra ordem
 # tr: Blanda till en annan ordning
 t-2a389da7 = Blanda till en annan ordning
+
+# pt: Substituta de “{a0}”
+# tr: Ersättare till ”{a0}”
+t-12b0d902 = Ersättare till ”{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: SPELAS HÄRIFRÅN
+t-cc68760f = SPELAS HÄRIFRÅN
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = utan { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} hittades inte · åtgärda
 t-d1524312 = { $a0 } hittades inte · åtgärda
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} ersättare att välja
+t-1481bd5c = { $a0 } ersättare att välja
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} ersättare · ångra
+t-982fd560 = { $a0 } ersättare · ångra
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} i samlingen. {a2} inte: spellistan skapades utan dem.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Jämför tilläggens låttexter
 # tr: Kontrollera i Granskaren
 t-bbc55d88 = Kontrollera i Granskaren
 
+# pt: Desfazer a troca
+# tr: Ångra bytet
+t-2448b32b = Ångra bytet
+
 # pt: EM PAUSA
 # tr: PAUSAD
 t-13b1f591 = PAUSAD
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Lägg en .lrc-fil med samma namn bredvid låten så visas texten h�
 # pt: Procurar a letra de novo
 # tr: Sök låttexten igen
 t-f482308b = Sök låttexten igen
+
+# pt: Procurar uma letra melhor
+# tr: Sök en bättre text
+t-821dac8f = Sök en bättre text
 
 # pt: Repetir só este bloco
 # tr: Upprepa bara det här blocket
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Skadad fil
 # tr: Hel fil
 t-bb6ceb89 = Hel fil
 
-# pt: Com perdas
-# tr: Med förluster
-t-83be8e63 = Med förluster
-
 # pt: Desenhando o espectro…
 # tr: Ritar spektrumet…
 t-007123be = Ritar spektrumet…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Visualiserare · { $a0 } (klicka för att byta)
 # tr: Samlingen är tom
 t-bff13d9d = Samlingen är tom
 
+# pt: Achei uma letra (sem tempos)
+# tr: Hittade en text (utan tidskoder)
+t-9a6ab870 = Hittade en text (utan tidskoder)
+
+# pt: Achei uma letra sincronizada
+# tr: Hittade en synkroniserad text
+t-50a754e7 = Hittade en synkroniserad text
+
 # pt: Coleção exportada: {a0}
 # tr: Samlingen exporterad: {a0}
 t-5cef719a = Samlingen exporterad: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Det här spåret har redan en synkroniserad text
+t-9252cb58 = Det här spåret har redan en synkroniserad text
 
 # pt: Ficar com esta
 # tr: Behåll den här
@@ -14117,6 +14337,10 @@ t-a21a888f = Låttexten skriven i filen
 # tr: Inget togs bort: {e}
 t-cf4ebb45 = Inget togs bort: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Ingen bättre text i plugin eller på LRCLIB
+t-673e466d = Ingen bättre text i plugin eller på LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: Det finns ingen nedladdad låttext för spåret
 t-de535dca = Det finns ingen nedladdad låttext för spåret
@@ -14124,6 +14348,10 @@ t-de535dca = Det finns ingen nedladdad låttext för spåret
 # pt: Procurando a letra…
 # tr: Söker efter texten…
 t-47deaabd = Söker efter texten…
+
+# pt: Procurando uma letra melhor…
+# tr: Söker efter en bättre text…
+t-32f05c5c = Söker efter en bättre text…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Hamnar i appens papperskorg: {lista}. Betyget och favoriten flyttas till den som blir kvar, och spellistorna uppdateras.

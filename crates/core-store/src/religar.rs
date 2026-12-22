@@ -14,7 +14,7 @@ use crate::texto::dobrar;
 use crate::{Banco, Res, agora_s};
 
 /// Diferença de duração em que duas cópias ainda são a mesma gravação.
-const FOLGA_MS: i64 = 3000;
+pub(crate) const FOLGA_MS: i64 = 3000;
 
 /// Uma troca sugerida numa playlist.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -41,17 +41,17 @@ struct Candidata {
 }
 
 /// Só letras e números, sem acento nem caixa ("Weird Fishes_ Arpeggi" = "Weird Fishes/Arpeggi").
-fn chave(s: &str) -> String {
+pub(crate) fn chave(s: &str) -> String {
     dobrar(s).chars().filter(|c| c.is_alphanumeric()).collect()
 }
 
 /// O primeiro artista de ";A;;B;".
-fn principal(artistas: &str) -> &str {
+pub(crate) fn principal(artistas: &str) -> &str {
     artistas.split(';').find(|a| !a.trim().is_empty()).unwrap_or("").trim()
 }
 
 /// Os títulos que um nome de arquivo pode ter: "07 - Nude", "Radiohead - In Rainbows - 03 - Nude".
-fn titulos_do_arquivo(caminho: &str) -> Vec<String> {
+pub(crate) fn titulos_do_arquivo(caminho: &str) -> Vec<String> {
     let nome = caminho.rsplit(['/', '\\']).next().unwrap_or(caminho);
     let nome = nome.rsplit_once('.').map_or(nome, |(n, _)| n);
     let sem_numero = nome

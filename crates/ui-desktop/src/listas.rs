@@ -73,6 +73,17 @@ pub enum AcaoLista {
     Consertar,
     /// Marca ou desmarca a i-ésima sugestão.
     MarcarConserto(usize),
+    /// Procura uma cópia na coleção para as faixas que sumiram da playlist aberta (`None`: todas) e troca
+    /// as certas; as duvidosas vão para a escolha.
+    ProcurarSubstitutas(i64, Option<Vec<String>>),
+    /// No diálogo de escolha: a entrada `i` fica com a opção `j` (`None`: deixa como está).
+    EscolherSubstituta(usize, Option<usize>),
+    /// Abre a escolha das substitutas que ficaram em dúvida.
+    AbrirEscolhas,
+    /// Volta as trocas por substitutas (ids de `playlist_trocas`).
+    DesfazerTrocas(Vec<i64>),
+    /// As trocas da playlist aberta ficam (somem da lista de desfazer).
+    ManterTrocas,
     /// Pede à esteira o i-ésimo álbum do diálogo "Álbuns que faltam".
     PedirQueFalta(usize),
     Estrelas {
@@ -255,6 +266,8 @@ pub enum Dialogo {
     RedeSoulseek,
     /// faixas de playlist que saíram da coleção e a cópia sugerida (marcada ou não)
     Consertar(Vec<(core_store::religar::Conserto, bool)>),
+    /// substitutas em dúvida: a entrada e a opção escolhida (`None`: deixa como está)
+    Substitutas(Vec<(core_store::substitutas::Falta, Option<usize>)>),
     // R5.5: o que vai para um aparelho
     Escolha(Box<crate::aparelhos_ui::EditorEscolha>),
     /// a prévia de um relato (em `feedback.pronto`)
@@ -316,6 +329,12 @@ pub struct Listas {
     pub facetas: Vec<(Campo, String, usize)>,
     /// O que a playlist aberta ainda espera do Spotify.
     pub faltam: Rc<Vec<engine::spotify::ItemSpotify>>,
+    /// As trocas por substitutas da playlist aberta que ainda podem ser desfeitas.
+    pub trocas: Rc<Vec<core_store::substitutas::Troca>>,
+    /// Substitutas em dúvida da playlist aberta (a procura automática não troca sozinha: pergunta).
+    pub escolher: Vec<core_store::substitutas::Falta>,
+    /// A procura de substitutas está rodando nesta playlist.
+    pub procurando: Option<i64>,
 }
 
 impl Listas {
@@ -474,8 +493,14 @@ impl Casca {
         let Some(p) = self.listas.selecionada().cloned() else {
             self.listas.itens = Rc::default();
             self.listas.faltam = Rc::default();
+            self.listas.trocas = Rc::default();
             return;
         };
+        self.listas.trocas = Rc::new(if p.regras.is_empty() {
+            self.motor.com_banco(|b| b.trocas_da_playlist(p.id)).unwrap_or_default()
+        } else {
+            Vec::new()
+        });
         self.listas.faltam = Rc::new(if p.regras.is_empty() {
             self.motor.spotify_faltam(p.id).unwrap_or_default()
         } else {
@@ -863,6 +888,36 @@ impl Casca {
                     Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
                 }
             }
+            Some(Dialogo::Substitutas(v)) => {
+                let trocas: Vec<(i64, String, String)> = v
+                    .iter()
+                    .filter_map(|(f, j)| match (&f.par, j) {
+                        (core_store::substitutas::Par::Varias(o), Some(j)) => {
+                            o.get(*j).map(|o| (f.playlist, f.de.clone(), o.caminho.clone()))
+                        }
+                        _ => None,
+                    })
+                    .collect();
+                self.fechar_dialogo(window, cx);
+                let mut n = 0;
+                for (pl, de, para) in &trocas {
+                    match self.motor.usar_substituta(*pl, de, para) {
+                        Ok(ids) => n += usize::from(!ids.is_empty()),
+                        Err(e) => {
+                            self.avisar(trf!("Não deu para trocar: {e}", e = e), true);
+                            break;
+                        }
+                    }
+                }
+                if n > 0 {
+                    self.recarregar_listas();
+                    self.avisar(
+                        trf!("{a0} trocadas por uma cópia da coleção", a0 = plural_faixas(n)),
+                        false,
+                    );
+                    self.tocar_som(Som::Chegou);
+                }
+            }
             Some(Dialogo::Escolha(_)) => {
                 self.executar_aparelhos(&crate::aparelhos_ui::AcaoAparelhos::EscSalvar, window, cx)
             }
@@ -951,14 +1006,20 @@ impl Casca {
         match a {
             AcaoLista::PedirQueFalta(i) => self.pedir_que_falta(*i, window, cx),
             AcaoLista::Selecionar(id) => {
+                let abriu = self.listas.sel != Some(*id) || self.tela != Tela::Playlists;
                 if self.listas.sel != Some(*id) {
                     self.listas.sel = Some(*id);
                     self.listas.filtro = None;
+                    self.listas.escolher.clear();
                     self.recalcular_itens();
                     self.alvo_trocar_lista();
                 }
                 if self.tela != Tela::Playlists {
                     self.ir(Tela::Playlists);
+                }
+                // uma vez por abertura, por trás: as que sumiram procuram uma cópia na coleção
+                if abriu && self.listas.itens.iter().any(|i| i.fi.is_none()) {
+                    self.procurar_substitutas(*id, None, false, cx);
                 }
             }
             AcaoLista::AlternarPasta(id) => {
@@ -1133,6 +1194,7 @@ impl Casca {
                 }
                 let caminhos = self.listas.itens.iter().map(|it| it.caminho.clone()).collect();
                 self.icone_playlist = Some((capas, caminhos));
+                self.lista_tocando = self.listas.sel;
                 self.atualizar_icone_da_janela();
             }
             AcaoLista::Exportar(id, formato) => self.exportar(*id, *formato, cx),
@@ -1224,6 +1286,56 @@ impl Casca {
                     && let Some(x) = v.get_mut(*i)
                 {
                     x.1 = !x.1;
+                }
+            }
+            AcaoLista::ProcurarSubstitutas(id, so) => {
+                let Some(p) = self.listas.playlist(*id) else { return };
+                if !p.regras.is_empty() {
+                    self.avisar(
+                        tr!("Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar."),
+                        false,
+                    );
+                    return;
+                }
+                let id = p.id;
+                self.fechar_menu_ctx();
+                self.procurar_substitutas(id, so.clone(), true, cx);
+            }
+            AcaoLista::AbrirEscolhas => {
+                let v: Vec<_> = self.listas.escolher.drain(..).map(|f| (f, Some(0))).collect();
+                if !v.is_empty() {
+                    self.abrir_dialogo_simples(Dialogo::Substitutas(v));
+                }
+            }
+            AcaoLista::EscolherSubstituta(i, j) => {
+                if let Some(Dialogo::Substitutas(v)) = self.listas.dialogo.as_mut()
+                    && let Some(x) = v.get_mut(*i)
+                {
+                    x.1 = *j;
+                }
+            }
+            AcaoLista::DesfazerTrocas(ids) => {
+                self.fechar_menu_ctx();
+                match self.motor.desfazer_trocas(ids) {
+                    Ok(n) => {
+                        self.recarregar_listas();
+                        self.avisar(
+                            if n == 1 {
+                                tr!("Troca desfeita: a faixa voltou a ser a que não foi encontrada").to_owned()
+                            } else {
+                                trf!("{a0} trocas desfeitas", a0 = crate::render::formatar_num(n as u64))
+                            },
+                            false,
+                        );
+                    }
+                    Err(e) => self.avisar(trf!("Não deu para desfazer: {e}", e = e), true),
+                }
+            }
+            AcaoLista::ManterTrocas => {
+                if let Some(id) = self.listas.sel
+                    && self.motor.com_banco(|b| b.esquecer_trocas(id)).is_ok()
+                {
+                    self.listas.trocas = Rc::default();
                 }
             }
             AcaoLista::TirarFaltando => {
@@ -1547,6 +1659,84 @@ impl Casca {
                     let pasta = ed.pasta;
                     self.abrir_regras(id, pasta, nome, r, window, cx);
                 }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ substitutas
+
+    /// Procura, por trás, uma cópia na coleção para as faixas que sumiram da playlist `id` e troca as certas.
+    /// `manual`: a pessoa pediu (mostra o resultado mesmo sem nada achado e já abre a escolha das duvidosas).
+    pub fn procurar_substitutas(&mut self, id: i64, so: Option<Vec<String>>, manual: bool, cx: &mut Context<Self>) {
+        if self.listas.procurando == Some(id) {
+            return;
+        }
+        self.listas.procurando = Some(id);
+        let motor = self.motor.clone();
+        cx.spawn(async move |this, cx| {
+            let r = cx
+                .background_executor()
+                .spawn(async move { motor.substitutas(id, so.as_deref()) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.listas.procurando = None;
+                match r {
+                    Ok(r) => me.depois_das_substitutas(id, r, manual),
+                    Err(e) => {
+                        if manual {
+                            me.avisar(trf!("Não deu para procurar substitutas: {e}", e = e), true);
+                        }
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    pub(crate) fn depois_das_substitutas(&mut self, id: i64, r: engine::Substitutas, manual: bool) {
+        let escolher = r.escolher.len();
+        if r.trocadas > 0 {
+            self.recarregar_listas();
+            self.tocar_som(Som::Chegou);
+        }
+        let mut duvidas = r.escolher;
+        if manual {
+            if self.listas.sel == Some(id) {
+                self.listas.escolher.clear();
+            }
+        } else if self.listas.sel == Some(id) {
+            self.listas.escolher = std::mem::take(&mut duvidas);
+        }
+        if !manual && r.trocadas == 0 && escolher == 0 {
+            return;
+        }
+        let mut partes = Vec::new();
+        if r.trocadas > 0 {
+            partes.push(trf!(
+                "{a0} trocadas por uma cópia da coleção",
+                a0 = plural_faixas(r.trocadas)
+            ));
+        }
+        if escolher > 0 {
+            partes.push(trf!(
+                "{a0} para escolher",
+                a0 = crate::render::formatar_num(escolher as u64)
+            ));
+        }
+        if r.sem_par > 0 {
+            partes.push(trf!("{a0} sem par", a0 = crate::render::formatar_num(r.sem_par as u64)));
+        }
+        if partes.is_empty() {
+            partes.push(tr!("Nenhuma faixa para substituir").to_owned());
+        }
+        self.avisar(partes.join(" · "), false);
+        if manual && !duvidas.is_empty() {
+            if self.listas.dialogo.is_none() {
+                let v: Vec<_> = duvidas.into_iter().map(|f| (f, Some(0))).collect();
+                self.abrir_dialogo_simples(Dialogo::Substitutas(v));
+            } else if self.listas.sel == Some(id) {
+                self.listas.escolher = duvidas;
             }
         }
     }

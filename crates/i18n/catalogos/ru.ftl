@@ -420,10 +420,6 @@ t-d098505c = Связано. Теперь разрешите этот телеф
 # tr: Свяжите телефон с ПК, чтобы заказывать музыку
 t-c800217d = Свяжите телефон с ПК, чтобы заказывать музыку
 
-# pt: Tocando
-# tr: Играет
-t-d16db10b = Играет
-
 # pt: O PC está montando a lista…
 # tr: Компьютер составляет список…
 t-49ad99a7 = Компьютер составляет список…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Проверьте написание или смените фил�
 # pt: Curtidas
 # tr: Понравилось
 t-ab5d87da = Понравилось
-
-# pt: Deixar como está
-# tr: Оставить как есть
-t-8ee8c0da = Оставить как есть
 
 # pt: Descartar
 # tr: Отменить
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Перемещено: { $onde }
 # tr: Нечего играть: плейлист пуст.
 t-c99a7c12 = Нечего играть: плейлист пуст.
 
+# pt: Nenhuma faixa para substituir
+# tr: Нет трека для замены
+t-44977a3e = Нет трека для замены
+
 # pt: Nome trocado
 # tr: Название изменено
 t-19ffb6ea = Название изменено
@@ -6589,9 +6585,17 @@ t-6cce1902 = Не удалось сохранить резервную копи�
 # tr: Не удалось удалить: {e}
 t-7e82dac3 = Не удалось удалить: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Не удалось отменить: {e}
+t-8660cf8b = Не удалось отменить: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Не удалось объединить плейлисты: {e}
 t-d8b561d4 = Не удалось объединить плейлисты: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Не удалось найти замены: {e}
+t-12df6b66 = Не удалось найти замены: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Лимит должен быть больше нуля.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Убрать
 # tr: Убрать ненайденные ({a0})?
 t-90839286 = Убрать ненайденные ({ $a0 })?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Замена отменена: трек снова стал тем, который не был найден
+t-14dee109 = Замена отменена: трек снова стал тем, который не был найден
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Умный плейлист выбирает треки по правилам: здесь нет записи для замены.
+t-0b4f7c64 = Умный плейлист выбирает треки по правилам: здесь нет записи для замены.
+
 # pt: a raiz
 # tr: корень
 t-54b7717e = корень
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } в «{ $nome }»{ $extra }
 # tr: {a0} убрано из плейлиста
 t-16b26f47 = { $a0 } убрано из плейлиста
 
+# pt: {a0} para escolher
+# tr: {a0} для выбора
+t-b7799225 = { $a0 } для выбора
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: Удалено повторов: {a0}; оставлен самый старый из каждого
 t-a9a76f23 = Удалено повторов: { $a0 }; оставлен самый старый из каждого
+
+# pt: {a0} sem par
+# tr: {a0} без пары
+t-7caef5be = { $a0 } без пары
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} заменено копией из коллекции
+t-2c965b5b = { $a0 } заменено копией из коллекции
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} отменённых замен
+t-af668d46 = { $a0 } отменённых замен
 
 # pt: “{a0}” importada: {a1}
 # tr: «{a0}» импортирован: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Только это, и ничего больше, покидает
 # tr: Это мелочь
 t-f2edd7de = Это мелочь
 
+# pt: 1 estrela ou mais
+# tr: От 1 звезды
+t-7e90384c = От 1 звезды
+
+# pt: Alta resolução
+# tr: Hi-Res
+t-ec50cb86 = Hi-Res
+
+# pt: Com perdas
+# tr: С потерями
+t-83be8e63 = С потерями
+
+# pt: Limpar filtros
+# tr: Сбросить фильтры
+t-8d4b6457 = Сбросить фильтры
+
+# pt: Qualquer nota
+# tr: Любая оценка
+t-25d6a591 = Любая оценка
+
+# pt: Qualquer qualidade
+# tr: Любое качество
+t-33b2b191 = Любое качество
+
+# pt: Todos os artistas
+# tr: Все исполнители
+t-1d7ad44f = Все исполнители
+
+# pt: Todos os gêneros
+# tr: Все жанры
+t-a44f96a7 = Все жанры
+
+# pt: Todos os álbuns
+# tr: Все альбомы
+t-d28470ae = Все альбомы
+
+# pt: {a0} estrelas ou mais
+# tr: От {a0} звёзд
+t-6b21e2df = От { $a0 } звёзд
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Сеть существует только потому, что люди делятся, и многие позволяют скачивать только тем, кто тоже делится.
 t-66b92f86 = Сеть существует только потому, что люди делятся, и многие позволяют скачивать только тем, кто тоже делится.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Закрепить в медиатеке
 # tr: Жанр · {a0}
 t-eebede2f = Жанр · { $a0 }
 
+# pt: Ir para o Início
+# tr: Перейти на главную
+t-9ebc844d = Перейти на главную
+
 # pt: Lista inteligente
 # tr: Умный список
 t-56ed3f34 = Умный список
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Плейлист
 # tr: Ваша медиатека
 t-8810413c = Ваша медиатека
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Ваша медиатека: перейти на главную
+t-5e567330 = Ваша медиатека: перейти на главную
+
+# pt: Tocando
+# tr: Играет
+t-d16db10b = Играет
+
 # pt: Álbum · {a0}
 # tr: Альбом · {a0}
 t-99707263 = Альбом · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Отменено. {r}
+t-fc7363d1 = Отменено. { $r }
+
+# pt: Cancelando…
+# tr: Отмена…
+t-9461bb6f = Отмена…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Включите интернет-тексты или установите плагин текстов
+t-1c643108 = Включите интернет-тексты или установите плагин текстов
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: В LRCLIB (сначала установите плагин текстов, чтобы искать в нём)
+t-9d9fb240 = В LRCLIB (сначала установите плагин текстов, чтобы искать в нём)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Остановлено без интернета ({e}). {r}
+t-2b43257c = Остановлено без интернета ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Сначала плагины текстов, потом LRCLIB
+t-0038ad16 = Сначала плагины текстов, потом LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Поиск {a0} из {a1} · {a2}
+t-758a7528 = Поиск { $a0 } из { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Искать тексты
+t-35d86796 = Искать тексты
+
+# pt: Só as que faltam
+# tr: Только недостающие
+t-75104d08 = Только недостающие
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Только плагины текстов (поиск в LRCLIB выключен)
+t-cde97170 = Только плагины текстов (поиск в LRCLIB выключен)
+
+# pt: Todas sem sincronizada
+# tr: Все без синхронизированных
+t-ae3e1272 = Все без синхронизированных
+
+# pt: {a0} já tinham
+# tr: {a0} уже были
+t-bae2a1eb = { $a0 } уже были
+
+# pt: {a0} sem letra melhor
+# tr: {a0} без более качественного текста
+t-54920820 = { $a0 } без более качественного текста
+
+# pt: {a0} sem tempos
+# tr: {a0} без таймкодов
+t-c58e5307 = { $a0 } без таймкодов
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} новых синхронизированных
+t-5a56b9c9 = { $a0 } новых синхронизированных
+
+# pt: Última procura: {r}
+# tr: Последний поиск: {r}
+t-011551c3 = Последний поиск: { $r }
 
 # pt: Formato barra
 # tr: Макет-панель
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 звезда (нажмите ещё раз, чтобы убрат
 # tr: 1 не найден · исправить
 t-f0c896dd = 1 не найден · исправить
 
+# pt: 1 substituta para escolher
+# tr: 1 замена для выбора
+t-310e7ed3 = 1 замена для выбора
+
+# pt: 1 substituta · desfazer
+# tr: 1 замена · отменить
+t-2ea1f7af = 1 замена · отменить
+
 # pt: 4 faixas
 # tr: 4 трека
 t-303330a5 = 4 трека
@@ -11033,6 +11185,14 @@ t-e904a454 = ДЛИТЕЛЬНОСТЬ
 # tr: По убыванию
 t-41c2e990 = По убыванию
 
+# pt: Deixar como está
+# tr: Оставить как есть
+t-8ee8c0da = Оставить как есть
+
+# pt: Desfazer todas as trocas
+# tr: Отменить все замены
+t-c11e5b24 = Отменить все замены
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Изменить правила
 # tr: Изменить правила…
 t-2b2e618a = Изменить правила…
 
+# pt: Escolha as substitutas
+# tr: Выберите замены
+t-f7ae4de3 = Выберите замены
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Выберите плейлист слева.
 t-de603032 = Выберите плейлист слева.
@@ -11076,6 +11240,14 @@ t-fb75d413 = Экспортировать { $a0 }
 # pt: Faixas que casam com
 # tr: Треки, подходящие под
 t-b3271972 = Треки, подходящие под
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Треки, которые пропали и вернулись как другая копия той же песни
+t-2782fe10 = Треки, которые пропали и вернулись как другая копия той же песни
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Может быть несколько копий одной песни. Выберите ту, которая займёт место; ни один файл не копируется и не меняется, а каждую замену можно отменить.
+t-57b41dd6 = Может быть несколько копий одной песни. Выберите ту, которая займёт место; ни один файл не копируется и не меняется, а каждую замену можно отменить.
 
 # pt: Importar playlist…
 # tr: Импортировать плейлист…
@@ -11112,6 +11284,10 @@ t-2483f684 = ШАБЛОНЫ УМНЫХ СПИСКОВ
 # pt: Mais de um minuto
 # tr: Больше минуты
 t-c05f1c5a = Больше минуты
+
+# pt: Manter as trocas
+# tr: Оставить замены
+t-38f05512 = Оставить замены
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Соберите плейлист вручную, позвольте умному списку собираться самому по правилам или принесите уже имеющиеся в M3U8, XSPF, CSV, JSON или тексте.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = «Заказать» отправляет в конвейер: он
 # tr: Динамический плейлист
 t-2d5a9c23 = Динамический плейлист
 
+# pt: Procurando substitutas…
+# tr: Поиск замен…
+t-7a521d23 = Поиск замен…
+
+# pt: Procurar substituta
+# tr: Найти замену
+t-e07463af = Найти замену
+
+# pt: Procurar substitutas para todas
+# tr: Найти замены для всех
+t-92911095 = Найти замены для всех
+
 # pt: Renomear…
 # tr: Переименовать…
 t-ed7efd3e = Переименовать…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Да
 # pt: Sortear outra ordem
 # tr: Перемешать в другом порядке
 t-2a389da7 = Перемешать в другом порядке
+
+# pt: Substituta de “{a0}”
+# tr: Замена для «{a0}»
+t-12b0d902 = Замена для «{ $a0 }»
+
+# pt: TOCANDO DAQUI
+# tr: ИГРАЕТ ОТСЮДА
+t-cc68760f = ИГРАЕТ ОТСЮДА
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = без { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} не найдены · исправить
 t-d1524312 = { $a0 } не найдены · исправить
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} замен для выбора
+t-1481bd5c = { $a0 } замен для выбора
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} замен · отменить
+t-982fd560 = { $a0 } замен · отменить
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} в коллекции. {a2} нет: плейлист создан без них.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Сравнить тексты плагинов
 # tr: Посмотреть в Проверке
 t-bbc55d88 = Посмотреть в Проверке
 
+# pt: Desfazer a troca
+# tr: Отменить замену
+t-2448b32b = Отменить замену
+
 # pt: EM PAUSA
 # tr: НА ПАУЗЕ
 t-13b1f591 = НА ПАУЗЕ
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Положите файл .lrc с тем же именем рядо
 # pt: Procurar a letra de novo
 # tr: Искать текст снова
 t-f482308b = Искать текст снова
+
+# pt: Procurar uma letra melhor
+# tr: Искать текст получше
+t-821dac8f = Искать текст получше
 
 # pt: Repetir só este bloco
 # tr: Повторять только этот блок
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Файл повреждён
 # tr: Файл цел
 t-bb6ceb89 = Файл цел
 
-# pt: Com perdas
-# tr: С потерями
-t-83be8e63 = С потерями
-
 # pt: Desenhando o espectro…
 # tr: Рисуем спектр…
 t-007123be = Рисуем спектр…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Визуализатор · { $a0 } (клик переключае�
 # tr: Коллекция пуста
 t-bff13d9d = Коллекция пуста
 
+# pt: Achei uma letra (sem tempos)
+# tr: Найден текст (без таймкодов)
+t-9a6ab870 = Найден текст (без таймкодов)
+
+# pt: Achei uma letra sincronizada
+# tr: Найден синхронизированный текст
+t-50a754e7 = Найден синхронизированный текст
+
 # pt: Coleção exportada: {a0}
 # tr: Коллекция экспортирована: {a0}
 t-5cef719a = Коллекция экспортирована: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: У этого трека уже есть синхронизированный текст
+t-9252cb58 = У этого трека уже есть синхронизированный текст
 
 # pt: Ficar com esta
 # tr: Оставить эту
@@ -14117,6 +14337,10 @@ t-a21a888f = Текст записан в файл
 # tr: Ничего не удалено: {e}
 t-cf4ebb45 = Ничего не удалено: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: В плагинах и в LRCLIB нет текста получше
+t-673e466d = В плагинах и в LRCLIB нет текста получше
+
 # pt: Não há letra baixada para esta faixa
 # tr: Для этого трека нет скачанного текста
 t-de535dca = Для этого трека нет скачанного текста
@@ -14124,6 +14348,10 @@ t-de535dca = Для этого трека нет скачанного текст
 # pt: Procurando a letra…
 # tr: Ищем текст…
 t-47deaabd = Ищем текст…
+
+# pt: Procurando uma letra melhor…
+# tr: Поиск текста получше…
+t-32f05c5c = Поиск текста получше…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Попадёт в корзину приложения: {lista}. Оценка и отметка «нравится» перейдут к оставшейся, плейлисты обновятся.

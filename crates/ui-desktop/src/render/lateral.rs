@@ -217,19 +217,76 @@ impl Casca {
         let n = linhas.len();
         let vv = *v;
         let l2 = linhas.clone();
+        // o título leva ao Início: hover do acento, foco pelo teclado (Tab) com anel, Enter ou Espaço
+        let h_tit = self.v("h_lat_titulo", 0.0);
+        let p_tit = self.v("p_lat_titulo", 1.0);
+        let anel = v.ac();
+        let titulo = div()
+            .id("lat_titulo")
+            .track_focus(&self.foco_biblioteca)
+            .tab_index(0)
+            .botao_a11y(tr!("Sua biblioteca: ir para o Início"))
+            .flex_1()
+            .min_w_0()
+            .h(px(32.0))
+            .px(px(6.0))
+            .rounded(px(t().raio.medium))
+            .border_2()
+            .border_color(gpui_kit::transparent_black())
+            .focus_visible(move |s| s.border_color(anel))
+            .bg(v.ac_a(0.08 * h_tit + 0.06 * (1.0 - p_tit) / 0.02))
+            .flex()
+            .items_center()
+            .gap(px(8.0))
+            .cursor_pointer()
+            .child(ico("library", 18.0, if h_tit > 0.5 { v.texto() } else { v.fraco() }))
+            .child(
+                tipo(div(), t().tipo.headline)
+                    .truncate()
+                    .text_color(v.texto())
+                    .child(tr!("Sua biblioteca")),
+            )
+            .tooltip(|w, cx| Tooltip::new(tr!("Ir para o Início")).build(w, cx))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_lat_titulo", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|me, _, _, cx| {
+                    me.alvo("p_lat_titulo", "snappy", 0.98);
+                    cx.notify();
+                }),
+            )
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(|me, _, _, cx| {
+                    me.alvo("p_lat_titulo", "snappy", 1.0);
+                    cx.notify();
+                }),
+            )
+            .on_click(cx.listener(|me, e: &ClickEvent, w, cx| {
+                me.executar(&Acao::Ir(Tela::Inicio), w, cx);
+                // com o mouse, o teclado volta para os atalhos do app
+                if !e.is_keyboard() {
+                    w.focus(&me.foco, cx);
+                }
+                cx.notify();
+            }))
+            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+                if matches!(ev.keystroke.key.as_str(), "enter" | "space") {
+                    cx.stop_propagation();
+                    me.executar(&Acao::Ir(Tela::Inicio), w, cx);
+                    cx.notify();
+                }
+            }));
         let cabeca = div()
             .flex()
             .items_center()
             .gap(px(6.0))
-            .px(px(8.0))
+            .px(px(2.0))
             .pb(px(8.0))
-            .child(ico("library", 18.0, v.fraco()))
-            .child(
-                tipo(div(), t().tipo.headline)
-                    .flex_1()
-                    .text_color(v.texto())
-                    .child(tr!("Sua biblioteca")),
-            )
+            .child(titulo)
             .child(self.botao_icone(
                 "lat_nova",
                 "list-plus",
@@ -492,22 +549,30 @@ impl Casca {
                     if inteligente { "list-filter" } else { "list-music" },
                     v,
                 );
+                // a fila que toca veio desta playlist: título no acento, "Tocando" e o ícone (não só a cor)
+                let tocando = self.lista_tocando == Some(*id) && self.atual.is_some();
+                let tipo_lista = if inteligente {
+                    tr!("Lista inteligente")
+                } else {
+                    tr!("Playlist")
+                };
+                let sub = super::colecao::plural(n, tr!("faixa"), tr!("faixas"));
                 self.linha_navegavel(base, l.clone(), i, sel, h, cx)
                     .pl(px(8.0 + 14.0 * *nivel as f32))
                     .child(capa_el)
                     .child(texto(
                         p.nome.clone(),
-                        format!(
-                            "{} · {}",
-                            if inteligente {
-                                tr!("Lista inteligente")
-                            } else {
-                                tr!("Playlist")
-                            },
-                            super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
-                        ),
-                        sel,
+                        if tocando {
+                            format!("{} · {sub}", tr!("Tocando"))
+                        } else {
+                            format!("{tipo_lista} · {sub}")
+                        },
+                        sel || tocando,
                     ))
+                    .when(tocando, |d| {
+                        let ativo = self.inst.estado == Estado::Tocando;
+                        d.child(ico(if ativo { "audio-lines" } else { "pause" }, 14.0, v.ac()))
+                    })
                     .child(pino(*fixado))
             }
             Linha::Album(ai, fixado) => {

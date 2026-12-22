@@ -420,10 +420,6 @@ t-d098505c = Sparowano. Teraz zezwól temu telefonowi na PC.
 # tr: Sparuj z komputerem, aby zamawiać muzykę
 t-c800217d = Sparuj z komputerem, aby zamawiać muzykę
 
-# pt: Tocando
-# tr: Odtwarzanie
-t-d16db10b = Odtwarzanie
-
 # pt: O PC está montando a lista…
 # tr: Komputer przygotowuje listę…
 t-49ad99a7 = Komputer przygotowuje listę…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Sprawdź pisownię lub zmień filtr.
 # pt: Curtidas
 # tr: Polubione
 t-ab5d87da = Polubione
-
-# pt: Deixar como está
-# tr: Zostaw tak jak jest
-t-8ee8c0da = Zostaw tak jak jest
 
 # pt: Descartar
 # tr: Odrzuć
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Przeniesiono do { $onde }
 # tr: Nic do odtworzenia: playlista jest pusta.
 t-c99a7c12 = Nic do odtworzenia: playlista jest pusta.
 
+# pt: Nenhuma faixa para substituir
+# tr: Brak utworu do zastąpienia
+t-44977a3e = Brak utworu do zastąpienia
+
 # pt: Nome trocado
 # tr: Zmieniono nazwę
 t-19ffb6ea = Zmieniono nazwę
@@ -6589,9 +6585,17 @@ t-6cce1902 = Nie udało się zapisać kopii zapasowej: { $e }
 # tr: Nie udało się usunąć: {e}
 t-7e82dac3 = Nie udało się usunąć: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Nie udało się cofnąć: {e}
+t-8660cf8b = Nie udało się cofnąć: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Nie udało się połączyć playlist: {e}
 t-d8b561d4 = Nie udało się połączyć playlist: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Nie udało się wyszukać zamienników: {e}
+t-12df6b66 = Nie udało się wyszukać zamienników: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Limit musi być większy od zera.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Usuń
 # tr: Usunąć nieznalezione ({a0})?
 t-90839286 = Usunąć nieznalezione ({ $a0 })?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Cofnięto zamianę: utwór znów jest tym, którego nie znaleziono
+t-14dee109 = Cofnięto zamianę: utwór znów jest tym, którego nie znaleziono
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Inteligentna playlista wybiera utwory według reguł: nie ma pozycji do zamiany.
+t-0b4f7c64 = Inteligentna playlista wybiera utwory według reguł: nie ma pozycji do zamiany.
+
 # pt: a raiz
 # tr: katalog główny
 t-54b7717e = katalog główny
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } w „{ $nome }”{ $extra }
 # tr: {a0} usunięto z playlisty
 t-16b26f47 = { $a0 } usunięto z playlisty
 
+# pt: {a0} para escolher
+# tr: {a0} do wyboru
+t-b7799225 = { $a0 } do wyboru
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: Usunięto powtórzone: {a0}; zostawiono najstarszą z każdej
 t-a9a76f23 = Usunięto powtórzone: { $a0 }; zostawiono najstarszą z każdej
+
+# pt: {a0} sem par
+# tr: {a0} bez pary
+t-7caef5be = { $a0 } bez pary
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} zamienionych na kopię z kolekcji
+t-2c965b5b = { $a0 } zamienionych na kopię z kolekcji
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} cofniętych zamian
+t-af668d46 = { $a0 } cofniętych zamian
 
 # pt: “{a0}” importada: {a1}
 # tr: „{a0}” zaimportowana: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Tylko to, i nic więcej, opuszcza twój komputer. Trafia do prywatn
 # tr: To drobiazg
 t-f2edd7de = To drobiazg
 
+# pt: 1 estrela ou mais
+# tr: 1 gwiazdka lub więcej
+t-7e90384c = 1 gwiazdka lub więcej
+
+# pt: Alta resolução
+# tr: Wysoka rozdzielczość
+t-ec50cb86 = Wysoka rozdzielczość
+
+# pt: Com perdas
+# tr: Stratny
+t-83be8e63 = Stratny
+
+# pt: Limpar filtros
+# tr: Wyczyść filtry
+t-8d4b6457 = Wyczyść filtry
+
+# pt: Qualquer nota
+# tr: Dowolna ocena
+t-25d6a591 = Dowolna ocena
+
+# pt: Qualquer qualidade
+# tr: Dowolna jakość
+t-33b2b191 = Dowolna jakość
+
+# pt: Todos os artistas
+# tr: Wszyscy wykonawcy
+t-1d7ad44f = Wszyscy wykonawcy
+
+# pt: Todos os gêneros
+# tr: Wszystkie gatunki
+t-a44f96a7 = Wszystkie gatunki
+
+# pt: Todos os álbuns
+# tr: Wszystkie albumy
+t-d28470ae = Wszystkie albumy
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} gwiazdek lub więcej
+t-6b21e2df = { $a0 } gwiazdek lub więcej
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Sieć istnieje tylko dlatego, że ludzie się dzielą, a wielu pozwala pobierać tylko tym, którzy sami się dzielą.
 t-66b92f86 = Sieć istnieje tylko dlatego, że ludzie się dzielą, a wielu pozwala pobierać tylko tym, którzy sami się dzielą.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Przypnij do Biblioteki
 # tr: Gatunek · {a0}
 t-eebede2f = Gatunek · { $a0 }
 
+# pt: Ir para o Início
+# tr: Przejdź do Start
+t-9ebc844d = Przejdź do Start
+
 # pt: Lista inteligente
 # tr: Lista inteligentna
 t-56ed3f34 = Lista inteligentna
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Playlista
 # tr: Twoja biblioteka
 t-8810413c = Twoja biblioteka
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Twoja biblioteka: przejdź do Start
+t-5e567330 = Twoja biblioteka: przejdź do Start
+
+# pt: Tocando
+# tr: Odtwarzanie
+t-d16db10b = Odtwarzanie
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Anulowano. {r}
+t-fc7363d1 = Anulowano. { $r }
+
+# pt: Cancelando…
+# tr: Anulowanie…
+t-9461bb6f = Anulowanie…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Włącz teksty z internetu lub zainstaluj wtyczkę tekstów
+t-1c643108 = Włącz teksty z internetu lub zainstaluj wtyczkę tekstów
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: W LRCLIB (najpierw zainstaluj wtyczkę tekstów, aby w nim szukać)
+t-9d9fb240 = W LRCLIB (najpierw zainstaluj wtyczkę tekstów, aby w nim szukać)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Zatrzymano bez internetu ({e}). {r}
+t-2b43257c = Zatrzymano bez internetu ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Najpierw wtyczki tekstów, potem LRCLIB
+t-0038ad16 = Najpierw wtyczki tekstów, potem LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Szukanie {a0} z {a1} · {a2}
+t-758a7528 = Szukanie { $a0 } z { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Szukaj tekstów
+t-35d86796 = Szukaj tekstów
+
+# pt: Só as que faltam
+# tr: Tylko brakujące
+t-75104d08 = Tylko brakujące
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Tylko wtyczki tekstów (wyszukiwanie w LRCLIB wyłączone)
+t-cde97170 = Tylko wtyczki tekstów (wyszukiwanie w LRCLIB wyłączone)
+
+# pt: Todas sem sincronizada
+# tr: Wszystkie bez zsynchronizowanych
+t-ae3e1272 = Wszystkie bez zsynchronizowanych
+
+# pt: {a0} já tinham
+# tr: {a0} już je miały
+t-bae2a1eb = { $a0 } już je miały
+
+# pt: {a0} sem letra melhor
+# tr: {a0} bez lepszego tekstu
+t-54920820 = { $a0 } bez lepszego tekstu
+
+# pt: {a0} sem tempos
+# tr: {a0} bez znaczników czasu
+t-c58e5307 = { $a0 } bez znaczników czasu
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} nowych zsynchronizowanych
+t-5a56b9c9 = { $a0 } nowych zsynchronizowanych
+
+# pt: Última procura: {r}
+# tr: Ostatnie szukanie: {r}
+t-011551c3 = Ostatnie szukanie: { $r }
 
 # pt: Formato barra
 # tr: Układ paska
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 gwiazdka (kliknij ponownie, aby usunąć)
 # tr: 1 nie znaleziono · napraw
 t-f0c896dd = 1 nie znaleziono · napraw
 
+# pt: 1 substituta para escolher
+# tr: 1 zamiennik do wyboru
+t-310e7ed3 = 1 zamiennik do wyboru
+
+# pt: 1 substituta · desfazer
+# tr: 1 zamiennik · cofnij
+t-2ea1f7af = 1 zamiennik · cofnij
+
 # pt: 4 faixas
 # tr: 4 utwory
 t-303330a5 = 4 utwory
@@ -11033,6 +11185,14 @@ t-e904a454 = CZAS TRWANIA
 # tr: Malejąco
 t-41c2e990 = Malejąco
 
+# pt: Deixar como está
+# tr: Zostaw tak jak jest
+t-8ee8c0da = Zostaw tak jak jest
+
+# pt: Desfazer todas as trocas
+# tr: Cofnij wszystkie zamiany
+t-c11e5b24 = Cofnij wszystkie zamiany
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Edytuj reguły
 # tr: Edytuj reguły…
 t-2b2e618a = Edytuj reguły…
 
+# pt: Escolha as substitutas
+# tr: Wybierz zamienniki
+t-f7ae4de3 = Wybierz zamienniki
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Wybierz playlistę po lewej.
 t-de603032 = Wybierz playlistę po lewej.
@@ -11076,6 +11240,14 @@ t-fb75d413 = Eksportuj { $a0 }
 # pt: Faixas que casam com
 # tr: Utwory pasujące do
 t-b3271972 = Utwory pasujące do
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Utwory, które zniknęły i wróciły jako inna kopia tego samego utworu
+t-2782fe10 = Utwory, które zniknęły i wróciły jako inna kopia tego samego utworu
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Może istnieć więcej niż jedna kopia tego samego utworu. Wybierz tę, która zajmie jego miejsce; żaden plik nie jest kopiowany ani zmieniany, a każdą zamianę można cofnąć.
+t-57b41dd6 = Może istnieć więcej niż jedna kopia tego samego utworu. Wybierz tę, która zajmie jego miejsce; żaden plik nie jest kopiowany ani zmieniany, a każdą zamianę można cofnąć.
 
 # pt: Importar playlist…
 # tr: Importuj playlistę…
@@ -11112,6 +11284,10 @@ t-2483f684 = SZABLONY LIST INTELIGENTNYCH
 # pt: Mais de um minuto
 # tr: Ponad minutę
 t-c05f1c5a = Ponad minutę
+
+# pt: Manter as trocas
+# tr: Zachowaj zamiany
+t-38f05512 = Zachowaj zamiany
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Zbuduj ją ręcznie, pozwól liście inteligentnej budować się samej według reguł lub przenieś te, które już masz w M3U8, XSPF, CSV, JSON lub tekście.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = „Poproś” wysyła to do potoku: szuka, pobiera i niesie aż na 
 # tr: Playlista dynamiczna
 t-2d5a9c23 = Playlista dynamiczna
 
+# pt: Procurando substitutas…
+# tr: Szukanie zamienników…
+t-7a521d23 = Szukanie zamienników…
+
+# pt: Procurar substituta
+# tr: Znajdź zamiennik
+t-e07463af = Znajdź zamiennik
+
+# pt: Procurar substitutas para todas
+# tr: Znajdź zamienniki dla wszystkich
+t-92911095 = Znajdź zamienniki dla wszystkich
+
 # pt: Renomear…
 # tr: Zmień nazwę…
 t-ed7efd3e = Zmień nazwę…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Tak
 # pt: Sortear outra ordem
 # tr: Wylosuj inną kolejność
 t-2a389da7 = Wylosuj inną kolejność
+
+# pt: Substituta de “{a0}”
+# tr: Zamiennik „{a0}”
+t-12b0d902 = Zamiennik „{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: ODTWARZANE STĄD
+t-cc68760f = ODTWARZANE STĄD
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = bez { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} nie znaleziono · napraw
 t-d1524312 = { $a0 } nie znaleziono · napraw
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} zamienników do wyboru
+t-1481bd5c = { $a0 } zamienników do wyboru
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} zamienników · cofnij
+t-982fd560 = { $a0 } zamienników · cofnij
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} w kolekcji. {a2} nie: playlistę utworzono bez nich.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Porównaj teksty z wtyczek
 # tr: Sprawdź w Kontrolerze
 t-bbc55d88 = Sprawdź w Kontrolerze
 
+# pt: Desfazer a troca
+# tr: Cofnij zamianę
+t-2448b32b = Cofnij zamianę
+
 # pt: EM PAUSA
 # tr: WSTRZYMANO
 t-13b1f591 = WSTRZYMANO
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Umieść plik .lrc o tej samej nazwie obok utworu, a pojawi się tu
 # pt: Procurar a letra de novo
 # tr: Szukaj tekstu ponownie
 t-f482308b = Szukaj tekstu ponownie
+
+# pt: Procurar uma letra melhor
+# tr: Szukaj lepszego tekstu
+t-821dac8f = Szukaj lepszego tekstu
 
 # pt: Repetir só este bloco
 # tr: Powtórz tylko ten blok
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Plik uszkodzony
 # tr: Plik nienaruszony
 t-bb6ceb89 = Plik nienaruszony
 
-# pt: Com perdas
-# tr: Stratny
-t-83be8e63 = Stratny
-
 # pt: Desenhando o espectro…
 # tr: Rysowanie widma…
 t-007123be = Rysowanie widma…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Wizualizator · { $a0 } (kliknięcie zmienia)
 # tr: Kolekcja jest pusta
 t-bff13d9d = Kolekcja jest pusta
 
+# pt: Achei uma letra (sem tempos)
+# tr: Znaleziono tekst (bez znaczników czasu)
+t-9a6ab870 = Znaleziono tekst (bez znaczników czasu)
+
+# pt: Achei uma letra sincronizada
+# tr: Znaleziono tekst zsynchronizowany
+t-50a754e7 = Znaleziono tekst zsynchronizowany
+
 # pt: Coleção exportada: {a0}
 # tr: Kolekcja wyeksportowana: {a0}
 t-5cef719a = Kolekcja wyeksportowana: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Ten utwór ma już tekst zsynchronizowany
+t-9252cb58 = Ten utwór ma już tekst zsynchronizowany
 
 # pt: Ficar com esta
 # tr: Zostaw tę
@@ -14117,6 +14337,10 @@ t-a21a888f = Tekst zapisany w pliku
 # tr: Niczego nie usunięto: {e}
 t-cf4ebb45 = Niczego nie usunięto: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Brak lepszego tekstu we wtyczkach ani w LRCLIB
+t-673e466d = Brak lepszego tekstu we wtyczkach ani w LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: Brak pobranego tekstu dla tego utworu
 t-de535dca = Brak pobranego tekstu dla tego utworu
@@ -14124,6 +14348,10 @@ t-de535dca = Brak pobranego tekstu dla tego utworu
 # pt: Procurando a letra…
 # tr: Szukanie tekstu…
 t-47deaabd = Szukanie tekstu…
+
+# pt: Procurando uma letra melhor…
+# tr: Szukanie lepszego tekstu…
+t-32f05c5c = Szukanie lepszego tekstu…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Trafi do kosza aplikacji: {lista}. Ocena i polubienie przejdą na tę, która zostaje, a playlisty zostaną zaktualizowane.

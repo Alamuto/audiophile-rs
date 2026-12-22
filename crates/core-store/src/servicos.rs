@@ -158,6 +158,32 @@ impl Banco {
         Ok(v)
     }
 
+    /// Para a procura de letras em massa: as faixas sem letra sincronizada guardada (nem resposta de
+    /// instrumental). `so_sem_letra`: só as que não têm letra nenhuma (nem nas tags, nem guardada). Se o
+    /// arquivo já tem uma sincronizada (`.lrc` ou tags), quem chama confere. As mais tocadas primeiro.
+    pub fn faixas_para_letras(&self, so_sem_letra: bool) -> Res<Vec<FaixaSemLetra>> {
+        let mut st = self.conn.prepare(
+            "SELECT f.caminho, f.titulo, f.artistas, f.album, f.duracao_ms FROM faixas f
+             LEFT JOIN letras_online l ON l.caminho = f.caminho
+             WHERE f.titulo <> '' AND f.artistas <> ''
+               AND COALESCE(l.sincronizada, '') = '' AND COALESCE(l.instrumental, 0) = 0
+               AND (?1 = 0 OR (f.tem_letra = 0 AND COALESCE(l.achou, 0) = 0))
+             ORDER BY f.tocada_vezes DESC, f.id",
+        )?;
+        let v = st
+            .query_map(params![i64::from(so_sem_letra)], |r| {
+                Ok(FaixaSemLetra {
+                    caminho: r.get(0)?,
+                    titulo: r.get(1)?,
+                    artistas: r.get(2)?,
+                    album: r.get(3)?,
+                    duracao_ms: r.get::<_, i64>(4)? as u64,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(v)
+    }
+
     /// Quantas faixas já têm letra (das tags, de `.lrc` não se sabe aqui, ou baixada).
     pub fn contar_letras(&self) -> Res<(u64, u64, u64)> {
         let um = |sql: &str| self.conn.query_row(sql, [], |r| r.get::<_, i64>(0)).map(|n| n as u64);

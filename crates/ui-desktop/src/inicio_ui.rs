@@ -22,11 +22,13 @@ pub const PADRAO: [&str; 10] = [
 ];
 
 /// (chave, nome, ícone) das pílulas.
-pub const FILTROS: [(&str, &str, &str); 4] = [
+pub const FILTROS: [(&str, &str, &str); 5] = [
     ("tudo", tr_chave!("Tudo"), ""),
     ("albuns", tr_chave!("Álbuns"), "disc-3"),
     ("artistas", tr_chave!("Artistas"), "user-round"),
     ("playlists", tr_chave!("Playlists"), "list-music"),
+    // a lista de faixas da biblioteca, com os filtros dela, no lugar das prateleiras
+    ("faixas", tr_chave!("Faixas"), "music"),
 ];
 
 /// A seção aparece com este filtro?
@@ -41,6 +43,7 @@ pub fn filtro_aceita(filtro: &str, chave: &str) -> bool {
         }
         "artistas" => chave == "artistas" || chave.starts_with("ar:"),
         "playlists" => chave == "playlists" || chave.starts_with("pl:"),
+        "faixas" => false,
         _ => true,
     }
 }
@@ -108,7 +111,11 @@ impl Casca {
 
     pub fn executar_inicio(&mut self, a: &AcaoInicio, window: &mut Window, cx: &mut Context<Self>) {
         match a {
-            AcaoInicio::Filtro(f) => self.inicio_filtro = f,
+            AcaoInicio::Filtro(f) => {
+                self.inicio_filtro = f;
+                // o campo de filtro passa a editar o texto da lista certa
+                self.sincronizar_filtro(window, cx);
+            }
             AcaoInicio::Editar => {
                 self.inicio_editando = !self.inicio_editando;
                 self.inicio_filtro = "tudo";

@@ -420,10 +420,6 @@ t-d098505c = 페어링했어요. 이제 PC에서 이 휴대폰을 허용해 주�
 # tr: PC와 페어링하면 음악을 요청할 수 있어요
 t-c800217d = PC와 페어링하면 음악을 요청할 수 있어요
 
-# pt: Tocando
-# tr: 재생 중
-t-d16db10b = 재생 중
-
 # pt: O PC está montando a lista…
 # tr: PC가 목록을 만드는 중…
 t-49ad99a7 = PC가 목록을 만드는 중…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = 철자를 확인하거나 필터를 바꾸세요.
 # pt: Curtidas
 # tr: 좋아요
 t-ab5d87da = 좋아요
-
-# pt: Deixar como está
-# tr: 그대로 두기
-t-8ee8c0da = 그대로 두기
 
 # pt: Descartar
 # tr: 버리기
@@ -6553,6 +6545,10 @@ t-d9fa09fb = { $onde }(으)로 이동했어요
 # tr: 재생할 곡이 없어요. 재생목록이 비어 있어요.
 t-c99a7c12 = 재생할 곡이 없어요. 재생목록이 비어 있어요.
 
+# pt: Nenhuma faixa para substituir
+# tr: 바꿀 트랙이 없습니다
+t-44977a3e = 바꿀 트랙이 없습니다
+
 # pt: Nome trocado
 # tr: 이름을 바꿨어요
 t-19ffb6ea = 이름을 바꿨어요
@@ -6589,9 +6585,17 @@ t-6cce1902 = 백업을 저장하지 못했어요: { $e }
 # tr: 삭제하지 못했어요: {e}
 t-7e82dac3 = 삭제하지 못했어요: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: 실행 취소할 수 없음: {e}
+t-8660cf8b = 실행 취소할 수 없음: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: 플레이리스트를 합치지 못했습니다: {e}
 t-d8b561d4 = 플레이리스트를 합치지 못했습니다: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: 대체 트랙을 찾을 수 없음: {e}
+t-12df6b66 = 대체 트랙을 찾을 수 없음: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: 제한값은 0보다 커야 해요.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = 제거
 # tr: 찾을 수 없는 {a0}을(를) 제거할까요?
 t-90839286 = 찾을 수 없는 { $a0 }을(를) 제거할까요?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: 교체 취소됨: 트랙이 다시 찾지 못한 트랙으로 돌아갔습니다
+t-14dee109 = 교체 취소됨: 트랙이 다시 찾지 못한 트랙으로 돌아갔습니다
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: 스마트 플레이리스트는 규칙으로 트랙을 고르므로 바꿀 항목이 없습니다.
+t-0b4f7c64 = 스마트 플레이리스트는 규칙으로 트랙을 고르므로 바꿀 항목이 없습니다.
+
 # pt: a raiz
 # tr: 루트
 t-54b7717e = 루트
@@ -6661,9 +6673,25 @@ t-b93d84fa = “{ $nome }”에 { $a0 }{ $extra }
 # tr: {a0}을(를) 재생목록에서 제거했어요
 t-16b26f47 = { $a0 }을(를) 재생목록에서 제거했어요
 
+# pt: {a0} para escolher
+# tr: {a0}개 선택 대기
+t-b7799225 = { $a0 }개 선택 대기
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: 중복 {a0}개를 지웠습니다. 각각 가장 오래된 것을 남겼습니다
 t-a9a76f23 = 중복 { $a0 }개를 지웠습니다. 각각 가장 오래된 것을 남겼습니다
+
+# pt: {a0} sem par
+# tr: {a0}개 일치 없음
+t-7caef5be = { $a0 }개 일치 없음
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0}개를 컬렉션의 사본으로 교체함
+t-2c965b5b = { $a0 }개를 컬렉션의 사본으로 교체함
+
+# pt: {a0} trocas desfeitas
+# tr: {a0}개 교체 취소됨
+t-af668d46 = { $a0 }개 교체 취소됨
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}”을(를) 가져왔어요: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = 컴퓨터 밖으로 나가는 것은 이것뿐이에요. 개발자�
 # tr: 사소한 것이에요
 t-f2edd7de = 사소한 것이에요
 
+# pt: 1 estrela ou mais
+# tr: 별 1개 이상
+t-7e90384c = 별 1개 이상
+
+# pt: Alta resolução
+# tr: 고해상도
+t-ec50cb86 = 고해상도
+
+# pt: Com perdas
+# tr: 손실
+t-83be8e63 = 손실
+
+# pt: Limpar filtros
+# tr: 필터 지우기
+t-8d4b6457 = 필터 지우기
+
+# pt: Qualquer nota
+# tr: 모든 평점
+t-25d6a591 = 모든 평점
+
+# pt: Qualquer qualidade
+# tr: 모든 품질
+t-33b2b191 = 모든 품질
+
+# pt: Todos os artistas
+# tr: 모든 아티스트
+t-1d7ad44f = 모든 아티스트
+
+# pt: Todos os gêneros
+# tr: 모든 장르
+t-a44f96a7 = 모든 장르
+
+# pt: Todos os álbuns
+# tr: 모든 앨범
+t-d28470ae = 모든 앨범
+
+# pt: {a0} estrelas ou mais
+# tr: 별 {a0}개 이상
+t-6b21e2df = 별 { $a0 }개 이상
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: 이 네트워크는 사람들이 공유하기 때문에 존재해요. 많은 사람이 공유하는 사람에게만 다운로드를 허용해요.
 t-66b92f86 = 이 네트워크는 사람들이 공유하기 때문에 존재해요. 많은 사람이 공유하는 사람에게만 다운로드를 허용해요.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = 라이브러리에 고정
 # tr: 장르 · {a0}
 t-eebede2f = 장르 · { $a0 }
 
+# pt: Ir para o Início
+# tr: 홈으로 이동
+t-9ebc844d = 홈으로 이동
+
 # pt: Lista inteligente
 # tr: 스마트 목록
 t-56ed3f34 = 스마트 목록
@@ -10773,9 +10845,81 @@ t-26eb1f8b = 재생목록
 # tr: 내 라이브러리
 t-8810413c = 내 라이브러리
 
+# pt: Sua biblioteca: ir para o Início
+# tr: 내 보관함: 홈으로 이동
+t-5e567330 = 내 보관함: 홈으로 이동
+
+# pt: Tocando
+# tr: 재생 중
+t-d16db10b = 재생 중
+
 # pt: Álbum · {a0}
 # tr: 앨범 · {a0}
 t-99707263 = 앨범 · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: 취소됨. {r}
+t-fc7363d1 = 취소됨. { $r }
+
+# pt: Cancelando…
+# tr: 취소하는 중…
+t-9461bb6f = 취소하는 중…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: 인터넷 가사를 켜거나 가사 플러그인을 설치하세요
+t-1c643108 = 인터넷 가사를 켜거나 가사 플러그인을 설치하세요
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: LRCLIB에서 (검색하려면 먼저 가사 플러그인을 설치하세요)
+t-9d9fb240 = LRCLIB에서 (검색하려면 먼저 가사 플러그인을 설치하세요)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: 인터넷 없이 중지됨 ({e}). {r}
+t-2b43257c = 인터넷 없이 중지됨 ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: 가사 플러그인을 먼저, 그다음 LRCLIB
+t-0038ad16 = 가사 플러그인을 먼저, 그다음 LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: {a1}개 중 {a0}개 검색 중 · {a2}
+t-758a7528 = { $a1 }개 중 { $a0 }개 검색 중 · { $a2 }
+
+# pt: Procurar letras
+# tr: 가사 찾기
+t-35d86796 = 가사 찾기
+
+# pt: Só as que faltam
+# tr: 없는 것만
+t-75104d08 = 없는 것만
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: 가사 플러그인만 (LRCLIB 검색 꺼짐)
+t-cde97170 = 가사 플러그인만 (LRCLIB 검색 꺼짐)
+
+# pt: Todas sem sincronizada
+# tr: 동기화되지 않은 것 모두
+t-ae3e1272 = 동기화되지 않은 것 모두
+
+# pt: {a0} já tinham
+# tr: {a0}개는 이미 보유
+t-bae2a1eb = { $a0 }개는 이미 보유
+
+# pt: {a0} sem letra melhor
+# tr: {a0}개에 더 나은 가사 없음
+t-54920820 = { $a0 }개에 더 나은 가사 없음
+
+# pt: {a0} sem tempos
+# tr: {a0}개 타임스탬프 없음
+t-c58e5307 = { $a0 }개 타임스탬프 없음
+
+# pt: {a0} sincronizadas novas
+# tr: 새 동기화 가사 {a0}개
+t-5a56b9c9 = 새 동기화 가사 { $a0 }개
+
+# pt: Última procura: {r}
+# tr: 마지막 검색: {r}
+t-011551c3 = 마지막 검색: { $r }
 
 # pt: Formato barra
 # tr: 바 형식
@@ -10961,6 +11105,14 @@ t-95c071d1 = 별 1개 (다시 클릭하면 제거)
 # tr: 1개 못 찾음 · 해결
 t-f0c896dd = 1개 못 찾음 · 해결
 
+# pt: 1 substituta para escolher
+# tr: 선택할 대체 트랙 1개
+t-310e7ed3 = 선택할 대체 트랙 1개
+
+# pt: 1 substituta · desfazer
+# tr: 대체 1개 · 실행 취소
+t-2ea1f7af = 대체 1개 · 실행 취소
+
 # pt: 4 faixas
 # tr: 4곡
 t-303330a5 = 4곡
@@ -11033,6 +11185,14 @@ t-e904a454 = 재생 시간
 # tr: 내림차순
 t-41c2e990 = 내림차순
 
+# pt: Deixar como está
+# tr: 그대로 두기
+t-8ee8c0da = 그대로 두기
+
+# pt: Desfazer todas as trocas
+# tr: 모든 교체 실행 취소
+t-c11e5b24 = 모든 교체 실행 취소
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = 규칙 편집
 # tr: 규칙 편집…
 t-2b2e618a = 규칙 편집…
 
+# pt: Escolha as substitutas
+# tr: 대체 트랙 선택
+t-f7ae4de3 = 대체 트랙 선택
+
 # pt: Escolha uma playlist à esquerda.
 # tr: 왼쪽에서 재생목록을 선택하세요.
 t-de603032 = 왼쪽에서 재생목록을 선택하세요.
@@ -11076,6 +11240,14 @@ t-fb75d413 = { $a0 } 내보내기
 # pt: Faixas que casam com
 # tr: 다음 조건에 맞는 곡
 t-b3271972 = 다음 조건에 맞는 곡
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: 사라졌다가 같은 곡의 다른 사본으로 돌아온 트랙
+t-2782fe10 = 사라졌다가 같은 곡의 다른 사본으로 돌아온 트랙
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: 같은 곡일 수 있는 사본이 둘 이상 있습니다. 자리를 대신할 사본을 고르세요. 파일은 복사되거나 변경되지 않으며, 각 교체는 취소할 수 있습니다.
+t-57b41dd6 = 같은 곡일 수 있는 사본이 둘 이상 있습니다. 자리를 대신할 사본을 고르세요. 파일은 복사되거나 변경되지 않으며, 각 교체는 취소할 수 있습니다.
 
 # pt: Importar playlist…
 # tr: 재생목록 가져오기…
@@ -11112,6 +11284,10 @@ t-2483f684 = 스마트 목록 템플릿
 # pt: Mais de um minuto
 # tr: 1분 초과
 t-c05f1c5a = 1분 초과
+
+# pt: Manter as trocas
+# tr: 교체 유지
+t-38f05512 = 교체 유지
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: 직접 만들거나, 규칙에 따라 스스로 구성되는 스마트 목록을 쓰거나, 이미 가진 M3U8, XSPF, CSV, JSON, 텍스트 파일을 가져오세요.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = 요청하면 파이프라인으로 보내져요. 파이프라인이
 # tr: 동적 재생목록
 t-2d5a9c23 = 동적 재생목록
 
+# pt: Procurando substitutas…
+# tr: 대체 트랙 검색 중…
+t-7a521d23 = 대체 트랙 검색 중…
+
+# pt: Procurar substituta
+# tr: 대체 트랙 찾기
+t-e07463af = 대체 트랙 찾기
+
+# pt: Procurar substitutas para todas
+# tr: 모두에 대해 대체 트랙 찾기
+t-92911095 = 모두에 대해 대체 트랙 찾기
+
 # pt: Renomear…
 # tr: 이름 바꾸기…
 t-ed7efd3e = 이름 바꾸기…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = 예
 # pt: Sortear outra ordem
 # tr: 다른 순서로 섞기
 t-2a389da7 = 다른 순서로 섞기
+
+# pt: Substituta de “{a0}”
+# tr: “{a0}”의 대체 트랙
+t-12b0d902 = “{ $a0 }”의 대체 트랙
+
+# pt: TOCANDO DAQUI
+# tr: 여기서부터 재생 중
+t-cc68760f = 여기서부터 재생 중
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = { $campo } 없음
 # pt: {a0} não encontradas · resolver
 # tr: {a0} 못 찾음 · 해결
 t-d1524312 = { $a0 } 못 찾음 · 해결
+
+# pt: {a0} substitutas para escolher
+# tr: 선택할 대체 트랙 {a0}개
+t-1481bd5c = 선택할 대체 트랙 { $a0 }개
+
+# pt: {a0} substitutas · desfazer
+# tr: 대체 {a0}개 · 실행 취소
+t-982fd560 = 대체 { $a0 }개 · 실행 취소
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: 컬렉션에 {a0} {a1}. {a2}은(는) 없어서 그 곡들을 제외하고 재생목록을 만들었어요.
@@ -13873,6 +14077,10 @@ t-82268aa5 = 플러그인 가사 비교
 # tr: 검사기에서 확인
 t-bbc55d88 = 검사기에서 확인
 
+# pt: Desfazer a troca
+# tr: 교체 실행 취소
+t-2448b32b = 교체 실행 취소
+
 # pt: EM PAUSA
 # tr: 일시정지됨
 t-13b1f591 = 일시정지됨
@@ -13928,6 +14136,10 @@ t-db1e05a1 = 곡과 같은 이름의 .lrc 파일을 곡 옆에 두면 여기에 
 # pt: Procurar a letra de novo
 # tr: 가사 다시 찾기
 t-f482308b = 가사 다시 찾기
+
+# pt: Procurar uma letra melhor
+# tr: 더 나은 가사 찾기
+t-821dac8f = 더 나은 가사 찾기
 
 # pt: Repetir só este bloco
 # tr: 이 블록만 반복
@@ -14021,10 +14233,6 @@ t-85dc69e2 = 손상된 파일
 # tr: 온전한 파일
 t-bb6ceb89 = 온전한 파일
 
-# pt: Com perdas
-# tr: 손실
-t-83be8e63 = 손실
-
 # pt: Desenhando o espectro…
 # tr: 스펙트럼 그리는 중…
 t-007123be = 스펙트럼 그리는 중…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = 시각화 · { $a0 } (클릭하면 변경)
 # tr: 컬렉션이 비어 있습니다
 t-bff13d9d = 컬렉션이 비어 있습니다
 
+# pt: Achei uma letra (sem tempos)
+# tr: 가사를 찾음 (타임스탬프 없음)
+t-9a6ab870 = 가사를 찾음 (타임스탬프 없음)
+
+# pt: Achei uma letra sincronizada
+# tr: 동기화 가사를 찾음
+t-50a754e7 = 동기화 가사를 찾음
+
 # pt: Coleção exportada: {a0}
 # tr: 컬렉션을 내보냈습니다: {a0}
 t-5cef719a = 컬렉션을 내보냈습니다: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: 이 트랙에는 이미 동기화 가사가 있습니다
+t-9252cb58 = 이 트랙에는 이미 동기화 가사가 있습니다
 
 # pt: Ficar com esta
 # tr: 이 버전 유지
@@ -14117,6 +14337,10 @@ t-a21a888f = 가사를 파일에 썼습니다
 # tr: 아무것도 제거하지 않았습니다: {e}
 t-cf4ebb45 = 아무것도 제거하지 않았습니다: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: 플러그인과 LRCLIB 어디에도 더 나은 가사가 없습니다
+t-673e466d = 플러그인과 LRCLIB 어디에도 더 나은 가사가 없습니다
+
 # pt: Não há letra baixada para esta faixa
 # tr: 이 트랙의 다운로드된 가사가 없습니다
 t-de535dca = 이 트랙의 다운로드된 가사가 없습니다
@@ -14124,6 +14348,10 @@ t-de535dca = 이 트랙의 다운로드된 가사가 없습니다
 # pt: Procurando a letra…
 # tr: 가사를 찾는 중…
 t-47deaabd = 가사를 찾는 중…
+
+# pt: Procurando uma letra melhor…
+# tr: 더 나은 가사 검색 중…
+t-32f05c5c = 더 나은 가사 검색 중…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: 앱 휴지통으로 이동: {lista}. 별점과 좋아요는 남는 버전으로 옮겨지고 재생목록도 업데이트됩니다.

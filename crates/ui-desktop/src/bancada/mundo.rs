@@ -278,6 +278,114 @@ pub fn gerar_biblioteca(banco: &Path, dir_capas: &Path, n: usize, semente: u64) 
         }
     }
     b.gravar_faixas(pasta, &lote).map_err(|e| e.to_string())?;
+    semear_playlist_faltando(&mut b, pasta, raiz).map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// A playlist "Faltando (bancada)": faixas que sumiram da coleção e as cópias que podem entrar no lugar.
+/// - "Canção da bancada" sumiu depois de entrar na playlist (o banco guardou título, artista e duração) e
+///   há três cópias dela: MP3, FLAC 16 bits e FLAC 24 bits (a procura troca sozinha pela de 24 bits);
+/// - "Duas Gravações" só tem o nome do arquivo, e há duas gravações (estúdio e ao vivo): a pessoa escolhe;
+/// - "Nada Igual" não tem cópia nenhuma.
+pub const PLAYLIST_FALTANDO: &str = "Faltando (bancada)";
+
+fn semear_playlist_faltando(b: &mut core_store::Banco, pasta: i64, raiz: &str) -> core_store::Res<()> {
+    let artista = "Artista da Bancada";
+    let faixa =
+        |caminho: String, titulo: &str, album: &str, dur: u64, formato: &str, bits: u32, taxa: u32| core_store::Faixa {
+            nome_arquivo: caminho.rsplit('\\').next().unwrap_or_default().to_owned(),
+            titulo: titulo.into(),
+            artistas: delimitado(&[artista.to_owned()]),
+            artistas_album: delimitado(&[artista.to_owned()]),
+            album: album.into(),
+            duracao_ms: dur,
+            formato: formato.into(),
+            bits,
+            taxa,
+            kbps: if formato == "mp3" { 320 } else { 900 + bits * 40 },
+            canais: 2,
+            chave_album: core_library::agrupar::chave_album(album, &[artista.to_owned()]),
+            chave_album2: core_library::agrupar::chave_album2(album),
+            chave_album3: core_library::agrupar::chave_album3(
+                caminho.rsplit_once('\\').map(|(d, _)| d).unwrap_or_default(),
+            ),
+            generos: "Rock".into(),
+            chave_artistas: core_library::agrupar::chave_artistas(&delimitado(&[artista.to_owned()]), &[";"], &[]),
+            leitura_ok: true,
+            caminho,
+            ..Default::default()
+        };
+    let dir = format!("{raiz}\\{artista}");
+    let copias = vec![
+        faixa(
+            format!("{dir}\\Disco (MP3)\\01 Canção da bancada.mp3"),
+            "Canção da bancada",
+            "Disco da Bancada",
+            200_000,
+            "mp3",
+            0,
+            44_100,
+        ),
+        faixa(
+            format!("{dir}\\Disco (16)\\01 Canção da bancada.flac"),
+            "Canção da bancada",
+            "Disco da Bancada",
+            200_400,
+            "flac",
+            16,
+            44_100,
+        ),
+        faixa(
+            format!("{dir}\\Disco (24)\\01 Canção da bancada.flac"),
+            "Canção da bancada",
+            "Disco da Bancada",
+            200_200,
+            "flac",
+            24,
+            96_000,
+        ),
+        faixa(
+            format!("{dir}\\Estúdio\\03 Duas Gravações.flac"),
+            "Duas Gravações",
+            "Estúdio",
+            180_000,
+            "flac",
+            16,
+            44_100,
+        ),
+        faixa(
+            format!("{dir}\\Ao Vivo\\05 Duas Gravações.flac"),
+            "Duas Gravações",
+            "Ao Vivo",
+            262_000,
+            "flac",
+            24,
+            48_000,
+        ),
+    ];
+    let sumida = format!("C:\\bancada\\sumiu\\{artista}\\01 Canção da bancada.flac");
+    let mut todas = copias.clone();
+    todas.push(faixa(
+        sumida.clone(),
+        "Canção da bancada",
+        "Disco da Bancada",
+        200_000,
+        "flac",
+        16,
+        44_100,
+    ));
+    b.gravar_faixas(pasta, &todas)?;
+    let id = b.criar_playlist(PLAYLIST_FALTANDO, None, "")?;
+    let mut entradas = vec![
+        copias[0].caminho.clone(),
+        sumida.clone(),
+        format!("C:\\bancada\\velho\\{artista}\\03 - Duas Gravações.flac"),
+        "C:\\bancada\\velho\\x\\07 - Nada Igual.flac".to_owned(),
+    ];
+    entradas.push(copias[3].caminho.clone());
+    b.definir_faixas_da_playlist(id, &entradas)?;
+    // sai da coleção já na playlist: o banco guarda os dados dela (`faixas_saidas`)
+    b.apagar_faixas(&[sumida])?;
     Ok(())
 }
 
@@ -333,7 +441,8 @@ pub fn preparar(dir: &Path, c: &Cenario) -> Result<engine::Locais, String> {
         .join("tmp")
         .join("bancada")
         .join("bibliotecas")
-        .join(format!("{}-{}", c.faixas, c.semente));
+        // "-v2": com a playlist de faixas faltando (as bibliotecas de antes não a têm)
+        .join(format!("{}-{}-v2", c.faixas, c.semente));
     let banco_cache = cache.join("banco.sqlite");
     if !banco_cache.exists() {
         std::fs::create_dir_all(&cache).map_err(|e| e.to_string())?;

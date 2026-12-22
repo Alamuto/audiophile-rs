@@ -420,10 +420,6 @@ t-d098505c = Eşleşti. Şimdi bu telefona PC'den izin verin.
 # tr: Müzik istemek için bilgisayarla eşleştir
 t-c800217d = Müzik istemek için bilgisayarla eşleştir
 
-# pt: Tocando
-# tr: Çalıyor
-t-d16db10b = Çalıyor
-
 # pt: O PC está montando a lista…
 # tr: Bilgisayar listeyi hazırlıyor…
 t-49ad99a7 = Bilgisayar listeyi hazırlıyor…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Yazımı kontrol et ya da filtreyi değiştir.
 # pt: Curtidas
 # tr: Beğenilenler
 t-ab5d87da = Beğenilenler
-
-# pt: Deixar como está
-# tr: Olduğu gibi bırak
-t-8ee8c0da = Olduğu gibi bırak
 
 # pt: Descartar
 # tr: Vazgeç
@@ -6553,6 +6545,10 @@ t-d9fa09fb = { $onde } içine taşındı
 # tr: Çalınacak bir şey yok: çalma listesi boş.
 t-c99a7c12 = Çalınacak bir şey yok: çalma listesi boş.
 
+# pt: Nenhuma faixa para substituir
+# tr: Değiştirilecek parça yok
+t-44977a3e = Değiştirilecek parça yok
+
 # pt: Nome trocado
 # tr: Ad değiştirildi
 t-19ffb6ea = Ad değiştirildi
@@ -6589,9 +6585,17 @@ t-6cce1902 = Yedek kaydedilemedi: { $e }
 # tr: Silinemedi: {e}
 t-7e82dac3 = Silinemedi: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Geri alınamadı: {e}
+t-8660cf8b = Geri alınamadı: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Çalma listeleri birleştirilemedi: {e}
 t-d8b561d4 = Çalma listeleri birleştirilemedi: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Yedek parçalar aranamadı: {e}
+t-12df6b66 = Yedek parçalar aranamadı: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Sınır sıfırdan büyük olmalı.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Çıkar
 # tr: Bulunamayan {a0} parça çıkarılsın mı?
 t-90839286 = Bulunamayan { $a0 } parça çıkarılsın mı?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Değişim geri alındı: parça yeniden bulunamayan parça oldu
+t-14dee109 = Değişim geri alındı: parça yeniden bulunamayan parça oldu
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Akıllı çalma listesi parçaları kurallara göre seçer: değiştirilecek bir kayıt yok.
+t-0b4f7c64 = Akıllı çalma listesi parçaları kurallara göre seçer: değiştirilecek bir kayıt yok.
+
 # pt: a raiz
 # tr: kök
 t-54b7717e = kök
@@ -6661,9 +6673,25 @@ t-b93d84fa = “{ $nome }” içinde { $a0 }{ $extra }
 # tr: {a0} çalma listesinden çıkarıldı
 t-16b26f47 = { $a0 } çalma listesinden çıkarıldı
 
+# pt: {a0} para escolher
+# tr: Seçilecek {a0}
+t-b7799225 = Seçilecek { $a0 }
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: {a0} tekrar kaldırıldı; her birinin en eskisi kaldı
 t-a9a76f23 = { $a0 } tekrar kaldırıldı; her birinin en eskisi kaldı
+
+# pt: {a0} sem par
+# tr: {a0} eşleşmedi
+t-7caef5be = { $a0 } eşleşmedi
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} koleksiyondaki bir kopyayla değiştirildi
+t-2c965b5b = { $a0 } koleksiyondaki bir kopyayla değiştirildi
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} değişim geri alındı
+t-af668d46 = { $a0 } değişim geri alındı
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” içe aktarıldı: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Bilgisayarından yalnızca bu, başka bir şey değil, çıkar. Yal
 # tr: Bu bir ayrıntı
 t-f2edd7de = Bu bir ayrıntı
 
+# pt: 1 estrela ou mais
+# tr: 1 yıldız veya üzeri
+t-7e90384c = 1 yıldız veya üzeri
+
+# pt: Alta resolução
+# tr: Yüksek çözünürlük
+t-ec50cb86 = Yüksek çözünürlük
+
+# pt: Com perdas
+# tr: Kayıplı
+t-83be8e63 = Kayıplı
+
+# pt: Limpar filtros
+# tr: Filtreleri temizle
+t-8d4b6457 = Filtreleri temizle
+
+# pt: Qualquer nota
+# tr: Herhangi bir puan
+t-25d6a591 = Herhangi bir puan
+
+# pt: Qualquer qualidade
+# tr: Herhangi bir kalite
+t-33b2b191 = Herhangi bir kalite
+
+# pt: Todos os artistas
+# tr: Tüm sanatçılar
+t-1d7ad44f = Tüm sanatçılar
+
+# pt: Todos os gêneros
+# tr: Tüm türler
+t-a44f96a7 = Tüm türler
+
+# pt: Todos os álbuns
+# tr: Tüm albümler
+t-d28470ae = Tüm albümler
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} yıldız veya üzeri
+t-6b21e2df = { $a0 } yıldız veya üzeri
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Ağ yalnızca insanlar paylaştığı için var ve birçok kişi yalnızca paylaşan kişilere indirme izni veriyor.
 t-66b92f86 = Ağ yalnızca insanlar paylaştığı için var ve birçok kişi yalnızca paylaşan kişilere indirme izni veriyor.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Kitaplığa sabitle
 # tr: Tür · {a0}
 t-eebede2f = Tür · { $a0 }
 
+# pt: Ir para o Início
+# tr: Ana sayfaya git
+t-9ebc844d = Ana sayfaya git
+
 # pt: Lista inteligente
 # tr: Akıllı liste
 t-56ed3f34 = Akıllı liste
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Çalma listesi
 # tr: Kitaplığınız
 t-8810413c = Kitaplığınız
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Kitaplığın: Ana sayfaya git
+t-5e567330 = Kitaplığın: Ana sayfaya git
+
+# pt: Tocando
+# tr: Çalıyor
+t-d16db10b = Çalıyor
+
 # pt: Álbum · {a0}
 # tr: Albüm · {a0}
 t-99707263 = Albüm · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: İptal edildi. {r}
+t-fc7363d1 = İptal edildi. { $r }
+
+# pt: Cancelando…
+# tr: İptal ediliyor…
+t-9461bb6f = İptal ediliyor…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: İnternet şarkı sözlerini açın veya bir şarkı sözü eklentisi yükleyin
+t-1c643108 = İnternet şarkı sözlerini açın veya bir şarkı sözü eklentisi yükleyin
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: LRCLIB'de (aramak için önce bir şarkı sözü eklentisi yükleyin)
+t-9d9fb240 = LRCLIB'de (aramak için önce bir şarkı sözü eklentisi yükleyin)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: İnternet olmadan durdu ({e}). {r}
+t-2b43257c = İnternet olmadan durdu ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Önce şarkı sözü eklentileri, sonra LRCLIB
+t-0038ad16 = Önce şarkı sözü eklentileri, sonra LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: {a1} içinden {a0} aranıyor · {a2}
+t-758a7528 = { $a1 } içinden { $a0 } aranıyor · { $a2 }
+
+# pt: Procurar letras
+# tr: Şarkı sözlerini ara
+t-35d86796 = Şarkı sözlerini ara
+
+# pt: Só as que faltam
+# tr: Yalnızca eksik olanlar
+t-75104d08 = Yalnızca eksik olanlar
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Yalnızca şarkı sözü eklentileri (LRCLIB araması kapalı)
+t-cde97170 = Yalnızca şarkı sözü eklentileri (LRCLIB araması kapalı)
+
+# pt: Todas sem sincronizada
+# tr: Senkronize olmayan tümü
+t-ae3e1272 = Senkronize olmayan tümü
+
+# pt: {a0} já tinham
+# tr: {a0} zaten vardı
+t-bae2a1eb = { $a0 } zaten vardı
+
+# pt: {a0} sem letra melhor
+# tr: {a0} için daha iyi söz yok
+t-54920820 = { $a0 } için daha iyi söz yok
+
+# pt: {a0} sem tempos
+# tr: {a0} zamansız
+t-c58e5307 = { $a0 } zamansız
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} yeni senkronize
+t-5a56b9c9 = { $a0 } yeni senkronize
+
+# pt: Última procura: {r}
+# tr: Son arama: {r}
+t-011551c3 = Son arama: { $r }
 
 # pt: Formato barra
 # tr: Çubuk biçimi
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 yıldız (kaldırmak için yeniden tıklayın)
 # tr: 1 bulunamadı · düzelt
 t-f0c896dd = 1 bulunamadı · düzelt
 
+# pt: 1 substituta para escolher
+# tr: Seçilecek 1 yedek
+t-310e7ed3 = Seçilecek 1 yedek
+
+# pt: 1 substituta · desfazer
+# tr: 1 yedek · geri al
+t-2ea1f7af = 1 yedek · geri al
+
 # pt: 4 faixas
 # tr: 4 parça
 t-303330a5 = 4 parça
@@ -11033,6 +11185,14 @@ t-e904a454 = SÜRE
 # tr: Azalan
 t-41c2e990 = Azalan
 
+# pt: Deixar como está
+# tr: Olduğu gibi bırak
+t-8ee8c0da = Olduğu gibi bırak
+
+# pt: Desfazer todas as trocas
+# tr: Tüm değişimleri geri al
+t-c11e5b24 = Tüm değişimleri geri al
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Kuralları düzenle
 # tr: Kuralları düzenle…
 t-2b2e618a = Kuralları düzenle…
 
+# pt: Escolha as substitutas
+# tr: Yedekleri seç
+t-f7ae4de3 = Yedekleri seç
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Soldan bir çalma listesi seçin.
 t-de603032 = Soldan bir çalma listesi seçin.
@@ -11076,6 +11240,14 @@ t-fb75d413 = { $a0 } dışa aktar
 # pt: Faixas que casam com
 # tr: Şuna uyan parçalar
 t-b3271972 = Şuna uyan parçalar
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Kaybolup aynı şarkının başka bir kopyası olarak geri dönen parçalar
+t-2782fe10 = Kaybolup aynı şarkının başka bir kopyası olarak geri dönen parçalar
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Aynı şarkının birden fazla kopyası olabilir. Yerini alacak olanı seçin; hiçbir dosya kopyalanmaz ya da değiştirilmez ve her değişim geri alınabilir.
+t-57b41dd6 = Aynı şarkının birden fazla kopyası olabilir. Yerini alacak olanı seçin; hiçbir dosya kopyalanmaz ya da değiştirilmez ve her değişim geri alınabilir.
 
 # pt: Importar playlist…
 # tr: Çalma listesi içe aktar…
@@ -11112,6 +11284,10 @@ t-2483f684 = AKILLI LİSTE ŞABLONLARI
 # pt: Mais de um minuto
 # tr: Bir dakikadan uzun
 t-c05f1c5a = Bir dakikadan uzun
+
+# pt: Manter as trocas
+# tr: Değişimleri koru
+t-38f05512 = Değişimleri koru
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Elle bir tane oluşturun, akıllı bir listenin kurallardan kendini oluşturmasına izin verin veya elinizdekileri M3U8, XSPF, CSV, JSON ya da metin olarak getirin.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = İste, işlem hattına gönderir: o arar, indirir ve telefona kadar
 # tr: Dinamik çalma listesi
 t-2d5a9c23 = Dinamik çalma listesi
 
+# pt: Procurando substitutas…
+# tr: Yedekler aranıyor…
+t-7a521d23 = Yedekler aranıyor…
+
+# pt: Procurar substituta
+# tr: Yedek ara
+t-e07463af = Yedek ara
+
+# pt: Procurar substitutas para todas
+# tr: Tümü için yedek ara
+t-92911095 = Tümü için yedek ara
+
 # pt: Renomear…
 # tr: Yeniden adlandır…
 t-ed7efd3e = Yeniden adlandır…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Evet
 # pt: Sortear outra ordem
 # tr: Başka bir sıraya karıştır
 t-2a389da7 = Başka bir sıraya karıştır
+
+# pt: Substituta de “{a0}”
+# tr: “{a0}” için yedek
+t-12b0d902 = “{ $a0 }” için yedek
+
+# pt: TOCANDO DAQUI
+# tr: BURADAN ÇALINIYOR
+t-cc68760f = BURADAN ÇALINIYOR
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = { $campo } yok
 # pt: {a0} não encontradas · resolver
 # tr: {a0} bulunamadı · düzelt
 t-d1524312 = { $a0 } bulunamadı · düzelt
+
+# pt: {a0} substitutas para escolher
+# tr: Seçilecek {a0} yedek
+t-1481bd5c = Seçilecek { $a0 } yedek
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} yedek · geri al
+t-982fd560 = { $a0 } yedek · geri al
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} koleksiyonda. {a2} yok: çalma listesi onlar olmadan oluşturuldu.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Eklentilerin sözlerini karşılaştır
 # tr: Denetleyicide kontrol et
 t-bbc55d88 = Denetleyicide kontrol et
 
+# pt: Desfazer a troca
+# tr: Değişimi geri al
+t-2448b32b = Değişimi geri al
+
 # pt: EM PAUSA
 # tr: DURAKLATILDI
 t-13b1f591 = DURAKLATILDI
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Şarkının yanına aynı adda bir .lrc dosyası koy; burada senkro
 # pt: Procurar a letra de novo
 # tr: Şarkı sözünü yeniden ara
 t-f482308b = Şarkı sözünü yeniden ara
+
+# pt: Procurar uma letra melhor
+# tr: Daha iyi bir söz ara
+t-821dac8f = Daha iyi bir söz ara
 
 # pt: Repetir só este bloco
 # tr: Yalnızca bu bloğu tekrarla
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Bozuk dosya
 # tr: Sağlam dosya
 t-bb6ceb89 = Sağlam dosya
 
-# pt: Com perdas
-# tr: Kayıplı
-t-83be8e63 = Kayıplı
-
 # pt: Desenhando o espectro…
 # tr: Spektrum çiziliyor…
 t-007123be = Spektrum çiziliyor…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Görselleştirici · { $a0 } (değiştirmek için tıkla)
 # tr: Koleksiyon boş
 t-bff13d9d = Koleksiyon boş
 
+# pt: Achei uma letra (sem tempos)
+# tr: Bir söz bulundu (zamansız)
+t-9a6ab870 = Bir söz bulundu (zamansız)
+
+# pt: Achei uma letra sincronizada
+# tr: Senkronize bir söz bulundu
+t-50a754e7 = Senkronize bir söz bulundu
+
 # pt: Coleção exportada: {a0}
 # tr: Koleksiyon dışa aktarıldı: {a0}
 t-5cef719a = Koleksiyon dışa aktarıldı: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Bu parçanın zaten senkronize sözü var
+t-9252cb58 = Bu parçanın zaten senkronize sözü var
 
 # pt: Ficar com esta
 # tr: Bunu tut
@@ -14117,6 +14337,10 @@ t-a21a888f = Şarkı sözü dosyaya yazıldı
 # tr: Hiçbir şey kaldırılmadı: {e}
 t-cf4ebb45 = Hiçbir şey kaldırılmadı: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Eklentilerde veya LRCLIB'de daha iyi bir söz yok
+t-673e466d = Eklentilerde veya LRCLIB'de daha iyi bir söz yok
+
 # pt: Não há letra baixada para esta faixa
 # tr: Bu parça için indirilmiş şarkı sözü yok
 t-de535dca = Bu parça için indirilmiş şarkı sözü yok
@@ -14124,6 +14348,10 @@ t-de535dca = Bu parça için indirilmiş şarkı sözü yok
 # pt: Procurando a letra…
 # tr: Şarkı sözü aranıyor…
 t-47deaabd = Şarkı sözü aranıyor…
+
+# pt: Procurando uma letra melhor…
+# tr: Daha iyi bir söz aranıyor…
+t-32f05c5c = Daha iyi bir söz aranıyor…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Uygulamanın çöp kutusuna gider: {lista}. Puan ve beğeni kalan sürüme geçer, çalma listeleri güncellenir.

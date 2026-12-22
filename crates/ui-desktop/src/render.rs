@@ -30,6 +30,10 @@ mod aparelhos;
 mod buscar;
 mod config;
 mod estatisticas;
+mod filtros_faixas;
+mod letras_massa;
+pub(crate) use filtros_faixas::AcaoFacetas;
+pub(crate) use letras_massa::AcaoLetras;
 mod esteira;
 mod feedback;
 mod guia;
@@ -130,7 +134,8 @@ pub(crate) fn tipo(d: Div, g: Degrau) -> Div {
 /// Algum campo de texto tem o foco? (Qualquer foco que não seja o da janela: o filtro, a busca da
 /// aba, a busca do artista, o Soulseek...) Aí as teclas soltas, como Espaço, são texto, não atalho.
 fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
-    w.focused(_cx).is_some_and(|f| f != me.foco)
+    // o título da lateral é um botão, não um campo: os atalhos continuam valendo com ele em foco
+    w.focused(_cx).is_some_and(|f| f != me.foco && f != me.foco_biblioteca)
 }
 
 pub(crate) fn tnum() -> FontFeatures {
@@ -2262,6 +2267,16 @@ impl Render for Casca {
                         me.slsk.filtro.clone()
                     };
                     alvo.update(cx, |s, cx| s.focus(w, cx));
+                    cx.notify();
+                    return;
+                }
+                // Tab e Shift Tab andam pelos botões que aceitam foco (como o título da lateral)
+                if k.key == "tab" && !ctrl && !k.modifiers.alt && !digitando_agora(me, w, cx) {
+                    if k.modifiers.shift {
+                        w.focus_prev(cx);
+                    } else {
+                        w.focus_next(cx);
+                    }
                     cx.notify();
                     return;
                 }

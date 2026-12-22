@@ -420,10 +420,6 @@ t-d098505c = ペアリングしました。次にPCでこのスマホを許可�
 # tr: PCとペアリングして音楽をリクエスト
 t-c800217d = PCとペアリングして音楽をリクエスト
 
-# pt: Tocando
-# tr: 再生中
-t-d16db10b = 再生中
-
 # pt: O PC está montando a lista…
 # tr: PCがリストを作成中…
 t-49ad99a7 = PCがリストを作成中…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = スペルを確認するか、フィルターを変更してくだ�
 # pt: Curtidas
 # tr: いいね
 t-ab5d87da = いいね
-
-# pt: Deixar como está
-# tr: このままにする
-t-8ee8c0da = このままにする
 
 # pt: Descartar
 # tr: 破棄
@@ -6553,6 +6545,10 @@ t-d9fa09fb = { $onde }に移動しました
 # tr: 再生する曲がありません。プレイリストが空です。
 t-c99a7c12 = 再生する曲がありません。プレイリストが空です。
 
+# pt: Nenhuma faixa para substituir
+# tr: 置き換える曲がありません
+t-44977a3e = 置き換える曲がありません
+
 # pt: Nome trocado
 # tr: 名前を変更しました
 t-19ffb6ea = 名前を変更しました
@@ -6589,9 +6585,17 @@ t-6cce1902 = バックアップを保存できませんでした: { $e }
 # tr: 削除できませんでした: {e}
 t-7e82dac3 = 削除できませんでした: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: 元に戻せませんでした: {e}
+t-8660cf8b = 元に戻せませんでした: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: プレイリストを統合できませんでした: {e}
 t-d8b561d4 = プレイリストを統合できませんでした: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: 代わりの曲を検索できませんでした: {e}
+t-12df6b66 = 代わりの曲を検索できませんでした: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: 上限は0より大きくする必要があります。
@@ -6641,6 +6645,14 @@ t-02fe62f7 = 削除
 # tr: 見つからない{a0}を削除しますか?
 t-90839286 = 見つからない{ $a0 }を削除しますか?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: 置き換えを元に戻しました: 曲は見つからなかった元の曲に戻りました
+t-14dee109 = 置き換えを元に戻しました: 曲は見つからなかった元の曲に戻りました
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: スマートプレイリストはルールで曲を選ぶため、入れ替え対象の項目はありません。
+t-0b4f7c64 = スマートプレイリストはルールで曲を選ぶため、入れ替え対象の項目はありません。
+
 # pt: a raiz
 # tr: ルート
 t-54b7717e = ルート
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 }を「{ $nome }」に{ $extra }
 # tr: {a0}をプレイリストから外しました
 t-16b26f47 = { $a0 }をプレイリストから外しました
 
+# pt: {a0} para escolher
+# tr: {a0} を選択
+t-b7799225 = { $a0 } を選択
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: 重複 {a0} 件を削除し、それぞれ最も古いものを残しました
 t-a9a76f23 = 重複 { $a0 } 件を削除し、それぞれ最も古いものを残しました
+
+# pt: {a0} sem par
+# tr: {a0} 対応なし
+t-7caef5be = { $a0 } 対応なし
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} をコレクション内のコピーに置き換えました
+t-2c965b5b = { $a0 } をコレクション内のコピーに置き換えました
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} 件の置き換えを元に戻しました
+t-af668d46 = { $a0 } 件の置き換えを元に戻しました
 
 # pt: “{a0}” importada: {a1}
 # tr: 「{a0}」をインポートしました: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = コンピューターから送られるのは、これだけです�
 # tr: ささいなことです
 t-f2edd7de = ささいなことです
 
+# pt: 1 estrela ou mais
+# tr: 星1つ以上
+t-7e90384c = 星1つ以上
+
+# pt: Alta resolução
+# tr: ハイレゾ
+t-ec50cb86 = ハイレゾ
+
+# pt: Com perdas
+# tr: 非可逆
+t-83be8e63 = 非可逆
+
+# pt: Limpar filtros
+# tr: フィルターをクリア
+t-8d4b6457 = フィルターをクリア
+
+# pt: Qualquer nota
+# tr: すべての評価
+t-25d6a591 = すべての評価
+
+# pt: Qualquer qualidade
+# tr: すべての品質
+t-33b2b191 = すべての品質
+
+# pt: Todos os artistas
+# tr: すべてのアーティスト
+t-1d7ad44f = すべてのアーティスト
+
+# pt: Todos os gêneros
+# tr: すべてのジャンル
+t-a44f96a7 = すべてのジャンル
+
+# pt: Todos os álbuns
+# tr: すべてのアルバム
+t-d28470ae = すべてのアルバム
+
+# pt: {a0} estrelas ou mais
+# tr: 星{a0}つ以上
+t-6b21e2df = 星{ $a0 }つ以上
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: このネットワークは、人々が共有しているからこそ成り立っています。共有している人にだけダウンロードを許す人も多くいます。
 t-66b92f86 = このネットワークは、人々が共有しているからこそ成り立っています。共有している人にだけダウンロードを許す人も多くいます。
@@ -10749,6 +10817,10 @@ t-12e9fe14 = ライブラリに固定
 # tr: ジャンル · {a0}
 t-eebede2f = ジャンル · { $a0 }
 
+# pt: Ir para o Início
+# tr: ホームへ
+t-9ebc844d = ホームへ
+
 # pt: Lista inteligente
 # tr: スマートリスト
 t-56ed3f34 = スマートリスト
@@ -10773,9 +10845,81 @@ t-26eb1f8b = プレイリスト
 # tr: あなたのライブラリ
 t-8810413c = あなたのライブラリ
 
+# pt: Sua biblioteca: ir para o Início
+# tr: ライブラリ: ホームへ
+t-5e567330 = ライブラリ: ホームへ
+
+# pt: Tocando
+# tr: 再生中
+t-d16db10b = 再生中
+
 # pt: Álbum · {a0}
 # tr: アルバム · {a0}
 t-99707263 = アルバム · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: キャンセルしました。{r}
+t-fc7363d1 = キャンセルしました。{ $r }
+
+# pt: Cancelando…
+# tr: キャンセル中…
+t-9461bb6f = キャンセル中…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: インターネット歌詞をオンにするか、歌詞プラグインをインストールしてください
+t-1c643108 = インターネット歌詞をオンにするか、歌詞プラグインをインストールしてください
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: LRCLIB で（検索するには先に歌詞プラグインをインストールしてください）
+t-9d9fb240 = LRCLIB で（検索するには先に歌詞プラグインをインストールしてください）
+
+# pt: Parou sem internet ({e}). {r}
+# tr: インターネットがないため停止しました（{e}）。{r}
+t-2b43257c = インターネットがないため停止しました（{ $e }）。{ $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: 先に歌詞プラグイン、次に LRCLIB
+t-0038ad16 = 先に歌詞プラグイン、次に LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: 検索中 {a0} / {a1} · {a2}
+t-758a7528 = 検索中 { $a0 } / { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: 歌詞を検索
+t-35d86796 = 歌詞を検索
+
+# pt: Só as que faltam
+# tr: 不足分のみ
+t-75104d08 = 不足分のみ
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: 歌詞プラグインのみ（LRCLIB 検索はオフ）
+t-cde97170 = 歌詞プラグインのみ（LRCLIB 検索はオフ）
+
+# pt: Todas sem sincronizada
+# tr: 同期歌詞なしのものすべて
+t-ae3e1272 = 同期歌詞なしのものすべて
+
+# pt: {a0} já tinham
+# tr: {a0} はすでに所持
+t-bae2a1eb = { $a0 } はすでに所持
+
+# pt: {a0} sem letra melhor
+# tr: {a0} より良い歌詞なし
+t-54920820 = { $a0 } より良い歌詞なし
+
+# pt: {a0} sem tempos
+# tr: {a0} タイムスタンプなし
+t-c58e5307 = { $a0 } タイムスタンプなし
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} 件の新しい同期歌詞
+t-5a56b9c9 = { $a0 } 件の新しい同期歌詞
+
+# pt: Última procura: {r}
+# tr: 前回の検索: {r}
+t-011551c3 = 前回の検索: { $r }
 
 # pt: Formato barra
 # tr: バー形式
@@ -10961,6 +11105,14 @@ t-95c071d1 = 星1つ(もう一度クリックで解除)
 # tr: 1 件が見つからない · 解決
 t-f0c896dd = 1 件が見つからない · 解決
 
+# pt: 1 substituta para escolher
+# tr: 選択できる代替 1 件
+t-310e7ed3 = 選択できる代替 1 件
+
+# pt: 1 substituta · desfazer
+# tr: 代替 1 件 · 元に戻す
+t-2ea1f7af = 代替 1 件 · 元に戻す
+
 # pt: 4 faixas
 # tr: 4曲
 t-303330a5 = 4曲
@@ -11033,6 +11185,14 @@ t-e904a454 = 長さ
 # tr: 降順
 t-41c2e990 = 降順
 
+# pt: Deixar como está
+# tr: このままにする
+t-8ee8c0da = このままにする
+
+# pt: Desfazer todas as trocas
+# tr: すべての置き換えを元に戻す
+t-c11e5b24 = すべての置き換えを元に戻す
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = ルールを編集
 # tr: ルールを編集…
 t-2b2e618a = ルールを編集…
 
+# pt: Escolha as substitutas
+# tr: 代替を選択
+t-f7ae4de3 = 代替を選択
+
 # pt: Escolha uma playlist à esquerda.
 # tr: 左のプレイリストを選んでください。
 t-de603032 = 左のプレイリストを選んでください。
@@ -11076,6 +11240,14 @@ t-fb75d413 = { $a0 }をエクスポート
 # pt: Faixas que casam com
 # tr: 一致する曲
 t-b3271972 = 一致する曲
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: 消えて、同じ曲の別コピーとして戻ってきた曲
+t-2782fe10 = 消えて、同じ曲の別コピーとして戻ってきた曲
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: 同じ曲の候補が複数あります。入れ替える方を選んでください。ファイルはコピーも変更もされず、各入れ替えは元に戻せます。
+t-57b41dd6 = 同じ曲の候補が複数あります。入れ替える方を選んでください。ファイルはコピーも変更もされず、各入れ替えは元に戻せます。
 
 # pt: Importar playlist…
 # tr: プレイリストをインポート…
@@ -11112,6 +11284,10 @@ t-2483f684 = スマートリストのテンプレート
 # pt: Mais de um minuto
 # tr: 1分以上
 t-c05f1c5a = 1分以上
+
+# pt: Manter as trocas
+# tr: 入れ替えを維持
+t-38f05512 = 入れ替えを維持
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: 手作業で作成するか、ルールから自動で構築されるスマートリストを使うか、すでにお持ちのM3U8、XSPF、CSV、JSON、テキストを取り込めます。
@@ -11177,6 +11353,18 @@ t-a55a6d49 = 「リクエスト」はパイプラインに送ります。検索�
 # tr: ダイナミックプレイリスト
 t-2d5a9c23 = ダイナミックプレイリスト
 
+# pt: Procurando substitutas…
+# tr: 代替を検索中…
+t-7a521d23 = 代替を検索中…
+
+# pt: Procurar substituta
+# tr: 代替を検索
+t-e07463af = 代替を検索
+
+# pt: Procurar substitutas para todas
+# tr: すべてに代替を検索
+t-92911095 = すべてに代替を検索
+
 # pt: Renomear…
 # tr: 名前を変更…
 t-ed7efd3e = 名前を変更…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = はい
 # pt: Sortear outra ordem
 # tr: 別の順序でシャッフル
 t-2a389da7 = 別の順序でシャッフル
+
+# pt: Substituta de “{a0}”
+# tr: 「{a0}」の代替
+t-12b0d902 = 「{ $a0 }」の代替
+
+# pt: TOCANDO DAQUI
+# tr: ここから再生中
+t-cc68760f = ここから再生中
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = { $campo }なし
 # pt: {a0} não encontradas · resolver
 # tr: {a0} が見つからない · 解決
 t-d1524312 = { $a0 } が見つからない · 解決
+
+# pt: {a0} substitutas para escolher
+# tr: 選択できる代替 {a0} 件
+t-1481bd5c = 選択できる代替 { $a0 } 件
+
+# pt: {a0} substitutas · desfazer
+# tr: 代替 {a0} 件 · 元に戻す
+t-982fd560 = 代替 { $a0 } 件 · 元に戻す
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0}{a1}がコレクションにあります。{a2}は見つからず、それらを除いてプレイリストを作成しました。
@@ -13873,6 +14077,10 @@ t-82268aa5 = プラグインの歌詞を比較
 # tr: チェッカーで確認
 t-bbc55d88 = チェッカーで確認
 
+# pt: Desfazer a troca
+# tr: 入れ替えを元に戻す
+t-2448b32b = 入れ替えを元に戻す
+
 # pt: EM PAUSA
 # tr: 一時停止中
 t-13b1f591 = 一時停止中
@@ -13928,6 +14136,10 @@ t-db1e05a1 = 曲の隣に同じ名前の.lrcファイルを置くと、同期さ
 # pt: Procurar a letra de novo
 # tr: 歌詞をもう一度検索
 t-f482308b = 歌詞をもう一度検索
+
+# pt: Procurar uma letra melhor
+# tr: より良い歌詞を探す
+t-821dac8f = より良い歌詞を探す
 
 # pt: Repetir só este bloco
 # tr: このブロックだけリピート
@@ -14021,10 +14233,6 @@ t-85dc69e2 = 壊れたファイル
 # tr: 正常なファイル
 t-bb6ceb89 = 正常なファイル
 
-# pt: Com perdas
-# tr: 非可逆
-t-83be8e63 = 非可逆
-
 # pt: Desenhando o espectro…
 # tr: スペクトルを描画中…
 t-007123be = スペクトルを描画中…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = ビジュアライザー · { $a0 }(クリックで切り替え)
 # tr: コレクションは空です
 t-bff13d9d = コレクションは空です
 
+# pt: Achei uma letra (sem tempos)
+# tr: 歌詞が見つかりました（タイムスタンプなし）
+t-9a6ab870 = 歌詞が見つかりました（タイムスタンプなし）
+
+# pt: Achei uma letra sincronizada
+# tr: 同期歌詞が見つかりました
+t-50a754e7 = 同期歌詞が見つかりました
+
 # pt: Coleção exportada: {a0}
 # tr: コレクションを書き出しました: {a0}
 t-5cef719a = コレクションを書き出しました: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: この曲にはすでに同期歌詞があります
+t-9252cb58 = この曲にはすでに同期歌詞があります
 
 # pt: Ficar com esta
 # tr: これを残す
@@ -14117,6 +14337,10 @@ t-a21a888f = 歌詞をファイルに書き込みました
 # tr: 何も外されませんでした: {e}
 t-cf4ebb45 = 何も外されませんでした: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: プラグインにも LRCLIB にもより良い歌詞はありません
+t-673e466d = プラグインにも LRCLIB にもより良い歌詞はありません
+
 # pt: Não há letra baixada para esta faixa
 # tr: このトラックのダウンロード済み歌詞はありません
 t-de535dca = このトラックのダウンロード済み歌詞はありません
@@ -14124,6 +14348,10 @@ t-de535dca = このトラックのダウンロード済み歌詞はありませ�
 # pt: Procurando a letra…
 # tr: 歌詞を探しています…
 t-47deaabd = 歌詞を探しています…
+
+# pt: Procurando uma letra melhor…
+# tr: より良い歌詞を検索中…
+t-32f05c5c = より良い歌詞を検索中…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: アプリのごみ箱へ移動: {lista}。評価とお気に入りは残すほうに引き継がれ、プレイリストも更新されます。

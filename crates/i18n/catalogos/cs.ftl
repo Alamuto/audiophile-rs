@@ -420,10 +420,6 @@ t-d098505c = Spárováno. Nyní povolte tento telefon v PC.
 # tr: Spárujte s počítačem a žádejte o hudbu
 t-c800217d = Spárujte s počítačem a žádejte o hudbu
 
-# pt: Tocando
-# tr: Hraje
-t-d16db10b = Hraje
-
 # pt: O PC está montando a lista…
 # tr: Počítač sestavuje seznam…
 t-49ad99a7 = Počítač sestavuje seznam…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Zkontroluj pravopis nebo změň filtr.
 # pt: Curtidas
 # tr: Lajky
 t-ab5d87da = Lajky
-
-# pt: Deixar como está
-# tr: Ponechat, jak je
-t-8ee8c0da = Ponechat, jak je
 
 # pt: Descartar
 # tr: Zahodit
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Přesunuto do { $onde }
 # tr: Není co přehrát: playlist je prázdný.
 t-c99a7c12 = Není co přehrát: playlist je prázdný.
 
+# pt: Nenhuma faixa para substituir
+# tr: Žádná skladba k nahrazení
+t-44977a3e = Žádná skladba k nahrazení
+
 # pt: Nome trocado
 # tr: Název změněn
 t-19ffb6ea = Název změněn
@@ -6589,9 +6585,17 @@ t-6cce1902 = Zálohu se nepodařilo uložit: { $e }
 # tr: Smazání se nepodařilo: {e}
 t-7e82dac3 = Smazání se nepodařilo: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Nepodařilo se vrátit zpět: {e}
+t-8660cf8b = Nepodařilo se vrátit zpět: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Playlisty se nepodařilo sloučit: {e}
 t-d8b561d4 = Playlisty se nepodařilo sloučit: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Nepodařilo se hledat náhrady: {e}
+t-12df6b66 = Nepodařilo se hledat náhrady: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Limit musí být větší než nula.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Odebrat
 # tr: Odebrat nenalezené: {a0}?
 t-90839286 = Odebrat nenalezené: { $a0 }?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Výměna vrácena: skladba je zase ta, která nebyla nalezena
+t-14dee109 = Výměna vrácena: skladba je zase ta, která nebyla nalezena
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Inteligentní seznam vybírá skladby podle pravidel: není zde žádná položka k výměně.
+t-0b4f7c64 = Inteligentní seznam vybírá skladby podle pravidel: není zde žádná položka k výměně.
+
 # pt: a raiz
 # tr: kořen
 t-54b7717e = kořen
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } v „{ $nome }“{ $extra }
 # tr: {a0} odebráno z playlistu
 t-16b26f47 = { $a0 } odebráno z playlistu
 
+# pt: {a0} para escolher
+# tr: {a0} k výběru
+t-b7799225 = { $a0 } k výběru
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: Odstraněné duplicity: {a0}; zůstala nejstarší z každé
 t-a9a76f23 = Odstraněné duplicity: { $a0 }; zůstala nejstarší z každé
+
+# pt: {a0} sem par
+# tr: {a0} bez shody
+t-7caef5be = { $a0 } bez shody
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} nahrazeno kopií z kolekce
+t-2c965b5b = { $a0 } nahrazeno kopií z kolekce
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} vrácených výměn
+t-af668d46 = { $a0 } vrácených výměn
 
 # pt: “{a0}” importada: {a1}
 # tr: „{a0}“ importován: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Pouze toto, nic víc, opouští tvůj počítač. Putuje do soukrom
 # tr: Je to detail
 t-f2edd7de = Je to detail
 
+# pt: 1 estrela ou mais
+# tr: 1 hvězdička nebo více
+t-7e90384c = 1 hvězdička nebo více
+
+# pt: Alta resolução
+# tr: Vysoké rozlišení
+t-ec50cb86 = Vysoké rozlišení
+
+# pt: Com perdas
+# tr: Ztrátový
+t-83be8e63 = Ztrátový
+
+# pt: Limpar filtros
+# tr: Vymazat filtry
+t-8d4b6457 = Vymazat filtry
+
+# pt: Qualquer nota
+# tr: Jakékoli hodnocení
+t-25d6a591 = Jakékoli hodnocení
+
+# pt: Qualquer qualidade
+# tr: Jakákoli kvalita
+t-33b2b191 = Jakákoli kvalita
+
+# pt: Todos os artistas
+# tr: Všichni interpreti
+t-1d7ad44f = Všichni interpreti
+
+# pt: Todos os gêneros
+# tr: Všechny žánry
+t-a44f96a7 = Všechny žánry
+
+# pt: Todos os álbuns
+# tr: Všechna alba
+t-d28470ae = Všechna alba
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} hvězdiček nebo více
+t-6b21e2df = { $a0 } hvězdiček nebo více
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Síť existuje jen proto, že lidé sdílejí, a mnozí dovolí stahovat jen tomu, kdo také sdílí.
 t-66b92f86 = Síť existuje jen proto, že lidé sdílejí, a mnozí dovolí stahovat jen tomu, kdo také sdílí.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Připnout do Knihovny
 # tr: Žánr · {a0}
 t-eebede2f = Žánr · { $a0 }
 
+# pt: Ir para o Início
+# tr: Přejít na Úvod
+t-9ebc844d = Přejít na Úvod
+
 # pt: Lista inteligente
 # tr: Chytrý seznam
 t-56ed3f34 = Chytrý seznam
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Playlist
 # tr: Vaše knihovna
 t-8810413c = Vaše knihovna
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Vaše knihovna: přejít na Úvod
+t-5e567330 = Vaše knihovna: přejít na Úvod
+
+# pt: Tocando
+# tr: Hraje
+t-d16db10b = Hraje
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Zrušeno. {r}
+t-fc7363d1 = Zrušeno. { $r }
+
+# pt: Cancelando…
+# tr: Rušení…
+t-9461bb6f = Rušení…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Zapněte texty z internetu nebo nainstalujte plugin textů
+t-1c643108 = Zapněte texty z internetu nebo nainstalujte plugin textů
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: Na LRCLIB (nejprve nainstalujte plugin textů, abyste v něm mohli hledat)
+t-9d9fb240 = Na LRCLIB (nejprve nainstalujte plugin textů, abyste v něm mohli hledat)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Zastaveno bez internetu ({e}). {r}
+t-2b43257c = Zastaveno bez internetu ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Nejprve pluginy textů, potom LRCLIB
+t-0038ad16 = Nejprve pluginy textů, potom LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Hledání {a0} z {a1} · {a2}
+t-758a7528 = Hledání { $a0 } z { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Hledat texty
+t-35d86796 = Hledat texty
+
+# pt: Só as que faltam
+# tr: Jen chybějící
+t-75104d08 = Jen chybějící
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Jen pluginy textů (hledání na LRCLIB je vypnuto)
+t-cde97170 = Jen pluginy textů (hledání na LRCLIB je vypnuto)
+
+# pt: Todas sem sincronizada
+# tr: Všechny bez synchronizovaných
+t-ae3e1272 = Všechny bez synchronizovaných
+
+# pt: {a0} já tinham
+# tr: {a0} už je měly
+t-bae2a1eb = { $a0 } už je měly
+
+# pt: {a0} sem letra melhor
+# tr: {a0} bez lepšího textu
+t-54920820 = { $a0 } bez lepšího textu
+
+# pt: {a0} sem tempos
+# tr: {a0} bez časování
+t-c58e5307 = { $a0 } bez časování
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} nových synchronizovaných
+t-5a56b9c9 = { $a0 } nových synchronizovaných
+
+# pt: Última procura: {r}
+# tr: Poslední hledání: {r}
+t-011551c3 = Poslední hledání: { $r }
 
 # pt: Formato barra
 # tr: Rozvržení s lištou
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 hvězdička (kliknutím znovu ji odeberete)
 # tr: 1 nenalezena · opravit
 t-f0c896dd = 1 nenalezena · opravit
 
+# pt: 1 substituta para escolher
+# tr: 1 náhrada k výběru
+t-310e7ed3 = 1 náhrada k výběru
+
+# pt: 1 substituta · desfazer
+# tr: 1 náhrada · vrátit
+t-2ea1f7af = 1 náhrada · vrátit
+
 # pt: 4 faixas
 # tr: 4 skladby
 t-303330a5 = 4 skladby
@@ -11033,6 +11185,14 @@ t-e904a454 = DÉLKA
 # tr: Sestupně
 t-41c2e990 = Sestupně
 
+# pt: Deixar como está
+# tr: Ponechat, jak je
+t-8ee8c0da = Ponechat, jak je
+
+# pt: Desfazer todas as trocas
+# tr: Vrátit všechny výměny
+t-c11e5b24 = Vrátit všechny výměny
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Upravit pravidla
 # tr: Upravit pravidla…
 t-2b2e618a = Upravit pravidla…
 
+# pt: Escolha as substitutas
+# tr: Vyberte náhrady
+t-f7ae4de3 = Vyberte náhrady
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Vyberte playlist vlevo.
 t-de603032 = Vyberte playlist vlevo.
@@ -11076,6 +11240,14 @@ t-fb75d413 = Exportovat { $a0 }
 # pt: Faixas que casam com
 # tr: Skladby, které odpovídají
 t-b3271972 = Skladby, které odpovídají
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Skladby, které zmizely a vrátily se jako jiná kopie téže písně
+t-2782fe10 = Skladby, které zmizely a vrátily se jako jiná kopie téže písně
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Může existovat více kopií téže písně. Vyberte tu, která nahradí původní; žádný soubor se nekopíruje ani nemění a každou výměnu lze vrátit.
+t-57b41dd6 = Může existovat více kopií téže písně. Vyberte tu, která nahradí původní; žádný soubor se nekopíruje ani nemění a každou výměnu lze vrátit.
 
 # pt: Importar playlist…
 # tr: Importovat playlist…
@@ -11112,6 +11284,10 @@ t-2483f684 = ŠABLONY CHYTRÝCH SEZNAMŮ
 # pt: Mais de um minuto
 # tr: Přes minutu
 t-c05f1c5a = Přes minutu
+
+# pt: Manter as trocas
+# tr: Ponechat výměny
+t-38f05512 = Ponechat výměny
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Sestavte ručně, nechte chytrý seznam sestavit se sám podle pravidel, nebo přineste ty, které už máte, ve formátu M3U8, XSPF, CSV, JSON nebo textu.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = Požádat to pošle pipeline: ta vyhledá, stáhne a donese až do 
 # tr: Dynamický playlist
 t-2d5a9c23 = Dynamický playlist
 
+# pt: Procurando substitutas…
+# tr: Hledání náhrad…
+t-7a521d23 = Hledání náhrad…
+
+# pt: Procurar substituta
+# tr: Najít náhradu
+t-e07463af = Najít náhradu
+
+# pt: Procurar substitutas para todas
+# tr: Najít náhrady pro všechny
+t-92911095 = Najít náhrady pro všechny
+
 # pt: Renomear…
 # tr: Přejmenovat…
 t-ed7efd3e = Přejmenovat…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Ano
 # pt: Sortear outra ordem
 # tr: Zamíchat do jiného pořadí
 t-2a389da7 = Zamíchat do jiného pořadí
+
+# pt: Substituta de “{a0}”
+# tr: Náhrada za „{a0}“
+t-12b0d902 = Náhrada za „{ $a0 }“
+
+# pt: TOCANDO DAQUI
+# tr: HRAJE ODSUD
+t-cc68760f = HRAJE ODSUD
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = bez { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} nenalezeno · opravit
 t-d1524312 = { $a0 } nenalezeno · opravit
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} náhrad k výběru
+t-1481bd5c = { $a0 } náhrad k výběru
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} náhrad · vrátit
+t-982fd560 = { $a0 } náhrad · vrátit
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} ve sbírce. {a2} ne: playlist byl vytvořen bez nich.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Porovnat texty z pluginů
 # tr: Ověřit v Kontrole
 t-bbc55d88 = Ověřit v Kontrole
 
+# pt: Desfazer a troca
+# tr: Vrátit výměnu
+t-2448b32b = Vrátit výměnu
+
 # pt: EM PAUSA
 # tr: POZASTAVENO
 t-13b1f591 = POZASTAVENO
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Vedle skladby dejte soubor .lrc se stejným názvem a zobrazí se t
 # pt: Procurar a letra de novo
 # tr: Znovu hledat text
 t-f482308b = Znovu hledat text
+
+# pt: Procurar uma letra melhor
+# tr: Najít lepší text
+t-821dac8f = Najít lepší text
 
 # pt: Repetir só este bloco
 # tr: Opakovat jen tento blok
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Poškozený soubor
 # tr: Soubor v pořádku
 t-bb6ceb89 = Soubor v pořádku
 
-# pt: Com perdas
-# tr: Ztrátový
-t-83be8e63 = Ztrátový
-
 # pt: Desenhando o espectro…
 # tr: Kreslí se spektrum…
 t-007123be = Kreslí se spektrum…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Vizualizace · { $a0 } (kliknutím přepnete)
 # tr: Sbírka je prázdná
 t-bff13d9d = Sbírka je prázdná
 
+# pt: Achei uma letra (sem tempos)
+# tr: Našel jsem text (bez časování)
+t-9a6ab870 = Našel jsem text (bez časování)
+
+# pt: Achei uma letra sincronizada
+# tr: Našel jsem synchronizovaný text
+t-50a754e7 = Našel jsem synchronizovaný text
+
 # pt: Coleção exportada: {a0}
 # tr: Sbírka exportována: {a0}
 t-5cef719a = Sbírka exportována: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Tato skladba už má synchronizovaný text
+t-9252cb58 = Tato skladba už má synchronizovaný text
 
 # pt: Ficar com esta
 # tr: Nechat tuto
@@ -14117,6 +14337,10 @@ t-a21a888f = Text zapsán do souboru
 # tr: Nic se neodebralo: {e}
 t-cf4ebb45 = Nic se neodebralo: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: V pluginech ani na LRCLIB není lepší text
+t-673e466d = V pluginech ani na LRCLIB není lepší text
+
 # pt: Não há letra baixada para esta faixa
 # tr: K této skladbě není stažený text
 t-de535dca = K této skladbě není stažený text
@@ -14124,6 +14348,10 @@ t-de535dca = K této skladbě není stažený text
 # pt: Procurando a letra…
 # tr: Hledám text…
 t-47deaabd = Hledám text…
+
+# pt: Procurando uma letra melhor…
+# tr: Hledání lepšího textu…
+t-32f05c5c = Hledání lepšího textu…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Půjde do koše aplikace: {lista}. Hodnocení a oblíbení přejdou na tu, která zůstane, a playlisty se aktualizují.

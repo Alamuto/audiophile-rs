@@ -420,10 +420,6 @@ t-d098505c = Upareno. Sada dopustite ovaj telefon na PC-ju.
 # tr: Upari s računalom za traženje glazbe
 t-c800217d = Upari s računalom za traženje glazbe
 
-# pt: Tocando
-# tr: Svira
-t-d16db10b = Svira
-
 # pt: O PC está montando a lista…
 # tr: Računalo slaže popis…
 t-49ad99a7 = Računalo slaže popis…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Provjerite pravopis ili promijenite filtar.
 # pt: Curtidas
 # tr: Lajkovi
 t-ab5d87da = Lajkovi
-
-# pt: Deixar como está
-# tr: Ostavi kako jest
-t-8ee8c0da = Ostavi kako jest
 
 # pt: Descartar
 # tr: Odbaci
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Premješteno u { $onde }
 # tr: Nema što svirati: playlista je prazna.
 t-c99a7c12 = Nema što svirati: playlista je prazna.
 
+# pt: Nenhuma faixa para substituir
+# tr: Nema pjesme za zamjenu
+t-44977a3e = Nema pjesme za zamjenu
+
 # pt: Nome trocado
 # tr: Naziv promijenjen
 t-19ffb6ea = Naziv promijenjen
@@ -6589,9 +6585,17 @@ t-6cce1902 = Sigurnosna kopija nije spremljena: { $e }
 # tr: Brisanje nije uspjelo: {e}
 t-7e82dac3 = Brisanje nije uspjelo: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Poništavanje nije uspjelo: {e}
+t-8660cf8b = Poništavanje nije uspjelo: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Popise za reprodukciju nije bilo moguće spojiti: {e}
 t-d8b561d4 = Popise za reprodukciju nije bilo moguće spojiti: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Traženje zamjena nije uspjelo: {e}
+t-12df6b66 = Traženje zamjena nije uspjelo: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Ograničenje mora biti veće od nule.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Ukloni
 # tr: Ukloniti nepronađene ({a0})?
 t-90839286 = Ukloniti nepronađene ({ $a0 })?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Zamjena poništena: pjesma je opet ona koja nije pronađena
+t-14dee109 = Zamjena poništena: pjesma je opet ona koja nije pronađena
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Pametni popis bira pjesme prema pravilima: nema unosa za zamjenu.
+t-0b4f7c64 = Pametni popis bira pjesme prema pravilima: nema unosa za zamjenu.
+
 # pt: a raiz
 # tr: korijen
 t-54b7717e = korijen
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } u “{ $nome }”{ $extra }
 # tr: {a0} uklonjeno iz playliste
 t-16b26f47 = { $a0 } uklonjeno iz playliste
 
+# pt: {a0} para escolher
+# tr: {a0} za odabir
+t-b7799225 = { $a0 } za odabir
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: Uklonjeni ponovljeni: {a0}; ostala je najstarija od svake
 t-a9a76f23 = Uklonjeni ponovljeni: { $a0 }; ostala je najstarija od svake
+
+# pt: {a0} sem par
+# tr: {a0} bez para
+t-7caef5be = { $a0 } bez para
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} zamijenjeno kopijom iz zbirke
+t-2c965b5b = { $a0 } zamijenjeno kopijom iz zbirke
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} poništenih zamjena
+t-af668d46 = { $a0 } poništenih zamjena
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” uvezeno: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Samo ovo, i ništa više, napušta tvoje računalo. Ide u privatni 
 # tr: To je detalj
 t-f2edd7de = To je detalj
 
+# pt: 1 estrela ou mais
+# tr: 1 zvjezdica ili više
+t-7e90384c = 1 zvjezdica ili više
+
+# pt: Alta resolução
+# tr: Visoka razlučivost
+t-ec50cb86 = Visoka razlučivost
+
+# pt: Com perdas
+# tr: S gubicima
+t-83be8e63 = S gubicima
+
+# pt: Limpar filtros
+# tr: Očisti filtere
+t-8d4b6457 = Očisti filtere
+
+# pt: Qualquer nota
+# tr: Bilo koja ocjena
+t-25d6a591 = Bilo koja ocjena
+
+# pt: Qualquer qualidade
+# tr: Bilo koja kvaliteta
+t-33b2b191 = Bilo koja kvaliteta
+
+# pt: Todos os artistas
+# tr: Svi izvođači
+t-1d7ad44f = Svi izvođači
+
+# pt: Todos os gêneros
+# tr: Svi žanrovi
+t-a44f96a7 = Svi žanrovi
+
+# pt: Todos os álbuns
+# tr: Svi albumi
+t-d28470ae = Svi albumi
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} zvjezdica ili više
+t-6b21e2df = { $a0 } zvjezdica ili više
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Mreža postoji samo zato što ljudi dijele, a mnogi dopuštaju preuzimanje samo onima koji i sami dijele.
 t-66b92f86 = Mreža postoji samo zato što ljudi dijele, a mnogi dopuštaju preuzimanje samo onima koji i sami dijele.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Prikvači u Biblioteku
 # tr: Žanr · {a0}
 t-eebede2f = Žanr · { $a0 }
 
+# pt: Ir para o Início
+# tr: Idi na Početnu
+t-9ebc844d = Idi na Početnu
+
 # pt: Lista inteligente
 # tr: Pametni popis
 t-56ed3f34 = Pametni popis
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Playlista
 # tr: Vaša biblioteka
 t-8810413c = Vaša biblioteka
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Vaša knjižnica: idi na Početnu
+t-5e567330 = Vaša knjižnica: idi na Početnu
+
+# pt: Tocando
+# tr: Svira
+t-d16db10b = Svira
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Otkazano. {r}
+t-fc7363d1 = Otkazano. { $r }
+
+# pt: Cancelando…
+# tr: Otkazivanje…
+t-9461bb6f = Otkazivanje…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Uključite internetske tekstove ili instalirajte dodatak za tekstove
+t-1c643108 = Uključite internetske tekstove ili instalirajte dodatak za tekstove
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: Na LRCLIB-u (prvo instalirajte dodatak za tekstove da biste tamo tražili)
+t-9d9fb240 = Na LRCLIB-u (prvo instalirajte dodatak za tekstove da biste tamo tražili)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Zaustavljeno bez interneta ({e}). {r}
+t-2b43257c = Zaustavljeno bez interneta ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Najprije dodaci za tekstove, zatim LRCLIB
+t-0038ad16 = Najprije dodaci za tekstove, zatim LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Traženje {a0} od {a1} · {a2}
+t-758a7528 = Traženje { $a0 } od { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Traži tekstove
+t-35d86796 = Traži tekstove
+
+# pt: Só as que faltam
+# tr: Samo one koje nedostaju
+t-75104d08 = Samo one koje nedostaju
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Samo dodaci za tekstove (pretraga LRCLIB-a je isključena)
+t-cde97170 = Samo dodaci za tekstove (pretraga LRCLIB-a je isključena)
+
+# pt: Todas sem sincronizada
+# tr: Sve bez sinkroniziranih
+t-ae3e1272 = Sve bez sinkroniziranih
+
+# pt: {a0} já tinham
+# tr: {a0} ih već imalo
+t-bae2a1eb = { $a0 } ih već imalo
+
+# pt: {a0} sem letra melhor
+# tr: {a0} bez boljeg teksta
+t-54920820 = { $a0 } bez boljeg teksta
+
+# pt: {a0} sem tempos
+# tr: {a0} bez vremenskih oznaka
+t-c58e5307 = { $a0 } bez vremenskih oznaka
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} novih sinkroniziranih
+t-5a56b9c9 = { $a0 } novih sinkroniziranih
+
+# pt: Última procura: {r}
+# tr: Zadnje traženje: {r}
+t-011551c3 = Zadnje traženje: { $r }
 
 # pt: Formato barra
 # tr: Raspored s trakom
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 zvjezdica (kliknite ponovno za uklanjanje)
 # tr: 1 nije pronađena · riješi
 t-f0c896dd = 1 nije pronađena · riješi
 
+# pt: 1 substituta para escolher
+# tr: 1 zamjena za odabir
+t-310e7ed3 = 1 zamjena za odabir
+
+# pt: 1 substituta · desfazer
+# tr: 1 zamjena · poništi
+t-2ea1f7af = 1 zamjena · poništi
+
 # pt: 4 faixas
 # tr: 4 pjesme
 t-303330a5 = 4 pjesme
@@ -11033,6 +11185,14 @@ t-e904a454 = TRAJANJE
 # tr: Silazno
 t-41c2e990 = Silazno
 
+# pt: Deixar como está
+# tr: Ostavi kako jest
+t-8ee8c0da = Ostavi kako jest
+
+# pt: Desfazer todas as trocas
+# tr: Poništi sve zamjene
+t-c11e5b24 = Poništi sve zamjene
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Uredi pravila
 # tr: Uredi pravila…
 t-2b2e618a = Uredi pravila…
 
+# pt: Escolha as substitutas
+# tr: Odaberi zamjene
+t-f7ae4de3 = Odaberi zamjene
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Odaberite playlistu s lijeve strane.
 t-de603032 = Odaberite playlistu s lijeve strane.
@@ -11076,6 +11240,14 @@ t-fb75d413 = Izvezi { $a0 }
 # pt: Faixas que casam com
 # tr: Pjesme koje odgovaraju
 t-b3271972 = Pjesme koje odgovaraju
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Pjesme koje su nestale i vratile se kao druga kopija iste pjesme
+t-2782fe10 = Pjesme koje su nestale i vratile se kao druga kopija iste pjesme
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Može postojati više kopija iste pjesme. Odaberite onu koja ulazi na njezino mjesto; nijedna datoteka se ne kopira niti mijenja, a svaka se zamjena može poništiti.
+t-57b41dd6 = Može postojati više kopija iste pjesme. Odaberite onu koja ulazi na njezino mjesto; nijedna datoteka se ne kopira niti mijenja, a svaka se zamjena može poništiti.
 
 # pt: Importar playlist…
 # tr: Uvezi playlistu…
@@ -11112,6 +11284,10 @@ t-2483f684 = PREDLOŠCI PAMETNIH POPISA
 # pt: Mais de um minuto
 # tr: Više od minute
 t-c05f1c5a = Više od minute
+
+# pt: Manter as trocas
+# tr: Zadrži zamjene
+t-38f05512 = Zadrži zamjene
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Složite jednu ručno, pustite da se pametni popis sam sastavi po pravilima ili donesite one koje već imate u M3U8, XSPF, CSV, JSON ili tekstu.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = Zatraži šalje pipelineu: on traži, preuzima i nosi sve do telefo
 # tr: Dinamična playlista
 t-2d5a9c23 = Dinamična playlista
 
+# pt: Procurando substitutas…
+# tr: Traženje zamjena…
+t-7a521d23 = Traženje zamjena…
+
+# pt: Procurar substituta
+# tr: Traži zamjenu
+t-e07463af = Traži zamjenu
+
+# pt: Procurar substitutas para todas
+# tr: Traži zamjene za sve
+t-92911095 = Traži zamjene za sve
+
 # pt: Renomear…
 # tr: Preimenuj…
 t-ed7efd3e = Preimenuj…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Da
 # pt: Sortear outra ordem
 # tr: Izmiješaj u drugi redoslijed
 t-2a389da7 = Izmiješaj u drugi redoslijed
+
+# pt: Substituta de “{a0}”
+# tr: Zamjena za „{a0}“
+t-12b0d902 = Zamjena za „{ $a0 }“
+
+# pt: TOCANDO DAQUI
+# tr: SVIRA OVDJE
+t-cc68760f = SVIRA OVDJE
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = bez { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} nisu pronađene · riješi
 t-d1524312 = { $a0 } nisu pronađene · riješi
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} zamjena za odabir
+t-1481bd5c = { $a0 } zamjena za odabir
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} zamjena · poništi
+t-982fd560 = { $a0 } zamjena · poništi
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} u zbirci. {a2} ne: playlista je stvorena bez njih.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Usporedi tekstove dodataka
 # tr: Provjeri u Provjeri
 t-bbc55d88 = Provjeri u Provjeri
 
+# pt: Desfazer a troca
+# tr: Poništi zamjenu
+t-2448b32b = Poništi zamjenu
+
 # pt: EM PAUSA
 # tr: PAUZIRANO
 t-13b1f591 = PAUZIRANO
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Stavite datoteku .lrc s istim imenom uz pjesmu i pojavit će se ovd
 # pt: Procurar a letra de novo
 # tr: Ponovno potraži tekst
 t-f482308b = Ponovno potraži tekst
+
+# pt: Procurar uma letra melhor
+# tr: Traži bolji tekst
+t-821dac8f = Traži bolji tekst
 
 # pt: Repetir só este bloco
 # tr: Ponovi samo ovaj blok
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Oštećena datoteka
 # tr: Ispravna datoteka
 t-bb6ceb89 = Ispravna datoteka
 
-# pt: Com perdas
-# tr: S gubicima
-t-83be8e63 = S gubicima
-
 # pt: Desenhando o espectro…
 # tr: Crtanje spektra…
 t-007123be = Crtanje spektra…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Vizualizator · { $a0 } (klik mijenja)
 # tr: Kolekcija je prazna
 t-bff13d9d = Kolekcija je prazna
 
+# pt: Achei uma letra (sem tempos)
+# tr: Pronađen tekst (bez vremenskih oznaka)
+t-9a6ab870 = Pronađen tekst (bez vremenskih oznaka)
+
+# pt: Achei uma letra sincronizada
+# tr: Pronađen sinkronizirani tekst
+t-50a754e7 = Pronađen sinkronizirani tekst
+
 # pt: Coleção exportada: {a0}
 # tr: Kolekcija izvezena: {a0}
 t-5cef719a = Kolekcija izvezena: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Ova pjesma već ima sinkronizirani tekst
+t-9252cb58 = Ova pjesma već ima sinkronizirani tekst
 
 # pt: Ficar com esta
 # tr: Zadrži ovu
@@ -14117,6 +14337,10 @@ t-a21a888f = Tekst zapisan u datoteku
 # tr: Ništa nije uklonjeno: {e}
 t-cf4ebb45 = Ništa nije uklonjeno: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Nema boljeg teksta u dodacima ni na LRCLIB-u
+t-673e466d = Nema boljeg teksta u dodacima ni na LRCLIB-u
+
 # pt: Não há letra baixada para esta faixa
 # tr: Nema preuzetog teksta za ovu pjesmu
 t-de535dca = Nema preuzetog teksta za ovu pjesmu
@@ -14124,6 +14348,10 @@ t-de535dca = Nema preuzetog teksta za ovu pjesmu
 # pt: Procurando a letra…
 # tr: Traženje stihova…
 t-47deaabd = Traženje stihova…
+
+# pt: Procurando uma letra melhor…
+# tr: Traženje boljeg teksta…
+t-32f05c5c = Traženje boljeg teksta…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Ide u koš aplikacije: {lista}. Ocjena i oznaka sviđanja prelaze na onu koja ostaje, a playliste se ažuriraju.

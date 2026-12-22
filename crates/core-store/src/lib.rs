@@ -24,6 +24,7 @@ pub mod remoto;
 pub mod servicos;
 pub mod sincronia;
 pub mod spotify;
+pub mod substitutas;
 pub mod texto;
 
 pub use texto::dobrar;
@@ -47,6 +48,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0012_rodada.sql"),
     include_str!("../migracoes/0013_streaming.sql"),
     include_str!("../migracoes/0014_imagens.sql"),
+    include_str!("../migracoes/0015_trocas.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

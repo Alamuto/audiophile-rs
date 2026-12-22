@@ -420,10 +420,6 @@ t-d098505c = Đã ghép nối. Giờ hãy cho phép điện thoại này trên P
 # tr: Ghép đôi với máy tính để yêu cầu nhạc
 t-c800217d = Ghép đôi với máy tính để yêu cầu nhạc
 
-# pt: Tocando
-# tr: Đang phát
-t-d16db10b = Đang phát
-
 # pt: O PC está montando a lista…
 # tr: Máy tính đang lập danh sách…
 t-49ad99a7 = Máy tính đang lập danh sách…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Kiểm tra chính tả hoặc đổi bộ lọc.
 # pt: Curtidas
 # tr: Đã thích
 t-ab5d87da = Đã thích
-
-# pt: Deixar como está
-# tr: Giữ nguyên
-t-8ee8c0da = Giữ nguyên
 
 # pt: Descartar
 # tr: Bỏ
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Đã chuyển tới { $onde }
 # tr: Không có gì để phát: playlist trống.
 t-c99a7c12 = Không có gì để phát: playlist trống.
 
+# pt: Nenhuma faixa para substituir
+# tr: Không có bài hát nào để thay thế
+t-44977a3e = Không có bài hát nào để thay thế
+
 # pt: Nome trocado
 # tr: Đã đổi tên
 t-19ffb6ea = Đã đổi tên
@@ -6589,9 +6585,17 @@ t-6cce1902 = Không lưu được bản sao lưu: { $e }
 # tr: Không xóa được: {e}
 t-7e82dac3 = Không xóa được: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Không thể hoàn tác: {e}
+t-8660cf8b = Không thể hoàn tác: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Không gộp được các playlist: {e}
 t-d8b561d4 = Không gộp được các playlist: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Không thể tìm bản thay thế: {e}
+t-12df6b66 = Không thể tìm bản thay thế: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Giới hạn phải lớn hơn không.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Bỏ
 # tr: Bỏ {a0} bài không tìm thấy?
 t-90839286 = Bỏ { $a0 } bài không tìm thấy?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Đã hoàn tác thay thế: bài hát trở lại thành bài chưa được tìm thấy
+t-14dee109 = Đã hoàn tác thay thế: bài hát trở lại thành bài chưa được tìm thấy
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Danh sách thông minh chọn bài theo quy tắc: không có mục nào để thay thế.
+t-0b4f7c64 = Danh sách thông minh chọn bài theo quy tắc: không có mục nào để thay thế.
+
 # pt: a raiz
 # tr: thư mục gốc
 t-54b7717e = thư mục gốc
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } trong “{ $nome }”{ $extra }
 # tr: {a0} đã bị bỏ khỏi playlist
 t-16b26f47 = { $a0 } đã bị bỏ khỏi playlist
 
+# pt: {a0} para escolher
+# tr: {a0} để chọn
+t-b7799225 = { $a0 } để chọn
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: Đã bỏ {a0} bản trùng; giữ lại bản cũ nhất của mỗi cái
 t-a9a76f23 = Đã bỏ { $a0 } bản trùng; giữ lại bản cũ nhất của mỗi cái
+
+# pt: {a0} sem par
+# tr: {a0} không khớp
+t-7caef5be = { $a0 } không khớp
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} đã thay bằng bản sao trong thư viện
+t-2c965b5b = { $a0 } đã thay bằng bản sao trong thư viện
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} lần thay thế đã hoàn tác
+t-af668d46 = { $a0 } lần thay thế đã hoàn tác
 
 # pt: “{a0}” importada: {a1}
 # tr: Đã nhập “{a0}”: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Chỉ có thông tin này, và không có gì khác, rời khỏi m
 # tr: Chỉ là chi tiết nhỏ
 t-f2edd7de = Chỉ là chi tiết nhỏ
 
+# pt: 1 estrela ou mais
+# tr: Từ 1 sao trở lên
+t-7e90384c = Từ 1 sao trở lên
+
+# pt: Alta resolução
+# tr: Hi-res
+t-ec50cb86 = Hi-res
+
+# pt: Com perdas
+# tr: Có mất dữ liệu
+t-83be8e63 = Có mất dữ liệu
+
+# pt: Limpar filtros
+# tr: Xóa bộ lọc
+t-8d4b6457 = Xóa bộ lọc
+
+# pt: Qualquer nota
+# tr: Mọi xếp hạng
+t-25d6a591 = Mọi xếp hạng
+
+# pt: Qualquer qualidade
+# tr: Mọi chất lượng
+t-33b2b191 = Mọi chất lượng
+
+# pt: Todos os artistas
+# tr: Tất cả nghệ sĩ
+t-1d7ad44f = Tất cả nghệ sĩ
+
+# pt: Todos os gêneros
+# tr: Tất cả thể loại
+t-a44f96a7 = Tất cả thể loại
+
+# pt: Todos os álbuns
+# tr: Tất cả album
+t-d28470ae = Tất cả album
+
+# pt: {a0} estrelas ou mais
+# tr: Từ {a0} sao trở lên
+t-6b21e2df = Từ { $a0 } sao trở lên
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Mạng chỉ tồn tại vì mọi người chia sẻ, và nhiều người chỉ cho tải xuống những ai cũng chia sẻ.
 t-66b92f86 = Mạng chỉ tồn tại vì mọi người chia sẻ, và nhiều người chỉ cho tải xuống những ai cũng chia sẻ.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Ghim vào Thư viện
 # tr: Thể loại · {a0}
 t-eebede2f = Thể loại · { $a0 }
 
+# pt: Ir para o Início
+# tr: Đi tới Trang chủ
+t-9ebc844d = Đi tới Trang chủ
+
 # pt: Lista inteligente
 # tr: Danh sách thông minh
 t-56ed3f34 = Danh sách thông minh
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Playlist
 # tr: Thư viện của bạn
 t-8810413c = Thư viện của bạn
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Thư viện của bạn: đi tới Trang chủ
+t-5e567330 = Thư viện của bạn: đi tới Trang chủ
+
+# pt: Tocando
+# tr: Đang phát
+t-d16db10b = Đang phát
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Đã hủy. {r}
+t-fc7363d1 = Đã hủy. { $r }
+
+# pt: Cancelando…
+# tr: Đang hủy…
+t-9461bb6f = Đang hủy…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Bật lời bài hát trên internet hoặc cài một plugin lời bài hát
+t-1c643108 = Bật lời bài hát trên internet hoặc cài một plugin lời bài hát
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: Trên LRCLIB (cài plugin lời bài hát trước để tìm trên đó)
+t-9d9fb240 = Trên LRCLIB (cài plugin lời bài hát trước để tìm trên đó)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Đã dừng khi không có internet ({e}). {r}
+t-2b43257c = Đã dừng khi không có internet ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Plugin lời bài hát trước, rồi đến LRCLIB
+t-0038ad16 = Plugin lời bài hát trước, rồi đến LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Đang tìm {a0} trên {a1} · {a2}
+t-758a7528 = Đang tìm { $a0 } trên { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Tìm lời bài hát
+t-35d86796 = Tìm lời bài hát
+
+# pt: Só as que faltam
+# tr: Chỉ những bài còn thiếu
+t-75104d08 = Chỉ những bài còn thiếu
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Chỉ plugin lời bài hát (tìm trên LRCLIB đang tắt)
+t-cde97170 = Chỉ plugin lời bài hát (tìm trên LRCLIB đang tắt)
+
+# pt: Todas sem sincronizada
+# tr: Tất cả bài chưa có lời đồng bộ
+t-ae3e1272 = Tất cả bài chưa có lời đồng bộ
+
+# pt: {a0} já tinham
+# tr: {a0} đã có sẵn
+t-bae2a1eb = { $a0 } đã có sẵn
+
+# pt: {a0} sem letra melhor
+# tr: {a0} không có lời tốt hơn
+t-54920820 = { $a0 } không có lời tốt hơn
+
+# pt: {a0} sem tempos
+# tr: {a0} không có thời gian
+t-c58e5307 = { $a0 } không có thời gian
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} lời đồng bộ mới
+t-5a56b9c9 = { $a0 } lời đồng bộ mới
+
+# pt: Última procura: {r}
+# tr: Lần tìm gần nhất: {r}
+t-011551c3 = Lần tìm gần nhất: { $r }
 
 # pt: Formato barra
 # tr: Bố cục thanh
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 sao (nhấp lại để bỏ)
 # tr: 1 không tìm thấy · sửa
 t-f0c896dd = 1 không tìm thấy · sửa
 
+# pt: 1 substituta para escolher
+# tr: 1 bản thay thế để chọn
+t-310e7ed3 = 1 bản thay thế để chọn
+
+# pt: 1 substituta · desfazer
+# tr: 1 bản thay thế · hoàn tác
+t-2ea1f7af = 1 bản thay thế · hoàn tác
+
 # pt: 4 faixas
 # tr: 4 bài hát
 t-303330a5 = 4 bài hát
@@ -11033,6 +11185,14 @@ t-e904a454 = THỜI LƯỢNG
 # tr: Giảm dần
 t-41c2e990 = Giảm dần
 
+# pt: Deixar como está
+# tr: Giữ nguyên
+t-8ee8c0da = Giữ nguyên
+
+# pt: Desfazer todas as trocas
+# tr: Hoàn tác mọi thay thế
+t-c11e5b24 = Hoàn tác mọi thay thế
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Chỉnh sửa quy tắc
 # tr: Chỉnh sửa quy tắc…
 t-2b2e618a = Chỉnh sửa quy tắc…
 
+# pt: Escolha as substitutas
+# tr: Chọn bản thay thế
+t-f7ae4de3 = Chọn bản thay thế
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Hãy chọn một playlist ở bên trái.
 t-de603032 = Hãy chọn một playlist ở bên trái.
@@ -11076,6 +11240,14 @@ t-fb75d413 = Xuất { $a0 }
 # pt: Faixas que casam com
 # tr: Bài hát khớp với
 t-b3271972 = Bài hát khớp với
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Bài đã biến mất và quay lại dưới dạng bản sao khác của cùng bài hát
+t-2782fe10 = Bài đã biến mất và quay lại dưới dạng bản sao khác của cùng bài hát
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: Có thể có nhiều bản sao của cùng một bài hát. Chọn bản sẽ thay thế; không tệp nào bị sao chép hoặc thay đổi, và mỗi lần thay thế đều có thể hoàn tác.
+t-57b41dd6 = Có thể có nhiều bản sao của cùng một bài hát. Chọn bản sẽ thay thế; không tệp nào bị sao chép hoặc thay đổi, và mỗi lần thay thế đều có thể hoàn tác.
 
 # pt: Importar playlist…
 # tr: Nhập playlist…
@@ -11112,6 +11284,10 @@ t-2483f684 = MẪU DANH SÁCH THÔNG MINH
 # pt: Mais de um minuto
 # tr: Hơn một phút
 t-c05f1c5a = Hơn một phút
+
+# pt: Manter as trocas
+# tr: Giữ các thay thế
+t-38f05512 = Giữ các thay thế
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Tự tạo bằng tay, để danh sách thông minh tự dựng theo quy tắc, hoặc mang các danh sách bạn đã có ở dạng M3U8, XSPF, CSV, JSON hoặc văn bản.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = Yêu cầu sẽ gửi tới pipeline: nó tìm, tải về và đư
 # tr: Playlist động
 t-2d5a9c23 = Playlist động
 
+# pt: Procurando substitutas…
+# tr: Đang tìm bản thay thế…
+t-7a521d23 = Đang tìm bản thay thế…
+
+# pt: Procurar substituta
+# tr: Tìm bản thay thế
+t-e07463af = Tìm bản thay thế
+
+# pt: Procurar substitutas para todas
+# tr: Tìm bản thay thế cho tất cả
+t-92911095 = Tìm bản thay thế cho tất cả
+
 # pt: Renomear…
 # tr: Đổi tên…
 t-ed7efd3e = Đổi tên…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Có
 # pt: Sortear outra ordem
 # tr: Xáo sang thứ tự khác
 t-2a389da7 = Xáo sang thứ tự khác
+
+# pt: Substituta de “{a0}”
+# tr: Bản thay thế cho “{a0}”
+t-12b0d902 = Bản thay thế cho “{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: ĐANG PHÁT TỪ ĐÂY
+t-cc68760f = ĐANG PHÁT TỪ ĐÂY
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = không có { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} không tìm thấy · sửa
 t-d1524312 = { $a0 } không tìm thấy · sửa
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} bản thay thế để chọn
+t-1481bd5c = { $a0 } bản thay thế để chọn
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} bản thay thế · hoàn tác
+t-982fd560 = { $a0 } bản thay thế · hoàn tác
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} trong bộ sưu tập. {a2} không có: playlist được tạo mà không có chúng.
@@ -13873,6 +14077,10 @@ t-82268aa5 = So sánh lời của các plugin
 # tr: Kiểm tra trong Trình kiểm tra
 t-bbc55d88 = Kiểm tra trong Trình kiểm tra
 
+# pt: Desfazer a troca
+# tr: Hoàn tác thay thế
+t-2448b32b = Hoàn tác thay thế
+
 # pt: EM PAUSA
 # tr: TẠM DỪNG
 t-13b1f591 = TẠM DỪNG
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Đặt một tệp .lrc cùng tên bên cạnh bài hát và nó s�
 # pt: Procurar a letra de novo
 # tr: Tìm lại lời bài hát
 t-f482308b = Tìm lại lời bài hát
+
+# pt: Procurar uma letra melhor
+# tr: Tìm lời tốt hơn
+t-821dac8f = Tìm lời tốt hơn
 
 # pt: Repetir só este bloco
 # tr: Chỉ lặp lại khối này
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Tệp bị hỏng
 # tr: Tệp nguyên vẹn
 t-bb6ceb89 = Tệp nguyên vẹn
 
-# pt: Com perdas
-# tr: Có mất dữ liệu
-t-83be8e63 = Có mất dữ liệu
-
 # pt: Desenhando o espectro…
 # tr: Đang vẽ phổ âm…
 t-007123be = Đang vẽ phổ âm…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Trình hiển thị · { $a0 } (nhấn để đổi)
 # tr: Bộ sưu tập trống
 t-bff13d9d = Bộ sưu tập trống
 
+# pt: Achei uma letra (sem tempos)
+# tr: Đã tìm thấy lời (không có thời gian)
+t-9a6ab870 = Đã tìm thấy lời (không có thời gian)
+
+# pt: Achei uma letra sincronizada
+# tr: Đã tìm thấy lời đồng bộ
+t-50a754e7 = Đã tìm thấy lời đồng bộ
+
 # pt: Coleção exportada: {a0}
 # tr: Đã xuất bộ sưu tập: {a0}
 t-5cef719a = Đã xuất bộ sưu tập: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Bài này đã có lời đồng bộ
+t-9252cb58 = Bài này đã có lời đồng bộ
 
 # pt: Ficar com esta
 # tr: Giữ bản này
@@ -14117,6 +14337,10 @@ t-a21a888f = Đã ghi lời bài hát vào tệp
 # tr: Không bỏ gì cả: {e}
 t-cf4ebb45 = Không bỏ gì cả: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Không có lời tốt hơn trong plugin hay trên LRCLIB
+t-673e466d = Không có lời tốt hơn trong plugin hay trên LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: Không có lời bài hát đã tải cho bài này
 t-de535dca = Không có lời bài hát đã tải cho bài này
@@ -14124,6 +14348,10 @@ t-de535dca = Không có lời bài hát đã tải cho bài này
 # pt: Procurando a letra…
 # tr: Đang tìm lời bài hát…
 t-47deaabd = Đang tìm lời bài hát…
+
+# pt: Procurando uma letra melhor…
+# tr: Đang tìm lời tốt hơn…
+t-32f05c5c = Đang tìm lời tốt hơn…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Vào thùng rác của ứng dụng: {lista}. Điểm và lượt thích chuyển sang bản được giữ, và các playlist được cập nhật.

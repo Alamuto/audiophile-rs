@@ -420,10 +420,6 @@ t-d098505c = הצימוד הושלם. עכשיו אשרו את הטלפון הז
 # tr: יש לשייך למחשב כדי לבקש מוזיקה
 t-c800217d = יש לשייך למחשב כדי לבקש מוזיקה
 
-# pt: Tocando
-# tr: מתנגן
-t-d16db10b = מתנגן
-
 # pt: O PC está montando a lista…
 # tr: המחשב מכין את הרשימה…
 t-49ad99a7 = המחשב מכין את הרשימה…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = בדוק את האיות או החלף את המסנן.
 # pt: Curtidas
 # tr: אהבתי
 t-ab5d87da = אהבתי
-
-# pt: Deixar como está
-# tr: להשאיר כמו שזה
-t-8ee8c0da = להשאיר כמו שזה
 
 # pt: Descartar
 # tr: ביטול
@@ -6553,6 +6545,10 @@ t-d9fa09fb = הועברה אל { $onde }
 # tr: אין מה להשמיע: הפלייליסט ריק.
 t-c99a7c12 = אין מה להשמיע: הפלייליסט ריק.
 
+# pt: Nenhuma faixa para substituir
+# tr: אין רצועה להחלפה
+t-44977a3e = אין רצועה להחלפה
+
 # pt: Nome trocado
 # tr: השם שונה
 t-19ffb6ea = השם שונה
@@ -6589,9 +6585,17 @@ t-6cce1902 = לא ניתן לשמור את הגיבוי: { $e }
 # tr: לא ניתן למחוק: {e}
 t-7e82dac3 = לא ניתן למחוק: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: לא ניתן לבטל: {e}
+t-8660cf8b = לא ניתן לבטל: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: לא ניתן היה למזג את הפלייליסטים: {e}
 t-d8b561d4 = לא ניתן היה למזג את הפלייליסטים: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: לא ניתן לחפש תחליפים: {e}
+t-12df6b66 = לא ניתן לחפש תחליפים: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: המגבלה חייבת להיות גדולה מאפס.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = הסרה
 # tr: להסיר {a0} שלא נמצאו?
 t-90839286 = להסיר { $a0 } שלא נמצאו?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: ההחלפה בוטלה: הרצועה חזרה להיות זו שלא נמצאה
+t-14dee109 = ההחלפה בוטלה: הרצועה חזרה להיות זו שלא נמצאה
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: רשימה חכמה בוחרת רצועות לפי כללים: אין כאן פריט להחלפה.
+t-0b4f7c64 = רשימה חכמה בוחרת רצועות לפי כללים: אין כאן פריט להחלפה.
+
 # pt: a raiz
 # tr: השורש
 t-54b7717e = השורש
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } ב-“{ $nome }”{ $extra }
 # tr: {a0} הוסרו מהפלייליסט
 t-16b26f47 = { $a0 } הוסרו מהפלייליסט
 
+# pt: {a0} para escolher
+# tr: {a0} לבחירה
+t-b7799225 = { $a0 } לבחירה
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: הוסרו כפולים: {a0}; נשאר הוותיק מכל אחד
 t-a9a76f23 = הוסרו כפולים: { $a0 }; נשאר הוותיק מכל אחד
+
+# pt: {a0} sem par
+# tr: {a0} ללא התאמה
+t-7caef5be = { $a0 } ללא התאמה
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} הוחלפו בעותק מהאוסף
+t-2c965b5b = { $a0 } הוחלפו בעותק מהאוסף
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} החלפות בוטלו
+t-af668d46 = { $a0 } החלפות בוטלו
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” יובא: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = רק זה, ולא שום דבר נוסף, יוצא מהמחשב. ז
 # tr: זה פרט קטן
 t-f2edd7de = זה פרט קטן
 
+# pt: 1 estrela ou mais
+# tr: כוכב אחד או יותר
+t-7e90384c = כוכב אחד או יותר
+
+# pt: Alta resolução
+# tr: רזולוציה גבוהה
+t-ec50cb86 = רזולוציה גבוהה
+
+# pt: Com perdas
+# tr: עם אובדן
+t-83be8e63 = עם אובדן
+
+# pt: Limpar filtros
+# tr: נקה מסננים
+t-8d4b6457 = נקה מסננים
+
+# pt: Qualquer nota
+# tr: כל דירוג
+t-25d6a591 = כל דירוג
+
+# pt: Qualquer qualidade
+# tr: כל איכות
+t-33b2b191 = כל איכות
+
+# pt: Todos os artistas
+# tr: כל האמנים
+t-1d7ad44f = כל האמנים
+
+# pt: Todos os gêneros
+# tr: כל הז'אנרים
+t-a44f96a7 = כל הז'אנרים
+
+# pt: Todos os álbuns
+# tr: כל האלבומים
+t-d28470ae = כל האלבומים
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} כוכבים או יותר
+t-6b21e2df = { $a0 } כוכבים או יותר
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: הרשת קיימת רק כי אנשים משתפים, והרבה אנשים מורידים רק ממי ששיתף גם הוא.
 t-66b92f86 = הרשת קיימת רק כי אנשים משתפים, והרבה אנשים מורידים רק ממי ששיתף גם הוא.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = הצמדה לספרייה
 # tr: ז'אנר · {a0}
 t-eebede2f = ז'אנר · { $a0 }
 
+# pt: Ir para o Início
+# tr: מעבר למסך הבית
+t-9ebc844d = מעבר למסך הבית
+
 # pt: Lista inteligente
 # tr: רשימה חכמה
 t-56ed3f34 = רשימה חכמה
@@ -10773,9 +10845,81 @@ t-26eb1f8b = פלייליסט
 # tr: הספרייה שלך
 t-8810413c = הספרייה שלך
 
+# pt: Sua biblioteca: ir para o Início
+# tr: הספרייה שלך: מעבר למסך הבית
+t-5e567330 = הספרייה שלך: מעבר למסך הבית
+
+# pt: Tocando
+# tr: מתנגן
+t-d16db10b = מתנגן
+
 # pt: Álbum · {a0}
 # tr: אלבום · {a0}
 t-99707263 = אלבום · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: בוטל. {r}
+t-fc7363d1 = בוטל. { $r }
+
+# pt: Cancelando…
+# tr: מבטל…
+t-9461bb6f = מבטל…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: הפעל מילים מהאינטרנט או התקן תוסף מילים
+t-1c643108 = הפעל מילים מהאינטרנט או התקן תוסף מילים
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: ב-LRCLIB (התקן תחילה תוסף מילים כדי לחפש בו)
+t-9d9fb240 = ב-LRCLIB (התקן תחילה תוסף מילים כדי לחפש בו)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: נעצר ללא אינטרנט ({e}). {r}
+t-2b43257c = נעצר ללא אינטרנט ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: קודם תוספי מילים, אחר כך LRCLIB
+t-0038ad16 = קודם תוספי מילים, אחר כך LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: מחפש {a0} מתוך {a1} · {a2}
+t-758a7528 = מחפש { $a0 } מתוך { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: חפש מילים
+t-35d86796 = חפש מילים
+
+# pt: Só as que faltam
+# tr: רק החסרות
+t-75104d08 = רק החסרות
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: רק תוספי מילים (החיפוש ב-LRCLIB כבוי)
+t-cde97170 = רק תוספי מילים (החיפוש ב-LRCLIB כבוי)
+
+# pt: Todas sem sincronizada
+# tr: כל השירים ללא מסונכרנות
+t-ae3e1272 = כל השירים ללא מסונכרנות
+
+# pt: {a0} já tinham
+# tr: ל-{a0} כבר היו
+t-bae2a1eb = ל-{ $a0 } כבר היו
+
+# pt: {a0} sem letra melhor
+# tr: ל-{a0} אין מילים טובות יותר
+t-54920820 = ל-{ $a0 } אין מילים טובות יותר
+
+# pt: {a0} sem tempos
+# tr: {a0} ללא תזמון
+t-c58e5307 = { $a0 } ללא תזמון
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} מילים מסונכרנות חדשות
+t-5a56b9c9 = { $a0 } מילים מסונכרנות חדשות
+
+# pt: Última procura: {r}
+# tr: חיפוש אחרון: {r}
+t-011551c3 = חיפוש אחרון: { $r }
 
 # pt: Formato barra
 # tr: פריסת סרגל
@@ -10961,6 +11105,14 @@ t-95c071d1 = כוכב אחד (לחצו עליו שוב כדי להסיר)
 # tr: 1 לא נמצא · לתקן
 t-f0c896dd = 1 לא נמצא · לתקן
 
+# pt: 1 substituta para escolher
+# tr: תחליף אחד לבחירה
+t-310e7ed3 = תחליף אחד לבחירה
+
+# pt: 1 substituta · desfazer
+# tr: תחליף אחד · בטל
+t-2ea1f7af = תחליף אחד · בטל
+
 # pt: 4 faixas
 # tr: 4 רצועות
 t-303330a5 = 4 רצועות
@@ -11033,6 +11185,14 @@ t-e904a454 = משך
 # tr: יורד
 t-41c2e990 = יורד
 
+# pt: Deixar como está
+# tr: להשאיר כמו שזה
+t-8ee8c0da = להשאיר כמו שזה
+
+# pt: Desfazer todas as trocas
+# tr: בטל את כל ההחלפות
+t-c11e5b24 = בטל את כל ההחלפות
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = עריכת כללים
 # tr: עריכת כללים…
 t-2b2e618a = עריכת כללים…
 
+# pt: Escolha as substitutas
+# tr: בחר תחליפים
+t-f7ae4de3 = בחר תחליפים
+
 # pt: Escolha uma playlist à esquerda.
 # tr: בחרו פלייליסט מימין.
 t-de603032 = בחרו פלייליסט מימין.
@@ -11076,6 +11240,14 @@ t-fb75d413 = ייצוא { $a0 }
 # pt: Faixas que casam com
 # tr: רצועות שתואמות
 t-b3271972 = רצועות שתואמות
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: רצועות שנעלמו וחזרו כעותק אחר של אותו שיר
+t-2782fe10 = רצועות שנעלמו וחזרו כעותק אחר של אותו שיר
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: יכול להיות שיש יותר מעותק אחד של אותו שיר. בחר את זה שייכנס במקומו; שום קובץ לא מועתק או משתנה, וכל החלפה ניתנת לביטול.
+t-57b41dd6 = יכול להיות שיש יותר מעותק אחד של אותו שיר. בחר את זה שייכנס במקומו; שום קובץ לא מועתק או משתנה, וכל החלפה ניתנת לביטול.
 
 # pt: Importar playlist…
 # tr: ייבוא פלייליסט…
@@ -11112,6 +11284,10 @@ t-2483f684 = תבניות לרשימה חכמה
 # pt: Mais de um minuto
 # tr: יותר מדקה
 t-c05f1c5a = יותר מדקה
+
+# pt: Manter as trocas
+# tr: שמור את ההחלפות
+t-38f05512 = שמור את ההחלפות
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: בנו אחד ידנית, תנו לרשימה חכמה להיבנות מעצמה לפי כללים, או הביאו את אלה שכבר יש לכם ב-M3U8, XSPF, CSV, JSON או טקסט.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = "בקשה" שולחת לפס הייצור: הוא מחפש, מור�
 # tr: פלייליסט דינמי
 t-2d5a9c23 = פלייליסט דינמי
 
+# pt: Procurando substitutas…
+# tr: מחפש תחליפים…
+t-7a521d23 = מחפש תחליפים…
+
+# pt: Procurar substituta
+# tr: חפש תחליף
+t-e07463af = חפש תחליף
+
+# pt: Procurar substitutas para todas
+# tr: חפש תחליפים לכולם
+t-92911095 = חפש תחליפים לכולם
+
 # pt: Renomear…
 # tr: שינוי שם…
 t-ed7efd3e = שינוי שם…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = כן
 # pt: Sortear outra ordem
 # tr: ערבוב לסדר אחר
 t-2a389da7 = ערבוב לסדר אחר
+
+# pt: Substituta de “{a0}”
+# tr: תחליף עבור “{a0}”
+t-12b0d902 = תחליף עבור “{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: מתנגן מכאן
+t-cc68760f = מתנגן מכאן
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = בלי { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} לא נמצאו · לתקן
 t-d1524312 = { $a0 } לא נמצאו · לתקן
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} תחליפים לבחירה
+t-1481bd5c = { $a0 } תחליפים לבחירה
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} תחליפים · בטל
+t-982fd560 = { $a0 } תחליפים · בטל
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} באוסף. {a2} לא: הפלייליסט נוצר בלעדיהן.
@@ -13873,6 +14077,10 @@ t-82268aa5 = השוואת המילים מהתוספים
 # tr: בדיקה בבודק
 t-bbc55d88 = בדיקה בבודק
 
+# pt: Desfazer a troca
+# tr: בטל החלפה
+t-2448b32b = בטל החלפה
+
 # pt: EM PAUSA
 # tr: מושהה
 t-13b1f591 = מושהה
@@ -13928,6 +14136,10 @@ t-db1e05a1 = שימו קובץ .lrc עם אותו שם ליד השיר, והוא
 # pt: Procurar a letra de novo
 # tr: חיפוש המילים שוב
 t-f482308b = חיפוש המילים שוב
+
+# pt: Procurar uma letra melhor
+# tr: חפש מילים טובות יותר
+t-821dac8f = חפש מילים טובות יותר
 
 # pt: Repetir só este bloco
 # tr: חזרה על הבלוק הזה בלבד
@@ -14021,10 +14233,6 @@ t-85dc69e2 = קובץ פגום
 # tr: קובץ תקין
 t-bb6ceb89 = קובץ תקין
 
-# pt: Com perdas
-# tr: עם אובדן
-t-83be8e63 = עם אובדן
-
 # pt: Desenhando o espectro…
 # tr: מציירים את הספקטרום…
 t-007123be = מציירים את הספקטרום…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = מציג · { $a0 } (לחיצה מחליפה)
 # tr: האוסף ריק
 t-bff13d9d = האוסף ריק
 
+# pt: Achei uma letra (sem tempos)
+# tr: נמצאו מילים (ללא תזמון)
+t-9a6ab870 = נמצאו מילים (ללא תזמון)
+
+# pt: Achei uma letra sincronizada
+# tr: נמצאו מילים מסונכרנות
+t-50a754e7 = נמצאו מילים מסונכרנות
+
 # pt: Coleção exportada: {a0}
 # tr: האוסף יוצא: {a0}
 t-5cef719a = האוסף יוצא: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: לרצועה הזו כבר יש מילים מסונכרנות
+t-9252cb58 = לרצועה הזו כבר יש מילים מסונכרנות
 
 # pt: Ficar com esta
 # tr: להשאיר את זו
@@ -14117,6 +14337,10 @@ t-a21a888f = המילים נכתבו לקובץ
 # tr: שום דבר לא הוסר: {e}
 t-cf4ebb45 = שום דבר לא הוסר: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: אין מילים טובות יותר בתוספים או ב-LRCLIB
+t-673e466d = אין מילים טובות יותר בתוספים או ב-LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: אין מילים שהורדו לרצועה הזאת
 t-de535dca = אין מילים שהורדו לרצועה הזאת
@@ -14124,6 +14348,10 @@ t-de535dca = אין מילים שהורדו לרצועה הזאת
 # pt: Procurando a letra…
 # tr: מחפש את המילים…
 t-47deaabd = מחפש את המילים…
+
+# pt: Procurando uma letra melhor…
+# tr: מחפש מילים טובות יותר…
+t-32f05c5c = מחפש מילים טובות יותר…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: עובר לסל המיחזור של האפליקציה: {lista}. הדירוג והאהבה עוברים לגרסה שנשארת, והפלייליסטים מתעדכנים.

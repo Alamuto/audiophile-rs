@@ -420,10 +420,6 @@ t-d098505c = Hat girêdan. Niha vê telefonê li ser PC destûr bide.
 # tr: Ji bo daxwaza muzîkê bi PC re cot bike
 t-c800217d = Ji bo daxwaza muzîkê bi PC re cot bike
 
-# pt: Tocando
-# tr: Lê tê dan
-t-d16db10b = Lê tê dan
-
 # pt: O PC está montando a lista…
 # tr: PC lîsteyê amade dike…
 t-49ad99a7 = PC lîsteyê amade dike…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = Rastnivîsê kontrol bike an fîltreyê biguhere.
 # pt: Curtidas
 # tr: Hezkirin
 t-ab5d87da = Hezkirin
-
-# pt: Deixar como está
-# tr: Wekî xwe bihêle
-t-8ee8c0da = Wekî xwe bihêle
 
 # pt: Descartar
 # tr: Berde
@@ -6553,6 +6545,10 @@ t-d9fa09fb = Hat livandin bo { $onde }
 # tr: Tiştek ji bo lêdanê tune: lîsteya lêdanê vala ye.
 t-c99a7c12 = Tiştek ji bo lêdanê tune: lîsteya lêdanê vala ye.
 
+# pt: Nenhuma faixa para substituir
+# tr: هیچ گۆرانییەک بۆ گۆڕین نییە
+t-44977a3e = هیچ گۆرانییەک بۆ گۆڕین نییە
+
 # pt: Nome trocado
 # tr: Nav hat guhertin
 t-19ffb6ea = Nav hat guhertin
@@ -6589,9 +6585,17 @@ t-6cce1902 = Yedek nehat tomarkirin: { $e }
 # tr: Nehat jêbirin: {e}
 t-7e82dac3 = Nehat jêbirin: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: گەڕاندنەوە نەکرا: {e}
+t-8660cf8b = گەڕاندنەوە نەکرا: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Lîsteyên stranan nehatin yekkirin: {e}
 t-d8b561d4 = Lîsteyên stranan nehatin yekkirin: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: نەتوانرا جێگرەوە بگەڕێت: {e}
+t-12df6b66 = نەتوانرا جێگرەوە بگەڕێت: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Sînor divê ji sifrê mezintir be.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = Rake
 # tr: {a0} nehatine dîtin rake?
 t-90839286 = { $a0 } nehatine dîtin rake?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: گۆڕینەکە گەڕێندرایەوە: گۆرانییەکە گەڕایەوە بۆ ئەوەی نەدۆزرایەوە
+t-14dee109 = گۆڕینەکە گەڕێندرایەوە: گۆرانییەکە گەڕایەوە بۆ ئەوەی نەدۆزرایەوە
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: لیستی زیرەک گۆرانی بە پێی یاساکان هەڵدەبژێرێت: هیچ تۆمارێک نییە بۆ گۆڕین.
+t-0b4f7c64 = لیستی زیرەک گۆرانی بە پێی یاساکان هەڵدەبژێرێت: هیچ تۆمارێک نییە بۆ گۆڕین.
+
 # pt: a raiz
 # tr: rehê
 t-54b7717e = rehê
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } di “{ $nome }” de{ $extra }
 # tr: {a0} ji lîsteya lêdanê hatin derxistin
 t-16b26f47 = { $a0 } ji lîsteya lêdanê hatin derxistin
 
+# pt: {a0} para escolher
+# tr: {a0} بۆ هەڵبژاردن
+t-b7799225 = { $a0 } بۆ هەڵبژاردن
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: {a0} dubare hatin rakirin; ya herî kevn a her yekê ma
 t-a9a76f23 = { $a0 } dubare hatin rakirin; ya herî kevn a her yekê ma
+
+# pt: {a0} sem par
+# tr: {a0} بێ هاوتا
+t-7caef5be = { $a0 } بێ هاوتا
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} بە کۆپییەک لە کۆمەڵەکە گۆڕدران
+t-2c965b5b = { $a0 } بە کۆپییەک لە کۆمەڵەکە گۆڕدران
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} گۆڕینی گەڕێندراوەوە
+t-af668d46 = { $a0 } گۆڕینی گەڕێندراوەوە
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” hat anîn: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = Tenê ev, û ne tiştek din, ji komputera te derdikeve. Ew diçe qu
 # tr: Ew hûrguliyek e
 t-f2edd7de = Ew hûrguliyek e
 
+# pt: 1 estrela ou mais
+# tr: ١ ئەستێرە یان زیاتر
+t-7e90384c = ١ ئەستێرە یان زیاتر
+
+# pt: Alta resolução
+# tr: بەرزیی زۆر
+t-ec50cb86 = بەرزیی زۆر
+
+# pt: Com perdas
+# tr: Bi windahî
+t-83be8e63 = Bi windahî
+
+# pt: Limpar filtros
+# tr: پاککردنەوەی فلتەرەکان
+t-8d4b6457 = پاککردنەوەی فلتەرەکان
+
+# pt: Qualquer nota
+# tr: هەر هەڵسەنگاندنێک
+t-25d6a591 = هەر هەڵسەنگاندنێک
+
+# pt: Qualquer qualidade
+# tr: هەر کوالیتییەک
+t-33b2b191 = هەر کوالیتییەک
+
+# pt: Todos os artistas
+# tr: هەموو هونەرمەندەکان
+t-1d7ad44f = هەموو هونەرمەندەکان
+
+# pt: Todos os gêneros
+# tr: هەموو جۆرەکان
+t-a44f96a7 = هەموو جۆرەکان
+
+# pt: Todos os álbuns
+# tr: هەموو ئەلبومەکان
+t-d28470ae = هەموو ئەلبومەکان
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} ئەستێرە یان زیاتر
+t-6b21e2df = { $a0 } ئەستێرە یان زیاتر
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: Tor tenê ji ber ku mirov parve dikin heye, û gelek kes tenê ji kesê ku jî parve dike dihêlin dakêşe.
 t-66b92f86 = Tor tenê ji ber ku mirov parve dikin heye, û gelek kes tenê ji kesê ku jî parve dike dihêlin dakêşe.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = Li Pirtûkxaneyê li cih bike
 # tr: Cure · {a0}
 t-eebede2f = Cure · { $a0 }
 
+# pt: Ir para o Início
+# tr: بڕۆ بۆ سەرەکی
+t-9ebc844d = بڕۆ بۆ سەرەکی
+
 # pt: Lista inteligente
 # tr: Lîsteya jîr
 t-56ed3f34 = Lîsteya jîr
@@ -10773,9 +10845,81 @@ t-26eb1f8b = Lîsteya lêdanê
 # tr: Pirtûkxaneya te
 t-8810413c = Pirtûkxaneya te
 
+# pt: Sua biblioteca: ir para o Início
+# tr: کتێبخانەکەت: بڕۆ بۆ سەرەکی
+t-5e567330 = کتێبخانەکەت: بڕۆ بۆ سەرەکی
+
+# pt: Tocando
+# tr: Lê tê dan
+t-d16db10b = Lê tê dan
+
 # pt: Álbum · {a0}
 # tr: Albûm · {a0}
 t-99707263 = Albûm · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: هەڵوەشێنرایەوە. {r}
+t-fc7363d1 = هەڵوەشێنرایەوە. { $r }
+
+# pt: Cancelando…
+# tr: هەڵدەوەشێتەوە…
+t-9461bb6f = هەڵدەوەشێتەوە…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: دەقی ئینتەرنێت چالاک بکە یان پلگینی دەق دابمەزرێنە
+t-1c643108 = دەقی ئینتەرنێت چالاک بکە یان پلگینی دەق دابمەزرێنە
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: لە LRCLIB (پێشتر پلگینی دەق دابمەزرێنە بۆ گەڕان تێیدا)
+t-9d9fb240 = لە LRCLIB (پێشتر پلگینی دەق دابمەزرێنە بۆ گەڕان تێیدا)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: بێ ئینتەرنێت وەستا ({e}). {r}
+t-2b43257c = بێ ئینتەرنێت وەستا ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: سەرەتا پلگینەکانی دەق، دواتر LRCLIB
+t-0038ad16 = سەرەتا پلگینەکانی دەق، دواتر LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: گەڕان بۆ {a0} لە {a1} · {a2}
+t-758a7528 = گەڕان بۆ { $a0 } لە { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: گەڕانی دەق
+t-35d86796 = گەڕانی دەق
+
+# pt: Só as que faltam
+# tr: تەنها ئەوانەی نین
+t-75104d08 = تەنها ئەوانەی نین
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: تەنها پلگینەکانی دەق (گەڕان لە LRCLIB کوژاوەیە)
+t-cde97170 = تەنها پلگینەکانی دەق (گەڕان لە LRCLIB کوژاوەیە)
+
+# pt: Todas sem sincronizada
+# tr: هەموو بێ کاتژمێری هاوتەریب
+t-ae3e1272 = هەموو بێ کاتژمێری هاوتەریب
+
+# pt: {a0} já tinham
+# tr: {a0} پێشتر هەیانبوو
+t-bae2a1eb = { $a0 } پێشتر هەیانبوو
+
+# pt: {a0} sem letra melhor
+# tr: {a0} بێ دەقی باشتر
+t-54920820 = { $a0 } بێ دەقی باشتر
+
+# pt: {a0} sem tempos
+# tr: {a0} بێ کات
+t-c58e5307 = { $a0 } بێ کات
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} دەقی هاوتەریبی نوێ
+t-5a56b9c9 = { $a0 } دەقی هاوتەریبی نوێ
+
+# pt: Última procura: {r}
+# tr: دوایین گەڕان: {r}
+t-011551c3 = دوایین گەڕان: { $r }
 
 # pt: Formato barra
 # tr: Çêkirina darikê
@@ -10961,6 +11105,14 @@ t-95c071d1 = 1 stêr (carekî din bitikîne da ku jê bibe)
 # tr: 1 nehat dîtin · çareser bike
 t-f0c896dd = 1 nehat dîtin · çareser bike
 
+# pt: 1 substituta para escolher
+# tr: ١ جێگرەوە بۆ هەڵبژاردن
+t-310e7ed3 = ١ جێگرەوە بۆ هەڵبژاردن
+
+# pt: 1 substituta · desfazer
+# tr: ١ جێگرەوە · هەڵوەشاندنەوە
+t-2ea1f7af = ١ جێگرەوە · هەڵوەشاندنەوە
+
 # pt: 4 faixas
 # tr: 4 stran
 t-303330a5 = 4 stran
@@ -11033,6 +11185,14 @@ t-e904a454 = DEMDRÊJ
 # tr: Kêmbûn
 t-41c2e990 = Kêmbûn
 
+# pt: Deixar como está
+# tr: Wekî xwe bihêle
+t-8ee8c0da = Wekî xwe bihêle
+
+# pt: Desfazer todas as trocas
+# tr: هەموو گۆڕینەکان هەڵبوەشێنەوە
+t-c11e5b24 = هەموو گۆڕینەکان هەڵبوەشێنەوە
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = Rêzikan serrast bike
 # tr: Rêzikan serrast bike…
 t-2b2e618a = Rêzikan serrast bike…
 
+# pt: Escolha as substitutas
+# tr: جێگرەوەکان هەڵبژێرە
+t-f7ae4de3 = جێگرەوەکان هەڵبژێرە
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Lîsteyekê li çepê hilbijêre.
 t-de603032 = Lîsteyekê li çepê hilbijêre.
@@ -11076,6 +11240,14 @@ t-fb75d413 = { $a0 } derxe
 # pt: Faixas que casam com
 # tr: Stranên ku li gorî ne
 t-b3271972 = Stranên ku li gorî ne
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: گۆرانییەک کە ون بوو و بە کۆپییەکی تری هەمان گۆرانی گەڕایەوە
+t-2782fe10 = گۆرانییەک کە ون بوو و بە کۆپییەکی تری هەمان گۆرانی گەڕایەوە
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: لەوانەیە زیاتر لە کۆپییەک هەمان گۆرانی بێت. ئەوەی جێگای دەگرێتەوە هەڵبژێرە؛ هیچ فایلێک کۆپی یان گۆڕانکاری ناکرێت، و هەر گۆڕینێک دەتوانرێت هەڵبوەشێتەوە.
+t-57b41dd6 = لەوانەیە زیاتر لە کۆپییەک هەمان گۆرانی بێت. ئەوەی جێگای دەگرێتەوە هەڵبژێرە؛ هیچ فایلێک کۆپی یان گۆڕانکاری ناکرێت، و هەر گۆڕینێک دەتوانرێت هەڵبوەشێتەوە.
 
 # pt: Importar playlist…
 # tr: Lîsteya lêdanê bîne…
@@ -11112,6 +11284,10 @@ t-2483f684 = ŞABLONÊN LÎSTEYA JÎR
 # pt: Mais de um minuto
 # tr: Ji deqeyekê zêdetir
 t-c05f1c5a = Ji deqeyekê zêdetir
+
+# pt: Manter as trocas
+# tr: هێشتنەوەی گۆڕینەکان
+t-38f05512 = هێشتنەوەی گۆڕینەکان
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Bi destan yekê çêke, bihêle lîsteyek jîr bi rêzikan xwe çêke, an ya ku heye di M3U8, XSPF, CSV, JSON an nivîsê de bîne.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = Daxwaz bike ji boriya PC re dişîne: ew digere, dakêşe û heta t
 # tr: Lîsteya lêdanê ya dînamîk
 t-2d5a9c23 = Lîsteya lêdanê ya dînamîk
 
+# pt: Procurando substitutas…
+# tr: گەڕانی جێگرەوە…
+t-7a521d23 = گەڕانی جێگرەوە…
+
+# pt: Procurar substituta
+# tr: جێگرەوە بدۆزەرەوە
+t-e07463af = جێگرەوە بدۆزەرەوە
+
+# pt: Procurar substitutas para todas
+# tr: جێگرەوە بۆ هەمووان بدۆزەرەوە
+t-92911095 = جێگرەوە بۆ هەمووان بدۆزەرەوە
+
 # pt: Renomear…
 # tr: Nav biguhere…
 t-ed7efd3e = Nav biguhere…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = Erê
 # pt: Sortear outra ordem
 # tr: Rêzek din tevlihev bike
 t-2a389da7 = Rêzek din tevlihev bike
+
+# pt: Substituta de “{a0}”
+# tr: جێگرەوەی “{a0}”
+t-12b0d902 = جێگرەوەی “{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: لێرەوە دەژەنرێت
+t-cc68760f = لێرەوە دەژەنرێت
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = bê { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} nehatin dîtin · çareser bike
 t-d1524312 = { $a0 } nehatin dîtin · çareser bike
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} جێگرەوە بۆ هەڵبژاردن
+t-1481bd5c = { $a0 } جێگرەوە بۆ هەڵبژاردن
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} جێگرەوە · هەڵوەشاندنەوە
+t-982fd560 = { $a0 } جێگرەوە · هەڵوەشاندنەوە
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} di berhevokê de ne. {a2} nehatin: lîste bê wan hat çêkirin.
@@ -13873,6 +14077,10 @@ t-82268aa5 = Gotinên pêvekan bide ber hev
 # tr: Di Kontrolkerê de kontrol bike
 t-bbc55d88 = Di Kontrolkerê de kontrol bike
 
+# pt: Desfazer a troca
+# tr: هەڵوەشاندنەوەی گۆڕین
+t-2448b32b = هەڵوەشاندنەوەی گۆڕین
+
 # pt: EM PAUSA
 # tr: DI RAWESTANÊ DE
 t-13b1f591 = DI RAWESTANÊ DE
@@ -13928,6 +14136,10 @@ t-db1e05a1 = Pelekî .lrc bi heman navî li kêleka stranê deyne û ew li vir x
 # pt: Procurar a letra de novo
 # tr: Dîsa li gotinan bigere
 t-f482308b = Dîsa li gotinan bigere
+
+# pt: Procurar uma letra melhor
+# tr: دەقی باشتر بگەڕێ
+t-821dac8f = دەقی باشتر بگەڕێ
 
 # pt: Repetir só este bloco
 # tr: Tenê vî blokî dubare bike
@@ -14021,10 +14233,6 @@ t-85dc69e2 = Pela xerab
 # tr: Pela saxlem
 t-bb6ceb89 = Pela saxlem
 
-# pt: Com perdas
-# tr: Bi windahî
-t-83be8e63 = Bi windahî
-
 # pt: Desenhando o espectro…
 # tr: Spektrum tê xêzkirin…
 t-007123be = Spektrum tê xêzkirin…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = Dîtinê · { $a0 } (bitikîne biguhere)
 # tr: Berhevok vala ye
 t-bff13d9d = Berhevok vala ye
 
+# pt: Achei uma letra (sem tempos)
+# tr: دەقێک دۆزرایەوە (بێ کات)
+t-9a6ab870 = دەقێک دۆزرایەوە (بێ کات)
+
+# pt: Achei uma letra sincronizada
+# tr: دەقی هاوتەریب دۆزرایەوە
+t-50a754e7 = دەقی هاوتەریب دۆزرایەوە
+
 # pt: Coleção exportada: {a0}
 # tr: Berhevok hat derxistin: {a0}
 t-5cef719a = Berhevok hat derxistin: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: ئەم گۆرانییە پێشتر دەقی هاوتەریبی هەیە
+t-9252cb58 = ئەم گۆرانییە پێشتر دەقی هاوتەریبی هەیە
 
 # pt: Ficar com esta
 # tr: Vê bihêle
@@ -14117,6 +14337,10 @@ t-a21a888f = Gotin di pelê de hatin nivîsîn
 # tr: Tiştek nehat rakirin: {e}
 t-cf4ebb45 = Tiştek nehat rakirin: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: لە پلگینەکان و LRCLIB دا دەقی باشتر نییە
+t-673e466d = لە پلگینەکان و LRCLIB دا دەقی باشتر نییە
+
 # pt: Não há letra baixada para esta faixa
 # tr: Ji bo vê stranê gotinên daxistî tune
 t-de535dca = Ji bo vê stranê gotinên daxistî tune
@@ -14124,6 +14348,10 @@ t-de535dca = Ji bo vê stranê gotinên daxistî tune
 # pt: Procurando a letra…
 # tr: Gotin tê lêgerîn…
 t-47deaabd = Gotin tê lêgerîn…
+
+# pt: Procurando uma letra melhor…
+# tr: گەڕان بۆ دەقی باشتر…
+t-32f05c5c = گەڕان بۆ دەقی باشتر…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Diçe çopa sepanê: {lista}. Puan û hezkirin derbasî ya ku dimîne dibin û lîsteyên lêdanê tên nûkirin.

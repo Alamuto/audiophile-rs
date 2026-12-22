@@ -417,10 +417,6 @@ t-d098505c = Paired. Now allow this phone on the PC.
 # tr: Pair with the PC to request music
 t-c800217d = Pair with the PC to request music
 
-# pt: Tocando
-# tr: Playing
-t-d16db10b = Playing
-
 # pt: O PC está montando a lista…
 # tr: The PC is building the list…
 t-49ad99a7 = The PC is building the list…
@@ -1912,10 +1908,6 @@ t-5f26ab61 = Check the spelling or change the filter.
 # pt: Curtidas
 # tr: Liked songs
 t-ab5d87da = Liked songs
-
-# pt: Deixar como está
-# tr: Leave as is
-t-8ee8c0da = Leave as is
 
 # pt: Descartar
 # tr: Discard
@@ -6698,6 +6690,10 @@ t-d9fa09fb = Moved to { $onde }
 # tr: Nothing to play: the playlist is empty.
 t-c99a7c12 = Nothing to play: the playlist is empty.
 
+# pt: Nenhuma faixa para substituir
+# tr: No track to replace
+t-44977a3e = No track to replace
+
 # pt: Nome trocado
 # tr: Name changed
 t-19ffb6ea = Name changed
@@ -6734,9 +6730,21 @@ t-6cce1902 = Couldn't save the backup: { $e }
 # tr: Couldn't delete: {e}
 t-7e82dac3 = Couldn't delete: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: Couldn't undo: {e}
+t-8660cf8b = Couldn't undo: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: Couldn't merge the playlists: {e}
 t-d8b561d4 = Couldn't merge the playlists: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Couldn't search for replacements: {e}
+t-12df6b66 = Couldn't search for replacements: { $e }
+
+# pt: Não deu para trocar: {e}
+# tr: Couldn't switch: {e}
+t-0e747f88 = Couldn't switch: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: The limit has to be greater than zero.
@@ -6786,6 +6794,14 @@ t-02fe62f7 = Remove
 # tr: Remove {a0} not found?
 t-90839286 = Remove { $a0 } not found?
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Swap undone: the track went back to being the one that wasn't found
+t-14dee109 = Swap undone: the track went back to being the one that wasn't found
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: A smart playlist picks tracks by rules: there is no entry to swap.
+t-0b4f7c64 = A smart playlist picks tracks by rules: there is no entry to swap.
+
 # pt: a raiz
 # tr: the root
 t-54b7717e = the root
@@ -6806,9 +6822,25 @@ t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
 # tr: {a0} removed from the playlist
 t-16b26f47 = { $a0 } removed from the playlist
 
+# pt: {a0} para escolher
+# tr: {a0} to choose
+t-b7799225 = { $a0 } to choose
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: {a0} duplicates removed; the oldest of each was kept
 t-a9a76f23 = { $a0 } duplicates removed; the oldest of each was kept
+
+# pt: {a0} sem par
+# tr: {a0} unmatched
+t-7caef5be = { $a0 } unmatched
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} swapped for a copy from the collection
+t-2c965b5b = { $a0 } swapped for a copy from the collection
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} swaps undone
+t-af668d46 = { $a0 } swaps undone
 
 # pt: “{a0}” importada: {a1}
 # tr: “{a0}” imported: {a1}
@@ -7077,10 +7109,6 @@ t-68a679ce = What's new: { $n }
 # pt: Não deu para remover: {e}
 # tr: Couldn't remove: {e}
 t-43647167 = Couldn't remove: { $e }
-
-# pt: Não deu para trocar: {e}
-# tr: Couldn't switch: {e}
-t-0e747f88 = Couldn't switch: { $e }
 
 # pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
 # tr: The package didn't include a manifest (browser.json), so the app built one. Chosen program: {p}. After installing, you can switch the program and edit the manifest on this screen.
@@ -10690,6 +10718,46 @@ t-8b4ef3be = This, and only this, leaves your computer. It goes to a private inb
 # tr: It's a detail
 t-f2edd7de = It's a detail
 
+# pt: 1 estrela ou mais
+# tr: 1 star or more
+t-7e90384c = 1 star or more
+
+# pt: Alta resolução
+# tr: Hi-res
+t-ec50cb86 = Hi-res
+
+# pt: Com perdas
+# tr: Lossy
+t-83be8e63 = Lossy
+
+# pt: Limpar filtros
+# tr: Clear filters
+t-8d4b6457 = Clear filters
+
+# pt: Qualquer nota
+# tr: Any rating
+t-25d6a591 = Any rating
+
+# pt: Qualquer qualidade
+# tr: Any quality
+t-33b2b191 = Any quality
+
+# pt: Todos os artistas
+# tr: All artists
+t-1d7ad44f = All artists
+
+# pt: Todos os gêneros
+# tr: All genres
+t-a44f96a7 = All genres
+
+# pt: Todos os álbuns
+# tr: All albums
+t-d28470ae = All albums
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} stars or more
+t-6b21e2df = { $a0 } stars or more
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: The network only exists because people share, and many only let you download if you share too.
 t-66b92f86 = The network only exists because people share, and many only let you download if you share too.
@@ -11086,6 +11154,10 @@ t-12e9fe14 = Pin to Library
 # tr: Genre · {a0}
 t-eebede2f = Genre · { $a0 }
 
+# pt: Ir para o Início
+# tr: Go to Home
+t-9ebc844d = Go to Home
+
 # pt: Lista inteligente
 # tr: Smart list
 t-56ed3f34 = Smart list
@@ -11110,9 +11182,81 @@ t-26eb1f8b = Playlist
 # tr: Your library
 t-8810413c = Your library
 
+# pt: Sua biblioteca: ir para o Início
+# tr: Your Library: go to Home
+t-5e567330 = Your Library: go to Home
+
+# pt: Tocando
+# tr: Playing
+t-d16db10b = Playing
+
 # pt: Álbum · {a0}
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: Cancelled. {r}
+t-fc7363d1 = Cancelled. { $r }
+
+# pt: Cancelando…
+# tr: Cancelling…
+t-9461bb6f = Cancelling…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Turn on internet lyrics or install a lyrics plugin
+t-1c643108 = Turn on internet lyrics or install a lyrics plugin
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: On LRCLIB (install a lyrics plugin to search it first)
+t-9d9fb240 = On LRCLIB (install a lyrics plugin to search it first)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Stopped without internet ({e}). {r}
+t-2b43257c = Stopped without internet ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Lyrics plugins first, then LRCLIB
+t-0038ad16 = Lyrics plugins first, then LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Searching {a0} of {a1} · {a2}
+t-758a7528 = Searching { $a0 } of { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Search lyrics
+t-35d86796 = Search lyrics
+
+# pt: Só as que faltam
+# tr: Only missing ones
+t-75104d08 = Only missing ones
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Only lyrics plugins (LRCLIB search is off)
+t-cde97170 = Only lyrics plugins (LRCLIB search is off)
+
+# pt: Todas sem sincronizada
+# tr: All without synced
+t-ae3e1272 = All without synced
+
+# pt: {a0} já tinham
+# tr: {a0} already had them
+t-bae2a1eb = { $a0 } already had them
+
+# pt: {a0} sem letra melhor
+# tr: {a0} with no better lyrics
+t-54920820 = { $a0 } with no better lyrics
+
+# pt: {a0} sem tempos
+# tr: {a0} unsynced
+t-c58e5307 = { $a0 } unsynced
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} new synced
+t-5a56b9c9 = { $a0 } new synced
+
+# pt: Última procura: {r}
+# tr: Last search: {r}
+t-011551c3 = Last search: { $r }
 
 # pt: Formato barra
 # tr: Bar layout
@@ -11298,6 +11442,14 @@ t-95c071d1 = 1 star (click it again to remove)
 # tr: 1 not found · fix
 t-f0c896dd = 1 not found · fix
 
+# pt: 1 substituta para escolher
+# tr: 1 replacement to choose
+t-310e7ed3 = 1 replacement to choose
+
+# pt: 1 substituta · desfazer
+# tr: 1 replacement · undo
+t-2ea1f7af = 1 replacement · undo
+
 # pt: 4 faixas
 # tr: 4 tracks
 t-303330a5 = 4 tracks
@@ -11322,6 +11474,10 @@ t-ec58f11e = Loosen a rule or switch “all” to “any”.
 # tr: Now: {a0} · {a1}
 t-5e6d867d = Now: { $a0 } · { $a1 }
 
+# pt: Ao Vivo
+# tr: Live
+t-71a67031 = Live
+
 # pt: Apagar pasta…
 # tr: Delete folder…
 t-4091d78c = Delete folder…
@@ -11333,6 +11489,10 @@ t-168a3a55 = Delete…
 # pt: Arquivos que saíram da coleção (movidos ou apagados)
 # tr: Files that left the collection (moved or deleted)
 t-d033a00b = Files that left the collection (moved or deleted)
+
+# pt: Artista da Bancada
+# tr: Bench Artist
+t-ff1a69ce = Bench Artist
 
 # pt: COMEÇAR DE UM MODELO
 # tr: START FROM A TEMPLATE
@@ -11370,6 +11530,18 @@ t-e904a454 = DURATION
 # tr: Descending
 t-41c2e990 = Descending
 
+# pt: Deixar como está
+# tr: Leave as is
+t-8ee8c0da = Leave as is
+
+# pt: Desfazer todas as trocas
+# tr: Undo all swaps
+t-c11e5b24 = Undo all swaps
+
+# pt: Duas Gravações
+# tr: Two Recordings
+t-79d7a97d = Two Recordings
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11394,6 +11566,10 @@ t-fae3fd8a = Edit rules
 # tr: Edit rules…
 t-2b2e618a = Edit rules…
 
+# pt: Escolha as substitutas
+# tr: Choose the replacements
+t-f7ae4de3 = Choose the replacements
+
 # pt: Escolha uma playlist à esquerda.
 # tr: Choose a playlist on the left.
 t-de603032 = Choose a playlist on the left.
@@ -11406,6 +11582,10 @@ t-53f578eb = This playlist is empty
 # tr: These files left the collection, but there is another copy with the same title. Mark the ones that take their place; no file is changed.
 t-591b6ace = These files left the collection, but there is another copy with the same title. Mark the ones that take their place; no file is changed.
 
+# pt: Estúdio
+# tr: Studio
+t-9279ba8a = Studio
+
 # pt: Exportar {a0}
 # tr: Export {a0}
 t-fb75d413 = Export { $a0 }
@@ -11413,6 +11593,14 @@ t-fb75d413 = Export { $a0 }
 # pt: Faixas que casam com
 # tr: Tracks that match
 t-b3271972 = Tracks that match
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: Tracks that disappeared and came back as another copy of the same song
+t-2782fe10 = Tracks that disappeared and came back as another copy of the same song
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: More than one copy may be the same song. Choose the one that takes its place; no file is copied or changed, and each swap can be undone.
+t-57b41dd6 = More than one copy may be the same song. Choose the one that takes its place; no file is copied or changed, and each swap can be undone.
 
 # pt: Importar playlist…
 # tr: Import playlist…
@@ -11449,6 +11637,10 @@ t-2483f684 = SMART LIST TEMPLATES
 # pt: Mais de um minuto
 # tr: Over a minute
 t-c05f1c5a = Over a minute
+
+# pt: Manter as trocas
+# tr: Keep the swaps
+t-38f05512 = Keep the swaps
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: Build one by hand, let a smart list build itself from rules, or bring the ones you already have in M3U8, XSPF, CSV, JSON or text.
@@ -11514,6 +11706,18 @@ t-a55a6d49 = Request sends it to the pipeline: it searches, downloads and carrie
 # tr: Dynamic playlist
 t-2d5a9c23 = Dynamic playlist
 
+# pt: Procurando substitutas…
+# tr: Searching for replacements…
+t-7a521d23 = Searching for replacements…
+
+# pt: Procurar substituta
+# tr: Find replacement
+t-e07463af = Find replacement
+
+# pt: Procurar substitutas para todas
+# tr: Find replacements for all
+t-92911095 = Find replacements for all
+
 # pt: Renomear…
 # tr: Rename…
 t-ed7efd3e = Rename…
@@ -11533,6 +11737,14 @@ t-3fbc5034 = Yes
 # pt: Sortear outra ordem
 # tr: Shuffle into another order
 t-2a389da7 = Shuffle into another order
+
+# pt: Substituta de “{a0}”
+# tr: Replacement for “{a0}”
+t-12b0d902 = Replacement for “{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: PLAYING FROM HERE
+t-cc68760f = PLAYING FROM HERE
 
 # pt: Third
 # tr: Third
@@ -11637,6 +11849,14 @@ t-0384a310 = no { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} not found · fix
 t-d1524312 = { $a0 } not found · fix
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} replacements to choose
+t-1481bd5c = { $a0 } replacements to choose
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} replacements · undo
+t-982fd560 = { $a0 } replacements · undo
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} in the collection. {a2} not: the playlist was created without them.
@@ -14298,6 +14518,10 @@ t-82268aa5 = Compare the plugins' lyrics
 # tr: Check in the Checker
 t-bbc55d88 = Check in the Checker
 
+# pt: Desfazer a troca
+# tr: Undo swap
+t-2448b32b = Undo swap
+
 # pt: EM PAUSA
 # tr: PAUSED
 t-13b1f591 = PAUSED
@@ -14353,6 +14577,10 @@ t-db1e05a1 = Put a .lrc file with the same name next to the song and it shows up
 # pt: Procurar a letra de novo
 # tr: Look for the lyrics again
 t-f482308b = Look for the lyrics again
+
+# pt: Procurar uma letra melhor
+# tr: Look for better lyrics
+t-821dac8f = Look for better lyrics
 
 # pt: Repetir só este bloco
 # tr: Repeat only this block
@@ -14446,10 +14674,6 @@ t-85dc69e2 = Damaged file
 # tr: Intact file
 t-bb6ceb89 = Intact file
 
-# pt: Com perdas
-# tr: Lossy
-t-83be8e63 = Lossy
-
 # pt: Desenhando o espectro…
 # tr: Drawing the spectrum…
 t-007123be = Drawing the spectrum…
@@ -14522,9 +14746,21 @@ t-db6a89b7 = Visualizer · { $a0 } (click to switch)
 # tr: The collection is empty
 t-bff13d9d = The collection is empty
 
+# pt: Achei uma letra (sem tempos)
+# tr: Found lyrics (unsynced)
+t-9a6ab870 = Found lyrics (unsynced)
+
+# pt: Achei uma letra sincronizada
+# tr: Found synced lyrics
+t-50a754e7 = Found synced lyrics
+
 # pt: Coleção exportada: {a0}
 # tr: Collection exported: {a0}
 t-5cef719a = Collection exported: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: This track already has synced lyrics
+t-9252cb58 = This track already has synced lyrics
 
 # pt: Ficar com esta
 # tr: Keep this one
@@ -14542,6 +14778,10 @@ t-a21a888f = Lyrics written to the file
 # tr: Nothing was removed: {e}
 t-cf4ebb45 = Nothing was removed: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: No better lyrics in the plugins or LRCLIB
+t-673e466d = No better lyrics in the plugins or LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: There are no downloaded lyrics for this track
 t-de535dca = There are no downloaded lyrics for this track
@@ -14549,6 +14789,10 @@ t-de535dca = There are no downloaded lyrics for this track
 # pt: Procurando a letra…
 # tr: Looking for the lyrics…
 t-47deaabd = Looking for the lyrics…
+
+# pt: Procurando uma letra melhor…
+# tr: Searching for better lyrics…
+t-32f05c5c = Searching for better lyrics…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Goes to the app's trash: {lista}. The rating and the love move to the one that stays, and playlists are updated.

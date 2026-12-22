@@ -420,10 +420,6 @@ t-d098505c = جفت شد. حالا این گوشی را روی کامپیوتر 
 # tr: برای درخواست موسیقی با رایانه جفت شوید
 t-c800217d = برای درخواست موسیقی با رایانه جفت شوید
 
-# pt: Tocando
-# tr: در حال پخش
-t-d16db10b = در حال پخش
-
 # pt: O PC está montando a lista…
 # tr: رایانه در حال آماده‌کردن فهرست است…
 t-49ad99a7 = رایانه در حال آماده‌کردن فهرست است…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = املا را بررسی کنید یا فیلتر را عوض کن�
 # pt: Curtidas
 # tr: پسندیده‌ها
 t-ab5d87da = پسندیده‌ها
-
-# pt: Deixar como está
-# tr: همین‌طور بماند
-t-8ee8c0da = همین‌طور بماند
 
 # pt: Descartar
 # tr: صرف‌نظر
@@ -6553,6 +6545,10 @@ t-d9fa09fb = به { $onde } منتقل شد
 # tr: چیزی برای پخش نیست: لیست پخش خالی است.
 t-c99a7c12 = چیزی برای پخش نیست: لیست پخش خالی است.
 
+# pt: Nenhuma faixa para substituir
+# tr: هیچ آهنگی برای جایگزینی نیست
+t-44977a3e = هیچ آهنگی برای جایگزینی نیست
+
 # pt: Nome trocado
 # tr: نام تغییر کرد
 t-19ffb6ea = نام تغییر کرد
@@ -6589,9 +6585,17 @@ t-6cce1902 = پشتیبان ذخیره نشد: { $e }
 # tr: حذف نشد: {e}
 t-7e82dac3 = حذف نشد: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: برگرداندن ممکن نشد: {e}
+t-8660cf8b = برگرداندن ممکن نشد: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: ادغام فهرست‌های پخش ممکن نشد: {e}
 t-d8b561d4 = ادغام فهرست‌های پخش ممکن نشد: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: جستجوی جایگزین ممکن نشد: {e}
+t-12df6b66 = جستجوی جایگزین ممکن نشد: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: حد باید بزرگ‌تر از صفر باشد.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = حذف
 # tr: {a0} موردِ پیدا‌نشده حذف شود؟
 t-90839286 = { $a0 } موردِ پیدا‌نشده حذف شود؟
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: جایگزینی برگشت: آهنگ دوباره همان آهنگی شد که پیدا نشده بود
+t-14dee109 = جایگزینی برگشت: آهنگ دوباره همان آهنگی شد که پیدا نشده بود
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: فهرست هوشمند آهنگ‌ها را بر اساس قواعد انتخاب می‌کند: ورودی‌ای برای جایگزینی وجود ندارد.
+t-0b4f7c64 = فهرست هوشمند آهنگ‌ها را بر اساس قواعد انتخاب می‌کند: ورودی‌ای برای جایگزینی وجود ندارد.
+
 # pt: a raiz
 # tr: ریشه
 t-54b7717e = ریشه
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } در «{ $nome }»{ $extra }
 # tr: {a0} از لیست پخش حذف شد
 t-16b26f47 = { $a0 } از لیست پخش حذف شد
 
+# pt: {a0} para escolher
+# tr: {a0} برای انتخاب
+t-b7799225 = { $a0 } برای انتخاب
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: {a0} تکراری حذف شد؛ قدیمی‌ترینِ هر کدام ماند
 t-a9a76f23 = { $a0 } تکراری حذف شد؛ قدیمی‌ترینِ هر کدام ماند
+
+# pt: {a0} sem par
+# tr: {a0} بدون جفت
+t-7caef5be = { $a0 } بدون جفت
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} با یک نسخه از کتابخانه جایگزین شد
+t-2c965b5b = { $a0 } با یک نسخه از کتابخانه جایگزین شد
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} جایگزینی برگشت داده شد
+t-af668d46 = { $a0 } جایگزینی برگشت داده شد
 
 # pt: “{a0}” importada: {a1}
 # tr: «{a0}» وارد شد: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = فقط همین، و نه چیز دیگری، از رایانهٔ �
 # tr: یک جزئیات کوچک است
 t-f2edd7de = یک جزئیات کوچک است
 
+# pt: 1 estrela ou mais
+# tr: ۱ ستاره یا بیشتر
+t-7e90384c = ۱ ستاره یا بیشتر
+
+# pt: Alta resolução
+# tr: وضوح بالا
+t-ec50cb86 = وضوح بالا
+
+# pt: Com perdas
+# tr: با اتلاف
+t-83be8e63 = با اتلاف
+
+# pt: Limpar filtros
+# tr: پاک کردن فیلترها
+t-8d4b6457 = پاک کردن فیلترها
+
+# pt: Qualquer nota
+# tr: هر امتیازی
+t-25d6a591 = هر امتیازی
+
+# pt: Qualquer qualidade
+# tr: هر کیفیتی
+t-33b2b191 = هر کیفیتی
+
+# pt: Todos os artistas
+# tr: همه هنرمندان
+t-1d7ad44f = همه هنرمندان
+
+# pt: Todos os gêneros
+# tr: همه ژانرها
+t-a44f96a7 = همه ژانرها
+
+# pt: Todos os álbuns
+# tr: همه آلبوم‌ها
+t-d28470ae = همه آلبوم‌ها
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} ستاره یا بیشتر
+t-6b21e2df = { $a0 } ستاره یا بیشتر
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: شبکه فقط به این دلیل وجود دارد که مردم به اشتراک می‌گذارند، و بسیاری فقط به کسی اجازه دانلود می‌دهند که خودش هم به اشتراک بگذارد.
 t-66b92f86 = شبکه فقط به این دلیل وجود دارد که مردم به اشتراک می‌گذارند، و بسیاری فقط به کسی اجازه دانلود می‌دهند که خودش هم به اشتراک بگذارد.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = سنجاق کردن به کتابخانه
 # tr: ژانر · {a0}
 t-eebede2f = ژانر · { $a0 }
 
+# pt: Ir para o Início
+# tr: رفتن به خانه
+t-9ebc844d = رفتن به خانه
+
 # pt: Lista inteligente
 # tr: فهرست هوشمند
 t-56ed3f34 = فهرست هوشمند
@@ -10773,9 +10845,81 @@ t-26eb1f8b = لیست پخش
 # tr: کتابخانه شما
 t-8810413c = کتابخانه شما
 
+# pt: Sua biblioteca: ir para o Início
+# tr: کتابخانهٔ شما: رفتن به خانه
+t-5e567330 = کتابخانهٔ شما: رفتن به خانه
+
+# pt: Tocando
+# tr: در حال پخش
+t-d16db10b = در حال پخش
+
 # pt: Álbum · {a0}
 # tr: آلبوم · {a0}
 t-99707263 = آلبوم · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: لغو شد. {r}
+t-fc7363d1 = لغو شد. { $r }
+
+# pt: Cancelando…
+# tr: در حال لغو…
+t-9461bb6f = در حال لغو…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: متن‌های اینترنتی را روشن کنید یا یک افزونهٔ متن نصب کنید
+t-1c643108 = متن‌های اینترنتی را روشن کنید یا یک افزونهٔ متن نصب کنید
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: در LRCLIB (ابتدا یک افزونهٔ متن نصب کنید تا در آن جستجو شود)
+t-9d9fb240 = در LRCLIB (ابتدا یک افزونهٔ متن نصب کنید تا در آن جستجو شود)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: بدون اینترنت متوقف شد ({e}). {r}
+t-2b43257c = بدون اینترنت متوقف شد ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: ابتدا افزونه‌های متن، سپس LRCLIB
+t-0038ad16 = ابتدا افزونه‌های متن، سپس LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: در حال جستجوی {a0} از {a1} · {a2}
+t-758a7528 = در حال جستجوی { $a0 } از { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: جستجوی متن
+t-35d86796 = جستجوی متن
+
+# pt: Só as que faltam
+# tr: فقط موارد گمشده
+t-75104d08 = فقط موارد گمشده
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: فقط افزونه‌های متن (جستجو در LRCLIB خاموش است)
+t-cde97170 = فقط افزونه‌های متن (جستجو در LRCLIB خاموش است)
+
+# pt: Todas sem sincronizada
+# tr: همه بدون همگام‌سازی
+t-ae3e1272 = همه بدون همگام‌سازی
+
+# pt: {a0} já tinham
+# tr: {a0} از قبل داشتند
+t-bae2a1eb = { $a0 } از قبل داشتند
+
+# pt: {a0} sem letra melhor
+# tr: {a0} بدون متن بهتر
+t-54920820 = { $a0 } بدون متن بهتر
+
+# pt: {a0} sem tempos
+# tr: {a0} بدون زمان‌بندی
+t-c58e5307 = { $a0 } بدون زمان‌بندی
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} متن همگام‌شدهٔ جدید
+t-5a56b9c9 = { $a0 } متن همگام‌شدهٔ جدید
+
+# pt: Última procura: {r}
+# tr: آخرین جستجو: {r}
+t-011551c3 = آخرین جستجو: { $r }
 
 # pt: Formato barra
 # tr: چیدمان نواری
@@ -10961,6 +11105,14 @@ t-95c071d1 = ۱ ستاره (برای برداشتن دوباره کلیک کنی
 # tr: 1 پیدا نشد · رفع مشکل
 t-f0c896dd = 1 پیدا نشد · رفع مشکل
 
+# pt: 1 substituta para escolher
+# tr: ۱ جایگزین برای انتخاب
+t-310e7ed3 = ۱ جایگزین برای انتخاب
+
+# pt: 1 substituta · desfazer
+# tr: ۱ جایگزین · برگرداندن
+t-2ea1f7af = ۱ جایگزین · برگرداندن
+
 # pt: 4 faixas
 # tr: ۴ آهنگ
 t-303330a5 = ۴ آهنگ
@@ -11033,6 +11185,14 @@ t-e904a454 = مدت
 # tr: نزولی
 t-41c2e990 = نزولی
 
+# pt: Deixar como está
+# tr: همین‌طور بماند
+t-8ee8c0da = همین‌طور بماند
+
+# pt: Desfazer todas as trocas
+# tr: برگرداندن همهٔ جایگزینی‌ها
+t-c11e5b24 = برگرداندن همهٔ جایگزینی‌ها
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = ویرایش قاعده‌ها
 # tr: ویرایش قاعده‌ها…
 t-2b2e618a = ویرایش قاعده‌ها…
 
+# pt: Escolha as substitutas
+# tr: جایگزین‌ها را انتخاب کنید
+t-f7ae4de3 = جایگزین‌ها را انتخاب کنید
+
 # pt: Escolha uma playlist à esquerda.
 # tr: یک لیست پخش را از سمت چپ انتخاب کنید.
 t-de603032 = یک لیست پخش را از سمت چپ انتخاب کنید.
@@ -11076,6 +11240,14 @@ t-fb75d413 = خروجی گرفتن از { $a0 }
 # pt: Faixas que casam com
 # tr: آهنگ‌هایی که مطابقت دارند با
 t-b3271972 = آهنگ‌هایی که مطابقت دارند با
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: آهنگ‌هایی که ناپدید شدند و با نسخهٔ دیگری از همان آهنگ برگشتند
+t-2782fe10 = آهنگ‌هایی که ناپدید شدند و با نسخهٔ دیگری از همان آهنگ برگشتند
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: ممکن است بیش از یک نسخه از همان آهنگ وجود داشته باشد. نسخه‌ای را که جای آن می‌آید انتخاب کنید؛ هیچ فایلی کپی یا تغییر نمی‌کند و هر جایگزینی قابل برگشت است.
+t-57b41dd6 = ممکن است بیش از یک نسخه از همان آهنگ وجود داشته باشد. نسخه‌ای را که جای آن می‌آید انتخاب کنید؛ هیچ فایلی کپی یا تغییر نمی‌کند و هر جایگزینی قابل برگشت است.
 
 # pt: Importar playlist…
 # tr: وارد کردن لیست پخش…
@@ -11112,6 +11284,10 @@ t-2483f684 = الگوهای فهرست هوشمند
 # pt: Mais de um minuto
 # tr: بیش از یک دقیقه
 t-c05f1c5a = بیش از یک دقیقه
+
+# pt: Manter as trocas
+# tr: نگه داشتن جایگزینی‌ها
+t-38f05512 = نگه داشتن جایگزینی‌ها
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: یکی را دستی بسازید، بگذارید یک فهرست هوشمند خودش از روی قاعده‌ها ساخته شود، یا آن‌هایی که از قبل دارید را با M3U8، XSPF، CSV، JSON یا متن بیاورید.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = «درخواست» آن را به خط پردازش می‌فرست
 # tr: لیست پخش پویا
 t-2d5a9c23 = لیست پخش پویا
 
+# pt: Procurando substitutas…
+# tr: در حال جستجوی جایگزین…
+t-7a521d23 = در حال جستجوی جایگزین…
+
+# pt: Procurar substituta
+# tr: جستجوی جایگزین
+t-e07463af = جستجوی جایگزین
+
+# pt: Procurar substitutas para todas
+# tr: جستجوی جایگزین برای همه
+t-92911095 = جستجوی جایگزین برای همه
+
 # pt: Renomear…
 # tr: تغییر نام…
 t-ed7efd3e = تغییر نام…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = بله
 # pt: Sortear outra ordem
 # tr: به ترتیب دیگری درهم بریز
 t-2a389da7 = به ترتیب دیگری درهم بریز
+
+# pt: Substituta de “{a0}”
+# tr: جایگزین «{a0}»
+t-12b0d902 = جایگزین «{ $a0 }»
+
+# pt: TOCANDO DAQUI
+# tr: از اینجا پخش می‌شود
+t-cc68760f = از اینجا پخش می‌شود
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = بدون { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} پیدا نشد · رفع مشکل
 t-d1524312 = { $a0 } پیدا نشد · رفع مشکل
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} جایگزین برای انتخاب
+t-1481bd5c = { $a0 } جایگزین برای انتخاب
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} جایگزین · برگرداندن
+t-982fd560 = { $a0 } جایگزین · برگرداندن
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} در مجموعه. {a2} نه: لیست پخش بدون آن‌ها ساخته شد.
@@ -13873,6 +14077,10 @@ t-82268aa5 = مقایسهٔ متن افزونه‌ها
 # tr: بررسی در بررسی‌کننده
 t-bbc55d88 = بررسی در بررسی‌کننده
 
+# pt: Desfazer a troca
+# tr: برگرداندن جایگزینی
+t-2448b32b = برگرداندن جایگزینی
+
 # pt: EM PAUSA
 # tr: متوقف
 t-13b1f591 = متوقف
@@ -13928,6 +14136,10 @@ t-db1e05a1 = یک فایل .lrc با همان نام کنار آهنگ بگذا�
 # pt: Procurar a letra de novo
 # tr: جست‌وجوی دوبارهٔ متن ترانه
 t-f482308b = جست‌وجوی دوبارهٔ متن ترانه
+
+# pt: Procurar uma letra melhor
+# tr: جستجوی متن بهتر
+t-821dac8f = جستجوی متن بهتر
 
 # pt: Repetir só este bloco
 # tr: تکرار فقط همین بلوک
@@ -14021,10 +14233,6 @@ t-85dc69e2 = فایل خراب
 # tr: فایل سالم
 t-bb6ceb89 = فایل سالم
 
-# pt: Com perdas
-# tr: با اتلاف
-t-83be8e63 = با اتلاف
-
 # pt: Desenhando o espectro…
 # tr: در حال رسم طیف…
 t-007123be = در حال رسم طیف…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = تصویرساز · { $a0 } (کلیک برای تغییر)
 # tr: مجموعه خالی است
 t-bff13d9d = مجموعه خالی است
 
+# pt: Achei uma letra (sem tempos)
+# tr: متنی پیدا شد (بدون زمان‌بندی)
+t-9a6ab870 = متنی پیدا شد (بدون زمان‌بندی)
+
+# pt: Achei uma letra sincronizada
+# tr: متن همگام‌شده پیدا شد
+t-50a754e7 = متن همگام‌شده پیدا شد
+
 # pt: Coleção exportada: {a0}
 # tr: مجموعه برون‌بری شد: {a0}
 t-5cef719a = مجموعه برون‌بری شد: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: این آهنگ از قبل متن همگام‌شده دارد
+t-9252cb58 = این آهنگ از قبل متن همگام‌شده دارد
 
 # pt: Ficar com esta
 # tr: نگه داشتن این
@@ -14117,6 +14337,10 @@ t-a21a888f = متن ترانه در فایل نوشته شد
 # tr: چیزی برداشته نشد: {e}
 t-cf4ebb45 = چیزی برداشته نشد: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: متن بهتری در افزونه‌ها یا LRCLIB نیست
+t-673e466d = متن بهتری در افزونه‌ها یا LRCLIB نیست
+
 # pt: Não há letra baixada para esta faixa
 # tr: متن ترانهٔ بارگیری‌شده‌ای برای این قطعه نیست
 t-de535dca = متن ترانهٔ بارگیری‌شده‌ای برای این قطعه نیست
@@ -14124,6 +14348,10 @@ t-de535dca = متن ترانهٔ بارگیری‌شده‌ای برای این 
 # pt: Procurando a letra…
 # tr: در حال جستجوی متن…
 t-47deaabd = در حال جستجوی متن…
+
+# pt: Procurando uma letra melhor…
+# tr: در حال جستجوی متن بهتر…
+t-32f05c5c = در حال جستجوی متن بهتر…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: به سطل زبالهٔ برنامه می‌رود: {lista}. امتیاز و پسند به نسخهٔ مانده می‌رسد و فهرست‌های پخش به‌روز می‌شوند.

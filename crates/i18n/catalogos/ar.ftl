@@ -420,10 +420,6 @@ t-d098505c = تم الإقران. اسمح الآن لهذا الهاتف على
 # tr: اقترن بالحاسوب لطلب الموسيقى
 t-c800217d = اقترن بالحاسوب لطلب الموسيقى
 
-# pt: Tocando
-# tr: قيد التشغيل
-t-d16db10b = قيد التشغيل
-
 # pt: O PC está montando a lista…
 # tr: الحاسوب يُعدّ القائمة…
 t-49ad99a7 = الحاسوب يُعدّ القائمة…
@@ -1915,10 +1911,6 @@ t-5f26ab61 = تحقق من الإملاء أو غيّر المرشح.
 # pt: Curtidas
 # tr: الإعجابات
 t-ab5d87da = الإعجابات
-
-# pt: Deixar como está
-# tr: اتركه كما هو
-t-8ee8c0da = اتركه كما هو
 
 # pt: Descartar
 # tr: تجاهل
@@ -6553,6 +6545,10 @@ t-d9fa09fb = نُقلت إلى { $onde }
 # tr: لا شيء للتشغيل: قائمة التشغيل فارغة.
 t-c99a7c12 = لا شيء للتشغيل: قائمة التشغيل فارغة.
 
+# pt: Nenhuma faixa para substituir
+# tr: لا توجد مقطوعة للاستبدال
+t-44977a3e = لا توجد مقطوعة للاستبدال
+
 # pt: Nome trocado
 # tr: تم تغيير الاسم
 t-19ffb6ea = تم تغيير الاسم
@@ -6589,9 +6585,17 @@ t-6cce1902 = تعذّر حفظ النسخة الاحتياطية: { $e }
 # tr: تعذّر الحذف: {e}
 t-7e82dac3 = تعذّر الحذف: { $e }
 
+# pt: Não deu para desfazer: {e}
+# tr: تعذّر التراجع: {e}
+t-8660cf8b = تعذّر التراجع: { $e }
+
 # pt: Não deu para juntar as playlists: {e}
 # tr: تعذّر دمج قوائم التشغيل: {e}
 t-d8b561d4 = تعذّر دمج قوائم التشغيل: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: تعذّر البحث عن بدائل: {e}
+t-12df6b66 = تعذّر البحث عن بدائل: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: يجب أن يكون الحد أكبر من صفر.
@@ -6641,6 +6645,14 @@ t-02fe62f7 = إزالة
 # tr: إزالة {a0} غير الموجودة؟
 t-90839286 = إزالة { $a0 } غير الموجودة؟
 
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: أُلغي الاستبدال: عادت المقطوعة إلى كونها التي لم يُعثر عليها
+t-14dee109 = أُلغي الاستبدال: عادت المقطوعة إلى كونها التي لم يُعثر عليها
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: تختار القائمة الذكية المقاطع وفق القواعد: لا يوجد إدخال للاستبدال.
+t-0b4f7c64 = تختار القائمة الذكية المقاطع وفق القواعد: لا يوجد إدخال للاستبدال.
+
 # pt: a raiz
 # tr: الجذر
 t-54b7717e = الجذر
@@ -6661,9 +6673,25 @@ t-b93d84fa = { $a0 } في «{ $nome }»{ $extra }
 # tr: أُزيل {a0} من قائمة التشغيل
 t-16b26f47 = أُزيل { $a0 } من قائمة التشغيل
 
+# pt: {a0} para escolher
+# tr: {a0} للاختيار
+t-b7799225 = { $a0 } للاختيار
+
 # pt: {a0} repetidas saíram; ficou a mais antiga de cada
 # tr: أُزيلت المكررات: {a0}؛ وبقيت الأقدم من كل منها
 t-a9a76f23 = أُزيلت المكررات: { $a0 }؛ وبقيت الأقدم من كل منها
+
+# pt: {a0} sem par
+# tr: {a0} بلا مقابل
+t-7caef5be = { $a0 } بلا مقابل
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} استُبدلت بنسخة من المجموعة
+t-2c965b5b = { $a0 } استُبدلت بنسخة من المجموعة
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} عمليات استبدال مُلغاة
+t-af668d46 = { $a0 } عمليات استبدال مُلغاة
 
 # pt: “{a0}” importada: {a1}
 # tr: تم استيراد «{a0}»: {a1}
@@ -10429,6 +10457,46 @@ t-8b4ef3be = هذا فقط، ولا شيء غيره، يغادر حاسوبك. �
 # tr: أمر بسيط
 t-f2edd7de = أمر بسيط
 
+# pt: 1 estrela ou mais
+# tr: نجمة واحدة أو أكثر
+t-7e90384c = نجمة واحدة أو أكثر
+
+# pt: Alta resolução
+# tr: دقة عالية
+t-ec50cb86 = دقة عالية
+
+# pt: Com perdas
+# tr: مع فقد
+t-83be8e63 = مع فقد
+
+# pt: Limpar filtros
+# tr: مسح عوامل التصفية
+t-8d4b6457 = مسح عوامل التصفية
+
+# pt: Qualquer nota
+# tr: أي تقييم
+t-25d6a591 = أي تقييم
+
+# pt: Qualquer qualidade
+# tr: أي جودة
+t-33b2b191 = أي جودة
+
+# pt: Todos os artistas
+# tr: كل الفنانين
+t-1d7ad44f = كل الفنانين
+
+# pt: Todos os gêneros
+# tr: كل الأنواع
+t-a44f96a7 = كل الأنواع
+
+# pt: Todos os álbuns
+# tr: كل الألبومات
+t-d28470ae = كل الألبومات
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} نجوم أو أكثر
+t-6b21e2df = { $a0 } نجوم أو أكثر
+
 # pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
 # tr: الشبكة موجودة فقط لأن الناس يشاركون، وكثيرون لا يسمحون بالتنزيل إلا لمن يشارك أيضًا.
 t-66b92f86 = الشبكة موجودة فقط لأن الناس يشاركون، وكثيرون لا يسمحون بالتنزيل إلا لمن يشارك أيضًا.
@@ -10749,6 +10817,10 @@ t-12e9fe14 = تثبيت في المكتبة
 # tr: نوع · {a0}
 t-eebede2f = نوع · { $a0 }
 
+# pt: Ir para o Início
+# tr: الانتقال إلى الرئيسية
+t-9ebc844d = الانتقال إلى الرئيسية
+
 # pt: Lista inteligente
 # tr: قائمة ذكية
 t-56ed3f34 = قائمة ذكية
@@ -10773,9 +10845,81 @@ t-26eb1f8b = قائمة تشغيل
 # tr: مكتبتك
 t-8810413c = مكتبتك
 
+# pt: Sua biblioteca: ir para o Início
+# tr: مكتبتك: الانتقال إلى الرئيسية
+t-5e567330 = مكتبتك: الانتقال إلى الرئيسية
+
+# pt: Tocando
+# tr: قيد التشغيل
+t-d16db10b = قيد التشغيل
+
 # pt: Álbum · {a0}
 # tr: ألبوم · {a0}
 t-99707263 = ألبوم · { $a0 }
+
+# pt: Cancelada. {r}
+# tr: أُلغي. {r}
+t-fc7363d1 = أُلغي. { $r }
+
+# pt: Cancelando…
+# tr: جارٍ الإلغاء…
+t-9461bb6f = جارٍ الإلغاء…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: فعّل كلمات الأغاني من الإنترنت أو ثبّت إضافة كلمات
+t-1c643108 = فعّل كلمات الأغاني من الإنترنت أو ثبّت إضافة كلمات
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: على LRCLIB (ثبّت إضافة كلمات للبحث فيه أولاً)
+t-9d9fb240 = على LRCLIB (ثبّت إضافة كلمات للبحث فيه أولاً)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: توقف بسبب عدم وجود إنترنت ({e}). {r}
+t-2b43257c = توقف بسبب عدم وجود إنترنت ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: إضافات الكلمات أولاً، ثم LRCLIB
+t-0038ad16 = إضافات الكلمات أولاً، ثم LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: جارٍ البحث عن {a0} من {a1} · {a2}
+t-758a7528 = جارٍ البحث عن { $a0 } من { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: ابحث عن الكلمات
+t-35d86796 = ابحث عن الكلمات
+
+# pt: Só as que faltam
+# tr: المفقودة فقط
+t-75104d08 = المفقودة فقط
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: إضافات الكلمات فقط (البحث في LRCLIB متوقف)
+t-cde97170 = إضافات الكلمات فقط (البحث في LRCLIB متوقف)
+
+# pt: Todas sem sincronizada
+# tr: كل ما هو بلا كلمات متزامنة
+t-ae3e1272 = كل ما هو بلا كلمات متزامنة
+
+# pt: {a0} já tinham
+# tr: {a0} كانت لديها بالفعل
+t-bae2a1eb = { $a0 } كانت لديها بالفعل
+
+# pt: {a0} sem letra melhor
+# tr: {a0} بلا كلمات أفضل
+t-54920820 = { $a0 } بلا كلمات أفضل
+
+# pt: {a0} sem tempos
+# tr: {a0} بلا توقيتات
+t-c58e5307 = { $a0 } بلا توقيتات
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} كلمات متزامنة جديدة
+t-5a56b9c9 = { $a0 } كلمات متزامنة جديدة
+
+# pt: Última procura: {r}
+# tr: آخر بحث: {r}
+t-011551c3 = آخر بحث: { $r }
 
 # pt: Formato barra
 # tr: نمط الشريط
@@ -10961,6 +11105,14 @@ t-95c071d1 = نجمة واحدة (انقر عليها مجددًا للإزال�
 # tr: 1 لم يُعثر عليه · إصلاح
 t-f0c896dd = 1 لم يُعثر عليه · إصلاح
 
+# pt: 1 substituta para escolher
+# tr: بديل واحد للاختيار
+t-310e7ed3 = بديل واحد للاختيار
+
+# pt: 1 substituta · desfazer
+# tr: بديل واحد · تراجع
+t-2ea1f7af = بديل واحد · تراجع
+
 # pt: 4 faixas
 # tr: 4 أغانٍ
 t-303330a5 = 4 أغانٍ
@@ -11033,6 +11185,14 @@ t-e904a454 = المدة
 # tr: تنازلي
 t-41c2e990 = تنازلي
 
+# pt: Deixar como está
+# tr: اتركه كما هو
+t-8ee8c0da = اتركه كما هو
+
+# pt: Desfazer todas as trocas
+# tr: التراجع عن كل الاستبدالات
+t-c11e5b24 = التراجع عن كل الاستبدالات
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11057,6 +11217,10 @@ t-fae3fd8a = تعديل القواعد
 # tr: تعديل القواعد…
 t-2b2e618a = تعديل القواعد…
 
+# pt: Escolha as substitutas
+# tr: اختر البدائل
+t-f7ae4de3 = اختر البدائل
+
 # pt: Escolha uma playlist à esquerda.
 # tr: اختر قائمة تشغيل من اليسار.
 t-de603032 = اختر قائمة تشغيل من اليسار.
@@ -11076,6 +11240,14 @@ t-fb75d413 = تصدير { $a0 }
 # pt: Faixas que casam com
 # tr: الأغاني التي تطابق
 t-b3271972 = الأغاني التي تطابق
+
+# pt: Faixas que sumiram e voltaram por outra cópia da mesma música
+# tr: مقاطع اختفت وعادت بنسخة أخرى من الأغنية نفسها
+t-2782fe10 = مقاطع اختفت وعادت بنسخة أخرى من الأغنية نفسها
+
+# pt: Há mais de uma cópia que pode ser a mesma música. Escolha a que entra no lugar; nenhum arquivo é copiado nem alterado, e cada troca pode ser desfeita.
+# tr: قد تكون أكثر من نسخة هي الأغنية نفسها. اختر النسخة التي تحلّ محلها؛ لا يُنسخ أي ملف ولا يُعدَّل، ويمكن التراجع عن كل استبدال.
+t-57b41dd6 = قد تكون أكثر من نسخة هي الأغنية نفسها. اختر النسخة التي تحلّ محلها؛ لا يُنسخ أي ملف ولا يُعدَّل، ويمكن التراجع عن كل استبدال.
 
 # pt: Importar playlist…
 # tr: استيراد قائمة تشغيل…
@@ -11112,6 +11284,10 @@ t-2483f684 = قوالب القوائم الذكية
 # pt: Mais de um minuto
 # tr: أكثر من دقيقة
 t-c05f1c5a = أكثر من دقيقة
+
+# pt: Manter as trocas
+# tr: الاحتفاظ بالاستبدالات
+t-38f05512 = الاحتفاظ بالاستبدالات
 
 # pt: Monte uma à mão, deixe uma lista inteligente se montar sozinha pelas regras, ou traga as que você já tem em M3U8, XSPF, CSV, JSON ou texto.
 # tr: ابنِ قائمة يدويًا، أو دع قائمة ذكية تُبنى تلقائيًا من القواعد، أو أحضر ما لديك بصيغة M3U8 أو XSPF أو CSV أو JSON أو نص.
@@ -11177,6 +11353,18 @@ t-a55a6d49 = «طلب» يرسله إلى خط المعالجة: يبحث وين
 # tr: قائمة تشغيل ديناميكية
 t-2d5a9c23 = قائمة تشغيل ديناميكية
 
+# pt: Procurando substitutas…
+# tr: جارٍ البحث عن بدائل…
+t-7a521d23 = جارٍ البحث عن بدائل…
+
+# pt: Procurar substituta
+# tr: ابحث عن بديل
+t-e07463af = ابحث عن بديل
+
+# pt: Procurar substitutas para todas
+# tr: ابحث عن بدائل للكل
+t-92911095 = ابحث عن بدائل للكل
+
 # pt: Renomear…
 # tr: إعادة تسمية…
 t-ed7efd3e = إعادة تسمية…
@@ -11196,6 +11384,14 @@ t-3fbc5034 = نعم
 # pt: Sortear outra ordem
 # tr: ترتيب عشوائي آخر
 t-2a389da7 = ترتيب عشوائي آخر
+
+# pt: Substituta de “{a0}”
+# tr: بديل لـ“{a0}”
+t-12b0d902 = بديل لـ“{ $a0 }”
+
+# pt: TOCANDO DAQUI
+# tr: يُشغَّل من هنا
+t-cc68760f = يُشغَّل من هنا
 
 # pt: Third
 # tr: Third
@@ -11300,6 +11496,14 @@ t-0384a310 = بدون { $campo }
 # pt: {a0} não encontradas · resolver
 # tr: {a0} لم يُعثر عليها · إصلاح
 t-d1524312 = { $a0 } لم يُعثر عليها · إصلاح
+
+# pt: {a0} substitutas para escolher
+# tr: {a0} بدائل للاختيار
+t-1481bd5c = { $a0 } بدائل للاختيار
+
+# pt: {a0} substitutas · desfazer
+# tr: {a0} بدائل · تراجع
+t-982fd560 = { $a0 } بدائل · تراجع
 
 # pt: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 # tr: {a0} {a1} في المجموعة. {a2} لا: أُنشئت قائمة التشغيل بدونها.
@@ -13873,6 +14077,10 @@ t-82268aa5 = مقارنة كلمات الإضافات
 # tr: تحقّق في الفاحص
 t-bbc55d88 = تحقّق في الفاحص
 
+# pt: Desfazer a troca
+# tr: التراجع عن الاستبدال
+t-2448b32b = التراجع عن الاستبدال
+
 # pt: EM PAUSA
 # tr: متوقف مؤقتًا
 t-13b1f591 = متوقف مؤقتًا
@@ -13928,6 +14136,10 @@ t-db1e05a1 = ضع ملف .lrc بالاسم نفسه بجانب الأغنية و
 # pt: Procurar a letra de novo
 # tr: البحث عن الكلمات مجددًا
 t-f482308b = البحث عن الكلمات مجددًا
+
+# pt: Procurar uma letra melhor
+# tr: ابحث عن كلمات أفضل
+t-821dac8f = ابحث عن كلمات أفضل
 
 # pt: Repetir só este bloco
 # tr: كرّر هذا المقطع فقط
@@ -14021,10 +14233,6 @@ t-85dc69e2 = ملف تالف
 # tr: ملف سليم
 t-bb6ceb89 = ملف سليم
 
-# pt: Com perdas
-# tr: مع فقد
-t-83be8e63 = مع فقد
-
 # pt: Desenhando o espectro…
 # tr: جارٍ رسم الطيف…
 t-007123be = جارٍ رسم الطيف…
@@ -14097,9 +14305,21 @@ t-db6a89b7 = المرئي · { $a0 } (انقر للتبديل)
 # tr: المجموعة فارغة
 t-bff13d9d = المجموعة فارغة
 
+# pt: Achei uma letra (sem tempos)
+# tr: وجدت كلمات (بلا توقيتات)
+t-9a6ab870 = وجدت كلمات (بلا توقيتات)
+
+# pt: Achei uma letra sincronizada
+# tr: وجدت كلمات متزامنة
+t-50a754e7 = وجدت كلمات متزامنة
+
 # pt: Coleção exportada: {a0}
 # tr: صُدّرت المجموعة: {a0}
 t-5cef719a = صُدّرت المجموعة: { $a0 }
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: لهذه المقطوعة كلمات متزامنة بالفعل
+t-9252cb58 = لهذه المقطوعة كلمات متزامنة بالفعل
 
 # pt: Ficar com esta
 # tr: احتفظ بهذه
@@ -14117,6 +14337,10 @@ t-a21a888f = كُتبت الكلمات في الملف
 # tr: لم يُزل شيء: {e}
 t-cf4ebb45 = لم يُزل شيء: { $e }
 
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: لا توجد كلمات أفضل في الإضافات ولا في LRCLIB
+t-673e466d = لا توجد كلمات أفضل في الإضافات ولا في LRCLIB
+
 # pt: Não há letra baixada para esta faixa
 # tr: لا توجد كلمات منزّلة لهذا المقطع
 t-de535dca = لا توجد كلمات منزّلة لهذا المقطع
@@ -14124,6 +14348,10 @@ t-de535dca = لا توجد كلمات منزّلة لهذا المقطع
 # pt: Procurando a letra…
 # tr: جارٍ البحث عن الكلمات…
 t-47deaabd = جارٍ البحث عن الكلمات…
+
+# pt: Procurando uma letra melhor…
+# tr: جارٍ البحث عن كلمات أفضل…
+t-32f05c5c = جارٍ البحث عن كلمات أفضل…
 
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: إلى سلة مهملات التطبيق: {lista}. ينتقل التقييم والإعجاب إلى النسخة الباقية، وتُحدَّث قوائم التشغيل.
