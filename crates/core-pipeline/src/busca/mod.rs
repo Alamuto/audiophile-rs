@@ -41,6 +41,12 @@ pub struct Transf {
 
 /// O que a esteira usa do Soulseek.
 pub trait Rede: Send {
+    /// A conta está ligada e completa (usuário e senha). `false`: nenhuma busca vai sair até a pessoa
+    /// configurar o Soulseek, e o pedido espera por isso em vez de esperar a vez. Cair da rede não conta:
+    /// isso passa sozinho.
+    fn configurada(&self) -> bool {
+        true
+    }
     /// Começa uma busca; o token identifica as respostas. `Err`: desconectado.
     fn buscar(&self, termo: &str) -> Result<u32, String>;
     /// Começa uma busca automática (Spotify, wishlist, novas tentativas) pelo canal que o servidor dá

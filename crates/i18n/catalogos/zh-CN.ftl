@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc 文件
 # tr: 文件标签
 t-df019b42 = 文件标签
 
+# pt: Esperando o Soulseek
+# tr: 正在等待 Soulseek
+t-82952cc2 = 正在等待 Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: 插件没有找到，而且 Soulseek 未配置。配置账号后，请求会自动继续。
+t-7bf202fe = 插件没有找到，而且 Soulseek 未配置。配置账号后，请求会自动继续。
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek 未配置。配置账号后，请求会自动继续。
+t-cfcdc45d = Soulseek 未配置。配置账号后，请求会自动继续。
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: 插件没有找到（{motivo}），而且 Soulseek 未配置：正在等待 Soulseek
+t-973b5fbe = 插件没有找到（{ $motivo }），而且 Soulseek 未配置：正在等待 Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek 未配置：正在等待 Soulseek
+t-efe75466 = Soulseek 未配置：正在等待 Soulseek
+
 # pt: cancelado
 # tr: 已取消
 t-d750dca3 = 已取消
@@ -3788,9 +3808,17 @@ t-eb592766 = 没有已开启的插件支持此网站
 # tr: 没有插件有这首音乐
 t-a6508216 = 没有插件有这首音乐
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: 专辑中没有任何曲目通过插件获取到
+t-6056b1a3 = 专辑中没有任何曲目通过插件获取到
+
 # pt: não consegui saber que música é a deste link
 # tr: 无法识别此链接对应的音乐
 t-cf1687e1 = 无法识别此链接对应的音乐
+
+# pt: não veio nenhuma música
+# tr: 没有获取到任何音乐
+t-165c8cf7 = 没有获取到任何音乐
 
 # pt: isto não é um pacote de plugin
 # tr: 这不是插件包
@@ -10504,6 +10532,10 @@ t-ce573740 = 搜索：{ $c }
 # pt: Colar link
 # tr: 粘贴链接
 t-2d39964a = 粘贴链接
+
+# pt: Configurar o Soulseek
+# tr: 配置 Soulseek
+t-cb251889 = 配置 Soulseek
 
 # pt: Conversão: {a0}
 # tr: 转换：{a0}

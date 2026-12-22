@@ -3128,6 +3128,26 @@ t-70eb465d = pelê .lrc
 # tr: etîketên pelê
 t-df019b42 = etîketên pelê
 
+# pt: Esperando o Soulseek
+# tr: Li benda Soulseek
+t-82952cc2 = Li benda Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Plugin ew nedîtin, û Soulseek hê nehatiye mîhengkirin. Hesabê mîheng bike û daxwaz bi xwe didomîne.
+t-7bf202fe = Plugin ew nedîtin, û Soulseek hê nehatiye mîhengkirin. Hesabê mîheng bike û daxwaz bi xwe didomîne.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek hê nehatiye mîhengkirin. Hesabê mîheng bike û daxwaz bi xwe didomîne.
+t-cfcdc45d = Soulseek hê nehatiye mîhengkirin. Hesabê mîheng bike û daxwaz bi xwe didomîne.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: plugin ew nedîtin ({motivo}), û Soulseek hê nehatiye mîhengkirin: li benda Soulseek
+t-973b5fbe = plugin ew nedîtin ({ $motivo }), û Soulseek hê nehatiye mîhengkirin: li benda Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek hê nehatiye mîhengkirin: li benda Soulseek
+t-efe75466 = Soulseek hê nehatiye mîhengkirin: li benda Soulseek
+
 # pt: cancelado
 # tr: hat betalkirin
 t-d750dca3 = hat betalkirin
@@ -3788,9 +3808,17 @@ t-eb592766 = tu plugînek vekirî vê malperê nagire
 # tr: ev muzîk di tu pêvekê de tune
 t-a6508216 = ev muzîk di tu pêvekê de tune
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: ti stranên albûmê bi rêya plugin nehatin
+t-6056b1a3 = ti stranên albûmê bi rêya plugin nehatin
+
 # pt: não consegui saber que música é a deste link
 # tr: nehat zanîn ka ev girêdan kîjan muzîk e
 t-cf1687e1 = nehat zanîn ka ev girêdan kîjan muzîk e
+
+# pt: não veio nenhuma música
+# tr: ti muzîk nehat
+t-165c8cf7 = ti muzîk nehat
 
 # pt: isto não é um pacote de plugin
 # tr: ev ne pakêta pêvekê ye
@@ -10504,6 +10532,10 @@ t-ce573740 = Lêgerîn: { $c }
 # pt: Colar link
 # tr: Girêdanê pê ve bike
 t-2d39964a = Girêdanê pê ve bike
+
+# pt: Configurar o Soulseek
+# tr: Soulseek mîheng bike
+t-cb251889 = Soulseek mîheng bike
 
 # pt: Conversão: {a0}
 # tr: Vegerandin: {a0}

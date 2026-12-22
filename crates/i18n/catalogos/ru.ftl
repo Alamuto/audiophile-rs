@@ -3128,6 +3128,26 @@ t-70eb465d = файл .lrc
 # tr: теги файла
 t-df019b42 = теги файла
 
+# pt: Esperando o Soulseek
+# tr: Ожидание Soulseek
+t-82952cc2 = Ожидание Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Плагины не нашли, и Soulseek не настроен. Настройте аккаунт, и запрос продолжится сам.
+t-7bf202fe = Плагины не нашли, и Soulseek не настроен. Настройте аккаунт, и запрос продолжится сам.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek не настроен. Настройте аккаунт, и запрос продолжится сам.
+t-cfcdc45d = Soulseek не настроен. Настройте аккаунт, и запрос продолжится сам.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: плагины не нашли ({motivo}), и Soulseek не настроен: ожидание Soulseek
+t-973b5fbe = плагины не нашли ({ $motivo }), и Soulseek не настроен: ожидание Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek не настроен: ожидание Soulseek
+t-efe75466 = Soulseek не настроен: ожидание Soulseek
+
 # pt: cancelado
 # tr: отменено
 t-d750dca3 = отменено
@@ -3788,9 +3808,17 @@ t-eb592766 = ни один включённый плагин не работае
 # tr: ни в одном плагине нет этой музыки
 t-a6508216 = ни в одном плагине нет этой музыки
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: ни одна песня из альбома не пришла через плагины
+t-6056b1a3 = ни одна песня из альбома не пришла через плагины
+
 # pt: não consegui saber que música é a deste link
 # tr: не удалось понять, какая музыка по этой ссылке
 t-cf1687e1 = не удалось понять, какая музыка по этой ссылке
+
+# pt: não veio nenhuma música
+# tr: музыка не пришла
+t-165c8cf7 = музыка не пришла
 
 # pt: isto não é um pacote de plugin
 # tr: это не пакет плагина
@@ -10504,6 +10532,10 @@ t-ce573740 = Поиск: { $c }
 # pt: Colar link
 # tr: Вставить ссылку
 t-2d39964a = Вставить ссылку
+
+# pt: Configurar o Soulseek
+# tr: Настроить Soulseek
+t-cb251889 = Настроить Soulseek
 
 # pt: Conversão: {a0}
 # tr: Конвертация: {a0}

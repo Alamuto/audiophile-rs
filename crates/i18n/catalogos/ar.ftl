@@ -3128,6 +3128,26 @@ t-70eb465d = ملف .lrc
 # tr: وسوم الملف
 t-df019b42 = وسوم الملف
 
+# pt: Esperando o Soulseek
+# tr: في انتظار Soulseek
+t-82952cc2 = في انتظار Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: لم تجد الإضافات ذلك، وSoulseek غير مُعدّ. اضبط الحساب وسيستمر الطلب تلقائياً.
+t-7bf202fe = لم تجد الإضافات ذلك، وSoulseek غير مُعدّ. اضبط الحساب وسيستمر الطلب تلقائياً.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek غير مُعدّ. اضبط الحساب وسيستمر الطلب تلقائياً.
+t-cfcdc45d = Soulseek غير مُعدّ. اضبط الحساب وسيستمر الطلب تلقائياً.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: لم تجد الإضافات ذلك ({motivo})، وSoulseek غير مُعدّ: في انتظار Soulseek
+t-973b5fbe = لم تجد الإضافات ذلك ({ $motivo })، وSoulseek غير مُعدّ: في انتظار Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek غير مُعدّ: في انتظار Soulseek
+t-efe75466 = Soulseek غير مُعدّ: في انتظار Soulseek
+
 # pt: cancelado
 # tr: أُلغي
 t-d750dca3 = أُلغي
@@ -3788,9 +3808,17 @@ t-eb592766 = لا توجد إضافة مفعّلة تتعامل مع هذا ال
 # tr: لا توجد هذه الموسيقى في أي إضافة
 t-a6508216 = لا توجد هذه الموسيقى في أي إضافة
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: لم تأتِ أي مقطوعة من الألبوم عبر الإضافات
+t-6056b1a3 = لم تأتِ أي مقطوعة من الألبوم عبر الإضافات
+
 # pt: não consegui saber que música é a deste link
 # tr: تعذّرت معرفة الموسيقى في هذا الرابط
 t-cf1687e1 = تعذّرت معرفة الموسيقى في هذا الرابط
+
+# pt: não veio nenhuma música
+# tr: لم تأتِ أي موسيقى
+t-165c8cf7 = لم تأتِ أي موسيقى
 
 # pt: isto não é um pacote de plugin
 # tr: هذه ليست حزمة إضافة
@@ -10504,6 +10532,10 @@ t-ce573740 = البحث: { $c }
 # pt: Colar link
 # tr: لصق رابط
 t-2d39964a = لصق رابط
+
+# pt: Configurar o Soulseek
+# tr: إعداد Soulseek
+t-cb251889 = إعداد Soulseek
 
 # pt: Conversão: {a0}
 # tr: التحويل: {a0}

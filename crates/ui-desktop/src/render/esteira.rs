@@ -3,7 +3,7 @@
 
 use core_pipeline::busca::{Candidato, Confianca};
 use core_pipeline::estados::Estado;
-use core_pipeline::esteira::vem_direto;
+use core_pipeline::esteira::{espera_soulseek, vem_direto};
 use core_pipeline::pedidos::Pedido;
 use serde_json::Value;
 
@@ -597,6 +597,9 @@ impl Casca {
             ));
         };
         let mut d = base.child(self.cabeca_pedido(&p, v, cx));
+        if espera_soulseek(&p) {
+            d = d.child(self.espera_soulseek_pedido(&p, v, cx));
+        }
         if !p.erro.is_empty() {
             d = d.child(
                 div()
@@ -628,6 +631,59 @@ impl Casca {
             d = d.child(self.revisao_pedido(&p, &revs, v, cx));
         }
         d.child(self.linha_pedido(v))
+    }
+
+    /// Não deu pelos plugins (ou não há plugin) e não há conta do Soulseek: diz isso com todas as letras e leva à
+    /// tela da conta. O pedido continua sozinho quando a conta for ligada.
+    fn espera_soulseek_pedido(&mut self, p: &Pedido, v: &V, cx: &mut Context<Self>) -> Div {
+        let plugins = p.laudo.pointer("/espera_soulseek/plugins").and_then(Value::as_bool) == Some(true);
+        let texto = if plugins {
+            tr!(
+                "Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho."
+            )
+        } else {
+            tr!("O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.")
+        };
+        div()
+            .mt(px(12.0))
+            .p(px(12.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(com_alfa(AMBAR, 0.08)))
+            .border_1()
+            .border_color(hsla(com_alfa(AMBAR, 0.35)))
+            .flex()
+            .flex_col()
+            .gap(px(10.0))
+            .child(
+                div()
+                    .flex()
+                    .items_start()
+                    .gap(px(10.0))
+                    .child(ico("clock", 16.0, hsla(AMBAR)))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w(px(0.0))
+                            .flex()
+                            .flex_col()
+                            .gap(px(2.0))
+                            .child(
+                                tipo(div(), t().tipo.callout)
+                                    .font_weight(peso(600.0))
+                                    .child(tr!("Esperando o Soulseek")),
+                            )
+                            .child(tipo(div(), t().tipo.callout).w_full().child(texto)),
+                    ),
+            )
+            .child(div().flex().child(self.botao(
+                "est_configurar_slsk",
+                Some("radio"),
+                tr!("Configurar o Soulseek"),
+                true,
+                v,
+                cx,
+                e(AcaoEsteira::ConfigurarSoulseek),
+            )))
     }
 
     fn cabeca_pedido(&mut self, p: &Pedido, v: &V, cx: &mut Context<Self>) -> Div {

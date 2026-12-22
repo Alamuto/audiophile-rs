@@ -3128,6 +3128,26 @@ t-70eb465d = קובץ lrc.
 # tr: תגיות הקובץ
 t-df019b42 = תגיות הקובץ
 
+# pt: Esperando o Soulseek
+# tr: ממתין ל-Soulseek
+t-82952cc2 = ממתין ל-Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: התוספים לא מצאו, ו-Soulseek לא מוגדר. הגדר את החשבון והבקשה תמשיך לבד.
+t-7bf202fe = התוספים לא מצאו, ו-Soulseek לא מוגדר. הגדר את החשבון והבקשה תמשיך לבד.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek לא מוגדר. הגדר את החשבון והבקשה תמשיך לבד.
+t-cfcdc45d = Soulseek לא מוגדר. הגדר את החשבון והבקשה תמשיך לבד.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: התוספים לא מצאו ({motivo}), ו-Soulseek לא מוגדר: ממתין ל-Soulseek
+t-973b5fbe = התוספים לא מצאו ({ $motivo }), ו-Soulseek לא מוגדר: ממתין ל-Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek לא מוגדר: ממתין ל-Soulseek
+t-efe75466 = Soulseek לא מוגדר: ממתין ל-Soulseek
+
 # pt: cancelado
 # tr: בוטל
 t-d750dca3 = בוטל
@@ -3788,9 +3808,17 @@ t-eb592766 = אף תוסף פעיל לא מטפל באתר הזה
 # tr: אין תוסף שיש בו המוזיקה הזאת
 t-a6508216 = אין תוסף שיש בו המוזיקה הזאת
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: שום רצועה מהאלבום לא הגיעה דרך התוספים
+t-6056b1a3 = שום רצועה מהאלבום לא הגיעה דרך התוספים
+
 # pt: não consegui saber que música é a deste link
 # tr: לא ניתן לזהות את המוזיקה שבקישור הזה
 t-cf1687e1 = לא ניתן לזהות את המוזיקה שבקישור הזה
+
+# pt: não veio nenhuma música
+# tr: לא הגיעה שום מוזיקה
+t-165c8cf7 = לא הגיעה שום מוזיקה
 
 # pt: isto não é um pacote de plugin
 # tr: זו אינה חבילת תוסף
@@ -10504,6 +10532,10 @@ t-ce573740 = חיפוש: { $c }
 # pt: Colar link
 # tr: הדבקת קישור
 t-2d39964a = הדבקת קישור
+
+# pt: Configurar o Soulseek
+# tr: הגדרת Soulseek
+t-cb251889 = הגדרת Soulseek
 
 # pt: Conversão: {a0}
 # tr: המרה: {a0}

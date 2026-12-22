@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc dosyası
 # tr: dosya etiketleri
 t-df019b42 = dosya etiketleri
 
+# pt: Esperando o Soulseek
+# tr: Soulseek bekleniyor
+t-82952cc2 = Soulseek bekleniyor
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Eklentiler bulamadı ve Soulseek ayarlanmamış. Hesabı ayarla, istek kendiliğinden devam eder.
+t-7bf202fe = Eklentiler bulamadı ve Soulseek ayarlanmamış. Hesabı ayarla, istek kendiliğinden devam eder.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek ayarlanmamış. Hesabı ayarla, istek kendiliğinden devam eder.
+t-cfcdc45d = Soulseek ayarlanmamış. Hesabı ayarla, istek kendiliğinden devam eder.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: eklentiler bulamadı ({motivo}) ve Soulseek ayarlanmamış: Soulseek bekleniyor
+t-973b5fbe = eklentiler bulamadı ({ $motivo }) ve Soulseek ayarlanmamış: Soulseek bekleniyor
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek ayarlanmamış: Soulseek bekleniyor
+t-efe75466 = Soulseek ayarlanmamış: Soulseek bekleniyor
+
 # pt: cancelado
 # tr: iptal edildi
 t-d750dca3 = iptal edildi
@@ -3788,9 +3808,17 @@ t-eb592766 = açık hiçbir eklenti bu siteyi işleyemiyor
 # tr: bu müzik hiçbir eklentide yok
 t-a6508216 = bu müzik hiçbir eklentide yok
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: albümden hiçbir parça eklentiler üzerinden gelmedi
+t-6056b1a3 = albümden hiçbir parça eklentiler üzerinden gelmedi
+
 # pt: não consegui saber que música é a deste link
 # tr: bu bağlantının hangi müzik olduğu anlaşılamadı
 t-cf1687e1 = bu bağlantının hangi müzik olduğu anlaşılamadı
+
+# pt: não veio nenhuma música
+# tr: hiç müzik gelmedi
+t-165c8cf7 = hiç müzik gelmedi
 
 # pt: isto não é um pacote de plugin
 # tr: bu bir eklenti paketi değil
@@ -10504,6 +10532,10 @@ t-ce573740 = Arama: { $c }
 # pt: Colar link
 # tr: Bağlantı yapıştır
 t-2d39964a = Bağlantı yapıştır
+
+# pt: Configurar o Soulseek
+# tr: Soulseek'i ayarla
+t-cb251889 = Soulseek'i ayarla
 
 # pt: Conversão: {a0}
 # tr: Dönüştürme: {a0}

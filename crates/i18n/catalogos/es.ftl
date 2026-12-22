@@ -3128,6 +3128,26 @@ t-70eb465d = archivo .lrc
 # tr: etiquetas del archivo
 t-df019b42 = etiquetas del archivo
 
+# pt: Esperando o Soulseek
+# tr: Esperando Soulseek
+t-82952cc2 = Esperando Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Los plugins no lo encontraron y Soulseek no está configurado. Configura la cuenta y el pedido continúa solo.
+t-7bf202fe = Los plugins no lo encontraron y Soulseek no está configurado. Configura la cuenta y el pedido continúa solo.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek no está configurado. Configura la cuenta y el pedido continúa solo.
+t-cfcdc45d = Soulseek no está configurado. Configura la cuenta y el pedido continúa solo.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: los plugins no lo encontraron ({motivo}) y Soulseek no está configurado: esperando Soulseek
+t-973b5fbe = los plugins no lo encontraron ({ $motivo }) y Soulseek no está configurado: esperando Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek no está configurado: esperando Soulseek
+t-efe75466 = Soulseek no está configurado: esperando Soulseek
+
 # pt: cancelado
 # tr: cancelado
 t-d750dca3 = cancelado
@@ -3788,9 +3808,17 @@ t-eb592766 = ningún plugin activo atiende este sitio
 # tr: ningún plugin tiene esta música
 t-a6508216 = ningún plugin tiene esta música
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: ninguna pista del álbum llegó por los plugins
+t-6056b1a3 = ninguna pista del álbum llegó por los plugins
+
 # pt: não consegui saber que música é a deste link
 # tr: no pude saber qué música es la de este enlace
 t-cf1687e1 = no pude saber qué música es la de este enlace
+
+# pt: não veio nenhuma música
+# tr: no llegó ninguna música
+t-165c8cf7 = no llegó ninguna música
 
 # pt: isto não é um pacote de plugin
 # tr: esto no es un paquete de plugin
@@ -10504,6 +10532,10 @@ t-ce573740 = Búsqueda: { $c }
 # pt: Colar link
 # tr: Pegar enlace
 t-2d39964a = Pegar enlace
+
+# pt: Configurar o Soulseek
+# tr: Configurar Soulseek
+t-cb251889 = Configurar Soulseek
 
 # pt: Conversão: {a0}
 # tr: Conversión: {a0}

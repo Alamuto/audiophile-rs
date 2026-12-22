@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc-Datei
 # tr: Datei-Tags
 t-df019b42 = Datei-Tags
 
+# pt: Esperando o Soulseek
+# tr: Warten auf Soulseek
+t-82952cc2 = Warten auf Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Die Plugins haben es nicht gefunden, und Soulseek ist nicht eingerichtet. Richte das Konto ein, dann läuft die Anfrage von allein weiter.
+t-7bf202fe = Die Plugins haben es nicht gefunden, und Soulseek ist nicht eingerichtet. Richte das Konto ein, dann läuft die Anfrage von allein weiter.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek ist nicht eingerichtet. Richte das Konto ein, dann läuft die Anfrage von allein weiter.
+t-cfcdc45d = Soulseek ist nicht eingerichtet. Richte das Konto ein, dann läuft die Anfrage von allein weiter.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: die Plugins haben es nicht gefunden ({motivo}), und Soulseek ist nicht eingerichtet: Warten auf Soulseek
+t-973b5fbe = die Plugins haben es nicht gefunden ({ $motivo }), und Soulseek ist nicht eingerichtet: Warten auf Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek ist nicht eingerichtet: Warten auf Soulseek
+t-efe75466 = Soulseek ist nicht eingerichtet: Warten auf Soulseek
+
 # pt: cancelado
 # tr: abgebrochen
 t-d750dca3 = abgebrochen
@@ -3788,9 +3808,17 @@ t-eb592766 = kein aktives Plugin unterstützt diese Seite
 # tr: kein Plugin hat diese Musik
 t-a6508216 = kein Plugin hat diese Musik
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: kein Titel des Albums kam über die Plugins
+t-6056b1a3 = kein Titel des Albums kam über die Plugins
+
 # pt: não consegui saber que música é a deste link
 # tr: nicht erkennbar, welche Musik dieser Link meint
 t-cf1687e1 = nicht erkennbar, welche Musik dieser Link meint
+
+# pt: não veio nenhuma música
+# tr: es kam keine Musik
+t-165c8cf7 = es kam keine Musik
 
 # pt: isto não é um pacote de plugin
 # tr: das ist kein Plugin-Paket
@@ -10504,6 +10532,10 @@ t-ce573740 = Suche: { $c }
 # pt: Colar link
 # tr: Link einfügen
 t-2d39964a = Link einfügen
+
+# pt: Configurar o Soulseek
+# tr: Soulseek einrichten
+t-cb251889 = Soulseek einrichten
 
 # pt: Conversão: {a0}
 # tr: Konvertierung: {a0}

@@ -3128,6 +3128,26 @@ t-70eb465d = فایل .lrc
 # tr: برچسب‌های فایل
 t-df019b42 = برچسب‌های فایل
 
+# pt: Esperando o Soulseek
+# tr: در انتظار Soulseek
+t-82952cc2 = در انتظار Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: افزونه‌ها پیدایش نکردند و Soulseek تنظیم نشده است. حساب را تنظیم کنید و درخواست خودبه‌خود ادامه پیدا می‌کند.
+t-7bf202fe = افزونه‌ها پیدایش نکردند و Soulseek تنظیم نشده است. حساب را تنظیم کنید و درخواست خودبه‌خود ادامه پیدا می‌کند.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek تنظیم نشده است. حساب را تنظیم کنید و درخواست خودبه‌خود ادامه پیدا می‌کند.
+t-cfcdc45d = Soulseek تنظیم نشده است. حساب را تنظیم کنید و درخواست خودبه‌خود ادامه پیدا می‌کند.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: افزونه‌ها پیدایش نکردند ({motivo}) و Soulseek تنظیم نشده است: در انتظار Soulseek
+t-973b5fbe = افزونه‌ها پیدایش نکردند ({ $motivo }) و Soulseek تنظیم نشده است: در انتظار Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek تنظیم نشده است: در انتظار Soulseek
+t-efe75466 = Soulseek تنظیم نشده است: در انتظار Soulseek
+
 # pt: cancelado
 # tr: لغو شد
 t-d750dca3 = لغو شد
@@ -3788,9 +3808,17 @@ t-eb592766 = هیچ افزونهٔ فعالی این سایت را پوشش نم
 # tr: هیچ افزونه‌ای این موسیقی را ندارد
 t-a6508216 = هیچ افزونه‌ای این موسیقی را ندارد
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: هیچ آهنگی از آلبوم از طریق افزونه‌ها نیامد
+t-6056b1a3 = هیچ آهنگی از آلبوم از طریق افزونه‌ها نیامد
+
 # pt: não consegui saber que música é a deste link
 # tr: معلوم نشد این پیوند کدام موسیقی است
 t-cf1687e1 = معلوم نشد این پیوند کدام موسیقی است
+
+# pt: não veio nenhuma música
+# tr: هیچ موسیقی‌ای نیامد
+t-165c8cf7 = هیچ موسیقی‌ای نیامد
 
 # pt: isto não é um pacote de plugin
 # tr: این بستهٔ افزونه نیست
@@ -10504,6 +10532,10 @@ t-ce573740 = جستجو: { $c }
 # pt: Colar link
 # tr: چسباندن پیوند
 t-2d39964a = چسباندن پیوند
+
+# pt: Configurar o Soulseek
+# tr: تنظیم Soulseek
+t-cb251889 = تنظیم Soulseek
 
 # pt: Conversão: {a0}
 # tr: تبدیل: {a0}

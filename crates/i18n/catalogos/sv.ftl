@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc-fil
 # tr: filens taggar
 t-df019b42 = filens taggar
 
+# pt: Esperando o Soulseek
+# tr: Väntar på Soulseek
+t-82952cc2 = Väntar på Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Plugin-tilläggen hittade inte den, och Soulseek är inte konfigurerat. Konfigurera kontot så fortsätter begäran av sig själv.
+t-7bf202fe = Plugin-tilläggen hittade inte den, och Soulseek är inte konfigurerat. Konfigurera kontot så fortsätter begäran av sig själv.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek är inte konfigurerat. Konfigurera kontot så fortsätter begäran av sig själv.
+t-cfcdc45d = Soulseek är inte konfigurerat. Konfigurera kontot så fortsätter begäran av sig själv.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: plugin-tilläggen hittade inte ({motivo}), och Soulseek är inte konfigurerat: väntar på Soulseek
+t-973b5fbe = plugin-tilläggen hittade inte ({ $motivo }), och Soulseek är inte konfigurerat: väntar på Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek är inte konfigurerat: väntar på Soulseek
+t-efe75466 = Soulseek är inte konfigurerat: väntar på Soulseek
+
 # pt: cancelado
 # tr: avbruten
 t-d750dca3 = avbruten
@@ -3788,9 +3808,17 @@ t-eb592766 = inget aktiverat tillägg hanterar den här webbplatsen
 # tr: inget tillägg har den här musiken
 t-a6508216 = inget tillägg har den här musiken
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: inget spår från albumet kom via plugin-tilläggen
+t-6056b1a3 = inget spår från albumet kom via plugin-tilläggen
+
 # pt: não consegui saber que música é a deste link
 # tr: kunde inte ta reda på vilken musik länken gäller
 t-cf1687e1 = kunde inte ta reda på vilken musik länken gäller
+
+# pt: não veio nenhuma música
+# tr: ingen musik kom
+t-165c8cf7 = ingen musik kom
 
 # pt: isto não é um pacote de plugin
 # tr: det här är inget tilläggspaket
@@ -10504,6 +10532,10 @@ t-ce573740 = Sökning: { $c }
 # pt: Colar link
 # tr: Klistra in länk
 t-2d39964a = Klistra in länk
+
+# pt: Configurar o Soulseek
+# tr: Konfigurera Soulseek
+t-cb251889 = Konfigurera Soulseek
 
 # pt: Conversão: {a0}
 # tr: Konvertering: {a0}

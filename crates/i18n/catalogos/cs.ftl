@@ -3128,6 +3128,26 @@ t-70eb465d = soubor .lrc
 # tr: štítky souboru
 t-df019b42 = štítky souboru
 
+# pt: Esperando o Soulseek
+# tr: Čekání na Soulseek
+t-82952cc2 = Čekání na Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Pluginy to nenašly a Soulseek není nastavený. Nastav účet a požadavek pokračuje sám.
+t-7bf202fe = Pluginy to nenašly a Soulseek není nastavený. Nastav účet a požadavek pokračuje sám.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek není nastavený. Nastav účet a požadavek pokračuje sám.
+t-cfcdc45d = Soulseek není nastavený. Nastav účet a požadavek pokračuje sám.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: pluginy to nenašly ({motivo}) a Soulseek není nastavený: čekání na Soulseek
+t-973b5fbe = pluginy to nenašly ({ $motivo }) a Soulseek není nastavený: čekání na Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek není nastavený: čekání na Soulseek
+t-efe75466 = Soulseek není nastavený: čekání na Soulseek
+
 # pt: cancelado
 # tr: zrušeno
 t-d750dca3 = zrušeno
@@ -3788,9 +3808,17 @@ t-eb592766 = žádný zapnutý plugin tento web nezpracuje
 # tr: žádný plugin tuto hudbu nemá
 t-a6508216 = žádný plugin tuto hudbu nemá
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: žádná skladba z alba nepřišla přes pluginy
+t-6056b1a3 = žádná skladba z alba nepřišla přes pluginy
+
 # pt: não consegui saber que música é a deste link
 # tr: nepodařilo se zjistit, o jakou hudbu v odkazu jde
 t-cf1687e1 = nepodařilo se zjistit, o jakou hudbu v odkazu jde
+
+# pt: não veio nenhuma música
+# tr: nepřišla žádná hudba
+t-165c8cf7 = nepřišla žádná hudba
 
 # pt: isto não é um pacote de plugin
 # tr: tohle není balíček pluginu
@@ -10504,6 +10532,10 @@ t-ce573740 = Hledání: { $c }
 # pt: Colar link
 # tr: Vložit odkaz
 t-2d39964a = Vložit odkaz
+
+# pt: Configurar o Soulseek
+# tr: Nastavit Soulseek
+t-cb251889 = Nastavit Soulseek
 
 # pt: Conversão: {a0}
 # tr: Převod: {a0}

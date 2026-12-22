@@ -151,6 +151,10 @@ impl RedeMotor {
 }
 
 impl Rede for RedeMotor {
+    fn configurada(&self) -> bool {
+        self.0.soulseek_configurado()
+    }
+
     fn buscar(&self, termo: &str) -> Result<u32, String> {
         if !self.conectado() {
             return Err("Soulseek desconectado".into());

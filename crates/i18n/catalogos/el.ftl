@@ -3128,6 +3128,26 @@ t-70eb465d = αρχείο .lrc
 # tr: ετικέτες αρχείου
 t-df019b42 = ετικέτες αρχείου
 
+# pt: Esperando o Soulseek
+# tr: Αναμονή για το Soulseek
+t-82952cc2 = Αναμονή για το Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Τα πρόσθετα δεν το βρήκαν και το Soulseek δεν έχει ρυθμιστεί. Ρύθμισε τον λογαριασμό και το αίτημα συνεχίζει μόνο του.
+t-7bf202fe = Τα πρόσθετα δεν το βρήκαν και το Soulseek δεν έχει ρυθμιστεί. Ρύθμισε τον λογαριασμό και το αίτημα συνεχίζει μόνο του.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Το Soulseek δεν έχει ρυθμιστεί. Ρύθμισε τον λογαριασμό και το αίτημα συνεχίζει μόνο του.
+t-cfcdc45d = Το Soulseek δεν έχει ρυθμιστεί. Ρύθμισε τον λογαριασμό και το αίτημα συνεχίζει μόνο του.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: τα πρόσθετα δεν το βρήκαν ({motivo}) και το Soulseek δεν έχει ρυθμιστεί: αναμονή για το Soulseek
+t-973b5fbe = τα πρόσθετα δεν το βρήκαν ({ $motivo }) και το Soulseek δεν έχει ρυθμιστεί: αναμονή για το Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: το Soulseek δεν έχει ρυθμιστεί: αναμονή για το Soulseek
+t-efe75466 = το Soulseek δεν έχει ρυθμιστεί: αναμονή για το Soulseek
+
 # pt: cancelado
 # tr: ακυρώθηκε
 t-d750dca3 = ακυρώθηκε
@@ -3788,9 +3808,17 @@ t-eb592766 = κανένα ενεργό πρόσθετο δεν χειρίζετ�
 # tr: κανένα πρόσθετο δεν έχει αυτή τη μουσική
 t-a6508216 = κανένα πρόσθετο δεν έχει αυτή τη μουσική
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: κανένα κομμάτι του άλμπουμ δεν ήρθε από τα πρόσθετα
+t-6056b1a3 = κανένα κομμάτι του άλμπουμ δεν ήρθε από τα πρόσθετα
+
 # pt: não consegui saber que música é a deste link
 # tr: δεν βρέθηκε ποια μουσική είναι σε αυτόν τον σύνδεσμο
 t-cf1687e1 = δεν βρέθηκε ποια μουσική είναι σε αυτόν τον σύνδεσμο
+
+# pt: não veio nenhuma música
+# tr: δεν ήρθε καμία μουσική
+t-165c8cf7 = δεν ήρθε καμία μουσική
 
 # pt: isto não é um pacote de plugin
 # tr: αυτό δεν είναι πακέτο προσθέτου
@@ -10504,6 +10532,10 @@ t-ce573740 = Αναζήτηση: { $c }
 # pt: Colar link
 # tr: Επικόλληση συνδέσμου
 t-2d39964a = Επικόλληση συνδέσμου
+
+# pt: Configurar o Soulseek
+# tr: Ρύθμιση του Soulseek
+t-cb251889 = Ρύθμιση του Soulseek
 
 # pt: Conversão: {a0}
 # tr: Μετατροπή: {a0}

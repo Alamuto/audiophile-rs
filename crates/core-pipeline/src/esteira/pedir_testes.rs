@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 
 use super::*;
 use crate::busca::{ArquivoFonte, Rede, Resposta, Situacao, Transf};
-use crate::esteira::{Ajustes, Andamento, BuscarLetra, Direta, Encomenda};
+use crate::esteira::{Ajustes, Andamento, BuscarLetra, Direta, Encomenda, Faltou, espera_soulseek};
 use crate::pedidos::Pedidos;
 use crate::testes_comuns::{Tmp, flac, gravar_flac};
 
@@ -62,6 +62,8 @@ struct Mundo {
     cancelados: Vec<(String, Vec<String>)>,
     falham: HashSet<String>,
     fora: bool,
+    /// a conta do Soulseek não está configurada (desligada ou sem usuário)
+    sem_conta: bool,
 }
 
 #[derive(Clone, Default)]
@@ -101,6 +103,9 @@ impl Falsa {
 }
 
 impl Rede for Falsa {
+    fn configurada(&self) -> bool {
+        !self.m().sem_conta
+    }
     fn buscar(&self, termo: &str) -> Result<u32, String> {
         let mut m = self.m();
         if m.fora {
@@ -1062,4 +1067,245 @@ fn trocar_a_fonte_larga_o_plugin_e_cancelar_o_encerra() {
     let q = a.pedir("outra coisa", false);
     a.e.cancelar(&q.id).unwrap();
     assert!(plugin.0.lock().unwrap().1.is_none());
+}
+
+fn avisos_de(a: &mut Amb) -> Arc<Mutex<Vec<(String, String)>>> {
+    let avisos = Arc::new(Mutex::new(Vec::new()));
+    let av = avisos.clone();
+    a.e.ao_avisar(Box::new(move |t, x, _| {
+        av.lock().unwrap().push((t.to_owned(), x.to_owned()))
+    }));
+    avisos
+}
+
+#[test]
+fn sem_conta_o_pedido_espera_o_soulseek_avisa_uma_vez_e_retoma_sozinho() {
+    let mut a = Amb::new("sem-conta", vec![r("a")]);
+    a.rede.m().sem_conta = true;
+    let avisos = avisos_de(&mut a);
+    let p =
+        a.e.pedir(&PedidoDeBusca {
+            consulta: "tower of power t.o.p",
+            auto: true,
+            origem: "app",
+            ..Default::default()
+        })
+        .unwrap();
+    assert_eq!(p.estado, Estado::Buscando);
+    assert!(espera_soulseek(&p), "{:?}", p.laudo);
+    for _ in 0..5 {
+        a.passar(TENTAR_VEZ_S + 1.0);
+        a.e.tique();
+    }
+    assert!(a.rede.m().buscas.is_empty(), "nenhuma busca sai sem conta");
+    let av = avisos.lock().unwrap().clone();
+    assert_eq!(av.len(), 1, "um aviso só: {av:?}");
+    assert!(av[0].1.contains("Soulseek não está configurado"), "{av:?}");
+    let m = a.motivos(&p.id);
+    assert_eq!(
+        m.iter().filter(|m| m.contains("esperando o Soulseek")).count(),
+        1,
+        "{m:?}"
+    );
+    assert!(!m.iter().any(|m| m.contains("buscando no Soulseek")), "{m:?}");
+    // a pessoa liga a conta: o relógio retoma, sem clique nenhum
+    a.rede.m().sem_conta = false;
+    a.passar(TENTAR_VEZ_S + 1.0);
+    a.e.tique();
+    assert_eq!(a.rede.m().buscas, ["tower of power t.o.p"]);
+    assert!(!espera_soulseek(&a.p(&p.id)));
+    a.fim_da_busca();
+    assert_eq!(
+        a.p(&p.id).estado,
+        Estado::Escolhendo,
+        "a busca rodou e trouxe candidatos"
+    );
+}
+
+#[test]
+fn plugin_que_nao_traz_sem_conta_diz_os_dois_motivos_e_nao_vai_para_o_soulseek() {
+    let (mut a, plugin) = com_plugin("direta-sem-conta");
+    a.rede.m().sem_conta = true;
+    let avisos = avisos_de(&mut a);
+    let p =
+        a.e.pedir(&PedidoDeBusca {
+            consulta: "https://open.spotify.com/album/x",
+            auto: true,
+            origem: "app",
+            tipo: crate::busca::Tipo::Album,
+            ..Default::default()
+        })
+        .unwrap();
+    plugin.diz(Andamento::Identificou {
+        consulta: "keane hopes and fears".into(),
+        incerto: false,
+    });
+    a.e.tique();
+    plugin.diz(Andamento::Nada("o site não oferece o arquivo para baixar".into()));
+    a.e.tique();
+    let q = a.p(&p.id);
+    assert_eq!(q.estado, Estado::Buscando);
+    assert!(espera_soulseek(&q));
+    assert_eq!(q.laudo["espera_soulseek"]["plugins"], true);
+    let m = a.motivos(&p.id);
+    let ultimo = m.last().unwrap();
+    assert!(
+        ultimo.contains("não deu pelos plugins")
+            && ultimo.contains("o site não oferece")
+            && ultimo.contains("esperando o Soulseek"),
+        "{m:?}"
+    );
+    assert!(
+        !m.iter()
+            .any(|m| m.contains("vai para o Soulseek") || m.contains("buscando no Soulseek")),
+        "{m:?}"
+    );
+    assert!(avisos.lock().unwrap()[0].1.contains("Não deu pelos plugins"));
+    assert!(a.rede.m().buscas.is_empty());
+    // com a conta, segue como pedido de álbum normal pelas palavras do link
+    a.rede.m().sem_conta = false;
+    a.passar(TENTAR_VEZ_S + 1.0);
+    a.e.tique();
+    assert_eq!(a.rede.m().buscas, ["keane hopes and fears"]);
+    assert_eq!(
+        plugin.0.lock().unwrap().0.len(),
+        1,
+        "os plugins não são tentados de novo"
+    );
+}
+
+#[test]
+fn wishlist_sem_conta_espera_quieta() {
+    let mut a = Amb::new("wish-sem-conta", vec![]);
+    let p = a.pedir_com(PedidoDeBusca {
+        consulta: "tower of power t.o.p",
+        wishlist: true,
+        origem: "celular",
+        ..Default::default()
+    });
+    assert_eq!(p.estado, Estado::NaWishlist);
+    a.rede.m().sem_conta = true;
+    a.passar(7.0 * 3600.0);
+    a.e.conferir_wishlist().unwrap();
+    let q = a.p(&p.id);
+    assert_eq!(q.estado, Estado::NaWishlist, "não sai da wishlist sem conta");
+    assert!(q.laudo.get("wishlist_tentativas").is_none(), "nenhuma tentativa gasta");
+    assert_eq!(a.rede.m().buscas.len(), 1);
+    a.rede.m().sem_conta = false;
+    a.e.conferir_wishlist().unwrap();
+    assert_eq!(a.rede.m().buscas.len(), 2);
+}
+
+#[test]
+fn pedido_do_celular_sem_conta_tambem_espera() {
+    let mut a = Amb::new("celular-sem-conta", vec![r("a")]);
+    a.rede.m().sem_conta = true;
+    let p =
+        a.e.pedir(&PedidoDeBusca {
+            consulta: "tower of power t.o.p",
+            origem: "celular",
+            ..Default::default()
+        })
+        .unwrap();
+    assert!(espera_soulseek(&p));
+    assert!(a.motivos(&p.id).iter().any(|m| m.contains("esperando o Soulseek")));
+    assert!(a.rede.m().buscas.is_empty());
+}
+
+#[test]
+fn album_que_veio_em_parte_entra_e_o_resto_vira_completar() {
+    let (mut a, plugin) = com_plugin("direta-parte");
+    let p =
+        a.e.pedir(&PedidoDeBusca {
+            consulta: "https://open.spotify.com/album/x",
+            auto: true,
+            origem: "app",
+            tipo: crate::busca::Tipo::Album,
+            ..Default::default()
+        })
+        .unwrap();
+    plugin.diz(Andamento::Identificou {
+        consulta: "tower of power t.o.p".into(),
+        incerto: false,
+    });
+    a.e.tique();
+    let pasta = a.e.ajustes.recebidos.clone().unwrap().join("Tower Of Power - T.O.P");
+    for i in 1..=2 {
+        gravar_flac(
+            &pasta.join(format!("0{i} - Faixa {i}.flac")),
+            &vec![0; 4410],
+            &[
+                ("TITLE", &format!("Faixa {i}")),
+                ("ARTIST", "Tower Of Power"),
+                ("ALBUM", "T.O.P"),
+                ("TRACKNUMBER", &i.to_string()),
+            ],
+        );
+    }
+    plugin.diz(Andamento::ChegouParte {
+        fonte: "Rede".into(),
+        pasta,
+        faltam: vec![Faltou {
+            titulo: "Faixa 3".into(),
+            numero: 3,
+        }],
+    });
+    a.e.tique();
+    let q = a.p(&p.id);
+    assert!(
+        q.pasta_album.as_ref().is_some_and(|x| x.is_dir()),
+        "{:?}",
+        a.linha(&p.id)
+    );
+    assert!(q.laudo.get("faltam_depois").is_none(), "anotado uma vez só");
+    let filhos: Vec<Pedido> =
+        a.e.pedidos
+            .listar(&[Estado::Buscando], 50)
+            .unwrap()
+            .into_iter()
+            .filter(|x| x.id != p.id)
+            .collect();
+    assert_eq!(filhos.len(), 1, "um pedido para as que faltam");
+    let c = &filhos[0];
+    assert!(
+        c.titulo.starts_with("Completar:") && c.titulo.contains("Faixa 3"),
+        "{}",
+        c.titulo
+    );
+    assert_eq!(c.laudo["faltam"][0]["numero"], "3");
+    assert_eq!(c.consulta.as_deref(), Some("tower of power t.o.p"));
+    let album = c.laudo["no_album"].as_str().unwrap();
+    assert!(a.e.ajustes.colecao.join(album).is_dir(), "{album}");
+    // o completar vai ao Soulseek (os plugins já não trouxeram)
+    assert_eq!(a.rede.m().buscas, ["tower of power t.o.p"]);
+}
+
+#[test]
+fn playlist_vira_um_pedido_por_faixa_e_o_dela_conclui() {
+    let (mut a, plugin) = com_plugin("direta-playlist");
+    let p =
+        a.e.pedir(&PedidoDeBusca {
+            consulta: "https://open.spotify.com/playlist/x",
+            auto: true,
+            origem: "celular",
+            tipo: crate::busca::Tipo::Album,
+            ..Default::default()
+        })
+        .unwrap();
+    plugin.diz(Andamento::Lista(vec![
+        "https://open.spotify.com/track/1".into(),
+        "https://open.spotify.com/track/2".into(),
+    ]));
+    a.e.tique();
+    assert_eq!(a.p(&p.id).estado, Estado::Concluido);
+    let todos = a.e.pedidos.listar(&[Estado::Buscando], 50).unwrap();
+    let mut filhos: Vec<&Pedido> = todos.iter().filter(|x| x.laudo["de_lista"] == p.id.as_str()).collect();
+    filhos.sort_by_key(|x| x.consulta.clone());
+    assert_eq!(filhos.len(), 2);
+    assert_eq!(filhos[0].consulta.as_deref(), Some("https://open.spotify.com/track/1"));
+    assert_eq!(filhos[0].origem, "celular");
+    assert_eq!(filhos[0].laudo["busca"]["tipo"], "faixa");
+    // cada faixa vai aos plugins pelo link dela
+    let encomendas = plugin.0.lock().unwrap().0.clone();
+    assert!(encomendas.iter().any(|e| e.consulta.ends_with("/track/2") && e.faixa));
 }

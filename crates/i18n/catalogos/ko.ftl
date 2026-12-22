@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc 파일
 # tr: 파일 태그
 t-df019b42 = 파일 태그
 
+# pt: Esperando o Soulseek
+# tr: Soulseek 대기 중
+t-82952cc2 = Soulseek 대기 중
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: 플러그인에서 찾지 못했고 Soulseek이 설정되지 않았습니다. 계정을 설정하면 요청이 자동으로 계속됩니다.
+t-7bf202fe = 플러그인에서 찾지 못했고 Soulseek이 설정되지 않았습니다. 계정을 설정하면 요청이 자동으로 계속됩니다.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek이 설정되지 않았습니다. 계정을 설정하면 요청이 자동으로 계속됩니다.
+t-cfcdc45d = Soulseek이 설정되지 않았습니다. 계정을 설정하면 요청이 자동으로 계속됩니다.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: 플러그인에서 찾지 못했고 ({motivo}), Soulseek이 설정되지 않았습니다: Soulseek 대기 중
+t-973b5fbe = 플러그인에서 찾지 못했고 ({ $motivo }), Soulseek이 설정되지 않았습니다: Soulseek 대기 중
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek이 설정되지 않았습니다: Soulseek 대기 중
+t-efe75466 = Soulseek이 설정되지 않았습니다: Soulseek 대기 중
+
 # pt: cancelado
 # tr: 취소됨
 t-d750dca3 = 취소됨
@@ -3788,9 +3808,17 @@ t-eb592766 = 켜진 플러그인 중 이 사이트를 처리하는 것이 없어
 # tr: 이 음악이 있는 플러그인이 없습니다
 t-a6508216 = 이 음악이 있는 플러그인이 없습니다
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: 앨범의 곡이 플러그인으로 하나도 오지 않았습니다
+t-6056b1a3 = 앨범의 곡이 플러그인으로 하나도 오지 않았습니다
+
 # pt: não consegui saber que música é a deste link
 # tr: 이 링크가 어떤 음악인지 알 수 없습니다
 t-cf1687e1 = 이 링크가 어떤 음악인지 알 수 없습니다
+
+# pt: não veio nenhuma música
+# tr: 음악이 하나도 오지 않았습니다
+t-165c8cf7 = 음악이 하나도 오지 않았습니다
 
 # pt: isto não é um pacote de plugin
 # tr: 플러그인 패키지가 아닙니다
@@ -10504,6 +10532,10 @@ t-ce573740 = 검색: { $c }
 # pt: Colar link
 # tr: 링크 붙여넣기
 t-2d39964a = 링크 붙여넣기
+
+# pt: Configurar o Soulseek
+# tr: Soulseek 설정
+t-cb251889 = Soulseek 설정
 
 # pt: Conversão: {a0}
 # tr: 변환: {a0}

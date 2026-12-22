@@ -252,6 +252,186 @@ pub fn identificar(link: &str) -> Res<Option<DoLink>> {
     }
 }
 
+/// Uma faixa de um álbum ou de uma playlist.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct FaixaDoLink {
+    pub artista: String,
+    pub titulo: String,
+    /// posição na lista, a partir de 1
+    pub numero: u32,
+    /// o link da faixa, quando o site dá um (um plugin de links só aceita faixa por faixa)
+    pub link: Option<String>,
+}
+
+impl FaixaDoLink {
+    /// O que pedir: o link da faixa, se houver; senão, as palavras.
+    pub fn consulta(&self) -> String {
+        self.link
+            .clone()
+            .unwrap_or_else(|| format!("{} {}", self.artista, self.titulo).trim().to_owned())
+    }
+}
+
+/// O que há num link de álbum ou de playlist.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct ListaDoLink {
+    /// vazio numa playlist (quem a fez não é o artista)
+    pub artista: String,
+    pub titulo: String,
+    pub playlist: bool,
+    pub faixas: Vec<FaixaDoLink>,
+}
+
+impl ListaDoLink {
+    pub fn consulta(&self) -> String {
+        format!("{} {}", self.artista, self.titulo).trim().to_owned()
+    }
+}
+
+/// Teto de faixas de uma lista (uma playlist enorme não vira mil pedidos de uma vez).
+pub const MAX_FAIXAS_LISTA: usize = 100;
+
+/// A página que o Spotify publica para quem incorpora um álbum ou uma playlist (a mesma que um blog mostra): o
+/// nome, o artista e as faixas com o link de cada uma, num JSON dentro do HTML. Nenhuma chave, nenhuma conta.
+pub fn do_embed_spotify(html: &str) -> Option<ListaDoLink> {
+    let marca = "<script id=\"__NEXT_DATA__\" type=\"application/json\">";
+    let ini = html.find(marca)? + marca.len();
+    let fim = ini + html[ini..].find("</script>")?;
+    let v: Value = serde_json::from_str(&html[ini..fim]).ok()?;
+    let e = v.pointer("/props/pageProps/state/data/entity")?;
+    let playlist = s(e, "type") == "playlist";
+    let titulo = [s(e, "name"), s(e, "title")].into_iter().find(|t| !t.is_empty())?;
+    let artista = if playlist { String::new() } else { s(e, "subtitle") };
+    let faixas: Vec<FaixaDoLink> = e["trackList"]
+        .as_array()?
+        .iter()
+        .filter(|t| t.get("entityType").and_then(Value::as_str).is_none_or(|x| x == "track"))
+        .filter_map(|t| {
+            let titulo = s(t, "title");
+            let id = s(t, "uri").strip_prefix("spotify:track:")?.to_owned();
+            (!titulo.is_empty()).then(|| FaixaDoLink {
+                artista: s(t, "subtitle"),
+                titulo,
+                numero: 0,
+                link: Some(format!("https://open.spotify.com/track/{id}")),
+            })
+        })
+        .take(MAX_FAIXAS_LISTA)
+        .enumerate()
+        .map(|(i, f)| FaixaDoLink {
+            numero: i as u32 + 1,
+            ..f
+        })
+        .collect();
+    (!faixas.is_empty()).then_some(ListaDoLink {
+        artista,
+        titulo,
+        playlist,
+        faixas,
+    })
+}
+
+/// As faixas de um álbum pela consulta pública do iTunes (`entity=song`).
+fn do_itunes_lista(v: &Value) -> Option<ListaDoLink> {
+    let r = v["results"].as_array()?;
+    let album = r.iter().find(|x| s(x, "wrapperType") == "collection")?;
+    let mut faixas: Vec<FaixaDoLink> = r
+        .iter()
+        .filter(|x| s(x, "wrapperType") == "track" && !s(x, "trackName").is_empty())
+        .map(|x| FaixaDoLink {
+            artista: s(x, "artistName"),
+            titulo: s(x, "trackName"),
+            numero: x["trackNumber"].as_u64().unwrap_or(0) as u32,
+            link: Some(s(x, "trackViewUrl")).filter(|l| l.starts_with("https://")),
+        })
+        .take(MAX_FAIXAS_LISTA)
+        .collect();
+    faixas.sort_by_key(|f| f.numero);
+    (!faixas.is_empty()).then(|| ListaDoLink {
+        artista: s(album, "artistName"),
+        titulo: s(album, "collectionName"),
+        playlist: false,
+        faixas,
+    })
+}
+
+/// As faixas de um lançamento do MusicBrainz (`inc=recordings+artist-credits`), na ordem dos discos.
+pub fn do_lancamento_mb(v: &Value) -> Option<ListaDoLink> {
+    let artista = musicbrainz::creditos(v);
+    let mut faixas = Vec::new();
+    for m in v["media"].as_array().into_iter().flatten() {
+        for t in m["tracks"].as_array().into_iter().flatten() {
+            let titulo = s(t, "title");
+            if titulo.is_empty() || faixas.len() >= MAX_FAIXAS_LISTA {
+                continue;
+            }
+            let quem = musicbrainz::creditos(t);
+            faixas.push(FaixaDoLink {
+                artista: if quem.is_empty() { artista.clone() } else { quem },
+                titulo,
+                numero: faixas.len() as u32 + 1,
+                link: None,
+            });
+        }
+    }
+    (!faixas.is_empty()).then(|| ListaDoLink {
+        artista,
+        titulo: s(v, "title"),
+        playlist: false,
+        faixas,
+    })
+}
+
+/// As faixas de um link de álbum ou de playlist. `Ok(None)`: é de uma faixa só, ou ninguém soube dizer; aí vale
+/// o pedido de álbum pelas palavras, como sempre.
+pub fn faixas(link: &str) -> Res<Option<ListaDoLink>> {
+    let link = limpar(link);
+    if e_de_faixa(&link) {
+        return Ok(None);
+    }
+    let Some((site, p, _)) = partes(&link) else {
+        return Ok(None);
+    };
+    match (site.as_str(), p.as_slice()) {
+        ("open.spotify.com", [tipo @ ("album" | "playlist"), id, ..])
+            if id.bytes().all(|b| b.is_ascii_alphanumeric()) =>
+        {
+            let r = http::get(&format!("https://open.spotify.com/embed/{tipo}/{id}"), &[], &[])?;
+            if r.ok()
+                && let Some(l) = do_embed_spotify(&r.texto())
+            {
+                return Ok(Some(l));
+            }
+        }
+        ("music.apple.com", [.., "album", _, id]) if id.bytes().all(|b| b.is_ascii_digit()) => {
+            RITMO.esperar();
+            let v = http::get(
+                "https://itunes.apple.com/lookup",
+                &[("id", id), ("entity", "song")],
+                &[],
+            )?
+            .json_ok()?;
+            if let Some(l) = do_itunes_lista(&v) {
+                return Ok(Some(l));
+            }
+        }
+        _ => {}
+    }
+    // o MusicBrainz guarda o link de muitos álbuns
+    let Some(v) = musicbrainz::pelo_link(&link)? else {
+        return Ok(None);
+    };
+    for r in v["relations"].as_array().into_iter().flatten() {
+        if let Some(id) = r["release"]["id"].as_str()
+            && let Some(rel) = musicbrainz::lancamento_bruto(id, "recordings+artist-credits")?
+            && let Some(l) = do_lancamento_mb(&rel)
+        {
+            return Ok(Some(l));
+        }
+    }
+    Ok(None)
+}
+
 /// Os links de uma entidade do MusicBrainz (as relações de endereço).
 fn links_de(v: &Value) -> Vec<String> {
     v["relations"]
@@ -370,6 +550,85 @@ mod testes {
         assert_eq!(
             com_consulta("https://r.example/?q={query}", "a & b"),
             "https://r.example/?q=a%20%26%20b"
+        );
+    }
+
+    #[test]
+    fn a_pagina_de_incorporar_vira_a_lista_de_faixas() {
+        // o formato da página (conferido em 2026-12-22), com dados inventados
+        let json = serde_json::json!({"props": {"pageProps": {"state": {"data": {"entity": {
+        "type": "album", "name": "Sol e Chuva", "title": "Sol e Chuva", "subtitle": "Banda Sol",
+        "trackList": [
+            {"uri": "spotify:track:aaa111", "title": "Manhã", "subtitle": "Banda Sol", "entityType": "track"},
+            {"uri": "spotify:track:bbb222", "title": "Noite", "subtitle": "Banda Sol, Convidada", "entityType": "track"},
+            {"uri": "spotify:episode:ccc", "title": "Conversa", "subtitle": "x", "entityType": "episode"},
+            {"uri": "spotify:track:ddd", "title": "", "subtitle": "x"}
+        ]}}}}}});
+        let html = format!("<html><script id=\"__NEXT_DATA__\" type=\"application/json\">{json}</script></html>");
+        let l = do_embed_spotify(&html).unwrap();
+        assert_eq!(
+            (l.artista.as_str(), l.titulo.as_str(), l.playlist),
+            ("Banda Sol", "Sol e Chuva", false)
+        );
+        assert_eq!(l.faixas.len(), 2);
+        assert_eq!(l.faixas[1].numero, 2);
+        assert_eq!(l.faixas[1].consulta(), "https://open.spotify.com/track/bbb222");
+        assert_eq!(l.consulta(), "Banda Sol Sol e Chuva");
+        // numa playlist, o subtítulo é quem a fez, não o artista
+        let pl = html.replace("\"type\":\"album\"", "\"type\":\"playlist\"");
+        let l = do_embed_spotify(&pl).unwrap();
+        assert!(l.playlist && l.artista.is_empty());
+        assert!(do_embed_spotify("<html>sem nada</html>").is_none());
+    }
+
+    #[test]
+    fn o_lancamento_do_musicbrainz_e_o_do_itunes_viram_faixas() {
+        let v = serde_json::json!({"title": "Sol e Chuva", "artist-credit": [{"name": "Banda Sol", "joinphrase": ""}],
+            "media": [{"tracks": [{"title": "Manhã"}, {"title": "Noite", "artist-credit": [{"name": "Outra", "joinphrase": ""}]}]},
+                      {"tracks": [{"title": "Bônus"}]}]});
+        let l = do_lancamento_mb(&v).unwrap();
+        assert_eq!(l.consulta(), "Banda Sol Sol e Chuva");
+        let f: Vec<(&str, &str, u32)> = l
+            .faixas
+            .iter()
+            .map(|f| (f.artista.as_str(), f.titulo.as_str(), f.numero))
+            .collect();
+        assert_eq!(
+            f,
+            [
+                ("Banda Sol", "Manhã", 1),
+                ("Outra", "Noite", 2),
+                ("Banda Sol", "Bônus", 3)
+            ]
+        );
+        assert_eq!(l.faixas[0].consulta(), "Banda Sol Manhã");
+        let v = serde_json::json!({"results": [
+            {"wrapperType": "collection", "artistName": "Banda Sol", "collectionName": "Sol e Chuva"},
+            {"wrapperType": "track", "artistName": "Banda Sol", "trackName": "Noite", "trackNumber": 2, "trackViewUrl": "https://music.apple.com/br/album/x/1?i=2"},
+            {"wrapperType": "track", "artistName": "Banda Sol", "trackName": "Manhã", "trackNumber": 1, "trackViewUrl": "https://music.apple.com/br/album/x/1?i=1"}
+        ]});
+        let l = do_itunes_lista(&v).unwrap();
+        assert_eq!(l.faixas[0].titulo, "Manhã");
+        assert!(l.faixas[0].consulta().ends_with("?i=1"));
+    }
+
+    /// Na rede de verdade (fora da CI): `cargo test -p core-meta faixas_na_rede -- --ignored`.
+    #[test]
+    #[ignore]
+    fn faixas_na_rede() {
+        let l = faixas("https://open.spotify.com/intl-pt/album/0MlTOiC5ZYKFGeZ8h3D4rd?si=x")
+            .unwrap()
+            .unwrap();
+        assert!(!l.playlist && !l.artista.is_empty() && l.faixas.len() >= 10, "{l:?}");
+        assert!(
+            l.faixas
+                .iter()
+                .all(|f| f.link.as_deref().is_some_and(|x| x.contains("/track/")))
+        );
+        assert!(
+            faixas("https://open.spotify.com/track/1SKPmfSYaPsETbRHaiA18G")
+                .unwrap()
+                .is_none()
         );
     }
 }

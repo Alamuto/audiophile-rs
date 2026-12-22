@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrcファイル
 # tr: ファイルのタグ
 t-df019b42 = ファイルのタグ
 
+# pt: Esperando o Soulseek
+# tr: Soulseekを待機中
+t-82952cc2 = Soulseekを待機中
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: プラグインでは見つからず、Soulseekが設定されていません。アカウントを設定すると、リクエストは自動的に続行します。
+t-7bf202fe = プラグインでは見つからず、Soulseekが設定されていません。アカウントを設定すると、リクエストは自動的に続行します。
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseekが設定されていません。アカウントを設定すると、リクエストは自動的に続行します。
+t-cfcdc45d = Soulseekが設定されていません。アカウントを設定すると、リクエストは自動的に続行します。
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: プラグインでは見つからず（{motivo}）、Soulseekが設定されていません：Soulseekを待機中
+t-973b5fbe = プラグインでは見つからず（{ $motivo }）、Soulseekが設定されていません：Soulseekを待機中
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseekが設定されていません：Soulseekを待機中
+t-efe75466 = Soulseekが設定されていません：Soulseekを待機中
+
 # pt: cancelado
 # tr: キャンセルしました
 t-d750dca3 = キャンセルしました
@@ -3788,9 +3808,17 @@ t-eb592766 = 有効なプラグインのどれもこのサイトに対応して�
 # tr: この曲を持つプラグインがありません
 t-a6508216 = この曲を持つプラグインがありません
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: アルバムの曲がプラグインから1曲も届きませんでした
+t-6056b1a3 = アルバムの曲がプラグインから1曲も届きませんでした
+
 # pt: não consegui saber que música é a deste link
 # tr: このリンクの曲を特定できませんでした
 t-cf1687e1 = このリンクの曲を特定できませんでした
+
+# pt: não veio nenhuma música
+# tr: 音楽が届きませんでした
+t-165c8cf7 = 音楽が届きませんでした
 
 # pt: isto não é um pacote de plugin
 # tr: プラグインのパッケージではありません
@@ -10504,6 +10532,10 @@ t-ce573740 = 検索: { $c }
 # pt: Colar link
 # tr: リンクを貼り付け
 t-2d39964a = リンクを貼り付け
+
+# pt: Configurar o Soulseek
+# tr: Soulseekを設定
+t-cb251889 = Soulseekを設定
 
 # pt: Conversão: {a0}
 # tr: 変換: {a0}

@@ -3128,6 +3128,26 @@ t-70eb465d = plik .lrc
 # tr: tagi pliku
 t-df019b42 = tagi pliku
 
+# pt: Esperando o Soulseek
+# tr: Oczekiwanie na Soulseek
+t-82952cc2 = Oczekiwanie na Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Wtyczki tego nie znalazły, a Soulseek nie jest skonfigurowany. Skonfiguruj konto, a żądanie będzie kontynuowane samo.
+t-7bf202fe = Wtyczki tego nie znalazły, a Soulseek nie jest skonfigurowany. Skonfiguruj konto, a żądanie będzie kontynuowane samo.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek nie jest skonfigurowany. Skonfiguruj konto, a żądanie będzie kontynuowane samo.
+t-cfcdc45d = Soulseek nie jest skonfigurowany. Skonfiguruj konto, a żądanie będzie kontynuowane samo.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: wtyczki tego nie znalazły ({motivo}), a Soulseek nie jest skonfigurowany: oczekiwanie na Soulseek
+t-973b5fbe = wtyczki tego nie znalazły ({ $motivo }), a Soulseek nie jest skonfigurowany: oczekiwanie na Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek nie jest skonfigurowany: oczekiwanie na Soulseek
+t-efe75466 = Soulseek nie jest skonfigurowany: oczekiwanie na Soulseek
+
 # pt: cancelado
 # tr: anulowano
 t-d750dca3 = anulowano
@@ -3788,9 +3808,17 @@ t-eb592766 = żadna włączona wtyczka nie obsługuje tej strony
 # tr: żadna wtyczka nie ma tej muzyki
 t-a6508216 = żadna wtyczka nie ma tej muzyki
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: żaden utwór z albumu nie przyszedł przez wtyczki
+t-6056b1a3 = żaden utwór z albumu nie przyszedł przez wtyczki
+
 # pt: não consegui saber que música é a deste link
 # tr: nie udało się ustalić, jaka muzyka jest pod tym linkiem
 t-cf1687e1 = nie udało się ustalić, jaka muzyka jest pod tym linkiem
+
+# pt: não veio nenhuma música
+# tr: nie przyszła żadna muzyka
+t-165c8cf7 = nie przyszła żadna muzyka
 
 # pt: isto não é um pacote de plugin
 # tr: to nie jest pakiet wtyczki
@@ -10504,6 +10532,10 @@ t-ce573740 = Wyszukiwanie: { $c }
 # pt: Colar link
 # tr: Wklej link
 t-2d39964a = Wklej link
+
+# pt: Configurar o Soulseek
+# tr: Skonfiguruj Soulseek
+t-cb251889 = Skonfiguruj Soulseek
 
 # pt: Conversão: {a0}
 # tr: Konwersja: {a0}

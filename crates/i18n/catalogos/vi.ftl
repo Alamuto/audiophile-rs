@@ -3128,6 +3128,26 @@ t-70eb465d = tệp .lrc
 # tr: thẻ của tệp
 t-df019b42 = thẻ của tệp
 
+# pt: Esperando o Soulseek
+# tr: Đang chờ Soulseek
+t-82952cc2 = Đang chờ Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Các plugin không tìm thấy, và Soulseek chưa được thiết lập. Thiết lập tài khoản thì yêu cầu sẽ tự tiếp tục.
+t-7bf202fe = Các plugin không tìm thấy, và Soulseek chưa được thiết lập. Thiết lập tài khoản thì yêu cầu sẽ tự tiếp tục.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek chưa được thiết lập. Thiết lập tài khoản thì yêu cầu sẽ tự tiếp tục.
+t-cfcdc45d = Soulseek chưa được thiết lập. Thiết lập tài khoản thì yêu cầu sẽ tự tiếp tục.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: các plugin không tìm thấy ({motivo}), và Soulseek chưa được thiết lập: đang chờ Soulseek
+t-973b5fbe = các plugin không tìm thấy ({ $motivo }), và Soulseek chưa được thiết lập: đang chờ Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek chưa được thiết lập: đang chờ Soulseek
+t-efe75466 = Soulseek chưa được thiết lập: đang chờ Soulseek
+
 # pt: cancelado
 # tr: đã hủy
 t-d750dca3 = đã hủy
@@ -3788,9 +3808,17 @@ t-eb592766 = không có plugin nào đang bật xử lý được trang này
 # tr: không plugin nào có bản nhạc này
 t-a6508216 = không plugin nào có bản nhạc này
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: không có bài nào của album được lấy qua plugin
+t-6056b1a3 = không có bài nào của album được lấy qua plugin
+
 # pt: não consegui saber que música é a deste link
 # tr: không xác định được bản nhạc của liên kết này
 t-cf1687e1 = không xác định được bản nhạc của liên kết này
+
+# pt: não veio nenhuma música
+# tr: không có nhạc nào được lấy về
+t-165c8cf7 = không có nhạc nào được lấy về
 
 # pt: isto não é um pacote de plugin
 # tr: đây không phải gói plugin
@@ -10504,6 +10532,10 @@ t-ce573740 = Tìm kiếm: { $c }
 # pt: Colar link
 # tr: Dán liên kết
 t-2d39964a = Dán liên kết
+
+# pt: Configurar o Soulseek
+# tr: Thiết lập Soulseek
+t-cb251889 = Thiết lập Soulseek
 
 # pt: Conversão: {a0}
 # tr: Chuyển đổi: {a0}

@@ -37,9 +37,29 @@ pub enum Andamento {
     Baixando(String, f32),
     /// (nome da fonte, pasta com o que chegou)
     Chegou(String, PathBuf),
+    /// Um álbum que veio faixa por faixa e não inteiro: (nome da fonte, pasta, as que nenhum plugin trouxe). Ele
+    /// entra na coleção como os outros, e as que faltam viram um pedido "completar o álbum", pelo caminho normal.
+    ChegouParte {
+        fonte: String,
+        pasta: PathBuf,
+        faltam: Vec<Faltou>,
+    },
+    /// Uma playlist: cada faixa vira um pedido dela (o link, ou as palavras), e este se encerra.
+    Lista(Vec<String>),
     /// Não tem, ou falhou: por quê.
     Nada(String),
 }
+
+/// Uma faixa de um álbum que os plugins não trouxeram.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Faltou {
+    pub titulo: String,
+    /// posição no álbum, a partir de 1
+    pub numero: u32,
+}
+
+/// Faixas do álbum que faltam quando ele chegar à coleção (gravadas no laudo pelo `ChegouParte`).
+pub(super) const FALTAM_DEPOIS: &str = "faltam_depois";
 
 pub trait Direta: Send {
     /// Aceita a encomenda. `false`: não há o que tentar (nenhum plugin ligado), e a busca segue como sempre.
@@ -57,6 +77,11 @@ pub fn e_link(consulta: &str) -> bool {
 
 fn tentada(p: &Pedido) -> bool {
     p.laudo.pointer("/direta/tentada").and_then(Value::as_bool) == Some(true)
+}
+
+/// O pedido espera a conta do Soulseek ser configurada (a tela oferece "Configurar o Soulseek").
+pub fn espera_soulseek(p: &Pedido) -> bool {
+    p.estado == Estado::Buscando && p.laudo.get(super::ESPERA_SOULSEEK).is_some()
 }
 
 /// O pedido está vindo pela fonte direta.
@@ -140,6 +165,22 @@ impl Esteira {
                 Some(Andamento::Identificou { consulta, incerto }) => self.identificou(&p, &consulta, incerto)?,
                 Some(Andamento::Baixando(fonte, f)) => self.direta_baixando(&p, &fonte, f)?,
                 Some(Andamento::Chegou(fonte, pasta)) => self.direta_chegou(&p, &fonte, pasta)?,
+                Some(Andamento::ChegouParte { fonte, pasta, faltam }) => {
+                    let lista: Vec<Value> = faltam
+                        .iter()
+                        .map(|f| json!({"titulo": f.titulo, "numero": f.numero.to_string(), "disco": ""}))
+                        .collect();
+                    self.mexer_laudo(&p.id, |m| {
+                        m.insert(FALTAM_DEPOIS.into(), Value::Array(lista));
+                    })?;
+                    let n = faltam.len();
+                    self.log(format!(
+                        "{}: veio faixa por faixa; {n} faltando, para o caminho normal",
+                        p.titulo
+                    ));
+                    self.direta_chegou(&p, &fonte, pasta)?;
+                }
+                Some(Andamento::Lista(consultas)) => self.direta_lista(&p, &consultas)?,
                 Some(Andamento::Nada(motivo)) => {
                     self.largar_direta(&p, &motivo)?;
                 }
@@ -222,6 +263,72 @@ impl Esteira {
         Ok(())
     }
 
+    /// Uma playlist: um pedido por faixa (cada um tenta os plugins pelo link da faixa e segue sozinho), e este se
+    /// encerra contando quantos saíram.
+    fn direta_lista(&mut self, p: &Pedido, consultas: &[String]) -> Res<()> {
+        if let Some(d) = &self.direta {
+            d.cancelar(&p.id);
+        }
+        let mut n = 0;
+        for (i, c) in consultas.iter().enumerate() {
+            let idem = format!("lista:{}:{i}", p.id);
+            let mut extra = Map::new();
+            extra.insert("de_lista".into(), json!(p.id));
+            let r = self.pedir(&super::PedidoDeBusca {
+                consulta: c,
+                tipo: Tipo::Faixa,
+                auto: true,
+                origem: &p.origem,
+                chave_idem: Some(&idem),
+                extra,
+                ..Default::default()
+            });
+            match r {
+                Ok(_) => n += 1,
+                Err(e) => self.log(format!("{}: a faixa {c} não virou pedido ({e})", p.titulo)),
+            }
+        }
+        let nota = format!("playlist: {n} faixa(s), um pedido para cada");
+        self.log(format!("{}: {nota}", p.titulo));
+        self.pedidos.mover(&p.id, Estado::Escolhendo, &nota)?;
+        self.pedidos.mover(&p.id, Estado::Concluido, &nota)?;
+        Ok(())
+    }
+
+    /// O álbum que veio em parte já está na coleção: as faixas que faltam viram um pedido "completar o álbum".
+    pub(super) fn pedir_faltantes(&mut self, id: &str) -> Res<()> {
+        let p = self.exigir(id)?;
+        let Some(lista) = p.laudo.get(FALTAM_DEPOIS).and_then(Value::as_array).cloned() else {
+            return Ok(());
+        };
+        self.mexer_laudo(id, |m| {
+            m.remove(FALTAM_DEPOIS);
+        })?;
+        let Some(album) = p.pasta_album.clone().filter(|a| a.is_dir()) else {
+            return Ok(());
+        };
+        if lista.is_empty() {
+            return Ok(());
+        }
+        let consulta = p.consulta.clone().unwrap_or_else(|| p.titulo.clone());
+        let nome = album
+            .file_name()
+            .map_or_else(|| p.titulo.clone(), |n| n.to_string_lossy().into_owned());
+        let filho = self.pedir_completar(&super::pedir::PedidoCompletar {
+            consulta: &consulta,
+            album_de: &p.titulo,
+            nome: &nome,
+            pasta: &album,
+            faltam: lista,
+            origem: &p.origem,
+        })?;
+        self.log(format!(
+            "{}: as faixas que faltam viraram o pedido {}",
+            p.titulo, filho.titulo
+        ));
+        Ok(())
+    }
+
     /// A fonte direta não serviu: o pedido segue para a busca na rede, com o motivo na linha do tempo.
     fn largar_direta(&mut self, p: &Pedido, motivo: &str) -> Res<Pedido> {
         if let Some(d) = &self.direta {
@@ -237,6 +344,10 @@ impl Esteira {
                 self.pedidos.mover(&p.id, Estado::Buscando, motivo)?;
             }
             return self.pedidos.mover(&p.id, Estado::SemResultado, motivo);
+        }
+        if !self.soulseek_configurado() {
+            // não diz "vai para o Soulseek" sem ter Soulseek: espera a conta, e diz isso
+            return self.esperar_soulseek(p, Some(motivo));
         }
         if p.estado == Estado::Baixando {
             self.pedidos.mover(

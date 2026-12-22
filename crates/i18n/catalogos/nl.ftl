@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc-bestand
 # tr: tags van het bestand
 t-df019b42 = tags van het bestand
 
+# pt: Esperando o Soulseek
+# tr: Wachten op Soulseek
+t-82952cc2 = Wachten op Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: De plugins vonden het niet, en Soulseek is niet ingesteld. Stel het account in en het verzoek gaat vanzelf verder.
+t-7bf202fe = De plugins vonden het niet, en Soulseek is niet ingesteld. Stel het account in en het verzoek gaat vanzelf verder.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek is niet ingesteld. Stel het account in en het verzoek gaat vanzelf verder.
+t-cfcdc45d = Soulseek is niet ingesteld. Stel het account in en het verzoek gaat vanzelf verder.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: de plugins vonden het niet ({motivo}), en Soulseek is niet ingesteld: wachten op Soulseek
+t-973b5fbe = de plugins vonden het niet ({ $motivo }), en Soulseek is niet ingesteld: wachten op Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek is niet ingesteld: wachten op Soulseek
+t-efe75466 = Soulseek is niet ingesteld: wachten op Soulseek
+
 # pt: cancelado
 # tr: geannuleerd
 t-d750dca3 = geannuleerd
@@ -3788,9 +3808,17 @@ t-eb592766 = geen ingeschakelde plug-in verwerkt deze site
 # tr: geen enkele plug-in heeft deze muziek
 t-a6508216 = geen enkele plug-in heeft deze muziek
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: er kwam geen nummer van het album via de plugins
+t-6056b1a3 = er kwam geen nummer van het album via de plugins
+
 # pt: não consegui saber que música é a deste link
 # tr: kon niet achterhalen welke muziek bij deze link hoort
 t-cf1687e1 = kon niet achterhalen welke muziek bij deze link hoort
+
+# pt: não veio nenhuma música
+# tr: er kwam geen muziek
+t-165c8cf7 = er kwam geen muziek
 
 # pt: isto não é um pacote de plugin
 # tr: dit is geen plug-inpakket
@@ -10504,6 +10532,10 @@ t-ce573740 = Zoeken: { $c }
 # pt: Colar link
 # tr: Link plakken
 t-2d39964a = Link plakken
+
+# pt: Configurar o Soulseek
+# tr: Soulseek instellen
+t-cb251889 = Soulseek instellen
 
 # pt: Conversão: {a0}
 # tr: Conversie: {a0}

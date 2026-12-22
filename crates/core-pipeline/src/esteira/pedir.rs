@@ -37,6 +37,8 @@ pub const TENTAR_VEZ_S: f64 = 15.0;
 /// Origens de pedido feitas pela pessoa (no PC ou no celular): a primeira busca sai na hora.
 pub const ORIGENS_DA_PESSOA: [&str; 2] = ["app", "celular"];
 pub const MAX_RESPOSTAS: usize = 300;
+/// Marca no laudo do pedido que espera a conta do Soulseek ser configurada (`{"plugins": bool}`).
+pub const ESPERA_SOULSEEK: &str = "espera_soulseek";
 /// Limites das buscas comuns que a esteira faz pela pessoa (o servidor do Soulseek para de passar
 /// adiante as buscas de quem busca em rajada). As automáticas não passam por aqui: vão pela wishlist
 /// do servidor, uma por intervalo dele ([`crate::busca::Rede::buscar_automatica`]).
@@ -194,6 +196,21 @@ pub struct AlbumDaColecao {
     pub artista: String,
     pub album: String,
     pub faixas: Vec<FaixaDoAlbum>,
+}
+
+/// O que vira um pedido "completar o álbum" (pelo botão da coleção, ou pelo álbum que os plugins trouxeram em parte).
+pub(crate) struct PedidoCompletar<'a> {
+    /// as palavras da busca do álbum
+    pub consulta: &'a str,
+    /// "Artista - Álbum", para o laudo
+    pub album_de: &'a str,
+    /// como o pedido aparece na tela
+    pub nome: &'a str,
+    /// a pasta do álbum na coleção
+    pub pasta: &'a Path,
+    /// `{"titulo", "numero", "disco"}` de cada faixa
+    pub faltam: Vec<Value>,
+    pub origem: &'a str,
 }
 
 /// As faixas que faltam de um pedido "completar o álbum": (título, número).
@@ -584,6 +601,14 @@ impl Esteira {
         if self.tentar_direta(p)? {
             return Ok(());
         }
+        if !self.soulseek_configurado() {
+            return self.esperar_soulseek(p, None).map(drop);
+        }
+        if p.laudo.get(ESPERA_SOULSEEK).is_some() {
+            self.mexer_laudo(&p.id, |m| {
+                m.remove(ESPERA_SOULSEEK);
+            })?;
+        }
         let termo = p.consulta.clone().unwrap_or_else(|| p.titulo.clone());
         let agora = self.agora();
         let pessoa = da_pessoa(p) && !self.buscas.pela_pessoa.contains(&p.id);
@@ -642,6 +667,43 @@ impl Esteira {
             }
         }
         Ok(())
+    }
+
+    /// A conta do Soulseek está pronta para buscar? A mesma pergunta para todo pedido: o da Esteira, o da
+    /// wishlist, o do celular, o do Spotify e o "Baixar" das mais tocadas, todos passam por aqui.
+    pub fn soulseek_configurado(&self) -> bool {
+        self.rede.as_ref().is_some_and(|r| r.configurada())
+    }
+
+    /// Sem Soulseek configurado: o pedido fica "esperando o Soulseek" (em Buscando, com a marca no laudo), a
+    /// pessoa é avisada uma vez, e o relógio retoma sozinho quando a conta for ligada. `plugins`: por que os
+    /// plugins não trouxeram, quando foram tentados.
+    pub(super) fn esperar_soulseek(&mut self, p: &Pedido, plugins: Option<&str>) -> Res<Pedido> {
+        self.buscas.esperando = true;
+        if p.laudo.get(ESPERA_SOULSEEK).is_some() && p.estado == Estado::Buscando {
+            return Ok(p.clone());
+        }
+        let tentou = plugins.is_some();
+        self.mexer_laudo(&p.id, |m| {
+            m.insert(ESPERA_SOULSEEK.into(), json!({ "plugins": tentou }));
+        })?;
+        let texto = match plugins {
+            Some(m) => i18n::trf!(
+                "não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek",
+                motivo = m
+            ),
+            None => i18n::tr!("o Soulseek não está configurado: esperando o Soulseek").to_owned(),
+        };
+        self.log(format!("{}: {texto}", p.titulo));
+        let aviso = if tentou {
+            i18n::tr!(
+                "Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho."
+            )
+        } else {
+            i18n::tr!("O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.")
+        };
+        self.informar(i18n::tr!("Esperando o Soulseek"), &format!("{}: {aviso}", p.titulo));
+        self.pedidos.mover(&p.id, Estado::Buscando, &texto)
     }
 
     /// Passo de Buscando (retomada): busca de novo se não há busca ativa.
@@ -921,6 +983,10 @@ impl Esteira {
 
     /// Relógio: no máximo UMA busca da wishlist por vez (respeita os limites de busca).
     pub fn conferir_wishlist(&mut self) -> Res<()> {
+        // sem conta, a wishlist espera quieta: nenhuma tentativa gasta, nenhum pedido sai dela à toa
+        if !self.soulseek_configurado() {
+            return Ok(());
+        }
         let agora = self.agora();
         let vencido = self
             .pedidos
@@ -1638,52 +1704,24 @@ impl Esteira {
         };
         let tenho: Vec<String> = a.faixas.iter().map(|f| f.titulo.clone()).collect();
         let falta = faltando::faixas_que_faltam(&rel, &tenho);
-        let pasta_rel = self.relativo(&a.pasta);
         let mut criados = Vec::new();
         // retorno R9, item 18: UM pedido, buscando o álbum (não uma busca por faixa); da pasta escolhida
         // vêm só as faixas que faltam, e cada uma entra no álbum com o número dela
         if !falta.is_empty() {
             let consulta = format!("{} {}", a.artista, curto).trim().to_owned();
-            let idem = format!("completar:{pasta_rel}");
-            let lista: Vec<Value> = falta
-                .iter()
-                .take(MAX_FAIXAS_COMPLETAR)
-                .map(|t| json!({"titulo": t.titulo, "numero": t.numero, "disco": t.disco}))
-                .collect();
-            let mut extra = Map::new();
-            extra.insert("no_album".into(), json!(pasta_rel));
-            extra.insert("faltam".into(), Value::Array(lista));
-            extra.insert("completar_album".into(), json!(true));
-            extra.insert("album_de".into(), json!(format!("{} - {}", a.artista, a.album)));
-            let p = self.pedir(&PedidoDeBusca {
+            let album_de = format!("{} - {}", a.artista, a.album);
+            let nome = format!("{} – {}", a.artista, a.album);
+            let p = self.pedir_completar(&PedidoCompletar {
                 consulta: &consulta,
-                tipo: Tipo::Album,
-                auto: true,
+                album_de: &album_de,
+                nome: &nome,
+                pasta: &a.pasta,
+                faltam: falta
+                    .iter()
+                    .map(|t| json!({"titulo": t.titulo, "numero": t.numero, "disco": t.disco}))
+                    .collect(),
                 origem,
-                chave_idem: Some(&idem),
-                extra,
-                ..Default::default()
             })?;
-            // na tela, o pedido diz o que é (não o texto cru da busca)
-            let nomes: Vec<&str> = falta.iter().take(3).map(|t| t.titulo.as_str()).collect();
-            let mais = if falta.len() > 3 {
-                format!(" +{}", falta.len() - 3)
-            } else {
-                String::new()
-            };
-            let titulo = format!(
-                "Completar: {} – {} (falta {}{mais})",
-                a.artista,
-                a.album,
-                nomes.join(", ")
-            );
-            self.pedidos.alterar(
-                &p.id,
-                &Mudar {
-                    titulo: Some(titulo),
-                    ..Default::default()
-                },
-            )?;
             criados.push(p.id);
         }
         Ok(Completar {
@@ -1694,6 +1732,48 @@ impl Esteira {
             faltando: falta,
             pedidos: criados,
         })
+    }
+
+    /// Um pedido "completar o álbum": busca o álbum inteiro, mas da pasta escolhida só vêm as faixas de `faltam`,
+    /// e cada uma entra em `pasta` com o número dela.
+    pub(super) fn pedir_completar(&mut self, c: &PedidoCompletar<'_>) -> Res<Pedido> {
+        let pasta_rel = self.relativo(c.pasta);
+        let idem = format!("completar:{pasta_rel}");
+        let lista: Vec<Value> = c.faltam.iter().take(MAX_FAIXAS_COMPLETAR).cloned().collect();
+        let nomes: Vec<&str> = lista
+            .iter()
+            .take(3)
+            .filter_map(|t| t.get("titulo").and_then(Value::as_str))
+            .collect();
+        let mais = if lista.len() > 3 {
+            format!(" +{}", lista.len() - 3)
+        } else {
+            String::new()
+        };
+        // na tela, o pedido diz o que é (não o texto cru da busca)
+        let titulo = format!("Completar: {} (falta {}{mais})", c.nome, nomes.join(", "));
+        let mut extra = Map::new();
+        extra.insert("no_album".into(), json!(pasta_rel));
+        extra.insert("faltam".into(), Value::Array(lista));
+        extra.insert("completar_album".into(), json!(true));
+        extra.insert("album_de".into(), json!(c.album_de));
+        let p = self.pedir(&PedidoDeBusca {
+            consulta: c.consulta,
+            tipo: Tipo::Album,
+            auto: true,
+            origem: c.origem,
+            chave_idem: Some(&idem),
+            extra,
+            ..Default::default()
+        })?;
+        self.pedidos.alterar(
+            &p.id,
+            &Mudar {
+                titulo: Some(titulo),
+                ..Default::default()
+            },
+        )?;
+        self.exigir(&p.id)
     }
 
     /// Completar álbum: as faixas baixadas entram na pasta do álbum, com o número na frente. `None`: a pasta

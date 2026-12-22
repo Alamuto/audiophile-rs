@@ -3125,6 +3125,26 @@ t-70eb465d = {""}.lrc file
 # tr: file tags
 t-df019b42 = file tags
 
+# pt: Esperando o Soulseek
+# tr: Waiting for Soulseek
+t-82952cc2 = Waiting for Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: The plugins couldn't get it, and Soulseek isn't set up. Set up the account and the request will continue on its own.
+t-7bf202fe = The plugins couldn't get it, and Soulseek isn't set up. Set up the account and the request will continue on its own.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek isn't set up. Set up the account and the request will continue on its own.
+t-cfcdc45d = Soulseek isn't set up. Set up the account and the request will continue on its own.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: the plugins couldn't get it ({motivo}), and Soulseek isn't set up: waiting for Soulseek
+t-973b5fbe = the plugins couldn't get it ({ $motivo }), and Soulseek isn't set up: waiting for Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek isn't set up: waiting for Soulseek
+t-efe75466 = Soulseek isn't set up: waiting for Soulseek
+
 # pt: cancelado
 # tr: canceled
 t-d750dca3 = canceled
@@ -3785,9 +3805,17 @@ t-eb592766 = no plugin that is on handles this site
 # tr: no plugin has this music
 t-a6508216 = no plugin has this music
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: no track from the album came through the plugins
+t-6056b1a3 = no track from the album came through the plugins
+
 # pt: não consegui saber que música é a deste link
 # tr: couldn't work out which song this link is
 t-cf1687e1 = couldn't work out which song this link is
+
+# pt: não veio nenhuma música
+# tr: no music arrived
+t-165c8cf7 = no music arrived
 
 # pt: isto não é um pacote de plugin
 # tr: this is not a plugin package
@@ -10501,6 +10529,10 @@ t-ce573740 = Search: { $c }
 # pt: Colar link
 # tr: Paste link
 t-2d39964a = Paste link
+
+# pt: Configurar o Soulseek
+# tr: Set up Soulseek
+t-cb251889 = Set up Soulseek
 
 # pt: Conversão: {a0}
 # tr: Conversion: {a0}

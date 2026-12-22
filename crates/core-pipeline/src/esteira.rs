@@ -24,10 +24,11 @@ use crate::verificar;
 mod direta;
 mod nomear;
 mod pedir;
-pub use direta::{Andamento, Direta, Encomenda, e_link, vem_direto};
+pub use direta::{Andamento, Direta, Encomenda, Faltou, e_link, espera_soulseek, vem_direto};
 pub use pedir::{
-    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, FaixaDoAlbum, JANELA_AUTO_S, JANELA_S, LimitesBusca,
-    PedidoDeBusca, Progresso, album_da_pasta, alvos_de_melhoria, faixa_do_arquivo, nome_baixado, titulo_de_busca,
+    AlbumDaColecao, AlvoMelhoria, Completar as CompletarAlbum, ESPERA_SOULSEEK, FaixaDoAlbum, JANELA_AUTO_S, JANELA_S,
+    LimitesBusca, PedidoDeBusca, Progresso, album_da_pasta, alvos_de_melhoria, faixa_do_arquivo, nome_baixado,
+    titulo_de_busca,
 };
 
 /// O relógio da esteira, em segundos Unix (os testes trocam).
@@ -305,6 +306,13 @@ impl Esteira {
     fn notificar(&self, titulo: &str, texto: &str) {
         if let Some(f) = &self.aviso {
             f(titulo, texto, true);
+        }
+    }
+
+    /// Um aviso que não é problema (nada a relatar): só conta o que a pessoa precisa saber.
+    fn informar(&self, titulo: &str, texto: &str) {
+        if let Some(f) = &self.aviso {
+            f(titulo, texto, false);
         }
     }
 
@@ -939,6 +947,10 @@ impl Esteira {
         if !resumo.is_empty() {
             nota.push_str("; ");
             nota.push_str(&resumo);
+        }
+        // o álbum veio em parte pelos plugins: o resto vira um pedido "completar o álbum"
+        if let Err(e) = self.pedir_faltantes(&p.id) {
+            self.log(format!("{}: as faixas que faltam não viraram pedido ({e})", p.titulo));
         }
         let dados = json!({ "descartados": feito.descartados.iter().take(50).collect::<Vec<_>>() });
         self.pedidos

@@ -154,6 +154,15 @@ impl Motor {
         true
     }
 
+    /// A conta está ligada, com usuário e senha: a verificação única de quem manda pedido para o Soulseek (a
+    /// esteira, a wishlist, o celular, o Spotify, o "Baixar" das mais tocadas). Estar conectado agora é outra
+    /// coisa: a conexão cai e volta sozinha, a conta não se configura sozinha. Conectado agora também vale: a
+    /// conta funciona, de onde quer que tenha vindo.
+    pub fn soulseek_configurado(&self) -> bool {
+        let c = self.config().soulseek;
+        (c.ligado && !c.usuario.trim().is_empty() && self.soulseek_tem_senha()) || self.soulseek_conectado()
+    }
+
     pub fn soulseek_tem_senha(&self) -> bool {
         !self.credenciais().soulseek.senha.is_empty()
     }
@@ -229,6 +238,29 @@ mod testes {
         m.soulseek_limpar_historico();
         assert_eq!(m.config().soulseek.busca.historico.len(), 2);
         drop(m);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn configurado_so_com_a_conta_ligada_usuario_e_senha() {
+        use core_pipeline::busca::Rede;
+        let dir = std::env::temp_dir().join(format!("audiophile-slsk-conta-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let m = Motor::abrir(Locais::em(&dir)).unwrap();
+        let rede = crate::rede::RedeMotor(m.clone());
+        // o caso do diagnóstico: ligado = false, usuário vazio
+        assert!(!m.soulseek_configurado() && !rede.configurada());
+        m.mudar_config(|c| c.soulseek.ligado = true).unwrap();
+        assert!(!m.soulseek_configurado(), "sem usuário");
+        m.mudar_config(|c| c.soulseek.usuario = "  ".into()).unwrap();
+        assert!(!m.soulseek_configurado(), "usuário em branco");
+        m.mudar_config(|c| c.soulseek.usuario = "bancada".into()).unwrap();
+        assert!(!m.soulseek_configurado(), "sem senha");
+        m.soulseek_senha("x").unwrap();
+        assert!(m.soulseek_configurado() && rede.configurada());
+        m.mudar_config(|c| c.soulseek.ligado = false).unwrap();
+        assert!(!m.soulseek_configurado(), "desligado de novo");
+        drop((m, rede));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

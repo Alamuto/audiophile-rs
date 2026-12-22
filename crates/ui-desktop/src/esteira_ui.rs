@@ -160,6 +160,8 @@ pub enum AcaoEsteira {
     Cancelar(String),
     Escolher(String, String),
     TrocarFonte(String),
+    /// Leva à tela da conta do Soulseek (o pedido espera por ela).
+    ConfigurarSoulseek,
     ParaWishlist(String),
     MarcarRevisao(usize),
     /// Grava as marcadas (`true`) ou descarta todas (`false`).
@@ -283,7 +285,7 @@ impl Casca {
         }
     }
 
-    pub fn executar_esteira(&mut self, a: &AcaoEsteira, _window: &mut Window, cx: &mut Context<Self>) {
+    pub fn executar_esteira(&mut self, a: &AcaoEsteira, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoEsteira::Filtro(f) => {
                 self.esteira.filtro = *f;
@@ -349,6 +351,7 @@ impl Casca {
             AcaoEsteira::Cancelar(id) => self.esteira_mandar(Comando::Cancelar(id.clone())),
             AcaoEsteira::Escolher(id, c) => self.esteira_mandar(Comando::Escolher(id.clone(), c.clone())),
             AcaoEsteira::TrocarFonte(id) => self.esteira_mandar(Comando::TrocarFonte(id.clone(), None)),
+            AcaoEsteira::ConfigurarSoulseek => self.ir_pela_aba(crate::app::Tela::Soulseek, window, cx),
             AcaoEsteira::ColarLink => self.colar_link(cx),
             AcaoEsteira::ParaWishlist(id) => {
                 self.esteira_mandar(Comando::ParaWishlist(id.clone()));

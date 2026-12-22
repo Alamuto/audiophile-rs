@@ -3128,6 +3128,26 @@ t-70eb465d = fichier .lrc
 # tr: tags du fichier
 t-df019b42 = tags du fichier
 
+# pt: Esperando o Soulseek
+# tr: En attente de Soulseek
+t-82952cc2 = En attente de Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Les plugins ne l'ont pas trouvé, et Soulseek n'est pas configuré. Configure le compte et la demande continue toute seule.
+t-7bf202fe = Les plugins ne l'ont pas trouvé, et Soulseek n'est pas configuré. Configure le compte et la demande continue toute seule.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek n'est pas configuré. Configure le compte et la demande continue toute seule.
+t-cfcdc45d = Soulseek n'est pas configuré. Configure le compte et la demande continue toute seule.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: les plugins ne l'ont pas trouvé ({motivo}), et Soulseek n'est pas configuré : en attente de Soulseek
+t-973b5fbe = les plugins ne l'ont pas trouvé ({ $motivo }), et Soulseek n'est pas configuré : en attente de Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek n'est pas configuré : en attente de Soulseek
+t-efe75466 = Soulseek n'est pas configuré : en attente de Soulseek
+
 # pt: cancelado
 # tr: annulé
 t-d750dca3 = annulé
@@ -3788,9 +3808,17 @@ t-eb592766 = aucun plugin activé ne prend en charge ce site
 # tr: aucun plugin n'a cette musique
 t-a6508216 = aucun plugin n'a cette musique
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: aucune piste de l'album n'est venue par les plugins
+t-6056b1a3 = aucune piste de l'album n'est venue par les plugins
+
 # pt: não consegui saber que música é a deste link
 # tr: impossible de savoir quelle musique correspond à ce lien
 t-cf1687e1 = impossible de savoir quelle musique correspond à ce lien
+
+# pt: não veio nenhuma música
+# tr: aucune musique n'est venue
+t-165c8cf7 = aucune musique n'est venue
 
 # pt: isto não é um pacote de plugin
 # tr: ceci n'est pas un paquet de plugin
@@ -10504,6 +10532,10 @@ t-ce573740 = Recherche : { $c }
 # pt: Colar link
 # tr: Coller un lien
 t-2d39964a = Coller un lien
+
+# pt: Configurar o Soulseek
+# tr: Configurer Soulseek
+t-cb251889 = Configurer Soulseek
 
 # pt: Conversão: {a0}
 # tr: Conversion : {a0}

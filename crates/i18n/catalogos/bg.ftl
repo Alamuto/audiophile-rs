@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc файл
 # tr: тагове на файла
 t-df019b42 = тагове на файла
 
+# pt: Esperando o Soulseek
+# tr: Чакане на Soulseek
+t-82952cc2 = Чакане на Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Плъгините не го намериха и Soulseek не е настроен. Настрой акаунта и заявката продължава сама.
+t-7bf202fe = Плъгините не го намериха и Soulseek не е настроен. Настрой акаунта и заявката продължава сама.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek не е настроен. Настрой акаунта и заявката продължава сама.
+t-cfcdc45d = Soulseek не е настроен. Настрой акаунта и заявката продължава сама.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: плъгините не го намериха ({motivo}) и Soulseek не е настроен: чакане на Soulseek
+t-973b5fbe = плъгините не го намериха ({ $motivo }) и Soulseek не е настроен: чакане на Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek не е настроен: чакане на Soulseek
+t-efe75466 = Soulseek не е настроен: чакане на Soulseek
+
 # pt: cancelado
 # tr: отменено
 t-d750dca3 = отменено
@@ -3788,9 +3808,17 @@ t-eb592766 = никой включен плъгин не обслужва тоз
 # tr: никоя приставка няма тази музика
 t-a6508216 = никоя приставка няма тази музика
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: нито една песен от албума не дойде през плъгините
+t-6056b1a3 = нито една песен от албума не дойде през плъгините
+
 # pt: não consegui saber que música é a deste link
 # tr: не стана ясно коя музика е на тази връзка
 t-cf1687e1 = не стана ясно коя музика е на тази връзка
+
+# pt: não veio nenhuma música
+# tr: не дойде никаква музика
+t-165c8cf7 = не дойде никаква музика
 
 # pt: isto não é um pacote de plugin
 # tr: това не е пакет с приставка
@@ -10504,6 +10532,10 @@ t-ce573740 = Търсене: { $c }
 # pt: Colar link
 # tr: Постави връзка
 t-2d39964a = Постави връзка
+
+# pt: Configurar o Soulseek
+# tr: Настройка на Soulseek
+t-cb251889 = Настройка на Soulseek
 
 # pt: Conversão: {a0}
 # tr: Конвертиране: {a0}

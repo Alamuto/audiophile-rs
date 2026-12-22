@@ -3128,6 +3128,26 @@ t-70eb465d = {""}.lrc 檔案
 # tr: 檔案標籤
 t-df019b42 = 檔案標籤
 
+# pt: Esperando o Soulseek
+# tr: 正在等待 Soulseek
+t-82952cc2 = 正在等待 Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: 外掛沒有找到，而且 Soulseek 尚未設定。設定帳號後，請求會自動繼續。
+t-7bf202fe = 外掛沒有找到，而且 Soulseek 尚未設定。設定帳號後，請求會自動繼續。
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek 尚未設定。設定帳號後，請求會自動繼續。
+t-cfcdc45d = Soulseek 尚未設定。設定帳號後，請求會自動繼續。
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: 外掛沒有找到（{motivo}），而且 Soulseek 尚未設定：正在等待 Soulseek
+t-973b5fbe = 外掛沒有找到（{ $motivo }），而且 Soulseek 尚未設定：正在等待 Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek 尚未設定：正在等待 Soulseek
+t-efe75466 = Soulseek 尚未設定：正在等待 Soulseek
+
 # pt: cancelado
 # tr: 已取消
 t-d750dca3 = 已取消
@@ -3788,9 +3808,17 @@ t-eb592766 = 沒有已啟用的外掛可處理此網站
 # tr: 沒有外掛有這首音樂
 t-a6508216 = 沒有外掛有這首音樂
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: 專輯中沒有任何曲目透過外掛取得
+t-6056b1a3 = 專輯中沒有任何曲目透過外掛取得
+
 # pt: não consegui saber que música é a deste link
 # tr: 無法辨識此連結對應的音樂
 t-cf1687e1 = 無法辨識此連結對應的音樂
+
+# pt: não veio nenhuma música
+# tr: 沒有取得任何音樂
+t-165c8cf7 = 沒有取得任何音樂
 
 # pt: isto não é um pacote de plugin
 # tr: 這不是外掛套件
@@ -10504,6 +10532,10 @@ t-ce573740 = 搜尋：{ $c }
 # pt: Colar link
 # tr: 貼上連結
 t-2d39964a = 貼上連結
+
+# pt: Configurar o Soulseek
+# tr: 設定 Soulseek
+t-cb251889 = 設定 Soulseek
 
 # pt: Conversão: {a0}
 # tr: 轉換：{a0}

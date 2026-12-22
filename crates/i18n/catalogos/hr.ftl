@@ -3128,6 +3128,26 @@ t-70eb465d = datoteka .lrc
 # tr: oznake datoteke
 t-df019b42 = oznake datoteke
 
+# pt: Esperando o Soulseek
+# tr: Čekanje na Soulseek
+t-82952cc2 = Čekanje na Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Dodaci to nisu pronašli, a Soulseek nije postavljen. Postavi račun i zahtjev će se nastaviti sam.
+t-7bf202fe = Dodaci to nisu pronašli, a Soulseek nije postavljen. Postavi račun i zahtjev će se nastaviti sam.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Soulseek nije postavljen. Postavi račun i zahtjev će se nastaviti sam.
+t-cfcdc45d = Soulseek nije postavljen. Postavi račun i zahtjev će se nastaviti sam.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: dodaci to nisu pronašli ({motivo}), a Soulseek nije postavljen: čekanje na Soulseek
+t-973b5fbe = dodaci to nisu pronašli ({ $motivo }), a Soulseek nije postavljen: čekanje na Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: Soulseek nije postavljen: čekanje na Soulseek
+t-efe75466 = Soulseek nije postavljen: čekanje na Soulseek
+
 # pt: cancelado
 # tr: otkazano
 t-d750dca3 = otkazano
@@ -3788,9 +3808,17 @@ t-eb592766 = nijedan uključeni dodatak ne podržava ovu stranicu
 # tr: nijedan dodatak nema ovu glazbu
 t-a6508216 = nijedan dodatak nema ovu glazbu
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: nijedna pjesma s albuma nije stigla preko dodataka
+t-6056b1a3 = nijedna pjesma s albuma nije stigla preko dodataka
+
 # pt: não consegui saber que música é a deste link
 # tr: nije moguće otkriti koja je glazba na ovoj poveznici
 t-cf1687e1 = nije moguće otkriti koja je glazba na ovoj poveznici
+
+# pt: não veio nenhuma música
+# tr: nije stigla nikakva glazba
+t-165c8cf7 = nije stigla nikakva glazba
 
 # pt: isto não é um pacote de plugin
 # tr: ovo nije paket dodatka
@@ -10504,6 +10532,10 @@ t-ce573740 = Pretraga: { $c }
 # pt: Colar link
 # tr: Zalijepi poveznicu
 t-2d39964a = Zalijepi poveznicu
+
+# pt: Configurar o Soulseek
+# tr: Postavi Soulseek
+t-cb251889 = Postavi Soulseek
 
 # pt: Conversão: {a0}
 # tr: Pretvorba: {a0}

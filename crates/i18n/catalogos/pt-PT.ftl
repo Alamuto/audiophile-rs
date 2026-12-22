@@ -3128,6 +3128,26 @@ t-70eb465d = ficheiro .lrc
 # tr: etiquetas do ficheiro
 t-df019b42 = etiquetas do ficheiro
 
+# pt: Esperando o Soulseek
+# tr: A aguardar o Soulseek
+t-82952cc2 = A aguardar o Soulseek
+
+# pt: Não deu pelos plugins, e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: Os plugins não o encontraram e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+t-7bf202fe = Os plugins não o encontraram e o Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+
+# pt: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+# tr: O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+t-cfcdc45d = O Soulseek não está configurado. Configure a conta e o pedido continua sozinho.
+
+# pt: não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+# tr: os plugins não o encontraram ({motivo}) e o Soulseek não está configurado: a aguardar o Soulseek
+t-973b5fbe = os plugins não o encontraram ({ $motivo }) e o Soulseek não está configurado: a aguardar o Soulseek
+
+# pt: o Soulseek não está configurado: esperando o Soulseek
+# tr: o Soulseek não está configurado: a aguardar o Soulseek
+t-efe75466 = o Soulseek não está configurado: a aguardar o Soulseek
+
 # pt: cancelado
 # tr: cancelado
 t-d750dca3 = cancelado
@@ -3788,9 +3808,17 @@ t-eb592766 = nenhum plugin ativo trata este site
 # tr: nenhum plugin tem esta música
 t-a6508216 = nenhum plugin tem esta música
 
+# pt: nenhuma faixa do álbum veio pelos plugins
+# tr: nenhuma faixa do álbum chegou pelos plugins
+t-6056b1a3 = nenhuma faixa do álbum chegou pelos plugins
+
 # pt: não consegui saber que música é a deste link
 # tr: não consegui saber que música é a desta ligação
 t-cf1687e1 = não consegui saber que música é a desta ligação
+
+# pt: não veio nenhuma música
+# tr: não chegou nenhuma música
+t-165c8cf7 = não chegou nenhuma música
 
 # pt: isto não é um pacote de plugin
 # tr: isto não é um pacote de plugin
@@ -10504,6 +10532,10 @@ t-ce573740 = Pesquisa: { $c }
 # pt: Colar link
 # tr: Colar ligação
 t-2d39964a = Colar ligação
+
+# pt: Configurar o Soulseek
+# tr: Configurar o Soulseek
+t-cb251889 = Configurar o Soulseek
 
 # pt: Conversão: {a0}
 # tr: Conversão: {a0}
