@@ -179,6 +179,19 @@ fn intacto(b: &mut Bancada, nome: &str, gesto: &str) -> Result<(), String> {
     }
 }
 
+/// Um Esc só fecha o diálogo (nos passos de Serviços, volta ao painel).
+fn esc_sai(b: &mut Bancada, nome: &str, quando: &str) -> Result<(), String> {
+    b.acao(&Acao::Teclas {
+        teclas: "escape".into(),
+    })?;
+    let passo = ["Lastfm", "LastfmEspera", "ListenBrainz", "Discord"].contains(&nome);
+    match aberto(b).map(|x| x.0) {
+        None => Ok(()),
+        Some("Servicos") if passo => Ok(()),
+        Some(ficou) => Err(format!("Esc {quando}: ficou {ficou}")),
+    }
+}
+
 fn conferir(b: &mut Bancada, captura: &str, nome: &'static str, fecha_fora: bool) -> Vec<String> {
     let mut erros = Vec::new();
     let mut ver = |r: Result<(), String>| erros.extend(r.err());
@@ -313,13 +326,27 @@ fn conferir(b: &mut Bancada, captura: &str, nome: &'static str, fecha_fora: bool
     }
 
     // e as saídas continuam: Esc e, em quem não fecha por fora, o Cancelar
+    // (com o foco onde ele ficou ao abrir; perdido num campo que saiu da tela; e em cada campo do diálogo)
     abrir(b, captura);
     esperar(b);
-    let _ = b.acao(&Acao::Teclas {
-        teclas: "escape".into(),
+    ver(esc_sai(b, nome, "ao abrir"));
+    voltar(b);
+    b.com_casca(|_, w, cx| {
+        let sumido = cx.focus_handle();
+        w.focus(&sumido, cx);
     });
-    if aberto(b).is_some_and(|x| x.0 == nome) {
-        ver(Err("Esc não saiu".into()));
+    reabrir(b, captura);
+    esperar(b);
+    ver(esc_sai(b, nome, "com o foco num campo que saiu da tela"));
+    for i in 0.. {
+        abrir(b, captura);
+        esperar(b);
+        let Some(campo) = do_cartao(b).iter().filter(|e| e.papel == "campo").map(centro).nth(i) else {
+            break;
+        };
+        clicar(b, campo, 1);
+        b.quadros(1);
+        ver(esc_sai(b, nome, &format!("com o foco no campo {}", i + 1)));
     }
     if !fecha_fora {
         abrir(b, captura);

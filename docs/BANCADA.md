@@ -121,7 +121,7 @@ e "Guardar" a sincronizada). Os nomes das ações da tela: `verif_agora`, `verif
 arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e
 soltar depois, clicar na hora em que ele aparece (em cada botão), o segundo clique de um duplo, arrastar do cartão para
 fora, apertar num diálogo e soltar no seguinte. Nada pode fechar nem executar uma ação (`bancada::acoes_feitas`). E o
-contrário: o clique simples fora fecha só quem não guarda nada (`Dialogo::regra`), Esc e Cancelar sempre saem.
+contrário: o clique simples fora fecha só quem não guarda nada (`Dialogo::regra`), Esc e Cancelar sempre saem (o Esc também com o foco em cada campo e num campo que saiu da tela).
 `dialogos_todos` lê as variantes de `enum Dialogo` no código e falha se alguma não tem captura. Os gestos rodam nos
 cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse nos primeiros 350 ms (`listas::Guarda`): a
 `Bancada::acao` espera sozinha; pelo canal, espere meio segundo depois de abrir um.
