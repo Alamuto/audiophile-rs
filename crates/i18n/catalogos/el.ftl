@@ -3872,6 +3872,18 @@ t-609f4f27 = το { $plugin } δεν έχει έκδοση για αυτόν τ�
 # tr: το manifest ήρθε μαζί με το πακέτο· επεξεργαστείτε το μόνοι σας
 t-fdd01e39 = το manifest ήρθε μαζί με το πακέτο· επεξεργαστείτε το μόνοι σας
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: η εφαρμογή δεν επιτρέπει τη μεταβλητή {k}
+t-aa753234 = home_env: η εφαρμογή δεν επιτρέπει τη μεταβλητή { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: χρησιμοποιήστε μόνο κεφαλαία γράμματα χωρίς τόνους, αριθμούς και _
+t-c75ba360 = home_env: χρησιμοποιήστε μόνο κεφαλαία γράμματα χωρίς τόνους, αριθμούς και _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: μόνο ένα όνομα φακέλου, χωρίς .., / ή \\ (μπορεί να περιέχει {marca})
+t-9ab2260b = home_layout: μόνο ένα όνομα φακέλου, χωρίς .., / ή \ (μπορεί να περιέχει { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: αυτό δεν είναι πακέτο προγράμματος περιήγησης
 t-71b10fdf = αυτό δεν είναι πακέτο προγράμματος περιήγησης
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Άλμπουμ που λείπουν από { $artista }
 # tr: Η «{nome}» εισήχθη
 t-f40cab2c = Η «{ $nome }» εισήχθη
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Ο φάκελος που ψάχνει το plugin μέσα, μόνο ένα επίπεδο· το {marca} γίνεται η έκδοση.
+t-35fd85a1 = Ο φάκελος που ψάχνει το plugin μέσα, μόνο ένα επίπεδο· το { $marca } γίνεται η έκδοση.
+
+# pt: Abrir o arquivo
+# tr: Άνοιγμα αρχείου
+t-f3f1f66d = Άνοιγμα αρχείου
+
 # pt: Abrir o site do plugin
 # tr: Άνοιγμα του ιστότοπου του προσθέτου
 t-742af1e9 = Άνοιγμα του ιστότοπου του προσθέτου
@@ -12156,6 +12176,10 @@ t-dbd736cd = Επιλογή αρχείου…
 # pt: Falta um programa
 # tr: Λείπει ένα πρόγραμμα
 t-93caf61a = Λείπει ένα πρόγραμμα
+
+# pt: Ficha do navegador
+# tr: Μανιφέστο προγράμματος περιήγησης
+t-0496f1a2 = Μανιφέστο προγράμματος περιήγησης
 
 # pt: Instalados
 # tr: Εγκατεστημένα
@@ -12193,6 +12217,14 @@ t-c75276b4 = Το αρχείο του { $nome } έχει χαθεί. Επιλέ�
 # tr: Το αρχείο του προγράμματος περιήγησης έχει χαθεί. Επιλέξτε το ξανά
 t-e8f85e88 = Το αρχείο του προγράμματος περιήγησης έχει χαθεί. Επιλέξτε το ξανά
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Το όνομα που διαβάζει το plugin, με κεφαλαία. Το λαμβάνουν μόνο τα plugin που ζητούν πρόγραμμα περιήγησης.
+t-bc9772c4 = Το όνομα που διαβάζει το plugin, με κεφαλαία. Το λαμβάνουν μόνο τα plugin που ζητούν πρόγραμμα περιήγησης.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Το plugin θα βρει το πρόγραμμα στο {caminho}
+t-940e8a99 = Το plugin θα βρει το πρόγραμμα στο { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Το αρχείο κανόνων σου έχει λάθος και δεν ισχύει. Οι κανόνες της εφαρμογής ισχύουν ακόμη.
 t-39b4af52 = Το αρχείο κανόνων σου έχει λάθος και δεν ισχύει. Οι κανόνες της εφαρμογής ισχύουν ακόμη.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Πόσα αιτήματα κατεβάζουν μαζί τα πρό
 # tr: Κανόνες
 t-752ec18d = Κανόνες
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Χωρίς υποφάκελο: η μεταβλητή παίρνει τον φάκελο του πακέτου
+t-3b31d64a = Χωρίς υποφάκελο: η μεταβλητή παίρνει τον φάκελο του πακέτου
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Κάνει .fext ή .zip. Η εφαρμογή δείχνει τι κάνει πριν το εγκαταστήσει
 t-adb78637 = Κάνει .fext ή .zip. Η εφαρμογή δείχνει τι κάνει πριν το εγκαταστήσει
@@ -12236,6 +12272,14 @@ t-1edd5395 = Αφήστε εδώ ένα ή περισσότερα πρόσθετ
 # pt: Suas regras
 # tr: Οι κανόνες σου
 t-a95345d7 = Οι κανόνες σου
+
+# pt: Subpasta (home_layout)
+# tr: Υποφάκελος (home_layout)
+t-b2170371 = Υποφάκελος (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Μόνο για plugin φτιαγμένα για το Flacora (.fext) που ψάχνουν το πρόγραμμα περιήγησης σε δικό τους φάκελο. Συμπληρώστε ό,τι ζητά το plugin· κενό, τίποτα δεν αλλάζει.
+t-1f116d0b = Μόνο για plugin φτιαγμένα για το Flacora (.fext) που ψάχνουν το πρόγραμμα περιήγησης σε δικό τους φάκελο. Συμπληρώστε ό,τι ζητά το plugin· κενό, τίποτα δεν αλλάζει.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Έχει σφάλμα, και μέχρι να το διορθώσετε κανένα πρόσθετο δεν χρησιμοποιεί πρόγραμμα περιήγησης. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Ένα αρχείο κειμένου με το τι μπορεί κ
 # pt: Vale para os plugins que aceitam um limite
 # tr: Ισχύει για τα πρόσθετα που δέχονται όριο
 t-bfc4c342 = Ισχύει για τα πρόσθετα που δέχονται όριο
+
+# pt: Variável da pasta (home_env)
+# tr: Μεταβλητή φακέλου (home_env)
+t-b3d845ea = Μεταβλητή φακέλου (home_env)
 
 # pt: Velocidade máxima
 # tr: Μέγιστη ταχύτητα
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord ενεργό: εμφανίζεται στο προφίλ σ
 # pt: Falando com o Last.fm…
 # tr: Επικοινωνία με το Last.fm…
 t-0624c577 = Επικοινωνία με το Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Το μανιφέστο του {nome} αποθηκεύτηκε
+t-ac137605 = Το μανιφέστο του { $nome } αποθηκεύτηκε
 
 # pt: ID do aplicativo (só números)
 # tr: Αναγνωριστικό εφαρμογής (μόνο αριθμοί)

@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin }: 이 컴퓨터용 버전이 없습니다
 # tr: 매니페스트가 패키지에 들어 있어요. 직접 편집해 주세요
 t-fdd01e39 = 매니페스트가 패키지에 들어 있어요. 직접 편집해 주세요
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: 앱에서 {k} 변수를 사용할 수 없습니다
+t-aa753234 = home_env: 앱에서 { $k } 변수를 사용할 수 없습니다
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: 악센트 없는 대문자, 숫자와 _만 사용하세요
+t-c75ba360 = home_env: 악센트 없는 대문자, 숫자와 _만 사용하세요
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: 폴더 이름 하나만, .., / 또는 \\ 없이 입력 ({marca} 사용 가능)
+t-9ab2260b = home_layout: 폴더 이름 하나만, .., / 또는 \ 없이 입력 ({ $marca } 사용 가능)
+
 # pt: isto não é um pacote de navegador
 # tr: 브라우저 패키지가 아니에요
 t-71b10fdf = 브라우저 패키지가 아니에요
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = { $artista }의 빠진 앨범
 # tr: “{nome}”을(를) 가져왔어요
 t-f40cab2c = “{ $nome }”을(를) 가져왔어요
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: 플러그인이 그 안에서 찾는 폴더, 한 단계만; {marca}는 버전으로 바뀝니다.
+t-35fd85a1 = 플러그인이 그 안에서 찾는 폴더, 한 단계만; { $marca }는 버전으로 바뀝니다.
+
+# pt: Abrir o arquivo
+# tr: 파일 열기
+t-f3f1f66d = 파일 열기
+
 # pt: Abrir o site do plugin
 # tr: 플러그인 사이트 열기
 t-742af1e9 = 플러그인 사이트 열기
@@ -12156,6 +12176,10 @@ t-dbd736cd = 파일 선택…
 # pt: Falta um programa
 # tr: 프로그램이 없어요
 t-93caf61a = 프로그램이 없어요
+
+# pt: Ficha do navegador
+# tr: 브라우저 매니페스트
+t-0496f1a2 = 브라우저 매니페스트
 
 # pt: Instalados
 # tr: 설치됨
@@ -12193,6 +12217,14 @@ t-c75276b4 = { $nome } 파일이 없어졌어요. 다시 선택해 주세요
 # tr: 브라우저 파일이 없어졌어요. 다시 선택해 주세요
 t-e8f85e88 = 브라우저 파일이 없어졌어요. 다시 선택해 주세요
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: 플러그인이 읽는 이름(대문자). 브라우저를 요청한 플러그인만 받습니다.
+t-bc9772c4 = 플러그인이 읽는 이름(대문자). 브라우저를 요청한 플러그인만 받습니다.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: 플러그인이 {caminho}에서 프로그램을 찾습니다
+t-940e8a99 = 플러그인이 { $caminho }에서 프로그램을 찾습니다
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: 내 규칙 파일에 오류가 있어 적용되지 않습니다. 앱의 규칙은 그대로 적용됩니다.
 t-39b4af52 = 내 규칙 파일에 오류가 있어 적용되지 않습니다. 앱의 규칙은 그대로 적용됩니다.
@@ -12225,6 +12257,10 @@ t-c5814c7d = 플러그인이 함께 다운로드하는 요청 수
 # tr: 규칙
 t-752ec18d = 규칙
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: 하위 폴더 없음: 변수에 패키지 폴더가 들어갑니다
+t-3b31d64a = 하위 폴더 없음: 변수에 패키지 폴더가 들어갑니다
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext 또는 .zip을 쓸 수 있습니다. 설치 전에 무엇을 하는지 보여 줍니다
 t-adb78637 = {""}.fext 또는 .zip을 쓸 수 있습니다. 설치 전에 무엇을 하는지 보여 줍니다
@@ -12236,6 +12272,14 @@ t-1edd5395 = 여기에 플러그인을 하나 이상 놓으세요
 # pt: Suas regras
 # tr: 내 규칙
 t-a95345d7 = 내 규칙
+
+# pt: Subpasta (home_layout)
+# tr: 하위 폴더 (home_layout)
+t-b2170371 = 하위 폴더 (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: 자체 폴더에서 브라우저를 찾는 Flacora(.fext)용 플러그인에만 사용합니다. 플러그인이 요구하는 값을 입력하세요. 비워 두면 아무것도 바뀌지 않습니다.
+t-1f116d0b = 자체 폴더에서 브라우저를 찾는 Flacora(.fext)용 플러그인에만 사용합니다. 플러그인이 요구하는 값을 입력하세요. 비워 두면 아무것도 바뀌지 않습니다.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: 오류가 있어서 고치기 전까지 어떤 플러그인도 브라우저를 쓸 수 없어요. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = 서비스별로 할 수 있는 일을 적은 텍스트 파일입니
 # pt: Vale para os plugins que aceitam um limite
 # tr: 한도를 설정할 수 있는 플러그인에 적용돼요
 t-bfc4c342 = 한도를 설정할 수 있는 플러그인에 적용돼요
+
+# pt: Variável da pasta (home_env)
+# tr: 폴더 변수 (home_env)
+t-b3d845ea = 폴더 변수 (home_env)
 
 # pt: Velocidade máxima
 # tr: 최대 속도
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord 켜짐: 재생 중인 곡이 프로필에 표시돼요
 # pt: Falando com o Last.fm…
 # tr: Last.fm과 통신 중…
 t-0624c577 = Last.fm과 통신 중…
+
+# pt: Ficha de {nome} salva
+# tr: {nome} 매니페스트 저장됨
+t-ac137605 = { $nome } 매니페스트 저장됨
 
 # pt: ID do aplicativo (só números)
 # tr: 앱 ID (숫자만)

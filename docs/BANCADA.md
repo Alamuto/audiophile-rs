@@ -97,7 +97,9 @@ no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como fa
 sem biblioteca ele é pulado (`pulou`). Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
 playlist "Faltando (bancada)" abrem a página certa) e `pop_baixar` ("Mais tocadas" do artista da bancada
 mostra as três que faltam e "Baixar" pede confirmação; com a esteira desligada nada é baixado). O mundo falso
-guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC.
+guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC. `nav_ficha`
+instala um navegador de mentira no perfil, abre o lápis "Editar a ficha" em Configurações › Plugins e confere o
+diálogo dos campos `home_env` e `home_layout`: um valor ruim fica no diálogo com o erro, o bom grava e fecha.
 
 ## Fora dos pacotes publicados
 

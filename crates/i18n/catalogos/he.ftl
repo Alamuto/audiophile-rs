@@ -3872,6 +3872,18 @@ t-609f4f27 = ל-{ $plugin } אין גרסה למחשב הזה
 # tr: המניפסט הגיע עם החבילה; ערוך אותו בעצמך
 t-fdd01e39 = המניפסט הגיע עם החבילה; ערוך אותו בעצמך
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: האפליקציה לא מאפשרת להשתמש במשתנה {k}
+t-aa753234 = home_env: האפליקציה לא מאפשרת להשתמש במשתנה { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: השתמשו רק באותיות גדולות באנגלית בלי ניקוד, מספרים ו־_
+t-c75ba360 = home_env: השתמשו רק באותיות גדולות באנגלית בלי ניקוד, מספרים ו־_
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: שם תיקייה אחד בלבד, בלי .., / או \\ (אפשר {marca})
+t-9ab2260b = home_layout: שם תיקייה אחד בלבד, בלי .., / או \ (אפשר { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: זו אינה חבילת דפדפן
 t-71b10fdf = זו אינה חבילת דפדפן
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = אלבומים שחסרים של { $artista }
 # tr: “{nome}” יובא
 t-f40cab2c = “{ $nome }” יובא
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: התיקייה שהתוסף מחפש בתוכה, רמה אחת בלבד; {marca} הופך לגרסה.
+t-35fd85a1 = התיקייה שהתוסף מחפש בתוכה, רמה אחת בלבד; { $marca } הופך לגרסה.
+
+# pt: Abrir o arquivo
+# tr: פתיחת הקובץ
+t-f3f1f66d = פתיחת הקובץ
+
 # pt: Abrir o site do plugin
 # tr: פתח את האתר של התוסף
 t-742af1e9 = פתח את האתר של התוסף
@@ -12156,6 +12176,10 @@ t-dbd736cd = בחר קובץ…
 # pt: Falta um programa
 # tr: חסרה תוכנית
 t-93caf61a = חסרה תוכנית
+
+# pt: Ficha do navegador
+# tr: מניפסט הדפדפן
+t-0496f1a2 = מניפסט הדפדפן
 
 # pt: Instalados
 # tr: מותקנים
@@ -12193,6 +12217,14 @@ t-c75276b4 = הקובץ של { $nome } נעלם. בחר שוב
 # tr: קובץ הדפדפן נעלם. בחר שוב
 t-e8f85e88 = קובץ הדפדפן נעלם. בחר שוב
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: השם שהתוסף קורא, באותיות גדולות. רק תוספים שמבקשים דפדפן מקבלים אותו.
+t-bc9772c4 = השם שהתוסף קורא, באותיות גדולות. רק תוספים שמבקשים דפדפן מקבלים אותו.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: התוסף ימצא את התוכנה ב־{caminho}
+t-940e8a99 = התוסף ימצא את התוכנה ב־{ $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: בקובץ הכללים שלך יש שגיאה והוא אינו פעיל. כללי האפליקציה עדיין בתוקף.
 t-39b4af52 = בקובץ הכללים שלך יש שגיאה והוא אינו פעיל. כללי האפליקציה עדיין בתוקף.
@@ -12225,6 +12257,10 @@ t-c5814c7d = כמה בקשות התוספים מורידים יחד
 # tr: כללים
 t-752ec18d = כללים
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: בלי תת־תיקייה: המשתנה מקבל את תיקיית החבילה
+t-3b31d64a = בלי תת־תיקייה: המשתנה מקבל את תיקיית החבילה
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: מתאים .fext או .zip. האפליקציה מציגה מה הוא עושה לפני ההתקנה
 t-adb78637 = מתאים .fext או .zip. האפליקציה מציגה מה הוא עושה לפני ההתקנה
@@ -12236,6 +12272,14 @@ t-1edd5395 = גרור לכאן תוסף אחד או כמה
 # pt: Suas regras
 # tr: הכללים שלך
 t-a95345d7 = הכללים שלך
+
+# pt: Subpasta (home_layout)
+# tr: תת־תיקייה (home_layout)
+t-b2170371 = תת־תיקייה (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: רק לתוספים שנוצרו עבור Flacora (.fext) ומחפשים את הדפדפן בתיקייה משלהם. מלאו את מה שהתוסף מבקש; ריק, שום דבר לא משתנה.
+t-1f116d0b = רק לתוספים שנוצרו עבור Flacora (.fext) ומחפשים את הדפדפן בתיקייה משלהם. מלאו את מה שהתוסף מבקש; ריק, שום דבר לא משתנה.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: יש שגיאה, ועד שתתקן אותה אף תוסף לא משתמש בדפדפן. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = קובץ טקסט עם מה שמותר לכל שירות. נכנס 
 # pt: Vale para os plugins que aceitam um limite
 # tr: חל על תוספים שמקבלים הגבלה
 t-bfc4c342 = חל על תוספים שמקבלים הגבלה
+
+# pt: Variável da pasta (home_env)
+# tr: משתנה תיקייה (home_env)
+t-b3d845ea = משתנה תיקייה (home_env)
 
 # pt: Velocidade máxima
 # tr: מהירות מקסימלית
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord מופעל: מופיע בפרופיל כשמשהו מתנג
 # pt: Falando com o Last.fm…
 # tr: מתקשר ל-Last.fm…
 t-0624c577 = מתקשר ל-Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: המניפסט של {nome} נשמר
+t-ac137605 = המניפסט של { $nome } נשמר
 
 # pt: ID do aplicativo (só números)
 # tr: מזהה האפליקציה (מספרים בלבד)

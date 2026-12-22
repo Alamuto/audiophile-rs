@@ -3872,6 +3872,18 @@ t-609f4f27 = ji bo vê komputerê guhertoya { $plugin } tune
 # tr: manîfest bi pakêtê re hat; tu bixwe wê sererast bike
 t-fdd01e39 = manîfest bi pakêtê re hat; tu bixwe wê sererast bike
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: sepan nikare guhêrbara {k} bikar bîne
+t-aa753234 = home_env: sepan nikare guhêrbara { $k } bikar bîne
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: tenê tîpên mezin ên bê asan, hejmar û _ bikar bînin
+t-c75ba360 = home_env: tenê tîpên mezin ên bê asan, hejmar û _ bikar bînin
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: tenê navekî peldankê, bê .., / an \\ (dikare {marca} hebe)
+t-9ab2260b = home_layout: tenê navekî peldankê, bê .., / an \ (dikare { $marca } hebe)
+
 # pt: isto não é um pacote de navegador
 # tr: ev ne pakêtek geroker e
 t-71b10fdf = ev ne pakêtek geroker e
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Albûmên ku ji { $artista } kêm in
 # tr: “{nome}” hat anîn
 t-f40cab2c = “{ $nome }” hat anîn
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Peldanka ku plugin li hundurê lê digere, tenê yek asta; {marca} dibe guhertoya.
+t-35fd85a1 = Peldanka ku plugin li hundurê lê digere, tenê yek asta; { $marca } dibe guhertoya.
+
+# pt: Abrir o arquivo
+# tr: Pelê veke
+t-f3f1f66d = Pelê veke
+
 # pt: Abrir o site do plugin
 # tr: Malpera plugînê veke
 t-742af1e9 = Malpera plugînê veke
@@ -12156,6 +12176,10 @@ t-dbd736cd = Pelê hilbijêre…
 # pt: Falta um programa
 # tr: Bernameyek kêm e
 t-93caf61a = Bernameyek kêm e
+
+# pt: Ficha do navegador
+# tr: Manîfesta gerokê
+t-0496f1a2 = Manîfesta gerokê
 
 # pt: Instalados
 # tr: Sazkirî
@@ -12193,6 +12217,14 @@ t-c75276b4 = Pelê { $nome } winda bû. Dîsa hilbijêre
 # tr: Pelê geroker winda bû. Dîsa hilbijêre
 t-e8f85e88 = Pelê geroker winda bû. Dîsa hilbijêre
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Navê ku plugin dixwîne, bi tîpên mezin. Tenê pluginên ku gerok dixwazin wê distînin.
+t-bc9772c4 = Navê ku plugin dixwîne, bi tîpên mezin. Tenê pluginên ku gerok dixwazin wê distînin.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Plugin dê bernameyê li {caminho} bibîne
+t-940e8a99 = Plugin dê bernameyê li { $caminho } bibîne
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Di pela rêzikên te de çewtiyek heye û ne derbasdar e. Rêzikên sepanê hîn derbasdar in.
 t-39b4af52 = Di pela rêzikên te de çewtiyek heye û ne derbasdar e. Rêzikên sepanê hîn derbasdar in.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Pêvek çend daxwazan bi hev re dadixin
 # tr: Rêzik
 t-752ec18d = Rêzik
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Bê binpeldank: guhêrbar peldanka pakêtê distîne
+t-3b31d64a = Bê binpeldank: guhêrbar peldanka pakêtê distîne
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext an .zip dibe. Sepan berî sazkirinê nîşan dide ku ew çi dike
 t-adb78637 = {""}.fext an .zip dibe. Sepan berî sazkirinê nîşan dide ku ew çi dike
@@ -12236,6 +12272,14 @@ t-1edd5395 = Yek an çend plugînan li vir berde
 # pt: Suas regras
 # tr: Rêzikên te
 t-a95345d7 = Rêzikên te
+
+# pt: Subpasta (home_layout)
+# tr: Binpeldank (home_layout)
+t-b2170371 = Binpeldank (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Tenê ji bo pluginên ji bo Flacora (.fext) ku gerokê di peldanka xwe de digerin. Ya ku plugin dixwaze binivîse; vala, tiştek naguhere.
+t-1f116d0b = Tenê ji bo pluginên ji bo Flacora (.fext) ku gerokê di peldanka xwe de digerin. Ya ku plugin dixwaze binivîse; vala, tiştek naguhere.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Çewtiyek heye, û heta tu wê rast nekî, tu plugîn geroker bikar nayîne. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Pelek nivîsê bi tiştên ku her xizmet dikare bike. Gava tu tomar
 # pt: Vale para os plugins que aceitam um limite
 # tr: Ji bo plugînên ku sînorekê qebûl dikin derbas dibe
 t-bfc4c342 = Ji bo plugînên ku sînorekê qebûl dikin derbas dibe
+
+# pt: Variável da pasta (home_env)
+# tr: Guhêrbara peldankê (home_env)
+t-b3d845ea = Guhêrbara peldankê (home_env)
 
 # pt: Velocidade máxima
 # tr: Leza herî zêde
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord vekirî: dema tiştek tê lêdan di profîlê de xuya dibe
 # pt: Falando com o Last.fm…
 # tr: Bi Last.fm re tê axaftin…
 t-0624c577 = Bi Last.fm re tê axaftin…
+
+# pt: Ficha de {nome} salva
+# tr: Manîfesta {nome} hate tomarkirin
+t-ac137605 = Manîfesta { $nome } hate tomarkirin
 
 # pt: ID do aplicativo (só números)
 # tr: ID ya sepanê (tenê hejmar)

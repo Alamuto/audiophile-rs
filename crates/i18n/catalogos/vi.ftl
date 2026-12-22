@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } không có phiên bản cho máy tính này
 # tr: mô tả đi kèm gói; hãy tự chỉnh sửa
 t-fdd01e39 = mô tả đi kèm gói; hãy tự chỉnh sửa
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: ứng dụng không cho phép dùng biến {k}
+t-aa753234 = home_env: ứng dụng không cho phép dùng biến { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: chỉ dùng chữ in hoa không dấu, số và _
+t-c75ba360 = home_env: chỉ dùng chữ in hoa không dấu, số và _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: chỉ một tên thư mục, không có .., / hoặc \\ (có thể chứa {marca})
+t-9ab2260b = home_layout: chỉ một tên thư mục, không có .., / hoặc \ (có thể chứa { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: đây không phải gói trình duyệt
 t-71b10fdf = đây không phải gói trình duyệt
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Album còn thiếu của { $artista }
 # tr: Đã nhập “{nome}”
 t-f40cab2c = Đã nhập “{ $nome }”
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Thư mục mà plugin tìm bên trong, chỉ một cấp; {marca} sẽ thành phiên bản.
+t-35fd85a1 = Thư mục mà plugin tìm bên trong, chỉ một cấp; { $marca } sẽ thành phiên bản.
+
+# pt: Abrir o arquivo
+# tr: Mở tệp
+t-f3f1f66d = Mở tệp
+
 # pt: Abrir o site do plugin
 # tr: Mở trang web của plugin
 t-742af1e9 = Mở trang web của plugin
@@ -12156,6 +12176,10 @@ t-dbd736cd = Chọn tệp…
 # pt: Falta um programa
 # tr: Thiếu chương trình
 t-93caf61a = Thiếu chương trình
+
+# pt: Ficha do navegador
+# tr: Manifest của trình duyệt
+t-0496f1a2 = Manifest của trình duyệt
 
 # pt: Instalados
 # tr: Đã cài đặt
@@ -12193,6 +12217,14 @@ t-c75276b4 = Tệp của { $nome } đã biến mất. Hãy chọn lại
 # tr: Tệp trình duyệt đã biến mất. Hãy chọn lại
 t-e8f85e88 = Tệp trình duyệt đã biến mất. Hãy chọn lại
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Tên mà plugin đọc, viết hoa. Chỉ plugin yêu cầu trình duyệt mới nhận được.
+t-bc9772c4 = Tên mà plugin đọc, viết hoa. Chỉ plugin yêu cầu trình duyệt mới nhận được.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Plugin sẽ tìm chương trình tại {caminho}
+t-940e8a99 = Plugin sẽ tìm chương trình tại { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Tệp quy tắc của bạn có lỗi nên không có hiệu lực. Quy tắc của ứng dụng vẫn áp dụng.
 t-39b4af52 = Tệp quy tắc của bạn có lỗi nên không có hiệu lực. Quy tắc của ứng dụng vẫn áp dụng.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Số yêu cầu plugin tải cùng lúc
 # tr: Quy tắc
 t-752ec18d = Quy tắc
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Không có thư mục con: biến nhận thư mục của gói
+t-3b31d64a = Không có thư mục con: biến nhận thư mục của gói
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Dùng được .fext hoặc .zip. Ứng dụng cho biết nó làm gì trước khi cài
 t-adb78637 = Dùng được .fext hoặc .zip. Ứng dụng cho biết nó làm gì trước khi cài
@@ -12236,6 +12272,14 @@ t-1edd5395 = Thả một hoặc nhiều plugin vào đây
 # pt: Suas regras
 # tr: Quy tắc của bạn
 t-a95345d7 = Quy tắc của bạn
+
+# pt: Subpasta (home_layout)
+# tr: Thư mục con (home_layout)
+t-b2170371 = Thư mục con (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Chỉ dành cho plugin làm cho Flacora (.fext) tìm trình duyệt trong thư mục riêng. Điền theo yêu cầu của plugin; để trống thì không thay đổi gì.
+t-1f116d0b = Chỉ dành cho plugin làm cho Flacora (.fext) tìm trình duyệt trong thư mục riêng. Điền theo yêu cầu của plugin; để trống thì không thay đổi gì.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Có lỗi, và cho đến khi bạn sửa, không plugin nào dùng được trình duyệt. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Tệp văn bản ghi những gì mỗi dịch vụ được làm. C
 # pt: Vale para os plugins que aceitam um limite
 # tr: Áp dụng cho các plugin có giới hạn
 t-bfc4c342 = Áp dụng cho các plugin có giới hạn
+
+# pt: Variável da pasta (home_env)
+# tr: Biến thư mục (home_env)
+t-b3d845ea = Biến thư mục (home_env)
 
 # pt: Velocidade máxima
 # tr: Tốc độ tối đa
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord đang bật: hiện trên hồ sơ khi có nhạc đang ph�
 # pt: Falando com o Last.fm…
 # tr: Đang liên hệ Last.fm…
 t-0624c577 = Đang liên hệ Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Đã lưu manifest của {nome}
+t-ac137605 = Đã lưu manifest của { $nome }
 
 # pt: ID do aplicativo (só números)
 # tr: ID ứng dụng (chỉ số)

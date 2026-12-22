@@ -3872,6 +3872,18 @@ t-609f4f27 = لا يوجد إصدار من { $plugin } لهذا الحاسوب
 # tr: الوصف جاء مع الحزمة؛ عدّله بنفسك
 t-fdd01e39 = الوصف جاء مع الحزمة؛ عدّله بنفسك
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: التطبيق لا يسمح باستخدام المتغير {k}
+t-aa753234 = home_env: التطبيق لا يسمح باستخدام المتغير { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: استخدم حروفاً كبيرة بدون تشكيل وأرقاماً و_ فقط
+t-c75ba360 = home_env: استخدم حروفاً كبيرة بدون تشكيل وأرقاماً و_ فقط
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: اسم مجلد واحد فقط، بدون .. أو / أو \\ (يمكن أن يحتوي على {marca})
+t-9ab2260b = home_layout: اسم مجلد واحد فقط، بدون .. أو / أو \ (يمكن أن يحتوي على { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: هذه ليست حزمة متصفح
 t-71b10fdf = هذه ليست حزمة متصفح
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = ألبومات { $artista } الناقصة
 # tr: تم استيراد «{nome}»
 t-f40cab2c = تم استيراد «{ $nome }»
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: المجلد الذي يبحث عنه الملحق بداخله، مستوى واحد فقط؛ يتحول {marca} إلى الإصدار.
+t-35fd85a1 = المجلد الذي يبحث عنه الملحق بداخله، مستوى واحد فقط؛ يتحول { $marca } إلى الإصدار.
+
+# pt: Abrir o arquivo
+# tr: فتح الملف
+t-f3f1f66d = فتح الملف
+
 # pt: Abrir o site do plugin
 # tr: فتح موقع الإضافة
 t-742af1e9 = فتح موقع الإضافة
@@ -12156,6 +12176,10 @@ t-dbd736cd = اختيار ملف…
 # pt: Falta um programa
 # tr: يوجد برنامج ناقص
 t-93caf61a = يوجد برنامج ناقص
+
+# pt: Ficha do navegador
+# tr: بيان المتصفح
+t-0496f1a2 = بيان المتصفح
 
 # pt: Instalados
 # tr: المثبّتة
@@ -12193,6 +12217,14 @@ t-c75276b4 = ملف { $nome } مفقود. اختره من جديد
 # tr: ملف المتصفح مفقود. اختره من جديد
 t-e8f85e88 = ملف المتصفح مفقود. اختره من جديد
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: الاسم الذي يقرأه الملحق، بأحرف كبيرة. لا يحصل عليه إلا الملحقات التي تطلب متصفحاً.
+t-bc9772c4 = الاسم الذي يقرأه الملحق، بأحرف كبيرة. لا يحصل عليه إلا الملحقات التي تطلب متصفحاً.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: سيجد الملحق البرنامج في {caminho}
+t-940e8a99 = سيجد الملحق البرنامج في { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: في ملف قواعدك خطأ وهو غير مفعّل. قواعد التطبيق ما زالت سارية.
 t-39b4af52 = في ملف قواعدك خطأ وهو غير مفعّل. قواعد التطبيق ما زالت سارية.
@@ -12225,6 +12257,10 @@ t-c5814c7d = عدد الطلبات التي تنزّلها الإضافات مع
 # tr: القواعد
 t-752ec18d = القواعد
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: بدون مجلد فرعي: يحصل المتغير على مجلد الحزمة
+t-3b31d64a = بدون مجلد فرعي: يحصل المتغير على مجلد الحزمة
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: يُقبل .fext أو .zip. يعرض التطبيق ما تفعله قبل التثبيت
 t-adb78637 = يُقبل .fext أو .zip. يعرض التطبيق ما تفعله قبل التثبيت
@@ -12236,6 +12272,14 @@ t-1edd5395 = أفلِت إضافة أو أكثر هنا
 # pt: Suas regras
 # tr: قواعدك
 t-a95345d7 = قواعدك
+
+# pt: Subpasta (home_layout)
+# tr: مجلد فرعي (home_layout)
+t-b2170371 = مجلد فرعي (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: فقط للملحقات المصنوعة لـ Flacora (.fext) التي تبحث عن المتصفح في مجلدها الخاص. املأ ما يطلبه الملحق؛ إذا تُرك فارغاً فلن يتغير شيء.
+t-1f116d0b = فقط للملحقات المصنوعة لـ Flacora (.fext) التي تبحث عن المتصفح في مجلدها الخاص. املأ ما يطلبه الملحق؛ إذا تُرك فارغاً فلن يتغير شيء.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: به خطأ، ولا تستطيع أي إضافة استخدام متصفح حتى تُصلحه. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = ملف نصي بما يُسمح به لكل خدمة. يسري فو
 # pt: Vale para os plugins que aceitam um limite
 # tr: ينطبق على الإضافات التي تقبل حدًا
 t-bfc4c342 = ينطبق على الإضافات التي تقبل حدًا
+
+# pt: Variável da pasta (home_env)
+# tr: متغير المجلد (home_env)
+t-b3d845ea = متغير المجلد (home_env)
 
 # pt: Velocidade máxima
 # tr: أقصى سرعة
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord مفعّل: يظهر في ملفك الشخصي عند تش
 # pt: Falando com o Last.fm…
 # tr: جارٍ الاتصال بـ Last.fm…
 t-0624c577 = جارٍ الاتصال بـ Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: تم حفظ بيان {nome}
+t-ac137605 = تم حفظ بيان { $nome }
 
 # pt: ID do aplicativo (só números)
 # tr: معرّف التطبيق (أرقام فقط)

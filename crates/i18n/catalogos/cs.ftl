@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } nemá verzi pro tento počítač
 # tr: manifest přišel v balíčku; upravte ho sami
 t-fdd01e39 = manifest přišel v balíčku; upravte ho sami
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: aplikace nedovoluje použít proměnnou {k}
+t-aa753234 = home_env: aplikace nedovoluje použít proměnnou { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: používejte jen velká písmena bez diakritiky, čísla a _
+t-c75ba360 = home_env: používejte jen velká písmena bez diakritiky, čísla a _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: jen jeden název složky, bez .., / nebo \\ (může obsahovat {marca})
+t-9ab2260b = home_layout: jen jeden název složky, bez .., / nebo \ (může obsahovat { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: toto není balíček prohlížeče
 t-71b10fdf = toto není balíček prohlížeče
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Chybějící alba od: { $artista }
 # tr: „{nome}“ importován
 t-f40cab2c = „{ $nome }“ importován
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Složka, kterou plugin hledá uvnitř, jen jedna úroveň; {marca} se změní na verzi.
+t-35fd85a1 = Složka, kterou plugin hledá uvnitř, jen jedna úroveň; { $marca } se změní na verzi.
+
+# pt: Abrir o arquivo
+# tr: Otevřít soubor
+t-f3f1f66d = Otevřít soubor
+
 # pt: Abrir o site do plugin
 # tr: Otevřít web pluginu
 t-742af1e9 = Otevřít web pluginu
@@ -12156,6 +12176,10 @@ t-dbd736cd = Vybrat soubor…
 # pt: Falta um programa
 # tr: Chybí program
 t-93caf61a = Chybí program
+
+# pt: Ficha do navegador
+# tr: Manifest prohlížeče
+t-0496f1a2 = Manifest prohlížeče
 
 # pt: Instalados
 # tr: Nainstalované
@@ -12193,6 +12217,14 @@ t-c75276b4 = Soubor pro { $nome } zmizel. Vyberte ho znovu
 # tr: Soubor prohlížeče zmizel. Vyberte ho znovu
 t-e8f85e88 = Soubor prohlížeče zmizel. Vyberte ho znovu
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Název, který plugin čte, velkými písmeny. Dostane ho jen plugin, který žádá prohlížeč.
+t-bc9772c4 = Název, který plugin čte, velkými písmeny. Dostane ho jen plugin, který žádá prohlížeč.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Plugin najde program v {caminho}
+t-940e8a99 = Plugin najde program v { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Váš soubor pravidel obsahuje chybu a neplatí. Pravidla aplikace platí dál.
 t-39b4af52 = Váš soubor pravidel obsahuje chybu a neplatí. Pravidla aplikace platí dál.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Kolik žádostí pluginy stahují najednou
 # tr: Pravidla
 t-752ec18d = Pravidla
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Bez podsložky: proměnná dostane složku balíčku
+t-3b31d64a = Bez podsložky: proměnná dostane složku balíčku
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Stačí .fext nebo .zip. Aplikace před instalací ukáže, co dělá
 t-adb78637 = Stačí .fext nebo .zip. Aplikace před instalací ukáže, co dělá
@@ -12236,6 +12272,14 @@ t-1edd5395 = Sem přetáhněte jeden nebo více pluginů
 # pt: Suas regras
 # tr: Vaše pravidla
 t-a95345d7 = Vaše pravidla
+
+# pt: Subpasta (home_layout)
+# tr: Podsložka (home_layout)
+t-b2170371 = Podsložka (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Jen pro pluginy vytvořené pro Flacora (.fext), které hledají prohlížeč ve vlastní složce. Vyplňte podle toho, co plugin žádá; prázdné, nic se nemění.
+t-1f116d0b = Jen pro pluginy vytvořené pro Flacora (.fext), které hledají prohlížeč ve vlastní složce. Vyplňte podle toho, co plugin žádá; prázdné, nic se nemění.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Je tu chyba a dokud ji neopravíte, žádný plugin nemůže používat prohlížeč. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Textový soubor s tím, co která služba smí. Platí hned po ulo�
 # pt: Vale para os plugins que aceitam um limite
 # tr: Platí pro pluginy, které přijímají limit
 t-bfc4c342 = Platí pro pluginy, které přijímají limit
+
+# pt: Variável da pasta (home_env)
+# tr: Proměnná složky (home_env)
+t-b3d845ea = Proměnná složky (home_env)
 
 # pt: Velocidade máxima
 # tr: Maximální rychlost
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord zapnutý: ukazuje se ve vašem profilu, když něco hraje
 # pt: Falando com o Last.fm…
 # tr: Komunikuji s Last.fm…
 t-0624c577 = Komunikuji s Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifest {nome} uložen
+t-ac137605 = Manifest { $nome } uložen
 
 # pt: ID do aplicativo (só números)
 # tr: ID aplikace (jen čísla)

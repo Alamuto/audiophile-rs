@@ -221,6 +221,18 @@ impl Casca {
                 }
                 vec![u, secreto(tr!("Senha"), window, cx)]
             }
+            Dialogo::FichaNavegador => {
+                let (env, layout) = match self.motor.plugins().navegador() {
+                    engine::plugins::Situacao::Pronto(n) => (n.ficha.home_env, n.ficha.home_layout),
+                    _ => Default::default(),
+                };
+                // exemplos genéricos: o nome certo é o que o plugin pede
+                let e = novo("NAVEGADOR_EXEMPLO_HOME", window, cx);
+                let l = novo("motor-{version}", window, cx);
+                e.update(cx, |s, cx| s.set_value(env, window, cx));
+                l.update(cx, |s, cx| s.set_value(layout, window, cx));
+                vec![e, l]
+            }
             _ => Vec::new(),
         };
         if let Some(c) = self.campos_servico.first().cloned() {
@@ -350,6 +362,34 @@ impl Casca {
                         self.tocar_som(Som::Chegou);
                     }
                     Err(e) => self.listas.erro_dialogo = Some(e.to_string()),
+                }
+            }
+            Some(Dialogo::FichaNavegador) => {
+                let (env, layout) = (campo(self, 0, cx), campo(self, 1, cx));
+                let versao = match self.motor.plugins().navegador() {
+                    engine::plugins::Situacao::Pronto(n) => n.ficha.versao,
+                    _ => String::new(),
+                };
+                // o diálogo já mostra o erro destes, ao vivo
+                let ruim = engine::plugins::navegador::conferir_home_env(&env).is_err()
+                    || engine::plugins::navegador::subpasta_home(&layout, &versao).is_err();
+                if ruim {
+                    self.listas.erro_dialogo = None;
+                    self.tocar_som(Som::Atencao);
+                    return;
+                }
+                self.plugins.quadro = None;
+                match self.motor.plugins().gravar_compat_do_navegador(&env, &layout) {
+                    Ok(f) => {
+                        self.listas.erro_dialogo = None;
+                        self.fechar_dialogo(window, cx);
+                        self.avisar(trf!("Ficha de {nome} salva", nome = f.nome), false);
+                        self.tocar_som(Som::Chegou);
+                    }
+                    Err(e) => {
+                        self.listas.erro_dialogo = Some(e.to_string());
+                        self.tocar_som(Som::Atencao);
+                    }
                 }
             }
             _ => {}

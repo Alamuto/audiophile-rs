@@ -3869,6 +3869,18 @@ t-609f4f27 = { $plugin } has no version for this computer
 # tr: the manifest came with the package; edit it yourself
 t-fdd01e39 = the manifest came with the package; edit it yourself
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: the app doesn't let you use the variable {k}
+t-aa753234 = home_env: the app doesn't let you use the variable { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: use only uppercase letters without accents, numbers and _
+t-c75ba360 = home_env: use only uppercase letters without accents, numbers and _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: a single folder name, without .., / or \\ (can include {marca})
+t-9ab2260b = home_layout: a single folder name, without .., / or \ (can include { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: this is not a browser package
 t-71b10fdf = this is not a browser package
@@ -12118,6 +12130,14 @@ t-cb3d1cb6 = Albums missing from { $artista }
 # tr: “{nome}” imported
 t-f40cab2c = “{ $nome }” imported
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: The folder the plugin looks for inside, one level only; {marca} becomes the version.
+t-35fd85a1 = The folder the plugin looks for inside, one level only; { $marca } becomes the version.
+
+# pt: Abrir o arquivo
+# tr: Open the file
+t-f3f1f66d = Open the file
+
 # pt: Abrir o site do plugin
 # tr: Open the plugin's website
 t-742af1e9 = Open the plugin's website
@@ -12153,6 +12173,10 @@ t-dbd736cd = Choose file…
 # pt: Falta um programa
 # tr: Missing a program
 t-93caf61a = Missing a program
+
+# pt: Ficha do navegador
+# tr: Browser manifest
+t-0496f1a2 = Browser manifest
 
 # pt: Instalados
 # tr: Installed
@@ -12190,6 +12214,14 @@ t-c75276b4 = The file for { $nome } is gone. Choose it again
 # tr: The browser file is gone. Choose it again
 t-e8f85e88 = The browser file is gone. Choose it again
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: The name the plugin reads, in uppercase. Only plugins that ask for a browser receive it.
+t-bc9772c4 = The name the plugin reads, in uppercase. Only plugins that ask for a browser receive it.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: The plugin will find the program at {caminho}
+t-940e8a99 = The plugin will find the program at { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Your rules file has an error and isn't being applied. The app's rules still are.
 t-39b4af52 = Your rules file has an error and isn't being applied. The app's rules still are.
@@ -12222,6 +12254,10 @@ t-c5814c7d = How many requests the plugins download together
 # tr: Rules
 t-752ec18d = Rules
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: No subfolder: the variable gets the package folder
+t-3b31d64a = No subfolder: the variable gets the package folder
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Accepts .fext or .zip. The app shows what it does before installing
 t-adb78637 = Accepts .fext or .zip. The app shows what it does before installing
@@ -12233,6 +12269,14 @@ t-1edd5395 = Drop one or more plugins here
 # pt: Suas regras
 # tr: Your rules
 t-a95345d7 = Your rules
+
+# pt: Subpasta (home_layout)
+# tr: Subfolder (home_layout)
+t-b2170371 = Subfolder (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Only for plugins made for Flacora (.fext) that look for the browser in their own folder. Fill in what the plugin asks for; empty, nothing changes.
+t-1f116d0b = Only for plugins made for Flacora (.fext) that look for the browser in their own folder. Fill in what the plugin asks for; empty, nothing changes.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: It has an error, and until you fix it no plugin can use a browser. {e}
@@ -12253,6 +12297,10 @@ t-2c7485d3 = A text file with what each service may do. It applies as soon as yo
 # pt: Vale para os plugins que aceitam um limite
 # tr: Applies to plugins that accept a limit
 t-bfc4c342 = Applies to plugins that accept a limit
+
+# pt: Variável da pasta (home_env)
+# tr: Folder variable (home_env)
+t-b3d845ea = Folder variable (home_env)
 
 # pt: Velocidade máxima
 # tr: Maximum speed
@@ -15133,6 +15181,10 @@ t-79422e3b = Discord on: it shows on your profile when something plays
 # pt: Falando com o Last.fm…
 # tr: Talking to Last.fm…
 t-0624c577 = Talking to Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: {nome}'s manifest saved
+t-ac137605 = { $nome }'s manifest saved
 
 # pt: ID do aplicativo (só números)
 # tr: Application ID (numbers only)

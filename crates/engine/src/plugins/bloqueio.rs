@@ -141,7 +141,9 @@ impl Bloqueios {
     }
 
     pub(super) fn navegador(&self, pasta: &Path, f: &FichaNavegador) -> Option<Decisao> {
-        let textos = [&f.id, &f.nome, &f.protocolo]
+        // os campos de compatibilidade valem como o `env` de uma ficha de plugin
+        let subpasta = f.subpasta().ok().flatten().unwrap_or_default();
+        let textos = [&f.id, &f.nome, &f.protocolo, &f.home_env, &f.home_layout, &subpasta]
             .into_iter()
             .chain(f.executavel.values())
             .chain(&f.args);

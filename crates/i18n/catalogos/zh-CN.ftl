@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } 没有适用于这台电脑的版本
 # tr: 清单文件已随安装包提供；请你自行编辑。
 t-fdd01e39 = 清单文件已随安装包提供；请你自行编辑。
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env：应用不允许使用变量 {k}
+t-aa753234 = home_env：应用不允许使用变量 { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env：只能使用不带重音的大写字母、数字和 _
+t-c75ba360 = home_env：只能使用不带重音的大写字母、数字和 _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout：只能是一个文件夹名，不能含 .., / 或 \\（可包含 {marca}）
+t-9ab2260b = home_layout：只能是一个文件夹名，不能含 .., / 或 \（可包含 { $marca }）
+
 # pt: isto não é um pacote de navegador
 # tr: 这不是浏览器包
 t-71b10fdf = 这不是浏览器包
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = { $artista } 缺少的专辑
 # tr: 已导入“{nome}”
 t-f40cab2c = 已导入“{ $nome }”
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: 插件在其中查找的文件夹，仅一级；{marca} 会变成版本号。
+t-35fd85a1 = 插件在其中查找的文件夹，仅一级；{ $marca } 会变成版本号。
+
+# pt: Abrir o arquivo
+# tr: 打开文件
+t-f3f1f66d = 打开文件
+
 # pt: Abrir o site do plugin
 # tr: 打开插件网站
 t-742af1e9 = 打开插件网站
@@ -12156,6 +12176,10 @@ t-dbd736cd = 选择文件…
 # pt: Falta um programa
 # tr: 缺少程序
 t-93caf61a = 缺少程序
+
+# pt: Ficha do navegador
+# tr: 浏览器清单
+t-0496f1a2 = 浏览器清单
 
 # pt: Instalados
 # tr: 已安装
@@ -12193,6 +12217,14 @@ t-c75276b4 = { $nome } 的文件已不见了。请重新选择
 # tr: 浏览器文件已不见了。请重新选择
 t-e8f85e88 = 浏览器文件已不见了。请重新选择
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: 插件读取的名称，大写。只有请求浏览器的插件才会获得。
+t-bc9772c4 = 插件读取的名称，大写。只有请求浏览器的插件才会获得。
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: 插件将在 {caminho} 找到程序
+t-940e8a99 = 插件将在 { $caminho } 找到程序
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: 你的规则文件有错误,未生效。应用自带的规则仍然有效。
 t-39b4af52 = 你的规则文件有错误,未生效。应用自带的规则仍然有效。
@@ -12225,6 +12257,10 @@ t-c5814c7d = 插件同时下载的点播数量
 # tr: 规则
 t-752ec18d = 规则
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: 无子文件夹：变量获得软件包所在文件夹
+t-3b31d64a = 无子文件夹：变量获得软件包所在文件夹
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: 支持 .fext 或 .zip。安装前应用会显示它的作用
 t-adb78637 = 支持 .fext 或 .zip。安装前应用会显示它的作用
@@ -12236,6 +12272,14 @@ t-1edd5395 = 将一个或多个插件拖放到这里
 # pt: Suas regras
 # tr: 你的规则
 t-a95345d7 = 你的规则
+
+# pt: Subpasta (home_layout)
+# tr: 子文件夹（home_layout）
+t-b2170371 = 子文件夹（home_layout）
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: 仅适用于为 Flacora（.fext）制作、在自己文件夹中查找浏览器的插件。按插件要求填写；留空则不做任何更改。
+t-1f116d0b = 仅适用于为 Flacora（.fext）制作、在自己文件夹中查找浏览器的插件。按插件要求填写；留空则不做任何更改。
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: 有错误，在你修正之前，没有任何插件能使用浏览器。{e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = 一个写明各服务权限的文本文件。保存后立即生效
 # pt: Vale para os plugins que aceitam um limite
 # tr: 适用于可设置上限的插件
 t-bfc4c342 = 适用于可设置上限的插件
+
+# pt: Variável da pasta (home_env)
+# tr: 文件夹变量（home_env）
+t-b3d845ea = 文件夹变量（home_env）
 
 # pt: Velocidade máxima
 # tr: 最高速度
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord 已开启：有内容播放时会显示在你的个人资�
 # pt: Falando com o Last.fm…
 # tr: 正在与 Last.fm 通信…
 t-0624c577 = 正在与 Last.fm 通信…
+
+# pt: Ficha de {nome} salva
+# tr: {nome} 的清单已保存
+t-ac137605 = { $nome } 的清单已保存
 
 # pt: ID do aplicativo (só números)
 # tr: 应用 ID（仅数字）

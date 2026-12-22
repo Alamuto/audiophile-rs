@@ -2858,6 +2858,7 @@ impl Casca {
             Dialogo::Queda => (520.0, self.dialogo_queda(v, cx)),
             Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
             Dialogo::Atalhos => (720.0, self.dialogo_atalhos(v, altura, cx)),
+            Dialogo::FichaNavegador => (560.0, self.dialogo_ficha_navegador(v, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);

@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } har ingen version för den här datorn
 # tr: manifestet följde med paketet; redigera det själv
 t-fdd01e39 = manifestet följde med paketet; redigera det själv
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: appen tillåter inte variabeln {k}
+t-aa753234 = home_env: appen tillåter inte variabeln { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: använd bara versaler utan accenter, siffror och _
+t-c75ba360 = home_env: använd bara versaler utan accenter, siffror och _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: bara ett mappnamn, utan .., / eller \\ (kan innehålla {marca})
+t-9ab2260b = home_layout: bara ett mappnamn, utan .., / eller \ (kan innehålla { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: det här är inte ett webbläsarpaket
 t-71b10fdf = det här är inte ett webbläsarpaket
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Album som saknas av { $artista }
 # tr: ”{nome}” importerades
 t-f40cab2c = ”{ $nome }” importerades
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Mappen som pluginet letar efter inuti, bara en nivå; {marca} blir versionen.
+t-35fd85a1 = Mappen som pluginet letar efter inuti, bara en nivå; { $marca } blir versionen.
+
+# pt: Abrir o arquivo
+# tr: Öppna filen
+t-f3f1f66d = Öppna filen
+
 # pt: Abrir o site do plugin
 # tr: Öppna tilläggets webbplats
 t-742af1e9 = Öppna tilläggets webbplats
@@ -12156,6 +12176,10 @@ t-dbd736cd = Välj fil…
 # pt: Falta um programa
 # tr: Ett program saknas
 t-93caf61a = Ett program saknas
+
+# pt: Ficha do navegador
+# tr: Webbläsarens manifest
+t-0496f1a2 = Webbläsarens manifest
 
 # pt: Instalados
 # tr: Installerade
@@ -12193,6 +12217,14 @@ t-c75276b4 = Filen för { $nome } är borta. Välj den igen
 # tr: Webbläsarfilen är borta. Välj den igen
 t-e8f85e88 = Webbläsarfilen är borta. Välj den igen
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Namnet som pluginet läser, med versaler. Bara plugin som begär en webbläsare får det.
+t-bc9772c4 = Namnet som pluginet läser, med versaler. Bara plugin som begär en webbläsare får det.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Pluginet hittar programmet i {caminho}
+t-940e8a99 = Pluginet hittar programmet i { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Din regelfil har ett fel och gäller inte. Appens regler gäller fortfarande.
 t-39b4af52 = Din regelfil har ett fel och gäller inte. Appens regler gäller fortfarande.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Hur många begäranden tilläggen laddar ner samtidigt
 # tr: Regler
 t-752ec18d = Regler
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Ingen undermapp: variabeln får paketets mapp
+t-3b31d64a = Ingen undermapp: variabeln får paketets mapp
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext eller .zip går bra. Appen visar vad det gör före installationen
 t-adb78637 = {""}.fext eller .zip går bra. Appen visar vad det gör före installationen
@@ -12236,6 +12272,14 @@ t-1edd5395 = Släpp ett eller flera tillägg här
 # pt: Suas regras
 # tr: Dina regler
 t-a95345d7 = Dina regler
+
+# pt: Subpasta (home_layout)
+# tr: Undermapp (home_layout)
+t-b2170371 = Undermapp (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Endast för plugin gjorda för Flacora (.fext) som söker webbläsaren i en egen mapp. Fyll i det pluginet begär; tomt, då ändras inget.
+t-1f116d0b = Endast för plugin gjorda för Flacora (.fext) som söker webbläsaren i en egen mapp. Fyll i det pluginet begär; tomt, då ändras inget.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Det finns ett fel, och tills du rättar det kan inga tillägg använda en webbläsare. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = En textfil med vad varje tjänst får göra. Gäller så fort du sp
 # pt: Vale para os plugins que aceitam um limite
 # tr: Gäller tillägg som accepterar en gräns
 t-bfc4c342 = Gäller tillägg som accepterar en gräns
+
+# pt: Variável da pasta (home_env)
+# tr: Mappvariabel (home_env)
+t-b3d845ea = Mappvariabel (home_env)
 
 # pt: Velocidade máxima
 # tr: Högsta hastighet
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord är på: det visas på din profil när något spelas
 # pt: Falando com o Last.fm…
 # tr: Pratar med Last.fm…
 t-0624c577 = Pratar med Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifestet för {nome} sparades
+t-ac137605 = Manifestet för { $nome } sparades
 
 # pt: ID do aplicativo (só números)
 # tr: Program-ID (bara siffror)

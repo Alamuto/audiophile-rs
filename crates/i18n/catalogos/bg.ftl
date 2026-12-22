@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } няма версия за този компютър
 # tr: манифестът дойде в пакета; редактирайте го сами
 t-fdd01e39 = манифестът дойде в пакета; редактирайте го сами
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: приложението не позволява използването на променливата {k}
+t-aa753234 = home_env: приложението не позволява използването на променливата { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: използвайте само главни букви без диакритични знаци, цифри и _
+t-c75ba360 = home_env: използвайте само главни букви без диакритични знаци, цифри и _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: само едно име на папка, без .., / или \\ (може да съдържа {marca})
+t-9ab2260b = home_layout: само едно име на папка, без .., / или \ (може да съдържа { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: това не е браузър пакет
 t-71b10fdf = това не е браузър пакет
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Албуми, които липсват от { $artista }
 # tr: „{nome}“ е импортиран
 t-f40cab2c = „{ $nome }“ е импортиран
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Папката, която приставката търси вътре, само едно ниво; {marca} се заменя с версията.
+t-35fd85a1 = Папката, която приставката търси вътре, само едно ниво; { $marca } се заменя с версията.
+
+# pt: Abrir o arquivo
+# tr: Отваряне на файла
+t-f3f1f66d = Отваряне на файла
+
 # pt: Abrir o site do plugin
 # tr: Отвори сайта на плъгина
 t-742af1e9 = Отвори сайта на плъгина
@@ -12156,6 +12176,10 @@ t-dbd736cd = Избери файл…
 # pt: Falta um programa
 # tr: Липсва програма
 t-93caf61a = Липсва програма
+
+# pt: Ficha do navegador
+# tr: Манифест на браузъра
+t-0496f1a2 = Манифест на браузъра
 
 # pt: Instalados
 # tr: Инсталирани
@@ -12193,6 +12217,14 @@ t-c75276b4 = Файлът за { $nome } е изчезнал. Изберете �
 # tr: Файлът на браузъра е изчезнал. Изберете го отново
 t-e8f85e88 = Файлът на браузъра е изчезнал. Изберете го отново
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Името, което приставката чете, с главни букви. Само приставки, които искат браузър, го получават.
+t-bc9772c4 = Името, което приставката чете, с главни букви. Само приставки, които искат браузър, го получават.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Приставката ще намери програмата в {caminho}
+t-940e8a99 = Приставката ще намери програмата в { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: В твоя файл с правила има грешка и той не важи. Правилата на приложението продължават да важат.
 t-39b4af52 = В твоя файл с правила има грешка и той не важи. Правилата на приложението продължават да важат.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Колко поръчки свалят приставките за�
 # tr: Правила
 t-752ec18d = Правила
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Без подпапка: променливата получава папката на пакета
+t-3b31d64a = Без подпапка: променливата получава папката на пакета
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Става .fext или .zip. Приложението показва какво прави, преди да го инсталира
 t-adb78637 = Става .fext или .zip. Приложението показва какво прави, преди да го инсталира
@@ -12236,6 +12272,14 @@ t-1edd5395 = Пуснете тук един или повече плъгини
 # pt: Suas regras
 # tr: Твоите правила
 t-a95345d7 = Твоите правила
+
+# pt: Subpasta (home_layout)
+# tr: Подпапка (home_layout)
+t-b2170371 = Подпапка (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Само за приставки, направени за Flacora (.fext), които търсят браузъра в собствена папка. Попълнете според искането на приставката; празно — нищо не се променя.
+t-1f116d0b = Само за приставки, направени за Flacora (.fext), които търсят браузъра в собствена папка. Попълнете според искането на приставката; празно — нищо не се променя.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Има грешка и докато я поправите, никой плъгин не може да използва браузър. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Текстов файл с това какво може всяка 
 # pt: Vale para os plugins que aceitam um limite
 # tr: Важи за плъгините, които приемат ограничение
 t-bfc4c342 = Важи за плъгините, които приемат ограничение
+
+# pt: Variável da pasta (home_env)
+# tr: Променлива на папката (home_env)
+t-b3d845ea = Променлива на папката (home_env)
 
 # pt: Velocidade máxima
 # tr: Максимална скорост
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord е включен: показва се в профила в
 # pt: Falando com o Last.fm…
 # tr: Свързваме се с Last.fm…
 t-0624c577 = Свързваме се с Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Манифестът на {nome} е запазен
+t-ac137605 = Манифестът на { $nome } е запазен
 
 # pt: ID do aplicativo (só números)
 # tr: ID на приложението (само цифри)

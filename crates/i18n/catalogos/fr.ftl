@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } n'a pas de version pour cet ordinateur
 # tr: le manifeste est fourni avec le paquet ; modifiez-le vous-même
 t-fdd01e39 = le manifeste est fourni avec le paquet ; modifiez-le vous-même
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env : l'application ne permet pas d'utiliser la variable {k}
+t-aa753234 = home_env : l'application ne permet pas d'utiliser la variable { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env : utilisez uniquement des majuscules sans accent, des chiffres et _
+t-c75ba360 = home_env : utilisez uniquement des majuscules sans accent, des chiffres et _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout : un seul nom de dossier, sans .., / ni \\ (peut contenir {marca})
+t-9ab2260b = home_layout : un seul nom de dossier, sans .., / ni \ (peut contenir { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: ce n'est pas un paquet de navigateur
 t-71b10fdf = ce n'est pas un paquet de navigateur
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Albums manquants de { $artista }
 # tr: « {nome} » importée
 t-f40cab2c = « { $nome } » importée
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Le dossier que le plugin cherche à l'intérieur, un seul niveau ; {marca} devient la version.
+t-35fd85a1 = Le dossier que le plugin cherche à l'intérieur, un seul niveau ; { $marca } devient la version.
+
+# pt: Abrir o arquivo
+# tr: Ouvrir le fichier
+t-f3f1f66d = Ouvrir le fichier
+
 # pt: Abrir o site do plugin
 # tr: Ouvrir le site du plugin
 t-742af1e9 = Ouvrir le site du plugin
@@ -12156,6 +12176,10 @@ t-dbd736cd = Choisir le fichier…
 # pt: Falta um programa
 # tr: Un programme manque
 t-93caf61a = Un programme manque
+
+# pt: Ficha do navegador
+# tr: Manifeste du navigateur
+t-0496f1a2 = Manifeste du navigateur
 
 # pt: Instalados
 # tr: Installés
@@ -12193,6 +12217,14 @@ t-c75276b4 = Le fichier de { $nome } a disparu. Choisissez-le à nouveau
 # tr: Le fichier du navigateur a disparu. Choisissez-le à nouveau
 t-e8f85e88 = Le fichier du navigateur a disparu. Choisissez-le à nouveau
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Le nom lu par le plugin, en majuscules. Seuls les plugins qui demandent un navigateur le reçoivent.
+t-bc9772c4 = Le nom lu par le plugin, en majuscules. Seuls les plugins qui demandent un navigateur le reçoivent.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Le plugin trouvera le programme dans {caminho}
+t-940e8a99 = Le plugin trouvera le programme dans { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Votre fichier de règles contient une erreur et n'est pas appliqué. Celles de l'application le sont toujours.
 t-39b4af52 = Votre fichier de règles contient une erreur et n'est pas appliqué. Celles de l'application le sont toujours.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Nombre de demandes téléchargées ensemble par les plugins
 # tr: Règles
 t-752ec18d = Règles
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Sans sous-dossier : la variable reçoit le dossier du paquet
+t-3b31d64a = Sans sous-dossier : la variable reçoit le dossier du paquet
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Accepte .fext ou .zip. L'application montre ce qu'il fait avant d'installer
 t-adb78637 = Accepte .fext ou .zip. L'application montre ce qu'il fait avant d'installer
@@ -12236,6 +12272,14 @@ t-1edd5395 = Déposez ici un ou plusieurs plugins
 # pt: Suas regras
 # tr: Vos règles
 t-a95345d7 = Vos règles
+
+# pt: Subpasta (home_layout)
+# tr: Sous-dossier (home_layout)
+t-b2170371 = Sous-dossier (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Uniquement pour les plugins créés pour Flacora (.fext) qui cherchent le navigateur dans leur propre dossier. Remplissez avec ce que demande le plugin ; vide, rien ne change.
+t-1f116d0b = Uniquement pour les plugins créés pour Flacora (.fext) qui cherchent le navigateur dans leur propre dossier. Remplissez avec ce que demande le plugin ; vide, rien ne change.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Il y a une erreur, et tant que vous ne la corrigez pas, aucun plugin ne peut utiliser de navigateur. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Un fichier texte qui dit ce que chaque service peut faire. Appliqu�
 # pt: Vale para os plugins que aceitam um limite
 # tr: Valable pour les plugins qui acceptent une limite
 t-bfc4c342 = Valable pour les plugins qui acceptent une limite
+
+# pt: Variável da pasta (home_env)
+# tr: Variable de dossier (home_env)
+t-b3d845ea = Variable de dossier (home_env)
 
 # pt: Velocidade máxima
 # tr: Vitesse maximale
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord activé : s'affiche sur votre profil quand quelque chose es
 # pt: Falando com o Last.fm…
 # tr: Communication avec Last.fm…
 t-0624c577 = Communication avec Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifeste de {nome} enregistré
+t-ac137605 = Manifeste de { $nome } enregistré
 
 # pt: ID do aplicativo (só números)
 # tr: ID de l'application (chiffres uniquement)

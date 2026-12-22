@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 use engine::plugins::regras::Regra;
 use engine::plugins::servico::Saude;
 use engine::plugins::{Efeito, Estado, Ficha, FichaNavegador, Plugin, Situacao, Tipo};
-use gpui_kit::{Context, PathPromptOptions};
+use gpui_kit::{Context, PathPromptOptions, Window};
 use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca};
@@ -40,8 +40,10 @@ pub enum AcaoPlugins {
     /// O menu dos programas do pacote, quando a ficha foi gerada pelo app.
     NavegadorProgramas,
     NavegadorPrograma(String),
-    /// Abre o `browser.json` instalado num editor.
+    /// Os campos de compatibilidade da ficha do navegador, num diálogo.
     NavegadorFicha,
+    /// Abre o `browser.json` instalado num editor.
+    NavegadorFichaArquivo,
     /// Os plugins de baixar antes do Soulseek.
     Primeiro(bool),
     Juntos(usize),
@@ -247,7 +249,7 @@ impl Casca {
         q
     }
 
-    pub fn executar_plugins(&mut self, a: &AcaoPlugins, cx: &mut Context<Self>) {
+    pub fn executar_plugins(&mut self, a: &AcaoPlugins, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoPlugins::Escolher => {
                 if std::mem::replace(&mut self.escolhendo, true) {
@@ -431,6 +433,11 @@ impl Casca {
                 }
             }
             AcaoPlugins::NavegadorFicha => {
+                if matches!(self.plugins_quadro().navegador, Situacao::Pronto(_)) {
+                    self.abrir_dialogo_servico(Dialogo::FichaNavegador, window, cx);
+                }
+            }
+            AcaoPlugins::NavegadorFichaArquivo => {
                 crate::config_ui::abrir_no_sistema(&self.motor.plugins().ficha_do_navegador())
             }
             AcaoPlugins::NavegadorRemoverJa => {

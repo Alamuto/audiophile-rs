@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } nie ma wersji dla tego komputera
 # tr: manifest przyszedł w pakiecie; edytuj go samodzielnie
 t-fdd01e39 = manifest przyszedł w pakiecie; edytuj go samodzielnie
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: aplikacja nie pozwala użyć zmiennej {k}
+t-aa753234 = home_env: aplikacja nie pozwala użyć zmiennej { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: używaj tylko wielkich liter bez znaków diakrytycznych, cyfr i _
+t-c75ba360 = home_env: używaj tylko wielkich liter bez znaków diakrytycznych, cyfr i _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: tylko jedna nazwa folderu, bez .., / ani \\ (może zawierać {marca})
+t-9ab2260b = home_layout: tylko jedna nazwa folderu, bez .., / ani \ (może zawierać { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: to nie jest pakiet przeglądarki
 t-71b10fdf = to nie jest pakiet przeglądarki
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Brakujące albumy: { $artista }
 # tr: „{nome}” zaimportowana
 t-f40cab2c = „{ $nome }” zaimportowana
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Folder, którego szuka wtyczka w środku, tylko jeden poziom; {marca} zamienia się na wersję.
+t-35fd85a1 = Folder, którego szuka wtyczka w środku, tylko jeden poziom; { $marca } zamienia się na wersję.
+
+# pt: Abrir o arquivo
+# tr: Otwórz plik
+t-f3f1f66d = Otwórz plik
+
 # pt: Abrir o site do plugin
 # tr: Otwórz stronę wtyczki
 t-742af1e9 = Otwórz stronę wtyczki
@@ -12156,6 +12176,10 @@ t-dbd736cd = Wybierz plik…
 # pt: Falta um programa
 # tr: Brakuje programu
 t-93caf61a = Brakuje programu
+
+# pt: Ficha do navegador
+# tr: Manifest przeglądarki
+t-0496f1a2 = Manifest przeglądarki
 
 # pt: Instalados
 # tr: Zainstalowane
@@ -12193,6 +12217,14 @@ t-c75276b4 = Plik { $nome } zniknął. Wybierz go ponownie
 # tr: Plik przeglądarki zniknął. Wybierz go ponownie
 t-e8f85e88 = Plik przeglądarki zniknął. Wybierz go ponownie
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Nazwa odczytywana przez wtyczkę, wielkimi literami. Otrzymują ją tylko wtyczki, które żądają przeglądarki.
+t-bc9772c4 = Nazwa odczytywana przez wtyczkę, wielkimi literami. Otrzymują ją tylko wtyczki, które żądają przeglądarki.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Wtyczka znajdzie program w {caminho}
+t-940e8a99 = Wtyczka znajdzie program w { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Twój plik reguł ma błąd i nie działa. Reguły aplikacji nadal obowiązują.
 t-39b4af52 = Twój plik reguł ma błąd i nie działa. Reguły aplikacji nadal obowiązują.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Ile zamówień wtyczki pobierają naraz
 # tr: Reguły
 t-752ec18d = Reguły
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Bez podfolderu: zmienna otrzymuje folder pakietu
+t-3b31d64a = Bez podfolderu: zmienna otrzymuje folder pakietu
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Może być .fext lub .zip. Aplikacja pokaże, co robi, przed instalacją
 t-adb78637 = Może być .fext lub .zip. Aplikacja pokaże, co robi, przed instalacją
@@ -12236,6 +12272,14 @@ t-1edd5395 = Upuść tutaj jedną lub więcej wtyczek
 # pt: Suas regras
 # tr: Twoje reguły
 t-a95345d7 = Twoje reguły
+
+# pt: Subpasta (home_layout)
+# tr: Podfolder (home_layout)
+t-b2170371 = Podfolder (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Tylko dla wtyczek stworzonych dla Flacora (.fext), które szukają przeglądarki we własnym folderze. Wpisz to, o co prosi wtyczka; puste — nic się nie zmienia.
+t-1f116d0b = Tylko dla wtyczek stworzonych dla Flacora (.fext), które szukają przeglądarki we własnym folderze. Wpisz to, o co prosi wtyczka; puste — nic się nie zmienia.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Jest błąd, a dopóki go nie naprawisz, żadna wtyczka nie może używać przeglądarki. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Plik tekstowy z tym, co wolno każdemu serwisowi. Działa od razu p
 # pt: Vale para os plugins que aceitam um limite
 # tr: Dotyczy wtyczek, które przyjmują limit
 t-bfc4c342 = Dotyczy wtyczek, które przyjmują limit
+
+# pt: Variável da pasta (home_env)
+# tr: Zmienna folderu (home_env)
+t-b3d845ea = Zmienna folderu (home_env)
 
 # pt: Velocidade máxima
 # tr: Maksymalna prędkość
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord włączony: pokazuje się w profilu, gdy coś jest odtwarza
 # pt: Falando com o Last.fm…
 # tr: Łączenie z Last.fm…
 t-0624c577 = Łączenie z Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifest {nome} zapisany
+t-ac137605 = Manifest { $nome } zapisany
 
 # pt: ID do aplicativo (só números)
 # tr: ID aplikacji (tylko cyfry)

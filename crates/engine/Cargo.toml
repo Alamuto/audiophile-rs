@@ -60,6 +60,8 @@ windows-sys = { version = "0.61", features = [
     "Win32_System_Power", "Win32_System_Registry", "Win32_Foundation",
     # o programa de um plugin e tudo o que ele abre num Job Object
     "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_Diagnostics_ToolHelp",
+    # a pasta-ponte do navegador para plugins .fext: uma junção de pasta (FSCTL_SET_REPARSE_POINT)
+    "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Ioctl",
 ] }
 
 [target.'cfg(unix)'.dependencies]

@@ -185,7 +185,7 @@ const VARIAVEIS_PROIBIDAS: &[&str] = &[
     "NO_PROXY",
 ];
 
-fn variavel_proibida(k: &str) -> bool {
+pub(super) fn variavel_proibida(k: &str) -> bool {
     let k = k.to_ascii_uppercase();
     k.is_empty()
         || k.contains(['=', '\0'])

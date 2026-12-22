@@ -113,6 +113,8 @@ pub(super) fn montar(pasta: &Path, id: String, nome: String, programa: &str) -> 
         protocolo: "desconhecido".into(),
         sha256: Some(BTreeMap::from([(plataforma().to_owned(), soma)])),
         gerada: true,
+        home_env: String::new(),
+        home_layout: String::new(),
     })
 }
 

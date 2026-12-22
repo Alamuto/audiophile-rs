@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } não tem versão para este computador
 # tr: a ficha veio no pacote; edite-a por si
 t-fdd01e39 = a ficha veio no pacote; edite-a por si
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: a aplicação não permite usar a variável {k}
+t-aa753234 = home_env: a aplicação não permite usar a variável { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: use apenas letras maiúsculas sem acento, números e _
+t-c75ba360 = home_env: use apenas letras maiúsculas sem acento, números e _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: um só nome de pasta, sem .., / ou \\ (pode ter {marca})
+t-9ab2260b = home_layout: um só nome de pasta, sem .., / ou \ (pode ter { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: isto não é um pacote de navegador
 t-71b10fdf = isto não é um pacote de navegador
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Álbuns em falta de { $artista }
 # tr: “{nome}” importada
 t-f40cab2c = “{ $nome }” importada
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: A pasta que o plugin procura lá dentro, apenas um nível; {marca} passa a ser a versão.
+t-35fd85a1 = A pasta que o plugin procura lá dentro, apenas um nível; { $marca } passa a ser a versão.
+
+# pt: Abrir o arquivo
+# tr: Abrir o ficheiro
+t-f3f1f66d = Abrir o ficheiro
+
 # pt: Abrir o site do plugin
 # tr: Abrir o site do plugin
 t-742af1e9 = Abrir o site do plugin
@@ -12156,6 +12176,10 @@ t-dbd736cd = Escolher ficheiro…
 # pt: Falta um programa
 # tr: Falta um programa
 t-93caf61a = Falta um programa
+
+# pt: Ficha do navegador
+# tr: Ficha do navegador
+t-0496f1a2 = Ficha do navegador
 
 # pt: Instalados
 # tr: Instalados
@@ -12193,6 +12217,14 @@ t-c75276b4 = O ficheiro de { $nome } desapareceu. Escolha de novo
 # tr: O ficheiro do navegador desapareceu. Escolha de novo
 t-e8f85e88 = O ficheiro do navegador desapareceu. Escolha de novo
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: O nome que o plugin lê, em maiúsculas. Só quem pede navegador o recebe.
+t-bc9772c4 = O nome que o plugin lê, em maiúsculas. Só quem pede navegador o recebe.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: O plugin vai encontrar o programa em {caminho}
+t-940e8a99 = O plugin vai encontrar o programa em { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: O seu ficheiro de regras tem um erro e não está a valer. As da aplicação continuam.
 t-39b4af52 = O seu ficheiro de regras tem um erro e não está a valer. As da aplicação continuam.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Quantos pedidos os plugins transferem juntos
 # tr: Regras
 t-752ec18d = Regras
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Sem subpasta: a variável recebe a pasta do pacote
+t-3b31d64a = Sem subpasta: a variável recebe a pasta do pacote
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Serve .fext ou .zip. A aplicação mostra o que ele faz antes de instalar
 t-adb78637 = Serve .fext ou .zip. A aplicação mostra o que ele faz antes de instalar
@@ -12236,6 +12272,14 @@ t-1edd5395 = Largue aqui um ou vários plugins
 # pt: Suas regras
 # tr: As suas regras
 t-a95345d7 = As suas regras
+
+# pt: Subpasta (home_layout)
+# tr: Subpasta (home_layout)
+t-b2170371 = Subpasta (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Apenas para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+t-1f116d0b = Apenas para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Há um erro, e até corrigir não há nenhum plugin a usar navegador. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Um ficheiro de texto com o que cada serviço pode. Vale assim que o
 # pt: Vale para os plugins que aceitam um limite
 # tr: Vale para os plugins que aceitam um limite
 t-bfc4c342 = Vale para os plugins que aceitam um limite
+
+# pt: Variável da pasta (home_env)
+# tr: Variável da pasta (home_env)
+t-b3d845ea = Variável da pasta (home_env)
 
 # pt: Velocidade máxima
 # tr: Velocidade máxima
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord ativado: aparece no perfil quando algo for reproduzido
 # pt: Falando com o Last.fm…
 # tr: A comunicar com o Last.fm…
 t-0624c577 = A comunicar com o Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Ficha de {nome} guardada
+t-ac137605 = Ficha de { $nome } guardada
 
 # pt: ID do aplicativo (só números)
 # tr: ID da aplicação (só números)

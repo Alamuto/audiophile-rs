@@ -36,6 +36,8 @@ Um `.zip` (ou uma pasta) com o navegador. A ficha `browser.json` na raiz é opci
 | `protocol` | texto livre: como se fala com o navegador. O app não o interpreta, só repassa. Se o protocolo mudar de forma incompatível, mude o texto |
 | `sha256` | opcional: a soma do programa principal de cada plataforma, conferida ao instalar |
 | `generated` | opcional: `true` quando quem montou a ficha foi o app |
+| `home_env` | opcional: para plugins feitos para o Flacora (`.fext`). O nome da variável em que o plugin espera a pasta do navegador. Veja [Plugins do Flacora](#plugins-do-flacora-fext) |
+| `home_layout` | opcional: o nome da subpasta que esse plugin procura dentro da pasta; `{version}` vira a `version` |
 
 Limites do navegador: 8192 arquivos (numa pasta, as subpastas também contam) e 4 GB descompactados, conferidos durante a
 extração. Os plugins continuam com 256 arquivos e 1 GB. Um caminho que sai do pacote ou um atalho faz o pacote ser
@@ -56,13 +58,16 @@ nas próximas vezes. Uma ficha que vem no pacote manda sempre e não é tocada.
 | `args` | vazio: o app não acrescenta nenhum argumento |
 | `sha256` | a soma do programa escolhido |
 
-A tela avisa que a ficha foi gerada, mostra o programa escolhido e deixa trocá-lo por outro da lista de candidatos (a
-ficha é refeita com o novo programa). **Editar a ficha** abre o `browser.json` instalado num editor. A lista de bloqueio
-vale para a ficha gerada do mesmo jeito.
+A ficha gerada deixa `home_env` e `home_layout` vazios. A tela avisa que a ficha foi gerada, mostra o programa
+escolhido e deixa trocá-lo por outro da lista de candidatos (a ficha é refeita com o novo programa). A lista de bloqueio vale para a ficha gerada do mesmo jeito.
+
+**Editar a ficha** (o lápis, para qualquer ficha, gerada ou não) mostra os dois campos de
+[compatibilidade](#plugins-do-flacora-fext) e confere os valores ao salvar; **Abrir o arquivo** abre o `browser.json`
+instalado num editor.
 
 ## O que o plugin recebe
 
-Só o plugin com `"browser": true` no `extension.json`. Os outros não veem nenhuma destas variáveis.
+Só o plugin com `"browser": true` no `extension.json`. Os outros não veem nenhuma destas variáveis (nem a de `home_env`).
 
 | variável | valor |
 |---|---|
@@ -75,7 +80,51 @@ Só o plugin com `"browser": true` no `extension.json`. Os outros não veem nenh
 Nos `args` e no `env` do `extension.json`, a marca `{browser}` vira a pasta do pacote instalado.
 
 Não existe variável com nome de navegador. Um plugin feito para um navegador certo, que espera uma variável ou uma pasta
-própria dele, precisa ser adaptado para ler estas.
+própria dele, precisa ser adaptado para ler estas, a não ser que seja um plugin do Flacora (a seção a seguir).
+
+## Plugins do Flacora (.fext)
+
+Um plugin feito para o Flacora com `"browser": true` não lê `AUDIOPHILE_BROWSER`: ele recebe uma **pasta**, numa
+variável própria (`<NOME>_HOME`) e em `{browser}`, e procura o programa sozinho lá dentro, numa subpasta
+`<prefixo>-<versão>`. A pasta do pacote instalado não tem esse formato. Os dois campos da ficha resolvem isso sem mexer
+no plugin nem no pacote:
+
+```json
+{
+  "id": "navegador-exemplo",
+  "name": "Navegador Exemplo",
+  "version": "1.2.3",
+  "executable": { "windows-x64": "bin/navegador.exe" },
+  "protocol": "exemplo-1",
+  "home_env": "NAVEGADOR_EXEMPLO_HOME",
+  "home_layout": "motor-{version}"
+}
+```
+
+O nome da variável e o da subpasta são os que o plugin espera; veja na documentação dele.
+
+- `home_env`: só `A-Z`, `0-9` e `_`; não pode começar com `AUDIOPHILE_` ou `FLACORA_` nem ser uma variável que muda
+  como um programa carrega ou se conecta (`PATH`, `LD_PRELOAD`, `TEMP`, proxies…).
+- `home_layout`: um nome de pasta só, de um nível, sem `..`, `/`, `\`, `:` nem outras chaves além de `{version}`.
+
+Valores ruins são recusados ao instalar o pacote e ao salvar na tela.
+
+Com `home_layout`, a cada execução o app monta uma **pasta-ponte** em `plugins\tmp\navegador`, junto do perfil, com uma
+só subpasta: `motor-1.2.3`, que é um link para a pasta do programa (`bin`). No Windows o link é uma junção de pasta, que
+qualquer usuário pode criar; no Linux e no macOS, um link simbólico. Nada é copiado. O plugin recebe:
+
+| | sem `home_layout` | com `home_layout` |
+|---|---|---|
+| `home_env` | a pasta do pacote | a pasta-ponte |
+| `{browser}` | a pasta do pacote | a pasta-ponte |
+
+Assim o plugin acha `NAVEGADOR_EXEMPLO_HOME\motor-1.2.3\navegador.exe`. As variáveis `AUDIOPHILE_BROWSER*` continuam
+iguais. Só os plugins com `"browser": true` recebem `home_env`; nos outros, a variável é tirada do ambiente. Se a ficha
+do próprio plugin declara a mesma variável em `env`, vale a do plugin. A lista de bloqueio olha também `home_env` e
+`home_layout`, como olha o `env` de um plugin.
+
+Quando o plugin acaba, a ponte some como o perfil: o app apaga só o link, sem entrar nele, e o navegador instalado fica
+intacto.
 
 ## Ciclo de vida
 
@@ -87,7 +136,7 @@ própria dele, precisa ser adaptado para ler estas.
 4. O app cria a pasta de perfil e abre o plugin. O plugin abre o navegador, com os `args`, e passa o perfil do jeito que
    o protocolo mandar.
 5. Quando o plugin acaba (bem, com erro, cancelado ou fora do prazo), o app encerra à força tudo o que ele abriu e apaga
-   o perfil. Não há aviso antes: grave o que importa no `{output}` antes de sair.
+   o perfil (e a pasta-ponte, se houver). Não há aviso antes: grave o que importa no `{output}` antes de sair.
 
 Prazos: 6 horas para baixar, 60 segundos para procurar, letras e links, 2 minutos para dados das músicas.
 
@@ -112,7 +161,8 @@ O app não tem nada para burlar CAPTCHA ou detecção de robôs, e este contrato
 O app recusa os navegadores e plugins que casam com a lista de bloqueio: a que vem com ele e os arquivos `.toml` da pasta
 `plugins/bloqueio` da pessoa, que só soma. A comparação ignora maiúsculas, espaços e sinais, e olha:
 
-- no navegador: `id`, `name`, `protocol`, `args`, os caminhos em `executable` e os nomes dos arquivos do pacote;
+- no navegador: `id`, `name`, `protocol`, `args`, `home_env`, `home_layout` (também já com a versão), os caminhos em
+  `executable` e os nomes dos arquivos do pacote;
 - no plugin: `id`, `name`, `args`, `env`, os caminhos em `executable` e os nomes dos arquivos do pacote.
 
 ```toml

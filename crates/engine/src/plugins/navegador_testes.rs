@@ -28,6 +28,7 @@ fn ficha_nav(programa: &str) -> FichaNavegador {
         protocolo: "exemplo-1".into(),
         sha256: None,
         gerada: false,
+        ..Default::default()
     }
 }
 
@@ -604,4 +605,319 @@ fn o_id_gerado_segue_o_contrato() {
         assert!(super::super::ficha::id_valido(&gerada::id_de(nome)));
     }
     assert_eq!(gerada::id_de(&"x".repeat(100)).len(), 64);
+}
+
+// ---- plugins feitos para outro app (.fext): home_env e home_layout ----
+
+const VAR: &str = "NAVEGADOR_EXEMPLO_HOME";
+
+/// O plugin de outro app: procura `motor-*/<programa>` na pasta da variável e diz o que achou.
+const PROCURA: &str = if cfg!(windows) {
+    "@echo off\r\nif not defined NAVEGADOR_EXEMPLO_HOME (echo nada& exit /b 0)\r\necho home[%NAVEGADOR_EXEMPLO_HOME%]\r\necho browser[%~3]\r\nfor /d %%d in (\"%NAVEGADOR_EXEMPLO_HOME%\\motor-*\") do if exist \"%%d\\p.cmd\" echo achou[%%d\\p.cmd]\r\n"
+} else {
+    "#!/bin/sh\nif [ -z \"${NAVEGADOR_EXEMPLO_HOME+x}\" ]; then echo nada; exit 0; fi\necho \"home[$NAVEGADOR_EXEMPLO_HOME]\"\necho \"browser[$3]\"\nfor d in \"$NAVEGADOR_EXEMPLO_HOME\"/motor-*; do if [ -f \"$d/p.sh\" ]; then echo \"achou[$d/p.sh]\"; fi; done\n"
+};
+
+/// Instala um `.fext` de verdade (cifrado como o formato manda) com o script `PROCURA`.
+fn plugin_fext(c: &Plugins, d: &Path, id: &str, navegador: bool) -> Plugin {
+    use aes_gcm::aead::{Aead, KeyInit, Payload};
+    let ficha = Ficha {
+        sites: vec!["rede.example".into()],
+        executavel: [(plataforma().to_owned(), SCRIPT.to_owned())].into(),
+        args: vec!["{url}".into(), "{output}".into(), "{browser}".into()],
+        navegador,
+        ..Ficha::de_teste(id)
+    };
+    let z = zip_com(&[
+        ("extension.json", serde_json::to_string(&ficha).unwrap().as_bytes()),
+        (SCRIPT, PROCURA.as_bytes()),
+    ]);
+    let cifrado = aes_gcm::Aes256Gcm::new(super::super::CHAVE.into())
+        .encrypt(
+            &[3u8; 12].into(),
+            Payload {
+                msg: &z,
+                aad: super::super::CABECALHO,
+            },
+        )
+        .unwrap();
+    let mut fext = super::super::CABECALHO.to_vec();
+    fext.extend([3u8; 12]);
+    fext.extend(cifrado);
+    let arquivo = d.join(format!("{id}.fext"));
+    std::fs::write(&arquivo, fext).unwrap();
+    c.instalar(&arquivo, false).unwrap();
+    c.listar().into_iter().find(|p| p.ficha.id == id).unwrap()
+}
+
+fn entre<'a>(v: &'a [String], marca: &str) -> Option<&'a str> {
+    v.iter().find_map(|l| l.strip_prefix(marca)?.strip_suffix(']'))
+}
+
+#[test]
+fn um_plugin_fext_so_acha_o_navegador_com_a_ficha_preenchida() {
+    let (d, c) = casa("fext");
+    com_navegador(&d, &c);
+    let pede = plugin_fext(&c, &d, "outro-app", true);
+    let programa = c.pasta_do_navegador().join("bin").join(SCRIPT);
+
+    // sem os campos, a variável nem existe
+    assert_eq!(linhas(&c, &pede, &d), ["nada"]);
+
+    // só home_env: a pasta do pacote, sem o layout que o plugin procura
+    c.gravar_compat_do_navegador(VAR, "").unwrap();
+    let v = linhas(&c, &pede, &d);
+    assert_eq!(entre(&v, "home["), Some(c.pasta_do_navegador().to_str().unwrap()));
+    assert_eq!(entre(&v, "achou["), None, "{v:?}");
+
+    // os dois: a ponte, com motor-<versão> apontando para a pasta do programa
+    let f = c.gravar_compat_do_navegador(VAR, "motor-{version}").unwrap();
+    assert_eq!(f.subpasta().unwrap().as_deref(), Some("motor-0.1"));
+    let v = linhas(&c, &pede, &d);
+    let home = PathBuf::from(entre(&v, "home[").unwrap());
+    assert!(
+        home.starts_with(std::path::absolute(c.raiz.join("tmp/navegador")).unwrap()),
+        "{home:?}"
+    );
+    assert_eq!(entre(&v, "browser["), home.to_str(), "{{browser}} é a ponte");
+    let achou = PathBuf::from(entre(&v, "achou[").expect("o plugin achou o programa"));
+    assert_eq!(achou, home.join("motor-0.1").join(SCRIPT));
+    // a ponte sumiu no fim, e o navegador continua inteiro
+    assert!(!home.exists() && !achou.exists(), "{home:?}");
+    assert!(programa.is_file());
+    assert_eq!(perfis(&c), 0);
+
+    // quem não pede navegador não vê a variável, nem com a ficha preenchida
+    let nao = plugin_fext(&c, &d, "sem-navegador", false);
+    assert_eq!(linhas(&c, &nao, &d), ["nada"]);
+
+    // a ficha do plugin que declara a variável manda nela
+    let mut p = pede.ficha.clone();
+    p.ambiente = [(VAR.to_owned(), "{data}".to_owned())].into();
+    std::fs::write(
+        c.instalados().join("outro-app/extension.json"),
+        serde_json::to_string(&p).unwrap(),
+    )
+    .unwrap();
+    let pede = c.listar().into_iter().find(|x| x.ficha.id == "outro-app").unwrap();
+    let v = linhas(&c, &pede, &d);
+    assert_eq!(entre(&v, "home["), Some(c.dados_de("outro-app").to_str().unwrap()));
+
+    // limpar os campos volta ao que era, e o resto da ficha fica igual
+    let antes = FichaNavegador::ler(&std::fs::read_to_string(c.ficha_do_navegador()).unwrap()).unwrap();
+    let depois = c.gravar_compat_do_navegador("", "").unwrap();
+    assert_eq!(
+        depois,
+        FichaNavegador {
+            home_env: String::new(),
+            home_layout: String::new(),
+            ..antes
+        }
+    );
+    assert!(
+        !std::fs::read_to_string(c.ficha_do_navegador())
+            .unwrap()
+            .contains("home_")
+    );
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn valores_ruins_na_ficha_do_navegador_sao_recusados() {
+    let (d, c) = casa("compat-ruim");
+    com_navegador(&d, &c);
+    let antes = std::fs::read_to_string(c.ficha_do_navegador()).unwrap();
+    let ruins_env = [
+        "navegador_home",
+        "COM-HIFEN",
+        "COM ESPACO",
+        "AÇÃO_HOME",
+        "AUDIOPHILE_BROWSER",
+        "AUDIOPHILE_X",
+        "FLACORA_X",
+        "PATH",
+        "LD_PRELOAD",
+        "TEMP",
+        "X=Y",
+    ];
+    for k in ruins_env {
+        assert!(conferir_home_env(k).is_err(), "{k}");
+        assert!(c.gravar_compat_do_navegador(k, "").is_err(), "{k}");
+    }
+    let ruins_layout = [
+        "..",
+        ".",
+        "../motor",
+        "motor/../x",
+        "a/b",
+        "a\\b",
+        "/motor",
+        "c:motor",
+        "motor-{outro}",
+        "motor.",
+        "a\tb",
+    ];
+    for l in ruins_layout {
+        assert!(subpasta_home(l, "0.1").is_err(), "{l}");
+        assert!(c.gravar_compat_do_navegador(VAR, l).is_err(), "{l}");
+    }
+    // nada disso mexeu no arquivo
+    assert_eq!(std::fs::read_to_string(c.ficha_do_navegador()).unwrap(), antes);
+    // uma versão com barra também não sai do nível
+    assert!(subpasta_home("motor-{version}", "1/2").is_err());
+    assert!(subpasta_home("motor-{version}", "..").is_err());
+    // e um pacote com a ficha ruim nem entra
+    let ruim = FichaNavegador {
+        home_layout: "../x".into(),
+        ..ficha_nav(&format!("bin/{SCRIPT}"))
+    };
+    let z = zip_com(&[
+        ("browser.json", json(&ruim).as_bytes()),
+        (&format!("bin/{SCRIPT}"), NAVEGADOR.as_bytes()),
+    ]);
+    std::fs::write(d.join("ruim.zip"), z).unwrap();
+    assert!(c.instalar_navegador(&d.join("ruim.zip")).is_err());
+    // os bons passam
+    assert_eq!(
+        subpasta_home("motor-{version}", "1.2.3").unwrap().as_deref(),
+        Some("motor-1.2.3")
+    );
+    assert_eq!(subpasta_home("", "1").unwrap(), None);
+    assert!(conferir_home_env("NAVEGADOR_EXEMPLO_HOME").is_ok() && conferir_home_env("").is_ok());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn a_ponte_some_e_o_navegador_original_fica_intacto() {
+    let (d, _c) = casa("ponte");
+    let alvo = d.join("pacote/bin");
+    std::fs::create_dir_all(&alvo).unwrap();
+    std::fs::write(alvo.join("programa"), b"x").unwrap();
+    let raiz = d.join("tmp");
+    let ponte = Ponte::montar(&raiz, "motor-1.0", &alvo).unwrap();
+    let (link, pasta) = (ponte.link.clone(), ponte.pasta.0.clone());
+    // pela ponte se chega ao programa, sem cópia
+    assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+    assert_eq!(std::fs::read(link.join("programa")).unwrap(), b"x");
+    std::fs::write(link.join("gravado-pela-ponte"), b"y").unwrap();
+    drop(ponte);
+    assert!(!link.exists() && !pasta.exists());
+    assert_eq!(std::fs::read(alvo.join("programa")).unwrap(), b"x");
+    assert!(alvo.join("gravado-pela-ponte").is_file());
+
+    // uma ponte que sobrou (o app caiu) sai com a varredura comum sem levar o que está do outro lado
+    let sobra = Ponte::montar(&raiz, "motor-1.0", &alvo).unwrap();
+    let pasta = sobra.pasta.0.clone();
+    std::mem::forget(sobra);
+    std::fs::remove_dir_all(&pasta).unwrap();
+    assert!(!pasta.exists());
+    assert_eq!(std::fs::read(alvo.join("programa")).unwrap(), b"x");
+
+    // soltar só apaga link: uma pasta de verdade fica
+    let comum = d.join("comum");
+    std::fs::create_dir_all(&comum).unwrap();
+    soltar(&comum);
+    assert!(comum.is_dir());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn o_bloqueio_vale_para_home_env() {
+    let (d, c) = casa("bloqueio-home");
+    com_navegador(&d, &c);
+    c.gravar_compat_do_navegador(VAR, "motor-{version}").unwrap();
+    assert!(matches!(c.navegador(), Situacao::Pronto(_)));
+    let pasta = c.criar_bloqueio().unwrap().with_file_name("meus.toml");
+    std::fs::write(
+        &pasta,
+        "[[bloqueio]]\nnome='Exemplo'\ncontem=['exemplohome']\nmotivo='não'\n",
+    )
+    .unwrap();
+    assert!(matches!(c.navegador(), Situacao::Bloqueado(n, _) if n == "Leve"));
+    let p = plugin_fext(&c, &d, "outro-app", true);
+    assert!(matches!(
+        vai(&c, &p, &d, Duration::from_secs(5), &AtomicBool::new(false), |_| {}),
+        Err(ErroRodar::SemNavegador(_))
+    ));
+    assert!(matches!(
+        c.gravar_compat_do_navegador("OUTRO_EXEMPLO_HOME_X", ""),
+        Err(ErroPlugin::Recusado { .. })
+    ));
+    // o mesmo para o nome da subpasta
+    std::fs::write(&pasta, "[[bloqueio]]\nnome='Motor'\ncontem=['motor01']\n").unwrap();
+    assert!(matches!(c.navegador(), Situacao::Bloqueado(..)));
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+/// Com um pacote de navegador de verdade: `AUDIOPHILE_TESTE_NAVEGADOR` (o pacote, só lido: o app copia) e
+/// `AUDIOPHILE_TESTE_PERFIL` (um perfil de teste, docs/TESTES.md). `cargo test -p engine -- --ignored pacote_de_verdade`.
+#[test]
+#[ignore = "precisa de um pacote de navegador de verdade"]
+fn com_um_pacote_de_verdade_a_ponte_aponta_para_a_pasta_do_programa() {
+    let (Some(pacote), Some(perfil)) = (
+        std::env::var_os("AUDIOPHILE_TESTE_NAVEGADOR").map(PathBuf::from),
+        std::env::var_os("AUDIOPHILE_TESTE_PERFIL").map(PathBuf::from),
+    ) else {
+        eprintln!("sem AUDIOPHILE_TESTE_NAVEGADOR e AUDIOPHILE_TESTE_PERFIL: nada a fazer");
+        return;
+    };
+    let contar = |d: &Path| walk(d).len();
+    fn walk(d: &Path) -> Vec<PathBuf> {
+        let mut v = Vec::new();
+        for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
+            let p = e.path();
+            if e.file_type().is_ok_and(|t| t.is_dir()) {
+                v.extend(walk(&p));
+            } else {
+                v.push(p);
+            }
+        }
+        v
+    }
+    let antes = contar(&pacote);
+    let c = Plugins::em(&perfil);
+    let f = c.instalar_navegador(&pacote).unwrap();
+    let programa = PathBuf::from(f.programa().unwrap());
+    // a pasta que guarda o programa vira o layout, com a versão no lugar dos números
+    let nome = programa
+        .parent()
+        .and_then(Path::file_name)
+        .unwrap()
+        .to_str()
+        .unwrap()
+        .to_owned();
+    let layout = nome
+        .strip_suffix(&f.versao)
+        .map_or(nome.clone(), |prefixo| format!("{prefixo}{{version}}"));
+    let f = c.gravar_compat_do_navegador(VAR, &layout).unwrap();
+    assert_eq!(f.subpasta().unwrap().as_deref(), Some(nome.as_str()));
+    let Situacao::Pronto(nav) = c.navegador() else {
+        panic!("o navegador não ficou pronto: {:?}", c.navegador());
+    };
+    let pede = Ficha {
+        navegador: true,
+        ..Ficha::de_teste("real")
+    };
+    let e = c
+        .emprestar(&pede, Duration::from_secs(30), &AtomicBool::new(false))
+        .unwrap()
+        .unwrap();
+    let ponte = e.pasta().to_owned();
+    let sub = ponte.join(&nome);
+    let alvo = nav.programa.parent().unwrap();
+    assert!(std::fs::symlink_metadata(&sub).unwrap().file_type().is_symlink());
+    assert_eq!(sub.canonicalize().unwrap(), alvo.canonicalize().unwrap());
+    let pelo_link = sub.join(nav.programa.file_name().unwrap());
+    assert!(pelo_link.is_file(), "{pelo_link:?}");
+    eprintln!(
+        "layout {layout} → {}\nponte {}\nalvo {}",
+        nome,
+        ponte.display(),
+        alvo.display()
+    );
+    drop(e);
+    assert!(!ponte.exists(), "a ponte ficou: {ponte:?}");
+    assert!(nav.programa.is_file());
+    assert_eq!(contar(&pacote), antes, "o pacote original mudou");
+    c.remover_navegador().unwrap();
 }

@@ -8,7 +8,7 @@ use crate::app::{self, Detalhe, Tela};
 use crate::listas::AcaoLista;
 
 /// Os fluxos que a varredura roda.
-pub const FLUXOS: &[&str] = &["pl_album", "pl_artista", "pop_baixar"];
+pub const FLUXOS: &[&str] = &["pl_album", "pl_artista", "pop_baixar", "nav_ficha"];
 
 /// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
 /// (a janela pequena com textos longos empurra a lista para baixo).
@@ -56,6 +56,7 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
     match qual {
         "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
         "pop_baixar" => baixar_popular(b),
+        "nav_ficha" => ficha_do_navegador(b),
         _ => Err(format!("fluxo desconhecido: {qual}")),
     }
 }
@@ -199,5 +200,110 @@ fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
     // confirma: com a esteira desligada nada é pedido (sem download de verdade)
     b.acao(&Acao::Teclas { teclas: "enter".into() })?;
     b.quadros(4);
+    Ok(None)
+}
+
+/// Configurações › Plugins com um navegador de mentira instalado no perfil: o lápis abre a ficha com os dois campos
+/// de compatibilidade (`home_env`, `home_layout`); um valor ruim fica no diálogo com o erro e não grava, o bom grava
+/// e fecha. No fim o navegador sai do perfil.
+fn ficha_do_navegador(b: &mut Bancada) -> Result<Option<String>, String> {
+    let mut preparo = Ok(());
+    b.com_casca(|me, w, cx| {
+        let casa = me.motor.plugins();
+        let pacote = casa.pasta_de_bloqueio().with_file_name("pacote-bancada");
+        preparo = (|| -> Result<(), String> {
+            let programa = if cfg!(windows) { "bin/motor.exe" } else { "bin/motor" };
+            std::fs::create_dir_all(pacote.join("bin")).map_err(|e| e.to_string())?;
+            std::fs::write(pacote.join(programa), b"x").map_err(|e| e.to_string())?;
+            let ficha = serde_json::json!({
+                "id": "bancada",
+                "name": "Navegador da Bancada",
+                "version": "1.2.3",
+                "executable": { engine::plugins::ficha::plataforma(): programa },
+                "protocol": "exemplo-1",
+            });
+            std::fs::write(pacote.join("browser.json"), ficha.to_string()).map_err(|e| e.to_string())?;
+            casa.instalar_navegador(&pacote).map_err(|e| e.to_string())?;
+            let _ = std::fs::remove_dir_all(&pacote);
+            Ok(())
+        })();
+        me.plugins.quadro = None;
+        me.abrir_para_captura_agora("plugins", w, cx);
+    });
+    preparo.map_err(|e| format!("não deu para instalar o navegador de mentira: {e}"))?;
+    b.quadros(8);
+    let resultado = conferir_ficha(b);
+    b.com_casca(|me, _, _| {
+        let _ = me.motor.plugins().remover_navegador();
+        me.plugins.quadro = None;
+    });
+    b.ir(Tela::Inicio);
+    resultado
+}
+
+fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
+    let lapis = b
+        .arvore()
+        .elementos
+        .iter()
+        .find(|e| e.nome.contains("navegador_ficha"))
+        .map(|e| e.nome.clone())
+        .ok_or("o lápis Editar a ficha não aparece com um navegador instalado")?;
+    clicar_visivel(b, &lapis)?;
+    b.quadros(6);
+    let mut campos = 0;
+    b.com_casca(|me, _, _| {
+        if matches!(me.listas.dialogo, Some(crate::listas::Dialogo::FichaNavegador)) {
+            campos = me.campos_servico.len();
+        }
+    });
+    if campos != 2 {
+        return Err(format!("o lápis devia abrir a ficha com 2 campos; abriu com {campos}"));
+    }
+    // digitado de verdade: o primeiro campo tem o foco
+    b.acao(&Acao::Digitar {
+        alvo: None,
+        texto: "minusculo_home".into(),
+    })?;
+    b.quadros(3);
+    clicar_visivel(b, "dlg_ok")?;
+    b.quadros(4);
+    let mut ficou = (false, None);
+    b.com_casca(|me, _, _| {
+        ficou = (
+            matches!(me.listas.dialogo, Some(crate::listas::Dialogo::FichaNavegador)),
+            me.listas.erro_dialogo.clone(),
+        );
+    });
+    if !ficou.0 || ficou.1.is_none() {
+        return Err(format!(
+            "um home_env ruim devia ficar no diálogo com o erro; ficou {ficou:?}"
+        ));
+    }
+    b.com_casca(|me, w, cx| {
+        for (i, x) in ["NAVEGADOR_EXEMPLO_HOME", "motor-{version}"].into_iter().enumerate() {
+            if let Some(c) = me.campos_servico.get(i).cloned() {
+                c.update(cx, |s, cx| s.set_value(x, w, cx));
+            }
+        }
+    });
+    b.quadros(3);
+    clicar_visivel(b, "dlg_ok")?;
+    b.quadros(6);
+    let mut fim = (true, String::new());
+    b.com_casca(|me, _, _| {
+        fim = (
+            me.listas.dialogo.is_some() && !me.listas.dialogo_fechando,
+            std::fs::read_to_string(me.motor.plugins().ficha_do_navegador()).unwrap_or_default(),
+        );
+    });
+    let gravou = engine::plugins::FichaNavegador::ler(&fim.1)
+        .is_ok_and(|f| f.home_env == "NAVEGADOR_EXEMPLO_HOME" && f.subpasta() == Ok(Some("motor-1.2.3".into())));
+    if fim.0 || !gravou {
+        return Err(format!(
+            "salvar devia gravar os dois campos e fechar (aberto: {}, ficha: {})",
+            fim.0, fim.1
+        ));
+    }
     Ok(None)
 }

@@ -221,7 +221,8 @@ pub fn rodar(
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
-    super::navegador::ambiente(&mut cmd, navegador.as_ref());
+    let home = navegador.is_none().then(|| casa.home_env_instalado()).flatten();
+    super::navegador::ambiente(&mut cmd, navegador.as_ref(), &p.ficha, home.as_deref());
     casa.bloqueios().limpar(&mut cmd);
     let limite = casa.estado().limite_kbps.saturating_mul(1024);
     if p.ficha.limita_velocidade && p.ficha.tipo == Tipo::Baixar && limite > 0 {

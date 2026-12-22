@@ -3,6 +3,7 @@
 use engine::plugins::{Efeito, Plugin, Situacao};
 
 use super::config::{Bloco, Linha};
+use super::playlists::Estilo;
 use super::*;
 use crate::plugins_ui::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo};
 
@@ -360,21 +361,20 @@ impl Casca {
                 Situacao::Pronto(n) if n.ficha.gerada => n.ficha.programa().map(str::to_owned),
                 _ => None,
             };
-            let (programa, ficha) = match gerada {
-                Some(p) => (
-                    Some(self.seletor("navegador_programa", p, a(AcaoPlugins::NavegadorProgramas), v, cx)),
-                    Some(self.mini_botao(
-                        ("navegador_ficha", 0),
-                        "pencil",
-                        tr!("Editar a ficha"),
-                        false,
-                        v,
-                        cx,
-                        a(AcaoPlugins::NavegadorFicha),
-                    )),
-                ),
-                None => (None, None),
-            };
+            let programa =
+                gerada.map(|p| self.seletor("navegador_programa", p, a(AcaoPlugins::NavegadorProgramas), v, cx));
+            // a ficha que veio no pacote também: os campos para plugins .fext são da pessoa
+            let ficha = matches!(q.navegador, Situacao::Pronto(_)).then(|| {
+                self.mini_botao(
+                    ("navegador_ficha", 0),
+                    "pencil",
+                    tr!("Editar a ficha"),
+                    false,
+                    v,
+                    cx,
+                    a(AcaoPlugins::NavegadorFicha),
+                )
+            });
             div()
                 .flex()
                 .items_center()
@@ -577,5 +577,130 @@ impl Casca {
             });
         }
         linhas
+    }
+
+    /// Os dois campos para plugins feitos para o Flacora (`.fext`), que procuram o navegador numa pasta própria.
+    pub(super) fn dialogo_ficha_navegador(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+        let Situacao::Pronto(n) = self.plugins_quadro().navegador.clone() else {
+            return div();
+        };
+        let valor = |me: &Self, i: usize, cx: &Context<Self>| {
+            me.campos_servico
+                .get(i)
+                .map(|e| e.read(cx).value().trim().to_owned())
+                .unwrap_or_default()
+        };
+        let (env, layout) = (valor(self, 0, cx), valor(self, 1, cx));
+        // a conferência ao vivo: a mesma que vale ao salvar
+        let previa = match (
+            engine::plugins::navegador::conferir_home_env(&env),
+            engine::plugins::navegador::subpasta_home(&layout, &n.ficha.versao),
+        ) {
+            (Err(e), _) | (_, Err(e)) => Some((true, e)),
+            (Ok(()), Ok(Some(nome))) => {
+                let programa = n
+                    .ficha
+                    .programa()
+                    .and_then(|p| std::path::Path::new(p).file_name())
+                    .map(|p| p.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                Some((
+                    false,
+                    trf!(
+                        "O plugin vai achar o programa em {caminho}",
+                        caminho = format!("…/{nome}/{programa}")
+                    ),
+                ))
+            }
+            (Ok(()), Ok(None)) if !env.is_empty() => Some((
+                false,
+                tr!("Sem subpasta: a variável recebe a pasta do pacote").to_owned(),
+            )),
+            _ => None,
+        };
+        let dica = |texto: &str| {
+            tipo(div(), t().tipo.caption)
+                .mt(px(4.0))
+                .text_color(v.tenue())
+                .child(texto.to_owned())
+        };
+        let c0 = self.campo_servico(0, v);
+        let c1 = self.campo_servico(1, v);
+        let arquivo = self.botao_dialogo(
+            "dlg_arquivo",
+            tr!("Abrir o arquivo"),
+            Estilo::Secundario,
+            v,
+            cx,
+            a(AcaoPlugins::NavegadorFichaArquivo),
+        );
+        let cancelar = self.botao_dialogo(
+            "dlg_cancelar",
+            tr!("Cancelar"),
+            Estilo::Secundario,
+            v,
+            cx,
+            Acao::Lista(crate::listas::AcaoLista::Fechar),
+        );
+        let salvar = self.botao_dialogo(
+            "dlg_ok",
+            tr!("Salvar"),
+            Estilo::Primario,
+            v,
+            cx,
+            Acao::Lista(crate::listas::AcaoLista::Confirmar),
+        );
+        // o erro ao vivo já diz o que falta; o de salvar (bloqueio, disco) só quando os campos estão certos
+        let erro_ao_vivo = previa.as_ref().is_some_and(|(e, _)| *e);
+        let gravar = if erro_ao_vivo { None } else { self.mensagem_dialogo(v) };
+        div()
+            .flex()
+            .flex_col()
+            .child(Self::cabeca_conta(
+                "pencil",
+                tr!("Ficha do navegador"),
+                &format!("{} · {}", n.ficha.nome, n.ficha.versao),
+                v,
+            ))
+            .child(
+                tipo(div(), t().tipo.callout)
+                    .mt(px(14.0))
+                    .text_color(v.fraco())
+                    .child(tr!("Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.")),
+            )
+            .child(Self::rotulo_campo(tr!("Variável da pasta (home_env)"), v))
+            .child(c0)
+            .child(dica(tr!(
+                "O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe."
+            )))
+            .child(Self::rotulo_campo(tr!("Subpasta (home_layout)"), v))
+            .child(c1)
+            .child(dica(&trf!(
+                "A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.",
+                marca = "{version}"
+            )))
+            .when_some(previa, |d, (erro, texto)| {
+                let cor = if erro { hsla(t().tom_erro) } else { v.fraco() };
+                d.child(
+                    tipo(div(), t().tipo.caption)
+                        .mt(px(10.0))
+                        .flex()
+                        .items_center()
+                        .gap(px(6.0))
+                        .text_color(cor)
+                        .child(ico(if erro { "circle-alert" } else { "folder-open" }, 14.0, cor))
+                        .child(texto),
+                )
+            })
+            .when_some(gravar, |d, e| d.child(e))
+            .child(
+                div()
+                    .mt(px(22.0))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .child(arquivo)
+                    .child(div().flex().gap(px(10.0)).child(cancelar).child(salvar)),
+            )
     }
 }

@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } にはこのPC用のバージョンがありません
 # tr: マニフェストはパッケージに含まれていました。ご自身で編集してください
 t-fdd01e39 = マニフェストはパッケージに含まれていました。ご自身で編集してください
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: アプリでは変数 {k} を使えません
+t-aa753234 = home_env: アプリでは変数 { $k } を使えません
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: アクセントのない大文字の英字、数字、_ だけを使ってください
+t-c75ba360 = home_env: アクセントのない大文字の英字、数字、_ だけを使ってください
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: フォルダー名は1つだけ。.. や / や \\ は使えません（{marca} は使えます）
+t-9ab2260b = home_layout: フォルダー名は1つだけ。.. や / や \ は使えません（{ $marca } は使えます）
+
 # pt: isto não é um pacote de navegador
 # tr: これはブラウザーのパッケージではありません
 t-71b10fdf = これはブラウザーのパッケージではありません
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = { $artista }の足りないアルバム
 # tr: 「{nome}」をインポートしました
 t-f40cab2c = 「{ $nome }」をインポートしました
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: プラグインが中で探すフォルダー（1階層のみ）。{marca} はバージョンに置き換わります。
+t-35fd85a1 = プラグインが中で探すフォルダー（1階層のみ）。{ $marca } はバージョンに置き換わります。
+
+# pt: Abrir o arquivo
+# tr: ファイルを開く
+t-f3f1f66d = ファイルを開く
+
 # pt: Abrir o site do plugin
 # tr: プラグインのサイトを開く
 t-742af1e9 = プラグインのサイトを開く
@@ -12156,6 +12176,10 @@ t-dbd736cd = ファイルを選ぶ…
 # pt: Falta um programa
 # tr: プログラムが不足しています
 t-93caf61a = プログラムが不足しています
+
+# pt: Ficha do navegador
+# tr: ブラウザーのマニフェスト
+t-0496f1a2 = ブラウザーのマニフェスト
 
 # pt: Instalados
 # tr: インストール済み
@@ -12193,6 +12217,14 @@ t-c75276b4 = { $nome }のファイルがなくなりました。もう一度選�
 # tr: ブラウザーのファイルがなくなりました。もう一度選んでください
 t-e8f85e88 = ブラウザーのファイルがなくなりました。もう一度選んでください
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: プラグインが読む名前（大文字）。ブラウザーを要求したプラグインだけが受け取ります。
+t-bc9772c4 = プラグインが読む名前（大文字）。ブラウザーを要求したプラグインだけが受け取ります。
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: プラグインは {caminho} でプログラムを見つけます
+t-940e8a99 = プラグインは { $caminho } でプログラムを見つけます
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: ルールファイルに誤りがあるため適用されていません。アプリのルールは有効です。
 t-39b4af52 = ルールファイルに誤りがあるため適用されていません。アプリのルールは有効です。
@@ -12225,6 +12257,10 @@ t-c5814c7d = プラグインが同時にダウンロードするリクエスト�
 # tr: ルール
 t-752ec18d = ルール
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: サブフォルダーなし：変数にはパッケージのフォルダーが入ります
+t-3b31d64a = サブフォルダーなし：変数にはパッケージのフォルダーが入ります
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext か .zip に対応。インストール前に動作内容を表示します
 t-adb78637 = {""}.fext か .zip に対応。インストール前に動作内容を表示します
@@ -12236,6 +12272,14 @@ t-1edd5395 = ここに1つ以上のプラグインをドロップ
 # pt: Suas regras
 # tr: 自分のルール
 t-a95345d7 = 自分のルール
+
+# pt: Subpasta (home_layout)
+# tr: サブフォルダー（home_layout）
+t-b2170371 = サブフォルダー（home_layout）
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: 独自のフォルダーでブラウザーを探す Flacora（.fext）用プラグインだけに使います。プラグインが求める内容を入力してください。空欄なら何も変わりません。
+t-1f116d0b = 独自のフォルダーでブラウザーを探す Flacora（.fext）用プラグインだけに使います。プラグインが求める内容を入力してください。空欄なら何も変わりません。
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: エラーがあり、修正するまでどのプラグインもブラウザーを使えません。{e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = 各サービスに許可することを書くテキストファイ�
 # pt: Vale para os plugins que aceitam um limite
 # tr: 上限を設定できるプラグインに適用されます
 t-bfc4c342 = 上限を設定できるプラグインに適用されます
+
+# pt: Variável da pasta (home_env)
+# tr: フォルダー変数（home_env）
+t-b3d845ea = フォルダー変数（home_env）
 
 # pt: Velocidade máxima
 # tr: 最大速度
@@ -15136,6 +15184,10 @@ t-79422e3b = Discordをオンにしました。何かを再生するとプロフ
 # pt: Falando com o Last.fm…
 # tr: Last.fmと通信中…
 t-0624c577 = Last.fmと通信中…
+
+# pt: Ficha de {nome} salva
+# tr: {nome} のマニフェストを保存しました
+t-ac137605 = { $nome } のマニフェストを保存しました
 
 # pt: ID do aplicativo (só números)
 # tr: アプリケーションID(数字のみ)

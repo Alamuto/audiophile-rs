@@ -3872,6 +3872,18 @@ t-609f4f27 = у { $plugin } нет версии для этого компьют
 # tr: манифест пришёл в пакете; отредактируйте его сами
 t-fdd01e39 = манифест пришёл в пакете; отредактируйте его сами
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: приложение не позволяет использовать переменную {k}
+t-aa753234 = home_env: приложение не позволяет использовать переменную { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: используйте только заглавные буквы без диакритики, цифры и _
+t-c75ba360 = home_env: используйте только заглавные буквы без диакритики, цифры и _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: только одно имя папки, без .., / или \\ (может содержать {marca})
+t-9ab2260b = home_layout: только одно имя папки, без .., / или \ (может содержать { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: это не пакет браузера
 t-71b10fdf = это не пакет браузера
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Недостающие альбомы { $artista }
 # tr: «{nome}» импортирован
 t-f40cab2c = «{ $nome }» импортирован
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Папка, которую плагин ищет внутри, только один уровень; {marca} заменяется на версию.
+t-35fd85a1 = Папка, которую плагин ищет внутри, только один уровень; { $marca } заменяется на версию.
+
+# pt: Abrir o arquivo
+# tr: Открыть файл
+t-f3f1f66d = Открыть файл
+
 # pt: Abrir o site do plugin
 # tr: Открыть сайт плагина
 t-742af1e9 = Открыть сайт плагина
@@ -12156,6 +12176,10 @@ t-dbd736cd = Выбрать файл…
 # pt: Falta um programa
 # tr: Не хватает программы
 t-93caf61a = Не хватает программы
+
+# pt: Ficha do navegador
+# tr: Манифест браузера
+t-0496f1a2 = Манифест браузера
 
 # pt: Instalados
 # tr: Установленные
@@ -12193,6 +12217,14 @@ t-c75276b4 = Файл для { $nome } пропал. Выберите его с�
 # tr: Файл браузера пропал. Выберите его снова
 t-e8f85e88 = Файл браузера пропал. Выберите его снова
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Имя, которое читает плагин, заглавными буквами. Получают его только плагины, запрашивающие браузер.
+t-bc9772c4 = Имя, которое читает плагин, заглавными буквами. Получают его только плагины, запрашивающие браузер.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Плагин найдёт программу в {caminho}
+t-940e8a99 = Плагин найдёт программу в { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: В вашем файле правил ошибка, и он не действует. Правила приложения остаются в силе.
 t-39b4af52 = В вашем файле правил ошибка, и он не действует. Правила приложения остаются в силе.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Сколько заказов плагины скачивают о�
 # tr: Правила
 t-752ec18d = Правила
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Без подпапки: переменная получает папку пакета
+t-3b31d64a = Без подпапки: переменная получает папку пакета
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Подойдёт .fext или .zip. Перед установкой приложение покажет, что он делает
 t-adb78637 = Подойдёт .fext или .zip. Перед установкой приложение покажет, что он делает
@@ -12236,6 +12272,14 @@ t-1edd5395 = Перетащите сюда один или несколько п
 # pt: Suas regras
 # tr: Ваши правила
 t-a95345d7 = Ваши правила
+
+# pt: Subpasta (home_layout)
+# tr: Подпапка (home_layout)
+t-b2170371 = Подпапка (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Только для плагинов для Flacora (.fext), которые ищут браузер в собственной папке. Заполните то, что просит плагин; если пусто, ничего не меняется.
+t-1f116d0b = Только для плагинов для Flacora (.fext), которые ищут браузер в собственной папке. Заполните то, что просит плагин; если пусто, ничего не меняется.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Есть ошибка, и пока вы её не исправите, ни один плагин не использует браузер. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Текстовый файл с тем, что разрешено к
 # pt: Vale para os plugins que aceitam um limite
 # tr: Относится к плагинам, которые принимают ограничение
 t-bfc4c342 = Относится к плагинам, которые принимают ограничение
+
+# pt: Variável da pasta (home_env)
+# tr: Переменная папки (home_env)
+t-b3d845ea = Переменная папки (home_env)
 
 # pt: Velocidade máxima
 # tr: Максимальная скорость
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord включён: показывается в профиле,
 # pt: Falando com o Last.fm…
 # tr: Связываемся с Last.fm…
 t-0624c577 = Связываемся с Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Манифест {nome} сохранён
+t-ac137605 = Манифест { $nome } сохранён
 
 # pt: ID do aplicativo (só números)
 # tr: ID приложения (только цифры)

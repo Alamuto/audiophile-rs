@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } nema verziju za ovo računalo
 # tr: manifest je došao u paketu; uredite ga sami
 t-fdd01e39 = manifest je došao u paketu; uredite ga sami
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: aplikacija ne dopušta korištenje varijable {k}
+t-aa753234 = home_env: aplikacija ne dopušta korištenje varijable { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: koristite samo velika slova bez dijakritika, brojeve i _
+t-c75ba360 = home_env: koristite samo velika slova bez dijakritika, brojeve i _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: samo jedan naziv mape, bez .., / ili \\ (može sadržavati {marca})
+t-9ab2260b = home_layout: samo jedan naziv mape, bez .., / ili \ (može sadržavati { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: ovo nije paket preglednika
 t-71b10fdf = ovo nije paket preglednika
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Albumi koji nedostaju od { $artista }
 # tr: “{nome}” uvezena
 t-f40cab2c = “{ $nome }” uvezena
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: Mapa koju dodatak traži unutra, samo jedna razina; {marca} postaje verzija.
+t-35fd85a1 = Mapa koju dodatak traži unutra, samo jedna razina; { $marca } postaje verzija.
+
+# pt: Abrir o arquivo
+# tr: Otvori datoteku
+t-f3f1f66d = Otvori datoteku
+
 # pt: Abrir o site do plugin
 # tr: Otvori stranicu dodatka
 t-742af1e9 = Otvori stranicu dodatka
@@ -12156,6 +12176,10 @@ t-dbd736cd = Odaberi datoteku…
 # pt: Falta um programa
 # tr: Nedostaje program
 t-93caf61a = Nedostaje program
+
+# pt: Ficha do navegador
+# tr: Manifest preglednika
+t-0496f1a2 = Manifest preglednika
 
 # pt: Instalados
 # tr: Instalirano
@@ -12193,6 +12217,14 @@ t-c75276b4 = Datoteka za { $nome } je nestala. Odaberite je ponovno
 # tr: Datoteka preglednika je nestala. Odaberite je ponovno
 t-e8f85e88 = Datoteka preglednika je nestala. Odaberite je ponovno
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Naziv koji dodatak čita, velikim slovima. Dobivaju ga samo dodaci koji traže preglednik.
+t-bc9772c4 = Naziv koji dodatak čita, velikim slovima. Dobivaju ga samo dodaci koji traže preglednik.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Dodatak će pronaći program u {caminho}
+t-940e8a99 = Dodatak će pronaći program u { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Tvoja datoteka pravila ima pogrešku i ne vrijedi. Pravila aplikacije i dalje vrijede.
 t-39b4af52 = Tvoja datoteka pravila ima pogrešku i ne vrijedi. Pravila aplikacije i dalje vrijede.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Koliko zahtjeva dodaci preuzimaju zajedno
 # tr: Pravila
 t-752ec18d = Pravila
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Bez podmape: varijabla dobiva mapu paketa
+t-3b31d64a = Bez podmape: varijabla dobiva mapu paketa
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Može .fext ili .zip. Aplikacija prije instalacije pokazuje što radi
 t-adb78637 = Može .fext ili .zip. Aplikacija prije instalacije pokazuje što radi
@@ -12236,6 +12272,14 @@ t-1edd5395 = Ovdje ispustite jedan ili više dodataka
 # pt: Suas regras
 # tr: Tvoja pravila
 t-a95345d7 = Tvoja pravila
+
+# pt: Subpasta (home_layout)
+# tr: Podmapa (home_layout)
+t-b2170371 = Podmapa (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Samo za dodatke izrađene za Flacora (.fext) koji traže preglednik u vlastitoj mapi. Upišite što dodatak traži; prazno, ništa se ne mijenja.
+t-1f116d0b = Samo za dodatke izrađene za Flacora (.fext) koji traže preglednik u vlastitoj mapi. Upišite što dodatak traži; prazno, ništa se ne mijenja.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Ima grešku, a dok je ne ispravite, nijedan dodatak ne može koristiti preglednik. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Tekstna datoteka s onim što svaka usluga smije. Vrijedi čim sprem
 # pt: Vale para os plugins que aceitam um limite
 # tr: Vrijedi za dodatke koji prihvaćaju ograničenje
 t-bfc4c342 = Vrijedi za dodatke koji prihvaćaju ograničenje
+
+# pt: Variável da pasta (home_env)
+# tr: Varijabla mape (home_env)
+t-b3d845ea = Varijabla mape (home_env)
 
 # pt: Velocidade máxima
 # tr: Najveća brzina
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord uključen: prikazuje se na profilu kad nešto svira
 # pt: Falando com o Last.fm…
 # tr: Razgovor s Last.fmom…
 t-0624c577 = Razgovor s Last.fmom…
+
+# pt: Ficha de {nome} salva
+# tr: Manifest za {nome} spremljen
+t-ac137605 = Manifest za { $nome } spremljen
 
 # pt: ID do aplicativo (só números)
 # tr: ID aplikacije (samo brojevi)

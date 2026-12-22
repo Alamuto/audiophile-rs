@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } heeft geen versie voor deze computer
 # tr: het manifest kwam mee in het pakket; bewerk het zelf
 t-fdd01e39 = het manifest kwam mee in het pakket; bewerk het zelf
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: de app staat het gebruik van de variabele {k} niet toe
+t-aa753234 = home_env: de app staat het gebruik van de variabele { $k } niet toe
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: gebruik alleen hoofdletters zonder accenten, cijfers en _
+t-c75ba360 = home_env: gebruik alleen hoofdletters zonder accenten, cijfers en _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: alleen een mapnaam, zonder .., / of \\ (mag {marca} bevatten)
+t-9ab2260b = home_layout: alleen een mapnaam, zonder .., / of \ (mag { $marca } bevatten)
+
 # pt: isto não é um pacote de navegador
 # tr: dit is geen browserpakket
 t-71b10fdf = dit is geen browserpakket
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Ontbrekende albums van { $artista }
 # tr: “{nome}” geïmporteerd
 t-f40cab2c = “{ $nome }” geïmporteerd
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: De map die de plugin erin zoekt, maar één niveau; {marca} wordt de versie.
+t-35fd85a1 = De map die de plugin erin zoekt, maar één niveau; { $marca } wordt de versie.
+
+# pt: Abrir o arquivo
+# tr: Bestand openen
+t-f3f1f66d = Bestand openen
+
 # pt: Abrir o site do plugin
 # tr: De website van de plug-in openen
 t-742af1e9 = De website van de plug-in openen
@@ -12156,6 +12176,10 @@ t-dbd736cd = Bestand kiezen…
 # pt: Falta um programa
 # tr: Er ontbreekt een programma
 t-93caf61a = Er ontbreekt een programma
+
+# pt: Ficha do navegador
+# tr: Browsermanifest
+t-0496f1a2 = Browsermanifest
 
 # pt: Instalados
 # tr: Geïnstalleerd
@@ -12193,6 +12217,14 @@ t-c75276b4 = Het bestand van { $nome } is weg. Kies het opnieuw
 # tr: Het browserbestand is weg. Kies het opnieuw
 t-e8f85e88 = Het browserbestand is weg. Kies het opnieuw
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: De naam die de plugin leest, in hoofdletters. Alleen plugins die een browser vragen, krijgen hem.
+t-bc9772c4 = De naam die de plugin leest, in hoofdletters. Alleen plugins die een browser vragen, krijgen hem.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: De plugin vindt het programma in {caminho}
+t-940e8a99 = De plugin vindt het programma in { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Je regelbestand bevat een fout en geldt niet. De regels van de app gelden nog wel.
 t-39b4af52 = Je regelbestand bevat een fout en geldt niet. De regels van de app gelden nog wel.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Hoeveel aanvragen de plug-ins tegelijk downloaden
 # tr: Regels
 t-752ec18d = Regels
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Geen submap: de variabele krijgt de map van het pakket
+t-3b31d64a = Geen submap: de variabele krijgt de map van het pakket
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
 t-adb78637 = Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
@@ -12236,6 +12272,14 @@ t-1edd5395 = Zet hier één of meer plug-ins neer
 # pt: Suas regras
 # tr: Jouw regels
 t-a95345d7 = Jouw regels
+
+# pt: Subpasta (home_layout)
+# tr: Submap (home_layout)
+t-b2170371 = Submap (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Alleen voor plugins gemaakt voor Flacora (.fext) die de browser in een eigen map zoeken. Vul in wat de plugin vraagt; leeg, dan verandert er niets.
+t-1f116d0b = Alleen voor plugins gemaakt voor Flacora (.fext) die de browser in een eigen map zoeken. Vul in wat de plugin vraagt; leeg, dan verandert er niets.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: Er is een fout. Zolang die niet is opgelost, kan geen plug-in een browser gebruiken. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Een tekstbestand met wat elke dienst mag. Geldt zodra je opslaat
 # pt: Vale para os plugins que aceitam um limite
 # tr: Geldt voor plug-ins die een limiet accepteren
 t-bfc4c342 = Geldt voor plug-ins die een limiet accepteren
+
+# pt: Variável da pasta (home_env)
+# tr: Mapvariabele (home_env)
+t-b3d845ea = Mapvariabele (home_env)
 
 # pt: Velocidade máxima
 # tr: Maximale snelheid
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord aan: verschijnt op je profiel zodra er iets speelt
 # pt: Falando com o Last.fm…
 # tr: Praten met Last.fm…
 t-0624c577 = Praten met Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifest van {nome} opgeslagen
+t-ac137605 = Manifest van { $nome } opgeslagen
 
 # pt: ID do aplicativo (só números)
 # tr: Applicatie-ID (alleen cijfers)

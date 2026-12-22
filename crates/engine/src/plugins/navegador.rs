@@ -49,6 +49,53 @@ pub struct FichaNavegador {
     /// O pacote não trazia ficha e o app montou esta a partir do conteúdo.
     #[serde(rename = "generated", default, skip_serializing_if = "std::ops::Not::not")]
     pub gerada: bool,
+    /// Para plugins feitos para outro app (`.fext`): o nome da variável em que eles esperam a pasta do navegador.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub home_env: String,
+    /// O nome da subpasta que esses plugins procuram dentro dela; `{version}` vira a `version`. O app monta uma
+    /// pasta-ponte com essa subpasta apontando para a pasta do programa, sem copiar nada.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub home_layout: String,
+}
+
+/// Os prefixos das variáveis do próprio app: o plugin as recebe por outro caminho.
+const PREFIXOS_DO_APP: [&str; 2] = ["AUDIOPHILE_", "FLACORA_"];
+
+/// Confere o nome da variável de `home_env`; vazio vale (não há variável).
+pub fn conferir_home_env(k: &str) -> Result<(), String> {
+    if k.is_empty() {
+        return Ok(());
+    }
+    if !k
+        .bytes()
+        .all(|b| b.is_ascii_uppercase() || b.is_ascii_digit() || b == b'_')
+    {
+        return Err(i18n::tr!("home_env: use só letras maiúsculas sem acento, números e _").to_owned());
+    }
+    if PREFIXOS_DO_APP.iter().any(|p| k.starts_with(p)) || super::ficha::variavel_proibida(k) {
+        return Err(i18n::trf!("home_env: o app não deixa usar a variável {k}", k = k));
+    }
+    Ok(())
+}
+
+/// O nome da subpasta de `home_layout`, com `{version}` trocado; `None` sem `home_layout`.
+pub fn subpasta_home(home_layout: &str, versao: &str) -> Result<Option<String>, String> {
+    if home_layout.is_empty() {
+        return Ok(None);
+    }
+    let nome = home_layout.replace("{version}", versao);
+    let ruim = nome.trim().is_empty()
+        || nome == "."
+        || nome.contains("..")
+        || nome.ends_with(['.', ' '])
+        || nome.chars().any(|c| c.is_control() || r#"/\:*?"<>|{}"#.contains(c));
+    if ruim {
+        return Err(i18n::trf!(
+            "home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})",
+            marca = "{version}"
+        ));
+    }
+    Ok(Some(nome))
 }
 
 impl FichaNavegador {
@@ -65,12 +112,19 @@ impl FichaNavegador {
         if f.executavel.values().any(|p| !caminho_seguro(p)) {
             return Err(format!("{FICHA}: o programa precisa ficar dentro do pacote"));
         }
+        conferir_home_env(&f.home_env).map_err(|e| format!("{FICHA}: {e}"))?;
+        f.subpasta().map_err(|e| format!("{FICHA}: {e}"))?;
         Ok(f)
     }
 
     /// O programa deste computador, relativo à pasta do pacote.
     pub fn programa(&self) -> Option<&str> {
         self.executavel.get(plataforma()).map(String::as_str)
+    }
+
+    /// A subpasta da pasta-ponte (`home_layout` com a versão), se a ficha pede uma.
+    pub fn subpasta(&self) -> Result<Option<String>, String> {
+        subpasta_home(&self.home_layout, &self.versao)
     }
 }
 
@@ -82,6 +136,10 @@ pub struct Navegador {
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
+#[allow(
+    clippy::large_enum_variant,
+    reason = "lida poucas vezes, na tela e ao abrir um plugin; uma caixa só espalharia desreferências"
+)]
 pub enum Situacao {
     #[default]
     Nenhum,
@@ -131,14 +189,141 @@ impl Drop for Vez {
 /// O navegador na mão de um plugin, só nesta execução: ao soltar, o perfil some e a vez passa adiante.
 pub(super) struct Emprestado {
     navegador: Navegador,
-    // nesta ordem: o próximo só entra depois de o perfil sumir
+    // nesta ordem: o próximo só entra depois de a ponte e o perfil sumirem
+    ponte: Option<Ponte>,
     perfil: Bancada,
     _vez: Vez,
 }
 
+/// A pasta que um plugin feito para outro app recebe: só uma subpasta com o nome de `home_layout`, que é um link
+/// (junção no Windows, link simbólico no resto) para a pasta do programa. Nada é copiado.
+struct Ponte {
+    link: PathBuf,
+    // depois do link: a pasta só se apaga com ele já fora
+    pasta: Bancada,
+}
+
+impl Ponte {
+    fn montar(perfis: &Path, nome: &str, alvo: &Path) -> std::io::Result<Self> {
+        let pasta = Bancada::em(perfis)?;
+        let link = pasta.0.join(nome);
+        ligar(alvo, &link)?;
+        Ok(Ponte { link, pasta })
+    }
+}
+
+impl Drop for Ponte {
+    fn drop(&mut self) {
+        // só o link sai; o que está do outro lado não é seguido
+        soltar(&self.link);
+    }
+}
+
+/// Apaga um link de pasta sem entrar nele. Um caminho que não é link fica onde está.
+fn soltar(link: &Path) {
+    let e_link = std::fs::symlink_metadata(link).is_ok_and(|m| m.file_type().is_symlink());
+    if !e_link {
+        return;
+    }
+    // no Windows, uma junção sai como pasta vazia; no resto, um link sai como arquivo
+    let _ = if cfg!(windows) {
+        std::fs::remove_dir(link)
+    } else {
+        std::fs::remove_file(link)
+    };
+}
+
+#[cfg(unix)]
+fn ligar(alvo: &Path, link: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(alvo, link)
+}
+
+/// Uma junção de pasta: no Windows, um link de pasta que qualquer usuário pode criar, sem permissão especial.
+#[cfg(windows)]
+fn ligar(alvo: &Path, link: &Path) -> std::io::Result<()> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::Foundation::{CloseHandle, GENERIC_WRITE, INVALID_HANDLE_VALUE};
+    use windows_sys::Win32::Storage::FileSystem::{
+        CreateFileW, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, OPEN_EXISTING,
+    };
+    use windows_sys::Win32::System::IO::DeviceIoControl;
+    use windows_sys::Win32::System::Ioctl::FSCTL_SET_REPARSE_POINT;
+    const MOUNT_POINT: u32 = 0xA000_0003;
+
+    let alvo = std::path::absolute(alvo)?;
+    let alvo = alvo.to_string_lossy();
+    let alvo = alvo.strip_prefix(r"\\?\").unwrap_or(&alvo).trim_end_matches('\\');
+    if alvo.starts_with(r"\\") {
+        return Err(std::io::Error::other("uma junção não aponta para a rede"));
+    }
+    let substituto: Vec<u16> = format!(r"\??\{alvo}").encode_utf16().collect();
+    let impresso: Vec<u16> = alvo.encode_utf16().collect();
+    let bytes = |v: &[u16]| u16::try_from(v.len() * 2).map_err(|_| std::io::Error::other("caminho longo demais"));
+    let (n_sub, n_imp) = (bytes(&substituto)?, bytes(&impresso)?);
+    // cabeçalho do REPARSE_DATA_BUFFER de ponto de montagem, em palavras de 16 bits, e os dois nomes com o zero final
+    let dados = 8 + n_sub + 2 + n_imp + 2;
+    let mut buf: Vec<u16> = vec![
+        (MOUNT_POINT & 0xFFFF) as u16,
+        (MOUNT_POINT >> 16) as u16,
+        dados,
+        0,
+        0,
+        n_sub,
+        n_sub + 2,
+        n_imp,
+    ];
+    buf.extend(&substituto);
+    buf.push(0);
+    buf.extend(&impresso);
+    buf.push(0);
+
+    std::fs::create_dir(link)?;
+    let nome: Vec<u16> = link.as_os_str().encode_wide().chain([0]).collect();
+    // SAFETY: `nome` termina em zero e vive até o fim; o handle é fechado logo abaixo
+    let h = unsafe {
+        CreateFileW(
+            nome.as_ptr(),
+            GENERIC_WRITE,
+            0,
+            std::ptr::null(),
+            OPEN_EXISTING,
+            FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT,
+            std::ptr::null_mut(),
+        )
+    };
+    if h == INVALID_HANDLE_VALUE {
+        let e = std::io::Error::last_os_error();
+        let _ = std::fs::remove_dir(link);
+        return Err(e);
+    }
+    let mut devolvidos = 0u32;
+    // SAFETY: `buf` tem o tamanho informado e vive até o fim da chamada
+    let ok = unsafe {
+        DeviceIoControl(
+            h,
+            FSCTL_SET_REPARSE_POINT,
+            buf.as_ptr().cast(),
+            u32::try_from(buf.len() * 2).unwrap_or(u32::MAX),
+            std::ptr::null_mut(),
+            0,
+            &mut devolvidos,
+            std::ptr::null_mut(),
+        )
+    };
+    let e = std::io::Error::last_os_error();
+    // SAFETY: o handle veio de CreateFileW e não é usado depois
+    unsafe { CloseHandle(h) };
+    if ok == 0 {
+        let _ = std::fs::remove_dir(link);
+        return Err(e);
+    }
+    Ok(())
+}
+
 impl Emprestado {
+    /// O `{browser}` do plugin: a pasta-ponte, se a ficha pede uma, ou a pasta do pacote.
     pub(super) fn pasta(&self) -> &Path {
-        &self.navegador.pasta
+        self.ponte.as_ref().map_or(&self.navegador.pasta, |p| &p.pasta.0)
     }
 
     fn valores(&self) -> [std::ffi::OsString; 5] {
@@ -153,15 +338,25 @@ impl Emprestado {
     }
 }
 
-/// Só quem pediu recebe as variáveis; os outros não as veem nem pela ficha, nem pelo ambiente do app.
-pub(super) fn ambiente(cmd: &mut Command, n: Option<&Emprestado>) {
+/// Só quem pediu recebe as variáveis; os outros não as veem nem pela ficha, nem pelo ambiente do app. `home`: o
+/// `home_env` da ficha do navegador instalado, para tirá-lo de quem não pediu.
+pub(super) fn ambiente(cmd: &mut Command, n: Option<&Emprestado>, plugin: &Ficha, home: Option<&str>) {
+    // como no outro app: o que a ficha do plugin declara vale mais
+    let declarada = |k: &str| plugin.ambiente.keys().any(|d| d.eq_ignore_ascii_case(k));
     match n {
         Some(n) => {
             cmd.envs(VARIAVEIS.into_iter().zip(n.valores()));
+            let k = &n.navegador.ficha.home_env;
+            if !k.is_empty() && !declarada(k) {
+                cmd.env(k, n.pasta());
+            }
         }
         None => {
             for v in VARIAVEIS {
                 cmd.env_remove(v);
+            }
+            if let Some(k) = home.filter(|k| !k.is_empty() && !declarada(k)) {
+                cmd.env_remove(k);
             }
         }
     }
@@ -227,11 +422,56 @@ impl Plugins {
         let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
         let perfis = std::path::absolute(self.raiz.join("tmp/navegador")).map_err(falha)?;
         varrer(&perfis);
+        let ponte = match navegador.ficha.subpasta() {
+            Ok(Some(nome)) => {
+                let alvo = navegador.programa.parent().unwrap_or(&navegador.pasta);
+                Some(Ponte::montar(&perfis, &nome, alvo).map_err(falha)?)
+            }
+            Ok(None) => None,
+            Err(e) => return Err(ErroRodar::Falhou(e)),
+        };
         Ok(Some(Emprestado {
             navegador,
+            ponte,
             perfil: Bancada::em(&perfis).map_err(falha)?,
             _vez: vez,
         }))
+    }
+
+    /// O `home_env` da ficha instalada, lido direto do arquivo (barato: vale para todo plugin que roda).
+    pub(super) fn home_env_instalado(&self) -> Option<String> {
+        let t = std::fs::read_to_string(self.ficha_do_navegador()).ok()?;
+        let v: serde_json::Value = serde_json::from_str(&t).ok()?;
+        v.get("home_env")?.as_str().map(str::to_owned)
+    }
+
+    /// Grava `home_env` e `home_layout` na ficha instalada; vazio tira o campo. O resto da ficha fica como está.
+    pub fn gravar_compat_do_navegador(&self, home_env: &str, home_layout: &str) -> Result<FichaNavegador, ErroPlugin> {
+        self.navegador_livre()?;
+        let (home_env, home_layout) = (home_env.trim(), home_layout.trim());
+        let caminho = self.ficha_do_navegador();
+        let texto = std::fs::read_to_string(&caminho).map_err(pacote)?;
+        let mut v: serde_json::Value = serde_json::from_str(&texto).map_err(pacote)?;
+        let Some(o) = v.as_object_mut() else {
+            return Err(pacote(i18n::tr!("isto não é um pacote de navegador")));
+        };
+        for (k, x) in [("home_env", home_env), ("home_layout", home_layout)] {
+            if x.is_empty() {
+                o.remove(k);
+            } else {
+                o.insert(k.to_owned(), x.into());
+            }
+        }
+        let novo = serde_json::to_string_pretty(&v).map_err(pacote)?;
+        let ficha = FichaNavegador::ler(&novo).map_err(pacote)?;
+        if let Some(d) = self.bloqueios().navegador(&self.pasta_do_navegador(), &ficha) {
+            return Err(ErroPlugin::Recusado {
+                plugin: ficha.nome,
+                motivo: d.frase(),
+            });
+        }
+        std::fs::write(&caminho, novo + "\n").map_err(pacote)?;
+        Ok(ficha)
     }
 
     /// Lê a ficha de um pacote de navegador e confere tudo, sem instalar.

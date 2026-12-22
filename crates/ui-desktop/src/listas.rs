@@ -285,6 +285,8 @@ pub enum Dialogo {
     Ajuda(crate::guia_ui::Topico),
     /// a folha de atalhos do teclado (Ctrl /)
     Atalhos,
+    /// `home_env` e `home_layout` da ficha do navegador dos plugins (campos em `Casca::campos_servico`)
+    FichaNavegador,
 }
 
 /// Uma linha da playlist aberta.

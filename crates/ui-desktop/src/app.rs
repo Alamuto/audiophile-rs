@@ -1765,7 +1765,7 @@ impl Casca {
         match a {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
-            Acao::Plugins(a) => self.executar_plugins(a, cx),
+            Acao::Plugins(a) => self.executar_plugins(a, window, cx),
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
             Acao::Catalogo(a) => self.executar_catalogo(a, cx),
             Acao::LetraDeNovo(c) => self.letra_de_novo(c, cx),

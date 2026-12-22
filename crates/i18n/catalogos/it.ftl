@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } non ha una versione per questo computer
 # tr: il manifesto è arrivato nel pacchetto; modificalo tu stesso
 t-fdd01e39 = il manifesto è arrivato nel pacchetto; modificalo tu stesso
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: l'app non consente di usare la variabile {k}
+t-aa753234 = home_env: l'app non consente di usare la variabile { $k }
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: usa solo lettere maiuscole senza accenti, numeri e _
+t-c75ba360 = home_env: usa solo lettere maiuscole senza accenti, numeri e _
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: un solo nome di cartella, senza .., / o \\ (può contenere {marca})
+t-9ab2260b = home_layout: un solo nome di cartella, senza .., / o \ (può contenere { $marca })
+
 # pt: isto não é um pacote de navegador
 # tr: questo non è un pacchetto del browser
 t-71b10fdf = questo non è un pacchetto del browser
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = Album mancanti di { $artista }
 # tr: “{nome}” importata
 t-f40cab2c = “{ $nome }” importata
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: La cartella che il plugin cerca al suo interno, un solo livello; {marca} diventa la versione.
+t-35fd85a1 = La cartella che il plugin cerca al suo interno, un solo livello; { $marca } diventa la versione.
+
+# pt: Abrir o arquivo
+# tr: Apri il file
+t-f3f1f66d = Apri il file
+
 # pt: Abrir o site do plugin
 # tr: Apri il sito del plugin
 t-742af1e9 = Apri il sito del plugin
@@ -12156,6 +12176,10 @@ t-dbd736cd = Scegli file…
 # pt: Falta um programa
 # tr: Manca un programma
 t-93caf61a = Manca un programma
+
+# pt: Ficha do navegador
+# tr: Manifest del browser
+t-0496f1a2 = Manifest del browser
 
 # pt: Instalados
 # tr: Installati
@@ -12193,6 +12217,14 @@ t-c75276b4 = Il file di { $nome } è scomparso. Scegli di nuovo
 # tr: Il file del browser è scomparso. Scegli di nuovo
 t-e8f85e88 = Il file del browser è scomparso. Scegli di nuovo
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: Il nome letto dal plugin, in maiuscolo. Lo ricevono solo i plugin che richiedono un browser.
+t-bc9772c4 = Il nome letto dal plugin, in maiuscolo. Lo ricevono solo i plugin che richiedono un browser.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: Il plugin troverà il programma in {caminho}
+t-940e8a99 = Il plugin troverà il programma in { $caminho }
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Il tuo file di regole ha un errore e non è attivo. Quelle dell'app restano valide.
 t-39b4af52 = Il tuo file di regole ha un errore e non è attivo. Quelle dell'app restano valide.
@@ -12225,6 +12257,10 @@ t-c5814c7d = Quante richieste scaricano insieme i plugin
 # tr: Regole
 t-752ec18d = Regole
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: Senza sottocartella: la variabile riceve la cartella del pacchetto
+t-3b31d64a = Senza sottocartella: la variabile riceve la cartella del pacchetto
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Va bene .fext o .zip. L'app mostra cosa fa prima di installare
 t-adb78637 = Va bene .fext o .zip. L'app mostra cosa fa prima di installare
@@ -12236,6 +12272,14 @@ t-1edd5395 = Trascina qui uno o più plugin
 # pt: Suas regras
 # tr: Le tue regole
 t-a95345d7 = Le tue regole
+
+# pt: Subpasta (home_layout)
+# tr: Sottocartella (home_layout)
+t-b2170371 = Sottocartella (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: Solo per plugin creati per Flacora (.fext) che cercano il browser in una cartella propria. Compila con quanto richiesto dal plugin; vuoto, non cambia nulla.
+t-1f116d0b = Solo per plugin creati per Flacora (.fext) che cercano il browser in una cartella propria. Compila con quanto richiesto dal plugin; vuoto, non cambia nulla.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: C'è un errore, e finché non lo correggi nessun plugin può usare un browser. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = Un file di testo con ciò che ogni servizio può fare. Vale appena 
 # pt: Vale para os plugins que aceitam um limite
 # tr: Vale per i plugin che accettano un limite
 t-bfc4c342 = Vale per i plugin che accettano un limite
+
+# pt: Variável da pasta (home_env)
+# tr: Variabile della cartella (home_env)
+t-b3d845ea = Variabile della cartella (home_env)
 
 # pt: Velocidade máxima
 # tr: Velocità massima
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord attivo: compare sul profilo quando qualcosa viene riprodott
 # pt: Falando com o Last.fm…
 # tr: Comunicazione con Last.fm…
 t-0624c577 = Comunicazione con Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifest di {nome} salvato
+t-ac137605 = Manifest di { $nome } salvato
 
 # pt: ID do aplicativo (só números)
 # tr: ID dell'applicazione (solo numeri)

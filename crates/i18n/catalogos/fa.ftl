@@ -3872,6 +3872,18 @@ t-609f4f27 = { $plugin } برای این رایانه نسخه‌ای ندارد
 # tr: شناسنامه همراه بسته آمده؛ خودتان ویرایشش کنید
 t-fdd01e39 = شناسنامه همراه بسته آمده؛ خودتان ویرایشش کنید
 
+# pt: home_env: o app não deixa usar a variável {k}
+# tr: home_env: برنامه اجازه استفاده از متغیر {k} را نمی‌دهد
+t-aa753234 = home_env: برنامه اجازه استفاده از متغیر { $k } را نمی‌دهد
+
+# pt: home_env: use só letras maiúsculas sem acento, números e _
+# tr: home_env: فقط از حروف بزرگ انگلیسی بدون علامت، عدد و _ استفاده کنید
+t-c75ba360 = home_env: فقط از حروف بزرگ انگلیسی بدون علامت، عدد و _ استفاده کنید
+
+# pt: home_layout: um nome de pasta só, sem .., / ou \\ (pode ter {marca})
+# tr: home_layout: فقط یک نام پوشه، بدون .. یا / یا \\ (می‌تواند {marca} داشته باشد)
+t-9ab2260b = home_layout: فقط یک نام پوشه، بدون .. یا / یا \ (می‌تواند { $marca } داشته باشد)
+
 # pt: isto não é um pacote de navegador
 # tr: این یک بسته‌ی مرورگر نیست
 t-71b10fdf = این یک بسته‌ی مرورگر نیست
@@ -12121,6 +12133,14 @@ t-cb3d1cb6 = آلبوم‌های کم‌شده از { $artista }
 # tr: «{nome}» وارد شد
 t-f40cab2c = «{ $nome }» وارد شد
 
+# pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
+# tr: پوشه‌ای که افزونه داخل آن را می‌گردد، فقط یک سطح؛ {marca} به نسخه تبدیل می‌شود.
+t-35fd85a1 = پوشه‌ای که افزونه داخل آن را می‌گردد، فقط یک سطح؛ { $marca } به نسخه تبدیل می‌شود.
+
+# pt: Abrir o arquivo
+# tr: باز کردن فایل
+t-f3f1f66d = باز کردن فایل
+
 # pt: Abrir o site do plugin
 # tr: باز کردن سایت افزونه
 t-742af1e9 = باز کردن سایت افزونه
@@ -12156,6 +12176,10 @@ t-dbd736cd = انتخاب فایل…
 # pt: Falta um programa
 # tr: برنامه‌ای کم است
 t-93caf61a = برنامه‌ای کم است
+
+# pt: Ficha do navegador
+# tr: مانیفست مرورگر
+t-0496f1a2 = مانیفست مرورگر
 
 # pt: Instalados
 # tr: نصب‌شده
@@ -12193,6 +12217,14 @@ t-c75276b4 = فایل «{ $nome }» گم شده. دوباره انتخاب کن�
 # tr: فایل مرورگر گم شده. دوباره انتخاب کنید
 t-e8f85e88 = فایل مرورگر گم شده. دوباره انتخاب کنید
 
+# pt: O nome que o plugin lê, em maiúsculas. Só quem pede navegador recebe.
+# tr: نامی که افزونه می‌خواند، با حروف بزرگ. فقط افزونه‌هایی که مرورگر می‌خواهند آن را دریافت می‌کنند.
+t-bc9772c4 = نامی که افزونه می‌خواند، با حروف بزرگ. فقط افزونه‌هایی که مرورگر می‌خواهند آن را دریافت می‌کنند.
+
+# pt: O plugin vai achar o programa em {caminho}
+# tr: افزونه برنامه را در {caminho} پیدا می‌کند
+t-940e8a99 = افزونه برنامه را در { $caminho } پیدا می‌کند
+
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: فایل قوانین شما خطا دارد و اعمال نمی‌شود. قوانین برنامه همچنان برقرار است.
 t-39b4af52 = فایل قوانین شما خطا دارد و اعمال نمی‌شود. قوانین برنامه همچنان برقرار است.
@@ -12225,6 +12257,10 @@ t-c5814c7d = افزونه‌ها چند درخواست را با هم بارگی
 # tr: قوانین
 t-752ec18d = قوانین
 
+# pt: Sem subpasta: a variável recebe a pasta do pacote
+# tr: بدون زیرپوشه: متغیر پوشه بسته را دریافت می‌کند
+t-3b31d64a = بدون زیرپوشه: متغیر پوشه بسته را دریافت می‌کند
+
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext یا .zip پذیرفته است. برنامه پیش از نصب نشان می‌دهد چه می‌کند
 t-adb78637 = {""}.fext یا .zip پذیرفته است. برنامه پیش از نصب نشان می‌دهد چه می‌کند
@@ -12236,6 +12272,14 @@ t-1edd5395 = یک یا چند افزونه را اینجا رها کنید
 # pt: Suas regras
 # tr: قوانین شما
 t-a95345d7 = قوانین شما
+
+# pt: Subpasta (home_layout)
+# tr: زیرپوشه (home_layout)
+t-b2170371 = زیرپوشه (home_layout)
+
+# pt: Só para plugins feitos para o Flacora (.fext) que procuram o navegador numa pasta própria. Preencha com o que o plugin pede; vazio, nada muda.
+# tr: فقط برای افزونه‌های ساخته‌شده برای Flacora (.fext) که مرورگر را در پوشه‌ی خودشان می‌گردند. آنچه افزونه می‌خواهد را پر کنید؛ خالی باشد، چیزی تغییر نمی‌کند.
+t-1f116d0b = فقط برای افزونه‌های ساخته‌شده برای Flacora (.fext) که مرورگر را در پوشه‌ی خودشان می‌گردند. آنچه افزونه می‌خواهد را پر کنید؛ خالی باشد، چیزی تغییر نمی‌کند.
 
 # pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
 # tr: خطا دارد و تا وقتی اصلاح نکنید هیچ افزونه‌ای از مرورگر استفاده نمی‌کند. {e}
@@ -12256,6 +12300,10 @@ t-2c7485d3 = فایلی متنی با آنچه هر سرویس مجاز است. 
 # pt: Vale para os plugins que aceitam um limite
 # tr: برای افزونه‌هایی که حد می‌پذیرند اعمال می‌شود
 t-bfc4c342 = برای افزونه‌هایی که حد می‌پذیرند اعمال می‌شود
+
+# pt: Variável da pasta (home_env)
+# tr: متغیر پوشه (home_env)
+t-b3d845ea = متغیر پوشه (home_env)
 
 # pt: Velocidade máxima
 # tr: بیشترین سرعت
@@ -15136,6 +15184,10 @@ t-79422e3b = Discord روشن: وقتی چیزی پخش شود، روی پروف
 # pt: Falando com o Last.fm…
 # tr: در حال ارتباط با Last.fm…
 t-0624c577 = در حال ارتباط با Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: مانیفست {nome} ذخیره شد
+t-ac137605 = مانیفست { $nome } ذخیره شد
 
 # pt: ID do aplicativo (só números)
 # tr: شناسهٔ برنامه (فقط عدد)
