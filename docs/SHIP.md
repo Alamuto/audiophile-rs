@@ -537,6 +537,19 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
+## 2.3.0 publicada (22/12)
+
+Verificações da biblioteca só com plugins (versões, dados, letras), playlists do YouTube, link de playlist na aba
+Plugins, diálogos que não se perdem com um arrasto, `serde_json` corrigido e checagem de dependências no CI. Notas em
+`docs/NOTAS-2.3.0.md`.
+
+- Commit da versão `aa323e1`, CI verde; `antes-de-enviar` verde (388 s).
+- PC: zip `31a8a8bc…f430` (59,7 MB), `--version` 2.3.0, 0 caminhos locais, bancada fora do pacote, assinatura de
+  atualização confere, abriu num perfil novo (102 MB).
+- Celular: APK `09a955ef…b277`, versionCode 20300, certificado `5132e8c5…89e5`; emulador 2.2.0 → 2.3.0 sem FATAL/ANR.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não usado com dados reais: importar do YouTube pelo app e as verificações com plugins de verdade.
+
 ## 2.2.0 publicada (22/12)
 
 Celular reconecta sozinho (fim do laço de refazer o ponto, chave nunca trocada por cima, aviso de versão e de bateria),
