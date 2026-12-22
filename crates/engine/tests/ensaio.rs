@@ -3,7 +3,7 @@
 //! - um servidor Soulseek falso e local (`slsk_net::falso`);
 //! - "bia", um cliente Soulseek de verdade compartilhando álbuns FLAC gerados aqui;
 //! - o motor de verdade num perfil de rascunho, com o Soulseek, a esteira e o canal ligados;
-//! - o celular simulado (`sync::aparelho` + `sync::recepcao`) pelo iroh em `Rede::Local`.
+//! - o celular simulado (`sync::aparelho` + `sync::recepcao`) pelo iroh em `Rede::Loopback`.
 //!
 //! Os passos seguem o roteiro E2E antigo (plano de integração, 16.8), traduzidos para o sistema novo
 //! (`docs/R9.md`). Rode em release: codificar Opus no build de depuração é lentíssimo.
@@ -260,7 +260,7 @@ impl Palco {
         let celular = rt.block_on(async {
             let ap = Cliente::abrir(
                 chave_celular.clone(),
-                Rede::Local,
+                Rede::Loopback,
                 pc,
                 Some(&dir.join("fila_celular.json")),
             )
@@ -301,7 +301,7 @@ impl Palco {
         // ninguém lê os eventos do motor no ensaio: drenar para o canal não crescer
         std::thread::spawn(move || while ev.recv_blocking().is_ok() {});
         assert!(motor.esteira_ligar().unwrap());
-        assert!(motor.remoto_ligar_com(Rede::Local).unwrap());
+        assert!(motor.remoto_ligar_com(Rede::Loopback).unwrap());
     }
 
     /// Fecha o motor inteiro (como fechar o app) e abre de novo no mesmo perfil; o celular reconecta.
@@ -324,7 +324,7 @@ impl Palco {
             .rt
             .block_on(Cliente::abrir(
                 self.chave_celular.clone(),
-                Rede::Local,
+                Rede::Loopback,
                 pc,
                 Some(&self.dir.join("fila_celular.json")),
             ))
@@ -555,7 +555,7 @@ fn chegou_fica_sem_rede() {
         p.rt.block_on(p.celular.chamar(Operacao::Estado)).is_err(),
         "PC fora: a chamada falha"
     );
-    assert!(p.motor.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(p.motor.remoto_ligar_com(Rede::Loopback).unwrap());
     p.reconectar();
     let r = p.sincronizar();
     assert_eq!(r.baixados, 0, "nada de novo para baixar: {r:?}");
@@ -580,7 +580,7 @@ fn pedido_sem_rede_vai_ao_reconectar() {
         .unwrap();
     assert!(r.is_err(), "sem PC o pedido vai para a fila: {r:?}");
     assert_eq!(p.celular.fila().len(), 1);
-    assert!(p.motor.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(p.motor.remoto_ligar_com(Rede::Loopback).unwrap());
     p.reconectar();
     assert_eq!(p.celular.fila().len(), 1, "a fila sobrevive ao celular fechar e abrir");
     let entregues = p.rt.block_on(p.celular.esvaziar_fila());

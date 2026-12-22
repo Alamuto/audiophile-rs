@@ -111,7 +111,7 @@ async fn cena(nome: &str, com_cabo: bool) -> (Cena, Option<Cabo>) {
         let a = c.addr;
         (Some(c), Rede::Fixo("[::1]:0".parse().unwrap()), a)
     } else {
-        (None, Rede::Local, direto)
+        (None, Rede::Loopback, direto)
     };
     let (cel, _) = Celular::parear(
         &dir.join("cel"),

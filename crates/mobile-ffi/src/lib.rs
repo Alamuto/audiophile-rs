@@ -319,6 +319,8 @@ pub enum RedeAparelho {
     SoRelay,
     /// Só pela rede local, nos endereços dados.
     Local,
+    /// Como `Local`, escutando só em 127.0.0.1 e ::1 (testes: o firewall do Windows não pergunta nada).
+    Loopback,
 }
 
 impl From<RedeAparelho> for sync::ponto::Rede {
@@ -327,6 +329,7 @@ impl From<RedeAparelho> for sync::ponto::Rede {
             RedeAparelho::Internet => Self::Internet,
             RedeAparelho::SoRelay => Self::SoRelay,
             RedeAparelho::Local => Self::Local,
+            RedeAparelho::Loopback => Self::Loopback,
         }
     }
 }
@@ -732,7 +735,7 @@ mod tests {
                         pareamento: d.join("pareamento.json"),
                         banco: d.join("biblioteca.db"),
                         nome: "PC".into(),
-                        rede: sync::ponto::Rede::Local,
+                        rede: sync::ponto::Rede::Loopback,
                     },
                     Arc::new(HubFalso),
                 ))
@@ -746,7 +749,7 @@ mod tests {
         let p = RT
             .block_on(parear_aparelho(
                 pasta.clone(),
-                RedeAparelho::Local,
+                RedeAparelho::Loopback,
                 pc.convite().link(),
                 "Pixel".into(),
                 "celular".into(),
@@ -761,7 +764,9 @@ mod tests {
         assert!(matches!(e, ErroAparelho::Remoto { ref codigo, .. } if codigo == "pending_approval"));
         RT.block_on(p.aparelho.fechar());
         assert!(pc.permitir(&id));
-        let ap = RT.block_on(abrir_aparelho(pasta.clone(), RedeAparelho::Local)).unwrap();
+        let ap = RT
+            .block_on(abrir_aparelho(pasta.clone(), RedeAparelho::Loopback))
+            .unwrap();
         assert_eq!(ap.pc().nome, "PC");
         let r = RT.block_on(ap.chamar(r#"{"op":"estado"}"#.into())).unwrap();
         assert!(r.contains("Pixel"), "{r}");

@@ -60,7 +60,7 @@ async fn cena(nome: &str) -> Cena {
             pareamento: dir.join("pareamento.json"),
             banco: dir.join("biblioteca.db"),
             nome: "PC de teste".into(),
-            rede: Rede::Local,
+            rede: Rede::Loopback,
         },
         hub.clone(),
     )
@@ -74,7 +74,7 @@ impl Cena {
         let chave = sync::ponto::chave(&self.dir.join(format!("{nome}.chave"))).unwrap();
         Cliente::abrir(
             chave,
-            Rede::Local,
+            Rede::Loopback,
             self.pc.endereco(),
             Some(&self.dir.join(format!("{nome}.fila.json"))),
         )
@@ -312,7 +312,7 @@ async fn endereco_local_do_pc_atende() {
     let v4: Vec<_> = pc.ip_addrs().filter(|a| a.ip().is_loopback() && a.is_ipv4()).collect();
     assert_eq!(v4.len(), 1, "{pc:?}");
     let so_ele = sync::EndpointAddr::new(pc.id).with_ip_addr(*v4[0]);
-    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, so_ele, None)
+    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, so_ele, None)
         .await
         .unwrap();
     ap.parear(&c.pc.convite(), "celular", "celular").await.unwrap();
@@ -330,7 +330,7 @@ async fn ponto_refeito_depois_de_falhas_continua_o_mesmo_aparelho() {
     let certo = c.pc.endereco();
     let chave = sync::ponto::chave(&c.dir.join("celular.chave")).unwrap();
     let errado = sync::EndpointAddr::new(certo.id).with_ip_addr("127.0.0.1:9".parse().unwrap());
-    let ap = Cliente::abrir(chave, Rede::Local, errado, None)
+    let ap = Cliente::abrir(chave, Rede::Loopback, errado, None)
         .await
         .unwrap()
         .com_espera(std::time::Duration::from_millis(400));
@@ -365,7 +365,7 @@ async fn fila_guarda_quando_o_pc_nao_responde() {
     let endereco = sync::EndpointAddr::new(pc).with_ip_addr("127.0.0.1:9".parse().unwrap());
     let ap = Cliente::abrir(
         sync::SecretKey::generate(),
-        Rede::Local,
+        Rede::Loopback,
         endereco,
         Some(&dir.join("fila.json")),
     )
@@ -453,7 +453,7 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     // link estragado
     let e = Celular::parear(
         &dir,
-        Rede::Local,
+        Rede::Loopback,
         "audiophile:parear?x=1",
         "Pixel",
         "celular",
@@ -462,9 +462,16 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     .await
     .unwrap_err();
     assert_eq!(e.codigo, codigos::PEDIDO_INVALIDO);
-    let (cel, r) = Celular::parear(&dir, Rede::Local, &c.pc.convite().link(), "Pixel", "celular", enderecos)
-        .await
-        .unwrap();
+    let (cel, r) = Celular::parear(
+        &dir,
+        Rede::Loopback,
+        &c.pc.convite().link(),
+        "Pixel",
+        "celular",
+        enderecos,
+    )
+    .await
+    .unwrap();
     assert_eq!(r["estado"], "pendente");
     let id = Celular::id(&dir).unwrap();
     assert_eq!(cel.cliente().id(), id);
@@ -472,7 +479,7 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     cel.fechar().await;
     // reabre do que ficou na pasta, com a mesma identidade
     assert!(c.pc.permitir(&id));
-    let cel = Celular::abrir(&dir, Rede::Local).await.unwrap();
+    let cel = Celular::abrir(&dir, Rede::Loopback).await.unwrap();
     assert_eq!(cel.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel");
     // o "eu" traz os endereços diretos do PC; o celular guarda (a porta muda a cada vez que o PC abre)
     let eu = cel.chamar(Operacao::Eu).await.unwrap();
@@ -484,11 +491,13 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
         .iter()
         .map(|e| e.as_str().unwrap().parse().unwrap())
         .collect();
+    // o PC dos testes só escuta no loopback (docs/TESTES.md): é o que vai; que o app nunca manda o loopback é
+    // o teste `o_eu_manda_a_rede_local_e_nunca_o_loopback` do servidor
     assert!(
         !mandados.is_empty()
             && mandados
                 .iter()
-                .all(|a| portas.contains(&a.port()) && !a.ip().is_loopback())
+                .all(|a| portas.contains(&a.port()) && a.ip().is_loopback())
     );
     assert_eq!(Celular::pareado(&dir).unwrap().enderecos, mandados);
     // e a conexão segue (os endereços novos não derrubam nada)
@@ -518,7 +527,7 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     // na volta, só o que veio depois
     let s2 =
         c.pc.publicar(&json!({"tipo": "pedido", "id": "p1", "estado": "pronto"}));
-    let cel = Celular::abrir(&dir, Rede::Local).await.unwrap();
+    let cel = Celular::abrir(&dir, Rede::Loopback).await.unwrap();
     let mut vistos = Vec::new();
     cel.eventos(
         |_| {},
@@ -533,7 +542,7 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     cel.fechar().await;
     assert!(Celular::esquecer(&dir));
     assert_eq!(
-        Celular::abrir(&dir, Rede::Local).await.unwrap_err().codigo,
+        Celular::abrir(&dir, Rede::Loopback).await.unwrap_err().codigo,
         codigos::DESCONHECIDO
     );
     c.fim().await;

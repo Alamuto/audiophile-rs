@@ -610,13 +610,19 @@ impl Nucleo {
         match p {
             Pedido::Conectar { senha } => {
                 let c = &self.config;
-                let ip_local = c.interface.trim().parse().ok();
+                let ip_local: Option<std::net::Ipv4Addr> = c.interface.trim().parse().ok();
+                // interface de loopback (testes, exemplo `palco`, bancada): a escuta fica só nela;
+                // senão, todas, como sempre (os pares chegam de fora)
+                let escuta = ip_local
+                    .filter(std::net::Ipv4Addr::is_loopback)
+                    .unwrap_or(std::net::Ipv4Addr::UNSPECIFIED);
                 let opcoes = Opcoes {
                     servidor: c.servidor.clone(),
                     porta_servidor: c.porta_servidor,
                     portas: (c.porta_de, c.porta_ate.max(c.porta_de)),
                     mapear_porta: c.mapear_porta,
                     ip_local,
+                    escuta,
                     ..Opcoes::novo(&c.usuario, &senha)
                 };
                 self.nosso = c.usuario.clone();

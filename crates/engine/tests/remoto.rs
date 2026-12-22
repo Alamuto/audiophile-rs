@@ -24,14 +24,14 @@ fn motor_atende_o_aparelho() {
     let dir = base("atende");
     let m = Motor::abrir(Locais::em(&dir.join("dados"))).unwrap();
     // desligado por padrão
-    assert!(!m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(!m.remoto_ligar_com(Rede::Loopback).unwrap());
     assert!(m.remoto().is_none());
     m.mudar_config(|c| {
         c.rede.ligada = true;
         c.rede.nome = "PC da sala".into();
     })
     .unwrap();
-    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(Rede::Loopback).unwrap());
     let r = m.remoto().unwrap();
     let pc = r.servidor().endereco();
     let convite = r.servidor().convite();
@@ -40,7 +40,7 @@ fn motor_atende_o_aparelho() {
     let id = r.servidor().id();
     drop(r);
     m.remoto_desligar();
-    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(Rede::Loopback).unwrap());
     assert_eq!(m.remoto().unwrap().servidor().id(), id);
     let pc = sync::EndpointAddr::new(pc.id).with_addrs(m.remoto().unwrap().servidor().endereco().addrs);
 
@@ -48,7 +48,7 @@ fn motor_atende_o_aparelho() {
     rt.block_on(async {
         let ap = Cliente::abrir(
             sync::SecretKey::generate(),
-            Rede::Local,
+            Rede::Loopback,
             pc,
             Some(&dir.join("fila.json")),
         )
@@ -215,12 +215,12 @@ fn pedido_pronto_vai_ao_celular() {
     assert_eq!(m.sincronia_avaliar(), 0);
     assert_eq!(estado(&m), Estado::Pronto);
 
-    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(Rede::Loopback).unwrap());
     let pc = m.remoto().unwrap().servidor().endereco();
     let rt = tokio::runtime::Runtime::new().unwrap();
     let celular = dir.join("celular");
     rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None)
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, pc, None)
             .await
             .unwrap();
         let conv = m.remoto().unwrap().servidor().convite();
@@ -309,13 +309,13 @@ fn aparelho_escolhe_o_que_vai_e_manda_estatisticas() {
         Ok(())
     })
     .unwrap();
-    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(Rede::Loopback).unwrap());
     let pc = m.remoto().unwrap().servidor().endereco();
     let celular = dir.join("celular");
     let tem = |rel: &str| celular.join(rel).is_file();
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None)
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, pc, None)
             .await
             .unwrap();
         ap.parear(&m.remoto().unwrap().servidor().convite(), "Pixel", "celular")
@@ -561,13 +561,13 @@ fn celular_escolhe_musicas_uma_a_uma() {
             .estado
     };
 
-    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(Rede::Loopback).unwrap());
     let pc = m.remoto().unwrap().servidor().endereco();
     let celular = dir.join("celular");
     let tem = |rel: &str| celular.join(rel).is_file();
     let rt = tokio::runtime::Runtime::new().unwrap();
     rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc, None)
+        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, pc, None)
             .await
             .unwrap();
         ap.parear(&m.remoto().unwrap().servidor().convite(), "Pixel", "celular")

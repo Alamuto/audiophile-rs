@@ -431,6 +431,9 @@ pub fn preparar(dir: &Path, c: &Cenario) -> Result<engine::Locais, String> {
     cfg.servicos.imagens_de_artistas = c.online;
     cfg.soulseek.servidor = "127.0.0.1".into();
     cfg.soulseek.porta_servidor = 9;
+    // um clique em "conectar": a porta de escuta só no loopback, sem mapear no roteador (docs/TESTES.md)
+    cfg.soulseek.interface = "127.0.0.1".into();
+    cfg.soulseek.mapear_porta = false;
     cfg.biblioteca.colecao = dir.join("colecao");
     if let Some(p) = locais.config.parent() {
         std::fs::create_dir_all(p).map_err(|e| e.to_string())?;

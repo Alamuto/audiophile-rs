@@ -153,7 +153,7 @@ impl Pc {
     /// Um aparelho pareado; pelo cabo, se houver.
     async fn aparelho(&self, cabo: Option<&Cabo>, espera: Duration) -> Cliente {
         let mut addr = self.srv.endereco();
-        let mut rede = Rede::Local;
+        let mut rede = Rede::Loopback;
         if let Some(c) = cabo {
             addr = iroh::EndpointAddr::new(addr.id).with_ip_addr(c.addr);
             rede = Rede::Fixo("[::1]:0".parse().unwrap());
@@ -227,7 +227,7 @@ async fn rodada(ap: &Cliente, celular: &Path) -> (Result<recepcao::Relatorio, Er
 /// Responde o manifesto de verdade; nos arquivos manda o cabeçalho e `ate` bytes e para (sem fechar:
 /// a conexão segue viva, respondendo aos keep-alives).
 async fn pc_que_para(prontos: PathBuf, ate: usize) -> (iroh::Endpoint, iroh::EndpointAddr) {
-    let ep = ponto::abrir(sync::SecretKey::generate(), Rede::Local, vec![ALPN.to_vec()])
+    let ep = ponto::abrir(sync::SecretKey::generate(), Rede::Loopback, vec![ALPN.to_vec()])
         .await
         .unwrap();
     let mut addr = ep.addr();
@@ -302,7 +302,7 @@ async fn pc_parado_no_meio_do_arquivo_nao_prende_a_rodada() {
     let prontos = dir.join("prontos");
     biblioteca(&prontos, 1, 1, 400_000);
     let (ep, addr) = pc_que_para(prontos, 100_000).await;
-    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, addr, None)
+    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, addr, None)
         .await
         .unwrap()
         .com_espera_bytes(Duration::from_secs(2));

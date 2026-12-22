@@ -78,13 +78,18 @@ fn palco(nome: &str) -> Palco {
     })
     .unwrap();
     m.indexar().unwrap();
-    assert!(m.remoto_ligar_com(Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(Rede::Loopback).unwrap());
     let rt = tokio::runtime::Runtime::new().unwrap();
     let r = m.remoto().unwrap();
     let ap = rt.block_on(async {
-        let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, r.servidor().endereco(), None)
-            .await
-            .unwrap();
+        let ap = Cliente::abrir(
+            sync::SecretKey::generate(),
+            Rede::Loopback,
+            r.servidor().endereco(),
+            None,
+        )
+        .await
+        .unwrap();
         ap.parear(&r.servidor().convite(), "Pixel", "celular").await.unwrap();
         ap
     });

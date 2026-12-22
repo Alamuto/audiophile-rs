@@ -74,14 +74,14 @@ fn palco() -> Palco {
     })
     .unwrap();
     m.indexar().unwrap();
-    assert!(m.remoto_ligar_com(sync::ponto::Rede::Local).unwrap());
+    assert!(m.remoto_ligar_com(sync::ponto::Rede::Loopback).unwrap());
     let rt = tokio::runtime::Runtime::new().unwrap();
     let r = m.remoto().unwrap();
     let ends = r.servidor().endereco().ip_addrs().map(ToString::to_string).collect();
     let p = rt
         .block_on(parear_aparelho(
             dir.join("celular/aparelho").to_string_lossy().into_owned(),
-            RedeAparelho::Local,
+            RedeAparelho::Loopback,
             r.servidor().convite().link(),
             "Pixel".into(),
             "celular".into(),

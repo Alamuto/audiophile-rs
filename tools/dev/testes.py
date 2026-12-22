@@ -5,10 +5,13 @@
 `--afetados BASE` testa só os pacotes que mudaram desde BASE (um commit, `origin/main`) e os que dependem deles.
 
 No Windows, cada programa roda de `target/testes`, sempre com o mesmo nome: no lugar em que o cargo os deixa o
-caminho muda a cada compilação, e o firewall pergunta de novo. `tools/dev/firewall-testes.ps1` libera essa pasta.
+caminho muda a cada compilação. Com tudo no loopback (docs/TESTES.md, "Só loopback"), o firewall já nem pergunta.
 
 Os que medem tempo de verdade (rede e som) rodam depois, sozinhos: com o PC cheio eles estouram o prazo
 sem nada errado. Sai com código 1 se algum teste falhar.
+
+Enquanto rodam, `vigia_portas.py` lê o `netstat`: programa de teste escutando fora do loopback (0.0.0.0, ::) também
+faz sair com código 1 (docs/TESTES.md, "Só loopback").
 """
 
 import json
@@ -18,6 +21,9 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vigia_portas import Vigia  # noqa: E402
 
 # programas sensíveis a tempo: (pacote, alvo)
 SOZINHOS = {("sync", "canal"), ("sync", "relay"), ("sync", "ipv6"), ("core-audio", "core_audio")}
@@ -186,9 +192,10 @@ def main():
         else:
             print("testes sozinhos PULADOS: " + ", ".join(f"{p[0]}/{p[1]}" for p in so) + f" ({porque})")
             so = []
-    with ThreadPoolExecutor(juntos) as ex:
-        res = list(ex.map(rodar, resto))
-    res += [rodar(p) for p in so]
+    with Vigia() as vigia:
+        with ThreadPoolExecutor(juntos) as ex:
+            res = list(ex.map(rodar, resto))
+        res += [rodar(p) for p in so]
     ruins = [r for r in res if r[2]]
     for nome, _, cod, saida in ruins:
         print(f"\n===== {nome} (código {cod})\n{saida}")
@@ -196,7 +203,10 @@ def main():
     passou = sum(int(l.split(" passed")[0].split()[-1]) for r in res for l in r[3].splitlines() if " passed;" in l)
     print(f"{passou} testes passaram, {len(ruins)} de {len(res)} programas falharam; "
           f"compilar {t1 - t0:.0f} s, rodar {time.time() - t1:.0f} s")
-    sys.exit(bool(ruins))
+    portas = vigia.relatorio()
+    if portas:
+        print(portas)
+    sys.exit(bool(ruins) or bool(vigia.achados))
 
 
 if __name__ == "__main__":

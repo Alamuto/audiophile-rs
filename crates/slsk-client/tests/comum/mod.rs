@@ -79,6 +79,7 @@ impl Cru {
             portas: (0, 0),
             mapear_porta: false,
             ip_local: Some(std::net::Ipv4Addr::LOCALHOST),
+            escuta: std::net::Ipv4Addr::LOCALHOST,
             espera: (1, 1),
             ..Opcoes::novo(usuario, "senha")
         }));

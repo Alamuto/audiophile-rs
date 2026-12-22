@@ -25,6 +25,8 @@ if (-not $desde) { $desde = $Base }
 Passo "cargo fmt" { cargo fmt --all --check }
 # decisão do usuário: a bancada vai ao código aberto, nunca aos pacotes publicados (zip do PC e APK)
 Passo "a bancada fora dos pacotes" { python -X utf8 tools/dev/sem-bancada-no-pacote.py }
+# testes, exemplos e bancada só no loopback: o firewall do Windows não pergunta nada (docs/TESTES.md)
+Passo "só loopback nos testes" { python -X utf8 tools/dev/so-loopback.py }
 Passo "cargo clippy (com a bancada)" { cargo clippy --workspace --exclude gpui-nowplaying --features ui-desktop/bancada -- -D warnings }
 if ($Tudo) {
     Passo "testes de código (todos)" { python -X utf8 tools/dev/testes.py --workspace --exclude gpui-nowplaying --so-se-mudou $desde }

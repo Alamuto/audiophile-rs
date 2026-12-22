@@ -286,6 +286,8 @@ pub fn iniciar(p: &Pedido) -> Result<Bancada, String> {
         soulseek_falso(&locais)?;
     }
     let motor = engine::Motor::abrir(locais).map_err(|e| e.to_string())?;
+    // "ligar aparelhos" na exploração: o servidor só no loopback (docs/TESTES.md, "Só loopback")
+    motor.usar_rede_aparelhos(sync::ponto::Rede::Loopback);
     if p.soulseek_falso {
         let _ = motor.soulseek_senha("bancada");
     }

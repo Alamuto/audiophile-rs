@@ -48,6 +48,9 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - if: matrix.tarefa == 'clippy'
         run: cargo fmt --all --check
+      # testes, exemplos e bancada só escutam no loopback (docs/TESTES.md, "Só loopback")
+      - if: matrix.tarefa == 'clippy'
+        run: python -X utf8 tools/dev/so-loopback.py
       - if: matrix.tarefa == 'clippy'
         run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
       # o código da bancada (docs/BANCADA.md) só compila com a feature: confere à parte, no Windows

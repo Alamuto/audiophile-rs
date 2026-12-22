@@ -222,6 +222,11 @@ fn main() {
     // R7.12: o idioma antes de qualquer texto (`--idioma en` só para capturas e testes)
     i18n::definir(&arg("--idioma").unwrap_or_else(|| motor.config().interface.idioma));
     // a galeria da bancada no pseudo-idioma longo (docs/BANCADA.md): só com o canal, num perfil de teste
+    // com o canal da bancada, "ligar aparelhos" fica no loopback (docs/TESTES.md, "Só loopback")
+    #[cfg(feature = "bancada")]
+    if canal {
+        motor.usar_rede_aparelhos(sync::ponto::Rede::Loopback);
+    }
     #[cfg(feature = "bancada")]
     if canal && std::env::var_os("AUDIOPHILE_BANCADA_LONGO").is_some() {
         i18n::pseudo_longo(true);

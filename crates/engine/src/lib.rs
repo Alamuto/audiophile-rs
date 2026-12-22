@@ -150,6 +150,8 @@ struct Interno {
     curadoria: Mutex<curadoria::Estado>,
     /// O servidor dos aparelhos (R5), se ligado.
     remoto: Mutex<Option<Arc<remoto::Remoto>>>,
+    /// A rede do servidor dos aparelhos: `Internet` no app; a bancada usa `Loopback` (docs/TESTES.md).
+    rede_aparelhos: Mutex<sync::ponto::Rede>,
     /// O que está tocando, contado pela interface (para o controle remoto).
     tocando: Mutex<Option<serde_json::Value>>,
     /// O que os aparelhos ouvem daqui (R11).
@@ -218,6 +220,7 @@ impl Motor {
             streaming: streaming::Estado::default(),
             controle_remoto: std::sync::atomic::AtomicBool::new(false),
             catalogo: Mutex::new(None),
+            rede_aparelhos: Mutex::new(sync::ponto::Rede::Internet),
         })))
     }
 

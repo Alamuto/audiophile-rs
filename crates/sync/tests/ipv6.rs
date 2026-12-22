@@ -113,7 +113,7 @@ async fn so_ipv6_e_o_original_toca_direto() {
 #[tokio::test(flavor = "multi_thread")]
 async fn ipv6_morto_nao_atrasa_o_ipv4() {
     let dir = pasta("morto");
-    let pc = pc(&dir.join("pc"), Rede::Local).await;
+    let pc = pc(&dir.join("pc"), Rede::Loopback).await;
     let vivo = *pc
         .endereco()
         .ip_addrs()
@@ -129,7 +129,7 @@ async fn ipv6_morto_nao_atrasa_o_ipv4() {
     let t = Instant::now();
     let (cel, _) = Celular::parear(
         &dir.join("cel"),
-        Rede::Local,
+        Rede::Loopback,
         &pc.convite().link(),
         "Pixel",
         "celular",
@@ -166,6 +166,8 @@ async fn laboratorio() {
     match std::env::var("PAPEL").as_deref() {
         Ok("relay") => {
             let mut cfg = iroh_relay::server::ServerConfig::default();
+            // escuta-todas-ignorado: o relay do laboratório (Linux, um namespace de rede por papel) precisa
+            // ser alcançado das outras redes; o teste é `#[ignore]` e só roda pelo tools/rede/ipv6.sh
             cfg.relay = Some(iroh_relay::server::RelayConfig::new((Ipv4Addr::UNSPECIFIED, 3340)));
             let _s = iroh_relay::server::Server::spawn(cfg).await.unwrap();
             std::future::pending::<()>().await;

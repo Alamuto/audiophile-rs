@@ -78,10 +78,17 @@ pub fn nome_do_pc(configurado: &str) -> String {
 impl Motor {
     /// Liga (ou desliga, conforme `[rede] ligada`) o servidor dos aparelhos. `true` se ficou ligado.
     pub fn remoto_ligar(&self) -> Res<bool> {
-        self.remoto_ligar_com(sync::ponto::Rede::Internet)
+        let rede = *self.0.rede_aparelhos.lock().unwrap();
+        self.remoto_ligar_com(rede)
     }
 
-    /// Como [`Motor::remoto_ligar`], escolhendo a rede (testes usam `Local`).
+    /// A rede em que [`Motor::remoto_ligar`] abre o servidor (o padrão é `Internet`). A bancada passa
+    /// `Loopback`: um clique em "ligar" não abre porta para fora nem faz o firewall do Windows perguntar.
+    pub fn usar_rede_aparelhos(&self, rede: sync::ponto::Rede) {
+        *self.0.rede_aparelhos.lock().unwrap() = rede;
+    }
+
+    /// Como [`Motor::remoto_ligar`], escolhendo a rede (testes usam `Loopback`).
     pub fn remoto_ligar_com(&self, rede: sync::ponto::Rede) -> Res<bool> {
         let c = self.config();
         if !c.rede.ligada {

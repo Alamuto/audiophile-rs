@@ -250,18 +250,39 @@ struct Nucleo {
 /// publica o relay, e os diretos eram trocados pelo próprio relay; com ele limitando o PC, um celular na
 /// mesma rede ficava no relay o dia todo (14/12). Com estes, o celular disca direto.
 fn enderecos_diretos(ep: &iroh::Endpoint) -> Vec<String> {
-    let mut v: Vec<std::net::SocketAddr> = ep.addr().ip_addrs().copied().collect();
+    juntar_diretos(ep.addr().ip_addrs().copied().collect(), &ep.bound_sockets(), || {
+        local_ips().unwrap_or_default()
+    })
+}
+
+/// O miolo de [`enderecos_diretos`]: os anunciados pelo iroh, mais as interfaces locais com a porta do IPv4
+/// quando o PC escuta em todas, sem os que não servem ao aparelho. PC preso ao loopback (`Rede::Loopback`, os
+/// testes): só ele existe, e é ele que vai.
+fn juntar_diretos(
+    mut v: Vec<std::net::SocketAddr>,
+    ligados: &[std::net::SocketAddr],
+    interfaces: impl FnOnce() -> Vec<std::net::IpAddr>,
+) -> Vec<String> {
+    let so_loopback = !ligados.is_empty() && ligados.iter().all(|s| s.ip().is_loopback());
     // a do IPv4: `local_ips` dá IPv4, e o iroh abre outro soquete, com outra porta, para o IPv6
-    let porta = ep.bound_sockets().iter().find(|s| s.is_ipv4()).map(|s| s.port());
+    let porta = ligados
+        .iter()
+        .find(|s| s.is_ipv4() && s.ip().is_unspecified())
+        .map(|s| s.port());
     if let Some(p) = porta {
         // as interfaces locais com a porta do iroh (o addr() pode ainda não ter as da rede local)
-        if let Ok(ifs) = local_ips() {
-            for ip in ifs {
-                v.push(std::net::SocketAddr::new(ip, p));
-            }
+        for ip in interfaces() {
+            v.push(std::net::SocketAddr::new(ip, p));
         }
     }
-    v.retain(|a| !a.ip().is_unspecified() && ponto::serve_ao_aparelho(a.ip()));
+    v.retain(|a| {
+        !a.ip().is_unspecified()
+            && if so_loopback {
+                a.ip().is_loopback()
+            } else {
+                ponto::serve_ao_aparelho(a.ip())
+            }
+    });
     v.sort();
     v.dedup();
     v.into_iter().map(|a| a.to_string()).collect()
@@ -270,6 +291,7 @@ fn enderecos_diretos(ep: &iroh::Endpoint) -> Vec<String> {
 /// Os IPs das interfaces desta máquina: um "connect" UDP (não manda nada) revela o IP de saída para a
 /// rede local; é o que importa para o celular na mesma rede.
 fn local_ips() -> std::io::Result<Vec<std::net::IpAddr>> {
+    // escuta-todas: nada chega aqui (só escolhe a rota), e só roda com o PC já em todas as interfaces
     let s = std::net::UdpSocket::bind("0.0.0.0:0")?;
     s.connect("192.0.2.1:9")?;
     Ok(vec![s.local_addr()?.ip()])
@@ -1159,5 +1181,33 @@ impl Servidor {
     /// Fecha tudo (conexões e ponto).
     pub async fn fechar(&self) {
         let _ = self.router.shutdown().await;
+    }
+}
+
+#[cfg(test)]
+mod testes {
+    use super::juntar_diretos;
+    use std::net::SocketAddr;
+
+    fn a(s: &str) -> SocketAddr {
+        s.parse().unwrap()
+    }
+
+    #[test]
+    fn o_eu_manda_a_rede_local_e_nunca_o_loopback() {
+        // o app: soquetes em todas as interfaces; o loopback e o fe80 ficam de fora, a rede local entra
+        let v = juntar_diretos(
+            vec![a("127.0.0.1:5000"), a("[fe80::1]:5001"), a("[2a01::7]:5001")],
+            &[a("0.0.0.0:5000"), a("[::]:5001")],
+            || vec!["192.168.0.20".parse().unwrap()],
+        );
+        assert_eq!(v, ["192.168.0.20:5000", "[2a01::7]:5001"]);
+    }
+
+    #[test]
+    fn preso_ao_loopback_manda_o_loopback_sem_olhar_a_rede() {
+        let ligados = [a("127.0.0.1:5000"), a("[::1]:5001")];
+        let v = juntar_diretos(ligados.to_vec(), &ligados, || panic!("não olha as interfaces"));
+        assert_eq!(v, ["127.0.0.1:5000", "[::1]:5001"]);
     }
 }

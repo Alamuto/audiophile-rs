@@ -18,7 +18,7 @@ repositório, nunca em commit). Em outra máquina, defina `AUDIOPHILE_TESTES` co
 python -X utf8 tools/dev/testes.py                          # testes de código, em target\testes
 pwsh -File tools/dev/perfil.ps1 -Nome assunto [-Limpo]      # cria e imprime testes\perfis\AAAA-MM-DD-assunto
 pwsh -File tools/dev/limpar-testes.ps1 [-Dias 7] [-Simular] # apaga perfis, tmp e capturas antigos (amostras só com -Tudo)
-pwsh -File tools/dev/firewall-testes.ps1                    # libera target\testes no firewall (uma vez)
+python -X utf8 tools/dev/so-loopback.py                     # testes, exemplos e bancada só no loopback (abaixo)
 pwsh -File tools/dev/antes-de-enviar.ps1                    # ANTES DE CADA ENVIO (abaixo)
 python -X utf8 tools/dev/bancada.py rapido|completo         # a bancada da interface (docs/BANCADA.md)
 python -X utf8 tools/dev/bancada.py app / canal arvore      # o app inteiro (build próprio com a feature bancada)
@@ -35,6 +35,27 @@ rápido num job à parte; o modo completo fica no workflow manual `bancada-compl
 
 `perfil.ps1` recusa caminho fora de `testes\` e os dados reais (`%APPDATA%\Audiophile`, `%LOCALAPPDATA%\Audiophile`,
 a coleção). Exemplo: `audiophile_desktop.exe --portatil (pwsh -File tools/dev/perfil.ps1 -Nome plugins)`.
+
+## Só loopback (o firewall do Windows não pergunta)
+
+Programa novo que escuta em todas as interfaces (`0.0.0.0`, `::`) faz o Firewall do Windows abrir uma janela, e cada
+compilação de teste é um programa novo. Por isso testes, exemplos e bancada só escutam em `127.0.0.1` / `::1`; o app
+de verdade continua em todas as interfaces (pares do Soulseek e celular chegam de fora). A escolha é explícita:
+
+- Soulseek (`slsk-net`): `Opcoes::escuta` (o app: `UNSPECIFIED`; os testes: `LOCALHOST`). Pelo `slsk-client`, a
+  interface `127.0.0.1` na config (testes, exemplo `palco`, bancada) prende a escuta ao loopback.
+- Aparelhos (`sync`): `Rede::Loopback` em todos os testes (`Rede::Local` escuta em todas, para o CLI `aparelho --local`
+  falar com um PC de outra máquina). `Rede::Fixo` já recebe o endereço. Fora de `Internet`, `Local` e
+  `Laboratorio`, o portmapper do iroh (UPnP/NAT-PMP, que abre UDP em todas as interfaces) fica desligado.
+- Bancada (sem janela, `app`, galeria): `Motor::usar_rede_aparelhos(Rede::Loopback)`, então "ligar aparelhos" fica
+  no loopback; e o Soulseek do perfil da bancada tem a interface `127.0.0.1`, sem mapear porta.
+- Exceção: o teste `laboratorio` de `sync/tests/ipv6.rs` (`#[ignore]`, só pelo `tools/rede/ipv6.sh`, no Linux) põe cada
+  papel numa rede de mentira separada e precisa de todas as interfaces (`Rede::Laboratorio` e o relay em `0.0.0.0`).
+
+As provas: `python -X utf8 tools/dev/so-loopback.py` (no `antes-de-enviar` e na CI) recusa bind de teste fora do
+loopback e bind do app em todas as interfaces sem a marca `escuta-todas` num comentário; e, rodando, o `testes.py` e
+a bancada leem o `netstat -ano` e falham se um programa de `target\` escutar fora do loopback
+(`tools/dev/vigia_portas.py`; sozinho, olha uma vez). `firewall-testes.ps1` deixou de ser preciso.
 
 ## Regras
 

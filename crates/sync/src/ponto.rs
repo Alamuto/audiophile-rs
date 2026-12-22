@@ -17,8 +17,12 @@ pub enum Rede {
     Internet,
     /// Só pelo relay (teste do caminho de reserva).
     SoRelay,
-    /// Sem descoberta nem relay: só endereços IP dados (testes locais, sem internet).
+    /// Sem descoberta nem relay: só endereços IP dados, escutando em todas as interfaces (o CLI `aparelho --local`
+    /// falando com um PC em outra máquina da rede).
     Local,
+    /// Como `Local`, mas escutando só em 127.0.0.1 e ::1: a dos testes, exemplos e bancada. Nada abre porta para
+    /// fora, e o firewall do Windows não pergunta nada a cada programa de teste novo (docs/TESTES.md).
+    Loopback,
     /// Como `Local`, mas preso a um endereço só (testes de estresse: aparelho só IPv6 e PC só IPv4,
     /// para que o único caminho entre os dois seja o "cabo" do teste).
     Fixo(std::net::SocketAddr),
@@ -61,7 +65,7 @@ pub async fn abrir_na_porta(
     alpns: Vec<Vec<u8>>,
     arquivo: &Path,
 ) -> Result<Endpoint, String> {
-    if !matches!(rede, Rede::Internet | Rede::Local | Rede::Laboratorio) {
+    if !matches!(rede, Rede::Internet | Rede::Local | Rede::Loopback | Rede::Laboratorio) {
         return abrir(chave, rede, alpns).await;
     }
     let guardada: Option<Portas> = std::fs::read(arquivo)
@@ -116,26 +120,35 @@ async fn abrir_com(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>, portas: Po
         Rede::SoRelayProprio => Endpoint::builder(presets::Minimal)
             .relay_mode(iroh::RelayMode::Custom(iroh::RelayMap::empty()))
             .clear_ip_transports(),
+        // escuta-todas (o padrão do iroh): o laboratório põe PC e celular em redes de mentira separadas
         Rede::Laboratorio => {
             Endpoint::builder(presets::Minimal).relay_mode(iroh::RelayMode::Custom(iroh::RelayMap::empty()))
         }
         Rede::Local => Endpoint::builder(presets::Minimal).relay_mode(iroh::RelayMode::Disabled),
+        // os soquetes vêm logo abaixo, só no loopback (com a porta guardada, se houver)
+        Rede::Loopback => Endpoint::builder(presets::Minimal)
+            .relay_mode(iroh::RelayMode::Disabled)
+            .clear_ip_transports(),
         Rede::Fixo(a) => Endpoint::builder(presets::Minimal)
             .relay_mode(iroh::RelayMode::Disabled)
             .clear_ip_transports()
             .bind_addr(a)
             .map_err(|e| format!("endereço {a}: {e}"))?,
     };
-    if portas.v4 != 0 {
-        b = b
-            .bind_addr((std::net::Ipv4Addr::UNSPECIFIED, portas.v4))
-            .map_err(|e| e.to_string())?;
+    // o portmapper (UPnP, NAT-PMP) abre UDP em todas as interfaces para falar com o roteador: só serve a quem
+    // escuta em todas (Internet, Local, Laboratório); os outros (testes, só relay) passam sem ele
+    if !matches!(rede, Rede::Internet | Rede::Local | Rede::Laboratorio) {
+        b = b.portmapper_config(iroh::endpoint::PortmapperConfig::Disabled);
     }
-    if portas.v6 != 0 {
+    let (ip4, ip6, sempre) = escuta(rede);
+    if portas.v4 != 0 || sempre {
+        b = b.bind_addr((ip4, portas.v4)).map_err(|e| e.to_string())?;
+    }
+    if portas.v6 != 0 || sempre {
         // sem IPv6 na máquina o ponto abre assim mesmo, como no padrão do iroh
         b = b
             .bind_addr_with_opts(
-                (std::net::Ipv6Addr::UNSPECIFIED, portas.v6),
+                (ip6, portas.v6),
                 iroh::endpoint::BindOpts::default().set_is_required(false),
             )
             .map_err(|e| e.to_string())?;
@@ -146,6 +159,16 @@ async fn abrir_com(chave: SecretKey, rede: Rede, alpns: Vec<Vec<u8>>, portas: Po
         .bind()
         .await
         .map_err(|e| format!("abrir o ponto iroh: {e}"))
+}
+
+/// Onde o ponto escuta: os IPs de IPv4 e IPv6 e se os soquetes são sempre abertos aqui (no loopback, sim; nos
+/// outros modos só com a porta guardada, e sem ela valem os do próprio iroh, em todas as interfaces).
+fn escuta(rede: Rede) -> (std::net::Ipv4Addr, std::net::Ipv6Addr, bool) {
+    match rede {
+        Rede::Loopback => (std::net::Ipv4Addr::LOCALHOST, std::net::Ipv6Addr::LOCALHOST, true),
+        // escuta-todas: o celular chega ao PC pela rede de casa ou pela internet
+        _ => (std::net::Ipv4Addr::UNSPECIFIED, std::net::Ipv6Addr::UNSPECIFIED, false),
+    }
 }
 
 /// O QUIC do iroh com a conexão morrendo em 15 s sem resposta (o padrão era 30 s; o keep-alive é a
@@ -537,10 +560,10 @@ mod testes {
                 .map(|s| s.port())
                 .unwrap()
         };
-        let a = abrir_na_porta(k.clone(), Rede::Local, vec![], &arq).await.unwrap();
+        let a = abrir_na_porta(k.clone(), Rede::Loopback, vec![], &arq).await.unwrap();
         let p = v4(&a);
         // ocupada: abre em outra, sem trocar a guardada
-        let b = abrir_na_porta(k.clone(), Rede::Local, vec![], &arq).await.unwrap();
+        let b = abrir_na_porta(k.clone(), Rede::Loopback, vec![], &arq).await.unwrap();
         assert_ne!(v4(&b), p);
         b.close().await;
         a.close().await;
@@ -548,7 +571,7 @@ mod testes {
         // o sistema pode levar um instante para soltar a porta
         let mut igual = false;
         for _ in 0..20 {
-            let c = abrir_na_porta(k.clone(), Rede::Local, vec![], &arq).await.unwrap();
+            let c = abrir_na_porta(k.clone(), Rede::Loopback, vec![], &arq).await.unwrap();
             igual = v4(&c) == p;
             c.close().await;
             if igual {

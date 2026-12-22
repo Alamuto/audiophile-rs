@@ -31,6 +31,9 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from vigia_portas import Vigia  # noqa: E402
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TESTES = os.environ.get("AUDIOPHILE_TESTES") or os.path.join(os.path.dirname(RAIZ), "testes")
 TMP = os.path.join(TESTES, "tmp", "bancada")
@@ -562,6 +565,18 @@ ul{{margin:2px 0;padding-left:16px;color:#f99;max-width:300px}}.erro{{color:#f66
 
 
 def main():
+    # o vigia de portas (docs/TESTES.md, "Só loopback"): a bancada não pode escutar fora do loopback
+    if any(x in ("rapido", "completo", "varrer", "aleatorio", "galeria") for x in sys.argv[1:]):
+        with Vigia() as vigia:
+            r = principal()
+        portas = vigia.relatorio()
+        if portas:
+            print(portas)
+        return 1 if vigia.achados else r
+    return principal()
+
+
+def principal():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("modo", choices=["rapido", "completo", "varrer", "aleatorio", "cenarios", "canal", "app", "galeria", "limpar"])
     ap.add_argument("resto", nargs="*")

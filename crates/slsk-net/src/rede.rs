@@ -54,6 +54,9 @@ pub struct Opcoes {
     pub mapear_porta: bool,
     /// IP local a usar (vazio: o da rota padrão)
     pub ip_local: Option<Ipv4Addr>,
+    /// Onde a porta de escuta abre. O app usa `UNSPECIFIED` (todas as interfaces: os pares do Soulseek
+    /// chegam de fora); testes, exemplos e bancada usam `LOCALHOST`, e o firewall do Windows não pergunta nada.
+    pub escuta: Ipv4Addr,
     /// primeira espera antes de reconectar, sorteada nessa faixa (segundos); depois dobra até 5 min
     pub espera: (u64, u64),
     /// segundos esperando a resposta do Login antes de desistir e tentar de novo
@@ -74,6 +77,8 @@ impl Opcoes {
             portas: (2234, 2234),
             mapear_porta: true,
             ip_local: None,
+            // escuta-todas: o app de verdade recebe pares de fora
+            escuta: Ipv4Addr::UNSPECIFIED,
             espera: (5, 15),
             espera_login: 20,
         }
@@ -88,6 +93,7 @@ impl std::fmt::Debug for Opcoes {
             .field("porta_servidor", &self.porta_servidor)
             .field("portas", &self.portas)
             .field("mapear_porta", &self.mapear_porta)
+            .field("escuta", &self.escuta)
             .finish_non_exhaustive()
     }
 }
@@ -475,7 +481,7 @@ impl Nucleo {
         self.nosso = o.usuario.clone();
         self.ip_local = o.ip_local.unwrap_or_else(porta::ip_local);
         if self.escuta.is_none()
-            && let Err(erro) = self.escutar(o.portas)
+            && let Err(erro) = self.escutar(o.escuta, o.portas)
         {
             warn!("sem porta de escuta: {erro}");
             self.manual = true;
@@ -503,10 +509,11 @@ impl Nucleo {
         );
     }
 
-    fn escutar(&mut self, (de, ate): (u16, u16)) -> Result<(), String> {
+    fn escutar(&mut self, ip: Ipv4Addr, (de, ate): (u16, u16)) -> Result<(), String> {
         let mut ultimo = String::from("faixa vazia");
         for p in de..=ate.max(de) {
-            let std = match std::net::TcpListener::bind(("0.0.0.0", p)) {
+            // `ip` vem das opções: todas as interfaces no app, loopback nos testes
+            let std = match std::net::TcpListener::bind((ip, p)) {
                 Ok(l) => l,
                 Err(e) => {
                     ultimo = format!("porta {p}: {e}");

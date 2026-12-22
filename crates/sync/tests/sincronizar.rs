@@ -182,13 +182,13 @@ async fn cena(nome: &str) -> Cena {
             pareamento: dir.join("pareamento.json"),
             banco: dir.join("biblioteca.db"),
             nome: "PC".into(),
-            rede: Rede::Local,
+            rede: Rede::Loopback,
         },
         hub.clone(),
     )
     .await
     .unwrap();
-    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Local, pc.endereco(), None)
+    let ap = Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, pc.endereco(), None)
         .await
         .unwrap();
     ap.parear(&pc.convite(), "Pixel", "celular").await.unwrap();

@@ -30,6 +30,7 @@ impl Metodo {
 /// IP desta máquina na rede local: o endereço que o sistema usaria para sair (nenhum pacote é
 /// enviado; `connect` em UDP só escolhe a rota).
 pub fn ip_local() -> Ipv4Addr {
+    // escuta-todas: só escolhe a rota (nada chega aqui); os testes dão `ip_local` e nunca passam por aqui
     std::net::UdpSocket::bind("0.0.0.0:0")
         .and_then(|s| {
             s.connect("10.255.255.255:1")?;
