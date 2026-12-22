@@ -2532,6 +2532,14 @@ t-75d21cec = Kunde inte ta emot: { $motivo }
 # tr: PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.
 t-2db648dd = PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Datorn har en nyare version av Audiophile som den här telefonen inte förstår. Uppdatera appen på telefonen.
+t-1f6d1cb2 = Datorn har en nyare version av Audiophile som den här telefonen inte förstår. Uppdatera appen på telefonen.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Datorn har en äldre version av Audiophile som inte förstår den här telefonen. Uppdatera appen på datorn.
+t-ef128641 = Datorn har en äldre version av Audiophile som inte förstår den här telefonen. Uppdatera appen på datorn.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Datorn har inte dessa filer. De går till en versionsmapp i telefonen och raderas permanent efter 30 dagar.
 t-98f28c4e = Datorn har inte dessa filer. De går till en versionsmapp i telefonen och raderas permanent efter 30 dagar.

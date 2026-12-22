@@ -2532,6 +2532,14 @@ t-75d21cec = 受信できませんでした: { $motivo }
 # tr: PCがオフ、またはオフラインです。今行ったリクエストはキューに入り、PCが戻ったら送信されます。
 t-2db648dd = PCがオフ、またはオフラインです。今行ったリクエストはキューに入り、PCが戻ったら送信されます。
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: PC の Audiophile はこのスマホが理解できない新しいバージョンです。スマホのアプリを更新してください。
+t-1f6d1cb2 = PC の Audiophile はこのスマホが理解できない新しいバージョンです。スマホのアプリを更新してください。
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: PC の Audiophile はこのスマホを理解できない古いバージョンです。PC のアプリを更新してください。
+t-ef128641 = PC の Audiophile はこのスマホを理解できない古いバージョンです。PC のアプリを更新してください。
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PCにはないファイルです。スマホのバージョンフォルダに移され、30日後に完全に削除されます。
 t-98f28c4e = PCにはないファイルです。スマホのバージョンフォルダに移され、30日後に完全に削除されます。

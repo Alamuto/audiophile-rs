@@ -2532,6 +2532,14 @@ t-75d21cec = 無法接收：{ $motivo }
 # tr: 電腦已關機或沒有網路。現在發出的請求會進入佇列，並在電腦恢復後送出。
 t-2db648dd = 電腦已關機或沒有網路。現在發出的請求會進入佇列，並在電腦恢復後送出。
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: 電腦上的 Audiophile 版本較新，這支手機無法辨識。請更新手機上的 App。
+t-1f6d1cb2 = 電腦上的 Audiophile 版本較新，這支手機無法辨識。請更新手機上的 App。
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: 電腦上的 Audiophile 版本較舊，無法辨識這支手機。請更新電腦上的 App。
+t-ef128641 = 電腦上的 Audiophile 版本較舊，無法辨識這支手機。請更新電腦上的 App。
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: 電腦沒有這些檔案。它們會移到手機的版本資料夾，30 天後永久刪除。
 t-98f28c4e = 電腦沒有這些檔案。它們會移到手機的版本資料夾，30 天後永久刪除。

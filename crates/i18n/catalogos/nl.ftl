@@ -2532,6 +2532,14 @@ t-75d21cec = Ontvangen lukte niet: { $motivo }
 # tr: De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.
 t-2db648dd = De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: De pc heeft een nieuwere versie van Audiophile die deze telefoon niet begrijpt. Werk de app op de telefoon bij.
+t-1f6d1cb2 = De pc heeft een nieuwere versie van Audiophile die deze telefoon niet begrijpt. Werk de app op de telefoon bij.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: De pc heeft een oudere versie van Audiophile die deze telefoon niet begrijpt. Werk de app op de pc bij.
+t-ef128641 = De pc heeft een oudere versie van Audiophile die deze telefoon niet begrijpt. Werk de app op de pc bij.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: De pc heeft deze bestanden niet. Ze gaan naar een versiemap op de telefoon en worden na 30 dagen definitief verwijderd.
 t-98f28c4e = De pc heeft deze bestanden niet. Ze gaan naar een versiemap op de telefoon en worden na 30 dagen definitief verwijderd.

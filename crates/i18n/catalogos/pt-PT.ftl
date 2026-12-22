@@ -2532,6 +2532,14 @@ t-75d21cec = Não foi possível receber: { $motivo }
 # tr: O PC está desligado ou sem internet. Os pedidos feitos agora entram na fila e são enviados quando ele voltar.
 t-2db648dd = O PC está desligado ou sem internet. Os pedidos feitos agora entram na fila e são enviados quando ele voltar.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: O PC tem uma versão mais recente do Audiophile, que este telemóvel não entende. Atualize a app do telemóvel.
+t-1f6d1cb2 = O PC tem uma versão mais recente do Audiophile, que este telemóvel não entende. Atualize a app do telemóvel.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: O PC tem uma versão mais antiga do Audiophile, que não entende este telemóvel. Atualize a app do PC.
+t-ef128641 = O PC tem uma versão mais antiga do Audiophile, que não entende este telemóvel. Atualize a app do PC.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: O PC não tem estes ficheiros. Vão para uma pasta de versões no telemóvel e são apagados de vez ao fim de 30 dias.
 t-98f28c4e = O PC não tem estes ficheiros. Vão para uma pasta de versões no telemóvel e são apagados de vez ao fim de 30 dias.

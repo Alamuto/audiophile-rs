@@ -2532,6 +2532,14 @@ t-75d21cec = تعذّر الاستلام: { $motivo }
 # tr: الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
 t-2db648dd = الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: على الحاسوب إصدار أحدث من Audiophile لا يفهمه هذا الهاتف. حدّث التطبيق على الهاتف.
+t-1f6d1cb2 = على الحاسوب إصدار أحدث من Audiophile لا يفهمه هذا الهاتف. حدّث التطبيق على الهاتف.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: على الحاسوب إصدار أقدم من Audiophile لا يفهم هذا الهاتف. حدّث التطبيق على الحاسوب.
+t-ef128641 = على الحاسوب إصدار أقدم من Audiophile لا يفهم هذا الهاتف. حدّث التطبيق على الحاسوب.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: لا يملك الكمبيوتر هذه الملفات. تذهب إلى مجلد نسخ على الهاتف وتُحذف نهائيًا بعد 30 يومًا.
 t-98f28c4e = لا يملك الكمبيوتر هذه الملفات. تذهب إلى مجلد نسخ على الهاتف وتُحذف نهائيًا بعد 30 يومًا.

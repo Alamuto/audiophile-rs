@@ -15,8 +15,20 @@ use serde_json::Value;
 
 /// ALPN do canal (muda quando o protocolo deixar de ser compatível).
 pub const ALPN: &[u8] = b"audiophile/1";
-/// Versão do protocolo dentro do ALPN, para avisos de "atualize o app".
+/// Versão do protocolo dentro do ALPN, para avisos de "atualize o app". Vai no `eu` (`api`); ao trocar o ALPN, o PC
+/// novo continua atendendo o antigo o bastante para responder o `eu` com a versão dele.
 pub const VERSAO: u32 = 1;
+
+/// Quem tem de atualizar para os dois conversarem, pela `api` que o outro lado mandou no `eu`: `Some("celular")` se o
+/// PC fala uma versão mais nova que esta, `Some("pc")` se mais velha. Sem `api` (PC de antes do campo) é a versão 1.
+pub fn quem_atualiza(api_do_pc: Option<u64>) -> Option<&'static str> {
+    let pc = api_do_pc.unwrap_or(1);
+    match pc.cmp(&u64::from(VERSAO)) {
+        std::cmp::Ordering::Greater => Some("celular"),
+        std::cmp::Ordering::Less => Some("pc"),
+        std::cmp::Ordering::Equal => None,
+    }
+}
 /// Quadro maior que isto é recusado (como o `MAX_BODY` da API, com folga para listas grandes).
 pub const MAX_QUADRO: usize = 4 << 20;
 
@@ -645,6 +657,15 @@ pub fn id_valido(id: &str) -> bool {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn quem_atualiza_pela_versao_do_protocolo() {
+        let v = u64::from(VERSAO);
+        assert_eq!(quem_atualiza(Some(v)), None);
+        assert_eq!(quem_atualiza(None), None, "PC de antes do campo `api` fala a versão 1");
+        assert_eq!(quem_atualiza(Some(v + 1)), Some("celular"));
+        assert_eq!(quem_atualiza(Some(v - 1)), Some("pc"));
+    }
 
     #[test]
     fn chamada_no_fio() {

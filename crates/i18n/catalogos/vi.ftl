@@ -2532,6 +2532,14 @@ t-75d21cec = Không nhận được: { $motivo }
 # tr: PC đang tắt hoặc không có internet. Các yêu cầu gửi bây giờ sẽ vào hàng đợi và được gửi khi PC trở lại.
 t-2db648dd = PC đang tắt hoặc không có internet. Các yêu cầu gửi bây giờ sẽ vào hàng đợi và được gửi khi PC trở lại.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Máy tính có phiên bản Audiophile mới hơn mà điện thoại này không hiểu. Hãy cập nhật ứng dụng trên điện thoại.
+t-1f6d1cb2 = Máy tính có phiên bản Audiophile mới hơn mà điện thoại này không hiểu. Hãy cập nhật ứng dụng trên điện thoại.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Máy tính có phiên bản Audiophile cũ hơn, không hiểu điện thoại này. Hãy cập nhật ứng dụng trên máy tính.
+t-ef128641 = Máy tính có phiên bản Audiophile cũ hơn, không hiểu điện thoại này. Hãy cập nhật ứng dụng trên máy tính.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PC không có các tệp này. Chúng được chuyển vào thư mục phiên bản trên điện thoại và sẽ bị xóa hẳn sau 30 ngày.
 t-98f28c4e = PC không có các tệp này. Chúng được chuyển vào thư mục phiên bản trên điện thoại và sẽ bị xóa hẳn sau 30 ngày.

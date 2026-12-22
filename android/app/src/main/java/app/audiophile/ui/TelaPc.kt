@@ -290,6 +290,10 @@ private fun Status() {
                 )
             else -> {}
         }
+        when (pc.atualize) {
+            "celular" -> Texto(tr("O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular."), Tokens.tipoCallout, Tokens.tomWarn, linhas = 3, modifier = Modifier.padding(top = Tokens.x3))
+            "pc" -> Texto(tr("O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC."), Tokens.tipoCallout, Tokens.tomWarn, linhas = 3, modifier = Modifier.padding(top = Tokens.x3))
+        }
         if (pc.naFila > 0) {
             // o PC já respondeu e pediu para tentar depois (sem Soulseek, por exemplo): diz o porquê
             val motivo = pc.motivoFila

@@ -396,11 +396,17 @@ impl Cliente {
         }
         let mut ep = self.ponto();
         let mut preso = None;
+        // O prazo de refazer anda depois de cada vez: fixo em `pedi`, uma tentativa que passava dele (o 4G oscilando
+        // a mantinha viva) refazia o ponto a cada volta, sem fim (relato 9). E a tentativa inteira tem um limite: cada
+        // aviso de rede recomeça a espera, e sem ele a chamada podia nunca voltar.
+        let mut refazer_em = pedi + self.espera * 10;
+        let limite = pedi + self.espera * 3;
         let r = loop {
             let mudou = self.mudou.notified();
-            let preso_em = preso.unwrap_or(pedi + self.espera * 10);
+            let preso_em = preso.unwrap_or(refazer_em);
+            let resta = limite.saturating_duration_since(std::time::Instant::now());
             tokio::select! {
-                r = tokio::time::timeout(self.espera, ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
+                r = tokio::time::timeout(self.espera.min(resta), ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
                     .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))
                     .and_then(|r| r.map_err(sem_rede)),
                 // a rede mudou no meio: recomeça já, com o prazo inteiro
@@ -409,6 +415,7 @@ impl Cliente {
                 // ...e o relay continua tentando pela rede velha (ver `largar_se_muda`)
                 _ = tokio::time::sleep_until(preso_em.into()) => {
                     preso = None;
+                    refazer_em = std::time::Instant::now() + self.espera * 10;
                     if !ponto::ligado_a_um_relay(&ep) && !self.encerrado.load(Relaxed) {
                         self.refazer_ponto(Duration::from_millis(500)).await;
                         ep = self.ponto();

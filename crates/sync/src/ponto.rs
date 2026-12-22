@@ -32,12 +32,24 @@ pub enum Rede {
     Laboratorio,
 }
 
-/// Lê a chave guardada ou cria uma (e guarda).
+/// Lê a chave guardada ou cria uma (e guarda). A chave é a identidade do aparelho ou do PC: trocá-la desfaz o
+/// pareamento. Por isso só nasce uma nova quando não há arquivo; se ele não abre agora (preso por outro programa,
+/// sem permissão), o erro volta e quem chamou tenta de novo depois, sem gravar por cima. Um arquivo estragado (de
+/// tamanho errado) fica guardado ao lado, em `.estragada`, antes de nascer outra.
 pub fn chave(arquivo: &Path) -> std::io::Result<SecretKey> {
-    if let Ok(b) = std::fs::read(arquivo)
-        && let Ok(b) = <[u8; 32]>::try_from(b.as_slice())
-    {
-        return Ok(SecretKey::from_bytes(&b));
+    match std::fs::read(arquivo) {
+        Ok(b) => match <[u8; 32]>::try_from(b.as_slice()) {
+            Ok(b) => return Ok(SecretKey::from_bytes(&b)),
+            Err(_) => {
+                tracing::warn!(
+                    "chave guardada estragada ({} bytes): guardada ao lado, criando outra",
+                    b.len()
+                );
+                std::fs::rename(arquivo, arquivo.with_extension("estragada"))?;
+            }
+        },
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+        Err(e) => return Err(e),
     }
     let k = SecretKey::generate();
     if let Some(d) = arquivo.parent() {
@@ -592,6 +604,31 @@ mod testes {
         let k2 = chave(&a).unwrap();
         assert_eq!(k1.public(), k2.public());
         assert_eq!(std::fs::read(&a).unwrap().len(), 32);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A identidade nunca é trocada calada: um arquivo que não dá para ler agora devolve o erro (o pareamento
+    /// continua para a próxima tentativa) e um estragado fica guardado ao lado.
+    #[test]
+    fn chave_nao_e_trocada_por_cima() {
+        let dir = std::env::temp_dir().join(format!("chave-cima-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        // um "arquivo" que não se lê (uma pasta no lugar): erro, e nada é gravado por cima
+        let preso = dir.join("preso.chave");
+        std::fs::create_dir_all(&preso).unwrap();
+        assert!(chave(&preso).is_err());
+        assert!(preso.is_dir(), "o que estava lá continua");
+        assert!(
+            !preso.with_extension("tmp").exists(),
+            "nenhuma chave nova ficou esperando para entrar"
+        );
+        // estragado: guardado ao lado antes de nascer outra
+        let ruim = dir.join("ruim.chave");
+        std::fs::write(&ruim, b"curta").unwrap();
+        let k = chave(&ruim).unwrap();
+        assert_eq!(std::fs::read(ruim.with_extension("estragada")).unwrap(), b"curta");
+        assert_eq!(chave(&ruim).unwrap().public(), k.public());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

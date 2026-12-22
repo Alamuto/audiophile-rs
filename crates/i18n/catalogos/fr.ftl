@@ -2532,6 +2532,14 @@ t-75d21cec = Réception impossible : { $motivo }
 # tr: Le PC est éteint ou hors ligne. Les demandes faites maintenant sont mises en file et envoyées à son retour.
 t-2db648dd = Le PC est éteint ou hors ligne. Les demandes faites maintenant sont mises en file et envoyées à son retour.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Le PC a une version plus récente d'Audiophile que ce téléphone ne comprend pas. Mettez à jour l'app du téléphone.
+t-1f6d1cb2 = Le PC a une version plus récente d'Audiophile que ce téléphone ne comprend pas. Mettez à jour l'app du téléphone.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Le PC a une version plus ancienne d'Audiophile qui ne comprend pas ce téléphone. Mettez à jour l'app du PC.
+t-ef128641 = Le PC a une version plus ancienne d'Audiophile qui ne comprend pas ce téléphone. Mettez à jour l'app du PC.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Le PC n'a pas ces fichiers. Ils vont dans un dossier de versions sur le téléphone et sont supprimés définitivement après 30 jours.
 t-98f28c4e = Le PC n'a pas ces fichiers. Ils vont dans un dossier de versions sur le téléphone et sont supprimés définitivement après 30 jours.

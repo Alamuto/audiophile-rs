@@ -2532,6 +2532,14 @@ t-75d21cec = 받지 못했습니다: { $motivo }
 # tr: PC가 꺼져 있거나 오프라인이에요. 지금 한 요청은 대기열에 들어가고 PC가 다시 켜지면 전송돼요.
 t-2db648dd = PC가 꺼져 있거나 오프라인이에요. 지금 한 요청은 대기열에 들어가고 PC가 다시 켜지면 전송돼요.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: PC의 Audiophile이 이 휴대폰이 이해하지 못하는 최신 버전입니다. 휴대폰 앱을 업데이트하세요.
+t-1f6d1cb2 = PC의 Audiophile이 이 휴대폰이 이해하지 못하는 최신 버전입니다. 휴대폰 앱을 업데이트하세요.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: PC의 Audiophile이 이 휴대폰을 이해하지 못하는 이전 버전입니다. PC 앱을 업데이트하세요.
+t-ef128641 = PC의 Audiophile이 이 휴대폰을 이해하지 못하는 이전 버전입니다. PC 앱을 업데이트하세요.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PC에 없는 파일입니다. 휴대폰의 버전 폴더로 옮겨지며 30일 후 완전히 삭제됩니다.
 t-98f28c4e = PC에 없는 파일입니다. 휴대폰의 버전 폴더로 옮겨지며 30일 후 완전히 삭제됩니다.

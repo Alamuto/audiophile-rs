@@ -2532,6 +2532,14 @@ t-75d21cec = Nepodařilo se přijmout: { $motivo }
 # tr: PC je vypnuté nebo offline. Požadavky odeslané teď se zařadí do fronty a odešlou se, až bude PC zpět.
 t-2db648dd = PC je vypnuté nebo offline. Požadavky odeslané teď se zařadí do fronty a odešlou se, až bude PC zpět.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Počítač má novější verzi Audiophile, které tento telefon nerozumí. Aktualizujte aplikaci v telefonu.
+t-1f6d1cb2 = Počítač má novější verzi Audiophile, které tento telefon nerozumí. Aktualizujte aplikaci v telefonu.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Počítač má starší verzi Audiophile, která tomuto telefonu nerozumí. Aktualizujte aplikaci v počítači.
+t-ef128641 = Počítač má starší verzi Audiophile, která tomuto telefonu nerozumí. Aktualizujte aplikaci v počítači.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PC tyto soubory nemá. Přesunou se do složky verzí v telefonu a po 30 dnech se trvale smažou.
 t-98f28c4e = PC tyto soubory nemá. Přesunou se do složky verzí v telefonu a po 30 dnech se trvale smažou.

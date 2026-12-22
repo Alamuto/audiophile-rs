@@ -152,6 +152,15 @@ pub fn versao() -> String {
     format!("audiophile-nucleo {}", env!("CARGO_PKG_VERSION"))
 }
 
+/// Pela resposta do `eu` do PC: "" se os dois conversam, "celular" ou "pc" para o lado que tem de atualizar.
+#[uniffi::export]
+pub fn quem_atualizar(eu: String) -> String {
+    let v: serde_json::Value = serde_json::from_str(&eu).unwrap_or_default();
+    sync::protocolo::quem_atualiza(v.get("api").and_then(serde_json::Value::as_u64))
+        .unwrap_or_default()
+        .to_owned()
+}
+
 #[uniffi::export]
 pub fn estados() -> Vec<EstadoPedido> {
     RequestState::ALL.iter().map(|&s| s.into()).collect()

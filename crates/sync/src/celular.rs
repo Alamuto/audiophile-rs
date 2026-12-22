@@ -280,3 +280,35 @@ impl Celular {
 fn sync_addr(pc: &PcPareado) -> Result<iroh::EndpointAddr, ErroRemoto> {
     Ok(iroh::EndpointAddr::from(ler_chave(&pc.pc)?))
 }
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    /// Atualizar o app não desfaz o pareamento: o `pc.json` de versões velhas (sem os campos que vieram depois)
+    /// continua lido, e a identidade do aparelho continua a mesma entre aberturas.
+    #[test]
+    fn pareamento_de_versao_velha_continua() {
+        let dir = std::env::temp_dir().join(format!("pareado-velho-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let pc = iroh::SecretKey::generate().public().to_string();
+        // o da 1.0: só a chave e o nome
+        std::fs::write(dir.join(PC), format!(r#"{{"pc":"{pc}","nome":"PC de casa"}}"#)).unwrap();
+        let p = Celular::pareado(&dir).expect("pareamento da 1.0 lido");
+        assert_eq!(
+            (p.pc.as_str(), p.nome.as_str(), p.cursor),
+            (pc.as_str(), "PC de casa", 0)
+        );
+        // com um campo que uma versão mais nova acrescentou: também
+        std::fs::write(
+            dir.join(PC),
+            format!(r#"{{"pc":"{pc}","nome":"PC de casa","enderecos":[],"relay":null,"cursor":7,"novo":1}}"#),
+        )
+        .unwrap();
+        assert_eq!(Celular::pareado(&dir).unwrap().cursor, 7);
+        let id = Celular::id(&dir).unwrap();
+        assert_eq!(Celular::id(&dir).unwrap(), id, "a identidade não muda entre aberturas");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

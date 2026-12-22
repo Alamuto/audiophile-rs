@@ -2529,6 +2529,14 @@ t-75d21cec = Couldn't receive: { $motivo }
 # tr: The PC is off or offline. Requests made now go into the queue and are sent when it's back.
 t-2db648dd = The PC is off or offline. Requests made now go into the queue and are sent when it's back.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: The PC has a newer version of Audiophile that this phone doesn't understand. Update the app on the phone.
+t-1f6d1cb2 = The PC has a newer version of Audiophile that this phone doesn't understand. Update the app on the phone.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: The PC has an older version of Audiophile that doesn't understand this phone. Update the app on the PC.
+t-ef128641 = The PC has an older version of Audiophile that doesn't understand this phone. Update the app on the PC.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: The PC doesn't have these files. They go to a versions folder on the phone and are deleted for good after 30 days.
 t-98f28c4e = The PC doesn't have these files. They go to a versions folder on the phone and are deleted for good after 30 days.

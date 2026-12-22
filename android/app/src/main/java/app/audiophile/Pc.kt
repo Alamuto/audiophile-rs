@@ -36,6 +36,7 @@ import uniffi.audiophile_nucleo.esquecerPc
 import uniffi.audiophile_nucleo.interromperSync
 import uniffi.audiophile_nucleo.parearAparelho
 import uniffi.audiophile_nucleo.pcPareado
+import uniffi.audiophile_nucleo.quemAtualizar
 
 /** Como está a ligação com o PC, para a aba PC e o selo do Início. */
 enum class Ligacao(val rotuloPt: String) {
@@ -72,6 +73,13 @@ class Pc(private val ctx: Context, private val e: Estado) {
         private set
     var caminho by mutableStateOf("")
         private set
+
+    /** "celular" ou "pc": o lado que tem de atualizar para os dois conversarem (vazio: conversam). */
+    var atualize by mutableStateOf("")
+        private set
+
+    /** O `eu` desta tentativa já respondeu (a vigia não derruba uma ligação que acabou de dar certo). */
+    @Volatile private var conectado = false
     var permissoes by mutableStateOf<List<String>>(emptyList())
         private set
     var pedidos by mutableStateOf<List<JSONObject>>(emptyList())
@@ -184,11 +192,22 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 var espera = 2_000L
                 while (isActive && info != null) {
                     ligacao = if (ligacao == Ligacao.Ok) Ligacao.Ok else Ligacao.Conectando
+                    // Uma tentativa que demora é o PC fora de alcance: as faixas que não estão aqui ficam indisponíveis
+                    // e a fila pula para as que estão, em vez de esperar (no 4G a tentativa presa deixava tudo em
+                    // "Conectando", com cara de tocável; relato 9).
+                    conectado = false
+                    val vigia =
+                        launch {
+                            delay(VIGIA_MS)
+                            if (ligacao != Ligacao.Ok || !conectado) ligacao = Ligacao.Fora
+                        }
                     val a = runCatching { aparelho() }.getOrNull()
-                    if (a == null) {
+                    val ok = a != null && withTimeoutOrNull(LIMITE_MS) { eu(a) } == true
+                    vigia.cancel()
+                    if (a == null || !ok && ligacao == Ligacao.Conectando) {
                         ligacao = Ligacao.Fora
                     } else {
-                        if (eu(a)) {
+                        if (ok) {
                             esvaziarFila(a)
                             recarregarPedidos()
                             lerCaminho(a)
@@ -302,6 +321,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private suspend fun eu(a: Aparelho): Boolean =
         runCatching { JSONObject(a.chamar("""{"op":"eu"}""")) }
             .map { j ->
+                conectado = true
+                atualize = runCatching { quemAtualizar(j.toString()) }.getOrDefault("")
+                if (atualize.isNotEmpty()) Registro.w("versões que não conversam: atualize o $atualize")
                 permissoes = j.optJSONArray("permissoes")?.let { arr -> List(arr.length()) { arr.getString(it) } } ?: emptyList()
                 val antes = ligacao
                 ligacao =
@@ -828,6 +850,12 @@ private val SEM_SOM = setOf("jpg", "jpeg", "png", "webp", "lrc", "m3u8", "m3u", 
 
 /** O começo da mensagem do núcleo quando não alcança o PC (sync/src/aparelho.rs, `sem_rede`). */
 private const val SEM_CONTATO = "sem contato com o PC"
+
+/** Tentativa de achar o PC que passa disto conta como PC fora de alcance (continua tentando). */
+private const val VIGIA_MS = 20_000L
+
+/** O núcleo desiste de uma tentativa em até 90 s; isto é só a rede de segurança se ele não voltar. */
+private const val LIMITE_MS = 100_000L
 
 fun mensagemRemota(t: Throwable): String? = (t as? ErroAparelho.Remoto)?.mensagem?.let { traduzirMensagem(it) }
 

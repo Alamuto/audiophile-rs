@@ -439,6 +439,8 @@ impl Nucleo {
                               // o que este PC sabe fazer além do protocolo de base (o aparelho não tenta o que
                               // um PC antigo não entenderia)
                               "versao": env!("CARGO_PKG_VERSION"),
+                              // a versão do protocolo: o aparelho avisa "atualize" se não for a dele
+                              "api": VERSAO,
                               "recursos": RECURSOS }),
             );
         }

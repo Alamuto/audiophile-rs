@@ -221,12 +221,14 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     fun origem(id: String, meio: Boolean): DeOnde {
         val antes = synchronized(abertas) { abertas[id] }.takeIf { meio }
         val o = decidir(id, antes)
-        if (antes != null && o.conteudo != antes) throw app.audiophile.tocar.TrocouDeFonte()
+        // guarda antes de recusar: a leitura recomeçada já sai do novo. Sem isto, o PC sumir no meio de uma faixa que
+        // tinha baixado recusava toda reabertura (o "antes" continuava o da rede) e a faixa nunca mais tocava.
         synchronized(abertas) {
             abertas.remove(id)
             abertas[id] = o.conteudo
             if (abertas.size > 16) abertas.remove(abertas.keys.first())
         }
+        if (antes != null && o.conteudo != antes) throw app.audiophile.tocar.TrocouDeFonte()
         return o
     }
 

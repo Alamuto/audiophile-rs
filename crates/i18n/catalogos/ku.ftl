@@ -2532,6 +2532,14 @@ t-75d21cec = Nehat wergirtin: { $motivo }
 # tr: PC girtî ye an bê înternet e. Daxwazên niha tên kirin dikevin rêzê û dema ew vegere tên şandin.
 t-2db648dd = PC girtî ye an bê înternet e. Daxwazên niha tên kirin dikevin rêzê û dema ew vegere tên şandin.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Li ser komputerê guhertoyeke nûtir a Audiophile heye ku ev telefon jê fam nake. Sepanê li ser telefonê nû bike.
+t-1f6d1cb2 = Li ser komputerê guhertoyeke nûtir a Audiophile heye ku ev telefon jê fam nake. Sepanê li ser telefonê nû bike.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Li ser komputerê guhertoyeke kevntir a Audiophile heye ku ji vê telefonê fam nake. Sepanê li ser komputerê nû bike.
+t-ef128641 = Li ser komputerê guhertoyeke kevntir a Audiophile heye ku ji vê telefonê fam nake. Sepanê li ser komputerê nû bike.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Komputer van pelan nade. Ew diçin peldankeke guhertoyan li ser telefonê û piştî 30 rojan bi temamî tên jêbirin.
 t-98f28c4e = Komputer van pelan nade. Ew diçin peldankeke guhertoyan li ser telefonê û piştî 30 rojan bi temamî tên jêbirin.

@@ -2532,6 +2532,14 @@ t-75d21cec = Nie udało się odebrać: { $motivo }
 # tr: PC jest wyłączony lub offline. Prośby wysłane teraz trafiają do kolejki i zostaną wysłane, gdy wróci.
 t-2db648dd = PC jest wyłączony lub offline. Prośby wysłane teraz trafiają do kolejki i zostaną wysłane, gdy wróci.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Komputer ma nowszą wersję Audiophile, której ten telefon nie rozumie. Zaktualizuj aplikację na telefonie.
+t-1f6d1cb2 = Komputer ma nowszą wersję Audiophile, której ten telefon nie rozumie. Zaktualizuj aplikację na telefonie.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Komputer ma starszą wersję Audiophile, która nie rozumie tego telefonu. Zaktualizuj aplikację na komputerze.
+t-ef128641 = Komputer ma starszą wersję Audiophile, która nie rozumie tego telefonu. Zaktualizuj aplikację na komputerze.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PC nie ma tych plików. Trafiają do folderu wersji na telefonie i są trwale usuwane po 30 dniach.
 t-98f28c4e = PC nie ma tych plików. Trafiają do folderu wersji na telefonie i są trwale usuwane po 30 dniach.

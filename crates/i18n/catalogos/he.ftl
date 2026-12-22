@@ -2532,6 +2532,14 @@ t-75d21cec = לא ניתן לקבל: { $motivo }
 # tr: המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.
 t-2db648dd = המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: במחשב יש גרסה חדשה יותר של Audiophile שהטלפון הזה לא מבין. עדכנו את האפליקציה בטלפון.
+t-1f6d1cb2 = במחשב יש גרסה חדשה יותר של Audiophile שהטלפון הזה לא מבין. עדכנו את האפליקציה בטלפון.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: במחשב יש גרסה ישנה יותר של Audiophile שלא מבינה את הטלפון הזה. עדכנו את האפליקציה במחשב.
+t-ef128641 = במחשב יש גרסה ישנה יותר של Audiophile שלא מבינה את הטלפון הזה. עדכנו את האפליקציה במחשב.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: למחשב אין את הקבצים האלה. הם הולכים לתיקיית גרסאות בטלפון ונמחקים סופית אחרי 30 יום.
 t-98f28c4e = למחשב אין את הקבצים האלה. הם הולכים לתיקיית גרסאות בטלפון ונמחקים סופית אחרי 30 יום.

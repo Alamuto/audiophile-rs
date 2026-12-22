@@ -2532,6 +2532,14 @@ t-75d21cec = 无法接收：{ $motivo }
 # tr: 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
 t-2db648dd = 电脑已关机或不在线。现在发出的请求会进入队列，待电脑恢复后发送。
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: 电脑上的 Audiophile 版本较新，这部手机无法识别。请更新手机上的应用。
+t-1f6d1cb2 = 电脑上的 Audiophile 版本较新，这部手机无法识别。请更新手机上的应用。
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: 电脑上的 Audiophile 版本较旧，无法识别这部手机。请更新电脑上的应用。
+t-ef128641 = 电脑上的 Audiophile 版本较旧，无法识别这部手机。请更新电脑上的应用。
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: 电脑上没有这些文件。它们会移到手机上的版本文件夹，30 天后永久删除。
 t-98f28c4e = 电脑上没有这些文件。它们会移到手机上的版本文件夹，30 天后永久删除。

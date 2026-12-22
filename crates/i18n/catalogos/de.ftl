@@ -2532,6 +2532,14 @@ t-75d21cec = Empfang nicht möglich: { $motivo }
 # tr: Der PC ist aus oder offline. Jetzt gestellte Anfragen kommen in die Warteschlange und werden gesendet, sobald er wieder da ist.
 t-2db648dd = Der PC ist aus oder offline. Jetzt gestellte Anfragen kommen in die Warteschlange und werden gesendet, sobald er wieder da ist.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Der PC hat eine neuere Audiophile-Version, die dieses Handy nicht versteht. Aktualisiere die App auf dem Handy.
+t-1f6d1cb2 = Der PC hat eine neuere Audiophile-Version, die dieses Handy nicht versteht. Aktualisiere die App auf dem Handy.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Der PC hat eine ältere Audiophile-Version, die dieses Handy nicht versteht. Aktualisiere die App auf dem PC.
+t-ef128641 = Der PC hat eine ältere Audiophile-Version, die dieses Handy nicht versteht. Aktualisiere die App auf dem PC.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Der PC hat diese Dateien nicht. Sie kommen in einen Versionsordner auf dem Handy und werden nach 30 Tagen endgültig gelöscht.
 t-98f28c4e = Der PC hat diese Dateien nicht. Sie kommen in einen Versionsordner auf dem Handy und werden nach 30 Tagen endgültig gelöscht.

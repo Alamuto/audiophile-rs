@@ -2532,6 +2532,14 @@ t-75d21cec = Primanje nije uspjelo: { $motivo }
 # tr: PC je isključen ili nema interneta. Zahtjevi koje sada napravite idu u red čekanja i šalju se kad se vrati.
 t-2db648dd = PC je isključen ili nema interneta. Zahtjevi koje sada napravite idu u red čekanja i šalju se kad se vrati.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Računalo ima noviju verziju Audiophilea koju ovaj mobitel ne razumije. Ažurirajte aplikaciju na mobitelu.
+t-1f6d1cb2 = Računalo ima noviju verziju Audiophilea koju ovaj mobitel ne razumije. Ažurirajte aplikaciju na mobitelu.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Računalo ima stariju verziju Audiophilea koja ne razumije ovaj mobitel. Ažurirajte aplikaciju na računalu.
+t-ef128641 = Računalo ima stariju verziju Audiophilea koja ne razumije ovaj mobitel. Ažurirajte aplikaciju na računalu.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: PC nema te datoteke. Idu u mapu verzija na telefonu i trajno se brišu nakon 30 dana.
 t-98f28c4e = PC nema te datoteke. Idu u mapu verzija na telefonu i trajno se brišu nakon 30 dana.

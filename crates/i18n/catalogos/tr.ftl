@@ -2532,6 +2532,14 @@ t-75d21cec = Alınamadı: { $motivo }
 # tr: PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.
 t-2db648dd = PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Bilgisayarda bu telefonun anlamadığı daha yeni bir Audiophile sürümü var. Telefondaki uygulamayı güncelleyin.
+t-1f6d1cb2 = Bilgisayarda bu telefonun anlamadığı daha yeni bir Audiophile sürümü var. Telefondaki uygulamayı güncelleyin.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Bilgisayarda bu telefonu anlamayan daha eski bir Audiophile sürümü var. Bilgisayardaki uygulamayı güncelleyin.
+t-ef128641 = Bilgisayarda bu telefonu anlamayan daha eski bir Audiophile sürümü var. Bilgisayardaki uygulamayı güncelleyin.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Bilgisayarda bu dosyalar yok. Telefondaki bir sürüm klasörüne gider ve 30 gün sonra kalıcı olarak silinir.
 t-98f28c4e = Bilgisayarda bu dosyalar yok. Telefondaki bir sürüm klasörüne gider ve 30 gün sonra kalıcı olarak silinir.

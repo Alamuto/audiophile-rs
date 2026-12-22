@@ -135,6 +135,9 @@ async fn pareamento_pendente_permitir_e_eu() {
     assert_eq!(codigo(ap.chamar(Operacao::Estado).await), codigos::NAO_APROVADO);
     let eu = ap.chamar(Operacao::Eu).await.unwrap();
     assert_eq!(eu["estado"], "pendente");
+    // a versão do protocolo vai no `eu`: com ela o celular sabe quem tem de atualizar
+    assert_eq!(eu["api"], sync::protocolo::VERSAO);
+    assert_eq!(sync::protocolo::quem_atualiza(eu["api"].as_u64()), None);
     // permitir vale na próxima chamada, sem reconectar
     assert!(c.pc.permitir(&ap.id()));
     assert_eq!(ap.chamar(Operacao::Estado).await.unwrap()["quem"], "Pixel 9");
@@ -354,6 +357,45 @@ async fn ponto_refeito_depois_de_falhas_continua_o_mesmo_aparelho() {
     assert_eq!(ap.id(), id);
     ap.fechar().await;
     c.fim().await;
+}
+
+/// Celular real na 2.1.0, no 4G (relato 9, 22/12): uma tentativa que passava do prazo de "refazer o ponto" (10× a
+/// espera) entrava num laço que refazia o ponto a cada ~50 ms, para sempre. Nenhum ponto vivia o bastante para
+/// achar o PC, o prazo da tentativa recomeçava a cada volta e a chamada nunca voltava ("Conectando" sem fim).
+/// Avisos de rede seguidos (o 4G oscilando) mantêm a tentativa viva até lá.
+#[tokio::test]
+async fn tentativa_longa_nao_refaz_o_ponto_sem_parar() {
+    use std::time::{Duration, Instant};
+    let pc = sync::SecretKey::generate().public();
+    let longe = sync::EndpointAddr::new(pc).with_ip_addr("127.0.0.1:9".parse().unwrap());
+    let ap = Arc::new(
+        Cliente::abrir(sync::SecretKey::generate(), Rede::Loopback, longe, None)
+            .await
+            .unwrap()
+            .com_espera(Duration::from_millis(400)),
+    );
+    // o 4G oscilando: um aviso de rede a cada 150 ms por 6 s (passa dos 10 × 400 ms)
+    let avisos = {
+        let ap = ap.clone();
+        tokio::spawn(async move {
+            let fim = Instant::now() + Duration::from_secs(6);
+            while Instant::now() < fim {
+                ap.rede_mudou().await;
+                tokio::time::sleep(Duration::from_millis(150)).await;
+            }
+        })
+    };
+    let chamada = {
+        let ap = ap.clone();
+        tokio::spawn(async move { ap.chamar(Operacao::Eu).await })
+    };
+    avisos.await.unwrap();
+    // a rede sossegou: a tentativa tem de acabar logo (antes: nunca acabava)
+    let r = tokio::time::timeout(Duration::from_secs(5), chamada).await;
+    let refeitos = ap.pontos_refeitos();
+    let r = r.expect("a chamada ficou presa no laço de refazer o ponto").unwrap();
+    assert_eq!(codigo(r), codigos::INDISPONIVEL);
+    assert!(refeitos < 20, "o ponto foi refeito {refeitos} vezes");
 }
 
 #[tokio::test]

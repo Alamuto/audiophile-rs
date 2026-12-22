@@ -2532,6 +2532,14 @@ t-75d21cec = Impossibile ricevere: { $motivo }
 # tr: Il PC è spento o offline. Le richieste fatte ora vanno in coda e partono quando torna.
 t-2db648dd = Il PC è spento o offline. Le richieste fatte ora vanno in coda e partono quando torna.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: Il PC ha una versione più recente di Audiophile che questo telefono non capisce. Aggiorna l'app sul telefono.
+t-1f6d1cb2 = Il PC ha una versione più recente di Audiophile che questo telefono non capisce. Aggiorna l'app sul telefono.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: Il PC ha una versione più vecchia di Audiophile che non capisce questo telefono. Aggiorna l'app sul PC.
+t-ef128641 = Il PC ha una versione più vecchia di Audiophile che non capisce questo telefono. Aggiorna l'app sul PC.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: Il PC non ha questi file. Vanno in una cartella di versioni sul telefono e vengono eliminati definitivamente dopo 30 giorni.
 t-98f28c4e = Il PC non ha questi file. Vanno in una cartella di versioni sul telefono e vengono eliminati definitivamente dopo 30 giorni.

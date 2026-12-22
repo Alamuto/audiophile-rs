@@ -2532,6 +2532,14 @@ t-75d21cec = دریافت نشد: { $motivo }
 # tr: کامپیوتر خاموش یا آفلاین است. درخواست‌های حالا در صف می‌روند و وقتی برگردد ارسال می‌شوند.
 t-2db648dd = کامپیوتر خاموش یا آفلاین است. درخواست‌های حالا در صف می‌روند و وقتی برگردد ارسال می‌شوند.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: روی رایانه نسخهٔ جدیدتری از Audiophile هست که این گوشی آن را نمی‌فهمد. برنامهٔ گوشی را به‌روز کنید.
+t-1f6d1cb2 = روی رایانه نسخهٔ جدیدتری از Audiophile هست که این گوشی آن را نمی‌فهمد. برنامهٔ گوشی را به‌روز کنید.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: روی رایانه نسخهٔ قدیمی‌تری از Audiophile هست که این گوشی را نمی‌فهمد. برنامهٔ رایانه را به‌روز کنید.
+t-ef128641 = روی رایانه نسخهٔ قدیمی‌تری از Audiophile هست که این گوشی را نمی‌فهمد. برنامهٔ رایانه را به‌روز کنید.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: رایانه این فایل‌ها را ندارد. به پوشه‌ی نسخه‌ها در گوشی می‌روند و بعد از ۳۰ روز برای همیشه پاک می‌شوند.
 t-98f28c4e = رایانه این فایل‌ها را ندارد. به پوشه‌ی نسخه‌ها در گوشی می‌روند و بعد از ۳۰ روز برای همیشه پاک می‌شوند.

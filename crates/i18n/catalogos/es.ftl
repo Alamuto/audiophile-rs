@@ -2532,6 +2532,14 @@ t-75d21cec = No se pudo recibir: { $motivo }
 # tr: El PC está apagado o sin internet. Las solicitudes que hagas ahora entran en la cola y se envían cuando vuelva.
 t-2db648dd = El PC está apagado o sin internet. Las solicitudes que hagas ahora entran en la cola y se envían cuando vuelva.
 
+# pt: O PC está numa versão mais nova do Audiophile, que este celular não entende. Atualize o app do celular.
+# tr: El PC tiene una versión más nueva de Audiophile que este móvil no entiende. Actualiza la app del móvil.
+t-1f6d1cb2 = El PC tiene una versión más nueva de Audiophile que este móvil no entiende. Actualiza la app del móvil.
+
+# pt: O PC está numa versão mais velha do Audiophile, que não entende este celular. Atualize o app do PC.
+# tr: El PC tiene una versión más antigua de Audiophile que no entiende este móvil. Actualiza la app del PC.
+t-ef128641 = El PC tiene una versión más antigua de Audiophile que no entiende este móvil. Actualiza la app del PC.
+
 # pt: O PC não tem estes arquivos. Eles vão para uma pasta de versões no celular e são apagados de vez depois de 30 dias.
 # tr: El PC no tiene estos archivos. Van a una carpeta de versiones en el móvil y se borran definitivamente después de 30 días.
 t-98f28c4e = El PC no tiene estos archivos. Van a una carpeta de versiones en el móvil y se borran definitivamente después de 30 días.
