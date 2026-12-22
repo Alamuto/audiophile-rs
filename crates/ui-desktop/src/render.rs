@@ -13,8 +13,8 @@ use gpui_kit::component::{Theme, TitleBar};
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyElement, BoxShadow, Context, Div, FontFeatures, FontWeight, Hsla, KeyDownEvent, MouseButton, MouseDownEvent,
-    MouseMoveEvent, ObjectFit, Role, SharedString, Stateful, Toggled, Window, canvas, div, img, point, px, relative,
-    svg,
+    MouseMoveEvent, MouseUpEvent, ObjectFit, Pixels, Role, SharedString, Stateful, Toggled, Window, canvas, div, img,
+    point, px, relative, svg,
 };
 
 use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
@@ -2231,7 +2231,20 @@ impl Render for Casca {
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
         let voo = self.voo_vista(&v);
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
+        let antes = self.listas.guarda.geracao_vista();
         let dialogo = self.dialogo_vista(&v, largura, altura, cx);
+        if dialogo.is_some() && self.listas.guarda.geracao_vista() != antes {
+            // o foco pode ter ficado num campo que saiu da tela (o do passo anterior, o da página de antes): sem
+            // isto o Esc e o Enter não chegam ao diálogo. Depois do desenho, quando os campos dele já existem.
+            let casca = cx.entity().downgrade();
+            window.defer(cx, move |w, cx| {
+                let _ = casca.update(cx, |me, cx| {
+                    if me.listas.dialogo.is_some() && !me.foco.contains_focused(w, cx) {
+                        w.focus(&me.foco, cx);
+                    }
+                });
+            });
+        }
         let suspenso = self.suspenso_vista(&v, largura, altura, cx);
         let soltar = self.painel_soltar(&v, cx);
         let boas_vindas = self.boas_vindas_vista(&v, largura, cx);

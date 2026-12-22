@@ -771,6 +771,38 @@ impl Casca {
             self.feedback_demo(qual, window, cx);
             return;
         }
+        // diálogos que só abrem por um caminho comprido: um exemplo de cada (docs/BANCADA.md, fluxo `dialogos`)
+        match qual {
+            "dlg_atalhos" => return self.abrir_dialogo_simples(Dialogo::Atalhos),
+            "dlg_ficha_navegador" => {
+                // sem um navegador instalado não há ficha
+                if matches!(self.plugins_quadro().navegador, engine::plugins::Situacao::Pronto(_)) {
+                    self.abrir_dialogo_servico(Dialogo::FichaNavegador, window, cx);
+                }
+                return;
+            }
+            "dlg_instalar_varios" => {
+                self.tela = Tela::Plugins;
+                let v = vec!["exemplo-um.fext".into(), "exemplo-dois.fext".into()];
+                return self.abrir_dialogo_simples(Dialogo::Fazer {
+                    icone: "plug",
+                    titulo: trf!("Instalar {n} plugins?", n = v.len()),
+                    texto: "Exemplo Um\nExemplo Dois".into(),
+                    botao: tr!("Instalar todos").into(),
+                    acao: Box::new(Acao::Plugins(crate::plugins_ui::AcaoPlugins::InstalarVarios(v))),
+                });
+            }
+            "dlg_imagens" => {
+                let a = crate::imagens_ui::AcaoImagens::Foto("Artista da Bancada".into());
+                return self.executar(&Acao::Imagens(a), window, cx);
+            }
+            // o arquivo não existe: os campos abrem vazios
+            "dlg_editar" => {
+                let a = crate::editor_ui::AcaoEditor::Abrir(vec!["exemplo.flac".into()]);
+                return self.executar(&Acao::Editor(a), window, cx);
+            }
+            _ => {}
+        }
         if qual.starts_with("soulseek") {
             match qual {
                 "soulseek_conta" => self.ir(Tela::Soulseek),
@@ -957,7 +989,7 @@ impl Casca {
                     String::new(),
                     std::time::Instant::now(),
                 ));
-                self.listas.dialogo = Some(Dialogo::LastfmEspera);
+                self.listas.mostrar(Dialogo::LastfmEspera);
             }
             "artista_foto" => {
                 // o primeiro artista que já tem foto baixada
@@ -1076,7 +1108,7 @@ impl Casca {
                 self.alvo("dialogo", "smooth", 1.0);
             }
             "faltando" => {
-                self.listas.dialogo = Some(Dialogo::Faltando {
+                self.listas.mostrar(Dialogo::Faltando {
                     nome: tr!("Rock nacional").into(),
                     achadas: 38,
                     faltando: vec![
@@ -1095,7 +1127,7 @@ impl Casca {
                     ano: Some(ano),
                     mbid: String::new(),
                 };
-                self.listas.dialogo = Some(Dialogo::Faltam {
+                self.listas.mostrar(Dialogo::Faltam {
                     artista: tr!("Portishead").into(),
                     lista: Some(Ok(vec![
                         a(tr!("Dummy"), 1994),
@@ -2600,8 +2632,12 @@ impl Casca {
                 .size_full()
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|me, _, _, cx| {
+                    cx.listener(|me, e: &MouseDownEvent, _, cx| {
                         me.fechar_suspenso();
+                        // num diálogo, o clique que fecha o menu não aciona também o que está embaixo
+                        if me.listas.dialogo.is_some() && e.position.y >= me.altura_barra_titulo() {
+                            cx.stop_propagation();
+                        }
                         cx.notify();
                     }),
                 )
@@ -2846,6 +2882,23 @@ impl Casca {
             )
     }
 
+    /// A faixa de cima que é do sistema (arrastar, minimizar, fechar); zero com a barra do Windows.
+    fn altura_barra_titulo(&self) -> Pixels {
+        if self.barra_sistema {
+            px(0.0)
+        } else {
+            gpui_kit::component::TITLE_BAR_HEIGHT
+        }
+    }
+
+    /// O clique que já estava a caminho quando o diálogo apareceu (ou que chega com ele saindo) para aqui.
+    fn aperto_no_dialogo(&mut self, e: &MouseDownEvent, _: &mut Window, cx: &mut Context<Self>) {
+        let agora = cx.background_executor().now();
+        if !self.listas.guarda.apertou(e.click_count, agora) || self.listas.dialogo_fechando {
+            cx.stop_propagation();
+        }
+    }
+
     pub(super) fn dialogo_vista(
         &mut self,
         v: &V,
@@ -2858,6 +2911,8 @@ impl Casca {
             self.listas.dialogo = None;
             self.listas.dialogo_fechando = false;
         }
+        let (variante, _) = self.listas.dialogo.as_ref()?.regra();
+        self.listas.guarda.quadro(variante, cx.background_executor().now());
         let corpo: (f32, Div) = match self.listas.dialogo.as_ref()? {
             Dialogo::Nome { titulo, botao, .. } => {
                 let (titulo, botao) = (titulo.clone(), botao.clone());
@@ -2918,6 +2973,7 @@ impl Casca {
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);
         let escuro = self.escuro();
+        let topo = self.altura_barra_titulo();
         let cartao = div()
             .id("dialogo")
             .w(px(w))
@@ -2935,6 +2991,8 @@ impl Casca {
             .border_color(v.borda())
             .shadow(sombra(4, escuro))
             .occlude()
+            // antes de qualquer peça do diálogo
+            .capture_any_mouse_down(cx.listener(Self::aperto_no_dialogo))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             // sem corpo rolável próprio, o diálogo inteiro rola dentro do cartão (nada passa da borda)
             .child(
@@ -2953,7 +3011,7 @@ impl Casca {
             );
         Some(
             div()
-                .id("dialogo_fundo")
+                .id(gpui_kit::ElementId::Integer(self.listas.guarda.geracao))
                 .absolute()
                 .top_0()
                 .left_0()
@@ -2962,12 +3020,46 @@ impl Casca {
                 .flex()
                 .items_center()
                 .justify_center()
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|me, _, w, cx| {
-                        me.fechar_dialogo(w, cx);
-                        cx.notify();
-                    }),
+                // a barra de título: nada nela se aciona, mas a janela continua se arrastando (o bloqueio que
+                // deixa passar a rolagem também deixa o sistema achar a área de arrastar embaixo)
+                .child(
+                    div()
+                        .id("dialogo_barra")
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        // os botões da janela ficam livres
+                        .right(gpui_kit::component::TITLE_BAR_HEIGHT * 3.0)
+                        .h(topo)
+                        .block_mouse_except_scroll(),
+                )
+                .child(
+                    div()
+                        .id("dialogo_fundo")
+                        .absolute()
+                        .top(topo)
+                        .left_0()
+                        .right_0()
+                        .bottom_0()
+                        .occlude()
+                        .capture_any_mouse_down(cx.listener(Self::aperto_no_dialogo))
+                        .on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(|me, e: &MouseDownEvent, _, _| me.listas.guarda.apertou_fora(e.position)),
+                        )
+                        .on_mouse_move(
+                            cx.listener(|me, e: &MouseMoveEvent, _, _| me.listas.guarda.moveu_fora(e.position)),
+                        )
+                        .on_mouse_up(
+                            MouseButton::Left,
+                            cx.listener(|me, e: &MouseUpEvent, w, cx| {
+                                let clicou = me.listas.guarda.soltou_fora(e.position);
+                                if clicou && me.listas.dialogo.as_ref().is_some_and(|d| d.regra().1) {
+                                    me.fechar_dialogo(w, cx);
+                                    cx.notify();
+                                }
+                            }),
+                        ),
                 )
                 .child(cartao)
                 .into_any_element(),
@@ -4171,4 +4263,11 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "trocar_foto",
     "soulseek",
     "soulseek_downloads",
+    "feedback_queda",
+    "feedback_previa",
+    "dlg_atalhos",
+    "dlg_ficha_navegador",
+    "dlg_instalar_varios",
+    "dlg_editar",
+    "dlg_imagens",
 ];

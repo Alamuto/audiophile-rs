@@ -18,6 +18,15 @@ pub const FLUXOS: &[&str] = &[
     "verif_versoes",
     "verif_dados",
     "verif_letras",
+    "dialogos_todos",
+    "dialogos_0",
+    "dialogos_1",
+    "dialogos_2",
+    "dialogos_3",
+    "dialogos_4",
+    "dialogos_5",
+    "dialogos_6",
+    "dialogos_7",
 ];
 
 /// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
@@ -27,8 +36,19 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
         let arv = b.arvore();
         let e = arv.achar(alvo)?.clone();
         if e.coberto && e.visivel[2] > 0.0 {
+            let [x, y, w, h] = e.visivel;
+            let (cx, cy) = (x + w / 2., y + h / 2.);
+            let por_cima = arv
+                .elementos
+                .iter()
+                .filter(|o| {
+                    let [x, y, w, h] = o.visivel;
+                    (x..x + w).contains(&cx) && (y..y + h).contains(&cy)
+                })
+                .max_by_key(|o| o.ordem)
+                .map(|o| format!("{} “{}”", o.nome, o.texto));
             return Err(format!(
-                "“{}” está coberto por outro elemento (área {:?})",
+                "“{}” está coberto por outro elemento (área {:?}, por cima: {por_cima:?})",
                 e.nome, e.visivel
             ));
         }
@@ -71,6 +91,7 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "plugins_playlist" => playlist_nos_plugins(b),
         "verif_versoes" => super::fluxos_verif::versoes(b),
         "verif_dados" => super::fluxos_verif::dados(b),
+        k if k.starts_with("dialogos") => super::fluxos_dialogos::rodar(b, k),
         "verif_letras" => super::fluxos_verif::letras(b),
         _ => Err(format!("fluxo desconhecido: {qual}")),
     }
@@ -218,6 +239,27 @@ fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
     Ok(None)
 }
 
+/// Instala no perfil um navegador que não é nenhum (`remover_navegador` tira).
+pub(super) fn navegador_de_mentira(me: &mut app::Casca) -> Result<(), String> {
+    let casa = me.motor.plugins();
+    let pacote = casa.pasta_de_bloqueio().with_file_name("pacote-bancada");
+    let programa = if cfg!(windows) { "bin/motor.exe" } else { "bin/motor" };
+    std::fs::create_dir_all(pacote.join("bin")).map_err(|e| e.to_string())?;
+    std::fs::write(pacote.join(programa), b"x").map_err(|e| e.to_string())?;
+    let ficha = serde_json::json!({
+        "id": "bancada",
+        "name": "Navegador da Bancada",
+        "version": "1.2.3",
+        "executable": { engine::plugins::ficha::plataforma(): programa },
+        "protocol": "exemplo-1",
+    });
+    std::fs::write(pacote.join("browser.json"), ficha.to_string()).map_err(|e| e.to_string())?;
+    casa.instalar_navegador(&pacote).map_err(|e| e.to_string())?;
+    let _ = std::fs::remove_dir_all(&pacote);
+    me.plugins.quadro = None;
+    Ok(())
+}
+
 /// Configurações › Plugins com um navegador de mentira instalado no perfil: o lápis abre a ficha com os dois campos
 /// de compatibilidade (`home_env`, `home_layout`); um valor ruim fica no diálogo com o erro e não grava, o bom grava
 /// e fecha. No fim o navegador sai do perfil.
@@ -227,25 +269,7 @@ fn ficha_do_navegador(b: &mut Bancada) -> Result<Option<String>, String> {
     b.quadros(4);
     let mut preparo = Ok(());
     b.com_casca(|me, w, cx| {
-        let casa = me.motor.plugins();
-        let pacote = casa.pasta_de_bloqueio().with_file_name("pacote-bancada");
-        preparo = (|| -> Result<(), String> {
-            let programa = if cfg!(windows) { "bin/motor.exe" } else { "bin/motor" };
-            std::fs::create_dir_all(pacote.join("bin")).map_err(|e| e.to_string())?;
-            std::fs::write(pacote.join(programa), b"x").map_err(|e| e.to_string())?;
-            let ficha = serde_json::json!({
-                "id": "bancada",
-                "name": "Navegador da Bancada",
-                "version": "1.2.3",
-                "executable": { engine::plugins::ficha::plataforma(): programa },
-                "protocol": "exemplo-1",
-            });
-            std::fs::write(pacote.join("browser.json"), ficha.to_string()).map_err(|e| e.to_string())?;
-            casa.instalar_navegador(&pacote).map_err(|e| e.to_string())?;
-            let _ = std::fs::remove_dir_all(&pacote);
-            Ok(())
-        })();
-        me.plugins.quadro = None;
+        preparo = navegador_de_mentira(me);
         me.abrir_para_captura_agora("plugins", w, cx);
     });
     preparo.map_err(|e| format!("não deu para instalar o navegador de mentira: {e}"))?;

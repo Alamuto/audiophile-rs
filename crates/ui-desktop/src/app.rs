@@ -1788,6 +1788,8 @@ impl Casca {
     pub fn executar(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
         // a trilha dos relatos: só o nome da ação, nunca o conteúdo
         engine::trilha::passo(&engine::trilha::nome_da_acao(a));
+        #[cfg(feature = "bancada")]
+        crate::bancada::anotar_acao(a);
         match a {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),

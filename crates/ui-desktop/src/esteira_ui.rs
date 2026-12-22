@@ -793,7 +793,7 @@ impl Casca {
     /// diálogo onde cada um pode ser pedido à esteira.
     pub fn albuns_que_faltam(&mut self, artista: String, window: &mut Window, cx: &mut Context<Self>) {
         use crate::listas::Dialogo;
-        self.listas.dialogo = Some(Dialogo::Faltam {
+        self.listas.mostrar(Dialogo::Faltam {
             artista: artista.clone(),
             lista: None,
             pedidos: BTreeSet::new(),

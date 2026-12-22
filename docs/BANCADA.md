@@ -5,7 +5,7 @@ em dezenas de configurações de computador ao mesmo tempo. Comandos em `tools/d
 lista todos); regras de onde testar em [TESTES.md](TESTES.md).
 
 ```powershell
-python -X utf8 tools/dev/bancada.py rapido      # ~50 s: todo envio (já incluso em antes-de-enviar.ps1)
+python -X utf8 tools/dev/bancada.py rapido      # ~2 min: todo envio (já incluso em antes-de-enviar.ps1)
 python -X utf8 tools/dev/bancada.py completo    # ~40 min, até os limites: antes de versões
 python -X utf8 tools/dev/bancada.py galeria     # ~5 min: o app de verdade, uma captura de cada caso em 5 configurações
 python -X utf8 tools/dev/bancada.py varrer --cenario padrao --filtro "tela:nova"   # só a parte nova
@@ -117,6 +117,15 @@ e "Guardar" a sincronizada). Os nomes das ações da tela: `verif_agora`, `verif
 `verif_letra-N`, `verif_instr-N`, `verif_ign-N`, `verif_nunca-N`, `verif_desfazer-N`, `verif_ligar-N`,
 `verif_sozinho-N`, `verif_agenda`, `verif_hora-0/1`.
 
+`dialogos_0` a `dialogos_7` fazem, em cada captura que abre um diálogo, os gestos de quem não queria responder:
+arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e
+soltar depois, clicar na hora em que ele aparece (em cada botão), o segundo clique de um duplo, arrastar do cartão para
+fora, apertar num diálogo e soltar no seguinte. Nada pode fechar nem executar uma ação (`bancada::acoes_feitas`). E o
+contrário: o clique simples fora fecha só quem não guarda nada (`Dialogo::regra`), Esc e Cancelar sempre saem.
+`dialogos_todos` lê as variantes de `enum Dialogo` no código e falha se alguma não tem captura. Os gestos rodam nos
+cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse nos primeiros 350 ms (`listas::Guarda`): a
+`Bancada::acao` espera sozinha; pelo canal, espere meio segundo depois de abrir um.
+
 ## Fora dos pacotes publicados
 
 Decisão do usuário (2026-12-21): a bancada é nossa. Vai ao código aberto (`audiophile-rs`), nunca aos pacotes
@@ -133,7 +142,8 @@ recusado.
 
 - Tela nova (`Tela::TODAS`) e seção nova da configuração entram sozinhas na varredura e na galeria.
 - Diálogo ou menu novo: uma chave em `CAPTURAS` (render/playlists.rs), junto do seu caso em
-  `abrir_para_captura_agora`. A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
+  `abrir_para_captura_agora`. O diálogo aparece por `Listas::mostrar` e diz em `Dialogo::regra` se um clique fora o
+  fecha (só se não guarda nada da pessoa). A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
 - Fluxo novo (clicar e conferir o resultado): um nome em `FLUXOS` e a função em `bancada/fluxos.rs`.
 - Cenário novo: uma linha `cen(...)` em `tools/dev/bancada.py`. Dimensão nova do mundo falso: um campo em
   `Cenario` (`bancada/mundo.rs`) e o que ele faz em `preparar`/`iniciar`.

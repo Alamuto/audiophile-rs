@@ -584,6 +584,7 @@ def principal():
     ap.add_argument("--cenario", action="append")
     ap.add_argument("--filtro", default="")
     ap.add_argument("--explorar", type=int)
+    ap.add_argument("--fatias", type=int, default=1, help="varrer: divide os casos entre N processos")
     ap.add_argument("--semente", type=int)
     ap.add_argument("--passos", type=int)
     ap.add_argument("--juntos", type=int, default=max(2, (os.cpu_count() or 4) - 2))
@@ -623,9 +624,10 @@ def principal():
     if a.modo == "galeria":
         return cmd_galeria(a)
     if a.modo == "rapido":
-        # um cenário explora (clica em até 3 elementos por caso); os outros só olham. Fatiado em 3
+        # um cenário explora (clica em até 3 elementos por caso); os outros só olham. Fatiado em 8: os fluxos
+        # `dialogos_N` são os mais longos e caem um em cada fatia
         lista = [(RAPIDO[0][0], {"explorar": 3})] + RAPIDO[1:] + RAPIDO_ALEATORIO
-        return rodar(lista, "varrer", base, a, "rapido", fatias_por=3)
+        return rodar(lista, "varrer", base, a, "rapido", fatias_por=8)
     if a.modo == "completo":
         return rodar(COMPLETO + COMPLETO_ALEATORIO, "varrer", {**base, "explorar": 10, "quadros": 10}, a,
                      "completo", fatias_por=4)
@@ -648,7 +650,7 @@ def principal():
     opcoes = {**base, "filtro": a.filtro}
     if a.arvores:
         opcoes["arvores"] = os.path.join(TMP, "arvores")
-    return rodar(escolhidos, "varrer", opcoes, a, a.modo)
+    return rodar(escolhidos, "varrer", opcoes, a, a.modo, fatias_por=a.fatias)
 
 
 if __name__ == "__main__":

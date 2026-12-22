@@ -297,6 +297,52 @@ pub enum Dialogo {
     },
 }
 
+impl Listas {
+    /// Põe um diálogo na tela. Sempre por aqui: é o que avisa a guarda de que ele acabou de aparecer.
+    pub fn mostrar(&mut self, d: Dialogo) {
+        self.dialogo = Some(d);
+        self.guarda.nova();
+    }
+}
+
+impl Dialogo {
+    /// O nome da variante e se um clique fora do cartão o fecha. Fecha só o que não guarda nada da pessoa;
+    /// arquivos escolhidos, texto digitado, marcas e confirmações de importar ou instalar só saem por Cancelar
+    /// ou Esc. Sem `_`: um diálogo novo decide aqui, e o fluxo `dialogos` da bancada cobra a captura dele.
+    pub fn regra(&self) -> (&'static str, bool) {
+        match self {
+            Dialogo::Nome { .. } => ("Nome", false),
+            Dialogo::Regras(_) => ("Regras", false),
+            Dialogo::Confirmar { .. } => ("Confirmar", true),
+            Dialogo::Editar => ("Editar", false),
+            Dialogo::Imagens => ("Imagens", false),
+            Dialogo::PlanoDownloads => ("PlanoDownloads", false),
+            Dialogo::Nomes => ("Nomes", false),
+            Dialogo::Fazer { .. } => ("Fazer", false),
+            Dialogo::Faltando { .. } => ("Faltando", true),
+            Dialogo::Faltam { .. } => ("Faltam", true),
+            Dialogo::Servicos => ("Servicos", true),
+            Dialogo::Lastfm => ("Lastfm", false),
+            Dialogo::LastfmEspera => ("LastfmEspera", false),
+            Dialogo::ListenBrainz => ("ListenBrainz", false),
+            Dialogo::Discord => ("Discord", false),
+            Dialogo::ItemDeLista(_) => ("ItemDeLista", false),
+            Dialogo::Atalho(_) => ("Atalho", false),
+            Dialogo::Soulseek => ("Soulseek", false),
+            Dialogo::RedeSoulseek => ("RedeSoulseek", true),
+            Dialogo::Consertar(_) => ("Consertar", false),
+            Dialogo::Substitutas(_) => ("Substitutas", false),
+            Dialogo::Escolha(_) => ("Escolha", false),
+            Dialogo::Relato => ("Relato", false),
+            Dialogo::Queda => ("Queda", false),
+            Dialogo::Ajuda(_) => ("Ajuda", true),
+            Dialogo::Atalhos => ("Atalhos", true),
+            Dialogo::FichaNavegador => ("FichaNavegador", false),
+            Dialogo::PlaylistGrande { .. } => ("PlaylistGrande", false),
+        }
+    }
+}
+
 /// Uma linha da playlist aberta.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ItemLista {
@@ -310,6 +356,77 @@ pub struct Ouvindo {
     pub caminho: String,
     pub id: i64,
     pub contada: bool,
+}
+
+/// O tempo que a pessoa leva para ver um diálogo: antes disso, um clique já estava a caminho de outra coisa.
+const CALMA: std::time::Duration = std::time::Duration::from_millis(350);
+/// Até quanto o mouse treme num clique; mais que isto é arrasto.
+const TREMOR: f32 = 4.0;
+
+/// Protege o diálogo aberto dos gestos sem querer: um clique que já estava a caminho quando ele apareceu não chega
+/// nele, e fora do cartão só conta apertar e soltar no mesmo lugar.
+#[derive(Default)]
+pub struct Guarda {
+    /// Muda a cada diálogo: é o id do elemento, então um aperto num diálogo não vira clique no seguinte.
+    pub geracao: u64,
+    variante: &'static str,
+    /// O primeiro quadro dele.
+    desde: Option<std::time::Instant>,
+    /// Já houve um primeiro clique com ele na tela (o segundo de um duplo que começou antes não vale).
+    viu_primeiro: bool,
+    aperto_fora: Option<gpui_kit::Point<gpui_kit::Pixels>>,
+}
+
+impl Guarda {
+    /// Um diálogo que acabou de abrir, mesmo que da mesma variante do anterior.
+    pub fn nova(&mut self) {
+        *self = Self {
+            geracao: self.geracao + 1,
+            ..Self::default()
+        };
+    }
+
+    /// A cada quadro com um diálogo. A troca de um diálogo por outro sem passar por `nova` também conta.
+    pub fn quadro(&mut self, variante: &'static str, agora: std::time::Instant) {
+        if self.variante != variante {
+            self.nova();
+            self.variante = variante;
+        }
+        self.desde.get_or_insert(agora);
+    }
+
+    /// A geração que já teve um quadro na tela.
+    pub fn geracao_vista(&self) -> Option<u64> {
+        self.desde.map(|_| self.geracao)
+    }
+
+    pub fn cedo(&self, agora: std::time::Instant) -> bool {
+        self.desde.is_none_or(|d| agora.saturating_duration_since(d) < CALMA)
+    }
+
+    /// Um aperto chegando ao diálogo. `false`: não pode passar.
+    pub fn apertou(&mut self, vezes: usize, agora: std::time::Instant) -> bool {
+        self.aperto_fora = None;
+        self.viu_primeiro |= vezes <= 1;
+        self.viu_primeiro && !self.cedo(agora)
+    }
+
+    pub fn apertou_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) {
+        self.aperto_fora = Some(p);
+    }
+
+    pub fn moveu_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) {
+        self.aperto_fora = self.aperto_fora.filter(|a| perto(*a, p));
+    }
+
+    /// Soltou fora do cartão: foi um clique?
+    pub fn soltou_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) -> bool {
+        self.aperto_fora.take().is_some_and(|a| perto(a, p))
+    }
+}
+
+fn perto(a: gpui_kit::Point<gpui_kit::Pixels>, b: gpui_kit::Point<gpui_kit::Pixels>) -> bool {
+    f32::from(a.x - b.x).hypot(f32::from(a.y - b.y)) <= TREMOR
 }
 
 #[derive(Default)]
@@ -326,6 +443,7 @@ pub struct Listas {
     pub semente: u64,
     pub dialogo: Option<Dialogo>,
     pub dialogo_fechando: bool,
+    pub guarda: Guarda,
     pub erro_dialogo: Option<String>,
     pub suspenso: Option<Suspenso>,
     pub suspenso_fechando: bool,
@@ -629,7 +747,7 @@ impl Casca {
     ) {
         self.fechar_menu_ctx();
         self.listas.suspenso = None;
-        self.listas.dialogo = Some(Dialogo::Nome {
+        self.listas.mostrar(Dialogo::Nome {
             titulo: titulo.into(),
             botao: botao.into(),
             destino,
@@ -660,7 +778,7 @@ impl Casca {
         self.fechar_menu_ctx();
         self.listas.suspenso = None;
         self.listas.erro_dialogo = None;
-        self.listas.dialogo = Some(d);
+        self.listas.mostrar(d);
         self.listas.dialogo_fechando = false;
         self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
             .saltar_para(0.0);
@@ -689,7 +807,7 @@ impl Casca {
         let quanto = regras.limite.map_or(25, |l| l.quanto).to_string();
         let (limite, s) = self.campo_de_valor(&quanto, window, cx);
         subs.push(s);
-        self.listas.dialogo = Some(Dialogo::Regras(Box::new(EditorRegras {
+        self.listas.mostrar(Dialogo::Regras(Box::new(EditorRegras {
             id,
             pasta,
             regras,
@@ -741,7 +859,7 @@ impl Casca {
         ) {
             self.lastfm_espera = None;
             self.listas.erro_dialogo = None;
-            self.listas.dialogo = Some(Dialogo::Servicos);
+            self.listas.mostrar(Dialogo::Servicos);
             return;
         }
         if matches!(self.listas.dialogo, Some(Dialogo::Editar))
@@ -777,6 +895,10 @@ impl Casca {
     }
 
     fn confirmar_dialogo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        // já respondido, só terminando de sair: um segundo clique ou Enter não faz a ação de novo
+        if self.listas.dialogo_fechando {
+            return;
+        }
         let nome = self.nome_lista.read(cx).value().trim().to_owned();
         match self.listas.dialogo.as_ref() {
             Some(Dialogo::Nome { destino, .. }) => {
@@ -1976,7 +2098,7 @@ impl Casca {
                         );
                         me.tocar_som(Som::Chegou);
                     } else {
-                        me.listas.dialogo = Some(Dialogo::Faltando {
+                        me.listas.mostrar(Dialogo::Faltando {
                             nome: nomes.join(", "),
                             achadas,
                             faltando: faltando_tudo,

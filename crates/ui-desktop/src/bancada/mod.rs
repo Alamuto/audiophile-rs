@@ -15,6 +15,7 @@ pub mod canal;
 #[cfg(feature = "bancada")]
 mod falsos;
 mod fluxos;
+mod fluxos_dialogos;
 mod fluxos_verif;
 #[cfg(feature = "bancada")]
 mod maquina;
@@ -560,6 +561,27 @@ pub fn passos(arv: &Arvore, acao: &Acao) -> Result<Vec<Passo>, String> {
             })
             .collect::<Result<_, _>>()?,
     })
+}
+
+thread_local! {
+    static ACOES: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// Cada ação que o app executa (só o nome), para um fluxo conferir que um gesto não fez nada.
+pub fn anotar_acao(a: &impl std::fmt::Debug) {
+    let nome = engine::trilha::nome_da_acao(a);
+    ACOES.with_borrow_mut(|v| {
+        // no app aberto ninguém lê: a lista não cresce sem fim
+        if v.len() >= 1000 {
+            v.clear();
+        }
+        v.push(nome);
+    });
+}
+
+/// As ações desde a última chamada.
+pub fn acoes_feitas() -> Vec<String> {
+    ACOES.with_borrow_mut(std::mem::take)
 }
 
 /// Entrega um passo à janela, pela mesma porta das entradas do sistema.

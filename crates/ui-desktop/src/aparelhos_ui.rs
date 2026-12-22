@@ -554,7 +554,7 @@ impl Casca {
                 let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
                     return;
                 };
-                self.listas.dialogo = Some(Dialogo::Escolha(Box::new(EditorEscolha {
+                self.listas.mostrar(Dialogo::Escolha(Box::new(EditorEscolha {
                     id: id.clone(),
                     nome: ap.nome.clone(),
                     s: Selecao::de(&ap.selecao),
