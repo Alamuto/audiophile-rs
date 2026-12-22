@@ -207,6 +207,9 @@ fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
 /// de compatibilidade (`home_env`, `home_layout`); um valor ruim fica no diálogo com o erro e não grava, o bom grava
 /// e fecha. No fim o navegador sai do perfil.
 fn ficha_do_navegador(b: &mut Bancada) -> Result<Option<String>, String> {
+    // o caso anterior pode ter deixado um menu ou diálogo aberto por cima
+    b.ir(Tela::Inicio);
+    b.quadros(4);
     let mut preparo = Ok(());
     b.com_casca(|me, w, cx| {
         let casa = me.motor.plugins();
@@ -249,7 +252,39 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
         .find(|e| e.nome.contains("navegador_ficha"))
         .map(|e| e.nome.clone())
         .ok_or("o lápis Editar a ficha não aparece com um navegador instalado")?;
-    clicar_visivel(b, &lapis)?;
+    // o mouse pode ter ficado parado em outro lugar pelo caso anterior, com uma dica aberta por cima
+    // a dica de um botão aparece onde o mouse parou (no caso anterior, talvez em cima do lápis): o mouse vai
+    // para o meio da página, a dica some, e só então o clique
+    let _ = b.acao(&Acao::Pairar {
+        alvo: "cfg_conteudo".into(),
+    });
+    b.quadros(30);
+    // perto da borda de baixo a barra do player fica por cima: rola a página até o lápis sair de baixo dela
+    for _ in 0..4 {
+        match clicar_visivel(b, &lapis) {
+            Err(e) if e.contains("coberto") => {
+                let rolagem = b
+                    .arvore()
+                    .elementos
+                    .iter()
+                    .filter(|r| {
+                        r.papel == "rolagem" && !r.nome.is_empty() && lapis.starts_with(&format!("{}.", r.nome))
+                    })
+                    .max_by_key(|r| r.nome.len())
+                    .map(|r| r.nome.clone())
+                    .ok_or(e)?;
+                b.acao(&Acao::Rolar {
+                    alvo: rolagem,
+                    dy: 200.0,
+                })?;
+                b.quadros(6);
+            }
+            r => {
+                r?;
+                break;
+            }
+        }
+    }
     b.quadros(6);
     let mut campos = 0;
     b.com_casca(|me, _, _| {
@@ -268,16 +303,22 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     b.quadros(3);
     clicar_visivel(b, "dlg_ok")?;
     b.quadros(4);
-    let mut ficou = (false, None);
-    b.com_casca(|me, _, _| {
+    // o erro aparece ao vivo no diálogo; salvar não grava nada
+    let mut ficou = (false, String::new(), String::new());
+    b.com_casca(|me, _, cx| {
         ficou = (
             matches!(me.listas.dialogo, Some(crate::listas::Dialogo::FichaNavegador)),
-            me.listas.erro_dialogo.clone(),
+            me.campos_servico
+                .first()
+                .map(|c| c.read(cx).value().to_string())
+                .unwrap_or_default(),
+            std::fs::read_to_string(me.motor.plugins().ficha_do_navegador()).unwrap_or_default(),
         );
     });
-    if !ficou.0 || ficou.1.is_none() {
+    let recusado = engine::plugins::navegador::conferir_home_env(ficou.1.trim()).is_err();
+    if !ficou.0 || !recusado || ficou.2.contains("home_env") {
         return Err(format!(
-            "um home_env ruim devia ficar no diálogo com o erro; ficou {ficou:?}"
+            "um home_env ruim devia ficar no diálogo, com o erro ao vivo e sem gravar; ficou {ficou:?}"
         ));
     }
     b.com_casca(|me, w, cx| {
