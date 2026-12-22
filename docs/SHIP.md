@@ -537,6 +537,15 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
+## 2.1.1 publicada (21/12)
+
+Notas em `docs/NOTAS-2.1.1.md`: navegador dos plugins sem `browser.json` (ficha gerada pelo conteúdo, programa trocável) e
+limite próprio (8192 arquivos, 4 GB); teste de privadas do Soulseek sem corrida. Antes do envio: o pacote de navegador do
+usuário (pasta e zip montado dela) instalou num perfil de teste, programa principal certo entre 7, versão lida, sem args;
+956 testes e clippy limpos. Zip `cba4a8fc…ec4a` (assinado, `--version` 2.1.1, sem caminhos locais, abre num perfil novo),
+apk `versionCode` 20101, certificado `5132e8c5…89e5`; emulador 2.1.0 → 2.1.1 sem falhas. CI verde no `9b06542`.
+Downloads de `latest` iguais aos locais.
+
 ## 2.1.0 publicada (21/12)
 
 Notas em `docs/NOTAS-2.1.0.md`: capas que faltam e foto do artista (Trocar capa/foto, também no celular), navegador dos
