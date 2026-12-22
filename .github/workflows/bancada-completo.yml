@@ -16,7 +16,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # perfis, bibliotecas e relatórios na pasta temporária do runner (o contexto runner só vale nos passos)
       - run: echo "AUDIOPHILE_TESTES=$env:RUNNER_TEMP\testes" >> $env:GITHUB_ENV
       - uses: Swatinem/rust-cache@v2
@@ -25,7 +25,7 @@ jobs:
           save-if: false
       - run: python -X utf8 tools/dev/bancada.py completo --perfil-cargo dev --juntos 4
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bancada-completo
           path: ${{ runner.temp }}\testes\relatorios
