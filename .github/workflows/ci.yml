@@ -62,10 +62,10 @@ jobs:
   # uma sequência aleatória, sem janela. Em paralelo aos outros jobs, com o cache dela
   bancada:
     runs-on: windows-latest
-    env:
-      AUDIOPHILE_TESTES: ${{ runner.temp }}\testes
     steps:
       - uses: actions/checkout@v4
+      # perfis, bibliotecas e relatórios na pasta temporária do runner (o contexto runner só vale nos passos)
+      - run: echo "AUDIOPHILE_TESTES=$env:RUNNER_TEMP\testes" >> $env:GITHUB_ENV
       - uses: Swatinem/rust-cache@v2
         with:
           key: bancada
