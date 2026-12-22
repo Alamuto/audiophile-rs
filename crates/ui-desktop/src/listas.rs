@@ -64,6 +64,11 @@ pub enum AcaoLista {
     },
     /// tira linhas (posições) da playlist selecionada
     RemoverPosicoes(Vec<usize>),
+    /// o "Desfazer" do aviso: devolve à playlist as faixas na ordem de antes
+    Restaurar {
+        id: i64,
+        caminhos: Vec<String>,
+    },
     Mover {
         de: usize,
         para: usize,
@@ -109,6 +114,8 @@ pub enum AcaoLista {
     Confirmar,
     /// fecha o diálogo (ou Esc)
     Fechar,
+    /// abre a folha de atalhos (Ctrl /)
+    VerAtalhos,
     Regra(EdicaoRegra),
     /// sorteia de novo a ordem das listas inteligentes aleatórias
     Sortear,
@@ -276,6 +283,8 @@ pub enum Dialogo {
     Queda,
     /// uma ajuda curta do tutorial
     Ajuda(crate::guia_ui::Topico),
+    /// a folha de atalhos do teclado (Ctrl /)
+    Atalhos,
 }
 
 /// Uma linha da playlist aberta.
@@ -1231,6 +1240,7 @@ impl Casca {
             AcaoLista::RemoverPosicoes(pos) => {
                 let Some(id) = self.listas.sel else { return };
                 let fora: HashSet<usize> = pos.iter().copied().collect();
+                let antes: Vec<String> = self.listas.itens.iter().map(|it| it.caminho.clone()).collect();
                 let ficam: Vec<String> = self
                     .listas
                     .itens
@@ -1246,7 +1256,21 @@ impl Casca {
                     .is_ok()
                 {
                     self.recarregar_listas();
-                    self.avisar(trf!("{a0} fora da playlist", a0 = plural_faixas(fora.len())), false);
+                    self.avisar_com_desfazer(
+                        trf!("{a0} fora da playlist", a0 = plural_faixas(fora.len())),
+                        Acao::Lista(AcaoLista::Restaurar { id, caminhos: antes }),
+                    );
+                }
+            }
+            AcaoLista::Restaurar { id, caminhos } => {
+                let id = *id;
+                if self
+                    .motor
+                    .com_banco(|b| b.definir_faixas_da_playlist(id, caminhos))
+                    .is_ok()
+                {
+                    self.recarregar_listas();
+                    self.avisar(tr!("Faixas de volta à playlist"), false);
                 }
             }
             AcaoLista::Mover { de, para } => {
@@ -1431,6 +1455,7 @@ impl Casca {
             AcaoLista::ImportarAvaliacoes => self.importar_avaliacoes(cx),
             AcaoLista::Confirmar => self.confirmar_dialogo(window, cx),
             AcaoLista::Fechar => self.fechar_dialogo(window, cx),
+            AcaoLista::VerAtalhos => self.abrir_dialogo_simples(Dialogo::Atalhos),
             AcaoLista::Regra(e) => self.editar_regra(e, window, cx),
             AcaoLista::Filtrar(f) => {
                 if self.listas.filtro != *f {

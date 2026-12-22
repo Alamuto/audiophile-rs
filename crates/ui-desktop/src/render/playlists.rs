@@ -100,8 +100,8 @@ fn resumo_regras(r: &Regras) -> String {
 
 fn nome_medida(m: Medida) -> &'static str {
     match m {
-        Medida::Faixas => "faixas",
-        Medida::Minutos => "minutos",
+        Medida::Faixas => tr!("faixas"),
+        Medida::Minutos => tr!("minutos"),
         Medida::Megabytes => tr!("MB"),
     }
 }
@@ -1236,7 +1236,7 @@ impl Casca {
             ),
             ItemSuspenso::novo("folder-plus", tr!("Nova pasta"), l(AcaoLista::NovaPasta { pai: None })),
             ItemSuspenso::novo("download", tr!("Importar playlist…"), l(AcaoLista::Importar)).separado(),
-            ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Spotify(AcaoSpotify::Abrir)),
+            ItemSuspenso::novo("inbox", tr!("Trazer do Spotify"), Acao::Spotify(AcaoSpotify::Abrir)),
         ];
         if self.listas.repetidas > 0 {
             v.push(
@@ -2401,12 +2401,14 @@ impl Casca {
         let secoes = itens.iter().filter(|i| i.secao.is_some()).count() as f32;
         let alto_total = itens.len() as f32 * ITEM_SUSPENSO + seps * 9.0 + secoes * 24.0 + 12.0;
         let alto = alto_total.min(altura - 24.0);
-        let x = s.x.min(largura - w - 8.0).max(8.0);
-        let y = if s.y + alto > altura - 8.0 {
-            (s.y - alto).max(8.0)
-        } else {
-            s.y
-        };
+        let x =
+            s.x.min(largura - w - t().medida("menu-margin"))
+                .max(t().medida("menu-margin"));
+        // abre para baixo do ponto; sem espaço, para cima; e nunca sai da janela (com a altura limitada à
+        // janela, o que sobrar rola dentro do menu)
+        let margem = t().medida("menu-margin");
+        let y = if s.y + alto > altura - margem { s.y - alto } else { s.y };
+        let y = y.min(altura - alto - margem).max(margem);
         let mut caixa = div()
             .id("suspenso")
             .absolute()
@@ -2690,7 +2692,7 @@ impl Casca {
                 self.botao(
                     "pl_dinamica",
                     Some("list-plus"),
-                    tr!("Playlist dinâmica"),
+                    tr!("Nova lista inteligente"),
                     false,
                     v,
                     cx,
@@ -2814,6 +2816,7 @@ impl Casca {
             Dialogo::Relato => (680.0, self.dialogo_relato(v, altura, cx)),
             Dialogo::Queda => (520.0, self.dialogo_queda(v, cx)),
             Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
+            Dialogo::Atalhos => (720.0, self.dialogo_atalhos(v, altura, cx)),
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);
@@ -2822,6 +2825,10 @@ impl Casca {
             .id("dialogo")
             .w(px(w))
             .max_h(px(altura - 64.0))
+            // coluna: o conteúdo encolhe até caber; num diálogo com corpo rolável (`flex_shrink` +
+            // `min_h_0`), só o corpo encolhe, e o título e os botões ficam dentro do cartão
+            .flex()
+            .flex_col()
             .mt(px(10.0 * (1.0 - k)))
             .opacity(k)
             .p(px(24.0))
@@ -2832,7 +2839,21 @@ impl Casca {
             .shadow(sombra(4, escuro))
             .occlude()
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .child(conteudo);
+            // sem corpo rolável próprio, o diálogo inteiro rola dentro do cartão (nada passa da borda)
+            .child(
+                div()
+                    .id("dialogo_rolagem")
+                    // o recorte da rolagem entra no recuo do cartão: listas com margem negativa (para o
+                    // realce do hover) não perdem a borda
+                    .mx(px(-t().esp("x3")))
+                    .px(px(t().esp("x3")))
+                    .min_h_0()
+                    .flex_shrink(1.0)
+                    .flex()
+                    .flex_col()
+                    .overflow_y_scroll()
+                    .child(conteudo.min_h_0().flex_shrink(1.0)),
+            );
         Some(
             div()
                 .id("dialogo_fundo")
@@ -3515,7 +3536,9 @@ impl Casca {
                         "{} de estúdio que a coleção não tem. {}",
                         plural(n, tr!("álbum"), tr!("álbuns")),
                         if pronta {
-                            tr!("Pedir manda à esteira: ela busca, baixa e segue até o celular.")
+                            tr!(
+                                "Pedir manda à Esteira: ela procura nos seus plugins e no Soulseek, baixa e põe na coleção."
+                            )
                         } else {
                             tr!("A esteira está desligada ou o Soulseek desconectado: Buscar abre a busca do Soulseek.")
                         }
@@ -3893,6 +3916,8 @@ impl Casca {
         let mut corpo = div()
             .id("rg_corpo")
             .max_h(px((altura - 260.0).max(220.0)))
+            .min_h_0()
+            .flex_shrink(1.0)
             .overflow_y_scroll()
             .flex()
             .flex_col()

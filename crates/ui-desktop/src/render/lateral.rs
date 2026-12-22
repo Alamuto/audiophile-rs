@@ -488,6 +488,8 @@ impl Casca {
                     .child(ico("pin", 12.0, v.tenue()))
                     .child(
                         tipo(div(), t().tipo.caption)
+                            .min_w_0()
+                            .truncate()
                             .text_color(v.tenue())
                             .child(tr!("Arraste para cá para fixar")),
                     )
@@ -721,7 +723,8 @@ impl Casca {
 
     /// A Biblioteca em tela cheia: as fichas no topo trocam entre as telas dela.
     pub(super) fn com_fichas(&mut self, atual: Tela, pagina: Div, v: &V, cx: &mut Context<Self>) -> Div {
-        let mut fichas = div().flex().items_center().gap(px(8.0)).pb(px(18.0));
+        // sem espaço, as fichas quebram linha em vez de passar da borda do painel
+        let mut fichas = div().flex().flex_wrap().items_center().gap(px(8.0)).pb(px(18.0));
         fichas = fichas.child(
             tipo(div(), t().tipo.headline)
                 .mr(px(8.0))
@@ -742,6 +745,7 @@ impl Casca {
                 tipo(div(), t().tipo.callout)
                     .id(SharedString::from(format!("ficha_{}", tl.chave())))
                     .h(px(32.0))
+                    .flex_none()
                     .px(px(14.0))
                     .rounded_full()
                     .flex()

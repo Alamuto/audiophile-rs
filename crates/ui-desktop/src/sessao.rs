@@ -38,6 +38,8 @@ pub struct Sessao {
     pub buscas: Vec<String>,
     /// retorno R9, item 22: a largura da lateral arrastada pelo usuário (`None`: a do layout)
     pub largura_lateral: Option<f32>,
+    /// os últimos comandos escolhidos na paleta (Ctrl K), o mais recente primeiro: abrem no topo dela
+    pub paleta_recentes: Vec<String>,
 }
 
 /// A ordem das gravações pedidas (a mais nova vence).
@@ -115,6 +117,7 @@ mod testes {
             aba_ativa: 4,
             buscas: vec!["toxicity".into()],
             largura_lateral: Some(300.0),
+            paleta_recentes: vec!["Ir(Config)".into()],
         };
         s.gravar(&d).unwrap();
         assert_eq!(Sessao::ler(&d), s);

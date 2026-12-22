@@ -23,6 +23,7 @@ use crate::cor::{self, Cor, com_alfa, hsla};
 use crate::tokens::{Degrau, Papeis, t};
 
 mod arrastar;
+mod atalhos;
 mod boas_vindas;
 mod colecao;
 pub use colecao::COLUNAS;
@@ -72,7 +73,7 @@ pub fn atalhos(cx: &mut gpui_kit::App) {
     ]);
 }
 
-const ALTURA_BARRA: f32 = 88.0;
+pub(crate) const ALTURA_BARRA: f32 = 88.0;
 
 /// Cores do quadro, já misturadas (tema em transição e acento em mola).
 #[derive(Clone, Copy)]
@@ -130,12 +131,16 @@ pub(crate) fn tipo(d: Div, g: Degrau) -> Div {
         .font_weight(peso(g.peso))
 }
 
-/// O campo de filtro tem o foco (Ctrl+A ali seleciona o texto, não as faixas).
-/// Algum campo de texto tem o foco? (Qualquer foco que não seja o da janela: o filtro, a busca da
-/// aba, a busca do artista, o Soulseek...) Aí as teclas soltas, como Espaço, são texto, não atalho.
+/// Algum campo de texto tem o foco? Aí as teclas soltas, como Espaço, são texto, não atalho.
+/// Um campo de texto tem o foco (o contexto "Input" está no caminho do foco). Um botão com o foco do
+/// Tab não conta: as teclas do app continuam valendo, e Espaço ou Enter ficam com o botão.
 fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
-    // o título da lateral é um botão, não um campo: os atalhos continuam valendo com ele em foco
-    w.focused(_cx).is_some_and(|f| f != me.foco && f != me.foco_biblioteca)
+    w.focused(_cx).is_some_and(|f| f != me.foco) && w.context_stack().iter().any(|c| c.contains("Input"))
+}
+
+/// Um botão (não a raiz nem um campo) tem o foco, levado pelo Tab.
+fn botao_com_foco(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
+    w.focused(cx).is_some_and(|f| f != me.foco) && !digitando_agora(me, w, cx)
 }
 
 pub(crate) fn tnum() -> FontFeatures {
@@ -510,6 +515,15 @@ impl Casca {
             .when(!sub.is_empty(), |d| {
                 d.child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(sub.to_owned()))
             })
+    }
+
+    /// O cabeçalho ao lado de ações (numa linha com `flex_wrap`): o título encolhe e quebra linha até
+    /// `layout.header-min`; abaixo disso as ações descem para baixo dele, em vez de serem cortadas.
+    fn cabecalho_flex(titulo: &str, sub: &str, v: &V) -> Div {
+        div()
+            .flex_1()
+            .min_w(px(t().medida("header-min")))
+            .child(Self::cabecalho(titulo, sub, v))
     }
 
     fn entrar(d: Div, i: usize, p: f32) -> Div {
@@ -1082,7 +1096,7 @@ impl Casca {
         let selo = (!estreita).then(|| self.inst.saida.clone()).flatten().map(|s| {
             let f = s.formato;
             let khz = format!("{:.1}", f.taxa as f64 / 1000.0);
-            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
+            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', i18n::virgula());
             let bits = match f.amostra {
                 TipoAmostra::Int { bits, .. } => format!("{bits}/"),
                 TipoAmostra::F32 => String::new(),
@@ -1697,7 +1711,10 @@ impl Casca {
             .aviso
             .as_ref()
             .filter(|a| a.erro && self.tela != Tela::Feedback)
-            .map(|a| a.texto.clone())
+            .map(|a| match &a.detalhe {
+                Some(d) => format!("{}\n{d}", a.texto),
+                None => a.texto.clone(),
+            })
             .map(|e| {
                 let h = self.v("h_aviso_relatar", 0.0);
                 tipo(div(), t().tipo.caption)
@@ -1716,19 +1733,67 @@ impl Casca {
                         me.executar(&Acao::Feedback(a), w, cx);
                     }))
             });
+        // o que foi feito na hora volta com um clique (no lugar de perguntar "tem certeza?" antes)
+        let desfazer = self.aviso.as_ref().and_then(|a| a.desfazer.clone()).map(|acao| {
+            let h = self.v("h_aviso_desfazer", 0.0);
+            tipo(div(), t().tipo.caption)
+                .id("aviso_desfazer")
+                .mt(px(6.0))
+                .cursor_pointer()
+                .font_weight(peso(600.0))
+                .text_color(hsla(cor::misturar(v.acento, v.p.text, 0.35 * h)))
+                .child(tr!("Desfazer"))
+                .botao_a11y(tr!("Desfazer"))
+                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    me.alvo("h_aviso_desfazer", "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(cx.listener(move |me, _, w, cx| {
+                    if let Some(a) = me.aviso.as_mut() {
+                        a.desfazer = None;
+                        a.mola.ir(0.0);
+                    }
+                    me.executar(&acao, w, cx);
+                }))
+        });
         let a = self.aviso.as_ref()?;
         let p = a.mola.pos.clamp(0.0, 1.0);
         if p <= 0.001 && a.mola.alvo == 0.0 {
             return None;
         }
         let cor_a = if a.erro { t().tom_erro } else { v.acento };
+        let h_x = self.v("h_aviso_x", 0.0);
+        let fechar = div()
+            .id("aviso_fechar")
+            .size(px(t().alvo_min))
+            .flex_none()
+            .rounded_full()
+            .flex()
+            .items_center()
+            .justify_center()
+            .cursor_pointer()
+            .bg(v.ac_a(0.12 * h_x))
+            .child(ico("x", 14.0, v.tenue()))
+            .tooltip(|w, cx| Tooltip::new(tr!("Fechar")).build(w, cx))
+            .botao_a11y(tr!("Fechar"))
+            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                me.alvo("h_aviso_x", "snappy", if *e { 1.0 } else { 0.0 });
+                cx.notify();
+            }))
+            .on_click(cx.listener(|me, _, _, cx| {
+                if let Some(a) = me.aviso.as_mut() {
+                    a.mola.ir(0.0);
+                }
+                cx.notify();
+            }));
+        // numa faixa própria entre o conteúdo e a barra (não por cima): o conteúdo sobe um pouco enquanto ele
+        // está na tela, e o aviso nunca cobre ação nenhuma
         Some(
             div()
-                .absolute()
-                .right(px(20.0))
-                .bottom(px(ALTURA_BARRA + 16.0 - 12.0 * (1.0 - p)))
+                .relative()
+                .top(px(12.0 * (1.0 - p)))
                 .opacity(p)
-                .max_w(px(440.0))
+                .max_w(px(t().medida("toast-max")))
                 .p(px(14.0))
                 .rounded(px(t().raio.card))
                 .bg(hsla(v.p.surface_overlay))
@@ -1743,8 +1808,10 @@ impl Casca {
                 .child(
                     tipo(div().flex_1().min_w_0(), t().tipo.callout)
                         .child(a.texto.clone())
+                        .children(desfazer)
                         .children(relatar),
                 )
+                .child(fechar)
                 .into_any_element(),
         )
     }
@@ -1888,16 +1955,9 @@ fn artistas(s: &str) -> String {
     }
 }
 
+/// Um inteiro com o separador de milhar do idioma da interface.
 pub(crate) fn formatar_num(n: u64) -> String {
-    let s = n.to_string();
-    let mut out = String::new();
-    for (i, c) in s.chars().enumerate() {
-        if i > 0 && (s.len() - i).is_multiple_of(3) {
-            out.push('.');
-        }
-        out.push(c);
-    }
-    out
+    i18n::milhar(n)
 }
 
 fn chrono_hora() -> u32 {
@@ -1978,6 +2038,10 @@ impl Render for Casca {
         let dt = dt.min(0.05);
         let mut movendo = self.avancar(dt);
         if let Some(a) = &mut self.aviso {
+            // trocar de tela tira o aviso (ele falava da tela de antes)
+            if a.tela != self.tela && a.mola.alvo > 0.0 {
+                a.mola.ir(0.0);
+            }
             a.mola.avancar(dt);
             movendo |= !a.mola.repousou();
         }
@@ -2015,6 +2079,7 @@ impl Render for Casca {
 
         let v = self.v_quadro();
         self.tema_dos_componentes(&v, cx);
+        CORES_FOCO.with(|c| c.set((v.ac(), hsla(v.p.bg))));
 
         let vp = window.viewport_size();
         let (largura, altura) = (f32::from(vp.width), f32::from(vp.height));
@@ -2022,7 +2087,12 @@ impl Render for Casca {
         let lay = crate::layout::atual();
         let com_lateral = lay.lateral != crate::layout::Lado::Oculta;
         let area_l = largura - if com_lateral { self.lateral_w() + 24.0 } else { 16.0 };
-        let area_a = altura - ALTURA_BARRA - 40.0;
+        // a faixa do aviso (quando há) fica entre o conteúdo e a barra e tira altura da página
+        // a faixa abre e fecha com a mola do aviso (a altura natural é a do quadro anterior), e a página
+        // encolhe junto, sem pulo
+        let p_aviso = self.aviso.as_ref().map_or(0.0, |a| a.mola.pos.clamp(0.0, 1.0));
+        let alt_aviso = self.aviso_altura.get() * p_aviso;
+        let area_a = altura - ALTURA_BARRA - 40.0 - alt_aviso;
 
         // conteúdo: a tela nova entra 24 px na direção da navegação; a anterior some mais depressa
         let p = self.v("tela", 1.0).clamp(0.0, 1.0);
@@ -2136,6 +2206,9 @@ impl Render for Casca {
         let barra = self.barra(&v, largura, cx);
         let paleta = self.paleta_vista(&v, cx);
         let aviso = self.aviso_vista(&v, cx);
+        if aviso.is_none() {
+            self.aviso_altura.set(0.0);
+        }
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
         let voo = self.voo_vista(&v);
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
@@ -2160,6 +2233,28 @@ impl Render for Casca {
                     return;
                 }
                 let k = &ev.keystroke;
+                // Tab e Shift Tab andam pelos botões (o anel de foco aparece); Esc devolve o foco à janela
+                if k.key == "tab" && !k.modifiers.control && !k.modifiers.platform && !k.modifiers.alt {
+                    if k.modifiers.shift {
+                        w.focus_prev(cx);
+                    } else {
+                        w.focus_next(cx);
+                    }
+                    cx.notify();
+                    return;
+                }
+                if botao_com_foco(me, w, cx) && !k.modifiers.modified() {
+                    match k.key.as_str() {
+                        // o próprio botão atende quando a tecla sobe
+                        "space" | "enter" => return,
+                        "escape" => {
+                            w.focus(&me.foco, cx);
+                            cx.notify();
+                            return;
+                        }
+                        _ => {}
+                    }
+                }
                 // boas-vindas por cima de tudo: Esc pula (ou fecha o menu), Enter segue, ← volta
                 if me.boas_vindas.is_some() && !me.boas_vindas_fechando && me.listas.dialogo.is_none() {
                     let menu = me.listas.suspenso.is_some() && !me.listas.suspenso_fechando;
@@ -2340,6 +2435,7 @@ impl Render for Casca {
                         cx.notify();
                         return;
                     }
+                    (true, "/") => Acao::Lista(crate::listas::AcaoLista::VerAtalhos),
                     (false, "space") => Acao::TocarPausar,
                     (false, "f11") => Acao::AlternarCapaCheia,
                     (true, "l") => Acao::Painel(crate::app::Painel::Letra),
@@ -2458,10 +2554,27 @@ impl Render for Casca {
                 .children(alca)
                 .child(conteudo),
         };
+        let cel_aviso = self.aviso_altura.clone();
+        let faixa_aviso = aviso.map(|a| {
+            div().flex_none().w_full().h(px(alt_aviso)).overflow_hidden().child(
+                div()
+                    .relative()
+                    .child(
+                        canvas(move |b, _, _| cel_aviso.set(f32::from(b.size.height)), |_, _, _, _| {})
+                            .absolute()
+                            .size_full(),
+                    )
+                    .w_full()
+                    .px(px(t().esp("x4")))
+                    .py(px(t().esp("x2")))
+                    .flex()
+                    .child(a),
+            )
+        });
         raiz = if lay.barra_em_cima {
-            raiz.child(barra).child(meio)
+            raiz.child(barra).child(meio).children(faixa_aviso)
         } else {
-            raiz.child(meio).child(barra)
+            raiz.child(meio).children(faixa_aviso).child(barra)
         };
         // retorno R9, item 22: durante o arrasto da lateral, o movimento e a soltura valem na janela inteira
         // (o on_mouse_move da raiz só ouve onde ela não está coberta)
@@ -2493,6 +2606,30 @@ impl Render for Casca {
                         window.on_mouse_event(move |_: &gpui_kit::MouseUpEvent, fase, _, cx| {
                             if fase == gpui_kit::DispatchPhase::Capture {
                                 let _ = e2.update(cx, |me, cx| me.soltar_arrasto(cx));
+                            }
+                        });
+                    },
+                )
+                .absolute()
+                .size_0(),
+            );
+        }
+        // o clique dá foco ao botão (ao descer); quando sobe, o foco volta à janela para as teclas do app
+        // valerem de novo. Só um campo de texto fica com ele. Na janela inteira: a barra de título também conta.
+        {
+            let eu = cx.entity().downgrade();
+            raiz = raiz.child(
+                canvas(
+                    |_, _, _| {},
+                    move |_, _, window, _| {
+                        let e = eu.clone();
+                        window.on_mouse_event(move |_: &gpui_kit::MouseUpEvent, fase, w, cx| {
+                            if fase == gpui_kit::DispatchPhase::Capture {
+                                let _ = e.update(cx, |me, cx| {
+                                    if botao_com_foco(me, w, cx) {
+                                        w.focus(&me.foco, cx);
+                                    }
+                                });
                             }
                         });
                     },
@@ -2545,9 +2682,6 @@ impl Render for Casca {
         if let Some(s) = suspenso_bv {
             raiz = raiz.child(s);
         }
-        if let Some(a) = aviso {
-            raiz = raiz.child(a);
-        }
         let _ = point(px(0.0), px(0.0));
         raiz
     }
@@ -2589,8 +2723,16 @@ impl Casca {
 /// R7.11: o leitor de tela (AccessKit) só enxerga o que tem papel. Os botões levam o papel e um nome;
 /// o atalho que a dica mostra entre parênteses vira `aria_keyshortcuts`, não parte do nome.
 pub(crate) trait Acessivel: StatefulInteractiveElement + Sized {
+    /// Também entra na ordem do Tab, com o anel de foco do design (2 px no acento, afastado 2 px),
+    /// que só aparece quando se chega pelo teclado.
     fn botao_a11y(self, rotulo: impl Into<SharedString>) -> Self {
-        self.com_papel(Role::Button, rotulo)
+        self.com_papel(Role::Button, rotulo).focavel()
+    }
+    fn focavel(self) -> Self {
+        self.tab_index(0).focus_visible(|mut s| {
+            s.box_shadow = Some(anel_de_foco());
+            s
+        })
     }
     fn com_papel(self, papel: Role, rotulo: impl Into<SharedString>) -> Self {
         let r: SharedString = rotulo.into();
@@ -2603,6 +2745,22 @@ pub(crate) trait Acessivel: StatefulInteractiveElement + Sized {
     }
 }
 impl<E: StatefulInteractiveElement> Acessivel for E {}
+
+thread_local! {
+    /// (acento, fundo) do tema em uso, para o anel de foco (a raiz atualiza a cada quadro).
+    static CORES_FOCO: std::cell::Cell<(Hsla, Hsla)> = std::cell::Cell::new((hsla([0.0, 0.0, 0.5, 1.0]), hsla([0.0, 0.0, 0.0, 1.0])));
+}
+
+/// O anel de foco: o vão na cor do fundo e, por fora dele, o anel no acento.
+pub(crate) fn anel_de_foco() -> Vec<BoxShadow> {
+    let (acento, fundo) = CORES_FOCO.with(|c| c.get());
+    let vao = t().medida("stroke-focus-gap");
+    let anel = t().medida("stroke-focus-ring");
+    vec![
+        BoxShadow::new(px(0.0), px(0.0), acento).spread_radius(px(vao + anel)),
+        BoxShadow::new(px(0.0), px(0.0), fundo).spread_radius(px(vao)),
+    ]
+}
 
 /// "Tocar (Espaço)" → ("Tocar", Some("Espaço")).
 pub(crate) fn separar_atalho(r: &str) -> (String, Option<String>) {

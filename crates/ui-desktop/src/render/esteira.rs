@@ -89,8 +89,10 @@ impl Casca {
                 (
                     tr!("A esteira ainda não tem coleção"),
                     tr!(
-                        "Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, \
-                     completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar."
+                        "Ela procura o que você pede (no site do link, nos seus plugins e no Soulseek) e recebe o que \
+                     você baixa. Depois confere se o arquivo está inteiro e se o FLAC é de verdade, completa as \
+                     informações e a capa, guarda na coleção e prepara a cópia do celular. Escolha a pasta da coleção \
+                     para começar."
                     ),
                 )
             } else {
@@ -153,11 +155,11 @@ impl Casca {
         let andando = es.contagem(Filtro::Andando);
         let esperando = es.contagem(Filtro::Esperando);
         let sub = if sem_colecao {
-            tr!("Do que foi baixado ao celular: conferir, organizar, converter e enviar.").to_owned()
+            tr!("Tudo o que você pede ou baixa passa por aqui: a Esteira procura, confere, organiza na coleção e prepara a cópia do celular.").to_owned()
         } else if !ligada {
             tr!("Desligada: nada anda até ligar.").to_owned()
         } else if andando + esperando == 0 {
-            tr!("Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.").to_owned()
+            tr!("Tudo em dia. O que você pedir, colar ou baixar entra aqui sozinho.").to_owned()
         } else {
             let mut partes = Vec::new();
             if andando > 0 {
@@ -239,9 +241,10 @@ impl Casca {
                 .flex()
                 .items_end()
                 .justify_between()
+                .flex_wrap()
                 .gap(px(16.0))
                 .pb(px(18.0))
-                .child(Self::cabecalho(tr!("Esteira"), &sub, v))
+                .child(Self::cabecalho_flex(tr!("Esteira"), &sub, v))
                 .child(
                     div()
                         .flex()
@@ -412,19 +415,18 @@ impl Casca {
             let (titulo, texto) = match self.esteira.filtro {
                 Filtro::Andando => (
                     tr!("Nada andando"),
-                    tr!("Baixe um álbum na tela Soulseek: ele entra aqui ao terminar."),
+                    tr!(
+                        "Peça uma música na Busca, cole um link ou baixe no Soulseek: o pedido aparece aqui enquanto anda."
+                    ),
                 ),
                 Filtro::Esperando => (
                     tr!("Nada esperando você"),
                     tr!("Escolhas, quarentenas e erros aparecem aqui."),
                 ),
-                Filtro::Prontos => (
-                    tr!("Nada pronto ainda"),
-                    tr!("O que passa por toda a esteira aparece aqui."),
-                ),
+                Filtro::Prontos => (tr!("Nada chegou ainda"), tr!("O que já chegou à coleção aparece aqui.")),
                 Filtro::Todos => (
                     tr!("Nada ainda"),
-                    tr!("Baixe um álbum na tela Soulseek, ou peça pelo celular."),
+                    tr!("Peça na Busca, cole um link, traga do Spotify ou peça pelo celular."),
                 ),
             };
             return lista.child(
@@ -774,7 +776,7 @@ impl Casca {
                 d.child(
                     tipo(div(), t().tipo.callout)
                         .text_color(v.fraco())
-                        .child(tr!("Já dá para ouvir. A cópia convertida só é feita com uma pasta de Prontos, em Configurações › Esteira.")),
+                        .child(tr!("Já dá para ouvir. A cópia convertida só é feita com uma pasta Para o celular, em Configurações › Esteira.")),
                 )
             })
             .when(n_botoes > 0, |d| d.child(botoes))

@@ -141,13 +141,43 @@ impl Abas {
             self.sem_historico = false;
             return Efeito::Nada;
         }
-        if std::mem::take(&mut self.sem_historico) {
-            self.lista[self.ativa].lugar = agora;
-            return Efeito::Nada;
-        }
         if nova_aba && !matches!(agora.tela, Tela::Tocando) {
             self.abrir(agora);
             return Efeito::Ir(agora);
+        }
+        // a raiz de uma aba fixa (Soulseek, Buscar…) ou uma ferramenta (Configurações, Esteira…) aberta por
+        // outro caminho (atalho, lateral, a bancada) vai para a aba dela, nunca para dentro da aba ativa:
+        // senão a aba "Início" ficava marcada mostrando o Soulseek
+        if !nova_aba && agora.detalhe.is_none() && antes.tela != agora.tela {
+            if let Some(i) = FIXAS.iter().position(|f| *f == agora.tela)
+                && i != self.ativa
+            {
+                self.ativa = i;
+                self.lista[i].lugar = agora;
+                self.sem_historico = false;
+                return Efeito::Nada;
+            }
+            if e_ferramenta(agora.tela) {
+                match self
+                    .lista
+                    .iter()
+                    .position(|a| a.fixa.is_none() && a.lugar.tela == agora.tela)
+                {
+                    Some(i) => {
+                        self.ativa = i;
+                        self.lista[i].lugar = agora;
+                    }
+                    None => {
+                        self.abrir(agora);
+                    }
+                }
+                self.sem_historico = false;
+                return Efeito::Nada;
+            }
+        }
+        if std::mem::take(&mut self.sem_historico) {
+            self.lista[self.ativa].lugar = agora;
+            return Efeito::Nada;
         }
         let a = &mut self.lista[self.ativa];
         a.atras.push(antes);
@@ -484,10 +514,13 @@ impl Casca {
 
     /// O título e o ícone de uma aba.
     pub fn rotulo_da_aba(&self, a: &Aba) -> (String, &'static str) {
-        if let Some(t) = a.fixa {
+        let l = a.lugar;
+        if let Some(t) = a.fixa
+            && (l.tela == t || l.tela == Tela::Tocando || t == Tela::Buscar)
+            && l.detalhe.is_none()
+        {
             return (t.nome().to_owned(), t.icone());
         }
-        let l = a.lugar;
         let c = self.colecao.as_ref();
         match l.detalhe {
             Some(crate::app::Detalhe::Album(i)) => {
@@ -550,6 +583,30 @@ mod testes {
         assert_eq!(a.ativar(0), Efeito::Ir(album(1)));
         assert_eq!(a.seguir(album(1), false), Efeito::Nada);
         assert_eq!(a.voltar(), Efeito::Ir(Lugar::de(Tela::Inicio)));
+    }
+
+    #[test]
+    fn fixa_e_ferramenta_abertas_por_fora_vao_para_a_aba_delas() {
+        let mut a = Abas::default();
+        // o Soulseek aberto pela lateral ou por atalho: a aba Soulseek fica ativa, o Início continua onde estava
+        assert_eq!(a.seguir(Lugar::de(Tela::Soulseek), false), Efeito::Nada);
+        assert_eq!(a.ativa, 1);
+        assert_eq!(a.lista[0].lugar, Lugar::de(Tela::Inicio));
+        // as Configurações abertas direto: aba própria, e só uma
+        a.seguir(Lugar::de(Tela::Config), false);
+        assert_eq!(a.atual().lugar.tela, Tela::Config);
+        assert!(a.atual().fixa.is_none());
+        a.ativar(0);
+        a.seguir(Lugar::de(Tela::Inicio), false);
+        a.seguir(Lugar::de(Tela::Config), false);
+        assert_eq!(a.lista.iter().filter(|x| x.lugar.tela == Tela::Config).count(), 1);
+        assert_eq!(a.atual().lugar.tela, Tela::Config);
+        // a biblioteca continua dentro da aba ativa
+        a.ativar(0);
+        a.seguir(Lugar::de(Tela::Inicio), false);
+        a.seguir(Lugar::de(Tela::Albuns), false);
+        assert_eq!(a.ativa, 0);
+        assert_eq!(a.lista[0].lugar.tela, Tela::Albuns);
     }
 
     #[test]

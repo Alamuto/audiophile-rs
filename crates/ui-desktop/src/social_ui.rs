@@ -203,10 +203,27 @@ pub struct Social {
     pub chegou: Option<Instant>,
 }
 
+/// Separa um marcador "Mensagem para a sala  (/me age, …)" em (o marcador curto, a dica dos comandos).
+/// Assim o campo mostra só o começo (cabe em qualquer largura) e os comandos viram uma linha de dica
+/// embaixo dele, com a mesma frase traduzida (nenhum catálogo muda).
+pub fn dividir_dica(texto: &str) -> (String, Option<String>) {
+    match texto.find('(') {
+        Some(i) if i > 0 => {
+            let (a, b) = texto.split_at(i);
+            let b = b.trim().trim_start_matches('(');
+            // a dica vai até o ")" que fecha (o pseudo-idioma da bancada põe enchimento e ⟧ depois dele)
+            let b = b.rfind(')').map_or(b, |j| &b[..j]).trim();
+            let a = a.trim_end();
+            (a.to_owned(), (!b.is_empty()).then(|| b.to_owned()))
+        }
+        _ => (texto.to_owned(), None),
+    }
+}
+
 impl Social {
     pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let campo = |ph: &str, window: &mut Window, cx: &mut Context<Casca>| {
-            let ph = ph.to_owned();
+            let ph = dividir_dica(ph).0;
             cx.new(|cx| InputState::new(window, cx).placeholder(ph))
         };
         Self {
@@ -1332,6 +1349,17 @@ impl Social {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn dica_sai_do_marcador() {
+        let (ph, dica) = dividir_dica("Mensagem para a sala  (/me age, /np anuncia)");
+        assert_eq!(ph, "Mensagem para a sala");
+        assert_eq!(dica.as_deref(), Some("/me age, /np anuncia"));
+        // pseudo-idioma: enchimento e ⟧ depois do ")"
+        let (_, dica) = dividir_dica("⟦Mênsá (/mê ágê)xwxw⟧");
+        assert_eq!(dica.as_deref(), Some("/mê ágê"));
+        assert_eq!(dividir_dica("Sem dica").1, None);
+    }
 
     #[test]
     fn quanto_tempo_em_portugues() {

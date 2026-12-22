@@ -475,11 +475,7 @@ impl Slsk {
             usuarios: Vec::new(),
             usuario_sel: 0,
             registro: VecDeque::new(),
-            campo_busca: campo(
-                tr!("Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)"),
-                window,
-                cx,
-            ),
+            campo_busca: campo(tr!("Artista, álbum, faixa…"), window, cx),
             campo_usuario: campo(tr!("Nome do usuário"), window, cx),
             filtro: campo(tr!("Filtrar"), window, cx),
             porta: None,
@@ -724,7 +720,7 @@ pub fn bytes(n: u64) -> String {
     } else {
         format!("{v:.1}")
     };
-    format!("{} {u}", s.replace('.', ","))
+    format!("{} {u}", s.replace('.', i18n::virgula()))
 }
 
 pub fn velocidade(bps: u64) -> String {

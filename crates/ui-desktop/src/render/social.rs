@@ -80,7 +80,14 @@ impl Casca {
             online = online,
             amigos = plural(cfg.amigos.len(), tr!("amigo"), tr!("amigos")),
         );
-        let topo = self.topo_slsk(tr!("Comunidade"), Some(sub), p, v, cx);
+        let topo = self.topo_slsk(
+            tr!("Comunidade"),
+            Some(sub),
+            tr!("Salas, mensagens e amigos do Soulseek."),
+            p,
+            v,
+            cx,
+        );
         if sem_conta && !demo {
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
                 self.convite_comunidade(v, cx),
@@ -179,7 +186,7 @@ impl Casca {
                 .child(Self::cabeca_conta(
                     "messages-square",
                     tr!("Converse com quem ouve o mesmo"),
-                    tr!("salas, mensagens e amigos usam a sua conta do Soulseek"),
+                    tr!("Para isso, use a sua conta do Soulseek."),
                     v,
                 ))
                 .child(item(
@@ -362,12 +369,14 @@ impl Casca {
     }
 
     /// Campo de mensagem com o botão de mandar.
+    #[allow(clippy::too_many_arguments)]
     fn compositor(
         &mut self,
         campo: &Entity<InputState>,
         id: &'static str,
         acao: AcaoSocial,
         ligado: bool,
+        dica: Option<String>,
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
@@ -394,7 +403,7 @@ impl Casca {
                 cx.notify();
             }))
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&so(acao.clone()), w, cx)));
-        div()
+        let linha = div()
             .w_full()
             .flex()
             .items_center()
@@ -405,7 +414,22 @@ impl Casca {
                     .min_w_0()
                     .child(Self::campo_slsk(campo, "message-circle", v)),
             )
-            .child(enviar)
+            .child(enviar);
+        // os comandos numa linha de dica embaixo do campo (quebra linha se precisar, nunca é cortada)
+        div()
+            .w_full()
+            .flex()
+            .flex_col()
+            .gap(px(t().esp("x1")))
+            .child(linha)
+            .when_some(dica, |d, dica| {
+                d.child(
+                    tipo(div(), t().tipo.caption)
+                        .px(px(t().esp("x3")))
+                        .text_color(v.tenue())
+                        .child(dica),
+                )
+            })
     }
 
     /// Ficha pequena com texto e um x (interesses, pessoas).
@@ -1103,7 +1127,19 @@ impl Casca {
         };
         let conectado = self.slsk.conectado();
         let campo = self.social.campo_msg_sala.clone();
-        let comp = self.compositor(&campo, "social_enviar_sala", AcaoSocial::EnviarSala, conectado, v, cx);
+        let dica = crate::social_ui::dividir_dica(tr!(
+            "Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)"
+        ))
+        .1;
+        let comp = self.compositor(
+            &campo,
+            "social_enviar_sala",
+            AcaoSocial::EnviarSala,
+            conectado,
+            dica,
+            v,
+            cx,
+        );
         Self::painel(v)
             .size_full()
             .p(px(16.0))
@@ -1564,7 +1600,16 @@ impl Casca {
         };
         let conectado = self.slsk.conectado();
         let campo = self.social.campo_msg_privada.clone();
-        let comp = self.compositor(&campo, "social_enviar_pv", AcaoSocial::EnviarPrivada, conectado, v, cx);
+        let dica = crate::social_ui::dividir_dica(tr!("Mensagem  (/me age, /np anuncia a faixa)")).1;
+        let comp = self.compositor(
+            &campo,
+            "social_enviar_pv",
+            AcaoSocial::EnviarPrivada,
+            conectado,
+            dica,
+            v,
+            cx,
+        );
         Self::painel(v)
             .size_full()
             .p(px(16.0))

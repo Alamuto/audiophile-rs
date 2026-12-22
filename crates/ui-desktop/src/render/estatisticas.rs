@@ -35,8 +35,9 @@ impl Casca {
             .flex_wrap()
             .items_center()
             .justify_between()
+            .flex_wrap()
             .gap(px(12.0))
-            .child(Self::cabecalho(tr!("Suas estatísticas"), "", v))
+            .child(Self::cabecalho_flex(tr!("Suas estatísticas"), "", v))
             .child(periodos);
 
         let mut corpo = div()
@@ -425,8 +426,7 @@ impl Casca {
 
     fn estatisticas_rodape(celular_de_fora: bool, v: &V) -> Div {
         let mut texto =
-            tr!("Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho")
-                .to_owned();
+            tr!("Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica neste PC").to_owned();
         texto.push('.');
         if celular_de_fora {
             texto.push(' ');

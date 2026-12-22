@@ -138,6 +138,16 @@ shimmer    = 1400   # um ciclo do brilho do esqueleto
 pulse      = 1600   # ponto "busy"
 stagger    = 30     # cascata entre itens, no máximo 8 itens (240 ms); o resto entra junto
 enter-offset = 10   # px que um cartão sobe ao entrar
+toast      = 8000   # um aviso some sozinho depois disso (ou ao trocar de tela, ou no X)
+
+# ── Medidas de layout (px lógicos): o mínimo de peças que encolhem antes de quebrar linha ─────────
+[layout]
+label-min      = 160   # rótulo de uma linha de configuração; abaixo disso o controle desce para baixo dele
+header-min     = 280   # título e subtítulo de uma tela ao lado das ações; abaixo disso as ações descem
+tab-min        = 128   # aba do topo: ícone + ~6 letras + X; sem espaço, as outras vão para o menu "»"
+tab-max        = 200
+menu-margin    = 8     # distância mínima de um menu suspenso à borda da janela
+toast-max      = 420   # largura máxima de um aviso
 
 # ── Som de interface (sintetizado pelo motor de áudio do próprio app, sem arquivos) ─────────────
 [sound]

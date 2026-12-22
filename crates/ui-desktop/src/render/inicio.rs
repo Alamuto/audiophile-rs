@@ -172,8 +172,9 @@ impl Casca {
             .flex()
             .items_end()
             .justify_between()
+            .flex_wrap()
             .gap(px(16.0))
-            .child(Self::cabecalho(
+            .child(Self::cabecalho_flex(
                 saudacao,
                 if editando {
                     tr!("Mude a ordem com as setas, esconda o que não quer ver e adicione da sua biblioteca.")
@@ -688,6 +689,8 @@ impl Casca {
                             .flex_1()
                             .min_w_0()
                             .flex()
+                            // sem espaço, o subtítulo desce para a linha de baixo (e quebra), nunca passa da borda
+                            .flex_wrap()
                             .items_baseline()
                             .gap(px(10.0))
                             .child(
@@ -696,10 +699,19 @@ impl Casca {
                                     .child(titulo.to_owned()),
                             )
                             .when_some(sub, |d, s| {
-                                d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(s.to_owned()))
+                                d.child(
+                                    tipo(div(), t().tipo.caption)
+                                        .min_w_0()
+                                        .text_color(v.tenue())
+                                        .child(s.to_owned()),
+                                )
                             })
                             .when(oculta, |d| {
-                                d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child("escondida"))
+                                d.child(
+                                    tipo(div(), t().tipo.caption)
+                                        .text_color(v.tenue())
+                                        .child(tr!("escondida")),
+                                )
                             }),
                     )
                     .child(acoes),
@@ -713,13 +725,20 @@ impl Casca {
             .flex_col()
             .gap(px(14.0))
             .child(
+                // sem espaço, o subtítulo desce para a linha de baixo (e quebra), nunca passa da borda
                 div()
                     .flex()
+                    .flex_wrap()
                     .items_baseline()
                     .gap(px(10.0))
                     .child(tipo(div(), t().tipo.title2).child(titulo.to_owned()))
                     .when_some(sub, |d, s| {
-                        d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(s.to_owned()))
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .min_w_0()
+                                .text_color(v.tenue())
+                                .child(s.to_owned()),
+                        )
                     }),
             )
             .child(conteudo)
@@ -967,15 +986,19 @@ impl Casca {
         let horas = c.duracao_ms as f64 / 3_600_000.0;
         let gb = c.bytes as f64 / 1e9;
         let itens = [
-            ("list-music", formatar_num(c.faixas), "faixas"),
+            ("list-music", formatar_num(c.faixas), tr!("faixas")),
             ("disc-3", formatar_num(c.albuns), tr!("álbuns")),
-            ("mic-vocal", formatar_num(c.artistas), "artistas"),
+            ("mic-vocal", formatar_num(c.artistas), tr!("artistas")),
             (
                 "audio-waveform",
                 formatar_num(horas.round() as u64),
                 tr!("horas de música"),
             ),
-            ("library", format!("{gb:.0} GB").replace('.', ","), tr!("no disco")),
+            (
+                "library",
+                format!("{gb:.0} GB").replace('.', i18n::virgula()),
+                tr!("no disco"),
+            ),
         ];
         let mut linha = div().flex().flex_wrap().gap(px(10.0));
         for (icone_n, valor, rotulo) in itens {
@@ -1008,7 +1031,7 @@ impl Casca {
             .when(c.faixas == 0 && self.varredura.is_none(), |d| {
                 d.child(
                     tipo(div(), t().tipo.callout).text_color(v.fraco()).child(tr!(
-                        "Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela."
+                        "Ainda não há música aqui. Baixe por um plugin ou pelo Soulseek, ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela."
                     )),
                 )
             })

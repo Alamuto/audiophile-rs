@@ -123,7 +123,18 @@ impl Casca {
         let m = window.mouse_position();
         let tam = window.viewport_size();
         let x = (f32::from(m.x) - largura + 20.0).clamp(8.0, (f32::from(tam.width) - largura - 8.0).max(8.0));
-        (x, f32::from(m.y) - 14.0)
+        // o cursor pode estar fora da janela (atalho de teclado, mouse em outra tela): o menu se ancora
+        // então no alto da barra, de onde ele abre para cima
+        let topo_barra = f32::from(tam.height) - crate::render::ALTURA_BARRA;
+        let y = f32::from(m.y) - 14.0;
+        (
+            x,
+            if y < 0.0 || y > f32::from(tam.height) {
+                topo_barra
+            } else {
+                y
+            },
+        )
     }
 
     /// R7.10: o menu ⋯ da faixa atual, na ordem do dicionário (seção 4), a mesma da folha de ações do
@@ -167,11 +178,8 @@ impl Casca {
                 Acao::Pagina(AcaoPagina::Salvar(vec![fi])),
             ));
         }
-        itens.push(ItemSuspenso::novo(
-            "list-start",
-            tr!("Tocar a seguir"),
-            Acao::TocarEmSeguida(vec![a.id]),
-        ));
+        itens
+            .push(ItemSuspenso::novo("list-start", tr!("Tocar a seguir"), Acao::TocarEmSeguida(vec![a.id])).separado());
         itens.push(ItemSuspenso::novo(
             "list-end",
             tr!("Adicionar à fila"),
@@ -179,7 +187,7 @@ impl Casca {
         ));
         itens.push(ItemSuspenso::novo(
             "smartphone",
-            tr!("Mandar para o celular"),
+            tr!("Baixar no celular"),
             Acao::Pagina(AcaoPagina::ParaCelular(vec![caminho.clone()])),
         ));
         itens.push(ItemSuspenso::novo(
@@ -199,21 +207,20 @@ impl Casca {
             ));
         }
         itens.push(ItemSuspenso::novo("timer", self.rotulo_dormir(), Acao::MenuDormir));
-        itens.push(ItemSuspenso::novo(
-            if oculta { "eye" } else { "eye-off" },
-            if oculta {
-                tr!("Mostrar a faixa de novo")
-            } else {
-                tr!("Ocultar faixa")
-            },
-            Acao::Pagina(AcaoPagina::Ocultar(caminho.clone())),
-        ));
+        itens.push(
+            ItemSuspenso::novo(
+                if oculta { "eye" } else { "eye-off" },
+                if oculta {
+                    tr!("Mostrar a faixa de novo")
+                } else {
+                    tr!("Ocultar faixa")
+                },
+                Acao::Pagina(AcaoPagina::Ocultar(caminho.clone())),
+            )
+            .separado(),
+        );
         itens.push(ItemSuspenso::novo("share-2", tr!("Compartilhar"), Acao::Copiar(texto)));
-        itens.push(ItemSuspenso::novo(
-            "disc-3",
-            tr!("Ir para o álbum"),
-            Acao::AbrirAlbumDaFaixa(a.id),
-        ));
+        itens.push(ItemSuspenso::novo("disc-3", tr!("Ir para o álbum"), Acao::AbrirAlbumDaFaixa(a.id)).separado());
         itens.push(ItemSuspenso::novo(
             "user-round",
             tr!("Ir para o artista"),
@@ -226,11 +233,7 @@ impl Casca {
                 Acao::Pagina(AcaoPagina::AbrirFaixa(fi)),
             ));
         }
-        itens.push(ItemSuspenso::novo(
-            "picture-in-picture-2",
-            tr!("Miniplayer"),
-            Acao::AlternarMini,
-        ));
+        itens.push(ItemSuspenso::novo("picture-in-picture-2", tr!("Miniplayer"), Acao::AlternarMini).separado());
         itens.push(ItemSuspenso::novo(
             "folder-open",
             tr!("Mostrar na pasta"),

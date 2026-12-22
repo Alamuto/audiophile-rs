@@ -167,6 +167,49 @@ pub fn atual() -> &'static str {
     ESTADO.read().unwrap_or_else(|p| p.into_inner()).codigo
 }
 
+/// Os idiomas que escrevem números como o inglês: 1,234.5
+fn numeros_ingleses(codigo: &str) -> bool {
+    let base = codigo.split(['-', '_']).next().unwrap_or(codigo);
+    matches!(base, "en" | "ja" | "ko" | "zh" | "he" | "ar" | "fa" | "ku")
+}
+
+/// Os que separam os milhares com espaço (fino, que não quebra): 1 234,5
+fn milhar_com_espaco(codigo: &str) -> bool {
+    let base = codigo.split(['-', '_']).next().unwrap_or(codigo);
+    matches!(base, "fr" | "cs" | "pl" | "ru" | "sv" | "bg" | "uk")
+}
+
+/// A vírgula decimal do idioma atual ("," no português, "." no inglês).
+pub fn virgula() -> &'static str {
+    if numeros_ingleses(atual()) { "." } else { "," }
+}
+
+/// O separador de milhar do idioma atual ("." no português, "," no inglês, espaço fino no francês).
+pub fn separador_milhar() -> &'static str {
+    let c = atual();
+    if numeros_ingleses(c) {
+        ","
+    } else if milhar_com_espaco(c) {
+        "\u{202F}"
+    } else {
+        "."
+    }
+}
+
+/// Um inteiro com o separador de milhar do idioma (4827 → "4.827" / "4,827").
+pub fn milhar(n: u64) -> String {
+    let s = n.to_string();
+    let sep = separador_milhar();
+    let mut out = String::with_capacity(s.len() + s.len() / 3 * sep.len());
+    for (i, ch) in s.chars().enumerate() {
+        if i > 0 && (s.len() - i).is_multiple_of(3) {
+            out.push_str(sep);
+        }
+        out.push(ch);
+    }
+    out
+}
+
 static LONGO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Bancada de testes: o pseudo-idioma longo. Cada frase sai uns 40% maior, com letras acentuadas e entre
@@ -184,6 +227,11 @@ fn longo() -> bool {
 
 /// O texto no pseudo-idioma longo (veja [`pseudo_longo`]).
 pub fn alongar(s: &str) -> String {
+    // um texto já alongado (traduzido duas vezes, como faz o `tr` de um rótulo que já veio traduzido)
+    // fica como está: no idioma de verdade a segunda tradução também não muda nada
+    if s.starts_with('⟦') {
+        return s.to_owned();
+    }
     let mut o = String::with_capacity(s.len() * 2 + 8);
     o.push('⟦');
     let mut letras = 0usize;

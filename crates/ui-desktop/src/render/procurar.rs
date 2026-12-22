@@ -42,8 +42,9 @@ impl Casca {
             .flex_wrap()
             .items_center()
             .justify_between()
+            .flex_wrap()
             .gap(px(12.0))
-            .child(Self::cabecalho(tr!("Plugins"), explica(aba), v))
+            .child(Self::cabecalho_flex(tr!("Plugins"), explica(aba), v))
             .child(seg);
         let corpo = div()
             .w_full()

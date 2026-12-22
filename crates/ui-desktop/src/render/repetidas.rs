@@ -31,8 +31,9 @@ impl Casca {
             .flex_wrap()
             .items_end()
             .justify_between()
+            .flex_wrap()
             .gap(px(12.0))
-            .child(Self::cabecalho(
+            .child(Self::cabecalho_flex(
                 tr!("Repetidas"),
                 tr!("A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app."),
                 v,

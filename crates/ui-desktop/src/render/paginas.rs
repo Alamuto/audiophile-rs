@@ -673,7 +673,7 @@ impl Casca {
         let b4 = self.botao(
             "sel_celular",
             Some("smartphone"),
-            tr!("Mandar para o celular"),
+            tr!("Baixar no celular"),
             false,
             v,
             cx,
@@ -959,7 +959,7 @@ impl Casca {
                         .child(tr!("Sem letra")),
                 )
                 .child(tipo(div(), t().tipo.callout).text_color(v.tenue()).child(tr!(
-                    "Ponha um .lrc ao lado do arquivo, ou deixe o app baixar do LRCLIB quando a faixa tocar."
+                    "Ponha um .lrc ao lado do arquivo, deixe o app baixar do LRCLIB quando a faixa tocar, ou procure nos seus plugins."
                 )));
         };
         let linhas: Vec<String> = match letra {

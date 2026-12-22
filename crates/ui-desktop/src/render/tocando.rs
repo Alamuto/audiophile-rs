@@ -282,7 +282,7 @@ impl Casca {
                 String::new()
             };
             let khz = format!("{:.1}", a.taxa as f64 / 1000.0);
-            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', ",");
+            let khz = khz.strip_suffix(".0").unwrap_or(&khz).replace('.', i18n::virgula());
             trf!(
                 "{a0} · {bits}{khz} kHz",
                 a0 = a.formato.to_uppercase(),
@@ -526,7 +526,7 @@ impl Casca {
                 tr!("Sem letra para esta faixa"),
                 if self.motor.config().servicos.baixar_letras {
                     tr!(
-                        "O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada."
+                        "O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música."
                     )
                 } else {
                     tr!("Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.")
@@ -1578,7 +1578,7 @@ impl Casca {
             if !caminhos.is_empty() {
                 extras.push(item(
                     "smartphone",
-                    tr!("Mandar para o celular").into(),
+                    tr!("Baixar no celular").into(),
                     Acao::Pagina(AcaoPagina::ParaCelular(caminhos.clone())),
                 ));
             }

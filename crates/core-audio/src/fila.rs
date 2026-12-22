@@ -298,18 +298,43 @@ impl Fila {
     /// R7.8: tira da fila todos os itens do bloco `bloco` que ainda não tocaram (o que toca agora
     /// fica). Devolve quantos saíram.
     pub fn remover_bloco(&mut self, bloco: u32) -> usize {
+        self.remover_bloco_guardando(bloco).len()
+    }
+
+    /// Como `remover_bloco`, mas devolve o que saiu (a posição na ordem de tocar e o item, da
+    /// primeira para a última), para o "Desfazer" pôr de volta com `devolver`.
+    pub fn remover_bloco_guardando(&mut self, bloco: u32) -> Vec<(usize, Item)> {
         let atual = self.pos;
         let alvo: Vec<usize> = (0..self.ordem.len())
             .rev()
             .filter(|&p| Some(p) != atual && atual.is_none_or(|a| p > a) && self.itens[self.ordem[p]].bloco == bloco)
             .collect();
+        let mut fora = Vec::with_capacity(alvo.len());
         for &p in &alvo {
+            fora.push((p, self.itens[self.ordem[p]].clone()));
             self.remover(p);
         }
         if self.repetir_bloco == Some(bloco) {
             self.repetir_bloco = None;
         }
-        alvo.len()
+        fora.reverse();
+        fora
+    }
+
+    /// Põe de volta o que `remover_bloco_guardando` tirou, cada item na posição em que estava
+    /// (ou no fim, se a fila encurtou desde então).
+    pub fn devolver(&mut self, fora: Vec<(usize, Item)>) {
+        for (p, item) in fora {
+            let idx = self.itens.len();
+            self.itens.push(item);
+            let p = p.min(self.ordem.len());
+            self.ordem.insert(p, idx);
+            match self.pos {
+                Some(a) if a >= p => self.pos = Some(a + 1),
+                None => self.pos = Some(0),
+                _ => {}
+            }
+        }
     }
 
     /// R7.8: sorteia de novo a ordem dos itens do bloco que ainda vão tocar (as posições do bloco
@@ -341,6 +366,23 @@ mod testes {
 
     fn ids(f: &Fila) -> Vec<i64> {
         f.em_ordem().iter().map(|i| i.id).collect()
+    }
+
+    #[test]
+    fn devolver_poe_o_bloco_de_volta_no_mesmo_lugar() {
+        let mut f = Fila::default();
+        let mut v = itens(6);
+        for (i, it) in v.iter_mut().enumerate() {
+            it.bloco = if i % 2 == 1 { 7 } else { 0 };
+        }
+        f.definir(v, 0);
+        let antes = ids(&f);
+        let fora = f.remover_bloco_guardando(7);
+        assert_eq!(fora.len(), 3);
+        assert_eq!(ids(&f), [0, 2, 4]);
+        f.devolver(fora);
+        assert_eq!(ids(&f), antes);
+        assert_eq!(f.atual().unwrap().id, 0);
     }
 
     #[test]

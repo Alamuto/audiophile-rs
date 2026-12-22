@@ -61,7 +61,7 @@ fn qualidade_arq(nome: &str, attrs: &[(u32, u32)]) -> String {
         let khz = if (khz - khz.round()).abs() < 0.05 {
             format!("{}", khz.round() as u32)
         } else {
-            format!("{khz:.1}").replace('.', ",")
+            format!("{khz:.1}").replace('.', i18n::virgula())
         };
         format!("{ext} {bits}/{khz}")
     } else if kbps > 0 {
@@ -109,7 +109,14 @@ impl Casca {
         let cfg = self.motor.config().soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();
         let demo = matches!(&self.slsk.estado, engine::soulseek::Estado::Conectado { usuario, .. } if usuario == "ouvinte_exemplo");
-        let topo = self.topo_slsk(tr!("Soulseek"), None, p, v, cx);
+        let topo = self.topo_slsk(
+            tr!("Soulseek"),
+            None,
+            tr!("A rede de troca de música, dentro do player."),
+            p,
+            v,
+            cx,
+        );
         if sem_conta && !demo {
             return div()
                 .size_full()
@@ -150,6 +157,7 @@ impl Casca {
         &mut self,
         titulo: &str,
         sub_conectado: Option<String>,
+        sub_desconectado: &str,
         p: f32,
         v: &V,
         cx: &mut Context<Self>,
@@ -182,7 +190,7 @@ impl Casca {
                 comp
             }
         } else {
-            tr!("A rede de troca de música, dentro do player.").to_owned()
+            sub_desconectado.to_owned()
         };
         // ponto de estado: pulsa enquanto conecta
         let pulso = if tom == Tom::Andando { pulso_lento() } else { 1.0 };
@@ -233,8 +241,11 @@ impl Casca {
             .items_center()
             .gap(px(10.0))
             .max_w(px(420.0))
+            .min_w_0()
+            .flex_shrink(1.0)
             .child(ponto)
-            .child(div().truncate().text_color(v.texto()).child(texto))
+            // sem espaço, o texto encolhe com "…" (o ponto de estado e o ícone ficam)
+            .child(div().min_w_0().truncate().text_color(v.texto()).child(texto))
             .when(conectado_ja, |d| {
                 d.cursor_pointer()
                     .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.06 * h_pil)))
@@ -286,9 +297,10 @@ impl Casca {
                 .flex()
                 .items_end()
                 .justify_between()
+                .flex_wrap()
                 .gap(px(16.0))
                 .pb(px(18.0))
-                .child(Self::cabecalho(titulo, &sub, v))
+                .child(Self::cabecalho_flex(titulo, &sub, v))
                 .child(div().flex().items_center().gap(px(10.0)).child(pilula).child(botao)),
             0,
             p,
@@ -377,7 +389,7 @@ impl Casca {
                 .child(item(
                     "hard-drive",
                     tr!("Compartilhar é o combinado"),
-                    tr!("Quem compartilha recebe mais. As pastas ficam nas configurações do Soulseek."),
+                    tr!("Quem compartilha recebe mais. A pasta da coleção já é compartilhada, só com as músicas e o que acompanha os discos."),
                     v,
                 ))
                 .child(item(
@@ -671,7 +683,15 @@ impl Casca {
             .flex()
             .items_center()
             .gap(px(10.0))
-            .child(div().flex_1().min_w_0().child(campo));
+            // a sintaxe fica na dica (no campo ela cortava o texto em idiomas longos)
+            .child(
+                div()
+                    .id("slsk_campo_sintaxe")
+                    .flex_1()
+                    .min_w_0()
+                    .child(campo)
+                    .tooltip(|w, cx| Tooltip::new(tr!("-palavra tira, *parte casa o fim")).build(w, cx)),
+            );
         if self.slsk.modo_busca == ModoBusca::Usuario {
             barra = barra.child(
                 div()
@@ -836,8 +856,8 @@ impl Casca {
             )
             .child(guardar);
         let explica = match intervalo {
-            0 => tr!("Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.").to_owned(),
-            m => trf!("Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.", m = m),
+            0 => tr!("Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.").to_owned(),
+            m => trf!("Cada item é buscado sozinho, um a cada {m} min, em rodízio. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.", m = m),
         };
         let mut corpo = div()
             .flex_1()
@@ -1124,7 +1144,7 @@ impl Casca {
         let f2 = self.ficha_slsk(
             "slsk_f_vaga",
             "users",
-            tr!("Vaga livre"),
+            tr!("Sem fila"),
             rapidos.vaga_livre,
             v,
             cx,
@@ -1163,13 +1183,17 @@ impl Casca {
             cx,
             s(AcaoSlsk::VerFiltros),
         );
+        // sem espaço, as fichas de filtro quebram linha em vez de passar da borda
         let barra = div()
             .flex()
+            .flex_wrap()
             .items_center()
             .gap(px(8.0))
             .child(
                 div()
                     .w(px(240.0))
+                    .flex_shrink(1.0)
+                    .min_w(px(t().medida("label-min")))
                     .child(Self::campo_slsk(&self.slsk.filtro, "list-filter", v)),
             )
             .child(f_q)
@@ -1593,7 +1617,7 @@ impl Casca {
             }
             LinhaRes::Arquivo(ri) => {
                 let r: &Resultado = &b.resultados[*ri];
-                let qual = r.qualidade().replace('.', ",");
+                let qual = r.qualidade().replace('.', i18n::virgula());
                 let perda = !sem_perda(r);
                 let hi = r.bits > 16 || r.taxa > 48_000;
                 let nome = r.nome().to_owned();

@@ -388,10 +388,6 @@ t-12e7e3b2 = ألبوم الأغنية
 # tr: أسود خالص (OLED)
 t-08b70902 = أسود خالص (OLED)
 
-# pt: Repetir
-# tr: تكرار
-t-2f63872e = تكرار
-
 # pt: Rápidas (miniaturas)
 # tr: سريعة (صور مصغّرة)
 t-e5d457e6 = سريعة (صور مصغّرة)
@@ -556,10 +552,6 @@ t-dba5aa4b = تبقى الأغاني في المكتبة؛ وتُحذف قائم
 # tr: تنزيل المقاطع الناقصة (Soulseek)
 t-6d9ac1ec = تنزيل المقاطع الناقصة (Soulseek)
 
-# pt: Baixar no celular
-# tr: تنزيل على الهاتف
-t-5b02bc87 = تنزيل على الهاتف
-
 # pt: Completar a discografia de {art}
 # tr: استكمال أعمال {art} الكاملة
 t-a0787559 = استكمال أعمال { $art } الكاملة
@@ -708,6 +700,10 @@ t-43d7eed4 = في انتظار الكمبيوتر…
 # tr: إزالة من المفضلة
 t-780974fa = إزالة من المفضلة
 
+# pt: Você
+# tr: أنت
+t-24fc469e = أنت
+
 # pt: Atualizações
 # tr: التحديثات
 t-1a47f822 = التحديثات
@@ -771,10 +767,6 @@ t-75dd0d96 = تنظيم
 # pt: Procurar música nova
 # tr: البحث عن موسيقى جديدة
 t-7073b0ab = البحث عن موسيقى جديدة
-
-# pt: Recentes
-# tr: الأحدث
-t-84b09776 = الأحدث
 
 # pt: Tocando da biblioteca
 # tr: التشغيل من المكتبة
@@ -1255,6 +1247,10 @@ t-1b59a9fd = ألبوم{ $ano }
 # pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
 # tr:  وتذهب إلى الحاسوب عند المزامنة؛ وما شُغّل على الحاسوب يُحسب هنا أيضًا.
 t-816e1874 = {""} وتذهب إلى الحاسوب عند المزامنة؛ وما شُغّل على الحاسوب يُحسب هنا أيضًا.
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
+t-bd5cb77e = تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
 
 # pt: Anos {d}
 # tr: عقد {d}
@@ -2291,6 +2287,10 @@ t-38bfb2c3 = فتح الكمبيوتر
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
 # tr: تُحفظ أكثر 200 أغنية استماعًا و“المفضلة” على الهاتف وتعمل حتى بدون إنترنت. يمكنك تغيير العدد، وإضافة فنانين وألبومات وقوائم تشغيل، ووضع حد للمساحة.
 t-c7579176 = تُحفظ أكثر 200 أغنية استماعًا و“المفضلة” على الهاتف وتعمل حتى بدون إنترنت. يمكنك تغيير العدد، وإضافة فنانين وألبومات وقوائم تشغيل، ووضع حد للمساحة.
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
+# tr: تُحفظ أكثر 200 أغنية استماعًا و“المفضلة” على الهاتف بجودة جيدة، وتعمل حتى في الطائرة. “تنزيل على الهاتف”، في قائمة ألبوم أو أغنية، يحفظ المزيد.
+t-b24c635f = تُحفظ أكثر 200 أغنية استماعًا و“المفضلة” على الهاتف بجودة جيدة، وتعمل حتى في الطائرة. “تنزيل على الهاتف”، في قائمة ألبوم أو أغنية، يحفظ المزيد.
 
 # pt: Chamando o PC…
 # tr: جارٍ الاتصال بالكمبيوتر…
@@ -3768,9 +3768,21 @@ t-a644312c = سيسجّل الدخول تلقائيًا عند الفتح
 # tr: لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
 t-dcf833a7 = لم يُعدّ حساب؛ سجّل الدخول من Soulseek › الحساب
 
+# pt: Lista de bloqueio com erro
+# tr: قائمة الحظر بها خطأ
+t-a278c1b0 = قائمة الحظر بها خطأ
+
+# pt: bloqueado em bloqueio.toml
+# tr: محظور في bloqueio.toml
+t-88a1e233 = محظور في bloqueio.toml
+
 # pt: escolha a pasta da coleção primeiro
 # tr: اختر مجلد المجموعة أولًا
 t-e8148594 = اختر مجلد المجموعة أولًا
+
+# pt: nenhum plugin ligado atende este site
+# tr: لا توجد إضافة مفعّلة تتعامل مع هذا الموقع
+t-eb592766 = لا توجد إضافة مفعّلة تتعامل مع هذا الموقع
 
 # pt: nenhum plugin tem esta música
 # tr: لا توجد هذه الموسيقى في أي إضافة
@@ -3820,6 +3832,42 @@ t-340669cb = إصدار حزمة لا يعرفه Audiophile
 # tr: لا يوجد إصدار من {plugin} لهذا الحاسوب
 t-609f4f27 = لا يوجد إصدار من { $plugin } لهذا الحاسوب
 
+# pt: a ficha veio no pacote; edite-a você mesmo
+# tr: الوصف جاء مع الحزمة؛ عدّله بنفسك
+t-fdd01e39 = الوصف جاء مع الحزمة؛ عدّله بنفسك
+
+# pt: isto não é um pacote de navegador
+# tr: هذه ليست حزمة متصفح
+t-71b10fdf = هذه ليست حزمة متصفح
+
+# pt: isto não é um pacote de navegador: não tem browser.json nem um programa para abrir
+# tr: هذه ليست حزمة متصفح: لا تحتوي على browser.json ولا على برنامج لفتحه
+t-1bb07703 = هذه ليست حزمة متصفح: لا تحتوي على browser.json ولا على برنامج لفتحه
+
+# pt: o navegador dos plugins estava ocupado com outro pedido
+# tr: متصفح الإضافات مشغول بطلب آخر
+t-dd88809d = متصفح الإضافات مشغول بطلب آخر
+
+# pt: o programa do navegador não confere com a ficha (SHA-256)
+# tr: برنامج المتصفح لا يطابق الوصف (SHA-256)
+t-01c21b32 = برنامج المتصفح لا يطابق الوصف (SHA-256)
+
+# pt: o programa do navegador não está no pacote
+# tr: برنامج المتصفح غير موجود في الحزمة
+t-65d2b767 = برنامج المتصفح غير موجود في الحزمة
+
+# pt: um plugin está usando o navegador agora; tente quando ele terminar
+# tr: إحدى الإضافات تستخدم المتصفح الآن؛ حاول مرة أخرى عند انتهائها
+t-0d3f6c43 = إحدى الإضافات تستخدم المتصفح الآن؛ حاول مرة أخرى عند انتهائها
+
+# pt: Navegador
+# tr: المتصفح
+t-f9f2cc02 = المتصفح
+
+# pt: desconhecida
+# tr: غير معروف
+t-bcb5cbed = غير معروف
+
 # pt: nenhum plugin cuida desse link
 # tr: لا توجد إضافة تتعامل مع هذا الرابط
 t-883044d9 = لا توجد إضافة تتعامل مع هذا الرابط
@@ -3827,6 +3875,22 @@ t-883044d9 = لا توجد إضافة تتعامل مع هذا الرابط
 # pt: o plugin demorou demais
 # tr: استغرقت الإضافة وقتًا طويلًا
 t-33c26c0f = استغرقت الإضافة وقتًا طويلًا
+
+# pt: o plugin parou com um erro e não disse qual ({e})
+# tr: توقفت الإضافة بخطأ ولم تذكر أيّ خطأ ({e})
+t-5511750c = توقفت الإضافة بخطأ ولم تذكر أيّ خطأ ({ $e })
+
+# pt: {plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins
+# tr: يحتاج {plugin} إلى متصفح الإضافات. اختر ملفه من الإعدادات › الإضافات
+t-4d16bc2a = يحتاج { $plugin } إلى متصفح الإضافات. اختر ملفه من الإعدادات › الإضافات
+
+# pt: {plugin} precisa do programa {programa}, que não está instalado
+# tr: يحتاج {plugin} إلى البرنامج {programa}، وهو غير مثبّت
+t-7bf1a8e9 = يحتاج { $plugin } إلى البرنامج { $programa }، وهو غير مثبّت
+
+# pt: o serviço não respondeu o esperado
+# tr: لم يرد الخدمة بالشكل المتوقع
+t-9498fdd6 = لم يرد الخدمة بالشكل المتوقع
 
 # pt: a página tem {a0} músicas: use o link de um disco só
 # tr: عدد الأغاني في الصفحة {a0}: استخدم رابط ألبوم واحد
@@ -3839,6 +3903,10 @@ t-f50fc880 = الموقع لا يوفّر الملف للتنزيل
 # pt: o site respondeu {a0}
 # tr: ردّ الموقع بـ {a0}
 t-90213e25 = ردّ الموقع بـ { $a0 }
+
+# pt: o plugin prometia {p} bits e trouxe {v}
+# tr: وعدت الإضافة بـ {p} بت لكنها أحضرت {v}
+t-97ac61a8 = وعدت الإضافة بـ { $p } بت لكنها أحضرت { $v }
 
 # pt: o plugin terminou sem trazer nenhum arquivo
 # tr: انتهت الإضافة دون جلب أي ملف
@@ -4144,13 +4212,13 @@ t-b4eb7757 = Arctic Monkeys
 # tr: Björk
 t-e23e0d0b = Björk
 
-# pt: Canal desligado: os aparelhos não falam mais com o PC
-# tr: القناة متوقفة: لم تعد الأجهزة تتواصل مع الكمبيوتر
-t-0dcfce74 = القناة متوقفة: لم تعد الأجهزة تتواصل مع الكمبيوتر
+# pt: Conexão com o celular ligada: leia o QR no app do celular
+# tr: الاتصال بالهاتف مفعّل: امسح رمز QR في تطبيق الهاتف
+t-c2744de9 = الاتصال بالهاتف مفعّل: امسح رمز QR في تطبيق الهاتف
 
-# pt: Canal dos aparelhos ligado: leia o QR no celular
-# tr: قناة الأجهزة تعمل: امسح رمز QR على هاتفك
-t-bc00912f = قناة الأجهزة تعمل: امسح رمز QR على هاتفك
+# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
+# tr: الاتصال متوقف: لا يستطيع الهاتف التشغيل من الكمبيوتر أو طلب أي شيء منه حتى تعيد تشغيله
+t-0bfeb5ab = الاتصال متوقف: لا يستطيع الهاتف التشغيل من الكمبيوتر أو طلب أي شيء منه حتى تعيد تشغيله
 
 # pt: Código novo: o QR anterior parou de valer
 # tr: رمز جديد: لم يعد رمز QR السابق صالحًا
@@ -4216,9 +4284,9 @@ t-7ef2c446 = Radiohead
 # tr: Titãs
 t-784caf2d = Titãs
 
-# pt: Tudo dos prontos
-# tr: كل الجاهزة
-t-6ed54dd6 = كل الجاهزة
+# pt: Tudo o que a Esteira preparou
+# tr: كل ما جهّزه خط المعالجة
+t-c8f3c1a9 = كل ما جهّزه خط المعالجة
 
 # pt: artista
 # tr: فنان
@@ -4296,9 +4364,9 @@ t-e50ea0c1 = ألبوم
 # tr: ألبومات
 t-580055a1 = ألبومات
 
-# pt: A coleção está vazia. Adicione uma pasta em Configurações.
-# tr: المجموعة فارغة. أضف مجلدًا من الإعدادات.
-t-90d6347f = المجموعة فارغة. أضف مجلدًا من الإعدادات.
+# pt: A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção.
+# tr: المجموعة فارغة. نزّل بعض الموسيقى أو اختر مجلد المجموعة من الإعدادات › المجموعة.
+t-22ee8b29 = المجموعة فارغة. نزّل بعض الموسيقى أو اختر مجلد المجموعة من الإعدادات › المجموعة.
 
 # pt: Aparelhos
 # tr: الأجهزة
@@ -4311,6 +4379,10 @@ t-76aa042f = المظهر
 # pt: Artistas
 # tr: الفنانون
 t-c1be1e9a = الفنانون
+
+# pt: Atalhos do teclado
+# tr: اختصارات لوحة المفاتيح
+t-3ec93328 = اختصارات لوحة المفاتيح
 
 # pt: Buscar
 # tr: بحث
@@ -4355,6 +4427,10 @@ t-34886ab3 = لون الغلاف في التطبيق
 # pt: Ctrl ,
 # tr: Ctrl ,
 t-01abd100 = Ctrl ,
+
+# pt: Ctrl /
+# tr: Ctrl /
+t-04abd5b9 = Ctrl /
 
 # pt: Ctrl 0
 # tr: Ctrl 0
@@ -4576,9 +4652,21 @@ t-40c4b200 = مجلد قوائم تشغيل جديد
 # tr: قائمة تشغيل جديدة
 t-338a3033 = قائمة تشغيل جديدة
 
+# pt: Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?
+# tr: تعذّر العثور على ملف “{nome}”. هل نُقل أو حُذف؟
+t-e00eed69 = تعذّر العثور على ملف “{ $nome }”. هل نُقل أو حُذف؟
+
 # pt: Não consegui montar a coleção: {e}
 # tr: تعذّر بناء المجموعة: {e}
 t-fcefcf96 = تعذّر بناء المجموعة: { $e }
+
+# pt: Não deu para tocar esta música.
+# tr: تعذّر تشغيل هذه الأغنية.
+t-5ee9411c = تعذّر تشغيل هذه الأغنية.
+
+# pt: Não deu para tocar “{nome}”. O arquivo pode estar danificado.
+# tr: تعذّر تشغيل “{nome}”. قد يكون الملف تالفًا.
+t-bbd8367c = تعذّر تشغيل “{ $nome }”. قد يكون الملف تالفًا.
 
 # pt: O que você quer ouvir?
 # tr: ماذا تريد أن تسمع؟
@@ -4612,13 +4700,13 @@ t-6220a706 = أُضيفت إلى قائمة الانتظار
 # tr: أسود
 t-da699cdb = أسود
 
-# pt: Procurar uma configuração
-# tr: البحث عن إعداد
-t-9c80a869 = البحث عن إعداد
-
 # pt: Próxima faixa
 # tr: الأغنية التالية
 t-48ec29c7 = الأغنية التالية
+
+# pt: Recentes
+# tr: الأحدث
+t-84b09776 = الأحدث
 
 # pt: Reduzir movimento
 # tr: تقليل الحركة
@@ -4720,9 +4808,17 @@ t-f34f409d = الآن: أغنية واحدة
 # tr: قيد الاستخدام
 t-c9f42892 = قيد الاستخدام
 
+# pt: faixa
+# tr: أغنية
+t-d14c07b0 = أغنية
+
 # pt: faixa toca
 # tr: أغنية تُشغَّل
 t-bc818afd = أغنية تُشغَّل
+
+# pt: faixas
+# tr: أغانٍ
+t-3db037f9 = أغانٍ
 
 # pt: faixas tocam
 # tr: أغانٍ تُشغَّل
@@ -4768,6 +4864,10 @@ t-26175fea = { $n } { $a0 } في نهاية قائمة الانتظار
 # tr: الألبومات
 t-e5ac3781 = الألبومات
 
+# pt: “{nome}” fora da fila
+# tr: تمت إزالة “{nome}” من قائمة الانتظار
+t-e3f73788 = تمت إزالة “{ $nome }” من قائمة الانتظار
+
 # pt: Adicionar à fila
 # tr: إضافة إلى قائمة الانتظار
 t-aab47f86 = إضافة إلى قائمة الانتظار
@@ -4779,6 +4879,10 @@ t-4a204bfa = إضافة إلى قائمة تشغيل
 # pt: Amar
 # tr: إضافة إلى المفضلة
 t-c6a923ac = إضافة إلى المفضلة
+
+# pt: Baixar no celular
+# tr: تنزيل على الهاتف
+t-5b02bc87 = تنزيل على الهاتف
 
 # pt: Certo, menos disso nesta rádio
 # tr: حسنًا، أقل من هذا في هذا الراديو
@@ -4807,10 +4911,6 @@ t-4e35cdc3 = الانتقال إلى الفنان
 # pt: Ir para o álbum
 # tr: الانتقال إلى الألبوم
 t-3c3e3b3b = الانتقال إلى الألبوم
-
-# pt: Mandar para o celular
-# tr: إرسال إلى الهاتف
-t-f33f360b = إرسال إلى الهاتف
 
 # pt: Miniplayer
 # tr: المشغّل المصغّر
@@ -5076,10 +5176,6 @@ t-cba84f3b = أزرق
 # tr: أسفل
 t-bb9b5cbe = أسفل
 
-# pt: Canal, pareamento, nome do PC e o que não vai
-# tr: القناة والإقران واسم الكمبيوتر وما لا تتم مزامنته
-t-1728c903 = القناة والإقران واسم الكمبيوتر وما لا تتم مزامنته
-
 # pt: Ciano
 # tr: سماوي
 t-76eb05bf = سماوي
@@ -5107,6 +5203,10 @@ t-59db8794 = تم تحديث المجموعة: { $n } جديدة، { $m } معد
 # pt: Coleção em dia: nada mudou nas pastas.
 # tr: المجموعة محدّثة: لم يتغير شيء في المجلدات.
 t-0bce394d = المجموعة محدّثة: لم يتغير شيء في المجلدات.
+
+# pt: Conexão, pareamento, nome do PC e o que não vai
+# tr: الاتصال والاقتران واسم الحاسوب وما لا يُرسل
+t-45fe5ef8 = الاتصال والاقتران واسم الحاسوب وما لا يُرسل
 
 # pt: Conta, rede, pastas, transferências, conversas e avisos
 # tr: الحساب والشبكة والمجلدات وعمليات النقل والمحادثات والتنبيهات
@@ -5280,9 +5380,9 @@ t-3d1f28ba = لم يشغّل Windows ‏IPv6
 # tr: يجب أن يبدأ العنوان بـ https://
 t-482c0ec8 = يجب أن يبدأ العنوان بـ https://
 
-# pt: O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)
-# tr: اسم المجلد في الجاهزة (Podcasts) أو المسار (Rock/Antigos)
-t-05575906 = اسم المجلد في الجاهزة (Podcasts) أو المسار (Rock/Antigos)
+# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
+# tr: اسم المجلد ضمن للهاتف (Podcasts) أو المسار (Rock/Oldies)
+t-0b400676 = اسم المجلد ضمن للهاتف (Podcasts) أو المسار (Rock/Oldies)
 
 # pt: O nome inteiro, como aparece: Simon & Garfunkel
 # tr: الاسم كاملًا كما يظهر: Simon & Garfunkel
@@ -5644,6 +5744,18 @@ t-bfc9e9f5 = لم يعمل خط المعالجة: { $e }
 # tr: قيد التنفيذ
 t-90c43e00 = قيد التنفيذ
 
+# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
+# tr: يعود كل طلب إلى البداية: أولًا موقع الرابط والإضافات لديك، ثم Soulseek. مع كثرة الطلبات، قد يستغرق ذلك ساعات.
+t-d64e07ff = يعود كل طلب إلى البداية: أولًا موقع الرابط والإضافات لديك، ثم Soulseek. مع كثرة الطلبات، قد يستغرق ذلك ساعات.
+
+# pt: Cancelar todos
+# tr: إلغاء الكل
+t-1d9e0395 = إلغاء الكل
+
+# pt: Cancelar {n} pedidos?
+# tr: إلغاء {n} طلبًا؟
+t-69bca98f = إلغاء { $n } طلبًا؟
+
 # pt: Coleção da esteira
 # tr: مجموعة خط المعالجة
 t-47d407bf = مجموعة خط المعالجة
@@ -5692,6 +5804,10 @@ t-36d7861b = جارٍ حفظ { $n } من مراجعات البيانات الو�
 # tr: شغّل خط المعالجة للبحث
 t-962a33cb = شغّل خط المعالجة للبحث
 
+# pt: Na coleção
+# tr: في المجموعة
+t-698e4f26 = في المجموعة
+
 # pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
 # tr: لم أجد audiophile.exe بجانب التطبيق لتشغيل الملف الشخصي
 t-64f5b4f2 = لم أجد audiophile.exe بجانب التطبيق لتشغيل الملف الشخصي
@@ -5704,6 +5820,10 @@ t-c467f777 = لم تُحفظ الإعدادات: { $e }
 # tr: لم يعمل الملف الشخصي «{nome}»: {e}
 t-0212dc0f = لم يعمل الملف الشخصي «{ $nome }»: { $e }
 
+# pt: Pasta Para o celular
+# tr: مجلد للهاتف
+t-2cd76465 = مجلد للهاتف
+
 # pt: Pasta da saída extra (ex.: o arquivo em MP3)
 # tr: مجلد المخرج الإضافي (مثلاً ملف MP3)
 t-9e2431ec = مجلد المخرج الإضافي (مثلاً ملف MP3)
@@ -5711,10 +5831,6 @@ t-9e2431ec = مجلد المخرج الإضافي (مثلاً ملف MP3)
 # pt: Pasta de recebidos
 # tr: مجلد الواردات
 t-541e1169 = مجلد الواردات
-
-# pt: Pasta dos prontos (vai ao celular)
-# tr: مجلد الجاهزة (يُرسل إلى الهاتف)
-t-4d840a66 = مجلد الجاهزة (يُرسل إلى الهاتف)
 
 # pt: Perfil “{nome}” concluído
 # tr: اكتمل الملف الشخصي «{nome}»
@@ -5732,6 +5848,10 @@ t-ae07f08a = انتهى الملف الشخصي «{ $nome }» بمشكلات (ا
 # tr: جارٍ البحث عن نسخة أفضل من {a0}: تابع من شاشة خط المعالجة
 t-b3a4e580 = جارٍ البحث عن نسخة أفضل من { $a0 }: تابع من شاشة خط المعالجة
 
+# pt: Procurar de novo {n} pedidos?
+# tr: إعادة البحث عن {n} طلبًا؟
+t-db29b31f = إعادة البحث عن { $n } طلبًا؟
+
 # pt: Procurar versão melhor
 # tr: البحث عن نسخة أفضل
 t-e4c99093 = البحث عن نسخة أفضل
@@ -5740,17 +5860,21 @@ t-e4c99093 = البحث عن نسخة أفضل
 # tr: البحث عن نسخة أفضل لكل شيء
 t-8b816a84 = البحث عن نسخة أفضل لكل شيء
 
-# pt: Prontos
-# tr: الجاهزة
-t-58f0d64c = الجاهزة
+# pt: Remoção confirmada: as cópias do celular vão para a lixeira
+# tr: تم تأكيد الإزالة: نسخ الهاتف ستنتقل إلى سلة المهملات
+t-a569ff40 = تم تأكيد الإزالة: نسخ الهاتف ستنتقل إلى سلة المهملات
 
-# pt: Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)
-# tr: تم تأكيد الإزالة: تغادر ملفات Opus مجلد الجاهزة (تذهب إلى سلة المهملات)
-t-0a5e2bfa = تم تأكيد الإزالة: تغادر ملفات Opus مجلد الجاهزة (تذهب إلى سلة المهملات)
+# pt: Rever todos
+# tr: مراجعة الكل
+t-8f48f994 = مراجعة الكل
 
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: أُهملت المراجعات: تبقى الملفات كما هي
 t-6750deae = أُهملت المراجعات: تبقى الملفات كما هي
+
+# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
+# tr: فقط الطلبات التي تنتظرك. قائمة الرغبات والحجر ومجموعتك تبقى كما هي.
+t-868c64c8 = فقط الطلبات التي تنتظرك. قائمة الرغبات والحجر ومجموعتك تبقى كما هي.
 
 # pt: Todos
 # tr: الكل
@@ -5856,6 +5980,10 @@ t-15dadee7 = بعد تسجيل الدخول مباشرة: البحث عن ألب
 # tr: التالي
 t-b2c11b9b = التالي
 
+# pt: De volta à fila
+# tr: عادت إلى قائمة الانتظار
+t-70a2d7f7 = عادت إلى قائمة الانتظار
+
 # pt: JÁ TOCOU
 # tr: سبق تشغيله
 t-332cbfb7 = سبق تشغيله
@@ -5916,21 +6044,21 @@ t-5d84ee08 = ردّت الشبكة على عمليات البحث الخاصة �
 # tr: ليس الآن
 t-800b43bc = ليس الآن
 
-# pt: Ainda não existe aqui
-# tr: غير متاح هنا بعد
-t-23937027 = غير متاح هنا بعد
-
 # pt: Amei, na sua biblioteca
 # tr: أعجبني، في مكتبتك
 t-5f646ea1 = أعجبني، في مكتبتك
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
-# tr: تُحفظ أكثر 200 أغنية استماعًا و“المفضلة” على الهاتف بجودة جيدة، وتعمل حتى في الطائرة. “تنزيل على الهاتف”، في قائمة ألبوم أو أغنية، يحفظ المزيد.
-t-b24c635f = تُحفظ أكثر 200 أغنية استماعًا و“المفضلة” على الهاتف بجودة جيدة، وتعمل حتى في الطائرة. “تنزيل على الهاتف”، في قائمة ألبوم أو أغنية، يحفظ المزيد.
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
+# tr: أكثر 200 مقطع استماعًا و“المحبوبة” محفوظة في الهاتف بجودة جيدة، وتعمل حتى في الطائرة. لحفظ المزيد، استخدم “تنزيل على الهاتف” من قائمة الألبوم أو المقطع.
+t-fb833f42 = أكثر 200 مقطع استماعًا و“المحبوبة” محفوظة في الهاتف بجودة جيدة، وتعمل حتى في الطائرة. لحفظ المزيد، استخدم “تنزيل على الهاتف” من قائمة الألبوم أو المقطع.
 
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: الأكثر استماعًا و“المفضلة” محفوظة بالفعل على الهاتف
 t-e14129e9 = الأكثر استماعًا و“المفضلة” محفوظة بالفعل على الهاتف
+
+# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
+# tr: جارٍ التنزيل. في Soulseek، قد ينتظر دوره في قائمة انتظار الشخص الآخر.
+t-3e0ebbfe = جارٍ التنزيل. في Soulseek، قد ينتظر دوره في قائمة انتظار الشخص الآخر.
 
 # pt: Baixar o app
 # tr: تنزيل التطبيق
@@ -5956,9 +6084,13 @@ t-0b7338bd = وصل! خط المعالجة ينتظر حوالي دقيقتين�
 # tr: وصل الملف. خط المعالجة يرتّبه الآن.
 t-b0c561df = وصل الملف. خط المعالجة يرتّبه الآن.
 
-# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
-# tr: انقر على "تشغيل القناة": سيظهر الرمز للهاتف بعد ذلك.
-t-9d90e798 = انقر على "تشغيل القناة": سيظهر الرمز للهاتف بعد ذلك.
+# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
+# tr: انقر على “تشغيل الاتصال”: يظهر رمز الهاتف بعد ذلك.
+t-1181ae33 = انقر على “تشغيل الاتصال”: يظهر رمز الهاتف بعد ذلك.
+
+# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
+# tr: مع إضافة تنزّل الموسيقى، ابحث في تبويب الإضافات من البحث أو الصق رابطًا. كل ما يصل يمر عبر خط المعالجة، كما هو الحال مع أي شيء آخر.
+t-87fbde9f = مع إضافة تنزّل الموسيقى، ابحث في تبويب الإضافات من البحث أو الصق رابطًا. كل ما يصل يمر عبر خط المعالجة، كما هو الحال مع أي شيء آخر.
 
 # pt: Como achar música nova
 # tr: كيف تجد موسيقى جديدة
@@ -5988,10 +6120,6 @@ t-f138c5cc = تحقّق من اتصالك بالإنترنت. التطبيق ي�
 # tr: إصلاح الحساب
 t-b1a913a0 = إصلاح الحساب
 
-# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
-# tr: بعد التنزيل يعمل وحده: يتأكد أن الملف كامل، ويكمل البيانات والغلاف، ويحفظه في المجلد الصحيح.
-t-fd4f35ca = بعد التنزيل يعمل وحده: يتأكد أن الملف كامل، ويكمل البيانات والغلاف، ويحفظه في المجلد الصحيح.
-
 # pt: Descobertas
 # tr: اكتشافات
 t-f63d7c1a = اكتشافات
@@ -6004,9 +6132,13 @@ t-50246bf9 = اكتشف، بما لديك فقط
 # tr: من Spotify إلى هنا: أين يوجد كل شيء
 t-eb651ff1 = من Spotify إلى هنا: أين يوجد كل شيء
 
-# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
-# tr: فضّل من لديه مكان شاغر: يبدأ فورًا. أما الآخرون فيدخلون في قائمة انتظار.
-t-302a7aa8 = فضّل من لديه مكان شاغر: يبدأ فورًا. أما الآخرون فيدخلون في قائمة انتظار.
+# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
+# tr: فضّل من ليس لديه قائمة انتظار: يبدأ فورًا. الآخرون يجعلونك تنتظر دورك.
+t-f629a926 = فضّل من ليس لديه قائمة انتظار: يبدأ فورًا. الآخرون يجعلونك تنتظر دورك.
+
+# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: تبحث عما تطلبه (موقع الرابط والإضافات وSoulseek)، وبعد التنزيل تعمل وحدها: تتحقق من اكتمال الملف، وتكمل البيانات والغلاف، وتحفظه في المجلد الصحيح.
+t-f9775371 = تبحث عما تطلبه (موقع الرابط والإضافات وSoulseek)، وبعد التنزيل تعمل وحدها: تتحقق من اكتمال الملف، وتكمل البيانات والغلاف، وتحفظه في المجلد الصحيح.
 
 # pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
 # tr: في “تشخيص الاتصال”، على الهاتف، يمكنك رؤية الطريق الذي تصل منه الموسيقى وكم بيانات استهلكت هذا الشهر.
@@ -6024,6 +6156,10 @@ t-cfd3613c = المعادل الصوتي
 # tr: اختر مجلد المجموعة، حتى لو كان فارغًا: تتم مشاركته تلقائيًا، ولا يرى الآخرون سوى الموسيقى وما يرافق الألبومات (الكلمات والأغلفة والكتيّب).
 t-e307120a = اختر مجلد المجموعة، حتى لو كان فارغًا: تتم مشاركته تلقائيًا، ولا يرى الآخرون سوى الموسيقى وما يرافق الألبومات (الكلمات والأغلفة والكتيّب).
 
+# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
+# tr: اختر من أين تبدأ. الإضافة ملف تثبّته من الإعدادات؛ أما Soulseek فيطلب اسم مستخدم وكلمة مرور فقط.
+t-48deb86a = اختر من أين تبدأ. الإضافة ملف تثبّته من الإعدادات؛ أما Soulseek فيطلب اسم مستخدم وكلمة مرور فقط.
+
 # pt: Escolher a pasta da coleção
 # tr: اختيار مجلد المجموعة
 t-77696d25 = اختيار مجلد المجموعة
@@ -6036,13 +6172,17 @@ t-796759a5 = اختر غيره
 # tr: اختر مجلدًا
 t-32d290e2 = اختر مجلدًا
 
-# pt: Estatísticas, no topo da janela
-# tr: الإحصاءات، في أعلى النافذة
-t-856e5638 = الإحصاءات، في أعلى النافذة
+# pt: Estatísticas: o ícone de barras no topo da janela
+# tr: الإحصاءات: أيقونة الأعمدة أعلى النافذة
+t-43a231b8 = الإحصاءات: أيقونة الأعمدة أعلى النافذة
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
 t-d830bd91 = يحفظ FLAC الصوت كاملًا ويأخذ مساحة أكبر. ملف MP3 بجودة 320 يبدو جيدًا جدًا ويُنزل أسرع.
+
+# pt: Instalar um plugin
+# tr: تثبيت إضافة
+t-8cb7d3d2 = تثبيت إضافة
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: موجود في مجموعتك بالفعل. استمع إليه: تُعلَّم الخطوة في منتصف الأغنية.
@@ -6100,6 +6240,10 @@ t-ddb02b96 = لم تجد؟ جرّب الفنان فقط، أو جزءًا من �
 # tr: ليس الآن
 t-5a4239ab = ليس الآن
 
+# pt: Não quero baixar músicas
+# tr: لا أريد تنزيل الموسيقى
+t-6576c4b0 = لا أريد تنزيل الموسيقى
+
 # pt: Não uso celular
 # tr: لا أستخدم الهاتف
 t-1ce798cb = لا أستخدم الهاتف
@@ -6148,13 +6292,17 @@ t-fba5769f = الهاتف خارج المنزل
 # tr: أنهى الهاتف مزامنة.
 t-5cb4ba1f = أنهى الهاتف مزامنة.
 
-# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
-# tr: اسم حسابك عام، ويرى الآخرون فقط المجلدات التي تشاركها.
-t-876219cb = اسم حسابك عام، ويرى الآخرون فقط المجلدات التي تشاركها.
+# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
+# tr: اسم حسابك عام. الآخرون يرون فقط الموسيقى التي تشاركها وما يرافق الألبومات (كلمات، أغلفة، كتيّب).
+t-c2d43e1b = اسم حسابك عام. الآخرون يرون فقط الموسيقى التي تشاركها وما يرافق الألبومات (كلمات، أغلفة، كتيّب).
 
 # pt: O que a Esteira faz
 # tr: ما الذي يفعله خط المعالجة
 t-ec81ed7a = ما الذي يفعله خط المعالجة
+
+# pt: O que são os plugins
+# tr: ما هي الإضافات
+t-5ef8dcf5 = ما هي الإضافات
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: ما أحضرته من Spotify موجود هنا بالفعل.
@@ -6200,6 +6348,10 @@ t-1c670dc6 = قوائم التشغيل، في الشريط الجانبي
 # tr: لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
 t-c2bc0e3d = لهذا يتغير البحث نفسه من يوم لآخر، وقد ينتظر التنزيل دوره أو يتوقف إذا أطفأ الشخص حاسوبه.
 
+# pt: Primeiro escolha de onde a música vem, no passo 2.
+# tr: اختر أولًا مصدر الموسيقى في الخطوة 2.
+t-42bba1ea = اختر أولًا مصدر الموسيقى في الخطوة 2.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
 t-1c8d741f = شغّل خط المعالجة أولًا: فهو يرتّب ما يصل ويضعه في مجموعتك.
@@ -6227,6 +6379,14 @@ t-9ff8fa1d = متابعة الفنانين
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
+
+# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
+# tr: هي برامج صغيرة تثبّتها في الإعدادات › الإضافات. كل واحدة تؤدي مهمة: تنزيل الموسيقى، أو جلب كلمات الأغاني، أو تصحيح المعلومات، أو إيجاد الروابط.
+t-0944958b = هي برامج صغيرة تثبّتها في الإعدادات › الإضافات. كل واحدة تؤدي مهمة: تنزيل الموسيقى، أو جلب كلمات الأغاني، أو تصحيح المعلومات، أو إيجاد الروابط.
+
+# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
+# tr: لمن يستخدم Soulseek فقط. إذا أردت استخدامه، فابدأ من الخطوة 2.
+t-caa796a4 = لمن يستخدم Soulseek فقط. إذا أردت استخدامه، فابدأ من الخطوة 2.
 
 # pt: Tentar agora
 # tr: حاول الآن
@@ -6288,6 +6448,10 @@ t-21418bb7 = عرض الأجهزة
 # tr: أنت تشارك {a0}.
 t-8be4fdc3 = أنت تشارك { $a0 }.
 
+# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: تجاهلت هذا الخيار. يشغّل التطبيق الموسيقى التي تضعها في مجلد المجموعة. إن غيّرت رأيك، فارجع إلى هنا.
+t-5359fd3f = تجاهلت هذا الخيار. يشغّل التطبيق الموسيقى التي تضعها في مجلد المجموعة. إن غيّرت رأيك، فارجع إلى هنا.
+
 # pt: Você deixou para depois. Quando quiser, é só voltar aqui.
 # tr: أرجأت هذا. متى شئت، عُد إلى هنا.
 t-ef6be262 = أرجأت هذا. متى شئت، عُد إلى هنا.
@@ -6308,9 +6472,29 @@ t-6eb45c78 = قلت إنك لا تستخدمه. إذا غيّرت رأيك، م�
 # tr: أنت تشارك الموسيقى بالفعل.
 t-d8c6ac85 = أنت تشارك الموسيقى بالفعل.
 
+# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
+# tr: لديك إضافة تنزّل الموسيقى بالفعل. Soulseek اختياري.
+t-b1116115 = لديك إضافة تنزّل الموسيقى بالفعل. Soulseek اختياري.
+
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: هي شبكة يتبادل فيها الناس مجموعاتهم الخاصة. لا يوجد كتالوج مركزي: كل نتيجة ملف على حاسوب شخص ما.
 t-14d92885 = هي شبكة يتبادل فيها الناس مجموعاتهم الخاصة. لا يوجد كتالوج مركزي: كل نتيجة ملف على حاسوب شخص ما.
+
+# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
+# tr: “متابعة” عند فنان في الكتالوج، في البحث: تُعلمك عند صدور ألبوم جديد
+t-63237e59 = “متابعة” عند فنان في الكتالوج، في البحث: تُعلمك عند صدور ألبوم جديد
+
+# pt: Capa trocada. As músicas não foram alteradas.
+# tr: تم تغيير الغلاف. لم تُعدَّل أغانيك.
+t-200c5c0a = تم تغيير الغلاف. لم تُعدَّل أغانيك.
+
+# pt: De volta à escolha automática.
+# tr: عدنا إلى الاختيار التلقائي.
+t-104aad0f = عدنا إلى الاختيار التلقائي.
+
+# pt: Foto trocada.
+# tr: تم تغيير الصورة.
+t-225eb49f = تم تغيير الصورة.
 
 # pt: Esconder do Início
 # tr: إخفاء من الرئيسية
@@ -6525,6 +6709,10 @@ t-090dbcc9 = تطابق هذه القائمة «أيًّا» من القواعد
 # tr: حُفظت النجوم في التطبيق لكن ليس في الملف {nome}{mais}: {motivo}
 t-96f806af = حُفظت النجوم في التطبيق لكن ليس في الملف { $nome }{ $mais }: { $motivo }
 
+# pt: Faixas de volta à playlist
+# tr: عادت المقاطع إلى قائمة التشغيل
+t-29510b41 = عادت المقاطع إلى قائمة التشغيل
+
 # pt: Já estava em “{nome}”
 # tr: كانت موجودة في «{nome}»
 t-0837e035 = كانت موجودة في «{ $nome }»
@@ -6596,6 +6784,10 @@ t-d8b561d4 = تعذّر دمج قوائم التشغيل: { $e }
 # pt: Não deu para procurar substitutas: {e}
 # tr: تعذّر البحث عن بدائل: {e}
 t-12df6b66 = تعذّر البحث عن بدائل: { $e }
+
+# pt: Não deu para trocar: {e}
+# tr: تعذّر التبديل: {e}
+t-0e747f88 = تعذّر التبديل: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: يجب أن يكون الحد أكبر من صفر.
@@ -6873,9 +7065,9 @@ t-628fc2e3 = الأغاني المنفردة وEP
 # tr: نبذة
 t-9ea631c6 = نبذة
 
-# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ir para o celular
-# tr: {a0} في "{PARA_CELULAR}": حدّد قائمة التشغيل تلك في خيارات الجهاز لإرسالها إلى الهاتف
-t-ea473c47 = { $a0 } في "{ $PARA_CELULAR }": حدّد قائمة التشغيل تلك في خيارات الجهاز لإرسالها إلى الهاتف
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
+# tr: {a0} في “{PARA_CELULAR}”: حدّد قائمة التشغيل هذه في اختيار الجهاز لتبقى محفوظة في الهاتف
+t-757381d2 = { $a0 } في “{ $PARA_CELULAR }”: حدّد قائمة التشغيل هذه في اختيار الجهاز لتبقى محفوظة في الهاتف
 
 # pt: {a0} em {a1}
 # tr: {a0} في {a1}
@@ -6897,6 +7089,10 @@ t-ab6a51e0 = تنزّل الموسيقى من المواقع التي تعلنه
 # tr: تخبرك أين توجد أيضًا موسيقى رابط ما.
 t-0c9589e2 = تخبرك أين توجد أيضًا موسيقى رابط ما.
 
+# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
+# tr: تحتاج إلى متصفح الإضافات، وتختاره في هذه الشاشة نفسها.
+t-f7ff214b = تحتاج إلى متصفح الإضافات، وتختاره في هذه الشاشة نفسها.
+
 # pt: Ele procura dados das músicas.
 # tr: تبحث عن بيانات الأغاني.
 t-3bc1d9f5 = تبحث عن بيانات الأغاني.
@@ -6905,13 +7101,37 @@ t-3bc1d9f5 = تبحث عن بيانات الأغاني.
 # tr: تبحث عن الكلمات.
 t-18b4134c = تبحث عن الكلمات.
 
+# pt: Ficam de fora: {s}
+# tr: خارج القائمة: {s}
+t-11ae3bb3 = خارج القائمة: { $s }
+
+# pt: Fora do ar agora: {m}
+# tr: خارج الخدمة الآن: {m}
+t-2cbaca20 = خارج الخدمة الآن: { $m }
+
+# pt: Funcionando agora
+# tr: يعمل الآن
+t-40b9c0d9 = يعمل الآن
+
+# pt: Funcionando agora: {s}
+# tr: يعمل الآن: {s}
+t-02df449c = يعمل الآن: { $s }
+
 # pt: Instalar
 # tr: تثبيت
 t-3f2e391f = تثبيت
 
+# pt: Instalar todos
+# tr: تثبيت الكل
+t-bc3778c2 = تثبيت الكل
+
 # pt: Instalar {nome}?
 # tr: تثبيت {nome}؟
 t-52d090bf = تثبيت { $nome }؟
+
+# pt: Instalar {n} plugins?
+# tr: تثبيت {n} إضافات؟
+t-d1a9d4f0 = تثبيت { $n } إضافات؟
 
 # pt: Letras
 # tr: الكلمات
@@ -6921,9 +7141,37 @@ t-9fba25b8 = الكلمات
 # tr: الروابط
 t-9202088e = الروابط
 
+# pt: Nenhum serviço funcionando agora
+# tr: لا توجد خدمة تعمل الآن
+t-f533b240 = لا توجد خدمة تعمل الآن
+
+# pt: Novidades: {n}
+# tr: الجديد: {n}
+t-68a679ce = الجديد: { $n }
+
+# pt: Não deu para remover: {e}
+# tr: تعذّرت الإزالة: {e}
+t-43647167 = تعذّرت الإزالة: { $e }
+
+# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
+# tr: لم تتضمن الحزمة الوصف (browser.json)، فأنشأه التطبيق. البرنامج المختار: {p}. بعد التثبيت يمكنك تغيير البرنامج وتعديل الوصف في هذه الشاشة.
+t-73d59e81 = لم تتضمن الحزمة الوصف (browser.json)، فأنشأه التطبيق. البرنامج المختار: { $p }. بعد التثبيت يمكنك تغيير البرنامج وتعديل الوصف في هذه الشاشة.
+
+# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
+# tr: الإضافات التي تحتاجه لن تفتح حتى تختار بديلًا.
+t-246b1337 = الإضافات التي تحتاجه لن تفتح حتى تختار بديلًا.
+
+# pt: Precisa destes programas instalados: {p}
+# tr: تحتاج إلى هذه البرامج المثبّتة: {p}
+t-84e008b4 = تحتاج إلى هذه البرامج المثبّتة: { $p }
+
 # pt: Remover
 # tr: إزالة
 t-66a25ebd = إزالة
+
+# pt: Remover o navegador dos plugins?
+# tr: إزالة متصفح الإضافات؟
+t-037722e8 = إزالة متصفح الإضافات؟
 
 # pt: Remover {nome}?
 # tr: إزالة {nome}؟
@@ -6933,17 +7181,53 @@ t-72ad693d = إزالة { $nome }؟
 # tr: المواقع التي تعلنها: {s}
 t-c8ebb11f = المواقع التي تعلنها: { $s }
 
+# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
+# tr: هذه برامج من صنع أشخاص آخرين، وتعمل على حاسوبك بصلاحياتك: ثبّت كلًا منها فقط إذا كنت تثق بمن صنعه.
+t-2d047098 = هذه برامج من صنع أشخاص آخرين، وتعمل على حاسوبك بصلاحياتك: ثبّت كلًا منها فقط إذا كنت تثق بمن صنعه.
+
 # pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
 # tr: يُزال البرنامج فقط. تبقى خياراته محفوظة إن ثبّته مجددًا.
 t-5f5de022 = يُزال البرنامج فقط. تبقى خياراته محفوظة إن ثبّته مجددًا.
+
+# pt: Usar este
+# tr: استخدم هذا
+t-ed3ae28d = استخدم هذا
+
+# pt: Usar {nome} como navegador dos plugins?
+# tr: استخدام {nome} كمتصفح للإضافات؟
+t-e57ed2d3 = استخدام { $nome } كمتصفح للإضافات؟
+
+# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
+# tr: الإصدار {v}. الإضافات التي تحتاج متصفحًا ستفتح بهذا.
+t-576810c6 = الإصدار { $v }. الإضافات التي تحتاج متصفحًا ستفتح بهذا.
+
+# pt: {nome} agora abre {p}
+# tr: أصبح {nome} يفتح {p} الآن
+t-3126490e = أصبح { $nome } يفتح { $p } الآن
 
 # pt: {nome} instalado
 # tr: تم تثبيت {nome}
 t-792a934b = تم تثبيت { $nome }
 
+# pt: {n} plugins instalados
+# tr: {n} إضافات مثبّتة
+t-399695a3 = { $n } إضافات مثبّتة
+
+# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
+# tr: هذا برنامج ويعمل على حاسوبك بصلاحياتك: استخدمه فقط إذا كنت تثق بمن صنعه.
+t-cb8ca839 = هذا برنامج ويعمل على حاسوبك بصلاحياتك: استخدمه فقط إذا كنت تثق بمن صنعه.
+
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: هذا برنامج صنعه شخص آخر ويعمل على حاسوبك بصلاحياتك: ثبّته فقط إن كنت تثق بمن صنعه.
 t-2e99a0b2 = هذا برنامج صنعه شخص آخر ويعمل على حاسوبك بصلاحياتك: ثبّته فقط إن كنت تثق بمن صنعه.
+
+# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+# tr: هذا الرابط لألبوم أو لقائمة تشغيل. الصق هنا رابط أغنية واحدة فقط.
+t-67c3eef5 = هذا الرابط لألبوم أو لقائمة تشغيل. الصق هنا رابط أغنية واحدة فقط.
+
+# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
+# tr: هذا رابط قائمة تشغيل. الصق رابط أغنية أو ألبوم.
+t-a7e0d03d = هذا رابط قائمة تشغيل. الصق رابط أغنية أو ألبوم.
 
 # pt: Nome ou link
 # tr: الاسم أو الرابط
@@ -6981,6 +7265,10 @@ t-78440aec = مشترك
 # tr: Ctrl K للبحث
 t-3295ca8b = Ctrl K للبحث
 
+# pt: Desfazer
+# tr: تراجع
+t-76ce2857 = تراجع
+
 # pt: Dispositivos
 # tr: الأجهزة
 t-619d37ef = الأجهزة
@@ -6996,6 +7284,10 @@ t-caa03a5e = Esc
 # pt: Exclusivo
 # tr: حصري
 t-31bf6e09 = حصري
+
+# pt: Fechar
+# tr: إغلاق
+t-7a900460 = إغلاق
 
 # pt: Fila (Ctrl Q)
 # tr: قائمة الانتظار (Ctrl Q)
@@ -7085,6 +7377,10 @@ t-b76c42c1 = 3 أشهر
 # tr: 6 أشهر
 t-b98e4012 = 6 أشهر
 
+# pt: A conexão com o celular está desligada
+# tr: الاتصال بالهاتف متوقف
+t-4b811356 = الاتصال بالهاتف متوقف
+
 # pt: ARTISTAS
 # tr: الفنانون
 t-03e9deba = الفنانون
@@ -7149,6 +7445,10 @@ t-b127e102 = جاءت من هذا الكمبيوتر وليست في الاخت�
 # tr: نسيان
 t-b824faf4 = نسيان
 
+# pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
+# tr: لهذا الهاتف نسخة قديمة من التطبيق: حدّثه لتستمع إلى المجموعة كاملة دون تنزيل. كل شيء آخر يستمر في العمل.
+t-044958d8 = لهذا الهاتف نسخة قديمة من التطبيق: حدّثه لتستمع إلى المجموعة كاملة دون تنزيل. كل شيء آخر يستمر في العمل.
+
 # pt: Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão.
 # tr: ثبّت التطبيق على هاتفك وامسح رمز QR المجاور. سيظهر الجهاز هنا طالبًا الإذن.
 t-9abec1fd = ثبّت التطبيق على هاتفك وامسح رمز QR المجاور. سيظهر الجهاز هنا طالبًا الإذن.
@@ -7161,17 +7461,17 @@ t-49011e2f = حد المساحة على الجهاز
 # tr: التنظيف
 t-5d38f64b = التنظيف
 
+# pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
+# tr: عند التشغيل، يقترن الهاتف عبر رمز QR، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل، ويحتفظ بالموسيقى التي تختارها. لا يدخل أي جهاز دون إذنك، ولكل جهاز صلاحياته الخاصة.
+t-ce790c59 = عند التشغيل، يقترن الهاتف عبر رمز QR، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل، ويحتفظ بالموسيقى التي تختارها. لا يدخل أي جهاز دون إذنك، ولكل جهاز صلاحياته الخاصة.
+
 # pt: Ligado
 # tr: مفعّل
 t-7488843b = مفعّل
 
-# pt: Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
-# tr: عند التفعيل، يُقرن الهاتف عبر رمز QR ويطلب الألبومات ويتحكم في المشغّل ويستلم ما في الجاهزة. لا يدخل أي جهاز دون إذنك، ولكل جهاز أذوناته الخاصة.
-t-adabe808 = عند التفعيل، يُقرن الهاتف عبر رمز QR ويطلب الألبومات ويتحكم في المشغّل ويستلم ما في الجاهزة. لا يدخل أي جهاز دون إذنك، ولكل جهاز أذوناته الخاصة.
-
-# pt: Ligar o canal
-# tr: تشغيل القناة
-t-465a42da = تشغيل القناة
+# pt: Ligar a conexão
+# tr: تشغيل الاتصال
+t-cd76dd39 = تشغيل الاتصال
 
 # pt: Mudar
 # tr: تغيير
@@ -7212,14 +7512,6 @@ t-bd89126b = رمز جديد
 # pt: Não
 # tr: لا
 t-dffa0840 = لا
-
-# pt: O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
-# tr: تطبيق هذا الهاتف قبل 2.0: حدّثه لتستمع إلى المجموعة كاملة دون تنزيل. كل شيء آخر يبقى يعمل.
-t-407e5b87 = تطبيق هذا الهاتف قبل 2.0: حدّثه لتستمع إلى المجموعة كاملة دون تنزيل. كل شيء آخر يبقى يعمل.
-
-# pt: O canal dos aparelhos está desligado
-# tr: قناة الأجهزة متوقفة
-t-04ee9f7e = قناة الأجهزة متوقفة
 
 # pt: O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.
 # tr: ما يُحفظ على الهاتف، للاستماع دون الكمبيوتر؛ وبقية المجموعة تُشغَّل عبر الشبكة. الخيارات تجتمع معًا، ويمكنك تغييرها أيضًا من الهاتف. مع الحد، تدخل أولًا الأغاني واحدة واحدة، ثم بقية ما تختاره يدويًا، والأكثر استماعًا، و“المفضلة”، وأخيرًا ما يتبقى.
@@ -7313,9 +7605,9 @@ t-7e8f29b6 = أزل { $a0 } واحفظ
 # tr: كل “المفضلة”
 t-73c07f93 = كل “المفضلة”
 
-# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
-# tr: كل ما في مجلد الجاهز. ما هو محدد أدناه يدخل أولًا فقط عند وجود حد للمساحة.
-t-cf13456a = كل ما في مجلد الجاهز. ما هو محدد أدناه يدخل أولًا فقط عند وجود حد للمساحة.
+# pt: Tudo o que a Esteira já preparou para o celular. Com limite de espaço, o que estiver marcado abaixo entra primeiro.
+# tr: كل ما جهّزه خط المعالجة للهاتف. مع حد للمساحة، يدخل أولًا ما هو محدد أدناه.
+t-286a6282 = كل ما جهّزه خط المعالجة للهاتف. مع حد للمساحة، يدخل أولًا ما هو محدد أدناه.
 
 # pt: Visto {a0}
 # tr: شوهد {a0}
@@ -7408,6 +7700,154 @@ t-bf2cbd00 = الأغاني المكررة لا تدخل مرتين
 # pt: Soltar numa playlist
 # tr: أفلت على قائمة تشغيل
 t-eb21abcf = أفلت على قائمة تشغيل
+
+# pt: Aba anterior
+# tr: التبويب السابق
+t-f747b0d3 = التبويب السابق
+
+# pt: Abas
+# tr: التبويبات
+t-47653806 = التبويبات
+
+# pt: Abrir numa aba nova
+# tr: فتح في تبويب جديد
+t-8cd294ba = فتح في تبويب جديد
+
+# pt: Abrir ou tocar
+# tr: فتح أو تشغيل
+t-a8ff0134 = فتح أو تشغيل
+
+# pt: Aleatório
+# tr: عشوائي
+t-160ece5e = عشوائي
+
+# pt: Andar pela lista
+# tr: التنقل في القائمة
+t-83c19480 = التنقل في القائمة
+
+# pt: Capa cheia
+# tr: غلاف كامل
+t-44ce9a12 = غلاف كامل
+
+# pt: Ctrl 1 2 3
+# tr: Ctrl 1 2 3
+t-42a153d4 = Ctrl 1 2 3
+
+# pt: Ctrl 4 a 8
+# tr: Ctrl من 4 إلى 8
+t-ca1ada9b = Ctrl من 4 إلى 8
+
+# pt: Ctrl A
+# tr: Ctrl A
+t-6eac7c97 = Ctrl A
+
+# pt: Ctrl F
+# tr: Ctrl F
+t-6bac77de = Ctrl F
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Ctrl L
+# tr: Ctrl L
+t-61ac6820 = Ctrl L
+
+# pt: Ctrl M
+# tr: Ctrl M
+t-62ac69b3 = Ctrl M
+
+# pt: Ctrl Q
+# tr: Ctrl Q
+t-7eac95c7 = Ctrl Q
+
+# pt: Ctrl Shift T
+# tr: Ctrl Shift T
+t-eff41d04 = Ctrl Shift T
+
+# pt: Ctrl Shift Tab
+# tr: Ctrl Shift Tab
+t-97eb9627 = Ctrl Shift Tab
+
+# pt: Ctrl T
+# tr: Ctrl T
+t-79ac8de8 = Ctrl T
+
+# pt: Ctrl Tab
+# tr: Ctrl Tab
+t-b24b866b = Ctrl Tab
+
+# pt: Ctrl W
+# tr: Ctrl W
+t-7cac92a1 = Ctrl W
+
+# pt: Ctrl clique
+# tr: Ctrl + نقر
+t-360e5867 = Ctrl + نقر
+
+# pt: Entendi
+# tr: فهمت
+t-e077616a = فهمت
+
+# pt: Esta lista de atalhos
+# tr: قائمة الاختصارات هذه
+t-fa91053a = قائمة الاختصارات هذه
+
+# pt: F11
+# tr: F11
+t-ddbd6b0b = F11
+
+# pt: Fechar a aba
+# tr: إغلاق التبويب
+t-0a497c7d = إغلاق التبويب
+
+# pt: Fila
+# tr: قائمة الانتظار
+t-2f183caf = قائمة الانتظار
+
+# pt: Início, Soulseek e Busca
+# tr: الرئيسية وSoulseek والبحث
+t-f3ebe221 = الرئيسية وSoulseek والبحث
+
+# pt: Listas
+# tr: القوائم
+t-6cf94949 = القوائم
+
+# pt: Procurar qualquer coisa
+# tr: ابحث عن أي شيء
+t-68abffac = ابحث عن أي شيء
+
+# pt: Próxima aba
+# tr: التبويب التالي
+t-abf3094a = التبويب التالي
+
+# pt: Pular para a letra
+# tr: الانتقال إلى الحرف
+t-b89f53d6 = الانتقال إلى الحرف
+
+# pt: Reabrir a aba fechada
+# tr: إعادة فتح التبويب المغلق
+t-33b22d93 = إعادة فتح التبويب المغلق
+
+# pt: Repetir
+# tr: تكرار
+t-2f63872e = تكرار
+
+# pt: Selecionar tudo
+# tr: تحديد الكل
+t-b0a57ece = تحديد الكل
+
+# pt: Volume
+# tr: مستوى الصوت
+t-74f576af = مستوى الصوت
+
+# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
+# tr: الألبومات، الفنانون، الأنواع، المقاطع، قوائم التشغيل
+t-f551a090 = الألبومات، الفنانون، الأنواع، المقاطع، قوائم التشغيل
+
+# pt: ↑ ↓
+# tr: ↑ ↓
+t-deac9fe1 = ↑ ↓
 
 # pt: Boas-vindas ao Audiophile
 # tr: مرحبًا بك في Audiophile
@@ -7725,10 +8165,6 @@ t-b91b42cd = فنان
 # tr: أستراليا
 t-f1ffdfac = أستراليا
 
-# pt: Aleatório
-# tr: عشوائي
-t-160ece5e = عشوائي
-
 # pt: BRASIL
 # tr: البرازيل
 t-1c232350 = البرازيل
@@ -7961,6 +8397,10 @@ t-71065778 = مرات التشغيل
 # tr: تشغيل المجلد
 t-851585e5 = تشغيل المجلد
 
+# pt: Trocar capa
+# tr: تغيير الغلاف
+t-aff3a515 = تغيير الغلاف
+
 # pt: Wikipédia
 # tr: ويكيبيديا
 t-61ef8907 = ويكيبيديا
@@ -8053,6 +8493,10 @@ t-fd28706a = 3 س
 # tr: 6 س
 t-b07506d9 = 6 س
 
+# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: يبحث خط المعالجة عن نسخة بلا فقد حقيقي (في إضافاتك وعلى Soulseek) ويستبدلها عند وصولها واجتيازها الفحص؛ والنسخة القديمة تذهب إلى _substituidos
+t-d3fb6316 = يبحث خط المعالجة عن نسخة بلا فقد حقيقي (في إضافاتك وعلى Soulseek) ويستبدلها عند وصولها واجتيازها الفحص؛ والنسخة القديمة تذهب إلى _substituidos
+
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: المكتبة كما كانت في ذلك اليوم · {mb} MB
 t-04530aa2 = المكتبة كما كانت في ذلك اليوم · { $mb } MB
@@ -8072,10 +8516,6 @@ t-b2415983 = الغلاف الكبير؛ وتظهر عناصر التحكم عن
 # pt: A coleção como está no disco, pasta por pasta
 # tr: المجموعة كما هي على القرص، مجلدًا مجلدًا
 t-2f5ef26a = المجموعة كما هي على القرص، مجلدًا مجلدًا
-
-# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: يبحث خط المعالجة في Soulseek عن نسخة بلا فقد حقيقية ويستبدلها عندما تصل وتجتاز التحقق؛ وتذهب القديمة إلى _substituidos
-t-26af83b6 = يبحث خط المعالجة في Soulseek عن نسخة بلا فقد حقيقية ويستبدلها عندما تصل وتجتاز التحقق؛ وتذهب القديمة إلى _substituidos
 
 # pt: A lista das suas faixas numa planilha, em JSON ou como playlist
 # tr: قائمة مقاطعك كجدول أو JSON أو قائمة تشغيل
@@ -8205,6 +8645,10 @@ t-4b504dcd = الملفات التي تدخل أو تتغير أو تغادر ت
 # tr: الفنان / (السنة) الألبوم / 01 - الأغنية
 t-ff9a8b47 = الفنان / (السنة) الألبوم / 01 - الأغنية
 
+# pt: As cópias leves que o celular guarda
+# tr: النسخ الخفيفة التي يحتفظ بها الهاتف
+t-9afd8c54 = النسخ الخفيفة التي يحتفظ بها الهاتف
+
 # pt: As do app vão ao celular; as do celular voltam
 # tr: قوائم التطبيق تذهب إلى الهاتف؛ وقوائم الهاتف تعود
 t-de3792ff = قوائم التطبيق تذهب إلى الهاتف؛ وقوائم الهاتف تعود
@@ -8212,10 +8656,6 @@ t-de3792ff = قوائم التطبيق تذهب إلى الهاتف؛ وقوائ
 # pt: As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
 # tr: النسخ الخفيفة المعدّة للهاتف تبقى جاهزة للمرة القادمة · {mb} MB مستخدمة
 t-da243d07 = النسخ الخفيفة المعدّة للهاتف تبقى جاهزة للمرة القادمة · { $mb } MB مستخدمة
-
-# pt: As versões para o celular (o Syncthing leva)
-# tr: نسخ الهاتف (ينقلها Syncthing)
-t-f84ba297 = نسخ الهاتف (ينقلها Syncthing)
 
 # pt: Atalho para “{a0}”
 # tr: اختصار «{a0}»
@@ -8313,14 +8753,6 @@ t-264e017e = ابحث في Soulseek واختر يدويًا
 # tr: كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
 t-afe49416 = كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
 
-# pt: Canal
-# tr: القناة
-t-8914e000 = القناة
-
-# pt: Canal dos aparelhos
-# tr: قناة الأجهزة
-t-fb137c71 = قناة الأجهزة
-
 # pt: Capa
 # tr: الغلاف
 t-374f724e = الغلاف
@@ -8396,6 +8828,14 @@ t-dd8894c0 = قارن النسخ واحتفظ بالأفضل
 # pt: Completar metadados
 # tr: استكمال البيانات الوصفية
 t-efb46554 = استكمال البيانات الوصفية
+
+# pt: Conexão
+# tr: الاتصال
+t-352c2f11 = الاتصال
+
+# pt: Conexão com o celular
+# tr: اتصال الهاتف
+t-91cc4877 = اتصال الهاتف
 
 # pt: Conferir
 # tr: فحص
@@ -8501,10 +8941,6 @@ t-4e967ac3 = يفك ترميز كل ملف قبل التنظيم
 # tr: الأداء
 t-910686cd = الأداء
 
-# pt: Desfazer
-# tr: تراجع
-t-76ce2857 = تراجع
-
 # pt: Desfazer o último
 # tr: التراجع عن الأخير
 t-8b59f4ba = التراجع عن الأخير
@@ -8572,6 +9008,10 @@ t-3191ad89 = في { $pasta } · ألغِ التثبيت من Windows، في ال
 # pt: Embaixo do artista
 # tr: أسفل الفنان
 t-d8a4330b = أسفل الفنان
+
+# pt: Encontrado: o app também confere e converte APE, WMA e DSD
+# tr: تم العثور عليه: يستطيع التطبيق أيضًا فحص وتحويل APE وWMA وDSD
+t-fc9d55e3 = تم العثور عليه: يستطيع التطبيق أيضًا فحص وتحويل APE وWMA وDSD
 
 # pt: Enquanto a esteira trabalha, o Windows não suspende
 # tr: أثناء عمل خط المعالجة، لا يدخل Windows في السكون
@@ -8673,9 +9113,9 @@ t-166c3c27 = مرشح { $n }
 # tr: خارج المنزل
 t-836c74aa = خارج المنزل
 
-# pt: Formato dos prontos
-# tr: صيغة الملفات الجاهزة
-t-e525cf36 = صيغة الملفات الجاهزة
+# pt: Formato para o celular
+# tr: تنسيق الهاتف
+t-dd436390 = تنسيق الهاتف
 
 # pt: Fotos e resumos dos artistas
 # tr: صور الفنانين ونبذاتهم
@@ -8812,10 +9252,6 @@ t-7225d30a = صفوف أقصر دون صورة مصغّرة للغلاف؛ يت�
 # pt: Lista de faixas compacta
 # tr: قائمة أغانٍ مضغوطة
 t-44273a93 = قائمة أغانٍ مضغوطة
-
-# pt: Listas
-# tr: القوائم
-t-6cf94949 = القوائم
 
 # pt: Lixeira
 # tr: سلة المهملات
@@ -9017,9 +9453,9 @@ t-2940a29e = يبدأ Soulseek بمشاركة هذا المجلد
 # tr: يُغلق التطبيق وتعود المكتبة إلى ما كانت عليه في ذلك اليوم. الحالية محفوظة أيضًا. موسيقاك لا تتغير.
 t-fd1ffdcb = يُغلق التطبيق وتعود المكتبة إلى ما كانت عليه في ذلك اليوم. الحالية محفوظة أيضًا. موسيقاك لا تتغير.
 
-# pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
-# tr: يُقرن الهاتف ويطلب الألبومات ويتحكم في المشغّل ويستلم الجاهزة
-t-7b0954da = يُقرن الهاتف ويطلب الألبومات ويتحكم في المشغّل ويستلم الجاهزة
+# pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
+# tr: يقترن الهاتف، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل
+t-639a3f3d = يقترن الهاتف، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: القلب في «قيد التشغيل» وفي الشريط وفي القائمة
@@ -9081,9 +9517,9 @@ t-baa3e97e = سمة Audiophile
 # tr: يبقى العنوان دائمًا. ويمكن تغييره أيضًا بالنقر بالزر الأيمن على رأس القائمة
 t-ca4f0ea3 = يبقى العنوان دائمًا. ويمكن تغييره أيضًا بالنقر بالزر الأيمن على رأس القائمة
 
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
-t-16afe436 = تتحول أيقونة Audiophile إلى غلاف الأغنية التي تُشغَّل
+# pt: O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela
+# tr: أيقونة Audiophile تُظهر غلاف ما يُشغَّل؛ وفي قائمة التشغيل، فسيفساؤها
+t-0525edd6 = أيقونة Audiophile تُظهر غلاف ما يُشغَّل؛ وفي قائمة التشغيل، فسيفساؤها
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: ينظر في الطيف بحثًا عن قطع MP3
@@ -9165,6 +9601,14 @@ t-17aae17b = الافتراضي
 # tr: لأشرطة المهام الفاتحة
 t-a4cb64ed = لأشرطة المهام الفاتحة
 
+# pt: Para o celular
+# tr: للهاتف
+t-2a3ffc70 = للهاتف
+
+# pt: Para o celular saber tudo o que existe no PC
+# tr: ليعرف الهاتف كل ما هو موجود على الكمبيوتر
+t-b361078d = ليعرف الهاتف كل ما هو موجود على الكمبيوتر
+
 # pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
 # tr: بارامتري: اسحب النقاط (التردد والكسب)؛ عجلة الفأرة على نقطة تغيّر قيمة Q لها؛ النقر المزدوج ينشئ مرشحًا
 t-43e01339 = بارامتري: اسحب النقاط (التردد والكسب)؛ عجلة الفأرة على نقطة تغيّر قيمة Q لها؛ النقر المزدوج ينشئ مرشحًا
@@ -9189,13 +9633,13 @@ t-af19b668 = مجلد البيانات
 # tr: مجلدات المجموعة
 t-362621d6 = مجلدات المجموعة
 
-# pt: Pastas dos prontos que nunca vão para os aparelhos, mesmo com "tudo"
-# tr: مجلدات من الجاهزة لا تذهب إلى الأجهزة أبدًا، حتى مع «الكل»
-t-5271a57a = مجلدات من الجاهزة لا تذهب إلى الأجهزة أبدًا، حتى مع «الكل»
-
 # pt: Pastas por gênero
 # tr: مجلدات حسب النوع
 t-11fe9d9a = مجلدات حسب النوع
+
+# pt: Pastas que nunca vão para o celular, mesmo com "tudo"
+# tr: مجلدات لا تنتقل إلى الهاتف أبدًا، حتى مع “الكل”
+t-329aed8b = مجلدات لا تنتقل إلى الهاتف أبدًا، حتى مع “الكل”
 
 # pt: Pastas que não vão
 # tr: المجلدات التي لا تُرسل
@@ -9281,13 +9725,13 @@ t-d40c0ffc = Q
 # tr: إطارات في الثانية
 t-05da61e8 = إطارات في الثانية
 
-# pt: Qualidade dos prontos
-# tr: جودة الملفات الجاهزة
-t-72eb2e1c = جودة الملفات الجاهزة
-
 # pt: Qualidade e capa
 # tr: الجودة والغلاف
 t-e75af6bd = الجودة والغلاف
+
+# pt: Qualidade para o celular
+# tr: جودة الهاتف
+t-c563844e = جودة الهاتف
 
 # pt: Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu
 # tr: عند عدم وجود مسار مباشر، تمر الموسيقى مشفرة عبر relay عامة. من لديه خادم يمكنه استخدام خاص به
@@ -9308,6 +9752,10 @@ t-170f5a98 = RATING في FLAC وOgg، وPOPM في MP3 وWAV. لا يتغير ا�
 # pt: Recebidos
 # tr: الواردة
 t-f26f4d79 = الواردة
+
+# pt: Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app
+# tr: مُوصى به لـ APE وWMA وDSD. في الطرفية: winget install Gyan.FFmpeg، ثم أعد فتح التطبيق
+t-c4056831 = مُوصى به لـ APE وWMA وDSD. في الطرفية: winget install Gyan.FFmpeg، ثم أعد فتح التطبيق
 
 # pt: Recomprimir o que já tem perdas
 # tr: إعادة ضغط ما فيه فقد بالفعل
@@ -9657,10 +10105,6 @@ t-b47f2b6b = شريط النظام عكس اللون
 # tr: tray شريط النظام
 t-522c83b0 = tray شريط النظام
 
-# pt: biblioteca.json: o celular sabe o que existe no PC
-# tr: biblioteca.json: يعرف الهاتف ما هو موجود على الكمبيوتر
-t-9a9355fd = biblioteca.json: يعرف الهاتف ما هو موجود على الكمبيوتر
-
 # pt: coleção música
 # tr: مجموعة موسيقى
 t-a20201e3 = مجموعة موسيقى
@@ -9913,9 +10357,9 @@ t-b399c9d9 = { $a0 } من { $a1 }
 # tr: 4 أسابيع
 t-af03f56f = 4 أسابيع
 
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
-t-bd5cb77e = تُحتسب مرة تشغيل عندما تُشغَّل الأغنية حتى منتصفها (أو 4 دقائق). كل شيء يبقى على الجهاز
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica neste PC
+# tr: تُحتسب مرة استماع عندما يُشغَّل المقطع حتى منتصفه (أو 4 دقائق). كل شيء يبقى على هذا الكمبيوتر
+t-cf4272fd = تُحتسب مرة استماع عندما يُشغَّل المقطع حتى منتصفه (أو 4 دقائق). كل شيء يبقى على هذا الكمبيوتر
 
 # pt: Desde sempre
 # tr: منذ البداية
@@ -10053,14 +10497,6 @@ t-5cbc1aca = قبول على أي حال
 # tr: جارٍ التنزيل
 t-4811f10b = جارٍ التنزيل
 
-# pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
-# tr: نزّل ألبومًا من شاشة Soulseek، أو اطلبه من الهاتف.
-t-656fbf8e = نزّل ألبومًا من شاشة Soulseek، أو اطلبه من الهاتف.
-
-# pt: Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.
-# tr: نزّل ألبومًا من شاشة Soulseek: يدخل هنا عند انتهائه.
-t-b750572a = نزّل ألبومًا من شاشة Soulseek: يدخل هنا عند انتهائه.
-
 # pt: Busca: {c}
 # tr: البحث: {c}
 t-ce573740 = البحث: { $c }
@@ -10085,17 +10521,13 @@ t-8fb5489d = إهمال الكل
 # tr: متوقف: لا شيء يتحرك حتى يُشغَّل.
 t-f3d3b745 = متوقف: لا شيء يتحرك حتى يُشغَّل.
 
-# pt: Do que foi baixado ao celular: conferir, organizar, converter e enviar.
-# tr: من التنزيل إلى الهاتف: فحص وتنظيم وتحويل وإرسال.
-t-16855164 = من التنزيل إلى الهاتف: فحص وتنظيم وتحويل وإرسال.
-
 # pt: Download
 # tr: التنزيل
 t-6964bb19 = التنزيل
 
-# pt: Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.
-# tr: يأخذ ما نزّلته من Soulseek ويفحصه (السلامة وFLAC المزيف) وينظّمه في المجموعة ويكمل البيانات الوصفية ويحوّله ويرسله إلى الهاتف. اختر مجلد المجموعة للبدء.
-t-5dda39c6 = يأخذ ما نزّلته من Soulseek ويفحصه (السلامة وFLAC المزيف) وينظّمه في المجموعة ويكمل البيانات الوصفية ويحوّله ويرسله إلى الهاتف. اختر مجلد المجموعة للبدء.
+# pt: Ela procura o que você pede (no site do link, nos seus plugins e no Soulseek) e recebe o que você baixa. Depois confere se o arquivo está inteiro e se o FLAC é de verdade, completa as informações e a capa, guarda na coleção e prepara a cópia do celular. Escolha a pasta da coleção para começar.
+# tr: تبحث عما تطلبه (في موقع الرابط وإضافاتك وSoulseek) وتستقبل ما تنزّله. ثم تتحقق من اكتمال الملف وأن FLAC أصلي، وتكمل المعلومات والغلاف، وتحفظه في المجموعة وتجهّز نسخة الهاتف. اختر مجلد المجموعة للبدء.
+t-33cc3883 = تبحث عما تطلبه (في موقع الرابط وإضافاتك وSoulseek) وتستقبل ما تنزّله. ثم تتحقق من اكتمال الملف وأن FLAC أصلي، وتكمل المعلومات والغلاف، وتحفظه في المجموعة وتجهّز نسخة الهاتف. اختر مجلد المجموعة للبدء.
 
 # pt: Escolha um pedido
 # tr: اختر طلبًا
@@ -10137,6 +10569,10 @@ t-82cfb06b = السلامة: { $a0 } تالفة
 # tr: السلامة: تم فحص {a0}، بلا تلف
 t-26070ddd = السلامة: تم فحص { $a0 }، بلا تلف
 
+# pt: Já dá para ouvir. A cópia convertida só é feita com uma pasta Para o celular, em Configurações › Esteira.
+# tr: يمكنك الاستماع الآن. لا تُنشأ النسخة المحوّلة إلا بوجود مجلد للهاتف في الإعدادات › خط المعالجة.
+t-ce51ed32 = يمكنك الاستماع الآن. لا تُنشأ النسخة المحوّلة إلا بوجود مجلد للهاتف في الإعدادات › خط المعالجة.
+
 # pt: Laudo
 # tr: التقرير
 t-5f4f0480 = التقرير
@@ -10165,6 +10601,10 @@ t-d30b8173 = الخط الزمني
 # tr: حدّد واحدًا على الأقل
 t-4b766b07 = حدّد واحدًا على الأقل
 
+# pt: Na coleção, sem a cópia convertida
+# tr: في المجموعة، بدون النسخة المحوّلة
+t-2ee6ef16 = في المجموعة، بدون النسخة المحوّلة
+
 # pt: Nada ainda
 # tr: لا شيء بعد
 t-9d86944c = لا شيء بعد
@@ -10173,13 +10613,13 @@ t-9d86944c = لا شيء بعد
 # tr: لا شيء قيد التنفيذ
 t-e20b2540 = لا شيء قيد التنفيذ
 
+# pt: Nada chegou ainda
+# tr: لم يصل شيء بعد
+t-b0c8cd91 = لم يصل شيء بعد
+
 # pt: Nada esperando você
 # tr: لا شيء في انتظارك
 t-8e3bc82b = لا شيء في انتظارك
-
-# pt: Nada pronto ainda
-# tr: لا شيء جاهز بعد
-t-b1e830bc = لا شيء جاهز بعد
 
 # pt: Não li os pedidos: {err}
 # tr: تعذّرت قراءة الطلبات: {err}
@@ -10189,9 +10629,9 @@ t-1321ef8a = تعذّرت قراءة الطلبات: { $err }
 # tr: تعرض التفاصيل المرشحين والتنزيل والتقرير والخط الزمني.
 t-ad06b84e = تعرض التفاصيل المرشحين والتنزيل والتقرير والخط الزمني.
 
-# pt: O que passa por toda a esteira aparece aqui.
-# tr: ما يمر عبر خط المعالجة كله يظهر هنا.
-t-1334175f = ما يمر عبر خط المعالجة كله يظهر هنا.
+# pt: O que já chegou à coleção aparece aqui.
+# tr: ما وصل إلى المجموعة يظهر هنا.
+t-47458f2a = ما وصل إلى المجموعة يظهر هنا.
 
 # pt: Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha.
 # tr: الطلبات محفوظة. عند التشغيل، يستأنف ما توقف ويتابع تلقائيًا.
@@ -10200,6 +10640,14 @@ t-bb79837a = الطلبات محفوظة. عند التشغيل، يستأنف �
 # pt: Para a wishlist
 # tr: إلى wishlist
 t-8c9b88cf = إلى wishlist
+
+# pt: Peça na Busca, cole um link, traga do Spotify ou peça pelo celular.
+# tr: اطلب من البحث، أو الصق رابطًا، أو أحضر من Spotify، أو اطلب من الهاتف.
+t-0e934865 = اطلب من البحث، أو الصق رابطًا، أو أحضر من Spotify، أو اطلب من الهاتف.
+
+# pt: Peça uma música na Busca, cole um link ou baixe no Soulseek: o pedido aparece aqui enquanto anda.
+# tr: اطلب مقطعًا من البحث، أو الصق رابطًا، أو نزّل من Soulseek: يظهر الطلب هنا أثناء تقدّمه.
+t-9ab64d4d = اطلب مقطعًا من البحث، أو الصق رابطًا، أو نزّل من Soulseek: يظهر الطلب هنا أثناء تقدّمه.
 
 # pt: Revisão de metadados · {a0}
 # tr: مراجعة البيانات الوصفية · {a0}
@@ -10221,9 +10669,13 @@ t-bb763529 = قيد العمل
 # tr: تغيير المصدر
 t-8b09a21e = تغيير المصدر
 
-# pt: Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.
-# tr: كل شيء محدّث. ما تنزّله من Soulseek يدخل هنا تلقائيًا.
-t-fce2acf5 = كل شيء محدّث. ما تنزّله من Soulseek يدخل هنا تلقائيًا.
+# pt: Tudo em dia. O que você pedir, colar ou baixar entra aqui sozinho.
+# tr: كل شيء محدّث. ما تطلبه أو تلصقه أو تنزّله يدخل هنا تلقائيًا.
+t-3bfee714 = كل شيء محدّث. ما تطلبه أو تلصقه أو تنزّله يدخل هنا تلقائيًا.
+
+# pt: Tudo o que você pede ou baixa passa por aqui: a Esteira procura, confere, organiza na coleção e prepara a cópia do celular.
+# tr: كل ما تطلبه أو تنزّله يمرّ من هنا: يبحث خط المعالجة، ويتحقق، ويرتّبه في المجموعة، ويجهّز نسخة الهاتف.
+t-3dd110f5 = كل ما تطلبه أو تنزّله يمرّ من هنا: يبحث خط المعالجة، ويتحقق، ويرتّبه في المجموعة، ويجهّز نسخة الهاتف.
 
 # pt: corte em {a0_f} kHz
 # tr: قطع عند {a0_f} kHz
@@ -10316,10 +10768,6 @@ t-4302a4a0 = إرسال
 # pt: Enviar dados anônimos
 # tr: إرسال البيانات المجهولة
 t-2a935cb9 = إرسال البيانات المجهولة
-
-# pt: Fechar
-# tr: إغلاق
-t-7a900460 = إغلاق
 
 # pt: Foi isto que saiu do seu computador.
 # tr: هذا ما غادر حاسوبك.
@@ -10525,9 +10973,13 @@ t-f491ea95 = ابدأ الدليل التعليمي
 # tr: ملاحظات
 t-f5d5f602 = ملاحظات
 
-# pt: Depois, ele fica no menu do topo, em Ajuda.
-# tr: بعد ذلك يبقى في القائمة العلوية، تحت المساعدة.
-t-7de973fa = بعد ذلك يبقى في القائمة العلوية، تحت المساعدة.
+# pt: De onde vem a música
+# tr: من أين تأتي الموسيقى
+t-c5a7deb9 = من أين تأتي الموسيقى
+
+# pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
+# tr: بعد ذلك، يظهر في قائمة الملف الشخصي أعلى الصفحة، ضمن المساعدة.
+t-5954f869 = بعد ذلك، يظهر في قائمة الملف الشخصي أعلى الصفحة، ضمن المساعدة.
 
 # pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
 # tr: بعد ذلك، جرّب الخروج من Wi-Fi وتشغيل أغنية. تظهر النتيجة هناك، في الشرح الإرشادي للتطبيق.
@@ -10537,10 +10989,6 @@ t-f214ec76 = بعد ذلك، جرّب الخروج من Wi-Fi وتشغيل أغ�
 # tr: أسئلة سريعة
 t-61536cb8 = أسئلة سريعة
 
-# pt: Entendi
-# tr: فهمت
-t-e077616a = فهمت
-
 # pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
 # tr: امشِ الطريق كاملًا مرة واحدة، من الطلب حتى التشغيل، لترى كيف يعمل.
 t-e98bd049 = امشِ الطريق كاملًا مرة واحدة، من الطلب حتى التشغيل، لترى كيف يعمل.
@@ -10549,10 +10997,6 @@ t-e98bd049 = امشِ الطريق كاملًا مرة واحدة، من الط�
 # tr: تم
 t-904f0a12 = تم
 
-# pt: Levar para o celular
-# tr: أرسله إلى الهاتف
-t-878ce430 = أرسله إلى الهاتف
-
 # pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
 # tr: على الهاتف، اضغط على أي أغنية: تأتي من الكمبيوتر فورًا. في “محمّل على الهاتف” تختار ما يُحفظ.
 t-8fa95745 = على الهاتف، اضغط على أي أغنية: تأتي من الكمبيوتر فورًا. في “محمّل على الهاتف” تختار ما يُحفظ.
@@ -10560,6 +11004,18 @@ t-8fa95745 = على الهاتف، اضغط على أي أغنية: تأتي م�
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
 t-f70f89b0 = لم تقرن؟ اجعل الجهازين على نفس Wi-Fi، مع فتح التطبيق على كليهما، وأنشئ رمزًا جديدًا.
+
+# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
+# tr: لا يتقدم؟ جرّب نتيجة أخرى، أو المسار الآخر: إضافة أو Soulseek.
+t-ef213606 = لا يتقدم؟ جرّب نتيجة أخرى، أو المسار الآخر: إضافة أو Soulseek.
+
+# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
+# tr: ينزّل التطبيق بطريقتين: الإضافات التي تثبّتها وSoulseek. يكفي واحد، ويمكنك استخدام الاثنين.
+t-dd46d85f = ينزّل التطبيق بطريقتين: الإضافات التي تثبّتها وSoulseek. يكفي واحد، ويمكنك استخدام الاثنين.
+
+# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
+# tr: لا يأتي التطبيق مع إضافات: ثبّت فقط ما يأتي من أشخاص تثق بهم. في Soulseek، تُعلَّم الخطوة عندما يردّ أحد على البحث.
+t-785033b2 = لا يأتي التطبيق مع إضافات: ثبّت فقط ما يأتي من أشخاص تثق بهم. في Soulseek، تُعلَّم الخطوة عندما يردّ أحد على البحث.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: لم يظهر الملف؟ أفلته فوق شاشة Spotify.
@@ -10597,9 +11053,9 @@ t-f7e1d734 = تم تخطيها
 # tr: تريد مساعدة للبدء؟
 t-79879d6f = تريد مساعدة للبدء؟
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
-# tr: أنصحك بشدة بالدليل التعليمي: خمس خطوات على الشاشات الحقيقية، من أول بحث حتى الموسيقى على الهاتف. إن فضّلت تركه لاحقًا، فسيبقى في القائمة العلوية، تحت المساعدة.
-t-7ccaaf3c = أنصحك بشدة بالدليل التعليمي: خمس خطوات على الشاشات الحقيقية، من أول بحث حتى الموسيقى على الهاتف. إن فضّلت تركه لاحقًا، فسيبقى في القائمة العلوية، تحت المساعدة.
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
+# tr: أنصح بشدة بالدليل التعليمي: خمس خطوات على الشاشات الحقيقية، من أول بحث حتى الموسيقى على الهاتف. وإن فضّلت تأجيله، فهو في قائمة الملف الشخصي أعلى الصفحة ضمن المساعدة.
+t-17e123bf = أنصح بشدة بالدليل التعليمي: خمس خطوات على الشاشات الحقيقية، من أول بحث حتى الموسيقى على الهاتف. وإن فضّلت تأجيله، فهو في قائمة الملف الشخصي أعلى الصفحة ضمن المساعدة.
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: توقفت في خطوة ما؟ أخبرني أين: يساعد ذلك على إصلاح الأمر لمن يأتي بعدك.
@@ -10633,13 +11089,73 @@ t-2ebde0fb = العودة إلى الدليل التعليمي
 # tr: {a} من {b}
 t-c040b39f = { $a } من { $b }
 
+# pt: A busca parou no meio. Confira a internet.
+# tr: توقف البحث في منتصف الطريق. تحقق من اتصالك بالإنترنت.
+t-807af036 = توقف البحث في منتصف الطريق. تحقق من اتصالك بالإنترنت.
+
+# pt: A capa fica guardada no app e vale também no celular. Os arquivos das músicas não mudam. A busca envia só o nome do artista e do álbum.
+# tr: يُحفظ الغلاف في التطبيق ويظهر أيضًا على الهاتف. ملفات الموسيقى لا تتغير. يرسل البحث اسم الفنان والألبوم فقط.
+t-cb4f9f62 = يُحفظ الغلاف في التطبيق ويظهر أيضًا على الهاتف. ملفات الموسيقى لا تتغير. يرسل البحث اسم الفنان والألبوم فقط.
+
+# pt: A de agora
+# tr: الحالي
+t-fed76843 = الحالي
+
+# pt: A foto fica guardada no app e vale também no celular. A busca envia só o nome do artista.
+# tr: تُحفظ الصورة في التطبيق وتظهر أيضًا على الهاتف. يرسل البحث اسم الفنان فقط.
+t-86238391 = تُحفظ الصورة في التطبيق وتظهر أيضًا على الهاتف. يرسل البحث اسم الفنان فقط.
+
+# pt: Automática
+# tr: تلقائي
+t-a8be8df2 = تلقائي
+
+# pt: Das músicas
+# tr: من أغانيك
+t-68b5ea3e = من أغانيك
+
+# pt: Do seu arquivo
+# tr: من ملفك
+t-ed8056ec = من ملفك
+
+# pt: Nada encontrado. Você pode usar uma imagem sua.
+# tr: لم يُعثر على شيء. يمكنك استخدام صورة خاصة بك.
+t-17e4854a = لم يُعثر على شيء. يمكنك استخدام صورة خاصة بك.
+
+# pt: Procurando mais na internet…
+# tr: جارٍ البحث أكثر على الإنترنت…
+t-19c565a4 = جارٍ البحث أكثر على الإنترنت…
+
+# pt: Procurando nos plugins…
+# tr: جارٍ البحث في الإضافات…
+t-0d0edcec = جارٍ البحث في الإضافات…
+
+# pt: Procurar na internet
+# tr: البحث على الإنترنت
+t-26c939ef = البحث على الإنترنت
+
+# pt: Trocar foto
+# tr: تغيير الصورة
+t-d6eca054 = تغيير الصورة
+
+# pt: Usar esta
+# tr: استخدم هذه
+t-e93adc41 = استخدم هذه
+
+# pt: Usar um arquivo…
+# tr: استخدم ملفًا…
+t-de5f1461 = استخدم ملفًا…
+
+# pt: Voltar à automática
+# tr: العودة إلى التلقائي
+t-0306e92d = العودة إلى التلقائي
+
 # pt: Adicionar da biblioteca
 # tr: إضافة من المكتبة
 t-c7515538 = إضافة من المكتبة
 
-# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
-# tr: لا توجد موسيقى هنا بعد. نزّل من Soulseek أو أحضر من Spotify: كل شيء يصل إلى مجلد المجموعة ويظهر في هذه الشاشة.
-t-c2d76ebb = لا توجد موسيقى هنا بعد. نزّل من Soulseek أو أحضر من Spotify: كل شيء يصل إلى مجلد المجموعة ويظهر في هذه الشاشة.
+# pt: Ainda não há música aqui. Baixe por um plugin ou pelo Soulseek, ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: لا توجد موسيقى هنا بعد. نزّل عبر إضافة أو Soulseek، أو أحضر من Spotify: كل شيء يصل إلى مجلد المجموعة ويظهر في هذه الشاشة.
+t-9216bbb1 = لا توجد موسيقى هنا بعد. نزّل عبر إضافة أو Soulseek، أو أحضر من Spotify: كل شيء يصل إلى مجلد المجموعة ويظهر في هذه الشاشة.
 
 # pt: Artistas da sua coleção
 # tr: فنانو مجموعتك
@@ -10680,10 +11196,6 @@ t-a873fe54 = تابع من حيث توقفت
 # pt: Continue de onde parou, ou escolha outra coisa.
 # tr: تابع من حيث توقفت، أو اختر شيئًا آخر.
 t-70ab2a55 = تابع من حيث توقفت، أو اختر شيئًا آخر.
-
-# pt: Ctrl K
-# tr: Ctrl K
-t-68ac7325 = Ctrl K
 
 # pt: Da sua playlist
 # tr: من قائمة تشغيلك
@@ -10772,6 +11284,10 @@ t-a01e6266 = تشغيل كل شيء عشوائيًا
 # pt: busca qualquer coisa
 # tr: ابحث عن أي شيء
 t-c7cfc270 = ابحث عن أي شيء
+
+# pt: escondida
+# tr: مخفي
+t-5cb70717 = مخفي
 
 # pt: horas de música
 # tr: ساعات من الموسيقى
@@ -11061,9 +11577,9 @@ t-9831da1d = إخفاء
 # tr: قائمة تشغيل والمزيد…
 t-2e164bf2 = قائمة تشغيل والمزيد…
 
-# pt: Ponha um .lrc ao lado do arquivo, ou deixe o app baixar do LRCLIB quando a faixa tocar.
-# tr: ضع ملف .lrc بجانب الملف، أو دع التطبيق ينزّل من LRCLIB عند تشغيل الأغنية.
-t-b703bb50 = ضع ملف .lrc بجانب الملف، أو دع التطبيق ينزّل من LRCLIB عند تشغيل الأغنية.
+# pt: Ponha um .lrc ao lado do arquivo, deixe o app baixar do LRCLIB quando a faixa tocar, ou procure nos seus plugins.
+# tr: ضع ملف .lrc بجانب الملف، ودع التطبيق يُنزل الكلمات من LRCLIB عند تشغيل المقطع، أو ابحث في إضافاتك.
+t-bd13fea2 = ضع ملف .lrc بجانب الملف، ودع التطبيق يُنزل الكلمات من LRCLIB عند تشغيل المقطع، أو ابحث في إضافاتك.
 
 # pt: Pôr na fila
 # tr: إضافة إلى قائمة الانتظار
@@ -11137,6 +11653,10 @@ t-ec58f11e = خفّف قاعدة أو بدّل «الكل» بـ«أيٍّ من�
 # tr: الآن: {a0} · {a1}
 t-5e6d867d = الآن: { $a0 } · { $a1 }
 
+# pt: Ao Vivo
+# tr: مباشر
+t-71a67031 = مباشر
+
 # pt: Apagar pasta…
 # tr: حذف المجلد…
 t-4091d78c = حذف المجلد…
@@ -11148,6 +11668,10 @@ t-168a3a55 = حذف…
 # pt: Arquivos que saíram da coleção (movidos ou apagados)
 # tr: ملفات غادرت المجموعة (نُقلت أو حُذفت)
 t-d033a00b = ملفات غادرت المجموعة (نُقلت أو حُذفت)
+
+# pt: Artista da Bancada
+# tr: فنان الاختبار
+t-ff1a69ce = فنان الاختبار
 
 # pt: COMEÇAR DE UM MODELO
 # tr: ابدأ من قالب
@@ -11193,6 +11717,10 @@ t-8ee8c0da = اتركه كما هو
 # tr: التراجع عن كل الاستبدالات
 t-c11e5b24 = التراجع عن كل الاستبدالات
 
+# pt: Duas Gravações
+# tr: تسجيلان
+t-79d7a97d = تسجيلان
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11232,6 +11760,10 @@ t-53f578eb = قائمة التشغيل هذه فارغة
 # pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
 # tr: خرجت هذه الملفات من المجموعة، لكن هناك نسخة أخرى بالعنوان نفسه. حدّد الملفات التي ستحل محلها؛ لن يتغير أي ملف.
 t-591b6ace = خرجت هذه الملفات من المجموعة، لكن هناك نسخة أخرى بالعنوان نفسه. حدّد الملفات التي ستحل محلها؛ لن يتغير أي ملف.
+
+# pt: Estúdio
+# tr: استوديو
+t-9279ba8a = استوديو
 
 # pt: Exportar {a0}
 # tr: تصدير {a0}
@@ -11345,13 +11877,9 @@ t-5351826b = قائمة تشغيل
 # tr: للطريق
 t-fa45ff46 = للطريق
 
-# pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
-# tr: «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
-t-a55a6d49 = «طلب» يرسله إلى خط المعالجة: يبحث وينزّل ويوصله إلى الهاتف.
-
-# pt: Playlist dinâmica
-# tr: قائمة تشغيل ديناميكية
-t-2d5a9c23 = قائمة تشغيل ديناميكية
+# pt: Pedir manda à Esteira: ela procura nos seus plugins e no Soulseek, baixa e põe na coleção.
+# tr: “طلب” يرسله إلى خط المعالجة: يبحث في إضافاتك وعلى Soulseek، وينزّله ويضعه في المجموعة.
+t-046e296f = “طلب” يرسله إلى خط المعالجة: يبحث في إضافاتك وعلى Soulseek، وينزّله ويضعه في المجموعة.
 
 # pt: Procurando substitutas…
 # tr: جارٍ البحث عن بدائل…
@@ -11473,6 +12001,10 @@ t-e00c22e0 = و
 # tr: أكثر من نسخة: راجعها
 t-589d17f4 = أكثر من نسخة: راجعها
 
+# pt: minutos
+# tr: دقائق
+t-adcbd078 = دقائق
+
 # pt: não
 # tr: لا
 t-7c7572e0 = لا
@@ -11521,6 +12053,10 @@ t-cb3d1cb6 = ألبومات { $artista } الناقصة
 # tr: تم استيراد «{nome}»
 t-f40cab2c = تم استيراد «{ $nome }»
 
+# pt: Abrir o site do plugin
+# tr: فتح موقع الإضافة
+t-742af1e9 = فتح موقع الإضافة
+
 # pt: Ao mesmo tempo
 # tr: في الوقت نفسه
 t-933c3135 = في الوقت نفسه
@@ -11529,21 +12065,65 @@ t-933c3135 = في الوقت نفسه
 # tr: التنزيل عبر الإضافات أولًا
 t-2781b730 = التنزيل عبر الإضافات أولًا
 
+# pt: Conferir o serviço agora
+# tr: تحقق من الخدمة الآن
+t-67003ffc = تحقق من الخدمة الآن
+
 # pt: Editar
 # tr: تعديل
 t-39461426 = تعديل
+
+# pt: Editar a ficha
+# tr: تعديل الوصف
+t-6e4c67b8 = تعديل الوصف
 
 # pt: Escolher arquivo
 # tr: اختر ملفًا
 t-f4bb09b3 = اختر ملفًا
 
+# pt: Escolher arquivo…
+# tr: اختيار ملف…
+t-dbd736cd = اختيار ملف…
+
+# pt: Falta um programa
+# tr: يوجد برنامج ناقص
+t-93caf61a = يوجد برنامج ناقص
+
 # pt: Instalados
 # tr: المثبّتة
 t-cb51f753 = المثبّتة
 
+# pt: Lista de bloqueio
+# tr: قائمة الحظر
+t-ea7c5121 = قائمة الحظر
+
+# pt: Livre
+# tr: بلا حد
+t-de816d39 = بلا حد
+
+# pt: Navegador dos plugins
+# tr: متصفح الإضافات
+t-bca48438 = متصفح الإضافات
+
+# pt: Navegadores e programas que os plugins não podem usar. Vale assim que você salva
+# tr: المتصفحات والبرامج التي لا تستطيع الإضافات استخدامها. يسري فور الحفظ
+t-d3f8d2ab = المتصفحات والبرامج التي لا تستطيع الإضافات استخدامها. يسري فور الحفظ
+
 # pt: Nenhum plugin instalado
 # tr: لا توجد إضافات مثبّتة
 t-ff232526 = لا توجد إضافات مثبّتة
+
+# pt: Nenhum. O app não traz nem procura um: escolha o .zip do navegador e o app monta a ficha
+# tr: لا شيء. التطبيق لا يحضره ولا يبحث عنه: اختر ملف .zip الخاص بالمتصفح وسيبني التطبيق البيان.
+t-35ecac9d = لا شيء. التطبيق لا يحضره ولا يبحث عنه: اختر ملف .zip الخاص بالمتصفح وسيبني التطبيق البيان.
+
+# pt: O arquivo de {nome} sumiu. Escolha de novo
+# tr: ملف {nome} مفقود. اختره من جديد
+t-c75276b4 = ملف { $nome } مفقود. اختره من جديد
+
+# pt: O arquivo do navegador sumiu. Escolha de novo
+# tr: ملف المتصفح مفقود. اختره من جديد
+t-e8f85e88 = ملف المتصفح مفقود. اختره من جديد
 
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: في ملف قواعدك خطأ وهو غير مفعّل. قواعد التطبيق ما زالت سارية.
@@ -11561,6 +12141,14 @@ t-72b24dcd = طلب التأكيد
 # tr: الإضافات برامج مستقلة: توفّر أماكن أكثر للبحث عن الكلمات والبيانات والموسيقى.
 t-5f775124 = الإضافات برامج مستقلة: توفّر أماكن أكثر للبحث عن الكلمات والبيانات والموسيقى.
 
+# pt: Precisa do navegador
+# tr: يحتاج إلى متصفح
+t-fb57e412 = يحتاج إلى متصفح
+
+# pt: Precisa do programa {p}, que não está instalado
+# tr: يحتاج إلى البرنامج {p}، وهو غير مثبّت
+t-89d184ab = يحتاج إلى البرنامج { $p }، وهو غير مثبّت
+
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: عدد الطلبات التي تنزّلها الإضافات معًا
 t-c5814c7d = عدد الطلبات التي تنزّلها الإضافات معًا
@@ -11573,9 +12161,17 @@ t-752ec18d = القواعد
 # tr: يُقبل .fext أو .zip. يعرض التطبيق ما تفعله قبل التثبيت
 t-adb78637 = يُقبل .fext أو .zip. يعرض التطبيق ما تفعله قبل التثبيت
 
+# pt: Solte aqui um ou vários plugins
+# tr: أفلِت إضافة أو أكثر هنا
+t-1edd5395 = أفلِت إضافة أو أكثر هنا
+
 # pt: Suas regras
 # tr: قواعدك
 t-a95345d7 = قواعدك
+
+# pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
+# tr: به خطأ، ولا تستطيع أي إضافة استخدام متصفح حتى تُصلحه. {e}
+t-27863f3a = به خطأ، ولا تستطيع أي إضافة استخدام متصفح حتى تُصلحه. { $e }
 
 # pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
 # tr: كل طلب يجرّب إضافات التنزيل. يتدخل Soulseek عندما لا يتوفر لديها أو تفشل
@@ -11588,6 +12184,18 @@ t-ed3e76ff = كل الأنواع
 # pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
 # tr: ملف نصي بما يُسمح به لكل خدمة. يسري فور حفظه
 t-2c7485d3 = ملف نصي بما يُسمح به لكل خدمة. يسري فور حفظه
+
+# pt: Vale para os plugins que aceitam um limite
+# tr: ينطبق على الإضافات التي تقبل حدًا
+t-bfc4c342 = ينطبق على الإضافات التي تقبل حدًا
+
+# pt: Velocidade máxima
+# tr: أقصى سرعة
+t-605dd82b = أقصى سرعة
+
+# pt: ficha gerada pelo app
+# tr: وصف أنشأه التطبيق
+t-d58aeafd = وصف أنشأه التطبيق
 
 # pt: regra do app
 # tr: قاعدة التطبيق
@@ -11644,6 +12252,10 @@ t-d9e778f3 = لا توجد إضافة مفعّلة تفعل هذا
 # pt: Não deu certo
 # tr: لم ينجح ذلك
 t-bd5d2f05 = لم ينجح ذلك
+
+# pt: Os plugins ligados não sabem procurar por nome: eles só recebem links.
+# tr: الإضافات المفعّلة لا تستطيع البحث بالاسم: إنها تستقبل الروابط فقط.
+t-19fee8f1 = الإضافات المفعّلة لا تستطيع البحث بالاسم: إنها تستقبل الروابط فقط.
 
 # pt: Perguntando aos plugins
 # tr: جارٍ سؤال الإضافات
@@ -11773,6 +12385,10 @@ t-d8316440 = الصق هنا المفتاح والسر الظاهرين في ا�
 # tr: متصل باسم {a0}{fila}
 t-e5fecfb6 = متصل باسم { $a0 }{ $fila }
 
+# pt: Conectado; aparece quando algo tocar
+# tr: متصل؛ يظهر عند تشغيل أي شيء
+t-35ced60d = متصل؛ يظهر عند تشغيل أي شيء
+
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: انسخ «Application ID» والصقه هنا. يجب أن يكون Discord مفتوحًا على هذا الكمبيوتر.
 t-c92e617b = انسخ «Application ID» والصقه هنا. يجب أن يكون Discord مفتوحًا على هذا الكمبيوتر.
@@ -11780,6 +12396,10 @@ t-c92e617b = انسخ «Application ID» والصقه هنا. يجب أن يكو
 # pt: Copie o “User token” e cole aqui.
 # tr: انسخ «User token» والصقه هنا.
 t-b06a6757 = انسخ «User token» والصقه هنا.
+
+# pt: Cover Art Archive · quando as músicas não trazem a capa certa
+# tr: Cover Art Archive · عندما لا تحمل أغانيك الغلاف الصحيح
+t-70acf494 = Cover Art Archive · عندما لا تحمل أغانيك الغلاف الصحيح
 
 # pt: Criar chave
 # tr: إنشاء مفتاح
@@ -11792,6 +12412,10 @@ t-1d0b693e = أنشئ تطبيقًا في Discord Developer Portal باسم Audi
 # pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
 # tr: أنشئ مفتاح API في Last.fm (ضع Audiophile في “Application name”). منذ 01/12/2026 يتطلب المفتاح الجديد Last.fm Pro؛ أما المفتاح الذي لديك فيواصل تسجيل الاستماعات مجانًا. بدون Pro، يبقى ListenBrainz الخيار المجاني.
 t-ac455487 = أنشئ مفتاح API في Last.fm (ضع Audiophile في “Application name”). منذ 01/12/2026 يتطلب المفتاح الجديد Last.fm Pro؛ أما المفتاح الذي لديك فيواصل تسجيل الاستماعات مجانًا. بدون Pro، يبقى ListenBrainz الخيار المجاني.
+
+# pt: Desconectar
+# tr: قطع الاتصال
+t-880d013c = قطع الاتصال
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: في الخلفية · على الكمبيوتر فقط
@@ -11824,10 +12448,6 @@ t-1f555242 = LRCLIB · للأغاني بلا كلمات فقط
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · تم تنزيل {a0} حتى الآن
 t-048e6917 = LRCLIB · تم تنزيل { $a0 } حتى الآن
-
-# pt: Ligado; aparece quando algo tocar
-# tr: مفعّل؛ يظهر عند تشغيل شيء
-t-3437d17f = مفعّل؛ يظهر عند تشغيل شيء
 
 # pt: Mostrando o que está tocando
 # tr: يعرض ما يُشغَّل
@@ -11913,6 +12533,10 @@ t-bb9bcfa9 = "الوجه الثاني"
 # tr: -حي
 t-cdc19cfa = -حي
 
+# pt: -palavra tira, *parte casa o fim
+# tr: -كلمة تستبعد، *جزء يطابق النهاية
+t-63f3343a = -كلمة تستبعد، *جزء يطابق النهاية
+
 # pt: A busca não saiu
 # tr: لم يُرسل البحث
 t-342f267f = لم يُرسل البحث
@@ -11936,6 +12560,10 @@ t-8a109dd1 = ردّت الشبكة منذ { $n } د.
 # pt: A rede respondeu.
 # tr: ردّت الشبكة.
 t-3121cebd = ردّت الشبكة.
+
+# pt: A rede também ignora o nome de alguns artistas: nesse caso, procure só pelo nome da música ou do álbum.
+# tr: تتجاهل الشبكة أسماء بعض الفنانين أيضًا: في هذه الحالة، ابحث باسم الأغنية أو الألبوم فقط.
+t-15273827 = تتجاهل الشبكة أسماء بعض الفنانين أيضًا: في هذه الحالة، ابحث باسم الأغنية أو الألبوم فقط.
 
 # pt: A senha fica neste computador
 # tr: تبقى كلمة المرور على هذا الكمبيوتر
@@ -12049,13 +12677,13 @@ t-6b7ffd90 = عمليات البحث التلقائية
 # tr: عمليات البحث التي كانت تجد النتائج أصبحت تعود فارغة عدة مرات متتالية. الخادم عادةً يُوقف عمليات بحث الحساب لفترة بعد كثير منها في وقت قصير. أوقفتُ عمليات البحث التلقائية؛ انتظر بضع ساعات وحاول مرة أخرى.
 t-4d98d75d = عمليات البحث التي كانت تجد النتائج أصبحت تعود فارغة عدة مرات متتالية. الخادم عادةً يُوقف عمليات بحث الحساب لفترة بعد كثير منها في وقت قصير. أوقفتُ عمليات البحث التلقائية؛ انتظر بضع ساعات وحاول مرة أخرى.
 
-# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
-# tr: يُبحث عن كل عنصر على حدة، عنصر كل {m} دقيقة بالتناوب. تفتح النتائج الجديدة تبويبًا وتنبّهك.
-t-d4f9b4cc = يُبحث عن كل عنصر على حدة، عنصر كل { $m } دقيقة بالتناوب. تفتح النتائج الجديدة تبويبًا وتنبّهك.
+# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.
+# tr: يُبحث عن كل عنصر وحده، مرة كل {m} دقيقة، بالتناوب. عند ظهور شيء جديد يُعلمك التطبيق؛ و“ابحث الآن” يعرض النتائج.
+t-364dd056 = يُبحث عن كل عنصر وحده، مرة كل { $m } دقيقة، بالتناوب. عند ظهور شيء جديد يُعلمك التطبيق؛ و“ابحث الآن” يعرض النتائج.
 
-# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.
-# tr: يُبحث عن كل عنصر على حدة، عنصرًا في كل مرة، أثناء اتصال Soulseek. تفتح النتائج الجديدة تبويبًا وتنبّهك.
-t-bb6c1d6e = يُبحث عن كل عنصر على حدة، عنصرًا في كل مرة، أثناء اتصال Soulseek. تفتح النتائج الجديدة تبويبًا وتنبّهك.
+# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.
+# tr: يُبحث عن كل عنصر وحده، واحدًا تلو الآخر، عندما يكون Soulseek متصلًا. عند ظهور شيء جديد يُعلمك التطبيق؛ و“ابحث الآن” يعرض النتائج.
+t-d83e2bd4 = يُبحث عن كل عنصر وحده، واحدًا تلو الآخر، عندما يكون Soulseek متصلًا. عند ظهور شيء جديد يُعلمك التطبيق؛ و“ابحث الآن” يعرض النتائج.
 
 # pt: Cada usuário responde quando pode; os primeiros resultados costumam chegar em segundos.
 # tr: يرد كل مستخدم عندما يستطيع؛ وتصل أولى النتائج عادةً خلال ثوانٍ.
@@ -12148,10 +12776,6 @@ t-f55dea07 = إلغاء التجاهل
 # pt: Desbanir
 # tr: إلغاء الحظر
 t-dab86653 = إلغاء الحظر
-
-# pt: Desconectar
-# tr: قطع الاتصال
-t-880d013c = قطع الاتصال
 
 # pt: Entra no Soulseek sozinho quando o Audiophile abre
 # tr: يسجّل الدخول إلى Soulseek تلقائيًا عند فتح Audiophile
@@ -12445,9 +13069,9 @@ t-13f2e7d1 = الجودة
 # tr: عندما يطلب أحد ملفًا من مجلداتك المشاركة، يظهر الإرسال هنا.
 t-f21ff1b7 = عندما يطلب أحد ملفًا من مجلداتك المشاركة، يظهر الإرسال هنا.
 
-# pt: Quem compartilha recebe mais. As pastas ficam nas configurações do Soulseek.
-# tr: من يشارك يحصل على المزيد. توجد المجلدات في إعدادات Soulseek.
-t-2a2a3d09 = من يشارك يحصل على المزيد. توجد المجلدات في إعدادات Soulseek.
+# pt: Quem compartilha recebe mais. A pasta da coleção já é compartilhada, só com as músicas e o que acompanha os discos.
+# tr: من يشارك يحصل على المزيد. مجلد المجموعة مشترك أصلًا، ويضم الموسيقى وما يرافق الألبومات فقط.
+t-45e6ee52 = من يشارك يحصل على المزيد. مجلد المجموعة مشترك أصلًا، ويضم الموسيقى وما يرافق الألبومات فقط.
 
 # pt: Quem não é amigo vê que existem, mas não consegue baixar
 # tr: غير الأصدقاء يرون أنها موجودة لكن لا يستطيعون التنزيل
@@ -12472,6 +13096,10 @@ t-67efceea = إذا سألت عن Audiophile فاسمح بذلك. قد يمنع 
 # pt: Sem descrição.
 # tr: بلا وصف.
 t-c5839c79 = بلا وصف.
+
+# pt: Sem fila
+# tr: بلا قائمة انتظار
+t-38e2c2aa = بلا قائمة انتظار
 
 # pt: Sem perda
 # tr: بدون فقدان
@@ -12564,10 +13192,6 @@ t-baad6515 = استخدم اسم الحساب وكلمة مروره في Soulsee
 # pt: Usuário
 # tr: المستخدم
 t-dfc329d2 = المستخدم
-
-# pt: Vaga livre
-# tr: مكان شاغر
-t-176e271e = مكان شاغر
 
 # pt: Vagas · livre agora
 # tr: الأماكن · شاغرة الآن
@@ -13565,6 +14189,10 @@ t-995d403b = ما تفضّل ألا تراه في التوصيات.
 # tr: طلباته تتقدم
 t-3b8d39a5 = طلباته تتقدم
 
+# pt: Para isso, use a sua conta do Soulseek.
+# tr: استخدم حسابك على Soulseek لهذا.
+t-fd47b1ad = استخدم حسابك على Soulseek لهذا.
+
 # pt: Para mim
 # tr: لي
 t-3f143d9e = لي
@@ -13624,6 +14252,10 @@ t-bcf2d29c = مغادرة الغرفة
 # pt: Salas aparecem ao conectar
 # tr: تظهر الغرف عند الاتصال
 t-e80b2d52 = تظهر الغرف عند الاتصال
+
+# pt: Salas, mensagens e amigos do Soulseek.
+# tr: غرف Soulseek ورسائله وأصدقاؤه.
+t-c6669e4b = غرف Soulseek ورسائله وأصدقاؤه.
 
 # pt: Sem nota
 # tr: بلا ملاحظة
@@ -13704,10 +14336,6 @@ t-7ea6977b = غرف
 # pt: salas abertas
 # tr: غرف مفتوحة
 t-0f2295ab = غرف مفتوحة
-
-# pt: salas, mensagens e amigos usam a sua conta do Soulseek
-# tr: الغرف والرسائل والأصدقاء تستخدم حسابك في Soulseek
-t-a8fdf470 = الغرف والرسائل والأصدقاء تستخدم حسابك في Soulseek
 
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · غرفة {dono} الخاصة
@@ -14097,10 +14725,6 @@ t-ab759434 = اختر شيئًا من المجموعة، أو من البحث (C
 # tr: لا توجد كلمات لهذه الأغنية.
 t-bce221d6 = لا توجد كلمات لهذه الأغنية.
 
-# pt: Fila
-# tr: قائمة الانتظار
-t-2f183caf = قائمة الانتظار
-
 # pt: Fila · {a0}
 # tr: قائمة الانتظار · {a0}
 t-a54af4ad = قائمة الانتظار · { $a0 }
@@ -14117,9 +14741,9 @@ t-19bad85d = بدون غناء
 # tr: خيارات أخرى
 t-e0a98dcc = خيارات أخرى
 
-# pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
-# tr: لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
-t-3caeccc2 = لا يوجد لدى LRCLIB هذه الأغنية. ضع ملف .lrc بالاسم نفسه بجانب الأغنية وستظهر هنا متزامنة.
+# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
+# tr: LRCLIB لا يحتوي على هذا. ابحث في إضافاتك (أنت › الإضافات، تبويب الكلمات) أو ضع ملف .lrc بالاسم نفسه بجانب المقطع.
+t-1e96111b = LRCLIB لا يحتوي على هذا. ابحث في إضافاتك (أنت › الإضافات، تبويب الكلمات) أو ضع ملف .lrc بالاسم نفسه بجانب المقطع.
 
 # pt: Onde mais está
 # tr: أين توجد أيضًا
@@ -14205,6 +14829,10 @@ t-f17653a2 = النشاط: التنزيلات وPipeline (Ctrl E)
 # tr: الإعدادات (Ctrl ,)
 t-b895928b = الإعدادات (Ctrl ,)
 
+# pt: Estatísticas: o que você mais ouviu
+# tr: الإحصاءات: ما استمعت إليه أكثر
+t-42285192 = الإحصاءات: ما استمعت إليه أكثر
+
 # pt: Fechar (Ctrl W)
 # tr: إغلاق (Ctrl W)
 t-b360458f = إغلاق (Ctrl W)
@@ -14213,9 +14841,13 @@ t-b360458f = إغلاق (Ctrl W)
 # tr: ملاحظات: الإبلاغ عن مشكلة أو اقتراح فكرة
 t-92de8eee = ملاحظات: الإبلاغ عن مشكلة أو اقتراح فكرة
 
-# pt: Você
-# tr: أنت
-t-24fc469e = أنت
+# pt: Mais abas
+# tr: علامات تبويب إضافية
+t-4609f34e = علامات تبويب إضافية
+
+# pt: Você: ferramentas, Tutorial e Feedback
+# tr: أنت: الأدوات والدليل التعليمي والملاحظات
+t-8c9d9b10 = أنت: الأدوات والدليل التعليمي والملاحظات
 
 # pt: Voltar (Alt ←)
 # tr: رجوع (Alt ←)
@@ -14356,14 +14988,6 @@ t-32f05c5c = جارٍ البحث عن كلمات أفضل…
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: إلى سلة مهملات التطبيق: {lista}. ينتقل التقييم والإعجاب إلى النسخة الباقية، وتُحدَّث قوائم التشغيل.
 t-22a5d88b = إلى سلة مهملات التطبيق: { $lista }. ينتقل التقييم والإعجاب إلى النسخة الباقية، وتُحدَّث قوائم التشغيل.
-
-# pt: faixa
-# tr: أغنية
-t-d14c07b0 = أغنية
-
-# pt: faixas
-# tr: أغانٍ
-t-3db037f9 = أغانٍ
 
 # pt: {a0} na lixeira do app
 # tr: {a0} في سلة مهملات التطبيق
@@ -14605,9 +15229,9 @@ t-8d5d7ab4 = 05 Lighthouse.flac
 # tr: شيء ما في الطيف لا يبدو بلا فقد
 t-b67df90a = شيء ما في الطيف لا يبدو بلا فقد
 
-# pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
-# tr: الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
-t-05c8406e = الفنان، الألبوم، المقطع…  (-كلمة تستبعد، *جزء يطابق النهاية)
+# pt: Artista, álbum, faixa…
+# tr: الفنان، الألبوم، الأغنية…
+t-a8693280 = الفنان، الألبوم، الأغنية…
 
 # pt: As buscas voltaram a achar resultados. As automáticas seguem.
 # tr: عادت عمليات البحث تجد نتائج. التلقائية مستمرة.

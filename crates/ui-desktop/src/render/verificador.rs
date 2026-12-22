@@ -60,8 +60,9 @@ impl Casca {
             .flex_wrap()
             .items_center()
             .justify_between()
+            .flex_wrap()
             .gap(px(12.0))
-            .child(Self::cabecalho(
+            .child(Self::cabecalho_flex(
                 tr!("Verificador"),
                 tr!("Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado."),
                 v,

@@ -310,7 +310,8 @@ impl Casca {
         let (icone, sub) = match &q.navegador {
             Situacao::Nenhum => (
                 "globe",
-                tr!("Nenhum. O app não traz nem procura um: escolha o .zip ou o browser.json dele").to_owned(),
+                tr!("Nenhum. O app não traz nem procura um: escolha o .zip do navegador e o app monta a ficha")
+                    .to_owned(),
             ),
             Situacao::Pronto(n) if n.ficha.gerada => (
                 "globe",

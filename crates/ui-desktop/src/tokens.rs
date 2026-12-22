@@ -98,6 +98,9 @@ pub struct Tokens {
     /// nome → (resposta em s, amortecimento)
     pub molas: HashMap<String, (f32, f32)>,
     pub duracao_ms: HashMap<String, u32>,
+    /// `[layout]`: larguras e alturas mínimas e máximas de peças que encolhem (rótulos, abas, menus);
+    /// também `[stroke]`, com o prefixo "stroke-"
+    pub layout: HashMap<String, f32>,
     pub som: Som,
     pub alvo_min: f32,
 }
@@ -197,6 +200,21 @@ impl Tokens {
             .iter()
             .filter_map(|(k, v)| Some((k.clone(), numero(v)?)))
             .collect();
+        // `[layout]` pelo nome; `[stroke]` como "stroke-<nome>" (o anel de foco, por exemplo)
+        let mut layout: HashMap<String, f32> = raiz
+            .get("layout")
+            .and_then(|v| v.as_table())
+            .into_iter()
+            .flatten()
+            .filter_map(|(k, v)| Some((k.clone(), numero(v)?)))
+            .collect();
+        layout.extend(
+            raiz.get("stroke")
+                .and_then(|v| v.as_table())
+                .into_iter()
+                .flatten()
+                .filter_map(|(k, v)| Some((format!("stroke-{k}"), numero(v)?))),
+        );
         Ok(Self {
             escuro: papeis(&raiz, "dark")?,
             claro: papeis(&raiz, "light")?,
@@ -229,6 +247,7 @@ impl Tokens {
             espaco,
             molas,
             duracao_ms,
+            layout,
             som: Som {
                 nivel_db: num(som, "level-db", "sound")?,
                 abaixar_db: num(som, "duck-db", "sound")?,
@@ -248,6 +267,11 @@ impl Tokens {
 
     pub fn esp(&self, nome: &str) -> f32 {
         self.espaco.get(nome).copied().unwrap_or(8.0)
+    }
+
+    /// Uma medida de `[layout]` (px lógicos).
+    pub fn medida(&self, nome: &str) -> f32 {
+        self.layout.get(nome).copied().unwrap_or(0.0)
     }
 }
 

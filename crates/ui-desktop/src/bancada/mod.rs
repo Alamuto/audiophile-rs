@@ -567,7 +567,12 @@ pub fn entregar(passo: Passo, window: &mut Window, cx: &mut App) {
             window.dispatch_event(e, cx);
         }
         Passo::Tecla(k) => {
-            window.dispatch_keystroke(k, cx);
+            // como o sistema: a tecla desce e sobe (um botão com foco atende Enter e Espaço ao subir)
+            window.dispatch_keystroke(k.clone(), cx);
+            window.dispatch_event(
+                gpui_kit::PlatformInput::KeyUp(gpui_kit::KeyUpEvent { keystroke: k }),
+                cx,
+            );
         }
     }
 }

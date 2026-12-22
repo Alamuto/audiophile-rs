@@ -388,10 +388,6 @@ t-12e7e3b2 = Het album van het nummer
 # tr: Zuiver zwart (OLED)
 t-08b70902 = Zuiver zwart (OLED)
 
-# pt: Repetir
-# tr: Herhalen
-t-2f63872e = Herhalen
-
 # pt: Rápidas (miniaturas)
 # tr: Snel (miniaturen)
 t-e5d457e6 = Snel (miniaturen)
@@ -556,10 +552,6 @@ t-dba5aa4b = De nummers blijven in de bibliotheek; alleen de afspeellijst verdwi
 # tr: Ontbrekende nummers downloaden (Soulseek)
 t-6d9ac1ec = Ontbrekende nummers downloaden (Soulseek)
 
-# pt: Baixar no celular
-# tr: Downloaden naar telefoon
-t-5b02bc87 = Downloaden naar telefoon
-
 # pt: Completar a discografia de {art}
 # tr: Discografie van {art} aanvullen
 t-a0787559 = Discografie van { $art } aanvullen
@@ -708,6 +700,10 @@ t-43d7eed4 = Wachten op de pc…
 # tr: Uit favorieten halen
 t-780974fa = Uit favorieten halen
 
+# pt: Você
+# tr: Jij
+t-24fc469e = Jij
+
 # pt: Atualizações
 # tr: Updates
 t-1a47f822 = Updates
@@ -771,10 +767,6 @@ t-75dd0d96 = Indelen
 # pt: Procurar música nova
 # tr: Nieuwe muziek zoeken
 t-7073b0ab = Nieuwe muziek zoeken
-
-# pt: Recentes
-# tr: Recent
-t-84b09776 = Recent
 
 # pt: Tocando da biblioteca
 # tr: Afspelen vanuit bibliotheek
@@ -1255,6 +1247,10 @@ t-1b59a9fd = Album{ $ano }
 # pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
 # tr:  en gaat bij synchroniseren naar de pc; wat op de pc speelde telt hier ook.
 t-816e1874 = {""} en gaat bij synchroniseren naar de pc; wat op de pc speelde telt hier ook.
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
+t-bd5cb77e = Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
 
 # pt: Anos {d}
 # tr: De jaren {d}
@@ -2291,6 +2287,10 @@ t-38bfb2c3 = De pc openen
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
 # tr: De 200 meest beluisterde en de “Favorieten” worden bewaard en spelen ook zonder internet. Je kunt het aantal wijzigen, artiesten, albums en playlists toevoegen en een opslaglimiet instellen.
 t-c7579176 = De 200 meest beluisterde en de “Favorieten” worden bewaard en spelen ook zonder internet. Je kunt het aantal wijzigen, artiesten, albums en playlists toevoegen en een opslaglimiet instellen.
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
+# tr: De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
+t-b24c635f = De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
 
 # pt: Chamando o PC…
 # tr: Verbinden met de pc…
@@ -3768,9 +3768,21 @@ t-a644312c = meldt zich voortaan vanzelf aan bij het openen
 # tr: geen account ingesteld; meld je aan bij Soulseek › Account
 t-dcf833a7 = geen account ingesteld; meld je aan bij Soulseek › Account
 
+# pt: Lista de bloqueio com erro
+# tr: De blokkeerlijst bevat een fout
+t-a278c1b0 = De blokkeerlijst bevat een fout
+
+# pt: bloqueado em bloqueio.toml
+# tr: geblokkeerd in bloqueio.toml
+t-88a1e233 = geblokkeerd in bloqueio.toml
+
 # pt: escolha a pasta da coleção primeiro
 # tr: kies eerst de map van de collectie
 t-e8148594 = kies eerst de map van de collectie
+
+# pt: nenhum plugin ligado atende este site
+# tr: geen ingeschakelde plug-in verwerkt deze site
+t-eb592766 = geen ingeschakelde plug-in verwerkt deze site
 
 # pt: nenhum plugin tem esta música
 # tr: geen enkele plug-in heeft deze muziek
@@ -3820,6 +3832,42 @@ t-340669cb = pakketversie die Audiophile niet kent
 # tr: {plugin} heeft geen versie voor deze computer
 t-609f4f27 = { $plugin } heeft geen versie voor deze computer
 
+# pt: a ficha veio no pacote; edite-a você mesmo
+# tr: het manifest kwam mee in het pakket; bewerk het zelf
+t-fdd01e39 = het manifest kwam mee in het pakket; bewerk het zelf
+
+# pt: isto não é um pacote de navegador
+# tr: dit is geen browserpakket
+t-71b10fdf = dit is geen browserpakket
+
+# pt: isto não é um pacote de navegador: não tem browser.json nem um programa para abrir
+# tr: dit is geen browserpakket: er zit geen browser.json in en geen programma om te openen
+t-1bb07703 = dit is geen browserpakket: er zit geen browser.json in en geen programma om te openen
+
+# pt: o navegador dos plugins estava ocupado com outro pedido
+# tr: de plug-in-browser was bezig met een ander verzoek
+t-dd88809d = de plug-in-browser was bezig met een ander verzoek
+
+# pt: o programa do navegador não confere com a ficha (SHA-256)
+# tr: het browserprogramma komt niet overeen met het manifest (SHA-256)
+t-01c21b32 = het browserprogramma komt niet overeen met het manifest (SHA-256)
+
+# pt: o programa do navegador não está no pacote
+# tr: het browserprogramma zit niet in het pakket
+t-65d2b767 = het browserprogramma zit niet in het pakket
+
+# pt: um plugin está usando o navegador agora; tente quando ele terminar
+# tr: een plug-in gebruikt de browser nu; probeer het opnieuw als die klaar is
+t-0d3f6c43 = een plug-in gebruikt de browser nu; probeer het opnieuw als die klaar is
+
+# pt: Navegador
+# tr: Browser
+t-f9f2cc02 = Browser
+
+# pt: desconhecida
+# tr: onbekend
+t-bcb5cbed = onbekend
+
 # pt: nenhum plugin cuida desse link
 # tr: geen enkele plug-in behandelt deze link
 t-883044d9 = geen enkele plug-in behandelt deze link
@@ -3827,6 +3875,22 @@ t-883044d9 = geen enkele plug-in behandelt deze link
 # pt: o plugin demorou demais
 # tr: de plug-in deed er te lang over
 t-33c26c0f = de plug-in deed er te lang over
+
+# pt: o plugin parou com um erro e não disse qual ({e})
+# tr: de plug-in is gestopt met een fout en zei niet welke ({e})
+t-5511750c = de plug-in is gestopt met een fout en zei niet welke ({ $e })
+
+# pt: {plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins
+# tr: {plugin} heeft de plug-in-browser nodig. Kies het bestand ervan bij Instellingen › Plug-ins
+t-4d16bc2a = { $plugin } heeft de plug-in-browser nodig. Kies het bestand ervan bij Instellingen › Plug-ins
+
+# pt: {plugin} precisa do programa {programa}, que não está instalado
+# tr: {plugin} heeft het programma {programa} nodig, dat niet geïnstalleerd is
+t-7bf1a8e9 = { $plugin } heeft het programma { $programa } nodig, dat niet geïnstalleerd is
+
+# pt: o serviço não respondeu o esperado
+# tr: de service gaf niet het verwachte antwoord
+t-9498fdd6 = de service gaf niet het verwachte antwoord
 
 # pt: a página tem {a0} músicas: use o link de um disco só
 # tr: de pagina heeft {a0} nummers: gebruik de link van één album
@@ -3839,6 +3903,10 @@ t-f50fc880 = de site biedt het bestand niet als download aan
 # pt: o site respondeu {a0}
 # tr: de site antwoordde {a0}
 t-90213e25 = de site antwoordde { $a0 }
+
+# pt: o plugin prometia {p} bits e trouxe {v}
+# tr: de plug-in beloofde {p} bits en leverde {v}
+t-97ac61a8 = de plug-in beloofde { $p } bits en leverde { $v }
 
 # pt: o plugin terminou sem trazer nenhum arquivo
 # tr: de plug-in stopte zonder een bestand te leveren
@@ -4144,13 +4212,13 @@ t-b4eb7757 = Arctic Monkeys
 # tr: Björk
 t-e23e0d0b = Björk
 
-# pt: Canal desligado: os aparelhos não falam mais com o PC
-# tr: Kanaal uit: apparaten praten niet meer met de pc
-t-0dcfce74 = Kanaal uit: apparaten praten niet meer met de pc
+# pt: Conexão com o celular ligada: leia o QR no app do celular
+# tr: Telefoonverbinding aan: lees de QR-code in de telefoon-app
+t-c2744de9 = Telefoonverbinding aan: lees de QR-code in de telefoon-app
 
-# pt: Canal dos aparelhos ligado: leia o QR no celular
-# tr: Apparatenkanaal aan: scan de QR-code op je telefoon
-t-bc00912f = Apparatenkanaal aan: scan de QR-code op je telefoon
+# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
+# tr: Verbinding uit: de telefoon kan niets van de pc afspelen of aanvragen tot je hem weer aanzet
+t-0bfeb5ab = Verbinding uit: de telefoon kan niets van de pc afspelen of aanvragen tot je hem weer aanzet
 
 # pt: Código novo: o QR anterior parou de valer
 # tr: Nieuwe code: de vorige QR-code is niet meer geldig
@@ -4216,9 +4284,9 @@ t-7ef2c446 = Radiohead
 # tr: Titãs
 t-784caf2d = Titãs
 
-# pt: Tudo dos prontos
-# tr: Alles van de kant-en-klare bestanden
-t-6ed54dd6 = Alles van de kant-en-klare bestanden
+# pt: Tudo o que a Esteira preparou
+# tr: Alles wat de pipeline heeft voorbereid
+t-c8f3c1a9 = Alles wat de pipeline heeft voorbereid
 
 # pt: artista
 # tr: artiest
@@ -4296,9 +4364,9 @@ t-e50ea0c1 = album
 # tr: albums
 t-580055a1 = albums
 
-# pt: A coleção está vazia. Adicione uma pasta em Configurações.
-# tr: De collectie is leeg. Voeg een map toe in Instellingen.
-t-90d6347f = De collectie is leeg. Voeg een map toe in Instellingen.
+# pt: A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção.
+# tr: De collectie is leeg. Download wat muziek of kies de collectiemap onder Instellingen › Collectie.
+t-22ee8b29 = De collectie is leeg. Download wat muziek of kies de collectiemap onder Instellingen › Collectie.
 
 # pt: Aparelhos
 # tr: Apparaten
@@ -4311,6 +4379,10 @@ t-76aa042f = Weergave
 # pt: Artistas
 # tr: Artiesten
 t-c1be1e9a = Artiesten
+
+# pt: Atalhos do teclado
+# tr: Sneltoetsen
+t-3ec93328 = Sneltoetsen
 
 # pt: Buscar
 # tr: Zoeken
@@ -4355,6 +4427,10 @@ t-34886ab3 = Covers kleur in de app
 # pt: Ctrl ,
 # tr: Ctrl ,
 t-01abd100 = Ctrl ,
+
+# pt: Ctrl /
+# tr: Ctrl /
+t-04abd5b9 = Ctrl /
 
 # pt: Ctrl 0
 # tr: Ctrl 0
@@ -4576,9 +4652,21 @@ t-40c4b200 = Nieuwe afspeellijstmap
 # tr: Nieuwe afspeellijst
 t-338a3033 = Nieuwe afspeellijst
 
+# pt: Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?
+# tr: Het bestand van “{nome}” is niet gevonden. Is het verplaatst of verwijderd?
+t-e00eed69 = Het bestand van “{ $nome }” is niet gevonden. Is het verplaatst of verwijderd?
+
 # pt: Não consegui montar a coleção: {e}
 # tr: De collectie kon niet worden opgebouwd: {e}
 t-fcefcf96 = De collectie kon niet worden opgebouwd: { $e }
+
+# pt: Não deu para tocar esta música.
+# tr: Dit nummer kon niet worden afgespeeld.
+t-5ee9411c = Dit nummer kon niet worden afgespeeld.
+
+# pt: Não deu para tocar “{nome}”. O arquivo pode estar danificado.
+# tr: “{nome}” kon niet worden afgespeeld. Het bestand is misschien beschadigd.
+t-bbd8367c = “{ $nome }” kon niet worden afgespeeld. Het bestand is misschien beschadigd.
 
 # pt: O que você quer ouvir?
 # tr: Waar wil je naar luisteren?
@@ -4612,13 +4700,13 @@ t-6220a706 = In de wachtrij gezet
 # tr: Zwart
 t-da699cdb = Zwart
 
-# pt: Procurar uma configuração
-# tr: Een instelling zoeken
-t-9c80a869 = Een instelling zoeken
-
 # pt: Próxima faixa
 # tr: Volgend nummer
 t-48ec29c7 = Volgend nummer
+
+# pt: Recentes
+# tr: Recent
+t-84b09776 = Recent
 
 # pt: Reduzir movimento
 # tr: Minder beweging
@@ -4720,9 +4808,17 @@ t-f34f409d = nu: één nummer
 # tr: in gebruik
 t-c9f42892 = in gebruik
 
+# pt: faixa
+# tr: nummer
+t-d14c07b0 = nummer
+
 # pt: faixa toca
 # tr: nummer speelt
 t-bc818afd = nummer speelt
+
+# pt: faixas
+# tr: nummers
+t-3db037f9 = nummers
 
 # pt: faixas tocam
 # tr: nummers spelen
@@ -4768,6 +4864,10 @@ t-26175fea = { $n } { $a0 } aan het einde van de wachtrij
 # tr: Albums
 t-e5ac3781 = Albums
 
+# pt: “{nome}” fora da fila
+# tr: “{nome}” uit de wachtrij verwijderd
+t-e3f73788 = “{ $nome }” uit de wachtrij verwijderd
+
 # pt: Adicionar à fila
 # tr: Aan wachtrij toevoegen
 t-aab47f86 = Aan wachtrij toevoegen
@@ -4779,6 +4879,10 @@ t-4a204bfa = Aan afspeellijst toevoegen
 # pt: Amar
 # tr: Favoriet maken
 t-c6a923ac = Favoriet maken
+
+# pt: Baixar no celular
+# tr: Downloaden naar telefoon
+t-5b02bc87 = Downloaden naar telefoon
 
 # pt: Certo, menos disso nesta rádio
 # tr: Oké, minder hiervan op deze radio
@@ -4807,10 +4911,6 @@ t-4e35cdc3 = Naar artiest
 # pt: Ir para o álbum
 # tr: Naar album
 t-3c3e3b3b = Naar album
-
-# pt: Mandar para o celular
-# tr: Naar de telefoon sturen
-t-f33f360b = Naar de telefoon sturen
 
 # pt: Miniplayer
 # tr: Miniplayer
@@ -5076,10 +5176,6 @@ t-cba84f3b = Blauw
 # tr: Omlaag
 t-bb9b5cbe = Omlaag
 
-# pt: Canal, pareamento, nome do PC e o que não vai
-# tr: Kanaal, koppelen, pc-naam en wat niet wordt gesynchroniseerd
-t-1728c903 = Kanaal, koppelen, pc-naam en wat niet wordt gesynchroniseerd
-
 # pt: Ciano
 # tr: Cyaan
 t-76eb05bf = Cyaan
@@ -5107,6 +5203,10 @@ t-59db8794 = Collectie bijgewerkt: { $n } nieuw, { $m } gewijzigd, { $x } verwij
 # pt: Coleção em dia: nada mudou nas pastas.
 # tr: Collectie up-to-date: er is niets veranderd in de mappen.
 t-0bce394d = Collectie up-to-date: er is niets veranderd in de mappen.
+
+# pt: Conexão, pareamento, nome do PC e o que não vai
+# tr: Verbinding, koppelen, pc-naam en wat niet meegaat
+t-45fe5ef8 = Verbinding, koppelen, pc-naam en wat niet meegaat
 
 # pt: Conta, rede, pastas, transferências, conversas e avisos
 # tr: Account, netwerk, mappen, overdrachten, gesprekken en meldingen
@@ -5280,9 +5380,9 @@ t-3d1f28ba = Windows heeft IPv6 niet ingeschakeld
 # tr: Het adres moet beginnen met https://
 t-482c0ec8 = Het adres moet beginnen met https://
 
-# pt: O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)
-# tr: De mapnaam in Klaar (Podcasts) of het pad (Rock/Oud)
-t-05575906 = De mapnaam in Klaar (Podcasts) of het pad (Rock/Oud)
+# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
+# tr: De mapnaam onder Voor de telefoon (Podcasts) of het pad (Rock/Oud)
+t-0b400676 = De mapnaam onder Voor de telefoon (Podcasts) of het pad (Rock/Oud)
 
 # pt: O nome inteiro, como aparece: Simon & Garfunkel
 # tr: De volledige naam, zoals die verschijnt: Simon & Garfunkel
@@ -5644,6 +5744,18 @@ t-bfc9e9f5 = De pipeline is niet gestart: { $e }
 # tr: Bezig
 t-90c43e00 = Bezig
 
+# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
+# tr: Elk verzoek begint weer bij het begin: eerst de site van de link en je plug-ins, daarna Soulseek. Bij veel verzoeken kan dit uren duren.
+t-d64e07ff = Elk verzoek begint weer bij het begin: eerst de site van de link en je plug-ins, daarna Soulseek. Bij veel verzoeken kan dit uren duren.
+
+# pt: Cancelar todos
+# tr: Alles annuleren
+t-1d9e0395 = Alles annuleren
+
+# pt: Cancelar {n} pedidos?
+# tr: {n} verzoeken annuleren?
+t-69bca98f = { $n } verzoeken annuleren?
+
 # pt: Coleção da esteira
 # tr: Pipeline-collectie
 t-47d407bf = Pipeline-collectie
@@ -5692,6 +5804,10 @@ t-36d7861b = { $n } metadatacontrole(s) opslaan
 # tr: Zet de pipeline aan om te zoeken
 t-962a33cb = Zet de pipeline aan om te zoeken
 
+# pt: Na coleção
+# tr: In de collectie
+t-698e4f26 = In de collectie
+
 # pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
 # tr: audiophile.exe naast de app niet gevonden om het profiel uit te voeren
 t-64f5b4f2 = audiophile.exe naast de app niet gevonden om het profiel uit te voeren
@@ -5704,6 +5820,10 @@ t-c467f777 = De instellingen zijn niet opgeslagen: { $e }
 # tr: Het profiel “{nome}” is niet uitgevoerd: {e}
 t-0212dc0f = Het profiel “{ $nome }” is niet uitgevoerd: { $e }
 
+# pt: Pasta Para o celular
+# tr: Map Voor de telefoon
+t-2cd76465 = Map Voor de telefoon
+
 # pt: Pasta da saída extra (ex.: o arquivo em MP3)
 # tr: Map van extra uitvoer (bijv. de MP3-bestanden)
 t-9e2431ec = Map van extra uitvoer (bijv. de MP3-bestanden)
@@ -5711,10 +5831,6 @@ t-9e2431ec = Map van extra uitvoer (bijv. de MP3-bestanden)
 # pt: Pasta de recebidos
 # tr: Map voor ontvangen bestanden
 t-541e1169 = Map voor ontvangen bestanden
-
-# pt: Pasta dos prontos (vai ao celular)
-# tr: Klaar-map (gaat naar de telefoon)
-t-4d840a66 = Klaar-map (gaat naar de telefoon)
 
 # pt: Perfil “{nome}” concluído
 # tr: Profiel “{nome}” voltooid
@@ -5732,6 +5848,10 @@ t-ae07f08a = Profiel “{ $nome }” is met problemen geëindigd (code { $a0 });
 # tr: Zoeken naar een betere versie van {a0}: volg het in het Pipeline-scherm
 t-b3a4e580 = Zoeken naar een betere versie van { $a0 }: volg het in het Pipeline-scherm
 
+# pt: Procurar de novo {n} pedidos?
+# tr: {n} verzoeken opnieuw zoeken?
+t-db29b31f = { $n } verzoeken opnieuw zoeken?
+
 # pt: Procurar versão melhor
 # tr: Een betere versie zoeken
 t-e4c99093 = Een betere versie zoeken
@@ -5740,17 +5860,21 @@ t-e4c99093 = Een betere versie zoeken
 # tr: Een betere versie van alles zoeken
 t-8b816a84 = Een betere versie van alles zoeken
 
-# pt: Prontos
-# tr: Klaar
-t-58f0d64c = Klaar
+# pt: Remoção confirmada: as cópias do celular vão para a lixeira
+# tr: Verwijdering bevestigd: de telefoonkopieën gaan naar de prullenbak
+t-a569ff40 = Verwijdering bevestigd: de telefoonkopieën gaan naar de prullenbak
 
-# pt: Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)
-# tr: Verwijdering bevestigd: de Opus-bestanden verlaten Klaar (ze gaan naar de prullenbak)
-t-0a5e2bfa = Verwijdering bevestigd: de Opus-bestanden verlaten Klaar (ze gaan naar de prullenbak)
+# pt: Rever todos
+# tr: Alles bekijken
+t-8f48f994 = Alles bekijken
 
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Controles verworpen: de bestanden blijven zoals ze zijn
 t-6750deae = Controles verworpen: de bestanden blijven zoals ze zijn
+
+# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
+# tr: Alleen de verzoeken die op jou wachten. De verlanglijst, de quarantaine en je collectie blijven zoals ze zijn.
+t-868c64c8 = Alleen de verzoeken die op jou wachten. De verlanglijst, de quarantaine en je collectie blijven zoals ze zijn.
 
 # pt: Todos
 # tr: Alle
@@ -5856,6 +5980,10 @@ t-15dadee7 = Ik was net ingelogd en zocht naar een album
 # tr: HIERNA
 t-b2c11b9b = HIERNA
 
+# pt: De volta à fila
+# tr: Terug in de wachtrij
+t-70a2d7f7 = Terug in de wachtrij
+
 # pt: JÁ TOCOU
 # tr: AL AFGESPEELD
 t-332cbfb7 = AL AFGESPEELD
@@ -5916,21 +6044,21 @@ t-5d84ee08 = Het netwerk heeft op je zoekopdrachten gereageerd.
 # tr: Niet nu
 t-800b43bc = Niet nu
 
-# pt: Ainda não existe aqui
-# tr: Hier nog niet beschikbaar
-t-23937027 = Hier nog niet beschikbaar
-
 # pt: Amei, na sua biblioteca
 # tr: Favoriet, in je bibliotheek
 t-5f646ea1 = Favoriet, in je bibliotheek
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
-# tr: De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
-t-b24c635f = De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
+# tr: De 200 meest afgespeelde nummers en je “Geliket”-nummers worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. Om meer te bewaren, gebruik “Downloaden naar telefoon” in het menu van een album of nummer.
+t-fb833f42 = De 200 meest afgespeelde nummers en je “Geliket”-nummers worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. Om meer te bewaren, gebruik “Downloaden naar telefoon” in het menu van een album of nummer.
 
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: De meest beluisterde en de “Favorieten” worden al op de telefoon bewaard
 t-e14129e9 = De meest beluisterde en de “Favorieten” worden al op de telefoon bewaard
+
+# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
+# tr: Downloaden. Op Soulseek kan het even in de wachtrij van de ander moeten wachten.
+t-3e0ebbfe = Downloaden. Op Soulseek kan het even in de wachtrij van de ander moeten wachten.
 
 # pt: Baixar o app
 # tr: Download de app
@@ -5956,9 +6084,13 @@ t-0b7338bd = Binnen! De Pipeline wacht ongeveer 2 minuten, voor het geval er mee
 # tr: Aangekomen. De Pipeline ruimt het op.
 t-b0c561df = Aangekomen. De Pipeline ruimt het op.
 
-# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
-# tr: Klik op "Het kanaal aanzetten": de code voor de telefoon verschijnt daarna.
-t-9d90e798 = Klik op "Het kanaal aanzetten": de code voor de telefoon verschijnt daarna.
+# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
+# tr: Klik op "Verbinding aanzetten": de code voor de telefoon verschijnt daarna.
+t-1181ae33 = Klik op "Verbinding aanzetten": de code voor de telefoon verschijnt daarna.
+
+# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
+# tr: Met een plug-in die muziek downloadt, zoek je via het tabblad Plug-ins bij Zoeken of plak je een link. Wat binnenkomt gaat door de Pipeline, net als alles andere.
+t-87fbde9f = Met een plug-in die muziek downloadt, zoek je via het tabblad Plug-ins bij Zoeken of plak je een link. Wat binnenkomt gaat door de Pipeline, net als alles andere.
 
 # pt: Como achar música nova
 # tr: Hoe je nieuwe muziek vindt
@@ -5988,10 +6120,6 @@ t-f138c5cc = Controleer je internetverbinding. De app blijft zelf opnieuw prober
 # tr: Account herstellen
 t-b1a913a0 = Account herstellen
 
-# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
-# tr: Na de download werkt het vanzelf: het controleert of het bestand compleet is, vult gegevens en hoes aan en slaat het op in de juiste map.
-t-fd4f35ca = Na de download werkt het vanzelf: het controleert of het bestand compleet is, vult gegevens en hoes aan en slaat het op in de juiste map.
-
 # pt: Descobertas
 # tr: Ontdekkingen
 t-f63d7c1a = Ontdekkingen
@@ -6004,9 +6132,13 @@ t-50246bf9 = Ontdekken, alleen met wat je al hebt
 # tr: Van Spotify naar hier: waar alles staat
 t-eb651ff1 = Van Spotify naar hier: waar alles staat
 
-# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
-# tr: Geef de voorkeur aan wie een vrije plek heeft: het start meteen. De anderen komen in een wachtrij.
-t-302a7aa8 = Geef de voorkeur aan wie een vrije plek heeft: het start meteen. De anderen komen in een wachtrij.
+# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
+# tr: Kies liever iemand zonder wachtrij: die start meteen. Bij anderen moet je wachten op je beurt.
+t-f629a926 = Kies liever iemand zonder wachtrij: die start meteen. Bij anderen moet je wachten op je beurt.
+
+# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: Hij zoekt wat je vraagt (de site van de link, plugins en Soulseek) en werkt na de download zelfstandig: controleert of het bestand compleet is, vult gegevens en hoes aan, en slaat het op in de juiste map.
+t-f9775371 = Hij zoekt wat je vraagt (de site van de link, plugins en Soulseek) en werkt na de download zelfstandig: controleert of het bestand compleet is, vult gegevens en hoes aan, en slaat het op in de juiste map.
 
 # pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
 # tr: Onder “Verbindingsdiagnose” zie je op de telefoon langs welke weg de muziek binnenkomt en hoeveel data die deze maand heeft gebruikt.
@@ -6024,6 +6156,10 @@ t-cfd3613c = Equalizer
 # tr: Kies de collectiemap, ook als die leeg is: hij wordt vanzelf gedeeld, en anderen zien alleen de muziek en wat bij de albums hoort (songteksten, hoezen, boekje).
 t-e307120a = Kies de collectiemap, ook als die leeg is: hij wordt vanzelf gedeeld, en anderen zien alleen de muziek en wat bij de albums hoort (songteksten, hoezen, boekje).
 
+# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
+# tr: Kies waar je wilt beginnen. Een plug-in is een bestand dat je installeert bij Instellingen; Soulseek vraagt alleen een naam en een wachtwoord.
+t-48deb86a = Kies waar je wilt beginnen. Een plug-in is een bestand dat je installeert bij Instellingen; Soulseek vraagt alleen een naam en een wachtwoord.
+
 # pt: Escolher a pasta da coleção
 # tr: De collectiemap kiezen
 t-77696d25 = De collectiemap kiezen
@@ -6036,13 +6172,17 @@ t-796759a5 = Andere kiezen
 # tr: Map kiezen
 t-32d290e2 = Map kiezen
 
-# pt: Estatísticas, no topo da janela
-# tr: Statistieken, bovenaan het venster
-t-856e5638 = Statistieken, bovenaan het venster
+# pt: Estatísticas: o ícone de barras no topo da janela
+# tr: Statistieken: het staafjespictogram bovenaan het venster
+t-43a231b8 = Statistieken: het staafjespictogram bovenaan het venster
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC bewaart al het geluid en neemt meer ruimte in. MP3 van 320 klinkt al heel goed en downloadt sneller.
 t-d830bd91 = FLAC bewaart al het geluid en neemt meer ruimte in. MP3 van 320 klinkt al heel goed en downloadt sneller.
+
+# pt: Instalar um plugin
+# tr: Een plug-in installeren
+t-8cb7d3d2 = Een plug-in installeren
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: Staat al in je collectie. Luister: de stap wordt gemarkeerd halverwege het nummer.
@@ -6100,6 +6240,10 @@ t-ddb02b96 = Niets gevonden? Probeer alleen de artiest, of een deel van de titel
 # tr: Nu niet
 t-5a4239ab = Nu niet
 
+# pt: Não quero baixar músicas
+# tr: Ik wil geen muziek downloaden
+t-6576c4b0 = Ik wil geen muziek downloaden
+
 # pt: Não uso celular
 # tr: Ik gebruik geen telefoon
 t-1ce798cb = Ik gebruik geen telefoon
@@ -6148,13 +6292,17 @@ t-fba5769f = De telefoon buitenshuis
 # tr: De telefoon heeft een synchronisatie afgerond.
 t-5cb4ba1f = De telefoon heeft een synchronisatie afgerond.
 
-# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
-# tr: Je accountnaam is openbaar, en anderen zien alleen de mappen die je deelt.
-t-876219cb = Je accountnaam is openbaar, en anderen zien alleen de mappen die je deelt.
+# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
+# tr: Je accountnaam is openbaar. Anderen zien alleen de muziek die je deelt en wat bij de albums hoort (songteksten, hoezen, boekje).
+t-c2d43e1b = Je accountnaam is openbaar. Anderen zien alleen de muziek die je deelt en wat bij de albums hoort (songteksten, hoezen, boekje).
 
 # pt: O que a Esteira faz
 # tr: Wat de Pipeline doet
 t-ec81ed7a = Wat de Pipeline doet
+
+# pt: O que são os plugins
+# tr: Wat zijn plug-ins
+t-5ef8dcf5 = Wat zijn plug-ins
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: Wat je van Spotify hebt meegenomen, staat al hier.
@@ -6200,6 +6348,10 @@ t-1c670dc6 = Playlists, in de zijbalk
 # tr: Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 t-c2bc0e3d = Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 
+# pt: Primeiro escolha de onde a música vem, no passo 2.
+# tr: Kies eerst waar de muziek vandaan komt, in stap 2.
+t-42bba1ea = Kies eerst waar de muziek vandaan komt, in stap 2.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
 t-1c8d741f = Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
@@ -6227,6 +6379,14 @@ t-9ff8fa1d = Artiesten volgen
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
+
+# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
+# tr: Dit zijn kleine programma's die je installeert bij Instellingen › Plug-ins. Elk doet één ding: muziek downloaden, teksten ophalen, gegevens corrigeren of links zoeken.
+t-0944958b = Dit zijn kleine programma's die je installeert bij Instellingen › Plug-ins. Elk doet één ding: muziek downloaden, teksten ophalen, gegevens corrigeren of links zoeken.
+
+# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
+# tr: Alleen voor wie Soulseek gebruikt. Wil je het gebruiken, begin dan bij stap 2.
+t-caa796a4 = Alleen voor wie Soulseek gebruikt. Wil je het gebruiken, begin dan bij stap 2.
 
 # pt: Tentar agora
 # tr: Nu proberen
@@ -6288,6 +6448,10 @@ t-21418bb7 = Apparaten bekijken
 # tr: Je deelt {a0}.
 t-8be4fdc3 = Je deelt { $a0 }.
 
+# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Je hebt dit opzijgezet. De app speelt de muziek af die je in de collectiemap zet. Bedenk je het later, dan kom je hier gewoon terug.
+t-5359fd3f = Je hebt dit opzijgezet. De app speelt de muziek af die je in de collectiemap zet. Bedenk je het later, dan kom je hier gewoon terug.
+
 # pt: Você deixou para depois. Quando quiser, é só voltar aqui.
 # tr: Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier terug.
 t-ef6be262 = Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier terug.
@@ -6308,9 +6472,29 @@ t-6eb45c78 = Je zei dat je het niet gebruikt. Als je van gedachte verandert, kom
 # tr: Je deelt al muziek.
 t-d8c6ac85 = Je deelt al muziek.
 
+# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
+# tr: Je hebt al een plug-in die muziek downloadt. Soulseek is optioneel.
+t-b1116115 = Je hebt al een plug-in die muziek downloadt. Soulseek is optioneel.
+
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: Het is een netwerk waarin mensen hun eigen collecties ruilen. Er is geen centrale catalogus: elk resultaat is een bestand op iemands computer.
 t-14d92885 = Het is een netwerk waarin mensen hun eigen collecties ruilen. Er is geen centrale catalogus: elk resultaat is een bestand op iemands computer.
+
+# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
+# tr: “Volgen”, bij een artiest in de Catalogus, in Zoeken: meldt wanneer er een nieuw album uitkomt
+t-63237e59 = “Volgen”, bij een artiest in de Catalogus, in Zoeken: meldt wanneer er een nieuw album uitkomt
+
+# pt: Capa trocada. As músicas não foram alteradas.
+# tr: Hoes gewijzigd. Je nummers zijn niet aangepast.
+t-200c5c0a = Hoes gewijzigd. Je nummers zijn niet aangepast.
+
+# pt: De volta à escolha automática.
+# tr: Terug naar de automatische keuze.
+t-104aad0f = Terug naar de automatische keuze.
+
+# pt: Foto trocada.
+# tr: Foto gewijzigd.
+t-225eb49f = Foto gewijzigd.
 
 # pt: Esconder do Início
 # tr: Verbergen op Start
@@ -6525,6 +6709,10 @@ t-090dbcc9 = Deze lijst voldoet aan “een van” de regels; het filter kan niet
 # tr: Sterren opgeslagen in de app, maar niet in het bestand {nome}{mais}: {motivo}
 t-96f806af = Sterren opgeslagen in de app, maar niet in het bestand { $nome }{ $mais }: { $motivo }
 
+# pt: Faixas de volta à playlist
+# tr: Nummers terug in de afspeellijst
+t-29510b41 = Nummers terug in de afspeellijst
+
 # pt: Já estava em “{nome}”
 # tr: Stond al in “{nome}”
 t-0837e035 = Stond al in “{ $nome }”
@@ -6596,6 +6784,10 @@ t-d8b561d4 = Kon de playlists niet samenvoegen: { $e }
 # pt: Não deu para procurar substitutas: {e}
 # tr: Kan geen vervangers zoeken: {e}
 t-12df6b66 = Kan geen vervangers zoeken: { $e }
+
+# pt: Não deu para trocar: {e}
+# tr: Kon niet wisselen: {e}
+t-0e747f88 = Kon niet wisselen: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: De limiet moet groter zijn dan nul.
@@ -6873,9 +7065,9 @@ t-628fc2e3 = Singles en EP's
 # tr: Info
 t-9ea631c6 = Info
 
-# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ir para o celular
-# tr: {a0} in "{PARA_CELULAR}": vink die afspeellijst aan bij de keuze van het apparaat om hem naar de telefoon te sturen
-t-ea473c47 = { $a0 } in "{ $PARA_CELULAR }": vink die afspeellijst aan bij de keuze van het apparaat om hem naar de telefoon te sturen
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
+# tr: {a0} in "{PARA_CELULAR}": vink deze afspeellijst aan bij de apparaatkeuze zodat hij op de telefoon blijft staan
+t-757381d2 = { $a0 } in "{ $PARA_CELULAR }": vink deze afspeellijst aan bij de apparaatkeuze zodat hij op de telefoon blijft staan
 
 # pt: {a0} em {a1}
 # tr: {a0} in {a1}
@@ -6897,6 +7089,10 @@ t-ab6a51e0 = Hij downloadt muziek van de sites die hij opgeeft.
 # tr: Hij vertelt waar de muziek van een link nog meer te vinden is.
 t-0c9589e2 = Hij vertelt waar de muziek van een link nog meer te vinden is.
 
+# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
+# tr: Het heeft de plug-in-browser nodig, die je op dit scherm kiest.
+t-f7ff214b = Het heeft de plug-in-browser nodig, die je op dit scherm kiest.
+
 # pt: Ele procura dados das músicas.
 # tr: Hij zoekt gegevens van nummers.
 t-3bc1d9f5 = Hij zoekt gegevens van nummers.
@@ -6905,13 +7101,37 @@ t-3bc1d9f5 = Hij zoekt gegevens van nummers.
 # tr: Hij zoekt songteksten.
 t-18b4134c = Hij zoekt songteksten.
 
+# pt: Ficam de fora: {s}
+# tr: Weggelaten: {s}
+t-11ae3bb3 = Weggelaten: { $s }
+
+# pt: Fora do ar agora: {m}
+# tr: Nu offline: {m}
+t-2cbaca20 = Nu offline: { $m }
+
+# pt: Funcionando agora
+# tr: Nu actief
+t-40b9c0d9 = Nu actief
+
+# pt: Funcionando agora: {s}
+# tr: Nu actief: {s}
+t-02df449c = Nu actief: { $s }
+
 # pt: Instalar
 # tr: Installeren
 t-3f2e391f = Installeren
 
+# pt: Instalar todos
+# tr: Alles installeren
+t-bc3778c2 = Alles installeren
+
 # pt: Instalar {nome}?
 # tr: {nome} installeren?
 t-52d090bf = { $nome } installeren?
+
+# pt: Instalar {n} plugins?
+# tr: {n} plug-ins installeren?
+t-d1a9d4f0 = { $n } plug-ins installeren?
 
 # pt: Letras
 # tr: Songteksten
@@ -6921,9 +7141,37 @@ t-9fba25b8 = Songteksten
 # tr: Links
 t-9202088e = Links
 
+# pt: Nenhum serviço funcionando agora
+# tr: Nu geen enkele service actief
+t-f533b240 = Nu geen enkele service actief
+
+# pt: Novidades: {n}
+# tr: Nieuw: {n}
+t-68a679ce = Nieuw: { $n }
+
+# pt: Não deu para remover: {e}
+# tr: Kon niet verwijderen: {e}
+t-43647167 = Kon niet verwijderen: { $e }
+
+# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
+# tr: Het pakket bevatte geen manifest (browser.json), dus de app heeft er een gemaakt. Gekozen programma: {p}. Na de installatie kun je het programma wisselen en het manifest op dit scherm bewerken.
+t-73d59e81 = Het pakket bevatte geen manifest (browser.json), dus de app heeft er een gemaakt. Gekozen programma: { $p }. Na de installatie kun je het programma wisselen en het manifest op dit scherm bewerken.
+
+# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
+# tr: Plug-ins die hem nodig hebben, openen pas weer als je een andere kiest.
+t-246b1337 = Plug-ins die hem nodig hebben, openen pas weer als je een andere kiest.
+
+# pt: Precisa destes programas instalados: {p}
+# tr: Heeft deze programma's nodig die geïnstalleerd moeten zijn: {p}
+t-84e008b4 = Heeft deze programma's nodig die geïnstalleerd moeten zijn: { $p }
+
 # pt: Remover
 # tr: Verwijderen
 t-66a25ebd = Verwijderen
+
+# pt: Remover o navegador dos plugins?
+# tr: De plug-in-browser verwijderen?
+t-037722e8 = De plug-in-browser verwijderen?
 
 # pt: Remover {nome}?
 # tr: {nome} verwijderen?
@@ -6933,17 +7181,53 @@ t-72ad693d = { $nome } verwijderen?
 # tr: Opgegeven sites: {s}
 t-c8ebb11f = Opgegeven sites: { $s }
 
+# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
+# tr: Dit zijn programma's van andere mensen die op je computer draaien met jouw rechten: installeer ze alleen als je de maker vertrouwt.
+t-2d047098 = Dit zijn programma's van andere mensen die op je computer draaien met jouw rechten: installeer ze alleen als je de maker vertrouwt.
+
 # pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
 # tr: Alleen het programma verdwijnt. De opties blijven bewaard voor als je het opnieuw installeert.
 t-5f5de022 = Alleen het programma verdwijnt. De opties blijven bewaard voor als je het opnieuw installeert.
+
+# pt: Usar este
+# tr: Deze gebruiken
+t-ed3ae28d = Deze gebruiken
+
+# pt: Usar {nome} como navegador dos plugins?
+# tr: {nome} als plug-in-browser gebruiken?
+t-e57ed2d3 = { $nome } als plug-in-browser gebruiken?
+
+# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
+# tr: Versie {v}. Plug-ins die een browser nodig hebben, openen deze.
+t-576810c6 = Versie { $v }. Plug-ins die een browser nodig hebben, openen deze.
+
+# pt: {nome} agora abre {p}
+# tr: {nome} opent nu {p}
+t-3126490e = { $nome } opent nu { $p }
 
 # pt: {nome} instalado
 # tr: {nome} geïnstalleerd
 t-792a934b = { $nome } geïnstalleerd
 
+# pt: {n} plugins instalados
+# tr: {n} plug-ins geïnstalleerd
+t-399695a3 = { $n } plug-ins geïnstalleerd
+
+# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
+# tr: Het is een programma dat op je computer draait met jouw rechten: gebruik het alleen als je de maker vertrouwt.
+t-cb8ca839 = Het is een programma dat op je computer draait met jouw rechten: gebruik het alleen als je de maker vertrouwt.
+
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Dit programma is door iemand anders gemaakt en draait op je computer met jouw rechten: installeer het alleen als je de maker vertrouwt.
 t-2e99a0b2 = Dit programma is door iemand anders gemaakt en draait op je computer met jouw rechten: installeer het alleen als je de maker vertrouwt.
+
+# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+# tr: Deze link is van een album of afspeellijst. Plak hier de link van één nummer.
+t-67c3eef5 = Deze link is van een album of afspeellijst. Plak hier de link van één nummer.
+
+# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
+# tr: Dit is een afspeellijstlink. Plak de link van een nummer of album.
+t-a7e0d03d = Dit is een afspeellijstlink. Plak de link van een nummer of album.
 
 # pt: Nome ou link
 # tr: Naam of link
@@ -6981,6 +7265,10 @@ t-78440aec = Gedeeld
 # tr: Ctrl K om te zoeken
 t-3295ca8b = Ctrl K om te zoeken
 
+# pt: Desfazer
+# tr: Ongedaan maken
+t-76ce2857 = Ongedaan maken
+
 # pt: Dispositivos
 # tr: Apparaten
 t-619d37ef = Apparaten
@@ -6996,6 +7284,10 @@ t-caa03a5e = Esc
 # pt: Exclusivo
 # tr: Exclusief
 t-31bf6e09 = Exclusief
+
+# pt: Fechar
+# tr: Sluiten
+t-7a900460 = Sluiten
 
 # pt: Fila (Ctrl Q)
 # tr: Wachtrij (Ctrl Q)
@@ -7085,6 +7377,10 @@ t-b76c42c1 = 3 maanden
 # tr: 6 maanden
 t-b98e4012 = 6 maanden
 
+# pt: A conexão com o celular está desligada
+# tr: De verbinding met de telefoon is uit
+t-4b811356 = De verbinding met de telefoon is uit
+
 # pt: ARTISTAS
 # tr: ARTIESTEN
 t-03e9deba = ARTIESTEN
@@ -7149,6 +7445,10 @@ t-b127e102 = Ze kwamen van deze pc en staan niet in de nieuwe selectie. Ze blijv
 # tr: Vergeten
 t-b824faf4 = Vergeten
 
+# pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
+# tr: Deze telefoon heeft een oude versie van de app: werk die bij om de hele collectie te beluisteren zonder te downloaden. De rest blijft werken.
+t-044958d8 = Deze telefoon heeft een oude versie van de app: werk die bij om de hele collectie te beluisteren zonder te downloaden. De rest blijft werken.
+
 # pt: Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão.
 # tr: Installeer de app op je telefoon en scan de QR-code hiernaast. Het apparaat verschijnt hier met een verzoek om toestemming.
 t-9abec1fd = Installeer de app op je telefoon en scan de QR-code hiernaast. Het apparaat verschijnt hier met een verzoek om toestemming.
@@ -7161,17 +7461,17 @@ t-49011e2f = RUIMTELIMIET OP HET APPARAAT
 # tr: OPSCHONEN
 t-5d38f64b = OPSCHONEN
 
+# pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
+# tr: Aan: de telefoon koppelt via de QR-code, speelt de collectie van de pc af, vraagt albums aan, bedient de speler en bewaart de muziek die je kiest. Geen apparaat komt erin zonder jouw toestemming, en elk apparaat heeft eigen rechten.
+t-ce790c59 = Aan: de telefoon koppelt via de QR-code, speelt de collectie van de pc af, vraagt albums aan, bedient de speler en bewaart de muziek die je kiest. Geen apparaat komt erin zonder jouw toestemming, en elk apparaat heeft eigen rechten.
+
 # pt: Ligado
 # tr: Aan
 t-7488843b = Aan
 
-# pt: Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
-# tr: Als dit aan staat, koppelt de telefoon via QR-code, vraagt albums aan, bedient de speler en ontvangt wat in Klaar staat. Geen enkel apparaat komt binnen zonder jouw toestemming en elk heeft eigen rechten.
-t-adabe808 = Als dit aan staat, koppelt de telefoon via QR-code, vraagt albums aan, bedient de speler en ontvangt wat in Klaar staat. Geen enkel apparaat komt binnen zonder jouw toestemming en elk heeft eigen rechten.
-
-# pt: Ligar o canal
-# tr: Het kanaal aanzetten
-t-465a42da = Het kanaal aanzetten
+# pt: Ligar a conexão
+# tr: Verbinding aanzetten
+t-cd76dd39 = Verbinding aanzetten
 
 # pt: Mudar
 # tr: Wijzigen
@@ -7212,14 +7512,6 @@ t-bd89126b = Nieuwe code
 # pt: Não
 # tr: Nee
 t-dffa0840 = Nee
-
-# pt: O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
-# tr: De app op deze telefoon is van vóór 2.0: werk hem bij om de hele collectie zonder downloaden te beluisteren. De rest blijft werken.
-t-407e5b87 = De app op deze telefoon is van vóór 2.0: werk hem bij om de hele collectie zonder downloaden te beluisteren. De rest blijft werken.
-
-# pt: O canal dos aparelhos está desligado
-# tr: Het apparatenkanaal staat uit
-t-04ee9f7e = Het apparatenkanaal staat uit
 
 # pt: O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.
 # tr: Wat op de telefoon bewaard wordt, om te beluisteren zonder de pc; de rest van de collectie speelt via het netwerk af. De opties tellen op, en je kunt ze ook op de telefoon wijzigen. Met een limiet komen eerst de nummers die één voor één zijn gekozen, daarna de rest die met de hand is gekozen, de meest beluisterde, de “Favorieten” en tot slot wat overblijft.
@@ -7313,9 +7605,9 @@ t-7e8f29b6 = { $a0 } verwijderen en opslaan
 # tr: Alle “Favorieten”
 t-73c07f93 = Alle “Favorieten”
 
-# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
-# tr: Alles in de map Klaar. Wat hieronder is aangevinkt komt alleen eerst binnen als er een ruimtelimiet is.
-t-cf13456a = Alles in de map Klaar. Wat hieronder is aangevinkt komt alleen eerst binnen als er een ruimtelimiet is.
+# pt: Tudo o que a Esteira já preparou para o celular. Com limite de espaço, o que estiver marcado abaixo entra primeiro.
+# tr: Alles wat de pipeline al voor de telefoon heeft voorbereid. Met een ruimtelimiet komt wat hieronder is aangevinkt als eerste.
+t-286a6282 = Alles wat de pipeline al voor de telefoon heeft voorbereid. Met een ruimtelimiet komt wat hieronder is aangevinkt als eerste.
 
 # pt: Visto {a0}
 # tr: Gezien {a0}
@@ -7408,6 +7700,154 @@ t-bf2cbd00 = Dubbele nummers komen niet twee keer binnen
 # pt: Soltar numa playlist
 # tr: Neerzetten op een afspeellijst
 t-eb21abcf = Neerzetten op een afspeellijst
+
+# pt: Aba anterior
+# tr: Vorige tabblad
+t-f747b0d3 = Vorige tabblad
+
+# pt: Abas
+# tr: Tabbladen
+t-47653806 = Tabbladen
+
+# pt: Abrir numa aba nova
+# tr: Openen in een nieuw tabblad
+t-8cd294ba = Openen in een nieuw tabblad
+
+# pt: Abrir ou tocar
+# tr: Openen of afspelen
+t-a8ff0134 = Openen of afspelen
+
+# pt: Aleatório
+# tr: Willekeurig
+t-160ece5e = Willekeurig
+
+# pt: Andar pela lista
+# tr: Door de lijst bewegen
+t-83c19480 = Door de lijst bewegen
+
+# pt: Capa cheia
+# tr: Volledige hoes
+t-44ce9a12 = Volledige hoes
+
+# pt: Ctrl 1 2 3
+# tr: Ctrl 1 2 3
+t-42a153d4 = Ctrl 1 2 3
+
+# pt: Ctrl 4 a 8
+# tr: Ctrl 4 t/m 8
+t-ca1ada9b = Ctrl 4 t/m 8
+
+# pt: Ctrl A
+# tr: Ctrl A
+t-6eac7c97 = Ctrl A
+
+# pt: Ctrl F
+# tr: Ctrl F
+t-6bac77de = Ctrl F
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Ctrl L
+# tr: Ctrl L
+t-61ac6820 = Ctrl L
+
+# pt: Ctrl M
+# tr: Ctrl M
+t-62ac69b3 = Ctrl M
+
+# pt: Ctrl Q
+# tr: Ctrl Q
+t-7eac95c7 = Ctrl Q
+
+# pt: Ctrl Shift T
+# tr: Ctrl Shift T
+t-eff41d04 = Ctrl Shift T
+
+# pt: Ctrl Shift Tab
+# tr: Ctrl Shift Tab
+t-97eb9627 = Ctrl Shift Tab
+
+# pt: Ctrl T
+# tr: Ctrl T
+t-79ac8de8 = Ctrl T
+
+# pt: Ctrl Tab
+# tr: Ctrl Tab
+t-b24b866b = Ctrl Tab
+
+# pt: Ctrl W
+# tr: Ctrl W
+t-7cac92a1 = Ctrl W
+
+# pt: Ctrl clique
+# tr: Ctrl klikken
+t-360e5867 = Ctrl klikken
+
+# pt: Entendi
+# tr: Begrepen
+t-e077616a = Begrepen
+
+# pt: Esta lista de atalhos
+# tr: Deze lijst met sneltoetsen
+t-fa91053a = Deze lijst met sneltoetsen
+
+# pt: F11
+# tr: F11
+t-ddbd6b0b = F11
+
+# pt: Fechar a aba
+# tr: Tabblad sluiten
+t-0a497c7d = Tabblad sluiten
+
+# pt: Fila
+# tr: Wachtrij
+t-2f183caf = Wachtrij
+
+# pt: Início, Soulseek e Busca
+# tr: Start, Soulseek en Zoeken
+t-f3ebe221 = Start, Soulseek en Zoeken
+
+# pt: Listas
+# tr: Lijsten
+t-6cf94949 = Lijsten
+
+# pt: Procurar qualquer coisa
+# tr: Zoek alles
+t-68abffac = Zoek alles
+
+# pt: Próxima aba
+# tr: Volgend tabblad
+t-abf3094a = Volgend tabblad
+
+# pt: Pular para a letra
+# tr: Naar letter springen
+t-b89f53d6 = Naar letter springen
+
+# pt: Reabrir a aba fechada
+# tr: Gesloten tabblad heropenen
+t-33b22d93 = Gesloten tabblad heropenen
+
+# pt: Repetir
+# tr: Herhalen
+t-2f63872e = Herhalen
+
+# pt: Selecionar tudo
+# tr: Alles selecteren
+t-b0a57ece = Alles selecteren
+
+# pt: Volume
+# tr: Volume
+t-74f576af = Volume
+
+# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
+# tr: Albums, Artiesten, Genres, Nummers, Afspeellijsten
+t-f551a090 = Albums, Artiesten, Genres, Nummers, Afspeellijsten
+
+# pt: ↑ ↓
+# tr: ↑ ↓
+t-deac9fe1 = ↑ ↓
 
 # pt: Boas-vindas ao Audiophile
 # tr: Welkom bij Audiophile
@@ -7725,10 +8165,6 @@ t-b91b42cd = ARTIEST
 # tr: AUSTRALIË
 t-f1ffdfac = AUSTRALIË
 
-# pt: Aleatório
-# tr: Willekeurig
-t-160ece5e = Willekeurig
-
 # pt: BRASIL
 # tr: BRAZILIË
 t-1c232350 = BRAZILIË
@@ -7961,6 +8397,10 @@ t-71065778 = Afgespeeld
 # tr: Map afspelen
 t-851585e5 = Map afspelen
 
+# pt: Trocar capa
+# tr: Hoes wijzigen
+t-aff3a515 = Hoes wijzigen
+
 # pt: Wikipédia
 # tr: Wikipedia
 t-61ef8907 = Wikipedia
@@ -8053,6 +8493,10 @@ t-fd28706a = 3 u
 # tr: 6 u
 t-b07506d9 = 6 u
 
+# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: De pipeline zoekt een echt verliesvrije versie (in je plugins en op Soulseek), wisselt die in zodra ze binnen is en de controle haalt; de oude gaat naar _substituidos
+t-d3fb6316 = De pipeline zoekt een echt verliesvrije versie (in je plugins en op Soulseek), wisselt die in zodra ze binnen is en de controle haalt; de oude gaat naar _substituidos
+
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: De bibliotheek zoals die op deze dag was · {mb} MB
 t-04530aa2 = De bibliotheek zoals die op deze dag was · { $mb } MB
@@ -8072,10 +8516,6 @@ t-b2415983 = De grote cover; de bediening verschijnt als de muis erboven staat
 # pt: A coleção como está no disco, pasta por pasta
 # tr: De collectie zoals ze op schijf staat, map voor map
 t-2f5ef26a = De collectie zoals ze op schijf staat, map voor map
-
-# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: De pipeline zoekt op Soulseek een echt verliesvrije versie en wisselt die om zodra hij binnen is en de controle doorstaat; de oude gaat naar _substituidos
-t-26af83b6 = De pipeline zoekt op Soulseek een echt verliesvrije versie en wisselt die om zodra hij binnen is en de controle doorstaat; de oude gaat naar _substituidos
 
 # pt: A lista das suas faixas numa planilha, em JSON ou como playlist
 # tr: De lijst van je nummers als spreadsheet, JSON of afspeellijst
@@ -8205,6 +8645,10 @@ t-4b504dcd = Bestanden die erbij komen, wijzigen of verdwijnen verschijnen vanze
 # tr: Artiest / (jaar) Album / 01 - Nummer
 t-ff9a8b47 = Artiest / (jaar) Album / 01 - Nummer
 
+# pt: As cópias leves que o celular guarda
+# tr: De lichte kopieën die de telefoon bewaart
+t-9afd8c54 = De lichte kopieën die de telefoon bewaart
+
 # pt: As do app vão ao celular; as do celular voltam
 # tr: Die van de app gaan naar de telefoon; die van de telefoon komen terug
 t-de3792ff = Die van de app gaan naar de telefoon; die van de telefoon komen terug
@@ -8212,10 +8656,6 @@ t-de3792ff = Die van de app gaan naar de telefoon; die van de telefoon komen ter
 # pt: As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
 # tr: De lichte versies die voor de telefoon zijn gemaakt, blijven klaarstaan voor de volgende keer · {mb} MB in gebruik
 t-da243d07 = De lichte versies die voor de telefoon zijn gemaakt, blijven klaarstaan voor de volgende keer · { $mb } MB in gebruik
-
-# pt: As versões para o celular (o Syncthing leva)
-# tr: De versies voor de telefoon (Syncthing brengt ze over)
-t-f84ba297 = De versies voor de telefoon (Syncthing brengt ze over)
 
 # pt: Atalho para “{a0}”
 # tr: Sneltoets voor “{a0}”
@@ -8313,14 +8753,6 @@ t-264e017e = Zoeken op Soulseek en zelf kiezen
 # tr: Elke map is een album: goed voor collecties met rommelige tags
 t-afe49416 = Elke map is een album: goed voor collecties met rommelige tags
 
-# pt: Canal
-# tr: Kanaal
-t-8914e000 = Kanaal
-
-# pt: Canal dos aparelhos
-# tr: Apparatenkanaal
-t-fb137c71 = Apparatenkanaal
-
 # pt: Capa
 # tr: Cover
 t-374f724e = Cover
@@ -8396,6 +8828,14 @@ t-dd8894c0 = Vergelijk de versies en houd de beste
 # pt: Completar metadados
 # tr: Metadata aanvullen
 t-efb46554 = Metadata aanvullen
+
+# pt: Conexão
+# tr: Verbinding
+t-352c2f11 = Verbinding
+
+# pt: Conexão com o celular
+# tr: Telefoonverbinding
+t-91cc4877 = Telefoonverbinding
 
 # pt: Conferir
 # tr: Controleren
@@ -8501,10 +8941,6 @@ t-4e967ac3 = Decodeert elk bestand voordat het wordt geordend
 # tr: Prestaties
 t-910686cd = Prestaties
 
-# pt: Desfazer
-# tr: Ongedaan maken
-t-76ce2857 = Ongedaan maken
-
 # pt: Desfazer o último
 # tr: De laatste ongedaan maken
 t-8b59f4ba = De laatste ongedaan maken
@@ -8572,6 +9008,10 @@ t-3191ad89 = In { $pasta } · verwijder via Windows, in Geïnstalleerde apps; je
 # pt: Embaixo do artista
 # tr: Onder de artiest
 t-d8a4330b = Onder de artiest
+
+# pt: Encontrado: o app também confere e converte APE, WMA e DSD
+# tr: Gevonden: de app kan ook APE, WMA en DSD controleren en converteren
+t-fc9d55e3 = Gevonden: de app kan ook APE, WMA en DSD controleren en converteren
 
 # pt: Enquanto a esteira trabalha, o Windows não suspende
 # tr: Terwijl de pipeline werkt, gaat Windows niet in slaap
@@ -8673,9 +9113,9 @@ t-166c3c27 = Filter { $n }
 # tr: Buiten huis
 t-836c74aa = Buiten huis
 
-# pt: Formato dos prontos
-# tr: Formaat van de klaar-bestanden
-t-e525cf36 = Formaat van de klaar-bestanden
+# pt: Formato para o celular
+# tr: Formaat voor de telefoon
+t-dd436390 = Formaat voor de telefoon
 
 # pt: Fotos e resumos dos artistas
 # tr: Artiestenfoto's en -bio's
@@ -8812,10 +9252,6 @@ t-7225d30a = Lagere rijen en geen coverminiatuur; er passen er twee keer zoveel 
 # pt: Lista de faixas compacta
 # tr: Compacte nummerlijst
 t-44273a93 = Compacte nummerlijst
-
-# pt: Listas
-# tr: Lijsten
-t-6cf94949 = Lijsten
 
 # pt: Lixeira
 # tr: Prullenbak
@@ -9017,9 +9453,9 @@ t-2940a29e = Soulseek deelt nu deze map
 # tr: De app sluit en de bibliotheek keert terug naar die van deze dag. De huidige wordt ook bewaard. Je muziek verandert niet.
 t-fd1ffdcb = De app sluit en de bibliotheek keert terug naar die van deze dag. De huidige wordt ook bewaard. Je muziek verandert niet.
 
-# pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
-# tr: De telefoon koppelt, vraagt albums aan, bedient de speler en ontvangt wat klaar is
-t-7b0954da = De telefoon koppelt, vraagt albums aan, bedient de speler en ontvangt wat klaar is
+# pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
+# tr: De telefoon koppelt, speelt de collectie van de pc af, vraagt albums aan en bedient de speler
+t-639a3f3d = De telefoon koppelt, speelt de collectie van de pc af, vraagt albums aan en bedient de speler
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Het hartje in Nu afspelen, in de balk en in het menu
@@ -9081,9 +9517,9 @@ t-baa3e97e = Het thema van Audiophile
 # tr: De titel blijft altijd. Je kunt dit ook wijzigen met een rechtsklik op de kop van de lijst
 t-ca4f0ea3 = De titel blijft altijd. Je kunt dit ook wijzigen met een rechtsklik op de kop van de lijst
 
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Het pictogram van Audiophile wordt de cover van het nummer dat speelt
-t-16afe436 = Het pictogram van Audiophile wordt de cover van het nummer dat speelt
+# pt: O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela
+# tr: Het Audiophile-pictogram toont de hoes van wat speelt; bij een afspeellijst de mozaïek
+t-0525edd6 = Het Audiophile-pictogram toont de hoes van wat speelt; bij een afspeellijst de mozaïek
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Kijkt in het spectrum naar MP3-afkappingen
@@ -9165,6 +9601,14 @@ t-17aae17b = Standaard
 # tr: Voor lichte taakbalken
 t-a4cb64ed = Voor lichte taakbalken
 
+# pt: Para o celular
+# tr: Voor de telefoon
+t-2a3ffc70 = Voor de telefoon
+
+# pt: Para o celular saber tudo o que existe no PC
+# tr: Zodat de telefoon alles kent wat op de pc staat
+t-b361078d = Zodat de telefoon alles kent wat op de pc staat
+
 # pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
 # tr: Parametrisch: sleep de punten (frequentie en versterking); het muiswiel op een punt verandert de Q; dubbelklikken maakt een filter
 t-43e01339 = Parametrisch: sleep de punten (frequentie en versterking); het muiswiel op een punt verandert de Q; dubbelklikken maakt een filter
@@ -9189,13 +9633,13 @@ t-af19b668 = Gegevensmap
 # tr: Collectiemappen
 t-362621d6 = Collectiemappen
 
-# pt: Pastas dos prontos que nunca vão para os aparelhos, mesmo com "tudo"
-# tr: Mappen in Klaar die nooit naar apparaten gaan, ook niet met "alles"
-t-5271a57a = Mappen in Klaar die nooit naar apparaten gaan, ook niet met "alles"
-
 # pt: Pastas por gênero
 # tr: Mappen per genre
 t-11fe9d9a = Mappen per genre
+
+# pt: Pastas que nunca vão para o celular, mesmo com "tudo"
+# tr: Mappen die nooit naar de telefoon gaan, ook niet bij "alles"
+t-329aed8b = Mappen die nooit naar de telefoon gaan, ook niet bij "alles"
 
 # pt: Pastas que não vão
 # tr: Mappen die niet meegaan
@@ -9281,13 +9725,13 @@ t-d40c0ffc = Q
 # tr: Frames per seconde
 t-05da61e8 = Frames per seconde
 
-# pt: Qualidade dos prontos
-# tr: Kwaliteit van de klaar-bestanden
-t-72eb2e1c = Kwaliteit van de klaar-bestanden
-
 # pt: Qualidade e capa
 # tr: Kwaliteit en hoes
 t-e75af6bd = Kwaliteit en hoes
+
+# pt: Qualidade para o celular
+# tr: Kwaliteit voor de telefoon
+t-c563844e = Kwaliteit voor de telefoon
 
 # pt: Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu
 # tr: Als er geen directe route is, gaat de muziek versleuteld via openbare relays. Wie een server heeft, kan de eigen gebruiken
@@ -9308,6 +9752,10 @@ t-170f5a98 = RATING in FLAC en Ogg, POPM in MP3 en WAV. De audio verandert niet;
 # pt: Recebidos
 # tr: Ontvangen
 t-f26f4d79 = Ontvangen
+
+# pt: Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app
+# tr: Aanbevolen voor APE, WMA en DSD. In een terminal: winget install Gyan.FFmpeg, en open daarna de app opnieuw
+t-c4056831 = Aanbevolen voor APE, WMA en DSD. In een terminal: winget install Gyan.FFmpeg, en open daarna de app opnieuw
 
 # pt: Recomprimir o que já tem perdas
 # tr: Opnieuw comprimeren wat al verlies heeft
@@ -9657,10 +10105,6 @@ t-b47f2b6b = systeemvak kleur omkeren
 # tr: systeemvak tray
 t-522c83b0 = systeemvak tray
 
-# pt: biblioteca.json: o celular sabe o que existe no PC
-# tr: biblioteca.json: de telefoon weet wat er op de pc staat
-t-9a9355fd = biblioteca.json: de telefoon weet wat er op de pc staat
-
 # pt: coleção música
 # tr: collectie muziek
 t-a20201e3 = collectie muziek
@@ -9913,9 +10357,9 @@ t-b399c9d9 = { $a0 } van { $a1 }
 # tr: 4 weken
 t-af03f56f = 4 weken
 
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
-t-bd5cb77e = Een weergave telt mee als het nummer tot de helft (of 4 minuten) wordt afgespeeld. Alles blijft op het apparaat
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica neste PC
+# tr: Telt één afspeelbeurt wanneer het nummer tot halverwege speelt (of 4 minuten). Alles blijft op deze pc
+t-cf4272fd = Telt één afspeelbeurt wanneer het nummer tot halverwege speelt (of 4 minuten). Alles blijft op deze pc
 
 # pt: Desde sempre
 # tr: Altijd
@@ -10053,14 +10497,6 @@ t-5cbc1aca = Toch accepteren
 # tr: Downloaden
 t-4811f10b = Downloaden
 
-# pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
-# tr: Download een album op het Soulseek-scherm, of vraag er een aan via de telefoon.
-t-656fbf8e = Download een album op het Soulseek-scherm, of vraag er een aan via de telefoon.
-
-# pt: Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.
-# tr: Download een album op het Soulseek-scherm: het komt hier binnen zodra het klaar is.
-t-b750572a = Download een album op het Soulseek-scherm: het komt hier binnen zodra het klaar is.
-
 # pt: Busca: {c}
 # tr: Zoeken: {c}
 t-ce573740 = Zoeken: { $c }
@@ -10085,17 +10521,13 @@ t-8fb5489d = Alles verwerpen
 # tr: Uit: er gebeurt niets tot je hem aanzet.
 t-f3d3b745 = Uit: er gebeurt niets tot je hem aanzet.
 
-# pt: Do que foi baixado ao celular: conferir, organizar, converter e enviar.
-# tr: Van download tot telefoon: controleren, ordenen, converteren en versturen.
-t-16855164 = Van download tot telefoon: controleren, ordenen, converteren en versturen.
-
 # pt: Download
 # tr: Download
 t-6964bb19 = Download
 
-# pt: Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.
-# tr: Hij pakt wat je op Soulseek hebt gedownload, controleert het (integriteit en nep-FLAC), ordent het in de collectie, vult de metadata aan, converteert het en stuurt het naar de telefoon. Kies de collectiemap om te beginnen.
-t-5dda39c6 = Hij pakt wat je op Soulseek hebt gedownload, controleert het (integriteit en nep-FLAC), ordent het in de collectie, vult de metadata aan, converteert het en stuurt het naar de telefoon. Kies de collectiemap om te beginnen.
+# pt: Ela procura o que você pede (no site do link, nos seus plugins e no Soulseek) e recebe o que você baixa. Depois confere se o arquivo está inteiro e se o FLAC é de verdade, completa as informações e a capa, guarda na coleção e prepara a cópia do celular. Escolha a pasta da coleção para começar.
+# tr: Hij zoekt wat je vraagt (op de site van de link, in je plugins en op Soulseek) en ontvangt wat je downloadt. Daarna controleert hij of het bestand compleet is en of de FLAC echt is, vult gegevens en hoes aan, slaat het op in de collectie en bereidt de telefoonkopie voor. Kies de collectiemap om te beginnen.
+t-33cc3883 = Hij zoekt wat je vraagt (op de site van de link, in je plugins en op Soulseek) en ontvangt wat je downloadt. Daarna controleert hij of het bestand compleet is en of de FLAC echt is, vult gegevens en hoes aan, slaat het op in de collectie en bereidt de telefoonkopie voor. Kies de collectiemap om te beginnen.
 
 # pt: Escolha um pedido
 # tr: Kies een verzoek
@@ -10137,6 +10569,10 @@ t-82cfb06b = Integriteit: { $a0 } beschadigd
 # tr: Integriteit: {a0} gecontroleerd, geen schade
 t-26070ddd = Integriteit: { $a0 } gecontroleerd, geen schade
 
+# pt: Já dá para ouvir. A cópia convertida só é feita com uma pasta Para o celular, em Configurações › Esteira.
+# tr: Je kunt al luisteren. De omgezette kopie wordt alleen gemaakt met een map Voor de telefoon, onder Instellingen › Pipeline.
+t-ce51ed32 = Je kunt al luisteren. De omgezette kopie wordt alleen gemaakt met een map Voor de telefoon, onder Instellingen › Pipeline.
+
 # pt: Laudo
 # tr: Rapport
 t-5f4f0480 = Rapport
@@ -10165,6 +10601,10 @@ t-d30b8173 = Tijdlijn
 # tr: Vink er minstens een aan
 t-4b766b07 = Vink er minstens een aan
 
+# pt: Na coleção, sem a cópia convertida
+# tr: In je collectie, zonder de geconverteerde kopie
+t-2ee6ef16 = In je collectie, zonder de geconverteerde kopie
+
 # pt: Nada ainda
 # tr: Nog niets
 t-9d86944c = Nog niets
@@ -10173,13 +10613,13 @@ t-9d86944c = Nog niets
 # tr: Niets bezig
 t-e20b2540 = Niets bezig
 
+# pt: Nada chegou ainda
+# tr: Nog niets binnen
+t-b0c8cd91 = Nog niets binnen
+
 # pt: Nada esperando você
 # tr: Niets wacht op jou
 t-8e3bc82b = Niets wacht op jou
-
-# pt: Nada pronto ainda
-# tr: Nog niets klaar
-t-b1e830bc = Nog niets klaar
 
 # pt: Não li os pedidos: {err}
 # tr: De verzoeken konden niet worden gelezen: {err}
@@ -10189,9 +10629,9 @@ t-1321ef8a = De verzoeken konden niet worden gelezen: { $err }
 # tr: Het detail toont de kandidaten, de download, het rapport en de tijdlijn.
 t-ad06b84e = Het detail toont de kandidaten, de download, het rapport en de tijdlijn.
 
-# pt: O que passa por toda a esteira aparece aqui.
-# tr: Wat door de hele pipeline gaat, verschijnt hier.
-t-1334175f = Wat door de hele pipeline gaat, verschijnt hier.
+# pt: O que já chegou à coleção aparece aqui.
+# tr: Wat de collectie heeft bereikt, verschijnt hier.
+t-47458f2a = Wat de collectie heeft bereikt, verschijnt hier.
 
 # pt: Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha.
 # tr: De verzoeken blijven bewaard. Als hij aan staat, gaat hij verder waar hij stopte en draait hij zelf door.
@@ -10200,6 +10640,14 @@ t-bb79837a = De verzoeken blijven bewaard. Als hij aan staat, gaat hij verder wa
 # pt: Para a wishlist
 # tr: Naar de verlanglijst
 t-8c9b88cf = Naar de verlanglijst
+
+# pt: Peça na Busca, cole um link, traga do Spotify ou peça pelo celular.
+# tr: Vraag iets aan in Zoeken, plak een link, haal het van Spotify of vraag het aan vanaf de telefoon.
+t-0e934865 = Vraag iets aan in Zoeken, plak een link, haal het van Spotify of vraag het aan vanaf de telefoon.
+
+# pt: Peça uma música na Busca, cole um link ou baixe no Soulseek: o pedido aparece aqui enquanto anda.
+# tr: Vraag een nummer aan in Zoeken, plak een link of download op Soulseek: het verzoek verschijnt hier terwijl het onderweg is.
+t-9ab64d4d = Vraag een nummer aan in Zoeken, plak een link of download op Soulseek: het verzoek verschijnt hier terwijl het onderweg is.
 
 # pt: Revisão de metadados · {a0}
 # tr: Metadatacontrole · {a0}
@@ -10221,9 +10669,13 @@ t-bb763529 = Bezig
 # tr: Bron wijzigen
 t-8b09a21e = Bron wijzigen
 
-# pt: Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.
-# tr: Alles up-to-date. Wat je op Soulseek downloadt, komt hier vanzelf binnen.
-t-fce2acf5 = Alles up-to-date. Wat je op Soulseek downloadt, komt hier vanzelf binnen.
+# pt: Tudo em dia. O que você pedir, colar ou baixar entra aqui sozinho.
+# tr: Alles is bijgewerkt. Wat je aanvraagt, plakt of downloadt komt hier vanzelf terecht.
+t-3bfee714 = Alles is bijgewerkt. Wat je aanvraagt, plakt of downloadt komt hier vanzelf terecht.
+
+# pt: Tudo o que você pede ou baixa passa por aqui: a Esteira procura, confere, organiza na coleção e prepara a cópia do celular.
+# tr: Alles wat je aanvraagt of downloadt komt hier langs: de pipeline zoekt, controleert, ordent het in de collectie en bereidt de telefoonkopie voor.
+t-3dd110f5 = Alles wat je aanvraagt of downloadt komt hier langs: de pipeline zoekt, controleert, ordent het in de collectie en bereidt de telefoonkopie voor.
 
 # pt: corte em {a0_f} kHz
 # tr: afkapping bij {a0_f} kHz
@@ -10316,10 +10768,6 @@ t-4302a4a0 = Versturen
 # pt: Enviar dados anônimos
 # tr: Anonieme gegevens versturen
 t-2a935cb9 = Anonieme gegevens versturen
-
-# pt: Fechar
-# tr: Sluiten
-t-7a900460 = Sluiten
 
 # pt: Foi isto que saiu do seu computador.
 # tr: Dit is wat je computer heeft verlaten.
@@ -10525,9 +10973,13 @@ t-f491ea95 = De tutorial starten
 # tr: Feedback
 t-f5d5f602 = Feedback
 
-# pt: Depois, ele fica no menu do topo, em Ajuda.
-# tr: Daarna blijft hij staan in het bovenste menu, onder Help.
-t-7de973fa = Daarna blijft hij staan in het bovenste menu, onder Help.
+# pt: De onde vem a música
+# tr: Waar de muziek vandaan komt
+t-c5a7deb9 = Waar de muziek vandaan komt
+
+# pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
+# tr: Daarna staat het in het profielmenu, bovenaan, onder Help.
+t-5954f869 = Daarna staat het in het profielmenu, bovenaan, onder Help.
 
 # pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
 # tr: Probeer daarna het wifi te verlaten en een nummer af te spelen. Het resultaat verschijnt daar, in de tutorial van de app.
@@ -10537,10 +10989,6 @@ t-f214ec76 = Probeer daarna het wifi te verlaten en een nummer af te spelen. Het
 # tr: Snelle vragen
 t-61536cb8 = Snelle vragen
 
-# pt: Entendi
-# tr: Begrepen
-t-e077616a = Begrepen
-
 # pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
 # tr: Doorloop het hele traject één keer, van het verzoek tot het afspelen, om te zien hoe het werkt.
 t-e98bd049 = Doorloop het hele traject één keer, van het verzoek tot het afspelen, om te zien hoe het werkt.
@@ -10549,10 +10997,6 @@ t-e98bd049 = Doorloop het hele traject één keer, van het verzoek tot het afspe
 # tr: Klaar
 t-904f0a12 = Klaar
 
-# pt: Levar para o celular
-# tr: Naar de telefoon brengen
-t-878ce430 = Naar de telefoon brengen
-
 # pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
 # tr: Tik op de telefoon op een willekeurig nummer: het komt meteen van de pc. Onder “Gedownload naar telefoon” kies je wat bewaard blijft.
 t-8fa95745 = Tik op de telefoon op een willekeurig nummer: het komt meteen van de pc. Onder “Gedownload naar telefoon” kies je wat bewaard blijft.
@@ -10560,6 +11004,18 @@ t-8fa95745 = Tik op de telefoon op een willekeurig nummer: het komt meteen van d
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
 t-f70f89b0 = Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
+
+# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
+# tr: Komt er niets los? Probeer een ander resultaat, of de andere route: een plug-in of Soulseek.
+t-ef213606 = Komt er niets los? Probeer een ander resultaat, of de andere route: een plug-in of Soulseek.
+
+# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
+# tr: De app downloadt op twee manieren: met de plug-ins die je installeert en via Soulseek. Eén is genoeg, en je kunt beide gebruiken.
+t-dd46d85f = De app downloadt op twee manieren: met de plug-ins die je installeert en via Soulseek. Eén is genoeg, en je kunt beide gebruiken.
+
+# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
+# tr: De app heeft geen plug-ins: installeer alleen die van mensen die je vertrouwt. Op Soulseek wordt de stap afgevinkt zodra iemand op de zoekopdracht reageert.
+t-785033b2 = De app heeft geen plug-ins: installeer alleen die van mensen die je vertrouwt. Op Soulseek wordt de stap afgevinkt zodra iemand op de zoekopdracht reageert.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Het bestand verscheen niet? Sleep het naar het Spotify-scherm.
@@ -10597,9 +11053,9 @@ t-f7e1d734 = Overgeslagen
 # tr: Wil je hulp om te beginnen?
 t-79879d6f = Wil je hulp om te beginnen?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
-# tr: Ik raad de tutorial echt aan: vijf stappen op de echte schermen, van de eerste zoekopdracht tot muziek op de telefoon. Wil je het later doen, dan staat hij in het bovenste menu, onder Help.
-t-7ccaaf3c = Ik raad de tutorial echt aan: vijf stappen op de echte schermen, van de eerste zoekopdracht tot muziek op de telefoon. Wil je het later doen, dan staat hij in het bovenste menu, onder Help.
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
+# tr: Ik raad de tutorial echt aan: vijf stappen op de echte schermen, van je eerste zoekopdracht tot de muziek op je telefoon. Wil je het liever later doen? Dan staat het in het profielmenu, bovenaan, onder Help.
+t-17e123bf = Ik raad de tutorial echt aan: vijf stappen op de echte schermen, van je eerste zoekopdracht tot de muziek op je telefoon. Wil je het liever later doen? Dan staat het in het profielmenu, bovenaan, onder Help.
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Ben je ergens vastgelopen? Zeg waar: dat helpt om het te verbeteren voor wie na je komt.
@@ -10633,13 +11089,73 @@ t-2ebde0fb = Terug naar de tutorial
 # tr: {a} van {b}
 t-c040b39f = { $a } van { $b }
 
+# pt: A busca parou no meio. Confira a internet.
+# tr: Het zoeken is halverwege gestopt. Controleer je internetverbinding.
+t-807af036 = Het zoeken is halverwege gestopt. Controleer je internetverbinding.
+
+# pt: A capa fica guardada no app e vale também no celular. Os arquivos das músicas não mudam. A busca envia só o nome do artista e do álbum.
+# tr: De hoes wordt in de app bewaard en is ook op je telefoon te zien. Je muziekbestanden veranderen niet. Het zoeken stuurt alleen de namen van artiest en album.
+t-cb4f9f62 = De hoes wordt in de app bewaard en is ook op je telefoon te zien. Je muziekbestanden veranderen niet. Het zoeken stuurt alleen de namen van artiest en album.
+
+# pt: A de agora
+# tr: Huidige
+t-fed76843 = Huidige
+
+# pt: A foto fica guardada no app e vale também no celular. A busca envia só o nome do artista.
+# tr: De foto wordt in de app bewaard en is ook op je telefoon te zien. Het zoeken stuurt alleen de naam van de artiest.
+t-86238391 = De foto wordt in de app bewaard en is ook op je telefoon te zien. Het zoeken stuurt alleen de naam van de artiest.
+
+# pt: Automática
+# tr: Automatisch
+t-a8be8df2 = Automatisch
+
+# pt: Das músicas
+# tr: Uit je nummers
+t-68b5ea3e = Uit je nummers
+
+# pt: Do seu arquivo
+# tr: Uit je bestand
+t-ed8056ec = Uit je bestand
+
+# pt: Nada encontrado. Você pode usar uma imagem sua.
+# tr: Niets gevonden. Je kunt een eigen afbeelding gebruiken.
+t-17e4854a = Niets gevonden. Je kunt een eigen afbeelding gebruiken.
+
+# pt: Procurando mais na internet…
+# tr: Meer zoeken op internet…
+t-19c565a4 = Meer zoeken op internet…
+
+# pt: Procurando nos plugins…
+# tr: Zoeken in je plug-ins…
+t-0d0edcec = Zoeken in je plug-ins…
+
+# pt: Procurar na internet
+# tr: Op internet zoeken
+t-26c939ef = Op internet zoeken
+
+# pt: Trocar foto
+# tr: Foto wijzigen
+t-d6eca054 = Foto wijzigen
+
+# pt: Usar esta
+# tr: Deze gebruiken
+t-e93adc41 = Deze gebruiken
+
+# pt: Usar um arquivo…
+# tr: Een bestand gebruiken…
+t-de5f1461 = Een bestand gebruiken…
+
+# pt: Voltar à automática
+# tr: Terug naar automatisch
+t-0306e92d = Terug naar automatisch
+
 # pt: Adicionar da biblioteca
 # tr: Toevoegen uit bibliotheek
 t-c7515538 = Toevoegen uit bibliotheek
 
-# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
-# tr: Er is hier nog geen muziek. Download via Soulseek of haal uit Spotify: alles komt in de verzamelmap en verschijnt op dit scherm.
-t-c2d76ebb = Er is hier nog geen muziek. Download via Soulseek of haal uit Spotify: alles komt in de verzamelmap en verschijnt op dit scherm.
+# pt: Ainda não há música aqui. Baixe por um plugin ou pelo Soulseek, ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Er staat nog geen muziek hier. Download via een plugin of op Soulseek, of haal het van Spotify: alles komt in de collectiemap en verschijnt op dit scherm.
+t-9216bbb1 = Er staat nog geen muziek hier. Download via een plugin of op Soulseek, of haal het van Spotify: alles komt in de collectiemap en verschijnt op dit scherm.
 
 # pt: Artistas da sua coleção
 # tr: Artiesten uit je collectie
@@ -10680,10 +11196,6 @@ t-a873fe54 = Ga verder waar je was gebleven
 # pt: Continue de onde parou, ou escolha outra coisa.
 # tr: Ga verder waar je was gebleven, of kies iets anders.
 t-70ab2a55 = Ga verder waar je was gebleven, of kies iets anders.
-
-# pt: Ctrl K
-# tr: Ctrl K
-t-68ac7325 = Ctrl K
 
 # pt: Da sua playlist
 # tr: Uit je afspeellijst
@@ -10772,6 +11284,10 @@ t-a01e6266 = Alles willekeurig afspelen
 # pt: busca qualquer coisa
 # tr: zoek alles
 t-c7cfc270 = zoek alles
+
+# pt: escondida
+# tr: verborgen
+t-5cb70717 = verborgen
 
 # pt: horas de música
 # tr: uur muziek
@@ -11061,9 +11577,9 @@ t-9831da1d = Verbergen
 # tr: Afspeellijst en meer…
 t-2e164bf2 = Afspeellijst en meer…
 
-# pt: Ponha um .lrc ao lado do arquivo, ou deixe o app baixar do LRCLIB quando a faixa tocar.
-# tr: Zet een .lrc-bestand naast het bestand, of laat de app van LRCLIB downloaden zodra het nummer speelt.
-t-b703bb50 = Zet een .lrc-bestand naast het bestand, of laat de app van LRCLIB downloaden zodra het nummer speelt.
+# pt: Ponha um .lrc ao lado do arquivo, deixe o app baixar do LRCLIB quando a faixa tocar, ou procure nos seus plugins.
+# tr: Zet een .lrc naast het bestand, laat de app er een van LRCLIB downloaden zodra het nummer speelt, of zoek in je plugins.
+t-bd13fea2 = Zet een .lrc naast het bestand, laat de app er een van LRCLIB downloaden zodra het nummer speelt, of zoek in je plugins.
 
 # pt: Pôr na fila
 # tr: In de wachtrij zetten
@@ -11137,6 +11653,10 @@ t-ec58f11e = Versoepel een regel of wissel “alle” naar “een van”.
 # tr: Nu: {a0} · {a1}
 t-5e6d867d = Nu: { $a0 } · { $a1 }
 
+# pt: Ao Vivo
+# tr: Live
+t-71a67031 = Live
+
 # pt: Apagar pasta…
 # tr: Map verwijderen…
 t-4091d78c = Map verwijderen…
@@ -11148,6 +11668,10 @@ t-168a3a55 = Verwijderen…
 # pt: Arquivos que saíram da coleção (movidos ou apagados)
 # tr: Bestanden die de collectie hebben verlaten (verplaatst of verwijderd)
 t-d033a00b = Bestanden die de collectie hebben verlaten (verplaatst of verwijderd)
+
+# pt: Artista da Bancada
+# tr: Testbank-artiest
+t-ff1a69ce = Testbank-artiest
 
 # pt: COMEÇAR DE UM MODELO
 # tr: BEGINNEN MET EEN SJABLOON
@@ -11193,6 +11717,10 @@ t-8ee8c0da = Laten zoals het is
 # tr: Alle wissels ongedaan maken
 t-c11e5b24 = Alle wissels ongedaan maken
 
+# pt: Duas Gravações
+# tr: Twee Opnames
+t-79d7a97d = Twee Opnames
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11232,6 +11760,10 @@ t-53f578eb = Deze afspeellijst is leeg
 # pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
 # tr: Deze bestanden zijn uit de collectie verdwenen, maar er is nog een kopie met dezelfde titel. Markeer de bestanden die hun plek innemen; er wordt geen bestand gewijzigd.
 t-591b6ace = Deze bestanden zijn uit de collectie verdwenen, maar er is nog een kopie met dezelfde titel. Markeer de bestanden die hun plek innemen; er wordt geen bestand gewijzigd.
+
+# pt: Estúdio
+# tr: Studio
+t-9279ba8a = Studio
 
 # pt: Exportar {a0}
 # tr: {a0} exporteren
@@ -11345,13 +11877,9 @@ t-5351826b = AFSPEELLIJST
 # tr: Voor onderweg
 t-fa45ff46 = Voor onderweg
 
-# pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
-# tr: Aanvragen stuurt het naar de pipeline: die zoekt, downloadt en brengt het helemaal naar de telefoon.
-t-a55a6d49 = Aanvragen stuurt het naar de pipeline: die zoekt, downloadt en brengt het helemaal naar de telefoon.
-
-# pt: Playlist dinâmica
-# tr: Dynamische afspeellijst
-t-2d5a9c23 = Dynamische afspeellijst
+# pt: Pedir manda à Esteira: ela procura nos seus plugins e no Soulseek, baixa e põe na coleção.
+# tr: Aanvragen stuurt het naar de pipeline: die zoekt in je plugins en op Soulseek, downloadt het en zet het in de collectie.
+t-046e296f = Aanvragen stuurt het naar de pipeline: die zoekt in je plugins en op Soulseek, downloadt het en zet het in de collectie.
 
 # pt: Procurando substitutas…
 # tr: Vervangers zoeken…
@@ -11473,6 +12001,10 @@ t-e00c22e0 = en
 # tr: meer dan één versie: controleer
 t-589d17f4 = meer dan één versie: controleer
 
+# pt: minutos
+# tr: minuten
+t-adcbd078 = minuten
+
 # pt: não
 # tr: nee
 t-7c7572e0 = nee
@@ -11521,6 +12053,10 @@ t-cb3d1cb6 = Ontbrekende albums van { $artista }
 # tr: “{nome}” geïmporteerd
 t-f40cab2c = “{ $nome }” geïmporteerd
 
+# pt: Abrir o site do plugin
+# tr: De website van de plug-in openen
+t-742af1e9 = De website van de plug-in openen
+
 # pt: Ao mesmo tempo
 # tr: Tegelijk
 t-933c3135 = Tegelijk
@@ -11529,21 +12065,65 @@ t-933c3135 = Tegelijk
 # tr: Eerst downloaden via plug-ins
 t-2781b730 = Eerst downloaden via plug-ins
 
+# pt: Conferir o serviço agora
+# tr: De service nu controleren
+t-67003ffc = De service nu controleren
+
 # pt: Editar
 # tr: Bewerken
 t-39461426 = Bewerken
+
+# pt: Editar a ficha
+# tr: Het manifest bewerken
+t-6e4c67b8 = Het manifest bewerken
 
 # pt: Escolher arquivo
 # tr: Bestand kiezen
 t-f4bb09b3 = Bestand kiezen
 
+# pt: Escolher arquivo…
+# tr: Bestand kiezen…
+t-dbd736cd = Bestand kiezen…
+
+# pt: Falta um programa
+# tr: Er ontbreekt een programma
+t-93caf61a = Er ontbreekt een programma
+
 # pt: Instalados
 # tr: Geïnstalleerd
 t-cb51f753 = Geïnstalleerd
 
+# pt: Lista de bloqueio
+# tr: Blokkeerlijst
+t-ea7c5121 = Blokkeerlijst
+
+# pt: Livre
+# tr: Geen limiet
+t-de816d39 = Geen limiet
+
+# pt: Navegador dos plugins
+# tr: Plug-in-browser
+t-bca48438 = Plug-in-browser
+
+# pt: Navegadores e programas que os plugins não podem usar. Vale assim que você salva
+# tr: Browsers en programma's die plug-ins niet mogen gebruiken. Geldt meteen na opslaan
+t-d3f8d2ab = Browsers en programma's die plug-ins niet mogen gebruiken. Geldt meteen na opslaan
+
 # pt: Nenhum plugin instalado
 # tr: Geen plug-ins geïnstalleerd
 t-ff232526 = Geen plug-ins geïnstalleerd
+
+# pt: Nenhum. O app não traz nem procura um: escolha o .zip do navegador e o app monta a ficha
+# tr: Geen. De app brengt er geen en zoekt er geen: kies het .zip van de browser en de app maakt het overzicht
+t-35ecac9d = Geen. De app brengt er geen en zoekt er geen: kies het .zip van de browser en de app maakt het overzicht
+
+# pt: O arquivo de {nome} sumiu. Escolha de novo
+# tr: Het bestand van {nome} is weg. Kies het opnieuw
+t-c75276b4 = Het bestand van { $nome } is weg. Kies het opnieuw
+
+# pt: O arquivo do navegador sumiu. Escolha de novo
+# tr: Het browserbestand is weg. Kies het opnieuw
+t-e8f85e88 = Het browserbestand is weg. Kies het opnieuw
 
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Je regelbestand bevat een fout en geldt niet. De regels van de app gelden nog wel.
@@ -11561,6 +12141,14 @@ t-72b24dcd = Om bevestiging vragen
 # tr: Plug-ins zijn aparte programma's: ze geven meer plekken om songteksten, gegevens en muziek te zoeken.
 t-5f775124 = Plug-ins zijn aparte programma's: ze geven meer plekken om songteksten, gegevens en muziek te zoeken.
 
+# pt: Precisa do navegador
+# tr: Heeft de browser nodig
+t-fb57e412 = Heeft de browser nodig
+
+# pt: Precisa do programa {p}, que não está instalado
+# tr: Heeft het programma {p} nodig, dat niet geïnstalleerd is
+t-89d184ab = Heeft het programma { $p } nodig, dat niet geïnstalleerd is
+
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Hoeveel aanvragen de plug-ins tegelijk downloaden
 t-c5814c7d = Hoeveel aanvragen de plug-ins tegelijk downloaden
@@ -11573,9 +12161,17 @@ t-752ec18d = Regels
 # tr: Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
 t-adb78637 = Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
 
+# pt: Solte aqui um ou vários plugins
+# tr: Zet hier één of meer plug-ins neer
+t-1edd5395 = Zet hier één of meer plug-ins neer
+
 # pt: Suas regras
 # tr: Jouw regels
 t-a95345d7 = Jouw regels
+
+# pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
+# tr: Er is een fout. Zolang die niet is opgelost, kan geen plug-in een browser gebruiken. {e}
+t-27863f3a = Er is een fout. Zolang die niet is opgelost, kan geen plug-in een browser gebruiken. { $e }
 
 # pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
 # tr: Elke aanvraag probeert de downloadplug-ins. Soulseek springt in als zij het niet hebben of falen
@@ -11588,6 +12184,18 @@ t-ed3e76ff = Alle soorten
 # pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
 # tr: Een tekstbestand met wat elke dienst mag. Geldt zodra je opslaat
 t-2c7485d3 = Een tekstbestand met wat elke dienst mag. Geldt zodra je opslaat
+
+# pt: Vale para os plugins que aceitam um limite
+# tr: Geldt voor plug-ins die een limiet accepteren
+t-bfc4c342 = Geldt voor plug-ins die een limiet accepteren
+
+# pt: Velocidade máxima
+# tr: Maximale snelheid
+t-605dd82b = Maximale snelheid
+
+# pt: ficha gerada pelo app
+# tr: manifest gemaakt door de app
+t-d58aeafd = manifest gemaakt door de app
 
 # pt: regra do app
 # tr: regel van de app
@@ -11644,6 +12252,10 @@ t-d9e778f3 = Geen actieve plug-in doet dit
 # pt: Não deu certo
 # tr: Dat lukte niet
 t-bd5d2f05 = Dat lukte niet
+
+# pt: Os plugins ligados não sabem procurar por nome: eles só recebem links.
+# tr: Ingeschakelde plug-ins kunnen niet op naam zoeken: ze krijgen alleen links.
+t-19fee8f1 = Ingeschakelde plug-ins kunnen niet op naam zoeken: ze krijgen alleen links.
 
 # pt: Perguntando aos plugins
 # tr: Plug-ins worden gevraagd
@@ -11773,6 +12385,10 @@ t-d8316440 = Plak hier de sleutel en het geheim die op de pagina staan.
 # tr: Verbonden als {a0}{fila}
 t-e5fecfb6 = Verbonden als { $a0 }{ $fila }
 
+# pt: Conectado; aparece quando algo tocar
+# tr: Verbonden; verschijnt wanneer er iets speelt
+t-35ced60d = Verbonden; verschijnt wanneer er iets speelt
+
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: Kopieer de “Application ID” en plak hem hier. Discord moet op deze computer open staan.
 t-c92e617b = Kopieer de “Application ID” en plak hem hier. Discord moet op deze computer open staan.
@@ -11780,6 +12396,10 @@ t-c92e617b = Kopieer de “Application ID” en plak hem hier. Discord moet op d
 # pt: Copie o “User token” e cole aqui.
 # tr: Kopieer de “User token” en plak hem hier.
 t-b06a6757 = Kopieer de “User token” en plak hem hier.
+
+# pt: Cover Art Archive · quando as músicas não trazem a capa certa
+# tr: Cover Art Archive · als je nummers niet de juiste hoes hebben
+t-70acf494 = Cover Art Archive · als je nummers niet de juiste hoes hebben
 
 # pt: Criar chave
 # tr: Sleutel maken
@@ -11792,6 +12412,10 @@ t-1d0b693e = Maak een applicatie aan in het Discord Developer Portal met de naam
 # pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
 # tr: Maak een API-sleutel aan op Last.fm (zet Audiophile bij “Application name”). Sinds 01-12-2026 vereist een nieuwe sleutel Last.fm Pro; je bestaande sleutel blijft gratis scrobbelen. Zonder Pro is ListenBrainz de vrije optie.
 t-ac455487 = Maak een API-sleutel aan op Last.fm (zet Audiophile bij “Application name”). Sinds 01-12-2026 vereist een nieuwe sleutel Last.fm Pro; je bestaande sleutel blijft gratis scrobbelen. Zonder Pro is ListenBrainz de vrije optie.
+
+# pt: Desconectar
+# tr: Verbinding verbreken
+t-880d013c = Verbinding verbreken
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: OP DE ACHTERGROND · ALLEEN OP DE COMPUTER
@@ -11824,10 +12448,6 @@ t-1f555242 = LRCLIB · alleen voor nummers zonder songtekst
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} tot nu toe gedownload
 t-048e6917 = LRCLIB · { $a0 } tot nu toe gedownload
-
-# pt: Ligado; aparece quando algo tocar
-# tr: Aan; verschijnt zodra er iets speelt
-t-3437d17f = Aan; verschijnt zodra er iets speelt
 
 # pt: Mostrando o que está tocando
 # tr: Toont wat er speelt
@@ -11913,6 +12533,10 @@ t-bb9bcfa9 = "b-kant"
 # tr: -live
 t-cdc19cfa = -live
 
+# pt: -palavra tira, *parte casa o fim
+# tr: -woord sluit uit, *deel past bij het einde
+t-63f3343a = -woord sluit uit, *deel past bij het einde
+
 # pt: A busca não saiu
 # tr: De zoekopdracht is niet verstuurd
 t-342f267f = De zoekopdracht is niet verstuurd
@@ -11936,6 +12560,10 @@ t-8a109dd1 = Het netwerk heeft { $n } min geleden gereageerd.
 # pt: A rede respondeu.
 # tr: Het netwerk heeft gereageerd.
 t-3121cebd = Het netwerk heeft gereageerd.
+
+# pt: A rede também ignora o nome de alguns artistas: nesse caso, procure só pelo nome da música ou do álbum.
+# tr: Het netwerk negeert ook de namen van sommige artiesten: zoek in dat geval alleen op de naam van het nummer of album.
+t-15273827 = Het netwerk negeert ook de namen van sommige artiesten: zoek in dat geval alleen op de naam van het nummer of album.
 
 # pt: A senha fica neste computador
 # tr: Het wachtwoord blijft op deze computer
@@ -12049,13 +12677,13 @@ t-6b7ffd90 = Automatische zoekopdrachten
 # tr: Zoekopdrachten die eerder iets vonden, kwamen meerdere keren achter elkaar leeg terug. De server houdt de zoekopdrachten van een account meestal even tegen na veel zoekopdrachten in korte tijd. Ik heb de automatische zoekopdrachten gepauzeerd; wacht een paar uur en probeer het opnieuw.
 t-4d98d75d = Zoekopdrachten die eerder iets vonden, kwamen meerdere keren achter elkaar leeg terug. De server houdt de zoekopdrachten van een account meestal even tegen na veel zoekopdrachten in korte tijd. Ik heb de automatische zoekopdrachten gepauzeerd; wacht een paar uur en probeer het opnieuw.
 
-# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
-# tr: Elk item wordt zelf gezocht, een per {m} min, bij toerbeurt. Nieuwe vondsten openen een tabblad en geven een melding.
-t-d4f9b4cc = Elk item wordt zelf gezocht, een per { $m } min, bij toerbeurt. Nieuwe vondsten openen een tabblad en geven een melding.
+# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.
+# tr: Elk item wordt zelf gezocht, één keer per {m} min, om de beurt. Als er iets nieuws is, laat de app het weten; “Nu zoeken” toont de resultaten.
+t-364dd056 = Elk item wordt zelf gezocht, één keer per { $m } min, om de beurt. Als er iets nieuws is, laat de app het weten; “Nu zoeken” toont de resultaten.
 
-# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.
-# tr: Elk item wordt zelf gezocht, een voor een, zolang Soulseek verbonden is. Nieuwe vondsten openen een tabblad en geven een melding.
-t-bb6c1d6e = Elk item wordt zelf gezocht, een voor een, zolang Soulseek verbonden is. Nieuwe vondsten openen een tabblad en geven een melding.
+# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.
+# tr: Elk item wordt zelf gezocht, één tegelijk, zolang Soulseek verbonden is. Als er iets nieuws is, laat de app het weten; “Nu zoeken” toont de resultaten.
+t-d83e2bd4 = Elk item wordt zelf gezocht, één tegelijk, zolang Soulseek verbonden is. Als er iets nieuws is, laat de app het weten; “Nu zoeken” toont de resultaten.
 
 # pt: Cada usuário responde quando pode; os primeiros resultados costumam chegar em segundos.
 # tr: Elke gebruiker antwoordt wanneer hij kan; de eerste resultaten komen meestal binnen enkele seconden.
@@ -12148,10 +12776,6 @@ t-f55dea07 = Niet meer negeren
 # pt: Desbanir
 # tr: Deblokkeren
 t-dab86653 = Deblokkeren
-
-# pt: Desconectar
-# tr: Verbinding verbreken
-t-880d013c = Verbinding verbreken
 
 # pt: Entra no Soulseek sozinho quando o Audiophile abre
 # tr: Meldt zich vanzelf aan bij Soulseek als Audiophile opent
@@ -12445,9 +13069,9 @@ t-13f2e7d1 = KWALITEIT
 # tr: Als iemand een bestand uit je gedeelde mappen vraagt, verschijnt de upload hier.
 t-f21ff1b7 = Als iemand een bestand uit je gedeelde mappen vraagt, verschijnt de upload hier.
 
-# pt: Quem compartilha recebe mais. As pastas ficam nas configurações do Soulseek.
-# tr: Wie deelt, krijgt meer. De mappen staan in de Soulseek-instellingen.
-t-2a2a3d09 = Wie deelt, krijgt meer. De mappen staan in de Soulseek-instellingen.
+# pt: Quem compartilha recebe mais. A pasta da coleção já é compartilhada, só com as músicas e o que acompanha os discos.
+# tr: Wie deelt krijgt meer. De collectiemap wordt al gedeeld, alleen met de muziek en wat bij de albums hoort.
+t-45e6ee52 = Wie deelt krijgt meer. De collectiemap wordt al gedeeld, alleen met de muziek en wat bij de albums hoort.
 
 # pt: Quem não é amigo vê que existem, mas não consegue baixar
 # tr: Wie geen vriend is, ziet dat ze bestaan, maar kan ze niet downloaden
@@ -12472,6 +13096,10 @@ t-67efceea = Als het naar Audiophile vroeg, sta het toe. Een VPN kan de antwoord
 # pt: Sem descrição.
 # tr: Geen beschrijving.
 t-c5839c79 = Geen beschrijving.
+
+# pt: Sem fila
+# tr: Geen wachtrij
+t-38e2c2aa = Geen wachtrij
 
 # pt: Sem perda
 # tr: Lossless
@@ -12564,10 +13192,6 @@ t-baad6515 = Gebruik de naam en het wachtwoord van je Soulseek-account. Controle
 # pt: Usuário
 # tr: Gebruiker
 t-dfc329d2 = Gebruiker
-
-# pt: Vaga livre
-# tr: Vrije plek
-t-176e271e = Vrije plek
 
 # pt: Vagas · livre agora
 # tr: Plekken · nu vrij
@@ -13565,6 +14189,10 @@ t-995d403b = Wat je liever niet in de aanbevelingen ziet.
 # tr: Zijn verzoeken gaan voor
 t-3b8d39a5 = Zijn verzoeken gaan voor
 
+# pt: Para isso, use a sua conta do Soulseek.
+# tr: Gebruik hiervoor je Soulseek-account.
+t-fd47b1ad = Gebruik hiervoor je Soulseek-account.
+
 # pt: Para mim
 # tr: Voor mij
 t-3f143d9e = Voor mij
@@ -13624,6 +14252,10 @@ t-bcf2d29c = De kamer verlaten
 # pt: Salas aparecem ao conectar
 # tr: Kamers verschijnen bij het verbinden
 t-e80b2d52 = Kamers verschijnen bij het verbinden
+
+# pt: Salas, mensagens e amigos do Soulseek.
+# tr: Soulseek-kamers, berichten en vrienden.
+t-c6669e4b = Soulseek-kamers, berichten en vrienden.
 
 # pt: Sem nota
 # tr: Geen notitie
@@ -13704,10 +14336,6 @@ t-7ea6977b = kamers
 # pt: salas abertas
 # tr: open kamers
 t-0f2295ab = open kamers
-
-# pt: salas, mensagens e amigos usam a sua conta do Soulseek
-# tr: kamers, berichten en vrienden gebruiken je Soulseek-account
-t-a8fdf470 = kamers, berichten en vrienden gebruiken je Soulseek-account
 
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · privékamer van {dono}
@@ -14097,10 +14725,6 @@ t-ab759434 = Kies iets in de collectie, in het zoeken (Ctrl K) of laat de app ki
 # tr: Dit nummer heeft geen songtekst.
 t-bce221d6 = Dit nummer heeft geen songtekst.
 
-# pt: Fila
-# tr: Wachtrij
-t-2f183caf = Wachtrij
-
 # pt: Fila · {a0}
 # tr: Wachtrij · {a0}
 t-a54af4ad = Wachtrij · { $a0 }
@@ -14117,9 +14741,9 @@ t-19bad85d = Instrumentaal
 # tr: Meer opties
 t-e0a98dcc = Meer opties
 
-# pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
-# tr: LRCLIB heeft deze niet. Zet een .lrc-bestand met dezelfde naam naast het nummer en hij verschijnt hier, gesynchroniseerd.
-t-3caeccc2 = LRCLIB heeft deze niet. Zet een .lrc-bestand met dezelfde naam naast het nummer en hij verschijnt hier, gesynchroniseerd.
+# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
+# tr: LRCLIB heeft deze niet. Zoek in je plugins (Jij › Plugins, tabblad Songteksten) of zet een .lrc met dezelfde naam naast het nummer.
+t-1e96111b = LRCLIB heeft deze niet. Zoek in je plugins (Jij › Plugins, tabblad Songteksten) of zet een .lrc met dezelfde naam naast het nummer.
 
 # pt: Onde mais está
 # tr: Waar het nog meer staat
@@ -14205,6 +14829,10 @@ t-f17653a2 = Activiteit: downloads en Pipeline (Ctrl E)
 # tr: Instellingen (Ctrl ,)
 t-b895928b = Instellingen (Ctrl ,)
 
+# pt: Estatísticas: o que você mais ouviu
+# tr: Statistieken: wat je het meest hebt geluisterd
+t-42285192 = Statistieken: wat je het meest hebt geluisterd
+
 # pt: Fechar (Ctrl W)
 # tr: Sluiten (Ctrl W)
 t-b360458f = Sluiten (Ctrl W)
@@ -14213,9 +14841,13 @@ t-b360458f = Sluiten (Ctrl W)
 # tr: Feedback: een probleem melden of iets voorstellen
 t-92de8eee = Feedback: een probleem melden of iets voorstellen
 
-# pt: Você
-# tr: Jij
-t-24fc469e = Jij
+# pt: Mais abas
+# tr: Meer tabbladen
+t-4609f34e = Meer tabbladen
+
+# pt: Você: ferramentas, Tutorial e Feedback
+# tr: Jij: hulpmiddelen, Tutorial en Feedback
+t-8c9d9b10 = Jij: hulpmiddelen, Tutorial en Feedback
 
 # pt: Voltar (Alt ←)
 # tr: Terug (Alt ←)
@@ -14356,14 +14988,6 @@ t-32f05c5c = Zoeken naar een betere tekst…
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Gaat naar de prullenbak van de app: {lista}. De beoordeling en favoriet gaan over op de versie die blijft, en afspeellijsten worden bijgewerkt.
 t-22a5d88b = Gaat naar de prullenbak van de app: { $lista }. De beoordeling en favoriet gaan over op de versie die blijft, en afspeellijsten worden bijgewerkt.
-
-# pt: faixa
-# tr: nummer
-t-d14c07b0 = nummer
-
-# pt: faixas
-# tr: nummers
-t-3db037f9 = nummers
 
 # pt: {a0} na lixeira do app
 # tr: {a0} in de prullenbak van de app
@@ -14605,9 +15229,9 @@ t-8d5d7ab4 = 05 Vuurtoren.flac
 # tr: Iets in het spectrum lijkt niet lossless
 t-b67df90a = Iets in het spectrum lijkt niet lossless
 
-# pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
-# tr: Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
-t-05c8406e = Artiest, album, nummer…  (-woord sluit uit, *deel komt overeen met het einde)
+# pt: Artista, álbum, faixa…
+# tr: Artiest, album, nummer…
+t-a8693280 = Artiest, album, nummer…
 
 # pt: As buscas voltaram a achar resultados. As automáticas seguem.
 # tr: Zoekopdrachten vinden weer resultaten. De automatische gaan door.

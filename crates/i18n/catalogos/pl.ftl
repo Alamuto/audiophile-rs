@@ -388,10 +388,6 @@ t-12e7e3b2 = Album utworu
 # tr: Czysta czerń (OLED)
 t-08b70902 = Czysta czerń (OLED)
 
-# pt: Repetir
-# tr: Powtarzaj
-t-2f63872e = Powtarzaj
-
 # pt: Rápidas (miniaturas)
 # tr: Szybkie (miniatury)
 t-e5d457e6 = Szybkie (miniatury)
@@ -556,10 +552,6 @@ t-dba5aa4b = Utwory zostają w bibliotece; znika tylko playlista.
 # tr: Pobierz brakujące utwory (Soulseek)
 t-6d9ac1ec = Pobierz brakujące utwory (Soulseek)
 
-# pt: Baixar no celular
-# tr: Pobierz na telefon
-t-5b02bc87 = Pobierz na telefon
-
 # pt: Completar a discografia de {art}
 # tr: Uzupełnij dyskografię: {art}
 t-a0787559 = Uzupełnij dyskografię: { $art }
@@ -708,6 +700,10 @@ t-43d7eed4 = Czekam na PC…
 # tr: Usuń z ulubionych
 t-780974fa = Usuń z ulubionych
 
+# pt: Você
+# tr: Ty
+t-24fc469e = Ty
+
 # pt: Atualizações
 # tr: Aktualizacje
 t-1a47f822 = Aktualizacje
@@ -771,10 +767,6 @@ t-75dd0d96 = Uporządkuj
 # pt: Procurar música nova
 # tr: Szukaj nowej muzyki
 t-7073b0ab = Szukaj nowej muzyki
-
-# pt: Recentes
-# tr: Ostatnie
-t-84b09776 = Ostatnie
 
 # pt: Tocando da biblioteca
 # tr: Odtwarzanie z biblioteki
@@ -1255,6 +1247,10 @@ t-1b59a9fd = Album{ $ano }
 # pt:  e vai para o PC na sincronização; o que tocou no PC também entra aqui.
 # tr:  i trafia do komputera przy synchronizacji; to, co grało na komputerze, też się tu liczy.
 t-816e1874 = {""} i trafia do komputera przy synchronizacji; to, co grało na komputerze, też się tu liczy.
+
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
+# tr: Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
+t-bd5cb77e = Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
 
 # pt: Anos {d}
 # tr: Lata {d}
@@ -2291,6 +2287,10 @@ t-38bfb2c3 = Otwórz PC
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
 # tr: 200 najczęściej słuchanych i „Ulubione” są zapisane i grają nawet bez internetu. Możesz zmienić liczbę, dodać artystów, albumy i playlisty oraz ustawić limit miejsca.
 t-c7579176 = 200 najczęściej słuchanych i „Ulubione” są zapisane i grają nawet bez internetu. Możesz zmienić liczbę, dodać artystów, albumy i playlisty oraz ustawić limit miejsca.
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
+# tr: 200 najczęściej słuchanych i „Ulubione” zostają zapisane na telefonie w dobrej jakości i grają nawet w samolocie. „Pobierz na telefon” w menu albumu lub utworu zapisuje więcej.
+t-b24c635f = 200 najczęściej słuchanych i „Ulubione” zostają zapisane na telefonie w dobrej jakości i grają nawet w samolocie. „Pobierz na telefon” w menu albumu lub utworu zapisuje więcej.
 
 # pt: Chamando o PC…
 # tr: Łączenie z komputerem…
@@ -3768,9 +3768,21 @@ t-a644312c = od teraz loguje się samo przy uruchomieniu
 # tr: brak skonfigurowanego konta; zaloguj się w Soulseek › Konto
 t-dcf833a7 = brak skonfigurowanego konta; zaloguj się w Soulseek › Konto
 
+# pt: Lista de bloqueio com erro
+# tr: Lista blokad ma błąd
+t-a278c1b0 = Lista blokad ma błąd
+
+# pt: bloqueado em bloqueio.toml
+# tr: zablokowane w bloqueio.toml
+t-88a1e233 = zablokowane w bloqueio.toml
+
 # pt: escolha a pasta da coleção primeiro
 # tr: najpierw wybierz folder kolekcji
 t-e8148594 = najpierw wybierz folder kolekcji
+
+# pt: nenhum plugin ligado atende este site
+# tr: żadna włączona wtyczka nie obsługuje tej strony
+t-eb592766 = żadna włączona wtyczka nie obsługuje tej strony
 
 # pt: nenhum plugin tem esta música
 # tr: żadna wtyczka nie ma tej muzyki
@@ -3820,6 +3832,42 @@ t-340669cb = wersja pakietu nieznana Audiophile
 # tr: {plugin} nie ma wersji dla tego komputera
 t-609f4f27 = { $plugin } nie ma wersji dla tego komputera
 
+# pt: a ficha veio no pacote; edite-a você mesmo
+# tr: manifest przyszedł w pakiecie; edytuj go samodzielnie
+t-fdd01e39 = manifest przyszedł w pakiecie; edytuj go samodzielnie
+
+# pt: isto não é um pacote de navegador
+# tr: to nie jest pakiet przeglądarki
+t-71b10fdf = to nie jest pakiet przeglądarki
+
+# pt: isto não é um pacote de navegador: não tem browser.json nem um programa para abrir
+# tr: to nie jest pakiet przeglądarki: nie ma browser.json ani programu do uruchomienia
+t-1bb07703 = to nie jest pakiet przeglądarki: nie ma browser.json ani programu do uruchomienia
+
+# pt: o navegador dos plugins estava ocupado com outro pedido
+# tr: przeglądarka wtyczek była zajęta innym żądaniem
+t-dd88809d = przeglądarka wtyczek była zajęta innym żądaniem
+
+# pt: o programa do navegador não confere com a ficha (SHA-256)
+# tr: program przeglądarki nie zgadza się z manifestem (SHA-256)
+t-01c21b32 = program przeglądarki nie zgadza się z manifestem (SHA-256)
+
+# pt: o programa do navegador não está no pacote
+# tr: program przeglądarki nie znajduje się w pakiecie
+t-65d2b767 = program przeglądarki nie znajduje się w pakiecie
+
+# pt: um plugin está usando o navegador agora; tente quando ele terminar
+# tr: wtyczka właśnie korzysta z przeglądarki; spróbuj, gdy skończy
+t-0d3f6c43 = wtyczka właśnie korzysta z przeglądarki; spróbuj, gdy skończy
+
+# pt: Navegador
+# tr: Przeglądarka
+t-f9f2cc02 = Przeglądarka
+
+# pt: desconhecida
+# tr: nieznana
+t-bcb5cbed = nieznana
+
 # pt: nenhum plugin cuida desse link
 # tr: żadna wtyczka nie obsługuje tego linku
 t-883044d9 = żadna wtyczka nie obsługuje tego linku
@@ -3827,6 +3875,22 @@ t-883044d9 = żadna wtyczka nie obsługuje tego linku
 # pt: o plugin demorou demais
 # tr: wtyczka działała zbyt długo
 t-33c26c0f = wtyczka działała zbyt długo
+
+# pt: o plugin parou com um erro e não disse qual ({e})
+# tr: wtyczka zatrzymała się z błędem i nie podała, którym ({e})
+t-5511750c = wtyczka zatrzymała się z błędem i nie podała, którym ({ $e })
+
+# pt: {plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins
+# tr: {plugin} wymaga przeglądarki wtyczek. Wybierz jej plik w Ustawienia › Wtyczki
+t-4d16bc2a = { $plugin } wymaga przeglądarki wtyczek. Wybierz jej plik w Ustawienia › Wtyczki
+
+# pt: {plugin} precisa do programa {programa}, que não está instalado
+# tr: {plugin} wymaga programu {programa}, który nie jest zainstalowany
+t-7bf1a8e9 = { $plugin } wymaga programu { $programa }, który nie jest zainstalowany
+
+# pt: o serviço não respondeu o esperado
+# tr: usługa nie odpowiedziała tak, jak oczekiwano
+t-9498fdd6 = usługa nie odpowiedziała tak, jak oczekiwano
 
 # pt: a página tem {a0} músicas: use o link de um disco só
 # tr: strona ma utwory w liczbie {a0}: użyj linku do jednej płyty
@@ -3839,6 +3903,10 @@ t-f50fc880 = strona nie udostępnia pliku do pobrania
 # pt: o site respondeu {a0}
 # tr: strona odpowiedziała {a0}
 t-90213e25 = strona odpowiedziała { $a0 }
+
+# pt: o plugin prometia {p} bits e trouxe {v}
+# tr: wtyczka obiecała {p} bitów, a dostarczyła {v}
+t-97ac61a8 = wtyczka obiecała { $p } bitów, a dostarczyła { $v }
 
 # pt: o plugin terminou sem trazer nenhum arquivo
 # tr: wtyczka zakończyła pracę bez żadnego pliku
@@ -4144,13 +4212,13 @@ t-b4eb7757 = Arctic Monkeys
 # tr: Björk
 t-e23e0d0b = Björk
 
-# pt: Canal desligado: os aparelhos não falam mais com o PC
-# tr: Kanał wyłączony: urządzenia nie rozmawiają już z PC
-t-0dcfce74 = Kanał wyłączony: urządzenia nie rozmawiają już z PC
+# pt: Conexão com o celular ligada: leia o QR no app do celular
+# tr: Połączenie z telefonem włączone: zeskanuj kod QR w aplikacji na telefonie
+t-c2744de9 = Połączenie z telefonem włączone: zeskanuj kod QR w aplikacji na telefonie
 
-# pt: Canal dos aparelhos ligado: leia o QR no celular
-# tr: Kanał urządzeń włączony: zeskanuj kod QR na telefonie
-t-bc00912f = Kanał urządzeń włączony: zeskanuj kod QR na telefonie
+# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
+# tr: Połączenie wyłączone: telefon nie może odtwarzać ani zamawiać niczego z PC, dopóki go znowu nie włączysz
+t-0bfeb5ab = Połączenie wyłączone: telefon nie może odtwarzać ani zamawiać niczego z PC, dopóki go znowu nie włączysz
 
 # pt: Código novo: o QR anterior parou de valer
 # tr: Nowy kod: poprzedni kod QR przestał działać
@@ -4216,9 +4284,9 @@ t-7ef2c446 = Radiohead
 # tr: Titãs
 t-784caf2d = Titãs
 
-# pt: Tudo dos prontos
-# tr: Wszystko z gotowych
-t-6ed54dd6 = Wszystko z gotowych
+# pt: Tudo o que a Esteira preparou
+# tr: Wszystko, co przygotował Potok
+t-c8f3c1a9 = Wszystko, co przygotował Potok
 
 # pt: artista
 # tr: wykonawca
@@ -4296,9 +4364,9 @@ t-e50ea0c1 = album
 # tr: albumy
 t-580055a1 = albumy
 
-# pt: A coleção está vazia. Adicione uma pasta em Configurações.
-# tr: Kolekcja jest pusta. Dodaj folder w Ustawieniach.
-t-90d6347f = Kolekcja jest pusta. Dodaj folder w Ustawieniach.
+# pt: A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção.
+# tr: Kolekcja jest pusta. Pobierz muzykę albo wybierz folder kolekcji w Ustawienia › Kolekcja.
+t-22ee8b29 = Kolekcja jest pusta. Pobierz muzykę albo wybierz folder kolekcji w Ustawienia › Kolekcja.
 
 # pt: Aparelhos
 # tr: Urządzenia
@@ -4311,6 +4379,10 @@ t-76aa042f = Wygląd
 # pt: Artistas
 # tr: Wykonawcy
 t-c1be1e9a = Wykonawcy
+
+# pt: Atalhos do teclado
+# tr: Skróty klawiszowe
+t-3ec93328 = Skróty klawiszowe
 
 # pt: Buscar
 # tr: Szukaj
@@ -4355,6 +4427,10 @@ t-34886ab3 = Kolor okładki w aplikacji
 # pt: Ctrl ,
 # tr: Ctrl ,
 t-01abd100 = Ctrl ,
+
+# pt: Ctrl /
+# tr: Ctrl /
+t-04abd5b9 = Ctrl /
 
 # pt: Ctrl 0
 # tr: Ctrl 0
@@ -4576,9 +4652,21 @@ t-40c4b200 = Nowy folder playlist
 # tr: Nowa playlista
 t-338a3033 = Nowa playlista
 
+# pt: Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?
+# tr: Nie znaleziono pliku „{nome}”. Został przeniesiony lub usunięty?
+t-e00eed69 = Nie znaleziono pliku „{ $nome }”. Został przeniesiony lub usunięty?
+
 # pt: Não consegui montar a coleção: {e}
 # tr: Nie udało się zbudować kolekcji: {e}
 t-fcefcf96 = Nie udało się zbudować kolekcji: { $e }
+
+# pt: Não deu para tocar esta música.
+# tr: Nie udało się odtworzyć tego utworu.
+t-5ee9411c = Nie udało się odtworzyć tego utworu.
+
+# pt: Não deu para tocar “{nome}”. O arquivo pode estar danificado.
+# tr: Nie udało się odtworzyć „{nome}”. Plik może być uszkodzony.
+t-bbd8367c = Nie udało się odtworzyć „{ $nome }”. Plik może być uszkodzony.
 
 # pt: O que você quer ouvir?
 # tr: Czego chcesz posłuchać?
@@ -4612,13 +4700,13 @@ t-6220a706 = Dodane do kolejki
 # tr: Czarny
 t-da699cdb = Czarny
 
-# pt: Procurar uma configuração
-# tr: Szukaj ustawienia
-t-9c80a869 = Szukaj ustawienia
-
 # pt: Próxima faixa
 # tr: Następny utwór
 t-48ec29c7 = Następny utwór
+
+# pt: Recentes
+# tr: Ostatnie
+t-84b09776 = Ostatnie
 
 # pt: Reduzir movimento
 # tr: Ogranicz ruch
@@ -4720,9 +4808,17 @@ t-f34f409d = teraz: jeden utwór
 # tr: w użyciu
 t-c9f42892 = w użyciu
 
+# pt: faixa
+# tr: utwór
+t-d14c07b0 = utwór
+
 # pt: faixa toca
 # tr: utwór gra
 t-bc818afd = utwór gra
+
+# pt: faixas
+# tr: utwory
+t-3db037f9 = utwory
 
 # pt: faixas tocam
 # tr: utwory grają
@@ -4768,6 +4864,10 @@ t-26175fea = { $n } { $a0 } na końcu kolejki
 # tr: Albumy
 t-e5ac3781 = Albumy
 
+# pt: “{nome}” fora da fila
+# tr: „{nome}” usunięto z kolejki
+t-e3f73788 = „{ $nome }” usunięto z kolejki
+
 # pt: Adicionar à fila
 # tr: Dodaj do kolejki
 t-aab47f86 = Dodaj do kolejki
@@ -4779,6 +4879,10 @@ t-4a204bfa = Dodaj do playlisty
 # pt: Amar
 # tr: Polub
 t-c6a923ac = Polub
+
+# pt: Baixar no celular
+# tr: Pobierz na telefon
+t-5b02bc87 = Pobierz na telefon
 
 # pt: Certo, menos disso nesta rádio
 # tr: Jasne, mniej tego w tym radiu
@@ -4807,10 +4911,6 @@ t-4e35cdc3 = Przejdź do wykonawcy
 # pt: Ir para o álbum
 # tr: Przejdź do albumu
 t-3c3e3b3b = Przejdź do albumu
-
-# pt: Mandar para o celular
-# tr: Wyślij na telefon
-t-f33f360b = Wyślij na telefon
 
 # pt: Miniplayer
 # tr: Miniodtwarzacz
@@ -5076,10 +5176,6 @@ t-cba84f3b = Niebieski
 # tr: Dół
 t-bb9b5cbe = Dół
 
-# pt: Canal, pareamento, nome do PC e o que não vai
-# tr: Kanał, parowanie, nazwa PC i to, co się nie synchronizuje
-t-1728c903 = Kanał, parowanie, nazwa PC i to, co się nie synchronizuje
-
 # pt: Ciano
 # tr: Cyjan
 t-76eb05bf = Cyjan
@@ -5107,6 +5203,10 @@ t-59db8794 = Kolekcja zaktualizowana: nowych { $n }, zmienionych { $m }, usunię
 # pt: Coleção em dia: nada mudou nas pastas.
 # tr: Kolekcja aktualna: nic się nie zmieniło w folderach.
 t-0bce394d = Kolekcja aktualna: nic się nie zmieniło w folderach.
+
+# pt: Conexão, pareamento, nome do PC e o que não vai
+# tr: Połączenie, parowanie, nazwa komputera i to, co nie trafia na telefon
+t-45fe5ef8 = Połączenie, parowanie, nazwa komputera i to, co nie trafia na telefon
 
 # pt: Conta, rede, pastas, transferências, conversas e avisos
 # tr: Konto, sieć, foldery, transfery, czaty i powiadomienia
@@ -5280,9 +5380,9 @@ t-3d1f28ba = Windows nie włączył IPv6
 # tr: Adres musi zaczynać się od https://
 t-482c0ec8 = Adres musi zaczynać się od https://
 
-# pt: O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)
-# tr: Nazwa folderu w gotowych (Podcasts) lub ścieżka (Rock/Old)
-t-05575906 = Nazwa folderu w gotowych (Podcasts) lub ścieżka (Rock/Old)
+# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
+# tr: Nazwa folderu w Dla telefonu (Podcasts) lub ścieżka (Rock/Stare)
+t-0b400676 = Nazwa folderu w Dla telefonu (Podcasts) lub ścieżka (Rock/Stare)
 
 # pt: O nome inteiro, como aparece: Simon & Garfunkel
 # tr: Pełna nazwa, tak jak się pojawia: Simon & Garfunkel
@@ -5644,6 +5744,18 @@ t-bfc9e9f5 = Potok się nie uruchomił: { $e }
 # tr: W toku
 t-90c43e00 = W toku
 
+# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
+# tr: Każde zaczyna od początku: najpierw strona z linku i twoje wtyczki, potem Soulseek. Przy wielu żądaniach może to potrwać godziny.
+t-d64e07ff = Każde zaczyna od początku: najpierw strona z linku i twoje wtyczki, potem Soulseek. Przy wielu żądaniach może to potrwać godziny.
+
+# pt: Cancelar todos
+# tr: Anuluj wszystkie
+t-1d9e0395 = Anuluj wszystkie
+
+# pt: Cancelar {n} pedidos?
+# tr: Anulować {n} żądań?
+t-69bca98f = Anulować { $n } żądań?
+
 # pt: Coleção da esteira
 # tr: Kolekcja potoku
 t-47d407bf = Kolekcja potoku
@@ -5692,6 +5804,10 @@ t-36d7861b = Zapisuję przeglądów metadanych: { $n }
 # tr: Włącz potok, aby szukać
 t-962a33cb = Włącz potok, aby szukać
 
+# pt: Na coleção
+# tr: W kolekcji
+t-698e4f26 = W kolekcji
+
 # pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
 # tr: Nie znalazłem audiophile.exe obok aplikacji, aby uruchomić profil
 t-64f5b4f2 = Nie znalazłem audiophile.exe obok aplikacji, aby uruchomić profil
@@ -5704,6 +5820,10 @@ t-c467f777 = Nie zapisano ustawień: { $e }
 # tr: Profil „{nome}” nie uruchomił się: {e}
 t-0212dc0f = Profil „{ $nome }” nie uruchomił się: { $e }
 
+# pt: Pasta Para o celular
+# tr: Folder Dla telefonu
+t-2cd76465 = Folder Dla telefonu
+
 # pt: Pasta da saída extra (ex.: o arquivo em MP3)
 # tr: Folder dodatkowego wyjścia (np. pliki MP3)
 t-9e2431ec = Folder dodatkowego wyjścia (np. pliki MP3)
@@ -5711,10 +5831,6 @@ t-9e2431ec = Folder dodatkowego wyjścia (np. pliki MP3)
 # pt: Pasta de recebidos
 # tr: Folder odebranych
 t-541e1169 = Folder odebranych
-
-# pt: Pasta dos prontos (vai ao celular)
-# tr: Folder gotowych (trafia na telefon)
-t-4d840a66 = Folder gotowych (trafia na telefon)
 
 # pt: Perfil “{nome}” concluído
 # tr: Profil „{nome}” zakończony
@@ -5732,6 +5848,10 @@ t-ae07f08a = Profil „{ $nome }” zakończył się problemami (kod { $a0 }); s
 # tr: Szukanie lepszej wersji {a0}: śledź na ekranie Potok
 t-b3a4e580 = Szukanie lepszej wersji { $a0 }: śledź na ekranie Potok
 
+# pt: Procurar de novo {n} pedidos?
+# tr: Szukać ponownie {n} żądań?
+t-db29b31f = Szukać ponownie { $n } żądań?
+
 # pt: Procurar versão melhor
 # tr: Szukaj lepszej wersji
 t-e4c99093 = Szukaj lepszej wersji
@@ -5740,17 +5860,21 @@ t-e4c99093 = Szukaj lepszej wersji
 # tr: Szukaj lepszej wersji wszystkiego
 t-8b816a84 = Szukaj lepszej wersji wszystkiego
 
-# pt: Prontos
-# tr: Gotowe
-t-58f0d64c = Gotowe
+# pt: Remoção confirmada: as cópias do celular vão para a lixeira
+# tr: Usunięcie potwierdzone: kopie w telefonie trafią do kosza
+t-a569ff40 = Usunięcie potwierdzone: kopie w telefonie trafią do kosza
 
-# pt: Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)
-# tr: Usunięcie potwierdzone: pliki Opus opuszczają gotowe (idą do kosza)
-t-0a5e2bfa = Usunięcie potwierdzone: pliki Opus opuszczają gotowe (idą do kosza)
+# pt: Rever todos
+# tr: Przejrzyj wszystkie
+t-8f48f994 = Przejrzyj wszystkie
 
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Przeglądy odrzucone: pliki zostają bez zmian
 t-6750deae = Przeglądy odrzucone: pliki zostają bez zmian
+
+# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
+# tr: Tylko te, które czekają na ciebie. Wishlista, kwarantanna i twoja kolekcja zostają bez zmian.
+t-868c64c8 = Tylko te, które czekają na ciebie. Wishlista, kwarantanna i twoja kolekcja zostają bez zmian.
 
 # pt: Todos
 # tr: Wszystkie
@@ -5856,6 +5980,10 @@ t-15dadee7 = Zaraz po zalogowaniu wyszukiwano album
 # tr: NASTĘPNE
 t-b2c11b9b = NASTĘPNE
 
+# pt: De volta à fila
+# tr: Z powrotem w kolejce
+t-70a2d7f7 = Z powrotem w kolejce
+
 # pt: JÁ TOCOU
 # tr: JUŻ ODTWORZONE
 t-332cbfb7 = JUŻ ODTWORZONE
@@ -5916,21 +6044,21 @@ t-5d84ee08 = Sieć odpowiedziała na Twoje wyszukiwania.
 # tr: Nie teraz
 t-800b43bc = Nie teraz
 
-# pt: Ainda não existe aqui
-# tr: Tu jeszcze niedostępne
-t-23937027 = Tu jeszcze niedostępne
-
 # pt: Amei, na sua biblioteca
 # tr: Polubione, w Twojej bibliotece
 t-5f646ea1 = Polubione, w Twojej bibliotece
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
-# tr: 200 najczęściej słuchanych i „Ulubione” zostają zapisane na telefonie w dobrej jakości i grają nawet w samolocie. „Pobierz na telefon” w menu albumu lub utworu zapisuje więcej.
-t-b24c635f = 200 najczęściej słuchanych i „Ulubione” zostają zapisane na telefonie w dobrej jakości i grają nawet w samolocie. „Pobierz na telefon” w menu albumu lub utworu zapisuje więcej.
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
+# tr: 200 najczęściej słuchanych utworów i Twoje „Polubione” są zapisane w telefonie w dobrej jakości i działają nawet w samolocie. Aby zapisać więcej, użyj „Pobierz do telefonu” w menu albumu lub utworu.
+t-fb833f42 = 200 najczęściej słuchanych utworów i Twoje „Polubione” są zapisane w telefonie w dobrej jakości i działają nawet w samolocie. Aby zapisać więcej, użyj „Pobierz do telefonu” w menu albumu lub utworu.
 
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: Najczęściej słuchane i „Ulubione” już zostają na telefonie
 t-e14129e9 = Najczęściej słuchane i „Ulubione” już zostają na telefonie
+
+# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
+# tr: Pobieranie. W Soulseeku może czekać na swoją kolej w kolejce tej osoby.
+t-3e0ebbfe = Pobieranie. W Soulseeku może czekać na swoją kolej w kolejce tej osoby.
 
 # pt: Baixar o app
 # tr: Pobierz aplikację
@@ -5956,9 +6084,13 @@ t-0b7338bd = Przyszło! Potok czeka około 2 minut, na wypadek gdyby doszło wi�
 # tr: Dotarło. Potok to porządkuje.
 t-b0c561df = Dotarło. Potok to porządkuje.
 
-# pt: Clique em "Ligar o canal": o código para o celular aparece em seguida.
-# tr: Kliknij „Włącz kanał”: kod dla telefonu pojawi się zaraz potem.
-t-9d90e798 = Kliknij „Włącz kanał”: kod dla telefonu pojawi się zaraz potem.
+# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
+# tr: Kliknij „Włącz połączenie”: kod dla telefonu pojawi się zaraz potem.
+t-1181ae33 = Kliknij „Włącz połączenie”: kod dla telefonu pojawi się zaraz potem.
+
+# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
+# tr: Z wtyczką, która pobiera muzykę, szukaj na karcie Wtyczki w Wyszukiwaniu albo wklej link. To, co przyjdzie, przechodzi przez Potok, jak wszystko inne.
+t-87fbde9f = Z wtyczką, która pobiera muzykę, szukaj na karcie Wtyczki w Wyszukiwaniu albo wklej link. To, co przyjdzie, przechodzi przez Potok, jak wszystko inne.
 
 # pt: Como achar música nova
 # tr: Jak znaleźć nową muzykę
@@ -5988,10 +6120,6 @@ t-f138c5cc = Sprawdź połączenie z internetem. Aplikacja sama dalej próbuje.
 # tr: Napraw konto
 t-b1a913a0 = Napraw konto
 
-# pt: Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
-# tr: Po pobraniu działa samo: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę, i zapisuje go we właściwym folderze.
-t-fd4f35ca = Po pobraniu działa samo: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę, i zapisuje go we właściwym folderze.
-
 # pt: Descobertas
 # tr: Odkrycia
 t-f63d7c1a = Odkrycia
@@ -6004,9 +6132,13 @@ t-50246bf9 = Odkrywaj, tylko z tym, co już masz
 # tr: Od Spotify do tego miejsca: gdzie jest co
 t-eb651ff1 = Od Spotify do tego miejsca: gdzie jest co
 
-# pt: Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila.
-# tr: Wybieraj osoby, które mają wolne miejsce: to zaczyna się od razu. Pozostałe trafiają do kolejki.
-t-302a7aa8 = Wybieraj osoby, które mają wolne miejsce: to zaczyna się od razu. Pozostałe trafiają do kolejki.
+# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
+# tr: Wybierz kogoś bez kolejki: zacznie się od razu. Inni każą Ci czekać na swoją kolej.
+t-f629a926 = Wybierz kogoś bez kolejki: zacznie się od razu. Inni każą Ci czekać na swoją kolej.
+
+# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: Szuka tego, o co prosisz (strona z linku, wtyczki i Soulseek), a po pobraniu działa samodzielnie: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę i zapisuje go w odpowiednim folderze.
+t-f9775371 = Szuka tego, o co prosisz (strona z linku, wtyczki i Soulseek), a po pobraniu działa samodzielnie: sprawdza, czy plik jest kompletny, uzupełnia dane i okładkę i zapisuje go w odpowiednim folderze.
 
 # pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
 # tr: W „Diagnostyce połączenia” na telefonie zobaczysz, którędy dociera muzyka i ile danych zużyła w tym miesiącu.
@@ -6024,6 +6156,10 @@ t-cfd3613c = Korektor
 # tr: Wybierz folder kolekcji, nawet pusty: udostępnia się sam, a inni widzą tylko muzykę i to, co należy do albumów (teksty, okładki, książeczkę).
 t-e307120a = Wybierz folder kolekcji, nawet pusty: udostępnia się sam, a inni widzą tylko muzykę i to, co należy do albumów (teksty, okładki, książeczkę).
 
+# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
+# tr: Wybierz, od czego zacząć. Wtyczka to plik, który instalujesz w Ustawieniach; Soulseek pyta tylko o nazwę i hasło.
+t-48deb86a = Wybierz, od czego zacząć. Wtyczka to plik, który instalujesz w Ustawieniach; Soulseek pyta tylko o nazwę i hasło.
+
 # pt: Escolher a pasta da coleção
 # tr: Wybierz folder kolekcji
 t-77696d25 = Wybierz folder kolekcji
@@ -6036,13 +6172,17 @@ t-796759a5 = Wybierz inny
 # tr: Wybierz folder
 t-32d290e2 = Wybierz folder
 
-# pt: Estatísticas, no topo da janela
-# tr: Statystyki, u góry okna
-t-856e5638 = Statystyki, u góry okna
+# pt: Estatísticas: o ícone de barras no topo da janela
+# tr: Statystyki: ikona słupków na górze okna
+t-43a231b8 = Statystyki: ikona słupków na górze okna
 
 # pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
 # tr: FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
 t-d830bd91 = FLAC zachowuje cały dźwięk i zajmuje więcej miejsca. MP3 320 brzmi już bardzo dobrze i szybciej się pobiera.
+
+# pt: Instalar um plugin
+# tr: Zainstaluj wtyczkę
+t-8cb7d3d2 = Zainstaluj wtyczkę
 
 # pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
 # tr: Już jest w Twojej kolekcji. Posłuchaj: krok oznacza się w połowie utworu.
@@ -6100,6 +6240,10 @@ t-ddb02b96 = Nic nie znaleziono? Spróbuj samego wykonawcy albo części tytułu
 # tr: Nie teraz
 t-5a4239ab = Nie teraz
 
+# pt: Não quero baixar músicas
+# tr: Nie chcę pobierać muzyki
+t-6576c4b0 = Nie chcę pobierać muzyki
+
 # pt: Não uso celular
 # tr: Nie używam telefonu
 t-1ce798cb = Nie używam telefonu
@@ -6148,13 +6292,17 @@ t-fba5769f = Telefon poza domem
 # tr: Telefon zakończył synchronizację.
 t-5cb4ba1f = Telefon zakończył synchronizację.
 
-# pt: O nome da sua conta é público, e os outros veem só as pastas que você compartilhar.
-# tr: Nazwa Twojego konta jest publiczna, a inni widzą tylko foldery, którymi się dzielisz.
-t-876219cb = Nazwa Twojego konta jest publiczna, a inni widzą tylko foldery, którymi się dzielisz.
+# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
+# tr: Nazwa Twojego konta jest publiczna. Inni widzą tylko muzykę, którą udostępniasz, i to, co idzie z albumami (teksty, okładki, książeczkę).
+t-c2d43e1b = Nazwa Twojego konta jest publiczna. Inni widzą tylko muzykę, którą udostępniasz, i to, co idzie z albumami (teksty, okładki, książeczkę).
 
 # pt: O que a Esteira faz
 # tr: Co robi Potok
 t-ec81ed7a = Co robi Potok
+
+# pt: O que são os plugins
+# tr: Czym są wtyczki
+t-5ef8dcf5 = Czym są wtyczki
 
 # pt: O que você trouxe do Spotify já está aqui.
 # tr: To, co przywiozłeś ze Spotify, już tu jest.
@@ -6200,6 +6348,10 @@ t-1c670dc6 = Playlisty, na pasku bocznym
 # tr: Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
 t-c2bc0e3d = Dlatego to samo wyszukiwanie zmienia się z dnia na dzień, a pobieranie może czekać na swoją kolej albo się zatrzymać, jeśli osoba wyłączy komputer.
 
+# pt: Primeiro escolha de onde a música vem, no passo 2.
+# tr: Najpierw wybierz, skąd pochodzi muzyka, w kroku 2.
+t-42bba1ea = Najpierw wybierz, skąd pochodzi muzyka, w kroku 2.
+
 # pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
 # tr: Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
 t-1c8d741f = Najpierw włącz Potok: to on porządkuje to, co przychodzi, i wkłada do Twojej kolekcji.
@@ -6227,6 +6379,14 @@ t-9ff8fa1d = Obserwuj wykonawców
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
+
+# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
+# tr: To małe programy, które instalujesz w Ustawienia › Wtyczki. Każdy robi jedną rzecz: pobiera muzykę, przynosi teksty, poprawia dane albo znajduje linki.
+t-0944958b = To małe programy, które instalujesz w Ustawienia › Wtyczki. Każdy robi jedną rzecz: pobiera muzykę, przynosi teksty, poprawia dane albo znajduje linki.
+
+# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
+# tr: Tylko dla tych, którzy używają Soulseeka. Jeśli chcesz z niego korzystać, zacznij od kroku 2.
+t-caa796a4 = Tylko dla tych, którzy używają Soulseeka. Jeśli chcesz z niego korzystać, zacznij od kroku 2.
 
 # pt: Tentar agora
 # tr: Spróbuj teraz
@@ -6288,6 +6448,10 @@ t-21418bb7 = Zobacz urządzenia
 # tr: Udostępniasz {a0}.
 t-8be4fdc3 = Udostępniasz { $a0 }.
 
+# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
+# tr: Odłożyłeś to na bok. Aplikacja odtwarza muzykę, którą wrzucisz do folderu kolekcji. Jeśli zmienisz zdanie, wróć tutaj.
+t-5359fd3f = Odłożyłeś to na bok. Aplikacja odtwarza muzykę, którą wrzucisz do folderu kolekcji. Jeśli zmienisz zdanie, wróć tutaj.
+
 # pt: Você deixou para depois. Quando quiser, é só voltar aqui.
 # tr: Zostawiono to na później. Kiedy chcesz, po prostu wróć tutaj.
 t-ef6be262 = Zostawiono to na później. Kiedy chcesz, po prostu wróć tutaj.
@@ -6308,9 +6472,29 @@ t-6eb45c78 = Mówiłeś, że nie używasz. Jeśli zmienisz zdanie, wróć tutaj.
 # tr: Już udostępniasz muzykę.
 t-d8c6ac85 = Już udostępniasz muzykę.
 
+# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
+# tr: Masz już wtyczkę, która pobiera muzykę. Soulseek jest opcjonalny.
+t-b1116115 = Masz już wtyczkę, która pobiera muzykę. Soulseek jest opcjonalny.
+
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: To sieć, w której ludzie wymieniają się własnymi kolekcjami. Nie ma centralnego katalogu: każdy wynik to plik na czyimś komputerze.
 t-14d92885 = To sieć, w której ludzie wymieniają się własnymi kolekcjami. Nie ma centralnego katalogu: każdy wynik to plik na czyimś komputerze.
+
+# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
+# tr: „Obserwuj” przy wykonawcy w Katalogu, w Wyszukiwaniu: powiadomi, gdy wyjdzie nowy album
+t-63237e59 = „Obserwuj” przy wykonawcy w Katalogu, w Wyszukiwaniu: powiadomi, gdy wyjdzie nowy album
+
+# pt: Capa trocada. As músicas não foram alteradas.
+# tr: Okładka zmieniona. Twoje utwory nie zostały zmienione.
+t-200c5c0a = Okładka zmieniona. Twoje utwory nie zostały zmienione.
+
+# pt: De volta à escolha automática.
+# tr: Powrót do wyboru automatycznego.
+t-104aad0f = Powrót do wyboru automatycznego.
+
+# pt: Foto trocada.
+# tr: Zdjęcie zmienione.
+t-225eb49f = Zdjęcie zmienione.
 
 # pt: Esconder do Início
 # tr: Ukryj ze Startu
@@ -6525,6 +6709,10 @@ t-090dbcc9 = Ta lista pasuje do „dowolnej” z reguł; filtra nie da się doda
 # tr: Oceny zapisane w aplikacji, ale nie w pliku {nome}{mais}: {motivo}
 t-96f806af = Oceny zapisane w aplikacji, ale nie w pliku { $nome }{ $mais }: { $motivo }
 
+# pt: Faixas de volta à playlist
+# tr: Utwory wróciły do playlisty
+t-29510b41 = Utwory wróciły do playlisty
+
 # pt: Já estava em “{nome}”
 # tr: Już było w „{nome}”
 t-0837e035 = Już było w „{ $nome }”
@@ -6596,6 +6784,10 @@ t-d8b561d4 = Nie udało się połączyć playlist: { $e }
 # pt: Não deu para procurar substitutas: {e}
 # tr: Nie udało się wyszukać zamienników: {e}
 t-12df6b66 = Nie udało się wyszukać zamienników: { $e }
+
+# pt: Não deu para trocar: {e}
+# tr: Nie udało się zmienić: {e}
+t-0e747f88 = Nie udało się zmienić: { $e }
 
 # pt: O limite precisa ser maior que zero.
 # tr: Limit musi być większy od zera.
@@ -6873,9 +7065,9 @@ t-628fc2e3 = Single i EP
 # tr: Informacje
 t-9ea631c6 = Informacje
 
-# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ir para o celular
-# tr: {a0} w "{PARA_CELULAR}": zaznacz tę playlistę w wyborze urządzenia, aby trafiła na telefon
-t-ea473c47 = { $a0 } w "{ $PARA_CELULAR }": zaznacz tę playlistę w wyborze urządzenia, aby trafiła na telefon
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
+# tr: {a0} w „{PARA_CELULAR}”: zaznacz tę playlistę przy wyborze urządzenia, aby została zapisana w telefonie
+t-757381d2 = { $a0 } w „{ $PARA_CELULAR }”: zaznacz tę playlistę przy wyborze urządzenia, aby została zapisana w telefonie
 
 # pt: {a0} em {a1}
 # tr: {a0} w {a1}
@@ -6897,6 +7089,10 @@ t-ab6a51e0 = Pobiera muzykę ze stron, które podaje.
 # tr: Mówi, gdzie jeszcze jest muzyka z linku.
 t-0c9589e2 = Mówi, gdzie jeszcze jest muzyka z linku.
 
+# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
+# tr: Wymaga przeglądarki wtyczek, którą wybierzesz na tym samym ekranie.
+t-f7ff214b = Wymaga przeglądarki wtyczek, którą wybierzesz na tym samym ekranie.
+
 # pt: Ele procura dados das músicas.
 # tr: Szuka danych utworów.
 t-3bc1d9f5 = Szuka danych utworów.
@@ -6905,13 +7101,37 @@ t-3bc1d9f5 = Szuka danych utworów.
 # tr: Szuka tekstów.
 t-18b4134c = Szuka tekstów.
 
+# pt: Ficam de fora: {s}
+# tr: Pominięte: {s}
+t-11ae3bb3 = Pominięte: { $s }
+
+# pt: Fora do ar agora: {m}
+# tr: Teraz niedostępne: {m}
+t-2cbaca20 = Teraz niedostępne: { $m }
+
+# pt: Funcionando agora
+# tr: Działa teraz
+t-40b9c0d9 = Działa teraz
+
+# pt: Funcionando agora: {s}
+# tr: Działa teraz: {s}
+t-02df449c = Działa teraz: { $s }
+
 # pt: Instalar
 # tr: Zainstaluj
 t-3f2e391f = Zainstaluj
 
+# pt: Instalar todos
+# tr: Zainstaluj wszystkie
+t-bc3778c2 = Zainstaluj wszystkie
+
 # pt: Instalar {nome}?
 # tr: Zainstalować {nome}?
 t-52d090bf = Zainstalować { $nome }?
+
+# pt: Instalar {n} plugins?
+# tr: Zainstalować {n} wtyczek?
+t-d1a9d4f0 = Zainstalować { $n } wtyczek?
 
 # pt: Letras
 # tr: Teksty
@@ -6921,9 +7141,37 @@ t-9fba25b8 = Teksty
 # tr: Linki
 t-9202088e = Linki
 
+# pt: Nenhum serviço funcionando agora
+# tr: Żadna usługa nie działa teraz
+t-f533b240 = Żadna usługa nie działa teraz
+
+# pt: Novidades: {n}
+# tr: Nowości: {n}
+t-68a679ce = Nowości: { $n }
+
+# pt: Não deu para remover: {e}
+# tr: Nie udało się usunąć: {e}
+t-43647167 = Nie udało się usunąć: { $e }
+
+# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
+# tr: Pakiet nie zawierał manifestu (browser.json), więc aplikacja go utworzyła. Wybrany program: {p}. Po instalacji możesz zmienić program i edytować manifest na tym ekranie.
+t-73d59e81 = Pakiet nie zawierał manifestu (browser.json), więc aplikacja go utworzyła. Wybrany program: { $p }. Po instalacji możesz zmienić program i edytować manifest na tym ekranie.
+
+# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
+# tr: Wtyczki, które jej potrzebują, nie otworzą się, dopóki nie wybierzesz innej.
+t-246b1337 = Wtyczki, które jej potrzebują, nie otworzą się, dopóki nie wybierzesz innej.
+
+# pt: Precisa destes programas instalados: {p}
+# tr: Wymaga zainstalowanych programów: {p}
+t-84e008b4 = Wymaga zainstalowanych programów: { $p }
+
 # pt: Remover
 # tr: Usuń
 t-66a25ebd = Usuń
+
+# pt: Remover o navegador dos plugins?
+# tr: Usunąć przeglądarkę wtyczek?
+t-037722e8 = Usunąć przeglądarkę wtyczek?
 
 # pt: Remover {nome}?
 # tr: Usunąć {nome}?
@@ -6933,17 +7181,53 @@ t-72ad693d = Usunąć { $nome }?
 # tr: Podane strony: {s}
 t-c8ebb11f = Podane strony: { $s }
 
+# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
+# tr: To programy stworzone przez innych ludzi, które działają na twoim komputerze z twoimi uprawnieniami: instaluj tylko te, których autorowi ufasz.
+t-2d047098 = To programy stworzone przez innych ludzi, które działają na twoim komputerze z twoimi uprawnieniami: instaluj tylko te, których autorowi ufasz.
+
 # pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
 # tr: Znika tylko program. Jego opcje zostają zapisane na wypadek ponownej instalacji.
 t-5f5de022 = Znika tylko program. Jego opcje zostają zapisane na wypadek ponownej instalacji.
+
+# pt: Usar este
+# tr: Użyj tej
+t-ed3ae28d = Użyj tej
+
+# pt: Usar {nome} como navegador dos plugins?
+# tr: Użyć {nome} jako przeglądarki wtyczek?
+t-e57ed2d3 = Użyć { $nome } jako przeglądarki wtyczek?
+
+# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
+# tr: Wersja {v}. Wtyczki wymagające przeglądarki będą otwierać tę.
+t-576810c6 = Wersja { $v }. Wtyczki wymagające przeglądarki będą otwierać tę.
+
+# pt: {nome} agora abre {p}
+# tr: {nome} otwiera teraz {p}
+t-3126490e = { $nome } otwiera teraz { $p }
 
 # pt: {nome} instalado
 # tr: Zainstalowano {nome}
 t-792a934b = Zainstalowano { $nome }
 
+# pt: {n} plugins instalados
+# tr: Zainstalowane wtyczki: {n}
+t-399695a3 = Zainstalowane wtyczki: { $n }
+
+# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
+# tr: To program, który działa na twoim komputerze z twoimi uprawnieniami: używaj go tylko, jeśli ufasz autorowi.
+t-cb8ca839 = To program, który działa na twoim komputerze z twoimi uprawnieniami: używaj go tylko, jeśli ufasz autorowi.
+
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: To program stworzony przez kogoś innego i działa na twoim komputerze z twoimi uprawnieniami: instaluj go tylko, jeśli ufasz autorowi.
 t-2e99a0b2 = To program stworzony przez kogoś innego i działa na twoim komputerze z twoimi uprawnieniami: instaluj go tylko, jeśli ufasz autorowi.
+
+# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+# tr: To link do albumu lub playlisty. Wklej tutaj link do jednego utworu.
+t-67c3eef5 = To link do albumu lub playlisty. Wklej tutaj link do jednego utworu.
+
+# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
+# tr: To link do playlisty. Wklej link do utworu lub albumu.
+t-a7e0d03d = To link do playlisty. Wklej link do utworu lub albumu.
 
 # pt: Nome ou link
 # tr: Nazwa lub link
@@ -6981,6 +7265,10 @@ t-78440aec = Współdzielony
 # tr: Ctrl K, aby szukać
 t-3295ca8b = Ctrl K, aby szukać
 
+# pt: Desfazer
+# tr: Cofnij
+t-76ce2857 = Cofnij
+
 # pt: Dispositivos
 # tr: Urządzenia
 t-619d37ef = Urządzenia
@@ -6996,6 +7284,10 @@ t-caa03a5e = Esc
 # pt: Exclusivo
 # tr: Wyłączny
 t-31bf6e09 = Wyłączny
+
+# pt: Fechar
+# tr: Zamknij
+t-7a900460 = Zamknij
 
 # pt: Fila (Ctrl Q)
 # tr: Kolejka (Ctrl Q)
@@ -7085,6 +7377,10 @@ t-b76c42c1 = 3 miesiące
 # tr: 6 miesięcy
 t-b98e4012 = 6 miesięcy
 
+# pt: A conexão com o celular está desligada
+# tr: Połączenie z telefonem jest wyłączone
+t-4b811356 = Połączenie z telefonem jest wyłączone
+
 # pt: ARTISTAS
 # tr: WYKONAWCY
 t-03e9deba = WYKONAWCY
@@ -7149,6 +7445,10 @@ t-b127e102 = Przyszły z tego PC i nie ma ich w nowym wyborze. Zostają na PC i 
 # tr: Zapomnij
 t-b824faf4 = Zapomnij
 
+# pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
+# tr: Ten telefon ma starą wersję aplikacji: zaktualizuj ją, by słuchać całej kolekcji bez pobierania. Reszta nadal działa.
+t-044958d8 = Ten telefon ma starą wersję aplikacji: zaktualizuj ją, by słuchać całej kolekcji bez pobierania. Reszta nadal działa.
+
 # pt: Instale o app no celular e leia o QR ao lado. O aparelho aparece aqui pedindo permissão.
 # tr: Zainstaluj aplikację na telefonie i zeskanuj kod QR obok. Urządzenie pojawi się tutaj z prośbą o zgodę.
 t-9abec1fd = Zainstaluj aplikację na telefonie i zeskanuj kod QR obok. Urządzenie pojawi się tutaj z prośbą o zgodę.
@@ -7161,17 +7461,17 @@ t-49011e2f = LIMIT MIEJSCA NA URZĄDZENIU
 # tr: CZYSZCZENIE
 t-5d38f64b = CZYSZCZENIE
 
+# pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
+# tr: Po włączeniu telefon paruje się kodem QR, odtwarza kolekcję z PC, zamawia albumy, steruje odtwarzaczem i zapisuje wybrane utwory. Żadne urządzenie nie wejdzie bez Twojej zgody, a każde ma własne uprawnienia.
+t-ce790c59 = Po włączeniu telefon paruje się kodem QR, odtwarza kolekcję z PC, zamawia albumy, steruje odtwarzaczem i zapisuje wybrane utwory. Żadne urządzenie nie wejdzie bez Twojej zgody, a każde ma własne uprawnienia.
+
 # pt: Ligado
 # tr: Włączone
 t-7488843b = Włączone
 
-# pt: Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
-# tr: Gdy włączone, telefon paruje się przez kod QR, prosi o albumy, steruje odtwarzaczem i odbiera to, co jest w gotowych. Żadne urządzenie nie wejdzie bez Twojej zgody, a każde ma własne uprawnienia.
-t-adabe808 = Gdy włączone, telefon paruje się przez kod QR, prosi o albumy, steruje odtwarzaczem i odbiera to, co jest w gotowych. Żadne urządzenie nie wejdzie bez Twojej zgody, a każde ma własne uprawnienia.
-
-# pt: Ligar o canal
-# tr: Włącz kanał
-t-465a42da = Włącz kanał
+# pt: Ligar a conexão
+# tr: Włącz połączenie
+t-cd76dd39 = Włącz połączenie
 
 # pt: Mudar
 # tr: Zmień
@@ -7212,14 +7512,6 @@ t-bd89126b = Nowy kod
 # pt: Não
 # tr: Nie
 t-dffa0840 = Nie
-
-# pt: O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
-# tr: Aplikacja na tym telefonie jest sprzed 2.0: zaktualizuj ją, by słuchać całej kolekcji bez pobierania. Reszta nadal działa.
-t-407e5b87 = Aplikacja na tym telefonie jest sprzed 2.0: zaktualizuj ją, by słuchać całej kolekcji bez pobierania. Reszta nadal działa.
-
-# pt: O canal dos aparelhos está desligado
-# tr: Kanał urządzeń jest wyłączony
-t-04ee9f7e = Kanał urządzeń jest wyłączony
 
 # pt: O que fica guardado no celular, para ouvir sem o PC; o resto da coleção toca pela rede. As opções se somam, e dá para mudar também pelo celular. Com limite, entram primeiro as músicas uma a uma, depois o resto escolhido à mão, as mais ouvidas, as “Amei” e, por fim, o que sobrar.
 # tr: To, co zostaje zapisane na telefonie, by słuchać bez PC; reszta kolekcji gra przez sieć. Opcje się sumują i możesz je zmienić też z telefonu. Przy limicie najpierw trafiają utwory pojedynczo, potem reszta wybrana ręcznie, najczęściej słuchane, „Ulubione” i na końcu to, co zostanie.
@@ -7313,9 +7605,9 @@ t-7e8f29b6 = Usuń { $a0 } i zapisz
 # tr: Wszystkie „Ulubione”
 t-73c07f93 = Wszystkie „Ulubione”
 
-# pt: Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço.
-# tr: Wszystko, co jest w folderze Gotowe. To, co zaznaczone poniżej, wchodzi pierwsze tylko przy limicie miejsca.
-t-cf13456a = Wszystko, co jest w folderze Gotowe. To, co zaznaczone poniżej, wchodzi pierwsze tylko przy limicie miejsca.
+# pt: Tudo o que a Esteira já preparou para o celular. Com limite de espaço, o que estiver marcado abaixo entra primeiro.
+# tr: Wszystko, co Potok już przygotował dla telefonu. Przy limicie miejsca najpierw wchodzi to, co zaznaczone poniżej.
+t-286a6282 = Wszystko, co Potok już przygotował dla telefonu. Przy limicie miejsca najpierw wchodzi to, co zaznaczone poniżej.
 
 # pt: Visto {a0}
 # tr: Widziano {a0}
@@ -7408,6 +7700,154 @@ t-bf2cbd00 = Powtórzone utwory nie wchodzą dwa razy
 # pt: Soltar numa playlist
 # tr: Upuść na playliście
 t-eb21abcf = Upuść na playliście
+
+# pt: Aba anterior
+# tr: Poprzednia karta
+t-f747b0d3 = Poprzednia karta
+
+# pt: Abas
+# tr: Karty
+t-47653806 = Karty
+
+# pt: Abrir numa aba nova
+# tr: Otwórz w nowej karcie
+t-8cd294ba = Otwórz w nowej karcie
+
+# pt: Abrir ou tocar
+# tr: Otwórz lub odtwórz
+t-a8ff0134 = Otwórz lub odtwórz
+
+# pt: Aleatório
+# tr: Losowo
+t-160ece5e = Losowo
+
+# pt: Andar pela lista
+# tr: Przechodź po liście
+t-83c19480 = Przechodź po liście
+
+# pt: Capa cheia
+# tr: Pełna okładka
+t-44ce9a12 = Pełna okładka
+
+# pt: Ctrl 1 2 3
+# tr: Ctrl 1 2 3
+t-42a153d4 = Ctrl 1 2 3
+
+# pt: Ctrl 4 a 8
+# tr: Ctrl 4 do 8
+t-ca1ada9b = Ctrl 4 do 8
+
+# pt: Ctrl A
+# tr: Ctrl A
+t-6eac7c97 = Ctrl A
+
+# pt: Ctrl F
+# tr: Ctrl F
+t-6bac77de = Ctrl F
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Ctrl L
+# tr: Ctrl L
+t-61ac6820 = Ctrl L
+
+# pt: Ctrl M
+# tr: Ctrl M
+t-62ac69b3 = Ctrl M
+
+# pt: Ctrl Q
+# tr: Ctrl Q
+t-7eac95c7 = Ctrl Q
+
+# pt: Ctrl Shift T
+# tr: Ctrl Shift T
+t-eff41d04 = Ctrl Shift T
+
+# pt: Ctrl Shift Tab
+# tr: Ctrl Shift Tab
+t-97eb9627 = Ctrl Shift Tab
+
+# pt: Ctrl T
+# tr: Ctrl T
+t-79ac8de8 = Ctrl T
+
+# pt: Ctrl Tab
+# tr: Ctrl Tab
+t-b24b866b = Ctrl Tab
+
+# pt: Ctrl W
+# tr: Ctrl W
+t-7cac92a1 = Ctrl W
+
+# pt: Ctrl clique
+# tr: Ctrl klik
+t-360e5867 = Ctrl klik
+
+# pt: Entendi
+# tr: Rozumiem
+t-e077616a = Rozumiem
+
+# pt: Esta lista de atalhos
+# tr: Ta lista skrótów
+t-fa91053a = Ta lista skrótów
+
+# pt: F11
+# tr: F11
+t-ddbd6b0b = F11
+
+# pt: Fechar a aba
+# tr: Zamknij kartę
+t-0a497c7d = Zamknij kartę
+
+# pt: Fila
+# tr: Kolejka
+t-2f183caf = Kolejka
+
+# pt: Início, Soulseek e Busca
+# tr: Start, Soulseek i Wyszukiwanie
+t-f3ebe221 = Start, Soulseek i Wyszukiwanie
+
+# pt: Listas
+# tr: Listy
+t-6cf94949 = Listy
+
+# pt: Procurar qualquer coisa
+# tr: Szukaj wszystkiego
+t-68abffac = Szukaj wszystkiego
+
+# pt: Próxima aba
+# tr: Następna karta
+t-abf3094a = Następna karta
+
+# pt: Pular para a letra
+# tr: Przeskocz do litery
+t-b89f53d6 = Przeskocz do litery
+
+# pt: Reabrir a aba fechada
+# tr: Otwórz ponownie zamkniętą kartę
+t-33b22d93 = Otwórz ponownie zamkniętą kartę
+
+# pt: Repetir
+# tr: Powtarzaj
+t-2f63872e = Powtarzaj
+
+# pt: Selecionar tudo
+# tr: Zaznacz wszystko
+t-b0a57ece = Zaznacz wszystko
+
+# pt: Volume
+# tr: Głośność
+t-74f576af = Głośność
+
+# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
+# tr: Albumy, Wykonawcy, Gatunki, Utwory, Playlisty
+t-f551a090 = Albumy, Wykonawcy, Gatunki, Utwory, Playlisty
+
+# pt: ↑ ↓
+# tr: ↑ ↓
+t-deac9fe1 = ↑ ↓
 
 # pt: Boas-vindas ao Audiophile
 # tr: Witaj w Audiophile
@@ -7725,10 +8165,6 @@ t-b91b42cd = WYKONAWCA
 # tr: AUSTRALIA
 t-f1ffdfac = AUSTRALIA
 
-# pt: Aleatório
-# tr: Losowo
-t-160ece5e = Losowo
-
 # pt: BRASIL
 # tr: BRAZYLIA
 t-1c232350 = BRAZYLIA
@@ -7961,6 +8397,10 @@ t-71065778 = Odtworzenia
 # tr: Odtwórz folder
 t-851585e5 = Odtwórz folder
 
+# pt: Trocar capa
+# tr: Zmień okładkę
+t-aff3a515 = Zmień okładkę
+
 # pt: Wikipédia
 # tr: Wikipedia
 t-61ef8907 = Wikipedia
@@ -8053,6 +8493,10 @@ t-fd28706a = 3 godz.
 # tr: 6 godz.
 t-b07506d9 = 6 godz.
 
+# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
+# tr: Potok szuka naprawdę bezstratnej wersji (we wtyczkach i w Soulseek), podmienia ją po dotarciu i przejściu sprawdzenia; stara trafia do _substituidos
+t-d3fb6316 = Potok szuka naprawdę bezstratnej wersji (we wtyczkach i w Soulseek), podmienia ją po dotarciu i przejściu sprawdzenia; stara trafia do _substituidos
+
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Biblioteka taka, jaka była tego dnia · {mb} MB
 t-04530aa2 = Biblioteka taka, jaka była tego dnia · { $mb } MB
@@ -8072,10 +8516,6 @@ t-b2415983 = Duża okładka; elementy sterujące pojawiają się po najechaniu m
 # pt: A coleção como está no disco, pasta por pasta
 # tr: Kolekcja tak, jak jest na dysku, folder po folderze
 t-2f5ef26a = Kolekcja tak, jak jest na dysku, folder po folderze
-
-# pt: A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Potok szuka w Soulseek naprawdę bezstratnej wersji i podmienia ją, gdy dotrze i przejdzie weryfikację; stara trafia do _substituidos
-t-26af83b6 = Potok szuka w Soulseek naprawdę bezstratnej wersji i podmienia ją, gdy dotrze i przejdzie weryfikację; stara trafia do _substituidos
 
 # pt: A lista das suas faixas numa planilha, em JSON ou como playlist
 # tr: Lista twoich utworów jako arkusz, JSON lub playlista
@@ -8205,6 +8645,10 @@ t-4b504dcd = Pliki, które się pojawiają, zmieniają lub znikają, są widoczn
 # tr: Wykonawca / (rok) Album / 01 - Utwór
 t-ff9a8b47 = Wykonawca / (rok) Album / 01 - Utwór
 
+# pt: As cópias leves que o celular guarda
+# tr: Lekkie kopie, które telefon przechowuje
+t-9afd8c54 = Lekkie kopie, które telefon przechowuje
+
 # pt: As do app vão ao celular; as do celular voltam
 # tr: Te z aplikacji idą na telefon; te z telefonu wracają
 t-de3792ff = Te z aplikacji idą na telefon; te z telefonu wracają
@@ -8212,10 +8656,6 @@ t-de3792ff = Te z aplikacji idą na telefon; te z telefonu wracają
 # pt: As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
 # tr: Lekkie wersje zrobione dla telefonu zostają gotowe na następny raz · {mb} MB w użyciu
 t-da243d07 = Lekkie wersje zrobione dla telefonu zostają gotowe na następny raz · { $mb } MB w użyciu
-
-# pt: As versões para o celular (o Syncthing leva)
-# tr: Wersje na telefon (przenosi je Syncthing)
-t-f84ba297 = Wersje na telefon (przenosi je Syncthing)
 
 # pt: Atalho para “{a0}”
 # tr: Skrót dla „{a0}”
@@ -8313,14 +8753,6 @@ t-264e017e = Szukaj w Soulseek i wybierz ręcznie
 # tr: Każdy folder to album: dobre dla kolekcji z bałaganem w tagach
 t-afe49416 = Każdy folder to album: dobre dla kolekcji z bałaganem w tagach
 
-# pt: Canal
-# tr: Kanał
-t-8914e000 = Kanał
-
-# pt: Canal dos aparelhos
-# tr: Kanał urządzeń
-t-fb137c71 = Kanał urządzeń
-
 # pt: Capa
 # tr: Okładka
 t-374f724e = Okładka
@@ -8396,6 +8828,14 @@ t-dd8894c0 = Porównaj wersje i zostaw najlepszą
 # pt: Completar metadados
 # tr: Uzupełnij metadane
 t-efb46554 = Uzupełnij metadane
+
+# pt: Conexão
+# tr: Połączenie
+t-352c2f11 = Połączenie
+
+# pt: Conexão com o celular
+# tr: Połączenie z telefonem
+t-91cc4877 = Połączenie z telefonem
 
 # pt: Conferir
 # tr: Sprawdź
@@ -8501,10 +8941,6 @@ t-4e967ac3 = Dekoduje każdy plik przed uporządkowaniem
 # tr: Wydajność
 t-910686cd = Wydajność
 
-# pt: Desfazer
-# tr: Cofnij
-t-76ce2857 = Cofnij
-
 # pt: Desfazer o último
 # tr: Cofnij ostatnie
 t-8b59f4ba = Cofnij ostatnie
@@ -8572,6 +9008,10 @@ t-3191ad89 = W { $pasta } · odinstaluj z Windows, w Zainstalowanych aplikacjach
 # pt: Embaixo do artista
 # tr: Pod wykonawcą
 t-d8a4330b = Pod wykonawcą
+
+# pt: Encontrado: o app também confere e converte APE, WMA e DSD
+# tr: Znaleziono: aplikacja potrafi też sprawdzać i konwertować APE, WMA i DSD
+t-fc9d55e3 = Znaleziono: aplikacja potrafi też sprawdzać i konwertować APE, WMA i DSD
 
 # pt: Enquanto a esteira trabalha, o Windows não suspende
 # tr: Gdy potok pracuje, Windows nie przechodzi w uśpienie
@@ -8673,9 +9113,9 @@ t-166c3c27 = Filtr { $n }
 # tr: Poza domem
 t-836c74aa = Poza domem
 
-# pt: Formato dos prontos
-# tr: Format gotowych plików
-t-e525cf36 = Format gotowych plików
+# pt: Formato para o celular
+# tr: Format dla telefonu
+t-dd436390 = Format dla telefonu
 
 # pt: Fotos e resumos dos artistas
 # tr: Zdjęcia i opisy wykonawców
@@ -8812,10 +9252,6 @@ t-7225d30a = Niższe wiersze bez miniatury okładki; mieści się dwa razy więc
 # pt: Lista de faixas compacta
 # tr: Kompaktowa lista utworów
 t-44273a93 = Kompaktowa lista utworów
-
-# pt: Listas
-# tr: Listy
-t-6cf94949 = Listy
 
 # pt: Lixeira
 # tr: Kosz
@@ -9017,9 +9453,9 @@ t-2940a29e = Soulseek udostępnia teraz ten folder
 # tr: Aplikacja się zamknie, a biblioteka wróci do stanu z tego dnia. Obecna też zostaje zachowana. Muzyka się nie zmienia.
 t-fd1ffdcb = Aplikacja się zamknie, a biblioteka wróci do stanu z tego dnia. Obecna też zostaje zachowana. Muzyka się nie zmienia.
 
-# pt: O celular pareia, pede álbuns, controla o player e recebe os prontos
-# tr: Telefon paruje się, prosi o albumy, steruje odtwarzaczem i odbiera gotowe
-t-7b0954da = Telefon paruje się, prosi o albumy, steruje odtwarzaczem i odbiera gotowe
+# pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
+# tr: Telefon paruje się, odtwarza kolekcję z PC, zamawia albumy i steruje odtwarzaczem
+t-639a3f3d = Telefon paruje się, odtwarza kolekcję z PC, zamawia albumy i steruje odtwarzaczem
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Serce w Teraz odtwarzane, na pasku i w menu
@@ -9081,9 +9517,9 @@ t-baa3e97e = Motyw Audiophile
 # tr: Tytuł zawsze zostaje. Można to też zmienić prawym przyciskiem na nagłówku listy
 t-ca4f0ea3 = Tytuł zawsze zostaje. Można to też zmienić prawym przyciskiem na nagłówku listy
 
-# pt: O ícone do Audiophile vira a capa da música que está tocando
-# tr: Ikona Audiophile staje się okładką odtwarzanego utworu
-t-16afe436 = Ikona Audiophile staje się okładką odtwarzanego utworu
+# pt: O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela
+# tr: Ikona Audiophile pokazuje okładkę tego, co gra; przy playliście — jej mozaikę
+t-0525edd6 = Ikona Audiophile pokazuje okładkę tego, co gra; przy playliście — jej mozaikę
 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Sprawdza widmo pod kątem odcięcia MP3
@@ -9165,6 +9601,14 @@ t-17aae17b = Domyślny
 # tr: Dla jasnych pasków zadań
 t-a4cb64ed = Dla jasnych pasków zadań
 
+# pt: Para o celular
+# tr: Dla telefonu
+t-2a3ffc70 = Dla telefonu
+
+# pt: Para o celular saber tudo o que existe no PC
+# tr: Żeby telefon wiedział wszystko, co jest na PC
+t-b361078d = Żeby telefon wiedział wszystko, co jest na PC
+
 # pt: Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro
 # tr: Parametryczny: przeciągaj punkty (częstotliwość i wzmocnienie); kółko myszy na punkcie zmienia jego Q; dwuklik tworzy filtr
 t-43e01339 = Parametryczny: przeciągaj punkty (częstotliwość i wzmocnienie); kółko myszy na punkcie zmienia jego Q; dwuklik tworzy filtr
@@ -9189,13 +9633,13 @@ t-af19b668 = Folder danych
 # tr: Foldery kolekcji
 t-362621d6 = Foldery kolekcji
 
-# pt: Pastas dos prontos que nunca vão para os aparelhos, mesmo com "tudo"
-# tr: Foldery gotowych, które nigdy nie trafiają na urządzenia, nawet przy „wszystko”
-t-5271a57a = Foldery gotowych, które nigdy nie trafiają na urządzenia, nawet przy „wszystko”
-
 # pt: Pastas por gênero
 # tr: Foldery według gatunku
 t-11fe9d9a = Foldery według gatunku
+
+# pt: Pastas que nunca vão para o celular, mesmo com "tudo"
+# tr: Foldery, które nigdy nie trafiają do telefonu, nawet przy „wszystko”
+t-329aed8b = Foldery, które nigdy nie trafiają do telefonu, nawet przy „wszystko”
 
 # pt: Pastas que não vão
 # tr: Foldery, które nie trafiają
@@ -9281,13 +9725,13 @@ t-d40c0ffc = Q
 # tr: Klatki na sekundę
 t-05da61e8 = Klatki na sekundę
 
-# pt: Qualidade dos prontos
-# tr: Jakość gotowych plików
-t-72eb2e1c = Jakość gotowych plików
-
 # pt: Qualidade e capa
 # tr: Jakość i okładka
 t-e75af6bd = Jakość i okładka
+
+# pt: Qualidade para o celular
+# tr: Jakość dla telefonu
+t-c563844e = Jakość dla telefonu
 
 # pt: Quando não há caminho direto, a música passa cifrada pelos relays públicos. Quem tem um servidor pode usar o seu
 # tr: Gdy nie ma bezpośredniej ścieżki, muzyka przechodzi zaszyfrowana przez publiczne relaye. Kto ma własny serwer, może użyć swojego
@@ -9308,6 +9752,10 @@ t-170f5a98 = RATING we FLAC i Ogg, POPM w MP3 i WAV. Dźwięk się nie zmienia; 
 # pt: Recebidos
 # tr: Odebrane
 t-f26f4d79 = Odebrane
+
+# pt: Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app
+# tr: Zalecane dla APE, WMA i DSD. W terminalu: winget install Gyan.FFmpeg, potem ponownie otwórz aplikację
+t-c4056831 = Zalecane dla APE, WMA i DSD. W terminalu: winget install Gyan.FFmpeg, potem ponownie otwórz aplikację
 
 # pt: Recomprimir o que já tem perdas
 # tr: Ponownie kompresuj pliki stratne
@@ -9657,10 +10105,6 @@ t-b47f2b6b = zasobnik odwróć kolor
 # tr: zasobnik tray
 t-522c83b0 = zasobnik tray
 
-# pt: biblioteca.json: o celular sabe o que existe no PC
-# tr: biblioteca.json: telefon wie, co istnieje na PC
-t-9a9355fd = biblioteca.json: telefon wie, co istnieje na PC
-
 # pt: coleção música
 # tr: kolekcja muzyka
 t-a20201e3 = kolekcja muzyka
@@ -9913,9 +10357,9 @@ t-b399c9d9 = { $a0 } z { $a1 }
 # tr: 4 tygodnie
 t-af03f56f = 4 tygodnie
 
-# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica no aparelho
-# tr: Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
-t-bd5cb77e = Odtworzenie liczy się, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na urządzeniu
+# pt: Conta uma reprodução quando a faixa toca até a metade (ou 4 minutos). Tudo fica neste PC
+# tr: Zalicza się jedno odtworzenie, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na tym komputerze
+t-cf4272fd = Zalicza się jedno odtworzenie, gdy utwór zagra do połowy (lub 4 minuty). Wszystko zostaje na tym komputerze
 
 # pt: Desde sempre
 # tr: Od zawsze
@@ -10053,14 +10497,6 @@ t-5cbc1aca = Mimo to zaakceptuj
 # tr: Pobieranie
 t-4811f10b = Pobieranie
 
-# pt: Baixe um álbum na tela Soulseek, ou peça pelo celular.
-# tr: Pobierz album na ekranie Soulseek lub poproś o niego z telefonu.
-t-656fbf8e = Pobierz album na ekranie Soulseek lub poproś o niego z telefonu.
-
-# pt: Baixe um álbum na tela Soulseek: ele entra aqui ao terminar.
-# tr: Pobierz album na ekranie Soulseek: pojawi się tutaj po zakończeniu.
-t-b750572a = Pobierz album na ekranie Soulseek: pojawi się tutaj po zakończeniu.
-
 # pt: Busca: {c}
 # tr: Wyszukiwanie: {c}
 t-ce573740 = Wyszukiwanie: { $c }
@@ -10085,17 +10521,13 @@ t-8fb5489d = Odrzuć wszystkie
 # tr: Wyłączony: nic się nie dzieje, dopóki go nie włączysz.
 t-f3d3b745 = Wyłączony: nic się nie dzieje, dopóki go nie włączysz.
 
-# pt: Do que foi baixado ao celular: conferir, organizar, converter e enviar.
-# tr: Od pobrania do telefonu: sprawdzanie, porządkowanie, konwersja i wysyłanie.
-t-16855164 = Od pobrania do telefonu: sprawdzanie, porządkowanie, konwersja i wysyłanie.
-
 # pt: Download
 # tr: Pobieranie
 t-6964bb19 = Pobieranie
 
-# pt: Ela pega o que você baixou no Soulseek, confere (integridade e FLAC falso), organiza na coleção, completa os metadados, converte e manda ao celular. Escolha a pasta da coleção para começar.
-# tr: Bierze to, co pobrałeś(-aś) w Soulseek, sprawdza (integralność i fałszywe FLAC), porządkuje w kolekcji, uzupełnia metadane, konwertuje i wysyła na telefon. Wybierz folder kolekcji, aby zacząć.
-t-5dda39c6 = Bierze to, co pobrałeś(-aś) w Soulseek, sprawdza (integralność i fałszywe FLAC), porządkuje w kolekcji, uzupełnia metadane, konwertuje i wysyła na telefon. Wybierz folder kolekcji, aby zacząć.
+# pt: Ela procura o que você pede (no site do link, nos seus plugins e no Soulseek) e recebe o que você baixa. Depois confere se o arquivo está inteiro e se o FLAC é de verdade, completa as informações e a capa, guarda na coleção e prepara a cópia do celular. Escolha a pasta da coleção para começar.
+# tr: Szuka tego, o co prosisz (na stronie z linku, we wtyczkach i w Soulseek) i odbiera to, co pobierzesz. Potem sprawdza, czy plik jest kompletny i czy FLAC jest prawdziwy, uzupełnia dane i okładkę, zapisuje w kolekcji i przygotowuje kopię dla telefonu. Aby zacząć, wybierz folder kolekcji.
+t-33cc3883 = Szuka tego, o co prosisz (na stronie z linku, we wtyczkach i w Soulseek) i odbiera to, co pobierzesz. Potem sprawdza, czy plik jest kompletny i czy FLAC jest prawdziwy, uzupełnia dane i okładkę, zapisuje w kolekcji i przygotowuje kopię dla telefonu. Aby zacząć, wybierz folder kolekcji.
 
 # pt: Escolha um pedido
 # tr: Wybierz prośbę
@@ -10137,6 +10569,10 @@ t-82cfb06b = Integralność: uszkodzonych { $a0 }
 # tr: Integralność: sprawdzono {a0}, brak uszkodzeń
 t-26070ddd = Integralność: sprawdzono { $a0 }, brak uszkodzeń
 
+# pt: Já dá para ouvir. A cópia convertida só é feita com uma pasta Para o celular, em Configurações › Esteira.
+# tr: Możesz już słuchać. Przekonwertowana kopia powstaje tylko przy folderze Dla telefonu w Ustawienia › Potok.
+t-ce51ed32 = Możesz już słuchać. Przekonwertowana kopia powstaje tylko przy folderze Dla telefonu w Ustawienia › Potok.
+
 # pt: Laudo
 # tr: Raport
 t-5f4f0480 = Raport
@@ -10165,6 +10601,10 @@ t-d30b8173 = Oś czasu
 # tr: Zaznacz co najmniej jedno
 t-4b766b07 = Zaznacz co najmniej jedno
 
+# pt: Na coleção, sem a cópia convertida
+# tr: W kolekcji, bez skonwertowanej kopii
+t-2ee6ef16 = W kolekcji, bez skonwertowanej kopii
+
 # pt: Nada ainda
 # tr: Jeszcze nic
 t-9d86944c = Jeszcze nic
@@ -10173,13 +10613,13 @@ t-9d86944c = Jeszcze nic
 # tr: Nic nie jest w toku
 t-e20b2540 = Nic nie jest w toku
 
+# pt: Nada chegou ainda
+# tr: Nic jeszcze nie dotarło
+t-b0c8cd91 = Nic jeszcze nie dotarło
+
 # pt: Nada esperando você
 # tr: Nic na Ciebie nie czeka
 t-8e3bc82b = Nic na Ciebie nie czeka
-
-# pt: Nada pronto ainda
-# tr: Jeszcze nic gotowego
-t-b1e830bc = Jeszcze nic gotowego
 
 # pt: Não li os pedidos: {err}
 # tr: Nie udało się odczytać próśb: {err}
@@ -10189,9 +10629,9 @@ t-1321ef8a = Nie udało się odczytać próśb: { $err }
 # tr: Szczegóły pokazują kandydatów, pobieranie, raport i oś czasu.
 t-ad06b84e = Szczegóły pokazują kandydatów, pobieranie, raport i oś czasu.
 
-# pt: O que passa por toda a esteira aparece aqui.
-# tr: To, co przechodzi przez cały potok, pojawia się tutaj.
-t-1334175f = To, co przechodzi przez cały potok, pojawia się tutaj.
+# pt: O que já chegou à coleção aparece aqui.
+# tr: Tu pojawia się to, co dotarło do kolekcji.
+t-47458f2a = Tu pojawia się to, co dotarło do kolekcji.
 
 # pt: Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha.
 # tr: Prośby są zachowywane. Po włączeniu potok wznawia to, co się zatrzymało, i działa dalej sam.
@@ -10200,6 +10640,14 @@ t-bb79837a = Prośby są zachowywane. Po włączeniu potok wznawia to, co się z
 # pt: Para a wishlist
 # tr: Na wishlist
 t-8c9b88cf = Na wishlist
+
+# pt: Peça na Busca, cole um link, traga do Spotify ou peça pelo celular.
+# tr: Zamów w Wyszukiwaniu, wklej link, weź ze Spotify albo zamów z telefonu.
+t-0e934865 = Zamów w Wyszukiwaniu, wklej link, weź ze Spotify albo zamów z telefonu.
+
+# pt: Peça uma música na Busca, cole um link ou baixe no Soulseek: o pedido aparece aqui enquanto anda.
+# tr: Zamów utwór w Wyszukiwaniu, wklej link lub pobierz w Soulseek: zamówienie pojawi się tutaj w trakcie.
+t-9ab64d4d = Zamów utwór w Wyszukiwaniu, wklej link lub pobierz w Soulseek: zamówienie pojawi się tutaj w trakcie.
 
 # pt: Revisão de metadados · {a0}
 # tr: Przegląd metadanych · {a0}
@@ -10221,9 +10669,13 @@ t-bb763529 = Pracuje
 # tr: Zmień źródło
 t-8b09a21e = Zmień źródło
 
-# pt: Tudo em dia. O que você baixar no Soulseek entra aqui sozinho.
-# tr: Wszystko aktualne. To, co pobierzesz w Soulseek, trafia tutaj samo.
-t-fce2acf5 = Wszystko aktualne. To, co pobierzesz w Soulseek, trafia tutaj samo.
+# pt: Tudo em dia. O que você pedir, colar ou baixar entra aqui sozinho.
+# tr: Wszystko na bieżąco. Wszystko, co zamówisz, wkleisz lub pobierzesz, pojawi się tutaj samo.
+t-3bfee714 = Wszystko na bieżąco. Wszystko, co zamówisz, wkleisz lub pobierzesz, pojawi się tutaj samo.
+
+# pt: Tudo o que você pede ou baixa passa por aqui: a Esteira procura, confere, organiza na coleção e prepara a cópia do celular.
+# tr: Wszystko, co zamawiasz lub pobierasz, przechodzi tędy: Potok szuka, sprawdza, porządkuje w kolekcji i przygotowuje kopię dla telefonu.
+t-3dd110f5 = Wszystko, co zamawiasz lub pobierasz, przechodzi tędy: Potok szuka, sprawdza, porządkuje w kolekcji i przygotowuje kopię dla telefonu.
 
 # pt: corte em {a0_f} kHz
 # tr: odcięcie przy {a0_f} kHz
@@ -10316,10 +10768,6 @@ t-4302a4a0 = Wyślij
 # pt: Enviar dados anônimos
 # tr: Wysyłaj anonimowe dane
 t-2a935cb9 = Wysyłaj anonimowe dane
-
-# pt: Fechar
-# tr: Zamknij
-t-7a900460 = Zamknij
 
 # pt: Foi isto que saiu do seu computador.
 # tr: To jest to, co opuściło twój komputer.
@@ -10525,9 +10973,13 @@ t-f491ea95 = Zacznij samouczek
 # tr: Opinie
 t-f5d5f602 = Opinie
 
-# pt: Depois, ele fica no menu do topo, em Ajuda.
-# tr: Potem zostanie w górnym menu, pod Pomocą.
-t-7de973fa = Potem zostanie w górnym menu, pod Pomocą.
+# pt: De onde vem a música
+# tr: Skąd pochodzi muzyka
+t-c5a7deb9 = Skąd pochodzi muzyka
+
+# pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
+# tr: Później znajdziesz go w menu profilu, na górze, w Pomocy.
+t-5954f869 = Później znajdziesz go w menu profilu, na górze, w Pomocy.
 
 # pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
 # tr: Potem spróbuj wyjść z Wi-Fi i odtworzyć utwór. Wynik pojawi się w samouczku aplikacji.
@@ -10537,10 +10989,6 @@ t-f214ec76 = Potem spróbuj wyjść z Wi-Fi i odtworzyć utwór. Wynik pojawi si
 # tr: Szybkie pytania
 t-61536cb8 = Szybkie pytania
 
-# pt: Entendi
-# tr: Rozumiem
-t-e077616a = Rozumiem
-
 # pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
 # tr: Przejdź całą drogę raz, od zamówienia do odtwarzania, żeby zobaczyć, jak to działa.
 t-e98bd049 = Przejdź całą drogę raz, od zamówienia do odtwarzania, żeby zobaczyć, jak to działa.
@@ -10549,10 +10997,6 @@ t-e98bd049 = Przejdź całą drogę raz, od zamówienia do odtwarzania, żeby zo
 # tr: Gotowe
 t-904f0a12 = Gotowe
 
-# pt: Levar para o celular
-# tr: Przenieś na telefon
-t-878ce430 = Przenieś na telefon
-
 # pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
 # tr: Na telefonie dotknij dowolnego utworu: przyjdzie z PC od razu. W „Pobrane na telefon” wybierasz, co zostaje zapisane.
 t-8fa95745 = Na telefonie dotknij dowolnego utworu: przyjdzie z PC od razu. W „Pobrane na telefon” wybierasz, co zostaje zapisane.
@@ -10560,6 +11004,18 @@ t-8fa95745 = Na telefonie dotknij dowolnego utworu: przyjdzie z PC od razu. W �
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nie sparowałeś? Zostaw oba urządzenia w tej samej sieci Wi-Fi, z otwartą aplikacją na obu, i wygeneruj nowy kod.
 t-f70f89b0 = Nie sparowałeś? Zostaw oba urządzenia w tej samej sieci Wi-Fi, z otwartą aplikacją na obu, i wygeneruj nowy kod.
+
+# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
+# tr: Nie rusza? Spróbuj innego wyniku albo drugiej drogi: wtyczki lub Soulseek.
+t-ef213606 = Nie rusza? Spróbuj innego wyniku albo drugiej drogi: wtyczki lub Soulseek.
+
+# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
+# tr: Aplikacja pobiera na dwa sposoby: przez wtyczki, które zainstalujesz, i przez Soulseek. Wystarczy jeden, a można używać obu.
+t-dd46d85f = Aplikacja pobiera na dwa sposoby: przez wtyczki, które zainstalujesz, i przez Soulseek. Wystarczy jeden, a można używać obu.
+
+# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
+# tr: Aplikacja nie zawiera wtyczek: instaluj tylko te od osób, którym ufasz. W Soulseeku krok zostaje oznaczony, gdy ktoś odpowie na wyszukiwanie.
+t-785033b2 = Aplikacja nie zawiera wtyczek: instaluj tylko te od osób, którym ufasz. W Soulseeku krok zostaje oznaczony, gdy ktoś odpowie na wyszukiwanie.
 
 # pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
 # tr: Plik się nie pojawił? Przeciągnij go na ekran Spotify.
@@ -10597,9 +11053,9 @@ t-f7e1d734 = Pominięte
 # tr: Chcesz pomocy na start?
 t-79879d6f = Chcesz pomocy na start?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda.
-# tr: Naprawdę polecam samouczek: pięć kroków na prawdziwych ekranach, od pierwszego wyszukiwania do muzyki w telefonie. Jeśli wolisz zrobić to później, jest w górnym menu, pod Pomocą.
-t-7ccaaf3c = Naprawdę polecam samouczek: pięć kroków na prawdziwych ekranach, od pierwszego wyszukiwania do muzyki w telefonie. Jeśli wolisz zrobić to później, jest w górnym menu, pod Pomocą.
+# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
+# tr: Gorąco polecam samouczek: pięć kroków na prawdziwych ekranach, od pierwszego wyszukiwania po muzykę w telefonie. Jeśli wolisz zostawić go na później, znajdziesz go w menu profilu, na górze, w Pomocy.
+t-17e123bf = Gorąco polecam samouczek: pięć kroków na prawdziwych ekranach, od pierwszego wyszukiwania po muzykę w telefonie. Jeśli wolisz zostawić go na później, znajdziesz go w menu profilu, na górze, w Pomocy.
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Utknąłeś na jakimś kroku? Powiedz gdzie: to pomaga naprawić dla kolejnych osób.
@@ -10633,13 +11089,73 @@ t-2ebde0fb = Wróć do samouczka
 # tr: {a} z {b}
 t-c040b39f = { $a } z { $b }
 
+# pt: A busca parou no meio. Confira a internet.
+# tr: Wyszukiwanie przerwało się w połowie. Sprawdź połączenie z internetem.
+t-807af036 = Wyszukiwanie przerwało się w połowie. Sprawdź połączenie z internetem.
+
+# pt: A capa fica guardada no app e vale também no celular. Os arquivos das músicas não mudam. A busca envia só o nome do artista e do álbum.
+# tr: Okładka jest zapisywana w aplikacji i działa też w telefonie. Pliki muzyczne się nie zmieniają. Wyszukiwanie wysyła tylko nazwę artysty i albumu.
+t-cb4f9f62 = Okładka jest zapisywana w aplikacji i działa też w telefonie. Pliki muzyczne się nie zmieniają. Wyszukiwanie wysyła tylko nazwę artysty i albumu.
+
+# pt: A de agora
+# tr: Obecna
+t-fed76843 = Obecna
+
+# pt: A foto fica guardada no app e vale também no celular. A busca envia só o nome do artista.
+# tr: Zdjęcie jest zapisywane w aplikacji i działa też w telefonie. Wyszukiwanie wysyła tylko nazwę artysty.
+t-86238391 = Zdjęcie jest zapisywane w aplikacji i działa też w telefonie. Wyszukiwanie wysyła tylko nazwę artysty.
+
+# pt: Automática
+# tr: Automatyczna
+t-a8be8df2 = Automatyczna
+
+# pt: Das músicas
+# tr: Z twoich utworów
+t-68b5ea3e = Z twoich utworów
+
+# pt: Do seu arquivo
+# tr: Z twojego pliku
+t-ed8056ec = Z twojego pliku
+
+# pt: Nada encontrado. Você pode usar uma imagem sua.
+# tr: Nic nie znaleziono. Możesz użyć własnego obrazu.
+t-17e4854a = Nic nie znaleziono. Możesz użyć własnego obrazu.
+
+# pt: Procurando mais na internet…
+# tr: Szukam więcej w internecie…
+t-19c565a4 = Szukam więcej w internecie…
+
+# pt: Procurando nos plugins…
+# tr: Szukam we wtyczkach…
+t-0d0edcec = Szukam we wtyczkach…
+
+# pt: Procurar na internet
+# tr: Szukaj w internecie
+t-26c939ef = Szukaj w internecie
+
+# pt: Trocar foto
+# tr: Zmień zdjęcie
+t-d6eca054 = Zmień zdjęcie
+
+# pt: Usar esta
+# tr: Użyj tego
+t-e93adc41 = Użyj tego
+
+# pt: Usar um arquivo…
+# tr: Użyj pliku…
+t-de5f1461 = Użyj pliku…
+
+# pt: Voltar à automática
+# tr: Wróć do automatycznej
+t-0306e92d = Wróć do automatycznej
+
 # pt: Adicionar da biblioteca
 # tr: Dodaj z biblioteki
 t-c7515538 = Dodaj z biblioteki
 
-# pt: Ainda não há música aqui. Baixe pelo Soulseek ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
-# tr: Nie ma tu jeszcze muzyki. Pobierz z Soulseeka albo przynieś ze Spotify: wszystko trafi do folderu kolekcji i pojawi się na tym ekranie.
-t-c2d76ebb = Nie ma tu jeszcze muzyki. Pobierz z Soulseeka albo przynieś ze Spotify: wszystko trafi do folderu kolekcji i pojawi się na tym ekranie.
+# pt: Ainda não há música aqui. Baixe por um plugin ou pelo Soulseek, ou traga do Spotify: tudo chega na pasta da coleção e aparece nesta tela.
+# tr: Nie ma tu jeszcze muzyki. Pobierz przez wtyczkę lub Soulseek albo weź ze Spotify: wszystko trafi do folderu kolekcji i pojawi się na tym ekranie.
+t-9216bbb1 = Nie ma tu jeszcze muzyki. Pobierz przez wtyczkę lub Soulseek albo weź ze Spotify: wszystko trafi do folderu kolekcji i pojawi się na tym ekranie.
 
 # pt: Artistas da sua coleção
 # tr: Wykonawcy w Twojej kolekcji
@@ -10680,10 +11196,6 @@ t-a873fe54 = Wróć do tego, co słuchałeś(-aś)
 # pt: Continue de onde parou, ou escolha outra coisa.
 # tr: Wróć do tego, co słuchałeś(-aś), albo wybierz coś innego.
 t-70ab2a55 = Wróć do tego, co słuchałeś(-aś), albo wybierz coś innego.
-
-# pt: Ctrl K
-# tr: Ctrl K
-t-68ac7325 = Ctrl K
 
 # pt: Da sua playlist
 # tr: Z Twojej playlisty
@@ -10772,6 +11284,10 @@ t-a01e6266 = Odtwórz wszystko losowo
 # pt: busca qualquer coisa
 # tr: szukaj czegokolwiek
 t-c7cfc270 = szukaj czegokolwiek
+
+# pt: escondida
+# tr: ukryta
+t-5cb70717 = ukryta
 
 # pt: horas de música
 # tr: godzin muzyki
@@ -11061,9 +11577,9 @@ t-9831da1d = Ukryj
 # tr: Playlista i więcej…
 t-2e164bf2 = Playlista i więcej…
 
-# pt: Ponha um .lrc ao lado do arquivo, ou deixe o app baixar do LRCLIB quando a faixa tocar.
-# tr: Umieść plik .lrc obok pliku lub pozwól aplikacji pobrać tekst z LRCLIB, gdy utwór zagra.
-t-b703bb50 = Umieść plik .lrc obok pliku lub pozwól aplikacji pobrać tekst z LRCLIB, gdy utwór zagra.
+# pt: Ponha um .lrc ao lado do arquivo, deixe o app baixar do LRCLIB quando a faixa tocar, ou procure nos seus plugins.
+# tr: Połóż plik .lrc obok pliku, pozwól aplikacji pobrać go z LRCLIB, gdy utwór zostanie odtworzony, albo poszukaj we wtyczkach.
+t-bd13fea2 = Połóż plik .lrc obok pliku, pozwól aplikacji pobrać go z LRCLIB, gdy utwór zostanie odtworzony, albo poszukaj we wtyczkach.
 
 # pt: Pôr na fila
 # tr: Dodaj do kolejki
@@ -11137,6 +11653,10 @@ t-ec58f11e = Poluzuj regułę lub zmień „wszystkie” na „dowolna”.
 # tr: Teraz: {a0} · {a1}
 t-5e6d867d = Teraz: { $a0 } · { $a1 }
 
+# pt: Ao Vivo
+# tr: Na żywo
+t-71a67031 = Na żywo
+
 # pt: Apagar pasta…
 # tr: Usuń folder…
 t-4091d78c = Usuń folder…
@@ -11148,6 +11668,10 @@ t-168a3a55 = Usuń…
 # pt: Arquivos que saíram da coleção (movidos ou apagados)
 # tr: Pliki, które opuściły kolekcję (przeniesione lub usunięte)
 t-d033a00b = Pliki, które opuściły kolekcję (przeniesione lub usunięte)
+
+# pt: Artista da Bancada
+# tr: Artysta testowy
+t-ff1a69ce = Artysta testowy
 
 # pt: COMEÇAR DE UM MODELO
 # tr: ZACZNIJ OD SZABLONU
@@ -11193,6 +11717,10 @@ t-8ee8c0da = Zostaw tak jak jest
 # tr: Cofnij wszystkie zamiany
 t-c11e5b24 = Cofnij wszystkie zamiany
 
+# pt: Duas Gravações
+# tr: Dwa nagrania
+t-79d7a97d = Dwa nagrania
+
 # pt: Dummy
 # tr: Dummy
 t-5e27297b = Dummy
@@ -11232,6 +11760,10 @@ t-53f578eb = Ta playlista jest pusta
 # pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
 # tr: Te pliki zniknęły z kolekcji, ale jest inna kopia o tym samym tytule. Zaznacz te, które je zastąpią; żaden plik nie zostanie zmieniony.
 t-591b6ace = Te pliki zniknęły z kolekcji, ale jest inna kopia o tym samym tytule. Zaznacz te, które je zastąpią; żaden plik nie zostanie zmieniony.
+
+# pt: Estúdio
+# tr: Studio
+t-9279ba8a = Studio
 
 # pt: Exportar {a0}
 # tr: Eksportuj {a0}
@@ -11345,13 +11877,9 @@ t-5351826b = PLAYLISTA
 # tr: Na drogę
 t-fa45ff46 = Na drogę
 
-# pt: Pedir manda à esteira: ela busca, baixa e segue até o celular.
-# tr: „Poproś” wysyła to do potoku: szuka, pobiera i niesie aż na telefon.
-t-a55a6d49 = „Poproś” wysyła to do potoku: szuka, pobiera i niesie aż na telefon.
-
-# pt: Playlist dinâmica
-# tr: Playlista dynamiczna
-t-2d5a9c23 = Playlista dynamiczna
+# pt: Pedir manda à Esteira: ela procura nos seus plugins e no Soulseek, baixa e põe na coleção.
+# tr: Zamówienie wysyła do Potoku: szuka we wtyczkach i w Soulseek, pobiera i wkłada do kolekcji.
+t-046e296f = Zamówienie wysyła do Potoku: szuka we wtyczkach i w Soulseek, pobiera i wkłada do kolekcji.
 
 # pt: Procurando substitutas…
 # tr: Szukanie zamienników…
@@ -11473,6 +12001,10 @@ t-e00c22e0 = i
 # tr: więcej niż jedna wersja: sprawdź
 t-589d17f4 = więcej niż jedna wersja: sprawdź
 
+# pt: minutos
+# tr: minut
+t-adcbd078 = minut
+
 # pt: não
 # tr: nie
 t-7c7572e0 = nie
@@ -11521,6 +12053,10 @@ t-cb3d1cb6 = Brakujące albumy: { $artista }
 # tr: „{nome}” zaimportowana
 t-f40cab2c = „{ $nome }” zaimportowana
 
+# pt: Abrir o site do plugin
+# tr: Otwórz stronę wtyczki
+t-742af1e9 = Otwórz stronę wtyczki
+
 # pt: Ao mesmo tempo
 # tr: Jednocześnie
 t-933c3135 = Jednocześnie
@@ -11529,21 +12065,65 @@ t-933c3135 = Jednocześnie
 # tr: Najpierw pobieraj przez wtyczki
 t-2781b730 = Najpierw pobieraj przez wtyczki
 
+# pt: Conferir o serviço agora
+# tr: Sprawdź usługę teraz
+t-67003ffc = Sprawdź usługę teraz
+
 # pt: Editar
 # tr: Edytuj
 t-39461426 = Edytuj
+
+# pt: Editar a ficha
+# tr: Edytuj manifest
+t-6e4c67b8 = Edytuj manifest
 
 # pt: Escolher arquivo
 # tr: Wybierz plik
 t-f4bb09b3 = Wybierz plik
 
+# pt: Escolher arquivo…
+# tr: Wybierz plik…
+t-dbd736cd = Wybierz plik…
+
+# pt: Falta um programa
+# tr: Brakuje programu
+t-93caf61a = Brakuje programu
+
 # pt: Instalados
 # tr: Zainstalowane
 t-cb51f753 = Zainstalowane
 
+# pt: Lista de bloqueio
+# tr: Lista blokad
+t-ea7c5121 = Lista blokad
+
+# pt: Livre
+# tr: Bez limitu
+t-de816d39 = Bez limitu
+
+# pt: Navegador dos plugins
+# tr: Przeglądarka wtyczek
+t-bca48438 = Przeglądarka wtyczek
+
+# pt: Navegadores e programas que os plugins não podem usar. Vale assim que você salva
+# tr: Przeglądarki i programy, z których wtyczki nie mogą korzystać. Działa od razu po zapisaniu
+t-d3f8d2ab = Przeglądarki i programy, z których wtyczki nie mogą korzystać. Działa od razu po zapisaniu
+
 # pt: Nenhum plugin instalado
 # tr: Brak zainstalowanych wtyczek
 t-ff232526 = Brak zainstalowanych wtyczek
+
+# pt: Nenhum. O app não traz nem procura um: escolha o .zip do navegador e o app monta a ficha
+# tr: Brak. Aplikacja nie dostarcza ani nie szuka żadnego: wybierz .zip przeglądarki, a aplikacja zbuduje kartę
+t-35ecac9d = Brak. Aplikacja nie dostarcza ani nie szuka żadnego: wybierz .zip przeglądarki, a aplikacja zbuduje kartę
+
+# pt: O arquivo de {nome} sumiu. Escolha de novo
+# tr: Plik {nome} zniknął. Wybierz go ponownie
+t-c75276b4 = Plik { $nome } zniknął. Wybierz go ponownie
+
+# pt: O arquivo do navegador sumiu. Escolha de novo
+# tr: Plik przeglądarki zniknął. Wybierz go ponownie
+t-e8f85e88 = Plik przeglądarki zniknął. Wybierz go ponownie
 
 # pt: O seu arquivo de regras tem um erro e não está valendo. As do app continuam.
 # tr: Twój plik reguł ma błąd i nie działa. Reguły aplikacji nadal obowiązują.
@@ -11561,6 +12141,14 @@ t-72b24dcd = Pytaj o potwierdzenie
 # tr: Wtyczki to osobne programy: dają więcej miejsc do szukania tekstów, danych i muzyki.
 t-5f775124 = Wtyczki to osobne programy: dają więcej miejsc do szukania tekstów, danych i muzyki.
 
+# pt: Precisa do navegador
+# tr: Wymaga przeglądarki
+t-fb57e412 = Wymaga przeglądarki
+
+# pt: Precisa do programa {p}, que não está instalado
+# tr: Wymaga programu {p}, który nie jest zainstalowany
+t-89d184ab = Wymaga programu { $p }, który nie jest zainstalowany
+
 # pt: Quantos pedidos os plugins baixam juntos
 # tr: Ile zamówień wtyczki pobierają naraz
 t-c5814c7d = Ile zamówień wtyczki pobierają naraz
@@ -11573,9 +12161,17 @@ t-752ec18d = Reguły
 # tr: Może być .fext lub .zip. Aplikacja pokaże, co robi, przed instalacją
 t-adb78637 = Może być .fext lub .zip. Aplikacja pokaże, co robi, przed instalacją
 
+# pt: Solte aqui um ou vários plugins
+# tr: Upuść tutaj jedną lub więcej wtyczek
+t-1edd5395 = Upuść tutaj jedną lub więcej wtyczek
+
 # pt: Suas regras
 # tr: Twoje reguły
 t-a95345d7 = Twoje reguły
+
+# pt: Tem um erro, e até você corrigir nenhum plugin usa navegador. {e}
+# tr: Jest błąd, a dopóki go nie naprawisz, żadna wtyczka nie może używać przeglądarki. {e}
+t-27863f3a = Jest błąd, a dopóki go nie naprawisz, żadna wtyczka nie może używać przeglądarki. { $e }
 
 # pt: Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
 # tr: Każde zamówienie próbuje wtyczek pobierających. Soulseek wchodzi, gdy ich nie mają lub zawiodą
@@ -11588,6 +12184,18 @@ t-ed3e76ff = Wszystkie rodzaje
 # pt: Um arquivo de texto com o que cada serviço pode. Vale assim que você salva
 # tr: Plik tekstowy z tym, co wolno każdemu serwisowi. Działa od razu po zapisaniu
 t-2c7485d3 = Plik tekstowy z tym, co wolno każdemu serwisowi. Działa od razu po zapisaniu
+
+# pt: Vale para os plugins que aceitam um limite
+# tr: Dotyczy wtyczek, które przyjmują limit
+t-bfc4c342 = Dotyczy wtyczek, które przyjmują limit
+
+# pt: Velocidade máxima
+# tr: Maksymalna prędkość
+t-605dd82b = Maksymalna prędkość
+
+# pt: ficha gerada pelo app
+# tr: manifest wygenerowany przez aplikację
+t-d58aeafd = manifest wygenerowany przez aplikację
 
 # pt: regra do app
 # tr: reguła aplikacji
@@ -11644,6 +12252,10 @@ t-d9e778f3 = Żadna włączona wtyczka tego nie robi
 # pt: Não deu certo
 # tr: Nie udało się
 t-bd5d2f05 = Nie udało się
+
+# pt: Os plugins ligados não sabem procurar por nome: eles só recebem links.
+# tr: Włączone wtyczki nie potrafią szukać po nazwie: przyjmują tylko linki.
+t-19fee8f1 = Włączone wtyczki nie potrafią szukać po nazwie: przyjmują tylko linki.
 
 # pt: Perguntando aos plugins
 # tr: Pytanie wtyczek
@@ -11773,6 +12385,10 @@ t-d8316440 = Wklej tutaj klucz i sekret ze strony.
 # tr: Połączono jako {a0}{fila}
 t-e5fecfb6 = Połączono jako { $a0 }{ $fila }
 
+# pt: Conectado; aparece quando algo tocar
+# tr: Połączony; pojawia się, gdy coś gra
+t-35ced60d = Połączony; pojawia się, gdy coś gra
+
 # pt: Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador.
 # tr: Skopiuj „Application ID” i wklej tutaj. Discord musi być otwarty na tym komputerze.
 t-c92e617b = Skopiuj „Application ID” i wklej tutaj. Discord musi być otwarty na tym komputerze.
@@ -11780,6 +12396,10 @@ t-c92e617b = Skopiuj „Application ID” i wklej tutaj. Discord musi być otwar
 # pt: Copie o “User token” e cole aqui.
 # tr: Skopiuj „User token” i wklej tutaj.
 t-b06a6757 = Skopiuj „User token” i wklej tutaj.
+
+# pt: Cover Art Archive · quando as músicas não trazem a capa certa
+# tr: Cover Art Archive · gdy twoje utwory nie mają właściwej okładki
+t-70acf494 = Cover Art Archive · gdy twoje utwory nie mają właściwej okładki
 
 # pt: Criar chave
 # tr: Utwórz klucz
@@ -11792,6 +12412,10 @@ t-1d0b693e = Utwórz aplikację w Discord Developer Portal o nazwie Audiophile (
 # pt: Crie uma chave da API no Last.fm (em “Application name” ponha Audiophile). Desde 01/12/2026 uma chave nova exige o Last.fm Pro; a que você já tem continua fazendo scrobble de graça. Sem Pro, o ListenBrainz é a opção livre.
 # tr: Utwórz klucz API w Last.fm (w „Application name” wpisz Audiophile). Od 01.12.2026 nowy klucz wymaga Last.fm Pro; klucz, który już masz, nadal scrobbluje za darmo. Bez Pro wolną opcją jest ListenBrainz.
 t-ac455487 = Utwórz klucz API w Last.fm (w „Application name” wpisz Audiophile). Od 01.12.2026 nowy klucz wymaga Last.fm Pro; klucz, który już masz, nadal scrobbluje za darmo. Bez Pro wolną opcją jest ListenBrainz.
+
+# pt: Desconectar
+# tr: Rozłącz
+t-880d013c = Rozłącz
 
 # pt: EM SEGUNDO PLANO · SÓ NO COMPUTADOR
 # tr: W TLE · TYLKO KOMPUTER
@@ -11824,10 +12448,6 @@ t-1f555242 = LRCLIB · tylko dla utworów bez tekstu
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · dotąd pobrano: {a0}
 t-048e6917 = LRCLIB · dotąd pobrano: { $a0 }
-
-# pt: Ligado; aparece quando algo tocar
-# tr: Włączone; pojawi się, gdy coś zagra
-t-3437d17f = Włączone; pojawi się, gdy coś zagra
 
 # pt: Mostrando o que está tocando
 # tr: Pokazuję, co gra
@@ -11913,6 +12533,10 @@ t-bb9bcfa9 = "strona b"
 # tr: -na żywo
 t-cdc19cfa = -na żywo
 
+# pt: -palavra tira, *parte casa o fim
+# tr: -słowo wyklucza, *część pasuje do końca
+t-63f3343a = -słowo wyklucza, *część pasuje do końca
+
 # pt: A busca não saiu
 # tr: Wyszukiwanie nie wyszło
 t-342f267f = Wyszukiwanie nie wyszło
@@ -11936,6 +12560,10 @@ t-8a109dd1 = Sieć odpowiedziała { $n } min temu.
 # pt: A rede respondeu.
 # tr: Sieć odpowiedziała.
 t-3121cebd = Sieć odpowiedziała.
+
+# pt: A rede também ignora o nome de alguns artistas: nesse caso, procure só pelo nome da música ou do álbum.
+# tr: Sieć też ignoruje nazwy niektórych artystów: w takim wypadku szukaj tylko po nazwie utworu lub albumu.
+t-15273827 = Sieć też ignoruje nazwy niektórych artystów: w takim wypadku szukaj tylko po nazwie utworu lub albumu.
 
 # pt: A senha fica neste computador
 # tr: Hasło zostaje na tym komputerze
@@ -12049,13 +12677,13 @@ t-6b7ffd90 = Automatyczne wyszukiwania
 # tr: Wyszukiwania, które wcześniej coś znajdowały, kilka razy z rzędu wracały puste. Serwer zwykle na jakiś czas wstrzymuje wyszukiwania konta po wielu zapytaniach w krótkim czasie. Wstrzymałem automatyczne wyszukiwania; poczekaj kilka godzin i spróbuj ponownie.
 t-4d98d75d = Wyszukiwania, które wcześniej coś znajdowały, kilka razy z rzędu wracały puste. Serwer zwykle na jakiś czas wstrzymuje wyszukiwania konta po wielu zapytaniach w krótkim czasie. Wstrzymałem automatyczne wyszukiwania; poczekaj kilka godzin i spróbuj ponownie.
 
-# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Achados novos abrem uma aba e avisam.
-# tr: Każda pozycja jest wyszukiwana osobno, jedna co {m} min, po kolei. Nowe znaleziska otwierają kartę i powiadamiają.
-t-d4f9b4cc = Każda pozycja jest wyszukiwana osobno, jedna co { $m } min, po kolei. Nowe znaleziska otwierają kartę i powiadamiają.
+# pt: Cada item é buscado sozinho, um a cada {m} min, em rodízio. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.
+# tr: Każdy element jest szukany sam, co {m} min, po kolei. Gdy pojawi się coś nowego, aplikacja da znać; „Szukaj teraz” pokaże wyniki.
+t-364dd056 = Każdy element jest szukany sam, co { $m } min, po kolei. Gdy pojawi się coś nowego, aplikacja da znać; „Szukaj teraz” pokaże wyniki.
 
-# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Achados novos abrem uma aba e avisam.
-# tr: Każda pozycja jest wyszukiwana osobno, po jednej, gdy Soulseek jest połączony. Nowe znaleziska otwierają kartę i powiadamiają.
-t-bb6c1d6e = Każda pozycja jest wyszukiwana osobno, po jednej, gdy Soulseek jest połączony. Nowe znaleziska otwierają kartę i powiadamiają.
+# pt: Cada item é buscado sozinho, um por vez, quando o Soulseek está conectado. Quando aparece algo novo, o app avisa; “Buscar agora” mostra os resultados.
+# tr: Każdy element jest szukany sam, po jednym, gdy Soulseek jest połączony. Gdy pojawi się coś nowego, aplikacja da znać; „Szukaj teraz” pokaże wyniki.
+t-d83e2bd4 = Każdy element jest szukany sam, po jednym, gdy Soulseek jest połączony. Gdy pojawi się coś nowego, aplikacja da znać; „Szukaj teraz” pokaże wyniki.
 
 # pt: Cada usuário responde quando pode; os primeiros resultados costumam chegar em segundos.
 # tr: Każdy użytkownik odpowiada, kiedy może; pierwsze wyniki zwykle przychodzą w kilka sekund.
@@ -12148,10 +12776,6 @@ t-f55dea07 = Przestań ignorować
 # pt: Desbanir
 # tr: Odblokuj
 t-dab86653 = Odblokuj
-
-# pt: Desconectar
-# tr: Rozłącz
-t-880d013c = Rozłącz
 
 # pt: Entra no Soulseek sozinho quando o Audiophile abre
 # tr: Loguje się do Soulseek samo, gdy Audiophile się otwiera
@@ -12445,9 +13069,9 @@ t-13f2e7d1 = JAKOŚĆ
 # tr: Gdy ktoś poprosi o plik z Twoich udostępnionych folderów, wysyłanie pojawi się tutaj.
 t-f21ff1b7 = Gdy ktoś poprosi o plik z Twoich udostępnionych folderów, wysyłanie pojawi się tutaj.
 
-# pt: Quem compartilha recebe mais. As pastas ficam nas configurações do Soulseek.
-# tr: Kto udostępnia, dostaje więcej. Foldery są w ustawieniach Soulseek.
-t-2a2a3d09 = Kto udostępnia, dostaje więcej. Foldery są w ustawieniach Soulseek.
+# pt: Quem compartilha recebe mais. A pasta da coleção já é compartilhada, só com as músicas e o que acompanha os discos.
+# tr: Kto udostępnia, dostaje więcej. Folder kolekcji jest już udostępniony, tylko z muzyką i tym, co idzie z albumami.
+t-45e6ee52 = Kto udostępnia, dostaje więcej. Folder kolekcji jest już udostępniony, tylko z muzyką i tym, co idzie z albumami.
 
 # pt: Quem não é amigo vê que existem, mas não consegue baixar
 # tr: Osoby niebędące znajomymi widzą, że istnieją, ale nie mogą pobrać
@@ -12472,6 +13096,10 @@ t-67efceea = Jeśli pytał o Audiophile, pozwól mu. VPN też może blokować od
 # pt: Sem descrição.
 # tr: Brak opisu.
 t-c5839c79 = Brak opisu.
+
+# pt: Sem fila
+# tr: Bez kolejki
+t-38e2c2aa = Bez kolejki
 
 # pt: Sem perda
 # tr: Bezstratne
@@ -12564,10 +13192,6 @@ t-baad6515 = Użyj nazwy i hasła swojego konta Soulseek. Sprawdź nazwę: jeśl
 # pt: Usuário
 # tr: Użytkownik
 t-dfc329d2 = Użytkownik
-
-# pt: Vaga livre
-# tr: Wolne miejsce
-t-176e271e = Wolne miejsce
 
 # pt: Vagas · livre agora
 # tr: Miejsca · wolne teraz
@@ -13565,6 +14189,10 @@ t-995d403b = Czego wolisz nie widzieć w rekomendacjach.
 # tr: Jego prośby idą pierwsze
 t-3b8d39a5 = Jego prośby idą pierwsze
 
+# pt: Para isso, use a sua conta do Soulseek.
+# tr: Użyj do tego konta Soulseek.
+t-fd47b1ad = Użyj do tego konta Soulseek.
+
 # pt: Para mim
 # tr: Dla mnie
 t-3f143d9e = Dla mnie
@@ -13624,6 +14252,10 @@ t-bcf2d29c = Opuść pokój
 # pt: Salas aparecem ao conectar
 # tr: Pokoje pojawiają się po połączeniu
 t-e80b2d52 = Pokoje pojawiają się po połączeniu
+
+# pt: Salas, mensagens e amigos do Soulseek.
+# tr: Pokoje, wiadomości i znajomi w Soulseek.
+t-c6669e4b = Pokoje, wiadomości i znajomi w Soulseek.
 
 # pt: Sem nota
 # tr: Bez notatki
@@ -13704,10 +14336,6 @@ t-7ea6977b = pokoje
 # pt: salas abertas
 # tr: otwarte pokoje
 t-0f2295ab = otwarte pokoje
-
-# pt: salas, mensagens e amigos usam a sua conta do Soulseek
-# tr: pokoje, wiadomości i znajomi używają Twojego konta Soulseek
-t-a8fdf470 = pokoje, wiadomości i znajomi używają Twojego konta Soulseek
 
 # pt: {a0} · sala privada de {dono}
 # tr: {a0} · prywatny pokój: {dono}
@@ -14097,10 +14725,6 @@ t-ab759434 = Wybierz coś w kolekcji, w wyszukiwaniu (Ctrl K) lub pozwól aplika
 # tr: Ten utwór nie ma tekstu.
 t-bce221d6 = Ten utwór nie ma tekstu.
 
-# pt: Fila
-# tr: Kolejka
-t-2f183caf = Kolejka
-
 # pt: Fila · {a0}
 # tr: Kolejka · {a0}
 t-a54af4ad = Kolejka · { $a0 }
@@ -14117,9 +14741,9 @@ t-19bad85d = Instrumental
 # tr: Więcej opcji
 t-e0a98dcc = Więcej opcji
 
-# pt: O LRCLIB não tem esta. Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
-# tr: LRCLIB nie ma tego utworu. Umieść plik .lrc o tej samej nazwie obok utworu, a pojawi się tutaj zsynchronizowany.
-t-3caeccc2 = LRCLIB nie ma tego utworu. Umieść plik .lrc o tej samej nazwie obok utworu, a pojawi się tutaj zsynchronizowany.
+# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
+# tr: LRCLIB nie ma tego. Szukaj we wtyczkach (Ty › Wtyczki, karta Teksty) albo połóż plik .lrc o tej samej nazwie obok utworu.
+t-1e96111b = LRCLIB nie ma tego. Szukaj we wtyczkach (Ty › Wtyczki, karta Teksty) albo połóż plik .lrc o tej samej nazwie obok utworu.
 
 # pt: Onde mais está
 # tr: Gdzie jeszcze jest
@@ -14205,6 +14829,10 @@ t-f17653a2 = Aktywność: pobieranie i Pipeline (Ctrl E)
 # tr: Ustawienia (Ctrl ,)
 t-b895928b = Ustawienia (Ctrl ,)
 
+# pt: Estatísticas: o que você mais ouviu
+# tr: Statystyki: czego słuchasz najczęściej
+t-42285192 = Statystyki: czego słuchasz najczęściej
+
 # pt: Fechar (Ctrl W)
 # tr: Zamknij (Ctrl W)
 t-b360458f = Zamknij (Ctrl W)
@@ -14213,9 +14841,13 @@ t-b360458f = Zamknij (Ctrl W)
 # tr: Opinie: zgłoś problem lub zaproponuj pomysł
 t-92de8eee = Opinie: zgłoś problem lub zaproponuj pomysł
 
-# pt: Você
-# tr: Ty
-t-24fc469e = Ty
+# pt: Mais abas
+# tr: Więcej kart
+t-4609f34e = Więcej kart
+
+# pt: Você: ferramentas, Tutorial e Feedback
+# tr: Ty: narzędzia, Samouczek i Feedback
+t-8c9d9b10 = Ty: narzędzia, Samouczek i Feedback
 
 # pt: Voltar (Alt ←)
 # tr: Wstecz (Alt ←)
@@ -14356,14 +14988,6 @@ t-32f05c5c = Szukanie lepszego tekstu…
 # pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
 # tr: Trafi do kosza aplikacji: {lista}. Ocena i polubienie przejdą na tę, która zostaje, a playlisty zostaną zaktualizowane.
 t-22a5d88b = Trafi do kosza aplikacji: { $lista }. Ocena i polubienie przejdą na tę, która zostaje, a playlisty zostaną zaktualizowane.
-
-# pt: faixa
-# tr: utwór
-t-d14c07b0 = utwór
-
-# pt: faixas
-# tr: utwory
-t-3db037f9 = utwory
 
 # pt: {a0} na lixeira do app
 # tr: {a0} w koszu aplikacji
@@ -14605,9 +15229,9 @@ t-8d5d7ab4 = 05 Lighthouse.flac
 # tr: Coś w widmie nie wygląda na bezstratne
 t-b67df90a = Coś w widmie nie wygląda na bezstratne
 
-# pt: Artista, álbum, faixa…  (-palavra tira, *parte casa o fim)
-# tr: Artysta, album, utwór… (-słowo wyklucza, *część dopasowuje koniec)
-t-05c8406e = Artysta, album, utwór… (-słowo wyklucza, *część dopasowuje koniec)
+# pt: Artista, álbum, faixa…
+# tr: Wykonawca, album, utwór…
+t-a8693280 = Wykonawca, album, utwór…
 
 # pt: As buscas voltaram a achar resultados. As automáticas seguem.
 # tr: Wyszukiwania znów znajdują wyniki. Automatyczne działają dalej.

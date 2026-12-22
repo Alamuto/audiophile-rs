@@ -106,18 +106,20 @@ impl Topico {
                 tr!(
                     "Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador."
                 ),
-                tr!("O nome da sua conta é público, e os outros veem só as pastas que você compartilhar."),
+                tr!(
+                    "O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte)."
+                ),
             ],
             Topico::Resultados => vec![
                 tr!("FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido."),
-                tr!("Dê preferência a quem tem vaga livre: começa na hora. Os outros entram numa fila."),
+                tr!("Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez."),
                 tr!(
                     "Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos."
                 ),
             ],
             Topico::Esteira => vec![
                 tr!(
-                    "Depois do download, ela trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa."
+                    "Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa."
                 ),
                 tr!(
                     "No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em \"Esperando você\"."
@@ -135,7 +137,7 @@ impl Topico {
                     "A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve."
                 ),
                 tr!(
-                    "As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais."
+                    "As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música."
                 ),
                 tr!(
                     "O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar."
@@ -165,13 +167,19 @@ pub fn equivalencias() -> Vec<(&'static str, &'static str)> {
         (tr!("Descobertas"), tr!("Descobrir, só com o que você já tem")),
         (tr!("Letra e fila"), tr!("Os botões na barra de baixo")),
         (tr!("Equalizador"), tr!("Configurações › Reprodução")),
-        (tr!("Retrospectiva"), tr!("Estatísticas, no topo da janela")),
+        (
+            tr!("Retrospectiva"),
+            tr!("Estatísticas: o ícone de barras no topo da janela"),
+        ),
         (tr!("Spotify Connect"), tr!("O celular controla o que toca no PC")),
         (
             tr!("Modo offline"),
             tr!("As mais ouvidas e as “Amei” já ficam no celular"),
         ),
-        (tr!("Seguir artistas"), tr!("Ainda não existe aqui")),
+        (
+            tr!("Seguir artistas"),
+            tr!("“Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo"),
+        ),
     ]
 }
 
@@ -783,7 +791,7 @@ impl Casca {
             return (
                 Neutro,
                 s(tr!(
-                    "Clique em \"Ligar o canal\": o código para o celular aparece em seguida."
+                    "Clique em \"Ligar a conexão\": o código para o celular aparece em seguida."
                 )),
             );
         }
@@ -883,9 +891,9 @@ impl Casca {
                 let ir = AcaoGuia::Ir(p, Destino::Spotify);
                 match sit {
                     Situacao::Feito => vec![b("heart", tr!("Ver o que veio"), ir)],
-                    Situacao::Pulado => vec![b("heart", tr!("Trazer do Spotify"), ir)],
+                    Situacao::Pulado => vec![b("inbox", tr!("Trazer do Spotify"), ir)],
                     _ => vec![
-                        b("heart", tr!("Trazer do Spotify"), ir),
+                        b("inbox", tr!("Trazer do Spotify"), ir),
                         b("x", tr!("Não uso o Spotify"), AcaoGuia::PularSpotify(true)),
                     ],
                 }

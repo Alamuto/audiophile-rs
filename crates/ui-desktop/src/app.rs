@@ -174,7 +174,7 @@ impl Tela {
             Tela::Aparelhos => "smartphone",
             Tela::Estatisticas => "chart-no-axes-column",
             Tela::Feedback => "megaphone",
-            Tela::Spotify => "heart",
+            Tela::Spotify => "inbox",
             Tela::Verificador => "scan-search",
             Tela::Plugins => "plug",
             Tela::Repetidas => "copy-check",
@@ -489,7 +489,13 @@ pub struct ItemPaleta {
 /// Aviso passageiro (canto inferior direito).
 pub struct Aviso {
     pub texto: String,
+    /// o detalhe técnico de um erro (o código do sistema, o caminho): não vai na tela, só no "Relatar isso"
+    pub detalhe: Option<String>,
+    /// a tela em que apareceu: trocar de tela tira o aviso
+    pub tela: Tela,
     pub erro: bool,
+    /// a ação que volta atrás o que o aviso conta (o botão "Desfazer")
+    pub desfazer: Option<Acao>,
     pub desde: Instant,
     pub mola: Mola,
 }
@@ -562,6 +568,8 @@ pub struct Casca {
     _assinatura: Subscription,
 
     pub busca_bounds: Rc<Cell<Bounds<Pixels>>>,
+    /// A altura da faixa do aviso no quadro anterior (a página desconta dela)
+    pub aviso_altura: Rc<Cell<f32>>,
     pub volume_bounds: Rc<Cell<Bounds<Pixels>>>,
     /// onde a capa estava no último quadro, na barra e no "Tocando agora" (para a capa voar entre elas)
     pub caixa_capa_barra: Rc<Cell<Bounds<Pixels>>>,
@@ -736,6 +744,8 @@ pub struct Casca {
     pub buscas: Vec<String>,
     /// retorno R9, item 22: a lateral arrastada (largura) e o arrasto em curso (x e largura no começo)
     pub largura_lateral: Option<f32>,
+    /// os últimos comandos escolhidos na paleta (a chave de cada um), o mais recente primeiro
+    pub paleta_recentes: Vec<String>,
     pub arrastando_lateral: Option<(f32, f32)>,
     pub buscas_todas: bool,
     pub busca_categoria: Option<crate::buscar_ui::Categoria>,
@@ -773,6 +783,11 @@ pub struct Casca {
     // R2.7: tela de configurações
     pub secao_config: crate::config_ui::Secao,
     pub config_rolagem: ScrollHandle,
+    /// a lista das seções rola numa janela baixa; a seção mostrada da última vez (para rolar até a nova)
+    pub nav_cfg_rolagem: ScrollHandle,
+    pub nav_cfg_vista: Option<usize>,
+    /// a faixa das abas no topo: mede o espaço do quadro anterior para saber quantas abas cabem
+    pub abas_rolagem: ScrollHandle,
     /// capturas: quadros que faltam para rolar a configuração até o fim
     pub rolar_config_fim: u8,
     pub busca_config: Entity<InputState>,
@@ -928,7 +943,7 @@ impl Casca {
             player.definir_dispositivo(Some(cfg.audio.dispositivo.clone()));
         }
         crate::config_ui::aplicar_audio(&player, &cfg.audio);
-        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Procurar uma configuração")));
+        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar")));
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
         let procurar = crate::procurar_ui::ProcurarUi::novo(window, cx);
@@ -1083,6 +1098,7 @@ impl Casca {
                 }),
             ],
             busca_bounds: Rc::default(),
+            aviso_altura: Rc::default(),
             volume_bounds: Rc::default(),
             caixa_capa_barra: Rc::default(),
             caixa_capa_toc: Rc::default(),
@@ -1200,6 +1216,7 @@ impl Casca {
             descobrir_salvas: Default::default(),
             busca_aba: 0,
             buscas: sessao.buscas.clone(),
+            paleta_recentes: sessao.paleta_recentes.clone(),
             largura_lateral: sessao.largura_lateral,
             arrastando_lateral: None,
             buscas_todas: false,
@@ -1228,6 +1245,9 @@ impl Casca {
             atualizacao: Default::default(),
             secao_config: Default::default(),
             config_rolagem: ScrollHandle::new(),
+            nav_cfg_rolagem: ScrollHandle::new(),
+            nav_cfg_vista: None,
+            abas_rolagem: ScrollHandle::new(),
             rolar_config_fim: 0,
             busca_config,
             ponto_menu: (0.0, 0.0),
@@ -1890,7 +1910,17 @@ impl Casca {
                 }
             }
             Acao::IrNaFila(pos) => self.player.ir_para(*pos),
-            Acao::RemoverDaFila(pos) => self.player.remover_da_fila(*pos),
+            Acao::RemoverDaFila(pos) => {
+                let item = self.fila_itens.get(*pos).cloned();
+                self.player.remover_da_fila(*pos);
+                if let Some(it) = item {
+                    let (nome, ..) = self.rotulo_do_item(&it);
+                    self.avisar_com_desfazer(
+                        trf!("“{nome}” fora da fila", nome = nome),
+                        Acao::Fila(crate::fila_ui::AcaoFila::Devolver(vec![(*pos, it)], None)),
+                    );
+                }
+            }
             Acao::MoverNaFila { de, para } => self.player.mover_na_fila(*de, *para),
             Acao::LimparFila => {
                 self.player.limpar_fila();
@@ -1933,7 +1963,7 @@ impl Casca {
                     trf!(
                         "{n} {a0} no fim da fila",
                         n = n,
-                        a0 = if n == 1 { "faixa" } else { "faixas" }
+                        a0 = if n == 1 { tr!("faixa") } else { tr!("faixas") }
                     ),
                     false,
                 );
@@ -2147,7 +2177,7 @@ impl Casca {
             return;
         };
         if v.is_empty() {
-            self.avisar(tr!("A coleção está vazia. Adicione uma pasta em Configurações."), true);
+            self.avisar(tr!("A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção."), true);
             return;
         }
         let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
@@ -2167,9 +2197,25 @@ impl Casca {
     }
 
     pub fn avisar(&mut self, texto: impl Into<String>, erro: bool) {
+        self.avisar_com_detalhe(texto, None, erro);
+    }
+
+    /// Um aviso com texto humano na tela e o detalhe técnico guardado para o "Relatar isso".
+    /// Um aviso de algo feito na hora, com "Desfazer" (no lugar de pedir confirmação antes).
+    pub fn avisar_com_desfazer(&mut self, texto: impl Into<String>, desfazer: Acao) {
+        self.avisar_com_detalhe(texto, None, false);
+        if let Some(a) = self.aviso.as_mut() {
+            a.desfazer = Some(desfazer);
+        }
+    }
+
+    pub fn avisar_com_detalhe(&mut self, texto: impl Into<String>, detalhe: Option<String>, erro: bool) {
         let texto = texto.into();
         if erro {
-            tracing::warn!("aviso na tela: {texto}");
+            match &detalhe {
+                Some(d) => tracing::warn!("aviso na tela: {texto} ({d})"),
+                None => tracing::warn!("aviso na tela: {texto}"),
+            }
         }
         let mut mola = Mola::de("smooth", 0.0);
         mola.ir(1.0);
@@ -2178,7 +2224,10 @@ impl Casca {
         }
         self.aviso = Some(Aviso {
             texto,
+            detalhe,
+            tela: self.tela,
             erro,
+            desfazer: None,
             desde: Instant::now(),
             mola,
         });
@@ -2730,7 +2779,7 @@ impl Casca {
                         cx.notify();
                     }
                     if let Some(a) = me.aviso.as_mut()
-                        && a.desde.elapsed() > Duration::from_secs(6)
+                        && a.desde.elapsed() > Duration::from_millis(u64::from(t().ms("toast")))
                         && a.mola.alvo > 0.0
                     {
                         a.mola.ir(0.0);
@@ -2769,11 +2818,35 @@ impl Casca {
                     self.sessao_mudou = true;
                 }
                 EventoAudio::Erro { caminho, mensagem } => {
-                    let onde = caminho
-                        .and_then(|c| c.file_name().map(|n| n.to_string_lossy().to_string()))
-                        .map(|n| format!("{n}: "))
-                        .unwrap_or_default();
-                    erros.push(format!("{onde}{mensagem}"));
+                    // na tela, o que aconteceu em palavras; o caminho e o código do sistema ficam no detalhe
+                    let nome = caminho
+                        .as_ref()
+                        .and_then(|c| c.file_stem().map(|n| n.to_string_lossy().to_string()));
+                    // o caminho do motor pode vir com "#id" no fim (a faixa dentro do arquivo)
+                    let sumiu = caminho.as_ref().is_some_and(|c| {
+                        let s = c.to_string_lossy();
+                        let s = s.rsplit_once('#').map_or(&*s, |(a, b)| {
+                            if b.chars().all(|ch| ch.is_ascii_digit()) {
+                                a
+                            } else {
+                                &*s
+                            }
+                        });
+                        !std::path::Path::new(s).exists()
+                    });
+                    let texto = match (&nome, sumiu) {
+                        (Some(n), true) => trf!(
+                            "Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?",
+                            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
+                        ),
+                        (Some(n), false) => trf!(
+                            "Não deu para tocar “{nome}”. O arquivo pode estar danificado.",
+                            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
+                        ),
+                        (None, _) => tr!("Não deu para tocar esta música.").to_owned(),
+                    };
+                    let onde = caminho.map(|c| c.to_string_lossy().to_string()).unwrap_or_default();
+                    erros.push((texto, format!("{onde}: {mensagem}")));
                 }
                 EventoAudio::Posicao { .. } => self.sessao_mudou = true,
                 _ => {}
@@ -2797,8 +2870,8 @@ impl Casca {
             }
             self.atualizar_midia_estado();
         }
-        if let Some(e) = erros.pop() {
-            self.avisar(e, true);
+        if let Some((texto, detalhe)) = erros.pop() {
+            self.avisar_com_detalhe(texto, Some(detalhe), true);
         }
         // só posição: a barra e o relógio se interpolam de `pos_ref`; 4 redesenhos/s bastam
         if mudou && so_posicao && self.pos_redesenho.elapsed() < Duration::from_millis(250) {
@@ -2944,6 +3017,7 @@ impl Casca {
             aba_ativa: self.abas.ativa,
             buscas: self.buscas.clone(),
             largura_lateral: self.largura_lateral,
+            paleta_recentes: self.paleta_recentes.clone(),
             rolagens: if self.motor.config().vista.lembrar_rolagem {
                 self.rolagens
                     .iter()
@@ -3205,6 +3279,14 @@ impl Casca {
                 S::Alternar(Opcao::Icone),
             );
         }
+        v.push(ItemPaleta {
+            secao: tr!("Ir para"),
+            icone: "keyboard",
+            titulo: tr!("Atalhos do teclado").into(),
+            detalhe: String::new(),
+            atalho: Some(tr!("Ctrl /")),
+            acao: Acao::Lista(crate::listas::AcaoLista::VerAtalhos),
+        });
         for tl in Tela::TODAS {
             v.push(ItemPaleta {
                 secao: tr!("Ir para"),
@@ -3305,6 +3387,17 @@ impl Casca {
             v.sort_by_key(|(n, _)| *n);
             v.truncate(8);
         } else {
+            // sem nada digitado: os usados por último em cima, numa seção "Recentes"
+            let mut recentes: Vec<(usize, ItemPaleta)> = Vec::new();
+            for chave in &self.paleta_recentes {
+                if let Some(i) = v.iter().position(|(_, it)| chave_paleta(&it.acao) == *chave) {
+                    let (_, mut it) = v.remove(i);
+                    it.secao = tr!("Recentes");
+                    recentes.push((0, it));
+                }
+            }
+            recentes.extend(v);
+            v = recentes;
             v.truncate(9);
         }
         let mut itens: Vec<ItemPaleta> = v.into_iter().map(|x| x.1).collect();
@@ -3387,6 +3480,11 @@ impl Casca {
 
     pub fn confirmar_paleta(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(it) = self.itens_paleta.get(self.sel).cloned() {
+            // as faixas achadas pela busca não entram nos recentes: só comandos e lugares
+            if !matches!(it.acao, Acao::TocarFaixa(_)) {
+                lembrar_recente(&mut self.paleta_recentes, chave_paleta(&it.acao));
+                self.sessao_mudou = true;
+            }
             self.fechar_paleta_com(window, cx);
             self.executar(&it.acao, window, cx);
         }
@@ -3408,6 +3506,19 @@ impl Casca {
     }
 }
 
+/// A chave de um comando da paleta para os recentes: a ação, não o rótulo (que muda com o
+/// estado, "Tocar"/"Pausar", e com o idioma).
+fn chave_paleta(a: &Acao) -> String {
+    format!("{a:?}")
+}
+
+/// Põe a chave no começo dos recentes, sem repetir, e guarda só os 5 últimos.
+fn lembrar_recente(recentes: &mut Vec<String>, chave: String) {
+    recentes.retain(|c| *c != chave);
+    recentes.insert(0, chave);
+    recentes.truncate(5);
+}
+
 pub fn tempo(seg: f64) -> String {
     let s = seg.max(0.0) as u64;
     if s >= 3600 {
@@ -3419,6 +3530,16 @@ pub fn tempo(seg: f64) -> String {
 
 #[cfg(test)]
 mod testes {
+    #[test]
+    fn recentes_da_paleta_sem_repetir_e_no_maximo_cinco() {
+        let mut r = Vec::new();
+        for c in ["a", "b", "c", "a", "d", "e", "f"] {
+            super::lembrar_recente(&mut r, c.into());
+        }
+        assert_eq!(r, ["f", "e", "d", "a", "c"]);
+        assert_eq!(super::chave_paleta(&super::Acao::Ir(super::Tela::Config)), "Ir(Config)");
+    }
+
     #[test]
     fn busca_ordena_pelo_titulo() {
         let mut v = vec![

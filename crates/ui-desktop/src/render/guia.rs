@@ -30,7 +30,7 @@ fn titulo(p: Passo) -> &'static str {
         Passo::Conta => tr!("De onde vem a música"),
         Passo::Compartilhar => tr!("Compartilhar no Soulseek"),
         Passo::Baixar => tr!("Primeiro download"),
-        Passo::Celular => tr!("Levar para o celular"),
+        Passo::Celular => tr!("Ouvir no celular"),
     }
 }
 
@@ -970,7 +970,7 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.callout)
                             .text_color(v.fraco())
-                            .child(texto + " " + tr!("Depois, ele fica no menu do topo, em Ajuda.")),
+                            .child(texto + " " + tr!("Depois, ele fica no menu do perfil, no topo, em Ajuda.")),
                     ),
             )
             .child(div().flex().flex_none().gap(px(8.0)).child(nao).child(sim))
@@ -1029,7 +1029,7 @@ impl Casca {
                 tr!("Vamos fazer juntos?"),
                 tr!(
                     "Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música \
-                     no celular. Se preferir deixar para depois, ele fica no menu do topo, em Ajuda."
+                     no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda."
                 ),
                 v,
             ))

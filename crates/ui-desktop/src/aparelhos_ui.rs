@@ -109,7 +109,7 @@ pub fn resumo(s: &Selecao) -> String {
     use crate::slsk_ui::plural;
     let mut partes = Vec::new();
     if s.tudo {
-        partes.push(tr!("Tudo dos prontos").to_owned());
+        partes.push(tr!("Tudo o que a Esteira preparou").to_owned());
     }
     if !s.artistas.is_empty() {
         partes.push(plural(s.artistas.len(), tr!("artista"), tr!("artistas")));
@@ -165,7 +165,7 @@ pub fn gb(mb: u64) -> String {
     if mb >= 1024 && mb.is_multiple_of(1024) {
         format!("{} GB", mb / 1024)
     } else if mb >= 1024 {
-        format!("{:.1} GB", mb as f64 / 1024.0).replace('.', ",")
+        format!("{:.1} GB", mb as f64 / 1024.0).replace('.', i18n::virgula())
     } else {
         format!("{mb} MB")
     }
@@ -491,13 +491,18 @@ impl Casca {
                 }
                 if *sim {
                     match self.motor.remoto_ligar() {
-                        Ok(true) => self.avisar(tr!("Canal dos aparelhos ligado: leia o QR no celular"), false),
+                        Ok(true) => {
+                            self.avisar(tr!("Conexão com o celular ligada: leia o QR no app do celular"), false)
+                        }
                         Ok(false) => {}
                         Err(e) => self.avisar(trf!("O canal não ligou: {e}", e = e), true),
                     }
                 } else {
                     self.motor.remoto_desligar();
-                    self.avisar(tr!("Canal desligado: os aparelhos não falam mais com o PC"), false);
+                    self.avisar(
+                        tr!("Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo"),
+                        false,
+                    );
                 }
                 self.aparelhos_recarregar(cx);
             }
@@ -676,7 +681,7 @@ mod testes {
 
     #[test]
     fn resumo_da_escolha() {
-        assert_eq!(resumo(&Selecao::default()), "Tudo dos prontos");
+        assert_eq!(resumo(&Selecao::default()), "Tudo o que a Esteira preparou");
         let s = Selecao {
             tudo: false,
             artistas: vec!["A".into(), "B".into()],

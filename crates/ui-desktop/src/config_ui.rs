@@ -92,7 +92,7 @@ impl Secao {
             Secao::Servicos => tr!("Contas e downloads em segundo plano"),
             Secao::Soulseek => tr!("Conta, rede, pastas, transferências, conversas e avisos"),
             Secao::Esteira => tr!("Pastas, conferência, conversão, metadados e curadoria"),
-            Secao::Aparelhos => tr!("Canal, pareamento, nome do PC e o que não vai"),
+            Secao::Aparelhos => tr!("Conexão, pareamento, nome do PC e o que não vai"),
             Secao::Sistema => tr!("Windows, bandeja, atalhos, instalação e atualizações"),
             Secao::Plugins => tr!("Letras, dados, links e downloads por programas à parte"),
             Secao::Avancado => tr!("Registros, dados e desempenho"),
@@ -313,9 +313,9 @@ impl Ajuste {
     /// O valor como se lê ("4,5 s", "+3 dB", "110%").
     pub fn texto(self, v: f32) -> String {
         match self {
-            Ajuste::Crossfade => format!("{v:.1} s").replace('.', ","),
+            Ajuste::Crossfade => format!("{v:.1} s").replace('.', i18n::virgula()),
             Ajuste::Preamp | Ajuste::Banda(_) => {
-                let s = format!("{:+.1} dB", v).replace('.', ",");
+                let s = format!("{:+.1} dB", v).replace('.', i18n::virgula());
                 s.replace("+0,0", "0").replace("-0,0", "0")
             }
             Ajuste::LetraTamanho | Ajuste::MiniOpacidade => format!("{:.0}%", v * 100.0),
@@ -380,7 +380,7 @@ pub fn texto_autoeq(p: &core_audio::autoeq::Perfil, nome: &str) -> String {
                 "; as 10 bandas ficam a ±{a0_f} dB do perfil",
                 a0_f = format!("{:.1}", p.erro_db)
             )
-            .replace('.', ","),
+            .replace('.', i18n::virgula()),
         );
     }
     match p.ignorados {
@@ -496,7 +496,7 @@ impl Lista {
             Lista::Separadores => tr!("Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)"),
             Lista::NaoSeparar => tr!("O nome inteiro, como aparece: Simon & Garfunkel"),
             Lista::Prefixos => tr!("Uma palavra: The, Los, Os…"),
-            Lista::IgnorarRede => tr!("O nome da pasta nos prontos (Podcasts) ou o caminho (Rock/Antigos)"),
+            Lista::IgnorarRede => tr!("O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)"),
             Lista::NomePc => tr!("Vazio usa o nome do computador"),
             Lista::RelayProprio => tr!("https://relay.exemplo.org · vazio usa os públicos"),
             Lista::EnderecoAtualizacoes => tr!("https://api.github.com/repos/DONO/REPO/releases · vazio desliga"),
@@ -604,7 +604,10 @@ pub fn texto_hz(f: f64) -> String {
         } else {
             format!("{:.2}", f / 1000.0)
         };
-        let s = s.trim_end_matches('0').trim_end_matches('.').replace('.', ",");
+        let s = s
+            .trim_end_matches('0')
+            .trim_end_matches('.')
+            .replace('.', i18n::virgula());
         format!("{s} kHz")
     } else {
         format!("{f:.0} Hz")

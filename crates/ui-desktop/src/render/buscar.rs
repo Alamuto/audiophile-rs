@@ -767,7 +767,8 @@ impl Casca {
         };
         let f = c.faixas[fi].clone();
         let a = &c.albuns[f.album_idx];
-        let lado = (altura - 330.0).clamp(220.0, 460.0).min(largura - 260.0);
+        // com pouca altura (janela mínima, aviso aberto) a capa encolhe até 160; se nem assim couber, a página rola
+        let lado = (altura - 330.0).clamp(160.0, 460.0).min(largura - 260.0);
         let k = self.v("desc_troca", 1.0);
         let dir = self.descobrir.direcao;
         let dur = f.duracao_ms as f64 / 1000.0;
@@ -1038,8 +1039,8 @@ impl Casca {
             )
             .child(forma);
         let palco = div()
-            .flex_1()
-            .min_h_0()
+            .flex_grow(1.0)
+            .flex_shrink_0()
             .flex()
             .items_center()
             .justify_center()
@@ -1048,6 +1049,8 @@ impl Casca {
             .child(cartao)
             .child(acoes)
             .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                // a roda sobre o palco troca a faixa (não rola a página)
+                cx.stop_propagation();
                 let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
                 if d.abs() < 4.0
                     || me
@@ -1063,22 +1066,32 @@ impl Casca {
             }));
         let rodape = div()
             .flex()
+            .flex_wrap()
             .justify_between()
+            .gap(px(t().esp("x4")))
             .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!(
                 "↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa"
             )))
             .when_some(seguinte, |d, s| {
-                d.child(tipo(div(), t().tipo.caption).text_color(v.fraco()).truncate().child(s))
+                d.child(
+                    tipo(div().min_w_0(), t().tipo.caption)
+                        .text_color(v.fraco())
+                        .truncate()
+                        .child(s),
+                )
             });
-        div()
-            .size_full()
-            .flex()
-            .flex_col()
-            .gap(px(16.0))
-            .image_cache(self.capas_lru.clone())
-            .child(Self::entrar(topo, 0, p))
-            .child(palco)
-            .child(rodape)
+        div().size_full().image_cache(self.capas_lru.clone()).child(
+            div()
+                .id("desc_pagina")
+                .size_full()
+                .overflow_y_scroll()
+                .flex()
+                .flex_col()
+                .gap(px(16.0))
+                .child(Self::entrar(topo, 0, p))
+                .child(palco)
+                .child(rodape),
+        )
     }
 }
 

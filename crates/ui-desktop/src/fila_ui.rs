@@ -19,12 +19,14 @@ pub enum LinhaFila {
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoFila {
     Tirar(u32),
+    /// O "Desfazer" do aviso: põe de volta o que saiu (posição na ordem e item) e o bloco dele.
+    Devolver(Vec<(usize, Item)>, Option<(u32, Bloco)>),
     Embaralhar(u32),
     Repetir(u32),
 }
 
 /// Um bloco da fila: o nome (de onde veio) e o ícone.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Bloco {
     pub nome: String,
     pub icone: &'static str,
@@ -113,19 +115,28 @@ impl Casca {
     pub fn executar_fila(&mut self, a: &AcaoFila, _w: &mut Window, _cx: &mut Context<Self>) {
         match a {
             AcaoFila::Tirar(b) => {
-                let n = self.player.remover_bloco(*b);
+                let guardado = self.blocos.get(b).cloned().map(|x| (*b, x));
+                let fora = self.player.remover_bloco_guardando(*b);
+                let n = fora.len();
                 let (nome, _) = self.bloco(*b);
                 if n > 0 {
-                    self.avisar(
+                    self.avisar_com_desfazer(
                         trf!(
                             "{n} {a0} de \"{nome}\" fora da fila",
                             n = n,
-                            a0 = if n == 1 { "faixa" } else { "faixas" },
+                            a0 = if n == 1 { tr!("faixa") } else { tr!("faixas") },
                             nome = nome
                         ),
-                        false,
+                        crate::app::Acao::Fila(AcaoFila::Devolver(fora, guardado)),
                     );
                 }
+            }
+            AcaoFila::Devolver(fora, bloco) => {
+                if let Some((b, x)) = bloco {
+                    self.blocos.insert(*b, x.clone());
+                }
+                self.player.devolver(fora.clone());
+                self.avisar(tr!("De volta à fila"), false);
             }
             AcaoFila::Embaralhar(b) => self.player.embaralhar_bloco(*b),
             AcaoFila::Repetir(b) => {

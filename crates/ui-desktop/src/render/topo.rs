@@ -43,18 +43,37 @@ impl Casca {
                 }))
         };
 
-        // muitas abas: as abertas encolhem (rótulo com "…") até um mínimo, como num navegador; o que ainda
-        // sobrar é cortado aqui dentro, e nunca empurra as ações nem os botões da janela para fora
+        // muitas abas: as abertas encolhem (rótulo com "…") até `layout.tab-min` (ícone e umas 6 letras),
+        // como num navegador; as que ainda não cabem vão para o menu "»". A medida é a do quadro anterior:
+        // a largura da faixa (que ocupa todo o vão) e a de cada aba fixa.
+        let visiveis = self.abas_visiveis();
+        let escondidas: Vec<usize> = (0..self.abas.lista.len()).filter(|i| !visiveis.contains(i)).collect();
         let mut abas = div()
+            .id("abas_faixa")
+            .flex_1()
+            .min_w_0()
+            .h_full()
             .flex()
             .items_center()
             .gap(px(4.0))
-            .min_w_0()
-            .flex_shrink(1.0)
-            .overflow_hidden();
-        for i in 0..self.abas.lista.len() {
+            .overflow_x_scroll()
+            .track_scroll(&self.abas_rolagem);
+        for i in visiveis {
             abas = abas.child(self.aba_vista(i, v, window, cx));
         }
+        if !escondidas.is_empty() {
+            abas = abas.child(self.acao_topo(
+                "topo_mais_abas",
+                "chevrons-down",
+                tr!("Mais abas"),
+                escondidas.len(),
+                v,
+                cx,
+                move |me, w, _| me.menu_mais_abas(&escondidas, w),
+            ));
+        }
+        // o vão entre as abas e as ações arrasta a janela
+        abas = abas.child(div().flex_1().min_w(px(24.0)).h_full());
 
         let direita = div()
             .flex()
@@ -101,17 +120,21 @@ impl Casca {
             .child(self.acao_topo(
                 "topo_estatisticas",
                 Tela::Estatisticas.icone(),
-                Tela::Estatisticas.nome(),
+                tr!("Estatísticas: o que você mais ouviu"),
                 0,
                 v,
                 cx,
                 |me, w, cx| me.ir_pela_aba(Tela::Estatisticas, w, cx),
             ))
-            .child(
-                self.acao_topo("topo_voce", "circle-user-round", tr!("Você"), 0, v, cx, |me, w, _| {
-                    me.menu_voce(w)
-                }),
-            );
+            .child(self.acao_topo(
+                "topo_voce",
+                "circle-user-round",
+                tr!("Você: ferramentas, Tutorial e Feedback"),
+                0,
+                v,
+                cx,
+                |me, w, _| me.menu_voce(w),
+            ));
 
         div()
             .flex_1()
@@ -142,8 +165,6 @@ impl Casca {
             )
             .child(voltar)
             .child(abas)
-            // o vão entre as abas e as ações arrasta a janela
-            .child(div().flex_1().min_w(px(24.0)).h_full())
             .child(direita)
     }
 
@@ -198,11 +219,9 @@ impl Casca {
         let fechavel = aba.fixa.is_none();
         let h_x = self.v(&format!("h_aba_x{i}"), 0.0);
         let _ = window;
-        base.max_w(px(if fechavel { 200.0 } else { 140.0 }))
+        base.max_w(px(if fechavel { t().medida("tab-max") } else { 140.0 }))
             // a aba aberta encolhe até mostrar o ícone, um pedaço do nome e o X; a ativa um pouco mais
-            .when(fechavel, |d| {
-                d.flex_shrink(1.0).min_w(px(if ativa { 96.0 } else { 64.0 }))
-            })
+            .when(fechavel, |d| d.flex_shrink(1.0).min_w(px(t().medida("tab-min"))))
             .child(ico(icone, 15.0, if ativa { v.ac() } else { cor_t }))
             .child(div().min_w_0().truncate().child(rotulo.clone()))
             .when(fechavel, |d| {
@@ -311,6 +330,67 @@ impl Casca {
         self.esteira.contagem(crate::esteira_ui::Filtro::Andando)
     }
 
+    /// As abas que cabem na faixa (índices em ordem): as fixas sempre; das abertas, as que cabem com
+    /// `tab-min`, a ativa sempre entre elas (com as vizinhas mais perto dela).
+    fn abas_visiveis(&self) -> Vec<usize> {
+        let n = self.abas.lista.len();
+        let todas: Vec<usize> = (0..n).collect();
+        let faixa = f32::from(self.abas_rolagem.bounds().size.width);
+        if faixa <= 0.0 {
+            return todas;
+        }
+        let gap = 4.0;
+        let fixas: f32 = (0..FIXAS.len().min(n))
+            .filter_map(|i| self.abas_rolagem.bounds_for_item(i))
+            .map(|b| f32::from(b.size.width) + gap)
+            .sum();
+        let por_aba = t().medida("tab-min") + gap;
+        // o vão de arrastar (24) fica sempre
+        let livre = faixa - fixas - 24.0;
+        let abertas = n - FIXAS.len().min(n);
+        if (abertas as f32) * por_aba <= livre {
+            return todas;
+        }
+        // com o botão "»" (32 + o vão)
+        let cabem = ((livre - 32.0 - gap) / por_aba).floor().max(0.0) as usize;
+        let ativa = self.abas.ativa;
+        let mut abertas_vis: Vec<usize> = Vec::new();
+        if ativa >= FIXAS.len() && cabem > 0 {
+            abertas_vis.push(ativa);
+        }
+        // as vizinhas da ativa, alternando direita e esquerda
+        let mut d = 1;
+        while abertas_vis.len() < cabem && d < n {
+            for j in [ativa as isize + d as isize, ativa as isize - d as isize] {
+                if abertas_vis.len() < cabem && j >= FIXAS.len() as isize && (j as usize) < n {
+                    abertas_vis.push(j as usize);
+                }
+            }
+            d += 1;
+        }
+        let mut v: Vec<usize> = (0..FIXAS.len().min(n)).chain(abertas_vis).collect();
+        v.sort_unstable();
+        v.dedup();
+        v
+    }
+
+    /// O menu "»": as abas que não couberam na faixa.
+    fn menu_mais_abas(&mut self, escondidas: &[usize], window: &Window) {
+        let itens: Vec<ItemSuspenso> = escondidas
+            .iter()
+            .filter_map(|&i| self.abas.lista.get(i).map(|a| (i, a.clone())))
+            .map(|(i, a)| {
+                let (rotulo, icone) = self.rotulo_da_aba(&a);
+                ItemSuspenso::novo(icone, rotulo, Acao::Aba(AcaoAba::Ativar(i)))
+            })
+            .collect();
+        let largura = 240.0;
+        let b = self.abas_rolagem.bounds();
+        let x = (f32::from(b.origin.x + b.size.width) - largura)
+            .min(f32::from(window.viewport_size().width) - largura - t().medida("menu-margin"));
+        self.abrir_suspenso(itens, x, 40.0, largura);
+    }
+
     /// O menu "Você": o perfil e o que mora fora das abas fixas.
     fn menu_voce(&mut self, window: &Window) {
         let itens = vec![
@@ -323,7 +403,7 @@ impl Casca {
             ItemSuspenso::novo("workflow", tr!("Esteira"), Acao::Ir(Tela::Esteira)),
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
-            ItemSuspenso::novo("heart", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
+            ItemSuspenso::novo("inbox", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
             ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),
             ItemSuspenso::novo("plug", tr!("Plugins"), Acao::Ir(Tela::Plugins)),
             ItemSuspenso::novo("copy-check", tr!("Repetidas"), Acao::Ir(Tela::Repetidas)),

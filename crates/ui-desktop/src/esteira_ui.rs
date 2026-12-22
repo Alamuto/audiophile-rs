@@ -38,7 +38,7 @@ impl Filtro {
         match self {
             Filtro::Andando => tr!("Andando"),
             Filtro::Esperando => tr!("Esperando você"),
-            Filtro::Prontos => tr!("Prontos"),
+            Filtro::Prontos => tr!("Na coleção"),
             Filtro::Todos => tr!("Todos"),
         }
     }
@@ -422,7 +422,7 @@ impl Casca {
                 self.esteira_mandar(Comando::Curar(*confirmar));
                 self.avisar(
                     if *confirmar {
-                        tr!("Remoção confirmada: os Opus saem dos prontos (vão para a lixeira)")
+                        tr!("Remoção confirmada: as cópias do celular vão para a lixeira")
                     } else {
                         tr!("Curadoria rodando")
                     },
@@ -440,7 +440,7 @@ impl Casca {
                         match qual {
                             0 => tr!("Coleção da esteira"),
                             1 => tr!("Pasta de recebidos"),
-                            _ => tr!("Pasta dos prontos (vai ao celular)"),
+                            _ => tr!("Pasta Para o celular"),
                         }
                         .into(),
                     ),

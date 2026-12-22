@@ -120,8 +120,9 @@ impl Casca {
         }
 
         let busca = div()
-            .w(px(300.0))
-            .flex_none()
+            .w(px(260.0))
+            .flex_shrink(1.0)
+            .min_w(px(t().medida("label-min")))
             .h(px(36.0))
             .px(px(12.0))
             .rounded(px(t().raio.medium))
@@ -142,14 +143,15 @@ impl Casca {
             );
         let cabeca = div()
             .flex()
+            .flex_wrap()
             .items_end()
             .justify_between()
             .gap(px(16.0))
-            .child(Self::cabecalho(
+            .child(div().flex_1().min_w(px(t().medida("label-min"))).child(Self::cabecalho(
                 tr!("Configurações"),
                 tr!("Tudo aqui vale na hora e fica salvo."),
                 v,
-            ))
+            )))
             .child(busca);
 
         let conteudo = div()
@@ -174,7 +176,17 @@ impl Casca {
                     .min_h_0()
                     .flex()
                     .gap(px(28.0))
-                    .child(self.nav_config(!consulta.is_empty(), v, cx))
+                    .child(
+                        // a lista rola sozinha numa janela baixa: os itens nunca encolhem, então o destaque
+                        // (PASSO_NAV por item) fica sempre em cima do item certo
+                        div()
+                            .id("nav_cfg_rolagem")
+                            .flex_none()
+                            .h_full()
+                            .overflow_y_scroll()
+                            .track_scroll(&self.nav_cfg_rolagem)
+                            .child(self.nav_config(!consulta.is_empty(), v, cx)),
+                    )
                     .child(conteudo),
                 1,
                 p,
@@ -184,6 +196,23 @@ impl Casca {
     /// Lista das seções, com a pílula do escolhido deslizando em mola.
     fn nav_config(&mut self, buscando: bool, v: &V, cx: &mut Context<Self>) -> Div {
         let i_sel = Secao::TODAS.iter().position(|s| *s == self.secao_config).unwrap_or(0) as f32;
+        // seção nova fora da parte visível da lista: rola até ela (só quando muda; rolar à mão continua livre)
+        if self.nav_cfg_vista != Some(i_sel as usize) {
+            let area = f32::from(self.nav_cfg_rolagem.bounds().size.height);
+            if area > 0.0 {
+                self.nav_cfg_vista = Some(i_sel as usize);
+                let y = -f32::from(self.nav_cfg_rolagem.offset().y);
+                let (topo, fim) = (PASSO_NAV * i_sel, PASSO_NAV * i_sel + ALTURA_NAV);
+                let novo = if topo < y {
+                    topo
+                } else if fim > y + area {
+                    fim - area
+                } else {
+                    y
+                };
+                self.nav_cfg_rolagem.set_offset(point(px(0.0), px(-novo)));
+            }
+        }
         self.alvo("nav_cfg", "smooth", i_sel);
         let y = self.v("nav_cfg", i_sel);
         let mut nav = div()
@@ -222,6 +251,7 @@ impl Casca {
                 tipo(div(), t().tipo.callout)
                     .id(("nav_cfg", i))
                     .relative()
+                    .flex_none()
                     .h(px(ALTURA_NAV))
                     .px(px(14.0))
                     .rounded(px(t().raio.medium))
@@ -233,7 +263,7 @@ impl Casca {
                     .text_color(if sel { v.texto() } else { v.fraco() })
                     .font_weight(peso(if sel { 620.0 } else { 520.0 }))
                     .child(ico(s.icone(), 16.0, if sel { v.ac() } else { v.tenue() }))
-                    .child(s.nome())
+                    .child(div().min_w_0().truncate().child(s.nome()))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_nav_cfg{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
@@ -305,6 +335,7 @@ impl Casca {
             .rounded(px(t().raio.medium))
             .bg(hsla(com_alfa(v.p.text, if clicavel { 0.045 * h } else { 0.0 })))
             .flex()
+            .flex_wrap()
             .items_center()
             .gap(px(12.0))
             .when(clicavel, |d| d.cursor_pointer())
@@ -322,7 +353,7 @@ impl Casca {
             .child(
                 div()
                     .flex_1()
-                    .min_w_0()
+                    .min_w(px(t().medida("label-min")))
                     .flex()
                     .flex_col()
                     .gap(px(2.0))
@@ -332,15 +363,17 @@ impl Casca {
                             .child(titulo.to_owned()),
                     )
                     .when(!sub.is_empty(), |d| {
+                        // até duas linhas; inteira quando o mouse passa por cima
                         d.child(
                             tipo(div(), t().tipo.caption)
                                 .text_color(v.tenue())
-                                .when(h < 0.5, |d| d.truncate())
+                                .when(h < 0.5, |d| d.line_clamp(2))
                                 .child(sub.to_owned()),
                         )
                     }),
             )
-            .when_some(controle, |d, e| d.child(div().flex_none().child(e)))
+            // o controle nunca passa da linha: desce para baixo do rótulo e, se ainda não couber, encolhe
+            .when_some(controle, |d, e| d.child(div().flex_none().max_w_full().child(e)))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -752,10 +785,10 @@ impl Casca {
                     }))
             };
             let ganho = format!("{:+.1} dB", f.ganho)
-                .replace('.', ",")
+                .replace('.', i18n::virgula())
                 .replace("+0,0", "0")
                 .replace("-0,0", "0");
-            let q = format!("{:.2}", f.q).replace('.', ",");
+            let q = format!("{:.2}", f.q).replace('.', i18n::virgula());
             let freq = campo(self, "eq_freq", tr!("Frequência"), texto_hz(f.fc), CampoEq::Freq, cx);
             let gan = campo(self, "eq_ganho", tr!("Ganho"), ganho, CampoEq::Ganho, cx);
             let qq = campo(self, "eq_q", tr!("Q"), q, CampoEq::Q, cx);
@@ -860,6 +893,16 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
+        // a largura pedida é o mínimo: um nome mais longo (outro idioma) alarga todas as opções por igual,
+        // em vez de ser cortado; a estimativa é a do degrau `callout` (~0,56 em por letra)
+        let letra = t().tipo.callout.tamanho * 0.56;
+        let largura = opcoes
+            .iter()
+            .map(|(i, n)| {
+                n.chars().count() as f32 * letra + t().esp("x6") + if i.is_empty() { 0.0 } else { t().esp("x5") }
+            })
+            .fold(largura, f32::max)
+            .ceil();
         let chave = format!("seg_{id}");
         self.alvo(&chave, "smooth", atual as f32);
         let x = self.v(&chave, atual as f32);
@@ -904,7 +947,14 @@ impl Casca {
                     .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }
-        seg
+        // nunca passa do contêiner: sem espaço, rola na horizontal (o indicador rola junto)
+        div().max_w_full().min_w_0().child(
+            div()
+                .id(SharedString::from(format!("{id}_rolar")))
+                .max_w_full()
+                .overflow_x_scroll()
+                .child(seg),
+        )
     }
 
     /// Botão que abre um menu suspenso logo abaixo dele.
@@ -2212,7 +2262,7 @@ impl Casca {
             let sub = if n_todos == 0 {
                 tr!("Tudo já foi pedido à esteira: acompanhe na tela Esteira").to_owned()
             } else {
-                tr!("A esteira busca no Soulseek uma versão sem perdas de verdade e troca quando ela chega e passa na verificação; a antiga vai para _substituidos").to_owned()
+                tr!("A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos").to_owned()
             };
             let mut botoes = div().flex().flex_wrap().gap(px(8.0));
             if n_falsos > 0 {
@@ -3198,7 +3248,7 @@ impl Casca {
             "cfg_capa_icone",
             "disc-3",
             tr!("Capa no ícone da barra de tarefas"),
-            tr!("O ícone do Audiophile vira a capa da música que está tocando"),
+            tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela"),
             Some(sw),
             Some(Acao::Servico(AcaoServico::Alternar(Opcao::CapaNoIcone))),
             v,
@@ -3516,11 +3566,11 @@ impl Casca {
         let canal = self.linha_cfg(
             "cfg_rede_ligada",
             "wifi",
-            tr!("Canal dos aparelhos"),
+            tr!("Conexão com o celular"),
             if cfg.ligada && !ligado {
                 tr!("Ligado, mas não subiu (veja o registro)")
             } else {
-                tr!("O celular pareia, pede álbuns, controla o player e recebe os prontos")
+                tr!("O celular pareia, toca a coleção do PC, pede álbuns e controla o player")
             },
             Some(sw),
             Some(Acao::Aparelhos(AcaoAparelhos::LigarCanal(!cfg.ligada))),
@@ -3754,7 +3804,7 @@ impl Casca {
             "cfg_rede_ignorar",
             "folder-x",
             tr!("Pastas que não vão"),
-            tr!("Pastas dos prontos que nunca vão para os aparelhos, mesmo com \"tudo\""),
+            tr!("Pastas que nunca vão para o celular, mesmo com \"tudo\""),
             None,
             None,
             v,
@@ -3768,7 +3818,7 @@ impl Casca {
         };
         vec![
             Bloco {
-                titulo: tr!("Canal"),
+                titulo: tr!("Conexão"),
                 linhas: vec![canal, aceitar, nome, abrir],
             },
             Bloco {
@@ -3829,8 +3879,8 @@ impl Casca {
             (
                 "cfg_est_prontos",
                 "folder-clock",
-                tr!("Prontos"),
-                tr!("As versões para o celular (o Syncthing leva)"),
+                tr!("Para o celular"),
+                tr!("As cópias leves que o celular guarda"),
                 &cfg.prontos,
                 2,
             ),
@@ -3971,7 +4021,7 @@ impl Casca {
             self.linha_cfg(
                 "cfg_est_fmt",
                 "file-music",
-                tr!("Formato dos prontos"),
+                tr!("Formato para o celular"),
                 tr!("O que vai para o celular; o Opus é o menor com a mesma qualidade"),
                 Some(seg_fmt),
                 None,
@@ -4008,7 +4058,7 @@ impl Casca {
             self.linha_cfg(
                 "cfg_est_taxa",
                 "audio-lines",
-                tr!("Qualidade dos prontos"),
+                tr!("Qualidade para o celular"),
                 &if fmt_p == "opus" {
                     tr!("kbps por canal par; 160 é transparente para quase todos").to_string()
                 } else {
@@ -4121,7 +4171,7 @@ impl Casca {
                 "cfg_est_bib",
                 "database",
                 tr!("Índice da coleção no celular"),
-                tr!("biblioteca.json: o celular sabe o que existe no PC"),
+                tr!("Para o celular saber tudo o que existe no PC"),
                 Chave::Esteira("biblioteca_json"),
                 v,
                 cx,
@@ -4749,7 +4799,7 @@ impl Casca {
                     a2_f = format!("{:.1}", m.2),
                     a3_f = format!("{:.1}", m.3)
                 )
-                .replace('.', ",")
+                .replace('.', i18n::virgula())
             },
         );
         let desempenho = self.linha_cfg(
@@ -4897,15 +4947,7 @@ impl Casca {
 
 /// 4827 → "4.827".
 fn formatar_milhar(n: usize) -> String {
-    let s = n.to_string();
-    let mut out = String::new();
-    for (i, ch) in s.chars().enumerate() {
-        if i > 0 && (s.len() - i).is_multiple_of(3) {
-            out.push('.');
-        }
-        out.push(ch);
-    }
-    out
+    i18n::milhar(n as u64)
 }
 
 /// Uma linha da prévia de juntar as pastas.

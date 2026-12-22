@@ -82,7 +82,7 @@ impl Casca {
             let botao = self.botao(
                 "ap_ligar_v",
                 Some("wifi"),
-                tr!("Ligar o canal"),
+                tr!("Ligar a conexão"),
                 true,
                 v,
                 cx,
@@ -91,10 +91,11 @@ impl Casca {
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
                 Self::vazio_slsk(
                     "smartphone",
-                    tr!("O canal dos aparelhos está desligado"),
+                    tr!("A conexão com o celular está desligada"),
                     tr!(
-                        "Ligado, o celular pareia pelo QR, pede álbuns, controla o player e recebe o que está nos \
-                     prontos. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões."
+                        "Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda \
+                     as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as \
+                     próprias permissões."
                     ),
                     false,
                     Some(botao.into_any_element()),
@@ -203,9 +204,10 @@ impl Casca {
                 .flex()
                 .items_end()
                 .justify_between()
+                .flex_wrap()
                 .gap(px(16.0))
                 .pb(px(18.0))
-                .child(Self::cabecalho(tr!("Aparelhos"), &sub, v))
+                .child(Self::cabecalho_flex(tr!("Aparelhos"), &sub, v))
                 .child(div().flex().items_center().gap(px(10.0)).child(pilula).child(botao)),
             0,
             p,
@@ -623,7 +625,7 @@ impl Casca {
                     .gap(px(8.0))
                     .child(ico("circle-alert", 16.0, hsla(AMBAR)))
                     .child(tipo(div(), t().tipo.caption).flex_1().min_w_0().text_color(v.texto()).child(tr!(
-                        "O app deste celular é de antes da 2.0: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando."
+                        "Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando."
                     ))),
             );
         }
@@ -843,10 +845,10 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.callout)
                             .font_weight(peso(600.0))
-                            .child(tr!("Tudo dos prontos")),
+                            .child(tr!("Tudo o que a Esteira preparou")),
                     )
                     .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(tr!(
-                        "Tudo o que está na pasta Prontos. O que estiver marcado abaixo só entra primeiro, quando há limite de espaço."
+                        "Tudo o que a Esteira já preparou para o celular. Com limite de espaço, o que estiver marcado abaixo entra primeiro."
                     ))),
             )
             .child(sw)

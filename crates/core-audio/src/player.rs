@@ -639,6 +639,26 @@ impl Player {
         n_fora
     }
 
+    /// Tira o resto de um bloco e devolve o que saiu, para o "Desfazer" (`devolver`).
+    pub fn remover_bloco_guardando(&self, bloco: u32) -> Vec<(usize, crate::fila::Item)> {
+        let fora = self.com(|n, c| {
+            let f = c.fila.remover_bloco_guardando(bloco);
+            n.mandar(c, CmdProd::FilaMudou);
+            f
+        });
+        self.n.avisar(EventoAudio::Fila);
+        fora
+    }
+
+    /// Põe de volta na fila o que `remover_bloco_guardando` tirou.
+    pub fn devolver(&self, fora: Vec<(usize, crate::fila::Item)>) {
+        self.com(|n, c| {
+            c.fila.devolver(fora);
+            n.mandar(c, CmdProd::FilaMudou);
+        });
+        self.n.avisar(EventoAudio::Fila);
+    }
+
     /// R7.8: sorteia de novo o que falta tocar de um bloco.
     pub fn embaralhar_bloco(&self, bloco: u32) {
         self.com(|n, c| {

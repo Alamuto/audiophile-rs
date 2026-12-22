@@ -151,6 +151,9 @@ teste com biblioteca gerada, abre o app e espera o canal; `bancada.py canal ...`
   com bibliotecas grandes (500 mil faixas levavam minutos). Agora é linear.
 - A janela de teste do GPUI derrubava o teste nos botões da barra de título (`unimplemented!`); a varredura
   completa abria dezenas de janelas do Explorer (agora bloqueado).
-- Texto: o marcador do campo do chat da sala ("Mensagem para a sala (/me…") não cabe e é cortado; mudar o texto
-  muda a chave em ~40 catálogos, então ficou registrado. Com o pseudo-idioma longo, vários rótulos estouram
-  (lateral "Arraste para cá para fixar", subtítulos do Início, campos de busca): a lista sai no relatório.
+- Texto: o marcador do campo do chat da sala ("Mensagem para a sala (/me…") era cortado. Corrigido na revisão
+  de UX de 2026-12-22: o campo mostra só "Mensagem para a sala", e a parte entre parênteses vira uma linha de
+  dica embaixo dele. Com o pseudo-idioma longo, vários rótulos estouravam (lateral "Arraste para cá para fixar",
+  subtítulos do Início, campos de busca); os que ainda estouram saem no relatório.
+- Teclas: cada tecla de um pedido desce e sobe, como no sistema (`KeyDown` e `KeyUp`). Um botão com o foco do
+  Tab atende Enter e Espaço quando a tecla sobe.

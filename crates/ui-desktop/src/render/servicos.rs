@@ -340,7 +340,7 @@ impl Casca {
             if painel.discord.ok {
                 (tr!("Mostrando o que está tocando").into(), Tom::Ok)
             } else if painel.discord.mensagem.is_empty() {
-                (tr!("Ligado; aparece quando algo tocar").into(), Tom::Ok)
+                (tr!("Conectado; aparece quando algo tocar").into(), Tom::Ok)
             } else {
                 (painel.discord.mensagem.clone(), Tom::Erro)
             }
@@ -350,14 +350,14 @@ impl Casca {
         let dc_botao = if c.discord.ligado {
             (
                 "srv_dc",
-                tr!("Desligar"),
+                tr!("Desconectar"),
                 Estilo::Secundario,
                 s(AcaoServico::Desconectar("discord")),
             )
         } else {
             (
                 "srv_dc",
-                tr!("Ligar"),
+                tr!("Conectar"),
                 Estilo::Primario,
                 s(AcaoServico::Conectar("discord")),
             )
@@ -508,7 +508,7 @@ impl Casca {
             "op_capa_icone",
             "disc-3",
             tr!("Capa no ícone da barra de tarefas"),
-            tr!("O ícone do Audiophile vira a capa da música que está tocando").into(),
+            tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela").into(),
             Opcao::CapaNoIcone,
             true,
             v,
@@ -537,6 +537,8 @@ impl Casca {
         let lista = div()
             .id("servicos_lista")
             .max_h(px((altura - 210.0).max(240.0)))
+            .min_h_0()
+            .flex_shrink(1.0)
             .overflow_y_scroll()
             .mx(px(-10.0))
             .flex()
@@ -550,19 +552,27 @@ impl Casca {
             // folga: a última linha sai de baixo do esmaecido quando a rolagem chega ao fim
             .child(div().h(px(28.0)).flex_none());
         // esmaecido embaixo: diz que a lista continua
-        let lista = div().relative().child(lista).child(
-            div()
-                .absolute()
-                .bottom_0()
-                .left(px(-10.0))
-                .right(px(-10.0))
-                .h(px(40.0))
-                .bg(gpui_kit::linear_gradient(
-                    180.0,
-                    gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface_overlay, 0.0)), 0.0),
-                    gpui_kit::linear_color_stop(hsla(v.p.surface_overlay), 1.0),
-                )),
-        );
+        // encolhe junto com a janela (só a lista rola; o título e o "Pronto" ficam no cartão)
+        let lista = div()
+            .relative()
+            .min_h_0()
+            .flex_shrink(1.0)
+            .flex()
+            .flex_col()
+            .child(lista)
+            .child(
+                div()
+                    .absolute()
+                    .bottom_0()
+                    .left(px(-10.0))
+                    .right(px(-10.0))
+                    .h(px(40.0))
+                    .bg(gpui_kit::linear_gradient(
+                        180.0,
+                        gpui_kit::linear_color_stop(hsla(com_alfa(v.p.surface_overlay, 0.0)), 0.0),
+                        gpui_kit::linear_color_stop(hsla(v.p.surface_overlay), 1.0),
+                    )),
+            );
         let ok = self.botao_dialogo(
             "dlg_ok",
             tr!("Pronto"),
@@ -888,7 +898,7 @@ impl Casca {
             cx,
         );
         let c0 = self.campo_servico(0, v);
-        let rodape = self.rodape_servico(tr!("Ligar"), v, cx);
+        let rodape = self.rodape_servico(tr!("Conectar"), v, cx);
         div()
             .flex()
             .flex_col()

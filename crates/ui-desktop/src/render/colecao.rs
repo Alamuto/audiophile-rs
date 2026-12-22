@@ -238,9 +238,10 @@ impl Casca {
                 .flex()
                 .items_end()
                 .justify_between()
+                .flex_wrap()
                 .gap(px(16.0))
                 .pb(px(20.0))
-                .child(Self::cabecalho(titulo, &sub, v))
+                .child(Self::cabecalho_flex(titulo, &sub, v))
                 .child(div().flex().items_center().gap(px(10.0)).children(controles)),
             0,
             p,
