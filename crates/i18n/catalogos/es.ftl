@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · directo
 # tr:  · por el relay
 t-de8228ef = {""} · por el relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: El ahorro de batería está frenando la sincronización: Android no deja que la app reciba música en segundo plano.
+t-6be159a4 = El ahorro de batería está frenando la sincronización: Android no deja que la app reciba música en segundo plano.
+
 # pt: Aceita MP3
 # tr: Aceptar MP3
 t-f32984b6 = Aceptar MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Pegar el enlace
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Con Audiophile en el PC, pides álbumes desde aquí (busca, descarga y comprueba la calidad), recibes la música en el teléfono automáticamente y controlas lo que suena allí. Sin cuenta, sin nube: solo tu PC.
 t-3153308c = Con Audiophile en el PC, pides álbumes desde aquí (busca, descarga y comprueba la calidad), recibes la música en el teléfono automáticamente y controlas lo que suena allí. Sin cuenta, sin nube: solo tu PC.
+
+# pt: Deixar o app sincronizar
+# tr: Dejar que la app sincronice
+t-7ec60520 = Dejar que la app sincronice
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Apagado, llega al PC y la escuchas desde aquí sin ocupar espacio.
@@ -2527,6 +2535,10 @@ t-0031a245 = En el PC: Dispositivos → Vincular un teléfono. Después:
 # pt: Não deu para receber: {motivo}
 # tr: No se pudo recibir: {motivo}
 t-75d21cec = No se pudo recibir: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android está frenando la sincronización para ahorrar batería: hace tiempo que no llega nada en segundo plano.
+t-b8e1384b = Android está frenando la sincronización para ahorrar batería: hace tiempo que no llega nada en segundo plano.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: El PC está apagado o sin internet. Las solicitudes que hagas ahora entran en la cola y se envían cuando vuelva.

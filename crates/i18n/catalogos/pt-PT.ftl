@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · direto
 # tr:  · pelo relay
 t-de8228ef = {""} · pelo relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: A poupança de bateria está a travar a sincronização: o Android não deixa a app receber música em segundo plano.
+t-6be159a4 = A poupança de bateria está a travar a sincronização: o Android não deixa a app receber música em segundo plano.
+
 # pt: Aceita MP3
 # tr: Aceitar MP3
 t-f32984b6 = Aceitar MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Colar o link
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Com o Audiophile no PC, pode pedir álbuns a partir daqui (ele procura, transfere e verifica a qualidade), receber a música no telemóvel automaticamente e controlar o que está a ser reproduzido lá. Sem conta, sem nuvem: só o seu PC.
 t-3153308c = Com o Audiophile no PC, pode pedir álbuns a partir daqui (ele procura, transfere e verifica a qualidade), receber a música no telemóvel automaticamente e controlar o que está a ser reproduzido lá. Sem conta, sem nuvem: só o seu PC.
+
+# pt: Deixar o app sincronizar
+# tr: Deixar a app sincronizar
+t-7ec60520 = Deixar a app sincronizar
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Com a opção desligada, chega ao PC e ouve-se daqui sem ocupar espaço.
@@ -2527,6 +2535,10 @@ t-0031a245 = No PC: Dispositivos → Emparelhar um telemóvel. Depois:
 # pt: Não deu para receber: {motivo}
 # tr: Não foi possível receber: {motivo}
 t-75d21cec = Não foi possível receber: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: O Android está a travar a sincronização para poupar bateria: há algum tempo que nada chega em segundo plano.
+t-b8e1384b = O Android está a travar a sincronização para poupar bateria: há algum tempo que nada chega em segundo plano.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: O PC está desligado ou sem internet. Os pedidos feitos agora entram na fila e são enviados quando ele voltar.

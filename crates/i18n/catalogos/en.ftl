@@ -2441,6 +2441,10 @@ t-d38f89fb = {""} · direct
 # tr:  · via relay
 t-de8228ef = {""} · via relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Battery saver is holding back sync: Android won't let the app receive music in the background.
+t-6be159a4 = Battery saver is holding back sync: Android won't let the app receive music in the background.
+
 # pt: Aceita MP3
 # tr: Accept MP3
 t-f32984b6 = Accept MP3
@@ -2472,6 +2476,10 @@ t-28f62509 = Paste the link
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: With Audiophile on your PC, you request albums from here (it searches, downloads and checks the quality), get the music on your phone automatically and control what plays there. No account, no cloud: just your PC.
 t-3153308c = With Audiophile on your PC, you request albums from here (it searches, downloads and checks the quality), get the music on your phone automatically and control what plays there. No account, no cloud: just your PC.
+
+# pt: Deixar o app sincronizar
+# tr: Let the app sync
+t-7ec60520 = Let the app sync
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: When off, it arrives on the PC and you listen from here without taking up space.
@@ -2524,6 +2532,10 @@ t-0031a245 = On the PC: Devices → Pair a phone. Then:
 # pt: Não deu para receber: {motivo}
 # tr: Couldn't receive: {motivo}
 t-75d21cec = Couldn't receive: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android is holding back sync to save battery: nothing has arrived in the background for a while.
+t-b8e1384b = Android is holding back sync to save battery: nothing has arrived in the background for a while.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: The PC is off or offline. Requests made now go into the queue and are sent when it's back.

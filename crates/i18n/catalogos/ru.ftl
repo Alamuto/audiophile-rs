@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · напрямую
 # tr:  · через ретранслятор
 t-de8228ef = {""} · через ретранслятор
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Режим энергосбережения сдерживает синхронизацию: Android не даёт приложению получать музыку в фоне.
+t-6be159a4 = Режим энергосбережения сдерживает синхронизацию: Android не даёт приложению получать музыку в фоне.
+
 # pt: Aceita MP3
 # tr: Принимать MP3
 t-f32984b6 = Принимать MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Вставить ссылку
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: С Audiophile на ПК вы заказываете альбомы отсюда (он ищет, скачивает и проверяет качество), получаете музыку на телефон автоматически и управляете тем, что играет на ПК. Без аккаунта и облака: только ваш ПК.
 t-3153308c = С Audiophile на ПК вы заказываете альбомы отсюда (он ищет, скачивает и проверяет качество), получаете музыку на телефон автоматически и управляете тем, что играет на ПК. Без аккаунта и облака: только ваш ПК.
+
+# pt: Deixar o app sincronizar
+# tr: Разрешить приложению синхронизацию
+t-7ec60520 = Разрешить приложению синхронизацию
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: При выключении песня попадает на ПК, и вы слушаете её отсюда, не занимая место.
@@ -2527,6 +2535,10 @@ t-0031a245 = На ПК: Устройства → Связать телефон. 
 # pt: Não deu para receber: {motivo}
 # tr: Не удалось получить: {motivo}
 t-75d21cec = Не удалось получить: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android сдерживает синхронизацию ради экономии батареи: уже давно ничего не приходит в фоне.
+t-b8e1384b = Android сдерживает синхронизацию ради экономии батареи: уже давно ничего не приходит в фоне.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: ПК выключен или не в сети. Запросы, сделанные сейчас, встают в очередь и отправятся, когда он вернётся.

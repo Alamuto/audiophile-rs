@@ -3,6 +3,7 @@ package app.audiophile
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
 import android.os.SystemClock
@@ -149,6 +150,32 @@ object Feedback {
             if (n.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) "" else " (sem internet confirmada)"
     }
 
+    /** A rede de agora não cobra por dado (o "só no Wi-Fi" da sincronia vale). */
+    private fun semCota(): Boolean {
+        val cm = ctx.getSystemService(ConnectivityManager::class.java) ?: return false
+        return cm.getNetworkCapabilities(cm.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED) == true
+    }
+
+    private fun carregando(): Boolean = ctx.getSystemService(BatteryManager::class.java)?.isCharging == true
+
+    /** A escolha em contagens: quantos artistas, discos e playlists, nunca quais. */
+    private fun resumoDaEscolha(e: Selecao?): String {
+        if (e == null) return "não lida"
+        if (e.tudo) return "tudo"
+        return listOfNotNull(
+            "mais ouvidas ${e.maisMusicas}".takeIf { e.maisMusicas > 0 },
+            "discos mais ouvidos ${e.maisTocadas}".takeIf { e.maisTocadas > 0 },
+            "Amei".takeIf { e.curtidas },
+            "pedidos".takeIf { e.pedidos },
+            "artistas ${e.artistas.size}".takeIf { e.artistas.isNotEmpty() },
+            "álbuns ${e.albuns.size}".takeIf { e.albuns.isNotEmpty() },
+            "playlists ${e.playlists.size}".takeIf { e.playlists.isNotEmpty() },
+            "músicas ${e.musicas.size}".takeIf { e.musicas.isNotEmpty() },
+            "playlists de músicas ${e.playlistsMusicas.size}".takeIf { e.playlistsMusicas.isNotEmpty() },
+            "limite ${e.limiteMb} MB".takeIf { e.limiteMb > 0 },
+        ).joinToString(", ").ifEmpty { "vazia" }
+    }
+
     /** O estado do app em contagens e chaves: nada que diga quem é a pessoa ou o que ela ouve. */
     private fun retrato(): List<CampoRelato> {
         val p = estado.prefs
@@ -156,6 +183,7 @@ object Feedback {
         val c = estado.colecao
         fun sim(v: Boolean) = if (v) "sim" else "não"
         val energia = ctx.getSystemService(PowerManager::class.java)
+        val s = estado.streaming
         return listOf(
             "app" to "celular",
             "tela" to (Ui.nav?.let { nomeDaTela(it.topo, it.aba) } ?: "?"),
@@ -176,6 +204,14 @@ object Feedback {
             "sincronia adiada pelo relay" to sim(pc.adiadaPeloRelay),
             "erro da sincronia" to pc.erroSync.orEmpty(),
             "última sincronia há (min)" to if (pc.quandoSync > 0) ((System.currentTimeMillis() - pc.quandoSync) / 60_000).toString() else "nenhuma nesta sessão",
+            "última sincronia completa há (min)" to if (p.ultimaSyncCompleta > 0) ((System.currentTimeMillis() - p.ultimaSyncCompleta) / 60_000).toString() else "nunca",
+            "motivo de não sincronizar" to runCatching { Sincronizacao.motivoParada(ctx, p, pc, semCota(), carregando()) }.getOrDefault("?"),
+            "escolha" to resumoDaEscolha(pc.escolha.atual),
+            "faixas do PC com arquivo no celular" to s.situacao.noCelular.toString(),
+            "dessas, baixadas pela sincronia" to (s.situacao.noCelular - s.situacao.proprias).toString(),
+            "dessas, de pastas próprias" to s.situacao.proprias.toString(),
+            "faixas no catálogo do PC" to s.situacao.faixas.toString(),
+            "faixas inteiras no cache" to s.guardadas.size.toString(),
             "rede" to runCatching { tipoDaRede() }.getOrDefault("?"),
             "economia de bateria" to sim(energia?.isPowerSaveMode == true),
             "livre da otimização de bateria" to sim(energia?.isIgnoringBatteryOptimizations(ctx.packageName) == true),

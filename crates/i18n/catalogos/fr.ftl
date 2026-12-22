@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · direct
 # tr:  · via le relais
 t-de8228ef = {""} · via le relais
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: L'économiseur de batterie bloque la synchronisation : Android empêche l'appli de recevoir de la musique en arrière-plan.
+t-6be159a4 = L'économiseur de batterie bloque la synchronisation : Android empêche l'appli de recevoir de la musique en arrière-plan.
+
 # pt: Aceita MP3
 # tr: Accepter le MP3
 t-f32984b6 = Accepter le MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Coller le lien
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Avec Audiophile sur le PC, vous demandez des albums d'ici (il cherche, télécharge et vérifie la qualité), recevez la musique sur votre téléphone automatiquement et contrôlez ce qui est lu là-bas. Sans compte, sans cloud : juste votre PC.
 t-3153308c = Avec Audiophile sur le PC, vous demandez des albums d'ici (il cherche, télécharge et vérifie la qualité), recevez la musique sur votre téléphone automatiquement et contrôlez ce qui est lu là-bas. Sans compte, sans cloud : juste votre PC.
+
+# pt: Deixar o app sincronizar
+# tr: Laisser l'appli synchroniser
+t-7ec60520 = Laisser l'appli synchroniser
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Éteint, le morceau arrive sur le PC et vous l'écoutez d'ici sans occuper d'espace.
@@ -2527,6 +2535,10 @@ t-0031a245 = Sur le PC : Appareils → Associer un téléphone. Ensuite :
 # pt: Não deu para receber: {motivo}
 # tr: Réception impossible : {motivo}
 t-75d21cec = Réception impossible : { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android bloque la synchronisation pour économiser la batterie : rien n'est arrivé en arrière-plan depuis un moment.
+t-b8e1384b = Android bloque la synchronisation pour économiser la batterie : rien n'est arrivé en arrière-plan depuis un moment.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: Le PC est éteint ou hors ligne. Les demandes faites maintenant sont mises en file et envoyées à son retour.

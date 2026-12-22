@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · diretto
 # tr:  · tramite relay
 t-de8228ef = {""} · tramite relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Il risparmio batteria sta bloccando la sincronizzazione: Android non lascia che l'app riceva musica in background.
+t-6be159a4 = Il risparmio batteria sta bloccando la sincronizzazione: Android non lascia che l'app riceva musica in background.
+
 # pt: Aceita MP3
 # tr: Accetta MP3
 t-f32984b6 = Accetta MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Incolla il link
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Con Audiophile sul PC puoi richiedere album da qui (lui cerca, scarica e controlla la qualità), ricevere la musica sul telefono da solo e controllare ciò che suona sul PC. Senza account, senza cloud: solo il tuo PC.
 t-3153308c = Con Audiophile sul PC puoi richiedere album da qui (lui cerca, scarica e controlla la qualità), ricevere la musica sul telefono da solo e controllare ciò che suona sul PC. Senza account, senza cloud: solo il tuo PC.
+
+# pt: Deixar o app sincronizar
+# tr: Lascia sincronizzare l'app
+t-7ec60520 = Lascia sincronizzare l'app
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Da spento, arriva al PC e la ascolti da qui senza occupare spazio.
@@ -2527,6 +2535,10 @@ t-0031a245 = Sul PC: Dispositivi → Associa un telefono. Poi:
 # pt: Não deu para receber: {motivo}
 # tr: Impossibile ricevere: {motivo}
 t-75d21cec = Impossibile ricevere: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android sta bloccando la sincronizzazione per risparmiare batteria: da un po' non arriva niente in background.
+t-b8e1384b = Android sta bloccando la sincronizzazione per risparmiare batteria: da un po' non arriva niente in background.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: Il PC è spento o offline. Le richieste fatte ora vanno in coda e partono quando torna.

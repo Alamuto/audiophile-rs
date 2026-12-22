@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · izravno
 # tr:  · preko releja
 t-de8228ef = {""} · preko releja
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Štednja baterije zadržava sinkronizaciju: Android ne dopušta aplikaciji primanje glazbe u pozadini.
+t-6be159a4 = Štednja baterije zadržava sinkronizaciju: Android ne dopušta aplikaciji primanje glazbe u pozadini.
+
 # pt: Aceita MP3
 # tr: Prihvati MP3
 t-f32984b6 = Prihvati MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Zalijepi poveznicu
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: S aplikacijom Audiophile na PC-ju odavde tražite albume (on traži, preuzima i provjerava kvalitetu), glazba sama stiže na telefon, a vi upravljate onim što tamo svira. Bez računa, bez oblaka: samo vaš PC.
 t-3153308c = S aplikacijom Audiophile na PC-ju odavde tražite albume (on traži, preuzima i provjerava kvalitetu), glazba sama stiže na telefon, a vi upravljate onim što tamo svira. Bez računa, bez oblaka: samo vaš PC.
+
+# pt: Deixar o app sincronizar
+# tr: Dopusti aplikaciji sinkronizaciju
+t-7ec60520 = Dopusti aplikaciji sinkronizaciju
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Kad je isključeno, dolazi na PC i slušaš odavde bez zauzimanja prostora.
@@ -2527,6 +2535,10 @@ t-0031a245 = Na PC-ju: Uređaji → Upari telefon. Zatim:
 # pt: Não deu para receber: {motivo}
 # tr: Primanje nije uspjelo: {motivo}
 t-75d21cec = Primanje nije uspjelo: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android zadržava sinkronizaciju radi štednje baterije: već neko vrijeme ništa ne stiže u pozadini.
+t-b8e1384b = Android zadržava sinkronizaciju radi štednje baterije: već neko vrijeme ništa ne stiže u pozadini.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC je isključen ili nema interneta. Zahtjevi koje sada napravite idu u red čekanja i šalju se kad se vrati.

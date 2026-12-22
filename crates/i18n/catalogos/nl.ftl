@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · direct
 # tr:  · via relay
 t-de8228ef = {""} · via relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Batterijbesparing houdt de synchronisatie tegen: Android laat de app op de achtergrond geen muziek ontvangen.
+t-6be159a4 = Batterijbesparing houdt de synchronisatie tegen: Android laat de app op de achtergrond geen muziek ontvangen.
+
 # pt: Aceita MP3
 # tr: MP3 accepteren
 t-f32984b6 = MP3 accepteren
@@ -2475,6 +2479,10 @@ t-28f62509 = Link plakken
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Met Audiophile op je pc vraag je albums van hieruit aan (de pc zoekt, downloadt en controleert de kwaliteit), krijg je de muziek vanzelf op je telefoon en bedien je wat daar speelt. Geen account, geen cloud: alleen je pc.
 t-3153308c = Met Audiophile op je pc vraag je albums van hieruit aan (de pc zoekt, downloadt en controleert de kwaliteit), krijg je de muziek vanzelf op je telefoon en bedien je wat daar speelt. Geen account, geen cloud: alleen je pc.
+
+# pt: Deixar o app sincronizar
+# tr: App laten synchroniseren
+t-7ec60520 = App laten synchroniseren
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Als hij uit staat, komt het op de pc terecht en beluister je het vanaf hier zonder ruimte in te nemen.
@@ -2527,6 +2535,10 @@ t-0031a245 = Op de pc: Apparaten → Een telefoon koppelen. Daarna:
 # pt: Não deu para receber: {motivo}
 # tr: Ontvangen lukte niet: {motivo}
 t-75d21cec = Ontvangen lukte niet: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android houdt de synchronisatie tegen om batterij te sparen: er komt al een tijd niets binnen op de achtergrond.
+t-b8e1384b = Android houdt de synchronisatie tegen om batterij te sparen: er komt al een tijd niets binnen op de achtergrond.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: De pc staat uit of is offline. Verzoeken die je nu doet komen in de wachtrij en worden verstuurd zodra hij weer online is.

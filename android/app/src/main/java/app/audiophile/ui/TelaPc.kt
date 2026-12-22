@@ -454,6 +454,32 @@ private fun Sincronia(nav: Navegacao) {
             Column(Modifier.padding(top = Tokens.x3)) {
                 LinhaChave(tr("Só no Wi-Fi"), p.sincronizarSoWifi) { p.sincronizarSoWifi = it; Sincronizacao.agendar(ctx, p, false) }
                 LinhaChave(tr("Só carregando"), p.sincronizarCarregando) { p.sincronizarCarregando = it; Sincronizacao.agendar(ctx, p, false) }
+                // o Android não avisa quando a economia de bateria liga ou o app é isento: olha de novo a cada 3 s
+                var segurando by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) {
+                    while (true) {
+                        segurando = Sincronizacao.bateriaSegurando(ctx, p, pc)
+                        delay(3000)
+                    }
+                }
+                AnimatedVisibility(segurando) {
+                    Column(Modifier.padding(top = Tokens.x2)) {
+                        Texto(
+                            if (Sincronizacao.economiaLigada(ctx)) tr("A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.")
+                            else tr("O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano."),
+                            Tokens.tipoCaption,
+                            Tokens.tomWarn,
+                            linhas = 3,
+                        )
+                        Texto(
+                            tr("Deixar o app sincronizar"),
+                            Tokens.tipoCallout,
+                            acento,
+                            peso = 600,
+                            modifier = Modifier.toque(0.96f, tr("Deixar o app sincronizar")) { Sincronizacao.isentarDaBateria(ctx) }.padding(vertical = Tokens.x2),
+                        )
+                    }
+                }
                 val s = pc.sync
                 if (pc.sincronizando || s != null) {
                     Spacer(Modifier.height(Tokens.x2))

@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · مستقیم
 # tr:  · از طریق رله
 t-de8228ef = {""} · از طریق رله
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: صرفه‌جویی باتری همگام‌سازی را متوقف کرده است: اندروید اجازه نمی‌دهد برنامه در پس‌زمینه موسیقی دریافت کند.
+t-6be159a4 = صرفه‌جویی باتری همگام‌سازی را متوقف کرده است: اندروید اجازه نمی‌دهد برنامه در پس‌زمینه موسیقی دریافت کند.
+
 # pt: Aceita MP3
 # tr: پذیرفتن MP3
 t-f32984b6 = پذیرفتن MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = چسباندن پیوند
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: با Audiophile روی کامپیوتر، از همین‌جا آلبوم درخواست می‌کنید (جستجو، دانلود و بررسی کیفیت با خود اوست)، موسیقی خودکار روی گوشی می‌رسد و آنچه آنجا پخش می‌شود را کنترل می‌کنید. بدون حساب، بدون ابر: فقط کامپیوتر خودتان.
 t-3153308c = با Audiophile روی کامپیوتر، از همین‌جا آلبوم درخواست می‌کنید (جستجو، دانلود و بررسی کیفیت با خود اوست)، موسیقی خودکار روی گوشی می‌رسد و آنچه آنجا پخش می‌شود را کنترل می‌کنید. بدون حساب، بدون ابر: فقط کامپیوتر خودتان.
+
+# pt: Deixar o app sincronizar
+# tr: اجازهٔ همگام‌سازی به برنامه
+t-7ec60520 = اجازهٔ همگام‌سازی به برنامه
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: وقتی خاموش است، به رایانه می‌رسد و تو بدون اشغال فضا از اینجا گوش می‌دهی.
@@ -2527,6 +2535,10 @@ t-0031a245 = روی کامپیوتر: دستگاه‌ها ← جفت کردن ی
 # pt: Não deu para receber: {motivo}
 # tr: دریافت نشد: {motivo}
 t-75d21cec = دریافت نشد: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: اندروید برای صرفه‌جویی باتری همگام‌سازی را متوقف کرده است: مدتی است چیزی در پس‌زمینه نرسیده.
+t-b8e1384b = اندروید برای صرفه‌جویی باتری همگام‌سازی را متوقف کرده است: مدتی است چیزی در پس‌زمینه نرسیده.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: کامپیوتر خاموش یا آفلاین است. درخواست‌های حالا در صف می‌روند و وقتی برگردد ارسال می‌شوند.

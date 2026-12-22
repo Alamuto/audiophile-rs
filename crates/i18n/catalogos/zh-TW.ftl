@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · 直接連線
 # tr:  · 透過中繼
 t-de8228ef = {""} · 透過中繼
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: 省電模式正在阻擋同步：Android 不允許應用程式在背景接收音樂。
+t-6be159a4 = 省電模式正在阻擋同步：Android 不允許應用程式在背景接收音樂。
+
 # pt: Aceita MP3
 # tr: 接受 MP3
 t-f32984b6 = 接受 MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = 貼上連結
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: 搭配電腦上的 Audiophile，你可以從這裡請求專輯（它會搜尋、下載並檢查品質），自動把音樂收到手機，還能控制電腦上正在播放的內容。不需帳號，沒有雲端：只有你的電腦。
 t-3153308c = 搭配電腦上的 Audiophile，你可以從這裡請求專輯（它會搜尋、下載並檢查品質），自動把音樂收到手機，還能控制電腦上正在播放的內容。不需帳號，沒有雲端：只有你的電腦。
+
+# pt: Deixar o app sincronizar
+# tr: 允許應用程式同步
+t-7ec60520 = 允許應用程式同步
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: 關機時，歌曲會到達電腦，你可以在這裡聽，不佔空間。
@@ -2527,6 +2535,10 @@ t-0031a245 = 在電腦上：裝置 → 配對手機。然後：
 # pt: Não deu para receber: {motivo}
 # tr: 無法接收：{motivo}
 t-75d21cec = 無法接收：{ $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android 為了省電正在阻擋同步：背景已有一段時間沒有收到任何內容。
+t-b8e1384b = Android 為了省電正在阻擋同步：背景已有一段時間沒有收到任何內容。
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: 電腦已關機或沒有網路。現在發出的請求會進入佇列，並在電腦恢復後送出。

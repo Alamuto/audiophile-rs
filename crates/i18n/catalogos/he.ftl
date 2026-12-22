@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · ישיר
 # tr:  · דרך ממסר
 t-de8228ef = {""} · דרך ממסר
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: חיסכון בסוללה מעכב את הסנכרון: אנדרואיד לא נותן לאפליקציה לקבל מוזיקה ברקע.
+t-6be159a4 = חיסכון בסוללה מעכב את הסנכרון: אנדרואיד לא נותן לאפליקציה לקבל מוזיקה ברקע.
+
 # pt: Aceita MP3
 # tr: קבלת MP3
 t-f32984b6 = קבלת MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = הדבקת הקישור
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: עם Audiophile במחשב אפשר לבקש מכאן אלבומים (הוא מחפש, מוריד ובודק את האיכות), לקבל את המוזיקה בטלפון אוטומטית ולשלוט במה שמתנגן שם. בלי חשבון, בלי ענן: רק המחשב שלך.
 t-3153308c = עם Audiophile במחשב אפשר לבקש מכאן אלבומים (הוא מחפש, מוריד ובודק את האיכות), לקבל את המוזיקה בטלפון אוטומטית ולשלוט במה שמתנגן שם. בלי חשבון, בלי ענן: רק המחשב שלך.
+
+# pt: Deixar o app sincronizar
+# tr: לאפשר לאפליקציה לסנכרן
+t-7ec60520 = לאפשר לאפליקציה לסנכרן
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: כשהוא כבוי, זה מגיע למחשב ואתה מאזין מכאן בלי לתפוס מקום.
@@ -2527,6 +2535,10 @@ t-0031a245 = במחשב: מכשירים ← צימוד טלפון. אחר כך:
 # pt: Não deu para receber: {motivo}
 # tr: לא ניתן לקבל: {motivo}
 t-75d21cec = לא ניתן לקבל: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: אנדרואיד מעכב את הסנכרון כדי לחסוך בסוללה: כבר זמן מה שלא הגיע כלום ברקע.
+t-b8e1384b = אנדרואיד מעכב את הסנכרון כדי לחסוך בסוללה: כבר זמן מה שלא הגיע כלום ברקע.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: המחשב כבוי או לא מקוון. בקשות שנשלחות עכשיו נכנסות לתור ויישלחו כשהוא יחזור.

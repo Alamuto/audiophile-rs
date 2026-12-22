@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · 直接
 # tr:  · リレー経由
 t-de8228ef = {""} · リレー経由
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: バッテリーセーバーが同期を止めています：Android がバックグラウンドでの音楽の受信を許可していません。
+t-6be159a4 = バッテリーセーバーが同期を止めています：Android がバックグラウンドでの音楽の受信を許可していません。
+
 # pt: Aceita MP3
 # tr: MP3を許可
 t-f32984b6 = MP3を許可
@@ -2475,6 +2479,10 @@ t-28f62509 = リンクを貼り付け
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: PCのAudiophileと連携すると、ここからアルバムをリクエストでき(検索、ダウンロード、品質チェックはPCが行います)、音楽が自動でスマホに届き、PCの再生も操作できます。アカウントもクラウドも不要で、あなたのPCだけを使います。
 t-3153308c = PCのAudiophileと連携すると、ここからアルバムをリクエストでき(検索、ダウンロード、品質チェックはPCが行います)、音楽が自動でスマホに届き、PCの再生も操作できます。アカウントもクラウドも不要で、あなたのPCだけを使います。
+
+# pt: Deixar o app sincronizar
+# tr: アプリの同期を許可
+t-7ec60520 = アプリの同期を許可
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: オフのときは、PCに届き、ここから容量を使わずに聴けます。
@@ -2527,6 +2535,10 @@ t-0031a245 = PCで: デバイス → スマホをペアリング。そのあと:
 # pt: Não deu para receber: {motivo}
 # tr: 受信できませんでした: {motivo}
 t-75d21cec = 受信できませんでした: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android がバッテリー節約のために同期を止めています：しばらくバックグラウンドで何も届いていません。
+t-b8e1384b = Android がバッテリー節約のために同期を止めています：しばらくバックグラウンドで何も届いていません。
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PCがオフ、またはオフラインです。今行ったリクエストはキューに入り、PCが戻ったら送信されます。

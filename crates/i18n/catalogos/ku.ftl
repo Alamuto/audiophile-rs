@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · rasterast
 # tr:  · bi riya relay
 t-de8228ef = {""} · bi riya relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Parastina bateriyê hevdemkirinê digire: Android nahêle ku sepan di paşxanê de muzîkê bistîne.
+t-6be159a4 = Parastina bateriyê hevdemkirinê digire: Android nahêle ku sepan di paşxanê de muzîkê bistîne.
+
 # pt: Aceita MP3
 # tr: MP3 qebûl bike
 t-f32984b6 = MP3 qebûl bike
@@ -2475,6 +2479,10 @@ t-28f62509 = Girêdanê pê ve bike
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Bi Audiophile ya PC re, tu ji vir albûman dixwazî (ew digere, dadixe û kalîteyê kontrol dike), muzîkê bi serê xwe li telefonê distînî û tiştê li wir lê tê dan kontrol dikî. Bê hesab, bê ewr: tenê PC-ya te.
 t-3153308c = Bi Audiophile ya PC re, tu ji vir albûman dixwazî (ew digere, dadixe û kalîteyê kontrol dike), muzîkê bi serê xwe li telefonê distînî û tiştê li wir lê tê dan kontrol dikî. Bê hesab, bê ewr: tenê PC-ya te.
+
+# pt: Deixar o app sincronizar
+# tr: Bihêle sepan hevdem bike
+t-7ec60520 = Bihêle sepan hevdem bike
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Dema ku vemirî be, digihîje komputerê û tu ji vir guhdarî dikî bêyî ku cih bigire.
@@ -2527,6 +2535,10 @@ t-0031a245 = Li ser PC: Cîhaz → Telefonekê bigirêde. Paşê:
 # pt: Não deu para receber: {motivo}
 # tr: Nehat wergirtin: {motivo}
 t-75d21cec = Nehat wergirtin: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android ji bo parastina bateriyê hevdemkirinê digire: demek e tiştek di paşxanê de nehatiye.
+t-b8e1384b = Android ji bo parastina bateriyê hevdemkirinê digire: demek e tiştek di paşxanê de nehatiye.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC girtî ye an bê înternet e. Daxwazên niha tên kirin dikevin rêzê û dema ew vegere tên şandin.

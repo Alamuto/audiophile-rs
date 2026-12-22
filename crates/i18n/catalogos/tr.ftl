@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · doğrudan
 # tr:  · röle üzerinden
 t-de8228ef = {""} · röle üzerinden
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Pil tasarrufu senkronizasyonu durduruyor: Android, uygulamanın arka planda müzik almasına izin vermiyor.
+t-6be159a4 = Pil tasarrufu senkronizasyonu durduruyor: Android, uygulamanın arka planda müzik almasına izin vermiyor.
+
 # pt: Aceita MP3
 # tr: MP3'ü kabul et
 t-f32984b6 = MP3'ü kabul et
@@ -2475,6 +2479,10 @@ t-28f62509 = Bağlantıyı yapıştır
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: PC'nizdeki Audiophile ile buradan albüm istersiniz (arar, indirir ve kaliteyi kontrol eder), müzik telefonunuza kendiliğinden gelir ve orada çalanı yönetirsiniz. Hesap yok, bulut yok: yalnızca PC'niz.
 t-3153308c = PC'nizdeki Audiophile ile buradan albüm istersiniz (arar, indirir ve kaliteyi kontrol eder), müzik telefonunuza kendiliğinden gelir ve orada çalanı yönetirsiniz. Hesap yok, bulut yok: yalnızca PC'niz.
+
+# pt: Deixar o app sincronizar
+# tr: Uygulamanın senkronize etmesine izin ver
+t-7ec60520 = Uygulamanın senkronize etmesine izin ver
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Kapalıyken bilgisayara ulaşır, sen de buradan yer kaplamadan dinlersin.
@@ -2527,6 +2535,10 @@ t-0031a245 = PC'de: Cihazlar → Telefon eşleştir. Sonra:
 # pt: Não deu para receber: {motivo}
 # tr: Alınamadı: {motivo}
 t-75d21cec = Alınamadı: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android pil tasarrufu için senkronizasyonu durduruyor: bir süredir arka planda hiçbir şey gelmedi.
+t-b8e1384b = Android pil tasarrufu için senkronizasyonu durduruyor: bir süredir arka planda hiçbir şey gelmedi.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC kapalı veya çevrimdışı. Şimdi yapılan istekler sıraya girer ve PC dönünce gönderilir.

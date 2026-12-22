@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · bezpośrednio
 # tr:  · przez przekaźnik
 t-de8228ef = {""} · przez przekaźnik
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Oszczędzanie baterii wstrzymuje synchronizację: Android nie pozwala aplikacji odbierać muzyki w tle.
+t-6be159a4 = Oszczędzanie baterii wstrzymuje synchronizację: Android nie pozwala aplikacji odbierać muzyki w tle.
+
 # pt: Aceita MP3
 # tr: Akceptuj MP3
 t-f32984b6 = Akceptuj MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Wklej link
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Dzięki Audiophile na PC prosisz stąd o albumy (PC szuka, pobiera i sprawdza jakość), dostajesz muzykę na telefon automatycznie i sterujesz tym, co tam gra. Bez konta, bez chmury: tylko Twój PC.
 t-3153308c = Dzięki Audiophile na PC prosisz stąd o albumy (PC szuka, pobiera i sprawdza jakość), dostajesz muzykę na telefon automatycznie i sterujesz tym, co tam gra. Bez konta, bez chmury: tylko Twój PC.
+
+# pt: Deixar o app sincronizar
+# tr: Pozwól aplikacji synchronizować
+t-7ec60520 = Pozwól aplikacji synchronizować
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Wyłączone: trafia na PC, a Ty słuchasz stąd bez zajmowania miejsca.
@@ -2527,6 +2535,10 @@ t-0031a245 = Na PC: Urządzenia → Sparuj telefon. Potem:
 # pt: Não deu para receber: {motivo}
 # tr: Nie udało się odebrać: {motivo}
 t-75d21cec = Nie udało się odebrać: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android wstrzymuje synchronizację, by oszczędzać baterię: od dłuższego czasu nic nie dotarło w tle.
+t-b8e1384b = Android wstrzymuje synchronizację, by oszczędzać baterię: od dłuższego czasu nic nie dotarło w tle.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC jest wyłączony lub offline. Prośby wysłane teraz trafiają do kolejki i zostaną wysłane, gdy wróci.

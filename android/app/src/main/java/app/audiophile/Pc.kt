@@ -821,6 +821,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             ultimoSync = f
             erroSync = null
             quandoSync = System.currentTimeMillis()
+            e.prefs.ultimaSyncCompleta = quandoSync
         }
         // rodada inteira e com música: o passo do tutorial. As contas da rodada incluem os arquivos internos
         // (`.audiofilo`), capas e letras, então quem responde é a pasta

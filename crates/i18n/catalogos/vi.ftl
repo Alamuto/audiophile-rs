@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · trực tiếp
 # tr:  · qua relay
 t-de8228ef = {""} · qua relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Chế độ tiết kiệm pin đang giữ đồng bộ: Android không cho ứng dụng nhận nhạc khi chạy nền.
+t-6be159a4 = Chế độ tiết kiệm pin đang giữ đồng bộ: Android không cho ứng dụng nhận nhạc khi chạy nền.
+
 # pt: Aceita MP3
 # tr: Chấp nhận MP3
 t-f32984b6 = Chấp nhận MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Dán liên kết
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Với Audiophile trên PC, bạn có thể yêu cầu album từ đây (PC tìm, tải về và kiểm tra chất lượng), nhận nhạc về điện thoại tự động và điều khiển nhạc đang phát trên đó. Không cần tài khoản, không có đám mây: chỉ có PC của bạn.
 t-3153308c = Với Audiophile trên PC, bạn có thể yêu cầu album từ đây (PC tìm, tải về và kiểm tra chất lượng), nhận nhạc về điện thoại tự động và điều khiển nhạc đang phát trên đó. Không cần tài khoản, không có đám mây: chỉ có PC của bạn.
+
+# pt: Deixar o app sincronizar
+# tr: Cho phép ứng dụng đồng bộ
+t-7ec60520 = Cho phép ứng dụng đồng bộ
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Khi tắt, bài sẽ về PC và bạn nghe từ đây mà không chiếm dung lượng.
@@ -2527,6 +2535,10 @@ t-0031a245 = Trên PC: Thiết bị → Ghép nối điện thoại. Sau đó:
 # pt: Não deu para receber: {motivo}
 # tr: Không nhận được: {motivo}
 t-75d21cec = Không nhận được: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android đang giữ đồng bộ để tiết kiệm pin: đã lâu không có gì được nhận khi chạy nền.
+t-b8e1384b = Android đang giữ đồng bộ để tiết kiệm pin: đã lâu không có gì được nhận khi chạy nền.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC đang tắt hoặc không có internet. Các yêu cầu gửi bây giờ sẽ vào hàng đợi và được gửi khi PC trở lại.

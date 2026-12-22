@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · مباشر
 # tr:  · عبر relay
 t-de8228ef = {""} · عبر relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: توفير البطارية يعطّل المزامنة: لا يسمح أندرويد للتطبيق باستقبال الموسيقى في الخلفية.
+t-6be159a4 = توفير البطارية يعطّل المزامنة: لا يسمح أندرويد للتطبيق باستقبال الموسيقى في الخلفية.
+
 # pt: Aceita MP3
 # tr: قبول MP3
 t-f32984b6 = قبول MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = لصق الرابط
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: مع Audiophile على الكمبيوتر، يمكنك طلب الألبومات من هنا (يبحث ويحمّل ويتحقق من الجودة)، وتصلك الموسيقى على هاتفك تلقائيًا، وتتحكم في ما يُشغَّل هناك. بلا حساب وبلا سحابة: كمبيوترك فقط.
 t-3153308c = مع Audiophile على الكمبيوتر، يمكنك طلب الألبومات من هنا (يبحث ويحمّل ويتحقق من الجودة)، وتصلك الموسيقى على هاتفك تلقائيًا، وتتحكم في ما يُشغَّل هناك. بلا حساب وبلا سحابة: كمبيوترك فقط.
+
+# pt: Deixar o app sincronizar
+# tr: السماح للتطبيق بالمزامنة
+t-7ec60520 = السماح للتطبيق بالمزامنة
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: عند إيقافه يصل إلى الكمبيوتر، وتستمع إليه من هنا دون أن يشغل مساحة.
@@ -2527,6 +2535,10 @@ t-0031a245 = على الكمبيوتر: الأجهزة ← إقران هاتف. 
 # pt: Não deu para receber: {motivo}
 # tr: تعذّر الاستلام: {motivo}
 t-75d21cec = تعذّر الاستلام: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: يعطّل أندرويد المزامنة لتوفير البطارية: لم يصل شيء في الخلفية منذ مدة.
+t-b8e1384b = يعطّل أندرويد المزامنة لتوفير البطارية: لم يصل شيء في الخلفية منذ مدة.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: الكمبيوتر مطفأ أو غير متصل بالإنترنت. الطلبات التي تُرسل الآن تدخل قائمة الانتظار وتُرسل عند عودته.

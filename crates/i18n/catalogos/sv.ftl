@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · direkt
 # tr:  · via relay
 t-de8228ef = {""} · via relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Batterisparläget håller tillbaka synkroniseringen: Android låter inte appen ta emot musik i bakgrunden.
+t-6be159a4 = Batterisparläget håller tillbaka synkroniseringen: Android låter inte appen ta emot musik i bakgrunden.
+
 # pt: Aceita MP3
 # tr: Godta MP3
 t-f32984b6 = Godta MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Klistra in länken
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Med Audiophile på din PC kan du be om album härifrån (den söker, hämtar och kontrollerar kvaliteten), få musiken på mobilen automatiskt och styra vad som spelas där. Inget konto, inget moln: bara din PC.
 t-3153308c = Med Audiophile på din PC kan du be om album härifrån (den söker, hämtar och kontrollerar kvaliteten), få musiken på mobilen automatiskt och styra vad som spelas där. Inget konto, inget moln: bara din PC.
+
+# pt: Deixar o app sincronizar
+# tr: Låt appen synkronisera
+t-7ec60520 = Låt appen synkronisera
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: När den är avstängd kommer den till datorn, och du lyssnar från här utan att ta plats.
@@ -2527,6 +2535,10 @@ t-0031a245 = På PC:n: Enheter → Para ihop en mobil. Sedan:
 # pt: Não deu para receber: {motivo}
 # tr: Kunde inte ta emot: {motivo}
 t-75d21cec = Kunde inte ta emot: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android håller tillbaka synkroniseringen för att spara batteri: inget har kommit i bakgrunden på ett tag.
+t-b8e1384b = Android håller tillbaka synkroniseringen för att spara batteri: inget har kommit i bakgrunden på ett tag.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC:n är avstängd eller offline. Begäranden som görs nu hamnar i kön och skickas när den är tillbaka.

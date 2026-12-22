@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · direkt
 # tr:  · über Relay
 t-de8228ef = {""} · über Relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Der Energiesparmodus hält die Synchronisierung auf: Android lässt die App im Hintergrund keine Musik empfangen.
+t-6be159a4 = Der Energiesparmodus hält die Synchronisierung auf: Android lässt die App im Hintergrund keine Musik empfangen.
+
 # pt: Aceita MP3
 # tr: MP3 akzeptieren
 t-f32984b6 = MP3 akzeptieren
@@ -2475,6 +2479,10 @@ t-28f62509 = Link einfügen
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Mit Audiophile auf deinem PC fragst du Alben von hier aus an (er sucht, lädt herunter und prüft die Qualität), erhältst die Musik automatisch auf dem Smartphone und steuerst, was dort läuft. Ohne Konto, ohne Cloud: nur dein PC.
 t-3153308c = Mit Audiophile auf deinem PC fragst du Alben von hier aus an (er sucht, lädt herunter und prüft die Qualität), erhältst die Musik automatisch auf dem Smartphone und steuerst, was dort läuft. Ohne Konto, ohne Cloud: nur dein PC.
+
+# pt: Deixar o app sincronizar
+# tr: App synchronisieren lassen
+t-7ec60520 = App synchronisieren lassen
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Ausgeschaltet kommt sie auf dem PC an, und du hörst sie von hier ohne Speicherplatz zu belegen.
@@ -2527,6 +2535,10 @@ t-0031a245 = Auf dem PC: Geräte → Smartphone koppeln. Danach:
 # pt: Não deu para receber: {motivo}
 # tr: Empfang nicht möglich: {motivo}
 t-75d21cec = Empfang nicht möglich: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android hält die Synchronisierung auf, um Akku zu sparen: Seit einer Weile kommt im Hintergrund nichts an.
+t-b8e1384b = Android hält die Synchronisierung auf, um Akku zu sparen: Seit einer Weile kommt im Hintergrund nichts an.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: Der PC ist aus oder offline. Jetzt gestellte Anfragen kommen in die Warteschlange und werden gesendet, sobald er wieder da ist.

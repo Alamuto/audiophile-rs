@@ -166,6 +166,8 @@ class Preferencias(ctx: Context) {
     var sincronizarSoWifi by bool("sync_so_wifi", true)
     var sincronizarCarregando by bool("sync_carregando", false)
     var enviarEstatisticas by bool("enviar_estatisticas", true)
+    /** Quando a última rodada inteira terminou (fica entre aberturas: o relato e o aviso da bateria leem). */
+    var ultimaSyncCompleta by longo("ultima_sync_completa", 0L)
     var enviarPlaylists by bool("enviar_playlists", true)
 
     /** 1.0.1: discos pedidos inteiros ao PC (chave_album): vêm mesmo que o aparelho já tenha parte deles. */

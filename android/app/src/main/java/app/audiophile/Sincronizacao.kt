@@ -5,7 +5,10 @@ import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
 import android.text.format.Formatter
 import androidx.core.app.NotificationCompat
 import androidx.work.Constraints
@@ -74,6 +77,49 @@ object Sincronizacao {
         wm.cancelUniqueWork(AGORA)
         wm.cancelUniqueWork(PELO_USUARIO)
     }
+
+    private fun energia(ctx: Context) = ctx.getSystemService(PowerManager::class.java)
+
+    /** O app está fora da otimização de bateria (o Android deixa a sincronia rodar em segundo plano). */
+    fun livreDaBateria(ctx: Context): Boolean = energia(ctx)?.isIgnoringBatteryOptimizations(ctx.packageName) == true
+
+    fun economiaLigada(ctx: Context): Boolean = energia(ctx)?.isPowerSaveMode == true
+
+    /**
+     * A bateria está segurando a sincronia: ela está ligada, o app não está isento e nenhuma rodada inteira
+     * terminou nas últimas 6 h (o ritmo da periódica) com a economia ligada, ou em 24 h sem ela.
+     */
+    fun bateriaSegurando(ctx: Context, p: Preferencias, pc: Pc, agora: Long = System.currentTimeMillis()): Boolean {
+        if (!p.sincronizar || !pc.pareado || pc.sincronizando || livreDaBateria(ctx)) return false
+        val ultima = p.ultimaSyncCompleta
+        val ha = agora - ultima
+        return if (economiaLigada(ctx)) ultima == 0L || ha > TimeUnit.HOURS.toMillis(6) else ultima > 0L && ha > TimeUnit.HOURS.toMillis(24)
+    }
+
+    /** Abre o pedido do Android para isentar o app (um toque); se o aparelho não tiver, a lista de isenções. */
+    fun isentarDaBateria(ctx: Context) {
+        val pedido = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + ctx.packageName))
+        val lista = Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+        for (i in listOf(pedido, lista)) {
+            if (runCatching { ctx.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess) return
+        }
+    }
+
+    /** Por que a sincronia não está rodando agora, em chaves para o relato (nada de nomes). */
+    fun motivoParada(ctx: Context, p: Preferencias, pc: Pc, wifi: Boolean, carregando: Boolean): String =
+        when {
+            !pc.pareado -> "sem PC pareado"
+            !p.sincronizar -> "sincronia desligada"
+            pc.sincronizando -> "rodando agora"
+            pc.adiadaPeloRelay -> "esperando o caminho direto (só relay)"
+            p.sincronizarSoWifi && !wifi -> "esperando Wi-Fi"
+            p.sincronizarCarregando && !carregando -> "esperando carregar"
+            pc.escolha.atual?.vazia == true -> "nada escolhido"
+            pc.ligacao != Ligacao.Ok -> "PC fora de alcance (${pc.ligacao.name})"
+            pc.erroSync != null -> "a última rodada falhou"
+            bateriaSegurando(ctx, p, pc) -> "a bateria está segurando"
+            else -> "nenhum visível"
+        }
 
     /** "12 de 340 arquivos · álbum 3 de 20" */
     fun linhaArquivos(s: AndamentoSync): String {

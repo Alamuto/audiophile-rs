@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · 직접
 # tr:  · 릴레이 경유
 t-de8228ef = {""} · 릴레이 경유
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: 배터리 절약 모드가 동기화를 막고 있습니다: Android가 앱이 백그라운드에서 음악을 받지 못하게 합니다.
+t-6be159a4 = 배터리 절약 모드가 동기화를 막고 있습니다: Android가 앱이 백그라운드에서 음악을 받지 못하게 합니다.
+
 # pt: Aceita MP3
 # tr: MP3 허용
 t-f32984b6 = MP3 허용
@@ -2475,6 +2479,10 @@ t-28f62509 = 링크 붙여넣기
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: PC의 Audiophile과 연결하면 여기서 앨범을 요청하고 (PC가 검색하고, 다운로드하고, 음질을 확인해요), 음악을 휴대폰으로 자동으로 받고, PC에서 재생 중인 곡을 제어할 수 있어요. 계정도, 클라우드도 필요 없어요. 내 PC만 있으면 돼요.
 t-3153308c = PC의 Audiophile과 연결하면 여기서 앨범을 요청하고 (PC가 검색하고, 다운로드하고, 음질을 확인해요), 음악을 휴대폰으로 자동으로 받고, PC에서 재생 중인 곡을 제어할 수 있어요. 계정도, 클라우드도 필요 없어요. 내 PC만 있으면 돼요.
+
+# pt: Deixar o app sincronizar
+# tr: 앱 동기화 허용
+t-7ec60520 = 앱 동기화 허용
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: 꺼져 있으면 PC에 도착한 뒤, 공간을 쓰지 않고 여기서 들을 수 있습니다.
@@ -2527,6 +2535,10 @@ t-0031a245 = PC에서: 기기 → 휴대폰 페어링. 그다음:
 # pt: Não deu para receber: {motivo}
 # tr: 받지 못했습니다: {motivo}
 t-75d21cec = 받지 못했습니다: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android가 배터리를 아끼려고 동기화를 막고 있습니다: 한동안 백그라운드에서 아무것도 오지 않았습니다.
+t-b8e1384b = Android가 배터리를 아끼려고 동기화를 막고 있습니다: 한동안 백그라운드에서 아무것도 오지 않았습니다.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC가 꺼져 있거나 오프라인이에요. 지금 한 요청은 대기열에 들어가고 PC가 다시 켜지면 전송돼요.

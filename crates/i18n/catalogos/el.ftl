@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · απευθείας
 # tr:  · μέσω relay
 t-de8228ef = {""} · μέσω relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Η εξοικονόμηση μπαταρίας καθυστερεί τον συγχρονισμό: το Android δεν αφήνει την εφαρμογή να λαμβάνει μουσική στο παρασκήνιο.
+t-6be159a4 = Η εξοικονόμηση μπαταρίας καθυστερεί τον συγχρονισμό: το Android δεν αφήνει την εφαρμογή να λαμβάνει μουσική στο παρασκήνιο.
+
 # pt: Aceita MP3
 # tr: Αποδοχή MP3
 t-f32984b6 = Αποδοχή MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Επικόλληση συνδέσμου
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: Με το Audiophile στο PC, ζητάτε άλμπουμ από εδώ (το PC ψάχνει, κατεβάζει και ελέγχει την ποιότητα), παίρνετε τη μουσική στο κινητό αυτόματα και ελέγχετε τι παίζει εκεί. Χωρίς λογαριασμό, χωρίς cloud: μόνο το PC σας.
 t-3153308c = Με το Audiophile στο PC, ζητάτε άλμπουμ από εδώ (το PC ψάχνει, κατεβάζει και ελέγχει την ποιότητα), παίρνετε τη μουσική στο κινητό αυτόματα και ελέγχετε τι παίζει εκεί. Χωρίς λογαριασμό, χωρίς cloud: μόνο το PC σας.
+
+# pt: Deixar o app sincronizar
+# tr: Να επιτρέπεται ο συγχρονισμός
+t-7ec60520 = Να επιτρέπεται ο συγχρονισμός
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Όταν είναι κλειστός, φτάνει στον υπολογιστή και το ακούς από εδώ χωρίς να πιάνει χώρο.
@@ -2527,6 +2535,10 @@ t-0031a245 = Στο PC: Συσκευές → Σύζευξη κινητού. Με
 # pt: Não deu para receber: {motivo}
 # tr: Δεν ήταν δυνατή η λήψη: {motivo}
 t-75d21cec = Δεν ήταν δυνατή η λήψη: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Το Android καθυστερεί τον συγχρονισμό για εξοικονόμηση μπαταρίας: εδώ και ώρα δεν φτάνει τίποτα στο παρασκήνιο.
+t-b8e1384b = Το Android καθυστερεί τον συγχρονισμό για εξοικονόμηση μπαταρίας: εδώ και ώρα δεν φτάνει τίποτα στο παρασκήνιο.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: Το PC είναι απενεργοποιημένο ή εκτός σύνδεσης. Τα αιτήματα που κάνετε τώρα μπαίνουν στην ουρά και στέλνονται όταν επανέλθει.

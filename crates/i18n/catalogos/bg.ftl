@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · директно
 # tr:  · през релей
 t-de8228ef = {""} · през релей
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Режимът за пестене на батерия задържа синхронизирането: Android не позволява на приложението да получава музика във фонов режим.
+t-6be159a4 = Режимът за пестене на батерия задържа синхронизирането: Android не позволява на приложението да получава музика във фонов режим.
+
 # pt: Aceita MP3
 # tr: Приемай MP3
 t-f32984b6 = Приемай MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Постави линка
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: С Audiophile на PC поръчвате албуми оттук (той търси, изтегля и проверява качеството), получавате музиката на телефона автоматично и управлявате какво свири там. Без акаунт, без облак: само вашият PC.
 t-3153308c = С Audiophile на PC поръчвате албуми оттук (той търси, изтегля и проверява качеството), получавате музиката на телефона автоматично и управлявате какво свири там. Без акаунт, без облак: само вашият PC.
+
+# pt: Deixar o app sincronizar
+# tr: Нека приложението синхронизира
+t-7ec60520 = Нека приложението синхронизира
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Когато е изключено, стига до компютъра и слушаш оттук без да заема място.
@@ -2527,6 +2535,10 @@ t-0031a245 = На PC: Устройства → Сдвояване на теле�
 # pt: Não deu para receber: {motivo}
 # tr: Не можа да се получи: {motivo}
 t-75d21cec = Не можа да се получи: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android задържа синхронизирането, за да пести батерия: от известно време нищо не пристига във фонов режим.
+t-b8e1384b = Android задържа синхронизирането, за да пести батерия: от известно време нищо не пристига във фонов режим.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC е изключен или без интернет. Заявките, направени сега, влизат в опашката и се изпращат, когато се върне.

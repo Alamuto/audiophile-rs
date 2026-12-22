@@ -2444,6 +2444,10 @@ t-d38f89fb = {""} · přímo
 # tr:  · přes relay
 t-de8228ef = {""} · přes relay
 
+# pt: A economia de bateria está segurando a sincronia: o Android não deixa o app receber música em segundo plano.
+# tr: Spořič baterie brzdí synchronizaci: Android nedovolí aplikaci přijímat hudbu na pozadí.
+t-6be159a4 = Spořič baterie brzdí synchronizaci: Android nedovolí aplikaci přijímat hudbu na pozadí.
+
 # pt: Aceita MP3
 # tr: Přijímat MP3
 t-f32984b6 = Přijímat MP3
@@ -2475,6 +2479,10 @@ t-28f62509 = Vložit odkaz
 # pt: Com o Audiophile do PC, você pede álbuns daqui (ele procura, baixa e confere a qualidade), recebe a música no celular sozinho e controla o que toca lá. Sem conta, sem nuvem: só o seu PC.
 # tr: S Audiophile v PC odsud žádáte alba (vyhledá je, stáhne a zkontroluje kvalitu), hudba se sama objeví v telefonu a ovládáte, co tam hraje. Bez účtu, bez cloudu: jen váš PC.
 t-3153308c = S Audiophile v PC odsud žádáte alba (vyhledá je, stáhne a zkontroluje kvalitu), hudba se sama objeví v telefonu a ovládáte, co tam hraje. Bez účtu, bez cloudu: jen váš PC.
+
+# pt: Deixar o app sincronizar
+# tr: Nechat aplikaci synchronizovat
+t-7ec60520 = Nechat aplikaci synchronizovat
 
 # pt: Desligado, chega ao PC e você ouve daqui sem ocupar espaço.
 # tr: Vypnuto: přijde do PC a ty posloucháš odtud bez zabírání místa.
@@ -2527,6 +2535,10 @@ t-0031a245 = V PC: Zařízení → Spárovat telefon. Potom:
 # pt: Não deu para receber: {motivo}
 # tr: Nepodařilo se přijmout: {motivo}
 t-75d21cec = Nepodařilo se přijmout: { $motivo }
+
+# pt: O Android está segurando a sincronia para poupar bateria: faz tempo que nada chega em segundo plano.
+# tr: Android brzdí synchronizaci kvůli úspoře baterie: už nějakou dobu na pozadí nic nepřišlo.
+t-b8e1384b = Android brzdí synchronizaci kvůli úspoře baterie: už nějakou dobu na pozadí nic nepřišlo.
 
 # pt: O PC está desligado ou sem internet. Pedidos feitos agora entram na fila e vão quando ele voltar.
 # tr: PC je vypnuté nebo offline. Požadavky odeslané teď se zařadí do fronty a odešlou se, až bude PC zpět.
