@@ -312,6 +312,15 @@ impl Casca {
                 "globe",
                 tr!("Nenhum. O app não traz nem procura um: escolha o .zip ou o browser.json dele").to_owned(),
             ),
+            Situacao::Pronto(n) if n.ficha.gerada => (
+                "globe",
+                format!(
+                    "{} · {} · {}",
+                    n.ficha.nome,
+                    n.ficha.versao,
+                    tr!("ficha gerada pelo app")
+                ),
+            ),
             Situacao::Pronto(n) => ("globe", format!("{} · {}", n.ficha.nome, n.ficha.versao)),
             Situacao::Ausente(nome) => (
                 "circle-alert",
@@ -346,10 +355,31 @@ impl Casca {
                     a(AcaoPlugins::NavegadorRemover),
                 )
             });
+            let gerada = match &q.navegador {
+                Situacao::Pronto(n) if n.ficha.gerada => n.ficha.programa().map(str::to_owned),
+                _ => None,
+            };
+            let (programa, ficha) = match gerada {
+                Some(p) => (
+                    Some(self.seletor("navegador_programa", p, a(AcaoPlugins::NavegadorProgramas), v, cx)),
+                    Some(self.mini_botao(
+                        ("navegador_ficha", 0),
+                        "pencil",
+                        tr!("Editar a ficha"),
+                        false,
+                        v,
+                        cx,
+                        a(AcaoPlugins::NavegadorFicha),
+                    )),
+                ),
+                None => (None, None),
+            };
             div()
                 .flex()
                 .items_center()
                 .gap(px(8.0))
+                .children(programa)
+                .children(ficha)
                 .children(tirar)
                 .child(escolher)
                 .into_any_element()

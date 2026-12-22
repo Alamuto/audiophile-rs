@@ -15,7 +15,10 @@ use serde::{Deserialize, Serialize};
 use super::ficha::{caminho_seguro, id_valido, plataforma};
 use super::rodar::ErroRodar;
 use super::usar::{Bancada, varrer};
-use super::{ErroPlugin, Ficha, MAX_ARQUIVOS, MAX_BYTES, Plugins, extrair, pacote};
+use super::{ErroPlugin, Ficha, NAV_MAX_ARQUIVOS, NAV_MAX_BYTES, Plugins, extrair, pacote};
+
+#[path = "navegador_gerada.rs"]
+mod gerada;
 
 const FICHA: &str = "browser.json";
 const VARIAVEIS: [&str; 5] = [
@@ -43,6 +46,9 @@ pub struct FichaNavegador {
     pub protocolo: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sha256: Option<BTreeMap<String, String>>,
+    /// O pacote não trazia ficha e o app montou esta a partir do conteúdo.
+    #[serde(rename = "generated", default, skip_serializing_if = "std::ops::Not::not")]
+    pub gerada: bool,
 }
 
 impl FichaNavegador {
@@ -62,7 +68,8 @@ impl FichaNavegador {
         Ok(f)
     }
 
-    fn programa(&self) -> Option<&str> {
+    /// O programa deste computador, relativo à pasta do pacote.
+    pub fn programa(&self) -> Option<&str> {
         self.executavel.get(plataforma()).map(String::as_str)
     }
 }
@@ -253,6 +260,40 @@ impl Plugins {
         Ok(ficha)
     }
 
+    /// O `browser.json` instalado, para a pessoa abrir num editor.
+    pub fn ficha_do_navegador(&self) -> PathBuf {
+        self.pasta_do_navegador().join(FICHA)
+    }
+
+    /// Os programas que podem ser o do navegador instalado, o mais provável primeiro.
+    pub fn programas_do_navegador(&self) -> Vec<String> {
+        gerada::candidatos(&self.pasta_do_navegador())
+    }
+
+    /// Troca o programa de uma ficha gerada pelo app. Uma ficha que veio no pacote não é tocada.
+    pub fn trocar_programa_do_navegador(&self, programa: &str) -> Result<FichaNavegador, ErroPlugin> {
+        self.navegador_livre()?;
+        let pasta = self.pasta_do_navegador();
+        let atual = std::fs::read_to_string(pasta.join(FICHA))
+            .map_err(pacote)
+            .and_then(|t| FichaNavegador::ler(&t).map_err(pacote))?;
+        if !atual.gerada {
+            return Err(pacote(i18n::tr!("a ficha veio no pacote; edite-a você mesmo")));
+        }
+        if !gerada::candidatos(&pasta).iter().any(|c| c == programa) {
+            return Err(pacote(i18n::tr!("o programa do navegador não está no pacote")));
+        }
+        let nova = gerada::montar(&pasta, atual.id, atual.nome, programa).map_err(pacote)?;
+        if let Some(d) = self.bloqueios().navegador(&pasta, &nova) {
+            return Err(ErroPlugin::Recusado {
+                plugin: nova.nome,
+                motivo: d.frase(),
+            });
+        }
+        gerada::gravar(&pasta, &nova).map_err(pacote)?;
+        Ok(nova)
+    }
+
     pub fn remover_navegador(&self) -> Result<(), ErroPlugin> {
         self.navegador_livre()?;
         std::fs::remove_dir_all(self.pasta_do_navegador()).map_err(pacote)
@@ -275,14 +316,25 @@ fn preparar(de: &Path, tmp: &Path) -> Result<FichaNavegador, ErroPlugin> {
         copiar(de.parent().unwrap_or(Path::new(".")), tmp)?;
     } else {
         let f = std::fs::File::open(de).map_err(pacote)?;
-        if f.metadata().map_err(pacote)?.len() > MAX_BYTES {
+        if f.metadata().map_err(pacote)?.len() > NAV_MAX_BYTES {
             return Err(pacote(i18n::tr!("o pacote é grande demais")));
         }
         zip::ZipArchive::new(&f).map_err(|_| pacote(i18n::tr!("isto não é um pacote de navegador")))?;
-        extrair(f, tmp)?;
+        extrair(f, tmp, (NAV_MAX_ARQUIVOS, NAV_MAX_BYTES))?;
     }
-    let json = std::fs::read_to_string(tmp.join(FICHA))
-        .map_err(|_| pacote(i18n::tr!("isto não é um pacote de navegador: falta o browser.json")))?;
+    // sem ficha, o app monta uma pelo conteúdo e a grava junto, para ela valer igual nas próximas vezes
+    if !tmp.join(FICHA).exists() {
+        let nome = if de.is_dir() { de.file_name() } else { de.file_stem() };
+        let nome = nome.map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let programa = gerada::candidatos(tmp).into_iter().next().ok_or_else(|| {
+            pacote(i18n::tr!(
+                "isto não é um pacote de navegador: não tem browser.json nem um programa para abrir"
+            ))
+        })?;
+        let f = gerada::montar(tmp, gerada::id_de(&nome), gerada::nome_de(&nome), &programa).map_err(pacote)?;
+        gerada::gravar(tmp, &f).map_err(pacote)?;
+    }
+    let json = std::fs::read_to_string(tmp.join(FICHA)).map_err(pacote)?;
     let ficha = FichaNavegador::ler(&json).map_err(pacote)?;
     let Some(programa) = ficha.programa() else {
         return Err(pacote(i18n::trf!(
@@ -314,14 +366,14 @@ fn copiar(de: &Path, para: &Path) -> Result<(), ErroPlugin> {
             let tipo = e.file_type().map_err(pacote)?;
             let alvo = para.join(e.file_name());
             arquivos += 1;
-            if arquivos > MAX_ARQUIVOS {
+            if arquivos > NAV_MAX_ARQUIVOS {
                 return Err(pacote(i18n::tr!("o pacote tem arquivos demais")));
             }
             if tipo.is_dir() {
                 faltam.push((e.path(), alvo));
             } else if tipo.is_file() {
                 bytes += e.metadata().map_err(pacote)?.len();
-                if bytes > MAX_BYTES {
+                if bytes > NAV_MAX_BYTES {
                     return Err(pacote(i18n::tr!("o pacote é grande demais")));
                 }
                 std::fs::copy(e.path(), &alvo).map_err(pacote)?;

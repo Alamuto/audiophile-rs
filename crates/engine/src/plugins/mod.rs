@@ -32,6 +32,9 @@ pub use usar::{Achado, ImagemDePlugin};
 
 const MAX_ARQUIVOS: usize = 256;
 const MAX_BYTES: u64 = 1024 * 1024 * 1024;
+/// O navegador dos plugins é bem maior que um plugin: valem estes, com as mesmas proteções.
+const NAV_MAX_ARQUIVOS: usize = 8192;
+const NAV_MAX_BYTES: u64 = 4 * 1024 * 1024 * 1024;
 const CABECALHO: &[u8; 5] = b"FEXT\x01";
 /// A chave do formato `.fext`, pública: protege contra pacote estragado, não é segredo. É parte do formato, não
 /// pode mudar.
@@ -338,7 +341,7 @@ fn abrir_pacote(arquivo: &Path, destino: &Path) -> Result<(), ErroPlugin> {
         .map_err(|_| pacote(i18n::tr!("isto não é um pacote de plugin")))?;
     f.rewind().map_err(pacote)?;
     if &inicio != b"FEXT" {
-        return extrair(f, destino);
+        return extrair(f, destino, (MAX_ARQUIVOS, MAX_BYTES));
     }
     use aes_gcm::aead::{Aead, KeyInit, Payload};
     let mut tudo = Vec::new();
@@ -355,15 +358,16 @@ fn abrir_pacote(arquivo: &Path, destino: &Path) -> Result<(), ErroPlugin> {
             },
         )
         .map_err(|_| pacote(i18n::tr!("o pacote está estragado")))?;
-    extrair(Cursor::new(claro), destino)
+    extrair(Cursor::new(claro), destino, (MAX_ARQUIVOS, MAX_BYTES))
 }
 
-fn extrair(de: impl Read + Seek, destino: &Path) -> Result<(), ErroPlugin> {
+/// Abre um zip conferindo, durante a extração, o número de arquivos e os bytes (`limites`).
+fn extrair(de: impl Read + Seek, destino: &Path, limites: (usize, u64)) -> Result<(), ErroPlugin> {
     let mut z = zip::ZipArchive::new(de).map_err(|_| pacote(i18n::tr!("isto não é um pacote de plugin")))?;
-    if z.len() > MAX_ARQUIVOS {
+    if z.len() > limites.0 {
         return Err(pacote(i18n::tr!("o pacote tem arquivos demais")));
     }
-    let mut resta = MAX_BYTES;
+    let mut resta = limites.1;
     for i in 0..z.len() {
         let mut e = z.by_index(i).map_err(pacote)?;
         let nome = e

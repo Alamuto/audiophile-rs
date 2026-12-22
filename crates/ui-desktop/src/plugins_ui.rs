@@ -37,6 +37,11 @@ pub enum AcaoPlugins {
     NavegadorInstalar(PathBuf),
     NavegadorRemover,
     NavegadorRemoverJa,
+    /// O menu dos programas do pacote, quando a ficha foi gerada pelo app.
+    NavegadorProgramas,
+    NavegadorPrograma(String),
+    /// Abre o `browser.json` instalado num editor.
+    NavegadorFicha,
     /// Os plugins de baixar antes do Soulseek.
     Primeiro(bool),
     Juntos(usize),
@@ -115,14 +120,24 @@ pub fn icone_do_tipo(t: Tipo) -> &'static str {
 }
 
 fn pergunta_do_navegador(f: &FichaNavegador) -> String {
-    format!(
-        "{}\n\n{}",
+    let gerada = f.gerada.then(|| {
         trf!(
-            "Versão {v}. Os plugins que precisam de um navegador passam a abrir este.",
-            v = f.versao
-        ),
+            "O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.",
+            p = f.programa().unwrap_or_default()
+        )
+    });
+    [trf!(
+        "Versão {v}. Os plugins que precisam de um navegador passam a abrir este.",
+        v = f.versao
+    )]
+    .into_iter()
+    .chain(gerada)
+    .chain([
         tr!("É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.")
-    )
+            .to_owned(),
+    ])
+    .collect::<Vec<_>>()
+    .join("\n\n")
 }
 
 fn pergunta(f: &Ficha, aviso: Option<String>) -> String {
@@ -385,6 +400,39 @@ impl Casca {
                 botao: tr!("Remover").into(),
                 acao: Box::new(Acao::Plugins(AcaoPlugins::NavegadorRemoverJa)),
             }),
+            AcaoPlugins::NavegadorProgramas => {
+                let atual = match &self.plugins_quadro().navegador {
+                    Situacao::Pronto(n) => n.ficha.programa().unwrap_or_default().to_owned(),
+                    _ => return,
+                };
+                let itens = self
+                    .motor
+                    .plugins()
+                    .programas_do_navegador()
+                    .into_iter()
+                    .map(|c| {
+                        let marcado = c == atual;
+                        ItemSuspenso::novo(
+                            "app-window",
+                            c.clone(),
+                            Acao::Plugins(AcaoPlugins::NavegadorPrograma(c)),
+                        )
+                        .marcado(marcado)
+                    })
+                    .collect();
+                let (x, y) = self.ponto_menu;
+                self.abrir_suspenso(itens, x, y, 320.0);
+            }
+            AcaoPlugins::NavegadorPrograma(c) => {
+                self.plugins.quadro = None;
+                match self.motor.plugins().trocar_programa_do_navegador(c) {
+                    Ok(f) => self.avisar(trf!("{nome} agora abre {p}", nome = f.nome, p = c), false),
+                    Err(e) => self.avisar(trf!("Não deu para trocar: {e}", e = e), true),
+                }
+            }
+            AcaoPlugins::NavegadorFicha => {
+                crate::config_ui::abrir_no_sistema(&self.motor.plugins().ficha_do_navegador())
+            }
             AcaoPlugins::NavegadorRemoverJa => {
                 self.plugins.quadro = None;
                 if let Err(e) = self.motor.plugins().remover_navegador() {

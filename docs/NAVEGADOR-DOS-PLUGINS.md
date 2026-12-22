@@ -9,7 +9,8 @@ pacote em Configurações › Plugins › Navegador dos plugins, e o app o entre
 
 ## O pacote
 
-Um `.zip` (ou uma pasta) com `browser.json` na raiz:
+Um `.zip` (ou uma pasta) com o navegador. A ficha `browser.json` na raiz é opcional: sem ela, o app monta uma (veja
+[Sem ficha](#sem-ficha)). Com ela:
 
 ```json
 {
@@ -34,10 +35,30 @@ Um `.zip` (ou uma pasta) com `browser.json` na raiz:
 | `args` | opcional: argumentos que o plugin deve usar sempre |
 | `protocol` | texto livre: como se fala com o navegador. O app não o interpreta, só repassa. Se o protocolo mudar de forma incompatível, mude o texto |
 | `sha256` | opcional: a soma do programa principal de cada plataforma, conferida ao instalar |
+| `generated` | opcional: `true` quando quem montou a ficha foi o app |
 
-Limites: 256 arquivos (numa pasta, as subpastas também contam) e 1 GB. Um caminho que sai do pacote ou um atalho faz o
-pacote ser recusado. Uma pasta extra em volta do `browser.json` também: ele precisa estar na raiz do `.zip`. Campos a
-mais são ignorados. O app copia o pacote para a pasta dele; escolher outro troca o anterior.
+Limites do navegador: 8192 arquivos (numa pasta, as subpastas também contam) e 4 GB descompactados, conferidos durante a
+extração. Os plugins continuam com 256 arquivos e 1 GB. Um caminho que sai do pacote ou um atalho faz o pacote ser
+recusado. O `browser.json`, quando vem, precisa estar na raiz do `.zip`. Campos a mais são ignorados. O app copia o
+pacote para a pasta dele; escolher outro troca o anterior.
+
+### Sem ficha
+
+Se o pacote não tem `browser.json` na raiz, o app monta um pelo conteúdo e o grava na pasta instalada, para valer igual
+nas próximas vezes. Uma ficha que vem no pacote manda sempre e não é tocada.
+
+| campo | de onde sai |
+|---|---|
+| `executable` | um `.exe` no Windows, ou um arquivo que pode rodar no Linux e no macOS, na raiz ou numa subpasta. Com vários, vem primeiro o que tem uma biblioteca irmã de mesmo nome (`x.exe` e `x.dll`, `.so` ou `.dylib`), depois o mais raso, depois o nome mais curto. A regra é genérica: o app nunca escolhe pelo nome de um navegador |
+| `id`, `name` | o nome do `.zip` ou da pasta; o `id` sai em minúsculas, com `-` no lugar do resto, até 64 caracteres |
+| `version` | os números da pasta que guarda o programa, ou de uma pasta ao lado dele que só tenha números (como `1.2.3`), ou a versão gravada no `.exe`; sem nada disso, "desconhecida" |
+| `protocol` | `desconhecido` |
+| `args` | vazio: o app não acrescenta nenhum argumento |
+| `sha256` | a soma do programa escolhido |
+
+A tela avisa que a ficha foi gerada, mostra o programa escolhido e deixa trocá-lo por outro da lista de candidatos (a
+ficha é refeita com o novo programa). **Editar a ficha** abre o `browser.json` instalado num editor. A lista de bloqueio
+vale para a ficha gerada do mesmo jeito.
 
 ## O que o plugin recebe
 
@@ -159,6 +180,7 @@ audiophile_desktop.exe --portatil (pwsh -File tools/dev/perfil.ps1 -Nome plugins
 ```
 
 1. Navegador dos plugins › **Escolher arquivo…**: o `.zip`, ou o `browser.json` de uma pasta. Confira nome e versão.
+   Sem ficha, confira também o programa escolhido.
 2. Instale o plugin. Ele mostra a etiqueta **Precisa do navegador**.
 3. Escolha uma pasta de coleção vazia e peça um link do site do plugin.
 4. Durante o pedido, veja no Gerenciador de Tarefas o navegador debaixo do plugin. Cancele: os dois somem na hora.

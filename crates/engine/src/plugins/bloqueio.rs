@@ -10,7 +10,7 @@ use std::process::Command;
 use serde::Deserialize;
 
 use super::regras::{Decisao, Efeito};
-use super::{Ficha, FichaNavegador, MAX_ARQUIVOS, Plugins};
+use super::{Ficha, FichaNavegador, NAV_MAX_ARQUIVOS, Plugins};
 
 const DO_APP: &str = include_str!("bloqueio.toml");
 /// Menos que isto casaria com quase tudo.
@@ -164,7 +164,7 @@ fn nomes_em(pasta: &Path) -> Vec<String> {
     while let Some(d) = faltam.pop() {
         for e in std::fs::read_dir(d).into_iter().flatten().flatten() {
             v.push(e.file_name().to_string_lossy().into_owned());
-            if v.len() > MAX_ARQUIVOS * 4 {
+            if v.len() > NAV_MAX_ARQUIVOS * 2 {
                 return v;
             }
             if e.file_type().is_ok_and(|t| t.is_dir()) {

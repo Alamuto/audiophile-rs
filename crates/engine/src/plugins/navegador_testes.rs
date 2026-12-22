@@ -27,6 +27,7 @@ fn ficha_nav(programa: &str) -> FichaNavegador {
         args: vec!["--sem-janela".into(), "a b".into()],
         protocolo: "exemplo-1".into(),
         sha256: None,
+        gerada: false,
     }
 }
 
@@ -162,7 +163,7 @@ fn pacote_ruim_nao_entra_e_o_de_antes_fica() {
     };
     let casos: Vec<(&str, Vec<u8>)> = vec![
         ("não é zip", b"MZ nada".to_vec()),
-        ("sem ficha", zip_com(&[("n.exe", b"x")])),
+        ("sem ficha nem programa", zip_com(&[("leia.txt", b"x")])),
         ("sem programa", zip_com(&[("browser.json", json(&bom).as_bytes())])),
     ]
     .into_iter()
@@ -396,4 +397,211 @@ fn o_bloqueio_vale_para_o_navegador_e_para_o_plugin_ja_instalados() {
         assert_eq!(c.listar()[0].decisao.efeito, Efeito::Recusar);
     }
     let _ = std::fs::remove_dir_all(&d);
+}
+
+// ---- ficha gerada pelo app ----
+
+/// Um programa com o nome dado: `.exe` no Windows; no Unix, um arquivo que pode rodar.
+fn prog(n: &str) -> String {
+    if cfg!(windows) {
+        format!("{n}.exe")
+    } else {
+        n.to_owned()
+    }
+}
+
+fn biblioteca(n: &str) -> String {
+    if cfg!(windows) {
+        format!("{n}.dll")
+    } else {
+        format!("{n}.so")
+    }
+}
+
+/// Zip sem ficha: os `programas` saem marcados como executáveis.
+fn zip_sem_ficha(arquivos: &[(String, &[u8])], programas: &[String]) -> Vec<u8> {
+    let mut w = zip::ZipWriter::new(Cursor::new(Vec::new()));
+    for (n, b) in arquivos {
+        let o = zip::write::SimpleFileOptions::default();
+        let o = if programas.contains(n) {
+            o.unix_permissions(0o755)
+        } else {
+            o.unix_permissions(0o644)
+        };
+        w.start_file(n.as_str(), o).unwrap();
+        w.write_all(b).unwrap();
+    }
+    w.finish().unwrap().into_inner()
+}
+
+#[test]
+fn sem_ficha_com_um_programa_o_app_monta_e_grava_a_ficha() {
+    let (d, c) = casa("gerada-um");
+    let programa = format!("bin/{}", prog("leve"));
+    let z = zip_sem_ficha(
+        &[(programa.clone(), b"corpo"), ("bin/dados.txt".into(), b"x")],
+        std::slice::from_ref(&programa),
+    );
+    let arquivo = d.join("Pacote Leve 2.zip");
+    std::fs::write(&arquivo, z).unwrap();
+    let espiada = c.espiar_navegador(&arquivo).unwrap();
+    assert!(espiada.gerada);
+    let f = c.instalar_navegador(&arquivo).unwrap();
+    assert_eq!(f, espiada);
+    assert_eq!((f.id.as_str(), f.nome.as_str()), ("pacote-leve-2", "Pacote Leve 2"));
+    assert_eq!(f.programa(), Some(programa.as_str()));
+    assert!(f.args.is_empty());
+    assert_eq!(f.protocolo, "desconhecido");
+    assert_eq!(f.versao, i18n::tr!("desconhecida"));
+    let soma = f.sha256.as_ref().unwrap().get(plataforma()).unwrap();
+    assert_eq!(soma.len(), 64);
+    // a ficha fica gravada na pasta instalada e é a que vale nas próximas vezes
+    let gravada = std::fs::read_to_string(c.ficha_do_navegador()).unwrap();
+    assert!(gravada.contains("\"generated\": true"));
+    assert!(matches!(c.navegador(), Situacao::Pronto(n) if n.ficha == f));
+
+    // uma pasta sem ficha também serve; o id sai do nome dela
+    let p = d.join("Minha.Pasta Nova");
+    std::fs::create_dir_all(&p).unwrap();
+    std::fs::write(p.join(prog("x")), "y").unwrap();
+    super::super::executavel(&p.join(prog("x")));
+    let f = c.instalar_navegador(&p).unwrap();
+    assert_eq!(
+        (f.id.as_str(), f.nome.as_str()),
+        ("minha-pasta-nova", "Minha.Pasta Nova")
+    );
+    assert!(!p.join("browser.json").exists(), "a pasta de origem não é tocada");
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn sem_ficha_com_varios_programas_escolhe_por_regra_e_deixa_trocar() {
+    let (d, c) = casa("gerada-varios");
+    let (ajuda, principal, fundo) = (
+        prog("ajuda"),
+        format!("sub/{}", prog("principal")),
+        format!("sub/zz/{}", prog("a")),
+    );
+    let programas = [ajuda.clone(), principal.clone(), fundo.clone()];
+    let z = zip_sem_ficha(
+        &[
+            (ajuda.clone(), b"1"),
+            (principal.clone(), b"2"),
+            (format!("sub/{}", biblioteca("principal")), b"3"),
+            ("sub/9.8.7/recursos.txt".into(), b"4"),
+            (fundo.clone(), b"5"),
+        ],
+        &programas,
+    );
+    std::fs::write(d.join("varios.zip"), z).unwrap();
+    let f = c.instalar_navegador(&d.join("varios.zip")).unwrap();
+    assert_eq!(
+        f.programa(),
+        Some(principal.as_str()),
+        "o que tem a biblioteca irmã vem antes"
+    );
+    assert_eq!(f.versao, "9.8.7", "os números da pasta ao lado");
+    assert_eq!(
+        c.programas_do_navegador(),
+        vec![principal.clone(), ajuda.clone(), fundo.clone()]
+    );
+
+    let trocada = c.trocar_programa_do_navegador(&ajuda).unwrap();
+    assert_eq!(
+        (trocada.programa(), trocada.id.as_str()),
+        (Some(ajuda.as_str()), "varios")
+    );
+    assert!(trocada.args.is_empty());
+    assert!(matches!(c.navegador(), Situacao::Pronto(n) if n.ficha == trocada));
+    assert!(c.trocar_programa_do_navegador("nada/que-exista").is_err());
+    assert!(c.trocar_programa_do_navegador("../fora").is_err());
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn navegador_passa_de_256_arquivos_mas_nao_do_limite_dele() {
+    let (d, c) = casa("gerada-limite");
+    let programa = prog("grande");
+    let mut arquivos: Vec<(String, &[u8])> = (0..300).map(|i| (format!("r/{i}.txt"), &b"x"[..])).collect();
+    arquivos.push((programa.clone(), b"p"));
+    std::fs::write(
+        d.join("grande.zip"),
+        zip_sem_ficha(&arquivos, std::slice::from_ref(&programa)),
+    )
+    .unwrap();
+    assert!(c.instalar_navegador(&d.join("grande.zip")).unwrap().gerada);
+
+    let demais: Vec<(String, &[u8])> = (0..8193).map(|i| (format!("{i}"), &b""[..])).collect();
+    std::fs::write(d.join("demais.zip"), zip_sem_ficha(&demais, &[])).unwrap();
+    let e = c.instalar_navegador(&d.join("demais.zip")).unwrap_err().to_string();
+    assert!(e.contains(i18n::tr!("o pacote tem arquivos demais")), "{e}");
+    // o de antes fica
+    assert!(matches!(c.navegador(), Situacao::Pronto(n) if n.ficha.id == "grande"));
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn a_ficha_que_vem_no_pacote_manda_e_nao_e_tocada() {
+    let (d, c) = casa("gerada-presente");
+    com_navegador(&d, &c);
+    let antes = std::fs::read_to_string(c.ficha_do_navegador()).unwrap();
+    let Situacao::Pronto(n) = c.navegador() else { panic!() };
+    assert!(!n.ficha.gerada);
+    assert_eq!(n.ficha.args, ["--sem-janela", "a b"]);
+    assert!(c.trocar_programa_do_navegador(&format!("bin/{SCRIPT}")).is_err());
+    assert_eq!(std::fs::read_to_string(c.ficha_do_navegador()).unwrap(), antes);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn o_bloqueio_vale_para_a_ficha_gerada() {
+    let (d, c) = casa("gerada-bloqueio");
+    let programa = prog("leve");
+    std::fs::write(
+        d.join("Pacote Leve.zip"),
+        zip_sem_ficha(&[(programa.clone(), b"x")], std::slice::from_ref(&programa)),
+    )
+    .unwrap();
+    let arquivo = c.criar_bloqueio().unwrap().with_file_name("meus.toml");
+    std::fs::write(&arquivo, "[[bloqueio]]\nnome='P'\ncontem=['pacote-leve']\n").unwrap();
+    assert!(matches!(
+        c.instalar_navegador(&d.join("Pacote Leve.zip")),
+        Err(ErroPlugin::Recusado { .. })
+    ));
+    assert_eq!(c.navegador(), Situacao::Nenhum);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn a_versao_sai_do_bloco_de_versao_do_exe() {
+    let d = std::env::temp_dir().join(format!("navegador-versao-{}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    let mut b = b"MZ".to_vec();
+    b.resize((1 << 20) - 5, 0); // a marca fica cortada entre dois pedaços da leitura
+    b.extend([0xBD, 0x04, 0xEF, 0xFE, 0x00, 0x00, 0x01, 0x00]);
+    b.extend((3u32 << 16 | 14).to_le_bytes());
+    b.extend((15u32 << 16 | 92).to_le_bytes());
+    b.extend([0; 64]);
+    std::fs::write(d.join("v.exe"), &b).unwrap();
+    assert_eq!(
+        gerada::versao_do_arquivo(&d.join("v.exe")).as_deref(),
+        Some("3.14.15.92")
+    );
+    std::fs::write(d.join("w.exe"), b"nada").unwrap();
+    assert_eq!(gerada::versao_do_arquivo(&d.join("w.exe")), None);
+    let _ = std::fs::remove_dir_all(&d);
+}
+
+#[test]
+fn o_id_gerado_segue_o_contrato() {
+    for (nome, id) in [
+        ("Pacote Leve 2", "pacote-leve-2"),
+        ("  --Ação!!  ", "a-o"),
+        ("", "navegador"),
+        ("___", "___"),
+    ] {
+        assert_eq!(gerada::id_de(nome), id);
+        assert!(super::super::ficha::id_valido(&gerada::id_de(nome)));
+    }
+    assert_eq!(gerada::id_de(&"x".repeat(100)).len(), 64);
 }

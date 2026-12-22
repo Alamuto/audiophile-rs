@@ -3837,13 +3837,17 @@ t-340669cb = package version that Audiophile doesn't know
 # tr: {plugin} has no version for this computer
 t-609f4f27 = { $plugin } has no version for this computer
 
+# pt: a ficha veio no pacote; edite-a você mesmo
+# tr: the manifest came with the package; edit it yourself
+t-fdd01e39 = the manifest came with the package; edit it yourself
+
 # pt: isto não é um pacote de navegador
 # tr: this is not a browser package
 t-71b10fdf = this is not a browser package
 
-# pt: isto não é um pacote de navegador: falta o browser.json
-# tr: this is not a browser package: browser.json is missing
-t-4b217e6e = this is not a browser package: browser.json is missing
+# pt: isto não é um pacote de navegador: não tem browser.json nem um programa para abrir
+# tr: this isn't a browser package: it has no browser.json and no program to open
+t-1bb07703 = this isn't a browser package: it has no browser.json and no program to open
 
 # pt: o navegador dos plugins estava ocupado com outro pedido
 # tr: the plugin browser was busy with another request
@@ -3860,6 +3864,14 @@ t-65d2b767 = the browser program isn't in the package
 # pt: um plugin está usando o navegador agora; tente quando ele terminar
 # tr: a plugin is using the browser right now; try again when it finishes
 t-0d3f6c43 = a plugin is using the browser right now; try again when it finishes
+
+# pt: Navegador
+# tr: Browser
+t-f9f2cc02 = Browser
+
+# pt: desconhecida
+# tr: unknown
+t-bcb5cbed = unknown
 
 # pt: nenhum plugin cuida desse link
 # tr: no plugin handles this link
@@ -7066,6 +7078,14 @@ t-68a679ce = What's new: { $n }
 # tr: Couldn't remove: {e}
 t-43647167 = Couldn't remove: { $e }
 
+# pt: Não deu para trocar: {e}
+# tr: Couldn't switch: {e}
+t-0e747f88 = Couldn't switch: { $e }
+
+# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
+# tr: The package didn't include a manifest (browser.json), so the app built one. Chosen program: {p}. After installing, you can switch the program and edit the manifest on this screen.
+t-73d59e81 = The package didn't include a manifest (browser.json), so the app built one. Chosen program: { $p }. After installing, you can switch the program and edit the manifest on this screen.
+
 # pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
 # tr: Plugins that need it won't open until you choose another one.
 t-246b1337 = Plugins that need it won't open until you choose another one.
@@ -7109,6 +7129,10 @@ t-e57ed2d3 = Use { $nome } as the plugin browser?
 # pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
 # tr: Version {v}. Plugins that need a browser will open this one.
 t-576810c6 = Version { $v }. Plugins that need a browser will open this one.
+
+# pt: {nome} agora abre {p}
+# tr: {nome} now opens {p}
+t-3126490e = { $nome } now opens { $p }
 
 # pt: {nome} instalado
 # tr: {nome} installed
@@ -11650,6 +11674,10 @@ t-67003ffc = Check the service now
 # tr: Edit
 t-39461426 = Edit
 
+# pt: Editar a ficha
+# tr: Edit the manifest
+t-6e4c67b8 = Edit the manifest
+
 # pt: Escolher arquivo
 # tr: Choose file
 t-f4bb09b3 = Choose file
@@ -11673,10 +11701,6 @@ t-ea7c5121 = Block list
 # pt: Livre
 # tr: No limit
 t-de816d39 = No limit
-
-# pt: Navegador
-# tr: Browser
-t-f9f2cc02 = Browser
 
 # pt: Navegador dos plugins
 # tr: Plugin browser
@@ -11769,6 +11793,10 @@ t-bfc4c342 = Applies to plugins that accept a limit
 # pt: Velocidade máxima
 # tr: Maximum speed
 t-605dd82b = Maximum speed
+
+# pt: ficha gerada pelo app
+# tr: manifest built by the app
+t-d58aeafd = manifest built by the app
 
 # pt: regra do app
 # tr: app rule
