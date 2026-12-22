@@ -3148,6 +3148,10 @@ t-70eb465d = pelê .lrc
 # tr: etîketên pelê
 t-df019b42 = etîketên pelê
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Min nikarî vê lîsteya lêdanê bixwînim. Divê giştî an nehatî navnîşkirin be.
+t-50debac3 = Min nikarî vê lîsteya lêdanê bixwînim. Divê giştî an nehatî navnîşkirin be.
+
 # pt: Esperando o Soulseek
 # tr: Li benda Soulseek
 t-82952cc2 = Li benda Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = gihîştin li Last.fm hate betalkirin: dîsa têkeve
 # tr: token êdî ne derbasdar e: yekî nû bizeliqîne
 t-bf1cda3d = token êdî ne derbasdar e: yekî nû bizeliqîne
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Ev girêdan ne ji lîsteya lêdanê ya YouTube an YouTube Music e.
+t-88b728aa = Ev girêdan ne ji lîsteya lêdanê ya YouTube an YouTube Music e.
+
+# pt: Playlist do YouTube
+# tr: Lîsteya lêdanê ya YouTube
+t-ad993cc1 = Lîsteya lêdanê ya YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: ev stran êdî di berhevoka PC de nîne
 t-5ef1cd09 = ev stran êdî di berhevoka PC de nîne
@@ -4251,6 +4263,10 @@ t-3596dbcb = gelek hewldan; çend deqeyan bisekine
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Lîsteya Hezkirî nehat çêkirin: {e}
 t-17cdc99a = Lîsteya Hezkirî nehat çêkirin: { $e }
+
+# pt: Trazer do YouTube
+# tr: Ji YouTube bîne
+t-2b6085f9 = Ji YouTube bîne
 
 # pt:  · até {a0}
 # tr:  · heta {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Dema { $nome } tiştekî nû derxe, dê ji te re bê gotin
 # tr: Girêdana stranekê an albumekê ji ber bigire û dîsa biceribîne
 t-2d471a7d = Girêdana stranekê an albumekê ji ber bigire û dîsa biceribîne
 
+# pt: Lendo a playlist…
+# tr: Lîsteya lêdanê tê xwendin…
+t-c9845b64 = Lîsteya lêdanê tê xwendin…
+
 # pt: Link recebido: vendo que música é
 # tr: Girêdan hat: tê dîtin ka kîjan muzîk e
 t-e21f9ed5 = Girêdan hat: tê dîtin ka kîjan muzîk e
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Min nikarî vê lîsteya lêdanê bixwînim: {e}
+t-047339fc = Min nikarî vê lîsteya lêdanê bixwînim: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nehat tomarkirin: {e}
 t-7dc8589a = Nehat tomarkirin: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Stranên lîsteyê tên xwestin
+t-190a10d0 = Stranên lîsteyê tên xwestin
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: {a0} stranên lîsteyê tên xwestin
+t-58dd8b0d = { $a0 } stranên lîsteyê tên xwestin
 
 # pt: disco novo
 # tr: albuma nû
@@ -7309,13 +7341,13 @@ t-fb1777cc = وەستاوە: { $a0 } لە { $a1 } داواکراو
 # tr: {a0} داواکراو: ڕیزەکە دەگەڕێت و دادەگرێت
 t-6fecb472 = { $a0 } داواکراو: ڕیزەکە دەگەڕێت و دادەگرێت
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Ez nikarim stranên vê lîsteyê bixwînim. Lîsteyên Spotify û YouTube dixebitin; ji malperên din, girêdana strandekê an albumekê li vir bixe.
+t-fd4a8629 = Ez nikarim stranên vê lîsteyê bixwînim. Lîsteyên Spotify û YouTube dixebitin; ji malperên din, girêdana strandekê an albumekê li vir bixe.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Ev girêdan ji albûmekê an lîsteyekê ye. Li vir tenê girêdana yek stranê bixe.
 t-67c3eef5 = Ev girêdan ji albûmekê an lîsteyekê ye. Li vir tenê girêdana yek stranê bixe.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Ev girêdana lîsteyekê ye. Girêdana stranekê an albûmekê bixe.
-t-a7e0d03d = Ev girêdana lîsteyekê ye. Girêdana stranekê an albûmekê bixe.
 
 # pt: Nome ou link
 # tr: Nav an girêdan
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ an çerxa mişkê diguherînin · S tomar dike · Enter bi 
 # tr: Bişopîne: dema albuma nû derkeve agahdar dike
 t-2db9f3c8 = Bişopîne: dema albuma nû derkeve agahdar dike
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Her stran dibe daxwazek li boriyê. Ji girêdanê heta 50 stranên Spotify an 100 yên YouTube tên; ji vê zêdetir, sepan pêşniyar dike ku tevahiya lîsteyê bê anîn.
+t-a9cd2463 = Her stran dibe daxwazek li boriyê. Ji girêdanê heta 50 stranên Spotify an 100 yên YouTube tên; ji vê zêdetir, sepan pêşniyar dike ku tevahiya lîsteyê bê anîn.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Nivîsînê kontrol bike, an rasterast li Soulseekê bigere.
 t-aaebc728 = Nivîsînê kontrol bike, an rasterast li Soulseekê bigere.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Bîne
 # pt: Trazer a música deste link
 # tr: Strana vê girêdanê bîne
 t-b3f33a1f = Strana vê girêdanê bîne
+
+# pt: Trazer as músicas desta playlist
+# tr: Stranên vê lîsteyê bîne
+t-9de4de2b = Stranên vê lîsteyê bîne
 
 # pt: Trazer o álbum deste link
 # tr: Albuma vê girêdanê bîne
@@ -12433,9 +12473,9 @@ t-84524be9 = Dibe ku çend saniyeyan bikişîne.
 # tr: Lêgerîn
 t-bf378159 = Lêgerîn
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Li stranekê bigere an girêdanekê pê ve bike. Ya ku tu bînî di Boriya PC re derbas dibe.
-t-deaecabe = Li stranekê bigere an girêdanekê pê ve bike. Ya ku tu bînî di Boriya PC re derbas dibe.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Stranekê bigere an girêdana stranê, albumê, an lîsteya Spotify yan YouTube li vir bixe. Her tiştê ku tînî, ji boriyê derbas dibe.
+t-43eff7b5 = Stranekê bigere an girêdana stranê, albumê, an lîsteya Spotify yan YouTube li vir bixe. Her tiştê ku tînî, ji boriyê derbas dibe.
 
 # pt: Sincronizada
 # tr: Hevdemkirî
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Boriya PC ji yekê zêdetir guhertoy dît
 # tr: Boriya PC girtî ye: ew e ku muzîkê dadixe
 t-d360aa58 = Boriya PC girtî ye: ew e ku muzîkê dadixe
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Eger heman lîsteyê dîsa bînî, tenê stranên nû lê zêde dibin, bê dubarekirin.
+t-ee7e1c66 = Eger heman lîsteyê dîsa bînî, tenê stranên nû lê zêde dibin, bê dubarekirin.
+
 # pt: Abra o Exportify no navegador
 # tr: Exportify di gerokê de veke
 t-2b076fd0 = Exportify di gerokê de veke
@@ -14569,6 +14613,10 @@ t-f9de7604 = گەڕانەکان وەستاون: Soulseek وەڵامی گەڕان
 # tr: Li “{a0}” bikirtîne, bi Spotify têkeve û paşê li “{a1}” bikirtîne. Bi gelek lîsteyan dibe ku çend deqe bigire.
 t-21fd3c9b = Li “{ $a0 }” bikirtîne, bi Spotify têkeve û paşê li “{ $a1 }” bikirtîne. Bi gelek lîsteyan dibe ku çend deqe bigire.
 
+# pt: Cole o link da playlist
+# tr: Girêdana lîsteyê li vir bixe
+t-d25446e4 = Girêdana lîsteyê li vir bixe
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Berhevkirin bi koleksiyona te re: {a0} ji {a1} stran
 t-2f27e5d6 = Berhevkirin bi koleksiyona te re: { $a0 } ji { $a1 } stran
@@ -14584,6 +14632,10 @@ t-66306b23 = Derxe
 # pt: Downloads do Spotify em pausa
 # tr: Dakêşanên Spotify rawestiyan
 t-e1f37e67 = Dakêşanên Spotify rawestiyan
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Divê giştî an nehatî navnîşkirin be. Girêdanên YouTube û YouTube Music dixebitin.
+t-32113b70 = Divê giştî an nehatî navnîşkirin be. Girêdanên YouTube û YouTube Music dixebitin.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Wekî ji Spotify hatî nîşan dide û nayê şandin Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Li benda pelê di peldanka Downloads de…
 # tr: Li benda {a0} ji Spotify
 t-07acb5d4 = Li benda { $a0 } ji Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Ev lîste dibe ku ji {a0} stranan zêdetir hebe
+t-cc5df25e = Ev lîste dibe ku ji { $a0 } stranan zêdetir hebe
+
 # pt: Exporte tudo
 # tr: Hemû derxe
 t-d568f618 = Hemû derxe
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Nêzîkî { $a0 } roj ma
 # tr: Pel berê heye? Li vir bavêje
 t-e8e50cbd = Pel berê heye? Li vir bavêje
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Lîsteya stranan a vê lîsteyê tê xwendin
+t-bdb58910 = Lîsteya stranan a vê lîsteyê tê xwendin
+
+# pt: Lendo a playlist do YouTube
+# tr: Lîsteya YouTube tê xwendin
+t-bfb69440 = Lîsteya YouTube tê xwendin
+
 # pt: Lendo o que veio do Spotify
 # tr: Ya ji Spotify hatî tê xwendin
 t-7346d141 = Ya ji Spotify hatî tê xwendin
+
+# pt: Ler a playlist
+# tr: Lîsteyê bixwîne
+t-87a76c7f = Lîsteyê bixwîne
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Nêzîkî {a0} roj digire. Her dem dikarî rawestînî.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Li Soulseek kesên ser xêzê diguherin: ez ê bi xwe piştî hefte
 # tr: Nehatin dîtin: {a0}
 t-b888b940 = Nehatin dîtin: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile tenê navên lîsteyê dixwîne û tu carî dengê YouTube dakêş nake. Ya ku kêm e, wek her daxwazekê, ji rêya boriyê tê xwestin.
+t-c333e59e = Audiophile tenê navên lîsteyê dixwîne û tu carî dengê YouTube dakêş nake. Ya ku kêm e, wek her daxwazekê, ji rêya boriyê tê xwestin.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify navên lîsteyan dike tîpên biçûk. Paşê dikarî nav biguherînî.
 t-f7902a31 = Exportify navên lîsteyan dike tîpên biçûk. Paşê dikarî nav biguherînî.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify navên lîsteyan dike tîpên biçûk. Paşê dikarî nav
 # tr: Dema dakêşan xelas bibe, pel bixwe tê naskirin.
 t-591b7aed = Dema dakêşan xelas bibe, pel bixwe tê naskirin.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Hunermend û stran ji sernavê her vîdyoyê tên. Dema ku bi teqînî nayê zanîn, stran berî zêdekirinê ji bo kontrolkirina te tê.
+t-47d793a3 = Hunermend û stran ji sernavê her vîdyoyê tên. Dema ku bi teqînî nayê zanîn, stran berî zêdekirinê ji bo kontrolkirina te tê.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Sînorê îro qediya. Sibê bixwe didomîne.
 t-9e9b6c04 = Sînorê îro qediya. Sibê bixwe didomîne.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Girêdana Spotify tenê {a0} yekem a “{a1}” nîşan dide. Ji bo tevahiya lîsteyê, bi Exportify ji Spotify bîne: ew li vir bi hemû stranan tê çêkirin.
+t-7e239baa = Girêdana Spotify tenê { $a0 } yekem a “{ $a1 }” nîşan dide. Ji bo tevahiya lîsteyê, bi Exportify ji Spotify bîne: ew li vir bi hemû stranan tê çêkirin.
+
 # pt: O que você já ouviu → Histórico
 # tr: Ya ku jixwe guhdarî kirî → Dîrok
 t-df66952f = Ya ku jixwe guhdarî kirî → Dîrok
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Nav ji sernavê her vîdyoyê hatin. Ya gumanbar paşê, di pêşkeftinê de, dikarî kontrol bikî.
+t-c5300816 = Nav ji sernavê her vîdyoyê hatin. Ya gumanbar paşê, di pêşkeftinê de, dikarî kontrol bikî.
 
 # pt: Para conferir
 # tr: Ji bo kontrolkirinê
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Hatiye xwestin
 # tr: Ji Spotify bixwaze
 t-c7dc985d = Ji Spotify bixwaze
 
+# pt: Pedir só as {a0}
+# tr: Tenê {a0} bixwaze
+t-712077d1 = Tenê { $a0 } bixwaze
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Bi Boriya PC, pêşî stranên ku hez dikî
 t-cc67b7c5 = Bi Boriya PC, pêşî stranên ku hez dikî
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Bi riya boriyê, li gorî rêza lîsteyê
+t-2cb407b1 = Bi riya boriyê, li gorî rêza lîsteyê
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Li vir tenê {a0} yekemîn a “{a1}” dibin daxwaz. Ji bo tevahiya lîsteyê, ji YouTube bîne: ew li vir çêdibe û dema stran digihin, tije dibe.
+t-697f7b2f = Li vir tenê { $a0 } yekemîn a “{ $a1 }” dibin daxwaz. Ji bo tevahiya lîsteyê, ji YouTube bîne: ew li vir çêdibe û dema stran digihin, tije dibe.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Cihê dîskê kêm e: ji bo domandinê hinekî vala bike
@@ -14717,9 +14813,17 @@ t-c0ffc7df = {""}.zip an .csv ya Exportify û .zip ya ku Spotify bixwe dişîne 
 # tr: Stranên ku hez dikî, lîsteyên lêdanê û albûmên tomarkirî vê derê datîne. Ya ku jixwe heye bi lez tê danîn.
 t-7d5754cd = Stranên ku hez dikî, lîsteyên lêdanê û albûmên tomarkirî vê derê datîne. Ya ku jixwe heye bi lez tê danîn.
 
+# pt: Só a lista de músicas
+# tr: Tenê lîsteya stranan
+t-08cbb52e = Tenê lîsteya stranan
+
 # pt: Só as curtidas
 # tr: Tenê yên hezkirî
 t-8946065b = Tenê yên hezkirî
+
+# pt: Trazer de novo atualiza
+# tr: Dîsa anîn nûve dike
+t-dd8fdb27 = Dîsa anîn nûve dike
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Dîsa anîna tenê ya nû zêde dike. Ya ku te li vir guhertiye dimîne.
@@ -14737,9 +14841,17 @@ t-d876f02c = Ji bo Audiophile bîne
 # tr: Hemû di rojekê de dibe
 t-6b04beb9 = Hemû di rojekê de dibe
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Sernavên vîdyoyan tevlihev in
+t-ef83f487 = Sernavên vîdyoyan tevlihev in
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: گەڕانێک هەر {n} خولەک، بە قەستەوە هێواش بۆ ئەوەی هەژماری Soulseekت بلۆک نەکرێت: {tempo} بۆ ماوەکەی تر.
 t-c6e071ac = گەڕانێک هەر { $n } خولەک، بە قەستەوە هێواش بۆ ئەوەی هەژماری Soulseekت بلۆک نەکرێت: { $tempo } بۆ ماوەکەی تر.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Lîsteyek ji YouTube an YouTube Music vê derê tê. Ya ku jixwe heye zû tê, yên mayî jî bi riya boriyê tên.
+t-5255694c = Lîsteyek ji YouTube an YouTube Music vê derê tê. Ya ku jixwe heye zû tê, yên mayî jî bi riya boriyê tên.
 
 # pt: Ver as playlists
 # tr: Lîsteyên lêdanê bibîne
@@ -16084,6 +16196,10 @@ t-abed719c = hişyar be
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Ji Spotify nehat anîn: {e}
 t-762b1e47 = Ji Spotify nehat anîn: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Min nikarî ji YouTube bînim: {e}
+t-23c38e9a = Min nikarî ji YouTube bînim: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Ez vê pelê nas nakim. .zip an .csv ji Exportify ye, an .zip ku Spotify dişîne dibe.

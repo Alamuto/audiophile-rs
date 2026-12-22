@@ -3148,6 +3148,10 @@ t-70eb465d = tệp .lrc
 # tr: thẻ của tệp
 t-df019b42 = thẻ của tệp
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Không đọc được danh sách phát này. Danh sách phải ở chế độ công khai hoặc không liệt kê.
+t-50debac3 = Không đọc được danh sách phát này. Danh sách phải ở chế độ công khai hoặc không liệt kê.
+
 # pt: Esperando o Soulseek
 # tr: Đang chờ Soulseek
 t-82952cc2 = Đang chờ Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = quyền truy cập trên Last.fm đã bị thu hồi: hãy đăng n
 # tr: token không còn hiệu lực: dán token mới
 t-bf1cda3d = token không còn hiệu lực: dán token mới
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Liên kết này không phải của danh sách phát YouTube hay YouTube Music.
+t-88b728aa = Liên kết này không phải của danh sách phát YouTube hay YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Danh sách phát YouTube
+t-ad993cc1 = Danh sách phát YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: bài này không còn trong bộ sưu tập của PC
 t-5ef1cd09 = bài này không còn trong bộ sưu tập của PC
@@ -4251,6 +4263,10 @@ t-3596dbcb = quá nhiều lần thử; chờ vài phút
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Không tạo được danh sách Yêu thích: {e}
 t-17cdc99a = Không tạo được danh sách Yêu thích: { $e }
+
+# pt: Trazer do YouTube
+# tr: Nhập từ YouTube
+t-2b6085f9 = Nhập từ YouTube
 
 # pt:  · até {a0}
 # tr:  · tối đa {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Bạn sẽ được báo khi { $nome } ra đĩa mới
 # tr: Hãy sao chép liên kết của một bài hát hoặc album rồi thử lại
 t-2d471a7d = Hãy sao chép liên kết của một bài hát hoặc album rồi thử lại
 
+# pt: Lendo a playlist…
+# tr: Đang đọc danh sách phát…
+t-c9845b64 = Đang đọc danh sách phát…
+
 # pt: Link recebido: vendo que música é
 # tr: Đã nhận liên kết: đang xem đó là nhạc gì
 t-e21f9ed5 = Đã nhận liên kết: đang xem đó là nhạc gì
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Không đọc được danh sách phát này: {e}
+t-047339fc = Không đọc được danh sách phát này: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Không lưu được: {e}
 t-7dc8589a = Không lưu được: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Đang yêu cầu các bài trong danh sách phát
+t-190a10d0 = Đang yêu cầu các bài trong danh sách phát
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Đang yêu cầu {a0} bài trong danh sách phát
+t-58dd8b0d = Đang yêu cầu { $a0 } bài trong danh sách phát
 
 # pt: disco novo
 # tr: đĩa mới
@@ -7309,13 +7341,13 @@ t-fb1777cc = Đã dừng: { $a0 }/{ $a1 } mục đã yêu cầu
 # tr: {a0} mục đã yêu cầu: hàng đợi tìm và tải
 t-6fecb472 = { $a0 } mục đã yêu cầu: hàng đợi tìm và tải
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Mình không đọc được các bài trong danh sách phát này. Danh sách của Spotify và YouTube dùng được; với trang khác, hãy dán liên kết một bài hoặc một album.
+t-fd4a8629 = Mình không đọc được các bài trong danh sách phát này. Danh sách của Spotify và YouTube dùng được; với trang khác, hãy dán liên kết một bài hoặc một album.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Liên kết này là của một album hoặc playlist. Hãy dán liên kết của một bài hát duy nhất vào đây.
 t-67c3eef5 = Liên kết này là của một album hoặc playlist. Hãy dán liên kết của một bài hát duy nhất vào đây.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Đây là liên kết playlist. Hãy dán liên kết của một bài hát hoặc một album.
-t-a7e0d03d = Đây là liên kết playlist. Hãy dán liên kết của một bài hát hoặc một album.
 
 # pt: Nome ou link
 # tr: Tên hoặc liên kết
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ hoặc con lăn chuột để chuyển · S để lưu · E
 # tr: Theo dõi: báo khi có đĩa mới
 t-2db9f3c8 = Theo dõi: báo khi có đĩa mới
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Mỗi bài thành một yêu cầu trong pipeline. Từ một liên kết sẽ có tối đa 50 bài Spotify hoặc 100 bài YouTube; nhiều hơn thì ứng dụng đề nghị lấy cả danh sách.
+t-a9cd2463 = Mỗi bài thành một yêu cầu trong pipeline. Từ một liên kết sẽ có tối đa 50 bài Spotify hoặc 100 bài YouTube; nhiều hơn thì ứng dụng đề nghị lấy cả danh sách.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Hãy kiểm tra chính tả hoặc tìm trực tiếp trên Soulseek.
 t-aaebc728 = Hãy kiểm tra chính tả hoặc tìm trực tiếp trên Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Chuyển sang
 # pt: Trazer a música deste link
 # tr: Lấy bài hát từ liên kết này
 t-b3f33a1f = Lấy bài hát từ liên kết này
+
+# pt: Trazer as músicas desta playlist
+# tr: Lấy các bài của danh sách này
+t-9de4de2b = Lấy các bài của danh sách này
 
 # pt: Trazer o álbum deste link
 # tr: Lấy album từ liên kết này
@@ -12433,9 +12473,9 @@ t-84524be9 = Có thể mất vài giây.
 # tr: Tìm
 t-bf378159 = Tìm
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Tìm một bài hát hoặc dán liên kết. Những gì bạn mang về sẽ đi qua Pipeline.
-t-deaecabe = Tìm một bài hát hoặc dán liên kết. Những gì bạn mang về sẽ đi qua Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Tìm một bài hoặc dán liên kết bài, album, hay danh sách phát của Spotify hoặc YouTube. Mọi thứ bạn lấy về đều đi qua pipeline.
+t-43eff7b5 = Tìm một bài hoặc dán liên kết bài, album, hay danh sách phát của Spotify hoặc YouTube. Mọi thứ bạn lấy về đều đi qua pipeline.
 
 # pt: Sincronizada
 # tr: Đồng bộ
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Pipeline tìm thấy nhiều hơn một phiên bản
 # tr: Pipeline đang tắt: chính nó là thứ tải nhạc xuống
 t-d360aa58 = Pipeline đang tắt: chính nó là thứ tải nhạc xuống
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Lấy lại cùng danh sách phát chỉ thêm các bài mới, không lặp lại gì.
+t-ee7e1c66 = Lấy lại cùng danh sách phát chỉ thêm các bài mới, không lặp lại gì.
+
 # pt: Abra o Exportify no navegador
 # tr: Mở Exportify trên trình duyệt
 t-2b076fd0 = Mở Exportify trên trình duyệt
@@ -14569,6 +14613,10 @@ t-f9de7604 = Đã tạm dừng tìm kiếm: Soulseek đã ngừng phản hồi c
 # tr: Nhấn “{a0}”, đăng nhập Spotify rồi nhấn “{a1}”. Với nhiều playlist, có thể mất vài phút.
 t-21fd3c9b = Nhấn “{ $a0 }”, đăng nhập Spotify rồi nhấn “{ $a1 }”. Với nhiều playlist, có thể mất vài phút.
 
+# pt: Cole o link da playlist
+# tr: Dán liên kết danh sách phát
+t-d25446e4 = Dán liên kết danh sách phát
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: So với bộ sưu tập: {a0} trên {a1} bài
 t-2f27e5d6 = So với bộ sưu tập: { $a0 } trên { $a1 } bài
@@ -14584,6 +14632,10 @@ t-66306b23 = Bỏ qua
 # pt: Downloads do Spotify em pausa
 # tr: Đã tạm dừng tải từ Spotify
 t-e1f37e67 = Đã tạm dừng tải từ Spotify
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Danh sách phải ở chế độ công khai hoặc không liệt kê. Liên kết YouTube và YouTube Music đều dùng được.
+t-32113b70 = Danh sách phải ở chế độ công khai hoặc không liệt kê. Liên kết YouTube và YouTube Music đều dùng được.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Được đánh dấu là đến từ Spotify và không gửi tới Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Đang chờ tệp trong thư mục Tải xuống…
 # tr: Đang chờ {a0} từ Spotify
 t-07acb5d4 = Đang chờ { $a0 } từ Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Danh sách phát này có thể có hơn {a0} bài
+t-cc5df25e = Danh sách phát này có thể có hơn { $a0 } bài
+
 # pt: Exporte tudo
 # tr: Xuất tất cả
 t-d568f618 = Xuất tất cả
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Còn khoảng { $a0 } ngày
 # tr: Đã có tệp? Thả vào đây
 t-e8e50cbd = Đã có tệp? Thả vào đây
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Đang đọc danh sách bài của danh sách phát
+t-bdb58910 = Đang đọc danh sách bài của danh sách phát
+
+# pt: Lendo a playlist do YouTube
+# tr: Đang đọc danh sách phát YouTube
+t-bfb69440 = Đang đọc danh sách phát YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: Đang đọc những gì đến từ Spotify
 t-7346d141 = Đang đọc những gì đến từ Spotify
+
+# pt: Ler a playlist
+# tr: Đọc danh sách phát
+t-87a76c7f = Đọc danh sách phát
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Mất khoảng {a0} ngày. Bạn có thể tạm dừng bất cứ lúc nào.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Trên Soulseek, ai đang trực tuyến sẽ thay đổi: tôi sẽ
 # tr: Không tìm thấy: {a0}
 t-b888b940 = Không tìm thấy: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile chỉ đọc tên danh sách phát và không bao giờ tải âm thanh YouTube. Phần còn thiếu được yêu cầu qua pipeline, như mọi yêu cầu khác.
+t-c333e59e = Audiophile chỉ đọc tên danh sách phát và không bao giờ tải âm thanh YouTube. Phần còn thiếu được yêu cầu qua pipeline, như mọi yêu cầu khác.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify chuyển tên playlist thành chữ thường. Bạn có thể đổi tên sau.
 t-f7902a31 = Exportify chuyển tên playlist thành chữ thường. Bạn có thể đổi tên sau.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify chuyển tên playlist thành chữ thường. Bạn có 
 # tr: Tệp được nhận diện tự động ngay khi tải xong.
 t-591b7aed = Tệp được nhận diện tự động ngay khi tải xong.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Nghệ sĩ và tên bài lấy từ tiêu đề mỗi video. Khi không chắc, bài sẽ gửi đến bạn kiểm tra trước khi thêm vào.
+t-47d793a3 = Nghệ sĩ và tên bài lấy từ tiêu đề mỗi video. Khi không chắc, bài sẽ gửi đến bạn kiểm tra trước khi thêm vào.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Đã hết hạn mức hôm nay. Ngày mai sẽ tự tiếp tục.
 t-9e9b6c04 = Đã hết hạn mức hôm nay. Ngày mai sẽ tự tiếp tục.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Liên kết Spotify chỉ hiện {a0} bài đầu của “{a1}”. Để có cả danh sách, hãy lấy từ Spotify bằng Exportify: danh sách sẽ được tạo ở đây với đủ mọi bài.
+t-7e239baa = Liên kết Spotify chỉ hiện { $a0 } bài đầu của “{ $a1 }”. Để có cả danh sách, hãy lấy từ Spotify bằng Exportify: danh sách sẽ được tạo ở đây với đủ mọi bài.
+
 # pt: O que você já ouviu → Histórico
 # tr: Những gì đã nghe → Lịch sử
 t-df66952f = Những gì đã nghe → Lịch sử
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Tên bài lấy từ tiêu đề mỗi video. Phần nào còn nghi ngờ, bạn kiểm tra lại sau, trong phần tiến trình.
+t-c5300816 = Tên bài lấy từ tiêu đề mỗi video. Phần nào còn nghi ngờ, bạn kiểm tra lại sau, trong phần tiến trình.
 
 # pt: Para conferir
 # tr: Cần kiểm tra
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Đã yêu cầu
 # tr: Yêu cầu Spotify
 t-c7dc985d = Yêu cầu Spotify
 
+# pt: Pedir só as {a0}
+# tr: Chỉ yêu cầu {a0}
+t-712077d1 = Chỉ yêu cầu { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Qua Pipeline, bài hát yêu thích trước
 t-cc67b7c5 = Qua Pipeline, bài hát yêu thích trước
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Qua pipeline, theo thứ tự danh sách phát
+t-2cb407b1 = Qua pipeline, theo thứ tự danh sách phát
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Ở đây chỉ {a0} bài đầu của “{a1}” thành yêu cầu. Để có cả danh sách, hãy lấy từ YouTube: danh sách sẽ được tạo ở đây và đầy dần khi các bài về.
+t-697f7b2f = Ở đây chỉ { $a0 } bài đầu của “{ $a1 }” thành yêu cầu. Để có cả danh sách, hãy lấy từ YouTube: danh sách sẽ được tạo ở đây và đầy dần khi các bài về.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Ít dung lượng đĩa: giải phóng bớt để tiếp tục
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Dùng được với .zip hoặc .csv của Exportify, và .zip do 
 # tr: Bài hát yêu thích, playlist và album đã lưu của bạn sẽ về đây. Những gì bạn đã có sẽ được thêm ngay.
 t-7d5754cd = Bài hát yêu thích, playlist và album đã lưu của bạn sẽ về đây. Những gì bạn đã có sẽ được thêm ngay.
 
+# pt: Só a lista de músicas
+# tr: Chỉ danh sách bài
+t-08cbb52e = Chỉ danh sách bài
+
 # pt: Só as curtidas
 # tr: Chỉ bài hát yêu thích
 t-8946065b = Chỉ bài hát yêu thích
+
+# pt: Trazer de novo atualiza
+# tr: Lấy lại sẽ cập nhật
+t-dd8fdb27 = Lấy lại sẽ cập nhật
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Nhập lại chỉ thêm những gì mới. Những thay đổi bạn làm ở đây vẫn được giữ.
@@ -14737,9 +14841,17 @@ t-d876f02c = Đưa vào Audiophile
 # tr: Mọi thứ gọn trong một ngày
 t-6b04beb9 = Mọi thứ gọn trong một ngày
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Tiêu đề video lộn xộn
+t-ef83f487 = Tiêu đề video lộn xộn
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Mỗi {n} phút một tìm kiếm, cố ý chậm để tài khoản Soulseek của bạn không bị chặn: còn lại {tempo}.
 t-c6e071ac = Mỗi { $n } phút một tìm kiếm, cố ý chậm để tài khoản Soulseek của bạn không bị chặn: còn lại { $tempo }.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Một danh sách phát YouTube hoặc YouTube Music sẽ được chuyển về đây. Những gì bạn đã có vào ngay, phần còn lại đến qua pipeline.
+t-5255694c = Một danh sách phát YouTube hoặc YouTube Music sẽ được chuyển về đây. Những gì bạn đã có vào ngay, phần còn lại đến qua pipeline.
 
 # pt: Ver as playlists
 # tr: Xem playlist
@@ -16084,6 +16196,10 @@ t-abed719c = chú ý
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Không thể đưa từ Spotify: {e}
 t-762b1e47 = Không thể đưa từ Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Không lấy được từ YouTube: {e}
+t-23c38e9a = Không lấy được từ YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Tôi không nhận ra tệp này. Dùng được .zip hoặc .csv từ Exportify, hoặc .zip mà Spotify gửi.

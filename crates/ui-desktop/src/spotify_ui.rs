@@ -24,6 +24,10 @@ const A_CONFERIR: usize = 20;
 pub enum AcaoSpotify {
     /// Abre a tela (das Playlists).
     Abrir,
+    /// Abre a tela no começo do YouTube; com um link, já lê a playlist.
+    AbrirYouTube(Option<String>),
+    /// Lê a playlist do link que está no campo.
+    LerYouTube,
     Exportify,
     DadosDaConta,
     Escolher,
@@ -80,6 +84,8 @@ pub struct SpotifyUi {
     pub aplicando: bool,
     /// Já trouxe antes e quer trazer outro arquivo.
     pub outro: bool,
+    /// O começo é o do YouTube (o link de uma playlist), não o do Exportify.
+    pub youtube: bool,
     pub erro: Option<String>,
     vigiando: bool,
     vistos: HashMap<PathBuf, (u64, bool)>,
@@ -102,6 +108,7 @@ impl Default for SpotifyUi {
             conta: Conta::default(),
             aplicando: false,
             outro: false,
+            youtube: false,
             erro: None,
             vigiando: false,
             vistos: HashMap::new(),
@@ -138,7 +145,9 @@ impl SpotifyUi {
 }
 
 /// Os erros do motor que esta tela mostra traduzidos.
-const _: [&str; 2] = [
+const _: [&str; 4] = [
+    tr_chave!("Este link não é de uma playlist do YouTube ou do YouTube Music."),
+    tr_chave!("Não consegui ler esta playlist. Ela precisa ser pública ou não listada."),
     tr_chave!("Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda."),
     tr_chave!("o arquivo é grande demais"),
 ];
@@ -253,18 +262,40 @@ impl Casca {
 
     /// Lê o arquivo e monta a prévia. Não muda nada.
     pub fn spotify_ler(&mut self, arquivo: &Path, cx: &mut Context<Self>) {
+        let arquivo = arquivo.to_owned();
+        self.spotify.youtube = false;
+        self.previa_com(cx, move |motor, andar| motor.spotify_previa(&arquivo, andar));
+    }
+
+    /// Lê a playlist do YouTube (pelos plugins de links ou pela página pública) e monta a prévia. Não muda nada.
+    pub fn youtube_ler(&mut self, link: &str, cx: &mut Context<Self>) {
+        let link = link.trim().to_owned();
+        self.spotify.youtube = true;
+        if !core_meta::youtube::e_playlist(&link) {
+            self.spotify.erro = Some(tr!("Este link não é de uma playlist do YouTube ou do YouTube Music.").to_owned());
+            self.tocar_som(Som::Erro);
+            return;
+        }
+        self.previa_com(cx, move |motor, andar| motor.youtube_previa(&link, andar));
+    }
+
+    fn previa_com(
+        &mut self,
+        cx: &mut Context<Self>,
+        fazer: impl FnOnce(&engine::Motor, &dyn Fn(usize, usize)) -> engine::Res<Previa> + Send + 'static,
+    ) {
         if self.spotify.lendo.is_some() || self.spotify.aplicando {
             return;
         }
         let passos = Arc::new((AtomicUsize::new(0), AtomicUsize::new(0)));
         self.spotify.lendo = Some(passos.clone());
         self.spotify.erro = None;
-        let (motor, arquivo) = (self.motor.clone(), arquivo.to_owned());
+        let motor = self.motor.clone();
         cx.spawn(async move |this, cx| {
             let r = cx
                 .background_executor()
                 .spawn(async move {
-                    motor.spotify_previa(&arquivo, |feitos, total| {
+                    fazer(&motor, &|feitos, total| {
                         passos.0.store(feitos, Ordering::Relaxed);
                         passos.1.store(total, Ordering::Relaxed);
                     })
@@ -307,6 +338,7 @@ impl Casca {
         self.spotify.aplicando = true;
         let (motor, trazer) = (self.motor.clone(), self.spotify.trazer.clone());
         let (baixar, limite) = (self.spotify.baixar, self.spotify.limite);
+        let youtube = p.fonte == spotify::Fonte::YouTube;
         cx.spawn(async move |this, cx| {
             let r = cx
                 .background_executor()
@@ -328,9 +360,10 @@ impl Casca {
                         me.spotify_nova_fase();
                         me.tocar_som(Som::Chegou);
                         me.avisar(tr!("Pronto: o que você marcou já está aqui."), false);
-                        me.spotify_abrir_pasta();
+                        me.spotify_abrir_pasta(youtube);
                         me.carregar_colecao(cx);
                     }
+                    Err(e) if youtube => me.avisar(trf!("Não consegui trazer do YouTube: {e}", e = e), true),
                     Err(e) => me.avisar(trf!("Não consegui trazer do Spotify: {e}", e = e), true),
                 }
                 cx.notify();
@@ -349,19 +382,42 @@ impl Casca {
             self.avisar(e.to_string(), true);
         }
         self.spotify.sujo = true;
-        self.spotify_abrir_pasta();
+        self.spotify_abrir_pasta(false);
         self.carregar_colecao(cx);
     }
 
+    /// Para as capturas (`--abrir youtube_andamento:PAGINA`): a página salva da playlist, lida e aplicada sem
+    /// perguntar e sem rede.
+    pub fn youtube_demo(&mut self, html: &str, cx: &mut Context<Self>) {
+        let r = self
+            .motor
+            .youtube_previa_html(html, "demo")
+            .and_then(|p| self.motor.spotify_aplicar(&p, &p.marcadas(), Baixar::Tudo));
+        if let Err(e) = r {
+            self.avisar(e.to_string(), true);
+        }
+        self.spotify.youtube = true;
+        self.spotify.sujo = true;
+        self.spotify_abrir_pasta(true);
+        self.carregar_colecao(cx);
+    }
+
+    /// Para as capturas (`--abrir youtube:PAGINA`): a prévia de uma página salva, sem rede.
+    pub fn youtube_previa_demo(&mut self, html: String, cx: &mut Context<Self>) {
+        self.spotify.youtube = true;
+        self.spotify.outro = true;
+        self.previa_com(cx, move |motor, _| motor.youtube_previa_html(&html, "demo"));
+    }
+
     /// As playlists trazidas ficam numa pasta: ela já aparece aberta, com a primeira escolhida.
-    fn spotify_abrir_pasta(&mut self) {
+    fn spotify_abrir_pasta(&mut self, youtube: bool) {
         self.recarregar_listas();
-        let id = self
-            .listas
-            .pastas
-            .iter()
-            .find(|p| p.nome == spotify::PASTA)
-            .map(|p| p.id);
+        let nome = if youtube {
+            spotify::PASTA_YOUTUBE
+        } else {
+            spotify::PASTA
+        };
+        let id = self.listas.pastas.iter().find(|p| p.nome == nome).map(|p| p.id);
         if id.is_some_and(|id| self.listas.abertas.insert(id)) {
             self.recarregar_listas();
         }
@@ -384,7 +440,25 @@ impl Casca {
                 if self.boas_vindas.is_some() && !self.boas_vindas_fechando {
                     self.passo_boas_vindas(None);
                 }
+                self.spotify.youtube = false;
                 self.ir_pela_aba(Tela::Spotify, window, cx);
+            }
+            AcaoSpotify::AbrirYouTube(link) => {
+                self.spotify.youtube = true;
+                self.spotify.outro = true;
+                self.spotify.erro = None;
+                self.spotify_nova_fase();
+                if let Some(l) = link {
+                    self.link_youtube.update(cx, |c, cx| c.set_value(l.clone(), window, cx));
+                }
+                self.ir_pela_aba(Tela::Spotify, window, cx);
+                if let Some(l) = link {
+                    self.youtube_ler(l, cx);
+                }
+            }
+            AcaoSpotify::LerYouTube => {
+                let l = self.link_youtube.read(cx).value().to_string();
+                self.youtube_ler(&l, cx);
             }
             AcaoSpotify::Exportify => cx.open_url(spotify::EXPORTIFY),
             AcaoSpotify::DadosDaConta => cx.open_url(spotify::DADOS_DA_CONTA),
@@ -465,6 +539,7 @@ impl Casca {
             }
             AcaoSpotify::OutroArquivo => {
                 self.spotify.outro = true;
+                self.spotify.youtube = false;
                 self.spotify.erro = None;
                 self.spotify.desde = SystemTime::now();
                 self.spotify_nova_fase();

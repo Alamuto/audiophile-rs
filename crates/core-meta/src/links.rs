@@ -8,6 +8,7 @@ use serde_json::Value;
 use crate::http::{self, Res, Ritmo, s};
 use crate::musicbrainz;
 use crate::wikidata::codificar;
+use crate::youtube;
 
 /// O iTunes pede no máximo umas 20 consultas por minuto.
 static RITMO: Ritmo = Ritmo::novo(Duration::from_secs(3));
@@ -160,41 +161,10 @@ fn do_titulo(titulo: &str, autor: &str) -> DoLink {
     {
         t = x.to_owned();
     }
-    for (a, f) in [('(', ')'), ('[', ']')] {
-        while let Some(i) = t.find(a) {
-            let Some(j) = t[i..].find(f) else { break };
-            let dentro = t[i + 1..i + j].to_lowercase();
-            let sobra = [
-                "official",
-                "oficial",
-                "video",
-                "vídeo",
-                "lyric",
-                "audio",
-                "áudio",
-                "visualizer",
-                "hd",
-                "4k",
-            ]
-            .iter()
-            .any(|p| dentro.contains(p));
-            if !sobra {
-                break;
-            }
-            t.replace_range(i..=i + j, "");
-        }
-    }
-    let t = t.split_whitespace().collect::<Vec<_>>().join(" ");
-    if let Some((a, b)) = t.split_once(" - ").or_else(|| t.split_once(" – ")) {
-        return DoLink {
-            artista: a.trim().into(),
-            titulo: b.trim().into(),
-        };
-    }
-    let autor = autor.trim_end_matches(" - Topic").trim_end_matches("VEVO").trim();
+    let l = youtube::limpar(&t, autor, false);
     DoLink {
-        artista: autor.into(),
-        titulo: t,
+        artista: l.artista(),
+        titulo: l.titulo,
     }
 }
 
@@ -382,6 +352,75 @@ pub fn do_lancamento_mb(v: &Value) -> Option<ListaDoLink> {
     })
 }
 
+/// A playlist do YouTube como lista de faixas: artista e música tirados do título de cada vídeo. Cada faixa é
+/// pedida pelas palavras (o app não baixa áudio do YouTube).
+pub fn do_youtube(p: &youtube::PlaylistYt) -> ListaDoLink {
+    ListaDoLink {
+        artista: String::new(),
+        titulo: p.titulo.clone(),
+        playlist: true,
+        faixas: p
+            .videos
+            .iter()
+            .take(MAX_FAIXAS_LISTA)
+            .enumerate()
+            .map(|(i, v)| {
+                let l = youtube::limpar(&v.titulo, &v.canal, v.oficial);
+                FaixaDoLink {
+                    artista: l.artista(),
+                    titulo: l.titulo,
+                    numero: i as u32 + 1,
+                    link: None,
+                }
+            })
+            .collect(),
+    }
+}
+
+/// Quantas faixas a página de incorporar do Spotify mostra de uma playlist, no máximo.
+pub const MAX_EMBED_SPOTIFY: usize = 50;
+
+/// A lista de um link de playlist e, se ela pode ter mais do que veio, até quantas vieram (o teto: 50 do
+/// Spotify pela página de incorporar, [`MAX_FAIXAS_LISTA`] do YouTube). `Ok(None)`: não é uma playlist que
+/// o app sabe ler pelo link.
+pub fn ver_playlist(link: &str) -> Res<Option<(ListaDoLink, Option<usize>)>> {
+    let link = limpar(link);
+    if youtube::e_playlist(&link) && !e_de_faixa(&link) {
+        let Some(p) = youtube::ler(&link, MAX_FAIXAS_LISTA + 1)? else {
+            return Err(youtube::erro_sem_lista());
+        };
+        if p.videos.is_empty() {
+            return Err(youtube::erro_sem_lista());
+        }
+        let mais = (p.videos.len() > MAX_FAIXAS_LISTA || p.cortada).then_some(MAX_FAIXAS_LISTA);
+        return Ok(Some((do_youtube(&p), mais)));
+    }
+    if !e_playlist_do_spotify(&link) {
+        return Ok(None);
+    }
+    Ok(faixas(&link)?.filter(|l| l.playlist).map(|l| {
+        let teto = teto_spotify(&l);
+        (l, teto)
+    }))
+}
+
+/// A página de incorporar trouxe o máximo que ela mostra: a playlist pode ter mais.
+pub fn teto_spotify(l: &ListaDoLink) -> Option<usize> {
+    (l.playlist && l.faixas.len() >= MAX_EMBED_SPOTIFY).then_some(MAX_EMBED_SPOTIFY)
+}
+
+/// `open.spotify.com/playlist/…`
+pub fn e_playlist_do_spotify(link: &str) -> bool {
+    partes(&limpar(link)).is_some_and(|(site, p, _)| site == "open.spotify.com" && p.first() == Some(&"playlist"))
+}
+
+/// Uma playlist que o app sabe ler pelo link (do Spotify ou do YouTube)? O link de um vídeo aberto dentro de
+/// uma playlist (`watch?v=…&list=…`) é da música, como sempre foi.
+pub fn e_playlist_legivel(link: &str) -> bool {
+    let link = limpar(link);
+    e_playlist_do_spotify(&link) || (youtube::e_playlist(&link) && !e_de_faixa(&link))
+}
+
 /// As faixas de um link de álbum ou de playlist. `Ok(None)`: é de uma faixa só, ou ninguém soube dizer; aí vale
 /// o pedido de álbum pelas palavras, como sempre.
 pub fn faixas(link: &str) -> Res<Option<ListaDoLink>> {
@@ -402,6 +441,12 @@ pub fn faixas(link: &str) -> Res<Option<ListaDoLink>> {
             {
                 return Ok(Some(l));
             }
+        }
+        _ if youtube::e_playlist(&link) => {
+            return match youtube::ler(&link, MAX_FAIXAS_LISTA)? {
+                Some(p) if !p.videos.is_empty() => Ok(Some(do_youtube(&p))),
+                _ => Err(youtube::erro_sem_lista()),
+            };
         }
         ("music.apple.com", [.., "album", _, id]) if id.bytes().all(|b| b.is_ascii_digit()) => {
             RITMO.esperar();
@@ -610,6 +655,61 @@ mod testes {
         let l = do_itunes_lista(&v).unwrap();
         assert_eq!(l.faixas[0].titulo, "Manhã");
         assert!(l.faixas[0].consulta().ends_with("?i=1"));
+    }
+
+    #[test]
+    fn a_playlist_do_spotify_com_50_faixas_pode_ter_mais() {
+        let lista = |tipo: &str, n: usize| {
+            let faixas: Vec<_> = (0..n)
+                .map(|i| serde_json::json!({"uri": format!("spotify:track:f{i}"), "title": format!("Faixa {i}"), "subtitle": "Banda"}))
+                .collect();
+            let json = serde_json::json!({"props": {"pageProps": {"state": {"data": {"entity": {
+                "type": tipo, "name": "Lista", "subtitle": "Quem fez", "trackList": faixas}}}}}});
+            do_embed_spotify(&format!(
+                "<script id=\"__NEXT_DATA__\" type=\"application/json\">{json}</script>"
+            ))
+            .unwrap()
+        };
+        let cheia = lista("playlist", MAX_EMBED_SPOTIFY);
+        assert_eq!(cheia.faixas.len(), 50);
+        assert_eq!(teto_spotify(&cheia), Some(50));
+        assert_eq!(teto_spotify(&lista("playlist", 49)), None);
+        // um álbum com 50 faixas está inteiro: a página mostra o álbum todo
+        assert_eq!(teto_spotify(&lista("album", 50)), None);
+    }
+
+    #[test]
+    fn os_links_de_playlist_que_o_app_le() {
+        assert!(e_playlist_do_spotify(
+            "https://open.spotify.com/playlist/37i9dQZF1DX?si=abc"
+        ));
+        assert!(e_playlist_do_spotify(
+            "https://open.spotify.com/intl-pt/playlist/37i9dQZF1DX"
+        ));
+        assert!(!e_playlist_do_spotify("https://open.spotify.com/album/0MlTOiC5"));
+        assert!(e_playlist_legivel("https://music.youtube.com/playlist?list=PLabc123"));
+        assert!(!e_playlist_legivel("https://www.youtube.com/watch?v=x&list=PLabc123"));
+        assert!(!e_playlist_legivel("https://www.youtube.com/watch?v=x"));
+        assert!(!e_playlist_legivel("https://soundcloud.com/a/sets/b"));
+        // fora das playlists legíveis, nada de rede: quem chama segue o caminho de sempre
+        assert_eq!(ver_playlist("https://open.spotify.com/album/0MlTOiC5").unwrap(), None);
+        assert_eq!(ver_playlist("https://soundcloud.com/a/sets/b").unwrap(), None);
+    }
+
+    #[test]
+    fn a_playlist_do_youtube_vira_pedidos_pelas_palavras() {
+        let html = include_str!("../testes/youtube_pagina.html");
+        let (p, _, _) = youtube::da_pagina(html).unwrap();
+        let l = do_youtube(&p);
+        assert!(l.playlist && l.artista.is_empty());
+        assert_eq!(l.titulo, "Domingo de Sol");
+        assert_eq!(l.faixas[0].consulta(), "Banda Sol Manhã");
+        assert!(l.faixas.iter().all(|f| f.link.is_none()));
+        assert_eq!(l.faixas.iter().map(|f| f.numero).collect::<Vec<_>>(), [1, 2, 3]);
+        // o teto de uma lista vale aqui também
+        let mut grande = p.clone();
+        grande.videos = std::iter::repeat_n(p.videos[0].clone(), MAX_FAIXAS_LISTA + 5).collect();
+        assert_eq!(do_youtube(&grande).faixas.len(), MAX_FAIXAS_LISTA);
     }
 
     /// Na rede de verdade (fora da CI): `cargo test -p core-meta faixas_na_rede -- --ignored`.

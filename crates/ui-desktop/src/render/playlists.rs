@@ -313,6 +313,43 @@ impl Casca {
             }
             return;
         }
+        // `playlist_grande` e `playlist_grande_yt`: o aviso de um link de playlist que pode ter mais (aba Plugins)
+        if let Some(r) = qual.strip_prefix("playlist_grande") {
+            let youtube = r == "_yt";
+            self.tela = Tela::Plugins;
+            self.abrir_dialogo_simples(Dialogo::PlaylistGrande {
+                link: if youtube {
+                    "https://www.youtube.com/playlist?list=PLexemplo0001".into()
+                } else {
+                    "https://open.spotify.com/playlist/exemplo0001".into()
+                },
+                nome: "Domingo de Sol".into(),
+                n: if youtube { 100 } else { 50 },
+                youtube,
+            });
+            return;
+        }
+        // `youtube` abre o começo do YouTube; `youtube:PAGINA` para na prévia de uma página salva e
+        // `youtube_andamento:PAGINA` já aplica. Sem arquivo (`youtube_previa`, `youtube_andamento`), a bancada
+        // usa a página falsa dos testes; nada sai do PC.
+        if let Some(r) = qual.strip_prefix("youtube") {
+            self.tela = Tela::Spotify;
+            self.spotify.youtube = true;
+            self.spotify.outro = true;
+            let pagina = |a: &str| std::fs::read_to_string(a).ok();
+            match r {
+                "_previa" => self.youtube_previa_demo(PAGINA_FALSA.to_owned(), cx),
+                "_andamento" => self.youtube_demo(PAGINA_FALSA, cx),
+                _ => {
+                    if let Some(h) = r.strip_prefix(':').and_then(pagina) {
+                        self.youtube_previa_demo(h, cx);
+                    } else if let Some(h) = r.strip_prefix("_andamento:").and_then(pagina) {
+                        self.youtube_demo(&h, cx);
+                    }
+                }
+            }
+            return;
+        }
         // R7.6: `busca:TEXTO:N` abre a aba Buscar com o texto e a aba de resultado N; `explorar:CHAVE`
         // abre uma categoria do Explorar (chegou, esquecidas, nunca, 1970...)
         if let Some(r) = qual.strip_prefix("busca:") {
@@ -1157,6 +1194,15 @@ impl Casca {
             cx,
             Acao::Spotify(AcaoSpotify::Abrir),
         );
+        let youtube = self.botao(
+            "pl_vazio_youtube",
+            Some("link"),
+            tr!("Trazer do YouTube"),
+            false,
+            v,
+            cx,
+            Acao::Spotify(AcaoSpotify::AbrirYouTube(None)),
+        );
         div()
             .flex()
             .flex_col()
@@ -1199,7 +1245,7 @@ impl Casca {
                             .child(intel)
                             .child(importar),
                     )
-                    .child(div().flex().child(spotify)),
+                    .child(div().flex().gap(px(10.0)).child(spotify).child(youtube)),
                 1,
                 p,
             ))
@@ -1241,6 +1287,11 @@ impl Casca {
             ItemSuspenso::novo("folder-plus", tr!("Nova pasta"), l(AcaoLista::NovaPasta { pai: None })),
             ItemSuspenso::novo("download", tr!("Importar playlist…"), l(AcaoLista::Importar)).separado(),
             ItemSuspenso::novo("inbox", tr!("Trazer do Spotify"), Acao::Spotify(AcaoSpotify::Abrir)),
+            ItemSuspenso::novo(
+                "link",
+                tr!("Trazer do YouTube"),
+                Acao::Spotify(AcaoSpotify::AbrirYouTube(None)),
+            ),
         ];
         if self.listas.repetidas > 0 {
             v.push(
@@ -2859,6 +2910,10 @@ impl Casca {
             Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
             Dialogo::Atalhos => (720.0, self.dialogo_atalhos(v, altura, cx)),
             Dialogo::FichaNavegador => (560.0, self.dialogo_ficha_navegador(v, cx)),
+            Dialogo::PlaylistGrande { link, nome, n, youtube } => {
+                let (l, nome, n, y) = (link.clone(), nome.clone(), *n, *youtube);
+                (500.0, self.dialogo_playlist_grande(&l, &nome, n, y, v, cx))
+            }
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);
@@ -4026,10 +4081,22 @@ impl Casca {
     }
 }
 
+/// A página falsa de uma playlist do YouTube (dados inventados), para as capturas sem rede. Só no build da
+/// bancada; nos pacotes, as capturas `youtube_previa` e `youtube_andamento` mostram o começo vazio.
+#[cfg(feature = "bancada")]
+const PAGINA_FALSA: &str = include_str!("../../../core-meta/testes/youtube_pagina.html");
+#[cfg(not(feature = "bancada"))]
+const PAGINA_FALSA: &str = "";
+
 /// Tudo o que `abrir_para_captura_agora` sabe abrir. A bancada (docs/BANCADA.md) varre esta lista: um
 /// diálogo ou menu novo entra nela aqui, junto do seu caso em `abrir_para_captura_agora`.
 #[cfg_attr(not(feature = "bancada"), allow(dead_code))]
 pub(crate) const CAPTURAS: &[&str] = &[
+    "playlist_grande",
+    "playlist_grande_yt",
+    "youtube",
+    "youtube_previa",
+    "youtube_andamento",
     "inicio_editar",
     "inicio_albuns",
     "inicio_faixas",

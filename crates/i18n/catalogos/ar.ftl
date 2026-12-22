@@ -3148,6 +3148,10 @@ t-70eb465d = ملف .lrc
 # tr: وسوم الملف
 t-df019b42 = وسوم الملف
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: لم أتمكن من قراءة قائمة التشغيل هذه. يجب أن تكون عامة أو غير مدرجة.
+t-50debac3 = لم أتمكن من قراءة قائمة التشغيل هذه. يجب أن تكون عامة أو غير مدرجة.
+
 # pt: Esperando o Soulseek
 # tr: في انتظار Soulseek
 t-82952cc2 = في انتظار Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = أُلغي الوصول في Last.fm: سجّل الدخول مجد�
 # tr: لم يعد الرمز صالحًا: الصق رمزًا جديدًا
 t-bf1cda3d = لم يعد الرمز صالحًا: الصق رمزًا جديدًا
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: هذا الرابط ليس لقائمة تشغيل من YouTube أو YouTube Music.
+t-88b728aa = هذا الرابط ليس لقائمة تشغيل من YouTube أو YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: قائمة تشغيل YouTube
+t-ad993cc1 = قائمة تشغيل YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: هذا المقطع لم يعد في مجموعة الكمبيوتر
 t-5ef1cd09 = هذا المقطع لم يعد في مجموعة الكمبيوتر
@@ -4251,6 +4263,10 @@ t-3596dbcb = محاولات كثيرة جدًا؛ انتظر بضع دقائق
 # pt: Não deu para criar a lista Amei: {e}
 # tr: تعذّر إنشاء قائمة المفضلة: {e}
 t-17cdc99a = تعذّر إنشاء قائمة المفضلة: { $e }
+
+# pt: Trazer do YouTube
+# tr: إحضار من YouTube
+t-2b6085f9 = إحضار من YouTube
 
 # pt:  · até {a0}
 # tr:  · حتى {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = سيصلك تنبيه عند صدور جديد من { $nome }
 # tr: انسخ رابط أغنية أو ألبوم وحاول مجددًا
 t-2d471a7d = انسخ رابط أغنية أو ألبوم وحاول مجددًا
 
+# pt: Lendo a playlist…
+# tr: جارٍ قراءة قائمة التشغيل…
+t-c9845b64 = جارٍ قراءة قائمة التشغيل…
+
 # pt: Link recebido: vendo que música é
 # tr: وصل الرابط: جارٍ التعرّف على الموسيقى
 t-e21f9ed5 = وصل الرابط: جارٍ التعرّف على الموسيقى
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: لم أتمكن من قراءة قائمة التشغيل هذه: {e}
+t-047339fc = لم أتمكن من قراءة قائمة التشغيل هذه: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: تعذّر الحفظ: {e}
 t-7dc8589a = تعذّر الحفظ: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: جارٍ طلب مقطوعات قائمة التشغيل
+t-190a10d0 = جارٍ طلب مقطوعات قائمة التشغيل
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: جارٍ طلب {a0} مقطوعة من قائمة التشغيل
+t-58dd8b0d = جارٍ طلب { $a0 } مقطوعة من قائمة التشغيل
 
 # pt: disco novo
 # tr: إصدار جديد
@@ -7309,13 +7341,13 @@ t-fb1777cc = متوقف: { $a0 } من { $a1 } مطلوبة
 # tr: {a0} مطلوبة: خط المعالجة يبحث وينزّل
 t-6fecb472 = { $a0 } مطلوبة: خط المعالجة يبحث وينزّل
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: لا أستطيع قراءة مقطوعات قائمة التشغيل هذه. تعمل قوائم Spotify وYouTube؛ ومن مواقع أخرى، الصق رابط مقطوعة أو ألبوم.
+t-fd4a8629 = لا أستطيع قراءة مقطوعات قائمة التشغيل هذه. تعمل قوائم Spotify وYouTube؛ ومن مواقع أخرى، الصق رابط مقطوعة أو ألبوم.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: هذا الرابط لألبوم أو لقائمة تشغيل. الصق هنا رابط أغنية واحدة فقط.
 t-67c3eef5 = هذا الرابط لألبوم أو لقائمة تشغيل. الصق هنا رابط أغنية واحدة فقط.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: هذا رابط قائمة تشغيل. الصق رابط أغنية أو ألبوم.
-t-a7e0d03d = هذا رابط قائمة تشغيل. الصق رابط أغنية أو ألبوم.
 
 # pt: Nome ou link
 # tr: الاسم أو الرابط
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ أو عجلة الفأرة للتبديل · S للحفظ �
 # tr: متابعة: تنبيه عند صدور ألبوم جديد
 t-2db9f3c8 = متابعة: تنبيه عند صدور ألبوم جديد
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: تتحول كل مقطوعة إلى طلب في خط المعالجة. من الرابط تأتي حتى 50 مقطوعة من Spotify أو 100 من YouTube؛ وإذا كانت أكثر، يعرض التطبيق جلب القائمة كاملة.
+t-a9cd2463 = تتحول كل مقطوعة إلى طلب في خط المعالجة. من الرابط تأتي حتى 50 مقطوعة من Spotify أو 100 من YouTube؛ وإذا كانت أكثر، يعرض التطبيق جلب القائمة كاملة.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: تحقّق من الكتابة، أو ابحث مباشرة في Soulseek.
 t-aaebc728 = تحقّق من الكتابة، أو ابحث مباشرة في Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = جلب
 # pt: Trazer a música deste link
 # tr: اجلب أغنية هذا الرابط
 t-b3f33a1f = اجلب أغنية هذا الرابط
+
+# pt: Trazer as músicas desta playlist
+# tr: جلب مقطوعات قائمة التشغيل هذه
+t-9de4de2b = جلب مقطوعات قائمة التشغيل هذه
 
 # pt: Trazer o álbum deste link
 # tr: اجلب ألبوم هذا الرابط
@@ -12433,9 +12473,9 @@ t-84524be9 = قد يستغرق ذلك بضع ثوانٍ.
 # tr: بحث
 t-bf378159 = بحث
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: ابحث عن أغنية أو الصق رابطًا. ما تجلبه يمر عبر خط المعالجة.
-t-deaecabe = ابحث عن أغنية أو الصق رابطًا. ما تجلبه يمر عبر خط المعالجة.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: ابحث عن مقطوعة أو الصق رابط مقطوعة أو ألبوم أو قائمة تشغيل من Spotify أو YouTube. كل ما تجلبه يمر عبر خط المعالجة.
+t-43eff7b5 = ابحث عن مقطوعة أو الصق رابط مقطوعة أو ألبوم أو قائمة تشغيل من Spotify أو YouTube. كل ما تجلبه يمر عبر خط المعالجة.
 
 # pt: Sincronizada
 # tr: متزامنة
@@ -14529,6 +14569,10 @@ t-9f4bea12 = وجد خط المعالجة أكثر من نسخة
 # tr: خط المعالجة متوقف: هو الذي ينزّل الموسيقى
 t-d360aa58 = خط المعالجة متوقف: هو الذي ينزّل الموسيقى
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: جلب قائمة التشغيل نفسها مرة أخرى يضيف المقطوعات الجديدة فقط، دون تكرار.
+t-ee7e1c66 = جلب قائمة التشغيل نفسها مرة أخرى يضيف المقطوعات الجديدة فقط، دون تكرار.
+
 # pt: Abra o Exportify no navegador
 # tr: افتح Exportify في المتصفح
 t-2b076fd0 = افتح Exportify في المتصفح
@@ -14569,6 +14613,10 @@ t-f9de7604 = عمليات البحث متوقفة: توقّف Soulseek عن ال
 # tr: انقر على “{a0}”، وسجّل الدخول بحساب Spotify، ثم انقر على “{a1}”. مع وجود قوائم تشغيل كثيرة، قد يستغرق ذلك بضع دقائق.
 t-21fd3c9b = انقر على “{ $a0 }”، وسجّل الدخول بحساب Spotify، ثم انقر على “{ $a1 }”. مع وجود قوائم تشغيل كثيرة، قد يستغرق ذلك بضع دقائق.
 
+# pt: Cole o link da playlist
+# tr: الصق رابط قائمة التشغيل
+t-d25446e4 = الصق رابط قائمة التشغيل
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: المقارنة مع مجموعتك: {a0} من {a1} أغنية
 t-2f27e5d6 = المقارنة مع مجموعتك: { $a0 } من { $a1 } أغنية
@@ -14584,6 +14632,10 @@ t-66306b23 = استبعاد
 # pt: Downloads do Spotify em pausa
 # tr: تنزيلات Spotify متوقفة مؤقتًا
 t-e1f37e67 = تنزيلات Spotify متوقفة مؤقتًا
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: يجب أن تكون عامة أو غير مدرجة. تعمل روابط YouTube وYouTube Music.
+t-32113b70 = يجب أن تكون عامة أو غير مدرجة. تعمل روابط YouTube وYouTube Music.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: تُعلَّم كقادمة من Spotify ولا تُرسل إلى Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = في انتظار الملف في مجلد التنزيلات…
 # tr: في انتظار {a0} من Spotify
 t-07acb5d4 = في انتظار { $a0 } من Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: قد تحتوي قائمة التشغيل هذه على أكثر من {a0} مقطوعة
+t-cc5df25e = قد تحتوي قائمة التشغيل هذه على أكثر من { $a0 } مقطوعة
+
 # pt: Exporte tudo
 # tr: صدّر الكل
 t-d568f618 = صدّر الكل
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = متبقي حوالي { $a0 } يومًا
 # tr: لديك الملف بالفعل؟ أفلِته هنا
 t-e8e50cbd = لديك الملف بالفعل؟ أفلِته هنا
 
+# pt: Lendo a lista de músicas da playlist
+# tr: جارٍ قراءة قائمة مقطوعات قائمة التشغيل
+t-bdb58910 = جارٍ قراءة قائمة مقطوعات قائمة التشغيل
+
+# pt: Lendo a playlist do YouTube
+# tr: جارٍ قراءة قائمة تشغيل YouTube
+t-bfb69440 = جارٍ قراءة قائمة تشغيل YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: جارٍ قراءة ما جاء من Spotify
 t-7346d141 = جارٍ قراءة ما جاء من Spotify
+
+# pt: Ler a playlist
+# tr: قراءة قائمة التشغيل
+t-87a76c7f = قراءة قائمة التشغيل
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: يستغرق حوالي {a0} يومًا. يمكنك إيقافه متى شئت.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = يتغير من هو متصل على Soulseek: سأحاول مرة 
 # tr: غير موجودة: {a0}
 t-b888b940 = غير موجودة: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: يقرأ Audiophile أسماء قائمة التشغيل ولا ينزّل صوت YouTube أبدًا. ما ينقص يُطلب عبر خط المعالجة، كأي طلب.
+t-c333e59e = يقرأ Audiophile أسماء قائمة التشغيل ولا ينزّل صوت YouTube أبدًا. ما ينقص يُطلب عبر خط المعالجة، كأي طلب.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: يحوّل Exportify أسماء قوائم التشغيل إلى أحرف صغيرة. يمكنك إعادة تسميتها لاحقًا.
 t-f7902a31 = يحوّل Exportify أسماء قوائم التشغيل إلى أحرف صغيرة. يمكنك إعادة تسميتها لاحقًا.
@@ -14669,13 +14741,25 @@ t-f7902a31 = يحوّل Exportify أسماء قوائم التشغيل إلى أ
 # tr: يُتعرَّف على الملف تلقائيًا بمجرد انتهاء التنزيل.
 t-591b7aed = يُتعرَّف على الملف تلقائيًا بمجرد انتهاء التنزيل.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: يُستخرج الفنان والمقطوعة من عنوان كل فيديو. عند عدم التأكد، تذهب المقطوعة إليك لتتحقق منها قبل أن تُضاف.
+t-47d793a3 = يُستخرج الفنان والمقطوعة من عنوان كل فيديو. عند عدم التأكد، تذهب المقطوعة إليك لتتحقق منها قبل أن تُضاف.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: انتهى حد اليوم. يستمر تلقائيًا غدًا.
 t-9e9b6c04 = انتهى حد اليوم. يستمر تلقائيًا غدًا.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: رابط Spotify يُظهر أول {a0} فقط من “{a1}”. لجلب القائمة كاملة، اجلبها من Spotify عبر Exportify: تُنشأ هنا بكل المقطوعات.
+t-7e239baa = رابط Spotify يُظهر أول { $a0 } فقط من “{ $a1 }”. لجلب القائمة كاملة، اجلبها من Spotify عبر Exportify: تُنشأ هنا بكل المقطوعات.
+
 # pt: O que você já ouviu → Histórico
 # tr: ما استمعت إليه ← السجل
 t-df66952f = ما استمعت إليه ← السجل
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: استُخرجت الأسماء من عنوان كل فيديو. ما بقي موضع شك يمكنك التحقق منه لاحقًا في التقدّم.
+t-c5300816 = استُخرجت الأسماء من عنوان كل فيديو. ما بقي موضع شك يمكنك التحقق منه لاحقًا في التقدّم.
 
 # pt: Para conferir
 # tr: للمراجعة
@@ -14697,9 +14781,21 @@ t-f77a20f6 = مطلوبة
 # tr: اطلب من Spotify
 t-c7dc985d = اطلب من Spotify
 
+# pt: Pedir só as {a0}
+# tr: طلب {a0} فقط
+t-712077d1 = طلب { $a0 } فقط
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: عبر خط المعالجة، والأغاني المعجبة أولًا
 t-cc67b7c5 = عبر خط المعالجة، والأغاني المعجبة أولًا
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: عبر خط المعالجة، بترتيب قائمة التشغيل
+t-2cb407b1 = عبر خط المعالجة، بترتيب قائمة التشغيل
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: هنا تصبح أول {a0} فقط من “{a1}” طلبات. لجلب القائمة كاملة، اجلبها من YouTube: تُنشأ هنا وتكتمل مع وصول المقطوعات.
+t-697f7b2f = هنا تصبح أول { $a0 } فقط من “{ $a1 }” طلبات. لجلب القائمة كاملة، اجلبها من YouTube: تُنشأ هنا وتكتمل مع وصول المقطوعات.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: مساحة القرص شبه ممتلئة: أفرِغ بعض المساحة للمتابعة
@@ -14717,9 +14813,17 @@ t-c0ffc7df = يعمل مع ملف .zip أو .csv من Exportify، وملف .zip 
 # tr: ستصل أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة إلى هنا. ما لديك بالفعل سيُضاف فورًا.
 t-7d5754cd = ستصل أغانيك المعجبة وقوائم تشغيلك وألبوماتك المحفوظة إلى هنا. ما لديك بالفعل سيُضاف فورًا.
 
+# pt: Só a lista de músicas
+# tr: قائمة المقطوعات فقط
+t-08cbb52e = قائمة المقطوعات فقط
+
 # pt: Só as curtidas
 # tr: الأغاني المعجبة فقط
 t-8946065b = الأغاني المعجبة فقط
+
+# pt: Trazer de novo atualiza
+# tr: جلبها مرة أخرى يحدّثها
+t-dd8fdb27 = جلبها مرة أخرى يحدّثها
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: إعادة الإحضار تضيف الجديد فقط. ما غيّرته هنا يبقى كما هو.
@@ -14737,9 +14841,17 @@ t-d876f02c = إحضار إلى Audiophile
 # tr: كل شيء يتسع في يوم واحد
 t-6b04beb9 = كل شيء يتسع في يوم واحد
 
+# pt: Títulos de vídeo são bagunçados
+# tr: عناوين الفيديوهات فوضوية
+t-ef83f487 = عناوين الفيديوهات فوضوية
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: بحث واحد كل {n} د، ببطء مقصود حتى لا يُحظر حساب Soulseek الخاص بك: {tempo} للباقي.
 t-c6e071ac = بحث واحد كل { $n } د، ببطء مقصود حتى لا يُحظر حساب Soulseek الخاص بك: { $tempo } للباقي.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: تصل قائمة تشغيل YouTube أو YouTube Music إلى هنا. ما لديك يدخل فورًا، والباقي يأتي عبر خط المعالجة.
+t-5255694c = تصل قائمة تشغيل YouTube أو YouTube Music إلى هنا. ما لديك يدخل فورًا، والباقي يأتي عبر خط المعالجة.
 
 # pt: Ver as playlists
 # tr: عرض قوائم التشغيل
@@ -16084,6 +16196,10 @@ t-abed719c = تنبيه
 # pt: Não consegui trazer do Spotify: {e}
 # tr: تعذّر الإحضار من Spotify: {e}
 t-762b1e47 = تعذّر الإحضار من Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: تعذّر الجلب من YouTube: {e}
+t-23c38e9a = تعذّر الجلب من YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: لم أتعرّف على هذا الملف. يناسب ملف .zip أو .csv من Exportify، أو ملف .zip الذي يرسله Spotify.

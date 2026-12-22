@@ -3148,6 +3148,10 @@ t-70eb465d = فایل .lrc
 # tr: برچسب‌های فایل
 t-df019b42 = برچسب‌های فایل
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: نتوانستم این لیست پخش را بخوانم. باید عمومی یا فهرست‌نشده باشد.
+t-50debac3 = نتوانستم این لیست پخش را بخوانم. باید عمومی یا فهرست‌نشده باشد.
+
 # pt: Esperando o Soulseek
 # tr: در انتظار Soulseek
 t-82952cc2 = در انتظار Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = دسترسی در Last.fm لغو شد: دوباره وارد شوی
 # tr: توکن دیگر معتبر نیست: یک توکن جدید بچسبانید
 t-bf1cda3d = توکن دیگر معتبر نیست: یک توکن جدید بچسبانید
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: این پیوند مربوط به لیست پخش YouTube یا YouTube Music نیست.
+t-88b728aa = این پیوند مربوط به لیست پخش YouTube یا YouTube Music نیست.
+
+# pt: Playlist do YouTube
+# tr: لیست پخش YouTube
+t-ad993cc1 = لیست پخش YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: این آهنگ دیگر در مجموعه کامپیوتر نیست
 t-5ef1cd09 = این آهنگ دیگر در مجموعه کامپیوتر نیست
@@ -4251,6 +4263,10 @@ t-3596dbcb = تلاش‌های زیاد؛ چند دقیقه صبر کنید
 # pt: Não deu para criar a lista Amei: {e}
 # tr: فهرست مورد علاقه‌ها ساخته نشد: {e}
 t-17cdc99a = فهرست مورد علاقه‌ها ساخته نشد: { $e }
+
+# pt: Trazer do YouTube
+# tr: آوردن از YouTube
+t-2b6085f9 = آوردن از YouTube
 
 # pt:  · até {a0}
 # tr:  · تا {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = با انتشار اثر تازه‌ای از { $nome } خبردا�
 # tr: پیوند یک آهنگ یا آلبوم را کپی کنید و دوباره بکوشید
 t-2d471a7d = پیوند یک آهنگ یا آلبوم را کپی کنید و دوباره بکوشید
 
+# pt: Lendo a playlist…
+# tr: در حال خواندن لیست پخش…
+t-c9845b64 = در حال خواندن لیست پخش…
+
 # pt: Link recebido: vendo que música é
 # tr: پیوند دریافت شد: در حال شناسایی موسیقی
 t-e21f9ed5 = پیوند دریافت شد: در حال شناسایی موسیقی
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: نتوانستم این لیست پخش را بخوانم: {e}
+t-047339fc = نتوانستم این لیست پخش را بخوانم: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: ذخیره نشد: {e}
 t-7dc8589a = ذخیره نشد: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: در حال درخواست آهنگ‌های لیست پخش
+t-190a10d0 = در حال درخواست آهنگ‌های لیست پخش
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: در حال درخواست {a0} آهنگ لیست پخش
+t-58dd8b0d = در حال درخواست { $a0 } آهنگ لیست پخش
 
 # pt: disco novo
 # tr: اثر تازه
@@ -7309,13 +7341,13 @@ t-fb1777cc = متوقف‌شده: { $a0 } از { $a1 } درخواست‌شده
 # tr: {a0} درخواست‌شده: صف جستجو و دانلود می‌کند
 t-6fecb472 = { $a0 } درخواست‌شده: صف جستجو و دانلود می‌کند
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: آهنگ‌های این لیست پخش را نمی‌توانم بخوانم. لیست‌های Spotify و YouTube کار می‌کنند؛ برای سایت‌های دیگر، پیوند یک آهنگ یا آلبوم را بچسبانید.
+t-fd4a8629 = آهنگ‌های این لیست پخش را نمی‌توانم بخوانم. لیست‌های Spotify و YouTube کار می‌کنند؛ برای سایت‌های دیگر، پیوند یک آهنگ یا آلبوم را بچسبانید.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: این پیوند مربوط به یک آلبوم یا لیست پخش است. اینجا پیوند یک آهنگ تنها را بچسبانید.
 t-67c3eef5 = این پیوند مربوط به یک آلبوم یا لیست پخش است. اینجا پیوند یک آهنگ تنها را بچسبانید.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: این پیوند لیست پخش است. پیوند یک آهنگ یا یک آلبوم را بچسبانید.
-t-a7e0d03d = این پیوند لیست پخش است. پیوند یک آهنگ یا یک آلبوم را بچسبانید.
 
 # pt: Nome ou link
 # tr: نام یا پیوند
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ یا چرخ ماوس تعویض می‌کنند · S ذخی
 # tr: دنبال کردن: خبر از انتشار آلبوم تازه
 t-2db9f3c8 = دنبال کردن: خبر از انتشار آلبوم تازه
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: هر آهنگ به یک درخواست در خط پردازش تبدیل می‌شود. از یک پیوند تا ۵۰ آهنگ Spotify یا ۱۰۰ آهنگ YouTube می‌آید؛ اگر بیشتر باشد، برنامه پیشنهاد می‌دهد کل لیست پخش آورده شود.
+t-a9cd2463 = هر آهنگ به یک درخواست در خط پردازش تبدیل می‌شود. از یک پیوند تا ۵۰ آهنگ Spotify یا ۱۰۰ آهنگ YouTube می‌آید؛ اگر بیشتر باشد، برنامه پیشنهاد می‌دهد کل لیست پخش آورده شود.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: املا را بررسی کنید یا مستقیم در Soulseek بجویید.
 t-aaebc728 = املا را بررسی کنید یا مستقیم در Soulseek بجویید.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = آوردن
 # pt: Trazer a música deste link
 # tr: آوردن آهنگ این پیوند
 t-b3f33a1f = آوردن آهنگ این پیوند
+
+# pt: Trazer as músicas desta playlist
+# tr: آهنگ‌های این لیست پخش را بیاور
+t-9de4de2b = آهنگ‌های این لیست پخش را بیاور
 
 # pt: Trazer o álbum deste link
 # tr: آوردن آلبوم این پیوند
@@ -12433,9 +12473,9 @@ t-84524be9 = ممکن است چند ثانیه طول بکشد.
 # tr: جستجو
 t-bf378159 = جستجو
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: آهنگی را جستجو کنید یا پیوندی بچسبانید. آنچه بیاورید از خط پردازش می‌گذرد.
-t-deaecabe = آهنگی را جستجو کنید یا پیوندی بچسبانید. آنچه بیاورید از خط پردازش می‌گذرد.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: یک آهنگ را جستجو کنید یا پیوند آهنگ، آلبوم یا لیست پخش Spotify یا YouTube را بچسبانید. هرچه بیاورید از خط پردازش می‌گذرد.
+t-43eff7b5 = یک آهنگ را جستجو کنید یا پیوند آهنگ، آلبوم یا لیست پخش Spotify یا YouTube را بچسبانید. هرچه بیاورید از خط پردازش می‌گذرد.
 
 # pt: Sincronizada
 # tr: هماهنگ
@@ -14529,6 +14569,10 @@ t-9f4bea12 = خط پردازش بیش از یک نسخه پیدا کرد
 # tr: خط پردازش خاموش است: آهنگ‌ها را او دانلود می‌کند
 t-d360aa58 = خط پردازش خاموش است: آهنگ‌ها را او دانلود می‌کند
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: آوردن دوباره همان لیست پخش فقط آهنگ‌های تازه را اضافه می‌کند، بدون تکرار.
+t-ee7e1c66 = آوردن دوباره همان لیست پخش فقط آهنگ‌های تازه را اضافه می‌کند، بدون تکرار.
+
 # pt: Abra o Exportify no navegador
 # tr: Exportify را در مرورگر باز کن
 t-2b076fd0 = Exportify را در مرورگر باز کن
@@ -14569,6 +14613,10 @@ t-f9de7604 = جستجوها متوقف شده‌اند: Soulseek به جستجو
 # tr: روی «{a0}» کلیک کن، با Spotify وارد شو و بعد روی «{a1}» کلیک کن. با لیست‌های زیاد ممکن است چند دقیقه طول بکشد.
 t-21fd3c9b = روی «{ $a0 }» کلیک کن، با Spotify وارد شو و بعد روی «{ $a1 }» کلیک کن. با لیست‌های زیاد ممکن است چند دقیقه طول بکشد.
 
+# pt: Cole o link da playlist
+# tr: پیوند لیست پخش را بچسبانید
+t-d25446e4 = پیوند لیست پخش را بچسبانید
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: مقایسه با مجموعه‌ات: {a0} از {a1} آهنگ
 t-2f27e5d6 = مقایسه با مجموعه‌ات: { $a0 } از { $a1 } آهنگ
@@ -14584,6 +14632,10 @@ t-66306b23 = کنار گذاشتن
 # pt: Downloads do Spotify em pausa
 # tr: دانلودهای Spotify متوقف است
 t-e1f37e67 = دانلودهای Spotify متوقف است
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: باید عمومی یا فهرست‌نشده باشد. پیوندهای YouTube و YouTube Music کار می‌کنند.
+t-32113b70 = باید عمومی یا فهرست‌نشده باشد. پیوندهای YouTube و YouTube Music کار می‌کنند.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: به‌عنوان آمده از Spotify علامت می‌خورد و به Last.fm فرستاده نمی‌شود
@@ -14605,6 +14657,10 @@ t-909ea399 = در انتظار فایل در پوشه بارگیری‌ها…
 # tr: در انتظار {a0} از Spotify
 t-07acb5d4 = در انتظار { $a0 } از Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: این لیست پخش ممکن است بیش از {a0} آهنگ داشته باشد
+t-cc5df25e = این لیست پخش ممکن است بیش از { $a0 } آهنگ داشته باشد
+
 # pt: Exporte tudo
 # tr: خروجی گرفتن از همه
 t-d568f618 = خروجی گرفتن از همه
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = حدود { $a0 } روز مانده
 # tr: فایل را داری؟ اینجا رهایش کن
 t-e8e50cbd = فایل را داری؟ اینجا رهایش کن
 
+# pt: Lendo a lista de músicas da playlist
+# tr: در حال خواندن فهرست آهنگ‌های لیست پخش
+t-bdb58910 = در حال خواندن فهرست آهنگ‌های لیست پخش
+
+# pt: Lendo a playlist do YouTube
+# tr: در حال خواندن لیست پخش YouTube
+t-bfb69440 = در حال خواندن لیست پخش YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: در حال خواندن آنچه از Spotify آمد
 t-7346d141 = در حال خواندن آنچه از Spotify آمد
+
+# pt: Ler a playlist
+# tr: خواندن لیست پخش
+t-87a76c7f = خواندن لیست پخش
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: حدود {a0} روز طول می‌کشد. هر وقت خواستی می‌توانی متوقفش کنی.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = در Soulseek آنلاین بودن افراد تغییر می‌ک
 # tr: پیدا نشد: {a0}
 t-b888b940 = پیدا نشد: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile فقط نام‌های لیست پخش را می‌خواند و هرگز صدای YouTube را دانلود نمی‌کند. آنچه کم است، مانند هر درخواست دیگری، از طریق خط پردازش خواسته می‌شود.
+t-c333e59e = Audiophile فقط نام‌های لیست پخش را می‌خواند و هرگز صدای YouTube را دانلود نمی‌کند. آنچه کم است، مانند هر درخواست دیگری، از طریق خط پردازش خواسته می‌شود.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify نام لیست‌ها را حروف کوچک می‌کند. بعداً می‌توانی تغییرشان بدهی.
 t-f7902a31 = Exportify نام لیست‌ها را حروف کوچک می‌کند. بعداً می‌توانی تغییرشان بدهی.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify نام لیست‌ها را حروف کوچک می‌کن
 # tr: به‌محض پایان دانلود، فایل خودش شناسایی می‌شود.
 t-591b7aed = به‌محض پایان دانلود، فایل خودش شناسایی می‌شود.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: نام هنرمند و آهنگ از عنوان هر ویدیو گرفته می‌شود. وقتی مطمئن نیستیم، آهنگ قبل از افزودن برای بررسی شما می‌آید.
+t-47d793a3 = نام هنرمند و آهنگ از عنوان هر ویدیو گرفته می‌شود. وقتی مطمئن نیستیم، آهنگ قبل از افزودن برای بررسی شما می‌آید.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: سقف امروز تمام شد. فردا خودبه‌خود ادامه می‌یابد.
 t-9e9b6c04 = سقف امروز تمام شد. فردا خودبه‌خود ادامه می‌یابد.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: پیوند Spotify فقط {a0} اول «{a1}» را نشان می‌دهد. برای آوردن کل لیست پخش، آن را از Spotify با Exportify بیاورید: اینجا با همه آهنگ‌ها ساخته می‌شود.
+t-7e239baa = پیوند Spotify فقط { $a0 } اول «{ $a1 }» را نشان می‌دهد. برای آوردن کل لیست پخش، آن را از Spotify با Exportify بیاورید: اینجا با همه آهنگ‌ها ساخته می‌شود.
+
 # pt: O que você já ouviu → Histórico
 # tr: آنچه قبلاً شنیده‌ای ← تاریخچه
 t-df66952f = آنچه قبلاً شنیده‌ای ← تاریخچه
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: نام‌ها از عنوان هر ویدیو آمدند. موارد مشکوک را بعداً در بخش پیشرفت بررسی کنید.
+t-c5300816 = نام‌ها از عنوان هر ویدیو آمدند. موارد مشکوک را بعداً در بخش پیشرفت بررسی کنید.
 
 # pt: Para conferir
 # tr: برای بررسی
@@ -14697,9 +14781,21 @@ t-f77a20f6 = درخواست شده
 # tr: از Spotify بخواه
 t-c7dc985d = از Spotify بخواه
 
+# pt: Pedir só as {a0}
+# tr: فقط {a0} را درخواست کن
+t-712077d1 = فقط { $a0 } را درخواست کن
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: از طریق خط پردازش، اول آهنگ‌های موردعلاقه
 t-cc67b7c5 = از طریق خط پردازش، اول آهنگ‌های موردعلاقه
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: از طریق خط پردازش، به ترتیب لیست پخش
+t-2cb407b1 = از طریق خط پردازش، به ترتیب لیست پخش
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: اینجا فقط {a0} اول «{a1}» درخواست می‌شوند. برای کل لیست پخش، از YouTube بیاورید: اینجا ساخته می‌شود و با رسیدن آهنگ‌ها کامل می‌شود.
+t-697f7b2f = اینجا فقط { $a0 } اول «{ $a1 }» درخواست می‌شوند. برای کل لیست پخش، از YouTube بیاورید: اینجا ساخته می‌شود و با رسیدن آهنگ‌ها کامل می‌شود.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: فضای دیسک کم است: کمی جا آزاد کن تا ادامه بدهد
@@ -14717,9 +14813,17 @@ t-c0ffc7df = فایل .zip یا .csv از Exportify و فایل .zip که خود
 # tr: آهنگ‌های موردعلاقه، لیست‌های پخش و آلبوم‌های ذخیره‌شده‌ات به اینجا می‌آیند. آنچه داری فوراً اضافه می‌شود.
 t-7d5754cd = آهنگ‌های موردعلاقه، لیست‌های پخش و آلبوم‌های ذخیره‌شده‌ات به اینجا می‌آیند. آنچه داری فوراً اضافه می‌شود.
 
+# pt: Só a lista de músicas
+# tr: فقط فهرست آهنگ‌ها
+t-08cbb52e = فقط فهرست آهنگ‌ها
+
 # pt: Só as curtidas
 # tr: فقط آهنگ‌های موردعلاقه
 t-8946065b = فقط آهنگ‌های موردعلاقه
+
+# pt: Trazer de novo atualiza
+# tr: آوردن دوباره، به‌روزرسانی می‌کند
+t-dd8fdb27 = آوردن دوباره، به‌روزرسانی می‌کند
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: دوباره آوردن فقط موارد جدید را اضافه می‌کند. تغییراتی که اینجا داده‌ای می‌ماند.
@@ -14737,9 +14841,17 @@ t-d876f02c = آوردن به Audiophile
 # tr: همه‌اش در یک روز جا می‌شود
 t-6b04beb9 = همه‌اش در یک روز جا می‌شود
 
+# pt: Títulos de vídeo são bagunçados
+# tr: عنوان ویدیوها درهم‌ریخته است
+t-ef83f487 = عنوان ویدیوها درهم‌ریخته است
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: هر {n} دقیقه یک جستجو، عمداً آهسته تا حساب Soulseek شما مسدود نشود: {tempo} برای بقیه.
 t-c6e071ac = هر { $n } دقیقه یک جستجو، عمداً آهسته تا حساب Soulseek شما مسدود نشود: { $tempo } برای بقیه.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: یک لیست پخش YouTube یا YouTube Music به اینجا می‌آید. آنچه دارید فوراً وارد می‌شود و بقیه از طریق خط پردازش می‌آید.
+t-5255694c = یک لیست پخش YouTube یا YouTube Music به اینجا می‌آید. آنچه دارید فوراً وارد می‌شود و بقیه از طریق خط پردازش می‌آید.
 
 # pt: Ver as playlists
 # tr: دیدن لیست‌های پخش
@@ -16084,6 +16196,10 @@ t-abed719c = توجه
 # pt: Não consegui trazer do Spotify: {e}
 # tr: نتوانستم از Spotify بیاورم: {e}
 t-762b1e47 = نتوانستم از Spotify بیاورم: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: نتوانستم از YouTube بیاورم: {e}
+t-23c38e9a = نتوانستم از YouTube بیاورم: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: این فایل را نمی‌شناسم. فایل .zip یا .csv از Exportify یا فایل .zip که Spotify می‌فرستد مناسب است.

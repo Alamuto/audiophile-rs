@@ -3148,6 +3148,10 @@ t-70eb465d = קובץ lrc.
 # tr: תגיות הקובץ
 t-df019b42 = תגיות הקובץ
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: לא הצלחתי לקרוא את הפלייליסט הזה. הוא חייב להיות ציבורי או לא רשום.
+t-50debac3 = לא הצלחתי לקרוא את הפלייליסט הזה. הוא חייב להיות ציבורי או לא רשום.
+
 # pt: Esperando o Soulseek
 # tr: ממתין ל-Soulseek
 t-82952cc2 = ממתין ל-Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = הגישה בוטלה ב-Last.fm: התחברו מחדש
 # tr: האסימון כבר לא תקף: הדביקו חדש
 t-bf1cda3d = האסימון כבר לא תקף: הדביקו חדש
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: הקישור הזה אינו של פלייליסט מ-YouTube או מ-YouTube Music.
+t-88b728aa = הקישור הזה אינו של פלייליסט מ-YouTube או מ-YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: פלייליסט של YouTube
+t-ad993cc1 = פלייליסט של YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: הרצועה הזו כבר לא באוסף של המחשב
 t-5ef1cd09 = הרצועה הזו כבר לא באוסף של המחשב
@@ -4251,6 +4263,10 @@ t-3596dbcb = יותר מדי ניסיונות; המתינו כמה דקות
 # pt: Não deu para criar a lista Amei: {e}
 # tr: לא ניתן ליצור את רשימת "אהבתי": {e}
 t-17cdc99a = לא ניתן ליצור את רשימת "אהבתי": { $e }
+
+# pt: Trazer do YouTube
+# tr: ייבוא מ-YouTube
+t-2b6085f9 = ייבוא מ-YouTube
 
 # pt:  · até {a0}
 # tr:  · עד {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = תתקבל הודעה כשייצא משהו חדש של { $nome }
 # tr: יש להעתיק קישור של שיר או אלבום ולנסות שוב
 t-2d471a7d = יש להעתיק קישור של שיר או אלבום ולנסות שוב
 
+# pt: Lendo a playlist…
+# tr: קורא את הפלייליסט…
+t-c9845b64 = קורא את הפלייליסט…
+
 # pt: Link recebido: vendo que música é
 # tr: הקישור התקבל: מזהים את המוזיקה
 t-e21f9ed5 = הקישור התקבל: מזהים את המוזיקה
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: לא הצלחתי לקרוא את הפלייליסט הזה: {e}
+t-047339fc = לא הצלחתי לקרוא את הפלייליסט הזה: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: לא ניתן לשמור: {e}
 t-7dc8589a = לא ניתן לשמור: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: מבקש את השירים של הפלייליסט
+t-190a10d0 = מבקש את השירים של הפלייליסט
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: מבקש את {a0} השירים של הפלייליסט
+t-58dd8b0d = מבקש את { $a0 } השירים של הפלייליסט
 
 # pt: disco novo
 # tr: אלבום חדש
@@ -7309,13 +7341,13 @@ t-fb1777cc = עצור: { $a0 } מתוך { $a1 } שהתבקשו
 # tr: {a0} התבקשו: התור מחפש ומוריד
 t-6fecb472 = { $a0 } התבקשו: התור מחפש ומוריד
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: אני לא יכול לקרוא את השירים מהפלייליסט הזה. פלייליסטים של Spotify ו-YouTube עובדים; מאתרים אחרים, הדבק קישור לשיר או לאלבום.
+t-fd4a8629 = אני לא יכול לקרוא את השירים מהפלייליסט הזה. פלייליסטים של Spotify ו-YouTube עובדים; מאתרים אחרים, הדבק קישור לשיר או לאלבום.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: הקישור הזה הוא של אלבום או פלייליסט. הדבק כאן את הקישור של שיר בודד.
 t-67c3eef5 = הקישור הזה הוא של אלבום או פלייליסט. הדבק כאן את הקישור של שיר בודד.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: הקישור הזה הוא של פלייליסט. הדבק קישור של שיר או של אלבום.
-t-a7e0d03d = הקישור הזה הוא של פלייליסט. הדבק קישור של שיר או של אלבום.
 
 # pt: Nome ou link
 # tr: שם או קישור
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ או גלגל העכבר מחליפים · S שומר · En
 # tr: מעקב: הודעה כשיוצא אלבום חדש
 t-2db9f3c8 = מעקב: הודעה כשיוצא אלבום חדש
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: כל שיר הופך לבקשה בפס הייצור. מקישור מגיעים עד 50 שירים מ-Spotify או 100 מ-YouTube; ביותר, האפליקציה מציעה להביא את הפלייליסט כולו.
+t-a9cd2463 = כל שיר הופך לבקשה בפס הייצור. מקישור מגיעים עד 50 שירים מ-Spotify או 100 מ-YouTube; ביותר, האפליקציה מציעה להביא את הפלייליסט כולו.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: כדאי לבדוק את האיות, או לחפש ישירות ב-Soulseek.
 t-aaebc728 = כדאי לבדוק את האיות, או לחפש ישירות ב-Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = העברה
 # pt: Trazer a música deste link
 # tr: הבאת השיר מהקישור
 t-b3f33a1f = הבאת השיר מהקישור
+
+# pt: Trazer as músicas desta playlist
+# tr: הבא את השירים של הפלייליסט הזה
+t-9de4de2b = הבא את השירים של הפלייליסט הזה
 
 # pt: Trazer o álbum deste link
 # tr: הבאת האלבום מהקישור
@@ -12433,9 +12473,9 @@ t-84524be9 = זה עשוי לקחת כמה שניות.
 # tr: חיפוש
 t-bf378159 = חיפוש
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: חפשו שיר או הדביקו קישור. מה שתביאו עובר דרך פס הייצור.
-t-deaecabe = חפשו שיר או הדביקו קישור. מה שתביאו עובר דרך פס הייצור.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: חפש שיר או הדבק קישור לשיר, לאלבום או לפלייליסט של Spotify או YouTube. כל מה שתביא עובר דרך פס הייצור.
+t-43eff7b5 = חפש שיר או הדבק קישור לשיר, לאלבום או לפלייליסט של Spotify או YouTube. כל מה שתביא עובר דרך פס הייצור.
 
 # pt: Sincronizada
 # tr: מסונכרנות
@@ -14529,6 +14569,10 @@ t-9f4bea12 = פס הייצור מצא יותר מגרסה אחת
 # tr: פס הייצור כבוי: הוא זה שמוריד את המוזיקה
 t-d360aa58 = פס הייצור כבוי: הוא זה שמוריד את המוזיקה
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: הבאה חוזרת של אותו פלייליסט מוסיפה רק את השירים החדשים, בלי לחזור על דבר.
+t-ee7e1c66 = הבאה חוזרת של אותו פלייליסט מוסיפה רק את השירים החדשים, בלי לחזור על דבר.
+
 # pt: Abra o Exportify no navegador
 # tr: פתח את Exportify בדפדפן
 t-2b076fd0 = פתח את Exportify בדפדפן
@@ -14569,6 +14613,10 @@ t-f9de7604 = החיפושים מושהים: Soulseek הפסיק להגיב לח�
 # tr: לחץ על “{a0}”, התחבר עם Spotify ואז לחץ על “{a1}”. עם הרבה פלייליסטים, זה עשוי לקחת כמה דקות.
 t-21fd3c9b = לחץ על “{ $a0 }”, התחבר עם Spotify ואז לחץ על “{ $a1 }”. עם הרבה פלייליסטים, זה עשוי לקחת כמה דקות.
 
+# pt: Cole o link da playlist
+# tr: הדבק את קישור הפלייליסט
+t-d25446e4 = הדבק את קישור הפלייליסט
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: השוואה לאוסף שלך: {a0} מתוך {a1} רצועות
 t-2f27e5d6 = השוואה לאוסף שלך: { $a0 } מתוך { $a1 } רצועות
@@ -14584,6 +14632,10 @@ t-66306b23 = השמט
 # pt: Downloads do Spotify em pausa
 # tr: הורדות Spotify בהשהיה
 t-e1f37e67 = הורדות Spotify בהשהיה
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: הוא חייב להיות ציבורי או לא רשום. קישורים של YouTube ו-YouTube Music עובדים.
+t-32113b70 = הוא חייב להיות ציבורי או לא רשום. קישורים של YouTube ו-YouTube Music עובדים.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: מסומן כמגיע מ-Spotify ולא נשלח ל-Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = ממתין לקובץ בתיקיית הורדות…
 # tr: ממתין ל-{a0} מ-Spotify
 t-07acb5d4 = ממתין ל-{ $a0 } מ-Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: הפלייליסט הזה עשוי להכיל יותר מ-{a0} שירים
+t-cc5df25e = הפלייליסט הזה עשוי להכיל יותר מ-{ $a0 } שירים
+
 # pt: Exporte tudo
 # tr: ייצא הכול
 t-d568f618 = ייצא הכול
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = נשארו בערך { $a0 } ימים
 # tr: כבר יש לך את הקובץ? גרור לכאן
 t-e8e50cbd = כבר יש לך את הקובץ? גרור לכאן
 
+# pt: Lendo a lista de músicas da playlist
+# tr: קורא את רשימת השירים של הפלייליסט
+t-bdb58910 = קורא את רשימת השירים של הפלייליסט
+
+# pt: Lendo a playlist do YouTube
+# tr: קורא את פלייליסט YouTube
+t-bfb69440 = קורא את פלייליסט YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: קורא את מה שהגיע מ-Spotify
 t-7346d141 = קורא את מה שהגיע מ-Spotify
+
+# pt: Ler a playlist
+# tr: קרא את הפלייליסט
+t-87a76c7f = קרא את הפלייליסט
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: זה לוקח בערך {a0} ימים. אפשר להשהות מתי שרוצים.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = ב-Soulseek משתנה מי מחובר: אנסה שוב לבד בע
 # tr: לא נמצאו: {a0}
 t-b888b940 = לא נמצאו: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile קורא רק את שמות הפלייליסט ולעולם לא מוריד את הקול מ-YouTube. מה שחסר מתבקש דרך פס הייצור, כמו כל בקשה.
+t-c333e59e = Audiophile קורא רק את שמות הפלייליסט ולעולם לא מוריד את הקול מ-YouTube. מה שחסר מתבקש דרך פס הייצור, כמו כל בקשה.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify הופך את שמות הפלייליסטים לאותיות קטנות. אפשר לשנות אותם אחר כך.
 t-f7902a31 = Exportify הופך את שמות הפלייליסטים לאותיות קטנות. אפשר לשנות אותם אחר כך.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify הופך את שמות הפלייליסטים לאותי�
 # tr: הקובץ מזוהה לבד ברגע שההורדה מסתיימת.
 t-591b7aed = הקובץ מזוהה לבד ברגע שההורדה מסתיימת.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: האמן והשיר נלקחים מהכותרת של כל סרטון. כשאין ודאות, השיר עובר אליך לבדיקה לפני שיתווסף.
+t-47d793a3 = האמן והשיר נלקחים מהכותרת של כל סרטון. כשאין ודאות, השיר עובר אליך לבדיקה לפני שיתווסף.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: המכסה של היום נגמרה. זה ימשיך לבד מחר.
 t-9e9b6c04 = המכסה של היום נגמרה. זה ימשיך לבד מחר.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: הקישור מ-Spotify מציג רק את {a0} הראשונים של „{a1}”. כדי להביא את הפלייליסט כולו, הבא אותו מ-Spotify דרך Exportify: הוא ייווצר כאן עם כל השירים.
+t-7e239baa = הקישור מ-Spotify מציג רק את { $a0 } הראשונים של „{ $a1 }”. כדי להביא את הפלייליסט כולו, הבא אותו מ-Spotify דרך Exportify: הוא ייווצר כאן עם כל השירים.
+
 # pt: O que você já ouviu → Histórico
 # tr: מה ששמעת כבר ← היסטוריה
 t-df66952f = מה ששמעת כבר ← היסטוריה
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: השמות נלקחו מהכותרת של כל סרטון. את מה שנותר בספק אפשר לבדוק מאוחר יותר, בהתקדמות.
+t-c5300816 = השמות נלקחו מהכותרת של כל סרטון. את מה שנותר בספק אפשר לבדוק מאוחר יותר, בהתקדמות.
 
 # pt: Para conferir
 # tr: לבדיקה
@@ -14697,9 +14781,21 @@ t-f77a20f6 = התבקש
 # tr: בקש מ-Spotify
 t-c7dc985d = בקש מ-Spotify
 
+# pt: Pedir só as {a0}
+# tr: בקש רק את {a0}
+t-712077d1 = בקש רק את { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: דרך פס הייצור, קודם השירים שאהבת
 t-cc67b7c5 = דרך פס הייצור, קודם השירים שאהבת
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: דרך פס הייצור, בסדר הפלייליסט
+t-2cb407b1 = דרך פס הייצור, בסדר הפלייליסט
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: כאן רק {a0} הראשונים של „{a1}” הופכים לבקשות. כדי להביא את הפלייליסט כולו, הבא אותו מ-YouTube: הוא ייווצר כאן וימלא ככל שהשירים יגיעו.
+t-697f7b2f = כאן רק { $a0 } הראשונים של „{ $a1 }” הופכים לבקשות. כדי להביא את הפלייליסט כולו, הבא אותו מ-YouTube: הוא ייווצר כאן וימלא ככל שהשירים יגיעו.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: מעט מקום בדיסק: פנה קצת מקום כדי להמשיך
@@ -14717,9 +14813,17 @@ t-c0ffc7df = מתאים ל-.zip או ל-.csv מ-Exportify, ול-.zip ש-Spotify 
 # tr: השירים שאהבת, הפלייליסטים והאלבומים השמורים שלך מגיעים לכאן. מה שכבר יש לך נכנס מיד.
 t-7d5754cd = השירים שאהבת, הפלייליסטים והאלבומים השמורים שלך מגיעים לכאן. מה שכבר יש לך נכנס מיד.
 
+# pt: Só a lista de músicas
+# tr: רק רשימת השירים
+t-08cbb52e = רק רשימת השירים
+
 # pt: Só as curtidas
 # tr: רק השירים שאהבת
 t-8946065b = רק השירים שאהבת
+
+# pt: Trazer de novo atualiza
+# tr: הבאה מחדש מעדכנת
+t-dd8fdb27 = הבאה מחדש מעדכנת
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: הבאה חוזרת מוסיפה רק את החדש. מה ששינית כאן נשאר.
@@ -14737,9 +14841,17 @@ t-d876f02c = הבא ל-Audiophile
 # tr: הכול נכנס ביום אחד
 t-6b04beb9 = הכול נכנס ביום אחד
 
+# pt: Títulos de vídeo são bagunçados
+# tr: כותרות הסרטונים מבולגנות
+t-ef83f487 = כותרות הסרטונים מבולגנות
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: חיפוש אחד כל {n} דק׳, לאט בכוונה כדי שחשבון ה-Soulseek שלך לא ייחסם: {tempo} לשאר.
 t-c6e071ac = חיפוש אחד כל { $n } דק׳, לאט בכוונה כדי שחשבון ה-Soulseek שלך לא ייחסם: { $tempo } לשאר.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: פלייליסט של YouTube או YouTube Music מגיע לכאן. מה שכבר יש לך נכנס מיד, והשאר מגיע דרך פס הייצור.
+t-5255694c = פלייליסט של YouTube או YouTube Music מגיע לכאן. מה שכבר יש לך נכנס מיד, והשאר מגיע דרך פס הייצור.
 
 # pt: Ver as playlists
 # tr: הצג את הפלייליסטים
@@ -16084,6 +16196,10 @@ t-abed719c = שימו לב
 # pt: Não consegui trazer do Spotify: {e}
 # tr: לא הצלחתי להביא מ-Spotify: {e}
 t-762b1e47 = לא הצלחתי להביא מ-Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: לא הצלחתי להביא מ-YouTube: {e}
+t-23c38e9a = לא הצלחתי להביא מ-YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: לא זיהיתי את הקובץ הזה. מתאים קובץ .zip או .csv מ-Exportify, או קובץ ה-.zip ש-Spotify שולח.

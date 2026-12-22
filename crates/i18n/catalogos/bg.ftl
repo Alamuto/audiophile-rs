@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc файл
 # tr: тагове на файла
 t-df019b42 = тагове на файла
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Не можах да прочета този плейлист. Той трябва да е публичен или непубликуван.
+t-50debac3 = Не можах да прочета този плейлист. Той трябва да е публичен или непубликуван.
+
 # pt: Esperando o Soulseek
 # tr: Чакане на Soulseek
 t-82952cc2 = Чакане на Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = достъпът е отнет в Last.fm: влезте отнов�
 # tr: токенът вече не е валиден: поставете нов
 t-bf1cda3d = токенът вече не е валиден: поставете нов
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Този линк не е от плейлист в YouTube или YouTube Music.
+t-88b728aa = Този линк не е от плейлист в YouTube или YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Плейлист от YouTube
+t-ad993cc1 = Плейлист от YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: това парче вече го няма в колекцията на PC
 t-5ef1cd09 = това парче вече го няма в колекцията на PC
@@ -4251,6 +4263,10 @@ t-3596dbcb = твърде много опити; изчакайте няколк
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Списъкът „Любими“ не можа да се създаде: {e}
 t-17cdc99a = Списъкът „Любими“ не можа да се създаде: { $e }
+
+# pt: Trazer do YouTube
+# tr: Импортирай от YouTube
+t-2b6085f9 = Импортирай от YouTube
 
 # pt:  · até {a0}
 # tr:  · до {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Ще разбереш, когато { $nome } издаде нещо
 # tr: Копирай връзката на песен или албум и опитай пак
 t-2d471a7d = Копирай връзката на песен или албум и опитай пак
 
+# pt: Lendo a playlist…
+# tr: Четене на плейлиста…
+t-c9845b64 = Четене на плейлиста…
+
 # pt: Link recebido: vendo que música é
 # tr: Връзката е получена: разпознаване на музиката
 t-e21f9ed5 = Връзката е получена: разпознаване на музиката
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Не можах да прочета този плейлист: {e}
+t-047339fc = Не можах да прочета този плейлист: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Не можа да се запише: {e}
 t-7dc8589a = Не можа да се запише: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Заявяване на песните от плейлиста
+t-190a10d0 = Заявяване на песните от плейлиста
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Заявяване на {a0} песни от плейлиста
+t-58dd8b0d = Заявяване на { $a0 } песни от плейлиста
 
 # pt: disco novo
 # tr: нов албум
@@ -7309,13 +7341,13 @@ t-fb1777cc = Спряно: { $a0 } от { $a1 } заявени
 # tr: {a0} заявени: опашката търси и изтегля
 t-6fecb472 = { $a0 } заявени: опашката търси и изтегля
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Не мога да прочета песните от този плейлист. Работят плейлистите от Spotify и YouTube; от други сайтове постави линк към песен или албум.
+t-fd4a8629 = Не мога да прочета песните от този плейлист. Работят плейлистите от Spotify и YouTube; от други сайтове постави линк към песен или албум.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Този линк е към албум или плейлист. Тук поставете линк на една песен.
 t-67c3eef5 = Този линк е към албум или плейлист. Тук поставете линк на една песен.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Този линк е към плейлист. Поставете линк на песен или албум.
-t-a7e0d03d = Този линк е към плейлист. Поставете линк на песен или албум.
 
 # pt: Nome ou link
 # tr: Име или връзка
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ или колелцето на мишката сменят 
 # tr: Следвай: известява за нов албум
 t-2db9f3c8 = Следвай: известява за нов албум
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Всяка песен става заявка за конвейера. От линк идват до 50 песни от Spotify или 100 от YouTube; при повече приложението предлага да се вземе целият плейлист.
+t-a9cd2463 = Всяка песен става заявка за конвейера. От линк идват до 50 песни от Spotify или 100 от YouTube; при повече приложението предлага да се вземе целият плейлист.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Провери изписването или търси направо в Soulseek.
 t-aaebc728 = Провери изписването или търси направо в Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Пренеси
 # pt: Trazer a música deste link
 # tr: Вземи песента от тази връзка
 t-b3f33a1f = Вземи песента от тази връзка
+
+# pt: Trazer as músicas desta playlist
+# tr: Вземи песните от този плейлист
+t-9de4de2b = Вземи песните от този плейлист
 
 # pt: Trazer o álbum deste link
 # tr: Вземи албума от тази връзка
@@ -12433,9 +12473,9 @@ t-84524be9 = Може да отнеме няколко секунди.
 # tr: Търси
 t-bf378159 = Търси
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Потърсете песен или поставете връзка. Това, което донесете, минава през Конвейера.
-t-deaecabe = Потърсете песен или поставете връзка. Това, което донесете, минава през Конвейера.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Търси песен или постави линк към песен, албум или плейлист от Spotify или YouTube. Всичко, което вземеш, минава през конвейера.
+t-43eff7b5 = Търси песен или постави линк към песен, албум или плейлист от Spotify или YouTube. Всичко, което вземеш, минава през конвейера.
 
 # pt: Sincronizada
 # tr: Синхронизиран
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Конвейерът намери повече от една вер
 # tr: Конвейерът е изключен: той сваля музиката
 t-d360aa58 = Конвейерът е изключен: той сваля музиката
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Ако вземеш същия плейлист отново, се добавят само новите песни, без повторение.
+t-ee7e1c66 = Ако вземеш същия плейлист отново, се добавят само новите песни, без повторение.
+
 # pt: Abra o Exportify no navegador
 # tr: Отвори Exportify в браузъра си
 t-2b076fd0 = Отвори Exportify в браузъра си
@@ -14569,6 +14613,10 @@ t-f9de7604 = Търсенията са на пауза: Soulseek спря да �
 # tr: Кликни на „{a0}“, влез със Spotify и после кликни на „{a1}“. При много плейлисти може да отнеме няколко минути.
 t-21fd3c9b = Кликни на „{ $a0 }“, влез със Spotify и после кликни на „{ $a1 }“. При много плейлисти може да отнеме няколко минути.
 
+# pt: Cole o link da playlist
+# tr: Постави линка към плейлиста
+t-d25446e4 = Постави линка към плейлиста
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Сравнение с колекцията ти: {a0} от {a1} песни
 t-2f27e5d6 = Сравнение с колекцията ти: { $a0 } от { $a1 } песни
@@ -14584,6 +14632,10 @@ t-66306b23 = Пропусни
 # pt: Downloads do Spotify em pausa
 # tr: Сваляне от Spotify на пауза
 t-e1f37e67 = Сваляне от Spotify на пауза
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Трябва да е публичен или непубликуван. Работят линкове от YouTube и YouTube Music.
+t-32113b70 = Трябва да е публичен или непубликуван. Работят линкове от YouTube и YouTube Music.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Отбелязва се като дошло от Spotify и не се изпраща към Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Чакане на файла в папката Изтегляния
 # tr: Чакане на {a0} от Spotify
 t-07acb5d4 = Чакане на { $a0 } от Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Този плейлист може да има повече от {a0} песни
+t-cc5df25e = Този плейлист може да има повече от { $a0 } песни
+
 # pt: Exporte tudo
 # tr: Експортирай всичко
 t-d568f618 = Експортирай всичко
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Още около { $a0 } дни
 # tr: Вече имаш файла? Пусни го тук
 t-e8e50cbd = Вече имаш файла? Пусни го тук
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Четене на списъка с песни от плейлиста
+t-bdb58910 = Четене на списъка с песни от плейлиста
+
+# pt: Lendo a playlist do YouTube
+# tr: Четене на плейлиста от YouTube
+t-bfb69440 = Четене на плейлиста от YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: Четене на това, което дойде от Spotify
 t-7346d141 = Четене на това, което дойде от Spotify
+
+# pt: Ler a playlist
+# tr: Прочети плейлиста
+t-87a76c7f = Прочети плейлиста
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Отнема около {a0} дни. Можеш да спреш, когато поискаш.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = В Soulseek се сменя кой е на линия: ще опи�
 # tr: Не са намерени: {a0}
 t-b888b940 = Не са намерени: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile чете имената на плейлиста и никога не сваля звука от YouTube. Липсващото се заявява през конвейера, както всяка заявка.
+t-c333e59e = Audiophile чете имената на плейлиста и никога не сваля звука от YouTube. Липсващото се заявява през конвейера, както всяка заявка.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify превръща имената на плейлистите в малки букви. По-късно можеш да ги преименуваш.
 t-f7902a31 = Exportify превръща имената на плейлистите в малки букви. По-късно можеш да ги преименуваш.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify превръща имената на плейлистит
 # tr: Файлът се разпознава сам веднага щом свалянето приключи.
 t-591b7aed = Файлът се разпознава сам веднага щом свалянето приключи.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Изпълнителят и песента се вземат от заглавието на всяко видео. Когато не е сигурно, песента отива при теб за проверка, преди да се добави.
+t-47d793a3 = Изпълнителят и песента се вземат от заглавието на всяко видео. Когато не е сигурно, песента отива при теб за проверка, преди да се добави.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Дневният лимит е изчерпан. Продължава сам утре.
 t-9e9b6c04 = Дневният лимит е изчерпан. Продължава сам утре.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Линкът от Spotify показва само първите {a0} от „{a1}“. За целия плейлист вземи го от Spotify чрез Exportify: ще се създаде тук с всички песни.
+t-7e239baa = Линкът от Spotify показва само първите { $a0 } от „{ $a1 }“. За целия плейлист вземи го от Spotify чрез Exportify: ще се създаде тук с всички песни.
+
 # pt: O que você já ouviu → Histórico
 # tr: Какво вече си слушал → История
 t-df66952f = Какво вече си слушал → История
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Имената са взети от заглавието на всяко видео. Съмнителното можеш да провериш по-късно, в хода.
+t-c5300816 = Имената са взети от заглавието на всяко видео. Съмнителното можеш да провериш по-късно, в хода.
 
 # pt: Para conferir
 # tr: За проверка
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Поискано
 # tr: Поискай от Spotify
 t-c7dc985d = Поискай от Spotify
 
+# pt: Pedir só as {a0}
+# tr: Заявявай само {a0}
+t-712077d1 = Заявявай само { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: През Конвейера, първо любимите песни
 t-cc67b7c5 = През Конвейера, първо любимите песни
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: През конвейера, в реда на плейлиста
+t-2cb407b1 = През конвейера, в реда на плейлиста
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Тук само първите {a0} от „{a1}“ стават заявки. За целия плейлист вземи го от YouTube: ще се създаде тук и ще се допълва, докато песните пристигат.
+t-697f7b2f = Тук само първите { $a0 } от „{ $a1 }“ стават заявки. За целия плейлист вземи го от YouTube: ще се създаде тук и ще се допълва, докато песните пристигат.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Малко място на диска: освободи малко, за да продължиш
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Работи с .zip или .csv от Exportify и с .zip, кой�
 # tr: Любимите ти песни, плейлисти и запазени албуми идват тук. Това, което вече имаш, влиза веднага.
 t-7d5754cd = Любимите ти песни, плейлисти и запазени албуми идват тук. Това, което вече имаш, влиза веднага.
 
+# pt: Só a lista de músicas
+# tr: Само списъкът с песни
+t-08cbb52e = Само списъкът с песни
+
 # pt: Só as curtidas
 # tr: Само любимите
 t-8946065b = Само любимите
+
+# pt: Trazer de novo atualiza
+# tr: Ново вземане обновява
+t-dd8fdb27 = Ново вземане обновява
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Ново импортиране добавя само новото. Каквото си променил тук, остава.
@@ -14737,9 +14841,17 @@ t-d876f02c = Към Audiophile
 # tr: Всичко се събира в един ден
 t-6b04beb9 = Всичко се събира в един ден
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Заглавията на видеата са разхвърляни
+t-ef83f487 = Заглавията на видеата са разхвърляни
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Едно търсене на {n} мин, нарочно бавно, за да не се блокира акаунтът ти в Soulseek: {tempo} за останалото.
 t-c6e071ac = Едно търсене на { $n } мин, нарочно бавно, за да не се блокира акаунтът ти в Soulseek: { $tempo } за останалото.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Плейлист от YouTube или YouTube Music идва тук. Какво вече имаш, влиза веднага, а останалото идва през конвейера.
+t-5255694c = Плейлист от YouTube или YouTube Music идва тук. Какво вече имаш, влиза веднага, а останалото идва през конвейера.
 
 # pt: Ver as playlists
 # tr: Виж плейлистите
@@ -16084,6 +16196,10 @@ t-abed719c = внимание
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Не успях да импортирам от Spotify: {e}
 t-762b1e47 = Не успях да импортирам от Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Не можах да взема от YouTube: {e}
+t-23c38e9a = Не можах да взема от YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Не разпознавам този файл. Става .zip или .csv от Exportify, или .zip, който изпраща Spotify.

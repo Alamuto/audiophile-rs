@@ -3145,6 +3145,10 @@ t-70eb465d = {""}.lrc file
 # tr: file tags
 t-df019b42 = file tags
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: I couldn't read this playlist. It must be public or unlisted.
+t-50debac3 = I couldn't read this playlist. It must be public or unlisted.
+
 # pt: Esperando o Soulseek
 # tr: Waiting for Soulseek
 t-82952cc2 = Waiting for Soulseek
@@ -4077,6 +4081,14 @@ t-28c1e3da = access was revoked on Last.fm: sign in again
 # tr: the token no longer works: paste a new one
 t-bf1cda3d = the token no longer works: paste a new one
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: This link isn't from a YouTube or YouTube Music playlist.
+t-88b728aa = This link isn't from a YouTube or YouTube Music playlist.
+
+# pt: Playlist do YouTube
+# tr: YouTube playlist
+t-ad993cc1 = YouTube playlist
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: this track is no longer in the PC collection
 t-5ef1cd09 = this track is no longer in the PC collection
@@ -4248,6 +4260,10 @@ t-3596dbcb = too many attempts; wait a few minutes
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Couldn't create the Loved list: {e}
 t-17cdc99a = Couldn't create the Loved list: { $e }
+
+# pt: Trazer do YouTube
+# tr: Bring from YouTube
+t-2b6085f9 = Bring from YouTube
 
 # pt:  · até {a0}
 # tr:  · up to {a0}
@@ -5073,13 +5089,29 @@ t-a62f1404 = You'll be told when { $nome } releases something new
 # tr: Copy the link of a song or album and try again
 t-2d471a7d = Copy the link of a song or album and try again
 
+# pt: Lendo a playlist…
+# tr: Reading the playlist…
+t-c9845b64 = Reading the playlist…
+
 # pt: Link recebido: vendo que música é
 # tr: Link received: finding out what it is
 t-e21f9ed5 = Link received: finding out what it is
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: I couldn't read this playlist: {e}
+t-047339fc = I couldn't read this playlist: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Couldn't save: {e}
 t-7dc8589a = Couldn't save: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Requesting the playlist's songs
+t-190a10d0 = Requesting the playlist's songs
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Requesting the playlist's {a0} songs
+t-58dd8b0d = Requesting the playlist's { $a0 } songs
 
 # pt: disco novo
 # tr: new release
@@ -7306,13 +7338,13 @@ t-fb1777cc = Stopped: { $a0 } of { $a1 } requested
 # tr: {a0} requested: the pipeline searches and downloads
 t-6fecb472 = { $a0 } requested: the pipeline searches and downloads
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: I can't read the songs from this playlist. Spotify and YouTube playlists work; for other sites, paste the link of a song or an album.
+t-fd4a8629 = I can't read the songs from this playlist. Spotify and YouTube playlists work; for other sites, paste the link of a song or an album.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: This is the link of an album or a playlist. Paste the link of a single song here.
 t-67c3eef5 = This is the link of an album or a playlist. Paste the link of a single song here.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: This is a playlist link. Paste the link of a song or an album.
-t-a7e0d03d = This is a playlist link. Paste the link of a song or an album.
 
 # pt: Nome ou link
 # tr: Name or link
@@ -8142,6 +8174,10 @@ t-f0b0b60a = ↑ ↓ or the mouse wheel switch · S saves · Enter plays the who
 # tr: Follow: tells you when a new record comes out
 t-2db9f3c8 = Follow: tells you when a new record comes out
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Each song becomes a request in the Pipeline. From a link, up to 50 Spotify or 100 YouTube songs come; with more, the app offers to bring the whole playlist.
+t-a9cd2463 = Each song becomes a request in the Pipeline. From a link, up to 50 Spotify or 100 YouTube songs come; with more, the app offers to bring the whole playlist.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Check the spelling, or search straight on Soulseek.
 t-aaebc728 = Check the spelling, or search straight on Soulseek.
@@ -8213,6 +8249,10 @@ t-49cfe3c3 = Bring over
 # pt: Trazer a música deste link
 # tr: Get the song from this link
 t-b3f33a1f = Get the song from this link
+
+# pt: Trazer as músicas desta playlist
+# tr: Bring this playlist's songs
+t-9de4de2b = Bring this playlist's songs
 
 # pt: Trazer o álbum deste link
 # tr: Get the album from this link
@@ -12430,9 +12470,9 @@ t-84524be9 = This may take a few seconds.
 # tr: Search
 t-bf378159 = Search
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Search for a song or paste a link. What you bring goes through the Pipeline.
-t-deaecabe = Search for a song or paste a link. What you bring goes through the Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Search for a song or paste a link to a song, album or Spotify or YouTube playlist. Whatever you bring goes through the Pipeline.
+t-43eff7b5 = Search for a song or paste a link to a song, album or Spotify or YouTube playlist. Whatever you bring goes through the Pipeline.
 
 # pt: Sincronizada
 # tr: Synced
@@ -14526,6 +14566,10 @@ t-9f4bea12 = The Pipeline found more than one version
 # tr: The Pipeline is off: it is what downloads the music
 t-d360aa58 = The Pipeline is off: it is what downloads the music
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Bringing the same playlist again only adds the new songs, without repeating anything.
+t-ee7e1c66 = Bringing the same playlist again only adds the new songs, without repeating anything.
+
 # pt: Abra o Exportify no navegador
 # tr: Open Exportify in your browser
 t-2b076fd0 = Open Exportify in your browser
@@ -14566,6 +14610,10 @@ t-f9de7604 = Searches paused: Soulseek stopped responding to your searches. I'll
 # tr: Click “{a0}”, sign in with Spotify, then click “{a1}”. With many playlists, it can take a few minutes.
 t-21fd3c9b = Click “{ $a0 }”, sign in with Spotify, then click “{ $a1 }”. With many playlists, it can take a few minutes.
 
+# pt: Cole o link da playlist
+# tr: Paste the playlist link
+t-d25446e4 = Paste the playlist link
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Comparing with your collection: {a0} of {a1} tracks
 t-2f27e5d6 = Comparing with your collection: { $a0 } of { $a1 } tracks
@@ -14581,6 +14629,10 @@ t-66306b23 = Leave out
 # pt: Downloads do Spotify em pausa
 # tr: Spotify downloads paused
 t-e1f37e67 = Spotify downloads paused
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: It must be public or unlisted. Both YouTube and YouTube Music links work.
+t-32113b70 = It must be public or unlisted. Both YouTube and YouTube Music links work.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Marked as coming from Spotify and not sent to Last.fm
@@ -14602,6 +14654,10 @@ t-909ea399 = Waiting for the file in the Downloads folder…
 # tr: Waiting for {a0} from Spotify
 t-07acb5d4 = Waiting for { $a0 } from Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: This playlist may have more than {a0} songs
+t-cc5df25e = This playlist may have more than { $a0 } songs
+
 # pt: Exporte tudo
 # tr: Export everything
 t-d568f618 = Export everything
@@ -14618,9 +14674,21 @@ t-7e1ecc45 = About { $a0 } days to go
 # tr: Already have the file? Drop it here
 t-e8e50cbd = Already have the file? Drop it here
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Reading the playlist's song list
+t-bdb58910 = Reading the playlist's song list
+
+# pt: Lendo a playlist do YouTube
+# tr: Reading the YouTube playlist
+t-bfb69440 = Reading the YouTube playlist
+
 # pt: Lendo o que veio do Spotify
 # tr: Reading what came from Spotify
 t-7346d141 = Reading what came from Spotify
+
+# pt: Ler a playlist
+# tr: Read the playlist
+t-87a76c7f = Read the playlist
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Takes about {a0} days. You can pause whenever you like.
@@ -14658,6 +14726,10 @@ t-77ffcf9a = On Soulseek, who is online changes: I'll try again on my own in a w
 # tr: Not found: {a0}
 t-b888b940 = Not found: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile reads the playlist names and never downloads YouTube audio. What's missing is requested through the Pipeline, like any request.
+t-c333e59e = Audiophile reads the playlist names and never downloads YouTube audio. What's missing is requested through the Pipeline, like any request.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify turns playlist names into lowercase. You can rename them later.
 t-f7902a31 = Exportify turns playlist names into lowercase. You can rename them later.
@@ -14666,13 +14738,25 @@ t-f7902a31 = Exportify turns playlist names into lowercase. You can rename them 
 # tr: The file is recognised on its own as soon as the download ends.
 t-591b7aed = The file is recognised on its own as soon as the download ends.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: The artist and song come from each video's title. When it's not clear, the song goes to you to check before it's added.
+t-47d793a3 = The artist and song come from each video's title. When it's not clear, the song goes to you to check before it's added.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Today's limit is used up. It continues on its own tomorrow.
 t-9e9b6c04 = Today's limit is used up. It continues on its own tomorrow.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: The Spotify link only shows the first {a0} of “{a1}”. To get the whole playlist, bring it from Spotify with Exportify: it's created here with all the songs.
+t-7e239baa = The Spotify link only shows the first { $a0 } of “{ $a1 }”. To get the whole playlist, bring it from Spotify with Exportify: it's created here with all the songs.
+
 # pt: O que você já ouviu → Histórico
 # tr: What you have already listened to → History
 t-df66952f = What you have already listened to → History
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: The names came from each video's title. Whatever is doubtful you can check later, in progress.
+t-c5300816 = The names came from each video's title. Whatever is doubtful you can check later, in progress.
 
 # pt: Para conferir
 # tr: To check
@@ -14694,9 +14778,21 @@ t-f77a20f6 = Requested
 # tr: Ask Spotify
 t-c7dc985d = Ask Spotify
 
+# pt: Pedir só as {a0}
+# tr: Request only the {a0}
+t-712077d1 = Request only the { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Through the Pipeline, liked songs first
 t-cc67b7c5 = Through the Pipeline, liked songs first
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Through the Pipeline, in playlist order
+t-2cb407b1 = Through the Pipeline, in playlist order
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Here, only the first {a0} of “{a1}” become requests. To get the whole playlist, bring it from YouTube: it's created here and fills in as the songs arrive.
+t-697f7b2f = Here, only the first { $a0 } of “{ $a1 }” become requests. To get the whole playlist, bring it from YouTube: it's created here and fills in as the songs arrive.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Low disk space: free some up to continue
@@ -14714,9 +14810,17 @@ t-c0ffc7df = Works with the .zip or a .csv from Exportify, and the .zip Spotify 
 # tr: Your liked songs, playlists and saved albums come here. What you already have goes in right away.
 t-7d5754cd = Your liked songs, playlists and saved albums come here. What you already have goes in right away.
 
+# pt: Só a lista de músicas
+# tr: Only the song list
+t-08cbb52e = Only the song list
+
 # pt: Só as curtidas
 # tr: Liked songs only
 t-8946065b = Liked songs only
+
+# pt: Trazer de novo atualiza
+# tr: Bringing it again updates it
+t-dd8fdb27 = Bringing it again updates it
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Bringing it again only adds what is new. What you changed here stays.
@@ -14734,9 +14838,17 @@ t-d876f02c = Bring to Audiophile
 # tr: It all fits in one day
 t-6b04beb9 = It all fits in one day
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Video titles are messy
+t-ef83f487 = Video titles are messy
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: One search every {n} min, deliberately slow so your Soulseek account isn't blocked: {tempo} for the rest.
 t-c6e071ac = One search every { $n } min, deliberately slow so your Soulseek account isn't blocked: { $tempo } for the rest.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: A YouTube or YouTube Music playlist comes here. What you already have comes in right away, and the rest comes through the Pipeline.
+t-5255694c = A YouTube or YouTube Music playlist comes here. What you already have comes in right away, and the rest comes through the Pipeline.
 
 # pt: Ver as playlists
 # tr: See the playlists
@@ -16081,6 +16193,10 @@ t-abed719c = attention
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Could not bring from Spotify: {e}
 t-762b1e47 = Could not bring from Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: I couldn't bring it from YouTube: {e}
+t-23c38e9a = I couldn't bring it from YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: I don't recognize this file. The .zip or a .csv from Exportify works, or the .zip that Spotify sends.

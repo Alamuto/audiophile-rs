@@ -99,7 +99,14 @@ playlist "Faltando (bancada)" abrem a página certa) e `pop_baixar` ("Mais tocad
 mostra as três que faltam e "Baixar" pede confirmação; com a esteira desligada nada é baixado). O mundo falso
 guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC. `nav_ficha`
 instala um navegador de mentira no perfil, abre o lápis "Editar a ficha" em Configurações › Plugins e confere o
-diálogo dos campos `home_env` e `home_layout`: um valor ruim fica no diálogo com o erro, o bom grava e fecha.
+diálogo dos campos `home_env` e `home_layout`: um valor ruim fica no diálogo com o erro, o bom grava e fecha. `yt_importar`
+abre a prévia de uma playlist do YouTube pela página falsa dos testes (`core-meta/testes/youtube_pagina.html`,
+dados inventados, nada sai do PC), traz com "Nada agora" e confere a playlist na pasta YouTube; trazer de novo não a
+repete. `plugins_playlist` simula a leitura de um link de playlist da aba Plugins que veio no limite (100 do YouTube,
+50 do Spotify) e confere o aviso: "Pedir só as N" à vista, Cancelar fecha e, no Spotify, o botão principal abre
+"Trazer do Spotify". As capturas `youtube`, `youtube_previa`, `youtube_andamento`, `playlist_grande` e
+`playlist_grande_yt` mostram as mesmas telas sem cliques; `youtube:PAGINA` e `youtube_andamento:PAGINA` usam uma
+página salva.
 
 ## Fora dos pacotes publicados
 

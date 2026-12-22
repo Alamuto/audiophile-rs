@@ -8,6 +8,7 @@
 
 mod casar;
 mod ler;
+pub mod youtube;
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -25,7 +26,7 @@ pub use ler::{ErroLeitura, Fonte, Pacote, reconhecer};
 
 use crate::esteira::Busca;
 use crate::{Erro, Motor, Res};
-use casar::{Indice, Veredito};
+use casar::{Folga, Indice, Veredito};
 use ler::{FaixaSpotify, ler};
 
 /// O site que exporta a conta (código aberto, MIT) e a página do arquivo oficial.
@@ -39,6 +40,8 @@ pub const HISTORICO: &str = "\0historico";
 
 /// A pasta de playlists onde entram as trazidas.
 pub const PASTA: &str = "Spotify";
+/// E as do YouTube.
+pub const PASTA_YOUTUBE: &str = "YouTube";
 
 /// Pedidos do Spotify ainda buscando ao mesmo tempo: sobra busca para o que a pessoa pedir. Quem já está
 /// baixando não ocupa vaga de busca (até a 1.1.0 ocupava, e seis downloads lentos paravam a fila).
@@ -255,7 +258,24 @@ fn associar(i: &mut Item, idx: &Indice, col: &Colecao) {
         })
         .map_or(Veredito::Falta, Veredito::Tem)
     } else {
-        idx.faixa(&alvo(i))
+        let a = alvo(i);
+        match youtube::confianca(&i.chave) {
+            None | Some(youtube::Confianca::Faixa) => idx.faixa(&a),
+            Some(youtube::Confianca::Video) => idx.faixa_com(&a, Folga::VIDEO),
+            // o artista é só o canal: nada é certo, e o título sozinho ainda pode achar
+            Some(youtube::Confianca::Incerta) => match idx.faixa_com(&a, Folga::VIDEO) {
+                Veredito::Tem(n) => Veredito::Duvida(vec![n]),
+                Veredito::Falta => {
+                    let v = idx.so_pelo_titulo(&a, Folga::VIDEO);
+                    if v.is_empty() {
+                        Veredito::Falta
+                    } else {
+                        Veredito::Duvida(v)
+                    }
+                }
+                d => d,
+            },
+        }
     };
     i.caminho.clear();
     i.candidatos.clear();
@@ -336,6 +356,11 @@ impl Motor {
         if pacote.vazio() {
             return Err(Erro::Arquivo(ErroLeitura::Desconhecido.to_string()));
         }
+        self.previa_do_pacote(pacote, andar)
+    }
+
+    /// Compara o que veio (de um arquivo ou de um link) com a coleção, sem mudar nada.
+    fn previa_do_pacote(&self, pacote: Pacote, andar: impl Fn(usize, usize)) -> Res<Previa> {
         let col = self.colecao()?;
         let conhecidos: HashMap<String, Item> = self
             .com_banco(|b| b.spotify_itens())?
@@ -553,8 +578,13 @@ impl Motor {
                 recriar: l.apagada,
             })
             .collect();
+        let pasta = if p.fonte == Fonte::YouTube {
+            PASTA_YOUTUBE
+        } else {
+            PASTA
+        };
         let mut r = Resumo {
-            entraram: self.com_banco(|b| b.spotify_aplicar(&itens, &listas, PASTA))?,
+            entraram: self.com_banco(|b| b.spotify_aplicar(&itens, &listas, pasta))?,
             ouvidas: 0,
         };
         if trazer.contains(HISTORICO) && !p.ouvidas.is_empty() {
@@ -840,7 +870,12 @@ fn busca_do_grupo(g: &[Item]) -> Busca {
         // só os álbuns salvos ficam na lista de desejos: milhares de faixas tomariam todas as buscas
         wishlist: i.album_todo,
         com_perdas: false,
-        origem: "spotify".into(),
+        origem: if youtube::confianca(&i.chave).is_some() {
+            "youtube"
+        } else {
+            "spotify"
+        }
+        .into(),
         chave_idem: Some(if sozinho {
             format!("spotify:{}:{}", i.id, i.tentativas)
         } else {

@@ -620,3 +620,142 @@ fn ritmo_de_uma_lista_grande_antes_e_depois() {
         "{acabou_depois} s; previsto {previsto} s"
     );
 }
+
+// ------------------------------------------------------------------ YouTube
+
+/// A página falsa gravada (`core-meta/testes`): cinco vídeos, com títulos sujos de jeitos diferentes.
+fn pagina_youtube() -> PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR")).join("../core-meta/testes/youtube_pagina.html")
+}
+
+fn colecao_youtube(c: &Caso) {
+    c.chegou(&[
+        // o clipe tem 30 s a mais de introdução: é esta
+        ("manha", "Manhã", "Banda Sol", "Disco", 205_000),
+        ("noite", "Noite de Lua", "Lua", "Outro", 250_000),
+    ]);
+}
+
+#[test]
+fn youtube_casa_cria_a_playlist_e_reimporta_sem_duplicar() {
+    let c = Caso::novo("youtube");
+    colecao_youtube(&c);
+    let p = c.motor.youtube_previa_arquivo(&pagina_youtube(), "PLsol").unwrap();
+    assert_eq!(p.fonte, Fonte::YouTube);
+    // nada muda antes de aplicar
+    assert!(c.playlists().is_empty());
+    let l = &p.linhas[0];
+    assert_eq!(
+        (l.nome.as_str(), l.tem, l.conferir, l.falta),
+        ("Domingo de Sol", 2, 0, 1)
+    );
+    let titulos: Vec<(&str, &str)> = p
+        .itens
+        .iter()
+        .map(|i| (i.artistas[0].as_str(), i.titulo.as_str()))
+        .collect();
+    assert_eq!(
+        titulos,
+        [
+            ("Banda Sol", "Manhã"),
+            ("Lua", "Noite de Lua"),
+            ("Estrela", "Ao Vivo no Parque (Full Concert)")
+        ]
+    );
+    c.motor.spotify_aplicar(&p, &p.marcadas(), Baixar::Tudo).unwrap();
+    assert_eq!(c.faixas("Domingo de Sol"), ["manha", "noite"]);
+    let pastas = c.motor.com_banco(|b| b.pastas_playlist()).unwrap();
+    assert_eq!(
+        pastas.iter().map(|x| x.nome.as_str()).collect::<Vec<_>>(),
+        [PASTA_YOUTUBE]
+    );
+
+    // trazer de novo, com a pessoa tendo renomeado: atualiza a mesma, sem outra playlist nem itens repetidos
+    let id = c.playlists()[0].0;
+    c.motor.com_banco(|b| b.renomear_playlist(id, "Meu domingo")).unwrap();
+    let p = c.motor.youtube_previa_arquivo(&pagina_youtube(), "PLsol").unwrap();
+    assert!(p.marcadas().contains(&youtube::chave_da_lista("PLsol")));
+    c.motor.spotify_aplicar(&p, &p.marcadas(), Baixar::Tudo).unwrap();
+    assert_eq!(c.playlists().len(), 1);
+    assert_eq!(c.faixas("Meu domingo"), ["manha", "noite"]);
+    assert_eq!(c.motor.com_banco(|b| b.spotify_itens()).unwrap().len(), 3);
+    // outra playlist (outro código) é outra lista
+    let p = c.motor.youtube_previa_arquivo(&pagina_youtube(), "PLoutra").unwrap();
+    c.motor.spotify_aplicar(&p, &p.marcadas(), Baixar::Tudo).unwrap();
+    assert_eq!(c.playlists().len(), 2);
+    assert_eq!(c.motor.com_banco(|b| b.spotify_itens()).unwrap().len(), 3);
+}
+
+#[test]
+fn youtube_o_incerto_vai_para_a_conferencia() {
+    let c = Caso::novo("youtube-incerto");
+    c.chegou(&[("tarde", "Tarde", "Banda Sol", "Disco", 200_000)]);
+    let lista = |canal: &str, titulo: &str| core_meta::youtube::PlaylistYt {
+        id: "PLx".into(),
+        titulo: "X".into(),
+        videos: vec![core_meta::youtube::VideoYt {
+            id: "v1".into(),
+            titulo: titulo.into(),
+            canal: canal.into(),
+            oficial: false,
+            duracao_s: 200,
+        }],
+        ..Default::default()
+    };
+    // o canal não é o artista: mesmo com título e duração iguais, a pessoa confere
+    let p = c
+        .motor
+        .youtube_previa_de(&lista("Canal de Letras", "Tarde (Lyrics)"), |_, _| {})
+        .unwrap();
+    assert_eq!(p.itens[0].situacao, SituacaoSpotify::Conferir);
+    assert_eq!(p.itens[0].candidatos, [c.c("tarde")]);
+    // com o artista no título, casa sozinho
+    let p = c
+        .motor
+        .youtube_previa_de(&lista("Canal de Letras", "Banda Sol - Tarde (Lyrics)"), |_, _| {})
+        .unwrap();
+    assert_eq!(p.itens[0].situacao, SituacaoSpotify::Tem);
+    // o YouTube Music dá a duração da faixa: 40 s a mais é outra gravação
+    let mut l = lista("Banda Sol - Topic", "Tarde");
+    l.videos[0].duracao_s = 240;
+    let p = c.motor.youtube_previa_de(&l, |_, _| {}).unwrap();
+    assert_eq!(p.itens[0].situacao, SituacaoSpotify::Falta);
+}
+
+#[test]
+fn youtube_o_que_falta_vai_para_a_fila_de_sempre() {
+    let c = Caso::novo("youtube-fila");
+    colecao_youtube(&c);
+    let p = c.motor.youtube_previa_arquivo(&pagina_youtube(), "PLsol").unwrap();
+    c.motor.spotify_aplicar(&p, &p.marcadas(), Baixar::Tudo).unwrap();
+    let pedidos = std::cell::RefCell::new(Vec::<Busca>::new());
+    let m = &c.motor;
+    let n = m
+        .spotify_lote(hoje(agora_s()) + 3600, |b: &Busca| {
+            pedidos.borrow_mut().push(b.clone());
+            let (p, _) = m
+                .com_banco(|bd| {
+                    bd.criar_pedido(&core_store::esteira::NovoPedido {
+                        tipo: "faixas",
+                        origem: &b.origem,
+                        estado: "buscando",
+                        titulo: &b.consulta,
+                        pasta_fonte: None,
+                        arquivos: "",
+                        consulta: Some(&b.consulta),
+                        candidato: "",
+                        chave_idem: b.chave_idem.as_deref(),
+                        motivo: "",
+                    })
+                })
+                .map_err(|e| e.to_string())?;
+            Ok(p.id)
+        })
+        .unwrap();
+    assert_eq!(n, 1);
+    let v = pedidos.borrow();
+    assert_eq!(
+        (v[0].consulta.as_str(), v[0].origem.as_str(), v[0].tipo),
+        ("Estrela Ao Vivo no Parque Full Concert", "youtube", Tipo::Faixa)
+    );
+}

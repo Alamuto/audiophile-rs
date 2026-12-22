@@ -3148,6 +3148,10 @@ t-70eb465d = ficheiro .lrc
 # tr: etiquetas do ficheiro
 t-df019b42 = etiquetas do ficheiro
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Não consegui ler esta playlist. Tem de ser pública ou não listada.
+t-50debac3 = Não consegui ler esta playlist. Tem de ser pública ou não listada.
+
 # pt: Esperando o Soulseek
 # tr: A aguardar o Soulseek
 t-82952cc2 = A aguardar o Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = o acesso foi revogado no Last.fm: inicie sessão novamente
 # tr: o token já não é válido: cole um novo
 t-bf1cda3d = o token já não é válido: cole um novo
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Esta ligação não é de uma playlist do YouTube ou do YouTube Music.
+t-88b728aa = Esta ligação não é de uma playlist do YouTube ou do YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Playlist do YouTube
+t-ad993cc1 = Playlist do YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: esta faixa já não está na coleção do PC
 t-5ef1cd09 = esta faixa já não está na coleção do PC
@@ -4251,6 +4263,10 @@ t-3596dbcb = tentativas a mais; espere alguns minutos
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Não foi possível criar a lista Favoritas: {e}
 t-17cdc99a = Não foi possível criar a lista Favoritas: { $e }
+
+# pt: Trazer do YouTube
+# tr: Importar do YouTube
+t-2b6085f9 = Importar do YouTube
 
 # pt:  · até {a0}
 # tr:  · até {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Aviso quando sair um disco novo de { $nome }
 # tr: Copie a ligação de uma música ou de um álbum e tente de novo
 t-2d471a7d = Copie a ligação de uma música ou de um álbum e tente de novo
 
+# pt: Lendo a playlist…
+# tr: A ler a playlist…
+t-c9845b64 = A ler a playlist…
+
 # pt: Link recebido: vendo que música é
 # tr: Ligação recebida: a ver que música é
 t-e21f9ed5 = Ligação recebida: a ver que música é
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Não consegui ler esta playlist: {e}
+t-047339fc = Não consegui ler esta playlist: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Não foi possível guardar: {e}
 t-7dc8589a = Não foi possível guardar: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: A pedir as músicas da playlist
+t-190a10d0 = A pedir as músicas da playlist
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: A pedir as {a0} músicas da playlist
+t-58dd8b0d = A pedir as { $a0 } músicas da playlist
 
 # pt: disco novo
 # tr: disco novo
@@ -7309,13 +7341,13 @@ t-fb1777cc = Parado: { $a0 } de { $a1 } pedidas
 # tr: {a0} pedidas: a fila procura e descarrega
 t-6fecb472 = { $a0 } pedidas: a fila procura e descarrega
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Desta playlist não consigo ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole a ligação de uma música ou de um álbum.
+t-fd4a8629 = Desta playlist não consigo ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole a ligação de uma música ou de um álbum.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Esta ligação é de um álbum ou de uma lista de reprodução. Aqui vai a ligação de uma só música.
 t-67c3eef5 = Esta ligação é de um álbum ou de uma lista de reprodução. Aqui vai a ligação de uma só música.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Esta ligação é de uma lista de reprodução. Cole a ligação de uma música ou de um álbum.
-t-a7e0d03d = Esta ligação é de uma lista de reprodução. Cole a ligação de uma música ou de um álbum.
 
 # pt: Nome ou link
 # tr: Nome ou ligação
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ ou a roda do rato alternam · S guarda · Enter reproduz in
 # tr: Acompanhar: avisa quando sair um disco novo
 t-2db9f3c8 = Acompanhar: avisa quando sair um disco novo
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Cada música passa a ser um pedido na Pipeline. Pela ligação vêm até 50 do Spotify ou 100 do YouTube; com mais, a app oferece trazer a playlist inteira.
+t-a9cd2463 = Cada música passa a ser um pedido na Pipeline. Pela ligação vêm até 50 do Spotify ou 100 do YouTube; com mais, a app oferece trazer a playlist inteira.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Confira a escrita, ou procure diretamente no Soulseek.
 t-aaebc728 = Confira a escrita, ou procure diretamente no Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Trazer
 # pt: Trazer a música deste link
 # tr: Trazer a música desta ligação
 t-b3f33a1f = Trazer a música desta ligação
+
+# pt: Trazer as músicas desta playlist
+# tr: Trazer as músicas desta playlist
+t-9de4de2b = Trazer as músicas desta playlist
 
 # pt: Trazer o álbum deste link
 # tr: Trazer o álbum desta ligação
@@ -12433,9 +12473,9 @@ t-84524be9 = Pode demorar alguns segundos.
 # tr: Procurar
 t-bf378159 = Procurar
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Procure uma música ou cole uma ligação. O que trouxer passa pelo Pipeline.
-t-deaecabe = Procure uma música ou cole uma ligação. O que trouxer passa pelo Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Procure uma música ou cole a ligação de uma música, de um álbum ou de uma playlist do Spotify ou do YouTube. O que trouxer passa pela Pipeline.
+t-43eff7b5 = Procure uma música ou cole a ligação de uma música, de um álbum ou de uma playlist do Spotify ou do YouTube. O que trouxer passa pela Pipeline.
 
 # pt: Sincronizada
 # tr: Sincronizada
@@ -14529,6 +14569,10 @@ t-9f4bea12 = A Pipeline encontrou mais de uma versão
 # tr: A Pipeline está desligada: é ela que descarrega as músicas
 t-d360aa58 = A Pipeline está desligada: é ela que descarrega as músicas
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Trazer outra vez a mesma playlist acrescenta só as músicas novas, sem repetir nada.
+t-ee7e1c66 = Trazer outra vez a mesma playlist acrescenta só as músicas novas, sem repetir nada.
+
 # pt: Abra o Exportify no navegador
 # tr: Abra o Exportify no navegador
 t-2b076fd0 = Abra o Exportify no navegador
@@ -14569,6 +14613,10 @@ t-f9de7604 = Pesquisas em pausa: o Soulseek deixou de responder às tuas pesquis
 # tr: Clique em “{a0}”, inicie sessão com o Spotify e depois clique em “{a1}”. Com muitas playlists, pode demorar alguns minutos.
 t-21fd3c9b = Clique em “{ $a0 }”, inicie sessão com o Spotify e depois clique em “{ $a1 }”. Com muitas playlists, pode demorar alguns minutos.
 
+# pt: Cole o link da playlist
+# tr: Cole a ligação da playlist
+t-d25446e4 = Cole a ligação da playlist
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: A comparar com a sua coleção: {a0} de {a1} faixas
 t-2f27e5d6 = A comparar com a sua coleção: { $a0 } de { $a1 } faixas
@@ -14584,6 +14632,10 @@ t-66306b23 = Deixar de fora
 # pt: Downloads do Spotify em pausa
 # tr: Transferências do Spotify em pausa
 t-e1f37e67 = Transferências do Spotify em pausa
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Tem de ser pública ou não listada. Servem as ligações do YouTube e do YouTube Music.
+t-32113b70 = Tem de ser pública ou não listada. Servem as ligações do YouTube e do YouTube Music.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Fica marcado como vindo do Spotify e não vai para o Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = À espera do ficheiro na pasta Transferências…
 # tr: À espera de {a0} do Spotify
 t-07acb5d4 = À espera de { $a0 } do Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Esta playlist pode ter mais de {a0} músicas
+t-cc5df25e = Esta playlist pode ter mais de { $a0 } músicas
+
 # pt: Exporte tudo
 # tr: Exportar tudo
 t-d568f618 = Exportar tudo
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Faltam cerca de { $a0 } dias
 # tr: Já tem o ficheiro? Largue-o aqui
 t-e8e50cbd = Já tem o ficheiro? Largue-o aqui
 
+# pt: Lendo a lista de músicas da playlist
+# tr: A ler a lista de músicas da playlist
+t-bdb58910 = A ler a lista de músicas da playlist
+
+# pt: Lendo a playlist do YouTube
+# tr: A ler a playlist do YouTube
+t-bfb69440 = A ler a playlist do YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: A ler o que veio do Spotify
 t-7346d141 = A ler o que veio do Spotify
+
+# pt: Ler a playlist
+# tr: Ler a playlist
+t-87a76c7f = Ler a playlist
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Demora cerca de {a0} dias. Pode pausar quando quiser.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = No Soulseek muda quem está ligado: tento de novo sozinho daqui a u
 # tr: Não encontradas: {a0}
 t-b888b940 = Não encontradas: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: O Audiophile lê os nomes da playlist e nunca transfere o áudio do YouTube. O que faltar é pedido pela Pipeline, como qualquer pedido.
+t-c333e59e = O Audiophile lê os nomes da playlist e nunca transfere o áudio do YouTube. O que faltar é pedido pela Pipeline, como qualquer pedido.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: O Exportify passa os nomes das playlists para minúsculas. Pode mudá-los depois.
 t-f7902a31 = O Exportify passa os nomes das playlists para minúsculas. Pode mudá-los depois.
@@ -14669,13 +14741,25 @@ t-f7902a31 = O Exportify passa os nomes das playlists para minúsculas. Pode mud
 # tr: O ficheiro é reconhecido sozinho assim que a transferência termina.
 t-591b7aed = O ficheiro é reconhecido sozinho assim que a transferência termina.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: O artista e a música saem do título de cada vídeo. Quando não há certeza, a música fica para confirmar antes de entrar.
+t-47d793a3 = O artista e a música saem do título de cada vídeo. Quando não há certeza, a música fica para confirmar antes de entrar.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: O limite de hoje esgotou-se. Continua sozinho amanhã.
 t-9e9b6c04 = O limite de hoje esgotou-se. Continua sozinho amanhã.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: A ligação do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga-a do Spotify com o Exportify: é criada aqui com todas as músicas.
+t-7e239baa = A ligação do Spotify mostra só as { $a0 } primeiras de “{ $a1 }”. Para ter a playlist inteira, traga-a do Spotify com o Exportify: é criada aqui com todas as músicas.
+
 # pt: O que você já ouviu → Histórico
 # tr: O que já ouviu → Histórico
 t-df66952f = O que já ouviu → Histórico
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Os nomes saíram do título de cada vídeo. O que ficou em dúvida pode confirmar mais tarde, no andamento.
+t-c5300816 = Os nomes saíram do título de cada vídeo. O que ficou em dúvida pode confirmar mais tarde, no andamento.
 
 # pt: Para conferir
 # tr: Para verificar
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Pedida
 # tr: Pedir ao Spotify
 t-c7dc985d = Pedir ao Spotify
 
+# pt: Pedir só as {a0}
+# tr: Pedir só as {a0}
+t-712077d1 = Pedir só as { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Pela Pipeline, primeiro as músicas de que gostou
 t-cc67b7c5 = Pela Pipeline, primeiro as músicas de que gostou
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Pela Pipeline, na ordem da playlist
+t-2cb407b1 = Pela Pipeline, na ordem da playlist
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Aqui, só as {a0} primeiras de “{a1}” se tornam pedidos. Para ter a playlist inteira, traga-a do YouTube: é criada aqui e completa-se à medida que as músicas chegam.
+t-697f7b2f = Aqui, só as { $a0 } primeiras de “{ $a1 }” se tornam pedidos. Para ter a playlist inteira, traga-a do YouTube: é criada aqui e completa-se à medida que as músicas chegam.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Pouco espaço no disco: liberte algum para continuar
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Aceita o .zip ou um .csv do Exportify, e o .zip que o próprio Spot
 # tr: As músicas de que gostou, as playlists e os álbuns guardados vêm para aqui. O que já tem entra logo.
 t-7d5754cd = As músicas de que gostou, as playlists e os álbuns guardados vêm para aqui. O que já tem entra logo.
 
+# pt: Só a lista de músicas
+# tr: Só a lista de músicas
+t-08cbb52e = Só a lista de músicas
+
 # pt: Só as curtidas
 # tr: Só as favoritas
 t-8946065b = Só as favoritas
+
+# pt: Trazer de novo atualiza
+# tr: Trazer outra vez atualiza
+t-dd8fdb27 = Trazer outra vez atualiza
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Trazer de novo só acrescenta o que é novo. O que alterou aqui fica.
@@ -14737,9 +14841,17 @@ t-d876f02c = Trazer para o Audiophile
 # tr: Tudo cabe num só dia
 t-6b04beb9 = Tudo cabe num só dia
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Os títulos dos vídeos estão desarrumados
+t-ef83f487 = Os títulos dos vídeos estão desarrumados
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Uma pesquisa a cada {n} min, devagar de propósito para a tua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 t-c6e071ac = Uma pesquisa a cada { $n } min, devagar de propósito para a tua conta do Soulseek não ser bloqueada: { $tempo } para o resto.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Uma playlist do YouTube ou do YouTube Music vem para aqui. O que já tem entra logo, e o resto vem pela Pipeline.
+t-5255694c = Uma playlist do YouTube ou do YouTube Music vem para aqui. O que já tem entra logo, e o resto vem pela Pipeline.
 
 # pt: Ver as playlists
 # tr: Ver as playlists
@@ -16084,6 +16196,10 @@ t-abed719c = atenção
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Não consegui trazer do Spotify: {e}
 t-762b1e47 = Não consegui trazer do Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Não consegui trazer do YouTube: {e}
+t-23c38e9a = Não consegui trazer do YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Não reconheço este ficheiro. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify envia.

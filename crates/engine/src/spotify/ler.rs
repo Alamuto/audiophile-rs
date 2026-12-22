@@ -25,6 +25,8 @@ pub enum Fonte {
     Exportify,
     /// O arquivo de dados da conta, do próprio Spotify.
     Oficial,
+    /// Uma playlist do YouTube ou do YouTube Music, pelo link.
+    YouTube,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

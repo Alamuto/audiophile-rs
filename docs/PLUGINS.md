@@ -22,6 +22,19 @@ O app aproveita as imagens dos plugins sem que eles precisem de nada novo:
 
 JPEG, PNG ou WebP, até 20 MB.
 
+## Playlists do YouTube
+
+"Trazer do YouTube" (Playlists) e o link de playlist colado na aba Plugins pedem a lista primeiro ao `resolver` que
+cuida do site. Se ele mandar dois ou mais eventos `track`, cada um é uma música da playlist, na ordem em que chegam:
+
+```
+@audiophile {"event":"track","title":"Manhã","artist":"Banda Sol"}
+@audiophile {"event":"track","title":"Noite","artist":"Banda Sol"}
+```
+
+Com um `track` só (ou nenhum), o app lê a página pública da playlist, como qualquer visitante: sem chave e sem conta.
+Ele só lê os nomes. Nunca baixa o áudio do YouTube; cada música que falta é pedida pela Esteira, como sempre.
+
 ## Procurar por palavras
 
 Um `downloader` aparece na busca quando a ficha traz `search`, um endereço https com `{query}`. Com `list`, ele também

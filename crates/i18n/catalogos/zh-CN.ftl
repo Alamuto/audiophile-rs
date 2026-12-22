@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc 文件
 # tr: 文件标签
 t-df019b42 = 文件标签
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: 无法读取这个歌单。它必须是公开或不公开列出的。
+t-50debac3 = 无法读取这个歌单。它必须是公开或不公开列出的。
+
 # pt: Esperando o Soulseek
 # tr: 正在等待 Soulseek
 t-82952cc2 = 正在等待 Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = Last.fm 上的访问已被撤销：请重新登录
 # tr: 令牌已失效：请粘贴新的令牌
 t-bf1cda3d = 令牌已失效：请粘贴新的令牌
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: 这个链接不是 YouTube 或 YouTube Music 歌单的链接。
+t-88b728aa = 这个链接不是 YouTube 或 YouTube Music 歌单的链接。
+
+# pt: Playlist do YouTube
+# tr: YouTube 歌单
+t-ad993cc1 = YouTube 歌单
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: 这首曲目已不在电脑收藏中
 t-5ef1cd09 = 这首曲目已不在电脑收藏中
@@ -4251,6 +4263,10 @@ t-3596dbcb = 尝试次数太多；请等几分钟
 # pt: Não deu para criar a lista Amei: {e}
 # tr: 无法创建“喜欢”列表：{e}
 t-17cdc99a = 无法创建“喜欢”列表：{ $e }
+
+# pt: Trazer do YouTube
+# tr: 从 YouTube 导入
+t-2b6085f9 = 从 YouTube 导入
 
 # pt:  · até {a0}
 # tr:  · 最多 {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = { $nome } 发行新作时会通知你
 # tr: 请复制歌曲或专辑的链接后重试
 t-2d471a7d = 请复制歌曲或专辑的链接后重试
 
+# pt: Lendo a playlist…
+# tr: 正在读取歌单…
+t-c9845b64 = 正在读取歌单…
+
 # pt: Link recebido: vendo que música é
 # tr: 已收到链接:正在识别音乐
 t-e21f9ed5 = 已收到链接:正在识别音乐
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: 无法读取这个歌单：{e}
+t-047339fc = 无法读取这个歌单：{ $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 无法保存：{e}
 t-7dc8589a = 无法保存：{ $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: 正在请求歌单中的歌曲
+t-190a10d0 = 正在请求歌单中的歌曲
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: 正在请求歌单中的 {a0} 首歌曲
+t-58dd8b0d = 正在请求歌单中的 { $a0 } 首歌曲
 
 # pt: disco novo
 # tr: 张新专辑
@@ -7309,13 +7341,13 @@ t-fb1777cc = 已暂停：{ $a1 } 个中已请求 { $a0 } 个
 # tr: 已请求 {a0} 个：流水线正在搜索并下载
 t-6fecb472 = 已请求 { $a0 } 个：流水线正在搜索并下载
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: 我无法读取这个歌单中的歌曲。Spotify 和 YouTube 的歌单可以用；其他网站请粘贴一首歌或一张专辑的链接。
+t-fd4a8629 = 我无法读取这个歌单中的歌曲。Spotify 和 YouTube 的歌单可以用；其他网站请粘贴一首歌或一张专辑的链接。
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: 这是专辑或歌单的链接。这里请粘贴单曲的链接。
 t-67c3eef5 = 这是专辑或歌单的链接。这里请粘贴单曲的链接。
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: 这是歌单的链接。请粘贴一首歌曲或一张专辑的链接。
-t-a7e0d03d = 这是歌单的链接。请粘贴一首歌曲或一张专辑的链接。
 
 # pt: Nome ou link
 # tr: 名称或链接
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ 或鼠标滚轮切换 · S 保存 · Enter 播放完整歌�
 # tr: 关注:有新专辑时通知
 t-2db9f3c8 = 关注:有新专辑时通知
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: 每首歌都会变成流水线中的一个请求。通过链接最多可获取 50 首 Spotify 歌曲或 100 首 YouTube 歌曲；超过的话，应用会提议获取整个歌单。
+t-a9cd2463 = 每首歌都会变成流水线中的一个请求。通过链接最多可获取 50 首 Spotify 歌曲或 100 首 YouTube 歌曲；超过的话，应用会提议获取整个歌单。
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: 请检查拼写,或直接在 Soulseek 中搜索。
 t-aaebc728 = 请检查拼写,或直接在 Soulseek 中搜索。
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = 导入
 # pt: Trazer a música deste link
 # tr: 获取此链接的歌曲
 t-b3f33a1f = 获取此链接的歌曲
+
+# pt: Trazer as músicas desta playlist
+# tr: 获取这个歌单的歌曲
+t-9de4de2b = 获取这个歌单的歌曲
 
 # pt: Trazer o álbum deste link
 # tr: 获取此链接的专辑
@@ -12433,9 +12473,9 @@ t-84524be9 = 可能需要几秒钟。
 # tr: 搜索
 t-bf378159 = 搜索
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: 搜索歌曲或粘贴链接。你带来的内容会经过流水线。
-t-deaecabe = 搜索歌曲或粘贴链接。你带来的内容会经过流水线。
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: 搜索一首歌，或粘贴 Spotify 或 YouTube 的歌曲、专辑或歌单链接。你获取的内容都会经过流水线。
+t-43eff7b5 = 搜索一首歌，或粘贴 Spotify 或 YouTube 的歌曲、专辑或歌单链接。你获取的内容都会经过流水线。
 
 # pt: Sincronizada
 # tr: 已同步
@@ -14529,6 +14569,10 @@ t-9f4bea12 = 流水线找到了不止一个版本
 # tr: 流水线已关闭：是它在下载音乐
 t-d360aa58 = 流水线已关闭：是它在下载音乐
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: 再次获取同一个歌单只会添加新歌曲，不会重复任何内容。
+t-ee7e1c66 = 再次获取同一个歌单只会添加新歌曲，不会重复任何内容。
+
 # pt: Abra o Exportify no navegador
 # tr: 在浏览器中打开 Exportify
 t-2b076fd0 = 在浏览器中打开 Exportify
@@ -14569,6 +14613,10 @@ t-f9de7604 = 搜索已暂停：Soulseek 不再响应你的搜索。只要你的�
 # tr: 点击“{a0}”，登录 Spotify，然后点击“{a1}”。歌单较多时可能需要几分钟。
 t-21fd3c9b = 点击“{ $a0 }”，登录 Spotify，然后点击“{ $a1 }”。歌单较多时可能需要几分钟。
 
+# pt: Cole o link da playlist
+# tr: 粘贴歌单链接
+t-d25446e4 = 粘贴歌单链接
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: 与你的收藏对比：{a1} 首中的 {a0} 首
 t-2f27e5d6 = 与你的收藏对比：{ $a1 } 首中的 { $a0 } 首
@@ -14584,6 +14632,10 @@ t-66306b23 = 排除
 # pt: Downloads do Spotify em pausa
 # tr: Spotify 下载已暂停
 t-e1f37e67 = Spotify 下载已暂停
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: 它必须是公开或不公开列出的。YouTube 和 YouTube Music 链接都可以用。
+t-32113b70 = 它必须是公开或不公开列出的。YouTube 和 YouTube Music 链接都可以用。
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: 标记为来自 Spotify，且不会发送到 Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = 等待“下载”文件夹中的文件…
 # tr: 等待来自 Spotify 的 {a0}
 t-07acb5d4 = 等待来自 Spotify 的 { $a0 }
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: 这个歌单可能有超过 {a0} 首歌曲
+t-cc5df25e = 这个歌单可能有超过 { $a0 } 首歌曲
+
 # pt: Exporte tudo
 # tr: 全部导出
 t-d568f618 = 全部导出
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = 约 { $a0 } 天后完成
 # tr: 已经有文件了？拖到这里
 t-e8e50cbd = 已经有文件了？拖到这里
 
+# pt: Lendo a lista de músicas da playlist
+# tr: 正在读取歌单的歌曲列表
+t-bdb58910 = 正在读取歌单的歌曲列表
+
+# pt: Lendo a playlist do YouTube
+# tr: 正在读取 YouTube 歌单
+t-bfb69440 = 正在读取 YouTube 歌单
+
 # pt: Lendo o que veio do Spotify
 # tr: 正在读取从 Spotify 导入的内容
 t-7346d141 = 正在读取从 Spotify 导入的内容
+
+# pt: Ler a playlist
+# tr: 读取歌单
+t-87a76c7f = 读取歌单
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 大约需要 {a0} 天。可随时暂停。
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Soulseek 上在线的人会变化：一周后我会自己再试一�
 # tr: 未找到：{a0}
 t-b888b940 = 未找到：{ $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile 只读取歌单的名称，从不下载 YouTube 的音频。缺少的部分会像其他请求一样，通过流水线进行请求。
+t-c333e59e = Audiophile 只读取歌单的名称，从不下载 YouTube 的音频。缺少的部分会像其他请求一样，通过流水线进行请求。
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify 会把歌单名称转为小写。之后可以重命名。
 t-f7902a31 = Exportify 会把歌单名称转为小写。之后可以重命名。
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify 会把歌单名称转为小写。之后可以重命名。
 # tr: 下载完成后会自动识别文件。
 t-591b7aed = 下载完成后会自动识别文件。
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: 歌手和歌名取自每个视频的标题。无法确定时，歌曲会先交给你确认，再加入。
+t-47d793a3 = 歌手和歌名取自每个视频的标题。无法确定时，歌曲会先交给你确认，再加入。
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: 今天的额度已用完。明天会自动继续。
 t-9e9b6c04 = 今天的额度已用完。明天会自动继续。
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify 链接只显示“{a1}”的前 {a0} 首。要获取整个歌单，请用 Exportify 从 Spotify 获取：它会带着所有歌曲在这里创建。
+t-7e239baa = Spotify 链接只显示“{ $a1 }”的前 { $a0 } 首。要获取整个歌单，请用 Exportify 从 Spotify 获取：它会带着所有歌曲在这里创建。
+
 # pt: O que você já ouviu → Histórico
 # tr: 你已经听过的 → 历史记录
 t-df66952f = 你已经听过的 → 历史记录
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: 名称取自每个视频的标题。有疑问的部分，你可以稍后在进度中查看。
+t-c5300816 = 名称取自每个视频的标题。有疑问的部分，你可以稍后在进度中查看。
 
 # pt: Para conferir
 # tr: 待检查
@@ -14697,9 +14781,21 @@ t-f77a20f6 = 已请求
 # tr: 向 Spotify 请求
 t-c7dc985d = 向 Spotify 请求
 
+# pt: Pedir só as {a0}
+# tr: 只请求 {a0} 首
+t-712077d1 = 只请求 { $a0 } 首
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: 通过流水线，喜欢的歌曲优先
 t-cc67b7c5 = 通过流水线，喜欢的歌曲优先
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: 通过流水线，按歌单顺序
+t-2cb407b1 = 通过流水线，按歌单顺序
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: 这里只有“{a1}”的前 {a0} 首会变成请求。要获取整个歌单，请从 YouTube 获取：它会在这里创建，并随着歌曲到达而逐渐补全。
+t-697f7b2f = 这里只有“{ $a1 }”的前 { $a0 } 首会变成请求。要获取整个歌单，请从 YouTube 获取：它会在这里创建，并随着歌曲到达而逐渐补全。
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: 磁盘空间不足：请释放一些空间后继续
@@ -14717,9 +14813,17 @@ t-c0ffc7df = 支持 Exportify 的 .zip 或 .csv，以及 Spotify 自己发送的
 # tr: 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里。你已有的内容会立即加入。
 t-7d5754cd = 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里。你已有的内容会立即加入。
 
+# pt: Só a lista de músicas
+# tr: 只要歌曲列表
+t-08cbb52e = 只要歌曲列表
+
 # pt: Só as curtidas
 # tr: 仅喜欢的歌曲
 t-8946065b = 仅喜欢的歌曲
+
+# pt: Trazer de novo atualiza
+# tr: 再次获取会更新
+t-dd8fdb27 = 再次获取会更新
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: 再次导入只会添加新内容。你在这里做的更改会保留。
@@ -14737,9 +14841,17 @@ t-d876f02c = 导入到 Audiophile
 # tr: 一天就能完成
 t-6b04beb9 = 一天就能完成
 
+# pt: Títulos de vídeo são bagunçados
+# tr: 视频标题很杂乱
+t-ef83f487 = 视频标题很杂乱
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: 每 {n} 分钟一次搜索，刻意放慢，以免你的 Soulseek 账号被封：其余 {tempo}。
 t-c6e071ac = 每 { $n } 分钟一次搜索，刻意放慢，以免你的 Soulseek 账号被封：其余 { $tempo }。
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube 或 YouTube Music 歌单会来到这里。你已有的内容会立即加入，其余的通过流水线获取。
+t-5255694c = YouTube 或 YouTube Music 歌单会来到这里。你已有的内容会立即加入，其余的通过流水线获取。
 
 # pt: Ver as playlists
 # tr: 查看歌单
@@ -16084,6 +16196,10 @@ t-abed719c = 注意
 # pt: Não consegui trazer do Spotify: {e}
 # tr: 无法从 Spotify 导入：{e}
 t-762b1e47 = 无法从 Spotify 导入：{ $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: 无法从 YouTube 获取：{e}
+t-23c38e9a = 无法从 YouTube 获取：{ $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: 无法识别这个文件。可以使用 Exportify 的 .zip 或 .csv，或 Spotify 发送的 .zip。

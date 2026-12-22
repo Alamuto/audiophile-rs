@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc-bestand
 # tr: tags van het bestand
 t-df019b42 = tags van het bestand
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Ik kon deze afspeellijst niet lezen. Hij moet openbaar of niet-vermeld zijn.
+t-50debac3 = Ik kon deze afspeellijst niet lezen. Hij moet openbaar of niet-vermeld zijn.
+
 # pt: Esperando o Soulseek
 # tr: Wachten op Soulseek
 t-82952cc2 = Wachten op Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = de toegang is ingetrokken op Last.fm: log opnieuw in
 # tr: het token werkt niet meer: plak een nieuw
 t-bf1cda3d = het token werkt niet meer: plak een nieuw
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Deze link is niet van een YouTube- of YouTube Music-afspeellijst.
+t-88b728aa = Deze link is niet van een YouTube- of YouTube Music-afspeellijst.
+
+# pt: Playlist do YouTube
+# tr: YouTube-afspeellijst
+t-ad993cc1 = YouTube-afspeellijst
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: dit nummer staat niet meer in de collectie van de pc
 t-5ef1cd09 = dit nummer staat niet meer in de collectie van de pc
@@ -4251,6 +4263,10 @@ t-3596dbcb = te veel pogingen; wacht een paar minuten
 # pt: Não deu para criar a lista Amei: {e}
 # tr: De lijst Favorieten kon niet worden gemaakt: {e}
 t-17cdc99a = De lijst Favorieten kon niet worden gemaakt: { $e }
+
+# pt: Trazer do YouTube
+# tr: Importeren uit YouTube
+t-2b6085f9 = Importeren uit YouTube
 
 # pt:  · até {a0}
 # tr:  · tot {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Je krijgt bericht als er iets nieuws van { $nome } uitkomt
 # tr: Kopieer de link van een nummer of album en probeer opnieuw
 t-2d471a7d = Kopieer de link van een nummer of album en probeer opnieuw
 
+# pt: Lendo a playlist…
+# tr: Afspeellijst wordt gelezen…
+t-c9845b64 = Afspeellijst wordt gelezen…
+
 # pt: Link recebido: vendo que música é
 # tr: Link ontvangen: uitzoeken welke muziek het is
 t-e21f9ed5 = Link ontvangen: uitzoeken welke muziek het is
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Ik kon deze afspeellijst niet lezen: {e}
+t-047339fc = Ik kon deze afspeellijst niet lezen: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Opslaan mislukt: {e}
 t-7dc8589a = Opslaan mislukt: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Nummers van de afspeellijst worden aangevraagd
+t-190a10d0 = Nummers van de afspeellijst worden aangevraagd
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: De {a0} nummers van de afspeellijst worden aangevraagd
+t-58dd8b0d = De { $a0 } nummers van de afspeellijst worden aangevraagd
 
 # pt: disco novo
 # tr: nieuwe plaat
@@ -7309,13 +7341,13 @@ t-fb1777cc = Gepauzeerd: { $a0 } van { $a1 } aangevraagd
 # tr: {a0} aangevraagd: de pipeline zoekt en downloadt
 t-6fecb472 = { $a0 } aangevraagd: de pipeline zoekt en downloadt
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Ik kan de nummers van deze afspeellijst niet lezen. Spotify- en YouTube-afspeellijsten werken; voor andere sites plak je de link van een nummer of album.
+t-fd4a8629 = Ik kan de nummers van deze afspeellijst niet lezen. Spotify- en YouTube-afspeellijsten werken; voor andere sites plak je de link van een nummer of album.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Deze link is van een album of afspeellijst. Plak hier de link van één nummer.
 t-67c3eef5 = Deze link is van een album of afspeellijst. Plak hier de link van één nummer.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Dit is een afspeellijstlink. Plak de link van een nummer of album.
-t-a7e0d03d = Dit is een afspeellijstlink. Plak de link van een nummer of album.
 
 # pt: Nome ou link
 # tr: Naam of link
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ of het muiswiel wisselt · S slaat op · Enter speelt het h
 # tr: Volgen: meldt wanneer er een nieuwe plaat uitkomt
 t-2db9f3c8 = Volgen: meldt wanneer er een nieuwe plaat uitkomt
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Elk nummer wordt een verzoek in de Pipeline. Via een link komen er tot 50 Spotify- of 100 YouTube-nummers; bij meer biedt de app aan de hele afspeellijst te halen.
+t-a9cd2463 = Elk nummer wordt een verzoek in de Pipeline. Via een link komen er tot 50 Spotify- of 100 YouTube-nummers; bij meer biedt de app aan de hele afspeellijst te halen.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Controleer de spelling of zoek rechtstreeks op Soulseek.
 t-aaebc728 = Controleer de spelling of zoek rechtstreeks op Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Overzetten
 # pt: Trazer a música deste link
 # tr: Nummer van deze link ophalen
 t-b3f33a1f = Nummer van deze link ophalen
+
+# pt: Trazer as músicas desta playlist
+# tr: Haal de nummers van deze afspeellijst
+t-9de4de2b = Haal de nummers van deze afspeellijst
 
 # pt: Trazer o álbum deste link
 # tr: Album van deze link ophalen
@@ -12433,9 +12473,9 @@ t-84524be9 = Dit kan een paar seconden duren.
 # tr: Zoeken
 t-bf378159 = Zoeken
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Zoek een nummer of plak een link. Wat je binnenhaalt gaat door de Pipeline.
-t-deaecabe = Zoek een nummer of plak een link. Wat je binnenhaalt gaat door de Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Zoek een nummer of plak een link naar een nummer, album of afspeellijst van Spotify of YouTube. Alles wat je haalt, gaat door de Pipeline.
+t-43eff7b5 = Zoek een nummer of plak een link naar een nummer, album of afspeellijst van Spotify of YouTube. Alles wat je haalt, gaat door de Pipeline.
 
 # pt: Sincronizada
 # tr: Gesynchroniseerd
@@ -14529,6 +14569,10 @@ t-9f4bea12 = De Pipeline heeft meer dan één versie gevonden
 # tr: De Pipeline staat uit: die downloadt de muziek
 t-d360aa58 = De Pipeline staat uit: die downloadt de muziek
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Dezelfde afspeellijst opnieuw halen voegt alleen de nieuwe nummers toe, zonder iets te herhalen.
+t-ee7e1c66 = Dezelfde afspeellijst opnieuw halen voegt alleen de nieuwe nummers toe, zonder iets te herhalen.
+
 # pt: Abra o Exportify no navegador
 # tr: Open Exportify in je browser
 t-2b076fd0 = Open Exportify in je browser
@@ -14569,6 +14613,10 @@ t-f9de7604 = Zoekopdrachten gepauzeerd: Soulseek reageert niet meer op je zoekop
 # tr: Klik op “{a0}”, log in met Spotify en klik daarna op “{a1}”. Bij veel afspeellijsten kan dit een paar minuten duren.
 t-21fd3c9b = Klik op “{ $a0 }”, log in met Spotify en klik daarna op “{ $a1 }”. Bij veel afspeellijsten kan dit een paar minuten duren.
 
+# pt: Cole o link da playlist
+# tr: Plak de afspeellijstlink
+t-d25446e4 = Plak de afspeellijstlink
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Vergelijken met je collectie: {a0} van {a1} nummers
 t-2f27e5d6 = Vergelijken met je collectie: { $a0 } van { $a1 } nummers
@@ -14584,6 +14632,10 @@ t-66306b23 = Weglaten
 # pt: Downloads do Spotify em pausa
 # tr: Spotify-downloads gepauzeerd
 t-e1f37e67 = Spotify-downloads gepauzeerd
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Hij moet openbaar of niet-vermeld zijn. Links van YouTube en YouTube Music werken.
+t-32113b70 = Hij moet openbaar of niet-vermeld zijn. Links van YouTube en YouTube Music werken.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Gemarkeerd als afkomstig van Spotify en niet naar Last.fm gestuurd
@@ -14605,6 +14657,10 @@ t-909ea399 = Wachten op het bestand in de map Downloads…
 # tr: Wachten op {a0} van Spotify
 t-07acb5d4 = Wachten op { $a0 } van Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Deze afspeellijst kan meer dan {a0} nummers hebben
+t-cc5df25e = Deze afspeellijst kan meer dan { $a0 } nummers hebben
+
 # pt: Exporte tudo
 # tr: Alles exporteren
 t-d568f618 = Alles exporteren
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Nog ongeveer { $a0 } dagen
 # tr: Heb je het bestand al? Sleep het hier naartoe
 t-e8e50cbd = Heb je het bestand al? Sleep het hier naartoe
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Nummerlijst van de afspeellijst wordt gelezen
+t-bdb58910 = Nummerlijst van de afspeellijst wordt gelezen
+
+# pt: Lendo a playlist do YouTube
+# tr: YouTube-afspeellijst wordt gelezen
+t-bfb69440 = YouTube-afspeellijst wordt gelezen
+
 # pt: Lendo o que veio do Spotify
 # tr: Wat van Spotify kwam, wordt gelezen
 t-7346d141 = Wat van Spotify kwam, wordt gelezen
+
+# pt: Ler a playlist
+# tr: Lees de afspeellijst
+t-87a76c7f = Lees de afspeellijst
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Duurt ongeveer {a0} dagen. Je kunt altijd pauzeren.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Op Soulseek verandert wie online is: ik probeer het over een week v
 # tr: Niet gevonden: {a0}
 t-b888b940 = Niet gevonden: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile leest alleen de namen van de afspeellijst en downloadt nooit YouTube-audio. Wat ontbreekt, wordt via de Pipeline aangevraagd, zoals elk verzoek.
+t-c333e59e = Audiophile leest alleen de namen van de afspeellijst en downloadt nooit YouTube-audio. Wat ontbreekt, wordt via de Pipeline aangevraagd, zoals elk verzoek.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify zet afspeellijstnamen in kleine letters. Je kunt ze later hernoemen.
 t-f7902a31 = Exportify zet afspeellijstnamen in kleine letters. Je kunt ze later hernoemen.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify zet afspeellijstnamen in kleine letters. Je kunt ze later
 # tr: Het bestand wordt vanzelf herkend zodra het downloaden klaar is.
 t-591b7aed = Het bestand wordt vanzelf herkend zodra het downloaden klaar is.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: De artiest en het nummer komen uit de titel van elke video. Als het niet zeker is, gaat het nummer naar jou ter controle voordat het wordt toegevoegd.
+t-47d793a3 = De artiest en het nummer komen uit de titel van elke video. Als het niet zeker is, gaat het nummer naar jou ter controle voordat het wordt toegevoegd.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: De limiet van vandaag is op. Het gaat morgen vanzelf verder.
 t-9e9b6c04 = De limiet van vandaag is op. Het gaat morgen vanzelf verder.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: De Spotify-link toont alleen de eerste {a0} van “{a1}”. Haal de hele afspeellijst uit Spotify met Exportify: hij wordt hier aangemaakt met alle nummers.
+t-7e239baa = De Spotify-link toont alleen de eerste { $a0 } van “{ $a1 }”. Haal de hele afspeellijst uit Spotify met Exportify: hij wordt hier aangemaakt met alle nummers.
+
 # pt: O que você já ouviu → Histórico
 # tr: Wat je al hebt geluisterd → Geschiedenis
 t-df66952f = Wat je al hebt geluisterd → Geschiedenis
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: De namen komen uit de titel van elke video. Wat twijfelachtig is, kun je later controleren, in de voortgang.
+t-c5300816 = De namen komen uit de titel van elke video. Wat twijfelachtig is, kun je later controleren, in de voortgang.
 
 # pt: Para conferir
 # tr: Om te controleren
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Aangevraagd
 # tr: Vraag aan Spotify
 t-c7dc985d = Vraag aan Spotify
 
+# pt: Pedir só as {a0}
+# tr: Alleen de {a0} aanvragen
+t-712077d1 = Alleen de { $a0 } aanvragen
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Via de Pipeline, favoriete nummers eerst
 t-cc67b7c5 = Via de Pipeline, favoriete nummers eerst
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Via de Pipeline, in de volgorde van de afspeellijst
+t-2cb407b1 = Via de Pipeline, in de volgorde van de afspeellijst
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Hier worden alleen de eerste {a0} van “{a1}” verzoeken. Haal de hele afspeellijst van YouTube: hij wordt hier aangemaakt en vult zich naarmate de nummers binnenkomen.
+t-697f7b2f = Hier worden alleen de eerste { $a0 } van “{ $a1 }” verzoeken. Haal de hele afspeellijst van YouTube: hij wordt hier aangemaakt en vult zich naarmate de nummers binnenkomen.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Weinig schijfruimte: maak wat ruimte vrij om door te gaan
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Werkt met de .zip of een .csv van Exportify, en de .zip die Spotify
 # tr: Je favoriete nummers, afspeellijsten en opgeslagen albums komen hier. Wat je al hebt, komt meteen erbij.
 t-7d5754cd = Je favoriete nummers, afspeellijsten en opgeslagen albums komen hier. Wat je al hebt, komt meteen erbij.
 
+# pt: Só a lista de músicas
+# tr: Alleen de nummerlijst
+t-08cbb52e = Alleen de nummerlijst
+
 # pt: Só as curtidas
 # tr: Alleen favorieten
 t-8946065b = Alleen favorieten
+
+# pt: Trazer de novo atualiza
+# tr: Opnieuw halen werkt bij
+t-dd8fdb27 = Opnieuw halen werkt bij
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Opnieuw halen voegt alleen het nieuwe toe. Wat je hier hebt veranderd, blijft staan.
@@ -14737,9 +14841,17 @@ t-d876f02c = Naar Audiophile brengen
 # tr: Het past allemaal in één dag
 t-6b04beb9 = Het past allemaal in één dag
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Videotitels zijn rommelig
+t-ef83f487 = Videotitels zijn rommelig
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Eén zoekopdracht per {n} min, bewust langzaam zodat je Soulseek-account niet geblokkeerd wordt: {tempo} voor de rest.
 t-c6e071ac = Eén zoekopdracht per { $n } min, bewust langzaam zodat je Soulseek-account niet geblokkeerd wordt: { $tempo } voor de rest.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Een YouTube- of YouTube Music-afspeellijst komt hier terecht. Wat je al hebt, komt meteen binnen, en de rest komt via de Pipeline.
+t-5255694c = Een YouTube- of YouTube Music-afspeellijst komt hier terecht. Wat je al hebt, komt meteen binnen, en de rest komt via de Pipeline.
 
 # pt: Ver as playlists
 # tr: Afspeellijsten bekijken
@@ -16084,6 +16196,10 @@ t-abed719c = let op
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Kon niet importeren uit Spotify: {e}
 t-762b1e47 = Kon niet importeren uit Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Ik kon niet van YouTube halen: {e}
+t-23c38e9a = Ik kon niet van YouTube halen: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Ik herken dit bestand niet. De .zip of een .csv van Exportify werkt, of de .zip die Spotify stuurt.

@@ -3148,6 +3148,10 @@ t-70eb465d = αρχείο .lrc
 # tr: ετικέτες αρχείου
 t-df019b42 = ετικέτες αρχείου
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Δεν μπόρεσα να διαβάσω αυτή τη λίστα αναπαραγωγής. Πρέπει να είναι δημόσια ή μη καταχωρημένη.
+t-50debac3 = Δεν μπόρεσα να διαβάσω αυτή τη λίστα αναπαραγωγής. Πρέπει να είναι δημόσια ή μη καταχωρημένη.
+
 # pt: Esperando o Soulseek
 # tr: Αναμονή για το Soulseek
 t-82952cc2 = Αναμονή για το Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = η πρόσβαση ανακλήθηκε στο Last.fm: συνδε
 # tr: το token δεν ισχύει πια: επικολλήστε ένα νέο
 t-bf1cda3d = το token δεν ισχύει πια: επικολλήστε ένα νέο
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Αυτός ο σύνδεσμος δεν είναι από λίστα αναπαραγωγής του YouTube ή του YouTube Music.
+t-88b728aa = Αυτός ο σύνδεσμος δεν είναι από λίστα αναπαραγωγής του YouTube ή του YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Λίστα αναπαραγωγής YouTube
+t-ad993cc1 = Λίστα αναπαραγωγής YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: αυτό το κομμάτι δεν είναι πια στη συλλογή του PC
 t-5ef1cd09 = αυτό το κομμάτι δεν είναι πια στη συλλογή του PC
@@ -4251,6 +4263,10 @@ t-3596dbcb = πάρα πολλές προσπάθειες· περιμένετε
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Δεν ήταν δυνατή η δημιουργία της λίστας Αγαπημένα: {e}
 t-17cdc99a = Δεν ήταν δυνατή η δημιουργία της λίστας Αγαπημένα: { $e }
+
+# pt: Trazer do YouTube
+# tr: Εισαγωγή από το YouTube
+t-2b6085f9 = Εισαγωγή από το YouTube
 
 # pt:  · até {a0}
 # tr:  · έως {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Θα ειδοποιηθείς όταν βγει κάτι νέο: { 
 # tr: Αντίγραψε τον σύνδεσμο ενός τραγουδιού ή άλμπουμ και δοκίμασε ξανά
 t-2d471a7d = Αντίγραψε τον σύνδεσμο ενός τραγουδιού ή άλμπουμ και δοκίμασε ξανά
 
+# pt: Lendo a playlist…
+# tr: Διαβάζεται η λίστα αναπαραγωγής…
+t-c9845b64 = Διαβάζεται η λίστα αναπαραγωγής…
+
 # pt: Link recebido: vendo que música é
 # tr: Λήφθηκε σύνδεσμος: εύρεση της μουσικής
 t-e21f9ed5 = Λήφθηκε σύνδεσμος: εύρεση της μουσικής
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Δεν μπόρεσα να διαβάσω αυτή τη λίστα αναπαραγωγής: {e}
+t-047339fc = Δεν μπόρεσα να διαβάσω αυτή τη λίστα αναπαραγωγής: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Δεν ήταν δυνατή η αποθήκευση: {e}
 t-7dc8589a = Δεν ήταν δυνατή η αποθήκευση: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Αίτηση των τραγουδιών της λίστας
+t-190a10d0 = Αίτηση των τραγουδιών της λίστας
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Αίτηση των {a0} τραγουδιών της λίστας
+t-58dd8b0d = Αίτηση των { $a0 } τραγουδιών της λίστας
 
 # pt: disco novo
 # tr: νέος δίσκος
@@ -7309,13 +7341,13 @@ t-fb1777cc = Σε παύση: { $a0 } από { $a1 } ζητήθηκαν
 # tr: {a0} ζητήθηκαν: η γραμμή αναζητά και κατεβάζει
 t-6fecb472 = { $a0 } ζητήθηκαν: η γραμμή αναζητά και κατεβάζει
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Δεν μπορώ να διαβάσω τα τραγούδια αυτής της λίστας. Λειτουργούν οι λίστες του Spotify και του YouTube· για άλλους ιστότοπους, επικόλλησε τον σύνδεσμο ενός τραγουδιού ή άλμπουμ.
+t-fd4a8629 = Δεν μπορώ να διαβάσω τα τραγούδια αυτής της λίστας. Λειτουργούν οι λίστες του Spotify και του YouTube· για άλλους ιστότοπους, επικόλλησε τον σύνδεσμο ενός τραγουδιού ή άλμπουμ.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Αυτός ο σύνδεσμος είναι άλμπουμ ή λίστα αναπαραγωγής. Εδώ επικολλήστε τον σύνδεσμο ενός μόνο κομματιού.
 t-67c3eef5 = Αυτός ο σύνδεσμος είναι άλμπουμ ή λίστα αναπαραγωγής. Εδώ επικολλήστε τον σύνδεσμο ενός μόνο κομματιού.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Αυτός ο σύνδεσμος είναι λίστας αναπαραγωγής. Επικολλήστε τον σύνδεσμο ενός κομματιού ή ενός άλμπουμ.
-t-a7e0d03d = Αυτός ο σύνδεσμος είναι λίστας αναπαραγωγής. Επικολλήστε τον σύνδεσμο ενός κομματιού ή ενός άλμπουμ.
 
 # pt: Nome ou link
 # tr: Όνομα ή σύνδεσμος
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ ή ο τροχός του ποντικιού αλλάζου
 # tr: Ακολούθησε: ειδοποιεί όταν βγει νέος δίσκος
 t-2db9f3c8 = Ακολούθησε: ειδοποιεί όταν βγει νέος δίσκος
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Κάθε τραγούδι γίνεται αίτημα στη γραμμή επεξεργασίας. Από σύνδεσμο έρχονται έως 50 τραγούδια του Spotify ή 100 του YouTube· με περισσότερα, η εφαρμογή προσφέρεται να φέρει ολόκληρη τη λίστα.
+t-a9cd2463 = Κάθε τραγούδι γίνεται αίτημα στη γραμμή επεξεργασίας. Από σύνδεσμο έρχονται έως 50 τραγούδια του Spotify ή 100 του YouTube· με περισσότερα, η εφαρμογή προσφέρεται να φέρει ολόκληρη τη λίστα.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Έλεγξε την ορθογραφία ή ψάξε απευθείας στο Soulseek.
 t-aaebc728 = Έλεγξε την ορθογραφία ή ψάξε απευθείας στο Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Μεταφορά
 # pt: Trazer a música deste link
 # tr: Φέρε το τραγούδι του συνδέσμου
 t-b3f33a1f = Φέρε το τραγούδι του συνδέσμου
+
+# pt: Trazer as músicas desta playlist
+# tr: Φέρε τα τραγούδια αυτής της λίστας
+t-9de4de2b = Φέρε τα τραγούδια αυτής της λίστας
 
 # pt: Trazer o álbum deste link
 # tr: Φέρε το άλμπουμ του συνδέσμου
@@ -12433,9 +12473,9 @@ t-84524be9 = Μπορεί να πάρει μερικά δευτερόλεπτα.
 # tr: Αναζήτηση
 t-bf378159 = Αναζήτηση
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Αναζητήστε ένα τραγούδι ή επικολλήστε έναν σύνδεσμο. Ό,τι φέρνετε περνά από τη Γραμμή επεξεργασίας.
-t-deaecabe = Αναζητήστε ένα τραγούδι ή επικολλήστε έναν σύνδεσμο. Ό,τι φέρνετε περνά από τη Γραμμή επεξεργασίας.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Αναζήτησε ένα τραγούδι ή επικόλλησε σύνδεσμο τραγουδιού, άλμπουμ ή λίστας από Spotify ή YouTube. Ό,τι φέρεις περνά από τη γραμμή επεξεργασίας.
+t-43eff7b5 = Αναζήτησε ένα τραγούδι ή επικόλλησε σύνδεσμο τραγουδιού, άλμπουμ ή λίστας από Spotify ή YouTube. Ό,τι φέρεις περνά από τη γραμμή επεξεργασίας.
 
 # pt: Sincronizada
 # tr: Συγχρονισμένοι
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Η Γραμμή επεξεργασίας βρήκε περισσό�
 # tr: Η Γραμμή επεξεργασίας είναι κλειστή: αυτή κατεβάζει τη μουσική
 t-d360aa58 = Η Γραμμή επεξεργασίας είναι κλειστή: αυτή κατεβάζει τη μουσική
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Αν φέρεις ξανά την ίδια λίστα, προστίθενται μόνο τα νέα τραγούδια, χωρίς επανάληψη.
+t-ee7e1c66 = Αν φέρεις ξανά την ίδια λίστα, προστίθενται μόνο τα νέα τραγούδια, χωρίς επανάληψη.
+
 # pt: Abra o Exportify no navegador
 # tr: Άνοιξε το Exportify στο πρόγραμμα περιήγησης
 t-2b076fd0 = Άνοιξε το Exportify στο πρόγραμμα περιήγησης
@@ -14569,6 +14613,10 @@ t-f9de7604 = Αναζητήσεις σε παύση: το Soulseek σταμάτ�
 # tr: Κάνε κλικ στο «{a0}», συνδέσου με το Spotify και μετά κάνε κλικ στο «{a1}». Με πολλές λίστες μπορεί να χρειαστούν μερικά λεπτά.
 t-21fd3c9b = Κάνε κλικ στο «{ $a0 }», συνδέσου με το Spotify και μετά κάνε κλικ στο «{ $a1 }». Με πολλές λίστες μπορεί να χρειαστούν μερικά λεπτά.
 
+# pt: Cole o link da playlist
+# tr: Επικόλλησε τον σύνδεσμο της λίστας
+t-d25446e4 = Επικόλλησε τον σύνδεσμο της λίστας
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Σύγκριση με τη συλλογή σου: {a0} από {a1} κομμάτια
 t-2f27e5d6 = Σύγκριση με τη συλλογή σου: { $a0 } από { $a1 } κομμάτια
@@ -14584,6 +14632,10 @@ t-66306b23 = Παράλειψη
 # pt: Downloads do Spotify em pausa
 # tr: Τα downloads του Spotify σε παύση
 t-e1f37e67 = Τα downloads του Spotify σε παύση
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Πρέπει να είναι δημόσια ή μη καταχωρημένη. Λειτουργούν σύνδεσμοι του YouTube και του YouTube Music.
+t-32113b70 = Πρέπει να είναι δημόσια ή μη καταχωρημένη. Λειτουργούν σύνδεσμοι του YouTube και του YouTube Music.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Σημειώνεται ως προερχόμενο από το Spotify και δεν στέλνεται στο Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Αναμονή για το αρχείο στον φάκελο Λή�
 # tr: Αναμονή για {a0} από το Spotify
 t-07acb5d4 = Αναμονή για { $a0 } από το Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Αυτή η λίστα μπορεί να έχει περισσότερα από {a0} τραγούδια
+t-cc5df25e = Αυτή η λίστα μπορεί να έχει περισσότερα από { $a0 } τραγούδια
+
 # pt: Exporte tudo
 # tr: Εξαγωγή όλων
 t-d568f618 = Εξαγωγή όλων
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Περίπου { $a0 } μέρες ακόμα
 # tr: Έχεις ήδη το αρχείο; Άφησέ το εδώ
 t-e8e50cbd = Έχεις ήδη το αρχείο; Άφησέ το εδώ
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Διαβάζεται ο κατάλογος τραγουδιών της λίστας
+t-bdb58910 = Διαβάζεται ο κατάλογος τραγουδιών της λίστας
+
+# pt: Lendo a playlist do YouTube
+# tr: Διαβάζεται η λίστα του YouTube
+t-bfb69440 = Διαβάζεται η λίστα του YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: Διαβάζονται όσα ήρθαν από το Spotify
 t-7346d141 = Διαβάζονται όσα ήρθαν από το Spotify
+
+# pt: Ler a playlist
+# tr: Ανάγνωση λίστας
+t-87a76c7f = Ανάγνωση λίστας
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Διαρκεί περίπου {a0} μέρες. Μπορείς να κάνεις παύση όποτε θέλεις.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Στο Soulseek αλλάζει ποιος είναι συνδεδε
 # tr: Δεν βρέθηκαν: {a0}
 t-b888b940 = Δεν βρέθηκαν: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Το Audiophile διαβάζει μόνο τα ονόματα της λίστας και ποτέ δεν κατεβάζει ήχο από το YouTube. Ό,τι λείπει ζητείται από τη γραμμή επεξεργασίας, όπως κάθε αίτημα.
+t-c333e59e = Το Audiophile διαβάζει μόνο τα ονόματα της λίστας και ποτέ δεν κατεβάζει ήχο από το YouTube. Ό,τι λείπει ζητείται από τη γραμμή επεξεργασίας, όπως κάθε αίτημα.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Το Exportify μετατρέπει τα ονόματα των λιστών σε πεζά. Μπορείς να τα μετονομάσεις αργότερα.
 t-f7902a31 = Το Exportify μετατρέπει τα ονόματα των λιστών σε πεζά. Μπορείς να τα μετονομάσεις αργότερα.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Το Exportify μετατρέπει τα ονόματα των λι
 # tr: Το αρχείο αναγνωρίζεται μόνο του μόλις ολοκληρωθεί το κατέβασμα.
 t-591b7aed = Το αρχείο αναγνωρίζεται μόνο του μόλις ολοκληρωθεί το κατέβασμα.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Ο καλλιτέχνης και το τραγούδι προέρχονται από τον τίτλο κάθε βίντεο. Όταν δεν είναι σίγουρο, το τραγούδι έρχεται σε σένα για έλεγχο πριν προστεθεί.
+t-47d793a3 = Ο καλλιτέχνης και το τραγούδι προέρχονται από τον τίτλο κάθε βίντεο. Όταν δεν είναι σίγουρο, το τραγούδι έρχεται σε σένα για έλεγχο πριν προστεθεί.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Το όριο του σήμερα τελείωσε. Συνεχίζει μόνο του αύριο.
 t-9e9b6c04 = Το όριο του σήμερα τελείωσε. Συνεχίζει μόνο του αύριο.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Ο σύνδεσμος του Spotify δείχνει μόνο τα πρώτα {a0} του “{a1}”. Για ολόκληρη τη λίστα, φέρ' την από το Spotify μέσω Exportify: θα δημιουργηθεί εδώ με όλα τα τραγούδια.
+t-7e239baa = Ο σύνδεσμος του Spotify δείχνει μόνο τα πρώτα { $a0 } του “{ $a1 }”. Για ολόκληρη τη λίστα, φέρ' την από το Spotify μέσω Exportify: θα δημιουργηθεί εδώ με όλα τα τραγούδια.
+
 # pt: O que você já ouviu → Histórico
 # tr: Όσα έχεις ήδη ακούσει → Ιστορικό
 t-df66952f = Όσα έχεις ήδη ακούσει → Ιστορικό
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Τα ονόματα προήλθαν από τον τίτλο κάθε βίντεο. Ό,τι αμφίβολο μπορείς να ελέγξεις αργότερα, στην πρόοδο.
+t-c5300816 = Τα ονόματα προήλθαν από τον τίτλο κάθε βίντεο. Ό,τι αμφίβολο μπορείς να ελέγξεις αργότερα, στην πρόοδο.
 
 # pt: Para conferir
 # tr: Για έλεγχο
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Ζητήθηκε
 # tr: Ζήτα από το Spotify
 t-c7dc985d = Ζήτα από το Spotify
 
+# pt: Pedir só as {a0}
+# tr: Ζήτα μόνο τα {a0}
+t-712077d1 = Ζήτα μόνο τα { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Μέσω της Γραμμής επεξεργασίας, πρώτα τα αγαπημένα
 t-cc67b7c5 = Μέσω της Γραμμής επεξεργασίας, πρώτα τα αγαπημένα
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Μέσω της γραμμής επεξεργασίας, με τη σειρά της λίστας
+t-2cb407b1 = Μέσω της γραμμής επεξεργασίας, με τη σειρά της λίστας
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Εδώ μόνο τα πρώτα {a0} του “{a1}” γίνονται αιτήματα. Για ολόκληρη τη λίστα, φέρ' την από το YouTube· δημιουργείται εδώ και συμπληρώνεται καθώς φτάνουν τα τραγούδια.
+t-697f7b2f = Εδώ μόνο τα πρώτα { $a0 } του “{ $a1 }” γίνονται αιτήματα. Για ολόκληρη τη λίστα, φέρ' την από το YouTube· δημιουργείται εδώ και συμπληρώνεται καθώς φτάνουν τα τραγούδια.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Λίγος χώρος στο δίσκο: ελευθέρωσε λίγο για να συνεχίσεις
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Δέχεται το .zip ή ένα .csv από το Exportify, κα
 # tr: Τα αγαπημένα σου τραγούδια, οι λίστες και τα αποθηκευμένα άλμπουμ έρχονται εδώ. Όσα ήδη έχεις μπαίνουν αμέσως.
 t-7d5754cd = Τα αγαπημένα σου τραγούδια, οι λίστες και τα αποθηκευμένα άλμπουμ έρχονται εδώ. Όσα ήδη έχεις μπαίνουν αμέσως.
 
+# pt: Só a lista de músicas
+# tr: Μόνο ο κατάλογος τραγουδιών
+t-08cbb52e = Μόνο ο κατάλογος τραγουδιών
+
 # pt: Só as curtidas
 # tr: Μόνο τα αγαπημένα
 t-8946065b = Μόνο τα αγαπημένα
+
+# pt: Trazer de novo atualiza
+# tr: Η νέα εισαγωγή ενημερώνει τη λίστα
+t-dd8fdb27 = Η νέα εισαγωγή ενημερώνει τη λίστα
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Αν τα φέρεις ξανά, προστίθεται μόνο το νέο. Ό,τι άλλαξες εδώ μένει.
@@ -14737,9 +14841,17 @@ t-d876f02c = Μεταφορά στο Audiophile
 # tr: Όλα χωρούν σε μία μέρα
 t-6b04beb9 = Όλα χωρούν σε μία μέρα
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Οι τίτλοι βίντεο είναι ακατάστατοι
+t-ef83f487 = Οι τίτλοι βίντεο είναι ακατάστατοι
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Μία αναζήτηση κάθε {n} λεπτά, σκόπιμα αργά για να μην μπλοκαριστεί ο λογαριασμός σου στο Soulseek: {tempo} για το υπόλοιπο.
 t-c6e071ac = Μία αναζήτηση κάθε { $n } λεπτά, σκόπιμα αργά για να μην μπλοκαριστεί ο λογαριασμός σου στο Soulseek: { $tempo } για το υπόλοιπο.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Μια λίστα αναπαραγωγής του YouTube ή του YouTube Music έρχεται εδώ. Ό,τι έχεις ήδη μπαίνει αμέσως, και το υπόλοιπο έρχεται μέσω της γραμμής επεξεργασίας.
+t-5255694c = Μια λίστα αναπαραγωγής του YouTube ή του YouTube Music έρχεται εδώ. Ό,τι έχεις ήδη μπαίνει αμέσως, και το υπόλοιπο έρχεται μέσω της γραμμής επεξεργασίας.
 
 # pt: Ver as playlists
 # tr: Δες τις λίστες
@@ -16084,6 +16196,10 @@ t-abed719c = προσοχή
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Δεν κατάφερα να φέρω από το Spotify: {e}
 t-762b1e47 = Δεν κατάφερα να φέρω από το Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Δεν μπόρεσα να φέρω από το YouTube: {e}
+t-23c38e9a = Δεν μπόρεσα να φέρω από το YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Δεν αναγνωρίζω αυτό το αρχείο. Κάνει το .zip ή ένα .csv από το Exportify, ή το .zip που στέλνει το Spotify.

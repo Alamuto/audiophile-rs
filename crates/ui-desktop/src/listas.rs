@@ -287,6 +287,14 @@ pub enum Dialogo {
     Atalhos,
     /// `home_env` e `home_layout` da ficha do navegador dos plugins (campos em `Casca::campos_servico`)
     FichaNavegador,
+    /// Um link de playlist na aba Plugins trouxe o máximo que o link mostra (`n`): pedir só essas ou trazer a
+    /// playlist inteira pela tela de trazer.
+    PlaylistGrande {
+        link: String,
+        nome: String,
+        n: usize,
+        youtube: bool,
+    },
 }
 
 /// Uma linha da playlist aberta.
@@ -885,6 +893,16 @@ impl Casca {
                 let acao = (**acao).clone();
                 self.fechar_dialogo(window, cx);
                 self.executar(&acao, window, cx);
+            }
+            Some(Dialogo::PlaylistGrande { link, youtube, .. }) => {
+                use crate::spotify_ui::AcaoSpotify;
+                let acao = if *youtube {
+                    AcaoSpotify::AbrirYouTube(Some(link.clone()))
+                } else {
+                    AcaoSpotify::Abrir
+                };
+                self.fechar_dialogo(window, cx);
+                self.executar(&crate::app::Acao::Spotify(acao), window, cx);
             }
             // o Enter nunca manda um relato: só o botão
             Some(Dialogo::Relato | Dialogo::Queda) => {}

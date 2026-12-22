@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc dosyası
 # tr: dosya etiketleri
 t-df019b42 = dosya etiketleri
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Bu çalma listesini okuyamadım. Herkese açık veya listelenmemiş olmalı.
+t-50debac3 = Bu çalma listesini okuyamadım. Herkese açık veya listelenmemiş olmalı.
+
 # pt: Esperando o Soulseek
 # tr: Soulseek bekleniyor
 t-82952cc2 = Soulseek bekleniyor
@@ -4080,6 +4084,14 @@ t-28c1e3da = Last.fm'de erişim iptal edildi: yeniden giriş yapın
 # tr: belirteç artık geçerli değil: yenisini yapıştırın
 t-bf1cda3d = belirteç artık geçerli değil: yenisini yapıştırın
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Bu bağlantı bir YouTube veya YouTube Music çalma listesine ait değil.
+t-88b728aa = Bu bağlantı bir YouTube veya YouTube Music çalma listesine ait değil.
+
+# pt: Playlist do YouTube
+# tr: YouTube çalma listesi
+t-ad993cc1 = YouTube çalma listesi
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: bu parça artık PC koleksiyonunda değil
 t-5ef1cd09 = bu parça artık PC koleksiyonunda değil
@@ -4251,6 +4263,10 @@ t-3596dbcb = çok fazla deneme; birkaç dakika bekleyin
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Beğenilenler listesi oluşturulamadı: {e}
 t-17cdc99a = Beğenilenler listesi oluşturulamadı: { $e }
+
+# pt: Trazer do YouTube
+# tr: YouTube'dan içe aktar
+t-2b6085f9 = YouTube'dan içe aktar
 
 # pt:  · até {a0}
 # tr:  · en fazla {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = { $nome } yeni bir şey çıkarınca haber verilecek
 # tr: Bir şarkının ya da albümün bağlantısını kopyala ve yeniden dene
 t-2d471a7d = Bir şarkının ya da albümün bağlantısını kopyala ve yeniden dene
 
+# pt: Lendo a playlist…
+# tr: Çalma listesi okunuyor…
+t-c9845b64 = Çalma listesi okunuyor…
+
 # pt: Link recebido: vendo que música é
 # tr: Bağlantı alındı: hangi müzik olduğuna bakılıyor
 t-e21f9ed5 = Bağlantı alındı: hangi müzik olduğuna bakılıyor
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Bu çalma listesini okuyamadım: {e}
+t-047339fc = Bu çalma listesini okuyamadım: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Kaydedilemedi: {e}
 t-7dc8589a = Kaydedilemedi: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Çalma listesinin şarkıları isteniyor
+t-190a10d0 = Çalma listesinin şarkıları isteniyor
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Çalma listesinin {a0} şarkısı isteniyor
+t-58dd8b0d = Çalma listesinin { $a0 } şarkısı isteniyor
 
 # pt: disco novo
 # tr: yeni albüm
@@ -7309,13 +7341,13 @@ t-fb1777cc = Durduruldu: { $a1 } istekten { $a0 } tanesi
 # tr: {a0} istek: kuyruk arar ve indirir
 t-6fecb472 = { $a0 } istek: kuyruk arar ve indirir
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Bu çalma listesinin şarkılarını okuyamıyorum. Spotify ve YouTube çalma listeleri çalışır; diğer siteler için bir şarkının veya albümün bağlantısını yapıştır.
+t-fd4a8629 = Bu çalma listesinin şarkılarını okuyamıyorum. Spotify ve YouTube çalma listeleri çalışır; diğer siteler için bir şarkının veya albümün bağlantısını yapıştır.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Bu bağlantı bir albüme ya da çalma listesine ait. Buraya yalnızca tek bir şarkının bağlantısını yapıştırın.
 t-67c3eef5 = Bu bağlantı bir albüme ya da çalma listesine ait. Buraya yalnızca tek bir şarkının bağlantısını yapıştırın.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Bu bir çalma listesi bağlantısı. Bir şarkının ya da albümün bağlantısını yapıştırın.
-t-a7e0d03d = Bu bir çalma listesi bağlantısı. Bir şarkının ya da albümün bağlantısını yapıştırın.
 
 # pt: Nome ou link
 # tr: Ad veya bağlantı
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ veya fare tekerleği değiştirir · S kaydeder · Enter ta
 # tr: Takip et: yeni albüm çıkınca haber verir
 t-2db9f3c8 = Takip et: yeni albüm çıkınca haber verir
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Her şarkı işlem hattında bir isteğe dönüşür. Bağlantıdan Spotify'dan en fazla 50, YouTube'dan 100 şarkı gelir; daha fazlası için uygulama tüm çalma listesini getirmeyi önerir.
+t-a9cd2463 = Her şarkı işlem hattında bir isteğe dönüşür. Bağlantıdan Spotify'dan en fazla 50, YouTube'dan 100 şarkı gelir; daha fazlası için uygulama tüm çalma listesini getirmeyi önerir.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Yazımı kontrol et ya da doğrudan Soulseek'te ara.
 t-aaebc728 = Yazımı kontrol et ya da doğrudan Soulseek'te ara.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Getir
 # pt: Trazer a música deste link
 # tr: Bu bağlantıdaki şarkıyı getir
 t-b3f33a1f = Bu bağlantıdaki şarkıyı getir
+
+# pt: Trazer as músicas desta playlist
+# tr: Bu çalma listesinin şarkılarını getir
+t-9de4de2b = Bu çalma listesinin şarkılarını getir
 
 # pt: Trazer o álbum deste link
 # tr: Bu bağlantıdaki albümü getir
@@ -12433,9 +12473,9 @@ t-84524be9 = Birkaç saniye sürebilir.
 # tr: Ara
 t-bf378159 = Ara
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Bir şarkı arayın veya bağlantı yapıştırın. Getirdikleriniz İşlem hattından geçer.
-t-deaecabe = Bir şarkı arayın veya bağlantı yapıştırın. Getirdikleriniz İşlem hattından geçer.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Bir şarkı ara ya da Spotify veya YouTube'dan bir şarkı, albüm veya çalma listesi bağlantısı yapıştır. Getirdiğin her şey işlem hattından geçer.
+t-43eff7b5 = Bir şarkı ara ya da Spotify veya YouTube'dan bir şarkı, albüm veya çalma listesi bağlantısı yapıştır. Getirdiğin her şey işlem hattından geçer.
 
 # pt: Sincronizada
 # tr: Eşzamanlı
@@ -14529,6 +14569,10 @@ t-9f4bea12 = İşlem hattı birden fazla sürüm buldu
 # tr: İşlem hattı kapalı: müziği indiren odur
 t-d360aa58 = İşlem hattı kapalı: müziği indiren odur
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Aynı çalma listesini yeniden getirmek yalnızca yeni şarkıları ekler, hiçbir şeyi tekrarlamaz.
+t-ee7e1c66 = Aynı çalma listesini yeniden getirmek yalnızca yeni şarkıları ekler, hiçbir şeyi tekrarlamaz.
+
 # pt: Abra o Exportify no navegador
 # tr: Exportify'ı tarayıcında aç
 t-2b076fd0 = Exportify'ı tarayıcında aç
@@ -14569,6 +14613,10 @@ t-f9de7604 = Aramalar duraklatıldı: Soulseek aramalarına yanıt vermeyi bıra
 # tr: “{a0}” seçeneğine tıkla, Spotify ile giriş yap, sonra “{a1}” seçeneğine tıkla. Çok sayıda çalma listesi varsa birkaç dakika sürebilir.
 t-21fd3c9b = “{ $a0 }” seçeneğine tıkla, Spotify ile giriş yap, sonra “{ $a1 }” seçeneğine tıkla. Çok sayıda çalma listesi varsa birkaç dakika sürebilir.
 
+# pt: Cole o link da playlist
+# tr: Çalma listesi bağlantısını yapıştır
+t-d25446e4 = Çalma listesi bağlantısını yapıştır
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Koleksiyonunla karşılaştırılıyor: {a1} parçadan {a0} tanesi
 t-2f27e5d6 = Koleksiyonunla karşılaştırılıyor: { $a1 } parçadan { $a0 } tanesi
@@ -14584,6 +14632,10 @@ t-66306b23 = Dışarıda bırak
 # pt: Downloads do Spotify em pausa
 # tr: Spotify indirmeleri duraklatıldı
 t-e1f37e67 = Spotify indirmeleri duraklatıldı
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Herkese açık veya listelenmemiş olmalı. YouTube ve YouTube Music bağlantıları çalışır.
+t-32113b70 = Herkese açık veya listelenmemiş olmalı. YouTube ve YouTube Music bağlantıları çalışır.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify'dan geldiği olarak işaretlenir ve Last.fm'e gönderilmez
@@ -14605,6 +14657,10 @@ t-909ea399 = İndirilenler klasöründeki dosya bekleniyor…
 # tr: Spotify'dan {a0} bekleniyor
 t-07acb5d4 = Spotify'dan { $a0 } bekleniyor
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Bu çalma listesinde {a0} şarkıdan fazla olabilir
+t-cc5df25e = Bu çalma listesinde { $a0 } şarkıdan fazla olabilir
+
 # pt: Exporte tudo
 # tr: Tümünü dışa aktar
 t-d568f618 = Tümünü dışa aktar
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Yaklaşık { $a0 } gün kaldı
 # tr: Dosya zaten var mı? Buraya bırak
 t-e8e50cbd = Dosya zaten var mı? Buraya bırak
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Çalma listesinin şarkı listesi okunuyor
+t-bdb58910 = Çalma listesinin şarkı listesi okunuyor
+
+# pt: Lendo a playlist do YouTube
+# tr: YouTube çalma listesi okunuyor
+t-bfb69440 = YouTube çalma listesi okunuyor
+
 # pt: Lendo o que veio do Spotify
 # tr: Spotify'dan gelenler okunuyor
 t-7346d141 = Spotify'dan gelenler okunuyor
+
+# pt: Ler a playlist
+# tr: Çalma listesini oku
+t-87a76c7f = Çalma listesini oku
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Yaklaşık {a0} gün sürer. İstediğin zaman duraklatabilirsin.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Soulseek'te kimin çevrimiçi olduğu değişiyor: bir hafta sonra 
 # tr: Bulunamayanlar: {a0}
 t-b888b940 = Bulunamayanlar: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile yalnızca çalma listesinin adlarını okur ve YouTube sesini asla indirmez. Eksik olanlar, her istek gibi işlem hattı üzerinden istenir.
+t-c333e59e = Audiophile yalnızca çalma listesinin adlarını okur ve YouTube sesini asla indirmez. Eksik olanlar, her istek gibi işlem hattı üzerinden istenir.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify çalma listesi adlarını küçük harfe çevirir. Sonra yeniden adlandırabilirsin.
 t-f7902a31 = Exportify çalma listesi adlarını küçük harfe çevirir. Sonra yeniden adlandırabilirsin.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify çalma listesi adlarını küçük harfe çevirir. Sonra 
 # tr: İndirme bitince dosya kendiliğinden tanınır.
 t-591b7aed = İndirme bitince dosya kendiliğinden tanınır.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Sanatçı ve şarkı, her videonun başlığından alınır. Emin olunamadığında şarkı, eklenmeden önce kontrol edilmek üzere sana gelir.
+t-47d793a3 = Sanatçı ve şarkı, her videonun başlığından alınır. Emin olunamadığında şarkı, eklenmeden önce kontrol edilmek üzere sana gelir.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Bugünkü limit doldu. Yarın kendiliğinden devam eder.
 t-9e9b6c04 = Bugünkü limit doldu. Yarın kendiliğinden devam eder.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify bağlantısı yalnızca “{a1}” listesinin ilk {a0} şarkısını gösterir. Tüm çalma listesi için Exportify ile Spotify'dan getir: burada tüm şarkılarıyla oluşturulur.
+t-7e239baa = Spotify bağlantısı yalnızca “{ $a1 }” listesinin ilk { $a0 } şarkısını gösterir. Tüm çalma listesi için Exportify ile Spotify'dan getir: burada tüm şarkılarıyla oluşturulur.
+
 # pt: O que você já ouviu → Histórico
 # tr: Daha önce dinlediklerin → Geçmiş
 t-df66952f = Daha önce dinlediklerin → Geçmiş
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Adlar her videonun başlığından alındı. Şüpheli olanları ilerleme ekranında sonra kontrol edebilirsin.
+t-c5300816 = Adlar her videonun başlığından alındı. Şüpheli olanları ilerleme ekranında sonra kontrol edebilirsin.
 
 # pt: Para conferir
 # tr: Kontrol edilecek
@@ -14697,9 +14781,21 @@ t-f77a20f6 = İstendi
 # tr: Spotify'dan iste
 t-c7dc985d = Spotify'dan iste
 
+# pt: Pedir só as {a0}
+# tr: Yalnızca {a0} şarkısını iste
+t-712077d1 = Yalnızca { $a0 } şarkısını iste
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: İşlem hattı üzerinden, önce beğendiğin şarkılar
 t-cc67b7c5 = İşlem hattı üzerinden, önce beğendiğin şarkılar
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: İşlem hattı üzerinden, çalma listesi sırasıyla
+t-2cb407b1 = İşlem hattı üzerinden, çalma listesi sırasıyla
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Burada yalnızca “{a1}” listesinin ilk {a0} şarkısı istek olur. Tüm çalma listesi için YouTube'dan getir: burada oluşturulur ve şarkılar geldikçe tamamlanır.
+t-697f7b2f = Burada yalnızca “{ $a1 }” listesinin ilk { $a0 } şarkısı istek olur. Tüm çalma listesi için YouTube'dan getir: burada oluşturulur ve şarkılar geldikçe tamamlanır.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Disk alanı az: devam etmek için biraz yer aç
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Exportify'ın .zip ya da .csv dosyasıyla ve Spotify'ın kendi gön
 # tr: Beğendiğin şarkılar, çalma listeleri ve kaydettiğin albümler buraya gelir. Zaten sahip olduğun şeyler hemen eklenir.
 t-7d5754cd = Beğendiğin şarkılar, çalma listeleri ve kaydettiğin albümler buraya gelir. Zaten sahip olduğun şeyler hemen eklenir.
 
+# pt: Só a lista de músicas
+# tr: Yalnızca şarkı listesi
+t-08cbb52e = Yalnızca şarkı listesi
+
 # pt: Só as curtidas
 # tr: Yalnızca beğenilenler
 t-8946065b = Yalnızca beğenilenler
+
+# pt: Trazer de novo atualiza
+# tr: Yeniden getirmek güncelleştirir
+t-dd8fdb27 = Yeniden getirmek güncelleştirir
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Yeniden getirmek yalnızca yeni olanı ekler. Burada değiştirdiklerin kalır.
@@ -14737,9 +14841,17 @@ t-d876f02c = Audiophile'a getir
 # tr: Hepsi tek günde sığar
 t-6b04beb9 = Hepsi tek günde sığar
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Video başlıkları karmakarışık
+t-ef83f487 = Video başlıkları karmakarışık
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Her {n} dakikada bir arama, Soulseek hesabın engellenmesin diye bilerek yavaş: kalanı {tempo}.
 t-c6e071ac = Her { $n } dakikada bir arama, Soulseek hesabın engellenmesin diye bilerek yavaş: kalanı { $tempo }.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Bir YouTube veya YouTube Music çalma listesi buraya gelir. Zaten sahip olduğun hemen girer, kalanı işlem hattı üzerinden gelir.
+t-5255694c = Bir YouTube veya YouTube Music çalma listesi buraya gelir. Zaten sahip olduğun hemen girer, kalanı işlem hattı üzerinden gelir.
 
 # pt: Ver as playlists
 # tr: Çalma listelerini gör
@@ -16084,6 +16196,10 @@ t-abed719c = dikkat
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify'dan getirilemedi: {e}
 t-762b1e47 = Spotify'dan getirilemedi: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: YouTube'dan getiremedim: {e}
+t-23c38e9a = YouTube'dan getiremedim: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Bu dosyayı tanımıyorum. Exportify'ın .zip ya da .csv dosyası, ya da Spotify'ın gönderdiği .zip olabilir.

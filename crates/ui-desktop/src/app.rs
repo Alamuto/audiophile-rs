@@ -601,6 +601,7 @@ pub struct Casca {
     pub filtros: HashMap<Tela, String>,
     _assinatura_filtro: Subscription,
     _assinatura_nome: Subscription,
+    _assinatura_youtube: Subscription,
     /// O campo da aba Buscar (R7.2): a aba vira este campo quando está ativa.
     pub busca: Entity<InputState>,
     _assinatura_busca: Subscription,
@@ -693,6 +694,8 @@ pub struct Casca {
     pub listas: crate::listas::Listas,
     /// o campo de nome dos diálogos de playlist (e do editor de regras)
     pub nome_lista: Entity<InputState>,
+    /// o link da playlist do YouTube, na tela de trazer
+    pub link_youtube: Entity<InputState>,
     pub ouvindo: Option<crate::listas::Ouvindo>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
     pub abrir_inicial: Option<String>,
@@ -996,6 +999,18 @@ impl Casca {
             },
         );
 
+        let link_youtube =
+            cx.new(|cx| InputState::new(window, cx).placeholder("https://music.youtube.com/playlist?list=…"));
+        let assinatura_youtube = cx.subscribe_in(
+            &link_youtube,
+            window,
+            |this: &mut Self, _, ev: &InputEvent, window, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) {
+                    this.executar_spotify(&crate::spotify_ui::AcaoSpotify::LerYouTube, window, cx);
+                }
+            },
+        );
+
         let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
         let papeis = Self::papeis_do_modo(modo_tema, window);
         let dir_capas = motor.locais().capas();
@@ -1125,6 +1140,7 @@ impl Casca {
             filtros: HashMap::new(),
             _assinatura_filtro: assinatura_filtro,
             _assinatura_nome: assinatura_nome,
+            _assinatura_youtube: assinatura_youtube,
             busca,
             _assinatura_busca: assinatura_busca,
             detalhe: None,
@@ -1190,6 +1206,7 @@ impl Casca {
                 ..Default::default()
             },
             nome_lista,
+            link_youtube,
             ouvindo: None,
             abrir_inicial: None,
             sistema: None,
@@ -1767,7 +1784,12 @@ impl Casca {
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
             Acao::Plugins(a) => self.executar_plugins(a, window, cx),
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
-            Acao::Catalogo(a) => self.executar_catalogo(a, cx),
+            Acao::Catalogo(a) => {
+                if matches!(a, crate::catalogo_ui::AcaoCatalogo::PedirPlaylist(_)) {
+                    self.fechar_dialogo(window, cx);
+                }
+                self.executar_catalogo(a, cx)
+            }
             Acao::LetraDeNovo(c) => self.letra_de_novo(c, cx),
             Acao::LetraMelhor(c) => self.letra_melhor(c, cx),
             Acao::LetraNoArquivo(c) => self.letra_no_arquivo(c, cx),

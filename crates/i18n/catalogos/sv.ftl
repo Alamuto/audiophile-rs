@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc-fil
 # tr: filens taggar
 t-df019b42 = filens taggar
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Jag kunde inte läsa den här spellistan. Den måste vara offentlig eller ej listad.
+t-50debac3 = Jag kunde inte läsa den här spellistan. Den måste vara offentlig eller ej listad.
+
 # pt: Esperando o Soulseek
 # tr: Väntar på Soulseek
 t-82952cc2 = Väntar på Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = åtkomsten återkallades på Last.fm: logga in igen
 # tr: token gäller inte längre: klistra in en ny
 t-bf1cda3d = token gäller inte längre: klistra in en ny
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Den här länken är inte från en YouTube- eller YouTube Music-spellista.
+t-88b728aa = Den här länken är inte från en YouTube- eller YouTube Music-spellista.
+
+# pt: Playlist do YouTube
+# tr: YouTube-spellista
+t-ad993cc1 = YouTube-spellista
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: det här spåret finns inte längre i datorns samling
 t-5ef1cd09 = det här spåret finns inte längre i datorns samling
@@ -4251,6 +4263,10 @@ t-3596dbcb = för många försök; vänta några minuter
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Det gick inte att skapa listan Älskade: {e}
 t-17cdc99a = Det gick inte att skapa listan Älskade: { $e }
+
+# pt: Trazer do YouTube
+# tr: Importera från YouTube
+t-2b6085f9 = Importera från YouTube
 
 # pt:  · até {a0}
 # tr:  · upp till {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Du får veta när { $nome } släpper något nytt
 # tr: Kopiera länken till en låt eller ett album och försök igen
 t-2d471a7d = Kopiera länken till en låt eller ett album och försök igen
 
+# pt: Lendo a playlist…
+# tr: Läser spellistan…
+t-c9845b64 = Läser spellistan…
+
 # pt: Link recebido: vendo que música é
 # tr: Länk mottagen: tar reda på vilken musik det är
 t-e21f9ed5 = Länk mottagen: tar reda på vilken musik det är
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Jag kunde inte läsa den här spellistan: {e}
+t-047339fc = Jag kunde inte läsa den här spellistan: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Det gick inte att spara: {e}
 t-7dc8589a = Det gick inte att spara: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Begär spellistans låtar
+t-190a10d0 = Begär spellistans låtar
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Begär spellistans {a0} låtar
+t-58dd8b0d = Begär spellistans { $a0 } låtar
 
 # pt: disco novo
 # tr: ny skiva
@@ -7309,13 +7341,13 @@ t-fb1777cc = Pausad: { $a0 } av { $a1 } begärda
 # tr: {a0} begärda: kön söker och hämtar
 t-6fecb472 = { $a0 } begärda: kön söker och hämtar
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Jag kan inte läsa låtarna i den här spellistan. Spotify- och YouTube-spellistor fungerar; för andra sajter, klistra in länken till en låt eller ett album.
+t-fd4a8629 = Jag kan inte läsa låtarna i den här spellistan. Spotify- och YouTube-spellistor fungerar; för andra sajter, klistra in länken till en låt eller ett album.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
 t-67c3eef5 = Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Det här är en spellisteslänk. Klistra in länken till en låt eller ett album.
-t-a7e0d03d = Det här är en spellisteslänk. Klistra in länken till en låt eller ett album.
 
 # pt: Nome ou link
 # tr: Namn eller länk
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ eller mushjulet byter · S sparar · Enter spelar hela låt
 # tr: Följ: meddelar när en ny skiva släpps
 t-2db9f3c8 = Följ: meddelar när en ny skiva släpps
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Varje låt blir en begäran i Pipelinen. Från en länk kommer upp till 50 låtar från Spotify eller 100 från YouTube; vid fler erbjuder appen att hämta hela spellistan.
+t-a9cd2463 = Varje låt blir en begäran i Pipelinen. Från en länk kommer upp till 50 låtar från Spotify eller 100 från YouTube; vid fler erbjuder appen att hämta hela spellistan.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Kontrollera stavningen eller sök direkt på Soulseek.
 t-aaebc728 = Kontrollera stavningen eller sök direkt på Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Hämta
 # pt: Trazer a música deste link
 # tr: Hämta låten från länken
 t-b3f33a1f = Hämta låten från länken
+
+# pt: Trazer as músicas desta playlist
+# tr: Hämta låtarna i den här spellistan
+t-9de4de2b = Hämta låtarna i den här spellistan
 
 # pt: Trazer o álbum deste link
 # tr: Hämta albumet från länken
@@ -12433,9 +12473,9 @@ t-84524be9 = Det kan ta några sekunder.
 # tr: Sök
 t-bf378159 = Sök
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Sök efter en låt eller klistra in en länk. Det du hämtar går genom Pipeline.
-t-deaecabe = Sök efter en låt eller klistra in en länk. Det du hämtar går genom Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Sök efter en låt eller klistra in en länk till en låt, ett album eller en spellista från Spotify eller YouTube. Allt du hämtar går via Pipelinen.
+t-43eff7b5 = Sök efter en låt eller klistra in en länk till en låt, ett album eller en spellista från Spotify eller YouTube. Allt du hämtar går via Pipelinen.
 
 # pt: Sincronizada
 # tr: Synkad
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Pipeline hittade fler än en version
 # tr: Pipeline är avstängd: den är den som laddar ner musiken
 t-d360aa58 = Pipeline är avstängd: den är den som laddar ner musiken
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Om du hämtar samma spellista igen läggs bara de nya låtarna till, utan dubbletter.
+t-ee7e1c66 = Om du hämtar samma spellista igen läggs bara de nya låtarna till, utan dubbletter.
+
 # pt: Abra o Exportify no navegador
 # tr: Öppna Exportify i webbläsaren
 t-2b076fd0 = Öppna Exportify i webbläsaren
@@ -14569,6 +14613,10 @@ t-f9de7604 = Sökningar pausade: Soulseek slutade svara på dina sökningar. Jag
 # tr: Klicka på ”{a0}”, logga in med Spotify och klicka sedan på ”{a1}”. Med många spellistor kan det ta några minuter.
 t-21fd3c9b = Klicka på ”{ $a0 }”, logga in med Spotify och klicka sedan på ”{ $a1 }”. Med många spellistor kan det ta några minuter.
 
+# pt: Cole o link da playlist
+# tr: Klistra in spellistans länk
+t-d25446e4 = Klistra in spellistans länk
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Jämför med din samling: {a0} av {a1} låtar
 t-2f27e5d6 = Jämför med din samling: { $a0 } av { $a1 } låtar
@@ -14584,6 +14632,10 @@ t-66306b23 = Utelämna
 # pt: Downloads do Spotify em pausa
 # tr: Spotify-nedladdningar pausade
 t-e1f37e67 = Spotify-nedladdningar pausade
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Den måste vara offentlig eller ej listad. Länkar från YouTube och YouTube Music fungerar.
+t-32113b70 = Den måste vara offentlig eller ej listad. Länkar från YouTube och YouTube Music fungerar.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Markeras som kommet från Spotify och skickas inte till Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Väntar på filen i mappen Hämtade filer…
 # tr: Väntar på {a0} från Spotify
 t-07acb5d4 = Väntar på { $a0 } från Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Den här spellistan kan ha fler än {a0} låtar
+t-cc5df25e = Den här spellistan kan ha fler än { $a0 } låtar
+
 # pt: Exporte tudo
 # tr: Exportera allt
 t-d568f618 = Exportera allt
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Cirka { $a0 } dagar kvar
 # tr: Har du redan filen? Släpp den här
 t-e8e50cbd = Har du redan filen? Släpp den här
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Läser spellistans låtlista
+t-bdb58910 = Läser spellistans låtlista
+
+# pt: Lendo a playlist do YouTube
+# tr: Läser YouTube-spellistan
+t-bfb69440 = Läser YouTube-spellistan
+
 # pt: Lendo o que veio do Spotify
 # tr: Läser det som kom från Spotify
 t-7346d141 = Läser det som kom från Spotify
+
+# pt: Ler a playlist
+# tr: Läs spellistan
+t-87a76c7f = Läs spellistan
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Tar cirka {a0} dagar. Du kan pausa när du vill.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = På Soulseek ändras vem som är online: jag försöker igen själv
 # tr: Hittades inte: {a0}
 t-b888b940 = Hittades inte: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile läser bara spellistans namn och laddar aldrig ner ljud från YouTube. Det som saknas begärs via Pipelinen, som vilken begäran som helst.
+t-c333e59e = Audiophile läser bara spellistans namn och laddar aldrig ner ljud från YouTube. Det som saknas begärs via Pipelinen, som vilken begäran som helst.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify skriver spellistenamnen med gemener. Du kan byta namn på dem senare.
 t-f7902a31 = Exportify skriver spellistenamnen med gemener. Du kan byta namn på dem senare.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify skriver spellistenamnen med gemener. Du kan byta namn på
 # tr: Filen känns igen av sig själv så snart nedladdningen är klar.
 t-591b7aed = Filen känns igen av sig själv så snart nedladdningen är klar.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Artist och låt hämtas från varje videos titel. När det inte är säkert går låten till dig för kontroll innan den läggs till.
+t-47d793a3 = Artist och låt hämtas från varje videos titel. När det inte är säkert går låten till dig för kontroll innan den läggs till.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Dagens gräns är slut. Det fortsätter av sig självt i morgon.
 t-9e9b6c04 = Dagens gräns är slut. Det fortsätter av sig självt i morgon.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify-länken visar bara de första {a0} av “{a1}”. För hela spellistan, hämta den från Spotify med Exportify: den skapas här med alla låtar.
+t-7e239baa = Spotify-länken visar bara de första { $a0 } av “{ $a1 }”. För hela spellistan, hämta den från Spotify med Exportify: den skapas här med alla låtar.
+
 # pt: O que você já ouviu → Histórico
 # tr: Det du redan lyssnat på → Historik
 t-df66952f = Det du redan lyssnat på → Historik
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Namnen kom från varje videos titel. Det som är tveksamt kan du kontrollera senare, i förloppet.
+t-c5300816 = Namnen kom från varje videos titel. Det som är tveksamt kan du kontrollera senare, i förloppet.
 
 # pt: Para conferir
 # tr: Att kontrollera
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Begärd
 # tr: Be Spotify om den
 t-c7dc985d = Be Spotify om den
 
+# pt: Pedir só as {a0}
+# tr: Begär bara {a0}
+t-712077d1 = Begär bara { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Via Pipeline, gillade låtar först
 t-cc67b7c5 = Via Pipeline, gillade låtar först
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Via Pipelinen, i spellistans ordning
+t-2cb407b1 = Via Pipelinen, i spellistans ordning
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Här blir bara de första {a0} av “{a1}” begäranden. För hela spellistan, hämta den från YouTube: den skapas här och fylls på när låtarna kommer.
+t-697f7b2f = Här blir bara de första { $a0 } av “{ $a1 }” begäranden. För hela spellistan, hämta den från YouTube: den skapas här och fylls på när låtarna kommer.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Lite diskutrymme: frigör lite för att fortsätta
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Fungerar med .zip eller .csv från Exportify och .zip som Spotify s
 # tr: Dina gillade låtar, spellistor och sparade album kommer hit. Det du redan har kommer direkt.
 t-7d5754cd = Dina gillade låtar, spellistor och sparade album kommer hit. Det du redan har kommer direkt.
 
+# pt: Só a lista de músicas
+# tr: Bara låtlistan
+t-08cbb52e = Bara låtlistan
+
 # pt: Só as curtidas
 # tr: Bara gillade låtar
 t-8946065b = Bara gillade låtar
+
+# pt: Trazer de novo atualiza
+# tr: Hämtar igen uppdaterar
+t-dd8fdb27 = Hämtar igen uppdaterar
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Att hämta igen lägger bara till det nya. Det du ändrat här ligger kvar.
@@ -14737,9 +14841,17 @@ t-d876f02c = Hämta till Audiophile
 # tr: Allt får plats på en dag
 t-6b04beb9 = Allt får plats på en dag
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Videotitlarna är röriga
+t-ef83f487 = Videotitlarna är röriga
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: En sökning var {n} min, medvetet långsamt så att ditt Soulseek-konto inte blockeras: {tempo} för resten.
 t-c6e071ac = En sökning var { $n } min, medvetet långsamt så att ditt Soulseek-konto inte blockeras: { $tempo } för resten.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: En YouTube- eller YouTube Music-spellista kommer hit. Det du redan har kommer in direkt, och resten kommer via Pipelinen.
+t-5255694c = En YouTube- eller YouTube Music-spellista kommer hit. Det du redan har kommer in direkt, och resten kommer via Pipelinen.
 
 # pt: Ver as playlists
 # tr: Visa spellistorna
@@ -16084,6 +16196,10 @@ t-abed719c = obs
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Kunde inte hämta från Spotify: {e}
 t-762b1e47 = Kunde inte hämta från Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Jag kunde inte hämta från YouTube: {e}
+t-23c38e9a = Jag kunde inte hämta från YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.

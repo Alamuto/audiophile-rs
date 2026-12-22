@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc 檔案
 # tr: 檔案標籤
 t-df019b42 = 檔案標籤
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: 無法讀取這個播放清單。它必須是公開或不公開列出的。
+t-50debac3 = 無法讀取這個播放清單。它必須是公開或不公開列出的。
+
 # pt: Esperando o Soulseek
 # tr: 正在等待 Soulseek
 t-82952cc2 = 正在等待 Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = Last.fm 上的存取已被撤銷：請重新登入
 # tr: 權杖已失效：請貼上新的權杖
 t-bf1cda3d = 權杖已失效：請貼上新的權杖
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: 這個連結不是 YouTube 或 YouTube Music 播放清單的連結。
+t-88b728aa = 這個連結不是 YouTube 或 YouTube Music 播放清單的連結。
+
+# pt: Playlist do YouTube
+# tr: YouTube 播放清單
+t-ad993cc1 = YouTube 播放清單
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: 這首曲目已不在電腦收藏中
 t-5ef1cd09 = 這首曲目已不在電腦收藏中
@@ -4251,6 +4263,10 @@ t-3596dbcb = 嘗試次數太多；請等幾分鐘
 # pt: Não deu para criar a lista Amei: {e}
 # tr: 無法建立「已喜愛」清單：{e}
 t-17cdc99a = 無法建立「已喜愛」清單：{ $e }
+
+# pt: Trazer do YouTube
+# tr: 從 YouTube 匯入
+t-2b6085f9 = 從 YouTube 匯入
 
 # pt:  · até {a0}
 # tr:  · 最多 {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = { $nome } 發行新作時會通知你
 # tr: 請複製歌曲或專輯的連結後再試一次
 t-2d471a7d = 請複製歌曲或專輯的連結後再試一次
 
+# pt: Lendo a playlist…
+# tr: 正在讀取播放清單…
+t-c9845b64 = 正在讀取播放清單…
+
 # pt: Link recebido: vendo que música é
 # tr: 已收到連結:正在辨識音樂
 t-e21f9ed5 = 已收到連結:正在辨識音樂
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: 無法讀取這個播放清單：{e}
+t-047339fc = 無法讀取這個播放清單：{ $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 無法儲存：{e}
 t-7dc8589a = 無法儲存：{ $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: 正在請求播放清單中的歌曲
+t-190a10d0 = 正在請求播放清單中的歌曲
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: 正在請求播放清單中的 {a0} 首歌曲
+t-58dd8b0d = 正在請求播放清單中的 { $a0 } 首歌曲
 
 # pt: disco novo
 # tr: 張新專輯
@@ -7309,13 +7341,13 @@ t-fb1777cc = 已暫停：{ $a1 } 項中已請求 { $a0 } 項
 # tr: 已請求 {a0} 項：處理流程正在搜尋並下載
 t-6fecb472 = 已請求 { $a0 } 項：處理流程正在搜尋並下載
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: 我無法讀取這個播放清單中的歌曲。Spotify 和 YouTube 的播放清單可以用；其他網站請貼上一首歌或一張專輯的連結。
+t-fd4a8629 = 我無法讀取這個播放清單中的歌曲。Spotify 和 YouTube 的播放清單可以用；其他網站請貼上一首歌或一張專輯的連結。
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: 這是專輯或播放清單的連結。這裡請貼上單曲的連結。
 t-67c3eef5 = 這是專輯或播放清單的連結。這裡請貼上單曲的連結。
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: 這是播放清單的連結。請貼上一首歌曲或一張專輯的連結。
-t-a7e0d03d = 這是播放清單的連結。請貼上一首歌曲或一張專輯的連結。
 
 # pt: Nome ou link
 # tr: 名稱或連結
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ 或滑鼠滾輪切換 · S 儲存 · Enter 播放完整曲�
 # tr: 追蹤:有新專輯時通知
 t-2db9f3c8 = 追蹤:有新專輯時通知
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: 每首歌都會變成處理管線中的一個請求。透過連結最多可取得 50 首 Spotify 歌曲或 100 首 YouTube 歌曲；超過的話，應用程式會建議取得整個播放清單。
+t-a9cd2463 = 每首歌都會變成處理管線中的一個請求。透過連結最多可取得 50 首 Spotify 歌曲或 100 首 YouTube 歌曲；超過的話，應用程式會建議取得整個播放清單。
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: 請檢查拼字,或直接在 Soulseek 中搜尋。
 t-aaebc728 = 請檢查拼字,或直接在 Soulseek 中搜尋。
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = 匯入
 # pt: Trazer a música deste link
 # tr: 取得此連結的歌曲
 t-b3f33a1f = 取得此連結的歌曲
+
+# pt: Trazer as músicas desta playlist
+# tr: 取得這個播放清單的歌曲
+t-9de4de2b = 取得這個播放清單的歌曲
 
 # pt: Trazer o álbum deste link
 # tr: 取得此連結的專輯
@@ -12433,9 +12473,9 @@ t-84524be9 = 可能需要幾秒鐘。
 # tr: 搜尋
 t-bf378159 = 搜尋
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: 搜尋歌曲或貼上連結。你帶來的內容會經過處理管線。
-t-deaecabe = 搜尋歌曲或貼上連結。你帶來的內容會經過處理管線。
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: 搜尋一首歌，或貼上 Spotify 或 YouTube 的歌曲、專輯或播放清單連結。你取得的內容都會經過處理管線。
+t-43eff7b5 = 搜尋一首歌，或貼上 Spotify 或 YouTube 的歌曲、專輯或播放清單連結。你取得的內容都會經過處理管線。
 
 # pt: Sincronizada
 # tr: 已同步
@@ -14529,6 +14569,10 @@ t-9f4bea12 = 處理管線找到了不止一個版本
 # tr: 處理管線已關閉：是它在下載音樂
 t-d360aa58 = 處理管線已關閉：是它在下載音樂
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: 再次取得同一個播放清單只會加入新歌曲，不會重複任何內容。
+t-ee7e1c66 = 再次取得同一個播放清單只會加入新歌曲，不會重複任何內容。
+
 # pt: Abra o Exportify no navegador
 # tr: 在瀏覽器中開啟 Exportify
 t-2b076fd0 = 在瀏覽器中開啟 Exportify
@@ -14569,6 +14613,10 @@ t-f9de7604 = 搜尋已暫停：Soulseek 不再回應你的搜尋。只要你的�
 # tr: 點選「{a0}」，登入 Spotify，然後點選「{a1}」。播放清單較多時可能需要幾分鐘。
 t-21fd3c9b = 點選「{ $a0 }」，登入 Spotify，然後點選「{ $a1 }」。播放清單較多時可能需要幾分鐘。
 
+# pt: Cole o link da playlist
+# tr: 貼上播放清單連結
+t-d25446e4 = 貼上播放清單連結
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: 與你的收藏比對：{a1} 首中的 {a0} 首
 t-2f27e5d6 = 與你的收藏比對：{ $a1 } 首中的 { $a0 } 首
@@ -14584,6 +14632,10 @@ t-66306b23 = 排除
 # pt: Downloads do Spotify em pausa
 # tr: Spotify 下載已暫停
 t-e1f37e67 = Spotify 下載已暫停
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: 它必須是公開或不公開列出的。YouTube 和 YouTube Music 連結都可以用。
+t-32113b70 = 它必須是公開或不公開列出的。YouTube 和 YouTube Music 連結都可以用。
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: 標示為來自 Spotify，且不會傳送到 Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = 等待「下載」資料夾中的檔案…
 # tr: 等待來自 Spotify 的 {a0}
 t-07acb5d4 = 等待來自 Spotify 的 { $a0 }
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: 這個播放清單可能有超過 {a0} 首歌曲
+t-cc5df25e = 這個播放清單可能有超過 { $a0 } 首歌曲
+
 # pt: Exporte tudo
 # tr: 全部匯出
 t-d568f618 = 全部匯出
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = 約剩 { $a0 } 天
 # tr: 已經有檔案了？拖曳到這裡
 t-e8e50cbd = 已經有檔案了？拖曳到這裡
 
+# pt: Lendo a lista de músicas da playlist
+# tr: 正在讀取播放清單的歌曲列表
+t-bdb58910 = 正在讀取播放清單的歌曲列表
+
+# pt: Lendo a playlist do YouTube
+# tr: 正在讀取 YouTube 播放清單
+t-bfb69440 = 正在讀取 YouTube 播放清單
+
 # pt: Lendo o que veio do Spotify
 # tr: 正在讀取從 Spotify 來的內容
 t-7346d141 = 正在讀取從 Spotify 來的內容
+
+# pt: Ler a playlist
+# tr: 讀取播放清單
+t-87a76c7f = 讀取播放清單
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 大約需要 {a0} 天。可隨時暫停。
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Soulseek 上在線的人會變化：一週後我會自己再試一�
 # tr: 找不到：{a0}
 t-b888b940 = 找不到：{ $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile 只讀取播放清單的名稱，從不下載 YouTube 的音訊。缺少的部分會像其他請求一樣，透過處理管線請求。
+t-c333e59e = Audiophile 只讀取播放清單的名稱，從不下載 YouTube 的音訊。缺少的部分會像其他請求一樣，透過處理管線請求。
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify 會把播放清單名稱轉成小寫。之後可以重新命名。
 t-f7902a31 = Exportify 會把播放清單名稱轉成小寫。之後可以重新命名。
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify 會把播放清單名稱轉成小寫。之後可以重新
 # tr: 下載完成後會自動辨識檔案。
 t-591b7aed = 下載完成後會自動辨識檔案。
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: 歌手和歌名取自每個影片的標題。無法確定時，歌曲會先交給你確認，再加入。
+t-47d793a3 = 歌手和歌名取自每個影片的標題。無法確定時，歌曲會先交給你確認，再加入。
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: 今天的額度已用完。明天會自動繼續。
 t-9e9b6c04 = 今天的額度已用完。明天會自動繼續。
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify 連結只顯示「{a1}」的前 {a0} 首。要取得整個播放清單，請用 Exportify 從 Spotify 取得：它會連同所有歌曲在這裡建立。
+t-7e239baa = Spotify 連結只顯示「{ $a1 }」的前 { $a0 } 首。要取得整個播放清單，請用 Exportify 從 Spotify 取得：它會連同所有歌曲在這裡建立。
+
 # pt: O que você já ouviu → Histórico
 # tr: 你已經聽過的 → 紀錄
 t-df66952f = 你已經聽過的 → 紀錄
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: 名稱取自每個影片的標題。有疑問的部分，你可以稍後在進度中查看。
+t-c5300816 = 名稱取自每個影片的標題。有疑問的部分，你可以稍後在進度中查看。
 
 # pt: Para conferir
 # tr: 待確認
@@ -14697,9 +14781,21 @@ t-f77a20f6 = 已請求
 # tr: 向 Spotify 請求
 t-c7dc985d = 向 Spotify 請求
 
+# pt: Pedir só as {a0}
+# tr: 只請求 {a0} 首
+t-712077d1 = 只請求 { $a0 } 首
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: 透過處理管線，喜愛的歌曲優先
 t-cc67b7c5 = 透過處理管線，喜愛的歌曲優先
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: 透過處理管線，依播放清單順序
+t-2cb407b1 = 透過處理管線，依播放清單順序
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: 這裡只有「{a1}」的前 {a0} 首會變成請求。要取得整個播放清單，請從 YouTube 取得：它會在這裡建立，並隨著歌曲到達而逐漸補齊。
+t-697f7b2f = 這裡只有「{ $a1 }」的前 { $a0 } 首會變成請求。要取得整個播放清單，請從 YouTube 取得：它會在這裡建立，並隨著歌曲到達而逐漸補齊。
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: 磁碟空間不足：請釋放一些空間後繼續
@@ -14717,9 +14813,17 @@ t-c0ffc7df = 支援 Exportify 的 .zip 或 .csv，以及 Spotify 自己寄出的
 # tr: 你喜愛的歌曲、播放清單和收藏的專輯會匯入到這裡。你已有的內容會立即加入。
 t-7d5754cd = 你喜愛的歌曲、播放清單和收藏的專輯會匯入到這裡。你已有的內容會立即加入。
 
+# pt: Só a lista de músicas
+# tr: 只要歌曲列表
+t-08cbb52e = 只要歌曲列表
+
 # pt: Só as curtidas
 # tr: 僅喜愛的歌曲
 t-8946065b = 僅喜愛的歌曲
+
+# pt: Trazer de novo atualiza
+# tr: 再次取得會更新
+t-dd8fdb27 = 再次取得會更新
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: 再次匯入只會加入新內容。你在這裡做的變更會保留。
@@ -14737,9 +14841,17 @@ t-d876f02c = 匯入到 Audiophile
 # tr: 一天就能完成
 t-6b04beb9 = 一天就能完成
 
+# pt: Títulos de vídeo são bagunçados
+# tr: 影片標題很雜亂
+t-ef83f487 = 影片標題很雜亂
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: 每 {n} 分鐘一次搜尋，刻意放慢，以免你的 Soulseek 帳號被封鎖：其餘 {tempo}。
 t-c6e071ac = 每 { $n } 分鐘一次搜尋，刻意放慢，以免你的 Soulseek 帳號被封鎖：其餘 { $tempo }。
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube 或 YouTube Music 播放清單會來到這裡。你已有的內容會立即加入，其餘的透過處理管線取得。
+t-5255694c = YouTube 或 YouTube Music 播放清單會來到這裡。你已有的內容會立即加入，其餘的透過處理管線取得。
 
 # pt: Ver as playlists
 # tr: 查看播放清單
@@ -16084,6 +16196,10 @@ t-abed719c = 注意
 # pt: Não consegui trazer do Spotify: {e}
 # tr: 無法從 Spotify 匯入：{e}
 t-762b1e47 = 無法從 Spotify 匯入：{ $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: 無法從 YouTube 取得：{e}
+t-23c38e9a = 無法從 YouTube 取得：{ $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: 無法辨識這個檔案。可以使用 Exportify 的 .zip 或 .csv，或 Spotify 寄出的 .zip。

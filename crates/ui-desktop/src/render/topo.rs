@@ -403,7 +403,16 @@ impl Casca {
             ItemSuspenso::novo("workflow", tr!("Esteira"), Acao::Ir(Tela::Esteira)),
             ItemSuspenso::novo("smartphone", tr!("Aparelhos"), Acao::Ir(Tela::Aparelhos)),
             ItemSuspenso::novo("messages-square", tr!("Comunidade"), Acao::Ir(Tela::Comunidade)),
-            ItemSuspenso::novo("inbox", tr!("Trazer do Spotify"), Acao::Ir(Tela::Spotify)),
+            ItemSuspenso::novo(
+                "inbox",
+                tr!("Trazer do Spotify"),
+                Acao::Spotify(crate::spotify_ui::AcaoSpotify::Abrir),
+            ),
+            ItemSuspenso::novo(
+                "link",
+                tr!("Trazer do YouTube"),
+                Acao::Spotify(crate::spotify_ui::AcaoSpotify::AbrirYouTube(None)),
+            ),
             ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),
             ItemSuspenso::novo("plug", tr!("Plugins"), Acao::Ir(Tela::Plugins)),
             ItemSuspenso::novo("copy-check", tr!("Repetidas"), Acao::Ir(Tela::Repetidas)),

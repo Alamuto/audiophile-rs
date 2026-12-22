@@ -426,6 +426,37 @@ impl Plugins {
         Ok(a)
     }
 
+    /// As faixas de um link de playlist, se o plugin de links do site souber listar: um evento `track` por
+    /// faixa, na ordem. Um só `track` é a música do link, não uma lista (vazio).
+    pub fn lista(&self, link: &str, cancelar: &AtomicBool) -> Result<Vec<Achado>, ErroRodar> {
+        let p = self.para_link(Tipo::Links, link)?;
+        let b = self.bancada().map_err(|e| ErroRodar::Falhou(e.to_string()))?;
+        let t = Trabalho {
+            link,
+            arquivo: Path::new(""),
+            saida: &b.0,
+            opcoes: &self.opcoes_de(&p),
+            prazo: PRAZO_CURTO,
+        };
+        let mut v = Vec::new();
+        rodar(self, &p, &t, cancelar, |x| {
+            if let Aviso::Faixa { titulo, artista, album } = x
+                && !titulo.is_empty()
+            {
+                v.push(Achado {
+                    titulo: titulo.clone(),
+                    artista: artista.clone(),
+                    album: album.clone(),
+                    links: Vec::new(),
+                });
+            }
+        })?;
+        if v.len() < 2 {
+            v.clear();
+        }
+        Ok(v)
+    }
+
     /// Baixa um link com um plugin para uma pasta nova dentro dos recebidos. Nada vai direto para a coleção: quem
     /// chama entrega a pasta à esteira, que confere como qualquer outro arquivo.
     pub fn baixar(
@@ -638,6 +669,34 @@ mod testes {
         instalar(&c, &f, LISTA);
         let r = c.procurar("sol", &nao).unwrap();
         assert_eq!(r[0].link, "https://rede.example/s?q=sol");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[cfg(windows)]
+    const FAIXAS: &str = "@echo off\r\necho @audiophile {\"event\":\"track\",\"title\":\"Sol\",\"artist\":\"Banda\"}\r\necho @audiophile {\"event\":\"track\",\"title\":\"Lua\",\"artist\":\"Banda\"}\r\necho @audiophile {\"event\":\"track\",\"title\":\"\"}\r\n";
+    #[cfg(unix)]
+    const FAIXAS: &str = "#!/bin/sh\necho '@audiophile {\"event\":\"track\",\"title\":\"Sol\",\"artist\":\"Banda\"}'\necho '@audiophile {\"event\":\"track\",\"title\":\"Lua\",\"artist\":\"Banda\"}'\necho '@audiophile {\"event\":\"track\",\"title\":\"\"}'\n";
+    #[cfg(windows)]
+    const UMA: &str = "@echo off\r\necho @audiophile {\"event\":\"track\",\"title\":\"Sol\"}\r\n";
+    #[cfg(unix)]
+    const UMA: &str = "#!/bin/sh\necho '@audiophile {\"event\":\"track\",\"title\":\"Sol\"}'\n";
+
+    #[test]
+    fn varias_faixas_de_um_plugin_de_links_viram_a_lista() {
+        let (d, c) = casa("lista");
+        instalar(&c, &ficha("k", Tipo::Links, &["{url}"]), FAIXAS);
+        let nao = AtomicBool::new(false);
+        let v = c.lista("https://rede.example/lista", &nao).unwrap();
+        let nomes: Vec<_> = v.iter().map(|a| (a.artista.as_str(), a.titulo.as_str())).collect();
+        assert_eq!(nomes, [("Banda", "Sol"), ("Banda", "Lua")]);
+        // uma faixa só não é lista: quem chama lê a página
+        instalar(&c, &ficha("k", Tipo::Links, &["{url}"]), UMA);
+        assert!(c.lista("https://rede.example/lista", &nao).unwrap().is_empty());
+        // outro site: nenhum plugin cuida
+        assert_eq!(
+            c.lista("https://outro.example/lista", &nao).unwrap_err(),
+            ErroRodar::OutroSite
+        );
         let _ = std::fs::remove_dir_all(&d);
     }
 

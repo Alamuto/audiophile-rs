@@ -316,12 +316,20 @@ impl Casca {
             cx,
             a(AcaoCatalogo::Link(link.to_owned())),
         );
+        let playlist = core_meta::links::e_playlist_legivel(link);
         let titulo = if faixa {
             tr!("Trazer a música deste link")
+        } else if playlist {
+            tr!("Trazer as músicas desta playlist")
         } else {
             tr!("Trazer o álbum deste link")
         };
-        let sub = if self.motor.traz_por_plugin() {
+        let sub = if playlist {
+            tr!(
+                "Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, \
+                 o app oferece trazer a playlist inteira."
+            )
+        } else if self.motor.traz_por_plugin() {
             tr!(
                 "Vem do próprio site, se ele oferecer o arquivo. Senão, o app tenta os seus plugins e depois o Soulseek."
             )

@@ -3148,6 +3148,10 @@ t-70eb465d = plik .lrc
 # tr: tagi pliku
 t-df019b42 = tagi pliku
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Nie udało się odczytać tej playlisty. Musi być publiczna lub niepubliczna (nielistowana).
+t-50debac3 = Nie udało się odczytać tej playlisty. Musi być publiczna lub niepubliczna (nielistowana).
+
 # pt: Esperando o Soulseek
 # tr: Oczekiwanie na Soulseek
 t-82952cc2 = Oczekiwanie na Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = dostęp został cofnięty w Last.fm: zaloguj się ponownie
 # tr: token już nie działa: wklej nowy
 t-bf1cda3d = token już nie działa: wklej nowy
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Ten link nie jest z playlisty YouTube ani YouTube Music.
+t-88b728aa = Ten link nie jest z playlisty YouTube ani YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Playlista z YouTube
+t-ad993cc1 = Playlista z YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: tego utworu nie ma już w kolekcji PC
 t-5ef1cd09 = tego utworu nie ma już w kolekcji PC
@@ -4251,6 +4263,10 @@ t-3596dbcb = za dużo prób; poczekaj kilka minut
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Nie udało się utworzyć listy Polubione: {e}
 t-17cdc99a = Nie udało się utworzyć listy Polubione: { $e }
+
+# pt: Trazer do YouTube
+# tr: Importuj z YouTube
+t-2b6085f9 = Importuj z YouTube
 
 # pt:  · até {a0}
 # tr:  · do {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Dostaniesz znać, gdy { $nome } wyda coś nowego
 # tr: Skopiuj link do utworu lub albumu i spróbuj ponownie
 t-2d471a7d = Skopiuj link do utworu lub albumu i spróbuj ponownie
 
+# pt: Lendo a playlist…
+# tr: Odczytuję playlistę…
+t-c9845b64 = Odczytuję playlistę…
+
 # pt: Link recebido: vendo que música é
 # tr: Link odebrany: sprawdzam, jaka to muzyka
 t-e21f9ed5 = Link odebrany: sprawdzam, jaka to muzyka
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Nie udało się odczytać tej playlisty: {e}
+t-047339fc = Nie udało się odczytać tej playlisty: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nie udało się zapisać: {e}
 t-7dc8589a = Nie udało się zapisać: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Zamawiam utwory z playlisty
+t-190a10d0 = Zamawiam utwory z playlisty
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Zamawiam {a0} utworów z playlisty
+t-58dd8b0d = Zamawiam { $a0 } utworów z playlisty
 
 # pt: disco novo
 # tr: nowa płyta
@@ -7309,13 +7341,13 @@ t-fb1777cc = Wstrzymano: { $a0 } z { $a1 } zamówionych
 # tr: {a0} zamówionych: kolejka wyszukuje i pobiera
 t-6fecb472 = { $a0 } zamówionych: kolejka wyszukuje i pobiera
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Nie potrafię odczytać utworów z tej playlisty. Działają playlisty Spotify i YouTube; z innych serwisów wklej link do utworu lub albumu.
+t-fd4a8629 = Nie potrafię odczytać utworów z tej playlisty. Działają playlisty Spotify i YouTube; z innych serwisów wklej link do utworu lub albumu.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: To link do albumu lub playlisty. Wklej tutaj link do jednego utworu.
 t-67c3eef5 = To link do albumu lub playlisty. Wklej tutaj link do jednego utworu.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: To link do playlisty. Wklej link do utworu lub albumu.
-t-a7e0d03d = To link do playlisty. Wklej link do utworu lub albumu.
 
 # pt: Nome ou link
 # tr: Nazwa lub link
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ lub kółko myszy przełączają · S zapisuje · Enter odt
 # tr: Obserwuj: powiadamia o nowej płycie
 t-2db9f3c8 = Obserwuj: powiadamia o nowej płycie
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Każdy utwór staje się zamówieniem w potoku. Z linku przychodzi do 50 utworów ze Spotify albo 100 z YouTube; przy większej liczbie aplikacja proponuje pobranie całej playlisty.
+t-a9cd2463 = Każdy utwór staje się zamówieniem w potoku. Z linku przychodzi do 50 utworów ze Spotify albo 100 z YouTube; przy większej liczbie aplikacja proponuje pobranie całej playlisty.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Sprawdź pisownię albo szukaj bezpośrednio w Soulseek.
 t-aaebc728 = Sprawdź pisownię albo szukaj bezpośrednio w Soulseek.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Przenieś
 # pt: Trazer a música deste link
 # tr: Pobierz utwór z tego linku
 t-b3f33a1f = Pobierz utwór z tego linku
+
+# pt: Trazer as músicas desta playlist
+# tr: Przynieś utwory z tej playlisty
+t-9de4de2b = Przynieś utwory z tej playlisty
 
 # pt: Trazer o álbum deste link
 # tr: Pobierz album z tego linku
@@ -12433,9 +12473,9 @@ t-84524be9 = To może potrwać kilka sekund.
 # tr: Szukaj
 t-bf378159 = Szukaj
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Wyszukaj utwór lub wklej link. To, co sprowadzisz, przechodzi przez Potok.
-t-deaecabe = Wyszukaj utwór lub wklej link. To, co sprowadzisz, przechodzi przez Potok.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Szukaj utworu albo wklej link do utworu, albumu lub playlisty ze Spotify lub YouTube. Wszystko, co przyniesiesz, przechodzi przez potok.
+t-43eff7b5 = Szukaj utworu albo wklej link do utworu, albumu lub playlisty ze Spotify lub YouTube. Wszystko, co przyniesiesz, przechodzi przez potok.
 
 # pt: Sincronizada
 # tr: Zsynchronizowany
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Potok znalazł więcej niż jedną wersję
 # tr: Potok jest wyłączony: to on pobiera muzykę
 t-d360aa58 = Potok jest wyłączony: to on pobiera muzykę
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Ponowne przyniesienie tej samej playlisty dodaje tylko nowe utwory, bez powtórek.
+t-ee7e1c66 = Ponowne przyniesienie tej samej playlisty dodaje tylko nowe utwory, bez powtórek.
+
 # pt: Abra o Exportify no navegador
 # tr: Otwórz Exportify w przeglądarce
 t-2b076fd0 = Otwórz Exportify w przeglądarce
@@ -14569,6 +14613,10 @@ t-f9de7604 = Wyszukiwania wstrzymane: Soulseek przestał odpowiadać na Twoje wy
 # tr: Kliknij „{a0}”, zaloguj się do Spotify, a potem kliknij „{a1}”. Przy wielu playlistach może to potrwać kilka minut.
 t-21fd3c9b = Kliknij „{ $a0 }”, zaloguj się do Spotify, a potem kliknij „{ $a1 }”. Przy wielu playlistach może to potrwać kilka minut.
 
+# pt: Cole o link da playlist
+# tr: Wklej link do playlisty
+t-d25446e4 = Wklej link do playlisty
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Porównanie z kolekcją: {a0} z {a1} utworów
 t-2f27e5d6 = Porównanie z kolekcją: { $a0 } z { $a1 } utworów
@@ -14584,6 +14632,10 @@ t-66306b23 = Pomiń
 # pt: Downloads do Spotify em pausa
 # tr: Pobieranie ze Spotify wstrzymane
 t-e1f37e67 = Pobieranie ze Spotify wstrzymane
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Musi być publiczna lub niepubliczna. Działają linki z YouTube i YouTube Music.
+t-32113b70 = Musi być publiczna lub niepubliczna. Działają linki z YouTube i YouTube Music.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Oznaczone jako pochodzące ze Spotify i niewysyłane do Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Czekanie na plik w folderze Pobrane…
 # tr: Czekanie na {a0} ze Spotify
 t-07acb5d4 = Czekanie na { $a0 } ze Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Ta playlista może mieć więcej niż {a0} utworów
+t-cc5df25e = Ta playlista może mieć więcej niż { $a0 } utworów
+
 # pt: Exporte tudo
 # tr: Wyeksportuj wszystko
 t-d568f618 = Wyeksportuj wszystko
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Jeszcze około { $a0 } dni
 # tr: Masz już plik? Upuść go tutaj
 t-e8e50cbd = Masz już plik? Upuść go tutaj
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Odczytuję listę utworów playlisty
+t-bdb58910 = Odczytuję listę utworów playlisty
+
+# pt: Lendo a playlist do YouTube
+# tr: Odczytuję playlistę z YouTube
+t-bfb69440 = Odczytuję playlistę z YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: Odczytywanie tego, co przyszło ze Spotify
 t-7346d141 = Odczytywanie tego, co przyszło ze Spotify
+
+# pt: Ler a playlist
+# tr: Odczytaj playlistę
+t-87a76c7f = Odczytaj playlistę
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Potrwa około {a0} dni. Możesz wstrzymać, kiedy chcesz.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = W Soulseeku zmienia się to, kto jest online: spróbuję sam ponown
 # tr: Nie znaleziono: {a0}
 t-b888b940 = Nie znaleziono: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile odczytuje tylko nazwy z playlisty i nigdy nie pobiera dźwięku z YouTube. Brakujące utwory są zamawiane przez potok, jak każde zamówienie.
+t-c333e59e = Audiophile odczytuje tylko nazwy z playlisty i nigdy nie pobiera dźwięku z YouTube. Brakujące utwory są zamawiane przez potok, jak każde zamówienie.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify zamienia nazwy playlist na małe litery. Możesz je potem zmienić.
 t-f7902a31 = Exportify zamienia nazwy playlist na małe litery. Możesz je potem zmienić.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify zamienia nazwy playlist na małe litery. Możesz je potem
 # tr: Plik rozpoznaje się sam, gdy tylko pobieranie się skończy.
 t-591b7aed = Plik rozpoznaje się sam, gdy tylko pobieranie się skończy.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Wykonawca i tytuł pochodzą z nazwy każdego filmu. Gdy nie ma pewności, utwór trafia do ciebie do sprawdzenia, zanim zostanie dodany.
+t-47d793a3 = Wykonawca i tytuł pochodzą z nazwy każdego filmu. Gdy nie ma pewności, utwór trafia do ciebie do sprawdzenia, zanim zostanie dodany.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Dzienny limit się wyczerpał. Jutro wznowi się sam.
 t-9e9b6c04 = Dzienny limit się wyczerpał. Jutro wznowi się sam.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Link ze Spotify pokazuje tylko pierwsze {a0} z „{a1}”. Aby mieć całą playlistę, przynieś ją ze Spotify przez Exportify: zostanie tu utworzona ze wszystkimi utworami.
+t-7e239baa = Link ze Spotify pokazuje tylko pierwsze { $a0 } z „{ $a1 }”. Aby mieć całą playlistę, przynieś ją ze Spotify przez Exportify: zostanie tu utworzona ze wszystkimi utworami.
+
 # pt: O que você já ouviu → Histórico
 # tr: Czego już słuchałeś → Historia
 t-df66952f = Czego już słuchałeś → Historia
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Nazwy pochodzą z tytułu każdego filmu. Co jest wątpliwe, możesz sprawdzić później, w postępie.
+t-c5300816 = Nazwy pochodzą z tytułu każdego filmu. Co jest wątpliwe, możesz sprawdzić później, w postępie.
 
 # pt: Para conferir
 # tr: Do sprawdzenia
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Zamówiony
 # tr: Poproś Spotify
 t-c7dc985d = Poproś Spotify
 
+# pt: Pedir só as {a0}
+# tr: Zamów tylko {a0}
+t-712077d1 = Zamów tylko { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Przez Potok, najpierw polubione utwory
 t-cc67b7c5 = Przez Potok, najpierw polubione utwory
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Przez potok, w kolejności playlisty
+t-2cb407b1 = Przez potok, w kolejności playlisty
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Tutaj tylko pierwsze {a0} z „{a1}” stają się zamówieniami. Aby mieć całą playlistę, przynieś ją z YouTube: zostanie utworzona tutaj i będzie się uzupełniać w miarę przychodzenia utworów.
+t-697f7b2f = Tutaj tylko pierwsze { $a0 } z „{ $a1 }” stają się zamówieniami. Aby mieć całą playlistę, przynieś ją z YouTube: zostanie utworzona tutaj i będzie się uzupełniać w miarę przychodzenia utworów.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Mało miejsca na dysku: zwolnij trochę, żeby kontynuować
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Działa z .zip lub .csv z Exportify oraz z plikiem .zip, który wys
 # tr: Twoje polubione utwory, playlisty i zapisane albumy trafią tutaj. To, co już masz, pojawi się od razu.
 t-7d5754cd = Twoje polubione utwory, playlisty i zapisane albumy trafią tutaj. To, co już masz, pojawi się od razu.
 
+# pt: Só a lista de músicas
+# tr: Tylko lista utworów
+t-08cbb52e = Tylko lista utworów
+
 # pt: Só as curtidas
 # tr: Tylko polubione
 t-8946065b = Tylko polubione
+
+# pt: Trazer de novo atualiza
+# tr: Ponowne przyniesienie aktualizuje
+t-dd8fdb27 = Ponowne przyniesienie aktualizuje
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Ponowne przenoszenie dodaje tylko to, co nowe. To, co zmieniłeś tutaj, zostaje.
@@ -14737,9 +14841,17 @@ t-d876f02c = Przenieś do Audiophile
 # tr: Wszystko zmieści się w jednym dniu
 t-6b04beb9 = Wszystko zmieści się w jednym dniu
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Tytuły filmów są bałaganiarskie
+t-ef83f487 = Tytuły filmów są bałaganiarskie
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Jedno wyszukiwanie co {n} min, celowo wolno, żeby konto Soulseek nie zostało zablokowane: {tempo} na resztę.
 t-c6e071ac = Jedno wyszukiwanie co { $n } min, celowo wolno, żeby konto Soulseek nie zostało zablokowane: { $tempo } na resztę.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Playlista z YouTube lub YouTube Music trafia tutaj. To, co już masz, pojawia się od razu, a reszta przychodzi przez potok.
+t-5255694c = Playlista z YouTube lub YouTube Music trafia tutaj. To, co już masz, pojawia się od razu, a reszta przychodzi przez potok.
 
 # pt: Ver as playlists
 # tr: Zobacz playlisty
@@ -16084,6 +16196,10 @@ t-abed719c = uwaga
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Nie udało się zaimportować ze Spotify: {e}
 t-762b1e47 = Nie udało się zaimportować ze Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Nie udało się przynieść z YouTube: {e}
+t-23c38e9a = Nie udało się przynieść z YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Nie rozpoznaję tego pliku. Pasuje .zip albo plik .csv z Exportify, albo .zip wysłany przez Spotify.

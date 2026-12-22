@@ -3148,6 +3148,10 @@ t-70eb465d = soubor .lrc
 # tr: štítky souboru
 t-df019b42 = štítky souboru
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Tento playlist se nepodařilo načíst. Musí být veřejný nebo nezveřejněný.
+t-50debac3 = Tento playlist se nepodařilo načíst. Musí být veřejný nebo nezveřejněný.
+
 # pt: Esperando o Soulseek
 # tr: Čekání na Soulseek
 t-82952cc2 = Čekání na Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = přístup byl na Last.fm odvolán: přihlaste se znovu
 # tr: token už neplatí: vložte nový
 t-bf1cda3d = token už neplatí: vložte nový
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Tento odkaz není z playlistu YouTube ani YouTube Music.
+t-88b728aa = Tento odkaz není z playlistu YouTube ani YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Playlist z YouTube
+t-ad993cc1 = Playlist z YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: tato skladba už není ve sbírce PC
 t-5ef1cd09 = tato skladba už není ve sbírce PC
@@ -4251,6 +4263,10 @@ t-3596dbcb = příliš mnoho pokusů; počkejte pár minut
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Seznam Oblíbené se nepodařilo vytvořit: {e}
 t-17cdc99a = Seznam Oblíbené se nepodařilo vytvořit: { $e }
+
+# pt: Trazer do YouTube
+# tr: Importovat z YouTube
+t-2b6085f9 = Importovat z YouTube
 
 # pt:  · até {a0}
 # tr:  · až {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Dáme vědět, až { $nome } vydá něco nového
 # tr: Zkopírujte odkaz na skladbu nebo album a zkuste to znovu
 t-2d471a7d = Zkopírujte odkaz na skladbu nebo album a zkuste to znovu
 
+# pt: Lendo a playlist…
+# tr: Načítám playlist…
+t-c9845b64 = Načítám playlist…
+
 # pt: Link recebido: vendo que música é
 # tr: Odkaz přijat: zjišťuje se, o jakou hudbu jde
 t-e21f9ed5 = Odkaz přijat: zjišťuje se, o jakou hudbu jde
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Tento playlist se nepodařilo načíst: {e}
+t-047339fc = Tento playlist se nepodařilo načíst: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nepodařilo se uložit: {e}
 t-7dc8589a = Nepodařilo se uložit: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Vyžádám skladby playlistu
+t-190a10d0 = Vyžádám skladby playlistu
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Vyžádám {a0} skladeb playlistu
+t-58dd8b0d = Vyžádám { $a0 } skladeb playlistu
 
 # pt: disco novo
 # tr: nová deska
@@ -7309,13 +7341,13 @@ t-fb1777cc = Zastaveno: { $a0 } z { $a1 } vyžádaných
 # tr: {a0} vyžádaných: fronta hledá a stahuje
 t-6fecb472 = { $a0 } vyžádaných: fronta hledá a stahuje
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Skladby z tohoto playlistu neumím přečíst. Fungují playlisty ze Spotify a YouTube; z jiných webů vlož odkaz na skladbu nebo album.
+t-fd4a8629 = Skladby z tohoto playlistu neumím přečíst. Fungují playlisty ze Spotify a YouTube; z jiných webů vlož odkaz na skladbu nebo album.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Tento odkaz je na album nebo playlist. Sem vložte odkaz na jednu skladbu.
 t-67c3eef5 = Tento odkaz je na album nebo playlist. Sem vložte odkaz na jednu skladbu.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Toto je odkaz na playlist. Vložte odkaz na skladbu nebo album.
-t-a7e0d03d = Toto je odkaz na playlist. Vložte odkaz na skladbu nebo album.
 
 # pt: Nome ou link
 # tr: Název nebo odkaz
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ nebo kolečko myši přepíná · S uloží · Enter přehr
 # tr: Sledovat: upozorní na novou desku
 t-2db9f3c8 = Sledovat: upozorní na novou desku
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Každá skladba se stane požadavkem v pipeline. Z odkazu přijde až 50 skladeb ze Spotify nebo 100 z YouTube; při více aplikace nabídne stažení celého playlistu.
+t-a9cd2463 = Každá skladba se stane požadavkem v pipeline. Z odkazu přijde až 50 skladeb ze Spotify nebo 100 z YouTube; při více aplikace nabídne stažení celého playlistu.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Zkontrolujte pravopis nebo hledejte přímo na Soulseeku.
 t-aaebc728 = Zkontrolujte pravopis nebo hledejte přímo na Soulseeku.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Převzít
 # pt: Trazer a música deste link
 # tr: Získat skladbu z odkazu
 t-b3f33a1f = Získat skladbu z odkazu
+
+# pt: Trazer as músicas desta playlist
+# tr: Přines skladby z tohoto playlistu
+t-9de4de2b = Přines skladby z tohoto playlistu
 
 # pt: Trazer o álbum deste link
 # tr: Získat album z odkazu
@@ -12433,9 +12473,9 @@ t-84524be9 = Může to trvat několik sekund.
 # tr: Hledat
 t-bf378159 = Hledat
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Vyhledejte skladbu nebo vložte odkaz. Co přinesete, projde přes Pipeline.
-t-deaecabe = Vyhledejte skladbu nebo vložte odkaz. Co přinesete, projde přes Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Hledej skladbu nebo vlož odkaz na skladbu, album nebo playlist ze Spotify či YouTube. Vše, co přineseš, projde pipeline.
+t-43eff7b5 = Hledej skladbu nebo vlož odkaz na skladbu, album nebo playlist ze Spotify či YouTube. Vše, co přineseš, projde pipeline.
 
 # pt: Sincronizada
 # tr: Synchronizovaný
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Pipeline našel více než jednu verzi
 # tr: Pipeline je vypnutý: on stahuje hudbu
 t-d360aa58 = Pipeline je vypnutý: on stahuje hudbu
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Opětovné přinesení stejného playlistu přidá jen nové skladby, bez opakování.
+t-ee7e1c66 = Opětovné přinesení stejného playlistu přidá jen nové skladby, bez opakování.
+
 # pt: Abra o Exportify no navegador
 # tr: Otevři Exportify v prohlížeči
 t-2b076fd0 = Otevři Exportify v prohlížeči
@@ -14569,6 +14613,10 @@ t-f9de7604 = Hledání pozastavena: Soulseek přestal odpovídat na tvá hledán
 # tr: Klikni na „{a0}“, přihlas se do Spotify a pak klikni na „{a1}“. Při mnoha playlistech to může trvat několik minut.
 t-21fd3c9b = Klikni na „{ $a0 }“, přihlas se do Spotify a pak klikni na „{ $a1 }“. Při mnoha playlistech to může trvat několik minut.
 
+# pt: Cole o link da playlist
+# tr: Vlož odkaz na playlist
+t-d25446e4 = Vlož odkaz na playlist
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Porovnání se sbírkou: {a0} z {a1} skladeb
 t-2f27e5d6 = Porovnání se sbírkou: { $a0 } z { $a1 } skladeb
@@ -14584,6 +14632,10 @@ t-66306b23 = Vynechat
 # pt: Downloads do Spotify em pausa
 # tr: Stahování ze Spotify pozastaveno
 t-e1f37e67 = Stahování ze Spotify pozastaveno
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Musí být veřejný nebo nezveřejněný. Fungují odkazy z YouTube i YouTube Music.
+t-32113b70 = Musí být veřejný nebo nezveřejněný. Fungují odkazy z YouTube i YouTube Music.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Označeno jako přišlé ze Spotify a neodesílá se do Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Čeká se na soubor ve složce Downloads…
 # tr: Čeká se na {a0} ze Spotify
 t-07acb5d4 = Čeká se na { $a0 } ze Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Tento playlist může mít více než {a0} skladeb
+t-cc5df25e = Tento playlist může mít více než { $a0 } skladeb
+
 # pt: Exporte tudo
 # tr: Exportovat vše
 t-d568f618 = Exportovat vše
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Zbývá asi { $a0 } dní
 # tr: Soubor už máš? Přetáhni ho sem
 t-e8e50cbd = Soubor už máš? Přetáhni ho sem
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Načítám seznam skladeb playlistu
+t-bdb58910 = Načítám seznam skladeb playlistu
+
+# pt: Lendo a playlist do YouTube
+# tr: Načítám playlist z YouTube
+t-bfb69440 = Načítám playlist z YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: Čtou se data ze Spotify
 t-7346d141 = Čtou se data ze Spotify
+
+# pt: Ler a playlist
+# tr: Načíst playlist
+t-87a76c7f = Načíst playlist
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Trvá to asi {a0} dní. Kdykoli můžeš pozastavit.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Na Soulseeku se mění, kdo je online: zkusím to sám znovu za tý
 # tr: Nenalezeno: {a0}
 t-b888b940 = Nenalezeno: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile čte názvy playlistu a zvuk z YouTube nikdy nestahuje. Co chybí, se vyžádá přes pipeline jako každý požadavek.
+t-c333e59e = Audiophile čte názvy playlistu a zvuk z YouTube nikdy nestahuje. Co chybí, se vyžádá přes pipeline jako každý požadavek.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify přepíše názvy playlistů na malá písmena. Pak je můžeš přejmenovat.
 t-f7902a31 = Exportify přepíše názvy playlistů na malá písmena. Pak je můžeš přejmenovat.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify přepíše názvy playlistů na malá písmena. Pak je m�
 # tr: Soubor se rozpozná sám, jakmile stahování skončí.
 t-591b7aed = Soubor se rozpozná sám, jakmile stahování skončí.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Interpret a skladba se berou z názvu každého videa. Když si nejsme jistí, skladba půjde k tobě ke kontrole, než se přidá.
+t-47d793a3 = Interpret a skladba se berou z názvu každého videa. Když si nejsme jistí, skladba půjde k tobě ke kontrole, než se přidá.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Dnešní limit je vyčerpán. Zítra pokračuje samo.
 t-9e9b6c04 = Dnešní limit je vyčerpán. Zítra pokračuje samo.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Odkaz na Spotify ukazuje jen prvních {a0} skladeb z „{a1}“. Celý playlist získáš přes Exportify ze Spotify: vytvoří se tu se všemi skladbami.
+t-7e239baa = Odkaz na Spotify ukazuje jen prvních { $a0 } skladeb z „{ $a1 }“. Celý playlist získáš přes Exportify ze Spotify: vytvoří se tu se všemi skladbami.
+
 # pt: O que você já ouviu → Histórico
 # tr: Co jsi už poslouchal → Historie
 t-df66952f = Co jsi už poslouchal → Historie
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Názvy se vzaly z titulku každého videa. Pochybné můžeš zkontrolovat později, v průběhu.
+t-c5300816 = Názvy se vzaly z titulku každého videa. Pochybné můžeš zkontrolovat později, v průběhu.
 
 # pt: Para conferir
 # tr: K ověření
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Vyžádáno
 # tr: Požádat Spotify
 t-c7dc985d = Požádat Spotify
 
+# pt: Pedir só as {a0}
+# tr: Vyžádat jen {a0}
+t-712077d1 = Vyžádat jen { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Přes Pipeline, nejdřív oblíbené skladby
 t-cc67b7c5 = Přes Pipeline, nejdřív oblíbené skladby
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Přes pipeline, v pořadí playlistu
+t-2cb407b1 = Přes pipeline, v pořadí playlistu
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Sem se jako požadavky dostanou jen prvních {a0} skladeb z „{a1}“. Celý playlist přines z YouTube: vytvoří se tu a doplňuje se, jak skladby přicházejí.
+t-697f7b2f = Sem se jako požadavky dostanou jen prvních { $a0 } skladeb z „{ $a1 }“. Celý playlist přines z YouTube: vytvoří se tu a doplňuje se, jak skladby přicházejí.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Málo místa na disku: uvolni trochu, aby to mohlo pokračovat
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Funguje s .zip nebo .csv z Exportify a s .zip, který posílá sám
 # tr: Tvé oblíbené skladby, playlisty a uložená alba přijdou sem. Co už máš, se přidá hned.
 t-7d5754cd = Tvé oblíbené skladby, playlisty a uložená alba přijdou sem. Co už máš, se přidá hned.
 
+# pt: Só a lista de músicas
+# tr: Jen seznam skladeb
+t-08cbb52e = Jen seznam skladeb
+
 # pt: Só as curtidas
 # tr: Jen oblíbené
 t-8946065b = Jen oblíbené
+
+# pt: Trazer de novo atualiza
+# tr: Opětovné přinesení aktualizuje
+t-dd8fdb27 = Opětovné přinesení aktualizuje
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Opětovné přenesení přidá jen novinky. Co jsi tu změnil, zůstane.
@@ -14737,9 +14841,17 @@ t-d876f02c = Přenést do Audiophile
 # tr: Všechno se vejde do jednoho dne
 t-6b04beb9 = Všechno se vejde do jednoho dne
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Názvy videí jsou nepořádek
+t-ef83f487 = Názvy videí jsou nepořádek
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Jedno hledání každých {n} min, záměrně pomalu, aby tvůj účet Soulseek nebyl zablokován: {tempo} na zbytek.
 t-c6e071ac = Jedno hledání každých { $n } min, záměrně pomalu, aby tvůj účet Soulseek nebyl zablokován: { $tempo } na zbytek.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Playlist z YouTube nebo YouTube Music se sem přenese. Co už máš, se objeví hned a zbytek přijde přes pipeline.
+t-5255694c = Playlist z YouTube nebo YouTube Music se sem přenese. Co už máš, se objeví hned a zbytek přijde přes pipeline.
 
 # pt: Ver as playlists
 # tr: Zobrazit playlisty
@@ -16084,6 +16196,10 @@ t-abed719c = pozor
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Nepodařilo se přenést ze Spotify: {e}
 t-762b1e47 = Nepodařilo se přenést ze Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Z YouTube se nepodařilo přinést: {e}
+t-23c38e9a = Z YouTube se nepodařilo přinést: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Tenhle soubor neznám. Hodí se .zip nebo .csv z Exportify, nebo .zip, který posílá Spotify.

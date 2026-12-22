@@ -8,7 +8,14 @@ use crate::app::{self, Detalhe, Tela};
 use crate::listas::AcaoLista;
 
 /// Os fluxos que a varredura roda.
-pub const FLUXOS: &[&str] = &["pl_album", "pl_artista", "pop_baixar", "nav_ficha"];
+pub const FLUXOS: &[&str] = &[
+    "pl_album",
+    "pl_artista",
+    "pop_baixar",
+    "nav_ficha",
+    "yt_importar",
+    "plugins_playlist",
+];
 
 /// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
 /// (a janela pequena com textos longos empurra a lista para baixo).
@@ -57,6 +64,8 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
         "pop_baixar" => baixar_popular(b),
         "nav_ficha" => ficha_do_navegador(b),
+        "yt_importar" => importar_do_youtube(b),
+        "plugins_playlist" => playlist_nos_plugins(b),
         _ => Err(format!("fluxo desconhecido: {qual}")),
     }
 }
@@ -346,5 +355,144 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
             fim.0, fim.1
         ));
     }
+    Ok(None)
+}
+
+/// A página falsa da playlist do YouTube (`--abrir youtube_previa`, nada sai do PC) vira a prévia; "Trazer para o
+/// Audiophile" cria a playlist na pasta YouTube. Trazer de novo não repete a playlist.
+fn importar_do_youtube(b: &mut Bancada) -> Result<Option<String>, String> {
+    use crate::spotify_ui::{AcaoSpotify, Fase};
+    use engine::spotify::{Baixar, Fonte, PASTA_YOUTUBE};
+    let contar = |b: &mut Bancada| {
+        let mut n = (0, false);
+        b.com_casca(|me, _, _| {
+            let pasta = me.listas.pastas.iter().find(|p| p.nome == PASTA_YOUTUBE).map(|p| p.id);
+            n = (
+                me.listas
+                    .playlists
+                    .iter()
+                    .filter(|p| p.nome == "Domingo de Sol" && pasta.is_some() && p.pasta == pasta)
+                    .count(),
+                pasta.is_some(),
+            );
+        });
+        n
+    };
+    for vez in 0..2 {
+        b.ir(Tela::Inicio);
+        b.quadros(3);
+        b.com_casca(|me, w, cx| me.abrir_para_captura_agora("youtube_previa", w, cx));
+        let mut previa = false;
+        for _ in 0..40 {
+            b.quadros(3);
+            b.com_casca(|me, _, _| {
+                previa = me.spotify.fase() == Fase::Previa
+                    && me.spotify.previa.as_ref().is_some_and(|p| p.fonte == Fonte::YouTube);
+            });
+            if previa {
+                break;
+            }
+        }
+        if !previa {
+            return Err(format!(
+                "a página falsa não virou a prévia do YouTube ({}ª vez)",
+                vez + 1
+            ));
+        }
+        let arv = b.arvore();
+        if !arv.elementos.iter().any(|e| e.texto.contains("Domingo de Sol")) {
+            return Err("a prévia não mostra a playlist “Domingo de Sol”".into());
+        }
+        // nada é baixado: só a playlist
+        b.com_casca(|me, w, cx| me.executar(&app::Acao::Spotify(AcaoSpotify::Baixar(Baixar::Nada)), w, cx));
+        b.quadros(3);
+        clicar_visivel(b, "sp_trazer")?;
+        let mut pronto = false;
+        for _ in 0..40 {
+            b.quadros(3);
+            b.com_casca(|me, _, _| pronto = me.spotify.previa.is_none() && !me.spotify.aplicando);
+            if pronto {
+                break;
+            }
+        }
+        if !pronto {
+            return Err("“Trazer para o Audiophile” não terminou".into());
+        }
+        let (n, pasta) = contar(b);
+        if !pasta || n != 1 {
+            return Err(format!(
+                "depois de trazer {} vez(es), esperava 1 playlist “Domingo de Sol” na pasta YouTube; achei {n} \
+                 (pasta: {pasta})",
+                vez + 1
+            ));
+        }
+    }
+    b.ir(Tela::Inicio);
+    Ok(None)
+}
+
+/// Um link de playlist na aba Plugins que trouxe o máximo que o link mostra abre o aviso com as três saídas. A
+/// leitura é simulada (nada sai do PC): Cancelar fecha; no Spotify, o botão principal abre "Trazer do Spotify".
+fn playlist_nos_plugins(b: &mut Bancada) -> Result<Option<String>, String> {
+    use core_meta::links::{FaixaDoLink, ListaDoLink};
+    let lista = |n: usize| ListaDoLink {
+        artista: String::new(),
+        titulo: "Lista da Bancada".into(),
+        playlist: true,
+        faixas: (0..n)
+            .map(|i| FaixaDoLink {
+                artista: "Banda".into(),
+                titulo: format!("Faixa {i}"),
+                numero: i as u32 + 1,
+                link: None,
+            })
+            .collect(),
+    };
+    let casos = [
+        ("https://www.youtube.com/playlist?list=PLbancada0001", 100, true),
+        ("https://open.spotify.com/playlist/bancada0001", 50, false),
+    ];
+    for (link, n, youtube) in casos {
+        b.ir(Tela::Plugins);
+        b.quadros(4);
+        b.com_casca(|me, _, cx| me.depois_de_ler_playlist(link.into(), Ok(Some((lista(n), Some(n)))), cx));
+        b.quadros(6);
+        let mut aberto = None;
+        b.com_casca(|me, _, _| {
+            if let Some(crate::listas::Dialogo::PlaylistGrande { n, youtube, .. }) = &me.listas.dialogo {
+                aberto = Some((*n, *youtube));
+            }
+        });
+        if aberto != Some((n, youtube)) {
+            return Err(format!(
+                "o link {link} devia abrir o aviso de {n} músicas; abriu {aberto:?}"
+            ));
+        }
+        let arv = b.arvore();
+        if !arv.elementos.iter().any(|e| e.nome.ends_with("dlg_so")) {
+            return Err("falta o botão “Pedir só as N” no aviso".into());
+        }
+        if youtube {
+            // o principal leria a playlist pela rede: aqui só o Cancelar
+            clicar_visivel(b, "dlg_cancelar")?;
+            b.quadros(8);
+            let mut fechou = false;
+            b.com_casca(|me, _, _| fechou = me.listas.dialogo.is_none() || me.listas.dialogo_fechando);
+            if !fechou {
+                return Err("Cancelar devia fechar o aviso".into());
+            }
+        } else {
+            clicar_visivel(b, "dlg_ok")?;
+            b.quadros(8);
+            let mut foi = (Tela::Inicio, true);
+            b.com_casca(|me, _, _| foi = (me.tela, me.spotify.youtube));
+            if foi != (Tela::Spotify, false) {
+                return Err(format!(
+                    "“Trazer do Spotify” devia abrir a tela do Spotify; abriu {foi:?}"
+                ));
+            }
+        }
+    }
+    b.ir(Tela::Inicio);
     Ok(None)
 }

@@ -23,7 +23,10 @@ fn nome_da_aba(t: Tipo) -> &'static str {
 
 fn explica(t: Tipo) -> &'static str {
     match t {
-        Tipo::Baixar => tr!("Procure uma música ou cole um link. O que você trouxer passa pela Esteira."),
+        Tipo::Baixar => tr!(
+            "Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O \
+             que você trouxer passa pela Esteira."
+        ),
         Tipo::Letras => tr!("Compare a letra de cada plugin com a atual e fique com a melhor."),
         Tipo::Dados => tr!("Título, álbum, ano e capa. Nada é gravado antes de você salvar."),
         Tipo::Links => tr!("Veja onde mais uma música está, pelo nome ou pelo link."),

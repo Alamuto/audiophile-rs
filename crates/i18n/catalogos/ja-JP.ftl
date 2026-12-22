@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrcファイル
 # tr: ファイルのタグ
 t-df019b42 = ファイルのタグ
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: このプレイリストを読み取れませんでした。公開または限定公開である必要があります。
+t-50debac3 = このプレイリストを読み取れませんでした。公開または限定公開である必要があります。
+
 # pt: Esperando o Soulseek
 # tr: Soulseekを待機中
 t-82952cc2 = Soulseekを待機中
@@ -4080,6 +4084,14 @@ t-28c1e3da = Last.fm でアクセスが取り消されました：もう一度�
 # tr: トークンが無効になりました：新しいものを貼り付けてください
 t-bf1cda3d = トークンが無効になりました：新しいものを貼り付けてください
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: このリンクは YouTube または YouTube Music のプレイリストではありません。
+t-88b728aa = このリンクは YouTube または YouTube Music のプレイリストではありません。
+
+# pt: Playlist do YouTube
+# tr: YouTube のプレイリスト
+t-ad993cc1 = YouTube のプレイリスト
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: この曲はPCのコレクションにもうありません
 t-5ef1cd09 = この曲はPCのコレクションにもうありません
@@ -4251,6 +4263,10 @@ t-3596dbcb = 試行が多すぎます。数分待ってください
 # pt: Não deu para criar a lista Amei: {e}
 # tr: お気に入りリストを作成できませんでした: {e}
 t-17cdc99a = お気に入りリストを作成できませんでした: { $e }
+
+# pt: Trazer do YouTube
+# tr: YouTube から取り込む
+t-2b6085f9 = YouTube から取り込む
 
 # pt:  · até {a0}
 # tr:  · 最大{a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = { $nome } の新譜が出たらお知らせします
 # tr: 曲またはアルバムのリンクをコピーして、もう一度お試しください
 t-2d471a7d = 曲またはアルバムのリンクをコピーして、もう一度お試しください
 
+# pt: Lendo a playlist…
+# tr: プレイリストを読み込み中…
+t-c9845b64 = プレイリストを読み込み中…
+
 # pt: Link recebido: vendo que música é
 # tr: リンクを受け取りました。曲を確認しています
 t-e21f9ed5 = リンクを受け取りました。曲を確認しています
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: このプレイリストを読み取れませんでした: {e}
+t-047339fc = このプレイリストを読み取れませんでした: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 保存できませんでした: {e}
 t-7dc8589a = 保存できませんでした: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: プレイリストの曲をリクエスト中
+t-190a10d0 = プレイリストの曲をリクエスト中
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: プレイリストの {a0} 曲をリクエスト中
+t-58dd8b0d = プレイリストの { $a0 } 曲をリクエスト中
 
 # pt: disco novo
 # tr: 新譜
@@ -7309,13 +7341,13 @@ t-fb1777cc = 停止中: { $a1 } 件のうち { $a0 } 件をリクエスト済み
 # tr: {a0} 件をリクエスト済み: パイプラインが検索してダウンロードします
 t-6fecb472 = { $a0 } 件をリクエスト済み: パイプラインが検索してダウンロードします
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: このプレイリストの曲は読み取れません。Spotify と YouTube のプレイリストは使えます。他のサイトでは、曲かアルバムのリンクを貼り付けてください。
+t-fd4a8629 = このプレイリストの曲は読み取れません。Spotify と YouTube のプレイリストは使えます。他のサイトでは、曲かアルバムのリンクを貼り付けてください。
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: このリンクはアルバムまたはプレイリストのものです。ここには1曲のリンクを貼ってください。
 t-67c3eef5 = このリンクはアルバムまたはプレイリストのものです。ここには1曲のリンクを貼ってください。
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: このリンクはプレイリストのものです。曲またはアルバムのリンクを貼ってください。
-t-a7e0d03d = このリンクはプレイリストのものです。曲またはアルバムのリンクを貼ってください。
 
 # pt: Nome ou link
 # tr: 名前またはリンク
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ またはマウスホイールで切り替え · Sで保存
 # tr: フォロー: 新譜が出たらお知らせ
 t-2db9f3c8 = フォロー: 新譜が出たらお知らせ
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: 曲はそれぞれパイプラインへのリクエストになります。リンクからは Spotify で最大 50 曲、YouTube で最大 100 曲が届きます。それ以上の場合は、プレイリスト全体を取り込むことを提案します。
+t-a9cd2463 = 曲はそれぞれパイプラインへのリクエストになります。リンクからは Spotify で最大 50 曲、YouTube で最大 100 曲が届きます。それ以上の場合は、プレイリスト全体を取り込むことを提案します。
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: つづりを確認するか、Soulseekで直接検索してください。
 t-aaebc728 = つづりを確認するか、Soulseekで直接検索してください。
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = 取り込む
 # pt: Trazer a música deste link
 # tr: このリンクの曲を取得
 t-b3f33a1f = このリンクの曲を取得
+
+# pt: Trazer as músicas desta playlist
+# tr: このプレイリストの曲を取り込む
+t-9de4de2b = このプレイリストの曲を取り込む
 
 # pt: Trazer o álbum deste link
 # tr: このリンクのアルバムを取得
@@ -12433,9 +12473,9 @@ t-84524be9 = 数秒かかることがあります。
 # tr: 検索
 t-bf378159 = 検索
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: 曲を検索するか、リンクを貼り付けてください。取り込んだものはパイプラインを通ります。
-t-deaecabe = 曲を検索するか、リンクを貼り付けてください。取り込んだものはパイプラインを通ります。
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: 曲を検索するか、Spotify や YouTube の曲・アルバム・プレイリストのリンクを貼り付けてください。取り込んだものはすべてパイプラインを通ります。
+t-43eff7b5 = 曲を検索するか、Spotify や YouTube の曲・アルバム・プレイリストのリンクを貼り付けてください。取り込んだものはすべてパイプラインを通ります。
 
 # pt: Sincronizada
 # tr: 同期あり
@@ -14529,6 +14569,10 @@ t-9f4bea12 = パイプラインが複数のバージョンを見つけました
 # tr: パイプラインはオフです。音楽をダウンロードするのはパイプラインです
 t-d360aa58 = パイプラインはオフです。音楽をダウンロードするのはパイプラインです
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: 同じプレイリストをもう一度取り込むと、新しい曲だけが追加されます。重複はしません。
+t-ee7e1c66 = 同じプレイリストをもう一度取り込むと、新しい曲だけが追加されます。重複はしません。
+
 # pt: Abra o Exportify no navegador
 # tr: ブラウザで Exportify を開く
 t-2b076fd0 = ブラウザで Exportify を開く
@@ -14569,6 +14613,10 @@ t-f9de7604 = 検索を一時停止中：Soulseekが検索に応答しなくな�
 # tr: 「{a0}」をクリックし、Spotify にサインインしてから「{a1}」をクリックしてください。プレイリストが多いと数分かかることがあります。
 t-21fd3c9b = 「{ $a0 }」をクリックし、Spotify にサインインしてから「{ $a1 }」をクリックしてください。プレイリストが多いと数分かかることがあります。
 
+# pt: Cole o link da playlist
+# tr: プレイリストのリンクを貼り付け
+t-d25446e4 = プレイリストのリンクを貼り付け
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: コレクションと比較中：{a1} 曲中 {a0} 曲
 t-2f27e5d6 = コレクションと比較中：{ $a1 } 曲中 { $a0 } 曲
@@ -14584,6 +14632,10 @@ t-66306b23 = 除外
 # pt: Downloads do Spotify em pausa
 # tr: Spotify のダウンロードを一時停止中
 t-e1f37e67 = Spotify のダウンロードを一時停止中
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: 公開または限定公開である必要があります。YouTube と YouTube Music のリンクが使えます。
+t-32113b70 = 公開または限定公開である必要があります。YouTube と YouTube Music のリンクが使えます。
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify から来た曲として記録され、Last.fm には送信されません
@@ -14605,6 +14657,10 @@ t-909ea399 = ダウンロードフォルダーのファイルを待っていま�
 # tr: Spotify の {a0} を待っています
 t-07acb5d4 = Spotify の { $a0 } を待っています
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: このプレイリストには {a0} 曲を超える可能性があります
+t-cc5df25e = このプレイリストには { $a0 } 曲を超える可能性があります
+
 # pt: Exporte tudo
 # tr: すべてエクスポート
 t-d568f618 = すべてエクスポート
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = あと約 { $a0 } 日
 # tr: ファイルはもうお持ちですか？ここにドロップしてください
 t-e8e50cbd = ファイルはもうお持ちですか？ここにドロップしてください
 
+# pt: Lendo a lista de músicas da playlist
+# tr: プレイリストの曲一覧を読み込み中
+t-bdb58910 = プレイリストの曲一覧を読み込み中
+
+# pt: Lendo a playlist do YouTube
+# tr: YouTube のプレイリストを読み込み中
+t-bfb69440 = YouTube のプレイリストを読み込み中
+
 # pt: Lendo o que veio do Spotify
 # tr: Spotify から届いたデータを読み込み中
 t-7346d141 = Spotify から届いたデータを読み込み中
+
+# pt: Ler a playlist
+# tr: プレイリストを読み込む
+t-87a76c7f = プレイリストを読み込む
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 約 {a0} 日かかります。いつでも一時停止できます。
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Soulseekではオンラインの人が変わります。1週間後�
 # tr: 見つからない：{a0}
 t-b888b940 = 見つからない：{ $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile はプレイリストの名前だけを読み、YouTube の音声は決してダウンロードしません。足りない曲は、ほかのリクエストと同じくパイプラインでリクエストされます。
+t-c333e59e = Audiophile はプレイリストの名前だけを読み、YouTube の音声は決してダウンロードしません。足りない曲は、ほかのリクエストと同じくパイプラインでリクエストされます。
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify はプレイリスト名を小文字に変換します。あとで名前を変更できます。
 t-f7902a31 = Exportify はプレイリスト名を小文字に変換します。あとで名前を変更できます。
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify はプレイリスト名を小文字に変換します。
 # tr: ダウンロードが終わると、ファイルは自動的に認識されます。
 t-591b7aed = ダウンロードが終わると、ファイルは自動的に認識されます。
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: アーティストと曲名は各動画のタイトルから取ります。確信が持てない場合は、追加前に確認できるよう曲があなたのところに回ります。
+t-47d793a3 = アーティストと曲名は各動画のタイトルから取ります。確信が持てない場合は、追加前に確認できるよう曲があなたのところに回ります。
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: 今日の上限に達しました。明日は自動で続きます。
 t-9e9b6c04 = 今日の上限に達しました。明日は自動で続きます。
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify のリンクは「{a1}」の最初の {a0} 曲しか表示しません。プレイリスト全体を取り込むには、Exportify を使って Spotify から取り込んでください。すべての曲とともにここに作成されます。
+t-7e239baa = Spotify のリンクは「{ $a1 }」の最初の { $a0 } 曲しか表示しません。プレイリスト全体を取り込むには、Exportify を使って Spotify から取り込んでください。すべての曲とともにここに作成されます。
+
 # pt: O que você já ouviu → Histórico
 # tr: すでに聴いた曲 → 履歴
 t-df66952f = すでに聴いた曲 → 履歴
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: 名前は各動画のタイトルから取りました。あいまいなものは、あとで進行状況の画面から確認できます。
+t-c5300816 = 名前は各動画のタイトルから取りました。あいまいなものは、あとで進行状況の画面から確認できます。
 
 # pt: Para conferir
 # tr: 確認する
@@ -14697,9 +14781,21 @@ t-f77a20f6 = リクエスト済み
 # tr: Spotify にリクエスト
 t-c7dc985d = Spotify にリクエスト
 
+# pt: Pedir só as {a0}
+# tr: {a0} だけリクエスト
+t-712077d1 = { $a0 } だけリクエスト
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: パイプライン経由、お気に入りの曲が最初
 t-cc67b7c5 = パイプライン経由、お気に入りの曲が最初
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: パイプラインを通して、プレイリストの順番どおりに
+t-2cb407b1 = パイプラインを通して、プレイリストの順番どおりに
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: ここでは「{a1}」の最初の {a0} 曲だけがリクエストになります。プレイリスト全体は YouTube から取り込んでください。ここに作成され、曲が届くにつれて埋まっていきます。
+t-697f7b2f = ここでは「{ $a1 }」の最初の { $a0 } 曲だけがリクエストになります。プレイリスト全体は YouTube から取り込んでください。ここに作成され、曲が届くにつれて埋まっていきます。
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: ディスクの空き容量が少なくなっています。続けるには空きを増やしてください
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Exportify の .zip または .csv、Spotify が送ってくる .zip
 # tr: お気に入りの曲、プレイリスト、保存したアルバムがここに届きます。すでに持っている曲はすぐに追加されます。
 t-7d5754cd = お気に入りの曲、プレイリスト、保存したアルバムがここに届きます。すでに持っている曲はすぐに追加されます。
 
+# pt: Só a lista de músicas
+# tr: 曲一覧だけ
+t-08cbb52e = 曲一覧だけ
+
 # pt: Só as curtidas
 # tr: お気に入りの曲だけ
 t-8946065b = お気に入りの曲だけ
+
+# pt: Trazer de novo atualiza
+# tr: もう一度取り込むと更新されます
+t-dd8fdb27 = もう一度取り込むと更新されます
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: もう一度取り込むと、新しいものだけが追加されます。ここで変更した内容はそのまま残ります。
@@ -14737,9 +14841,17 @@ t-d876f02c = Audiophile に取り込む
 # tr: すべて 1 日で終わります
 t-6b04beb9 = すべて 1 日で終わります
 
+# pt: Títulos de vídeo são bagunçados
+# tr: 動画のタイトルがばらばらです
+t-ef83f487 = 動画のタイトルがばらばらです
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: {n} 分に1回の検索で、Soulseekアカウントがブロックされないようわざと遅くしています：残りは{tempo}。
 t-c6e071ac = { $n } 分に1回の検索で、Soulseekアカウントがブロックされないようわざと遅くしています：残りは{ $tempo }。
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube または YouTube Music のプレイリストがここに届きます。すでに持っている曲はすぐに入り、残りはパイプラインを通して届きます。
+t-5255694c = YouTube または YouTube Music のプレイリストがここに届きます。すでに持っている曲はすぐに入り、残りはパイプラインを通して届きます。
 
 # pt: Ver as playlists
 # tr: プレイリストを見る
@@ -16084,6 +16196,10 @@ t-abed719c = 注意
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify から取り込めませんでした：{e}
 t-762b1e47 = Spotify から取り込めませんでした：{ $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: YouTube から取り込めませんでした: {e}
+t-23c38e9a = YouTube から取り込めませんでした: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: このファイルは認識できません。Exportify の .zip または .csv、あるいは Spotify が送る .zip であれば使えます。

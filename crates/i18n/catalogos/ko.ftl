@@ -3148,6 +3148,10 @@ t-70eb465d = {""}.lrc 파일
 # tr: 파일 태그
 t-df019b42 = 파일 태그
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: 이 재생목록을 읽을 수 없어요. 공개 또는 목록에 없음 상태여야 해요.
+t-50debac3 = 이 재생목록을 읽을 수 없어요. 공개 또는 목록에 없음 상태여야 해요.
+
 # pt: Esperando o Soulseek
 # tr: Soulseek 대기 중
 t-82952cc2 = Soulseek 대기 중
@@ -4080,6 +4084,14 @@ t-28c1e3da = Last.fm에서 접근이 취소되었습니다: 다시 로그인하�
 # tr: 토큰이 더 이상 유효하지 않습니다: 새 토큰을 붙여 넣으세요
 t-bf1cda3d = 토큰이 더 이상 유효하지 않습니다: 새 토큰을 붙여 넣으세요
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: 이 링크는 YouTube 또는 YouTube Music 재생목록의 링크가 아니에요.
+t-88b728aa = 이 링크는 YouTube 또는 YouTube Music 재생목록의 링크가 아니에요.
+
+# pt: Playlist do YouTube
+# tr: YouTube 재생목록
+t-ad993cc1 = YouTube 재생목록
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: 이 곡은 PC 컬렉션에 더 이상 없습니다
 t-5ef1cd09 = 이 곡은 PC 컬렉션에 더 이상 없습니다
@@ -4251,6 +4263,10 @@ t-3596dbcb = 시도가 너무 많습니다. 몇 분 기다리세요
 # pt: Não deu para criar a lista Amei: {e}
 # tr: 좋아요 목록을 만들지 못했어요: {e}
 t-17cdc99a = 좋아요 목록을 만들지 못했어요: { $e }
+
+# pt: Trazer do YouTube
+# tr: YouTube에서 가져오기
+t-2b6085f9 = YouTube에서 가져오기
 
 # pt:  · até {a0}
 # tr:  · 최대 {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = { $nome }의 새 음반이 나오면 알려 드립니다
 # tr: 곡이나 앨범의 링크를 복사한 뒤 다시 시도하세요
 t-2d471a7d = 곡이나 앨범의 링크를 복사한 뒤 다시 시도하세요
 
+# pt: Lendo a playlist…
+# tr: 재생목록을 읽는 중…
+t-c9845b64 = 재생목록을 읽는 중…
+
 # pt: Link recebido: vendo que música é
 # tr: 링크를 받았습니다. 어떤 음악인지 확인 중입니다
 t-e21f9ed5 = 링크를 받았습니다. 어떤 음악인지 확인 중입니다
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: 이 재생목록을 읽을 수 없어요: {e}
+t-047339fc = 이 재생목록을 읽을 수 없어요: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 저장하지 못했어요: {e}
 t-7dc8589a = 저장하지 못했어요: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: 재생목록의 곡을 요청하는 중
+t-190a10d0 = 재생목록의 곡을 요청하는 중
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: 재생목록의 곡 {a0}개를 요청하는 중
+t-58dd8b0d = 재생목록의 곡 { $a0 }개를 요청하는 중
 
 # pt: disco novo
 # tr: 새 음반
@@ -7309,13 +7341,13 @@ t-fb1777cc = 중지됨: { $a1 }개 중 { $a0 }개 요청됨
 # tr: {a0}개 요청됨: 파이프라인이 검색하고 다운로드합니다
 t-6fecb472 = { $a0 }개 요청됨: 파이프라인이 검색하고 다운로드합니다
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: 이 재생목록의 곡은 읽을 수 없어요. Spotify와 YouTube 재생목록은 되고, 다른 사이트는 곡이나 앨범 링크를 붙여 넣어 주세요.
+t-fd4a8629 = 이 재생목록의 곡은 읽을 수 없어요. Spotify와 YouTube 재생목록은 되고, 다른 사이트는 곡이나 앨범 링크를 붙여 넣어 주세요.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: 이 링크는 앨범 또는 재생목록의 링크예요. 여기에는 곡 하나의 링크를 붙여 넣으세요.
 t-67c3eef5 = 이 링크는 앨범 또는 재생목록의 링크예요. 여기에는 곡 하나의 링크를 붙여 넣으세요.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: 이 링크는 재생목록의 링크예요. 곡 또는 앨범의 링크를 붙여 넣으세요.
-t-a7e0d03d = 이 링크는 재생목록의 링크예요. 곡 또는 앨범의 링크를 붙여 넣으세요.
 
 # pt: Nome ou link
 # tr: 이름 또는 링크
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ 또는 마우스 휠로 이동 · S 저장 · Enter 전체 
 # tr: 팔로우: 새 음반이 나오면 알림
 t-2db9f3c8 = 팔로우: 새 음반이 나오면 알림
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: 곡마다 파이프라인에 요청이 하나씩 생겨요. 링크로는 Spotify 최대 50곡, YouTube 최대 100곡이 와요. 더 많으면 앱이 재생목록 전체를 가져올지 제안해요.
+t-a9cd2463 = 곡마다 파이프라인에 요청이 하나씩 생겨요. 링크로는 Spotify 최대 50곡, YouTube 최대 100곡이 와요. 더 많으면 앱이 재생목록 전체를 가져올지 제안해요.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: 철자를 확인하거나 Soulseek에서 바로 검색하세요.
 t-aaebc728 = 철자를 확인하거나 Soulseek에서 바로 검색하세요.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = 가져오기
 # pt: Trazer a música deste link
 # tr: 이 링크의 곡 가져오기
 t-b3f33a1f = 이 링크의 곡 가져오기
+
+# pt: Trazer as músicas desta playlist
+# tr: 이 재생목록의 곡 가져오기
+t-9de4de2b = 이 재생목록의 곡 가져오기
 
 # pt: Trazer o álbum deste link
 # tr: 이 링크의 앨범 가져오기
@@ -12433,9 +12473,9 @@ t-84524be9 = 몇 초 걸릴 수 있습니다.
 # tr: 찾기
 t-bf378159 = 찾기
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: 노래를 찾거나 링크를 붙여 넣으세요. 가져온 것은 파이프라인을 거칩니다.
-t-deaecabe = 노래를 찾거나 링크를 붙여 넣으세요. 가져온 것은 파이프라인을 거칩니다.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: 곡을 검색하거나 Spotify 또는 YouTube의 곡, 앨범, 재생목록 링크를 붙여 넣어 주세요. 가져온 것은 모두 파이프라인을 거쳐요.
+t-43eff7b5 = 곡을 검색하거나 Spotify 또는 YouTube의 곡, 앨범, 재생목록 링크를 붙여 넣어 주세요. 가져온 것은 모두 파이프라인을 거쳐요.
 
 # pt: Sincronizada
 # tr: 동기화됨
@@ -14529,6 +14569,10 @@ t-9f4bea12 = 파이프라인이 둘 이상의 버전을 찾았어요
 # tr: 파이프라인이 꺼져 있어요: 음악을 내려받는 것은 파이프라인이에요
 t-d360aa58 = 파이프라인이 꺼져 있어요: 음악을 내려받는 것은 파이프라인이에요
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: 같은 재생목록을 다시 가져오면 새 곡만 추가되고, 중복되는 건 없어요.
+t-ee7e1c66 = 같은 재생목록을 다시 가져오면 새 곡만 추가되고, 중복되는 건 없어요.
+
 # pt: Abra o Exportify no navegador
 # tr: 브라우저에서 Exportify 열기
 t-2b076fd0 = 브라우저에서 Exportify 열기
@@ -14569,6 +14613,10 @@ t-f9de7604 = 검색 일시 중지: Soulseek이 검색에 응답하지 않습니�
 # tr: “{a0}” 클릭 → Spotify로 로그인 → “{a1}” 클릭. 재생목록이 많으면 몇 분 걸릴 수 있어요.
 t-21fd3c9b = “{ $a0 }” 클릭 → Spotify로 로그인 → “{ $a1 }” 클릭. 재생목록이 많으면 몇 분 걸릴 수 있어요.
 
+# pt: Cole o link da playlist
+# tr: 재생목록 링크를 붙여 넣어 주세요
+t-d25446e4 = 재생목록 링크를 붙여 넣어 주세요
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: 컬렉션과 비교 중: {a1}곡 중 {a0}곡
 t-2f27e5d6 = 컬렉션과 비교 중: { $a1 }곡 중 { $a0 }곡
@@ -14584,6 +14632,10 @@ t-66306b23 = 제외
 # pt: Downloads do Spotify em pausa
 # tr: Spotify 다운로드 일시정지됨
 t-e1f37e67 = Spotify 다운로드 일시정지됨
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: 공개 또는 목록에 없음 상태여야 해요. YouTube와 YouTube Music 링크를 쓸 수 있어요.
+t-32113b70 = 공개 또는 목록에 없음 상태여야 해요. YouTube와 YouTube Music 링크를 쓸 수 있어요.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify에서 온 것으로 표시되며 Last.fm으로 보내지 않아요
@@ -14605,6 +14657,10 @@ t-909ea399 = 다운로드 폴더에서 파일을 기다리는 중…
 # tr: Spotify의 {a0} 기다리는 중
 t-07acb5d4 = Spotify의 { $a0 } 기다리는 중
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: 이 재생목록에는 {a0}곡보다 많을 수 있어요
+t-cc5df25e = 이 재생목록에는 { $a0 }곡보다 많을 수 있어요
+
 # pt: Exporte tudo
 # tr: 모두 내보내기
 t-d568f618 = 모두 내보내기
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = 약 { $a0 }일 남음
 # tr: 파일이 이미 있나요? 여기에 놓으세요
 t-e8e50cbd = 파일이 이미 있나요? 여기에 놓으세요
 
+# pt: Lendo a lista de músicas da playlist
+# tr: 재생목록의 곡 목록을 읽는 중
+t-bdb58910 = 재생목록의 곡 목록을 읽는 중
+
+# pt: Lendo a playlist do YouTube
+# tr: YouTube 재생목록을 읽는 중
+t-bfb69440 = YouTube 재생목록을 읽는 중
+
 # pt: Lendo o que veio do Spotify
 # tr: Spotify에서 가져온 내용을 읽는 중
 t-7346d141 = Spotify에서 가져온 내용을 읽는 중
+
+# pt: Ler a playlist
+# tr: 재생목록 읽기
+t-87a76c7f = 재생목록 읽기
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 약 {a0}일 걸려요. 언제든지 일시정지할 수 있어요.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Soulseek에서 접속 중인 사람이 바뀌니, 일주일 뒤에 
 # tr: 찾지 못함: {a0}
 t-b888b940 = 찾지 못함: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile은 재생목록의 이름만 읽고, YouTube 오디오는 절대 내려받지 않아요. 빠진 곡은 다른 요청과 똑같이 파이프라인에서 요청돼요.
+t-c333e59e = Audiophile은 재생목록의 이름만 읽고, YouTube 오디오는 절대 내려받지 않아요. 빠진 곡은 다른 요청과 똑같이 파이프라인에서 요청돼요.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify는 재생목록 이름을 소문자로 바꿔요. 나중에 이름을 바꿀 수 있어요.
 t-f7902a31 = Exportify는 재생목록 이름을 소문자로 바꿔요. 나중에 이름을 바꿀 수 있어요.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify는 재생목록 이름을 소문자로 바꿔요. 나중�
 # tr: 내려받기가 끝나면 파일이 자동으로 인식돼요.
 t-591b7aed = 내려받기가 끝나면 파일이 자동으로 인식돼요.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: 아티스트와 곡명은 각 동영상의 제목에서 가져와요. 확실하지 않으면 곡이 추가되기 전에 확인하도록 보여 줘요.
+t-47d793a3 = 아티스트와 곡명은 각 동영상의 제목에서 가져와요. 확실하지 않으면 곡이 추가되기 전에 확인하도록 보여 줘요.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: 오늘 한도가 다 찼어요. 내일 자동으로 이어져요.
 t-9e9b6c04 = 오늘 한도가 다 찼어요. 내일 자동으로 이어져요.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify 링크는 “{a1}”의 처음 {a0}곡만 보여 줘요. 재생목록 전체를 가져오려면 Exportify로 Spotify에서 가져오세요. 모든 곡이 담긴 채로 여기에 만들어져요.
+t-7e239baa = Spotify 링크는 “{ $a1 }”의 처음 { $a0 }곡만 보여 줘요. 재생목록 전체를 가져오려면 Exportify로 Spotify에서 가져오세요. 모든 곡이 담긴 채로 여기에 만들어져요.
+
 # pt: O que você já ouviu → Histórico
 # tr: 이미 들은 곡 → 기록
 t-df66952f = 이미 들은 곡 → 기록
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: 이름은 각 동영상의 제목에서 가져왔어요. 확실하지 않은 것은 나중에 진행 상황에서 확인하세요.
+t-c5300816 = 이름은 각 동영상의 제목에서 가져왔어요. 확실하지 않은 것은 나중에 진행 상황에서 확인하세요.
 
 # pt: Para conferir
 # tr: 확인할 항목
@@ -14697,9 +14781,21 @@ t-f77a20f6 = 요청됨
 # tr: Spotify에 요청
 t-c7dc985d = Spotify에 요청
 
+# pt: Pedir só as {a0}
+# tr: {a0}곡만 요청
+t-712077d1 = { $a0 }곡만 요청
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: 파이프라인으로, 좋아요한 곡 먼저
 t-cc67b7c5 = 파이프라인으로, 좋아요한 곡 먼저
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: 파이프라인을 통해, 재생목록 순서대로
+t-2cb407b1 = 파이프라인을 통해, 재생목록 순서대로
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: 여기서는 “{a1}”의 처음 {a0}곡만 요청이 돼요. 재생목록 전체는 YouTube에서 가져오세요. 여기에 만들어지고, 곡이 도착하는 대로 채워져요.
+t-697f7b2f = 여기서는 “{ $a1 }”의 처음 { $a0 }곡만 요청이 돼요. 재생목록 전체는 YouTube에서 가져오세요. 여기에 만들어지고, 곡이 도착하는 대로 채워져요.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: 디스크 공간이 부족해요: 계속하려면 공간을 조금 비워 주세요
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Exportify의 .zip 또는 .csv, 그리고 Spotify가 직접 보내�
 # tr: 좋아요한 곡, 재생목록, 저장한 앨범이 여기로 와요. 이미 가진 곡은 바로 들어가요.
 t-7d5754cd = 좋아요한 곡, 재생목록, 저장한 앨범이 여기로 와요. 이미 가진 곡은 바로 들어가요.
 
+# pt: Só a lista de músicas
+# tr: 곡 목록만
+t-08cbb52e = 곡 목록만
+
 # pt: Só as curtidas
 # tr: 좋아요한 곡만
 t-8946065b = 좋아요한 곡만
+
+# pt: Trazer de novo atualiza
+# tr: 다시 가져오면 업데이트돼요
+t-dd8fdb27 = 다시 가져오면 업데이트돼요
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: 다시 가져오면 새로운 것만 추가돼요. 여기서 바꾼 내용은 그대로 남아요.
@@ -14737,9 +14841,17 @@ t-d876f02c = Audiophile로 가져오기
 # tr: 하루면 모두 끝나요
 t-6b04beb9 = 하루면 모두 끝나요
 
+# pt: Títulos de vídeo são bagunçados
+# tr: 동영상 제목이 엉망이에요
+t-ef83f487 = 동영상 제목이 엉망이에요
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: {n}분마다 검색 한 번, Soulseek 계정이 차단되지 않도록 일부러 천천히 합니다: 나머지 {tempo}.
 t-c6e071ac = { $n }분마다 검색 한 번, Soulseek 계정이 차단되지 않도록 일부러 천천히 합니다: 나머지 { $tempo }.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube 또는 YouTube Music 재생목록이 여기로 들어와요. 이미 가진 곡은 바로 들어오고, 나머지는 파이프라인을 통해 와요.
+t-5255694c = YouTube 또는 YouTube Music 재생목록이 여기로 들어와요. 이미 가진 곡은 바로 들어오고, 나머지는 파이프라인을 통해 와요.
 
 # pt: Ver as playlists
 # tr: 재생목록 보기
@@ -16084,6 +16196,10 @@ t-abed719c = 주의
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify에서 가져오지 못했어요: {e}
 t-762b1e47 = Spotify에서 가져오지 못했어요: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: YouTube에서 가져올 수 없었어요: {e}
+t-23c38e9a = YouTube에서 가져올 수 없었어요: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: 이 파일은 알아볼 수 없어요. Exportify의 .zip이나 .csv, 또는 Spotify가 보내 준 .zip이면 괜찮아요.

@@ -3148,6 +3148,10 @@ t-70eb465d = datoteka .lrc
 # tr: oznake datoteke
 t-df019b42 = oznake datoteke
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Ovaj popis pjesama nisam mogao pročitati. Mora biti javan ili neobjavljen.
+t-50debac3 = Ovaj popis pjesama nisam mogao pročitati. Mora biti javan ili neobjavljen.
+
 # pt: Esperando o Soulseek
 # tr: Čekanje na Soulseek
 t-82952cc2 = Čekanje na Soulseek
@@ -4080,6 +4084,14 @@ t-28c1e3da = pristup je opozvan na Last.fm-u: prijavite se ponovno
 # tr: token više ne vrijedi: zalijepite novi
 t-bf1cda3d = token više ne vrijedi: zalijepite novi
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Ova poveznica nije s YouTube ili YouTube Music popisa pjesama.
+t-88b728aa = Ova poveznica nije s YouTube ili YouTube Music popisa pjesama.
+
+# pt: Playlist do YouTube
+# tr: YouTube popis pjesama
+t-ad993cc1 = YouTube popis pjesama
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: ove pjesme više nema u kolekciji PC-ja
 t-5ef1cd09 = ove pjesme više nema u kolekciji PC-ja
@@ -4251,6 +4263,10 @@ t-3596dbcb = previše pokušaja; pričekajte nekoliko minuta
 # pt: Não deu para criar a lista Amei: {e}
 # tr: Popis Voljene nije se mogao stvoriti: {e}
 t-17cdc99a = Popis Voljene nije se mogao stvoriti: { $e }
+
+# pt: Trazer do YouTube
+# tr: Uvezi iz YouTubeja
+t-2b6085f9 = Uvezi iz YouTubeja
 
 # pt:  · até {a0}
 # tr:  · do {a0}
@@ -5076,13 +5092,29 @@ t-a62f1404 = Javit ćemo kad { $nome } objavi nešto novo
 # tr: Kopiraj poveznicu pjesme ili albuma i pokušaj ponovno
 t-2d471a7d = Kopiraj poveznicu pjesme ili albuma i pokušaj ponovno
 
+# pt: Lendo a playlist…
+# tr: Čitam popis pjesama…
+t-c9845b64 = Čitam popis pjesama…
+
 # pt: Link recebido: vendo que música é
 # tr: Poveznica primljena: otkrivam koja je glazba
 t-e21f9ed5 = Poveznica primljena: otkrivam koja je glazba
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Nisam mogao pročitati ovaj popis pjesama: {e}
+t-047339fc = Nisam mogao pročitati ovaj popis pjesama: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nije se moglo spremiti: {e}
 t-7dc8589a = Nije se moglo spremiti: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Tražim pjesme s popisa
+t-190a10d0 = Tražim pjesme s popisa
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Tražim {a0} pjesama s popisa
+t-58dd8b0d = Tražim { $a0 } pjesama s popisa
 
 # pt: disco novo
 # tr: novi album
@@ -7309,13 +7341,13 @@ t-fb1777cc = Zaustavljeno: { $a0 } od { $a1 } traženih
 # tr: {a0} traženih: red traži i preuzima
 t-6fecb472 = { $a0 } traženih: red traži i preuzima
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Ne mogu pročitati pjesme s ovog popisa. Rade popisi sa Spotifyja i YouTubea; za druge stranice zalijepi poveznicu pjesme ili albuma.
+t-fd4a8629 = Ne mogu pročitati pjesme s ovog popisa. Rade popisi sa Spotifyja i YouTubea; za druge stranice zalijepi poveznicu pjesme ili albuma.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Ova poveznica vodi na album ili playlistu. Ovdje zalijepite poveznicu jedne pjesme.
 t-67c3eef5 = Ova poveznica vodi na album ili playlistu. Ovdje zalijepite poveznicu jedne pjesme.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Ova poveznica vodi na playlistu. Zalijepite poveznicu pjesme ili albuma.
-t-a7e0d03d = Ova poveznica vodi na playlistu. Zalijepite poveznicu pjesme ili albuma.
 
 # pt: Nome ou link
 # tr: Naziv ili poveznica
@@ -8145,6 +8177,10 @@ t-f0b0b60a = ↑ ↓ ili kotačić miša mijenjaju · S sprema · Enter svira ci
 # tr: Prati: javlja kad izađe novi album
 t-2db9f3c8 = Prati: javlja kad izađe novi album
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Svaka pjesma postaje zahtjev u Pipelineu. S poveznice dolazi do 50 pjesama sa Spotifyja ili 100 s YouTubea; za više aplikacija nudi preuzimanje cijelog popisa.
+t-a9cd2463 = Svaka pjesma postaje zahtjev u Pipelineu. S poveznice dolazi do 50 pjesama sa Spotifyja ili 100 s YouTubea; za više aplikacija nudi preuzimanje cijelog popisa.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Provjeri pravopis ili traži izravno na Soulseeku.
 t-aaebc728 = Provjeri pravopis ili traži izravno na Soulseeku.
@@ -8216,6 +8252,10 @@ t-49cfe3c3 = Prenesi
 # pt: Trazer a música deste link
 # tr: Donesi pjesmu s ove poveznice
 t-b3f33a1f = Donesi pjesmu s ove poveznice
+
+# pt: Trazer as músicas desta playlist
+# tr: Dovedi pjesme s ovog popisa
+t-9de4de2b = Dovedi pjesme s ovog popisa
 
 # pt: Trazer o álbum deste link
 # tr: Donesi album s ove poveznice
@@ -12433,9 +12473,9 @@ t-84524be9 = Može potrajati nekoliko sekundi.
 # tr: Traži
 t-bf378159 = Traži
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Potražite pjesmu ili zalijepite poveznicu. Ono što donesete prolazi kroz Pipeline.
-t-deaecabe = Potražite pjesmu ili zalijepite poveznicu. Ono što donesete prolazi kroz Pipeline.
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Traži pjesmu ili zalijepi poveznicu pjesme, albuma ili popisa sa Spotifyja ili YouTubea. Sve što dovedeš prolazi kroz Pipeline.
+t-43eff7b5 = Traži pjesmu ili zalijepi poveznicu pjesme, albuma ili popisa sa Spotifyja ili YouTubea. Sve što dovedeš prolazi kroz Pipeline.
 
 # pt: Sincronizada
 # tr: Sinkroniziran
@@ -14529,6 +14569,10 @@ t-9f4bea12 = Pipeline je pronašao više od jedne verzije
 # tr: Pipeline je isključen: on preuzima glazbu
 t-d360aa58 = Pipeline je isključen: on preuzima glazbu
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Ponovno dovođenje istog popisa dodaje samo nove pjesme, bez ponavljanja.
+t-ee7e1c66 = Ponovno dovođenje istog popisa dodaje samo nove pjesme, bez ponavljanja.
+
 # pt: Abra o Exportify no navegador
 # tr: Otvori Exportify u pregledniku
 t-2b076fd0 = Otvori Exportify u pregledniku
@@ -14569,6 +14613,10 @@ t-f9de7604 = Pretraživanja pauzirana: Soulseek ne odgovara na tvoja pretraživa
 # tr: Klikni na „{a0}”, prijavi se u Spotify, pa klikni na „{a1}”. S mnogo playlista to može potrajati nekoliko minuta.
 t-21fd3c9b = Klikni na „{ $a0 }”, prijavi se u Spotify, pa klikni na „{ $a1 }”. S mnogo playlista to može potrajati nekoliko minuta.
 
+# pt: Cole o link da playlist
+# tr: Zalijepi poveznicu popisa
+t-d25446e4 = Zalijepi poveznicu popisa
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Uspoređivanje sa zbirkom: {a0} od {a1} pjesama
 t-2f27e5d6 = Uspoređivanje sa zbirkom: { $a0 } od { $a1 } pjesama
@@ -14584,6 +14632,10 @@ t-66306b23 = Izostavi
 # pt: Downloads do Spotify em pausa
 # tr: Spotify preuzimanja pauzirana
 t-e1f37e67 = Spotify preuzimanja pauzirana
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
+# tr: Mora biti javan ili neobjavljen. Rade poveznice s YouTubea i YouTube Musica.
+t-32113b70 = Mora biti javan ili neobjavljen. Rade poveznice s YouTubea i YouTube Musica.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Označeno kao da dolazi iz Spotifyja i ne šalje se na Last.fm
@@ -14605,6 +14657,10 @@ t-909ea399 = Čeka se datoteka u mapi Preuzimanja…
 # tr: Čeka se {a0} iz Spotifyja
 t-07acb5d4 = Čeka se { $a0 } iz Spotifyja
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Ovaj popis može imati više od {a0} pjesama
+t-cc5df25e = Ovaj popis može imati više od { $a0 } pjesama
+
 # pt: Exporte tudo
 # tr: Izvezi sve
 t-d568f618 = Izvezi sve
@@ -14621,9 +14677,21 @@ t-7e1ecc45 = Još oko { $a0 } dana
 # tr: Već imaš datoteku? Ispusti je ovdje
 t-e8e50cbd = Već imaš datoteku? Ispusti je ovdje
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Čitam popis pjesama s liste
+t-bdb58910 = Čitam popis pjesama s liste
+
+# pt: Lendo a playlist do YouTube
+# tr: Čitam YouTube popis pjesama
+t-bfb69440 = Čitam YouTube popis pjesama
+
 # pt: Lendo o que veio do Spotify
 # tr: Čita se što je stiglo iz Spotifyja
 t-7346d141 = Čita se što je stiglo iz Spotifyja
+
+# pt: Ler a playlist
+# tr: Pročitaj popis
+t-87a76c7f = Pročitaj popis
 
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Traje oko {a0} dana. Možeš pauzirati kad god želiš.
@@ -14661,6 +14729,10 @@ t-77ffcf9a = Na Soulseeku se mijenja tko je na vezi: pokušat ću ponovno sam za
 # tr: Nije pronađeno: {a0}
 t-b888b940 = Nije pronađeno: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile čita samo imena s popisa i nikad ne preuzima zvuk s YouTubea. Što nedostaje traži se kroz Pipeline, kao i svaki zahtjev.
+t-c333e59e = Audiophile čita samo imena s popisa i nikad ne preuzima zvuk s YouTubea. Što nedostaje traži se kroz Pipeline, kao i svaki zahtjev.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify pretvara nazive playlista u mala slova. Kasnije ih možeš preimenovati.
 t-f7902a31 = Exportify pretvara nazive playlista u mala slova. Kasnije ih možeš preimenovati.
@@ -14669,13 +14741,25 @@ t-f7902a31 = Exportify pretvara nazive playlista u mala slova. Kasnije ih može�
 # tr: Datoteka se sama prepoznaje čim preuzimanje završi.
 t-591b7aed = Datoteka se sama prepoznaje čim preuzimanje završi.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Izvođač i pjesma uzimaju se iz naslova svakog videa. Kad nije sigurno, pjesma ide tebi na provjeru prije dodavanja.
+t-47d793a3 = Izvođač i pjesma uzimaju se iz naslova svakog videa. Kad nije sigurno, pjesma ide tebi na provjeru prije dodavanja.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Dnevni limit je potrošen. Sutra se nastavlja sam.
 t-9e9b6c04 = Dnevni limit je potrošen. Sutra se nastavlja sam.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify poveznica prikazuje samo prvih {a0} iz „{a1}“. Za cijeli popis dovedi ga sa Spotifyja preko Exportifyja: ovdje će se stvoriti sa svim pjesmama.
+t-7e239baa = Spotify poveznica prikazuje samo prvih { $a0 } iz „{ $a1 }“. Za cijeli popis dovedi ga sa Spotifyja preko Exportifyja: ovdje će se stvoriti sa svim pjesmama.
+
 # pt: O que você já ouviu → Histórico
 # tr: Što si već slušao → Povijest
 t-df66952f = Što si već slušao → Povijest
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Imena su uzeta iz naslova svakog videa. Što je sumnjivo, možeš provjeriti kasnije, u napretku.
+t-c5300816 = Imena su uzeta iz naslova svakog videa. Što je sumnjivo, možeš provjeriti kasnije, u napretku.
 
 # pt: Para conferir
 # tr: Za provjeru
@@ -14697,9 +14781,21 @@ t-f77a20f6 = Zatraženo
 # tr: Zatraži od Spotifyja
 t-c7dc985d = Zatraži od Spotifyja
 
+# pt: Pedir só as {a0}
+# tr: Traži samo {a0}
+t-712077d1 = Traži samo { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Preko Pipelinea, omiljene pjesme prvo
 t-cc67b7c5 = Preko Pipelinea, omiljene pjesme prvo
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Kroz Pipeline, redom s popisa
+t-2cb407b1 = Kroz Pipeline, redom s popisa
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Ovdje samo prvih {a0} iz „{a1}“ postaju zahtjevi. Za cijeli popis dovedi ga s YouTubea: ovdje se stvara i nadopunjuje kako pjesme stižu.
+t-697f7b2f = Ovdje samo prvih { $a0 } iz „{ $a1 }“ postaju zahtjevi. Za cijeli popis dovedi ga s YouTubea: ovdje se stvara i nadopunjuje kako pjesme stižu.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Malo prostora na disku: oslobodi nešto da nastaviš
@@ -14717,9 +14813,17 @@ t-c0ffc7df = Radi s .zip ili .csv iz Exportifyja i .zip koji šalje sam Spotify
 # tr: Tvoje omiljene pjesme, playliste i spremljeni albumi dolaze ovamo. Ono što već imaš odmah se unosi.
 t-7d5754cd = Tvoje omiljene pjesme, playliste i spremljeni albumi dolaze ovamo. Ono što već imaš odmah se unosi.
 
+# pt: Só a lista de músicas
+# tr: Samo popis pjesama
+t-08cbb52e = Samo popis pjesama
+
 # pt: Só as curtidas
 # tr: Samo omiljene
 t-8946065b = Samo omiljene
+
+# pt: Trazer de novo atualiza
+# tr: Ponovno dovođenje ažurira
+t-dd8fdb27 = Ponovno dovođenje ažurira
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Ponovni uvoz dodaje samo novo. Ono što si promijenio ovdje ostaje.
@@ -14737,9 +14841,17 @@ t-d876f02c = Uvezi u Audiophile
 # tr: Sve stane u jedan dan
 t-6b04beb9 = Sve stane u jedan dan
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Naslovi videa su neuredni
+t-ef83f487 = Naslovi videa su neuredni
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Jedno pretraživanje svakih {n} min, namjerno sporo da tvoj Soulseek račun ne bi bio blokiran: {tempo} za ostatak.
 t-c6e071ac = Jedno pretraživanje svakih { $n } min, namjerno sporo da tvoj Soulseek račun ne bi bio blokiran: { $tempo } za ostatak.
+
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube ili YouTube Music popis dolazi ovamo. Ono što već imaš ulazi odmah, a ostatak dolazi kroz Pipeline.
+t-5255694c = YouTube ili YouTube Music popis dolazi ovamo. Ono što već imaš ulazi odmah, a ostatak dolazi kroz Pipeline.
 
 # pt: Ver as playlists
 # tr: Pogledaj playliste
@@ -16084,6 +16196,10 @@ t-abed719c = pozor
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Nisam mogao uvesti iz Spotifyja: {e}
 t-762b1e47 = Nisam mogao uvesti iz Spotifyja: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Nisam mogao dovesti s YouTubea: {e}
+t-23c38e9a = Nisam mogao dovesti s YouTubea: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Ne prepoznajem ovu datoteku. Odgovara .zip ili .csv iz Exportifyja ili .zip koji šalje Spotify.

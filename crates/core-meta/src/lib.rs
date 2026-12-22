@@ -15,6 +15,7 @@ pub mod listenbrainz;
 pub mod lrclib;
 pub mod musicbrainz;
 pub mod wikidata;
+pub mod youtube;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use core_model as _;
