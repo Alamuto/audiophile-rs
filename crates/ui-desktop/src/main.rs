@@ -221,6 +221,11 @@ fn main() {
     sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
     // R7.12: o idioma antes de qualquer texto (`--idioma en` só para capturas e testes)
     i18n::definir(&arg("--idioma").unwrap_or_else(|| motor.config().interface.idioma));
+    // a galeria da bancada no pseudo-idioma longo (docs/BANCADA.md): só com o canal, num perfil de teste
+    #[cfg(feature = "bancada")]
+    if canal && std::env::var_os("AUDIOPHILE_BANCADA_LONGO").is_some() {
+        i18n::pseudo_longo(true);
+    }
     let barra_do_sistema = motor.config().interface.barra_do_sistema;
     let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
     pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));

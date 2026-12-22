@@ -265,7 +265,8 @@ async fn atender(
                     Ok(())
                 })
             });
-            quadros(cx, janela, 4).await;
+            // diálogos que abrem depois de uma tarefa ou animação: alguns quadros a mais
+            quadros(cx, janela, 10).await;
             match r {
                 Ok(Ok(Ok(()))) => json!({"ok": true, "arvore": arvore(cx, janela)}),
                 Ok(Ok(Err(e))) => json!({"ok": false, "erro": e}),
@@ -277,7 +278,7 @@ async fn atender(
             let r = posicionar(hwnd, p.x, p.y, p.largura, p.altura);
             quadros(cx, janela, 4).await;
             match r {
-                Ok(()) => json!({"ok": true}),
+                Ok((l, a)) => json!({"ok": true, "largura": l, "altura": a}),
                 Err(e) => json!({"ok": false, "erro": e}),
             }
         }
@@ -394,11 +395,13 @@ pub fn capturar(_: isize, _: &Path) -> Result<(u32, u32), String> {
     Err("captura só no Windows".into())
 }
 
-/// Põe a janela em (x, y) com a área do app em largura × altura (pixels físicos). Fora da área visível
+/// Põe a janela em (x, y) (pixels da tela) com a área do app em largura × altura em pixels lógicos (os do app,
+/// multiplicados pela escala do Windows: o app tem tamanho mínimo lógico). Fora da área visível
 /// (x negativo grande) a janela continua desenhando e o PrintWindow continua capturando.
 #[cfg(windows)]
-fn posicionar(hwnd: isize, x: i32, y: i32, largura: i32, altura: i32) -> Result<(), String> {
+fn posicionar(hwnd: isize, x: i32, y: i32, largura: i32, altura: i32) -> Result<(i32, i32), String> {
     use windows::Win32::Foundation::{HWND, RECT};
+    use windows::Win32::UI::HiDpi::GetDpiForWindow;
     use windows::Win32::UI::WindowsAndMessaging::{
         GetClientRect, GetWindowRect, SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos,
     };
@@ -414,15 +417,22 @@ fn posicionar(hwnd: isize, x: i32, y: i32, largura: i32, altura: i32) -> Result<
     // a moldura: o que a janela tem a mais que a área do app
     let mw = (fora.right - fora.left) - (dentro.right - dentro.left);
     let mh = (fora.bottom - fora.top) - (dentro.bottom - dentro.top);
+    let dpi = unsafe { GetDpiForWindow(h) }.max(96) as i32;
     let (w, a) = if largura > 0 && altura > 0 {
-        (largura + mw, altura + mh)
+        (largura * dpi / 96 + mw, altura * dpi / 96 + mh)
     } else {
         (fora.right - fora.left, fora.bottom - fora.top)
     };
-    unsafe { SetWindowPos(h, None, x, y, w, a, SWP_NOZORDER | SWP_NOACTIVATE) }.map_err(|e| e.to_string())
+    unsafe { SetWindowPos(h, None, x, y, w, a, SWP_NOZORDER | SWP_NOACTIVATE) }.map_err(|e| e.to_string())?;
+    // o tamanho que ficou, em pixels lógicos (o app pode recusar menos que o mínimo dele)
+    unsafe { GetClientRect(h, &mut dentro) }.map_err(|e| e.to_string())?;
+    Ok((
+        (dentro.right - dentro.left) * 96 / dpi,
+        (dentro.bottom - dentro.top) * 96 / dpi,
+    ))
 }
 
 #[cfg(not(windows))]
-fn posicionar(_: isize, _: i32, _: i32, _: i32, _: i32) -> Result<(), String> {
+fn posicionar(_: isize, _: i32, _: i32, _: i32, _: i32) -> Result<(i32, i32), String> {
     Err("só no Windows".into())
 }

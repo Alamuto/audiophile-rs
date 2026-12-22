@@ -443,9 +443,11 @@ def preparar_perfil(exe_b, c, perfil):
                 open(cf, "w", encoding="utf8").write(t)
 
 
-def abrir_app(exe, perfil, prazo=90):
+def abrir_app(exe, perfil, prazo=90, longo=False):
     """Abre o app no perfil com o canal ligado e a rede morta; devolve o processo quando o canal responde."""
     env = {**os.environ}
+    if longo:
+        env["AUDIOPHILE_BANCADA_LONGO"] = "1"
     for k in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY"):
         env[k] = "http://127.0.0.1:9"
     proc = subprocess.Popen([exe, "--portatil", perfil, "--bancada"], env=env, stdout=subprocess.DEVNULL,
@@ -469,12 +471,17 @@ def galeria_um(exe, c, pasta, filtro, fora):
     perfil = os.path.join(pasta, "perfis", c["nome"])
     preparar_perfil(exe, c, perfil)
     t0 = time.time()
-    proc = abrir_app(exe, perfil)
+    proc = abrir_app(exe, perfil, longo=c["idioma"] == "longo")
     itens = []
+    real = None
     try:
-        larg, alt = round(c["largura"] * c.get("escala", 1.0)), round(c["altura"] * c.get("escala", 1.0))
-        # fora da área visível (a janela continua desenhando): não atrapalha quem usa o PC
-        falar(perfil, {"cmd": "janela", "x": -larg - 200 if fora else 40, "y": 40, "largura": larg, "altura": alt})
+        # pixels lógicos (o canal multiplica pela escala do Windows); a escala do cenário é a da configuração.
+        # Fora da área visível (a janela continua desenhando): não atrapalha quem usa o PC
+        j = falar(perfil, {"cmd": "janela", "x": -12000 if fora else 40, "y": 40,
+                           "largura": c["largura"], "altura": c["altura"]})
+        real = (j.get("largura"), j.get("altura"))
+        if real != (c["largura"], c["altura"]):
+            print(f"aviso: {c['nome']} pediu {c['largura']}×{c['altura']} e ficou {real[0]}×{real[1]}")
         casos = [k for k in falar(perfil, {"cmd": "casos"})["casos"] if filtro in k]
         for i, caso in enumerate(casos):
             r = falar(perfil, {"cmd": "ir", "caso": caso})
@@ -503,7 +510,7 @@ def galeria_um(exe, c, pasta, filtro, fora):
         if proc.poll() is None:
             proc.kill()
         shutil.rmtree(perfil, ignore_errors=True)
-    return {"cenario": c, "itens": itens, "s": round(time.time() - t0, 1)}
+    return {"cenario": c, "itens": itens, "s": round(time.time() - t0, 1), "tamanho_real": real}
 
 
 def cmd_galeria(a):
