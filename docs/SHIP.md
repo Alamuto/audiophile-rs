@@ -537,6 +537,19 @@ porta em que o PC não atende em IPv4.
 - **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
   chegava nenhum. A causa daquele caso continua não provada.
 
+## 2.2.0 publicada (22/12)
+
+Celular reconecta sozinho (fim do laço de refazer o ponto, chave nunca trocada por cima, aviso de versão e de bateria),
+revisão de tela do PC (225 → 8 problemas no mínimo com texto longo), substitutas em playlists, letras em massa, Mais
+tocadas do artista, álbum e artista clicáveis, link de álbum na Esteira, Soulseek sem conta, compatibilidade `.fext`
+do navegador (`home_env`/`home_layout`), bancada de testes e testes só no loopback. Notas em `docs/NOTAS-2.2.0.md`.
+
+- Commit da versão `eb82ebf`, CI verde; `antes-de-enviar` verde (543 s).
+- PC: zip `c7e7a1ed…f756` (59,1 MB), `--version` 2.2.0, 0 caminhos locais, bancada fora do pacote, assinatura de
+  atualização confere, abriu num perfil novo (95 MB).
+- Celular: APK `37d0923f…f551`, versionCode 20200, certificado `5132e8c5…89e5`; emulador 2.1.1 → 2.2.0 sem FATAL/ANR.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+
 ## 2.1.1 publicada (21/12)
 
 Notas em `docs/NOTAS-2.1.1.md`: navegador dos plugins sem `browser.json` (ficha gerada pelo conteúdo, programa trocável) e
