@@ -1524,6 +1524,10 @@ t-9badc48d = 這裡沒有內容
 # tr: 請把 .lrc 檔放在檔案旁邊，或保持開啟線上歌詞。
 t-d63f84de = 請把 .lrc 檔放在檔案旁邊，或保持開啟線上歌詞。
 
+# pt: Suas mais tocadas
+# tr: 你播放最多的
+t-baccc7d2 = 你播放最多的
+
 # pt: {n} selecionadas
 # tr: 已選取 {n} 項
 t-281990ba = 已選取 { $n } 項
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = 上限 { $a } · 手機剩餘 { $b }
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: 清理已開啟：電腦上，經「全部」進入且 {n} 個月未播放的內容會從這裡移出。
 t-318a6590 = 清理已開啟：電腦上，經「全部」進入且 { $n } 個月未播放的內容會從這裡移出。
-
-# pt: Mais tocadas
-# tr: 播放最多
-t-cd4950e0 = 播放最多
 
 # pt: Marcados ({n})
 # tr: 已勾選 ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = 酒紅
 # tr: 曲目已重新顯示
 t-e24b8106 = 曲目已重新顯示
 
+# pt: Baixar
+# tr: 下載
+t-21840a9a = 下載
+
+# pt: Baixar todas
+# tr: 全部下載
+t-1d15b55d = 全部下載
+
+# pt: Baixar {a0} que faltam?
+# tr: 要下載缺少的 {a0} 項嗎？
+t-de55c11c = 要下載缺少的 { $a0 } 項嗎？
+
+# pt: Baixar “{titulo}”?
+# tr: 要下載「{titulo}」嗎？
+t-d77983e9 = 要下載「{ $titulo }」嗎？
+
 # pt: Coletâneas
 # tr: 合輯
 t-f6b31750 = 合輯
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: 它會進入處理流程：先嘗試外掛，若沒有外掛提供，則使用 Soulseek，採用相同的品質規則與相同的目標資料夾。
+t-82d7c34b = 它會進入處理流程：先嘗試外掛，若沒有外掛提供，則使用 Soulseek，採用相同的品質規則與相同的目標資料夾。
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: 它們會逐一進入處理流程：先嘗試外掛，再使用 Soulseek，採用相同的品質規則與相同的目標資料夾。可中途取消。
+t-504e3fcd = 它們會逐一進入處理流程：先嘗試外掛，再使用 Soulseek，採用相同的品質規則與相同的目標資料夾。可中途取消。
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: 已隱藏的曲目：不會出現在電台與「探索」，佇列也會跳過
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } 於「{ $PARA_CELULAR }」：在裝置選擇中勾選此播
 # pt: {a0} em {a1}
 # tr: {a0} 在 {a1}
 t-e3c3560e = { $a0 } 在 { $a1 }
-
-# pt: Baixar
-# tr: 下載
-t-21840a9a = 下載
 
 # pt: Dados das músicas
 # tr: 歌曲資料
@@ -7248,6 +7268,14 @@ t-cb8ca839 = 這是一個程式，會以你的權限在電腦上執行：只有�
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: 這是他人製作的程式,會以你的權限在電腦上執行:只有信任製作者時才安裝。
 t-2e99a0b2 = 這是他人製作的程式,會以你的權限在電腦上執行:只有信任製作者時才安裝。
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: 已暫停：{a1} 項中已請求 {a0} 項
+t-fb1777cc = 已暫停：{ $a1 } 項中已請求 { $a0 } 項
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: 已請求 {a0} 項：處理流程正在搜尋並下載
+t-6fecb472 = 已請求 { $a0 } 項：處理流程正在搜尋並下載
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: 這是專輯或播放清單的連結。這裡請貼上單曲的連結。
@@ -11629,10 +11657,6 @@ t-a1266fd8 = 還沒有簡介。請在「設定 › 服務」中開啟服務以�
 # tr: 無歌詞
 t-692a0964 = 無歌詞
 
-# pt: Suas mais tocadas
-# tr: 你播放最多的
-t-baccc7d2 = 你播放最多的
-
 # pt: Tocar em seguida
 # tr: 接著播放
 t-9e3f58ac = 接著播放
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } 個替代 · 復原
 # tr: 收藏中有 {a0} {a1}。{a2} 沒有：播放清單已在不含它們的情況下建立。
 t-4ec52d2c = 收藏中有 { $a0 } { $a1 }。{ $a2 } 沒有：播放清單已在不含它們的情況下建立。
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · 未在收藏中找到
+t-2160b6a6 = { $a0 } · 未在收藏中找到
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} 顆星（再點一次最後一顆即可取消）
 t-b443da18 = { $n } 顆星（再點一次最後一顆即可取消）
@@ -12236,6 +12264,42 @@ t-85dc7d82 = 應用程式規則
 # pt: regra sua
 # tr: 你的規則
 t-8587a753 = 你的規則
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: 下載所有缺少項目（{a0}）
+t-4b8b7e89 = 下載所有缺少項目（{ $a0 }）
+
+# pt: Baixar “{titulo}”
+# tr: 下載「{titulo}」
+t-5c98c22c = 下載「{ $titulo }」
+
+# pt: Mais tocadas
+# tr: 播放最多
+t-cd4950e0 = 播放最多
+
+# pt: NÃO BAIXADA
+# tr: 未下載
+t-f706e450 = 未下載
+
+# pt: PEDIDA
+# tr: 已請求
+t-61be62d6 = 已請求
+
+# pt: Pedindo {a0} de {a1}
+# tr: 正在請求 {a1} 項中的 {a0} 項
+t-65d374bc = 正在請求 { $a1 } 項中的 { $a0 } 項
+
+# pt: Pelas suas reproduções
+# tr: 依你的播放紀錄
+t-49838afb = 依你的播放紀錄
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: 依 ListenBrainz 與你的播放紀錄
+t-8ead9a5f = 依 ListenBrainz 與你的播放紀錄
+
+# pt: Procurando as mais ouvidas…
+# tr: 正在尋找最常聽的……
+t-4c0ebb5f = 正在尋找最常聽的……
 
 # pt: Abrir no navegador
 # tr: 在瀏覽器中開啟
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · 僅限沒有歌詞的曲目
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · 目前已下載 {a0} 首
 t-048e6917 = LRCLIB · 目前已下載 { $a0 } 首
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz 與 MusicBrainz · 最常聽的錄音；只傳送藝人名稱，不包含你的任何資訊
+t-9f5901a9 = ListenBrainz 與 MusicBrainz · 最常聽的錄音；只傳送藝人名稱，不包含你的任何資訊
+
+# pt: Mais tocadas dos artistas
+# tr: 藝人最常播放
+t-3068e165 = 藝人最常播放
 
 # pt: Mostrando o que está tocando
 # tr: 顯示正在播放的內容

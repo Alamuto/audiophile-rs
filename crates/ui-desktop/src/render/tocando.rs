@@ -1014,6 +1014,16 @@ impl Casca {
             return div().id(("fila", i));
         };
         let (titulo, artista, capa, dur) = self.rotulo_do_item(&it);
+        // o artista leva à página dele (como nas linhas das playlists e da tabela de faixas)
+        let ir_artista = self
+            .por_id
+            .get(&it.id)
+            .and_then(|&fi| self.colecao.as_ref()?.faixas.get(fi)?.artistas.first().cloned())
+            .map(Acao::AbrirArtistaDoNome);
+        let artista_el = (!artista.is_empty()).then(|| {
+            self.celula_link(("fila_art", i), artista.clone(), v.fraco(), ir_artista, v, cx)
+                .text_size(px(t().tipo.caption.tamanho))
+        });
         let atual = self.fila_pos == Some(i);
         let passada = self.fila_pos.is_some_and(|p| i < p);
         let tocando = atual && self.inst.estado == Estado::Tocando;
@@ -1090,14 +1100,7 @@ impl Casca {
                             .text_color(if atual { v.ac() } else { v.texto() })
                             .child(titulo),
                     )
-                    .when(!artista.is_empty(), |d| {
-                        d.child(
-                            tipo(div(), t().tipo.caption)
-                                .truncate()
-                                .text_color(v.fraco())
-                                .child(artista),
-                        )
-                    }),
+                    .when_some(artista_el, |d, a| d.child(a)),
             )
             .when(dur > 0, |d| {
                 d.child(

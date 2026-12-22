@@ -1524,6 +1524,10 @@ t-9badc48d = 여기엔 아무것도 없어요
 # tr: 파일 옆에 .lrc 파일을 두거나 온라인 가사를 켜 두세요.
 t-d63f84de = 파일 옆에 .lrc 파일을 두거나 온라인 가사를 켜 두세요.
 
+# pt: Suas mais tocadas
+# tr: 내가 가장 많이 재생한 곡
+t-baccc7d2 = 내가 가장 많이 재생한 곡
+
 # pt: {n} selecionadas
 # tr: {n}개 선택됨
 t-281990ba = { $n }개 선택됨
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = 한도 { $a } · 휴대폰 여유 공간 { $b }
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: 정리 켜짐: PC에서 ‘전체’로 들어왔고 {n}개월 동안 재생하지 않은 것은 여기서 빠져요.
 t-318a6590 = 정리 켜짐: PC에서 ‘전체’로 들어왔고 { $n }개월 동안 재생하지 않은 것은 여기서 빠져요.
-
-# pt: Mais tocadas
-# tr: 많이 들은 곡
-t-cd4950e0 = 많이 들은 곡
 
 # pt: Marcados ({n})
 # tr: 체크됨 ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = 와인
 # tr: 곡이 다시 표시돼요
 t-e24b8106 = 곡이 다시 표시돼요
 
+# pt: Baixar
+# tr: 다운로드
+t-21840a9a = 다운로드
+
+# pt: Baixar todas
+# tr: 모두 다운로드
+t-1d15b55d = 모두 다운로드
+
+# pt: Baixar {a0} que faltam?
+# tr: 빠진 {a0}개를 다운로드할까요?
+t-de55c11c = 빠진 { $a0 }개를 다운로드할까요?
+
+# pt: Baixar “{titulo}”?
+# tr: “{titulo}”을(를) 다운로드할까요?
+t-d77983e9 = “{ $titulo }”을(를) 다운로드할까요?
+
 # pt: Coletâneas
 # tr: 컴필레이션
 t-f6b31750 = 컴필레이션
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: 파이프라인으로 들어갑니다. 먼저 플러그인, 어떤 플러그인에도 없으면 Soulseek 순서이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다.
+t-82d7c34b = 파이프라인으로 들어갑니다. 먼저 플러그인, 어떤 플러그인에도 없으면 Soulseek 순서이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: 하나씩 파이프라인으로 들어갑니다. 먼저 플러그인, 그다음 Soulseek이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다. 중간에 취소할 수 있습니다.
+t-504e3fcd = 하나씩 파이프라인으로 들어갑니다. 먼저 플러그인, 그다음 Soulseek이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다. 중간에 취소할 수 있습니다.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: 숨긴 곡: 라디오와 발견에서 사라지고 대기열에서 건너뛰어요
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } 항목 "{ $PARA_CELULAR }": 기기 선택에서 이 재생�
 # pt: {a0} em {a1}
 # tr: {a1}의 {a0}
 t-e3c3560e = { $a1 }의 { $a0 }
-
-# pt: Baixar
-# tr: 다운로드
-t-21840a9a = 다운로드
 
 # pt: Dados das músicas
 # tr: 곡 데이터
@@ -7248,6 +7268,14 @@ t-cb8ca839 = 프로그램이며 내 컴퓨터에서 내 권한으로 실행돼�
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 권한으로 실행됩니다. 만든 사람을 믿을 때만 설치하세요.
 t-2e99a0b2 = 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 권한으로 실행됩니다. 만든 사람을 믿을 때만 설치하세요.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: 중지됨: {a1}개 중 {a0}개 요청됨
+t-fb1777cc = 중지됨: { $a1 }개 중 { $a0 }개 요청됨
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0}개 요청됨: 파이프라인이 검색하고 다운로드합니다
+t-6fecb472 = { $a0 }개 요청됨: 파이프라인이 검색하고 다운로드합니다
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: 이 링크는 앨범 또는 재생목록의 링크예요. 여기에는 곡 하나의 링크를 붙여 넣으세요.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = 아직 소개가 없어요. 다운로드하려면 설정 › 서비
 # tr: 가사 없음
 t-692a0964 = 가사 없음
 
-# pt: Suas mais tocadas
-# tr: 내가 가장 많이 재생한 곡
-t-baccc7d2 = 내가 가장 많이 재생한 곡
-
 # pt: Tocar em seguida
 # tr: 다음에 재생
 t-9e3f58ac = 다음에 재생
@@ -12073,6 +12097,10 @@ t-982fd560 = 대체 { $a0 }개 · 실행 취소
 # tr: 컬렉션에 {a0} {a1}. {a2}은(는) 없어서 그 곡들을 제외하고 재생목록을 만들었어요.
 t-4ec52d2c = 컬렉션에 { $a0 } { $a1 }. { $a2 }은(는) 없어서 그 곡들을 제외하고 재생목록을 만들었어요.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · 컬렉션에서 찾을 수 없음
+t-2160b6a6 = { $a0 } · 컬렉션에서 찾을 수 없음
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: 별 {n}개 (마지막 별을 다시 클릭하면 제거)
 t-b443da18 = 별 { $n }개 (마지막 별을 다시 클릭하면 제거)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = 앱 규칙
 # pt: regra sua
 # tr: 내 규칙
 t-8587a753 = 내 규칙
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: 빠진 항목 모두 다운로드 ({a0})
+t-4b8b7e89 = 빠진 항목 모두 다운로드 ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: “{titulo}” 다운로드
+t-5c98c22c = “{ $titulo }” 다운로드
+
+# pt: Mais tocadas
+# tr: 많이 들은 곡
+t-cd4950e0 = 많이 들은 곡
+
+# pt: NÃO BAIXADA
+# tr: 다운로드 안 됨
+t-f706e450 = 다운로드 안 됨
+
+# pt: PEDIDA
+# tr: 요청됨
+t-61be62d6 = 요청됨
+
+# pt: Pedindo {a0} de {a1}
+# tr: {a1}개 중 {a0}개 요청 중
+t-65d374bc = { $a1 }개 중 { $a0 }개 요청 중
+
+# pt: Pelas suas reproduções
+# tr: 내 재생 기록 기준
+t-49838afb = 내 재생 기록 기준
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: ListenBrainz 및 내 재생 기록 기준
+t-8ead9a5f = ListenBrainz 및 내 재생 기록 기준
+
+# pt: Procurando as mais ouvidas…
+# tr: 가장 많이 들은 곡을 찾는 중…
+t-4c0ebb5f = 가장 많이 들은 곡을 찾는 중…
 
 # pt: Abrir no navegador
 # tr: 브라우저에서 열기
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · 가사가 없는 곡만
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · 지금까지 {a0}개 다운로드됨
 t-048e6917 = LRCLIB · 지금까지 { $a0 }개 다운로드됨
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz 및 MusicBrainz · 가장 많이 들은 녹음; 아티스트 이름만 전송되며 사용자 정보는 보내지 않습니다
+t-9f5901a9 = ListenBrainz 및 MusicBrainz · 가장 많이 들은 녹음; 아티스트 이름만 전송되며 사용자 정보는 보내지 않습니다
+
+# pt: Mais tocadas dos artistas
+# tr: 아티스트별 가장 많이 재생됨
+t-3068e165 = 아티스트별 가장 많이 재생됨
 
 # pt: Mostrando o que está tocando
 # tr: 재생 중인 곡 표시 중

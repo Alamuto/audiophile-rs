@@ -213,7 +213,8 @@ def resumir(linhas, tempos, modo_nome, t_compilar, t_total):
         elif "travou" in l:
             r["travou"] += 1
             grave = "travou: " + l["travou"]
-        elif l.get("falhou") and l.get("caso") in ("abrir", "processo"):
+        elif l.get("falhou") and (l.get("caso") in ("abrir", "processo")
+                                  or str(l.get("caso", "")).startswith("fluxo:")):
             r["falhas"] += 1
             grave = "falhou: " + str(l["falhou"])
         elif erros:

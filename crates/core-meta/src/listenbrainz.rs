@@ -83,9 +83,75 @@ pub fn amar(token: &str, mbid_gravacao: &str, amada: bool) -> Res<()> {
     r.json_ok().map(|_| ())
 }
 
+/// O ListenBrainz pede no máximo uma chamada por segundo de cada programa.
+static RITMO: http::Ritmo = http::Ritmo::novo(std::time::Duration::from_millis(1100));
+
+/// Uma gravação popular de um artista (o que mais se ouve dele no ListenBrainz).
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Popular {
+    pub mbid: String,
+    pub titulo: String,
+    pub album: String,
+    pub duracao_ms: u64,
+    /// escutas no ListenBrainz, de todo mundo
+    pub escutas: u64,
+}
+
+/// As gravações mais ouvidas do artista (pelo ID dele no MusicBrainz), sem conta: a consulta leva só o ID do
+/// artista, nada de quem usa o app.
+pub fn populares_do_artista(mbid_artista: &str) -> Res<Vec<Popular>> {
+    RITMO.esperar();
+    let r = http::get(
+        &format!("{API}/popularity/top-recordings-for-artist/{}", mbid_artista.trim()),
+        &[],
+        &[],
+    )?;
+    if r.status == 400 {
+        // ID que o ListenBrainz não conhece: sem dados, não é erro de rede
+        return Ok(Vec::new());
+    }
+    Ok(populares_de(&r.json_ok()?))
+}
+
+/// Lê a resposta de `top-recordings-for-artist`: uma lista, a mais ouvida primeiro.
+pub fn populares_de(v: &Value) -> Vec<Popular> {
+    let Some(l) = v.as_array() else { return Vec::new() };
+    let mut out: Vec<Popular> = l
+        .iter()
+        .map(|i| Popular {
+            mbid: http::s(i, "recording_mbid"),
+            titulo: http::s(i, "recording_name"),
+            album: http::s(i, "release_name"),
+            duracao_ms: i.get("length").and_then(Value::as_u64).unwrap_or(0),
+            escutas: i.get("total_listen_count").and_then(Value::as_u64).unwrap_or(0),
+        })
+        .filter(|p| !p.titulo.trim().is_empty())
+        .collect();
+    out.sort_by_key(|p| std::cmp::Reverse(p.escutas));
+    out
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn le_as_populares() {
+        let v = json!([
+            {"artist_mbids": ["a"], "artist_name": "X", "length": 200000, "recording_mbid": "r2",
+             "recording_name": "Segunda", "release_name": "Disco", "total_listen_count": 10, "total_user_count": 3},
+            {"recording_mbid": "r1", "recording_name": "Primeira", "release_name": "Disco",
+             "total_listen_count": 99, "length": null},
+            {"recording_mbid": "r3", "recording_name": "  ", "total_listen_count": 500}
+        ]);
+        let p = populares_de(&v);
+        assert_eq!(p.len(), 2, "sem título não entra");
+        assert_eq!(p[0].titulo, "Primeira", "a mais ouvida primeiro");
+        assert_eq!(p[0].duracao_ms, 0);
+        assert_eq!(p[1].duracao_ms, 200_000);
+        assert_eq!(p[1].mbid, "r2");
+        assert!(populares_de(&json!({"erro": 1})).is_empty());
+    }
 
     #[test]
     fn corpo_das_escutas() {

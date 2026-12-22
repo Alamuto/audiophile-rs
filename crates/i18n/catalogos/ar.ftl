@@ -1524,6 +1524,10 @@ t-9badc48d = لا شيء هنا
 # tr: ضع ملف .lrc بجانب الملف، أو أبقِ الكلمات عبر الإنترنت مفعّلة.
 t-d63f84de = ضع ملف .lrc بجانب الملف، أو أبقِ الكلمات عبر الإنترنت مفعّلة.
 
+# pt: Suas mais tocadas
+# tr: الأكثر تشغيلًا لديك
+t-baccc7d2 = الأكثر تشغيلًا لديك
+
 # pt: {n} selecionadas
 # tr: تم تحديد {n}
 t-281990ba = تم تحديد { $n }
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = الحد { $a } · { $b } حرة على الهاتف
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: التنظيف مفعّل: على الكمبيوتر، يخرج من هنا ما جاء عبر «الكل» ولم يُشغَّل منذ {n} أشهر.
 t-318a6590 = التنظيف مفعّل: على الكمبيوتر، يخرج من هنا ما جاء عبر «الكل» ولم يُشغَّل منذ { $n } أشهر.
-
-# pt: Mais tocadas
-# tr: الأكثر تشغيلًا
-t-cd4950e0 = الأكثر تشغيلًا
 
 # pt: Marcados ({n})
 # tr: المحدد ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = نبيذي
 # tr: عادت الأغنية إلى الظهور
 t-e24b8106 = عادت الأغنية إلى الظهور
 
+# pt: Baixar
+# tr: تنزيل
+t-21840a9a = تنزيل
+
+# pt: Baixar todas
+# tr: تنزيل الكل
+t-1d15b55d = تنزيل الكل
+
+# pt: Baixar {a0} que faltam?
+# tr: تنزيل {a0} المفقودة؟
+t-de55c11c = تنزيل { $a0 } المفقودة؟
+
+# pt: Baixar “{titulo}”?
+# tr: تنزيل «{titulo}»؟
+t-d77983e9 = تنزيل «{ $titulo }»؟
+
 # pt: Coletâneas
 # tr: المجموعات المختارة
 t-f6b31750 = المجموعات المختارة
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: تذهب إلى خط المعالجة: أولاً الإضافات، ثم Soulseek إذا لم تملكه أي إضافة، بنفس قواعد الجودة ونفس مجلد الوجهة.
+t-82d7c34b = تذهب إلى خط المعالجة: أولاً الإضافات، ثم Soulseek إذا لم تملكه أي إضافة، بنفس قواعد الجودة ونفس مجلد الوجهة.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: تذهب إلى خط المعالجة واحدةً تلو الأخرى: أولاً الإضافات، ثم Soulseek، بنفس قواعد الجودة ونفس مجلد الوجهة. يمكن الإلغاء في منتصف العملية.
+t-504e3fcd = تذهب إلى خط المعالجة واحدةً تلو الأخرى: أولاً الإضافات، ثم Soulseek، بنفس قواعد الجودة ونفس مجلد الوجهة. يمكن الإلغاء في منتصف العملية.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: أغنية مخفية: تختفي من الراديو و«اكتشف»، وتتخطاها قائمة الانتظار
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } في “{ $PARA_CELULAR }”: حدّد قائمة التش�
 # pt: {a0} em {a1}
 # tr: {a0} في {a1}
 t-e3c3560e = { $a0 } في { $a1 }
-
-# pt: Baixar
-# tr: تنزيل
-t-21840a9a = تنزيل
 
 # pt: Dados das músicas
 # tr: بيانات الأغاني
@@ -7248,6 +7268,14 @@ t-cb8ca839 = هذا برنامج ويعمل على حاسوبك بصلاحيات
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: هذا برنامج صنعه شخص آخر ويعمل على حاسوبك بصلاحياتك: ثبّته فقط إن كنت تثق بمن صنعه.
 t-2e99a0b2 = هذا برنامج صنعه شخص آخر ويعمل على حاسوبك بصلاحياتك: ثبّته فقط إن كنت تثق بمن صنعه.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: متوقف: {a0} من {a1} مطلوبة
+t-fb1777cc = متوقف: { $a0 } من { $a1 } مطلوبة
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} مطلوبة: خط المعالجة يبحث وينزّل
+t-6fecb472 = { $a0 } مطلوبة: خط المعالجة يبحث وينزّل
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: هذا الرابط لألبوم أو لقائمة تشغيل. الصق هنا رابط أغنية واحدة فقط.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = لا توجد سيرة ذاتية بعد. فعّل الخدمات �
 # tr: بلا كلمات
 t-692a0964 = بلا كلمات
 
-# pt: Suas mais tocadas
-# tr: الأكثر تشغيلًا لديك
-t-baccc7d2 = الأكثر تشغيلًا لديك
-
 # pt: Tocar em seguida
 # tr: تشغيل تاليًا
 t-9e3f58ac = تشغيل تاليًا
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } بدائل · تراجع
 # tr: {a0} {a1} في المجموعة. {a2} لا: أُنشئت قائمة التشغيل بدونها.
 t-4ec52d2c = { $a0 } { $a1 } في المجموعة. { $a2 } لا: أُنشئت قائمة التشغيل بدونها.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · غير موجودة في المجموعة
+t-2160b6a6 = { $a0 } · غير موجودة في المجموعة
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} نجوم (انقر على الأخيرة مجددًا للإزالة)
 t-b443da18 = { $n } نجوم (انقر على الأخيرة مجددًا للإزالة)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = قاعدة التطبيق
 # pt: regra sua
 # tr: قاعدتك
 t-8587a753 = قاعدتك
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: تنزيل كل المفقودة ({a0})
+t-4b8b7e89 = تنزيل كل المفقودة ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: تنزيل «{titulo}»
+t-5c98c22c = تنزيل «{ $titulo }»
+
+# pt: Mais tocadas
+# tr: الأكثر تشغيلًا
+t-cd4950e0 = الأكثر تشغيلًا
+
+# pt: NÃO BAIXADA
+# tr: غير مُنزَّلة
+t-f706e450 = غير مُنزَّلة
+
+# pt: PEDIDA
+# tr: مطلوبة
+t-61be62d6 = مطلوبة
+
+# pt: Pedindo {a0} de {a1}
+# tr: جارٍ طلب {a0} من {a1}
+t-65d374bc = جارٍ طلب { $a0 } من { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: من تشغيلاتك
+t-49838afb = من تشغيلاتك
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: من ListenBrainz ومن تشغيلاتك
+t-8ead9a5f = من ListenBrainz ومن تشغيلاتك
+
+# pt: Procurando as mais ouvidas…
+# tr: جارٍ البحث عن الأكثر استماعًا…
+t-4c0ebb5f = جارٍ البحث عن الأكثر استماعًا…
 
 # pt: Abrir no navegador
 # tr: فتح في المتصفح
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · للأغاني بلا كلمات فقط
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · تم تنزيل {a0} حتى الآن
 t-048e6917 = LRCLIB · تم تنزيل { $a0 } حتى الآن
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz وMusicBrainz · أكثر التسجيلات استماعًا؛ يُرسَل اسم الفنان فقط، ولا شيء عنك
+t-9f5901a9 = ListenBrainz وMusicBrainz · أكثر التسجيلات استماعًا؛ يُرسَل اسم الفنان فقط، ولا شيء عنك
+
+# pt: Mais tocadas dos artistas
+# tr: الأكثر تشغيلًا للفنانين
+t-3068e165 = الأكثر تشغيلًا للفنانين
 
 # pt: Mostrando o que está tocando
 # tr: يعرض ما يُشغَّل

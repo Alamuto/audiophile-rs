@@ -1524,6 +1524,10 @@ t-9badc48d = ここには何もありません
 # tr: ファイルの隣に.lrcを置くか、オンライン歌詞をオンにしてください。
 t-d63f84de = ファイルの隣に.lrcを置くか、オンライン歌詞をオンにしてください。
 
+# pt: Suas mais tocadas
+# tr: よく再生した曲
+t-baccc7d2 = よく再生した曲
+
 # pt: {n} selecionadas
 # tr: {n}件選択中
 t-281990ba = { $n }件選択中
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = 上限 { $a } · スマホの空き { $b }
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: クリーンアップオン: PCでは「すべて」経由で入り、{n}か月再生されていないものがここから出ます。
 t-318a6590 = クリーンアップオン: PCでは「すべて」経由で入り、{ $n }か月再生されていないものがここから出ます。
-
-# pt: Mais tocadas
-# tr: よく聴く
-t-cd4950e0 = よく聴く
 
 # pt: Marcados ({n})
 # tr: チェック済み ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = ワイン
 # tr: 曲が再び表示されるようになりました
 t-e24b8106 = 曲が再び表示されるようになりました
 
+# pt: Baixar
+# tr: ダウンロード
+t-21840a9a = ダウンロード
+
+# pt: Baixar todas
+# tr: すべてダウンロード
+t-1d15b55d = すべてダウンロード
+
+# pt: Baixar {a0} que faltam?
+# tr: 不足している {a0} 件をダウンロードしますか？
+t-de55c11c = 不足している { $a0 } 件をダウンロードしますか？
+
+# pt: Baixar “{titulo}”?
+# tr: 「{titulo}」をダウンロードしますか？
+t-d77983e9 = 「{ $titulo }」をダウンロードしますか？
+
 # pt: Coletâneas
 # tr: コンピレーション
 t-f6b31750 = コンピレーション
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: パイプラインに送られます。まずプラグイン、どのプラグインにもない場合は Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。
+t-82d7c34b = パイプラインに送られます。まずプラグイン、どのプラグインにもない場合は Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: 1 件ずつパイプラインに送られます。まずプラグイン、次に Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。途中でキャンセルできます。
+t-504e3fcd = 1 件ずつパイプラインに送られます。まずプラグイン、次に Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。途中でキャンセルできます。
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: 非表示の曲: ラジオと「見つける」に出ず、キューでもスキップされます
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } 「{ $PARA_CELULAR }」: このプレイリストをデバ�
 # pt: {a0} em {a1}
 # tr: {a1}の{a0}
 t-e3c3560e = { $a1 }の{ $a0 }
-
-# pt: Baixar
-# tr: ダウンロード
-t-21840a9a = ダウンロード
 
 # pt: Dados das músicas
 # tr: 曲のデータ
@@ -7248,6 +7268,14 @@ t-cb8ca839 = これはプログラムで、お使いのコンピューターで�
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: これは第三者が作ったプログラムで、あなたの権限でこのPC上で動作します。作者を信頼できる場合だけインストールしてください。
 t-2e99a0b2 = これは第三者が作ったプログラムで、あなたの権限でこのPC上で動作します。作者を信頼できる場合だけインストールしてください。
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: 停止中: {a1} 件のうち {a0} 件をリクエスト済み
+t-fb1777cc = 停止中: { $a1 } 件のうち { $a0 } 件をリクエスト済み
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} 件をリクエスト済み: パイプラインが検索してダウンロードします
+t-6fecb472 = { $a0 } 件をリクエスト済み: パイプラインが検索してダウンロードします
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: このリンクはアルバムまたはプレイリストのものです。ここには1曲のリンクを貼ってください。
@@ -11629,10 +11657,6 @@ t-a1266fd8 = 紹介文はまだありません。ダウンロードするには�
 # tr: 歌詞なし
 t-692a0964 = 歌詞なし
 
-# pt: Suas mais tocadas
-# tr: よく再生した曲
-t-baccc7d2 = よく再生した曲
-
 # pt: Tocar em seguida
 # tr: 次に再生
 t-9e3f58ac = 次に再生
@@ -12073,6 +12097,10 @@ t-982fd560 = 代替 { $a0 } 件 · 元に戻す
 # tr: {a0}{a1}がコレクションにあります。{a2}は見つからず、それらを除いてプレイリストを作成しました。
 t-4ec52d2c = { $a0 }{ $a1 }がコレクションにあります。{ $a2 }は見つからず、それらを除いてプレイリストを作成しました。
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · コレクションに見つかりません
+t-2160b6a6 = { $a0 } · コレクションに見つかりません
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: 星{n}つ(最後の星をもう一度クリックで解除)
 t-b443da18 = 星{ $n }つ(最後の星をもう一度クリックで解除)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = アプリのルール
 # pt: regra sua
 # tr: 自分のルール
 t-8587a753 = 自分のルール
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: 不足分をすべてダウンロード（{a0} 件）
+t-4b8b7e89 = 不足分をすべてダウンロード（{ $a0 } 件）
+
+# pt: Baixar “{titulo}”
+# tr: 「{titulo}」をダウンロード
+t-5c98c22c = 「{ $titulo }」をダウンロード
+
+# pt: Mais tocadas
+# tr: よく聴く
+t-cd4950e0 = よく聴く
+
+# pt: NÃO BAIXADA
+# tr: 未ダウンロード
+t-f706e450 = 未ダウンロード
+
+# pt: PEDIDA
+# tr: リクエスト済み
+t-61be62d6 = リクエスト済み
+
+# pt: Pedindo {a0} de {a1}
+# tr: {a1} 件のうち {a0} 件をリクエスト中
+t-65d374bc = { $a1 } 件のうち { $a0 } 件をリクエスト中
+
+# pt: Pelas suas reproduções
+# tr: あなたの再生回数から
+t-49838afb = あなたの再生回数から
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: ListenBrainz とあなたの再生回数から
+t-8ead9a5f = ListenBrainz とあなたの再生回数から
+
+# pt: Procurando as mais ouvidas…
+# tr: よく聴かれている曲を探しています…
+t-4c0ebb5f = よく聴かれている曲を探しています…
 
 # pt: Abrir no navegador
 # tr: ブラウザで開く
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · 歌詞のない曲のみ
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · これまでに{a0}件ダウンロード
 t-048e6917 = LRCLIB · これまでに{ $a0 }件ダウンロード
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz と MusicBrainz · よく聴かれている録音；送られるのはアーティスト名のみで、あなたの情報は含みません
+t-9f5901a9 = ListenBrainz と MusicBrainz · よく聴かれている録音；送られるのはアーティスト名のみで、あなたの情報は含みません
+
+# pt: Mais tocadas dos artistas
+# tr: アーティストの再生数上位
+t-3068e165 = アーティストの再生数上位
 
 # pt: Mostrando o que está tocando
 # tr: 再生中の曲を表示しています

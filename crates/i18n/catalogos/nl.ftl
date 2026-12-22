@@ -1524,6 +1524,10 @@ t-9badc48d = Niets hier
 # tr: Zet een .lrc-bestand naast het bestand, of laat online songteksten aan.
 t-d63f84de = Zet een .lrc-bestand naast het bestand, of laat online songteksten aan.
 
+# pt: Suas mais tocadas
+# tr: Jouw meest afgespeeld
+t-baccc7d2 = Jouw meest afgespeeld
+
 # pt: {n} selecionadas
 # tr: {n} geselecteerd
 t-281990ba = { $n } geselecteerd
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Limiet van { $a } · { $b } vrij op de telefoon
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Opruimen aan: op de pc gaat alles dat via Alles kwam en al {n} maanden niet is gespeeld, hier weg.
 t-318a6590 = Opruimen aan: op de pc gaat alles dat via Alles kwam en al { $n } maanden niet is gespeeld, hier weg.
-
-# pt: Mais tocadas
-# tr: Meest gespeeld
-t-cd4950e0 = Meest gespeeld
 
 # pt: Marcados ({n})
 # tr: Aangevinkt ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Wijn
 # tr: Het nummer wordt weer getoond
 t-e24b8106 = Het nummer wordt weer getoond
 
+# pt: Baixar
+# tr: Downloaden
+t-21840a9a = Downloaden
+
+# pt: Baixar todas
+# tr: Alles downloaden
+t-1d15b55d = Alles downloaden
+
+# pt: Baixar {a0} que faltam?
+# tr: De {a0} ontbrekende downloaden?
+t-de55c11c = De { $a0 } ontbrekende downloaden?
+
+# pt: Baixar “{titulo}”?
+# tr: “{titulo}” downloaden?
+t-d77983e9 = “{ $titulo }” downloaden?
+
 # pt: Coletâneas
 # tr: Compilaties
 t-f6b31750 = Compilaties
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Het gaat naar de pipeline: eerst de plug-ins, daarna Soulseek als geen enkele plug-in het heeft, met dezelfde kwaliteitsregels en dezelfde doelmap.
+t-82d7c34b = Het gaat naar de pipeline: eerst de plug-ins, daarna Soulseek als geen enkele plug-in het heeft, met dezelfde kwaliteitsregels en dezelfde doelmap.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Ze gaan één voor één naar de pipeline: eerst de plug-ins, daarna Soulseek, met dezelfde kwaliteitsregels en dezelfde doelmap. Je kunt tussendoor annuleren.
+t-504e3fcd = Ze gaan één voor één naar de pipeline: eerst de plug-ins, daarna Soulseek, met dezelfde kwaliteitsregels en dezelfde doelmap. Je kunt tussendoor annuleren.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Verborgen nummer: verdwijnt uit radio's en Ontdekken, en de wachtrij slaat het over
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } in "{ $PARA_CELULAR }": vink deze afspeellijst aan bij de a
 # pt: {a0} em {a1}
 # tr: {a0} in {a1}
 t-e3c3560e = { $a0 } in { $a1 }
-
-# pt: Baixar
-# tr: Downloaden
-t-21840a9a = Downloaden
 
 # pt: Dados das músicas
 # tr: Gegevens van nummers
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Het is een programma dat op je computer draait met jouw rechten: ge
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Dit programma is door iemand anders gemaakt en draait op je computer met jouw rechten: installeer het alleen als je de maker vertrouwt.
 t-2e99a0b2 = Dit programma is door iemand anders gemaakt en draait op je computer met jouw rechten: installeer het alleen als je de maker vertrouwt.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Gepauzeerd: {a0} van {a1} aangevraagd
+t-fb1777cc = Gepauzeerd: { $a0 } van { $a1 } aangevraagd
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} aangevraagd: de pipeline zoekt en downloadt
+t-6fecb472 = { $a0 } aangevraagd: de pipeline zoekt en downloadt
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Deze link is van een album of afspeellijst. Plak hier de link van één nummer.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Nog geen bio. Zet de services aan in Instellingen › Services om h
 # tr: Geen songtekst
 t-692a0964 = Geen songtekst
 
-# pt: Suas mais tocadas
-# tr: Jouw meest afgespeeld
-t-baccc7d2 = Jouw meest afgespeeld
-
 # pt: Tocar em seguida
 # tr: Hierna afspelen
 t-9e3f58ac = Hierna afspelen
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } vervangers · ongedaan maken
 # tr: {a0} {a1} in de collectie. {a2} niet: de afspeellijst is zonder die gemaakt.
 t-4ec52d2c = { $a0 } { $a1 } in de collectie. { $a2 } niet: de afspeellijst is zonder die gemaakt.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · niet gevonden in de collectie
+t-2160b6a6 = { $a0 } · niet gevonden in de collectie
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} sterren (klik nogmaals op de laatste om te verwijderen)
 t-b443da18 = { $n } sterren (klik nogmaals op de laatste om te verwijderen)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = regel van de app
 # pt: regra sua
 # tr: jouw regel
 t-8587a753 = jouw regel
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Alle ontbrekende downloaden ({a0})
+t-4b8b7e89 = Alle ontbrekende downloaden ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: “{titulo}” downloaden
+t-5c98c22c = “{ $titulo }” downloaden
+
+# pt: Mais tocadas
+# tr: Meest gespeeld
+t-cd4950e0 = Meest gespeeld
+
+# pt: NÃO BAIXADA
+# tr: NIET GEDOWNLOAD
+t-f706e450 = NIET GEDOWNLOAD
+
+# pt: PEDIDA
+# tr: AANGEVRAAGD
+t-61be62d6 = AANGEVRAAGD
+
+# pt: Pedindo {a0} de {a1}
+# tr: {a0} van {a1} aanvragen
+t-65d374bc = { $a0 } van { $a1 } aanvragen
+
+# pt: Pelas suas reproduções
+# tr: Op basis van je afspeelbeurten
+t-49838afb = Op basis van je afspeelbeurten
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Via ListenBrainz en je afspeelbeurten
+t-8ead9a5f = Via ListenBrainz en je afspeelbeurten
+
+# pt: Procurando as mais ouvidas…
+# tr: De meest geluisterde zoeken…
+t-4c0ebb5f = De meest geluisterde zoeken…
 
 # pt: Abrir no navegador
 # tr: Openen in browser
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · alleen voor nummers zonder songtekst
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} tot nu toe gedownload
 t-048e6917 = LRCLIB · { $a0 } tot nu toe gedownload
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz en MusicBrainz · de meest geluisterde opnames; alleen de naam van de artiest wordt verstuurd, niets over jou
+t-9f5901a9 = ListenBrainz en MusicBrainz · de meest geluisterde opnames; alleen de naam van de artiest wordt verstuurd, niets over jou
+
+# pt: Mais tocadas dos artistas
+# tr: Meest afgespeeld bij artiesten
+t-3068e165 = Meest afgespeeld bij artiesten
 
 # pt: Mostrando o que está tocando
 # tr: Toont wat er speelt

@@ -50,6 +50,16 @@ pub enum AcaoPagina {
     Ocultar(String),
     /// põe as faixas na playlist "Para o celular" (que o celular sincroniza se estiver na escolha)
     ParaCelular(Vec<String>),
+    /// "Mais tocadas": pergunta antes de pedir à esteira uma que não está na coleção
+    BaixarPopular {
+        consulta: String,
+        titulo: String,
+    },
+    /// "Baixar todas as que faltam" (consulta, título): pergunta antes
+    BaixarFaltando(Vec<(String, String)>),
+    /// confirmado: pede à esteira, uma de cada vez
+    PedirPopulares(Vec<(String, String)>),
+    CancelarPopulares,
 }
 
 /// A página do artista calculada (guardada enquanto a coleção e o nome não mudam).
@@ -170,6 +180,38 @@ impl Casca {
 
     pub fn executar_pagina(&mut self, a: &AcaoPagina, window: &mut Window, cx: &mut Context<Self>) {
         match a {
+            AcaoPagina::BaixarPopular { consulta, titulo } => {
+                self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+                    icone: "download",
+                    titulo: trf!("Baixar “{titulo}”?", titulo = titulo),
+                    texto: tr!(
+                        "Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino."
+                    )
+                    .to_owned(),
+                    botao: tr!("Baixar").to_owned(),
+                    acao: Box::new(Acao::Pagina(AcaoPagina::PedirPopulares(vec![(
+                        consulta.clone(),
+                        titulo.clone(),
+                    )]))),
+                });
+            }
+            AcaoPagina::BaixarFaltando(l) => {
+                self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+                    icone: "download",
+                    titulo: trf!(
+                        "Baixar {a0} que faltam?",
+                        a0 = crate::listas::plural_faixas(l.len())
+                    ),
+                    texto: tr!(
+                        "Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio."
+                    )
+                    .to_owned(),
+                    botao: tr!("Baixar todas").to_owned(),
+                    acao: Box::new(Acao::Pagina(AcaoPagina::PedirPopulares(l.clone()))),
+                });
+            }
+            AcaoPagina::PedirPopulares(l) => self.pedir_populares(l.clone(), cx),
+            AcaoPagina::CancelarPopulares => self.cancelar_populares(),
             AcaoPagina::AbaArtista(i) => {
                 self.artista_aba = (*i).min(ABAS_ARTISTA.len() - 1);
                 self.rolagem_pagina.set_offset(Default::default());

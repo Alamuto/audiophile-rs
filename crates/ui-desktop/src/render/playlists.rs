@@ -992,6 +992,10 @@ impl Casca {
                 }
             }
             "consertar" => self.executar(&l(AcaoLista::Consertar), window, cx),
+            // a página do artista da bancada: "Mais tocadas" com as que faltam (popularidade guardada)
+            "artista_populares" => {
+                self.executar(&Acao::AbrirArtistaDoNome("Artista da Bancada".into()), window, cx);
+            }
             // a playlist de faixas faltando da bancada, com a procura de substitutas feita na hora
             // (a de 24 bits entra sozinha; "Duas Gravações" abre a escolha); sem ela, um exemplo fixo
             "substitutas" => {
@@ -2103,8 +2107,36 @@ impl Casca {
         let esta = faixa.is_some_and(|(_, f)| self.atual.as_ref().is_some_and(|a| a.id == f.id));
         let tocando = esta && self.inst.estado == Estado::Tocando;
         // aonde levam o artista e o álbum da linha (retorno R9, item 8)
-        let ir_artista = faixa.and_then(|(_, f)| f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())));
-        let ir_album = faixa.map(|(_, f)| Acao::AbrirAlbum(f.album_idx));
+        let mut ir_artista = faixa.and_then(|(_, f)| f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())));
+        let mut ir_album = faixa.map(|(_, f)| Acao::AbrirAlbum(f.album_idx));
+        // a que saiu da coleção: o artista e o álbum que o banco guardou, com link se ainda existem na coleção
+        let saida = if faixa.is_none() {
+            self.listas.saidas.get(&it.caminho).cloned()
+        } else {
+            None
+        };
+        if let (Some((_, art, alb)), Some(c)) = (&saida, c.as_ref()) {
+            let (ka, kb) = (crate::listas::dobrar_busca(art), crate::listas::dobrar_busca(alb));
+            ir_artista = (!ka.is_empty()
+                && c.artistas(core_library::colecao::TipoArtista::Faixa)
+                    .iter()
+                    .any(|a| crate::listas::dobrar_busca(&a.nome) == ka))
+            .then(|| Acao::AbrirArtistaDoNome(art.clone()));
+            ir_album = (!kb.is_empty())
+                .then(|| {
+                    c.albuns.iter().position(|a| {
+                        crate::listas::dobrar_busca(&a.titulo) == kb
+                            && a.faixas.first().is_some_and(|&fi| {
+                                c.faixas[fi]
+                                    .artistas
+                                    .iter()
+                                    .any(|x| crate::listas::dobrar_busca(x) == ka)
+                            })
+                    })
+                })
+                .flatten()
+                .map(Acao::AbrirAlbum);
+        }
         let (titulo, artista, album, capa_h, dur, nota) = match faixa {
             Some((_, f)) => (
                 f.titulo_ou_arquivo().to_owned(),
@@ -2117,12 +2149,21 @@ impl Casca {
                 f.nota,
             ),
             None => (
-                std::path::Path::new(&it.caminho)
-                    .file_stem()
-                    .map(|x| x.to_string_lossy().to_string())
+                saida.as_ref().map(|(t, _, _)| t.clone()).unwrap_or_else(|| {
+                    std::path::Path::new(&it.caminho)
+                        .file_stem()
+                        .map(|x| x.to_string_lossy().to_string())
+                        .unwrap_or_else(|| it.caminho.clone())
+                }),
+                match &saida {
+                    Some((_, a, _)) if !a.is_empty() => trf!("{a0} · não encontrada na coleção", a0 = a),
+                    _ => tr!("Não encontrada na coleção").to_owned(),
+                },
+                saida
+                    .as_ref()
+                    .map(|(_, _, al)| al.clone())
+                    .filter(|al| !al.is_empty())
                     .unwrap_or_else(|| it.caminho.clone()),
-                tr!("Não encontrada na coleção").to_owned(),
-                it.caminho.clone(),
                 None,
                 0,
                 0,
@@ -3992,6 +4033,7 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "inicio_albuns",
     "inicio_faixas",
     "substitutas",
+    "artista_populares",
     "guia",
     "guia_dialogo",
     "boas_vindas0",

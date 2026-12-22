@@ -235,6 +235,27 @@ impl Banco {
         Ok(m)
     }
 
+    /// O que o banco guardou das entradas da playlist cujo arquivo saiu da coleção: caminho → (título,
+    /// artista principal, álbum). Só as que têm dados (as que saíram depois de entrar na playlist).
+    pub fn saidas_da_playlist(&self, playlist: i64) -> Res<HashMap<String, (String, String, String)>> {
+        let mut st = self.conn.prepare(
+            "SELECT DISTINCT s.caminho, s.titulo, s.artistas, s.album
+               FROM playlist_faixas f JOIN faixas_saidas s ON s.caminho = f.caminho
+              WHERE f.playlist = ?1
+                AND NOT EXISTS (SELECT 1 FROM faixas x WHERE x.caminho = f.caminho)",
+        )?;
+        let v = st
+            .query_map([playlist], |r| {
+                let artistas: String = r.get(2)?;
+                Ok((
+                    r.get::<_, String>(0)?,
+                    (r.get(1)?, principal(&artistas).to_owned(), r.get(3)?),
+                ))
+            })?
+            .collect::<Result<HashMap<_, _>, _>>()?;
+        Ok(v)
+    }
+
     /// Procura uma substituta para cada entrada da playlist cujo arquivo sumiu (`so`: só estes caminhos).
     /// Uma playlist inteligente não guarda faixas: volta vazio.
     pub fn procurar_substitutas(&self, playlist: i64, so: Option<&[String]>) -> Res<Vec<Falta>> {
@@ -690,6 +711,20 @@ mod testes {
             *par_de(&b.procurar_substitutas(l, None).unwrap(), "D:\\m\\n.flac"),
             Par::Nenhuma
         );
+    }
+
+    #[test]
+    fn saidas_da_playlist_dao_artista_e_album() {
+        let mut b = Banco::em_memoria().unwrap();
+        let p = b.adicionar_pasta("D:\\m").unwrap();
+        b.gravar_faixas(p, &[f("D:\\m\\a.flac", "A", "X; Z", "Y", 100_000, "flac", 16, 900)])
+            .unwrap();
+        let l = lista(&mut b, &["D:\\m\\a.flac", "D:\\velho\\b.flac"]);
+        assert!(b.saidas_da_playlist(l).unwrap().is_empty(), "nada saiu ainda");
+        b.apagar_faixas(&["D:\\m\\a.flac".into()]).unwrap();
+        let s = b.saidas_da_playlist(l).unwrap();
+        assert_eq!(s.len(), 1, "a sem dados guardados não entra");
+        assert_eq!(s["D:\\m\\a.flac"], ("A".into(), "X".into(), "Y".into()));
     }
 
     #[test]

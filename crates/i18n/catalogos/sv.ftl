@@ -1524,6 +1524,10 @@ t-9badc48d = Inget här
 # tr: Lägg en .lrc-fil bredvid filen, eller låt onlinetexter vara på.
 t-d63f84de = Lägg en .lrc-fil bredvid filen, eller låt onlinetexter vara på.
 
+# pt: Suas mais tocadas
+# tr: Dina mest spelade
+t-baccc7d2 = Dina mest spelade
+
 # pt: {n} selecionadas
 # tr: {n} valda
 t-281990ba = { $n } valda
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Gräns på { $a } · { $b } lediga i telefonen
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Städning på: på PC:n lämnar allt som kom via Allt och inte spelats på {n} månader den här enheten.
 t-318a6590 = Städning på: på PC:n lämnar allt som kom via Allt och inte spelats på { $n } månader den här enheten.
-
-# pt: Mais tocadas
-# tr: Mest spelade
-t-cd4950e0 = Mest spelade
 
 # pt: Marcados ({n})
 # tr: Markerade ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Vin
 # tr: Låten visas igen
 t-e24b8106 = Låten visas igen
 
+# pt: Baixar
+# tr: Hämta
+t-21840a9a = Hämta
+
+# pt: Baixar todas
+# tr: Hämta alla
+t-1d15b55d = Hämta alla
+
+# pt: Baixar {a0} que faltam?
+# tr: Hämta de {a0} som saknas?
+t-de55c11c = Hämta de { $a0 } som saknas?
+
+# pt: Baixar “{titulo}”?
+# tr: Hämta ”{titulo}”?
+t-d77983e9 = Hämta ”{ $titulo }”?
+
 # pt: Coletâneas
 # tr: Samlingsalbum
 t-f6b31750 = Samlingsalbum
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Den går till kön: först plugin-tilläggen, sedan Soulseek om inget plugin har den, med samma kvalitetsregler och samma målmapp.
+t-82d7c34b = Den går till kön: först plugin-tilläggen, sedan Soulseek om inget plugin har den, med samma kvalitetsregler och samma målmapp.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: De går till kön en i taget: först plugin-tilläggen, sedan Soulseek, med samma kvalitetsregler och samma målmapp. Det går att avbryta mitt i.
+t-504e3fcd = De går till kön en i taget: först plugin-tilläggen, sedan Soulseek, med samma kvalitetsregler och samma målmapp. Det går att avbryta mitt i.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Dold låt: den försvinner från radio och Upptäck, och kön hoppar över den
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } i ”{ $PARA_CELULAR }”: markera den här spellistan i en
 # pt: {a0} em {a1}
 # tr: {a0} i {a1}
 t-e3c3560e = { $a0 } i { $a1 }
-
-# pt: Baixar
-# tr: Hämta
-t-21840a9a = Hämta
 
 # pt: Dados das músicas
 # tr: Låtdata
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Det är ett program som körs på din dator med dina behörigheter:
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
 t-2e99a0b2 = Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Pausad: {a0} av {a1} begärda
+t-fb1777cc = Pausad: { $a0 } av { $a1 } begärda
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} begärda: kön söker och hämtar
+t-6fecb472 = { $a0 } begärda: kön söker och hämtar
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Ingen biografi ännu. Slå på tjänsterna i Inställningar › Tj�
 # tr: Ingen text
 t-692a0964 = Ingen text
 
-# pt: Suas mais tocadas
-# tr: Dina mest spelade
-t-baccc7d2 = Dina mest spelade
-
 # pt: Tocar em seguida
 # tr: Spela härnäst
 t-9e3f58ac = Spela härnäst
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } ersättare · ångra
 # tr: {a0} {a1} i samlingen. {a2} inte: spellistan skapades utan dem.
 t-4ec52d2c = { $a0 } { $a1 } i samlingen. { $a2 } inte: spellistan skapades utan dem.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · hittades inte i samlingen
+t-2160b6a6 = { $a0 } · hittades inte i samlingen
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} stjärnor (klicka på den sista igen för att ta bort)
 t-b443da18 = { $n } stjärnor (klicka på den sista igen för att ta bort)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = appens regel
 # pt: regra sua
 # tr: din regel
 t-8587a753 = din regel
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Hämta alla som saknas ({a0})
+t-4b8b7e89 = Hämta alla som saknas ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Hämta ”{titulo}”
+t-5c98c22c = Hämta ”{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Mest spelade
+t-cd4950e0 = Mest spelade
+
+# pt: NÃO BAIXADA
+# tr: INTE HÄMTAD
+t-f706e450 = INTE HÄMTAD
+
+# pt: PEDIDA
+# tr: BEGÄRD
+t-61be62d6 = BEGÄRD
+
+# pt: Pedindo {a0} de {a1}
+# tr: Begär {a0} av {a1}
+t-65d374bc = Begär { $a0 } av { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Från dina uppspelningar
+t-49838afb = Från dina uppspelningar
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Från ListenBrainz och dina uppspelningar
+t-8ead9a5f = Från ListenBrainz och dina uppspelningar
+
+# pt: Procurando as mais ouvidas…
+# tr: Letar efter de mest lyssnade…
+t-4c0ebb5f = Letar efter de mest lyssnade…
 
 # pt: Abrir no navegador
 # tr: Öppna i webbläsaren
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · bara för låtar utan text
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} hämtade hittills
 t-048e6917 = LRCLIB · { $a0 } hämtade hittills
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz och MusicBrainz · de mest lyssnade inspelningarna; bara artistens namn skickas, inget om dig
+t-9f5901a9 = ListenBrainz och MusicBrainz · de mest lyssnade inspelningarna; bara artistens namn skickas, inget om dig
+
+# pt: Mais tocadas dos artistas
+# tr: Mest spelade hos artister
+t-3068e165 = Mest spelade hos artister
 
 # pt: Mostrando o que está tocando
 # tr: Visar vad som spelas

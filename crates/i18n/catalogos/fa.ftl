@@ -1524,6 +1524,10 @@ t-9badc48d = اینجا چیزی نیست
 # tr: یک فایل .lrc کنار فایل بگذارید یا متن ترانه آنلاین را روشن نگه دارید.
 t-d63f84de = یک فایل .lrc کنار فایل بگذارید یا متن ترانه آنلاین را روشن نگه دارید.
 
+# pt: Suas mais tocadas
+# tr: پرپخش‌ترین‌های شما
+t-baccc7d2 = پرپخش‌ترین‌های شما
+
 # pt: {n} selecionadas
 # tr: {n} انتخاب شده
 t-281990ba = { $n } انتخاب شده
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = سقف { $a } · { $b } آزاد در گوشی
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: پاک‌سازی روشن است: روی کامپیوتر، آنچه از «همه» آمده و {n} ماه پخش نشده از اینجا خارج می‌شود.
 t-318a6590 = پاک‌سازی روشن است: روی کامپیوتر، آنچه از «همه» آمده و { $n } ماه پخش نشده از اینجا خارج می‌شود.
-
-# pt: Mais tocadas
-# tr: پرپخش‌ترین‌ها
-t-cd4950e0 = پرپخش‌ترین‌ها
 
 # pt: Marcados ({n})
 # tr: علامت‌خورده‌ها ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = شرابی
 # tr: آهنگ دوباره نمایش داده می‌شود
 t-e24b8106 = آهنگ دوباره نمایش داده می‌شود
 
+# pt: Baixar
+# tr: دانلود
+t-21840a9a = دانلود
+
+# pt: Baixar todas
+# tr: دانلود همه
+t-1d15b55d = دانلود همه
+
+# pt: Baixar {a0} que faltam?
+# tr: دانلود {a0} مورد ناقص؟
+t-de55c11c = دانلود { $a0 } مورد ناقص؟
+
+# pt: Baixar “{titulo}”?
+# tr: دانلود «{titulo}»؟
+t-d77983e9 = دانلود «{ $titulo }»؟
+
 # pt: Coletâneas
 # tr: مجموعه‌ها
 t-f6b31750 = مجموعه‌ها
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: به صف پردازش می‌رود: ابتدا افزونه‌ها، سپس Soulseek اگر هیچ افزونه‌ای آن را نداشت، با همان قوانین کیفیت و همان پوشهٔ مقصد.
+t-82d7c34b = به صف پردازش می‌رود: ابتدا افزونه‌ها، سپس Soulseek اگر هیچ افزونه‌ای آن را نداشت، با همان قوانین کیفیت و همان پوشهٔ مقصد.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: یکی‌یکی به صف پردازش می‌روند: ابتدا افزونه‌ها، سپس Soulseek، با همان قوانین کیفیت و همان پوشهٔ مقصد. وسط کار می‌توان لغوشان کرد.
+t-504e3fcd = یکی‌یکی به صف پردازش می‌روند: ابتدا افزونه‌ها، سپس Soulseek، با همان قوانین کیفیت و همان پوشهٔ مقصد. وسط کار می‌توان لغوشان کرد.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: آهنگ پنهان: از رادیوها و کشف حذف می‌شود و صف از آن رد می‌شود
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } در "{ $PARA_CELULAR }": این پلی‌لیست را د�
 # pt: {a0} em {a1}
 # tr: {a0} در {a1}
 t-e3c3560e = { $a0 } در { $a1 }
-
-# pt: Baixar
-# tr: دانلود
-t-21840a9a = دانلود
 
 # pt: Dados das músicas
 # tr: داده‌های آهنگ‌ها
@@ -7248,6 +7268,14 @@ t-cb8ca839 = این یک برنامه است و با دسترسی‌های شم�
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: این برنامه را شخص دیگری ساخته و با دسترسی‌های شما روی رایانه‌تان اجرا می‌شود: تنها اگر به سازنده اعتماد دارید نصبش کنید.
 t-2e99a0b2 = این برنامه را شخص دیگری ساخته و با دسترسی‌های شما روی رایانه‌تان اجرا می‌شود: تنها اگر به سازنده اعتماد دارید نصبش کنید.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: متوقف‌شده: {a0} از {a1} درخواست‌شده
+t-fb1777cc = متوقف‌شده: { $a0 } از { $a1 } درخواست‌شده
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} درخواست‌شده: صف جستجو و دانلود می‌کند
+t-6fecb472 = { $a0 } درخواست‌شده: صف جستجو و دانلود می‌کند
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: این پیوند مربوط به یک آلبوم یا لیست پخش است. اینجا پیوند یک آهنگ تنها را بچسبانید.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = هنوز زندگی‌نامه‌ای نیست. برای دانلو
 # tr: بدون متن ترانه
 t-692a0964 = بدون متن ترانه
 
-# pt: Suas mais tocadas
-# tr: پرپخش‌ترین‌های شما
-t-baccc7d2 = پرپخش‌ترین‌های شما
-
 # pt: Tocar em seguida
 # tr: پخش بعدی
 t-9e3f58ac = پخش بعدی
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } جایگزین · برگرداندن
 # tr: {a0} {a1} در مجموعه. {a2} نه: لیست پخش بدون آن‌ها ساخته شد.
 t-4ec52d2c = { $a0 } { $a1 } در مجموعه. { $a2 } نه: لیست پخش بدون آن‌ها ساخته شد.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · در مجموعه پیدا نشد
+t-2160b6a6 = { $a0 } · در مجموعه پیدا نشد
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} ستاره (برای برداشتن دوباره روی آخری کلیک کنید)
 t-b443da18 = { $n } ستاره (برای برداشتن دوباره روی آخری کلیک کنید)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = قانون برنامه
 # pt: regra sua
 # tr: قانون شما
 t-8587a753 = قانون شما
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: دانلود همه موارد ناقص ({a0})
+t-4b8b7e89 = دانلود همه موارد ناقص ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: دانلود «{titulo}»
+t-5c98c22c = دانلود «{ $titulo }»
+
+# pt: Mais tocadas
+# tr: پرپخش‌ترین‌ها
+t-cd4950e0 = پرپخش‌ترین‌ها
+
+# pt: NÃO BAIXADA
+# tr: دانلود نشده
+t-f706e450 = دانلود نشده
+
+# pt: PEDIDA
+# tr: درخواست‌شده
+t-61be62d6 = درخواست‌شده
+
+# pt: Pedindo {a0} de {a1}
+# tr: درخواست {a0} از {a1}
+t-65d374bc = درخواست { $a0 } از { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: از پخش‌های شما
+t-49838afb = از پخش‌های شما
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: از ListenBrainz و پخش‌های شما
+t-8ead9a5f = از ListenBrainz و پخش‌های شما
+
+# pt: Procurando as mais ouvidas…
+# tr: در حال یافتن پرشنونده‌ترین‌ها…
+t-4c0ebb5f = در حال یافتن پرشنونده‌ترین‌ها…
 
 # pt: Abrir no navegador
 # tr: باز کردن در مرورگر
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · فقط برای آهنگ‌های بدون متن ترا�
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · تا اینجا {a0} دانلود شده
 t-048e6917 = LRCLIB · تا اینجا { $a0 } دانلود شده
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz و MusicBrainz · پرشنونده‌ترین آهنگ‌ها؛ فقط نام هنرمند فرستاده می‌شود، چیزی دربارهٔ شما نه
+t-9f5901a9 = ListenBrainz و MusicBrainz · پرشنونده‌ترین آهنگ‌ها؛ فقط نام هنرمند فرستاده می‌شود، چیزی دربارهٔ شما نه
+
+# pt: Mais tocadas dos artistas
+# tr: پرپخش‌ترین‌های هنرمندان
+t-3068e165 = پرپخش‌ترین‌های هنرمندان
 
 # pt: Mostrando o que está tocando
 # tr: در حال نمایش آنچه پخش می‌شود

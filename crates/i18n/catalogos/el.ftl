@@ -1524,6 +1524,10 @@ t-9badc48d = Τίποτα εδώ
 # tr: Βάλτε ένα .lrc δίπλα στο αρχείο ή αφήστε ενεργούς τους διαδικτυακούς στίχους.
 t-d63f84de = Βάλτε ένα .lrc δίπλα στο αρχείο ή αφήστε ενεργούς τους διαδικτυακούς στίχους.
 
+# pt: Suas mais tocadas
+# tr: Τα πιο παιγμένα σας
+t-baccc7d2 = Τα πιο παιγμένα σας
+
 # pt: {n} selecionadas
 # tr: {n} επιλεγμένα
 t-281990ba = { $n } επιλεγμένα
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Όριο { $a } · { $b } ελεύθερα στο κινητό
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Καθαρισμός ενεργός: στο PC, ό,τι ήρθε μέσω Όλα και δεν έχει παιχτεί για {n} μήνες φεύγει από εδώ.
 t-318a6590 = Καθαρισμός ενεργός: στο PC, ό,τι ήρθε μέσω Όλα και δεν έχει παιχτεί για { $n } μήνες φεύγει από εδώ.
-
-# pt: Mais tocadas
-# tr: Τα πιο ακουσμένα
-t-cd4950e0 = Τα πιο ακουσμένα
 
 # pt: Marcados ({n})
 # tr: Επιλεγμένα ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Κρασί
 # tr: Το κομμάτι εμφανίζεται ξανά
 t-e24b8106 = Το κομμάτι εμφανίζεται ξανά
 
+# pt: Baixar
+# tr: Λήψη
+t-21840a9a = Λήψη
+
+# pt: Baixar todas
+# tr: Λήψη όλων
+t-1d15b55d = Λήψη όλων
+
+# pt: Baixar {a0} que faltam?
+# tr: Λήψη {a0} που λείπουν;
+t-de55c11c = Λήψη { $a0 } που λείπουν;
+
+# pt: Baixar “{titulo}”?
+# tr: Λήψη του «{titulo}»;
+t-d77983e9 = Λήψη του «{ $titulo }»;
+
 # pt: Coletâneas
 # tr: Συλλογές
 t-f6b31750 = Συλλογές
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Μπαίνει στη γραμμή επεξεργασίας: πρώτα τα plugin, μετά το Soulseek αν κανένα plugin δεν το έχει, με τους ίδιους κανόνες ποιότητας και τον ίδιο φάκελο προορισμού.
+t-82d7c34b = Μπαίνει στη γραμμή επεξεργασίας: πρώτα τα plugin, μετά το Soulseek αν κανένα plugin δεν το έχει, με τους ίδιους κανόνες ποιότητας και τον ίδιο φάκελο προορισμού.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Μπαίνουν στη γραμμή επεξεργασίας ένα-ένα: πρώτα τα plugin, μετά το Soulseek, με τους ίδιους κανόνες ποιότητας και τον ίδιο φάκελο προορισμού. Μπορείτε να ακυρώσετε στη μέση.
+t-504e3fcd = Μπαίνουν στη γραμμή επεξεργασίας ένα-ένα: πρώτα τα plugin, μετά το Soulseek, με τους ίδιους κανόνες ποιότητας και τον ίδιο φάκελο προορισμού. Μπορείτε να ακυρώσετε στη μέση.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Κρυμμένο κομμάτι: φεύγει από τα ραδιόφωνα και το Ανακάλυψη και η ουρά το προσπερνά
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } στο “{ $PARA_CELULAR }”: επιλέξτε αυτή �
 # pt: {a0} em {a1}
 # tr: {a0} στο {a1}
 t-e3c3560e = { $a0 } στο { $a1 }
-
-# pt: Baixar
-# tr: Λήψη
-t-21840a9a = Λήψη
 
 # pt: Dados das músicas
 # tr: Στοιχεία τραγουδιών
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Είναι πρόγραμμα και τρέχει στον υπολ
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Είναι πρόγραμμα που έφτιαξε κάποιος άλλος και τρέχει στον υπολογιστή σου με τα δικά σου δικαιώματα: εγκατάστησέ το μόνο αν εμπιστεύεσαι όποιον το έφτιαξε.
 t-2e99a0b2 = Είναι πρόγραμμα που έφτιαξε κάποιος άλλος και τρέχει στον υπολογιστή σου με τα δικά σου δικαιώματα: εγκατάστησέ το μόνο αν εμπιστεύεσαι όποιον το έφτιαξε.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Σε παύση: {a0} από {a1} ζητήθηκαν
+t-fb1777cc = Σε παύση: { $a0 } από { $a1 } ζητήθηκαν
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} ζητήθηκαν: η γραμμή αναζητά και κατεβάζει
+t-6fecb472 = { $a0 } ζητήθηκαν: η γραμμή αναζητά και κατεβάζει
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Αυτός ο σύνδεσμος είναι άλμπουμ ή λίστα αναπαραγωγής. Εδώ επικολλήστε τον σύνδεσμο ενός μόνο κομματιού.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Δεν υπάρχει ακόμα βιογραφικό. Ενεργο
 # tr: Χωρίς στίχους
 t-692a0964 = Χωρίς στίχους
 
-# pt: Suas mais tocadas
-# tr: Τα πιο παιγμένα σας
-t-baccc7d2 = Τα πιο παιγμένα σας
-
 # pt: Tocar em seguida
 # tr: Αναπαραγωγή στη συνέχεια
 t-9e3f58ac = Αναπαραγωγή στη συνέχεια
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } αντικαταστάσεις · αναίρεση
 # tr: {a0} {a1} στη συλλογή. {a2} όχι: η λίστα δημιουργήθηκε χωρίς αυτά.
 t-4ec52d2c = { $a0 } { $a1 } στη συλλογή. { $a2 } όχι: η λίστα δημιουργήθηκε χωρίς αυτά.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · δεν βρέθηκε στη συλλογή
+t-2160b6a6 = { $a0 } · δεν βρέθηκε στη συλλογή
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} αστέρια (κάντε κλικ ξανά στο τελευταίο για αφαίρεση)
 t-b443da18 = { $n } αστέρια (κάντε κλικ ξανά στο τελευταίο για αφαίρεση)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = κανόνας της εφαρμογής
 # pt: regra sua
 # tr: δικός σου κανόνας
 t-8587a753 = δικός σου κανόνας
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Λήψη όλων των λειπόντων ({a0})
+t-4b8b7e89 = Λήψη όλων των λειπόντων ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Λήψη του «{titulo}»
+t-5c98c22c = Λήψη του «{ $titulo }»
+
+# pt: Mais tocadas
+# tr: Τα πιο ακουσμένα
+t-cd4950e0 = Τα πιο ακουσμένα
+
+# pt: NÃO BAIXADA
+# tr: ΔΕΝ ΚΑΤΕΒΗΚΕ
+t-f706e450 = ΔΕΝ ΚΑΤΕΒΗΚΕ
+
+# pt: PEDIDA
+# tr: ΖΗΤΗΘΗΚΕ
+t-61be62d6 = ΖΗΤΗΘΗΚΕ
+
+# pt: Pedindo {a0} de {a1}
+# tr: Αίτηση {a0} από {a1}
+t-65d374bc = Αίτηση { $a0 } από { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Από τις αναπαραγωγές σας
+t-49838afb = Από τις αναπαραγωγές σας
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Από το ListenBrainz και τις αναπαραγωγές σας
+t-8ead9a5f = Από το ListenBrainz και τις αναπαραγωγές σας
+
+# pt: Procurando as mais ouvidas…
+# tr: Αναζήτηση των πιο ακουσμένων…
+t-4c0ebb5f = Αναζήτηση των πιο ακουσμένων…
 
 # pt: Abrir no navegador
 # tr: Άνοιγμα στο πρόγραμμα περιήγησης
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · μόνο για κομμάτια χωρίς στίχου�
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} έχουν κατέβει μέχρι τώρα
 t-048e6917 = LRCLIB · { $a0 } έχουν κατέβει μέχρι τώρα
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz και MusicBrainz · οι πιο ακουσμένες ηχογραφήσεις· στέλνεται μόνο το όνομα του καλλιτέχνη, τίποτα για εσάς
+t-9f5901a9 = ListenBrainz και MusicBrainz · οι πιο ακουσμένες ηχογραφήσεις· στέλνεται μόνο το όνομα του καλλιτέχνη, τίποτα για εσάς
+
+# pt: Mais tocadas dos artistas
+# tr: Οι πιο ακουσμένες των καλλιτεχνών
+t-3068e165 = Οι πιο ακουσμένες των καλλιτεχνών
 
 # pt: Mostrando o que está tocando
 # tr: Εμφάνιση του τι παίζει

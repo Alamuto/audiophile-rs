@@ -1524,6 +1524,10 @@ t-9badc48d = Rien ici
 # tr: Placez un .lrc à côté du fichier, ou laissez les paroles en ligne activées.
 t-d63f84de = Placez un .lrc à côté du fichier, ou laissez les paroles en ligne activées.
 
+# pt: Suas mais tocadas
+# tr: Vos titres les plus écoutés
+t-baccc7d2 = Vos titres les plus écoutés
+
 # pt: {n} selecionadas
 # tr: {n} sélectionnés
 t-281990ba = { $n } sélectionnés
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Limite de { $a } · { $b } libres sur le téléphone
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Nettoyage activé : sur le PC, ce qui est venu via Tout et n'a pas été joué depuis {n} mois sort d'ici.
 t-318a6590 = Nettoyage activé : sur le PC, ce qui est venu via Tout et n'a pas été joué depuis { $n } mois sort d'ici.
-
-# pt: Mais tocadas
-# tr: Les plus écoutés
-t-cd4950e0 = Les plus écoutés
 
 # pt: Marcados ({n})
 # tr: Cochés ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Vin
 # tr: Le titre réapparaît
 t-e24b8106 = Le titre réapparaît
 
+# pt: Baixar
+# tr: Télécharger
+t-21840a9a = Télécharger
+
+# pt: Baixar todas
+# tr: Tout télécharger
+t-1d15b55d = Tout télécharger
+
+# pt: Baixar {a0} que faltam?
+# tr: Télécharger les {a0} manquants ?
+t-de55c11c = Télécharger les { $a0 } manquants ?
+
+# pt: Baixar “{titulo}”?
+# tr: Télécharger « {titulo} » ?
+t-d77983e9 = Télécharger « { $titulo } » ?
+
 # pt: Coletâneas
 # tr: Compilations
 t-f6b31750 = Compilations
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Il part dans la file : d’abord les plugins, puis Soulseek si aucun plugin ne l’a, avec les mêmes règles de qualité et le même dossier de destination.
+t-82d7c34b = Il part dans la file : d’abord les plugins, puis Soulseek si aucun plugin ne l’a, avec les mêmes règles de qualité et le même dossier de destination.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Ils partent dans la file un par un : d’abord les plugins, puis Soulseek, avec les mêmes règles de qualité et le même dossier de destination. Vous pouvez annuler en cours de route.
+t-504e3fcd = Ils partent dans la file un par un : d’abord les plugins, puis Soulseek, avec les mêmes règles de qualité et le même dossier de destination. Vous pouvez annuler en cours de route.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Titre masqué : il disparaît des radios et de Découvrir, et la file le saute
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } dans « { $PARA_CELULAR } » : cochez cette playlist dans l
 # pt: {a0} em {a1}
 # tr: {a0} dans {a1}
 t-e3c3560e = { $a0 } dans { $a1 }
-
-# pt: Baixar
-# tr: Télécharger
-t-21840a9a = Télécharger
 
 # pt: Dados das músicas
 # tr: Données des titres
@@ -7248,6 +7268,14 @@ t-cb8ca839 = C'est un programme qui s'exécute sur votre ordinateur avec vos aut
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: C'est un programme fait par quelqu'un d'autre, qui s'exécute sur votre ordinateur avec vos droits : installez-le seulement si vous faites confiance à son auteur.
 t-2e99a0b2 = C'est un programme fait par quelqu'un d'autre, qui s'exécute sur votre ordinateur avec vos droits : installez-le seulement si vous faites confiance à son auteur.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: En pause : {a0} demandés sur {a1}
+t-fb1777cc = En pause : { $a0 } demandés sur { $a1 }
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} demandés : la file recherche et télécharge
+t-6fecb472 = { $a0 } demandés : la file recherche et télécharge
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Ce lien est celui d'un album ou d'une playlist. Collez ici le lien d'un seul titre.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Pas encore de biographie. Activez les services dans Paramètres ›
 # tr: Sans paroles
 t-692a0964 = Sans paroles
 
-# pt: Suas mais tocadas
-# tr: Vos titres les plus écoutés
-t-baccc7d2 = Vos titres les plus écoutés
-
 # pt: Tocar em seguida
 # tr: Lire ensuite
 t-9e3f58ac = Lire ensuite
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } remplaçantes · annuler
 # tr: {a0} {a1} dans la collection. {a2} non : la playlist a été créée sans eux.
 t-4ec52d2c = { $a0 } { $a1 } dans la collection. { $a2 } non : la playlist a été créée sans eux.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · introuvable dans la collection
+t-2160b6a6 = { $a0 } · introuvable dans la collection
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} étoiles (cliquez à nouveau sur la dernière pour les retirer)
 t-b443da18 = { $n } étoiles (cliquez à nouveau sur la dernière pour les retirer)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = règle de l'application
 # pt: regra sua
 # tr: votre règle
 t-8587a753 = votre règle
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Télécharger tous les manquants ({a0})
+t-4b8b7e89 = Télécharger tous les manquants ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Télécharger « {titulo} »
+t-5c98c22c = Télécharger « { $titulo } »
+
+# pt: Mais tocadas
+# tr: Les plus écoutés
+t-cd4950e0 = Les plus écoutés
+
+# pt: NÃO BAIXADA
+# tr: NON TÉLÉCHARGÉ
+t-f706e450 = NON TÉLÉCHARGÉ
+
+# pt: PEDIDA
+# tr: DEMANDÉ
+t-61be62d6 = DEMANDÉ
+
+# pt: Pedindo {a0} de {a1}
+# tr: Demande de {a0} sur {a1}
+t-65d374bc = Demande de { $a0 } sur { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: D’après vos lectures
+t-49838afb = D’après vos lectures
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: D’après ListenBrainz et vos lectures
+t-8ead9a5f = D’après ListenBrainz et vos lectures
+
+# pt: Procurando as mais ouvidas…
+# tr: Recherche des plus écoutés…
+t-4c0ebb5f = Recherche des plus écoutés…
 
 # pt: Abrir no navegador
 # tr: Ouvrir dans le navigateur
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · uniquement pour les titres sans paroles
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} téléchargées jusqu'à présent
 t-048e6917 = LRCLIB · { $a0 } téléchargées jusqu'à présent
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz et MusicBrainz · les enregistrements les plus écoutés ; seul le nom de l’artiste est envoyé, rien sur vous
+t-9f5901a9 = ListenBrainz et MusicBrainz · les enregistrements les plus écoutés ; seul le nom de l’artiste est envoyé, rien sur vous
+
+# pt: Mais tocadas dos artistas
+# tr: Plus écoutés des artistes
+t-3068e165 = Plus écoutés des artistes
 
 # pt: Mostrando o que está tocando
 # tr: Affichage de ce qui est en lecture

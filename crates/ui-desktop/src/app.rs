@@ -731,6 +731,8 @@ pub struct Casca {
     pub facetas: core_library::facetas::Facetas,
     /// A procura de letras em massa em curso (e o resumo da última).
     pub letras_massa: Option<std::sync::Arc<engine::letras::Progresso>>,
+    /// "Mais tocadas" das páginas de artista (popularidade guardada, pedidos à esteira)
+    pub populares: crate::populares_ui::Populares,
     pub letras_resumo: Option<String>,
     pub rolagens_inicio: HashMap<String, ScrollHandle>,
     pub rolagem_inicio_v: ScrollHandle,
@@ -1208,6 +1210,7 @@ impl Casca {
             inicio_filtro: "tudo",
             facetas: Default::default(),
             letras_massa: None,
+            populares: Default::default(),
             letras_resumo: None,
             rolagens_inicio: HashMap::new(),
             rolagem_inicio_v: ScrollHandle::new(),

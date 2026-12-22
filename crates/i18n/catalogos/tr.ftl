@@ -1524,6 +1524,10 @@ t-9badc48d = Burada bir şey yok
 # tr: Dosyanın yanına bir .lrc koyun veya çevrimiçi sözleri açık tutun.
 t-d63f84de = Dosyanın yanına bir .lrc koyun veya çevrimiçi sözleri açık tutun.
 
+# pt: Suas mais tocadas
+# tr: En çok çaldıklarınız
+t-baccc7d2 = En çok çaldıklarınız
+
 # pt: {n} selecionadas
 # tr: {n} seçildi
 t-281990ba = { $n } seçildi
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Sınır { $a } · telefonda { $b } boş
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Temizleme açık: PC'de Tümü ile gelen ve {n} aydır çalınmayan şeyler buradan çıkar.
 t-318a6590 = Temizleme açık: PC'de Tümü ile gelen ve { $n } aydır çalınmayan şeyler buradan çıkar.
-
-# pt: Mais tocadas
-# tr: En çok dinlenen
-t-cd4950e0 = En çok dinlenen
 
 # pt: Marcados ({n})
 # tr: İşaretlenenler ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Şarap
 # tr: Parça yeniden görünüyor
 t-e24b8106 = Parça yeniden görünüyor
 
+# pt: Baixar
+# tr: İndir
+t-21840a9a = İndir
+
+# pt: Baixar todas
+# tr: Tümünü indir
+t-1d15b55d = Tümünü indir
+
+# pt: Baixar {a0} que faltam?
+# tr: Eksik {a0} tane indirilsin mi?
+t-de55c11c = Eksik { $a0 } tane indirilsin mi?
+
+# pt: Baixar “{titulo}”?
+# tr: “{titulo}” indirilsin mi?
+t-d77983e9 = “{ $titulo }” indirilsin mi?
+
 # pt: Coletâneas
 # tr: Derlemeler
 t-f6b31750 = Derlemeler
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Kuyruğa gider: önce eklentiler, hiçbir eklentide yoksa Soulseek; aynı kalite kuralları ve aynı hedef klasörle.
+t-82d7c34b = Kuyruğa gider: önce eklentiler, hiçbir eklentide yoksa Soulseek; aynı kalite kuralları ve aynı hedef klasörle.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Birer birer kuyruğa girerler: önce eklentiler, sonra Soulseek; aynı kalite kuralları ve aynı hedef klasörle. Ortada iptal edilebilir.
+t-504e3fcd = Birer birer kuyruğa girerler: önce eklentiler, sonra Soulseek; aynı kalite kuralları ve aynı hedef klasörle. Ortada iptal edilebilir.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Gizli parça: radyolardan ve Keşfet'ten kalkar, sıra onu atlar
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 }, ”{ $PARA_CELULAR }” içinde: bu çalma listesini cihaz
 # pt: {a0} em {a1}
 # tr: {a1} içinde {a0}
 t-e3c3560e = { $a1 } içinde { $a0 }
-
-# pt: Baixar
-# tr: İndir
-t-21840a9a = İndir
 
 # pt: Dados das músicas
 # tr: Şarkı bilgileri
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Bu bir programdır ve bilgisayarınızda sizin izinlerinizle çalı
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Başka birinin yaptığı bir programdır ve bilgisayarında senin izinlerinle çalışır: yalnızca yapana güveniyorsan kur.
 t-2e99a0b2 = Başka birinin yaptığı bir programdır ve bilgisayarında senin izinlerinle çalışır: yalnızca yapana güveniyorsan kur.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Durduruldu: {a1} istekten {a0} tanesi
+t-fb1777cc = Durduruldu: { $a1 } istekten { $a0 } tanesi
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} istek: kuyruk arar ve indirir
+t-6fecb472 = { $a0 } istek: kuyruk arar ve indirir
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Bu bağlantı bir albüme ya da çalma listesine ait. Buraya yalnızca tek bir şarkının bağlantısını yapıştırın.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Henüz biyografi yok. İndirmek için Ayarlar › Hizmetler'de hizm
 # tr: Söz yok
 t-692a0964 = Söz yok
 
-# pt: Suas mais tocadas
-# tr: En çok çaldıklarınız
-t-baccc7d2 = En çok çaldıklarınız
-
 # pt: Tocar em seguida
 # tr: Sıradaki olarak çal
 t-9e3f58ac = Sıradaki olarak çal
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } yedek · geri al
 # tr: {a0} {a1} koleksiyonda. {a2} yok: çalma listesi onlar olmadan oluşturuldu.
 t-4ec52d2c = { $a0 } { $a1 } koleksiyonda. { $a2 } yok: çalma listesi onlar olmadan oluşturuldu.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · koleksiyonda bulunamadı
+t-2160b6a6 = { $a0 } · koleksiyonda bulunamadı
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} yıldız (kaldırmak için sonuncuya yeniden tıklayın)
 t-b443da18 = { $n } yıldız (kaldırmak için sonuncuya yeniden tıklayın)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = uygulama kuralı
 # pt: regra sua
 # tr: senin kuralın
 t-8587a753 = senin kuralın
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Eksik olanların tümünü indir ({a0})
+t-4b8b7e89 = Eksik olanların tümünü indir ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: “{titulo}” indir
+t-5c98c22c = “{ $titulo }” indir
+
+# pt: Mais tocadas
+# tr: En çok dinlenen
+t-cd4950e0 = En çok dinlenen
+
+# pt: NÃO BAIXADA
+# tr: İNDİRİLMEDİ
+t-f706e450 = İNDİRİLMEDİ
+
+# pt: PEDIDA
+# tr: İSTENDİ
+t-61be62d6 = İSTENDİ
+
+# pt: Pedindo {a0} de {a1}
+# tr: {a1} tanesinden {a0} tanesi isteniyor
+t-65d374bc = { $a1 } tanesinden { $a0 } tanesi isteniyor
+
+# pt: Pelas suas reproduções
+# tr: Dinlemelerine göre
+t-49838afb = Dinlemelerine göre
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: ListenBrainz ve dinlemelerine göre
+t-8ead9a5f = ListenBrainz ve dinlemelerine göre
+
+# pt: Procurando as mais ouvidas…
+# tr: En çok dinlenenler aranıyor…
+t-4c0ebb5f = En çok dinlenenler aranıyor…
 
 # pt: Abrir no navegador
 # tr: Tarayıcıda aç
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · yalnızca sözü olmayan parçalar için
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · şimdiye kadar {a0} indirildi
 t-048e6917 = LRCLIB · şimdiye kadar { $a0 } indirildi
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz ve MusicBrainz · en çok dinlenen kayıtlar; yalnızca sanatçının adı gönderilir, sizinle ilgili hiçbir şey
+t-9f5901a9 = ListenBrainz ve MusicBrainz · en çok dinlenen kayıtlar; yalnızca sanatçının adı gönderilir, sizinle ilgili hiçbir şey
+
+# pt: Mais tocadas dos artistas
+# tr: Sanatçıların en çok dinlenenleri
+t-3068e165 = Sanatçıların en çok dinlenenleri
 
 # pt: Mostrando o que está tocando
 # tr: Çalan gösteriliyor

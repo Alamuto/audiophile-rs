@@ -19,6 +19,7 @@ pub mod esteira;
 pub mod guia;
 pub mod imagens;
 pub mod migracao;
+pub mod populares;
 pub mod religar;
 pub mod remoto;
 pub mod servicos;
@@ -49,6 +50,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0013_streaming.sql"),
     include_str!("../migracoes/0014_imagens.sql"),
     include_str!("../migracoes/0015_trocas.sql"),
+    include_str!("../migracoes/0016_populares.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

@@ -1524,6 +1524,10 @@ t-9badc48d = אין כאן כלום
 # tr: שימו קובץ lrc. ליד הקובץ, או השאירו את המילים המקוונות פעילות.
 t-d63f84de = שימו קובץ lrc. ליד הקובץ, או השאירו את המילים המקוונות פעילות.
 
+# pt: Suas mais tocadas
+# tr: המושמעים ביותר שלך
+t-baccc7d2 = המושמעים ביותר שלך
+
 # pt: {n} selecionadas
 # tr: {n} נבחרו
 t-281990ba = { $n } נבחרו
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = מגבלה { $a } · { $b } פנויים בטלפון
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: ניקוי פעיל: במחשב, מה שהגיע דרך «הכול» ולא הושמע כ־{n} חודשים יוצא מכאן.
 t-318a6590 = ניקוי פעיל: במחשב, מה שהגיע דרך «הכול» ולא הושמע כ־{ $n } חודשים יוצא מכאן.
-
-# pt: Mais tocadas
-# tr: המושמעים ביותר
-t-cd4950e0 = המושמעים ביותר
 
 # pt: Marcados ({n})
 # tr: מסומנים ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = יין
 # tr: הרצועה מופיעה שוב
 t-e24b8106 = הרצועה מופיעה שוב
 
+# pt: Baixar
+# tr: הורדה
+t-21840a9a = הורדה
+
+# pt: Baixar todas
+# tr: הורד הכול
+t-1d15b55d = הורד הכול
+
+# pt: Baixar {a0} que faltam?
+# tr: להוריד את {a0} החסרים?
+t-de55c11c = להוריד את { $a0 } החסרים?
+
+# pt: Baixar “{titulo}”?
+# tr: להוריד את “{titulo}”?
+t-d77983e9 = להוריד את “{ $titulo }”?
+
 # pt: Coletâneas
 # tr: אוספים
 t-f6b31750 = אוספים
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: היא נכנסת לתור: קודם התוספים, אחר כך Soulseek אם אף תוסף אינו מכיל אותה, עם אותם כללי איכות ואותה תיקיית יעד.
+t-82d7c34b = היא נכנסת לתור: קודם התוספים, אחר כך Soulseek אם אף תוסף אינו מכיל אותה, עם אותם כללי איכות ואותה תיקיית יעד.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: הן נכנסות לתור אחת אחרי השנייה: קודם התוספים, אחר כך Soulseek, עם אותם כללי איכות ואותה תיקיית יעד. אפשר לבטל באמצע.
+t-504e3fcd = הן נכנסות לתור אחת אחרי השנייה: קודם התוספים, אחר כך Soulseek, עם אותם כללי איכות ואותה תיקיית יעד. אפשר לבטל באמצע.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: רצועה מוסתרת: נעלמת מהרדיו ומ"גילוי", והתור מדלג עליה
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } ב-"{ $PARA_CELULAR }": סמן את הפלייליסט הז
 # pt: {a0} em {a1}
 # tr: {a0} ב-{a1}
 t-e3c3560e = { $a0 } ב-{ $a1 }
-
-# pt: Baixar
-# tr: הורדה
-t-21840a9a = הורדה
 
 # pt: Dados das músicas
 # tr: נתוני שירים
@@ -7248,6 +7268,14 @@ t-cb8ca839 = זו תוכנית שרצה במחשב שלך עם ההרשאות ש
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: זו תוכנה שיצר מישהו אחר והיא פועלת במחשב שלך עם ההרשאות שלך: כדאי להתקין רק אם יש לך אמון ביוצר.
 t-2e99a0b2 = זו תוכנה שיצר מישהו אחר והיא פועלת במחשב שלך עם ההרשאות שלך: כדאי להתקין רק אם יש לך אמון ביוצר.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: עצור: {a0} מתוך {a1} שהתבקשו
+t-fb1777cc = עצור: { $a0 } מתוך { $a1 } שהתבקשו
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} התבקשו: התור מחפש ומוריד
+t-6fecb472 = { $a0 } התבקשו: התור מחפש ומוריד
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: הקישור הזה הוא של אלבום או פלייליסט. הדבק כאן את הקישור של שיר בודד.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = אין ביוגרפיה עדיין. הפעילו את השירות�
 # tr: אין מילים
 t-692a0964 = אין מילים
 
-# pt: Suas mais tocadas
-# tr: המושמעים ביותר שלך
-t-baccc7d2 = המושמעים ביותר שלך
-
 # pt: Tocar em seguida
 # tr: השמעה הבא
 t-9e3f58ac = השמעה הבא
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } תחליפים · בטל
 # tr: {a0} {a1} באוסף. {a2} לא: הפלייליסט נוצר בלעדיהן.
 t-4ec52d2c = { $a0 } { $a1 } באוסף. { $a2 } לא: הפלייליסט נוצר בלעדיהן.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · לא נמצאה באוסף
+t-2160b6a6 = { $a0 } · לא נמצאה באוסף
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} כוכבים (לחצו שוב על האחרון כדי להסיר)
 t-b443da18 = { $n } כוכבים (לחצו שוב על האחרון כדי להסיר)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = כלל של האפליקציה
 # pt: regra sua
 # tr: כלל שלך
 t-8587a753 = כלל שלך
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: הורד את כל החסרים ({a0})
+t-4b8b7e89 = הורד את כל החסרים ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: הורד את “{titulo}”
+t-5c98c22c = הורד את “{ $titulo }”
+
+# pt: Mais tocadas
+# tr: המושמעים ביותר
+t-cd4950e0 = המושמעים ביותר
+
+# pt: NÃO BAIXADA
+# tr: לא הורדה
+t-f706e450 = לא הורדה
+
+# pt: PEDIDA
+# tr: התבקשה
+t-61be62d6 = התבקשה
+
+# pt: Pedindo {a0} de {a1}
+# tr: מבקש {a0} מתוך {a1}
+t-65d374bc = מבקש { $a0 } מתוך { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: מההשמעות שלך
+t-49838afb = מההשמעות שלך
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: מ-ListenBrainz ומההשמעות שלך
+t-8ead9a5f = מ-ListenBrainz ומההשמעות שלך
+
+# pt: Procurando as mais ouvidas…
+# tr: מחפש את הנשמעים ביותר…
+t-4c0ebb5f = מחפש את הנשמעים ביותר…
 
 # pt: Abrir no navegador
 # tr: פתיחה בדפדפן
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · רק לרצועות בלי מילים
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} הורדו עד כה
 t-048e6917 = LRCLIB · { $a0 } הורדו עד כה
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz ו-MusicBrainz · ההקלטות הנשמעות ביותר; נשלח רק שם האמן, שום דבר עליך
+t-9f5901a9 = ListenBrainz ו-MusicBrainz · ההקלטות הנשמעות ביותר; נשלח רק שם האמן, שום דבר עליך
+
+# pt: Mais tocadas dos artistas
+# tr: הנשמעים ביותר של האמנים
+t-3068e165 = הנשמעים ביותר של האמנים
 
 # pt: Mostrando o que está tocando
 # tr: מציג מה שמתנגן

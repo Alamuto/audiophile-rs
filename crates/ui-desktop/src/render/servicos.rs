@@ -414,6 +414,17 @@ impl Casca {
             v,
             cx,
         );
+        let o_pop = self.linha_opcao(
+            "op_pop",
+            "flame",
+            tr!("Mais tocadas dos artistas"),
+            tr!("ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você")
+                .into(),
+            Opcao::MaisTocadas,
+            true,
+            v,
+            cx,
+        );
         let o_mb = self.linha_opcao(
             "op_mb",
             "database",
@@ -527,7 +538,7 @@ impl Casca {
 
         (
             vec![lfm, lb, dc],
-            vec![o_letras, o_art, o_mb, o_capas],
+            vec![o_letras, o_art, o_pop, o_mb, o_capas],
             vec![o_midia, o_capa, o_icone, o_min, o_fechar, o_inv, o_at],
         )
     }

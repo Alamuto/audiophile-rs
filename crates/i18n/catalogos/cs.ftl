@@ -1524,6 +1524,10 @@ t-9badc48d = Tady nic není
 # tr: Přidejte soubor .lrc vedle souboru skladby, nebo nechte zapnuté online texty.
 t-d63f84de = Přidejte soubor .lrc vedle souboru skladby, nebo nechte zapnuté online texty.
 
+# pt: Suas mais tocadas
+# tr: Vaše nejpřehrávanější
+t-baccc7d2 = Vaše nejpřehrávanější
+
 # pt: {n} selecionadas
 # tr: Vybráno: {n}
 t-281990ba = Vybráno: { $n }
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Limit { $a } · volné { $b } v telefonu
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Čištění zapnuto: na PC odejde odsud to, co přišlo přes Vše a nehrálo se {n} měsíců.
 t-318a6590 = Čištění zapnuto: na PC odejde odsud to, co přišlo přes Vše a nehrálo se { $n } měsíců.
-
-# pt: Mais tocadas
-# tr: Nejpřehrávanější
-t-cd4950e0 = Nejpřehrávanější
 
 # pt: Marcados ({n})
 # tr: Zaškrtnuto ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Víno
 # tr: Skladba se znovu zobrazuje
 t-e24b8106 = Skladba se znovu zobrazuje
 
+# pt: Baixar
+# tr: Stáhnout
+t-21840a9a = Stáhnout
+
+# pt: Baixar todas
+# tr: Stáhnout vše
+t-1d15b55d = Stáhnout vše
+
+# pt: Baixar {a0} que faltam?
+# tr: Stáhnout chybějících {a0}?
+t-de55c11c = Stáhnout chybějících { $a0 }?
+
+# pt: Baixar “{titulo}”?
+# tr: Stáhnout „{titulo}“?
+t-d77983e9 = Stáhnout „{ $titulo }“?
+
 # pt: Coletâneas
 # tr: Kompilace
 t-f6b31750 = Kompilace
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Půjde do fronty: nejdřív pluginy, pak Soulseek, pokud žádný plugin nic nemá, se stejnými pravidly kvality a stejnou cílovou složkou.
+t-82d7c34b = Půjde do fronty: nejdřív pluginy, pak Soulseek, pokud žádný plugin nic nemá, se stejnými pravidly kvality a stejnou cílovou složkou.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Půjdou do fronty postupně: nejdřív pluginy, pak Soulseek, se stejnými pravidly kvality a stejnou cílovou složkou. Lze zrušit uprostřed.
+t-504e3fcd = Půjdou do fronty postupně: nejdřív pluginy, pak Soulseek, se stejnými pravidly kvality a stejnou cílovou složkou. Lze zrušit uprostřed.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Skrytá skladba: zmizí z rádií a Objevování a fronta ji přeskočí
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } v „{ $PARA_CELULAR }“: zaškrtni tento playlist ve výb
 # pt: {a0} em {a1}
 # tr: {a0} v {a1}
 t-e3c3560e = { $a0 } v { $a1 }
-
-# pt: Baixar
-# tr: Stáhnout
-t-21840a9a = Stáhnout
 
 # pt: Dados das músicas
 # tr: Údaje o skladbách
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Je to program, který běží na vašem počítači s vašimi oprá
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Program vytvořil někdo jiný a na vašem počítači běží s vašimi oprávněními: instalujte ho, jen pokud autorovi věříte.
 t-2e99a0b2 = Program vytvořil někdo jiný a na vašem počítači běží s vašimi oprávněními: instalujte ho, jen pokud autorovi věříte.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Zastaveno: {a0} z {a1} vyžádaných
+t-fb1777cc = Zastaveno: { $a0 } z { $a1 } vyžádaných
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} vyžádaných: fronta hledá a stahuje
+t-6fecb472 = { $a0 } vyžádaných: fronta hledá a stahuje
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Tento odkaz je na album nebo playlist. Sem vložte odkaz na jednu skladbu.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Zatím bez medailonku. Zapněte služby v Nastavení › Služby, a
 # tr: Bez textu
 t-692a0964 = Bez textu
 
-# pt: Suas mais tocadas
-# tr: Vaše nejpřehrávanější
-t-baccc7d2 = Vaše nejpřehrávanější
-
 # pt: Tocar em seguida
 # tr: Přehrát jako další
 t-9e3f58ac = Přehrát jako další
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } náhrad · vrátit
 # tr: {a0} {a1} ve sbírce. {a2} ne: playlist byl vytvořen bez nich.
 t-4ec52d2c = { $a0 } { $a1 } ve sbírce. { $a2 } ne: playlist byl vytvořen bez nich.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · nenalezeno ve sbírce
+t-2160b6a6 = { $a0 } · nenalezeno ve sbírce
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: Hvězdičky: {n} (kliknutím na poslední ji odeberete)
 t-b443da18 = Hvězdičky: { $n } (kliknutím na poslední ji odeberete)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = pravidlo aplikace
 # pt: regra sua
 # tr: vaše pravidlo
 t-8587a753 = vaše pravidlo
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Stáhnout všechny chybějící ({a0})
+t-4b8b7e89 = Stáhnout všechny chybějící ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Stáhnout „{titulo}“
+t-5c98c22c = Stáhnout „{ $titulo }“
+
+# pt: Mais tocadas
+# tr: Nejpřehrávanější
+t-cd4950e0 = Nejpřehrávanější
+
+# pt: NÃO BAIXADA
+# tr: NESTAŽENO
+t-f706e450 = NESTAŽENO
+
+# pt: PEDIDA
+# tr: VYŽÁDÁNO
+t-61be62d6 = VYŽÁDÁNO
+
+# pt: Pedindo {a0} de {a1}
+# tr: Vyžádání {a0} z {a1}
+t-65d374bc = Vyžádání { $a0 } z { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Podle vašich přehrání
+t-49838afb = Podle vašich přehrání
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Podle ListenBrainz a vašich přehrání
+t-8ead9a5f = Podle ListenBrainz a vašich přehrání
+
+# pt: Procurando as mais ouvidas…
+# tr: Hledají se nejposlouchanější…
+t-4c0ebb5f = Hledají se nejposlouchanější…
 
 # pt: Abrir no navegador
 # tr: Otevřít v prohlížeči
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · jen pro skladby bez textu
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · dosud staženo: {a0}
 t-048e6917 = LRCLIB · dosud staženo: { $a0 }
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz a MusicBrainz · nejposlouchanější nahrávky; odesílá se jen jméno interpreta, nic o vás
+t-9f5901a9 = ListenBrainz a MusicBrainz · nejposlouchanější nahrávky; odesílá se jen jméno interpreta, nic o vás
+
+# pt: Mais tocadas dos artistas
+# tr: Nejhranější u interpretů
+t-3068e165 = Nejhranější u interpretů
 
 # pt: Mostrando o que está tocando
 # tr: Zobrazuje se, co hraje

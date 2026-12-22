@@ -386,6 +386,31 @@ fn semear_playlist_faltando(b: &mut core_store::Banco, pasta: i64, raiz: &str) -
     b.definir_faixas_da_playlist(id, &entradas)?;
     // sai da coleção já na playlist: o banco guarda os dados dela (`faixas_saidas`)
     b.apagar_faixas(&[sumida])?;
+    // a popularidade do artista, como se o ListenBrainz tivesse respondido agora (a bancada não sai do PC):
+    // duas estão na coleção, três faltam ("Mais tocadas" da página do artista)
+    let p = |titulo: &str, escutas| core_store::populares::Popular {
+        mbid: String::new(),
+        titulo: titulo.into(),
+        album: "Disco da Bancada".into(),
+        duracao_ms: 200_000,
+        escutas,
+    };
+    let agora = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    b.gravar_populares(
+        &engine::fundo::chave_do_artista(artista),
+        // bem no futuro: a bancada pode reusar a biblioteca guardada por dias sem a lista vencer
+        agora + 10 * 365 * 24 * 3600,
+        &[
+            p("Canção da bancada (Remastered)", 5_000),
+            p("Sucesso que Falta", 4_000),
+            p("Duas Gravações", 2_500),
+            p("Outra que Falta", 1_200),
+            p("Mais uma Ausente", 600),
+        ],
+    )?;
     Ok(())
 }
 
@@ -429,6 +454,7 @@ pub fn preparar(dir: &Path, c: &Cenario) -> Result<engine::Locais, String> {
     cfg.servicos.metadados_musicbrainz = c.online;
     cfg.servicos.baixar_capas = c.online;
     cfg.servicos.imagens_de_artistas = c.online;
+    cfg.servicos.mais_tocadas = c.online;
     cfg.soulseek.servidor = "127.0.0.1".into();
     cfg.soulseek.porta_servidor = 9;
     // um clique em "conectar": a porta de escuta só no loopback, sem mapear no roteador (docs/TESTES.md)
@@ -444,8 +470,8 @@ pub fn preparar(dir: &Path, c: &Cenario) -> Result<engine::Locais, String> {
         .join("tmp")
         .join("bancada")
         .join("bibliotecas")
-        // "-v2": com a playlist de faixas faltando (as bibliotecas de antes não a têm)
-        .join(format!("{}-{}-v2", c.faixas, c.semente));
+        // "-v3": com a playlist de faixas faltando e a popularidade do artista da bancada
+        .join(format!("{}-{}-v3", c.faixas, c.semente));
     let banco_cache = cache.join("banco.sqlite");
     if !banco_cache.exists() {
         std::fs::create_dir_all(&cache).map_err(|e| e.to_string())?;

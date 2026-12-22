@@ -1524,6 +1524,10 @@ t-9badc48d = Nic tu nie ma
 # tr: Umieść plik .lrc obok pliku lub zostaw włączone teksty online.
 t-d63f84de = Umieść plik .lrc obok pliku lub zostaw włączone teksty online.
 
+# pt: Suas mais tocadas
+# tr: Twoje najczęściej odtwarzane
+t-baccc7d2 = Twoje najczęściej odtwarzane
+
 # pt: {n} selecionadas
 # tr: Zaznaczono: {n}
 t-281990ba = Zaznaczono: { $n }
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Limit { $a } · wolne { $b } na telefonie
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Czyszczenie włączone: na PC z tego, co przyszło przez Wszystko i nie było odtwarzane od {n} miesięcy, znika stąd.
 t-318a6590 = Czyszczenie włączone: na PC z tego, co przyszło przez Wszystko i nie było odtwarzane od { $n } miesięcy, znika stąd.
-
-# pt: Mais tocadas
-# tr: Najczęściej odtwarzane
-t-cd4950e0 = Najczęściej odtwarzane
 
 # pt: Marcados ({n})
 # tr: Zaznaczone ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Wino
 # tr: Utwór znów się pojawia
 t-e24b8106 = Utwór znów się pojawia
 
+# pt: Baixar
+# tr: Pobierz
+t-21840a9a = Pobierz
+
+# pt: Baixar todas
+# tr: Pobierz wszystkie
+t-1d15b55d = Pobierz wszystkie
+
+# pt: Baixar {a0} que faltam?
+# tr: Pobrać brakujące ({a0})?
+t-de55c11c = Pobrać brakujące ({ $a0 })?
+
+# pt: Baixar “{titulo}”?
+# tr: Pobrać „{titulo}”?
+t-d77983e9 = Pobrać „{ $titulo }”?
+
 # pt: Coletâneas
 # tr: Kompilacje
 t-f6b31750 = Kompilacje
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Trafi do kolejki: najpierw wtyczki, potem Soulseek, jeśli żadna wtyczka tego nie ma, z tymi samymi zasadami jakości i tym samym folderem docelowym.
+t-82d7c34b = Trafi do kolejki: najpierw wtyczki, potem Soulseek, jeśli żadna wtyczka tego nie ma, z tymi samymi zasadami jakości i tym samym folderem docelowym.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Trafią do kolejki pojedynczo: najpierw wtyczki, potem Soulseek, z tymi samymi zasadami jakości i tym samym folderem docelowym. Można anulować w trakcie.
+t-504e3fcd = Trafią do kolejki pojedynczo: najpierw wtyczki, potem Soulseek, z tymi samymi zasadami jakości i tym samym folderem docelowym. Można anulować w trakcie.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Ukryty utwór: znika z radia i Odkrywaj, a kolejka go pomija
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } w „{ $PARA_CELULAR }”: zaznacz tę playlistę przy wybo
 # pt: {a0} em {a1}
 # tr: {a0} w {a1}
 t-e3c3560e = { $a0 } w { $a1 }
-
-# pt: Baixar
-# tr: Pobierz
-t-21840a9a = Pobierz
 
 # pt: Dados das músicas
 # tr: Dane utworów
@@ -7248,6 +7268,14 @@ t-cb8ca839 = To program, który działa na twoim komputerze z twoimi uprawnienia
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: To program stworzony przez kogoś innego i działa na twoim komputerze z twoimi uprawnieniami: instaluj go tylko, jeśli ufasz autorowi.
 t-2e99a0b2 = To program stworzony przez kogoś innego i działa na twoim komputerze z twoimi uprawnieniami: instaluj go tylko, jeśli ufasz autorowi.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Wstrzymano: {a0} z {a1} zamówionych
+t-fb1777cc = Wstrzymano: { $a0 } z { $a1 } zamówionych
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} zamówionych: kolejka wyszukuje i pobiera
+t-6fecb472 = { $a0 } zamówionych: kolejka wyszukuje i pobiera
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: To link do albumu lub playlisty. Wklej tutaj link do jednego utworu.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Brak biografii. Włącz usługi w Ustawienia › Usługi, aby ją p
 # tr: Brak tekstu
 t-692a0964 = Brak tekstu
 
-# pt: Suas mais tocadas
-# tr: Twoje najczęściej odtwarzane
-t-baccc7d2 = Twoje najczęściej odtwarzane
-
 # pt: Tocar em seguida
 # tr: Odtwórz jako następny
 t-9e3f58ac = Odtwórz jako następny
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } zamienników · cofnij
 # tr: {a0} {a1} w kolekcji. {a2} nie: playlistę utworzono bez nich.
 t-4ec52d2c = { $a0 } { $a1 } w kolekcji. { $a2 } nie: playlistę utworzono bez nich.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · nie znaleziono w kolekcji
+t-2160b6a6 = { $a0 } · nie znaleziono w kolekcji
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: Gwiazdki: {n} (kliknij ostatnią ponownie, aby usunąć)
 t-b443da18 = Gwiazdki: { $n } (kliknij ostatnią ponownie, aby usunąć)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = reguła aplikacji
 # pt: regra sua
 # tr: twoja reguła
 t-8587a753 = twoja reguła
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Pobierz wszystkie brakujące ({a0})
+t-4b8b7e89 = Pobierz wszystkie brakujące ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Pobierz „{titulo}”
+t-5c98c22c = Pobierz „{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Najczęściej odtwarzane
+t-cd4950e0 = Najczęściej odtwarzane
+
+# pt: NÃO BAIXADA
+# tr: NIE POBRANO
+t-f706e450 = NIE POBRANO
+
+# pt: PEDIDA
+# tr: ZAMÓWIONO
+t-61be62d6 = ZAMÓWIONO
+
+# pt: Pedindo {a0} de {a1}
+# tr: Zamawianie {a0} z {a1}
+t-65d374bc = Zamawianie { $a0 } z { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Z Twoich odtworzeń
+t-49838afb = Z Twoich odtworzeń
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Z ListenBrainz i Twoich odtworzeń
+t-8ead9a5f = Z ListenBrainz i Twoich odtworzeń
+
+# pt: Procurando as mais ouvidas…
+# tr: Szukanie najczęściej słuchanych…
+t-4c0ebb5f = Szukanie najczęściej słuchanych…
 
 # pt: Abrir no navegador
 # tr: Otwórz w przeglądarce
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · tylko dla utworów bez tekstu
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · dotąd pobrano: {a0}
 t-048e6917 = LRCLIB · dotąd pobrano: { $a0 }
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz i MusicBrainz · najczęściej słuchane nagrania; wysyłana jest tylko nazwa artysty, nic o Tobie
+t-9f5901a9 = ListenBrainz i MusicBrainz · najczęściej słuchane nagrania; wysyłana jest tylko nazwa artysty, nic o Tobie
+
+# pt: Mais tocadas dos artistas
+# tr: Najczęściej odtwarzane u artystów
+t-3068e165 = Najczęściej odtwarzane u artystów
 
 # pt: Mostrando o que está tocando
 # tr: Pokazuję, co gra

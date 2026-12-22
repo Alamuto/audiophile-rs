@@ -1524,6 +1524,10 @@ t-9badc48d = Nada aquí
 # tr: Pon un .lrc junto al archivo, o deja activadas las letras en línea.
 t-d63f84de = Pon un .lrc junto al archivo, o deja activadas las letras en línea.
 
+# pt: Suas mais tocadas
+# tr: Tus más reproducidas
+t-baccc7d2 = Tus más reproducidas
+
 # pt: {n} selecionadas
 # tr: {n} seleccionadas
 t-281990ba = { $n } seleccionadas
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Límite de { $a } · { $b } libres en el móvil
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Limpieza activada: en el PC, lo que vino por Todo y no suena hace {n} meses sale de aquí.
 t-318a6590 = Limpieza activada: en el PC, lo que vino por Todo y no suena hace { $n } meses sale de aquí.
-
-# pt: Mais tocadas
-# tr: Más escuchadas
-t-cd4950e0 = Más escuchadas
 
 # pt: Marcados ({n})
 # tr: Marcadas ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Vino
 # tr: La pista vuelve a aparecer
 t-e24b8106 = La pista vuelve a aparecer
 
+# pt: Baixar
+# tr: Descargar
+t-21840a9a = Descargar
+
+# pt: Baixar todas
+# tr: Descargar todas
+t-1d15b55d = Descargar todas
+
+# pt: Baixar {a0} que faltam?
+# tr: ¿Descargar las {a0} que faltan?
+t-de55c11c = ¿Descargar las { $a0 } que faltan?
+
+# pt: Baixar “{titulo}”?
+# tr: ¿Descargar “{titulo}”?
+t-d77983e9 = ¿Descargar “{ $titulo }”?
+
 # pt: Coletâneas
 # tr: Recopilatorios
 t-f6b31750 = Recopilatorios
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Va a la cola: primero los plugins, luego Soulseek si ningún plugin lo tiene, con las mismas reglas de calidad y la misma carpeta de destino.
+t-82d7c34b = Va a la cola: primero los plugins, luego Soulseek si ningún plugin lo tiene, con las mismas reglas de calidad y la misma carpeta de destino.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Van a la cola, una por una: primero los plugins, luego Soulseek, con las mismas reglas de calidad y la misma carpeta de destino. Se puede cancelar en medio.
+t-504e3fcd = Van a la cola, una por una: primero los plugins, luego Soulseek, con las mismas reglas de calidad y la misma carpeta de destino. Se puede cancelar en medio.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Pista oculta: desaparece de las radios y de Descubrir, y la cola la omite
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } en "{ $PARA_CELULAR }": marca esta playlist en la elección
 # pt: {a0} em {a1}
 # tr: {a0} en {a1}
 t-e3c3560e = { $a0 } en { $a1 }
-
-# pt: Baixar
-# tr: Descargar
-t-21840a9a = Descargar
 
 # pt: Dados das músicas
 # tr: Datos de las canciones
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Es un programa y se ejecuta en tu computadora con tus permisos: ús
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
 t-2e99a0b2 = Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Detenido: {a0} de {a1} pedidas
+t-fb1777cc = Detenido: { $a0 } de { $a1 } pedidas
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} pedidas: la cola busca y descarga
+t-6fecb472 = { $a0 } pedidas: la cola busca y descarga
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Este enlace es de un álbum o de una playlist. Aquí va el enlace de una sola canción.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Aún no hay biografía. Activa los servicios en Configuración › 
 # tr: Sin letra
 t-692a0964 = Sin letra
 
-# pt: Suas mais tocadas
-# tr: Tus más reproducidas
-t-baccc7d2 = Tus más reproducidas
-
 # pt: Tocar em seguida
 # tr: Reproducir a continuación
 t-9e3f58ac = Reproducir a continuación
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } sustitutas · deshacer
 # tr: {a0} {a1} en la colección. {a2} no: la playlist se creó sin ellas.
 t-4ec52d2c = { $a0 } { $a1 } en la colección. { $a2 } no: la playlist se creó sin ellas.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · no encontrada en la colección
+t-2160b6a6 = { $a0 } · no encontrada en la colección
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} estrellas (haz clic de nuevo en la última para quitarla)
 t-b443da18 = { $n } estrellas (haz clic de nuevo en la última para quitarla)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = regla de la app
 # pt: regra sua
 # tr: regla tuya
 t-8587a753 = regla tuya
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Descargar todas las que faltan ({a0})
+t-4b8b7e89 = Descargar todas las que faltan ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Descargar “{titulo}”
+t-5c98c22c = Descargar “{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Más escuchadas
+t-cd4950e0 = Más escuchadas
+
+# pt: NÃO BAIXADA
+# tr: NO DESCARGADA
+t-f706e450 = NO DESCARGADA
+
+# pt: PEDIDA
+# tr: PEDIDA
+t-61be62d6 = PEDIDA
+
+# pt: Pedindo {a0} de {a1}
+# tr: Pidiendo {a0} de {a1}
+t-65d374bc = Pidiendo { $a0 } de { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Según tus reproducciones
+t-49838afb = Según tus reproducciones
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Según ListenBrainz y tus reproducciones
+t-8ead9a5f = Según ListenBrainz y tus reproducciones
+
+# pt: Procurando as mais ouvidas…
+# tr: Buscando las más escuchadas…
+t-4c0ebb5f = Buscando las más escuchadas…
 
 # pt: Abrir no navegador
 # tr: Abrir en el navegador
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · solo para las pistas sin letra
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} descargadas hasta ahora
 t-048e6917 = LRCLIB · { $a0 } descargadas hasta ahora
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz y MusicBrainz · las grabaciones más escuchadas; solo se envía el nombre del artista, nada sobre ti
+t-9f5901a9 = ListenBrainz y MusicBrainz · las grabaciones más escuchadas; solo se envía el nombre del artista, nada sobre ti
+
+# pt: Mais tocadas dos artistas
+# tr: Más escuchadas de los artistas
+t-3068e165 = Más escuchadas de los artistas
 
 # pt: Mostrando o que está tocando
 # tr: Mostrando lo que suena

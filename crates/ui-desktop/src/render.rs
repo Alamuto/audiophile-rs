@@ -33,6 +33,7 @@ mod config;
 mod estatisticas;
 mod filtros_faixas;
 mod letras_massa;
+mod populares;
 pub(crate) use filtros_faixas::AcaoFacetas;
 pub(crate) use letras_massa::AcaoLetras;
 mod esteira;
@@ -142,6 +143,9 @@ fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
 fn botao_com_foco(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
     w.focused(cx).is_some_and(|f| f != me.foco) && !digitando_agora(me, w, cx)
 }
+
+/// O contexto de teclado dos links das linhas (artista, álbum): com um deles em foco não se está digitando.
+pub(crate) const CONTEXTO_LINK: &str = "Link";
 
 pub(crate) fn tnum() -> FontFeatures {
     FontFeatures(Arc::new(vec![("tnum".into(), 1)]))
@@ -333,16 +337,29 @@ impl Casca {
             return caixa.child(div().min_w_0().truncate().child(s));
         };
         let realce = v.texto();
+        let anel = v.ac();
+        // um link: hover (cor e sublinhado), mão, foco pelo Tab com anel e Enter/Espaço para abrir
         caixa.child(
             div()
                 .id(id)
+                .key_context(CONTEXTO_LINK)
+                .tab_index(0)
                 .min_w_0()
                 .truncate()
+                .rounded(px(t().raio.small))
+                .border_1()
+                .border_color(gpui_kit::transparent_black())
                 .cursor_pointer()
-                .hover(move |st| st.text_color(realce))
+                .hover(move |st| st.text_color(realce).underline())
+                .focus_visible(move |st| st.border_color(anel).text_color(realce))
+                .botao_a11y(s.clone())
                 .child(s)
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, w, cx| {
                     cx.stop_propagation();
+                    // pelo mouse o foco volta à janela (os atalhos seguem valendo); pelo teclado fica
+                    if !e.is_keyboard() {
+                        w.focus(&me.foco, cx);
+                    }
                     me.executar(&acao, w, cx);
                 })),
         )

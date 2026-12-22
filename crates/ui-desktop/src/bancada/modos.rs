@@ -24,6 +24,21 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
                 b.abrir(k);
             }
         };
+        // um fluxo com conferência: os cliques dele e a resposta "abriu o que devia?"
+        if let Some(k) = caso.strip_prefix("fluxo:") {
+            b.ir(Tela::Inicio);
+            b.quadros_ms.clear();
+            let r = super::fluxos::rodar(b, k);
+            b.quadros(2);
+            let arv = b.arvore();
+            let extra = match r {
+                Ok(None) => json!({"n": i}),
+                Ok(Some(pulou)) => json!({"n": i, "pulou": pulou}),
+                Err(e) => json!({"n": i, "falhou": e}),
+            };
+            linha(b, p, &caso, extra, &arv);
+            continue;
+        }
         preparar(b);
         b.quadros_ms.clear();
         b.quadros(p.quadros);

@@ -1,0 +1,203 @@
+//! Fluxos com conferência: uma sequência de cliques de verdade (pela árvore, como a pessoa faria) e, no fim, a
+//! pergunta "abriu o que devia?". Um fluxo que não confere entra no relatório como falha (`falhou`).
+//! Cada fluxo é um caso `fluxo:NOME` da varredura (veja `super::casos`).
+
+use super::Acao;
+use super::sem_janela::Bancada;
+use crate::app::{self, Detalhe, Tela};
+use crate::listas::AcaoLista;
+
+/// Os fluxos que a varredura roda.
+pub const FLUXOS: &[&str] = &["pl_album", "pl_artista", "pop_baixar"];
+
+/// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
+/// (a janela pequena com textos longos empurra a lista para baixo).
+fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, String> {
+    for rolou in 0..12 {
+        let arv = b.arvore();
+        let e = arv.achar(alvo)?.clone();
+        if e.coberto && e.visivel[2] > 0.0 {
+            return Err(format!(
+                "“{}” está coberto por outro elemento (área {:?})",
+                e.nome, e.visivel
+            ));
+        }
+        if e.visivel[2] > 0.0 && e.visivel[3] > 0.0 {
+            // o nome é estável; o `#n` muda a cada árvore
+            let nome = if e.nome.is_empty() {
+                alvo.to_owned()
+            } else {
+                e.nome.clone()
+            };
+            let onde = format!("{nome} em {:?}, depois de rolar {rolou} vez(es)", e.visivel);
+            b.acao(&Acao::Clicar {
+                alvo: nome,
+                duplo: false,
+            })?;
+            return Ok(onde);
+        }
+        // a rolagem mais funda que contém o alvo (pelo caminho de ids)
+        let rolagem = arv
+            .elementos
+            .iter()
+            .filter(|r| r.papel == "rolagem" && !r.nome.is_empty() && e.nome.starts_with(&format!("{}.", r.nome)))
+            .max_by_key(|r| r.nome.len())
+            .map(|r| r.nome.clone())
+            .ok_or_else(|| format!("“{alvo}” não está visível e não há rolagem em volta"))?;
+        let dy = if e.area[1] < 0.0 { -240.0 } else { 240.0 };
+        b.acao(&Acao::Rolar { alvo: rolagem, dy })?;
+        b.quadros(3);
+    }
+    Err(format!("“{alvo}” não apareceu rolando"))
+}
+
+/// Roda o fluxo `qual`. `Ok(None)`: conferiu; `Ok(Some(motivo))`: não se aplica ao cenário (sem biblioteca).
+pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
+    match qual {
+        "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
+        "pop_baixar" => baixar_popular(b),
+        _ => Err(format!("fluxo desconhecido: {qual}")),
+    }
+}
+
+/// Abre a playlist da bancada (`mundo::PLAYLIST_FALTANDO`), clica no álbum (ou no artista) da primeira linha
+/// e confere que a página certa abriu.
+fn link_da_playlist(b: &mut Bancada, album: bool) -> Result<Option<String>, String> {
+    let mut id = None;
+    b.com_casca(|me, w, cx| {
+        id = me
+            .listas
+            .playlists
+            .iter()
+            .find(|p| p.nome == super::mundo::PLAYLIST_FALTANDO)
+            .map(|p| p.id);
+        if let Some(id) = id {
+            me.executar(&app::Acao::Ir(Tela::Playlists), w, cx);
+            me.executar(&app::Acao::Lista(AcaoLista::Selecionar(id)), w, cx);
+        }
+    });
+    if id.is_none() {
+        return Ok(Some("sem a playlist da bancada (cenário sem biblioteca)".into()));
+    }
+    b.quadros(6);
+    // o que a primeira linha diz que é: o álbum e o primeiro artista da faixa
+    let mut esperado: Option<(usize, String)> = None;
+    b.com_casca(|me, _, _| {
+        let c = me.colecao.clone();
+        esperado = me
+            .listas
+            .itens
+            .first()
+            .and_then(|it| it.fi)
+            .and_then(|fi| c.as_ref().map(|c| &c.faixas[fi]))
+            .map(|f| (f.album_idx, f.artistas.first().cloned().unwrap_or_default()));
+    });
+    let Some((album_idx, artista)) = esperado else {
+        return Err("a primeira linha da playlist da bancada não está na coleção".into());
+    };
+    let alvo = if album { "pl_alb-0" } else { "pl_art-0" };
+    // Numa janela estreita a página das playlists (lateral + árvore) espreme a tabela e a coluna fica sem
+    // largura para clicar: isso é o layout da página, não o link; o fluxo pula e diz por quê.
+    let arv = b.arvore();
+    let Ok(link) = arv.achar(alvo) else {
+        // sem a linha: a tabela pode ter ficado sem altura (cabeçalho alto numa janela baixa)
+        if let Ok(tabela) = arv.achar("tabela_playlist")
+            && tabela.area[3] < 20.0
+        {
+            return Ok(Some(format!(
+                "a tabela da playlist ficou com {:.0} px de altura nesta janela: nenhuma linha aparece",
+                tabela.area[3]
+            )));
+        }
+        return Err(format!("nenhum elemento “{alvo}” na playlist"));
+    };
+    let largura = link.area[2];
+    if largura < 8.0 {
+        return Ok(Some(format!(
+            "a coluna de “{alvo}” ficou com {largura:.1} px nesta janela (a tabela da playlist não cabe)"
+        )));
+    }
+    let onde = clicar_visivel(b, alvo)?;
+    b.quadros(6);
+    let mut achado: Option<(Tela, Option<Detalhe>, String)> = None;
+    b.com_casca(|me, _, _| {
+        let nome = match (me.detalhe, me.colecao.as_ref()) {
+            (Some(Detalhe::Artista(t, i)), Some(c)) => c.artistas(t).get(i).map(|a| a.nome.clone()).unwrap_or_default(),
+            _ => String::new(),
+        };
+        achado = Some((me.tela, me.detalhe, nome));
+    });
+    let Some((tela, detalhe, nome)) = achado else {
+        return Err("sem estado do app".into());
+    };
+    if album {
+        if tela == Tela::Albuns && detalhe == Some(Detalhe::Album(album_idx)) {
+            return Ok(None);
+        }
+        Err(format!(
+            "clicar no álbum da linha devia abrir o álbum {album_idx} em Álbuns; ficou em {tela:?} com {detalhe:?} (clicou em {onde})"
+        ))
+    } else {
+        let certo = matches!(detalhe, Some(Detalhe::Artista(..)))
+            && crate::listas::dobrar_busca(&nome) == crate::listas::dobrar_busca(&artista);
+        if tela == Tela::Artistas && certo {
+            return Ok(None);
+        }
+        Err(format!(
+            "clicar no artista da linha devia abrir “{artista}” em Artistas; ficou em {tela:?} com {detalhe:?} (“{nome}”; clicou em {onde})"
+        ))
+    }
+}
+
+/// A página do artista da bancada: "Mais tocadas" mostra as que faltam; "Baixar" numa delas pergunta antes
+/// (o diálogo pede à esteira, o mesmo caminho do "Pedir"). Confirmar com a esteira desligada só avisa.
+fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
+    let mut tem = false;
+    b.com_casca(|me, w, cx| {
+        tem = me.colecao.as_ref().is_some_and(|c| {
+            c.artistas(core_library::colecao::TipoArtista::Faixa)
+                .iter()
+                .any(|a| a.nome == "Artista da Bancada")
+        });
+        if tem {
+            me.executar(&app::Acao::AbrirArtistaDoNome("Artista da Bancada".into()), w, cx);
+        }
+    });
+    if !tem {
+        return Ok(Some("sem o artista da bancada (cenário sem biblioteca)".into()));
+    }
+    b.quadros(8);
+    let arv = b.arvore();
+    let faltam: Vec<&super::Elemento> = arv
+        .elementos
+        .iter()
+        .filter(|e| e.nome.contains("pop_baixar-"))
+        .collect();
+    if faltam.len() != 3 {
+        return Err(format!(
+            "esperava 3 faixas para baixar em Mais tocadas, achei {}",
+            faltam.len()
+        ));
+    }
+    if !arv.elementos.iter().any(|e| e.nome.ends_with("pop_baixar_todas")) {
+        return Err("falta o botão Baixar todas as que faltam".into());
+    }
+    let alvo = faltam[0].nome.clone();
+    clicar_visivel(b, &alvo)?;
+    b.quadros(4);
+    let mut pede = false;
+    b.com_casca(|me, _, _| {
+        pede = matches!(
+            &me.listas.dialogo,
+            Some(crate::listas::Dialogo::Fazer { acao, .. })
+                if matches!(**acao, app::Acao::Pagina(crate::paginas_ui::AcaoPagina::PedirPopulares(ref l)) if l.len() == 1)
+        );
+    });
+    if !pede {
+        return Err("Baixar devia abrir a confirmação do pedido".into());
+    }
+    // confirma: com a esteira desligada nada é pedido (sem download de verdade)
+    b.acao(&Acao::Teclas { teclas: "enter".into() })?;
+    b.quadros(4);
+    Ok(None)
+}

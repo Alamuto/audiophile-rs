@@ -340,6 +340,8 @@ pub struct Listas {
     pub faltam: Rc<Vec<engine::spotify::ItemSpotify>>,
     /// As trocas por substitutas da playlist aberta que ainda podem ser desfeitas.
     pub trocas: Rc<Vec<core_store::substitutas::Troca>>,
+    /// O que o banco guardou das entradas que saíram da coleção (título, artista, álbum), por caminho.
+    pub saidas: Rc<std::collections::HashMap<String, (String, String, String)>>,
     /// Substitutas em dúvida da playlist aberta (a procura automática não troca sozinha: pergunta).
     pub escolher: Vec<core_store::substitutas::Falta>,
     /// A procura de substitutas está rodando nesta playlist.
@@ -503,12 +505,18 @@ impl Casca {
             self.listas.itens = Rc::default();
             self.listas.faltam = Rc::default();
             self.listas.trocas = Rc::default();
+            self.listas.saidas = Rc::default();
             return;
         };
         self.listas.trocas = Rc::new(if p.regras.is_empty() {
             self.motor.com_banco(|b| b.trocas_da_playlist(p.id)).unwrap_or_default()
         } else {
             Vec::new()
+        });
+        self.listas.saidas = Rc::new(if p.regras.is_empty() {
+            self.motor.com_banco(|b| b.saidas_da_playlist(p.id)).unwrap_or_default()
+        } else {
+            Default::default()
         });
         self.listas.faltam = Rc::new(if p.regras.is_empty() {
             self.motor.spotify_faltam(p.id).unwrap_or_default()

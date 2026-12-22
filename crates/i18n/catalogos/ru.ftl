@@ -1524,6 +1524,10 @@ t-9badc48d = Здесь пусто
 # tr: Положите .lrc рядом с файлом или оставьте включёнными тексты из интернета.
 t-d63f84de = Положите .lrc рядом с файлом или оставьте включёнными тексты из интернета.
 
+# pt: Suas mais tocadas
+# tr: Ваши самые прослушиваемые
+t-baccc7d2 = Ваши самые прослушиваемые
+
 # pt: {n} selecionadas
 # tr: Выбрано: {n}
 t-281990ba = Выбрано: { $n }
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Лимит { $a } · свободно { $b } на телефоне
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Очистка включена: на ПК отсюда уходит всё, что пришло через «Всё» и не звучало {n} мес.
 t-318a6590 = Очистка включена: на ПК отсюда уходит всё, что пришло через «Всё» и не звучало { $n } мес.
-
-# pt: Mais tocadas
-# tr: Самые прослушиваемые
-t-cd4950e0 = Самые прослушиваемые
 
 # pt: Marcados ({n})
 # tr: Отмечено ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Вино
 # tr: Трек снова появился
 t-e24b8106 = Трек снова появился
 
+# pt: Baixar
+# tr: Скачать
+t-21840a9a = Скачать
+
+# pt: Baixar todas
+# tr: Скачать все
+t-1d15b55d = Скачать все
+
+# pt: Baixar {a0} que faltam?
+# tr: Скачать {a0} недостающих?
+t-de55c11c = Скачать { $a0 } недостающих?
+
+# pt: Baixar “{titulo}”?
+# tr: Скачать «{titulo}»?
+t-d77983e9 = Скачать «{ $titulo }»?
+
 # pt: Coletâneas
 # tr: Сборники
 t-f6b31750 = Сборники
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Она попадает в конвейер: сначала плагины, затем Soulseek, если ни один плагин её не нашёл, с теми же правилами качества и той же папкой назначения.
+t-82d7c34b = Она попадает в конвейер: сначала плагины, затем Soulseek, если ни один плагин её не нашёл, с теми же правилами качества и той же папкой назначения.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Они по одной попадают в конвейер: сначала плагины, затем Soulseek, с теми же правилами качества и той же папкой назначения. Можно отменить на полпути.
+t-504e3fcd = Они по одной попадают в конвейер: сначала плагины, затем Soulseek, с теми же правилами качества и той же папкой назначения. Можно отменить на полпути.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Скрытый трек: пропадает из радио и «Обзора», а очередь его пропускает
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } в «{ $PARA_CELULAR }»: отметьте этот пле�
 # pt: {a0} em {a1}
 # tr: {a0} в {a1}
 t-e3c3560e = { $a0 } в { $a1 }
-
-# pt: Baixar
-# tr: Скачать
-t-21840a9a = Скачать
 
 # pt: Dados das músicas
 # tr: Данные песен
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Это программа, она работает на вашем 
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Эту программу сделал другой человек, и она работает на вашем компьютере с вашими правами: устанавливайте её, только если доверяете автору.
 t-2e99a0b2 = Эту программу сделал другой человек, и она работает на вашем компьютере с вашими правами: устанавливайте её, только если доверяете автору.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Остановлено: {a0} из {a1} запрошено
+t-fb1777cc = Остановлено: { $a0 } из { $a1 } запрошено
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: Запрошено {a0}: конвейер ищет и скачивает
+t-6fecb472 = Запрошено { $a0 }: конвейер ищет и скачивает
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Эта ссылка ведёт на альбом или плейлист. Вставьте сюда ссылку на одну песню.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Биографии пока нет. Включите сервисы
 # tr: Нет текста
 t-692a0964 = Нет текста
 
-# pt: Suas mais tocadas
-# tr: Ваши самые прослушиваемые
-t-baccc7d2 = Ваши самые прослушиваемые
-
 # pt: Tocar em seguida
 # tr: Играть следующим
 t-9e3f58ac = Играть следующим
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } замен · отменить
 # tr: {a0} {a1} в коллекции. {a2} нет: плейлист создан без них.
 t-4ec52d2c = { $a0 } { $a1 } в коллекции. { $a2 } нет: плейлист создан без них.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · не найдено в коллекции
+t-2160b6a6 = { $a0 } · не найдено в коллекции
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: Звёзд: {n} (нажмите на последнюю ещё раз, чтобы убрать)
 t-b443da18 = Звёзд: { $n } (нажмите на последнюю ещё раз, чтобы убрать)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = правило приложения
 # pt: regra sua
 # tr: ваше правило
 t-8587a753 = ваше правило
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Скачать все недостающие ({a0})
+t-4b8b7e89 = Скачать все недостающие ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Скачать «{titulo}»
+t-5c98c22c = Скачать «{ $titulo }»
+
+# pt: Mais tocadas
+# tr: Самые прослушиваемые
+t-cd4950e0 = Самые прослушиваемые
+
+# pt: NÃO BAIXADA
+# tr: НЕ СКАЧАНО
+t-f706e450 = НЕ СКАЧАНО
+
+# pt: PEDIDA
+# tr: ЗАПРОШЕНО
+t-61be62d6 = ЗАПРОШЕНО
+
+# pt: Pedindo {a0} de {a1}
+# tr: Запрос {a0} из {a1}
+t-65d374bc = Запрос { $a0 } из { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: По вашим прослушиваниям
+t-49838afb = По вашим прослушиваниям
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: По ListenBrainz и вашим прослушиваниям
+t-8ead9a5f = По ListenBrainz и вашим прослушиваниям
+
+# pt: Procurando as mais ouvidas…
+# tr: Ищем самые прослушиваемые…
+t-4c0ebb5f = Ищем самые прослушиваемые…
 
 # pt: Abrir no navegador
 # tr: Открыть в браузере
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · только для треков без текста
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · загружено текстов: {a0}
 t-048e6917 = LRCLIB · загружено текстов: { $a0 }
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz и MusicBrainz · самые прослушиваемые записи; отправляется только имя исполнителя, ничего о вас
+t-9f5901a9 = ListenBrainz и MusicBrainz · самые прослушиваемые записи; отправляется только имя исполнителя, ничего о вас
+
+# pt: Mais tocadas dos artistas
+# tr: Самые прослушиваемые у исполнителей
+t-3068e165 = Самые прослушиваемые у исполнителей
 
 # pt: Mostrando o que está tocando
 # tr: Показываем, что играет

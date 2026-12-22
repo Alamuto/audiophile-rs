@@ -533,6 +533,9 @@ pub struct Servicos {
     /// Foto e resumo do artista (MusicBrainz → Wikidata → Commons e Wikipédia).
     /// Dopamine: `showArtistImages`, `downloadArtistInformationFromLastFm`.
     pub imagens_de_artistas: bool,
+    /// "Mais tocadas" na página do artista: as gravações mais ouvidas dele no ListenBrainz (vai só o nome ou o ID
+    /// do artista no MusicBrainz, nada de quem usa o app).
+    pub mais_tocadas: bool,
 }
 
 impl Default for Servicos {
@@ -542,6 +545,7 @@ impl Default for Servicos {
             metadados_musicbrainz: true,
             baixar_capas: true,
             imagens_de_artistas: true,
+            mais_tocadas: true,
         }
     }
 }

@@ -848,6 +848,17 @@ impl Casca {
             let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
             let capa = self.capa_grade_el(f.capa.as_deref(), 48.0, t().raio.small, v, cx);
             let ids = ids.clone();
+            // o artista leva à página dele (busca e Início)
+            let artista = self
+                .celula_link(
+                    ("ini_fx_art", pos),
+                    f.artistas_texto(),
+                    v.fraco(),
+                    f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())),
+                    v,
+                    cx,
+                )
+                .text_size(px(t().tipo.caption.tamanho));
             grade = grade.child(
                 div()
                     .id(("ini_fx", pos))
@@ -895,12 +906,7 @@ impl Casca {
                                     .text_color(if esta { v.ac() } else { v.texto() })
                                     .child(f.titulo_ou_arquivo().to_owned()),
                             )
-                            .child(
-                                tipo(div(), t().tipo.caption)
-                                    .truncate()
-                                    .text_color(v.fraco())
-                                    .child(f.artistas_texto()),
-                            ),
+                            .child(artista),
                     )
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });

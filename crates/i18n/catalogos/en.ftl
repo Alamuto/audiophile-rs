@@ -1521,6 +1521,10 @@ t-9badc48d = Nothing here
 # tr: Put a .lrc next to the file, or keep online lyrics on.
 t-d63f84de = Put a .lrc next to the file, or keep online lyrics on.
 
+# pt: Suas mais tocadas
+# tr: Your most played
+t-baccc7d2 = Your most played
+
 # pt: {n} selecionadas
 # tr: {n} selected
 t-281990ba = { $n } selected
@@ -2024,10 +2028,6 @@ t-b4ca0a3c = Limit of { $a } · { $b } free on the phone
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Cleanup on: on the PC, what came via All and hasn't played for {n} months leaves here.
 t-318a6590 = Cleanup on: on the PC, what came via All and hasn't played for { $n } months leaves here.
-
-# pt: Mais tocadas
-# tr: Most played
-t-cd4950e0 = Most played
 
 # pt: Marcados ({n})
 # tr: Selected ({n})
@@ -7054,9 +7054,33 @@ t-9d9adfab = Wine
 # tr: The track shows up again
 t-e24b8106 = The track shows up again
 
+# pt: Baixar
+# tr: Download
+t-21840a9a = Download
+
+# pt: Baixar todas
+# tr: Download all
+t-1d15b55d = Download all
+
+# pt: Baixar {a0} que faltam?
+# tr: Download {a0} missing?
+t-de55c11c = Download { $a0 } missing?
+
+# pt: Baixar “{titulo}”?
+# tr: Download “{titulo}”?
+t-d77983e9 = Download “{ $titulo }”?
+
 # pt: Coletâneas
 # tr: Compilations
 t-f6b31750 = Compilations
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: It goes to the pipeline: first the plugins, then Soulseek if no plugin has it, with the same quality rules and the same destination folder.
+t-82d7c34b = It goes to the pipeline: first the plugins, then Soulseek if no plugin has it, with the same quality rules and the same destination folder.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: They go to the pipeline one at a time: first the plugins, then Soulseek, with the same quality rules and the same destination folder. You can cancel midway.
+t-504e3fcd = They go to the pipeline one at a time: first the plugins, then Soulseek, with the same quality rules and the same destination folder. You can cancel midway.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Hidden track: it leaves radios and Discover, and the queue skips it
@@ -7097,10 +7121,6 @@ t-757381d2 = { $a0 } in "{ $PARA_CELULAR }": tick this playlist in the device's 
 # pt: {a0} em {a1}
 # tr: {a0} in {a1}
 t-e3c3560e = { $a0 } in { $a1 }
-
-# pt: Baixar
-# tr: Download
-t-21840a9a = Download
 
 # pt: Dados das músicas
 # tr: Song data
@@ -7245,6 +7265,14 @@ t-cb8ca839 = It's a program and runs on your computer with your permissions: use
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
 t-2e99a0b2 = It's a program made by someone else and runs on your computer with your permissions: only install it if you trust who made it.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Stopped: {a0} of {a1} requested
+t-fb1777cc = Stopped: { $a0 } of { $a1 } requested
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} requested: the pipeline searches and downloads
+t-6fecb472 = { $a0 } requested: the pipeline searches and downloads
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: This is the link of an album or a playlist. Paste the link of a single song here.
@@ -11626,10 +11654,6 @@ t-a1266fd8 = No bio yet. Turn on the services in Settings › Services to downlo
 # tr: No lyrics
 t-692a0964 = No lyrics
 
-# pt: Suas mais tocadas
-# tr: Your most played
-t-baccc7d2 = Your most played
-
 # pt: Tocar em seguida
 # tr: Play next
 t-9e3f58ac = Play next
@@ -12070,6 +12094,10 @@ t-982fd560 = { $a0 } replacements · undo
 # tr: {a0} {a1} in the collection. {a2} not: the playlist was created without them.
 t-4ec52d2c = { $a0 } { $a1 } in the collection. { $a2 } not: the playlist was created without them.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · not found in the collection
+t-2160b6a6 = { $a0 } · not found in the collection
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} stars (click the last one again to remove)
 t-b443da18 = { $n } stars (click the last one again to remove)
@@ -12233,6 +12261,42 @@ t-85dc7d82 = app rule
 # pt: regra sua
 # tr: your rule
 t-8587a753 = your rule
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Download all missing ({a0})
+t-4b8b7e89 = Download all missing ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Download “{titulo}”
+t-5c98c22c = Download “{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Most played
+t-cd4950e0 = Most played
+
+# pt: NÃO BAIXADA
+# tr: NOT DOWNLOADED
+t-f706e450 = NOT DOWNLOADED
+
+# pt: PEDIDA
+# tr: REQUESTED
+t-61be62d6 = REQUESTED
+
+# pt: Pedindo {a0} de {a1}
+# tr: Requesting {a0} of {a1}
+t-65d374bc = Requesting { $a0 } of { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: From your plays
+t-49838afb = From your plays
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: From ListenBrainz and your plays
+t-8ead9a5f = From ListenBrainz and your plays
+
+# pt: Procurando as mais ouvidas…
+# tr: Looking up the most played…
+t-4c0ebb5f = Looking up the most played…
 
 # pt: Abrir no navegador
 # tr: Open in browser
@@ -12477,6 +12541,14 @@ t-1f555242 = LRCLIB · only for tracks without lyrics
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} downloaded so far
 t-048e6917 = LRCLIB · { $a0 } downloaded so far
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz and MusicBrainz · the most listened recordings; only the artist's name is sent, nothing about you
+t-9f5901a9 = ListenBrainz and MusicBrainz · the most listened recordings; only the artist's name is sent, nothing about you
+
+# pt: Mais tocadas dos artistas
+# tr: Artists' most played
+t-3068e165 = Artists' most played
 
 # pt: Mostrando o que está tocando
 # tr: Showing what's playing

@@ -92,6 +92,13 @@ app sabe abrir sozinho (as chaves de `--abrir`). Com `--explorar N`, em cada cas
 espalhados, um de cada vez, voltando ao estado do caso. O aleatório escolhe cliques, rolagens, arrastos,
 digitação (com Unicode e texto hostil) e teclas de atalho pela semente.
 
+Os **fluxos** (`fluxo:NOME`, em `bancada/fluxos.rs`) são casos com conferência: cliques de verdade pela árvore e,
+no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório; num cenário
+sem biblioteca ele é pulado (`pulou`). Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
+playlist "Faltando (bancada)" abrem a página certa) e `pop_baixar` ("Mais tocadas" do artista da bancada
+mostra as três que faltam e "Baixar" pede confirmação; com a esteira desligada nada é baixado). O mundo falso
+guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC.
+
 ## Fora dos pacotes publicados
 
 Decisão do usuário (2026-12-21): a bancada é nossa. Vai ao código aberto (`audiophile-rs`), nunca aos pacotes
@@ -109,6 +116,7 @@ recusado.
 - Tela nova (`Tela::TODAS`) e seção nova da configuração entram sozinhas na varredura e na galeria.
 - Diálogo ou menu novo: uma chave em `CAPTURAS` (render/playlists.rs), junto do seu caso em
   `abrir_para_captura_agora`. A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
+- Fluxo novo (clicar e conferir o resultado): um nome em `FLUXOS` e a função em `bancada/fluxos.rs`.
 - Cenário novo: uma linha `cen(...)` em `tools/dev/bancada.py`. Dimensão nova do mundo falso: um campo em
   `Cenario` (`bancada/mundo.rs`) e o que ele faz em `preparar`/`iniciar`.
 - O código: `bancada/mod.rs` (árvore, nomes, problemas, ações), `canal.rs` (o app de verdade), `mundo.rs`

@@ -20,6 +20,7 @@ pub mod letras;
 pub mod logs;
 pub mod migracao;
 pub mod plugins;
+pub mod populares;
 pub mod rede;
 mod relatos;
 pub mod remoto;

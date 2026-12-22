@@ -1524,6 +1524,10 @@ t-9badc48d = Ovdje nema ničega
 # tr: Stavite .lrc pokraj datoteke ili ostavite uključene mrežne tekstove.
 t-d63f84de = Stavite .lrc pokraj datoteke ili ostavite uključene mrežne tekstove.
 
+# pt: Suas mais tocadas
+# tr: Vaše najslušanije
+t-baccc7d2 = Vaše najslušanije
+
 # pt: {n} selecionadas
 # tr: Odabrano: {n}
 t-281990ba = Odabrano: { $n }
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Ograničenje { $a } · slobodno { $b } na telefonu
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Čišćenje uključeno: na PC-u odlazi odavde ono što je došlo preko Sve i nije se puštalo {n} mjeseci.
 t-318a6590 = Čišćenje uključeno: na PC-u odlazi odavde ono što je došlo preko Sve i nije se puštalo { $n } mjeseci.
-
-# pt: Mais tocadas
-# tr: Najslušanije
-t-cd4950e0 = Najslušanije
 
 # pt: Marcados ({n})
 # tr: Označeno ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Vino
 # tr: Pjesma se ponovno prikazuje
 t-e24b8106 = Pjesma se ponovno prikazuje
 
+# pt: Baixar
+# tr: Preuzmi
+t-21840a9a = Preuzmi
+
+# pt: Baixar todas
+# tr: Preuzmi sve
+t-1d15b55d = Preuzmi sve
+
+# pt: Baixar {a0} que faltam?
+# tr: Preuzeti {a0} nedostajućih?
+t-de55c11c = Preuzeti { $a0 } nedostajućih?
+
+# pt: Baixar “{titulo}”?
+# tr: Preuzeti „{titulo}“?
+t-d77983e9 = Preuzeti „{ $titulo }“?
+
 # pt: Coletâneas
 # tr: Kompilacije
 t-f6b31750 = Kompilacije
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Ide u red: prvo dodaci, zatim Soulseek ako nijedan dodatak nema, uz ista pravila kvalitete i istu odredišnu mapu.
+t-82d7c34b = Ide u red: prvo dodaci, zatim Soulseek ako nijedan dodatak nema, uz ista pravila kvalitete i istu odredišnu mapu.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Idu u red jedna po jedna: prvo dodaci, zatim Soulseek, uz ista pravila kvalitete i istu odredišnu mapu. Može se otkazati usred postupka.
+t-504e3fcd = Idu u red jedna po jedna: prvo dodaci, zatim Soulseek, uz ista pravila kvalitete i istu odredišnu mapu. Može se otkazati usred postupka.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Skrivena pjesma: nestaje iz radija i Otkrivanja, a red čekanja je preskače
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } u "{ $PARA_CELULAR }": označi ovaj popis u odabiru uređaj
 # pt: {a0} em {a1}
 # tr: {a0} u {a1}
 t-e3c3560e = { $a0 } u { $a1 }
-
-# pt: Baixar
-# tr: Preuzmi
-t-21840a9a = Preuzmi
 
 # pt: Dados das músicas
 # tr: Podaci o pjesmama
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Ovo je program i radi na vašem računalu s vašim dozvolama: koris
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: To je program koji je napravio netko drugi i radi na tvom računalu s tvojim ovlastima: instaliraj ga samo ako vjeruješ autoru.
 t-2e99a0b2 = To je program koji je napravio netko drugi i radi na tvom računalu s tvojim ovlastima: instaliraj ga samo ako vjeruješ autoru.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Zaustavljeno: {a0} od {a1} traženih
+t-fb1777cc = Zaustavljeno: { $a0 } od { $a1 } traženih
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} traženih: red traži i preuzima
+t-6fecb472 = { $a0 } traženih: red traži i preuzima
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Ova poveznica vodi na album ili playlistu. Ovdje zalijepite poveznicu jedne pjesme.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Još nema biografije. Uključite usluge u Postavke › Usluge za pr
 # tr: Nema teksta
 t-692a0964 = Nema teksta
 
-# pt: Suas mais tocadas
-# tr: Vaše najslušanije
-t-baccc7d2 = Vaše najslušanije
-
 # pt: Tocar em seguida
 # tr: Sviraj sljedeće
 t-9e3f58ac = Sviraj sljedeće
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } zamjena · poništi
 # tr: {a0} {a1} u zbirci. {a2} ne: playlista je stvorena bez njih.
 t-4ec52d2c = { $a0 } { $a1 } u zbirci. { $a2 } ne: playlista je stvorena bez njih.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · nije pronađena u kolekciji
+t-2160b6a6 = { $a0 } · nije pronađena u kolekciji
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: Zvjezdica: {n} (kliknite ponovno na zadnju za uklanjanje)
 t-b443da18 = Zvjezdica: { $n } (kliknite ponovno na zadnju za uklanjanje)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = pravilo aplikacije
 # pt: regra sua
 # tr: tvoje pravilo
 t-8587a753 = tvoje pravilo
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Preuzmi sve nedostajuće ({a0})
+t-4b8b7e89 = Preuzmi sve nedostajuće ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Preuzmi „{titulo}“
+t-5c98c22c = Preuzmi „{ $titulo }“
+
+# pt: Mais tocadas
+# tr: Najslušanije
+t-cd4950e0 = Najslušanije
+
+# pt: NÃO BAIXADA
+# tr: NIJE PREUZETO
+t-f706e450 = NIJE PREUZETO
+
+# pt: PEDIDA
+# tr: TRAŽENO
+t-61be62d6 = TRAŽENO
+
+# pt: Pedindo {a0} de {a1}
+# tr: Traženje {a0} od {a1}
+t-65d374bc = Traženje { $a0 } od { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Iz tvojih reprodukcija
+t-49838afb = Iz tvojih reprodukcija
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Iz ListenBrainza i tvojih reprodukcija
+t-8ead9a5f = Iz ListenBrainza i tvojih reprodukcija
+
+# pt: Procurando as mais ouvidas…
+# tr: Traže se najslušanije…
+t-4c0ebb5f = Traže se najslušanije…
 
 # pt: Abrir no navegador
 # tr: Otvori u pregledniku
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · samo za pjesme bez teksta
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · dosad preuzeto: {a0}
 t-048e6917 = LRCLIB · dosad preuzeto: { $a0 }
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz i MusicBrainz · najslušanije snimke; šalje se samo ime izvođača, ništa o tebi
+t-9f5901a9 = ListenBrainz i MusicBrainz · najslušanije snimke; šalje se samo ime izvođača, ništa o tebi
+
+# pt: Mais tocadas dos artistas
+# tr: Najslušanije kod izvođača
+t-3068e165 = Najslušanije kod izvođača
 
 # pt: Mostrando o que está tocando
 # tr: Prikazuje se što svira

@@ -1524,6 +1524,10 @@ t-9badc48d = Nada aqui
 # tr: Coloque um .lrc junto ao ficheiro ou mantenha as letras online ativadas.
 t-d63f84de = Coloque um .lrc junto ao ficheiro ou mantenha as letras online ativadas.
 
+# pt: Suas mais tocadas
+# tr: As suas mais reproduzidas
+t-baccc7d2 = As suas mais reproduzidas
+
 # pt: {n} selecionadas
 # tr: {n} selecionadas
 t-281990ba = { $n } selecionadas
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Limite de { $a } · { $b } livres no telemóvel
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 t-318a6590 = Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há { $n } meses.
-
-# pt: Mais tocadas
-# tr: Mais tocadas
-t-cd4950e0 = Mais tocadas
 
 # pt: Marcados ({n})
 # tr: Marcados ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Vinho
 # tr: A faixa voltou a aparecer
 t-e24b8106 = A faixa voltou a aparecer
 
+# pt: Baixar
+# tr: Transferir
+t-21840a9a = Transferir
+
+# pt: Baixar todas
+# tr: Descarregar todas
+t-1d15b55d = Descarregar todas
+
+# pt: Baixar {a0} que faltam?
+# tr: Descarregar {a0} em falta?
+t-de55c11c = Descarregar { $a0 } em falta?
+
+# pt: Baixar “{titulo}”?
+# tr: Descarregar “{titulo}”?
+t-d77983e9 = Descarregar “{ $titulo }”?
+
 # pt: Coletâneas
 # tr: Compilações
 t-f6b31750 = Compilações
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Vai para a fila: primeiro os plug-ins, depois o Soulseek se nenhum plug-in o tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+t-82d7c34b = Vai para a fila: primeiro os plug-ins, depois o Soulseek se nenhum plug-in o tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Vão para a fila, uma de cada vez: primeiro os plug-ins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Pode cancelar a meio.
+t-504e3fcd = Vão para a fila, uma de cada vez: primeiro os plug-ins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Pode cancelar a meio.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Faixa oculta: desaparece das rádios e do Descobrir, e a fila salta-a
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } em "{ $PARA_CELULAR }": marque esta lista de reprodução n
 # pt: {a0} em {a1}
 # tr: {a0} em {a1}
 t-e3c3560e = { $a0 } em { $a1 }
-
-# pt: Baixar
-# tr: Transferir
-t-21840a9a = Transferir
 
 # pt: Dados das músicas
 # tr: Dados das músicas
@@ -7248,6 +7268,14 @@ t-cb8ca839 = É um programa e corre no seu computador com as suas permissões: u
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: É um programa feito por outra pessoa e corre no seu computador com as suas permissões: instale-o só se confia em quem o fez.
 t-2e99a0b2 = É um programa feito por outra pessoa e corre no seu computador com as suas permissões: instale-o só se confia em quem o fez.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Parado: {a0} de {a1} pedidas
+t-fb1777cc = Parado: { $a0 } de { $a1 } pedidas
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} pedidas: a fila procura e descarrega
+t-6fecb472 = { $a0 } pedidas: a fila procura e descarrega
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Esta ligação é de um álbum ou de uma lista de reprodução. Aqui vai a ligação de uma só música.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Ainda sem biografia. Ative os serviços em Definições › Serviç
 # tr: Sem letra
 t-692a0964 = Sem letra
 
-# pt: Suas mais tocadas
-# tr: As suas mais reproduzidas
-t-baccc7d2 = As suas mais reproduzidas
-
 # pt: Tocar em seguida
 # tr: Reproduzir a seguir
 t-9e3f58ac = Reproduzir a seguir
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } substitutas · anular
 # tr: {a0} {a1} na coleção. {a2} não: a playlist foi criada sem elas.
 t-4ec52d2c = { $a0 } { $a1 } na coleção. { $a2 } não: a playlist foi criada sem elas.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · não encontrada na coleção
+t-2160b6a6 = { $a0 } · não encontrada na coleção
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} estrelas (clique de novo na última para remover)
 t-b443da18 = { $n } estrelas (clique de novo na última para remover)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = regra da aplicação
 # pt: regra sua
 # tr: regra sua
 t-8587a753 = regra sua
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Descarregar todas as que faltam ({a0})
+t-4b8b7e89 = Descarregar todas as que faltam ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Descarregar “{titulo}”
+t-5c98c22c = Descarregar “{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Mais tocadas
+t-cd4950e0 = Mais tocadas
+
+# pt: NÃO BAIXADA
+# tr: NÃO DESCARREGADA
+t-f706e450 = NÃO DESCARREGADA
+
+# pt: PEDIDA
+# tr: PEDIDA
+t-61be62d6 = PEDIDA
+
+# pt: Pedindo {a0} de {a1}
+# tr: A pedir {a0} de {a1}
+t-65d374bc = A pedir { $a0 } de { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Pelas suas reproduções
+t-49838afb = Pelas suas reproduções
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Pelo ListenBrainz e pelas suas reproduções
+t-8ead9a5f = Pelo ListenBrainz e pelas suas reproduções
+
+# pt: Procurando as mais ouvidas…
+# tr: A procurar as mais ouvidas…
+t-4c0ebb5f = A procurar as mais ouvidas…
 
 # pt: Abrir no navegador
 # tr: Abrir no navegador
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · só para as faixas sem letra
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} transferidas até agora
 t-048e6917 = LRCLIB · { $a0 } transferidas até agora
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre si
+t-9f5901a9 = ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre si
+
+# pt: Mais tocadas dos artistas
+# tr: Mais tocadas dos artistas
+t-3068e165 = Mais tocadas dos artistas
 
 # pt: Mostrando o que está tocando
 # tr: A mostrar o que está a ser reproduzido

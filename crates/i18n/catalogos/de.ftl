@@ -1524,6 +1524,10 @@ t-9badc48d = Nichts hier
 # tr: Lege eine .lrc-Datei neben die Datei oder lass die Online-Songtexte aktiviert.
 t-d63f84de = Lege eine .lrc-Datei neben die Datei oder lass die Online-Songtexte aktiviert.
 
+# pt: Suas mais tocadas
+# tr: Deine meistgespielten
+t-baccc7d2 = Deine meistgespielten
+
 # pt: {n} selecionadas
 # tr: {n} ausgewählt
 t-281990ba = { $n } ausgewählt
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Limit von { $a } · { $b } auf dem Handy frei
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Aufräumen ein: Auf dem PC verlässt alles von Alle, was seit {n} Monaten nicht gespielt wurde, dieses Gerät.
 t-318a6590 = Aufräumen ein: Auf dem PC verlässt alles von Alle, was seit { $n } Monaten nicht gespielt wurde, dieses Gerät.
-
-# pt: Mais tocadas
-# tr: Meistgehört
-t-cd4950e0 = Meistgehört
 
 # pt: Marcados ({n})
 # tr: Markiert ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Wein
 # tr: Der Titel wird wieder angezeigt
 t-e24b8106 = Der Titel wird wieder angezeigt
 
+# pt: Baixar
+# tr: Herunterladen
+t-21840a9a = Herunterladen
+
+# pt: Baixar todas
+# tr: Alle herunterladen
+t-1d15b55d = Alle herunterladen
+
+# pt: Baixar {a0} que faltam?
+# tr: {a0} fehlende herunterladen?
+t-de55c11c = { $a0 } fehlende herunterladen?
+
+# pt: Baixar “{titulo}”?
+# tr: „{titulo}“ herunterladen?
+t-d77983e9 = „{ $titulo }“ herunterladen?
+
 # pt: Coletâneas
 # tr: Compilations
 t-f6b31750 = Compilations
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Er kommt in die Pipeline: zuerst die Plugins, dann Soulseek, falls kein Plugin ihn hat, mit denselben Qualitätsregeln und demselben Zielordner.
+t-82d7c34b = Er kommt in die Pipeline: zuerst die Plugins, dann Soulseek, falls kein Plugin ihn hat, mit denselben Qualitätsregeln und demselben Zielordner.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Sie kommen nacheinander in die Pipeline: zuerst die Plugins, dann Soulseek, mit denselben Qualitätsregeln und demselben Zielordner. Abbrechen ist zwischendurch möglich.
+t-504e3fcd = Sie kommen nacheinander in die Pipeline: zuerst die Plugins, dann Soulseek, mit denselben Qualitätsregeln und demselben Zielordner. Abbrechen ist zwischendurch möglich.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Ausgeblendeter Titel: verschwindet aus Radios und „Entdecken“, und die Warteschlange überspringt ihn
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } in „{ $PARA_CELULAR }“: Markiere diese Playlist bei der
 # pt: {a0} em {a1}
 # tr: {a0} in {a1}
 t-e3c3560e = { $a0 } in { $a1 }
-
-# pt: Baixar
-# tr: Herunterladen
-t-21840a9a = Herunterladen
 
 # pt: Dados das músicas
 # tr: Titeldaten
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Das ist ein Programm, das mit Ihren Berechtigungen auf Ihrem Comput
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Das Programm stammt von jemand anderem und läuft mit deinen Rechten auf deinem Computer: Installiere es nur, wenn du der Quelle vertraust.
 t-2e99a0b2 = Das Programm stammt von jemand anderem und läuft mit deinen Rechten auf deinem Computer: Installiere es nur, wenn du der Quelle vertraust.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Angehalten: {a0} von {a1} angefordert
+t-fb1777cc = Angehalten: { $a0 } von { $a1 } angefordert
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} angefordert: die Pipeline sucht und lädt herunter
+t-6fecb472 = { $a0 } angefordert: die Pipeline sucht und lädt herunter
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Dieser Link stammt von einem Album oder einer Playlist. Fügen Sie hier den Link eines einzelnen Titels ein.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Noch keine Biografie. Schalte die Dienste unter Einstellungen › D
 # tr: Kein Songtext
 t-692a0964 = Kein Songtext
 
-# pt: Suas mais tocadas
-# tr: Deine meistgespielten
-t-baccc7d2 = Deine meistgespielten
-
 # pt: Tocar em seguida
 # tr: Als Nächstes abspielen
 t-9e3f58ac = Als Nächstes abspielen
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } Ersatz · rückgängig
 # tr: {a0} {a1} in der Sammlung. {a2} nicht: Die Playlist wurde ohne sie erstellt.
 t-4ec52d2c = { $a0 } { $a1 } in der Sammlung. { $a2 } nicht: Die Playlist wurde ohne sie erstellt.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · nicht in der Sammlung gefunden
+t-2160b6a6 = { $a0 } · nicht in der Sammlung gefunden
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} Sterne (letzten erneut anklicken zum Entfernen)
 t-b443da18 = { $n } Sterne (letzten erneut anklicken zum Entfernen)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = Regel der App
 # pt: regra sua
 # tr: deine Regel
 t-8587a753 = deine Regel
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Alle fehlenden herunterladen ({a0})
+t-4b8b7e89 = Alle fehlenden herunterladen ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: „{titulo}“ herunterladen
+t-5c98c22c = „{ $titulo }“ herunterladen
+
+# pt: Mais tocadas
+# tr: Meistgehört
+t-cd4950e0 = Meistgehört
+
+# pt: NÃO BAIXADA
+# tr: NICHT HERUNTERGELADEN
+t-f706e450 = NICHT HERUNTERGELADEN
+
+# pt: PEDIDA
+# tr: ANGEFORDERT
+t-61be62d6 = ANGEFORDERT
+
+# pt: Pedindo {a0} de {a1}
+# tr: {a0} von {a1} anfordern
+t-65d374bc = { $a0 } von { $a1 } anfordern
+
+# pt: Pelas suas reproduções
+# tr: Aus deinen Wiedergaben
+t-49838afb = Aus deinen Wiedergaben
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Über ListenBrainz und deine Wiedergaben
+t-8ead9a5f = Über ListenBrainz und deine Wiedergaben
+
+# pt: Procurando as mais ouvidas…
+# tr: Die meistgehörten werden gesucht…
+t-4c0ebb5f = Die meistgehörten werden gesucht…
 
 # pt: Abrir no navegador
 # tr: Im Browser öffnen
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · nur für Titel ohne Songtext
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · bisher {a0} heruntergeladen
 t-048e6917 = LRCLIB · bisher { $a0 } heruntergeladen
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz und MusicBrainz · die meistgehörten Aufnahmen; gesendet wird nur der Künstlername, nichts über dich
+t-9f5901a9 = ListenBrainz und MusicBrainz · die meistgehörten Aufnahmen; gesendet wird nur der Künstlername, nichts über dich
+
+# pt: Mais tocadas dos artistas
+# tr: Meistgespielte der Künstler
+t-3068e165 = Meistgespielte der Künstler
 
 # pt: Mostrando o que está tocando
 # tr: Zeigt, was gerade läuft

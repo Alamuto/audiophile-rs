@@ -4,7 +4,6 @@
 
 use super::colecao::{VAO, plural};
 use super::*;
-use std::rc::Rc;
 
 use crate::paginas_ui::{ABAS_ARTISTA, ABAS_FAIXA, AcaoPagina};
 use core_library::colecao::TipoArtista;
@@ -345,20 +344,10 @@ impl Casca {
         } else {
             match aba {
                 0 => {
-                    // suas mais tocadas e o destaque, lado a lado
+                    // as mais tocadas (popularidade + as suas) e o destaque, lado a lado
                     let mut topo = div().flex().gap(px(28.0)).items_start();
-                    if !pg.mais_tocadas.is_empty() {
-                        let lista = self.lista_mais_tocadas(&pg.mais_tocadas, v, cx);
-                        topo = topo.child(
-                            div()
-                                .flex_1()
-                                .min_w_0()
-                                .flex()
-                                .flex_col()
-                                .gap(px(10.0))
-                                .child(tipo(div(), t().tipo.title2).child(tr!("Suas mais tocadas")))
-                                .child(lista),
-                        );
+                    if let Some(secao) = self.secao_mais_tocadas(&a.nome, &a.faixas, v, cx) {
+                        topo = topo.child(secao);
                     }
                     if let Some(d) = pg.destaque {
                         let mais = c.albuns[d].tocadas > 0;
@@ -474,96 +463,6 @@ impl Casca {
             )
     }
 
-    /// As faixas do artista que você mais tocou: número, capa, título, álbum e quantas vezes.
-    fn lista_mais_tocadas(&mut self, fis: &[usize], v: &V, cx: &mut Context<Self>) -> Div {
-        let Some(c) = self.colecao.clone() else { return div() };
-        let ids: Rc<Vec<i64>> = Rc::new(fis.iter().map(|&i| c.faixas[i].id).collect());
-        let mut l = div().flex().flex_col();
-        for (pos, &fi) in fis.iter().enumerate() {
-            let f = &c.faixas[fi];
-            let chave = format!("h_mt{pos}");
-            let h = self.v(&chave, 0.0);
-            let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
-            let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, v, cx);
-            let ids = ids.clone();
-            l = l.child(
-                div()
-                    .id(("mt", pos))
-                    .h(px(54.0))
-                    .px(px(10.0))
-                    .rounded(px(t().raio.medium))
-                    .bg(if esta {
-                        v.ac_a(0.10 + 0.04 * h)
-                    } else {
-                        hsla(com_alfa(v.p.text, 0.05 * h))
-                    })
-                    .flex()
-                    .items_center()
-                    .gap(px(14.0))
-                    .cursor_pointer()
-                    .child(div().w(px(20.0)).flex().justify_center().child(if h > 0.5 {
-                        ico("play", 14.0, v.texto()).into_any_element()
-                    } else {
-                        tipo(div(), t().tipo.callout)
-                            .font_features(tnum())
-                            .text_color(v.tenue())
-                            .child((pos + 1).to_string())
-                            .into_any_element()
-                    }))
-                    .child(capa)
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .flex()
-                            .flex_col()
-                            .child(
-                                tipo(div(), t().tipo.body)
-                                    .truncate()
-                                    .font_weight(peso(550.0))
-                                    .text_color(if esta { v.ac() } else { v.texto() })
-                                    .child(f.titulo_ou_arquivo().to_owned()),
-                            )
-                            .child(
-                                tipo(div(), t().tipo.caption)
-                                    .truncate()
-                                    .text_color(v.fraco())
-                                    .child(f.album.clone()),
-                            ),
-                    )
-                    .child(
-                        tipo(div(), t().tipo.caption)
-                            .font_features(tnum())
-                            .text_color(v.tenue())
-                            .child(plural(f.tocada_vezes as usize, tr!("vez"), tr!("vezes"))),
-                    )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_mouse_down(
-                        MouseButton::Right,
-                        cx.listener(move |me, e: &MouseDownEvent, _, cx| {
-                            me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
-                            cx.notify();
-                        }),
-                    )
-                    .on_click(cx.listener(move |me, _, w, cx| {
-                        me.executar(
-                            &Acao::TocarIds {
-                                ids: ids.to_vec(),
-                                inicio: pos,
-                                aleatorio: false,
-                            },
-                            w,
-                            cx,
-                        );
-                    })),
-            );
-        }
-        l
-    }
-
     /// O Destaque: o álbum que você mais toca dele (ou o último que chegou), grande.
     fn cartao_destaque(&mut self, ai: usize, mais: bool, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let Some(c) = self.colecao.clone() else {
@@ -604,7 +503,12 @@ impl Casca {
                             } else {
                                 tr!("CHEGOU POR ÚLTIMO")
                             }))
-                            .child(tipo(div(), t().tipo.headline).line_clamp(2).child(a.titulo.clone()))
+                            .child(
+                                tipo(div(), t().tipo.headline)
+                                    .line_clamp(2)
+                                    .text_ellipsis()
+                                    .child(a.titulo.clone()),
+                            )
                             .child(
                                 tipo(div(), t().tipo.caption).text_color(v.fraco()).child(
                                     [

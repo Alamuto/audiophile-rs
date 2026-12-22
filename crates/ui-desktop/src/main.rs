@@ -67,6 +67,7 @@ mod nomes_ui;
 mod pacote;
 mod paginas_ui;
 mod plugins_ui;
+mod populares_ui;
 mod procurar_ui;
 mod render;
 mod repetidas_ui;

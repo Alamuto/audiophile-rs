@@ -1524,6 +1524,10 @@ t-9badc48d = Không có gì ở đây
 # tr: Đặt một tệp .lrc cạnh tệp nhạc, hoặc bật lời bài hát trực tuyến.
 t-d63f84de = Đặt một tệp .lrc cạnh tệp nhạc, hoặc bật lời bài hát trực tuyến.
 
+# pt: Suas mais tocadas
+# tr: Nghe nhiều nhất của bạn
+t-baccc7d2 = Nghe nhiều nhất của bạn
+
 # pt: {n} selecionadas
 # tr: Đã chọn {n}
 t-281990ba = Đã chọn { $n }
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Giới hạn { $a } · còn trống { $b } trên điện thoại
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Dọn dẹp đang bật: trên PC, những gì được thêm qua Tất cả và {n} tháng chưa nghe sẽ rời khỏi đây.
 t-318a6590 = Dọn dẹp đang bật: trên PC, những gì được thêm qua Tất cả và { $n } tháng chưa nghe sẽ rời khỏi đây.
-
-# pt: Mais tocadas
-# tr: Nghe nhiều nhất
-t-cd4950e0 = Nghe nhiều nhất
 
 # pt: Marcados ({n})
 # tr: Đã đánh dấu ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Rượu vang
 # tr: Bài hát đã hiện lại
 t-e24b8106 = Bài hát đã hiện lại
 
+# pt: Baixar
+# tr: Tải về
+t-21840a9a = Tải về
+
+# pt: Baixar todas
+# tr: Tải tất cả
+t-1d15b55d = Tải tất cả
+
+# pt: Baixar {a0} que faltam?
+# tr: Tải {a0} mục còn thiếu?
+t-de55c11c = Tải { $a0 } mục còn thiếu?
+
+# pt: Baixar “{titulo}”?
+# tr: Tải “{titulo}”?
+t-d77983e9 = Tải “{ $titulo }”?
+
 # pt: Coletâneas
 # tr: Tuyển tập
 t-f6b31750 = Tuyển tập
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Mục này được chuyển vào hàng đợi: trước tiên là plugin, sau đó là Soulseek nếu không plugin nào có, với cùng quy tắc chất lượng và cùng thư mục đích.
+t-82d7c34b = Mục này được chuyển vào hàng đợi: trước tiên là plugin, sau đó là Soulseek nếu không plugin nào có, với cùng quy tắc chất lượng và cùng thư mục đích.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Các mục này được đưa vào hàng đợi lần lượt: trước tiên là plugin, sau đó là Soulseek, với cùng quy tắc chất lượng và cùng thư mục đích. Có thể hủy giữa chừng.
+t-504e3fcd = Các mục này được đưa vào hàng đợi lần lượt: trước tiên là plugin, sau đó là Soulseek, với cùng quy tắc chất lượng và cùng thư mục đích. Có thể hủy giữa chừng.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Bài hát đã ẩn: biến mất khỏi radio và Khám phá, và danh sách chờ sẽ bỏ qua
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } trong “{ $PARA_CELULAR }”: đánh dấu danh sách phá
 # pt: {a0} em {a1}
 # tr: {a0} trong {a1}
 t-e3c3560e = { $a0 } trong { $a1 }
-
-# pt: Baixar
-# tr: Tải về
-t-21840a9a = Tải về
 
 # pt: Dados das músicas
 # tr: Dữ liệu bài hát
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Đây là một chương trình, chạy trên máy tính của bạ
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Đây là chương trình do người khác làm và chạy trên máy tính của bạn với quyền của bạn: chỉ cài nếu bạn tin người làm ra nó.
 t-2e99a0b2 = Đây là chương trình do người khác làm và chạy trên máy tính của bạn với quyền của bạn: chỉ cài nếu bạn tin người làm ra nó.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Đã dừng: {a0}/{a1} mục đã yêu cầu
+t-fb1777cc = Đã dừng: { $a0 }/{ $a1 } mục đã yêu cầu
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} mục đã yêu cầu: hàng đợi tìm và tải
+t-6fecb472 = { $a0 } mục đã yêu cầu: hàng đợi tìm và tải
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Liên kết này là của một album hoặc playlist. Hãy dán liên kết của một bài hát duy nhất vào đây.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Chưa có tiểu sử. Hãy bật các dịch vụ trong Cài đặ
 # tr: Không có lời
 t-692a0964 = Không có lời
 
-# pt: Suas mais tocadas
-# tr: Nghe nhiều nhất của bạn
-t-baccc7d2 = Nghe nhiều nhất của bạn
-
 # pt: Tocar em seguida
 # tr: Phát tiếp theo
 t-9e3f58ac = Phát tiếp theo
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } bản thay thế · hoàn tác
 # tr: {a0} {a1} trong bộ sưu tập. {a2} không có: playlist được tạo mà không có chúng.
 t-4ec52d2c = { $a0 } { $a1 } trong bộ sưu tập. { $a2 } không có: playlist được tạo mà không có chúng.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · không có trong bộ sưu tập
+t-2160b6a6 = { $a0 } · không có trong bộ sưu tập
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} sao (nhấp lại vào sao cuối để bỏ)
 t-b443da18 = { $n } sao (nhấp lại vào sao cuối để bỏ)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = quy tắc của ứng dụng
 # pt: regra sua
 # tr: quy tắc của bạn
 t-8587a753 = quy tắc của bạn
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Tải tất cả mục còn thiếu ({a0})
+t-4b8b7e89 = Tải tất cả mục còn thiếu ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Tải “{titulo}”
+t-5c98c22c = Tải “{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Nghe nhiều nhất
+t-cd4950e0 = Nghe nhiều nhất
+
+# pt: NÃO BAIXADA
+# tr: CHƯA TẢI
+t-f706e450 = CHƯA TẢI
+
+# pt: PEDIDA
+# tr: ĐÃ YÊU CẦU
+t-61be62d6 = ĐÃ YÊU CẦU
+
+# pt: Pedindo {a0} de {a1}
+# tr: Đang yêu cầu {a0}/{a1}
+t-65d374bc = Đang yêu cầu { $a0 }/{ $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Theo lượt phát của bạn
+t-49838afb = Theo lượt phát của bạn
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Theo ListenBrainz và lượt phát của bạn
+t-8ead9a5f = Theo ListenBrainz và lượt phát của bạn
+
+# pt: Procurando as mais ouvidas…
+# tr: Đang tìm các bài nghe nhiều nhất…
+t-4c0ebb5f = Đang tìm các bài nghe nhiều nhất…
 
 # pt: Abrir no navegador
 # tr: Mở trong trình duyệt
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · chỉ cho các bài hát không có lời
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · đã tải {a0} bài cho đến nay
 t-048e6917 = LRCLIB · đã tải { $a0 } bài cho đến nay
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz và MusicBrainz · các bản ghi nghe nhiều nhất; chỉ tên nghệ sĩ được gửi đi, không có thông tin nào về bạn
+t-9f5901a9 = ListenBrainz và MusicBrainz · các bản ghi nghe nhiều nhất; chỉ tên nghệ sĩ được gửi đi, không có thông tin nào về bạn
+
+# pt: Mais tocadas dos artistas
+# tr: Nghệ sĩ được nghe nhiều nhất
+t-3068e165 = Nghệ sĩ được nghe nhiều nhất
 
 # pt: Mostrando o que está tocando
 # tr: Đang hiển thị bài đang phát

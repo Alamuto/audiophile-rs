@@ -1524,6 +1524,10 @@ t-9badc48d = Li vir tiştek tune
 # tr: Pelek .lrc li kêleka pelê deyne, an şiirên serhêl vekirî bihêle.
 t-d63f84de = Pelek .lrc li kêleka pelê deyne, an şiirên serhêl vekirî bihêle.
 
+# pt: Suas mais tocadas
+# tr: Ya herî zêde lêdayî
+t-baccc7d2 = Ya herî zêde lêdayî
+
 # pt: {n} selecionadas
 # tr: {n} hilbijartî
 t-281990ba = { $n } hilbijartî
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Sînor { $a } · { $b } vala li ser telefonê
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Paqijkirin vekirî ye: li PC, ya ku bi Hemû hatiye û {n} meh e nehatiye lêdan ji vir derdikeve.
 t-318a6590 = Paqijkirin vekirî ye: li PC, ya ku bi Hemû hatiye û { $n } meh e nehatiye lêdan ji vir derdikeve.
-
-# pt: Mais tocadas
-# tr: Yên herî zêde hatine guhdarîkirin
-t-cd4950e0 = Yên herî zêde hatine guhdarîkirin
 
 # pt: Marcados ({n})
 # tr: Nîşankirî ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Şerab
 # tr: Stran dîsa xuya dike
 t-e24b8106 = Stran dîsa xuya dike
 
+# pt: Baixar
+# tr: Dakêşe
+t-21840a9a = Dakêşe
+
+# pt: Baixar todas
+# tr: هەموو دابگرە
+t-1d15b55d = هەموو دابگرە
+
+# pt: Baixar {a0} que faltam?
+# tr: {a0} دانە کەمەکان دابگیرێن؟
+t-de55c11c = { $a0 } دانە کەمەکان دابگیرێن؟
+
+# pt: Baixar “{titulo}”?
+# tr: «{titulo}» دابگیرێت؟
+t-d77983e9 = «{ $titulo }» دابگیرێت؟
+
 # pt: Coletâneas
 # tr: Berhevok
 t-f6b31750 = Berhevok
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: دەچێتە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek ئەگەر هیچ پلەگینێک نەیبوو، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست.
+t-82d7c34b = دەچێتە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek ئەگەر هیچ پلەگینێک نەیبوو، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: یەک یەک دەچنە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست. لە ناوەڕاستدا دەتوانرێت هەڵوەشێنرێتەوە.
+t-504e3fcd = یەک یەک دەچنە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست. لە ناوەڕاستدا دەتوانرێت هەڵوەشێنرێتەوە.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Strana veşartî: ji radyoyan û Vekolînê diçe, û rêz wê derbaz dike
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } di "{ $PARA_CELULAR }": vê lîsteyê di hilbijartina amûr
 # pt: {a0} em {a1}
 # tr: {a0} di {a1} de
 t-e3c3560e = { $a0 } di { $a1 } de
-
-# pt: Baixar
-# tr: Dakêşe
-t-21840a9a = Dakêşe
 
 # pt: Dados das músicas
 # tr: Daneyên stranan
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Ew bernameyek e û li ser komputera te bi destûrên te dixebite: t
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Ev bername ji aliyê kesekî din ve hatiye çêkirin û bi destûrên te li ser komputera te dixebite: tenê heke bi çêkerê bawer î, wê saz bike.
 t-2e99a0b2 = Ev bername ji aliyê kesekî din ve hatiye çêkirin û bi destûrên te li ser komputera te dixebite: tenê heke bi çêkerê bawer î, wê saz bike.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: وەستاوە: {a0} لە {a1} داواکراو
+t-fb1777cc = وەستاوە: { $a0 } لە { $a1 } داواکراو
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} داواکراو: ڕیزەکە دەگەڕێت و دادەگرێت
+t-6fecb472 = { $a0 } داواکراو: ڕیزەکە دەگەڕێت و دادەگرێت
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Ev girêdan ji albûmekê an lîsteyekê ye. Li vir tenê girêdana yek stranê bixe.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Hê jînenîgarî tune. Ji bo dakêşanê xizmetan di Mîhengan ›
 # tr: Gotin tune
 t-692a0964 = Gotin tune
 
-# pt: Suas mais tocadas
-# tr: Ya herî zêde lêdayî
-t-baccc7d2 = Ya herî zêde lêdayî
-
 # pt: Tocar em seguida
 # tr: Dûv re lê bide
 t-9e3f58ac = Dûv re lê bide
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } جێگرەوە · هەڵوەشاندنەوە
 # tr: {a0} {a1} di berhevokê de ne. {a2} nehatin: lîste bê wan hat çêkirin.
 t-4ec52d2c = { $a0 } { $a1 } di berhevokê de ne. { $a2 } nehatin: lîste bê wan hat çêkirin.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · لە کۆمەڵەکەدا نەدۆزرایەوە
+t-2160b6a6 = { $a0 } · لە کۆمەڵەکەدا نەدۆزرایەوە
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} stêr (li stêrka dawî dîsa bikirtînin da ku jê bibe)
 t-b443da18 = { $n } stêr (li stêrka dawî dîsa bikirtînin da ku jê bibe)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = rêzika sepanê
 # pt: regra sua
 # tr: rêzika te
 t-8587a753 = rêzika te
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: هەموو کەمەکان دابگرە ({a0})
+t-4b8b7e89 = هەموو کەمەکان دابگرە ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: «{titulo}» دابگرە
+t-5c98c22c = «{ $titulo }» دابگرە
+
+# pt: Mais tocadas
+# tr: Yên herî zêde hatine guhdarîkirin
+t-cd4950e0 = Yên herî zêde hatine guhdarîkirin
+
+# pt: NÃO BAIXADA
+# tr: دانەبەزێنراوە
+t-f706e450 = دانەبەزێنراوە
+
+# pt: PEDIDA
+# tr: داواکراوە
+t-61be62d6 = داواکراوە
+
+# pt: Pedindo {a0} de {a1}
+# tr: داواکردنی {a0} لە {a1}
+t-65d374bc = داواکردنی { $a0 } لە { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: لە پەخشەکانی تۆ
+t-49838afb = لە پەخشەکانی تۆ
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: لە ListenBrainz و پەخشەکانی تۆ
+t-8ead9a5f = لە ListenBrainz و پەخشەکانی تۆ
+
+# pt: Procurando as mais ouvidas…
+# tr: بەدواداگەڕان بۆ زۆرترین گوێلێبوو…
+t-4c0ebb5f = بەدواداگەڕان بۆ زۆرترین گوێلێبوو…
 
 # pt: Abrir no navegador
 # tr: Di gerokê de veke
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · tenê ji bo stranên bê gotin
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · heta niha {a0} hatin dakêşandin
 t-048e6917 = LRCLIB · heta niha { $a0 } hatin dakêşandin
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz و MusicBrainz · زۆرترین گوێلێبووەکان؛ تەنها ناوی هونەرمەند دەنێردرێت، هیچ شتێک دەربارەی تۆ نا
+t-9f5901a9 = ListenBrainz و MusicBrainz · زۆرترین گوێلێبووەکان؛ تەنها ناوی هونەرمەند دەنێردرێت، هیچ شتێک دەربارەی تۆ نا
+
+# pt: Mais tocadas dos artistas
+# tr: زۆرترین پەخش لای هونەرمەندەکان
+t-3068e165 = زۆرترین پەخش لای هونەرمەندەکان
 
 # pt: Mostrando o que está tocando
 # tr: Nîşandana ya ku tê lêdan

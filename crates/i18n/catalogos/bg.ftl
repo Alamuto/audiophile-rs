@@ -1524,6 +1524,10 @@ t-9badc48d = Тук няма нищо
 # tr: Сложете .lrc до файла или оставете включени текстовете онлайн.
 t-d63f84de = Сложете .lrc до файла или оставете включени текстовете онлайн.
 
+# pt: Suas mais tocadas
+# tr: Най-слушаните ви
+t-baccc7d2 = Най-слушаните ви
+
 # pt: {n} selecionadas
 # tr: {n} избрани
 t-281990ba = { $n } избрани
@@ -2027,10 +2031,6 @@ t-b4ca0a3c = Лимит { $a } · свободни { $b } на телефона
 # pt: Limpeza ligada no PC: sai daqui o que veio por Tudo e não toca há {n} meses.
 # tr: Почистването е включено: на PC от това, което е дошло чрез „Всички“ и не е пускано от {n} месеца, излиза оттук.
 t-318a6590 = Почистването е включено: на PC от това, което е дошло чрез „Всички“ и не е пускано от { $n } месеца, излиза оттук.
-
-# pt: Mais tocadas
-# tr: Най-слушани
-t-cd4950e0 = Най-слушани
 
 # pt: Marcados ({n})
 # tr: Отметнати ({n})
@@ -7057,9 +7057,33 @@ t-9d9adfab = Вино
 # tr: Песента се показва отново
 t-e24b8106 = Песента се показва отново
 
+# pt: Baixar
+# tr: Изтегли
+t-21840a9a = Изтегли
+
+# pt: Baixar todas
+# tr: Изтегли всички
+t-1d15b55d = Изтегли всички
+
+# pt: Baixar {a0} que faltam?
+# tr: Да се изтеглят ли {a0} липсващи?
+t-de55c11c = Да се изтеглят ли { $a0 } липсващи?
+
+# pt: Baixar “{titulo}”?
+# tr: Да се изтегли ли „{titulo}“?
+t-d77983e9 = Да се изтегли ли „{ $titulo }“?
+
 # pt: Coletâneas
 # tr: Компилации
 t-f6b31750 = Компилации
+
+# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
+# tr: Тя отива в опашката: първо плъгините, после Soulseek, ако никой плъгин няма записа, със същите правила за качество и същата целева папка.
+t-82d7c34b = Тя отива в опашката: първо плъгините, после Soulseek, ако никой плъгин няма записа, със същите правила за качество и същата целева папка.
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Те отиват в опашката една по една: първо плъгините, после Soulseek, със същите правила за качество и същата целева папка. Можете да отмените по средата.
+t-504e3fcd = Те отиват в опашката една по една: първо плъгините, после Soulseek, със същите правила за качество и същата целева папка. Можете да отмените по средата.
 
 # pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
 # tr: Скрита песен: изчезва от радиата и от „Открий“, а опашката я прескача
@@ -7100,10 +7124,6 @@ t-757381d2 = { $a0 } в „{ $PARA_CELULAR }“: маркирай този пл�
 # pt: {a0} em {a1}
 # tr: {a0} в {a1}
 t-e3c3560e = { $a0 } в { $a1 }
-
-# pt: Baixar
-# tr: Изтегли
-t-21840a9a = Изтегли
 
 # pt: Dados das músicas
 # tr: Данни за песните
@@ -7248,6 +7268,14 @@ t-cb8ca839 = Това е програма и работи на компютър�
 # pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
 # tr: Това е програма, направена от друг човек, и работи на компютъра ти с твоите права: инсталирай я само ако вярваш на автора.
 t-2e99a0b2 = Това е програма, направена от друг човек, и работи на компютъра ти с твоите права: инсталирай я само ако вярваш на автора.
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Спряно: {a0} от {a1} заявени
+t-fb1777cc = Спряно: { $a0 } от { $a1 } заявени
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} заявени: опашката търси и изтегля
+t-6fecb472 = { $a0 } заявени: опашката търси и изтегля
 
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Този линк е към албум или плейлист. Тук поставете линк на една песен.
@@ -11629,10 +11657,6 @@ t-a1266fd8 = Още няма биография. Включете услугит
 # tr: Без текст
 t-692a0964 = Без текст
 
-# pt: Suas mais tocadas
-# tr: Най-слушаните ви
-t-baccc7d2 = Най-слушаните ви
-
 # pt: Tocar em seguida
 # tr: Пусни след това
 t-9e3f58ac = Пусни след това
@@ -12073,6 +12097,10 @@ t-982fd560 = { $a0 } заместители · отмяна
 # tr: {a0} {a1} в колекцията. {a2} не: плейлистът е създаден без тях.
 t-4ec52d2c = { $a0 } { $a1 } в колекцията. { $a2 } не: плейлистът е създаден без тях.
 
+# pt: {a0} · não encontrada na coleção
+# tr: {a0} · не е намерена в колекцията
+t-2160b6a6 = { $a0 } · не е намерена в колекцията
+
 # pt: {n} estrelas (clique na última de novo para tirar)
 # tr: {n} звезди (щракнете пак върху последната, за да махнете)
 t-b443da18 = { $n } звезди (щракнете пак върху последната, за да махнете)
@@ -12236,6 +12264,42 @@ t-85dc7d82 = правило на приложението
 # pt: regra sua
 # tr: твое правило
 t-8587a753 = твое правило
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Изтегли всички липсващи ({a0})
+t-4b8b7e89 = Изтегли всички липсващи ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Изтегли „{titulo}“
+t-5c98c22c = Изтегли „{ $titulo }“
+
+# pt: Mais tocadas
+# tr: Най-слушани
+t-cd4950e0 = Най-слушани
+
+# pt: NÃO BAIXADA
+# tr: НЕ Е ИЗТЕГЛЕНА
+t-f706e450 = НЕ Е ИЗТЕГЛЕНА
+
+# pt: PEDIDA
+# tr: ЗАЯВЕНА
+t-61be62d6 = ЗАЯВЕНА
+
+# pt: Pedindo {a0} de {a1}
+# tr: Заявяване на {a0} от {a1}
+t-65d374bc = Заявяване на { $a0 } от { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: От вашите възпроизвеждания
+t-49838afb = От вашите възпроизвеждания
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: От ListenBrainz и вашите възпроизвеждания
+t-8ead9a5f = От ListenBrainz и вашите възпроизвеждания
+
+# pt: Procurando as mais ouvidas…
+# tr: Търсим най-слушаните…
+t-4c0ebb5f = Търсим най-слушаните…
 
 # pt: Abrir no navegador
 # tr: Отвори в браузъра
@@ -12480,6 +12544,14 @@ t-1f555242 = LRCLIB · само за песни без текст
 # pt: LRCLIB · {a0} baixadas até agora
 # tr: LRCLIB · {a0} изтеглени досега
 t-048e6917 = LRCLIB · { $a0 } изтеглени досега
+
+# pt: ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+# tr: ListenBrainz и MusicBrainz · най-слушаните записи; изпраща се само името на изпълнителя, нищо за вас
+t-9f5901a9 = ListenBrainz и MusicBrainz · най-слушаните записи; изпраща се само името на изпълнителя, нищо за вас
+
+# pt: Mais tocadas dos artistas
+# tr: Най-слушани при изпълнителите
+t-3068e165 = Най-слушани при изпълнителите
 
 # pt: Mostrando o que está tocando
 # tr: Показва се какво свири

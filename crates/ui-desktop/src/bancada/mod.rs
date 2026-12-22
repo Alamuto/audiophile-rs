@@ -14,6 +14,7 @@
 pub mod canal;
 #[cfg(feature = "bancada")]
 mod falsos;
+mod fluxos;
 #[cfg(feature = "bancada")]
 mod maquina;
 #[cfg(feature = "bancada")]
@@ -587,6 +588,9 @@ pub fn casos() -> Vec<String> {
     }
     for k in crate::render::playlists::CAPTURAS {
         v.push(format!("abrir:{k}"));
+    }
+    for k in fluxos::FLUXOS {
+        v.push(format!("fluxo:{k}"));
     }
     v
 }
