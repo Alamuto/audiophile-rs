@@ -80,6 +80,7 @@ mod social_ui;
 mod sons;
 mod spotify_ui;
 mod tokens;
+mod verificacoes_ui;
 mod verificador_ui;
 mod zoom;
 

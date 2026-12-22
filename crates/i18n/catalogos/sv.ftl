@@ -4100,6 +4100,86 @@ t-5ef1cd09 = det här spåret finns inte längre i datorns samling
 # tr: filen går inte att nå på datorn (är disken ansluten?)
 t-be04580d = filen går inte att nå på datorn (är disken ansluten?)
 
+# pt: Desligado
+# tr: Av
+t-e7641a39 = Av
+
+# pt: PC parado
+# tr: Datorn vilar
+t-dd578097 = Datorn vilar
+
+# pt: Toda semana
+# tr: Varje vecka
+t-7ac55976 = Varje vecka
+
+# pt: Todo dia
+# tr: Varje dag
+t-04757f63 = Varje dag
+
+# pt: Capa
+# tr: Omslag
+t-374f724e = Omslag
+
+# pt: Número
+# tr: Nummer
+t-c03a9d65 = Nummer
+
+# pt: Dados e metadados
+# tr: Data och metadata
+t-6e0ba2fb = Data och metadata
+
+# pt: Letras
+# tr: Texter
+t-9fba25b8 = Texter
+
+# pt: Versões melhores
+# tr: Bättre versioner
+t-e16347fa = Bättre versioner
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: det föreslagna omslaget är varken JPEG eller PNG
+t-301e9a89 = det föreslagna omslaget är varken JPEG eller PNG
+
+# pt: a capa sugerida sumiu
+# tr: det föreslagna omslaget är borta
+t-e1887942 = det föreslagna omslaget är borta
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: den gamla versionen finns inte längre i _substituidos
+t-966c1ec1 = den gamla versionen finns inte längre i _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: den tidigare versionen är tillbaka; den nya finns i _substituidos
+t-bb4b9e23 = den tidigare versionen är tillbaka; den nya finns i _substituidos
+
+# pt: este resultado não existe mais
+# tr: det här resultatet finns inte längre
+t-bda4352c = det här resultatet finns inte längre
+
+# pt: letra guardada
+# tr: sparad låttext
+t-41c5a99a = sparad låttext
+
+# pt: ligue a esteira para trocar a versão
+# tr: slå på pipelinen för att byta version
+t-e6baf56e = slå på pipelinen för att byta version
+
+# pt: o pedido da troca não existe mais
+# tr: begäran om byte finns inte längre
+t-97dc6e2e = begäran om byte finns inte längre
+
+# pt: troca cancelada antes de chegar
+# tr: bytet avbröts innan det kom fram
+t-9ea78836 = bytet avbröts innan det kom fram
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: byte begärt av pipelinen ({plugin})
+t-7bf26dde = byte begärt av pipelinen ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} fält skrivna
+t-cc51d545 = { $n } fält skrivna
+
 # pt: Nada para desfazer
 # tr: Inget att ångra
 t-014be083 = Inget att ångra
@@ -4864,6 +4944,10 @@ t-862a694f = Guide
 # tr: Granskaren
 t-aafd9c75 = Granskaren
 
+# pt: Verificações
+# tr: Kontroller
+t-cbf8ea2e = Kontroller
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia och Wikimedia Commons
 t-25b0411e = Wikipedia och Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Album
 # pt: “{nome}” fora da fila
 # tr: ”{nome}” borttagen från kön
 t-e3f73788 = ”{ $nome }” borttagen från kön
+
+# pt: Sincronizada
+# tr: Synkad
+t-31adee86 = Synkad
 
 # pt: Adicionar à fila
 # tr: Lägg till i kön
@@ -7245,10 +7333,6 @@ t-52d090bf = Installera { $nome }?
 # tr: Installera {n} tillägg?
 t-d1a9d4f0 = Installera { $n } tillägg?
 
-# pt: Letras
-# tr: Texter
-t-9fba25b8 = Texter
-
 # pt: Links
 # tr: Länkar
 t-9202088e = Länkar
@@ -7552,10 +7636,6 @@ t-596718e9 = Kopiera länk
 # pt: Desligada
 # tr: Av
 t-f16429f7 = Av
-
-# pt: Desligado
-# tr: Av
-t-e7641a39 = Av
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: De kom från den här PC:n och finns inte i det nya valet. De stannar på PC:n och kommer tillbaka till enheten om du väljer dem igen. Det som redan fanns i enheten rörs inte.
@@ -8880,10 +8960,6 @@ t-264e017e = Sök på Soulseek och välj själv
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Varje mapp är ett album: bra för samlingar med rörig taggning
 t-afe49416 = Varje mapp är ett album: bra för samlingar med rörig taggning
-
-# pt: Capa
-# tr: Omslag
-t-374f724e = Omslag
 
 # pt: Capa das playlists
 # tr: Spellistornas omslag
@@ -12477,10 +12553,6 @@ t-bf378159 = Sök
 # tr: Sök efter en låt eller klistra in en länk till en låt, ett album eller en spellista från Spotify eller YouTube. Allt du hämtar går via Pipelinen.
 t-43eff7b5 = Sök efter en låt eller klistra in en länk till en låt, ett album eller en spellista från Spotify eller YouTube. Allt du hämtar går via Pipelinen.
 
-# pt: Sincronizada
-# tr: Synkad
-t-31adee86 = Synkad
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Spela en låt eller använd dess meny.
 t-27b000bd = Spela en låt eller använd dess meny.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Tillbaka (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · inget plugin för: {q}
+t-c1ffeb3d = {""} · inget plugin för: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} tillämpade själva
+t-37235977 = {""} · { $n } tillämpade själva
+
+# pt: (vazio)
+# tr: (tom)
+t-ee093fd3 = (tom)
+
+# pt: Aceitar
+# tr: Acceptera
+t-939b2c3a = Acceptera
+
+# pt: Aceitar a faixa toda
+# tr: Acceptera hela spåret
+t-6bfca34c = Acceptera hela spåret
+
+# pt: Aceitar todas
+# tr: Acceptera alla
+t-b32e8ffd = Acceptera alla
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Inte kontrollerat än. Det tar en stund: ett spår i taget, i pluginens takt.
+t-ff4f4168 = Inte kontrollerat än. Det tar en stund: ett spår i taget, i pluginens takt.
+
+# pt: Automático ou só sugerir
+# tr: Automatisk eller bara föreslå
+t-2017793e = Automatisk eller bara föreslå
+
+# pt: Dados ({n})
+# tr: Data ({n})
+t-f0d4f2ab = Data ({ $n })
+
+# pt: Desfeita
+# tr: Ångrad
+t-f0e591c6 = Ångrad
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Väntar på sin tur: pluginen laddar ner via pipelinen
+t-c9c2d406 = Väntar på sin tur: pluginen laddar ner via pipelinen
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Spår utan låttext eller tider letar efter en synkad version. Instrumental är bra.
+t-df2ac9d6 = Spår utan låttext eller tider letar efter en synkad version. Instrumental är bra.
+
+# pt: Ignorar todas
+# tr: Ignorera alla
+t-b9df0180 = Ignorera alla
+
+# pt: Letras ({n})
+# tr: Låttexter ({n})
+t-593f5c0b = Låttexter ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Slå på minst en av kontrollerna nedan
+t-58980e79 = Slå på minst en av kontrollerna nedan
+
+# pt: Nada para revisar
+# tr: Inget att granska
+t-fb362039 = Inget att granska
+
+# pt: Nunca mais sugerir
+# tr: Föreslå aldrig igen
+t-d6a03799 = Föreslå aldrig igen
+
+# pt: Não é instrumental
+# tr: Inte instrumental
+t-9467e3e4 = Inte instrumental
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Resultaten visas här så snart pluginen svarar.
+t-a94d52d9 = Resultaten visas här så snart pluginen svarar.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Datorn vilar: efter {n} min utan användning, bara med laddare.
+t-3d55bbba = Datorn vilar: efter { $n } min utan användning, bara med laddare.
+
+# pt: Pausada
+# tr: Pausad
+t-b665dc9a = Pausad
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: När en kontroll hittar något bättre visas det här så att du kan bestämma.
+t-3a3bbc15 = När en kontroll hittar något bättre visas det här så att du kan bestämma.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Följer pluginernas takt och väntar på sin tur när pipelinen laddar ner åt dem.
+t-494e6525 = Följer pluginernas takt och väntar på sin tur när pipelinen laddar ner åt dem.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Förlustfritt slår förlustbehäftat; sedan fler bitar och samplingsfrekvens; sedan samma master. Den gamla hamnar i _substituidos och bytet kan ångras.
+t-759b53ca = Förlustfritt slår förlustbehäftat; sedan fler bitar och samplingsfrekvens; sedan samma master. Den gamla hamnar i _substituidos och bytet kan ångras.
+
+# pt: Simples
+# tr: Enkel
+t-0e010f84 = Enkel
+
+# pt: Só sugerir
+# tr: Bara föreslå
+t-4616fa79 = Bara föreslå
+
+# pt: Todas ({n})
+# tr: Alla ({n})
+t-60669aa3 = Alla ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Titel, artist, album, år, nummer, genre och omslag, fält för fält.
+t-888cf00c = Titel, artist, album, år, nummer, genre och omslag, fält för fält.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Titel, artist, album, år, nummer, genre och omslag, fält för fält. Automatiskt läge skriver bara när "Skriv betygen i filerna" är på i Inställningar.
+t-3aa673cc = Titel, artist, album, år, nummer, genre och omslag, fält för fält. Automatiskt läge skriver bara när "Skriv betygen i filerna" är på i Inställningar.
+
+# pt: Uma hora antes
+# tr: En timme före
+t-1a8a2017 = En timme före
+
+# pt: Uma hora depois
+# tr: En timme efter
+t-29038754 = En timme efter
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Kontrollerar {a0} av {a1} · {a2} träff(ar)
+t-f62023ff = Kontrollerar { $a0 } av { $a1 } · { $a2 } träff(ar)
+
+# pt: Verificar agora
+# tr: Kontrollera nu
+t-78a53566 = Kontrollera nu
+
+# pt: Verificar sozinho
+# tr: Kontrollera själv
+t-758ea804 = Kontrollera själv
+
+# pt: Versões ({n})
+# tr: Versioner ({n})
+t-2426bbe0 = Versioner ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Bättre versioner, data och låttexter, som frågar enbart dina plugin. Inget ändras förrän du accepterar.
+t-adf32d74 = Bättre versioner, data och låttexter, som frågar enbart dina plugin. Inget ändras förrän du accepterar.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Föreslå de {n} avvisade igen
+t-9901d7ba = Föreslå de { $n } avvisade igen
+
+# pt: a partir das {h}:00
+# tr: från kl. {h}:00
+t-7ec34122 = från kl. { $h }:00
+
+# pt: cancelada
+# tr: avbruten
+t-e550f2ad = avbruten
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumental
+t-54c08b3c = { $nome }: instrumental
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Det är instrumental
+t-652bb0e3 = Det är instrumental
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Senaste: {quando} · {a0} · {a1} versioner, {a2} med data, {a3} låttexter · {a4} instrumentala OK
+t-95a6ee6c = Senaste: { $quando } · { $a0 } · { $a1 } versioner, { $a2 } med data, { $a3 } låttexter · { $a4 } instrumentala OK
+
 # pt: Arquivo danificado
 # tr: Skadad fil
 t-85dc69e2 = Skadad fil
@@ -16216,6 +16460,46 @@ t-a69ec6bd = filen är för stor
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Temapaketets tokens.toml kunde inte läsas in ({e}); använder standardvärdet.
 t-f936d01c = Temapaketets tokens.toml kunde inte läsas in ({ $e }); använder standardvärdet.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Avmarkerad: nästa kontroll letar efter låttexten
+t-aeb803a7 = Avmarkerad: nästa kontroll letar efter låttexten
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Markerad som instrumental: utan låttext är bra
+t-7a75db77 = Markerad som instrumental: utan låttext är bra
+
+# pt: Não vou sugerir isto de novo
+# tr: Jag föreslår inte detta igen
+t-dbacb059 = Jag föreslår inte detta igen
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Kontrollen avbröts: {n} resultat
+t-b9243392 = Kontrollen avbröts: { $n } resultat
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kontrollen klar: inget att förbättra
+t-e6796faf = Kontrollen klar: inget att förbättra
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrollen klar: {n} resultat att granska
+t-72e74ebd = Kontrollen klar: { $n } resultat att granska
+
+# pt: {n} aceito(s)
+# tr: {n} accepterad(e)
+t-75ee6082 = { $n } accepterad(e)
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} accepterad(e), {f} inte: {e}
+t-cab0d37c = { $n } accepterad(e), { $f } inte: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} glömd(a) avvisning(ar)
+t-f229f796 = { $n } glömd(a) avvisning(ar)
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} resultat kommer inte tillbaka
+t-65f35d7a = { $n } resultat kommer inte tillbaka
 
 # pt: Nenhum arquivo de música aí
 # tr: Inga musikfiler där

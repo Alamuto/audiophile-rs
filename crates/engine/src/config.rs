@@ -37,6 +37,8 @@ pub struct Config {
     pub atualizacoes: Atualizacoes,
     /// relatos ao desenvolvedor
     pub feedback: Feedback,
+    /// as verificações automáticas da biblioteca, só pelos plugins
+    pub verificacoes: crate::verificacoes::Config,
 }
 
 /// Relatos (aba Feedback).
@@ -676,6 +678,7 @@ impl Default for Config {
             streaming: Default::default(),
             atualizacoes: Atualizacoes::default(),
             feedback: Feedback::default(),
+            verificacoes: Default::default(),
         }
     }
 }

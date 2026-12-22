@@ -61,6 +61,7 @@ mod slsk_cfg;
 mod social;
 mod spotify;
 mod tocando;
+mod verificacoes;
 mod verificador;
 pub(crate) mod visual;
 
@@ -572,6 +573,7 @@ impl Casca {
             Tela::Verificador => self.tela_verificador(p, v, cx),
             Tela::Plugins => self.tela_plugins(p, v, cx),
             Tela::Repetidas => self.tela_repetidas(p, v, cx),
+            Tela::Verificacoes => self.tela_verificacoes(p, v, cx),
             Tela::Guia => self.tela_guia(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);

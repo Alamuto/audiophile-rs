@@ -4100,6 +4100,86 @@ t-5ef1cd09 = ce titre n'est plus dans la collection du PC
 # tr: le fichier est inaccessible sur le PC (le disque est-il branché ?)
 t-be04580d = le fichier est inaccessible sur le PC (le disque est-il branché ?)
 
+# pt: Desligado
+# tr: Désactivé
+t-e7641a39 = Désactivé
+
+# pt: PC parado
+# tr: PC inactif
+t-dd578097 = PC inactif
+
+# pt: Toda semana
+# tr: Chaque semaine
+t-7ac55976 = Chaque semaine
+
+# pt: Todo dia
+# tr: Chaque jour
+t-04757f63 = Chaque jour
+
+# pt: Capa
+# tr: Pochette
+t-374f724e = Pochette
+
+# pt: Número
+# tr: Numéro
+t-c03a9d65 = Numéro
+
+# pt: Dados e metadados
+# tr: Données et métadonnées
+t-6e0ba2fb = Données et métadonnées
+
+# pt: Letras
+# tr: Paroles
+t-9fba25b8 = Paroles
+
+# pt: Versões melhores
+# tr: Meilleures versions
+t-e16347fa = Meilleures versions
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: la pochette suggérée n'est ni JPEG ni PNG
+t-301e9a89 = la pochette suggérée n'est ni JPEG ni PNG
+
+# pt: a capa sugerida sumiu
+# tr: la pochette suggérée a disparu
+t-e1887942 = la pochette suggérée a disparu
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: l'ancienne version n'est plus dans _substituidos
+t-966c1ec1 = l'ancienne version n'est plus dans _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: la version précédente est revenue ; la nouvelle est dans _substituidos
+t-bb4b9e23 = la version précédente est revenue ; la nouvelle est dans _substituidos
+
+# pt: este resultado não existe mais
+# tr: ce résultat n'existe plus
+t-bda4352c = ce résultat n'existe plus
+
+# pt: letra guardada
+# tr: paroles enregistrées
+t-41c5a99a = paroles enregistrées
+
+# pt: ligue a esteira para trocar a versão
+# tr: activez le pipeline pour changer la version
+t-e6baf56e = activez le pipeline pour changer la version
+
+# pt: o pedido da troca não existe mais
+# tr: la demande de changement n'existe plus
+t-97dc6e2e = la demande de changement n'existe plus
+
+# pt: troca cancelada antes de chegar
+# tr: changement annulé avant d'arriver
+t-9ea78836 = changement annulé avant d'arriver
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: changement demandé par le pipeline ({plugin})
+t-7bf26dde = changement demandé par le pipeline ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} champ(s) écrit(s)
+t-cc51d545 = { $n } champ(s) écrit(s)
+
 # pt: Nada para desfazer
 # tr: Rien à annuler
 t-014be083 = Rien à annuler
@@ -4864,6 +4944,10 @@ t-862a694f = Tutoriel
 # tr: Vérificateur
 t-aafd9c75 = Vérificateur
 
+# pt: Verificações
+# tr: Vérifications
+t-cbf8ea2e = Vérifications
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipédia et Wikimedia Commons
 t-25b0411e = Wikipédia et Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Albums
 # pt: “{nome}” fora da fila
 # tr: « {nome} » retiré de la file d'attente
 t-e3f73788 = « { $nome } » retiré de la file d'attente
+
+# pt: Sincronizada
+# tr: Synchronisées
+t-31adee86 = Synchronisées
 
 # pt: Adicionar à fila
 # tr: Ajouter à la file
@@ -7245,10 +7333,6 @@ t-52d090bf = Installer { $nome } ?
 # tr: Installer {n} plugins ?
 t-d1a9d4f0 = Installer { $n } plugins ?
 
-# pt: Letras
-# tr: Paroles
-t-9fba25b8 = Paroles
-
 # pt: Links
 # tr: Liens
 t-9202088e = Liens
@@ -7552,10 +7636,6 @@ t-596718e9 = Copier le lien
 # pt: Desligada
 # tr: Désactivée
 t-f16429f7 = Désactivée
-
-# pt: Desligado
-# tr: Désactivé
-t-e7641a39 = Désactivé
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Ils venaient de ce PC et ne sont pas dans la nouvelle sélection. Ils restent sur le PC et reviennent sur l'appareil si vous les choisissez à nouveau. Ce qui était déjà sur l'appareil n'est pas touché.
@@ -8880,10 +8960,6 @@ t-264e017e = Chercher sur Soulseek et choisir à la main
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Chaque dossier est un album : pratique pour les collections aux tags désordonnés
 t-afe49416 = Chaque dossier est un album : pratique pour les collections aux tags désordonnés
-
-# pt: Capa
-# tr: Pochette
-t-374f724e = Pochette
 
 # pt: Capa das playlists
 # tr: Pochette des playlists
@@ -12477,10 +12553,6 @@ t-bf378159 = Rechercher
 # tr: Cherche un titre ou colle un lien de titre, d'album ou de playlist Spotify ou YouTube. Tout ce que tu rapatries passe par la Pipeline.
 t-43eff7b5 = Cherche un titre ou colle un lien de titre, d'album ou de playlist Spotify ou YouTube. Tout ce que tu rapatries passe par la Pipeline.
 
-# pt: Sincronizada
-# tr: Synchronisées
-t-31adee86 = Synchronisées
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Lancez une chanson ou utilisez son menu.
 t-27b000bd = Lancez une chanson ou utilisez son menu.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Retour (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · aucun plugin pour : {q}
+t-c1ffeb3d = {""} · aucun plugin pour : { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} appliqués seuls
+t-37235977 = {""} · { $n } appliqués seuls
+
+# pt: (vazio)
+# tr: (vide)
+t-ee093fd3 = (vide)
+
+# pt: Aceitar
+# tr: Accepter
+t-939b2c3a = Accepter
+
+# pt: Aceitar a faixa toda
+# tr: Accepter toute la piste
+t-6bfca34c = Accepter toute la piste
+
+# pt: Aceitar todas
+# tr: Tout accepter
+t-b32e8ffd = Tout accepter
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Pas encore vérifié. Cela prend du temps : une piste à la fois, au rythme des plugins.
+t-ff4f4168 = Pas encore vérifié. Cela prend du temps : une piste à la fois, au rythme des plugins.
+
+# pt: Automático ou só sugerir
+# tr: Automatique ou suggestion seule
+t-2017793e = Automatique ou suggestion seule
+
+# pt: Dados ({n})
+# tr: Données ({n})
+t-f0d4f2ab = Données ({ $n })
+
+# pt: Desfeita
+# tr: Annulée
+t-f0e591c6 = Annulée
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: En attente de son tour : les plugins téléchargent via le pipeline
+t-c9c2d406 = En attente de son tour : les plugins téléchargent via le pipeline
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Les pistes sans paroles ou sans temps cherchent une version synchronisée. L'instrumental, c'est bon.
+t-df2ac9d6 = Les pistes sans paroles ou sans temps cherchent une version synchronisée. L'instrumental, c'est bon.
+
+# pt: Ignorar todas
+# tr: Tout ignorer
+t-b9df0180 = Tout ignorer
+
+# pt: Letras ({n})
+# tr: Paroles ({n})
+t-593f5c0b = Paroles ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Activez au moins une des vérifications ci-dessous
+t-58980e79 = Activez au moins une des vérifications ci-dessous
+
+# pt: Nada para revisar
+# tr: Rien à examiner
+t-fb362039 = Rien à examiner
+
+# pt: Nunca mais sugerir
+# tr: Ne plus jamais suggérer
+t-d6a03799 = Ne plus jamais suggérer
+
+# pt: Não é instrumental
+# tr: Pas instrumental
+t-9467e3e4 = Pas instrumental
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Les résultats apparaissent ici dès que les plugins répondent.
+t-a94d52d9 = Les résultats apparaissent ici dès que les plugins répondent.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: PC inactif : après {n} min sans utilisation, seulement sur secteur.
+t-3d55bbba = PC inactif : après { $n } min sans utilisation, seulement sur secteur.
+
+# pt: Pausada
+# tr: En pause
+t-b665dc9a = En pause
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Quand une vérification trouve mieux, cela apparaît ici pour que vous décidiez.
+t-3a3bbc15 = Quand une vérification trouve mieux, cela apparaît ici pour que vous décidiez.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Respecte le rythme des plugins et attend son tour quand le pipeline télécharge pour eux.
+t-494e6525 = Respecte le rythme des plugins et attend son tour quand le pipeline télécharge pour eux.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Sans perte l'emporte sur avec perte ; ensuite plus de bits et de débit ; ensuite le même master. L'ancienne part dans _substituidos et le changement peut être annulé.
+t-759b53ca = Sans perte l'emporte sur avec perte ; ensuite plus de bits et de débit ; ensuite le même master. L'ancienne part dans _substituidos et le changement peut être annulé.
+
+# pt: Simples
+# tr: Simple
+t-0e010f84 = Simple
+
+# pt: Só sugerir
+# tr: Suggérer seulement
+t-4616fa79 = Suggérer seulement
+
+# pt: Todas ({n})
+# tr: Toutes ({n})
+t-60669aa3 = Toutes ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Titre, artiste, album, année, numéro, genre et pochette, champ par champ.
+t-888cf00c = Titre, artiste, album, année, numéro, genre et pochette, champ par champ.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Titre, artiste, album, année, numéro, genre et pochette, champ par champ. Le mode automatique n'écrit que si «Écrire les étoiles dans les fichiers» est activé dans les Réglages.
+t-3aa673cc = Titre, artiste, album, année, numéro, genre et pochette, champ par champ. Le mode automatique n'écrit que si «Écrire les étoiles dans les fichiers» est activé dans les Réglages.
+
+# pt: Uma hora antes
+# tr: Une heure avant
+t-1a8a2017 = Une heure avant
+
+# pt: Uma hora depois
+# tr: Une heure après
+t-29038754 = Une heure après
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Vérification de {a0} sur {a1} · {a2} trouvaille(s)
+t-f62023ff = Vérification de { $a0 } sur { $a1 } · { $a2 } trouvaille(s)
+
+# pt: Verificar agora
+# tr: Vérifier maintenant
+t-78a53566 = Vérifier maintenant
+
+# pt: Verificar sozinho
+# tr: Vérifier seul
+t-758ea804 = Vérifier seul
+
+# pt: Versões ({n})
+# tr: Versions ({n})
+t-2426bbe0 = Versions ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Meilleures versions, données et paroles, en ne demandant qu'à vos plugins. Rien ne change sans votre accord.
+t-adf32d74 = Meilleures versions, données et paroles, en ne demandant qu'à vos plugins. Rien ne change sans votre accord.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Suggérer de nouveau les {n} refusées
+t-9901d7ba = Suggérer de nouveau les { $n } refusées
+
+# pt: a partir das {h}:00
+# tr: à partir de {h} h
+t-7ec34122 = à partir de { $h } h
+
+# pt: cancelada
+# tr: annulée
+t-e550f2ad = annulée
+
+# pt: {nome}: instrumental
+# tr: {nome} : instrumental
+t-54c08b3c = { $nome } : instrumental
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: C'est instrumental
+t-652bb0e3 = C'est instrumental
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Dernière : {quando} · {a0} · {a1} versions, {a2} avec données, {a3} paroles · {a4} instrumentaux OK
+t-95a6ee6c = Dernière : { $quando } · { $a0 } · { $a1 } versions, { $a2 } avec données, { $a3 } paroles · { $a4 } instrumentaux OK
+
 # pt: Arquivo danificado
 # tr: Fichier endommagé
 t-85dc69e2 = Fichier endommagé
@@ -16216,6 +16460,46 @@ t-a69ec6bd = le fichier est trop volumineux
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Le tokens.toml du pack de thème n'a pas pu être chargé ({e}) ; utilisation du thème par défaut.
 t-f936d01c = Le tokens.toml du pack de thème n'a pas pu être chargé ({ $e }) ; utilisation du thème par défaut.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Décochée : la prochaine vérification cherche les paroles
+t-aeb803a7 = Décochée : la prochaine vérification cherche les paroles
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Marquée comme instrumentale : sans paroles, c'est bon
+t-7a75db77 = Marquée comme instrumentale : sans paroles, c'est bon
+
+# pt: Não vou sugerir isto de novo
+# tr: Je ne suggérerai plus cela
+t-dbacb059 = Je ne suggérerai plus cela
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Vérification annulée : {n} résultat(s)
+t-b9243392 = Vérification annulée : { $n } résultat(s)
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Vérification terminée : rien à améliorer
+t-e6796faf = Vérification terminée : rien à améliorer
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Vérification terminée : {n} résultat(s) à examiner
+t-72e74ebd = Vérification terminée : { $n } résultat(s) à examiner
+
+# pt: {n} aceito(s)
+# tr: {n} accepté(s)
+t-75ee6082 = { $n } accepté(s)
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} accepté(s), {f} non : {e}
+t-cab0d37c = { $n } accepté(s), { $f } non : { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} refus oublié(s)
+t-f229f796 = { $n } refus oublié(s)
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} résultat(s) ne reviendront plus
+t-65f35d7a = { $n } résultat(s) ne reviendront plus
 
 # pt: Nenhum arquivo de música aí
 # tr: Aucun fichier de musique ici

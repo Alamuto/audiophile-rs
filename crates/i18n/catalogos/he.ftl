@@ -4100,6 +4100,86 @@ t-5ef1cd09 = הרצועה הזו כבר לא באוסף של המחשב
 # tr: אין גישה לקובץ במחשב (הדיסק מחובר?)
 t-be04580d = אין גישה לקובץ במחשב (הדיסק מחובר?)
 
+# pt: Desligado
+# tr: כבוי
+t-e7641a39 = כבוי
+
+# pt: PC parado
+# tr: המחשב במנוחה
+t-dd578097 = המחשב במנוחה
+
+# pt: Toda semana
+# tr: כל שבוע
+t-7ac55976 = כל שבוע
+
+# pt: Todo dia
+# tr: כל יום
+t-04757f63 = כל יום
+
+# pt: Capa
+# tr: עטיפה
+t-374f724e = עטיפה
+
+# pt: Número
+# tr: מספר
+t-c03a9d65 = מספר
+
+# pt: Dados e metadados
+# tr: נתונים ומטא־נתונים
+t-6e0ba2fb = נתונים ומטא־נתונים
+
+# pt: Letras
+# tr: מילים
+t-9fba25b8 = מילים
+
+# pt: Versões melhores
+# tr: גרסאות טובות יותר
+t-e16347fa = גרסאות טובות יותר
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: תמונת הכריכה המוצעת אינה JPEG ואינה PNG
+t-301e9a89 = תמונת הכריכה המוצעת אינה JPEG ואינה PNG
+
+# pt: a capa sugerida sumiu
+# tr: תמונת הכריכה המוצעת נעלמה
+t-e1887942 = תמונת הכריכה המוצעת נעלמה
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: הגרסה הישנה כבר לא נמצאת ב־_substituidos
+t-966c1ec1 = הגרסה הישנה כבר לא נמצאת ב־_substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: הגרסה הקודמת חזרה; החדשה נמצאת ב־_substituidos
+t-bb4b9e23 = הגרסה הקודמת חזרה; החדשה נמצאת ב־_substituidos
+
+# pt: este resultado não existe mais
+# tr: התוצאה הזו כבר לא קיימת
+t-bda4352c = התוצאה הזו כבר לא קיימת
+
+# pt: letra guardada
+# tr: מילים שמורות
+t-41c5a99a = מילים שמורות
+
+# pt: ligue a esteira para trocar a versão
+# tr: הפעל את צינור העיבוד כדי להחליף את הגרסה
+t-e6baf56e = הפעל את צינור העיבוד כדי להחליף את הגרסה
+
+# pt: o pedido da troca não existe mais
+# tr: בקשת ההחלפה כבר לא קיימת
+t-97dc6e2e = בקשת ההחלפה כבר לא קיימת
+
+# pt: troca cancelada antes de chegar
+# tr: ההחלפה בוטלה לפני שהגיעה
+t-9ea78836 = ההחלפה בוטלה לפני שהגיעה
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: החלפה שביקש צינור העיבוד ({plugin})
+t-7bf26dde = החלפה שביקש צינור העיבוד ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: נשמרו {n} שדות
+t-cc51d545 = נשמרו { $n } שדות
+
 # pt: Nada para desfazer
 # tr: אין מה לבטל
 t-014be083 = אין מה לבטל
@@ -4864,6 +4944,10 @@ t-862a694f = מדריך
 # tr: בודק
 t-aafd9c75 = בודק
 
+# pt: Verificações
+# tr: בדיקות
+t-cbf8ea2e = בדיקות
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ויקיפדיה וויקישיתוף
 t-25b0411e = ויקיפדיה וויקישיתוף
@@ -4943,6 +5027,10 @@ t-e5ac3781 = אלבומים
 # pt: “{nome}” fora da fila
 # tr: “{nome}” הוסר מהתור
 t-e3f73788 = “{ $nome }” הוסר מהתור
+
+# pt: Sincronizada
+# tr: מסונכרנות
+t-31adee86 = מסונכרנות
 
 # pt: Adicionar à fila
 # tr: הוספה לתור
@@ -7245,10 +7333,6 @@ t-52d090bf = להתקין את { $nome }?
 # tr: להתקין {n} תוספים?
 t-d1a9d4f0 = להתקין { $n } תוספים?
 
-# pt: Letras
-# tr: מילים
-t-9fba25b8 = מילים
-
 # pt: Links
 # tr: קישורים
 t-9202088e = קישורים
@@ -7552,10 +7636,6 @@ t-596718e9 = העתקת הקישור
 # pt: Desligada
 # tr: כבויה
 t-f16429f7 = כבויה
-
-# pt: Desligado
-# tr: כבוי
-t-e7641a39 = כבוי
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: הם הגיעו מהמחשב הזה ואינם בבחירה החדשה. הם נשארים במחשב, וחוזרים למכשיר אם תבחר אותם שוב. מה שכבר היה במכשיר לא נוגעים בו.
@@ -8880,10 +8960,6 @@ t-264e017e = חיפוש ב-Soulseek ובחירה ידנית
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: כל תיקייה היא אלבום: מתאים לאוספים עם תגיות מבולגנות
 t-afe49416 = כל תיקייה היא אלבום: מתאים לאוספים עם תגיות מבולגנות
-
-# pt: Capa
-# tr: עטיפה
-t-374f724e = עטיפה
 
 # pt: Capa das playlists
 # tr: עטיפת פלייליסטים
@@ -12477,10 +12553,6 @@ t-bf378159 = חיפוש
 # tr: חפש שיר או הדבק קישור לשיר, לאלבום או לפלייליסט של Spotify או YouTube. כל מה שתביא עובר דרך פס הייצור.
 t-43eff7b5 = חפש שיר או הדבק קישור לשיר, לאלבום או לפלייליסט של Spotify או YouTube. כל מה שתביא עובר דרך פס הייצור.
 
-# pt: Sincronizada
-# tr: מסונכרנות
-t-31adee86 = מסונכרנות
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: נגנו שיר או השתמשו בתפריט שלו.
 t-27b000bd = נגנו שיר או השתמשו בתפריט שלו.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = חזרה (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · אין תוסף עבור: {q}
+t-c1ffeb3d = {""} · אין תוסף עבור: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} הוחלו אוטומטית
+t-37235977 = {""} · { $n } הוחלו אוטומטית
+
+# pt: (vazio)
+# tr: (ריק)
+t-ee093fd3 = (ריק)
+
+# pt: Aceitar
+# tr: אישור
+t-939b2c3a = אישור
+
+# pt: Aceitar a faixa toda
+# tr: אשר את כל הרצועה
+t-6bfca34c = אשר את כל הרצועה
+
+# pt: Aceitar todas
+# tr: אשר הכול
+t-b32e8ffd = אשר הכול
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: עוד לא נבדק. זה לוקח זמן: רצועה אחת בכל פעם, בקצב של התוספים.
+t-ff4f4168 = עוד לא נבדק. זה לוקח זמן: רצועה אחת בכל פעם, בקצב של התוספים.
+
+# pt: Automático ou só sugerir
+# tr: אוטומטי או הצעה בלבד
+t-2017793e = אוטומטי או הצעה בלבד
+
+# pt: Dados ({n})
+# tr: נתונים ({n})
+t-f0d4f2ab = נתונים ({ $n })
+
+# pt: Desfeita
+# tr: בוטל
+t-f0e591c6 = בוטל
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: ממתין לתור: התוספים מורידים דרך צינור העיבוד
+t-c9c2d406 = ממתין לתור: התוספים מורידים דרך צינור העיבוד
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: רצועות בלי מילים או בלי תזמון מחפשות מילים מסונכרנות. רצועה אינסטרומנטלית בסדר.
+t-df2ac9d6 = רצועות בלי מילים או בלי תזמון מחפשות מילים מסונכרנות. רצועה אינסטרומנטלית בסדר.
+
+# pt: Ignorar todas
+# tr: התעלם מהכול
+t-b9df0180 = התעלם מהכול
+
+# pt: Letras ({n})
+# tr: מילים ({n})
+t-593f5c0b = מילים ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: הפעל לפחות אחת מהבדיקות שלמטה
+t-58980e79 = הפעל לפחות אחת מהבדיקות שלמטה
+
+# pt: Nada para revisar
+# tr: אין מה לבדוק
+t-fb362039 = אין מה לבדוק
+
+# pt: Nunca mais sugerir
+# tr: אל תציע שוב
+t-d6a03799 = אל תציע שוב
+
+# pt: Não é instrumental
+# tr: זו לא אינסטרומנטלית
+t-9467e3e4 = זו לא אינסטרומנטלית
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: התוצאות יופיעו כאן ברגע שהתוספים יגיבו.
+t-a94d52d9 = התוצאות יופיעו כאן ברגע שהתוספים יגיבו.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: המחשב במנוחה: אחרי {n} דקות בלי שימוש, רק כשהוא מחובר לחשמל.
+t-3d55bbba = המחשב במנוחה: אחרי { $n } דקות בלי שימוש, רק כשהוא מחובר לחשמל.
+
+# pt: Pausada
+# tr: מושהה
+t-b665dc9a = מושהה
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: כשבדיקה תמצא משהו טוב יותר, הוא יופיע כאן כדי שתחליט.
+t-3a3bbc15 = כשבדיקה תמצא משהו טוב יותר, הוא יופיע כאן כדי שתחליט.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: מכבד את קצב התוספים וממתין לתורו כשצינור העיבוד מוריד דרכם.
+t-494e6525 = מכבד את קצב התוספים וממתין לתורו כשצינור העיבוד מוריד דרכם.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: ללא אובדן גובר על אובדן; אחר כך יותר ביטים ושיעור דגימה; אחר כך אותו מאסטר. הישנה תועבר ל־_substituidos וניתן לבטל את ההחלפה.
+t-759b53ca = ללא אובדן גובר על אובדן; אחר כך יותר ביטים ושיעור דגימה; אחר כך אותו מאסטר. הישנה תועבר ל־_substituidos וניתן לבטל את ההחלפה.
+
+# pt: Simples
+# tr: פשוט
+t-0e010f84 = פשוט
+
+# pt: Só sugerir
+# tr: הצעה בלבד
+t-4616fa79 = הצעה בלבד
+
+# pt: Todas ({n})
+# tr: הכול ({n})
+t-60669aa3 = הכול ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: כותרת, אמן, אלבום, שנה, מספר, ז'אנר ותמונת כריכה, שדה אחר שדה.
+t-888cf00c = כותרת, אמן, אלבום, שנה, מספר, ז'אנר ותמונת כריכה, שדה אחר שדה.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: כותרת, אמן, אלבום, שנה, מספר, ז'אנר ותמונת כריכה, שדה אחר שדה. המצב האוטומטי כותב רק כשהאפשרות "כתיבת הכוכבים לקבצים" פעילה בהגדרות.
+t-3aa673cc = כותרת, אמן, אלבום, שנה, מספר, ז'אנר ותמונת כריכה, שדה אחר שדה. המצב האוטומטי כותב רק כשהאפשרות "כתיבת הכוכבים לקבצים" פעילה בהגדרות.
+
+# pt: Uma hora antes
+# tr: שעה לפני
+t-1a8a2017 = שעה לפני
+
+# pt: Uma hora depois
+# tr: שעה אחרי
+t-29038754 = שעה אחרי
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: בודק {a0} מתוך {a1} · {a2} ממצאים
+t-f62023ff = בודק { $a0 } מתוך { $a1 } · { $a2 } ממצאים
+
+# pt: Verificar agora
+# tr: בדוק עכשיו
+t-78a53566 = בדוק עכשיו
+
+# pt: Verificar sozinho
+# tr: בדיקה אוטומטית
+t-758ea804 = בדיקה אוטומטית
+
+# pt: Versões ({n})
+# tr: גרסאות ({n})
+t-2426bbe0 = גרסאות ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: גרסאות טובות יותר, נתונים ומילים, שואל רק את התוספים שלך. שום דבר לא משתנה בלי אישורך.
+t-adf32d74 = גרסאות טובות יותר, נתונים ומילים, שואל רק את התוספים שלך. שום דבר לא משתנה בלי אישורך.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: החזר הצעה ל־{n} שנדחו
+t-9901d7ba = החזר הצעה ל־{ $n } שנדחו
+
+# pt: a partir das {h}:00
+# tr: מ־{h}:00 ואילך
+t-7ec34122 = מ־{ $h }:00 ואילך
+
+# pt: cancelada
+# tr: בוטל
+t-e550f2ad = בוטל
+
+# pt: {nome}: instrumental
+# tr: {nome}: אינסטרומנטלי
+t-54c08b3c = { $nome }: אינסטרומנטלי
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · אלבום {album}
+t-fa0ce0b2 = { $plugin } · אלבום { $album }
+
+# pt: É instrumental
+# tr: זו אינסטרומנטלית
+t-652bb0e3 = זו אינסטרומנטלית
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: אחרון: {quando} · {a0} · {a1} גרסאות, {a2} עם נתונים, {a3} עם מילים · {a4} אינסטרומנטליות תקינות
+t-95a6ee6c = אחרון: { $quando } · { $a0 } · { $a1 } גרסאות, { $a2 } עם נתונים, { $a3 } עם מילים · { $a4 } אינסטרומנטליות תקינות
+
 # pt: Arquivo danificado
 # tr: קובץ פגום
 t-85dc69e2 = קובץ פגום
@@ -16216,6 +16460,46 @@ t-a69ec6bd = הקובץ גדול מדי
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: קובץ tokens.toml של חבילת הערכת הנושא לא נטען ({e}); משתמשים בברירת המחדל.
 t-f936d01c = קובץ tokens.toml של חבילת הערכת הנושא לא נטען ({ $e }); משתמשים בברירת המחדל.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: סומן כבוטל: הבדיקה הבאה תחפש מילים
+t-aeb803a7 = סומן כבוטל: הבדיקה הבאה תחפש מילים
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: סומן כאינסטרומנטלי: בלי מילים זה בסדר
+t-7a75db77 = סומן כאינסטרומנטלי: בלי מילים זה בסדר
+
+# pt: Não vou sugerir isto de novo
+# tr: לא אציע את זה שוב
+t-dbacb059 = לא אציע את זה שוב
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: הבדיקה בוטלה: {n} תוצאות
+t-b9243392 = הבדיקה בוטלה: { $n } תוצאות
+
+# pt: Verificação concluída: nada a melhorar
+# tr: הבדיקה הושלמה: אין מה לשפר
+t-e6796faf = הבדיקה הושלמה: אין מה לשפר
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: הבדיקה הושלמה: {n} תוצאות לבדיקה
+t-72e74ebd = הבדיקה הושלמה: { $n } תוצאות לבדיקה
+
+# pt: {n} aceito(s)
+# tr: {n} אושרו
+t-75ee6082 = { $n } אושרו
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} אושרו, {f} נכשלו: {e}
+t-cab0d37c = { $n } אושרו, { $f } נכשלו: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} דחייה(ות) נשכחו
+t-f229f796 = { $n } דחייה(ות) נשכחו
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} תוצאות לא יחזרו עוד
+t-65f35d7a = { $n } תוצאות לא יחזרו עוד
 
 # pt: Nenhum arquivo de música aí
 # tr: אין שם קובצי מוזיקה

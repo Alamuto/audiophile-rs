@@ -15,11 +15,14 @@ pub const FLUXOS: &[&str] = &[
     "nav_ficha",
     "yt_importar",
     "plugins_playlist",
+    "verif_versoes",
+    "verif_dados",
+    "verif_letras",
 ];
 
 /// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
 /// (a janela pequena com textos longos empurra a lista para baixo).
-fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, String> {
+pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, String> {
     for rolou in 0..12 {
         let arv = b.arvore();
         let e = arv.achar(alvo)?.clone();
@@ -66,6 +69,9 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "nav_ficha" => ficha_do_navegador(b),
         "yt_importar" => importar_do_youtube(b),
         "plugins_playlist" => playlist_nos_plugins(b),
+        "verif_versoes" => super::fluxos_verif::versoes(b),
+        "verif_dados" => super::fluxos_verif::dados(b),
+        "verif_letras" => super::fluxos_verif::letras(b),
         _ => Err(format!("fluxo desconhecido: {qual}")),
     }
 }

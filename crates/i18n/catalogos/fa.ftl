@@ -4100,6 +4100,86 @@ t-5ef1cd09 = این آهنگ دیگر در مجموعه کامپیوتر نیس�
 # tr: فایل روی کامپیوتر در دسترس نیست (درایو وصل است؟)
 t-be04580d = فایل روی کامپیوتر در دسترس نیست (درایو وصل است؟)
 
+# pt: Desligado
+# tr: خاموش
+t-e7641a39 = خاموش
+
+# pt: PC parado
+# tr: رایانه بیکار
+t-dd578097 = رایانه بیکار
+
+# pt: Toda semana
+# tr: هفتگی
+t-7ac55976 = هفتگی
+
+# pt: Todo dia
+# tr: روزانه
+t-04757f63 = روزانه
+
+# pt: Capa
+# tr: کاور
+t-374f724e = کاور
+
+# pt: Número
+# tr: شماره
+t-c03a9d65 = شماره
+
+# pt: Dados e metadados
+# tr: داده‌ها و فراداده
+t-6e0ba2fb = داده‌ها و فراداده
+
+# pt: Letras
+# tr: متن ترانه‌ها
+t-9fba25b8 = متن ترانه‌ها
+
+# pt: Versões melhores
+# tr: نسخه‌های بهتر
+t-e16347fa = نسخه‌های بهتر
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: کاور پیشنهادی نه JPEG است نه PNG
+t-301e9a89 = کاور پیشنهادی نه JPEG است نه PNG
+
+# pt: a capa sugerida sumiu
+# tr: کاور پیشنهادی ناپدید شد
+t-e1887942 = کاور پیشنهادی ناپدید شد
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: نسخه قدیمی دیگر در _substituidos نیست
+t-966c1ec1 = نسخه قدیمی دیگر در _substituidos نیست
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: نسخه قبلی برگشت؛ نسخه جدید در _substituidos است
+t-bb4b9e23 = نسخه قبلی برگشت؛ نسخه جدید در _substituidos است
+
+# pt: este resultado não existe mais
+# tr: این نتیجه دیگر وجود ندارد
+t-bda4352c = این نتیجه دیگر وجود ندارد
+
+# pt: letra guardada
+# tr: متن ذخیره‌شده
+t-41c5a99a = متن ذخیره‌شده
+
+# pt: ligue a esteira para trocar a versão
+# tr: خط لوله را روشن کنید تا نسخه عوض شود
+t-e6baf56e = خط لوله را روشن کنید تا نسخه عوض شود
+
+# pt: o pedido da troca não existe mais
+# tr: درخواست تعویض دیگر وجود ندارد
+t-97dc6e2e = درخواست تعویض دیگر وجود ندارد
+
+# pt: troca cancelada antes de chegar
+# tr: تعویض پیش از رسیدن لغو شد
+t-9ea78836 = تعویض پیش از رسیدن لغو شد
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: تعویض درخواستی خط لوله ({plugin})
+t-7bf26dde = تعویض درخواستی خط لوله ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} فیلد ذخیره شد
+t-cc51d545 = { $n } فیلد ذخیره شد
+
 # pt: Nada para desfazer
 # tr: چیزی برای واگرد نیست
 t-014be083 = چیزی برای واگرد نیست
@@ -4864,6 +4944,10 @@ t-862a694f = آموزش
 # tr: بررسی‌کننده
 t-aafd9c75 = بررسی‌کننده
 
+# pt: Verificações
+# tr: بررسی‌ها
+t-cbf8ea2e = بررسی‌ها
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ویکی‌پدیا و ویکی‌انبار
 t-25b0411e = ویکی‌پدیا و ویکی‌انبار
@@ -4943,6 +5027,10 @@ t-e5ac3781 = آلبوم‌ها
 # pt: “{nome}” fora da fila
 # tr: “{nome}” از صف خارج شد
 t-e3f73788 = “{ $nome }” از صف خارج شد
+
+# pt: Sincronizada
+# tr: هماهنگ
+t-31adee86 = هماهنگ
 
 # pt: Adicionar à fila
 # tr: افزودن به صف
@@ -7245,10 +7333,6 @@ t-52d090bf = { $nome } نصب شود؟
 # tr: {n} افزونه نصب شود؟
 t-d1a9d4f0 = { $n } افزونه نصب شود؟
 
-# pt: Letras
-# tr: متن ترانه‌ها
-t-9fba25b8 = متن ترانه‌ها
-
 # pt: Links
 # tr: پیوندها
 t-9202088e = پیوندها
@@ -7552,10 +7636,6 @@ t-596718e9 = کپی پیوند
 # pt: Desligada
 # tr: خاموش
 t-f16429f7 = خاموش
-
-# pt: Desligado
-# tr: خاموش
-t-e7641a39 = خاموش
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: از همین کامپیوتر آمده‌اند و در انتخاب جدید نیستند. روی کامپیوتر می‌مانند و اگر دوباره انتخابشان کنید به دستگاه برمی‌گردند. آنچه از قبل روی دستگاه بوده دست‌نخورده می‌ماند.
@@ -8880,10 +8960,6 @@ t-264e017e = جست‌وجو در Soulseek و انتخاب دستی
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: هر پوشه یک آلبوم است: مناسب مجموعه‌هایی با برچسب‌های به‌هم‌ریخته
 t-afe49416 = هر پوشه یک آلبوم است: مناسب مجموعه‌هایی با برچسب‌های به‌هم‌ریخته
-
-# pt: Capa
-# tr: کاور
-t-374f724e = کاور
 
 # pt: Capa das playlists
 # tr: کاور لیست‌های پخش
@@ -12477,10 +12553,6 @@ t-bf378159 = جستجو
 # tr: یک آهنگ را جستجو کنید یا پیوند آهنگ، آلبوم یا لیست پخش Spotify یا YouTube را بچسبانید. هرچه بیاورید از خط پردازش می‌گذرد.
 t-43eff7b5 = یک آهنگ را جستجو کنید یا پیوند آهنگ، آلبوم یا لیست پخش Spotify یا YouTube را بچسبانید. هرچه بیاورید از خط پردازش می‌گذرد.
 
-# pt: Sincronizada
-# tr: هماهنگ
-t-31adee86 = هماهنگ
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: آهنگی پخش کنید یا از منوی آن استفاده کنید.
 t-27b000bd = آهنگی پخش کنید یا از منوی آن استفاده کنید.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = بازگشت (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · افزونه‌ای برای {q} نیست
+t-c1ffeb3d = {""} · افزونه‌ای برای { $q } نیست
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} مورد خودکار اعمال شد
+t-37235977 = {""} · { $n } مورد خودکار اعمال شد
+
+# pt: (vazio)
+# tr: (خالی)
+t-ee093fd3 = (خالی)
+
+# pt: Aceitar
+# tr: پذیرفتن
+t-939b2c3a = پذیرفتن
+
+# pt: Aceitar a faixa toda
+# tr: پذیرفتن کل آهنگ
+t-6bfca34c = پذیرفتن کل آهنگ
+
+# pt: Aceitar todas
+# tr: پذیرفتن همه
+t-b32e8ffd = پذیرفتن همه
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: هنوز بررسی نشده. کمی زمان می‌برد: هر بار یک آهنگ، با ریتم افزونه‌ها.
+t-ff4f4168 = هنوز بررسی نشده. کمی زمان می‌برد: هر بار یک آهنگ، با ریتم افزونه‌ها.
+
+# pt: Automático ou só sugerir
+# tr: خودکار یا فقط پیشنهاد
+t-2017793e = خودکار یا فقط پیشنهاد
+
+# pt: Dados ({n})
+# tr: داده‌ها ({n})
+t-f0d4f2ab = داده‌ها ({ $n })
+
+# pt: Desfeita
+# tr: لغو شد
+t-f0e591c6 = لغو شد
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: در نوبت: افزونه‌ها از طریق خط لوله دانلود می‌کنند
+t-c9c2d406 = در نوبت: افزونه‌ها از طریق خط لوله دانلود می‌کنند
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: آهنگ‌های بدون متن یا زمان‌بندی دنبال متن همگام‌شده می‌گردند. قطعه بی‌کلام مشکلی ندارد.
+t-df2ac9d6 = آهنگ‌های بدون متن یا زمان‌بندی دنبال متن همگام‌شده می‌گردند. قطعه بی‌کلام مشکلی ندارد.
+
+# pt: Ignorar todas
+# tr: نادیده گرفتن همه
+t-b9df0180 = نادیده گرفتن همه
+
+# pt: Letras ({n})
+# tr: متن‌ها ({n})
+t-593f5c0b = متن‌ها ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: حداقل یکی از بررسی‌های زیر را روشن کنید
+t-58980e79 = حداقل یکی از بررسی‌های زیر را روشن کنید
+
+# pt: Nada para revisar
+# tr: چیزی برای بازبینی نیست
+t-fb362039 = چیزی برای بازبینی نیست
+
+# pt: Nunca mais sugerir
+# tr: دیگر پیشنهاد نشود
+t-d6a03799 = دیگر پیشنهاد نشود
+
+# pt: Não é instrumental
+# tr: بی‌کلام نیست
+t-9467e3e4 = بی‌کلام نیست
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: وقتی افزونه‌ها پاسخ دهند، نتایج اینجا ظاهر می‌شوند.
+t-a94d52d9 = وقتی افزونه‌ها پاسخ دهند، نتایج اینجا ظاهر می‌شوند.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: رایانه بیکار: پس از {n} دقیقه بی‌استفاده، فقط وقتی به برق وصل است.
+t-3d55bbba = رایانه بیکار: پس از { $n } دقیقه بی‌استفاده، فقط وقتی به برق وصل است.
+
+# pt: Pausada
+# tr: متوقف شده
+t-b665dc9a = متوقف شده
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: وقتی بررسی چیز بهتری پیدا کند، اینجا نشان داده می‌شود تا شما تصمیم بگیرید.
+t-3a3bbc15 = وقتی بررسی چیز بهتری پیدا کند، اینجا نشان داده می‌شود تا شما تصمیم بگیرید.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: به ریتم افزونه‌ها احترام می‌گذارد و وقتی خط لوله از طریق آن‌ها دانلود می‌کند، نوبت را منتظر می‌ماند.
+t-494e6525 = به ریتم افزونه‌ها احترام می‌گذارد و وقتی خط لوله از طریق آن‌ها دانلود می‌کند، نوبت را منتظر می‌ماند.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: نسخه بدون افت بر نسخه با افت برتری دارد؛ سپس بیت و نرخ نمونه بیشتر؛ سپس همان مستر. نسخه قدیمی به _substituidos می‌رود و تعویض قابل لغو است.
+t-759b53ca = نسخه بدون افت بر نسخه با افت برتری دارد؛ سپس بیت و نرخ نمونه بیشتر؛ سپس همان مستر. نسخه قدیمی به _substituidos می‌رود و تعویض قابل لغو است.
+
+# pt: Simples
+# tr: ساده
+t-0e010f84 = ساده
+
+# pt: Só sugerir
+# tr: فقط پیشنهاد
+t-4616fa79 = فقط پیشنهاد
+
+# pt: Todas ({n})
+# tr: همه ({n})
+t-60669aa3 = همه ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: عنوان، هنرمند، آلبوم، سال، شماره، ژانر و کاور، فیلد به فیلد.
+t-888cf00c = عنوان، هنرمند، آلبوم، سال، شماره، ژانر و کاور، فیلد به فیلد.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: عنوان، هنرمند، آلبوم، سال، شماره، ژانر و کاور، فیلد به فیلد. حالت خودکار فقط وقتی «نوشتن ستاره‌ها در فایل‌ها» در تنظیمات روشن باشد ذخیره می‌کند.
+t-3aa673cc = عنوان، هنرمند، آلبوم، سال، شماره، ژانر و کاور، فیلد به فیلد. حالت خودکار فقط وقتی «نوشتن ستاره‌ها در فایل‌ها» در تنظیمات روشن باشد ذخیره می‌کند.
+
+# pt: Uma hora antes
+# tr: یک ساعت قبل
+t-1a8a2017 = یک ساعت قبل
+
+# pt: Uma hora depois
+# tr: یک ساعت بعد
+t-29038754 = یک ساعت بعد
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: در حال بررسی {a0} از {a1} · {a2} مورد یافت شد
+t-f62023ff = در حال بررسی { $a0 } از { $a1 } · { $a2 } مورد یافت شد
+
+# pt: Verificar agora
+# tr: بررسی الان
+t-78a53566 = بررسی الان
+
+# pt: Verificar sozinho
+# tr: بررسی خودکار
+t-758ea804 = بررسی خودکار
+
+# pt: Versões ({n})
+# tr: نسخه‌ها ({n})
+t-2426bbe0 = نسخه‌ها ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: نسخه‌های بهتر، داده‌ها و متن‌ها، فقط از افزونه‌های شما پرسیده می‌شود. بدون پذیرش شما چیزی تغییر نمی‌کند.
+t-adf32d74 = نسخه‌های بهتر، داده‌ها و متن‌ها، فقط از افزونه‌های شما پرسیده می‌شود. بدون پذیرش شما چیزی تغییر نمی‌کند.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: {n} مورد ردشده دوباره پیشنهاد شود
+t-9901d7ba = { $n } مورد ردشده دوباره پیشنهاد شود
+
+# pt: a partir das {h}:00
+# tr: از ساعت {h}:00 به بعد
+t-7ec34122 = از ساعت { $h }:00 به بعد
+
+# pt: cancelada
+# tr: لغو شده
+t-e550f2ad = لغو شده
+
+# pt: {nome}: instrumental
+# tr: {nome}: بی‌کلام
+t-54c08b3c = { $nome }: بی‌کلام
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · آلبوم {album}
+t-fa0ce0b2 = { $plugin } · آلبوم { $album }
+
+# pt: É instrumental
+# tr: بی‌کلام است
+t-652bb0e3 = بی‌کلام است
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: آخرین: {quando} · {a0} · {a1} نسخه، {a2} با داده، {a3} متن · {a4} بی‌کلام تأیید شد
+t-95a6ee6c = آخرین: { $quando } · { $a0 } · { $a1 } نسخه، { $a2 } با داده، { $a3 } متن · { $a4 } بی‌کلام تأیید شد
+
 # pt: Arquivo danificado
 # tr: فایل خراب
 t-85dc69e2 = فایل خراب
@@ -16216,6 +16460,46 @@ t-a69ec6bd = فایل خیلی بزرگ است
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: فایل tokens.toml بستهٔ تم بارگذاری نشد ({e})؛ از پیش‌فرض استفاده می‌شود.
 t-f936d01c = فایل tokens.toml بستهٔ تم بارگذاری نشد ({ $e })؛ از پیش‌فرض استفاده می‌شود.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: علامت برداشته شد: بررسی بعدی متن را جستجو می‌کند
+t-aeb803a7 = علامت برداشته شد: بررسی بعدی متن را جستجو می‌کند
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: به‌عنوان بی‌کلام علامت خورد: نبودن متن اشکالی ندارد
+t-7a75db77 = به‌عنوان بی‌کلام علامت خورد: نبودن متن اشکالی ندارد
+
+# pt: Não vou sugerir isto de novo
+# tr: این را دوباره پیشنهاد نمی‌کنم
+t-dbacb059 = این را دوباره پیشنهاد نمی‌کنم
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: بررسی لغو شد: {n} نتیجه
+t-b9243392 = بررسی لغو شد: { $n } نتیجه
+
+# pt: Verificação concluída: nada a melhorar
+# tr: بررسی کامل شد: چیزی برای بهبود نیست
+t-e6796faf = بررسی کامل شد: چیزی برای بهبود نیست
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: بررسی کامل شد: {n} نتیجه برای بازبینی
+t-72e74ebd = بررسی کامل شد: { $n } نتیجه برای بازبینی
+
+# pt: {n} aceito(s)
+# tr: {n} مورد پذیرفته شد
+t-75ee6082 = { $n } مورد پذیرفته شد
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} مورد پذیرفته شد، {f} مورد نشد: {e}
+t-cab0d37c = { $n } مورد پذیرفته شد، { $f } مورد نشد: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} رد فراموش شد
+t-f229f796 = { $n } رد فراموش شد
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} نتیجه دیگر برنمی‌گردد
+t-65f35d7a = { $n } نتیجه دیگر برنمی‌گردد
 
 # pt: Nenhum arquivo de música aí
 # tr: آنجا فایل موسیقی نیست

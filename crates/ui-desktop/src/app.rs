@@ -53,6 +53,7 @@ pub enum Tela {
     Verificador,
     Plugins,
     Repetidas,
+    Verificacoes,
     Guia,
     Config,
 }
@@ -60,7 +61,7 @@ pub enum Tela {
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 22] = [
+    pub const TODAS: [Tela; 23] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -81,6 +82,7 @@ impl Tela {
         Tela::Verificador,
         Tela::Plugins,
         Tela::Repetidas,
+        Tela::Verificacoes,
         Tela::Guia,
         Tela::Config,
     ];
@@ -120,6 +122,7 @@ impl Tela {
             Tela::Verificador => tr!("Verificador"),
             Tela::Plugins => tr!("Plugins"),
             Tela::Repetidas => tr!("Repetidas"),
+            Tela::Verificacoes => tr!("Verificações"),
             Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
         }
@@ -147,6 +150,7 @@ impl Tela {
             Tela::Verificador => "verificador",
             Tela::Plugins => "plugins",
             Tela::Repetidas => "repetidas",
+            Tela::Verificacoes => "verificacoes",
             Tela::Guia => "guia",
             Tela::Config => "config",
         }
@@ -178,6 +182,7 @@ impl Tela {
             Tela::Verificador => "scan-search",
             Tela::Plugins => "plug",
             Tela::Repetidas => "copy-check",
+            Tela::Verificacoes => "shield-check",
             Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
         }
@@ -203,6 +208,7 @@ impl Tela {
             | Tela::Verificador
             | Tela::Plugins
             | Tela::Repetidas
+            | Tela::Verificacoes
             | Tela::Guia => "",
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
@@ -380,6 +386,7 @@ pub enum Acao {
     /// trocar a capa de um álbum ou a foto de um artista
     Imagens(crate::imagens_ui::AcaoImagens),
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
+    Verificacoes(crate::verificacoes_ui::AcaoVerif),
     Catalogo(crate::catalogo_ui::AcaoCatalogo),
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
@@ -511,6 +518,7 @@ pub struct Casca {
     pub downloads_ui: crate::downloads_ui::DownloadsUi,
     pub nomes_ui: crate::nomes_ui::NomesUi,
     pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
+    pub verificacoes_ui: crate::verificacoes_ui::VerificacoesUi,
     pub catalogo_ui: crate::catalogo_ui::CatalogoUi,
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
@@ -1049,6 +1057,7 @@ impl Casca {
             downloads_ui: Default::default(),
             nomes_ui: Default::default(),
             repetidas_ui: Default::default(),
+            verificacoes_ui: Default::default(),
             catalogo_ui: Default::default(),
             estatisticas: Default::default(),
             guia,
@@ -1784,6 +1793,7 @@ impl Casca {
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
             Acao::Plugins(a) => self.executar_plugins(a, window, cx),
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
+            Acao::Verificacoes(a) => self.executar_verificacoes(a, cx),
             Acao::Catalogo(a) => {
                 if matches!(a, crate::catalogo_ui::AcaoCatalogo::PedirPlaylist(_)) {
                     self.fechar_dialogo(window, cx);
@@ -2801,6 +2811,9 @@ impl Casca {
                         cx.notify();
                     }
                     if me.dormir_tique() {
+                        cx.notify();
+                    }
+                    if me.verificacoes_tique(cx) {
                         cx.notify();
                     }
                     if let Some(a) = me.aviso.as_mut()

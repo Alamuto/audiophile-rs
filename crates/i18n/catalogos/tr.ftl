@@ -4100,6 +4100,86 @@ t-5ef1cd09 = bu parça artık PC koleksiyonunda değil
 # tr: dosyaya PC'de erişilemiyor (disk bağlı mı?)
 t-be04580d = dosyaya PC'de erişilemiyor (disk bağlı mı?)
 
+# pt: Desligado
+# tr: Kapalı
+t-e7641a39 = Kapalı
+
+# pt: PC parado
+# tr: Bilgisayar boşta
+t-dd578097 = Bilgisayar boşta
+
+# pt: Toda semana
+# tr: Her hafta
+t-7ac55976 = Her hafta
+
+# pt: Todo dia
+# tr: Her gün
+t-04757f63 = Her gün
+
+# pt: Capa
+# tr: Kapak
+t-374f724e = Kapak
+
+# pt: Número
+# tr: Numara
+t-c03a9d65 = Numara
+
+# pt: Dados e metadados
+# tr: Veriler ve üst veriler
+t-6e0ba2fb = Veriler ve üst veriler
+
+# pt: Letras
+# tr: Sözler
+t-9fba25b8 = Sözler
+
+# pt: Versões melhores
+# tr: Daha iyi sürümler
+t-e16347fa = Daha iyi sürümler
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: önerilen kapak JPEG ya da PNG değil
+t-301e9a89 = önerilen kapak JPEG ya da PNG değil
+
+# pt: a capa sugerida sumiu
+# tr: önerilen kapak kayboldu
+t-e1887942 = önerilen kapak kayboldu
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: eski sürüm artık _substituidos içinde değil
+t-966c1ec1 = eski sürüm artık _substituidos içinde değil
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: önceki sürüm geri geldi; yenisi _substituidos içinde
+t-bb4b9e23 = önceki sürüm geri geldi; yenisi _substituidos içinde
+
+# pt: este resultado não existe mais
+# tr: bu sonuç artık yok
+t-bda4352c = bu sonuç artık yok
+
+# pt: letra guardada
+# tr: kayıtlı şarkı sözü
+t-41c5a99a = kayıtlı şarkı sözü
+
+# pt: ligue a esteira para trocar a versão
+# tr: sürümü değiştirmek için işlem hattını açın
+t-e6baf56e = sürümü değiştirmek için işlem hattını açın
+
+# pt: o pedido da troca não existe mais
+# tr: değişim isteği artık yok
+t-97dc6e2e = değişim isteği artık yok
+
+# pt: troca cancelada antes de chegar
+# tr: değişim ulaşmadan iptal edildi
+t-9ea78836 = değişim ulaşmadan iptal edildi
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: değişimi işlem hattı istedi ({plugin})
+t-7bf26dde = değişimi işlem hattı istedi ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: yazılan alan: {n}
+t-cc51d545 = yazılan alan: { $n }
+
 # pt: Nada para desfazer
 # tr: Geri alınacak bir şey yok
 t-014be083 = Geri alınacak bir şey yok
@@ -4864,6 +4944,10 @@ t-862a694f = Eğitim
 # tr: Denetleyici
 t-aafd9c75 = Denetleyici
 
+# pt: Verificações
+# tr: Kontroller
+t-cbf8ea2e = Kontroller
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Vikipedi ve Wikimedia Commons
 t-25b0411e = Vikipedi ve Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Albümler
 # pt: “{nome}” fora da fila
 # tr: “{nome}” sıradan çıkarıldı
 t-e3f73788 = “{ $nome }” sıradan çıkarıldı
+
+# pt: Sincronizada
+# tr: Eşzamanlı
+t-31adee86 = Eşzamanlı
 
 # pt: Adicionar à fila
 # tr: Sıraya ekle
@@ -7245,10 +7333,6 @@ t-52d090bf = { $nome } kurulsun mu?
 # tr: {n} eklenti kurulsun mu?
 t-d1a9d4f0 = { $n } eklenti kurulsun mu?
 
-# pt: Letras
-# tr: Sözler
-t-9fba25b8 = Sözler
-
 # pt: Links
 # tr: Bağlantılar
 t-9202088e = Bağlantılar
@@ -7552,10 +7636,6 @@ t-596718e9 = Bağlantıyı kopyala
 # pt: Desligada
 # tr: Kapalı
 t-f16429f7 = Kapalı
-
-# pt: Desligado
-# tr: Kapalı
-t-e7641a39 = Kapalı
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Bu PC'den gelmişler ve yeni seçimde yok. PC'de kalırlar ve tekrar seçersen cihaza geri dönerler. Cihazda zaten olanlara dokunulmaz.
@@ -8880,10 +8960,6 @@ t-264e017e = Soulseek'te ara ve elle seç
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Her klasör bir albümdür: etiketleri dağınık koleksiyonlar için iyi
 t-afe49416 = Her klasör bir albümdür: etiketleri dağınık koleksiyonlar için iyi
-
-# pt: Capa
-# tr: Kapak
-t-374f724e = Kapak
 
 # pt: Capa das playlists
 # tr: Çalma listesi kapağı
@@ -12477,10 +12553,6 @@ t-bf378159 = Ara
 # tr: Bir şarkı ara ya da Spotify veya YouTube'dan bir şarkı, albüm veya çalma listesi bağlantısı yapıştır. Getirdiğin her şey işlem hattından geçer.
 t-43eff7b5 = Bir şarkı ara ya da Spotify veya YouTube'dan bir şarkı, albüm veya çalma listesi bağlantısı yapıştır. Getirdiğin her şey işlem hattından geçer.
 
-# pt: Sincronizada
-# tr: Eşzamanlı
-t-31adee86 = Eşzamanlı
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Bir şarkı çalın veya menüsünü kullanın.
 t-27b000bd = Bir şarkı çalın veya menüsünü kullanın.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Geri (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · şunun için eklenti yok: {q}
+t-c1ffeb3d = {""} · şunun için eklenti yok: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} tanesi kendiliğinden uygulandı
+t-37235977 = {""} · { $n } tanesi kendiliğinden uygulandı
+
+# pt: (vazio)
+# tr: (boş)
+t-ee093fd3 = (boş)
+
+# pt: Aceitar
+# tr: Kabul et
+t-939b2c3a = Kabul et
+
+# pt: Aceitar a faixa toda
+# tr: Tüm parçayı kabul et
+t-6bfca34c = Tüm parçayı kabul et
+
+# pt: Aceitar todas
+# tr: Tümünü kabul et
+t-b32e8ffd = Tümünü kabul et
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Henüz kontrol edilmedi. Biraz sürer: eklentilerin hızında, parça parça.
+t-ff4f4168 = Henüz kontrol edilmedi. Biraz sürer: eklentilerin hızında, parça parça.
+
+# pt: Automático ou só sugerir
+# tr: Otomatik ya da yalnızca öner
+t-2017793e = Otomatik ya da yalnızca öner
+
+# pt: Dados ({n})
+# tr: Veriler ({n})
+t-f0d4f2ab = Veriler ({ $n })
+
+# pt: Desfeita
+# tr: Geri alındı
+t-f0e591c6 = Geri alındı
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Sırası bekleniyor: eklentiler işlem hattı üzerinden indiriyor
+t-c9c2d406 = Sırası bekleniyor: eklentiler işlem hattı üzerinden indiriyor
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Söz ya da zamanlaması olmayan parçalar senkronize olanı arar. Enstrümantal parçalar sorun değil.
+t-df2ac9d6 = Söz ya da zamanlaması olmayan parçalar senkronize olanı arar. Enstrümantal parçalar sorun değil.
+
+# pt: Ignorar todas
+# tr: Tümünü yoksay
+t-b9df0180 = Tümünü yoksay
+
+# pt: Letras ({n})
+# tr: Şarkı sözleri ({n})
+t-593f5c0b = Şarkı sözleri ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Aşağıdaki kontrollerden en az birini açın
+t-58980e79 = Aşağıdaki kontrollerden en az birini açın
+
+# pt: Nada para revisar
+# tr: İncelenecek bir şey yok
+t-fb362039 = İncelenecek bir şey yok
+
+# pt: Nunca mais sugerir
+# tr: Bir daha önerme
+t-d6a03799 = Bir daha önerme
+
+# pt: Não é instrumental
+# tr: Enstrümantal değil
+t-9467e3e4 = Enstrümantal değil
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Eklentiler yanıt verir vermez sonuçlar burada görünecek.
+t-a94d52d9 = Eklentiler yanıt verir vermez sonuçlar burada görünecek.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Bilgisayar boşta: {n} dk kullanılmadıktan sonra, yalnızca prizdeyken.
+t-3d55bbba = Bilgisayar boşta: { $n } dk kullanılmadıktan sonra, yalnızca prizdeyken.
+
+# pt: Pausada
+# tr: Duraklatıldı
+t-b665dc9a = Duraklatıldı
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Bir kontrol daha iyisini bulduğunda, karar vermeniz için burada görünecek.
+t-3a3bbc15 = Bir kontrol daha iyisini bulduğunda, karar vermeniz için burada görünecek.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Eklentilerin hızına uyar ve işlem hattı onlar üzerinden indirirken sıranızı bekler.
+t-494e6525 = Eklentilerin hızına uyar ve işlem hattı onlar üzerinden indirirken sıranızı bekler.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Kayıpsız, kayıplıyı geçer; sonra daha fazla bit ve örnekleme hızı; sonra aynı master. Eski sürüm _substituidos klasörüne gider ve değişim geri alınabilir.
+t-759b53ca = Kayıpsız, kayıplıyı geçer; sonra daha fazla bit ve örnekleme hızı; sonra aynı master. Eski sürüm _substituidos klasörüne gider ve değişim geri alınabilir.
+
+# pt: Simples
+# tr: Basit
+t-0e010f84 = Basit
+
+# pt: Só sugerir
+# tr: Yalnızca öner
+t-4616fa79 = Yalnızca öner
+
+# pt: Todas ({n})
+# tr: Tümü ({n})
+t-60669aa3 = Tümü ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Başlık, sanatçı, albüm, yıl, numara, tür ve kapak, alan alan.
+t-888cf00c = Başlık, sanatçı, albüm, yıl, numara, tür ve kapak, alan alan.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Başlık, sanatçı, albüm, yıl, numara, tür ve kapak, alan alan. Otomatik mod, Ayarlar'da "Puanları dosyalara yaz" açıkken yazar.
+t-3aa673cc = Başlık, sanatçı, albüm, yıl, numara, tür ve kapak, alan alan. Otomatik mod, Ayarlar'da "Puanları dosyalara yaz" açıkken yazar.
+
+# pt: Uma hora antes
+# tr: Bir saat önce
+t-1a8a2017 = Bir saat önce
+
+# pt: Uma hora depois
+# tr: Bir saat sonra
+t-29038754 = Bir saat sonra
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: {a0} / {a1} kontrol ediliyor · {a2} bulgu
+t-f62023ff = { $a0 } / { $a1 } kontrol ediliyor · { $a2 } bulgu
+
+# pt: Verificar agora
+# tr: Şimdi kontrol et
+t-78a53566 = Şimdi kontrol et
+
+# pt: Verificar sozinho
+# tr: Kendi kendine kontrol et
+t-758ea804 = Kendi kendine kontrol et
+
+# pt: Versões ({n})
+# tr: Sürümler ({n})
+t-2426bbe0 = Sürümler ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Daha iyi sürümler, veriler ve şarkı sözleri; yalnızca kendi eklentilerinize sorarak. Siz kabul etmeden hiçbir şey değişmez.
+t-adf32d74 = Daha iyi sürümler, veriler ve şarkı sözleri; yalnızca kendi eklentilerinize sorarak. Siz kabul etmeden hiçbir şey değişmez.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: {n} reddedilen için yeniden öner
+t-9901d7ba = { $n } reddedilen için yeniden öner
+
+# pt: a partir das {h}:00
+# tr: {h}:00'dan itibaren
+t-7ec34122 = { $h }:00'dan itibaren
+
+# pt: cancelada
+# tr: iptal edildi
+t-e550f2ad = iptal edildi
+
+# pt: {nome}: instrumental
+# tr: {nome}: enstrümantal
+t-54c08b3c = { $nome }: enstrümantal
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · albüm {album}
+t-fa0ce0b2 = { $plugin } · albüm { $album }
+
+# pt: É instrumental
+# tr: Enstrümantal
+t-652bb0e3 = Enstrümantal
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Son: {quando} · {a0} · {a1} sürüm, {a2} veri ile, {a3} şarkı sözü · {a4} enstrümantal uygun
+t-95a6ee6c = Son: { $quando } · { $a0 } · { $a1 } sürüm, { $a2 } veri ile, { $a3 } şarkı sözü · { $a4 } enstrümantal uygun
+
 # pt: Arquivo danificado
 # tr: Bozuk dosya
 t-85dc69e2 = Bozuk dosya
@@ -16216,6 +16460,46 @@ t-a69ec6bd = dosya çok büyük
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Tema paketinin tokens.toml dosyası yüklenemedi ({e}); varsayılan kullanılıyor.
 t-f936d01c = Tema paketinin tokens.toml dosyası yüklenemedi ({ $e }); varsayılan kullanılıyor.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: İşaret kaldırıldı: sonraki kontrol şarkı sözü arayacak
+t-aeb803a7 = İşaret kaldırıldı: sonraki kontrol şarkı sözü arayacak
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Enstrümantal olarak işaretlendi: şarkı sözü olmaması uygun
+t-7a75db77 = Enstrümantal olarak işaretlendi: şarkı sözü olmaması uygun
+
+# pt: Não vou sugerir isto de novo
+# tr: Bunu bir daha önermeyeceğim
+t-dbacb059 = Bunu bir daha önermeyeceğim
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Kontrol iptal edildi: {n} sonuç
+t-b9243392 = Kontrol iptal edildi: { $n } sonuç
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kontrol tamamlandı: iyileştirilecek bir şey yok
+t-e6796faf = Kontrol tamamlandı: iyileştirilecek bir şey yok
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrol tamamlandı: incelenecek {n} sonuç
+t-72e74ebd = Kontrol tamamlandı: incelenecek { $n } sonuç
+
+# pt: {n} aceito(s)
+# tr: {n} kabul edildi
+t-75ee6082 = { $n } kabul edildi
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} kabul edildi, {f} hayır: {e}
+t-cab0d37c = { $n } kabul edildi, { $f } hayır: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} red unutuldu
+t-f229f796 = { $n } red unutuldu
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} sonuç bir daha dönmeyecek
+t-65f35d7a = { $n } sonuç bir daha dönmeyecek
 
 # pt: Nenhum arquivo de música aí
 # tr: Orada müzik dosyası yok

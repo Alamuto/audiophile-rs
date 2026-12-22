@@ -4100,6 +4100,86 @@ t-5ef1cd09 = това парче вече го няма в колекцията 
 # tr: файлът не е достъпен на PC (дискът свързан ли е?)
 t-be04580d = файлът не е достъпен на PC (дискът свързан ли е?)
 
+# pt: Desligado
+# tr: Изключено
+t-e7641a39 = Изключено
+
+# pt: PC parado
+# tr: Компютърът е в покой
+t-dd578097 = Компютърът е в покой
+
+# pt: Toda semana
+# tr: Всяка седмица
+t-7ac55976 = Всяка седмица
+
+# pt: Todo dia
+# tr: Всеки ден
+t-04757f63 = Всеки ден
+
+# pt: Capa
+# tr: Корица
+t-374f724e = Корица
+
+# pt: Número
+# tr: Номер
+t-c03a9d65 = Номер
+
+# pt: Dados e metadados
+# tr: Данни и метаданни
+t-6e0ba2fb = Данни и метаданни
+
+# pt: Letras
+# tr: Текстове
+t-9fba25b8 = Текстове
+
+# pt: Versões melhores
+# tr: По-добри версии
+t-e16347fa = По-добри версии
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: предложената корица не е JPEG или PNG
+t-301e9a89 = предложената корица не е JPEG или PNG
+
+# pt: a capa sugerida sumiu
+# tr: предложената корица изчезна
+t-e1887942 = предложената корица изчезна
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: старата версия вече не е в _substituidos
+t-966c1ec1 = старата версия вече не е в _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: предишната версия се върна; новата е в _substituidos
+t-bb4b9e23 = предишната версия се върна; новата е в _substituidos
+
+# pt: este resultado não existe mais
+# tr: този резултат вече не съществува
+t-bda4352c = този резултат вече не съществува
+
+# pt: letra guardada
+# tr: запазен текст
+t-41c5a99a = запазен текст
+
+# pt: ligue a esteira para trocar a versão
+# tr: включете веригата, за да смените версията
+t-e6baf56e = включете веригата, за да смените версията
+
+# pt: o pedido da troca não existe mais
+# tr: заявката за смяна вече не съществува
+t-97dc6e2e = заявката за смяна вече не съществува
+
+# pt: troca cancelada antes de chegar
+# tr: смяната е отменена преди да пристигне
+t-9ea78836 = смяната е отменена преди да пристигне
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: смяна, поискана от веригата ({plugin})
+t-7bf26dde = смяна, поискана от веригата ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: записани полета: {n}
+t-cc51d545 = записани полета: { $n }
+
 # pt: Nada para desfazer
 # tr: Няма какво да се отмени
 t-014be083 = Няма какво да се отмени
@@ -4864,6 +4944,10 @@ t-862a694f = Урок
 # tr: Проверка
 t-aafd9c75 = Проверка
 
+# pt: Verificações
+# tr: Проверки
+t-cbf8ea2e = Проверки
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Уикипедия и Wikimedia Commons
 t-25b0411e = Уикипедия и Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Албуми
 # pt: “{nome}” fora da fila
 # tr: „{nome}“ е извадена от опашката
 t-e3f73788 = „{ $nome }“ е извадена от опашката
+
+# pt: Sincronizada
+# tr: Синхронизиран
+t-31adee86 = Синхронизиран
 
 # pt: Adicionar à fila
 # tr: Добави в опашката
@@ -7245,10 +7333,6 @@ t-52d090bf = Да се инсталира ли { $nome }?
 # tr: Да се инсталират ли {n} плъгина?
 t-d1a9d4f0 = Да се инсталират ли { $n } плъгина?
 
-# pt: Letras
-# tr: Текстове
-t-9fba25b8 = Текстове
-
 # pt: Links
 # tr: Връзки
 t-9202088e = Връзки
@@ -7552,10 +7636,6 @@ t-596718e9 = Копирай линка
 # pt: Desligada
 # tr: Изключена
 t-f16429f7 = Изключена
-
-# pt: Desligado
-# tr: Изключено
-t-e7641a39 = Изключено
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Дойдоха от този PC и ги няма в новия избор. Остават на PC и се връщат в устройството, ако ги изберете отново. Това, което вече е било в устройството, не се пипа.
@@ -8880,10 +8960,6 @@ t-264e017e = Търсене в Soulseek и избор на ръка
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Всяка папка е албум: добре за колекции с разбъркани тагове
 t-afe49416 = Всяка папка е албум: добре за колекции с разбъркани тагове
-
-# pt: Capa
-# tr: Корица
-t-374f724e = Корица
 
 # pt: Capa das playlists
 # tr: Корица на плейлистите
@@ -12477,10 +12553,6 @@ t-bf378159 = Търси
 # tr: Търси песен или постави линк към песен, албум или плейлист от Spotify или YouTube. Всичко, което вземеш, минава през конвейера.
 t-43eff7b5 = Търси песен или постави линк към песен, албум или плейлист от Spotify или YouTube. Всичко, което вземеш, минава през конвейера.
 
-# pt: Sincronizada
-# tr: Синхронизиран
-t-31adee86 = Синхронизиран
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Пуснете песен или използвайте менюто ѝ.
 t-27b000bd = Пуснете песен или използвайте менюто ѝ.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Назад (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · няма приставка за: {q}
+t-c1ffeb3d = {""} · няма приставка за: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} приложени самостоятелно
+t-37235977 = {""} · { $n } приложени самостоятелно
+
+# pt: (vazio)
+# tr: (празно)
+t-ee093fd3 = (празно)
+
+# pt: Aceitar
+# tr: Приеми
+t-939b2c3a = Приеми
+
+# pt: Aceitar a faixa toda
+# tr: Приеми цялата песен
+t-6bfca34c = Приеми цялата песен
+
+# pt: Aceitar todas
+# tr: Приеми всички
+t-b32e8ffd = Приеми всички
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Още не е проверено. Отнема време: по една песен, в темпото на приставките.
+t-ff4f4168 = Още не е проверено. Отнема време: по една песен, в темпото на приставките.
+
+# pt: Automático ou só sugerir
+# tr: Автоматично или само предлагане
+t-2017793e = Автоматично или само предлагане
+
+# pt: Dados ({n})
+# tr: Данни ({n})
+t-f0d4f2ab = Данни ({ $n })
+
+# pt: Desfeita
+# tr: Отменено
+t-f0e591c6 = Отменено
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Чака реда си: приставките изтеглят през веригата
+t-c9c2d406 = Чака реда си: приставките изтеглят през веригата
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Песни без текст или времена търсят синхронизиран. Инструменталните са наред.
+t-df2ac9d6 = Песни без текст или времена търсят синхронизиран. Инструменталните са наред.
+
+# pt: Ignorar todas
+# tr: Игнорирай всички
+t-b9df0180 = Игнорирай всички
+
+# pt: Letras ({n})
+# tr: Текстове ({n})
+t-593f5c0b = Текстове ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Включете поне една от проверките по-долу
+t-58980e79 = Включете поне една от проверките по-долу
+
+# pt: Nada para revisar
+# tr: Нищо за преглед
+t-fb362039 = Нищо за преглед
+
+# pt: Nunca mais sugerir
+# tr: Никога повече не предлагай
+t-d6a03799 = Никога повече не предлагай
+
+# pt: Não é instrumental
+# tr: Не е инструментална
+t-9467e3e4 = Не е инструментална
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Резултатите ще се появят тук, щом приставките отговорят.
+t-a94d52d9 = Резултатите ще се появят тук, щом приставките отговорят.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Компютърът е в покой: след {n} мин без употреба, само на захранване.
+t-3d55bbba = Компютърът е в покой: след { $n } мин без употреба, само на захранване.
+
+# pt: Pausada
+# tr: На пауза
+t-b665dc9a = На пауза
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Когато проверката намери нещо по-добро, ще се появи тук, за да решите.
+t-3a3bbc15 = Когато проверката намери нещо по-добро, ще се появи тук, за да решите.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Спазва темпото на приставките и чака реда си, когато веригата изтегля през тях.
+t-494e6525 = Спазва темпото на приставките и чака реда си, когато веригата изтегля през тях.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Без загуби печели пред със загуби; после повече битове и честота; после същият master. Старата версия отива в _substituidos и смяната може да се отмени.
+t-759b53ca = Без загуби печели пред със загуби; после повече битове и честота; после същият master. Старата версия отива в _substituidos и смяната може да се отмени.
+
+# pt: Simples
+# tr: Просто
+t-0e010f84 = Просто
+
+# pt: Só sugerir
+# tr: Само предлагане
+t-4616fa79 = Само предлагане
+
+# pt: Todas ({n})
+# tr: Всички ({n})
+t-60669aa3 = Всички ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Заглавие, изпълнител, албум, година, номер, жанр и корица, поле по поле.
+t-888cf00c = Заглавие, изпълнител, албум, година, номер, жанр и корица, поле по поле.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Заглавие, изпълнител, албум, година, номер, жанр и корица, поле по поле. Автоматичният режим записва само при включено „Записване на звездите във файловете“ в настройките.
+t-3aa673cc = Заглавие, изпълнител, албум, година, номер, жанр и корица, поле по поле. Автоматичният режим записва само при включено „Записване на звездите във файловете“ в настройките.
+
+# pt: Uma hora antes
+# tr: Час по-рано
+t-1a8a2017 = Час по-рано
+
+# pt: Uma hora depois
+# tr: Час по-късно
+t-29038754 = Час по-късно
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Проверка {a0} от {a1} · намерени: {a2}
+t-f62023ff = Проверка { $a0 } от { $a1 } · намерени: { $a2 }
+
+# pt: Verificar agora
+# tr: Провери сега
+t-78a53566 = Провери сега
+
+# pt: Verificar sozinho
+# tr: Проверявай сам
+t-758ea804 = Проверявай сам
+
+# pt: Versões ({n})
+# tr: Версии ({n})
+t-2426bbe0 = Версии ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: По-добри версии, данни и текстове, като питаме само вашите приставки. Нищо не се променя без ваше приемане.
+t-adf32d74 = По-добри версии, данни и текстове, като питаме само вашите приставки. Нищо не се променя без ваше приемане.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Върни предлагането на {n} отхвърлени
+t-9901d7ba = Върни предлагането на { $n } отхвърлени
+
+# pt: a partir das {h}:00
+# tr: от {h}:00 ч.
+t-7ec34122 = от { $h }:00 ч.
+
+# pt: cancelada
+# tr: отменено
+t-e550f2ad = отменено
+
+# pt: {nome}: instrumental
+# tr: {nome}: инструментална
+t-54c08b3c = { $nome }: инструментална
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · албум {album}
+t-fa0ce0b2 = { $plugin } · албум { $album }
+
+# pt: É instrumental
+# tr: Инструментална е
+t-652bb0e3 = Инструментална е
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Последна: {quando} · {a0} · версии: {a1}, с данни: {a2}, текста: {a3} · инструментални в ред: {a4}
+t-95a6ee6c = Последна: { $quando } · { $a0 } · версии: { $a1 }, с данни: { $a2 }, текста: { $a3 } · инструментални в ред: { $a4 }
+
 # pt: Arquivo danificado
 # tr: Повреден файл
 t-85dc69e2 = Повреден файл
@@ -16216,6 +16460,46 @@ t-a69ec6bd = файлът е твърде голям
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Файлът tokens.toml от темовия пакет не се зареди ({e}); използва се стандартният.
 t-f936d01c = Файлът tokens.toml от темовия пакет не се зареди ({ $e }); използва се стандартният.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Размаркирано: следващата проверка ще търси текст
+t-aeb803a7 = Размаркирано: следващата проверка ще търси текст
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Маркирано като инструментална: без текст е наред
+t-7a75db77 = Маркирано като инструментална: без текст е наред
+
+# pt: Não vou sugerir isto de novo
+# tr: Няма да предлагам това отново
+t-dbacb059 = Няма да предлагам това отново
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Проверката е отменена: {n} резултата
+t-b9243392 = Проверката е отменена: { $n } резултата
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Проверката приключи: нищо за подобряване
+t-e6796faf = Проверката приключи: нищо за подобряване
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Проверката приключи: {n} резултата за преглед
+t-72e74ebd = Проверката приключи: { $n } резултата за преглед
+
+# pt: {n} aceito(s)
+# tr: приети: {n}
+t-75ee6082 = приети: { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: приети {n}, неприети {f}: {e}
+t-cab0d37c = приети { $n }, неприети { $f }: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: забравени отхвърляния: {n}
+t-f229f796 = забравени отхвърляния: { $n }
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} резултата няма да се върнат
+t-65f35d7a = { $n } резултата няма да се върнат
 
 # pt: Nenhum arquivo de música aí
 # tr: Там няма музикални файлове

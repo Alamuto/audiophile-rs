@@ -10,6 +10,19 @@ argumentos e lê o que ele escreve, uma linha por evento: `@audiophile {json}`.
 | `lyrics` | traz a letra | `{file}` | um `.lrc` ou `.txt` ao lado de `{file}` |
 | `metadata` | corrige informações e capa | `{file}` | o próprio `{file}`, que é uma cópia |
 
+## Verificações da biblioteca
+
+A tela Verificações pergunta SOMENTE aos plugins (nunca ao Soulseek nem às fontes abertas do app):
+
+- **Versões melhores**: a busca por palavras dos `downloader` (`search` + `list`, abaixo) com "Artista Título". O campo
+  `quality` de cada `result` diz a qualidade: `FLAC 24/96`, `FLAC 16/44.1`, `ALAC 24-bit 192kHz`, `MP3 320`, `Hi-Res`.
+  Sem perda ganha de com perda; depois mais bits e taxa; no empate, o mesmo álbum (o mesmo master). Qualidade que o
+  texto não diz não prova nada. A troca é um pedido da esteira com o `url` do resultado, só por plugins.
+- **Dados e metadados**: os `metadata`, como sempre, numa cópia; o app compara campo a campo e só grava o que a pessoa
+  aceitar.
+- **Letras**: os `lyrics`. Para dizer que a faixa é instrumental (sem letra, e isso está certo), o plugin grava um
+  `.lrc` ou `.txt` só com `[instrumental]` (ou `instrumental`, ou `[au:instrumental]`).
+
 ## Capas e fotos
 
 O app aproveita as imagens dos plugins sem que eles precisem de nada novo:

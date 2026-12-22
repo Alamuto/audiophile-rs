@@ -107,6 +107,15 @@ repete. `plugins_playlist` simula a leitura de um link de playlist da aba Plugin
 "Trazer do Spotify". As capturas `youtube`, `youtube_previa`, `youtube_andamento`, `playlist_grande` e
 `playlist_grande_yt` mostram as mesmas telas sem cliques; `youtube:PAGINA` e `youtube_andamento:PAGINA` usam uma
 página salva.
+`verif_versoes`, `verif_dados` e `verif_letras` são as verificações da biblioteca com os plugins falsos do motor
+(`engine::verificacoes::fontes::FontesFalsas`, sem processo nem rede): um de qualidade que oferece "FLAC 24/96" (o
+cartão mostra antes → depois; "Trocar" com a esteira desligada não troca e o resultado continua), um de metadados
+com divergências (num WAV de verdade no perfil: "Aceitar" só no título grava o título e deixa ano e gênero
+pendentes) e um de letras com sincronizada, simples e "instrumental" (a instrumental fica ok; "É instrumental" à mão
+e "Guardar" a sincronizada). Os nomes das ações da tela: `verif_agora`, `verif_pausar`, `verif_cancelar`,
+`verif_filtro`, `verif_todas-0/1/2` (aceitar, ignorar, nunca mais), `verif_trocar-N`, `verif_campo-K`, `verif_tudo-N`,
+`verif_letra-N`, `verif_instr-N`, `verif_ign-N`, `verif_nunca-N`, `verif_desfazer-N`, `verif_ligar-N`,
+`verif_sozinho-N`, `verif_agenda`, `verif_hora-0/1`.
 
 ## Fora dos pacotes publicados
 

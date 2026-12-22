@@ -4100,6 +4100,86 @@ t-5ef1cd09 = tato skladba už není ve sbírce PC
 # tr: soubor není na PC dostupný (je disk připojen?)
 t-be04580d = soubor není na PC dostupný (je disk připojen?)
 
+# pt: Desligado
+# tr: Vypnuto
+t-e7641a39 = Vypnuto
+
+# pt: PC parado
+# tr: Počítač v klidu
+t-dd578097 = Počítač v klidu
+
+# pt: Toda semana
+# tr: Každý týden
+t-7ac55976 = Každý týden
+
+# pt: Todo dia
+# tr: Každý den
+t-04757f63 = Každý den
+
+# pt: Capa
+# tr: Obal
+t-374f724e = Obal
+
+# pt: Número
+# tr: Číslo
+t-c03a9d65 = Číslo
+
+# pt: Dados e metadados
+# tr: Data a metadata
+t-6e0ba2fb = Data a metadata
+
+# pt: Letras
+# tr: Texty
+t-9fba25b8 = Texty
+
+# pt: Versões melhores
+# tr: Lepší verze
+t-e16347fa = Lepší verze
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: navržený obal není JPEG ani PNG
+t-301e9a89 = navržený obal není JPEG ani PNG
+
+# pt: a capa sugerida sumiu
+# tr: navržený obal zmizel
+t-e1887942 = navržený obal zmizel
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: stará verze už není v _substituidos
+t-966c1ec1 = stará verze už není v _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: předchozí verze se vrátila; nová je v _substituidos
+t-bb4b9e23 = předchozí verze se vrátila; nová je v _substituidos
+
+# pt: este resultado não existe mais
+# tr: tento výsledek už neexistuje
+t-bda4352c = tento výsledek už neexistuje
+
+# pt: letra guardada
+# tr: uložený text
+t-41c5a99a = uložený text
+
+# pt: ligue a esteira para trocar a versão
+# tr: zapněte potrubí a vyměňte verzi
+t-e6baf56e = zapněte potrubí a vyměňte verzi
+
+# pt: o pedido da troca não existe mais
+# tr: žádost o výměnu už neexistuje
+t-97dc6e2e = žádost o výměnu už neexistuje
+
+# pt: troca cancelada antes de chegar
+# tr: výměna zrušena dřív, než dorazila
+t-9ea78836 = výměna zrušena dřív, než dorazila
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: výměnu vyžádalo potrubí ({plugin})
+t-7bf26dde = výměnu vyžádalo potrubí ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: uložená pole: {n}
+t-cc51d545 = uložená pole: { $n }
+
 # pt: Nada para desfazer
 # tr: Není co vracet
 t-014be083 = Není co vracet
@@ -4864,6 +4944,10 @@ t-862a694f = Návod
 # tr: Kontrola
 t-aafd9c75 = Kontrola
 
+# pt: Verificações
+# tr: Kontroly
+t-cbf8ea2e = Kontroly
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedie a Wikimedia Commons
 t-25b0411e = Wikipedie a Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Alba
 # pt: “{nome}” fora da fila
 # tr: „{nome}“ odebráno z fronty
 t-e3f73788 = „{ $nome }“ odebráno z fronty
+
+# pt: Sincronizada
+# tr: Synchronizovaný
+t-31adee86 = Synchronizovaný
 
 # pt: Adicionar à fila
 # tr: Přidat do fronty
@@ -7245,10 +7333,6 @@ t-52d090bf = Nainstalovat { $nome }?
 # tr: Nainstalovat {n} pluginů?
 t-d1a9d4f0 = Nainstalovat { $n } pluginů?
 
-# pt: Letras
-# tr: Texty
-t-9fba25b8 = Texty
-
 # pt: Links
 # tr: Odkazy
 t-9202088e = Odkazy
@@ -7552,10 +7636,6 @@ t-596718e9 = Kopírovat odkaz
 # pt: Desligada
 # tr: Vypnuto
 t-f16429f7 = Vypnuto
-
-# pt: Desligado
-# tr: Vypnuto
-t-e7641a39 = Vypnuto
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Přišly z tohoto PC a nejsou v novém výběru. Zůstanou na PC a vrátí se do zařízení, když je znovu vybereš. To, co už v zařízení bylo, se neruší.
@@ -8880,10 +8960,6 @@ t-264e017e = Hledat na Soulseeku a vybrat ručně
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Každá složka je album: vhodné pro sbírky s nepořádnými štítky
 t-afe49416 = Každá složka je album: vhodné pro sbírky s nepořádnými štítky
-
-# pt: Capa
-# tr: Obal
-t-374f724e = Obal
 
 # pt: Capa das playlists
 # tr: Obal playlistů
@@ -12477,10 +12553,6 @@ t-bf378159 = Hledat
 # tr: Hledej skladbu nebo vlož odkaz na skladbu, album nebo playlist ze Spotify či YouTube. Vše, co přineseš, projde pipeline.
 t-43eff7b5 = Hledej skladbu nebo vlož odkaz na skladbu, album nebo playlist ze Spotify či YouTube. Vše, co přineseš, projde pipeline.
 
-# pt: Sincronizada
-# tr: Synchronizovaný
-t-31adee86 = Synchronizovaný
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Přehrajte skladbu nebo použijte její nabídku.
 t-27b000bd = Přehrajte skladbu nebo použijte její nabídku.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Zpět (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · bez pluginu pro: {q}
+t-c1ffeb3d = {""} · bez pluginu pro: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} použito automaticky
+t-37235977 = {""} · { $n } použito automaticky
+
+# pt: (vazio)
+# tr: (prázdné)
+t-ee093fd3 = (prázdné)
+
+# pt: Aceitar
+# tr: Přijmout
+t-939b2c3a = Přijmout
+
+# pt: Aceitar a faixa toda
+# tr: Přijmout celou skladbu
+t-6bfca34c = Přijmout celou skladbu
+
+# pt: Aceitar todas
+# tr: Přijmout vše
+t-b32e8ffd = Přijmout vše
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Zatím nezkontrolováno. Chvíli to potrvá: jedna skladba po druhé, podle tempa pluginů.
+t-ff4f4168 = Zatím nezkontrolováno. Chvíli to potrvá: jedna skladba po druhé, podle tempa pluginů.
+
+# pt: Automático ou só sugerir
+# tr: Automaticky, nebo jen navrhovat
+t-2017793e = Automaticky, nebo jen navrhovat
+
+# pt: Dados ({n})
+# tr: Data ({n})
+t-f0d4f2ab = Data ({ $n })
+
+# pt: Desfeita
+# tr: Vráceno zpět
+t-f0e591c6 = Vráceno zpět
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Čeká na řadu: pluginy stahují přes potrubí
+t-c9c2d406 = Čeká na řadu: pluginy stahují přes potrubí
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Skladby bez textu nebo časování hledají synchronizovaný. Instrumentál je v pořádku.
+t-df2ac9d6 = Skladby bez textu nebo časování hledají synchronizovaný. Instrumentál je v pořádku.
+
+# pt: Ignorar todas
+# tr: Ignorovat vše
+t-b9df0180 = Ignorovat vše
+
+# pt: Letras ({n})
+# tr: Texty ({n})
+t-593f5c0b = Texty ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Zapněte alespoň jednu z kontrol níže
+t-58980e79 = Zapněte alespoň jednu z kontrol níže
+
+# pt: Nada para revisar
+# tr: Nic ke kontrole
+t-fb362039 = Nic ke kontrole
+
+# pt: Nunca mais sugerir
+# tr: Už nenavrhovat
+t-d6a03799 = Už nenavrhovat
+
+# pt: Não é instrumental
+# tr: Není instrumentál
+t-9467e3e4 = Není instrumentál
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Výsledky se zobrazí tady, jakmile plugin odpoví.
+t-a94d52d9 = Výsledky se zobrazí tady, jakmile plugin odpoví.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Počítač v klidu: po {n} min nečinnosti, jen na síti.
+t-3d55bbba = Počítač v klidu: po { $n } min nečinnosti, jen na síti.
+
+# pt: Pausada
+# tr: Pozastaveno
+t-b665dc9a = Pozastaveno
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Když kontrola najde něco lepšího, zobrazí se tady k rozhodnutí.
+t-3a3bbc15 = Když kontrola najde něco lepšího, zobrazí se tady k rozhodnutí.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Respektuje tempo pluginů a čeká na řadu, když potrubí stahuje přes ně.
+t-494e6525 = Respektuje tempo pluginů a čeká na řadu, když potrubí stahuje přes ně.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Bezeztrátové přednostně před ztrátovým; pak více bitů a vzorkovací frekvence; pak stejný master. Původní verze půjde do _substituidos a výměnu lze vrátit zpět.
+t-759b53ca = Bezeztrátové přednostně před ztrátovým; pak více bitů a vzorkovací frekvence; pak stejný master. Původní verze půjde do _substituidos a výměnu lze vrátit zpět.
+
+# pt: Simples
+# tr: Jednoduché
+t-0e010f84 = Jednoduché
+
+# pt: Só sugerir
+# tr: Jen navrhovat
+t-4616fa79 = Jen navrhovat
+
+# pt: Todas ({n})
+# tr: Vše ({n})
+t-60669aa3 = Vše ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Název, interpret, album, rok, číslo, žánr a obal, pole po poli.
+t-888cf00c = Název, interpret, album, rok, číslo, žánr a obal, pole po poli.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Název, interpret, album, rok, číslo, žánr a obal, pole po poli. Automatický režim zapisuje jen při zapnutém „Zapisovat hvězdičky do souborů“ v Nastavení.
+t-3aa673cc = Název, interpret, album, rok, číslo, žánr a obal, pole po poli. Automatický režim zapisuje jen při zapnutém „Zapisovat hvězdičky do souborů“ v Nastavení.
+
+# pt: Uma hora antes
+# tr: Hodinu předtím
+t-1a8a2017 = Hodinu předtím
+
+# pt: Uma hora depois
+# tr: Hodinu poté
+t-29038754 = Hodinu poté
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Kontroluji {a0} z {a1} · nálezů: {a2}
+t-f62023ff = Kontroluji { $a0 } z { $a1 } · nálezů: { $a2 }
+
+# pt: Verificar agora
+# tr: Zkontrolovat teď
+t-78a53566 = Zkontrolovat teď
+
+# pt: Verificar sozinho
+# tr: Kontrolovat samo
+t-758ea804 = Kontrolovat samo
+
+# pt: Versões ({n})
+# tr: Verze ({n})
+t-2426bbe0 = Verze ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Lepší verze, data a texty, ptáme se jen vašich pluginů. Nic se nezmění, dokud nepřijmete.
+t-adf32d74 = Lepší verze, data a texty, ptáme se jen vašich pluginů. Nic se nezmění, dokud nepřijmete.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Znovu navrhovat {n} odmítnutých
+t-9901d7ba = Znovu navrhovat { $n } odmítnutých
+
+# pt: a partir das {h}:00
+# tr: od {h}:00
+t-7ec34122 = od { $h }:00
+
+# pt: cancelada
+# tr: zrušeno
+t-e550f2ad = zrušeno
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumentál
+t-54c08b3c = { $nome }: instrumentál
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Je instrumentál
+t-652bb0e3 = Je instrumentál
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Naposledy: {quando} · {a0} · verzí: {a1}, s daty: {a2}, texty: {a3} · instrumentálů v pořádku: {a4}
+t-95a6ee6c = Naposledy: { $quando } · { $a0 } · verzí: { $a1 }, s daty: { $a2 }, texty: { $a3 } · instrumentálů v pořádku: { $a4 }
+
 # pt: Arquivo danificado
 # tr: Poškozený soubor
 t-85dc69e2 = Poškozený soubor
@@ -16216,6 +16460,46 @@ t-a69ec6bd = soubor je příliš velký
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Soubor tokens.toml z balíčku motivu se nenačetl ({e}); použije se výchozí.
 t-f936d01c = Soubor tokens.toml z balíčku motivu se nenačetl ({ $e }); použije se výchozí.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Odškrtnuto: příští kontrola bude hledat text
+t-aeb803a7 = Odškrtnuto: příští kontrola bude hledat text
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Označeno jako instrumentál: bez textu je v pořádku
+t-7a75db77 = Označeno jako instrumentál: bez textu je v pořádku
+
+# pt: Não vou sugerir isto de novo
+# tr: Tohle už nebudu navrhovat
+t-dbacb059 = Tohle už nebudu navrhovat
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Kontrola zrušena: výsledků {n}
+t-b9243392 = Kontrola zrušena: výsledků { $n }
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kontrola hotová: nic ke zlepšení
+t-e6796faf = Kontrola hotová: nic ke zlepšení
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrola hotová: výsledků k revizi {n}
+t-72e74ebd = Kontrola hotová: výsledků k revizi { $n }
+
+# pt: {n} aceito(s)
+# tr: přijato: {n}
+t-75ee6082 = přijato: { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: přijato {n}, nepřijato {f}: {e}
+t-cab0d37c = přijato { $n }, nepřijato { $f }: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: zapomenutých odmítnutí: {n}
+t-f229f796 = zapomenutých odmítnutí: { $n }
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} výsledků se už nevrátí
+t-65f35d7a = { $n } výsledků se už nevrátí
 
 # pt: Nenhum arquivo de música aí
 # tr: Nejsou tam žádné hudební soubory

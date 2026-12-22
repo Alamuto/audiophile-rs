@@ -416,6 +416,7 @@ impl Casca {
             ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),
             ItemSuspenso::novo("plug", tr!("Plugins"), Acao::Ir(Tela::Plugins)),
             ItemSuspenso::novo("copy-check", tr!("Repetidas"), Acao::Ir(Tela::Repetidas)),
+            ItemSuspenso::novo("shield-check", tr!("Verificações"), Acao::Ir(Tela::Verificacoes)),
             ItemSuspenso::novo("settings", tr!("Configurações"), Acao::Ir(Tela::Config)),
             ItemSuspenso::novo(
                 "graduation-cap",

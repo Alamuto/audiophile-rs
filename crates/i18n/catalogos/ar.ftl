@@ -4100,6 +4100,86 @@ t-5ef1cd09 = هذا المقطع لم يعد في مجموعة الكمبيوت�
 # tr: الملف غير متاح على الكمبيوتر (هل القرص متصل؟)
 t-be04580d = الملف غير متاح على الكمبيوتر (هل القرص متصل؟)
 
+# pt: Desligado
+# tr: متوقف
+t-e7641a39 = متوقف
+
+# pt: PC parado
+# tr: الحاسوب خامل
+t-dd578097 = الحاسوب خامل
+
+# pt: Toda semana
+# tr: كل أسبوع
+t-7ac55976 = كل أسبوع
+
+# pt: Todo dia
+# tr: كل يوم
+t-04757f63 = كل يوم
+
+# pt: Capa
+# tr: الغلاف
+t-374f724e = الغلاف
+
+# pt: Número
+# tr: الرقم
+t-c03a9d65 = الرقم
+
+# pt: Dados e metadados
+# tr: البيانات والبيانات الوصفية
+t-6e0ba2fb = البيانات والبيانات الوصفية
+
+# pt: Letras
+# tr: الكلمات
+t-9fba25b8 = الكلمات
+
+# pt: Versões melhores
+# tr: نسخ أفضل
+t-e16347fa = نسخ أفضل
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: الغلاف المقترح ليس JPEG ولا PNG
+t-301e9a89 = الغلاف المقترح ليس JPEG ولا PNG
+
+# pt: a capa sugerida sumiu
+# tr: الغلاف المقترح اختفى
+t-e1887942 = الغلاف المقترح اختفى
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: النسخة القديمة لم تعد في _substituidos
+t-966c1ec1 = النسخة القديمة لم تعد في _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: عادت النسخة السابقة، والجديدة موجودة في _substituidos
+t-bb4b9e23 = عادت النسخة السابقة، والجديدة موجودة في _substituidos
+
+# pt: este resultado não existe mais
+# tr: هذه النتيجة لم تعد موجودة
+t-bda4352c = هذه النتيجة لم تعد موجودة
+
+# pt: letra guardada
+# tr: كلمات محفوظة
+t-41c5a99a = كلمات محفوظة
+
+# pt: ligue a esteira para trocar a versão
+# tr: شغّل خط المعالجة لتبديل النسخة
+t-e6baf56e = شغّل خط المعالجة لتبديل النسخة
+
+# pt: o pedido da troca não existe mais
+# tr: طلب التبديل لم يعد موجودًا
+t-97dc6e2e = طلب التبديل لم يعد موجودًا
+
+# pt: troca cancelada antes de chegar
+# tr: أُلغي التبديل قبل وصوله
+t-9ea78836 = أُلغي التبديل قبل وصوله
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: تبديل طلبه خط المعالجة ({plugin})
+t-7bf26dde = تبديل طلبه خط المعالجة ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: تم حفظ {n} حقل
+t-cc51d545 = تم حفظ { $n } حقل
+
 # pt: Nada para desfazer
 # tr: لا شيء للتراجع عنه
 t-014be083 = لا شيء للتراجع عنه
@@ -4864,6 +4944,10 @@ t-862a694f = الدليل التعليمي
 # tr: الفاحص
 t-aafd9c75 = الفاحص
 
+# pt: Verificações
+# tr: التحققات
+t-cbf8ea2e = التحققات
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: ويكيبيديا وويكيميديا كومنز
 t-25b0411e = ويكيبيديا وويكيميديا كومنز
@@ -4943,6 +5027,10 @@ t-e5ac3781 = الألبومات
 # pt: “{nome}” fora da fila
 # tr: تمت إزالة “{nome}” من قائمة الانتظار
 t-e3f73788 = تمت إزالة “{ $nome }” من قائمة الانتظار
+
+# pt: Sincronizada
+# tr: متزامنة
+t-31adee86 = متزامنة
 
 # pt: Adicionar à fila
 # tr: إضافة إلى قائمة الانتظار
@@ -7245,10 +7333,6 @@ t-52d090bf = تثبيت { $nome }؟
 # tr: تثبيت {n} إضافات؟
 t-d1a9d4f0 = تثبيت { $n } إضافات؟
 
-# pt: Letras
-# tr: الكلمات
-t-9fba25b8 = الكلمات
-
 # pt: Links
 # tr: الروابط
 t-9202088e = الروابط
@@ -7552,10 +7636,6 @@ t-596718e9 = نسخ الرابط
 # pt: Desligada
 # tr: متوقفة
 t-f16429f7 = متوقفة
-
-# pt: Desligado
-# tr: متوقف
-t-e7641a39 = متوقف
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: جاءت من هذا الكمبيوتر وليست في الاختيار الجديد. تبقى على الكمبيوتر وتعود إلى الجهاز إن اخترتها من جديد. ما كان على الجهاز من قبل لا يُمسّ.
@@ -8880,10 +8960,6 @@ t-264e017e = ابحث في Soulseek واختر يدويًا
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
 t-afe49416 = كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
-
-# pt: Capa
-# tr: الغلاف
-t-374f724e = الغلاف
 
 # pt: Capa das playlists
 # tr: غلاف قوائم التشغيل
@@ -12477,10 +12553,6 @@ t-bf378159 = بحث
 # tr: ابحث عن مقطوعة أو الصق رابط مقطوعة أو ألبوم أو قائمة تشغيل من Spotify أو YouTube. كل ما تجلبه يمر عبر خط المعالجة.
 t-43eff7b5 = ابحث عن مقطوعة أو الصق رابط مقطوعة أو ألبوم أو قائمة تشغيل من Spotify أو YouTube. كل ما تجلبه يمر عبر خط المعالجة.
 
-# pt: Sincronizada
-# tr: متزامنة
-t-31adee86 = متزامنة
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: شغّل أغنية أو استخدم قائمتها.
 t-27b000bd = شغّل أغنية أو استخدم قائمتها.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = رجوع (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · لا توجد إضافة لـ: {q}
+t-c1ffeb3d = {""} · لا توجد إضافة لـ: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} طُبّقت تلقائيًا
+t-37235977 = {""} · { $n } طُبّقت تلقائيًا
+
+# pt: (vazio)
+# tr: (فارغ)
+t-ee093fd3 = (فارغ)
+
+# pt: Aceitar
+# tr: قبول
+t-939b2c3a = قبول
+
+# pt: Aceitar a faixa toda
+# tr: قبول المقطع كاملًا
+t-6bfca34c = قبول المقطع كاملًا
+
+# pt: Aceitar todas
+# tr: قبول الكل
+t-b32e8ffd = قبول الكل
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: لم يتم التحقق بعد. يستغرق وقتًا: مقطع واحد في كل مرة، بإيقاع الإضافات.
+t-ff4f4168 = لم يتم التحقق بعد. يستغرق وقتًا: مقطع واحد في كل مرة، بإيقاع الإضافات.
+
+# pt: Automático ou só sugerir
+# tr: تلقائي أو اقتراح فقط
+t-2017793e = تلقائي أو اقتراح فقط
+
+# pt: Dados ({n})
+# tr: البيانات ({n})
+t-f0d4f2ab = البيانات ({ $n })
+
+# pt: Desfeita
+# tr: تم التراجع
+t-f0e591c6 = تم التراجع
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: في الانتظار: الإضافات تنزّل عبر خط المعالجة
+t-c9c2d406 = في الانتظار: الإضافات تنزّل عبر خط المعالجة
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: المقاطع دون كلمات أو توقيت تبحث عن كلمات متزامنة. المقطع الآلي لا يحتاج إلى كلمات.
+t-df2ac9d6 = المقاطع دون كلمات أو توقيت تبحث عن كلمات متزامنة. المقطع الآلي لا يحتاج إلى كلمات.
+
+# pt: Ignorar todas
+# tr: تجاهل الكل
+t-b9df0180 = تجاهل الكل
+
+# pt: Letras ({n})
+# tr: الكلمات ({n})
+t-593f5c0b = الكلمات ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: فعّل تحققًا واحدًا على الأقل مما يلي
+t-58980e79 = فعّل تحققًا واحدًا على الأقل مما يلي
+
+# pt: Nada para revisar
+# tr: لا شيء للمراجعة
+t-fb362039 = لا شيء للمراجعة
+
+# pt: Nunca mais sugerir
+# tr: لا تقترح هذا مرة أخرى
+t-d6a03799 = لا تقترح هذا مرة أخرى
+
+# pt: Não é instrumental
+# tr: ليس مقطعًا آليًا
+t-9467e3e4 = ليس مقطعًا آليًا
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: ستظهر النتائج هنا فور رد الإضافات.
+t-a94d52d9 = ستظهر النتائج هنا فور رد الإضافات.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: الحاسوب خامل: بعد {n} دقيقة دون استخدام، وفقط عند توصيله بالكهرباء.
+t-3d55bbba = الحاسوب خامل: بعد { $n } دقيقة دون استخدام، وفقط عند توصيله بالكهرباء.
+
+# pt: Pausada
+# tr: متوقف مؤقتًا
+t-b665dc9a = متوقف مؤقتًا
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: عندما يجد تحقق شيئًا أفضل، يظهر هنا لتقرر.
+t-3a3bbc15 = عندما يجد تحقق شيئًا أفضل، يظهر هنا لتقرر.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: يحترم إيقاع الإضافات وينتظر دوره عندما ينزّل خط المعالجة عبرها.
+t-494e6525 = يحترم إيقاع الإضافات وينتظر دوره عندما ينزّل خط المعالجة عبرها.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: الخالي من الفقد يتقدم على المفقود؛ ثم المزيد من البتات ومعدل العينات؛ ثم الماستر نفسه. تنتقل القديمة إلى _substituidos ويمكن التراجع عن التبديل.
+t-759b53ca = الخالي من الفقد يتقدم على المفقود؛ ثم المزيد من البتات ومعدل العينات؛ ثم الماستر نفسه. تنتقل القديمة إلى _substituidos ويمكن التراجع عن التبديل.
+
+# pt: Simples
+# tr: بسيط
+t-0e010f84 = بسيط
+
+# pt: Só sugerir
+# tr: اقتراح فقط
+t-4616fa79 = اقتراح فقط
+
+# pt: Todas ({n})
+# tr: الكل ({n})
+t-60669aa3 = الكل ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: العنوان والفنان والألبوم والسنة والرقم والنوع والغلاف، حقلًا حقلًا.
+t-888cf00c = العنوان والفنان والألبوم والسنة والرقم والنوع والغلاف، حقلًا حقلًا.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: العنوان والفنان والألبوم والسنة والرقم والنوع والغلاف، حقلًا حقلًا. الوضع التلقائي يكتب فقط عند تفعيل "كتابة النجوم في الملفات" في الإعدادات.
+t-3aa673cc = العنوان والفنان والألبوم والسنة والرقم والنوع والغلاف، حقلًا حقلًا. الوضع التلقائي يكتب فقط عند تفعيل "كتابة النجوم في الملفات" في الإعدادات.
+
+# pt: Uma hora antes
+# tr: قبل ساعة
+t-1a8a2017 = قبل ساعة
+
+# pt: Uma hora depois
+# tr: بعد ساعة
+t-29038754 = بعد ساعة
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: جارٍ التحقق من {a0} من {a1} · {a2} نتيجة
+t-f62023ff = جارٍ التحقق من { $a0 } من { $a1 } · { $a2 } نتيجة
+
+# pt: Verificar agora
+# tr: تحقق الآن
+t-78a53566 = تحقق الآن
+
+# pt: Verificar sozinho
+# tr: تحقق تلقائي
+t-758ea804 = تحقق تلقائي
+
+# pt: Versões ({n})
+# tr: النسخ ({n})
+t-2426bbe0 = النسخ ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: نسخ أفضل وبيانات وكلمات، بالسؤال لإضافاتك فقط. لا يتغير شيء دون قبولك.
+t-adf32d74 = نسخ أفضل وبيانات وكلمات، بالسؤال لإضافاتك فقط. لا يتغير شيء دون قبولك.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: أعِد اقتراح {n} مرفوضة
+t-9901d7ba = أعِد اقتراح { $n } مرفوضة
+
+# pt: a partir das {h}:00
+# tr: من الساعة {h}:00
+t-7ec34122 = من الساعة { $h }:00
+
+# pt: cancelada
+# tr: ملغاة
+t-e550f2ad = ملغاة
+
+# pt: {nome}: instrumental
+# tr: {nome}: مقطع آلي
+t-54c08b3c = { $nome }: مقطع آلي
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · الألبوم {album}
+t-fa0ce0b2 = { $plugin } · الألبوم { $album }
+
+# pt: É instrumental
+# tr: إنه مقطع آلي
+t-652bb0e3 = إنه مقطع آلي
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: آخر تحقق: {quando} · {a0} · {a1} نسخًا، {a2} ببيانات، {a3} كلمات · {a4} مقاطع آلية مؤكدة
+t-95a6ee6c = آخر تحقق: { $quando } · { $a0 } · { $a1 } نسخًا، { $a2 } ببيانات، { $a3 } كلمات · { $a4 } مقاطع آلية مؤكدة
+
 # pt: Arquivo danificado
 # tr: ملف تالف
 t-85dc69e2 = ملف تالف
@@ -16216,6 +16460,46 @@ t-a69ec6bd = الملف كبير جدًا
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: تعذّر تحميل tokens.toml في حزمة السمة ({e})؛ سيُستخدم الإعداد الافتراضي.
 t-f936d01c = تعذّر تحميل tokens.toml في حزمة السمة ({ $e })؛ سيُستخدم الإعداد الافتراضي.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: أُلغيت العلامة: التحقق القادم سيبحث عن الكلمات
+t-aeb803a7 = أُلغيت العلامة: التحقق القادم سيبحث عن الكلمات
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: عُلِّم كمقطع آلي: لا بأس بغياب الكلمات
+t-7a75db77 = عُلِّم كمقطع آلي: لا بأس بغياب الكلمات
+
+# pt: Não vou sugerir isto de novo
+# tr: لن أقترح هذا مرة أخرى
+t-dbacb059 = لن أقترح هذا مرة أخرى
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: أُلغي التحقق: {n} نتيجة
+t-b9243392 = أُلغي التحقق: { $n } نتيجة
+
+# pt: Verificação concluída: nada a melhorar
+# tr: اكتمل التحقق: لا شيء يحتاج إلى تحسين
+t-e6796faf = اكتمل التحقق: لا شيء يحتاج إلى تحسين
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: اكتمل التحقق: {n} نتيجة للمراجعة
+t-72e74ebd = اكتمل التحقق: { $n } نتيجة للمراجعة
+
+# pt: {n} aceito(s)
+# tr: تم قبول {n}
+t-75ee6082 = تم قبول { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: تم قبول {n}، وفشل {f}: {e}
+t-cab0d37c = تم قبول { $n }، وفشل { $f }: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: نُسي {n} رفض
+t-f229f796 = نُسي { $n } رفض
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} نتيجة لن تعود بعد الآن
+t-65f35d7a = { $n } نتيجة لن تعود بعد الآن
 
 # pt: Nenhum arquivo de música aí
 # tr: لا توجد ملفات موسيقى هناك

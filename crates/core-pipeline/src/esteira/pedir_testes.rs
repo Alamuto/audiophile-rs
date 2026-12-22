@@ -1309,3 +1309,45 @@ fn playlist_vira_um_pedido_por_faixa_e_o_dela_conclui() {
     let encomendas = plugin.0.lock().unwrap().0.clone();
     assert!(encomendas.iter().any(|e| e.consulta.ends_with("/track/2") && e.faixa));
 }
+
+/// A troca de versão das verificações da biblioteca (`so_plugins`): o plugin que não traz deixa sem resultado, e
+/// o Soulseek nunca é procurado, nem identificado o link virando palavras; sem a fonte direta, também não.
+#[test]
+fn so_plugins_nunca_vai_ao_soulseek() {
+    let pedido_troca = |a: &mut Amb, link: &str| {
+        let mut extra = serde_json::Map::new();
+        extra.insert("so_plugins".into(), json!(true));
+        extra.insert("substitui".into(), json!("Banda - Disco"));
+        a.pedir_com(PedidoDeBusca {
+            consulta: link,
+            tipo: crate::busca::Tipo::Faixa,
+            auto: true,
+            origem: "verificacao",
+            extra,
+            ..Default::default()
+        })
+    };
+    let (mut a, plugin) = com_plugin("so-plugins");
+    let p = pedido_troca(&mut a, "https://loja.example/faixa/1");
+    assert_eq!(p.estado, Estado::Buscando);
+    assert!(
+        plugin.0.lock().unwrap().0.iter().all(|e| e.so_plugins),
+        "a fonte sabe que é só plugins"
+    );
+    plugin.diz(Andamento::Identificou {
+        consulta: "banda primeira".into(),
+        incerto: false,
+    });
+    a.e.tique();
+    plugin.diz(Andamento::Nada("não tem".into()));
+    a.e.tique();
+    a.fim_da_busca();
+    assert_eq!(a.p(&p.id).estado, Estado::SemResultado);
+    assert!(a.rede.m().buscas.is_empty(), "o Soulseek não foi procurado");
+
+    // sem fonte direta nenhuma: também para aí
+    let mut b = Amb::new("so-plugins-sem", vec![r("a")]);
+    let p = pedido_troca(&mut b, "https://loja.example/faixa/2");
+    assert_eq!(b.p(&p.id).estado, Estado::SemResultado);
+    assert!(b.rede.m().buscas.is_empty());
+}

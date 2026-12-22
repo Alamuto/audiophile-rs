@@ -4100,6 +4100,86 @@ t-5ef1cd09 = dit nummer staat niet meer in de collectie van de pc
 # tr: het bestand is niet bereikbaar op de pc (is de schijf aangesloten?)
 t-be04580d = het bestand is niet bereikbaar op de pc (is de schijf aangesloten?)
 
+# pt: Desligado
+# tr: Uit
+t-e7641a39 = Uit
+
+# pt: PC parado
+# tr: Pc inactief
+t-dd578097 = Pc inactief
+
+# pt: Toda semana
+# tr: Elke week
+t-7ac55976 = Elke week
+
+# pt: Todo dia
+# tr: Elke dag
+t-04757f63 = Elke dag
+
+# pt: Capa
+# tr: Cover
+t-374f724e = Cover
+
+# pt: Número
+# tr: Nummer
+t-c03a9d65 = Nummer
+
+# pt: Dados e metadados
+# tr: Gegevens en metadata
+t-6e0ba2fb = Gegevens en metadata
+
+# pt: Letras
+# tr: Songteksten
+t-9fba25b8 = Songteksten
+
+# pt: Versões melhores
+# tr: Betere versies
+t-e16347fa = Betere versies
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: de voorgestelde cover is geen JPEG of PNG
+t-301e9a89 = de voorgestelde cover is geen JPEG of PNG
+
+# pt: a capa sugerida sumiu
+# tr: de voorgestelde cover is verdwenen
+t-e1887942 = de voorgestelde cover is verdwenen
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: de oude versie staat niet meer in _substituidos
+t-966c1ec1 = de oude versie staat niet meer in _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: de vorige versie is terug; de nieuwe staat in _substituidos
+t-bb4b9e23 = de vorige versie is terug; de nieuwe staat in _substituidos
+
+# pt: este resultado não existe mais
+# tr: dit resultaat bestaat niet meer
+t-bda4352c = dit resultaat bestaat niet meer
+
+# pt: letra guardada
+# tr: opgeslagen songtekst
+t-41c5a99a = opgeslagen songtekst
+
+# pt: ligue a esteira para trocar a versão
+# tr: zet de pipeline aan om de versie te wisselen
+t-e6baf56e = zet de pipeline aan om de versie te wisselen
+
+# pt: o pedido da troca não existe mais
+# tr: het wisselverzoek bestaat niet meer
+t-97dc6e2e = het wisselverzoek bestaat niet meer
+
+# pt: troca cancelada antes de chegar
+# tr: wissel geannuleerd voordat hij aankwam
+t-9ea78836 = wissel geannuleerd voordat hij aankwam
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: wissel aangevraagd door de pipeline ({plugin})
+t-7bf26dde = wissel aangevraagd door de pipeline ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} veld(en) geschreven
+t-cc51d545 = { $n } veld(en) geschreven
+
 # pt: Nada para desfazer
 # tr: Niets om ongedaan te maken
 t-014be083 = Niets om ongedaan te maken
@@ -4864,6 +4944,10 @@ t-862a694f = Tutorial
 # tr: Controle
 t-aafd9c75 = Controle
 
+# pt: Verificações
+# tr: Controles
+t-cbf8ea2e = Controles
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia en Wikimedia Commons
 t-25b0411e = Wikipedia en Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Albums
 # pt: “{nome}” fora da fila
 # tr: “{nome}” uit de wachtrij verwijderd
 t-e3f73788 = “{ $nome }” uit de wachtrij verwijderd
+
+# pt: Sincronizada
+# tr: Gesynchroniseerd
+t-31adee86 = Gesynchroniseerd
 
 # pt: Adicionar à fila
 # tr: Aan wachtrij toevoegen
@@ -7245,10 +7333,6 @@ t-52d090bf = { $nome } installeren?
 # tr: {n} plug-ins installeren?
 t-d1a9d4f0 = { $n } plug-ins installeren?
 
-# pt: Letras
-# tr: Songteksten
-t-9fba25b8 = Songteksten
-
 # pt: Links
 # tr: Links
 t-9202088e = Links
@@ -7552,10 +7636,6 @@ t-596718e9 = Link kopiëren
 # pt: Desligada
 # tr: Uit
 t-f16429f7 = Uit
-
-# pt: Desligado
-# tr: Uit
-t-e7641a39 = Uit
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Ze kwamen van deze pc en staan niet in de nieuwe selectie. Ze blijven op de pc, en komen terug op het apparaat als je ze opnieuw kiest. Wat al op het apparaat stond, wordt niet aangeraakt.
@@ -8880,10 +8960,6 @@ t-264e017e = Zoeken op Soulseek en zelf kiezen
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Elke map is een album: goed voor collecties met rommelige tags
 t-afe49416 = Elke map is een album: goed voor collecties met rommelige tags
-
-# pt: Capa
-# tr: Cover
-t-374f724e = Cover
 
 # pt: Capa das playlists
 # tr: Cover van afspeellijsten
@@ -12477,10 +12553,6 @@ t-bf378159 = Zoeken
 # tr: Zoek een nummer of plak een link naar een nummer, album of afspeellijst van Spotify of YouTube. Alles wat je haalt, gaat door de Pipeline.
 t-43eff7b5 = Zoek een nummer of plak een link naar een nummer, album of afspeellijst van Spotify of YouTube. Alles wat je haalt, gaat door de Pipeline.
 
-# pt: Sincronizada
-# tr: Gesynchroniseerd
-t-31adee86 = Gesynchroniseerd
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Speel een nummer af of gebruik het menu ervan.
 t-27b000bd = Speel een nummer af of gebruik het menu ervan.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Terug (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · geen plugin voor: {q}
+t-c1ffeb3d = {""} · geen plugin voor: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} automatisch toegepast
+t-37235977 = {""} · { $n } automatisch toegepast
+
+# pt: (vazio)
+# tr: (leeg)
+t-ee093fd3 = (leeg)
+
+# pt: Aceitar
+# tr: Accepteren
+t-939b2c3a = Accepteren
+
+# pt: Aceitar a faixa toda
+# tr: Hele nummer accepteren
+t-6bfca34c = Hele nummer accepteren
+
+# pt: Aceitar todas
+# tr: Alles accepteren
+t-b32e8ffd = Alles accepteren
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Nog niet gecontroleerd. Dit duurt even: één nummer tegelijk, in het tempo van de plugins.
+t-ff4f4168 = Nog niet gecontroleerd. Dit duurt even: één nummer tegelijk, in het tempo van de plugins.
+
+# pt: Automático ou só sugerir
+# tr: Automatisch of alleen voorstellen
+t-2017793e = Automatisch of alleen voorstellen
+
+# pt: Dados ({n})
+# tr: Gegevens ({n})
+t-f0d4f2ab = Gegevens ({ $n })
+
+# pt: Desfeita
+# tr: Ongedaan gemaakt
+t-f0e591c6 = Ongedaan gemaakt
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Wacht op zijn beurt: de plugins downloaden via de pipeline
+t-c9c2d406 = Wacht op zijn beurt: de plugins downloaden via de pipeline
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Nummers zonder songtekst of tijden zoeken naar een gesynchroniseerde versie. Instrumentaal is prima.
+t-df2ac9d6 = Nummers zonder songtekst of tijden zoeken naar een gesynchroniseerde versie. Instrumentaal is prima.
+
+# pt: Ignorar todas
+# tr: Alles negeren
+t-b9df0180 = Alles negeren
+
+# pt: Letras ({n})
+# tr: Songteksten ({n})
+t-593f5c0b = Songteksten ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Zet minstens één van de controles hieronder aan
+t-58980e79 = Zet minstens één van de controles hieronder aan
+
+# pt: Nada para revisar
+# tr: Niets om te controleren
+t-fb362039 = Niets om te controleren
+
+# pt: Nunca mais sugerir
+# tr: Nooit meer voorstellen
+t-d6a03799 = Nooit meer voorstellen
+
+# pt: Não é instrumental
+# tr: Niet instrumentaal
+t-9467e3e4 = Niet instrumentaal
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: De resultaten verschijnen hier zodra de plugins antwoorden.
+t-a94d52d9 = De resultaten verschijnen hier zodra de plugins antwoorden.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Pc inactief: na {n} min niet gebruikt, alleen aan de stroom.
+t-3d55bbba = Pc inactief: na { $n } min niet gebruikt, alleen aan de stroom.
+
+# pt: Pausada
+# tr: Gepauzeerd
+t-b665dc9a = Gepauzeerd
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Als een controle iets beters vindt, verschijnt het hier zodat jij kunt beslissen.
+t-3a3bbc15 = Als een controle iets beters vindt, verschijnt het hier zodat jij kunt beslissen.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Houdt rekening met het tempo van de plugins en wacht op zijn beurt als de pipeline voor hen downloadt.
+t-494e6525 = Houdt rekening met het tempo van de plugins en wacht op zijn beurt als de pipeline voor hen downloadt.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Verliesvrij wint van verlies; daarna meer bits en samplefrequentie; daarna dezelfde master. De oude gaat naar _substituidos en de wissel kan ongedaan worden gemaakt.
+t-759b53ca = Verliesvrij wint van verlies; daarna meer bits en samplefrequentie; daarna dezelfde master. De oude gaat naar _substituidos en de wissel kan ongedaan worden gemaakt.
+
+# pt: Simples
+# tr: Eenvoudig
+t-0e010f84 = Eenvoudig
+
+# pt: Só sugerir
+# tr: Alleen voorstellen
+t-4616fa79 = Alleen voorstellen
+
+# pt: Todas ({n})
+# tr: Alle ({n})
+t-60669aa3 = Alle ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Titel, artiest, album, jaar, nummer, genre en cover, veld voor veld.
+t-888cf00c = Titel, artiest, album, jaar, nummer, genre en cover, veld voor veld.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Titel, artiest, album, jaar, nummer, genre en cover, veld voor veld. De automatische modus schrijft alleen als "Sterren in de bestanden schrijven" aanstaat in Instellingen.
+t-3aa673cc = Titel, artiest, album, jaar, nummer, genre en cover, veld voor veld. De automatische modus schrijft alleen als "Sterren in de bestanden schrijven" aanstaat in Instellingen.
+
+# pt: Uma hora antes
+# tr: Een uur eerder
+t-1a8a2017 = Een uur eerder
+
+# pt: Uma hora depois
+# tr: Een uur later
+t-29038754 = Een uur later
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Controleren {a0} van {a1} · {a2} bevinding(en)
+t-f62023ff = Controleren { $a0 } van { $a1 } · { $a2 } bevinding(en)
+
+# pt: Verificar agora
+# tr: Nu controleren
+t-78a53566 = Nu controleren
+
+# pt: Verificar sozinho
+# tr: Alleen controleren
+t-758ea804 = Alleen controleren
+
+# pt: Versões ({n})
+# tr: Versies ({n})
+t-2426bbe0 = Versies ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Betere versies, gegevens en songteksten, alleen aan je plugins gevraagd. Niets verandert zonder dat je accepteert.
+t-adf32d74 = Betere versies, gegevens en songteksten, alleen aan je plugins gevraagd. Niets verandert zonder dat je accepteert.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: De {n} geweigerde opnieuw voorstellen
+t-9901d7ba = De { $n } geweigerde opnieuw voorstellen
+
+# pt: a partir das {h}:00
+# tr: vanaf {h}:00 uur
+t-7ec34122 = vanaf { $h }:00 uur
+
+# pt: cancelada
+# tr: geannuleerd
+t-e550f2ad = geannuleerd
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumentaal
+t-54c08b3c = { $nome }: instrumentaal
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Het is instrumentaal
+t-652bb0e3 = Het is instrumentaal
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Laatste: {quando} · {a0} · {a1} versies, {a2} met gegevens, {a3} songteksten · {a4} instrumentalen ok
+t-95a6ee6c = Laatste: { $quando } · { $a0 } · { $a1 } versies, { $a2 } met gegevens, { $a3 } songteksten · { $a4 } instrumentalen ok
+
 # pt: Arquivo danificado
 # tr: Beschadigd bestand
 t-85dc69e2 = Beschadigd bestand
@@ -16216,6 +16460,46 @@ t-a69ec6bd = het bestand is te groot
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: De tokens.toml van het themapakket is niet geladen ({e}); de standaard wordt gebruikt.
 t-f936d01c = De tokens.toml van het themapakket is niet geladen ({ $e }); de standaard wordt gebruikt.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Uitgevinkt: de volgende controle zoekt de songtekst
+t-aeb803a7 = Uitgevinkt: de volgende controle zoekt de songtekst
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Gemarkeerd als instrumentaal: zonder songtekst is prima
+t-7a75db77 = Gemarkeerd als instrumentaal: zonder songtekst is prima
+
+# pt: Não vou sugerir isto de novo
+# tr: Dit stel ik niet meer voor
+t-dbacb059 = Dit stel ik niet meer voor
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Controle geannuleerd: {n} resultaat/resultaten
+t-b9243392 = Controle geannuleerd: { $n } resultaat/resultaten
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Controle voltooid: niets te verbeteren
+t-e6796faf = Controle voltooid: niets te verbeteren
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Controle voltooid: {n} resultaat/resultaten om te bekijken
+t-72e74ebd = Controle voltooid: { $n } resultaat/resultaten om te bekijken
+
+# pt: {n} aceito(s)
+# tr: {n} geaccepteerd
+t-75ee6082 = { $n } geaccepteerd
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} geaccepteerd, {f} niet: {e}
+t-cab0d37c = { $n } geaccepteerd, { $f } niet: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} vergeten weigering(en)
+t-f229f796 = { $n } vergeten weigering(en)
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} resultaat/resultaten komen niet meer terug
+t-65f35d7a = { $n } resultaat/resultaten komen niet meer terug
 
 # pt: Nenhum arquivo de música aí
 # tr: Daar staan geen muziekbestanden

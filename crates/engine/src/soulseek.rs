@@ -120,6 +120,9 @@ impl Motor {
     }
 
     pub fn soulseek_pedir(&self, p: Pedido) {
+        if !core_meta::http::sentinela::pode("soulseek") {
+            return;
+        }
         if let Some(c) = self.0.soulseek.lock().unwrap().as_ref() {
             c.pedir(p);
         }
@@ -127,6 +130,9 @@ impl Motor {
 
     /// Começa uma busca; `None` sem cliente.
     pub fn soulseek_buscar(&self, termo: &str, modo: Modo) -> Option<u32> {
+        if !core_meta::http::sentinela::pode("soulseek") {
+            return None;
+        }
         self.0.soulseek.lock().unwrap().as_ref().map(|c| c.buscar(termo, modo))
     }
 

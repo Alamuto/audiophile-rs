@@ -4100,6 +4100,86 @@ t-5ef1cd09 = ev stran êdî di berhevoka PC de nîne
 # tr: pel li PC nayê gihîştin (dîska girêdayî ye?)
 t-be04580d = pel li PC nayê gihîştin (dîska girêdayî ye?)
 
+# pt: Desligado
+# tr: Girtî
+t-e7641a39 = Girtî
+
+# pt: PC parado
+# tr: PC bêkar e
+t-dd578097 = PC bêkar e
+
+# pt: Toda semana
+# tr: her hefte
+t-7ac55976 = her hefte
+
+# pt: Todo dia
+# tr: her roj
+t-04757f63 = her roj
+
+# pt: Capa
+# tr: Berg
+t-374f724e = Berg
+
+# pt: Número
+# tr: Hejmar
+t-c03a9d65 = Hejmar
+
+# pt: Dados e metadados
+# tr: Dane û metadane
+t-6e0ba2fb = Dane û metadane
+
+# pt: Letras
+# tr: Şiir
+t-9fba25b8 = Şiir
+
+# pt: Versões melhores
+# tr: Guhertoyên çêtir
+t-e16347fa = Guhertoyên çêtir
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: Bergê pêşniyarkirî ne JPEG e ne jî PNG
+t-301e9a89 = Bergê pêşniyarkirî ne JPEG e ne jî PNG
+
+# pt: a capa sugerida sumiu
+# tr: Bergê pêşniyarkirî winda bû
+t-e1887942 = Bergê pêşniyarkirî winda bû
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: Guhertoya kevn êdî ne di _substituidos de ye
+t-966c1ec1 = Guhertoya kevn êdî ne di _substituidos de ye
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: Guhertoya berê vegeriya; ya nû di _substituidos de ye
+t-bb4b9e23 = Guhertoya berê vegeriya; ya nû di _substituidos de ye
+
+# pt: este resultado não existe mais
+# tr: Ev encam êdî nemaye
+t-bda4352c = Ev encam êdî nemaye
+
+# pt: letra guardada
+# tr: Gotinên tomarkirî
+t-41c5a99a = Gotinên tomarkirî
+
+# pt: ligue a esteira para trocar a versão
+# tr: Pêvajoyê veke da ku guhertoyê biguherî
+t-e6baf56e = Pêvajoyê veke da ku guhertoyê biguherî
+
+# pt: o pedido da troca não existe mais
+# tr: Daxwaza guhertinê êdî nemaye
+t-97dc6e2e = Daxwaza guhertinê êdî nemaye
+
+# pt: troca cancelada antes de chegar
+# tr: Guhertin berî gihiştinê hate betalkirin
+t-9ea78836 = Guhertin berî gihiştinê hate betalkirin
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: Guhertina ji pêvajoyê hatiye xwestin ({plugin})
+t-7bf26dde = Guhertina ji pêvajoyê hatiye xwestin ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} qad hate tomarkirin
+t-cc51d545 = { $n } qad hate tomarkirin
+
 # pt: Nada para desfazer
 # tr: Tiştek ji bo betalkirinê tune
 t-014be083 = Tiştek ji bo betalkirinê tune
@@ -4864,6 +4944,10 @@ t-862a694f = Tutoriyal
 # tr: Kontrolker
 t-aafd9c75 = Kontrolker
 
+# pt: Verificações
+# tr: Kontrol
+t-cbf8ea2e = Kontrol
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wîkîpediya û Wikimedia Commons
 t-25b0411e = Wîkîpediya û Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Albûm
 # pt: “{nome}” fora da fila
 # tr: “{nome}” ji rêzê hat derxistin
 t-e3f73788 = “{ $nome }” ji rêzê hat derxistin
+
+# pt: Sincronizada
+# tr: Hevdemkirî
+t-31adee86 = Hevdemkirî
 
 # pt: Adicionar à fila
 # tr: Li rêzê zêde bike
@@ -7245,10 +7333,6 @@ t-52d090bf = { $nome } were sazkirin?
 # tr: {n} plugîn saz bike?
 t-d1a9d4f0 = { $n } plugîn saz bike?
 
-# pt: Letras
-# tr: Şiir
-t-9fba25b8 = Şiir
-
 # pt: Links
 # tr: Girêdan
 t-9202088e = Girêdan
@@ -7552,10 +7636,6 @@ t-596718e9 = Girêdanê kopî bike
 # pt: Desligada
 # tr: Girtî
 t-f16429f7 = Girtî
-
-# pt: Desligado
-# tr: Girtî
-t-e7641a39 = Girtî
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Ji vî PC hatine û di hilbijartina nû de nînin. Li PC dimînin, û heke dîsa hilbijêrî vedigerin cîhazê. Ya ku berê li cîhazê bû dest nayê.
@@ -8880,10 +8960,6 @@ t-264e017e = Li Soulseek bigere û bi destan hilbijêre
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Her peldank albûmek e: ji bo koleksiyonên bi etîketên tevlihev baş e
 t-afe49416 = Her peldank albûmek e: ji bo koleksiyonên bi etîketên tevlihev baş e
-
-# pt: Capa
-# tr: Berg
-t-374f724e = Berg
 
 # pt: Capa das playlists
 # tr: Berga lîsteyên lêdanê
@@ -12477,10 +12553,6 @@ t-bf378159 = Lêgerîn
 # tr: Stranekê bigere an girêdana stranê, albumê, an lîsteya Spotify yan YouTube li vir bixe. Her tiştê ku tînî, ji boriyê derbas dibe.
 t-43eff7b5 = Stranekê bigere an girêdana stranê, albumê, an lîsteya Spotify yan YouTube li vir bixe. Her tiştê ku tînî, ji boriyê derbas dibe.
 
-# pt: Sincronizada
-# tr: Hevdemkirî
-t-31adee86 = Hevdemkirî
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Stranekê lê bide an menuya wê bi kar bîne.
 t-27b000bd = Stranekê lê bide an menuya wê bi kar bîne.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Vegere (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · ji bo {q} plugîn tune ye
+t-c1ffeb3d = {""} · ji bo { $q } plugîn tune ye
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} bi xwe hatin sepandin
+t-37235977 = {""} · { $n } bi xwe hatin sepandin
+
+# pt: (vazio)
+# tr: (vala)
+t-ee093fd3 = (vala)
+
+# pt: Aceitar
+# tr: Qebûl bike
+t-939b2c3a = Qebûl bike
+
+# pt: Aceitar a faixa toda
+# tr: Hemû stranê qebûl bike
+t-6bfca34c = Hemû stranê qebûl bike
+
+# pt: Aceitar todas
+# tr: Hemûyan qebûl bike
+t-b32e8ffd = Hemûyan qebûl bike
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Hêj nehatiye kontrolkirin. Demek dike: her carekê yek stran, li gorî lezê plugînan.
+t-ff4f4168 = Hêj nehatiye kontrolkirin. Demek dike: her carekê yek stran, li gorî lezê plugînan.
+
+# pt: Automático ou só sugerir
+# tr: Otomatîk an tenê pêşniyar bike
+t-2017793e = Otomatîk an tenê pêşniyar bike
+
+# pt: Dados ({n})
+# tr: Dane ({n})
+t-f0d4f2ab = Dane ({ $n })
+
+# pt: Desfeita
+# tr: Betal bû
+t-f0e591c6 = Betal bû
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Li bendê: plugîn bi pêvajoyê dakêşin
+t-c9c2d406 = Li bendê: plugîn bi pêvajoyê dakêşin
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Stranên bê gotin an bê demkirin gotinên hevdemî digerin. Stranên enstrumental baş in.
+t-df2ac9d6 = Stranên bê gotin an bê demkirin gotinên hevdemî digerin. Stranên enstrumental baş in.
+
+# pt: Ignorar todas
+# tr: Hemûyan paşguh bike
+t-b9df0180 = Hemûyan paşguh bike
+
+# pt: Letras ({n})
+# tr: Gotin ({n})
+t-593f5c0b = Gotin ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Bi kêmî ve yek ji kontrolên jêrîn veke
+t-58980e79 = Bi kêmî ve yek ji kontrolên jêrîn veke
+
+# pt: Nada para revisar
+# tr: Tiştek ji bo nirxandinê tune ye
+t-fb362039 = Tiştek ji bo nirxandinê tune ye
+
+# pt: Nunca mais sugerir
+# tr: Êdî tu carî pêşniyar neke
+t-d6a03799 = Êdî tu carî pêşniyar neke
+
+# pt: Não é instrumental
+# tr: Ne enstrumental e
+t-9467e3e4 = Ne enstrumental e
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Dema plugîn bersiv bidin, encam li vir xuya dibin.
+t-a94d52d9 = Dema plugîn bersiv bidin, encam li vir xuya dibin.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: PC bêkar e: piştî {n} deqe bê bikaranîn, tenê dema bi elektrîkê ve girêdayî be.
+t-3d55bbba = PC bêkar e: piştî { $n } deqe bê bikaranîn, tenê dema bi elektrîkê ve girêdayî be.
+
+# pt: Pausada
+# tr: Sekinî
+t-b665dc9a = Sekinî
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Dema kontrol tiştekî çêtir bibîne, ew li vir xuya dike ku hûn biryarê bidin.
+t-3a3bbc15 = Dema kontrol tiştekî çêtir bibîne, ew li vir xuya dike ku hûn biryarê bidin.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Lezê plugînan dihesibîne û dema pêvajo bi wan dakêşe, nobeta xwe li benda dimîne.
+t-494e6525 = Lezê plugînan dihesibîne û dema pêvajo bi wan dakêşe, nobeta xwe li benda dimîne.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Bêwinda ji windayê çêtir e; paşê bitên zêdetir û rêjeya nimûneyê; paşê heman master. Ya kevn dê biçe _substituidos û guhertin dikare were betalkirin.
+t-759b53ca = Bêwinda ji windayê çêtir e; paşê bitên zêdetir û rêjeya nimûneyê; paşê heman master. Ya kevn dê biçe _substituidos û guhertin dikare were betalkirin.
+
+# pt: Simples
+# tr: Hêsan
+t-0e010f84 = Hêsan
+
+# pt: Só sugerir
+# tr: Tenê pêşniyar bike
+t-4616fa79 = Tenê pêşniyar bike
+
+# pt: Todas ({n})
+# tr: Hemû ({n})
+t-60669aa3 = Hemû ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Sernav, hunermend, albûm, sal, hejmar, cure û berg, qad bi qad.
+t-888cf00c = Sernav, hunermend, albûm, sal, hejmar, cure û berg, qad bi qad.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Sernav, hunermend, albûm, sal, hejmar, cure û berg, qad bi qad. Moda otomatîk tenê dema "Stêrkan di nav pelan de binivîse" di Mîhengan de vekirî be, tomar dike.
+t-3aa673cc = Sernav, hunermend, albûm, sal, hejmar, cure û berg, qad bi qad. Moda otomatîk tenê dema "Stêrkan di nav pelan de binivîse" di Mîhengan de vekirî be, tomar dike.
+
+# pt: Uma hora antes
+# tr: Saetek berê
+t-1a8a2017 = Saetek berê
+
+# pt: Uma hora depois
+# tr: Saetek şûnda
+t-29038754 = Saetek şûnda
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: {a0} ji {a1} tê kontrolkirin · {a2} dîtin
+t-f62023ff = { $a0 } ji { $a1 } tê kontrolkirin · { $a2 } dîtin
+
+# pt: Verificar agora
+# tr: Niha kontrol bike
+t-78a53566 = Niha kontrol bike
+
+# pt: Verificar sozinho
+# tr: Bixweber kontrol bike
+t-758ea804 = Bixweber kontrol bike
+
+# pt: Versões ({n})
+# tr: Guhertoy ({n})
+t-2426bbe0 = Guhertoy ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Guhertoyên çêtir, dane û gotin, tenê ji plugînên we dipirsin. Bê pejirandina we tiştek naguhere.
+t-adf32d74 = Guhertoyên çêtir, dane û gotin, tenê ji plugînên we dipirsin. Bê pejirandina we tiştek naguhere.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: {n} redkirî dîsa pêşniyar bike
+t-9901d7ba = { $n } redkirî dîsa pêşniyar bike
+
+# pt: a partir das {h}:00
+# tr: ji saet {h}:00 û şûve
+t-7ec34122 = ji saet { $h }:00 û şûve
+
+# pt: cancelada
+# tr: betal bû
+t-e550f2ad = betal bû
+
+# pt: {nome}: instrumental
+# tr: {nome}: enstrumental
+t-54c08b3c = { $nome }: enstrumental
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · albûm {album}
+t-fa0ce0b2 = { $plugin } · albûm { $album }
+
+# pt: É instrumental
+# tr: Enstrumental e
+t-652bb0e3 = Enstrumental e
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Dawî: {quando} · {a0} · {a1} guhertoy, {a2} bi dane, {a3} gotin · {a4} enstrumental baş in
+t-95a6ee6c = Dawî: { $quando } · { $a0 } · { $a1 } guhertoy, { $a2 } bi dane, { $a3 } gotin · { $a4 } enstrumental baş in
+
 # pt: Arquivo danificado
 # tr: Pela xerab
 t-85dc69e2 = Pela xerab
@@ -16216,6 +16460,46 @@ t-a69ec6bd = pel pir mezin e
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml a pakêta temayê barnekir ({e}); standard tê bikaranîn.
 t-f936d01c = tokens.toml a pakêta temayê barnekir ({ $e }); standard tê bikaranîn.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Nîşan hate jêbirin: kontrola din dê gotinê bigere
+t-aeb803a7 = Nîşan hate jêbirin: kontrola din dê gotinê bigere
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Wekî enstrumental hate nîşankirin: bê gotin baş e
+t-7a75db77 = Wekî enstrumental hate nîşankirin: bê gotin baş e
+
+# pt: Não vou sugerir isto de novo
+# tr: Vê êdî pêşniyar nake
+t-dbacb059 = Vê êdî pêşniyar nake
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Kontrol betal bû: {n} encam
+t-b9243392 = Kontrol betal bû: { $n } encam
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kontrol qediya: tiştek ji bo baştirkirinê tune ye
+t-e6796faf = Kontrol qediya: tiştek ji bo baştirkirinê tune ye
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrol qediya: {n} encam ji bo nirxandinê
+t-72e74ebd = Kontrol qediya: { $n } encam ji bo nirxandinê
+
+# pt: {n} aceito(s)
+# tr: {n} hat qebûlkirin
+t-75ee6082 = { $n } hat qebûlkirin
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} hat qebûlkirin, {f} nebû: {e}
+t-cab0d37c = { $n } hat qebûlkirin, { $f } nebû: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} redkirin hatin jibîrkirin
+t-f229f796 = { $n } redkirin hatin jibîrkirin
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} encam êdî venagerin
+t-65f35d7a = { $n } encam êdî venagerin
 
 # pt: Nenhum arquivo de música aí
 # tr: Li wir pelên muzîkê tune

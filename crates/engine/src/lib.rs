@@ -30,6 +30,7 @@ pub mod sincronia;
 pub mod soulseek;
 pub mod spotify;
 pub mod streaming;
+pub mod verificacoes;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -161,6 +162,8 @@ struct Interno {
     controle_remoto: std::sync::atomic::AtomicBool,
     /// Catálogo para completar álbum e álbuns que faltam (o MusicBrainz; trocável no ensaio sem internet).
     catalogo: Mutex<Option<Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>>>,
+    /// Quem responde às verificações da biblioteca (os plugins; trocável nos testes e na bancada).
+    verif_fontes: Mutex<Option<Arc<dyn verificacoes::fontes::Fontes>>>,
 }
 
 /// O resultado de uma procura de substitutas numa playlist.
@@ -221,6 +224,7 @@ impl Motor {
             streaming: streaming::Estado::default(),
             controle_remoto: std::sync::atomic::AtomicBool::new(false),
             catalogo: Mutex::new(None),
+            verif_fontes: Mutex::new(None),
             rede_aparelhos: Mutex::new(sync::ponto::Rede::Internet),
         })))
     }

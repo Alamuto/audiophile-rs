@@ -49,6 +49,7 @@ pub fn e_ferramenta(t: Tela) -> bool {
             | Tela::Verificador
             | Tela::Plugins
             | Tela::Repetidas
+            | Tela::Verificacoes
             | Tela::Guia
             | Tela::Config
     )

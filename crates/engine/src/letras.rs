@@ -72,7 +72,7 @@ pub fn escolher(achadas: impl IntoIterator<Item = Achada>) -> Option<Achada> {
 }
 
 /// O que a faixa já tem: 2 sincronizada, 1 simples, 0 nada (arquivo `.lrc`, tags e a guardada no banco).
-fn grau_atual(motor: &Motor, caminho: &str) -> u8 {
+pub(crate) fn grau_atual(motor: &Motor, caminho: &str) -> u8 {
     let do_arquivo =
         core_meta::letras::ler(Path::new(caminho)).map_or(0, |(l, _)| if l.sincronizada() { 2 } else { 1 });
     let do_banco = motor.letra_online(caminho).map_or(0, |g| {

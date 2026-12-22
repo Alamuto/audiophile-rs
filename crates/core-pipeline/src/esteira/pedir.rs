@@ -601,6 +601,14 @@ impl Esteira {
         if self.tentar_direta(p)? {
             return Ok(());
         }
+        if super::direta::so_plugins(p) {
+            // a troca das verificações: sem plugin que a traga, para aqui (nunca o Soulseek)
+            let motivo = "nenhum plugin trouxe esta versão";
+            if p.estado != Estado::Buscando {
+                self.pedidos.mover(&p.id, Estado::Buscando, motivo)?;
+            }
+            return self.pedidos.mover(&p.id, Estado::SemResultado, motivo).map(drop);
+        }
         if !self.soulseek_configurado() {
             return self.esperar_soulseek(p, None).map(drop);
         }

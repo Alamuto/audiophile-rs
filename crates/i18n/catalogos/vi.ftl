@@ -4100,6 +4100,86 @@ t-5ef1cd09 = bài này không còn trong bộ sưu tập của PC
 # tr: không truy cập được tệp trên PC (ổ đĩa đã kết nối chưa?)
 t-be04580d = không truy cập được tệp trên PC (ổ đĩa đã kết nối chưa?)
 
+# pt: Desligado
+# tr: Tắt
+t-e7641a39 = Tắt
+
+# pt: PC parado
+# tr: Máy rảnh
+t-dd578097 = Máy rảnh
+
+# pt: Toda semana
+# tr: Mỗi tuần
+t-7ac55976 = Mỗi tuần
+
+# pt: Todo dia
+# tr: Mỗi ngày
+t-04757f63 = Mỗi ngày
+
+# pt: Capa
+# tr: Ảnh bìa
+t-374f724e = Ảnh bìa
+
+# pt: Número
+# tr: Số
+t-c03a9d65 = Số
+
+# pt: Dados e metadados
+# tr: Dữ liệu và siêu dữ liệu
+t-6e0ba2fb = Dữ liệu và siêu dữ liệu
+
+# pt: Letras
+# tr: Lời bài hát
+t-9fba25b8 = Lời bài hát
+
+# pt: Versões melhores
+# tr: Phiên bản tốt hơn
+t-e16347fa = Phiên bản tốt hơn
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: ảnh bìa gợi ý không phải JPEG hay PNG
+t-301e9a89 = ảnh bìa gợi ý không phải JPEG hay PNG
+
+# pt: a capa sugerida sumiu
+# tr: ảnh bìa gợi ý đã biến mất
+t-e1887942 = ảnh bìa gợi ý đã biến mất
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: phiên bản cũ không còn trong _substituidos
+t-966c1ec1 = phiên bản cũ không còn trong _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: phiên bản trước đã quay lại; phiên bản mới nằm trong _substituidos
+t-bb4b9e23 = phiên bản trước đã quay lại; phiên bản mới nằm trong _substituidos
+
+# pt: este resultado não existe mais
+# tr: kết quả này không còn nữa
+t-bda4352c = kết quả này không còn nữa
+
+# pt: letra guardada
+# tr: lời bài hát đã lưu
+t-41c5a99a = lời bài hát đã lưu
+
+# pt: ligue a esteira para trocar a versão
+# tr: bật dây chuyền để đổi phiên bản
+t-e6baf56e = bật dây chuyền để đổi phiên bản
+
+# pt: o pedido da troca não existe mais
+# tr: yêu cầu đổi không còn nữa
+t-97dc6e2e = yêu cầu đổi không còn nữa
+
+# pt: troca cancelada antes de chegar
+# tr: đã hủy đổi trước khi kịp về
+t-9ea78836 = đã hủy đổi trước khi kịp về
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: đổi do dây chuyền yêu cầu ({plugin})
+t-7bf26dde = đổi do dây chuyền yêu cầu ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: đã ghi {n} trường
+t-cc51d545 = đã ghi { $n } trường
+
 # pt: Nada para desfazer
 # tr: Không có gì để hoàn tác
 t-014be083 = Không có gì để hoàn tác
@@ -4864,6 +4944,10 @@ t-862a694f = Hướng dẫn
 # tr: Trình kiểm tra
 t-aafd9c75 = Trình kiểm tra
 
+# pt: Verificações
+# tr: Kiểm tra
+t-cbf8ea2e = Kiểm tra
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia và Wikimedia Commons
 t-25b0411e = Wikipedia và Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Album
 # pt: “{nome}” fora da fila
 # tr: “{nome}” đã được gỡ khỏi danh sách chờ
 t-e3f73788 = “{ $nome }” đã được gỡ khỏi danh sách chờ
+
+# pt: Sincronizada
+# tr: Đồng bộ
+t-31adee86 = Đồng bộ
 
 # pt: Adicionar à fila
 # tr: Thêm vào danh sách chờ
@@ -7245,10 +7333,6 @@ t-52d090bf = Cài đặt { $nome }?
 # tr: Cài {n} plugin?
 t-d1a9d4f0 = Cài { $n } plugin?
 
-# pt: Letras
-# tr: Lời bài hát
-t-9fba25b8 = Lời bài hát
-
 # pt: Links
 # tr: Liên kết
 t-9202088e = Liên kết
@@ -7552,10 +7636,6 @@ t-596718e9 = Sao chép liên kết
 # pt: Desligada
 # tr: Tắt
 t-f16429f7 = Tắt
-
-# pt: Desligado
-# tr: Tắt
-t-e7641a39 = Tắt
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Chúng đến từ PC này và không có trong lựa chọn mới. Chúng vẫn ở trên PC, và sẽ quay lại thiết bị nếu bạn chọn lại. Những gì đã có trên thiết bị không bị động tới.
@@ -8880,10 +8960,6 @@ t-264e017e = Tìm trên Soulseek và tự chọn
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
 t-afe49416 = Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
-
-# pt: Capa
-# tr: Ảnh bìa
-t-374f724e = Ảnh bìa
 
 # pt: Capa das playlists
 # tr: Ảnh bìa playlist
@@ -12477,10 +12553,6 @@ t-bf378159 = Tìm
 # tr: Tìm một bài hoặc dán liên kết bài, album, hay danh sách phát của Spotify hoặc YouTube. Mọi thứ bạn lấy về đều đi qua pipeline.
 t-43eff7b5 = Tìm một bài hoặc dán liên kết bài, album, hay danh sách phát của Spotify hoặc YouTube. Mọi thứ bạn lấy về đều đi qua pipeline.
 
-# pt: Sincronizada
-# tr: Đồng bộ
-t-31adee86 = Đồng bộ
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Phát một bài hát hoặc dùng menu của bài đó.
 t-27b000bd = Phát một bài hát hoặc dùng menu của bài đó.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Quay lại (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · không có plugin cho: {q}
+t-c1ffeb3d = {""} · không có plugin cho: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} áp dụng tự động
+t-37235977 = {""} · { $n } áp dụng tự động
+
+# pt: (vazio)
+# tr: (trống)
+t-ee093fd3 = (trống)
+
+# pt: Aceitar
+# tr: Chấp nhận
+t-939b2c3a = Chấp nhận
+
+# pt: Aceitar a faixa toda
+# tr: Chấp nhận cả bài
+t-6bfca34c = Chấp nhận cả bài
+
+# pt: Aceitar todas
+# tr: Chấp nhận tất cả
+t-b32e8ffd = Chấp nhận tất cả
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Chưa kiểm tra. Việc này mất chút thời gian: mỗi lần một bài, theo nhịp của plugin.
+t-ff4f4168 = Chưa kiểm tra. Việc này mất chút thời gian: mỗi lần một bài, theo nhịp của plugin.
+
+# pt: Automático ou só sugerir
+# tr: Tự động hoặc chỉ gợi ý
+t-2017793e = Tự động hoặc chỉ gợi ý
+
+# pt: Dados ({n})
+# tr: Dữ liệu ({n})
+t-f0d4f2ab = Dữ liệu ({ $n })
+
+# pt: Desfeita
+# tr: Đã hoàn tác
+t-f0e591c6 = Đã hoàn tác
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Đang chờ đến lượt: plugin đang tải qua dây chuyền
+t-c9c2d406 = Đang chờ đến lượt: plugin đang tải qua dây chuyền
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Bài thiếu lời hoặc thời gian sẽ tìm bản đồng bộ. Nhạc không lời thì không sao.
+t-df2ac9d6 = Bài thiếu lời hoặc thời gian sẽ tìm bản đồng bộ. Nhạc không lời thì không sao.
+
+# pt: Ignorar todas
+# tr: Bỏ qua tất cả
+t-b9df0180 = Bỏ qua tất cả
+
+# pt: Letras ({n})
+# tr: Lời bài hát ({n})
+t-593f5c0b = Lời bài hát ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Bật ít nhất một trong các kiểm tra bên dưới
+t-58980e79 = Bật ít nhất một trong các kiểm tra bên dưới
+
+# pt: Nada para revisar
+# tr: Không có gì để xem lại
+t-fb362039 = Không có gì để xem lại
+
+# pt: Nunca mais sugerir
+# tr: Không gợi ý nữa
+t-d6a03799 = Không gợi ý nữa
+
+# pt: Não é instrumental
+# tr: Không phải nhạc không lời
+t-9467e3e4 = Không phải nhạc không lời
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Kết quả sẽ hiện ở đây khi plugin trả lời.
+t-a94d52d9 = Kết quả sẽ hiện ở đây khi plugin trả lời.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Máy rảnh: sau {n} phút không dùng, chỉ khi đang cắm sạc.
+t-3d55bbba = Máy rảnh: sau { $n } phút không dùng, chỉ khi đang cắm sạc.
+
+# pt: Pausada
+# tr: Đã tạm dừng
+t-b665dc9a = Đã tạm dừng
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Khi kiểm tra tìm được bản tốt hơn, nó sẽ hiện ở đây để bạn quyết định.
+t-3a3bbc15 = Khi kiểm tra tìm được bản tốt hơn, nó sẽ hiện ở đây để bạn quyết định.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Tôn trọng nhịp của plugin và chờ đến lượt khi dây chuyền đang tải qua chúng.
+t-494e6525 = Tôn trọng nhịp của plugin và chờ đến lượt khi dây chuyền đang tải qua chúng.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Không mất dữ liệu thắng có mất dữ liệu; sau đó nhiều bit và tần số lấy mẫu hơn; sau đó cùng master. Bản cũ sẽ vào _substituidos và có thể hoàn tác việc đổi.
+t-759b53ca = Không mất dữ liệu thắng có mất dữ liệu; sau đó nhiều bit và tần số lấy mẫu hơn; sau đó cùng master. Bản cũ sẽ vào _substituidos và có thể hoàn tác việc đổi.
+
+# pt: Simples
+# tr: Đơn giản
+t-0e010f84 = Đơn giản
+
+# pt: Só sugerir
+# tr: Chỉ gợi ý
+t-4616fa79 = Chỉ gợi ý
+
+# pt: Todas ({n})
+# tr: Tất cả ({n})
+t-60669aa3 = Tất cả ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một.
+t-888cf00c = Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một. Chế độ tự động chỉ ghi khi bật "Ghi số sao vào các tệp" trong Cài đặt.
+t-3aa673cc = Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một. Chế độ tự động chỉ ghi khi bật "Ghi số sao vào các tệp" trong Cài đặt.
+
+# pt: Uma hora antes
+# tr: Trước đó một giờ
+t-1a8a2017 = Trước đó một giờ
+
+# pt: Uma hora depois
+# tr: Sau đó một giờ
+t-29038754 = Sau đó một giờ
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Đang kiểm tra {a0} trên {a1} · {a2} phát hiện
+t-f62023ff = Đang kiểm tra { $a0 } trên { $a1 } · { $a2 } phát hiện
+
+# pt: Verificar agora
+# tr: Kiểm tra ngay
+t-78a53566 = Kiểm tra ngay
+
+# pt: Verificar sozinho
+# tr: Tự kiểm tra
+t-758ea804 = Tự kiểm tra
+
+# pt: Versões ({n})
+# tr: Phiên bản ({n})
+t-2426bbe0 = Phiên bản ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Phiên bản tốt hơn, dữ liệu và lời bài hát, chỉ hỏi các plugin của bạn. Không có gì thay đổi nếu bạn chưa chấp nhận.
+t-adf32d74 = Phiên bản tốt hơn, dữ liệu và lời bài hát, chỉ hỏi các plugin của bạn. Không có gì thay đổi nếu bạn chưa chấp nhận.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Gợi ý lại {n} mục đã từ chối
+t-9901d7ba = Gợi ý lại { $n } mục đã từ chối
+
+# pt: a partir das {h}:00
+# tr: từ {h}:00
+t-7ec34122 = từ { $h }:00
+
+# pt: cancelada
+# tr: đã hủy
+t-e550f2ad = đã hủy
+
+# pt: {nome}: instrumental
+# tr: {nome}: nhạc không lời
+t-54c08b3c = { $nome }: nhạc không lời
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Là nhạc không lời
+t-652bb0e3 = Là nhạc không lời
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Gần nhất: {quando} · {a0} · {a1} phiên bản, {a2} có dữ liệu, {a3} lời · {a4} nhạc không lời ổn
+t-95a6ee6c = Gần nhất: { $quando } · { $a0 } · { $a1 } phiên bản, { $a2 } có dữ liệu, { $a3 } lời · { $a4 } nhạc không lời ổn
+
 # pt: Arquivo danificado
 # tr: Tệp bị hỏng
 t-85dc69e2 = Tệp bị hỏng
@@ -16216,6 +16460,46 @@ t-a69ec6bd = tệp quá lớn
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Không tải được tokens.toml của gói giao diện ({e}); dùng mặc định.
 t-f936d01c = Không tải được tokens.toml của gói giao diện ({ $e }); dùng mặc định.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Đã bỏ chọn: lần kiểm tra tới sẽ tìm lời
+t-aeb803a7 = Đã bỏ chọn: lần kiểm tra tới sẽ tìm lời
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Đã đánh dấu nhạc không lời: không có lời là ổn
+t-7a75db77 = Đã đánh dấu nhạc không lời: không có lời là ổn
+
+# pt: Não vou sugerir isto de novo
+# tr: Sẽ không gợi ý lại điều này
+t-dbacb059 = Sẽ không gợi ý lại điều này
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Đã hủy kiểm tra: {n} kết quả
+t-b9243392 = Đã hủy kiểm tra: { $n } kết quả
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kiểm tra xong: không có gì để cải thiện
+t-e6796faf = Kiểm tra xong: không có gì để cải thiện
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kiểm tra xong: {n} kết quả cần xem lại
+t-72e74ebd = Kiểm tra xong: { $n } kết quả cần xem lại
+
+# pt: {n} aceito(s)
+# tr: đã chấp nhận {n}
+t-75ee6082 = đã chấp nhận { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: đã chấp nhận {n}, {f} không: {e}
+t-cab0d37c = đã chấp nhận { $n }, { $f } không: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} từ chối đã được quên
+t-f229f796 = { $n } từ chối đã được quên
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} kết quả sẽ không quay lại nữa
+t-65f35d7a = { $n } kết quả sẽ không quay lại nữa
 
 # pt: Nenhum arquivo de música aí
 # tr: Không có tệp nhạc nào ở đó

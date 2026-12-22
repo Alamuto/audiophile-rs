@@ -15,6 +15,7 @@ pub mod canal;
 #[cfg(feature = "bancada")]
 mod falsos;
 mod fluxos;
+mod fluxos_verif;
 #[cfg(feature = "bancada")]
 mod maquina;
 #[cfg(feature = "bancada")]

@@ -4100,6 +4100,86 @@ t-5ef1cd09 = この曲はPCのコレクションにもうありません
 # tr: PCでファイルにアクセスできません（ドライブは接続されていますか？）
 t-be04580d = PCでファイルにアクセスできません（ドライブは接続されていますか？）
 
+# pt: Desligado
+# tr: オフ
+t-e7641a39 = オフ
+
+# pt: PC parado
+# tr: PCのアイドル時
+t-dd578097 = PCのアイドル時
+
+# pt: Toda semana
+# tr: 毎週
+t-7ac55976 = 毎週
+
+# pt: Todo dia
+# tr: 毎日
+t-04757f63 = 毎日
+
+# pt: Capa
+# tr: ジャケット
+t-374f724e = ジャケット
+
+# pt: Número
+# tr: 番号
+t-c03a9d65 = 番号
+
+# pt: Dados e metadados
+# tr: データとメタデータ
+t-6e0ba2fb = データとメタデータ
+
+# pt: Letras
+# tr: 歌詞
+t-9fba25b8 = 歌詞
+
+# pt: Versões melhores
+# tr: より良いバージョン
+t-e16347fa = より良いバージョン
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: 提案されたカバーは JPEG でも PNG でもありません
+t-301e9a89 = 提案されたカバーは JPEG でも PNG でもありません
+
+# pt: a capa sugerida sumiu
+# tr: 提案されたカバーが見つかりません
+t-e1887942 = 提案されたカバーが見つかりません
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: 古いバージョンはもう _substituidos にありません
+t-966c1ec1 = 古いバージョンはもう _substituidos にありません
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: 以前のバージョンに戻しました。新しいものは _substituidos にあります
+t-bb4b9e23 = 以前のバージョンに戻しました。新しいものは _substituidos にあります
+
+# pt: este resultado não existe mais
+# tr: この結果はもうありません
+t-bda4352c = この結果はもうありません
+
+# pt: letra guardada
+# tr: 保存された歌詞
+t-41c5a99a = 保存された歌詞
+
+# pt: ligue a esteira para trocar a versão
+# tr: パイプラインを起動して、バージョンを入れ替えてください
+t-e6baf56e = パイプラインを起動して、バージョンを入れ替えてください
+
+# pt: o pedido da troca não existe mais
+# tr: 入れ替えのリクエストはもうありません
+t-97dc6e2e = 入れ替えのリクエストはもうありません
+
+# pt: troca cancelada antes de chegar
+# tr: 到着前に入れ替えをキャンセルしました
+t-9ea78836 = 到着前に入れ替えをキャンセルしました
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: パイプラインからの入れ替え依頼 ({plugin})
+t-7bf26dde = パイプラインからの入れ替え依頼 ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} 項目を保存しました
+t-cc51d545 = { $n } 項目を保存しました
+
 # pt: Nada para desfazer
 # tr: 元に戻すものはありません
 t-014be083 = 元に戻すものはありません
@@ -4864,6 +4944,10 @@ t-862a694f = チュートリアル
 # tr: チェッカー
 t-aafd9c75 = チェッカー
 
+# pt: Verificações
+# tr: 検証
+t-cbf8ea2e = 検証
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: WikipediaとWikimedia Commons
 t-25b0411e = WikipediaとWikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = アルバム
 # pt: “{nome}” fora da fila
 # tr: 「{nome}」をキューから削除しました
 t-e3f73788 = 「{ $nome }」をキューから削除しました
+
+# pt: Sincronizada
+# tr: 同期あり
+t-31adee86 = 同期あり
 
 # pt: Adicionar à fila
 # tr: キューに追加
@@ -7245,10 +7333,6 @@ t-52d090bf = { $nome } をインストールしますか?
 # tr: {n}個のプラグインをインストールしますか？
 t-d1a9d4f0 = { $n }個のプラグインをインストールしますか？
 
-# pt: Letras
-# tr: 歌詞
-t-9fba25b8 = 歌詞
-
 # pt: Links
 # tr: リンク
 t-9202088e = リンク
@@ -7552,10 +7636,6 @@ t-596718e9 = リンクをコピー
 # pt: Desligada
 # tr: オフ
 t-f16429f7 = オフ
-
-# pt: Desligado
-# tr: オフ
-t-e7641a39 = オフ
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: このPCから来ていて、新しい選択には含まれていません。PCには残り、もう一度選べば端末に戻ります。端末にもともとあったものには触れません。
@@ -8880,10 +8960,6 @@ t-264e017e = Soulseek で検索して手動で選ぶ
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
 t-afe49416 = 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
-
-# pt: Capa
-# tr: ジャケット
-t-374f724e = ジャケット
 
 # pt: Capa das playlists
 # tr: プレイリストのジャケット
@@ -12477,10 +12553,6 @@ t-bf378159 = 検索
 # tr: 曲を検索するか、Spotify や YouTube の曲・アルバム・プレイリストのリンクを貼り付けてください。取り込んだものはすべてパイプラインを通ります。
 t-43eff7b5 = 曲を検索するか、Spotify や YouTube の曲・アルバム・プレイリストのリンクを貼り付けてください。取り込んだものはすべてパイプラインを通ります。
 
-# pt: Sincronizada
-# tr: 同期あり
-t-31adee86 = 同期あり
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: 曲を再生するか、曲のメニューを使ってください。
 t-27b000bd = 曲を再生するか、曲のメニューを使ってください。
@@ -15141,6 +15213,178 @@ t-8a7aa373 = 戻る (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · 対応するプラグインなし: {q}
+t-c1ffeb3d = {""} · 対応するプラグインなし: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} 件は自動で適用済み
+t-37235977 = {""} · { $n } 件は自動で適用済み
+
+# pt: (vazio)
+# tr: (空)
+t-ee093fd3 = (空)
+
+# pt: Aceitar
+# tr: 承認
+t-939b2c3a = 承認
+
+# pt: Aceitar a faixa toda
+# tr: トラック全体を承認
+t-6bfca34c = トラック全体を承認
+
+# pt: Aceitar todas
+# tr: すべて承認
+t-b32e8ffd = すべて承認
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: まだ検証していません。少し時間がかかります。プラグインのペースに合わせて、一度に1トラックずつ確認します。
+t-ff4f4168 = まだ検証していません。少し時間がかかります。プラグインのペースに合わせて、一度に1トラックずつ確認します。
+
+# pt: Automático ou só sugerir
+# tr: 自動、または提案のみ
+t-2017793e = 自動、または提案のみ
+
+# pt: Dados ({n})
+# tr: データ ({n})
+t-f0d4f2ab = データ ({ $n })
+
+# pt: Desfeita
+# tr: 元に戻しました
+t-f0e591c6 = 元に戻しました
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: 順番待ち: プラグインがパイプラインでダウンロード中です
+t-c9c2d406 = 順番待ち: プラグインがパイプラインでダウンロード中です
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: 歌詞やタイミングがないトラックは、同期歌詞を探します。インストゥルメンタルなら問題ありません。
+t-df2ac9d6 = 歌詞やタイミングがないトラックは、同期歌詞を探します。インストゥルメンタルなら問題ありません。
+
+# pt: Ignorar todas
+# tr: すべて無視
+t-b9df0180 = すべて無視
+
+# pt: Letras ({n})
+# tr: 歌詞 ({n})
+t-593f5c0b = 歌詞 ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: 以下の検証を少なくとも1つオンにしてください
+t-58980e79 = 以下の検証を少なくとも1つオンにしてください
+
+# pt: Nada para revisar
+# tr: 確認するものはありません
+t-fb362039 = 確認するものはありません
+
+# pt: Nunca mais sugerir
+# tr: 今後は提案しない
+t-d6a03799 = 今後は提案しない
+
+# pt: Não é instrumental
+# tr: インストゥルメンタルではない
+t-9467e3e4 = インストゥルメンタルではない
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: プラグインが応答すると、結果がここに表示されます。
+t-a94d52d9 = プラグインが応答すると、結果がここに表示されます。
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: PCのアイドル時：{n}分間操作がなく、電源につながっているときだけ。
+t-3d55bbba = PCのアイドル時：{ $n }分間操作がなく、電源につながっているときだけ。
+
+# pt: Pausada
+# tr: 一時停止中
+t-b665dc9a = 一時停止中
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: 検証で改善が見つかると、ここに表示されるので判断できます。
+t-3a3bbc15 = 検証で改善が見つかると、ここに表示されるので判断できます。
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: プラグインのペースを守り、パイプラインがプラグイン経由でダウンロードしている間は順番を待ちます。
+t-494e6525 = プラグインのペースを守り、パイプラインがプラグイン経由でダウンロードしている間は順番を待ちます。
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: 損失なしは損失ありより優先; 次にビット数とサンプルレート; 次に同じマスター。古いファイルは _substituidos に移動し、入れ替えは元に戻せます。
+t-759b53ca = 損失なしは損失ありより優先; 次にビット数とサンプルレート; 次に同じマスター。古いファイルは _substituidos に移動し、入れ替えは元に戻せます。
+
+# pt: Simples
+# tr: シンプル
+t-0e010f84 = シンプル
+
+# pt: Só sugerir
+# tr: 提案のみ
+t-4616fa79 = 提案のみ
+
+# pt: Todas ({n})
+# tr: すべて ({n})
+t-60669aa3 = すべて ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。
+t-888cf00c = タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。自動モードは、設定で「星評価をファイルに書き込む」がオンのときだけ書き込みます。
+t-3aa673cc = タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。自動モードは、設定で「星評価をファイルに書き込む」がオンのときだけ書き込みます。
+
+# pt: Uma hora antes
+# tr: 1時間前
+t-1a8a2017 = 1時間前
+
+# pt: Uma hora depois
+# tr: 1時間後
+t-29038754 = 1時間後
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: {a0} / {a1} を検証中 · {a2} 件見つかりました
+t-f62023ff = { $a0 } / { $a1 } を検証中 · { $a2 } 件見つかりました
+
+# pt: Verificar agora
+# tr: 今すぐ検証
+t-78a53566 = 今すぐ検証
+
+# pt: Verificar sozinho
+# tr: 自動で検証
+t-758ea804 = 自動で検証
+
+# pt: Versões ({n})
+# tr: バージョン ({n})
+t-2426bbe0 = バージョン ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: より良いバージョン、データ、歌詞を、プラグインにだけ問い合わせます。承認するまで何も変わりません。
+t-adf32d74 = より良いバージョン、データ、歌詞を、プラグインにだけ問い合わせます。承認するまで何も変わりません。
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: 拒否した {n} 件を再び提案する
+t-9901d7ba = 拒否した { $n } 件を再び提案する
+
+# pt: a partir das {h}:00
+# tr: {h}:00 以降
+t-7ec34122 = { $h }:00 以降
+
+# pt: cancelada
+# tr: キャンセル済み
+t-e550f2ad = キャンセル済み
+
+# pt: {nome}: instrumental
+# tr: {nome}: インストゥルメンタル
+t-54c08b3c = { $nome }: インストゥルメンタル
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · アルバム {album}
+t-fa0ce0b2 = { $plugin } · アルバム { $album }
+
+# pt: É instrumental
+# tr: インストゥルメンタルです
+t-652bb0e3 = インストゥルメンタルです
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: 最終: {quando} · {a0} · バージョン {a1} 件、データあり {a2} 件、歌詞 {a3} 件 · インストゥルメンタル OK {a4} 件
+t-95a6ee6c = 最終: { $quando } · { $a0 } · バージョン { $a1 } 件、データあり { $a2 } 件、歌詞 { $a3 } 件 · インストゥルメンタル OK { $a4 } 件
+
 # pt: Arquivo danificado
 # tr: 壊れたファイル
 t-85dc69e2 = 壊れたファイル
@@ -16216,6 +16460,46 @@ t-a69ec6bd = ファイルが大きすぎます
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: テーマパックのtokens.tomlを読み込めませんでした({e})。既定のものを使用します。
 t-f936d01c = テーマパックのtokens.tomlを読み込めませんでした({ $e })。既定のものを使用します。
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: 解除しました: 次の検証で歌詞を探します
+t-aeb803a7 = 解除しました: 次の検証で歌詞を探します
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: インストゥルメンタルとして設定: 歌詞がなくても問題ありません
+t-7a75db77 = インストゥルメンタルとして設定: 歌詞がなくても問題ありません
+
+# pt: Não vou sugerir isto de novo
+# tr: この提案は二度と表示しません
+t-dbacb059 = この提案は二度と表示しません
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: 検証をキャンセルしました: {n} 件の結果
+t-b9243392 = 検証をキャンセルしました: { $n } 件の結果
+
+# pt: Verificação concluída: nada a melhorar
+# tr: 検証完了: 改善はありません
+t-e6796faf = 検証完了: 改善はありません
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 検証完了: 確認が必要な結果 {n} 件
+t-72e74ebd = 検証完了: 確認が必要な結果 { $n } 件
+
+# pt: {n} aceito(s)
+# tr: {n} 件承認
+t-75ee6082 = { $n } 件承認
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} 件承認、{f} 件は失敗: {e}
+t-cab0d37c = { $n } 件承認、{ $f } 件は失敗: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} 件の拒否を解除しました
+t-f229f796 = { $n } 件の拒否を解除しました
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} 件の結果は今後表示されません
+t-65f35d7a = { $n } 件の結果は今後表示されません
 
 # pt: Nenhum arquivo de música aí
 # tr: 音楽ファイルがありません

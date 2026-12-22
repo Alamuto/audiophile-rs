@@ -4100,6 +4100,86 @@ t-5ef1cd09 = αυτό το κομμάτι δεν είναι πια στη συλ
 # tr: το αρχείο δεν είναι προσβάσιμο στο PC (είναι συνδεδεμένος ο δίσκος;)
 t-be04580d = το αρχείο δεν είναι προσβάσιμο στο PC (είναι συνδεδεμένος ο δίσκος;)
 
+# pt: Desligado
+# tr: Ανενεργό
+t-e7641a39 = Ανενεργό
+
+# pt: PC parado
+# tr: Ο υπολογιστής σε αδράνεια
+t-dd578097 = Ο υπολογιστής σε αδράνεια
+
+# pt: Toda semana
+# tr: Κάθε εβδομάδα
+t-7ac55976 = Κάθε εβδομάδα
+
+# pt: Todo dia
+# tr: Κάθε μέρα
+t-04757f63 = Κάθε μέρα
+
+# pt: Capa
+# tr: Εξώφυλλο
+t-374f724e = Εξώφυλλο
+
+# pt: Número
+# tr: Αριθμός
+t-c03a9d65 = Αριθμός
+
+# pt: Dados e metadados
+# tr: Δεδομένα και μεταδεδομένα
+t-6e0ba2fb = Δεδομένα και μεταδεδομένα
+
+# pt: Letras
+# tr: Στίχοι
+t-9fba25b8 = Στίχοι
+
+# pt: Versões melhores
+# tr: Καλύτερες εκδόσεις
+t-e16347fa = Καλύτερες εκδόσεις
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: το προτεινόμενο εξώφυλλο δεν είναι JPEG ούτε PNG
+t-301e9a89 = το προτεινόμενο εξώφυλλο δεν είναι JPEG ούτε PNG
+
+# pt: a capa sugerida sumiu
+# tr: το προτεινόμενο εξώφυλλο χάθηκε
+t-e1887942 = το προτεινόμενο εξώφυλλο χάθηκε
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: η παλιά έκδοση δεν είναι πια στο _substituidos
+t-966c1ec1 = η παλιά έκδοση δεν είναι πια στο _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: η προηγούμενη έκδοση επέστρεψε· η νέα είναι στο _substituidos
+t-bb4b9e23 = η προηγούμενη έκδοση επέστρεψε· η νέα είναι στο _substituidos
+
+# pt: este resultado não existe mais
+# tr: αυτό το αποτέλεσμα δεν υπάρχει πια
+t-bda4352c = αυτό το αποτέλεσμα δεν υπάρχει πια
+
+# pt: letra guardada
+# tr: αποθηκευμένος στίχος
+t-41c5a99a = αποθηκευμένος στίχος
+
+# pt: ligue a esteira para trocar a versão
+# tr: ενεργοποιήστε τη γραμμή για να αλλάξετε την έκδοση
+t-e6baf56e = ενεργοποιήστε τη γραμμή για να αλλάξετε την έκδοση
+
+# pt: o pedido da troca não existe mais
+# tr: το αίτημα αντικατάστασης δεν υπάρχει πια
+t-97dc6e2e = το αίτημα αντικατάστασης δεν υπάρχει πια
+
+# pt: troca cancelada antes de chegar
+# tr: η αντικατάσταση ακυρώθηκε πριν φτάσει
+t-9ea78836 = η αντικατάσταση ακυρώθηκε πριν φτάσει
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: αντικατάσταση ζητήθηκε από τη γραμμή ({plugin})
+t-7bf26dde = αντικατάσταση ζητήθηκε από τη γραμμή ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: εγγεγραμμένα πεδία: {n}
+t-cc51d545 = εγγεγραμμένα πεδία: { $n }
+
 # pt: Nada para desfazer
 # tr: Δεν υπάρχει τίποτα για αναίρεση
 t-014be083 = Δεν υπάρχει τίποτα για αναίρεση
@@ -4864,6 +4944,10 @@ t-862a694f = Σεμινάριο
 # tr: Ελεγκτής
 t-aafd9c75 = Ελεγκτής
 
+# pt: Verificações
+# tr: Έλεγχοι
+t-cbf8ea2e = Έλεγχοι
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia και Wikimedia Commons
 t-25b0411e = Wikipedia και Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Άλμπουμ
 # pt: “{nome}” fora da fila
 # tr: Το “{nome}” αφαιρέθηκε από την ουρά
 t-e3f73788 = Το “{ $nome }” αφαιρέθηκε από την ουρά
+
+# pt: Sincronizada
+# tr: Συγχρονισμένοι
+t-31adee86 = Συγχρονισμένοι
 
 # pt: Adicionar à fila
 # tr: Προσθήκη στην ουρά
@@ -7245,10 +7333,6 @@ t-52d090bf = Εγκατάσταση του { $nome };
 # tr: Εγκατάσταση {n} προσθέτων;
 t-d1a9d4f0 = Εγκατάσταση { $n } προσθέτων;
 
-# pt: Letras
-# tr: Στίχοι
-t-9fba25b8 = Στίχοι
-
 # pt: Links
 # tr: Σύνδεσμοι
 t-9202088e = Σύνδεσμοι
@@ -7552,10 +7636,6 @@ t-596718e9 = Αντιγραφή συνδέσμου
 # pt: Desligada
 # tr: Ανενεργό
 t-f16429f7 = Ανενεργό
-
-# pt: Desligado
-# tr: Ανενεργό
-t-e7641a39 = Ανενεργό
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Ήρθαν από αυτό το PC και δεν είναι στη νέα επιλογή. Μένουν στο PC, και επιστρέφουν στη συσκευή αν τα επιλέξετε ξανά. Ό,τι ήταν ήδη στη συσκευή δεν αγγίζεται.
@@ -8880,10 +8960,6 @@ t-264e017e = Αναζήτηση στο Soulseek και επιλογή με το 
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Κάθε φάκελος είναι ένα άλμπουμ: καλό για συλλογές με ανάκατες ετικέτες
 t-afe49416 = Κάθε φάκελος είναι ένα άλμπουμ: καλό για συλλογές με ανάκατες ετικέτες
-
-# pt: Capa
-# tr: Εξώφυλλο
-t-374f724e = Εξώφυλλο
 
 # pt: Capa das playlists
 # tr: Εξώφυλλο λιστών
@@ -12477,10 +12553,6 @@ t-bf378159 = Αναζήτηση
 # tr: Αναζήτησε ένα τραγούδι ή επικόλλησε σύνδεσμο τραγουδιού, άλμπουμ ή λίστας από Spotify ή YouTube. Ό,τι φέρεις περνά από τη γραμμή επεξεργασίας.
 t-43eff7b5 = Αναζήτησε ένα τραγούδι ή επικόλλησε σύνδεσμο τραγουδιού, άλμπουμ ή λίστας από Spotify ή YouTube. Ό,τι φέρεις περνά από τη γραμμή επεξεργασίας.
 
-# pt: Sincronizada
-# tr: Συγχρονισμένοι
-t-31adee86 = Συγχρονισμένοι
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Παίξτε ένα τραγούδι ή χρησιμοποιήστε το μενού του.
 t-27b000bd = Παίξτε ένα τραγούδι ή χρησιμοποιήστε το μενού του.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Πίσω (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · χωρίς πρόσθετο για: {q}
+t-c1ffeb3d = {""} · χωρίς πρόσθετο για: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} εφαρμόστηκαν μόνα τους
+t-37235977 = {""} · { $n } εφαρμόστηκαν μόνα τους
+
+# pt: (vazio)
+# tr: (κενό)
+t-ee093fd3 = (κενό)
+
+# pt: Aceitar
+# tr: Αποδοχή
+t-939b2c3a = Αποδοχή
+
+# pt: Aceitar a faixa toda
+# tr: Αποδοχή όλου του κομματιού
+t-6bfca34c = Αποδοχή όλου του κομματιού
+
+# pt: Aceitar todas
+# tr: Αποδοχή όλων
+t-b32e8ffd = Αποδοχή όλων
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Δεν έχει γίνει έλεγχος ακόμα. Θα πάρει λίγο χρόνο: ένα κομμάτι τη φορά, στον ρυθμό των προσθέτων.
+t-ff4f4168 = Δεν έχει γίνει έλεγχος ακόμα. Θα πάρει λίγο χρόνο: ένα κομμάτι τη φορά, στον ρυθμό των προσθέτων.
+
+# pt: Automático ou só sugerir
+# tr: Αυτόματο ή μόνο πρόταση
+t-2017793e = Αυτόματο ή μόνο πρόταση
+
+# pt: Dados ({n})
+# tr: Δεδομένα ({n})
+t-f0d4f2ab = Δεδομένα ({ $n })
+
+# pt: Desfeita
+# tr: Αναιρέθηκε
+t-f0e591c6 = Αναιρέθηκε
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Περιμένει τη σειρά του: τα πρόσθετα κατεβάζουν μέσω της γραμμής
+t-c9c2d406 = Περιμένει τη σειρά του: τα πρόσθετα κατεβάζουν μέσω της γραμμής
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Κομμάτια χωρίς στίχους ή χρονισμούς αναζητούν συγχρονισμένους. Τα instrumental είναι εντάξει.
+t-df2ac9d6 = Κομμάτια χωρίς στίχους ή χρονισμούς αναζητούν συγχρονισμένους. Τα instrumental είναι εντάξει.
+
+# pt: Ignorar todas
+# tr: Παράβλεψη όλων
+t-b9df0180 = Παράβλεψη όλων
+
+# pt: Letras ({n})
+# tr: Στίχοι ({n})
+t-593f5c0b = Στίχοι ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Ενεργοποιήστε τουλάχιστον έναν από τους παρακάτω ελέγχους
+t-58980e79 = Ενεργοποιήστε τουλάχιστον έναν από τους παρακάτω ελέγχους
+
+# pt: Nada para revisar
+# tr: Τίποτα για έλεγχο
+t-fb362039 = Τίποτα για έλεγχο
+
+# pt: Nunca mais sugerir
+# tr: Να μην προτείνεται ξανά
+t-d6a03799 = Να μην προτείνεται ξανά
+
+# pt: Não é instrumental
+# tr: Δεν είναι instrumental
+t-9467e3e4 = Δεν είναι instrumental
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Τα αποτελέσματα θα εμφανιστούν εδώ μόλις απαντήσουν τα πρόσθετα.
+t-a94d52d9 = Τα αποτελέσματα θα εμφανιστούν εδώ μόλις απαντήσουν τα πρόσθετα.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Ο υπολογιστής σε αδράνεια: μετά από {n} λεπτά χωρίς χρήση, μόνο στην πρίζα.
+t-3d55bbba = Ο υπολογιστής σε αδράνεια: μετά από { $n } λεπτά χωρίς χρήση, μόνο στην πρίζα.
+
+# pt: Pausada
+# tr: Σε παύση
+t-b665dc9a = Σε παύση
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Όταν ένας έλεγχος βρει κάτι καλύτερο, θα εμφανιστεί εδώ για να αποφασίσετε.
+t-3a3bbc15 = Όταν ένας έλεγχος βρει κάτι καλύτερο, θα εμφανιστεί εδώ για να αποφασίσετε.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Σέβεται τον ρυθμό των προσθέτων και περιμένει τη σειρά του όταν η γραμμή κατεβάζει μέσω αυτών.
+t-494e6525 = Σέβεται τον ρυθμό των προσθέτων και περιμένει τη σειρά του όταν η γραμμή κατεβάζει μέσω αυτών.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Χωρίς απώλειες υπερισχύει των απωλειών· μετά περισσότερα bit και συχνότητα· μετά το ίδιο master. Η παλιά έκδοση πάει στο _substituidos και η αντικατάσταση μπορεί να αναιρεθεί.
+t-759b53ca = Χωρίς απώλειες υπερισχύει των απωλειών· μετά περισσότερα bit και συχνότητα· μετά το ίδιο master. Η παλιά έκδοση πάει στο _substituidos και η αντικατάσταση μπορεί να αναιρεθεί.
+
+# pt: Simples
+# tr: Απλό
+t-0e010f84 = Απλό
+
+# pt: Só sugerir
+# tr: Μόνο πρόταση
+t-4616fa79 = Μόνο πρόταση
+
+# pt: Todas ({n})
+# tr: Όλα ({n})
+t-60669aa3 = Όλα ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Τίτλος, καλλιτέχνης, άλμπουμ, έτος, αριθμός, είδος και εξώφυλλο, πεδίο προς πεδίο.
+t-888cf00c = Τίτλος, καλλιτέχνης, άλμπουμ, έτος, αριθμός, είδος και εξώφυλλο, πεδίο προς πεδίο.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Τίτλος, καλλιτέχνης, άλμπουμ, έτος, αριθμός, είδος και εξώφυλλο, πεδίο προς πεδίο. Η αυτόματη λειτουργία γράφει μόνο με ενεργοποιημένη την «Εγγραφή των αστεριών στα αρχεία» στις Ρυθμίσεις.
+t-3aa673cc = Τίτλος, καλλιτέχνης, άλμπουμ, έτος, αριθμός, είδος και εξώφυλλο, πεδίο προς πεδίο. Η αυτόματη λειτουργία γράφει μόνο με ενεργοποιημένη την «Εγγραφή των αστεριών στα αρχεία» στις Ρυθμίσεις.
+
+# pt: Uma hora antes
+# tr: Μία ώρα νωρίτερα
+t-1a8a2017 = Μία ώρα νωρίτερα
+
+# pt: Uma hora depois
+# tr: Μία ώρα αργότερα
+t-29038754 = Μία ώρα αργότερα
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Έλεγχος {a0} από {a1} · βρέθηκαν: {a2}
+t-f62023ff = Έλεγχος { $a0 } από { $a1 } · βρέθηκαν: { $a2 }
+
+# pt: Verificar agora
+# tr: Έλεγχος τώρα
+t-78a53566 = Έλεγχος τώρα
+
+# pt: Verificar sozinho
+# tr: Έλεγχος μόνο του
+t-758ea804 = Έλεγχος μόνο του
+
+# pt: Versões ({n})
+# tr: Εκδόσεις ({n})
+t-2426bbe0 = Εκδόσεις ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Καλύτερες εκδόσεις, δεδομένα και στίχοι, ρωτώντας μόνο τα πρόσθετά σας. Τίποτα δεν αλλάζει χωρίς την αποδοχή σας.
+t-adf32d74 = Καλύτερες εκδόσεις, δεδομένα και στίχοι, ρωτώντας μόνο τα πρόσθετά σας. Τίποτα δεν αλλάζει χωρίς την αποδοχή σας.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Επαναφορά πρότασης για {n} απορριφθέντα
+t-9901d7ba = Επαναφορά πρότασης για { $n } απορριφθέντα
+
+# pt: a partir das {h}:00
+# tr: από τις {h}:00
+t-7ec34122 = από τις { $h }:00
+
+# pt: cancelada
+# tr: ακυρώθηκε
+t-e550f2ad = ακυρώθηκε
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumental
+t-54c08b3c = { $nome }: instrumental
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · άλμπουμ {album}
+t-fa0ce0b2 = { $plugin } · άλμπουμ { $album }
+
+# pt: É instrumental
+# tr: Είναι instrumental
+t-652bb0e3 = Είναι instrumental
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Τελευταίος: {quando} · {a0} · εκδόσεις: {a1}, με δεδομένα: {a2}, στίχοι: {a3} · instrumental εντάξει: {a4}
+t-95a6ee6c = Τελευταίος: { $quando } · { $a0 } · εκδόσεις: { $a1 }, με δεδομένα: { $a2 }, στίχοι: { $a3 } · instrumental εντάξει: { $a4 }
+
 # pt: Arquivo danificado
 # tr: Κατεστραμμένο αρχείο
 t-85dc69e2 = Κατεστραμμένο αρχείο
@@ -16216,6 +16460,46 @@ t-a69ec6bd = το αρχείο είναι πολύ μεγάλο
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Το tokens.toml του πακέτου θέματος δεν φορτώθηκε ({e})· χρησιμοποιείται το προεπιλεγμένο.
 t-f936d01c = Το tokens.toml του πακέτου θέματος δεν φορτώθηκε ({ $e })· χρησιμοποιείται το προεπιλεγμένο.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Αποεπιλέχθηκε: ο επόμενος έλεγχος θα ψάξει για στίχους
+t-aeb803a7 = Αποεπιλέχθηκε: ο επόμενος έλεγχος θα ψάξει για στίχους
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Σημειώθηκε ως instrumental: χωρίς στίχους είναι εντάξει
+t-7a75db77 = Σημειώθηκε ως instrumental: χωρίς στίχους είναι εντάξει
+
+# pt: Não vou sugerir isto de novo
+# tr: Δεν θα το προτείνω ξανά
+t-dbacb059 = Δεν θα το προτείνω ξανά
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Ο έλεγχος ακυρώθηκε: {n} αποτελέσματα
+t-b9243392 = Ο έλεγχος ακυρώθηκε: { $n } αποτελέσματα
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Ο έλεγχος ολοκληρώθηκε: τίποτα να βελτιωθεί
+t-e6796faf = Ο έλεγχος ολοκληρώθηκε: τίποτα να βελτιωθεί
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Ο έλεγχος ολοκληρώθηκε: {n} αποτελέσματα για έλεγχο
+t-72e74ebd = Ο έλεγχος ολοκληρώθηκε: { $n } αποτελέσματα για έλεγχο
+
+# pt: {n} aceito(s)
+# tr: αποδεκτά: {n}
+t-75ee6082 = αποδεκτά: { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: αποδεκτά {n}, όχι {f}: {e}
+t-cab0d37c = αποδεκτά { $n }, όχι { $f }: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: απορρίψεις που ξεχάστηκαν: {n}
+t-f229f796 = απορρίψεις που ξεχάστηκαν: { $n }
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} αποτελέσματα δεν θα επιστρέψουν
+t-65f35d7a = { $n } αποτελέσματα δεν θα επιστρέψουν
 
 # pt: Nenhum arquivo de música aí
 # tr: Δεν υπάρχουν αρχεία μουσικής εκεί

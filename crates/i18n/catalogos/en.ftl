@@ -4097,6 +4097,86 @@ t-5ef1cd09 = this track is no longer in the PC collection
 # tr: the file can't be reached on the PC (is the drive connected?)
 t-be04580d = the file can't be reached on the PC (is the drive connected?)
 
+# pt: Desligado
+# tr: Off
+t-e7641a39 = Off
+
+# pt: PC parado
+# tr: PC idle
+t-dd578097 = PC idle
+
+# pt: Toda semana
+# tr: Every week
+t-7ac55976 = Every week
+
+# pt: Todo dia
+# tr: Every day
+t-04757f63 = Every day
+
+# pt: Capa
+# tr: Cover
+t-374f724e = Cover
+
+# pt: Número
+# tr: Number
+t-c03a9d65 = Number
+
+# pt: Dados e metadados
+# tr: Data and metadata
+t-6e0ba2fb = Data and metadata
+
+# pt: Letras
+# tr: Lyrics
+t-9fba25b8 = Lyrics
+
+# pt: Versões melhores
+# tr: Better versions
+t-e16347fa = Better versions
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: the suggested cover is neither JPEG nor PNG
+t-301e9a89 = the suggested cover is neither JPEG nor PNG
+
+# pt: a capa sugerida sumiu
+# tr: the suggested cover is gone
+t-e1887942 = the suggested cover is gone
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: the old version is no longer in _substituidos
+t-966c1ec1 = the old version is no longer in _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: the previous version is back; the new one is in _substituidos
+t-bb4b9e23 = the previous version is back; the new one is in _substituidos
+
+# pt: este resultado não existe mais
+# tr: this result no longer exists
+t-bda4352c = this result no longer exists
+
+# pt: letra guardada
+# tr: saved lyrics
+t-41c5a99a = saved lyrics
+
+# pt: ligue a esteira para trocar a versão
+# tr: turn on the pipeline to swap the version
+t-e6baf56e = turn on the pipeline to swap the version
+
+# pt: o pedido da troca não existe mais
+# tr: the swap request no longer exists
+t-97dc6e2e = the swap request no longer exists
+
+# pt: troca cancelada antes de chegar
+# tr: swap cancelled before it arrived
+t-9ea78836 = swap cancelled before it arrived
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: swap requested by the pipeline ({plugin})
+t-7bf26dde = swap requested by the pipeline ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} field(s) written
+t-cc51d545 = { $n } field(s) written
+
 # pt: Nada para desfazer
 # tr: Nothing to undo
 t-014be083 = Nothing to undo
@@ -4861,6 +4941,10 @@ t-862a694f = Tutorial
 # tr: Checker
 t-aafd9c75 = Checker
 
+# pt: Verificações
+# tr: Checks
+t-cbf8ea2e = Checks
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia and Wikimedia Commons
 t-25b0411e = Wikipedia and Wikimedia Commons
@@ -4940,6 +5024,10 @@ t-e5ac3781 = Albums
 # pt: “{nome}” fora da fila
 # tr: “{nome}” removed from the queue
 t-e3f73788 = “{ $nome }” removed from the queue
+
+# pt: Sincronizada
+# tr: Synced
+t-31adee86 = Synced
 
 # pt: Adicionar à fila
 # tr: Add to queue
@@ -7242,10 +7330,6 @@ t-52d090bf = Install { $nome }?
 # tr: Install {n} plugins?
 t-d1a9d4f0 = Install { $n } plugins?
 
-# pt: Letras
-# tr: Lyrics
-t-9fba25b8 = Lyrics
-
 # pt: Links
 # tr: Links
 t-9202088e = Links
@@ -7549,10 +7633,6 @@ t-596718e9 = Copy link
 # pt: Desligada
 # tr: Off
 t-f16429f7 = Off
-
-# pt: Desligado
-# tr: Off
-t-e7641a39 = Off
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: They came from this PC and aren't in the new selection. They stay on the PC, and return to the device if you choose them again. What was already on the device is not touched.
@@ -8877,10 +8957,6 @@ t-264e017e = Search Soulseek and pick by hand
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Each folder is an album: good for collections with messy tags
 t-afe49416 = Each folder is an album: good for collections with messy tags
-
-# pt: Capa
-# tr: Cover
-t-374f724e = Cover
 
 # pt: Capa das playlists
 # tr: Playlist cover
@@ -12474,10 +12550,6 @@ t-bf378159 = Search
 # tr: Search for a song or paste a link to a song, album or Spotify or YouTube playlist. Whatever you bring goes through the Pipeline.
 t-43eff7b5 = Search for a song or paste a link to a song, album or Spotify or YouTube playlist. Whatever you bring goes through the Pipeline.
 
-# pt: Sincronizada
-# tr: Synced
-t-31adee86 = Synced
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Play a song, or use its menu.
 t-27b000bd = Play a song, or use its menu.
@@ -15138,6 +15210,178 @@ t-8a7aa373 = Back (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · no plugin for: {q}
+t-c1ffeb3d = {""} · no plugin for: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} applied on their own
+t-37235977 = {""} · { $n } applied on their own
+
+# pt: (vazio)
+# tr: (empty)
+t-ee093fd3 = (empty)
+
+# pt: Aceitar
+# tr: Accept
+t-939b2c3a = Accept
+
+# pt: Aceitar a faixa toda
+# tr: Accept the whole track
+t-6bfca34c = Accept the whole track
+
+# pt: Aceitar todas
+# tr: Accept all
+t-b32e8ffd = Accept all
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Not checked yet. This takes a while: one track at a time, at the plugins' pace.
+t-ff4f4168 = Not checked yet. This takes a while: one track at a time, at the plugins' pace.
+
+# pt: Automático ou só sugerir
+# tr: Automatic or suggest only
+t-2017793e = Automatic or suggest only
+
+# pt: Dados ({n})
+# tr: Data ({n})
+t-f0d4f2ab = Data ({ $n })
+
+# pt: Desfeita
+# tr: Undone
+t-f0e591c6 = Undone
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Waiting its turn: the plugins are downloading through the pipeline
+t-c9c2d406 = Waiting its turn: the plugins are downloading through the pipeline
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Tracks without lyrics or timings look for a synced version. Instrumental is fine.
+t-df2ac9d6 = Tracks without lyrics or timings look for a synced version. Instrumental is fine.
+
+# pt: Ignorar todas
+# tr: Ignore all
+t-b9df0180 = Ignore all
+
+# pt: Letras ({n})
+# tr: Lyrics ({n})
+t-593f5c0b = Lyrics ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Turn on at least one of the checks below
+t-58980e79 = Turn on at least one of the checks below
+
+# pt: Nada para revisar
+# tr: Nothing to review
+t-fb362039 = Nothing to review
+
+# pt: Nunca mais sugerir
+# tr: Never suggest again
+t-d6a03799 = Never suggest again
+
+# pt: Não é instrumental
+# tr: Not instrumental
+t-9467e3e4 = Not instrumental
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Results appear here as soon as the plugins reply.
+t-a94d52d9 = Results appear here as soon as the plugins reply.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: PC idle: after {n} min unused, only when plugged in.
+t-3d55bbba = PC idle: after { $n } min unused, only when plugged in.
+
+# pt: Pausada
+# tr: Paused
+t-b665dc9a = Paused
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: When a check finds something better, it shows up here for you to decide.
+t-3a3bbc15 = When a check finds something better, it shows up here for you to decide.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Follows the plugins' pace and waits its turn when the pipeline is downloading for them.
+t-494e6525 = Follows the plugins' pace and waits its turn when the pipeline is downloading for them.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Lossless beats lossy; then more bits and sample rate; then the same master. The old file goes to _substituidos, and the swap can be undone.
+t-759b53ca = Lossless beats lossy; then more bits and sample rate; then the same master. The old file goes to _substituidos, and the swap can be undone.
+
+# pt: Simples
+# tr: Simple
+t-0e010f84 = Simple
+
+# pt: Só sugerir
+# tr: Suggest only
+t-4616fa79 = Suggest only
+
+# pt: Todas ({n})
+# tr: All ({n})
+t-60669aa3 = All ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Title, artist, album, year, track number, genre and cover, field by field.
+t-888cf00c = Title, artist, album, year, track number, genre and cover, field by field.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Title, artist, album, year, track number, genre and cover, field by field. Automatic mode only writes when "Write ratings into the files" is on in Settings.
+t-3aa673cc = Title, artist, album, year, track number, genre and cover, field by field. Automatic mode only writes when "Write ratings into the files" is on in Settings.
+
+# pt: Uma hora antes
+# tr: One hour before
+t-1a8a2017 = One hour before
+
+# pt: Uma hora depois
+# tr: One hour after
+t-29038754 = One hour after
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Checking {a0} of {a1} · {a2} finding(s)
+t-f62023ff = Checking { $a0 } of { $a1 } · { $a2 } finding(s)
+
+# pt: Verificar agora
+# tr: Check now
+t-78a53566 = Check now
+
+# pt: Verificar sozinho
+# tr: Check on its own
+t-758ea804 = Check on its own
+
+# pt: Versões ({n})
+# tr: Versions ({n})
+t-2426bbe0 = Versions ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Better versions, data and lyrics, asking only your plugins. Nothing changes until you accept.
+t-adf32d74 = Better versions, data and lyrics, asking only your plugins. Nothing changes until you accept.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Suggest the {n} declined ones again
+t-9901d7ba = Suggest the { $n } declined ones again
+
+# pt: a partir das {h}:00
+# tr: from {h}:00 onward
+t-7ec34122 = from { $h }:00 onward
+
+# pt: cancelada
+# tr: cancelled
+t-e550f2ad = cancelled
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumental
+t-54c08b3c = { $nome }: instrumental
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: It's instrumental
+t-652bb0e3 = It's instrumental
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Last: {quando} · {a0} · {a1} versions, {a2} with data, {a3} lyrics · {a4} instrumentals fine
+t-95a6ee6c = Last: { $quando } · { $a0 } · { $a1 } versions, { $a2 } with data, { $a3 } lyrics · { $a4 } instrumentals fine
+
 # pt: Arquivo danificado
 # tr: Damaged file
 t-85dc69e2 = Damaged file
@@ -16213,6 +16457,46 @@ t-a69ec6bd = the file is too large
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: The theme pack's tokens.toml didn't load ({e}); using the default.
 t-f936d01c = The theme pack's tokens.toml didn't load ({ $e }); using the default.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Unchecked: the next check looks for lyrics
+t-aeb803a7 = Unchecked: the next check looks for lyrics
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Marked as instrumental: no lyrics is fine
+t-7a75db77 = Marked as instrumental: no lyrics is fine
+
+# pt: Não vou sugerir isto de novo
+# tr: I won't suggest this again
+t-dbacb059 = I won't suggest this again
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Check cancelled: {n} result(s)
+t-b9243392 = Check cancelled: { $n } result(s)
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Check complete: nothing to improve
+t-e6796faf = Check complete: nothing to improve
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Check complete: {n} result(s) to review
+t-72e74ebd = Check complete: { $n } result(s) to review
+
+# pt: {n} aceito(s)
+# tr: {n} accepted
+t-75ee6082 = { $n } accepted
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} accepted, {f} not: {e}
+t-cab0d37c = { $n } accepted, { $f } not: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} declined suggestion(s) forgotten
+t-f229f796 = { $n } declined suggestion(s) forgotten
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} result(s) won't come back
+t-65f35d7a = { $n } result(s) won't come back
 
 # pt: Nenhum arquivo de música aí
 # tr: No music files there

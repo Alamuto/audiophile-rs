@@ -4100,6 +4100,86 @@ t-5ef1cd09 = 這首曲目已不在電腦收藏中
 # tr: 電腦無法存取該檔案（硬碟是否已連接？）
 t-be04580d = 電腦無法存取該檔案（硬碟是否已連接？）
 
+# pt: Desligado
+# tr: 已關閉
+t-e7641a39 = 已關閉
+
+# pt: PC parado
+# tr: 電腦閒置時
+t-dd578097 = 電腦閒置時
+
+# pt: Toda semana
+# tr: 每週
+t-7ac55976 = 每週
+
+# pt: Todo dia
+# tr: 每天
+t-04757f63 = 每天
+
+# pt: Capa
+# tr: 封面
+t-374f724e = 封面
+
+# pt: Número
+# tr: 編號
+t-c03a9d65 = 編號
+
+# pt: Dados e metadados
+# tr: 資料與中繼資料
+t-6e0ba2fb = 資料與中繼資料
+
+# pt: Letras
+# tr: 歌詞
+t-9fba25b8 = 歌詞
+
+# pt: Versões melhores
+# tr: 更好的版本
+t-e16347fa = 更好的版本
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: 建議的封面不是 JPEG 也不是 PNG
+t-301e9a89 = 建議的封面不是 JPEG 也不是 PNG
+
+# pt: a capa sugerida sumiu
+# tr: 建議的封面不見了
+t-e1887942 = 建議的封面不見了
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: 舊版本已不在 _substituidos 中
+t-966c1ec1 = 舊版本已不在 _substituidos 中
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: 已還原先前的版本；新版本在 _substituidos 中
+t-bb4b9e23 = 已還原先前的版本；新版本在 _substituidos 中
+
+# pt: este resultado não existe mais
+# tr: 此結果已不存在
+t-bda4352c = 此結果已不存在
+
+# pt: letra guardada
+# tr: 已儲存的歌詞
+t-41c5a99a = 已儲存的歌詞
+
+# pt: ligue a esteira para trocar a versão
+# tr: 請開啟管線以替換版本
+t-e6baf56e = 請開啟管線以替換版本
+
+# pt: o pedido da troca não existe mais
+# tr: 替換請求已不存在
+t-97dc6e2e = 替換請求已不存在
+
+# pt: troca cancelada antes de chegar
+# tr: 送達前已取消替換
+t-9ea78836 = 送達前已取消替換
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: 管線請求的替換 ({plugin})
+t-7bf26dde = 管線請求的替換 ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: 已儲存 {n} 個欄位
+t-cc51d545 = 已儲存 { $n } 個欄位
+
 # pt: Nada para desfazer
 # tr: 沒有可復原的內容
 t-014be083 = 沒有可復原的內容
@@ -4864,6 +4944,10 @@ t-862a694f = 教學
 # tr: 檢查器
 t-aafd9c75 = 檢查器
 
+# pt: Verificações
+# tr: 檢查
+t-cbf8ea2e = 檢查
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: 維基百科與維基共享資源
 t-25b0411e = 維基百科與維基共享資源
@@ -4943,6 +5027,10 @@ t-e5ac3781 = 專輯
 # pt: “{nome}” fora da fila
 # tr: “{nome}”已移出佇列
 t-e3f73788 = “{ $nome }”已移出佇列
+
+# pt: Sincronizada
+# tr: 已同步
+t-31adee86 = 已同步
 
 # pt: Adicionar à fila
 # tr: 加入佇列
@@ -7245,10 +7333,6 @@ t-52d090bf = 安裝 { $nome }?
 # tr: 安裝 {n} 個外掛？
 t-d1a9d4f0 = 安裝 { $n } 個外掛？
 
-# pt: Letras
-# tr: 歌詞
-t-9fba25b8 = 歌詞
-
 # pt: Links
 # tr: 連結
 t-9202088e = 連結
@@ -7552,10 +7636,6 @@ t-596718e9 = 複製連結
 # pt: Desligada
 # tr: 已關閉
 t-f16429f7 = 已關閉
-
-# pt: Desligado
-# tr: 已關閉
-t-e7641a39 = 已關閉
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: 它們來自這台電腦，但不在新的選擇中。它們會保留在電腦上，如果你重新選擇，會再回到裝置。裝置上原有的內容不會被更動。
@@ -8880,10 +8960,6 @@ t-264e017e = 在 Soulseek 搜尋並手動選擇
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 每個資料夾視為一張專輯：適合標籤雜亂的收藏
 t-afe49416 = 每個資料夾視為一張專輯：適合標籤雜亂的收藏
-
-# pt: Capa
-# tr: 封面
-t-374f724e = 封面
 
 # pt: Capa das playlists
 # tr: 播放清單封面
@@ -12477,10 +12553,6 @@ t-bf378159 = 搜尋
 # tr: 搜尋一首歌，或貼上 Spotify 或 YouTube 的歌曲、專輯或播放清單連結。你取得的內容都會經過處理管線。
 t-43eff7b5 = 搜尋一首歌，或貼上 Spotify 或 YouTube 的歌曲、專輯或播放清單連結。你取得的內容都會經過處理管線。
 
-# pt: Sincronizada
-# tr: 已同步
-t-31adee86 = 已同步
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: 播放一首歌，或使用它的選單。
 t-27b000bd = 播放一首歌，或使用它的選單。
@@ -15141,6 +15213,178 @@ t-8a7aa373 = 返回（Alt ←）
 # tr: {rotulo}（Ctrl {a0}）
 t-f6193259 = { $rotulo }（Ctrl { $a0 }）
 
+# pt:  · sem plugin para: {q}
+# tr:  · 沒有對應的外掛: {q}
+t-c1ffeb3d = {""} · 沒有對應的外掛: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} 個已自動套用
+t-37235977 = {""} · { $n } 個已自動套用
+
+# pt: (vazio)
+# tr: （空）
+t-ee093fd3 = （空）
+
+# pt: Aceitar
+# tr: 接受
+t-939b2c3a = 接受
+
+# pt: Aceitar a faixa toda
+# tr: 接受整首曲目
+t-6bfca34c = 接受整首曲目
+
+# pt: Aceitar todas
+# tr: 全部接受
+t-b32e8ffd = 全部接受
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: 尚未檢查。需要一點時間：依外掛的節奏，一次一首曲目。
+t-ff4f4168 = 尚未檢查。需要一點時間：依外掛的節奏，一次一首曲目。
+
+# pt: Automático ou só sugerir
+# tr: 自動或僅建議
+t-2017793e = 自動或僅建議
+
+# pt: Dados ({n})
+# tr: 資料 ({n})
+t-f0d4f2ab = 資料 ({ $n })
+
+# pt: Desfeita
+# tr: 已復原
+t-f0e591c6 = 已復原
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: 等待中：外掛正透過管線下載
+t-c9c2d406 = 等待中：外掛正透過管線下載
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: 缺少歌詞或時間資訊的曲目會尋找同步歌詞。純音樂不需要歌詞。
+t-df2ac9d6 = 缺少歌詞或時間資訊的曲目會尋找同步歌詞。純音樂不需要歌詞。
+
+# pt: Ignorar todas
+# tr: 全部忽略
+t-b9df0180 = 全部忽略
+
+# pt: Letras ({n})
+# tr: 歌詞 ({n})
+t-593f5c0b = 歌詞 ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: 請至少開啟以下一項檢查
+t-58980e79 = 請至少開啟以下一項檢查
+
+# pt: Nada para revisar
+# tr: 沒有需要檢視的項目
+t-fb362039 = 沒有需要檢視的項目
+
+# pt: Nunca mais sugerir
+# tr: 不再建議
+t-d6a03799 = 不再建議
+
+# pt: Não é instrumental
+# tr: 不是純音樂
+t-9467e3e4 = 不是純音樂
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: 外掛回覆後，結果會顯示在這裡。
+t-a94d52d9 = 外掛回覆後，結果會顯示在這裡。
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: 電腦閒置時：{n} 分鐘未使用，且僅在接上電源時。
+t-3d55bbba = 電腦閒置時：{ $n } 分鐘未使用，且僅在接上電源時。
+
+# pt: Pausada
+# tr: 已暫停
+t-b665dc9a = 已暫停
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: 檢查找到更好的內容時，會顯示在這裡，由你決定。
+t-3a3bbc15 = 檢查找到更好的內容時，會顯示在這裡，由你決定。
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: 遵循外掛的節奏；管線透過外掛下載時會等待輪到。
+t-494e6525 = 遵循外掛的節奏；管線透過外掛下載時會等待輪到。
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: 無損優先於有損；其次是更多位元數與取樣率；再來是相同的母帶。舊檔會移到 _substituidos，替換可以復原。
+t-759b53ca = 無損優先於有損；其次是更多位元數與取樣率；再來是相同的母帶。舊檔會移到 _substituidos，替換可以復原。
+
+# pt: Simples
+# tr: 簡單
+t-0e010f84 = 簡單
+
+# pt: Só sugerir
+# tr: 僅建議
+t-4616fa79 = 僅建議
+
+# pt: Todas ({n})
+# tr: 全部 ({n})
+t-60669aa3 = 全部 ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: 逐欄比較標題、藝人、專輯、年份、編號、曲風和封面。
+t-888cf00c = 逐欄比較標題、藝人、專輯、年份、編號、曲風和封面。
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: 逐欄比較標題、藝人、專輯、年份、編號、曲風和封面。自動模式只有在設定中開啟「將星等寫入檔案」時才會寫入。
+t-3aa673cc = 逐欄比較標題、藝人、專輯、年份、編號、曲風和封面。自動模式只有在設定中開啟「將星等寫入檔案」時才會寫入。
+
+# pt: Uma hora antes
+# tr: 一小時前
+t-1a8a2017 = 一小時前
+
+# pt: Uma hora depois
+# tr: 一小時後
+t-29038754 = 一小時後
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: 正在檢查 {a0}/{a1} · 找到 {a2} 項
+t-f62023ff = 正在檢查 { $a0 }/{ $a1 } · 找到 { $a2 } 項
+
+# pt: Verificar agora
+# tr: 立即檢查
+t-78a53566 = 立即檢查
+
+# pt: Verificar sozinho
+# tr: 自動檢查
+t-758ea804 = 自動檢查
+
+# pt: Versões ({n})
+# tr: 版本 ({n})
+t-2426bbe0 = 版本 ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: 只向你的外掛詢問更好的版本、資料與歌詞。未經你接受，不會有任何變更。
+t-adf32d74 = 只向你的外掛詢問更好的版本、資料與歌詞。未經你接受，不會有任何變更。
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: 重新建議 {n} 個已拒絕的項目
+t-9901d7ba = 重新建議 { $n } 個已拒絕的項目
+
+# pt: a partir das {h}:00
+# tr: 從 {h}:00 起
+t-7ec34122 = 從 { $h }:00 起
+
+# pt: cancelada
+# tr: 已取消
+t-e550f2ad = 已取消
+
+# pt: {nome}: instrumental
+# tr: {nome}：純音樂
+t-54c08b3c = { $nome }：純音樂
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · 專輯 {album}
+t-fa0ce0b2 = { $plugin } · 專輯 { $album }
+
+# pt: É instrumental
+# tr: 是純音樂
+t-652bb0e3 = 是純音樂
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: 上次：{quando} · {a0} · {a1} 個版本、{a2} 個有資料、{a3} 個歌詞 · {a4} 個純音樂已確認
+t-95a6ee6c = 上次：{ $quando } · { $a0 } · { $a1 } 個版本、{ $a2 } 個有資料、{ $a3 } 個歌詞 · { $a4 } 個純音樂已確認
+
 # pt: Arquivo danificado
 # tr: 檔案已損毀
 t-85dc69e2 = 檔案已損毀
@@ -16216,6 +16460,46 @@ t-a69ec6bd = 檔案太大
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 主題套件的 tokens.toml 無法載入（{e}）；改用預設。
 t-f936d01c = 主題套件的 tokens.toml 無法載入（{ $e }）；改用預設。
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: 已取消標記：下次檢查會尋找歌詞
+t-aeb803a7 = 已取消標記：下次檢查會尋找歌詞
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: 已標記為純音樂：沒有歌詞也沒關係
+t-7a75db77 = 已標記為純音樂：沒有歌詞也沒關係
+
+# pt: Não vou sugerir isto de novo
+# tr: 不再建議這項
+t-dbacb059 = 不再建議這項
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: 檢查已取消：{n} 個結果
+t-b9243392 = 檢查已取消：{ $n } 個結果
+
+# pt: Verificação concluída: nada a melhorar
+# tr: 檢查完成：沒有需要改進的地方
+t-e6796faf = 檢查完成：沒有需要改進的地方
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 檢查完成：{n} 個結果待檢視
+t-72e74ebd = 檢查完成：{ $n } 個結果待檢視
+
+# pt: {n} aceito(s)
+# tr: 已接受 {n} 項
+t-75ee6082 = 已接受 { $n } 項
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: 已接受 {n} 項，{f} 項失敗：{e}
+t-cab0d37c = 已接受 { $n } 項，{ $f } 項失敗：{ $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: 已忘記 {n} 個拒絕
+t-f229f796 = 已忘記 { $n } 個拒絕
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} 個結果不再回來
+t-65f35d7a = { $n } 個結果不再回來
 
 # pt: Nenhum arquivo de música aí
 # tr: 那裡沒有音樂檔案

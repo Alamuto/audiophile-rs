@@ -52,6 +52,41 @@ pub enum Comando {
     Remoto(AcaoRemota, Sender<Result<Vec<String>, (String, String)>>),
     /// A sincronização com os aparelhos mudou o pedido (Pronto ⇄ Sincronizando → No celular). R5.3.
     Mover(String, core_pipeline::estados::Estado, String),
+    /// A troca de versão das verificações da biblioteca: o link de um plugin, só plugins; a resposta leva o ID
+    /// do pedido.
+    Trocar(TrocaPedida, Option<Sender<Result<String, String>>>),
+}
+
+/// Uma troca de versão pedida pelas verificações da biblioteca.
+#[derive(Debug, Clone)]
+pub struct TrocaPedida {
+    /// o link do plugin que tem a versão melhor
+    pub link: String,
+    /// "Artista - Título", para a tela e a pasta da versão antiga
+    pub nome: String,
+    /// a pasta da faixa antiga, relativa à coleção
+    pub substitui: String,
+    /// a faixa antiga, relativa à coleção
+    pub substitui_arquivo: String,
+}
+
+impl TrocaPedida {
+    fn pedido(&self) -> PedidoDeBusca<'_> {
+        let mut extra = serde_json::Map::new();
+        extra.insert("substitui".into(), serde_json::json!(self.substitui));
+        extra.insert("substitui_arquivos".into(), serde_json::json!([self.substitui_arquivo]));
+        extra.insert("substitui_nome".into(), serde_json::json!(self.nome));
+        extra.insert("so_plugins".into(), serde_json::json!(true));
+        extra.insert("verificacao".into(), serde_json::json!("versao"));
+        PedidoDeBusca {
+            consulta: &self.link,
+            tipo: Tipo::Faixa,
+            auto: true,
+            origem: "verificacao",
+            extra,
+            ..Default::default()
+        }
+    }
 }
 
 /// O que um aparelho pode pedir à esteira (as ações da API v1 do hub).
@@ -322,6 +357,19 @@ fn rodar(mut e: Esteira, rx: Receiver<Comando>, motor: Motor) {
                 let r = e.pedir(&b.como_pedido());
                 if let Err(err) = &r {
                     warn!("esteira: busca recusada: {err}");
+                }
+                if let Some(tx) = resposta {
+                    let _ = tx.send(r.map(|p| p.id).map_err(|e| e.to_string()));
+                }
+                None
+            }
+            Some(Comando::Trocar(t, resposta)) => {
+                let mut b = t.pedido();
+                let idem = format!("troca:{}:{}", t.substitui_arquivo, t.link);
+                b.chave_idem = Some(&idem);
+                let r = e.pedir(&b);
+                if let Err(err) = &r {
+                    warn!("esteira: troca recusada: {err}");
                 }
                 if let Some(tx) = resposta {
                     let _ = tx.send(r.map(|p| p.id).map_err(|e| e.to_string()));

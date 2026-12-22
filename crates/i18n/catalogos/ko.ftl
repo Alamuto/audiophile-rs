@@ -4100,6 +4100,86 @@ t-5ef1cd09 = 이 곡은 PC 컬렉션에 더 이상 없습니다
 # tr: PC에서 파일에 접근할 수 없습니다 (드라이브가 연결되어 있나요?)
 t-be04580d = PC에서 파일에 접근할 수 없습니다 (드라이브가 연결되어 있나요?)
 
+# pt: Desligado
+# tr: 꺼짐
+t-e7641a39 = 꺼짐
+
+# pt: PC parado
+# tr: PC 유휴 시
+t-dd578097 = PC 유휴 시
+
+# pt: Toda semana
+# tr: 매주
+t-7ac55976 = 매주
+
+# pt: Todo dia
+# tr: 매일
+t-04757f63 = 매일
+
+# pt: Capa
+# tr: 커버
+t-374f724e = 커버
+
+# pt: Número
+# tr: 번호
+t-c03a9d65 = 번호
+
+# pt: Dados e metadados
+# tr: 데이터 및 메타데이터
+t-6e0ba2fb = 데이터 및 메타데이터
+
+# pt: Letras
+# tr: 가사
+t-9fba25b8 = 가사
+
+# pt: Versões melhores
+# tr: 더 나은 버전
+t-e16347fa = 더 나은 버전
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: 제안된 커버가 JPEG도 PNG도 아닙니다
+t-301e9a89 = 제안된 커버가 JPEG도 PNG도 아닙니다
+
+# pt: a capa sugerida sumiu
+# tr: 제안된 커버가 사라졌습니다
+t-e1887942 = 제안된 커버가 사라졌습니다
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: 이전 버전이 더 이상 _substituidos에 없습니다
+t-966c1ec1 = 이전 버전이 더 이상 _substituidos에 없습니다
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: 이전 버전으로 되돌렸습니다. 새 버전은 _substituidos에 있습니다
+t-bb4b9e23 = 이전 버전으로 되돌렸습니다. 새 버전은 _substituidos에 있습니다
+
+# pt: este resultado não existe mais
+# tr: 이 결과는 더 이상 없습니다
+t-bda4352c = 이 결과는 더 이상 없습니다
+
+# pt: letra guardada
+# tr: 저장된 가사
+t-41c5a99a = 저장된 가사
+
+# pt: ligue a esteira para trocar a versão
+# tr: 파이프라인을 켜서 버전을 교체하세요
+t-e6baf56e = 파이프라인을 켜서 버전을 교체하세요
+
+# pt: o pedido da troca não existe mais
+# tr: 교체 요청이 더 이상 없습니다
+t-97dc6e2e = 교체 요청이 더 이상 없습니다
+
+# pt: troca cancelada antes de chegar
+# tr: 도착 전에 교체가 취소되었습니다
+t-9ea78836 = 도착 전에 교체가 취소되었습니다
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: 파이프라인에서 요청한 교체 ({plugin})
+t-7bf26dde = 파이프라인에서 요청한 교체 ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n}개 필드 저장됨
+t-cc51d545 = { $n }개 필드 저장됨
+
 # pt: Nada para desfazer
 # tr: 취소할 항목이 없어요
 t-014be083 = 취소할 항목이 없어요
@@ -4864,6 +4944,10 @@ t-862a694f = 튜토리얼
 # tr: 검사기
 t-aafd9c75 = 검사기
 
+# pt: Verificações
+# tr: 검사
+t-cbf8ea2e = 검사
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia 및 Wikimedia Commons
 t-25b0411e = Wikipedia 및 Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = 앨범
 # pt: “{nome}” fora da fila
 # tr: “{nome}” 대기열에서 제외됨
 t-e3f73788 = “{ $nome }” 대기열에서 제외됨
+
+# pt: Sincronizada
+# tr: 동기화됨
+t-31adee86 = 동기화됨
 
 # pt: Adicionar à fila
 # tr: 대기열에 추가
@@ -7245,10 +7333,6 @@ t-52d090bf = { $nome }: 설치할까요?
 # tr: 플러그인 {n}개를 설치할까요?
 t-d1a9d4f0 = 플러그인 { $n }개를 설치할까요?
 
-# pt: Letras
-# tr: 가사
-t-9fba25b8 = 가사
-
 # pt: Links
 # tr: 링크
 t-9202088e = 링크
@@ -7552,10 +7636,6 @@ t-596718e9 = 링크 복사
 # pt: Desligada
 # tr: 꺼짐
 t-f16429f7 = 꺼짐
-
-# pt: Desligado
-# tr: 꺼짐
-t-e7641a39 = 꺼짐
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: 이 PC에서 왔고 새 선택에는 없어요. PC에 남고, 다시 선택하면 기기로 돌아와요. 기기에 원래 있던 것은 건드리지 않아요.
@@ -8880,10 +8960,6 @@ t-264e017e = Soulseek에서 검색해 직접 고르기
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 폴더 하나가 앨범 하나예요. 태그가 엉망인 컬렉션에 좋아요
 t-afe49416 = 폴더 하나가 앨범 하나예요. 태그가 엉망인 컬렉션에 좋아요
-
-# pt: Capa
-# tr: 커버
-t-374f724e = 커버
 
 # pt: Capa das playlists
 # tr: 재생목록 커버
@@ -12477,10 +12553,6 @@ t-bf378159 = 찾기
 # tr: 곡을 검색하거나 Spotify 또는 YouTube의 곡, 앨범, 재생목록 링크를 붙여 넣어 주세요. 가져온 것은 모두 파이프라인을 거쳐요.
 t-43eff7b5 = 곡을 검색하거나 Spotify 또는 YouTube의 곡, 앨범, 재생목록 링크를 붙여 넣어 주세요. 가져온 것은 모두 파이프라인을 거쳐요.
 
-# pt: Sincronizada
-# tr: 동기화됨
-t-31adee86 = 동기화됨
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: 노래를 재생하거나 곡 메뉴를 사용하세요.
 t-27b000bd = 노래를 재생하거나 곡 메뉴를 사용하세요.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = 뒤로 (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · 연결된 플러그인 없음: {q}
+t-c1ffeb3d = {""} · 연결된 플러그인 없음: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n}개 자동 적용됨
+t-37235977 = {""} · { $n }개 자동 적용됨
+
+# pt: (vazio)
+# tr: (비어 있음)
+t-ee093fd3 = (비어 있음)
+
+# pt: Aceitar
+# tr: 수락
+t-939b2c3a = 수락
+
+# pt: Aceitar a faixa toda
+# tr: 트랙 전체 수락
+t-6bfca34c = 트랙 전체 수락
+
+# pt: Aceitar todas
+# tr: 모두 수락
+t-b32e8ffd = 모두 수락
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: 아직 검사하지 않았습니다. 시간이 걸립니다. 플러그인 속도에 맞춰 한 번에 한 트랙씩 진행합니다.
+t-ff4f4168 = 아직 검사하지 않았습니다. 시간이 걸립니다. 플러그인 속도에 맞춰 한 번에 한 트랙씩 진행합니다.
+
+# pt: Automático ou só sugerir
+# tr: 자동 또는 제안만
+t-2017793e = 자동 또는 제안만
+
+# pt: Dados ({n})
+# tr: 데이터 ({n})
+t-f0d4f2ab = 데이터 ({ $n })
+
+# pt: Desfeita
+# tr: 실행 취소됨
+t-f0e591c6 = 실행 취소됨
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: 차례 대기 중: 플러그인이 파이프라인으로 다운로드하는 중입니다
+t-c9c2d406 = 차례 대기 중: 플러그인이 파이프라인으로 다운로드하는 중입니다
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: 가사가 없거나 타이밍이 없는 트랙은 동기화된 가사를 찾습니다. 연주곡은 괜찮습니다.
+t-df2ac9d6 = 가사가 없거나 타이밍이 없는 트랙은 동기화된 가사를 찾습니다. 연주곡은 괜찮습니다.
+
+# pt: Ignorar todas
+# tr: 모두 무시
+t-b9df0180 = 모두 무시
+
+# pt: Letras ({n})
+# tr: 가사 ({n})
+t-593f5c0b = 가사 ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: 아래 검사 중 하나 이상을 켜세요
+t-58980e79 = 아래 검사 중 하나 이상을 켜세요
+
+# pt: Nada para revisar
+# tr: 검토할 항목 없음
+t-fb362039 = 검토할 항목 없음
+
+# pt: Nunca mais sugerir
+# tr: 다시 제안하지 않기
+t-d6a03799 = 다시 제안하지 않기
+
+# pt: Não é instrumental
+# tr: 연주곡이 아님
+t-9467e3e4 = 연주곡이 아님
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: 플러그인이 응답하면 결과가 여기에 표시됩니다.
+t-a94d52d9 = 플러그인이 응답하면 결과가 여기에 표시됩니다.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: PC 유휴 시: {n}분 동안 사용하지 않고 전원에 연결되어 있을 때만.
+t-3d55bbba = PC 유휴 시: { $n }분 동안 사용하지 않고 전원에 연결되어 있을 때만.
+
+# pt: Pausada
+# tr: 일시정지됨
+t-b665dc9a = 일시정지됨
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: 검사에서 더 나은 것을 찾으면 여기에 나타나 직접 결정할 수 있습니다.
+t-3a3bbc15 = 검사에서 더 나은 것을 찾으면 여기에 나타나 직접 결정할 수 있습니다.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: 플러그인의 속도를 존중하며, 파이프라인이 플러그인으로 다운로드하는 동안에는 차례를 기다립니다.
+t-494e6525 = 플러그인의 속도를 존중하며, 파이프라인이 플러그인으로 다운로드하는 동안에는 차례를 기다립니다.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: 무손실이 손실보다 우선; 다음은 더 많은 비트와 샘플 레이트; 다음은 같은 마스터. 이전 파일은 _substituidos로 옮겨지며 교체는 되돌릴 수 있습니다.
+t-759b53ca = 무손실이 손실보다 우선; 다음은 더 많은 비트와 샘플 레이트; 다음은 같은 마스터. 이전 파일은 _substituidos로 옮겨지며 교체는 되돌릴 수 있습니다.
+
+# pt: Simples
+# tr: 간단히
+t-0e010f84 = 간단히
+
+# pt: Só sugerir
+# tr: 제안만
+t-4616fa79 = 제안만
+
+# pt: Todas ({n})
+# tr: 모두 ({n})
+t-60669aa3 = 모두 ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: 제목, 아티스트, 앨범, 연도, 번호, 장르, 커버를 필드별로 비교합니다.
+t-888cf00c = 제목, 아티스트, 앨범, 연도, 번호, 장르, 커버를 필드별로 비교합니다.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: 제목, 아티스트, 앨범, 연도, 번호, 장르, 커버를 필드별로 비교합니다. 자동 모드는 설정에서 "파일에 별점 기록"이 켜져 있을 때만 저장합니다.
+t-3aa673cc = 제목, 아티스트, 앨범, 연도, 번호, 장르, 커버를 필드별로 비교합니다. 자동 모드는 설정에서 "파일에 별점 기록"이 켜져 있을 때만 저장합니다.
+
+# pt: Uma hora antes
+# tr: 1시간 전
+t-1a8a2017 = 1시간 전
+
+# pt: Uma hora depois
+# tr: 1시간 후
+t-29038754 = 1시간 후
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: {a0}/{a1} 검사 중 · {a2}개 발견
+t-f62023ff = { $a0 }/{ $a1 } 검사 중 · { $a2 }개 발견
+
+# pt: Verificar agora
+# tr: 지금 검사
+t-78a53566 = 지금 검사
+
+# pt: Verificar sozinho
+# tr: 자동 검사
+t-758ea804 = 자동 검사
+
+# pt: Versões ({n})
+# tr: 버전 ({n})
+t-2426bbe0 = 버전 ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: 더 나은 버전, 데이터, 가사를 내 플러그인에만 물어봅니다. 수락하기 전에는 아무것도 바뀌지 않습니다.
+t-adf32d74 = 더 나은 버전, 데이터, 가사를 내 플러그인에만 물어봅니다. 수락하기 전에는 아무것도 바뀌지 않습니다.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: 거절한 {n}개 다시 제안받기
+t-9901d7ba = 거절한 { $n }개 다시 제안받기
+
+# pt: a partir das {h}:00
+# tr: {h}:00부터
+t-7ec34122 = { $h }:00부터
+
+# pt: cancelada
+# tr: 취소됨
+t-e550f2ad = 취소됨
+
+# pt: {nome}: instrumental
+# tr: {nome}: 연주곡
+t-54c08b3c = { $nome }: 연주곡
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · 앨범 {album}
+t-fa0ce0b2 = { $plugin } · 앨범 { $album }
+
+# pt: É instrumental
+# tr: 연주곡입니다
+t-652bb0e3 = 연주곡입니다
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: 마지막: {quando} · {a0} · 버전 {a1}개, 데이터 {a2}개, 가사 {a3}개 · 연주곡 확인 {a4}개
+t-95a6ee6c = 마지막: { $quando } · { $a0 } · 버전 { $a1 }개, 데이터 { $a2 }개, 가사 { $a3 }개 · 연주곡 확인 { $a4 }개
+
 # pt: Arquivo danificado
 # tr: 손상된 파일
 t-85dc69e2 = 손상된 파일
@@ -16216,6 +16460,46 @@ t-a69ec6bd = 파일이 너무 커요
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 테마 팩의 tokens.toml을 불러오지 못했어요 ({e}); 기본값을 사용해요.
 t-f936d01c = 테마 팩의 tokens.toml을 불러오지 못했어요 ({ $e }); 기본값을 사용해요.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: 해제됨: 다음 검사에서 가사를 찾습니다
+t-aeb803a7 = 해제됨: 다음 검사에서 가사를 찾습니다
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: 연주곡으로 표시됨: 가사가 없어도 괜찮습니다
+t-7a75db77 = 연주곡으로 표시됨: 가사가 없어도 괜찮습니다
+
+# pt: Não vou sugerir isto de novo
+# tr: 이 제안은 다시 하지 않겠습니다
+t-dbacb059 = 이 제안은 다시 하지 않겠습니다
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: 검사 취소됨: 결과 {n}개
+t-b9243392 = 검사 취소됨: 결과 { $n }개
+
+# pt: Verificação concluída: nada a melhorar
+# tr: 검사 완료: 개선할 것이 없습니다
+t-e6796faf = 검사 완료: 개선할 것이 없습니다
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 검사 완료: 검토할 결과 {n}개
+t-72e74ebd = 검사 완료: 검토할 결과 { $n }개
+
+# pt: {n} aceito(s)
+# tr: {n}개 수락됨
+t-75ee6082 = { $n }개 수락됨
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n}개 수락됨, {f}개 실패: {e}
+t-cab0d37c = { $n }개 수락됨, { $f }개 실패: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: 잊어버린 거절 {n}개
+t-f229f796 = 잊어버린 거절 { $n }개
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n}개 결과는 더 이상 나타나지 않습니다
+t-65f35d7a = { $n }개 결과는 더 이상 나타나지 않습니다
 
 # pt: Nenhum arquivo de música aí
 # tr: 음악 파일이 없습니다

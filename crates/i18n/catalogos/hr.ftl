@@ -4100,6 +4100,86 @@ t-5ef1cd09 = ove pjesme više nema u kolekciji PC-ja
 # tr: datoteka nije dostupna na PC-ju (je li disk spojen?)
 t-be04580d = datoteka nije dostupna na PC-ju (je li disk spojen?)
 
+# pt: Desligado
+# tr: Isključeno
+t-e7641a39 = Isključeno
+
+# pt: PC parado
+# tr: Računalo miruje
+t-dd578097 = Računalo miruje
+
+# pt: Toda semana
+# tr: Svaki tjedan
+t-7ac55976 = Svaki tjedan
+
+# pt: Todo dia
+# tr: Svaki dan
+t-04757f63 = Svaki dan
+
+# pt: Capa
+# tr: Omot
+t-374f724e = Omot
+
+# pt: Número
+# tr: Broj
+t-c03a9d65 = Broj
+
+# pt: Dados e metadados
+# tr: Podaci i metapodaci
+t-6e0ba2fb = Podaci i metapodaci
+
+# pt: Letras
+# tr: Tekstovi
+t-9fba25b8 = Tekstovi
+
+# pt: Versões melhores
+# tr: Bolje verzije
+t-e16347fa = Bolje verzije
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: predložena naslovnica nije JPEG ni PNG
+t-301e9a89 = predložena naslovnica nije JPEG ni PNG
+
+# pt: a capa sugerida sumiu
+# tr: predložena naslovnica nestala je
+t-e1887942 = predložena naslovnica nestala je
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: stara verzija više nije u _substituidos
+t-966c1ec1 = stara verzija više nije u _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: prethodna verzija vratila se; nova je u _substituidos
+t-bb4b9e23 = prethodna verzija vratila se; nova je u _substituidos
+
+# pt: este resultado não existe mais
+# tr: ovaj rezultat više ne postoji
+t-bda4352c = ovaj rezultat više ne postoji
+
+# pt: letra guardada
+# tr: spremljeni tekst
+t-41c5a99a = spremljeni tekst
+
+# pt: ligue a esteira para trocar a versão
+# tr: uključite tok da biste zamijenili verziju
+t-e6baf56e = uključite tok da biste zamijenili verziju
+
+# pt: o pedido da troca não existe mais
+# tr: zahtjev za zamjenom više ne postoji
+t-97dc6e2e = zahtjev za zamjenom više ne postoji
+
+# pt: troca cancelada antes de chegar
+# tr: zamjena otkazana prije dolaska
+t-9ea78836 = zamjena otkazana prije dolaska
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: zamjenu je tražio tok ({plugin})
+t-7bf26dde = zamjenu je tražio tok ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: upisanih polja: {n}
+t-cc51d545 = upisanih polja: { $n }
+
 # pt: Nada para desfazer
 # tr: Nema što poništiti
 t-014be083 = Nema što poništiti
@@ -4864,6 +4944,10 @@ t-862a694f = Vodič
 # tr: Provjera
 t-aafd9c75 = Provjera
 
+# pt: Verificações
+# tr: Provjere
+t-cbf8ea2e = Provjere
+
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedija i Wikimedia Commons
 t-25b0411e = Wikipedija i Wikimedia Commons
@@ -4943,6 +5027,10 @@ t-e5ac3781 = Albumi
 # pt: “{nome}” fora da fila
 # tr: “{nome}” uklonjeno iz reda čekanja
 t-e3f73788 = “{ $nome }” uklonjeno iz reda čekanja
+
+# pt: Sincronizada
+# tr: Sinkroniziran
+t-31adee86 = Sinkroniziran
 
 # pt: Adicionar à fila
 # tr: Dodaj u red čekanja
@@ -7245,10 +7333,6 @@ t-52d090bf = Instalirati { $nome }?
 # tr: Instalirati {n} dodataka?
 t-d1a9d4f0 = Instalirati { $n } dodataka?
 
-# pt: Letras
-# tr: Tekstovi
-t-9fba25b8 = Tekstovi
-
 # pt: Links
 # tr: Poveznice
 t-9202088e = Poveznice
@@ -7552,10 +7636,6 @@ t-596718e9 = Kopiraj poveznicu
 # pt: Desligada
 # tr: Isključeno
 t-f16429f7 = Isključeno
-
-# pt: Desligado
-# tr: Isključeno
-t-e7641a39 = Isključeno
 
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Došli su s ovog PC-a i nisu u novom izboru. Ostaju na PC-u i vraćaju se na uređaj ako ih ponovno odaberete. Ono što je već bilo na uređaju ne dira se.
@@ -8880,10 +8960,6 @@ t-264e017e = Traži na Soulseeku i odaberi ručno
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Svaka mapa je album: dobro za zbirke s neurednim oznakama
 t-afe49416 = Svaka mapa je album: dobro za zbirke s neurednim oznakama
-
-# pt: Capa
-# tr: Omot
-t-374f724e = Omot
 
 # pt: Capa das playlists
 # tr: Omot playliste
@@ -12477,10 +12553,6 @@ t-bf378159 = Traži
 # tr: Traži pjesmu ili zalijepi poveznicu pjesme, albuma ili popisa sa Spotifyja ili YouTubea. Sve što dovedeš prolazi kroz Pipeline.
 t-43eff7b5 = Traži pjesmu ili zalijepi poveznicu pjesme, albuma ili popisa sa Spotifyja ili YouTubea. Sve što dovedeš prolazi kroz Pipeline.
 
-# pt: Sincronizada
-# tr: Sinkroniziran
-t-31adee86 = Sinkroniziran
-
 # pt: Toque uma música, ou use o menu dela.
 # tr: Pustite pjesmu ili upotrijebite njezin izbornik.
 t-27b000bd = Pustite pjesmu ili upotrijebite njezin izbornik.
@@ -15141,6 +15213,178 @@ t-8a7aa373 = Natrag (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · sem plugin para: {q}
+# tr:  · nema dodatka za: {q}
+t-c1ffeb3d = {""} · nema dodatka za: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} primijenjeno samostalno
+t-37235977 = {""} · { $n } primijenjeno samostalno
+
+# pt: (vazio)
+# tr: (prazno)
+t-ee093fd3 = (prazno)
+
+# pt: Aceitar
+# tr: Prihvati
+t-939b2c3a = Prihvati
+
+# pt: Aceitar a faixa toda
+# tr: Prihvati cijelu skladbu
+t-6bfca34c = Prihvati cijelu skladbu
+
+# pt: Aceitar todas
+# tr: Prihvati sve
+t-b32e8ffd = Prihvati sve
+
+# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
+# tr: Još nije provjereno. Potrebno je neko vrijeme: jedna skladba po jedna, u ritmu dodataka.
+t-ff4f4168 = Još nije provjereno. Potrebno je neko vrijeme: jedna skladba po jedna, u ritmu dodataka.
+
+# pt: Automático ou só sugerir
+# tr: Automatski ili samo predlaži
+t-2017793e = Automatski ili samo predlaži
+
+# pt: Dados ({n})
+# tr: Podaci ({n})
+t-f0d4f2ab = Podaci ({ $n })
+
+# pt: Desfeita
+# tr: Poništeno
+t-f0e591c6 = Poništeno
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Čeka red: dodaci preuzimaju putem toka
+t-c9c2d406 = Čeka red: dodaci preuzimaju putem toka
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Skladbe bez teksta ili vremenskih oznaka traže sinkronizirani. Instrumentalna je u redu.
+t-df2ac9d6 = Skladbe bez teksta ili vremenskih oznaka traže sinkronizirani. Instrumentalna je u redu.
+
+# pt: Ignorar todas
+# tr: Zanemari sve
+t-b9df0180 = Zanemari sve
+
+# pt: Letras ({n})
+# tr: Tekstovi ({n})
+t-593f5c0b = Tekstovi ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Uključite barem jednu od provjera ispod
+t-58980e79 = Uključite barem jednu od provjera ispod
+
+# pt: Nada para revisar
+# tr: Nema što pregledati
+t-fb362039 = Nema što pregledati
+
+# pt: Nunca mais sugerir
+# tr: Više nikad ne predlaži
+t-d6a03799 = Više nikad ne predlaži
+
+# pt: Não é instrumental
+# tr: Nije instrumentalna
+t-9467e3e4 = Nije instrumentalna
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Rezultati će se pojaviti ovdje čim dodaci odgovore.
+t-a94d52d9 = Rezultati će se pojaviti ovdje čim dodaci odgovore.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Računalo miruje: nakon {n} min bez korištenja, samo na struji.
+t-3d55bbba = Računalo miruje: nakon { $n } min bez korištenja, samo na struji.
+
+# pt: Pausada
+# tr: Pauzirano
+t-b665dc9a = Pauzirano
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Kad provjera nađe nešto bolje, pojavit će se ovdje da odlučite.
+t-3a3bbc15 = Kad provjera nađe nešto bolje, pojavit će se ovdje da odlučite.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Poštuje ritam dodataka i čeka red kad tok preuzima preko njih.
+t-494e6525 = Poštuje ritam dodataka i čeka red kad tok preuzima preko njih.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Bez gubitka pobjeđuje s gubitkom; zatim više bitova i brzina uzorkovanja; zatim isti master. Stara verzija ide u _substituidos, a zamjena se može poništiti.
+t-759b53ca = Bez gubitka pobjeđuje s gubitkom; zatim više bitova i brzina uzorkovanja; zatim isti master. Stara verzija ide u _substituidos, a zamjena se može poništiti.
+
+# pt: Simples
+# tr: Jednostavno
+t-0e010f84 = Jednostavno
+
+# pt: Só sugerir
+# tr: Samo predlaži
+t-4616fa79 = Samo predlaži
+
+# pt: Todas ({n})
+# tr: Sve ({n})
+t-60669aa3 = Sve ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje.
+t-888cf00c = Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje. Automatski način zapisuje samo uz uključeno „Upiši ocjene u datoteke” u postavkama.
+t-3aa673cc = Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje. Automatski način zapisuje samo uz uključeno „Upiši ocjene u datoteke” u postavkama.
+
+# pt: Uma hora antes
+# tr: Sat vremena prije
+t-1a8a2017 = Sat vremena prije
+
+# pt: Uma hora depois
+# tr: Sat vremena poslije
+t-29038754 = Sat vremena poslije
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Provjera {a0} od {a1} · pronađeno: {a2}
+t-f62023ff = Provjera { $a0 } od { $a1 } · pronađeno: { $a2 }
+
+# pt: Verificar agora
+# tr: Provjeri sada
+t-78a53566 = Provjeri sada
+
+# pt: Verificar sozinho
+# tr: Provjeri sam
+t-758ea804 = Provjeri sam
+
+# pt: Versões ({n})
+# tr: Verzije ({n})
+t-2426bbe0 = Verzije ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Bolje verzije, podaci i tekstovi, pitajući samo vaše dodatke. Ništa se ne mijenja dok ne prihvatite.
+t-adf32d74 = Bolje verzije, podaci i tekstovi, pitajući samo vaše dodatke. Ništa se ne mijenja dok ne prihvatite.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Ponovno predlaži {n} odbijenih
+t-9901d7ba = Ponovno predlaži { $n } odbijenih
+
+# pt: a partir das {h}:00
+# tr: od {h}:00
+t-7ec34122 = od { $h }:00
+
+# pt: cancelada
+# tr: otkazano
+t-e550f2ad = otkazano
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumentalna
+t-54c08b3c = { $nome }: instrumentalna
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Instrumentalna je
+t-652bb0e3 = Instrumentalna je
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Zadnja: {quando} · {a0} · verzija: {a1}, s podacima: {a2}, tekstova: {a3} · instrumentalnih u redu: {a4}
+t-95a6ee6c = Zadnja: { $quando } · { $a0 } · verzija: { $a1 }, s podacima: { $a2 }, tekstova: { $a3 } · instrumentalnih u redu: { $a4 }
+
 # pt: Arquivo danificado
 # tr: Oštećena datoteka
 t-85dc69e2 = Oštećena datoteka
@@ -16216,6 +16460,46 @@ t-a69ec6bd = datoteka je prevelika
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml paketa teme nije učitan ({e}); koristi se zadani.
 t-f936d01c = tokens.toml paketa teme nije učitan ({ $e }); koristi se zadani.
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Odznačeno: sljedeća provjera tražit će tekst
+t-aeb803a7 = Odznačeno: sljedeća provjera tražit će tekst
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Označeno kao instrumentalna: bez teksta je u redu
+t-7a75db77 = Označeno kao instrumentalna: bez teksta je u redu
+
+# pt: Não vou sugerir isto de novo
+# tr: Neću ovo više predlagati
+t-dbacb059 = Neću ovo više predlagati
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Provjera otkazana: {n} rezultata
+t-b9243392 = Provjera otkazana: { $n } rezultata
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Provjera završena: nema što poboljšati
+t-e6796faf = Provjera završena: nema što poboljšati
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Provjera završena: {n} rezultata za pregled
+t-72e74ebd = Provjera završena: { $n } rezultata za pregled
+
+# pt: {n} aceito(s)
+# tr: prihvaćeno: {n}
+t-75ee6082 = prihvaćeno: { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: prihvaćeno {n}, nije {f}: {e}
+t-cab0d37c = prihvaćeno { $n }, nije { $f }: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: zaboravljenih odbijanja: {n}
+t-f229f796 = zaboravljenih odbijanja: { $n }
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} rezultata se više neće vratiti
+t-65f35d7a = { $n } rezultata se više neće vratiti
 
 # pt: Nenhum arquivo de música aí
 # tr: Ondje nema glazbenih datoteka
