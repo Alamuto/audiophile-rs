@@ -308,15 +308,23 @@ fn interno(e: impl std::fmt::Display) -> ErroRemoto {
     ErroRemoto::novo(codigos::INTERNO, e.to_string())
 }
 
+/// Roda algo que pode parar (o banco ocupado espera até 5 s) sem levar junto as outras conexões da mesma linha do
+/// tokio: o streaming de um aparelho não corta porque outro espera o banco.
+fn pode_parar<T>(f: impl FnOnce() -> T) -> T {
+    use tokio::runtime::{Handle, RuntimeFlavor};
+    match Handle::try_current().map(|h| h.runtime_flavor()) {
+        Ok(RuntimeFlavor::MultiThread) => tokio::task::block_in_place(f),
+        _ => f(),
+    }
+}
+
 impl Nucleo {
+    fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> T) -> T {
+        pode_parar(|| f(&mut self.banco.lock().unwrap()))
+    }
+
     fn aparelho(&self, id: &str) -> Result<Option<Aparelho>, ErroRemoto> {
-        Ok(self
-            .banco
-            .lock()
-            .unwrap()
-            .aparelho(id)
-            .map_err(interno)?
-            .map(Aparelho::from))
+        Ok(self.com_banco(|b| b.aparelho(id)).map_err(interno)?.map(Aparelho::from))
     }
 
     fn ritmo(&self, id: &str) -> Result<(), ErroRemoto> {
@@ -376,10 +384,7 @@ impl Nucleo {
             Some(a) if a.estado == EstadoAparelho::Permitido => (EstadoAparelho::Permitido, a.permissoes.join(",")),
             _ => (EstadoAparelho::Pendente, escrever_permissoes(PERMISSOES_PADRAO)),
         };
-        self.banco
-            .lock()
-            .unwrap()
-            .aparelho_parear(id, &nome, tipo, estado.nome(), &permissoes)
+        self.com_banco(|b| b.aparelho_parear(id, &nome, tipo, estado.nome(), &permissoes))
             .map_err(interno)?;
         let a = self.aparelho(id)?.ok_or_else(|| interno("o aparelho sumiu do banco"))?;
         if estado == EstadoAparelho::Pendente {
@@ -483,7 +488,7 @@ impl Nucleo {
             if c.feita.is_some_and(|f| agora() - f > FILA_VALIDADE_S) {
                 return Err(ErroRemoto::novo(codigos::VENCIDO, "pedido da fila com mais de 14 dias"));
             }
-            let guardada = self.banco.lock().unwrap().remoto_visto(id, fila).map_err(interno)?;
+            let guardada = self.com_banco(|b| b.remoto_visto(id, fila)).map_err(interno)?;
             if let Some(r) = guardada {
                 debug!("fila: {fila} de {id} já processado");
                 return serde_json::from_str::<Resposta>(&r)
@@ -501,7 +506,7 @@ impl Nucleo {
             && r.as_ref().err().is_none_or(|e| !e.repetir)
         {
             let guardar = serde_json::to_string(&Resposta::from(r.clone())).unwrap_or_default();
-            if let Err(e) = self.banco.lock().unwrap().remoto_marcar(id, fila, &guardar) {
+            if let Err(e) = self.com_banco(|b| b.remoto_marcar(id, fila, &guardar)) {
                 warn!("fila: não marquei {fila}: {e}");
             }
         }
@@ -512,11 +517,11 @@ impl Nucleo {
     /// O fluxo de eventos: o início, os guardados depois de `desde` e os novos, até o aparelho fechar.
     async fn eventos(self: &Arc<Self>, id: &str, desde: i64, s: &mut SendStream) -> Result<(), quadro::ErroQuadro> {
         let mut rx = self.eventos.subscribe();
-        let ultimo = self.banco.lock().unwrap().remoto_ultimo_evento().unwrap_or(0);
+        let ultimo = self.com_banco(|b| b.remoto_ultimo_evento()).unwrap_or(0);
         let (mut cursor, recarregar) = if desde <= 0 {
             (ultimo, false)
         } else {
-            match self.banco.lock().unwrap().remoto_eventos_desde(desde, 0) {
+            match self.com_banco(|b| b.remoto_eventos_desde(desde, 0)) {
                 Ok(Some(_)) => (desde, false),
                 _ => (ultimo, true),
             }
@@ -524,10 +529,7 @@ impl Nucleo {
         quadro::escrever(s, &InicioEventos { ultimo, recarregar }).await?;
         loop {
             let lote = self
-                .banco
-                .lock()
-                .unwrap()
-                .remoto_eventos_desde(cursor, 200)
+                .com_banco(|b| b.remoto_eventos_desde(cursor, 200))
                 .ok()
                 .flatten()
                 .unwrap_or_default();
@@ -537,7 +539,7 @@ impl Nucleo {
                 cursor = *seq;
             }
             if !lote.is_empty() {
-                let _ = self.banco.lock().unwrap().aparelho_cursor(id, cursor);
+                let _ = self.com_banco(|b| b.aparelho_cursor(id, cursor));
                 if lote.len() == 200 {
                     continue;
                 }
@@ -833,7 +835,7 @@ impl ProtocolHandler for Protocolo {
         let conhecido = n.aparelho(&id).ok().flatten();
         if let Some(a) = &conhecido {
             let caminho = ponto::caminho(&conn);
-            let _ = n.banco.lock().unwrap().aparelho_visto(&id, caminho);
+            let _ = n.com_banco(|b| b.aparelho_visto(&id, caminho));
             // o diagnóstico do "ficou no relay": os caminhos agora e depois que o iroh tentou os diretos
             tracing::info!(
                 "aparelhos: {} caminhos ao conectar: {}",
@@ -880,7 +882,7 @@ impl ProtocolHandler for Protocolo {
             }
         }
         if conhecido.is_some() {
-            let _ = n.banco.lock().unwrap().aparelho_visto(&id, "");
+            let _ = n.com_banco(|b| b.aparelho_visto(&id, ""));
             n.hub.aviso(Aviso::Desconectou { id });
         }
         Ok(())
@@ -1193,6 +1195,23 @@ mod testes {
 
     fn a(s: &str) -> SocketAddr {
         s.parse().unwrap()
+    }
+
+    /// Com uma linha só no tokio, quem espera o banco não segura as outras tarefas.
+    #[test]
+    fn esperar_o_banco_nao_para_as_outras_conexoes() {
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(1)
+            .build()
+            .unwrap();
+        let (manda, recebe) = std::sync::mpsc::channel();
+        let espera = rt.spawn(async move {
+            let outra = tokio::spawn(async move { manda.send(()).unwrap() });
+            let andou = super::pode_parar(|| recebe.recv_timeout(std::time::Duration::from_secs(5)).is_ok());
+            outra.await.unwrap();
+            andou
+        });
+        assert!(rt.block_on(espera).unwrap(), "a outra tarefa só andou depois");
     }
 
     #[test]
