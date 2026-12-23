@@ -14,6 +14,24 @@ use crate::transferencia::{EstadoTransf, Falha, IdTransf, Prioridade, Transferen
 const PROIBIDOS: &[char] = &['\\', '/', '?', ':', '>', '<', '|', '*', '"'];
 /// Teto de bytes de um nome de arquivo (o da maioria dos sistemas).
 const MAX_NOME: usize = 255;
+/// Nomes que o Windows reserva para dispositivos, com qualquer extensão (`CON`, `nul.flac`).
+const RESERVADOS: &[&str] = &["CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"];
+
+/// `COM1`…`LPT9` (e `COM¹`, que o Windows também reserva), `CON`, `NUL`…
+fn reservado(nome: &str) -> bool {
+    let raiz = nome
+        .split('.')
+        .next()
+        .unwrap_or("")
+        .trim_end_matches(' ')
+        .to_uppercase();
+    let porta = raiz.strip_prefix("COM").or_else(|| raiz.strip_prefix("LPT"));
+    RESERVADOS.contains(&raiz.as_str())
+        || porta.is_some_and(|n| {
+            let mut c = n.chars();
+            matches!(c.next(), Some('1'..='9' | '¹' | '²' | '³')) && c.next().is_none()
+        })
+}
 pub const PREFIXO_INCOMPLETO: &str = "INCOMPLETE";
 
 #[derive(Debug, Default)]
@@ -130,7 +148,8 @@ impl Lista {
 }
 
 /// Limpa um pedaço de caminho como o Nicotine+: troca os proibidos por `_`, tira espaços do começo e
-/// pontos/espaços do fim; nunca vazio, nunca `.` nem `..`.
+/// pontos/espaços do fim; nunca vazio, nunca `.` nem `..`. Um nome reservado do Windows ganha `_` na frente (em
+/// todo sistema, para a pasta de downloads poder mudar de um para o outro).
 pub fn limpar_nome(parte: &str) -> String {
     let trocado: String = parte
         .chars()
@@ -145,6 +164,9 @@ pub fn limpar_nome(parte: &str) -> String {
     let aparado = trocado.trim_start_matches(' ').trim_end_matches(['.', ' ']);
     if aparado.is_empty() {
         return "_".repeat(trocado.chars().count().max(1));
+    }
+    if reservado(aparado) {
+        return format!("_{aparado}");
     }
     aparado.to_owned()
 }
@@ -321,7 +343,7 @@ pub fn apagar_incompletos_orfaos(pasta: &Path, validos: &[PathBuf]) -> usize {
         let Some(resto) = nome.strip_prefix(PREFIXO_INCOMPLETO) else {
             continue;
         };
-        let md5_ok = resto.len() > 32 && resto[..32].bytes().all(|b| b.is_ascii_hexdigit());
+        let md5_ok = resto.len() > 32 && resto.as_bytes()[..32].iter().all(u8::is_ascii_hexdigit);
         if md5_ok && std::fs::remove_file(&p).is_ok() {
             n += 1;
         }
@@ -364,6 +386,44 @@ pub fn gravar_lista(p: &Path, g: &Gravado) -> std::io::Result<()> {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn nomes_reservados_do_windows() {
+        for n in [
+            "CON",
+            "nul",
+            "Aux.flac",
+            "com1",
+            "LPT9.x.y",
+            "COM¹",
+            "NUL .flac",
+            "conin$",
+        ] {
+            assert_eq!(limpar_nome(n), format!("_{n}"));
+        }
+        for n in ["CONTO", "COM", "COM10", "COM0", "Nulo.flac", "a.CON", "LPTé"] {
+            assert_eq!(limpar_nome(n), n);
+        }
+        assert_eq!(limpar_nome("CON. "), "_CON");
+        assert_eq!(nome_final("m\\CON.flac"), "_CON.flac");
+        assert_eq!(
+            pasta_destino(Path::new("base"), "x\\NUL\\AUX", "x\\NUL"),
+            Path::new("base").join("_NUL").join("_AUX")
+        );
+    }
+
+    #[test]
+    fn orfao_com_acento_no_corte_nao_derruba() {
+        let d = std::env::temp_dir().join(format!("audiophile-orfaos-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        let estranho = d.join(format!("{PREFIXO_INCOMPLETO}{}é.flac", "a".repeat(31)));
+        let orfao = incompleto(&d, "alguém", "x\\faixa.flac");
+        std::fs::write(&estranho, b"").unwrap();
+        std::fs::write(&orfao, b"").unwrap();
+        assert_eq!(apagar_incompletos_orfaos(&d, &[]), 1);
+        assert!(estranho.exists() && !orfao.exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
 
     #[test]
     fn nomes_limpos() {
