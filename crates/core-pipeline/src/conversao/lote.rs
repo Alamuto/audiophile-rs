@@ -2,7 +2,7 @@
 //! vazias, ganho de álbum, capa de pasta, playlists e órfãos). O pós-processamento é um extra: um erro
 //! nele não desfaz nem esconde as conversões que deram certo.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -13,7 +13,7 @@ use super::formatos::Modo;
 use super::manifesto::Manifesto;
 use super::playlists::{self, RelatorioPlaylists};
 use super::{capas, plano};
-use crate::arquivos::dentro_de;
+use crate::arquivos::{chave, dentro_de};
 use crate::{nomes, sonoridade};
 
 /// O que fazer com as saídas sem origem.
@@ -35,6 +35,10 @@ pub struct Ajustes {
     pub playlists: bool,
     pub recursivo: bool,
     pub orfaos: Orfaos,
+    /// Só com o processador e o disco que sobrarem (não disputa com a música nem com os downloads).
+    pub leve: bool,
+    /// O ganho de álbum não toca numa saída que alguém mudou depois de gravada (a pasta é da pessoa).
+    pub so_intactas: bool,
 }
 
 impl Default for Ajustes {
@@ -45,6 +49,8 @@ impl Default for Ajustes {
             playlists: false,
             recursivo: true,
             orfaos: Orfaos::Ignorar,
+            leve: false,
+            so_intactas: false,
         }
     }
 }
@@ -137,6 +143,9 @@ pub fn rodar(
     std::thread::scope(|s| {
         for _ in 0..tarefas {
             s.spawn(|| {
+                if aj.leve {
+                    arquivo::ficar_leve();
+                }
                 loop {
                     let i = proximo.fetch_add(1, Ordering::Relaxed);
                     let Some((o, d)) = pares.get(i) else { break };
@@ -229,7 +238,20 @@ fn pos_processar(
                 .filter(|r| r.status == Status::Ok && r.sonoridade.is_some())
                 .map(|r| r.destino.clone())
                 .collect();
-            resumo.albuns_replaygain = sonoridade::aplicar_album(&novas, cancelar);
+            // só nas saídas do registro: a pasta pode ter músicas da pessoa
+            let nossas: HashMap<String, PathBuf> = manifesto
+                .entradas()
+                .into_iter()
+                .map(|(o, d)| (chave(&d), o))
+                .collect();
+            let nossa = |p: &Path| nossas.get(&chave(p)).is_some_and(|o| !aj.so_intactas || manifesto.saida_intacta(o));
+            let regravadas;
+            (resumo.albuns_replaygain, regravadas) = sonoridade::aplicar_album_em(&novas, &nossa, cancelar);
+            for p in regravadas {
+                if let Some(o) = nossas.get(&chave(&p)) {
+                    manifesto.assinar_saida(o);
+                }
+            }
         }
         let prontos: Vec<(PathBuf, PathBuf)> = resumo
             .resultados

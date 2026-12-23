@@ -25,6 +25,7 @@ pub mod rede;
 mod relatos;
 pub mod remoto;
 pub mod repetidas;
+pub mod saidas;
 pub mod salvos;
 pub mod servicos;
 pub mod sincronia;
@@ -166,6 +167,8 @@ struct Interno {
     /// Quem responde às verificações da biblioteca (os plugins; trocável nos testes e na bancada).
     verif_fontes: Mutex<Option<Arc<dyn verificacoes::fontes::Fontes>>>,
     verif_contas: Mutex<Option<verificacoes::rodada::Contas>>,
+    /// As conversões das saídas extras ("Converter o que falta").
+    saidas: saidas::Painel,
 }
 
 /// O resultado de uma procura de substitutas numa playlist.
@@ -228,6 +231,7 @@ impl Motor {
             catalogo: Mutex::new(None),
             verif_fontes: Mutex::new(None),
             verif_contas: Mutex::new(None),
+            saidas: saidas::Painel::default(),
             rede_aparelhos: Mutex::new(sync::ponto::Rede::Internet),
         })))
     }

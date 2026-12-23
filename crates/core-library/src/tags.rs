@@ -171,6 +171,15 @@ pub fn album_e_artista(caminho: &Path) -> Option<(String, String)> {
 /// Lê um arquivo. Nunca falha: um arquivo ilegível volta com `leitura_ok = false` e o motivo,
 /// para aparecer no diagnóstico (Dopamine: `indexingSuccess`/`indexingFailureReason`).
 pub fn ler(caminho: &Path) -> Lido {
+    ler_com(caminho, true)
+}
+
+/// O mesmo sem ler a capa (que pode ter vários megabytes): para comparar músicas.
+pub fn ler_sem_capa(caminho: &Path) -> Faixa {
+    ler_com(caminho, false).faixa
+}
+
+fn ler_com(caminho: &Path, com_capa: bool) -> Lido {
     let mut f = Faixa {
         caminho: caminho.to_string_lossy().into_owned(),
         nome_arquivo: caminho
@@ -184,7 +193,11 @@ pub fn ler(caminho: &Path) -> Lido {
         leitura_ok: true,
         ..Default::default()
     };
-    let arquivo = match lofty::read_from_path(caminho) {
+    let lido = lofty::probe::Probe::open(caminho).and_then(|p| {
+        p.options(lofty::config::ParseOptions::new().read_cover_art(com_capa))
+            .read()
+    });
+    let arquivo = match lido {
         Ok(a) => a,
         Err(e) => {
             f.leitura_ok = false;

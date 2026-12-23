@@ -21,6 +21,7 @@ pub mod ogg;
 pub mod opus;
 pub mod organizar;
 pub mod pedidos;
+pub mod saidas;
 pub mod sonoridade;
 pub mod substituir;
 pub mod texto;

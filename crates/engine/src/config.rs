@@ -187,6 +187,8 @@ pub struct SaidaExtraCfg {
     pub qualidade: String,
     /// Lado máximo da capa embutida; 0 = a capa original (bom para arquivar).
     pub capa_max: u32,
+    /// O que entrar na coleção por fora da esteira também vai para cá, sozinho, com o PC folgado.
+    pub manter_em_dia: bool,
 }
 
 impl Default for SaidaExtraCfg {
@@ -197,6 +199,7 @@ impl Default for SaidaExtraCfg {
             formato: "mp3".into(),
             qualidade: String::new(),
             capa_max: 0,
+            manter_em_dia: false,
         }
     }
 }

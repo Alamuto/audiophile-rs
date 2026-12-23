@@ -393,6 +393,11 @@ impl<'a> Indice<'a> {
         }
     }
 
+    /// `i` diz ser a mesma gravação que `t` (as duas ao vivo, as duas de estúdio…)?
+    pub fn mesma_versao(&self, i: usize, t: &str) -> bool {
+        self.faixas[i].versoes == titulo(t).1
+    }
+
     /// Quando o artista é só um palpite: as faixas de mesmo título e mesma versão, com a duração perto,
     /// de qualquer artista (para a pessoa conferir).
     pub fn so_pelo_titulo(&self, alvo: &FaixaSpotify, folga: Folga) -> Vec<usize> {

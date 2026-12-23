@@ -258,12 +258,7 @@ pub fn ajustes(c: &config::Config) -> Option<Ajustes> {
         .saidas_extras
         .iter()
         .filter(|s| s.ligada && !s.pasta.as_os_str().is_empty())
-        .map(|s| core_pipeline::esteira::SaidaExtra {
-            pasta: s.pasta.clone(),
-            formato: s.formato.clone(),
-            qualidade: s.qualidade.clone(),
-            capa_max: s.capa_max,
-        })
+        .map(crate::saidas::da_config)
         .collect();
     a.capa_max = if e.capa_max == 0 || e.capa_max >= core_pipeline::conversao::capas::MINIMO_PX {
         e.capa_max
