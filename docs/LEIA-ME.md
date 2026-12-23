@@ -13,6 +13,7 @@
 | Notas da versão publicada | [NOTAS-2.5.1.md](NOTAS-2.5.1.md) |
 | Interface: cores, letras, movimento | [design-system.md](design-system.md) |
 | Testes da interface | [BANCADA.md](BANCADA.md) |
+| GPUI: remendos e atualização | [GPUI.md](GPUI.md) |
 | Plugins e o navegador deles | [PLUGINS.md](PLUGINS.md), [NAVEGADOR-DOS-PLUGINS.md](NAVEGADOR-DOS-PLUGINS.md) |
 | Ouvir fora de casa | [FORA-DE-CASA.md](FORA-DE-CASA.md) |
 | Celular por streaming (2.0): plano e provas | [R11.md](R11.md), [QUESTIONARIO_R11.md](QUESTIONARIO_R11.md) |

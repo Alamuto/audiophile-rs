@@ -1,16 +1,15 @@
-# gpui-pre-windows 0.3.15 + zoom da interface
+# gpui-pre-windows 0.3.15 + zoom da interface, janelas e toque
 
-Cópia do crate `gpui-pre-windows` 0.3.15 (crates.io, Apache-2.0, `LICENSE-APACHE` ao lado) com uma só
-mudança: um fator de zoom (`zoom()` / `definir_zoom()` em `src/gpui_windows.rs`) multiplicado no DPI do
+Cópia do crate `gpui-pre-windows` 0.3.15 (crates.io, Apache-2.0, `LICENSE-APACHE` ao lado) com as mudanças
+abaixo. A lista inteira e como atualizar estão em `docs/GPUI.md`.
+
+Um fator de zoom (`zoom()` / `definir_zoom()` em `src/gpui_windows.rs`) multiplicado no DPI do
 Windows nos três lugares que o convertem em escala (`window.rs`, `events.rs` no WM_DPICHANGED e
 `display.rs`). O Audiophile usa isso para a opção "Tamanho da interface" (retorno R9, item 20).
 
 Também uma mensagem `WM_GPUI_ZOOM` (`events.rs`): o app a posta para trocar o zoom com a janela
 aberta; ela relê o DPI como um WM_DPICHANGED e avisa o tamanho na escala nova (um WM_DPICHANGED
 postado por fora não chega à janela).
-
-Para atualizar: copiar a versão nova do registro do cargo e reaplicar as mudanças (procure `zoom` e
-`WM_GPUI_ZOOM`).
 
 Também `start_window_move` (`src/window.rs`, no `impl PlatformWindow`): o original não faz nada no
 Windows, e o miniplayer sem moldura não arrastava. Posta `WM_SYSCOMMAND` com `SC_MOVE | HTCAPTION`.

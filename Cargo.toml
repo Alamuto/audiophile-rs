@@ -168,6 +168,7 @@ debug = false
 opt-level = 2
 debug = false
 
+# Os remendos e como atualizar a GPUI: docs/GPUI.md.
 # Retorno R9, item 20: cópia do gpui-pre-windows com um zoom da interface por cima do DPI do Windows
 # (vendor/gpui-pre-windows/ZOOM.md diz o que mudou; o resto é o original, Apache-2.0).
 [patch.crates-io]

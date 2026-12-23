@@ -13,8 +13,9 @@ Scripts de teste e de apoio. Como testar (pastas, regras, o que rodar antes de e
 | `firewall-testes.ps1` | Antigo, não é mais preciso (os testes ficam no loopback). Pede administrador; `-Desfazer` tira as regras que criou. |
 | `bancada.py` | A bancada da interface ([`docs/BANCADA.md`](../../docs/BANCADA.md)): árvore e ações por nome, sem janela ou no app de verdade pelo canal; varredura e aleatório em muitos cenários; relatório em `testes\relatorios`. Só existe no build com a feature `bancada`. |
 | `sem-bancada-no-pacote.py` | Prova que a bancada não vai ao zip do PC nem ao APK (features dos builds, scripts de pacote e, com `--exe`, o binário). Roda no `antes-de-enviar` e no CI. |
+| `gpui_remendos.py` | As nossas mudanças na GPUI comparadas com o original; `--para VERSAO --saida PASTA` as leva para uma versão nova ([`docs/GPUI.md`](../../docs/GPUI.md)). |
 | `perfil.ps1`, `limpar-testes.ps1` | Perfil de teste em `testes\perfis\AAAA-MM-DD-assunto` e limpeza do que ficou velho. Lugar padrão e regras: [`docs/TESTES.md`](../../docs/TESTES.md). |
-| `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--portatil','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). |
+| `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--portatil','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). `--abrir` só existe no build com a feature `bancada`. |
 | `captura_pid.ps1` | Igual, numa janela já aberta (por PID). |
 | `medir.ps1` | CPU/memória do app por N segundos (medidas sempre em build release). |
 | `soak.ps1`, `threads.ps1` | Teste longo (memória, handles, threads, CPU a cada 30 s em CSV) e contagem de threads. |

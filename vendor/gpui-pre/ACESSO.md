@@ -1,7 +1,7 @@
 # Acessibilidade e toque na GPUI
 
 O que o Audiophile acrescenta ao `gpui-pre` para valer em qualquer elemento, sem cada tela pedir. Tudo fica desligado até o
-app chamar `gpui::acesso::definir`. Para atualizar o crate, copie a versão nova e reaplique (procure `Audiophile`).
+app chamar `gpui::acesso::definir`. Para atualizar o crate, siga `docs/GPUI.md`.
 
 | Onde | O quê |
 |---|---|
