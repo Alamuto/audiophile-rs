@@ -103,13 +103,11 @@ impl Plugins {
 }
 
 pub(super) fn pelo_endereco(endereco: &str, resposta: Option<&RespostaStatus>) -> Saude {
-    let agente: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(15)))
-        .http_status_as_error(false)
-        .max_redirects(0)
-        .build()
-        .into();
-    let mut r = match agente.get(endereco).call() {
+    let modo = core_meta::http::Modo {
+        total: Some(Duration::from_secs(15)),
+        ..Default::default()
+    };
+    let mut r = match modo.get(endereco).call() {
         Ok(r) => r,
         Err(e) => return Saude::Fora(e.to_string()),
     };

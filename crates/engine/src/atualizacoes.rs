@@ -246,15 +246,25 @@ pub fn escolher(lista: Vec<Lancamento>, atual: &str, pre: bool) -> Option<Lancam
 pub use feedback::relato::endereco_valido;
 
 /// `corpo`: o prazo para receber tudo, depois dos cabeçalhos. De um endereço `https`, nenhum desvio leva a `http`.
-fn agente(url: &str, corpo: Duration) -> ureq::Agent {
-    ureq::Agent::config_builder()
-        .timeout_connect(Some(Duration::from_secs(15)))
-        .timeout_recv_response(Some(Duration::from_secs(30)))
-        .timeout_recv_body(Some(corpo))
-        .https_only(url.trim().to_lowercase().starts_with("https://"))
-        .user_agent(concat!("Audiophile/", env!("CARGO_PKG_VERSION")))
-        .build()
-        .new_agent()
+/// Um status de erro vem como erro.
+fn abrir(url: &str, corpo: Duration, aceitar: Option<&str>) -> Result<ureq::http::Response<ureq::Body>, ureq::Error> {
+    let mut p = core_meta::http::Modo {
+        conectar: Some(Duration::from_secs(15)),
+        resposta: Some(Duration::from_secs(30)),
+        corpo: Some(corpo),
+        desvios: 10,
+        so_https: url.trim().to_lowercase().starts_with("https://"),
+        ..Default::default()
+    }
+    .get(url);
+    if let Some(a) = aceitar {
+        p = p.header("Accept", a);
+    }
+    let r = p.call()?;
+    if r.status().is_client_error() || r.status().is_server_error() {
+        return Err(ureq::Error::StatusCode(r.status().as_u16()));
+    }
+    Ok(r)
 }
 
 /// O prazo do que é pequeno: a lista de versões, o SHA-256, a assinatura.
@@ -309,7 +319,7 @@ pub fn assinatura_confere(chave_hex: &str, nome: &str, versao: &str, sha256: &st
 }
 
 fn texto_curto(url: &str) -> Result<String, String> {
-    let mut r = agente(url, PRAZO_TEXTO).get(url).call().map_err(|e| e.to_string())?;
+    let mut r = abrir(url, PRAZO_TEXTO, None).map_err(|e| e.to_string())?;
     r.body_mut()
         .with_config()
         .limit(16 * 1024)
@@ -321,10 +331,7 @@ fn texto_curto(url: &str) -> Result<String, String> {
 /// SHA-256 do `.sha256` publicado ao lado e a assinatura do `.sig`.
 fn pela_pagina(atual: &str) -> Result<Estado, String> {
     use ureq::ResponseExt as _;
-    let r = agente(ULTIMA, PRAZO_TEXTO)
-        .get(ULTIMA)
-        .call()
-        .map_err(|e| e.to_string())?;
+    let r = abrir(ULTIMA, PRAZO_TEXTO, None).map_err(|e| e.to_string())?;
     let fim = r.get_uri().to_string();
     let tag = fim
         .split_once("/releases/tag/")
@@ -382,11 +389,11 @@ pub fn verificar_contra(endereco: &str, atual: &str, pre: bool) -> Result<Estado
         return Err(i18n::tr!("o endereço das atualizações precisa ser https://").to_string());
     }
     let oficial = endereco == OFICIAL;
-    let mut r = match agente(endereco, PRAZO_TEXTO)
-        .get(endereco)
-        .header("Accept", "application/vnd.github+json, application/json")
-        .call()
-    {
+    let mut r = match abrir(
+        endereco,
+        PRAZO_TEXTO,
+        Some("application/vnd.github+json, application/json"),
+    ) {
         Ok(r) => r,
         // a API do GitHub limita a 60 consultas por hora por IP (403/429): vai pela página
         Err(ureq::Error::StatusCode(403 | 429)) if oficial => return pela_pagina(atual),
@@ -475,10 +482,7 @@ fn receber(
     parado: Duration,
     progresso: &mut impl FnMut(u64, u64),
 ) -> Result<(), String> {
-    let r = agente(&p.url, PRAZO_PACOTE)
-        .get(&p.url)
-        .call()
-        .map_err(|e| e.to_string())?;
+    let r = abrir(&p.url, PRAZO_PACOTE, None).map_err(|e| e.to_string())?;
     let total = r.body().content_length().unwrap_or(p.tamanho);
     let corpo = r.into_body().into_with_config().limit(1024 * 1024 * 1024).reader();
     let mut partes = Partes::de(corpo, parado);

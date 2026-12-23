@@ -581,22 +581,19 @@ impl Correio {
         Ok(n)
     }
 
-    fn agente() -> ureq::Agent {
-        ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(60)))
-            .timeout_connect(Some(Duration::from_secs(15)))
-            .http_status_as_error(false)
-            // um receptor não redireciona: seguir levaria o relato a outro lugar
-            .max_redirects(0)
-            .max_redirects_will_error(false)
-            .user_agent(concat!("Audiophile/", env!("CARGO_PKG_VERSION")))
-            .build()
-            .new_agent()
-    }
+    const MODO: core_meta::http::Modo = core_meta::http::Modo {
+        total: Some(Duration::from_secs(60)),
+        conectar: Some(Duration::from_secs(15)),
+        resposta: None,
+        corpo: None,
+        // um receptor não redireciona: seguir levaria o relato a outro lugar
+        desvios: 0,
+        so_https: false,
+    };
 
     fn mandar(&self, r: &Relato) -> Result<u64, Falha> {
-        let mut resp = Self::agente()
-            .post(format!("{}/v1/relatos", self.endereco))
+        let mut resp = Self::MODO
+            .post(&format!("{}/v1/relatos", self.endereco))
             .header("content-type", "application/json; charset=utf-8")
             .send(serde_json::to_string(r).unwrap_or_default())
             .map_err(|e| Falha::Depois(e.to_string()))?;
@@ -628,10 +625,9 @@ impl Correio {
             .filter_map(|x| Some((x.id, x.numero?)))
             .take(10)
             .collect();
-        let ag = Self::agente();
         for (id, numero) in abertos {
-            let Ok(mut resp) = ag
-                .get(format!("{}/v1/relatos/{numero}", self.endereco))
+            let Ok(mut resp) = Self::MODO
+                .get(&format!("{}/v1/relatos/{numero}", self.endereco))
                 .header("x-relato", &id)
                 .call()
             else {
