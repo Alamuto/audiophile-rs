@@ -71,6 +71,7 @@ mod paginas_ui;
 mod plugins_ui;
 mod populares_ui;
 mod procurar_ui;
+mod reindexar;
 mod render;
 mod repetidas_ui;
 mod saidas_ui;

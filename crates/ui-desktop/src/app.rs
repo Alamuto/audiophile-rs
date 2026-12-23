@@ -1416,6 +1416,14 @@ impl Casca {
                 me.carregando = false;
                 match c {
                     Ok((c, por_id, ordens)) => {
+                        if let Some(velha) = me.colecao.take() {
+                            // o que está aberto por posição segue a mesma música na coleção nova
+                            let m = crate::reindexar::Mapa::novo(&velha, &c, &por_id);
+                            me.detalhe = me.detalhe.and_then(|d| m.detalhe(d));
+                            m.abas(&mut me.abas);
+                            me.sel_faixas = me.sel_faixas.iter().filter_map(|f| m.faixa(*f)).collect();
+                            me.ancora_sel = None;
+                        }
                         me.por_id = por_id;
                         me.colecao = Some(Arc::new(c));
                         me.ordens_lateral = Some(Arc::new(ordens));
