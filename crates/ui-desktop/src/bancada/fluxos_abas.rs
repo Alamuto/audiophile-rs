@@ -110,7 +110,8 @@ pub fn verificador(b: &mut Bancada) -> Result<Option<String>, String> {
     use crate::verificador_ui::AcaoVerificador;
     const N: usize = 40;
     let mut pasta = std::path::PathBuf::new();
-    b.com_casca(|me, _, _| pasta = me.motor.locais().dados.join("bancada-verificador"));
+    // pasta só dela: a captura `verificador_pasta` enche "bancada-verificador" e pode ter rodado antes
+    b.com_casca(|me, _, _| pasta = me.motor.locais().dados.join("bancada-verificador-fluxo"));
     for i in 0..N {
         super::fluxos_verif::wav(&pasta.join(format!("{i:02}.wav"))).map_err(|e| e.to_string())?;
     }

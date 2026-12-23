@@ -103,6 +103,9 @@ fn do_zero(b: &mut Bancada, pasta: bool) {
     });
     b.com_casca(|me, w, cx| {
         let _ = me.motor.guia_marcar(&Marcas::default());
+        // uma captura anterior pode ter deixado o Soulseek de exemplo conectado: a pessoa nova não tem conta
+        me.slsk.estado = engine::soulseek::Estado::Desconectado;
+        me.slsk.conta_ativa = None;
         me.guia = GuiaUi::novo(&me.motor);
         me.guia.marcas = Marcas::default();
         me.listas.dialogo = None;

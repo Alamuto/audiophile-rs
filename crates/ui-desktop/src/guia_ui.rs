@@ -584,6 +584,10 @@ impl Casca {
             self.guia.dica = None;
         }
         let (chave, icone, texto) = dica_da_tela(self.tela)?;
+        // no meio de uma importação a dica não ajuda e cobriria a prévia numa janela pequena
+        if self.tela == Tela::Spotify && self.spotify.fase() != crate::spotify_ui::Fase::Inicio {
+            return None;
+        }
         if self.guia.dica == Some(self.tela) {
             return Some((icone, texto));
         }
