@@ -2818,6 +2818,9 @@ impl Casca {
                     if me.verificacoes_tique(cx) {
                         cx.notify();
                     }
+                    if me.repetidas_tique(cx) {
+                        cx.notify();
+                    }
                     if let Some(a) = me.aviso.as_mut()
                         && a.desde.elapsed() > Duration::from_millis(u64::from(t().ms("toast")))
                         && a.mola.alvo > 0.0

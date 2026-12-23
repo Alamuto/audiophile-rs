@@ -2383,6 +2383,9 @@ impl Render for Casca {
                         return;
                     }
                 }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.repetidas_tecla(&k.key, ctrl, w, cx) {
+                    return;
+                }
                 if me.slsk_tecla(&k.key, w, cx) || me.social_tecla(&k.key, w, cx) {
                     cx.notify();
                     return;

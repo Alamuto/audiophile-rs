@@ -24,6 +24,7 @@ pub mod populares;
 pub mod rede;
 mod relatos;
 pub mod remoto;
+pub mod repetidas;
 pub mod salvos;
 pub mod servicos;
 pub mod sincronia;

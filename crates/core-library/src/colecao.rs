@@ -134,6 +134,18 @@ pub struct Album {
     chave_artista: String,
 }
 
+/// Por que uma versão é a sugerida entre as repetidas (ver [`Colecao::melhor_repetida`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PorQue {
+    Qualidade,
+    NaoECopia,
+    AlbumMaisCompleto,
+    TemCapa,
+    MaisOuvida,
+    /// nada as separa: fica a que chegou primeiro
+    Iguais,
+}
+
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Artista {
     pub nome: String,
@@ -651,6 +663,49 @@ impl Colecao {
         }
         saida.sort();
         saida.into_iter().map(|(_, g)| g).collect()
+    }
+
+    /// Qual versão de um grupo de repetidas vale a pena guardar, e por quê. `None` só no grupo vazio.
+    pub fn melhor_repetida(&self, g: &[usize]) -> Option<(usize, PorQue)> {
+        let f = &self.faixas;
+        // entre arquivos sem perdas o bitrate só diz o quanto comprimiu
+        let qualidade = |i: usize| match f[i].bits {
+            0 => (0, 0, f[i].kbps),
+            b => (b, f[i].taxa, 0),
+        };
+        let no_album = |i: usize| self.albuns.get(f[i].album_idx).map_or(0, |a| a.faixas.len());
+        // cada critério corta os candidatos; o primeiro que separa alguém é o motivo
+        type Nota<'a> = (PorQue, Box<dyn Fn(usize) -> (u64, u64, u64) + 'a>);
+        let criterios: [Nota; 5] = [
+            (
+                PorQue::Qualidade,
+                Box::new(|i| {
+                    let (b, t, k) = qualidade(i);
+                    (b.into(), t.into(), k.into())
+                }),
+            ),
+            (
+                PorQue::NaoECopia,
+                Box::new(|i| (u64::from(f[i].copia_de.is_none()), 0, 0)),
+            ),
+            (PorQue::AlbumMaisCompleto, Box::new(|i| (no_album(i) as u64, 0, 0))),
+            (PorQue::TemCapa, Box::new(|i| (u64::from(f[i].capa.is_some()), 0, 0))),
+            (PorQue::MaisOuvida, Box::new(|i| (f[i].tocada_vezes.into(), 0, 0))),
+        ];
+        let mut v = g.to_vec();
+        let mut motivo = None;
+        for (q, nota) in &criterios {
+            let teto = v.iter().map(|&i| nota(i)).max()?;
+            let antes = v.len();
+            v.retain(|&i| nota(i) == teto);
+            if v.len() < antes && motivo.is_none() {
+                motivo = Some(*q);
+            }
+        }
+        let i = v
+            .into_iter()
+            .min_by_key(|&i| (f[i].adicionada_em, f[i].caminho.clone()))?;
+        Some((i, motivo.unwrap_or(PorQue::Iguais)))
     }
 
     /// Tira as repetidas (mesmo título, mesmos artistas, duração a menos de 2 s), ficando com a de
@@ -1545,6 +1600,26 @@ mod testes_duplicadas {
             .map(|g| g.iter().map(|&i| c.faixas[i].id).collect())
             .collect();
         assert_eq!(ids, vec![vec![2, 5], vec![3, 1]]);
+        // a sugerida e o motivo
+        let sugere = |c: &Colecao| {
+            c.repetidas()
+                .iter()
+                .map(|g| c.melhor_repetida(g).map(|(i, q)| (c.faixas[i].id, q)))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(sugere(&c)[1], Some((3, PorQue::Qualidade)));
+        let mut c2 = c.clone();
+        for f in &mut c2.faixas {
+            // o bitrate de um arquivo sem perdas não é qualidade
+            (f.bits, f.taxa) = (16, 44_100);
+            f.kbps = 900 + f.id as u32;
+            (f.album_idx, f.copia_de) = (0, None);
+            f.adicionada_em = f.id;
+        }
+        assert_eq!(sugere(&c2)[0], Some((2, PorQue::Iguais)));
+        c2.faixas.iter_mut().for_each(|f| f.tocada_vezes = u32::from(f.id == 5));
+        assert_eq!(sugere(&c2)[0], Some((5, PorQue::MaisOuvida)));
+        assert_eq!(c2.melhor_repetida(&[]), None);
         let csv = crate::playlist_io::exportar_colecao(&c.faixas, crate::playlist_io::Formato::Csv, None);
         assert_eq!(csv.lines().count(), 6);
         let colunas = csv.lines().next().unwrap().split(',').count();

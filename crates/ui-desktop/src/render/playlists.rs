@@ -571,13 +571,11 @@ impl Casca {
             }
             return;
         }
-        // `repetidas`: a tela; `repetidas_ficar`: a pergunta da primeira
-        if qual == "repetidas" || qual == "repetidas_ficar" {
+        // `repetidas`: a tela; `repetidas_sugeridas`: a pergunta da ação em massa
+        if qual == "repetidas" || qual == "repetidas_sugeridas" {
             self.ir(Tela::Repetidas);
-            if let (true, Some(g), Some(c)) = (qual != "repetidas", self.repetidas(), self.colecao.clone())
-                && let Some(&i) = g.first().and_then(|g| g.first())
-            {
-                let acao = crate::repetidas_ui::AcaoRepetidas::Ficar(c.faixas[i].id);
+            if qual != "repetidas" {
+                let acao = crate::repetidas_ui::AcaoRepetidas::Sugeridas;
                 self.executar(&Acao::Repetidas(acao), window, cx);
             }
             return;
@@ -4257,7 +4255,7 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "plano_marcado",
     "radio",
     "repetidas",
-    "repetidas_ficar",
+    "repetidas_sugeridas",
     "soulseek_filtros",
     "soulseek_novo",
     "trocar_foto",

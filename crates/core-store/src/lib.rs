@@ -22,6 +22,7 @@ pub mod migracao;
 pub mod populares;
 pub mod religar;
 pub mod remoto;
+pub mod retiradas;
 pub mod servicos;
 pub mod sincronia;
 pub mod spotify;
