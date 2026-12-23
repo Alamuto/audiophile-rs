@@ -12,7 +12,7 @@ use super::*;
 use crate::{Locais, Motor};
 
 /// Um WAV de verdade, curto, 16 bits/44,1 kHz.
-fn wav(caminho: &Path) {
+pub(super) fn wav(caminho: &Path) {
     let amostras = 4410u32;
     let dados = amostras * 2 * 2;
     let mut b = Vec::new();

@@ -13201,10 +13201,6 @@ t-effff663 = 위시리스트에 저장: 가끔씩 자동으로 검색해요
 # tr: 찾고 있지만 찾지 못한 것을 저장하세요. 앱이 알아서 검색하고 나타나면 알려 줘요. 열려 있는 검색의 별을 눌러도 저장돼요.
 t-6cf9cfdf = 찾고 있지만 찾지 못한 것을 저장하세요. 앱이 알아서 검색하고 나타나면 알려 줘요. 열려 있는 검색의 별을 눌러도 저장돼요.
 
-# pt: Ignorado
-# tr: 무시됨
-t-2dfb5fda = 무시됨
-
 # pt: Ignorado e banido
 # tr: 무시 및 차단됨
 t-1d83efce = 무시 및 차단됨
@@ -15269,6 +15265,10 @@ t-8a7aa373 = 뒤로 (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · 이번 회차에서 제외: {q}
+t-f81c1a19 = {""} · 이번 회차에서 제외: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · 연결된 플러그인 없음: {q}
 t-c1ffeb3d = {""} · 연결된 플러그인 없음: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · 연결된 플러그인 없음: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n}개 자동 적용됨
 t-37235977 = {""} · { $n }개 자동 적용됨
+
+# pt:  · {n} já verificadas
+# tr:  · {n}개 이미 확인됨
+t-447c0061 = {""} · { $n }개 이미 확인됨
 
 # pt: (vazio)
 # tr: (비어 있음)
@@ -15293,9 +15297,9 @@ t-6bfca34c = 트랙 전체 수락
 # tr: 모두 수락
 t-b32e8ffd = 모두 수락
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: 아직 검사하지 않았습니다. 시간이 걸립니다. 플러그인 속도에 맞춰 한 번에 한 트랙씩 진행합니다.
-t-ff4f4168 = 아직 검사하지 않았습니다. 시간이 걸립니다. 플러그인 속도에 맞춰 한 번에 한 트랙씩 진행합니다.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: 아직 확인하지 않았습니다. 처음에는 플러그인 속도에 맞춰 시간이 걸리고, 그 뒤에는 바뀐 것만 확인합니다.
+t-bd0f27eb = 아직 확인하지 않았습니다. 처음에는 플러그인 속도에 맞춰 시간이 걸리고, 그 뒤에는 바뀐 것만 확인합니다.
 
 # pt: Automático ou só sugerir
 # tr: 자동 또는 제안만
@@ -15405,6 +15409,10 @@ t-78a53566 = 지금 검사
 # tr: 자동 검사
 t-758ea804 = 자동 검사
 
+# pt: Verificar tudo de novo
+# tr: 전부 다시 확인
+t-bf0de00d = 전부 다시 확인
+
 # pt: Versões ({n})
 # tr: 버전 ({n})
 t-2426bbe0 = 버전 ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = { $h }:00부터
 # tr: 취소됨
 t-e550f2ad = 취소됨
 
+# pt: falta cerca de {t}
+# tr: 약 {t} 남음
+t-74665c12 = 약 { $t } 남음
+
+# pt: fora da rodada: {q}
+# tr: 이번 회차에서 제외: {q}
+t-d4f8e79a = 이번 회차에서 제외: { $q }
+
+# pt: lento: {q}
+# tr: 느림: {q}
+t-be179e76 = 느림: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: 연주곡
 t-54c08b3c = { $nome }: 연주곡
+
+# pt: {n} já verificadas
+# tr: {n}개 이미 확인됨
+t-9f5cb5ba = { $n }개 이미 확인됨
+
+# pt: {n} por minuto
+# tr: 분당 {n}개
+t-6fa6f07c = 분당 { $n }개
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · 앨범 {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = 테마 팩의 tokens.toml을 불러오지 못했어요 ({ $e }); �
 # tr: 해제됨: 다음 검사에서 가사를 찾습니다
 t-aeb803a7 = 해제됨: 다음 검사에서 가사를 찾습니다
 
+# pt: Ignorado
+# tr: 무시됨
+t-2dfb5fda = 무시됨
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: 연주곡으로 표시됨: 가사가 없어도 괜찮습니다
 t-7a75db77 = 연주곡으로 표시됨: 가사가 없어도 괜찮습니다
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n }개 수락됨, { $f }개 실패: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: 잊어버린 거절 {n}개
 t-f229f796 = 잊어버린 거절 { $n }개
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: 결과 {n}개를 무시했습니다
+t-1fca34b3 = 결과 { $n }개를 무시했습니다
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n}개 결과는 더 이상 나타나지 않습니다

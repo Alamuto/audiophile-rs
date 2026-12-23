@@ -13201,10 +13201,6 @@ t-effff663 = 保存到心愿单：会不时自动搜索
 # tr: 保存你在找但找不到的内容：应用会自动搜索，出现时通知你。点击已打开搜索上的星标也可保存。
 t-6cf9cfdf = 保存你在找但找不到的内容：应用会自动搜索，出现时通知你。点击已打开搜索上的星标也可保存。
 
-# pt: Ignorado
-# tr: 已忽略
-t-2dfb5fda = 已忽略
-
 # pt: Ignorado e banido
 # tr: 已忽略并封禁
 t-1d83efce = 已忽略并封禁
@@ -15269,6 +15265,10 @@ t-8a7aa373 = 返回 (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · 已退出本轮：{q}
+t-f81c1a19 = {""} · 已退出本轮：{ $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · 没有对应的插件: {q}
 t-c1ffeb3d = {""} · 没有对应的插件: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · 没有对应的插件: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} 个已自动应用
 t-37235977 = {""} · { $n } 个已自动应用
+
+# pt:  · {n} já verificadas
+# tr:  · {n} 首已检查
+t-447c0061 = {""} · { $n } 首已检查
 
 # pt: (vazio)
 # tr: （空）
@@ -15293,9 +15297,9 @@ t-6bfca34c = 接受整个曲目
 # tr: 全部接受
 t-b32e8ffd = 全部接受
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: 尚未检查。需要一些时间：按插件的节奏，每次一首曲目。
-t-ff4f4168 = 尚未检查。需要一些时间：按插件的节奏，每次一首曲目。
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: 尚未检查。第一次需要一些时间，按插件的节奏进行；之后只检查有变化的部分。
+t-bd0f27eb = 尚未检查。第一次需要一些时间，按插件的节奏进行；之后只检查有变化的部分。
 
 # pt: Automático ou só sugerir
 # tr: 自动或仅建议
@@ -15405,6 +15409,10 @@ t-78a53566 = 立即检查
 # tr: 自动检查
 t-758ea804 = 自动检查
 
+# pt: Verificar tudo de novo
+# tr: 全部重新检查
+t-bf0de00d = 全部重新检查
+
 # pt: Versões ({n})
 # tr: 版本 ({n})
 t-2426bbe0 = 版本 ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = 从 { $h }:00 起
 # tr: 已取消
 t-e550f2ad = 已取消
 
+# pt: falta cerca de {t}
+# tr: 还剩约 {t}
+t-74665c12 = 还剩约 { $t }
+
+# pt: fora da rodada: {q}
+# tr: 已退出本轮：{q}
+t-d4f8e79a = 已退出本轮：{ $q }
+
+# pt: lento: {q}
+# tr: 较慢：{q}
+t-be179e76 = 较慢：{ $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}：纯音乐
 t-54c08b3c = { $nome }：纯音乐
+
+# pt: {n} já verificadas
+# tr: {n} 首已检查
+t-9f5cb5ba = { $n } 首已检查
+
+# pt: {n} por minuto
+# tr: 每分钟 {n} 首
+t-6fa6f07c = 每分钟 { $n } 首
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · 专辑 {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = 主题包的 tokens.toml 未能加载（{ $e }）；使用默认值
 # tr: 已取消标记：下次检查会查找歌词
 t-aeb803a7 = 已取消标记：下次检查会查找歌词
 
+# pt: Ignorado
+# tr: 已忽略
+t-2dfb5fda = 已忽略
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: 已标记为纯音乐：没有歌词也没关系
 t-7a75db77 = 已标记为纯音乐：没有歌词也没关系
@@ -16552,6 +16584,10 @@ t-cab0d37c = 已接受 { $n } 项，{ $f } 项失败：{ $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: 已忘记 {n} 项拒绝
 t-f229f796 = 已忘记 { $n } 项拒绝
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: 已忽略 {n} 个结果
+t-1fca34b3 = 已忽略 { $n } 个结果
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} 个结果不再返回

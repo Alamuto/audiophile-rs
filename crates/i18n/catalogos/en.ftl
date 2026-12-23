@@ -13198,10 +13198,6 @@ t-effff663 = Save to the wishlist: searched automatically every now and then
 # tr: Save what you're looking for and can't find: the app searches on its own and tells you when it shows up. The star on an open search saves it too.
 t-6cf9cfdf = Save what you're looking for and can't find: the app searches on its own and tells you when it shows up. The star on an open search saves it too.
 
-# pt: Ignorado
-# tr: Ignored
-t-2dfb5fda = Ignored
-
 # pt: Ignorado e banido
 # tr: Ignored and banned
 t-1d83efce = Ignored and banned
@@ -15266,6 +15262,10 @@ t-8a7aa373 = Back (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · out of the round: {q}
+t-f81c1a19 = {""} · out of the round: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · no plugin for: {q}
 t-c1ffeb3d = {""} · no plugin for: { $q }
@@ -15273,6 +15273,10 @@ t-c1ffeb3d = {""} · no plugin for: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} applied on their own
 t-37235977 = {""} · { $n } applied on their own
+
+# pt:  · {n} já verificadas
+# tr:  · {n} already checked
+t-447c0061 = {""} · { $n } already checked
 
 # pt: (vazio)
 # tr: (empty)
@@ -15290,9 +15294,9 @@ t-6bfca34c = Accept the whole track
 # tr: Accept all
 t-b32e8ffd = Accept all
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Not checked yet. This takes a while: one track at a time, at the plugins' pace.
-t-ff4f4168 = Not checked yet. This takes a while: one track at a time, at the plugins' pace.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Not checked yet. The first time takes a while, at the plugins' pace; after that, only what changed.
+t-bd0f27eb = Not checked yet. The first time takes a while, at the plugins' pace; after that, only what changed.
 
 # pt: Automático ou só sugerir
 # tr: Automatic or suggest only
@@ -15402,6 +15406,10 @@ t-78a53566 = Check now
 # tr: Check on its own
 t-758ea804 = Check on its own
 
+# pt: Verificar tudo de novo
+# tr: Check everything again
+t-bf0de00d = Check everything again
+
 # pt: Versões ({n})
 # tr: Versions ({n})
 t-2426bbe0 = Versions ({ $n })
@@ -15422,9 +15430,29 @@ t-7ec34122 = from { $h }:00 onward
 # tr: cancelled
 t-e550f2ad = cancelled
 
+# pt: falta cerca de {t}
+# tr: about {t} left
+t-74665c12 = about { $t } left
+
+# pt: fora da rodada: {q}
+# tr: out of the round: {q}
+t-d4f8e79a = out of the round: { $q }
+
+# pt: lento: {q}
+# tr: slow: {q}
+t-be179e76 = slow: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumental
 t-54c08b3c = { $nome }: instrumental
+
+# pt: {n} já verificadas
+# tr: {n} already checked
+t-9f5cb5ba = { $n } already checked
+
+# pt: {n} por minuto
+# tr: {n} per minute
+t-6fa6f07c = { $n } per minute
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16518,6 +16546,10 @@ t-f936d01c = The theme pack's tokens.toml didn't load ({ $e }); using the defaul
 # tr: Unchecked: the next check looks for lyrics
 t-aeb803a7 = Unchecked: the next check looks for lyrics
 
+# pt: Ignorado
+# tr: Ignored
+t-2dfb5fda = Ignored
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Marked as instrumental: no lyrics is fine
 t-7a75db77 = Marked as instrumental: no lyrics is fine
@@ -16549,6 +16581,10 @@ t-cab0d37c = { $n } accepted, { $f } not: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} declined suggestion(s) forgotten
 t-f229f796 = { $n } declined suggestion(s) forgotten
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} result(s) ignored
+t-1fca34b3 = { $n } result(s) ignored
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} result(s) won't come back

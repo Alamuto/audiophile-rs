@@ -13201,10 +13201,6 @@ t-effff663 = Guardar na wishlist: pesquisada automaticamente de vez em quando
 # tr: Guarde o que procura e não encontra: a app pesquisa sozinha e avisa quando aparecer. A estrela numa pesquisa aberta também guarda.
 t-6cf9cfdf = Guarde o que procura e não encontra: a app pesquisa sozinha e avisa quando aparecer. A estrela numa pesquisa aberta também guarda.
 
-# pt: Ignorado
-# tr: Ignorado
-t-2dfb5fda = Ignorado
-
 # pt: Ignorado e banido
 # tr: Ignorado e banido
 t-1d83efce = Ignorado e banido
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Voltar (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · fora da ronda: {q}
+t-f81c1a19 = {""} · fora da ronda: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · sem plugin para: {q}
 t-c1ffeb3d = {""} · sem plugin para: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · sem plugin para: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} aplicados sozinhos
 t-37235977 = {""} · { $n } aplicados sozinhos
+
+# pt:  · {n} já verificadas
+# tr:  · {n} já verificadas
+t-447c0061 = {""} · { $n } já verificadas
 
 # pt: (vazio)
 # tr: (vazio)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Aceitar a faixa toda
 # tr: Aceitar todas
 t-b32e8ffd = Aceitar todas
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Ainda não verificou. Demora um pouco: uma faixa de cada vez, ao ritmo dos plugins.
-t-ff4f4168 = Ainda não verificou. Demora um pouco: uma faixa de cada vez, ao ritmo dos plugins.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Ainda não verificou. A primeira vez demora, ao ritmo dos plugins; depois, só o que mudou.
+t-bd0f27eb = Ainda não verificou. A primeira vez demora, ao ritmo dos plugins; depois, só o que mudou.
 
 # pt: Automático ou só sugerir
 # tr: Automático ou apenas sugerir
@@ -15405,6 +15409,10 @@ t-78a53566 = Verificar agora
 # tr: Verificar sozinho
 t-758ea804 = Verificar sozinho
 
+# pt: Verificar tudo de novo
+# tr: Verificar tudo de novo
+t-bf0de00d = Verificar tudo de novo
+
 # pt: Versões ({n})
 # tr: Versões ({n})
 t-2426bbe0 = Versões ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = a partir das { $h }:00
 # tr: cancelada
 t-e550f2ad = cancelada
 
+# pt: falta cerca de {t}
+# tr: falta cerca de {t}
+t-74665c12 = falta cerca de { $t }
+
+# pt: fora da rodada: {q}
+# tr: fora da ronda: {q}
+t-d4f8e79a = fora da ronda: { $q }
+
+# pt: lento: {q}
+# tr: lento: {q}
+t-be179e76 = lento: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumental
 t-54c08b3c = { $nome }: instrumental
+
+# pt: {n} já verificadas
+# tr: {n} já verificadas
+t-9f5cb5ba = { $n } já verificadas
+
+# pt: {n} por minuto
+# tr: {n} por minuto
+t-6fa6f07c = { $n } por minuto
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · álbum {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = O tokens.toml do pacote de tema não carregou ({ $e }); a usar o pr
 # tr: Desmarcada: a próxima verificação procura a letra
 t-aeb803a7 = Desmarcada: a próxima verificação procura a letra
 
+# pt: Ignorado
+# tr: Ignorado
+t-2dfb5fda = Ignorado
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Marcada como instrumental: sem letra está bem
 t-7a75db77 = Marcada como instrumental: sem letra está bem
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } aceite(s), { $f } não: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} recusa(s) esquecida(s)
 t-f229f796 = { $n } recusa(s) esquecida(s)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} resultado(s) ignorado(s)
+t-1fca34b3 = { $n } resultado(s) ignorado(s)
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} resultado(s) deixam de voltar

@@ -13201,10 +13201,6 @@ t-effff663 = Salva nella lista dei desideri: cercato in automatico ogni tanto
 # tr: Salva ciò che cerchi e non trovi: l'app cerca da sola e ti avvisa quando compare. Anche la stella su una ricerca aperta lo salva.
 t-6cf9cfdf = Salva ciò che cerchi e non trovi: l'app cerca da sola e ti avvisa quando compare. Anche la stella su una ricerca aperta lo salva.
 
-# pt: Ignorado
-# tr: Ignorato
-t-2dfb5fda = Ignorato
-
 # pt: Ignorado e banido
 # tr: Ignorato e bannato
 t-1d83efce = Ignorato e bannato
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Indietro (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · fuori dal giro: {q}
+t-f81c1a19 = {""} · fuori dal giro: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · nessun plugin per: {q}
 t-c1ffeb3d = {""} · nessun plugin per: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · nessun plugin per: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} applicati da soli
 t-37235977 = {""} · { $n } applicati da soli
+
+# pt:  · {n} já verificadas
+# tr:  · {n} già verificate
+t-447c0061 = {""} · { $n } già verificate
 
 # pt: (vazio)
 # tr: (vuoto)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Accetta tutta la traccia
 # tr: Accetta tutte
 t-b32e8ffd = Accetta tutte
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Non ancora verificato. Ci vuole un po': una traccia alla volta, al ritmo dei plugin.
-t-ff4f4168 = Non ancora verificato. Ci vuole un po': una traccia alla volta, al ritmo dei plugin.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Non ancora verificato. La prima volta richiede tempo, al ritmo dei plugin; poi, solo ciò che è cambiato.
+t-bd0f27eb = Non ancora verificato. La prima volta richiede tempo, al ritmo dei plugin; poi, solo ciò che è cambiato.
 
 # pt: Automático ou só sugerir
 # tr: Automatica o solo suggerisci
@@ -15405,6 +15409,10 @@ t-78a53566 = Verifica ora
 # tr: Verifica da solo
 t-758ea804 = Verifica da solo
 
+# pt: Verificar tudo de novo
+# tr: Verifica tutto di nuovo
+t-bf0de00d = Verifica tutto di nuovo
+
 # pt: Versões ({n})
 # tr: Versioni ({n})
 t-2426bbe0 = Versioni ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = dalle { $h }:00
 # tr: annullata
 t-e550f2ad = annullata
 
+# pt: falta cerca de {t}
+# tr: mancano circa {t}
+t-74665c12 = mancano circa { $t }
+
+# pt: fora da rodada: {q}
+# tr: fuori dal giro: {q}
+t-d4f8e79a = fuori dal giro: { $q }
+
+# pt: lento: {q}
+# tr: lento: {q}
+t-be179e76 = lento: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: strumentale
 t-54c08b3c = { $nome }: strumentale
+
+# pt: {n} já verificadas
+# tr: {n} già verificate
+t-9f5cb5ba = { $n } già verificate
+
+# pt: {n} por minuto
+# tr: {n} al minuto
+t-6fa6f07c = { $n } al minuto
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Il tokens.toml del pacchetto del tema non è stato caricato ({ $e }
 # tr: Deselezionata: la prossima verifica cerca il testo
 t-aeb803a7 = Deselezionata: la prossima verifica cerca il testo
 
+# pt: Ignorado
+# tr: Ignorato
+t-2dfb5fda = Ignorato
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Segnata come strumentale: senza testo va bene
 t-7a75db77 = Segnata come strumentale: senza testo va bene
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } accettato/i, { $f } no: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} rifiuto/i dimenticato/i
 t-f229f796 = { $n } rifiuto/i dimenticato/i
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} risultato/i ignorato/i
+t-1fca34b3 = { $n } risultato/i ignorato/i
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} risultato/i non torneranno più

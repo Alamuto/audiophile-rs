@@ -21,6 +21,8 @@ pub const PAGINA: usize = 40;
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoVerif {
     Verificar,
+    /// esquece o que já foi verificado e verifica tudo
+    DeNovo,
     Pausar(bool),
     Cancelar,
     /// 0 todas · 1 versões · 2 metadados · 3 letras
@@ -37,6 +39,8 @@ pub enum AcaoVerif {
     NuncaTodas,
     /// desfaz a troca (o ID do pedido)
     Desfazer(String),
+    /// o "Desfazer" de ignorar, nunca mais e instrumental (e a marca de instrumental a tirar)
+    Voltar(engine::verificacoes::Volta, Option<String>),
     Agenda(Agenda),
     /// muda a hora da agenda (+1 ou -1)
     Hora(i8),
@@ -224,6 +228,12 @@ impl Casca {
     pub fn executar_verificacoes(&mut self, a: &AcaoVerif, cx: &mut Context<Self>) {
         match a {
             AcaoVerif::Verificar => self.verificacoes_comecar(cx),
+            AcaoVerif::DeNovo => {
+                if self.verificacoes_ui.rodando_agora().is_none() {
+                    self.motor.verificacoes_esquecer_feitas();
+                    self.verificacoes_comecar(cx);
+                }
+            }
             AcaoVerif::Pausar(sim) => {
                 if let Some(p) = self.verificacoes_ui.rodando_agora() {
                     p.pausar.store(*sim, Ordering::Relaxed);
@@ -254,25 +264,42 @@ impl Casca {
                 });
             }
             AcaoVerif::Ignorar(id) => {
-                self.motor.verificacao_ignorar(std::slice::from_ref(id));
+                let v = self.motor.verificacao_ignorar(std::slice::from_ref(id));
                 self.verificacoes_reler();
+                self.avisar_com_desfazer(
+                    tr!("Ignorado"),
+                    crate::app::Acao::Verificacoes(AcaoVerif::Voltar(v, None)),
+                );
             }
             AcaoVerif::Nunca(id) => {
-                self.motor.verificacao_nunca(std::slice::from_ref(id));
+                let v = self.motor.verificacao_nunca(std::slice::from_ref(id));
                 self.verificacoes_reler();
-                self.avisar(tr!("Não vou sugerir isto de novo"), false);
+                self.avisar_com_desfazer(
+                    tr!("Não vou sugerir isto de novo"),
+                    crate::app::Acao::Verificacoes(AcaoVerif::Voltar(v, None)),
+                );
             }
             AcaoVerif::Instrumental(caminho, sim) => {
-                self.motor.verificacao_instrumental(caminho, *sim);
+                let v = self.motor.verificacao_instrumental(caminho, *sim);
                 self.verificacoes_reler();
-                self.avisar(
-                    if *sim {
-                        tr!("Marcada como instrumental: sem letra está ok")
-                    } else {
-                        tr!("Desmarcada: a próxima verificação procura a letra")
-                    },
-                    false,
-                );
+                if *sim {
+                    self.avisar_com_desfazer(
+                        tr!("Marcada como instrumental: sem letra está ok"),
+                        crate::app::Acao::Verificacoes(AcaoVerif::Voltar(v, Some(caminho.clone()))),
+                    );
+                } else {
+                    self.avisar_com_desfazer(
+                        tr!("Desmarcada: a próxima verificação procura a letra"),
+                        crate::app::Acao::Verificacoes(AcaoVerif::Instrumental(caminho.clone(), true)),
+                    );
+                }
+            }
+            AcaoVerif::Voltar(v, instrumental) => {
+                if let Some(c) = instrumental {
+                    self.motor.verificacao_instrumental(c, false);
+                }
+                self.motor.verificacao_voltar(v);
+                self.verificacoes_reler();
             }
             AcaoVerif::AceitarTodas => {
                 let ids = self.ids_do_filtro();
@@ -287,14 +314,21 @@ impl Casca {
             }
             AcaoVerif::IgnorarTodas => {
                 let ids = self.ids_do_filtro();
-                self.motor.verificacao_ignorar(&ids);
+                let v = self.motor.verificacao_ignorar(&ids);
                 self.verificacoes_reler();
+                self.avisar_com_desfazer(
+                    trf!("{n} resultado(s) ignorado(s)", n = ids.len()),
+                    crate::app::Acao::Verificacoes(AcaoVerif::Voltar(v, None)),
+                );
             }
             AcaoVerif::NuncaTodas => {
                 let ids = self.ids_do_filtro();
-                self.motor.verificacao_nunca(&ids);
+                let v = self.motor.verificacao_nunca(&ids);
                 self.verificacoes_reler();
-                self.avisar(trf!("{n} resultado(s) não voltam mais", n = ids.len()), false);
+                self.avisar_com_desfazer(
+                    trf!("{n} resultado(s) não voltam mais", n = ids.len()),
+                    crate::app::Acao::Verificacoes(AcaoVerif::Voltar(v, None)),
+                );
             }
             AcaoVerif::Desfazer(pedido) => {
                 let p = pedido.clone();

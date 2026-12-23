@@ -13201,10 +13201,6 @@ t-effff663 = Lưu vào wishlist: tự động tìm theo định kỳ
 # tr: Lưu những gì bạn đang tìm mà chưa thấy: ứng dụng tự tìm và báo khi có. Ngôi sao trên một lượt tìm đang mở cũng sẽ lưu.
 t-6cf9cfdf = Lưu những gì bạn đang tìm mà chưa thấy: ứng dụng tự tìm và báo khi có. Ngôi sao trên một lượt tìm đang mở cũng sẽ lưu.
 
-# pt: Ignorado
-# tr: Đã phớt lờ
-t-2dfb5fda = Đã phớt lờ
-
 # pt: Ignorado e banido
 # tr: Đã phớt lờ và chặn
 t-1d83efce = Đã phớt lờ và chặn
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Quay lại (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · bị loại khỏi lượt: {q}
+t-f81c1a19 = {""} · bị loại khỏi lượt: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · không có plugin cho: {q}
 t-c1ffeb3d = {""} · không có plugin cho: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · không có plugin cho: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} áp dụng tự động
 t-37235977 = {""} · { $n } áp dụng tự động
+
+# pt:  · {n} já verificadas
+# tr:  · {n} đã kiểm tra
+t-447c0061 = {""} · { $n } đã kiểm tra
 
 # pt: (vazio)
 # tr: (trống)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Chấp nhận cả bài
 # tr: Chấp nhận tất cả
 t-b32e8ffd = Chấp nhận tất cả
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Chưa kiểm tra. Việc này mất chút thời gian: mỗi lần một bài, theo nhịp của plugin.
-t-ff4f4168 = Chưa kiểm tra. Việc này mất chút thời gian: mỗi lần một bài, theo nhịp của plugin.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Chưa kiểm tra. Lần đầu sẽ mất một lúc, theo nhịp của plugin; sau đó chỉ kiểm tra những gì đã thay đổi.
+t-bd0f27eb = Chưa kiểm tra. Lần đầu sẽ mất một lúc, theo nhịp của plugin; sau đó chỉ kiểm tra những gì đã thay đổi.
 
 # pt: Automático ou só sugerir
 # tr: Tự động hoặc chỉ gợi ý
@@ -15405,6 +15409,10 @@ t-78a53566 = Kiểm tra ngay
 # tr: Tự kiểm tra
 t-758ea804 = Tự kiểm tra
 
+# pt: Verificar tudo de novo
+# tr: Kiểm tra lại tất cả
+t-bf0de00d = Kiểm tra lại tất cả
+
 # pt: Versões ({n})
 # tr: Phiên bản ({n})
 t-2426bbe0 = Phiên bản ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = từ { $h }:00
 # tr: đã hủy
 t-e550f2ad = đã hủy
 
+# pt: falta cerca de {t}
+# tr: còn khoảng {t}
+t-74665c12 = còn khoảng { $t }
+
+# pt: fora da rodada: {q}
+# tr: bị loại khỏi lượt: {q}
+t-d4f8e79a = bị loại khỏi lượt: { $q }
+
+# pt: lento: {q}
+# tr: chậm: {q}
+t-be179e76 = chậm: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: nhạc không lời
 t-54c08b3c = { $nome }: nhạc không lời
+
+# pt: {n} já verificadas
+# tr: {n} đã kiểm tra
+t-9f5cb5ba = { $n } đã kiểm tra
+
+# pt: {n} por minuto
+# tr: {n} mỗi phút
+t-6fa6f07c = { $n } mỗi phút
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Không tải được tokens.toml của gói giao diện ({ $e }); 
 # tr: Đã bỏ chọn: lần kiểm tra tới sẽ tìm lời
 t-aeb803a7 = Đã bỏ chọn: lần kiểm tra tới sẽ tìm lời
 
+# pt: Ignorado
+# tr: Đã phớt lờ
+t-2dfb5fda = Đã phớt lờ
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Đã đánh dấu nhạc không lời: không có lời là ổn
 t-7a75db77 = Đã đánh dấu nhạc không lời: không có lời là ổn
@@ -16552,6 +16584,10 @@ t-cab0d37c = đã chấp nhận { $n }, { $f } không: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} từ chối đã được quên
 t-f229f796 = { $n } từ chối đã được quên
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: Đã bỏ qua {n} kết quả
+t-1fca34b3 = Đã bỏ qua { $n } kết quả
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} kết quả sẽ không quay lại nữa

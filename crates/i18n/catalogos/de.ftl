@@ -13201,10 +13201,6 @@ t-effff663 = In der Wunschliste speichern: wird von Zeit zu Zeit automatisch ges
 # tr: Speichere, was du suchst und nicht findest: Die App sucht von selbst und meldet sich, wenn es auftaucht. Der Stern bei einer offenen Suche speichert es ebenfalls.
 t-6cf9cfdf = Speichere, was du suchst und nicht findest: Die App sucht von selbst und meldet sich, wenn es auftaucht. Der Stern bei einer offenen Suche speichert es ebenfalls.
 
-# pt: Ignorado
-# tr: Ignoriert
-t-2dfb5fda = Ignoriert
-
 # pt: Ignorado e banido
 # tr: Ignoriert und gesperrt
 t-1d83efce = Ignoriert und gesperrt
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Zurück (Alt ←)
 # tr: {rotulo} (Strg {a0})
 t-f6193259 = { $rotulo } (Strg { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · aus der Runde: {q}
+t-f81c1a19 = {""} · aus der Runde: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · kein Plugin für: {q}
 t-c1ffeb3d = {""} · kein Plugin für: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · kein Plugin für: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} automatisch übernommen
 t-37235977 = {""} · { $n } automatisch übernommen
+
+# pt:  · {n} já verificadas
+# tr:  · {n} schon geprüft
+t-447c0061 = {""} · { $n } schon geprüft
 
 # pt: (vazio)
 # tr: (leer)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Ganzen Titel übernehmen
 # tr: Alle übernehmen
 t-b32e8ffd = Alle übernehmen
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Noch nicht geprüft. Das dauert: ein Titel nach dem anderen, im Takt der Plugins.
-t-ff4f4168 = Noch nicht geprüft. Das dauert: ein Titel nach dem anderen, im Takt der Plugins.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Noch nicht geprüft. Beim ersten Mal dauert es, im Tempo der Plugins; danach nur, was sich geändert hat.
+t-bd0f27eb = Noch nicht geprüft. Beim ersten Mal dauert es, im Tempo der Plugins; danach nur, was sich geändert hat.
 
 # pt: Automático ou só sugerir
 # tr: Automatisch oder nur vorschlagen
@@ -15405,6 +15409,10 @@ t-78a53566 = Jetzt prüfen
 # tr: Allein prüfen
 t-758ea804 = Allein prüfen
 
+# pt: Verificar tudo de novo
+# tr: Alles neu prüfen
+t-bf0de00d = Alles neu prüfen
+
 # pt: Versões ({n})
 # tr: Versionen ({n})
 t-2426bbe0 = Versionen ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = ab { $h }:00 Uhr
 # tr: abgebrochen
 t-e550f2ad = abgebrochen
 
+# pt: falta cerca de {t}
+# tr: noch etwa {t}
+t-74665c12 = noch etwa { $t }
+
+# pt: fora da rodada: {q}
+# tr: aus der Runde: {q}
+t-d4f8e79a = aus der Runde: { $q }
+
+# pt: lento: {q}
+# tr: langsam: {q}
+t-be179e76 = langsam: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumental
 t-54c08b3c = { $nome }: instrumental
+
+# pt: {n} já verificadas
+# tr: {n} schon geprüft
+t-9f5cb5ba = { $n } schon geprüft
+
+# pt: {n} por minuto
+# tr: {n} pro Minute
+t-6fa6f07c = { $n } pro Minute
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · Album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Die tokens.toml des Theme-Pakets konnte nicht geladen werden ({ $e 
 # tr: Abgewählt: Die nächste Prüfung sucht den Liedtext
 t-aeb803a7 = Abgewählt: Die nächste Prüfung sucht den Liedtext
 
+# pt: Ignorado
+# tr: Ignoriert
+t-2dfb5fda = Ignoriert
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Als instrumental markiert: ohne Liedtext ist in Ordnung
 t-7a75db77 = Als instrumental markiert: ohne Liedtext ist in Ordnung
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } übernommen, { $f } nicht: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} vergessene Ablehnung(en)
 t-f229f796 = { $n } vergessene Ablehnung(en)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} Ergebnis(se) ignoriert
+t-1fca34b3 = { $n } Ergebnis(se) ignoriert
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} Ergebnis(se) kommen nicht wieder

@@ -13201,10 +13201,6 @@ t-effff663 = Spremi na wishlist: sama se povremeno pretražuje
 # tr: Spremite ono što tražite, a ne nalazite: aplikacija sama pretražuje i javlja kad se pojavi. Zvjezdica na otvorenoj pretrazi također sprema.
 t-6cf9cfdf = Spremite ono što tražite, a ne nalazite: aplikacija sama pretražuje i javlja kad se pojavi. Zvjezdica na otvorenoj pretrazi također sprema.
 
-# pt: Ignorado
-# tr: Ignoriran
-t-2dfb5fda = Ignoriran
-
 # pt: Ignorado e banido
 # tr: Ignoriran i blokiran
 t-1d83efce = Ignoriran i blokiran
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Natrag (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · izvan kruga: {q}
+t-f81c1a19 = {""} · izvan kruga: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · nema dodatka za: {q}
 t-c1ffeb3d = {""} · nema dodatka za: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · nema dodatka za: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} primijenjeno samostalno
 t-37235977 = {""} · { $n } primijenjeno samostalno
+
+# pt:  · {n} já verificadas
+# tr:  · {n} već provjereno
+t-447c0061 = {""} · { $n } već provjereno
 
 # pt: (vazio)
 # tr: (prazno)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Prihvati cijelu skladbu
 # tr: Prihvati sve
 t-b32e8ffd = Prihvati sve
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Još nije provjereno. Potrebno je neko vrijeme: jedna skladba po jedna, u ritmu dodataka.
-t-ff4f4168 = Još nije provjereno. Potrebno je neko vrijeme: jedna skladba po jedna, u ritmu dodataka.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Još nije provjereno. Prvi put traje neko vrijeme, tempom dodataka; poslije samo ono što se promijenilo.
+t-bd0f27eb = Još nije provjereno. Prvi put traje neko vrijeme, tempom dodataka; poslije samo ono što se promijenilo.
 
 # pt: Automático ou só sugerir
 # tr: Automatski ili samo predlaži
@@ -15405,6 +15409,10 @@ t-78a53566 = Provjeri sada
 # tr: Provjeri sam
 t-758ea804 = Provjeri sam
 
+# pt: Verificar tudo de novo
+# tr: Provjeri sve ponovno
+t-bf0de00d = Provjeri sve ponovno
+
 # pt: Versões ({n})
 # tr: Verzije ({n})
 t-2426bbe0 = Verzije ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = od { $h }:00
 # tr: otkazano
 t-e550f2ad = otkazano
 
+# pt: falta cerca de {t}
+# tr: preostalo oko {t}
+t-74665c12 = preostalo oko { $t }
+
+# pt: fora da rodada: {q}
+# tr: izvan kruga: {q}
+t-d4f8e79a = izvan kruga: { $q }
+
+# pt: lento: {q}
+# tr: sporo: {q}
+t-be179e76 = sporo: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumentalna
 t-54c08b3c = { $nome }: instrumentalna
+
+# pt: {n} já verificadas
+# tr: {n} već provjereno
+t-9f5cb5ba = { $n } već provjereno
+
+# pt: {n} por minuto
+# tr: {n} u minuti
+t-6fa6f07c = { $n } u minuti
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = tokens.toml paketa teme nije učitan ({ $e }); koristi se zadani.
 # tr: Odznačeno: sljedeća provjera tražit će tekst
 t-aeb803a7 = Odznačeno: sljedeća provjera tražit će tekst
 
+# pt: Ignorado
+# tr: Ignoriran
+t-2dfb5fda = Ignoriran
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Označeno kao instrumentalna: bez teksta je u redu
 t-7a75db77 = Označeno kao instrumentalna: bez teksta je u redu
@@ -16552,6 +16584,10 @@ t-cab0d37c = prihvaćeno { $n }, nije { $f }: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: zaboravljenih odbijanja: {n}
 t-f229f796 = zaboravljenih odbijanja: { $n }
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: Zanemareno rezultata: {n}
+t-1fca34b3 = Zanemareno rezultata: { $n }
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} rezultata se više neće vratiti

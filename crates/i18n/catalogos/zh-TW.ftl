@@ -13201,10 +13201,6 @@ t-effff663 = 加入願望清單：會不定時自動搜尋
 # tr: 儲存你想找卻找不到的內容：App 會自動搜尋，出現時通知你。在已開啟的搜尋上點星號也能儲存。
 t-6cf9cfdf = 儲存你想找卻找不到的內容：App 會自動搜尋，出現時通知你。在已開啟的搜尋上點星號也能儲存。
 
-# pt: Ignorado
-# tr: 已忽略
-t-2dfb5fda = 已忽略
-
 # pt: Ignorado e banido
 # tr: 已忽略並封鎖
 t-1d83efce = 已忽略並封鎖
@@ -15269,6 +15265,10 @@ t-8a7aa373 = 返回（Alt ←）
 # tr: {rotulo}（Ctrl {a0}）
 t-f6193259 = { $rotulo }（Ctrl { $a0 }）
 
+# pt:  · fora da rodada: {q}
+# tr:  · 已退出本輪：{q}
+t-f81c1a19 = {""} · 已退出本輪：{ $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · 沒有對應的外掛: {q}
 t-c1ffeb3d = {""} · 沒有對應的外掛: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · 沒有對應的外掛: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} 個已自動套用
 t-37235977 = {""} · { $n } 個已自動套用
+
+# pt:  · {n} já verificadas
+# tr:  · {n} 首已檢查
+t-447c0061 = {""} · { $n } 首已檢查
 
 # pt: (vazio)
 # tr: （空）
@@ -15293,9 +15297,9 @@ t-6bfca34c = 接受整首曲目
 # tr: 全部接受
 t-b32e8ffd = 全部接受
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: 尚未檢查。需要一點時間：依外掛的節奏，一次一首曲目。
-t-ff4f4168 = 尚未檢查。需要一點時間：依外掛的節奏，一次一首曲目。
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: 尚未檢查。第一次需要一些時間，依外掛的節奏進行；之後只檢查有變動的部分。
+t-bd0f27eb = 尚未檢查。第一次需要一些時間，依外掛的節奏進行；之後只檢查有變動的部分。
 
 # pt: Automático ou só sugerir
 # tr: 自動或僅建議
@@ -15405,6 +15409,10 @@ t-78a53566 = 立即檢查
 # tr: 自動檢查
 t-758ea804 = 自動檢查
 
+# pt: Verificar tudo de novo
+# tr: 全部重新檢查
+t-bf0de00d = 全部重新檢查
+
 # pt: Versões ({n})
 # tr: 版本 ({n})
 t-2426bbe0 = 版本 ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = 從 { $h }:00 起
 # tr: 已取消
 t-e550f2ad = 已取消
 
+# pt: falta cerca de {t}
+# tr: 還剩約 {t}
+t-74665c12 = 還剩約 { $t }
+
+# pt: fora da rodada: {q}
+# tr: 已退出本輪：{q}
+t-d4f8e79a = 已退出本輪：{ $q }
+
+# pt: lento: {q}
+# tr: 較慢：{q}
+t-be179e76 = 較慢：{ $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}：純音樂
 t-54c08b3c = { $nome }：純音樂
+
+# pt: {n} já verificadas
+# tr: {n} 首已檢查
+t-9f5cb5ba = { $n } 首已檢查
+
+# pt: {n} por minuto
+# tr: 每分鐘 {n} 首
+t-6fa6f07c = 每分鐘 { $n } 首
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · 專輯 {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = 主題套件的 tokens.toml 無法載入（{ $e }）；改用預設
 # tr: 已取消標記：下次檢查會尋找歌詞
 t-aeb803a7 = 已取消標記：下次檢查會尋找歌詞
 
+# pt: Ignorado
+# tr: 已忽略
+t-2dfb5fda = 已忽略
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: 已標記為純音樂：沒有歌詞也沒關係
 t-7a75db77 = 已標記為純音樂：沒有歌詞也沒關係
@@ -16552,6 +16584,10 @@ t-cab0d37c = 已接受 { $n } 項，{ $f } 項失敗：{ $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: 已忘記 {n} 個拒絕
 t-f229f796 = 已忘記 { $n } 個拒絕
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: 已忽略 {n} 個結果
+t-1fca34b3 = 已忽略 { $n } 個結果
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} 個結果不再回來

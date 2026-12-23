@@ -13201,10 +13201,6 @@ t-effff663 = Di lîsteya xwestinê de tomar bike: bi serê xwe carinan tê lêge
 # tr: Ya ku digerî û nedibînî tomar bike: sepan bi serê xwe digere û dema xuya bû agahdar dike. Stêrka li ser lêgerînek vekirî jî tomar dike.
 t-6cf9cfdf = Ya ku digerî û nedibînî tomar bike: sepan bi serê xwe digere û dema xuya bû agahdar dike. Stêrka li ser lêgerînek vekirî jî tomar dike.
 
-# pt: Ignorado
-# tr: Nayê hesibandin
-t-2dfb5fda = Nayê hesibandin
-
 # pt: Ignorado e banido
 # tr: Nayê hesibandin û qedexe kirî
 t-1d83efce = Nayê hesibandin û qedexe kirî
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Vegere (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · ji gerê derket: {q}
+t-f81c1a19 = {""} · ji gerê derket: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · ji bo {q} plugîn tune ye
 t-c1ffeb3d = {""} · ji bo { $q } plugîn tune ye
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · ji bo { $q } plugîn tune ye
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} bi xwe hatin sepandin
 t-37235977 = {""} · { $n } bi xwe hatin sepandin
+
+# pt:  · {n} já verificadas
+# tr:  · {n} berê hatin kontrolkirin
+t-447c0061 = {""} · { $n } berê hatin kontrolkirin
 
 # pt: (vazio)
 # tr: (vala)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Hemû stranê qebûl bike
 # tr: Hemûyan qebûl bike
 t-b32e8ffd = Hemûyan qebûl bike
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Hêj nehatiye kontrolkirin. Demek dike: her carekê yek stran, li gorî lezê plugînan.
-t-ff4f4168 = Hêj nehatiye kontrolkirin. Demek dike: her carekê yek stran, li gorî lezê plugînan.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Hêj nehatiye kontrolkirin. Cara yekem bi leza pêvekan demekê dikişîne; paşê tenê yên ku guherîne.
+t-bd0f27eb = Hêj nehatiye kontrolkirin. Cara yekem bi leza pêvekan demekê dikişîne; paşê tenê yên ku guherîne.
 
 # pt: Automático ou só sugerir
 # tr: Otomatîk an tenê pêşniyar bike
@@ -15405,6 +15409,10 @@ t-78a53566 = Niha kontrol bike
 # tr: Bixweber kontrol bike
 t-758ea804 = Bixweber kontrol bike
 
+# pt: Verificar tudo de novo
+# tr: Hemûyan dîsa kontrol bike
+t-bf0de00d = Hemûyan dîsa kontrol bike
+
 # pt: Versões ({n})
 # tr: Guhertoy ({n})
 t-2426bbe0 = Guhertoy ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = ji saet { $h }:00 û şûve
 # tr: betal bû
 t-e550f2ad = betal bû
 
+# pt: falta cerca de {t}
+# tr: nêzîkî {t} maye
+t-74665c12 = nêzîkî { $t } maye
+
+# pt: fora da rodada: {q}
+# tr: ji gerê derket: {q}
+t-d4f8e79a = ji gerê derket: { $q }
+
+# pt: lento: {q}
+# tr: hêdî: {q}
+t-be179e76 = hêdî: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: enstrumental
 t-54c08b3c = { $nome }: enstrumental
+
+# pt: {n} já verificadas
+# tr: {n} berê hatin kontrolkirin
+t-9f5cb5ba = { $n } berê hatin kontrolkirin
+
+# pt: {n} por minuto
+# tr: {n} di deqeyê de
+t-6fa6f07c = { $n } di deqeyê de
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · albûm {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = tokens.toml a pakêta temayê barnekir ({ $e }); standard tê bikar
 # tr: Nîşan hate jêbirin: kontrola din dê gotinê bigere
 t-aeb803a7 = Nîşan hate jêbirin: kontrola din dê gotinê bigere
 
+# pt: Ignorado
+# tr: Nayê hesibandin
+t-2dfb5fda = Nayê hesibandin
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Wekî enstrumental hate nîşankirin: bê gotin baş e
 t-7a75db77 = Wekî enstrumental hate nîşankirin: bê gotin baş e
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } hat qebûlkirin, { $f } nebû: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} redkirin hatin jibîrkirin
 t-f229f796 = { $n } redkirin hatin jibîrkirin
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} encam hatin paşguhkirin
+t-1fca34b3 = { $n } encam hatin paşguhkirin
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} encam êdî venagerin

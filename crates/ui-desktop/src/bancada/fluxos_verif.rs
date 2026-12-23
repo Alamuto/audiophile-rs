@@ -28,6 +28,7 @@ fn preparar(b: &mut Bancada, faixas: Vec<Faixa>, tipo: Tipo, filtro: usize) {
     b.com_casca(|me, w, cx| {
         me.motor.verificacoes_usar_fontes(Some(Arc::new(FontesFalsas)));
         let _ = std::fs::remove_file(me.motor.locais().dados.join("verificacoes.json"));
+        me.motor.verificacoes_esquecer_feitas();
         me.motor.verificar_faixas(&faixas, &[tipo], &Progresso::default());
         me.verificacoes_reler();
         me.executar(&app::Acao::Ir(Tela::Verificacoes), w, cx);
@@ -52,6 +53,7 @@ fn limpar(b: &mut Bancada, arquivos: Option<&Path>) {
     b.com_casca(|me, _, _| {
         me.motor.verificacoes_usar_fontes(None);
         let _ = std::fs::remove_file(me.motor.locais().dados.join("verificacoes.json"));
+        me.motor.verificacoes_esquecer_feitas();
         me.verificacoes_ui.estado = None;
     });
     if let Some(d) = arquivos {

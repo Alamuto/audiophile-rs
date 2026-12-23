@@ -18,6 +18,7 @@ pub mod fontes;
 pub mod letras;
 pub mod metadados;
 pub mod qualidade;
+pub mod rodada;
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -240,6 +241,14 @@ fn chave_campo(d: &Diferenca) -> String {
     format!("{:?}={}", d.campo, d.sugerido)
 }
 
+/// O que ignorar, nunca mais ou instrumental tiraram: o "Desfazer" devolve ([`Motor::verificacao_voltar`]).
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Volta {
+    pub pendentes: Vec<Pendente>,
+    /// as recusas que entraram
+    pub nunca: Vec<String>,
+}
+
 /// Uma troca de versão feita (para desfazer).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Troca {
@@ -269,6 +278,12 @@ pub struct Resumo {
     /// as verificações que não rodaram por falta de plugin
     #[serde(default)]
     pub sem_plugin: Vec<Tipo>,
+    /// faixas puladas por já estarem verificadas
+    #[serde(default)]
+    pub puladas: usize,
+    /// plugins que saíram da rodada (falharam várias vezes seguidas)
+    #[serde(default)]
+    pub fora: Vec<String>,
 }
 
 /// O que fica em `verificacoes.json`.
@@ -312,10 +327,38 @@ pub struct Progresso {
     /// a faixa de agora
     pub atual: Mutex<String>,
     pub resumo: Mutex<Option<Resumo>>,
+    /// faixas puladas: já verificadas com estes plugins, e o arquivo não mudou
+    pub puladas: AtomicUsize,
+    /// as perguntas aos plugins: quantas, e quantas já responderam
+    pub trabalhos: AtomicUsize,
+    pub trabalhos_feitos: AtomicUsize,
+    pub comeco: Mutex<Option<Instant>>,
+    /// como está cada plugin (lento, esperando, fora)
+    pub plugins: Mutex<Vec<rodada::EstadoPlugin>>,
 }
 
-/// O ritmo entre duas faixas com plugins de verdade: os serviços por trás deles têm limite.
-const RITMO: Duration = Duration::from_millis(1200);
+impl Progresso {
+    /// O ritmo (verificações por minuto) e o tempo que falta, quando já dá para estimar.
+    pub fn ritmo(&self) -> Option<(f64, Duration)> {
+        let comeco = (*self.comeco.lock().unwrap_or_else(|e| e.into_inner()))?;
+        let feitos = self.trabalhos_feitos.load(Ordering::Relaxed);
+        let total = self.trabalhos.load(Ordering::Relaxed);
+        let t = comeco.elapsed().as_secs_f64();
+        if feitos < 3 || t < 2.0 {
+            return None;
+        }
+        let por_seg = feitos as f64 / t;
+        let falta = total.saturating_sub(feitos) as f64 / por_seg;
+        Some((por_seg * 60.0, Duration::from_secs_f64(falta.min(1e7))))
+    }
+}
+
+/// O que juntar até gravar (um lote).
+#[derive(Default)]
+struct Lote {
+    remover: Vec<String>,
+    novos: Vec<Pendente>,
+}
 
 /// O que aplicar de um achado.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -377,7 +420,7 @@ impl Motor {
     fn fontes_das_verificacoes(&self) -> (Arc<dyn Fontes>, bool) {
         match self.0.verif_fontes.lock().unwrap().clone() {
             Some(f) => (f, false),
-            None => (Arc::new(FontesDePlugins(self.plugins())), true),
+            None => (Arc::new(FontesDePlugins::new(self.plugins())), true),
         }
     }
 
@@ -409,76 +452,115 @@ impl Motor {
         self.verificar_faixas(&faixas, &quais, p);
     }
 
-    /// As verificações `quais` nestas faixas, uma faixa por vez, até acabar ou `p.cancelar`. Roda inteira com a
-    /// guarda do "só plugins": nesta linha de execução nenhuma fonte aberta nem o Soulseek trabalham.
+    /// As verificações `quais` nestas faixas, até acabar ou `p.cancelar`. A triagem local primeiro (o que não
+    /// precisa de plugin, e o que já foi verificado com estes plugins, sai na hora); depois a [`rodada`], com
+    /// cada plugin na sua fila. Toda linha de execução roda com a guarda do "só plugins".
+    #[allow(
+        clippy::too_many_lines,
+        reason = "a triagem, a rodada e o que fazer com cada resposta"
+    )]
     pub fn verificar_faixas(&self, faixas: &[Faixa], quais: &[Tipo], p: &Progresso) {
         let _so = SoPlugins::entrar();
-        let (fontes, de_verdade) = self.fontes_das_verificacoes();
+        let (fontes, _) = self.fontes_das_verificacoes();
+        let limites = fontes.limites();
         let cfg = self.config();
-        let quais: Vec<Tipo> = quais.iter().copied().filter(|t| fontes.tem(*t)).collect();
+        let assinaturas: std::collections::HashMap<Tipo, String> = quais
+            .iter()
+            .map(|t| (*t, rodada::assinatura_dos_plugins(&fontes.fontes(*t))))
+            .filter(|(_, a)| !a.is_empty())
+            .collect();
+        let quais: Vec<Tipo> = quais.iter().copied().filter(|t| assinaturas.contains_key(t)).collect();
         let sem_plugin: Vec<Tipo> = cfg
             .verificacoes
             .ligadas()
             .into_iter()
             .filter(|t| !quais.contains(t))
             .collect();
-        p.total
-            .store(if quais.is_empty() { 0 } else { faixas.len() }, Ordering::Relaxed);
+        let faixas = if quais.is_empty() { &[][..] } else { faixas };
+        p.total.store(faixas.len(), Ordering::Relaxed);
         info!(faixas = faixas.len(), ?quais, "verificando a biblioteca pelos plugins");
         let estado = self.verificacoes();
-        let mut ultima_vez = Instant::now() - RITMO;
-        for f in faixas.iter().take(if quais.is_empty() { 0 } else { usize::MAX }) {
-            // pausa e vez
-            while p.pausar.load(Ordering::Relaxed) && !p.cancelar.load(Ordering::Relaxed) {
-                std::thread::sleep(Duration::from_millis(200));
-            }
-            if p.cancelar.load(Ordering::Relaxed) {
-                break;
-            }
-            if de_verdade {
-                self.esperar_vaga(p);
-                let falta = RITMO.saturating_sub(ultima_vez.elapsed());
-                std::thread::sleep(falta);
-                ultima_vez = Instant::now();
-            }
-            *p.atual.lock().unwrap_or_else(|e| e.into_inner()) = format!("{} — {}", f.artista, f.titulo);
+        let mut memoria = rodada::Memoria::abrir(self.arquivo_feitas());
+        let hoje = agora();
+        // a triagem local: nenhuma pausa para quem não precisa de plugin
+        let mut trabalhos = Vec::new();
+        let mut restam = vec![0usize; faixas.len()];
+        let mut graus = std::collections::HashMap::new();
+        let mut lote = Lote::default();
+        let mut puladas = 0;
+        for (i, f) in faixas.iter().enumerate() {
+            let mut pulou = false;
             for t in &quais {
-                if p.cancelar.load(Ordering::Relaxed) {
-                    break;
-                }
-                let achado = match t {
-                    Tipo::Versoes => self.ver_versao(f, fontes.as_ref(), &estado, &p.cancelar),
-                    Tipo::Metadados => self.ver_dados(f, fontes.as_ref(), &estado, &p.cancelar),
-                    Tipo::Letras => self.ver_letra(f, fontes.as_ref(), &estado, p),
-                };
-                let Some(achado) = achado else {
-                    self.mexer_verificacoes(|e| e.pendentes.retain(|x| x.id != id_de(*t, &f.caminho)));
+                if memoria.feita(*t, &f.caminho, &assinaturas[t], hoje) {
+                    pulou = true;
                     continue;
-                };
-                let n = match t {
-                    Tipo::Versoes => &p.versoes,
-                    Tipo::Metadados => &p.metadados,
-                    Tipo::Letras => &p.letras,
-                };
-                n.fetch_add(1, Ordering::Relaxed);
-                let pend = Pendente::novo(f, achado);
-                if self.sozinho(*t, &cfg) {
-                    match self.aplicar(&pend, &Parte::Tudo) {
-                        Ok(_) => {
-                            p.aplicados.fetch_add(1, Ordering::Relaxed);
-                            self.mexer_verificacoes(|e| e.pendentes.retain(|x| x.id != pend.id));
-                            continue;
+                }
+                match self.triagem(*t, f, &estado, p) {
+                    Some(grau) => {
+                        trabalhos.push((i, *t));
+                        restam[i] += 1;
+                        if *t == Tipo::Letras {
+                            graus.insert(i, grau);
                         }
-                        Err(e) => warn!(faixa = %f.caminho, erro = %e, "verificação automática"),
+                    }
+                    None => lote.remover.push(id_de(*t, &f.caminho)),
+                }
+            }
+            if pulou && restam[i] == 0 {
+                puladas += 1;
+            }
+            if restam[i] == 0 {
+                p.feitas.fetch_add(1, Ordering::Relaxed);
+            }
+        }
+        p.puladas.store(puladas, Ordering::Relaxed);
+        self.gravar_lote(&mut lote);
+        let vagas = || self.vagas_para_verificar(limites.total);
+        let contas = rodada::rodar(faixas, trabalhos, fontes.as_ref(), &limites, p, &vagas, |ev| match ev {
+            rodada::Evento::Pronto(t) => {
+                let f = &faixas[t.faixa];
+                if !t.erro {
+                    memoria.marcar(t.tipo, &f.caminho, &assinaturas[&t.tipo], hoje);
+                }
+                *p.atual.lock().unwrap_or_else(|e| e.into_inner()) = format!("{} — {}", f.artista, f.titulo);
+                let grau = graus.get(&t.faixa).copied().unwrap_or(0);
+                match self.julgar(t.tipo, f, t.respostas, grau, &estado, p) {
+                    None => lote.remover.push(id_de(t.tipo, &f.caminho)),
+                    Some(achado) => {
+                        let n = match t.tipo {
+                            Tipo::Versoes => &p.versoes,
+                            Tipo::Metadados => &p.metadados,
+                            Tipo::Letras => &p.letras,
+                        };
+                        n.fetch_add(1, Ordering::Relaxed);
+                        let pend = Pendente::novo(f, achado);
+                        let mut feito = false;
+                        if self.sozinho(t.tipo, &cfg) {
+                            match self.aplicar(&pend, &Parte::Tudo) {
+                                Ok(_) => {
+                                    p.aplicados.fetch_add(1, Ordering::Relaxed);
+                                    lote.remover.push(pend.id.clone());
+                                    feito = true;
+                                }
+                                Err(e) => warn!(faixa = %f.caminho, erro = %e, "verificação automática"),
+                            }
+                        }
+                        if !feito {
+                            lote.novos.push(pend);
+                        }
                     }
                 }
-                self.mexer_verificacoes(|e| {
-                    e.pendentes.retain(|x| x.id != pend.id);
-                    e.pendentes.push(pend);
-                });
+                restam[t.faixa] -= 1;
+                if restam[t.faixa] == 0 {
+                    p.feitas.fetch_add(1, Ordering::Relaxed);
+                }
             }
-            p.feitas.fetch_add(1, Ordering::Relaxed);
-        }
+            // os achados primeiro: se faltar luz entre os dois, o pior é verificar de novo
+            rodada::Evento::Lote => {
+                self.gravar_lote(&mut lote);
+                memoria.gravar();
+            }
+        });
         let resumo = Resumo {
             quando: agora(),
             faixas: p.feitas.load(Ordering::Relaxed),
@@ -489,37 +571,71 @@ impl Motor {
             aplicados: p.aplicados.load(Ordering::Relaxed),
             cancelada: p.cancelar.load(Ordering::Relaxed),
             sem_plugin,
+            puladas,
+            fora: contas.fora.clone(),
         };
-        info!(?resumo, "verificação da biblioteca");
+        info!(
+            ?resumo,
+            chamadas = contas.chamadas,
+            reaproveitadas = contas.reaproveitadas,
+            "verificação da biblioteca"
+        );
         self.mexer_verificacoes(|e| {
             e.ultima = Some(resumo.quando);
             e.resumo = Some(resumo.clone());
         });
         *p.resumo.lock().unwrap_or_else(|e| e.into_inner()) = Some(resumo);
+        *self.0.verif_contas.lock().unwrap_or_else(|e| e.into_inner()) = Some(contas);
         p.fim.store(true, Ordering::Relaxed);
     }
 
-    /// A mesa de vagas dos plugins: com todas ocupadas pelos downloads da esteira, a verificação espera.
-    fn esperar_vaga(&self, p: &Progresso) {
-        let juntos = self.plugins().estado().juntos.max(1);
-        loop {
-            let ocupadas = self.pedidos(500).map_or(0, |v| {
-                v.iter()
-                    .filter(|x| {
-                        matches!(
-                            x.estado,
-                            core_pipeline::estados::Estado::Buscando | core_pipeline::estados::Estado::Baixando
-                        ) && core_pipeline::esteira::vem_direto(x)
-                    })
-                    .count()
-            });
-            if ocupadas < juntos || p.cancelar.load(Ordering::Relaxed) {
-                p.esperando.store(false, Ordering::Relaxed);
-                return;
-            }
-            p.esperando.store(true, Ordering::Relaxed);
-            std::thread::sleep(Duration::from_secs(2));
+    fn arquivo_feitas(&self) -> PathBuf {
+        self.locais().dados.join("verificacoes-feitas.jsonl")
+    }
+
+    /// "Verificar tudo de novo": esquece o que já foi verificado (os achados e o "nunca mais" ficam).
+    pub fn verificacoes_esquecer_feitas(&self) {
+        let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+        let _ = std::fs::remove_file(self.arquivo_feitas());
+    }
+
+    /// Os números da última rodada (os testes conferem o paralelismo e as chamadas).
+    pub fn verificacoes_contas(&self) -> Option<rodada::Contas> {
+        self.0.verif_contas.lock().unwrap_or_else(|e| e.into_inner()).clone()
+    }
+
+    fn gravar_lote(&self, lote: &mut Lote) {
+        if lote.remover.is_empty() && lote.novos.is_empty() {
+            return;
         }
+        let Lote { remover, novos } = std::mem::take(lote);
+        self.mexer_verificacoes(|e| {
+            e.pendentes
+                .retain(|x| !remover.contains(&x.id) && !novos.iter().any(|n| n.id == x.id));
+            e.pendentes.extend(novos);
+        });
+    }
+
+    /// Quantas perguntas a verificação pode ter em voo agora: a mesa de vagas dos plugins menos os downloads da
+    /// esteira, e sempre uma vaga livre para eles (com a mesa de um só, a verificação espera os downloads).
+    fn vagas_para_verificar(&self, teto: usize) -> usize {
+        let juntos = self.plugins().estado().juntos.max(1);
+        let ocupadas = self.pedidos(500).map_or(0, |v| {
+            v.iter()
+                .filter(|x| {
+                    matches!(
+                        x.estado,
+                        core_pipeline::estados::Estado::Buscando | core_pipeline::estados::Estado::Baixando
+                    ) && core_pipeline::esteira::vem_direto(x)
+                })
+                .count()
+        });
+        let n = if ocupadas == 0 {
+            juntos.saturating_sub(1).max(1)
+        } else {
+            juntos.saturating_sub(ocupadas).saturating_sub(1)
+        };
+        n.min(teto)
     }
 
     fn sozinho(&self, t: Tipo, c: &crate::config::Config) -> bool {
@@ -530,45 +646,135 @@ impl Motor {
         }
     }
 
-    fn ver_versao(&self, f: &Faixa, fontes: &dyn Fontes, e: &Estado, cancelar: &AtomicBool) -> Option<Achado> {
-        if e.nunca.contains(&chave_nunca(Tipo::Versoes, &f.caminho, "")) {
-            return None;
+    /// A faixa precisa perguntar aos plugins? `None`: não (já está boa, ou a pessoa não quer); `Some(grau)`:
+    /// sim (o grau da letra de agora, nas letras).
+    fn triagem(&self, t: Tipo, f: &Faixa, e: &Estado, p: &Progresso) -> Option<u8> {
+        match t {
+            Tipo::Versoes => {
+                if e.nunca.contains(&chave_nunca(Tipo::Versoes, &f.caminho, "")) {
+                    return None;
+                }
+                let atual = f.nivel();
+                // já no topo do que se oferece: 24 bits e 96 kHz ou mais
+                if atual.sem_perdas && atual.bits >= 24 && atual.taxa >= 96_000 {
+                    return None;
+                }
+                // uma troca desta faixa já pedida (e não desfeita) não se repete
+                if e.trocas.iter().any(|t| t.caminho == f.caminho && !t.desfeita) {
+                    return None;
+                }
+                Some(0)
+            }
+            Tipo::Metadados => {
+                let arquivo = Path::new(&f.caminho);
+                (arquivo.is_file() && editor::editavel(arquivo)).then_some(0)
+            }
+            Tipo::Letras => {
+                if e.nunca.contains(&chave_nunca(Tipo::Letras, &f.caminho, "")) {
+                    return None;
+                }
+                let lrc = core_meta::letras::ler(Path::new(&f.caminho))
+                    .is_some_and(|(_, o)| o == core_meta::letras::Origem::ArquivoLrc);
+                let grau = crate::letras::grau_atual(self, &f.caminho);
+                match letras::situacao(grau, lrc, self.instrumental(f, e)) {
+                    letras::Situacao::Boa => None,
+                    letras::Situacao::Instrumental => {
+                        p.instrumentais.fetch_add(1, Ordering::Relaxed);
+                        None
+                    }
+                    _ => Some(grau),
+                }
+            }
         }
-        let atual = f.nivel();
-        // já no topo do que se oferece: 24 bits e 96 kHz ou mais
-        if atual.sem_perdas && atual.bits >= 24 && atual.taxa >= 96_000 {
-            return None;
-        }
-        // uma troca desta faixa já pedida (e não desfeita) não se repete
-        if e.trocas.iter().any(|t| t.caminho == f.caminho && !t.desfeita) {
-            return None;
-        }
-        let ofertas = fontes.versoes(f, cancelar);
-        let (o, depois) = qualidade::escolher(&ofertas, &f.titulo, &f.artista, &f.album, &atual)?;
-        let tamanho_antes = std::fs::metadata(&f.caminho).map_or(0, |m| m.len());
-        Some(Achado::Versao {
-            tamanho_depois: depois.tamanho_estimado(f.duracao_ms),
-            antes: atual,
-            depois,
-            tamanho_antes,
-            link: o.link.clone(),
-            plugin: o.plugin.clone(),
-            album: o.album.clone(),
-        })
     }
 
-    fn ver_dados(&self, f: &Faixa, fontes: &dyn Fontes, e: &Estado, cancelar: &AtomicBool) -> Option<Achado> {
-        let arquivo = Path::new(&f.caminho);
-        if !arquivo.is_file() || !editor::editavel(arquivo) {
-            return None;
+    /// O achado, com as respostas de todos os plugins do tipo.
+    fn julgar(
+        &self,
+        t: Tipo,
+        f: &Faixa,
+        respostas: Vec<fontes::Resposta>,
+        grau: u8,
+        e: &Estado,
+        p: &Progresso,
+    ) -> Option<Achado> {
+        use fontes::Resposta as R;
+        match t {
+            Tipo::Versoes => {
+                let ofertas: Vec<qualidade::Oferta> = respostas
+                    .into_iter()
+                    .flat_map(|r| match r {
+                        R::Ofertas(v) => v,
+                        _ => Vec::new(),
+                    })
+                    .collect();
+                let atual = f.nivel();
+                let (o, depois) = qualidade::escolher(&ofertas, &f.titulo, &f.artista, &f.album, &atual)?;
+                let tamanho_antes = std::fs::metadata(&f.caminho).map_or(0, |m| m.len());
+                Some(Achado::Versao {
+                    tamanho_depois: depois.tamanho_estimado(f.duracao_ms),
+                    antes: atual,
+                    depois,
+                    tamanho_antes,
+                    link: o.link.clone(),
+                    plugin: o.plugin.clone(),
+                    album: o.album.clone(),
+                })
+            }
+            Tipo::Metadados => {
+                let respostas: Vec<metadados::DadosDePlugin> = respostas
+                    .into_iter()
+                    .filter_map(|r| match r {
+                        R::Dados(d) => Some(d),
+                        _ => None,
+                    })
+                    .collect();
+                self.julgar_dados(f, &respostas, e)
+            }
+            Tipo::Letras => {
+                let respostas: Vec<letras::Resposta> = respostas
+                    .into_iter()
+                    .filter_map(|r| match r {
+                        R::Letra {
+                            plugin,
+                            texto: Some(texto),
+                        } => Some(letras::Resposta { plugin, texto }),
+                        _ => None,
+                    })
+                    .collect();
+                match letras::escolher(&respostas, grau)? {
+                    letras::Escolha::Sincronizada(r) => Some(Achado::Letra {
+                        sincronizada: true,
+                        texto: r.texto,
+                        plugin: r.plugin,
+                        antes: grau,
+                    }),
+                    letras::Escolha::Simples(r) => Some(Achado::Letra {
+                        sincronizada: false,
+                        texto: r.texto,
+                        plugin: r.plugin,
+                        antes: grau,
+                    }),
+                    letras::Escolha::Instrumental(plugin) => {
+                        // o plugin disse que não há letra: a faixa fica "ok" (a pessoa pode desmarcar)
+                        info!(faixa = %f.caminho, %plugin, "instrumental pelo plugin");
+                        self.gravar_instrumental(&f.caminho, true);
+                        p.instrumentais.fetch_add(1, Ordering::Relaxed);
+                        None
+                    }
+                }
+            }
         }
-        let respostas = fontes.dados(f, cancelar);
+    }
+
+    fn julgar_dados(&self, f: &Faixa, respostas: &[metadados::DadosDePlugin], e: &Estado) -> Option<Achado> {
         if respostas.is_empty() {
             return None;
         }
+        let arquivo = Path::new(&f.caminho);
         let agora_tags = editor::ler(arquivo);
         let capa_agora = editor::capa(arquivo).map(|i| i.dados.len());
-        let diferencas: Vec<Diferenca> = metadados::comparar(&agora_tags, capa_agora, &respostas)
+        let diferencas: Vec<Diferenca> = metadados::comparar(&agora_tags, capa_agora, respostas)
             .into_iter()
             .filter(|d| {
                 !e.nunca
@@ -605,46 +811,6 @@ impl Motor {
             || self.letra_online(&f.caminho).is_some_and(|g| g.instrumental)
     }
 
-    fn ver_letra(&self, f: &Faixa, fontes: &dyn Fontes, e: &Estado, p: &Progresso) -> Option<Achado> {
-        if e.nunca.contains(&chave_nunca(Tipo::Letras, &f.caminho, "")) {
-            return None;
-        }
-        let lrc = core_meta::letras::ler(Path::new(&f.caminho))
-            .is_some_and(|(_, o)| o == core_meta::letras::Origem::ArquivoLrc);
-        let grau = crate::letras::grau_atual(self, &f.caminho);
-        let instr = self.instrumental(f, e);
-        match letras::situacao(grau, lrc, instr) {
-            letras::Situacao::Boa => return None,
-            letras::Situacao::Instrumental => {
-                p.instrumentais.fetch_add(1, Ordering::Relaxed);
-                return None;
-            }
-            _ => {}
-        }
-        let respostas = fontes.letras(f, &p.cancelar);
-        match letras::escolher(&respostas, grau)? {
-            letras::Escolha::Sincronizada(r) => Some(Achado::Letra {
-                sincronizada: true,
-                texto: r.texto,
-                plugin: r.plugin,
-                antes: grau,
-            }),
-            letras::Escolha::Simples(r) => Some(Achado::Letra {
-                sincronizada: false,
-                texto: r.texto,
-                plugin: r.plugin,
-                antes: grau,
-            }),
-            letras::Escolha::Instrumental(plugin) => {
-                // o plugin disse que não há letra: a faixa fica "ok" (a pessoa pode desmarcar)
-                info!(faixa = %f.caminho, %plugin, "instrumental pelo plugin");
-                self.gravar_instrumental(&f.caminho, true);
-                p.instrumentais.fetch_add(1, Ordering::Relaxed);
-                None
-            }
-        }
-    }
-
     fn gravar_instrumental(&self, caminho: &str, sim: bool) {
         let g = LetraGuardada {
             instrumental: sim,
@@ -656,18 +822,26 @@ impl Motor {
     }
 
     /// Marca (ou desmarca) à mão uma faixa como instrumental: com a marca, falta de letra é "ok".
-    pub fn verificacao_instrumental(&self, caminho: &str, sim: bool) {
-        self.mexer_verificacoes(|e| {
+    pub fn verificacao_instrumental(&self, caminho: &str, sim: bool) -> Volta {
+        let sair = self.mexer_verificacoes(|e| {
             if sim {
                 e.instrumentais.insert(caminho.to_owned());
-                e.pendentes
-                    .retain(|x| !(x.caminho == caminho && x.tipo() == Tipo::Letras));
+                let (sair, ficam): (Vec<Pendente>, Vec<Pendente>) = std::mem::take(&mut e.pendentes)
+                    .into_iter()
+                    .partition(|x| x.caminho == caminho && x.tipo() == Tipo::Letras);
+                e.pendentes = ficam;
+                sair
             } else {
                 e.instrumentais.remove(caminho);
+                Vec::new()
             }
         });
         if sim || self.letra_online(caminho).is_some_and(|g| g.instrumental) {
             self.gravar_instrumental(caminho, sim);
+        }
+        Volta {
+            pendentes: sair,
+            nunca: Vec::new(),
         }
     }
 
@@ -718,32 +892,69 @@ impl Motor {
         (ok, falhas)
     }
 
-    /// Ignora (some até a próxima verificação achar de novo).
-    pub fn verificacao_ignorar(&self, ids: &[String]) {
-        self.mexer_verificacoes(|e| e.pendentes.retain(|x| !ids.contains(&x.id)));
+    /// Ignora (some até a próxima verificação achar de novo). Devolve o que tirou, para o "Desfazer".
+    pub fn verificacao_ignorar(&self, ids: &[String]) -> Volta {
+        let sair = self.mexer_verificacoes(|e| {
+            let (sair, ficam): (Vec<Pendente>, Vec<Pendente>) = std::mem::take(&mut e.pendentes)
+                .into_iter()
+                .partition(|x| ids.contains(&x.id));
+            e.pendentes = ficam;
+            sair
+        });
+        // a próxima verificação pergunta de novo por elas
+        {
+            let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+            let mut m = rodada::Memoria::abrir(self.arquivo_feitas());
+            for x in &sair {
+                m.esquecer(x.tipo(), &x.caminho);
+            }
+            m.gravar();
+        }
+        Volta {
+            pendentes: sair,
+            nunca: Vec::new(),
+        }
+    }
+
+    /// O "Desfazer" de ignorar, nunca mais e instrumental: os resultados voltam e as recusas saem.
+    pub fn verificacao_voltar(&self, v: &Volta) {
+        self.mexer_verificacoes(|e| {
+            for c in &v.nunca {
+                e.nunca.remove(c);
+            }
+            for x in &v.pendentes {
+                if !e.pendentes.iter().any(|p| p.id == x.id) {
+                    e.pendentes.push(x.clone());
+                }
+            }
+        });
     }
 
     /// Nunca mais sugere isto: a versão melhor da faixa, os valores sugeridos destes campos, a letra da faixa.
-    pub fn verificacao_nunca(&self, ids: &[String]) {
+    pub fn verificacao_nunca(&self, ids: &[String]) -> Volta {
         self.mexer_verificacoes(|e| {
             let (sair, ficam): (Vec<Pendente>, Vec<Pendente>) = std::mem::take(&mut e.pendentes)
                 .into_iter()
                 .partition(|x| ids.contains(&x.id));
             e.pendentes = ficam;
-            for x in sair {
+            let mut chaves = Vec::new();
+            for x in &sair {
                 match &x.achado {
                     Achado::Dados { diferencas, .. } => {
                         for d in diferencas {
-                            e.nunca
-                                .insert(chave_nunca(Tipo::Metadados, &x.caminho, &chave_campo(d)));
+                            chaves.push(chave_nunca(Tipo::Metadados, &x.caminho, &chave_campo(d)));
                         }
                     }
-                    a => {
-                        e.nunca.insert(chave_nunca(a.tipo(), &x.caminho, ""));
-                    }
+                    a => chaves.push(chave_nunca(a.tipo(), &x.caminho, "")),
                 }
             }
-        });
+            // só as novas: desfazer não tira uma recusa de antes
+            chaves.retain(|c| e.nunca.insert(c.clone()));
+            Volta {
+                pendentes: sair,
+                nunca: chaves,
+            }
+        })
     }
 
     /// Esquece o "nunca mais sugerir" (volta a sugerir tudo).
@@ -989,4 +1200,8 @@ impl Motor {
 }
 
 #[cfg(test)]
+mod medir;
+#[cfg(test)]
 mod testes;
+#[cfg(test)]
+mod testes_rodada;

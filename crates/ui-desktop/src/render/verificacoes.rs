@@ -7,7 +7,7 @@ use engine::verificacoes::agenda::Agenda;
 use engine::verificacoes::metadados::tamanho;
 use engine::verificacoes::{Achado, Pendente, Tipo};
 
-use super::colecao::plural;
+use super::colecao::{duracao_longa, plural};
 use super::plugins::etiqueta;
 use super::*;
 use crate::verificacoes_ui::{AcaoVerif, PAGINA};
@@ -148,6 +148,29 @@ impl Casca {
                 } else {
                     atual
                 };
+                // o ritmo, o que falta, as puladas e os plugins com problema
+                let mut info: Vec<String> = Vec::new();
+                if let Some((por_min, falta)) = pr.ritmo() {
+                    info.push(trf!("{n} por minuto", n = formatar_num(por_min.round() as u64)));
+                    info.push(trf!(
+                        "falta cerca de {t}",
+                        t = duracao_longa((falta.as_millis() as u64).max(60_000))
+                    ));
+                }
+                let puladas = pr.puladas.load(Ordering::Relaxed);
+                if puladas > 0 {
+                    info.push(trf!("{n} já verificadas", n = formatar_num(puladas as u64)));
+                }
+                let estados = pr.plugins.lock().map(|g| g.clone()).unwrap_or_default();
+                let lentos: Vec<String> = estados.iter().filter(|e| e.lento).map(|e| e.nome.clone()).collect();
+                let fora: Vec<String> = estados.iter().filter(|e| e.fora).map(|e| e.nome.clone()).collect();
+                if !lentos.is_empty() {
+                    info.push(trf!("lento: {q}", q = lentos.join(", ")));
+                }
+                if !fora.is_empty() {
+                    info.push(trf!("fora da rodada: {q}", q = fora.join(", ")));
+                }
+                let info = info.join(" · ");
                 let pausar = self.botao(
                     "verif_pausar",
                     Some(if pausada { "play" } else { "pause" }),
@@ -196,7 +219,16 @@ impl Casca {
                                             .truncate()
                                             .text_color(v.tenue())
                                             .child(linha),
-                                    ),
+                                    )
+                                    .when(!info.is_empty(), |d| {
+                                        d.child(
+                                            tipo(div(), t().tipo.caption)
+                                                .id("verif_ritmo")
+                                                .font_features(tnum())
+                                                .text_color(v.tenue())
+                                                .child(info),
+                                        )
+                                    }),
                             )
                             .child(pausar)
                             .child(cancelar),
@@ -215,7 +247,8 @@ impl Casca {
                 let resumo = self.verificacoes_ui.estado.as_ref().and_then(|e| e.resumo.clone());
                 let texto = match &resumo {
                     None => {
-                        tr!("Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.").to_owned()
+                        tr!("Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.")
+                            .to_owned()
                     }
                     Some(r) => {
                         let quando = engine::soulseek::hora_local(r.quando);
@@ -233,6 +266,12 @@ impl Casca {
                         }
                         if r.cancelada {
                             s.push_str(&format!(" · {}", tr!("cancelada")));
+                        }
+                        if r.puladas > 0 {
+                            s.push_str(&trf!(" · {n} já verificadas", n = formatar_num(r.puladas as u64)));
+                        }
+                        if !r.fora.is_empty() {
+                            s.push_str(&trf!(" · fora da rodada: {q}", q = r.fora.join(", ")));
                         }
                         if !r.sem_plugin.is_empty() {
                             let nomes: Vec<&str> = r.sem_plugin.iter().map(|t| t.nome()).collect();
@@ -268,6 +307,17 @@ impl Casca {
                     )
                     .into_any_element()
                 };
+                let de_novo = (resumo.is_some() && !ligadas.is_empty()).then(|| {
+                    self.botao(
+                        "verif_denovo",
+                        Some("rotate-ccw"),
+                        tr!("Verificar tudo de novo"),
+                        false,
+                        v,
+                        cx,
+                        a(AcaoVerif::DeNovo),
+                    )
+                });
                 cartao = cartao.child(
                     div()
                         .flex()
@@ -282,6 +332,7 @@ impl Casca {
                                 .text_color(v.fraco())
                                 .child(texto),
                         )
+                        .children(de_novo)
                         .child(botao),
                 );
             }

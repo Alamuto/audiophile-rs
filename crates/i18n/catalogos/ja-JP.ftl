@@ -13201,10 +13201,6 @@ t-effff663 = ウィッシュリストに保存: ときどき自動で検索さ�
 # tr: 探しても見つからないものを保存しておくと、アプリが自動で検索し、見つかったときに通知します。開いている検索の星でも保存できます。
 t-6cf9cfdf = 探しても見つからないものを保存しておくと、アプリが自動で検索し、見つかったときに通知します。開いている検索の星でも保存できます。
 
-# pt: Ignorado
-# tr: 無視中
-t-2dfb5fda = 無視中
-
 # pt: Ignorado e banido
 # tr: 無視中・ブロック済み
 t-1d83efce = 無視中・ブロック済み
@@ -15269,6 +15265,10 @@ t-8a7aa373 = 戻る (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · 今回の確認から除外: {q}
+t-f81c1a19 = {""} · 今回の確認から除外: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · 対応するプラグインなし: {q}
 t-c1ffeb3d = {""} · 対応するプラグインなし: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · 対応するプラグインなし: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} 件は自動で適用済み
 t-37235977 = {""} · { $n } 件は自動で適用済み
+
+# pt:  · {n} já verificadas
+# tr:  · {n} 件は確認済み
+t-447c0061 = {""} · { $n } 件は確認済み
 
 # pt: (vazio)
 # tr: (空)
@@ -15293,9 +15297,9 @@ t-6bfca34c = トラック全体を承認
 # tr: すべて承認
 t-b32e8ffd = すべて承認
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: まだ検証していません。少し時間がかかります。プラグインのペースに合わせて、一度に1トラックずつ確認します。
-t-ff4f4168 = まだ検証していません。少し時間がかかります。プラグインのペースに合わせて、一度に1トラックずつ確認します。
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: まだ確認していません。初回はプラグインのペースで時間がかかります。その後は変わったものだけです。
+t-bd0f27eb = まだ確認していません。初回はプラグインのペースで時間がかかります。その後は変わったものだけです。
 
 # pt: Automático ou só sugerir
 # tr: 自動、または提案のみ
@@ -15405,6 +15409,10 @@ t-78a53566 = 今すぐ検証
 # tr: 自動で検証
 t-758ea804 = 自動で検証
 
+# pt: Verificar tudo de novo
+# tr: すべてもう一度確認
+t-bf0de00d = すべてもう一度確認
+
 # pt: Versões ({n})
 # tr: バージョン ({n})
 t-2426bbe0 = バージョン ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = { $h }:00 以降
 # tr: キャンセル済み
 t-e550f2ad = キャンセル済み
 
+# pt: falta cerca de {t}
+# tr: 残り約 {t}
+t-74665c12 = 残り約 { $t }
+
+# pt: fora da rodada: {q}
+# tr: 今回の確認から除外: {q}
+t-d4f8e79a = 今回の確認から除外: { $q }
+
+# pt: lento: {q}
+# tr: 遅い: {q}
+t-be179e76 = 遅い: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: インストゥルメンタル
 t-54c08b3c = { $nome }: インストゥルメンタル
+
+# pt: {n} já verificadas
+# tr: {n} 件は確認済み
+t-9f5cb5ba = { $n } 件は確認済み
+
+# pt: {n} por minuto
+# tr: 毎分 {n} 件
+t-6fa6f07c = 毎分 { $n } 件
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · アルバム {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = テーマパックのtokens.tomlを読み込めませんでした({
 # tr: 解除しました: 次の検証で歌詞を探します
 t-aeb803a7 = 解除しました: 次の検証で歌詞を探します
 
+# pt: Ignorado
+# tr: 無視中
+t-2dfb5fda = 無視中
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: インストゥルメンタルとして設定: 歌詞がなくても問題ありません
 t-7a75db77 = インストゥルメンタルとして設定: 歌詞がなくても問題ありません
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } 件承認、{ $f } 件は失敗: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} 件の拒否を解除しました
 t-f229f796 = { $n } 件の拒否を解除しました
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} 件の結果を無視しました
+t-1fca34b3 = { $n } 件の結果を無視しました
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} 件の結果は今後表示されません

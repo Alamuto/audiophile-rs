@@ -13201,10 +13201,6 @@ t-effff663 = Spara på wishlist: söks automatiskt då och då
 # tr: Spara det du letar efter och inte hittar: appen söker själv och meddelar när det dyker upp. Stjärnan på en öppen sökning sparar den också.
 t-6cf9cfdf = Spara det du letar efter och inte hittar: appen söker själv och meddelar när det dyker upp. Stjärnan på en öppen sökning sparar den också.
 
-# pt: Ignorado
-# tr: Ignorerad
-t-2dfb5fda = Ignorerad
-
 # pt: Ignorado e banido
 # tr: Ignorerad och bannad
 t-1d83efce = Ignorerad och bannad
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Tillbaka (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · ute ur omgången: {q}
+t-f81c1a19 = {""} · ute ur omgången: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · inget plugin för: {q}
 t-c1ffeb3d = {""} · inget plugin för: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · inget plugin för: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} tillämpade själva
 t-37235977 = {""} · { $n } tillämpade själva
+
+# pt:  · {n} já verificadas
+# tr:  · {n} redan kontrollerade
+t-447c0061 = {""} · { $n } redan kontrollerade
 
 # pt: (vazio)
 # tr: (tom)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Acceptera hela spåret
 # tr: Acceptera alla
 t-b32e8ffd = Acceptera alla
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Inte kontrollerat än. Det tar en stund: ett spår i taget, i pluginens takt.
-t-ff4f4168 = Inte kontrollerat än. Det tar en stund: ett spår i taget, i pluginens takt.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Inte kontrollerat än. Första gången tar en stund, i pluginernas takt; sedan bara det som ändrats.
+t-bd0f27eb = Inte kontrollerat än. Första gången tar en stund, i pluginernas takt; sedan bara det som ändrats.
 
 # pt: Automático ou só sugerir
 # tr: Automatisk eller bara föreslå
@@ -15405,6 +15409,10 @@ t-78a53566 = Kontrollera nu
 # tr: Kontrollera själv
 t-758ea804 = Kontrollera själv
 
+# pt: Verificar tudo de novo
+# tr: Kontrollera allt igen
+t-bf0de00d = Kontrollera allt igen
+
 # pt: Versões ({n})
 # tr: Versioner ({n})
 t-2426bbe0 = Versioner ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = från kl. { $h }:00
 # tr: avbruten
 t-e550f2ad = avbruten
 
+# pt: falta cerca de {t}
+# tr: cirka {t} kvar
+t-74665c12 = cirka { $t } kvar
+
+# pt: fora da rodada: {q}
+# tr: ute ur omgången: {q}
+t-d4f8e79a = ute ur omgången: { $q }
+
+# pt: lento: {q}
+# tr: långsam: {q}
+t-be179e76 = långsam: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumental
 t-54c08b3c = { $nome }: instrumental
+
+# pt: {n} já verificadas
+# tr: {n} redan kontrollerade
+t-9f5cb5ba = { $n } redan kontrollerade
+
+# pt: {n} por minuto
+# tr: {n} per minut
+t-6fa6f07c = { $n } per minut
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Temapaketets tokens.toml kunde inte läsas in ({ $e }); använder s
 # tr: Avmarkerad: nästa kontroll letar efter låttexten
 t-aeb803a7 = Avmarkerad: nästa kontroll letar efter låttexten
 
+# pt: Ignorado
+# tr: Ignorerad
+t-2dfb5fda = Ignorerad
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Markerad som instrumental: utan låttext är bra
 t-7a75db77 = Markerad som instrumental: utan låttext är bra
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } accepterad(e), { $f } inte: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} glömd(a) avvisning(ar)
 t-f229f796 = { $n } glömd(a) avvisning(ar)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} resultat ignorerade
+t-1fca34b3 = { $n } resultat ignorerade
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} resultat kommer inte tillbaka

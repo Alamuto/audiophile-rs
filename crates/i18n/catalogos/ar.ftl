@@ -13201,10 +13201,6 @@ t-effff663 = الحفظ في wishlist: يُبحث عنه تلقائيًا من �
 # tr: احفظ ما تبحث عنه ولا تجده: يبحث التطبيق تلقائيًا وينبّهك عند ظهوره. والنجمة في بحث مفتوح تحفظه أيضًا.
 t-6cf9cfdf = احفظ ما تبحث عنه ولا تجده: يبحث التطبيق تلقائيًا وينبّهك عند ظهوره. والنجمة في بحث مفتوح تحفظه أيضًا.
 
-# pt: Ignorado
-# tr: متجاهَل
-t-2dfb5fda = متجاهَل
-
 # pt: Ignorado e banido
 # tr: متجاهَل ومحظور
 t-1d83efce = متجاهَل ومحظور
@@ -15269,6 +15265,10 @@ t-8a7aa373 = رجوع (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · خارج الجولة: {q}
+t-f81c1a19 = {""} · خارج الجولة: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · لا توجد إضافة لـ: {q}
 t-c1ffeb3d = {""} · لا توجد إضافة لـ: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · لا توجد إضافة لـ: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} طُبّقت تلقائيًا
 t-37235977 = {""} · { $n } طُبّقت تلقائيًا
+
+# pt:  · {n} já verificadas
+# tr:  · {n} تم فحصها
+t-447c0061 = {""} · { $n } تم فحصها
 
 # pt: (vazio)
 # tr: (فارغ)
@@ -15293,9 +15297,9 @@ t-6bfca34c = قبول المقطع كاملًا
 # tr: قبول الكل
 t-b32e8ffd = قبول الكل
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: لم يتم التحقق بعد. يستغرق وقتًا: مقطع واحد في كل مرة، بإيقاع الإضافات.
-t-ff4f4168 = لم يتم التحقق بعد. يستغرق وقتًا: مقطع واحد في كل مرة، بإيقاع الإضافات.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: لم يتم الفحص بعد. المرة الأولى تستغرق وقتًا بوتيرة الإضافات؛ وبعدها فقط ما تغيّر.
+t-bd0f27eb = لم يتم الفحص بعد. المرة الأولى تستغرق وقتًا بوتيرة الإضافات؛ وبعدها فقط ما تغيّر.
 
 # pt: Automático ou só sugerir
 # tr: تلقائي أو اقتراح فقط
@@ -15405,6 +15409,10 @@ t-78a53566 = تحقق الآن
 # tr: تحقق تلقائي
 t-758ea804 = تحقق تلقائي
 
+# pt: Verificar tudo de novo
+# tr: افحص كل شيء من جديد
+t-bf0de00d = افحص كل شيء من جديد
+
 # pt: Versões ({n})
 # tr: النسخ ({n})
 t-2426bbe0 = النسخ ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = من الساعة { $h }:00
 # tr: ملغاة
 t-e550f2ad = ملغاة
 
+# pt: falta cerca de {t}
+# tr: يتبقى نحو {t}
+t-74665c12 = يتبقى نحو { $t }
+
+# pt: fora da rodada: {q}
+# tr: خارج الجولة: {q}
+t-d4f8e79a = خارج الجولة: { $q }
+
+# pt: lento: {q}
+# tr: بطيء: {q}
+t-be179e76 = بطيء: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: مقطع آلي
 t-54c08b3c = { $nome }: مقطع آلي
+
+# pt: {n} já verificadas
+# tr: {n} تم فحصها
+t-9f5cb5ba = { $n } تم فحصها
+
+# pt: {n} por minuto
+# tr: {n} في الدقيقة
+t-6fa6f07c = { $n } في الدقيقة
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · الألبوم {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = تعذّر تحميل tokens.toml في حزمة السمة ({ $e })
 # tr: أُلغيت العلامة: التحقق القادم سيبحث عن الكلمات
 t-aeb803a7 = أُلغيت العلامة: التحقق القادم سيبحث عن الكلمات
 
+# pt: Ignorado
+# tr: متجاهَل
+t-2dfb5fda = متجاهَل
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: عُلِّم كمقطع آلي: لا بأس بغياب الكلمات
 t-7a75db77 = عُلِّم كمقطع آلي: لا بأس بغياب الكلمات
@@ -16552,6 +16584,10 @@ t-cab0d37c = تم قبول { $n }، وفشل { $f }: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: نُسي {n} رفض
 t-f229f796 = نُسي { $n } رفض
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: تم تجاهل {n} نتيجة
+t-1fca34b3 = تم تجاهل { $n } نتيجة
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} نتيجة لن تعود بعد الآن

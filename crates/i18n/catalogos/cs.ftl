@@ -13201,10 +13201,6 @@ t-effff663 = Uložit do wishlistu: hledá se samo čas od času
 # tr: Uložte, co hledáte a nemůžete najít: aplikace hledá sama a upozorní vás, až se to objeví. Uloží i hvězdička u otevřeného hledání.
 t-6cf9cfdf = Uložte, co hledáte a nemůžete najít: aplikace hledá sama a upozorní vás, až se to objeví. Uloží i hvězdička u otevřeného hledání.
 
-# pt: Ignorado
-# tr: Ignorován
-t-2dfb5fda = Ignorován
-
 # pt: Ignorado e banido
 # tr: Ignorován a zablokován
 t-1d83efce = Ignorován a zablokován
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Zpět (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · mimo kolo: {q}
+t-f81c1a19 = {""} · mimo kolo: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · bez pluginu pro: {q}
 t-c1ffeb3d = {""} · bez pluginu pro: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · bez pluginu pro: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} použito automaticky
 t-37235977 = {""} · { $n } použito automaticky
+
+# pt:  · {n} já verificadas
+# tr:  · {n} už zkontrolováno
+t-447c0061 = {""} · { $n } už zkontrolováno
 
 # pt: (vazio)
 # tr: (prázdné)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Přijmout celou skladbu
 # tr: Přijmout vše
 t-b32e8ffd = Přijmout vše
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Zatím nezkontrolováno. Chvíli to potrvá: jedna skladba po druhé, podle tempa pluginů.
-t-ff4f4168 = Zatím nezkontrolováno. Chvíli to potrvá: jedna skladba po druhé, podle tempa pluginů.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Zatím nezkontrolováno. Poprvé to chvíli trvá, v tempu pluginů; pak už jen to, co se změnilo.
+t-bd0f27eb = Zatím nezkontrolováno. Poprvé to chvíli trvá, v tempu pluginů; pak už jen to, co se změnilo.
 
 # pt: Automático ou só sugerir
 # tr: Automaticky, nebo jen navrhovat
@@ -15405,6 +15409,10 @@ t-78a53566 = Zkontrolovat teď
 # tr: Kontrolovat samo
 t-758ea804 = Kontrolovat samo
 
+# pt: Verificar tudo de novo
+# tr: Zkontrolovat vše znovu
+t-bf0de00d = Zkontrolovat vše znovu
+
 # pt: Versões ({n})
 # tr: Verze ({n})
 t-2426bbe0 = Verze ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = od { $h }:00
 # tr: zrušeno
 t-e550f2ad = zrušeno
 
+# pt: falta cerca de {t}
+# tr: zbývá asi {t}
+t-74665c12 = zbývá asi { $t }
+
+# pt: fora da rodada: {q}
+# tr: mimo kolo: {q}
+t-d4f8e79a = mimo kolo: { $q }
+
+# pt: lento: {q}
+# tr: pomalý: {q}
+t-be179e76 = pomalý: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumentál
 t-54c08b3c = { $nome }: instrumentál
+
+# pt: {n} já verificadas
+# tr: {n} už zkontrolováno
+t-9f5cb5ba = { $n } už zkontrolováno
+
+# pt: {n} por minuto
+# tr: {n} za minutu
+t-6fa6f07c = { $n } za minutu
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Soubor tokens.toml z balíčku motivu se nenačetl ({ $e }); použi
 # tr: Odškrtnuto: příští kontrola bude hledat text
 t-aeb803a7 = Odškrtnuto: příští kontrola bude hledat text
 
+# pt: Ignorado
+# tr: Ignorován
+t-2dfb5fda = Ignorován
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Označeno jako instrumentál: bez textu je v pořádku
 t-7a75db77 = Označeno jako instrumentál: bez textu je v pořádku
@@ -16552,6 +16584,10 @@ t-cab0d37c = přijato { $n }, nepřijato { $f }: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: zapomenutých odmítnutí: {n}
 t-f229f796 = zapomenutých odmítnutí: { $n }
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: Ignorováno výsledků: {n}
+t-1fca34b3 = Ignorováno výsledků: { $n }
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} výsledků se už nevrátí

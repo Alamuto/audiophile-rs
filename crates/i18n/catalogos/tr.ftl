@@ -13201,10 +13201,6 @@ t-effff663 = İstek listesine kaydet: arada bir kendiliğinden aranır
 # tr: Aradığınız ama bulamadığınızı kaydedin: uygulama kendiliğinden arar ve göründüğünde haber verir. Açık bir aramadaki yıldız da kaydeder.
 t-6cf9cfdf = Aradığınız ama bulamadığınızı kaydedin: uygulama kendiliğinden arar ve göründüğünde haber verir. Açık bir aramadaki yıldız da kaydeder.
 
-# pt: Ignorado
-# tr: Yok sayılıyor
-t-2dfb5fda = Yok sayılıyor
-
 # pt: Ignorado e banido
 # tr: Yok sayılıyor ve engellendi
 t-1d83efce = Yok sayılıyor ve engellendi
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Geri (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · turun dışında: {q}
+t-f81c1a19 = {""} · turun dışında: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · şunun için eklenti yok: {q}
 t-c1ffeb3d = {""} · şunun için eklenti yok: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · şunun için eklenti yok: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} tanesi kendiliğinden uygulandı
 t-37235977 = {""} · { $n } tanesi kendiliğinden uygulandı
+
+# pt:  · {n} já verificadas
+# tr:  · {n} zaten denetlendi
+t-447c0061 = {""} · { $n } zaten denetlendi
 
 # pt: (vazio)
 # tr: (boş)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Tüm parçayı kabul et
 # tr: Tümünü kabul et
 t-b32e8ffd = Tümünü kabul et
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Henüz kontrol edilmedi. Biraz sürer: eklentilerin hızında, parça parça.
-t-ff4f4168 = Henüz kontrol edilmedi. Biraz sürer: eklentilerin hızında, parça parça.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Henüz denetlenmedi. İlk sefer eklentilerin hızında biraz sürer; sonra yalnızca değişenler.
+t-bd0f27eb = Henüz denetlenmedi. İlk sefer eklentilerin hızında biraz sürer; sonra yalnızca değişenler.
 
 # pt: Automático ou só sugerir
 # tr: Otomatik ya da yalnızca öner
@@ -15405,6 +15409,10 @@ t-78a53566 = Şimdi kontrol et
 # tr: Kendi kendine kontrol et
 t-758ea804 = Kendi kendine kontrol et
 
+# pt: Verificar tudo de novo
+# tr: Hepsini yeniden denetle
+t-bf0de00d = Hepsini yeniden denetle
+
 # pt: Versões ({n})
 # tr: Sürümler ({n})
 t-2426bbe0 = Sürümler ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = { $h }:00'dan itibaren
 # tr: iptal edildi
 t-e550f2ad = iptal edildi
 
+# pt: falta cerca de {t}
+# tr: yaklaşık {t} kaldı
+t-74665c12 = yaklaşık { $t } kaldı
+
+# pt: fora da rodada: {q}
+# tr: turun dışında: {q}
+t-d4f8e79a = turun dışında: { $q }
+
+# pt: lento: {q}
+# tr: yavaş: {q}
+t-be179e76 = yavaş: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: enstrümantal
 t-54c08b3c = { $nome }: enstrümantal
+
+# pt: {n} já verificadas
+# tr: {n} zaten denetlendi
+t-9f5cb5ba = { $n } zaten denetlendi
+
+# pt: {n} por minuto
+# tr: dakikada {n}
+t-6fa6f07c = dakikada { $n }
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · albüm {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Tema paketinin tokens.toml dosyası yüklenemedi ({ $e }); varsayı
 # tr: İşaret kaldırıldı: sonraki kontrol şarkı sözü arayacak
 t-aeb803a7 = İşaret kaldırıldı: sonraki kontrol şarkı sözü arayacak
 
+# pt: Ignorado
+# tr: Yok sayılıyor
+t-2dfb5fda = Yok sayılıyor
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Enstrümantal olarak işaretlendi: şarkı sözü olmaması uygun
 t-7a75db77 = Enstrümantal olarak işaretlendi: şarkı sözü olmaması uygun
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } kabul edildi, { $f } hayır: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} red unutuldu
 t-f229f796 = { $n } red unutuldu
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} sonuç yok sayıldı
+t-1fca34b3 = { $n } sonuç yok sayıldı
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} sonuç bir daha dönmeyecek

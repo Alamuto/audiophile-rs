@@ -13201,10 +13201,6 @@ t-effff663 = Enregistrer dans la wishlist : recherché automatiquement de temps 
 # tr: Enregistrez ce que vous cherchez sans le trouver : l'app cherche toute seule et vous prévient quand cela apparaît. L'étoile sur une recherche ouverte l'enregistre aussi.
 t-6cf9cfdf = Enregistrez ce que vous cherchez sans le trouver : l'app cherche toute seule et vous prévient quand cela apparaît. L'étoile sur une recherche ouverte l'enregistre aussi.
 
-# pt: Ignorado
-# tr: Ignoré
-t-2dfb5fda = Ignoré
-
 # pt: Ignorado e banido
 # tr: Ignoré et banni
 t-1d83efce = Ignoré et banni
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Retour (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · hors de la tournée : {q}
+t-f81c1a19 = {""} · hors de la tournée : { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · aucun plugin pour : {q}
 t-c1ffeb3d = {""} · aucun plugin pour : { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · aucun plugin pour : { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} appliqués seuls
 t-37235977 = {""} · { $n } appliqués seuls
+
+# pt:  · {n} já verificadas
+# tr:  · {n} déjà vérifiées
+t-447c0061 = {""} · { $n } déjà vérifiées
 
 # pt: (vazio)
 # tr: (vide)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Accepter toute la piste
 # tr: Tout accepter
 t-b32e8ffd = Tout accepter
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Pas encore vérifié. Cela prend du temps : une piste à la fois, au rythme des plugins.
-t-ff4f4168 = Pas encore vérifié. Cela prend du temps : une piste à la fois, au rythme des plugins.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Pas encore vérifié. La première fois prend du temps, au rythme des plugins ; ensuite, seulement ce qui a changé.
+t-bd0f27eb = Pas encore vérifié. La première fois prend du temps, au rythme des plugins ; ensuite, seulement ce qui a changé.
 
 # pt: Automático ou só sugerir
 # tr: Automatique ou suggestion seule
@@ -15405,6 +15409,10 @@ t-78a53566 = Vérifier maintenant
 # tr: Vérifier seul
 t-758ea804 = Vérifier seul
 
+# pt: Verificar tudo de novo
+# tr: Tout revérifier
+t-bf0de00d = Tout revérifier
+
 # pt: Versões ({n})
 # tr: Versions ({n})
 t-2426bbe0 = Versions ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = à partir de { $h } h
 # tr: annulée
 t-e550f2ad = annulée
 
+# pt: falta cerca de {t}
+# tr: encore environ {t}
+t-74665c12 = encore environ { $t }
+
+# pt: fora da rodada: {q}
+# tr: hors de la tournée : {q}
+t-d4f8e79a = hors de la tournée : { $q }
+
+# pt: lento: {q}
+# tr: lent : {q}
+t-be179e76 = lent : { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome} : instrumental
 t-54c08b3c = { $nome } : instrumental
+
+# pt: {n} já verificadas
+# tr: {n} déjà vérifiées
+t-9f5cb5ba = { $n } déjà vérifiées
+
+# pt: {n} por minuto
+# tr: {n} par minute
+t-6fa6f07c = { $n } par minute
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = Le tokens.toml du pack de thème n'a pas pu être chargé ({ $e }) 
 # tr: Décochée : la prochaine vérification cherche les paroles
 t-aeb803a7 = Décochée : la prochaine vérification cherche les paroles
 
+# pt: Ignorado
+# tr: Ignoré
+t-2dfb5fda = Ignoré
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Marquée comme instrumentale : sans paroles, c'est bon
 t-7a75db77 = Marquée comme instrumentale : sans paroles, c'est bon
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } accepté(s), { $f } non : { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} refus oublié(s)
 t-f229f796 = { $n } refus oublié(s)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} résultat(s) ignoré(s)
+t-1fca34b3 = { $n } résultat(s) ignoré(s)
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} résultat(s) ne reviendront plus

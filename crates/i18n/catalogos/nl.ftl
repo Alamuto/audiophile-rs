@@ -13201,10 +13201,6 @@ t-effff663 = Opslaan op de verlanglijst: wordt af en toe automatisch gezocht
 # tr: Bewaar wat je zoekt en niet kunt vinden: de app zoekt zelf en meldt het zodra het opduikt. De ster bij een geopende zoekopdracht slaat het ook op.
 t-6cf9cfdf = Bewaar wat je zoekt en niet kunt vinden: de app zoekt zelf en meldt het zodra het opduikt. De ster bij een geopende zoekopdracht slaat het ook op.
 
-# pt: Ignorado
-# tr: Genegeerd
-t-2dfb5fda = Genegeerd
-
 # pt: Ignorado e banido
 # tr: Genegeerd en geblokkeerd
 t-1d83efce = Genegeerd en geblokkeerd
@@ -15269,6 +15265,10 @@ t-8a7aa373 = Terug (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · uit de ronde: {q}
+t-f81c1a19 = {""} · uit de ronde: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · geen plugin voor: {q}
 t-c1ffeb3d = {""} · geen plugin voor: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · geen plugin voor: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} automatisch toegepast
 t-37235977 = {""} · { $n } automatisch toegepast
+
+# pt:  · {n} já verificadas
+# tr:  · {n} al gecontroleerd
+t-447c0061 = {""} · { $n } al gecontroleerd
 
 # pt: (vazio)
 # tr: (leeg)
@@ -15293,9 +15297,9 @@ t-6bfca34c = Hele nummer accepteren
 # tr: Alles accepteren
 t-b32e8ffd = Alles accepteren
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: Nog niet gecontroleerd. Dit duurt even: één nummer tegelijk, in het tempo van de plugins.
-t-ff4f4168 = Nog niet gecontroleerd. Dit duurt even: één nummer tegelijk, in het tempo van de plugins.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Nog niet gecontroleerd. De eerste keer duurt even, in het tempo van de plug-ins; daarna alleen wat veranderd is.
+t-bd0f27eb = Nog niet gecontroleerd. De eerste keer duurt even, in het tempo van de plug-ins; daarna alleen wat veranderd is.
 
 # pt: Automático ou só sugerir
 # tr: Automatisch of alleen voorstellen
@@ -15405,6 +15409,10 @@ t-78a53566 = Nu controleren
 # tr: Alleen controleren
 t-758ea804 = Alleen controleren
 
+# pt: Verificar tudo de novo
+# tr: Alles opnieuw controleren
+t-bf0de00d = Alles opnieuw controleren
+
 # pt: Versões ({n})
 # tr: Versies ({n})
 t-2426bbe0 = Versies ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = vanaf { $h }:00 uur
 # tr: geannuleerd
 t-e550f2ad = geannuleerd
 
+# pt: falta cerca de {t}
+# tr: nog ongeveer {t}
+t-74665c12 = nog ongeveer { $t }
+
+# pt: fora da rodada: {q}
+# tr: uit de ronde: {q}
+t-d4f8e79a = uit de ronde: { $q }
+
+# pt: lento: {q}
+# tr: traag: {q}
+t-be179e76 = traag: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: instrumentaal
 t-54c08b3c = { $nome }: instrumentaal
+
+# pt: {n} já verificadas
+# tr: {n} al gecontroleerd
+t-9f5cb5ba = { $n } al gecontroleerd
+
+# pt: {n} por minuto
+# tr: {n} per minuut
+t-6fa6f07c = { $n } per minuut
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · album {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = De tokens.toml van het themapakket is niet geladen ({ $e }); de sta
 # tr: Uitgevinkt: de volgende controle zoekt de songtekst
 t-aeb803a7 = Uitgevinkt: de volgende controle zoekt de songtekst
 
+# pt: Ignorado
+# tr: Genegeerd
+t-2dfb5fda = Genegeerd
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: Gemarkeerd als instrumentaal: zonder songtekst is prima
 t-7a75db77 = Gemarkeerd als instrumentaal: zonder songtekst is prima
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } geaccepteerd, { $f } niet: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} vergeten weigering(en)
 t-f229f796 = { $n } vergeten weigering(en)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} resultaat/resultaten genegeerd
+t-1fca34b3 = { $n } resultaat/resultaten genegeerd
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} resultaat/resultaten komen niet meer terug

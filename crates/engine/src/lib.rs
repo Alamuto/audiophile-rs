@@ -164,6 +164,7 @@ struct Interno {
     catalogo: Mutex<Option<Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>>>,
     /// Quem responde às verificações da biblioteca (os plugins; trocável nos testes e na bancada).
     verif_fontes: Mutex<Option<Arc<dyn verificacoes::fontes::Fontes>>>,
+    verif_contas: Mutex<Option<verificacoes::rodada::Contas>>,
 }
 
 /// O resultado de uma procura de substitutas numa playlist.
@@ -225,6 +226,7 @@ impl Motor {
             controle_remoto: std::sync::atomic::AtomicBool::new(false),
             catalogo: Mutex::new(None),
             verif_fontes: Mutex::new(None),
+            verif_contas: Mutex::new(None),
             rede_aparelhos: Mutex::new(sync::ponto::Rede::Internet),
         })))
     }

@@ -23,6 +23,15 @@ A tela Verificações pergunta SOMENTE aos plugins (nunca ao Soulseek nem às fo
 - **Letras**: os `lyrics`. Para dizer que a faixa é instrumental (sem letra, e isso está certo), o plugin grava um
   `.lrc` ou `.txt` só com `[instrumental]` (ou `instrumental`, ou `[au:instrumental]`).
 
+Como as verificações chamam os plugins: cada plugin tem a sua fila, no máximo 2 chamadas juntas e 1,2 s entre o
+começo de duas; no total, até 4 juntas, sempre deixando uma vaga da mesa para os downloads da pessoa. Um erro com
+"429", "rate limit", "too many", "espere", "aguarde" ou "try again later" no texto faz só esse plugin esperar (30 s,
+dobrando até 5 min) e tentar de novo. Três falhas seguidas (erro ou prazo estourado) tiram o plugin da rodada,
+com aviso na tela. O que já foi verificado com os mesmos plugins (id e `version`) não é perguntado de novo por 30
+dias, até o arquivo mudar ou um plugin entrar ou mudar de versão; a mesma procura de versões (artista e título)
+vale para as faixas iguais. Os `metadata` e `lyrics` continuam recebendo a cópia inteira do arquivo: podem ouvir o
+áudio e gravam nela.
+
 ## Capas e fotos
 
 O app aproveita as imagens dos plugins sem que eles precisem de nada novo:

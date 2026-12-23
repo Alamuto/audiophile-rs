@@ -13201,10 +13201,6 @@ t-effff663 = שמירה ברשימת המשאלות: מחופש אוטומטית
 # tr: שמרו את מה שאתם מחפשים ולא מוצאים: האפליקציה מחפשת בעצמה ומודיעה כשזה מופיע. גם הכוכב בחיפוש פתוח שומר.
 t-6cf9cfdf = שמרו את מה שאתם מחפשים ולא מוצאים: האפליקציה מחפשת בעצמה ומודיעה כשזה מופיע. גם הכוכב בחיפוש פתוח שומר.
 
-# pt: Ignorado
-# tr: מתעלמים
-t-2dfb5fda = מתעלמים
-
 # pt: Ignorado e banido
 # tr: מתעלמים וחסום
 t-1d83efce = מתעלמים וחסום
@@ -15269,6 +15265,10 @@ t-8a7aa373 = חזרה (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
+# pt:  · fora da rodada: {q}
+# tr:  · מחוץ לסבב: {q}
+t-f81c1a19 = {""} · מחוץ לסבב: { $q }
+
 # pt:  · sem plugin para: {q}
 # tr:  · אין תוסף עבור: {q}
 t-c1ffeb3d = {""} · אין תוסף עבור: { $q }
@@ -15276,6 +15276,10 @@ t-c1ffeb3d = {""} · אין תוסף עבור: { $q }
 # pt:  · {n} aplicados sozinhos
 # tr:  · {n} הוחלו אוטומטית
 t-37235977 = {""} · { $n } הוחלו אוטומטית
+
+# pt:  · {n} já verificadas
+# tr:  · {n} כבר נבדקו
+t-447c0061 = {""} · { $n } כבר נבדקו
 
 # pt: (vazio)
 # tr: (ריק)
@@ -15293,9 +15297,9 @@ t-6bfca34c = אשר את כל הרצועה
 # tr: אשר הכול
 t-b32e8ffd = אשר הכול
 
-# pt: Ainda não verificou. Leva um tempo: uma faixa por vez, no ritmo dos plugins.
-# tr: עוד לא נבדק. זה לוקח זמן: רצועה אחת בכל פעם, בקצב של התוספים.
-t-ff4f4168 = עוד לא נבדק. זה לוקח זמן: רצועה אחת בכל פעם, בקצב של התוספים.
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: עדיין לא נבדק. בפעם הראשונה זה לוקח זמן, בקצב התוספים; אחר כך רק מה שהשתנה.
+t-bd0f27eb = עדיין לא נבדק. בפעם הראשונה זה לוקח זמן, בקצב התוספים; אחר כך רק מה שהשתנה.
 
 # pt: Automático ou só sugerir
 # tr: אוטומטי או הצעה בלבד
@@ -15405,6 +15409,10 @@ t-78a53566 = בדוק עכשיו
 # tr: בדיקה אוטומטית
 t-758ea804 = בדיקה אוטומטית
 
+# pt: Verificar tudo de novo
+# tr: לבדוק הכול מחדש
+t-bf0de00d = לבדוק הכול מחדש
+
 # pt: Versões ({n})
 # tr: גרסאות ({n})
 t-2426bbe0 = גרסאות ({ $n })
@@ -15425,9 +15433,29 @@ t-7ec34122 = מ־{ $h }:00 ואילך
 # tr: בוטל
 t-e550f2ad = בוטל
 
+# pt: falta cerca de {t}
+# tr: נותרו בערך {t}
+t-74665c12 = נותרו בערך { $t }
+
+# pt: fora da rodada: {q}
+# tr: מחוץ לסבב: {q}
+t-d4f8e79a = מחוץ לסבב: { $q }
+
+# pt: lento: {q}
+# tr: איטי: {q}
+t-be179e76 = איטי: { $q }
+
 # pt: {nome}: instrumental
 # tr: {nome}: אינסטרומנטלי
 t-54c08b3c = { $nome }: אינסטרומנטלי
+
+# pt: {n} já verificadas
+# tr: {n} כבר נבדקו
+t-9f5cb5ba = { $n } כבר נבדקו
+
+# pt: {n} por minuto
+# tr: {n} לדקה
+t-6fa6f07c = { $n } לדקה
 
 # pt: {plugin} · álbum {album}
 # tr: {plugin} · אלבום {album}
@@ -16521,6 +16549,10 @@ t-f936d01c = קובץ tokens.toml של חבילת הערכת הנושא לא נ�
 # tr: סומן כבוטל: הבדיקה הבאה תחפש מילים
 t-aeb803a7 = סומן כבוטל: הבדיקה הבאה תחפש מילים
 
+# pt: Ignorado
+# tr: מתעלמים
+t-2dfb5fda = מתעלמים
+
 # pt: Marcada como instrumental: sem letra está ok
 # tr: סומן כאינסטרומנטלי: בלי מילים זה בסדר
 t-7a75db77 = סומן כאינסטרומנטלי: בלי מילים זה בסדר
@@ -16552,6 +16584,10 @@ t-cab0d37c = { $n } אושרו, { $f } נכשלו: { $e }
 # pt: {n} recusa(s) esquecida(s)
 # tr: {n} דחייה(ות) נשכחו
 t-f229f796 = { $n } דחייה(ות) נשכחו
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} תוצאות הוסתרו
+t-1fca34b3 = { $n } תוצאות הוסתרו
 
 # pt: {n} resultado(s) não voltam mais
 # tr: {n} תוצאות לא יחזרו עוד
