@@ -206,6 +206,8 @@ fn transporte() -> iroh::endpoint::QuicTransportConfig {
         .stream_receive_window(iroh::endpoint::VarInt::from_u32(16 << 20))
         .receive_window(iroh::endpoint::VarInt::from_u32(32 << 20))
         .send_window(64 << 20)
+        // o protocolo só usa fluxos nos dois sentidos: ninguém leria o que chegasse por um destes
+        .max_concurrent_uni_streams(0u32.into())
         .build()
 }
 

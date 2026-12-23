@@ -589,3 +589,100 @@ async fn celular_guarda_o_pc_e_retoma_os_eventos() {
     );
     c.fim().await;
 }
+
+/// Um par qualquer, sem o cliente do aparelho no meio.
+async fn bruto() -> iroh::Endpoint {
+    sync::ponto::abrir(
+        sync::SecretKey::generate(),
+        Rede::Loopback,
+        vec![sync::protocolo::ALPN.to_vec()],
+    )
+    .await
+    .unwrap()
+}
+
+async fn saude(conn: &iroh::endpoint::Connection) -> bool {
+    let Ok((mut s, mut r)) = conn.open_bi().await else {
+        return false;
+    };
+    sync::quadro::escrever(&mut s, &Chamada::agora(Operacao::Saude))
+        .await
+        .is_ok()
+        && matches!(
+            sync::quadro::ler::<sync::protocolo::Resposta>(&mut r).await,
+            Ok(Some(sync::protocolo::Resposta::Ok { .. }))
+        )
+}
+
+/// S3: quem não foi permitido não faz o PC reservar memória com um cabeçalho só; o permitido manda quadros grandes.
+#[tokio::test]
+async fn quadro_grande_so_de_quem_foi_permitido() {
+    let c = cena("quadro-grande").await;
+    let ep = bruto().await;
+    let conn = ep.connect(c.pc.endereco(), sync::protocolo::ALPN).await.unwrap();
+    let (mut s, mut r) = conn.open_bi().await.unwrap();
+    // 4 MiB declarados e nenhum byte do corpo: a recusa vem na hora, sem esperar por ele
+    s.write_all(&(4u32 << 20).to_le_bytes()).await.unwrap();
+    let resposta = tokio::time::timeout(
+        std::time::Duration::from_secs(10),
+        sync::quadro::ler::<sync::protocolo::Resposta>(&mut r),
+    )
+    .await
+    .expect("recusado sem esperar o corpo");
+    assert!(matches!(
+        resposta,
+        Ok(Some(sync::protocolo::Resposta::Erro(e))) if e.codigo == codigos::PEDIDO_INVALIDO
+    ));
+    assert!(saude(&conn).await, "a conexão continua servindo");
+
+    let ap = c.pareado("pixel").await;
+    let consulta = "é".repeat(100_000);
+    let r = ap
+        .chamar(serde_json::from_value(json!({"op": "pedir", "consulta": consulta})).unwrap())
+        .await
+        .unwrap();
+    assert_eq!(r["consulta"].as_str(), Some(consulta.as_str()));
+    ep.close().await;
+    c.fim().await;
+}
+
+/// S3: teto de fluxos por conexão e de conexões para quem não foi permitido.
+#[tokio::test]
+async fn desconhecidos_nao_tomam_o_pc() {
+    let c = cena("tetos").await;
+    let ep = bruto().await;
+    let conn = ep.connect(c.pc.endereco(), sync::protocolo::ALPN).await.unwrap();
+    let mut presos = Vec::new();
+    for _ in 0..20 {
+        let (mut s, r) = conn.open_bi().await.unwrap();
+        // cabeçalho pela metade: o fluxo fica aberto esperando
+        s.write_all(&[1]).await.unwrap();
+        presos.push((s, r));
+    }
+    let mut recusados = 0;
+    for (_, r) in &mut presos {
+        let mut b = [0u8; 1];
+        if let Ok(x) = tokio::time::timeout(std::time::Duration::from_millis(200), r.read(&mut b)).await {
+            assert!(x.is_err(), "recusado com reset");
+            recusados += 1;
+        }
+    }
+    assert_eq!(recusados, 12, "20 fluxos, com teto de 8");
+    drop(presos);
+
+    // o aparelho permitido não perde a conexão para a enxurrada
+    let ap = c.pareado("pixel").await;
+    let mut v = vec![conn];
+    for _ in 0..70 {
+        let n = ep.connect(c.pc.endereco(), sync::protocolo::ALPN).await.unwrap();
+        assert!(saude(&n).await, "a mais nova sempre entra");
+        v.push(n);
+    }
+    tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+    let vivas = v.iter().filter(|c| c.close_reason().is_none()).count();
+    assert!((63..=64).contains(&vivas), "{vivas} vivas");
+    assert!(v[0].close_reason().is_some(), "saiu a mais antiga");
+    assert!(ap.chamar(Operacao::Estado).await.is_ok());
+    ep.close().await;
+    c.fim().await;
+}

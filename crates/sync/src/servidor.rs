@@ -54,6 +54,14 @@ const ESPERA_CONVERSAO: Duration = Duration::from_secs(30);
 /// Prioridade do streaming no QUIC, acima das baixadas (0) na mesma conexão.
 const PRIORIDADE_OUVIR: i32 = 10;
 
+/// Conexões de quem não foi permitido (chaves novas, pendentes, revogados) ao mesmo tempo, de todas as origens:
+/// criar uma chave não custa nada. Passando disto, sai a mais antiga: quem está pareando agora entra.
+const MAX_DESCONHECIDAS: usize = 64;
+/// Fluxos ao mesmo tempo numa conexão dessas.
+const FLUXOS_DE_DESCONHECIDO: usize = 8;
+/// O que uma conexão dessas pode ter a caminho sem ser lido (o de um aparelho permitido é bem maior).
+const JANELA_DE_DESCONHECIDO: u32 = 256 * 1024;
+
 /// O que o motor faz pelos aparelhos.
 pub trait Hub: Send + Sync + 'static {
     /// Uma operação de um aparelho permitido (o acesso já foi conferido). Pode bloquear: roda fora
@@ -137,6 +145,14 @@ impl Crescendo {
         match *self.tx.borrow() {
             Etapa::Pronto(n) => Some(n),
             _ => None,
+        }
+    }
+
+    /// Quantos bytes já há (ou o tamanho final).
+    pub fn bytes(&self) -> u64 {
+        match *self.tx.borrow() {
+            Etapa::Andando(n) | Etapa::Pronto(n) => n,
+            Etapa::Falhou(_) => 0,
         }
     }
 
@@ -236,6 +252,8 @@ struct Nucleo {
     nome: String,
     parear_ligado: AtomicBool,
     conexoes: Mutex<HashMap<String, Vec<Connection>>>,
+    /// As de quem não estava permitido ao conectar, da mais antiga para a mais nova.
+    desconhecidas: Mutex<VecDeque<Connection>>,
     eventos: watch::Sender<i64>,
     ritmo: Mutex<HashMap<String, VecDeque<Instant>>>,
     /// Fluxos de streaming abertos por aparelho.
@@ -325,6 +343,26 @@ impl Nucleo {
 
     fn aparelho(&self, id: &str) -> Result<Option<Aparelho>, ErroRemoto> {
         Ok(self.com_banco(|b| b.aparelho(id)).map_err(interno)?.map(Aparelho::from))
+    }
+
+    fn permitido(&self, id: &str) -> bool {
+        matches!(self.aparelho(id), Ok(Some(a)) if a.estado == EstadoAparelho::Permitido)
+    }
+
+    /// Guarda a conexão de quem não está permitido e fecha a mais antiga delas se passou do teto. Quem foi permitido
+    /// depois de conectar só sai da conta.
+    fn entrou_desconhecida(&self, conn: &Connection) {
+        conn.set_receive_window(JANELA_DE_DESCONHECIDO.into());
+        let sai = {
+            let mut v = self.desconhecidas.lock().unwrap();
+            v.push_back(conn.clone());
+            (v.len() > MAX_DESCONHECIDAS).then(|| v.pop_front()).flatten()
+        };
+        if let Some(c) = sai
+            && !self.permitido(&c.remote_id().to_string())
+        {
+            c.close(2u32.into(), b"cheio");
+        }
     }
 
     fn ritmo(&self, id: &str) -> Result<(), ErroRemoto> {
@@ -770,7 +808,12 @@ impl Nucleo {
     }
 
     async fn fluxo(self: Arc<Self>, id: String, mut s: SendStream, mut r: RecvStream) {
-        let c = match tokio::time::timeout(ESPERA_CHAMADA, quadro::ler::<Chamada>(&mut r)).await {
+        let c = match tokio::time::timeout(
+            ESPERA_CHAMADA,
+            quadro::ler_de::<Chamada>(&mut r, || self.permitido(&id)),
+        )
+        .await
+        {
             Ok(Ok(Some(c))) => c,
             Ok(Ok(None)) | Err(_) => return,
             Ok(Err(e)) => {
@@ -869,9 +912,27 @@ impl ProtocolHandler for Protocolo {
             .entry(id.clone())
             .or_default()
             .push(conn.clone());
-        while let Ok((s, r)) = conn.accept_bi().await {
-            tokio::spawn(n.clone().fluxo(id.clone(), s, r));
+        if !n.permitido(&id) {
+            n.entrou_desconhecida(&conn);
         }
+        let abertos = Arc::new(());
+        while let Ok((mut s, mut r)) = conn.accept_bi().await {
+            // `strong_count` conta também o daqui. Pergunta de novo a cada vez: pode ter sido permitido no meio
+            if Arc::strong_count(&abertos) > FLUXOS_DE_DESCONHECIDO && !n.permitido(&id) {
+                let _ = s.reset(1u32.into());
+                let _ = r.stop(1u32.into());
+                continue;
+            }
+            let (f, vez) = (n.clone().fluxo(id.clone(), s, r), abertos.clone());
+            tokio::spawn(async move {
+                f.await;
+                drop(vez);
+            });
+        }
+        n.desconhecidas
+            .lock()
+            .unwrap()
+            .retain(|c| c.stable_id() != conn.stable_id());
         {
             let mut m = n.conexoes.lock().unwrap();
             if let Some(v) = m.get_mut(&id) {
@@ -964,6 +1025,7 @@ impl Servidor {
             nome: cfg.nome,
             parear_ligado: AtomicBool::new(true),
             conexoes: Mutex::new(HashMap::new()),
+            desconhecidas: Mutex::new(VecDeque::new()),
             eventos: watch::channel(ultimo).0,
             ritmo: Mutex::new(HashMap::new()),
             fluxos: Mutex::new(HashMap::new()),

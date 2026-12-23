@@ -6,11 +6,12 @@ use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Duration, Instant};
 
 use core_audio::decodificar::Decodificador;
 use core_model::Event;
+use core_model::protecao::sem_panico;
 use core_pipeline::curadoria::playlists::{self, ListaDoApp};
 use core_pipeline::opus::{Ajustes, EscritorOpus};
 use core_store::Reproducao;
@@ -92,6 +93,9 @@ struct Tocando {
     /// Fluxos abertos.
     abertos: usize,
 }
+
+/// Preparando as próximas: uma conversão sem nenhum byte novo por este tempo fica para trás.
+const CONVERSAO_PARADA: Duration = Duration::from_secs(60);
 
 /// Uma conversão andando: quem pede a mesma faixa entra nela.
 struct Conversao {
@@ -239,6 +243,41 @@ fn converter(origem: &Path, mut e: EscritorOpus, bruto: &mut Decodificador, c: &
     }
     let destino = e.terminar()?;
     Ok(std::fs::metadata(destino)?.len())
+}
+
+/// Uma conversão registrada em [`Estado::conversoes`]. Saia como sair a linha que converte (até por um pânico), ela
+/// sai da lista e quem espera por ela fica sabendo: sem isto a faixa ficaria presa numa conversão morta.
+struct EmCurso {
+    m: Motor,
+    alvo: PathBuf,
+    crescendo: Arc<Crescendo>,
+    resultado: Option<Result<u64, String>>,
+}
+
+impl Drop for EmCurso {
+    fn drop(&mut self) {
+        let mut g = self.m.st().conversoes.lock().unwrap_or_else(PoisonError::into_inner);
+        g.remove(&self.alvo);
+        drop(g);
+        let r = self.resultado.take();
+        self.crescendo
+            .terminou(r.unwrap_or_else(|| Err("a conversão foi abandonada".into())));
+    }
+}
+
+/// Espera a conversão terminar; `false` se ela ficou `parada` sem nenhum byte novo.
+fn esperar_conversao(c: &Crescendo, parada: Duration) -> bool {
+    let (mut tinha, mut desde) = (c.bytes(), Instant::now());
+    while c.andando() {
+        std::thread::sleep(Duration::from_millis(100).min(parada));
+        let tem = c.bytes();
+        if tem != tinha {
+            (tinha, desde) = (tem, Instant::now());
+        } else if desde.elapsed() >= parada {
+            return false;
+        }
+    }
+    true
 }
 
 /// Solta os mais antigos até caber em `max` bytes.
@@ -583,7 +622,10 @@ impl Motor {
             return Ok(fonte(Arc::new(f), Some(n), None));
         }
         std::fs::create_dir_all(&dir).map_err(interno)?;
-        let mut dec = Decodificador::abrir(origem).map_err(interno)?;
+        // cercado: um pânico aqui envenenaria a trava das conversões, e nenhuma faixa converteria mais
+        let mut dec = sem_panico(|| Decodificador::abrir(origem))
+            .map_err(interno)?
+            .map_err(interno)?;
         let ajustes = Ajustes {
             taxa_bits: q.bits() as i32,
         };
@@ -598,26 +640,32 @@ impl Motor {
             },
         );
         drop(g);
-        let (m, c, origem, alvo) = (self.clone(), crescendo.clone(), origem.to_path_buf(), destino.clone());
+        let mut curso = EmCurso {
+            m: self.clone(),
+            alvo: destino,
+            crescendo: crescendo.clone(),
+            resultado: None,
+        };
+        let origem = origem.to_path_buf();
         let linha = std::thread::Builder::new().name("ouvir-converter".into());
         let feito = linha.spawn(move || {
             let t0 = Instant::now();
-            let r = converter(&origem, esc, &mut dec, &c).map_err(|e| e.to_string());
+            let c = curso.crescendo.clone();
+            let r = sem_panico(|| converter(&origem, esc, &mut dec, &c)).and_then(|r| r.map_err(|e| e.to_string()));
             match &r {
                 Ok(n) => info!(ms = t0.elapsed().as_millis() as u64, bytes = n, "ouvir: convertida"),
                 Err(e) => warn!("ouvir: não converti: {e}"),
             }
-            m.st().conversoes.lock().unwrap().remove(&alvo);
-            c.terminou(r);
+            curso.resultado = Some(r);
+            let m = curso.m.clone();
+            drop(curso);
             podar(
                 &m.cache_de_ouvir(),
                 u64::from(m.config().streaming.cache_gb.max(1)) << 30,
             );
         });
-        if let Err(e) = feito {
-            self.st().conversoes.lock().unwrap().remove(&destino);
-            return Err(interno(e));
-        }
+        // sem a linha, a `EmCurso` que ia com ela já desfez o registro
+        feito.map_err(interno)?;
         Ok(fonte(arquivo, None, Some(crescendo)))
     }
 
@@ -649,12 +697,16 @@ impl Motor {
                     }
                     continue;
                 };
-                if let Ok(f) = m.fonte_de(&id, q)
-                    && let Some(c) = f.crescendo
-                {
-                    while c.andando() {
-                        std::thread::sleep(Duration::from_millis(100));
+                match sem_panico(|| m.fonte_de(&id, q)) {
+                    Ok(Ok(f)) => {
+                        if let Some(c) = f.crescendo
+                            && !esperar_conversao(&c, CONVERSAO_PARADA)
+                        {
+                            warn!("ouvir: uma conversão parou; sigo para a próxima");
+                        }
                     }
+                    Ok(Err(_)) => {}
+                    Err(e) => warn!("ouvir: não preparei uma faixa: {e}"),
                 }
             }
         });
@@ -913,6 +965,47 @@ mod testes {
         assert_eq!(decidir(Opus256, None, pronto), Some(Pronto));
         assert_eq!(decidir(Opus64, None, pronto), Some(Converter));
         assert_eq!(decidir(Opus160, None, None), None);
+    }
+
+    #[test]
+    fn conversao_que_cai_solta_quem_espera() {
+        let d = std::env::temp_dir().join(format!("conversao-cai-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let m = Motor::abrir(crate::Locais::em(&d)).unwrap();
+        let c = Arc::new(Crescendo::default());
+        std::fs::write(d.join("x"), b"").unwrap();
+        let alvo = d.join("a.opus");
+        m.st().conversoes.lock().unwrap().insert(
+            alvo.clone(),
+            Conversao {
+                arquivo: Arc::new(File::open(d.join("x")).unwrap()),
+                crescendo: c.clone(),
+            },
+        );
+        let curso = EmCurso {
+            m: m.clone(),
+            alvo,
+            crescendo: c.clone(),
+            resultado: None,
+        };
+        let linha = std::thread::spawn(move || {
+            let _curso = curso;
+            panic!("decodificador");
+        });
+        assert!(esperar_conversao(&c, Duration::from_secs(10)));
+        assert!(linha.join().is_err());
+        assert!(!c.andando() && c.tamanho().is_none());
+        assert!(m.st().conversoes.lock().unwrap().is_empty());
+        drop(m);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn conversao_parada_nao_segura_as_proximas() {
+        let c = Crescendo::default();
+        assert!(!esperar_conversao(&c, Duration::from_millis(30)));
+        c.terminou(Ok(3));
+        assert!(esperar_conversao(&c, Duration::from_millis(30)));
     }
 
     #[test]
