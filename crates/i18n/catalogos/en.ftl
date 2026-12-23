@@ -12070,6 +12070,10 @@ t-99446055 = TITLE
 # tr: A new smart list: these rules plus the filter
 t-be6a79b8 = A new smart list: these rules plus the filter
 
+# pt: Ver as playlists
+# tr: See the playlists
+t-4b67b3c9 = See the playlists
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: found that Japanese pressing you were looking for
 t-07ce1c1e = found that Japanese pressing you were looking for
@@ -12537,6 +12541,10 @@ t-fe48c25c = No track appears on more than one album.
 # pt: No mesmo álbum
 # tr: On the same album
 t-d73ed433 = On the same album
+
+# pt: Ouvir um trecho
+# tr: Listen to a snippet
+t-6d820707 = Listen to a snippet
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: When you mark “Not duplicates”, the group is kept here.
@@ -15118,10 +15126,6 @@ t-c6e071ac = One search every { $n } min, deliberately slow so your Soulseek acc
 # tr: A YouTube or YouTube Music playlist comes here. What you already have comes in right away, and the rest comes through the Pipeline.
 t-5255694c = A YouTube or YouTube Music playlist comes here. What you already have comes in right away, and the rest comes through the Pipeline.
 
-# pt: Ver as playlists
-# tr: See the playlists
-t-4b67b3c9 = See the playlists
-
 # pt: Voltar ao andamento
 # tr: Back to progress
 t-c2a4417a = Back to progress
@@ -15737,10 +15741,6 @@ t-81a9a8c6 = Whatever joins the collection from now on is checked when the PC is
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Looks at the spectrum of every FLAC, WAV or AIFF in the collection for converted MP3s. You can stop and continue later
 t-28d260ba = Looks at the spectrum of every FLAC, WAV or AIFF in the collection for converted MP3s. You can stop and continue later
-
-# pt: Ouvir
-# tr: Listen
-t-f9a3a9e2 = Listen
 
 # pt: Pedido: ver na Esteira
 # tr: Requested: see the Pipeline

@@ -8,7 +8,7 @@ use engine::esteira::Comando;
 use gpui_kit::{Context, Window};
 use i18n::{tr, trf};
 
-use crate::app::{Acao, Casca, Tela};
+use crate::app::{Casca, Tela};
 use crate::slsk_ui::{Laudinho, plural};
 
 fn consulta_de(p: &Path) -> String {
@@ -103,20 +103,6 @@ impl Casca {
     pub fn buscar_arquivo_no_slsk(&mut self, p: &Path, window: &mut Window, cx: &mut Context<Self>) {
         self.ir(Tela::Soulseek);
         self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta_de(p)), window, cx);
-    }
-
-    /// Toca a seguir, se é da coleção; o de fora abre no programa do sistema.
-    pub fn ouvir_arquivo(&mut self, p: &Path, window: &mut Window, cx: &mut Context<Self>) {
-        let c = p.to_string_lossy();
-        let id = self
-            .colecao
-            .as_ref()
-            .and_then(|x| x.faixas.iter().find(|f| f.caminho == c))
-            .map(|f| f.id);
-        match id {
-            Some(id) => self.executar(&Acao::TocarEmSeguida(vec![id]), window, cx),
-            None => crate::config_ui::abrir_no_sistema(p),
-        }
     }
 
     /// Copia os que a lista mostra (veredito, motivo e caminho, um por linha).

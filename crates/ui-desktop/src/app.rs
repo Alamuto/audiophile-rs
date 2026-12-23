@@ -317,6 +317,11 @@ pub enum Acao {
     },
     LimparFila,
     TocarEmSeguida(Vec<i64>),
+    /// Ouvir um trecho só para conferir, sem mexer na fila (de novo: para). As outras cópias vão sendo analisadas.
+    Trecho {
+        caminho: PathBuf,
+        vizinhas: Vec<PathBuf>,
+    },
     AdicionarAFila(Vec<i64>),
     MostrarNaPasta(String),
     /// a esteira busca no Soulseek o álbum inteiro (índice em `Colecao::albuns`)
@@ -758,6 +763,7 @@ pub struct Casca {
     pub mouse: (f32, f32),
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
     pub descobrir: crate::descobrir_ui::Descobrir,
+    pub trecho: crate::trecho_ui::Trecho,
     pub descobrir_salvas: std::collections::HashSet<String>,
     /// R7.6: a aba de resultado aberta e a categoria do Explorar
     pub busca_aba: usize,
@@ -936,6 +942,36 @@ pub(crate) fn mostrar_na_pasta(caminho: &str) {
     let _ = r;
 }
 
+/// Por que não tocou, em palavras; o caminho e o código do sistema ficam no detalhe do aviso.
+pub(crate) fn erro_ao_tocar(caminho: Option<&std::path::Path>) -> String {
+    let nome = caminho
+        .as_ref()
+        .and_then(|c| c.file_stem().map(|n| n.to_string_lossy().to_string()));
+    // o caminho do motor pode vir com "#id" no fim (a faixa dentro do arquivo)
+    let sumiu = caminho.as_ref().is_some_and(|c| {
+        let s = c.to_string_lossy();
+        let s = s.rsplit_once('#').map_or(&*s, |(a, b)| {
+            if b.chars().all(|ch| ch.is_ascii_digit()) {
+                a
+            } else {
+                &*s
+            }
+        });
+        !std::path::Path::new(s).exists()
+    });
+    match (&nome, sumiu) {
+        (Some(n), true) => trf!(
+            "Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?",
+            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
+        ),
+        (Some(n), false) => trf!(
+            "Não deu para tocar “{nome}”. O arquivo pode estar danificado.",
+            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
+        ),
+        (None, _) => tr!("Não deu para tocar esta música.").to_owned(),
+    }
+}
+
 fn item_de(f: &ParaTocar) -> Item {
     Item {
         id: f.id,
@@ -954,7 +990,8 @@ impl Casca {
     pub fn new(motor: Motor, tela_inicial: Option<Tela>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let motor_barra_sistema = motor.config().interface.barra_do_sistema;
         let (tx, rx) = async_channel::unbounded();
-        let player = Player::novo(engine::audio::abridor_padrao(), move |e| {
+        let (saida_da_fila, saida_do_trecho) = crate::trecho_ui::abridores();
+        let player = Player::novo(saida_da_fila, move |e| {
             let _ = tx.try_send(e);
         });
         let cfg = motor.config();
@@ -1258,6 +1295,7 @@ impl Casca {
             rolagem_inicio_v: ScrollHandle::new(),
             mouse: (0.0, 0.0),
             descobrir: Default::default(),
+            trecho: crate::trecho_ui::Trecho::novo(saida_do_trecho),
             descobrir_salvas: Default::default(),
             busca_aba: 0,
             buscas: sessao.buscas.clone(),
@@ -2024,6 +2062,7 @@ impl Casca {
                 );
                 self.tocar_som(Som::Enviado);
             }
+            Acao::Trecho { caminho, vizinhas } => self.ouvir_trecho(caminho, vizinhas, cx),
             Acao::AdicionarAFila(ids) => {
                 let bloco = self.novo_bloco(tr!("Postas na fila"), "list-end");
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
@@ -2140,7 +2179,10 @@ impl Casca {
                 self.player.proxima();
             }
             Acao::Anterior => self.player.anterior(),
-            Acao::Parar => self.player.parar(),
+            Acao::Parar => {
+                self.parar_trecho(false);
+                self.player.parar();
+            }
             Acao::BoasVindas(passo) => self.passo_boas_vindas(*passo),
             Acao::IrParaTocando => {
                 if self.atual.is_none() {
@@ -2221,6 +2263,7 @@ impl Casca {
             }
         }
         self.inst = self.player.instantaneo();
+        self.trecho_seguir_player();
         cx.notify();
     }
 
@@ -2271,6 +2314,7 @@ impl Casca {
             self.player.definir_mudo(false);
         }
         self.inst.volume = v;
+        self.trecho_seguir_player();
     }
 
     pub fn avisar(&mut self, texto: impl Into<String>, erro: bool) {
@@ -2907,33 +2951,7 @@ impl Casca {
                     self.sessao_mudou = true;
                 }
                 EventoAudio::Erro { caminho, mensagem } => {
-                    // na tela, o que aconteceu em palavras; o caminho e o código do sistema ficam no detalhe
-                    let nome = caminho
-                        .as_ref()
-                        .and_then(|c| c.file_stem().map(|n| n.to_string_lossy().to_string()));
-                    // o caminho do motor pode vir com "#id" no fim (a faixa dentro do arquivo)
-                    let sumiu = caminho.as_ref().is_some_and(|c| {
-                        let s = c.to_string_lossy();
-                        let s = s.rsplit_once('#').map_or(&*s, |(a, b)| {
-                            if b.chars().all(|ch| ch.is_ascii_digit()) {
-                                a
-                            } else {
-                                &*s
-                            }
-                        });
-                        !std::path::Path::new(s).exists()
-                    });
-                    let texto = match (&nome, sumiu) {
-                        (Some(n), true) => trf!(
-                            "Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?",
-                            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
-                        ),
-                        (Some(n), false) => trf!(
-                            "Não deu para tocar “{nome}”. O arquivo pode estar danificado.",
-                            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
-                        ),
-                        (None, _) => tr!("Não deu para tocar esta música.").to_owned(),
-                    };
+                    let texto = erro_ao_tocar(caminho.as_deref());
                     let onde = caminho.map(|c| c.to_string_lossy().to_string()).unwrap_or_default();
                     erros.push((texto, format!("{onde}: {mensagem}")));
                 }
@@ -2944,6 +2962,7 @@ impl Casca {
         if mudou {
             self.inst = self.player.instantaneo();
             self.pos_ref = (self.inst.posicao, Instant::now());
+            self.trecho_seguir_player();
             if fila_mudou {
                 let (itens, pos) = self.player.fila();
                 self.fila_len = itens.len();

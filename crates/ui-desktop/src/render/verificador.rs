@@ -384,10 +384,17 @@ impl Casca {
     fn verificador_acoes(&mut self, item: &Item, v: &V, cx: &mut Context<Self>) -> Div {
         let p = item.caminho.clone();
         let mut linha = div().flex().flex_wrap().gap(px(8.0));
+        let (icone, rotulo) = match self.trecho.de(&p) {
+            None => ("play", tr!("Ouvir um trecho").to_owned()),
+            Some(crate::trecho_ui::NoAr { falta: None, .. }) => ("square", tr!("Parar").to_owned()),
+            Some(crate::trecho_ui::NoAr { falta: Some(s), .. }) => {
+                ("square", format!("{} · −{}", tr!("Parar"), tempo(s)))
+            }
+        };
         let ouvir = self.botao(
             "verif_ouvir",
-            Some("play"),
-            tr!("Ouvir"),
+            Some(icone),
+            rotulo,
             false,
             v,
             cx,

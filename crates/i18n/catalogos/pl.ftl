@@ -12073,6 +12073,10 @@ t-99446055 = TYTUŁ
 # tr: Nowa lista inteligentna: te reguły plus filtr
 t-be6a79b8 = Nowa lista inteligentna: te reguły plus filtr
 
+# pt: Ver as playlists
+# tr: Zobacz playlisty
+t-4b67b3c9 = Zobacz playlisty
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: znalazłem tę japońską edycję, której szukałeś
 t-07ce1c1e = znalazłem tę japońską edycję, której szukałeś
@@ -12540,6 +12544,10 @@ t-fe48c25c = Żaden utwór nie występuje na więcej niż jednym albumie.
 # pt: No mesmo álbum
 # tr: Na tym samym albumie
 t-d73ed433 = Na tym samym albumie
+
+# pt: Ouvir um trecho
+# tr: Posłuchaj fragmentu
+t-6d820707 = Posłuchaj fragmentu
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Gdy zaznaczysz „Nie duplikaty”, grupa zostanie tutaj zapisana.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Jedno wyszukiwanie co { $n } min, celowo wolno, żeby konto Soulsee
 # tr: Playlista z YouTube lub YouTube Music trafia tutaj. To, co już masz, pojawia się od razu, a reszta przychodzi przez potok.
 t-5255694c = Playlista z YouTube lub YouTube Music trafia tutaj. To, co już masz, pojawia się od razu, a reszta przychodzi przez potok.
 
-# pt: Ver as playlists
-# tr: Zobacz playlisty
-t-4b67b3c9 = Zobacz playlisty
-
 # pt: Voltar ao andamento
 # tr: Wróć do postępu
 t-c2a4417a = Wróć do postępu
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Wszystko, co trafi do kolekcji od teraz, jest sprawdzane, gdy kompu
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Sprawdza widmo każdego pliku FLAC, WAV lub AIFF w kolekcji pod kątem przekonwertowanych MP3. Możesz przerwać i wznowić później
 t-28d260ba = Sprawdza widmo każdego pliku FLAC, WAV lub AIFF w kolekcji pod kątem przekonwertowanych MP3. Możesz przerwać i wznowić później
-
-# pt: Ouvir
-# tr: Odsłuchaj
-t-f9a3a9e2 = Odsłuchaj
 
 # pt: Pedido: ver na Esteira
 # tr: Poproszono: zobacz w Potoku

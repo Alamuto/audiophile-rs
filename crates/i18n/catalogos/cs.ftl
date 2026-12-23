@@ -12073,6 +12073,10 @@ t-99446055 = NÁZEV
 # tr: Nový chytrý seznam: tato pravidla plus filtr
 t-be6a79b8 = Nový chytrý seznam: tato pravidla plus filtr
 
+# pt: Ver as playlists
+# tr: Zobrazit playlisty
+t-4b67b3c9 = Zobrazit playlisty
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: našel jsem to japonské vydání, které jsi hledal
 t-07ce1c1e = našel jsem to japonské vydání, které jsi hledal
@@ -12540,6 +12544,10 @@ t-fe48c25c = Žádná skladba není na více než jednom albu.
 # pt: No mesmo álbum
 # tr: Na stejném albu
 t-d73ed433 = Na stejném albu
+
+# pt: Ouvir um trecho
+# tr: Poslechnout ukázku
+t-6d820707 = Poslechnout ukázku
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Když označíte „Nejsou duplicity“, skupina se uloží sem.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Jedno hledání každých { $n } min, záměrně pomalu, aby tvůj 
 # tr: Playlist z YouTube nebo YouTube Music se sem přenese. Co už máš, se objeví hned a zbytek přijde přes pipeline.
 t-5255694c = Playlist z YouTube nebo YouTube Music se sem přenese. Co už máš, se objeví hned a zbytek přijde přes pipeline.
 
-# pt: Ver as playlists
-# tr: Zobrazit playlisty
-t-4b67b3c9 = Zobrazit playlisty
-
 # pt: Voltar ao andamento
 # tr: Zpět na průběh
 t-c2a4417a = Zpět na průběh
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Co přijde do sbírky odteď, se zkontroluje, když je PC volné
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Prohlédne spektrum každého FLAC, WAV nebo AIFF ve sbírce kvůli převedeným MP3. Můžeš zastavit a pokračovat později
 t-28d260ba = Prohlédne spektrum každého FLAC, WAV nebo AIFF ve sbírce kvůli převedeným MP3. Můžeš zastavit a pokračovat později
-
-# pt: Ouvir
-# tr: Poslechnout
-t-f9a3a9e2 = Poslechnout
 
 # pt: Pedido: ver na Esteira
 # tr: Vyžádáno: zobrazit v Pipeline

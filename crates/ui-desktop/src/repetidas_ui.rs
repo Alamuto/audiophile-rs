@@ -327,6 +327,10 @@ impl Casca {
     }
 
     pub fn executar_repetidas(&mut self, a: &AcaoRepetidas, window: &mut gpui_kit::Window, cx: &mut Context<Self>) {
+        // a cópia que toca pode sair da lista (e da pasta) com qualquer uma destas
+        if !matches!(a, AcaoRepetidas::MostrarMais) {
+            self.parar_trecho(true);
+        }
         match a {
             AcaoRepetidas::Filtro(i) => {
                 self.repetidas_ui.filtro = *i;
@@ -940,7 +944,9 @@ impl Casca {
             "i" => Some(A::Ignorar(g.chave())),
             "c" => Some(A::Comparar(g.chave())),
             "p" => {
-                self.executar(&Acao::TocarEmSeguida(vec![g.ids[i.min(g.ids.len() - 1)]]), window, cx);
+                if let Some(a) = self.trecho_da_copia(&g.ids, g.ids[i.min(g.ids.len() - 1)]) {
+                    self.executar(&a, window, cx);
+                }
                 return true;
             }
             n => match n.parse::<usize>() {

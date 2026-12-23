@@ -12073,6 +12073,10 @@ t-99446055 = NASLOV
 # tr: Novi pametni popis: ova pravila plus filtar
 t-be6a79b8 = Novi pametni popis: ova pravila plus filtar
 
+# pt: Ver as playlists
+# tr: Pogledaj playliste
+t-4b67b3c9 = Pogledaj playliste
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: pronašao sam ono japansko izdanje koje ste tražili
 t-07ce1c1e = pronašao sam ono japansko izdanje koje ste tražili
@@ -12540,6 +12544,10 @@ t-fe48c25c = Nijedna pjesma nije na više albuma.
 # pt: No mesmo álbum
 # tr: Na istom albumu
 t-d73ed433 = Na istom albumu
+
+# pt: Ouvir um trecho
+# tr: Poslušaj isječak
+t-6d820707 = Poslušaj isječak
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Kad označiš „Nisu duplikati“, grupa se sprema ovdje.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Jedno pretraživanje svakih { $n } min, namjerno sporo da tvoj Soul
 # tr: YouTube ili YouTube Music popis dolazi ovamo. Ono što već imaš ulazi odmah, a ostatak dolazi kroz Pipeline.
 t-5255694c = YouTube ili YouTube Music popis dolazi ovamo. Ono što već imaš ulazi odmah, a ostatak dolazi kroz Pipeline.
 
-# pt: Ver as playlists
-# tr: Pogledaj playliste
-t-4b67b3c9 = Pogledaj playliste
-
 # pt: Voltar ao andamento
 # tr: Natrag na napredak
 t-c2a4417a = Natrag na napredak
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Sve što od sada uđe u zbirku provjerit će se kad je računalo sl
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Gleda spektar svakog FLAC-a, WAV-a ili AIFF-a u zbirci tražeći pretvorene MP3-e. Možeš stati i nastaviti kasnije
 t-28d260ba = Gleda spektar svakog FLAC-a, WAV-a ili AIFF-a u zbirci tražeći pretvorene MP3-e. Možeš stati i nastaviti kasnije
-
-# pt: Ouvir
-# tr: Slušaj
-t-f9a3a9e2 = Slušaj
 
 # pt: Pedido: ver na Esteira
 # tr: Zatraženo: pogledaj u Pipelineu

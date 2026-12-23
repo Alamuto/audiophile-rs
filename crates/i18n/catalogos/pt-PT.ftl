@@ -12073,6 +12073,10 @@ t-99446055 = TÍTULO
 # tr: Uma nova lista inteligente: estas regras mais o filtro
 t-be6a79b8 = Uma nova lista inteligente: estas regras mais o filtro
 
+# pt: Ver as playlists
+# tr: Ver as playlists
+t-4b67b3c9 = Ver as playlists
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: encontrei aquela edição japonesa que procurava
 t-07ce1c1e = encontrei aquela edição japonesa que procurava
@@ -12540,6 +12544,10 @@ t-fe48c25c = Nenhuma faixa aparece em mais de um álbum.
 # pt: No mesmo álbum
 # tr: No mesmo álbum
 t-d73ed433 = No mesmo álbum
+
+# pt: Ouvir um trecho
+# tr: Ouvir um excerto
+t-6d820707 = Ouvir um excerto
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Quando marca «Não são repetidas», o grupo fica guardado aqui.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Uma pesquisa a cada { $n } min, devagar de propósito para a tua co
 # tr: Uma playlist do YouTube ou do YouTube Music vem para aqui. O que já tem entra logo, e o resto vem pela Pipeline.
 t-5255694c = Uma playlist do YouTube ou do YouTube Music vem para aqui. O que já tem entra logo, e o resto vem pela Pipeline.
 
-# pt: Ver as playlists
-# tr: Ver as playlists
-t-4b67b3c9 = Ver as playlists
-
 # pt: Voltar ao andamento
 # tr: Voltar ao progresso
 t-c2a4417a = Voltar ao progresso
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = O que entrar na coleção a partir de agora é verificado quando o 
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Analisa o espetro de cada FLAC, WAV ou AIFF da coleção à procura de MP3 convertidos. Podes parar e continuar depois
 t-28d260ba = Analisa o espetro de cada FLAC, WAV ou AIFF da coleção à procura de MP3 convertidos. Podes parar e continuar depois
-
-# pt: Ouvir
-# tr: Ouvir
-t-f9a3a9e2 = Ouvir
 
 # pt: Pedido: ver na Esteira
 # tr: Pedido: ver na Pipeline

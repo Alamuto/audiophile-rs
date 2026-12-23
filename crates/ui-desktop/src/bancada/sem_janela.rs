@@ -83,6 +83,8 @@ impl Default for Pedido {
 pub(super) static SAIDA: Mutex<Option<std::fs::File>> = Mutex::new(None);
 pub(super) static CASO: Mutex<String> = Mutex::new(String::new());
 pub(super) static PROGRESSO: AtomicU64 = AtomicU64::new(0);
+/// Sem placa de som: a saída é a nula, no tempo de verdade.
+pub static MUDO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// Onde o caso está agora (entregar um evento, rodar as tarefas, desenhar): o travamento diz qual.
 pub(super) static FASE: Mutex<&'static str> = Mutex::new("");
 
@@ -459,6 +461,7 @@ pub fn rodar(arquivo: &str) -> i32 {
         }
     });
     limitar_maquina(&p.cenario);
+    MUDO.store(true, Ordering::Relaxed);
     let t0 = Instant::now();
     let mut b = match iniciar(&p) {
         Ok(b) => b,

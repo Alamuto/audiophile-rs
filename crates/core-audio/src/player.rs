@@ -291,6 +291,8 @@ struct Ctrl {
     retomar: Option<f64>,
     /// até quando a música fica abaixada por um som da interface
     abaixar_ate: Option<Instant>,
+    /// pausado, larga a saída (outro player vai usar); volta ao tocar
+    soltar: bool,
     pendentes: VecDeque<CmdProd>,
     // o que está saindo agora (escrito pela saída)
     faixa: Option<InfoFaixa>,
@@ -358,6 +360,7 @@ impl Player {
                 dispositivo: None,
                 retomar: None,
                 abaixar_ate: None,
+                soltar: false,
                 pendentes: VecDeque::new(),
                 faixa: None,
                 posicao: 0.0,
@@ -458,6 +461,11 @@ impl Player {
         if self.com(|_, c| c.estado == Estado::Tocando) {
             self.mudar_estado(Estado::Pausado);
         }
+    }
+
+    /// Pausado, larga a saída já (em modo exclusivo ela é de um só): tocar de novo a reabre no mesmo ponto.
+    pub fn soltar_saida(&self) {
+        self.com(|_, c| c.soltar = c.estado != Estado::Tocando);
     }
 
     pub fn alternar(&self) {
@@ -1302,15 +1310,17 @@ fn saida(n: &Nucleo) {
     let mut estava_abaixada = false;
 
     while !n.sair.load(Ordering::SeqCst) {
-        let (estado, vol, eqg, eqp, abaixada) = {
-            let c = n.ctrl.lock().unwrap();
+        let (estado, vol, eqg, eqp, abaixada, soltar) = {
+            let mut c = n.ctrl.lock().unwrap();
             let abaixada = c.abaixar_ate.is_some_and(|t| Instant::now() < t);
+            c.soltar &= c.estado != Estado::Tocando;
             (
                 c.estado,
                 if c.mudo { 0.0 } else { c.volume },
                 c.eq,
                 c.eq_parametrico.clone(),
                 abaixada,
+                c.soltar,
             )
         };
 
@@ -1354,11 +1364,18 @@ fn saida(n: &Nucleo) {
                 pausado_no_driver = true;
                 parado_desde = Instant::now();
             }
+            if soltar && pausado_no_driver {
+                dev = None;
+            }
             let c = n.ctrl.lock().unwrap();
             let _ = n.acordar_saida.wait_timeout(c, Duration::from_millis(50)).unwrap();
             continue;
         }
 
+        // solta durante a pausa (`soltar_saida`): reabre onde estava
+        if pausado_no_driver && dev.is_none() && reabrir.is_none() {
+            reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+        }
         // marcas na cabeça do buffer; uma faixa em outro formato (ou sem saída aberta) reabre a saída
         {
             let mut b = n.buf.lock().unwrap();
@@ -1919,6 +1936,100 @@ mod testes {
         t.esperar_fim();
         let taxas: Vec<u32> = t.captura.lock().unwrap().aberturas.iter().map(|f| f.taxa).collect();
         assert_eq!(taxas, [44_100, 96_000]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Os trechos de conferir: o da fila pausa e larga a saída exclusiva, o outro toca, e o da fila volta no mesmo
+    /// ponto. Sem largar, a segunda abertura encontraria a saída ocupada.
+    #[test]
+    fn dois_players_se_revezam_na_saida_exclusiva() {
+        use crate::saida::ErroSaida;
+
+        struct SoUm(AbridorNulo, Arc<AtomicBool>);
+        struct Uma(Box<dyn Saida>, Arc<AtomicBool>);
+        impl Drop for Uma {
+            fn drop(&mut self) {
+                self.1.store(false, Ordering::SeqCst);
+            }
+        }
+        impl Saida for Uma {
+            fn formato(&self) -> FormatoSaida {
+                self.0.formato()
+            }
+            fn esperar_espaco(&mut self) -> Result<usize, ErroSaida> {
+                self.0.esperar_espaco()
+            }
+            fn escrever(&mut self, a: &[f32], d: bool) -> Result<(), ErroSaida> {
+                self.0.escrever(a, d)
+            }
+            fn iniciar(&mut self) -> Result<(), ErroSaida> {
+                self.0.iniciar()
+            }
+            fn parar(&mut self) -> Result<(), ErroSaida> {
+                self.0.parar()
+            }
+        }
+        impl Abridor for SoUm {
+            fn dispositivos(&self) -> Vec<crate::saida::Dispositivo> {
+                self.0.dispositivos()
+            }
+            fn negociar(&self, p: &Pedido) -> Result<FormatoSaida, ErroSaida> {
+                self.0.negociar(p)
+            }
+            fn abrir(&self, p: &Pedido, f: FormatoSaida) -> Result<Box<dyn Saida>, ErroSaida> {
+                if self.1.swap(true, Ordering::SeqCst) {
+                    return Err(ErroSaida::Abrir("ocupada".into()));
+                }
+                Ok(Box::new(Uma(self.0.abrir(p, f)?, self.1.clone())))
+            }
+        }
+
+        let d = dir("player-turnos");
+        let (a, b) = (d.join("a.wav"), d.join("b.wav"));
+        wav(&a, 48_000, 2, 16, 48_000 * 20);
+        wav(&b, 48_000, 2, 16, 48_000 * 20);
+        let ocupada = Arc::new(AtomicBool::new(false));
+        let um = || Box::new(SoUm(AbridorNulo::novo(true), ocupada.clone()));
+        let (x, y) = crate::saida::em_turnos(um(), um());
+        let erros: Arc<Mutex<Vec<EventoAudio>>> = Arc::default();
+        let novo = |ab| {
+            let e = erros.clone();
+            let p = Player::novo(ab, move |ev| {
+                if matches!(ev, EventoAudio::Erro { .. }) {
+                    e.lock().unwrap().push(ev);
+                }
+            });
+            p.definir_exclusivo(true);
+            p
+        };
+        let (fila, trecho) = (novo(x), novo(y));
+        let tocando = |p: &Player, de: f64| {
+            let t0 = Instant::now();
+            loop {
+                let i = p.instantaneo();
+                if i.estado == Estado::Tocando && i.faixa.is_some() && i.posicao > de {
+                    return i.posicao;
+                }
+                assert!(t0.elapsed() < Duration::from_secs(10), "não tocou: {i:?} {erros:?}");
+                std::thread::sleep(Duration::from_millis(5));
+            }
+        };
+        fila.tocar_fila(vec![item(&a), item(&b)], 1);
+        tocando(&fila, 0.1);
+        for _ in 0..3 {
+            fila.pausar();
+            fila.soltar_saida();
+            trecho.preparar(vec![item(&a)], 0, 5.0);
+            trecho.tocar();
+            tocando(&trecho, 5.05);
+            let parada = fila.instantaneo().posicao;
+            trecho.parar();
+            fila.tocar();
+            let volta = tocando(&fila, parada);
+            assert!(volta - parada < 1.0, "voltou longe: {parada} → {volta}");
+            assert_eq!(fila.fila().1, Some(1));
+        }
+        assert!(erros.lock().unwrap().is_empty(), "{erros:?}");
         let _ = std::fs::remove_dir_all(&d);
     }
 

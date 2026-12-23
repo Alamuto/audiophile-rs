@@ -403,7 +403,7 @@ impl Casca {
                     self.verificador_ver(*i, cx);
                 }
             }
-            AcaoVerificador::Ouvir(p) => self.ouvir_arquivo(p, window, cx),
+            AcaoVerificador::Ouvir(p) => self.ouvir_trecho(p, &[], cx),
             AcaoVerificador::Melhorar(v) => self.pedir_melhores(v, window, cx),
             AcaoVerificador::Buscar(p) => self.buscar_arquivo_no_slsk(p, window, cx),
             AcaoVerificador::Bom(v, bom) => self.verificador_bom(v, *bom, cx),

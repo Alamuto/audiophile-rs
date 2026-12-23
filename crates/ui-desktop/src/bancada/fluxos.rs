@@ -26,6 +26,8 @@ pub const FLUXOS: &[&str] = &[
     "rep_fila",
     "rep_lote",
     "rep_teclado",
+    "trecho_repetidas",
+    "trecho_verificador",
     "saida_faltam",
     "aba_plugins",
     "aba_verificador",
@@ -183,7 +185,7 @@ pub fn nao_se_aplica(qual: &str, c: &super::mundo::Cenario, soulseek: bool) -> O
         "aba_duvidas" if c.faixas < 6 => Some("sem biblioteca"),
         "guia_sem_nada" | "guia_spotify" if c.faixas > 0 => Some("com biblioteca"),
         "guia_sem_nada" if soulseek => Some("com conta do Soulseek"),
-        "rep_fila" | "rep_lote" | "rep_teclado" | "verificador_colecao" if cheio => {
+        "rep_fila" | "rep_lote" | "rep_teclado" | "trecho_repetidas" | "verificador_colecao" if cheio => {
             Some("as faixas do fluxo não cabem no banco cheio")
         }
         // os gestos não dependem do tamanho da coleção: numa enorme (ou sem nenhuma, num núcleo só) só demorariam
@@ -227,6 +229,8 @@ fn fluxo(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "rep_fila" => super::fluxos_repetidas::fila(b),
         "rep_lote" => super::fluxos_repetidas::lote(b),
         "rep_teclado" => super::fluxos_repetidas::teclado(b),
+        "trecho_repetidas" => super::fluxos_trecho::repetidas(b),
+        "trecho_verificador" => super::fluxos_trecho::verificador(b),
         "verificador_colecao" => super::fluxos_conferencia::colecao(b),
         "saida_faltam" => super::fluxos_saidas::faltam(b),
         "verif_letras" => super::fluxos_verif::letras(b),

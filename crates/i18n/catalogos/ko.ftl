@@ -12073,6 +12073,10 @@ t-99446055 = 제목
 # tr: 새 스마트 목록: 이 규칙들과 필터를 합친 목록이에요
 t-be6a79b8 = 새 스마트 목록: 이 규칙들과 필터를 합친 목록이에요
 
+# pt: Ver as playlists
+# tr: 재생목록 보기
+t-4b67b3c9 = 재생목록 보기
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: 찾으시던 일본 프레싱을 찾았어요
 t-07ce1c1e = 찾으시던 일본 프레싱을 찾았어요
@@ -12540,6 +12544,10 @@ t-fe48c25c = 여러 앨범에 있는 트랙이 없습니다.
 # pt: No mesmo álbum
 # tr: 같은 앨범
 t-d73ed433 = 같은 앨범
+
+# pt: Ouvir um trecho
+# tr: 일부 들어보기
+t-6d820707 = 일부 들어보기
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: “중복이 아님”을 표시하면 그룹이 여기에 보관됩니다.
@@ -15121,10 +15129,6 @@ t-c6e071ac = { $n }분마다 검색 한 번, Soulseek 계정이 차단되지 않
 # tr: YouTube 또는 YouTube Music 재생목록이 여기로 들어와요. 이미 가진 곡은 바로 들어오고, 나머지는 파이프라인을 통해 와요.
 t-5255694c = YouTube 또는 YouTube Music 재생목록이 여기로 들어와요. 이미 가진 곡은 바로 들어오고, 나머지는 파이프라인을 통해 와요.
 
-# pt: Ver as playlists
-# tr: 재생목록 보기
-t-4b67b3c9 = 재생목록 보기
-
 # pt: Voltar ao andamento
 # tr: 진행 상황으로 돌아가기
 t-c2a4417a = 진행 상황으로 돌아가기
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = 앞으로 컬렉션에 들어오는 곡은 PC가 한가할 때 검�
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: 컬렉션의 모든 FLAC, WAV, AIFF의 스펙트럼을 보고 변환된 MP3가 있는지 확인해요. 중간에 멈췄다가 나중에 이어서 할 수 있어요
 t-28d260ba = 컬렉션의 모든 FLAC, WAV, AIFF의 스펙트럼을 보고 변환된 MP3가 있는지 확인해요. 중간에 멈췄다가 나중에 이어서 할 수 있어요
-
-# pt: Ouvir
-# tr: 듣기
-t-f9a3a9e2 = 듣기
 
 # pt: Pedido: ver na Esteira
 # tr: 요청함: 파이프라인에서 보기

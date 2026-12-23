@@ -12073,6 +12073,10 @@ t-99446055 = TITEL
 # tr: Eine neue intelligente Liste: diese Regeln plus der Filter
 t-be6a79b8 = Eine neue intelligente Liste: diese Regeln plus der Filter
 
+# pt: Ver as playlists
+# tr: Playlists ansehen
+t-4b67b3c9 = Playlists ansehen
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: habe die japanische Pressung gefunden, die du gesucht hast
 t-07ce1c1e = habe die japanische Pressung gefunden, die du gesucht hast
@@ -12540,6 +12544,10 @@ t-fe48c25c = Kein Titel ist auf mehr als einem Album.
 # pt: No mesmo álbum
 # tr: Auf demselben Album
 t-d73ed433 = Auf demselben Album
+
+# pt: Ouvir um trecho
+# tr: Ausschnitt anhören
+t-6d820707 = Ausschnitt anhören
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Wenn du „Keine Doppelten“ markierst, wird die Gruppe hier gespeichert.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Eine Suche alle { $n } Min., absichtlich langsam, damit dein Soulse
 # tr: Eine YouTube- oder YouTube-Music-Playlist kommt hierher. Was du schon hast, erscheint sofort, der Rest kommt über die Pipeline.
 t-5255694c = Eine YouTube- oder YouTube-Music-Playlist kommt hierher. Was du schon hast, erscheint sofort, der Rest kommt über die Pipeline.
 
-# pt: Ver as playlists
-# tr: Playlists ansehen
-t-4b67b3c9 = Playlists ansehen
-
 # pt: Voltar ao andamento
 # tr: Zurück zum Fortschritt
 t-c2a4417a = Zurück zum Fortschritt
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Was ab jetzt in die Sammlung kommt, wird geprüft, wenn der PC frei
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Schaut sich das Spektrum jeder FLAC-, WAV- oder AIFF-Datei der Sammlung an, ob sie aus konvertierten MP3s stammt. Du kannst jederzeit anhalten und später weitermachen
 t-28d260ba = Schaut sich das Spektrum jeder FLAC-, WAV- oder AIFF-Datei der Sammlung an, ob sie aus konvertierten MP3s stammt. Du kannst jederzeit anhalten und später weitermachen
-
-# pt: Ouvir
-# tr: Anhören
-t-f9a3a9e2 = Anhören
 
 # pt: Pedido: ver na Esteira
 # tr: Angefragt: in der Pipeline ansehen

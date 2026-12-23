@@ -21,6 +21,16 @@ pub const PREVIA: Duration = Duration::from_secs(30);
 /// Nome da playlist das faixas salvas no Descobrir.
 pub const SALVOS: &str = tr_chave!("Salvos");
 
+/// Lê a onda (do cache, ou analisando o arquivo inteiro): fora da linha da interface.
+pub fn ler_onda(cache: &Path, caminho: &Path) -> Option<Onda> {
+    core_audio::onda::obter(cache, caminho, &AtomicBool::new(false)).ok()
+}
+
+/// Onde a prévia começa: no clímax, ou a 30% da música sem a onda.
+pub fn inicio_da_previa(onda: Option<&Onda>, duracao_s: f64) -> f64 {
+    onda.map_or(duracao_s * 0.3, |o| o.climax)
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoDescobrir {
     Proxima,
@@ -142,8 +152,8 @@ impl Casca {
         match self.descobrir.ondas.get(&caminho).cloned().flatten() {
             Some(o) => self.comecar_previa(itens, o.climax),
             None => {
-                let dur = f.duracao_ms as f64 / 1000.0;
-                self.pedir_onda_descobrir(caminho, Some((id, itens, dur * 0.3)), cx);
+                let reserva = inicio_da_previa(None, f.duracao_ms as f64 / 1000.0);
+                self.pedir_onda_descobrir(caminho, Some((id, itens, reserva)), cx);
             }
         }
     }
@@ -170,7 +180,7 @@ impl Casca {
             let c2 = caminho.clone();
             let o = cx
                 .background_executor()
-                .spawn(async move { core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok() })
+                .spawn(async move { ler_onda(&cache, Path::new(&c2)) })
                 .await
                 .map(Arc::new);
             let _ = this.update(cx, |me, cx| {

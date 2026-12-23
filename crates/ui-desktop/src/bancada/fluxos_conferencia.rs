@@ -136,6 +136,22 @@ pub fn captura(me: &mut Casca, cx: &mut gpui_kit::Context<Casca>) {
     me.verificador_contar(cx);
 }
 
+/// Para as capturas: um arquivo solto aberto, tocando um trecho.
+pub fn captura_do_trecho(me: &mut Casca) {
+    let Ok(pasta) = por(me) else { return };
+    let caminho = pasta.join(format!("{}.wav", FAIXAS[1].0));
+    let nunca = std::sync::atomic::AtomicBool::new(false);
+    let resultado = me.motor.conferir_arquivo(&caminho, false, &nunca);
+    me.trecho.demo(&caminho.to_string_lossy(), Tela::Verificador);
+    me.verificador = Default::default();
+    me.verificador.modo = Modo::Arquivos;
+    me.verificador.itens = vec![crate::verificador_ui::Item { caminho, resultado }];
+    me.verificador.sel = Some(0);
+    // os botões ficam embaixo do espectro
+    me.verificador.rolagem.scroll_to_bottom();
+    me.tela = Tela::Verificador;
+}
+
 /// Espera (até 30 s, com quadros) `pronto` valer.
 fn ate(b: &mut Bancada, oque: &str, mut pronto: impl FnMut(&mut Casca) -> bool) -> Result<(), String> {
     let t = Instant::now();

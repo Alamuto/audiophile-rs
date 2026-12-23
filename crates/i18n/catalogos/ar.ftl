@@ -12073,6 +12073,10 @@ t-99446055 = العنوان
 # tr: قائمة ذكية جديدة: هذه القواعد مع التصفية
 t-be6a79b8 = قائمة ذكية جديدة: هذه القواعد مع التصفية
 
+# pt: Ver as playlists
+# tr: عرض قوائم التشغيل
+t-4b67b3c9 = عرض قوائم التشغيل
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: وجدتُ تلك النسخة اليابانية التي كنت تبحث عنها
 t-07ce1c1e = وجدتُ تلك النسخة اليابانية التي كنت تبحث عنها
@@ -12540,6 +12544,10 @@ t-fe48c25c = لا يوجد مقطع في أكثر من ألبوم.
 # pt: No mesmo álbum
 # tr: في الألبوم نفسه
 t-d73ed433 = في الألبوم نفسه
+
+# pt: Ouvir um trecho
+# tr: استمع إلى مقطع
+t-6d820707 = استمع إلى مقطع
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: عند تحديد “ليست مكررة” تُحفظ المجموعة هنا.
@@ -15121,10 +15129,6 @@ t-c6e071ac = بحث واحد كل { $n } د، ببطء مقصود حتى لا ي
 # tr: تصل قائمة تشغيل YouTube أو YouTube Music إلى هنا. ما لديك يدخل فورًا، والباقي يأتي عبر خط المعالجة.
 t-5255694c = تصل قائمة تشغيل YouTube أو YouTube Music إلى هنا. ما لديك يدخل فورًا، والباقي يأتي عبر خط المعالجة.
 
-# pt: Ver as playlists
-# tr: عرض قوائم التشغيل
-t-4b67b3c9 = عرض قوائم التشغيل
-
 # pt: Voltar ao andamento
 # tr: العودة إلى التقدّم
 t-c2a4417a = العودة إلى التقدّم
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = كل ما يدخل المجموعة من الآن يُفحص عند
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: يفحص طيف كل ملف FLAC أو WAV أو AIFF في المجموعة بحثًا عن MP3 محوّل. يمكنك التوقف والمتابعة لاحقًا
 t-28d260ba = يفحص طيف كل ملف FLAC أو WAV أو AIFF في المجموعة بحثًا عن MP3 محوّل. يمكنك التوقف والمتابعة لاحقًا
-
-# pt: Ouvir
-# tr: استماع
-t-f9a3a9e2 = استماع
 
 # pt: Pedido: ver na Esteira
 # tr: طلب: انظر في خط المعالجة

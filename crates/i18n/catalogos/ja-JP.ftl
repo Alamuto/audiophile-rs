@@ -12073,6 +12073,10 @@ t-99446055 = タイトル
 # tr: 新しいスマートリスト: これらのルールとフィルター
 t-be6a79b8 = 新しいスマートリスト: これらのルールとフィルター
 
+# pt: Ver as playlists
+# tr: プレイリストを見る
+t-4b67b3c9 = プレイリストを見る
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: 探していた日本盤のプレスを見つけました
 t-07ce1c1e = 探していた日本盤のプレスを見つけました
@@ -12540,6 +12544,10 @@ t-fe48c25c = 複数のアルバムにあるトラックはありません。
 # pt: No mesmo álbum
 # tr: 同じアルバム内
 t-d73ed433 = 同じアルバム内
+
+# pt: Ouvir um trecho
+# tr: 一部を試聴
+t-6d820707 = 一部を試聴
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: 「重複ではない」にすると、このグループはここに保存されます。
@@ -15121,10 +15129,6 @@ t-c6e071ac = { $n } 分に1回の検索で、Soulseekアカウントがブロッ
 # tr: YouTube または YouTube Music のプレイリストがここに届きます。すでに持っている曲はすぐに入り、残りはパイプラインを通して届きます。
 t-5255694c = YouTube または YouTube Music のプレイリストがここに届きます。すでに持っている曲はすぐに入り、残りはパイプラインを通して届きます。
 
-# pt: Ver as playlists
-# tr: プレイリストを見る
-t-4b67b3c9 = プレイリストを見る
-
 # pt: Voltar ao andamento
 # tr: 進行状況に戻る
 t-c2a4417a = 進行状況に戻る
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = 今後コレクションに入るものは、PC が空いている�
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: コレクション内のすべての FLAC、WAV、AIFF のスペクトルを調べ、MP3 からの変換がないか確認します。途中で止めて後から再開できます
 t-28d260ba = コレクション内のすべての FLAC、WAV、AIFF のスペクトルを調べ、MP3 からの変換がないか確認します。途中で止めて後から再開できます
-
-# pt: Ouvir
-# tr: 再生
-t-f9a3a9e2 = 再生
 
 # pt: Pedido: ver na Esteira
 # tr: リクエスト済み：パイプラインで見る

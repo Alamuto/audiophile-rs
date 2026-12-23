@@ -12073,6 +12073,10 @@ t-99446055 = TIÊU ĐỀ
 # tr: Một danh sách thông minh mới: các quy tắc này cộng với bộ lọc
 t-be6a79b8 = Một danh sách thông minh mới: các quy tắc này cộng với bộ lọc
 
+# pt: Ver as playlists
+# tr: Xem playlist
+t-4b67b3c9 = Xem playlist
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: tìm thấy bản ép Nhật Bản mà bạn đang tìm
 t-07ce1c1e = tìm thấy bản ép Nhật Bản mà bạn đang tìm
@@ -12540,6 +12544,10 @@ t-fe48c25c = Không bài nào có trong nhiều album.
 # pt: No mesmo álbum
 # tr: Trong cùng album
 t-d73ed433 = Trong cùng album
+
+# pt: Ouvir um trecho
+# tr: Nghe thử một đoạn
+t-6d820707 = Nghe thử một đoạn
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Khi bạn đánh dấu “Không trùng lặp”, nhóm sẽ được lưu ở đây.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Mỗi { $n } phút một tìm kiếm, cố ý chậm để tài kho
 # tr: Một danh sách phát YouTube hoặc YouTube Music sẽ được chuyển về đây. Những gì bạn đã có vào ngay, phần còn lại đến qua pipeline.
 t-5255694c = Một danh sách phát YouTube hoặc YouTube Music sẽ được chuyển về đây. Những gì bạn đã có vào ngay, phần còn lại đến qua pipeline.
 
-# pt: Ver as playlists
-# tr: Xem playlist
-t-4b67b3c9 = Xem playlist
-
 # pt: Voltar ao andamento
 # tr: Quay lại tiến trình
 t-c2a4417a = Quay lại tiến trình
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Từ giờ, bài nào vào bộ sưu tập sẽ được kiểm tra
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Xem phổ tần của từng tệp FLAC, WAV hoặc AIFF trong bộ sưu tập để tìm MP3 đã chuyển đổi. Có thể dừng và tiếp tục sau
 t-28d260ba = Xem phổ tần của từng tệp FLAC, WAV hoặc AIFF trong bộ sưu tập để tìm MP3 đã chuyển đổi. Có thể dừng và tiếp tục sau
-
-# pt: Ouvir
-# tr: Nghe
-t-f9a3a9e2 = Nghe
 
 # pt: Pedido: ver na Esteira
 # tr: Yêu cầu: xem trong Pipeline

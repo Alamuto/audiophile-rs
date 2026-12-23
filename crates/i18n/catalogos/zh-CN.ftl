@@ -12073,6 +12073,10 @@ t-99446055 = 标题
 # tr: 一个新的智能列表：这些规则加上筛选
 t-be6a79b8 = 一个新的智能列表：这些规则加上筛选
 
+# pt: Ver as playlists
+# tr: 查看歌单
+t-4b67b3c9 = 查看歌单
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: 找到你要找的那版日本压片了
 t-07ce1c1e = 找到你要找的那版日本压片了
@@ -12540,6 +12544,10 @@ t-fe48c25c = 没有曲目出现在多张专辑中。
 # pt: No mesmo álbum
 # tr: 在同一专辑中
 t-d73ed433 = 在同一专辑中
+
+# pt: Ouvir um trecho
+# tr: 试听片段
+t-6d820707 = 试听片段
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: 标记“不是重复项”后，该分组会保存在这里。
@@ -15121,10 +15129,6 @@ t-c6e071ac = 每 { $n } 分钟一次搜索，刻意放慢，以免你的 Soulsee
 # tr: YouTube 或 YouTube Music 歌单会来到这里。你已有的内容会立即加入，其余的通过流水线获取。
 t-5255694c = YouTube 或 YouTube Music 歌单会来到这里。你已有的内容会立即加入，其余的通过流水线获取。
 
-# pt: Ver as playlists
-# tr: 查看歌单
-t-4b67b3c9 = 查看歌单
-
 # pt: Voltar ao andamento
 # tr: 返回进度
 t-c2a4417a = 返回进度
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = 之后加入收藏的歌曲，会在电脑空闲时检查
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: 查看收藏中每个 FLAC、WAV 或 AIFF 的频谱，看是否有转换自 MP3 的文件。可以随时暂停，之后再继续
 t-28d260ba = 查看收藏中每个 FLAC、WAV 或 AIFF 的频谱，看是否有转换自 MP3 的文件。可以随时暂停，之后再继续
-
-# pt: Ouvir
-# tr: 试听
-t-f9a3a9e2 = 试听
 
 # pt: Pedido: ver na Esteira
 # tr: 已请求：在流水线中查看

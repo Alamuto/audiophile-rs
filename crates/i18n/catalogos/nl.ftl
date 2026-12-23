@@ -12073,6 +12073,10 @@ t-99446055 = TITEL
 # tr: Een nieuwe slimme lijst: deze regels plus het filter
 t-be6a79b8 = Een nieuwe slimme lijst: deze regels plus het filter
 
+# pt: Ver as playlists
+# tr: Afspeellijsten bekijken
+t-4b67b3c9 = Afspeellijsten bekijken
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: die Japanse persing gevonden waar je naar zocht
 t-07ce1c1e = die Japanse persing gevonden waar je naar zocht
@@ -12540,6 +12544,10 @@ t-fe48c25c = Geen enkel nummer staat op meer dan één album.
 # pt: No mesmo álbum
 # tr: Op hetzelfde album
 t-d73ed433 = Op hetzelfde album
+
+# pt: Ouvir um trecho
+# tr: Fragment beluisteren
+t-6d820707 = Fragment beluisteren
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Als je “Geen dubbele” markeert, wordt de groep hier bewaard.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Eén zoekopdracht per { $n } min, bewust langzaam zodat je Soulseek
 # tr: Een YouTube- of YouTube Music-afspeellijst komt hier terecht. Wat je al hebt, komt meteen binnen, en de rest komt via de Pipeline.
 t-5255694c = Een YouTube- of YouTube Music-afspeellijst komt hier terecht. Wat je al hebt, komt meteen binnen, en de rest komt via de Pipeline.
 
-# pt: Ver as playlists
-# tr: Afspeellijsten bekijken
-t-4b67b3c9 = Afspeellijsten bekijken
-
 # pt: Voltar ao andamento
 # tr: Terug naar de voortgang
 t-c2a4417a = Terug naar de voortgang
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Wat vanaf nu aan de collectie wordt toegevoegd, wordt gecontroleerd
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Bekijkt het spectrum van elk FLAC-, WAV- of AIFF-bestand in de collectie op omgezette MP3's. Je kunt stoppen en later verdergaan
 t-28d260ba = Bekijkt het spectrum van elk FLAC-, WAV- of AIFF-bestand in de collectie op omgezette MP3's. Je kunt stoppen en later verdergaan
-
-# pt: Ouvir
-# tr: Beluisteren
-t-f9a3a9e2 = Beluisteren
 
 # pt: Pedido: ver na Esteira
 # tr: Aangevraagd: bekijken in de Pipeline

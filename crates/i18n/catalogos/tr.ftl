@@ -12073,6 +12073,10 @@ t-99446055 = BAŞLIK
 # tr: Yeni bir akıllı liste: bu kurallar artı filtre
 t-be6a79b8 = Yeni bir akıllı liste: bu kurallar artı filtre
 
+# pt: Ver as playlists
+# tr: Çalma listelerini gör
+t-4b67b3c9 = Çalma listelerini gör
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: aradığınız o Japon baskısını buldum
 t-07ce1c1e = aradığınız o Japon baskısını buldum
@@ -12540,6 +12544,10 @@ t-fe48c25c = Hiçbir parça birden çok albümde yok.
 # pt: No mesmo álbum
 # tr: Aynı albümde
 t-d73ed433 = Aynı albümde
+
+# pt: Ouvir um trecho
+# tr: Kısa bir bölüm dinle
+t-6d820707 = Kısa bir bölüm dinle
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: “Yinelenen değil” işaretlediğinde grup burada saklanır.
@@ -15121,10 +15129,6 @@ t-c6e071ac = Her { $n } dakikada bir arama, Soulseek hesabın engellenmesin diye
 # tr: Bir YouTube veya YouTube Music çalma listesi buraya gelir. Zaten sahip olduğun hemen girer, kalanı işlem hattı üzerinden gelir.
 t-5255694c = Bir YouTube veya YouTube Music çalma listesi buraya gelir. Zaten sahip olduğun hemen girer, kalanı işlem hattı üzerinden gelir.
 
-# pt: Ver as playlists
-# tr: Çalma listelerini gör
-t-4b67b3c9 = Çalma listelerini gör
-
 # pt: Voltar ao andamento
 # tr: İlerlemeye dön
 t-c2a4417a = İlerlemeye dön
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Bundan sonra koleksiyona giren her şey, bilgisayar boştayken dene
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Koleksiyondaki her FLAC, WAV ve AIFF dosyasının spektrumuna bakar, dönüştürülmüş MP3 var mı diye. Durdurup sonra devam edebilirsin
 t-28d260ba = Koleksiyondaki her FLAC, WAV ve AIFF dosyasının spektrumuna bakar, dönüştürülmüş MP3 var mı diye. Durdurup sonra devam edebilirsin
-
-# pt: Ouvir
-# tr: Dinle
-t-f9a3a9e2 = Dinle
 
 # pt: Pedido: ver na Esteira
 # tr: İstendi: İşlem hattında gör

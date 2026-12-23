@@ -2037,6 +2037,7 @@ impl Render for Casca {
         contar_quadro(self.animando);
         self.passo_demo(window, cx);
         self.seguir_abas(window, cx);
+        self.seguir_trecho();
         self.seguir_descobrir(cx);
         if self.tela == Tela::Inicio && self.boas_vindas.is_none() {
             self.guia_reler(cx);

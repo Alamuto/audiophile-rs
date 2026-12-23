@@ -27,6 +27,9 @@ pub enum ErroDecodificar {
     Formato(String),
     #[error("o arquivo não tem faixa de áudio")]
     SemAudio,
+    /// O arquivo abre, mas o app não sabe decodificar o que há dentro.
+    #[error("codec não suportado: {0}")]
+    SemCodec(String),
 }
 
 fn formato_err(e: SymError) -> ErroDecodificar {
@@ -112,7 +115,10 @@ impl Decodificador {
             .clone();
         let dec = codecs()
             .make_audio_decoder(&params, &AudioDecoderOptions::default().gapless(true))
-            .map_err(formato_err)?;
+            .map_err(|e| match e {
+                SymError::Unsupported(q) => ErroDecodificar::SemCodec(q.to_string()),
+                e => formato_err(e),
+            })?;
         // o MP4 não informa os bits do ALAC (o FLAC e o PCM, sim): estão no "magic cookie"
         let bits = params.bits_per_sample.or_else(|| {
             (params.codec == CODEC_ID_ALAC)

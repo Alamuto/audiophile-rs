@@ -220,7 +220,7 @@ fn iguais(antes: &Retrato, agora: &Retrato) -> Result<(), String> {
     ))
 }
 
-fn com_mundo(
+pub(super) fn com_mundo(
     b: &mut Bancada,
     fazer: impl FnOnce(&mut Bancada, &Path) -> Result<(), String>,
 ) -> Result<Option<String>, String> {

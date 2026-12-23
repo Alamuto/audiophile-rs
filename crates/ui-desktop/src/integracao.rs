@@ -157,11 +157,12 @@ impl Casca {
                 }
             }
             ComandoSistema::Pausar => {
+                self.parar_trecho(false);
                 if self.inst.estado == Estado::Tocando {
                     self.executar(&Acao::TocarPausar, window, cx);
                 }
             }
-            ComandoSistema::Parar => self.player.parar(),
+            ComandoSistema::Parar => self.executar(&Acao::Parar, window, cx),
             ComandoSistema::Proxima => self.executar(&Acao::Proxima, window, cx),
             ComandoSistema::Anterior => self.executar(&Acao::Anterior, window, cx),
             ComandoSistema::VolumeMais => self.definir_volume(self.inst.volume + 0.05),

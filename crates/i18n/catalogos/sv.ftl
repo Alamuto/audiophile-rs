@@ -12073,6 +12073,10 @@ t-99446055 = TITEL
 # tr: En ny smart lista: de här reglerna plus filtret
 t-be6a79b8 = En ny smart lista: de här reglerna plus filtret
 
+# pt: Ver as playlists
+# tr: Visa spellistorna
+t-4b67b3c9 = Visa spellistorna
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: hittade den där japanska pressningen du letade efter
 t-07ce1c1e = hittade den där japanska pressningen du letade efter
@@ -12540,6 +12544,10 @@ t-fe48c25c = Inget spår finns på mer än ett album.
 # pt: No mesmo álbum
 # tr: På samma album
 t-d73ed433 = På samma album
+
+# pt: Ouvir um trecho
+# tr: Lyssna på ett utdrag
+t-6d820707 = Lyssna på ett utdrag
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: När du markerar ”Inte dubbletter” sparas gruppen här.
@@ -15121,10 +15129,6 @@ t-c6e071ac = En sökning var { $n } min, medvetet långsamt så att ditt Soulsee
 # tr: En YouTube- eller YouTube Music-spellista kommer hit. Det du redan har kommer in direkt, och resten kommer via Pipelinen.
 t-5255694c = En YouTube- eller YouTube Music-spellista kommer hit. Det du redan har kommer in direkt, och resten kommer via Pipelinen.
 
-# pt: Ver as playlists
-# tr: Visa spellistorna
-t-4b67b3c9 = Visa spellistorna
-
 # pt: Voltar ao andamento
 # tr: Tillbaka till framsteg
 t-c2a4417a = Tillbaka till framsteg
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Allt som kommer in i samlingen från och med nu granskas när dator
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Kollar spektrumet för varje FLAC-, WAV- eller AIFF-fil i samlingen efter konverterade MP3-filer. Du kan stoppa och fortsätta senare
 t-28d260ba = Kollar spektrumet för varje FLAC-, WAV- eller AIFF-fil i samlingen efter konverterade MP3-filer. Du kan stoppa och fortsätta senare
-
-# pt: Ouvir
-# tr: Lyssna
-t-f9a3a9e2 = Lyssna
 
 # pt: Pedido: ver na Esteira
 # tr: Begärt: visa i Pipeline

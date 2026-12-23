@@ -137,6 +137,11 @@ nomes: `rep_ficar-ID`, `rep_ignorar-N`, `rep_voltar-N`, `rep_volta-N`, `rep_comp
 a uma, Ctrl Z e em massa) cobrem as outras abas novas. `listas_sem_leitura`: com a tela da playlist vazia (o banco não
 respondeu), "Tirar as que faltam" só tira as que faltam, e pôr e tirar dos Salvos não mexe nas outras.
 
+`trecho_repetidas` e `trecho_verificador` ouvem um trecho para conferir, com a fila tocando (repetir e aleatório ligados):
+trocar de cópia, parar, sair da tela, acabar sozinho, arquivo estragado ou sumido e tocar outra coisa no meio. A fila tem de
+voltar igual, e nada do trecho vai para o histórico nem para a sessão. O som sai pela saída nula, no tempo de verdade. Os
+nomes: `rep_tocar-ID` e `verif_ouvir`.
+
 `saida_faltam` é o "Converter o que falta" de uma saída extra, com WAVs de verdade no perfil (`dados/bancada-saidas`): a
 linha conta 2 de 6 (uma solta com outro nome, um arquivo da pessoa no lugar), a dúvida é respondida na prévia, as quatro
 convertem, trocar a capa oferece refazer só essas quatro, e os arquivos da pessoa saem com os mesmos bytes. Os nomes:

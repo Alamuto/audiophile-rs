@@ -210,6 +210,10 @@ pub fn captura(me: &mut app::Casca, qual: &str, w: &mut gpui_kit::Window, cx: &m
         super::fluxos_conferencia::captura(me, cx);
         return;
     }
+    if qual == "verificador_trecho" {
+        super::fluxos_conferencia::captura_do_trecho(me);
+        return;
+    }
     let pasta = me.motor.locais().dados.join("bancada-verificador");
     for i in 0..30 {
         let _ = super::fluxos_verif::wav(&pasta.join(format!("{i:02} Faixa da pasta.wav")));

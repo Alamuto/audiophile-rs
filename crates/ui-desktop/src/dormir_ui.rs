@@ -107,6 +107,7 @@ impl Casca {
         let id = s.faixa.as_ref().map(|f| f.item.id);
         let dur = s.faixa.as_ref().and_then(|f| f.duracao);
         if hora_de_pausar(d, Instant::now(), id, s.posicao, dur) {
+            self.parar_trecho(false);
             self.player.pausar();
             self.dormir = None;
             self.avisar(tr!("Boa noite: pausado pelo timer"), false);

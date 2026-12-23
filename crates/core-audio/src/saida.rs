@@ -1,7 +1,8 @@
 //! O que o player espera de uma saída de áudio, e a saída nula dos testes.
 
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use crate::dsp::{Ruido, para_inteiros};
 
@@ -70,6 +71,107 @@ pub trait Abridor: Send + Sync {
     /// O formato que a saída usaria para este pedido, sem abrir nada.
     fn negociar(&self, p: &Pedido) -> Result<FormatoSaida, ErroSaida>;
     fn abrir(&self, p: &Pedido, f: FormatoSaida) -> Result<Box<dyn Saida>, ErroSaida>;
+}
+
+/// Quanto se espera o outro player largar a saída exclusiva.
+const VEZ_MAX: Duration = Duration::from_secs(2);
+
+/// Dois players na mesma saída: em modo exclusivo ela é de um só, então quem abre espera o outro largar
+/// (`Player::soltar_saida`, ou parar).
+pub fn em_turnos(a: Box<dyn Abridor>, b: Box<dyn Abridor>) -> (Box<dyn Abridor>, Box<dyn Abridor>) {
+    let (x, y): (Arc<AtomicUsize>, Arc<AtomicUsize>) = Default::default();
+    (
+        Box::new(EmTurnos {
+            dentro: a,
+            minhas: x.clone(),
+            do_outro: y.clone(),
+        }),
+        Box::new(EmTurnos {
+            dentro: b,
+            minhas: y,
+            do_outro: x,
+        }),
+    )
+}
+
+struct EmTurnos {
+    dentro: Box<dyn Abridor>,
+    /// saídas exclusivas abertas de cada lado
+    minhas: Arc<AtomicUsize>,
+    do_outro: Arc<AtomicUsize>,
+}
+
+impl Abridor for EmTurnos {
+    fn dispositivos(&self) -> Vec<Dispositivo> {
+        self.dentro.dispositivos()
+    }
+
+    fn negociar(&self, p: &Pedido) -> Result<FormatoSaida, ErroSaida> {
+        self.dentro.negociar(p)
+    }
+
+    fn abrir(&self, p: &Pedido, f: FormatoSaida) -> Result<Box<dyn Saida>, ErroSaida> {
+        let ate = Instant::now() + VEZ_MAX;
+        while self.do_outro.load(Ordering::SeqCst) > 0 && Instant::now() < ate {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        let dentro = self.dentro.abrir(p, f)?;
+        let conta = f.exclusivo.then(|| self.minhas.clone());
+        if let Some(c) = &conta {
+            c.fetch_add(1, Ordering::SeqCst);
+        }
+        Ok(Box::new(NaVez {
+            dentro: Some(dentro),
+            conta,
+        }))
+    }
+}
+
+struct NaVez {
+    dentro: Option<Box<dyn Saida>>,
+    conta: Option<Arc<AtomicUsize>>,
+}
+
+impl NaVez {
+    fn d(&mut self) -> &mut Box<dyn Saida> {
+        self.dentro.as_mut().expect("só sai no fim")
+    }
+}
+
+impl Saida for NaVez {
+    fn formato(&self) -> FormatoSaida {
+        self.dentro.as_ref().expect("só sai no fim").formato()
+    }
+
+    fn esperar_espaco(&mut self) -> Result<usize, ErroSaida> {
+        self.d().esperar_espaco()
+    }
+
+    fn escrever(&mut self, amostras: &[f32], dither: bool) -> Result<(), ErroSaida> {
+        self.d().escrever(amostras, dither)
+    }
+
+    fn iniciar(&mut self) -> Result<(), ErroSaida> {
+        self.d().iniciar()
+    }
+
+    fn parar(&mut self) -> Result<(), ErroSaida> {
+        self.d().parar()
+    }
+
+    fn tempo_real(&self) -> bool {
+        self.dentro.as_ref().is_none_or(|d| d.tempo_real())
+    }
+}
+
+impl Drop for NaVez {
+    fn drop(&mut self) {
+        // primeiro fecha de verdade, depois passa a vez
+        self.dentro = None;
+        if let Some(c) = &self.conta {
+            c.fetch_sub(1, Ordering::SeqCst);
+        }
+    }
 }
 
 /// Converte para o tipo da saída e empacota em bytes little-endian.

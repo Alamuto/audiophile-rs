@@ -303,7 +303,10 @@ impl Casca {
             return;
         }
         #[cfg(feature = "bancada")]
-        if matches!(qual, "youtube_duvidas" | "verificador_pasta" | "verificador_colecao") {
+        if matches!(
+            qual,
+            "youtube_duvidas" | "verificador_pasta" | "verificador_colecao" | "verificador_trecho"
+        ) {
             crate::bancada::fluxos_abas::captura(self, qual, window, cx);
             return;
         }
@@ -580,9 +583,15 @@ impl Casca {
             return;
         }
         // `repetidas`: a tela; `repetidas_sugeridas`: a pergunta da ação em massa
-        if qual == "repetidas" || qual == "repetidas_sugeridas" {
+        // `repetidas_trecho`: uma cópia tocando um trecho
+        if qual == "repetidas" || qual == "repetidas_sugeridas" || qual == "repetidas_trecho" {
             self.ir(Tela::Repetidas);
-            if qual != "repetidas" {
+            if qual == "repetidas_trecho" {
+                let id = self.repetidas().and_then(|g| g.first().map(|g| g.sugerida));
+                if let (Some(c), Some(&i)) = (self.colecao.clone(), id.and_then(|id| self.por_id.get(&id))) {
+                    self.trecho.demo(&c.faixas[i].caminho, Tela::Repetidas);
+                }
+            } else if qual != "repetidas" {
                 let acao = crate::repetidas_ui::AcaoRepetidas::Sugeridas;
                 self.executar(&Acao::Repetidas(acao), window, cx);
             }
@@ -4247,6 +4256,7 @@ pub(crate) const CAPTURAS: &[&str] = &[
     #[cfg(feature = "bancada")]
     "verificador_pasta",
     "verificador_colecao",
+    "verificador_trecho",
     "inicio_editar",
     "inicio_albuns",
     "inicio_faixas",
@@ -4317,6 +4327,7 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "radio",
     "repetidas",
     "repetidas_sugeridas",
+    "repetidas_trecho",
     "soulseek_filtros",
     "soulseek_novo",
     "trocar_foto",

@@ -467,15 +467,8 @@ impl Casca {
             let f = &c.faixas[i];
             let (id, caminho) = (f.id, f.caminho.clone());
             let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, v, cx);
-            let tocar = self.mini_botao(
-                ("rep_tocar", id as usize),
-                "play",
-                tr!("Tocar"),
-                false,
-                v,
-                cx,
-                Acao::TocarEmSeguida(vec![id]),
-            );
+            let trecho = self.trecho.de(std::path::Path::new(&caminho));
+            let tocar = self.trecho_mini_botao(("rep_tocar", id as usize), trecho, &grupo.ids, id, v, cx);
             let pasta = self.mini_botao(
                 ("rep_pasta", id as usize),
                 "folder-search",
@@ -546,16 +539,69 @@ impl Casca {
                             .child(
                                 tipo(div(), t().tipo.caption)
                                     .flex_none()
-                                    .text_color(v.tenue())
-                                    .child(tempo(f.duracao_ms as f64 / 1000.0)),
+                                    .text_color(if trecho.is_some() { v.ac() } else { v.tenue() })
+                                    .child(match trecho.and_then(|x| x.falta) {
+                                        Some(s) => format!("−{}", tempo(s)),
+                                        None => tempo(f.duracao_ms as f64 / 1000.0),
+                                    }),
                             )
-                            .child(tocar)
+                            .children(tocar)
                             .child(pasta)
                             .children(ficar),
                     ),
             );
         }
         cartao
+    }
+
+    /// Ouvir um trecho desta cópia: enquanto toca, vira "parar", com o tempo andando em volta.
+    fn trecho_mini_botao(
+        &mut self,
+        el: (&'static str, usize),
+        no_ar: Option<crate::trecho_ui::NoAr>,
+        ids: &[i64],
+        id: i64,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Option<Stateful<Div>> {
+        let acao = self.trecho_da_copia(ids, id)?;
+        let (icone, dica) = match no_ar {
+            Some(_) => ("square", tr!("Parar")),
+            None => ("play", tr!("Ouvir um trecho")),
+        };
+        let b = self.mini_botao(el, icone, dica, no_ar.is_some(), v, cx, acao);
+        let Some(x) = no_ar else { return Some(b) };
+        let (trilho, cor) = (v.ac_a(0.25), v.ac());
+        Some(
+            b.relative().child(
+                canvas(
+                    |_, _, _| {},
+                    move |b, _, w, _| {
+                        let (cx, cy) = (f32::from(b.center().x), f32::from(b.center().y));
+                        let raio = f32::from(b.size.width) / 2.0 - 1.0;
+                        let mut arco = |ate: f32, cor: gpui_kit::Hsla| {
+                            let n = (48.0 * ate).ceil() as usize;
+                            if n == 0 {
+                                return;
+                            }
+                            let mut p = gpui_kit::PathBuilder::stroke(px(2.0));
+                            for i in 0..=n {
+                                let g = std::f32::consts::TAU * (ate * i as f32 / n as f32 - 0.25);
+                                let pt = gpui_kit::point(px(cx + raio * g.cos()), px(cy + raio * g.sin()));
+                                if i == 0 { p.move_to(pt) } else { p.line_to(pt) }
+                            }
+                            if let Ok(p) = p.build() {
+                                w.paint_path(p, cor);
+                            }
+                        };
+                        arco(1.0, trilho);
+                        arco(x.feito, cor);
+                    },
+                )
+                .absolute()
+                .inset_0(),
+            ),
+        )
     }
 
     /// "Ficar com esta": um botão com texto (é a ação da tela), cheio na sugerida.

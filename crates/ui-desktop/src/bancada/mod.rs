@@ -22,6 +22,7 @@ mod fluxos_dialogos;
 mod fluxos_guia;
 mod fluxos_repetidas;
 mod fluxos_saidas;
+mod fluxos_trecho;
 mod fluxos_verif;
 #[cfg(feature = "bancada")]
 mod maquina;

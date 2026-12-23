@@ -12073,6 +12073,10 @@ t-99446055 = SERNAV
 # tr: Lîsteyeke jîr a nû: van rêzikan û parzûn
 t-be6a79b8 = Lîsteyeke jîr a nû: van rêzikan û parzûn
 
+# pt: Ver as playlists
+# tr: Lîsteyên lêdanê bibîne
+t-4b67b3c9 = Lîsteyên lêdanê bibîne
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: min ew çapa japonî dît ku te digerand
 t-07ce1c1e = min ew çapa japonî dît ku te digerand
@@ -12540,6 +12544,10 @@ t-fe48c25c = Tu stran di ji albumekê zêdetir de tune.
 # pt: No mesmo álbum
 # tr: Di heman albumê de
 t-d73ed433 = Di heman albumê de
+
+# pt: Ouvir um trecho
+# tr: Guh bide parçeyekê
+t-6d820707 = Guh bide parçeyekê
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: Dema tu “Ne dubare ne” nîşan bikî, kom li vir tê tomarkirin.
@@ -15121,10 +15129,6 @@ t-c6e071ac = گەڕانێک هەر { $n } خولەک، بە قەستەوە هێ�
 # tr: Lîsteyek ji YouTube an YouTube Music vê derê tê. Ya ku jixwe heye zû tê, yên mayî jî bi riya boriyê tên.
 t-5255694c = Lîsteyek ji YouTube an YouTube Music vê derê tê. Ya ku jixwe heye zû tê, yên mayî jî bi riya boriyê tên.
 
-# pt: Ver as playlists
-# tr: Lîsteyên lêdanê bibîne
-t-4b67b3c9 = Lîsteyên lêdanê bibîne
-
 # pt: Voltar ao andamento
 # tr: Vegere pêşveçûnê
 t-c2a4417a = Vegere pêşveçûnê
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = Ya ku ji niha û pê ve dikeve koleksiyonê, dema PC vala be tê ko
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: Spektruma her FLAC, WAV an AIFF ya koleksiyonê dinihêre ku MP3 yên veguhastî bibîne. Dikarî bisekinî û paşê bidomînî
 t-28d260ba = Spektruma her FLAC, WAV an AIFF ya koleksiyonê dinihêre ku MP3 yên veguhastî bibîne. Dikarî bisekinî û paşê bidomînî
-
-# pt: Ouvir
-# tr: Guhdarî
-t-f9a3a9e2 = Guhdarî
 
 # pt: Pedido: ver na Esteira
 # tr: Daxwaz: di Boriya PC de bibîne

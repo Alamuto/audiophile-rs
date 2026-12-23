@@ -12073,6 +12073,10 @@ t-99446055 = שם
 # tr: רשימה חכמה חדשה: הכללים האלה בתוספת המסנן
 t-be6a79b8 = רשימה חכמה חדשה: הכללים האלה בתוספת המסנן
 
+# pt: Ver as playlists
+# tr: הצג את הפלייליסטים
+t-4b67b3c9 = הצג את הפלייליסטים
+
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: מצאתי את ההוצאה היפנית שחיפשת
 t-07ce1c1e = מצאתי את ההוצאה היפנית שחיפשת
@@ -12540,6 +12544,10 @@ t-fe48c25c = אין רצועה שמופיעה ביותר מאלבום אחד.
 # pt: No mesmo álbum
 # tr: באותו אלבום
 t-d73ed433 = באותו אלבום
+
+# pt: Ouvir um trecho
+# tr: האזנה לקטע קצר
+t-6d820707 = האזנה לקטע קצר
 
 # pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
 # tr: כשמסמנים “לא כפילויות”, הקבוצה נשמרת כאן.
@@ -15121,10 +15129,6 @@ t-c6e071ac = חיפוש אחד כל { $n } דק׳, לאט בכוונה כדי ש
 # tr: פלייליסט של YouTube או YouTube Music מגיע לכאן. מה שכבר יש לך נכנס מיד, והשאר מגיע דרך פס הייצור.
 t-5255694c = פלייליסט של YouTube או YouTube Music מגיע לכאן. מה שכבר יש לך נכנס מיד, והשאר מגיע דרך פס הייצור.
 
-# pt: Ver as playlists
-# tr: הצג את הפלייליסטים
-t-4b67b3c9 = הצג את הפלייליסטים
-
 # pt: Voltar ao andamento
 # tr: חזרה להתקדמות
 t-c2a4417a = חזרה להתקדמות
@@ -15740,10 +15744,6 @@ t-81a9a8c6 = כל מה שייכנס לאוסף מעכשיו ייבדק כשהמ�
 # pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
 # tr: בודק את הספקטרום של כל קובץ FLAC, WAV או AIFF באוסף כדי לזהות MP3 שהומרו. אפשר לעצור ולהמשיך אחר כך
 t-28d260ba = בודק את הספקטרום של כל קובץ FLAC, WAV או AIFF באוסף כדי לזהות MP3 שהומרו. אפשר לעצור ולהמשיך אחר כך
-
-# pt: Ouvir
-# tr: האזנה
-t-f9a3a9e2 = האזנה
 
 # pt: Pedido: ver na Esteira
 # tr: בקשה: לראות בפס הייצור
