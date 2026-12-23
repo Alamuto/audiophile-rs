@@ -387,6 +387,7 @@ pub enum Acao {
     Imagens(crate::imagens_ui::AcaoImagens),
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
     Verificacoes(crate::verificacoes_ui::AcaoVerif),
+    Saidas(crate::saidas_ui::AcaoSaida),
     Catalogo(crate::catalogo_ui::AcaoCatalogo),
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
@@ -519,6 +520,7 @@ pub struct Casca {
     pub nomes_ui: crate::nomes_ui::NomesUi,
     pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
     pub verificacoes_ui: crate::verificacoes_ui::VerificacoesUi,
+    pub saidas_ui: crate::saidas_ui::SaidasUi,
     pub catalogo_ui: crate::catalogo_ui::CatalogoUi,
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
@@ -1058,6 +1060,7 @@ impl Casca {
             nomes_ui: Default::default(),
             repetidas_ui: Default::default(),
             verificacoes_ui: Default::default(),
+            saidas_ui: Default::default(),
             catalogo_ui: Default::default(),
             estatisticas: Default::default(),
             guia,
@@ -1796,6 +1799,7 @@ impl Casca {
             Acao::Plugins(a) => self.executar_plugins(a, window, cx),
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
             Acao::Verificacoes(a) => self.executar_verificacoes(a, cx),
+            Acao::Saidas(a) => self.executar_saidas(a, window, cx),
             Acao::Catalogo(a) => {
                 if matches!(a, crate::catalogo_ui::AcaoCatalogo::PedirPlaylist(_)) {
                     self.fechar_dialogo(window, cx);
@@ -2816,6 +2820,9 @@ impl Casca {
                         cx.notify();
                     }
                     if me.verificacoes_tique(cx) {
+                        cx.notify();
+                    }
+                    if me.saidas_tique(cx) {
                         cx.notify();
                     }
                     if me.repetidas_tique(cx) {

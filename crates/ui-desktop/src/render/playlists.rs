@@ -687,6 +687,18 @@ impl Casca {
             }
             return;
         }
+        if qual.starts_with("saidas") {
+            self.ir(Tela::Config);
+            self.executar(
+                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Esteira)),
+                window,
+                cx,
+            );
+            self.saidas_demo(qual);
+            self.config_rolagem
+                .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1100.0)));
+            return;
+        }
         if qual == "config_esteira" || qual == "config_esteira_fim" {
             if qual.ends_with("_fim") {
                 self.rolar_config_fim = 3;
@@ -2967,6 +2979,7 @@ impl Casca {
             Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
             Dialogo::Atalhos => (720.0, self.dialogo_atalhos(v, altura, cx)),
             Dialogo::FichaNavegador => (560.0, self.dialogo_ficha_navegador(v, cx)),
+            Dialogo::Saida => (680.0, self.dialogo_saida(v, altura, cx)),
             Dialogo::PlaylistGrande { link, nome, n, youtube } => {
                 let (l, nome, n, y) = (link.clone(), nome.clone(), *n, *youtube);
                 (500.0, self.dialogo_playlist_grande(&l, &nome, n, y, v, cx))
@@ -4274,6 +4287,10 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "feedback_queda",
     "feedback_previa",
     "dlg_atalhos",
+    "saidas",
+    "saidas_andando",
+    "saidas_previa",
+    "saidas_refazer",
     "dlg_ficha_navegador",
     "dlg_instalar_varios",
     "dlg_editar",

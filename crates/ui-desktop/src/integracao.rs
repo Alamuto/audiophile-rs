@@ -42,6 +42,7 @@ impl Casca {
         if let Err(e) = self.motor.esteira_ligar() {
             tracing::warn!("esteira: {e}");
         }
+        self.motor.iniciar_saidas();
         self.hwnd = hwnd_de(window);
         // pastas mudando no disco: a coleção se revê sozinha (e, ao abrir, revê o que mudou com o app
         // fechado; o observador liga de novo no fim)

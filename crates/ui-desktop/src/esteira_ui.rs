@@ -187,6 +187,8 @@ pub enum AcaoEsteira {
     /// Capa embutida de uma saída extra (0 = original).
     CapaSaida(usize, u32),
     LigarSaida(usize),
+    /// Desfaz o "Tirar esta saída".
+    DevolverSaida(usize, Box<engine::config::SaidaExtraCfg>),
     PastaSaida(usize),
     CapaMax(u32),
     WishlistHoras(u32),
@@ -475,10 +477,29 @@ impl Casca {
             }
             AcaoEsteira::RemoverSaida(i) => {
                 let i = *i;
+                // o que estava convertendo para: devolvida, a saída espera a pessoa retomar
+                if let Some(s) = self.motor.saidas_situacao().get(i) {
+                    self.motor.saida_pausar(&s.chave);
+                }
+                let mut tirada = None;
                 let r = self.motor.mudar_config(|c| {
                     if i < c.esteira.saidas_extras.len() {
-                        c.esteira.saidas_extras.remove(i);
+                        tirada = Some(c.esteira.saidas_extras.remove(i));
                     }
+                });
+                let gravou = r.is_ok();
+                self.esteira_aplicar(r.map_err(|e| e.to_string()));
+                if let Some(s) = tirada.filter(|_| gravou) {
+                    self.avisar_com_desfazer(
+                        tr!("Saída tirada da lista. Os arquivos continuam na pasta"),
+                        crate::app::Acao::Esteira(AcaoEsteira::DevolverSaida(i, Box::new(s))),
+                    );
+                }
+            }
+            AcaoEsteira::DevolverSaida(i, s) => {
+                let r = self.motor.mudar_config(|c| {
+                    let i = (*i).min(c.esteira.saidas_extras.len());
+                    c.esteira.saidas_extras.insert(i, (**s).clone());
                 });
                 self.esteira_aplicar(r.map_err(|e| e.to_string()));
             }
@@ -527,6 +548,8 @@ impl Casca {
                 let r = self.motor.mudar_config(|c| {
                     if let Some(s) = c.esteira.saidas_extras.get_mut(i) {
                         s.ligada = !s.ligada;
+                        // o "manter em dia" é da saída ligada
+                        s.manter_em_dia &= s.ligada;
                     }
                 });
                 self.esteira_aplicar(r.map_err(|e| e.to_string()));
@@ -546,6 +569,11 @@ impl Casca {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
                     let Some(pasta) = pastas.into_iter().next() else { return };
                     let _ = this.update(cx, |me, cx| {
+                        if let Some(p) = engine::saidas::problema_ao_escolher(&me.motor.config(), &pasta, qual) {
+                            me.avisar(p.texto(), true);
+                            cx.notify();
+                            return;
+                        }
                         let r = me.motor.mudar_config(|c| match qual {
                             Some(i) => {
                                 if let Some(s) = c.esteira.saidas_extras.get_mut(i) {

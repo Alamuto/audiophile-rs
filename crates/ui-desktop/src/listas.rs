@@ -297,6 +297,8 @@ pub enum Dialogo {
         n: usize,
         youtube: bool,
     },
+    /// "Converter o que falta" numa saída extra: a lista para conferir (em `Casca::saidas_ui`)
+    Saida,
 }
 
 impl Listas {
@@ -341,6 +343,7 @@ impl Dialogo {
             Dialogo::Atalhos => ("Atalhos", true),
             Dialogo::FichaNavegador => ("FichaNavegador", false),
             Dialogo::PlaylistGrande { .. } => ("PlaylistGrande", false),
+            Dialogo::Saida => ("Saida", false),
         }
     }
 }
@@ -1017,6 +1020,13 @@ impl Casca {
                 let acao = (**acao).clone();
                 self.fechar_dialogo(window, cx);
                 self.executar(&acao, window, cx);
+            }
+            Some(Dialogo::Saida) => {
+                if self.saidas_confirmar() {
+                    self.fechar_dialogo(window, cx);
+                } else {
+                    self.tocar_som(Som::Atencao);
+                }
             }
             Some(Dialogo::PlaylistGrande { link, youtube, .. }) => {
                 use crate::spotify_ui::AcaoSpotify;

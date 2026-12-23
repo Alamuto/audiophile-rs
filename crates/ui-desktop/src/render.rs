@@ -55,6 +55,7 @@ mod downloads;
 mod editor;
 mod procurar;
 mod repetidas;
+mod saidas;
 mod servicos;
 mod slsk;
 mod slsk_cfg;
