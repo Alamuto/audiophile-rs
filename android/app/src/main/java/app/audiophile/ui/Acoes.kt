@@ -116,34 +116,35 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
             if (f.doPc || pc.escolha.escolhido(musicaDaEscolha(c, i))) lista += acaoBaixar(musicaDaEscolha(c, i), f.local != null)
             if (pc.pareado) lista += Acao(Icones.sparkles, tr("Procurar versão melhor"), tr("o PC procura e manda")) { pc.biblioteca("melhorar", al.artista, al.titulo) }
-            lista += Acao(Icones.radio, tr("Começar rádio")) { t.radio(i); Ui.avisar(trf("Rádio de {titulo}", "titulo" to f.titulo)) }
+            lista += Acao(Icones.radio, tr("Começar rádio")) { t.radio(f.caminho); Ui.avisar(trf("Rádio de {titulo}", "titulo" to f.titulo)) }
             lista += Acao(Icones.timer, tr("Timer para dormir"), t.rotuloDormir(), pagina = paginaDormir())
             val oculta = f.caminho in estado.prefs.faixasOcultas
             lista += Acao(if (oculta) Icones.eye else Icones.eyeOff, if (oculta) tr("Mostrar a faixa de novo") else tr("Ocultar faixa")) { alternarOculta(f.caminho) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${f.titulo} — $sub (${al.titulo})") }
-            lista += Acao(Icones.disc3, tr("Ir para o álbum")) { Ui.player = false; Ui.nav?.abrir(Tela.Album(f.album.toInt())) }
+            lista += Acao(Icones.disc3, tr("Ir para o álbum")) { Ui.player = false; Ui.nav?.abrir(Tela.Album(c, f.album.toInt())) }
             c.artistaPorNome[f.artistas.firstOrNull() ?: al.artista]?.let { a ->
-                lista += Acao(Icones.userRound, tr("Ir para o artista")) { Ui.player = false; Ui.nav?.abrir(Tela.Artista(a)) }
+                lista += Acao(Icones.userRound, tr("Ir para o artista")) { Ui.player = false; Ui.nav?.abrir(Tela.Artista(c, a)) }
             }
-            lista += Acao(Icones.fileMusic, tr("Créditos")) { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(i)) }
+            lista += Acao(Icones.fileMusic, tr("Créditos")) { Ui.player = false; Ui.nav?.abrir(Tela.Faixa(c, i)) }
             lista += Acao(Icones.info, tr("Detalhes")) { Ui.detalhes = f.caminho }
         }
         is Alvo.Album -> {
-            val al = c.albuns.getOrNull(alvo.i) ?: return
-            val fx = c.faixasDoAlbum(alvo.i)
+            val ia = c.ondeAlbum(alvo.qual) ?: return
+            val al = c.albuns[ia]
+            val fx = c.faixasDoAlbum(ia)
             capa = al.capa
             titulo = al.titulo
             sub = al.artista
             caminhos = fx.map { c.faixas[it].caminho }
             val todas = fx.all { c.faixas[it].amada }
-            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(fx, 0, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(c, fx, 0, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { t.tocar(c, fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(if (todas) Icones.heartFill else Icones.heart, if (todas) tr("Tirar todas das amadas") else tr("Amar todas")) { estado.amar(caminhos, !todas) }
             lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("O álbum toca a seguir")) }
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Álbum na fila")) }
             lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
-            c.artistaPorNome[al.artista]?.let { a -> lista += Acao(Icones.userRound, tr("Ir para o artista")) { Ui.nav?.abrir(Tela.Artista(a)) } }
-            Fixar.album(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
+            c.artistaPorNome[al.artista]?.let { a -> lista += Acao(Icones.userRound, tr("Ir para o artista")) { Ui.nav?.abrir(Tela.Artista(c, a)) } }
+            Fixar.album(c, ia)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, "${al.titulo} — ${al.artista}") }
             if (pc.pareado) {
                 if (estado.prefs.pcOuve) baixarDoAlvo(c, alvo)?.let { lista.add(2, it) }
@@ -153,19 +154,20 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             }
         }
         is Alvo.Artista -> {
-            val a = c.artistas.getOrNull(alvo.i) ?: return
+            val ir = c.artistaPorNome[alvo.nome] ?: return
+            val a = c.artistas[ir]
             val fx = a.albuns.flatMap { c.faixasDoAlbum(it.toInt()) }
             capa = c.capaDoArtista(a)
             titulo = a.nome
             sub = tr("Artista")
             redonda = true
             caminhos = fx.map { c.faixas[it].caminho }
-            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(fx, 0, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(c, fx, 0, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { t.tocar(c, fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
             lista += Acao(Icones.listPlus, tr("Adicionar à playlist")) { Ui.paraPlaylist = caminhos }
-            Fixar.artista(c, alvo.i)?.let { k -> lista += acaoFixar(k) }
+            Fixar.artista(c, ir)?.let { k -> lista += acaoFixar(k) }
             lista += Acao(Icones.share2, tr("Compartilhar")) { compartilhar(ctx, a.nome) }
             baixarDoAlvo(c, alvo)?.let { lista.add(2, it) }
             if (pc.pareado) lista += Acao(Icones.plus, tr("Pedir ao PC o que falta dele")) { Ui.nav?.let { it.ir(Aba.Voce); it.abrir(Tela.Faltando(a.nome)) } }
@@ -177,8 +179,8 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             titulo = p.nome
             sub = "Playlist · ${plural(p.faixas.size, tr("faixa"), tr("faixas"))}"
             caminhos = p.faixas
-            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(fx, 0, de = origemDe(c, alvo)) }
-            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { if (fx.isNotEmpty()) t.tocar(fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.play, tr("Tocar")) { t.tocar(c, fx, 0, de = origemDe(c, alvo)) }
+            lista += Acao(Icones.shuffle, tr("Tocar embaralhado")) { if (fx.isNotEmpty()) t.tocar(c, fx, fx.indices.random(), embaralhar = true, de = origemDe(c, alvo)) }
             lista += Acao(Icones.listStart, tr("Tocar a seguir")) { t.aSeguir(caminhos); Ui.avisar(tr("Toca a seguir")) }
             lista += Acao(Icones.listEnd, tr("Adicionar à fila")) { t.naFila(caminhos); Ui.avisar(tr("Na fila")) }
             baixarDoAlvo(c, alvo)?.let { lista.add(2, it) }
@@ -209,14 +211,14 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
                     art = c.albuns[f.album.toInt()].artista
                 }
                 is Alvo.Album -> {
-                    val a = c.albuns.getOrNull(de.i) ?: return
-                    al = de.i
+                    al = c.ondeAlbum(de.qual) ?: return
+                    val a = c.albuns[al]
                     capa = a.capa
                     titulo = a.titulo
                     art = a.artista
                 }
                 is Alvo.Artista -> {
-                    val a = c.artistas.getOrNull(de.i) ?: return
+                    val a = c.artistaPorNome[de.nome]?.let { c.artistas[it] } ?: return
                     capa = c.capaDoArtista(a)
                     redonda = true
                     titulo = a.nome
@@ -240,7 +242,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
                 if (artValido) lista += discografia
             } else {
                 if (artValido) lista += discografia
-                val ar = c.artistas[(de as Alvo.Artista).i]
+                val ar = c.artistas[c.artistaPorNome.getValue((de as Alvo.Artista).nome)]
                 val albuns = ar.albuns.map { c.albuns[it.toInt()] }
                 if (albuns.isNotEmpty()) {
                     lista += Acao(Icones.download, if (albuns.size == 1) tr("Completar o álbum") else trf("Completar os {size} álbuns", "size" to albuns.size)) {
@@ -325,8 +327,8 @@ internal fun baixarDoAlvo(c: Colecao, alvo: Alvo): Acao? {
     if (!estado.prefs.pcOuve) return null
     val (q, fx) =
         when (alvo) {
-            is Alvo.Album -> c.albuns.getOrNull(alvo.i)?.let { Escolha.OQue.Album(it.titulo, it.artista) to c.faixasDoAlbum(alvo.i) }
-            is Alvo.Artista -> c.artistas.getOrNull(alvo.i)?.let { a -> Escolha.OQue.Artista(a.nome) to a.albuns.flatMap { c.faixasDoAlbum(it.toInt()) } }
+            is Alvo.Album -> c.ondeAlbum(alvo.qual)?.let { i -> Escolha.OQue.Album(c.albuns[i].titulo, c.albuns[i].artista) to c.faixasDoAlbum(i) }
+            is Alvo.Artista -> c.artistaPorNome[alvo.nome]?.let { c.artistas[it] }?.let { a -> Escolha.OQue.Artista(a.nome) to a.albuns.flatMap { c.faixasDoAlbum(it.toInt()) } }
             is Alvo.Playlist -> estado.playlists.firstOrNull { it.id == alvo.id }?.let { p -> p.faixas.mapNotNull { c.porCaminho[it] }.let { v -> Escolha.OQue.Playlist(p.nome, v.map { musicaDaEscolha(c, it) }) to v } }
             else -> null
         } ?: return null
@@ -540,8 +542,8 @@ fun DialogoConfirmar(p: Triple<String, String, () -> Unit>) {
 /** O "Tocando de..." do topo do player para o que se tocou a partir de `alvo`. */
 fun origemDe(c: Colecao, alvo: Alvo): Origem? =
     when (alvo) {
-        is Alvo.Album -> c.albuns.getOrNull(alvo.i)?.let { Origem(tr("Tocando do álbum"), it.titulo) }
-        is Alvo.Artista -> c.artistas.getOrNull(alvo.i)?.let { Origem(tr("Tocando do artista"), it.nome) }
+        is Alvo.Album -> Origem(tr("Tocando do álbum"), alvo.qual.titulo)
+        is Alvo.Artista -> Origem(tr("Tocando do artista"), alvo.nome)
         is Alvo.Playlist -> estado.playlists.firstOrNull { it.id == alvo.id }?.let { Origem(tr("Tocando da playlist"), it.nome) }
         is Alvo.Faixas -> Origem(tr("Tocando"), alvo.titulo)
         is Alvo.Esteira -> origemDe(c, alvo.de)

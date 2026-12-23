@@ -11,6 +11,8 @@ import androidx.media3.session.LibraryResult
 import androidx.media3.session.MediaLibraryService
 import androidx.media3.session.MediaSession
 import app.audiophile.Principal
+import app.audiophile.Colecao
+import app.audiophile.QualAlbum
 import app.audiophile.Streaming
 import app.audiophile.estado
 import com.google.common.collect.ImmutableList
@@ -127,22 +129,23 @@ class ServicoTocador : MediaLibraryService() {
         return when {
             id == RAIZ ->
                 listOf(pasta(RECENTES, tr("Tocadas recentemente")), pasta(AMADAS, tr("Amadas")), pasta(ALBUNS, tr("Álbuns")), pasta(ARTISTAS, tr("Artistas")))
-            id == RECENTES -> c.albunsRecentes.take(30).map { albumItem(it) }
+            id == RECENTES -> c.albunsRecentes.take(30).map { albumItem(c, it) }
             id == AMADAS -> c.amadas.map { faixaItem(c.faixas[it].caminho) }
-            id == ALBUNS -> c.albunsNovos.map { albumItem(it) }
+            id == ALBUNS -> c.albunsNovos.map { albumItem(c, it) }
             id == ARTISTAS ->
                 c.artistasPrincipais.map { a ->
-                    pasta("$ARTISTA$a", c.artistas[a].nome, capa = c.capaDoArtista(c.artistas[a]), tipo = MediaMetadata.MEDIA_TYPE_ARTIST)
+                    pasta("$ARTISTA${c.artistas[a].nome}", c.artistas[a].nome, capa = c.capaDoArtista(c.artistas[a]), tipo = MediaMetadata.MEDIA_TYPE_ARTIST)
                 }
-            id.startsWith(ARTISTA) -> c.artistas.getOrNull(id.removePrefix(ARTISTA).toIntOrNull() ?: -1)?.albuns?.map { albumItem(it.toInt()) }
-            id.startsWith(ALBUM) -> id.removePrefix(ALBUM).toIntOrNull()?.let { a -> c.faixasDoAlbum(a).map { faixaItem(c.faixas[it].caminho) } }
+            id.startsWith(ARTISTA) -> c.artistaPorNome[id.removePrefix(ARTISTA)]?.let { r -> c.artistas[r].albuns.map { albumItem(c, it.toInt()) } }
+            id.startsWith(ALBUM) -> c.ondeAlbum(id.removePrefix(ALBUM).split(SEP).let { QualAlbum(it[0], it.getOrElse(1) { "" }, it.getOrElse(2) { "" }) })?.let { a -> c.faixasDoAlbum(a).map { faixaItem(c.faixas[it].caminho) } }
             else -> null
         }
     }
 
-    private fun albumItem(a: Int): MediaItem {
-        val al = estado.colecao!!.albuns[a]
-        return pasta("$ALBUM$a", al.titulo, al.artista, al.capa, MediaMetadata.MEDIA_TYPE_ALBUM)
+    /** O carro guarda a lista e volta com o ID muito depois: vai a identidade, não a posição. */
+    private fun albumItem(c: Colecao, a: Int): MediaItem {
+        val al = c.albuns[a]
+        return pasta(c.qualAlbum(a).let { "$ALBUM${it.titulo}$SEP${it.artista}$SEP${it.faixa}" }, al.titulo, al.artista, al.capa, MediaMetadata.MEDIA_TYPE_ALBUM)
     }
 
     private fun faixaItem(caminho: String): MediaItem {
@@ -165,5 +168,6 @@ class ServicoTocador : MediaLibraryService() {
         const val ALBUM = "album:"
         const val ARTISTA = "artista:"
         const val FAIXA = "faixa:"
+        const val SEP = '\u001f'
     }
 }

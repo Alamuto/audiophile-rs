@@ -35,9 +35,13 @@ fn tags(titulo: &str, n: usize) -> Vec<(String, String)> {
 }
 
 fn flac(p: &Path, titulo: &str, n: usize) {
+    flac_de(p, titulo, n, 3);
+}
+
+fn flac_de(p: &Path, titulo: &str, n: usize, segundos: usize) {
     std::fs::create_dir_all(p.parent().unwrap()).unwrap();
     let mut w = core_pipeline::flac::EscritorFlac::novo(p, 44_100, 2, 16, &tags(titulo, n), &[]).unwrap();
-    w.escrever(&ruido(3)).unwrap();
+    w.escrever(&ruido(segundos)).unwrap();
     w.terminar().unwrap();
 }
 
@@ -56,8 +60,8 @@ struct Palco {
 }
 
 /// O PC tem "Um", "Dois" e "Três"; o celular já tinha "Dois" (do usuário), com uso.
-fn palco() -> Palco {
-    let dir = std::env::temp_dir().join(format!("celular-pc-{}", std::process::id()));
+fn palco(nome: &str) -> Palco {
+    let dir = std::env::temp_dir().join(format!("celular-pc-{nome}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let col = dir.join("col");
     for (n, t) in ["Um", "Dois", "Três"].iter().enumerate() {
@@ -120,7 +124,7 @@ impl Palco {
 
 #[test]
 fn a_colecao_do_pc_no_celular() {
-    let p = palco();
+    let p = palco("colecao");
     p.bib
         .definir_pasta_sync(p.musica.to_string_lossy().into_owned())
         .unwrap();
@@ -139,7 +143,20 @@ fn a_colecao_do_pc_no_celular() {
         (3, 1),
         "a do usuário não aparece duas vezes"
     );
+    let a = p.bib.buscar("Ágata".into(), 10).unwrap();
+    assert_eq!(a.artistas, ["Ágata"]);
+    let primeira = &c.faixas[c.albuns[0].faixas[0] as usize].caminho;
+    assert_eq!(
+        p.bib.buscar("Disco".into(), 10).unwrap().albuns,
+        std::slice::from_ref(primeira)
+    );
+    let pg = p.bib.pagina_artista("Ágata".into()).unwrap();
+    let grupos = [&pg.albuns, &pg.singles, &pg.coletaneas, &pg.participacoes];
+    assert_eq!(grupos.into_iter().flatten().collect::<Vec<_>>(), [primeira]);
+    assert_eq!(pg.ordem_tocar.len(), 3);
     let dois = p.faixa("Dois");
+    let parecidas = p.bib.parecidas(dois.caminho.clone(), 5, 7, vec![]).unwrap();
+    assert!(parecidas.iter().all(|x| c.faixas.iter().any(|f| f.caminho == *x)) && !parecidas.contains(&dois.caminho));
     assert!(dois.do_pc && dois.propria && dois.tocadas == 1 && dois.amada);
     assert_eq!(dois.local.as_deref(), Some(antes.caminho.as_str()));
     assert!(p.faixa("Um").local.is_none());
@@ -208,6 +225,48 @@ fn a_colecao_do_pc_no_celular() {
 
     p.bib.esquecer_pc().unwrap();
     assert!(p.bib.colecao().unwrap().faixas.is_empty());
+    p.m.remoto_desligar();
+    let _ = std::fs::remove_dir_all(&p.dir);
+}
+
+/// O arquivo no lugar de uma faixa do PC só toca no lugar dela se for a mesma música: aqui o PC trocou o que havia no
+/// "01", e o celular ainda tem o de antes, com o mesmo nome de arquivo.
+#[test]
+fn o_arquivo_de_outra_musica_no_mesmo_lugar_nao_toca_no_lugar_dela() {
+    let p = palco("lugar");
+    for (n, t) in ["Um", "Dois"].iter().enumerate() {
+        flac(
+            &p.dir.join(format!("prontos/Ágata/Disco/0{} {t}.flac", n + 1)),
+            t,
+            n + 1,
+        );
+    }
+    let aqui = |nome: &str| p.musica.join("Ágata/Disco").join(nome);
+    flac_de(&aqui("01 Um.flac"), "Outra", 1, 5);
+    flac(&aqui("02 Dois.flac"), "Dois", 2);
+    std::fs::remove_file(p.musica.join("solta.flac")).unwrap();
+    p.bib
+        .definir_pasta_sync(p.musica.to_string_lossy().into_owned())
+        .unwrap();
+    p.varrer();
+    p.ler();
+    let (um, dois) = (p.faixa("Um"), p.faixa("Dois"));
+    assert!(dois.local.is_some(), "a que é a mesma continua no celular");
+    assert_eq!(um.local, None);
+    assert!(
+        p.faixa("Outra").local.is_none() && !p.faixa("Outra").do_pc,
+        "a da pessoa segue na coleção"
+    );
+    assert!(aqui("01 Um.flac").is_file());
+    let som = p.rt.block_on(p.ap.ligar_som()).unwrap();
+    let pref = PreferenciaDeSom {
+        em_casa: "original".into(),
+        fora: "opus160".into(),
+        economizar: false,
+    };
+    let id = p.bib.faixa_do_pc(um.caminho).unwrap().id;
+    let b = buscar(&som.fluxo(id, pref, 0, true).url);
+    assert_eq!(b, std::fs::read(p.dir.join("col/Ágata/Disco/01 Um.flac")).unwrap());
     p.m.remoto_desligar();
     let _ = std::fs::remove_dir_all(&p.dir);
 }

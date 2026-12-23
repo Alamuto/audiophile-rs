@@ -63,6 +63,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
+import app.audiophile.QualAlbum
 import app.audiophile.estado
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Tato
@@ -87,14 +88,23 @@ enum class Aba(val rotuloPt: String, val icone: ImageVector) {
 sealed interface Tela {
     data object Raiz : Tela
 
-    data class Album(val i: Int) : Tela
+    // o que se abre é dito pela identidade: a coleção recarrega com a tela aberta, e uma posição viraria outra coisa
+    data class Album(val qual: QualAlbum) : Tela {
+        constructor(c: Colecao, i: Int) : this(c.qualAlbum(i))
+    }
 
-    data class Artista(val i: Int) : Tela
+    data class Artista(val nome: String) : Tela {
+        constructor(c: Colecao, i: Int) : this(c.artistas[i].nome)
+    }
 
     /** R7.7: a página da faixa (letra, créditos, parecidas). */
-    data class Faixa(val i: Int) : Tela
+    data class Faixa(val caminho: String) : Tela {
+        constructor(c: Colecao, i: Int) : this(c.faixas[i].caminho)
+    }
 
-    data class Genero(val i: Int) : Tela
+    data class Genero(val nome: String) : Tela {
+        constructor(c: Colecao, i: Int) : this(c.info.generos[i].nome)
+    }
 
     /** R7.6: uma categoria do Explorar ("chegou", "esquecidas", "nunca", "dec:1970"). */
     data class Categoria(val chave: String) : Tela
@@ -203,6 +213,13 @@ class Navegacao {
     }
 }
 
+/** A tela do que ainda está na coleção; o que saiu dela com a tela aberta deixa um aviso no lugar. */
+@Composable
+private fun SeAchar(i: Int?, tela: @Composable (Int) -> Unit) {
+    if (i != null) return tela(i)
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Vazio(Icones.disc3, app.audiophile.tr("Nada aqui"), "") }
+}
+
 @Composable
 fun App() {
     val ctxMov = androidx.compose.ui.platform.LocalContext.current
@@ -255,10 +272,10 @@ fun App() {
                                 Aba.Biblioteca -> TelaBiblioteca(c, nav, pad)
                                 Aba.Voce -> TelaVoce(c, nav, pad)
                             }
-                        is Tela.Album -> TelaAlbum(c, tela.i, nav, pad)
-                        is Tela.Artista -> TelaArtista(c, tela.i, nav, pad)
-                        is Tela.Faixa -> TelaFaixa(c, tela.i, nav, pad)
-                        is Tela.Genero -> TelaGenero(c, tela.i, nav, pad)
+                        is Tela.Album -> SeAchar(c.ondeAlbum(tela.qual)) { TelaAlbum(c, it, nav, pad) }
+                        is Tela.Artista -> SeAchar(c.artistaPorNome[tela.nome]) { TelaArtista(c, it, nav, pad) }
+                        is Tela.Faixa -> SeAchar(c.porCaminho[tela.caminho]) { TelaFaixa(c, it, nav, pad) }
+                        is Tela.Genero -> SeAchar(c.ondeGenero(tela.nome)) { TelaGenero(c, it, nav, pad) }
                         is Tela.Categoria -> TelaCategoria(c, tela.chave, nav, pad)
                         Tela.Amadas -> TelaAmadas(c, nav, pad)
                         is Tela.Playlist -> TelaPlaylist(c, tela.id, nav, pad)

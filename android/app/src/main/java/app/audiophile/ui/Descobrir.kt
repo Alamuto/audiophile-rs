@@ -75,7 +75,7 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     val b = estado.bib ?: return
     var genero by remember { mutableStateOf<String?>(null) }
     var generos by remember { mutableStateOf(emptyList<String>()) }
-    var feed by remember { mutableStateOf(emptyList<Int>()) }
+    var feed by remember { mutableStateOf(emptyList<String>()) }
     val ondas = remember { mutableStateMapOf<String, OndaInfo?>() }
     val semente = remember { System.currentTimeMillis().toULong() }
     var inteira by remember { mutableStateOf(false) }
@@ -83,19 +83,17 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     LaunchedEffect(Unit) { generos = withContext(Dispatchers.IO) { runCatching { b.generosDescobrir() }.getOrDefault(emptyList()) }.take(12) }
     // só o gênero refaz o feed: a coleção recarrega a cada "Amar" e o feed trocava debaixo do dedo
     LaunchedEffect(genero) {
-        feed = withContext(Dispatchers.IO) { runCatching { b.descobrir(genero, semente, 60u, estado.prefs.faixasOcultas) }.getOrDefault(emptyList()) }.map { it.toInt() }
+        feed = withContext(Dispatchers.IO) { runCatching { b.descobrir(genero, semente, 60u, estado.prefs.faixasOcultas) }.getOrDefault(emptyList()) }
     }
     val pager = rememberPagerState { feed.size }
     LaunchedEffect(genero) { if (pager.currentPage != 0) pager.scrollToPage(0) }
     // cada página nova: analisa (se precisar), toca do clímax, prepara as duas seguintes e passa sozinha em 30 s
     LaunchedEffect(pager.currentPage, feed) {
-        val fi = feed.getOrNull(pager.currentPage) ?: return@LaunchedEffect
-        val f = c.faixas[fi]
+        val f = feed.getOrNull(pager.currentPage)?.let { c.porCaminho[it] }?.let { c.faixas[it] } ?: return@LaunchedEffect
         val o = ondas[f.caminho] ?: withContext(Dispatchers.IO) { runCatching { b.onda(f.caminho) }.getOrNull() }.also { ondas[f.caminho] = it }
         val inicio = ((o?.climaxS ?: (f.duracaoMs.toDouble() / 1000 * 0.3)) * 1000).toLong()
         estado.tocador.previa(f.caminho, inicio)
-        for (j in feed.drop(pager.currentPage + 1).take(2)) {
-            val cm = c.faixas[j].caminho
+        for (cm in feed.drop(pager.currentPage + 1).take(2)) {
             if (!ondas.containsKey(cm)) ondas[cm] = withContext(Dispatchers.IO) { runCatching { b.onda(cm) }.getOrNull() }
         }
         val t0 = System.currentTimeMillis()
@@ -113,7 +111,7 @@ fun TelaDescobrir(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             Vazio(Icones.compass, tr("Nada para descobrir aqui"), tr("Escolha outro gênero ou traga mais música do PC."), null) {}
         } else {
             VerticalPager(pager, Modifier.fillMaxSize(), key = { feed[it] }) { pagina ->
-                val fi = feed[pagina]
+                val fi = c.porCaminho[feed[pagina]] ?: return@VerticalPager
                 CartaoDescobrir(c, fi, ondas[c.faixas[fi].caminho], if (pagina == pager.currentPage) decorrido else 0f, pad, nav) { inteira = true }
             }
         }
@@ -159,12 +157,12 @@ private fun CartaoDescobrir(c: Colecao, fi: Int, onda: OndaInfo?, decorrido: Flo
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                     AcaoRedonda(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) tr("Amei") else tr("Amar"), f.amada) { estado.amar(listOf(f.caminho), !f.amada) }
                     AcaoRedonda(if (salva) Icones.bookmarkCheck else Icones.bookmark, if (salva) tr("Salva") else tr("Salvar"), salva) { salvar(f.caminho, salva) }
-                    AcaoRedonda(Icones.disc3, tr("Álbum"), false) { nav.abrir(Tela.Album(f.album.toInt())) }
+                    AcaoRedonda(Icones.disc3, tr("Álbum"), false) { nav.abrir(Tela.Album(c, f.album.toInt())) }
                     AcaoRedonda(Icones.play, tr("Inteira"), false) {
                         aoTocarInteira()
                         val faixas = a.faixas.map { it.toInt() }
                         estado.tocador.sairDaPrevia(devolver = false)
-                        estado.tocador.tocar(faixas, faixas.indexOf(fi).coerceAtLeast(0))
+                        estado.tocador.tocar(c, faixas, faixas.indexOf(fi).coerceAtLeast(0))
                     }
                 }
             }

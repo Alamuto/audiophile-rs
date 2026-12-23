@@ -27,6 +27,12 @@ import uniffi.audiophile_nucleo.OuvinteVarredura
 import uniffi.audiophile_nucleo.PlaylistInfo
 import uniffi.audiophile_nucleo.abrirBiblioteca
 
+/**
+ * Um álbum dito de um jeito que vale na coleção de antes e na de depois de uma recarga. A posição na lista não serve: chega
+ * música nova e ali passa a morar outro. A primeira faixa separa dois álbuns de mesmo nome.
+ */
+data class QualAlbum(val titulo: String, val artista: String, val faixa: String)
+
 /** A coleção do núcleo (um lote) mais os índices que as telas usam. */
 class Colecao(val info: ColecaoInfo, recentesCaminhos: List<String>) {
     val faixas: List<FaixaInfo> get() = info.faixas
@@ -38,6 +44,27 @@ class Colecao(val info: ColecaoInfo, recentesCaminhos: List<String>) {
 
     /** Artista de álbum → índice em `artistas`. */
     val artistaPorNome: Map<String, Int> by lazy { info.artistas.withIndex().associate { it.value.nome to it.index } }
+
+    // As posições só valem dentro desta coleção: o que uma tela, uma folha ou o carro guardam é a identidade.
+
+    fun qualAlbum(i: Int): QualAlbum = info.albuns[i].let { QualAlbum(it.titulo, it.artista, it.faixas.firstOrNull()?.let { f -> info.faixas[f.toInt()].caminho }.orEmpty()) }
+
+    /** Onde está este álbum nesta coleção: o de mesmo nome com aquela faixa; sem ele, o de mesmo nome; senão, o que ficou com a faixa. */
+    fun ondeAlbum(q: QualAlbum): Int? {
+        fun mesmo(i: Int) = info.albuns[i].titulo == q.titulo && info.albuns[i].artista == q.artista
+        val daFaixa = albumDaFaixa(q.faixa)
+        return daFaixa?.takeIf(::mesmo) ?: info.albuns.indices.firstOrNull(::mesmo) ?: daFaixa
+    }
+
+    fun albumDaFaixa(caminho: String): Int? = porCaminho[caminho]?.let { info.faixas[it].album.toInt() }
+
+    fun ondeGenero(nome: String): Int? = info.generos.indexOfFirst { it.nome == nome }.takeIf { it >= 0 }
+
+    /** O que o núcleo devolve por caminho (busca, artista, parecidas), nas posições desta coleção; o que não está nela fica de fora. */
+    fun posicoes(caminhos: List<String>): List<Int> = caminhos.mapNotNull { porCaminho[it] }
+
+    /** O mesmo para álbuns, que vêm pelo caminho de uma faixa deles. */
+    fun albunsPor(caminhos: List<String>): List<Int> = caminhos.mapNotNull { albumDaFaixa(it) }.distinct()
 
     /** Álbuns das últimas faixas tocadas, do mais recente, sem repetir. */
     val albunsRecentes: List<Int> by lazy {

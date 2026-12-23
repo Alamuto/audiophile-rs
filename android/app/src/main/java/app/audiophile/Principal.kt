@@ -118,9 +118,9 @@ class Principal : ComponentActivity() {
                 estado.pc.pedirParaParear(dados.toString(), OrigemDoConvite.Link) { erro -> Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC.")) }
             }
             i.action == "app.audiophile.EMBARALHAR" ->
-                estado.aoCarregar { c -> estado.tocador.tocar(c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem(tr("Embaralhando"), tr("Todas as faixas"))); Ui.player = true }
+                estado.aoCarregar { c -> estado.tocador.tocar(c, c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem(tr("Embaralhando"), tr("Todas as faixas"))); Ui.player = true }
             i.action == "app.audiophile.AMADAS" ->
-                estado.aoCarregar { c -> if (c.amadas.isNotEmpty()) estado.tocador.tocar(c.amadas, 0, de = Origem(tr("Tocando"), tr("Faixas amadas"))); Ui.pendente = { Ui.nav?.abrir(Tela.Amadas) } }
+                estado.aoCarregar { c -> if (c.amadas.isNotEmpty()) estado.tocador.tocar(c, c.amadas, 0, de = Origem(tr("Tocando"), tr("Faixas amadas"))); Ui.pendente = { Ui.nav?.abrir(Tela.Amadas) } }
             i.action == Intent.ACTION_SEND -> {
                 // os apps mandam o link sozinho ou no meio de uma frase
                 val texto = i.getStringExtra(Intent.EXTRA_TEXT).orEmpty().trim()

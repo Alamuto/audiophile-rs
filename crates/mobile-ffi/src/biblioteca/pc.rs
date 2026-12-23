@@ -28,6 +28,9 @@ const AMEI: &str = "pc.amei";
 const PASTA_SYNC: &str = "celular.pasta_sync";
 /// Dois arquivos com a mesma identidade e até esta diferença de duração são a mesma gravação.
 const FOLGA_MS: u64 = 3_000;
+/// Num arquivo com outro título, só a mesma duração (o título foi corrigido num dos lados) prova que é a música: uma
+/// cópia convertida difere da original em bem menos que isto.
+const FOLGA_OUTRO_TITULO_MS: u64 = 500;
 /// Reproduções por mensagem ao PC.
 const OUVIDAS_POR_VEZ: usize = 500;
 
@@ -170,8 +173,20 @@ fn para_gravar(f: &FaixaPc) -> Remota {
     }
 }
 
+/// O arquivo que está no lugar da faixa é mesmo ela? O lugar sozinho não basta: o PC pode ter trocado o que há ali, e
+/// tocaria uma música com o nome de outra. O que não se sabe (arquivo sem etiquetas, duração não lida) não reprova.
+fn mesma_musica(r: &LinhaRemota, l: &core_store::LinhaColecao) -> bool {
+    let (dela, daqui) = (r.chave.rsplit('|').next().unwrap_or(""), enxuto(&l.titulo));
+    let mesmo_titulo = dela.is_empty() || daqui.is_empty() || dela == daqui;
+    if r.duracao_ms == 0 || l.duracao_ms == 0 {
+        return mesmo_titulo;
+    }
+    let folga = if mesmo_titulo { FOLGA_MS } else { FOLGA_OUTRO_TITULO_MS };
+    r.duracao_ms.abs_diff(l.duracao_ms) <= folga
+}
+
 /// Acha o par de cada faixa do PC: pelo lugar (veio pela sincronização), pelo par de antes, e pela identidade com
-/// duração parecida. Cada arquivo serve a uma faixa só. Devolve os pares que mudaram e os que acabaram.
+/// duração parecida. Nos três é preciso ser a mesma música ([`mesma_musica`]). Cada arquivo serve a uma faixa só. Devolve os pares que mudaram e os que acabaram.
 fn parear(
     remotas: &[LinhaRemota],
     locais: &[core_store::LinhaColecao],
@@ -187,6 +202,7 @@ fn parear(
     if !raiz.is_empty() {
         for r in remotas.iter().filter(|r| !r.rel.is_empty()) {
             if let Some(l) = por_caminho.get(&format!("{raiz}/{}", r.rel))
+                && mesma_musica(r, l)
                 && usados.insert(&l.caminho)
             {
                 par.insert(&r.id, (&l.caminho, !veio_do_pc(&r.rel)));
@@ -202,6 +218,7 @@ fn parear(
         if let Some(a) = &r.local
             && !par.contains_key(r.id.as_str())
             && let Some(l) = por_caminho.get(&barra(a))
+            && mesma_musica(r, l)
             && usados.insert(&l.caminho)
         {
             par.insert(&r.id, (&l.caminho, proprio(&l.caminho)));
@@ -614,13 +631,13 @@ mod testes {
     #[test]
     fn casa_pelo_lugar_pela_identidade_e_um_para_um() {
         let locais = [
-            l("/m/B/D/um.opus", "outro título", 1),
+            l("/m/B/D/um.opus", "Um", 1_005),
             l("/x/dois.mp3", "Dois", 100_000),
             l("/x/dois ao vivo.mp3", "Dois", 300_000),
             l("/x/dois de novo.mp3", "Dois!", 100_500),
         ];
         let mut remotas = vec![
-            r("1", "Um", 5, "B/D/um.opus"),
+            r("1", "Um", 1_000, "B/D/um.opus"),
             r("2", "Dois", 101_000, "B/D/dois.opus"),
             r("3", "Três", 5, "B/D/tres.opus"),
         ];
@@ -648,5 +665,36 @@ mod testes {
                 .is_empty()
         );
         assert_eq!(identidade(";A;", "", "B", "?!"), "");
+    }
+
+    #[test]
+    fn o_lugar_nao_basta_tem_de_ser_a_mesma_musica() {
+        let par = |r: LinhaRemota, l: &[LinhaColecao]| {
+            let (p, f) = parear(&[r], l, "/m", &|_| true);
+            (p.into_iter().map(|p| p.local).next(), f)
+        };
+        let aqui = "/m/B/D/01.opus";
+        // o PC trocou o que há naquele lugar, e o celular ainda tem o de antes
+        let outra = [l(aqui, "Outra", 200_000)];
+        let de_antes = |mut x: LinhaRemota| {
+            x.local = Some(aqui.into());
+            x
+        };
+        let um = || r("1", "Um", 180_000, "B/D/01.opus");
+        assert_eq!(par(um(), &outra), (None, vec![]));
+        assert_eq!(
+            par(de_antes(um()), &outra),
+            (None, vec!["1".into()]),
+            "e o par errado se desfaz"
+        );
+        // o arquivo recusado continua servindo à faixa que ele é
+        let duas = [um(), r("2", "Outra", 200_100, "B/D/02.opus")];
+        let (p, _) = parear(&duas, &outra, "/m", &|_| true);
+        assert_eq!((p.len(), p[0].id.as_str(), p[0].local.as_str()), (1, "2", aqui));
+        // a mesma música com o título corrigido, ou sem etiquetas, ou de duração não lida, continua casada
+        let certo = |t: &str, ms| par(um(), &[l(aqui, t, ms)]).0.as_deref() == Some(aqui);
+        assert!(certo("Um (corrigido)", 180_050) && certo("", 181_000) && certo("Um", 0) && certo("UM!", 182_000));
+        // o mesmo nome noutra gravação (ao vivo, outra edição) não
+        assert!(!certo("Um", 240_000));
     }
 }

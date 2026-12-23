@@ -219,7 +219,7 @@ fun LinhaFaixa(
 
 /** Um álbum numa prateleira ou grade: capa, título e uma linha de apoio. */
 @Composable
-fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: (() -> Unit)? = { Ui.acoes = Alvo.Album(i) }, aoAbrir: () -> Unit) {
+fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: (() -> Unit)? = { Ui.acoes = Alvo.Album(c, i) }, aoAbrir: () -> Unit) {
     val a = c.albuns[i]
     val m = if (largura != null) Modifier.width(largura) else Modifier.fillMaxWidth()
     Column(m.toque(0.97f, a.titulo, longo, aoAbrir)) {
@@ -240,7 +240,7 @@ fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: 
 @Composable
 fun CartaoArtista(c: Colecao, i: Int, largura: Dp, aoAbrir: () -> Unit) {
     val a = c.artistas[i]
-    Column(Modifier.width(largura).toque(0.97f, a.nome, { Ui.acoes = Alvo.Artista(i) }, aoAbrir), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.width(largura).toque(0.97f, a.nome, { Ui.acoes = Alvo.Artista(c, i) }, aoAbrir), horizontalAlignment = Alignment.CenterHorizontally) {
         Capa(c.capaDoArtista(a), Modifier.size(largura), redonda = true, icone = Icones.userRound)
         Spacer(Modifier.height(Tokens.x2))
         Texto(a.nome, Tokens.tipoCallout, peso = 600, centro = true)

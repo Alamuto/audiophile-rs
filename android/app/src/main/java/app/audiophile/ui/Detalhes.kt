@@ -126,7 +126,7 @@ fun Acoes(faixas: List<Int>, c: Colecao, amada: Boolean?, aoAmar: (() -> Unit)?,
         }
         BotaoIcone(Icones.shuffle, tr("Tocar embaralhado"), cores.textMuted, 24.dp) {
             view.tato(Tato.Confirmar)
-            if (faixas.isNotEmpty()) t.tocar(faixas, (faixas.indices).random(), embaralhar = true, de = de)
+            if (faixas.isNotEmpty()) t.tocar(c, faixas, (faixas.indices).random(), embaralhar = true, de = de)
         }
         val esc = estado.pc.escolha
         val baixar = remember(c, alvo, esc.catalogo, esc.atual) { alvo?.let { baixarDoAlvo(c, it) } }
@@ -135,7 +135,7 @@ fun Acoes(faixas: List<Int>, c: Colecao, amada: Boolean?, aoAmar: (() -> Unit)?,
         }
         if (alvo != null) BotaoIcone(Icones.ellipsis, tr("Mais ações"), cores.textMuted, 24.dp) { Ui.acoes = alvo }
         Spacer(Modifier.weight(1f))
-        BotaoTocar(tocandoDaqui && t.tocando) { if (tocandoDaqui) t.alternar() else t.tocar(faixas, 0, de = de) }
+        BotaoTocar(tocandoDaqui && t.tocando) { if (tocandoDaqui) t.alternar() else t.tocar(c, faixas, 0, de = de) }
     }
 }
 
@@ -152,13 +152,13 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     androidx.activity.compose.BackHandler(sel.isNotEmpty()) { sel.clear() }
     Box(Modifier.fillMaxSize()) {
     TelaColecao(a.titulo, cor.fundo, nav, pad, {
-        CapaGrande(a.capa, longo = { Ui.acoes = Alvo.Esteira(Alvo.Album(i)) })
+        CapaGrande(a.capa, longo = { Ui.acoes = Alvo.Esteira(Alvo.Album(c, i)) })
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(a.titulo, Tokens.tipoTitle1, linhas = 3, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Album(i)) })
+            Texto(a.titulo, Tokens.tipoTitle1, linhas = 3, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Album(c, i)) })
             Spacer(Modifier.height(Tokens.x2))
             val art = c.artistaPorNome[a.artista]
             Row(
-                Modifier.then(if (art != null) Modifier.toque(0.97f, a.artista, longo = { Ui.acoes = Alvo.Esteira(Alvo.Artista(art)) }) { nav.abrir(Tela.Artista(art)) } else Modifier),
+                Modifier.then(if (art != null) Modifier.toque(0.97f, a.artista, longo = { Ui.acoes = Alvo.Esteira(Alvo.Artista(c, art)) }) { nav.abrir(Tela.Artista(c, art)) } else Modifier),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Capa(art?.let { c.capaDoArtista(c.artistas[it]) }, Modifier.size(24.dp), redonda = true, icone = Icones.userRound)
@@ -173,7 +173,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                 Etiqueta(a.qualidade, destaque = a.hiRes)
             }
         }
-        Acoes(faixas, c, todasAmadas, { estado.amar(faixas.map { c.faixas[it].caminho }, !todasAmadas) }, Alvo.Album(i))
+        Acoes(faixas, c, todasAmadas, { estado.amar(faixas.map { c.faixas[it].caminho }, !todasAmadas) }, Alvo.Album(c, i))
     }) {
         var discoAtual = 0u
         for ((n, f) in faixas.withIndex()) {
@@ -195,7 +195,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                     selecionada = f in sel, aoSegurar = alternar,
                 ) {
                     if (sel.isNotEmpty()) alternar()
-                    else estado.tocador.tocarDaLista(faixas, f, doPai = true, de = origemDe(c, Alvo.Album(i)))
+                    else estado.tocador.tocarDaLista(c, faixas, f, doPai = true, de = origemDe(c, Alvo.Album(c, i)))
                 }
             }
         }
@@ -236,7 +236,7 @@ fun TelaGenero(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         for (trio in albuns.chunked(3)) {
             item(key = "g${trio.first()}") {
                 Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                    for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null) { nav.abrir(Tela.Album(al)) } }
+                    for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null) { nav.abrir(Tela.Album(c, al)) } }
                     repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
@@ -258,7 +258,7 @@ fun TelaAmadas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         }
         Acoes(faixas, c, null, null, Alvo.Faixas(tr("Faixas amadas"), faixas.map { c.faixas[it].caminho }))
     }) {
-        items(faixas, key = { "a$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(faixas, f, de = Origem(tr("Tocando"), tr("Faixas amadas"))) } }
+        items(faixas, key = { "a$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(c, faixas, f, de = Origem(tr("Tocando"), tr("Faixas amadas"))) } }
     }
 }
 
@@ -303,7 +303,7 @@ fun TelaPlaylist(c: Colecao, id: Long, nav: Navegacao, pad: PaddingValues) {
         itemsIndexed(p.faixas, key = { n, cm -> "pl$n/$cm" }) { n, cm ->
             val f = c.porCaminho[cm] ?: return@itemsIndexed
             if (!editando) {
-                LinhaFaixa(c, f) { estado.tocador.tocarDaLista(faixas, f, de = origemDe(c, Alvo.Playlist(id))) }
+                LinhaFaixa(c, f) { estado.tocador.tocarDaLista(c, faixas, f, de = origemDe(c, Alvo.Playlist(id))) }
             } else {
                 Row(Modifier.fillMaxWidth().height(64.dp).padding(start = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
                     Capa(c.albuns[c.faixas[f].album.toInt()].capa, Modifier.size(44.dp))

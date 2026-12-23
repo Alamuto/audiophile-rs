@@ -300,7 +300,7 @@ fun TelaHistorico(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 val o = lista[k]
                 val i = c.porCaminho[o.caminho]
                 Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).toque(0.99f, o.titulo, { if (i != null) Ui.acoes = Alvo.Faixa(o.caminho) }) {
-                    if (i != null) estado.tocador.tocarDaLista(lista.mapNotNull { c.porCaminho[it.caminho] }.distinct(), i, de = app.audiophile.Origem(tr("Tocando do histórico"), rotuloDia(dia)))
+                    if (i != null) estado.tocador.tocarDaLista(c, lista.mapNotNull { c.porCaminho[it.caminho] }.distinct(), i, de = app.audiophile.Origem(tr("Tocando do histórico"), rotuloDia(dia)))
                 }.padding(horizontal = Tokens.x4, vertical = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                     val capa = i?.let { c.faixas[it].capa ?: c.albuns[c.faixas[it].album.toInt()].capa }
                     Capa(capa, Modifier.size(48.dp))

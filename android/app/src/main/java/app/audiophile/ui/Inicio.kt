@@ -151,10 +151,10 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
 private fun LazyListScope.secaoInicio(c: Colecao, nav: Navegacao, k: String, segurar: () -> Unit) {
     when {
         k == "atalhos" -> item(key = "atalhos") { Atalhos(c, nav) }
-        k == "recentes" -> prateleira(tr("Tocados recentemente"), c.albunsRecentes.take(12), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+        k == "recentes" -> prateleira(tr("Tocados recentemente"), c.albunsRecentes.take(12), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
         k == "do_pc" -> {
             val doPc = c.albunsNovos.filter { c.albuns[it].faixas.firstOrNull()?.let { f -> c.faixas[f.toInt()].caminho.startsWith(estado.pastaSync) } == true }
-            prateleira(tr("Chegou do PC"), doPc.take(16), segurar) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(it)) } }
+            prateleira(tr("Chegou do PC"), doPc.take(16), segurar) { CartaoAlbum(c, it, 140.dp, "Do PC · ${c.albuns[it].artista}") { nav.abrir(Tela.Album(c, it)) } }
         }
         k == "seu_ano" -> item(key = "seu-ano") { CartaoSeuAno(nav) }
         k == "playlists" -> {
@@ -166,34 +166,34 @@ private fun LazyListScope.secaoInicio(c: Colecao, nav: Navegacao, k: String, seg
                 }
             }
         }
-        k == "adicionados" -> prateleira(tr("Adicionados recentemente"), c.albunsNovos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-        k == "artistas" -> prateleira(tr("Seus artistas"), c.artistasPrincipais.take(16), segurar) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(it)) } }
+        k == "adicionados" -> prateleira(tr("Adicionados recentemente"), c.albunsNovos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
+        k == "artistas" -> prateleira(tr("Seus artistas"), c.artistasPrincipais.take(16), segurar) { CartaoArtista(c, it, 120.dp) { nav.abrir(Tela.Artista(c, it)) } }
         k == "mais_tocados" -> prateleira(tr("Mais tocados"), c.albunsMaisTocados.take(16), segurar) {
-            CartaoAlbum(c, it, 140.dp, plural(c.albuns[it].tocadas.toInt(), tr("vez"), tr("vezes"))) { nav.abrir(Tela.Album(it)) }
+            CartaoAlbum(c, it, 140.dp, plural(c.albuns[it].tocadas.toInt(), tr("vez"), tr("vezes"))) { nav.abrir(Tela.Album(c, it)) }
         }
-        k == "redescobrir" -> prateleira(tr("Para redescobrir"), c.albunsEsquecidos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
-        k == "hires" -> prateleira(tr("Em alta resolução"), c.albunsHiRes.take(16), segurar) { CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(it)) } }
+        k == "redescobrir" -> prateleira(tr("Para redescobrir"), c.albunsEsquecidos.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
+        k == "hires" -> prateleira(tr("Em alta resolução"), c.albunsHiRes.take(16), segurar) { CartaoAlbum(c, it, 140.dp, c.albuns[it].qualidade) { nav.abrir(Tela.Album(c, it)) } }
         k == "generos" -> for (g in c.generosMaisOuvidos.take(3)) {
             // uma prateleira por gênero, dos três que você mais ouve
             val nome = c.info.generos[g].nome
             val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct().sortedByDescending { c.albuns[it].tocadas }
-            prateleira(trf("Mais de {nome}", "nome" to nome), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            prateleira(trf("Mais de {nome}", "nome" to nome), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
         }
         k == "resumo" -> item(key = "resumo") { Resumo(c) }
         k.startsWith("pl:") -> {
             val pl = estado.playlists.firstOrNull { it.id.toString() == k.drop(3) } ?: return
             val albuns = pl.faixas.mapNotNull { c.porCaminho[it]?.let { f -> c.faixas[f].album.toInt() } }.distinct()
-            prateleira(pl.nome, albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            prateleira(pl.nome, albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
         }
         k.startsWith("ge:") -> {
             val g = c.info.generos.indexOfFirst { it.nome == k.drop(3) }
             if (g < 0) return
             val albuns = c.info.generos[g].faixas.map { c.faixas[it.toInt()].album.toInt() }.distinct()
-            prateleira(k.drop(3), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            prateleira(k.drop(3), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
         }
         k.startsWith("ar:") -> {
             val albuns = c.albuns.indices.filter { c.albuns[it].artista.equals(k.drop(3), ignoreCase = true) }
-            prateleira(k.drop(3), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(it)) } }
+            prateleira(k.drop(3), albuns.take(16), segurar) { CartaoAlbum(c, it, 140.dp) { nav.abrir(Tela.Album(c, it)) } }
         }
     }
 }
@@ -274,7 +274,7 @@ private fun Atalhos(c: Colecao, nav: Navegacao) {
         // 1.0.1: o Descobrir mora aqui, num botão quadrado, e não mais numa aba
         add(Item(tr("Descobrir"), null, false, descobrir = true) { nav.abrir(Tela.Descobrir) })
         if (c.amadas.isNotEmpty()) add(Item(tr("Faixas amadas"), null, true) { nav.abrir(Tela.Amadas) })
-        albuns.forEach { i -> add(Item(c.albuns[i].titulo, c.albuns[i].capa, false) { nav.abrir(Tela.Album(i)) }) }
+        albuns.forEach { i -> add(Item(c.albuns[i].titulo, c.albuns[i].capa, false) { nav.abrir(Tela.Album(c, i)) }) }
     }
     Column(Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x3), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
         for (par in itens.chunked(2)) {

@@ -113,22 +113,22 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     val a = c.artistas.getOrNull(i) ?: return
     val capa = c.capaDoArtista(a)
     val cor = coresDaCapa(capa)
-    var pg by remember(c, i) { mutableStateOf<PaginaArtistaInfo?>(null) }
-    androidx.compose.runtime.LaunchedEffect(c, i) {
+    var pg by remember(a.nome) { mutableStateOf<PaginaArtistaInfo?>(null) }
+    androidx.compose.runtime.LaunchedEffect(c, a.nome) {
         pg = withContext(Dispatchers.IO) { runCatching { estado.bib?.paginaArtista(a.nome) }.getOrNull() }
     }
-    var aba by rememberSaveable(i) { mutableStateOf(0) }
+    var aba by rememberSaveable(a.nome) { mutableStateOf(0) }
     val p = pg
-    val ordem = p?.ordemTocar?.map { it.toInt() }?.filter { c.faixas[it].caminho !in estado.prefs.faixasOcultas }.orEmpty()
+    val ordem = p?.ordemTocar?.filter { it !in estado.prefs.faixasOcultas }?.let(c::posicoes).orEmpty()
     TelaColecao(a.nome, cor.fundo, nav, pad, {
-        CapaGrande(capa, Icones.userRound, redonda = true, longo = { Ui.acoes = Alvo.Esteira(Alvo.Artista(i)) })
+        CapaGrande(capa, Icones.userRound, redonda = true, longo = { Ui.acoes = Alvo.Esteira(Alvo.Artista(c, i)) })
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(a.nome, Tokens.tipoDisplay, linhas = 2, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Artista(i)) })
+            Texto(a.nome, Tokens.tipoDisplay, linhas = 2, modifier = Modifier.segurar { Ui.acoes = Alvo.Esteira(Alvo.Artista(c, i)) })
             Spacer(Modifier.height(Tokens.x1))
             Texto("${plural(a.albuns.size, tr("álbum"), tr("álbuns"))} · ${plural(a.faixas.size, tr("faixa"), tr("faixas"))}", Tokens.tipoCaption, cores.textMuted)
         }
         // o play começa pelas suas mais tocadas
-        Acoes(ordem.ifEmpty { a.faixas.map { it.toInt() } }, c, null, null, Alvo.Artista(i))
+        Acoes(ordem.ifEmpty { a.faixas.map { it.toInt() } }, c, null, null, Alvo.Artista(c, i))
     }) {
         if (p == null) return@TelaColecao
         item(key = "abas") {
@@ -143,15 +143,15 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                 aba,
             ) { aba = it }
         }
-        val grupos = listOf(p.albuns, p.singles, p.coletaneas, p.participacoes).map { l -> l.map { it.toInt() } }
+        val grupos = listOf(p.albuns, p.singles, p.coletaneas, p.participacoes).map(c::albunsPor)
         if (aba == 0) {
-            val mais = p.maisTocadas.map { it.toInt() }
+            val mais = c.posicoes(p.maisTocadas)
             if (mais.isNotEmpty()) {
                 item(key = "mt-t") { Texto(tr("Suas mais tocadas"), Tokens.tipoTitle2, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x2)) }
-                items(mais, key = { "mt$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(mais, f, doPai = true, de = origemDe(c, Alvo.Artista(i))) } }
+                items(mais, key = { "mt$it" }) { f -> LinhaFaixa(c, f) { estado.tocador.tocarDaLista(c, mais, f, doPai = true, de = origemDe(c, Alvo.Artista(c, i))) } }
             }
-            p.destaque?.toInt()?.let { d ->
-                item(key = "destaque") { Destaque(c, d, c.albuns[d].tocadas > 0u) { nav.abrir(Tela.Album(d)) } }
+            p.destaque?.let(c::albumDaFaixa)?.let { d ->
+                item(key = "destaque") { Destaque(c, d, c.albuns[d].tocadas > 0u) { nav.abrir(Tela.Album(c, d)) } }
             }
             val nomes = listOf(tr("Álbuns"), tr("Singles e EPs"), tr("Coletâneas"), tr("Participações"))
             for ((k, l) in grupos.withIndex()) {
@@ -166,7 +166,7 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                         LazyRow(contentPadding = PaddingValues(horizontal = Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x4)) {
                             items(l, key = { it }) { al ->
                                 val ano = c.albuns[al].ano
-                                CartaoAlbum(c, al, 140.dp, if (ano > 0u) "$ano" else c.albuns[al].artista) { nav.abrir(Tela.Album(al)) }
+                                CartaoAlbum(c, al, 140.dp, if (ano > 0u) "$ano" else c.albuns[al].artista) { nav.abrir(Tela.Album(c, al)) }
                             }
                         }
                     }
@@ -178,7 +178,7 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
             for (trio in l.chunked(3)) {
                 item(key = "t${trio.first()}") {
                     Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                        for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null, c.albuns[al].ano.takeIf { it > 0u }?.toString()) { nav.abrir(Tela.Album(al)) } }
+                        for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null, c.albuns[al].ano.takeIf { it > 0u }?.toString()) { nav.abrir(Tela.Album(c, al)) } }
                         repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
@@ -214,17 +214,18 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     val f = c.faixas.getOrNull(i) ?: return
     val al = c.albuns[f.album.toInt()]
     val cor = coresDaCapa(f.capa ?: al.capa)
-    var aba by rememberSaveable(i) { mutableStateOf(0) }
-    var letra by remember(i) { mutableStateOf<uniffi.audiophile_nucleo.LetraInfo?>(null) }
-    var creditos by remember(i) { mutableStateOf<List<CreditoInfo>>(emptyList()) }
-    var parecidas by remember(i) { mutableStateOf<List<Int>>(emptyList()) }
-    androidx.compose.runtime.LaunchedEffect(c, i) {
+    var aba by rememberSaveable(f.caminho) { mutableStateOf(0) }
+    var letra by remember(f.caminho) { mutableStateOf<uniffi.audiophile_nucleo.LetraInfo?>(null) }
+    var creditos by remember(f.caminho) { mutableStateOf<List<CreditoInfo>>(emptyList()) }
+    var achadas by remember(f.caminho) { mutableStateOf<List<String>>(emptyList()) }
+    val parecidas = remember(achadas, c) { c.posicoes(achadas) }
+    androidx.compose.runtime.LaunchedEffect(c, f.caminho) {
         withContext(Dispatchers.IO) {
             val b = estado.bib ?: return@withContext
             letra = runCatching { b.letra(f.caminho) }.getOrNull()
             creditos = runCatching { b.creditos(f.caminho) }.getOrDefault(emptyList())
-            parecidas = runCatching { b.parecidas(i.toUInt(), 20u, 7u, emptyList()) }.getOrDefault(emptyList()).map { it.toInt() }
-                .filter { c.faixas[it].caminho !in estado.prefs.faixasOcultas }
+            achadas = runCatching { b.parecidas(f.caminho, 20u, 7u, emptyList()) }.getOrDefault(emptyList())
+                .filter { it !in estado.prefs.faixasOcultas }
         }
     }
     val oculta = f.caminho in estado.prefs.faixasOcultas
@@ -240,16 +241,16 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                     f.artistas.joinToString(", "),
                     Tokens.tipoCallout,
                     peso = 600,
-                    modifier = if (art != null) Modifier.toque(0.97f, tr("Artista")) { nav.abrir(Tela.Artista(art)) } else Modifier,
+                    modifier = if (art != null) Modifier.toque(0.97f, tr("Artista")) { nav.abrir(Tela.Artista(c, art)) } else Modifier,
                 )
                 Texto("  ·  ", Tokens.tipoCallout, cores.textMuted)
-                Texto(al.titulo, Tokens.tipoCallout, cores.textMuted, modifier = Modifier.weight(1f, fill = false).toque(0.97f, tr("Álbum")) { nav.abrir(Tela.Album(f.album.toInt())) })
+                Texto(al.titulo, Tokens.tipoCallout, cores.textMuted, modifier = Modifier.weight(1f, fill = false).toque(0.97f, tr("Álbum")) { nav.abrir(Tela.Album(c, f.album.toInt())) })
             }
             Spacer(Modifier.height(Tokens.x3))
             Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
                 Chip(tr("Tocar"), true) {
                     val l = c.faixasDoAlbum(f.album.toInt())
-                    estado.tocador.tocarDaLista(l, i, doPai = true, de = origemDe(c, Alvo.Album(f.album.toInt())))
+                    estado.tocador.tocarDaLista(c, l, i, doPai = true, de = origemDe(c, Alvo.Album(c, f.album.toInt())))
                 }
                 Chip(if (oculta) tr("Mostrar") else tr("Ocultar"), false) { alternarOculta(f.caminho) }
                 Chip(tr("Mais"), false) { acoesDaFaixaDireto(c, i) }
@@ -296,7 +297,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                     }
                 }
             }
-            else -> items(parecidas, key = { "p$it" }) { f2 -> LinhaFaixa(c, f2) { estado.tocador.tocarDaLista(parecidas, f2) } }
+            else -> items(parecidas, key = { "p$it" }) { f2 -> LinhaFaixa(c, f2) { estado.tocador.tocarDaLista(c, parecidas, f2) } }
         }
     }
 }

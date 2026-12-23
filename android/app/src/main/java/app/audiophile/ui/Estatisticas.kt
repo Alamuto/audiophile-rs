@@ -113,15 +113,15 @@ fun TelaEstatisticas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         }
         ranking(tr("Seus artistas"), x.artistas) { k ->
             val i = c.artistaPorNome[k.chave]
-            Triple(i?.let { c.capaDoArtista(c.artistas[it]) }, true) { i?.let { nav.abrir(Tela.Artista(it)) } }
+            Triple(i?.let { c.capaDoArtista(c.artistas[it]) }, true) { i?.let { nav.abrir(Tela.Artista(c, it)) } }
         }
         ranking(tr("Seus álbuns"), x.albuns) { k ->
             val i = c.albuns.indices.firstOrNull { c.albuns[it].titulo == k.chave }
-            Triple(i?.let { c.albuns[it].capa }, false) { i?.let { nav.abrir(Tela.Album(it)) } }
+            Triple(i?.let { c.albuns[it].capa }, false) { i?.let { nav.abrir(Tela.Album(c, it)) } }
         }
         ranking(tr("Suas faixas"), x.faixas) { k ->
             val i = c.porCaminho[k.chave]
-            Triple(i?.let { c.faixas[it].capa ?: c.albuns[c.faixas[it].album.toInt()].capa }, false) { i?.let { estado.tocador.tocar(listOf(it)) } }
+            Triple(i?.let { c.faixas[it].capa ?: c.albuns[c.faixas[it].album.toInt()].capa }, false) { i?.let { estado.tocador.tocar(c, listOf(it)) } }
         }
         item(key = "hora") {
             Grafico(tr("Quando você ouve"), x.porHora.map { it.toInt() }, (0..23).map { if (it % 6 == 0) "${it}h" else "" })

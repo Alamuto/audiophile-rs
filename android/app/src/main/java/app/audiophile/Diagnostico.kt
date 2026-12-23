@@ -41,6 +41,11 @@ object Registro {
         runCatching { trilhaAnotar(NivelTrilha.AVISO, com(t, x)) }
     }
 
+    /** Uma música no registro, sem dizer qual é: o começo do ID dela no PC, ou um resumo do caminho do arquivo. */
+    fun quem(caminho: String): String =
+        if (caminho.startsWith(Streaming.PREFIXO)) caminho.removePrefix(Streaming.PREFIXO).take(8)
+        else "arq-" + java.security.MessageDigest.getInstance("SHA-256").digest(caminho.toByteArray()).take(4).joinToString("") { "%02x".format(it) }
+
     fun e(t: String, x: Throwable? = null) {
         Log.e(ALVO, t, x)
         runCatching { trilhaAnotar(NivelTrilha.ERRO, com(t, x)) }

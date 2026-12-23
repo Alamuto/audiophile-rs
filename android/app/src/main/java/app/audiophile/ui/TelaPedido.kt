@@ -155,7 +155,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
         if (estado.prefs.pcOuve && faixas.isNotEmpty()) {
             item(key = "ouvir") {
                 Column(Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x4)) {
-                    if (aqui.isNotEmpty()) BotaoGrande(Icones.play, tr("Tocar"), true) { estado.tocador.tocar(aqui, 0, de = app.audiophile.Origem(tr("Tocando do pedido"), x.optString("title"))) }
+                    if (aqui.isNotEmpty()) BotaoGrande(Icones.play, tr("Tocar"), true) { c?.let { estado.tocador.tocar(it, aqui, 0, de = app.audiophile.Origem(tr("Tocando do pedido"), x.optString("title"))) } }
                     else Texto(tr("Chegou no PC. As faixas aparecem aqui em instantes."), Tokens.tipoCaption, cores.textMuted, linhas = 2)
                 }
             }

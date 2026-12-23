@@ -215,6 +215,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
                 override fun onMediaItemTransition(item: MediaItem?, motivo: Int) {
                     contarSeTocou()
+                    item?.let { Registro.i("tocando ${Registro.quem(it.mediaId)} (motivo $motivo)") }
                     // R7.8: repetir só o bloco: a faixa que acabou era a última da sequência dele
                     val rb = blocoRepetido
                     if (rb != null && motivo == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
@@ -312,7 +313,10 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 while (isActive && player.isPlaying) {
                     posMs = player.currentPosition
                     if (++n % 20 == 0) salvar()
-                    if (n % 50 == 0) e.streaming.passo()
+                    if (n % 50 == 0) {
+                        e.streaming.passo()
+                        conferirDuracao()
+                    }
                     delay(200)
                 }
             }
@@ -320,15 +324,15 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     // ── a fila ──
 
-    /** Toca `lista` (índices da coleção) a partir de `inicio`. */
-    fun tocar(lista: List<Int>, inicio: Int = 0, embaralhar: Boolean = false, de: Origem? = null) {
-        val c = e.colecao ?: return
+    /** Toca `lista` (posições em [c], a coleção de quem mostrou a lista) a partir de `inicio`. */
+    fun tocar(c: Colecao, lista: List<Int>, inicio: Int = 0, embaralhar: Boolean = false, de: Origem? = null) {
         if (lista.isEmpty()) return
         tocarCaminhos(lista.map { c.faixas[it].caminho }, inicio.coerceIn(lista.indices), embaralhar || (prefs.manterEmbaralhado && embaralhado), de)
     }
 
     fun tocarCaminhos(lista: List<String>, inicio: Int, embaralhar: Boolean, de: Origem? = null) {
         Registro.passo("tocar ${lista.size} faixas")
+        Registro.i("pedida ${lista.getOrNull(inicio)?.let(Registro::quem)}, a ${inicio + 1} de ${lista.size}")
         contarSeTocou()
         erro = null
         origem = de
@@ -347,10 +351,10 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     /**
      * Toca a faixa `i` vinda de uma lista na tela (`mostrada`), respeitando "ao tocar de uma lista" (ou
-     * "de um álbum/artista", quando `doPai`).
+     * "de um álbum/artista", quando `doPai`). As posições são as de [c], a coleção que a tela desenhou: a de agora pode
+     * ter mudado entre o desenho e o toque, e nela a mesma posição é outra música.
      */
-    fun tocarDaLista(mostrada: List<Int>, i: Int, doPai: Boolean = false, de: Origem? = null) {
-        val c = e.colecao ?: return
+    fun tocarDaLista(c: Colecao, mostrada: List<Int>, i: Int, doPai: Boolean = false, de: Origem? = null) {
         val f = c.faixas.getOrNull(i) ?: return
         val modo = if (doPai) prefs.tocarNoPai else prefs.tocarNaLista
         val lista =
@@ -362,9 +366,9 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 TocarDe.Genero -> f.generos.firstOrNull()?.let { g -> c.info.generos.firstOrNull { it.nome == g }?.faixas?.map { it.toInt() } } ?: mostrada
                 TocarDe.SoEla -> listOf(i)
             }
-        val inicio = lista.indexOf(i).takeIf { it >= 0 } ?: return tocar(listOf(i))
+        val inicio = lista.indexOf(i).takeIf { it >= 0 } ?: return tocar(c, listOf(i))
         // a origem só vale quando a fila é a lista mostrada; as outras o player deduz (álbum, artista)
-        tocar(lista, inicio, de = if (modo == TocarDe.Mostrado) de else if (modo == TocarDe.Tudo) Origem(tr("Tocando"), tr("Todas as faixas")) else null)
+        tocar(c, lista, inicio, de = if (modo == TocarDe.Mostrado) de else if (modo == TocarDe.Tudo) Origem(tr("Tocando"), tr("Todas as faixas")) else null)
     }
 
     /** "Tocar a seguir": logo depois da atual. */
@@ -460,15 +464,14 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             else -> null
         }
 
-    /** R7.10: rádio da faixa `i`: ela e as parecidas (sem as ocultas), num bloco "Rádio de …". */
-    fun radio(i: Int) {
-        val c = e.colecao ?: return
+    /** R7.10: rádio de uma faixa: ela e as parecidas (sem as ocultas), num bloco "Rádio de …". */
+    fun radio(caminho: String) {
         val b = e.bib ?: return
         e.escopo.launch {
-            val p = withContext(Dispatchers.IO) { runCatching { b.parecidas(i.toUInt(), 50u, 7u, emptyList()) }.getOrDefault(emptyList()) }
-                .map { it.toInt() }
-                .filter { it != i && c.faixas[it].caminho !in prefs.faixasOcultas }
-            tocar(listOf(i) + p, 0, de = Origem(tr("Tocando da rádio"), trf("Rádio de {v}", "v" to c.faixas[i].titulo)))
+            val p = withContext(Dispatchers.IO) { runCatching { b.parecidas(caminho, 50u, 7u, emptyList()) }.getOrDefault(emptyList()) }
+                .filter { it != caminho && it !in prefs.faixasOcultas }
+            val titulo = e.colecao?.let { c -> c.porCaminho[caminho]?.let { c.faixas[it].titulo } } ?: return@launch
+            tocarCaminhos(listOf(caminho) + p, 0, prefs.manterEmbaralhado && embaralhado, Origem(tr("Tocando da rádio"), trf("Rádio de {v}", "v" to titulo)))
         }
     }
 
@@ -568,6 +571,17 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 player.seekTo(k, ms)
                 player.prepare()
             }
+    }
+
+    private var conferida: MediaItem? = null
+
+    /** O que toca dura o que a coleção diz? Se não, pode ser outra música no lugar: fica no registro. */
+    private fun conferirDuracao() {
+        val m = player.currentMediaItem?.takeIf { it !== conferida } ?: return
+        val (toca, diz) = player.duration to duracaoDe(m.mediaId)
+        if (toca == C.TIME_UNSET || diz <= 0) return
+        conferida = m
+        if (kotlin.math.abs(toca - diz) > 3_000) Registro.w("${Registro.quem(m.mediaId)} toca $toca ms, e a coleção diz $diz ms")
     }
 
     // ── a música que vem do PC ──

@@ -97,12 +97,16 @@ pub struct ColecaoInfo {
     pub generos: Vec<GeneroInfo>,
 }
 
-/// O que casou com a busca, em índices da coleção, do mais relevante para o menos.
+// O que o núcleo devolve sozinho (busca, artista, parecidas) sai da coleção de agora, que pode ser mais nova que a da
+// tela: por isso vai pelo que não muda de lugar, nunca por posição. Uma faixa é o caminho dela; um álbum, o caminho da
+// primeira faixa dele; um artista, o nome.
+
+/// O que casou com a busca, do mais relevante para o menos.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct Achados {
-    pub faixas: Vec<u32>,
-    pub albuns: Vec<u32>,
-    pub artistas: Vec<u32>,
+    pub faixas: Vec<String>,
+    pub albuns: Vec<String>,
+    pub artistas: Vec<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
@@ -128,17 +132,17 @@ pub trait OuvinteVarredura: Send + Sync {
     fn andamento(&self, fase: FaseVarredura, feitos: u32, total: u32);
 }
 
-/// A página do artista (R7.7): índices de álbuns e faixas da coleção.
+/// A página do artista (R7.7).
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct PaginaArtistaInfo {
-    pub albuns: Vec<u32>,
-    pub singles: Vec<u32>,
-    pub coletaneas: Vec<u32>,
-    pub participacoes: Vec<u32>,
-    pub mais_tocadas: Vec<u32>,
-    pub destaque: Option<u32>,
+    pub albuns: Vec<String>,
+    pub singles: Vec<String>,
+    pub coletaneas: Vec<String>,
+    pub participacoes: Vec<String>,
+    pub mais_tocadas: Vec<String>,
+    pub destaque: Option<String>,
     /// tocar o artista: as suas mais tocadas primeiro
-    pub ordem_tocar: Vec<u32>,
+    pub ordem_tocar: Vec<String>,
 }
 
 #[derive(Debug, Clone, uniffi::Record)]
@@ -363,6 +367,16 @@ pub fn voltar_a_copia(dados: String, arquivo: String) -> Result<(), ErroBibliote
 
 fn u(v: &[usize]) -> Vec<u32> {
     v.iter().map(|&i| i as u32).collect()
+}
+
+fn das_faixas(c: &core_library::colecao::Colecao, v: &[usize]) -> Vec<String> {
+    v.iter().map(|&i| c.faixas[i].caminho.clone()).collect()
+}
+
+fn dos_albuns(c: &core_library::colecao::Colecao, v: &[usize]) -> Vec<String> {
+    v.iter()
+        .filter_map(|&i| Some(c.faixas[*c.albuns[i].faixas.first()?].caminho.clone()))
+        .collect()
 }
 
 fn agora_s() -> i64 {
@@ -756,14 +770,14 @@ impl Biblioteca {
         })
     }
 
-    /// R7.5: o feed do Descobrir (índices em `colecao().faixas`), uma faixa por álbum, as menos ouvidas antes.
+    /// R7.5: o feed do Descobrir (os caminhos), uma faixa por álbum, as menos ouvidas antes.
     pub fn descobrir(
         &self,
         genero: Option<String>,
         semente: u64,
         n: u32,
         pular: Vec<String>,
-    ) -> Result<Vec<u32>, ErroBiblioteca> {
+    ) -> Result<Vec<String>, ErroBiblioteca> {
         let c = self.montar()?;
         let pular: std::collections::HashSet<&str> = pular.iter().map(String::as_str).collect();
         let ids: std::collections::HashSet<i64> = c
@@ -772,13 +786,8 @@ impl Biblioteca {
             .filter(|f| pular.contains(f.caminho.as_str()))
             .map(|f| f.id)
             .collect();
-        Ok(u(&core_library::descobrir::feed(
-            &c,
-            genero.as_deref(),
-            semente,
-            n as usize,
-            &ids,
-        )))
+        let v = core_library::descobrir::feed(&c, genero.as_deref(), semente, n as usize, &ids);
+        Ok(das_faixas(&c, &v))
     }
 
     /// Os gêneros com faixas bastantes para um feed.
@@ -786,26 +795,24 @@ impl Biblioteca {
         Ok(core_library::descobrir::generos_do_feed(&*self.montar()?, 6))
     }
 
-    /// Faixas parecidas com a do índice `base` (mesmo artista, gênero, época): a Rádio e "Parecidas".
+    /// Faixas parecidas com a `base` (mesmo artista, gênero, época): a Rádio e "Parecidas".
     pub fn parecidas(
         &self,
-        base: u32,
+        base: String,
         n: u32,
         semente: u64,
         evitar_artistas: Vec<String>,
-    ) -> Result<Vec<u32>, ErroBiblioteca> {
+    ) -> Result<Vec<String>, ErroBiblioteca> {
         let c = self.montar()?;
+        let Some(base) = c.faixas.iter().position(|f| f.caminho == base) else {
+            return Ok(vec![]);
+        };
         let ev = core_library::parecidas::Evitar {
             artistas: evitar_artistas.into_iter().map(|a| a.to_lowercase()).collect(),
             ..Default::default()
         };
-        Ok(u(&core_library::parecidas::parecidas(
-            &c,
-            base as usize,
-            n as usize,
-            semente,
-            &ev,
-        )))
+        let v = core_library::parecidas::parecidas(&c, base, n as usize, semente, &ev);
+        Ok(das_faixas(&c, &v))
     }
 
     /// A página de um artista: lançamentos separados, participações, as suas mais tocadas e o destaque.
@@ -814,13 +821,13 @@ impl Biblioteca {
         let p = core_library::artista::pagina(&c, &nome, 5);
         let ordem = core_library::artista::ordem_de_tocar(&c, &p, &nome);
         Ok(PaginaArtistaInfo {
-            albuns: u(&p.albuns),
-            singles: u(&p.singles),
-            coletaneas: u(&p.coletaneas),
-            participacoes: u(&p.participacoes),
-            mais_tocadas: u(&p.mais_tocadas),
-            destaque: p.destaque.map(|d| d as u32),
-            ordem_tocar: u(&ordem),
+            albuns: dos_albuns(&c, &p.albuns),
+            singles: dos_albuns(&c, &p.singles),
+            coletaneas: dos_albuns(&c, &p.coletaneas),
+            participacoes: dos_albuns(&c, &p.participacoes),
+            mais_tocadas: das_faixas(&c, &p.mais_tocadas),
+            destaque: p.destaque.and_then(|d| dos_albuns(&c, &[d]).pop()),
+            ordem_tocar: das_faixas(&c, &ordem),
         })
     }
 
@@ -874,10 +881,11 @@ impl Biblioteca {
         albuns.truncate(n);
         let mut artistas = c.artistas_por_proximidade(self.tipo_artista(), t);
         artistas.truncate(n);
+        let por_nome = c.artistas(self.tipo_artista());
         Ok(Achados {
-            faixas: u(&faixas),
-            albuns: u(&albuns),
-            artistas: u(&artistas),
+            faixas: das_faixas(&c, &faixas),
+            albuns: dos_albuns(&c, &albuns),
+            artistas: artistas.iter().map(|&i| por_nome[i].nome.clone()).collect(),
         })
     }
 
@@ -1367,6 +1375,7 @@ mod testes {
 
         let a = bib.buscar("primeira".into(), 10).unwrap();
         assert_eq!(a.faixas.len(), 1);
+        assert!(bib.parecidas("sumiu".into(), 5, 7, vec![]).unwrap().is_empty());
 
         let caminho = c
             .faixas

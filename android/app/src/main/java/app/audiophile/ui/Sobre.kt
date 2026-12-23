@@ -34,9 +34,14 @@ import kotlinx.coroutines.delay
 sealed interface Alvo {
     data class Faixa(val caminho: String) : Alvo
 
-    data class Album(val i: Int) : Alvo
+    /** Pela identidade, como as telas ([Tela.Album]): a folha pode estar aberta quando a coleção recarrega. */
+    data class Album(val qual: app.audiophile.QualAlbum) : Alvo {
+        constructor(c: app.audiophile.Colecao, i: Int) : this(c.qualAlbum(i))
+    }
 
-    data class Artista(val i: Int) : Alvo
+    data class Artista(val nome: String) : Alvo {
+        constructor(c: app.audiophile.Colecao, i: Int) : this(c.artistas[i].nome)
+    }
 
     data class Playlist(val id: Long) : Alvo
 

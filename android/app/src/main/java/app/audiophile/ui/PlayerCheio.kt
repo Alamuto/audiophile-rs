@@ -160,11 +160,11 @@ fun PlayerCheio(c: Colecao) {
                         Color.White.copy(alpha = 0.72f),
                         modifier =
                             Modifier.toque(0.97f, tr("Abrir o artista"), longo = {
-                                c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k -> Ui.acoes = Alvo.Esteira(Alvo.Artista(k)) }
+                                c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k -> Ui.acoes = Alvo.Esteira(Alvo.Artista(c, k)) }
                             }) {
                                 c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k ->
                                     Ui.player = false
-                                    Ui.nav?.abrir(Tela.Artista(k))
+                                    Ui.nav?.abrir(Tela.Artista(c, k))
                                 }
                             },
                     )

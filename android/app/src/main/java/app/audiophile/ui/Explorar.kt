@@ -186,7 +186,7 @@ fun TelaCategoria(c: Colecao, chave: String, nav: Navegacao, pad: PaddingValues)
         for (trio in albuns.chunked(3)) {
             item(key = "c${trio.first()}") {
                 Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                    for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null) { nav.abrir(Tela.Album(al)) } }
+                    for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null) { nav.abrir(Tela.Album(c, al)) } }
                     repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
                 }
             }

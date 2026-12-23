@@ -77,12 +77,12 @@ object Fixar {
                     val (t, a) = resto.split(SEP).let { it.getOrElse(0) { "" } to it.getOrElse(1) { "" } }
                     val i = c.albuns.indexOfFirst { it.titulo == t && it.artista == a }.takeIf { it >= 0 } ?: return@mapNotNull null
                     val al = c.albuns[i]
-                    Item(k, al.titulo, trf("Álbum · {artista}", "artista" to al.artista), { m -> Capa(al.capa, m) }, { Ui.acoes = Alvo.Album(i) }) { nav.abrir(Tela.Album(i)) }
+                    Item(k, al.titulo, trf("Álbum · {artista}", "artista" to al.artista), { m -> Capa(al.capa, m) }, { Ui.acoes = Alvo.Album(c, i) }) { nav.abrir(Tela.Album(c, i)) }
                 }
                 "ar" -> {
                     val i = c.artistaPorNome[resto] ?: return@mapNotNull null
                     val a = c.artistas[i]
-                    Item(k, a.nome, tr("Artista"), { m -> Capa(c.capaDoArtista(a), m, redonda = true, icone = Icones.userRound) }, { Ui.acoes = Alvo.Artista(i) }) { nav.abrir(Tela.Artista(i)) }
+                    Item(k, a.nome, tr("Artista"), { m -> Capa(c.capaDoArtista(a), m, redonda = true, icone = Icones.userRound) }, { Ui.acoes = Alvo.Artista(c, i) }) { nav.abrir(Tela.Artista(c, i)) }
                 }
                 "pl" -> {
                     val p = estado.playlists.firstOrNull { it.id == resto.toLongOrNull() } ?: return@mapNotNull null
@@ -93,7 +93,7 @@ object Fixar {
                 "ge" -> {
                     val i = c.info.generos.indexOfFirst { it.nome == resto }.takeIf { it >= 0 } ?: return@mapNotNull null
                     val g = c.info.generos[i]
-                    Item(k, g.nome, "Gênero · ${plural(g.faixas.size, tr("faixa"), tr("faixas"))}", { m -> CapaGenero(g.nome, corDoGenero(g.nome), m, pequena = true) }, null) { nav.abrir(Tela.Genero(i)) }
+                    Item(k, g.nome, "Gênero · ${plural(g.faixas.size, tr("faixa"), tr("faixas"))}", { m -> CapaGenero(g.nome, corDoGenero(g.nome), m, pequena = true) }, null) { nav.abrir(Tela.Genero(c, i)) }
                 }
                 else -> null
             }
