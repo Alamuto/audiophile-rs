@@ -1976,10 +1976,6 @@ t-ab5d87da = Hezkirin
 # tr: Berde
 t-98568a5a = Berde
 
-# pt: Desmarcar todos
-# tr: Hemûyan betal bike
-t-1a62c54c = Hemûyan betal bike
-
 # pt: Desmarcar {x}
 # tr: {x} betal bike
 t-b4d3d0bb = { $x } betal bike
@@ -2095,10 +2091,6 @@ t-318a6590 = Paqijkirin vekirî ye: li PC, ya ku bi Hemû hatiye û { $n } meh e
 # pt: Marcados ({n})
 # tr: Nîşankirî ({n})
 t-847b7e88 = Nîşankirî ({ $n })
-
-# pt: Marcar todos
-# tr: Hemûyan nîşan bike
-t-1e1c83ae = Hemûyan nîşan bike
 
 # pt: Marcar {x}
 # tr: {x} nîşan bike
@@ -3215,6 +3207,14 @@ t-daf1ff5f = di pakêtê de audiophile-desktop.exe tune ye
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
 t-0ed47a2c = pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
+
+# pt: O arquivo não está mais lá
+# tr: Pel êdî ne li wir e
+t-ef66dbf0 = Pel êdî ne li wir e
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: FLAC-ên sexte di nav stranên nû de: {n}
+t-cf52302b = FLAC-ên sexte di nav stranên nû de: { $n }
 
 # pt: Verificador
 # tr: Kontrolker
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Boriya PC girtî ye
 # tr: Boriya PC bersiv neda; dîsa biceribîne
 t-a057f85d = Boriya PC bersiv neda; dîsa biceribîne
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} hatin kontrolkirin: hemû bi rastî bê windakirin
-t-581998d4 = { $a0 } hatin kontrolkirin: hemû bi rastî bê windakirin
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} hatin kontrolkirin: {a1} FLAC-ên sexte û {a2} gumanbar
-t-1caa78dd = { $a0 } hatin kontrolkirin: { $a1 } FLAC-ên sexte û { $a2 } gumanbar
+# pt: Arquivo danificado
+# tr: Pela xerab
+t-85dc69e2 = Pela xerab
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
 # tr: Lîste hate kopîkirin: {a0}
 t-fa9d666e = Lîste hate kopîkirin: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Di berhevokê de muzîka bê windakirin a ji bo kontrolê tune
-t-fd5ae2ef = Di berhevokê de muzîka bê windakirin a ji bo kontrolê tune
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek ne girêdayî ye
-t-b5f3f334 = Soulseek ne girêdayî ye
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Plugina daxistinê ne çalak e û Soulseek ne girêdayî ye
+t-f560d72f = Plugina daxistinê ne çalak e û Soulseek ne girêdayî ye
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Guhertoyek bi rastî bê windahî ya {a0} tê lêgerîn: ya kevn tenê dema ya nû bigihîje û ji kontrolê derbas bibe diçe (li ekrana Boriya PC bişopîne)
 t-213d6c56 = Guhertoyek bi rastî bê windahî ya { $a0 } tê lêgerîn: ya kevn tenê dema ya nû bigihîje û ji kontrolê derbas bibe diçe (li ekrana Boriya PC bişopîne)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Em guhertoyeke bê windakirinê ya {a0} digerin: ya nû dikeve koleksiyonê, û pela te li cihê xwe dimîne
+t-81add93e = Em guhertoyeke bê windakirinê ya { $a0 } digerin: ya nû dikeve koleksiyonê, û pela te li cihê xwe dimîne
 
 # pt: arquivo
 # tr: pel
@@ -5359,10 +5355,6 @@ t-61f3db8d = pel
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
 t-038cef45 = { $falta }: lêgerîna Soulseek ji bo te vedike da ku hilbijêrî
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: boriya PC veke û bi Soulseek ve bigirêde
-t-10adb368 = { $falta }: boriya PC veke û bi Soulseek ve bigirêde
 
 # pt: : 1 filtro, exato
 # tr: : 1 parzûn, tam
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = audiophile.exe li kêleka sepanê nehat dîtin da ku profîl bimeş
 # tr: Mîheng nehat tomarkirin: {e}
 t-c467f777 = Mîheng nehat tomarkirin: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek ne girêdayî ye
+t-b5f3f334 = Soulseek ne girêdayî ye
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profîla “{nome}” nemeşiya: {e}
 t-0212dc0f = Profîla “{ $nome }” nemeşiya: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Hemû
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
 t-f6679fc1 = Diçe lîsteya daxwazan: boriya PC carinan dîsa hewl dide
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: boriya PC veke û bi Soulseek ve bigirêde
+t-10adb368 = { $falta }: boriya PC veke û bi Soulseek ve bigirêde
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Lêgerîn her zivirî û tiştek nedît
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 s
 # tr: 6 s
 t-b07506d9 = 6 s
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Boriyê li guhertoyeke rastîn a bêkêmasî digere (di plugin û Soulseek de) û dema ku ew tê û kontrolê derbas dike wê datîne; ya kevn diçe _substituidos
-t-d3fb6316 = Boriyê li guhertoyeke rastîn a bêkêmasî digere (di plugin û Soulseek de) û dema ku ew tê û kontrolê derbas dike wê datîne; ya kevn diçe _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Pirtûkxaneya wê rojê wekî ku bû · {mb} MB
 t-04530aa2 = Pirtûkxaneya wê rojê wekî ku bû · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Dema têketina Windows biçûkkirî vedibe
 # pt: Abrir a pasta de temas
 # tr: Peldanka temayan veke
 t-c2eef1d4 = Peldanka temayan veke
+
+# pt: Abrir o Verificador
+# tr: Kontrolker veke
+t-36d79b60 = Kontrolker veke
 
 # pt: Abrir o guia
 # tr: Rêberê veke
@@ -8937,10 +8937,6 @@ t-4039cd54 = Bi serê xwe digere, dadixe, kontrol dike, birêxistin dike û vedi
 # tr: Şiiran li înternetê bigere
 t-0a3fc820 = Şiiran li înternetê bigere
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Li Soulseek bigere û bi destan hilbijêre
-t-264e017e = Li Soulseek bigere û bi destan hilbijêre
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Her peldank albûmek e: ji bo koleksiyonên bi etîketên tevlihev baş e
 t-afe49416 = Her peldank albûmek e: ji bo koleksiyonên bi etîketên tevlihev baş e
@@ -9025,17 +9021,9 @@ t-91cc4877 = Girêdana bi telefonê
 # tr: Kontrol bike
 t-ec4c4717 = Kontrol bike
 
-# pt: Conferir de novo
-# tr: Dîsa kontrol bike
-t-973a5412 = Dîsa kontrol bike
-
 # pt: Conferir integridade
 # tr: Yekparebûnê kontrol bike
 t-65f747df = Yekparebûnê kontrol bike
-
-# pt: Conferir se é sem perda de verdade
-# tr: Kontrol bike ka bi rastî bê windakirin e
-t-c06be522 = Kontrol bike ka bi rastî bê windakirin e
 
 # pt: Contas
 # tr: Hesab
@@ -9056,10 +9044,6 @@ t-51a065fd = Sepanê li peldanka bernameyên te kopî dike, li Menûya Destpêk�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Profîl tê kopîkirin û sepanên kevn têne xwendin
 t-78dd6ce3 = Profîl tê kopîkirin û sepanên kevn têne xwendin
-
-# pt: Copiar a lista
-# tr: Lîsteyê kopî bike
-t-1e0d9697 = Lîsteyê kopî bike
 
 # pt: Cor da capa
 # tr: Rengê bergê
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Albûmê nîşan bide
 # tr: “Min hez kir” nîşan bide
 t-8723fa51 = “Min hez kir” nîşan bide
 
-# pt: Mostrar todos ({a0})
-# tr: Hemûyan nîşan bide ({a0})
-t-4c8ffd50 = Hemûyan nîşan bide ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Dema Audiophile dîsa vebe diguhere
 t-e2d72128 = Dema Audiophile dîsa vebe diguhere
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Mozaîka li serê her lîsteya lêdanê ya vekirî
 # tr: Navê komputerê
 t-ae30b322 = Navê komputerê
 
-# pt: O que fazer com eles
-# tr: Bi wan re çi bikin
-t-2d5a2469 = Bi wan re çi bikin
-
 # pt: O que forma um álbum
 # tr: Çi albûmekê pêk tîne
 t-8642aa40 = Çi albûmekê pêk tîne
@@ -9700,10 +9676,6 @@ t-0525edd6 = Îkona Audiophile berga tiştê ku tê lîstin nîşan dide; di lî
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Li spektrumê li bin birîna MP3 dinêre
 t-317dbf72 = Li spektrumê li bin birîna MP3 dinêre
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Spektruma her FLAC (û WAV, AIFF…) ya berhevokê ji bo MP3-yên veguherandî dinêre. Dibe ku dem bigire; tiştek nayê guhertin
-t-0286347f = Spektruma her FLAC (û WAV, AIFF…) ya berhevokê ji bo MP3-yên veguherandî dinêre. Dibe ku dem bigire; tiştek nayê guhertin
 
 # pt: Onda na linha do tempo
 # tr: Pêl di xeta demê de
@@ -9816,14 +9788,6 @@ t-329aed8b = Peldankên ku qet naçin telefonê, hetta bi "hemû"
 # pt: Pastas que não vão
 # tr: Peldankên ku naçin
 t-722401e2 = Peldankên ku naçin
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Ji Boriya PC hat xwestin: li ekrana Boriya PC binêre
-t-fe67f70d = Ji Boriya PC hat xwestin: li ekrana Boriya PC binêre
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Ji Boriya PC guhertoyek bi rastî bê windahî bixwaze
-t-6d332ca9 = Ji Boriya PC guhertoyek bi rastî bê windahî bixwaze
 
 # pt: Pequenas
 # tr: Biçûk
@@ -10069,10 +10033,6 @@ t-881ba71a = Mezinahiya şiiran
 # tr: Mezinahiya nivîsê
 t-54d49e38 = Mezinahiya nivîsê
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Gumanbar jî (bi tevahî {a0})
-t-27ad5b9f = Gumanbar jî (bi tevahî { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Tuşên medyayê, panela dengê û dîmena qulfê
 t-43f992eb = Tuşên medyayê, panela dengê û dîmena qulfê
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Her tişt li vir di cih de derbas dibe û tê tomarkirin.
 # tr: Her tişt bi hev re mezin dibe, li ser pîvana Windows · niha %{a0}
 t-0319af46 = Her tişt bi hev re mezin dibe, li ser pîvana Windows · niha %{ $a0 }
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Her tişt jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
-t-b7efc892 = Her tişt jixwe ji Boriya PC hatiye xwestin: li ekrana Boriya PC bişopîne
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Her tişt niha klasora {p} bikar tîne. Tu pel ji cihê xwe naçin, û dibe ku vegerîne.
 t-63976daf = Her tişt niha klasora { $p } bikar tîne. Tu pel ji cihê xwe naçin, û dibe ku vegerîne.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 û V2: bitrate guhêrbar (V0 çêtirîn e); standard { $q }
 # pt: Ver
 # tr: Bibîne
 t-e4bb0022 = Bibîne
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Guhertoya bê windahî ya FLAC-ên sexte ({a0})
-t-ae8bc49e = Guhertoya bê windahî ya FLAC-ên sexte ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Guhertoya {a0} · ji nû ve avakirina bi Rust
@@ -10309,21 +10261,9 @@ t-0976818c = guhdarî profîl rich presence
 # tr: scrobbling hezkirin profîl hesab
 t-04298155 = scrobbling hezkirin profîl hesab
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} hatin kontrolkirin · {a1} bi pirsgirêk (li jêr)
-t-59918071 = { $a0 } hatin kontrolkirin · { $a1 } bi pirsgirêk (li jêr)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} hatin kontrolkirin: hemû bi rastî bê windakirin
-t-d25916e6 = { $a0 } hatin kontrolkirin: hemû bi rastî bê windakirin
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} reng sereke windows mor şîn kesk pembe
 t-5a8b8e48 = { $a0 } reng sereke windows mor şîn kesk pembe
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} ji {a1} · {a2} bi pirsgirêk
-t-53e01cae = { $a0 } ji { $a1 } · { $a2 } bi pirsgirêk
 
 # pt: {a0} fontes
 # tr: {a0} font
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Enstrumental e
 # tr: Dawî: {quando} · {a0} · {a1} guhertoy, {a2} bi dane, {a3} gotin · {a4} enstrumental baş in
 t-95a6ee6c = Dawî: { $quando } · { $a0 } · { $a1 } guhertoy, { $a2 } bi dane, { $a3 } gotin · { $a4 } enstrumental baş in
 
-# pt: Arquivo danificado
-# tr: Pela xerab
-t-85dc69e2 = Pela xerab
-
 # pt: Arquivo íntegro
 # tr: Pela saxlem
 t-bb6ceb89 = Pela saxlem
 
+# pt: Buscar à mão
+# tr: Bi destan bigere
+t-22ac79f2 = Bi destan bigere
+
+# pt: Coleção conferida
+# tr: Koleksiyon hate kontrolkirin
+t-3e7eca8e = Koleksiyon hate kontrolkirin
+
+# pt: Com problema
+# tr: Bi pirsgirêk
+t-e5702288 = Bi pirsgirêk
+
+# pt: Conferir as novas sozinho
+# tr: Ya nû bixwe kontrol bike
+t-671a5dc4 = Ya nû bixwe kontrol bike
+
+# pt: Conferir se é sem perda de verdade
+# tr: Kontrol bike ka bi rastî bê windakirin e
+t-c06be522 = Kontrol bike ka bi rastî bê windakirin e
+
+# pt: Conferência parada
+# tr: Kontrol raweste
+t-4491e829 = Kontrol raweste
+
+# pt: Contando o que já foi conferido…
+# tr: Tê hejmartin çi berê hatiye kontrolkirin…
+t-0e32bd66 = Tê hejmartin çi berê hatiye kontrolkirin…
+
+# pt: Copiar a lista
+# tr: Lîsteyê kopî bike
+t-1e0d9697 = Lîsteyê kopî bike
+
 # pt: Desenhando o espectro…
 # tr: Spektrum tê xêzkirin…
 t-007123be = Spektrum tê xêzkirin…
+
+# pt: Desmarcar
+# tr: Hilbijartinê rake
+t-eb52cf3d = Hilbijartinê rake
+
+# pt: Desmarcar todos
+# tr: Hemûyan betal bike
+t-1a62c54c = Hemûyan betal bike
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Dibêje {b} bît, lê tenê {u} bi kar tîne
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Peldank hilbijêre
 # tr: Ev format jixwe bi windahî ye: birîna dengên bilind tê de normal e.
 t-55d52d5a = Ev format jixwe bi windahî ye: birîna dengên bilind tê de normal e.
 
+# pt: Está bom, não avisar de novo
+# tr: Baş e, dîsa agahdar neke
+t-029be921 = Baş e, dîsa agahdar neke
+
+# pt: Estão bons, não avisar de novo
+# tr: Baş in, dîsa agahdar neke
+t-7dbab81c = Baş in, dîsa agahdar neke
+
 # pt: Integridade não conferida
 # tr: Saxlemî nehat kontrolkirin
 t-5f1b4a07 = Saxlemî nehat kontrolkirin
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Saxlemî nehat kontrolkirin
 # tr: Hemû pel tê xwendin…
 t-0c46b52d = Hemû pel tê xwendin…
 
+# pt: Marcados como bons
+# tr: Wekî baş hatine nîşankirin
+t-4c54eb85 = Wekî baş hatine nîşankirin
+
+# pt: Marcar
+# tr: Nîşan bike
+t-047f1f6b = Nîşan bike
+
+# pt: Marcar todos
+# tr: Hemûyan nîşan bike
+t-1e1c83ae = Hemûyan nîşan bike
+
+# pt: Minha coleção
+# tr: Koleksiyona min
+t-782c3b22 = Koleksiyona min
+
+# pt: Nenhum FLAC falso
+# tr: FLAC-a sexte tune
+t-f091dd7b = FLAC-a sexte tune
+
 # pt: Nenhum arquivo com problema
 # tr: Pelên bi pirsgirêk tune ne
 t-7351cea8 = Pelên bi pirsgirêk tune ne
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Pelek wekî baş nehatiye nîşankirin
+t-3e52157e = Pelek wekî baş nehatiye nîşankirin
 
 # pt: Nenhum problema até agora
 # tr: Heta niha pirsgirêk tune ne
 t-eaf5ba1f = Heta niha pirsgirêk tune ne
 
+# pt: Nenhum suspeito
+# tr: Gumanbar tune
+t-c92f1b24 = Gumanbar tune
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Spektrum nehat xêzkirin: {e}
 t-ce5ddd57 = Spektrum nehat xêzkirin: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Ya ku ji niha û pê ve dikeve koleksiyonê, dema PC vala be tê kontrolkirin
+t-81a9a8c6 = Ya ku ji niha û pê ve dikeve koleksiyonê, dema PC vala be tê kontrolkirin
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Spektruma her FLAC, WAV an AIFF ya koleksiyonê dinihêre ku MP3 yên veguhastî bibîne. Dikarî bisekinî û paşê bidomînî
+t-28d260ba = Spektruma her FLAC, WAV an AIFF ya koleksiyonê dinihêre ku MP3 yên veguhastî bibîne. Dikarî bisekinî û paşê bidomînî
+
+# pt: Ouvir
+# tr: Guhdarî
+t-f9a3a9e2 = Guhdarî
+
+# pt: Pedido: ver na Esteira
+# tr: Daxwaz: di Boriya PC de bibîne
+t-4b321e1b = Daxwaz: di Boriya PC de bibîne
+
+# pt: Pedir versão melhor
+# tr: Guhertoyeke çêtir bixwaze
+t-380f4f0f = Guhertoyeke çêtir bixwaze
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Guhertoyên çêtir ji FLAC-ên sexte bixwaze ({n})
+t-f46c5502 = Guhertoyên çêtir ji FLAC-ên sexte bixwaze ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Guhertoyên çêtir ji yên nîşankirî bixwaze ({n})
+t-d33590e2 = Guhertoyên çêtir ji yên nîşankirî bixwaze ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Stranan an peldankekê li vir berde
 t-c85ff353 = Stranan an peldankekê li vir berde
 
+# pt: Suspeitos
+# tr: Gumanbar
+t-afbd8e1e = Gumanbar
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 a ku dibe FLAC dengên bilind winda dike û ev di spektrumê de wek birîneke rast li jor xuya dibe. Kontrolker hemû stranê xêz dike û dibêje ku çi dîtiye.
 t-ba3947c0 = MP3 a ku dibe FLAC dengên bilind winda dike û ev di spektrumê de wek birîneke rast li jor xuya dibe. Kontrolker hemû stranê xêz dike û dibêje ku çi dîtiye.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Bibîne ka pelek bi rastî bê windahî ye, ji her peldankê. Tiştek nayê guhertin.
-t-f578d36a = Bibîne ka pelek bi rastî bê windahî ye, ji her peldankê. Tiştek nayê guhertin.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Bibîne ka muzîka te bi rastî bê windakirin e. Kontrol tiştekî naguhezîne.
+t-5670a20e = Bibîne ka muzîka te bi rastî bê windakirin e. Kontrol tiştekî naguhezîne.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Spektruma gumanbaran bibîne
+t-3518257d = Spektruma gumanbaran bibîne
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Te got baş e: dîsa agahdar nakim
+t-96d0b70d = Te got baş e: dîsa agahdar nakim
+
+# pt: Voltar a avisar
+# tr: Dîsa agahdar bike
+t-d33d004a = Dîsa agahdar bike
+
+# pt: está bom para você
+# tr: ji bo te baş e
+t-f6d50bd0 = ji bo te baş e
+
+# pt: nenhum problema
+# tr: pirsgirêk tune
+t-6b3116b2 = pirsgirêk tune
+
+# pt: por conferir: {n}
+# tr: ji bo kontrolê: {n}
+t-ebd5621e = ji bo kontrolê: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} ji {a1} hatin kontrolkirin
+t-f214b747 = { $a0 } ji { $a1 } hatin kontrolkirin
 
 # pt: {a0} de {a1} conferidos
 # tr: {a0} ji {a1} hatin kontrolkirin
 t-f205acbd = { $a0 } ji { $a1 } hatin kontrolkirin
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · bê pirsgirêk
-t-6d3b79b8 = { $a0 } · bê pirsgirêk
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} bi pirsgirêk
-t-1f77eef2 = { $a0 } · { $a1 } bi pirsgirêk
 
 # pt: {n} com problema
 # tr: {n} bi pirsgirêk
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } encam hatin paşguhkirin
 # tr: {n} encam êdî venagerin
 t-65f35d7a = { $n } encam êdî venagerin
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} hatin kontrolkirin: hemû bi rastî bê windakirin
+t-581998d4 = { $a0 } hatin kontrolkirin: hemû bi rastî bê windakirin
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} hatin kontrolkirin: {a1} FLAC-ên sexte û {a2} gumanbar
+t-1caa78dd = { $a0 } hatin kontrolkirin: { $a1 } FLAC-ên sexte û { $a2 } gumanbar
+
 # pt: Nenhum arquivo de música aí
 # tr: Li wir pelên muzîkê tune
 t-42cd2d0b = Li wir pelên muzîkê tune
+
+# pt: Não avisa de novo: {a0}
+# tr: Dîsa agahdar nake: {a0}
+t-063ded86 = Dîsa agahdar nake: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Di berhevokê de muzîka bê windakirin a ji bo kontrolê tune
+t-fd5ae2ef = Di berhevokê de muzîka bê windakirin a ji bo kontrolê tune
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: {a0} pelên pêşîn hatin girtin: sînorê carekê ev e

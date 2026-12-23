@@ -1976,10 +1976,6 @@ t-ab5d87da = Morceaux aimés
 # tr: Abandonner
 t-98568a5a = Abandonner
 
-# pt: Desmarcar todos
-# tr: Tout décocher
-t-1a62c54c = Tout décocher
-
 # pt: Desmarcar {x}
 # tr: Décocher {x}
 t-b4d3d0bb = Décocher { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = Nettoyage activé : sur le PC, ce qui est venu via Tout et n'a pas 
 # pt: Marcados ({n})
 # tr: Cochés ({n})
 t-847b7e88 = Cochés ({ $n })
-
-# pt: Marcar todos
-# tr: Tout cocher
-t-1e1c83ae = Tout cocher
 
 # pt: Marcar {x}
 # tr: Cocher {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = le paquet ne contient pas audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
 t-0ed47a2c = le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
+
+# pt: O arquivo não está mais lá
+# tr: Le fichier n'est plus là
+t-ef66dbf0 = Le fichier n'est plus là
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Faux FLAC parmi les nouveaux morceaux : {n}
+t-cf52302b = Faux FLAC parmi les nouveaux morceaux : { $n }
 
 # pt: Verificador
 # tr: Vérificateur
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Le pipeline est désactivé
 # tr: Le pipeline n'a pas répondu ; réessayez
 t-a057f85d = Le pipeline n'a pas répondu ; réessayez
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} vérifiés : tous vraiment sans perte
-t-581998d4 = { $a0 } vérifiés : tous vraiment sans perte
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} vérifiés : {a1} faux FLAC et {a2} suspects
-t-1caa78dd = { $a0 } vérifiés : { $a1 } faux FLAC et { $a2 } suspects
+# pt: Arquivo danificado
+# tr: Fichier endommagé
+t-85dc69e2 = Fichier endommagé
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Déjà demandé au pipeline : à suivre dans l'écran Pipeline
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Déjà demandé au pipeline : à suivre dans l'écran Pipeline
 # tr: Liste copiée : {a0}
 t-fa9d666e = Liste copiée : { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Il n'y a pas de musique sans perte à vérifier dans la collection
-t-fd5ae2ef = Il n'y a pas de musique sans perte à vérifier dans la collection
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek n'est pas connecté
-t-b5f3f334 = Soulseek n'est pas connecté
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Aucun plugin de téléchargement n'est activé, et Soulseek n'est pas connecté
+t-f560d72f = Aucun plugin de téléchargement n'est activé, et Soulseek n'est pas connecté
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Recherche d'une version vraiment sans perte de {a0} : l'ancienne ne part que quand la nouvelle arrive et passe la vérification (à suivre dans l'écran Pipeline)
 t-213d6c56 = Recherche d'une version vraiment sans perte de { $a0 } : l'ancienne ne part que quand la nouvelle arrive et passe la vérification (à suivre dans l'écran Pipeline)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Recherche d'une version sans perte de {a0} : la nouvelle entre dans la collection, et votre fichier reste où il est
+t-81add93e = Recherche d'une version sans perte de { $a0 } : la nouvelle entre dans la collection, et votre fichier reste où il est
 
 # pt: arquivo
 # tr: fichier
@@ -5359,10 +5355,6 @@ t-61f3db8d = fichiers
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta} : ouverture de la recherche Soulseek pour que vous choisissiez
 t-038cef45 = { $falta } : ouverture de la recherche Soulseek pour que vous choisissiez
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta} : activez le pipeline et connectez-vous à Soulseek
-t-10adb368 = { $falta } : activez le pipeline et connectez-vous à Soulseek
 
 # pt: : 1 filtro, exato
 # tr:  : 1 filtre, exact
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = audiophile.exe introuvable à côté de l'app pour exécuter le pro
 # tr: La configuration n'a pas été enregistrée : {e}
 t-c467f777 = La configuration n'a pas été enregistrée : { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek n'est pas connecté
+t-b5f3f334 = Soulseek n'est pas connecté
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Le profil « {nome} » ne s'est pas exécuté : {e}
 t-0212dc0f = Le profil « { $nome } » ne s'est pas exécuté : { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Tous
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Va dans la wishlist : le pipeline réessaie de temps en temps
 t-f6679fc1 = Va dans la wishlist : le pipeline réessaie de temps en temps
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta} : activez le pipeline et connectez-vous à Soulseek
+t-10adb368 = { $falta } : activez le pipeline et connectez-vous à Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: La recherche tournait en rond et n'a rien trouvé
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Le Pipeline cherche une version vraiment sans perte (dans vos plugins et sur Soulseek) et la remplace quand elle arrive et passe la vérification ; l'ancienne part dans _substituidos
-t-d3fb6316 = Le Pipeline cherche une version vraiment sans perte (dans vos plugins et sur Soulseek) et la remplace quand elle arrive et passe la vérification ; l'ancienne part dans _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: La bibliothèque telle qu'elle était ce jour-là · {mb} Mo
 t-04530aa2 = La bibliothèque telle qu'elle était ce jour-là · { $mb } Mo
@@ -8740,6 +8736,10 @@ t-592b2dd0 = S'ouvre réduit quand vous vous connectez à Windows
 # pt: Abrir a pasta de temas
 # tr: Ouvrir le dossier des thèmes
 t-c2eef1d4 = Ouvrir le dossier des thèmes
+
+# pt: Abrir o Verificador
+# tr: Ouvrir le Vérificateur
+t-36d79b60 = Ouvrir le Vérificateur
 
 # pt: Abrir o guia
 # tr: Ouvrir le guide
@@ -8937,10 +8937,6 @@ t-4039cd54 = Cherche, télécharge, vérifie, organise et convertit tout seul
 # tr: Chercher les paroles sur internet
 t-0a3fc820 = Chercher les paroles sur internet
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Chercher sur Soulseek et choisir à la main
-t-264e017e = Chercher sur Soulseek et choisir à la main
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Chaque dossier est un album : pratique pour les collections aux tags désordonnés
 t-afe49416 = Chaque dossier est un album : pratique pour les collections aux tags désordonnés
@@ -9025,17 +9021,9 @@ t-91cc4877 = Connexion au téléphone
 # tr: Vérifier
 t-ec4c4717 = Vérifier
 
-# pt: Conferir de novo
-# tr: Vérifier à nouveau
-t-973a5412 = Vérifier à nouveau
-
 # pt: Conferir integridade
 # tr: Vérifier l'intégrité
 t-65f747df = Vérifier l'intégrité
-
-# pt: Conferir se é sem perda de verdade
-# tr: Vérifier que c'est vraiment sans perte
-t-c06be522 = Vérifier que c'est vraiment sans perte
 
 # pt: Contas
 # tr: Comptes
@@ -9056,10 +9044,6 @@ t-51a065fd = Copie l'app dans votre dossier de programmes, l'ajoute au menu Dém
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Copie du profil et lecture des anciennes apps
 t-78dd6ce3 = Copie du profil et lecture des anciennes apps
-
-# pt: Copiar a lista
-# tr: Copier la liste
-t-1e0d9697 = Copier la liste
 
 # pt: Cor da capa
 # tr: Couleur de la pochette
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Afficher l'album
 # tr: Afficher les « aimés »
 t-8723fa51 = Afficher les « aimés »
 
-# pt: Mostrar todos ({a0})
-# tr: Tout afficher ({a0})
-t-4c8ffd50 = Tout afficher ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Change à la réouverture d'Audiophile
 t-e2d72128 = Change à la réouverture d'Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = La mosaïque en haut de chaque playlist ouverte
 # tr: Le nom de l'ordinateur
 t-ae30b322 = Le nom de l'ordinateur
 
-# pt: O que fazer com eles
-# tr: Que faire avec eux
-t-2d5a2469 = Que faire avec eux
-
 # pt: O que forma um álbum
 # tr: Ce qui forme un album
 t-8642aa40 = Ce qui forme un album
@@ -9700,10 +9676,6 @@ t-0525edd6 = L'icône d'Audiophile affiche la pochette de ce qui joue ; pour une
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Examine le spectre à la recherche de coupures MP3
 t-317dbf72 = Examine le spectre à la recherche de coupures MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Examine le spectre de chaque FLAC (et WAV, AIFF…) de la collection pour repérer les MP3 convertis. Cela peut prendre du temps ; rien n'est modifié
-t-0286347f = Examine le spectre de chaque FLAC (et WAV, AIFF…) de la collection pour repérer les MP3 convertis. Cela peut prendre du temps ; rien n'est modifié
 
 # pt: Onda na linha do tempo
 # tr: Onde sur la chronologie
@@ -9816,14 +9788,6 @@ t-329aed8b = Dossiers qui ne vont jamais sur le téléphone, même avec « tout 
 # pt: Pastas que não vão
 # tr: Dossiers qui ne partent pas
 t-722401e2 = Dossiers qui ne partent pas
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Demandé au pipeline : voir dans l'écran Pipeline
-t-fe67f70d = Demandé au pipeline : voir dans l'écran Pipeline
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Demander au pipeline une version vraiment sans perte
-t-6d332ca9 = Demander au pipeline une version vraiment sans perte
 
 # pt: Pequenas
 # tr: Petites
@@ -10069,10 +10033,6 @@ t-881ba71a = Taille des paroles
 # tr: Taille du texte
 t-54d49e38 = Taille du texte
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Les suspects aussi ({a0} en tout)
-t-27ad5b9f = Les suspects aussi ({ $a0 } en tout)
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Touches multimédia, panneau de volume et écran de verrouillage
 t-43f992eb = Touches multimédia, panneau de volume et écran de verrouillage
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Tout ici s'applique aussitôt et est enregistré.
 # tr: Tout grandit ensemble, en plus de la mise à l'échelle de Windows · actuellement {a0} %
 t-0319af46 = Tout grandit ensemble, en plus de la mise à l'échelle de Windows · actuellement { $a0 } %
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Tout a déjà été demandé au pipeline : à suivre dans l'écran Pipeline
-t-b7efc892 = Tout a déjà été demandé au pipeline : à suivre dans l'écran Pipeline
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Tout utilise désormais le dossier {p}. Aucun fichier ne quitte sa place, et vous pouvez annuler.
 t-63976daf = Tout utilise désormais le dossier { $p }. Aucun fichier ne quitte sa place, et vous pouvez annuler.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 et V2 : débit variable (V0 le meilleur) ; par défaut { $q }
 # pt: Ver
 # tr: Voir
 t-e4bb0022 = Voir
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Version sans perte des faux FLAC ({a0})
-t-ae8bc49e = Version sans perte des faux FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · reconstruction en Rust
@@ -10309,21 +10261,9 @@ t-0976818c = écoute profil rich presence
 # tr: scrobbling aimé profil compte
 t-04298155 = scrobbling aimé profil compte
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} vérifiés · {a1} avec un problème (ci-dessous)
-t-59918071 = { $a0 } vérifiés · { $a1 } avec un problème (ci-dessous)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} vérifiés : tous vraiment sans perte
-t-d25916e6 = { $a0 } vérifiés : tous vraiment sans perte
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} couleur accent windows violet bleu vert rose
 t-5a8b8e48 = { $a0 } couleur accent windows violet bleu vert rose
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} sur {a1} · {a2} avec un problème
-t-53e01cae = { $a0 } sur { $a1 } · { $a2 } avec un problème
 
 # pt: {a0} fontes
 # tr: {a0} polices
@@ -15645,17 +15585,53 @@ t-652bb0e3 = C'est instrumental
 # tr: Dernière : {quando} · {a0} · {a1} versions, {a2} avec données, {a3} paroles · {a4} instrumentaux OK
 t-95a6ee6c = Dernière : { $quando } · { $a0 } · { $a1 } versions, { $a2 } avec données, { $a3 } paroles · { $a4 } instrumentaux OK
 
-# pt: Arquivo danificado
-# tr: Fichier endommagé
-t-85dc69e2 = Fichier endommagé
-
 # pt: Arquivo íntegro
 # tr: Fichier intact
 t-bb6ceb89 = Fichier intact
 
+# pt: Buscar à mão
+# tr: Chercher à la main
+t-22ac79f2 = Chercher à la main
+
+# pt: Coleção conferida
+# tr: Collection vérifiée
+t-3e7eca8e = Collection vérifiée
+
+# pt: Com problema
+# tr: Avec un problème
+t-e5702288 = Avec un problème
+
+# pt: Conferir as novas sozinho
+# tr: Vérifier automatiquement les nouveaux
+t-671a5dc4 = Vérifier automatiquement les nouveaux
+
+# pt: Conferir se é sem perda de verdade
+# tr: Vérifier que c'est vraiment sans perte
+t-c06be522 = Vérifier que c'est vraiment sans perte
+
+# pt: Conferência parada
+# tr: Vérification en pause
+t-4491e829 = Vérification en pause
+
+# pt: Contando o que já foi conferido…
+# tr: Comptage de ce qui a déjà été vérifié…
+t-0e32bd66 = Comptage de ce qui a déjà été vérifié…
+
+# pt: Copiar a lista
+# tr: Copier la liste
+t-1e0d9697 = Copier la liste
+
 # pt: Desenhando o espectro…
 # tr: Dessin du spectre…
 t-007123be = Dessin du spectre…
+
+# pt: Desmarcar
+# tr: Désélectionner
+t-eb52cf3d = Désélectionner
+
+# pt: Desmarcar todos
+# tr: Tout décocher
+t-1a62c54c = Tout décocher
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Annonce {b} bits, mais n'en utilise que {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Choisir le dossier
 # tr: Ce format est déjà avec pertes : la coupure des aigus y est normale.
 t-55d52d5a = Ce format est déjà avec pertes : la coupure des aigus y est normale.
 
+# pt: Está bom, não avisar de novo
+# tr: C'est bon, ne plus prévenir
+t-029be921 = C'est bon, ne plus prévenir
+
+# pt: Estão bons, não avisar de novo
+# tr: Ils sont bons, ne plus prévenir
+t-7dbab81c = Ils sont bons, ne plus prévenir
+
 # pt: Integridade não conferida
 # tr: Intégrité non vérifiée
 t-5f1b4a07 = Intégrité non vérifiée
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Intégrité non vérifiée
 # tr: Lecture du fichier entier…
 t-0c46b52d = Lecture du fichier entier…
 
+# pt: Marcados como bons
+# tr: Marqués comme bons
+t-4c54eb85 = Marqués comme bons
+
+# pt: Marcar
+# tr: Marquer
+t-047f1f6b = Marquer
+
+# pt: Marcar todos
+# tr: Tout cocher
+t-1e1c83ae = Tout cocher
+
+# pt: Minha coleção
+# tr: Ma collection
+t-782c3b22 = Ma collection
+
+# pt: Nenhum FLAC falso
+# tr: Aucun faux FLAC
+t-f091dd7b = Aucun faux FLAC
+
 # pt: Nenhum arquivo com problema
 # tr: Aucun fichier avec problème
 t-7351cea8 = Aucun fichier avec problème
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Aucun fichier marqué comme bon
+t-3e52157e = Aucun fichier marqué comme bon
 
 # pt: Nenhum problema até agora
 # tr: Aucun problème pour l'instant
 t-eaf5ba1f = Aucun problème pour l'instant
 
+# pt: Nenhum suspeito
+# tr: Aucun suspect
+t-c92f1b24 = Aucun suspect
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Impossible de dessiner le spectre : {e}
 t-ce5ddd57 = Impossible de dessiner le spectre : { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Ce qui entre dans la collection à partir de maintenant est vérifié quand le PC est libre
+t-81a9a8c6 = Ce qui entre dans la collection à partir de maintenant est vérifié quand le PC est libre
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Examine le spectre de chaque FLAC, WAV ou AIFF de la collection pour repérer les MP3 convertis. Vous pouvez arrêter et reprendre plus tard
+t-28d260ba = Examine le spectre de chaque FLAC, WAV ou AIFF de la collection pour repérer les MP3 convertis. Vous pouvez arrêter et reprendre plus tard
+
+# pt: Ouvir
+# tr: Écouter
+t-f9a3a9e2 = Écouter
+
+# pt: Pedido: ver na Esteira
+# tr: Demandé : voir dans le Pipeline
+t-4b321e1b = Demandé : voir dans le Pipeline
+
+# pt: Pedir versão melhor
+# tr: Demander une meilleure version
+t-380f4f0f = Demander une meilleure version
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Demander une meilleure version des faux FLAC ({n})
+t-f46c5502 = Demander une meilleure version des faux FLAC ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Demander une meilleure version des marqués ({n})
+t-d33590e2 = Demander une meilleure version des marqués ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Déposez des titres ou un dossier ici
 t-c85ff353 = Déposez des titres ou un dossier ici
 
+# pt: Suspeitos
+# tr: Suspects
+t-afbd8e1e = Suspects
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: Un MP3 converti en FLAC perd les aigus, ce qui se voit dans le spectre par une coupure droite en haut. Le Vérificateur dessine toute la piste et dit ce qu'il a trouvé.
 t-ba3947c0 = Un MP3 converti en FLAC perd les aigus, ce qui se voit dans le spectre par une coupure droite en haut. Le Vérificateur dessine toute la piste et dit ce qu'il a trouvé.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Voyez si un fichier est vraiment sans perte, dans n'importe quel dossier. Rien n'est modifié.
-t-f578d36a = Voyez si un fichier est vraiment sans perte, dans n'importe quel dossier. Rien n'est modifié.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Vérifiez si votre musique est vraiment sans perte. La vérification ne change rien.
+t-5670a20e = Vérifiez si votre musique est vraiment sans perte. La vérification ne change rien.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Voir le spectre des suspects
+t-3518257d = Voir le spectre des suspects
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Vous avez dit que c'est bon : plus d'avertissement
+t-96d0b70d = Vous avez dit que c'est bon : plus d'avertissement
+
+# pt: Voltar a avisar
+# tr: Prévenir à nouveau
+t-d33d004a = Prévenir à nouveau
+
+# pt: está bom para você
+# tr: bon pour vous
+t-f6d50bd0 = bon pour vous
+
+# pt: nenhum problema
+# tr: aucun problème
+t-6b3116b2 = aucun problème
+
+# pt: por conferir: {n}
+# tr: à vérifier : {n}
+t-ebd5621e = à vérifier : { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} sur {a1} vérifiés
+t-f214b747 = { $a0 } sur { $a1 } vérifiés
 
 # pt: {a0} de {a1} conferidos
 # tr: {a0} sur {a1} vérifiés
 t-f205acbd = { $a0 } sur { $a1 } vérifiés
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · aucun problème
-t-6d3b79b8 = { $a0 } · aucun problème
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} avec un problème
-t-1f77eef2 = { $a0 } · { $a1 } avec un problème
 
 # pt: {n} com problema
 # tr: {n} avec problèmes
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } résultat(s) ignoré(s)
 # tr: {n} résultat(s) ne reviendront plus
 t-65f35d7a = { $n } résultat(s) ne reviendront plus
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} vérifiés : tous vraiment sans perte
+t-581998d4 = { $a0 } vérifiés : tous vraiment sans perte
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} vérifiés : {a1} faux FLAC et {a2} suspects
+t-1caa78dd = { $a0 } vérifiés : { $a1 } faux FLAC et { $a2 } suspects
+
 # pt: Nenhum arquivo de música aí
 # tr: Aucun fichier de musique ici
 t-42cd2d0b = Aucun fichier de musique ici
+
+# pt: Não avisa de novo: {a0}
+# tr: Ne plus prévenir : {a0}
+t-063ded86 = Ne plus prévenir : { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Il n'y a pas de musique sans perte à vérifier dans la collection
+t-fd5ae2ef = Il n'y a pas de musique sans perte à vérifier dans la collection
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Les {a0} premiers fichiers ont été pris : c'est la limite

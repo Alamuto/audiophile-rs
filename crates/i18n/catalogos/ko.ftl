@@ -1976,10 +1976,6 @@ t-ab5d87da = 좋아요
 # tr: 버리기
 t-98568a5a = 버리기
 
-# pt: Desmarcar todos
-# tr: 모두 해제
-t-1a62c54c = 모두 해제
-
 # pt: Desmarcar {x}
 # tr: {x} 해제
 t-b4d3d0bb = { $x } 해제
@@ -2095,10 +2091,6 @@ t-318a6590 = 정리 켜짐: PC에서 ‘전체’로 들어왔고 { $n }개월 �
 # pt: Marcados ({n})
 # tr: 체크됨 ({n})
 t-847b7e88 = 체크됨 ({ $n })
-
-# pt: Marcar todos
-# tr: 모두 체크
-t-1e1c83ae = 모두 체크
 
 # pt: Marcar {x}
 # tr: {x} 체크
@@ -3215,6 +3207,14 @@ t-daf1ff5f = 패키지에 audiophile-desktop.exe가 없어요
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 t-0ed47a2c = 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
+
+# pt: O arquivo não está mais lá
+# tr: 파일이 더 이상 없어요
+t-ef66dbf0 = 파일이 더 이상 없어요
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: 새 곡 중 가짜 FLAC: {n}
+t-cf52302b = 새 곡 중 가짜 FLAC: { $n }
 
 # pt: Verificador
 # tr: 검사기
@@ -5320,13 +5320,9 @@ t-aec9aa37 = 파이프라인이 꺼져 있어요
 # tr: 파이프라인이 응답하지 않았어요. 다시 시도하세요
 t-a057f85d = 파이프라인이 응답하지 않았어요. 다시 시도하세요
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0}개 확인: 모두 진짜 무손실
-t-581998d4 = { $a0 }개 확인: 모두 진짜 무손실
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0}개 확인: 가짜 FLAC {a1}개, 의심 {a2}개
-t-1caa78dd = { $a0 }개 확인: 가짜 FLAC { $a1 }개, 의심 { $a2 }개
+# pt: Arquivo danificado
+# tr: 손상된 파일
+t-85dc69e2 = 손상된 파일
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = 이미 파이프라인에 요청함: 파이프라인 화면에서 �
 # tr: 목록 복사됨: {a0}
 t-fa9d666e = 목록 복사됨: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: 컬렉션에 확인할 무손실 음악이 없습니다
-t-fd5ae2ef = 컬렉션에 확인할 무손실 음악이 없습니다
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek에 연결되어 있지 않아요
-t-b5f3f334 = Soulseek에 연결되어 있지 않아요
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: 다운로드 플러그인이 켜져 있지 않고 Soulseek도 연결되어 있지 않아요
+t-f560d72f = 다운로드 플러그인이 켜져 있지 않고 Soulseek도 연결되어 있지 않아요
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: {a0}의 진짜 무손실 버전을 찾는 중: 새 버전이 도착해 검증을 통과해야 이전 것이 빠져요 (파이프라인 화면에서 확인)
 t-213d6c56 = { $a0 }의 진짜 무손실 버전을 찾는 중: 새 버전이 도착해 검증을 통과해야 이전 것이 빠져요 (파이프라인 화면에서 확인)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: {a0}의 무손실 버전을 찾는 중: 새 파일은 컬렉션에 들어가고, 원래 파일은 그대로 남아요
+t-81add93e = { $a0 }의 무손실 버전을 찾는 중: 새 파일은 컬렉션에 들어가고, 원래 파일은 그대로 남아요
 
 # pt: arquivo
 # tr: 파일
@@ -5359,10 +5355,6 @@ t-61f3db8d = 파일
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: 선택할 수 있도록 Soulseek 검색을 여는 중
 t-038cef45 = { $falta }: 선택할 수 있도록 Soulseek 검색을 여는 중
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: 파이프라인을 켜고 Soulseek에 연결하세요
-t-10adb368 = { $falta }: 파이프라인을 켜고 Soulseek에 연결하세요
 
 # pt: : 1 filtro, exato
 # tr: : 필터 1개, 정확하게
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = 프로필을 실행할 audiophile.exe를 앱 옆에서 찾지 못�
 # tr: 설정을 저장하지 못했어요: {e}
 t-c467f777 = 설정을 저장하지 못했어요: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek에 연결되어 있지 않아요
+t-b5f3f334 = Soulseek에 연결되어 있지 않아요
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: “{nome}” 프로필을 실행하지 못했어요: {e}
 t-0212dc0f = “{ $nome }” 프로필을 실행하지 못했어요: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = 전체
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 위시리스트에 추가돼요. 파이프라인이 가끔씩 다시 시도해요
 t-f6679fc1 = 위시리스트에 추가돼요. 파이프라인이 가끔씩 다시 시도해요
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: 파이프라인을 켜고 Soulseek에 연결하세요
+t-10adb368 = { $falta }: 파이프라인을 켜고 Soulseek에 연결하세요
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 검색이 계속 돌기만 하고 아무것도 찾지 못했어요
@@ -8685,10 +8685,6 @@ t-fd28706a = 3시간
 # tr: 6시간
 t-b07506d9 = 6시간
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: 파이프라인이 실제 무손실 버전을 찾아(플러그인과 Soulseek) 도착하고 검증을 통과하면 교체해요. 이전 파일은 _substituidos로 가요.
-t-d3fb6316 = 파이프라인이 실제 무손실 버전을 찾아(플러그인과 Soulseek) 도착하고 검증을 통과하면 교체해요. 이전 파일은 _substituidos로 가요.
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: 이날 기준 라이브러리 · {mb} MB
 t-04530aa2 = 이날 기준 라이브러리 · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Windows에 로그인하면 최소화된 상태로 열려요
 # pt: Abrir a pasta de temas
 # tr: 테마 폴더 열기
 t-c2eef1d4 = 테마 폴더 열기
+
+# pt: Abrir o Verificador
+# tr: 검사기 열기
+t-36d79b60 = 검사기 열기
 
 # pt: Abrir o guia
 # tr: 가이드 열기
@@ -8937,10 +8937,6 @@ t-4039cd54 = 검색, 다운로드, 확인, 정리, 변환을 자동으로 해요
 # tr: 온라인에서 가사 찾기
 t-0a3fc820 = 온라인에서 가사 찾기
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Soulseek에서 검색해 직접 고르기
-t-264e017e = Soulseek에서 검색해 직접 고르기
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 폴더 하나가 앨범 하나예요. 태그가 엉망인 컬렉션에 좋아요
 t-afe49416 = 폴더 하나가 앨범 하나예요. 태그가 엉망인 컬렉션에 좋아요
@@ -9025,17 +9021,9 @@ t-91cc4877 = 휴대폰 연결
 # tr: 확인
 t-ec4c4717 = 확인
 
-# pt: Conferir de novo
-# tr: 다시 확인
-t-973a5412 = 다시 확인
-
 # pt: Conferir integridade
 # tr: 무결성 확인
 t-65f747df = 무결성 확인
-
-# pt: Conferir se é sem perda de verdade
-# tr: 진짜 무손실인지 확인
-t-c06be522 = 진짜 무손실인지 확인
 
 # pt: Contas
 # tr: 계정
@@ -9056,10 +9044,6 @@ t-51a065fd = 앱을 프로그램 폴더에 복사하고 시작 메뉴와 설치�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: 프로필을 복사하고 이전 앱을 읽는 중
 t-78dd6ce3 = 프로필을 복사하고 이전 앱을 읽는 중
-
-# pt: Copiar a lista
-# tr: 목록 복사
-t-1e0d9697 = 목록 복사
 
 # pt: Cor da capa
 # tr: 커버 색상
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = 앨범 표시
 # tr: 좋아요 표시
 t-8723fa51 = 좋아요 표시
 
-# pt: Mostrar todos ({a0})
-# tr: 모두 보기 ({a0})
-t-4c8ffd50 = 모두 보기 ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophile을 다시 열면 바뀌어요
 t-e2d72128 = Audiophile을 다시 열면 바뀌어요
@@ -9661,10 +9641,6 @@ t-50ecc3cd = 열려 있는 각 재생목록 상단의 모자이크
 # tr: 컴퓨터 이름
 t-ae30b322 = 컴퓨터 이름
 
-# pt: O que fazer com eles
-# tr: 이것들을 어떻게 할까요
-t-2d5a2469 = 이것들을 어떻게 할까요
-
 # pt: O que forma um álbum
 # tr: 앨범을 구성하는 기준
 t-8642aa40 = 앨범을 구성하는 기준
@@ -9700,10 +9676,6 @@ t-0525edd6 = Audiophile 아이콘은 재생 중인 곡의 커버를, 재생목�
 # pt: Olha o espectro atrás de corte de MP3
 # tr: 스펙트럼에서 MP3 컷오프를 확인해요
 t-317dbf72 = 스펙트럼에서 MP3 컷오프를 확인해요
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: 컬렉션의 모든 FLAC(및 WAV, AIFF…)의 스펙트럼을 살펴 변환된 MP3를 찾습니다. 시간이 걸릴 수 있으며 아무것도 바꾸지 않습니다
-t-0286347f = 컬렉션의 모든 FLAC(및 WAV, AIFF…)의 스펙트럼을 살펴 변환된 MP3를 찾습니다. 시간이 걸릴 수 있으며 아무것도 바꾸지 않습니다
 
 # pt: Onda na linha do tempo
 # tr: 타임라인의 파형
@@ -9816,14 +9788,6 @@ t-329aed8b = “전체”를 골라도 휴대폰으로 보내지 않는 폴더
 # pt: Pastas que não vão
 # tr: 보내지 않는 폴더
 t-722401e2 = 보내지 않는 폴더
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: 파이프라인에 요청함: 파이프라인 화면에서 보기
-t-fe67f70d = 파이프라인에 요청함: 파이프라인 화면에서 보기
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: 파이프라인에 진짜 무손실 버전 요청
-t-6d332ca9 = 파이프라인에 진짜 무손실 버전 요청
 
 # pt: Pequenas
 # tr: 작게
@@ -10069,10 +10033,6 @@ t-881ba71a = 가사 크기
 # tr: 텍스트 크기
 t-54d49e38 = 텍스트 크기
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: 의심 파일도 (모두 {a0})
-t-27ad5b9f = 의심 파일도 (모두 { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: 미디어 키, 볼륨 패널, 잠금 화면
 t-43f992eb = 미디어 키, 볼륨 패널, 잠금 화면
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = 여기의 모든 설정은 바로 적용되고 저장돼요.
 # tr: Windows 배율 위에 모든 것이 함께 커집니다 · 현재 {a0}%
 t-0319af46 = Windows 배율 위에 모든 것이 함께 커집니다 · 현재 { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: 모두 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
-t-b7efc892 = 모두 이미 파이프라인에 요청함: 파이프라인 화면에서 확인
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: 모든 것이 이제 {p} 폴더를 사용합니다. 어떤 파일도 제자리를 떠나지 않으며, 실행 취소할 수 있어요.
 t-63976daf = 모든 것이 이제 { $p } 폴더를 사용합니다. 어떤 파일도 제자리를 떠나지 않으며, 실행 취소할 수 있어요.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 및 V2: 가변 비트레이트 (V0이 최고); 기본 { $q }
 # pt: Ver
 # tr: 보기
 t-e4bb0022 = 보기
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: 가짜 FLAC의 무손실 버전 ({a0})
-t-ae8bc49e = 가짜 FLAC의 무손실 버전 ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 버전 {a0} · Rust 재구축
@@ -10309,21 +10261,9 @@ t-0976818c = 듣는 중 프로필 리치 프레즌스
 # tr: 스크로블링 좋아요 프로필 계정
 t-04298155 = 스크로블링 좋아요 프로필 계정
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0}개 확인 · 문제 {a1}개 (아래)
-t-59918071 = { $a0 }개 확인 · 문제 { $a1 }개 (아래)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0}개 확인: 모두 진짜 무손실
-t-d25916e6 = { $a0 }개 확인: 모두 진짜 무손실
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 색상 강조 windows 보라 파랑 초록 분홍
 t-5a8b8e48 = { $a0 } 색상 강조 windows 보라 파랑 초록 분홍
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a1}개 중 {a0}개 · 문제 {a2}개
-t-53e01cae = { $a1 }개 중 { $a0 }개 · 문제 { $a2 }개
 
 # pt: {a0} fontes
 # tr: 글꼴 {a0}개
@@ -15645,17 +15585,53 @@ t-652bb0e3 = 연주곡입니다
 # tr: 마지막: {quando} · {a0} · 버전 {a1}개, 데이터 {a2}개, 가사 {a3}개 · 연주곡 확인 {a4}개
 t-95a6ee6c = 마지막: { $quando } · { $a0 } · 버전 { $a1 }개, 데이터 { $a2 }개, 가사 { $a3 }개 · 연주곡 확인 { $a4 }개
 
-# pt: Arquivo danificado
-# tr: 손상된 파일
-t-85dc69e2 = 손상된 파일
-
 # pt: Arquivo íntegro
 # tr: 온전한 파일
 t-bb6ceb89 = 온전한 파일
 
+# pt: Buscar à mão
+# tr: 직접 검색
+t-22ac79f2 = 직접 검색
+
+# pt: Coleção conferida
+# tr: 컬렉션 검사 완료
+t-3e7eca8e = 컬렉션 검사 완료
+
+# pt: Com problema
+# tr: 문제 있음
+t-e5702288 = 문제 있음
+
+# pt: Conferir as novas sozinho
+# tr: 새 곡 자동 검사
+t-671a5dc4 = 새 곡 자동 검사
+
+# pt: Conferir se é sem perda de verdade
+# tr: 진짜 무손실인지 확인
+t-c06be522 = 진짜 무손실인지 확인
+
+# pt: Conferência parada
+# tr: 검사 일시 중지
+t-4491e829 = 검사 일시 중지
+
+# pt: Contando o que já foi conferido…
+# tr: 이미 검사한 곡을 세는 중…
+t-0e32bd66 = 이미 검사한 곡을 세는 중…
+
+# pt: Copiar a lista
+# tr: 목록 복사
+t-1e0d9697 = 목록 복사
+
 # pt: Desenhando o espectro…
 # tr: 스펙트럼 그리는 중…
 t-007123be = 스펙트럼 그리는 중…
+
+# pt: Desmarcar
+# tr: 선택 해제
+t-eb52cf3d = 선택 해제
+
+# pt: Desmarcar todos
+# tr: 모두 해제
+t-1a62c54c = 모두 해제
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: {b}비트라고 되어 있지만 실제로는 {u}비트만 사용합니다
@@ -15673,6 +15649,14 @@ t-fc6f2773 = 폴더 선택
 # tr: 이 형식은 원래 손실 형식이라 고음이 잘리는 것이 정상입니다.
 t-55d52d5a = 이 형식은 원래 손실 형식이라 고음이 잘리는 것이 정상입니다.
 
+# pt: Está bom, não avisar de novo
+# tr: 괜찮아요, 다시 알리지 않기
+t-029be921 = 괜찮아요, 다시 알리지 않기
+
+# pt: Estão bons, não avisar de novo
+# tr: 괜찮아요, 다시 알리지 않기
+t-7dbab81c = 괜찮아요, 다시 알리지 않기
+
 # pt: Integridade não conferida
 # tr: 무결성을 확인하지 않음
 t-5f1b4a07 = 무결성을 확인하지 않음
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = 무결성을 확인하지 않음
 # tr: 파일 전체 읽는 중…
 t-0c46b52d = 파일 전체 읽는 중…
 
+# pt: Marcados como bons
+# tr: 좋음으로 표시됨
+t-4c54eb85 = 좋음으로 표시됨
+
+# pt: Marcar
+# tr: 표시
+t-047f1f6b = 표시
+
+# pt: Marcar todos
+# tr: 모두 체크
+t-1e1c83ae = 모두 체크
+
+# pt: Minha coleção
+# tr: 내 컬렉션
+t-782c3b22 = 내 컬렉션
+
+# pt: Nenhum FLAC falso
+# tr: 가짜 FLAC 없음
+t-f091dd7b = 가짜 FLAC 없음
+
 # pt: Nenhum arquivo com problema
 # tr: 문제가 있는 파일 없음
 t-7351cea8 = 문제가 있는 파일 없음
+
+# pt: Nenhum arquivo marcado como bom
+# tr: 좋음으로 표시된 파일 없음
+t-3e52157e = 좋음으로 표시된 파일 없음
 
 # pt: Nenhum problema até agora
 # tr: 지금까지 문제 없음
 t-eaf5ba1f = 지금까지 문제 없음
 
+# pt: Nenhum suspeito
+# tr: 의심 파일 없음
+t-c92f1b24 = 의심 파일 없음
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: 스펙트럼을 그리지 못했습니다: {e}
 t-ce5ddd57 = 스펙트럼을 그리지 못했습니다: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: 앞으로 컬렉션에 들어오는 곡은 PC가 한가할 때 검사해요
+t-81a9a8c6 = 앞으로 컬렉션에 들어오는 곡은 PC가 한가할 때 검사해요
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: 컬렉션의 모든 FLAC, WAV, AIFF의 스펙트럼을 보고 변환된 MP3가 있는지 확인해요. 중간에 멈췄다가 나중에 이어서 할 수 있어요
+t-28d260ba = 컬렉션의 모든 FLAC, WAV, AIFF의 스펙트럼을 보고 변환된 MP3가 있는지 확인해요. 중간에 멈췄다가 나중에 이어서 할 수 있어요
+
+# pt: Ouvir
+# tr: 듣기
+t-f9a3a9e2 = 듣기
+
+# pt: Pedido: ver na Esteira
+# tr: 요청함: 파이프라인에서 보기
+t-4b321e1b = 요청함: 파이프라인에서 보기
+
+# pt: Pedir versão melhor
+# tr: 더 나은 버전 요청
+t-380f4f0f = 더 나은 버전 요청
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: 가짜 FLAC의 더 나은 버전 요청 ({n})
+t-f46c5502 = 가짜 FLAC의 더 나은 버전 요청 ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: 선택한 곡의 더 나은 버전 요청 ({n})
+t-d33590e2 = 선택한 곡의 더 나은 버전 요청 ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: 곡이나 폴더를 여기에 놓으세요
 t-c85ff353 = 곡이나 폴더를 여기에 놓으세요
 
+# pt: Suspeitos
+# tr: 의심 파일
+t-afbd8e1e = 의심 파일
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: FLAC으로 변환한 MP3는 고음을 잃으며, 스펙트럼 위쪽이 반듯하게 잘린 모습으로 나타납니다. 검사기는 트랙 전체를 그리고 찾은 내용을 알려 줍니다.
 t-ba3947c0 = FLAC으로 변환한 MP3는 고음을 잃으며, 스펙트럼 위쪽이 반듯하게 잘린 모습으로 나타납니다. 검사기는 트랙 전체를 그리고 찾은 내용을 알려 줍니다.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: 어느 폴더의 파일이든 정말 무손실인지 확인하세요. 아무것도 바뀌지 않습니다.
-t-f578d36a = 어느 폴더의 파일이든 정말 무손실인지 확인하세요. 아무것도 바뀌지 않습니다.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: 음악이 정말 무손실인지 확인해요. 검사는 아무것도 바꾸지 않아요.
+t-5670a20e = 음악이 정말 무손실인지 확인해요. 검사는 아무것도 바꾸지 않아요.
+
+# pt: Ver o espectro dos suspeitos
+# tr: 의심 파일의 스펙트럼 보기
+t-3518257d = 의심 파일의 스펙트럼 보기
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: 괜찮다고 하셨어요: 다시 알리지 않을게요
+t-96d0b70d = 괜찮다고 하셨어요: 다시 알리지 않을게요
+
+# pt: Voltar a avisar
+# tr: 다시 알리기
+t-d33d004a = 다시 알리기
+
+# pt: está bom para você
+# tr: 당신에게 괜찮음
+t-f6d50bd0 = 당신에게 괜찮음
+
+# pt: nenhum problema
+# tr: 문제 없음
+t-6b3116b2 = 문제 없음
+
+# pt: por conferir: {n}
+# tr: 검사할 곡: {n}
+t-ebd5621e = 검사할 곡: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} / {a1} 검사됨
+t-f214b747 = { $a0 } / { $a1 } 검사됨
 
 # pt: {a0} de {a1} conferidos
 # tr: {a1}개 중 {a0}개 확인
 t-f205acbd = { $a1 }개 중 { $a0 }개 확인
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · 문제 없음
-t-6d3b79b8 = { $a0 } · 문제 없음
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · 문제 있음 {a1}
-t-1f77eef2 = { $a0 } · 문제 있음 { $a1 }
 
 # pt: {n} com problema
 # tr: 문제 {n}개
@@ -16865,9 +16929,25 @@ t-1fca34b3 = 결과 { $n }개를 무시했습니다
 # tr: {n}개 결과는 더 이상 나타나지 않습니다
 t-65f35d7a = { $n }개 결과는 더 이상 나타나지 않습니다
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0}개 확인: 모두 진짜 무손실
+t-581998d4 = { $a0 }개 확인: 모두 진짜 무손실
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0}개 확인: 가짜 FLAC {a1}개, 의심 {a2}개
+t-1caa78dd = { $a0 }개 확인: 가짜 FLAC { $a1 }개, 의심 { $a2 }개
+
 # pt: Nenhum arquivo de música aí
 # tr: 음악 파일이 없습니다
 t-42cd2d0b = 음악 파일이 없습니다
+
+# pt: Não avisa de novo: {a0}
+# tr: 다시 알리지 않음: {a0}
+t-063ded86 = 다시 알리지 않음: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: 컬렉션에 확인할 무손실 음악이 없습니다
+t-fd5ae2ef = 컬렉션에 확인할 무손실 음악이 없습니다
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 처음 파일 {a0}개만 가져왔습니다. 한 번에 가능한 최대치입니다

@@ -1976,10 +1976,6 @@ t-ab5d87da = Đã thích
 # tr: Bỏ
 t-98568a5a = Bỏ
 
-# pt: Desmarcar todos
-# tr: Bỏ chọn tất cả
-t-1a62c54c = Bỏ chọn tất cả
-
 # pt: Desmarcar {x}
 # tr: Bỏ chọn {x}
 t-b4d3d0bb = Bỏ chọn { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = Dọn dẹp đang bật: trên PC, những gì được thêm qua T
 # pt: Marcados ({n})
 # tr: Đã đánh dấu ({n})
 t-847b7e88 = Đã đánh dấu ({ $n })
-
-# pt: Marcar todos
-# tr: Đánh dấu tất cả
-t-1e1c83ae = Đánh dấu tất cả
 
 # pt: Marcar {x}
 # tr: Đánh dấu {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = gói không có audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
 t-0ed47a2c = gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
+
+# pt: O arquivo não está mais lá
+# tr: Tệp không còn ở đó nữa
+t-ef66dbf0 = Tệp không còn ở đó nữa
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: FLAC giả trong các bài mới: {n}
+t-cf52302b = FLAC giả trong các bài mới: { $n }
 
 # pt: Verificador
 # tr: Trình kiểm tra
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Pipeline đang tắt
 # tr: Pipeline không phản hồi; hãy thử lại
 t-a057f85d = Pipeline không phản hồi; hãy thử lại
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
-t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Đã kiểm tra {a0}: {a1} FLAC giả và {a2} đáng ngờ
-t-1caa78dd = Đã kiểm tra { $a0 }: { $a1 } FLAC giả và { $a2 } đáng ngờ
+# pt: Arquivo danificado
+# tr: Tệp bị hỏng
+t-85dc69e2 = Tệp bị hỏng
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Đã yêu cầu pipeline: theo dõi ở màn hình Pipeline
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Đã yêu cầu pipeline: theo dõi ở màn hình Pipeline
 # tr: Đã sao chép danh sách: {a0}
 t-fa9d666e = Đã sao chép danh sách: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Bộ sưu tập không có nhạc lossless để kiểm tra
-t-fd5ae2ef = Bộ sưu tập không có nhạc lossless để kiểm tra
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek chưa được kết nối
-t-b5f3f334 = Soulseek chưa được kết nối
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Chưa bật plugin tải xuống và Soulseek chưa kết nối
+t-f560d72f = Chưa bật plugin tải xuống và Soulseek chưa kết nối
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Đang tìm bản lossless thật của {a0}: bản cũ chỉ bị thay khi bản mới về và qua kiểm tra (theo dõi ở màn hình Pipeline)
 t-213d6c56 = Đang tìm bản lossless thật của { $a0 }: bản cũ chỉ bị thay khi bản mới về và qua kiểm tra (theo dõi ở màn hình Pipeline)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Đang tìm bản không mất dữ liệu của {a0}: bản mới sẽ vào bộ sưu tập, còn tệp của bạn vẫn ở nguyên chỗ cũ
+t-81add93e = Đang tìm bản không mất dữ liệu của { $a0 }: bản mới sẽ vào bộ sưu tập, còn tệp của bạn vẫn ở nguyên chỗ cũ
 
 # pt: arquivo
 # tr: tệp
@@ -5359,10 +5355,6 @@ t-61f3db8d = tệp
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: đang mở tìm kiếm Soulseek để bạn chọn
 t-038cef45 = { $falta }: đang mở tìm kiếm Soulseek để bạn chọn
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: hãy bật pipeline và kết nối với Soulseek
-t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 bộ lọc, chính xác
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Không tìm thấy audiophile.exe cạnh ứng dụng để chạy 
 # tr: Không lưu được cài đặt: {e}
 t-c467f777 = Không lưu được cài đặt: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek chưa được kết nối
+t-b5f3f334 = Soulseek chưa được kết nối
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Hồ sơ “{nome}” không chạy được: {e}
 t-0212dc0f = Hồ sơ “{ $nome }” không chạy được: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Tất cả
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
 t-f6679fc1 = Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: hãy bật pipeline và kết nối với Soulseek
+t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Tìm kiếm cứ quay mãi mà không ra kết quả nào
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 giờ
 # tr: 6 giờ
 t-b07506d9 = 6 giờ
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Pipeline tìm một phiên bản thực sự không mất dữ liệu (trong plugin và trên Soulseek), rồi thay thế khi bản đó về và qua kiểm tra; bản cũ sẽ chuyển vào _substituidos
-t-d3fb6316 = Pipeline tìm một phiên bản thực sự không mất dữ liệu (trong plugin và trên Soulseek), rồi thay thế khi bản đó về và qua kiểm tra; bản cũ sẽ chuyển vào _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Thư viện như lúc này trong ngày · {mb} MB
 t-04530aa2 = Thư viện như lúc này trong ngày · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Mở ở trạng thái thu nhỏ khi bạn đăng nhập Windows
 # pt: Abrir a pasta de temas
 # tr: Mở thư mục giao diện
 t-c2eef1d4 = Mở thư mục giao diện
+
+# pt: Abrir o Verificador
+# tr: Mở Trình kiểm tra
+t-36d79b60 = Mở Trình kiểm tra
 
 # pt: Abrir o guia
 # tr: Mở hướng dẫn
@@ -8937,10 +8937,6 @@ t-4039cd54 = Tự tìm, tải, kiểm tra, sắp xếp và chuyển đổi
 # tr: Tìm lời bài hát trên internet
 t-0a3fc820 = Tìm lời bài hát trên internet
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Tìm trên Soulseek và tự chọn
-t-264e017e = Tìm trên Soulseek và tự chọn
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
 t-afe49416 = Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
@@ -9025,17 +9021,9 @@ t-91cc4877 = Kết nối với điện thoại
 # tr: Kiểm tra
 t-ec4c4717 = Kiểm tra
 
-# pt: Conferir de novo
-# tr: Kiểm tra lại
-t-973a5412 = Kiểm tra lại
-
 # pt: Conferir integridade
 # tr: Kiểm tra tính toàn vẹn
 t-65f747df = Kiểm tra tính toàn vẹn
-
-# pt: Conferir se é sem perda de verdade
-# tr: Kiểm tra có thật sự lossless không
-t-c06be522 = Kiểm tra có thật sự lossless không
 
 # pt: Contas
 # tr: Tài khoản
@@ -9056,10 +9044,6 @@ t-51a065fd = Sao chép ứng dụng vào thư mục chương trình của bạn,
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Đang sao chép hồ sơ và đọc các ứng dụng cũ
 t-78dd6ce3 = Đang sao chép hồ sơ và đọc các ứng dụng cũ
-
-# pt: Copiar a lista
-# tr: Sao chép danh sách
-t-1e0d9697 = Sao chép danh sách
 
 # pt: Cor da capa
 # tr: Màu ảnh bìa
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Hiện album
 # tr: Hiện mục yêu thích
 t-8723fa51 = Hiện mục yêu thích
 
-# pt: Mostrar todos ({a0})
-# tr: Hiện tất cả ({a0})
-t-4c8ffd50 = Hiện tất cả ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Thay đổi khi mở lại Audiophile
 t-e2d72128 = Thay đổi khi mở lại Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Ảnh ghép ở đầu mỗi playlist đang mở
 # tr: Tên của máy tính
 t-ae30b322 = Tên của máy tính
 
-# pt: O que fazer com eles
-# tr: Làm gì với chúng
-t-2d5a2469 = Làm gì với chúng
-
 # pt: O que forma um álbum
 # tr: Điều gì tạo nên một album
 t-8642aa40 = Điều gì tạo nên một album
@@ -9700,10 +9676,6 @@ t-0525edd6 = Biểu tượng Audiophile hiển thị bìa của bài đang phát
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Xem phổ tần để tìm điểm cắt của MP3
 t-317dbf72 = Xem phổ tần để tìm điểm cắt của MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Xem phổ của từng FLAC (và WAV, AIFF…) trong bộ sưu tập để tìm MP3 bị chuyển đổi. Có thể mất thời gian; không thay đổi gì
-t-0286347f = Xem phổ của từng FLAC (và WAV, AIFF…) trong bộ sưu tập để tìm MP3 bị chuyển đổi. Có thể mất thời gian; không thay đổi gì
 
 # pt: Onda na linha do tempo
 # tr: Sóng trên dòng thời gian
@@ -9816,14 +9788,6 @@ t-329aed8b = Các thư mục không bao giờ chuyển sang điện thoại, k�
 # pt: Pastas que não vão
 # tr: Thư mục không được gửi
 t-722401e2 = Thư mục không được gửi
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Đã yêu cầu pipeline: xem ở màn hình Pipeline
-t-fe67f70d = Đã yêu cầu pipeline: xem ở màn hình Pipeline
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Yêu cầu pipeline một bản lossless thật
-t-6d332ca9 = Yêu cầu pipeline một bản lossless thật
 
 # pt: Pequenas
 # tr: Nhỏ
@@ -10069,10 +10033,6 @@ t-881ba71a = Cỡ chữ lời bài hát
 # tr: Cỡ chữ
 t-54d49e38 = Cỡ chữ
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Cả những tệp đáng ngờ (tổng {a0})
-t-27ad5b9f = Cả những tệp đáng ngờ (tổng { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Phím media, bảng âm lượng và màn hình khóa
 t-43f992eb = Phím media, bảng âm lượng và màn hình khóa
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Mọi thứ ở đây có hiệu lực ngay và được lưu lại
 # tr: Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện {a0}%
 t-0319af46 = Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Mọi thứ đã được yêu cầu pipeline: theo dõi ở màn hình Pipeline
-t-b7efc892 = Mọi thứ đã được yêu cầu pipeline: theo dõi ở màn hình Pipeline
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Mọi thứ giờ dùng thư mục {p}. Không tệp nào rời khỏi chỗ của nó, và có thể hoàn tác.
 t-63976daf = Mọi thứ giờ dùng thư mục { $p }. Không tệp nào rời khỏi chỗ của nó, và có thể hoàn tác.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 và V2: bitrate biến đổi (V0 là tốt nhất); mặc đị
 # pt: Ver
 # tr: Xem
 t-e4bb0022 = Xem
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Bản lossless của các FLAC giả ({a0})
-t-ae8bc49e = Bản lossless của các FLAC giả ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Phiên bản {a0} · bản dựng lại bằng Rust
@@ -10309,21 +10261,9 @@ t-0976818c = đang nghe hồ sơ rich presence
 # tr: scrobbling yêu thích hồ sơ tài khoản
 t-04298155 = scrobbling yêu thích hồ sơ tài khoản
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Đã kiểm tra {a0} · {a1} có vấn đề (bên dưới)
-t-59918071 = Đã kiểm tra { $a0 } · { $a1 } có vấn đề (bên dưới)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
-t-d25916e6 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} màu nhấn windows tím xanh dương xanh lá hồng color accent
 t-5a8b8e48 = { $a0 } màu nhấn windows tím xanh dương xanh lá hồng color accent
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} / {a1} · {a2} có vấn đề
-t-53e01cae = { $a0 } / { $a1 } · { $a2 } có vấn đề
 
 # pt: {a0} fontes
 # tr: {a0} phông chữ
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Là nhạc không lời
 # tr: Gần nhất: {quando} · {a0} · {a1} phiên bản, {a2} có dữ liệu, {a3} lời · {a4} nhạc không lời ổn
 t-95a6ee6c = Gần nhất: { $quando } · { $a0 } · { $a1 } phiên bản, { $a2 } có dữ liệu, { $a3 } lời · { $a4 } nhạc không lời ổn
 
-# pt: Arquivo danificado
-# tr: Tệp bị hỏng
-t-85dc69e2 = Tệp bị hỏng
-
 # pt: Arquivo íntegro
 # tr: Tệp nguyên vẹn
 t-bb6ceb89 = Tệp nguyên vẹn
 
+# pt: Buscar à mão
+# tr: Tìm thủ công
+t-22ac79f2 = Tìm thủ công
+
+# pt: Coleção conferida
+# tr: Đã kiểm tra bộ sưu tập
+t-3e7eca8e = Đã kiểm tra bộ sưu tập
+
+# pt: Com problema
+# tr: Có vấn đề
+t-e5702288 = Có vấn đề
+
+# pt: Conferir as novas sozinho
+# tr: Tự kiểm tra các bài mới
+t-671a5dc4 = Tự kiểm tra các bài mới
+
+# pt: Conferir se é sem perda de verdade
+# tr: Kiểm tra có thật sự lossless không
+t-c06be522 = Kiểm tra có thật sự lossless không
+
+# pt: Conferência parada
+# tr: Đã tạm dừng kiểm tra
+t-4491e829 = Đã tạm dừng kiểm tra
+
+# pt: Contando o que já foi conferido…
+# tr: Đang đếm những gì đã kiểm tra…
+t-0e32bd66 = Đang đếm những gì đã kiểm tra…
+
+# pt: Copiar a lista
+# tr: Sao chép danh sách
+t-1e0d9697 = Sao chép danh sách
+
 # pt: Desenhando o espectro…
 # tr: Đang vẽ phổ âm…
 t-007123be = Đang vẽ phổ âm…
+
+# pt: Desmarcar
+# tr: Bỏ chọn
+t-eb52cf3d = Bỏ chọn
+
+# pt: Desmarcar todos
+# tr: Bỏ chọn tất cả
+t-1a62c54c = Bỏ chọn tất cả
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Ghi là {b} bit nhưng chỉ dùng {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Chọn thư mục
 # tr: Định dạng này vốn đã mất dữ liệu: âm cao bị cắt là bình thường.
 t-55d52d5a = Định dạng này vốn đã mất dữ liệu: âm cao bị cắt là bình thường.
 
+# pt: Está bom, não avisar de novo
+# tr: Ổn rồi, đừng cảnh báo nữa
+t-029be921 = Ổn rồi, đừng cảnh báo nữa
+
+# pt: Estão bons, não avisar de novo
+# tr: Ổn cả rồi, đừng cảnh báo nữa
+t-7dbab81c = Ổn cả rồi, đừng cảnh báo nữa
+
 # pt: Integridade não conferida
 # tr: Chưa kiểm tra tính toàn vẹn
 t-5f1b4a07 = Chưa kiểm tra tính toàn vẹn
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Chưa kiểm tra tính toàn vẹn
 # tr: Đang đọc toàn bộ tệp…
 t-0c46b52d = Đang đọc toàn bộ tệp…
 
+# pt: Marcados como bons
+# tr: Đã đánh dấu là tốt
+t-4c54eb85 = Đã đánh dấu là tốt
+
+# pt: Marcar
+# tr: Đánh dấu
+t-047f1f6b = Đánh dấu
+
+# pt: Marcar todos
+# tr: Đánh dấu tất cả
+t-1e1c83ae = Đánh dấu tất cả
+
+# pt: Minha coleção
+# tr: Bộ sưu tập của tôi
+t-782c3b22 = Bộ sưu tập của tôi
+
+# pt: Nenhum FLAC falso
+# tr: Không có FLAC giả
+t-f091dd7b = Không có FLAC giả
+
 # pt: Nenhum arquivo com problema
 # tr: Không có tệp nào gặp sự cố
 t-7351cea8 = Không có tệp nào gặp sự cố
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Không có tệp nào được đánh dấu là tốt
+t-3e52157e = Không có tệp nào được đánh dấu là tốt
 
 # pt: Nenhum problema até agora
 # tr: Chưa có sự cố nào
 t-eaf5ba1f = Chưa có sự cố nào
 
+# pt: Nenhum suspeito
+# tr: Không có tệp đáng ngờ
+t-c92f1b24 = Không có tệp đáng ngờ
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Không vẽ được phổ âm: {e}
 t-ce5ddd57 = Không vẽ được phổ âm: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Từ giờ, bài nào vào bộ sưu tập sẽ được kiểm tra khi máy tính rảnh
+t-81a9a8c6 = Từ giờ, bài nào vào bộ sưu tập sẽ được kiểm tra khi máy tính rảnh
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Xem phổ tần của từng tệp FLAC, WAV hoặc AIFF trong bộ sưu tập để tìm MP3 đã chuyển đổi. Có thể dừng và tiếp tục sau
+t-28d260ba = Xem phổ tần của từng tệp FLAC, WAV hoặc AIFF trong bộ sưu tập để tìm MP3 đã chuyển đổi. Có thể dừng và tiếp tục sau
+
+# pt: Ouvir
+# tr: Nghe
+t-f9a3a9e2 = Nghe
+
+# pt: Pedido: ver na Esteira
+# tr: Yêu cầu: xem trong Pipeline
+t-4b321e1b = Yêu cầu: xem trong Pipeline
+
+# pt: Pedir versão melhor
+# tr: Yêu cầu bản tốt hơn
+t-380f4f0f = Yêu cầu bản tốt hơn
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Yêu cầu bản tốt hơn cho các FLAC giả ({n})
+t-f46c5502 = Yêu cầu bản tốt hơn cho các FLAC giả ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Yêu cầu bản tốt hơn cho các mục đã đánh dấu ({n})
+t-d33590e2 = Yêu cầu bản tốt hơn cho các mục đã đánh dấu ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Thả bài hát hoặc một thư mục vào đây
 t-c85ff353 = Thả bài hát hoặc một thư mục vào đây
 
+# pt: Suspeitos
+# tr: Đáng ngờ
+t-afbd8e1e = Đáng ngờ
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 chuyển sang FLAC bị mất âm cao, thể hiện trên phổ âm bằng một đường cắt thẳng ở phía trên. Trình kiểm tra vẽ cả bài và cho biết điều nó tìm thấy.
 t-ba3947c0 = MP3 chuyển sang FLAC bị mất âm cao, thể hiện trên phổ âm bằng một đường cắt thẳng ở phía trên. Trình kiểm tra vẽ cả bài và cho biết điều nó tìm thấy.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Xem một tệp có thật sự không mất dữ liệu hay không, từ bất kỳ thư mục nào. Không có gì bị thay đổi.
-t-f578d36a = Xem một tệp có thật sự không mất dữ liệu hay không, từ bất kỳ thư mục nào. Không có gì bị thay đổi.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Xem nhạc của bạn có thật sự không mất dữ liệu không. Kiểm tra không thay đổi gì cả.
+t-5670a20e = Xem nhạc của bạn có thật sự không mất dữ liệu không. Kiểm tra không thay đổi gì cả.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Xem phổ tần của các tệp đáng ngờ
+t-3518257d = Xem phổ tần của các tệp đáng ngờ
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Bạn đã nói là ổn: sẽ không cảnh báo nữa
+t-96d0b70d = Bạn đã nói là ổn: sẽ không cảnh báo nữa
+
+# pt: Voltar a avisar
+# tr: Cảnh báo lại
+t-d33d004a = Cảnh báo lại
+
+# pt: está bom para você
+# tr: ổn với bạn
+t-f6d50bd0 = ổn với bạn
+
+# pt: nenhum problema
+# tr: không có vấn đề
+t-6b3116b2 = không có vấn đề
+
+# pt: por conferir: {n}
+# tr: còn cần kiểm tra: {n}
+t-ebd5621e = còn cần kiểm tra: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} / {a1} đã kiểm tra
+t-f214b747 = { $a0 } / { $a1 } đã kiểm tra
 
 # pt: {a0} de {a1} conferidos
 # tr: Đã kiểm tra {a0} / {a1}
 t-f205acbd = Đã kiểm tra { $a0 } / { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · không có vấn đề
-t-6d3b79b8 = { $a0 } · không có vấn đề
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} có vấn đề
-t-1f77eef2 = { $a0 } · { $a1 } có vấn đề
 
 # pt: {n} com problema
 # tr: {n} có sự cố
@@ -16865,9 +16929,25 @@ t-1fca34b3 = Đã bỏ qua { $n } kết quả
 # tr: {n} kết quả sẽ không quay lại nữa
 t-65f35d7a = { $n } kết quả sẽ không quay lại nữa
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
+t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Đã kiểm tra {a0}: {a1} FLAC giả và {a2} đáng ngờ
+t-1caa78dd = Đã kiểm tra { $a0 }: { $a1 } FLAC giả và { $a2 } đáng ngờ
+
 # pt: Nenhum arquivo de música aí
 # tr: Không có tệp nhạc nào ở đó
 t-42cd2d0b = Không có tệp nhạc nào ở đó
+
+# pt: Não avisa de novo: {a0}
+# tr: Không cảnh báo nữa: {a0}
+t-063ded86 = Không cảnh báo nữa: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Bộ sưu tập không có nhạc lossless để kiểm tra
+t-fd5ae2ef = Bộ sưu tập không có nhạc lossless để kiểm tra
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Đã lấy {a0} tệp đầu tiên: đó là giới hạn mỗi lần

@@ -1976,10 +1976,6 @@ t-ab5d87da = الإعجابات
 # tr: تجاهل
 t-98568a5a = تجاهل
 
-# pt: Desmarcar todos
-# tr: إلغاء تحديد الكل
-t-1a62c54c = إلغاء تحديد الكل
-
 # pt: Desmarcar {x}
 # tr: إلغاء تحديد {x}
 t-b4d3d0bb = إلغاء تحديد { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = التنظيف مفعّل: على الكمبيوتر، يخرج م�
 # pt: Marcados ({n})
 # tr: المحدد ({n})
 t-847b7e88 = المحدد ({ $n })
-
-# pt: Marcar todos
-# tr: حدد الكل
-t-1e1c83ae = حدد الكل
 
 # pt: Marcar {x}
 # tr: حدد {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = الحزمة لا تحتوي على audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
 t-0ed47a2c = الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
+
+# pt: O arquivo não está mais lá
+# tr: الملف لم يعد موجودًا
+t-ef66dbf0 = الملف لم يعد موجودًا
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: ملفات FLAC مزيفة بين الأغاني الجديدة: {n}
+t-cf52302b = ملفات FLAC مزيفة بين الأغاني الجديدة: { $n }
 
 # pt: Verificador
 # tr: الفاحص
@@ -5320,13 +5320,9 @@ t-aec9aa37 = خط المعالجة متوقف
 # tr: لم يستجب خط المعالجة؛ حاول مرة أخرى
 t-a057f85d = لم يستجب خط المعالجة؛ حاول مرة أخرى
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: تم فحص {a0}: كلها بلا فقد فعلاً
-t-581998d4 = تم فحص { $a0 }: كلها بلا فقد فعلاً
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: تم فحص {a0}: FLAC مزيفة {a1} ومشبوهة {a2}
-t-1caa78dd = تم فحص { $a0 }: FLAC مزيفة { $a1 } ومشبوهة { $a2 }
+# pt: Arquivo danificado
+# tr: ملف تالف
+t-85dc69e2 = ملف تالف
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: طُلب بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = طُلب بالفعل من خط المعالجة: تابع من ش�
 # tr: نُسخت القائمة: {a0}
 t-fa9d666e = نُسخت القائمة: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: لا توجد موسيقى بلا فقد في المجموعة لفحصها
-t-fd5ae2ef = لا توجد موسيقى بلا فقد في المجموعة لفحصها
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek غير متصل
-t-b5f3f334 = Soulseek غير متصل
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: إضافة التنزيل غير مفعّلة، و Soulseek غير متصل
+t-f560d72f = إضافة التنزيل غير مفعّلة، و Soulseek غير متصل
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: جارٍ البحث عن نسخة بلا فقد حقيقية من {a0}: لا تُزال القديمة إلا عندما تصل الجديدة وتجتاز التحقق (تابع من شاشة خط المعالجة)
 t-213d6c56 = جارٍ البحث عن نسخة بلا فقد حقيقية من { $a0 }: لا تُزال القديمة إلا عندما تصل الجديدة وتجتاز التحقق (تابع من شاشة خط المعالجة)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: نبحث عن نسخة بدون فقدان لـ {a0}: الجديدة تدخل المجموعة، وملفك يبقى مكانه
+t-81add93e = نبحث عن نسخة بدون فقدان لـ { $a0 }: الجديدة تدخل المجموعة، وملفك يبقى مكانه
 
 # pt: arquivo
 # tr: ملف
@@ -5359,10 +5355,6 @@ t-61f3db8d = ملفات
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: جارٍ فتح بحث Soulseek لتختار
 t-038cef45 = { $falta }: جارٍ فتح بحث Soulseek لتختار
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: شغّل خط المعالجة واتصل بـ Soulseek
-t-10adb368 = { $falta }: شغّل خط المعالجة واتصل بـ Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : مرشح واحد، بدقة
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = لم أجد audiophile.exe بجانب التطبيق لتشغيل �
 # tr: لم تُحفظ الإعدادات: {e}
 t-c467f777 = لم تُحفظ الإعدادات: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek غير متصل
+t-b5f3f334 = Soulseek غير متصل
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: لم يعمل الملف الشخصي «{nome}»: {e}
 t-0212dc0f = لم يعمل الملف الشخصي «{ $nome }»: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = الكل
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
 t-f6679fc1 = تذهب إلى wishlist: يعيد خط المعالجة المحاولة من وقت لآخر
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: شغّل خط المعالجة واتصل بـ Soulseek
+t-10adb368 = { $falta }: شغّل خط المعالجة واتصل بـ Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: ظل البحث يدور دون أن يجد أي شيء
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 س
 # tr: 6 س
 t-b07506d9 = 6 س
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: يبحث خط المعالجة عن نسخة بلا فقد حقيقي (في إضافاتك وعلى Soulseek) ويستبدلها عند وصولها واجتيازها الفحص؛ والنسخة القديمة تذهب إلى _substituidos
-t-d3fb6316 = يبحث خط المعالجة عن نسخة بلا فقد حقيقي (في إضافاتك وعلى Soulseek) ويستبدلها عند وصولها واجتيازها الفحص؛ والنسخة القديمة تذهب إلى _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: المكتبة كما كانت في ذلك اليوم · {mb} MB
 t-04530aa2 = المكتبة كما كانت في ذلك اليوم · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = يُفتح مصغّرًا عند الدخول إلى Windows
 # pt: Abrir a pasta de temas
 # tr: فتح مجلد السمات
 t-c2eef1d4 = فتح مجلد السمات
+
+# pt: Abrir o Verificador
+# tr: افتح الفاحص
+t-36d79b60 = افتح الفاحص
 
 # pt: Abrir o guia
 # tr: فتح الدليل
@@ -8937,10 +8937,6 @@ t-4039cd54 = يبحث وينزّل ويفحص وينظّم ويحوّل تلقا
 # tr: البحث عن الكلمات على الإنترنت
 t-0a3fc820 = البحث عن الكلمات على الإنترنت
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: ابحث في Soulseek واختر يدويًا
-t-264e017e = ابحث في Soulseek واختر يدويًا
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
 t-afe49416 = كل مجلد ألبوم: مناسب للمجموعات ذات الوسوم المبعثرة
@@ -9025,17 +9021,9 @@ t-91cc4877 = اتصال الهاتف
 # tr: فحص
 t-ec4c4717 = فحص
 
-# pt: Conferir de novo
-# tr: افحص مجدداً
-t-973a5412 = افحص مجدداً
-
 # pt: Conferir integridade
 # tr: فحص السلامة
 t-65f747df = فحص السلامة
-
-# pt: Conferir se é sem perda de verdade
-# tr: افحص إن كان بلا فقد فعلاً
-t-c06be522 = افحص إن كان بلا فقد فعلاً
 
 # pt: Contas
 # tr: الحسابات
@@ -9056,10 +9044,6 @@ t-51a065fd = ينسخ التطبيق إلى مجلد برامجك ويضيفه �
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: جارٍ نسخ الملف الشخصي وقراءة التطبيقات القديمة
 t-78dd6ce3 = جارٍ نسخ الملف الشخصي وقراءة التطبيقات القديمة
-
-# pt: Copiar a lista
-# tr: نسخ القائمة
-t-1e0d9697 = نسخ القائمة
 
 # pt: Cor da capa
 # tr: لون الغلاف
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = إظهار الألبوم
 # tr: إظهار «أعجبني»
 t-8723fa51 = إظهار «أعجبني»
 
-# pt: Mostrar todos ({a0})
-# tr: عرض الكل ({a0})
-t-4c8ffd50 = عرض الكل ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: يتغير عند إعادة فتح Audiophile
 t-e2d72128 = يتغير عند إعادة فتح Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = الفسيفساء أعلى كل قائمة تشغيل مفتوحة
 # tr: اسم الكمبيوتر
 t-ae30b322 = اسم الكمبيوتر
 
-# pt: O que fazer com eles
-# tr: ماذا تفعل بها
-t-2d5a2469 = ماذا تفعل بها
-
 # pt: O que forma um álbum
 # tr: ما يكوّن الألبوم
 t-8642aa40 = ما يكوّن الألبوم
@@ -9700,10 +9676,6 @@ t-0525edd6 = أيقونة Audiophile تُظهر غلاف ما يُشغَّل؛ �
 # pt: Olha o espectro atrás de corte de MP3
 # tr: ينظر في الطيف بحثًا عن قطع MP3
 t-317dbf72 = ينظر في الطيف بحثًا عن قطع MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: يفحص طيف كل ملف FLAC (وWAV وAIFF…) في المجموعة بحثاً عن MP3 محوّل. قد يستغرق وقتاً؛ لا يُغيَّر شيء
-t-0286347f = يفحص طيف كل ملف FLAC (وWAV وAIFF…) في المجموعة بحثاً عن MP3 محوّل. قد يستغرق وقتاً؛ لا يُغيَّر شيء
 
 # pt: Onda na linha do tempo
 # tr: موجة على الشريط الزمني
@@ -9816,14 +9788,6 @@ t-329aed8b = مجلدات لا تنتقل إلى الهاتف أبدًا، حت�
 # pt: Pastas que não vão
 # tr: المجلدات التي لا تُرسل
 t-722401e2 = المجلدات التي لا تُرسل
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: طُلب من خط المعالجة: انظر شاشة خط المعالجة
-t-fe67f70d = طُلب من خط المعالجة: انظر شاشة خط المعالجة
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: اطلب من خط المعالجة نسخة بلا فقد حقيقية
-t-6d332ca9 = اطلب من خط المعالجة نسخة بلا فقد حقيقية
 
 # pt: Pequenas
 # tr: صغيرة
@@ -10069,10 +10033,6 @@ t-881ba71a = حجم الكلمات
 # tr: حجم النص
 t-54d49e38 = حجم النص
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: والمشبوهة أيضًا ({a0} إجمالًا)
-t-27ad5b9f = والمشبوهة أيضًا ({ $a0 } إجمالًا)
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: مفاتيح الوسائط ولوحة الصوت وشاشة القفل
 t-43f992eb = مفاتيح الوسائط ولوحة الصوت وشاشة القفل
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = كل شيء هنا يسري فورًا ويُحفظ.
 # tr: يكبر كل شيء معاً، فوق تحجيم Windows · الآن {a0}%
 t-0319af46 = يكبر كل شيء معاً، فوق تحجيم Windows · الآن { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: طُلب كل شيء بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
-t-b7efc892 = طُلب كل شيء بالفعل من خط المعالجة: تابع من شاشة خط المعالجة
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: يبدأ كل شيء باستخدام المجلد {p}. لا يُنقل أي ملف، ويمكن التراجع.
 t-63976daf = يبدأ كل شيء باستخدام المجلد { $p }. لا يُنقل أي ملف، ويمكن التراجع.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 وV2: معدّل بت متغيّر (V0 الأفضل)؛ الاف�
 # pt: Ver
 # tr: عرض
 t-e4bb0022 = عرض
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: نسخة بلا فقد من ملفات FLAC المزيفة ({a0})
-t-ae8bc49e = نسخة بلا فقد من ملفات FLAC المزيفة ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: الإصدار {a0} · إعادة بناء بلغة Rust
@@ -10309,21 +10261,9 @@ t-0976818c = استماع ملف شخصي rich presence
 # tr: scrobbling أعجبني ملف شخصي حساب
 t-04298155 = scrobbling أعجبني ملف شخصي حساب
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: تم فحص {a0} · بها مشكلة: {a1} (أدناه)
-t-59918071 = تم فحص { $a0 } · بها مشكلة: { $a1 } (أدناه)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: تم فحص {a0}: كلها بلا فقد فعلاً
-t-d25916e6 = تم فحص { $a0 }: كلها بلا فقد فعلاً
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} لون تمييز windows بنفسجي أزرق أخضر وردي
 t-5a8b8e48 = { $a0 } لون تمييز windows بنفسجي أزرق أخضر وردي
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} من {a1} · بها مشكلة: {a2}
-t-53e01cae = { $a0 } من { $a1 } · بها مشكلة: { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} خطوط
@@ -15645,17 +15585,53 @@ t-652bb0e3 = إنه مقطع آلي
 # tr: آخر تحقق: {quando} · {a0} · {a1} نسخًا، {a2} ببيانات، {a3} كلمات · {a4} مقاطع آلية مؤكدة
 t-95a6ee6c = آخر تحقق: { $quando } · { $a0 } · { $a1 } نسخًا، { $a2 } ببيانات، { $a3 } كلمات · { $a4 } مقاطع آلية مؤكدة
 
-# pt: Arquivo danificado
-# tr: ملف تالف
-t-85dc69e2 = ملف تالف
-
 # pt: Arquivo íntegro
 # tr: ملف سليم
 t-bb6ceb89 = ملف سليم
 
+# pt: Buscar à mão
+# tr: ابحث يدويًا
+t-22ac79f2 = ابحث يدويًا
+
+# pt: Coleção conferida
+# tr: تم فحص المجموعة
+t-3e7eca8e = تم فحص المجموعة
+
+# pt: Com problema
+# tr: بها مشكلة
+t-e5702288 = بها مشكلة
+
+# pt: Conferir as novas sozinho
+# tr: افحص الجديدة تلقائيًا
+t-671a5dc4 = افحص الجديدة تلقائيًا
+
+# pt: Conferir se é sem perda de verdade
+# tr: افحص إن كان بلا فقد فعلاً
+t-c06be522 = افحص إن كان بلا فقد فعلاً
+
+# pt: Conferência parada
+# tr: الفحص متوقف
+t-4491e829 = الفحص متوقف
+
+# pt: Contando o que já foi conferido…
+# tr: نحسب ما تم فحصه…
+t-0e32bd66 = نحسب ما تم فحصه…
+
+# pt: Copiar a lista
+# tr: نسخ القائمة
+t-1e0d9697 = نسخ القائمة
+
 # pt: Desenhando o espectro…
 # tr: جارٍ رسم الطيف…
 t-007123be = جارٍ رسم الطيف…
+
+# pt: Desmarcar
+# tr: إلغاء التحديد
+t-eb52cf3d = إلغاء التحديد
+
+# pt: Desmarcar todos
+# tr: إلغاء تحديد الكل
+t-1a62c54c = إلغاء تحديد الكل
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: يذكر {b} بت لكنه يستخدم {u} فقط
@@ -15673,6 +15649,14 @@ t-fc6f2773 = اختيار مجلد
 # tr: هذه الصيغة فيها فقد أصلًا: قصّ الترددات العالية طبيعي فيها.
 t-55d52d5a = هذه الصيغة فيها فقد أصلًا: قصّ الترددات العالية طبيعي فيها.
 
+# pt: Está bom, não avisar de novo
+# tr: لا بأس، لا تنبّه مجددًا
+t-029be921 = لا بأس، لا تنبّه مجددًا
+
+# pt: Estão bons, não avisar de novo
+# tr: هي بخير، لا تنبّه مجددًا
+t-7dbab81c = هي بخير، لا تنبّه مجددًا
+
 # pt: Integridade não conferida
 # tr: لم تُفحص السلامة
 t-5f1b4a07 = لم تُفحص السلامة
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = لم تُفحص السلامة
 # tr: جارٍ قراءة الملف كاملًا…
 t-0c46b52d = جارٍ قراءة الملف كاملًا…
 
+# pt: Marcados como bons
+# tr: المعلَّمة كجيدة
+t-4c54eb85 = المعلَّمة كجيدة
+
+# pt: Marcar
+# tr: تحديد
+t-047f1f6b = تحديد
+
+# pt: Marcar todos
+# tr: حدد الكل
+t-1e1c83ae = حدد الكل
+
+# pt: Minha coleção
+# tr: مجموعتي
+t-782c3b22 = مجموعتي
+
+# pt: Nenhum FLAC falso
+# tr: لا يوجد FLAC مزيف
+t-f091dd7b = لا يوجد FLAC مزيف
+
 # pt: Nenhum arquivo com problema
 # tr: لا توجد ملفات بها مشكلات
 t-7351cea8 = لا توجد ملفات بها مشكلات
+
+# pt: Nenhum arquivo marcado como bom
+# tr: لا يوجد ملف معلَّم كجيد
+t-3e52157e = لا يوجد ملف معلَّم كجيد
 
 # pt: Nenhum problema até agora
 # tr: لا توجد مشكلات حتى الآن
 t-eaf5ba1f = لا توجد مشكلات حتى الآن
 
+# pt: Nenhum suspeito
+# tr: لا يوجد مشبوه
+t-c92f1b24 = لا يوجد مشبوه
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: تعذّر رسم الطيف: {e}
 t-ce5ddd57 = تعذّر رسم الطيف: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: كل ما يدخل المجموعة من الآن يُفحص عندما يكون الكمبيوتر خاملًا
+t-81a9a8c6 = كل ما يدخل المجموعة من الآن يُفحص عندما يكون الكمبيوتر خاملًا
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: يفحص طيف كل ملف FLAC أو WAV أو AIFF في المجموعة بحثًا عن MP3 محوّل. يمكنك التوقف والمتابعة لاحقًا
+t-28d260ba = يفحص طيف كل ملف FLAC أو WAV أو AIFF في المجموعة بحثًا عن MP3 محوّل. يمكنك التوقف والمتابعة لاحقًا
+
+# pt: Ouvir
+# tr: استماع
+t-f9a3a9e2 = استماع
+
+# pt: Pedido: ver na Esteira
+# tr: طلب: انظر في خط المعالجة
+t-4b321e1b = طلب: انظر في خط المعالجة
+
+# pt: Pedir versão melhor
+# tr: اطلب نسخة أفضل
+t-380f4f0f = اطلب نسخة أفضل
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: اطلب نسخًا أفضل من ملفات FLAC المزيفة ({n})
+t-f46c5502 = اطلب نسخًا أفضل من ملفات FLAC المزيفة ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: اطلب نسخًا أفضل من المعلَّمة ({n})
+t-d33590e2 = اطلب نسخًا أفضل من المعلَّمة ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: أفلت أغاني أو مجلدًا هنا
 t-c85ff353 = أفلت أغاني أو مجلدًا هنا
 
+# pt: Suspeitos
+# tr: المشبوهة
+t-afbd8e1e = المشبوهة
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: ملف MP3 المحوّل إلى FLAC يفقد الترددات العالية، ويظهر ذلك في الطيف كقطع مستقيم في الأعلى. يرسم الفاحص المقطع كله ويخبرك بما وجد.
 t-ba3947c0 = ملف MP3 المحوّل إلى FLAC يفقد الترددات العالية، ويظهر ذلك في الطيف كقطع مستقيم في الأعلى. يرسم الفاحص المقطع كله ويخبرك بما وجد.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: اعرف إن كان الملف بلا فقد حقًا، من أي مجلد. لا يتغيّر شيء.
-t-f578d36a = اعرف إن كان الملف بلا فقد حقًا، من أي مجلد. لا يتغيّر شيء.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: تحقّق إن كانت موسيقاك بلا فقدان حقًا. الفحص لا يغيّر شيئًا.
+t-5670a20e = تحقّق إن كانت موسيقاك بلا فقدان حقًا. الفحص لا يغيّر شيئًا.
+
+# pt: Ver o espectro dos suspeitos
+# tr: انظر طيف الملفات المشبوهة
+t-3518257d = انظر طيف الملفات المشبوهة
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: قلتَ إنها جيدة: لن ننبّه مجددًا
+t-96d0b70d = قلتَ إنها جيدة: لن ننبّه مجددًا
+
+# pt: Voltar a avisar
+# tr: نبّه مجددًا
+t-d33d004a = نبّه مجددًا
+
+# pt: está bom para você
+# tr: جيد بالنسبة لك
+t-f6d50bd0 = جيد بالنسبة لك
+
+# pt: nenhum problema
+# tr: لا مشكلة
+t-6b3116b2 = لا مشكلة
+
+# pt: por conferir: {n}
+# tr: متبقٍ للفحص: {n}
+t-ebd5621e = متبقٍ للفحص: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: تم فحص {a0} من {a1}
+t-f214b747 = تم فحص { $a0 } من { $a1 }
 
 # pt: {a0} de {a1} conferidos
 # tr: فُحص {a0} من {a1}
 t-f205acbd = فُحص { $a0 } من { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · لا مشكلات
-t-6d3b79b8 = { $a0 } · لا مشكلات
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} بها مشكلة
-t-1f77eef2 = { $a0 } · { $a1 } بها مشكلة
 
 # pt: {n} com problema
 # tr: {n} بها مشكلات
@@ -16865,9 +16929,25 @@ t-1fca34b3 = تم تجاهل { $n } نتيجة
 # tr: {n} نتيجة لن تعود بعد الآن
 t-65f35d7a = { $n } نتيجة لن تعود بعد الآن
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: تم فحص {a0}: كلها بلا فقد فعلاً
+t-581998d4 = تم فحص { $a0 }: كلها بلا فقد فعلاً
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: تم فحص {a0}: FLAC مزيفة {a1} ومشبوهة {a2}
+t-1caa78dd = تم فحص { $a0 }: FLAC مزيفة { $a1 } ومشبوهة { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: لا توجد ملفات موسيقى هناك
 t-42cd2d0b = لا توجد ملفات موسيقى هناك
+
+# pt: Não avisa de novo: {a0}
+# tr: لن ينبّه مجددًا: {a0}
+t-063ded86 = لن ينبّه مجددًا: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: لا توجد موسيقى بلا فقد في المجموعة لفحصها
+t-fd5ae2ef = لا توجد موسيقى بلا فقد في المجموعة لفحصها
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: أُخذت أول الملفات وعددها {a0}: هذا هو الحد في المرة الواحدة

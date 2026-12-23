@@ -1976,10 +1976,6 @@ t-ab5d87da = Gillade
 # tr: Kassera
 t-98568a5a = Kassera
 
-# pt: Desmarcar todos
-# tr: Avmarkera alla
-t-1a62c54c = Avmarkera alla
-
 # pt: Desmarcar {x}
 # tr: Avmarkera {x}
 t-b4d3d0bb = Avmarkera { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = Städning på: på PC:n lämnar allt som kom via Allt och inte spel
 # pt: Marcados ({n})
 # tr: Markerade ({n})
 t-847b7e88 = Markerade ({ $n })
-
-# pt: Marcar todos
-# tr: Markera alla
-t-1e1c83ae = Markera alla
 
 # pt: Marcar {x}
 # tr: Markera {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = paketet innehåller inte audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: paketet saknar giltig signatur från utgivaren; inget installerades
 t-0ed47a2c = paketet saknar giltig signatur från utgivaren; inget installerades
+
+# pt: O arquivo não está mais lá
+# tr: Filen finns inte längre
+t-ef66dbf0 = Filen finns inte längre
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Falska FLAC bland de nya låtarna: {n}
+t-cf52302b = Falska FLAC bland de nya låtarna: { $n }
 
 # pt: Verificador
 # tr: Granskaren
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Pipelinen är av
 # tr: Pipelinen svarade inte; försök igen
 t-a057f85d = Pipelinen svarade inte; försök igen
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} kontrollerade: alla verkligen förlustfria
-t-581998d4 = { $a0 } kontrollerade: alla verkligen förlustfria
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} kontrollerade: {a1} falska FLAC och {a2} misstänkta
-t-1caa78dd = { $a0 } kontrollerade: { $a1 } falska FLAC och { $a2 } misstänkta
+# pt: Arquivo danificado
+# tr: Skadad fil
+t-85dc69e2 = Skadad fil
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Redan begärd från pipelinen: följ det i Pipeline-vyn
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Redan begärd från pipelinen: följ det i Pipeline-vyn
 # tr: Listan kopierad: {a0}
 t-fa9d666e = Listan kopierad: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Det finns ingen förlustfri musik i samlingen att kontrollera
-t-fd5ae2ef = Det finns ingen förlustfri musik i samlingen att kontrollera
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek är inte anslutet
-t-b5f3f334 = Soulseek är inte anslutet
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Inget nedladdningstillägg är på och Soulseek är inte anslutet
+t-f560d72f = Inget nedladdningstillägg är på och Soulseek är inte anslutet
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Letar efter en verkligt förlustfri version av {a0}: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
 t-213d6c56 = Letar efter en verkligt förlustfri version av { $a0 }: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Vi letar efter en förlustfri version av {a0}: den nya hamnar i samlingen, och din fil ligger kvar där den är
+t-81add93e = Vi letar efter en förlustfri version av { $a0 }: den nya hamnar i samlingen, och din fil ligger kvar där den är
 
 # pt: arquivo
 # tr: fil
@@ -5359,10 +5355,6 @@ t-61f3db8d = filer
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: öppnar Soulseek-sökningen så att du kan välja
 t-038cef45 = { $falta }: öppnar Soulseek-sökningen så att du kan välja
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: slå på pipelinen och anslut till Soulseek
-t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 filter, exakt
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Hittade inte audiophile.exe bredvid appen för att köra profilen
 # tr: Det gick inte att spara inställningarna: {e}
 t-c467f777 = Det gick inte att spara inställningarna: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek är inte anslutet
+t-b5f3f334 = Soulseek är inte anslutet
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profilen ”{nome}” kördes inte: {e}
 t-0212dc0f = Profilen ”{ $nome }” kördes inte: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Alla
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Går till wishlist: pipelinen försöker igen då och då
 t-f6679fc1 = Går till wishlist: pipelinen försöker igen då och då
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: slå på pipelinen och anslut till Soulseek
+t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Sökningen snurrade runt och hittade ingenting
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Pipelinen söker efter en verkligt förlustfri version (i dina plugin och på Soulseek) och byter ut mot den när den kommer och klarar kontrollen; den gamla hamnar i _substituidos
-t-d3fb6316 = Pipelinen söker efter en verkligt förlustfri version (i dina plugin och på Soulseek) och byter ut mot den när den kommer och klarar kontrollen; den gamla hamnar i _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Biblioteket så som det var den här dagen · {mb} MB
 t-04530aa2 = Biblioteket så som det var den här dagen · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Öppnas minimerad när du loggar in i Windows
 # pt: Abrir a pasta de temas
 # tr: Öppna temamappen
 t-c2eef1d4 = Öppna temamappen
+
+# pt: Abrir o Verificador
+# tr: Öppna Granskaren
+t-36d79b60 = Öppna Granskaren
 
 # pt: Abrir o guia
 # tr: Öppna guiden
@@ -8937,10 +8937,6 @@ t-4039cd54 = Söker, hämtar, kontrollerar, organiserar och konverterar av sig s
 # tr: Sök efter texter på internet
 t-0a3fc820 = Sök efter texter på internet
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Sök på Soulseek och välj själv
-t-264e017e = Sök på Soulseek och välj själv
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Varje mapp är ett album: bra för samlingar med rörig taggning
 t-afe49416 = Varje mapp är ett album: bra för samlingar med rörig taggning
@@ -9025,17 +9021,9 @@ t-91cc4877 = Telefonanslutning
 # tr: Kontrollera
 t-ec4c4717 = Kontrollera
 
-# pt: Conferir de novo
-# tr: Kontrollera igen
-t-973a5412 = Kontrollera igen
-
 # pt: Conferir integridade
 # tr: Kontrollera integritet
 t-65f747df = Kontrollera integritet
-
-# pt: Conferir se é sem perda de verdade
-# tr: Kontrollera att det verkligen är förlustfritt
-t-c06be522 = Kontrollera att det verkligen är förlustfritt
 
 # pt: Contas
 # tr: Konton
@@ -9056,10 +9044,6 @@ t-51a065fd = Kopierar appen till din programmapp, lägger den i Startmenyn och i
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopierar profilen och läser de gamla apparna
 t-78dd6ce3 = Kopierar profilen och läser de gamla apparna
-
-# pt: Copiar a lista
-# tr: Kopiera listan
-t-1e0d9697 = Kopiera listan
 
 # pt: Cor da capa
 # tr: Omslagets färg
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Visa albumet
 # tr: Visa älskade
 t-8723fa51 = Visa älskade
 
-# pt: Mostrar todos ({a0})
-# tr: Visa alla ({a0})
-t-4c8ffd50 = Visa alla ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Ändras när Audiophile öppnas igen
 t-e2d72128 = Ändras när Audiophile öppnas igen
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Mosaiken överst i varje öppen spellista
 # tr: Datorns namn
 t-ae30b322 = Datorns namn
 
-# pt: O que fazer com eles
-# tr: Vad göra med dem
-t-2d5a2469 = Vad göra med dem
-
 # pt: O que forma um álbum
 # tr: Vad som utgör ett album
 t-8642aa40 = Vad som utgör ett album
@@ -9700,10 +9676,6 @@ t-0525edd6 = Audiophile-ikonen visar omslaget för det som spelas; för en spell
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Tittar på spektrumet efter MP3-avskärning
 t-317dbf72 = Tittar på spektrumet efter MP3-avskärning
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Granskar spektrumet i varje FLAC (och WAV, AIFF…) i samlingen efter konverterade MP3:or. Kan ta tid; inget ändras
-t-0286347f = Granskar spektrumet i varje FLAC (och WAV, AIFF…) i samlingen efter konverterade MP3:or. Kan ta tid; inget ändras
 
 # pt: Onda na linha do tempo
 # tr: Våg på tidslinjen
@@ -9816,14 +9788,6 @@ t-329aed8b = Mappar som aldrig går till telefonen, även med ”allt”
 # pt: Pastas que não vão
 # tr: Mappar som inte skickas
 t-722401e2 = Mappar som inte skickas
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Begärd från pipelinen: se Pipeline-vyn
-t-fe67f70d = Begärd från pipelinen: se Pipeline-vyn
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Be pipelinen om en verkligt förlustfri version
-t-6d332ca9 = Be pipelinen om en verkligt förlustfri version
 
 # pt: Pequenas
 # tr: Små
@@ -10069,10 +10033,6 @@ t-881ba71a = Textstorlek för låttext
 # tr: Textstorlek
 t-54d49e38 = Textstorlek
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Även de misstänkta ({a0} totalt)
-t-27ad5b9f = Även de misstänkta ({ $a0 } totalt)
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Mediatangenter, volympanel och låsskärm
 t-43f992eb = Mediatangenter, volympanel och låsskärm
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Allt här gäller direkt och sparas.
 # tr: Allt växer tillsammans, ovanpå Windows skalning · nu {a0} %
 t-0319af46 = Allt växer tillsammans, ovanpå Windows skalning · nu { $a0 } %
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Allt är redan begärt från pipelinen: följ det i Pipeline-vyn
-t-b7efc892 = Allt är redan begärt från pipelinen: följ det i Pipeline-vyn
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Allt använder nu mappen {p}. Inga filer lämnar sin plats, och det går att ångra.
 t-63976daf = Allt använder nu mappen { $p }. Inga filer lämnar sin plats, och det går att ångra.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 och V2: variabel bitrate (V0 är bäst); standard { $q }
 # pt: Ver
 # tr: Visa
 t-e4bb0022 = Visa
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Förlustfri version av de falska FLAC-filerna ({a0})
-t-ae8bc49e = Förlustfri version av de falska FLAC-filerna ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · ombyggnad i Rust
@@ -10309,21 +10261,9 @@ t-0976818c = lyssnar profil rich presence
 # tr: scrobbling älskade profil konto
 t-04298155 = scrobbling älskade profil konto
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} kontrollerade · {a1} med problem (nedan)
-t-59918071 = { $a0 } kontrollerade · { $a1 } med problem (nedan)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} kontrollerade: alla verkligen förlustfria
-t-d25916e6 = { $a0 } kontrollerade: alla verkligen förlustfria
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} färg accent windows violett blå grön rosa
 t-5a8b8e48 = { $a0 } färg accent windows violett blå grön rosa
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} av {a1} · {a2} med problem
-t-53e01cae = { $a0 } av { $a1 } · { $a2 } med problem
 
 # pt: {a0} fontes
 # tr: {a0} typsnitt
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Det är instrumental
 # tr: Senaste: {quando} · {a0} · {a1} versioner, {a2} med data, {a3} låttexter · {a4} instrumentala OK
 t-95a6ee6c = Senaste: { $quando } · { $a0 } · { $a1 } versioner, { $a2 } med data, { $a3 } låttexter · { $a4 } instrumentala OK
 
-# pt: Arquivo danificado
-# tr: Skadad fil
-t-85dc69e2 = Skadad fil
-
 # pt: Arquivo íntegro
 # tr: Hel fil
 t-bb6ceb89 = Hel fil
 
+# pt: Buscar à mão
+# tr: Sök för hand
+t-22ac79f2 = Sök för hand
+
+# pt: Coleção conferida
+# tr: Samlingen granskad
+t-3e7eca8e = Samlingen granskad
+
+# pt: Com problema
+# tr: Med problem
+t-e5702288 = Med problem
+
+# pt: Conferir as novas sozinho
+# tr: Granska nya automatiskt
+t-671a5dc4 = Granska nya automatiskt
+
+# pt: Conferir se é sem perda de verdade
+# tr: Kontrollera att det verkligen är förlustfritt
+t-c06be522 = Kontrollera att det verkligen är förlustfritt
+
+# pt: Conferência parada
+# tr: Granskningen är pausad
+t-4491e829 = Granskningen är pausad
+
+# pt: Contando o que já foi conferido…
+# tr: Räknar det som redan granskats…
+t-0e32bd66 = Räknar det som redan granskats…
+
+# pt: Copiar a lista
+# tr: Kopiera listan
+t-1e0d9697 = Kopiera listan
+
 # pt: Desenhando o espectro…
 # tr: Ritar spektrumet…
 t-007123be = Ritar spektrumet…
+
+# pt: Desmarcar
+# tr: Avmarkera
+t-eb52cf3d = Avmarkera
+
+# pt: Desmarcar todos
+# tr: Avmarkera alla
+t-1a62c54c = Avmarkera alla
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Uppger {b} bitar men använder bara {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Välj mapp
 # tr: Formatet har redan förluster: att diskanten kapas är normalt.
 t-55d52d5a = Formatet har redan förluster: att diskanten kapas är normalt.
 
+# pt: Está bom, não avisar de novo
+# tr: Den är bra, varna inte igen
+t-029be921 = Den är bra, varna inte igen
+
+# pt: Estão bons, não avisar de novo
+# tr: De är bra, varna inte igen
+t-7dbab81c = De är bra, varna inte igen
+
 # pt: Integridade não conferida
 # tr: Integriteten inte kontrollerad
 t-5f1b4a07 = Integriteten inte kontrollerad
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Integriteten inte kontrollerad
 # tr: Läser hela filen…
 t-0c46b52d = Läser hela filen…
 
+# pt: Marcados como bons
+# tr: Markerade som bra
+t-4c54eb85 = Markerade som bra
+
+# pt: Marcar
+# tr: Markera
+t-047f1f6b = Markera
+
+# pt: Marcar todos
+# tr: Markera alla
+t-1e1c83ae = Markera alla
+
+# pt: Minha coleção
+# tr: Min samling
+t-782c3b22 = Min samling
+
+# pt: Nenhum FLAC falso
+# tr: Inga falska FLAC
+t-f091dd7b = Inga falska FLAC
+
 # pt: Nenhum arquivo com problema
 # tr: Inga filer med problem
 t-7351cea8 = Inga filer med problem
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Inga filer markerade som bra
+t-3e52157e = Inga filer markerade som bra
 
 # pt: Nenhum problema até agora
 # tr: Inga problem hittills
 t-eaf5ba1f = Inga problem hittills
 
+# pt: Nenhum suspeito
+# tr: Inga misstänkta
+t-c92f1b24 = Inga misstänkta
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Kunde inte rita spektrumet: {e}
 t-ce5ddd57 = Kunde inte rita spektrumet: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Allt som kommer in i samlingen från och med nu granskas när datorn är ledig
+t-81a9a8c6 = Allt som kommer in i samlingen från och med nu granskas när datorn är ledig
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Kollar spektrumet för varje FLAC-, WAV- eller AIFF-fil i samlingen efter konverterade MP3-filer. Du kan stoppa och fortsätta senare
+t-28d260ba = Kollar spektrumet för varje FLAC-, WAV- eller AIFF-fil i samlingen efter konverterade MP3-filer. Du kan stoppa och fortsätta senare
+
+# pt: Ouvir
+# tr: Lyssna
+t-f9a3a9e2 = Lyssna
+
+# pt: Pedido: ver na Esteira
+# tr: Begärt: visa i Pipeline
+t-4b321e1b = Begärt: visa i Pipeline
+
+# pt: Pedir versão melhor
+# tr: Begär bättre version
+t-380f4f0f = Begär bättre version
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Begär bättre versioner av falska FLAC ({n})
+t-f46c5502 = Begär bättre versioner av falska FLAC ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Begär bättre versioner av markerade ({n})
+t-d33590e2 = Begär bättre versioner av markerade ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Släpp låtar eller en mapp här
 t-c85ff353 = Släpp låtar eller en mapp här
 
+# pt: Suspeitos
+# tr: Misstänkta
+t-afbd8e1e = Misstänkta
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: En MP3 som gjorts om till FLAC tappar diskanten, och det syns i spektrumet som en rak kant högst upp. Granskaren ritar hela spåret och berättar vad den hittade.
 t-ba3947c0 = En MP3 som gjorts om till FLAC tappar diskanten, och det syns i spektrumet som en rak kant högst upp. Granskaren ritar hela spåret och berättar vad den hittade.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Se om en fil verkligen är förlustfri, från vilken mapp som helst. Inget ändras.
-t-f578d36a = Se om en fil verkligen är förlustfri, från vilken mapp som helst. Inget ändras.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Kolla om din musik verkligen är förlustfri. Granskningen ändrar inget.
+t-5670a20e = Kolla om din musik verkligen är förlustfri. Granskningen ändrar inget.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Visa spektrumet för de misstänkta
+t-3518257d = Visa spektrumet för de misstänkta
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Du sa att den är bra: varnar inte igen
+t-96d0b70d = Du sa att den är bra: varnar inte igen
+
+# pt: Voltar a avisar
+# tr: Varna igen
+t-d33d004a = Varna igen
+
+# pt: está bom para você
+# tr: bra för dig
+t-f6d50bd0 = bra för dig
+
+# pt: nenhum problema
+# tr: inga problem
+t-6b3116b2 = inga problem
+
+# pt: por conferir: {n}
+# tr: kvar att granska: {n}
+t-ebd5621e = kvar att granska: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} av {a1} granskade
+t-f214b747 = { $a0 } av { $a1 } granskade
 
 # pt: {a0} de {a1} conferidos
 # tr: {a0} av {a1} kontrollerade
 t-f205acbd = { $a0 } av { $a1 } kontrollerade
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · inga problem
-t-6d3b79b8 = { $a0 } · inga problem
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} med problem
-t-1f77eef2 = { $a0 } · { $a1 } med problem
 
 # pt: {n} com problema
 # tr: {n} med problem
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } resultat ignorerade
 # tr: {n} resultat kommer inte tillbaka
 t-65f35d7a = { $n } resultat kommer inte tillbaka
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} kontrollerade: alla verkligen förlustfria
+t-581998d4 = { $a0 } kontrollerade: alla verkligen förlustfria
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} kontrollerade: {a1} falska FLAC och {a2} misstänkta
+t-1caa78dd = { $a0 } kontrollerade: { $a1 } falska FLAC och { $a2 } misstänkta
+
 # pt: Nenhum arquivo de música aí
 # tr: Inga musikfiler där
 t-42cd2d0b = Inga musikfiler där
+
+# pt: Não avisa de novo: {a0}
+# tr: Varnar inte igen: {a0}
+t-063ded86 = Varnar inte igen: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Det finns ingen förlustfri musik i samlingen att kontrollera
+t-fd5ae2ef = Det finns ingen förlustfri musik i samlingen att kontrollera
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Tog de första {a0} filerna: det är gränsen per gång

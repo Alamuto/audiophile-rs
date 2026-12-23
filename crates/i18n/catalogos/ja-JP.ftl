@@ -1976,10 +1976,6 @@ t-ab5d87da = いいね
 # tr: 破棄
 t-98568a5a = 破棄
 
-# pt: Desmarcar todos
-# tr: すべて解除
-t-1a62c54c = すべて解除
-
 # pt: Desmarcar {x}
 # tr: {x}を解除
 t-b4d3d0bb = { $x }を解除
@@ -2095,10 +2091,6 @@ t-318a6590 = クリーンアップオン: PCでは「すべて」経由で入り
 # pt: Marcados ({n})
 # tr: チェック済み ({n})
 t-847b7e88 = チェック済み ({ $n })
-
-# pt: Marcar todos
-# tr: すべてチェック
-t-1e1c83ae = すべてチェック
 
 # pt: Marcar {x}
 # tr: {x}をチェック
@@ -3215,6 +3207,14 @@ t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
 t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
+
+# pt: O arquivo não está mais lá
+# tr: ファイルはもうありません
+t-ef66dbf0 = ファイルはもうありません
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: 新しい曲の中の偽 FLAC: {n}
+t-cf52302b = 新しい曲の中の偽 FLAC: { $n }
 
 # pt: Verificador
 # tr: チェッカー
@@ -5320,13 +5320,9 @@ t-aec9aa37 = パイプラインはオフです
 # tr: パイプラインが応答しません。もう一度お試しください
 t-a057f85d = パイプラインが応答しません。もう一度お試しください
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} 件を確認: すべて本物のロスレス
-t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} 件を確認: 偽 FLAC {a1} 件、疑わしいもの {a2} 件
-t-1caa78dd = { $a0 } 件を確認: 偽 FLAC { $a1 } 件、疑わしいもの { $a2 } 件
+# pt: Arquivo danificado
+# tr: 壊れたファイル
+t-85dc69e2 = 壊れたファイル
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: すでにパイプラインに依頼済み: パイプライン画面で確認
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = すでにパイプラインに依頼済み: パイプライン画�
 # tr: リストをコピーしました: {a0}
 t-fa9d666e = リストをコピーしました: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: コレクションに確認できるロスレス音源がありません
-t-fd5ae2ef = コレクションに確認できるロスレス音源がありません
-
-# pt: O Soulseek não está conectado
-# tr: Soulseekに接続されていません
-t-b5f3f334 = Soulseekに接続されていません
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: ダウンロードプラグインがオンになっておらず、Soulseek に接続されていません
+t-f560d72f = ダウンロードプラグインがオンになっておらず、Soulseek に接続されていません
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: {a0} の本物のロスレス版を検索中: 古いものは新しいものが届いて検証を通ってから移されます(パイプライン画面で確認)
 t-213d6c56 = { $a0 } の本物のロスレス版を検索中: 古いものは新しいものが届いて検証を通ってから移されます(パイプライン画面で確認)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: {a0} のロスレス版を探しています。新しいものはコレクションに入り、お使いのファイルはそのままです
+t-81add93e = { $a0 } のロスレス版を探しています。新しいものはコレクションに入り、お使いのファイルはそのままです
 
 # pt: arquivo
 # tr: ファイル
@@ -5359,10 +5355,6 @@ t-61f3db8d = ファイル
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: 選べるようにSoulseekの検索を開きます
 t-038cef45 = { $falta }: 選べるようにSoulseekの検索を開きます
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
-t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
 # pt: : 1 filtro, exato
 # tr: ：フィルター 1 個（正確）
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = プロファイルを実行するためのaudiophile.exeがアプ�
 # tr: 設定を保存できませんでした: {e}
 t-c467f777 = 設定を保存できませんでした: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseekに接続されていません
+t-b5f3f334 = Soulseekに接続されていません
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: プロファイル「{nome}」を実行できませんでした: {e}
 t-0212dc0f = プロファイル「{ $nome }」を実行できませんでした: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = すべて
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: ウィッシュリストに追加します。パイプラインが時々再試行します
 t-f6679fc1 = ウィッシュリストに追加します。パイプラインが時々再試行します
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
+t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 検索がぐるぐる回ったまま、何も見つかりませんでした
@@ -8685,10 +8685,6 @@ t-fd28706a = 3時間
 # tr: 6時間
 t-b07506d9 = 6時間
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: パイプラインは本当のロスレス版を探します (プラグインと Soulseek)。届いて検証に合格したら差し替え、古いファイルは _substituidos に移動します
-t-d3fb6316 = パイプラインは本当のロスレス版を探します (プラグインと Soulseek)。届いて検証に合格したら差し替え、古いファイルは _substituidos に移動します
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: この日時点のライブラリ · {mb} MB
 t-04530aa2 = この日時点のライブラリ · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Windowsへのサインイン時に最小化して開きます
 # pt: Abrir a pasta de temas
 # tr: テーマフォルダーを開く
 t-c2eef1d4 = テーマフォルダーを開く
+
+# pt: Abrir o Verificador
+# tr: チェッカーを開く
+t-36d79b60 = チェッカーを開く
 
 # pt: Abrir o guia
 # tr: ガイドを開く
@@ -8937,10 +8937,6 @@ t-4039cd54 = 検索、ダウンロード、確認、整理、変換を自動で�
 # tr: インターネットで歌詞を検索
 t-0a3fc820 = インターネットで歌詞を検索
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Soulseek で検索して手動で選ぶ
-t-264e017e = Soulseek で検索して手動で選ぶ
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
 t-afe49416 = 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
@@ -9025,17 +9021,9 @@ t-91cc4877 = スマホとの接続
 # tr: 確認
 t-ec4c4717 = 確認
 
-# pt: Conferir de novo
-# tr: もう一度確認
-t-973a5412 = もう一度確認
-
 # pt: Conferir integridade
 # tr: 整合性を確認
 t-65f747df = 整合性を確認
-
-# pt: Conferir se é sem perda de verdade
-# tr: 本物のロスレスか確認
-t-c06be522 = 本物のロスレスか確認
 
 # pt: Contas
 # tr: アカウント
@@ -9056,10 +9044,6 @@ t-51a065fd = アプリをプログラムフォルダーにコピーし、スタ�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: プロファイルをコピーして旧アプリを読み取り中
 t-78dd6ce3 = プロファイルをコピーして旧アプリを読み取り中
-
-# pt: Copiar a lista
-# tr: リストをコピー
-t-1e0d9697 = リストをコピー
 
 # pt: Cor da capa
 # tr: ジャケットの色
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = アルバムを表示
 # tr: お気に入りを表示
 t-8723fa51 = お気に入りを表示
 
-# pt: Mostrar todos ({a0})
-# tr: すべて表示 ({a0})
-t-4c8ffd50 = すべて表示 ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophileを開き直すと反映されます
 t-e2d72128 = Audiophileを開き直すと反映されます
@@ -9661,10 +9641,6 @@ t-50ecc3cd = 開いている各プレイリストの上部のモザイク
 # tr: コンピューター名
 t-ae30b322 = コンピューター名
 
-# pt: O que fazer com eles
-# tr: これらをどうするか
-t-2d5a2469 = これらをどうするか
-
 # pt: O que forma um álbum
 # tr: アルバムの判定基準
 t-8642aa40 = アルバムの判定基準
@@ -9700,10 +9676,6 @@ t-0525edd6 = Audiophile のアイコンには再生中の曲のカバーが表�
 # pt: Olha o espectro atrás de corte de MP3
 # tr: MP3のカットオフをスペクトルで確認します
 t-317dbf72 = MP3のカットオフをスペクトルで確認します
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: コレクション内のすべての FLAC（と WAV、AIFF…）のスペクトルを調べ、変換された MP3 を探します。時間がかかることがあります。何も変更しません
-t-0286347f = コレクション内のすべての FLAC（と WAV、AIFF…）のスペクトルを調べ、変換された MP3 を探します。時間がかかることがあります。何も変更しません
 
 # pt: Onda na linha do tempo
 # tr: タイムラインに波形を表示
@@ -9816,14 +9788,6 @@ t-329aed8b = 「すべて」でも、スマホには決して送らないフォ�
 # pt: Pastas que não vão
 # tr: 送らないフォルダー
 t-722401e2 = 送らないフォルダー
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: パイプラインに依頼済み: パイプライン画面で確認
-t-fe67f70d = パイプラインに依頼済み: パイプライン画面で確認
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: パイプラインに本物のロスレス版を依頼
-t-6d332ca9 = パイプラインに本物のロスレス版を依頼
 
 # pt: Pequenas
 # tr: 小
@@ -10069,10 +10033,6 @@ t-881ba71a = 歌詞のサイズ
 # tr: 文字サイズ
 t-54d49e38 = 文字サイズ
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: 疑わしいものも (合計 {a0})
-t-27ad5b9f = 疑わしいものも (合計 { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: メディアキー、音量パネル、ロック画面
 t-43f992eb = メディアキー、音量パネル、ロック画面
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = ここでの変更はすぐに反映され、保存されます。
 # tr: Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 {a0}%
 t-0319af46 = Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: すべてパイプラインに依頼済み: パイプライン画面で確認
-t-b7efc892 = すべてパイプラインに依頼済み: パイプライン画面で確認
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: すべてが {p} フォルダを使うようになります。ファイルは場所を動かず、元に戻すこともできます。
 t-63976daf = すべてが { $p } フォルダを使うようになります。ファイルは場所を動かず、元に戻すこともできます。
@@ -10176,10 +10132,6 @@ t-593040fc = V0 と V2: 可変ビットレート（V0 が最良）; 標準 { $q 
 # pt: Ver
 # tr: 表示
 t-e4bb0022 = 表示
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: 偽 FLAC のロスレス版 ({a0})
-t-ae8bc49e = 偽 FLAC のロスレス版 ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: バージョン {a0} · Rustによる再構築
@@ -10309,21 +10261,9 @@ t-0976818c = 聴取中 プロファイル リッチプレゼンス
 # tr: スクロブル お気に入り プロファイル アカウント
 t-04298155 = スクロブル お気に入り プロファイル アカウント
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} 件確認 · 問題あり {a1} 件（下記）
-t-59918071 = { $a0 } 件確認 · 問題あり { $a1 } 件（下記）
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} 件確認: すべて本物のロスレス
-t-d25916e6 = { $a0 } 件確認: すべて本物のロスレス
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 色 アクセント windows バイオレット ブルー グリーン ピンク
 t-5a8b8e48 = { $a0 } 色 アクセント windows バイオレット ブルー グリーン ピンク
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a1} 件中 {a0} 件 · 問題あり {a2} 件
-t-53e01cae = { $a1 } 件中 { $a0 } 件 · 問題あり { $a2 } 件
 
 # pt: {a0} fontes
 # tr: フォント{a0}件
@@ -15645,17 +15585,53 @@ t-652bb0e3 = インストゥルメンタルです
 # tr: 最終: {quando} · {a0} · バージョン {a1} 件、データあり {a2} 件、歌詞 {a3} 件 · インストゥルメンタル OK {a4} 件
 t-95a6ee6c = 最終: { $quando } · { $a0 } · バージョン { $a1 } 件、データあり { $a2 } 件、歌詞 { $a3 } 件 · インストゥルメンタル OK { $a4 } 件
 
-# pt: Arquivo danificado
-# tr: 壊れたファイル
-t-85dc69e2 = 壊れたファイル
-
 # pt: Arquivo íntegro
 # tr: 正常なファイル
 t-bb6ceb89 = 正常なファイル
 
+# pt: Buscar à mão
+# tr: 手動で検索
+t-22ac79f2 = 手動で検索
+
+# pt: Coleção conferida
+# tr: コレクションのチェック完了
+t-3e7eca8e = コレクションのチェック完了
+
+# pt: Com problema
+# tr: 問題あり
+t-e5702288 = 問題あり
+
+# pt: Conferir as novas sozinho
+# tr: 新しい曲を自動でチェック
+t-671a5dc4 = 新しい曲を自動でチェック
+
+# pt: Conferir se é sem perda de verdade
+# tr: 本物のロスレスか確認
+t-c06be522 = 本物のロスレスか確認
+
+# pt: Conferência parada
+# tr: チェック一時停止中
+t-4491e829 = チェック一時停止中
+
+# pt: Contando o que já foi conferido…
+# tr: チェック済みの数を数えています…
+t-0e32bd66 = チェック済みの数を数えています…
+
+# pt: Copiar a lista
+# tr: リストをコピー
+t-1e0d9697 = リストをコピー
+
 # pt: Desenhando o espectro…
 # tr: スペクトルを描画中…
 t-007123be = スペクトルを描画中…
+
+# pt: Desmarcar
+# tr: 選択解除
+t-eb52cf3d = 選択解除
+
+# pt: Desmarcar todos
+# tr: すべて解除
+t-1a62c54c = すべて解除
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: {b}ビットとされていますが、実際は{u}ビットだけです
@@ -15673,6 +15649,14 @@ t-fc6f2773 = フォルダーを選ぶ
 # tr: この形式はもともと非可逆です。高音の欠けは正常です。
 t-55d52d5a = この形式はもともと非可逆です。高音の欠けは正常です。
 
+# pt: Está bom, não avisar de novo
+# tr: 問題なし、今後は通知しない
+t-029be921 = 問題なし、今後は通知しない
+
+# pt: Estão bons, não avisar de novo
+# tr: 問題なし、今後は通知しない
+t-7dbab81c = 問題なし、今後は通知しない
+
 # pt: Integridade não conferida
 # tr: 整合性は未確認
 t-5f1b4a07 = 整合性は未確認
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = 整合性は未確認
 # tr: ファイル全体を読み込み中…
 t-0c46b52d = ファイル全体を読み込み中…
 
+# pt: Marcados como bons
+# tr: 良いとマーク済み
+t-4c54eb85 = 良いとマーク済み
+
+# pt: Marcar
+# tr: マーク
+t-047f1f6b = マーク
+
+# pt: Marcar todos
+# tr: すべてチェック
+t-1e1c83ae = すべてチェック
+
+# pt: Minha coleção
+# tr: マイコレクション
+t-782c3b22 = マイコレクション
+
+# pt: Nenhum FLAC falso
+# tr: 偽 FLAC なし
+t-f091dd7b = 偽 FLAC なし
+
 # pt: Nenhum arquivo com problema
 # tr: 問題のあるファイルはありません
 t-7351cea8 = 問題のあるファイルはありません
+
+# pt: Nenhum arquivo marcado como bom
+# tr: 良いとマークされたファイルなし
+t-3e52157e = 良いとマークされたファイルなし
 
 # pt: Nenhum problema até agora
 # tr: 今のところ問題はありません
 t-eaf5ba1f = 今のところ問題はありません
 
+# pt: Nenhum suspeito
+# tr: 疑わしいものなし
+t-c92f1b24 = 疑わしいものなし
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: スペクトルを描画できませんでした: {e}
 t-ce5ddd57 = スペクトルを描画できませんでした: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: 今後コレクションに入るものは、PC が空いているときにチェックされます
+t-81a9a8c6 = 今後コレクションに入るものは、PC が空いているときにチェックされます
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: コレクション内のすべての FLAC、WAV、AIFF のスペクトルを調べ、MP3 からの変換がないか確認します。途中で止めて後から再開できます
+t-28d260ba = コレクション内のすべての FLAC、WAV、AIFF のスペクトルを調べ、MP3 からの変換がないか確認します。途中で止めて後から再開できます
+
+# pt: Ouvir
+# tr: 再生
+t-f9a3a9e2 = 再生
+
+# pt: Pedido: ver na Esteira
+# tr: リクエスト済み：パイプラインで見る
+t-4b321e1b = リクエスト済み：パイプラインで見る
+
+# pt: Pedir versão melhor
+# tr: より良いバージョンをリクエスト
+t-380f4f0f = より良いバージョンをリクエスト
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: 偽 FLAC のより良いバージョンをリクエスト（{n}）
+t-f46c5502 = 偽 FLAC のより良いバージョンをリクエスト（{ $n }）
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: マーク済みのより良いバージョンをリクエスト（{n}）
+t-d33590e2 = マーク済みのより良いバージョンをリクエスト（{ $n }）
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: 曲またはフォルダーをここにドロップ
 t-c85ff353 = 曲またはフォルダーをここにドロップ
 
+# pt: Suspeitos
+# tr: 疑わしいもの
+t-afbd8e1e = 疑わしいもの
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3をFLACに変換すると高音が失われ、スペクトルの上部がまっすぐ切れて見えます。チェッカーは曲全体を描画し、見つけたことを知らせます。
 t-ba3947c0 = MP3をFLACに変換すると高音が失われ、スペクトルの上部がまっすぐ切れて見えます。チェッカーは曲全体を描画し、見つけたことを知らせます。
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: どのフォルダーのファイルでも、本当に可逆かどうかを確認できます。何も変更しません。
-t-f578d36a = どのフォルダーのファイルでも、本当に可逆かどうかを確認できます。何も変更しません。
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: 音楽が本当にロスレスか確認します。チェックで何かが変わることはありません。
+t-5670a20e = 音楽が本当にロスレスか確認します。チェックで何かが変わることはありません。
+
+# pt: Ver o espectro dos suspeitos
+# tr: 疑わしいもののスペクトルを見る
+t-3518257d = 疑わしいもののスペクトルを見る
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: 問題なしと設定済み：今後は通知しません
+t-96d0b70d = 問題なしと設定済み：今後は通知しません
+
+# pt: Voltar a avisar
+# tr: 再度通知する
+t-d33d004a = 再度通知する
+
+# pt: está bom para você
+# tr: あなたにとって問題なし
+t-f6d50bd0 = あなたにとって問題なし
+
+# pt: nenhum problema
+# tr: 問題なし
+t-6b3116b2 = 問題なし
+
+# pt: por conferir: {n}
+# tr: 未チェック：{n}
+t-ebd5621e = 未チェック：{ $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} / {a1} チェック済み
+t-f214b747 = { $a0 } / { $a1 } チェック済み
 
 # pt: {a0} de {a1} conferidos
 # tr: {a1}件中{a0}件を確認
 t-f205acbd = { $a1 }件中{ $a0 }件を確認
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · 問題なし
-t-6d3b79b8 = { $a0 } · 問題なし
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · 問題あり{a1}
-t-1f77eef2 = { $a0 } · 問題あり{ $a1 }
 
 # pt: {n} com problema
 # tr: 問題あり {n} 件
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } 件の結果を無視しました
 # tr: {n} 件の結果は今後表示されません
 t-65f35d7a = { $n } 件の結果は今後表示されません
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} 件を確認: すべて本物のロスレス
+t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} 件を確認: 偽 FLAC {a1} 件、疑わしいもの {a2} 件
+t-1caa78dd = { $a0 } 件を確認: 偽 FLAC { $a1 } 件、疑わしいもの { $a2 } 件
+
 # pt: Nenhum arquivo de música aí
 # tr: 音楽ファイルがありません
 t-42cd2d0b = 音楽ファイルがありません
+
+# pt: Não avisa de novo: {a0}
+# tr: 今後通知しない：{a0}
+t-063ded86 = 今後通知しない：{ $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: コレクションに確認できるロスレス音源がありません
+t-fd5ae2ef = コレクションに確認できるロスレス音源がありません
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 最初の{a0}個を読み込みました。一度に扱える上限です

@@ -1976,10 +1976,6 @@ t-ab5d87da = Likes
 # tr: Weggooien
 t-98568a5a = Weggooien
 
-# pt: Desmarcar todos
-# tr: Alles uitvinken
-t-1a62c54c = Alles uitvinken
-
 # pt: Desmarcar {x}
 # tr: {x} uitvinken
 t-b4d3d0bb = { $x } uitvinken
@@ -2095,10 +2091,6 @@ t-318a6590 = Opruimen aan: op de pc gaat alles dat via Alles kwam en al { $n } m
 # pt: Marcados ({n})
 # tr: Aangevinkt ({n})
 t-847b7e88 = Aangevinkt ({ $n })
-
-# pt: Marcar todos
-# tr: Alles aanvinken
-t-1e1c83ae = Alles aanvinken
 
 # pt: Marcar {x}
 # tr: {x} aanvinken
@@ -3215,6 +3207,14 @@ t-daf1ff5f = het pakket bevat audiophile-desktop.exe niet
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 t-0ed47a2c = het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
+
+# pt: O arquivo não está mais lá
+# tr: Het bestand is er niet meer
+t-ef66dbf0 = Het bestand is er niet meer
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Nep-FLAC's tussen de nieuwe nummers: {n}
+t-cf52302b = Nep-FLAC's tussen de nieuwe nummers: { $n }
 
 # pt: Verificador
 # tr: Controle
@@ -5320,13 +5320,9 @@ t-aec9aa37 = De pipeline staat uit
 # tr: De pipeline reageerde niet; probeer opnieuw
 t-a057f85d = De pipeline reageerde niet; probeer opnieuw
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} gecontroleerd: allemaal echt lossless
-t-581998d4 = { $a0 } gecontroleerd: allemaal echt lossless
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} gecontroleerd: {a1} nep-FLACs en {a2} verdacht
-t-1caa78dd = { $a0 } gecontroleerd: { $a1 } nep-FLACs en { $a2 } verdacht
+# pt: Arquivo danificado
+# tr: Beschadigd bestand
+t-85dc69e2 = Beschadigd bestand
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
 # tr: Lijst gekopieerd: {a0}
 t-fa9d666e = Lijst gekopieerd: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Er is geen lossless muziek in de collectie om te controleren
-t-fd5ae2ef = Er is geen lossless muziek in de collectie om te controleren
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek is niet verbonden
-t-b5f3f334 = Soulseek is niet verbonden
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Er staat geen downloadplugin aan en Soulseek is niet verbonden
+t-f560d72f = Er staat geen downloadplugin aan en Soulseek is niet verbonden
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Zoeken naar een echt verliesvrije versie van {a0}: de oude gaat pas weg als de nieuwe binnen is en de controle doorstaat (volg het in het Pipeline-scherm)
 t-213d6c56 = Zoeken naar een echt verliesvrije versie van { $a0 }: de oude gaat pas weg als de nieuwe binnen is en de controle doorstaat (volg het in het Pipeline-scherm)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: We zoeken een lossless versie van {a0}: de nieuwe komt in de collectie en je bestand blijft waar het is
+t-81add93e = We zoeken een lossless versie van { $a0 }: de nieuwe komt in de collectie en je bestand blijft waar het is
 
 # pt: arquivo
 # tr: bestand
@@ -5359,10 +5355,6 @@ t-61f3db8d = bestanden
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: de zoekopdracht van Soulseek wordt geopend zodat je kunt kiezen
 t-038cef45 = { $falta }: de zoekopdracht van Soulseek wordt geopend zodat je kunt kiezen
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: zet de pipeline aan en verbind met Soulseek
-t-10adb368 = { $falta }: zet de pipeline aan en verbind met Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 filter, exact
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = audiophile.exe naast de app niet gevonden om het profiel uit te voe
 # tr: De instellingen zijn niet opgeslagen: {e}
 t-c467f777 = De instellingen zijn niet opgeslagen: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek is niet verbonden
+t-b5f3f334 = Soulseek is niet verbonden
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Het profiel “{nome}” is niet uitgevoerd: {e}
 t-0212dc0f = Het profiel “{ $nome }” is niet uitgevoerd: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Alle
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Gaat naar de verlanglijst: de pipeline probeert het af en toe opnieuw
 t-f6679fc1 = Gaat naar de verlanglijst: de pipeline probeert het af en toe opnieuw
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: zet de pipeline aan en verbind met Soulseek
+t-10adb368 = { $falta }: zet de pipeline aan en verbind met Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Het zoeken bleef draaien en vond niets
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 u
 # tr: 6 u
 t-b07506d9 = 6 u
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: De pipeline zoekt een echt verliesvrije versie (in je plugins en op Soulseek), wisselt die in zodra ze binnen is en de controle haalt; de oude gaat naar _substituidos
-t-d3fb6316 = De pipeline zoekt een echt verliesvrije versie (in je plugins en op Soulseek), wisselt die in zodra ze binnen is en de controle haalt; de oude gaat naar _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: De bibliotheek zoals die op deze dag was · {mb} MB
 t-04530aa2 = De bibliotheek zoals die op deze dag was · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Opent geminimaliseerd bij het aanmelden in Windows
 # pt: Abrir a pasta de temas
 # tr: De themamap openen
 t-c2eef1d4 = De themamap openen
+
+# pt: Abrir o Verificador
+# tr: Controle openen
+t-36d79b60 = Controle openen
 
 # pt: Abrir o guia
 # tr: De gids openen
@@ -8937,10 +8937,6 @@ t-4039cd54 = Zoekt, downloadt, controleert, ordent en converteert zelf
 # tr: Songteksten op internet zoeken
 t-0a3fc820 = Songteksten op internet zoeken
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Zoeken op Soulseek en zelf kiezen
-t-264e017e = Zoeken op Soulseek en zelf kiezen
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Elke map is een album: goed voor collecties met rommelige tags
 t-afe49416 = Elke map is een album: goed voor collecties met rommelige tags
@@ -9025,17 +9021,9 @@ t-91cc4877 = Telefoonverbinding
 # tr: Controleren
 t-ec4c4717 = Controleren
 
-# pt: Conferir de novo
-# tr: Opnieuw controleren
-t-973a5412 = Opnieuw controleren
-
 # pt: Conferir integridade
 # tr: Integriteit controleren
 t-65f747df = Integriteit controleren
-
-# pt: Conferir se é sem perda de verdade
-# tr: Controleren of het echt lossless is
-t-c06be522 = Controleren of het echt lossless is
 
 # pt: Contas
 # tr: Accounts
@@ -9056,10 +9044,6 @@ t-51a065fd = Kopieert de app naar je programmamap, voegt hem toe aan het Startme
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Het profiel kopiëren en de oude apps lezen
 t-78dd6ce3 = Het profiel kopiëren en de oude apps lezen
-
-# pt: Copiar a lista
-# tr: Lijst kopiëren
-t-1e0d9697 = Lijst kopiëren
 
 # pt: Cor da capa
 # tr: Kleur van de cover
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Het album tonen
 # tr: Favorieten tonen
 t-8723fa51 = Favorieten tonen
 
-# pt: Mostrar todos ({a0})
-# tr: Alles tonen ({a0})
-t-4c8ffd50 = Alles tonen ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Verandert als Audiophile opnieuw wordt geopend
 t-e2d72128 = Verandert als Audiophile opnieuw wordt geopend
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Het mozaïek bovenaan elke geopende afspeellijst
 # tr: De naam van de computer
 t-ae30b322 = De naam van de computer
 
-# pt: O que fazer com eles
-# tr: Wat ermee te doen
-t-2d5a2469 = Wat ermee te doen
-
 # pt: O que forma um álbum
 # tr: Wat een album vormt
 t-8642aa40 = Wat een album vormt
@@ -9700,10 +9676,6 @@ t-0525edd6 = Het Audiophile-pictogram toont de hoes van wat speelt; bij een afsp
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Kijkt in het spectrum naar MP3-afkappingen
 t-317dbf72 = Kijkt in het spectrum naar MP3-afkappingen
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Bekijkt het spectrum van elke FLAC (en WAV, AIFF…) in de collectie op omgezette MP3's. Kan even duren; er wordt niets gewijzigd
-t-0286347f = Bekijkt het spectrum van elke FLAC (en WAV, AIFF…) in de collectie op omgezette MP3's. Kan even duren; er wordt niets gewijzigd
 
 # pt: Onda na linha do tempo
 # tr: Golf op de tijdlijn
@@ -9816,14 +9788,6 @@ t-329aed8b = Mappen die nooit naar de telefoon gaan, ook niet bij "alles"
 # pt: Pastas que não vão
 # tr: Mappen die niet meegaan
 t-722401e2 = Mappen die niet meegaan
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Aangevraagd bij de pipeline: zie het Pipeline-scherm
-t-fe67f70d = Aangevraagd bij de pipeline: zie het Pipeline-scherm
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Vraag de pipeline om een echt verliesvrije versie
-t-6d332ca9 = Vraag de pipeline om een echt verliesvrije versie
 
 # pt: Pequenas
 # tr: Klein
@@ -10069,10 +10033,6 @@ t-881ba71a = Grootte van de songtekst
 # tr: Tekstgrootte
 t-54d49e38 = Tekstgrootte
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Ook de verdachte ({a0} in totaal)
-t-27ad5b9f = Ook de verdachte ({ $a0 } in totaal)
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Mediatoetsen, volumepaneel en vergrendelscherm
 t-43f992eb = Mediatoetsen, volumepaneel en vergrendelscherm
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Alles hier geldt meteen en wordt opgeslagen.
 # tr: Alles groeit mee, bovenop de schaal van Windows · nu {a0}%
 t-0319af46 = Alles groeit mee, bovenop de schaal van Windows · nu { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Alles is al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
-t-b7efc892 = Alles is al aangevraagd bij de pipeline: volg het in het Pipeline-scherm
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Alles gebruikt nu de map {p}. Geen enkel bestand verlaat zijn plek, en je kunt het ongedaan maken.
 t-63976daf = Alles gebruikt nu de map { $p }. Geen enkel bestand verlaat zijn plek, en je kunt het ongedaan maken.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 en V2: variabele bitrate (V0 is het beste); standaard { $q }
 # pt: Ver
 # tr: Bekijken
 t-e4bb0022 = Bekijken
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Verliesvrije versie van de nep-FLACs ({a0})
-t-ae8bc49e = Verliesvrije versie van de nep-FLACs ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Versie {a0} · herbouw in Rust
@@ -10309,21 +10261,9 @@ t-0976818c = luisteren profiel rich presence
 # tr: scrobbling favoriet profiel account
 t-04298155 = scrobbling favoriet profiel account
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} gecontroleerd · {a1} met een probleem (hieronder)
-t-59918071 = { $a0 } gecontroleerd · { $a1 } met een probleem (hieronder)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} gecontroleerd: allemaal echt lossless
-t-d25916e6 = { $a0 } gecontroleerd: allemaal echt lossless
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} kleur accent windows violet blauw groen roze
 t-5a8b8e48 = { $a0 } kleur accent windows violet blauw groen roze
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} van {a1} · {a2} met een probleem
-t-53e01cae = { $a0 } van { $a1 } · { $a2 } met een probleem
 
 # pt: {a0} fontes
 # tr: {a0} lettertypen
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Het is instrumentaal
 # tr: Laatste: {quando} · {a0} · {a1} versies, {a2} met gegevens, {a3} songteksten · {a4} instrumentalen ok
 t-95a6ee6c = Laatste: { $quando } · { $a0 } · { $a1 } versies, { $a2 } met gegevens, { $a3 } songteksten · { $a4 } instrumentalen ok
 
-# pt: Arquivo danificado
-# tr: Beschadigd bestand
-t-85dc69e2 = Beschadigd bestand
-
 # pt: Arquivo íntegro
 # tr: Bestand in orde
 t-bb6ceb89 = Bestand in orde
 
+# pt: Buscar à mão
+# tr: Handmatig zoeken
+t-22ac79f2 = Handmatig zoeken
+
+# pt: Coleção conferida
+# tr: Collectie gecontroleerd
+t-3e7eca8e = Collectie gecontroleerd
+
+# pt: Com problema
+# tr: Met probleem
+t-e5702288 = Met probleem
+
+# pt: Conferir as novas sozinho
+# tr: Nieuwe automatisch controleren
+t-671a5dc4 = Nieuwe automatisch controleren
+
+# pt: Conferir se é sem perda de verdade
+# tr: Controleren of het echt lossless is
+t-c06be522 = Controleren of het echt lossless is
+
+# pt: Conferência parada
+# tr: Controle gepauzeerd
+t-4491e829 = Controle gepauzeerd
+
+# pt: Contando o que já foi conferido…
+# tr: We tellen wat al gecontroleerd is…
+t-0e32bd66 = We tellen wat al gecontroleerd is…
+
+# pt: Copiar a lista
+# tr: Lijst kopiëren
+t-1e0d9697 = Lijst kopiëren
+
 # pt: Desenhando o espectro…
 # tr: Spectrum tekenen…
 t-007123be = Spectrum tekenen…
+
+# pt: Desmarcar
+# tr: Deselecteren
+t-eb52cf3d = Deselecteren
+
+# pt: Desmarcar todos
+# tr: Alles uitvinken
+t-1a62c54c = Alles uitvinken
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Geeft {b} bits op, maar gebruikt er maar {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Map kiezen
 # tr: Dit formaat heeft al verlies: de afkap in de hoge tonen is daarbij normaal.
 t-55d52d5a = Dit formaat heeft al verlies: de afkap in de hoge tonen is daarbij normaal.
 
+# pt: Está bom, não avisar de novo
+# tr: Het is goed, niet meer waarschuwen
+t-029be921 = Het is goed, niet meer waarschuwen
+
+# pt: Estão bons, não avisar de novo
+# tr: Ze zijn goed, niet meer waarschuwen
+t-7dbab81c = Ze zijn goed, niet meer waarschuwen
+
 # pt: Integridade não conferida
 # tr: Integriteit niet gecontroleerd
 t-5f1b4a07 = Integriteit niet gecontroleerd
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Integriteit niet gecontroleerd
 # tr: Hele bestand lezen…
 t-0c46b52d = Hele bestand lezen…
 
+# pt: Marcados como bons
+# tr: Als goed gemarkeerd
+t-4c54eb85 = Als goed gemarkeerd
+
+# pt: Marcar
+# tr: Markeren
+t-047f1f6b = Markeren
+
+# pt: Marcar todos
+# tr: Alles aanvinken
+t-1e1c83ae = Alles aanvinken
+
+# pt: Minha coleção
+# tr: Mijn collectie
+t-782c3b22 = Mijn collectie
+
+# pt: Nenhum FLAC falso
+# tr: Geen nep-FLAC's
+t-f091dd7b = Geen nep-FLAC's
+
 # pt: Nenhum arquivo com problema
 # tr: Geen bestanden met problemen
 t-7351cea8 = Geen bestanden met problemen
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Geen bestand als goed gemarkeerd
+t-3e52157e = Geen bestand als goed gemarkeerd
 
 # pt: Nenhum problema até agora
 # tr: Tot nu toe geen problemen
 t-eaf5ba1f = Tot nu toe geen problemen
 
+# pt: Nenhum suspeito
+# tr: Geen verdachten
+t-c92f1b24 = Geen verdachten
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Kon het spectrum niet tekenen: {e}
 t-ce5ddd57 = Kon het spectrum niet tekenen: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Wat vanaf nu aan de collectie wordt toegevoegd, wordt gecontroleerd als de pc rustig is
+t-81a9a8c6 = Wat vanaf nu aan de collectie wordt toegevoegd, wordt gecontroleerd als de pc rustig is
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Bekijkt het spectrum van elk FLAC-, WAV- of AIFF-bestand in de collectie op omgezette MP3's. Je kunt stoppen en later verdergaan
+t-28d260ba = Bekijkt het spectrum van elk FLAC-, WAV- of AIFF-bestand in de collectie op omgezette MP3's. Je kunt stoppen en later verdergaan
+
+# pt: Ouvir
+# tr: Beluisteren
+t-f9a3a9e2 = Beluisteren
+
+# pt: Pedido: ver na Esteira
+# tr: Aangevraagd: bekijken in de Pipeline
+t-4b321e1b = Aangevraagd: bekijken in de Pipeline
+
+# pt: Pedir versão melhor
+# tr: Vraag om een betere versie
+t-380f4f0f = Vraag om een betere versie
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Vraag om betere versies van de nep-FLAC's ({n})
+t-f46c5502 = Vraag om betere versies van de nep-FLAC's ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Vraag om betere versies van de gemarkeerde ({n})
+t-d33590e2 = Vraag om betere versies van de gemarkeerde ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Sleep nummers of een map hierheen
 t-c85ff353 = Sleep nummers of een map hierheen
 
+# pt: Suspeitos
+# tr: Verdachten
+t-afbd8e1e = Verdachten
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: Een MP3 die naar FLAC is omgezet, verliest de hoge tonen; in het spectrum zie je dat als een rechte rand bovenin. Controle tekent het hele nummer en zegt wat het vond.
 t-ba3947c0 = Een MP3 die naar FLAC is omgezet, verliest de hoge tonen; in het spectrum zie je dat als een rechte rand bovenin. Controle tekent het hele nummer en zegt wat het vond.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Kijk of een bestand echt zonder verlies is, uit elke map. Er wordt niets gewijzigd.
-t-f578d36a = Kijk of een bestand echt zonder verlies is, uit elke map. Er wordt niets gewijzigd.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Kijk of je muziek echt lossless is. Controleren verandert niets.
+t-5670a20e = Kijk of je muziek echt lossless is. Controleren verandert niets.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Bekijk het spectrum van de verdachten
+t-3518257d = Bekijk het spectrum van de verdachten
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Je zei dat het goed is: niet meer waarschuwen
+t-96d0b70d = Je zei dat het goed is: niet meer waarschuwen
+
+# pt: Voltar a avisar
+# tr: Opnieuw waarschuwen
+t-d33d004a = Opnieuw waarschuwen
+
+# pt: está bom para você
+# tr: goed voor jou
+t-f6d50bd0 = goed voor jou
+
+# pt: nenhum problema
+# tr: geen probleem
+t-6b3116b2 = geen probleem
+
+# pt: por conferir: {n}
+# tr: nog te controleren: {n}
+t-ebd5621e = nog te controleren: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} van {a1} gecontroleerd
+t-f214b747 = { $a0 } van { $a1 } gecontroleerd
 
 # pt: {a0} de {a1} conferidos
 # tr: {a0} van {a1} gecontroleerd
 t-f205acbd = { $a0 } van { $a1 } gecontroleerd
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · geen problemen
-t-6d3b79b8 = { $a0 } · geen problemen
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} met problemen
-t-1f77eef2 = { $a0 } · { $a1 } met problemen
 
 # pt: {n} com problema
 # tr: {n} met problemen
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } resultaat/resultaten genegeerd
 # tr: {n} resultaat/resultaten komen niet meer terug
 t-65f35d7a = { $n } resultaat/resultaten komen niet meer terug
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} gecontroleerd: allemaal echt lossless
+t-581998d4 = { $a0 } gecontroleerd: allemaal echt lossless
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} gecontroleerd: {a1} nep-FLACs en {a2} verdacht
+t-1caa78dd = { $a0 } gecontroleerd: { $a1 } nep-FLACs en { $a2 } verdacht
+
 # pt: Nenhum arquivo de música aí
 # tr: Daar staan geen muziekbestanden
 t-42cd2d0b = Daar staan geen muziekbestanden
+
+# pt: Não avisa de novo: {a0}
+# tr: Waarschuwt niet meer: {a0}
+t-063ded86 = Waarschuwt niet meer: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Er is geen lossless muziek in de collectie om te controleren
+t-fd5ae2ef = Er is geen lossless muziek in de collectie om te controleren
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: De eerste {a0} bestanden genomen: dat is de limiet per keer

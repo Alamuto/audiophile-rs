@@ -1976,10 +1976,6 @@ t-ab5d87da = Понравилось
 # tr: Отменить
 t-98568a5a = Отменить
 
-# pt: Desmarcar todos
-# tr: Снять все
-t-1a62c54c = Снять все
-
 # pt: Desmarcar {x}
 # tr: Снять «{x}»
 t-b4d3d0bb = Снять «{ $x }»
@@ -2095,10 +2091,6 @@ t-318a6590 = Очистка включена: на ПК отсюда уходи�
 # pt: Marcados ({n})
 # tr: Отмечено ({n})
 t-847b7e88 = Отмечено ({ $n })
-
-# pt: Marcar todos
-# tr: Отметить все
-t-1e1c83ae = Отметить все
 
 # pt: Marcar {x}
 # tr: Отметить «{x}»
@@ -3215,6 +3207,14 @@ t-daf1ff5f = в пакете нет audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: у пакета нет действительной подписи издателя; ничего не установлено
 t-0ed47a2c = у пакета нет действительной подписи издателя; ничего не установлено
+
+# pt: O arquivo não está mais lá
+# tr: Файла больше нет
+t-ef66dbf0 = Файла больше нет
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Поддельные FLAC среди новых треков: {n}
+t-cf52302b = Поддельные FLAC среди новых треков: { $n }
 
 # pt: Verificador
 # tr: Проверка
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Конвейер выключен
 # tr: Конвейер не ответил; попробуйте ещё раз
 t-a057f85d = Конвейер не ответил; попробуйте ещё раз
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Проверено {a0}: все действительно без потерь
-t-581998d4 = Проверено { $a0 }: все действительно без потерь
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Проверено {a0}: поддельных FLAC {a1}, подозрительных {a2}
-t-1caa78dd = Проверено { $a0 }: поддельных FLAC { $a1 }, подозрительных { $a2 }
+# pt: Arquivo danificado
+# tr: Файл повреждён
+t-85dc69e2 = Файл повреждён
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Уже запрошено у конвейера: следите на экране «Конвейер»
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Уже запрошено у конвейера: следите н�
 # tr: Список скопирован: {a0}
 t-fa9d666e = Список скопирован: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: В коллекции нет музыки без потерь для проверки
-t-fd5ae2ef = В коллекции нет музыки без потерь для проверки
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek не подключён
-t-b5f3f334 = Soulseek не подключён
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Плагин загрузки не включён, и Soulseek не подключён
+t-f560d72f = Плагин загрузки не включён, и Soulseek не подключён
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Поиск по-настоящему lossless-версии {a0}: старая уйдёт, только когда новая придёт и пройдёт проверку (следите на экране «Конвейер»)
 t-213d6c56 = Поиск по-настоящему lossless-версии { $a0 }: старая уйдёт, только когда новая придёт и пройдёт проверку (следите на экране «Конвейер»)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Ищем версию {a0} без потерь: новая попадёт в коллекцию, а твой файл останется на месте
+t-81add93e = Ищем версию { $a0 } без потерь: новая попадёт в коллекцию, а твой файл останется на месте
 
 # pt: arquivo
 # tr: файл
@@ -5359,10 +5355,6 @@ t-61f3db8d = файлов
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: открываем поиск Soulseek, чтобы вы выбрали
 t-038cef45 = { $falta }: открываем поиск Soulseek, чтобы вы выбрали
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: включите конвейер и подключитесь к Soulseek
-t-10adb368 = { $falta }: включите конвейер и подключитесь к Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 фильтр, точно
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Не удалось найти audiophile.exe рядом с при�
 # tr: Не удалось сохранить настройки: {e}
 t-c467f777 = Не удалось сохранить настройки: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek не подключён
+t-b5f3f334 = Soulseek не подключён
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Профиль «{nome}» не запустился: {e}
 t-0212dc0f = Профиль «{ $nome }» не запустился: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Все
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Попадает в список желаний: конвейер пробует снова время от времени
 t-f6679fc1 = Попадает в список желаний: конвейер пробует снова время от времени
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: включите конвейер и подключитесь к Soulseek
+t-10adb368 = { $falta }: включите конвейер и подключитесь к Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Поиск крутился без результата и ничего не нашёл
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 ч
 # tr: 6 ч
 t-b07506d9 = 6 ч
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Конвейер ищет по-настоящему lossless-версию (в ваших плагинах и в Soulseek) и заменяет ею, когда она придёт и пройдёт проверку; старая версия уйдёт в _substituidos
-t-d3fb6316 = Конвейер ищет по-настоящему lossless-версию (в ваших плагинах и в Soulseek) и заменяет ею, когда она придёт и пройдёт проверку; старая версия уйдёт в _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Медиатека как была в этот день · {mb} МБ
 t-04530aa2 = Медиатека как была в этот день · { $mb } МБ
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Открывается свёрнутым при входе в Wind
 # pt: Abrir a pasta de temas
 # tr: Открыть папку тем
 t-c2eef1d4 = Открыть папку тем
+
+# pt: Abrir o Verificador
+# tr: Открыть Проверку
+t-36d79b60 = Открыть Проверку
 
 # pt: Abrir o guia
 # tr: Открыть руководство
@@ -8937,10 +8937,6 @@ t-4039cd54 = Сама ищет, скачивает, проверяет, упор
 # tr: Искать тексты в интернете
 t-0a3fc820 = Искать тексты в интернете
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Искать в Soulseek и выбрать вручную
-t-264e017e = Искать в Soulseek и выбрать вручную
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Каждая папка — это альбом: удобно для коллекций с беспорядочными тегами
 t-afe49416 = Каждая папка — это альбом: удобно для коллекций с беспорядочными тегами
@@ -9025,17 +9021,9 @@ t-91cc4877 = Подключение к телефону
 # tr: Проверить
 t-ec4c4717 = Проверить
 
-# pt: Conferir de novo
-# tr: Проверить снова
-t-973a5412 = Проверить снова
-
 # pt: Conferir integridade
 # tr: Проверить целостность
 t-65f747df = Проверить целостность
-
-# pt: Conferir se é sem perda de verdade
-# tr: Проверить, действительно ли без потерь
-t-c06be522 = Проверить, действительно ли без потерь
 
 # pt: Contas
 # tr: Аккаунты
@@ -9056,10 +9044,6 @@ t-51a065fd = Копирует приложение в вашу папку про
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Копируем профиль и читаем старые приложения
 t-78dd6ce3 = Копируем профиль и читаем старые приложения
-
-# pt: Copiar a lista
-# tr: Скопировать список
-t-1e0d9697 = Скопировать список
 
 # pt: Cor da capa
 # tr: Цвет обложки
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Показывать альбом
 # tr: Показывать «любимое»
 t-8723fa51 = Показывать «любимое»
 
-# pt: Mostrar todos ({a0})
-# tr: Показать все ({a0})
-t-4c8ffd50 = Показать все ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Изменится при повторном открытии Audiophile
 t-e2d72128 = Изменится при повторном открытии Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Мозаика вверху каждого открытого пл�
 # tr: Имя компьютера
 t-ae30b322 = Имя компьютера
 
-# pt: O que fazer com eles
-# tr: Что с ними сделать
-t-2d5a2469 = Что с ними сделать
-
 # pt: O que forma um álbum
 # tr: Что образует альбом
 t-8642aa40 = Что образует альбом
@@ -9700,10 +9676,6 @@ t-0525edd6 = Значок Audiophile показывает обложку игр�
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Смотрит на спектр в поисках среза MP3
 t-317dbf72 = Смотрит на спектр в поисках среза MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Смотрит спектр каждого FLAC (и WAV, AIFF…) в коллекции в поисках переконвертированных MP3. Может занять время; ничего не меняется
-t-0286347f = Смотрит спектр каждого FLAC (и WAV, AIFF…) в коллекции в поисках переконвертированных MP3. Может занять время; ничего не меняется
 
 # pt: Onda na linha do tempo
 # tr: Волна на временной шкале
@@ -9816,14 +9788,6 @@ t-329aed8b = Папки, которые никогда не попадают н�
 # pt: Pastas que não vão
 # tr: Папки, которые не передаются
 t-722401e2 = Папки, которые не передаются
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Запрошено у конвейера: см. экран «Конвейер»
-t-fe67f70d = Запрошено у конвейера: см. экран «Конвейер»
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Запросить у конвейера по-настоящему lossless-версию
-t-6d332ca9 = Запросить у конвейера по-настоящему lossless-версию
 
 # pt: Pequenas
 # tr: Мелкие
@@ -10069,10 +10033,6 @@ t-881ba71a = Размер текста песен
 # tr: Размер текста
 t-54d49e38 = Размер текста
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: И подозрительные (всего {a0})
-t-27ad5b9f = И подозрительные (всего { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Медиаклавиши, панель громкости и экран блокировки
 t-43f992eb = Медиаклавиши, панель громкости и экран блокировки
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Всё здесь применяется сразу и сохран
 # tr: Всё растёт вместе, поверх масштаба Windows · сейчас {a0}%
 t-0319af46 = Всё растёт вместе, поверх масштаба Windows · сейчас { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Всё уже запрошено у конвейера: следите на экране «Конвейер»
-t-b7efc892 = Всё уже запрошено у конвейера: следите на экране «Конвейер»
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Теперь всё использует папку {p}. Ни один файл не покидает своего места, и это можно отменить.
 t-63976daf = Теперь всё использует папку { $p }. Ни один файл не покидает своего места, и это можно отменить.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 и V2: переменный битрейт (V0 лучше); по
 # pt: Ver
 # tr: Показать
 t-e4bb0022 = Показать
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Lossless-версия поддельных FLAC ({a0})
-t-ae8bc49e = Lossless-версия поддельных FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Версия {a0} · перестройка на Rust
@@ -10309,21 +10261,9 @@ t-0976818c = слушаю профиль rich presence
 # tr: скробблинг любимое профиль аккаунт
 t-04298155 = скробблинг любимое профиль аккаунт
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Проверено {a0} · с проблемой: {a1} (ниже)
-t-59918071 = Проверено { $a0 } · с проблемой: { $a1 } (ниже)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Проверено {a0}: все действительно без потерь
-t-d25916e6 = Проверено { $a0 }: все действительно без потерь
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} цвет акцент windows фиолетовый синий зелёный розовый
 t-5a8b8e48 = { $a0 } цвет акцент windows фиолетовый синий зелёный розовый
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} из {a1} · с проблемой: {a2}
-t-53e01cae = { $a0 } из { $a1 } · с проблемой: { $a2 }
 
 # pt: {a0} fontes
 # tr: Шрифтов: {a0}
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Инструментальный
 # tr: Последняя: {quando} · {a0} · версий: {a1}, с данными: {a2}, текстов: {a3} · инструментальных в порядке: {a4}
 t-95a6ee6c = Последняя: { $quando } · { $a0 } · версий: { $a1 }, с данными: { $a2 }, текстов: { $a3 } · инструментальных в порядке: { $a4 }
 
-# pt: Arquivo danificado
-# tr: Файл повреждён
-t-85dc69e2 = Файл повреждён
-
 # pt: Arquivo íntegro
 # tr: Файл цел
 t-bb6ceb89 = Файл цел
 
+# pt: Buscar à mão
+# tr: Найти вручную
+t-22ac79f2 = Найти вручную
+
+# pt: Coleção conferida
+# tr: Коллекция проверена
+t-3e7eca8e = Коллекция проверена
+
+# pt: Com problema
+# tr: С проблемой
+t-e5702288 = С проблемой
+
+# pt: Conferir as novas sozinho
+# tr: Проверять новые автоматически
+t-671a5dc4 = Проверять новые автоматически
+
+# pt: Conferir se é sem perda de verdade
+# tr: Проверить, действительно ли без потерь
+t-c06be522 = Проверить, действительно ли без потерь
+
+# pt: Conferência parada
+# tr: Проверка приостановлена
+t-4491e829 = Проверка приостановлена
+
+# pt: Contando o que já foi conferido…
+# tr: Считаем, что уже проверено…
+t-0e32bd66 = Считаем, что уже проверено…
+
+# pt: Copiar a lista
+# tr: Скопировать список
+t-1e0d9697 = Скопировать список
+
 # pt: Desenhando o espectro…
 # tr: Рисуем спектр…
 t-007123be = Рисуем спектр…
+
+# pt: Desmarcar
+# tr: Снять отметку
+t-eb52cf3d = Снять отметку
+
+# pt: Desmarcar todos
+# tr: Снять все
+t-1a62c54c = Снять все
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Заявлено {b} бит, а используется только {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Выбрать папку
 # tr: Этот формат и так с потерями: срез высоких частот для него нормален.
 t-55d52d5a = Этот формат и так с потерями: срез высоких частот для него нормален.
 
+# pt: Está bom, não avisar de novo
+# tr: Всё в порядке, больше не предупреждать
+t-029be921 = Всё в порядке, больше не предупреждать
+
+# pt: Estão bons, não avisar de novo
+# tr: Они в порядке, больше не предупреждать
+t-7dbab81c = Они в порядке, больше не предупреждать
+
 # pt: Integridade não conferida
 # tr: Целостность не проверена
 t-5f1b4a07 = Целостность не проверена
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Целостность не проверена
 # tr: Чтение всего файла…
 t-0c46b52d = Чтение всего файла…
 
+# pt: Marcados como bons
+# tr: Отмечено как хорошее
+t-4c54eb85 = Отмечено как хорошее
+
+# pt: Marcar
+# tr: Отметить
+t-047f1f6b = Отметить
+
+# pt: Marcar todos
+# tr: Отметить все
+t-1e1c83ae = Отметить все
+
+# pt: Minha coleção
+# tr: Моя коллекция
+t-782c3b22 = Моя коллекция
+
+# pt: Nenhum FLAC falso
+# tr: Нет поддельных FLAC
+t-f091dd7b = Нет поддельных FLAC
+
 # pt: Nenhum arquivo com problema
 # tr: Нет файлов с проблемами
 t-7351cea8 = Нет файлов с проблемами
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Нет файлов, отмеченных как хорошие
+t-3e52157e = Нет файлов, отмеченных как хорошие
 
 # pt: Nenhum problema até agora
 # tr: Пока без проблем
 t-eaf5ba1f = Пока без проблем
 
+# pt: Nenhum suspeito
+# tr: Нет подозрительных
+t-c92f1b24 = Нет подозрительных
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Не удалось нарисовать спектр: {e}
 t-ce5ddd57 = Не удалось нарисовать спектр: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Всё, что попадёт в коллекцию отныне, будет проверяться, когда компьютер свободен
+t-81a9a8c6 = Всё, что попадёт в коллекцию отныне, будет проверяться, когда компьютер свободен
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Смотрит спектр каждого FLAC, WAV или AIFF в коллекции на предмет MP3, которые были сконвертированы. Можно остановить и продолжить позже
+t-28d260ba = Смотрит спектр каждого FLAC, WAV или AIFF в коллекции на предмет MP3, которые были сконвертированы. Можно остановить и продолжить позже
+
+# pt: Ouvir
+# tr: Слушать
+t-f9a3a9e2 = Слушать
+
+# pt: Pedido: ver na Esteira
+# tr: Запрошено: посмотреть в Конвейере
+t-4b321e1b = Запрошено: посмотреть в Конвейере
+
+# pt: Pedir versão melhor
+# tr: Запросить версию получше
+t-380f4f0f = Запросить версию получше
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Запросить версии получше для поддельных FLAC ({n})
+t-f46c5502 = Запросить версии получше для поддельных FLAC ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Запросить версии получше для отмеченных ({n})
+t-d33590e2 = Запросить версии получше для отмеченных ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Перетащите сюда песни или папку
 t-c85ff353 = Перетащите сюда песни или папку
 
+# pt: Suspeitos
+# tr: Подозрительные
+t-afbd8e1e = Подозрительные
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3, преобразованный в FLAC, теряет высокие частоты, и в спектре это видно как ровный срез вверху. Проверка рисует весь трек и говорит, что нашла.
 t-ba3947c0 = MP3, преобразованный в FLAC, теряет высокие частоты, и в спектре это видно как ровный срез вверху. Проверка рисует весь трек и говорит, что нашла.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Узнайте, действительно ли файл без потерь, из любой папки. Ничего не меняется.
-t-f578d36a = Узнайте, действительно ли файл без потерь, из любой папки. Ничего не меняется.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Проверь, действительно ли твоя музыка без потерь. Проверка ничего не меняет.
+t-5670a20e = Проверь, действительно ли твоя музыка без потерь. Проверка ничего не меняет.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Посмотреть спектр подозрительных
+t-3518257d = Посмотреть спектр подозрительных
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Отмечено тобой как хорошее: больше не предупреждаем
+t-96d0b70d = Отмечено тобой как хорошее: больше не предупреждаем
+
+# pt: Voltar a avisar
+# tr: Предупреждать снова
+t-d33d004a = Предупреждать снова
+
+# pt: está bom para você
+# tr: для тебя в порядке
+t-f6d50bd0 = для тебя в порядке
+
+# pt: nenhum problema
+# tr: без проблем
+t-6b3116b2 = без проблем
+
+# pt: por conferir: {n}
+# tr: осталось проверить: {n}
+t-ebd5621e = осталось проверить: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: проверено {a0} из {a1}
+t-f214b747 = проверено { $a0 } из { $a1 }
 
 # pt: {a0} de {a1} conferidos
 # tr: Проверено {a0} из {a1}
 t-f205acbd = Проверено { $a0 } из { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · проблем нет
-t-6d3b79b8 = { $a0 } · проблем нет
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · с проблемами: {a1}
-t-1f77eef2 = { $a0 } · с проблемами: { $a1 }
 
 # pt: {n} com problema
 # tr: {n} с проблемами
@@ -16865,9 +16929,25 @@ t-1fca34b3 = Пропущено результатов: { $n }
 # tr: {n} результатов больше не вернутся
 t-65f35d7a = { $n } результатов больше не вернутся
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Проверено {a0}: все действительно без потерь
+t-581998d4 = Проверено { $a0 }: все действительно без потерь
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Проверено {a0}: поддельных FLAC {a1}, подозрительных {a2}
+t-1caa78dd = Проверено { $a0 }: поддельных FLAC { $a1 }, подозрительных { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: Там нет музыкальных файлов
 t-42cd2d0b = Там нет музыкальных файлов
+
+# pt: Não avisa de novo: {a0}
+# tr: Больше не предупреждать: {a0}
+t-063ded86 = Больше не предупреждать: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: В коллекции нет музыки без потерь для проверки
+t-fd5ae2ef = В коллекции нет музыки без потерь для проверки
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Взяты первые файлы, {a0}: это предел за один раз

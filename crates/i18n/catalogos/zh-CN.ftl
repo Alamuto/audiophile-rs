@@ -1976,10 +1976,6 @@ t-ab5d87da = 喜欢
 # tr: 放弃
 t-98568a5a = 放弃
 
-# pt: Desmarcar todos
-# tr: 全部取消勾选
-t-1a62c54c = 全部取消勾选
-
 # pt: Desmarcar {x}
 # tr: 取消勾选 {x}
 t-b4d3d0bb = 取消勾选 { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = 清理已开启：电脑上，经“全部”进入且 { $n } 个�
 # pt: Marcados ({n})
 # tr: 已勾选 ({n})
 t-847b7e88 = 已勾选 ({ $n })
-
-# pt: Marcar todos
-# tr: 全部勾选
-t-1e1c83ae = 全部勾选
 
 # pt: Marcar {x}
 # tr: 勾选 {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = 安装包中没有 audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: 安装包没有发布者的有效签名；未安装任何内容
 t-0ed47a2c = 安装包没有发布者的有效签名；未安装任何内容
+
+# pt: O arquivo não está mais lá
+# tr: 文件已不在了
+t-ef66dbf0 = 文件已不在了
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: 新歌中的假 FLAC：{n}
+t-cf52302b = 新歌中的假 FLAC：{ $n }
 
 # pt: Verificador
 # tr: 检查器
@@ -5320,13 +5320,9 @@ t-aec9aa37 = 流水线已关闭
 # tr: 流水线没有响应；请重试
 t-a057f85d = 流水线没有响应；请重试
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: 已检查 {a0} 首：全部是真正的无损
-t-581998d4 = 已检查 { $a0 } 首：全部是真正的无损
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: 已检查 {a0} 首：{a1} 个假 FLAC，{a2} 个可疑
-t-1caa78dd = 已检查 { $a0 } 首：{ $a1 } 个假 FLAC，{ $a2 } 个可疑
+# pt: Arquivo danificado
+# tr: 文件已损坏
+t-85dc69e2 = 文件已损坏
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: 已向流水线请求：在流水线界面查看
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = 已向流水线请求：在流水线界面查看
 # tr: 已复制列表：{a0}
 t-fa9d666e = 已复制列表：{ $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: 收藏中没有可检查的无损音乐
-t-fd5ae2ef = 收藏中没有可检查的无损音乐
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek 未连接
-t-b5f3f334 = Soulseek 未连接
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: 没有开启下载插件，Soulseek 也未连接
+t-f560d72f = 没有开启下载插件，Soulseek 也未连接
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: 正在寻找 {a0} 的真正无损版本：新版本到达并通过校验后才会替换旧版本（在流水线界面查看）
 t-213d6c56 = 正在寻找 { $a0 } 的真正无损版本：新版本到达并通过校验后才会替换旧版本（在流水线界面查看）
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: 正在寻找 {a0} 的无损版本：新版本会加入收藏，你的文件保持原位
+t-81add93e = 正在寻找 { $a0 } 的无损版本：新版本会加入收藏，你的文件保持原位
 
 # pt: arquivo
 # tr: 个文件
@@ -5359,10 +5355,6 @@ t-61f3db8d = 个文件
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}：正在打开 Soulseek 搜索，供你选择
 t-038cef45 = { $falta }：正在打开 Soulseek 搜索，供你选择
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}：请开启流水线并连接 Soulseek
-t-10adb368 = { $falta }：请开启流水线并连接 Soulseek
 
 # pt: : 1 filtro, exato
 # tr: ：1 个滤波器，精确
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = 在应用旁边找不到 audiophile.exe，无法运行该配置
 # tr: 未能保存设置：{e}
 t-c467f777 = 未能保存设置：{ $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek 未连接
+t-b5f3f334 = Soulseek 未连接
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: 配置“{nome}”未能运行：{e}
 t-0212dc0f = 配置“{ $nome }”未能运行：{ $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = 全部
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 加入心愿单：流水线会不时重试
 t-f6679fc1 = 加入心愿单：流水线会不时重试
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}：请开启流水线并连接 Soulseek
+t-10adb368 = { $falta }：请开启流水线并连接 Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 搜索一直转圈，什么也没找到
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 小时
 # tr: 6 小时
 t-b07506d9 = 6 小时
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: 流水线会寻找真正的无损版本（在你的插件和 Soulseek 中），找到并通过检查后替换；旧版本将移到 _substituidos
-t-d3fb6316 = 流水线会寻找真正的无损版本（在你的插件和 Soulseek 中），找到并通过检查后替换；旧版本将移到 _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: 当天的音乐库 · {mb} MB
 t-04530aa2 = 当天的音乐库 · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = 登录 Windows 时以最小化方式打开
 # pt: Abrir a pasta de temas
 # tr: 打开主题文件夹
 t-c2eef1d4 = 打开主题文件夹
+
+# pt: Abrir o Verificador
+# tr: 打开检查器
+t-36d79b60 = 打开检查器
 
 # pt: Abrir o guia
 # tr: 打开指南
@@ -8937,10 +8937,6 @@ t-4039cd54 = 自动搜索、下载、校验、整理和转换
 # tr: 在线查找歌词
 t-0a3fc820 = 在线查找歌词
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: 在 Soulseek 搜索并手动选择
-t-264e017e = 在 Soulseek 搜索并手动选择
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 每个文件夹是一张专辑：适合标签混乱的收藏
 t-afe49416 = 每个文件夹是一张专辑：适合标签混乱的收藏
@@ -9025,17 +9021,9 @@ t-91cc4877 = 手机连接
 # tr: 检查
 t-ec4c4717 = 检查
 
-# pt: Conferir de novo
-# tr: 重新检查
-t-973a5412 = 重新检查
-
 # pt: Conferir integridade
 # tr: 检查完整性
 t-65f747df = 检查完整性
-
-# pt: Conferir se é sem perda de verdade
-# tr: 检查是否真正无损
-t-c06be522 = 检查是否真正无损
 
 # pt: Contas
 # tr: 账号
@@ -9056,10 +9044,6 @@ t-51a065fd = 把应用复制到你的程序文件夹，并添加到开始菜单�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: 正在复制配置并读取旧应用
 t-78dd6ce3 = 正在复制配置并读取旧应用
-
-# pt: Copiar a lista
-# tr: 复制列表
-t-1e0d9697 = 复制列表
 
 # pt: Cor da capa
 # tr: 封面颜色
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = 显示专辑
 # tr: 显示“喜欢”
 t-8723fa51 = 显示“喜欢”
 
-# pt: Mostrar todos ({a0})
-# tr: 全部显示（{a0}）
-t-4c8ffd50 = 全部显示（{ $a0 }）
-
 # pt: Muda ao reabrir o Audiophile
 # tr: 重新打开 Audiophile 后生效
 t-e2d72128 = 重新打开 Audiophile 后生效
@@ -9661,10 +9641,6 @@ t-50ecc3cd = 每个打开的歌单顶部的拼贴
 # tr: 电脑的名称
 t-ae30b322 = 电脑的名称
 
-# pt: O que fazer com eles
-# tr: 如何处理它们
-t-2d5a2469 = 如何处理它们
-
 # pt: O que forma um álbum
 # tr: 如何构成一张专辑
 t-8642aa40 = 如何构成一张专辑
@@ -9700,10 +9676,6 @@ t-0525edd6 = Audiophile 图标显示正在播放内容的封面；歌单则显�
 # pt: Olha o espectro atrás de corte de MP3
 # tr: 通过频谱查看是否有 MP3 截止
 t-317dbf72 = 通过频谱查看是否有 MP3 截止
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: 查看收藏中每个 FLAC（以及 WAV、AIFF…）的频谱，找出转换来的 MP3。可能需要一些时间；不会改动任何文件
-t-0286347f = 查看收藏中每个 FLAC（以及 WAV、AIFF…）的频谱，找出转换来的 MP3。可能需要一些时间；不会改动任何文件
 
 # pt: Onda na linha do tempo
 # tr: 时间线上的波形
@@ -9816,14 +9788,6 @@ t-329aed8b = 即使选择“全部”，这些文件夹也永远不会同步到�
 # pt: Pastas que não vão
 # tr: 不发送的文件夹
 t-722401e2 = 不发送的文件夹
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: 已向流水线请求：在流水线界面查看
-t-fe67f70d = 已向流水线请求：在流水线界面查看
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: 向流水线请求真正的无损版本
-t-6d332ca9 = 向流水线请求真正的无损版本
 
 # pt: Pequenas
 # tr: 小
@@ -10069,10 +10033,6 @@ t-881ba71a = 歌词大小
 # tr: 文字大小
 t-54d49e38 = 文字大小
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: 连同可疑文件（共 {a0}）
-t-27ad5b9f = 连同可疑文件（共 { $a0 }）
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: 媒体键、音量面板和锁屏界面
 t-43f992eb = 媒体键、音量面板和锁屏界面
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = 这里的所有设置都会立即生效并保存。
 # tr: 在 Windows 缩放的基础上整体放大 · 当前 {a0}%
 t-0319af46 = 在 Windows 缩放的基础上整体放大 · 当前 { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: 全部已向流水线请求：在流水线界面查看
-t-b7efc892 = 全部已向流水线请求：在流水线界面查看
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: 所有内容现在都使用 {p} 文件夹。没有任何文件离开原位，并且可以撤销。
 t-63976daf = 所有内容现在都使用 { $p } 文件夹。没有任何文件离开原位，并且可以撤销。
@@ -10176,10 +10132,6 @@ t-593040fc = V0 和 V2：可变比特率（V0 最佳）；默认 { $q }
 # pt: Ver
 # tr: 查看
 t-e4bb0022 = 查看
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: 假 FLAC 的无损版本（{a0}）
-t-ae8bc49e = 假 FLAC 的无损版本（{ $a0 }）
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 版本 {a0} · Rust 重构版
@@ -10309,21 +10261,9 @@ t-0976818c = 正在收听 个人资料 rich presence
 # tr: scrobbling 喜欢 个人资料 账号
 t-04298155 = scrobbling 喜欢 个人资料 账号
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: 已检查 {a0} 首 · {a1} 首有问题（见下方）
-t-59918071 = 已检查 { $a0 } 首 · { $a1 } 首有问题（见下方）
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: 已检查 {a0} 首：全部是真正的无损
-t-d25916e6 = 已检查 { $a0 } 首：全部是真正的无损
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 颜色 强调色 windows 紫色 蓝色 绿色 粉色
 t-5a8b8e48 = { $a0 } 颜色 强调色 windows 紫色 蓝色 绿色 粉色
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} / {a1} · {a2} 首有问题
-t-53e01cae = { $a0 } / { $a1 } · { $a2 } 首有问题
 
 # pt: {a0} fontes
 # tr: {a0} 个字体
@@ -15645,17 +15585,53 @@ t-652bb0e3 = 这是纯音乐
 # tr: 上次：{quando} · {a0} · {a1} 个版本，{a2} 个有数据，{a3} 个歌词 · {a4} 个纯音乐已确认
 t-95a6ee6c = 上次：{ $quando } · { $a0 } · { $a1 } 个版本，{ $a2 } 个有数据，{ $a3 } 个歌词 · { $a4 } 个纯音乐已确认
 
-# pt: Arquivo danificado
-# tr: 文件已损坏
-t-85dc69e2 = 文件已损坏
-
 # pt: Arquivo íntegro
 # tr: 文件完好
 t-bb6ceb89 = 文件完好
 
+# pt: Buscar à mão
+# tr: 手动搜索
+t-22ac79f2 = 手动搜索
+
+# pt: Coleção conferida
+# tr: 收藏已检查
+t-3e7eca8e = 收藏已检查
+
+# pt: Com problema
+# tr: 有问题
+t-e5702288 = 有问题
+
+# pt: Conferir as novas sozinho
+# tr: 自动检查新歌
+t-671a5dc4 = 自动检查新歌
+
+# pt: Conferir se é sem perda de verdade
+# tr: 检查是否真正无损
+t-c06be522 = 检查是否真正无损
+
+# pt: Conferência parada
+# tr: 检查已暂停
+t-4491e829 = 检查已暂停
+
+# pt: Contando o que já foi conferido…
+# tr: 正在统计已检查的数量…
+t-0e32bd66 = 正在统计已检查的数量…
+
+# pt: Copiar a lista
+# tr: 复制列表
+t-1e0d9697 = 复制列表
+
 # pt: Desenhando o espectro…
 # tr: 正在绘制频谱…
 t-007123be = 正在绘制频谱…
+
+# pt: Desmarcar
+# tr: 取消选择
+t-eb52cf3d = 取消选择
+
+# pt: Desmarcar todos
+# tr: 全部取消勾选
+t-1a62c54c = 全部取消勾选
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: 标称 {b} 位,实际只用了 {u} 位
@@ -15673,6 +15649,14 @@ t-fc6f2773 = 选择文件夹
 # tr: 此格式本来就是有损的:高频被截断属于正常现象。
 t-55d52d5a = 此格式本来就是有损的:高频被截断属于正常现象。
 
+# pt: Está bom, não avisar de novo
+# tr: 没问题，不再提醒
+t-029be921 = 没问题，不再提醒
+
+# pt: Estão bons, não avisar de novo
+# tr: 没问题，不再提醒
+t-7dbab81c = 没问题，不再提醒
+
 # pt: Integridade não conferida
 # tr: 未检查完整性
 t-5f1b4a07 = 未检查完整性
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = 未检查完整性
 # tr: 正在读取整个文件…
 t-0c46b52d = 正在读取整个文件…
 
+# pt: Marcados como bons
+# tr: 已标为好的
+t-4c54eb85 = 已标为好的
+
+# pt: Marcar
+# tr: 选择
+t-047f1f6b = 选择
+
+# pt: Marcar todos
+# tr: 全部勾选
+t-1e1c83ae = 全部勾选
+
+# pt: Minha coleção
+# tr: 我的收藏
+t-782c3b22 = 我的收藏
+
+# pt: Nenhum FLAC falso
+# tr: 没有假 FLAC
+t-f091dd7b = 没有假 FLAC
+
 # pt: Nenhum arquivo com problema
 # tr: 没有有问题的文件
 t-7351cea8 = 没有有问题的文件
+
+# pt: Nenhum arquivo marcado como bom
+# tr: 没有标为好的文件
+t-3e52157e = 没有标为好的文件
 
 # pt: Nenhum problema até agora
 # tr: 目前没有问题
 t-eaf5ba1f = 目前没有问题
 
+# pt: Nenhum suspeito
+# tr: 没有可疑的
+t-c92f1b24 = 没有可疑的
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: 无法绘制频谱:{e}
 t-ce5ddd57 = 无法绘制频谱:{ $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: 之后加入收藏的歌曲，会在电脑空闲时检查
+t-81a9a8c6 = 之后加入收藏的歌曲，会在电脑空闲时检查
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: 查看收藏中每个 FLAC、WAV 或 AIFF 的频谱，看是否有转换自 MP3 的文件。可以随时暂停，之后再继续
+t-28d260ba = 查看收藏中每个 FLAC、WAV 或 AIFF 的频谱，看是否有转换自 MP3 的文件。可以随时暂停，之后再继续
+
+# pt: Ouvir
+# tr: 试听
+t-f9a3a9e2 = 试听
+
+# pt: Pedido: ver na Esteira
+# tr: 已请求：在流水线中查看
+t-4b321e1b = 已请求：在流水线中查看
+
+# pt: Pedir versão melhor
+# tr: 请求更好的版本
+t-380f4f0f = 请求更好的版本
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: 请求假 FLAC 的更好版本（{n}）
+t-f46c5502 = 请求假 FLAC 的更好版本（{ $n }）
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: 请求已选文件的更好版本（{n}）
+t-d33590e2 = 请求已选文件的更好版本（{ $n }）
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: 将歌曲或文件夹拖放到这里
 t-c85ff353 = 将歌曲或文件夹拖放到这里
 
+# pt: Suspeitos
+# tr: 可疑项
+t-afbd8e1e = 可疑项
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: 由 MP3 转成的 FLAC 会丢失高频,在频谱上表现为顶部的一条平直截断。检查器会绘制整首曲目并告诉你结果。
 t-ba3947c0 = 由 MP3 转成的 FLAC 会丢失高频,在频谱上表现为顶部的一条平直截断。检查器会绘制整首曲目并告诉你结果。
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: 检查任意文件夹中的文件是否真正无损。不会更改任何内容。
-t-f578d36a = 检查任意文件夹中的文件是否真正无损。不会更改任何内容。
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: 看看你的音乐是否真的无损。检查不会改动任何东西。
+t-5670a20e = 看看你的音乐是否真的无损。检查不会改动任何东西。
+
+# pt: Ver o espectro dos suspeitos
+# tr: 查看可疑项的频谱
+t-3518257d = 查看可疑项的频谱
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: 你说没问题：不再提醒
+t-96d0b70d = 你说没问题：不再提醒
+
+# pt: Voltar a avisar
+# tr: 重新提醒
+t-d33d004a = 重新提醒
+
+# pt: está bom para você
+# tr: 对你来说没问题
+t-f6d50bd0 = 对你来说没问题
+
+# pt: nenhum problema
+# tr: 没有问题
+t-6b3116b2 = 没有问题
+
+# pt: por conferir: {n}
+# tr: 待检查：{n}
+t-ebd5621e = 待检查：{ $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: 已检查 {a0} / {a1}
+t-f214b747 = 已检查 { $a0 } / { $a1 }
 
 # pt: {a0} de {a1} conferidos
 # tr: 已检查 {a0} / {a1}
 t-f205acbd = 已检查 { $a0 } / { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · 没有问题
-t-6d3b79b8 = { $a0 } · 没有问题
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} 有问题
-t-1f77eef2 = { $a0 } · { $a1 } 有问题
 
 # pt: {n} com problema
 # tr: {n} 个有问题
@@ -16865,9 +16929,25 @@ t-1fca34b3 = 已忽略 { $n } 个结果
 # tr: {n} 个结果不再返回
 t-65f35d7a = { $n } 个结果不再返回
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: 已检查 {a0} 首：全部是真正的无损
+t-581998d4 = 已检查 { $a0 } 首：全部是真正的无损
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: 已检查 {a0} 首：{a1} 个假 FLAC，{a2} 个可疑
+t-1caa78dd = 已检查 { $a0 } 首：{ $a1 } 个假 FLAC，{ $a2 } 个可疑
+
 # pt: Nenhum arquivo de música aí
 # tr: 那里没有音乐文件
 t-42cd2d0b = 那里没有音乐文件
+
+# pt: Não avisa de novo: {a0}
+# tr: 不再提醒：{a0}
+t-063ded86 = 不再提醒：{ $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: 收藏中没有可检查的无损音乐
+t-fd5ae2ef = 收藏中没有可检查的无损音乐
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 已取前 {a0} 个文件:这是单次上限

@@ -1976,10 +1976,6 @@ t-ab5d87da = Харесвания
 # tr: Отхвърли
 t-98568a5a = Отхвърли
 
-# pt: Desmarcar todos
-# tr: Махни всички отметки
-t-1a62c54c = Махни всички отметки
-
 # pt: Desmarcar {x}
 # tr: Махни отметката от {x}
 t-b4d3d0bb = Махни отметката от { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = Почистването е включено: на PC от това
 # pt: Marcados ({n})
 # tr: Отметнати ({n})
 t-847b7e88 = Отметнати ({ $n })
-
-# pt: Marcar todos
-# tr: Отметни всички
-t-1e1c83ae = Отметни всички
 
 # pt: Marcar {x}
 # tr: Отметни {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = пакетът не съдържа audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: пакетът няма валиден подпис от издателя; нищо не е инсталирано
 t-0ed47a2c = пакетът няма валиден подпис от издателя; нищо не е инсталирано
+
+# pt: O arquivo não está mais lá
+# tr: Файлът вече го няма
+t-ef66dbf0 = Файлът вече го няма
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Фалшиви FLAC сред новите песни: {n}
+t-cf52302b = Фалшиви FLAC сред новите песни: { $n }
 
 # pt: Verificador
 # tr: Проверка
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Конвейерът е изключен
 # tr: Конвейерът не отговори; опитайте отново
 t-a057f85d = Конвейерът не отговори; опитайте отново
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Проверени {a0}: всички наистина без загуби
-t-581998d4 = Проверени { $a0 }: всички наистина без загуби
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Проверени {a0}: фалшиви FLAC {a1}, съмнителни {a2}
-t-1caa78dd = Проверени { $a0 }: фалшиви FLAC { $a1 }, съмнителни { $a2 }
+# pt: Arquivo danificado
+# tr: Повреден файл
+t-85dc69e2 = Повреден файл
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Вече е поискано от конвейера: следете на екрана Конвейер
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Вече е поискано от конвейера: следет�
 # tr: Списъкът е копиран: {a0}
 t-fa9d666e = Списъкът е копиран: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: В колекцията няма музика без загуби за проверка
-t-fd5ae2ef = В колекцията няма музика без загуби за проверка
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek не е свързан
-t-b5f3f334 = Soulseek не е свързан
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Няма включен плъгин за изтегляне и Soulseek не е свързан
+t-f560d72f = Няма включен плъгин за изтегляне и Soulseek не е свързан
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Търсене на наистина безкомпресионна версия на {a0}: старата си отива едва когато новата пристигне и мине проверката (следете на екрана Конвейер)
 t-213d6c56 = Търсене на наистина безкомпресионна версия на { $a0 }: старата си отива едва когато новата пристигне и мине проверката (следете на екрана Конвейер)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Търсим версия на {a0} без загуби: новата влиза в колекцията, а файлът ти остава където е
+t-81add93e = Търсим версия на { $a0 } без загуби: новата влиза в колекцията, а файлът ти остава където е
 
 # pt: arquivo
 # tr: файл
@@ -5359,10 +5355,6 @@ t-61f3db8d = файла
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: отваря се търсенето в Soulseek, за да изберете
 t-038cef45 = { $falta }: отваря се търсенето в Soulseek, за да изберете
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: включете конвейера и се свържете със Soulseek
-t-10adb368 = { $falta }: включете конвейера и се свържете със Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 филтър, точно
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Не намерих audiophile.exe до приложението, �
 # tr: Настройките не се записаха: {e}
 t-c467f777 = Настройките не се записаха: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek не е свързан
+t-b5f3f334 = Soulseek не е свързан
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Профилът „{nome}“ не се изпълни: {e}
 t-0212dc0f = Профилът „{ $nome }“ не се изпълни: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Всички
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Отива в wishlist: конвейерът опитва отново от време на време
 t-f6679fc1 = Отива в wishlist: конвейерът опитва отново от време на време
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: включете конвейера и се свържете със Soulseek
+t-10adb368 = { $falta }: включете конвейера и се свържете със Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Търсенето се въртеше и не намери нищо
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 ч
 # tr: 6 ч
 t-b07506d9 = 6 ч
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Конвейерът търси наистина беззагубна версия (в приставките ти и в Soulseek), сменя я, когато пристигне и мине проверката; старата отива в _substituidos
-t-d3fb6316 = Конвейерът търси наистина беззагубна версия (в приставките ти и в Soulseek), сменя я, когато пристигне и мине проверката; старата отива в _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Библиотеката, както беше в този ден · {mb} MB
 t-04530aa2 = Библиотеката, както беше в този ден · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Отваря се минимизирано при влизане в
 # pt: Abrir a pasta de temas
 # tr: Отвори папката с теми
 t-c2eef1d4 = Отвори папката с теми
+
+# pt: Abrir o Verificador
+# tr: Отвори Проверка
+t-36d79b60 = Отвори Проверка
 
 # pt: Abrir o guia
 # tr: Отвори ръководството
@@ -8937,10 +8937,6 @@ t-4039cd54 = Търси, изтегля, проверява, подрежда и
 # tr: Търси текстове в интернет
 t-0a3fc820 = Търси текстове в интернет
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Търсене в Soulseek и избор на ръка
-t-264e017e = Търсене в Soulseek и избор на ръка
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Всяка папка е албум: добре за колекции с разбъркани тагове
 t-afe49416 = Всяка папка е албум: добре за колекции с разбъркани тагове
@@ -9025,17 +9021,9 @@ t-91cc4877 = Връзка с телефона
 # tr: Провери
 t-ec4c4717 = Провери
 
-# pt: Conferir de novo
-# tr: Провери отново
-t-973a5412 = Провери отново
-
 # pt: Conferir integridade
 # tr: Проверка на целостта
 t-65f747df = Проверка на целостта
-
-# pt: Conferir se é sem perda de verdade
-# tr: Провери дали наистина е без загуби
-t-c06be522 = Провери дали наистина е без загуби
 
 # pt: Contas
 # tr: Акаунти
@@ -9056,10 +9044,6 @@ t-51a065fd = Копира приложението в папката ви с п�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Копира се профилът и се четат старите приложения
 t-78dd6ce3 = Копира се профилът и се четат старите приложения
-
-# pt: Copiar a lista
-# tr: Копирай списъка
-t-1e0d9697 = Копирай списъка
 
 # pt: Cor da capa
 # tr: Цвят от корицата
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Показване на албума
 # tr: Показване на любимите
 t-8723fa51 = Показване на любимите
 
-# pt: Mostrar todos ({a0})
-# tr: Покажи всички ({a0})
-t-4c8ffd50 = Покажи всички ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Променя се при повторно отваряне на Audiophile
 t-e2d72128 = Променя се при повторно отваряне на Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Мозайката най-горе във всеки отворен
 # tr: Името на компютъра
 t-ae30b322 = Името на компютъра
 
-# pt: O que fazer com eles
-# tr: Какво да се прави с тях
-t-2d5a2469 = Какво да се прави с тях
-
 # pt: O que forma um álbum
 # tr: Какво образува албум
 t-8642aa40 = Какво образува албум
@@ -9700,10 +9676,6 @@ t-0525edd6 = Иконата на Audiophile показва обложката н
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Гледа спектъра за отрязване на MP3
 t-317dbf72 = Гледа спектъра за отрязване на MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Преглежда спектъра на всеки FLAC (и WAV, AIFF…) в колекцията за преобразувани MP3. Може да отнеме време; нищо не се променя
-t-0286347f = Преглежда спектъра на всеки FLAC (и WAV, AIFF…) в колекцията за преобразувани MP3. Може да отнеме време; нищо не се променя
 
 # pt: Onda na linha do tempo
 # tr: Вълна върху времевата линия
@@ -9816,14 +9788,6 @@ t-329aed8b = Папки, които никога не отиват в телеф
 # pt: Pastas que não vão
 # tr: Папки, които не отиват
 t-722401e2 = Папки, които не отиват
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Поискано от конвейера: вижте екрана Конвейер
-t-fe67f70d = Поискано от конвейера: вижте екрана Конвейер
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Поискай от конвейера наистина безкомпресионна версия
-t-6d332ca9 = Поискай от конвейера наистина безкомпресионна версия
 
 # pt: Pequenas
 # tr: Малки
@@ -10069,10 +10033,6 @@ t-881ba71a = Размер на текста
 # tr: Размер на текста
 t-54d49e38 = Размер на текста
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: И подозрителните (общо {a0})
-t-27ad5b9f = И подозрителните (общо { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Медийни клавиши, панел за звука и заключен екран
 t-43f992eb = Медийни клавиши, панел за звука и заключен екран
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Всичко тук важи веднага и се запазва.
 # tr: Всичко расте заедно, над мащаба на Windows · сега {a0}%
 t-0319af46 = Всичко расте заедно, над мащаба на Windows · сега { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Всичко вече е поискано от конвейера: следете на екрана Конвейер
-t-b7efc892 = Всичко вече е поискано от конвейера: следете на екрана Конвейер
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Всичко вече използва папката {p}. Никой файл не се мести и може да се отмени.
 t-63976daf = Всичко вече използва папката { $p }. Никой файл не се мести и може да се отмени.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 и V2: променлив битрейт (V0 е най-добъ�
 # pt: Ver
 # tr: Виж
 t-e4bb0022 = Виж
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Безкомпресионна версия на фалшивите FLAC ({a0})
-t-ae8bc49e = Безкомпресионна версия на фалшивите FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Версия {a0} · наново изградено на Rust
@@ -10309,21 +10261,9 @@ t-0976818c = слушане профил rich presence
 # tr: скробъл любими профил акаунт
 t-04298155 = скробъл любими профил акаунт
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Проверени {a0} · с проблем {a1} (по-долу)
-t-59918071 = Проверени { $a0 } · с проблем { $a1 } (по-долу)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Проверени {a0}: всички наистина без загуби
-t-d25916e6 = Проверени { $a0 }: всички наистина без загуби
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} цвят акцент windows виолетово синьо зелено розово
 t-5a8b8e48 = { $a0 } цвят акцент windows виолетово синьо зелено розово
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} от {a1} · с проблем {a2}
-t-53e01cae = { $a0 } от { $a1 } · с проблем { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} шрифта
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Инструментална е
 # tr: Последна: {quando} · {a0} · версии: {a1}, с данни: {a2}, текста: {a3} · инструментални в ред: {a4}
 t-95a6ee6c = Последна: { $quando } · { $a0 } · версии: { $a1 }, с данни: { $a2 }, текста: { $a3 } · инструментални в ред: { $a4 }
 
-# pt: Arquivo danificado
-# tr: Повреден файл
-t-85dc69e2 = Повреден файл
-
 # pt: Arquivo íntegro
 # tr: Здрав файл
 t-bb6ceb89 = Здрав файл
 
+# pt: Buscar à mão
+# tr: Търсене ръчно
+t-22ac79f2 = Търсене ръчно
+
+# pt: Coleção conferida
+# tr: Колекцията е проверена
+t-3e7eca8e = Колекцията е проверена
+
+# pt: Com problema
+# tr: С проблем
+t-e5702288 = С проблем
+
+# pt: Conferir as novas sozinho
+# tr: Проверявай новите сам
+t-671a5dc4 = Проверявай новите сам
+
+# pt: Conferir se é sem perda de verdade
+# tr: Провери дали наистина е без загуби
+t-c06be522 = Провери дали наистина е без загуби
+
+# pt: Conferência parada
+# tr: Проверката е на пауза
+t-4491e829 = Проверката е на пауза
+
+# pt: Contando o que já foi conferido…
+# tr: Броим какво вече е проверено…
+t-0e32bd66 = Броим какво вече е проверено…
+
+# pt: Copiar a lista
+# tr: Копирай списъка
+t-1e0d9697 = Копирай списъка
+
 # pt: Desenhando o espectro…
 # tr: Рисуване на спектъра…
 t-007123be = Рисуване на спектъра…
+
+# pt: Desmarcar
+# tr: Махни избора
+t-eb52cf3d = Махни избора
+
+# pt: Desmarcar todos
+# tr: Махни всички отметки
+t-1a62c54c = Махни всички отметки
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Обявява {b} бита, а използва само {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Избери папка
 # tr: Този формат вече е със загуби: срязването на високите е нормално за него.
 t-55d52d5a = Този формат вече е със загуби: срязването на високите е нормално за него.
 
+# pt: Está bom, não avisar de novo
+# tr: Добре е, не ме предупреждавай пак
+t-029be921 = Добре е, не ме предупреждавай пак
+
+# pt: Estão bons, não avisar de novo
+# tr: Добри са, не ме предупреждавай пак
+t-7dbab81c = Добри са, не ме предупреждавай пак
+
 # pt: Integridade não conferida
 # tr: Целостта не е проверена
 t-5f1b4a07 = Целостта не е проверена
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Целостта не е проверена
 # tr: Четене на целия файл…
 t-0c46b52d = Четене на целия файл…
 
+# pt: Marcados como bons
+# tr: Маркирани като добри
+t-4c54eb85 = Маркирани като добри
+
+# pt: Marcar
+# tr: Маркирай
+t-047f1f6b = Маркирай
+
+# pt: Marcar todos
+# tr: Отметни всички
+t-1e1c83ae = Отметни всички
+
+# pt: Minha coleção
+# tr: Моята колекция
+t-782c3b22 = Моята колекция
+
+# pt: Nenhum FLAC falso
+# tr: Няма фалшиви FLAC
+t-f091dd7b = Няма фалшиви FLAC
+
 # pt: Nenhum arquivo com problema
 # tr: Няма файлове с проблеми
 t-7351cea8 = Няма файлове с проблеми
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Няма файлове, маркирани като добри
+t-3e52157e = Няма файлове, маркирани като добри
 
 # pt: Nenhum problema até agora
 # tr: Засега няма проблеми
 t-eaf5ba1f = Засега няма проблеми
 
+# pt: Nenhum suspeito
+# tr: Няма съмнителни
+t-c92f1b24 = Няма съмнителни
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Спектърът не можа да се нарисува: {e}
 t-ce5ddd57 = Спектърът не можа да се нарисува: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Всичко, което влиза в колекцията оттук нататък, се проверява, когато компютърът е свободен
+t-81a9a8c6 = Всичко, което влиза в колекцията оттук нататък, се проверява, когато компютърът е свободен
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Разглежда спектъра на всеки FLAC, WAV или AIFF в колекцията за конвертирани MP3. Можеш да спреш и да продължиш после
+t-28d260ba = Разглежда спектъра на всеки FLAC, WAV или AIFF в колекцията за конвертирани MP3. Можеш да спреш и да продължиш после
+
+# pt: Ouvir
+# tr: Слушай
+t-f9a3a9e2 = Слушай
+
+# pt: Pedido: ver na Esteira
+# tr: Заявка: виж в Конвейер
+t-4b321e1b = Заявка: виж в Конвейер
+
+# pt: Pedir versão melhor
+# tr: Поискай по-добра версия
+t-380f4f0f = Поискай по-добра версия
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Поискай по-добри версии на фалшивите FLAC ({n})
+t-f46c5502 = Поискай по-добри версии на фалшивите FLAC ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Поискай по-добри версии на маркираните ({n})
+t-d33590e2 = Поискай по-добри версии на маркираните ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Пусни песни или папка тук
 t-c85ff353 = Пусни песни или папка тук
 
+# pt: Suspeitos
+# tr: Съмнителни
+t-afbd8e1e = Съмнителни
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3, превърнат във FLAC, губи високите тонове и това личи в спектъра като прав срез горе. Проверката рисува цялата песен и казва какво е открила.
 t-ba3947c0 = MP3, превърнат във FLAC, губи високите тонове и това личи в спектъра като прав срез горе. Проверката рисува цялата песен и казва какво е открила.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Виж дали файл от която и да е папка наистина е без загуби. Нищо не се променя.
-t-f578d36a = Виж дали файл от която и да е папка наистина е без загуби. Нищо не се променя.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Виж дали музиката ти е наистина без загуби. Проверката не променя нищо.
+t-5670a20e = Виж дали музиката ти е наистина без загуби. Проверката не променя нищо.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Виж спектъра на съмнителните
+t-3518257d = Виж спектъра на съмнителните
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Каза, че е добре: няма да те предупреждавам пак
+t-96d0b70d = Каза, че е добре: няма да те предупреждавам пак
+
+# pt: Voltar a avisar
+# tr: Предупреждавай пак
+t-d33d004a = Предупреждавай пак
+
+# pt: está bom para você
+# tr: добре за теб
+t-f6d50bd0 = добре за теб
+
+# pt: nenhum problema
+# tr: без проблем
+t-6b3116b2 = без проблем
+
+# pt: por conferir: {n}
+# tr: за проверка: {n}
+t-ebd5621e = за проверка: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} от {a1} проверени
+t-f214b747 = { $a0 } от { $a1 } проверени
 
 # pt: {a0} de {a1} conferidos
 # tr: Проверени {a0} от {a1}
 t-f205acbd = Проверени { $a0 } от { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · няма проблеми
-t-6d3b79b8 = { $a0 } · няма проблеми
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · с проблем: {a1}
-t-1f77eef2 = { $a0 } · с проблем: { $a1 }
 
 # pt: {n} com problema
 # tr: {n} с проблеми
@@ -16865,9 +16929,25 @@ t-1fca34b3 = Пренебрегнати резултати: { $n }
 # tr: {n} резултата няма да се върнат
 t-65f35d7a = { $n } резултата няма да се върнат
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Проверени {a0}: всички наистина без загуби
+t-581998d4 = Проверени { $a0 }: всички наистина без загуби
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Проверени {a0}: фалшиви FLAC {a1}, съмнителни {a2}
+t-1caa78dd = Проверени { $a0 }: фалшиви FLAC { $a1 }, съмнителни { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: Там няма музикални файлове
 t-42cd2d0b = Там няма музикални файлове
+
+# pt: Não avisa de novo: {a0}
+# tr: Няма да предупреждавам пак: {a0}
+t-063ded86 = Няма да предупреждавам пак: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: В колекцията няма музика без загуби за проверка
+t-fd5ae2ef = В колекцията няма музика без загуби за проверка
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Взети са първите файлове на брой {a0}: това е границата за веднъж

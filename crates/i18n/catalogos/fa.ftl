@@ -1976,10 +1976,6 @@ t-ab5d87da = پسندیده‌ها
 # tr: صرف‌نظر
 t-98568a5a = صرف‌نظر
 
-# pt: Desmarcar todos
-# tr: لغو همه
-t-1a62c54c = لغو همه
-
 # pt: Desmarcar {x}
 # tr: لغو «{x}»
 t-b4d3d0bb = لغو «{ $x }»
@@ -2095,10 +2091,6 @@ t-318a6590 = پاک‌سازی روشن است: روی کامپیوتر، آنچ
 # pt: Marcados ({n})
 # tr: علامت‌خورده‌ها ({n})
 t-847b7e88 = علامت‌خورده‌ها ({ $n })
-
-# pt: Marcar todos
-# tr: علامت زدن همه
-t-1e1c83ae = علامت زدن همه
 
 # pt: Marcar {x}
 # tr: علامت زدن «{x}»
@@ -3215,6 +3207,14 @@ t-daf1ff5f = بسته audiophile-desktop.exe را ندارد
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
 t-0ed47a2c = بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
+
+# pt: O arquivo não está mais lá
+# tr: فایل دیگر آنجا نیست
+t-ef66dbf0 = فایل دیگر آنجا نیست
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: FLAC جعلی بین آهنگ‌های جدید: {n}
+t-cf52302b = FLAC جعلی بین آهنگ‌های جدید: { $n }
 
 # pt: Verificador
 # tr: بررسی‌کننده
@@ -5320,13 +5320,9 @@ t-aec9aa37 = خط پردازش خاموش است
 # tr: خط پردازش پاسخ نداد؛ دوباره امتحان کنید
 t-a057f85d = خط پردازش پاسخ نداد؛ دوباره امتحان کنید
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} بررسی شد: همه واقعاً بدون افت
-t-581998d4 = { $a0 } بررسی شد: همه واقعاً بدون افت
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} بررسی شد: {a1} FLAC جعلی و {a2} مشکوک
-t-1caa78dd = { $a0 } بررسی شد: { $a1 } FLAC جعلی و { $a2 } مشکوک
+# pt: Arquivo danificado
+# tr: فایل خراب
+t-85dc69e2 = فایل خراب
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = قبلاً از خط پردازش درخواست شده: در صف�
 # tr: فهرست کپی شد: {a0}
 t-fa9d666e = فهرست کپی شد: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: در مجموعه موسیقی بدون افتی برای بررسی نیست
-t-fd5ae2ef = در مجموعه موسیقی بدون افتی برای بررسی نیست
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek وصل نیست
-t-b5f3f334 = Soulseek وصل نیست
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: افزونه دانلود روشن نیست و Soulseek وصل نیست
+t-f560d72f = افزونه دانلود روشن نیست و Soulseek وصل نیست
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: در جست‌وجوی نسخهٔ واقعاً بی‌اتلاف {a0}: نسخهٔ قدیمی فقط وقتی برداشته می‌شود که نسخهٔ جدید برسد و از بررسی بگذرد (در صفحهٔ خط پردازش دنبال کنید)
 t-213d6c56 = در جست‌وجوی نسخهٔ واقعاً بی‌اتلاف { $a0 }: نسخهٔ قدیمی فقط وقتی برداشته می‌شود که نسخهٔ جدید برسد و از بررسی بگذرد (در صفحهٔ خط پردازش دنبال کنید)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: در حال جستجوی نسخه بدون افت کیفیت {a0} هستیم: نسخه جدید وارد کتابخانه می‌شود و فایل تو همان‌جا می‌ماند
+t-81add93e = در حال جستجوی نسخه بدون افت کیفیت { $a0 } هستیم: نسخه جدید وارد کتابخانه می‌شود و فایل تو همان‌جا می‌ماند
 
 # pt: arquivo
 # tr: فایل
@@ -5359,10 +5355,6 @@ t-61f3db8d = فایل‌ها
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: جستجوی Soulseek برای انتخاب شما باز می‌شود
 t-038cef45 = { $falta }: جستجوی Soulseek برای انتخاب شما باز می‌شود
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: خط پردازش را روشن و به Soulseek وصل شوید
-t-10adb368 = { $falta }: خط پردازش را روشن و به Soulseek وصل شوید
 
 # pt: : 1 filtro, exato
 # tr: : ۱ فیلتر، دقیق
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = audiophile.exe کنار برنامه پیدا نشد تا پروف�
 # tr: تنظیمات ذخیره نشد: {e}
 t-c467f777 = تنظیمات ذخیره نشد: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek وصل نیست
+t-b5f3f334 = Soulseek وصل نیست
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: پروفایل «{nome}» اجرا نشد: {e}
 t-0212dc0f = پروفایل «{ $nome }» اجرا نشد: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = همه
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: به wishlist می‌رود: خط پردازش هر از گاهی دوباره تلاش می‌کند
 t-f6679fc1 = به wishlist می‌رود: خط پردازش هر از گاهی دوباره تلاش می‌کند
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: خط پردازش را روشن و به Soulseek وصل شوید
+t-10adb368 = { $falta }: خط پردازش را روشن و به Soulseek وصل شوید
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: جستجو چرخید و چیزی پیدا نکرد
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: خط پردازش دنبال نسخه واقعاً بدون افت کیفیت می‌گردد (در افزونه‌ها و Soulseek) و وقتی برسد و بررسی را بگذراند جایگزین می‌کند؛ نسخه قبلی به _substituidos می‌رود
-t-d3fb6316 = خط پردازش دنبال نسخه واقعاً بدون افت کیفیت می‌گردد (در افزونه‌ها و Soulseek) و وقتی برسد و بررسی را بگذراند جایگزین می‌کند؛ نسخه قبلی به _substituidos می‌رود
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: کتابخانه‌ی آن روز · {mb} MB
 t-04530aa2 = کتابخانه‌ی آن روز · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = هنگام ورود به Windows به‌صورت کوچک‌شده 
 # pt: Abrir a pasta de temas
 # tr: باز کردن پوشه پوسته‌ها
 t-c2eef1d4 = باز کردن پوشه پوسته‌ها
+
+# pt: Abrir o Verificador
+# tr: باز کردن بررسی‌کننده
+t-36d79b60 = باز کردن بررسی‌کننده
 
 # pt: Abrir o guia
 # tr: باز کردن راهنما
@@ -8937,10 +8937,6 @@ t-4039cd54 = خودش جستجو، دانلود، بررسی، سازمان‌د
 # tr: جستجوی متن ترانه در اینترنت
 t-0a3fc820 = جستجوی متن ترانه در اینترنت
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: جست‌وجو در Soulseek و انتخاب دستی
-t-264e017e = جست‌وجو در Soulseek و انتخاب دستی
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: هر پوشه یک آلبوم است: مناسب مجموعه‌هایی با برچسب‌های به‌هم‌ریخته
 t-afe49416 = هر پوشه یک آلبوم است: مناسب مجموعه‌هایی با برچسب‌های به‌هم‌ریخته
@@ -9025,17 +9021,9 @@ t-91cc4877 = اتصال با گوشی
 # tr: بررسی
 t-ec4c4717 = بررسی
 
-# pt: Conferir de novo
-# tr: بررسی دوباره
-t-973a5412 = بررسی دوباره
-
 # pt: Conferir integridade
 # tr: بررسی سلامت فایل‌ها
 t-65f747df = بررسی سلامت فایل‌ها
-
-# pt: Conferir se é sem perda de verdade
-# tr: بررسی اینکه واقعاً بدون افت است
-t-c06be522 = بررسی اینکه واقعاً بدون افت است
 
 # pt: Contas
 # tr: حساب‌ها
@@ -9056,10 +9044,6 @@ t-51a065fd = برنامه را در پوشه برنامه‌های شما کپی
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: در حال کپی پروفایل و خواندن برنامه‌های قدیمی
 t-78dd6ce3 = در حال کپی پروفایل و خواندن برنامه‌های قدیمی
-
-# pt: Copiar a lista
-# tr: کپی فهرست
-t-1e0d9697 = کپی فهرست
 
 # pt: Cor da capa
 # tr: رنگ کاور
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = نمایش آلبوم
 # tr: نمایش علاقه‌مندی‌ها
 t-8723fa51 = نمایش علاقه‌مندی‌ها
 
-# pt: Mostrar todos ({a0})
-# tr: نمایش همه ({a0})
-t-4c8ffd50 = نمایش همه ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: با باز شدن دوباره Audiophile تغییر می‌کند
 t-e2d72128 = با باز شدن دوباره Audiophile تغییر می‌کند
@@ -9661,10 +9641,6 @@ t-50ecc3cd = موزاییک بالای هر لیست پخش باز
 # tr: نام کامپیوتر
 t-ae30b322 = نام کامپیوتر
 
-# pt: O que fazer com eles
-# tr: با آن‌ها چه کنیم
-t-2d5a2469 = با آن‌ها چه کنیم
-
 # pt: O que forma um álbum
 # tr: آنچه یک آلبوم را می‌سازد
 t-8642aa40 = آنچه یک آلبوم را می‌سازد
@@ -9700,10 +9676,6 @@ t-0525edd6 = آیکون Audiophile کاور آنچه در حال پخش است �
 # pt: Olha o espectro atrás de corte de MP3
 # tr: طیف را برای برش MP3 بررسی می‌کند
 t-317dbf72 = طیف را برای برش MP3 بررسی می‌کند
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: طیف هر FLAC (و WAV، AIFF…) مجموعه را برای یافتن MP3 تبدیل‌شده نگاه می‌کند. ممکن است طول بکشد؛ چیزی تغییر نمی‌کند
-t-0286347f = طیف هر FLAC (و WAV، AIFF…) مجموعه را برای یافتن MP3 تبدیل‌شده نگاه می‌کند. ممکن است طول بکشد؛ چیزی تغییر نمی‌کند
 
 # pt: Onda na linha do tempo
 # tr: موج روی خط زمان
@@ -9816,14 +9788,6 @@ t-329aed8b = پوشه‌هایی که هرگز به گوشی نمی‌روند،
 # pt: Pastas que não vão
 # tr: پوشه‌هایی که نمی‌روند
 t-722401e2 = پوشه‌هایی که نمی‌روند
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: از خط پردازش درخواست شد: صفحهٔ خط پردازش را ببینید
-t-fe67f70d = از خط پردازش درخواست شد: صفحهٔ خط پردازش را ببینید
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: درخواست نسخهٔ واقعاً بی‌اتلاف از خط پردازش
-t-6d332ca9 = درخواست نسخهٔ واقعاً بی‌اتلاف از خط پردازش
 
 # pt: Pequenas
 # tr: کوچک
@@ -10069,10 +10033,6 @@ t-881ba71a = اندازه متن ترانه
 # tr: اندازه متن
 t-54d49e38 = اندازه متن
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: مشکوک‌ها هم ({a0} در مجموع)
-t-27ad5b9f = مشکوک‌ها هم ({ $a0 } در مجموع)
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: کلیدهای رسانه، پنل صدا و صفحه قفل
 t-43f992eb = کلیدهای رسانه، پنل صدا و صفحه قفل
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = هر چیز اینجا فوراً اعمال و ذخیره می‌�
 # tr: همه‌چیز با هم بزرگ می‌شود، روی مقیاس Windows · اکنون {a0}٪
 t-0319af46 = همه‌چیز با هم بزرگ می‌شود، روی مقیاس Windows · اکنون { $a0 }٪
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: همه‌چیز قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
-t-b7efc892 = همه‌چیز قبلاً از خط پردازش درخواست شده: در صفحهٔ خط پردازش دنبال کنید
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: همه‌چیز از این پس پوشهٔ {p} را استفاده می‌کند. هیچ فایلی از جایش خارج نمی‌شود و می‌توان بازگرداند.
 t-63976daf = همه‌چیز از این پس پوشهٔ { $p } را استفاده می‌کند. هیچ فایلی از جایش خارج نمی‌شود و می‌توان بازگرداند.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 و V2: نرخ متغیر (V0 بهترین)؛ پیش‌فرض { $
 # pt: Ver
 # tr: دیدن
 t-e4bb0022 = دیدن
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: نسخهٔ بی‌اتلاف FLACهای جعلی ({a0})
-t-ae8bc49e = نسخهٔ بی‌اتلاف FLACهای جعلی ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: نسخه {a0} · بازسازی با Rust
@@ -10309,21 +10261,9 @@ t-0976818c = listening profile rich presence شنیدن پروفایل
 # tr: scrobbling love profile account اسکراب‌لینگ علاقه پروفایل حساب
 t-04298155 = scrobbling love profile account اسکراب‌لینگ علاقه پروفایل حساب
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} بررسی شد · {a1} با مشکل (پایین)
-t-59918071 = { $a0 } بررسی شد · { $a1 } با مشکل (پایین)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} بررسی شد: همه واقعاً بدون افت
-t-d25916e6 = { $a0 } بررسی شد: همه واقعاً بدون افت
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} color accent windows violet blue green pink رنگ تأکید
 t-5a8b8e48 = { $a0 } color accent windows violet blue green pink رنگ تأکید
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} از {a1} · {a2} با مشکل
-t-53e01cae = { $a0 } از { $a1 } · { $a2 } با مشکل
 
 # pt: {a0} fontes
 # tr: {a0} فونت
@@ -15645,17 +15585,53 @@ t-652bb0e3 = بی‌کلام است
 # tr: آخرین: {quando} · {a0} · {a1} نسخه، {a2} با داده، {a3} متن · {a4} بی‌کلام تأیید شد
 t-95a6ee6c = آخرین: { $quando } · { $a0 } · { $a1 } نسخه، { $a2 } با داده، { $a3 } متن · { $a4 } بی‌کلام تأیید شد
 
-# pt: Arquivo danificado
-# tr: فایل خراب
-t-85dc69e2 = فایل خراب
-
 # pt: Arquivo íntegro
 # tr: فایل سالم
 t-bb6ceb89 = فایل سالم
 
+# pt: Buscar à mão
+# tr: جستجوی دستی
+t-22ac79f2 = جستجوی دستی
+
+# pt: Coleção conferida
+# tr: کتابخانه بررسی شد
+t-3e7eca8e = کتابخانه بررسی شد
+
+# pt: Com problema
+# tr: با مشکل
+t-e5702288 = با مشکل
+
+# pt: Conferir as novas sozinho
+# tr: بررسی خودکار آهنگ‌های جدید
+t-671a5dc4 = بررسی خودکار آهنگ‌های جدید
+
+# pt: Conferir se é sem perda de verdade
+# tr: بررسی اینکه واقعاً بدون افت است
+t-c06be522 = بررسی اینکه واقعاً بدون افت است
+
+# pt: Conferência parada
+# tr: بررسی متوقف است
+t-4491e829 = بررسی متوقف است
+
+# pt: Contando o que já foi conferido…
+# tr: در حال شمردن آنچه بررسی شده…
+t-0e32bd66 = در حال شمردن آنچه بررسی شده…
+
+# pt: Copiar a lista
+# tr: کپی فهرست
+t-1e0d9697 = کپی فهرست
+
 # pt: Desenhando o espectro…
 # tr: در حال رسم طیف…
 t-007123be = در حال رسم طیف…
+
+# pt: Desmarcar
+# tr: لغو انتخاب
+t-eb52cf3d = لغو انتخاب
+
+# pt: Desmarcar todos
+# tr: لغو همه
+t-1a62c54c = لغو همه
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: {b} بیت اعلام کرده اما تنها {u} به کار می‌برد
@@ -15673,6 +15649,14 @@ t-fc6f2773 = انتخاب پوشه
 # tr: این قالب خودش با اتلاف است: بریدگی صداهای زیر در آن عادی است.
 t-55d52d5a = این قالب خودش با اتلاف است: بریدگی صداهای زیر در آن عادی است.
 
+# pt: Está bom, não avisar de novo
+# tr: خوب است، دیگر هشدار نده
+t-029be921 = خوب است، دیگر هشدار نده
+
+# pt: Estão bons, não avisar de novo
+# tr: خوب‌اند، دیگر هشدار نده
+t-7dbab81c = خوب‌اند، دیگر هشدار نده
+
 # pt: Integridade não conferida
 # tr: سلامت بررسی نشد
 t-5f1b4a07 = سلامت بررسی نشد
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = سلامت بررسی نشد
 # tr: در حال خواندن کل فایل…
 t-0c46b52d = در حال خواندن کل فایل…
 
+# pt: Marcados como bons
+# tr: علامت‌خورده به‌عنوان خوب
+t-4c54eb85 = علامت‌خورده به‌عنوان خوب
+
+# pt: Marcar
+# tr: علامت‌گذاری
+t-047f1f6b = علامت‌گذاری
+
+# pt: Marcar todos
+# tr: علامت زدن همه
+t-1e1c83ae = علامت زدن همه
+
+# pt: Minha coleção
+# tr: مجموعهٔ من
+t-782c3b22 = مجموعهٔ من
+
+# pt: Nenhum FLAC falso
+# tr: FLAC جعلی‌ای نیست
+t-f091dd7b = FLAC جعلی‌ای نیست
+
 # pt: Nenhum arquivo com problema
 # tr: فایلی با مشکل نیست
 t-7351cea8 = فایلی با مشکل نیست
+
+# pt: Nenhum arquivo marcado como bom
+# tr: فایلی به‌عنوان خوب علامت نخورده
+t-3e52157e = فایلی به‌عنوان خوب علامت نخورده
 
 # pt: Nenhum problema até agora
 # tr: تا اینجا مشکلی نیست
 t-eaf5ba1f = تا اینجا مشکلی نیست
 
+# pt: Nenhum suspeito
+# tr: مشکوکی نیست
+t-c92f1b24 = مشکوکی نیست
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: رسم طیف ممکن نشد: {e}
 t-ce5ddd57 = رسم طیف ممکن نشد: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: هر آهنگی که از این به بعد وارد کتابخانه شود، وقتی رایانه بیکار است بررسی می‌شود
+t-81a9a8c6 = هر آهنگی که از این به بعد وارد کتابخانه شود، وقتی رایانه بیکار است بررسی می‌شود
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: طیف هر فایل FLAC، WAV یا AIFF کتابخانه را برای MP3 تبدیل‌شده بررسی می‌کند. می‌توانی متوقف کنی و بعداً ادامه بدهی
+t-28d260ba = طیف هر فایل FLAC، WAV یا AIFF کتابخانه را برای MP3 تبدیل‌شده بررسی می‌کند. می‌توانی متوقف کنی و بعداً ادامه بدهی
+
+# pt: Ouvir
+# tr: پخش
+t-f9a3a9e2 = پخش
+
+# pt: Pedido: ver na Esteira
+# tr: درخواست: مشاهده در خط پردازش
+t-4b321e1b = درخواست: مشاهده در خط پردازش
+
+# pt: Pedir versão melhor
+# tr: درخواست نسخه بهتر
+t-380f4f0f = درخواست نسخه بهتر
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: درخواست نسخه بهتر برای FLAC های جعلی ({n})
+t-f46c5502 = درخواست نسخه بهتر برای FLAC های جعلی ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: درخواست نسخه بهتر برای علامت‌خورده‌ها ({n})
+t-d33590e2 = درخواست نسخه بهتر برای علامت‌خورده‌ها ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: آهنگ‌ها یا یک پوشه را اینجا رها کنید
 t-c85ff353 = آهنگ‌ها یا یک پوشه را اینجا رها کنید
 
+# pt: Suspeitos
+# tr: مشکوک‌ها
+t-afbd8e1e = مشکوک‌ها
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 تبدیل‌شده به FLAC صداهای زیر را از دست می‌دهد و این در طیف به شکل بریدگی صافی در بالا دیده می‌شود. بررسی‌کننده کل قطعه را رسم می‌کند و می‌گوید چه یافته است.
 t-ba3947c0 = MP3 تبدیل‌شده به FLAC صداهای زیر را از دست می‌دهد و این در طیف به شکل بریدگی صافی در بالا دیده می‌شود. بررسی‌کننده کل قطعه را رسم می‌کند و می‌گوید چه یافته است.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: ببینید فایلی از هر پوشه واقعاً بی‌اتلاف است یا نه. چیزی تغییر نمی‌کند.
-t-f578d36a = ببینید فایلی از هر پوشه واقعاً بی‌اتلاف است یا نه. چیزی تغییر نمی‌کند.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: ببین موسیقی‌ات واقعاً بدون افت کیفیت است یا نه. بررسی چیزی را تغییر نمی‌دهد.
+t-5670a20e = ببین موسیقی‌ات واقعاً بدون افت کیفیت است یا نه. بررسی چیزی را تغییر نمی‌دهد.
+
+# pt: Ver o espectro dos suspeitos
+# tr: مشاهده طیف مشکوک‌ها
+t-3518257d = مشاهده طیف مشکوک‌ها
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: گفتی خوب است: دیگر هشدار نده
+t-96d0b70d = گفتی خوب است: دیگر هشدار نده
+
+# pt: Voltar a avisar
+# tr: دوباره هشدار بده
+t-d33d004a = دوباره هشدار بده
+
+# pt: está bom para você
+# tr: برای تو خوب است
+t-f6d50bd0 = برای تو خوب است
+
+# pt: nenhum problema
+# tr: مشکلی نیست
+t-6b3116b2 = مشکلی نیست
+
+# pt: por conferir: {n}
+# tr: باقی‌مانده برای بررسی: {n}
+t-ebd5621e = باقی‌مانده برای بررسی: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} از {a1} بررسی شد
+t-f214b747 = { $a0 } از { $a1 } بررسی شد
 
 # pt: {a0} de {a1} conferidos
 # tr: {a0} از {a1} بررسی شد
 t-f205acbd = { $a0 } از { $a1 } بررسی شد
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · بدون مشکل
-t-6d3b79b8 = { $a0 } · بدون مشکل
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} دارای مشکل
-t-1f77eef2 = { $a0 } · { $a1 } دارای مشکل
 
 # pt: {n} com problema
 # tr: {n} با مشکل
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } نتیجه نادیده گرفته شد
 # tr: {n} نتیجه دیگر برنمی‌گردد
 t-65f35d7a = { $n } نتیجه دیگر برنمی‌گردد
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} بررسی شد: همه واقعاً بدون افت
+t-581998d4 = { $a0 } بررسی شد: همه واقعاً بدون افت
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} بررسی شد: {a1} FLAC جعلی و {a2} مشکوک
+t-1caa78dd = { $a0 } بررسی شد: { $a1 } FLAC جعلی و { $a2 } مشکوک
+
 # pt: Nenhum arquivo de música aí
 # tr: آنجا فایل موسیقی نیست
 t-42cd2d0b = آنجا فایل موسیقی نیست
+
+# pt: Não avisa de novo: {a0}
+# tr: دیگر هشدار نمی‌دهد: {a0}
+t-063ded86 = دیگر هشدار نمی‌دهد: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: در مجموعه موسیقی بدون افتی برای بررسی نیست
+t-fd5ae2ef = در مجموعه موسیقی بدون افتی برای بررسی نیست
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: {a0} فایل نخست برداشته شد: سقف هر بار همین است

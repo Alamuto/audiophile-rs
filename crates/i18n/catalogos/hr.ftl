@@ -1976,10 +1976,6 @@ t-ab5d87da = Lajkovi
 # tr: Odbaci
 t-98568a5a = Odbaci
 
-# pt: Desmarcar todos
-# tr: Odznači sve
-t-1a62c54c = Odznači sve
-
 # pt: Desmarcar {x}
 # tr: Odznači {x}
 t-b4d3d0bb = Odznači { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = Čišćenje uključeno: na PC-u odlazi odavde ono što je došlo pr
 # pt: Marcados ({n})
 # tr: Označeno ({n})
 t-847b7e88 = Označeno ({ $n })
-
-# pt: Marcar todos
-# tr: Označi sve
-t-1e1c83ae = Označi sve
 
 # pt: Marcar {x}
 # tr: Označi {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = paket ne sadrži audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: paket nema valjan potpis izdavača; ništa nije instalirano
 t-0ed47a2c = paket nema valjan potpis izdavača; ništa nije instalirano
+
+# pt: O arquivo não está mais lá
+# tr: Datoteka više nije tu
+t-ef66dbf0 = Datoteka više nije tu
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Lažni FLAC-ovi među novim pjesmama: {n}
+t-cf52302b = Lažni FLAC-ovi među novim pjesmama: { $n }
 
 # pt: Verificador
 # tr: Provjera
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Pipeline je isključen
 # tr: Pipeline nije odgovorio; pokušajte ponovno
 t-a057f85d = Pipeline nije odgovorio; pokušajte ponovno
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Provjereno {a0}: sve doista bez gubitaka
-t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Provjereno {a0}: lažni FLAC {a1}, sumnjivi {a2}
-t-1caa78dd = Provjereno { $a0 }: lažni FLAC { $a1 }, sumnjivi { $a2 }
+# pt: Arquivo danificado
+# tr: Oštećena datoteka
+t-85dc69e2 = Oštećena datoteka
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Već zatraženo od pipelinea: pratite na zaslonu Pipeline
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Već zatraženo od pipelinea: pratite na zaslonu Pipeline
 # tr: Popis kopiran: {a0}
 t-fa9d666e = Popis kopiran: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: U zbirci nema glazbe bez gubitaka za provjeru
-t-fd5ae2ef = U zbirci nema glazbe bez gubitaka za provjeru
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek nije povezan
-t-b5f3f334 = Soulseek nije povezan
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Nijedan dodatak za preuzimanje nije uključen, a Soulseek nije spojen
+t-f560d72f = Nijedan dodatak za preuzimanje nije uključen, a Soulseek nije spojen
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Traženje stvarno bez gubitaka verzije {a0}: stara odlazi tek kad nova stigne i prođe provjeru (pratite na zaslonu Pipeline)
 t-213d6c56 = Traženje stvarno bez gubitaka verzije { $a0 }: stara odlazi tek kad nova stigne i prođe provjeru (pratite na zaslonu Pipeline)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Tražimo verziju bez gubitaka za {a0}: nova ide u zbirku, a tvoja datoteka ostaje gdje jest
+t-81add93e = Tražimo verziju bez gubitaka za { $a0 }: nova ide u zbirku, a tvoja datoteka ostaje gdje jest
 
 # pt: arquivo
 # tr: datoteka
@@ -5359,10 +5355,6 @@ t-61f3db8d = datoteke
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: otvaram Soulseek pretragu da odaberete
 t-038cef45 = { $falta }: otvaram Soulseek pretragu da odaberete
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: uključite pipeline i spojite se na Soulseek
-t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 filtar, točno
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Nisam pronašao audiophile.exe pokraj aplikacije za pokretanje prof
 # tr: Postavke nisu spremljene: {e}
 t-c467f777 = Postavke nisu spremljene: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek nije povezan
+t-b5f3f334 = Soulseek nije povezan
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profil “{nome}” nije pokrenut: {e}
 t-0212dc0f = Profil “{ $nome }” nije pokrenut: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Sve
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Ide na wishlist: pipeline povremeno pokušava ponovno
 t-f6679fc1 = Ide na wishlist: pipeline povremeno pokušava ponovno
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: uključite pipeline i spojite se na Soulseek
+t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Pretraga se vrtjela u krug i ništa nije pronašla
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Pipeline traži stvarno bezgubitnu verziju (u tvojim dodacima i na Soulseeku), zamjenjuje je kad stigne i prođe provjeru; stara ide u _substituidos
-t-d3fb6316 = Pipeline traži stvarno bezgubitnu verziju (u tvojim dodacima i na Soulseeku), zamjenjuje je kad stigne i prođe provjeru; stara ide u _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Biblioteka kakva je bila tog dana · {mb} MB
 t-04530aa2 = Biblioteka kakva je bila tog dana · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Otvara se minimiziran pri prijavi u Windows
 # pt: Abrir a pasta de temas
 # tr: Otvori mapu tema
 t-c2eef1d4 = Otvori mapu tema
+
+# pt: Abrir o Verificador
+# tr: Otvori Provjeru
+t-36d79b60 = Otvori Provjeru
 
 # pt: Abrir o guia
 # tr: Otvori vodič
@@ -8937,10 +8937,6 @@ t-4039cd54 = Sama traži, preuzima, provjerava, organizira i pretvara
 # tr: Traži tekstove na internetu
 t-0a3fc820 = Traži tekstove na internetu
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Traži na Soulseeku i odaberi ručno
-t-264e017e = Traži na Soulseeku i odaberi ručno
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Svaka mapa je album: dobro za zbirke s neurednim oznakama
 t-afe49416 = Svaka mapa je album: dobro za zbirke s neurednim oznakama
@@ -9025,17 +9021,9 @@ t-91cc4877 = Veza s telefonom
 # tr: Provjeri
 t-ec4c4717 = Provjeri
 
-# pt: Conferir de novo
-# tr: Provjeri ponovno
-t-973a5412 = Provjeri ponovno
-
 # pt: Conferir integridade
 # tr: Provjeri cjelovitost
 t-65f747df = Provjeri cjelovitost
-
-# pt: Conferir se é sem perda de verdade
-# tr: Provjeri je li doista bez gubitaka
-t-c06be522 = Provjeri je li doista bez gubitaka
 
 # pt: Contas
 # tr: Računi
@@ -9056,10 +9044,6 @@ t-51a065fd = Kopira aplikaciju u vašu mapu programa, dodaje je u izbornik Start
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopiranje profila i čitanje starih aplikacija
 t-78dd6ce3 = Kopiranje profila i čitanje starih aplikacija
-
-# pt: Copiar a lista
-# tr: Kopiraj popis
-t-1e0d9697 = Kopiraj popis
 
 # pt: Cor da capa
 # tr: Boja omota
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Prikaži album
 # tr: Prikaži voljene
 t-8723fa51 = Prikaži voljene
 
-# pt: Mostrar todos ({a0})
-# tr: Prikaži sve ({a0})
-t-4c8ffd50 = Prikaži sve ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Mijenja se pri ponovnom otvaranju aplikacije Audiophile
 t-e2d72128 = Mijenja se pri ponovnom otvaranju aplikacije Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Mozaik na vrhu svake otvorene playliste
 # tr: Naziv računala
 t-ae30b322 = Naziv računala
 
-# pt: O que fazer com eles
-# tr: Što s njima
-t-2d5a2469 = Što s njima
-
 # pt: O que forma um álbum
 # tr: Što čini album
 t-8642aa40 = Što čini album
@@ -9700,10 +9676,6 @@ t-0525edd6 = Ikona Audiophilea prikazuje naslovnicu onoga što svira; za popis, 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Promatra spektar tražeći MP3 odrez
 t-317dbf72 = Promatra spektar tražeći MP3 odrez
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Pregledava spektar svakog FLAC-a (i WAV, AIFF…) u zbirci tražeći pretvorene MP3-ove. Može potrajati; ništa se ne mijenja
-t-0286347f = Pregledava spektar svakog FLAC-a (i WAV, AIFF…) u zbirci tražeći pretvorene MP3-ove. Može potrajati; ništa se ne mijenja
 
 # pt: Onda na linha do tempo
 # tr: Val na vremenskoj crti
@@ -9816,14 +9788,6 @@ t-329aed8b = Mape koje nikad ne idu na telefon, čak i uz "sve"
 # pt: Pastas que não vão
 # tr: Mape koje ne idu
 t-722401e2 = Mape koje ne idu
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Zatraženo od pipelinea: vidi zaslon Pipeline
-t-fe67f70d = Zatraženo od pipelinea: vidi zaslon Pipeline
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Zatraži od pipelinea stvarno verziju bez gubitaka
-t-6d332ca9 = Zatraži od pipelinea stvarno verziju bez gubitaka
 
 # pt: Pequenas
 # tr: Male
@@ -10069,10 +10033,6 @@ t-881ba71a = Veličina teksta pjesme
 # tr: Veličina teksta
 t-54d49e38 = Veličina teksta
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: I sumnjive (ukupno {a0})
-t-27ad5b9f = I sumnjive (ukupno { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Medijske tipke, ploča glasnoće i zaključani zaslon
 t-43f992eb = Medijske tipke, ploča glasnoće i zaključani zaslon
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Sve ovdje vrijedi odmah i sprema se.
 # tr: Sve raste zajedno, povrh skaliranja sustava Windows · sada {a0} %
 t-0319af46 = Sve raste zajedno, povrh skaliranja sustava Windows · sada { $a0 } %
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Sve je već zatraženo od pipelinea: pratite na zaslonu Pipeline
-t-b7efc892 = Sve je već zatraženo od pipelinea: pratite na zaslonu Pipeline
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Sve sada koristi mapu {p}. Nijedna datoteka ne napušta svoje mjesto, i moguće je poništiti.
 t-63976daf = Sve sada koristi mapu { $p }. Nijedna datoteka ne napušta svoje mjesto, i moguće je poništiti.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 i V2: promjenjivi bitrate (V0 je najbolji); zadano { $q }
 # pt: Ver
 # tr: Prikaži
 t-e4bb0022 = Prikaži
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Verzija bez gubitaka lažnih FLAC-ova ({a0})
-t-ae8bc49e = Verzija bez gubitaka lažnih FLAC-ova ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verzija {a0} · prerada u Rustu
@@ -10309,21 +10261,9 @@ t-0976818c = slušanje profil rich presence
 # tr: scrobbling voljeno profil račun
 t-04298155 = scrobbling voljeno profil račun
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Provjereno {a0} · s problemom {a1} (ispod)
-t-59918071 = Provjereno { $a0 } · s problemom { $a1 } (ispod)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Provjereno {a0}: sve doista bez gubitaka
-t-d25916e6 = Provjereno { $a0 }: sve doista bez gubitaka
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} boja naglasak windows ljubičasta plava zelena ružičasta
 t-5a8b8e48 = { $a0 } boja naglasak windows ljubičasta plava zelena ružičasta
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} od {a1} · s problemom {a2}
-t-53e01cae = { $a0 } od { $a1 } · s problemom { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} fontova
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Instrumentalna je
 # tr: Zadnja: {quando} · {a0} · verzija: {a1}, s podacima: {a2}, tekstova: {a3} · instrumentalnih u redu: {a4}
 t-95a6ee6c = Zadnja: { $quando } · { $a0 } · verzija: { $a1 }, s podacima: { $a2 }, tekstova: { $a3 } · instrumentalnih u redu: { $a4 }
 
-# pt: Arquivo danificado
-# tr: Oštećena datoteka
-t-85dc69e2 = Oštećena datoteka
-
 # pt: Arquivo íntegro
 # tr: Ispravna datoteka
 t-bb6ceb89 = Ispravna datoteka
 
+# pt: Buscar à mão
+# tr: Traži ručno
+t-22ac79f2 = Traži ručno
+
+# pt: Coleção conferida
+# tr: Zbirka provjerena
+t-3e7eca8e = Zbirka provjerena
+
+# pt: Com problema
+# tr: S problemom
+t-e5702288 = S problemom
+
+# pt: Conferir as novas sozinho
+# tr: Automatski provjeravaj nove
+t-671a5dc4 = Automatski provjeravaj nove
+
+# pt: Conferir se é sem perda de verdade
+# tr: Provjeri je li doista bez gubitaka
+t-c06be522 = Provjeri je li doista bez gubitaka
+
+# pt: Conferência parada
+# tr: Provjera pauzirana
+t-4491e829 = Provjera pauzirana
+
+# pt: Contando o que já foi conferido…
+# tr: Brojim što je već provjereno…
+t-0e32bd66 = Brojim što je već provjereno…
+
+# pt: Copiar a lista
+# tr: Kopiraj popis
+t-1e0d9697 = Kopiraj popis
+
 # pt: Desenhando o espectro…
 # tr: Crtanje spektra…
 t-007123be = Crtanje spektra…
+
+# pt: Desmarcar
+# tr: Odznači
+t-eb52cf3d = Odznači
+
+# pt: Desmarcar todos
+# tr: Odznači sve
+t-1a62c54c = Odznači sve
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Navodi {b} bita, a koristi samo {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Odaberi mapu
 # tr: Ovaj format već ima gubitke: rez u visokim tonovima kod njega je normalan.
 t-55d52d5a = Ovaj format već ima gubitke: rez u visokim tonovima kod njega je normalan.
 
+# pt: Está bom, não avisar de novo
+# tr: U redu je, ne upozoravaj više
+t-029be921 = U redu je, ne upozoravaj više
+
+# pt: Estão bons, não avisar de novo
+# tr: U redu su, ne upozoravaj više
+t-7dbab81c = U redu su, ne upozoravaj više
+
 # pt: Integridade não conferida
 # tr: Ispravnost nije provjerena
 t-5f1b4a07 = Ispravnost nije provjerena
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Ispravnost nije provjerena
 # tr: Čitanje cijele datoteke…
 t-0c46b52d = Čitanje cijele datoteke…
 
+# pt: Marcados como bons
+# tr: Označeno kao dobro
+t-4c54eb85 = Označeno kao dobro
+
+# pt: Marcar
+# tr: Označi
+t-047f1f6b = Označi
+
+# pt: Marcar todos
+# tr: Označi sve
+t-1e1c83ae = Označi sve
+
+# pt: Minha coleção
+# tr: Moja zbirka
+t-782c3b22 = Moja zbirka
+
+# pt: Nenhum FLAC falso
+# tr: Nema lažnih FLAC-ova
+t-f091dd7b = Nema lažnih FLAC-ova
+
 # pt: Nenhum arquivo com problema
 # tr: Nema datoteka s problemima
 t-7351cea8 = Nema datoteka s problemima
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Nijedna datoteka nije označena kao dobra
+t-3e52157e = Nijedna datoteka nije označena kao dobra
 
 # pt: Nenhum problema até agora
 # tr: Zasad nema problema
 t-eaf5ba1f = Zasad nema problema
 
+# pt: Nenhum suspeito
+# tr: Nema sumnjivih
+t-c92f1b24 = Nema sumnjivih
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Nije moguće nacrtati spektar: {e}
 t-ce5ddd57 = Nije moguće nacrtati spektar: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Sve što od sada uđe u zbirku provjerit će se kad je računalo slobodno
+t-81a9a8c6 = Sve što od sada uđe u zbirku provjerit će se kad je računalo slobodno
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Gleda spektar svakog FLAC-a, WAV-a ili AIFF-a u zbirci tražeći pretvorene MP3-e. Možeš stati i nastaviti kasnije
+t-28d260ba = Gleda spektar svakog FLAC-a, WAV-a ili AIFF-a u zbirci tražeći pretvorene MP3-e. Možeš stati i nastaviti kasnije
+
+# pt: Ouvir
+# tr: Slušaj
+t-f9a3a9e2 = Slušaj
+
+# pt: Pedido: ver na Esteira
+# tr: Zatraženo: pogledaj u Pipelineu
+t-4b321e1b = Zatraženo: pogledaj u Pipelineu
+
+# pt: Pedir versão melhor
+# tr: Zatraži bolju verziju
+t-380f4f0f = Zatraži bolju verziju
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Zatraži bolje verzije lažnih FLAC-ova ({n})
+t-f46c5502 = Zatraži bolje verzije lažnih FLAC-ova ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Zatraži bolje verzije označenih ({n})
+t-d33590e2 = Zatraži bolje verzije označenih ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Ispusti pjesme ili mapu ovdje
 t-c85ff353 = Ispusti pjesme ili mapu ovdje
 
+# pt: Suspeitos
+# tr: Sumnjivi
+t-afbd8e1e = Sumnjivi
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 pretvoren u FLAC gubi visoke tonove, što se u spektru vidi kao ravan rez pri vrhu. Provjera crta cijelu pjesmu i kaže što je našla.
 t-ba3947c0 = MP3 pretvoren u FLAC gubi visoke tonove, što se u spektru vidi kao ravan rez pri vrhu. Provjera crta cijelu pjesmu i kaže što je našla.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Provjeri je li datoteka stvarno bez gubitaka, iz bilo koje mape. Ništa se ne mijenja.
-t-f578d36a = Provjeri je li datoteka stvarno bez gubitaka, iz bilo koje mape. Ništa se ne mijenja.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Provjeri jesu li tvoje pjesme zaista bez gubitaka. Provjera ništa ne mijenja.
+t-5670a20e = Provjeri jesu li tvoje pjesme zaista bez gubitaka. Provjera ništa ne mijenja.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Pogledaj spektar sumnjivih
+t-3518257d = Pogledaj spektar sumnjivih
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Po tebi je u redu: neću više upozoravati
+t-96d0b70d = Po tebi je u redu: neću više upozoravati
+
+# pt: Voltar a avisar
+# tr: Upozoravaj ponovno
+t-d33d004a = Upozoravaj ponovno
+
+# pt: está bom para você
+# tr: u redu za tebe
+t-f6d50bd0 = u redu za tebe
+
+# pt: nenhum problema
+# tr: nema problema
+t-6b3116b2 = nema problema
+
+# pt: por conferir: {n}
+# tr: za provjeru: {n}
+t-ebd5621e = za provjeru: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} od {a1} provjereno
+t-f214b747 = { $a0 } od { $a1 } provjereno
 
 # pt: {a0} de {a1} conferidos
 # tr: Provjereno {a0} od {a1}
 t-f205acbd = Provjereno { $a0 } od { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · bez problema
-t-6d3b79b8 = { $a0 } · bez problema
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · s problemom: {a1}
-t-1f77eef2 = { $a0 } · s problemom: { $a1 }
 
 # pt: {n} com problema
 # tr: {n} s problemima
@@ -16865,9 +16929,25 @@ t-1fca34b3 = Zanemareno rezultata: { $n }
 # tr: {n} rezultata se više neće vratiti
 t-65f35d7a = { $n } rezultata se više neće vratiti
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Provjereno {a0}: sve doista bez gubitaka
+t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Provjereno {a0}: lažni FLAC {a1}, sumnjivi {a2}
+t-1caa78dd = Provjereno { $a0 }: lažni FLAC { $a1 }, sumnjivi { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: Ondje nema glazbenih datoteka
 t-42cd2d0b = Ondje nema glazbenih datoteka
+
+# pt: Não avisa de novo: {a0}
+# tr: Neće više upozoravati: {a0}
+t-063ded86 = Neće više upozoravati: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: U zbirci nema glazbe bez gubitaka za provjeru
+t-fd5ae2ef = U zbirci nema glazbe bez gubitaka za provjeru
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Uzete su prve datoteke, njih {a0}: to je ograničenje odjednom

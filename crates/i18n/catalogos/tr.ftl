@@ -1976,10 +1976,6 @@ t-ab5d87da = Beğenilenler
 # tr: Vazgeç
 t-98568a5a = Vazgeç
 
-# pt: Desmarcar todos
-# tr: Tümünün işaretini kaldır
-t-1a62c54c = Tümünün işaretini kaldır
-
 # pt: Desmarcar {x}
 # tr: {x} işaretini kaldır
 t-b4d3d0bb = { $x } işaretini kaldır
@@ -2095,10 +2091,6 @@ t-318a6590 = Temizleme açık: PC'de Tümü ile gelen ve { $n } aydır çalınma
 # pt: Marcados ({n})
 # tr: İşaretlenenler ({n})
 t-847b7e88 = İşaretlenenler ({ $n })
-
-# pt: Marcar todos
-# tr: Tümünü işaretle
-t-1e1c83ae = Tümünü işaretle
 
 # pt: Marcar {x}
 # tr: {x} işaretle
@@ -3215,6 +3207,14 @@ t-daf1ff5f = pakette audiophile-desktop.exe yok
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
 t-0ed47a2c = paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
+
+# pt: O arquivo não está mais lá
+# tr: Dosya artık orada değil
+t-ef66dbf0 = Dosya artık orada değil
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Yeni parçalar arasında sahte FLAC: {n}
+t-cf52302b = Yeni parçalar arasında sahte FLAC: { $n }
 
 # pt: Verificador
 # tr: Denetleyici
@@ -5320,13 +5320,9 @@ t-aec9aa37 = İşlem hattı kapalı
 # tr: İşlem hattı yanıt vermedi; tekrar deneyin
 t-a057f85d = İşlem hattı yanıt vermedi; tekrar deneyin
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} kontrol edildi: hepsi gerçekten kayıpsız
-t-581998d4 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} kontrol edildi: {a1} sahte FLAC ve {a2} şüpheli
-t-1caa78dd = { $a0 } kontrol edildi: { $a1 } sahte FLAC ve { $a2 } şüpheli
+# pt: Arquivo danificado
+# tr: Bozuk dosya
+t-85dc69e2 = Bozuk dosya
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: İşlem hattından zaten istendi: İşlem hattı ekranından izleyin
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = İşlem hattından zaten istendi: İşlem hattı ekranından izleyi
 # tr: Liste kopyalandı: {a0}
 t-fa9d666e = Liste kopyalandı: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Koleksiyonda kontrol edilecek kayıpsız müzik yok
-t-fd5ae2ef = Koleksiyonda kontrol edilecek kayıpsız müzik yok
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek bağlı değil
-t-b5f3f334 = Soulseek bağlı değil
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: İndirme eklentisi açık değil ve Soulseek bağlı değil
+t-f560d72f = İndirme eklentisi açık değil ve Soulseek bağlı değil
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: {a0} için gerçekten kayıpsız bir sürüm aranıyor: eskisi ancak yenisi gelip doğrulamayı geçince gider (İşlem hattı ekranından izleyin)
 t-213d6c56 = { $a0 } için gerçekten kayıpsız bir sürüm aranıyor: eskisi ancak yenisi gelip doğrulamayı geçince gider (İşlem hattı ekranından izleyin)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: {a0} için kayıpsız bir sürüm aranıyor: yenisi koleksiyona girer, dosyan olduğu yerde kalır
+t-81add93e = { $a0 } için kayıpsız bir sürüm aranıyor: yenisi koleksiyona girer, dosyan olduğu yerde kalır
 
 # pt: arquivo
 # tr: dosya
@@ -5359,10 +5355,6 @@ t-61f3db8d = dosya
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: seçebilmeniz için Soulseek araması açılıyor
 t-038cef45 = { $falta }: seçebilmeniz için Soulseek araması açılıyor
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: işlem hattını açın ve Soulseek'e bağlanın
-t-10adb368 = { $falta }: işlem hattını açın ve Soulseek'e bağlanın
 
 # pt: : 1 filtro, exato
 # tr: : 1 filtre, birebir
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Profili çalıştırmak için uygulamanın yanında audiophile.exe 
 # tr: Ayarlar kaydedilemedi: {e}
 t-c467f777 = Ayarlar kaydedilemedi: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek bağlı değil
+t-b5f3f334 = Soulseek bağlı değil
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: “{nome}” profili çalışmadı: {e}
 t-0212dc0f = “{ $nome }” profili çalışmadı: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Tümü
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: İstek listesine gider: işlem hattı arada bir yeniden dener
 t-f6679fc1 = İstek listesine gider: işlem hattı arada bir yeniden dener
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: işlem hattını açın ve Soulseek'e bağlanın
+t-10adb368 = { $falta }: işlem hattını açın ve Soulseek'e bağlanın
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Arama dönüp durdu ve hiçbir şey bulamadı
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 sa
 # tr: 6 sa
 t-b07506d9 = 6 sa
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: İşlem hattı gerçekten kayıpsız bir sürüm arar (plugin'lerinde ve Soulseek'te), o gelip kontrolden geçince değiştirir; eski olan _substituidos klasörüne gider
-t-d3fb6316 = İşlem hattı gerçekten kayıpsız bir sürüm arar (plugin'lerinde ve Soulseek'te), o gelip kontrolden geçince değiştirir; eski olan _substituidos klasörüne gider
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: O gündeki kitaplık · {mb} MB
 t-04530aa2 = O gündeki kitaplık · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Windows'a girişte simge durumunda açılır
 # pt: Abrir a pasta de temas
 # tr: Temalar klasörünü aç
 t-c2eef1d4 = Temalar klasörünü aç
+
+# pt: Abrir o Verificador
+# tr: Denetleyiciyi aç
+t-36d79b60 = Denetleyiciyi aç
 
 # pt: Abrir o guia
 # tr: Rehberi aç
@@ -8937,10 +8937,6 @@ t-4039cd54 = Kendiliğinden arar, indirir, denetler, düzenler ve dönüştürü
 # tr: Sözleri internette ara
 t-0a3fc820 = Sözleri internette ara
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Soulseek'te ara ve elle seç
-t-264e017e = Soulseek'te ara ve elle seç
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Her klasör bir albümdür: etiketleri dağınık koleksiyonlar için iyi
 t-afe49416 = Her klasör bir albümdür: etiketleri dağınık koleksiyonlar için iyi
@@ -9025,17 +9021,9 @@ t-91cc4877 = Telefon bağlantısı
 # tr: Denetle
 t-ec4c4717 = Denetle
 
-# pt: Conferir de novo
-# tr: Yeniden kontrol et
-t-973a5412 = Yeniden kontrol et
-
 # pt: Conferir integridade
 # tr: Bütünlüğü denetle
 t-65f747df = Bütünlüğü denetle
-
-# pt: Conferir se é sem perda de verdade
-# tr: Gerçekten kayıpsız mı kontrol et
-t-c06be522 = Gerçekten kayıpsız mı kontrol et
 
 # pt: Contas
 # tr: Hesaplar
@@ -9056,10 +9044,6 @@ t-51a065fd = Uygulamayı programlar klasörünüze kopyalar, Başlat menüsüne 
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Profil kopyalanıyor ve eski uygulamalar okunuyor
 t-78dd6ce3 = Profil kopyalanıyor ve eski uygulamalar okunuyor
-
-# pt: Copiar a lista
-# tr: Listeyi kopyala
-t-1e0d9697 = Listeyi kopyala
 
 # pt: Cor da capa
 # tr: Kapak rengi
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Albümü göster
 # tr: Beğenileri göster
 t-8723fa51 = Beğenileri göster
 
-# pt: Mostrar todos ({a0})
-# tr: Tümünü göster ({a0})
-t-4c8ffd50 = Tümünü göster ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophile yeniden açılınca değişir
 t-e2d72128 = Audiophile yeniden açılınca değişir
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Açık her çalma listesinin üstündeki mozaik
 # tr: Bilgisayarın adı
 t-ae30b322 = Bilgisayarın adı
 
-# pt: O que fazer com eles
-# tr: Bunlarla ne yapılsın
-t-2d5a2469 = Bunlarla ne yapılsın
-
 # pt: O que forma um álbum
 # tr: Albümü ne oluşturur
 t-8642aa40 = Albümü ne oluşturur
@@ -9700,10 +9676,6 @@ t-0525edd6 = Audiophile simgesi çalan şeyin kapağını gösterir; bir çalma 
 # pt: Olha o espectro atrás de corte de MP3
 # tr: MP3 kesimleri için spektruma bakar
 t-317dbf72 = MP3 kesimleri için spektruma bakar
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Koleksiyondaki her FLAC (ve WAV, AIFF…) dosyasının spektrumuna bakıp dönüştürülmüş MP3 arar. Uzun sürebilir; hiçbir şey değiştirilmez
-t-0286347f = Koleksiyondaki her FLAC (ve WAV, AIFF…) dosyasının spektrumuna bakıp dönüştürülmüş MP3 arar. Uzun sürebilir; hiçbir şey değiştirilmez
 
 # pt: Onda na linha do tempo
 # tr: Zaman çizelgesinde dalga
@@ -9816,14 +9788,6 @@ t-329aed8b = "Hepsi" seçili olsa bile asla telefona gitmeyen klasörler
 # pt: Pastas que não vão
 # tr: Gitmeyen klasörler
 t-722401e2 = Gitmeyen klasörler
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: İşlem hattından istendi: İşlem hattı ekranında görün
-t-fe67f70d = İşlem hattından istendi: İşlem hattı ekranında görün
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: İşlem hattından gerçekten kayıpsız bir sürüm iste
-t-6d332ca9 = İşlem hattından gerçekten kayıpsız bir sürüm iste
 
 # pt: Pequenas
 # tr: Küçük
@@ -10069,10 +10033,6 @@ t-881ba71a = Söz boyutu
 # tr: Metin boyutu
 t-54d49e38 = Metin boyutu
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Şüpheliler de (toplam {a0})
-t-27ad5b9f = Şüpheliler de (toplam { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Medya tuşları, ses paneli ve kilit ekranı
 t-43f992eb = Medya tuşları, ses paneli ve kilit ekranı
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Buradaki her şey hemen uygulanır ve kaydedilir.
 # tr: Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an %{a0}
 t-0319af46 = Her şey birlikte büyür, Windows ölçeğinin üstüne · şu an %{ $a0 }
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Her şey işlem hattından zaten istendi: İşlem hattı ekranından izleyin
-t-b7efc892 = Her şey işlem hattından zaten istendi: İşlem hattı ekranından izleyin
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Her şey artık {p} klasörünü kullanır. Hiçbir dosya yerinden çıkmaz ve geri alınabilir.
 t-63976daf = Her şey artık { $p } klasörünü kullanır. Hiçbir dosya yerinden çıkmaz ve geri alınabilir.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 ve V2: değişken bit hızı (V0 en iyisi); varsayılan { $q }
 # pt: Ver
 # tr: Göster
 t-e4bb0022 = Göster
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Sahte FLAC'ların kayıpsız sürümü ({a0})
-t-ae8bc49e = Sahte FLAC'ların kayıpsız sürümü ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Sürüm {a0} · Rust ile yeniden yazım
@@ -10309,21 +10261,9 @@ t-0976818c = dinliyor profil rich presence
 # tr: scrobbling beğen profil hesap
 t-04298155 = scrobbling beğen profil hesap
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} kontrol edildi · {a1} sorunlu (aşağıda)
-t-59918071 = { $a0 } kontrol edildi · { $a1 } sorunlu (aşağıda)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} kontrol edildi: hepsi gerçekten kayıpsız
-t-d25916e6 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} renk vurgu windows mor mavi yeşil pembe
 t-5a8b8e48 = { $a0 } renk vurgu windows mor mavi yeşil pembe
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} / {a1} · {a2} sorunlu
-t-53e01cae = { $a0 } / { $a1 } · { $a2 } sorunlu
 
 # pt: {a0} fontes
 # tr: {a0} yazı tipi
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Enstrümantal
 # tr: Son: {quando} · {a0} · {a1} sürüm, {a2} veri ile, {a3} şarkı sözü · {a4} enstrümantal uygun
 t-95a6ee6c = Son: { $quando } · { $a0 } · { $a1 } sürüm, { $a2 } veri ile, { $a3 } şarkı sözü · { $a4 } enstrümantal uygun
 
-# pt: Arquivo danificado
-# tr: Bozuk dosya
-t-85dc69e2 = Bozuk dosya
-
 # pt: Arquivo íntegro
 # tr: Sağlam dosya
 t-bb6ceb89 = Sağlam dosya
 
+# pt: Buscar à mão
+# tr: Elle ara
+t-22ac79f2 = Elle ara
+
+# pt: Coleção conferida
+# tr: Koleksiyon denetlendi
+t-3e7eca8e = Koleksiyon denetlendi
+
+# pt: Com problema
+# tr: Sorunlu
+t-e5702288 = Sorunlu
+
+# pt: Conferir as novas sozinho
+# tr: Yenileri kendiliğinden denetle
+t-671a5dc4 = Yenileri kendiliğinden denetle
+
+# pt: Conferir se é sem perda de verdade
+# tr: Gerçekten kayıpsız mı kontrol et
+t-c06be522 = Gerçekten kayıpsız mı kontrol et
+
+# pt: Conferência parada
+# tr: Denetim duraklatıldı
+t-4491e829 = Denetim duraklatıldı
+
+# pt: Contando o que já foi conferido…
+# tr: Daha önce denetlenenler sayılıyor…
+t-0e32bd66 = Daha önce denetlenenler sayılıyor…
+
+# pt: Copiar a lista
+# tr: Listeyi kopyala
+t-1e0d9697 = Listeyi kopyala
+
 # pt: Desenhando o espectro…
 # tr: Spektrum çiziliyor…
 t-007123be = Spektrum çiziliyor…
+
+# pt: Desmarcar
+# tr: Seçimi kaldır
+t-eb52cf3d = Seçimi kaldır
+
+# pt: Desmarcar todos
+# tr: Tümünün işaretini kaldır
+t-1a62c54c = Tümünün işaretini kaldır
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: {b} bit diyor ama yalnızca {u} kullanıyor
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Klasör seç
 # tr: Bu biçim zaten kayıplı: tizlerdeki kesilme bunda normaldir.
 t-55d52d5a = Bu biçim zaten kayıplı: tizlerdeki kesilme bunda normaldir.
 
+# pt: Está bom, não avisar de novo
+# tr: Sorun yok, bir daha uyarma
+t-029be921 = Sorun yok, bir daha uyarma
+
+# pt: Estão bons, não avisar de novo
+# tr: Sorun yok, bir daha uyarma
+t-7dbab81c = Sorun yok, bir daha uyarma
+
 # pt: Integridade não conferida
 # tr: Bütünlük denetlenmedi
 t-5f1b4a07 = Bütünlük denetlenmedi
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Bütünlük denetlenmedi
 # tr: Dosyanın tamamı okunuyor…
 t-0c46b52d = Dosyanın tamamı okunuyor…
 
+# pt: Marcados como bons
+# tr: İyi olarak işaretlendi
+t-4c54eb85 = İyi olarak işaretlendi
+
+# pt: Marcar
+# tr: İşaretle
+t-047f1f6b = İşaretle
+
+# pt: Marcar todos
+# tr: Tümünü işaretle
+t-1e1c83ae = Tümünü işaretle
+
+# pt: Minha coleção
+# tr: Koleksiyonum
+t-782c3b22 = Koleksiyonum
+
+# pt: Nenhum FLAC falso
+# tr: Sahte FLAC yok
+t-f091dd7b = Sahte FLAC yok
+
 # pt: Nenhum arquivo com problema
 # tr: Sorunlu dosya yok
 t-7351cea8 = Sorunlu dosya yok
+
+# pt: Nenhum arquivo marcado como bom
+# tr: İyi olarak işaretlenmiş dosya yok
+t-3e52157e = İyi olarak işaretlenmiş dosya yok
 
 # pt: Nenhum problema até agora
 # tr: Şimdilik sorun yok
 t-eaf5ba1f = Şimdilik sorun yok
 
+# pt: Nenhum suspeito
+# tr: Şüpheli yok
+t-c92f1b24 = Şüpheli yok
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Spektrum çizilemedi: {e}
 t-ce5ddd57 = Spektrum çizilemedi: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Bundan sonra koleksiyona giren her şey, bilgisayar boştayken denetlenir
+t-81a9a8c6 = Bundan sonra koleksiyona giren her şey, bilgisayar boştayken denetlenir
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Koleksiyondaki her FLAC, WAV ve AIFF dosyasının spektrumuna bakar, dönüştürülmüş MP3 var mı diye. Durdurup sonra devam edebilirsin
+t-28d260ba = Koleksiyondaki her FLAC, WAV ve AIFF dosyasının spektrumuna bakar, dönüştürülmüş MP3 var mı diye. Durdurup sonra devam edebilirsin
+
+# pt: Ouvir
+# tr: Dinle
+t-f9a3a9e2 = Dinle
+
+# pt: Pedido: ver na Esteira
+# tr: İstendi: İşlem hattında gör
+t-4b321e1b = İstendi: İşlem hattında gör
+
+# pt: Pedir versão melhor
+# tr: Daha iyi sürüm iste
+t-380f4f0f = Daha iyi sürüm iste
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Sahte FLAC'lerin daha iyi sürümlerini iste ({n})
+t-f46c5502 = Sahte FLAC'lerin daha iyi sürümlerini iste ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: İşaretlilerin daha iyi sürümlerini iste ({n})
+t-d33590e2 = İşaretlilerin daha iyi sürümlerini iste ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Şarkıları ya da bir klasörü buraya bırak
 t-c85ff353 = Şarkıları ya da bir klasörü buraya bırak
 
+# pt: Suspeitos
+# tr: Şüpheliler
+t-afbd8e1e = Şüpheliler
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: FLAC'a çevrilen MP3 tizlerini kaybeder ve bu, spektrumun üstünde düz bir kesik olarak görünür. Denetleyici parçanın tamamını çizer ve ne bulduğunu söyler.
 t-ba3947c0 = FLAC'a çevrilen MP3 tizlerini kaybeder ve bu, spektrumun üstünde düz bir kesik olarak görünür. Denetleyici parçanın tamamını çizer ve ne bulduğunu söyler.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Herhangi bir klasördeki dosyanın gerçekten kayıpsız olup olmadığına bak. Hiçbir şey değişmez.
-t-f578d36a = Herhangi bir klasördeki dosyanın gerçekten kayıpsız olup olmadığına bak. Hiçbir şey değişmez.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Müziğin gerçekten kayıpsız mı, bir bak. Denetleme hiçbir şeyi değiştirmez.
+t-5670a20e = Müziğin gerçekten kayıpsız mı, bir bak. Denetleme hiçbir şeyi değiştirmez.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Şüphelilerin spektrumuna bak
+t-3518257d = Şüphelilerin spektrumuna bak
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: İyi dediğini söyledin: bir daha uyarmayacağım
+t-96d0b70d = İyi dediğini söyledin: bir daha uyarmayacağım
+
+# pt: Voltar a avisar
+# tr: Yeniden uyar
+t-d33d004a = Yeniden uyar
+
+# pt: está bom para você
+# tr: senin için iyi
+t-f6d50bd0 = senin için iyi
+
+# pt: nenhum problema
+# tr: sorun yok
+t-6b3116b2 = sorun yok
+
+# pt: por conferir: {n}
+# tr: denetlenecek: {n}
+t-ebd5621e = denetlenecek: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} / {a1} denetlendi
+t-f214b747 = { $a0 } / { $a1 } denetlendi
 
 # pt: {a0} de {a1} conferidos
 # tr: {a0} / {a1} denetlendi
 t-f205acbd = { $a0 } / { $a1 } denetlendi
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · sorun yok
-t-6d3b79b8 = { $a0 } · sorun yok
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} sorunlu
-t-1f77eef2 = { $a0 } · { $a1 } sorunlu
 
 # pt: {n} com problema
 # tr: {n} sorunlu
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } sonuç yok sayıldı
 # tr: {n} sonuç bir daha dönmeyecek
 t-65f35d7a = { $n } sonuç bir daha dönmeyecek
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} kontrol edildi: hepsi gerçekten kayıpsız
+t-581998d4 = { $a0 } kontrol edildi: hepsi gerçekten kayıpsız
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} kontrol edildi: {a1} sahte FLAC ve {a2} şüpheli
+t-1caa78dd = { $a0 } kontrol edildi: { $a1 } sahte FLAC ve { $a2 } şüpheli
+
 # pt: Nenhum arquivo de música aí
 # tr: Orada müzik dosyası yok
 t-42cd2d0b = Orada müzik dosyası yok
+
+# pt: Não avisa de novo: {a0}
+# tr: Bir daha uyarmaz: {a0}
+t-063ded86 = Bir daha uyarmaz: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Koleksiyonda kontrol edilecek kayıpsız müzik yok
+t-fd5ae2ef = Koleksiyonda kontrol edilecek kayıpsız müzik yok
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: İlk {a0} dosya alındı: tek seferde sınır bu

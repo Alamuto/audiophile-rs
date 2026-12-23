@@ -1976,10 +1976,6 @@ t-ab5d87da = אהבתי
 # tr: ביטול
 t-98568a5a = ביטול
 
-# pt: Desmarcar todos
-# tr: בטל את כולם
-t-1a62c54c = בטל את כולם
-
 # pt: Desmarcar {x}
 # tr: בטל את «{x}»
 t-b4d3d0bb = בטל את «{ $x }»
@@ -2095,10 +2091,6 @@ t-318a6590 = ניקוי פעיל: במחשב, מה שהגיע דרך «הכול�
 # pt: Marcados ({n})
 # tr: מסומנים ({n})
 t-847b7e88 = מסומנים ({ $n })
-
-# pt: Marcar todos
-# tr: סמן הכול
-t-1e1c83ae = סמן הכול
 
 # pt: Marcar {x}
 # tr: סמן את «{x}»
@@ -3215,6 +3207,14 @@ t-daf1ff5f = בחבילה אין את audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
 t-0ed47a2c = לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
+
+# pt: O arquivo não está mais lá
+# tr: הקובץ כבר לא שם
+t-ef66dbf0 = הקובץ כבר לא שם
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: FLAC מזויפים בין השירים החדשים: {n}
+t-cf52302b = FLAC מזויפים בין השירים החדשים: { $n }
 
 # pt: Verificador
 # tr: בודק
@@ -5320,13 +5320,9 @@ t-aec9aa37 = פס הייצור כבוי
 # tr: פס הייצור לא הגיב; נסו שוב
 t-a057f85d = פס הייצור לא הגיב; נסו שוב
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: נבדקו {a0}: כולם באמת ללא אובדן
-t-581998d4 = נבדקו { $a0 }: כולם באמת ללא אובדן
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: נבדקו {a0}: FLAC מזויפים {a1}, חשודים {a2}
-t-1caa78dd = נבדקו { $a0 }: FLAC מזויפים { $a1 }, חשודים { $a2 }
+# pt: Arquivo danificado
+# tr: קובץ פגום
+t-85dc69e2 = קובץ פגום
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = כבר התבקש מפס הייצור: אפשר לעקוב במסך
 # tr: הרשימה הועתקה: {a0}
 t-fa9d666e = הרשימה הועתקה: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: אין באוסף מוזיקה ללא אובדן לבדיקה
-t-fd5ae2ef = אין באוסף מוזיקה ללא אובדן לבדיקה
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek לא מחובר
-t-b5f3f334 = Soulseek לא מחובר
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: אין תוסף הורדה פעיל, ו-Soulseek לא מחובר
+t-f560d72f = אין תוסף הורדה פעיל, ו-Soulseek לא מחובר
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: מחפש גרסה ללא אובדן אמיתית של {a0}: הישנה יוצאת רק כשהחדשה מגיעה ועוברת את הבדיקה (אפשר לעקוב במסך פס הייצור)
 t-213d6c56 = מחפש גרסה ללא אובדן אמיתית של { $a0 }: הישנה יוצאת רק כשהחדשה מגיעה ועוברת את הבדיקה (אפשר לעקוב במסך פס הייצור)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: מחפשים גרסה ללא אובדן של {a0}: החדשה נכנסת לאוסף, והקובץ שלך נשאר במקומו
+t-81add93e = מחפשים גרסה ללא אובדן של { $a0 }: החדשה נכנסת לאוסף, והקובץ שלך נשאר במקומו
 
 # pt: arquivo
 # tr: קובץ
@@ -5359,10 +5355,6 @@ t-61f3db8d = קבצים
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: פותח את החיפוש ב-Soulseek כדי שתבחרו
 t-038cef45 = { $falta }: פותח את החיפוש ב-Soulseek כדי שתבחרו
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: הפעילו את פס הייצור והתחברו ל-Soulseek
-t-10adb368 = { $falta }: הפעילו את פס הייצור והתחברו ל-Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : מסנן אחד, במדויק
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = לא נמצא audiophile.exe ליד האפליקציה להרצת �
 # tr: ההגדרות לא נשמרו: {e}
 t-c467f777 = ההגדרות לא נשמרו: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek לא מחובר
+t-b5f3f334 = Soulseek לא מחובר
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: הפרופיל “{nome}” לא רץ: {e}
 t-0212dc0f = הפרופיל “{ $nome }” לא רץ: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = הכול
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: עובר לרשימת המשאלות: פס הייצור מנסה שוב מדי פעם
 t-f6679fc1 = עובר לרשימת המשאלות: פס הייצור מנסה שוב מדי פעם
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: הפעילו את פס הייצור והתחברו ל-Soulseek
+t-10adb368 = { $falta }: הפעילו את פס הייצור והתחברו ל-Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: החיפוש הסתובב בלי סוף ולא מצא כלום
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 שע׳
 # tr: 6 שע׳
 t-b07506d9 = 6 שע׳
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: פס הייצור מחפש גרסה נטולת אובדן באמת (בתוספים שלך וב-Soulseek) ומחליף אותה כשהיא מגיעה ועוברת את הבדיקה; הישנה עוברת ל-_substituidos
-t-d3fb6316 = פס הייצור מחפש גרסה נטולת אובדן באמת (בתוספים שלך וב-Soulseek) ומחליף אותה כשהיא מגיעה ועוברת את הבדיקה; הישנה עוברת ל-_substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: הספרייה כפי שהייתה ביום הזה · {mb} MB
 t-04530aa2 = הספרייה כפי שהייתה ביום הזה · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = נפתח ממוזער בכניסה ל-Windows
 # pt: Abrir a pasta de temas
 # tr: פתיחת תיקיית ערכות הנושא
 t-c2eef1d4 = פתיחת תיקיית ערכות הנושא
+
+# pt: Abrir o Verificador
+# tr: פתיחת הבודק
+t-36d79b60 = פתיחת הבודק
 
 # pt: Abrir o guia
 # tr: פתח את המדריך
@@ -8937,10 +8937,6 @@ t-4039cd54 = מחפש, מוריד, בודק, מארגן וממיר מעצמו
 # tr: חיפוש מילים באינטרנט
 t-0a3fc820 = חיפוש מילים באינטרנט
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: חיפוש ב-Soulseek ובחירה ידנית
-t-264e017e = חיפוש ב-Soulseek ובחירה ידנית
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: כל תיקייה היא אלבום: מתאים לאוספים עם תגיות מבולגנות
 t-afe49416 = כל תיקייה היא אלבום: מתאים לאוספים עם תגיות מבולגנות
@@ -9025,17 +9021,9 @@ t-91cc4877 = חיבור לטלפון
 # tr: בדיקה
 t-ec4c4717 = בדיקה
 
-# pt: Conferir de novo
-# tr: בדיקה חוזרת
-t-973a5412 = בדיקה חוזרת
-
 # pt: Conferir integridade
 # tr: בדיקת תקינות
 t-65f747df = בדיקת תקינות
-
-# pt: Conferir se é sem perda de verdade
-# tr: לבדוק אם זה באמת ללא אובדן
-t-c06be522 = לבדוק אם זה באמת ללא אובדן
 
 # pt: Contas
 # tr: חשבונות
@@ -9056,10 +9044,6 @@ t-51a065fd = מעתיק את האפליקציה לתיקיית התוכנות ש
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: מעתיק את הפרופיל וקורא את האפליקציות הישנות
 t-78dd6ce3 = מעתיק את הפרופיל וקורא את האפליקציות הישנות
-
-# pt: Copiar a lista
-# tr: העתקת הרשימה
-t-1e0d9697 = העתקת הרשימה
 
 # pt: Cor da capa
 # tr: צבע העטיפה
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = הצגת האלבום
 # tr: הצגת ה"אהבתי"
 t-8723fa51 = הצגת ה"אהבתי"
 
-# pt: Mostrar todos ({a0})
-# tr: הצג הכול ({a0})
-t-4c8ffd50 = הצג הכול ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: משתנה בפתיחה מחדש של Audiophile
 t-e2d72128 = משתנה בפתיחה מחדש של Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = הפסיפס בראש כל פלייליסט פתוח
 # tr: שם המחשב
 t-ae30b322 = שם המחשב
 
-# pt: O que fazer com eles
-# tr: מה לעשות איתם
-t-2d5a2469 = מה לעשות איתם
-
 # pt: O que forma um álbum
 # tr: מה יוצר אלבום
 t-8642aa40 = מה יוצר אלבום
@@ -9700,10 +9676,6 @@ t-0525edd6 = סמל Audiophile מציג את העטיפה של מה שמתנגן
 # pt: Olha o espectro atrás de corte de MP3
 # tr: בודק את הספקטרום לאיתור חיתוך של MP3
 t-317dbf72 = בודק את הספקטרום לאיתור חיתוך של MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: בודק את הספקטרום של כל FLAC (וגם WAV, AIFF…) באוסף כדי למצוא MP3 שהומר. עשוי לקחת זמן; שום דבר לא משתנה
-t-0286347f = בודק את הספקטרום של כל FLAC (וגם WAV, AIFF…) באוסף כדי למצוא MP3 שהומר. עשוי לקחת זמן; שום דבר לא משתנה
 
 # pt: Onda na linha do tempo
 # tr: גל בציר הזמן
@@ -9816,14 +9788,6 @@ t-329aed8b = תיקיות שלעולם לא עוברות לטלפון, גם עם
 # pt: Pastas que não vão
 # tr: תיקיות שלא נשלחות
 t-722401e2 = תיקיות שלא נשלחות
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: התבקש מפס הייצור: ראו במסך פס הייצור
-t-fe67f70d = התבקש מפס הייצור: ראו במסך פס הייצור
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: לבקש מפס הייצור גרסה ללא אובדן אמיתית
-t-6d332ca9 = לבקש מפס הייצור גרסה ללא אובדן אמיתית
 
 # pt: Pequenas
 # tr: קטנים
@@ -10069,10 +10033,6 @@ t-881ba71a = גודל המילים
 # tr: גודל הטקסט
 t-54d49e38 = גודל הטקסט
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: גם החשודים ({a0} בסך הכול)
-t-27ad5b9f = גם החשודים ({ $a0 } בסך הכול)
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: מקשי מדיה, חלונית עוצמת הקול ומסך הנעילה
 t-43f992eb = מקשי מדיה, חלונית עוצמת הקול ומסך הנעילה
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = כל מה שכאן חל מיד ונשמר.
 # tr: הכול גדל יחד, מעל קנה המידה של Windows · כעת {a0}%
 t-0319af46 = הכול גדל יחד, מעל קנה המידה של Windows · כעת { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: הכול כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
-t-b7efc892 = הכול כבר התבקש מפס הייצור: אפשר לעקוב במסך פס הייצור
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: הכול משתמש כעת בתיקייה {p}. אף קובץ לא יוצא ממקומו, ואפשר לבטל.
 t-63976daf = הכול משתמש כעת בתיקייה { $p }. אף קובץ לא יוצא ממקומו, ואפשר לבטל.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 ו-V2: קצב משתנה (V0 הטוב ביותר); ברירת מ
 # pt: Ver
 # tr: הצגה
 t-e4bb0022 = הצגה
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: גרסה ללא אובדן של קובצי ה-FLAC המזויפים ({a0})
-t-ae8bc49e = גרסה ללא אובדן של קובצי ה-FLAC המזויפים ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: גרסה {a0} · בנייה מחדש ב-Rust
@@ -10309,21 +10261,9 @@ t-0976818c = מאזין פרופיל rich presence
 # tr: סקרובלינג אהבתי פרופיל חשבון
 t-04298155 = סקרובלינג אהבתי פרופיל חשבון
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: נבדקו {a0} · עם בעיה: {a1} (למטה)
-t-59918071 = נבדקו { $a0 } · עם בעיה: { $a1 } (למטה)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: נבדקו {a0}: כולם באמת ללא אובדן
-t-d25916e6 = נבדקו { $a0 }: כולם באמת ללא אובדן
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} צבע בולט windows סגול כחול ירוק ורוד
 t-5a8b8e48 = { $a0 } צבע בולט windows סגול כחול ירוק ורוד
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} מתוך {a1} · עם בעיה: {a2}
-t-53e01cae = { $a0 } מתוך { $a1 } · עם בעיה: { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} גופנים
@@ -15645,17 +15585,53 @@ t-652bb0e3 = זו אינסטרומנטלית
 # tr: אחרון: {quando} · {a0} · {a1} גרסאות, {a2} עם נתונים, {a3} עם מילים · {a4} אינסטרומנטליות תקינות
 t-95a6ee6c = אחרון: { $quando } · { $a0 } · { $a1 } גרסאות, { $a2 } עם נתונים, { $a3 } עם מילים · { $a4 } אינסטרומנטליות תקינות
 
-# pt: Arquivo danificado
-# tr: קובץ פגום
-t-85dc69e2 = קובץ פגום
-
 # pt: Arquivo íntegro
 # tr: קובץ תקין
 t-bb6ceb89 = קובץ תקין
 
+# pt: Buscar à mão
+# tr: חיפוש ידני
+t-22ac79f2 = חיפוש ידני
+
+# pt: Coleção conferida
+# tr: האוסף נבדק
+t-3e7eca8e = האוסף נבדק
+
+# pt: Com problema
+# tr: עם בעיה
+t-e5702288 = עם בעיה
+
+# pt: Conferir as novas sozinho
+# tr: בדיקת החדשים אוטומטית
+t-671a5dc4 = בדיקת החדשים אוטומטית
+
+# pt: Conferir se é sem perda de verdade
+# tr: לבדוק אם זה באמת ללא אובדן
+t-c06be522 = לבדוק אם זה באמת ללא אובדן
+
+# pt: Conferência parada
+# tr: הבדיקה מושהית
+t-4491e829 = הבדיקה מושהית
+
+# pt: Contando o que já foi conferido…
+# tr: סופרים מה כבר נבדק…
+t-0e32bd66 = סופרים מה כבר נבדק…
+
+# pt: Copiar a lista
+# tr: העתקת הרשימה
+t-1e0d9697 = העתקת הרשימה
+
 # pt: Desenhando o espectro…
 # tr: מציירים את הספקטרום…
 t-007123be = מציירים את הספקטרום…
+
+# pt: Desmarcar
+# tr: ביטול בחירה
+t-eb52cf3d = ביטול בחירה
+
+# pt: Desmarcar todos
+# tr: בטל את כולם
+t-1a62c54c = בטל את כולם
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: מוצהר {b} ביט, אבל בשימוש רק {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = בחירת תיקייה
 # tr: הפורמט הזה הוא ממילא עם אובדן: חיתוך הצלילים הגבוהים רגיל בו.
 t-55d52d5a = הפורמט הזה הוא ממילא עם אובדן: חיתוך הצלילים הגבוהים רגיל בו.
 
+# pt: Está bom, não avisar de novo
+# tr: בסדר, אל תזהיר שוב
+t-029be921 = בסדר, אל תזהיר שוב
+
+# pt: Estão bons, não avisar de novo
+# tr: הם בסדר, אל תזהיר שוב
+t-7dbab81c = הם בסדר, אל תזהיר שוב
+
 # pt: Integridade não conferida
 # tr: התקינות לא נבדקה
 t-5f1b4a07 = התקינות לא נבדקה
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = התקינות לא נבדקה
 # tr: קוראים את כל הקובץ…
 t-0c46b52d = קוראים את כל הקובץ…
 
+# pt: Marcados como bons
+# tr: סומנו כטובים
+t-4c54eb85 = סומנו כטובים
+
+# pt: Marcar
+# tr: סימון
+t-047f1f6b = סימון
+
+# pt: Marcar todos
+# tr: סמן הכול
+t-1e1c83ae = סמן הכול
+
+# pt: Minha coleção
+# tr: האוסף שלי
+t-782c3b22 = האוסף שלי
+
+# pt: Nenhum FLAC falso
+# tr: אין FLAC מזויפים
+t-f091dd7b = אין FLAC מזויפים
+
 # pt: Nenhum arquivo com problema
 # tr: אין קבצים עם בעיות
 t-7351cea8 = אין קבצים עם בעיות
+
+# pt: Nenhum arquivo marcado como bom
+# tr: אין קובץ שסומן כטוב
+t-3e52157e = אין קובץ שסומן כטוב
 
 # pt: Nenhum problema até agora
 # tr: אין בעיות עד עכשיו
 t-eaf5ba1f = אין בעיות עד עכשיו
 
+# pt: Nenhum suspeito
+# tr: אין חשודים
+t-c92f1b24 = אין חשודים
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: לא ניתן לצייר את הספקטרום: {e}
 t-ce5ddd57 = לא ניתן לצייר את הספקטרום: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: כל מה שייכנס לאוסף מעכשיו ייבדק כשהמחשב פנוי
+t-81a9a8c6 = כל מה שייכנס לאוסף מעכשיו ייבדק כשהמחשב פנוי
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: בודק את הספקטרום של כל קובץ FLAC, WAV או AIFF באוסף כדי לזהות MP3 שהומרו. אפשר לעצור ולהמשיך אחר כך
+t-28d260ba = בודק את הספקטרום של כל קובץ FLAC, WAV או AIFF באוסף כדי לזהות MP3 שהומרו. אפשר לעצור ולהמשיך אחר כך
+
+# pt: Ouvir
+# tr: האזנה
+t-f9a3a9e2 = האזנה
+
+# pt: Pedido: ver na Esteira
+# tr: בקשה: לראות בפס הייצור
+t-4b321e1b = בקשה: לראות בפס הייצור
+
+# pt: Pedir versão melhor
+# tr: בקש גרסה טובה יותר
+t-380f4f0f = בקש גרסה טובה יותר
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: בקש גרסאות טובות יותר של ה-FLAC המזויפים ({n})
+t-f46c5502 = בקש גרסאות טובות יותר של ה-FLAC המזויפים ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: בקש גרסאות טובות יותר של המסומנים ({n})
+t-d33590e2 = בקש גרסאות טובות יותר של המסומנים ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: יש לשחרר כאן שירים או תיקייה
 t-c85ff353 = יש לשחרר כאן שירים או תיקייה
 
+# pt: Suspeitos
+# tr: חשודים
+t-afbd8e1e = חשודים
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 שהומר ל-FLAC מאבד את הצלילים הגבוהים, ובספקטרום זה נראה כחיתוך ישר למעלה. הבודק מצייר את כל הרצועה ואומר מה מצא.
 t-ba3947c0 = MP3 שהומר ל-FLAC מאבד את הצלילים הגבוהים, ובספקטרום זה נראה כחיתוך ישר למעלה. הבודק מצייר את כל הרצועה ואומר מה מצא.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: בדקו אם קובץ הוא באמת ללא אובדן, מכל תיקייה. שום דבר לא משתנה.
-t-f578d36a = בדקו אם קובץ הוא באמת ללא אובדן, מכל תיקייה. שום דבר לא משתנה.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: בדוק אם המוזיקה שלך באמת ללא אובדן. הבדיקה לא משנה שום דבר.
+t-5670a20e = בדוק אם המוזיקה שלך באמת ללא אובדן. הבדיקה לא משנה שום דבר.
+
+# pt: Ver o espectro dos suspeitos
+# tr: הצג את הספקטרום של החשודים
+t-3518257d = הצג את הספקטרום של החשודים
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: אמרת שזה בסדר: לא נזהיר שוב
+t-96d0b70d = אמרת שזה בסדר: לא נזהיר שוב
+
+# pt: Voltar a avisar
+# tr: הזהר שוב
+t-d33d004a = הזהר שוב
+
+# pt: está bom para você
+# tr: בסדר בשבילך
+t-f6d50bd0 = בסדר בשבילך
+
+# pt: nenhum problema
+# tr: בלי בעיה
+t-6b3116b2 = בלי בעיה
+
+# pt: por conferir: {n}
+# tr: נותרו לבדיקה: {n}
+t-ebd5621e = נותרו לבדיקה: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: נבדקו {a0} מתוך {a1}
+t-f214b747 = נבדקו { $a0 } מתוך { $a1 }
 
 # pt: {a0} de {a1} conferidos
 # tr: נבדקו {a0} מתוך {a1}
 t-f205acbd = נבדקו { $a0 } מתוך { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · אין בעיות
-t-6d3b79b8 = { $a0 } · אין בעיות
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} עם בעיה
-t-1f77eef2 = { $a0 } · { $a1 } עם בעיה
 
 # pt: {n} com problema
 # tr: {n} עם בעיות
@@ -16865,9 +16929,25 @@ t-1fca34b3 = { $n } תוצאות הוסתרו
 # tr: {n} תוצאות לא יחזרו עוד
 t-65f35d7a = { $n } תוצאות לא יחזרו עוד
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: נבדקו {a0}: כולם באמת ללא אובדן
+t-581998d4 = נבדקו { $a0 }: כולם באמת ללא אובדן
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: נבדקו {a0}: FLAC מזויפים {a1}, חשודים {a2}
+t-1caa78dd = נבדקו { $a0 }: FLAC מזויפים { $a1 }, חשודים { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: אין שם קובצי מוזיקה
 t-42cd2d0b = אין שם קובצי מוזיקה
+
+# pt: Não avisa de novo: {a0}
+# tr: לא יזהיר שוב: {a0}
+t-063ded86 = לא יזהיר שוב: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: אין באוסף מוזיקה ללא אובדן לבדיקה
+t-fd5ae2ef = אין באוסף מוזיקה ללא אובדן לבדיקה
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: נלקחו {a0} הקבצים הראשונים: זו המגבלה לפעם אחת

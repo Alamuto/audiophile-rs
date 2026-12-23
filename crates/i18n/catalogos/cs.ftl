@@ -1976,10 +1976,6 @@ t-ab5d87da = Lajky
 # tr: Zahodit
 t-98568a5a = Zahodit
 
-# pt: Desmarcar todos
-# tr: Odznačit všechny
-t-1a62c54c = Odznačit všechny
-
 # pt: Desmarcar {x}
 # tr: Odznačit {x}
 t-b4d3d0bb = Odznačit { $x }
@@ -2095,10 +2091,6 @@ t-318a6590 = Čištění zapnuto: na PC odejde odsud to, co přišlo přes Vše 
 # pt: Marcados ({n})
 # tr: Zaškrtnuto ({n})
 t-847b7e88 = Zaškrtnuto ({ $n })
-
-# pt: Marcar todos
-# tr: Zaškrtnout vše
-t-1e1c83ae = Zaškrtnout vše
 
 # pt: Marcar {x}
 # tr: Zaškrtnout {x}
@@ -3215,6 +3207,14 @@ t-daf1ff5f = balíček neobsahuje audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
 t-0ed47a2c = balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
+
+# pt: O arquivo não está mais lá
+# tr: Soubor už tu není
+t-ef66dbf0 = Soubor už tu není
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Falešné FLAC mezi novými skladbami: {n}
+t-cf52302b = Falešné FLAC mezi novými skladbami: { $n }
 
 # pt: Verificador
 # tr: Kontrola
@@ -5320,13 +5320,9 @@ t-aec9aa37 = Pipeline je vypnutá
 # tr: Pipeline neodpověděla; zkuste to znovu
 t-a057f85d = Pipeline neodpověděla; zkuste to znovu
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Zkontrolováno {a0}: všechny opravdu bezeztrátové
-t-581998d4 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Zkontrolováno {a0}: falešné FLAC {a1}, podezřelé {a2}
-t-1caa78dd = Zkontrolováno { $a0 }: falešné FLAC { $a1 }, podezřelé { $a2 }
+# pt: Arquivo danificado
+# tr: Poškozený soubor
+t-85dc69e2 = Poškozený soubor
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Už požádáno v pipeline: sledujte na obrazovce Pipeline
@@ -5336,17 +5332,17 @@ t-5f7d0da0 = Už požádáno v pipeline: sledujte na obrazovce Pipeline
 # tr: Seznam zkopírován: {a0}
 t-fa9d666e = Seznam zkopírován: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Ve sbírce není žádná bezeztrátová hudba ke kontrole
-t-fd5ae2ef = Ve sbírce není žádná bezeztrátová hudba ke kontrole
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek není připojen
-t-b5f3f334 = Soulseek není připojen
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Není zapnutý plugin pro stahování a Soulseek není připojen
+t-f560d72f = Není zapnutý plugin pro stahování a Soulseek není připojen
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Hledání skutečně bezeztrátové verze {a0}: stará odejde, až nová dorazí a projde kontrolou (sledujte na obrazovce Pipeline)
 t-213d6c56 = Hledání skutečně bezeztrátové verze { $a0 }: stará odejde, až nová dorazí a projde kontrolou (sledujte na obrazovce Pipeline)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Hledáme bezeztrátovou verzi {a0}: nová skončí ve sbírce a tvůj soubor zůstane, kde je
+t-81add93e = Hledáme bezeztrátovou verzi { $a0 }: nová skončí ve sbírce a tvůj soubor zůstane, kde je
 
 # pt: arquivo
 # tr: soubor
@@ -5359,10 +5355,6 @@ t-61f3db8d = souborů
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: otevírá se hledání na Soulseeku, abyste si vybrali
 t-038cef45 = { $falta }: otevírá se hledání na Soulseeku, abyste si vybrali
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: zapněte pipeline a připojte se k Soulseeku
-t-10adb368 = { $falta }: zapněte pipeline a připojte se k Soulseeku
 
 # pt: : 1 filtro, exato
 # tr: : 1 filtr, přesně
@@ -6088,6 +6080,10 @@ t-64f5b4f2 = Vedle aplikace se nenašel audiophile.exe pro spuštění profilu
 # tr: Nastavení se neuložilo: {e}
 t-c467f777 = Nastavení se neuložilo: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek není připojen
+t-b5f3f334 = Soulseek není připojen
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profil „{nome}“ se nespustil: {e}
 t-0212dc0f = Profil „{ $nome }“ se nespustil: { $e }
@@ -6159,6 +6155,10 @@ t-f5e31faa = Vše
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Jde do wishlistu: pipeline to čas od času zkusí znovu
 t-f6679fc1 = Jde do wishlistu: pipeline to čas od času zkusí znovu
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: zapněte pipeline a připojte se k Soulseeku
+t-10adb368 = { $falta }: zapněte pipeline a připojte se k Soulseeku
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Hledání se točilo dokola a nic nenašlo
@@ -8685,10 +8685,6 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Pipeline hledá skutečně bezeztrátovou verzi (v tvých pluginech a na Soulseeku), vymění ji, když dorazí a projde kontrolou; stará skončí v _substituidos
-t-d3fb6316 = Pipeline hledá skutečně bezeztrátovou verzi (v tvých pluginech a na Soulseeku), vymění ji, když dorazí a projde kontrolou; stará skončí v _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Knihovna tak, jak byla tohoto dne · {mb} MB
 t-04530aa2 = Knihovna tak, jak byla tohoto dne · { $mb } MB
@@ -8740,6 +8736,10 @@ t-592b2dd0 = Po přihlášení do Windows se otevře minimalizovaně
 # pt: Abrir a pasta de temas
 # tr: Otevřít složku s motivy
 t-c2eef1d4 = Otevřít složku s motivy
+
+# pt: Abrir o Verificador
+# tr: Otevřít Kontrolu
+t-36d79b60 = Otevřít Kontrolu
 
 # pt: Abrir o guia
 # tr: Otevřít průvodce
@@ -8937,10 +8937,6 @@ t-4039cd54 = Sama hledá, stahuje, kontroluje, organizuje a převádí
 # tr: Hledat texty na internetu
 t-0a3fc820 = Hledat texty na internetu
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Hledat na Soulseeku a vybrat ručně
-t-264e017e = Hledat na Soulseeku a vybrat ručně
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Každá složka je album: vhodné pro sbírky s nepořádnými štítky
 t-afe49416 = Každá složka je album: vhodné pro sbírky s nepořádnými štítky
@@ -9025,17 +9021,9 @@ t-91cc4877 = Připojení k telefonu
 # tr: Zkontrolovat
 t-ec4c4717 = Zkontrolovat
 
-# pt: Conferir de novo
-# tr: Zkontrolovat znovu
-t-973a5412 = Zkontrolovat znovu
-
 # pt: Conferir integridade
 # tr: Zkontrolovat integritu
 t-65f747df = Zkontrolovat integritu
-
-# pt: Conferir se é sem perda de verdade
-# tr: Zkontrolovat, zda je opravdu bezeztrátové
-t-c06be522 = Zkontrolovat, zda je opravdu bezeztrátové
 
 # pt: Contas
 # tr: Účty
@@ -9056,10 +9044,6 @@ t-51a065fd = Zkopíruje aplikaci do složky programů, přidá ji do nabídky St
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopíruje se profil a čtou se staré aplikace
 t-78dd6ce3 = Kopíruje se profil a čtou se staré aplikace
-
-# pt: Copiar a lista
-# tr: Kopírovat seznam
-t-1e0d9697 = Kopírovat seznam
 
 # pt: Cor da capa
 # tr: Barva obalu
@@ -9485,10 +9469,6 @@ t-d7aa66b6 = Zobrazit album
 # tr: Zobrazit „oblíbené“
 t-8723fa51 = Zobrazit „oblíbené“
 
-# pt: Mostrar todos ({a0})
-# tr: Zobrazit vše ({a0})
-t-4c8ffd50 = Zobrazit vše ({ $a0 })
-
 # pt: Muda ao reabrir o Audiophile
 # tr: Změní se po opětovném otevření Audiophile
 t-e2d72128 = Změní se po opětovném otevření Audiophile
@@ -9661,10 +9641,6 @@ t-50ecc3cd = Mozaika nahoře v každém otevřeném playlistu
 # tr: Název počítače
 t-ae30b322 = Název počítače
 
-# pt: O que fazer com eles
-# tr: Co s nimi
-t-2d5a2469 = Co s nimi
-
 # pt: O que forma um álbum
 # tr: Co tvoří album
 t-8642aa40 = Co tvoří album
@@ -9700,10 +9676,6 @@ t-0525edd6 = Ikona Audiophile ukazuje obal přehrávané skladby; u playlistu je
 # pt: Olha o espectro atrás de corte de MP3
 # tr: Hledá ve spektru ořez typický pro MP3
 t-317dbf72 = Hledá ve spektru ořez typický pro MP3
-
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Prohlédne spektrum každého FLAC (a WAV, AIFF…) ve sbírce a hledá převedené MP3. Může to trvat; nic se nemění
-t-0286347f = Prohlédne spektrum každého FLAC (a WAV, AIFF…) ve sbírce a hledá převedené MP3. Může to trvat; nic se nemění
 
 # pt: Onda na linha do tempo
 # tr: Vlna na časové ose
@@ -9816,14 +9788,6 @@ t-329aed8b = Složky, které se do telefonu nikdy nedostanou, ani při „vše�
 # pt: Pastas que não vão
 # tr: Složky, které nejdou
 t-722401e2 = Složky, které nejdou
-
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Požádáno v pipeline: viz obrazovka Pipeline
-t-fe67f70d = Požádáno v pipeline: viz obrazovka Pipeline
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Požádat pipeline o skutečně bezeztrátovou verzi
-t-6d332ca9 = Požádat pipeline o skutečně bezeztrátovou verzi
 
 # pt: Pequenas
 # tr: Malé
@@ -10069,10 +10033,6 @@ t-881ba71a = Velikost textu skladby
 # tr: Velikost textu
 t-54d49e38 = Velikost textu
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: I podezřelé (celkem {a0})
-t-27ad5b9f = I podezřelé (celkem { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Multimediální klávesy, panel hlasitosti a zamykací obrazovka
 t-43f992eb = Multimediální klávesy, panel hlasitosti a zamykací obrazovka
@@ -10125,10 +10085,6 @@ t-8ae0ba69 = Vše tady platí hned a ukládá se.
 # tr: Vše roste společně, nad měřítkem Windows · nyní {a0} %
 t-0319af46 = Vše roste společně, nad měřítkem Windows · nyní { $a0 } %
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Vše už je zažádáno v pipeline: sledujte na obrazovce Pipeline
-t-b7efc892 = Vše už je zažádáno v pipeline: sledujte na obrazovce Pipeline
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Vše nyní používá složku {p}. Žádný soubor se neposune a lze to vrátit zpět.
 t-63976daf = Vše nyní používá složku { $p }. Žádný soubor se neposune a lze to vrátit zpět.
@@ -10176,10 +10132,6 @@ t-593040fc = V0 a V2: proměnlivý datový tok (V0 nejlepší); výchozí { $q }
 # pt: Ver
 # tr: Zobrazit
 t-e4bb0022 = Zobrazit
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Bezeztrátová verze falešných FLAC ({a0})
-t-ae8bc49e = Bezeztrátová verze falešných FLAC ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verze {a0} · přestavba v Rustu
@@ -10309,21 +10261,9 @@ t-0976818c = poslech profil rich presence
 # tr: scrobbling oblíbené profil účet
 t-04298155 = scrobbling oblíbené profil účet
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Zkontrolováno {a0} · s problémem {a1} (níže)
-t-59918071 = Zkontrolováno { $a0 } · s problémem { $a1 } (níže)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Zkontrolováno {a0}: všechny opravdu bezeztrátové
-t-d25916e6 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} barva zvýraznění windows fialová modrá zelená růžová
 t-5a8b8e48 = { $a0 } barva zvýraznění windows fialová modrá zelená růžová
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} z {a1} · s problémem {a2}
-t-53e01cae = { $a0 } z { $a1 } · s problémem { $a2 }
 
 # pt: {a0} fontes
 # tr: písma: {a0}
@@ -15645,17 +15585,53 @@ t-652bb0e3 = Je instrumentál
 # tr: Naposledy: {quando} · {a0} · verzí: {a1}, s daty: {a2}, texty: {a3} · instrumentálů v pořádku: {a4}
 t-95a6ee6c = Naposledy: { $quando } · { $a0 } · verzí: { $a1 }, s daty: { $a2 }, texty: { $a3 } · instrumentálů v pořádku: { $a4 }
 
-# pt: Arquivo danificado
-# tr: Poškozený soubor
-t-85dc69e2 = Poškozený soubor
-
 # pt: Arquivo íntegro
 # tr: Soubor v pořádku
 t-bb6ceb89 = Soubor v pořádku
 
+# pt: Buscar à mão
+# tr: Hledat ručně
+t-22ac79f2 = Hledat ručně
+
+# pt: Coleção conferida
+# tr: Sbírka zkontrolována
+t-3e7eca8e = Sbírka zkontrolována
+
+# pt: Com problema
+# tr: S problémem
+t-e5702288 = S problémem
+
+# pt: Conferir as novas sozinho
+# tr: Kontrolovat nové automaticky
+t-671a5dc4 = Kontrolovat nové automaticky
+
+# pt: Conferir se é sem perda de verdade
+# tr: Zkontrolovat, zda je opravdu bezeztrátové
+t-c06be522 = Zkontrolovat, zda je opravdu bezeztrátové
+
+# pt: Conferência parada
+# tr: Kontrola pozastavena
+t-4491e829 = Kontrola pozastavena
+
+# pt: Contando o que já foi conferido…
+# tr: Počítám, co už bylo zkontrolováno…
+t-0e32bd66 = Počítám, co už bylo zkontrolováno…
+
+# pt: Copiar a lista
+# tr: Kopírovat seznam
+t-1e0d9697 = Kopírovat seznam
+
 # pt: Desenhando o espectro…
 # tr: Kreslí se spektrum…
 t-007123be = Kreslí se spektrum…
+
+# pt: Desmarcar
+# tr: Odznačit
+t-eb52cf3d = Odznačit
+
+# pt: Desmarcar todos
+# tr: Odznačit všechny
+t-1a62c54c = Odznačit všechny
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Uvádí {b} bitů, ale využívá jen {u}
@@ -15673,6 +15649,14 @@ t-fc6f2773 = Vybrat složku
 # tr: Tento formát je už ztrátový: oříznuté výšky jsou u něj běžné.
 t-55d52d5a = Tento formát je už ztrátový: oříznuté výšky jsou u něj běžné.
 
+# pt: Está bom, não avisar de novo
+# tr: Je to v pořádku, znovu nevarovat
+t-029be921 = Je to v pořádku, znovu nevarovat
+
+# pt: Estão bons, não avisar de novo
+# tr: Jsou v pořádku, znovu nevarovat
+t-7dbab81c = Jsou v pořádku, znovu nevarovat
+
 # pt: Integridade não conferida
 # tr: Neporušenost neověřena
 t-5f1b4a07 = Neporušenost neověřena
@@ -15681,41 +15665,121 @@ t-5f1b4a07 = Neporušenost neověřena
 # tr: Čte se celý soubor…
 t-0c46b52d = Čte se celý soubor…
 
+# pt: Marcados como bons
+# tr: Označeno jako v pořádku
+t-4c54eb85 = Označeno jako v pořádku
+
+# pt: Marcar
+# tr: Označit
+t-047f1f6b = Označit
+
+# pt: Marcar todos
+# tr: Zaškrtnout vše
+t-1e1c83ae = Zaškrtnout vše
+
+# pt: Minha coleção
+# tr: Moje sbírka
+t-782c3b22 = Moje sbírka
+
+# pt: Nenhum FLAC falso
+# tr: Žádné falešné FLAC
+t-f091dd7b = Žádné falešné FLAC
+
 # pt: Nenhum arquivo com problema
 # tr: Žádné soubory s problémy
 t-7351cea8 = Žádné soubory s problémy
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Žádný soubor není označen jako v pořádku
+t-3e52157e = Žádný soubor není označen jako v pořádku
 
 # pt: Nenhum problema até agora
 # tr: Zatím žádné problémy
 t-eaf5ba1f = Zatím žádné problémy
 
+# pt: Nenhum suspeito
+# tr: Žádné podezřelé
+t-c92f1b24 = Žádné podezřelé
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Spektrum se nepodařilo nakreslit: {e}
 t-ce5ddd57 = Spektrum se nepodařilo nakreslit: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Co přijde do sbírky odteď, se zkontroluje, když je PC volné
+t-81a9a8c6 = Co přijde do sbírky odteď, se zkontroluje, když je PC volné
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Prohlédne spektrum každého FLAC, WAV nebo AIFF ve sbírce kvůli převedeným MP3. Můžeš zastavit a pokračovat později
+t-28d260ba = Prohlédne spektrum každého FLAC, WAV nebo AIFF ve sbírce kvůli převedeným MP3. Můžeš zastavit a pokračovat později
+
+# pt: Ouvir
+# tr: Poslechnout
+t-f9a3a9e2 = Poslechnout
+
+# pt: Pedido: ver na Esteira
+# tr: Vyžádáno: zobrazit v Pipeline
+t-4b321e1b = Vyžádáno: zobrazit v Pipeline
+
+# pt: Pedir versão melhor
+# tr: Požádat o lepší verzi
+t-380f4f0f = Požádat o lepší verzi
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Požádat o lepší verze falešných FLAC ({n})
+t-f46c5502 = Požádat o lepší verze falešných FLAC ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Požádat o lepší verze označených ({n})
+t-d33590e2 = Požádat o lepší verze označených ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Přetáhněte sem skladby nebo složku
 t-c85ff353 = Přetáhněte sem skladby nebo složku
 
+# pt: Suspeitos
+# tr: Podezřelé
+t-afbd8e1e = Podezřelé
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 převedené do FLAC ztrácí výšky a ve spektru je to vidět jako rovný řez nahoře. Kontrola nakreslí celou skladbu a řekne, co našla.
 t-ba3947c0 = MP3 převedené do FLAC ztrácí výšky a ve spektru je to vidět jako rovný řez nahoře. Kontrola nakreslí celou skladbu a řekne, co našla.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Zjistěte, zda je soubor opravdu bezeztrátový, z libovolné složky. Nic se nemění.
-t-f578d36a = Zjistěte, zda je soubor opravdu bezeztrátový, z libovolné složky. Nic se nemění.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Zjisti, jestli je tvoje hudba opravdu bezeztrátová. Kontrola nic nemění.
+t-5670a20e = Zjisti, jestli je tvoje hudba opravdu bezeztrátová. Kontrola nic nemění.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Zobrazit spektrum podezřelých
+t-3518257d = Zobrazit spektrum podezřelých
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Označeno tebou jako v pořádku: bez dalších varování
+t-96d0b70d = Označeno tebou jako v pořádku: bez dalších varování
+
+# pt: Voltar a avisar
+# tr: Znovu varovat
+t-d33d004a = Znovu varovat
+
+# pt: está bom para você
+# tr: v pořádku pro tebe
+t-f6d50bd0 = v pořádku pro tebe
+
+# pt: nenhum problema
+# tr: žádný problém
+t-6b3116b2 = žádný problém
+
+# pt: por conferir: {n}
+# tr: zbývá zkontrolovat: {n}
+t-ebd5621e = zbývá zkontrolovat: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: zkontrolováno {a0} z {a1}
+t-f214b747 = zkontrolováno { $a0 } z { $a1 }
 
 # pt: {a0} de {a1} conferidos
 # tr: Ověřeno {a0} z {a1}
 t-f205acbd = Ověřeno { $a0 } z { $a1 }
-
-# pt: {a0} · nenhum problema
-# tr: {a0} · bez problémů
-t-6d3b79b8 = { $a0 } · bez problémů
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · s problémem: {a1}
-t-1f77eef2 = { $a0 } · s problémem: { $a1 }
 
 # pt: {n} com problema
 # tr: {n} s problémy
@@ -16865,9 +16929,25 @@ t-1fca34b3 = Ignorováno výsledků: { $n }
 # tr: {n} výsledků se už nevrátí
 t-65f35d7a = { $n } výsledků se už nevrátí
 
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Zkontrolováno {a0}: všechny opravdu bezeztrátové
+t-581998d4 = Zkontrolováno { $a0 }: všechny opravdu bezeztrátové
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Zkontrolováno {a0}: falešné FLAC {a1}, podezřelé {a2}
+t-1caa78dd = Zkontrolováno { $a0 }: falešné FLAC { $a1 }, podezřelé { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: Nejsou tam žádné hudební soubory
 t-42cd2d0b = Nejsou tam žádné hudební soubory
+
+# pt: Não avisa de novo: {a0}
+# tr: Znovu nevarovat: {a0}
+t-063ded86 = Znovu nevarovat: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Ve sbírce není žádná bezeztrátová hudba ke kontrole
+t-fd5ae2ef = Ve sbírce není žádná bezeztrátová hudba ke kontrole
 
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Vzaty první soubory v počtu {a0}: to je limit najednou
