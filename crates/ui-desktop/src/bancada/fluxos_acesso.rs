@@ -197,8 +197,9 @@ pub(super) fn foco(b: &mut Bancada) -> Result<Option<String>, String> {
     }
     teclas(b, "escape")?;
     b.quadros(30);
+    // com as animações ligadas ele ainda se despede por alguns quadros
     let mut aberto = true;
-    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some());
+    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some() && !me.listas.dialogo_fechando);
     if aberto {
         return Err("um Esc não fechou o diálogo".into());
     }

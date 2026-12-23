@@ -2309,7 +2309,7 @@ impl Casca {
                             .w(px(largura.unwrap_or(64.0)))
                             .flex_none()
                             .font_features(tnum())
-                            .text_color(v.tenue())
+                            .text_color(v.fraco())
                             .truncate();
                         if direita {
                             d.flex().justify_end().child(s)
