@@ -111,12 +111,14 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
 
 /// Roda o fluxo `qual`. `Ok(None)`: conferiu; `Ok(Some(motivo))`: não se aplica ao cenário (sem biblioteca).
 pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
-    // o que uma captura pode ter deixado: o quadro do tutorial e as boas-vindas cobrem a página, e a tela do Spotify
+    // o que uma captura pode ter deixado: o tutorial, as boas-vindas, a letra e o aviso cobrem a página, e a tela do Spotify
     // fica no meio de uma importação
     b.com_casca(|me, _, _| {
         me.guia = crate::guia_ui::GuiaUi::novo(&me.motor);
         me.boas_vindas = None;
         me.boas_vindas_fechando = false;
+        me.aviso = None;
+        me.letra_flutuante = false;
         me.spotify.previa = None;
         (me.spotify.outro, me.spotify.youtube) = (true, false);
     });

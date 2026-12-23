@@ -144,6 +144,8 @@ pub struct VerificadorUi {
     pub recontar: bool,
     /// A conferência da coleção estava andando na última olhada.
     andava: bool,
+    /// O mesmo, para a das novas, que anda sozinha.
+    andava_sozinha: bool,
     /// O que está na coleção montada mudou (um falso a mais ou a menos)?
     falsos_vistos: Option<usize>,
     pub marcados: HashSet<PathBuf>,
@@ -678,7 +680,9 @@ impl Casca {
             com_problema: c.com_problema(),
         });
         let falsos = c.ruins.iter().filter(|r| r.falso() && !r.bom).count();
-        let mudou = ui.falsos_vistos.replace(falsos).is_some_and(|n| n != falsos);
+        // com a conferência andando, a coleção espera o fim para se montar de novo
+        let mudou = self.motor.conferencia_andamento().is_none()
+            && ui.falsos_vistos.replace(falsos).is_some_and(|n| n != falsos);
         let aberto = ui
             .sel_colecao
             .and_then(|i| ui.colecao.get(i))
@@ -706,8 +710,7 @@ impl Casca {
                 self.verificador_ver(i, cx);
             }
         }
-        // com a conferência andando, a coleção espera o fim para se montar de novo
-        if mudou && self.motor.conferencia_andamento().is_none() {
+        if mudou {
             self.carregar_colecao(cx);
         }
     }
@@ -719,6 +722,7 @@ impl Casca {
         if let Some(a) = anda {
             // as novas, sozinhas, avisam pelo motor
             self.verificador.andava |= !a.sozinha;
+            self.verificador.andava_sozinha |= a.sozinha;
             if na_tela {
                 self.verificador_puxar(cx);
             }
@@ -728,14 +732,17 @@ impl Casca {
         if self.verificador.andava && self.motor.conferencia_esperando() {
             return false;
         }
-        if std::mem::take(&mut self.verificador.andava) {
+        let sozinha = std::mem::take(&mut self.verificador.andava_sozinha);
+        if std::mem::take(&mut self.verificador.andava) || sozinha {
             // os falsos que apareceram mudam a coleção montada
             let antes = self.verificador.falsos_vistos;
             self.verificador_puxar(cx);
             if antes.is_none() && self.verificador.falsos_vistos.is_some_and(|n| n > 0) {
                 self.carregar_colecao(cx);
             }
-            self.conferencia_acabou();
+            if !sozinha {
+                self.conferencia_acabou();
+            }
             return true;
         }
         if na_tela && !self.verificador.contando && (self.verificador.resumo.is_none() || self.verificador.recontar) {
