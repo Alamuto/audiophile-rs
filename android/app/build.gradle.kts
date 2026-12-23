@@ -70,7 +70,7 @@ gradle.taskGraph.whenReady {
 }
 
 dependencies {
-    val bom = platform("androidx.compose:compose-bom:2026.09.00")
+    val bom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(bom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
@@ -86,8 +86,8 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.4.2")
     implementation("androidx.camera:camera-lifecycle:1.4.2")
     implementation("androidx.camera:camera-view:1.4.2")
-    implementation("com.google.zxing:core:3.5.3")
-    implementation("androidx.work:work-runtime-ktx:2.10.1")
+    implementation("com.google.zxing:core:3.6.0")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
     // R6.6: ações do Tasker (a mesma biblioteca do Auxio Plus)
     implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
     testImplementation("junit:junit:4.13.2")
