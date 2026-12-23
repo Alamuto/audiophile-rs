@@ -2828,10 +2828,6 @@ t-b7a7c8da = O que falta de { $artista }
 # tr: Os resultados aparecem aqui à medida que chegam.
 t-af7453d5 = Os resultados aparecem aqui à medida que chegam.
 
-# pt: Pedido cancelado
-# tr: Pedido cancelado
-t-692e5e4c = Pedido cancelado
-
 # pt: Procurando outra fonte
 # tr: A procurar outra fonte
 t-efbe5cb1 = A procurar outra fonte
@@ -3271,14 +3267,6 @@ t-daf1ff5f = o pacote não contém o audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 t-0ed47a2c = o pacote não tem uma assinatura válida de quem publica; nada foi instalado
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: a versão que ficaria está danificada: {a0}
-t-63af2b14 = a versão que ficaria está danificada: { $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: o ficheiro está fora das pastas da coleção
-t-ef004b3c = o ficheiro está fora das pastas da coleção
 
 # pt: a pasta da coleção não está no lugar
 # tr: a pasta da coleção não está onde deveria
@@ -4124,6 +4112,18 @@ t-8feeabc5 = sem faixas legíveis
 # tr: álbum fora da coleção
 t-1a1bc7a6 = álbum fora da coleção
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: a versão que ficaria está danificada: {a0}
+t-63af2b14 = a versão que ficaria está danificada: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: o ficheiro está fora das pastas da coleção
+t-ef004b3c = o ficheiro está fora das pastas da coleção
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} continua na reciclagem da app: {e}
+t-7bccf2f5 = { $a0 } continua na reciclagem da app: { $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: a chave da API não é válida: confirme em last.fm/api/accounts
 t-52a2e9b4 = a chave da API não é válida: confirme em last.fm/api/accounts
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · até { $a0 }
 # tr:  · remove o que não é reproduzido há {a0} meses
 t-48bbdc74 = {""} · remove o que não é reproduzido há { $a0 } meses
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: A escolha do que vai para ele perde-se também, e isto não se pode anular. Para voltar, só emparelhando de novo.
+t-0b924664 = A escolha do que vai para ele perde-se também, e isto não se pode anular. Para voltar, só emparelhando de novo.
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: A escolha mudou no telemóvel enquanto editava. Juntei as duas: confirme e guarde de novo.
 t-098b65cd = A escolha mudou no telemóvel enquanto editava. Juntei as duas: confirme e guarde de novo.
@@ -4439,6 +4443,14 @@ t-bd594bdf = Código novo: o QR anterior deixou de ser válido
 # pt: Domingo
 # tr: Domingo
 t-1a02da56 = Domingo
+
+# pt: Esquecer
+# tr: Esquecer
+t-b824faf4 = Esquecer
+
+# pt: Esquecer {nome}?
+# tr: Esquecer {nome}?
+t-4dc752d8 = Esquecer { $nome }?
 
 # pt: Favoritas
 # tr: Favoritas
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: Tudo o que a Pipeline preparou
 t-c8f3c1a9 = Tudo o que a Pipeline preparou
 
+# pt: aparelho
+# tr: dispositivo
+t-4754c577 = dispositivo
+
+# pt: aparelho revogado
+# tr: dispositivo revogado
+t-17f1017e = dispositivo revogado
+
+# pt: aparelhos
+# tr: dispositivos
+t-4e72254c = dispositivos
+
+# pt: aparelhos revogados
+# tr: dispositivos revogados
+t-ac165424 = dispositivos revogados
+
 # pt: artista
 # tr: artista
 t-7e24d0ad = artista
@@ -4548,6 +4576,10 @@ t-0eed86c8 = playlists
 # tr: {a0} e {ultimo}
 t-2c047b51 = { $a0 } e { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} fora da lista
+t-f7397cbc = { $a0 } fora da lista
+
 # pt: {a0} permitido
 # tr: {a0} permitido
 t-21ef7855 = { $a0 } permitido
@@ -4563,10 +4595,6 @@ t-96b458fa = { $a0 } recusado
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} revogado: a ligação caiu e nada mais passa
 t-e2dcff5b = { $a0 } revogado: a ligação caiu e nada mais passa
-
-# pt: {a0} saiu da lista
-# tr: {a0} saiu da lista
-t-f968f0ec = { $a0 } saiu da lista
 
 # pt: álbum
 # tr: álbum
@@ -6148,6 +6176,10 @@ t-a980b525 = Escreva à sua maneira
 # tr: Não foi possível abrir a pasta
 t-7cd22b2c = Não foi possível abrir a pasta
 
+# pt: Não deu para desfazer: {e}
+# tr: Não foi possível anular: {e}
+t-8660cf8b = Não foi possível anular: { $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Não foi enviado: ficou algo pessoal no relatório ({o}). Desative os dados anónimos e tente de novo.
 t-1bd42cc9 = Não foi enviado: ficou algo pessoal no relatório ({ $o }). Desative os dados anónimos e tente de novo.
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = Porque é que isto ajudaria?
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: Recebido, obrigado. O número do seu relatório é {n}; pode acompanhar o andamento em Os meus envios.
 t-c8464b05 = Recebido, obrigado. O número do seu relatório é { $n }; pode acompanhar o andamento em Os meus envios.
+
+# pt: Relato fora da lista
+# tr: Relato fora da lista
+t-9c0e54ec = Relato fora da lista
 
 # pt: Relato salvo
 # tr: Relatório guardado
@@ -7009,10 +7045,6 @@ t-6cce1902 = Não foi possível guardar o backup: { $e }
 # tr: Não foi possível eliminar: {e}
 t-7e82dac3 = Não foi possível eliminar: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: Não foi possível anular: {e}
-t-8660cf8b = Não foi possível anular: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Não foi possível juntar as playlists: {e}
 t-d8b561d4 = Não foi possível juntar as playlists: { $e }
@@ -7060,18 +7092,6 @@ t-001f803c = Mudar o nome da playlist
 # pt: Restaurar
 # tr: Restaurar
 t-dea9007a = Restaurar
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Saem da playlist as faixas cujos ficheiros já não estão na coleção.
-t-17637725 = Saem da playlist as faixas cujos ficheiros já não estão na coleção.
-
-# pt: Tirar
-# tr: Remover
-t-02fe62f7 = Remover
-
-# pt: Tirar {a0} não encontradas?
-# tr: Remover {a0} não encontradas?
-t-90839286 = Remover { $a0 } não encontradas?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: Troca anulada: a faixa voltou a ser a que não foi encontrada
@@ -7265,10 +7285,6 @@ t-9d9adfab = Vinho
 # tr: A faixa voltou a aparecer
 t-e24b8106 = A faixa voltou a aparecer
 
-# pt: Baixar
-# tr: Transferir
-t-21840a9a = Transferir
-
 # pt: Baixar todas
 # tr: Descarregar todas
 t-1d15b55d = Descarregar todas
@@ -7277,17 +7293,9 @@ t-1d15b55d = Descarregar todas
 # tr: Descarregar {a0} em falta?
 t-de55c11c = Descarregar { $a0 } em falta?
 
-# pt: Baixar “{titulo}”?
-# tr: Descarregar “{titulo}”?
-t-d77983e9 = Descarregar “{ $titulo }”?
-
 # pt: Coletâneas
 # tr: Compilações
 t-f6b31750 = Compilações
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: Vai para a fila: primeiro os plug-ins, depois o Soulseek se nenhum plug-in o tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-t-82d7c34b = Vai para a fila: primeiro os plug-ins, depois o Soulseek se nenhum plug-in o tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: Vão para a fila, uma de cada vez: primeiro os plug-ins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Pode cancelar a meio.
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } em "{ $PARA_CELULAR }": marque esta lista de reprodução n
 # pt: {a0} em {a1}
 # tr: {a0} em {a1}
 t-e3c3560e = { $a0 } em { $a1 }
+
+# pt: Baixar
+# tr: Transferir
+t-21840a9a = Transferir
 
 # pt: Dados das músicas
 # tr: Dados das músicas
@@ -7425,10 +7437,6 @@ t-66a25ebd = Remover
 # tr: Remover o navegador dos plugins?
 t-037722e8 = Remover o navegador dos plugins?
 
-# pt: Remover {nome}?
-# tr: Remover {nome}?
-t-72ad693d = Remover { $nome }?
-
 # pt: Sites que ele declara: {s}
 # tr: Sites que declara: {s}
 t-c8ebb11f = Sites que declara: { $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = Sites que declara: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: São programas feitos por outras pessoas que correm no seu computador com as suas permissões: instale apenas se confiar em quem os fez.
 t-2d047098 = São programas feitos por outras pessoas que correm no seu computador com as suas permissões: instale apenas se confiar em quem os fez.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Só o programa sai. As opções dele ficam guardadas, caso o instale de novo.
-t-5f5de022 = Só o programa sai. As opções dele ficam guardadas, caso o instale de novo.
 
 # pt: Usar este
 # tr: Usar este
@@ -7457,9 +7461,17 @@ t-576810c6 = Versão { $v }. Os plugins que precisam de um navegador passam a ab
 # tr: {nome} passa a abrir {p}
 t-3126490e = { $nome } passa a abrir { $p }
 
+# pt: {nome} de volta
+# tr: {nome} de volta
+t-2bb837eb = { $nome } de volta
+
 # pt: {nome} instalado
 # tr: {nome} instalado
 t-792a934b = { $nome } instalado
+
+# pt: {nome} removido
+# tr: {nome} removido
+t-104a5843 = { $nome } removido
 
 # pt: {n} plugins instalados
 # tr: {n} plugins instalados
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = É um programa feito por outra pessoa e corre no seu computador com
 # pt: Parado: {a0} de {a1} pedidas
 # tr: Parado: {a0} de {a1} pedidas
 t-fb1777cc = Parado: { $a0 } de { $a1 } pedidas
+
+# pt: Pedido cancelado
+# tr: Pedido cancelado
+t-692e5e4c = Pedido cancelado
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} pedidas: a fila procura e descarrega
@@ -7697,9 +7713,9 @@ t-f16429f7 = Desativada
 # tr: Vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se as escolher de novo. O que já era do aparelho não é tocado.
 t-b127e102 = Vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se as escolher de novo. O que já era do aparelho não é tocado.
 
-# pt: Esquecer
-# tr: Esquecer
-t-b824faf4 = Esquecer
+# pt: Esquecer todos
+# tr: Esquecer todos
+t-1f921c35 = Esquecer todos
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: Este telemóvel tem uma versão antiga da aplicação: atualize-a para ouvir a coleção inteira sem transferir. O resto continua a funcionar.
@@ -7877,17 +7893,9 @@ t-dbc39e1c = Vão sair de { $nome }: { $a0 }
 # tr: dispositivo permitido
 t-f30337fc = dispositivo permitido
 
-# pt: aparelho revogado
-# tr: dispositivo revogado
-t-17f1017e = dispositivo revogado
-
 # pt: aparelhos permitidos
 # tr: dispositivos permitidos
 t-6c79420c = dispositivos permitidos
-
-# pt: aparelhos revogados
-# tr: dispositivos revogados
-t-ac165424 = dispositivos revogados
 
 # pt: conectado
 # tr: ligado
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = As faixas repetidas não entram duas vezes
 # tr: Largar numa playlist
 t-eb21abcf = Largar numa playlist
 
+# pt: 1 a 9
+# tr: 1 a 9
+t-4001498c = 1 a 9
+
 # pt: Aba anterior
 # tr: Separador anterior
 t-f747b0d3 = Separador anterior
@@ -7984,6 +7996,10 @@ t-83c19480 = Percorrer a lista
 # pt: Capa cheia
 # tr: Capa inteira
 t-44ce9a12 = Capa inteira
+
+# pt: Comparar no Verificador
+# tr: Comparar no Verificador
+t-aa22acb7 = Comparar no Verificador
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl clique
 t-360e5867 = Ctrl clique
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: Fechar o separador
 t-0a497c7d = Fechar o separador
 
+# pt: Ficar com a escolhida
+# tr: Ficar com a escolhida
+t-f5a926ca = Ficar com a escolhida
+
+# pt: Ficar com uma pelo número
+# tr: Ficar com uma pelo número
+t-1ab9dd1e = Ficar com uma pelo número
+
 # pt: Fila
 # tr: Fila
 t-2f183caf = Fila
@@ -8068,6 +8096,10 @@ t-f3ebe221 = Início, Soulseek e Pesquisa
 # pt: Listas
 # tr: Listas
 t-6cf94949 = Listas
+
+# pt: Não são repetidas
+# tr: Não são repetidas
+t-5420519b = Não são repetidas
 
 # pt: Procurar qualquer coisa
 # tr: Procurar qualquer coisa
@@ -10184,6 +10216,10 @@ t-2f47f124 = Tema
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: Experimente outra palavra: tema, pasta, equalizador, atalho…
 t-c54be087 = Experimente outra palavra: tema, pasta, equalizador, atalho…
+
+# pt: Tirar
+# tr: Remover
+t-02fe62f7 = Remover
 
 # pt: Tirar da coleção
 # tr: Remover da coleção
@@ -12341,6 +12377,10 @@ t-2781b730 = Transferir primeiro pelos plugins
 # tr: Verificar o serviço agora
 t-67003ffc = Verificar o serviço agora
 
+# pt: Conferir todos
+# tr: Verificar todos
+t-5c8b1dba = Verificar todos
+
 # pt: Editar
 # tr: Editar
 t-39461426 = Editar
@@ -12421,6 +12461,10 @@ t-1a5ac945 = Pedidos
 # tr: Pedir confirmação
 t-72b24dcd = Pedir confirmação
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Pergunta a cada um se o serviço dele funciona agora
+t-7eca0e6f = Pergunta a cada um se o serviço dele funciona agora
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Os plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 t-5f775124 = Os plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
@@ -12448,6 +12492,10 @@ t-3b31d64a = Sem subpasta: a variável recebe a pasta do pacote
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Serve .fext ou .zip. A aplicação mostra o que ele faz antes de instalar
 t-adb78637 = Serve .fext ou .zip. A aplicação mostra o que ele faz antes de instalar
+
+# pt: Serviços dos plugins
+# tr: Serviços dos plugins
+t-63706526 = Serviços dos plugins
 
 # pt: Solte aqui um ou vários plugins
 # tr: Largue aqui um ou vários plugins
@@ -12625,25 +12673,45 @@ t-bb1317c2 = Usar e gravar no ficheiro
 # tr: Veja onde mais está uma música, pelo nome ou pela ligação.
 t-f40f2c1d = Veja onde mais está uma música, pelo nome ou pela ligação.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: A mesma música guardada mais de uma vez. O que tirar vai para a reciclagem da aplicação.
-t-419eb8ed = A mesma música guardada mais de uma vez. O que tirar vai para a reciclagem da aplicação.
+# pt: A mais antiga; são iguais
+# tr: A mais antiga; são iguais
+t-de581a39 = A mais antiga; são iguais
+
+# pt: As outras são cópias
+# tr: As outras são cópias
+t-61435ffb = As outras são cópias
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Cada música da coleção está guardada uma só vez.
 t-9eaccde3 = Cada música da coleção está guardada uma só vez.
 
-# pt: Comparar no Verificador
-# tr: Comparar no Verificador
-t-aa22acb7 = Comparar no Verificador
+# pt: Desfazer a última
+# tr: Anular a última
+t-9afcf7ce = Anular a última
 
 # pt: Em álbuns diferentes
 # tr: Em álbuns diferentes
 t-83393d1e = Em álbuns diferentes
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Escolha a versão que fica. As outras vão para a reciclagem da app, e tudo pode ser anulado.
+t-4c30183c = Escolha a versão que fica. As outras vão para a reciclagem da app, e tudo pode ser anulado.
+
+# pt: Ficar com esta
+# tr: Ficar com esta
+t-09a0e066 = Ficar com esta
+
+# pt: Ignoradas
+# tr: Ignoradas
+t-fb94eb99 = Ignoradas
+
 # pt: Lendo a coleção…
 # tr: A ler a coleção…
 t-250d8a38 = A ler a coleção…
+
+# pt: Mais ouvida
+# tr: Mais ouvida
+t-49681e5b = Mais ouvida
 
 # pt: Melhor qualidade
 # tr: Melhor qualidade
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = Mostrar mais
 # tr: Nada repetido
 t-e4016b51 = Nada repetido
 
+# pt: Nenhum grupo ignorado
+# tr: Nenhum grupo ignorado
+t-77618de0 = Nenhum grupo ignorado
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Nenhum álbum tem a mesma faixa duas vezes.
 t-17be3c6b = Nenhum álbum tem a mesma faixa duas vezes.
@@ -12669,13 +12741,57 @@ t-fe48c25c = Nenhuma faixa aparece em mais de um álbum.
 # tr: No mesmo álbum
 t-d73ed433 = No mesmo álbum
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Quando marca «Não são repetidas», o grupo fica guardado aqui.
+t-09a86e21 = Quando marca «Não são repetidas», o grupo fica guardado aqui.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: A resolver {a0} de {a1}. Pode continuar a usar a app.
+t-b029725d = A resolver { $a0 } de { $a1 }. Pode continuar a usar a app.
+
 # pt: Sem álbum
 # tr: Sem álbum
 t-9f2e6788 = Sem álbum
 
+# pt: Tem capa
+# tr: Tem capa
+t-8de1a4fc = Tem capa
+
 # pt: Um instante.
 # tr: Um instante.
 t-7e2b4ec1 = Um instante.
+
+# pt: Voltar para a lista
+# tr: Voltar à lista
+t-6ef35681 = Voltar à lista
+
+# pt: desfazer
+# tr: anular
+t-fb60c437 = anular
+
+# pt: escolher
+# tr: escolher
+t-81953c04 = escolher
+
+# pt: ficar com esta
+# tr: ficar com esta
+t-e704d946 = ficar com esta
+
+# pt: grupo
+# tr: grupo
+t-1470de0a = grupo
+
+# pt: grupo ignorado
+# tr: grupo ignorado
+t-d781ab65 = grupo ignorado
+
+# pt: grupos ignorados
+# tr: grupos ignorados
+t-7b6405d7 = grupos ignorados
+
+# pt: guardando {n}
+# tr: a guardar {n}
+t-3af30978 = a guardar { $n }
 
 # pt: música repetida
 # tr: música repetida
@@ -12685,9 +12801,25 @@ t-7ca4b221 = música repetida
 # tr: músicas repetidas
 t-f8379321 = músicas repetidas
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} a mais
-t-7bfcafac = { $a0 } · { $a1 } a mais
+# pt: não são repetidas
+# tr: não são repetidas
+t-1446007b = não são repetidas
+
+# pt: versão
+# tr: versão
+t-32e951a2 = versão
+
+# pt: voltar para a lista
+# tr: voltar à lista
+t-d50b2261 = voltar à lista
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · {a1} a mais · liberta {a2}
+t-7180e34b = { $a0 } · { $a1 } a mais · liberta { $a2 }
+
+# pt: Álbum mais completo
+# tr: Álbum mais completo
+t-a65061be = Álbum mais completo
 
 # pt:  · {a0} na fila
 # tr:  · {a0} na fila
@@ -14757,9 +14889,9 @@ t-66306b23 = Deixar de fora
 # tr: Transferências do Spotify em pausa
 t-e1f37e67 = Transferências do Spotify em pausa
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: Tem de ser pública ou não listada. Servem as ligações do YouTube e do YouTube Music.
-t-32113b70 = Tem de ser pública ou não listada. Servem as ligações do YouTube e do YouTube Music.
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Tem de ser pública ou não listada. Serve a ligação do YouTube e a do YouTube Music. Para trazer várias, cole todas as ligações juntas.
+t-75023f97 = Tem de ser pública ou não listada. Serve a ligação do YouTube e a do YouTube Music. Para trazer várias, cole todas as ligações juntas.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Fica marcado como vindo do Spotify e não vai para o Last.fm
@@ -14820,6 +14952,10 @@ t-87a76c7f = Ler a playlist
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Demora cerca de {a0} dias. Pode pausar quando quiser.
 t-620ad507 = Demora cerca de { $a0 } dias. Pode pausar quando quiser.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: Mais {a0} aparecem à medida que responde
+t-901473de = Mais { $a0 } aparecem à medida que responde
 
 # pt: Marque pelo menos uma linha
 # tr: Marque pelo menos uma linha
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = Pela Pipeline, primeiro as músicas de que gostou
 # pt: Pela Esteira, na ordem da playlist
 # tr: Pela Pipeline, na ordem da playlist
 t-2cb407b1 = Pela Pipeline, na ordem da playlist
+
+# pt: Playlist {a0} de {a1}
+# tr: Playlist {a0} de {a1}
+t-2638a7c5 = Playlist { $a0 } de { $a1 }
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: Aqui, só as {a0} primeiras de “{a1}” se tornam pedidos. Para ter a playlist inteira, traga-a do YouTube: é criada aqui e completa-se à medida que as músicas chegam.
@@ -15489,6 +15629,10 @@ t-98952983 = Diz ter { $b } bits, mas só usa { $u }
 # tr: Escolher ficheiros
 t-02705940 = Escolher ficheiros
 
+# pt: Escolher pasta
+# tr: Escolher pasta
+t-fc6f2773 = Escolher pasta
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Este formato já é com perdas: o corte nos agudos é normal nele.
 t-55d52d5a = Este formato já é com perdas: o corte nos agudos é normal nele.
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = Integridade não conferida
 # pt: Lendo o arquivo inteiro…
 # tr: A ler o ficheiro inteiro…
 t-0c46b52d = A ler o ficheiro inteiro…
+
+# pt: Nenhum arquivo com problema
+# tr: Nenhum ficheiro com problemas
+t-7351cea8 = Nenhum ficheiro com problemas
+
+# pt: Nenhum problema até agora
+# tr: Nenhum problema até agora
+t-eaf5ba1f = Nenhum problema até agora
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Não foi possível desenhar o espetro: {e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · nenhum problema
 # pt: {a0} · {a1} com problema
 # tr: {a0} · {a1} com problema
 t-1f77eef2 = { $a0 } · { $a1 } com problema
+
+# pt: {n} com problema
+# tr: {n} com problemas
+t-fd8458cc = { $n } com problemas
 
 # pt: Barras
 # tr: Barras
@@ -15561,33 +15717,45 @@ t-50a754e7 = Encontrei uma letra sincronizada
 # tr: Coleção exportada: {a0}
 t-5cef719a = Coleção exportada: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Anulado: está como antes
+t-bf6e6215 = Anulado: está como antes
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: Esta faixa já tem letra sincronizada
 t-9252cb58 = Esta faixa já tem letra sincronizada
 
-# pt: Ficar com esta
-# tr: Ficar com esta
-t-09a0e066 = Ficar com esta
+# pt: Ficar com a sugerida em {a0}?
+# tr: Ficar com a sugerida em {a0}?
+t-98c1bc44 = Ficar com a sugerida em { $a0 }?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Ficar só com a versão {a0}?
-t-34674dee = Ficar só com a versão { $a0 }?
+# pt: Ficar com as sugeridas
+# tr: Ficar com as sugeridas
+t-c056db7e = Ficar com as sugeridas
 
 # pt: Letra gravada no arquivo
 # tr: Letra gravada no ficheiro
 t-a21a888f = Letra gravada no ficheiro
 
-# pt: Nada foi tirado: {e}
-# tr: Nada foi tirado: {e}
-t-cf4ebb45 = Nada foi tirado: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: Nenhuma letra melhor nos plugins nem no LRCLIB
 t-673e466d = Nenhuma letra melhor nos plugins nem no LRCLIB
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Não foi possível anular tudo: {e}
+t-732ae1d5 = Não foi possível anular tudo: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Não foi possível guardar: {e}
+t-7335f9fb = Não foi possível guardar: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Não há letra transferida para esta faixa
 t-de535dca = Não há letra transferida para esta faixa
+
+# pt: O grupo voltou para a lista
+# tr: O grupo voltou para a lista
+t-3703cb28 = O grupo voltou para a lista
 
 # pt: Procurando a letra…
 # tr: A procurar a letra…
@@ -15597,13 +15765,33 @@ t-47deaabd = A procurar a letra…
 # tr: A procurar uma letra melhor…
 t-32f05c5c = A procurar uma letra melhor…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Vai para a reciclagem da aplicação: {lista}. A nota e o gosto passam para a que fica, e as playlists são atualizadas.
-t-22a5d88b = Vai para a reciclagem da aplicação: { $lista }. A nota e o gosto passam para a que fica, e as playlists são atualizadas.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: ficou a versão {a0}, {a1} na reciclagem da app
+t-101f4543 = ficou a versão { $a0 }, { $a1 } na reciclagem da app
 
-# pt: {a0} na lixeira do app
-# tr: {a0} na reciclagem da aplicação
-t-9292b5ed = { $a0 } na reciclagem da aplicação
+# pt: guardado como “não são repetidas”
+# tr: guardado como «não são repetidas»
+t-1336fc19 = guardado como «não são repetidas»
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) vão para a reciclagem da app, que se esvazia em 30 dias. Notas, gostos e playlists passam para a que fica. Pode anular tudo de uma vez.
+t-ffeb1c01 = { $a0 } ({ $a1 }) vão para a reciclagem da app, que se esvazia em 30 dias. Notas, gostos e playlists passam para a que fica. Pode anular tudo de uma vez.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} resolvidas, {a1} continuam na lista. {e}
+t-9a393143 = { $a0 } resolvidas, { $a1 } continuam na lista. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} resolvidas, {a1} na reciclagem da app
+t-c09bf3ff = { $a0 } resolvidas, { $a1 } na reciclagem da app
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: nada foi retirado, {e}
+t-9d653f32 = { $titulo }: nada foi retirado, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: deixou de aparecer como repetida
+t-7301ab8a = { $titulo }: deixou de aparecer como repetida
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: A chave e o segredo têm 32 letras e números cada. Copie ambos da página da API.
@@ -16521,6 +16709,22 @@ t-8724036a = { $u } perdeu o acesso à sala
 # tr: atenção
 t-abed719c = atenção
 
+# pt: Baixar {n}?
+# tr: Transferir {n}?
+t-9451f10f = Transferir { $n }?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Cada dúvida fica com a primeira parecida da sua coleção. Pode anular depois.
+t-0d6da09c = Cada dúvida fica com a primeira parecida da sua coleção. Pode anular depois.
+
+# pt: De volta às dúvidas
+# tr: De volta às dúvidas
+t-d415e490 = De volta às dúvidas
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Nenhuma das parecidas serve, e todas entram na fila de transferência. Pode anular depois.
+t-257217d8 = Nenhuma das parecidas serve, e todas entram na fila de transferência. Pode anular depois.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Não consegui trazer do Spotify: {e}
 t-762b1e47 = Não consegui trazer do Spotify: { $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = Não reconheço este ficheiro. Serve o .zip ou um .csv do Exportify
 # tr: Pronto: o que marcou já está aqui.
 t-0e1d78cf = Pronto: o que marcou já está aqui.
 
+# pt: dúvida
+# tr: dúvida
+t-d490698c = dúvida
+
+# pt: dúvidas
+# tr: dúvidas
+t-9e56dc6d = dúvidas
+
 # pt: o arquivo é grande demais
 # tr: o ficheiro é grande demais
 t-a69ec6bd = o ficheiro é grande demais
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} resolvidas de uma vez
+t-6b48778d = { $a0 } resolvidas de uma vez
+
+# pt: “{nome}” ficou de fora
+# tr: «{nome}» ficou de fora
+t-dccb54d2 = «{ $nome }» ficou de fora
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: «{nome}» vai para a fila de transferência
+t-e63114c0 = «{ $nome }» vai para a fila de transferência
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: «{nome}»: ficou com a da sua coleção
+t-9ad13813 = «{ $nome }»: ficou com a da sua coleção
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: O tokens.toml do pacote de tema não carregou ({e}); a usar o predefinido.
@@ -16600,3 +16828,7 @@ t-42cd2d0b = Nenhum ficheiro de música aí
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Peguei nos primeiros {a0} ficheiros: é o limite de uma vez
 t-9841c7c7 = Peguei nos primeiros { $a0 } ficheiros: é o limite de uma vez
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Verificador: {a0} · {a1} com problemas
+t-6ff51e5c = Verificador: { $a0 } · { $a1 } com problemas

@@ -2828,10 +2828,6 @@ t-b7a7c8da = { $artista } 缺少的内容
 # tr: 结果会在到达后显示在这里。
 t-af7453d5 = 结果会在到达后显示在这里。
 
-# pt: Pedido cancelado
-# tr: 请求已取消
-t-692e5e4c = 请求已取消
-
 # pt: Procurando outra fonte
 # tr: 正在寻找其他来源
 t-efbe5cb1 = 正在寻找其他来源
@@ -3271,14 +3267,6 @@ t-daf1ff5f = 安装包中没有 audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: 安装包没有发布者的有效签名；未安装任何内容
 t-0ed47a2c = 安装包没有发布者的有效签名；未安装任何内容
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: 要保留的版本已损坏:{a0}
-t-63af2b14 = 要保留的版本已损坏:{ $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: 文件不在音乐库文件夹内
-t-ef004b3c = 文件不在音乐库文件夹内
 
 # pt: a pasta da coleção não está no lugar
 # tr: 收藏文件夹不在原来的位置
@@ -4124,6 +4112,18 @@ t-8feeabc5 = 没有可读取的曲目
 # tr: 专辑不在收藏中
 t-1a1bc7a6 = 专辑不在收藏中
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: 要保留的版本已损坏:{a0}
+t-63af2b14 = 要保留的版本已损坏:{ $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: 文件不在音乐库文件夹内
+t-ef004b3c = 文件不在音乐库文件夹内
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} 仍在应用的回收站中：{e}
+t-7bccf2f5 = { $a0 } 仍在应用的回收站中：{ $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API 密钥无效：请在 last.fm/api/accounts 检查
 t-52a2e9b4 = API 密钥无效：请在 last.fm/api/accounts 检查
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · 最多 { $a0 }
 # tr:  · 移除 {a0} 个月没有播放的内容
 t-48bbdc74 = {""} · 移除 { $a0 } 个月没有播放的内容
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: 发送到它的内容选择也会一并丢失，且无法撤销。要恢复，只能重新配对。
+t-0b924664 = 发送到它的内容选择也会一并丢失，且无法撤销。要恢复，只能重新配对。
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: 你编辑时手机上的选择发生了变化。我已合并两者：请重新检查并保存。
 t-098b65cd = 你编辑时手机上的选择发生了变化。我已合并两者：请重新检查并保存。
@@ -4439,6 +4443,14 @@ t-bd594bdf = 新代码：之前的二维码已失效
 # pt: Domingo
 # tr: 星期日
 t-1a02da56 = 星期日
+
+# pt: Esquecer
+# tr: 忘记
+t-b824faf4 = 忘记
+
+# pt: Esquecer {nome}?
+# tr: 要忘记 {nome} 吗？
+t-4dc752d8 = 要忘记 { $nome } 吗？
 
 # pt: Favoritas
 # tr: 收藏
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: 流水线已准备好的全部内容
 t-c8f3c1a9 = 流水线已准备好的全部内容
 
+# pt: aparelho
+# tr: 设备
+t-4754c577 = 设备
+
+# pt: aparelho revogado
+# tr: 设备已撤销
+t-17f1017e = 设备已撤销
+
+# pt: aparelhos
+# tr: 设备
+t-4e72254c = 设备
+
+# pt: aparelhos revogados
+# tr: 台设备已撤销
+t-ac165424 = 台设备已撤销
+
 # pt: artista
 # tr: 艺人
 t-7e24d0ad = 艺人
@@ -4548,6 +4576,10 @@ t-0eed86c8 = 歌单
 # tr: {a0}和{ultimo}
 t-2c047b51 = { $a0 }和{ $ultimo }
 
+# pt: {a0} fora da lista
+# tr: 已从列表中移除 {a0}
+t-f7397cbc = 已从列表中移除 { $a0 }
+
 # pt: {a0} permitido
 # tr: 已允许 {a0}
 t-21ef7855 = 已允许 { $a0 }
@@ -4563,10 +4595,6 @@ t-96b458fa = 已拒绝 { $a0 }
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: 已撤销 {a0}：连接已断开，不再传输任何内容
 t-e2dcff5b = 已撤销 { $a0 }：连接已断开，不再传输任何内容
-
-# pt: {a0} saiu da lista
-# tr: {a0} 已从列表中移除
-t-f968f0ec = { $a0 } 已从列表中移除
 
 # pt: álbum
 # tr: 专辑
@@ -6148,6 +6176,10 @@ t-a980b525 = 按你自己的方式写
 # tr: 无法打开文件夹
 t-7cd22b2c = 无法打开文件夹
 
+# pt: Não deu para desfazer: {e}
+# tr: 无法撤销：{e}
+t-8660cf8b = 无法撤销：{ $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: 未发送：报告中残留了个人信息（{o}）。请关闭匿名数据后重试。
 t-1bd42cc9 = 未发送：报告中残留了个人信息（{ $o }）。请关闭匿名数据后重试。
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = 这为什么会有帮助？
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: 已收到，谢谢。你的报告编号是 {n}，可在「我的报告」中查看进度。
 t-c8464b05 = 已收到，谢谢。你的报告编号是 { $n }，可在「我的报告」中查看进度。
+
+# pt: Relato fora da lista
+# tr: 已从列表中移除报告
+t-9c0e54ec = 已从列表中移除报告
 
 # pt: Relato salvo
 # tr: 报告已保存
@@ -7009,10 +7045,6 @@ t-6cce1902 = 无法保存备份：{ $e }
 # tr: 无法删除：{e}
 t-7e82dac3 = 无法删除：{ $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: 无法撤销：{e}
-t-8660cf8b = 无法撤销：{ $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: 无法合并播放列表：{e}
 t-d8b561d4 = 无法合并播放列表：{ $e }
@@ -7060,18 +7092,6 @@ t-001f803c = 重命名歌单
 # pt: Restaurar
 # tr: 恢复
 t-dea9007a = 恢复
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: 文件已不在收藏中的歌曲会从歌单中移除。
-t-17637725 = 文件已不在收藏中的歌曲会从歌单中移除。
-
-# pt: Tirar
-# tr: 移除
-t-02fe62f7 = 移除
-
-# pt: Tirar {a0} não encontradas?
-# tr: 移除未找到的 {a0}？
-t-90839286 = 移除未找到的 { $a0 }？
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: 已撤销替换：曲目又变回未找到的那一首
@@ -7265,10 +7285,6 @@ t-9d9adfab = 酒红
 # tr: 该歌曲已重新显示
 t-e24b8106 = 该歌曲已重新显示
 
-# pt: Baixar
-# tr: 下载
-t-21840a9a = 下载
-
 # pt: Baixar todas
 # tr: 全部下载
 t-1d15b55d = 全部下载
@@ -7277,17 +7293,9 @@ t-1d15b55d = 全部下载
 # tr: 下载缺失的 {a0} 项？
 t-de55c11c = 下载缺失的 { $a0 } 项？
 
-# pt: Baixar “{titulo}”?
-# tr: 下载“{titulo}”？
-t-d77983e9 = 下载“{ $titulo }”？
-
 # pt: Coletâneas
 # tr: 合辑
 t-f6b31750 = 合辑
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: 它会进入流水线：先尝试插件，若没有插件提供，则使用 Soulseek，采用相同的质量规则和相同的目标文件夹。
-t-82d7c34b = 它会进入流水线：先尝试插件，若没有插件提供，则使用 Soulseek，采用相同的质量规则和相同的目标文件夹。
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: 它们会逐个进入流水线：先尝试插件，再使用 Soulseek，采用相同的质量规则和相同的目标文件夹。可中途取消。
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } 于“{ $PARA_CELULAR }”：在设备选择中勾选此歌
 # pt: {a0} em {a1}
 # tr: {a1}中的 {a0}
 t-e3c3560e = { $a1 }中的 { $a0 }
+
+# pt: Baixar
+# tr: 下载
+t-21840a9a = 下载
 
 # pt: Dados das músicas
 # tr: 歌曲资料
@@ -7425,10 +7437,6 @@ t-66a25ebd = 移除
 # tr: 移除插件浏览器？
 t-037722e8 = 移除插件浏览器？
 
-# pt: Remover {nome}?
-# tr: 移除 {nome}?
-t-72ad693d = 移除 { $nome }?
-
 # pt: Sites que ele declara: {s}
 # tr: 它声明的网站:{s}
 t-c8ebb11f = 它声明的网站:{ $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = 它声明的网站:{ $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: 这些程序由其他人开发，会以你的权限在电脑上运行：只有在你信任开发者的情况下才安装。
 t-2d047098 = 这些程序由其他人开发，会以你的权限在电脑上运行：只有在你信任开发者的情况下才安装。
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: 只移除程序。它的选项会保留,方便你以后重新安装。
-t-5f5de022 = 只移除程序。它的选项会保留,方便你以后重新安装。
 
 # pt: Usar este
 # tr: 使用此项
@@ -7457,9 +7461,17 @@ t-576810c6 = 版本 { $v }。需要浏览器的插件将改为打开这个。
 # tr: {nome} 现在会打开 {p}
 t-3126490e = { $nome } 现在会打开 { $p }
 
+# pt: {nome} de volta
+# tr: {nome} 已回来
+t-2bb837eb = { $nome } 已回来
+
 # pt: {nome} instalado
 # tr: {nome} 已安装
 t-792a934b = { $nome } 已安装
+
+# pt: {nome} removido
+# tr: 已移除 {nome}
+t-104a5843 = 已移除 { $nome }
 
 # pt: {n} plugins instalados
 # tr: 已安装 {n} 个插件
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = 这是他人制作的程序,会以你的权限在电脑上运行:�
 # pt: Parado: {a0} de {a1} pedidas
 # tr: 已暂停：{a1} 个中已请求 {a0} 个
 t-fb1777cc = 已暂停：{ $a1 } 个中已请求 { $a0 } 个
+
+# pt: Pedido cancelado
+# tr: 请求已取消
+t-692e5e4c = 请求已取消
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: 已请求 {a0} 个：流水线正在搜索并下载
@@ -7697,9 +7713,9 @@ t-f16429f7 = 已关闭
 # tr: 它们来自这台电脑，但不在新的选择中。它们会保留在电脑上，如果你重新选择，会再回到设备。设备上原有的内容不会被改动。
 t-b127e102 = 它们来自这台电脑，但不在新的选择中。它们会保留在电脑上，如果你重新选择，会再回到设备。设备上原有的内容不会被改动。
 
-# pt: Esquecer
-# tr: 忘记
-t-b824faf4 = 忘记
+# pt: Esquecer todos
+# tr: 全部忘记
+t-1f921c35 = 全部忘记
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: 此手机的应用版本较旧：请更新，以便无需下载即可收听整个收藏。其他功能仍可正常使用。
@@ -7877,17 +7893,9 @@ t-dbc39e1c = 将从 { $nome } 移出：{ $a0 }
 # tr: 设备已允许
 t-f30337fc = 设备已允许
 
-# pt: aparelho revogado
-# tr: 设备已撤销
-t-17f1017e = 设备已撤销
-
 # pt: aparelhos permitidos
 # tr: 台设备已允许
 t-6c79420c = 台设备已允许
-
-# pt: aparelhos revogados
-# tr: 台设备已撤销
-t-ac165424 = 台设备已撤销
 
 # pt: conectado
 # tr: 在线
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = 重复的歌曲不会加入两次
 # tr: 拖放到歌单
 t-eb21abcf = 拖放到歌单
 
+# pt: 1 a 9
+# tr: 1 到 9
+t-4001498c = 1 到 9
+
 # pt: Aba anterior
 # tr: 上一个标签页
 t-f747b0d3 = 上一个标签页
@@ -7984,6 +7996,10 @@ t-83c19480 = 浏览列表
 # pt: Capa cheia
 # tr: 满屏封面
 t-44ce9a12 = 满屏封面
+
+# pt: Comparar no Verificador
+# tr: 在检查器中比较
+t-aa22acb7 = 在检查器中比较
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl 点击
 t-360e5867 = Ctrl 点击
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: 关闭标签页
 t-0a497c7d = 关闭标签页
 
+# pt: Ficar com a escolhida
+# tr: 保留所选的
+t-f5a926ca = 保留所选的
+
+# pt: Ficar com uma pelo número
+# tr: 按编号保留一个
+t-1ab9dd1e = 按编号保留一个
+
 # pt: Fila
 # tr: 队列
 t-2f183caf = 队列
@@ -8068,6 +8096,10 @@ t-f3ebe221 = 主页、Soulseek 和搜索
 # pt: Listas
 # tr: 列表
 t-6cf94949 = 列表
+
+# pt: Não são repetidas
+# tr: 不是重复项
+t-5420519b = 不是重复项
 
 # pt: Procurar qualquer coisa
 # tr: 搜索任何内容
@@ -10184,6 +10216,10 @@ t-2f47f124 = 主题
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: 试试其他词：主题、文件夹、均衡器、快捷键…
 t-c54be087 = 试试其他词：主题、文件夹、均衡器、快捷键…
+
+# pt: Tirar
+# tr: 移除
+t-02fe62f7 = 移除
 
 # pt: Tirar da coleção
 # tr: 从收藏中移除
@@ -12341,6 +12377,10 @@ t-2781b730 = 优先通过插件下载
 # tr: 立即检查服务
 t-67003ffc = 立即检查服务
 
+# pt: Conferir todos
+# tr: 全部检查
+t-5c8b1dba = 全部检查
+
 # pt: Editar
 # tr: 编辑
 t-39461426 = 编辑
@@ -12421,6 +12461,10 @@ t-1a5ac945 = 请求
 # tr: 要求确认
 t-72b24dcd = 要求确认
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: 逐个询问其服务当前是否正常
+t-7eca0e6f = 逐个询问其服务当前是否正常
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: 插件是独立程序:为查找歌词、资料和音乐提供更多来源。
 t-5f775124 = 插件是独立程序:为查找歌词、资料和音乐提供更多来源。
@@ -12448,6 +12492,10 @@ t-3b31d64a = 无子文件夹：变量获得软件包所在文件夹
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: 支持 .fext 或 .zip。安装前应用会显示它的作用
 t-adb78637 = 支持 .fext 或 .zip。安装前应用会显示它的作用
+
+# pt: Serviços dos plugins
+# tr: 插件服务
+t-63706526 = 插件服务
 
 # pt: Solte aqui um ou vários plugins
 # tr: 将一个或多个插件拖放到这里
@@ -12625,25 +12673,45 @@ t-bb1317c2 = 使用并写入文件
 # tr: 按名称或链接查看一首歌还在哪里。
 t-f40f2c1d = 按名称或链接查看一首歌还在哪里。
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: 同一首歌曲保存了多次。移除的内容会进入应用的回收站。
-t-419eb8ed = 同一首歌曲保存了多次。移除的内容会进入应用的回收站。
+# pt: A mais antiga; são iguais
+# tr: 最早的；两者相同
+t-de581a39 = 最早的；两者相同
+
+# pt: As outras são cópias
+# tr: 其余为副本
+t-61435ffb = 其余为副本
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: 音乐库中的每首歌曲都只保存了一次。
 t-9eaccde3 = 音乐库中的每首歌曲都只保存了一次。
 
-# pt: Comparar no Verificador
-# tr: 在检查器中比较
-t-aa22acb7 = 在检查器中比较
+# pt: Desfazer a última
+# tr: 撤销上一步
+t-9afcf7ce = 撤销上一步
 
 # pt: Em álbuns diferentes
 # tr: 在不同专辑中
 t-83393d1e = 在不同专辑中
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: 选择要保留的版本。其余版本将移入应用回收站，所有操作均可撤销。
+t-4c30183c = 选择要保留的版本。其余版本将移入应用回收站，所有操作均可撤销。
+
+# pt: Ficar com esta
+# tr: 保留这个
+t-09a0e066 = 保留这个
+
+# pt: Ignoradas
+# tr: 已忽略
+t-fb94eb99 = 已忽略
+
 # pt: Lendo a coleção…
 # tr: 正在读取音乐库…
 t-250d8a38 = 正在读取音乐库…
+
+# pt: Mais ouvida
+# tr: 最常播放
+t-49681e5b = 最常播放
 
 # pt: Melhor qualidade
 # tr: 最佳音质
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = 显示更多
 # tr: 没有重复
 t-e4016b51 = 没有重复
 
+# pt: Nenhum grupo ignorado
+# tr: 没有已忽略的分组
+t-77618de0 = 没有已忽略的分组
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: 没有专辑包含两次相同的曲目。
 t-17be3c6b = 没有专辑包含两次相同的曲目。
@@ -12669,13 +12741,57 @@ t-fe48c25c = 没有曲目出现在多张专辑中。
 # tr: 在同一专辑中
 t-d73ed433 = 在同一专辑中
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: 标记“不是重复项”后，该分组会保存在这里。
+t-09a86e21 = 标记“不是重复项”后，该分组会保存在这里。
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: 正在处理第 {a0} 个，共 {a1} 个。您可以继续使用应用。
+t-b029725d = 正在处理第 { $a0 } 个，共 { $a1 } 个。您可以继续使用应用。
+
 # pt: Sem álbum
 # tr: 无专辑
 t-9f2e6788 = 无专辑
 
+# pt: Tem capa
+# tr: 有封面
+t-8de1a4fc = 有封面
+
 # pt: Um instante.
 # tr: 请稍候。
 t-7e2b4ec1 = 请稍候。
+
+# pt: Voltar para a lista
+# tr: 返回列表
+t-6ef35681 = 返回列表
+
+# pt: desfazer
+# tr: 撤销
+t-fb60c437 = 撤销
+
+# pt: escolher
+# tr: 选择
+t-81953c04 = 选择
+
+# pt: ficar com esta
+# tr: 保留这一个
+t-e704d946 = 保留这一个
+
+# pt: grupo
+# tr: 分组
+t-1470de0a = 分组
+
+# pt: grupo ignorado
+# tr: 已忽略的分组
+t-d781ab65 = 已忽略的分组
+
+# pt: grupos ignorados
+# tr: 已忽略的分组
+t-7b6405d7 = 已忽略的分组
+
+# pt: guardando {n}
+# tr: 正在保存 {n}
+t-3af30978 = 正在保存 { $n }
 
 # pt: música repetida
 # tr: 首重复歌曲
@@ -12685,9 +12801,25 @@ t-7ca4b221 = 首重复歌曲
 # tr: 首重复歌曲
 t-f8379321 = 首重复歌曲
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · 多出 {a1}
-t-7bfcafac = { $a0 } · 多出 { $a1 }
+# pt: não são repetidas
+# tr: 不是重复项
+t-1446007b = 不是重复项
+
+# pt: versão
+# tr: 版本
+t-32e951a2 = 版本
+
+# pt: voltar para a lista
+# tr: 返回列表
+t-d50b2261 = 返回列表
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · 多出 {a1} · 可释放 {a2}
+t-7180e34b = { $a0 } · 多出 { $a1 } · 可释放 { $a2 }
+
+# pt: Álbum mais completo
+# tr: 最完整的专辑
+t-a65061be = 最完整的专辑
 
 # pt:  · {a0} na fila
 # tr:  · {a0} 个在队列中
@@ -14757,9 +14889,9 @@ t-66306b23 = 排除
 # tr: Spotify 下载已暂停
 t-e1f37e67 = Spotify 下载已暂停
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: 它必须是公开或不公开列出的。YouTube 和 YouTube Music 链接都可以用。
-t-32113b70 = 它必须是公开或不公开列出的。YouTube 和 YouTube Music 链接都可以用。
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: 必须是公开或不列出的。YouTube 和 YouTube Music 的链接都可以。要导入多个，请把所有链接一起粘贴。
+t-75023f97 = 必须是公开或不列出的。YouTube 和 YouTube Music 的链接都可以。要导入多个，请把所有链接一起粘贴。
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: 标记为来自 Spotify，且不会发送到 Last.fm
@@ -14820,6 +14952,10 @@ t-87a76c7f = 读取歌单
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 大约需要 {a0} 天。可随时暂停。
 t-620ad507 = 大约需要 { $a0 } 天。可随时暂停。
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: 回答时还会出现 {a0} 个
+t-901473de = 回答时还会出现 { $a0 } 个
 
 # pt: Marque pelo menos uma linha
 # tr: 请至少勾选一行
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = 通过流水线，喜欢的歌曲优先
 # pt: Pela Esteira, na ordem da playlist
 # tr: 通过流水线，按歌单顺序
 t-2cb407b1 = 通过流水线，按歌单顺序
+
+# pt: Playlist {a0} de {a1}
+# tr: 播放列表 {a0}/{a1}
+t-2638a7c5 = 播放列表 { $a0 }/{ $a1 }
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: 这里只有“{a1}”的前 {a0} 首会变成请求。要获取整个歌单，请从 YouTube 获取：它会在这里创建，并随着歌曲到达而逐渐补全。
@@ -15489,6 +15629,10 @@ t-98952983 = 标称 { $b } 位,实际只用了 { $u } 位
 # tr: 选择文件
 t-02705940 = 选择文件
 
+# pt: Escolher pasta
+# tr: 选择文件夹
+t-fc6f2773 = 选择文件夹
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: 此格式本来就是有损的:高频被截断属于正常现象。
 t-55d52d5a = 此格式本来就是有损的:高频被截断属于正常现象。
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = 未检查完整性
 # pt: Lendo o arquivo inteiro…
 # tr: 正在读取整个文件…
 t-0c46b52d = 正在读取整个文件…
+
+# pt: Nenhum arquivo com problema
+# tr: 没有有问题的文件
+t-7351cea8 = 没有有问题的文件
+
+# pt: Nenhum problema até agora
+# tr: 目前没有问题
+t-eaf5ba1f = 目前没有问题
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: 无法绘制频谱:{e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · 没有问题
 # pt: {a0} · {a1} com problema
 # tr: {a0} · {a1} 有问题
 t-1f77eef2 = { $a0 } · { $a1 } 有问题
+
+# pt: {n} com problema
+# tr: {n} 个有问题
+t-fd8458cc = { $n } 个有问题
 
 # pt: Barras
 # tr: 条形
@@ -15561,33 +15717,45 @@ t-50a754e7 = 已找到同步歌词
 # tr: 音乐库已导出:{a0}
 t-5cef719a = 音乐库已导出:{ $a0 }
 
+# pt: Desfeito: está como antes
+# tr: 已撤销：一切恢复原样
+t-bf6e6215 = 已撤销：一切恢复原样
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: 此曲目已有同步歌词
 t-9252cb58 = 此曲目已有同步歌词
 
-# pt: Ficar com esta
-# tr: 保留这个
-t-09a0e066 = 保留这个
+# pt: Ficar com a sugerida em {a0}?
+# tr: 保留 {a0} 的建议项吗？
+t-98c1bc44 = 保留 { $a0 } 的建议项吗？
 
-# pt: Ficar só com a versão {a0}?
-# tr: 只保留 {a0} 版本?
-t-34674dee = 只保留 { $a0 } 版本?
+# pt: Ficar com as sugeridas
+# tr: 保留建议项
+t-c056db7e = 保留建议项
 
 # pt: Letra gravada no arquivo
 # tr: 歌词已写入文件
 t-a21a888f = 歌词已写入文件
 
-# pt: Nada foi tirado: {e}
-# tr: 没有移除任何内容:{e}
-t-cf4ebb45 = 没有移除任何内容:{ $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: 插件和 LRCLIB 上都没有更好的歌词
 t-673e466d = 插件和 LRCLIB 上都没有更好的歌词
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: 无法全部撤销：{e}
+t-732ae1d5 = 无法全部撤销：{ $e }
+
+# pt: Não deu para guardar: {e}
+# tr: 无法保存：{e}
+t-7335f9fb = 无法保存：{ $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: 此曲目没有已下载的歌词
 t-de535dca = 此曲目没有已下载的歌词
+
+# pt: O grupo voltou para a lista
+# tr: 该分组已回到列表中
+t-3703cb28 = 该分组已回到列表中
 
 # pt: Procurando a letra…
 # tr: 正在查找歌词…
@@ -15597,13 +15765,33 @@ t-47deaabd = 正在查找歌词…
 # tr: 正在查找更好的歌词…
 t-32f05c5c = 正在查找更好的歌词…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: 移入应用的回收站:{lista}。评分和喜欢会转到保留的版本,播放列表也会更新。
-t-22a5d88b = 移入应用的回收站:{ $lista }。评分和喜欢会转到保留的版本,播放列表也会更新。
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: 保留版本 {a0}，{a1} 已移入应用回收站
+t-101f4543 = 保留版本 { $a0 }，{ $a1 } 已移入应用回收站
 
-# pt: {a0} na lixeira do app
-# tr: {a0} 已移入应用的回收站
-t-9292b5ed = { $a0 } 已移入应用的回收站
+# pt: guardado como “não são repetidas”
+# tr: 已保存为“不是重复项”
+t-1336fc19 = 已保存为“不是重复项”
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0}（{a1}）将移入应用回收站，回收站 30 天后清空。评分、喜欢标记和播放列表会转移到保留的那一个。可以一次性全部撤销。
+t-ffeb1c01 = { $a0 }（{ $a1 }）将移入应用回收站，回收站 30 天后清空。评分、喜欢标记和播放列表会转移到保留的那一个。可以一次性全部撤销。
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: 已处理 {a0}，{a1} 仍在列表中。{e}
+t-9a393143 = 已处理 { $a0 }，{ $a1 } 仍在列表中。{ $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: 已处理 {a0}，{a1} 在应用回收站中
+t-c09bf3ff = 已处理 { $a0 }，{ $a1 } 在应用回收站中
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}：没有移除任何内容，{e}
+t-9d653f32 = { $titulo }：没有移除任何内容，{ $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}：不再显示为重复项
+t-7301ab8a = { $titulo }：不再显示为重复项
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 密钥和密文各为 32 位字母和数字。请从 API 页面复制这两项。
@@ -16521,6 +16709,22 @@ t-8724036a = { $u } 已失去房间访问权限
 # tr: 注意
 t-abed719c = 注意
 
+# pt: Baixar {n}?
+# tr: 下载 {n}？
+t-9451f10f = 下载 { $n }？
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: 每个问题都会匹配您收藏库中第一首相似的曲目。之后可以撤销。
+t-0d6da09c = 每个问题都会匹配您收藏库中第一首相似的曲目。之后可以撤销。
+
+# pt: De volta às dúvidas
+# tr: 已放回问题列表
+t-d415e490 = 已放回问题列表
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: 相似的曲目都不合适，它们都会加入下载队列。之后可以撤销。
+t-257217d8 = 相似的曲目都不合适，它们都会加入下载队列。之后可以撤销。
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: 无法从 Spotify 导入：{e}
 t-762b1e47 = 无法从 Spotify 导入：{ $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = 无法识别这个文件。可以使用 Exportify 的 .zip 或 .csv
 # tr: 完成：你勾选的内容已经在这里了。
 t-0e1d78cf = 完成：你勾选的内容已经在这里了。
 
+# pt: dúvida
+# tr: 问题
+t-d490698c = 问题
+
+# pt: dúvidas
+# tr: 问题
+t-9e56dc6d = 问题
+
 # pt: o arquivo é grande demais
 # tr: 文件太大
 t-a69ec6bd = 文件太大
+
+# pt: {a0} resolvidas de uma vez
+# tr: 一次处理 {a0} 个
+t-6b48778d = 一次处理 { $a0 } 个
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}”被跳过了
+t-dccb54d2 = “{ $nome }”被跳过了
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}”将加入下载队列
+t-e63114c0 = “{ $nome }”将加入下载队列
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”：已匹配收藏库中的那一首
+t-9ad13813 = “{ $nome }”：已匹配收藏库中的那一首
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 主题包的 tokens.toml 未能加载（{e}）；使用默认值。
@@ -16600,3 +16828,7 @@ t-42cd2d0b = 那里没有音乐文件
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 已取前 {a0} 个文件:这是单次上限
 t-9841c7c7 = 已取前 { $a0 } 个文件:这是单次上限
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: 检查器：{a0} · {a1} 个有问题
+t-6ff51e5c = 检查器：{ $a0 } · { $a1 } 个有问题

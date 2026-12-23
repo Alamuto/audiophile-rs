@@ -2828,10 +2828,6 @@ t-b7a7c8da = Wat ontbreekt van { $artista }
 # tr: De resultaten verschijnen hier zodra ze binnenkomen.
 t-af7453d5 = De resultaten verschijnen hier zodra ze binnenkomen.
 
-# pt: Pedido cancelado
-# tr: Verzoek geannuleerd
-t-692e5e4c = Verzoek geannuleerd
-
 # pt: Procurando outra fonte
 # tr: Een andere bron zoeken
 t-efbe5cb1 = Een andere bron zoeken
@@ -3271,14 +3267,6 @@ t-daf1ff5f = het pakket bevat audiophile-desktop.exe niet
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 t-0ed47a2c = het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: de versie die zou blijven is beschadigd: {a0}
-t-63af2b14 = de versie die zou blijven is beschadigd: { $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: het bestand staat buiten de mappen van de collectie
-t-ef004b3c = het bestand staat buiten de mappen van de collectie
 
 # pt: a pasta da coleção não está no lugar
 # tr: de collectiemap staat niet op de goede plek
@@ -4124,6 +4112,18 @@ t-8feeabc5 = geen leesbare nummers
 # tr: album niet in de collectie
 t-1a1bc7a6 = album niet in de collectie
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: de versie die zou blijven is beschadigd: {a0}
+t-63af2b14 = de versie die zou blijven is beschadigd: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: het bestand staat buiten de mappen van de collectie
+t-ef004b3c = het bestand staat buiten de mappen van de collectie
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} staat nog in de prullenbak van de app: {e}
+t-7bccf2f5 = { $a0 } staat nog in de prullenbak van de app: { $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: de API-sleutel is ongeldig: controleer hem op last.fm/api/accounts
 t-52a2e9b4 = de API-sleutel is ongeldig: controleer hem op last.fm/api/accounts
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · tot { $a0 }
 # tr:  · verwijdert wat al {a0} maanden niet is afgespeeld
 t-48bbdc74 = {""} · verwijdert wat al { $a0 } maanden niet is afgespeeld
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: De keuze van wat erheen gaat, gaat ook verloren, en dit kan niet ongedaan worden gemaakt. Om het terug te krijgen moet je opnieuw koppelen.
+t-0b924664 = De keuze van wat erheen gaat, gaat ook verloren, en dit kan niet ongedaan worden gemaakt. Om het terug te krijgen moet je opnieuw koppelen.
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: De selectie is op de telefoon veranderd terwijl je bewerkte. Ik heb de twee samengevoegd: controleer en sla opnieuw op.
 t-098b65cd = De selectie is op de telefoon veranderd terwijl je bewerkte. Ik heb de twee samengevoegd: controleer en sla opnieuw op.
@@ -4439,6 +4443,14 @@ t-bd594bdf = Nieuwe code: de vorige QR-code is niet meer geldig
 # pt: Domingo
 # tr: Zondag
 t-1a02da56 = Zondag
+
+# pt: Esquecer
+# tr: Vergeten
+t-b824faf4 = Vergeten
+
+# pt: Esquecer {nome}?
+# tr: {nome} vergeten?
+t-4dc752d8 = { $nome } vergeten?
 
 # pt: Favoritas
 # tr: Favorieten
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: Alles wat de pipeline heeft voorbereid
 t-c8f3c1a9 = Alles wat de pipeline heeft voorbereid
 
+# pt: aparelho
+# tr: apparaat
+t-4754c577 = apparaat
+
+# pt: aparelho revogado
+# tr: apparaat ingetrokken
+t-17f1017e = apparaat ingetrokken
+
+# pt: aparelhos
+# tr: apparaten
+t-4e72254c = apparaten
+
+# pt: aparelhos revogados
+# tr: apparaten ingetrokken
+t-ac165424 = apparaten ingetrokken
+
 # pt: artista
 # tr: artiest
 t-7e24d0ad = artiest
@@ -4548,6 +4576,10 @@ t-0eed86c8 = afspeellijsten
 # tr: {a0} en {ultimo}
 t-2c047b51 = { $a0 } en { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} verwijderd uit de lijst
+t-f7397cbc = { $a0 } verwijderd uit de lijst
+
 # pt: {a0} permitido
 # tr: {a0} toegestaan
 t-21ef7855 = { $a0 } toegestaan
@@ -4563,10 +4595,6 @@ t-96b458fa = { $a0 } geweigerd
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} ingetrokken: de verbinding is verbroken en er gaat niets meer door
 t-e2dcff5b = { $a0 } ingetrokken: de verbinding is verbroken en er gaat niets meer door
-
-# pt: {a0} saiu da lista
-# tr: {a0} is van de lijst gehaald
-t-f968f0ec = { $a0 } is van de lijst gehaald
 
 # pt: álbum
 # tr: album
@@ -6148,6 +6176,10 @@ t-a980b525 = Schrijf het op jouw manier
 # tr: De map kon niet worden geopend
 t-7cd22b2c = De map kon niet worden geopend
 
+# pt: Não deu para desfazer: {e}
+# tr: Ongedaan maken lukt niet: {e}
+t-8660cf8b = Ongedaan maken lukt niet: { $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Niet verzonden: er is iets persoonlijks in het rapport achtergebleven ({o}). Zet anonieme gegevens uit en probeer het opnieuw.
 t-1bd42cc9 = Niet verzonden: er is iets persoonlijks in het rapport achtergebleven ({ $o }). Zet anonieme gegevens uit en probeer het opnieuw.
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = Waarom zou dit helpen?
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: Ontvangen, bedankt. Je meldingsnummer is {n}; de voortgang staat onder Mijn rapporten.
 t-c8464b05 = Ontvangen, bedankt. Je meldingsnummer is { $n }; de voortgang staat onder Mijn rapporten.
+
+# pt: Relato fora da lista
+# tr: Melding verwijderd uit de lijst
+t-9c0e54ec = Melding verwijderd uit de lijst
 
 # pt: Relato salvo
 # tr: Rapport opgeslagen
@@ -7009,10 +7045,6 @@ t-6cce1902 = De back-up kon niet worden opgeslagen: { $e }
 # tr: Verwijderen is mislukt: {e}
 t-7e82dac3 = Verwijderen is mislukt: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: Ongedaan maken lukt niet: {e}
-t-8660cf8b = Ongedaan maken lukt niet: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Kon de playlists niet samenvoegen: {e}
 t-d8b561d4 = Kon de playlists niet samenvoegen: { $e }
@@ -7060,18 +7092,6 @@ t-001f803c = Afspeellijst hernoemen
 # pt: Restaurar
 # tr: Herstellen
 t-dea9007a = Herstellen
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Nummers waarvan de bestanden niet meer in de collectie staan, verdwijnen uit de afspeellijst.
-t-17637725 = Nummers waarvan de bestanden niet meer in de collectie staan, verdwijnen uit de afspeellijst.
-
-# pt: Tirar
-# tr: Verwijderen
-t-02fe62f7 = Verwijderen
-
-# pt: Tirar {a0} não encontradas?
-# tr: {a0} niet-gevonden items verwijderen?
-t-90839286 = { $a0 } niet-gevonden items verwijderen?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: Wissel ongedaan gemaakt: het nummer is weer het nummer dat niet gevonden is
@@ -7265,10 +7285,6 @@ t-9d9adfab = Wijn
 # tr: Het nummer wordt weer getoond
 t-e24b8106 = Het nummer wordt weer getoond
 
-# pt: Baixar
-# tr: Downloaden
-t-21840a9a = Downloaden
-
 # pt: Baixar todas
 # tr: Alles downloaden
 t-1d15b55d = Alles downloaden
@@ -7277,17 +7293,9 @@ t-1d15b55d = Alles downloaden
 # tr: De {a0} ontbrekende downloaden?
 t-de55c11c = De { $a0 } ontbrekende downloaden?
 
-# pt: Baixar “{titulo}”?
-# tr: “{titulo}” downloaden?
-t-d77983e9 = “{ $titulo }” downloaden?
-
 # pt: Coletâneas
 # tr: Compilaties
 t-f6b31750 = Compilaties
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: Het gaat naar de pipeline: eerst de plug-ins, daarna Soulseek als geen enkele plug-in het heeft, met dezelfde kwaliteitsregels en dezelfde doelmap.
-t-82d7c34b = Het gaat naar de pipeline: eerst de plug-ins, daarna Soulseek als geen enkele plug-in het heeft, met dezelfde kwaliteitsregels en dezelfde doelmap.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: Ze gaan één voor één naar de pipeline: eerst de plug-ins, daarna Soulseek, met dezelfde kwaliteitsregels en dezelfde doelmap. Je kunt tussendoor annuleren.
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } in "{ $PARA_CELULAR }": vink deze afspeellijst aan bij de a
 # pt: {a0} em {a1}
 # tr: {a0} in {a1}
 t-e3c3560e = { $a0 } in { $a1 }
+
+# pt: Baixar
+# tr: Downloaden
+t-21840a9a = Downloaden
 
 # pt: Dados das músicas
 # tr: Gegevens van nummers
@@ -7425,10 +7437,6 @@ t-66a25ebd = Verwijderen
 # tr: De plug-in-browser verwijderen?
 t-037722e8 = De plug-in-browser verwijderen?
 
-# pt: Remover {nome}?
-# tr: {nome} verwijderen?
-t-72ad693d = { $nome } verwijderen?
-
 # pt: Sites que ele declara: {s}
 # tr: Opgegeven sites: {s}
 t-c8ebb11f = Opgegeven sites: { $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = Opgegeven sites: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: Dit zijn programma's van andere mensen die op je computer draaien met jouw rechten: installeer ze alleen als je de maker vertrouwt.
 t-2d047098 = Dit zijn programma's van andere mensen die op je computer draaien met jouw rechten: installeer ze alleen als je de maker vertrouwt.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Alleen het programma verdwijnt. De opties blijven bewaard voor als je het opnieuw installeert.
-t-5f5de022 = Alleen het programma verdwijnt. De opties blijven bewaard voor als je het opnieuw installeert.
 
 # pt: Usar este
 # tr: Deze gebruiken
@@ -7457,9 +7461,17 @@ t-576810c6 = Versie { $v }. Plug-ins die een browser nodig hebben, openen deze.
 # tr: {nome} opent nu {p}
 t-3126490e = { $nome } opent nu { $p }
 
+# pt: {nome} de volta
+# tr: {nome} is terug
+t-2bb837eb = { $nome } is terug
+
 # pt: {nome} instalado
 # tr: {nome} geïnstalleerd
 t-792a934b = { $nome } geïnstalleerd
+
+# pt: {nome} removido
+# tr: {nome} verwijderd
+t-104a5843 = { $nome } verwijderd
 
 # pt: {n} plugins instalados
 # tr: {n} plug-ins geïnstalleerd
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = Dit programma is door iemand anders gemaakt en draait op je compute
 # pt: Parado: {a0} de {a1} pedidas
 # tr: Gepauzeerd: {a0} van {a1} aangevraagd
 t-fb1777cc = Gepauzeerd: { $a0 } van { $a1 } aangevraagd
+
+# pt: Pedido cancelado
+# tr: Verzoek geannuleerd
+t-692e5e4c = Verzoek geannuleerd
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} aangevraagd: de pipeline zoekt en downloadt
@@ -7697,9 +7713,9 @@ t-f16429f7 = Uit
 # tr: Ze kwamen van deze pc en staan niet in de nieuwe selectie. Ze blijven op de pc, en komen terug op het apparaat als je ze opnieuw kiest. Wat al op het apparaat stond, wordt niet aangeraakt.
 t-b127e102 = Ze kwamen van deze pc en staan niet in de nieuwe selectie. Ze blijven op de pc, en komen terug op het apparaat als je ze opnieuw kiest. Wat al op het apparaat stond, wordt niet aangeraakt.
 
-# pt: Esquecer
-# tr: Vergeten
-t-b824faf4 = Vergeten
+# pt: Esquecer todos
+# tr: Alles vergeten
+t-1f921c35 = Alles vergeten
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: Deze telefoon heeft een oude versie van de app: werk die bij om de hele collectie te beluisteren zonder te downloaden. De rest blijft werken.
@@ -7877,17 +7893,9 @@ t-dbc39e1c = Gaan weg van { $nome }: { $a0 }
 # tr: apparaat toegestaan
 t-f30337fc = apparaat toegestaan
 
-# pt: aparelho revogado
-# tr: apparaat ingetrokken
-t-17f1017e = apparaat ingetrokken
-
 # pt: aparelhos permitidos
 # tr: apparaten toegestaan
 t-6c79420c = apparaten toegestaan
-
-# pt: aparelhos revogados
-# tr: apparaten ingetrokken
-t-ac165424 = apparaten ingetrokken
 
 # pt: conectado
 # tr: online
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = Dubbele nummers komen niet twee keer binnen
 # tr: Neerzetten op een afspeellijst
 t-eb21abcf = Neerzetten op een afspeellijst
 
+# pt: 1 a 9
+# tr: 1 tot 9
+t-4001498c = 1 tot 9
+
 # pt: Aba anterior
 # tr: Vorige tabblad
 t-f747b0d3 = Vorige tabblad
@@ -7984,6 +7996,10 @@ t-83c19480 = Door de lijst bewegen
 # pt: Capa cheia
 # tr: Volledige hoes
 t-44ce9a12 = Volledige hoes
+
+# pt: Comparar no Verificador
+# tr: Vergelijken in Controle
+t-aa22acb7 = Vergelijken in Controle
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl klikken
 t-360e5867 = Ctrl klikken
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: Tabblad sluiten
 t-0a497c7d = Tabblad sluiten
 
+# pt: Ficar com a escolhida
+# tr: De gekozen behouden
+t-f5a926ca = De gekozen behouden
+
+# pt: Ficar com uma pelo número
+# tr: Eén behouden via het nummer
+t-1ab9dd1e = Eén behouden via het nummer
+
 # pt: Fila
 # tr: Wachtrij
 t-2f183caf = Wachtrij
@@ -8068,6 +8096,10 @@ t-f3ebe221 = Start, Soulseek en Zoeken
 # pt: Listas
 # tr: Lijsten
 t-6cf94949 = Lijsten
+
+# pt: Não são repetidas
+# tr: Geen dubbele
+t-5420519b = Geen dubbele
 
 # pt: Procurar qualquer coisa
 # tr: Zoek alles
@@ -10184,6 +10216,10 @@ t-2f47f124 = Thema
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: Probeer een ander woord: thema, map, equalizer, sneltoets…
 t-c54be087 = Probeer een ander woord: thema, map, equalizer, sneltoets…
+
+# pt: Tirar
+# tr: Verwijderen
+t-02fe62f7 = Verwijderen
 
 # pt: Tirar da coleção
 # tr: Uit de collectie halen
@@ -12341,6 +12377,10 @@ t-2781b730 = Eerst downloaden via plug-ins
 # tr: De service nu controleren
 t-67003ffc = De service nu controleren
 
+# pt: Conferir todos
+# tr: Alles controleren
+t-5c8b1dba = Alles controleren
+
 # pt: Editar
 # tr: Bewerken
 t-39461426 = Bewerken
@@ -12421,6 +12461,10 @@ t-1a5ac945 = Verzoeken
 # tr: Om bevestiging vragen
 t-72b24dcd = Om bevestiging vragen
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Vraagt aan elk of de dienst nu werkt
+t-7eca0e6f = Vraagt aan elk of de dienst nu werkt
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Plug-ins zijn aparte programma's: ze geven meer plekken om songteksten, gegevens en muziek te zoeken.
 t-5f775124 = Plug-ins zijn aparte programma's: ze geven meer plekken om songteksten, gegevens en muziek te zoeken.
@@ -12448,6 +12492,10 @@ t-3b31d64a = Geen submap: de variabele krijgt de map van het pakket
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
 t-adb78637 = Een .fext of .zip is goed. De app toont vóór het installeren wat hij doet
+
+# pt: Serviços dos plugins
+# tr: Diensten van de plugins
+t-63706526 = Diensten van de plugins
 
 # pt: Solte aqui um ou vários plugins
 # tr: Zet hier één of meer plug-ins neer
@@ -12625,25 +12673,45 @@ t-bb1317c2 = Gebruiken en in het bestand schrijven
 # tr: Bekijk waar een nummer nog meer staat, op naam of link.
 t-f40f2c1d = Bekijk waar een nummer nog meer staat, op naam of link.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: Hetzelfde nummer meer dan eens opgeslagen. Wat je weghaalt, gaat naar de prullenbak van de app.
-t-419eb8ed = Hetzelfde nummer meer dan eens opgeslagen. Wat je weghaalt, gaat naar de prullenbak van de app.
+# pt: A mais antiga; são iguais
+# tr: De oudste; ze zijn identiek
+t-de581a39 = De oudste; ze zijn identiek
+
+# pt: As outras são cópias
+# tr: De andere zijn kopieën
+t-61435ffb = De andere zijn kopieën
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Elk nummer in de collectie is maar één keer opgeslagen.
 t-9eaccde3 = Elk nummer in de collectie is maar één keer opgeslagen.
 
-# pt: Comparar no Verificador
-# tr: Vergelijken in Controle
-t-aa22acb7 = Vergelijken in Controle
+# pt: Desfazer a última
+# tr: Laatste ongedaan maken
+t-9afcf7ce = Laatste ongedaan maken
 
 # pt: Em álbuns diferentes
 # tr: Op verschillende albums
 t-83393d1e = Op verschillende albums
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Kies de versie die blijft. De andere gaan naar de prullenbak van de app, en alles kan ongedaan worden gemaakt.
+t-4c30183c = Kies de versie die blijft. De andere gaan naar de prullenbak van de app, en alles kan ongedaan worden gemaakt.
+
+# pt: Ficar com esta
+# tr: Deze houden
+t-09a0e066 = Deze houden
+
+# pt: Ignoradas
+# tr: Genegeerd
+t-fb94eb99 = Genegeerd
+
 # pt: Lendo a coleção…
 # tr: Collectie lezen…
 t-250d8a38 = Collectie lezen…
+
+# pt: Mais ouvida
+# tr: Meest gespeeld
+t-49681e5b = Meest gespeeld
 
 # pt: Melhor qualidade
 # tr: Beste kwaliteit
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = Meer tonen
 # tr: Niets dubbel
 t-e4016b51 = Niets dubbel
 
+# pt: Nenhum grupo ignorado
+# tr: Geen genegeerde groepen
+t-77618de0 = Geen genegeerde groepen
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Geen enkel album heeft hetzelfde nummer twee keer.
 t-17be3c6b = Geen enkel album heeft hetzelfde nummer twee keer.
@@ -12669,13 +12741,57 @@ t-fe48c25c = Geen enkel nummer staat op meer dan één album.
 # tr: Op hetzelfde album
 t-d73ed433 = Op hetzelfde album
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Als je “Geen dubbele” markeert, wordt de groep hier bewaard.
+t-09a86e21 = Als je “Geen dubbele” markeert, wordt de groep hier bewaard.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: {a0} van {a1} wordt opgelost. Je kunt de app gewoon blijven gebruiken.
+t-b029725d = { $a0 } van { $a1 } wordt opgelost. Je kunt de app gewoon blijven gebruiken.
+
 # pt: Sem álbum
 # tr: Zonder album
 t-9f2e6788 = Zonder album
 
+# pt: Tem capa
+# tr: Heeft hoes
+t-8de1a4fc = Heeft hoes
+
 # pt: Um instante.
 # tr: Een ogenblik.
 t-7e2b4ec1 = Een ogenblik.
+
+# pt: Voltar para a lista
+# tr: Terug naar de lijst
+t-6ef35681 = Terug naar de lijst
+
+# pt: desfazer
+# tr: ongedaan maken
+t-fb60c437 = ongedaan maken
+
+# pt: escolher
+# tr: kiezen
+t-81953c04 = kiezen
+
+# pt: ficar com esta
+# tr: deze behouden
+t-e704d946 = deze behouden
+
+# pt: grupo
+# tr: groep
+t-1470de0a = groep
+
+# pt: grupo ignorado
+# tr: genegeerde groep
+t-d781ab65 = genegeerde groep
+
+# pt: grupos ignorados
+# tr: genegeerde groepen
+t-7b6405d7 = genegeerde groepen
+
+# pt: guardando {n}
+# tr: {n} opslaan
+t-3af30978 = { $n } opslaan
 
 # pt: música repetida
 # tr: dubbel nummer
@@ -12685,9 +12801,25 @@ t-7ca4b221 = dubbel nummer
 # tr: dubbele nummers
 t-f8379321 = dubbele nummers
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} te veel
-t-7bfcafac = { $a0 } · { $a1 } te veel
+# pt: não são repetidas
+# tr: geen dubbele
+t-1446007b = geen dubbele
+
+# pt: versão
+# tr: versie
+t-32e951a2 = versie
+
+# pt: voltar para a lista
+# tr: terug naar de lijst
+t-d50b2261 = terug naar de lijst
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · {a1} extra · maakt {a2} vrij
+t-7180e34b = { $a0 } · { $a1 } extra · maakt { $a2 } vrij
+
+# pt: Álbum mais completo
+# tr: Meest complete album
+t-a65061be = Meest complete album
 
 # pt:  · {a0} na fila
 # tr:  · {a0} in wachtrij
@@ -14757,9 +14889,9 @@ t-66306b23 = Weglaten
 # tr: Spotify-downloads gepauzeerd
 t-e1f37e67 = Spotify-downloads gepauzeerd
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: Hij moet openbaar of niet-vermeld zijn. Links van YouTube en YouTube Music werken.
-t-32113b70 = Hij moet openbaar of niet-vermeld zijn. Links van YouTube en YouTube Music werken.
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Hij moet openbaar of niet-vermeld zijn. De YouTube- en YouTube Music-link werken allebei. Om er meerdere toe te voegen, plak je alle links samen.
+t-75023f97 = Hij moet openbaar of niet-vermeld zijn. De YouTube- en YouTube Music-link werken allebei. Om er meerdere toe te voegen, plak je alle links samen.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Gemarkeerd als afkomstig van Spotify en niet naar Last.fm gestuurd
@@ -14820,6 +14952,10 @@ t-87a76c7f = Lees de afspeellijst
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Duurt ongeveer {a0} dagen. Je kunt altijd pauzeren.
 t-620ad507 = Duurt ongeveer { $a0 } dagen. Je kunt altijd pauzeren.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: Nog {a0} verschijnen terwijl je antwoordt
+t-901473de = Nog { $a0 } verschijnen terwijl je antwoordt
 
 # pt: Marque pelo menos uma linha
 # tr: Vink minstens één regel aan
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = Via de Pipeline, favoriete nummers eerst
 # pt: Pela Esteira, na ordem da playlist
 # tr: Via de Pipeline, in de volgorde van de afspeellijst
 t-2cb407b1 = Via de Pipeline, in de volgorde van de afspeellijst
+
+# pt: Playlist {a0} de {a1}
+# tr: Playlist {a0} van {a1}
+t-2638a7c5 = Playlist { $a0 } van { $a1 }
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: Hier worden alleen de eerste {a0} van “{a1}” verzoeken. Haal de hele afspeellijst van YouTube: hij wordt hier aangemaakt en vult zich naarmate de nummers binnenkomen.
@@ -15489,6 +15629,10 @@ t-98952983 = Geeft { $b } bits op, maar gebruikt er maar { $u }
 # tr: Bestanden kiezen
 t-02705940 = Bestanden kiezen
 
+# pt: Escolher pasta
+# tr: Map kiezen
+t-fc6f2773 = Map kiezen
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Dit formaat heeft al verlies: de afkap in de hoge tonen is daarbij normaal.
 t-55d52d5a = Dit formaat heeft al verlies: de afkap in de hoge tonen is daarbij normaal.
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = Integriteit niet gecontroleerd
 # pt: Lendo o arquivo inteiro…
 # tr: Hele bestand lezen…
 t-0c46b52d = Hele bestand lezen…
+
+# pt: Nenhum arquivo com problema
+# tr: Geen bestanden met problemen
+t-7351cea8 = Geen bestanden met problemen
+
+# pt: Nenhum problema até agora
+# tr: Tot nu toe geen problemen
+t-eaf5ba1f = Tot nu toe geen problemen
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Kon het spectrum niet tekenen: {e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · geen problemen
 # pt: {a0} · {a1} com problema
 # tr: {a0} · {a1} met problemen
 t-1f77eef2 = { $a0 } · { $a1 } met problemen
+
+# pt: {n} com problema
+# tr: {n} met problemen
+t-fd8458cc = { $n } met problemen
 
 # pt: Barras
 # tr: Balken
@@ -15561,33 +15717,45 @@ t-50a754e7 = Gesynchroniseerde tekst gevonden
 # tr: Collectie geëxporteerd: {a0}
 t-5cef719a = Collectie geëxporteerd: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Ongedaan gemaakt: alles is zoals het was
+t-bf6e6215 = Ongedaan gemaakt: alles is zoals het was
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: Dit nummer heeft al een gesynchroniseerde tekst
 t-9252cb58 = Dit nummer heeft al een gesynchroniseerde tekst
 
-# pt: Ficar com esta
-# tr: Deze houden
-t-09a0e066 = Deze houden
+# pt: Ficar com a sugerida em {a0}?
+# tr: De voorgestelde voor {a0} behouden?
+t-98c1bc44 = De voorgestelde voor { $a0 } behouden?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Alleen de versie {a0} houden?
-t-34674dee = Alleen de versie { $a0 } houden?
+# pt: Ficar com as sugeridas
+# tr: De voorgestelde behouden
+t-c056db7e = De voorgestelde behouden
 
 # pt: Letra gravada no arquivo
 # tr: Songtekst in het bestand geschreven
 t-a21a888f = Songtekst in het bestand geschreven
 
-# pt: Nada foi tirado: {e}
-# tr: Er is niets verwijderd: {e}
-t-cf4ebb45 = Er is niets verwijderd: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: Geen betere tekst in de plugins of op LRCLIB
 t-673e466d = Geen betere tekst in de plugins of op LRCLIB
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Niet alles kon ongedaan worden gemaakt: {e}
+t-732ae1d5 = Niet alles kon ongedaan worden gemaakt: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Opslaan mislukt: {e}
+t-7335f9fb = Opslaan mislukt: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Geen gedownloade songtekst voor dit nummer
 t-de535dca = Geen gedownloade songtekst voor dit nummer
+
+# pt: O grupo voltou para a lista
+# tr: De groep staat weer in de lijst
+t-3703cb28 = De groep staat weer in de lijst
 
 # pt: Procurando a letra…
 # tr: De songtekst zoeken…
@@ -15597,13 +15765,33 @@ t-47deaabd = De songtekst zoeken…
 # tr: Zoeken naar een betere tekst…
 t-32f05c5c = Zoeken naar een betere tekst…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Gaat naar de prullenbak van de app: {lista}. De beoordeling en favoriet gaan over op de versie die blijft, en afspeellijsten worden bijgewerkt.
-t-22a5d88b = Gaat naar de prullenbak van de app: { $lista }. De beoordeling en favoriet gaan over op de versie die blijft, en afspeellijsten worden bijgewerkt.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: versie {a0} behouden, {a1} in de prullenbak van de app
+t-101f4543 = versie { $a0 } behouden, { $a1 } in de prullenbak van de app
 
-# pt: {a0} na lixeira do app
-# tr: {a0} in de prullenbak van de app
-t-9292b5ed = { $a0 } in de prullenbak van de app
+# pt: guardado como “não são repetidas”
+# tr: opgeslagen als “geen dubbele”
+t-1336fc19 = opgeslagen als “geen dubbele”
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) gaan naar de prullenbak van de app, die na 30 dagen leeg is. Beoordelingen, hartjes en playlists gaan naar de versie die blijft. Je kunt het in één keer ongedaan maken.
+t-ffeb1c01 = { $a0 } ({ $a1 }) gaan naar de prullenbak van de app, die na 30 dagen leeg is. Beoordelingen, hartjes en playlists gaan naar de versie die blijft. Je kunt het in één keer ongedaan maken.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} opgelost, {a1} staan nog in de lijst. {e}
+t-9a393143 = { $a0 } opgelost, { $a1 } staan nog in de lijst. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} opgelost, {a1} in de prullenbak van de app
+t-c09bf3ff = { $a0 } opgelost, { $a1 } in de prullenbak van de app
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: er is niets verwijderd, {e}
+t-9d653f32 = { $titulo }: er is niets verwijderd, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: wordt niet meer als dubbele getoond
+t-7301ab8a = { $titulo }: wordt niet meer als dubbele getoond
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: De sleutel en het geheim bestaan elk uit 32 letters en cijfers. Kopieer ze allebei van de API-pagina.
@@ -16521,6 +16709,22 @@ t-8724036a = { $u } heeft geen toegang meer tot de kamer
 # tr: let op
 t-abed719c = let op
 
+# pt: Baixar {n}?
+# tr: {n} downloaden?
+t-9451f10f = { $n } downloaden?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Elke vraag krijgt het eerste vergelijkbare nummer uit je collectie. Je kunt het daarna ongedaan maken.
+t-0d6da09c = Elke vraag krijgt het eerste vergelijkbare nummer uit je collectie. Je kunt het daarna ongedaan maken.
+
+# pt: De volta às dúvidas
+# tr: Terug naar de vragen
+t-d415e490 = Terug naar de vragen
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Geen van de vergelijkbare past, en ze gaan allemaal naar de downloadwachtrij. Je kunt het daarna ongedaan maken.
+t-257217d8 = Geen van de vergelijkbare past, en ze gaan allemaal naar de downloadwachtrij. Je kunt het daarna ongedaan maken.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Kon niet importeren uit Spotify: {e}
 t-762b1e47 = Kon niet importeren uit Spotify: { $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = Ik herken dit bestand niet. De .zip of een .csv van Exportify werkt
 # tr: Klaar: wat je hebt aangevinkt staat al hier.
 t-0e1d78cf = Klaar: wat je hebt aangevinkt staat al hier.
 
+# pt: dúvida
+# tr: vraag
+t-d490698c = vraag
+
+# pt: dúvidas
+# tr: vragen
+t-9e56dc6d = vragen
+
 # pt: o arquivo é grande demais
 # tr: het bestand is te groot
 t-a69ec6bd = het bestand is te groot
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} in één keer opgelost
+t-6b48778d = { $a0 } in één keer opgelost
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}” is overgeslagen
+t-dccb54d2 = “{ $nome }” is overgeslagen
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}” gaat naar de downloadwachtrij
+t-e63114c0 = “{ $nome }” gaat naar de downloadwachtrij
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”: gekoppeld aan die uit je collectie
+t-9ad13813 = “{ $nome }”: gekoppeld aan die uit je collectie
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: De tokens.toml van het themapakket is niet geladen ({e}); de standaard wordt gebruikt.
@@ -16600,3 +16828,7 @@ t-42cd2d0b = Daar staan geen muziekbestanden
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: De eerste {a0} bestanden genomen: dat is de limiet per keer
 t-9841c7c7 = De eerste { $a0 } bestanden genomen: dat is de limiet per keer
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Controle: {a0} · {a1} met problemen
+t-6ff51e5c = Controle: { $a0 } · { $a1 } met problemen

@@ -2828,10 +2828,6 @@ t-b7a7c8da = { $artista }의 빠진 앨범
 # tr: 결과는 도착하는 대로 여기에 표시돼요.
 t-af7453d5 = 결과는 도착하는 대로 여기에 표시돼요.
 
-# pt: Pedido cancelado
-# tr: 요청이 취소됐어요
-t-692e5e4c = 요청이 취소됐어요
-
 # pt: Procurando outra fonte
 # tr: 다른 소스를 찾는 중
 t-efbe5cb1 = 다른 소스를 찾는 중
@@ -3271,14 +3267,6 @@ t-daf1ff5f = 패키지에 audiophile-desktop.exe가 없어요
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 t-0ed47a2c = 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: 남게 될 버전이 손상되었습니다: {a0}
-t-63af2b14 = 남게 될 버전이 손상되었습니다: { $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: 파일이 컬렉션 폴더 밖에 있습니다
-t-ef004b3c = 파일이 컬렉션 폴더 밖에 있습니다
 
 # pt: a pasta da coleção não está no lugar
 # tr: 컬렉션 폴더가 있어야 할 곳에 없어요
@@ -4124,6 +4112,18 @@ t-8feeabc5 = 읽을 수 있는 트랙이 없습니다
 # tr: 컬렉션에 없는 앨범
 t-1a1bc7a6 = 컬렉션에 없는 앨범
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: 남게 될 버전이 손상되었습니다: {a0}
+t-63af2b14 = 남게 될 버전이 손상되었습니다: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: 파일이 컬렉션 폴더 밖에 있습니다
+t-ef004b3c = 파일이 컬렉션 폴더 밖에 있습니다
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0}은(는) 아직 앱 휴지통에 있습니다: {e}
+t-7bccf2f5 = { $a0 }은(는) 아직 앱 휴지통에 있습니다: { $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API 키가 유효하지 않습니다: last.fm/api/accounts에서 확인하세요
 t-52a2e9b4 = API 키가 유효하지 않습니다: last.fm/api/accounts에서 확인하세요
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · 최대 { $a0 }
 # tr:  · {a0}개월 동안 재생하지 않은 곡을 제거해요
 t-48bbdc74 = {""} · { $a0 }개월 동안 재생하지 않은 곡을 제거해요
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: 그쪽으로 보낼 항목의 선택도 함께 사라지며, 이 작업은 되돌릴 수 없습니다. 되돌리려면 다시 페어링해야 합니다.
+t-0b924664 = 그쪽으로 보낼 항목의 선택도 함께 사라지며, 이 작업은 되돌릴 수 없습니다. 되돌리려면 다시 페어링해야 합니다.
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: 편집하는 동안 휴대폰에서 선택이 바뀌었어요. 두 가지를 합쳤어요. 다시 확인하고 저장하세요.
 t-098b65cd = 편집하는 동안 휴대폰에서 선택이 바뀌었어요. 두 가지를 합쳤어요. 다시 확인하고 저장하세요.
@@ -4439,6 +4443,14 @@ t-bd594bdf = 새 코드: 이전 QR은 더 이상 유효하지 않아요
 # pt: Domingo
 # tr: 일요일
 t-1a02da56 = 일요일
+
+# pt: Esquecer
+# tr: 삭제
+t-b824faf4 = 삭제
+
+# pt: Esquecer {nome}?
+# tr: {nome}을(를) 잊을까요?
+t-4dc752d8 = { $nome }을(를) 잊을까요?
 
 # pt: Favoritas
 # tr: 즐겨찾기
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: 파이프라인이 준비한 모든 곡
 t-c8f3c1a9 = 파이프라인이 준비한 모든 곡
 
+# pt: aparelho
+# tr: 기기
+t-4754c577 = 기기
+
+# pt: aparelho revogado
+# tr: 기기 해제됨
+t-17f1017e = 기기 해제됨
+
+# pt: aparelhos
+# tr: 기기
+t-4e72254c = 기기
+
+# pt: aparelhos revogados
+# tr: 해제된 기기
+t-ac165424 = 해제된 기기
+
 # pt: artista
 # tr: 아티스트
 t-7e24d0ad = 아티스트
@@ -4548,6 +4576,10 @@ t-0eed86c8 = 재생목록
 # tr: {a0} 및 {ultimo}
 t-2c047b51 = { $a0 } 및 { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0}을(를) 목록에서 제거했습니다
+t-f7397cbc = { $a0 }을(를) 목록에서 제거했습니다
+
 # pt: {a0} permitido
 # tr: {a0} 허용됨
 t-21ef7855 = { $a0 } 허용됨
@@ -4563,10 +4595,6 @@ t-96b458fa = { $a0 } 거부됨
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} 해제됨: 연결이 끊어졌고 더 이상 아무것도 전달되지 않아요
 t-e2dcff5b = { $a0 } 해제됨: 연결이 끊어졌고 더 이상 아무것도 전달되지 않아요
-
-# pt: {a0} saiu da lista
-# tr: {a0}이(가) 목록에서 나갔어요
-t-f968f0ec = { $a0 }이(가) 목록에서 나갔어요
 
 # pt: álbum
 # tr: 앨범
@@ -6148,6 +6176,10 @@ t-a980b525 = 편하게 써 주세요
 # tr: 폴더를 열 수 없었어요
 t-7cd22b2c = 폴더를 열 수 없었어요
 
+# pt: Não deu para desfazer: {e}
+# tr: 실행 취소할 수 없음: {e}
+t-8660cf8b = 실행 취소할 수 없음: { $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: 전송되지 않았어요: 보고서에 개인 정보가 남아 있었어요({o}). 익명 데이터를 끄고 다시 시도해 주세요.
 t-1bd42cc9 = 전송되지 않았어요: 보고서에 개인 정보가 남아 있었어요({ $o }). 익명 데이터를 끄고 다시 시도해 주세요.
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = 이것이 왜 도움이 될까요?
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: 잘 받았어요, 감사합니다. 보고서 번호는 {n}이에요. 진행 상황은 내 보고서에서 볼 수 있어요.
 t-c8464b05 = 잘 받았어요, 감사합니다. 보고서 번호는 { $n }이에요. 진행 상황은 내 보고서에서 볼 수 있어요.
+
+# pt: Relato fora da lista
+# tr: 보고서를 목록에서 제거했습니다
+t-9c0e54ec = 보고서를 목록에서 제거했습니다
 
 # pt: Relato salvo
 # tr: 보고서를 저장했어요
@@ -7009,10 +7045,6 @@ t-6cce1902 = 백업을 저장하지 못했어요: { $e }
 # tr: 삭제하지 못했어요: {e}
 t-7e82dac3 = 삭제하지 못했어요: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: 실행 취소할 수 없음: {e}
-t-8660cf8b = 실행 취소할 수 없음: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: 플레이리스트를 합치지 못했습니다: {e}
 t-d8b561d4 = 플레이리스트를 합치지 못했습니다: { $e }
@@ -7060,18 +7092,6 @@ t-001f803c = 재생목록 이름 바꾸기
 # pt: Restaurar
 # tr: 복원
 t-dea9007a = 복원
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: 파일이 더 이상 컬렉션에 없는 곡은 재생목록에서 제거돼요.
-t-17637725 = 파일이 더 이상 컬렉션에 없는 곡은 재생목록에서 제거돼요.
-
-# pt: Tirar
-# tr: 제거
-t-02fe62f7 = 제거
-
-# pt: Tirar {a0} não encontradas?
-# tr: 찾을 수 없는 {a0}을(를) 제거할까요?
-t-90839286 = 찾을 수 없는 { $a0 }을(를) 제거할까요?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: 교체 취소됨: 트랙이 다시 찾지 못한 트랙으로 돌아갔습니다
@@ -7265,10 +7285,6 @@ t-9d9adfab = 와인
 # tr: 곡이 다시 표시돼요
 t-e24b8106 = 곡이 다시 표시돼요
 
-# pt: Baixar
-# tr: 다운로드
-t-21840a9a = 다운로드
-
 # pt: Baixar todas
 # tr: 모두 다운로드
 t-1d15b55d = 모두 다운로드
@@ -7277,17 +7293,9 @@ t-1d15b55d = 모두 다운로드
 # tr: 빠진 {a0}개를 다운로드할까요?
 t-de55c11c = 빠진 { $a0 }개를 다운로드할까요?
 
-# pt: Baixar “{titulo}”?
-# tr: “{titulo}”을(를) 다운로드할까요?
-t-d77983e9 = “{ $titulo }”을(를) 다운로드할까요?
-
 # pt: Coletâneas
 # tr: 컴필레이션
 t-f6b31750 = 컴필레이션
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: 파이프라인으로 들어갑니다. 먼저 플러그인, 어떤 플러그인에도 없으면 Soulseek 순서이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다.
-t-82d7c34b = 파이프라인으로 들어갑니다. 먼저 플러그인, 어떤 플러그인에도 없으면 Soulseek 순서이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: 하나씩 파이프라인으로 들어갑니다. 먼저 플러그인, 그다음 Soulseek이며, 같은 품질 규칙과 같은 대상 폴더를 사용합니다. 중간에 취소할 수 있습니다.
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } 항목 "{ $PARA_CELULAR }": 기기 선택에서 이 재생�
 # pt: {a0} em {a1}
 # tr: {a1}의 {a0}
 t-e3c3560e = { $a1 }의 { $a0 }
+
+# pt: Baixar
+# tr: 다운로드
+t-21840a9a = 다운로드
 
 # pt: Dados das músicas
 # tr: 곡 데이터
@@ -7425,10 +7437,6 @@ t-66a25ebd = 제거
 # tr: 플러그인 브라우저를 제거할까요?
 t-037722e8 = 플러그인 브라우저를 제거할까요?
 
-# pt: Remover {nome}?
-# tr: {nome}: 제거할까요?
-t-72ad693d = { $nome }: 제거할까요?
-
 # pt: Sites que ele declara: {s}
 # tr: 밝힌 사이트: {s}
 t-c8ebb11f = 밝힌 사이트: { $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = 밝힌 사이트: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 권한으로 실행돼요. 만든 사람을 신뢰할 때만 설치하세요.
 t-2d047098 = 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 권한으로 실행돼요. 만든 사람을 신뢰할 때만 설치하세요.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: 프로그램만 제거됩니다. 다시 설치할 때를 위해 설정은 남겨 둡니다.
-t-5f5de022 = 프로그램만 제거됩니다. 다시 설치할 때를 위해 설정은 남겨 둡니다.
 
 # pt: Usar este
 # tr: 이것 사용
@@ -7457,9 +7461,17 @@ t-576810c6 = 버전 { $v }. 브라우저가 필요한 플러그인은 이것을 
 # tr: {nome}이(가) 이제 {p}을(를) 열어요
 t-3126490e = { $nome }이(가) 이제 { $p }을(를) 열어요
 
+# pt: {nome} de volta
+# tr: {nome}이(가) 돌아왔습니다
+t-2bb837eb = { $nome }이(가) 돌아왔습니다
+
 # pt: {nome} instalado
 # tr: {nome} 설치됨
 t-792a934b = { $nome } 설치됨
+
+# pt: {nome} removido
+# tr: {nome}을(를) 제거했습니다
+t-104a5843 = { $nome }을(를) 제거했습니다
 
 # pt: {n} plugins instalados
 # tr: 플러그인 {n}개 설치됨
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = 다른 사람이 만든 프로그램이며 내 컴퓨터에서 내 
 # pt: Parado: {a0} de {a1} pedidas
 # tr: 중지됨: {a1}개 중 {a0}개 요청됨
 t-fb1777cc = 중지됨: { $a1 }개 중 { $a0 }개 요청됨
+
+# pt: Pedido cancelado
+# tr: 요청이 취소됐어요
+t-692e5e4c = 요청이 취소됐어요
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0}개 요청됨: 파이프라인이 검색하고 다운로드합니다
@@ -7697,9 +7713,9 @@ t-f16429f7 = 꺼짐
 # tr: 이 PC에서 왔고 새 선택에는 없어요. PC에 남고, 다시 선택하면 기기로 돌아와요. 기기에 원래 있던 것은 건드리지 않아요.
 t-b127e102 = 이 PC에서 왔고 새 선택에는 없어요. PC에 남고, 다시 선택하면 기기로 돌아와요. 기기에 원래 있던 것은 건드리지 않아요.
 
-# pt: Esquecer
-# tr: 삭제
-t-b824faf4 = 삭제
+# pt: Esquecer todos
+# tr: 모두 삭제
+t-1f921c35 = 모두 삭제
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: 이 휴대폰의 앱 버전이 오래됐어요: 업데이트하면 다운로드 없이 컬렉션 전체를 들을 수 있어요. 나머지 기능은 계속 작동해요.
@@ -7877,17 +7893,9 @@ t-dbc39e1c = { $nome }에서 빠질 항목: { $a0 }
 # tr: 기기 허용됨
 t-f30337fc = 기기 허용됨
 
-# pt: aparelho revogado
-# tr: 기기 해제됨
-t-17f1017e = 기기 해제됨
-
 # pt: aparelhos permitidos
 # tr: 허용된 기기
 t-6c79420c = 허용된 기기
-
-# pt: aparelhos revogados
-# tr: 해제된 기기
-t-ac165424 = 해제된 기기
 
 # pt: conectado
 # tr: 연결됨
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = 중복된 곡은 두 번 들어가지 않아요
 # tr: 재생목록에 놓기
 t-eb21abcf = 재생목록에 놓기
 
+# pt: 1 a 9
+# tr: 1~9
+t-4001498c = 1~9
+
 # pt: Aba anterior
 # tr: 이전 탭
 t-f747b0d3 = 이전 탭
@@ -7984,6 +7996,10 @@ t-83c19480 = 목록 이동
 # pt: Capa cheia
 # tr: 전체 커버
 t-44ce9a12 = 전체 커버
+
+# pt: Comparar no Verificador
+# tr: 검사기에서 비교
+t-aa22acb7 = 검사기에서 비교
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl 클릭
 t-360e5867 = Ctrl 클릭
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: 탭 닫기
 t-0a497c7d = 탭 닫기
 
+# pt: Ficar com a escolhida
+# tr: 선택한 항목 유지
+t-f5a926ca = 선택한 항목 유지
+
+# pt: Ficar com uma pelo número
+# tr: 번호로 하나 유지
+t-1ab9dd1e = 번호로 하나 유지
+
 # pt: Fila
 # tr: 대기열
 t-2f183caf = 대기열
@@ -8068,6 +8096,10 @@ t-f3ebe221 = 홈, Soulseek, 검색
 # pt: Listas
 # tr: 목록
 t-6cf94949 = 목록
+
+# pt: Não são repetidas
+# tr: 중복이 아님
+t-5420519b = 중복이 아님
 
 # pt: Procurar qualquer coisa
 # tr: 무엇이든 찾기
@@ -10184,6 +10216,10 @@ t-2f47f124 = 테마
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: 다른 단어로 검색해 보세요: 테마, 폴더, 이퀄라이저, 단축키…
 t-c54be087 = 다른 단어로 검색해 보세요: 테마, 폴더, 이퀄라이저, 단축키…
+
+# pt: Tirar
+# tr: 제거
+t-02fe62f7 = 제거
 
 # pt: Tirar da coleção
 # tr: 컬렉션에서 제거
@@ -12341,6 +12377,10 @@ t-2781b730 = 플러그인으로 먼저 다운로드
 # tr: 지금 서비스 확인
 t-67003ffc = 지금 서비스 확인
 
+# pt: Conferir todos
+# tr: 모두 확인
+t-5c8b1dba = 모두 확인
+
 # pt: Editar
 # tr: 편집
 t-39461426 = 편집
@@ -12421,6 +12461,10 @@ t-1a5ac945 = 요청
 # tr: 확인 요청
 t-72b24dcd = 확인 요청
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: 각 기기에 지금 서비스가 작동하는지 묻습니다
+t-7eca0e6f = 각 기기에 지금 서비스가 작동하는지 묻습니다
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: 플러그인은 별도 프로그램입니다. 가사, 데이터, 음악을 찾을 곳을 늘려 줍니다.
 t-5f775124 = 플러그인은 별도 프로그램입니다. 가사, 데이터, 음악을 찾을 곳을 늘려 줍니다.
@@ -12448,6 +12492,10 @@ t-3b31d64a = 하위 폴더 없음: 변수에 패키지 폴더가 들어갑니다
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext 또는 .zip을 쓸 수 있습니다. 설치 전에 무엇을 하는지 보여 줍니다
 t-adb78637 = {""}.fext 또는 .zip을 쓸 수 있습니다. 설치 전에 무엇을 하는지 보여 줍니다
+
+# pt: Serviços dos plugins
+# tr: 플러그인 서비스
+t-63706526 = 플러그인 서비스
 
 # pt: Solte aqui um ou vários plugins
 # tr: 여기에 플러그인을 하나 이상 놓으세요
@@ -12625,25 +12673,45 @@ t-bb1317c2 = 사용하고 파일에 기록
 # tr: 노래가 또 어디에 있는지 이름이나 링크로 확인하세요.
 t-f40f2c1d = 노래가 또 어디에 있는지 이름이나 링크로 확인하세요.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: 같은 곡이 여러 번 저장되어 있습니다. 제거한 것은 앱 휴지통으로 갑니다.
-t-419eb8ed = 같은 곡이 여러 번 저장되어 있습니다. 제거한 것은 앱 휴지통으로 갑니다.
+# pt: A mais antiga; são iguais
+# tr: 더 오래된 항목; 동일합니다
+t-de581a39 = 더 오래된 항목; 동일합니다
+
+# pt: As outras são cópias
+# tr: 나머지는 복사본입니다
+t-61435ffb = 나머지는 복사본입니다
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: 컬렉션의 모든 곡이 한 번씩만 저장되어 있습니다.
 t-9eaccde3 = 컬렉션의 모든 곡이 한 번씩만 저장되어 있습니다.
 
-# pt: Comparar no Verificador
-# tr: 검사기에서 비교
-t-aa22acb7 = 검사기에서 비교
+# pt: Desfazer a última
+# tr: 마지막 작업 실행 취소
+t-9afcf7ce = 마지막 작업 실행 취소
 
 # pt: Em álbuns diferentes
 # tr: 서로 다른 앨범
 t-83393d1e = 서로 다른 앨범
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: 남길 버전을 선택하세요. 나머지는 앱 휴지통으로 가며, 모든 작업은 되돌릴 수 있습니다.
+t-4c30183c = 남길 버전을 선택하세요. 나머지는 앱 휴지통으로 가며, 모든 작업은 되돌릴 수 있습니다.
+
+# pt: Ficar com esta
+# tr: 이 버전 유지
+t-09a0e066 = 이 버전 유지
+
+# pt: Ignoradas
+# tr: 무시됨
+t-fb94eb99 = 무시됨
+
 # pt: Lendo a coleção…
 # tr: 컬렉션 읽는 중…
 t-250d8a38 = 컬렉션 읽는 중…
+
+# pt: Mais ouvida
+# tr: 가장 많이 들은 곡
+t-49681e5b = 가장 많이 들은 곡
 
 # pt: Melhor qualidade
 # tr: 최고 음질
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = 더 보기
 # tr: 중복 없음
 t-e4016b51 = 중복 없음
 
+# pt: Nenhum grupo ignorado
+# tr: 무시된 그룹이 없습니다
+t-77618de0 = 무시된 그룹이 없습니다
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: 같은 트랙이 두 번 들어 있는 앨범이 없습니다.
 t-17be3c6b = 같은 트랙이 두 번 들어 있는 앨범이 없습니다.
@@ -12669,13 +12741,57 @@ t-fe48c25c = 여러 앨범에 있는 트랙이 없습니다.
 # tr: 같은 앨범
 t-d73ed433 = 같은 앨범
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: “중복이 아님”을 표시하면 그룹이 여기에 보관됩니다.
+t-09a86e21 = “중복이 아님”을 표시하면 그룹이 여기에 보관됩니다.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: {a1}개 중 {a0}개 해결 중. 앱은 계속 사용할 수 있습니다.
+t-b029725d = { $a1 }개 중 { $a0 }개 해결 중. 앱은 계속 사용할 수 있습니다.
+
 # pt: Sem álbum
 # tr: 앨범 없음
 t-9f2e6788 = 앨범 없음
 
+# pt: Tem capa
+# tr: 커버 있음
+t-8de1a4fc = 커버 있음
+
 # pt: Um instante.
 # tr: 잠시만 기다려 주세요.
 t-7e2b4ec1 = 잠시만 기다려 주세요.
+
+# pt: Voltar para a lista
+# tr: 목록으로 돌아가기
+t-6ef35681 = 목록으로 돌아가기
+
+# pt: desfazer
+# tr: 실행 취소
+t-fb60c437 = 실행 취소
+
+# pt: escolher
+# tr: 선택
+t-81953c04 = 선택
+
+# pt: ficar com esta
+# tr: 이 항목 유지
+t-e704d946 = 이 항목 유지
+
+# pt: grupo
+# tr: 그룹
+t-1470de0a = 그룹
+
+# pt: grupo ignorado
+# tr: 무시된 그룹
+t-d781ab65 = 무시된 그룹
+
+# pt: grupos ignorados
+# tr: 무시된 그룹들
+t-7b6405d7 = 무시된 그룹들
+
+# pt: guardando {n}
+# tr: {n} 저장 중
+t-3af30978 = { $n } 저장 중
 
 # pt: música repetida
 # tr: 중복된 곡
@@ -12685,9 +12801,25 @@ t-7ca4b221 = 중복된 곡
 # tr: 중복된 곡
 t-f8379321 = 중복된 곡
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} 초과
-t-7bfcafac = { $a0 } · { $a1 } 초과
+# pt: não são repetidas
+# tr: 중복이 아님
+t-1446007b = 중복이 아님
+
+# pt: versão
+# tr: 버전
+t-32e951a2 = 버전
+
+# pt: voltar para a lista
+# tr: 목록으로 돌아가기
+t-d50b2261 = 목록으로 돌아가기
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · 초과 {a1} · {a2} 확보
+t-7180e34b = { $a0 } · 초과 { $a1 } · { $a2 } 확보
+
+# pt: Álbum mais completo
+# tr: 가장 완전한 앨범
+t-a65061be = 가장 완전한 앨범
 
 # pt:  · {a0} na fila
 # tr:  · 대기 {a0}건
@@ -14757,9 +14889,9 @@ t-66306b23 = 제외
 # tr: Spotify 다운로드 일시정지됨
 t-e1f37e67 = Spotify 다운로드 일시정지됨
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: 공개 또는 목록에 없음 상태여야 해요. YouTube와 YouTube Music 링크를 쓸 수 있어요.
-t-32113b70 = 공개 또는 목록에 없음 상태여야 해요. YouTube와 YouTube Music 링크를 쓸 수 있어요.
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: 공개 또는 미등록 상태여야 합니다. YouTube 및 YouTube Music 링크 모두 사용할 수 있습니다. 여러 개를 가져오려면 모든 링크를 함께 붙여 넣으세요.
+t-75023f97 = 공개 또는 미등록 상태여야 합니다. YouTube 및 YouTube Music 링크 모두 사용할 수 있습니다. 여러 개를 가져오려면 모든 링크를 함께 붙여 넣으세요.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify에서 온 것으로 표시되며 Last.fm으로 보내지 않아요
@@ -14820,6 +14952,10 @@ t-87a76c7f = 재생목록 읽기
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 약 {a0}일 걸려요. 언제든지 일시정지할 수 있어요.
 t-620ad507 = 약 { $a0 }일 걸려요. 언제든지 일시정지할 수 있어요.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: 답하는 동안 {a0}개가 더 나타납니다
+t-901473de = 답하는 동안 { $a0 }개가 더 나타납니다
 
 # pt: Marque pelo menos uma linha
 # tr: 한 줄 이상 체크하세요
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = 파이프라인으로, 좋아요한 곡 먼저
 # pt: Pela Esteira, na ordem da playlist
 # tr: 파이프라인을 통해, 재생목록 순서대로
 t-2cb407b1 = 파이프라인을 통해, 재생목록 순서대로
+
+# pt: Playlist {a0} de {a1}
+# tr: 재생목록 {a1}개 중 {a0}번째
+t-2638a7c5 = 재생목록 { $a1 }개 중 { $a0 }번째
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: 여기서는 “{a1}”의 처음 {a0}곡만 요청이 돼요. 재생목록 전체는 YouTube에서 가져오세요. 여기에 만들어지고, 곡이 도착하는 대로 채워져요.
@@ -15489,6 +15629,10 @@ t-98952983 = { $b }비트라고 되어 있지만 실제로는 { $u }비트만 �
 # tr: 파일 선택
 t-02705940 = 파일 선택
 
+# pt: Escolher pasta
+# tr: 폴더 선택
+t-fc6f2773 = 폴더 선택
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: 이 형식은 원래 손실 형식이라 고음이 잘리는 것이 정상입니다.
 t-55d52d5a = 이 형식은 원래 손실 형식이라 고음이 잘리는 것이 정상입니다.
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = 무결성을 확인하지 않음
 # pt: Lendo o arquivo inteiro…
 # tr: 파일 전체 읽는 중…
 t-0c46b52d = 파일 전체 읽는 중…
+
+# pt: Nenhum arquivo com problema
+# tr: 문제가 있는 파일 없음
+t-7351cea8 = 문제가 있는 파일 없음
+
+# pt: Nenhum problema até agora
+# tr: 지금까지 문제 없음
+t-eaf5ba1f = 지금까지 문제 없음
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: 스펙트럼을 그리지 못했습니다: {e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · 문제 없음
 # pt: {a0} · {a1} com problema
 # tr: {a0} · 문제 있음 {a1}
 t-1f77eef2 = { $a0 } · 문제 있음 { $a1 }
+
+# pt: {n} com problema
+# tr: 문제 {n}개
+t-fd8458cc = 문제 { $n }개
 
 # pt: Barras
 # tr: 막대
@@ -15561,33 +15717,45 @@ t-50a754e7 = 동기화 가사를 찾음
 # tr: 컬렉션을 내보냈습니다: {a0}
 t-5cef719a = 컬렉션을 내보냈습니다: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: 실행 취소됨: 모든 것이 원래대로입니다
+t-bf6e6215 = 실행 취소됨: 모든 것이 원래대로입니다
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: 이 트랙에는 이미 동기화 가사가 있습니다
 t-9252cb58 = 이 트랙에는 이미 동기화 가사가 있습니다
 
-# pt: Ficar com esta
-# tr: 이 버전 유지
-t-09a0e066 = 이 버전 유지
+# pt: Ficar com a sugerida em {a0}?
+# tr: {a0}의 제안 항목을 유지할까요?
+t-98c1bc44 = { $a0 }의 제안 항목을 유지할까요?
 
-# pt: Ficar só com a versão {a0}?
-# tr: {a0} 버전만 남길까요?
-t-34674dee = { $a0 } 버전만 남길까요?
+# pt: Ficar com as sugeridas
+# tr: 제안 항목 유지
+t-c056db7e = 제안 항목 유지
 
 # pt: Letra gravada no arquivo
 # tr: 가사를 파일에 썼습니다
 t-a21a888f = 가사를 파일에 썼습니다
 
-# pt: Nada foi tirado: {e}
-# tr: 아무것도 제거하지 않았습니다: {e}
-t-cf4ebb45 = 아무것도 제거하지 않았습니다: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: 플러그인과 LRCLIB 어디에도 더 나은 가사가 없습니다
 t-673e466d = 플러그인과 LRCLIB 어디에도 더 나은 가사가 없습니다
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: 모두 되돌리지 못했습니다: {e}
+t-732ae1d5 = 모두 되돌리지 못했습니다: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: 저장하지 못했습니다: {e}
+t-7335f9fb = 저장하지 못했습니다: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: 이 트랙의 다운로드된 가사가 없습니다
 t-de535dca = 이 트랙의 다운로드된 가사가 없습니다
+
+# pt: O grupo voltou para a lista
+# tr: 그룹이 목록으로 돌아왔습니다
+t-3703cb28 = 그룹이 목록으로 돌아왔습니다
 
 # pt: Procurando a letra…
 # tr: 가사를 찾는 중…
@@ -15597,13 +15765,33 @@ t-47deaabd = 가사를 찾는 중…
 # tr: 더 나은 가사 검색 중…
 t-32f05c5c = 더 나은 가사 검색 중…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: 앱 휴지통으로 이동: {lista}. 별점과 좋아요는 남는 버전으로 옮겨지고 재생목록도 업데이트됩니다.
-t-22a5d88b = 앱 휴지통으로 이동: { $lista }. 별점과 좋아요는 남는 버전으로 옮겨지고 재생목록도 업데이트됩니다.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: 버전 {a0} 유지, {a1}은(는) 앱 휴지통에 있습니다
+t-101f4543 = 버전 { $a0 } 유지, { $a1 }은(는) 앱 휴지통에 있습니다
 
-# pt: {a0} na lixeira do app
-# tr: 앱 휴지통에 {a0}
-t-9292b5ed = 앱 휴지통에 { $a0 }
+# pt: guardado como “não são repetidas”
+# tr: “중복이 아님”으로 저장했습니다
+t-1336fc19 = “중복이 아님”으로 저장했습니다
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0}({a1})은(는) 앱 휴지통으로 이동하며, 휴지통은 30일 후 비워집니다. 평점, 좋아요, 재생목록은 유지되는 항목으로 옮겨집니다. 한 번에 모두 실행 취소할 수 있습니다.
+t-ffeb1c01 = { $a0 }({ $a1 })은(는) 앱 휴지통으로 이동하며, 휴지통은 30일 후 비워집니다. 평점, 좋아요, 재생목록은 유지되는 항목으로 옮겨집니다. 한 번에 모두 실행 취소할 수 있습니다.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} 해결, {a1}은(는) 목록에 남아 있습니다. {e}
+t-9a393143 = { $a0 } 해결, { $a1 }은(는) 목록에 남아 있습니다. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} 해결, {a1}은(는) 앱 휴지통에 있습니다
+t-c09bf3ff = { $a0 } 해결, { $a1 }은(는) 앱 휴지통에 있습니다
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: 아무것도 제거되지 않았습니다, {e}
+t-9d653f32 = { $titulo }: 아무것도 제거되지 않았습니다, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: 더 이상 중복으로 표시되지 않습니다
+t-7301ab8a = { $titulo }: 더 이상 중복으로 표시되지 않습니다
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 키와 시크릿은 각각 영문과 숫자 32자예요. API 페이지에서 둘 다 복사하세요.
@@ -16521,6 +16709,22 @@ t-8724036a = { $u }이(가) 방 접근 권한을 잃음
 # tr: 주의
 t-abed719c = 주의
 
+# pt: Baixar {n}?
+# tr: {n}을(를) 다운로드할까요?
+t-9451f10f = { $n }을(를) 다운로드할까요?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: 각 질문은 컬렉션에서 가장 먼저 찾은 비슷한 곡과 연결됩니다. 나중에 실행 취소할 수 있습니다.
+t-0d6da09c = 각 질문은 컬렉션에서 가장 먼저 찾은 비슷한 곡과 연결됩니다. 나중에 실행 취소할 수 있습니다.
+
+# pt: De volta às dúvidas
+# tr: 질문으로 되돌렸습니다
+t-d415e490 = 질문으로 되돌렸습니다
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: 비슷한 곡 중 맞는 곡이 없어 모두 다운로드 대기열에 들어갑니다. 나중에 실행 취소할 수 있습니다.
+t-257217d8 = 비슷한 곡 중 맞는 곡이 없어 모두 다운로드 대기열에 들어갑니다. 나중에 실행 취소할 수 있습니다.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify에서 가져오지 못했어요: {e}
 t-762b1e47 = Spotify에서 가져오지 못했어요: { $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = 이 파일은 알아볼 수 없어요. Exportify의 .zip이나 .csv
 # tr: 완료: 체크한 항목이 이미 여기에 있어요.
 t-0e1d78cf = 완료: 체크한 항목이 이미 여기에 있어요.
 
+# pt: dúvida
+# tr: 질문
+t-d490698c = 질문
+
+# pt: dúvidas
+# tr: 질문
+t-9e56dc6d = 질문
+
 # pt: o arquivo é grande demais
 # tr: 파일이 너무 커요
 t-a69ec6bd = 파일이 너무 커요
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} 한 번에 해결
+t-6b48778d = { $a0 } 한 번에 해결
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}”은(는) 제외되었습니다
+t-dccb54d2 = “{ $nome }”은(는) 제외되었습니다
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}”은(는) 다운로드 대기열로 갑니다
+t-e63114c0 = “{ $nome }”은(는) 다운로드 대기열로 갑니다
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”: 컬렉션의 항목과 연결했습니다
+t-9ad13813 = “{ $nome }”: 컬렉션의 항목과 연결했습니다
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 테마 팩의 tokens.toml을 불러오지 못했어요 ({e}); 기본값을 사용해요.
@@ -16600,3 +16828,7 @@ t-42cd2d0b = 음악 파일이 없습니다
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 처음 파일 {a0}개만 가져왔습니다. 한 번에 가능한 최대치입니다
 t-9841c7c7 = 처음 파일 { $a0 }개만 가져왔습니다. 한 번에 가능한 최대치입니다
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: 검사기: {a0} · 문제 {a1}개
+t-6ff51e5c = 검사기: { $a0 } · 문제 { $a1 }개

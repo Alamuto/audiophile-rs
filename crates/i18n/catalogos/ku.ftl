@@ -2828,10 +2828,6 @@ t-b7a7c8da = Ya ji { $artista } kêm e
 # tr: Encam li vir xuya dibin her ku tên.
 t-af7453d5 = Encam li vir xuya dibin her ku tên.
 
-# pt: Pedido cancelado
-# tr: Daxwaz hat betalkirin
-t-692e5e4c = Daxwaz hat betalkirin
-
 # pt: Procurando outra fonte
 # tr: Li çavkaniyeke din tê gerîn
 t-efbe5cb1 = Li çavkaniyeke din tê gerîn
@@ -3271,14 +3267,6 @@ t-daf1ff5f = di pakêtê de audiophile-desktop.exe tune ye
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
 t-0ed47a2c = pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: guhertoya ku dê bimîne xerab e: {a0}
-t-63af2b14 = guhertoya ku dê bimîne xerab e: { $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: pel li derveyî peldankên berhevokê ye
-t-ef004b3c = pel li derveyî peldankên berhevokê ye
 
 # pt: a pasta da coleção não está no lugar
 # tr: peldanka koleksiyonê ne li cihê xwe ye
@@ -4124,6 +4112,18 @@ t-8feeabc5 = tu stranên xwendinbar tune
 # tr: albûm li derveyî komê ye
 t-1a1bc7a6 = albûm li derveyî komê ye
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: guhertoya ku dê bimîne xerab e: {a0}
+t-63af2b14 = guhertoya ku dê bimîne xerab e: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: pel li derveyî peldankên berhevokê ye
+t-ef004b3c = pel li derveyî peldankên berhevokê ye
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} hîn jî di şeleka sepetê ya sepanê de ye: {e}
+t-7bccf2f5 = { $a0 } hîn jî di şeleka sepetê ya sepanê de ye: { $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: mifteya API ne derbasdar e: li last.fm/api/accounts kontrol bike
 t-52a2e9b4 = mifteya API ne derbasdar e: li last.fm/api/accounts kontrol bike
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · heta { $a0 }
 # tr:  · yên ku {a0} mehan e nehatine lêdan derdixe
 t-48bbdc74 = {""} · yên ku { $a0 } mehan e nehatine lêdan derdixe
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Hilbijartina tiştên ku diçin wê jî winda dibe, û ev nayê vegerandin. Ji bo vegerandinê divê dîsa were girêdan.
+t-0b924664 = Hilbijartina tiştên ku diçin wê jî winda dibe, û ev nayê vegerandin. Ji bo vegerandinê divê dîsa were girêdan.
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: Di sererastkirinê de hilbijartin li telefonê guherî. Min her duyan yek kirin: dîsa kontrol bike û tomar bike.
 t-098b65cd = Di sererastkirinê de hilbijartin li telefonê guherî. Min her duyan yek kirin: dîsa kontrol bike û tomar bike.
@@ -4439,6 +4443,14 @@ t-bd594bdf = Kodeke nû: QR ya berê êdî nayê bikaranîn
 # pt: Domingo
 # tr: Yekşem
 t-1a02da56 = Yekşem
+
+# pt: Esquecer
+# tr: Ji bîr bike
+t-b824faf4 = Ji bîr bike
+
+# pt: Esquecer {nome}?
+# tr: {nome} were jibîrkirin?
+t-4dc752d8 = { $nome } were jibîrkirin?
 
 # pt: Favoritas
 # tr: Bijare
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: Tiştê ku Boriyê amade kiriye
 t-c8f3c1a9 = Tiştê ku Boriyê amade kiriye
 
+# pt: aparelho
+# tr: cîhaz
+t-4754c577 = cîhaz
+
+# pt: aparelho revogado
+# tr: cîhaz hat betalkirin
+t-17f1017e = cîhaz hat betalkirin
+
+# pt: aparelhos
+# tr: cîhaz
+t-4e72254c = cîhaz
+
+# pt: aparelhos revogados
+# tr: cîhaz hatin betalkirin
+t-ac165424 = cîhaz hatin betalkirin
+
 # pt: artista
 # tr: hunermend
 t-7e24d0ad = hunermend
@@ -4548,6 +4576,10 @@ t-0eed86c8 = lîsteyên lêdanê
 # tr: {a0} û {ultimo}
 t-2c047b51 = { $a0 } û { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} ji lîsteyê hat derxistin
+t-f7397cbc = { $a0 } ji lîsteyê hat derxistin
+
 # pt: {a0} permitido
 # tr: {a0} destûr stand
 t-21ef7855 = { $a0 } destûr stand
@@ -4563,10 +4595,6 @@ t-96b458fa = { $a0 } red kir
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} hat betalkirin: girêdan qut bû û tiştek din derbaz nabe
 t-e2dcff5b = { $a0 } hat betalkirin: girêdan qut bû û tiştek din derbaz nabe
-
-# pt: {a0} saiu da lista
-# tr: {a0} ji lîsteyê derket
-t-f968f0ec = { $a0 } ji lîsteyê derket
 
 # pt: álbum
 # tr: albûm
@@ -6148,6 +6176,10 @@ t-a980b525 = Bi rêya xwe binivîse
 # tr: Peldank nehat vekirin
 t-7cd22b2c = Peldank nehat vekirin
 
+# pt: Não deu para desfazer: {e}
+# tr: گەڕاندنەوە نەکرا: {e}
+t-8660cf8b = گەڕاندنەوە نەکرا: { $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Nehat şandin: di raporê de tiştekî kesane ma ({o}). Daneyên nenas neçalak bike û dîsa biceribîne.
 t-1bd42cc9 = Nehat şandin: di raporê de tiştekî kesane ma ({ $o }). Daneyên nenas neçalak bike û dîsa biceribîne.
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = Ev çawa dibe alîkar?
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: Hat wergirtin, spas. Hejmara raporê ya te {n} e; tu dikarî pêşveçûna wê di Raporên te de bibînî.
 t-c8464b05 = Hat wergirtin, spas. Hejmara raporê ya te { $n } e; tu dikarî pêşveçûna wê di Raporên te de bibînî.
+
+# pt: Relato fora da lista
+# tr: Ragihandin ji lîsteyê hat derxistin
+t-9c0e54ec = Ragihandin ji lîsteyê hat derxistin
 
 # pt: Relato salvo
 # tr: Rapor hat tomarkirin
@@ -7009,10 +7045,6 @@ t-6cce1902 = Yedek nehat tomarkirin: { $e }
 # tr: Nehat jêbirin: {e}
 t-7e82dac3 = Nehat jêbirin: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: گەڕاندنەوە نەکرا: {e}
-t-8660cf8b = گەڕاندنەوە نەکرا: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Lîsteyên stranan nehatin yekkirin: {e}
 t-d8b561d4 = Lîsteyên stranan nehatin yekkirin: { $e }
@@ -7060,18 +7092,6 @@ t-001f803c = Navê lîsteya lêdanê biguherîne
 # pt: Restaurar
 # tr: Vegerîne
 t-dea9007a = Vegerîne
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Stranên ku pelên wan êdî di koleksiyonê de nînin ji lîsteya lêdanê derdikevin.
-t-17637725 = Stranên ku pelên wan êdî di koleksiyonê de nînin ji lîsteya lêdanê derdikevin.
-
-# pt: Tirar
-# tr: Rake
-t-02fe62f7 = Rake
-
-# pt: Tirar {a0} não encontradas?
-# tr: {a0} nehatine dîtin rake?
-t-90839286 = { $a0 } nehatine dîtin rake?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: گۆڕینەکە گەڕێندرایەوە: گۆرانییەکە گەڕایەوە بۆ ئەوەی نەدۆزرایەوە
@@ -7265,10 +7285,6 @@ t-9d9adfab = Şerab
 # tr: Stran dîsa xuya dike
 t-e24b8106 = Stran dîsa xuya dike
 
-# pt: Baixar
-# tr: Dakêşe
-t-21840a9a = Dakêşe
-
 # pt: Baixar todas
 # tr: هەموو دابگرە
 t-1d15b55d = هەموو دابگرە
@@ -7277,17 +7293,9 @@ t-1d15b55d = هەموو دابگرە
 # tr: {a0} دانە کەمەکان دابگیرێن؟
 t-de55c11c = { $a0 } دانە کەمەکان دابگیرێن؟
 
-# pt: Baixar “{titulo}”?
-# tr: «{titulo}» دابگیرێت؟
-t-d77983e9 = «{ $titulo }» دابگیرێت؟
-
 # pt: Coletâneas
 # tr: Berhevok
 t-f6b31750 = Berhevok
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: دەچێتە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek ئەگەر هیچ پلەگینێک نەیبوو، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست.
-t-82d7c34b = دەچێتە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek ئەگەر هیچ پلەگینێک نەیبوو، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: یەک یەک دەچنە ڕیزی کارپێکردنەوە: یەکەم پلەگینەکان، پاشان Soulseek، بە هەمان یاسای کوالیتی و هەمان فۆڵدەری مەبەست. لە ناوەڕاستدا دەتوانرێت هەڵوەشێنرێتەوە.
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } di "{ $PARA_CELULAR }": vê lîsteyê di hilbijartina amûr
 # pt: {a0} em {a1}
 # tr: {a0} di {a1} de
 t-e3c3560e = { $a0 } di { $a1 } de
+
+# pt: Baixar
+# tr: Dakêşe
+t-21840a9a = Dakêşe
 
 # pt: Dados das músicas
 # tr: Daneyên stranan
@@ -7425,10 +7437,6 @@ t-66a25ebd = Rake
 # tr: Geroka plugînan jê bibe?
 t-037722e8 = Geroka plugînan jê bibe?
 
-# pt: Remover {nome}?
-# tr: {nome} were rakirin?
-t-72ad693d = { $nome } were rakirin?
-
 # pt: Sites que ele declara: {s}
 # tr: Malperên ku radigihîne: {s}
 t-c8ebb11f = Malperên ku radigihîne: { $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = Malperên ku radigihîne: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: Ew bernameyên ku ji aliyê kesên din ve hatine çêkirin in û li ser komputera te bi destûrên te dixebitin: tenê eger tu bawer dikî kesê ku her yekê çêkiriye, saz bike.
 t-2d047098 = Ew bernameyên ku ji aliyê kesên din ve hatine çêkirin in û li ser komputera te bi destûrên te dixebitin: tenê eger tu bawer dikî kesê ku her yekê çêkiriye, saz bike.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Tenê bername diçe. Vebijarkên wê tên parastin, heke tu wê dîsa saz bikî.
-t-5f5de022 = Tenê bername diçe. Vebijarkên wê tên parastin, heke tu wê dîsa saz bikî.
 
 # pt: Usar este
 # tr: Ev bikar bîne
@@ -7457,9 +7461,17 @@ t-576810c6 = Guhertoya { $v }. Plugînên ku geroker hewce dikin vê vekin.
 # tr: {nome} niha {p} vedike
 t-3126490e = { $nome } niha { $p } vedike
 
+# pt: {nome} de volta
+# tr: {nome} vegeriya
+t-2bb837eb = { $nome } vegeriya
+
 # pt: {nome} instalado
 # tr: {nome} hat sazkirin
 t-792a934b = { $nome } hat sazkirin
+
+# pt: {nome} removido
+# tr: {nome} hat derxistin
+t-104a5843 = { $nome } hat derxistin
 
 # pt: {n} plugins instalados
 # tr: {n} plugîn hatine sazkirin
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = Ev bername ji aliyê kesekî din ve hatiye çêkirin û bi destûr�
 # pt: Parado: {a0} de {a1} pedidas
 # tr: وەستاوە: {a0} لە {a1} داواکراو
 t-fb1777cc = وەستاوە: { $a0 } لە { $a1 } داواکراو
+
+# pt: Pedido cancelado
+# tr: Daxwaz hat betalkirin
+t-692e5e4c = Daxwaz hat betalkirin
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} داواکراو: ڕیزەکە دەگەڕێت و دادەگرێت
@@ -7697,9 +7713,9 @@ t-f16429f7 = Girtî
 # tr: Ji vî PC hatine û di hilbijartina nû de nînin. Li PC dimînin, û heke dîsa hilbijêrî vedigerin cîhazê. Ya ku berê li cîhazê bû dest nayê.
 t-b127e102 = Ji vî PC hatine û di hilbijartina nû de nînin. Li PC dimînin, û heke dîsa hilbijêrî vedigerin cîhazê. Ya ku berê li cîhazê bû dest nayê.
 
-# pt: Esquecer
-# tr: Ji bîr bike
-t-b824faf4 = Ji bîr bike
+# pt: Esquecer todos
+# tr: Hemûyan jibîr bike
+t-1f921c35 = Hemûyan jibîr bike
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: Ev telefon guhertoyeke kevn a sepanê heye: ji bo guhdarîkirina koleksiyona temam bêyî daxistinê nûve bike. Yên din dixebitin.
@@ -7877,17 +7893,9 @@ t-dbc39e1c = Ji { $nome } derdikevin: { $a0 }
 # tr: cîhaz destûr stand
 t-f30337fc = cîhaz destûr stand
 
-# pt: aparelho revogado
-# tr: cîhaz hat betalkirin
-t-17f1017e = cîhaz hat betalkirin
-
 # pt: aparelhos permitidos
 # tr: cîhaz destûr standin
 t-6c79420c = cîhaz destûr standin
-
-# pt: aparelhos revogados
-# tr: cîhaz hatin betalkirin
-t-ac165424 = cîhaz hatin betalkirin
 
 # pt: conectado
 # tr: girêdayî
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = Stranên dubare du caran nakevin
 # tr: Berde ser lîsteyeke lêdanê
 t-eb21abcf = Berde ser lîsteyeke lêdanê
 
+# pt: 1 a 9
+# tr: 1 heta 9
+t-4001498c = 1 heta 9
+
 # pt: Aba anterior
 # tr: Tabloya berê
 t-f747b0d3 = Tabloya berê
@@ -7984,6 +7996,10 @@ t-83c19480 = Di lîsteyê de bigere
 # pt: Capa cheia
 # tr: Berga tije
 t-44ce9a12 = Berga tije
+
+# pt: Comparar no Verificador
+# tr: Di Kontrolkerê de bide ber hev
+t-aa22acb7 = Di Kontrolkerê de bide ber hev
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl klîk
 t-360e5867 = Ctrl klîk
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: Tabê bigire
 t-0a497c7d = Tabê bigire
 
+# pt: Ficar com a escolhida
+# tr: Ya hilbijartî bihêle
+t-f5a926ca = Ya hilbijartî bihêle
+
+# pt: Ficar com uma pelo número
+# tr: Yekê bi jimara wê bihêle
+t-1ab9dd1e = Yekê bi jimara wê bihêle
+
 # pt: Fila
 # tr: Rêz
 t-2f183caf = Rêz
@@ -8068,6 +8096,10 @@ t-f3ebe221 = Destpêk, Soulseek û Lêgerîn
 # pt: Listas
 # tr: Lîste
 t-6cf94949 = Lîste
+
+# pt: Não são repetidas
+# tr: Ne dubare ne
+t-5420519b = Ne dubare ne
 
 # pt: Procurar qualquer coisa
 # tr: Tiştekî bibîne
@@ -10184,6 +10216,10 @@ t-2f47f124 = Theme
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: Peyveke din biceribîne: tema, peldank, ekolayzer, kurtebir…
 t-c54be087 = Peyveke din biceribîne: tema, peldank, ekolayzer, kurtebir…
+
+# pt: Tirar
+# tr: Rake
+t-02fe62f7 = Rake
 
 # pt: Tirar da coleção
 # tr: Ji koleksiyonê derxe
@@ -12341,6 +12377,10 @@ t-2781b730 = Pêşî bi pêvekan daxe
 # tr: Niha karûbarê kontrol bike
 t-67003ffc = Niha karûbarê kontrol bike
 
+# pt: Conferir todos
+# tr: Hemûyan kontrol bike
+t-5c8b1dba = Hemûyan kontrol bike
+
 # pt: Editar
 # tr: Biguherîne
 t-39461426 = Biguherîne
@@ -12421,6 +12461,10 @@ t-1a5ac945 = Daxwaz
 # tr: Piştrastkirinê bixwaze
 t-72b24dcd = Piştrastkirinê bixwaze
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Ji her yekê dipirse ka xizmeta wê niha dixebite
+t-7eca0e6f = Ji her yekê dipirse ka xizmeta wê niha dixebite
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Pêvek bernameyên cuda ne: cihên zêdetir ji bo lêgerîna gotin, dane û muzîkê tînin.
 t-5f775124 = Pêvek bernameyên cuda ne: cihên zêdetir ji bo lêgerîna gotin, dane û muzîkê tînin.
@@ -12448,6 +12492,10 @@ t-3b31d64a = Bê binpeldank: guhêrbar peldanka pakêtê distîne
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext an .zip dibe. Sepan berî sazkirinê nîşan dide ku ew çi dike
 t-adb78637 = {""}.fext an .zip dibe. Sepan berî sazkirinê nîşan dide ku ew çi dike
+
+# pt: Serviços dos plugins
+# tr: Xizmetên plûginan
+t-63706526 = Xizmetên plûginan
 
 # pt: Solte aqui um ou vários plugins
 # tr: Yek an çend plugînan li vir berde
@@ -12625,25 +12673,45 @@ t-bb1317c2 = Bi kar bîne û di pelê de binivîse
 # tr: Bibîne stranek li ku derê din heye, bi nav an bi girêdan.
 t-f40f2c1d = Bibîne stranek li ku derê din heye, bi nav an bi girêdan.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: Heman stran ji carekê zêdetir parastî ye. Ya ku tu rakî diçe çopa sepanê.
-t-419eb8ed = Heman stran ji carekê zêdetir parastî ye. Ya ku tu rakî diçe çopa sepanê.
+# pt: A mais antiga; são iguais
+# tr: Ya herî kevn; ew wekhev in
+t-de581a39 = Ya herî kevn; ew wekhev in
+
+# pt: As outras são cópias
+# tr: Yên din kopî ne
+t-61435ffb = Yên din kopî ne
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Her strana berhevokê tenê carekê parastî ye.
 t-9eaccde3 = Her strana berhevokê tenê carekê parastî ye.
 
-# pt: Comparar no Verificador
-# tr: Di Kontrolkerê de bide ber hev
-t-aa22acb7 = Di Kontrolkerê de bide ber hev
+# pt: Desfazer a última
+# tr: Ya dawî vegerîne
+t-9afcf7ce = Ya dawî vegerîne
 
 # pt: Em álbuns diferentes
 # tr: Di albumên cuda de
 t-83393d1e = Di albumên cuda de
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Guhertoya ku dimîne hilbijêre. Yên din diçin şeleka sepetê ya sepanê, û her tişt dikare were vegerandin.
+t-4c30183c = Guhertoya ku dimîne hilbijêre. Yên din diçin şeleka sepetê ya sepanê, û her tişt dikare were vegerandin.
+
+# pt: Ficar com esta
+# tr: Vê bihêle
+t-09a0e066 = Vê bihêle
+
+# pt: Ignoradas
+# tr: Paşguhkirî
+t-fb94eb99 = Paşguhkirî
+
 # pt: Lendo a coleção…
 # tr: Berhevok tê xwendin…
 t-250d8a38 = Berhevok tê xwendin…
+
+# pt: Mais ouvida
+# tr: Herî zêde guhdarîkirî
+t-49681e5b = Herî zêde guhdarîkirî
 
 # pt: Melhor qualidade
 # tr: Kalîteya herî baş
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = Zêdetir nîşan bide
 # tr: Tiştekî dubare tune
 t-e4016b51 = Tiştekî dubare tune
 
+# pt: Nenhum grupo ignorado
+# tr: Komên paşguhkirî tune ne
+t-77618de0 = Komên paşguhkirî tune ne
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Di tu albumê de heman stran du caran tune.
 t-17be3c6b = Di tu albumê de heman stran du caran tune.
@@ -12669,13 +12741,57 @@ t-fe48c25c = Tu stran di ji albumekê zêdetir de tune.
 # tr: Di heman albumê de
 t-d73ed433 = Di heman albumê de
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Dema tu “Ne dubare ne” nîşan bikî, kom li vir tê tomarkirin.
+t-09a86e21 = Dema tu “Ne dubare ne” nîşan bikî, kom li vir tê tomarkirin.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: {a0} ji {a1} tê çareserkirin. Tu dikarî bikaranîna sepanê bidomînî.
+t-b029725d = { $a0 } ji { $a1 } tê çareserkirin. Tu dikarî bikaranîna sepanê bidomînî.
+
 # pt: Sem álbum
 # tr: Bê album
 t-9f2e6788 = Bê album
 
+# pt: Tem capa
+# tr: Berg heye
+t-8de1a4fc = Berg heye
+
 # pt: Um instante.
 # tr: Kêliyekê.
 t-7e2b4ec1 = Kêliyekê.
+
+# pt: Voltar para a lista
+# tr: Vegere lîsteyê
+t-6ef35681 = Vegere lîsteyê
+
+# pt: desfazer
+# tr: vegerîne
+t-fb60c437 = vegerîne
+
+# pt: escolher
+# tr: hilbijêre
+t-81953c04 = hilbijêre
+
+# pt: ficar com esta
+# tr: vê bihêle
+t-e704d946 = vê bihêle
+
+# pt: grupo
+# tr: kom
+t-1470de0a = kom
+
+# pt: grupo ignorado
+# tr: koma paşguhkirî
+t-d781ab65 = koma paşguhkirî
+
+# pt: grupos ignorados
+# tr: komên paşguhkirî
+t-7b6405d7 = komên paşguhkirî
+
+# pt: guardando {n}
+# tr: tomarkirina {n}
+t-3af30978 = tomarkirina { $n }
 
 # pt: música repetida
 # tr: strana dubare
@@ -12685,9 +12801,25 @@ t-7ca4b221 = strana dubare
 # tr: stranên dubare
 t-f8379321 = stranên dubare
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} zêde
-t-7bfcafac = { $a0 } · { $a1 } zêde
+# pt: não são repetidas
+# tr: ne dubare ne
+t-1446007b = ne dubare ne
+
+# pt: versão
+# tr: guhertoy
+t-32e951a2 = guhertoy
+
+# pt: voltar para a lista
+# tr: vegere lîsteyê
+t-d50b2261 = vegere lîsteyê
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · {a1} zêde · {a2} azad dike
+t-7180e34b = { $a0 } · { $a1 } zêde · { $a2 } azad dike
+
+# pt: Álbum mais completo
+# tr: Albûma herî temam
+t-a65061be = Albûma herî temam
 
 # pt:  · {a0} na fila
 # tr:  · {a0} di rêzê de
@@ -14757,9 +14889,9 @@ t-66306b23 = Derxe
 # tr: Dakêşanên Spotify rawestiyan
 t-e1f37e67 = Dakêşanên Spotify rawestiyan
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: Divê giştî an nehatî navnîşkirin be. Girêdanên YouTube û YouTube Music dixebitin.
-t-32113b70 = Divê giştî an nehatî navnîşkirin be. Girêdanên YouTube û YouTube Music dixebitin.
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Divê gelemperî an nehatibe navnîşkirin be. Girêdanên YouTube û YouTube Music dixebitin. Ji bo anîna çendan, hemû girêdanan bi hev re bilêse.
+t-75023f97 = Divê gelemperî an nehatibe navnîşkirin be. Girêdanên YouTube û YouTube Music dixebitin. Ji bo anîna çendan, hemû girêdanan bi hev re bilêse.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Wekî ji Spotify hatî nîşan dide û nayê şandin Last.fm
@@ -14820,6 +14952,10 @@ t-87a76c7f = Lîsteyê bixwîne
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Nêzîkî {a0} roj digire. Her dem dikarî rawestînî.
 t-620ad507 = Nêzîkî { $a0 } roj digire. Her dem dikarî rawestînî.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: Dema tu bersivê didî {a0} din xuya dibin
+t-901473de = Dema tu bersivê didî { $a0 } din xuya dibin
 
 # pt: Marque pelo menos uma linha
 # tr: Bi kêmanî rêzekê nîşan bike
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = Bi Boriya PC, pêşî stranên ku hez dikî
 # pt: Pela Esteira, na ordem da playlist
 # tr: Bi riya boriyê, li gorî rêza lîsteyê
 t-2cb407b1 = Bi riya boriyê, li gorî rêza lîsteyê
+
+# pt: Playlist {a0} de {a1}
+# tr: Lîsteya lêdanê ya {a0} ji {a1}
+t-2638a7c5 = Lîsteya lêdanê ya { $a0 } ji { $a1 }
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: Li vir tenê {a0} yekemîn a “{a1}” dibin daxwaz. Ji bo tevahiya lîsteyê, ji YouTube bîne: ew li vir çêdibe û dema stran digihin, tije dibe.
@@ -15489,6 +15629,10 @@ t-98952983 = Dibêje { $b } bît, lê tenê { $u } bi kar tîne
 # tr: Pelan hilbijêre
 t-02705940 = Pelan hilbijêre
 
+# pt: Escolher pasta
+# tr: Peldank hilbijêre
+t-fc6f2773 = Peldank hilbijêre
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Ev format jixwe bi windahî ye: birîna dengên bilind tê de normal e.
 t-55d52d5a = Ev format jixwe bi windahî ye: birîna dengên bilind tê de normal e.
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = Saxlemî nehat kontrolkirin
 # pt: Lendo o arquivo inteiro…
 # tr: Hemû pel tê xwendin…
 t-0c46b52d = Hemû pel tê xwendin…
+
+# pt: Nenhum arquivo com problema
+# tr: Pelên bi pirsgirêk tune ne
+t-7351cea8 = Pelên bi pirsgirêk tune ne
+
+# pt: Nenhum problema até agora
+# tr: Heta niha pirsgirêk tune ne
+t-eaf5ba1f = Heta niha pirsgirêk tune ne
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Spektrum nehat xêzkirin: {e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · bê pirsgirêk
 # pt: {a0} · {a1} com problema
 # tr: {a0} · {a1} bi pirsgirêk
 t-1f77eef2 = { $a0 } · { $a1 } bi pirsgirêk
+
+# pt: {n} com problema
+# tr: {n} bi pirsgirêk
+t-fd8458cc = { $n } bi pirsgirêk
 
 # pt: Barras
 # tr: Barik
@@ -15561,33 +15717,45 @@ t-50a754e7 = دەقی هاوتەریب دۆزرایەوە
 # tr: Berhevok hat derxistin: {a0}
 t-5cef719a = Berhevok hat derxistin: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Vegeriya: her tişt wekî berê ye
+t-bf6e6215 = Vegeriya: her tişt wekî berê ye
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: ئەم گۆرانییە پێشتر دەقی هاوتەریبی هەیە
 t-9252cb58 = ئەم گۆرانییە پێشتر دەقی هاوتەریبی هەیە
 
-# pt: Ficar com esta
-# tr: Vê bihêle
-t-09a0e066 = Vê bihêle
+# pt: Ficar com a sugerida em {a0}?
+# tr: Ya pêşniyarkirî ji bo {a0} were hiştin?
+t-98c1bc44 = Ya pêşniyarkirî ji bo { $a0 } were hiştin?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Tenê guhertoya {a0} bimîne?
-t-34674dee = Tenê guhertoya { $a0 } bimîne?
+# pt: Ficar com as sugeridas
+# tr: Yên pêşniyarkirî bihêle
+t-c056db7e = Yên pêşniyarkirî bihêle
 
 # pt: Letra gravada no arquivo
 # tr: Gotin di pelê de hatin nivîsîn
 t-a21a888f = Gotin di pelê de hatin nivîsîn
 
-# pt: Nada foi tirado: {e}
-# tr: Tiştek nehat rakirin: {e}
-t-cf4ebb45 = Tiştek nehat rakirin: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: لە پلگینەکان و LRCLIB دا دەقی باشتر نییە
 t-673e466d = لە پلگینەکان و LRCLIB دا دەقی باشتر نییە
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Hemû nehat vegerandin: {e}
+t-732ae1d5 = Hemû nehat vegerandin: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Tomar nebû: {e}
+t-7335f9fb = Tomar nebû: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Ji bo vê stranê gotinên daxistî tune
 t-de535dca = Ji bo vê stranê gotinên daxistî tune
+
+# pt: O grupo voltou para a lista
+# tr: Kom vegeriya lîsteyê
+t-3703cb28 = Kom vegeriya lîsteyê
 
 # pt: Procurando a letra…
 # tr: Gotin tê lêgerîn…
@@ -15597,13 +15765,33 @@ t-47deaabd = Gotin tê lêgerîn…
 # tr: گەڕان بۆ دەقی باشتر…
 t-32f05c5c = گەڕان بۆ دەقی باشتر…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Diçe çopa sepanê: {lista}. Puan û hezkirin derbasî ya ku dimîne dibin û lîsteyên lêdanê tên nûkirin.
-t-22a5d88b = Diçe çopa sepanê: { $lista }. Puan û hezkirin derbasî ya ku dimîne dibin û lîsteyên lêdanê tên nûkirin.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: guhertoya {a0} ma, {a1} di şeleka sepetê ya sepanê de
+t-101f4543 = guhertoya { $a0 } ma, { $a1 } di şeleka sepetê ya sepanê de
 
-# pt: {a0} na lixeira do app
-# tr: {a0} di çopa sepanê de
-t-9292b5ed = { $a0 } di çopa sepanê de
+# pt: guardado como “não são repetidas”
+# tr: wekî “ne dubare ne” hat tomarkirin
+t-1336fc19 = wekî “ne dubare ne” hat tomarkirin
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) diçin şeleka sepetê ya sepanê, ku piştî 30 rojan vala dibe. Nirxandin, nîşanên hezkirinê û lîsteyên lêdanê diçin ya ku dimîne. Tu dikarî hemûyan carekê vegerînî.
+t-ffeb1c01 = { $a0 } ({ $a1 }) diçin şeleka sepetê ya sepanê, ku piştî 30 rojan vala dibe. Nirxandin, nîşanên hezkirinê û lîsteyên lêdanê diçin ya ku dimîne. Tu dikarî hemûyan carekê vegerînî.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} çareser bûn, {a1} di lîsteyê de mane. {e}
+t-9a393143 = { $a0 } çareser bûn, { $a1 } di lîsteyê de mane. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} çareser bûn, {a1} di şeleka sepetê ya sepanê de
+t-c09bf3ff = { $a0 } çareser bûn, { $a1 } di şeleka sepetê ya sepanê de
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: tiştek nehat derxistin, {e}
+t-9d653f32 = { $titulo }: tiştek nehat derxistin, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: êdî wekî dubare nayê nîşandan
+t-7301ab8a = { $titulo }: êdî wekî dubare nayê nîşandan
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Mift û nepenî her yek 32 tîp û hejmar in. Herduyan ji rûpela API kopî bike.
@@ -16521,6 +16709,22 @@ t-8724036a = { $u } destûra odeyê ji dest da
 # tr: hişyar be
 t-abed719c = hişyar be
 
+# pt: Baixar {n}?
+# tr: {n} were daxistin?
+t-9451f10f = { $n } were daxistin?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Her pirs stranek a yekem a dişibe ji koleksiyona te digire. Paşê dikarî vegerînî.
+t-0d6da09c = Her pirs stranek a yekem a dişibe ji koleksiyona te digire. Paşê dikarî vegerînî.
+
+# pt: De volta às dúvidas
+# tr: Vegere pirsan
+t-d415e490 = Vegere pirsan
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Yek ji yên dişibin jî li cih nayê, û hemû dikevin rêza daxistinê. Paşê dikarî vegerînî.
+t-257217d8 = Yek ji yên dişibin jî li cih nayê, û hemû dikevin rêza daxistinê. Paşê dikarî vegerînî.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Ji Spotify nehat anîn: {e}
 t-762b1e47 = Ji Spotify nehat anîn: { $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = Ez vê pelê nas nakim. .zip an .csv ji Exportify ye, an .zip ku Sp
 # tr: Qediya: ya ku te nîşan kiriye jixwe vir e.
 t-0e1d78cf = Qediya: ya ku te nîşan kiriye jixwe vir e.
 
+# pt: dúvida
+# tr: pirs
+t-d490698c = pirs
+
+# pt: dúvidas
+# tr: pirs
+t-9e56dc6d = pirs
+
 # pt: o arquivo é grande demais
 # tr: pel pir mezin e
 t-a69ec6bd = pel pir mezin e
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} carekê çareser bûn
+t-6b48778d = { $a0 } carekê çareser bûn
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}” hat hiştin
+t-dccb54d2 = “{ $nome }” hat hiştin
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}” diçe rêza daxistinê
+t-e63114c0 = “{ $nome }” diçe rêza daxistinê
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”: bi ya koleksiyona te re hate lihevkirin
+t-9ad13813 = “{ $nome }”: bi ya koleksiyona te re hate lihevkirin
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml a pakêta temayê barnekir ({e}); standard tê bikaranîn.
@@ -16600,3 +16828,7 @@ t-42cd2d0b = Li wir pelên muzîkê tune
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: {a0} pelên pêşîn hatin girtin: sînorê carekê ev e
 t-9841c7c7 = { $a0 } pelên pêşîn hatin girtin: sînorê carekê ev e
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Kontrolker: {a0} · {a1} bi pirsgirêk
+t-6ff51e5c = Kontrolker: { $a0 } · { $a1 } bi pirsgirêk

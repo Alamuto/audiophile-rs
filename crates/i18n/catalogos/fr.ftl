@@ -2828,10 +2828,6 @@ t-b7a7c8da = Ce qui manque de { $artista }
 # tr: Les résultats apparaissent ici à mesure qu'ils arrivent.
 t-af7453d5 = Les résultats apparaissent ici à mesure qu'ils arrivent.
 
-# pt: Pedido cancelado
-# tr: Demande annulée
-t-692e5e4c = Demande annulée
-
 # pt: Procurando outra fonte
 # tr: Recherche d'une autre source
 t-efbe5cb1 = Recherche d'une autre source
@@ -3271,14 +3267,6 @@ t-daf1ff5f = le paquet ne contient pas audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
 t-0ed47a2c = le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: la version à garder est endommagée : {a0}
-t-63af2b14 = la version à garder est endommagée : { $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: le fichier est hors des dossiers de la collection
-t-ef004b3c = le fichier est hors des dossiers de la collection
 
 # pt: a pasta da coleção não está no lugar
 # tr: le dossier de la collection n'est pas là où il devrait être
@@ -4124,6 +4112,18 @@ t-8feeabc5 = aucune piste lisible
 # tr: album hors de la collection
 t-1a1bc7a6 = album hors de la collection
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: la version à garder est endommagée : {a0}
+t-63af2b14 = la version à garder est endommagée : { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: le fichier est hors des dossiers de la collection
+t-ef004b3c = le fichier est hors des dossiers de la collection
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} est toujours dans la corbeille de l'app : {e}
+t-7bccf2f5 = { $a0 } est toujours dans la corbeille de l'app : { $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: la clé d’API n’est pas valide : vérifiez-la sur last.fm/api/accounts
 t-52a2e9b4 = la clé d’API n’est pas valide : vérifiez-la sur last.fm/api/accounts
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · jusqu'à { $a0 }
 # tr:  · retire ce qui n'a pas été écouté depuis {a0} mois
 t-48bbdc74 = {""} · retire ce qui n'a pas été écouté depuis { $a0 } mois
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Le choix de ce qui lui va est perdu aussi, et ce n'est pas réversible. Pour le récupérer, il faut le réappairer.
+t-0b924664 = Le choix de ce qui lui va est perdu aussi, et ce n'est pas réversible. Pour le récupérer, il faut le réappairer.
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: La sélection a changé sur le téléphone pendant que vous modifiiez. J'ai fusionné les deux : vérifiez et enregistrez à nouveau.
 t-098b65cd = La sélection a changé sur le téléphone pendant que vous modifiiez. J'ai fusionné les deux : vérifiez et enregistrez à nouveau.
@@ -4439,6 +4443,14 @@ t-bd594bdf = Nouveau code : le QR code précédent n'est plus valide
 # pt: Domingo
 # tr: Dimanche
 t-1a02da56 = Dimanche
+
+# pt: Esquecer
+# tr: Oublier
+t-b824faf4 = Oublier
+
+# pt: Esquecer {nome}?
+# tr: Oublier {nome} ?
+t-4dc752d8 = Oublier { $nome } ?
 
 # pt: Favoritas
 # tr: Favoris
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: Tout ce que le Pipeline a préparé
 t-c8f3c1a9 = Tout ce que le Pipeline a préparé
 
+# pt: aparelho
+# tr: appareil
+t-4754c577 = appareil
+
+# pt: aparelho revogado
+# tr: appareil révoqué
+t-17f1017e = appareil révoqué
+
+# pt: aparelhos
+# tr: appareils
+t-4e72254c = appareils
+
+# pt: aparelhos revogados
+# tr: appareils révoqués
+t-ac165424 = appareils révoqués
+
 # pt: artista
 # tr: artiste
 t-7e24d0ad = artiste
@@ -4548,6 +4576,10 @@ t-0eed86c8 = playlists
 # tr: {a0} et {ultimo}
 t-2c047b51 = { $a0 } et { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} retiré de la liste
+t-f7397cbc = { $a0 } retiré de la liste
+
 # pt: {a0} permitido
 # tr: {a0} autorisé
 t-21ef7855 = { $a0 } autorisé
@@ -4563,10 +4595,6 @@ t-96b458fa = { $a0 } refusé
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} révoqué : la connexion est coupée et plus rien ne passe
 t-e2dcff5b = { $a0 } révoqué : la connexion est coupée et plus rien ne passe
-
-# pt: {a0} saiu da lista
-# tr: {a0} a quitté la liste
-t-f968f0ec = { $a0 } a quitté la liste
 
 # pt: álbum
 # tr: album
@@ -6148,6 +6176,10 @@ t-a980b525 = Écris comme tu veux
 # tr: Impossible d'ouvrir le dossier
 t-7cd22b2c = Impossible d'ouvrir le dossier
 
+# pt: Não deu para desfazer: {e}
+# tr: Impossible d’annuler : {e}
+t-8660cf8b = Impossible d’annuler : { $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Non envoyé : quelque chose de personnel est resté dans le rapport ({o}). Désactivez les données anonymes et réessayez.
 t-1bd42cc9 = Non envoyé : quelque chose de personnel est resté dans le rapport ({ $o }). Désactivez les données anonymes et réessayez.
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = À quoi cela servirait-il ?
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: Reçu, merci. Ton numéro de rapport est {n} ; tu peux suivre son avancement dans Mes rapports.
 t-c8464b05 = Reçu, merci. Ton numéro de rapport est { $n } ; tu peux suivre son avancement dans Mes rapports.
+
+# pt: Relato fora da lista
+# tr: Signalement retiré de la liste
+t-9c0e54ec = Signalement retiré de la liste
 
 # pt: Relato salvo
 # tr: Rapport enregistré
@@ -7009,10 +7045,6 @@ t-6cce1902 = Impossible d'enregistrer la sauvegarde : { $e }
 # tr: Impossible de supprimer : {e}
 t-7e82dac3 = Impossible de supprimer : { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: Impossible d’annuler : {e}
-t-8660cf8b = Impossible d’annuler : { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Impossible de fusionner les playlists : {e}
 t-d8b561d4 = Impossible de fusionner les playlists : { $e }
@@ -7060,18 +7092,6 @@ t-001f803c = Renommer la playlist
 # pt: Restaurar
 # tr: Restaurer
 t-dea9007a = Restaurer
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Les titres dont les fichiers ne sont plus dans la collection quittent la playlist.
-t-17637725 = Les titres dont les fichiers ne sont plus dans la collection quittent la playlist.
-
-# pt: Tirar
-# tr: Retirer
-t-02fe62f7 = Retirer
-
-# pt: Tirar {a0} não encontradas?
-# tr: Retirer {a0} introuvables ?
-t-90839286 = Retirer { $a0 } introuvables ?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: Échange annulé : la piste est redevenue celle qui n’a pas été trouvée
@@ -7265,10 +7285,6 @@ t-9d9adfab = Vin
 # tr: Le titre réapparaît
 t-e24b8106 = Le titre réapparaît
 
-# pt: Baixar
-# tr: Télécharger
-t-21840a9a = Télécharger
-
 # pt: Baixar todas
 # tr: Tout télécharger
 t-1d15b55d = Tout télécharger
@@ -7277,17 +7293,9 @@ t-1d15b55d = Tout télécharger
 # tr: Télécharger les {a0} manquants ?
 t-de55c11c = Télécharger les { $a0 } manquants ?
 
-# pt: Baixar “{titulo}”?
-# tr: Télécharger « {titulo} » ?
-t-d77983e9 = Télécharger « { $titulo } » ?
-
 # pt: Coletâneas
 # tr: Compilations
 t-f6b31750 = Compilations
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: Il part dans la file : d’abord les plugins, puis Soulseek si aucun plugin ne l’a, avec les mêmes règles de qualité et le même dossier de destination.
-t-82d7c34b = Il part dans la file : d’abord les plugins, puis Soulseek si aucun plugin ne l’a, avec les mêmes règles de qualité et le même dossier de destination.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: Ils partent dans la file un par un : d’abord les plugins, puis Soulseek, avec les mêmes règles de qualité et le même dossier de destination. Vous pouvez annuler en cours de route.
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } dans « { $PARA_CELULAR } » : cochez cette playlist dans l
 # pt: {a0} em {a1}
 # tr: {a0} dans {a1}
 t-e3c3560e = { $a0 } dans { $a1 }
+
+# pt: Baixar
+# tr: Télécharger
+t-21840a9a = Télécharger
 
 # pt: Dados das músicas
 # tr: Données des titres
@@ -7425,10 +7437,6 @@ t-66a25ebd = Supprimer
 # tr: Supprimer le navigateur des plugins ?
 t-037722e8 = Supprimer le navigateur des plugins ?
 
-# pt: Remover {nome}?
-# tr: Supprimer {nome} ?
-t-72ad693d = Supprimer { $nome } ?
-
 # pt: Sites que ele declara: {s}
 # tr: Sites qu'il déclare : {s}
 t-c8ebb11f = Sites qu'il déclare : { $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = Sites qu'il déclare : { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: Ce sont des programmes faits par d'autres personnes, et ils s'exécutent sur votre ordinateur avec vos autorisations : n'installez que ceux de personnes en qui vous avez confiance.
 t-2d047098 = Ce sont des programmes faits par d'autres personnes, et ils s'exécutent sur votre ordinateur avec vos autorisations : n'installez que ceux de personnes en qui vous avez confiance.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Seul le programme est retiré. Ses options sont conservées si vous le réinstallez.
-t-5f5de022 = Seul le programme est retiré. Ses options sont conservées si vous le réinstallez.
 
 # pt: Usar este
 # tr: Utiliser celui-ci
@@ -7457,9 +7461,17 @@ t-576810c6 = Version { $v }. Les plugins qui ont besoin d'un navigateur ouvriron
 # tr: {nome} ouvre maintenant {p}
 t-3126490e = { $nome } ouvre maintenant { $p }
 
+# pt: {nome} de volta
+# tr: {nome} est de retour
+t-2bb837eb = { $nome } est de retour
+
 # pt: {nome} instalado
 # tr: {nome} installé
 t-792a934b = { $nome } installé
+
+# pt: {nome} removido
+# tr: {nome} retiré
+t-104a5843 = { $nome } retiré
 
 # pt: {n} plugins instalados
 # tr: {n} plugins installés
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = C'est un programme fait par quelqu'un d'autre, qui s'exécute sur v
 # pt: Parado: {a0} de {a1} pedidas
 # tr: En pause : {a0} demandés sur {a1}
 t-fb1777cc = En pause : { $a0 } demandés sur { $a1 }
+
+# pt: Pedido cancelado
+# tr: Demande annulée
+t-692e5e4c = Demande annulée
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} demandés : la file recherche et télécharge
@@ -7697,9 +7713,9 @@ t-f16429f7 = Désactivée
 # tr: Ils venaient de ce PC et ne sont pas dans la nouvelle sélection. Ils restent sur le PC et reviennent sur l'appareil si vous les choisissez à nouveau. Ce qui était déjà sur l'appareil n'est pas touché.
 t-b127e102 = Ils venaient de ce PC et ne sont pas dans la nouvelle sélection. Ils restent sur le PC et reviennent sur l'appareil si vous les choisissez à nouveau. Ce qui était déjà sur l'appareil n'est pas touché.
 
-# pt: Esquecer
-# tr: Oublier
-t-b824faf4 = Oublier
+# pt: Esquecer todos
+# tr: Tout oublier
+t-1f921c35 = Tout oublier
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: Ce téléphone a une ancienne version de l'app : mettez-la à jour pour écouter toute la collection sans télécharger. Le reste continue de fonctionner.
@@ -7877,17 +7893,9 @@ t-dbc39e1c = Vont quitter { $nome } : { $a0 }
 # tr: appareil autorisé
 t-f30337fc = appareil autorisé
 
-# pt: aparelho revogado
-# tr: appareil révoqué
-t-17f1017e = appareil révoqué
-
 # pt: aparelhos permitidos
 # tr: appareils autorisés
 t-6c79420c = appareils autorisés
-
-# pt: aparelhos revogados
-# tr: appareils révoqués
-t-ac165424 = appareils révoqués
 
 # pt: conectado
 # tr: connecté
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = Les titres en double n'entrent pas deux fois
 # tr: Déposer sur une playlist
 t-eb21abcf = Déposer sur une playlist
 
+# pt: 1 a 9
+# tr: 1 à 9
+t-4001498c = 1 à 9
+
 # pt: Aba anterior
 # tr: Onglet précédent
 t-f747b0d3 = Onglet précédent
@@ -7984,6 +7996,10 @@ t-83c19480 = Parcourir la liste
 # pt: Capa cheia
 # tr: Pochette pleine
 t-44ce9a12 = Pochette pleine
+
+# pt: Comparar no Verificador
+# tr: Comparer dans le Vérificateur
+t-aa22acb7 = Comparer dans le Vérificateur
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl clic
 t-360e5867 = Ctrl clic
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: Fermer l'onglet
 t-0a497c7d = Fermer l'onglet
 
+# pt: Ficar com a escolhida
+# tr: Garder celui choisi
+t-f5a926ca = Garder celui choisi
+
+# pt: Ficar com uma pelo número
+# tr: Garder un seul par son numéro
+t-1ab9dd1e = Garder un seul par son numéro
+
 # pt: Fila
 # tr: File d'attente
 t-2f183caf = File d'attente
@@ -8068,6 +8096,10 @@ t-f3ebe221 = Accueil, Soulseek et Recherche
 # pt: Listas
 # tr: Listes
 t-6cf94949 = Listes
+
+# pt: Não são repetidas
+# tr: Pas des doublons
+t-5420519b = Pas des doublons
 
 # pt: Procurar qualquer coisa
 # tr: Rechercher n'importe quoi
@@ -10184,6 +10216,10 @@ t-2f47f124 = Thème
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: Essayez un autre mot : thème, dossier, égaliseur, raccourci…
 t-c54be087 = Essayez un autre mot : thème, dossier, égaliseur, raccourci…
+
+# pt: Tirar
+# tr: Retirer
+t-02fe62f7 = Retirer
 
 # pt: Tirar da coleção
 # tr: Retirer de la collection
@@ -12341,6 +12377,10 @@ t-2781b730 = Télécharger d'abord par les plugins
 # tr: Vérifier le service maintenant
 t-67003ffc = Vérifier le service maintenant
 
+# pt: Conferir todos
+# tr: Tout vérifier
+t-5c8b1dba = Tout vérifier
+
 # pt: Editar
 # tr: Modifier
 t-39461426 = Modifier
@@ -12421,6 +12461,10 @@ t-1a5ac945 = Demandes
 # tr: Demander confirmation
 t-72b24dcd = Demander confirmation
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Demande à chacun si son service fonctionne maintenant
+t-7eca0e6f = Demande à chacun si son service fonctionne maintenant
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Les plugins sont des programmes à part : ils ajoutent des endroits où chercher paroles, données et musique.
 t-5f775124 = Les plugins sont des programmes à part : ils ajoutent des endroits où chercher paroles, données et musique.
@@ -12448,6 +12492,10 @@ t-3b31d64a = Sans sous-dossier : la variable reçoit le dossier du paquet
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Accepte .fext ou .zip. L'application montre ce qu'il fait avant d'installer
 t-adb78637 = Accepte .fext ou .zip. L'application montre ce qu'il fait avant d'installer
+
+# pt: Serviços dos plugins
+# tr: Services des plugins
+t-63706526 = Services des plugins
 
 # pt: Solte aqui um ou vários plugins
 # tr: Déposez ici un ou plusieurs plugins
@@ -12625,25 +12673,45 @@ t-bb1317c2 = Utiliser et écrire dans le fichier
 # tr: Voyez où se trouve aussi une chanson, par nom ou par lien.
 t-f40f2c1d = Voyez où se trouve aussi une chanson, par nom ou par lien.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: Le même titre stocké plusieurs fois. Ce que vous retirez va dans la corbeille de l'application.
-t-419eb8ed = Le même titre stocké plusieurs fois. Ce que vous retirez va dans la corbeille de l'application.
+# pt: A mais antiga; são iguais
+# tr: La plus ancienne ; elles sont identiques
+t-de581a39 = La plus ancienne ; elles sont identiques
+
+# pt: As outras são cópias
+# tr: Les autres sont des copies
+t-61435ffb = Les autres sont des copies
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Chaque titre de la collection n'est stocké qu'une fois.
 t-9eaccde3 = Chaque titre de la collection n'est stocké qu'une fois.
 
-# pt: Comparar no Verificador
-# tr: Comparer dans le Vérificateur
-t-aa22acb7 = Comparer dans le Vérificateur
+# pt: Desfazer a última
+# tr: Annuler la dernière
+t-9afcf7ce = Annuler la dernière
 
 # pt: Em álbuns diferentes
 # tr: Dans des albums différents
 t-83393d1e = Dans des albums différents
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Choisis la version à garder. Les autres vont dans la corbeille de l'app, et tout peut être annulé.
+t-4c30183c = Choisis la version à garder. Les autres vont dans la corbeille de l'app, et tout peut être annulé.
+
+# pt: Ficar com esta
+# tr: Garder celle-ci
+t-09a0e066 = Garder celle-ci
+
+# pt: Ignoradas
+# tr: Ignorés
+t-fb94eb99 = Ignorés
+
 # pt: Lendo a coleção…
 # tr: Lecture de la collection…
 t-250d8a38 = Lecture de la collection…
+
+# pt: Mais ouvida
+# tr: Plus écoutée
+t-49681e5b = Plus écoutée
 
 # pt: Melhor qualidade
 # tr: Meilleure qualité
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = Afficher plus
 # tr: Aucun doublon
 t-e4016b51 = Aucun doublon
 
+# pt: Nenhum grupo ignorado
+# tr: Aucun groupe ignoré
+t-77618de0 = Aucun groupe ignoré
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Aucun album ne contient deux fois la même piste.
 t-17be3c6b = Aucun album ne contient deux fois la même piste.
@@ -12669,13 +12741,57 @@ t-fe48c25c = Aucune piste n'apparaît dans plusieurs albums.
 # tr: Dans le même album
 t-d73ed433 = Dans le même album
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Quand tu marques « Pas des doublons », le groupe est gardé ici.
+t-09a86e21 = Quand tu marques « Pas des doublons », le groupe est gardé ici.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: Résolution de {a0} sur {a1}. Tu peux continuer à utiliser l'app.
+t-b029725d = Résolution de { $a0 } sur { $a1 }. Tu peux continuer à utiliser l'app.
+
 # pt: Sem álbum
 # tr: Sans album
 t-9f2e6788 = Sans album
 
+# pt: Tem capa
+# tr: A une pochette
+t-8de1a4fc = A une pochette
+
 # pt: Um instante.
 # tr: Un instant.
 t-7e2b4ec1 = Un instant.
+
+# pt: Voltar para a lista
+# tr: Retour à la liste
+t-6ef35681 = Retour à la liste
+
+# pt: desfazer
+# tr: annuler
+t-fb60c437 = annuler
+
+# pt: escolher
+# tr: choisir
+t-81953c04 = choisir
+
+# pt: ficar com esta
+# tr: garder celle-ci
+t-e704d946 = garder celle-ci
+
+# pt: grupo
+# tr: groupe
+t-1470de0a = groupe
+
+# pt: grupo ignorado
+# tr: groupe ignoré
+t-d781ab65 = groupe ignoré
+
+# pt: grupos ignorados
+# tr: groupes ignorés
+t-7b6405d7 = groupes ignorés
+
+# pt: guardando {n}
+# tr: enregistrement de {n}
+t-3af30978 = enregistrement de { $n }
 
 # pt: música repetida
 # tr: titre en double
@@ -12685,9 +12801,25 @@ t-7ca4b221 = titre en double
 # tr: titres en double
 t-f8379321 = titres en double
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} en trop
-t-7bfcafac = { $a0 } · { $a1 } en trop
+# pt: não são repetidas
+# tr: pas des doublons
+t-1446007b = pas des doublons
+
+# pt: versão
+# tr: version
+t-32e951a2 = version
+
+# pt: voltar para a lista
+# tr: retour à la liste
+t-d50b2261 = retour à la liste
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · {a1} en trop · libère {a2}
+t-7180e34b = { $a0 } · { $a1 } en trop · libère { $a2 }
+
+# pt: Álbum mais completo
+# tr: Album le plus complet
+t-a65061be = Album le plus complet
 
 # pt:  · {a0} na fila
 # tr:  · {a0} en file
@@ -14757,9 +14889,9 @@ t-66306b23 = Exclure
 # tr: Téléchargements Spotify en pause
 t-e1f37e67 = Téléchargements Spotify en pause
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: Elle doit être publique ou non répertoriée. Les liens YouTube et YouTube Music fonctionnent.
-t-32113b70 = Elle doit être publique ou non répertoriée. Les liens YouTube et YouTube Music fonctionnent.
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Il doit être public ou non répertorié. Les liens YouTube et YouTube Music fonctionnent. Pour en ajouter plusieurs, colle tous les liens ensemble.
+t-75023f97 = Il doit être public ou non répertorié. Les liens YouTube et YouTube Music fonctionnent. Pour en ajouter plusieurs, colle tous les liens ensemble.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Marqué comme venant de Spotify, et non envoyé à Last.fm
@@ -14820,6 +14952,10 @@ t-87a76c7f = Lire la playlist
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Cela prend environ {a0} jours. Vous pouvez mettre en pause quand vous voulez.
 t-620ad507 = Cela prend environ { $a0 } jours. Vous pouvez mettre en pause quand vous voulez.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: {a0} de plus apparaissent au fil de tes réponses
+t-901473de = { $a0 } de plus apparaissent au fil de tes réponses
 
 # pt: Marque pelo menos uma linha
 # tr: Cochez au moins une ligne
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = Par la Pipeline, les titres likés en premier
 # pt: Pela Esteira, na ordem da playlist
 # tr: Via la Pipeline, dans l'ordre de la playlist
 t-2cb407b1 = Via la Pipeline, dans l'ordre de la playlist
+
+# pt: Playlist {a0} de {a1}
+# tr: Playlist {a0} sur {a1}
+t-2638a7c5 = Playlist { $a0 } sur { $a1 }
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: Ici, seuls les {a0} premiers de « {a1} » deviennent des demandes. Pour la playlist entière, rapatrie-la depuis YouTube : elle est créée ici et se complète à mesure que les titres arrivent.
@@ -15489,6 +15629,10 @@ t-98952983 = Annonce { $b } bits, mais n'en utilise que { $u }
 # tr: Choisir des fichiers
 t-02705940 = Choisir des fichiers
 
+# pt: Escolher pasta
+# tr: Choisir le dossier
+t-fc6f2773 = Choisir le dossier
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Ce format est déjà avec pertes : la coupure des aigus y est normale.
 t-55d52d5a = Ce format est déjà avec pertes : la coupure des aigus y est normale.
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = Intégrité non vérifiée
 # pt: Lendo o arquivo inteiro…
 # tr: Lecture du fichier entier…
 t-0c46b52d = Lecture du fichier entier…
+
+# pt: Nenhum arquivo com problema
+# tr: Aucun fichier avec problème
+t-7351cea8 = Aucun fichier avec problème
+
+# pt: Nenhum problema até agora
+# tr: Aucun problème pour l'instant
+t-eaf5ba1f = Aucun problème pour l'instant
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Impossible de dessiner le spectre : {e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · aucun problème
 # pt: {a0} · {a1} com problema
 # tr: {a0} · {a1} avec un problème
 t-1f77eef2 = { $a0 } · { $a1 } avec un problème
+
+# pt: {n} com problema
+# tr: {n} avec problèmes
+t-fd8458cc = { $n } avec problèmes
 
 # pt: Barras
 # tr: Barres
@@ -15561,33 +15717,45 @@ t-50a754e7 = Paroles synchronisées trouvées
 # tr: Collection exportée : {a0}
 t-5cef719a = Collection exportée : { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Annulé : tout est comme avant
+t-bf6e6215 = Annulé : tout est comme avant
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: Cette piste a déjà des paroles synchronisées
 t-9252cb58 = Cette piste a déjà des paroles synchronisées
 
-# pt: Ficar com esta
-# tr: Garder celle-ci
-t-09a0e066 = Garder celle-ci
+# pt: Ficar com a sugerida em {a0}?
+# tr: Garder celle suggérée pour {a0} ?
+t-98c1bc44 = Garder celle suggérée pour { $a0 } ?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Garder seulement la version {a0} ?
-t-34674dee = Garder seulement la version { $a0 } ?
+# pt: Ficar com as sugeridas
+# tr: Garder les suggérées
+t-c056db7e = Garder les suggérées
 
 # pt: Letra gravada no arquivo
 # tr: Paroles écrites dans le fichier
 t-a21a888f = Paroles écrites dans le fichier
 
-# pt: Nada foi tirado: {e}
-# tr: Rien n'a été retiré : {e}
-t-cf4ebb45 = Rien n'a été retiré : { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: Aucune meilleure parole dans les plugins ni sur LRCLIB
 t-673e466d = Aucune meilleure parole dans les plugins ni sur LRCLIB
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Impossible d'annuler tout : {e}
+t-732ae1d5 = Impossible d'annuler tout : { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Impossible d'enregistrer : {e}
+t-7335f9fb = Impossible d'enregistrer : { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Pas de paroles téléchargées pour cette piste
 t-de535dca = Pas de paroles téléchargées pour cette piste
+
+# pt: O grupo voltou para a lista
+# tr: Le groupe est de retour dans la liste
+t-3703cb28 = Le groupe est de retour dans la liste
 
 # pt: Procurando a letra…
 # tr: Recherche des paroles…
@@ -15597,13 +15765,33 @@ t-47deaabd = Recherche des paroles…
 # tr: Recherche de meilleures paroles…
 t-32f05c5c = Recherche de meilleures paroles…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Va dans la corbeille de l'application : {lista}. La note et le favori passent à celle qui reste, et les playlists sont mises à jour.
-t-22a5d88b = Va dans la corbeille de l'application : { $lista }. La note et le favori passent à celle qui reste, et les playlists sont mises à jour.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: version {a0} gardée, {a1} dans la corbeille de l'app
+t-101f4543 = version { $a0 } gardée, { $a1 } dans la corbeille de l'app
 
-# pt: {a0} na lixeira do app
-# tr: {a0} dans la corbeille de l'application
-t-9292b5ed = { $a0 } dans la corbeille de l'application
+# pt: guardado como “não são repetidas”
+# tr: enregistré comme « pas des doublons »
+t-1336fc19 = enregistré comme « pas des doublons »
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) vont dans la corbeille de l'app, qui se vide au bout de 30 jours. Notes, coups de cœur et playlists passent à celle qui est gardée. Tu peux tout annuler d'un coup.
+t-ffeb1c01 = { $a0 } ({ $a1 }) vont dans la corbeille de l'app, qui se vide au bout de 30 jours. Notes, coups de cœur et playlists passent à celle qui est gardée. Tu peux tout annuler d'un coup.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} résolus, {a1} restent dans la liste. {e}
+t-9a393143 = { $a0 } résolus, { $a1 } restent dans la liste. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} résolus, {a1} dans la corbeille de l'app
+t-c09bf3ff = { $a0 } résolus, { $a1 } dans la corbeille de l'app
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo} : rien n'a été retiré, {e}
+t-9d653f32 = { $titulo } : rien n'a été retiré, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo} : n'apparaît plus comme doublon
+t-7301ab8a = { $titulo } : n'apparaît plus comme doublon
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: La clé et le secret font chacun 32 lettres et chiffres. Copiez les deux depuis la page de l'API.
@@ -16521,6 +16709,22 @@ t-8724036a = { $u } a perdu l'accès au salon
 # tr: attention
 t-abed719c = attention
 
+# pt: Baixar {n}?
+# tr: Télécharger {n} ?
+t-9451f10f = Télécharger { $n } ?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Chaque question reçoit le premier titre semblable de ta collection. Tu pourras annuler ensuite.
+t-0d6da09c = Chaque question reçoit le premier titre semblable de ta collection. Tu pourras annuler ensuite.
+
+# pt: De volta às dúvidas
+# tr: De nouveau dans les questions
+t-d415e490 = De nouveau dans les questions
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Aucun des semblables ne convient, et tous rejoignent la file de téléchargement. Tu pourras annuler ensuite.
+t-257217d8 = Aucun des semblables ne convient, et tous rejoignent la file de téléchargement. Tu pourras annuler ensuite.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Impossible d’importer depuis Spotify : {e}
 t-762b1e47 = Impossible d’importer depuis Spotify : { $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = Je ne reconnais pas ce fichier. Le .zip ou un .csv d'Exportify conv
 # tr: C’est fait : ce que vous avez coché est déjà là.
 t-0e1d78cf = C’est fait : ce que vous avez coché est déjà là.
 
+# pt: dúvida
+# tr: question
+t-d490698c = question
+
+# pt: dúvidas
+# tr: questions
+t-9e56dc6d = questions
+
 # pt: o arquivo é grande demais
 # tr: le fichier est trop volumineux
 t-a69ec6bd = le fichier est trop volumineux
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} résolus d'un coup
+t-6b48778d = { $a0 } résolus d'un coup
+
+# pt: “{nome}” ficou de fora
+# tr: « {nome} » a été laissé de côté
+t-dccb54d2 = « { $nome } » a été laissé de côté
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: « {nome} » va dans la file de téléchargement
+t-e63114c0 = « { $nome } » va dans la file de téléchargement
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: « {nome} » : associé à celui de ta collection
+t-9ad13813 = « { $nome } » : associé à celui de ta collection
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Le tokens.toml du pack de thème n'a pas pu être chargé ({e}) ; utilisation du thème par défaut.
@@ -16600,3 +16828,7 @@ t-42cd2d0b = Aucun fichier de musique ici
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Les {a0} premiers fichiers ont été pris : c'est la limite
 t-9841c7c7 = Les { $a0 } premiers fichiers ont été pris : c'est la limite
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Vérificateur : {a0} · {a1} avec problèmes
+t-6ff51e5c = Vérificateur : { $a0 } · { $a1 } avec problèmes

@@ -228,7 +228,7 @@ mod testes {
         }
     }
 
-    const NAO: AtomicBool = AtomicBool::new(false);
+    static NAO: AtomicBool = AtomicBool::new(false);
 
     #[test]
     fn guarda_as_outras_e_nao_tira_se_a_que_fica_esta_ruim() {

@@ -2828,10 +2828,6 @@ t-b7a7c8da = Чего не хватает у { $artista }
 # tr: Результаты появляются здесь по мере поступления.
 t-af7453d5 = Результаты появляются здесь по мере поступления.
 
-# pt: Pedido cancelado
-# tr: Запрос отменён
-t-692e5e4c = Запрос отменён
-
 # pt: Procurando outra fonte
 # tr: Ищем другой источник
 t-efbe5cb1 = Ищем другой источник
@@ -3271,14 +3267,6 @@ t-daf1ff5f = в пакете нет audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: у пакета нет действительной подписи издателя; ничего не установлено
 t-0ed47a2c = у пакета нет действительной подписи издателя; ничего не установлено
-
-# pt: a versão que ficaria está danificada: {a0}
-# tr: версия, которая осталась бы, повреждена: {a0}
-t-63af2b14 = версия, которая осталась бы, повреждена: { $a0 }
-
-# pt: o arquivo está fora das pastas da coleção
-# tr: файл находится вне папок коллекции
-t-ef004b3c = файл находится вне папок коллекции
 
 # pt: a pasta da coleção não está no lugar
 # tr: папка коллекции не на месте
@@ -4124,6 +4112,18 @@ t-8feeabc5 = нет читаемых треков
 # tr: альбома нет в коллекции
 t-1a1bc7a6 = альбома нет в коллекции
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: версия, которая осталась бы, повреждена: {a0}
+t-63af2b14 = версия, которая осталась бы, повреждена: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: файл находится вне папок коллекции
+t-ef004b3c = файл находится вне папок коллекции
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} всё ещё в корзине приложения: {e}
+t-7bccf2f5 = { $a0 } всё ещё в корзине приложения: { $e }
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: ключ API недействителен: проверьте его на last.fm/api/accounts
 t-52a2e9b4 = ключ API недействителен: проверьте его на last.fm/api/accounts
@@ -4412,6 +4412,10 @@ t-777806b4 = {""} · до { $a0 }
 # tr:  · убирает то, что не играло {a0} мес.
 t-48bbdc74 = {""} · убирает то, что не играло { $a0 } мес.
 
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Выбор того, что к нему пойдёт, тоже теряется, и это нельзя отменить. Чтобы вернуть, нужно снова подключить его.
+t-0b924664 = Выбор того, что к нему пойдёт, тоже теряется, и это нельзя отменить. Чтобы вернуть, нужно снова подключить его.
+
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: Выбор изменился на телефоне, пока вы редактировали. Я объединил оба: проверьте и сохраните ещё раз.
 t-098b65cd = Выбор изменился на телефоне, пока вы редактировали. Я объединил оба: проверьте и сохраните ещё раз.
@@ -4439,6 +4443,14 @@ t-bd594bdf = Новый код: прежний QR-код больше не де�
 # pt: Domingo
 # tr: Воскресенье
 t-1a02da56 = Воскресенье
+
+# pt: Esquecer
+# tr: Забыть
+t-b824faf4 = Забыть
+
+# pt: Esquecer {nome}?
+# tr: Забыть {nome}?
+t-4dc752d8 = Забыть { $nome }?
 
 # pt: Favoritas
 # tr: Избранное
@@ -4500,6 +4512,22 @@ t-784caf2d = Titãs
 # tr: Всё, что подготовил Конвейер
 t-c8f3c1a9 = Всё, что подготовил Конвейер
 
+# pt: aparelho
+# tr: устройство
+t-4754c577 = устройство
+
+# pt: aparelho revogado
+# tr: устройство отозвано
+t-17f1017e = устройство отозвано
+
+# pt: aparelhos
+# tr: устройств
+t-4e72254c = устройств
+
+# pt: aparelhos revogados
+# tr: устройств отозвано
+t-ac165424 = устройств отозвано
+
 # pt: artista
 # tr: исполнитель
 t-7e24d0ad = исполнитель
@@ -4548,6 +4576,10 @@ t-0eed86c8 = плейлистов
 # tr: {a0} и {ultimo}
 t-2c047b51 = { $a0 } и { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} убран из списка
+t-f7397cbc = { $a0 } убран из списка
+
 # pt: {a0} permitido
 # tr: {a0}: разрешено
 t-21ef7855 = { $a0 }: разрешено
@@ -4563,10 +4595,6 @@ t-96b458fa = { $a0 }: отклонено
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0}: доступ отозван, соединение разорвано, больше ничего не передаётся
 t-e2dcff5b = { $a0 }: доступ отозван, соединение разорвано, больше ничего не передаётся
-
-# pt: {a0} saiu da lista
-# tr: {a0} удалён из списка
-t-f968f0ec = { $a0 } удалён из списка
 
 # pt: álbum
 # tr: альбом
@@ -6148,6 +6176,10 @@ t-a980b525 = Напишите как удобно
 # tr: Не удалось открыть папку
 t-7cd22b2c = Не удалось открыть папку
 
+# pt: Não deu para desfazer: {e}
+# tr: Не удалось отменить: {e}
+t-8660cf8b = Не удалось отменить: { $e }
+
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Не отправлено: в отчёте осталось что-то личное ({o}). Отключите анонимные данные и попробуйте снова.
 t-1bd42cc9 = Не отправлено: в отчёте осталось что-то личное ({ $o }). Отключите анонимные данные и попробуйте снова.
@@ -6199,6 +6231,10 @@ t-b8f0b1c3 = Почему это поможет?
 # pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
 # tr: Получено, спасибо. Номер вашего отчёта — {n}; ход его рассмотрения виден в разделе «Мои отчёты».
 t-c8464b05 = Получено, спасибо. Номер вашего отчёта — { $n }; ход его рассмотрения виден в разделе «Мои отчёты».
+
+# pt: Relato fora da lista
+# tr: Отчёт убран из списка
+t-9c0e54ec = Отчёт убран из списка
 
 # pt: Relato salvo
 # tr: Отчёт сохранён
@@ -7009,10 +7045,6 @@ t-6cce1902 = Не удалось сохранить резервную копи�
 # tr: Не удалось удалить: {e}
 t-7e82dac3 = Не удалось удалить: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: Не удалось отменить: {e}
-t-8660cf8b = Не удалось отменить: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Не удалось объединить плейлисты: {e}
 t-d8b561d4 = Не удалось объединить плейлисты: { $e }
@@ -7060,18 +7092,6 @@ t-001f803c = Переименовать плейлист
 # pt: Restaurar
 # tr: Восстановить
 t-dea9007a = Восстановить
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Из плейлиста уходят треки, чьих файлов больше нет в коллекции.
-t-17637725 = Из плейлиста уходят треки, чьих файлов больше нет в коллекции.
-
-# pt: Tirar
-# tr: Убрать
-t-02fe62f7 = Убрать
-
-# pt: Tirar {a0} não encontradas?
-# tr: Убрать ненайденные ({a0})?
-t-90839286 = Убрать ненайденные ({ $a0 })?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: Замена отменена: трек снова стал тем, который не был найден
@@ -7265,10 +7285,6 @@ t-9d9adfab = Вино
 # tr: Трек снова появился
 t-e24b8106 = Трек снова появился
 
-# pt: Baixar
-# tr: Скачать
-t-21840a9a = Скачать
-
 # pt: Baixar todas
 # tr: Скачать все
 t-1d15b55d = Скачать все
@@ -7277,17 +7293,9 @@ t-1d15b55d = Скачать все
 # tr: Скачать {a0} недостающих?
 t-de55c11c = Скачать { $a0 } недостающих?
 
-# pt: Baixar “{titulo}”?
-# tr: Скачать «{titulo}»?
-t-d77983e9 = Скачать «{ $titulo }»?
-
 # pt: Coletâneas
 # tr: Сборники
 t-f6b31750 = Сборники
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: Она попадает в конвейер: сначала плагины, затем Soulseek, если ни один плагин её не нашёл, с теми же правилами качества и той же папкой назначения.
-t-82d7c34b = Она попадает в конвейер: сначала плагины, затем Soulseek, если ни один плагин её не нашёл, с теми же правилами качества и той же папкой назначения.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: Они по одной попадают в конвейер: сначала плагины, затем Soulseek, с теми же правилами качества и той же папкой назначения. Можно отменить на полпути.
@@ -7332,6 +7340,10 @@ t-757381d2 = { $a0 } в «{ $PARA_CELULAR }»: отметьте этот пле�
 # pt: {a0} em {a1}
 # tr: {a0} в {a1}
 t-e3c3560e = { $a0 } в { $a1 }
+
+# pt: Baixar
+# tr: Скачать
+t-21840a9a = Скачать
 
 # pt: Dados das músicas
 # tr: Данные песен
@@ -7425,10 +7437,6 @@ t-66a25ebd = Удалить
 # tr: Удалить браузер плагинов?
 t-037722e8 = Удалить браузер плагинов?
 
-# pt: Remover {nome}?
-# tr: Удалить {nome}?
-t-72ad693d = Удалить { $nome }?
-
 # pt: Sites que ele declara: {s}
 # tr: Заявленные сайты: {s}
 t-c8ebb11f = Заявленные сайты: { $s }
@@ -7436,10 +7444,6 @@ t-c8ebb11f = Заявленные сайты: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: Это программы, написанные другими людьми; они работают на вашем компьютере с вашими правами. Устанавливайте, только если доверяете тому, кто сделал каждую из них.
 t-2d047098 = Это программы, написанные другими людьми; они работают на вашем компьютере с вашими правами. Устанавливайте, только если доверяете тому, кто сделал каждую из них.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Удаляется только программа. Её настройки сохранятся на случай новой установки.
-t-5f5de022 = Удаляется только программа. Её настройки сохранятся на случай новой установки.
 
 # pt: Usar este
 # tr: Использовать этот
@@ -7457,9 +7461,17 @@ t-576810c6 = Версия { $v }. Плагины, которым нужен бр
 # tr: {nome} теперь открывает {p}
 t-3126490e = { $nome } теперь открывает { $p }
 
+# pt: {nome} de volta
+# tr: {nome} снова здесь
+t-2bb837eb = { $nome } снова здесь
+
 # pt: {nome} instalado
 # tr: Установлено: {nome}
 t-792a934b = Установлено: { $nome }
+
+# pt: {nome} removido
+# tr: {nome} убран
+t-104a5843 = { $nome } убран
 
 # pt: {n} plugins instalados
 # tr: Установлено плагинов: {n}
@@ -7476,6 +7488,10 @@ t-2e99a0b2 = Эту программу сделал другой человек,
 # pt: Parado: {a0} de {a1} pedidas
 # tr: Остановлено: {a0} из {a1} запрошено
 t-fb1777cc = Остановлено: { $a0 } из { $a1 } запрошено
+
+# pt: Pedido cancelado
+# tr: Запрос отменён
+t-692e5e4c = Запрос отменён
 
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: Запрошено {a0}: конвейер ищет и скачивает
@@ -7697,9 +7713,9 @@ t-f16429f7 = Выключено
 # tr: Они пришли с этого ПК и не входят в новый выбор. Они остаются на ПК и вернутся на устройство, если выбрать их снова. То, что уже было на устройстве, не трогается.
 t-b127e102 = Они пришли с этого ПК и не входят в новый выбор. Они остаются на ПК и вернутся на устройство, если выбрать их снова. То, что уже было на устройстве, не трогается.
 
-# pt: Esquecer
-# tr: Забыть
-t-b824faf4 = Забыть
+# pt: Esquecer todos
+# tr: Забыть всё
+t-1f921c35 = Забыть всё
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: На этом телефоне старая версия приложения: обновите его, чтобы слушать всю коллекцию без загрузки. Остальное работает как прежде.
@@ -7877,17 +7893,9 @@ t-dbc39e1c = Уйдут из { $nome }: { $a0 }
 # tr: устройство разрешено
 t-f30337fc = устройство разрешено
 
-# pt: aparelho revogado
-# tr: устройство отозвано
-t-17f1017e = устройство отозвано
-
 # pt: aparelhos permitidos
 # tr: устройств разрешено
 t-6c79420c = устройств разрешено
-
-# pt: aparelhos revogados
-# tr: устройств отозвано
-t-ac165424 = устройств отозвано
 
 # pt: conectado
 # tr: в сети
@@ -7957,6 +7965,10 @@ t-bf2cbd00 = Повторяющиеся треки не добавляются �
 # tr: Перетащите в плейлист
 t-eb21abcf = Перетащите в плейлист
 
+# pt: 1 a 9
+# tr: от 1 до 9
+t-4001498c = от 1 до 9
+
 # pt: Aba anterior
 # tr: Предыдущая вкладка
 t-f747b0d3 = Предыдущая вкладка
@@ -7984,6 +7996,10 @@ t-83c19480 = Перемещение по списку
 # pt: Capa cheia
 # tr: Полная обложка
 t-44ce9a12 = Полная обложка
+
+# pt: Comparar no Verificador
+# tr: Сравнить в Проверке
+t-aa22acb7 = Сравнить в Проверке
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -8037,6 +8053,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl + клик
 t-360e5867 = Ctrl + клик
@@ -8057,6 +8077,14 @@ t-ddbd6b0b = F11
 # tr: Закрыть вкладку
 t-0a497c7d = Закрыть вкладку
 
+# pt: Ficar com a escolhida
+# tr: Оставить выбранную
+t-f5a926ca = Оставить выбранную
+
+# pt: Ficar com uma pelo número
+# tr: Оставить одну по номеру
+t-1ab9dd1e = Оставить одну по номеру
+
 # pt: Fila
 # tr: Очередь
 t-2f183caf = Очередь
@@ -8068,6 +8096,10 @@ t-f3ebe221 = Главная, Soulseek и Поиск
 # pt: Listas
 # tr: Списки
 t-6cf94949 = Списки
+
+# pt: Não são repetidas
+# tr: Не повторы
+t-5420519b = Не повторы
 
 # pt: Procurar qualquer coisa
 # tr: Найти что угодно
@@ -10184,6 +10216,10 @@ t-2f47f124 = Тема
 # pt: Tente outra palavra: tema, pasta, equalizador, atalho…
 # tr: Попробуйте другое слово: тема, папка, эквалайзер, сочетание клавиш…
 t-c54be087 = Попробуйте другое слово: тема, папка, эквалайзер, сочетание клавиш…
+
+# pt: Tirar
+# tr: Убрать
+t-02fe62f7 = Убрать
 
 # pt: Tirar da coleção
 # tr: Убрать из коллекции
@@ -12341,6 +12377,10 @@ t-2781b730 = Сначала скачивать через плагины
 # tr: Проверить сервис сейчас
 t-67003ffc = Проверить сервис сейчас
 
+# pt: Conferir todos
+# tr: Проверить все
+t-5c8b1dba = Проверить все
+
 # pt: Editar
 # tr: Изменить
 t-39461426 = Изменить
@@ -12421,6 +12461,10 @@ t-1a5ac945 = Запросы
 # tr: Спрашивать подтверждение
 t-72b24dcd = Спрашивать подтверждение
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Спрашивает у каждого, работает ли его сервис сейчас
+t-7eca0e6f = Спрашивает у каждого, работает ли его сервис сейчас
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Плагины — отдельные программы: они добавляют места для поиска текстов, данных и музыки.
 t-5f775124 = Плагины — отдельные программы: они добавляют места для поиска текстов, данных и музыки.
@@ -12448,6 +12492,10 @@ t-3b31d64a = Без подпапки: переменная получает па
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Подойдёт .fext или .zip. Перед установкой приложение покажет, что он делает
 t-adb78637 = Подойдёт .fext или .zip. Перед установкой приложение покажет, что он делает
+
+# pt: Serviços dos plugins
+# tr: Сервисы плагинов
+t-63706526 = Сервисы плагинов
 
 # pt: Solte aqui um ou vários plugins
 # tr: Перетащите сюда один или несколько плагинов
@@ -12625,25 +12673,45 @@ t-bb1317c2 = Использовать и записать в файл
 # tr: Узнайте, где ещё есть песня, по названию или ссылке.
 t-f40f2c1d = Узнайте, где ещё есть песня, по названию или ссылке.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: Одна и та же песня сохранена несколько раз. Удалённое попадёт в корзину приложения.
-t-419eb8ed = Одна и та же песня сохранена несколько раз. Удалённое попадёт в корзину приложения.
+# pt: A mais antiga; são iguais
+# tr: Самая старая; они одинаковые
+t-de581a39 = Самая старая; они одинаковые
+
+# pt: As outras são cópias
+# tr: Остальные — копии
+t-61435ffb = Остальные — копии
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Каждая песня коллекции сохранена только один раз.
 t-9eaccde3 = Каждая песня коллекции сохранена только один раз.
 
-# pt: Comparar no Verificador
-# tr: Сравнить в Проверке
-t-aa22acb7 = Сравнить в Проверке
+# pt: Desfazer a última
+# tr: Отменить последнюю
+t-9afcf7ce = Отменить последнюю
 
 # pt: Em álbuns diferentes
 # tr: В разных альбомах
 t-83393d1e = В разных альбомах
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Выберите версию, которая останется. Остальные уйдут в корзину приложения, и всё можно отменить.
+t-4c30183c = Выберите версию, которая останется. Остальные уйдут в корзину приложения, и всё можно отменить.
+
+# pt: Ficar com esta
+# tr: Оставить эту
+t-09a0e066 = Оставить эту
+
+# pt: Ignoradas
+# tr: Игнорируемые
+t-fb94eb99 = Игнорируемые
+
 # pt: Lendo a coleção…
 # tr: Чтение коллекции…
 t-250d8a38 = Чтение коллекции…
+
+# pt: Mais ouvida
+# tr: Самые прослушиваемые
+t-49681e5b = Самые прослушиваемые
 
 # pt: Melhor qualidade
 # tr: Лучшее качество
@@ -12657,6 +12725,10 @@ t-d9f6a0cb = Показать ещё
 # tr: Повторов нет
 t-e4016b51 = Повторов нет
 
+# pt: Nenhum grupo ignorado
+# tr: Нет игнорируемых групп
+t-77618de0 = Нет игнорируемых групп
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Ни в одном альбоме нет одного трека дважды.
 t-17be3c6b = Ни в одном альбоме нет одного трека дважды.
@@ -12669,13 +12741,57 @@ t-fe48c25c = Ни один трек не встречается в нескол�
 # tr: В одном альбоме
 t-d73ed433 = В одном альбоме
 
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Когда вы отметите «Не повторы», группа сохранится здесь.
+t-09a86e21 = Когда вы отметите «Не повторы», группа сохранится здесь.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: Решается {a0} из {a1}. Можно пользоваться приложением дальше.
+t-b029725d = Решается { $a0 } из { $a1 }. Можно пользоваться приложением дальше.
+
 # pt: Sem álbum
 # tr: Без альбома
 t-9f2e6788 = Без альбома
 
+# pt: Tem capa
+# tr: Есть обложка
+t-8de1a4fc = Есть обложка
+
 # pt: Um instante.
 # tr: Минутку.
 t-7e2b4ec1 = Минутку.
+
+# pt: Voltar para a lista
+# tr: Назад к списку
+t-6ef35681 = Назад к списку
+
+# pt: desfazer
+# tr: отменить
+t-fb60c437 = отменить
+
+# pt: escolher
+# tr: выбрать
+t-81953c04 = выбрать
+
+# pt: ficar com esta
+# tr: оставить эту
+t-e704d946 = оставить эту
+
+# pt: grupo
+# tr: группа
+t-1470de0a = группа
+
+# pt: grupo ignorado
+# tr: игнорируемая группа
+t-d781ab65 = игнорируемая группа
+
+# pt: grupos ignorados
+# tr: игнорируемые группы
+t-7b6405d7 = игнорируемые группы
+
+# pt: guardando {n}
+# tr: сохранение {n}
+t-3af30978 = сохранение { $n }
 
 # pt: música repetida
 # tr: повторяющаяся песня
@@ -12685,9 +12801,25 @@ t-7ca4b221 = повторяющаяся песня
 # tr: повторяющиеся песни
 t-f8379321 = повторяющиеся песни
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} лишнего
-t-7bfcafac = { $a0 } · { $a1 } лишнего
+# pt: não são repetidas
+# tr: не повторы
+t-1446007b = не повторы
+
+# pt: versão
+# tr: версия
+t-32e951a2 = версия
+
+# pt: voltar para a lista
+# tr: назад к списку
+t-d50b2261 = назад к списку
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · лишних {a1} · освободит {a2}
+t-7180e34b = { $a0 } · лишних { $a1 } · освободит { $a2 }
+
+# pt: Álbum mais completo
+# tr: Самый полный альбом
+t-a65061be = Самый полный альбом
 
 # pt:  · {a0} na fila
 # tr:  · {a0} в очереди
@@ -14757,9 +14889,9 @@ t-66306b23 = Не брать
 # tr: Загрузки из Spotify приостановлены
 t-e1f37e67 = Загрузки из Spotify приостановлены
 
-# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music.
-# tr: Он должен быть открытым или по ссылке. Подходят ссылки YouTube и YouTube Music.
-t-32113b70 = Он должен быть открытым или по ссылке. Подходят ссылки YouTube и YouTube Music.
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Ссылка должна быть публичной или по ссылке. Подходят ссылки YouTube и YouTube Music. Чтобы добавить несколько, вставьте все ссылки вместе.
+t-75023f97 = Ссылка должна быть публичной или по ссылке. Подходят ссылки YouTube и YouTube Music. Чтобы добавить несколько, вставьте все ссылки вместе.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Помечено как пришедшее из Spotify и не отправляется в Last.fm
@@ -14820,6 +14952,10 @@ t-87a76c7f = Прочитать плейлист
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Займёт около {a0} дней. Можно приостановить в любой момент.
 t-620ad507 = Займёт около { $a0 } дней. Можно приостановить в любой момент.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: Ещё {a0} появятся по мере ответов
+t-901473de = Ещё { $a0 } появятся по мере ответов
 
 # pt: Marque pelo menos uma linha
 # tr: Отметьте хотя бы одну строку
@@ -14916,6 +15052,10 @@ t-cc67b7c5 = Через Конвейер, сначала любимые трек
 # pt: Pela Esteira, na ordem da playlist
 # tr: Через конвейер, в порядке плейлиста
 t-2cb407b1 = Через конвейер, в порядке плейлиста
+
+# pt: Playlist {a0} de {a1}
+# tr: Плейлист {a0} из {a1}
+t-2638a7c5 = Плейлист { $a0 } из { $a1 }
 
 # pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
 # tr: Здесь запросами станут только первые {a0} из «{a1}». Чтобы получить весь плейлист, возьми его из YouTube: он создастся здесь и будет пополняться по мере прихода песен.
@@ -15489,6 +15629,10 @@ t-98952983 = Заявлено { $b } бит, а используется тол�
 # tr: Выбрать файлы
 t-02705940 = Выбрать файлы
 
+# pt: Escolher pasta
+# tr: Выбрать папку
+t-fc6f2773 = Выбрать папку
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Этот формат и так с потерями: срез высоких частот для него нормален.
 t-55d52d5a = Этот формат и так с потерями: срез высоких частот для него нормален.
@@ -15500,6 +15644,14 @@ t-5f1b4a07 = Целостность не проверена
 # pt: Lendo o arquivo inteiro…
 # tr: Чтение всего файла…
 t-0c46b52d = Чтение всего файла…
+
+# pt: Nenhum arquivo com problema
+# tr: Нет файлов с проблемами
+t-7351cea8 = Нет файлов с проблемами
+
+# pt: Nenhum problema até agora
+# tr: Пока без проблем
+t-eaf5ba1f = Пока без проблем
 
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Не удалось нарисовать спектр: {e}
@@ -15528,6 +15680,10 @@ t-6d3b79b8 = { $a0 } · проблем нет
 # pt: {a0} · {a1} com problema
 # tr: {a0} · с проблемами: {a1}
 t-1f77eef2 = { $a0 } · с проблемами: { $a1 }
+
+# pt: {n} com problema
+# tr: {n} с проблемами
+t-fd8458cc = { $n } с проблемами
 
 # pt: Barras
 # tr: Полосы
@@ -15561,33 +15717,45 @@ t-50a754e7 = Найден синхронизированный текст
 # tr: Коллекция экспортирована: {a0}
 t-5cef719a = Коллекция экспортирована: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Отменено: всё как было
+t-bf6e6215 = Отменено: всё как было
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: У этого трека уже есть синхронизированный текст
 t-9252cb58 = У этого трека уже есть синхронизированный текст
 
-# pt: Ficar com esta
-# tr: Оставить эту
-t-09a0e066 = Оставить эту
+# pt: Ficar com a sugerida em {a0}?
+# tr: Оставить предложенную для {a0}?
+t-98c1bc44 = Оставить предложенную для { $a0 }?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Оставить только версию {a0}?
-t-34674dee = Оставить только версию { $a0 }?
+# pt: Ficar com as sugeridas
+# tr: Оставить предложенные
+t-c056db7e = Оставить предложенные
 
 # pt: Letra gravada no arquivo
 # tr: Текст записан в файл
 t-a21a888f = Текст записан в файл
 
-# pt: Nada foi tirado: {e}
-# tr: Ничего не удалено: {e}
-t-cf4ebb45 = Ничего не удалено: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: В плагинах и в LRCLIB нет текста получше
 t-673e466d = В плагинах и в LRCLIB нет текста получше
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Не удалось отменить всё: {e}
+t-732ae1d5 = Не удалось отменить всё: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Не удалось сохранить: {e}
+t-7335f9fb = Не удалось сохранить: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Для этого трека нет скачанного текста
 t-de535dca = Для этого трека нет скачанного текста
+
+# pt: O grupo voltou para a lista
+# tr: Группа вернулась в список
+t-3703cb28 = Группа вернулась в список
 
 # pt: Procurando a letra…
 # tr: Ищем текст…
@@ -15597,13 +15765,33 @@ t-47deaabd = Ищем текст…
 # tr: Поиск текста получше…
 t-32f05c5c = Поиск текста получше…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Попадёт в корзину приложения: {lista}. Оценка и отметка «нравится» перейдут к оставшейся, плейлисты обновятся.
-t-22a5d88b = Попадёт в корзину приложения: { $lista }. Оценка и отметка «нравится» перейдут к оставшейся, плейлисты обновятся.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: оставлена версия {a0}, {a1} в корзине приложения
+t-101f4543 = оставлена версия { $a0 }, { $a1 } в корзине приложения
 
-# pt: {a0} na lixeira do app
-# tr: {a0} в корзине приложения
-t-9292b5ed = { $a0 } в корзине приложения
+# pt: guardado como “não são repetidas”
+# tr: сохранено как «не повторы»
+t-1336fc19 = сохранено как «не повторы»
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) уйдут в корзину приложения, которая очищается через 30 дней. Оценки, отметки «нравится» и плейлисты перейдут к оставленной. Всё можно отменить сразу.
+t-ffeb1c01 = { $a0 } ({ $a1 }) уйдут в корзину приложения, которая очищается через 30 дней. Оценки, отметки «нравится» и плейлисты перейдут к оставленной. Всё можно отменить сразу.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: Решено: {a0}, в списке осталось {a1}. {e}
+t-9a393143 = Решено: { $a0 }, в списке осталось { $a1 }. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: Решено: {a0}, в корзине приложения {a1}
+t-c09bf3ff = Решено: { $a0 }, в корзине приложения { $a1 }
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: ничего не удалено, {e}
+t-9d653f32 = { $titulo }: ничего не удалено, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: больше не показывается как повтор
+t-7301ab8a = { $titulo }: больше не показывается как повтор
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Ключ и секрет состоят из 32 букв и цифр каждый. Скопируйте оба со страницы API.
@@ -16521,6 +16709,22 @@ t-8724036a = { $u } потерял доступ к комнате
 # tr: внимание
 t-abed719c = внимание
 
+# pt: Baixar {n}?
+# tr: Скачать {n}?
+t-9451f10f = Скачать { $n }?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Каждый вопрос получит первый похожий трек из вашей коллекции. Потом можно отменить.
+t-0d6da09c = Каждый вопрос получит первый похожий трек из вашей коллекции. Потом можно отменить.
+
+# pt: De volta às dúvidas
+# tr: Снова среди вопросов
+t-d415e490 = Снова среди вопросов
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Ни один из похожих не подходит, и все они попадают в очередь загрузки. Потом можно отменить.
+t-257217d8 = Ни один из похожих не подходит, и все они попадают в очередь загрузки. Потом можно отменить.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Не удалось импортировать из Spotify: {e}
 t-762b1e47 = Не удалось импортировать из Spotify: { $e }
@@ -16537,9 +16741,33 @@ t-f0d4c503 = Не узнаю этот файл. Подойдут .zip или .cs
 # tr: Готово: отмеченное уже здесь.
 t-0e1d78cf = Готово: отмеченное уже здесь.
 
+# pt: dúvida
+# tr: вопрос
+t-d490698c = вопрос
+
+# pt: dúvidas
+# tr: вопросов
+t-9e56dc6d = вопросов
+
 # pt: o arquivo é grande demais
 # tr: файл слишком большой
 t-a69ec6bd = файл слишком большой
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} решено сразу
+t-6b48778d = { $a0 } решено сразу
+
+# pt: “{nome}” ficou de fora
+# tr: «{nome}» пропущен
+t-dccb54d2 = «{ $nome }» пропущен
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: «{nome}» идёт в очередь загрузки
+t-e63114c0 = «{ $nome }» идёт в очередь загрузки
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: «{nome}»: сопоставлен с треком из коллекции
+t-9ad13813 = «{ $nome }»: сопоставлен с треком из коллекции
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml пакета темы не загрузился ({e}); используется тема по умолчанию.
@@ -16600,3 +16828,7 @@ t-42cd2d0b = Там нет музыкальных файлов
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Взяты первые файлы, {a0}: это предел за один раз
 t-9841c7c7 = Взяты первые файлы, { $a0 }: это предел за один раз
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Проверка: {a0} · {a1} с проблемами
+t-6ff51e5c = Проверка: { $a0 } · { $a1 } с проблемами
