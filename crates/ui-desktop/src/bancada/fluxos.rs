@@ -449,8 +449,29 @@ fn importar_do_youtube(b: &mut Bancada) -> Result<Option<String>, String> {
                 vez + 1
             ));
         }
-        let arv = b.arvore();
-        if !arv.elementos.iter().any(|e| e.texto.contains("Domingo de Sol")) {
+        // na janela mínima a lista fica abaixo da dobra: rola a página até ela aparecer
+        let mut viu = false;
+        for _ in 0..8 {
+            let arv = b.arvore();
+            if arv.elementos.iter().any(|e| e.texto.contains("Domingo de Sol")) {
+                viu = true;
+                break;
+            }
+            let Some(rolagem) = arv
+                .elementos
+                .iter()
+                .find(|r| r.papel == "rolagem" && r.nome.ends_with("spotify_rola"))
+                .map(|r| r.nome.clone())
+            else {
+                break;
+            };
+            b.acao(&Acao::Rolar {
+                alvo: rolagem,
+                dy: 240.0,
+            })?;
+            b.quadros(3);
+        }
+        if !viu {
             return Err("a prévia não mostra a playlist “Domingo de Sol”".into());
         }
         // nada é baixado: só a playlist
