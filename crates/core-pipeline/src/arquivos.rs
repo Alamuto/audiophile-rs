@@ -1,7 +1,7 @@
 //! Regras de arquivo da esteira: o que é áudio de origem, o que se guarda junto do álbum, o que é resto de
 //! trabalho e como fica um nome válido no Windows.
 
-use std::path::{Component, Path, PathBuf};
+use std::path::{Path, PathBuf};
 
 pub use core_model::arquivos::{
     ACOMPANHANTES, AUDIO_DE_ORIGEM, MARCA_PARCIAL, PASTAS_INTERNAS, PREFIXO_IMPORTANDO, e_acompanhante, extensao,
@@ -56,23 +56,7 @@ pub fn limpar_nome(nome: &str) -> String {
     if s.is_empty() { "sem_nome".into() } else { s }
 }
 
-/// Caminho absoluto e comparável: sem `.`/`..` e, no Windows, sem diferença de maiúsculas.
-pub(crate) fn chave(p: &Path) -> String {
-    let abs = std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
-    let mut partes: Vec<String> = Vec::new();
-    for c in abs.components() {
-        match c {
-            Component::ParentDir => {
-                partes.pop();
-            }
-            Component::CurDir => {}
-            Component::RootDir => {}
-            outro => partes.push(outro.as_os_str().to_string_lossy().into_owned()),
-        }
-    }
-    let s = partes.join("/");
-    if cfg!(windows) { s.to_lowercase() } else { s }
-}
+pub(crate) use core_model::chaves::caminho_absoluto as chave;
 
 /// `p` está dentro de `raiz` (ou é ela).
 pub fn dentro_de(p: &Path, raiz: &Path) -> bool {

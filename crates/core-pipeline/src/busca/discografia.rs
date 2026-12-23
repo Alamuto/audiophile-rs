@@ -13,40 +13,16 @@ use std::sync::LazyLock;
 use regex::Regex;
 
 use super::ranqueamento::{Candidato, Confianca};
-use crate::texto::tokens;
+pub use core_model::chaves::album_sem_edicao as chave_album;
+
+use core_model::texto::tokens;
 
 pub const MAX_ALBUNS: usize = 40;
 pub const MAX_FAIXAS_POR_ALBUM: usize = 40;
 
-const EDICAO: &[&str] = &[
-    "deluxe",
-    "remaster",
-    "remastered",
-    "expanded",
-    "edition",
-    "anniversary",
-    "bonus",
-    "version",
-    "ed",
-    "edicao",
-];
-
 static DISCOGRAFIA: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?i)discograph|discografia|discographie|complete\s+albums|collection\s+box").unwrap()
 });
-
-/// O nome do álbum para juntar cópias: sem ano, sem "Deluxe", "Remaster"…
-pub fn chave_album(album: &str) -> String {
-    tokens(album)
-        .into_iter()
-        .filter(|t| {
-            let ano =
-                t.len() == 4 && (t.starts_with("19") || t.starts_with("20")) && t.chars().all(|c| c.is_ascii_digit());
-            !ano && !EDICAO.contains(&t.as_str())
-        })
-        .collect::<Vec<_>>()
-        .join(" ")
-}
 
 fn artista_bate(consulta: &str, c: &Candidato) -> bool {
     let q: HashSet<String> = tokens(consulta)

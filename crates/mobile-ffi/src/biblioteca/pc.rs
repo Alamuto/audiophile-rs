@@ -98,12 +98,7 @@ fn sabe_ouvir(eu: &serde_json::Value) -> bool {
         .is_some_and(|v| v.iter().any(|r| r.as_str() == Some("ouvir")))
 }
 
-fn enxuto(s: &str) -> String {
-    s.chars()
-        .filter(|c| c.is_alphanumeric())
-        .flat_map(char::to_lowercase)
-        .collect()
-}
+use core_model::texto::so_letras as enxuto;
 
 /// Quem é a música: artista, álbum (sem "Deluxe", ano...) e título. Vazia sem título ou sem artista: não casa.
 fn identidade(artistas_album: &str, artistas: &str, album: &str, titulo: &str) -> String {

@@ -37,21 +37,7 @@ pub fn consulta(artista: &str, p: &Popular) -> String {
     format!("{artista} {}", p.titulo)
 }
 
-/// A chave de comparação de um título: sem caixa nem acento, sem o que vem entre parênteses ou colchetes
-/// no fim ("(Remastered 2011)", "[Ao Vivo]").
-pub fn chave_titulo(t: &str) -> String {
-    let d = core_store::dobrar(t);
-    let mut s = d.trim();
-    while s.ends_with([')', ']']) {
-        let Some(i) = s.rfind(['(', '[']) else { break };
-        let resto = s[..i].trim_end();
-        if resto.is_empty() {
-            break;
-        }
-        s = resto;
-    }
-    s.split_whitespace().collect::<Vec<_>>().join(" ")
-}
+pub use core_model::chaves::titulo as chave_titulo;
 
 fn melhor(a: &Faixa, b: &Faixa) -> bool {
     let q = |f: &Faixa| (f.tocada_vezes, core_library::facetas::sem_perdas(f), f.nota_qualidade());

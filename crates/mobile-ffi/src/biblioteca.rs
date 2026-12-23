@@ -943,12 +943,7 @@ impl Biblioteca {
     pub fn importar_historico_pc(&self, json: String) -> Result<u32, ErroBiblioteca> {
         let v: serde_json::Value = serde_json::from_str(&json).map_err(falhou)?;
         let c = self.montar()?;
-        let norma = |s: &str| {
-            s.chars()
-                .filter(|c| c.is_alphanumeric())
-                .flat_map(char::to_lowercase)
-                .collect::<String>()
-        };
+        use core_model::texto::so_letras as norma;
         let mut por_nome: HashMap<(String, String), usize> = HashMap::new();
         for (i, f) in c.faixas.iter().enumerate() {
             let art = f.artistas.first().map(String::as_str).unwrap_or("");

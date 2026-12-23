@@ -18,7 +18,6 @@ use core_pipeline::opus::{Ajustes, EscritorOpus};
 use core_store::Reproducao;
 use core_store::catalogo::{FaixaDoPc, LinhaCatalogo};
 use core_store::servicos::NAO_SE_APLICA;
-use core_store::texto::dobrar;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sync::aparelhos::{Aparelho, EstadoAparelho};
@@ -160,20 +159,10 @@ fn primeiro(s: &str) -> &str {
 
 /// Quem é a música, sem o arquivo: o ID passa para o arquivo novo quando ela muda de lugar ou de formato.
 fn chave_da_faixa(f: &FaixaDoPc) -> String {
-    if f.titulo.is_empty() {
-        return String::new();
-    }
     let artista = Some(primeiro(&f.artistas_album))
         .filter(|a| !a.is_empty())
         .unwrap_or_else(|| primeiro(&f.artistas));
-    [
-        dobrar(artista),
-        dobrar(&f.album),
-        f.disco.max(1).to_string(),
-        f.faixa.to_string(),
-        dobrar(&f.titulo),
-    ]
-    .join("|")
+    core_model::chaves::faixa(artista, &f.album, f.disco, f.faixa, &f.titulo)
 }
 
 /// De qual arquivo sai o som.
@@ -451,8 +440,9 @@ impl Motor {
     /// As playlists do PC (as do app montadas à mão e as da pasta da coleção), pelas faixas do catálogo.
     fn playlists_do_catalogo(&self) -> Res<Vec<PlaylistPc>> {
         let ids = self.com_banco(|b| b.catalogo_ids())?;
-        let por_chave: HashMap<String, &String> = ids.iter().map(|(k, v)| (chave_caminho(k), v)).collect();
-        let id = |p: &str| por_chave.get(&chave_caminho(p)).map(|s| (*s).clone());
+        let por_chave: HashMap<String, &String> =
+            ids.iter().map(|(k, v)| (core_model::chaves::caminho(k), v)).collect();
+        let id = |p: &str| por_chave.get(&core_model::chaves::caminho(p)).map(|s| (*s).clone());
         let do_app: Vec<ListaDoApp> = self.com_banco(|b| {
             let mut v = Vec::new();
             for p in b.playlists()?.into_iter().filter(|p| p.regras.is_empty()) {
@@ -915,10 +905,6 @@ impl Motor {
             a.atualizar(false);
         });
     }
-}
-
-fn chave_caminho(p: &str) -> String {
-    p.replace('\\', "/").to_lowercase()
 }
 
 #[cfg(windows)]

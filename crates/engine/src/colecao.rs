@@ -166,7 +166,7 @@ fn pessoais() -> Vec<PathBuf> {
 
 /// `p` é uma delas, ou tem uma delas dentro (a raiz do disco tem todas). Uma pasta dentro delas serve.
 fn contem_alguma(p: &Path, pessoais: &[PathBuf]) -> bool {
-    let m = |p: &Path| PathBuf::from(p.to_string_lossy().to_lowercase());
+    let m = |p: &Path| PathBuf::from(core_model::chaves::caixa_do_caminho(&p.to_string_lossy()));
     let p = m(p);
     pessoais.iter().any(|q| m(q).starts_with(&p))
 }

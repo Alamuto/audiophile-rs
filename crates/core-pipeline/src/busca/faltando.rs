@@ -9,7 +9,7 @@ use regex::Regex;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::texto::{dobrar, tokens};
+use core_model::texto::{dobrar, tokens};
 
 /// Quem responde pelo MusicBrainz (os testes trocam por um falso).
 pub trait Catalogo {

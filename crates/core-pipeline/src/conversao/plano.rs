@@ -77,6 +77,7 @@ pub fn pares(
     (v, ajustados)
 }
 
+/// Sempre sem caixa, em todo sistema: a saída costuma ir para cartão ou pendrive (exFAT), onde `A` e `a` são um só.
 fn chave_minuscula(p: &Path) -> String {
     p.to_string_lossy().to_lowercase()
 }

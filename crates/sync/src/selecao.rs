@@ -75,17 +75,7 @@ impl Default for Selecao {
     }
 }
 
-/// O caminho de uma música sem a extensão e em minúsculas: é assim que a escolha a reconhece. A letra
-/// (`.lrc`) tem a mesma chave da música dela.
-pub fn chave_musica(rel: &str) -> String {
-    let (pasta, nome) = rel.rsplit_once('/').map_or(("", rel), |(p, n)| (p, n));
-    let nome = nome.rsplit_once('.').map_or(nome, |(n, _)| n);
-    if pasta.is_empty() {
-        nome.to_lowercase()
-    } else {
-        format!("{}/{}", pasta.to_lowercase(), nome.to_lowercase())
-    }
-}
+pub use core_model::chaves::musica as chave_musica;
 
 /// Três pontas para uma lista: o que o outro lado tem, mais o que eu pus, menos o que eu tirei.
 fn juntar_lista(base: &[String], minha: &[String], deles: &[String]) -> Vec<String> {

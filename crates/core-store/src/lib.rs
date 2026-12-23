@@ -30,9 +30,8 @@ pub mod servicos;
 pub mod sincronia;
 pub mod spotify;
 pub mod substitutas;
-pub mod texto;
 
-pub use texto::dobrar;
+pub use core_model::texto::dobrar;
 
 /// Nome do módulo, usado no diagnóstico.
 pub const MODULE: &str = "core-store";

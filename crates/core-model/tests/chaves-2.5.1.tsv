@@ -1,0 +1,1552 @@
+dobrar	0	
+dobrar_pipeline	0	
+tokens	0	
+comparavel	0	
+religar	0	
+artista	0	
+album_sem_edicao	0	
+album_aproximado	0	
+musica	0	
+caminho	0	
+caminho_streaming	0	
+caminho_nunca	0	l||x
+caminho_absoluto	0	
+faixa	0	
+album_da_colecao	0	
+artistas_da_colecao	0	
+dobrar	1	 
+dobrar_pipeline	1	 
+tokens	1	
+comparavel	1	
+religar	1	
+artista	1	
+album_sem_edicao	1	
+album_aproximado	1	
+musica	1	 
+caminho	1	 
+caminho_streaming	1	 
+caminho_nunca	1	l| |x
+caminho_absoluto	1	
+faixa	1	angstrom|angstrom|1|7| 
+album_da_colecao	1	
+artistas_da_colecao	1	
+dobrar	2	  espacos   demais  
+dobrar_pipeline	2	  espacos   demais  
+tokens	2	espacos\u{1}demais
+comparavel	2	espacosdemais
+religar	2	espacosdemais
+artista	2	espacosdemais
+album_sem_edicao	2	espacos demais
+album_aproximado	2	istanbul|espacosdemais
+musica	2	  espa\u{e7}os   demais  
+caminho	2	  espa\u{e7}os   demais  
+caminho_streaming	2	  espa\u{e7}os   demais  
+caminho_nunca	2	l|  espa\u{e7}os   demais  |x
+caminho_absoluto	2	
+faixa	2	istanbul|istanbul|1|7|  espacos   demais  
+album_da_colecao	2	;espa\u{e7}os   demais;;i\u{307}stanbul;
+artistas_da_colecao	2	;espa\u{e7}os   demais;
+dobrar	3	aguas de marco
+dobrar_pipeline	3	aguas de marco
+tokens	3	aguas\u{1}de\u{1}marco
+comparavel	3	aguasdemarco
+religar	3	aguasdemarco
+artista	3	aguasdemarco
+album_sem_edicao	3	aguas de marco
+album_aproximado	3	\u{43a}\u{438}\u{43d}\u{43e}\u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430}\u{43a}\u{440}\u{43e}\u{432}\u{438}|aguasdemarco
+musica	3	\u{e1}guas de mar\u{e7}o
+caminho	3	\u{e1}guas de mar\u{e7}o
+caminho_streaming	3	\u{e1}guas de mar\u{e7}o
+caminho_nunca	3	l|\u{e1}guas de mar\u{e7}o|x
+caminho_absoluto	3	
+faixa	3	\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}|\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}|1|7|aguas de marco
+album_da_colecao	3	;\u{c1}guas de Mar\u{e7}o;;\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438};
+artistas_da_colecao	3	;\u{e1}guas de mar\u{e7}o;
+dobrar	4	aguas de marco
+dobrar_pipeline	4	aguas de marco
+tokens	4	aguas\u{1}de\u{1}marco
+comparavel	4	aguasdemarco
+religar	4	aguasdemarco
+artista	4	aguasdemarco
+album_sem_edicao	4	aguas de marco
+album_aproximado	4	\u{5742}\u{672c}\u{9f8d}\u{4e00}|aguasdemarco
+musica	4	a\u{301}guas de marc\u{327}o
+caminho	4	a\u{301}guas de marc\u{327}o
+caminho_streaming	4	a\u{301}guas de marc\u{327}o
+caminho_nunca	4	l|a\u{301}guas de marc\u{327}o|x
+caminho_absoluto	4	
+faixa	4	\u{5742}\u{672c}\u{9f8d}\u{4e00}|\u{5742}\u{672c}\u{9f8d}\u{4e00}|1|7|aguas de marco
+album_da_colecao	4	;A\u{301}guas de Marc\u{327}o;;\u{5742}\u{672c}\u{9f8d}\u{4e00};
+artistas_da_colecao	4	;a\u{301}guas de marc\u{327}o;
+dobrar	5	bjork \u{2014} homogenic
+dobrar_pipeline	5	bjork \u{2014} homogenic
+tokens	5	bjork\u{1}homogenic
+comparavel	5	bjorkhomogenic
+religar	5	bjorkhomogenic
+artista	5	bjork\u{2014}homogenic
+album_sem_edicao	5	bjork homogenic
+album_aproximado	5	\u{939}\u{93f}\u{928}\u{926}\u{940}\u{917}\u{940}\u{924}\u{915}\u{93f}\u{915}\u{93e}|bjorkhomogenic
+musica	5	bj\u{f6}rk \u{2014} homog\u{e9}nic
+caminho	5	bj\u{f6}rk \u{2014} homog\u{e9}nic
+caminho_streaming	5	bj\u{f6}rk \u{2014} homog\u{e9}nic
+caminho_nunca	5	l|bj\u{f6}rk \u{2014} homog\u{e9}nic|x
+caminho_absoluto	5	
+faixa	5	\u{939}\u{928}\u{926} \u{917}\u{924} \u{915} \u{915}|\u{939}\u{928}\u{926} \u{917}\u{924} \u{915} \u{915}|1|7|bjork \u{2014} homogenic
+album_da_colecao	5	;BJ\u{d6}RK \u{2014} Homog\u{e9}nic;;\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e};
+artistas_da_colecao	5	;bj\u{f6}rk \u{2014} homog\u{e9}nic;
+dobrar	6	bjork
+dobrar_pipeline	6	bjork
+tokens	6	bjork
+comparavel	6	bjork
+religar	6	bjork
+artista	6	bjork
+album_sem_edicao	6	bjork
+album_aproximado	6	|bjork
+musica	6	bjo\u{308}rk
+caminho	6	bjo\u{308}rk
+caminho_streaming	6	bjo\u{308}rk
+caminho_nunca	6	l|bjo\u{308}rk|x
+caminho_absoluto	6	
+faixa	6	\u{1f1e7}\u{1f1f7}|\u{1f1e7}\u{1f1f7}|1|7|bjork
+album_da_colecao	6	;Bjo\u{308}rk;;\u{1f1e7}\u{1f1f7};
+artistas_da_colecao	6	;bjo\u{308}rk;
+dobrar	7	sigur ros
+dobrar_pipeline	7	sigur ros
+tokens	7	sigur\u{1}ros
+comparavel	7	sigurros
+religar	7	sigurros
+artista	7	sigurros
+album_sem_edicao	7	sigur ros
+album_aproximado	7	gunsnroses|sigurros
+musica	7	sigur r\u{f3}s
+caminho	7	sigur r\u{f3}s
+caminho_streaming	7	sigur r\u{f3}s
+caminho_nunca	7	l|sigur r\u{f3}s|x
+caminho_absoluto	7	
+faixa	7	guns n\' roses|guns n\' roses|1|7|sigur ros
+album_da_colecao	7	;Sigur R\u{f3}s;;guns n\' roses;
+artistas_da_colecao	7	;sigur r\u{f3}s;
+dobrar	8	r\u{f8}yksopp
+dobrar_pipeline	8	r\u{f8}yksopp
+tokens	8	r\u{1}yksopp
+comparavel	8	royksopp
+religar	8	r\u{f8}yksopp
+artista	8	r\u{f8}yksopp
+album_sem_edicao	8	r yksopp
+album_aproximado	8	artista1artista2|royksopp
+musica	8	r\u{f8}yksopp
+caminho	8	r\u{f8}yksopp
+caminho_streaming	8	r\u{f8}yksopp
+caminho_nunca	8	l|r\u{f8}yksopp|x
+caminho_absoluto	8	
+faixa	8	artista 1|artista 1; artista 2|1|7|r\u{f8}yksopp
+album_da_colecao	8	;R\u{f8}yksopp;;artista 1;;artista 2;
+artistas_da_colecao	8	;r\u{f8}yksopp;
+dobrar	9	\u{e6}ther & \u{153}uvre
+dobrar_pipeline	9	\u{e6}ther & \u{153}uvre
+tokens	9	ther\u{1}and\u{1}uvre
+comparavel	9	\u{e6}ther\u{153}uvre
+religar	9	\u{e6}ther\u{153}uvre
+artista	9	\u{e6}ther&\u{153}uvre
+album_sem_edicao	9	ther and uvre
+album_aproximado	9	|\u{e6}ther\u{153}uvre
+musica	9	\u{e6}ther & \u{153}uvre
+caminho	9	\u{e6}ther & \u{153}uvre
+caminho_streaming	9	\u{e6}ther & \u{153}uvre
+caminho_nunca	9	l|\u{e6}ther & \u{153}uvre|x
+caminho_absoluto	9	
+faixa	9	[1999]|[1999]|1|7|\u{e6}ther & \u{153}uvre
+album_da_colecao	9	;\u{c6}ther & \u{152}uvre;;[1999];
+artistas_da_colecao	9	;\u{e6}ther & \u{153}uvre;
+dobrar	10	angstrom
+dobrar_pipeline	10	angstrom
+tokens	10	angstrom
+comparavel	10	angstrom
+religar	10	angstrom
+artista	10	angstrom
+album_sem_edicao	10	angstrom
+album_aproximado	10	|angstrom
+musica	10	\u{e5}ngstr\u{f6}m
+caminho	10	\u{e5}ngstr\u{f6}m
+caminho_streaming	10	\u{e5}ngstr\u{f6}m
+caminho_nunca	10	l|\u{e5}ngstr\u{f6}m|x
+caminho_absoluto	10	
+faixa	10	\u{f7}|\u{f7}|1|7|angstrom
+album_da_colecao	10	;\u{c5}ngstr\u{f6}m;;\u{f7};
+artistas_da_colecao	10	;\u{e5}ngstr\u{f6}m;
+dobrar	11	motorhead
+dobrar_pipeline	11	motorhead
+tokens	11	motorhead
+comparavel	11	motorhead
+religar	11	motorhead
+artista	11	motorhead
+album_sem_edicao	11	motorhead
+album_aproximado	11	faixaflac|motorhead
+musica	11	mot\u{f6}rhead
+caminho	11	mot\u{f6}rhead
+caminho_streaming	11	mot\u{f6}rhead
+caminho_nunca	11	l|mot\u{f6}rhead|x
+caminho_absoluto	11	
+faixa	11	faixa.flac|faixa.flac|1|7|motorhead
+album_da_colecao	11	;Mot\u{f6}rhead;;faixa.flac;
+artistas_da_colecao	11	;mot\u{f6}rhead;
+dobrar	12	dvorak \u{2013} rusalka
+dobrar_pipeline	12	dvorak \u{2013} rusalka
+tokens	12	dvorak\u{1}rusalka
+comparavel	12	dvo\u{159}akrusalka
+religar	12	dvorakrusalka
+artista	12	dvorak\u{2013}rusalka
+album_sem_edicao	12	dvorak rusalka
+album_aproximado	12	artistaalbum01musicaflac|dvo\u{159}akrusalka
+musica	12	dvo\u{159}\u{e1}k \u{2013} rusalka
+caminho	12	dvo\u{159}\u{e1}k \u{2013} rusalka
+caminho_streaming	12	dvo\u{159}\u{e1}k \u{2013} rusalka
+caminho_nunca	12	l|dvo\u{159}\u{e1}k \u{2013} rusalka|x
+caminho_absoluto	12	
+faixa	12	artista\\album\\01 musica.flac|artista\\album\\01 musica.flac|1|7|dvorak \u{2013} rusalka
+album_da_colecao	12	;Dvo\u{159}\u{e1}k \u{2013} Rusalka;;artista\\\u{e1}lbum\\01 m\u{fa}sica.flac;
+artistas_da_colecao	12	;dvo\u{159}\u{e1}k \u{2013} rusalka;
+dobrar	13	\u{142}odz zo\u{142}c
+dobrar_pipeline	13	\u{142}odz zo\u{142}c
+tokens	13	odz\u{1}zo\u{1}c
+comparavel	13	\u{142}od\u{17a}\u{17c}o\u{142}\u{107}
+religar	13	\u{142}odzzo\u{142}c
+artista	13	\u{142}odzzo\u{142}c
+album_sem_edicao	13	odz zo c
+album_aproximado	13	homeanamusicafaixaflac|\u{142}od\u{17a}\u{17c}o\u{142}\u{107}
+musica	13	\u{142}\u{f3}d\u{17a} \u{17c}\u{f3}\u{142}\u{107}
+caminho	13	\u{142}\u{f3}d\u{17a} \u{17c}\u{f3}\u{142}\u{107}
+caminho_streaming	13	\u{142}\u{f3}d\u{17a} \u{17c}\u{f3}\u{142}\u{107}
+caminho_nunca	13	l|\u{142}\u{f3}d\u{17a} \u{17c}\u{f3}\u{142}\u{107}|x
+caminho_absoluto	13	
+faixa	13	/home/ana/musica/faixa.flac|/home/ana/musica/faixa.flac|1|7|\u{142}odz zo\u{142}c
+album_da_colecao	13	;\u{141}\u{f3}d\u{17a} \u{17b}\u{f3}\u{142}\u{107};;/home/ana/m\u{fa}sica/faixa.flac;
+artistas_da_colecao	13	;\u{142}\u{f3}d\u{17a} \u{17c}\u{f3}\u{142}\u{107};
+dobrar	14	senor nandu
+dobrar_pipeline	14	senor nandu
+tokens	14	senor\u{1}nandu
+comparavel	14	senornandu
+religar	14	senornandu
+artista	14	senornandu
+album_sem_edicao	14	senor nandu
+album_aproximado	14	aguasdemarco|senornandu
+musica	14	se\u{f1}or \u{f1}and\u{fa}
+caminho	14	se\u{f1}or \u{f1}and\u{fa}
+caminho_streaming	14	se\u{f1}or \u{f1}and\u{fa}
+caminho_nunca	14	l|se\u{f1}or \u{f1}and\u{fa}|x
+caminho_absoluto	14	
+faixa	14	aguas de marco|aguas de marco|1|7|senor nandu
+album_da_colecao	14	;Se\u{f1}or \u{d1}and\u{fa};;a\u{301}guas de marc\u{327}o;
+artistas_da_colecao	14	;se\u{f1}or \u{f1}and\u{fa};
+dobrar	15	ymir y y y
+dobrar_pipeline	15	ymir y y y
+tokens	15	ymir\u{1}y\u{1}y\u{1}y
+comparavel	15	ymiryyy
+religar	15	ymiryyy
+artista	15	ymiryyy
+album_sem_edicao	15	ymir y y y
+album_aproximado	15	motorhead|\u{fd}mir\u{ff}\u{fd}\u{ff}
+musica	15	\u{fd}mir \u{ff} \u{fd} \u{ff}
+caminho	15	\u{fd}mir \u{ff} \u{fd} \u{ff}
+caminho_streaming	15	\u{fd}mir \u{ff} \u{fd} \u{ff}
+caminho_nunca	15	l|\u{fd}mir \u{ff} \u{fd} \u{ff}|x
+caminho_absoluto	15	
+faixa	15	motorhead|motorhead|1|7|ymir y y y
+album_da_colecao	15	;\u{dd}mir \u{178} \u{fd} \u{ff};;mot\u{f6}rhead;
+artistas_da_colecao	15	;\u{fd}mir \u{ff} \u{fd} \u{ff};
+dobrar	16	oszi u
+dobrar_pipeline	16	oszi u
+tokens	16	oszi\u{1}u
+comparavel	16	\u{151}szi\u{171}
+religar	16	osziu
+artista	16	osziu
+album_sem_edicao	16	oszi u
+album_aproximado	16	istanbul\u{131}l\u{131}kii|\u{151}szi\u{171}
+musica	16	\u{151}szi \u{171}
+caminho	16	\u{151}szi \u{171}
+caminho_streaming	16	\u{151}szi \u{171}
+caminho_nunca	16	l|\u{151}szi \u{171}|x
+caminho_absoluto	16	
+faixa	16	istanbul \u{131}l\u{131}k i i|istanbul \u{131}l\u{131}k i i|1|7|oszi u
+album_da_colecao	16	;\u{150}szi \u{170};;istanbul \u{131}l\u{131}k i i;
+artistas_da_colecao	16	;\u{151}szi \u{171};
+dobrar	17	istanbul
+dobrar_pipeline	17	istanbul
+tokens	17	istanbul
+comparavel	17	istanbul
+religar	17	istanbul
+artista	17	istanbul
+album_sem_edicao	17	istanbul
+album_aproximado	17	\u{451}\u{43b}\u{43a}\u{430}\u{439}\u{43e}\u{433}\u{443}\u{440}\u{442}\u{439}\u{438}|istanbul
+musica	17	i\u{307}stanbul
+caminho	17	i\u{307}stanbul
+caminho_streaming	17	i\u{307}stanbul
+caminho_nunca	17	l|i\u{307}stanbul|x
+caminho_absoluto	17	
+faixa	17	\u{435}\u{43b}\u{43a}\u{430} \u{438}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{438} \u{438}|\u{435}\u{43b}\u{43a}\u{430} \u{438}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{438} \u{438}|1|7|istanbul
+album_da_colecao	17	;\u{130}stanbul;;\u{451}\u{43b}\u{43a}\u{430} \u{439}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{439} \u{438}\u{306};
+artistas_da_colecao	17	;i\u{307}stanbul;
+dobrar	18	istanbul \u{131}l\u{131}k i i
+dobrar_pipeline	18	istanbul \u{131}l\u{131}k i i
+tokens	18	istanbul\u{1}l\u{1}k\u{1}i\u{1}i
+comparavel	18	istanbul\u{131}l\u{131}kii
+religar	18	istanbul\u{131}l\u{131}kii
+artista	18	istanbul\u{131}l\u{131}kii
+album_sem_edicao	18	istanbul l k i i
+album_aproximado	18	\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}|istanbul\u{131}l\u{131}kii
+musica	18	istanbul \u{131}l\u{131}k i i
+caminho	18	istanbul \u{131}l\u{131}k i i
+caminho_streaming	18	istanbul \u{131}l\u{131}k i i
+caminho_nunca	18	l|istanbul \u{131}l\u{131}k i i|x
+caminho_absoluto	18	
+faixa	18	\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}|\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}|1|7|istanbul \u{131}l\u{131}k i i
+album_da_colecao	18	;ISTANBUL \u{131}l\u{131}k I i;;\u{304c}\u{304e}\u{3050}\u{3052}\u{3054};
+artistas_da_colecao	18	;istanbul \u{131}l\u{131}k i i;
+dobrar	19	izmir i
+dobrar_pipeline	19	izmir i
+tokens	19	izmir\u{1}i
+comparavel	19	izmiri
+religar	19	izmiri
+artista	19	izmiri
+album_sem_edicao	19	izmir i
+album_aproximado	19	\u{e44}\u{e17}\u{e22}\u{e40}\u{e1e}\u{e25}\u{e07}|izmiri
+musica	19	i\u{307}zmir i\u{307}
+caminho	19	i\u{307}zmir i\u{307}
+caminho_streaming	19	i\u{307}zmir i\u{307}
+caminho_nunca	19	l|i\u{307}zmir i\u{307}|x
+caminho_absoluto	19	
+faixa	19	\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}|\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}|1|7|izmir i
+album_da_colecao	19	;I\u{307}zmir i\u{307};;\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07};
+artistas_da_colecao	19	;i\u{307}zmir i\u{307};
+dobrar	20	s\u{131}mar\u{131}k g g
+dobrar_pipeline	20	s\u{131}mar\u{131}k g g
+tokens	20	s\u{1}mar\u{1}k\u{1}g\u{1}g
+comparavel	20	\u{15f}\u{131}mar\u{131}k\u{11f}\u{11f}
+religar	20	s\u{131}mar\u{131}kgg
+artista	20	s\u{131}mar\u{131}kgg
+album_sem_edicao	20	s mar k g g
+album_aproximado	20	invisivel|\u{15f}\u{131}mar\u{131}k\u{11f}\u{11f}
+musica	20	\u{15f}\u{131}mar\u{131}k \u{11f} \u{11f}
+caminho	20	\u{15f}\u{131}mar\u{131}k \u{11f} \u{11f}
+caminho_streaming	20	\u{15f}\u{131}mar\u{131}k \u{11f} \u{11f}
+caminho_nunca	20	l|\u{15f}\u{131}mar\u{131}k \u{11f} \u{11f}|x
+caminho_absoluto	20	
+faixa	20	\u{200b}invisivel\u{feff}|\u{200b}invisivel\u{feff}|1|7|s\u{131}mar\u{131}k g g
+album_da_colecao	20	;\u{15e}\u{131}mar\u{131}k \u{11e} \u{11f};;\u{200b}invis\u{ed}vel\u{feff};
+artistas_da_colecao	20	;\u{15f}\u{131}mar\u{131}k \u{11f} \u{11f};
+dobrar	21	stra\u{df}e strasse \u{df} \u{df}
+dobrar_pipeline	21	stra\u{df}e strasse \u{df} \u{df}
+tokens	21	stra\u{1}e\u{1}strasse
+comparavel	21	stra\u{df}estrasse\u{df}\u{df}
+religar	21	stra\u{df}estrasse\u{df}\u{df}
+artista	21	stra\u{df}estrasse\u{df}\u{df}
+album_sem_edicao	21	stra e strasse
+album_aproximado	21	gunsnroses|stra\u{df}estrasse\u{df}\u{df}
+musica	21	stra\u{df}e strasse \u{df} \u{df}
+caminho	21	stra\u{df}e strasse \u{df} \u{df}
+caminho_streaming	21	stra\u{df}e strasse \u{df} \u{df}
+caminho_nunca	21	l|stra\u{df}e strasse \u{df} \u{df}|x
+caminho_absoluto	21	
+faixa	21	guns n\u{2019} roses|guns n\u{2019} roses|1|7|stra\u{df}e strasse \u{df} \u{df}
+album_da_colecao	21	;Stra\u{df}e STRASSE \u{1e9e} \u{df};;guns n\u{2019} roses;
+artistas_da_colecao	21	;stra\u{df}e strasse \u{df} \u{df};
+dobrar	22	\u{3bf}\u{3b4}\u{3bf}\u{3c3} \u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3c3}\u{3bf} \u{3c3}
+dobrar_pipeline	22	\u{3bf}\u{3b4}\u{3bf}\u{3c3} \u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3c3}\u{3bf} \u{3c3}
+tokens	22	
+comparavel	22	\u{3bf}\u{3b4}\u{3bf}\u{3c3}\u{3bf}\u{3b4}\u{3cc}\u{3c2}\u{3cc}\u{3c3}\u{3bf}\u{3c3}
+religar	22	\u{3bf}\u{3b4}\u{3bf}\u{3c3}\u{3bf}\u{3b4}\u{3bf}\u{3c2}\u{3bf}\u{3c3}\u{3bf}\u{3c3}
+artista	22	\u{3bf}\u{3b4}\u{3bf}\u{3c3}\u{3bf}\u{3b4}\u{3bf}\u{3c2}\u{3bf}\u{3c3}\u{3bf}\u{3c3}
+album_sem_edicao	22	
+album_aproximado	22	metallicaaerosmith|\u{3bf}\u{3b4}\u{3bf}\u{3c3}\u{3bf}\u{3b4}\u{3cc}\u{3c2}\u{3cc}\u{3c3}\u{3bf}\u{3c3}
+musica	22	\u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3b4}\u{3cc}\u{3c2} \u{3cc}\u{3c3}\u{3bf} \u{3c3}
+caminho	22	\u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3b4}\u{3cc}\u{3c2} \u{3cc}\u{3c3}\u{3bf} \u{3c3}
+caminho_streaming	22	\u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3b4}\u{3cc}\u{3c2} \u{3cc}\u{3c3}\u{3bf} \u{3c3}
+caminho_nunca	22	l|\u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3b4}\u{3cc}\u{3c2} \u{3cc}\u{3c3}\u{3bf} \u{3c3}|x
+caminho_absoluto	22	
+faixa	22	metallica|;metallica;;aerosmith;|1|7|\u{3bf}\u{3b4}\u{3bf}\u{3c3} \u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3c3}\u{3bf} \u{3c3}
+album_da_colecao	22	;\u{39f}\u{394}\u{39f}\u{3a3} \u{39f}\u{3b4}\u{3cc}\u{3c2} \u{38c}\u{3a3}\u{39f} \u{3a3};;metallica;;aerosmith;
+artistas_da_colecao	22	;\u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3b4}\u{3cc}\u{3c2} \u{3cc}\u{3c3}\u{3bf} \u{3c3};
+dobrar	23	\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9} \u{3b9}\u{3c5}\u{3b9}\u{3c5}
+dobrar_pipeline	23	\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9} \u{3b9}\u{3c5}\u{3b9}\u{3c5}
+tokens	23	
+comparavel	23	\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce}\u{3ca}\u{3cb}\u{390}\u{3b0}
+religar	23	\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9}\u{3b9}\u{3c5}\u{3b9}\u{3c5}
+artista	23	\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9}\u{3b9}\u{3c5}\u{3b9}\u{3c5}
+album_sem_edicao	23	
+album_aproximado	23	1999|\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce}\u{3ca}\u{3cb}\u{390}\u{3b0}
+musica	23	\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce} \u{3ca}\u{3cb}\u{390}\u{3b0}
+caminho	23	\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce} \u{3ca}\u{3cb}\u{390}\u{3b0}
+caminho_streaming	23	\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce} \u{3ca}\u{3cb}\u{390}\u{3b0}
+caminho_nunca	23	l|\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce} \u{3ca}\u{3cb}\u{390}\u{3b0}|x
+caminho_absoluto	23	
+faixa	23	1999|1999|1|7|\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9} \u{3b9}\u{3c5}\u{3b9}\u{3c5}
+album_da_colecao	23	;\u{386}\u{388}\u{389}\u{38a}\u{38c}\u{38e}\u{38f} \u{3ca}\u{3cb}\u{390}\u{3b0};;1999;
+artistas_da_colecao	23	;\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce} \u{3ca}\u{3cb}\u{390}\u{3b0};
+dobrar	24	\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}
+dobrar_pipeline	24	\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}
+tokens	24	
+comparavel	24	\u{43a}\u{438}\u{43d}\u{43e}\u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430}\u{43a}\u{440}\u{43e}\u{432}\u{438}
+religar	24	\u{43a}\u{438}\u{43d}\u{43e}\u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430}\u{43a}\u{440}\u{43e}\u{432}\u{438}
+artista	24	\u{43a}\u{438}\u{43d}\u{43e}\u{2014}\u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430}\u{43a}\u{440}\u{43e}\u{432}\u{438}
+album_sem_edicao	24	
+album_aproximado	24	|\u{43a}\u{438}\u{43d}\u{43e}\u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430}\u{43a}\u{440}\u{43e}\u{432}\u{438}
+musica	24	\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}
+caminho	24	\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}
+caminho_streaming	24	\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}
+caminho_nunca	24	l|\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}|x
+caminho_absoluto	24	
+faixa	24	!!!|!!!|1|7|\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438}
+album_da_colecao	24	;\u{41a}\u{438}\u{43d}\u{43e} \u{2014} \u{413}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438};;!!!;
+artistas_da_colecao	24	;\u{43a}\u{438}\u{43d}\u{43e} \u{2014} \u{433}\u{440}\u{443}\u{43f}\u{43f}\u{430} \u{43a}\u{440}\u{43e}\u{432}\u{438};
+dobrar	25	\u{435}\u{43b}\u{43a}\u{430} \u{438}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{438} \u{438}
+dobrar_pipeline	25	\u{435}\u{43b}\u{43a}\u{430} \u{438}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{438} \u{438}
+tokens	25	
+comparavel	25	\u{451}\u{43b}\u{43a}\u{430}\u{439}\u{43e}\u{433}\u{443}\u{440}\u{442}\u{439}\u{438}
+religar	25	\u{435}\u{43b}\u{43a}\u{430}\u{438}\u{43e}\u{433}\u{443}\u{440}\u{442}\u{438}\u{438}
+artista	25	\u{435}\u{43b}\u{43a}\u{430}\u{438}\u{43e}\u{433}\u{443}\u{440}\u{442}\u{438}\u{438}
+album_sem_edicao	25	
+album_aproximado	25	faixaflac|\u{451}\u{43b}\u{43a}\u{430}\u{439}\u{43e}\u{433}\u{443}\u{440}\u{442}\u{439}\u{438}
+musica	25	\u{451}\u{43b}\u{43a}\u{430} \u{439}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{439} \u{438}\u{306}
+caminho	25	\u{451}\u{43b}\u{43a}\u{430} \u{439}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{439} \u{438}\u{306}
+caminho_streaming	25	\u{451}\u{43b}\u{43a}\u{430} \u{439}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{439} \u{438}\u{306}
+caminho_nunca	25	l|\u{451}\u{43b}\u{43a}\u{430} \u{439}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{439} \u{438}\u{306}|x
+caminho_absoluto	25	
+faixa	25	faixa.flac|faixa.flac|1|7|\u{435}\u{43b}\u{43a}\u{430} \u{438}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{438} \u{438}
+album_da_colecao	25	;\u{401}\u{43b}\u{43a}\u{430} \u{419}\u{41e}\u{413}\u{423}\u{420}\u{422} \u{439} \u{438}\u{306};;faixa.flac;
+artistas_da_colecao	25	;\u{451}\u{43b}\u{43a}\u{430} \u{439}\u{43e}\u{433}\u{443}\u{440}\u{442} \u{439} \u{438}\u{306};
+dobrar	26	\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430} \u{456}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}
+dobrar_pipeline	26	\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430} \u{456}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}
+tokens	26	
+comparavel	26	\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430}\u{457}\u{436}\u{430}\u{43a}\u{491}\u{430}\u{43d}\u{43e}\u{43a}
+religar	26	\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430}\u{456}\u{436}\u{430}\u{43a}\u{491}\u{430}\u{43d}\u{43e}\u{43a}
+artista	26	\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430}\u{456}\u{436}\u{430}\u{43a}\u{491}\u{430}\u{43d}\u{43e}\u{43a}
+album_sem_edicao	26	
+album_aproximado	26	artistastanger02stangerlrc|\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430}\u{457}\u{436}\u{430}\u{43a}\u{491}\u{430}\u{43d}\u{43e}\u{43a}
+musica	26	\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{457}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}
+caminho	26	\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{457}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}
+caminho_streaming	26	\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{457}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}
+caminho_nunca	26	l|\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{457}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}|x
+caminho_absoluto	26	
+faixa	26	artista/st. anger/02 st. anger.lrc|artista/st. anger/02 st. anger.lrc|1|7|\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430} \u{456}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}
+album_da_colecao	26	;\u{423}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{407}\u{436}\u{430}\u{43a} \u{490}\u{430}\u{43d}\u{43e}\u{43a};;artista/st. anger/02 st. anger.lrc;
+artistas_da_colecao	26	;\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{457}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a};
+dobrar	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+dobrar_pipeline	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+tokens	27	
+comparavel	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+religar	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+artista	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+album_sem_edicao	27	
+album_aproximado	27	homeanamusicafaixaflac|\u{641}\u{64a}\u{631}\u{648}\u{632}
+musica	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+caminho	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+caminho_streaming	27	\u{641}\u{64a}\u{631}\u{648}\u{632}
+caminho_nunca	27	l|\u{641}\u{64a}\u{631}\u{648}\u{632}|x
+caminho_absoluto	27	
+faixa	27	/home/ana/musica/faixa.flac|/home/ana/musica/faixa.flac|1|7|\u{641}\u{64a}\u{631}\u{648}\u{632}
+album_da_colecao	27	;\u{641}\u{64a}\u{631}\u{648}\u{632};;/home/ana/m\u{fa}sica/faixa.flac;
+artistas_da_colecao	27	;\u{641}\u{64a}\u{631}\u{648}\u{632};
+dobrar	28	\u{645}\u{62d}\u{645}\u{62f}
+dobrar_pipeline	28	\u{645}\u{62d}\u{645}\u{62f}
+tokens	28	
+comparavel	28	\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}
+religar	28	\u{645}\u{62d}\u{645}\u{62f}
+artista	28	\u{645}\u{62d}\u{645}\u{62f}
+album_sem_edicao	28	
+album_aproximado	28	bjorkhomogenic|\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}
+musica	28	\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}
+caminho	28	\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}
+caminho_streaming	28	\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}
+caminho_nunca	28	l|\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}|x
+caminho_absoluto	28	
+faixa	28	bjork \u{2014} homogenic|bjork \u{2014} homogenic|1|7|\u{645}\u{62d}\u{645}\u{62f}
+album_da_colecao	28	;\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f};;bj\u{f6}rk \u{2014} homog\u{e9}nic;
+artistas_da_colecao	28	;\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f};
+dobrar	29	\u{627}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{627}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}
+dobrar_pipeline	29	\u{627}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{627}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}
+tokens	29	
+comparavel	29	\u{623}\u{645}\u{643}\u{644}\u{62b}\u{648}\u{645}\u{625}\u{646}\u{62a}\u{639}\u{645}\u{631}\u{64a}
+religar	29	\u{627}\u{645}\u{643}\u{644}\u{62b}\u{648}\u{645}\u{627}\u{646}\u{62a}\u{639}\u{645}\u{631}\u{64a}
+artista	29	\u{627}\u{645}\u{643}\u{644}\u{62b}\u{648}\u{645}\u{627}\u{646}\u{62a}\u{639}\u{645}\u{631}\u{64a}
+album_sem_edicao	29	
+album_aproximado	29	dvo\u{159}akrusalka|\u{623}\u{645}\u{643}\u{644}\u{62b}\u{648}\u{645}\u{625}\u{646}\u{62a}\u{639}\u{645}\u{631}\u{64a}
+musica	29	\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}
+caminho	29	\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}
+caminho_streaming	29	\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}
+caminho_nunca	29	l|\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}|x
+caminho_absoluto	29	
+faixa	29	dvorak \u{2013} rusalka|dvorak \u{2013} rusalka|1|7|\u{627}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{627}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}
+album_da_colecao	29	;\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a};;dvo\u{159}\u{e1}k \u{2013} rusalka;
+artistas_da_colecao	29	;\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a};
+dobrar	30	\u{5e9}\u{5dc}\u{5d5}\u{5dd}
+dobrar_pipeline	30	\u{5e9}\u{5dc}\u{5d5}\u{5dd}
+tokens	30	
+comparavel	30	\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}
+religar	30	\u{5e9}\u{5dc}\u{5d5}\u{5dd}
+artista	30	\u{5e9}\u{5dc}\u{5d5}\u{5dd}
+album_sem_edicao	30	
+album_aproximado	30	izmiri|\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}
+musica	30	\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}
+caminho	30	\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}
+caminho_streaming	30	\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}
+caminho_nunca	30	l|\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}|x
+caminho_absoluto	30	
+faixa	30	izmir i|izmir i|1|7|\u{5e9}\u{5dc}\u{5d5}\u{5dd}
+album_da_colecao	30	;\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd};;i\u{307}zmir i\u{307};
+artistas_da_colecao	30	;\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd};
+dobrar	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+dobrar_pipeline	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+tokens	31	
+comparavel	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+religar	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+artista	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+album_sem_edicao	31	
+album_aproximado	31	\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430}\u{457}\u{436}\u{430}\u{43a}\u{491}\u{430}\u{43d}\u{43e}\u{43a}|\u{5742}\u{672c}\u{9f8d}\u{4e00}
+musica	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+caminho	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+caminho_streaming	31	\u{5742}\u{672c}\u{9f8d}\u{4e00}
+caminho_nunca	31	l|\u{5742}\u{672c}\u{9f8d}\u{4e00}|x
+caminho_absoluto	31	
+faixa	31	\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430} \u{456}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}|\u{443}\u{43a}\u{440}\u{430}\u{456}\u{43d}\u{430} \u{456}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a}|1|7|\u{5742}\u{672c}\u{9f8d}\u{4e00}
+album_da_colecao	31	;\u{5742}\u{672c}\u{9f8d}\u{4e00};;\u{443}\u{43a}\u{440}\u{430}\u{457}\u{43d}\u{430} \u{457}\u{436}\u{430}\u{43a} \u{491}\u{430}\u{43d}\u{43e}\u{43a};
+artistas_da_colecao	31	;\u{5742}\u{672c}\u{9f8d}\u{4e00};
+dobrar	32	\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}
+dobrar_pipeline	32	\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}
+tokens	32	
+comparavel	32	\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}
+religar	32	\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}
+artista	32	\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}
+album_sem_edicao	32	
+album_aproximado	32	\u{304b}\u{304d}|\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}
+musica	32	\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}
+caminho	32	\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}
+caminho_streaming	32	\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}
+caminho_nunca	32	l|\u{304c}\u{304e}\u{3050}\u{3052}\u{3054}|x
+caminho_absoluto	32	
+faixa	32	\u{304b}\u{304d}|\u{304b}\u{304d}|1|7|\u{304b}\u{304d}\u{304f}\u{3051}\u{3053}
+album_da_colecao	32	;\u{304c}\u{304e}\u{3050}\u{3052}\u{3054};;\u{304b}\u{3099}\u{304d}\u{3099};
+artistas_da_colecao	32	;\u{304c}\u{304e}\u{3050}\u{3052}\u{3054};
+dobrar	33	\u{304b}\u{304d}
+dobrar_pipeline	33	\u{304b}\u{304d}
+tokens	33	
+comparavel	33	\u{304b}\u{304d}
+religar	33	\u{304b}\u{304d}
+artista	33	\u{304b}\u{304d}
+album_sem_edicao	33	
+album_aproximado	33	\u{ff41}\u{ff42}\u{ff43}\u{ff41}\u{ff42}\u{ff43}\u{ff11}\u{ff12}\u{ff13}|\u{304b}\u{304d}
+musica	33	\u{304b}\u{3099}\u{304d}\u{3099}
+caminho	33	\u{304b}\u{3099}\u{304d}\u{3099}
+caminho_streaming	33	\u{304b}\u{3099}\u{304d}\u{3099}
+caminho_nunca	33	l|\u{304b}\u{3099}\u{304d}\u{3099}|x
+caminho_absoluto	33	
+faixa	33	abc abc 123|abc abc 123|1|7|\u{304b}\u{304d}
+album_da_colecao	33	;\u{304b}\u{3099}\u{304d}\u{3099};;\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13};
+artistas_da_colecao	33	;\u{304b}\u{3099}\u{304d}\u{3099};
+dobrar	34	\u{30ab}\u{30ad}\u{30af} \u{30ab}\u{30ad} \u{30cf}
+dobrar_pipeline	34	\u{30ab}\u{30ad}\u{30af} \u{30ab}\u{30ad} \u{30cf}
+tokens	34	
+comparavel	34	\u{30ac}\u{30ae}\u{30b0}\u{ff76}\u{ff9e}\u{ff77}\u{ff9e}\u{30d1}
+religar	34	\u{30ab}\u{30ad}\u{30af}\u{30ab}\u{30ad}\u{30cf}
+artista	34	\u{30ab}\u{30ad}\u{30af}\u{30ab}\u{30ad}\u{30cf}
+album_sem_edicao	34	
+album_aproximado	34	abc|\u{30ac}\u{30ae}\u{30b0}\u{ff76}\u{ff9e}\u{ff77}\u{ff9e}\u{30d1}
+musica	34	\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1}
+caminho	34	\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1}
+caminho_streaming	34	\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1}
+caminho_nunca	34	l|\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1}|x
+caminho_absoluto	34	
+faixa	34	a b c|a b c|1|7|\u{30ab}\u{30ad}\u{30af} \u{30ab}\u{30ad} \u{30cf}
+album_da_colecao	34	;\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1};;a\u{a0}b\u{2009}c;
+artistas_da_colecao	34	;\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1};
+dobrar	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love
+dobrar_pipeline	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love
+tokens	35	first\u{1}love
+comparavel	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb}firstlove
+religar	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb}firstlove
+artista	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb}firstlove
+album_sem_edicao	35	first love
+album_aproximado	35	earthwindfire|\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb}firstlove
+musica	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love
+caminho	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love
+caminho_streaming	35	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love
+caminho_nunca	35	l|\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love|x
+caminho_absoluto	35	
+faixa	35	earth, wind & fire|earth, wind & fire|1|7|\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love
+album_da_colecao	35	;\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} First Love;;earth, wind & fire;
+artistas_da_colecao	35	;\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love;
+dobrar	36	\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}
+dobrar_pipeline	36	\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}
+tokens	36	
+comparavel	36	\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8}
+religar	36	\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}
+artista	36	\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}
+album_sem_edicao	36	
+album_aproximado	36	jayzfeatrihannakanyewest|\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8}
+musica	36	\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8}
+caminho	36	\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8}
+caminho_streaming	36	\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8}
+caminho_nunca	36	l|\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8}|x
+caminho_absoluto	36	
+faixa	36	jay-z feat. rihanna & kanye west|jay-z feat. rihanna & kanye west|1|7|\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}
+album_da_colecao	36	;\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8};;jay-z feat. rihanna & kanye west;
+artistas_da_colecao	36	;\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8};
+dobrar	37	\u{1107}\u{1161}\u{11bc}
+dobrar_pipeline	37	\u{1107}\u{1161}\u{11bc}
+tokens	37	
+comparavel	37	\u{1107}\u{1161}\u{11bc}
+religar	37	\u{1107}\u{1161}\u{11bc}
+artista	37	\u{1107}\u{1161}\u{11bc}
+album_sem_edicao	37	
+album_aproximado	37	25anosaovivo|\u{1107}\u{1161}\u{11bc}
+musica	37	\u{1107}\u{1161}\u{11bc}
+caminho	37	\u{1107}\u{1161}\u{11bc}
+caminho_streaming	37	\u{1107}\u{1161}\u{11bc}
+caminho_nunca	37	l|\u{1107}\u{1161}\u{11bc}|x
+caminho_absoluto	37	
+faixa	37	25 anos - ao vivo|25 anos - ao vivo|1|7|\u{1107}\u{1161}\u{11bc}
+album_da_colecao	37	;\u{1107}\u{1161}\u{11bc};;25 anos - ao vivo;
+artistas_da_colecao	37	;\u{1107}\u{1161}\u{11bc};
+dobrar	38	\u{939}\u{928}\u{926} \u{917}\u{924} \u{915} \u{915}
+dobrar_pipeline	38	\u{939}\u{928}\u{926} \u{917}\u{924} \u{915} \u{915}
+tokens	38	
+comparavel	38	\u{939}\u{93f}\u{928}\u{926}\u{940}\u{917}\u{940}\u{924}\u{915}\u{93f}\u{915}\u{93e}
+religar	38	\u{939}\u{928}\u{926}\u{917}\u{924}\u{915}\u{915}
+artista	38	\u{939}\u{928}\u{926}\u{917}\u{924}\u{915}\u{915}
+album_sem_edicao	38	
+album_aproximado	38	|\u{939}\u{93f}\u{928}\u{926}\u{940}\u{917}\u{940}\u{924}\u{915}\u{93f}\u{915}\u{93e}
+musica	38	\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e}
+caminho	38	\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e}
+caminho_streaming	38	\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e}
+caminho_nunca	38	l|\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e}|x
+caminho_absoluto	38	
+faixa	38	...|...|1|7|\u{939}\u{928}\u{926} \u{917}\u{924} \u{915} \u{915}
+album_da_colecao	38	;\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e};;\u{2026};
+artistas_da_colecao	38	;\u{939}\u{93f}\u{928}\u{94d}\u{926}\u{940} \u{917}\u{940}\u{924} \u{915}\u{93f} \u{915}\u{93e};
+dobrar	39	\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}
+dobrar_pipeline	39	\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}
+tokens	39	
+comparavel	39	\u{e44}\u{e17}\u{e22}\u{e40}\u{e1e}\u{e25}\u{e07}
+religar	39	\u{e44}\u{e17}\u{e22}\u{e40}\u{e1e}\u{e25}\u{e07}
+artista	39	\u{e44}\u{e17}\u{e22}\u{e40}\u{e1e}\u{e25}\u{e07}
+album_sem_edicao	39	
+album_aproximado	39	faixa|\u{e44}\u{e17}\u{e22}\u{e40}\u{e1e}\u{e25}\u{e07}
+musica	39	\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}
+caminho	39	\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}
+caminho_streaming	39	\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}
+caminho_nunca	39	l|\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}|x
+caminho_absoluto	39	
+faixa	39	faixa|faixa|1|7|\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07}
+album_da_colecao	39	;\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07};;faixa;
+artistas_da_colecao	39	;\u{e44}\u{e17}\u{e22} \u{e40}\u{e1e}\u{e25}\u{e07};
+dobrar	40	abc abc 123
+dobrar_pipeline	40	abc abc 123
+tokens	40	abc\u{1}abc\u{1}123
+comparavel	40	\u{ff41}\u{ff42}\u{ff43}\u{ff41}\u{ff42}\u{ff43}\u{ff11}\u{ff12}\u{ff13}
+religar	40	abcabc123
+artista	40	abcabc123
+album_sem_edicao	40	abc abc 123
+album_aproximado	40	cmusicabjorkhomogenic01hunterflac|\u{ff41}\u{ff42}\u{ff43}\u{ff41}\u{ff42}\u{ff43}\u{ff11}\u{ff12}\u{ff13}
+musica	40	\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13}
+caminho	40	\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13}
+caminho_streaming	40	\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13}
+caminho_nunca	40	l|\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13}|x
+caminho_absoluto	40	
+faixa	40	c:\\musica\\bjork\\homogenic\\01 hunter.flac|c:\\musica\\bjork\\homogenic\\01 hunter.flac|1|7|abc abc 123
+album_da_colecao	40	;\u{ff21}\u{ff22}\u{ff23}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13};;c:\\m\u{fa}sica\\bj\u{f6}rk\\homog\u{e9}nic\\01 hunter.flac;
+artistas_da_colecao	40	;\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff41}\u{ff42}\u{ff43}\u{3000}\u{ff11}\u{ff12}\u{ff13};
+dobrar	41	fi fl 1\u{2044}2 2 tm no tel
+dobrar_pipeline	41	fi fl 1\u{2044}2 2 tm no tel
+tokens	41	fi\u{1}fl\u{1}1\u{1}2\u{1}2\u{1}tm\u{1}no\u{1}tel
+comparavel	41	\u{fb01}\u{fb02}\u{bd}\u{b2}
+religar	41	fifl122tmnotel
+artista	41	fifl1\u{2044}22tmnotel
+album_sem_edicao	41	fi fl 1 2 2 tm no tel
+album_aproximado	41	storageemulated0musicalbumaopus|\u{fb01}\u{fb02}\u{bd}\u{b2}
+musica	41	\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121}
+caminho	41	\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121}
+caminho_streaming	41	\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121}
+caminho_nunca	41	l|\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121}|x
+caminho_absoluto	41	
+faixa	41	/storage/emulated/0/music/album/a.opus|/storage/emulated/0/music/album/a.opus|1|7|fi fl 1\u{2044}2 2 tm no tel
+album_da_colecao	41	;\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121};;/storage/emulated/0/music/\u{e1}lbum/a.opus;
+artistas_da_colecao	41	;\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121};
+dobrar	42	k a \u{3c9}
+dobrar_pipeline	42	k a \u{3c9}
+tokens	42	k\u{1}a
+comparavel	42	ka\u{3c9}
+religar	42	ka\u{3c9}
+artista	42	ka\u{3c9}
+album_sem_edicao	42	k a
+album_aproximado	42	bjork|ka\u{3c9}
+musica	42	k \u{e5} \u{3c9}
+caminho	42	k \u{e5} \u{3c9}
+caminho_streaming	42	k \u{e5} \u{3c9}
+caminho_nunca	42	l|k \u{e5} \u{3c9}|x
+caminho_absoluto	42	
+faixa	42	bjork|bjork|1|7|k a \u{3c9}
+album_da_colecao	42	;K \u{c5} \u{3a9};;bjo\u{308}rk;
+artistas_da_colecao	42	;k \u{e5} \u{3c9};
+dobrar	43	\u{1f3b5} musica \u{1f3b6}
+dobrar_pipeline	43	\u{1f3b5} musica \u{1f3b6}
+tokens	43	musica
+comparavel	43	musica
+religar	43	musica
+artista	43	\u{1f3b5}musica\u{1f3b6}
+album_sem_edicao	43	musica
+album_aproximado	43	\u{142}od\u{17a}\u{17c}o\u{142}\u{107}|musica
+musica	43	\u{1f3b5} m\u{fa}sica \u{1f3b6}
+caminho	43	\u{1f3b5} m\u{fa}sica \u{1f3b6}
+caminho_streaming	43	\u{1f3b5} m\u{fa}sica \u{1f3b6}
+caminho_nunca	43	l|\u{1f3b5} m\u{fa}sica \u{1f3b6}|x
+caminho_absoluto	43	
+faixa	43	\u{142}odz zo\u{142}c|\u{142}odz zo\u{142}c|1|7|\u{1f3b5} musica \u{1f3b6}
+album_da_colecao	43	;\u{1f3b5} M\u{fa}sica \u{1f3b6};;\u{142}\u{f3}d\u{17a} \u{17c}\u{f3}\u{142}\u{107};
+artistas_da_colecao	43	;\u{1f3b5} m\u{fa}sica \u{1f3b6};
+dobrar	44	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} familia
+dobrar_pipeline	44	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} familia
+tokens	44	familia
+comparavel	44	familia
+religar	44	familia
+artista	44	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467}familia
+album_sem_edicao	44	familia
+album_aproximado	44	\u{15f}\u{131}mar\u{131}k\u{11f}\u{11f}|familia
+musica	44	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia
+caminho	44	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia
+caminho_streaming	44	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia
+caminho_nunca	44	l|\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia|x
+caminho_absoluto	44	
+faixa	44	s\u{131}mar\u{131}k g g|s\u{131}mar\u{131}k g g|1|7|\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} familia
+album_da_colecao	44	;\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia;;\u{15f}\u{131}mar\u{131}k \u{11f} \u{11f};
+artistas_da_colecao	44	;\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia;
+dobrar	45	\u{1f1e7}\u{1f1f7}
+dobrar_pipeline	45	\u{1f1e7}\u{1f1f7}
+tokens	45	
+comparavel	45	
+religar	45	
+artista	45	\u{1f1e7}\u{1f1f7}
+album_sem_edicao	45	
+album_aproximado	45	
+musica	45	\u{1f1e7}\u{1f1f7}
+caminho	45	\u{1f1e7}\u{1f1f7}
+caminho_streaming	45	\u{1f1e7}\u{1f1f7}
+caminho_nunca	45	l|\u{1f1e7}\u{1f1f7}|x
+caminho_absoluto	45	
+faixa	45	\u{641}\u{64a}\u{631}\u{648}\u{632}|\u{641}\u{64a}\u{631}\u{648}\u{632}|1|7|\u{1f1e7}\u{1f1f7}
+album_da_colecao	45	;\u{1f1e7}\u{1f1f7};;\u{641}\u{64a}\u{631}\u{648}\u{632};
+artistas_da_colecao	45	;\u{1f1e7}\u{1f1f7};
+dobrar	46	\u{200b}invisivel\u{feff}
+dobrar_pipeline	46	\u{200b}invisivel\u{feff}
+tokens	46	invisivel
+comparavel	46	invisivel
+religar	46	invisivel
+artista	46	\u{200b}invisivel\u{feff}
+album_sem_edicao	46	invisivel
+album_aproximado	46	\u{30ac}\u{30ae}\u{30b0}\u{ff76}\u{ff9e}\u{ff77}\u{ff9e}\u{30d1}|invisivel
+musica	46	\u{200b}invis\u{ed}vel\u{feff}
+caminho	46	\u{200b}invis\u{ed}vel\u{feff}
+caminho_streaming	46	\u{200b}invis\u{ed}vel\u{feff}
+caminho_nunca	46	l|\u{200b}invis\u{ed}vel\u{feff}|x
+caminho_absoluto	46	
+faixa	46	\u{30ab}\u{30ad}\u{30af} \u{30ab}\u{30ad} \u{30cf}|\u{30ab}\u{30ad}\u{30af} \u{30ab}\u{30ad} \u{30cf}|1|7|\u{200b}invisivel\u{feff}
+album_da_colecao	46	;\u{200b}invis\u{ed}vel\u{feff};;\u{30ac}\u{30ae}\u{30b0} \u{ff76}\u{ff9e}\u{ff77}\u{ff9e} \u{30d1};
+artistas_da_colecao	46	;\u{200b}invis\u{ed}vel\u{feff};
+dobrar	47	a b c
+dobrar_pipeline	47	a b c
+tokens	47	a\u{1}b\u{1}c
+comparavel	47	abc
+religar	47	abc
+artista	47	abc
+album_sem_edicao	47	a b c
+album_aproximado	47	\u{fb01}\u{fb02}\u{bd}\u{b2}|abc
+musica	47	a\u{a0}b\u{2009}c
+caminho	47	a\u{a0}b\u{2009}c
+caminho_streaming	47	a\u{a0}b\u{2009}c
+caminho_nunca	47	l|a\u{a0}b\u{2009}c|x
+caminho_absoluto	47	
+faixa	47	fi fl 1\u{2044}2 2 tm no tel|fi fl 1\u{2044}2 2 tm no tel|1|7|a b c
+album_da_colecao	47	;a\u{a0}b\u{2009}c;;\u{fb01} \u{fb02} \u{bd} \u{b2} \u{2122} \u{2116} \u{2121};
+artistas_da_colecao	47	;a\u{a0}b\u{2009}c;
+dobrar	48	r.e.m.
+dobrar_pipeline	48	r.e.m.
+tokens	48	rem
+comparavel	48	rem
+religar	48	rem
+artista	48	r.e.m.
+album_sem_edicao	48	rem
+album_aproximado	48	rem|rem
+musica	48	r.e.m
+caminho	48	r.e.m.
+caminho_streaming	48	r.e.m.
+caminho_nunca	48	l|r.e.m.|x
+caminho_absoluto	48	
+faixa	48	r.e.m.|r.e.m.|1|7|r.e.m.
+album_da_colecao	48	;R.E.M.;;r.e.m.;
+artistas_da_colecao	48	;r.e.m.;
+dobrar	49	t.o.p
+dobrar_pipeline	49	t.o.p
+tokens	49	top
+comparavel	49	top
+religar	49	top
+artista	49	t.o.p
+album_sem_edicao	49	top
+album_aproximado	49	the|top
+musica	49	t.o
+caminho	49	t.o.p
+caminho_streaming	49	t.o.p
+caminho_nunca	49	l|t.o.p|x
+caminho_absoluto	49	
+faixa	49	the the|the the|1|7|t.o.p
+album_da_colecao	49	;T.O.P;;the the;
+artistas_da_colecao	49	;t.o.p;
+dobrar	50	u.s.a. for africa
+dobrar_pipeline	50	u.s.a. for africa
+tokens	50	usa\u{1}for\u{1}africa
+comparavel	50	usaforafrica
+religar	50	usaforafrica
+artista	50	u.s.a.forafrica
+album_sem_edicao	50	usa for africa
+album_aproximado	50	kendrickftsza|usaforafrica
+musica	50	u.s.a
+caminho	50	u.s.a. for africa
+caminho_streaming	50	u.s.a. for africa
+caminho_nunca	50	l|u.s.a. for africa|x
+caminho_absoluto	50	
+faixa	50	kendrick ft. sza|kendrick ft. sza|1|7|u.s.a. for africa
+album_da_colecao	50	;U.S.A. for Africa;;kendrick ft. sza;
+artistas_da_colecao	50	;u.s.a. for africa;
+dobrar	51	ac/dc
+dobrar_pipeline	51	ac/dc
+tokens	51	ac\u{1}dc
+comparavel	51	acdc
+religar	51	acdc
+artista	51	ac/dc
+album_sem_edicao	51	ac dc
+album_aproximado	51	album|acdc
+musica	51	ac/dc
+caminho	51	ac\\dc
+caminho_streaming	51	ac/dc
+caminho_nunca	51	l|ac/dc|x
+caminho_absoluto	51	
+faixa	51	album (deluxe|album (deluxe|1|7|ac/dc
+album_da_colecao	51	;AC/DC;;album (deluxe;
+artistas_da_colecao	51	;ac/dc;
+dobrar	52	guns n\' roses
+dobrar_pipeline	52	guns n\' roses
+tokens	52	guns\u{1}n\u{1}roses
+comparavel	52	gunsnroses
+religar	52	gunsnroses
+artista	52	gunsn\'roses
+album_sem_edicao	52	guns n roses
+album_aproximado	52	ab|gunsnroses
+musica	52	guns n\' roses
+caminho	52	guns n\' roses
+caminho_streaming	52	guns n\' roses
+caminho_nunca	52	l|guns n\' roses|x
+caminho_absoluto	52	
+faixa	52	a|b|a|b|1|7|guns n\' roses
+album_da_colecao	52	;Guns N\' Roses;;a|b;
+artistas_da_colecao	52	;guns n\' roses;
+dobrar	53	guns n\u{2019} roses
+dobrar_pipeline	53	guns n\u{2019} roses
+tokens	53	guns\u{1}n\u{1}roses
+comparavel	53	gunsnroses
+religar	53	gunsnroses
+artista	53	gunsn\u{2019}roses
+album_sem_edicao	53	guns n roses
+album_aproximado	53	semextensao|gunsnroses
+musica	53	guns n\u{2019} roses
+caminho	53	guns n\u{2019} roses
+caminho_streaming	53	guns n\u{2019} roses
+caminho_nunca	53	l|guns n\u{2019} roses|x
+caminho_absoluto	53	
+faixa	53	sem extensao.|sem extensao.|1|7|guns n\u{2019} roses
+album_da_colecao	53	;Guns N\u{2019} Roses;;sem extensao.;
+artistas_da_colecao	53	;guns n\u{2019} roses;
+dobrar	54	earth, wind & fire
+dobrar_pipeline	54	earth, wind & fire
+tokens	54	earth\u{1}wind\u{1}and\u{1}fire
+comparavel	54	earthwindfire
+religar	54	earthwindfire
+artista	54	earth,wind&fire
+album_sem_edicao	54	earth wind and fire
+album_aproximado	54	cmusicabjorkhomogenic01hunterflac|earthwindfire
+musica	54	earth, wind & fire
+caminho	54	earth, wind & fire
+caminho_streaming	54	earth, wind & fire
+caminho_nunca	54	l|earth, wind & fire|x
+caminho_absoluto	54	
+faixa	54	c:/musica/bjork/homogenic/01 hunter.flac|c:/musica/bjork/homogenic/01 hunter.flac|1|7|earth, wind & fire
+album_da_colecao	54	;Earth, Wind & Fire;;c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac;
+artistas_da_colecao	54	;earth, wind & fire;
+dobrar	55	the the
+dobrar_pipeline	55	the the
+tokens	55	the\u{1}the
+comparavel	55	thethe
+religar	55	thethe
+artista	55	thethe
+album_sem_edicao	55	the the
+album_aproximado	55	|thethe
+musica	55	the the
+caminho	55	the the
+caminho_streaming	55	the the
+caminho_nunca	55	l|the the|x
+caminho_absoluto	55	
+faixa	55	||1|7|the the
+album_da_colecao	55	;The The;
+artistas_da_colecao	55	;the the;
+dobrar	56	the beatles
+dobrar_pipeline	56	the beatles
+tokens	56	the\u{1}beatles
+comparavel	56	thebeatles
+religar	56	thebeatles
+artista	56	thebeatles
+album_sem_edicao	56	the beatles
+album_aproximado	56	sigurros|thebeatles
+musica	56	the beatles
+caminho	56	the beatles
+caminho_streaming	56	the beatles
+caminho_nunca	56	l|the beatles|x
+caminho_absoluto	56	
+faixa	56	sigur ros|sigur ros|1|7|the beatles
+album_da_colecao	56	;The Beatles;;sigur r\u{f3}s;
+artistas_da_colecao	56	;the beatles;
+dobrar	57	the beatles
+dobrar_pipeline	57	the beatles
+tokens	57	the\u{1}beatles
+comparavel	57	thebeatles
+religar	57	thebeatles
+artista	57	thebeatles
+album_sem_edicao	57	the beatles
+album_aproximado	57	senornandu|thebeatles
+musica	57	the beatles
+caminho	57	the beatles
+caminho_streaming	57	the beatles
+caminho_nunca	57	l|the beatles|x
+caminho_absoluto	57	
+faixa	57	senor nandu|senor nandu|1|7|the beatles
+album_da_colecao	57	;the beatles;;se\u{f1}or \u{f1}and\u{fa};
+artistas_da_colecao	57	;the beatles;
+dobrar	58	tyler, the creator
+dobrar_pipeline	58	tyler, the creator
+tokens	58	tyler\u{1}the\u{1}creator
+comparavel	58	tylerthecreator
+religar	58	tylerthecreator
+artista	58	tyler,thecreator
+album_sem_edicao	58	tyler the creator
+album_aproximado	58	stra\u{df}estrasse\u{df}\u{df}|tylerthecreator
+musica	58	tyler, the creator
+caminho	58	tyler, the creator
+caminho_streaming	58	tyler, the creator
+caminho_nunca	58	l|tyler, the creator|x
+caminho_absoluto	58	
+faixa	58	stra\u{df}e strasse \u{df} \u{df}|stra\u{df}e strasse \u{df} \u{df}|1|7|tyler, the creator
+album_da_colecao	58	;Tyler, The Creator;;stra\u{df}e strasse \u{df} \u{df};
+artistas_da_colecao	58	;tyler, the creator;
+dobrar	59	artista 1; artista 2
+dobrar_pipeline	59	artista 1; artista 2
+tokens	59	artista\u{1}1\u{1}artista\u{1}2
+comparavel	59	artista1artista2
+religar	59	artista1artista2
+artista	59	artista1;artista2
+album_sem_edicao	59	artista 1 artista 2
+album_aproximado	59	\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f}|artista1artista2
+musica	59	artista 1; artista 2
+caminho	59	artista 1; artista 2
+caminho_streaming	59	artista 1; artista 2
+caminho_nunca	59	l|artista 1; artista 2|x
+caminho_absoluto	59	
+faixa	59	\u{645}\u{62d}\u{645}\u{62f}|\u{645}\u{62d}\u{645}\u{62f}|1|7|artista 1; artista 2
+album_da_colecao	59	;Artista 1;;Artista 2;;\u{645}\u{64f}\u{62d}\u{64e}\u{645}\u{64e}\u{651}\u{62f};
+artistas_da_colecao	59	;artista 1;;artista 2;
+dobrar	60	;metallica;;aerosmith;
+dobrar_pipeline	60	;metallica;;aerosmith;
+tokens	60	metallica\u{1}aerosmith
+comparavel	60	metallicaaerosmith
+religar	60	metallicaaerosmith
+artista	60	;metallica;;aerosmith;
+album_sem_edicao	60	metallica aerosmith
+album_aproximado	60	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb}firstlove|metallicaaerosmith
+musica	60	;metallica;;aerosmith;
+caminho	60	;metallica;;aerosmith;
+caminho_streaming	60	;metallica;;aerosmith;
+caminho_nunca	60	l|;metallica;;aerosmith;|x
+caminho_absoluto	60	
+faixa	60	\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love|\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love|1|7|;metallica;;aerosmith;
+album_da_colecao	60	;Metallica;;Aerosmith;;\u{5b87}\u{591a}\u{7530}\u{30d2}\u{30ab}\u{30eb} first love;
+artistas_da_colecao	60	;metallica;;aerosmith;
+dobrar	61	jay-z feat. rihanna & kanye west
+dobrar_pipeline	61	jay-z feat. rihanna & kanye west
+tokens	61	jay\u{1}z\u{1}feat\u{1}rihanna\u{1}and\u{1}kanye\u{1}west
+comparavel	61	jayzfeatrihannakanyewest
+religar	61	jayzfeatrihannakanyewest
+artista	61	jay-zfeat.rihanna&kanyewest
+album_sem_edicao	61	jay z feat rihanna and kanye west
+album_aproximado	61	ka\u{3c9}|jayzfeatrihannakanyewest
+musica	61	jay-z feat
+caminho	61	jay-z feat. rihanna & kanye west
+caminho_streaming	61	jay-z feat. rihanna & kanye west
+caminho_nunca	61	l|jay-z feat. rihanna & kanye west|x
+caminho_absoluto	61	
+faixa	61	k a \u{3c9}|k a \u{3c9}|1|7|jay-z feat. rihanna & kanye west
+album_da_colecao	61	;Jay-Z feat. Rihanna & Kanye West;;k \u{e5} \u{3c9};
+artistas_da_colecao	61	;jay-z;;rihanna & kanye west;
+dobrar	62	kendrick ft. sza
+dobrar_pipeline	62	kendrick ft. sza
+tokens	62	kendrick\u{1}ft\u{1}sza
+comparavel	62	kendrickftsza
+religar	62	kendrickftsza
+artista	62	kendrickft.sza
+album_sem_edicao	62	kendrick ft sza
+album_aproximado	62	top|kendrickftsza
+musica	62	kendrick ft
+caminho	62	kendrick ft. sza
+caminho_streaming	62	kendrick ft. sza
+caminho_nunca	62	l|kendrick ft. sza|x
+caminho_absoluto	62	
+faixa	62	t.o.p|t.o.p|1|7|kendrick ft. sza
+album_da_colecao	62	;Kendrick ft. SZA;;t.o.p;
+artistas_da_colecao	62	;kendrick;;sza;
+dobrar	63	mezzanine (remastered 2011)
+dobrar_pipeline	63	mezzanine (remastered 2011)
+tokens	63	mezzanine\u{1}remastered\u{1}2011
+comparavel	63	mezzanineremastered2011
+religar	63	mezzanineremastered2011
+artista	63	mezzanine(remastered2011)
+album_sem_edicao	63	mezzanine
+album_aproximado	63	beatles|mezzanine
+musica	63	mezzanine (remastered 2011)
+caminho	63	mezzanine (remastered 2011)
+caminho_streaming	63	mezzanine (remastered 2011)
+caminho_nunca	63	l|mezzanine (remastered 2011)|x
+caminho_absoluto	63	
+faixa	63	the beatles|the beatles|1|7|mezzanine (remastered 2011)
+album_da_colecao	63	;Mezzanine (Remastered 2011);;the beatles;
+artistas_da_colecao	63	;mezzanine (remastered 2011);
+dobrar	64	mezzanine [deluxe edition] {2004}
+dobrar_pipeline	64	mezzanine [deluxe edition] {2004}
+tokens	64	mezzanine\u{1}deluxe\u{1}edition\u{1}2004
+comparavel	64	mezzaninedeluxeedition2004
+religar	64	mezzaninedeluxeedition2004
+artista	64	mezzanine[deluxeedition]{2004}
+album_sem_edicao	64	mezzanine
+album_aproximado	64	mezzanine|mezzanine
+musica	64	mezzanine [deluxe edition] {2004}
+caminho	64	mezzanine [deluxe edition] {2004}
+caminho_streaming	64	mezzanine [deluxe edition] {2004}
+caminho_nunca	64	l|mezzanine [deluxe edition] {2004}|x
+caminho_absoluto	64	
+faixa	64	mezzanine (remastered 2011)|mezzanine (remastered 2011)|1|7|mezzanine [deluxe edition] {2004}
+album_da_colecao	64	;Mezzanine [Deluxe Edition] {2004};;mezzanine (remastered 2011);
+artistas_da_colecao	64	;mezzanine [deluxe edition] {2004};
+dobrar	65	(untitled)
+dobrar_pipeline	65	(untitled)
+tokens	65	untitled
+comparavel	65	untitled
+religar	65	untitled
+artista	65	(untitled)
+album_sem_edicao	65	untitled
+album_aproximado	65	
+musica	65	(untitled)
+caminho	65	(untitled)
+caminho_streaming	65	(untitled)
+caminho_nunca	65	l|(untitled)|x
+caminho_absoluto	65	
+faixa	65	album) torto (|album) torto (|1|7|(untitled)
+album_da_colecao	65	;(Untitled);;album) torto (;
+artistas_da_colecao	65	;(untitled);
+dobrar	66	[1999]
+dobrar_pipeline	66	[1999]
+tokens	66	1999
+comparavel	66	1999
+religar	66	1999
+artista	66	[1999]
+album_sem_edicao	66	
+album_aproximado	66	
+musica	66	[1999]
+caminho	66	[1999]
+caminho_streaming	66	[1999]
+caminho_nunca	66	l|[1999]|x
+caminho_absoluto	66	
+faixa	66	a\tb\nc|a\tb\nc|1|7|[1999]
+album_da_colecao	66	;[1999];;a\tb\nc;
+artistas_da_colecao	66	;[1999];
+dobrar	67	1999
+dobrar_pipeline	67	1999
+tokens	67	1999
+comparavel	67	1999
+religar	67	1999
+artista	67	1999
+album_sem_edicao	67	
+album_aproximado	67	oculto|1999
+musica	67	1999
+caminho	67	1999
+caminho_streaming	67	1999
+caminho_nunca	67	l|1999|x
+caminho_absoluto	67	
+faixa	67	.oculto|.oculto|1|7|1999
+album_da_colecao	67	;1999;;.oculto;
+artistas_da_colecao	67	;1999;
+dobrar	68	25 anos - ao vivo
+dobrar_pipeline	68	25 anos - ao vivo
+tokens	68	25\u{1}anos\u{1}ao\u{1}vivo
+comparavel	68	25anosaovivo
+religar	68	25anosaovivo
+artista	68	25anos-aovivo
+album_sem_edicao	68	25 anos ao vivo
+album_aproximado	68	cmusicaxflac|25anosaovivo
+musica	68	25 anos - ao vivo
+caminho	68	25 anos - ao vivo
+caminho_streaming	68	25 anos - ao vivo
+caminho_nunca	68	l|25 anos - ao vivo|x
+caminho_absoluto	68	
+faixa	68	c:\\musica\\x.flac|c:\\musica\\x.flac|1|7|25 anos - ao vivo
+album_da_colecao	68	;25 Anos - Ao Vivo;;c:\\mu\u{301}sica\\x.flac;
+artistas_da_colecao	68	;25 anos - ao vivo;
+dobrar	69	album (deluxe
+dobrar_pipeline	69	album (deluxe
+tokens	69	album\u{1}deluxe
+comparavel	69	albumdeluxe
+religar	69	albumdeluxe
+artista	69	album(deluxe
+album_sem_edicao	69	album
+album_aproximado	69	|album
+musica	69	album (deluxe
+caminho	69	album (deluxe
+caminho_streaming	69	album (deluxe
+caminho_nunca	69	l|album (deluxe|x
+caminho_absoluto	69	
+faixa	69	| |1|7|album (deluxe
+album_da_colecao	69	;Album (Deluxe;
+artistas_da_colecao	69	;album (deluxe;
+dobrar	70	album) torto (
+dobrar_pipeline	70	album) torto (
+tokens	70	album\u{1}torto
+comparavel	70	albumtorto
+religar	70	albumtorto
+artista	70	album)torto(
+album_sem_edicao	70	album torto
+album_aproximado	70	royksopp|albumtorto
+musica	70	album) torto (
+caminho	70	album) torto (
+caminho_streaming	70	album) torto (
+caminho_nunca	70	l|album) torto (|x
+caminho_absoluto	70	
+faixa	70	r\u{f8}yksopp|r\u{f8}yksopp|1|7|album) torto (
+album_da_colecao	70	;Album) torto (;;r\u{f8}yksopp;
+artistas_da_colecao	70	;album) torto (;
+dobrar	71	song - 2011 remaster
+dobrar_pipeline	71	song - 2011 remaster
+tokens	71	song\u{1}2011\u{1}remaster
+comparavel	71	song2011remaster
+religar	71	song2011remaster
+artista	71	song-2011remaster
+album_sem_edicao	71	song
+album_aproximado	71	\u{fd}mir\u{ff}\u{fd}\u{ff}|song2011remaster
+musica	71	song - 2011 remaster
+caminho	71	song - 2011 remaster
+caminho_streaming	71	song - 2011 remaster
+caminho_nunca	71	l|song - 2011 remaster|x
+caminho_absoluto	71	
+faixa	71	ymir y y y|ymir y y y|1|7|song - 2011 remaster
+album_da_colecao	71	;Song - 2011 Remaster;;\u{fd}mir \u{ff} \u{fd} \u{ff};
+artistas_da_colecao	71	;song - 2011 remaster;
+dobrar	72	?
+dobrar_pipeline	72	?
+tokens	72	
+comparavel	72	
+religar	72	
+artista	72	?
+album_sem_edicao	72	
+album_aproximado	72	
+musica	72	?
+caminho	72	?
+caminho_streaming	72	?
+caminho_nunca	72	l|?|x
+caminho_absoluto	72	
+faixa	72	\u{3bf}\u{3b4}\u{3bf}\u{3c3} \u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3c3}\u{3bf} \u{3c3}|\u{3bf}\u{3b4}\u{3bf}\u{3c3} \u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3c3}\u{3bf} \u{3c3}|1|7|?
+album_da_colecao	72	;?;;\u{3bf}\u{3b4}\u{3bf}\u{3c2} \u{3bf}\u{3b4}\u{3cc}\u{3c2} \u{3cc}\u{3c3}\u{3bf} \u{3c3};
+artistas_da_colecao	72	;?;
+dobrar	73	\u{f7}
+dobrar_pipeline	73	\u{f7}
+tokens	73	
+comparavel	73	
+religar	73	
+artista	73	\u{f7}
+album_sem_edicao	73	
+album_aproximado	73	
+musica	73	\u{f7}
+caminho	73	\u{f7}
+caminho_streaming	73	\u{f7}
+caminho_nunca	73	l|\u{f7}|x
+caminho_absoluto	73	
+faixa	73	\u{627}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{627}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}|\u{627}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{627}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a}|1|7|\u{f7}
+album_da_colecao	73	;\u{f7};;\u{623}\u{645} \u{643}\u{644}\u{62b}\u{648}\u{645} \u{625}\u{646}\u{62a} \u{639}\u{645}\u{631}\u{64a};
+artistas_da_colecao	73	;\u{f7};
+dobrar	74	!!!
+dobrar_pipeline	74	!!!
+tokens	74	
+comparavel	74	
+religar	74	
+artista	74	!!!
+album_sem_edicao	74	
+album_aproximado	74	
+musica	74	!!!
+caminho	74	!!!
+caminho_streaming	74	!!!
+caminho_nunca	74	l|!!!|x
+caminho_absoluto	74	
+faixa	74	\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}|\u{1107}\u{1161}\u{11bc}\u{1110}\u{1161}\u{11ab}\u{1109}\u{1169}\u{1102}\u{1167}\u{11ab}\u{1103}\u{1161}\u{11ab}|1|7|!!!
+album_da_colecao	74	;!!!;;\u{bc29}\u{d0c4}\u{c18c}\u{b144}\u{b2e8};
+artistas_da_colecao	74	;!!!;
+dobrar	75	...
+dobrar_pipeline	75	...
+tokens	75	
+comparavel	75	
+religar	75	
+artista	75	...
+album_sem_edicao	75	
+album_aproximado	75	
+musica	75	\u{2026}
+caminho	75	\u{2026}
+caminho_streaming	75	\u{2026}
+caminho_nunca	75	l|\u{2026}|x
+caminho_absoluto	75	
+faixa	75	\u{1f3b5} musica \u{1f3b6}|\u{1f3b5} musica \u{1f3b6}|1|7|...
+album_da_colecao	75	;\u{2026};;\u{1f3b5} m\u{fa}sica \u{1f3b6};
+artistas_da_colecao	75	;\u{2026};
+dobrar	76	a|b
+dobrar_pipeline	76	a|b
+tokens	76	a\u{1}b
+comparavel	76	ab
+religar	76	ab
+artista	76	a|b
+album_sem_edicao	76	a b
+album_aproximado	76	usaforafrica|ab
+musica	76	a|b
+caminho	76	a|b
+caminho_streaming	76	a|b
+caminho_nunca	76	l|a|b|x
+caminho_absoluto	76	
+faixa	76	u.s.a. for africa|u.s.a. for africa|1|7|a|b
+album_da_colecao	76	;a|b;;u.s.a. for africa;
+artistas_da_colecao	76	;a|b;
+dobrar	77	a\tb\nc
+dobrar_pipeline	77	a\tb\nc
+tokens	77	a\u{1}b\u{1}c
+comparavel	77	abc
+religar	77	abc
+artista	77	a\tb\nc
+album_sem_edicao	77	a b c
+album_aproximado	77	beatles|abc
+musica	77	a\tb\nc
+caminho	77	a\tb\nc
+caminho_streaming	77	a\tb\nc
+caminho_nunca	77	l|a\tb\nc|x
+caminho_absoluto	77	
+faixa	77	the beatles|the beatles|1|7|a\tb\nc
+album_da_colecao	77	;a\tb\nc;;the beatles;
+artistas_da_colecao	77	;a\tb\nc;
+dobrar	78	\"aspas\" \'simples\'
+dobrar_pipeline	78	\"aspas\" \'simples\'
+tokens	78	aspas\u{1}simples
+comparavel	78	aspassimples
+religar	78	aspassimples
+artista	78	\"aspas\"\'simples\'
+album_sem_edicao	78	aspas simples
+album_aproximado	78	mezzanine|aspassimples
+musica	78	\"aspas\" \'simples\'
+caminho	78	\"aspas\" \'simples\'
+caminho_streaming	78	\"aspas\" \'simples\'
+caminho_nunca	78	l|\"aspas\" \'simples\'|x
+caminho_absoluto	78	
+faixa	78	mezzanine [deluxe edition] {2004}|mezzanine [deluxe edition] {2004}|1|7|\"aspas\" \'simples\'
+album_da_colecao	78	;\"aspas\" \'simples\';;mezzanine [deluxe edition] {2004};
+artistas_da_colecao	78	;\"aspas\" \'simples\';
+dobrar	79	01 - faixa
+dobrar_pipeline	79	01 - faixa
+tokens	79	01\u{1}faixa
+comparavel	79	01faixa
+religar	79	01faixa
+artista	79	01-faixa
+album_sem_edicao	79	01 faixa
+album_aproximado	79	song2011remaster|01faixa
+musica	79	01 - faixa
+caminho	79	01 - faixa
+caminho_streaming	79	01 - faixa
+caminho_nunca	79	l|01 - faixa|x
+caminho_absoluto	79	
+faixa	79	song - 2011 remaster|song - 2011 remaster|1|7|01 - faixa
+album_da_colecao	79	;01 - Faixa;;song - 2011 remaster;
+artistas_da_colecao	79	;01 - faixa;
+dobrar	80	faixa.flac
+dobrar_pipeline	80	faixa.flac
+tokens	80	faixa\u{1}flac
+comparavel	80	faixaflac
+religar	80	faixaflac
+artista	80	faixa.flac
+album_sem_edicao	80	faixa flac
+album_aproximado	80	aspassimples|faixaflac
+musica	80	faixa
+caminho	80	faixa.flac
+caminho_streaming	80	faixa.flac
+caminho_nunca	80	l|faixa.flac|x
+caminho_absoluto	80	
+faixa	80	\"aspas\" \'simples\'|\"aspas\" \'simples\'|1|7|faixa.flac
+album_da_colecao	80	;Faixa.flac;;\"aspas\" \'simples\';
+artistas_da_colecao	80	;faixa.flac;
+dobrar	81	faixa.flac
+dobrar_pipeline	81	faixa.flac
+tokens	81	faixa\u{1}flac
+comparavel	81	faixaflac
+religar	81	faixaflac
+artista	81	faixa.flac
+album_sem_edicao	81	faixa flac
+album_aproximado	81	artistaalbum01musicaflac|faixaflac
+musica	81	faixa
+caminho	81	faixa.flac
+caminho_streaming	81	faixa.flac
+caminho_nunca	81	l|faixa.flac|x
+caminho_absoluto	81	
+faixa	81	artista/album/01 musica.flac|artista/album/01 musica.flac|1|7|faixa.flac
+album_da_colecao	81	;faixa.FLAC;;artista/\u{e1}lbum/01 m\u{fa}sica.flac;
+artistas_da_colecao	81	;faixa.flac;
+dobrar	82	faixa
+dobrar_pipeline	82	faixa
+tokens	82	faixa
+comparavel	82	faixa
+religar	82	faixa
+artista	82	faixa
+album_sem_edicao	82	faixa
+album_aproximado	82	servidormusicasaflac|faixa
+musica	82	faixa
+caminho	82	faixa
+caminho_streaming	82	faixa
+caminho_nunca	82	l|faixa|x
+caminho_absoluto	82	
+faixa	82	\\\\servidor\\musicas\\a.flac|\\\\servidor\\musicas\\a.flac|1|7|faixa
+album_da_colecao	82	;FAIXA;;\\\\servidor\\m\u{fa}sicas\\a.flac;
+artistas_da_colecao	82	;faixa;
+dobrar	83	sem extensao.
+dobrar_pipeline	83	sem extensao.
+tokens	83	sem\u{1}extensao
+comparavel	83	semextensao
+religar	83	semextensao
+artista	83	semextensao.
+album_sem_edicao	83	sem extensao
+album_aproximado	83	espacosdemais|semextensao
+musica	83	sem extensao
+caminho	83	sem extensao.
+caminho_streaming	83	sem extensao.
+caminho_nunca	83	l|sem extensao.|x
+caminho_absoluto	83	
+faixa	83	espacos   demais|  espacos   demais  |1|7|sem extensao.
+album_da_colecao	83	;sem extensao.;;espa\u{e7}os   demais;
+artistas_da_colecao	83	;sem extensao.;
+dobrar	84	.oculto
+dobrar_pipeline	84	.oculto
+tokens	84	oculto
+comparavel	84	oculto
+religar	84	oculto
+artista	84	.oculto
+album_sem_edicao	84	oculto
+album_aproximado	84	\u{e6}ther\u{153}uvre|oculto
+musica	84	
+caminho	84	.oculto
+caminho_streaming	84	.oculto
+caminho_nunca	84	l|.oculto|x
+caminho_absoluto	84	
+faixa	84	\u{e6}ther & \u{153}uvre|\u{e6}ther & \u{153}uvre|1|7|.oculto
+album_da_colecao	84	;.oculto;;\u{e6}ther & \u{153}uvre;
+artistas_da_colecao	84	;.oculto;
+dobrar	85	artista/album/01 musica.flac
+dobrar_pipeline	85	artista/album/01 musica.flac
+tokens	85	artista\u{1}album\u{1}01\u{1}musica\u{1}flac
+comparavel	85	artistaalbum01musicaflac
+religar	85	artistaalbum01musicaflac
+artista	85	artista/album/01musica.flac
+album_sem_edicao	85	artista album 01 musica flac
+album_aproximado	85	\u{151}szi\u{171}|artistaalbum01musicaflac
+musica	85	artista/\u{e1}lbum/01 m\u{fa}sica
+caminho	85	artista\\\u{e1}lbum\\01 m\u{fa}sica.flac
+caminho_streaming	85	artista/\u{e1}lbum/01 m\u{fa}sica.flac
+caminho_nunca	85	l|artista/\u{e1}lbum/01 m\u{fa}sica.flac|x
+caminho_absoluto	85	
+faixa	85	oszi u|oszi u|1|7|artista/album/01 musica.flac
+album_da_colecao	85	;Artista/\u{c1}lbum/01 M\u{fa}sica.flac;;\u{151}szi \u{171};
+artistas_da_colecao	85	;artista/\u{e1}lbum/01 m\u{fa}sica.flac;
+dobrar	86	artista/album/01 musica.opus
+dobrar_pipeline	86	artista/album/01 musica.opus
+tokens	86	artista\u{1}album\u{1}01\u{1}musica\u{1}opus
+comparavel	86	artistaalbum01musicaopus
+religar	86	artistaalbum01musicaopus
+artista	86	artista/album/01musica.opus
+album_sem_edicao	86	artista album 01 musica opus
+album_aproximado	86	\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce}\u{3ca}\u{3cb}\u{390}\u{3b0}|artistaalbum01musicaopus
+musica	86	artista/\u{e1}lbum/01 m\u{fa}sica
+caminho	86	artista\\\u{e1}lbum\\01 m\u{fa}sica.opus
+caminho_streaming	86	artista/\u{e1}lbum/01 m\u{fa}sica.opus
+caminho_nunca	86	l|artista/\u{e1}lbum/01 m\u{fa}sica.opus|x
+caminho_absoluto	86	
+faixa	86	\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9} \u{3b9}\u{3c5}\u{3b9}\u{3c5}|\u{3b1}\u{3b5}\u{3b7}\u{3b9}\u{3bf}\u{3c5}\u{3c9} \u{3b9}\u{3c5}\u{3b9}\u{3c5}|1|7|artista/album/01 musica.opus
+album_da_colecao	86	;ARTISTA/\u{c1}LBUM/01 M\u{da}SICA.OPUS;;\u{3ac}\u{3ad}\u{3ae}\u{3af}\u{3cc}\u{3cd}\u{3ce} \u{3ca}\u{3cb}\u{390}\u{3b0};
+artistas_da_colecao	86	;artista/\u{e1}lbum/01 m\u{fa}sica.opus;
+dobrar	87	artista\\album\\01 musica.flac
+dobrar_pipeline	87	artista\\album\\01 musica.flac
+tokens	87	artista\u{1}album\u{1}01\u{1}musica\u{1}flac
+comparavel	87	artistaalbum01musicaflac
+religar	87	artistaalbum01musicaflac
+artista	87	artista\\album\\01musica.flac
+album_sem_edicao	87	artista album 01 musica flac
+album_aproximado	87	\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd}|artistaalbum01musicaflac
+musica	87	artista\\\u{e1}lbum\\01 m\u{fa}sica
+caminho	87	artista\\\u{e1}lbum\\01 m\u{fa}sica.flac
+caminho_streaming	87	artista/\u{e1}lbum/01 m\u{fa}sica.flac
+caminho_nunca	87	l|artista/\u{e1}lbum/01 m\u{fa}sica.flac|x
+caminho_absoluto	87	
+faixa	87	\u{5e9}\u{5dc}\u{5d5}\u{5dd}|\u{5e9}\u{5dc}\u{5d5}\u{5dd}|1|7|artista\\album\\01 musica.flac
+album_da_colecao	87	;Artista\\\u{c1}lbum\\01 M\u{fa}sica.flac;;\u{5e9}\u{5b8}\u{5c1}\u{5dc}\u{5d5}\u{5b9}\u{5dd};
+artistas_da_colecao	87	;artista\\\u{e1}lbum\\01 m\u{fa}sica.flac;
+dobrar	88	artista/st. anger/02 st. anger.lrc
+dobrar_pipeline	88	artista/st. anger/02 st. anger.lrc
+tokens	88	artista\u{1}st\u{1}anger\u{1}02\u{1}st\u{1}anger\u{1}lrc
+comparavel	88	artistastanger02stangerlrc
+religar	88	artistastanger02stangerlrc
+artista	88	artista/st.anger/02st.anger.lrc
+album_sem_edicao	88	artista st anger 02 st anger lrc
+album_aproximado	88	\u{1107}\u{1161}\u{11bc}|artistastanger02stangerlrc
+musica	88	artista/st. anger/02 st. anger
+caminho	88	artista\\st. anger\\02 st. anger.lrc
+caminho_streaming	88	artista/st. anger/02 st. anger.lrc
+caminho_nunca	88	l|artista/st. anger/02 st. anger.lrc|x
+caminho_absoluto	88	
+faixa	88	\u{1107}\u{1161}\u{11bc}|\u{1107}\u{1161}\u{11bc}|1|7|artista/st. anger/02 st. anger.lrc
+album_da_colecao	88	;Artista/St. Anger/02 St. Anger.lrc;;\u{1107}\u{1161}\u{11bc};
+artistas_da_colecao	88	;artista/st. anger/02 st. anger.lrc;
+dobrar	89	c:\\musica\\bjork\\homogenic\\01 hunter.flac
+dobrar_pipeline	89	c:\\musica\\bjork\\homogenic\\01 hunter.flac
+tokens	89	c\u{1}musica\u{1}bjork\u{1}homogenic\u{1}01\u{1}hunter\u{1}flac
+comparavel	89	cmusicabjorkhomogenic01hunterflac
+religar	89	cmusicabjorkhomogenic01hunterflac
+artista	89	c:\\musica\\bjork\\homogenic\\01hunter.flac
+album_sem_edicao	89	c musica bjork homogenic 01 hunter flac
+album_aproximado	89	familia|cmusicabjorkhomogenic01hunterflac
+musica	89	c:\\m\u{fa}sica\\bj\u{f6}rk\\homog\u{e9}nic\\01 hunter
+caminho	89	c:\\m\u{fa}sica\\bj\u{f6}rk\\homog\u{e9}nic\\01 hunter.flac
+caminho_streaming	89	c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac
+caminho_nunca	89	l|c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac|x
+caminho_absoluto	89	c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac
+faixa	89	\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} familia|\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} familia|1|7|c:\\musica\\bjork\\homogenic\\01 hunter.flac
+album_da_colecao	89	;C:\\M\u{fa}sica\\Bj\u{f6}rk\\Homog\u{e9}nic\\01 Hunter.flac;;\u{1f468}\u{200d}\u{1f469}\u{200d}\u{1f467} fam\u{ed}lia;
+artistas_da_colecao	89	;c:\\m\u{fa}sica\\bj\u{f6}rk\\homog\u{e9}nic\\01 hunter.flac;
+dobrar	90	c:/musica/bjork/homogenic/01 hunter.flac
+dobrar_pipeline	90	c:/musica/bjork/homogenic/01 hunter.flac
+tokens	90	c\u{1}musica\u{1}bjork\u{1}homogenic\u{1}01\u{1}hunter\u{1}flac
+comparavel	90	cmusicabjorkhomogenic01hunterflac
+religar	90	cmusicabjorkhomogenic01hunterflac
+artista	90	c:/musica/bjork/homogenic/01hunter.flac
+album_sem_edicao	90	c musica bjork homogenic 01 hunter flac
+album_aproximado	90	acdc|cmusicabjorkhomogenic01hunterflac
+musica	90	c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter
+caminho	90	c:\\m\u{fa}sica\\bj\u{f6}rk\\homog\u{e9}nic\\01 hunter.flac
+caminho_streaming	90	c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac
+caminho_nunca	90	l|c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac|x
+caminho_absoluto	90	c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac
+faixa	90	ac/dc|ac/dc|1|7|c:/musica/bjork/homogenic/01 hunter.flac
+album_da_colecao	90	;c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac;;ac/dc;
+artistas_da_colecao	90	;c:/m\u{fa}sica/bj\u{f6}rk/homog\u{e9}nic/01 hunter.flac;
+dobrar	91	c:\\musica\\x.flac
+dobrar_pipeline	91	c:\\musica\\x.flac
+tokens	91	c\u{1}musica\u{1}x\u{1}flac
+comparavel	91	cmusicaxflac
+religar	91	cmusicaxflac
+artista	91	c:\\musica\\x.flac
+album_sem_edicao	91	c musica x flac
+album_aproximado	91	tylerthecreator|cmusicaxflac
+musica	91	c:\\mu\u{301}sica\\x
+caminho	91	c:\\mu\u{301}sica\\x.flac
+caminho_streaming	91	c:/mu\u{301}sica/x.flac
+caminho_nunca	91	l|c:/mu\u{301}sica/x.flac|x
+caminho_absoluto	91	c:/mu\u{301}sica/x.flac
+faixa	91	tyler, the creator|tyler, the creator|1|7|c:\\musica\\x.flac
+album_da_colecao	91	;C:\\Mu\u{301}sica\\X.flac;;tyler, the creator;
+artistas_da_colecao	91	;c:\\mu\u{301}sica\\x.flac;
+dobrar	92	\\\\servidor\\musicas\\a.flac
+dobrar_pipeline	92	\\\\servidor\\musicas\\a.flac
+tokens	92	servidor\u{1}musicas\u{1}a\u{1}flac
+comparavel	92	servidormusicasaflac
+religar	92	servidormusicasaflac
+artista	92	\\\\servidor\\musicas\\a.flac
+album_sem_edicao	92	servidor musicas a flac
+album_aproximado	92	|servidormusicasaflac
+musica	92	\\\\servidor\\m\u{fa}sicas\\a
+caminho	92	\\\\servidor\\m\u{fa}sicas\\a.flac
+caminho_streaming	92	//servidor/m\u{fa}sicas/a.flac
+caminho_nunca	92	l|//servidor/m\u{fa}sicas/a.flac|x
+caminho_absoluto	92	\\\\servidor\\m\u{fa}sicas/a.flac
+faixa	92	(untitled)|(untitled)|1|7|\\\\servidor\\musicas\\a.flac
+album_da_colecao	92	;\\\\servidor\\M\u{fa}sicas\\A.flac;;(untitled);
+artistas_da_colecao	92	;\\\\servidor\\m\u{fa}sicas\\a.flac;
+dobrar	93	d:\\m\\..\\m\\.\\a
+dobrar_pipeline	93	d:\\m\\..\\m\\.\\a
+tokens	93	d\u{1}m\u{1}m\u{1}a
+comparavel	93	dmma
+religar	93	dmma
+artista	93	d:\\m\\..\\m\\.\\a
+album_sem_edicao	93	d m m a
+album_aproximado	93	|dmma
+musica	93	d:\\m\\..\\m\\
+caminho	93	d:\\m\\..\\m\\.\\a
+caminho_streaming	93	d:/m/../m/./a
+caminho_nunca	93	l|d:/m/../m/./a|x
+caminho_absoluto	93	d:/m/a
+faixa	93	?|?|1|7|d:\\m\\..\\m\\.\\a
+album_da_colecao	93	;D:\\m\\..\\M\\.\\a;;?;
+artistas_da_colecao	93	;d:\\m\\..\\m\\.\\a;
+dobrar	94	/home/ana/musica/faixa.flac
+dobrar_pipeline	94	/home/ana/musica/faixa.flac
+tokens	94	home\u{1}ana\u{1}musica\u{1}faixa\u{1}flac
+comparavel	94	homeanamusicafaixaflac
+religar	94	homeanamusicafaixaflac
+artista	94	/home/ana/musica/faixa.flac
+album_sem_edicao	94	home ana musica faixa flac
+album_aproximado	94	01faixa|homeanamusicafaixaflac
+musica	94	/home/ana/m\u{fa}sica/faixa
+caminho	94	\\home\\ana\\m\u{fa}sica\\faixa.flac
+caminho_streaming	94	/home/ana/m\u{fa}sica/faixa.flac
+caminho_nunca	94	l|/home/ana/m\u{fa}sica/faixa.flac|x
+caminho_absoluto	94	
+faixa	94	01 - faixa|01 - faixa|1|7|/home/ana/musica/faixa.flac
+album_da_colecao	94	;/home/Ana/M\u{fa}sica/Faixa.flac;;01 - faixa;
+artistas_da_colecao	94	;/home/ana/m\u{fa}sica/faixa.flac;
+dobrar	95	/home/ana/musica/faixa.flac
+dobrar_pipeline	95	/home/ana/musica/faixa.flac
+tokens	95	home\u{1}ana\u{1}musica\u{1}faixa\u{1}flac
+comparavel	95	homeanamusicafaixaflac
+religar	95	homeanamusicafaixaflac
+artista	95	/home/ana/musica/faixa.flac
+album_sem_edicao	95	home ana musica faixa flac
+album_aproximado	95	artistaalbum01musicaopus|homeanamusicafaixaflac
+musica	95	/home/ana/m\u{fa}sica/faixa
+caminho	95	\\home\\ana\\m\u{fa}sica\\faixa.flac
+caminho_streaming	95	/home/ana/m\u{fa}sica/faixa.flac
+caminho_nunca	95	l|/home/ana/m\u{fa}sica/faixa.flac|x
+caminho_absoluto	95	
+faixa	95	artista/album/01 musica.opus|artista/album/01 musica.opus|1|7|/home/ana/musica/faixa.flac
+album_da_colecao	95	;/home/ana/m\u{fa}sica/faixa.flac;;artista/\u{e1}lbum/01 m\u{fa}sica.opus;
+artistas_da_colecao	95	;/home/ana/m\u{fa}sica/faixa.flac;
+dobrar	96	/storage/emulated/0/music/album/a.opus
+dobrar_pipeline	96	/storage/emulated/0/music/album/a.opus
+tokens	96	storage\u{1}emulated\u{1}0\u{1}music\u{1}album\u{1}a\u{1}opus
+comparavel	96	storageemulated0musicalbumaopus
+religar	96	storageemulated0musicalbumaopus
+artista	96	/storage/emulated/0/music/album/a.opus
+album_sem_edicao	96	storage emulated 0 music album a opus
+album_aproximado	96	dmma|storageemulated0musicalbumaopus
+musica	96	/storage/emulated/0/music/\u{e1}lbum/a
+caminho	96	\\storage\\emulated\\0\\music\\\u{e1}lbum\\a.opus
+caminho_streaming	96	/storage/emulated/0/music/\u{e1}lbum/a.opus
+caminho_nunca	96	l|/storage/emulated/0/music/\u{e1}lbum/a.opus|x
+caminho_absoluto	96	
+faixa	96	d:\\m\\..\\m\\.\\a|d:\\m\\..\\m\\.\\a|1|7|/storage/emulated/0/music/album/a.opus
+album_da_colecao	96	;/storage/emulated/0/Music/\u{c1}LBUM/a.opus;;d:\\m\\..\\m\\.\\a;
+artistas_da_colecao	96	;/storage/emulated/0/music/\u{e1}lbum/a.opus;

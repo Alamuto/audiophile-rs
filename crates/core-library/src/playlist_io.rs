@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
+use core_model::chaves::caminho as chave_caminho;
 use core_store::dobrar;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -517,11 +518,6 @@ pub struct Importada {
     pub caminhos: Vec<String>,
     /// "Artista - Título" das entradas que a coleção não tem
     pub faltando: Vec<String>,
-}
-
-fn chave_caminho(c: &str) -> String {
-    let c = c.replace('/', "\\");
-    if cfg!(windows) { c.to_lowercase() } else { c }
 }
 
 /// Tira o que costuma variar entre serviços: "(Remastered 2011)", "- Live", "feat. X".

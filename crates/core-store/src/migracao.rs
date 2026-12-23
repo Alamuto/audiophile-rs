@@ -256,10 +256,7 @@ pub fn copiar_banco(origem: &Path, destino: &Path) -> Res<()> {
     Ok(())
 }
 
-/// Chave de comparação de caminhos do Windows: minúsculas e `\`.
-pub fn chave_caminho(c: &str) -> String {
-    c.replace('/', "\\").to_lowercase()
-}
+pub use core_model::chaves::caminho as chave_caminho;
 
 #[cfg(test)]
 mod testes {

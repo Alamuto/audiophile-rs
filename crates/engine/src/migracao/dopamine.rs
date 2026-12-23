@@ -298,11 +298,7 @@ fn fila(c: &rusqlite::Connection, a: &mut Alvo<'_>) {
 
 /// Nome de playlist para comparar: minúsculas, só letras e números.
 fn chave_nome(s: &str) -> String {
-    let k: String = s
-        .chars()
-        .filter(|c| c.is_alphanumeric())
-        .flat_map(char::to_lowercase)
-        .collect();
+    let k = core_model::texto::so_letras(s);
     if k.is_empty() { s.trim().to_lowercase() } else { k }
 }
 

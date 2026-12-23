@@ -16,7 +16,7 @@ use serde_json::{Map, Value, json};
 use super::AUDIOFILO;
 use super::playlists::MapaFaixas;
 use crate::arquivos::dentro_de;
-use crate::texto::{dobrar, tokens};
+use core_model::texto::{dobrar, tokens};
 
 pub const NOME_PC: &str = "estatisticas-pc.json";
 pub const NOME_CELULAR: &str = "estatisticas.json";

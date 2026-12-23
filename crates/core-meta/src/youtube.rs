@@ -504,20 +504,7 @@ const SUJEIRA_JUNTO: &[&str] = &[
 const CREDITO: &[&str] = &["by", "por", "dir", "directed", "shot", "prod"];
 
 fn palavra(p: &str) -> String {
-    p.chars()
-        .flat_map(char::to_lowercase)
-        .map(|c| match c {
-            'á' | 'à' | 'â' | 'ã' | 'ä' => 'a',
-            'é' | 'è' | 'ê' | 'ë' => 'e',
-            'í' | 'ì' | 'î' | 'ï' => 'i',
-            'ó' | 'ò' | 'ô' | 'õ' | 'ö' => 'o',
-            'ú' | 'ù' | 'û' | 'ü' => 'u',
-            'ç' => 'c',
-            'ñ' => 'n',
-            c => c,
-        })
-        .filter(|c| c.is_alphanumeric())
-        .collect()
+    dobrar(p)
 }
 
 fn suja(p: &str) -> bool {

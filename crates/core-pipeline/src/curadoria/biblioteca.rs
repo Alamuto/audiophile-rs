@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
 use super::AUDIOFILO;
-use crate::texto::dobrar;
+use core_model::texto::dobrar;
 
 pub const NOME: &str = "biblioteca.json";
 

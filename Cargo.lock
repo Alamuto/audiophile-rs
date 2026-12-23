@@ -1680,6 +1680,7 @@ name = "core-model"
 version = "2.5.1"
 dependencies = [
  "tracing",
+ "unicode-normalization",
 ]
 
 [[package]]
@@ -1724,7 +1725,6 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror 2.0.21",
- "unicode-normalization",
 ]
 
 [[package]]
@@ -2619,6 +2619,7 @@ name = "feedback"
 version = "2.5.1"
 dependencies = [
  "aho-corasick",
+ "core-meta",
  "core-model",
  "getrandom 0.4.3",
  "jiff",

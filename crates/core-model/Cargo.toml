@@ -13,4 +13,5 @@ workspace = true
 [dependencies]
 # a trava recuperada depois de um pânico vai ao registro (`trava.rs`); já no workspace
 tracing = "0.1"
-
+# a dobra de texto (`texto.rs`)
+unicode-normalization = "0.1"

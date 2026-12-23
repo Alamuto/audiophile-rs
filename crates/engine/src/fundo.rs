@@ -81,10 +81,7 @@ pub fn arquivo_do_artista(chave: &str) -> String {
     format!("{curto}-{h:016x}.jpg")
 }
 
-/// Chave de um artista (a mesma que a interface usa).
-pub fn chave_do_artista(nome: &str) -> String {
-    core_store::dobrar(nome).replace(' ', "")
-}
+pub use core_model::chaves::artista as chave_do_artista;
 
 struct Fundo {
     motor: Motor,

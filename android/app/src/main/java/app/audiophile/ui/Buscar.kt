@@ -47,6 +47,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
 import app.audiophile.estado
+import app.audiophile.semAcento
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
@@ -116,8 +117,8 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         if (a == null) {
             explorar(c, nav)
         } else {
-            val norm = { s: String -> java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase() }
-            val playlists = estado.playlists.filter { norm(it.nome).contains(norm(termo.trim())) }
+            val procurado = semAcento(termo.trim())
+            val playlists = estado.playlists.filter { semAcento(it.nome).contains(procurado) }
             // R7.6: abas de resultado sublinhadas (o ajuste "filtros da busca" esconde as abas)
             if (estado.prefs.filtrosDaBusca) {
                 item(key = "abas") {

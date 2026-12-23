@@ -14,7 +14,7 @@ use std::sync::LazyLock;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 
-use crate::texto::{dobrar, tokens};
+use core_model::texto::{dobrar, tokens};
 
 pub const PESO_CORRESPONDENCIA: f64 = 0.30;
 pub const PESO_COMPLETUDE: f64 = 0.25;

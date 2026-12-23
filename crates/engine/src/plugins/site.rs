@@ -8,12 +8,12 @@
 use std::collections::HashMap;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
-use std::sync::LazyLock;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{LazyLock, OnceLock};
 use std::time::Duration;
 
+use core_model::texto::tokens;
 use core_pipeline::arquivos::{e_fonte, extensao, fica, limpar_nome};
-use core_pipeline::texto::tokens;
 use regex::Regex;
 use ureq::ResponseExt;
 use ureq::unversioned::transport::DefaultConnector;
@@ -58,17 +58,22 @@ fn nao_oferece() -> ErroRodar {
     ErroRodar::Falhou(i18n::tr!("o site não oferece o arquivo para baixar").to_owned())
 }
 
-fn agente() -> ureq::Agent {
-    let config = ureq::Agent::config_builder()
-        .timeout_connect(Some(Duration::from_secs(20)))
-        .timeout_recv_response(Some(Duration::from_secs(60)))
-        .timeout_recv_body(Some(Duration::from_secs(2 * 3600)))
-        // quem segue os desvios é o `abrir`, que confere cada parada antes de ir a ela
-        .max_redirects(0)
-        .user_agent(core_meta::http::USER_AGENT)
-        .http_status_as_error(false)
-        .build();
-    ureq::Agent::with_parts(config, DefaultConnector::default(), rede_publica::SoPublica::default())
+/// À parte do cliente do app (`core_meta::http`) por causa do [`SoPublica`](rede_publica::SoPublica): toda conexão
+/// daqui, inclusive a que se reaproveita, foi aberta para um endereço público.
+fn agente() -> &'static ureq::Agent {
+    static A: OnceLock<ureq::Agent> = OnceLock::new();
+    A.get_or_init(|| {
+        let config = ureq::Agent::config_builder()
+            .timeout_connect(Some(Duration::from_secs(20)))
+            .timeout_recv_response(Some(Duration::from_secs(60)))
+            .timeout_recv_body(Some(Duration::from_secs(2 * 3600)))
+            // quem segue os desvios é o `abrir`, que confere cada parada antes de ir a ela
+            .max_redirects(0)
+            .user_agent(core_meta::http::USER_AGENT)
+            .http_status_as_error(false)
+            .build();
+        ureq::Agent::with_parts(config, DefaultConnector::default(), rede_publica::SoPublica::default())
+    })
 }
 
 /// O corpo de uma página ou ficha, até [`MAX_PAGINA`] (o resto é jogado fora).
@@ -400,11 +405,11 @@ impl Plugins {
         let u = Url::parse(link.trim()).map_err(falha)?;
         let mut aberta = None;
         let pagina = if let Some(id) = item_do_archive(&u) {
-            let r = self.abrir(&a, &format!("https://archive.org/metadata/{id}"))?;
+            let r = self.abrir(a, &format!("https://archive.org/metadata/{id}"))?;
             let corpo = ler_pagina(r, cancelar)?;
             do_archive(&id, &serde_json::from_slice(&corpo).map_err(falha)?)
         } else {
-            let r = self.abrir(&a, u.as_str())?;
+            let r = self.abrir(a, u.as_str())?;
             if let Some(n) = arquivo_da(&r) {
                 aberta = Some(r);
                 let titulo = Path::new(&n).file_stem().map(|s| s.to_string_lossy().into_owned());
@@ -438,7 +443,7 @@ impl Plugins {
         for (i, o) in ofertas.iter().enumerate() {
             let r = match aberta.take() {
                 Some(r) => Ok(r),
-                None => self.abrir(&a, o.url.as_str()),
+                None => self.abrir(a, o.url.as_str()),
             };
             let r = match r {
                 Ok(r) => r,

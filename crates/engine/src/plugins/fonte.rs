@@ -9,10 +9,10 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 use core_meta::links::{self, DoLink, FaixaDoLink, ListaDoLink};
+use core_model::texto::tokens;
 use core_model::trava::{Espera as _, Trava as _};
 use core_pipeline::arquivos::{self, limpar_nome};
 use core_pipeline::esteira::{Andamento, Direta, Encomenda, Faltou, e_link};
-use core_pipeline::texto::tokens;
 use tracing::{info, warn};
 
 use super::regras::site_do_link;

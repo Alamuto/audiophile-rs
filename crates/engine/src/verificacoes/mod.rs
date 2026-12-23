@@ -242,7 +242,7 @@ fn id_de(t: Tipo, caminho: &str) -> String {
 
 /// A chave do "nunca mais sugerir": a versão melhor de uma faixa, um valor de um campo, a letra de uma faixa.
 fn chave_nunca(t: Tipo, caminho: &str, extra: &str) -> String {
-    format!("{}|{}|{extra}", t.letra(), caminho.replace('\\', "/").to_lowercase())
+    format!("{}|{}|{extra}", t.letra(), core_model::chaves::caminho(caminho))
 }
 
 fn chave_campo(d: &Diferenca) -> String {

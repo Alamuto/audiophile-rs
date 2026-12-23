@@ -129,10 +129,7 @@ fn gravar(perfis: &Perfis, caminho: &Path) -> std::io::Result<()> {
 }
 
 fn mesma_saida(a: &Path, b: &Path) -> bool {
-    let n = |p: &Path| {
-        let s = p.to_string_lossy().replace('/', "\\");
-        if cfg!(windows) { s.to_lowercase() } else { s }
-    };
+    let n = |p: &Path| core_model::chaves::caminho(&p.to_string_lossy());
     n(a) == n(b)
 }
 

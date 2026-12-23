@@ -53,6 +53,9 @@ impl From<ureq::Error> for ErroRede {
 
 pub type Res<T> = Result<T, ErroRede>;
 
+/// O cliente de todo o app: um só, para as conexões abertas servirem ao próximo pedido ao mesmo lugar. O que muda de
+/// um uso para outro vai no pedido ([`Modo`]). Só o site de um link (`engine/src/plugins/site.rs`) tem o dele: lá o
+/// nome é resolvido recusando a rede local, e uma conexão aberta por este não passou por isso.
 fn agente() -> &'static ureq::Agent {
     static A: OnceLock<ureq::Agent> = OnceLock::new();
     A.get_or_init(|| {
@@ -64,6 +67,46 @@ fn agente() -> &'static ureq::Agent {
             .build()
             .new_agent()
     })
+}
+
+/// Os prazos e os limites de um pedido. O que não se diz fica sem prazo próprio: todo uso diz ao menos um que
+/// alcance o corpo.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Modo {
+    /// do começo ao fim
+    pub total: Option<Duration>,
+    pub conectar: Option<Duration>,
+    /// até chegarem os cabeçalhos da resposta
+    pub resposta: Option<Duration>,
+    /// para receber tudo, depois dos cabeçalhos
+    pub corpo: Option<Duration>,
+    /// Quantos desvios seguir. Com 0, a resposta é o próprio desvio.
+    pub desvios: u32,
+    /// Nem o endereço nem um desvio pode ser `http`.
+    pub so_https: bool,
+}
+
+impl Modo {
+    fn no<B>(self, r: ureq::RequestBuilder<B>) -> ureq::RequestBuilder<B> {
+        r.config()
+            .timeout_global(self.total)
+            .timeout_connect(self.conectar)
+            .timeout_recv_response(self.resposta)
+            .timeout_recv_body(self.corpo)
+            .max_redirects(self.desvios)
+            .max_redirects_will_error(self.desvios > 0)
+            .https_only(self.so_https)
+            .build()
+    }
+
+    /// Um GET com estes limites. O status de erro vem na resposta, não como erro.
+    pub fn get(self, url: &str) -> ureq::RequestBuilder<ureq::typestate::WithoutBody> {
+        self.no(agente().get(url))
+    }
+
+    pub fn post(self, url: &str) -> ureq::RequestBuilder<ureq::typestate::WithBody> {
+        self.no(agente().post(url))
+    }
 }
 
 /// Intervalo mínimo entre requisições a um mesmo serviço, entre todas as linhas de execução.
@@ -281,28 +324,8 @@ pub fn primeiro_artista(campo: &str) -> String {
         .to_owned()
 }
 
-/// Para comparar nomes: minúsculas, sem acento, só letras e números.
-pub fn dobrar(s: &str) -> String {
-    s.chars()
-        .flat_map(char::to_lowercase)
-        .map(sem_acento)
-        .filter(|c| c.is_alphanumeric())
-        .collect()
-}
-
-fn sem_acento(c: char) -> char {
-    match c {
-        'á' | 'à' | 'â' | 'ã' | 'ä' | 'å' => 'a',
-        'é' | 'è' | 'ê' | 'ë' => 'e',
-        'í' | 'ì' | 'î' | 'ï' => 'i',
-        'ó' | 'ò' | 'ô' | 'õ' | 'ö' | 'ø' => 'o',
-        'ú' | 'ù' | 'û' | 'ü' => 'u',
-        'ç' => 'c',
-        'ñ' => 'n',
-        'ý' | 'ÿ' => 'y',
-        outro => outro,
-    }
-}
+/// Para comparar nomes com os dos serviços, sem palpite.
+pub use core_model::texto::comparavel as dobrar;
 
 #[cfg(test)]
 mod testes {
@@ -352,5 +375,82 @@ mod testes {
         r.esperar();
         r.esperar();
         assert!(t.elapsed() >= Duration::from_millis(55));
+    }
+
+    /// Um site de mentira: `/desvio` leva a `/fim`, `/lento` não responde, `/404` dá erro. Devolve o endereço e os
+    /// pedidos que chegaram.
+    fn site() -> (String, std::sync::Arc<Mutex<Vec<String>>>) {
+        use std::io::{Read as _, Write as _};
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        let vistos = std::sync::Arc::new(Mutex::new(Vec::new()));
+        let v = vistos.clone();
+        std::thread::spawn(move || {
+            for mut c in l.incoming().flatten() {
+                let v = v.clone();
+                std::thread::spawn(move || {
+                    let mut b = [0u8; 4096];
+                    while let Ok(n) = c.read(&mut b) {
+                        if n == 0 {
+                            return;
+                        }
+                        let pedido = String::from_utf8_lossy(&b[..n]).into_owned();
+                        let r = if pedido.contains(" /desvio ") {
+                            "HTTP/1.1 302 Found\r\nLocation: /fim\r\nContent-Length: 0\r\n\r\n"
+                        } else if pedido.contains(" /404 ") {
+                            "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n"
+                        } else if pedido.contains(" /lento ") {
+                            std::thread::sleep(Duration::from_secs(3));
+                            return;
+                        } else {
+                            "HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nok"
+                        };
+                        v.trava().push(pedido);
+                        if c.write_all(r.as_bytes()).is_err() {
+                            return;
+                        }
+                    }
+                });
+            }
+        });
+        (base, vistos)
+    }
+
+    /// O cliente é um só, mas cada pedido leva os limites dele, também numa conexão já aberta por outro.
+    #[test]
+    fn cada_pedido_tem_os_seus_limites() {
+        let (base, vistos) = site();
+        let segue = Modo {
+            total: Some(Duration::from_secs(10)),
+            desvios: 3,
+            ..Modo::default()
+        };
+        let nao_segue = Modo { desvios: 0, ..segue };
+        for _ in 0..2 {
+            let mut r = segue.get(&format!("{base}/desvio")).call().unwrap();
+            assert_eq!(r.status(), 200);
+            assert_eq!(r.body_mut().read_to_string().unwrap(), "ok");
+            assert_eq!(nao_segue.get(&format!("{base}/desvio")).call().unwrap().status(), 302);
+        }
+        assert_eq!(vistos.trava().len(), 6, "o que não segue não foi ao /fim");
+        assert_eq!(segue.get(&format!("{base}/404")).call().unwrap().status(), 404);
+        assert!(vistos.trava().iter().all(|p| {
+            p.to_lowercase()
+                .contains(&format!("user-agent: {}", USER_AGENT.to_lowercase()))
+        }));
+        let antes = vistos.trava().len();
+        let so_https = Modo {
+            so_https: true,
+            ..segue
+        };
+        assert!(so_https.get(&format!("{base}/fim")).call().is_err());
+        assert_eq!(vistos.trava().len(), antes, "recusado antes de sair");
+        let t = Instant::now();
+        let apressado = Modo {
+            total: Some(Duration::from_millis(300)),
+            ..segue
+        };
+        assert!(apressado.get(&format!("{base}/lento")).call().is_err());
+        assert!(t.elapsed() < Duration::from_secs(2), "{:?}", t.elapsed());
     }
 }

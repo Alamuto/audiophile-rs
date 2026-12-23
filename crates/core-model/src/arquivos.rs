@@ -158,6 +158,51 @@ pub fn pasta_de_anexos(nome: &str) -> bool {
     palavras(nome).iter().any(|p| NOMES.contains(&p.as_str()))
 }
 
+/// Caracteres que não podem aparecer num nome de arquivo (Windows e o resto).
+const PROIBIDOS: &[char] = &['\\', '/', '?', ':', '>', '<', '|', '*', '"'];
+/// Nomes que o Windows reserva para dispositivos, com qualquer extensão (`CON`, `nul.flac`).
+const RESERVADOS: &[&str] = &["CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"];
+
+/// `COM1`…`LPT9` (e `COM¹`, que o Windows também reserva), `CON`, `NUL`…
+fn reservado(nome: &str) -> bool {
+    let raiz = nome
+        .split('.')
+        .next()
+        .unwrap_or("")
+        .trim_end_matches(' ')
+        .to_uppercase();
+    let porta = raiz.strip_prefix("COM").or_else(|| raiz.strip_prefix("LPT"));
+    RESERVADOS.contains(&raiz.as_str())
+        || porta.is_some_and(|n| {
+            let mut c = n.chars();
+            matches!(c.next(), Some('1'..='9' | '¹' | '²' | '³')) && c.next().is_none()
+        })
+}
+/// O nome com que o cliente do Soulseek grava um pedaço de caminho recebido, e que a esteira procura depois.
+/// Limpa um pedaço de caminho como o Nicotine+: troca os proibidos por `_`, tira espaços do começo e
+/// pontos/espaços do fim; nunca vazio, nunca `.` nem `..`. Um nome reservado do Windows ganha `_` na frente (em
+/// todo sistema, para a pasta de downloads poder mudar de um para o outro).
+pub fn nome_recebido(parte: &str) -> String {
+    let trocado: String = parte
+        .chars()
+        .map(|c| {
+            if PROIBIDOS.contains(&c) || c.is_control() {
+                '_'
+            } else {
+                c
+            }
+        })
+        .collect();
+    let aparado = trocado.trim_start_matches(' ').trim_end_matches(['.', ' ']);
+    if aparado.is_empty() {
+        return "_".repeat(trocado.chars().count().max(1));
+    }
+    if reservado(aparado) {
+        return format!("_{aparado}");
+    }
+    aparado.to_owned()
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;

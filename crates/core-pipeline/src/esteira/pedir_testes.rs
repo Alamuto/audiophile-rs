@@ -359,6 +359,8 @@ fn nome_baixado_igual_ao_clean_file() {
     assert_eq!(nome_baixado("  faixa. . "), "faixa");
     assert_eq!(nome_baixado(".."), "__");
     assert_eq!(nome_baixado("a\u{1}b"), "a_b");
+    // o cliente põe `_` nos nomes que o Windows reserva: a esteira tem de procurar com ele
+    assert_eq!(nome_baixado(r"disco\Aux.flac"), "_Aux.flac");
 }
 
 #[test]

@@ -4,7 +4,9 @@
 //! (plano, seção 6.1). Assim, tudo que o computador faz o celular pode pedir, com permissão.
 
 pub mod arquivos;
+pub mod chaves;
 pub mod protecao;
+pub mod texto;
 pub mod trava;
 
 use std::fmt;

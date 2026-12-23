@@ -58,7 +58,10 @@ fn fnv(s: &str) -> u64 {
 
 fn chave_do_perfil(dados: &Path) -> String {
     let p = std::fs::canonicalize(dados).unwrap_or_else(|_| dados.to_path_buf());
-    format!("{:016x}", fnv(&p.to_string_lossy().to_lowercase()))
+    format!(
+        "{:016x}",
+        fnv(&core_model::chaves::caixa_do_caminho(&p.to_string_lossy()))
+    )
 }
 
 /// 128 bits imprevisíveis para quem não lê o perfil (o `RandomState` do std é semeado pelo sistema).

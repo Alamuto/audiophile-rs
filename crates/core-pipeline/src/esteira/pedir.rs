@@ -25,7 +25,7 @@ use crate::busca::ranqueamento::{self, ArquivoFonte, Candidato, Confianca, Opcoe
 use crate::busca::{Situacao, Transf};
 use crate::estados::Estado;
 use crate::pedidos::{Mudar, Novo, Pedido, Res, Tipo as TipoPedido};
-use crate::texto::tokens;
+use core_model::texto::tokens;
 
 /// Segundos juntando respostas de uma busca da pessoa.
 pub const JANELA_S: f64 = 12.0;
@@ -408,23 +408,7 @@ pub fn titulo_de_busca(album: &str) -> String {
 
 /// Nome com que o cliente Soulseek grava um arquivo remoto (o `clean_file` do Nicotine+).
 pub fn nome_baixado(caminho_virtual: &str) -> String {
-    let nome = caminho_virtual.rsplit(['\\', '/']).next().unwrap_or("");
-    let trocado: String = nome
-        .chars()
-        .map(|c| {
-            if matches!(c, '\\' | '/' | '?' | ':' | '>' | '<' | '|' | '*' | '"') || c.is_control() {
-                '_'
-            } else {
-                c
-            }
-        })
-        .collect();
-    let aparado = trocado.trim_start_matches(' ').trim_end_matches(['.', ' ']);
-    if aparado.is_empty() {
-        "_".repeat(trocado.chars().count().max(1))
-    } else {
-        aparado.to_owned()
-    }
+    core_model::arquivos::nome_recebido(caminho_virtual.rsplit(['\\', '/']).next().unwrap_or(""))
 }
 
 /// Todos os tamanhos esperados estão na pasta (nome diferente, mas é o álbum).

@@ -7,7 +7,7 @@ use std::path::Path;
 
 use serde::Serialize;
 
-use crate::texto::parecido;
+use core_model::texto::parecido;
 
 /// Uma faixa da coleção.
 #[derive(Debug, Clone, PartialEq)]

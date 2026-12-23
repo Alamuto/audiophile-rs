@@ -5,9 +5,9 @@
 //! Reaproveita a qualidade da busca de versão melhor da esteira (`core_pipeline::busca::qualidade`) e as
 //! palavras de comparar nomes (`core_pipeline::texto`).
 
+use core_model::texto::tokens;
 use core_pipeline::busca::qualidade::qualidade_de;
 use core_pipeline::esteira::titulo_de_busca;
-use core_pipeline::texto::tokens;
 use serde::{Deserialize, Serialize};
 
 /// Quanto a taxa de um arquivo com perdas precisa subir para valer a troca (kbps).

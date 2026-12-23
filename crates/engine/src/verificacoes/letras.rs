@@ -2,7 +2,7 @@
 //! plugins de letra. Instrumental puro está "ok", nunca "falta letra": pelos metadados (gênero, título), pela
 //! resposta dos plugins ou pela marca que a pessoa pôs à mão.
 
-use core_pipeline::texto::tokens;
+use core_model::texto::tokens;
 
 /// Gêneros que dizem que a faixa não tem voz.
 const GENEROS_SEM_VOZ: &[&str] = &[

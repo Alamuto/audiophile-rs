@@ -2066,13 +2066,13 @@ impl Casca {
             "pastax9", "pastax10", "pastax11",
         ];
         let n_faixas = |p: &std::path::Path, me: &Self| -> usize {
-            let pref = p.to_string_lossy().to_lowercase();
+            let pref = core_model::chaves::caminho(&p.to_string_lossy());
             me.colecao
                 .as_ref()
                 .map(|c| {
                     c.faixas
                         .iter()
-                        .filter(|f| f.caminho.to_lowercase().starts_with(&pref))
+                        .filter(|f| core_model::chaves::caminho(&f.caminho).starts_with(&pref))
                         .count()
                 })
                 .unwrap_or(0)

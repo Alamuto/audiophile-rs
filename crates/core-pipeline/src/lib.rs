@@ -24,7 +24,6 @@ pub mod pedidos;
 pub mod saidas;
 pub mod sonoridade;
 pub mod substituir;
-pub mod texto;
 pub mod verificar;
 
 #[cfg(test)]

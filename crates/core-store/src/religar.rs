@@ -10,7 +10,6 @@ use std::collections::{HashMap, HashSet};
 
 use rusqlite::params;
 
-use crate::texto::dobrar;
 use crate::{Banco, Res, agora_s};
 
 /// Diferença de duração em que duas cópias ainda são a mesma gravação.
@@ -41,9 +40,7 @@ struct Candidata {
 }
 
 /// Só letras e números, sem acento nem caixa ("Weird Fishes_ Arpeggi" = "Weird Fishes/Arpeggi").
-pub(crate) fn chave(s: &str) -> String {
-    dobrar(s).chars().filter(|c| c.is_alphanumeric()).collect()
-}
+pub(crate) use core_model::texto::so_letras_sem_acento as chave;
 
 /// O primeiro artista de ";A;;B;".
 pub(crate) fn principal(artistas: &str) -> &str {

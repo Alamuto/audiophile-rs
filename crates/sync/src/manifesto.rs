@@ -52,50 +52,7 @@ pub struct AlbumNoManifesto {
     pub musicas_no_pc: Option<usize>,
 }
 
-/// Artista e álbum reduzidos ao que identifica o disco: minúsculas, sem acento, sem o que está entre
-/// parênteses ou colchetes ("Remastered", "Deluxe", o ano), sem "the" no começo do artista e só letras
-/// e números. Sem título de álbum, vazia.
-pub fn chave_aproximada(artista: &str, album: &str) -> String {
-    fn limpar(s: &str) -> String {
-        let mut fora = 0i32;
-        let mut o = String::new();
-        for c in s.chars() {
-            match c {
-                '(' | '[' | '{' => fora += 1,
-                ')' | ']' | '}' => fora = (fora - 1).max(0),
-                _ if fora > 0 => {}
-                _ => {
-                    for m in c.to_lowercase() {
-                        let b = match m {
-                            'á' | 'à' | 'â' | 'ã' | 'ä' | 'å' => 'a',
-                            'é' | 'è' | 'ê' | 'ë' => 'e',
-                            'í' | 'ì' | 'î' | 'ï' => 'i',
-                            'ó' | 'ò' | 'ô' | 'õ' | 'ö' | 'ø' => 'o',
-                            'ú' | 'ù' | 'û' | 'ü' => 'u',
-                            'ç' => 'c',
-                            'ñ' => 'n',
-                            '&' => ' ',
-                            x => x,
-                        };
-                        if b.is_alphanumeric() {
-                            o.push(b);
-                        } else {
-                            o.push(' ');
-                        }
-                    }
-                }
-            }
-        }
-        o.split_whitespace().collect::<Vec<_>>().join(" ")
-    }
-    let al = limpar(album);
-    if al.is_empty() {
-        return String::new();
-    }
-    let ar = limpar(artista);
-    let ar = ar.strip_prefix("the ").unwrap_or(&ar).replace(' ', "");
-    format!("{ar}|{}", al.replace(' ', ""))
-}
+pub use core_model::chaves::album as chave_aproximada;
 
 impl AlbumNoManifesto {
     pub fn bytes(&self) -> u64 {
@@ -269,14 +226,9 @@ pub fn listar(prontos: &Path, regras: &Regras, agora: i64) -> (Albuns, Vec<Achad
     (albuns, extras, adiados)
 }
 
-/// Compara pastas sem diferença de maiúsculas e de separador (Windows).
+/// A mesma pasta, com qualquer separador.
 pub fn mesmo_lugar(a: &Path, b: &Path) -> bool {
-    let n = |p: &Path| {
-        p.to_string_lossy()
-            .replace('\\', "/")
-            .trim_end_matches('/')
-            .to_lowercase()
-    };
+    let n = |p: &Path| core_model::chaves::caminho(p.to_string_lossy().trim_end_matches(['/', '\\']));
     n(a) == n(b)
 }
 

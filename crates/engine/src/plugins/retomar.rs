@@ -74,12 +74,7 @@ pub(super) fn esquecer(pasta: &Path) {
 
 /// O link é deste serviço ("Rede Exemplo" e `rede-exemplo.example`): só letras e números contam.
 pub(super) fn do_link(servico: &str, link: &str) -> bool {
-    let simples = |t: &str| -> String {
-        t.chars()
-            .filter(|c| c.is_alphanumeric())
-            .flat_map(char::to_lowercase)
-            .collect()
-    };
+    use core_model::texto::so_letras as simples;
     let s = simples(servico);
     !s.is_empty() && super::regras::site_do_link(link).is_some_and(|h| simples(&h).contains(&s))
 }
