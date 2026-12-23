@@ -408,6 +408,18 @@ pub fn verificar_contra(endereco: &str, atual: &str, pre: bool) -> Result<Estado
     })
 }
 
+/// Traz a versão nova: baixa, confere e extrai em `dados/atualizacoes/<versão>`. Devolve o `audiophile-desktop.exe`
+/// extraído, que roda com `--instalar`.
+pub fn trazer(p: &Pacote, dados: &Path) -> Result<PathBuf, String> {
+    trazer_com(p, dados, VERSAO, CHAVES_PUBLICAS)
+}
+
+fn trazer_com(p: &Pacote, dados: &Path, atual: &str, chaves: &[&str]) -> Result<PathBuf, String> {
+    let pasta = dados.join("atualizacoes").join(p.versao.replace(['/', '\\', ':'], "_"));
+    let zip = baixar_com(p, &pasta, atual, chaves, PARADO, |_, _| {})?;
+    extrair(&zip, p.sha256.as_deref(), &pasta.join("app"))
+}
+
 /// Baixa o pacote para `pasta`, conferindo a versão, o tamanho, o SHA-256 e a assinatura.
 /// `progresso(baixado, total)`.
 pub fn baixar(p: &Pacote, pasta: &Path, progresso: impl FnMut(u64, u64)) -> Result<PathBuf, String> {
@@ -689,7 +701,7 @@ mod testes {
     /// `AUDIOPHILE_PACOTE=<arquivo assinado> AUDIOPHILE_VERSAO=x cargo test … -- --ignored`: confere um
     /// pacote assinado pelo `tools/assinar` com a chave embutida (antes de publicar).
     #[test]
-    #[ignore]
+    #[ignore = "antes de publicar: precisa de AUDIOPHILE_PACOTE e AUDIOPHILE_VERSAO"]
     fn zz_pacote_assinado_confere() {
         let arq = std::path::PathBuf::from(std::env::var("AUDIOPHILE_PACOTE").unwrap());
         let versao = std::env::var("AUDIOPHILE_VERSAO").unwrap();
@@ -715,9 +727,21 @@ mod testes {
 
     /// Um lugar que publica o pacote `corpo` com a assinatura `sig`; em `/para`, manda a metade e emudece.
     fn publicar(corpo: &'static [u8], sig: String) -> String {
+        servir(move |_, caminho| {
+            if caminho.ends_with(".sig") {
+                sig.clone().into_bytes()
+            } else {
+                corpo.to_vec()
+            }
+        })
+    }
+
+    /// Um servidor HTTP que responde `f(base, caminho)`; em `/para`, manda a metade e emudece.
+    fn servir(f: impl Fn(&str, &str) -> Vec<u8> + Send + 'static) -> String {
         use std::io::{BufRead, BufReader};
         let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let base = format!("http://{}", l.local_addr().unwrap());
+        let aqui = base.clone();
         std::thread::spawn(move || {
             let mut presos = Vec::new();
             for mut s in l.incoming().flatten() {
@@ -729,11 +753,7 @@ mod testes {
                     h.clear();
                 }
                 let caminho = linha.split(' ').nth(1).unwrap_or("");
-                let b = if caminho.ends_with(".sig") {
-                    sig.as_bytes()
-                } else {
-                    corpo
-                };
+                let b = f(&aqui, caminho);
                 let _ = write!(
                     s,
                     "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n",
@@ -743,7 +763,7 @@ mod testes {
                     let _ = s.write_all(&b[..b.len() / 2]);
                     presos.push(s);
                 } else {
-                    let _ = s.write_all(b);
+                    let _ = s.write_all(&b);
                 }
             }
         });
@@ -804,6 +824,91 @@ mod testes {
         assert!(baixar_com(&para, &d, "1.0.0", &[&kh], Duration::from_millis(500), |_, _| {}).is_err());
         assert!(t.elapsed() < Duration::from_secs(20));
         assert!(!d.join("a.zip.parte").exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// O caminho feliz inteiro, pelas funções que a tela chama: a lista de versões no formato do GitHub, o pacote
+    /// assinado, a troca dos executáveis de uma versão instalada e, no fim, "em dia". Só o registro do Windows é de
+    /// mentira, e a chave é a do teste.
+    #[test]
+    fn da_lista_de_versoes_ao_app_instalado() {
+        use crate::instalar as inst;
+        use crate::migracao::troca::{Registro as _, RegistroMemoria};
+        use ed25519_dalek::{Signer, SigningKey};
+        let d = pasta("feliz");
+        let k = SigningKey::from_bytes(&[7u8; 32]);
+        let kh = em_hex(k.verifying_key().as_bytes());
+        let mut zip = Vec::new();
+        {
+            let mut w = zip::ZipWriter::new(std::io::Cursor::new(&mut zip));
+            let o = zip::write::SimpleFileOptions::default();
+            for (n, c) in [("audiophile-desktop.exe", "app novo"), ("audiophile.exe", "cli nova")] {
+                w.start_file(format!("Audiophile/{n}"), o).unwrap();
+                w.write_all(c.as_bytes()).unwrap();
+            }
+            w.finish().unwrap();
+        }
+        let nome = "Audiophile-9.0.0-windows-x64.zip";
+        let digest = sha(&zip);
+        let sig = em_hex(&k.sign(mensagem_assinada(nome, "9.0.0", &digest).as_bytes()).to_bytes());
+        let base = servir(move |base, caminho| {
+            match caminho {
+            "/releases" => json!([
+                {"tag_name": "v9.0.0", "html_url": format!("{base}/p"), "body": "notas", "assets": [
+                    {"name": nome, "browser_download_url": format!("{base}/{nome}"), "size": zip.len(),
+                     "digest": format!("sha256:{digest}")},
+                    {"name": format!("{nome}.sig"), "browser_download_url": format!("{base}/{nome}.sig"), "size": 129}]},
+                {"tag_name": "v0.0.1", "html_url": format!("{base}/v"), "body": "", "assets": []}
+            ])
+            .to_string()
+            .into_bytes(),
+            c if c.ends_with(".sig") => sig.clone().into_bytes(),
+            _ => zip.clone(),
+        }
+        });
+        let feed = format!("{base}/releases");
+
+        // a versão de antes, instalada e iniciando com o Windows
+        let (instalada, antiga) = (d.join("Programs"), d.join("antiga"));
+        std::fs::create_dir_all(&antiga).unwrap();
+        for n in ARQUIVOS {
+            std::fs::write(antiga.join(n), "velho").unwrap();
+        }
+        let mut reg = RegistroMemoria::default();
+        inst::instalar(&antiga, &instalada, &mut reg).unwrap();
+        std::fs::remove_dir_all(&antiga).unwrap();
+
+        // "Procurar agora" → "Baixar e instalar"
+        let Estado::Nova(l) = verificar(&feed, false).unwrap() else {
+            panic!("devia achar a 9.0.0");
+        };
+        assert_eq!((l.versao.as_str(), l.notas.as_str()), ("9.0.0", "notas"));
+        let p = l.pacote.unwrap();
+        // com as chaves do app este pacote não passa: é a assinatura que vale
+        assert!(trazer(&p, &d).is_err());
+        let exe = trazer_com(&p, &d, VERSAO, &[&kh]).unwrap();
+        assert!(exe.starts_with(d.join("atualizacoes").join("9.0.0")));
+
+        // o exe novo com `--instalar`: instala o que está ao lado dele onde o app já estava
+        let onde = inst::instalado_em(&reg).unwrap();
+        let f = inst::instalar(exe.parent().unwrap(), &onde, &mut reg).unwrap();
+        assert_eq!(
+            (f.antes.as_deref(), &f.exe),
+            (Some(VERSAO), &instalada.join(ARQUIVOS[0]))
+        );
+        assert_eq!(std::fs::read_to_string(&f.exe).unwrap(), "app novo");
+        assert_eq!(
+            std::fs::read_to_string(instalada.join(ARQUIVOS[1])).unwrap(),
+            "cli nova"
+        );
+        assert_eq!(
+            std::fs::read_dir(&instalada).unwrap().count(),
+            2,
+            "nem .novo nem .velho"
+        );
+        assert!(reg.ler(inst::CHAVE_DESINSTALAR, "DisplayVersion").is_some());
+        // já atualizado, não oferece de novo
+        assert_eq!(verificar_contra(&feed, "9.0.0", false), Ok(Estado::EmDia));
         let _ = std::fs::remove_dir_all(&d);
     }
 

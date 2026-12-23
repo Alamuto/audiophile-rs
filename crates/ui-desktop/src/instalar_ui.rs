@@ -7,11 +7,11 @@
 //!   `--desinstalar-fim PASTA --esperar PID` (um exe não apaga a si mesmo).
 //! - Atualizar: baixa o pacote (conferido pelo SHA-256), extrai e roda o exe novo com `--instalar`.
 //!
-//! Testes de ponta a ponta sem tocar no Windows de verdade: `--registro-falso ARQ.json`,
-//! `--pasta-instalar DIR` e `--atalho ARQ.lnk` (repassados de um passo para o outro).
+//! Testes de ponta a ponta sem tocar no Windows de verdade, só no build com a feature `bancada` (nunca no pacote
+//! publicado): `--registro-falso ARQ.json`, `--pasta-instalar DIR`, `--atalho ARQ.lnk` (repassados de um passo para o
+//! outro) e `--sem-perguntar`. O caminho do pacote até a pasta instalada é testado em `engine::atualizacoes`.
 
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
 
 use engine::atualizacoes::{self as at, Estado};
 use engine::instalar as inst;
@@ -21,47 +21,78 @@ use gpui_kit::Context;
 use crate::app::Casca;
 
 /// Os desvios de teste vindos da linha de comando.
-#[derive(Debug, Default, Clone)]
-pub struct Teste {
-    pub registro: Option<PathBuf>,
-    pub pasta: Option<PathBuf>,
-    pub atalho: Option<PathBuf>,
-}
+#[cfg(feature = "bancada")]
+mod teste {
+    use std::path::PathBuf;
 
-static TESTE: OnceLock<Teste> = OnceLock::new();
+    pub const REGISTRO: &str = "--registro-falso";
+    pub const PASTA: &str = "--pasta-instalar";
+    pub const ATALHO: &str = "--atalho";
 
-pub fn definir_teste(t: Teste) {
-    let _ = TESTE.set(t);
-}
-
-fn teste() -> Teste {
-    TESTE.get().cloned().unwrap_or_default()
-}
-
-/// Os argumentos para repassar a um passo seguinte.
-fn args_teste() -> Vec<String> {
-    let t = teste();
-    let mut a = Vec::new();
-    for (k, v) in [
-        ("--registro-falso", t.registro),
-        ("--pasta-instalar", t.pasta),
-        ("--atalho", t.atalho),
-    ] {
-        if let Some(v) = v {
-            a.push(k.to_string());
-            a.push(v.display().to_string());
-        }
+    pub fn registro() -> Option<PathBuf> {
+        crate::arg(REGISTRO).map(Into::into)
     }
-    a
+
+    pub fn pasta() -> Option<PathBuf> {
+        crate::arg(PASTA).map(Into::into)
+    }
+
+    pub fn atalho() -> Option<PathBuf> {
+        crate::arg(ATALHO).map(Into::into)
+    }
+
+    /// Sem caixas de mensagem, só com o registro de mentira.
+    pub fn sem_perguntar() -> bool {
+        registro().is_some() && crate::tem("--sem-perguntar")
+    }
+
+    /// Os argumentos para repassar a um passo seguinte.
+    pub fn args() -> Vec<String> {
+        let mut a: Vec<String> = [(REGISTRO, registro()), (PASTA, pasta()), (ATALHO, atalho())]
+            .into_iter()
+            .filter_map(|(k, v)| Some([k.to_string(), v?.display().to_string()]))
+            .flatten()
+            .collect();
+        if sem_perguntar() {
+            a.push("--sem-perguntar".into());
+        }
+        a
+    }
+}
+
+/// O programa publicado não tem desvio nenhum.
+#[cfg(not(feature = "bancada"))]
+mod teste {
+    use std::path::PathBuf;
+
+    pub fn registro() -> Option<PathBuf> {
+        None
+    }
+
+    pub fn pasta() -> Option<PathBuf> {
+        None
+    }
+
+    pub fn atalho() -> Option<PathBuf> {
+        None
+    }
+
+    pub fn sem_perguntar() -> bool {
+        false
+    }
+
+    pub fn args() -> Vec<String> {
+        Vec::new()
+    }
 }
 
 /// Há desvio de teste (o registro de mentira): instalar vale até no modo portátil.
 pub fn em_teste() -> bool {
-    teste().registro.is_some()
+    teste::registro().is_some()
 }
 
 pub fn registro() -> Box<dyn Registro> {
-    match teste().registro {
+    match teste::registro() {
         Some(r) => Box::new(inst::RegistroArquivo::abrir(&r)),
         None => Box::new(RegistroWindows),
     }
@@ -69,14 +100,13 @@ pub fn registro() -> Box<dyn Registro> {
 
 /// Para onde instalar: o desvio de teste, onde já está instalado, ou o padrão.
 pub fn pasta_alvo(reg: &dyn Registro) -> PathBuf {
-    teste()
-        .pasta
+    teste::pasta()
         .or_else(|| inst::instalado_em(reg))
         .unwrap_or_else(inst::pasta_padrao)
 }
 
 fn atalho_alvo() -> Option<PathBuf> {
-    teste().atalho.or_else(inst::atalho_padrao)
+    teste::atalho().or_else(inst::atalho_padrao)
 }
 
 /// Onde está instalado, se este exe roda de lá.
@@ -90,7 +120,7 @@ pub fn rodando_instalado() -> Option<PathBuf> {
 /// Uma caixa de mensagem do Windows (antes de haver janela). `pergunta`: Sim/Não, devolve o Sim.
 pub fn mensagem(texto: &str, erro: bool, pergunta: bool) -> bool {
     // testes de ponta a ponta: sem caixa (só com o registro de mentira), o texto vai para o registro
-    if em_teste() && std::env::args().any(|a| a == "--sem-perguntar") {
+    if teste::sem_perguntar() {
         tracing::info!(texto, "mensagem");
         eprintln!("{texto}");
         return true;
@@ -176,7 +206,7 @@ pub fn rodar_instalar(pid: Option<u32>, repassar: &[String]) -> ! {
                 tracing::warn!(erro = %e, "atalho do Menu Iniciar");
             }
             let mut args: Vec<String> = repassar.to_vec();
-            args.extend(args_teste());
+            args.extend(teste::args());
             args.push("--instalado".into());
             if let Some(a) = &f.antes {
                 args.push("--instalado-de".into());
@@ -229,10 +259,7 @@ pub fn rodar_desinstalar() -> ! {
         "--esperar".into(),
         std::process::id().to_string(),
     ];
-    args.extend(args_teste());
-    if std::env::args().any(|a| a == "--sem-perguntar") {
-        args.push("--sem-perguntar".into());
-    }
+    args.extend(teste::args());
     if !ok || std::process::Command::new(&temp).args(&args).spawn().is_err() {
         mensagem(
             tr!("Não deu para desinstalar (a pasta temporária não aceitou a cópia)."),
@@ -250,7 +277,7 @@ pub fn rodar_desinstalar_fim(pasta: &Path, pid: Option<u32>) -> ! {
     let mut reg = registro();
     let atalho = atalho_alvo();
     let mut falhas = inst::desinstalar(pasta, reg.as_mut(), atalho.as_deref());
-    if teste().registro.is_none()
+    if !em_teste()
         && let Err(e) = reg.apagar_chave(&format!(r"Software\Classes\AppUserModelId\{}", crate::sistema::AUMID))
     {
         falhas.push(e.to_string());
@@ -360,21 +387,13 @@ impl Casca {
             self.avisar(tr!("Não vale no modo portátil"), true);
             return;
         }
-        let pasta = self
-            .motor
-            .locais()
-            .dados
-            .join("atualizacoes")
-            .join(l.versao.replace(['/', '\\', ':'], "_"));
+        let dados = self.motor.locais().dados.clone();
         self.atualizacao = Atualizacao::Baixando;
         cx.notify();
         cx.spawn(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
-                    let zip = at::baixar(&p, &pasta, |_, _| {})?;
-                    at::extrair(&zip, p.sha256.as_deref(), &pasta.join("app"))
-                })
+                .spawn(async move { at::trazer(&p, &dados) })
                 .await;
             let _ = this.update(cx, |me, cx| match r {
                 Ok(exe) => me.passar_para(&exe, cx),
@@ -411,7 +430,7 @@ impl Casca {
             args.push("--portatil".into());
             args.push(p.display().to_string());
         }
-        args.extend(args_teste());
+        args.extend(teste::args());
         match std::process::Command::new(exe).args(&args).spawn() {
             Ok(_) => cx.quit(),
             Err(e) => {
