@@ -335,7 +335,7 @@ fun App() {
         Ui.texto?.let { DialogoTexto(it) }
         var ofertaFechada by remember { mutableStateOf(false) }
         if (estado.pc.escolha.oferta && !ofertaFechada) FolhaOferta20(nav) { ofertaFechada = true }
-        Ui.confirmar?.let { (t, x, a) -> DialogoConfirmar(t, x, a) }
+        Ui.confirmar?.let { DialogoConfirmar(it) }
 
         app.audiophile.Feedback.previa?.let { FolhaPrevia(it) }
 

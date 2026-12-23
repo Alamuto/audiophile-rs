@@ -113,7 +113,7 @@ class Principal : ComponentActivity() {
         when {
             dados?.scheme == "audiophile" -> {
                 Ui.pendente = { Ui.nav?.irPc() }
-                estado.pc.parear(dados.toString()) { erro -> Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC.")) }
+                estado.pc.pedirParaParear(dados.toString(), OrigemDoConvite.Link) { erro -> Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC.")) }
             }
             i.action == "app.audiophile.EMBARALHAR" ->
                 estado.aoCarregar { c -> estado.tocador.tocar(c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem(tr("Embaralhando"), tr("Todas as faixas"))); Ui.player = true }

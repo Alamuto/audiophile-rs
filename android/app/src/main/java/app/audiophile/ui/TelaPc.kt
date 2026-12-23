@@ -205,15 +205,14 @@ private fun Parear(nav: Navegacao) {
             val colado = cb.primaryClip?.getItemAt(0)?.text?.toString()?.takeIf { it.startsWith("audiophile:") } ?: ""
             Ui.texto =
                 PedidoTexto(tr("Link do PC"), colado, tr("Parear")) { link ->
-                    pareando = true
-                    estado.pc.parear(link) {
+                    estado.pc.pedirParaParear(link, OrigemDoConvite.Colado, { pareando = true }) {
                         pareando = false
                         erro = it
                     }
                 }
         }
         Spacer(Modifier.height(Tokens.x2))
-        Texto(tr("Ou toque no link do QR com a câmera do sistema: o app abre já pareando."), Tokens.tipoCaption, cores.textFaint, linhas = 2)
+        Texto(tr("Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear."), Tokens.tipoCaption, cores.textFaint, linhas = 2)
         if (pareando) Texto(tr("Pareando…"), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(top = Tokens.x3))
         erro?.let { Texto(it, Tokens.tipoCallout, Tokens.tomError, linhas = 3, modifier = Modifier.padding(top = Tokens.x3)) }
     }

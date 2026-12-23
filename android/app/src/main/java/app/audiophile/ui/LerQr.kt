@@ -72,8 +72,12 @@ fun TelaLerQr(nav: Navegacao) {
                 if (lido || !texto.startsWith("audiophile:")) return@Camera
                 lido = true
                 view.post { view.tato(Tato.Confirmar) }
-                situacao = "Pareando…"
-                estado.pc.parear(texto) { erro ->
+                situacao = tr("Pareando…")
+                // com um PC já pareado há perguntas: elas aparecem sobre a tela de antes, sem a câmera relendo o QR
+                val direto = !estado.pc.pareado
+                if (!direto) nav.voltar()
+                estado.pc.pedirParaParear(texto, OrigemDoConvite.Qr) { erro ->
+                    if (!direto) return@pedirParaParear Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC."))
                     if (erro == null) {
                         Ui.avisar(tr("Pareado. Agora permita este celular no PC."))
                         nav.voltar()

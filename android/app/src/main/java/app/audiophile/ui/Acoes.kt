@@ -524,12 +524,14 @@ fun DialogoTexto(p: PedidoTexto) {
 }
 
 @Composable
-fun DialogoConfirmar(titulo: String, texto: String, acao: () -> Unit) {
-    val fechar = { Ui.confirmar = null }
+fun DialogoConfirmar(p: Triple<String, String, () -> Unit>) {
+    val (titulo, texto, acao) = p
+    // fecha só este: a ação pode ter aberto outra pergunta
+    val fechar = { if (Ui.confirmar === p) Ui.confirmar = null }
     Dialogo(fechar) {
         Texto(titulo, Tokens.tipoTitle2, linhas = 2)
         Spacer(Modifier.height(Tokens.x2))
-        Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 4)
+        Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 6)
         Spacer(Modifier.height(Tokens.x5))
         BotoesDialogo(tr("Cancelar"), tr("Confirmar"), fechar, acao)
     }

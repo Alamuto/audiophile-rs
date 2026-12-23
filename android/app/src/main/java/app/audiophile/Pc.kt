@@ -463,12 +463,21 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     // ── parear ──
 
-    /** Pareia com o link do QR (`audiophile:parear?...`). */
+    /** Pareia com o link do QR (`audiophile:parear?...`), sem perguntar: as telas chamam [pedirParaParear]. */
     fun parear(link: String, aoTerminar: (String?) -> Unit) {
         e.escopo.launch {
             val nome = e.prefs.nomeAparelho.ifBlank { Build.MODEL.ifBlank { tr("Celular") } }
             val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList()) }
             r.onSuccess {
+                val velho = ap
+                // outro PC: a coleção, a escolha e o som do anterior não valem para este
+                if (info?.chave.let { k -> k != null && k != it.aparelho.pc().chave }) {
+                    pedidos = emptyList()
+                    permissoes = emptyList()
+                    escolha.esquecer()
+                    e.streaming.esquecer()
+                }
+                if (velho != null) e.escopo.launch(Dispatchers.IO) { runCatching { velho.fechar() } }
                 ap = it.aparelho
                 meuId = runCatching { it.aparelho.id() }.getOrNull()
                 info = it.aparelho.pc()
