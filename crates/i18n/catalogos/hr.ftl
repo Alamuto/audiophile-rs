@@ -3208,6 +3208,10 @@ t-daf1ff5f = paket ne sadrži audiophile-desktop.exe
 # tr: paket nema valjan potpis izdavača; ništa nije instalirano
 t-0ed47a2c = paket nema valjan potpis izdavača; ništa nije instalirano
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: paket nije noviji od aplikacije; ništa nije instalirano
+t-ccd9e644 = paket nije noviji od aplikacije; ništa nije instalirano
+
 # pt: O arquivo não está mais lá
 # tr: Datoteka više nije tu
 t-ef66dbf0 = Datoteka više nije tu
@@ -3219,6 +3223,10 @@ t-cf52302b = Lažni FLAC-ovi među novim pjesmama: { $n }
 # pt: Verificador
 # tr: Provjera
 t-aafd9c75 = Provjera
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: nije moguće pročitati datoteku s lozinkama ({arquivo}); ništa nije zapisano preko nje
+t-e151c936 = nije moguće pročitati datoteku s lozinkama ({ $arquivo }); ništa nije zapisano preko nje
 
 # pt: a pasta da coleção não está no lugar
 # tr: mapa zbirke nije tamo gdje bi trebala biti
@@ -3239,6 +3247,10 @@ t-199162d3 = Pokreni sa sustavom Windows
 # pt: não achei {nome} em {pasta}
 # tr: nisam pronašao {nome} u {pasta}
 t-1d02b1de = nisam pronašao { $nome } u { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: preuzimanje je stalo: minutu nije stiglo ništa
+t-1fb08718 = preuzimanje je stalo: minutu nije stiglo ništa
 
 # pt: Playlist importada
 # tr: Playlista uvezena
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Preglednik
 # pt: desconhecida
 # tr: nepoznato
 t-bcb5cbed = nepoznato
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: adresa vodi na lokalnu mrežu, a aplikacija preuzima samo s interneta
+t-104ec540 = adresa vodi na lokalnu mrežu, a aplikacija preuzima samo s interneta
 
 # pt: nenhum plugin cuida desse link
 # tr: nijedan dodatak ne obrađuje ovu poveznicu

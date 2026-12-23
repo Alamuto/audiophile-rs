@@ -3208,6 +3208,10 @@ t-daf1ff5f = 套件中沒有 audiophile-desktop.exe
 # tr: 安裝包沒有發布者的有效簽章；未安裝任何內容
 t-0ed47a2c = 安裝包沒有發布者的有效簽章；未安裝任何內容
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: 此套件不比目前的應用程式新；未安裝任何內容
+t-ccd9e644 = 此套件不比目前的應用程式新；未安裝任何內容
+
 # pt: O arquivo não está mais lá
 # tr: 檔案已不在了
 t-ef66dbf0 = 檔案已不在了
@@ -3219,6 +3223,10 @@ t-cf52302b = 新歌中的假 FLAC：{ $n }
 # pt: Verificador
 # tr: 檢查器
 t-aafd9c75 = 檢查器
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: 無法讀取密碼檔案（{arquivo}）；未覆寫其內容
+t-e151c936 = 無法讀取密碼檔案（{ $arquivo }）；未覆寫其內容
 
 # pt: a pasta da coleção não está no lugar
 # tr: 收藏資料夾不在原本的位置
@@ -3239,6 +3247,10 @@ t-199162d3 = 隨 Windows 啟動
 # pt: não achei {nome} em {pasta}
 # tr: 在 {pasta} 中找不到 {nome}
 t-1d02b1de = 在 { $pasta } 中找不到 { $nome }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: 下載已停滯：一分鐘內沒有收到任何資料
+t-1fb08718 = 下載已停滯：一分鐘內沒有收到任何資料
 
 # pt: Playlist importada
 # tr: 播放清單已匯入
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = 瀏覽器
 # pt: desconhecida
 # tr: 未知
 t-bcb5cbed = 未知
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: 此位址指向區域網路，而應用程式只從網際網路下載
+t-104ec540 = 此位址指向區域網路，而應用程式只從網際網路下載
 
 # pt: nenhum plugin cuida desse link
 # tr: 沒有外掛能處理此連結

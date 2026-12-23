@@ -3208,6 +3208,10 @@ t-daf1ff5f = gói không có audiophile-desktop.exe
 # tr: gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
 t-0ed47a2c = gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: gói không mới hơn ứng dụng; chưa cài đặt gì
+t-ccd9e644 = gói không mới hơn ứng dụng; chưa cài đặt gì
+
 # pt: O arquivo não está mais lá
 # tr: Tệp không còn ở đó nữa
 t-ef66dbf0 = Tệp không còn ở đó nữa
@@ -3219,6 +3223,10 @@ t-cf52302b = FLAC giả trong các bài mới: { $n }
 # pt: Verificador
 # tr: Trình kiểm tra
 t-aafd9c75 = Trình kiểm tra
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: không đọc được tệp mật khẩu ({arquivo}); không có gì bị ghi đè
+t-e151c936 = không đọc được tệp mật khẩu ({ $arquivo }); không có gì bị ghi đè
 
 # pt: a pasta da coleção não está no lugar
 # tr: thư mục bộ sưu tập không còn ở đúng chỗ
@@ -3239,6 +3247,10 @@ t-199162d3 = Khởi động cùng Windows
 # pt: não achei {nome} em {pasta}
 # tr: không tìm thấy {nome} trong {pasta}
 t-1d02b1de = không tìm thấy { $nome } trong { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: quá trình tải xuống đã dừng: suốt một phút không nhận được gì
+t-1fb08718 = quá trình tải xuống đã dừng: suốt một phút không nhận được gì
 
 # pt: Playlist importada
 # tr: Đã nhập playlist
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Trình duyệt
 # pt: desconhecida
 # tr: không rõ
 t-bcb5cbed = không rõ
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: địa chỉ trỏ tới mạng nội bộ, còn ứng dụng chỉ tải xuống từ internet
+t-104ec540 = địa chỉ trỏ tới mạng nội bộ, còn ứng dụng chỉ tải xuống từ internet
 
 # pt: nenhum plugin cuida desse link
 # tr: không plugin nào xử lý liên kết này

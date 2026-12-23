@@ -3208,6 +3208,10 @@ t-daf1ff5f = بسته audiophile-desktop.exe را ندارد
 # tr: بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
 t-0ed47a2c = بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: بسته از برنامه جدیدتر نیست؛ چیزی نصب نشد
+t-ccd9e644 = بسته از برنامه جدیدتر نیست؛ چیزی نصب نشد
+
 # pt: O arquivo não está mais lá
 # tr: فایل دیگر آنجا نیست
 t-ef66dbf0 = فایل دیگر آنجا نیست
@@ -3219,6 +3223,10 @@ t-cf52302b = FLAC جعلی بین آهنگ‌های جدید: { $n }
 # pt: Verificador
 # tr: بررسی‌کننده
 t-aafd9c75 = بررسی‌کننده
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: فایل گذرواژه‌ها ({arquivo}) خوانده نشد؛ چیزی روی آن نوشته نشد
+t-e151c936 = فایل گذرواژه‌ها ({ $arquivo }) خوانده نشد؛ چیزی روی آن نوشته نشد
 
 # pt: a pasta da coleção não está no lugar
 # tr: پوشهٔ مجموعه سر جای خودش نیست
@@ -3239,6 +3247,10 @@ t-199162d3 = شروع همراه Windows
 # pt: não achei {nome} em {pasta}
 # tr: {nome} در {pasta} پیدا نشد
 t-1d02b1de = { $nome } در { $pasta } پیدا نشد
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: دانلود متوقف شد: یک دقیقه چیزی نرسید
+t-1fb08718 = دانلود متوقف شد: یک دقیقه چیزی نرسید
 
 # pt: Playlist importada
 # tr: لیست پخش وارد شد
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = مرورگر
 # pt: desconhecida
 # tr: نامشخص
 t-bcb5cbed = نامشخص
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: نشانی به شبکهٔ محلی اشاره می‌کند و برنامه فقط از اینترنت دانلود می‌کند
+t-104ec540 = نشانی به شبکهٔ محلی اشاره می‌کند و برنامه فقط از اینترنت دانلود می‌کند
 
 # pt: nenhum plugin cuida desse link
 # tr: هیچ افزونه‌ای به این پیوند رسیدگی نمی‌کند

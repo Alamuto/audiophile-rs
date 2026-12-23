@@ -3208,6 +3208,10 @@ t-daf1ff5f = пакетът не съдържа audiophile-desktop.exe
 # tr: пакетът няма валиден подпис от издателя; нищо не е инсталирано
 t-0ed47a2c = пакетът няма валиден подпис от издателя; нищо не е инсталирано
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: пакетът не е по-нов от приложението; нищо не беше инсталирано
+t-ccd9e644 = пакетът не е по-нов от приложението; нищо не беше инсталирано
+
 # pt: O arquivo não está mais lá
 # tr: Файлът вече го няма
 t-ef66dbf0 = Файлът вече го няма
@@ -3219,6 +3223,10 @@ t-cf52302b = Фалшиви FLAC сред новите песни: { $n }
 # pt: Verificador
 # tr: Проверка
 t-aafd9c75 = Проверка
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: файлът с паролите ({arquivo}) не можа да се прочете; нищо не беше записано върху него
+t-e151c936 = файлът с паролите ({ $arquivo }) не можа да се прочете; нищо не беше записано върху него
 
 # pt: a pasta da coleção não está no lugar
 # tr: папката на колекцията не е на мястото си
@@ -3239,6 +3247,10 @@ t-199162d3 = Стартиране с Windows
 # pt: não achei {nome} em {pasta}
 # tr: не намерих {nome} в {pasta}
 t-1d02b1de = не намерих { $nome } в { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: изтеглянето спря: цяла минута не пристигна нищо
+t-1fb08718 = изтеглянето спря: цяла минута не пристигна нищо
 
 # pt: Playlist importada
 # tr: Плейлистът е импортиран
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Браузър
 # pt: desconhecida
 # tr: неизвестен
 t-bcb5cbed = неизвестен
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: адресът сочи към локалната мрежа, а приложението изтегля само от интернет
+t-104ec540 = адресът сочи към локалната мрежа, а приложението изтегля само от интернет
 
 # pt: nenhum plugin cuida desse link
 # tr: никоя приставка не обработва тази връзка

@@ -3208,6 +3208,10 @@ t-daf1ff5f = di pakêtê de audiophile-desktop.exe tune ye
 # tr: pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
 t-0ed47a2c = pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: pakêt ji sepanê ne nûtir e; tiştek nehat sazkirin
+t-ccd9e644 = pakêt ji sepanê ne nûtir e; tiştek nehat sazkirin
+
 # pt: O arquivo não está mais lá
 # tr: Pel êdî ne li wir e
 t-ef66dbf0 = Pel êdî ne li wir e
@@ -3219,6 +3223,10 @@ t-cf52302b = FLAC-ên sexte di nav stranên nû de: { $n }
 # pt: Verificador
 # tr: Kontrolker
 t-aafd9c75 = Kontrolker
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: pelê şîfreyan ({arquivo}) nehat xwendin; tiştek li ser wî nehat nivîsandin
+t-e151c936 = pelê şîfreyan ({ $arquivo }) nehat xwendin; tiştek li ser wî nehat nivîsandin
 
 # pt: a pasta da coleção não está no lugar
 # tr: peldanka koleksiyonê ne li cihê xwe ye
@@ -3239,6 +3247,10 @@ t-199162d3 = Bi Windows re dest pê bike
 # pt: não achei {nome} em {pasta}
 # tr: min {nome} di {pasta} de nedît
 t-1d02b1de = min { $nome } di { $pasta } de nedît
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: daxistin rawestiya: deqeyekê tiştek nehat
+t-1fb08718 = daxistin rawestiya: deqeyekê tiştek nehat
 
 # pt: Playlist importada
 # tr: Lîsteya lêdanê hat anîn
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Geroker
 # pt: desconhecida
 # tr: nenas
 t-bcb5cbed = nenas
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: navnîşan tora herêmî nîşan dide, û sepan tenê ji înternetê dadixe
+t-104ec540 = navnîşan tora herêmî nîşan dide, û sepan tenê ji înternetê dadixe
 
 # pt: nenhum plugin cuida desse link
 # tr: tu pêvek bi vê girêdanê re mijûl nabe

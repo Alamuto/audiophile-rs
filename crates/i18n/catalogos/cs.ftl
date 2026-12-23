@@ -3208,6 +3208,10 @@ t-daf1ff5f = balíček neobsahuje audiophile-desktop.exe
 # tr: balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
 t-0ed47a2c = balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: balíček není novější než aplikace; nic nebylo nainstalováno
+t-ccd9e644 = balíček není novější než aplikace; nic nebylo nainstalováno
+
 # pt: O arquivo não está mais lá
 # tr: Soubor už tu není
 t-ef66dbf0 = Soubor už tu není
@@ -3219,6 +3223,10 @@ t-cf52302b = Falešné FLAC mezi novými skladbami: { $n }
 # pt: Verificador
 # tr: Kontrola
 t-aafd9c75 = Kontrola
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: soubor s hesly ({arquivo}) se nepodařilo přečíst; nic do něj nebylo zapsáno
+t-e151c936 = soubor s hesly ({ $arquivo }) se nepodařilo přečíst; nic do něj nebylo zapsáno
 
 # pt: a pasta da coleção não está no lugar
 # tr: složka sbírky není tam, kde má být
@@ -3239,6 +3247,10 @@ t-199162d3 = Spustit s Windows
 # pt: não achei {nome} em {pasta}
 # tr: {nome} se v {pasta} nenašlo
 t-1d02b1de = { $nome } se v { $pasta } nenašlo
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: stahování se zastavilo: minutu nic nepřišlo
+t-1fb08718 = stahování se zastavilo: minutu nic nepřišlo
 
 # pt: Playlist importada
 # tr: Playlist importován
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Prohlížeč
 # pt: desconhecida
 # tr: neznámá
 t-bcb5cbed = neznámá
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: adresa míří do místní sítě a aplikace stahuje jen z internetu
+t-104ec540 = adresa míří do místní sítě a aplikace stahuje jen z internetu
 
 # pt: nenhum plugin cuida desse link
 # tr: tento odkaz žádný plugin neobsluhuje

@@ -3208,6 +3208,10 @@ t-daf1ff5f = le paquet ne contient pas audiophile-desktop.exe
 # tr: le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
 t-0ed47a2c = le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: le paquet n'est pas plus récent que l'application ; rien n'a été installé
+t-ccd9e644 = le paquet n'est pas plus récent que l'application ; rien n'a été installé
+
 # pt: O arquivo não está mais lá
 # tr: Le fichier n'est plus là
 t-ef66dbf0 = Le fichier n'est plus là
@@ -3219,6 +3223,10 @@ t-cf52302b = Faux FLAC parmi les nouveaux morceaux : { $n }
 # pt: Verificador
 # tr: Vérificateur
 t-aafd9c75 = Vérificateur
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: impossible de lire le fichier des mots de passe ({arquivo}) ; rien n'a été écrit par-dessus
+t-e151c936 = impossible de lire le fichier des mots de passe ({ $arquivo }) ; rien n'a été écrit par-dessus
 
 # pt: a pasta da coleção não está no lugar
 # tr: le dossier de la collection n'est pas là où il devrait être
@@ -3239,6 +3247,10 @@ t-199162d3 = Démarrer avec Windows
 # pt: não achei {nome} em {pasta}
 # tr: {nome} introuvable dans {pasta}
 t-1d02b1de = { $nome } introuvable dans { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: le téléchargement s'est arrêté : rien n'est arrivé pendant une minute
+t-1fb08718 = le téléchargement s'est arrêté : rien n'est arrivé pendant une minute
 
 # pt: Playlist importada
 # tr: Playlist importée
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Navigateur
 # pt: desconhecida
 # tr: inconnue
 t-bcb5cbed = inconnue
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: l'adresse pointe vers le réseau local, et l'application ne télécharge que depuis Internet
+t-104ec540 = l'adresse pointe vers le réseau local, et l'application ne télécharge que depuis Internet
 
 # pt: nenhum plugin cuida desse link
 # tr: aucun plugin ne gère ce lien

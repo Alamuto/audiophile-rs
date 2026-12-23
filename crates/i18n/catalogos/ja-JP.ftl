@@ -3208,6 +3208,10 @@ t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 # tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
 t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: パッケージはアプリより新しくありません。何もインストールされませんでした
+t-ccd9e644 = パッケージはアプリより新しくありません。何もインストールされませんでした
+
 # pt: O arquivo não está mais lá
 # tr: ファイルはもうありません
 t-ef66dbf0 = ファイルはもうありません
@@ -3219,6 +3223,10 @@ t-cf52302b = 新しい曲の中の偽 FLAC: { $n }
 # pt: Verificador
 # tr: チェッカー
 t-aafd9c75 = チェッカー
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: パスワードのファイル（{arquivo}）を読み取れませんでした。上書きはしていません
+t-e151c936 = パスワードのファイル（{ $arquivo }）を読み取れませんでした。上書きはしていません
 
 # pt: a pasta da coleção não está no lugar
 # tr: コレクションのフォルダーが正しい場所にありません
@@ -3239,6 +3247,10 @@ t-199162d3 = Windows起動時に開始
 # pt: não achei {nome} em {pasta}
 # tr: {pasta}内に{nome}が見つかりません
 t-1d02b1de = { $pasta }内に{ $nome }が見つかりません
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: ダウンロードが止まりました。1分間何も届きませんでした
+t-1fb08718 = ダウンロードが止まりました。1分間何も届きませんでした
 
 # pt: Playlist importada
 # tr: プレイリストをインポートしました
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = ブラウザー
 # pt: desconhecida
 # tr: 不明
 t-bcb5cbed = 不明
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: アドレスがローカルネットワークを指しています。アプリはインターネットからのみダウンロードします
+t-104ec540 = アドレスがローカルネットワークを指しています。アプリはインターネットからのみダウンロードします
 
 # pt: nenhum plugin cuida desse link
 # tr: このリンクに対応するプラグインがありません

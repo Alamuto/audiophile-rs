@@ -5,7 +5,7 @@ use std::io::{BufRead, BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitStatus, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::mpsc::{RecvTimeoutError, channel};
+use std::sync::mpsc::{RecvTimeoutError, SyncSender, sync_channel};
 use std::time::{Duration, Instant};
 
 use serde_json::Value;
@@ -18,6 +18,10 @@ use super::{Plugin, Plugins};
 const MAX_LINHA: u64 = 1024 * 1024;
 /// O que o programa escreveu antes de sair ainda pode estar chegando.
 const ESVAZIAR: Duration = Duration::from_secs(5);
+/// Linhas à espera de serem lidas: quem escreve mais depressa que isso espera, em vez de encher a memória.
+const LINHAS: usize = 1024;
+/// Arquivos que um trabalho pode dizer que salvou. O maior pedido é um disco; o resto é defeito.
+const MAX_SALVOS: usize = 10_000;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Aviso {
@@ -213,6 +217,8 @@ pub fn rodar(
     }
     let mut cmd = Command::new(p.pasta.join(programa));
     cmd.args(args)
+        .env_clear()
+        .envs(super::ambiente::herdado(std::env::vars_os()))
         .envs(p.ficha.ambiente.iter().map(|(k, x)| (k, preencher(x, &v, None))))
         .env("AUDIOPHILE_EVENTS", "1")
         .env("AUDIOPHILE_VERSION", env!("CARGO_PKG_VERSION"))
@@ -231,7 +237,7 @@ pub fn rodar(
             .env("FLACORA_RATE_LIMIT_BPS", limite.to_string());
     }
     let mut proc = Processo::abrir(&mut cmd).map_err(falha)?;
-    let (tx, rx) = channel();
+    let (tx, rx) = sync_channel(LINHAS);
     if let Some(s) = proc.filho.stdout.take() {
         ler_saida(s, tx.clone());
     }
@@ -269,12 +275,14 @@ pub fn rodar(
             Ok(l) => {
                 let a = ler_linha(&l);
                 match &a {
-                    Aviso::Salvo(c) => salvos.push(c.clone()),
+                    Aviso::Salvo(c) if salvos.len() < MAX_SALVOS => salvos.push(c.clone()),
                     Aviso::Erro(e) => erro = Some(e.clone()),
                     // quem não fala o protocolo costuma escrever o motivo e os arquivos assim
                     Aviso::Registro(l) => {
                         if let Some(c) = salvo_escrito(l) {
-                            ditos.push(c);
+                            if ditos.len() < MAX_SALVOS {
+                                ditos.push(c);
+                            }
                         } else if erro.is_none() {
                             let motivo = l.trim().strip_prefix("Error:").map(str::trim);
                             erro = motivo.filter(|m| !m.is_empty()).map(str::to_owned);
@@ -319,7 +327,7 @@ fn salvo_escrito(l: &str) -> Option<PathBuf> {
     (!c.is_empty()).then(|| c.into())
 }
 
-fn ler_saida(s: impl Read + Send + 'static, tx: std::sync::mpsc::Sender<String>) {
+fn ler_saida(s: impl Read + Send + 'static, tx: SyncSender<String>) {
     std::thread::spawn(move || {
         let mut r = BufReader::new(s);
         let mut b = Vec::new();

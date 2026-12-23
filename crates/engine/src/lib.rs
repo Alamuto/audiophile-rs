@@ -17,6 +17,7 @@ pub mod guia;
 pub mod historia;
 pub mod imagens;
 pub mod instalar;
+mod leitura;
 pub mod letras;
 pub mod logs;
 pub mod migracao;

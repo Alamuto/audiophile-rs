@@ -3208,6 +3208,10 @@ t-daf1ff5f = pakette audiophile-desktop.exe yok
 # tr: paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
 t-0ed47a2c = paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: paket uygulamadan daha yeni değil; hiçbir şey yüklenmedi
+t-ccd9e644 = paket uygulamadan daha yeni değil; hiçbir şey yüklenmedi
+
 # pt: O arquivo não está mais lá
 # tr: Dosya artık orada değil
 t-ef66dbf0 = Dosya artık orada değil
@@ -3219,6 +3223,10 @@ t-cf52302b = Yeni parçalar arasında sahte FLAC: { $n }
 # pt: Verificador
 # tr: Denetleyici
 t-aafd9c75 = Denetleyici
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: parola dosyası okunamadı ({arquivo}); üzerine hiçbir şey yazılmadı
+t-e151c936 = parola dosyası okunamadı ({ $arquivo }); üzerine hiçbir şey yazılmadı
 
 # pt: a pasta da coleção não está no lugar
 # tr: koleksiyon klasörü olması gereken yerde değil
@@ -3239,6 +3247,10 @@ t-199162d3 = Windows ile başlat
 # pt: não achei {nome} em {pasta}
 # tr: {nome} {pasta} içinde bulunamadı
 t-1d02b1de = { $nome } { $pasta } içinde bulunamadı
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: indirme durdu: bir dakika boyunca hiçbir şey gelmedi
+t-1fb08718 = indirme durdu: bir dakika boyunca hiçbir şey gelmedi
 
 # pt: Playlist importada
 # tr: Çalma listesi içe aktarıldı
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Tarayıcı
 # pt: desconhecida
 # tr: bilinmeyen
 t-bcb5cbed = bilinmeyen
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: adres yerel ağı gösteriyor; uygulama yalnızca internetten indirir
+t-104ec540 = adres yerel ağı gösteriyor; uygulama yalnızca internetten indirir
 
 # pt: nenhum plugin cuida desse link
 # tr: bu bağlantıyla ilgilenen eklenti yok

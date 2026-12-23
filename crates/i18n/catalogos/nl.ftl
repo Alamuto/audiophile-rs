@@ -3208,6 +3208,10 @@ t-daf1ff5f = het pakket bevat audiophile-desktop.exe niet
 # tr: het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 t-0ed47a2c = het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: het pakket is niet nieuwer dan de app; er is niets geïnstalleerd
+t-ccd9e644 = het pakket is niet nieuwer dan de app; er is niets geïnstalleerd
+
 # pt: O arquivo não está mais lá
 # tr: Het bestand is er niet meer
 t-ef66dbf0 = Het bestand is er niet meer
@@ -3219,6 +3223,10 @@ t-cf52302b = Nep-FLAC's tussen de nieuwe nummers: { $n }
 # pt: Verificador
 # tr: Controle
 t-aafd9c75 = Controle
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: kan het wachtwoordbestand ({arquivo}) niet lezen; het is niet overschreven
+t-e151c936 = kan het wachtwoordbestand ({ $arquivo }) niet lezen; het is niet overschreven
 
 # pt: a pasta da coleção não está no lugar
 # tr: de collectiemap staat niet op de goede plek
@@ -3239,6 +3247,10 @@ t-199162d3 = Starten met Windows
 # pt: não achei {nome} em {pasta}
 # tr: {nome} niet gevonden in {pasta}
 t-1d02b1de = { $nome } niet gevonden in { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: de download is stilgevallen: er kwam een minuut lang niets binnen
+t-1fb08718 = de download is stilgevallen: er kwam een minuut lang niets binnen
 
 # pt: Playlist importada
 # tr: Afspeellijst geïmporteerd
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Browser
 # pt: desconhecida
 # tr: onbekend
 t-bcb5cbed = onbekend
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: het adres verwijst naar het lokale netwerk, en de app downloadt alleen van internet
+t-104ec540 = het adres verwijst naar het lokale netwerk, en de app downloadt alleen van internet
 
 # pt: nenhum plugin cuida desse link
 # tr: geen enkele plug-in behandelt deze link

@@ -3208,6 +3208,10 @@ t-daf1ff5f = paketet innehåller inte audiophile-desktop.exe
 # tr: paketet saknar giltig signatur från utgivaren; inget installerades
 t-0ed47a2c = paketet saknar giltig signatur från utgivaren; inget installerades
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: paketet är inte nyare än appen; inget installerades
+t-ccd9e644 = paketet är inte nyare än appen; inget installerades
+
 # pt: O arquivo não está mais lá
 # tr: Filen finns inte längre
 t-ef66dbf0 = Filen finns inte längre
@@ -3219,6 +3223,10 @@ t-cf52302b = Falska FLAC bland de nya låtarna: { $n }
 # pt: Verificador
 # tr: Granskaren
 t-aafd9c75 = Granskaren
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: det gick inte att läsa lösenordsfilen ({arquivo}); inget skrevs över den
+t-e151c936 = det gick inte att läsa lösenordsfilen ({ $arquivo }); inget skrevs över den
 
 # pt: a pasta da coleção não está no lugar
 # tr: samlingsmappen är inte där den ska vara
@@ -3239,6 +3247,10 @@ t-199162d3 = Starta med Windows
 # pt: não achei {nome} em {pasta}
 # tr: hittade inte {nome} i {pasta}
 t-1d02b1de = hittade inte { $nome } i { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: nedladdningen stannade: inget kom fram på en minut
+t-1fb08718 = nedladdningen stannade: inget kom fram på en minut
 
 # pt: Playlist importada
 # tr: Spellistan importerades
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Webbläsare
 # pt: desconhecida
 # tr: okänd
 t-bcb5cbed = okänd
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: adressen pekar på det lokala nätverket, och appen laddar bara ner från internet
+t-104ec540 = adressen pekar på det lokala nätverket, och appen laddar bara ner från internet
 
 # pt: nenhum plugin cuida desse link
 # tr: inget tillägg hanterar den här länken

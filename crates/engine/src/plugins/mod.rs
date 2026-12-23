@@ -4,12 +4,14 @@
 //! [`regras`], um arquivo de dados. Um plugin é um programa de terceiros rodando com os direitos da pessoa:
 //! instalar é sempre um pedido dela, e as regras leem o que ele declara, não o que ele faz por dentro.
 
+mod ambiente;
 pub mod bloqueio;
 pub mod estado;
 pub mod ficha;
 pub mod fonte;
 pub mod navegador;
 mod processo;
+mod rede_publica;
 pub mod regras;
 mod retomar;
 pub mod rodar;

@@ -3205,6 +3205,10 @@ t-daf1ff5f = the package does not contain audiophile-desktop.exe
 # tr: the package has no valid signature from the publisher; nothing was installed
 t-0ed47a2c = the package has no valid signature from the publisher; nothing was installed
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: the package is not newer than the app; nothing was installed
+t-ccd9e644 = the package is not newer than the app; nothing was installed
+
 # pt: O arquivo não está mais lá
 # tr: The file is no longer there
 t-ef66dbf0 = The file is no longer there
@@ -3216,6 +3220,10 @@ t-cf52302b = Fake FLACs among the new tracks: { $n }
 # pt: Verificador
 # tr: Checker
 t-aafd9c75 = Checker
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: couldn't read the passwords file ({arquivo}); nothing was written over it
+t-e151c936 = couldn't read the passwords file ({ $arquivo }); nothing was written over it
 
 # pt: a pasta da coleção não está no lugar
 # tr: the collection folder is not where it should be
@@ -3236,6 +3244,10 @@ t-199162d3 = Start with Windows
 # pt: não achei {nome} em {pasta}
 # tr: couldn't find {nome} in {pasta}
 t-1d02b1de = couldn't find { $nome } in { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: the download stalled: nothing arrived for a minute
+t-1fb08718 = the download stalled: nothing arrived for a minute
 
 # pt: Playlist importada
 # tr: Playlist imported
@@ -3924,6 +3936,10 @@ t-f9f2cc02 = Browser
 # pt: desconhecida
 # tr: unknown
 t-bcb5cbed = unknown
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: the address points to the local network, and the app only downloads from the internet
+t-104ec540 = the address points to the local network, and the app only downloads from the internet
 
 # pt: nenhum plugin cuida desse link
 # tr: no plugin handles this link

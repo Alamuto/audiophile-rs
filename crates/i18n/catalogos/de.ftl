@@ -3208,6 +3208,10 @@ t-daf1ff5f = das Paket enthält die Datei audiophile-desktop.exe nicht
 # tr: Das Paket hat keine gültige Signatur des Herausgebers; nichts wurde installiert
 t-0ed47a2c = Das Paket hat keine gültige Signatur des Herausgebers; nichts wurde installiert
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: das Paket ist nicht neuer als die App; es wurde nichts installiert
+t-ccd9e644 = das Paket ist nicht neuer als die App; es wurde nichts installiert
+
 # pt: O arquivo não está mais lá
 # tr: Die Datei ist nicht mehr da
 t-ef66dbf0 = Die Datei ist nicht mehr da
@@ -3219,6 +3223,10 @@ t-cf52302b = Falsche FLACs unter den neuen Titeln: { $n }
 # pt: Verificador
 # tr: Prüfer
 t-aafd9c75 = Prüfer
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: die Passwortdatei ({arquivo}) konnte nicht gelesen werden; sie wurde nicht überschrieben
+t-e151c936 = die Passwortdatei ({ $arquivo }) konnte nicht gelesen werden; sie wurde nicht überschrieben
 
 # pt: a pasta da coleção não está no lugar
 # tr: der Sammlungsordner ist nicht dort, wo er sein sollte
@@ -3239,6 +3247,10 @@ t-199162d3 = Mit Windows starten
 # pt: não achei {nome} em {pasta}
 # tr: {nome} wurde in {pasta} nicht gefunden
 t-1d02b1de = { $nome } wurde in { $pasta } nicht gefunden
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: der Download ist stehen geblieben: eine Minute lang kam nichts an
+t-1fb08718 = der Download ist stehen geblieben: eine Minute lang kam nichts an
 
 # pt: Playlist importada
 # tr: Playlist importiert
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Browser
 # pt: desconhecida
 # tr: unbekannt
 t-bcb5cbed = unbekannt
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: die Adresse zeigt auf das lokale Netzwerk, und die App lädt nur aus dem Internet herunter
+t-104ec540 = die Adresse zeigt auf das lokale Netzwerk, und die App lädt nur aus dem Internet herunter
 
 # pt: nenhum plugin cuida desse link
 # tr: kein Plugin ist für diesen Link zuständig

@@ -3208,6 +3208,10 @@ t-daf1ff5f = 패키지에 audiophile-desktop.exe가 없어요
 # tr: 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 t-0ed47a2c = 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: 패키지가 앱보다 최신이 아닙니다. 아무것도 설치되지 않았습니다
+t-ccd9e644 = 패키지가 앱보다 최신이 아닙니다. 아무것도 설치되지 않았습니다
+
 # pt: O arquivo não está mais lá
 # tr: 파일이 더 이상 없어요
 t-ef66dbf0 = 파일이 더 이상 없어요
@@ -3219,6 +3223,10 @@ t-cf52302b = 새 곡 중 가짜 FLAC: { $n }
 # pt: Verificador
 # tr: 검사기
 t-aafd9c75 = 검사기
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: 비밀번호 파일({arquivo})을 읽을 수 없습니다. 덮어쓰지 않았습니다
+t-e151c936 = 비밀번호 파일({ $arquivo })을 읽을 수 없습니다. 덮어쓰지 않았습니다
 
 # pt: a pasta da coleção não está no lugar
 # tr: 컬렉션 폴더가 있어야 할 곳에 없어요
@@ -3239,6 +3247,10 @@ t-199162d3 = Windows 시작 시 실행
 # pt: não achei {nome} em {pasta}
 # tr: {pasta}에서 {nome}을(를) 찾지 못했어요
 t-1d02b1de = { $pasta }에서 { $nome }을(를) 찾지 못했어요
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: 다운로드가 멈췄습니다. 1분 동안 아무것도 받지 못했습니다
+t-1fb08718 = 다운로드가 멈췄습니다. 1분 동안 아무것도 받지 못했습니다
 
 # pt: Playlist importada
 # tr: 재생목록을 가져왔어요
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = 브라우저
 # pt: desconhecida
 # tr: 알 수 없음
 t-bcb5cbed = 알 수 없음
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: 주소가 로컬 네트워크를 가리킵니다. 앱은 인터넷에서만 다운로드합니다
+t-104ec540 = 주소가 로컬 네트워크를 가리킵니다. 앱은 인터넷에서만 다운로드합니다
 
 # pt: nenhum plugin cuida desse link
 # tr: 이 링크를 처리하는 플러그인이 없습니다

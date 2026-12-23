@@ -3208,6 +3208,10 @@ t-daf1ff5f = בחבילה אין את audiophile-desktop.exe
 # tr: לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
 t-0ed47a2c = לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: החבילה אינה חדשה יותר מהיישום; דבר לא הותקן
+t-ccd9e644 = החבילה אינה חדשה יותר מהיישום; דבר לא הותקן
+
 # pt: O arquivo não está mais lá
 # tr: הקובץ כבר לא שם
 t-ef66dbf0 = הקובץ כבר לא שם
@@ -3219,6 +3223,10 @@ t-cf52302b = FLAC מזויפים בין השירים החדשים: { $n }
 # pt: Verificador
 # tr: בודק
 t-aafd9c75 = בודק
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: לא ניתן לקרוא את קובץ הסיסמאות ({arquivo}); דבר לא נכתב עליו
+t-e151c936 = לא ניתן לקרוא את קובץ הסיסמאות ({ $arquivo }); דבר לא נכתב עליו
 
 # pt: a pasta da coleção não está no lugar
 # tr: תיקיית האוסף לא נמצאת במקום שלה
@@ -3239,6 +3247,10 @@ t-199162d3 = הפעלה עם Windows
 # pt: não achei {nome} em {pasta}
 # tr: לא מצאתי את {nome} ב-{pasta}
 t-1d02b1de = לא מצאתי את { $nome } ב-{ $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: ההורדה נעצרה: במשך דקה לא הגיע דבר
+t-1fb08718 = ההורדה נעצרה: במשך דקה לא הגיע דבר
 
 # pt: Playlist importada
 # tr: הפלייליסט יובא
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = דפדפן
 # pt: desconhecida
 # tr: לא ידוע
 t-bcb5cbed = לא ידוע
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: הכתובת מצביעה על הרשת המקומית, והיישום מוריד רק מהאינטרנט
+t-104ec540 = הכתובת מצביעה על הרשת המקומית, והיישום מוריד רק מהאינטרנט
 
 # pt: nenhum plugin cuida desse link
 # tr: אין תוסף שמטפל בקישור הזה

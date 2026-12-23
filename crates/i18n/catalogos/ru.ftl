@@ -3208,6 +3208,10 @@ t-daf1ff5f = в пакете нет audiophile-desktop.exe
 # tr: у пакета нет действительной подписи издателя; ничего не установлено
 t-0ed47a2c = у пакета нет действительной подписи издателя; ничего не установлено
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: пакет не новее приложения; ничего не установлено
+t-ccd9e644 = пакет не новее приложения; ничего не установлено
+
 # pt: O arquivo não está mais lá
 # tr: Файла больше нет
 t-ef66dbf0 = Файла больше нет
@@ -3219,6 +3223,10 @@ t-cf52302b = Поддельные FLAC среди новых треков: { $n 
 # pt: Verificador
 # tr: Проверка
 t-aafd9c75 = Проверка
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: не удалось прочитать файл с паролями ({arquivo}); поверх него ничего не записано
+t-e151c936 = не удалось прочитать файл с паролями ({ $arquivo }); поверх него ничего не записано
 
 # pt: a pasta da coleção não está no lugar
 # tr: папка коллекции не на месте
@@ -3239,6 +3247,10 @@ t-199162d3 = Запускать вместе с Windows
 # pt: não achei {nome} em {pasta}
 # tr: не удалось найти {nome} в {pasta}
 t-1d02b1de = не удалось найти { $nome } в { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: загрузка остановилась: за минуту ничего не пришло
+t-1fb08718 = загрузка остановилась: за минуту ничего не пришло
 
 # pt: Playlist importada
 # tr: Плейлист импортирован
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Браузер
 # pt: desconhecida
 # tr: неизвестно
 t-bcb5cbed = неизвестно
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: адрес ведёт в локальную сеть, а приложение загружает только из интернета
+t-104ec540 = адрес ведёт в локальную сеть, а приложение загружает только из интернета
 
 # pt: nenhum plugin cuida desse link
 # tr: ни один плагин не обрабатывает эту ссылку

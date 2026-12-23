@@ -3208,6 +3208,10 @@ t-daf1ff5f = الحزمة لا تحتوي على audiophile-desktop.exe
 # tr: الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
 t-0ed47a2c = الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: الحزمة ليست أحدث من التطبيق؛ لم يُثبَّت شيء
+t-ccd9e644 = الحزمة ليست أحدث من التطبيق؛ لم يُثبَّت شيء
+
 # pt: O arquivo não está mais lá
 # tr: الملف لم يعد موجودًا
 t-ef66dbf0 = الملف لم يعد موجودًا
@@ -3219,6 +3223,10 @@ t-cf52302b = ملفات FLAC مزيفة بين الأغاني الجديدة: { 
 # pt: Verificador
 # tr: الفاحص
 t-aafd9c75 = الفاحص
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: تعذّرت قراءة ملف كلمات المرور ({arquivo})؛ لم يُكتب فوقه شيء
+t-e151c936 = تعذّرت قراءة ملف كلمات المرور ({ $arquivo })؛ لم يُكتب فوقه شيء
 
 # pt: a pasta da coleção não está no lugar
 # tr: المجلد الخاص بالمجموعة ليس في مكانه
@@ -3239,6 +3247,10 @@ t-199162d3 = التشغيل مع Windows
 # pt: não achei {nome} em {pasta}
 # tr: لم أجد {nome} في {pasta}
 t-1d02b1de = لم أجد { $nome } في { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: توقّف التنزيل: لم يصل شيء لمدة دقيقة
+t-1fb08718 = توقّف التنزيل: لم يصل شيء لمدة دقيقة
 
 # pt: Playlist importada
 # tr: تم استيراد قائمة التشغيل
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = المتصفح
 # pt: desconhecida
 # tr: غير معروف
 t-bcb5cbed = غير معروف
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: العنوان يشير إلى الشبكة المحلية، والتطبيق لا ينزّل إلا من الإنترنت
+t-104ec540 = العنوان يشير إلى الشبكة المحلية، والتطبيق لا ينزّل إلا من الإنترنت
 
 # pt: nenhum plugin cuida desse link
 # tr: لا توجد إضافة تتعامل مع هذا الرابط

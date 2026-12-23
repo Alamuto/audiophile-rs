@@ -3208,6 +3208,10 @@ t-daf1ff5f = o pacote não contém o audiophile-desktop.exe
 # tr: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 t-0ed47a2c = o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: o pacote não é mais recente do que a aplicação; nada foi instalado
+t-ccd9e644 = o pacote não é mais recente do que a aplicação; nada foi instalado
+
 # pt: O arquivo não está mais lá
 # tr: O ficheiro já não está lá
 t-ef66dbf0 = O ficheiro já não está lá
@@ -3219,6 +3223,10 @@ t-cf52302b = FLAC falsos entre as músicas novas: { $n }
 # pt: Verificador
 # tr: Verificador
 t-aafd9c75 = Verificador
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: não foi possível ler o ficheiro das palavras-passe ({arquivo}); nada foi gravado por cima dele
+t-e151c936 = não foi possível ler o ficheiro das palavras-passe ({ $arquivo }); nada foi gravado por cima dele
 
 # pt: a pasta da coleção não está no lugar
 # tr: a pasta da coleção não está onde deveria
@@ -3239,6 +3247,10 @@ t-199162d3 = Iniciar com o Windows
 # pt: não achei {nome} em {pasta}
 # tr: não foi possível encontrar {nome} em {pasta}
 t-1d02b1de = não foi possível encontrar { $nome } em { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: a transferência parou: não chegou nada durante um minuto
+t-1fb08718 = a transferência parou: não chegou nada durante um minuto
 
 # pt: Playlist importada
 # tr: Playlist importada
@@ -3927,6 +3939,10 @@ t-f9f2cc02 = Navegador
 # pt: desconhecida
 # tr: desconhecida
 t-bcb5cbed = desconhecida
+
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: o endereço aponta para a rede local, e a aplicação só transfere da internet
+t-104ec540 = o endereço aponta para a rede local, e a aplicação só transfere da internet
 
 # pt: nenhum plugin cuida desse link
 # tr: nenhum plugin trata desta ligação
