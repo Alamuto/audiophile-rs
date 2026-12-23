@@ -460,10 +460,6 @@ t-d30f9840 = Odbieranie muzyki z komputera
 # tr: Odbieraj z komputera
 t-271e974b = Odbieraj z komputera
 
-# pt: falta menos de 1 min
-# tr: zostało mniej niż 1 min
-t-a54ee4a3 = zostało mniej niż 1 min
-
 # pt: faltam ~{h} h {m} min
 # tr: zostało ~{h} godz. {m} min
 t-119d6d3d = zostało ~{ $h } godz. { $m } min
@@ -4080,6 +4076,66 @@ t-ef004b3c = plik jest poza folderami kolekcji
 # tr: {a0} nadal jest w koszu aplikacji: {e}
 t-7bccf2f5 = { $a0 } nadal jest w koszu aplikacji: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Wyjście nie może być w kolekcji, ani kolekcja w nim
+t-0add6053 = Wyjście nie może być w kolekcji, ani kolekcja w nim
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Wyjście nie może być razem z gotowymi plikami dla telefonu
+t-f0dfdf66 = Wyjście nie może być razem z gotowymi plikami dla telefonu
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Wyjście nie może być w folderze Pobrane: potok złapałby kopie
+t-7cf638f5 = Wyjście nie może być w folderze Pobrane: potok złapałby kopie
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Wybierz folder tylko na muzykę: ten zawiera też inne twoje rzeczy
+t-5deedb91 = Wybierz folder tylko na muzykę: ten zawiera też inne twoje rzeczy
+
+# pt: Faixas convertidas: {n}
+# tr: Przekonwertowane utwory: {n}
+t-6153e4f3 = Przekonwertowane utwory: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Przekonwertowane utwory: {n}. Nieudane: {f}
+t-58b9b8c8 = Przekonwertowane utwory: { $n }. Nieudane: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Nie przekonwertowano: {n}. {k}: {m}
+t-10af62e0 = Nie przekonwertowano: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows nie pozwala zapisywać w tym folderze
+t-e7c5a970 = Windows nie pozwala zapisywać w tym folderze
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Inne wyjście już używa tego folderu albo jakiegoś w nim
+t-a298aac7 = Inne wyjście już używa tego folderu albo jakiegoś w nim
+
+# pt: Saída {p}
+# tr: Wyjście {p}
+t-bde1e528 = Wyjście { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Wyjście {p}: konwersja wstrzymana
+t-e619759a = Wyjście { $p }: konwersja wstrzymana
+
+# pt: a pasta da saída não está no lugar
+# tr: folder wyjścia nie jest na swoim miejscu
+t-e27a4f52 = folder wyjścia nie jest na swoim miejscu
+
+# pt: a saída não existe mais
+# tr: wyjście już nie istnieje
+t-cc9dfb08 = wyjście już nie istnieje
+
+# pt: erro inesperado
+# tr: nieoczekiwany błąd
+t-7f8b754b = nieoczekiwany błąd
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: na dysku wyjścia brakuje miejsca: zwolnij je i wznów
+t-0e661c1a = na dysku wyjścia brakuje miejsca: zwolnij je i wznów
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: klucz API jest nieprawidłowy: sprawdź go na last.fm/api/accounts
 t-52a2e9b4 = klucz API jest nieprawidłowy: sprawdź go na last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Przejrzyj wszystkie
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Przeglądy odrzucone: pliki zostają bez zmian
 t-6750deae = Przeglądy odrzucone: pliki zostają bez zmian
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Wyjście usunięte z listy. Pliki zostają w folderze
+t-237fa683 = Wyjście usunięte z listy. Pliki zostają w folderze
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Tylko te, które czekają na ciebie. Wishlista, kwarantanna i twoja kolekcja zostają bez zmian.
@@ -8705,10 +8765,6 @@ t-1894f084 = Podświetlaj słowo po słowie
 # tr: Obserwuj foldery
 t-b64083fb = Obserwuj foldery
 
-# pt: Acrescentar uma saída
-# tr: Dodaj wyjście
-t-43480438 = Dodaj wyjście
-
 # pt: Adicionar
 # tr: Dodaj
 t-b04d86b5 = Dodaj
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Osadzona okładka
 # tr: Okładka na ikonie paska zadań
 t-52bffc7a = Okładka na ikonie paska zadań
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Oryginalna okładka zachowuje cały obraz, dobre do archiwum
-t-0b8f289b = Oryginalna okładka zachowuje cały obraz, dobre do archiwum
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Mała okładka, nazwa i elementy sterujące obok siebie
 t-f6739841 = Mała okładka, nazwa i elementy sterujące obok siebie
@@ -9096,10 +9148,6 @@ t-1744711a = Wyłączone: łączą się tylko już sparowane urządzenia
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Wyłączone: MP3 (czasem najlepsza znaleziona wersja) idzie bez zmian, bez dalszej utraty jakości
 t-51f14abd = Wyłączone: MP3 (czasem najlepsza znaleziona wersja) idzie bez zmian, bez dalszej utraty jakości
-
-# pt: Desligar esta saída
-# tr: Wyłącz to wyjście
-t-8f277000 = Wyłącz to wyjście
 
 # pt: Destaque
 # tr: Kolor wiodący
@@ -9372,10 +9420,6 @@ t-051d5c16 = Włączone, ale się nie uruchomiło (zobacz log)
 # pt: Ligar IPv6
 # tr: Włącz IPv6
 t-fb395fcd = Włącz IPv6
-
-# pt: Ligar esta saída
-# tr: Włącz to wyjście
-t-e43dc292 = Włącz to wyjście
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Wyższa oś czasu i głośność, łatwiejsze do chwycenia myszą
@@ -9689,10 +9733,6 @@ t-080848de = Porządkuj pliki
 # tr: Porządkuj i konwertuj
 t-361b9cad = Porządkuj i konwertuj
 
-# pt: Original
-# tr: Oryginał
-t-a2fe7692 = Oryginał
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Pobierania w toku wychodzą z {a0} i przechodzą do wewnętrznego folderu aplikacji
 t-c49d20ba = Pobierania w toku wychodzą z { $a0 } i przechodzą do wewnętrznego folderu aplikacji
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Klatki na sekundę
 t-05da61e8 = Klatki na sekundę
 
-# pt: Qualidade e capa
-# tr: Jakość i okładka
-t-e75af6bd = Jakość i okładka
-
 # pt: Qualidade para o celular
 # tr: Jakość dla telefonu
 t-c563844e = Jakość dla telefonu
@@ -9936,10 +9972,6 @@ t-c68b6abe = Wyjście teraz
 # pt: Saída escolhida (desligada agora)
 # tr: Wybrane wyjście (teraz wyłączone)
 t-356e2f5f = Wybrane wyjście (teraz wyłączone)
-
-# pt: Saída {n}
-# tr: Wyjście {n}
-t-c20f0b12 = Wyjście { $n }
 
 # pt: Saídas extras
 # tr: Dodatkowe wyjścia
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Usuń
 # tr: Usuń z kolekcji
 t-a9869760 = Usuń z kolekcji
 
-# pt: Tirar esta saída
-# tr: Usuń to wyjście
-t-f90a44d9 = Usuń to wyjście
-
 # pt: Travar a posição
 # tr: Zablokuj pozycję
 t-eda01912 = Zablokuj pozycję
@@ -10124,10 +10152,6 @@ t-e791dd9d = Jedna obok każdego utworu
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Jeden utwór wygasza się, gdy wchodzi następny. Wyłączone: bez żadnej przerwy
 t-b8a34cfe = Jeden utwór wygasza się, gdy wchodzi następny. Wyłączone: bez żadnej przerwy
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Dodatkowy folder w innym formacie (np. wszystko też w MP3, które gra wszędzie)
-t-8f3617d9 = Dodatkowy folder w innym formacie (np. wszystko też w MP3, które gra wszędzie)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Folder gatunku przed wykonawcą
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Aplikacja używa motywu domyślnego, dopóki tego nie popra
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · odbiera to, co pobierasz, i jest to folder, który udostępnia Soulseek
 t-2047bc87 = { $n } · odbiera to, co pobierasz, i jest to folder, który udostępnia Soulseek
-
-# pt: {p} · desligada
-# tr: {p} · wyłączone
-t-8c40c430 = { $p } · wyłączone
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · to, co pobierzesz, trafia tutaj uporządkowane (zmień w Kolekcji)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } nadmiarowych · zwalnia { $a2 }
 # tr: Najpełniejszy album
 t-a65061be = Najpełniejszy album
 
+# pt:  · falta 1
+# tr:  · brakuje 1
+t-13cb0ce3 = {""} · brakuje 1
+
+# pt:  · faltam {n}
+# tr:  · brakuje {n}
+t-962a95c3 = {""} · brakuje { $n }
+
+# pt:  · tudo em dia
+# tr:  · wszystko aktualne
+t-17461c12 = {""} · wszystko aktualne
+
+# pt:  · {l} livres no disco
+# tr:  · {l} wolnego na dysku
+t-dc28174e = {""} · { $l } wolnego na dysku
+
+# pt:  · {n} para você conferir
+# tr:  · {n} do sprawdzenia
+t-c455fa27 = {""} · { $n } do sprawdzenia
+
+# pt: Acrescentar uma saída
+# tr: Dodaj wyjście
+t-43480438 = Dodaj wyjście
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Usunięto z folderu po konwersji: {a}
+t-09822ef7 = Usunięto z folderu po konwersji: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Każde zamówienie, które potok skończy, trafia też do tego folderu
+t-51eb2693 = Każde zamówienie, które potok skończy, trafia też do tego folderu
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Oryginalna okładka zachowuje cały obraz, dobre do archiwum
+t-0b8f289b = Oryginalna okładka zachowuje cały obraz, dobre do archiwum
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Podobny w folderze: {n}. Bez twojej odpowiedzi nie są konwertowane
+t-b10e4709 = Podobny w folderze: { $n }. Bez twojej odpowiedzi nie są konwertowane
+
+# pt: Começa quando a outra saída terminar
+# tr: Zacznie się, gdy inne wyjście się skończy
+t-7cb90edf = Zacznie się, gdy inne wyjście się skończy
+
+# pt: Comparando a coleção com a pasta…
+# tr: Porównywanie kolekcji z folderem…
+t-b788f47d = Porównywanie kolekcji z folderem…
+
+# pt: Convertendo {n} de {t}
+# tr: Konwertowanie {n} z {t}
+t-e237751f = Konwertowanie { $n } z { $t }
+
+# pt: Converter
+# tr: Konwertuj
+t-d9b78aef = Konwertuj
+
+# pt: Converter as {n}
+# tr: Konwertuj wszystkie {n}
+t-ed226861 = Konwertuj wszystkie { $n }
+
+# pt: Converter o que falta
+# tr: Konwertuj brakujące
+t-ddd7c11f = Konwertuj brakujące
+
+# pt: Converter o que falta…
+# tr: Konwertuj brakujące…
+t-0965e959 = Konwertuj brakujące…
+
+# pt: Converter {n}
+# tr: Konwertuj {n}
+t-f925762b = Konwertuj { $n }
+
+# pt: Esta pasta não serve
+# tr: Ten folder się nie nadaje
+t-e602a4b1 = Ten folder się nie nadaje
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Już w folderze pod inną nazwą lub gdzie indziej, nie będą powtarzane: {n}
+t-0f005313 = Już w folderze pod inną nazwą lub gdzie indziej, nie będą powtarzane: { $n }
+
+# pt: Já tenho
+# tr: Już mam
+t-45adb70b = Już mam
+
+# pt: Já tenho as {n}
+# tr: Mam już wszystkie {n}
+t-811ec5d5 = Mam już wszystkie { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Czytanie muzyki, która już jest w folderze: {n} z {t}
+t-55476375 = Czytanie muzyki, która już jest w folderze: { $n } z { $t }
+
+# pt: Manter em dia
+# tr: Utrzymuj aktualne
+t-f61f96b6 = Utrzymuj aktualne
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Zmienione poza aplikacją i zostają jak są: {n}
+t-c02461e0 = Zmienione poza aplikacją i zostają jak są: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Nie udało się sprawdzić folderu
+t-e57e1ef2 = Nie udało się sprawdzić folderu
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: To, co wrzucisz bezpośrednio do kolekcji, też konwertuje się samo, gdy komputer jest wolny. To, czego brakuje teraz, idzie przez przycisk
+t-68a6c2ff = To, co wrzucisz bezpośrednio do kolekcji, też konwertuje się samo, gdy komputer jest wolny. To, czego brakuje teraz, idzie przez przycisk
+
+# pt: Original
+# tr: Oryginał
+t-a2fe7692 = Oryginał
+
+# pt: Parecida na pasta: {a}
+# tr: Podobny w folderze: {a}
+t-8d36ac37 = Podobny w folderze: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Może się nie zmieścić: konwersja zatrzyma się, gdy dysk będzie prawie pełny, i możesz wznowić później
+t-5c49ce69 = Może się nie zmieścić: konwersja zatrzyma się, gdy dysk będzie prawie pełny, i możesz wznowić później
+
+# pt: Qualidade e capa
+# tr: Jakość i okładka
+t-e75af6bd = Jakość i okładka
+
+# pt: Receber os pedidos novos
+# tr: Odbieraj nowe zamówienia
+t-17199506 = Odbieraj nowe zamówienia
+
+# pt: Refazer com a configuração de agora
+# tr: Zrób ponownie z obecnymi ustawieniami
+t-bd577ea8 = Zrób ponownie z obecnymi ustawieniami
+
+# pt: Refazer {n}
+# tr: Zrób ponownie {n}
+t-99eb29d2 = Zrób ponownie { $n }
+
+# pt: Refazer {n}…
+# tr: Zrób ponownie {n}…
+t-8b950d22 = Zrób ponownie { $n }…
+
+# pt: Retomar
+# tr: Wznów
+t-872e8f6f = Wznów
+
+# pt: Saída {n}
+# tr: Wyjście {n}
+t-c20f0b12 = Wyjście { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Wchodzą tylko te, które aplikacja zrobiła w innym formacie, jakości lub z inną okładką. Każdy zostaje zastąpiony, gdy nowy będzie gotowy
+t-b006921d = Wchodzą tylko te, które aplikacja zrobiła w innym formacie, jakości lub z inną okładką. Każdy zostaje zastąpiony, gdy nowy będzie gotowy
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Usuń to wyjście (pliki zostają)
+t-6c5154b0 = Usuń to wyjście (pliki zostają)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Dodatkowy folder w innym formacie (np. wszystko też w MP3, które gra wszędzie)
+t-8f3617d9 = Dodatkowy folder w innym formacie (np. wszystko też w MP3, które gra wszędzie)
+
+# pt: Vendo o que falta…
+# tr: Sprawdzanie, czego brakuje…
+t-7f3176dd = Sprawdzanie, czego brakuje…
+
+# pt: conferindo…
+# tr: sprawdzam…
+t-e2d7e66e = sprawdzam…
+
+# pt: faixa para converter
+# tr: utwór do konwersji
+t-93fd896a = utwór do konwersji
+
+# pt: faixas para converter
+# tr: utwory do konwersji
+t-bd6b860d = utwory do konwersji
+
+# pt: falta menos de 1 min
+# tr: zostało mniej niż 1 min
+t-a54ee4a3 = zostało mniej niż 1 min
+
+# pt: faltam {t}
+# tr: zostało {t}
+t-5d403b2c = zostało { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · ok. {e}
+t-5b2b2ae0 = { $f } · ok. { $e }
+
+# pt: {n} de {t}
+# tr: {n} z {t}
+t-24749fe0 = { $n } z { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Ostatnia konwersja {q}: {n}
+t-53738f25 = Ostatnia konwersja { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · w kolejce: {a0}
 t-eb31c332 = {""} · w kolejce: { $a0 }
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Sieć
 # pt: Responder a buscas
 # tr: Odpowiadaj na wyszukiwania
 t-9ebbd88d = Odpowiadaj na wyszukiwania
-
-# pt: Retomar
-# tr: Wznów
-t-872e8f6f = Wznów
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Jeśli pytał o Audiophile, pozwól mu. VPN też może blokować odpowiedzi.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: nic nie usunięto, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: nie jest już pokazywany jako duplikat
 t-7301ab8a = { $titulo }: nie jest już pokazywany jako duplikat
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Konwersja anulowana. To, co już przekonwertowano, zostaje w folderze
+t-2926151e = Konwersja anulowana. To, co już przekonwertowano, zostaje w folderze
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Klucz i sekret mają po 32 litery i cyfry. Skopiuj oba ze strony API.

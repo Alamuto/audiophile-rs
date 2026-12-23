@@ -460,10 +460,6 @@ t-d30f9840 = Réception de la musique du PC
 # tr: Recevoir du PC
 t-271e974b = Recevoir du PC
 
-# pt: falta menos de 1 min
-# tr: moins d’1 min restante
-t-a54ee4a3 = moins d’1 min restante
-
 # pt: faltam ~{h} h {m} min
 # tr: ~{h} h {m} min restantes
 t-119d6d3d = ~{ $h } h { $m } min restantes
@@ -4080,6 +4076,66 @@ t-ef004b3c = le fichier est hors des dossiers de la collection
 # tr: {a0} est toujours dans la corbeille de l'app : {e}
 t-7bccf2f5 = { $a0 } est toujours dans la corbeille de l'app : { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: La sortie ne peut pas être dans la collection, ni la collection dedans
+t-0add6053 = La sortie ne peut pas être dans la collection, ni la collection dedans
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: La sortie ne peut pas être avec les fichiers prêts pour le téléphone
+t-f0dfdf66 = La sortie ne peut pas être avec les fichiers prêts pour le téléphone
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: La sortie ne peut pas être dans le dossier Téléchargements : le pipeline reprendrait les copies
+t-7cf638f5 = La sortie ne peut pas être dans le dossier Téléchargements : le pipeline reprendrait les copies
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Choisissez un dossier uniquement pour la musique : celui-ci contient d'autres de vos fichiers
+t-5deedb91 = Choisissez un dossier uniquement pour la musique : celui-ci contient d'autres de vos fichiers
+
+# pt: Faixas convertidas: {n}
+# tr: Pistes converties : {n}
+t-6153e4f3 = Pistes converties : { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Pistes converties : {n}. Échecs : {f}
+t-58b9b8c8 = Pistes converties : { $n }. Échecs : { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Non converties : {n}. {k} : {m}
+t-10af62e0 = Non converties : { $n }. { $k } : { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows ne permet pas d'écrire dans ce dossier
+t-e7c5a970 = Windows ne permet pas d'écrire dans ce dossier
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Une autre sortie utilise déjà ce dossier, ou un dossier qu'il contient
+t-a298aac7 = Une autre sortie utilise déjà ce dossier, ou un dossier qu'il contient
+
+# pt: Saída {p}
+# tr: Sortie {p}
+t-bde1e528 = Sortie { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Sortie {p} : conversion en pause
+t-e619759a = Sortie { $p } : conversion en pause
+
+# pt: a pasta da saída não está no lugar
+# tr: le dossier de sortie n'est plus à sa place
+t-e27a4f52 = le dossier de sortie n'est plus à sa place
+
+# pt: a saída não existe mais
+# tr: la sortie n'existe plus
+t-cc9dfb08 = la sortie n'existe plus
+
+# pt: erro inesperado
+# tr: erreur inattendue
+t-7f8b754b = erreur inattendue
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: plus assez de place sur le disque de la sortie : libérez de l'espace et reprenez
+t-0e661c1a = plus assez de place sur le disque de la sortie : libérez de l'espace et reprenez
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: la clé d’API n’est pas valide : vérifiez-la sur last.fm/api/accounts
 t-52a2e9b4 = la clé d’API n’est pas valide : vérifiez-la sur last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Tout revoir
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Révisions abandonnées : les fichiers restent tels quels
 t-6750deae = Révisions abandonnées : les fichiers restent tels quels
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Sortie retirée de la liste. Les fichiers restent dans le dossier
+t-237fa683 = Sortie retirée de la liste. Les fichiers restent dans le dossier
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Seulement celles qui vous attendent. La liste de souhaits, la quarantaine et votre collection restent telles quelles.
@@ -8705,10 +8765,6 @@ t-1894f084 = Illuminer mot par mot
 # tr: Surveiller les dossiers
 t-b64083fb = Surveiller les dossiers
 
-# pt: Acrescentar uma saída
-# tr: Ajouter une sortie
-t-43480438 = Ajouter une sortie
-
 # pt: Adicionar
 # tr: Ajouter
 t-b04d86b5 = Ajouter
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Pochette intégrée
 # tr: Pochette sur l'icône de la barre des tâches
 t-52bffc7a = Pochette sur l'icône de la barre des tâches
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: La pochette d'origine garde l'image entière, idéal pour archiver
-t-0b8f289b = La pochette d'origine garde l'image entière, idéal pour archiver
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Petite pochette, nom et commandes côte à côte
 t-f6739841 = Petite pochette, nom et commandes côte à côte
@@ -9096,10 +9148,6 @@ t-1744711a = Désactivé, seuls les appareils déjà associés se connectent
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Désactivé : un MP3 (parfois la meilleure édition trouvée) passe tel quel, sans perdre plus de qualité
 t-51f14abd = Désactivé : un MP3 (parfois la meilleure édition trouvée) passe tel quel, sans perdre plus de qualité
-
-# pt: Desligar esta saída
-# tr: Désactiver cette sortie
-t-8f277000 = Désactiver cette sortie
 
 # pt: Destaque
 # tr: Accent
@@ -9372,10 +9420,6 @@ t-051d5c16 = Activé, mais n'a pas démarré (voir le journal)
 # pt: Ligar IPv6
 # tr: Activer l'IPv6
 t-fb395fcd = Activer l'IPv6
-
-# pt: Ligar esta saída
-# tr: Activer cette sortie
-t-e43dc292 = Activer cette sortie
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Chronologie et volume plus hauts, plus faciles à saisir avec la souris
@@ -9689,10 +9733,6 @@ t-080848de = Organiser les fichiers
 # tr: Organiser et convertir
 t-361b9cad = Organiser et convertir
 
-# pt: Original
-# tr: Original
-t-a2fe7692 = Original
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Les téléchargements en cours quittent {a0} et passent dans un dossier interne de l'application
 t-c49d20ba = Les téléchargements en cours quittent { $a0 } et passent dans un dossier interne de l'application
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Images par seconde
 t-05da61e8 = Images par seconde
 
-# pt: Qualidade e capa
-# tr: Qualité et pochette
-t-e75af6bd = Qualité et pochette
-
 # pt: Qualidade para o celular
 # tr: Qualité pour le téléphone
 t-c563844e = Qualité pour le téléphone
@@ -9936,10 +9972,6 @@ t-c68b6abe = Sortie actuelle
 # pt: Saída escolhida (desligada agora)
 # tr: Sortie choisie (désactivée pour l'instant)
 t-356e2f5f = Sortie choisie (désactivée pour l'instant)
-
-# pt: Saída {n}
-# tr: Sortie {n}
-t-c20f0b12 = Sortie { $n }
 
 # pt: Saídas extras
 # tr: Sorties supplémentaires
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Retirer
 # tr: Retirer de la collection
 t-a9869760 = Retirer de la collection
 
-# pt: Tirar esta saída
-# tr: Supprimer cette sortie
-t-f90a44d9 = Supprimer cette sortie
-
 # pt: Travar a posição
 # tr: Verrouiller la position
 t-eda01912 = Verrouiller la position
@@ -10124,10 +10152,6 @@ t-e791dd9d = Une à côté de chaque titre
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Un titre s'estompe pendant que le suivant arrive. Désactivé : aucune coupure
 t-b8a34cfe = Un titre s'estompe pendant que le suivant arrive. Désactivé : aucune coupure
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Un dossier de plus, dans un autre format (ex. : tout aussi en MP3, qui se lit partout)
-t-8f3617d9 = Un dossier de plus, dans un autre format (ex. : tout aussi en MP3, qui se lit partout)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Un dossier de genre avant l'artiste
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. L'app utilise le thème par défaut jusqu'à ce que vous co
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · reçoit ce que vous téléchargez et c'est celui que Soulseek partage
 t-2047bc87 = { $n } · reçoit ce que vous téléchargez et c'est celui que Soulseek partage
-
-# pt: {p} · desligada
-# tr: {p} · désactivée
-t-8c40c430 = { $p } · désactivée
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ce que vous téléchargez arrive ici, classé (à changer dans Collection)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } en trop · libère { $a2 }
 # tr: Album le plus complet
 t-a65061be = Album le plus complet
 
+# pt:  · falta 1
+# tr:  · 1 manquante
+t-13cb0ce3 = {""} · 1 manquante
+
+# pt:  · faltam {n}
+# tr:  · {n} manquantes
+t-962a95c3 = {""} · { $n } manquantes
+
+# pt:  · tudo em dia
+# tr:  · tout est à jour
+t-17461c12 = {""} · tout est à jour
+
+# pt:  · {l} livres no disco
+# tr:  · {l} libres sur le disque
+t-dc28174e = {""} · { $l } libres sur le disque
+
+# pt:  · {n} para você conferir
+# tr:  · {n} à vérifier
+t-c455fa27 = {""} · { $n } à vérifier
+
+# pt: Acrescentar uma saída
+# tr: Ajouter une sortie
+t-43480438 = Ajouter une sortie
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Supprimée du dossier après conversion : {a}
+t-09822ef7 = Supprimée du dossier après conversion : { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Chaque demande terminée par le pipeline va aussi dans ce dossier
+t-51eb2693 = Chaque demande terminée par le pipeline va aussi dans ce dossier
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: La pochette d'origine garde l'image entière, idéal pour archiver
+t-0b8f289b = La pochette d'origine garde l'image entière, idéal pour archiver
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Avec une semblable dans le dossier : {n}. Sans votre réponse, elles ne sont pas converties
+t-b10e4709 = Avec une semblable dans le dossier : { $n }. Sans votre réponse, elles ne sont pas converties
+
+# pt: Começa quando a outra saída terminar
+# tr: Commence quand l'autre sortie se termine
+t-7cb90edf = Commence quand l'autre sortie se termine
+
+# pt: Comparando a coleção com a pasta…
+# tr: Comparaison de la collection avec le dossier…
+t-b788f47d = Comparaison de la collection avec le dossier…
+
+# pt: Convertendo {n} de {t}
+# tr: Conversion de {n} sur {t}
+t-e237751f = Conversion de { $n } sur { $t }
+
+# pt: Converter
+# tr: Convertir
+t-d9b78aef = Convertir
+
+# pt: Converter as {n}
+# tr: Convertir les {n}
+t-ed226861 = Convertir les { $n }
+
+# pt: Converter o que falta
+# tr: Convertir ce qui manque
+t-ddd7c11f = Convertir ce qui manque
+
+# pt: Converter o que falta…
+# tr: Convertir ce qui manque…
+t-0965e959 = Convertir ce qui manque…
+
+# pt: Converter {n}
+# tr: Convertir {n}
+t-f925762b = Convertir { $n }
+
+# pt: Esta pasta não serve
+# tr: Ce dossier ne convient pas
+t-e602a4b1 = Ce dossier ne convient pas
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Déjà dans le dossier sous un autre nom ou ailleurs, ne seront pas répétées : {n}
+t-0f005313 = Déjà dans le dossier sous un autre nom ou ailleurs, ne seront pas répétées : { $n }
+
+# pt: Já tenho
+# tr: Je l'ai déjà
+t-45adb70b = Je l'ai déjà
+
+# pt: Já tenho as {n}
+# tr: Je les ai déjà toutes ({n})
+t-811ec5d5 = Je les ai déjà toutes ({ $n })
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Lecture de la musique déjà présente dans le dossier : {n} sur {t}
+t-55476375 = Lecture de la musique déjà présente dans le dossier : { $n } sur { $t }
+
+# pt: Manter em dia
+# tr: Garder à jour
+t-f61f96b6 = Garder à jour
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Modifiées hors de l'app, elles restent telles quelles : {n}
+t-c02461e0 = Modifiées hors de l'app, elles restent telles quelles : { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Impossible de vérifier le dossier
+t-e57e1ef2 = Impossible de vérifier le dossier
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Ce que vous mettez directement dans la collection est aussi converti, tout seul, quand le PC est libre. Ce qui manque déjà passe par le bouton
+t-68a6c2ff = Ce que vous mettez directement dans la collection est aussi converti, tout seul, quand le PC est libre. Ce qui manque déjà passe par le bouton
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
+
+# pt: Parecida na pasta: {a}
+# tr: Semblable dans le dossier : {a}
+t-8d36ac37 = Semblable dans le dossier : { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Ça risque de ne pas tenir : la conversion s'arrête quand le disque est presque plein, et vous pourrez reprendre plus tard
+t-5c49ce69 = Ça risque de ne pas tenir : la conversion s'arrête quand le disque est presque plein, et vous pourrez reprendre plus tard
+
+# pt: Qualidade e capa
+# tr: Qualité et pochette
+t-e75af6bd = Qualité et pochette
+
+# pt: Receber os pedidos novos
+# tr: Recevoir les nouvelles demandes
+t-17199506 = Recevoir les nouvelles demandes
+
+# pt: Refazer com a configuração de agora
+# tr: Refaire avec les réglages actuels
+t-bd577ea8 = Refaire avec les réglages actuels
+
+# pt: Refazer {n}
+# tr: Refaire {n}
+t-99eb29d2 = Refaire { $n }
+
+# pt: Refazer {n}…
+# tr: Refaire {n}…
+t-8b950d22 = Refaire { $n }…
+
+# pt: Retomar
+# tr: Reprendre
+t-872e8f6f = Reprendre
+
+# pt: Saída {n}
+# tr: Sortie {n}
+t-c20f0b12 = Sortie { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Seules entrent celles que l'app a créées dans un autre format, une autre qualité ou une autre pochette. Chacune est remplacée quand la nouvelle est prête
+t-b006921d = Seules entrent celles que l'app a créées dans un autre format, une autre qualité ou une autre pochette. Chacune est remplacée quand la nouvelle est prête
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Retirer cette sortie (les fichiers restent)
+t-6c5154b0 = Retirer cette sortie (les fichiers restent)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Un dossier de plus, dans un autre format (ex. : tout aussi en MP3, qui se lit partout)
+t-8f3617d9 = Un dossier de plus, dans un autre format (ex. : tout aussi en MP3, qui se lit partout)
+
+# pt: Vendo o que falta…
+# tr: Recherche de ce qui manque…
+t-7f3176dd = Recherche de ce qui manque…
+
+# pt: conferindo…
+# tr: vérification…
+t-e2d7e66e = vérification…
+
+# pt: faixa para converter
+# tr: piste à convertir
+t-93fd896a = piste à convertir
+
+# pt: faixas para converter
+# tr: pistes à convertir
+t-bd6b860d = pistes à convertir
+
+# pt: falta menos de 1 min
+# tr: moins d’1 min restante
+t-a54ee4a3 = moins d’1 min restante
+
+# pt: faltam {t}
+# tr: reste {t}
+t-5d403b2c = reste { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · environ {e}
+t-5b2b2ae0 = { $f } · environ { $e }
+
+# pt: {n} de {t}
+# tr: {n} sur {t}
+t-24749fe0 = { $n } sur { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Dernière conversion {q} : {n}
+t-53738f25 = Dernière conversion { $q } : { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} en file
 t-eb31c332 = {""} · { $a0 } en file
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Réseau
 # pt: Responder a buscas
 # tr: Répondre aux recherches
 t-9ebbd88d = Répondre aux recherches
-
-# pt: Retomar
-# tr: Reprendre
-t-872e8f6f = Reprendre
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: S'il a demandé à propos d'Audiophile, autorisez-le. Un VPN peut aussi bloquer les réponses.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo } : rien n'a été retiré, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo} : n'apparaît plus comme doublon
 t-7301ab8a = { $titulo } : n'apparaît plus comme doublon
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Conversion annulée. Ce qui a déjà été converti reste dans le dossier
+t-2926151e = Conversion annulée. Ce qui a déjà été converti reste dans le dossier
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: La clé et le secret font chacun 32 lettres et chiffres. Copiez les deux depuis la page de l'API.

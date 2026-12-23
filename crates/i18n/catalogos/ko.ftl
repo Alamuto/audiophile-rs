@@ -460,10 +460,6 @@ t-d30f9840 = PC에서 음악 받는 중
 # tr: PC에서 받기
 t-271e974b = PC에서 받기
 
-# pt: falta menos de 1 min
-# tr: 1분 미만 남음
-t-a54ee4a3 = 1분 미만 남음
-
 # pt: faltam ~{h} h {m} min
 # tr: 약 {h}시간 {m}분 남음
 t-119d6d3d = 약 { $h }시간 { $m }분 남음
@@ -4080,6 +4076,66 @@ t-ef004b3c = 파일이 컬렉션 폴더 밖에 있습니다
 # tr: {a0}은(는) 아직 앱 휴지통에 있습니다: {e}
 t-7bccf2f5 = { $a0 }은(는) 아직 앱 휴지통에 있습니다: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: 출력은 컬렉션 안에 있을 수 없고, 컬렉션도 출력 안에 있을 수 없어요
+t-0add6053 = 출력은 컬렉션 안에 있을 수 없고, 컬렉션도 출력 안에 있을 수 없어요
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: 출력은 휴대폰용 준비 파일과 같은 폴더에 있을 수 없어요
+t-f0dfdf66 = 출력은 휴대폰용 준비 파일과 같은 폴더에 있을 수 없어요
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: 출력은 다운로드 폴더에 있을 수 없어요: 파이프라인이 복사본을 가져가 버려요
+t-7cf638f5 = 출력은 다운로드 폴더에 있을 수 없어요: 파이프라인이 복사본을 가져가 버려요
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: 음악만 담을 폴더를 고르세요: 이 폴더에는 다른 것들도 있어요
+t-5deedb91 = 음악만 담을 폴더를 고르세요: 이 폴더에는 다른 것들도 있어요
+
+# pt: Faixas convertidas: {n}
+# tr: 변환된 곡: {n}
+t-6153e4f3 = 변환된 곡: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: 변환된 곡: {n}. 실패: {f}
+t-58b9b8c8 = 변환된 곡: { $n }. 실패: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: 변환 안 됨: {n}. {k}: {m}
+t-10af62e0 = 변환 안 됨: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows에서 이 폴더에 쓸 수 없어요
+t-e7c5a970 = Windows에서 이 폴더에 쓸 수 없어요
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: 다른 출력이 이미 이 폴더나 그 안의 폴더를 사용하고 있어요
+t-a298aac7 = 다른 출력이 이미 이 폴더나 그 안의 폴더를 사용하고 있어요
+
+# pt: Saída {p}
+# tr: 출력 {p}
+t-bde1e528 = 출력 { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: 출력 {p}: 변환 일시정지
+t-e619759a = 출력 { $p }: 변환 일시정지
+
+# pt: a pasta da saída não está no lugar
+# tr: 출력 폴더가 제자리에 없어요
+t-e27a4f52 = 출력 폴더가 제자리에 없어요
+
+# pt: a saída não existe mais
+# tr: 출력이 더 이상 없어요
+t-cc9dfb08 = 출력이 더 이상 없어요
+
+# pt: erro inesperado
+# tr: 예기치 않은 오류
+t-7f8b754b = 예기치 않은 오류
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: 출력 드라이브의 공간이 부족해요: 공간을 확보하고 재개하세요
+t-0e661c1a = 출력 드라이브의 공간이 부족해요: 공간을 확보하고 재개하세요
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API 키가 유효하지 않습니다: last.fm/api/accounts에서 확인하세요
 t-52a2e9b4 = API 키가 유효하지 않습니다: last.fm/api/accounts에서 확인하세요
@@ -6091,6 +6147,10 @@ t-8f48f994 = 모두 확인
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: 수정을 취소했어요. 파일은 그대로 유지돼요
 t-6750deae = 수정을 취소했어요. 파일은 그대로 유지돼요
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: 출력을 목록에서 뺐어요. 파일은 폴더에 남아 있어요
+t-237fa683 = 출력을 목록에서 뺐어요. 파일은 폴더에 남아 있어요
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: 나를 기다리는 항목만 해당돼요. Wishlist, 격리, 컬렉션은 그대로 유지돼요.
@@ -8705,10 +8765,6 @@ t-1894f084 = 단어 단위로 강조
 # tr: 폴더 감시
 t-b64083fb = 폴더 감시
 
-# pt: Acrescentar uma saída
-# tr: 출력 추가
-t-43480438 = 출력 추가
-
 # pt: Adicionar
 # tr: 추가
 t-b04d86b5 = 추가
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = 내장 커버
 # tr: 작업 표시줄 아이콘에 커버 표시
 t-52bffc7a = 작업 표시줄 아이콘에 커버 표시
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
-t-0b8f289b = 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 작은 커버, 이름, 컨트롤을 나란히 표시해요
 t-f6739841 = 작은 커버, 이름, 컨트롤을 나란히 표시해요
@@ -9096,10 +9148,6 @@ t-1744711a = 꺼 두면 이미 페어링된 기기만 연결돼요
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: 끔: MP3(때로는 가장 좋은 버전)는 음질 손실 없이 그대로 전송돼요
 t-51f14abd = 끔: MP3(때로는 가장 좋은 버전)는 음질 손실 없이 그대로 전송돼요
-
-# pt: Desligar esta saída
-# tr: 이 출력 끄기
-t-8f277000 = 이 출력 끄기
 
 # pt: Destaque
 # tr: 강조 색상
@@ -9372,10 +9420,6 @@ t-051d5c16 = 켜져 있지만 시작되지 않았어요 (로그를 확인하세�
 # pt: Ligar IPv6
 # tr: IPv6 켜기
 t-fb395fcd = IPv6 켜기
-
-# pt: Ligar esta saída
-# tr: 이 출력 켜기
-t-e43dc292 = 이 출력 켜기
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: 타임라인과 볼륨 슬라이더가 더 커서 마우스로 잡기 쉬워요
@@ -9689,10 +9733,6 @@ t-080848de = 파일 정리
 # tr: 정리 및 변환
 t-361b9cad = 정리 및 변환
 
-# pt: Original
-# tr: 원본
-t-a2fe7692 = 원본
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: 진행 중인 다운로드는 {a0}에서 빠져나와 앱 내부 폴더로 옮겨집니다
 t-c49d20ba = 진행 중인 다운로드는 { $a0 }에서 빠져나와 앱 내부 폴더로 옮겨집니다
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: 초당 프레임 수
 t-05da61e8 = 초당 프레임 수
 
-# pt: Qualidade e capa
-# tr: 음질 및 커버
-t-e75af6bd = 음질 및 커버
-
 # pt: Qualidade para o celular
 # tr: 휴대폰용 음질
 t-c563844e = 휴대폰용 음질
@@ -9936,10 +9972,6 @@ t-c68b6abe = 현재 출력
 # pt: Saída escolhida (desligada agora)
 # tr: 선택한 출력 (현재 꺼짐)
 t-356e2f5f = 선택한 출력 (현재 꺼짐)
-
-# pt: Saída {n}
-# tr: 출력 {n}
-t-c20f0b12 = 출력 { $n }
 
 # pt: Saídas extras
 # tr: 추가 출력
@@ -10069,10 +10101,6 @@ t-02fe62f7 = 제거
 # tr: 컬렉션에서 제거
 t-a9869760 = 컬렉션에서 제거
 
-# pt: Tirar esta saída
-# tr: 이 출력 삭제
-t-f90a44d9 = 이 출력 삭제
-
 # pt: Travar a posição
 # tr: 위치 고정
 t-eda01912 = 위치 고정
@@ -10124,10 +10152,6 @@ t-e791dd9d = 각 곡 옆에 하나씩
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: 한 곡이 사라지는 동안 다음 곡이 들어와요. 끄면 간격이 전혀 없어요
 t-b8a34cfe = 한 곡이 사라지는 동안 다음 곡이 들어와요. 끄면 간격이 전혀 없어요
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, 어디서나 재생 가능)
-t-8f3617d9 = 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, 어디서나 재생 가능)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: 아티스트 앞에 장르 폴더를 둬요
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. 문제를 고칠 때까지 앱은 기본 테마를 사용�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · 내려받은 것을 받고, Soulseek이 공유하는 폴더입니다
 t-2047bc87 = { $n } · 내려받은 것을 받고, Soulseek이 공유하는 폴더입니다
-
-# pt: {p} · desligada
-# tr: {p} · 꺼짐
-t-8c40c430 = { $p } · 꺼짐
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · 내려받은 것이 여기에 정리되어 도착합니다 (컬렉션에서 변경)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · 초과 { $a1 } · { $a2 } 확보
 # tr: 가장 완전한 앨범
 t-a65061be = 가장 완전한 앨범
 
+# pt:  · falta 1
+# tr:  · 1개 남음
+t-13cb0ce3 = {""} · 1개 남음
+
+# pt:  · faltam {n}
+# tr:  · {n}개 남음
+t-962a95c3 = {""} · { $n }개 남음
+
+# pt:  · tudo em dia
+# tr:  · 모두 최신
+t-17461c12 = {""} · 모두 최신
+
+# pt:  · {l} livres no disco
+# tr:  · 디스크 여유 {l}
+t-dc28174e = {""} · 디스크 여유 { $l }
+
+# pt:  · {n} para você conferir
+# tr:  · {n}개 확인 필요
+t-c455fa27 = {""} · { $n }개 확인 필요
+
+# pt: Acrescentar uma saída
+# tr: 출력 추가
+t-43480438 = 출력 추가
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: 변환 후 폴더에서 삭제됨: {a}
+t-09822ef7 = 변환 후 폴더에서 삭제됨: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: 파이프라인이 끝낸 요청은 모두 이 폴더로도 가요
+t-51eb2693 = 파이프라인이 끝낸 요청은 모두 이 폴더로도 가요
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
+t-0b8f289b = 원본 커버는 이미지 전체를 저장해요. 보관용으로 좋아요
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: 폴더에 비슷한 곡 {n}개가 있어요. 답변이 없으면 변환되지 않아요
+t-b10e4709 = 폴더에 비슷한 곡 { $n }개가 있어요. 답변이 없으면 변환되지 않아요
+
+# pt: Começa quando a outra saída terminar
+# tr: 다른 출력이 끝나면 시작해요
+t-7cb90edf = 다른 출력이 끝나면 시작해요
+
+# pt: Comparando a coleção com a pasta…
+# tr: 컬렉션과 폴더를 비교하는 중…
+t-b788f47d = 컬렉션과 폴더를 비교하는 중…
+
+# pt: Convertendo {n} de {t}
+# tr: {t} 중 {n} 변환 중
+t-e237751f = { $t } 중 { $n } 변환 중
+
+# pt: Converter
+# tr: 변환
+t-d9b78aef = 변환
+
+# pt: Converter as {n}
+# tr: {n}개 모두 변환
+t-ed226861 = { $n }개 모두 변환
+
+# pt: Converter o que falta
+# tr: 없는 것 변환
+t-ddd7c11f = 없는 것 변환
+
+# pt: Converter o que falta…
+# tr: 없는 것 변환…
+t-0965e959 = 없는 것 변환…
+
+# pt: Converter {n}
+# tr: {n} 변환
+t-f925762b = { $n } 변환
+
+# pt: Esta pasta não serve
+# tr: 이 폴더는 사용할 수 없어요
+t-e602a4b1 = 이 폴더는 사용할 수 없어요
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: 다른 이름이나 다른 곳에 이미 폴더에 있어서 반복하지 않아요: {n}
+t-0f005313 = 다른 이름이나 다른 곳에 이미 폴더에 있어서 반복하지 않아요: { $n }
+
+# pt: Já tenho
+# tr: 이미 있어요
+t-45adb70b = 이미 있어요
+
+# pt: Já tenho as {n}
+# tr: {n}개 모두 이미 있어요
+t-811ec5d5 = { $n }개 모두 이미 있어요
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: 폴더에 이미 있는 음악을 읽는 중: {t} 중 {n}
+t-55476375 = 폴더에 이미 있는 음악을 읽는 중: { $t } 중 { $n }
+
+# pt: Manter em dia
+# tr: 최신 상태 유지
+t-f61f96b6 = 최신 상태 유지
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: 앱 밖에서 바뀌어 그대로 둬요: {n}
+t-c02461e0 = 앱 밖에서 바뀌어 그대로 둬요: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: 폴더를 확인할 수 없었어요
+t-e57e1ef2 = 폴더를 확인할 수 없었어요
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: 컬렉션에 직접 넣은 것도 PC가 한가할 때 자동으로 변환돼요. 지금 없는 것은 버튼으로 처리해요
+t-68a6c2ff = 컬렉션에 직접 넣은 것도 PC가 한가할 때 자동으로 변환돼요. 지금 없는 것은 버튼으로 처리해요
+
+# pt: Original
+# tr: 원본
+t-a2fe7692 = 원본
+
+# pt: Parecida na pasta: {a}
+# tr: 폴더의 비슷한 곡: {a}
+t-8d36ac37 = 폴더의 비슷한 곡: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: 안 들어갈 수도 있어요: 디스크가 거의 차면 변환이 멈추고, 나중에 재개할 수 있어요
+t-5c49ce69 = 안 들어갈 수도 있어요: 디스크가 거의 차면 변환이 멈추고, 나중에 재개할 수 있어요
+
+# pt: Qualidade e capa
+# tr: 음질 및 커버
+t-e75af6bd = 음질 및 커버
+
+# pt: Receber os pedidos novos
+# tr: 새 요청 받기
+t-17199506 = 새 요청 받기
+
+# pt: Refazer com a configuração de agora
+# tr: 현재 설정으로 다시 변환
+t-bd577ea8 = 현재 설정으로 다시 변환
+
+# pt: Refazer {n}
+# tr: {n} 다시 변환
+t-99eb29d2 = { $n } 다시 변환
+
+# pt: Refazer {n}…
+# tr: {n} 다시 변환…
+t-8b950d22 = { $n } 다시 변환…
+
+# pt: Retomar
+# tr: 재개
+t-872e8f6f = 재개
+
+# pt: Saída {n}
+# tr: 출력 {n}
+t-c20f0b12 = 출력 { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: 앱이 다른 형식, 품질, 커버로 만든 것만 들어가요. 새 것이 준비되면 하나씩 교체돼요
+t-b006921d = 앱이 다른 형식, 품질, 커버로 만든 것만 들어가요. 새 것이 준비되면 하나씩 교체돼요
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: 이 출력 빼기 (파일은 남아요)
+t-6c5154b0 = 이 출력 빼기 (파일은 남아요)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, 어디서나 재생 가능)
+t-8f3617d9 = 다른 형식의 폴더 하나 더 (예: 모두 MP3로도 저장, 어디서나 재생 가능)
+
+# pt: Vendo o que falta…
+# tr: 빠진 것 확인 중…
+t-7f3176dd = 빠진 것 확인 중…
+
+# pt: conferindo…
+# tr: 확인 중…
+t-e2d7e66e = 확인 중…
+
+# pt: faixa para converter
+# tr: 변환할 곡
+t-93fd896a = 변환할 곡
+
+# pt: faixas para converter
+# tr: 변환할 곡
+t-bd6b860d = 변환할 곡
+
+# pt: falta menos de 1 min
+# tr: 1분 미만 남음
+t-a54ee4a3 = 1분 미만 남음
+
+# pt: faltam {t}
+# tr: {t} 남음
+t-5d403b2c = { $t } 남음
+
+# pt: {f} · cerca de {e}
+# tr: {f} · 약 {e}
+t-5b2b2ae0 = { $f } · 약 { $e }
+
+# pt: {n} de {t}
+# tr: {t} 중 {n}
+t-24749fe0 = { $t } 중 { $n }
+
+# pt: Última conversão {q}: {n}
+# tr: 마지막 변환 {q}: {n}
+t-53738f25 = 마지막 변환 { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · 대기 {a0}건
 t-eb31c332 = {""} · 대기 { $a0 }건
@@ -13376,10 +13592,6 @@ t-7a12ef5b = 네트워크
 # pt: Responder a buscas
 # tr: 검색에 응답
 t-9ebbd88d = 검색에 응답
-
-# pt: Retomar
-# tr: 재개
-t-872e8f6f = 재개
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Audiophile에 대해 물었다면 허용하세요. VPN도 응답을 막을 수 있어요.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: 아무것도 제거되지 않았습니다, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: 더 이상 중복으로 표시되지 않습니다
 t-7301ab8a = { $titulo }: 더 이상 중복으로 표시되지 않습니다
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: 변환을 취소했어요. 이미 변환된 것은 폴더에 남아요
+t-2926151e = 변환을 취소했어요. 이미 변환된 것은 폴더에 남아요
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 키와 시크릿은 각각 영문과 숫자 32자예요. API 페이지에서 둘 다 복사하세요.

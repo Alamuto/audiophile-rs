@@ -460,10 +460,6 @@ t-d30f9840 = 正在从电脑接收音乐
 # tr: 从电脑接收
 t-271e974b = 从电脑接收
 
-# pt: falta menos de 1 min
-# tr: 剩余不到 1 分钟
-t-a54ee4a3 = 剩余不到 1 分钟
-
 # pt: faltam ~{h} h {m} min
 # tr: 剩余约 {h} 小时 {m} 分钟
 t-119d6d3d = 剩余约 { $h } 小时 { $m } 分钟
@@ -4080,6 +4076,66 @@ t-ef004b3c = 文件不在音乐库文件夹内
 # tr: {a0} 仍在应用的回收站中：{e}
 t-7bccf2f5 = { $a0 } 仍在应用的回收站中：{ $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: 输出不能放在收藏里，收藏也不能放在输出里
+t-0add6053 = 输出不能放在收藏里，收藏也不能放在输出里
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: 输出不能与手机的就绪文件放在一起
+t-f0dfdf66 = 输出不能与手机的就绪文件放在一起
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: 输出不能放在下载文件夹里：流水线会把副本也抓走
+t-7cf638f5 = 输出不能放在下载文件夹里：流水线会把副本也抓走
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: 请只为音乐选择一个文件夹：这个文件夹里还有你的其他东西
+t-5deedb91 = 请只为音乐选择一个文件夹：这个文件夹里还有你的其他东西
+
+# pt: Faixas convertidas: {n}
+# tr: 已转换曲目：{n}
+t-6153e4f3 = 已转换曲目：{ $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: 已转换曲目：{n}。失败：{f}
+t-58b9b8c8 = 已转换曲目：{ $n }。失败：{ $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: 未转换：{n}。{k}：{m}
+t-10af62e0 = 未转换：{ $n }。{ $k }：{ $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows 不允许写入此文件夹
+t-e7c5a970 = Windows 不允许写入此文件夹
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: 另一个输出已在使用此文件夹，或其中的某个文件夹
+t-a298aac7 = 另一个输出已在使用此文件夹，或其中的某个文件夹
+
+# pt: Saída {p}
+# tr: 输出 {p}
+t-bde1e528 = 输出 { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: 输出 {p}：转换已暂停
+t-e619759a = 输出 { $p }：转换已暂停
+
+# pt: a pasta da saída não está no lugar
+# tr: 输出文件夹不在原位
+t-e27a4f52 = 输出文件夹不在原位
+
+# pt: a saída não existe mais
+# tr: 输出已不存在
+t-cc9dfb08 = 输出已不存在
+
+# pt: erro inesperado
+# tr: 意外错误
+t-7f8b754b = 意外错误
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: 输出所在磁盘空间不足：请释放空间后继续
+t-0e661c1a = 输出所在磁盘空间不足：请释放空间后继续
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API 密钥无效：请在 last.fm/api/accounts 检查
 t-52a2e9b4 = API 密钥无效：请在 last.fm/api/accounts 检查
@@ -6091,6 +6147,10 @@ t-8f48f994 = 全部查看
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: 审核已放弃：文件保持原样
 t-6750deae = 审核已放弃：文件保持原样
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: 已将输出移出列表。文件仍保留在文件夹中
+t-237fa683 = 已将输出移出列表。文件仍保留在文件夹中
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: 只处理正在等待你的项目。愿望单、隔离区和你的收藏保持不变。
@@ -8705,10 +8765,6 @@ t-1894f084 = 逐词点亮
 # tr: 监视文件夹
 t-b64083fb = 监视文件夹
 
-# pt: Acrescentar uma saída
-# tr: 添加输出
-t-43480438 = 添加输出
-
 # pt: Adicionar
 # tr: 添加
 t-b04d86b5 = 添加
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = 内嵌封面
 # tr: 任务栏图标上显示封面
 t-52bffc7a = 任务栏图标上显示封面
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: 原始封面保留完整图片，适合存档
-t-0b8f289b = 原始封面保留完整图片，适合存档
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小封面、名称和控件并排显示
 t-f6739841 = 小封面、名称和控件并排显示
@@ -9096,10 +9148,6 @@ t-1744711a = 关闭时，只有已配对的设备可以连接
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: 关闭：MP3（有时是最佳版本）原样传输，不再损失音质
 t-51f14abd = 关闭：MP3（有时是最佳版本）原样传输，不再损失音质
-
-# pt: Desligar esta saída
-# tr: 关闭此输出
-t-8f277000 = 关闭此输出
 
 # pt: Destaque
 # tr: 强调色
@@ -9372,10 +9420,6 @@ t-051d5c16 = 已开启，但未能启动（请查看日志）
 # pt: Ligar IPv6
 # tr: 开启 IPv6
 t-fb395fcd = 开启 IPv6
-
-# pt: Ligar esta saída
-# tr: 开启此输出
-t-e43dc292 = 开启此输出
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: 更高的时间线和音量条，更容易用鼠标抓取
@@ -9689,10 +9733,6 @@ t-080848de = 整理文件
 # tr: 整理和转换
 t-361b9cad = 整理和转换
 
-# pt: Original
-# tr: 原始
-t-a2fe7692 = 原始
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: 正在进行的下载将从 {a0} 移出，转到应用内部的文件夹
 t-c49d20ba = 正在进行的下载将从 { $a0 } 移出，转到应用内部的文件夹
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: 每秒帧数
 t-05da61e8 = 每秒帧数
 
-# pt: Qualidade e capa
-# tr: 音质与封面
-t-e75af6bd = 音质与封面
-
 # pt: Qualidade para o celular
 # tr: 手机音质
 t-c563844e = 手机音质
@@ -9936,10 +9972,6 @@ t-c68b6abe = 当前输出
 # pt: Saída escolhida (desligada agora)
 # tr: 所选输出（当前已关闭）
 t-356e2f5f = 所选输出（当前已关闭）
-
-# pt: Saída {n}
-# tr: 输出 {n}
-t-c20f0b12 = 输出 { $n }
 
 # pt: Saídas extras
 # tr: 额外输出
@@ -10069,10 +10101,6 @@ t-02fe62f7 = 移除
 # tr: 从收藏中移除
 t-a9869760 = 从收藏中移除
 
-# pt: Tirar esta saída
-# tr: 移除此输出
-t-f90a44d9 = 移除此输出
-
 # pt: Travar a posição
 # tr: 锁定位置
 t-eda01912 = 锁定位置
@@ -10124,10 +10152,6 @@ t-e791dd9d = 每首歌曲旁边一个
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: 一首歌曲淡出的同时下一首淡入。关闭时：完全没有间隔
 t-b8a34cfe = 一首歌曲淡出的同时下一首淡入。关闭时：完全没有间隔
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
-t-8f3617d9 = 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
 
 # pt: Uma pasta de gênero antes do artista
 # tr: 在艺人之前加一级曲风文件夹
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }。在你修正之前，应用将使用默认主题
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · 接收你下载的内容，也是 Soulseek 共享的文件夹
 t-2047bc87 = { $n } · 接收你下载的内容，也是 Soulseek 共享的文件夹
-
-# pt: {p} · desligada
-# tr: {p} · 已关闭
-t-8c40c430 = { $p } · 已关闭
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · 你下载的内容会整理后保存到这里（可在收藏中更改）
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · 多出 { $a1 } · 可释放 { $a2 }
 # tr: 最完整的专辑
 t-a65061be = 最完整的专辑
 
+# pt:  · falta 1
+# tr:  · 缺 1 首
+t-13cb0ce3 = {""} · 缺 1 首
+
+# pt:  · faltam {n}
+# tr:  · 缺 {n} 首
+t-962a95c3 = {""} · 缺 { $n } 首
+
+# pt:  · tudo em dia
+# tr:  · 全部已是最新
+t-17461c12 = {""} · 全部已是最新
+
+# pt:  · {l} livres no disco
+# tr:  · 磁盘剩余 {l}
+t-dc28174e = {""} · 磁盘剩余 { $l }
+
+# pt:  · {n} para você conferir
+# tr:  · {n} 项待你确认
+t-c455fa27 = {""} · { $n } 项待你确认
+
+# pt: Acrescentar uma saída
+# tr: 添加输出
+t-43480438 = 添加输出
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: 转换后已从文件夹删除：{a}
+t-09822ef7 = 转换后已从文件夹删除：{ $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: 流水线完成的每个请求也会放入此文件夹
+t-51eb2693 = 流水线完成的每个请求也会放入此文件夹
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 原始封面保留完整图片，适合存档
+t-0b8f289b = 原始封面保留完整图片，适合存档
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: 文件夹中有相似的：{n}。若不回复，这些不会被转换
+t-b10e4709 = 文件夹中有相似的：{ $n }。若不回复，这些不会被转换
+
+# pt: Começa quando a outra saída terminar
+# tr: 另一个输出完成后开始
+t-7cb90edf = 另一个输出完成后开始
+
+# pt: Comparando a coleção com a pasta…
+# tr: 正在比对收藏与文件夹…
+t-b788f47d = 正在比对收藏与文件夹…
+
+# pt: Convertendo {n} de {t}
+# tr: 正在转换 {t} 中的 {n}
+t-e237751f = 正在转换 { $t } 中的 { $n }
+
+# pt: Converter
+# tr: 转换
+t-d9b78aef = 转换
+
+# pt: Converter as {n}
+# tr: 转换全部 {n}
+t-ed226861 = 转换全部 { $n }
+
+# pt: Converter o que falta
+# tr: 转换缺少的部分
+t-ddd7c11f = 转换缺少的部分
+
+# pt: Converter o que falta…
+# tr: 转换缺少的部分…
+t-0965e959 = 转换缺少的部分…
+
+# pt: Converter {n}
+# tr: 转换 {n}
+t-f925762b = 转换 { $n }
+
+# pt: Esta pasta não serve
+# tr: 此文件夹不可用
+t-e602a4b1 = 此文件夹不可用
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: 已以其他名称或在其他位置存在于文件夹中，不会重复：{n}
+t-0f005313 = 已以其他名称或在其他位置存在于文件夹中，不会重复：{ $n }
+
+# pt: Já tenho
+# tr: 我已有
+t-45adb70b = 我已有
+
+# pt: Já tenho as {n}
+# tr: 我已有全部 {n}
+t-811ec5d5 = 我已有全部 { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: 正在读取文件夹中已有的音乐：{t} 中的 {n}
+t-55476375 = 正在读取文件夹中已有的音乐：{ $t } 中的 { $n }
+
+# pt: Manter em dia
+# tr: 保持最新
+t-f61f96b6 = 保持最新
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: 在应用外被修改，保持原样：{n}
+t-c02461e0 = 在应用外被修改，保持原样：{ $n }
+
+# pt: Não deu para conferir a pasta
+# tr: 无法检查文件夹
+t-e57e1ef2 = 无法检查文件夹
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: 直接放进收藏的内容，在电脑空闲时也会自动转换。当前缺少的部分可通过按钮处理
+t-68a6c2ff = 直接放进收藏的内容，在电脑空闲时也会自动转换。当前缺少的部分可通过按钮处理
+
+# pt: Original
+# tr: 原始
+t-a2fe7692 = 原始
+
+# pt: Parecida na pasta: {a}
+# tr: 文件夹中相似的：{a}
+t-8d36ac37 = 文件夹中相似的：{ $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: 可能放不下：磁盘快满时转换会停止，之后可以继续
+t-5c49ce69 = 可能放不下：磁盘快满时转换会停止，之后可以继续
+
+# pt: Qualidade e capa
+# tr: 音质与封面
+t-e75af6bd = 音质与封面
+
+# pt: Receber os pedidos novos
+# tr: 接收新请求
+t-17199506 = 接收新请求
+
+# pt: Refazer com a configuração de agora
+# tr: 用当前设置重新转换
+t-bd577ea8 = 用当前设置重新转换
+
+# pt: Refazer {n}
+# tr: 重新转换 {n}
+t-99eb29d2 = 重新转换 { $n }
+
+# pt: Refazer {n}…
+# tr: 重新转换 {n}…
+t-8b950d22 = 重新转换 { $n }…
+
+# pt: Retomar
+# tr: 继续
+t-872e8f6f = 继续
+
+# pt: Saída {n}
+# tr: 输出 {n}
+t-c20f0b12 = 输出 { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: 只包括应用以其他格式、音质或封面生成的文件。新文件准备好后，逐个替换
+t-b006921d = 只包括应用以其他格式、音质或封面生成的文件。新文件准备好后，逐个替换
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: 移除此输出（文件保留）
+t-6c5154b0 = 移除此输出（文件保留）
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
+t-8f3617d9 = 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
+
+# pt: Vendo o que falta…
+# tr: 正在查看缺少的部分…
+t-7f3176dd = 正在查看缺少的部分…
+
+# pt: conferindo…
+# tr: 检查中…
+t-e2d7e66e = 检查中…
+
+# pt: faixa para converter
+# tr: 待转换的曲目
+t-93fd896a = 待转换的曲目
+
+# pt: faixas para converter
+# tr: 待转换的曲目
+t-bd6b860d = 待转换的曲目
+
+# pt: falta menos de 1 min
+# tr: 剩余不到 1 分钟
+t-a54ee4a3 = 剩余不到 1 分钟
+
+# pt: faltam {t}
+# tr: 剩余 {t}
+t-5d403b2c = 剩余 { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · 约 {e}
+t-5b2b2ae0 = { $f } · 约 { $e }
+
+# pt: {n} de {t}
+# tr: {n} / {t}
+t-24749fe0 = { $n } / { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: 上次转换 {q}：{n}
+t-53738f25 = 上次转换 { $q }：{ $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} 个在队列中
 t-eb31c332 = {""} · { $a0 } 个在队列中
@@ -13376,10 +13592,6 @@ t-7a12ef5b = 网络
 # pt: Responder a buscas
 # tr: 回复搜索
 t-9ebbd88d = 回复搜索
-
-# pt: Retomar
-# tr: 继续
-t-872e8f6f = 继续
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: 如果它询问 Audiophile，请允许。VPN 也可能拦截响应。
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }：没有移除任何内容，{ $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}：不再显示为重复项
 t-7301ab8a = { $titulo }：不再显示为重复项
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: 转换已取消。已转换的内容保留在文件夹中
+t-2926151e = 转换已取消。已转换的内容保留在文件夹中
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 密钥和密文各为 32 位字母和数字。请从 API 页面复制这两项。

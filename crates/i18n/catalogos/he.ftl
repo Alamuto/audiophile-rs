@@ -460,10 +460,6 @@ t-d30f9840 = מקבל מוזיקה מהמחשב
 # tr: קבלה מהמחשב
 t-271e974b = קבלה מהמחשב
 
-# pt: falta menos de 1 min
-# tr: נותרה פחות מדקה
-t-a54ee4a3 = נותרה פחות מדקה
-
 # pt: faltam ~{h} h {m} min
 # tr: נותרו ~{h} שע׳ {m} דק׳
 t-119d6d3d = נותרו ~{ $h } שע׳ { $m } דק׳
@@ -4080,6 +4076,66 @@ t-ef004b3c = הקובץ נמצא מחוץ לתיקיות האוסף
 # tr: {a0} עדיין בפח של האפליקציה: {e}
 t-7bccf2f5 = { $a0 } עדיין בפח של האפליקציה: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: הפלט לא יכול להיות בתוך האוסף, וגם האוסף לא בתוכו
+t-0add6053 = הפלט לא יכול להיות בתוך האוסף, וגם האוסף לא בתוכו
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: הפלט לא יכול להיות יחד עם הקבצים המוכנים לטלפון
+t-f0dfdf66 = הפלט לא יכול להיות יחד עם הקבצים המוכנים לטלפון
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: הפלט לא יכול להיות בתיקיית ההורדות: פס הייצור יקלוט את העותקים
+t-7cf638f5 = הפלט לא יכול להיות בתיקיית ההורדות: פס הייצור יקלוט את העותקים
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: בחרו תיקייה רק למוזיקה: בתיקייה הזאת יש דברים אחרים שלכם
+t-5deedb91 = בחרו תיקייה רק למוזיקה: בתיקייה הזאת יש דברים אחרים שלכם
+
+# pt: Faixas convertidas: {n}
+# tr: שירים שהומרו: {n}
+t-6153e4f3 = שירים שהומרו: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: שירים שהומרו: {n}. נכשלו: {f}
+t-58b9b8c8 = שירים שהומרו: { $n }. נכשלו: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: לא הומרו: {n}. {k}: {m}
+t-10af62e0 = לא הומרו: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows לא מאפשר כתיבה בתיקייה הזאת
+t-e7c5a970 = Windows לא מאפשר כתיבה בתיקייה הזאת
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: פלט אחר כבר משתמש בתיקייה הזאת, או בתיקייה שבתוכה
+t-a298aac7 = פלט אחר כבר משתמש בתיקייה הזאת, או בתיקייה שבתוכה
+
+# pt: Saída {p}
+# tr: פלט {p}
+t-bde1e528 = פלט { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: פלט {p}: ההמרה מושהית
+t-e619759a = פלט { $p }: ההמרה מושהית
+
+# pt: a pasta da saída não está no lugar
+# tr: תיקיית הפלט לא במקומה
+t-e27a4f52 = תיקיית הפלט לא במקומה
+
+# pt: a saída não existe mais
+# tr: הפלט כבר לא קיים
+t-cc9dfb08 = הפלט כבר לא קיים
+
+# pt: erro inesperado
+# tr: שגיאה לא צפויה
+t-7f8b754b = שגיאה לא צפויה
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: אין מקום בדיסק של הפלט: פנו מקום והמשיכו
+t-0e661c1a = אין מקום בדיסק של הפלט: פנו מקום והמשיכו
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: מפתח ה-API אינו תקף: בדקו אותו ב-last.fm/api/accounts
 t-52a2e9b4 = מפתח ה-API אינו תקף: בדקו אותו ב-last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = בדוק הכול
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: הבדיקות נזרקו: הקבצים נשארים כפי שהם
 t-6750deae = הבדיקות נזרקו: הקבצים נשארים כפי שהם
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: הפלט הוסר מהרשימה. הקבצים נשארים בתיקייה
+t-237fa683 = הפלט הוסר מהרשימה. הקבצים נשארים בתיקייה
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: רק אלה שממתינים לך. ה-Wishlist, ההסגר והאוסף שלך נשארים כמו שהם.
@@ -8705,10 +8765,6 @@ t-1894f084 = הארה מילה אחר מילה
 # tr: מעקב אחר התיקיות
 t-b64083fb = מעקב אחר התיקיות
 
-# pt: Acrescentar uma saída
-# tr: הוספת פלט
-t-43480438 = הוספת פלט
-
 # pt: Adicionar
 # tr: הוספה
 t-b04d86b5 = הוספה
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = עטיפה משובצת
 # tr: עטיפה על סמל שורת המשימות
 t-52bffc7a = עטיפה על סמל שורת המשימות
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: המקורית שומרת את התמונה כולה, טוב לארכיון
-t-0b8f289b = המקורית שומרת את התמונה כולה, טוב לארכיון
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: עטיפה קטנה, שם ופקדים זה לצד זה
 t-f6739841 = עטיפה קטנה, שם ופקדים זה לצד זה
@@ -9096,10 +9148,6 @@ t-1744711a = כבוי, רק מכשירים שכבר מצומדים מתחברי�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: כבוי: MP3 (לפעמים המהדורה הטובה ביותר שנמצאה) עובר כמות שהוא, בלי לאבד עוד איכות
 t-51f14abd = כבוי: MP3 (לפעמים המהדורה הטובה ביותר שנמצאה) עובר כמות שהוא, בלי לאבד עוד איכות
-
-# pt: Desligar esta saída
-# tr: כבה את הפלט הזה
-t-8f277000 = כבה את הפלט הזה
 
 # pt: Destaque
 # tr: צבע בולט
@@ -9372,10 +9420,6 @@ t-051d5c16 = פעיל, אבל לא עלה (ראו את היומן)
 # pt: Ligar IPv6
 # tr: הפעלת IPv6
 t-fb395fcd = הפעלת IPv6
-
-# pt: Ligar esta saída
-# tr: הפעל את הפלט הזה
-t-e43dc292 = הפעל את הפלט הזה
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: ציר זמן ועוצמה גבוהים יותר, קל לתפוס אותם בעכבר
@@ -9689,10 +9733,6 @@ t-080848de = ארגון קבצים
 # tr: ארגון והמרה
 t-361b9cad = ארגון והמרה
 
-# pt: Original
-# tr: מקורי
-t-a2fe7692 = מקורי
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: הורדות שמתבצעות כעת יוצאות מ-{a0} ועוברות לתיקייה פנימית של האפליקציה
 t-c49d20ba = הורדות שמתבצעות כעת יוצאות מ-{ $a0 } ועוברות לתיקייה פנימית של האפליקציה
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: פריימים לשנייה
 t-05da61e8 = פריימים לשנייה
 
-# pt: Qualidade e capa
-# tr: איכות ועטיפה
-t-e75af6bd = איכות ועטיפה
-
 # pt: Qualidade para o celular
 # tr: איכות לטלפון
 t-c563844e = איכות לטלפון
@@ -9936,10 +9972,6 @@ t-c68b6abe = הפלט כעת
 # pt: Saída escolhida (desligada agora)
 # tr: הפלט שנבחר (כבוי כעת)
 t-356e2f5f = הפלט שנבחר (כבוי כעת)
-
-# pt: Saída {n}
-# tr: פלט {n}
-t-c20f0b12 = פלט { $n }
 
 # pt: Saídas extras
 # tr: פלטים נוספים
@@ -10069,10 +10101,6 @@ t-02fe62f7 = הסרה
 # tr: הסרה מהאוסף
 t-a9869760 = הסרה מהאוסף
 
-# pt: Tirar esta saída
-# tr: הסר את הפלט הזה
-t-f90a44d9 = הסר את הפלט הזה
-
 # pt: Travar a posição
 # tr: נעילת המיקום
 t-eda01912 = נעילת המיקום
@@ -10124,10 +10152,6 @@ t-e791dd9d = אחת ליד כל רצועה
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: רצועה אחת דועכת בזמן שהבאה נכנסת. כבוי: בלי הפסקה בכלל
 t-b8a34cfe = רצועה אחת דועכת בזמן שהבאה נכנסת. כבוי: בלי הפסקה בכלל
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: תיקייה נוספת, בפורמט אחר (למשל הכול גם ב-MP3, שמנגן בכל מקום)
-t-8f3617d9 = תיקייה נוספת, בפורמט אחר (למשל הכול גם ב-MP3, שמנגן בכל מקום)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: תיקיית ז'אנר לפני האמן
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. האפליקציה משתמשת בערכת הנושא הר�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · מקבלת את מה שאתה מוריד והיא התיקייה ש-Soulseek משתף
 t-2047bc87 = { $n } · מקבלת את מה שאתה מוריד והיא התיקייה ש-Soulseek משתף
-
-# pt: {p} · desligada
-# tr: {p} · כבוי
-t-8c40c430 = { $p } · כבוי
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · מה שתוריד מגיע לכאן מסודר (שנה באוסף)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } נוספים · משחרר { $a2 }
 # tr: האלבום השלם ביותר
 t-a65061be = האלבום השלם ביותר
 
+# pt:  · falta 1
+# tr:  · חסר 1
+t-13cb0ce3 = {""} · חסר 1
+
+# pt:  · faltam {n}
+# tr:  · חסרים {n}
+t-962a95c3 = {""} · חסרים { $n }
+
+# pt:  · tudo em dia
+# tr:  · הכול מעודכן
+t-17461c12 = {""} · הכול מעודכן
+
+# pt:  · {l} livres no disco
+# tr:  · {l} פנויים בדיסק
+t-dc28174e = {""} · { $l } פנויים בדיסק
+
+# pt:  · {n} para você conferir
+# tr:  · {n} לבדיקה שלכם
+t-c455fa27 = {""} · { $n } לבדיקה שלכם
+
+# pt: Acrescentar uma saída
+# tr: הוספת פלט
+t-43480438 = הוספת פלט
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: נמחק מהתיקייה אחרי ההמרה: {a}
+t-09822ef7 = נמחק מהתיקייה אחרי ההמרה: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: כל בקשה שפס הייצור מסיים מגיעה גם לתיקייה הזאת
+t-51eb2693 = כל בקשה שפס הייצור מסיים מגיעה גם לתיקייה הזאת
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: המקורית שומרת את התמונה כולה, טוב לארכיון
+t-0b8f289b = המקורית שומרת את התמונה כולה, טוב לארכיון
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: יש דומה בתיקייה: {n}. בלי התשובה שלכם לא יומרו
+t-b10e4709 = יש דומה בתיקייה: { $n }. בלי התשובה שלכם לא יומרו
+
+# pt: Começa quando a outra saída terminar
+# tr: מתחיל כשהפלט האחר מסתיים
+t-7cb90edf = מתחיל כשהפלט האחר מסתיים
+
+# pt: Comparando a coleção com a pasta…
+# tr: משווה את האוסף לתיקייה…
+t-b788f47d = משווה את האוסף לתיקייה…
+
+# pt: Convertendo {n} de {t}
+# tr: ממיר {n} מתוך {t}
+t-e237751f = ממיר { $n } מתוך { $t }
+
+# pt: Converter
+# tr: המר
+t-d9b78aef = המר
+
+# pt: Converter as {n}
+# tr: המר את כל {n}
+t-ed226861 = המר את כל { $n }
+
+# pt: Converter o que falta
+# tr: המר את החסרים
+t-ddd7c11f = המר את החסרים
+
+# pt: Converter o que falta…
+# tr: המר את החסרים…
+t-0965e959 = המר את החסרים…
+
+# pt: Converter {n}
+# tr: המר {n}
+t-f925762b = המר { $n }
+
+# pt: Esta pasta não serve
+# tr: התיקייה הזאת לא מתאימה
+t-e602a4b1 = התיקייה הזאת לא מתאימה
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: כבר בתיקייה תחת שם אחר או במקום אחר, לא יחזרו: {n}
+t-0f005313 = כבר בתיקייה תחת שם אחר או במקום אחר, לא יחזרו: { $n }
+
+# pt: Já tenho
+# tr: יש לי כבר
+t-45adb70b = יש לי כבר
+
+# pt: Já tenho as {n}
+# tr: יש לי כבר את כל {n}
+t-811ec5d5 = יש לי כבר את כל { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: קורא את המוזיקה שכבר בתיקייה: {n} מתוך {t}
+t-55476375 = קורא את המוזיקה שכבר בתיקייה: { $n } מתוך { $t }
+
+# pt: Manter em dia
+# tr: שמירה על עדכניות
+t-f61f96b6 = שמירה על עדכניות
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: השתנו מחוץ לאפליקציה ונשארים כמו שהם: {n}
+t-c02461e0 = השתנו מחוץ לאפליקציה ונשארים כמו שהם: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: לא ניתן לבדוק את התיקייה
+t-e57e1ef2 = לא ניתן לבדוק את התיקייה
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: מה שתשימו ישירות באוסף יומר גם הוא אוטומטית כשהמחשב פנוי. מה שחסר כבר יעבור דרך הכפתור
+t-68a6c2ff = מה שתשימו ישירות באוסף יומר גם הוא אוטומטית כשהמחשב פנוי. מה שחסר כבר יעבור דרך הכפתור
+
+# pt: Original
+# tr: מקורי
+t-a2fe7692 = מקורי
+
+# pt: Parecida na pasta: {a}
+# tr: דומה בתיקייה: {a}
+t-8d36ac37 = דומה בתיקייה: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: אולי לא ייכנס: ההמרה נעצרת כשהדיסק כמעט מלא, ותוכלו להמשיך אחר כך
+t-5c49ce69 = אולי לא ייכנס: ההמרה נעצרת כשהדיסק כמעט מלא, ותוכלו להמשיך אחר כך
+
+# pt: Qualidade e capa
+# tr: איכות ועטיפה
+t-e75af6bd = איכות ועטיפה
+
+# pt: Receber os pedidos novos
+# tr: קבלת בקשות חדשות
+t-17199506 = קבלת בקשות חדשות
+
+# pt: Refazer com a configuração de agora
+# tr: המר מחדש עם ההגדרות הנוכחיות
+t-bd577ea8 = המר מחדש עם ההגדרות הנוכחיות
+
+# pt: Refazer {n}
+# tr: המר מחדש {n}
+t-99eb29d2 = המר מחדש { $n }
+
+# pt: Refazer {n}…
+# tr: המר מחדש {n}…
+t-8b950d22 = המר מחדש { $n }…
+
+# pt: Retomar
+# tr: המשך
+t-872e8f6f = המשך
+
+# pt: Saída {n}
+# tr: פלט {n}
+t-c20f0b12 = פלט { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: נכנסים רק אלה שהאפליקציה יצרה בפורמט, באיכות או בעטיפה אחרים. כל אחד מוחלף כשהחדש מוכן
+t-b006921d = נכנסים רק אלה שהאפליקציה יצרה בפורמט, באיכות או בעטיפה אחרים. כל אחד מוחלף כשהחדש מוכן
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: הסר את הפלט הזה (הקבצים נשארים)
+t-6c5154b0 = הסר את הפלט הזה (הקבצים נשארים)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: תיקייה נוספת, בפורמט אחר (למשל הכול גם ב-MP3, שמנגן בכל מקום)
+t-8f3617d9 = תיקייה נוספת, בפורמט אחר (למשל הכול גם ב-MP3, שמנגן בכל מקום)
+
+# pt: Vendo o que falta…
+# tr: בודק מה חסר…
+t-7f3176dd = בודק מה חסר…
+
+# pt: conferindo…
+# tr: בודק…
+t-e2d7e66e = בודק…
+
+# pt: faixa para converter
+# tr: שיר להמרה
+t-93fd896a = שיר להמרה
+
+# pt: faixas para converter
+# tr: שירים להמרה
+t-bd6b860d = שירים להמרה
+
+# pt: falta menos de 1 min
+# tr: נותרה פחות מדקה
+t-a54ee4a3 = נותרה פחות מדקה
+
+# pt: faltam {t}
+# tr: נותרו {t}
+t-5d403b2c = נותרו { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · בערך {e}
+t-5b2b2ae0 = { $f } · בערך { $e }
+
+# pt: {n} de {t}
+# tr: {n} מתוך {t}
+t-24749fe0 = { $n } מתוך { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: ההמרה האחרונה {q}: {n}
+t-53738f25 = ההמרה האחרונה { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} בתור
 t-eb31c332 = {""} · { $a0 } בתור
@@ -13376,10 +13592,6 @@ t-7a12ef5b = רשת
 # pt: Responder a buscas
 # tr: מענה לחיפושים
 t-9ebbd88d = מענה לחיפושים
-
-# pt: Retomar
-# tr: המשך
-t-872e8f6f = המשך
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: אם היא שאלה על Audiophile, אשרו. VPN עלול לחסום את התשובות.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: שום דבר לא הוסר, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: כבר לא מוצג ככפילות
 t-7301ab8a = { $titulo }: כבר לא מוצג ככפילות
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: ההמרה בוטלה. מה שכבר הומר נשאר בתיקייה
+t-2926151e = ההמרה בוטלה. מה שכבר הומר נשאר בתיקייה
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: המפתח והסוד בני 32 אותיות ומספרים כל אחד. העתיקו את שניהם מדף ה-API.

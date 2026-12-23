@@ -460,10 +460,6 @@ t-d30f9840 = Přijímání hudby z počítače
 # tr: Přijímat z počítače
 t-271e974b = Přijímat z počítače
 
-# pt: falta menos de 1 min
-# tr: zbývá méně než 1 min
-t-a54ee4a3 = zbývá méně než 1 min
-
 # pt: faltam ~{h} h {m} min
 # tr: zbývá ~{h} h {m} min
 t-119d6d3d = zbývá ~{ $h } h { $m } min
@@ -4080,6 +4076,66 @@ t-ef004b3c = soubor je mimo složky sbírky
 # tr: {a0} je pořád v koši aplikace: {e}
 t-7bccf2f5 = { $a0 } je pořád v koši aplikace: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Výstup nesmí být uvnitř sbírky ani sbírka uvnitř něj
+t-0add6053 = Výstup nesmí být uvnitř sbírky ani sbírka uvnitř něj
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Výstup nesmí být ve stejné složce jako soubory připravené pro telefon
+t-f0dfdf66 = Výstup nesmí být ve stejné složce jako soubory připravené pro telefon
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Výstup nesmí být ve složce Stažené: pipeline by sebrala kopie
+t-7cf638f5 = Výstup nesmí být ve složce Stažené: pipeline by sebrala kopie
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Vyberte složku jen pro hudbu: tahle obsahuje i jiné vaše věci
+t-5deedb91 = Vyberte složku jen pro hudbu: tahle obsahuje i jiné vaše věci
+
+# pt: Faixas convertidas: {n}
+# tr: Převedené skladby: {n}
+t-6153e4f3 = Převedené skladby: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Převedené skladby: {n}. Neúspěšné: {f}
+t-58b9b8c8 = Převedené skladby: { $n }. Neúspěšné: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Nepřevedeno: {n}. {k}: {m}
+t-10af62e0 = Nepřevedeno: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows do této složky nezapisuje
+t-e7c5a970 = Windows do této složky nezapisuje
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Jiný výstup už používá tuto složku nebo nějakou uvnitř ní
+t-a298aac7 = Jiný výstup už používá tuto složku nebo nějakou uvnitř ní
+
+# pt: Saída {p}
+# tr: Výstup {p}
+t-bde1e528 = Výstup { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Výstup {p}: převod pozastaven
+t-e619759a = Výstup { $p }: převod pozastaven
+
+# pt: a pasta da saída não está no lugar
+# tr: složka výstupu není na svém místě
+t-e27a4f52 = složka výstupu není na svém místě
+
+# pt: a saída não existe mais
+# tr: výstup už neexistuje
+t-cc9dfb08 = výstup už neexistuje
+
+# pt: erro inesperado
+# tr: neočekávaná chyba
+t-7f8b754b = neočekávaná chyba
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: na disku výstupu došlo místo: uvolněte ho a pokračujte
+t-0e661c1a = na disku výstupu došlo místo: uvolněte ho a pokračujte
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: klíč API není platný: zkontrolujte ho na last.fm/api/accounts
 t-52a2e9b4 = klíč API není platný: zkontrolujte ho na last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Zobrazit vše
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Revize zahozeny: soubory zůstanou, jak jsou
 t-6750deae = Revize zahozeny: soubory zůstanou, jak jsou
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Výstup odebrán ze seznamu. Soubory zůstávají ve složce
+t-237fa683 = Výstup odebrán ze seznamu. Soubory zůstávají ve složce
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Jen ty, které čekají na vás. Wishlist, karanténa a vaše sbírka zůstanou beze změny.
@@ -8705,10 +8765,6 @@ t-1894f084 = Rozsvěcet slovo po slově
 # tr: Sledovat složky
 t-b64083fb = Sledovat složky
 
-# pt: Acrescentar uma saída
-# tr: Přidat výstup
-t-43480438 = Přidat výstup
-
 # pt: Adicionar
 # tr: Přidat
 t-b04d86b5 = Přidat
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Vložený obal
 # tr: Obal na ikoně hlavního panelu
 t-52bffc7a = Obal na ikoně hlavního panelu
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Původní obal uchová celý obrázek, dobré pro archiv
-t-0b8f289b = Původní obal uchová celý obrázek, dobré pro archiv
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Malý obal, název a ovládání vedle sebe
 t-f6739841 = Malý obal, název a ovládání vedle sebe
@@ -9096,10 +9148,6 @@ t-1744711a = Při vypnutí se připojují jen už spárovaná zařízení
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Vypnuto: MP3 (někdy nejlepší nalezená verze) jde beze změny, bez dalšího ztrácení kvality
 t-51f14abd = Vypnuto: MP3 (někdy nejlepší nalezená verze) jde beze změny, bez dalšího ztrácení kvality
-
-# pt: Desligar esta saída
-# tr: Vypnout tento výstup
-t-8f277000 = Vypnout tento výstup
 
 # pt: Destaque
 # tr: Zvýraznění
@@ -9372,10 +9420,6 @@ t-051d5c16 = Zapnuto, ale nespustilo se (viz záznam)
 # pt: Ligar IPv6
 # tr: Zapnout IPv6
 t-fb395fcd = Zapnout IPv6
-
-# pt: Ligar esta saída
-# tr: Zapnout tento výstup
-t-e43dc292 = Zapnout tento výstup
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Vyšší časová osa a hlasitost, snáze uchopitelné myší
@@ -9689,10 +9733,6 @@ t-080848de = Organizovat soubory
 # tr: Organizovat a převádět
 t-361b9cad = Organizovat a převádět
 
-# pt: Original
-# tr: Originál
-t-a2fe7692 = Originál
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Probíhající stahování se přesunou z {a0} do interní složky aplikace
 t-c49d20ba = Probíhající stahování se přesunou z { $a0 } do interní složky aplikace
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Snímků za sekundu
 t-05da61e8 = Snímků za sekundu
 
-# pt: Qualidade e capa
-# tr: Kvalita a obal
-t-e75af6bd = Kvalita a obal
-
 # pt: Qualidade para o celular
 # tr: Kvalita pro telefon
 t-c563844e = Kvalita pro telefon
@@ -9936,10 +9972,6 @@ t-c68b6abe = Aktuální výstup
 # pt: Saída escolhida (desligada agora)
 # tr: Vybraný výstup (teď vypnutý)
 t-356e2f5f = Vybraný výstup (teď vypnutý)
-
-# pt: Saída {n}
-# tr: Výstup {n}
-t-c20f0b12 = Výstup { $n }
 
 # pt: Saídas extras
 # tr: Extra výstupy
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Odebrat
 # tr: Odebrat ze sbírky
 t-a9869760 = Odebrat ze sbírky
 
-# pt: Tirar esta saída
-# tr: Odebrat tento výstup
-t-f90a44d9 = Odebrat tento výstup
-
 # pt: Travar a posição
 # tr: Zamknout pozici
 t-eda01912 = Zamknout pozici
@@ -10124,10 +10152,6 @@ t-e791dd9d = Jedna vedle každé skladby
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Jedna skladba slábne, zatímco nastupuje další. Vypnuto: žádná mezera
 t-b8a34cfe = Jedna skladba slábne, zatímco nastupuje další. Vypnuto: žádná mezera
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Další složka v jiném formátu (např. vše také v MP3, které hraje všude)
-t-8f3617d9 = Další složka v jiném formátu (např. vše také v MP3, které hraje všude)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Složka žánru před interpretem
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Aplikace používá výchozí motiv, dokud to neopravíte
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · přijímá, co si stáhnete, a je to ta složka, kterou Soulseek sdílí
 t-2047bc87 = { $n } · přijímá, co si stáhnete, a je to ta složka, kterou Soulseek sdílí
-
-# pt: {p} · desligada
-# tr: {p} · vypnuto
-t-8c40c430 = { $p } · vypnuto
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · co si stáhnete, přijde sem uspořádané (změnit v Kolekci)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } navíc · uvolní { $a2 }
 # tr: Nejúplnější album
 t-a65061be = Nejúplnější album
 
+# pt:  · falta 1
+# tr:  · chybí 1
+t-13cb0ce3 = {""} · chybí 1
+
+# pt:  · faltam {n}
+# tr:  · chybí {n}
+t-962a95c3 = {""} · chybí { $n }
+
+# pt:  · tudo em dia
+# tr:  · vše aktuální
+t-17461c12 = {""} · vše aktuální
+
+# pt:  · {l} livres no disco
+# tr:  · {l} volných na disku
+t-dc28174e = {""} · { $l } volných na disku
+
+# pt:  · {n} para você conferir
+# tr:  · {n} ke kontrole
+t-c455fa27 = {""} · { $n } ke kontrole
+
+# pt: Acrescentar uma saída
+# tr: Přidat výstup
+t-43480438 = Přidat výstup
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Smazáno ze složky po převodu: {a}
+t-09822ef7 = Smazáno ze složky po převodu: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Každý požadavek, který pipeline dokončí, půjde také do této složky
+t-51eb2693 = Každý požadavek, který pipeline dokončí, půjde také do této složky
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Původní obal uchová celý obrázek, dobré pro archiv
+t-0b8f289b = Původní obal uchová celý obrázek, dobré pro archiv
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Podobná ve složce: {n}. Bez vaší odpovědi se nepřevedou
+t-b10e4709 = Podobná ve složce: { $n }. Bez vaší odpovědi se nepřevedou
+
+# pt: Começa quando a outra saída terminar
+# tr: Začne, až skončí druhý výstup
+t-7cb90edf = Začne, až skončí druhý výstup
+
+# pt: Comparando a coleção com a pasta…
+# tr: Porovnávání sbírky se složkou…
+t-b788f47d = Porovnávání sbírky se složkou…
+
+# pt: Convertendo {n} de {t}
+# tr: Převádění {n} z {t}
+t-e237751f = Převádění { $n } z { $t }
+
+# pt: Converter
+# tr: Převést
+t-d9b78aef = Převést
+
+# pt: Converter as {n}
+# tr: Převést všech {n}
+t-ed226861 = Převést všech { $n }
+
+# pt: Converter o que falta
+# tr: Převést chybějící
+t-ddd7c11f = Převést chybějící
+
+# pt: Converter o que falta…
+# tr: Převést chybějící…
+t-0965e959 = Převést chybějící…
+
+# pt: Converter {n}
+# tr: Převést {n}
+t-f925762b = Převést { $n }
+
+# pt: Esta pasta não serve
+# tr: Tato složka nevyhovuje
+t-e602a4b1 = Tato složka nevyhovuje
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Už ve složce pod jiným názvem nebo jinde, nebudou opakovány: {n}
+t-0f005313 = Už ve složce pod jiným názvem nebo jinde, nebudou opakovány: { $n }
+
+# pt: Já tenho
+# tr: Už mám
+t-45adb70b = Už mám
+
+# pt: Já tenho as {n}
+# tr: Už mám všech {n}
+t-811ec5d5 = Už mám všech { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Čtení skladeb, které už ve složce jsou: {n} z {t}
+t-55476375 = Čtení skladeb, které už ve složce jsou: { $n } z { $t }
+
+# pt: Manter em dia
+# tr: Udržovat aktuální
+t-f61f96b6 = Udržovat aktuální
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Změněny mimo aplikaci a zůstanou, jak jsou: {n}
+t-c02461e0 = Změněny mimo aplikaci a zůstanou, jak jsou: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Složku se nepodařilo zkontrolovat
+t-e57e1ef2 = Složku se nepodařilo zkontrolovat
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Co vložíte přímo do sbírky, se také převede samo, když je počítač volný. Co chybí teď, jde přes tlačítko
+t-68a6c2ff = Co vložíte přímo do sbírky, se také převede samo, když je počítač volný. Co chybí teď, jde přes tlačítko
+
+# pt: Original
+# tr: Originál
+t-a2fe7692 = Originál
+
+# pt: Parecida na pasta: {a}
+# tr: Podobná ve složce: {a}
+t-8d36ac37 = Podobná ve složce: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Nemusí se vejít: převod se zastaví, když je disk téměř plný, a můžete pokračovat později
+t-5c49ce69 = Nemusí se vejít: převod se zastaví, když je disk téměř plný, a můžete pokračovat později
+
+# pt: Qualidade e capa
+# tr: Kvalita a obal
+t-e75af6bd = Kvalita a obal
+
+# pt: Receber os pedidos novos
+# tr: Přijímat nové požadavky
+t-17199506 = Přijímat nové požadavky
+
+# pt: Refazer com a configuração de agora
+# tr: Převést znovu s aktuálním nastavením
+t-bd577ea8 = Převést znovu s aktuálním nastavením
+
+# pt: Refazer {n}
+# tr: Převést znovu {n}
+t-99eb29d2 = Převést znovu { $n }
+
+# pt: Refazer {n}…
+# tr: Převést znovu {n}…
+t-8b950d22 = Převést znovu { $n }…
+
+# pt: Retomar
+# tr: Pokračovat
+t-872e8f6f = Pokračovat
+
+# pt: Saída {n}
+# tr: Výstup {n}
+t-c20f0b12 = Výstup { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Projdou jen ty, které aplikace vytvořila v jiném formátu, kvalitě nebo s jiným obalem. Každá se nahradí, až bude nová připravena
+t-b006921d = Projdou jen ty, které aplikace vytvořila v jiném formátu, kvalitě nebo s jiným obalem. Každá se nahradí, až bude nová připravena
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Odebrat tento výstup (soubory zůstanou)
+t-6c5154b0 = Odebrat tento výstup (soubory zůstanou)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Další složka v jiném formátu (např. vše také v MP3, které hraje všude)
+t-8f3617d9 = Další složka v jiném formátu (např. vše také v MP3, které hraje všude)
+
+# pt: Vendo o que falta…
+# tr: Zjišťování, co chybí…
+t-7f3176dd = Zjišťování, co chybí…
+
+# pt: conferindo…
+# tr: kontroluji…
+t-e2d7e66e = kontroluji…
+
+# pt: faixa para converter
+# tr: skladba k převodu
+t-93fd896a = skladba k převodu
+
+# pt: faixas para converter
+# tr: skladby k převodu
+t-bd6b860d = skladby k převodu
+
+# pt: falta menos de 1 min
+# tr: zbývá méně než 1 min
+t-a54ee4a3 = zbývá méně než 1 min
+
+# pt: faltam {t}
+# tr: zbývá {t}
+t-5d403b2c = zbývá { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · asi {e}
+t-5b2b2ae0 = { $f } · asi { $e }
+
+# pt: {n} de {t}
+# tr: {n} z {t}
+t-24749fe0 = { $n } z { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Poslední převod {q}: {n}
+t-53738f25 = Poslední převod { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · ve frontě: {a0}
 t-eb31c332 = {""} · ve frontě: { $a0 }
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Síť
 # pt: Responder a buscas
 # tr: Odpovídat na hledání
 t-9ebbd88d = Odpovídat na hledání
-
-# pt: Retomar
-# tr: Pokračovat
-t-872e8f6f = Pokračovat
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Pokud se ptal na Audiophile, povolte to. VPN může odpovědi také blokovat.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: nic nebylo odebráno, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: už se nezobrazuje jako duplicita
 t-7301ab8a = { $titulo }: už se nezobrazuje jako duplicita
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Převod zrušen. Co už bylo převedeno, zůstává ve složce
+t-2926151e = Převod zrušen. Co už bylo převedeno, zůstává ve složce
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Klíč i tajemství mají po 32 písmenech a číslicích. Zkopírujte oba ze stránky API.

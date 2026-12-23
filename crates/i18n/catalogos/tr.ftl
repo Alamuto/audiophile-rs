@@ -460,10 +460,6 @@ t-d30f9840 = Bilgisayardan müzik alınıyor
 # tr: Bilgisayardan al
 t-271e974b = Bilgisayardan al
 
-# pt: falta menos de 1 min
-# tr: 1 dk’dan az kaldı
-t-a54ee4a3 = 1 dk’dan az kaldı
-
 # pt: faltam ~{h} h {m} min
 # tr: ~{h} sa {m} dk kaldı
 t-119d6d3d = ~{ $h } sa { $m } dk kaldı
@@ -4080,6 +4076,66 @@ t-ef004b3c = dosya koleksiyon klasörlerinin dışında
 # tr: {a0} hâlâ uygulamanın çöp kutusunda: {e}
 t-7bccf2f5 = { $a0 } hâlâ uygulamanın çöp kutusunda: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Çıktı koleksiyonun içinde olamaz, koleksiyon da çıktının içinde olamaz
+t-0add6053 = Çıktı koleksiyonun içinde olamaz, koleksiyon da çıktının içinde olamaz
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Çıktı telefon için hazır dosyalarla aynı klasörde olamaz
+t-f0dfdf66 = Çıktı telefon için hazır dosyalarla aynı klasörde olamaz
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Çıktı İndirilenler klasöründe olamaz: işlem hattı kopyaları alır
+t-7cf638f5 = Çıktı İndirilenler klasöründe olamaz: işlem hattı kopyaları alır
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Yalnızca müzik için bir klasör seçin: bu klasörde başka şeyleriniz de var
+t-5deedb91 = Yalnızca müzik için bir klasör seçin: bu klasörde başka şeyleriniz de var
+
+# pt: Faixas convertidas: {n}
+# tr: Dönüştürülen parçalar: {n}
+t-6153e4f3 = Dönüştürülen parçalar: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Dönüştürülen parçalar: {n}. Başarısız: {f}
+t-58b9b8c8 = Dönüştürülen parçalar: { $n }. Başarısız: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Dönüştürülmedi: {n}. {k}: {m}
+t-10af62e0 = Dönüştürülmedi: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows bu klasöre yazmaya izin vermiyor
+t-e7c5a970 = Windows bu klasöre yazmaya izin vermiyor
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Başka bir çıktı zaten bu klasörü ya da içindeki bir klasörü kullanıyor
+t-a298aac7 = Başka bir çıktı zaten bu klasörü ya da içindeki bir klasörü kullanıyor
+
+# pt: Saída {p}
+# tr: Çıktı {p}
+t-bde1e528 = Çıktı { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Çıktı {p}: dönüştürme duraklatıldı
+t-e619759a = Çıktı { $p }: dönüştürme duraklatıldı
+
+# pt: a pasta da saída não está no lugar
+# tr: çıktı klasörü yerinde değil
+t-e27a4f52 = çıktı klasörü yerinde değil
+
+# pt: a saída não existe mais
+# tr: çıktı artık yok
+t-cc9dfb08 = çıktı artık yok
+
+# pt: erro inesperado
+# tr: beklenmeyen hata
+t-7f8b754b = beklenmeyen hata
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: çıktının sürücüsünde yer kalmadı: yer açıp sürdürün
+t-0e661c1a = çıktının sürücüsünde yer kalmadı: yer açıp sürdürün
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API anahtarı geçersiz: last.fm/api/accounts adresinden kontrol edin
 t-52a2e9b4 = API anahtarı geçersiz: last.fm/api/accounts adresinden kontrol edin
@@ -6091,6 +6147,10 @@ t-8f48f994 = Hepsini gözden geçir
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Düzeltmeler atıldı: dosyalar olduğu gibi kalır
 t-6750deae = Düzeltmeler atıldı: dosyalar olduğu gibi kalır
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Çıktı listeden çıkarıldı. Dosyalar klasörde kalıyor
+t-237fa683 = Çıktı listeden çıkarıldı. Dosyalar klasörde kalıyor
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Yalnızca sizi bekleyenler. İstek listesi, karantina ve koleksiyonunuz olduğu gibi kalır.
@@ -8705,10 +8765,6 @@ t-1894f084 = Sözcük sözcük vurgula
 # tr: Klasörleri izle
 t-b64083fb = Klasörleri izle
 
-# pt: Acrescentar uma saída
-# tr: Çıktı ekle
-t-43480438 = Çıktı ekle
-
 # pt: Adicionar
 # tr: Ekle
 t-b04d86b5 = Ekle
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Gömülü kapak
 # tr: Görev çubuğu simgesinde kapak
 t-52bffc7a = Görev çubuğu simgesinde kapak
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Orijinal kapak tüm resmi saklar, arşivlemek için iyi
-t-0b8f289b = Orijinal kapak tüm resmi saklar, arşivlemek için iyi
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Küçük kapak, ad ve denetimler yan yana
 t-f6739841 = Küçük kapak, ad ve denetimler yan yana
@@ -9096,10 +9148,6 @@ t-1744711a = Kapalıyken yalnızca zaten eşleşmiş cihazlar bağlanır
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Kapalı: MP3 (bazen en iyi sürüm) olduğu gibi gider, daha fazla kalite kaybetmez
 t-51f14abd = Kapalı: MP3 (bazen en iyi sürüm) olduğu gibi gider, daha fazla kalite kaybetmez
-
-# pt: Desligar esta saída
-# tr: Bu çıktıyı kapat
-t-8f277000 = Bu çıktıyı kapat
 
 # pt: Destaque
 # tr: Vurgu
@@ -9372,10 +9420,6 @@ t-051d5c16 = Açık, ama başlamadı (günlüğe bakın)
 # pt: Ligar IPv6
 # tr: IPv6'yı aç
 t-fb395fcd = IPv6'yı aç
-
-# pt: Ligar esta saída
-# tr: Bu çıktıyı aç
-t-e43dc292 = Bu çıktıyı aç
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Daha yüksek zaman çizelgesi ve ses; fareyle tutmak daha kolay
@@ -9689,10 +9733,6 @@ t-080848de = Dosyaları düzenle
 # tr: Düzenle ve dönüştür
 t-361b9cad = Düzenle ve dönüştür
 
-# pt: Original
-# tr: Orijinal
-t-a2fe7692 = Orijinal
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Devam eden indirmeler {a0} klasöründen çıkar ve uygulamanın iç klasörüne geçer
 t-c49d20ba = Devam eden indirmeler { $a0 } klasöründen çıkar ve uygulamanın iç klasörüne geçer
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Saniyedeki kare
 t-05da61e8 = Saniyedeki kare
 
-# pt: Qualidade e capa
-# tr: Kalite ve kapak
-t-e75af6bd = Kalite ve kapak
-
 # pt: Qualidade para o celular
 # tr: Telefon için kalite
 t-c563844e = Telefon için kalite
@@ -9936,10 +9972,6 @@ t-c68b6abe = Şu anki çıkış
 # pt: Saída escolhida (desligada agora)
 # tr: Seçilen çıkış (şimdi kapalı)
 t-356e2f5f = Seçilen çıkış (şimdi kapalı)
-
-# pt: Saída {n}
-# tr: Çıktı {n}
-t-c20f0b12 = Çıktı { $n }
 
 # pt: Saídas extras
 # tr: Ekstra çıktılar
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Çıkar
 # tr: Koleksiyondan çıkar
 t-a9869760 = Koleksiyondan çıkar
 
-# pt: Tirar esta saída
-# tr: Bu çıktıyı kaldır
-t-f90a44d9 = Bu çıktıyı kaldır
-
 # pt: Travar a posição
 # tr: Konumu kilitle
 t-eda01912 = Konumu kilitle
@@ -10124,10 +10152,6 @@ t-e791dd9d = Her parçanın yanında bir tane
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Bir parça sönerken sonraki girer. Kapalıyken: hiç boşluk yok
 t-b8a34cfe = Bir parça sönerken sonraki girer. Kapalıyken: hiç boşluk yok
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her yerde çalar)
-t-8f3617d9 = Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her yerde çalar)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Sanatçıdan önce bir tür klasörü
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Siz düzeltene kadar uygulama varsayılan temayı kullanıy
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · indirdiklerini alır ve Soulseek'in paylaştığı klasördür
 t-2047bc87 = { $n } · indirdiklerini alır ve Soulseek'in paylaştığı klasördür
-
-# pt: {p} · desligada
-# tr: {p} · kapalı
-t-8c40c430 = { $p } · kapalı
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · indirdikleriniz buraya düzenlenmiş olarak gelir (Koleksiyon'da değiştirin)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } fazla · { $a2 } boşaltır
 # tr: En eksiksiz albüm
 t-a65061be = En eksiksiz albüm
 
+# pt:  · falta 1
+# tr:  · 1 eksik
+t-13cb0ce3 = {""} · 1 eksik
+
+# pt:  · faltam {n}
+# tr:  · {n} eksik
+t-962a95c3 = {""} · { $n } eksik
+
+# pt:  · tudo em dia
+# tr:  · hepsi güncel
+t-17461c12 = {""} · hepsi güncel
+
+# pt:  · {l} livres no disco
+# tr:  · diskte {l} boş
+t-dc28174e = {""} · diskte { $l } boş
+
+# pt:  · {n} para você conferir
+# tr:  · {n} sizin kontrol etmeniz için
+t-c455fa27 = {""} · { $n } sizin kontrol etmeniz için
+
+# pt: Acrescentar uma saída
+# tr: Çıktı ekle
+t-43480438 = Çıktı ekle
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Dönüştürüldükten sonra klasörden silindi: {a}
+t-09822ef7 = Dönüştürüldükten sonra klasörden silindi: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: İşlem hattının tamamladığı her istek bu klasöre de gider
+t-51eb2693 = İşlem hattının tamamladığı her istek bu klasöre de gider
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Orijinal kapak tüm resmi saklar, arşivlemek için iyi
+t-0b8f289b = Orijinal kapak tüm resmi saklar, arşivlemek için iyi
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Klasörde benzeri var: {n}. Yanıtınız olmadan dönüştürülmezler
+t-b10e4709 = Klasörde benzeri var: { $n }. Yanıtınız olmadan dönüştürülmezler
+
+# pt: Começa quando a outra saída terminar
+# tr: Diğer çıktı bittiğinde başlar
+t-7cb90edf = Diğer çıktı bittiğinde başlar
+
+# pt: Comparando a coleção com a pasta…
+# tr: Koleksiyon klasörle karşılaştırılıyor…
+t-b788f47d = Koleksiyon klasörle karşılaştırılıyor…
+
+# pt: Convertendo {n} de {t}
+# tr: {t} içinden {n} dönüştürülüyor
+t-e237751f = { $t } içinden { $n } dönüştürülüyor
+
+# pt: Converter
+# tr: Dönüştür
+t-d9b78aef = Dönüştür
+
+# pt: Converter as {n}
+# tr: {n} tümünü dönüştür
+t-ed226861 = { $n } tümünü dönüştür
+
+# pt: Converter o que falta
+# tr: Eksikleri dönüştür
+t-ddd7c11f = Eksikleri dönüştür
+
+# pt: Converter o que falta…
+# tr: Eksikleri dönüştür…
+t-0965e959 = Eksikleri dönüştür…
+
+# pt: Converter {n}
+# tr: {n} dönüştür
+t-f925762b = { $n } dönüştür
+
+# pt: Esta pasta não serve
+# tr: Bu klasör uygun değil
+t-e602a4b1 = Bu klasör uygun değil
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Klasörde başka adla veya başka yerde zaten var, tekrarlanmayacak: {n}
+t-0f005313 = Klasörde başka adla veya başka yerde zaten var, tekrarlanmayacak: { $n }
+
+# pt: Já tenho
+# tr: Zaten var
+t-45adb70b = Zaten var
+
+# pt: Já tenho as {n}
+# tr: {n} tanesinin hepsi zaten var
+t-811ec5d5 = { $n } tanesinin hepsi zaten var
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Klasörde zaten olan müzik okunuyor: {t} içinden {n}
+t-55476375 = Klasörde zaten olan müzik okunuyor: { $t } içinden { $n }
+
+# pt: Manter em dia
+# tr: Güncel tut
+t-f61f96b6 = Güncel tut
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Uygulama dışında değiştirildi, olduğu gibi kalır: {n}
+t-c02461e0 = Uygulama dışında değiştirildi, olduğu gibi kalır: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Klasör kontrol edilemedi
+t-e57e1ef2 = Klasör kontrol edilemedi
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Koleksiyona doğrudan koyduklarınız da bilgisayar boşta olduğunda kendiliğinden dönüştürülür. Şu an eksik olanlar düğmeyle gider
+t-68a6c2ff = Koleksiyona doğrudan koyduklarınız da bilgisayar boşta olduğunda kendiliğinden dönüştürülür. Şu an eksik olanlar düğmeyle gider
+
+# pt: Original
+# tr: Orijinal
+t-a2fe7692 = Orijinal
+
+# pt: Parecida na pasta: {a}
+# tr: Klasörde benzeri: {a}
+t-8d36ac37 = Klasörde benzeri: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Sığmayabilir: disk neredeyse dolduğunda dönüştürme durur, sonra sürdürebilirsiniz
+t-5c49ce69 = Sığmayabilir: disk neredeyse dolduğunda dönüştürme durur, sonra sürdürebilirsiniz
+
+# pt: Qualidade e capa
+# tr: Kalite ve kapak
+t-e75af6bd = Kalite ve kapak
+
+# pt: Receber os pedidos novos
+# tr: Yeni istekleri al
+t-17199506 = Yeni istekleri al
+
+# pt: Refazer com a configuração de agora
+# tr: Mevcut ayarlarla yeniden yap
+t-bd577ea8 = Mevcut ayarlarla yeniden yap
+
+# pt: Refazer {n}
+# tr: {n} yeniden yap
+t-99eb29d2 = { $n } yeniden yap
+
+# pt: Refazer {n}…
+# tr: {n} yeniden yap…
+t-8b950d22 = { $n } yeniden yap…
+
+# pt: Retomar
+# tr: Sürdür
+t-872e8f6f = Sürdür
+
+# pt: Saída {n}
+# tr: Çıktı {n}
+t-c20f0b12 = Çıktı { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Yalnızca uygulamanın başka biçimde, kalitede veya kapakla ürettikleri girer. Yeni olan hazır olunca her biri değiştirilir
+t-b006921d = Yalnızca uygulamanın başka biçimde, kalitede veya kapakla ürettikleri girer. Yeni olan hazır olunca her biri değiştirilir
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Bu çıktıyı kaldır (dosyalar kalır)
+t-6c5154b0 = Bu çıktıyı kaldır (dosyalar kalır)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her yerde çalar)
+t-8f3617d9 = Farklı biçimde bir klasör daha (ör. her şey MP3 olarak da, her yerde çalar)
+
+# pt: Vendo o que falta…
+# tr: Eksik olanlar kontrol ediliyor…
+t-7f3176dd = Eksik olanlar kontrol ediliyor…
+
+# pt: conferindo…
+# tr: kontrol ediliyor…
+t-e2d7e66e = kontrol ediliyor…
+
+# pt: faixa para converter
+# tr: dönüştürülecek parça
+t-93fd896a = dönüştürülecek parça
+
+# pt: faixas para converter
+# tr: dönüştürülecek parça
+t-bd6b860d = dönüştürülecek parça
+
+# pt: falta menos de 1 min
+# tr: 1 dk’dan az kaldı
+t-a54ee4a3 = 1 dk’dan az kaldı
+
+# pt: faltam {t}
+# tr: {t} kaldı
+t-5d403b2c = { $t } kaldı
+
+# pt: {f} · cerca de {e}
+# tr: {f} · yaklaşık {e}
+t-5b2b2ae0 = { $f } · yaklaşık { $e }
+
+# pt: {n} de {t}
+# tr: {n} / {t}
+t-24749fe0 = { $n } / { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Son dönüştürme {q}: {n}
+t-53738f25 = Son dönüştürme { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · sırada {a0}
 t-eb31c332 = {""} · sırada { $a0 }
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Ağ
 # pt: Responder a buscas
 # tr: Aramalara yanıt ver
 t-9ebbd88d = Aramalara yanıt ver
-
-# pt: Retomar
-# tr: Sürdür
-t-872e8f6f = Sürdür
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Audiophile hakkında sorduysa izin verin. Bir VPN de yanıtları engelleyebilir.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: hiçbir şey kaldırılmadı, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: artık yinelenen olarak gösterilmiyor
 t-7301ab8a = { $titulo }: artık yinelenen olarak gösterilmiyor
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Dönüştürme iptal edildi. Daha önce dönüştürülenler klasörde kalır
+t-2926151e = Dönüştürme iptal edildi. Daha önce dönüştürülenler klasörde kalır
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Anahtar ve sır her biri 32 harf ve rakamdan oluşur. İkisini de API sayfasından kopyala.

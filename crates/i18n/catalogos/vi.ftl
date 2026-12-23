@@ -460,10 +460,6 @@ t-d30f9840 = Đang nhận nhạc từ máy tính
 # tr: Nhận từ máy tính
 t-271e974b = Nhận từ máy tính
 
-# pt: falta menos de 1 min
-# tr: còn dưới 1 phút
-t-a54ee4a3 = còn dưới 1 phút
-
 # pt: faltam ~{h} h {m} min
 # tr: còn ~{h} giờ {m} phút
 t-119d6d3d = còn ~{ $h } giờ { $m } phút
@@ -4080,6 +4076,66 @@ t-ef004b3c = tệp nằm ngoài các thư mục của bộ sưu tập
 # tr: {a0} vẫn còn trong thùng rác của ứng dụng: {e}
 t-7bccf2f5 = { $a0 } vẫn còn trong thùng rác của ứng dụng: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Đầu ra không được nằm trong bộ sưu tập, và bộ sưu tập cũng không được nằm trong đầu ra
+t-0add6053 = Đầu ra không được nằm trong bộ sưu tập, và bộ sưu tập cũng không được nằm trong đầu ra
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Đầu ra không được chung thư mục với các tệp đã sẵn sàng cho điện thoại
+t-f0dfdf66 = Đầu ra không được chung thư mục với các tệp đã sẵn sàng cho điện thoại
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Đầu ra không được nằm trong thư mục Tải xuống: pipeline sẽ lấy nhầm các bản sao
+t-7cf638f5 = Đầu ra không được nằm trong thư mục Tải xuống: pipeline sẽ lấy nhầm các bản sao
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Chỉ chọn thư mục cho nhạc: thư mục này còn có những thứ khác của bạn
+t-5deedb91 = Chỉ chọn thư mục cho nhạc: thư mục này còn có những thứ khác của bạn
+
+# pt: Faixas convertidas: {n}
+# tr: Bài đã chuyển đổi: {n}
+t-6153e4f3 = Bài đã chuyển đổi: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Bài đã chuyển đổi: {n}. Lỗi: {f}
+t-58b9b8c8 = Bài đã chuyển đổi: { $n }. Lỗi: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Chưa chuyển đổi: {n}. {k}: {m}
+t-10af62e0 = Chưa chuyển đổi: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows không cho ghi vào thư mục này
+t-e7c5a970 = Windows không cho ghi vào thư mục này
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Một đầu ra khác đang dùng thư mục này, hoặc một thư mục nằm trong nó
+t-a298aac7 = Một đầu ra khác đang dùng thư mục này, hoặc một thư mục nằm trong nó
+
+# pt: Saída {p}
+# tr: Đầu ra {p}
+t-bde1e528 = Đầu ra { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Đầu ra {p}: đang tạm dừng chuyển đổi
+t-e619759a = Đầu ra { $p }: đang tạm dừng chuyển đổi
+
+# pt: a pasta da saída não está no lugar
+# tr: thư mục đầu ra không còn ở đúng chỗ
+t-e27a4f52 = thư mục đầu ra không còn ở đúng chỗ
+
+# pt: a saída não existe mais
+# tr: đầu ra không còn tồn tại
+t-cc9dfb08 = đầu ra không còn tồn tại
+
+# pt: erro inesperado
+# tr: lỗi không xác định
+t-7f8b754b = lỗi không xác định
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: ổ đĩa của đầu ra hết dung lượng: hãy giải phóng và tiếp tục
+t-0e661c1a = ổ đĩa của đầu ra hết dung lượng: hãy giải phóng và tiếp tục
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: khóa API không hợp lệ: kiểm tra tại last.fm/api/accounts
 t-52a2e9b4 = khóa API không hợp lệ: kiểm tra tại last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Xem lại tất cả
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Đã bỏ các bản xem xét: các tệp giữ nguyên như hiện tại
 t-6750deae = Đã bỏ các bản xem xét: các tệp giữ nguyên như hiện tại
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Đã xóa đầu ra khỏi danh sách. Các tệp vẫn ở trong thư mục
+t-237fa683 = Đã xóa đầu ra khỏi danh sách. Các tệp vẫn ở trong thư mục
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Chỉ những mục đang chờ bạn. Danh sách mong muốn, cách ly và bộ sưu tập của bạn vẫn giữ nguyên.
@@ -8705,10 +8765,6 @@ t-1894f084 = Làm sáng từng từ một
 # tr: Theo dõi các thư mục
 t-b64083fb = Theo dõi các thư mục
 
-# pt: Acrescentar uma saída
-# tr: Thêm một đầu ra
-t-43480438 = Thêm một đầu ra
-
 # pt: Adicionar
 # tr: Thêm
 t-b04d86b5 = Thêm
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Ảnh bìa nhúng trong tệp
 # tr: Ảnh bìa trên biểu tượng thanh tác vụ
 t-52bffc7a = Ảnh bìa trên biểu tượng thanh tác vụ
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
-t-0b8f289b = Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Ảnh bìa nhỏ, tên và các nút điều khiển cạnh nhau
 t-f6739841 = Ảnh bìa nhỏ, tên và các nút điều khiển cạnh nhau
@@ -9096,10 +9148,6 @@ t-1744711a = Khi tắt, chỉ các thiết bị đã ghép nối mới kết n�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Tắt: MP3 (đôi khi là bản tốt nhất) được giữ nguyên, không mất thêm chất lượng
 t-51f14abd = Tắt: MP3 (đôi khi là bản tốt nhất) được giữ nguyên, không mất thêm chất lượng
-
-# pt: Desligar esta saída
-# tr: Tắt đầu ra này
-t-8f277000 = Tắt đầu ra này
 
 # pt: Destaque
 # tr: Màu nhấn
@@ -9372,10 +9420,6 @@ t-051d5c16 = Đang bật, nhưng chưa khởi động được (xem nhật ký)
 # pt: Ligar IPv6
 # tr: Bật IPv6
 t-fb395fcd = Bật IPv6
-
-# pt: Ligar esta saída
-# tr: Bật đầu ra này
-t-e43dc292 = Bật đầu ra này
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Dòng thời gian và âm lượng cao hơn, dễ kéo bằng chuột hơn
@@ -9689,10 +9733,6 @@ t-080848de = Sắp xếp tệp
 # tr: Sắp xếp và chuyển đổi
 t-361b9cad = Sắp xếp và chuyển đổi
 
-# pt: Original
-# tr: Gốc
-t-a2fe7692 = Gốc
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Các lượt tải đang chạy sẽ rời {a0} và chuyển vào một thư mục nội bộ của ứng dụng
 t-c49d20ba = Các lượt tải đang chạy sẽ rời { $a0 } và chuyển vào một thư mục nội bộ của ứng dụng
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Khung hình mỗi giây
 t-05da61e8 = Khung hình mỗi giây
 
-# pt: Qualidade e capa
-# tr: Chất lượng và ảnh bìa
-t-e75af6bd = Chất lượng và ảnh bìa
-
 # pt: Qualidade para o celular
 # tr: Chất lượng cho điện thoại
 t-c563844e = Chất lượng cho điện thoại
@@ -9936,10 +9972,6 @@ t-c68b6abe = Đầu ra hiện tại
 # pt: Saída escolhida (desligada agora)
 # tr: Đầu ra đã chọn (hiện đang tắt)
 t-356e2f5f = Đầu ra đã chọn (hiện đang tắt)
-
-# pt: Saída {n}
-# tr: Đầu ra {n}
-t-c20f0b12 = Đầu ra { $n }
 
 # pt: Saídas extras
 # tr: Đầu ra phụ
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Bỏ
 # tr: Xóa khỏi bộ sưu tập
 t-a9869760 = Xóa khỏi bộ sưu tập
 
-# pt: Tirar esta saída
-# tr: Xóa đầu ra này
-t-f90a44d9 = Xóa đầu ra này
-
 # pt: Travar a posição
 # tr: Khóa vị trí
 t-eda01912 = Khóa vị trí
@@ -10124,10 +10152,6 @@ t-e791dd9d = Một mục cạnh mỗi bài hát
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Bài hát này nhỏ dần trong khi bài tiếp theo vào. Khi tắt: không có khoảng ngắt nào
 t-b8a34cfe = Bài hát này nhỏ dần trong khi bài tiếp theo vào. Khi tắt: không có khoảng ngắt nào
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
-t-8f3617d9 = Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Một thư mục thể loại trước thư mục nghệ sĩ
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Ứng dụng đang dùng giao diện mặc định cho đ�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · nhận những gì bạn tải về và là thư mục mà Soulseek chia sẻ
 t-2047bc87 = { $n } · nhận những gì bạn tải về và là thư mục mà Soulseek chia sẻ
-
-# pt: {p} · desligada
-# tr: {p} · tắt
-t-8c40c430 = { $p } · tắt
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · những gì bạn tải về sẽ đến đây đã được sắp xếp (đổi trong Bộ sưu tập)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · dư { $a1 } · giải phóng { $a2 }
 # tr: Album đầy đủ nhất
 t-a65061be = Album đầy đủ nhất
 
+# pt:  · falta 1
+# tr:  · còn thiếu 1
+t-13cb0ce3 = {""} · còn thiếu 1
+
+# pt:  · faltam {n}
+# tr:  · còn thiếu {n}
+t-962a95c3 = {""} · còn thiếu { $n }
+
+# pt:  · tudo em dia
+# tr:  · đã cập nhật đủ
+t-17461c12 = {""} · đã cập nhật đủ
+
+# pt:  · {l} livres no disco
+# tr:  · {l} trống trên ổ đĩa
+t-dc28174e = {""} · { $l } trống trên ổ đĩa
+
+# pt:  · {n} para você conferir
+# tr:  · {n} cần bạn kiểm tra
+t-c455fa27 = {""} · { $n } cần bạn kiểm tra
+
+# pt: Acrescentar uma saída
+# tr: Thêm một đầu ra
+t-43480438 = Thêm một đầu ra
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Đã xóa khỏi thư mục sau khi chuyển đổi: {a}
+t-09822ef7 = Đã xóa khỏi thư mục sau khi chuyển đổi: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Mọi yêu cầu pipeline hoàn tất cũng được đưa vào thư mục này
+t-51eb2693 = Mọi yêu cầu pipeline hoàn tất cũng được đưa vào thư mục này
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
+t-0b8f289b = Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Có bài tương tự trong thư mục: {n}. Nếu không có phản hồi của bạn, các bài này sẽ không được chuyển đổi
+t-b10e4709 = Có bài tương tự trong thư mục: { $n }. Nếu không có phản hồi của bạn, các bài này sẽ không được chuyển đổi
+
+# pt: Começa quando a outra saída terminar
+# tr: Bắt đầu khi đầu ra kia kết thúc
+t-7cb90edf = Bắt đầu khi đầu ra kia kết thúc
+
+# pt: Comparando a coleção com a pasta…
+# tr: Đang so sánh bộ sưu tập với thư mục…
+t-b788f47d = Đang so sánh bộ sưu tập với thư mục…
+
+# pt: Convertendo {n} de {t}
+# tr: Đang chuyển đổi {n} trên {t}
+t-e237751f = Đang chuyển đổi { $n } trên { $t }
+
+# pt: Converter
+# tr: Chuyển đổi
+t-d9b78aef = Chuyển đổi
+
+# pt: Converter as {n}
+# tr: Chuyển đổi tất cả {n}
+t-ed226861 = Chuyển đổi tất cả { $n }
+
+# pt: Converter o que falta
+# tr: Chuyển đổi phần còn thiếu
+t-ddd7c11f = Chuyển đổi phần còn thiếu
+
+# pt: Converter o que falta…
+# tr: Chuyển đổi phần còn thiếu…
+t-0965e959 = Chuyển đổi phần còn thiếu…
+
+# pt: Converter {n}
+# tr: Chuyển đổi {n}
+t-f925762b = Chuyển đổi { $n }
+
+# pt: Esta pasta não serve
+# tr: Thư mục này không dùng được
+t-e602a4b1 = Thư mục này không dùng được
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Đã có trong thư mục dưới tên khác hoặc ở nơi khác, sẽ không lặp lại: {n}
+t-0f005313 = Đã có trong thư mục dưới tên khác hoặc ở nơi khác, sẽ không lặp lại: { $n }
+
+# pt: Já tenho
+# tr: Tôi đã có
+t-45adb70b = Tôi đã có
+
+# pt: Já tenho as {n}
+# tr: Tôi đã có đủ {n}
+t-811ec5d5 = Tôi đã có đủ { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Đang đọc nhạc đã có trong thư mục: {n} trên {t}
+t-55476375 = Đang đọc nhạc đã có trong thư mục: { $n } trên { $t }
+
+# pt: Manter em dia
+# tr: Giữ cập nhật
+t-f61f96b6 = Giữ cập nhật
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Đã thay đổi ngoài ứng dụng và giữ nguyên: {n}
+t-c02461e0 = Đã thay đổi ngoài ứng dụng và giữ nguyên: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Không kiểm tra được thư mục
+t-e57e1ef2 = Không kiểm tra được thư mục
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Những gì bạn đưa thẳng vào bộ sưu tập cũng được tự động chuyển đổi khi máy tính rảnh. Phần còn thiếu hiện tại sẽ đi qua nút bấm
+t-68a6c2ff = Những gì bạn đưa thẳng vào bộ sưu tập cũng được tự động chuyển đổi khi máy tính rảnh. Phần còn thiếu hiện tại sẽ đi qua nút bấm
+
+# pt: Original
+# tr: Gốc
+t-a2fe7692 = Gốc
+
+# pt: Parecida na pasta: {a}
+# tr: Tương tự trong thư mục: {a}
+t-8d36ac37 = Tương tự trong thư mục: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Có thể không đủ chỗ: việc chuyển đổi sẽ dừng khi ổ đĩa gần đầy, và bạn có thể tiếp tục sau
+t-5c49ce69 = Có thể không đủ chỗ: việc chuyển đổi sẽ dừng khi ổ đĩa gần đầy, và bạn có thể tiếp tục sau
+
+# pt: Qualidade e capa
+# tr: Chất lượng và ảnh bìa
+t-e75af6bd = Chất lượng và ảnh bìa
+
+# pt: Receber os pedidos novos
+# tr: Nhận yêu cầu mới
+t-17199506 = Nhận yêu cầu mới
+
+# pt: Refazer com a configuração de agora
+# tr: Làm lại với cài đặt hiện tại
+t-bd577ea8 = Làm lại với cài đặt hiện tại
+
+# pt: Refazer {n}
+# tr: Làm lại {n}
+t-99eb29d2 = Làm lại { $n }
+
+# pt: Refazer {n}…
+# tr: Làm lại {n}…
+t-8b950d22 = Làm lại { $n }…
+
+# pt: Retomar
+# tr: Tiếp tục
+t-872e8f6f = Tiếp tục
+
+# pt: Saída {n}
+# tr: Đầu ra {n}
+t-c20f0b12 = Đầu ra { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Chỉ những bản do ứng dụng tạo với định dạng, chất lượng hoặc ảnh bìa khác mới được đưa vào. Mỗi bản được thay thế khi bản mới sẵn sàng
+t-b006921d = Chỉ những bản do ứng dụng tạo với định dạng, chất lượng hoặc ảnh bìa khác mới được đưa vào. Mỗi bản được thay thế khi bản mới sẵn sàng
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Xóa đầu ra này (các tệp vẫn còn)
+t-6c5154b0 = Xóa đầu ra này (các tệp vẫn còn)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
+t-8f3617d9 = Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
+
+# pt: Vendo o que falta…
+# tr: Đang xem còn thiếu gì…
+t-7f3176dd = Đang xem còn thiếu gì…
+
+# pt: conferindo…
+# tr: đang kiểm tra…
+t-e2d7e66e = đang kiểm tra…
+
+# pt: faixa para converter
+# tr: bài cần chuyển đổi
+t-93fd896a = bài cần chuyển đổi
+
+# pt: faixas para converter
+# tr: bài cần chuyển đổi
+t-bd6b860d = bài cần chuyển đổi
+
+# pt: falta menos de 1 min
+# tr: còn dưới 1 phút
+t-a54ee4a3 = còn dưới 1 phút
+
+# pt: faltam {t}
+# tr: còn {t}
+t-5d403b2c = còn { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · khoảng {e}
+t-5b2b2ae0 = { $f } · khoảng { $e }
+
+# pt: {n} de {t}
+# tr: {n} trên {t}
+t-24749fe0 = { $n } trên { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Lần chuyển đổi gần nhất {q}: {n}
+t-53738f25 = Lần chuyển đổi gần nhất { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} trong hàng đợi
 t-eb31c332 = {""} · { $a0 } trong hàng đợi
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Mạng
 # pt: Responder a buscas
 # tr: Trả lời các lượt tìm kiếm
 t-9ebbd88d = Trả lời các lượt tìm kiếm
-
-# pt: Retomar
-# tr: Tiếp tục
-t-872e8f6f = Tiếp tục
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Nếu nó hỏi về Audiophile, hãy cho phép. VPN cũng có thể chặn phản hồi.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: chưa xóa gì, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: không còn hiện là bản trùng
 t-7301ab8a = { $titulo }: không còn hiện là bản trùng
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Đã hủy chuyển đổi. Phần đã chuyển đổi vẫn ở trong thư mục
+t-2926151e = Đã hủy chuyển đổi. Phần đã chuyển đổi vẫn ở trong thư mục
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Khóa và bí mật đều gồm 32 chữ và số. Sao chép cả hai từ trang API.

@@ -460,10 +460,6 @@ t-d30f9840 = Tar emot musik från datorn
 # tr: Ta emot från datorn
 t-271e974b = Ta emot från datorn
 
-# pt: falta menos de 1 min
-# tr: mindre än 1 min kvar
-t-a54ee4a3 = mindre än 1 min kvar
-
 # pt: faltam ~{h} h {m} min
 # tr: ~{h} h {m} min kvar
 t-119d6d3d = ~{ $h } h { $m } min kvar
@@ -4080,6 +4076,66 @@ t-ef004b3c = filen ligger utanför samlingens mappar
 # tr: {a0} ligger fortfarande i appens papperskorg: {e}
 t-7bccf2f5 = { $a0 } ligger fortfarande i appens papperskorg: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Utdata får inte ligga i samlingen, och samlingen får inte ligga i utdata
+t-0add6053 = Utdata får inte ligga i samlingen, och samlingen får inte ligga i utdata
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Utdata får inte ligga tillsammans med de färdiga filerna för mobilen
+t-f0dfdf66 = Utdata får inte ligga tillsammans med de färdiga filerna för mobilen
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Utdata får inte ligga i mappen Hämtningar: pipelinen skulle plocka upp kopiorna
+t-7cf638f5 = Utdata får inte ligga i mappen Hämtningar: pipelinen skulle plocka upp kopiorna
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Välj en mapp bara för musik: den här har andra saker av dig också
+t-5deedb91 = Välj en mapp bara för musik: den här har andra saker av dig också
+
+# pt: Faixas convertidas: {n}
+# tr: Konverterade spår: {n}
+t-6153e4f3 = Konverterade spår: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Konverterade spår: {n}. Misslyckade: {f}
+t-58b9b8c8 = Konverterade spår: { $n }. Misslyckade: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Ej konverterade: {n}. {k}: {m}
+t-10af62e0 = Ej konverterade: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows tillåter inte skrivning i den här mappen
+t-e7c5a970 = Windows tillåter inte skrivning i den här mappen
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Ett annat utdata använder redan den här mappen, eller en mapp i den
+t-a298aac7 = Ett annat utdata använder redan den här mappen, eller en mapp i den
+
+# pt: Saída {p}
+# tr: Utdata {p}
+t-bde1e528 = Utdata { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Utdata {p}: konverteringen pausad
+t-e619759a = Utdata { $p }: konverteringen pausad
+
+# pt: a pasta da saída não está no lugar
+# tr: utdatamappen finns inte på sin plats
+t-e27a4f52 = utdatamappen finns inte på sin plats
+
+# pt: a saída não existe mais
+# tr: utdata finns inte längre
+t-cc9dfb08 = utdata finns inte längre
+
+# pt: erro inesperado
+# tr: oväntat fel
+t-7f8b754b = oväntat fel
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: det är ont om plats på utdatats disk: frigör utrymme och återuppta
+t-0e661c1a = det är ont om plats på utdatats disk: frigör utrymme och återuppta
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API-nyckeln är ogiltig: kontrollera den på last.fm/api/accounts
 t-52a2e9b4 = API-nyckeln är ogiltig: kontrollera den på last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Granska alla
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Granskningarna förkastades: filerna förblir som de är
 t-6750deae = Granskningarna förkastades: filerna förblir som de är
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Utdata borttagen från listan. Filerna ligger kvar i mappen
+t-237fa683 = Utdata borttagen från listan. Filerna ligger kvar i mappen
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Bara de som väntar på dig. Önskelistan, karantänen och din samling lämnas som de är.
@@ -8705,10 +8765,6 @@ t-1894f084 = Tänd ord för ord
 # tr: Bevaka mapparna
 t-b64083fb = Bevaka mapparna
 
-# pt: Acrescentar uma saída
-# tr: Lägg till en utdata
-t-43480438 = Lägg till en utdata
-
 # pt: Adicionar
 # tr: Lägg till
 t-b04d86b5 = Lägg till
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Inbäddat omslag
 # tr: Omslag på aktivitetsfältets ikon
 t-52bffc7a = Omslag på aktivitetsfältets ikon
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Original behåller hela bilden, bra för arkivering
-t-0b8f289b = Original behåller hela bilden, bra för arkivering
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Litet omslag, namn och kontroller bredvid varandra
 t-f6739841 = Litet omslag, namn och kontroller bredvid varandra
@@ -9096,10 +9148,6 @@ t-1744711a = Av: bara redan ihopparade enheter ansluter
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Av: en MP3 (ibland den bästa versionen som hittats) går oförändrad, utan ytterligare kvalitetsförlust
 t-51f14abd = Av: en MP3 (ibland den bästa versionen som hittats) går oförändrad, utan ytterligare kvalitetsförlust
-
-# pt: Desligar esta saída
-# tr: Stäng av den här utdata
-t-8f277000 = Stäng av den här utdata
 
 # pt: Destaque
 # tr: Accent
@@ -9372,10 +9420,6 @@ t-051d5c16 = På, men startade inte (se loggen)
 # pt: Ligar IPv6
 # tr: Slå på IPv6
 t-fb395fcd = Slå på IPv6
-
-# pt: Ligar esta saída
-# tr: Slå på den här utdata
-t-e43dc292 = Slå på den här utdata
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Högre tidslinje och volym, lättare att ta tag i med musen
@@ -9689,10 +9733,6 @@ t-080848de = Organisera filer
 # tr: Organisera och konvertera
 t-361b9cad = Organisera och konvertera
 
-# pt: Original
-# tr: Original
-t-a2fe7692 = Original
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Pågående nedladdningar lämnar {a0} och går till en intern app-mapp
 t-c49d20ba = Pågående nedladdningar lämnar { $a0 } och går till en intern app-mapp
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Bildrutor per sekund
 t-05da61e8 = Bildrutor per sekund
 
-# pt: Qualidade e capa
-# tr: Kvalitet och omslag
-t-e75af6bd = Kvalitet och omslag
-
 # pt: Qualidade para o celular
 # tr: Kvalitet för telefonen
 t-c563844e = Kvalitet för telefonen
@@ -9936,10 +9972,6 @@ t-c68b6abe = Utgång nu
 # pt: Saída escolhida (desligada agora)
 # tr: Vald utgång (av just nu)
 t-356e2f5f = Vald utgång (av just nu)
-
-# pt: Saída {n}
-# tr: Utdata {n}
-t-c20f0b12 = Utdata { $n }
 
 # pt: Saídas extras
 # tr: Extra utdata
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Ta bort
 # tr: Ta bort från samlingen
 t-a9869760 = Ta bort från samlingen
 
-# pt: Tirar esta saída
-# tr: Ta bort den här utdata
-t-f90a44d9 = Ta bort den här utdata
-
 # pt: Travar a posição
 # tr: Lås positionen
 t-eda01912 = Lås positionen
@@ -10124,10 +10152,6 @@ t-e791dd9d = En bredvid varje låt
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: En låt tonar ut medan nästa kommer in. Av: inget glapp alls
 t-b8a34cfe = En låt tonar ut medan nästa kommer in. Av: inget glapp alls
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: En extra mapp i ett annat format (t.ex. allt också i MP3, som spelas överallt)
-t-8f3617d9 = En extra mapp i ett annat format (t.ex. allt också i MP3, som spelas överallt)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: En genremapp före artisten
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Appen använder standardtemat tills du rättar det
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · tar emot det du laddar ner och är den mapp som Soulseek delar
 t-2047bc87 = { $n } · tar emot det du laddar ner och är den mapp som Soulseek delar
-
-# pt: {p} · desligada
-# tr: {p} · av
-t-8c40c430 = { $p } · av
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · det du laddar ner kommer hit ordnat (ändra under Samling)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } extra · frigör { $a2 }
 # tr: Mest kompletta album
 t-a65061be = Mest kompletta album
 
+# pt:  · falta 1
+# tr:  · 1 saknas
+t-13cb0ce3 = {""} · 1 saknas
+
+# pt:  · faltam {n}
+# tr:  · {n} saknas
+t-962a95c3 = {""} · { $n } saknas
+
+# pt:  · tudo em dia
+# tr:  · allt uppdaterat
+t-17461c12 = {""} · allt uppdaterat
+
+# pt:  · {l} livres no disco
+# tr:  · {l} lediga på disken
+t-dc28174e = {""} · { $l } lediga på disken
+
+# pt:  · {n} para você conferir
+# tr:  · {n} att kontrollera
+t-c455fa27 = {""} · { $n } att kontrollera
+
+# pt: Acrescentar uma saída
+# tr: Lägg till en utdata
+t-43480438 = Lägg till en utdata
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Raderad från mappen efter konvertering: {a}
+t-09822ef7 = Raderad från mappen efter konvertering: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Varje begäran som pipelinen slutför går också till den här mappen
+t-51eb2693 = Varje begäran som pipelinen slutför går också till den här mappen
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Original behåller hela bilden, bra för arkivering
+t-0b8f289b = Original behåller hela bilden, bra för arkivering
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Med en liknande i mappen: {n}. Utan ditt svar konverteras de inte
+t-b10e4709 = Med en liknande i mappen: { $n }. Utan ditt svar konverteras de inte
+
+# pt: Começa quando a outra saída terminar
+# tr: Börjar när det andra utdatat är klart
+t-7cb90edf = Börjar när det andra utdatat är klart
+
+# pt: Comparando a coleção com a pasta…
+# tr: Jämför samlingen med mappen…
+t-b788f47d = Jämför samlingen med mappen…
+
+# pt: Convertendo {n} de {t}
+# tr: Konverterar {n} av {t}
+t-e237751f = Konverterar { $n } av { $t }
+
+# pt: Converter
+# tr: Konvertera
+t-d9b78aef = Konvertera
+
+# pt: Converter as {n}
+# tr: Konvertera alla {n}
+t-ed226861 = Konvertera alla { $n }
+
+# pt: Converter o que falta
+# tr: Konvertera det som saknas
+t-ddd7c11f = Konvertera det som saknas
+
+# pt: Converter o que falta…
+# tr: Konvertera det som saknas…
+t-0965e959 = Konvertera det som saknas…
+
+# pt: Converter {n}
+# tr: Konvertera {n}
+t-f925762b = Konvertera { $n }
+
+# pt: Esta pasta não serve
+# tr: Den här mappen duger inte
+t-e602a4b1 = Den här mappen duger inte
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Redan i mappen under ett annat namn eller på annan plats, upprepas inte: {n}
+t-0f005313 = Redan i mappen under ett annat namn eller på annan plats, upprepas inte: { $n }
+
+# pt: Já tenho
+# tr: Jag har den
+t-45adb70b = Jag har den
+
+# pt: Já tenho as {n}
+# tr: Jag har alla {n}
+t-811ec5d5 = Jag har alla { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Läser musiken som redan finns i mappen: {n} av {t}
+t-55476375 = Läser musiken som redan finns i mappen: { $n } av { $t }
+
+# pt: Manter em dia
+# tr: Håll aktuell
+t-f61f96b6 = Håll aktuell
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Ändrade utanför appen och ligger kvar som de är: {n}
+t-c02461e0 = Ändrade utanför appen och ligger kvar som de är: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Det gick inte att kontrollera mappen
+t-e57e1ef2 = Det gick inte att kontrollera mappen
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Det du lägger direkt i samlingen konverteras också av sig självt när datorn är ledig. Det som redan saknas går via knappen
+t-68a6c2ff = Det du lägger direkt i samlingen konverteras också av sig självt när datorn är ledig. Det som redan saknas går via knappen
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
+
+# pt: Parecida na pasta: {a}
+# tr: Liknande i mappen: {a}
+t-8d36ac37 = Liknande i mappen: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Kanske inte där: konverteringen stannar när disken nästan är full, och du kan återuppta senare
+t-5c49ce69 = Kanske inte där: konverteringen stannar när disken nästan är full, och du kan återuppta senare
+
+# pt: Qualidade e capa
+# tr: Kvalitet och omslag
+t-e75af6bd = Kvalitet och omslag
+
+# pt: Receber os pedidos novos
+# tr: Ta emot nya förfrågningar
+t-17199506 = Ta emot nya förfrågningar
+
+# pt: Refazer com a configuração de agora
+# tr: Gör om med nuvarande inställningar
+t-bd577ea8 = Gör om med nuvarande inställningar
+
+# pt: Refazer {n}
+# tr: Gör om {n}
+t-99eb29d2 = Gör om { $n }
+
+# pt: Refazer {n}…
+# tr: Gör om {n}…
+t-8b950d22 = Gör om { $n }…
+
+# pt: Retomar
+# tr: Återuppta
+t-872e8f6f = Återuppta
+
+# pt: Saída {n}
+# tr: Utdata {n}
+t-c20f0b12 = Utdata { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Bara de som appen skapade med annat format, kvalitet eller omslag. Varje ersätts när den nya är klar
+t-b006921d = Bara de som appen skapade med annat format, kvalitet eller omslag. Varje ersätts när den nya är klar
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Ta bort det här utdatat (filerna ligger kvar)
+t-6c5154b0 = Ta bort det här utdatat (filerna ligger kvar)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: En extra mapp i ett annat format (t.ex. allt också i MP3, som spelas överallt)
+t-8f3617d9 = En extra mapp i ett annat format (t.ex. allt också i MP3, som spelas överallt)
+
+# pt: Vendo o que falta…
+# tr: Kollar vad som saknas…
+t-7f3176dd = Kollar vad som saknas…
+
+# pt: conferindo…
+# tr: kollar…
+t-e2d7e66e = kollar…
+
+# pt: faixa para converter
+# tr: spår att konvertera
+t-93fd896a = spår att konvertera
+
+# pt: faixas para converter
+# tr: spår att konvertera
+t-bd6b860d = spår att konvertera
+
+# pt: falta menos de 1 min
+# tr: mindre än 1 min kvar
+t-a54ee4a3 = mindre än 1 min kvar
+
+# pt: faltam {t}
+# tr: {t} kvar
+t-5d403b2c = { $t } kvar
+
+# pt: {f} · cerca de {e}
+# tr: {f} · ungefär {e}
+t-5b2b2ae0 = { $f } · ungefär { $e }
+
+# pt: {n} de {t}
+# tr: {n} av {t}
+t-24749fe0 = { $n } av { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Senaste konvertering {q}: {n}
+t-53738f25 = Senaste konvertering { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} i kö
 t-eb31c332 = {""} · { $a0 } i kö
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Nätverk
 # pt: Responder a buscas
 # tr: Svara på sökningar
 t-9ebbd88d = Svara på sökningar
-
-# pt: Retomar
-# tr: Återuppta
-t-872e8f6f = Återuppta
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Om den frågade efter Audiophile, tillåt det. En VPN kan också blockera svaren.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: inget togs bort, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: visas inte längre som dubblett
 t-7301ab8a = { $titulo }: visas inte längre som dubblett
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Konverteringen avbröts. Det som redan konverterats ligger kvar i mappen
+t-2926151e = Konverteringen avbröts. Det som redan konverterats ligger kvar i mappen
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Nyckeln och hemligheten är 32 bokstäver och siffror var. Kopiera båda från API-sidan.

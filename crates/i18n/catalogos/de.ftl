@@ -460,10 +460,6 @@ t-d30f9840 = Musik vom PC wird empfangen
 # tr: Vom PC empfangen
 t-271e974b = Vom PC empfangen
 
-# pt: falta menos de 1 min
-# tr: weniger als 1 Min. übrig
-t-a54ee4a3 = weniger als 1 Min. übrig
-
 # pt: faltam ~{h} h {m} min
 # tr: noch ~{h} Std. {m} Min.
 t-119d6d3d = noch ~{ $h } Std. { $m } Min.
@@ -4080,6 +4076,66 @@ t-ef004b3c = die Datei liegt außerhalb der Sammlungsordner
 # tr: {a0} ist noch im Papierkorb der App: {e}
 t-7bccf2f5 = { $a0 } ist noch im Papierkorb der App: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Die Ausgabe darf nicht in der Sammlung liegen, und die Sammlung nicht in ihr
+t-0add6053 = Die Ausgabe darf nicht in der Sammlung liegen, und die Sammlung nicht in ihr
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Die Ausgabe darf nicht zusammen mit den fertigen Dateien fürs Handy liegen
+t-f0dfdf66 = Die Ausgabe darf nicht zusammen mit den fertigen Dateien fürs Handy liegen
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Die Ausgabe darf nicht im Downloads-Ordner liegen: die Pipeline würde die Kopien aufnehmen
+t-7cf638f5 = Die Ausgabe darf nicht im Downloads-Ordner liegen: die Pipeline würde die Kopien aufnehmen
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Wähle einen Ordner nur für Musik: dieser enthält noch andere Dinge von dir
+t-5deedb91 = Wähle einen Ordner nur für Musik: dieser enthält noch andere Dinge von dir
+
+# pt: Faixas convertidas: {n}
+# tr: Konvertierte Titel: {n}
+t-6153e4f3 = Konvertierte Titel: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Konvertierte Titel: {n}. Fehlgeschlagen: {f}
+t-58b9b8c8 = Konvertierte Titel: { $n }. Fehlgeschlagen: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Nicht konvertiert: {n}. {k}: {m}
+t-10af62e0 = Nicht konvertiert: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows erlaubt kein Schreiben in diesem Ordner
+t-e7c5a970 = Windows erlaubt kein Schreiben in diesem Ordner
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Eine andere Ausgabe nutzt diesen Ordner oder einen darin
+t-a298aac7 = Eine andere Ausgabe nutzt diesen Ordner oder einen darin
+
+# pt: Saída {p}
+# tr: Ausgabe {p}
+t-bde1e528 = Ausgabe { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Ausgabe {p}: Konvertierung pausiert
+t-e619759a = Ausgabe { $p }: Konvertierung pausiert
+
+# pt: a pasta da saída não está no lugar
+# tr: der Ausgabeordner ist nicht mehr am richtigen Ort
+t-e27a4f52 = der Ausgabeordner ist nicht mehr am richtigen Ort
+
+# pt: a saída não existe mais
+# tr: die Ausgabe existiert nicht mehr
+t-cc9dfb08 = die Ausgabe existiert nicht mehr
+
+# pt: erro inesperado
+# tr: unerwarteter Fehler
+t-7f8b754b = unerwarteter Fehler
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: auf dem Laufwerk der Ausgabe ist kein Platz mehr: Platz schaffen und fortsetzen
+t-0e661c1a = auf dem Laufwerk der Ausgabe ist kein Platz mehr: Platz schaffen und fortsetzen
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: Der API-Schlüssel ist ungültig: prüfe ihn unter last.fm/api/accounts
 t-52a2e9b4 = Der API-Schlüssel ist ungültig: prüfe ihn unter last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Alle prüfen
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Überarbeitungen verworfen: Die Dateien bleiben, wie sie sind
 t-6750deae = Überarbeitungen verworfen: Die Dateien bleiben, wie sie sind
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Ausgabe aus der Liste entfernt. Die Dateien bleiben im Ordner
+t-237fa683 = Ausgabe aus der Liste entfernt. Die Dateien bleiben im Ordner
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Nur die, die auf Sie warten. Die Wunschliste, die Quarantäne und Ihre Sammlung bleiben unverändert.
@@ -8705,10 +8765,6 @@ t-1894f084 = Wort für Wort hervorheben
 # tr: Ordner überwachen
 t-b64083fb = Ordner überwachen
 
-# pt: Acrescentar uma saída
-# tr: Ausgabe hinzufügen
-t-43480438 = Ausgabe hinzufügen
-
 # pt: Adicionar
 # tr: Hinzufügen
 t-b04d86b5 = Hinzufügen
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Eingebettetes Cover
 # tr: Cover auf dem Taskleistensymbol
 t-52bffc7a = Cover auf dem Taskleistensymbol
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Original-Cover behält das ganze Bild, gut zum Archivieren
-t-0b8f289b = Original-Cover behält das ganze Bild, gut zum Archivieren
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Kleines Cover, Name und Steuerelemente nebeneinander
 t-f6739841 = Kleines Cover, Name und Steuerelemente nebeneinander
@@ -9096,10 +9148,6 @@ t-1744711a = Aus: Nur bereits gekoppelte Geräte verbinden sich
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Aus: Eine MP3 (manchmal die beste gefundene Edition) wird unverändert übernommen, ohne weiteren Qualitätsverlust
 t-51f14abd = Aus: Eine MP3 (manchmal die beste gefundene Edition) wird unverändert übernommen, ohne weiteren Qualitätsverlust
-
-# pt: Desligar esta saída
-# tr: Diese Ausgabe ausschalten
-t-8f277000 = Diese Ausgabe ausschalten
 
 # pt: Destaque
 # tr: Akzent
@@ -9372,10 +9420,6 @@ t-051d5c16 = An, aber nicht gestartet (siehe Protokoll)
 # pt: Ligar IPv6
 # tr: IPv6 einschalten
 t-fb395fcd = IPv6 einschalten
-
-# pt: Ligar esta saída
-# tr: Diese Ausgabe einschalten
-t-e43dc292 = Diese Ausgabe einschalten
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Höhere Zeitleiste und Lautstärkeregler, leichter mit der Maus zu greifen
@@ -9689,10 +9733,6 @@ t-080848de = Dateien ordnen
 # tr: Ordnen und konvertieren
 t-361b9cad = Ordnen und konvertieren
 
-# pt: Original
-# tr: Original
-t-a2fe7692 = Original
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Laufende Downloads verlassen {a0} und wandern in einen internen App-Ordner
 t-c49d20ba = Laufende Downloads verlassen { $a0 } und wandern in einen internen App-Ordner
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Bilder pro Sekunde
 t-05da61e8 = Bilder pro Sekunde
 
-# pt: Qualidade e capa
-# tr: Qualität und Cover
-t-e75af6bd = Qualität und Cover
-
 # pt: Qualidade para o celular
 # tr: Qualität für das Smartphone
 t-c563844e = Qualität für das Smartphone
@@ -9936,10 +9972,6 @@ t-c68b6abe = Aktuelle Ausgabe
 # pt: Saída escolhida (desligada agora)
 # tr: Gewählte Ausgabe (derzeit aus)
 t-356e2f5f = Gewählte Ausgabe (derzeit aus)
-
-# pt: Saída {n}
-# tr: Ausgabe {n}
-t-c20f0b12 = Ausgabe { $n }
 
 # pt: Saídas extras
 # tr: Zusätzliche Ausgaben
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Entfernen
 # tr: Aus der Sammlung entfernen
 t-a9869760 = Aus der Sammlung entfernen
 
-# pt: Tirar esta saída
-# tr: Diese Ausgabe entfernen
-t-f90a44d9 = Diese Ausgabe entfernen
-
 # pt: Travar a posição
 # tr: Position sperren
 t-eda01912 = Position sperren
@@ -10124,10 +10152,6 @@ t-e791dd9d = Eines neben jedem Titel
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Ein Titel blendet aus, während der nächste einblendet. Aus: überhaupt keine Lücke
 t-b8a34cfe = Ein Titel blendet aus, während der nächste einblendet. Aus: überhaupt keine Lücke
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Ein zusätzlicher Ordner in einem anderen Format (z. B. alles auch als MP3, das überall läuft)
-t-8f3617d9 = Ein zusätzlicher Ordner in einem anderen Format (z. B. alles auch als MP3, das überall läuft)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Ein Genre-Ordner vor dem Künstler
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Die App verwendet das Standarddesign, bis du es korrigierst
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · empfängt, was du herunterlädst, und ist der Ordner, den Soulseek teilt
 t-2047bc87 = { $n } · empfängt, was du herunterlädst, und ist der Ordner, den Soulseek teilt
-
-# pt: {p} · desligada
-# tr: {p} · aus
-t-8c40c430 = { $p } · aus
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · Was du herunterlädst, landet hier sortiert (ändern unter Sammlung)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } extra · gibt { $a2 } frei
 # tr: Vollständigstes Album
 t-a65061be = Vollständigstes Album
 
+# pt:  · falta 1
+# tr:  · 1 fehlt
+t-13cb0ce3 = {""} · 1 fehlt
+
+# pt:  · faltam {n}
+# tr:  · {n} fehlen
+t-962a95c3 = {""} · { $n } fehlen
+
+# pt:  · tudo em dia
+# tr:  · alles aktuell
+t-17461c12 = {""} · alles aktuell
+
+# pt:  · {l} livres no disco
+# tr:  · {l} frei auf dem Laufwerk
+t-dc28174e = {""} · { $l } frei auf dem Laufwerk
+
+# pt:  · {n} para você conferir
+# tr:  · {n} zur Kontrolle
+t-c455fa27 = {""} · { $n } zur Kontrolle
+
+# pt: Acrescentar uma saída
+# tr: Ausgabe hinzufügen
+t-43480438 = Ausgabe hinzufügen
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Nach der Konvertierung aus dem Ordner gelöscht: {a}
+t-09822ef7 = Nach der Konvertierung aus dem Ordner gelöscht: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Jede Anfrage, die die Pipeline abschließt, landet auch in diesem Ordner
+t-51eb2693 = Jede Anfrage, die die Pipeline abschließt, landet auch in diesem Ordner
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Original-Cover behält das ganze Bild, gut zum Archivieren
+t-0b8f289b = Original-Cover behält das ganze Bild, gut zum Archivieren
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Mit einem ähnlichen Titel im Ordner: {n}. Ohne deine Antwort werden sie nicht konvertiert
+t-b10e4709 = Mit einem ähnlichen Titel im Ordner: { $n }. Ohne deine Antwort werden sie nicht konvertiert
+
+# pt: Começa quando a outra saída terminar
+# tr: Beginnt, wenn die andere Ausgabe fertig ist
+t-7cb90edf = Beginnt, wenn die andere Ausgabe fertig ist
+
+# pt: Comparando a coleção com a pasta…
+# tr: Sammlung wird mit dem Ordner verglichen…
+t-b788f47d = Sammlung wird mit dem Ordner verglichen…
+
+# pt: Convertendo {n} de {t}
+# tr: Konvertiere {n} von {t}
+t-e237751f = Konvertiere { $n } von { $t }
+
+# pt: Converter
+# tr: Konvertieren
+t-d9b78aef = Konvertieren
+
+# pt: Converter as {n}
+# tr: Alle {n} konvertieren
+t-ed226861 = Alle { $n } konvertieren
+
+# pt: Converter o que falta
+# tr: Fehlendes konvertieren
+t-ddd7c11f = Fehlendes konvertieren
+
+# pt: Converter o que falta…
+# tr: Fehlendes konvertieren…
+t-0965e959 = Fehlendes konvertieren…
+
+# pt: Converter {n}
+# tr: {n} konvertieren
+t-f925762b = { $n } konvertieren
+
+# pt: Esta pasta não serve
+# tr: Dieser Ordner geht nicht
+t-e602a4b1 = Dieser Ordner geht nicht
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Schon im Ordner unter anderem Namen oder anderswo, werden nicht wiederholt: {n}
+t-0f005313 = Schon im Ordner unter anderem Namen oder anderswo, werden nicht wiederholt: { $n }
+
+# pt: Já tenho
+# tr: Habe ich schon
+t-45adb70b = Habe ich schon
+
+# pt: Já tenho as {n}
+# tr: Habe alle {n} schon
+t-811ec5d5 = Habe alle { $n } schon
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Lese die Musik, die schon im Ordner ist: {n} von {t}
+t-55476375 = Lese die Musik, die schon im Ordner ist: { $n } von { $t }
+
+# pt: Manter em dia
+# tr: Aktuell halten
+t-f61f96b6 = Aktuell halten
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Außerhalb der App geändert und bleiben so: {n}
+t-c02461e0 = Außerhalb der App geändert und bleiben so: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Der Ordner konnte nicht geprüft werden
+t-e57e1ef2 = Der Ordner konnte nicht geprüft werden
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Was du direkt in die Sammlung legst, wird auch automatisch konvertiert, wenn der PC frei ist. Was jetzt fehlt, läuft über die Schaltfläche
+t-68a6c2ff = Was du direkt in die Sammlung legst, wird auch automatisch konvertiert, wenn der PC frei ist. Was jetzt fehlt, läuft über die Schaltfläche
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
+
+# pt: Parecida na pasta: {a}
+# tr: Ähnlich im Ordner: {a}
+t-8d36ac37 = Ähnlich im Ordner: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Könnte nicht passen: die Konvertierung stoppt, wenn das Laufwerk fast voll ist, und du kannst später fortsetzen
+t-5c49ce69 = Könnte nicht passen: die Konvertierung stoppt, wenn das Laufwerk fast voll ist, und du kannst später fortsetzen
+
+# pt: Qualidade e capa
+# tr: Qualität und Cover
+t-e75af6bd = Qualität und Cover
+
+# pt: Receber os pedidos novos
+# tr: Neue Anfragen empfangen
+t-17199506 = Neue Anfragen empfangen
+
+# pt: Refazer com a configuração de agora
+# tr: Mit den aktuellen Einstellungen neu machen
+t-bd577ea8 = Mit den aktuellen Einstellungen neu machen
+
+# pt: Refazer {n}
+# tr: {n} neu machen
+t-99eb29d2 = { $n } neu machen
+
+# pt: Refazer {n}…
+# tr: {n} neu machen…
+t-8b950d22 = { $n } neu machen…
+
+# pt: Retomar
+# tr: Fortsetzen
+t-872e8f6f = Fortsetzen
+
+# pt: Saída {n}
+# tr: Ausgabe {n}
+t-c20f0b12 = Ausgabe { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Nur die, die die App mit anderem Format, anderer Qualität oder anderem Cover erstellt hat. Jede wird ersetzt, sobald die neue fertig ist
+t-b006921d = Nur die, die die App mit anderem Format, anderer Qualität oder anderem Cover erstellt hat. Jede wird ersetzt, sobald die neue fertig ist
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Diese Ausgabe entfernen (die Dateien bleiben)
+t-6c5154b0 = Diese Ausgabe entfernen (die Dateien bleiben)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Ein zusätzlicher Ordner in einem anderen Format (z. B. alles auch als MP3, das überall läuft)
+t-8f3617d9 = Ein zusätzlicher Ordner in einem anderen Format (z. B. alles auch als MP3, das überall läuft)
+
+# pt: Vendo o que falta…
+# tr: Es wird geprüft, was fehlt…
+t-7f3176dd = Es wird geprüft, was fehlt…
+
+# pt: conferindo…
+# tr: prüfe…
+t-e2d7e66e = prüfe…
+
+# pt: faixa para converter
+# tr: Titel zum Konvertieren
+t-93fd896a = Titel zum Konvertieren
+
+# pt: faixas para converter
+# tr: Titel zum Konvertieren
+t-bd6b860d = Titel zum Konvertieren
+
+# pt: falta menos de 1 min
+# tr: weniger als 1 Min. übrig
+t-a54ee4a3 = weniger als 1 Min. übrig
+
+# pt: faltam {t}
+# tr: noch {t}
+t-5d403b2c = noch { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · etwa {e}
+t-5b2b2ae0 = { $f } · etwa { $e }
+
+# pt: {n} de {t}
+# tr: {n} von {t}
+t-24749fe0 = { $n } von { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Letzte Konvertierung {q}: {n}
+t-53738f25 = Letzte Konvertierung { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} in der Warteschlange
 t-eb31c332 = {""} · { $a0 } in der Warteschlange
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Netzwerk
 # pt: Responder a buscas
 # tr: Auf Suchen antworten
 t-9ebbd88d = Auf Suchen antworten
-
-# pt: Retomar
-# tr: Fortsetzen
-t-872e8f6f = Fortsetzen
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Wenn es nach Audiophile gefragt hat, erlaube es. Ein VPN kann die Antworten ebenfalls blockieren.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: nichts wurde entfernt, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: wird nicht mehr als doppelt angezeigt
 t-7301ab8a = { $titulo }: wird nicht mehr als doppelt angezeigt
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Konvertierung abgebrochen. Was schon konvertiert wurde, bleibt im Ordner
+t-2926151e = Konvertierung abgebrochen. Was schon konvertiert wurde, bleibt im Ordner
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Der Schlüssel und das Geheimnis haben je 32 Buchstaben und Ziffern. Kopiere beide von der API-Seite.

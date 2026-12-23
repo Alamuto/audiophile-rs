@@ -460,10 +460,6 @@ t-d30f9840 = Получение музыки с компьютера
 # tr: Получать с компьютера
 t-271e974b = Получать с компьютера
 
-# pt: falta menos de 1 min
-# tr: осталось меньше 1 мин
-t-a54ee4a3 = осталось меньше 1 мин
-
 # pt: faltam ~{h} h {m} min
 # tr: осталось ~{h} ч {m} мин
 t-119d6d3d = осталось ~{ $h } ч { $m } мин
@@ -4080,6 +4076,66 @@ t-ef004b3c = файл находится вне папок коллекции
 # tr: {a0} всё ещё в корзине приложения: {e}
 t-7bccf2f5 = { $a0 } всё ещё в корзине приложения: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Вывод не может находиться внутри коллекции, и коллекция — внутри него
+t-0add6053 = Вывод не может находиться внутри коллекции, и коллекция — внутри него
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Вывод не может быть в одной папке с готовыми для телефона файлами
+t-f0dfdf66 = Вывод не может быть в одной папке с готовыми для телефона файлами
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Вывод не может быть в папке загрузок: конвейер заберёт копии
+t-7cf638f5 = Вывод не может быть в папке загрузок: конвейер заберёт копии
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Выберите папку только для музыки: в этой есть и другие ваши файлы
+t-5deedb91 = Выберите папку только для музыки: в этой есть и другие ваши файлы
+
+# pt: Faixas convertidas: {n}
+# tr: Сконвертировано треков: {n}
+t-6153e4f3 = Сконвертировано треков: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Сконвертировано треков: {n}. Не удалось: {f}
+t-58b9b8c8 = Сконвертировано треков: { $n }. Не удалось: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Не сконвертировано: {n}. {k}: {m}
+t-10af62e0 = Не сконвертировано: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows не разрешает запись в эту папку
+t-e7c5a970 = Windows не разрешает запись в эту папку
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Другой вывод уже использует эту папку или вложенную в неё
+t-a298aac7 = Другой вывод уже использует эту папку или вложенную в неё
+
+# pt: Saída {p}
+# tr: Вывод {p}
+t-bde1e528 = Вывод { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Вывод {p}: конвертация на паузе
+t-e619759a = Вывод { $p }: конвертация на паузе
+
+# pt: a pasta da saída não está no lugar
+# tr: папка вывода не на месте
+t-e27a4f52 = папка вывода не на месте
+
+# pt: a saída não existe mais
+# tr: вывода больше нет
+t-cc9dfb08 = вывода больше нет
+
+# pt: erro inesperado
+# tr: неожиданная ошибка
+t-7f8b754b = неожиданная ошибка
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: на диске вывода нет места: освободите место и продолжите
+t-0e661c1a = на диске вывода нет места: освободите место и продолжите
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: ключ API недействителен: проверьте его на last.fm/api/accounts
 t-52a2e9b4 = ключ API недействителен: проверьте его на last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Проверить все
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Правки отклонены: файлы остаются как есть
 t-6750deae = Правки отклонены: файлы остаются как есть
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Вывод удалён из списка. Файлы остаются в папке
+t-237fa683 = Вывод удалён из списка. Файлы остаются в папке
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Только те, что ждут вас. Wishlist, карантин и ваша коллекция остаются как есть.
@@ -8705,10 +8765,6 @@ t-1894f084 = Подсвечивать слово за словом
 # tr: Следить за папками
 t-b64083fb = Следить за папками
 
-# pt: Acrescentar uma saída
-# tr: Добавить вывод
-t-43480438 = Добавить вывод
-
 # pt: Adicionar
 # tr: Добавить
 t-b04d86b5 = Добавить
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Встроенная обложка
 # tr: Обложка на значке панели задач
 t-52bffc7a = Обложка на значке панели задач
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Оригинал сохраняет всю картинку, хорошо для архива
-t-0b8f289b = Оригинал сохраняет всю картинку, хорошо для архива
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Маленькая обложка, название и кнопки рядом
 t-f6739841 = Маленькая обложка, название и кнопки рядом
@@ -9096,10 +9148,6 @@ t-1744711a = Выключено — подключаются только уже
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Выкл.: MP3 (иногда лучшая найденная версия) идёт как есть, без новой потери качества
 t-51f14abd = Выкл.: MP3 (иногда лучшая найденная версия) идёт как есть, без новой потери качества
-
-# pt: Desligar esta saída
-# tr: Выключить этот вывод
-t-8f277000 = Выключить этот вывод
 
 # pt: Destaque
 # tr: Акцент
@@ -9372,10 +9420,6 @@ t-051d5c16 = Включено, но не запустилось (см. журн�
 # pt: Ligar IPv6
 # tr: Включить IPv6
 t-fb395fcd = Включить IPv6
-
-# pt: Ligar esta saída
-# tr: Включить этот вывод
-t-e43dc292 = Включить этот вывод
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Более высокие временная шкала и громкость, их легче схватить мышью
@@ -9689,10 +9733,6 @@ t-080848de = Упорядочивать файлы
 # tr: Упорядочить и конвертировать
 t-361b9cad = Упорядочить и конвертировать
 
-# pt: Original
-# tr: Оригинал
-t-a2fe7692 = Оригинал
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Загрузки в процессе выходят из {a0} и переходят во внутреннюю папку приложения
 t-c49d20ba = Загрузки в процессе выходят из { $a0 } и переходят во внутреннюю папку приложения
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Кадров в секунду
 t-05da61e8 = Кадров в секунду
 
-# pt: Qualidade e capa
-# tr: Качество и обложка
-t-e75af6bd = Качество и обложка
-
 # pt: Qualidade para o celular
 # tr: Качество для телефона
 t-c563844e = Качество для телефона
@@ -9936,10 +9972,6 @@ t-c68b6abe = Вывод сейчас
 # pt: Saída escolhida (desligada agora)
 # tr: Выбранный вывод (сейчас выключен)
 t-356e2f5f = Выбранный вывод (сейчас выключен)
-
-# pt: Saída {n}
-# tr: Вывод {n}
-t-c20f0b12 = Вывод { $n }
 
 # pt: Saídas extras
 # tr: Доп. выводы
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Убрать
 # tr: Убрать из коллекции
 t-a9869760 = Убрать из коллекции
 
-# pt: Tirar esta saída
-# tr: Убрать этот вывод
-t-f90a44d9 = Убрать этот вывод
-
 # pt: Travar a posição
 # tr: Закрепить положение
 t-eda01912 = Закрепить положение
@@ -10124,10 +10152,6 @@ t-e791dd9d = По одной рядом с каждым треком
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Один трек затихает, пока входит следующий. Выключено: совсем без паузы
 t-b8a34cfe = Один трек затихает, пока входит следующий. Выключено: совсем без паузы
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Ещё одна папка в другом формате (напр. всё также в MP3, который играет везде)
-t-8f3617d9 = Ещё одна папка в другом формате (напр. всё также в MP3, который играет везде)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Папка жанра перед исполнителем
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Приложение использует тему по у�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · получает то, что вы скачиваете, и это та папка, которой делится Soulseek
 t-2047bc87 = { $n } · получает то, что вы скачиваете, и это та папка, которой делится Soulseek
-
-# pt: {p} · desligada
-# tr: {p} · выкл.
-t-8c40c430 = { $p } · выкл.
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · скачанное попадает сюда, упорядоченное (меняется в Коллекции)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · лишних { $a1 } · освободит { $a2 }
 # tr: Самый полный альбом
 t-a65061be = Самый полный альбом
 
+# pt:  · falta 1
+# tr:  · не хватает 1
+t-13cb0ce3 = {""} · не хватает 1
+
+# pt:  · faltam {n}
+# tr:  · не хватает {n}
+t-962a95c3 = {""} · не хватает { $n }
+
+# pt:  · tudo em dia
+# tr:  · всё актуально
+t-17461c12 = {""} · всё актуально
+
+# pt:  · {l} livres no disco
+# tr:  · {l} свободно на диске
+t-dc28174e = {""} · { $l } свободно на диске
+
+# pt:  · {n} para você conferir
+# tr:  · {n} на проверку
+t-c455fa27 = {""} · { $n } на проверку
+
+# pt: Acrescentar uma saída
+# tr: Добавить вывод
+t-43480438 = Добавить вывод
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Удалено из папки после конвертации: {a}
+t-09822ef7 = Удалено из папки после конвертации: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Каждый запрос, который завершает конвейер, тоже попадает в эту папку
+t-51eb2693 = Каждый запрос, который завершает конвейер, тоже попадает в эту папку
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Оригинал сохраняет всю картинку, хорошо для архива
+t-0b8f289b = Оригинал сохраняет всю картинку, хорошо для архива
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Похожих в папке: {n}. Без вашего ответа они не конвертируются
+t-b10e4709 = Похожих в папке: { $n }. Без вашего ответа они не конвертируются
+
+# pt: Começa quando a outra saída terminar
+# tr: Начнётся, когда другой вывод закончит работу
+t-7cb90edf = Начнётся, когда другой вывод закончит работу
+
+# pt: Comparando a coleção com a pasta…
+# tr: Сравнение коллекции с папкой…
+t-b788f47d = Сравнение коллекции с папкой…
+
+# pt: Convertendo {n} de {t}
+# tr: Конвертация {n} из {t}
+t-e237751f = Конвертация { $n } из { $t }
+
+# pt: Converter
+# tr: Конвертировать
+t-d9b78aef = Конвертировать
+
+# pt: Converter as {n}
+# tr: Конвертировать все {n}
+t-ed226861 = Конвертировать все { $n }
+
+# pt: Converter o que falta
+# tr: Конвертировать недостающее
+t-ddd7c11f = Конвертировать недостающее
+
+# pt: Converter o que falta…
+# tr: Конвертировать недостающее…
+t-0965e959 = Конвертировать недостающее…
+
+# pt: Converter {n}
+# tr: Конвертировать {n}
+t-f925762b = Конвертировать { $n }
+
+# pt: Esta pasta não serve
+# tr: Эта папка не подходит
+t-e602a4b1 = Эта папка не подходит
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Уже есть в папке под другим именем или в другом месте, повторяться не будут: {n}
+t-0f005313 = Уже есть в папке под другим именем или в другом месте, повторяться не будут: { $n }
+
+# pt: Já tenho
+# tr: Уже есть
+t-45adb70b = Уже есть
+
+# pt: Já tenho as {n}
+# tr: Уже есть все {n}
+t-811ec5d5 = Уже есть все { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Чтение музыки, которая уже в папке: {n} из {t}
+t-55476375 = Чтение музыки, которая уже в папке: { $n } из { $t }
+
+# pt: Manter em dia
+# tr: Поддерживать в актуальном виде
+t-f61f96b6 = Поддерживать в актуальном виде
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Изменены вне приложения и остаются как есть: {n}
+t-c02461e0 = Изменены вне приложения и остаются как есть: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Не удалось проверить папку
+t-e57e1ef2 = Не удалось проверить папку
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: То, что вы кладёте прямо в коллекцию, тоже конвертируется само, когда компьютер свободен. Недостающее сейчас идёт через кнопку
+t-68a6c2ff = То, что вы кладёте прямо в коллекцию, тоже конвертируется само, когда компьютер свободен. Недостающее сейчас идёт через кнопку
+
+# pt: Original
+# tr: Оригинал
+t-a2fe7692 = Оригинал
+
+# pt: Parecida na pasta: {a}
+# tr: Похожие в папке: {a}
+t-8d36ac37 = Похожие в папке: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Может не поместиться: конвертация остановится, когда диск почти заполнится, и её можно будет продолжить позже
+t-5c49ce69 = Может не поместиться: конвертация остановится, когда диск почти заполнится, и её можно будет продолжить позже
+
+# pt: Qualidade e capa
+# tr: Качество и обложка
+t-e75af6bd = Качество и обложка
+
+# pt: Receber os pedidos novos
+# tr: Получать новые запросы
+t-17199506 = Получать новые запросы
+
+# pt: Refazer com a configuração de agora
+# tr: Повторить с текущими настройками
+t-bd577ea8 = Повторить с текущими настройками
+
+# pt: Refazer {n}
+# tr: Повторить {n}
+t-99eb29d2 = Повторить { $n }
+
+# pt: Refazer {n}…
+# tr: Повторить {n}…
+t-8b950d22 = Повторить { $n }…
+
+# pt: Retomar
+# tr: Продолжить
+t-872e8f6f = Продолжить
+
+# pt: Saída {n}
+# tr: Вывод {n}
+t-c20f0b12 = Вывод { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Попадают только те, что приложение создало в другом формате, качестве или с другой обложкой. Каждый заменяется, когда новый готов
+t-b006921d = Попадают только те, что приложение создало в другом формате, качестве или с другой обложкой. Каждый заменяется, когда новый готов
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Убрать этот вывод (файлы останутся)
+t-6c5154b0 = Убрать этот вывод (файлы останутся)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Ещё одна папка в другом формате (напр. всё также в MP3, который играет везде)
+t-8f3617d9 = Ещё одна папка в другом формате (напр. всё также в MP3, который играет везде)
+
+# pt: Vendo o que falta…
+# tr: Проверка, что недостаёт…
+t-7f3176dd = Проверка, что недостаёт…
+
+# pt: conferindo…
+# tr: проверяю…
+t-e2d7e66e = проверяю…
+
+# pt: faixa para converter
+# tr: трек для конвертации
+t-93fd896a = трек для конвертации
+
+# pt: faixas para converter
+# tr: треки для конвертации
+t-bd6b860d = треки для конвертации
+
+# pt: falta menos de 1 min
+# tr: осталось меньше 1 мин
+t-a54ee4a3 = осталось меньше 1 мин
+
+# pt: faltam {t}
+# tr: осталось {t}
+t-5d403b2c = осталось { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · около {e}
+t-5b2b2ae0 = { $f } · около { $e }
+
+# pt: {n} de {t}
+# tr: {n} из {t}
+t-24749fe0 = { $n } из { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Последняя конвертация {q}: {n}
+t-53738f25 = Последняя конвертация { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} в очереди
 t-eb31c332 = {""} · { $a0 } в очереди
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Сеть
 # pt: Responder a buscas
 # tr: Отвечать на поиски
 t-9ebbd88d = Отвечать на поиски
-
-# pt: Retomar
-# tr: Продолжить
-t-872e8f6f = Продолжить
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Если она спрашивала про Audiophile, разрешите. VPN тоже может блокировать ответы.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: ничего не удалено, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: больше не показывается как повтор
 t-7301ab8a = { $titulo }: больше не показывается как повтор
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Конвертация отменена. То, что уже сконвертировано, останется в папке
+t-2926151e = Конвертация отменена. То, что уже сконвертировано, останется в папке
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Ключ и секрет состоят из 32 букв и цифр каждый. Скопируйте оба со страницы API.

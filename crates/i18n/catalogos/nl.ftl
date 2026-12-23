@@ -460,10 +460,6 @@ t-d30f9840 = Muziek van de pc ontvangen
 # tr: Ontvangen van pc
 t-271e974b = Ontvangen van pc
 
-# pt: falta menos de 1 min
-# tr: minder dan 1 min over
-t-a54ee4a3 = minder dan 1 min over
-
 # pt: faltam ~{h} h {m} min
 # tr: nog ~{h} u {m} min
 t-119d6d3d = nog ~{ $h } u { $m } min
@@ -4080,6 +4076,66 @@ t-ef004b3c = het bestand staat buiten de mappen van de collectie
 # tr: {a0} staat nog in de prullenbak van de app: {e}
 t-7bccf2f5 = { $a0 } staat nog in de prullenbak van de app: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: De uitvoer mag niet in de collectie staan, en de collectie niet in de uitvoer
+t-0add6053 = De uitvoer mag niet in de collectie staan, en de collectie niet in de uitvoer
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: De uitvoer mag niet samen staan met de klaarstaande bestanden voor de telefoon
+t-f0dfdf66 = De uitvoer mag niet samen staan met de klaarstaande bestanden voor de telefoon
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: De uitvoer mag niet in de map Downloads staan: de pipeline zou de kopieën oppikken
+t-7cf638f5 = De uitvoer mag niet in de map Downloads staan: de pipeline zou de kopieën oppikken
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Kies een map alleen voor muziek: deze bevat ook andere dingen van jou
+t-5deedb91 = Kies een map alleen voor muziek: deze bevat ook andere dingen van jou
+
+# pt: Faixas convertidas: {n}
+# tr: Geconverteerde nummers: {n}
+t-6153e4f3 = Geconverteerde nummers: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Geconverteerde nummers: {n}. Mislukt: {f}
+t-58b9b8c8 = Geconverteerde nummers: { $n }. Mislukt: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Niet geconverteerd: {n}. {k}: {m}
+t-10af62e0 = Niet geconverteerd: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows staat schrijven in deze map niet toe
+t-e7c5a970 = Windows staat schrijven in deze map niet toe
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Een andere uitvoer gebruikt deze map al, of een map erin
+t-a298aac7 = Een andere uitvoer gebruikt deze map al, of een map erin
+
+# pt: Saída {p}
+# tr: Uitvoer {p}
+t-bde1e528 = Uitvoer { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Uitvoer {p}: conversie gepauzeerd
+t-e619759a = Uitvoer { $p }: conversie gepauzeerd
+
+# pt: a pasta da saída não está no lugar
+# tr: de uitvoermap staat niet meer op zijn plek
+t-e27a4f52 = de uitvoermap staat niet meer op zijn plek
+
+# pt: a saída não existe mais
+# tr: de uitvoer bestaat niet meer
+t-cc9dfb08 = de uitvoer bestaat niet meer
+
+# pt: erro inesperado
+# tr: onverwachte fout
+t-7f8b754b = onverwachte fout
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: de schijf van de uitvoer is vol: maak ruimte vrij en hervat
+t-0e661c1a = de schijf van de uitvoer is vol: maak ruimte vrij en hervat
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: de API-sleutel is ongeldig: controleer hem op last.fm/api/accounts
 t-52a2e9b4 = de API-sleutel is ongeldig: controleer hem op last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Alles bekijken
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Controles verworpen: de bestanden blijven zoals ze zijn
 t-6750deae = Controles verworpen: de bestanden blijven zoals ze zijn
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Uitvoer uit de lijst gehaald. De bestanden blijven in de map
+t-237fa683 = Uitvoer uit de lijst gehaald. De bestanden blijven in de map
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Alleen de verzoeken die op jou wachten. De verlanglijst, de quarantaine en je collectie blijven zoals ze zijn.
@@ -8705,10 +8765,6 @@ t-1894f084 = Woord voor woord laten oplichten
 # tr: De mappen volgen
 t-b64083fb = De mappen volgen
 
-# pt: Acrescentar uma saída
-# tr: Een uitvoer toevoegen
-t-43480438 = Een uitvoer toevoegen
-
 # pt: Adicionar
 # tr: Toevoegen
 t-b04d86b5 = Toevoegen
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Ingesloten cover
 # tr: Cover op het pictogram in de taakbalk
 t-52bffc7a = Cover op het pictogram in de taakbalk
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Originele hoes bewaart het hele beeld, goed om te archiveren
-t-0b8f289b = Originele hoes bewaart het hele beeld, goed om te archiveren
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Kleine cover, naam en bediening naast elkaar
 t-f6739841 = Kleine cover, naam en bediening naast elkaar
@@ -9096,10 +9148,6 @@ t-1744711a = Uit: alleen al gekoppelde apparaten verbinden
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Uit: een MP3 (soms de beste versie die is gevonden) gaat ongewijzigd mee, zonder verder kwaliteitsverlies
 t-51f14abd = Uit: een MP3 (soms de beste versie die is gevonden) gaat ongewijzigd mee, zonder verder kwaliteitsverlies
-
-# pt: Desligar esta saída
-# tr: Deze uitvoer uitschakelen
-t-8f277000 = Deze uitvoer uitschakelen
 
 # pt: Destaque
 # tr: Accent
@@ -9372,10 +9420,6 @@ t-051d5c16 = Aan, maar niet gestart (zie het logboek)
 # pt: Ligar IPv6
 # tr: IPv6 inschakelen
 t-fb395fcd = IPv6 inschakelen
-
-# pt: Ligar esta saída
-# tr: Deze uitvoer inschakelen
-t-e43dc292 = Deze uitvoer inschakelen
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Hogere tijdlijn en volumebalk, makkelijker te pakken met de muis
@@ -9689,10 +9733,6 @@ t-080848de = Bestanden ordenen
 # tr: Ordenen en converteren
 t-361b9cad = Ordenen en converteren
 
-# pt: Original
-# tr: Origineel
-t-a2fe7692 = Origineel
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Lopende downloads verlaten {a0} en gaan naar een interne map van de app
 t-c49d20ba = Lopende downloads verlaten { $a0 } en gaan naar een interne map van de app
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Frames per seconde
 t-05da61e8 = Frames per seconde
 
-# pt: Qualidade e capa
-# tr: Kwaliteit en hoes
-t-e75af6bd = Kwaliteit en hoes
-
 # pt: Qualidade para o celular
 # tr: Kwaliteit voor de telefoon
 t-c563844e = Kwaliteit voor de telefoon
@@ -9936,10 +9972,6 @@ t-c68b6abe = Uitvoer nu
 # pt: Saída escolhida (desligada agora)
 # tr: Gekozen uitvoer (nu uit)
 t-356e2f5f = Gekozen uitvoer (nu uit)
-
-# pt: Saída {n}
-# tr: Uitvoer {n}
-t-c20f0b12 = Uitvoer { $n }
 
 # pt: Saídas extras
 # tr: Extra uitvoer
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Verwijderen
 # tr: Uit de collectie halen
 t-a9869760 = Uit de collectie halen
 
-# pt: Tirar esta saída
-# tr: Deze uitvoer verwijderen
-t-f90a44d9 = Deze uitvoer verwijderen
-
 # pt: Travar a posição
 # tr: De positie vergrendelen
 t-eda01912 = De positie vergrendelen
@@ -10124,10 +10152,6 @@ t-e791dd9d = Eén naast elk nummer
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Een nummer sterft weg terwijl het volgende binnenkomt. Uit: helemaal geen pauze
 t-b8a34cfe = Een nummer sterft weg terwijl het volgende binnenkomt. Uit: helemaal geen pauze
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Een extra map, in een ander formaat (bijv. alles ook in MP3, dat overal speelt)
-t-8f3617d9 = Een extra map, in een ander formaat (bijv. alles ook in MP3, dat overal speelt)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Een genremap vóór de artiest
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. De app gebruikt het standaardthema tot je het herstelt
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · ontvangt wat je downloadt en is de map die Soulseek deelt
 t-2047bc87 = { $n } · ontvangt wat je downloadt en is de map die Soulseek deelt
-
-# pt: {p} · desligada
-# tr: {p} · uit
-t-8c40c430 = { $p } · uit
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · wat je downloadt komt hier georganiseerd binnen (wijzig in Collectie)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } extra · maakt { $a2 } vrij
 # tr: Meest complete album
 t-a65061be = Meest complete album
 
+# pt:  · falta 1
+# tr:  · 1 ontbreekt
+t-13cb0ce3 = {""} · 1 ontbreekt
+
+# pt:  · faltam {n}
+# tr:  · {n} ontbreken
+t-962a95c3 = {""} · { $n } ontbreken
+
+# pt:  · tudo em dia
+# tr:  · alles bijgewerkt
+t-17461c12 = {""} · alles bijgewerkt
+
+# pt:  · {l} livres no disco
+# tr:  · {l} vrij op de schijf
+t-dc28174e = {""} · { $l } vrij op de schijf
+
+# pt:  · {n} para você conferir
+# tr:  · {n} om na te kijken
+t-c455fa27 = {""} · { $n } om na te kijken
+
+# pt: Acrescentar uma saída
+# tr: Een uitvoer toevoegen
+t-43480438 = Een uitvoer toevoegen
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Na conversie uit de map verwijderd: {a}
+t-09822ef7 = Na conversie uit de map verwijderd: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Elk verzoek dat de pipeline afrondt, gaat ook naar deze map
+t-51eb2693 = Elk verzoek dat de pipeline afrondt, gaat ook naar deze map
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Originele hoes bewaart het hele beeld, goed om te archiveren
+t-0b8f289b = Originele hoes bewaart het hele beeld, goed om te archiveren
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Met een vergelijkbaar nummer in de map: {n}. Zonder jouw antwoord worden ze niet geconverteerd
+t-b10e4709 = Met een vergelijkbaar nummer in de map: { $n }. Zonder jouw antwoord worden ze niet geconverteerd
+
+# pt: Começa quando a outra saída terminar
+# tr: Begint wanneer de andere uitvoer klaar is
+t-7cb90edf = Begint wanneer de andere uitvoer klaar is
+
+# pt: Comparando a coleção com a pasta…
+# tr: De collectie wordt met de map vergeleken…
+t-b788f47d = De collectie wordt met de map vergeleken…
+
+# pt: Convertendo {n} de {t}
+# tr: Converteren van {n} van {t}
+t-e237751f = Converteren van { $n } van { $t }
+
+# pt: Converter
+# tr: Converteren
+t-d9b78aef = Converteren
+
+# pt: Converter as {n}
+# tr: Alle {n} converteren
+t-ed226861 = Alle { $n } converteren
+
+# pt: Converter o que falta
+# tr: Wat ontbreekt converteren
+t-ddd7c11f = Wat ontbreekt converteren
+
+# pt: Converter o que falta…
+# tr: Wat ontbreekt converteren…
+t-0965e959 = Wat ontbreekt converteren…
+
+# pt: Converter {n}
+# tr: {n} converteren
+t-f925762b = { $n } converteren
+
+# pt: Esta pasta não serve
+# tr: Deze map werkt niet
+t-e602a4b1 = Deze map werkt niet
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Al in de map onder een andere naam of ergens anders, worden niet herhaald: {n}
+t-0f005313 = Al in de map onder een andere naam of ergens anders, worden niet herhaald: { $n }
+
+# pt: Já tenho
+# tr: Ik heb het al
+t-45adb70b = Ik heb het al
+
+# pt: Já tenho as {n}
+# tr: Ik heb alle {n} al
+t-811ec5d5 = Ik heb alle { $n } al
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: De muziek die al in de map staat wordt gelezen: {n} van {t}
+t-55476375 = De muziek die al in de map staat wordt gelezen: { $n } van { $t }
+
+# pt: Manter em dia
+# tr: Actueel houden
+t-f61f96b6 = Actueel houden
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Buiten de app gewijzigd en blijven zoals ze zijn: {n}
+t-c02461e0 = Buiten de app gewijzigd en blijven zoals ze zijn: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: De map kon niet worden gecontroleerd
+t-e57e1ef2 = De map kon niet worden gecontroleerd
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Wat je direct in de collectie zet, wordt ook vanzelf geconverteerd als de pc rustig is. Wat nu al ontbreekt, gaat via de knop
+t-68a6c2ff = Wat je direct in de collectie zet, wordt ook vanzelf geconverteerd als de pc rustig is. Wat nu al ontbreekt, gaat via de knop
+
+# pt: Original
+# tr: Origineel
+t-a2fe7692 = Origineel
+
+# pt: Parecida na pasta: {a}
+# tr: Vergelijkbaar in de map: {a}
+t-8d36ac37 = Vergelijkbaar in de map: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Misschien past het niet: de conversie stopt als de schijf bijna vol is, en je kunt later hervatten
+t-5c49ce69 = Misschien past het niet: de conversie stopt als de schijf bijna vol is, en je kunt later hervatten
+
+# pt: Qualidade e capa
+# tr: Kwaliteit en hoes
+t-e75af6bd = Kwaliteit en hoes
+
+# pt: Receber os pedidos novos
+# tr: Nieuwe verzoeken ontvangen
+t-17199506 = Nieuwe verzoeken ontvangen
+
+# pt: Refazer com a configuração de agora
+# tr: Opnieuw doen met de huidige instellingen
+t-bd577ea8 = Opnieuw doen met de huidige instellingen
+
+# pt: Refazer {n}
+# tr: {n} opnieuw doen
+t-99eb29d2 = { $n } opnieuw doen
+
+# pt: Refazer {n}…
+# tr: {n} opnieuw doen…
+t-8b950d22 = { $n } opnieuw doen…
+
+# pt: Retomar
+# tr: Hervatten
+t-872e8f6f = Hervatten
+
+# pt: Saída {n}
+# tr: Uitvoer {n}
+t-c20f0b12 = Uitvoer { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Alleen die de app met een ander formaat, kwaliteit of hoes heeft gemaakt. Elk wordt vervangen zodra de nieuwe klaar is
+t-b006921d = Alleen die de app met een ander formaat, kwaliteit of hoes heeft gemaakt. Elk wordt vervangen zodra de nieuwe klaar is
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Deze uitvoer verwijderen (de bestanden blijven)
+t-6c5154b0 = Deze uitvoer verwijderen (de bestanden blijven)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Een extra map, in een ander formaat (bijv. alles ook in MP3, dat overal speelt)
+t-8f3617d9 = Een extra map, in een ander formaat (bijv. alles ook in MP3, dat overal speelt)
+
+# pt: Vendo o que falta…
+# tr: Bekijken wat ontbreekt…
+t-7f3176dd = Bekijken wat ontbreekt…
+
+# pt: conferindo…
+# tr: controleren…
+t-e2d7e66e = controleren…
+
+# pt: faixa para converter
+# tr: nummer om te converteren
+t-93fd896a = nummer om te converteren
+
+# pt: faixas para converter
+# tr: nummers om te converteren
+t-bd6b860d = nummers om te converteren
+
+# pt: falta menos de 1 min
+# tr: minder dan 1 min over
+t-a54ee4a3 = minder dan 1 min over
+
+# pt: faltam {t}
+# tr: {t} te gaan
+t-5d403b2c = { $t } te gaan
+
+# pt: {f} · cerca de {e}
+# tr: {f} · ongeveer {e}
+t-5b2b2ae0 = { $f } · ongeveer { $e }
+
+# pt: {n} de {t}
+# tr: {n} van {t}
+t-24749fe0 = { $n } van { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Laatste conversie {q}: {n}
+t-53738f25 = Laatste conversie { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} in wachtrij
 t-eb31c332 = {""} · { $a0 } in wachtrij
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Netwerk
 # pt: Responder a buscas
 # tr: Zoekopdrachten beantwoorden
 t-9ebbd88d = Zoekopdrachten beantwoorden
-
-# pt: Retomar
-# tr: Hervatten
-t-872e8f6f = Hervatten
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Als het naar Audiophile vroeg, sta het toe. Een VPN kan de antwoorden ook blokkeren.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: er is niets verwijderd, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: wordt niet meer als dubbele getoond
 t-7301ab8a = { $titulo }: wordt niet meer als dubbele getoond
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Conversie geannuleerd. Wat al geconverteerd was, blijft in de map
+t-2926151e = Conversie geannuleerd. Wat al geconverteerd was, blijft in de map
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: De sleutel en het geheim bestaan elk uit 32 letters en cijfers. Kopieer ze allebei van de API-pagina.

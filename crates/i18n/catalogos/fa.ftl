@@ -460,10 +460,6 @@ t-d30f9840 = دریافت موسیقی از رایانه
 # tr: دریافت از رایانه
 t-271e974b = دریافت از رایانه
 
-# pt: falta menos de 1 min
-# tr: کمتر از ۱ دقیقه مانده
-t-a54ee4a3 = کمتر از ۱ دقیقه مانده
-
 # pt: faltam ~{h} h {m} min
 # tr: ~{h} ساعت و {m} دقیقه مانده
 t-119d6d3d = ~{ $h } ساعت و { $m } دقیقه مانده
@@ -4080,6 +4076,66 @@ t-ef004b3c = فایل بیرون از پوشه‌های مجموعه است
 # tr: {a0} هنوز در سطل زباله برنامه است: {e}
 t-7bccf2f5 = { $a0 } هنوز در سطل زباله برنامه است: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: خروجی نمی‌تواند داخل مجموعه باشد، و مجموعه هم داخل آن نباشد
+t-0add6053 = خروجی نمی‌تواند داخل مجموعه باشد، و مجموعه هم داخل آن نباشد
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: خروجی نمی‌تواند با فایل‌های آمادهٔ گوشی در یک جا باشد
+t-f0dfdf66 = خروجی نمی‌تواند با فایل‌های آمادهٔ گوشی در یک جا باشد
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: خروجی نمی‌تواند در پوشهٔ دانلودها باشد: خط پردازش نسخه‌ها را برمی‌دارد
+t-7cf638f5 = خروجی نمی‌تواند در پوشهٔ دانلودها باشد: خط پردازش نسخه‌ها را برمی‌دارد
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: فقط یک پوشه برای موسیقی انتخاب کنید: این یکی چیزهای دیگر شما را هم دارد
+t-5deedb91 = فقط یک پوشه برای موسیقی انتخاب کنید: این یکی چیزهای دیگر شما را هم دارد
+
+# pt: Faixas convertidas: {n}
+# tr: آهنگ‌های تبدیل‌شده: {n}
+t-6153e4f3 = آهنگ‌های تبدیل‌شده: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: آهنگ‌های تبدیل‌شده: {n}. ناموفق: {f}
+t-58b9b8c8 = آهنگ‌های تبدیل‌شده: { $n }. ناموفق: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: تبدیل نشد: {n}. {k}: {m}
+t-10af62e0 = تبدیل نشد: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: ویندوز اجازهٔ نوشتن در این پوشه را نمی‌دهد
+t-e7c5a970 = ویندوز اجازهٔ نوشتن در این پوشه را نمی‌دهد
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: خروجی دیگری از این پوشه، یا پوشه‌ای داخل آن استفاده می‌کند
+t-a298aac7 = خروجی دیگری از این پوشه، یا پوشه‌ای داخل آن استفاده می‌کند
+
+# pt: Saída {p}
+# tr: خروجی {p}
+t-bde1e528 = خروجی { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: خروجی {p}: تبدیل متوقف شده
+t-e619759a = خروجی { $p }: تبدیل متوقف شده
+
+# pt: a pasta da saída não está no lugar
+# tr: پوشهٔ خروجی سر جایش نیست
+t-e27a4f52 = پوشهٔ خروجی سر جایش نیست
+
+# pt: a saída não existe mais
+# tr: خروجی دیگر وجود ندارد
+t-cc9dfb08 = خروجی دیگر وجود ندارد
+
+# pt: erro inesperado
+# tr: خطای غیرمنتظره
+t-7f8b754b = خطای غیرمنتظره
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: فضای دیسک خروجی تمام شده: فضا آزاد کنید و ادامه دهید
+t-0e661c1a = فضای دیسک خروجی تمام شده: فضا آزاد کنید و ادامه دهید
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: کلید API معتبر نیست: آن را در last.fm/api/accounts بررسی کنید
 t-52a2e9b4 = کلید API معتبر نیست: آن را در last.fm/api/accounts بررسی کنید
@@ -6091,6 +6147,10 @@ t-8f48f994 = بررسی همه
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: بازبینی‌ها کنار گذاشته شدند: فایل‌ها همان‌طور که هستند می‌مانند
 t-6750deae = بازبینی‌ها کنار گذاشته شدند: فایل‌ها همان‌طور که هستند می‌مانند
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: خروجی از فهرست حذف شد. فایل‌ها در پوشه می‌مانند
+t-237fa683 = خروجی از فهرست حذف شد. فایل‌ها در پوشه می‌مانند
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: فقط مواردی که منتظر شما هستند. فهرست آرزوها، قرنطینه و مجموعه‌ی شما سر جایشان می‌مانند.
@@ -8705,10 +8765,6 @@ t-1894f084 = روشن شدن کلمه به کلمه
 # tr: زیر نظر داشتن پوشه‌ها
 t-b64083fb = زیر نظر داشتن پوشه‌ها
 
-# pt: Acrescentar uma saída
-# tr: افزودن یک خروجی
-t-43480438 = افزودن یک خروجی
-
 # pt: Adicionar
 # tr: افزودن
 t-b04d86b5 = افزودن
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = کاور جاسازی‌شده
 # tr: کاور روی آیکون نوار وظیفه
 t-52bffc7a = کاور روی آیکون نوار وظیفه
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
-t-0b8f289b = اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: کاور کوچک، نام و کنترل‌ها کنار هم
 t-f6739841 = کاور کوچک، نام و کنترل‌ها کنار هم
@@ -9096,10 +9148,6 @@ t-1744711a = وقتی خاموش باشد، فقط دستگاه‌های از ق
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: خاموش: MP3 (گاهی بهترین نسخهٔ پیداشده) همان‌طور که هست می‌رود، بدون افت کیفیت بیشتر
 t-51f14abd = خاموش: MP3 (گاهی بهترین نسخهٔ پیداشده) همان‌طور که هست می‌رود، بدون افت کیفیت بیشتر
-
-# pt: Desligar esta saída
-# tr: خاموش کردن این خروجی
-t-8f277000 = خاموش کردن این خروجی
 
 # pt: Destaque
 # tr: تأکید
@@ -9372,10 +9420,6 @@ t-051d5c16 = روشن است، اما شروع نشد (گزارش را ببین�
 # pt: Ligar IPv6
 # tr: روشن کردن IPv6
 t-fb395fcd = روشن کردن IPv6
-
-# pt: Ligar esta saída
-# tr: روشن کردن این خروجی
-t-e43dc292 = روشن کردن این خروجی
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: خط زمان و صدای بلندتر که با ماوس راحت‌تر گرفته می‌شوند
@@ -9689,10 +9733,6 @@ t-080848de = سازمان‌دهی فایل‌ها
 # tr: سازمان‌دهی و تبدیل
 t-361b9cad = سازمان‌دهی و تبدیل
 
-# pt: Original
-# tr: اصلی
-t-a2fe7692 = اصلی
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: دانلودهای در حال انجام از {a0} خارج شده و به پوشهٔ داخلی برنامه منتقل می‌شوند
 t-c49d20ba = دانلودهای در حال انجام از { $a0 } خارج شده و به پوشهٔ داخلی برنامه منتقل می‌شوند
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: فریم بر ثانیه
 t-05da61e8 = فریم بر ثانیه
 
-# pt: Qualidade e capa
-# tr: کیفیت و جلد
-t-e75af6bd = کیفیت و جلد
-
 # pt: Qualidade para o celular
 # tr: کیفیت برای گوشی
 t-c563844e = کیفیت برای گوشی
@@ -9936,10 +9972,6 @@ t-c68b6abe = خروجی اکنون
 # pt: Saída escolhida (desligada agora)
 # tr: خروجی انتخاب‌شده (اکنون خاموش)
 t-356e2f5f = خروجی انتخاب‌شده (اکنون خاموش)
-
-# pt: Saída {n}
-# tr: خروجی {n}
-t-c20f0b12 = خروجی { $n }
 
 # pt: Saídas extras
 # tr: خروجی‌های اضافی
@@ -10069,10 +10101,6 @@ t-02fe62f7 = حذف
 # tr: حذف از مجموعه
 t-a9869760 = حذف از مجموعه
 
-# pt: Tirar esta saída
-# tr: حذف این خروجی
-t-f90a44d9 = حذف این خروجی
-
 # pt: Travar a posição
 # tr: قفل کردن موقعیت
 t-eda01912 = قفل کردن موقعیت
@@ -10124,10 +10152,6 @@ t-e791dd9d = یکی کنار هر آهنگ
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: یک آهنگ محو می‌شود در حالی که بعدی وارد می‌شود. خاموش: بدون هیچ وقفه
 t-b8a34cfe = یک آهنگ محو می‌شود در حالی که بعدی وارد می‌شود. خاموش: بدون هیچ وقفه
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: یک پوشهٔ دیگر با قالب دیگر (مثلاً همه چیز هم به MP3، که همه‌جا پخش می‌شود)
-t-8f3617d9 = یک پوشهٔ دیگر با قالب دیگر (مثلاً همه چیز هم به MP3، که همه‌جا پخش می‌شود)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: یک پوشه ژانر پیش از هنرمند
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. تا وقتی درست نکنید برنامه از پوس�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · آنچه دانلود می‌کنید را دریافت می‌کند و همان پوشه‌ای است که Soulseek به اشتراک می‌گذارد
 t-2047bc87 = { $n } · آنچه دانلود می‌کنید را دریافت می‌کند و همان پوشه‌ای است که Soulseek به اشتراک می‌گذارد
-
-# pt: {p} · desligada
-# tr: {p} · خاموش
-t-8c40c430 = { $p } · خاموش
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · آنچه دانلود می‌کنید اینجا مرتب‌شده می‌رسد (در مجموعه تغییرش دهید)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } اضافی · { $a2 } آزاد می‌شود
 # tr: کامل‌ترین آلبوم
 t-a65061be = کامل‌ترین آلبوم
 
+# pt:  · falta 1
+# tr:  · ۱ مورد کم است
+t-13cb0ce3 = {""} · ۱ مورد کم است
+
+# pt:  · faltam {n}
+# tr:  · {n} مورد کم است
+t-962a95c3 = {""} · { $n } مورد کم است
+
+# pt:  · tudo em dia
+# tr:  · همه به‌روز است
+t-17461c12 = {""} · همه به‌روز است
+
+# pt:  · {l} livres no disco
+# tr:  · {l} آزاد روی دیسک
+t-dc28174e = {""} · { $l } آزاد روی دیسک
+
+# pt:  · {n} para você conferir
+# tr:  · {n} برای بررسی شما
+t-c455fa27 = {""} · { $n } برای بررسی شما
+
+# pt: Acrescentar uma saída
+# tr: افزودن یک خروجی
+t-43480438 = افزودن یک خروجی
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: بعد از تبدیل از پوشه حذف شد: {a}
+t-09822ef7 = بعد از تبدیل از پوشه حذف شد: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: هر درخواستی که خط پردازش تمام کند به این پوشه هم می‌رود
+t-51eb2693 = هر درخواستی که خط پردازش تمام کند به این پوشه هم می‌رود
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
+t-0b8f289b = اصلی؛ کل تصویر را نگه می‌دارد، خوب برای بایگانی
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: یک مورد مشابه در پوشه: {n}. بدون پاسخ شما تبدیل نمی‌شوند
+t-b10e4709 = یک مورد مشابه در پوشه: { $n }. بدون پاسخ شما تبدیل نمی‌شوند
+
+# pt: Começa quando a outra saída terminar
+# tr: وقتی خروجی دیگر تمام شد شروع می‌شود
+t-7cb90edf = وقتی خروجی دیگر تمام شد شروع می‌شود
+
+# pt: Comparando a coleção com a pasta…
+# tr: در حال مقایسهٔ مجموعه با پوشه…
+t-b788f47d = در حال مقایسهٔ مجموعه با پوشه…
+
+# pt: Convertendo {n} de {t}
+# tr: در حال تبدیل {n} از {t}
+t-e237751f = در حال تبدیل { $n } از { $t }
+
+# pt: Converter
+# tr: تبدیل
+t-d9b78aef = تبدیل
+
+# pt: Converter as {n}
+# tr: تبدیل همهٔ {n}
+t-ed226861 = تبدیل همهٔ { $n }
+
+# pt: Converter o que falta
+# tr: تبدیل مواردِ کم
+t-ddd7c11f = تبدیل مواردِ کم
+
+# pt: Converter o que falta…
+# tr: تبدیل مواردِ کم…
+t-0965e959 = تبدیل مواردِ کم…
+
+# pt: Converter {n}
+# tr: تبدیل {n}
+t-f925762b = تبدیل { $n }
+
+# pt: Esta pasta não serve
+# tr: این پوشه مناسب نیست
+t-e602a4b1 = این پوشه مناسب نیست
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: قبلاً در پوشه با نام دیگری یا جای دیگری است، تکرار نمی‌شوند: {n}
+t-0f005313 = قبلاً در پوشه با نام دیگری یا جای دیگری است، تکرار نمی‌شوند: { $n }
+
+# pt: Já tenho
+# tr: دارم
+t-45adb70b = دارم
+
+# pt: Já tenho as {n}
+# tr: همهٔ {n} را دارم
+t-811ec5d5 = همهٔ { $n } را دارم
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: در حال خواندن موسیقی‌های موجود در پوشه: {n} از {t}
+t-55476375 = در حال خواندن موسیقی‌های موجود در پوشه: { $n } از { $t }
+
+# pt: Manter em dia
+# tr: به‌روز نگه داشتن
+t-f61f96b6 = به‌روز نگه داشتن
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: بیرون از برنامه تغییر کرده‌اند و همان‌طور می‌مانند: {n}
+t-c02461e0 = بیرون از برنامه تغییر کرده‌اند و همان‌طور می‌مانند: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: بررسی پوشه ممکن نشد
+t-e57e1ef2 = بررسی پوشه ممکن نشد
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: هر چیزی که مستقیم در مجموعه بگذارید، وقتی رایانه بیکار است خودش هم تبدیل می‌شود. آنچه الان کم است از طریق دکمه می‌رود
+t-68a6c2ff = هر چیزی که مستقیم در مجموعه بگذارید، وقتی رایانه بیکار است خودش هم تبدیل می‌شود. آنچه الان کم است از طریق دکمه می‌رود
+
+# pt: Original
+# tr: اصلی
+t-a2fe7692 = اصلی
+
+# pt: Parecida na pasta: {a}
+# tr: مشابه در پوشه: {a}
+t-8d36ac37 = مشابه در پوشه: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: شاید جا نشود: وقتی دیسک تقریباً پر شود تبدیل متوقف می‌شود و بعداً می‌توانید ادامه دهید
+t-5c49ce69 = شاید جا نشود: وقتی دیسک تقریباً پر شود تبدیل متوقف می‌شود و بعداً می‌توانید ادامه دهید
+
+# pt: Qualidade e capa
+# tr: کیفیت و جلد
+t-e75af6bd = کیفیت و جلد
+
+# pt: Receber os pedidos novos
+# tr: دریافت درخواست‌های جدید
+t-17199506 = دریافت درخواست‌های جدید
+
+# pt: Refazer com a configuração de agora
+# tr: با تنظیمات فعلی دوباره بساز
+t-bd577ea8 = با تنظیمات فعلی دوباره بساز
+
+# pt: Refazer {n}
+# tr: دوباره بساز {n}
+t-99eb29d2 = دوباره بساز { $n }
+
+# pt: Refazer {n}…
+# tr: دوباره بساز {n}…
+t-8b950d22 = دوباره بساز { $n }…
+
+# pt: Retomar
+# tr: ادامه
+t-872e8f6f = ادامه
+
+# pt: Saída {n}
+# tr: خروجی {n}
+t-c20f0b12 = خروجی { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: فقط مواردی وارد می‌شوند که برنامه با فرمت، کیفیت یا جلد دیگری ساخته. هر کدام وقتی نسخهٔ جدید آماده شد جایگزین می‌شود
+t-b006921d = فقط مواردی وارد می‌شوند که برنامه با فرمت، کیفیت یا جلد دیگری ساخته. هر کدام وقتی نسخهٔ جدید آماده شد جایگزین می‌شود
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: حذف این خروجی (فایل‌ها می‌مانند)
+t-6c5154b0 = حذف این خروجی (فایل‌ها می‌مانند)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: یک پوشهٔ دیگر با قالب دیگر (مثلاً همه چیز هم به MP3، که همه‌جا پخش می‌شود)
+t-8f3617d9 = یک پوشهٔ دیگر با قالب دیگر (مثلاً همه چیز هم به MP3، که همه‌جا پخش می‌شود)
+
+# pt: Vendo o que falta…
+# tr: در حال دیدن آنچه کم است…
+t-7f3176dd = در حال دیدن آنچه کم است…
+
+# pt: conferindo…
+# tr: در حال بررسی…
+t-e2d7e66e = در حال بررسی…
+
+# pt: faixa para converter
+# tr: آهنگ برای تبدیل
+t-93fd896a = آهنگ برای تبدیل
+
+# pt: faixas para converter
+# tr: آهنگ برای تبدیل
+t-bd6b860d = آهنگ برای تبدیل
+
+# pt: falta menos de 1 min
+# tr: کمتر از ۱ دقیقه مانده
+t-a54ee4a3 = کمتر از ۱ دقیقه مانده
+
+# pt: faltam {t}
+# tr: {t} مانده
+t-5d403b2c = { $t } مانده
+
+# pt: {f} · cerca de {e}
+# tr: {f} · حدود {e}
+t-5b2b2ae0 = { $f } · حدود { $e }
+
+# pt: {n} de {t}
+# tr: {n} از {t}
+t-24749fe0 = { $n } از { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: آخرین تبدیل {q}: {n}
+t-53738f25 = آخرین تبدیل { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} در صف
 t-eb31c332 = {""} · { $a0 } در صف
@@ -13376,10 +13592,6 @@ t-7a12ef5b = شبکه
 # pt: Responder a buscas
 # tr: پاسخ به جستجوها
 t-9ebbd88d = پاسخ به جستجوها
-
-# pt: Retomar
-# tr: ادامه
-t-872e8f6f = ادامه
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: اگر دربارهٔ Audiophile پرسید، اجازه دهید. یک VPN هم ممکن است پاسخ‌ها را مسدود کند.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: چیزی حذف نشد، { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: دیگر به‌عنوان تکراری نشان داده نمی‌شود
 t-7301ab8a = { $titulo }: دیگر به‌عنوان تکراری نشان داده نمی‌شود
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: تبدیل لغو شد. آنچه قبلاً تبدیل شده در پوشه می‌ماند
+t-2926151e = تبدیل لغو شد. آنچه قبلاً تبدیل شده در پوشه می‌ماند
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: کلید و رمز هرکدام ۳۲ حرف و عدد دارند. هر دو را از صفحهٔ API کپی کنید.

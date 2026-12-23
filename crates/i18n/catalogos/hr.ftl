@@ -460,10 +460,6 @@ t-d30f9840 = Primanje glazbe s računala
 # tr: Primaj s računala
 t-271e974b = Primaj s računala
 
-# pt: falta menos de 1 min
-# tr: preostalo manje od 1 min
-t-a54ee4a3 = preostalo manje od 1 min
-
 # pt: faltam ~{h} h {m} min
 # tr: preostalo ~{h} h {m} min
 t-119d6d3d = preostalo ~{ $h } h { $m } min
@@ -4080,6 +4076,66 @@ t-ef004b3c = datoteka je izvan mapa kolekcije
 # tr: {a0} je još u smeću aplikacije: {e}
 t-7bccf2f5 = { $a0 } je još u smeću aplikacije: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Izlaz ne može biti unutar zbirke, niti zbirka unutar njega
+t-0add6053 = Izlaz ne može biti unutar zbirke, niti zbirka unutar njega
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Izlaz ne može biti zajedno s datotekama spremnima za mobitel
+t-f0dfdf66 = Izlaz ne može biti zajedno s datotekama spremnima za mobitel
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Izlaz ne može biti u mapi Preuzimanja: pipeline bi pokupio kopije
+t-7cf638f5 = Izlaz ne može biti u mapi Preuzimanja: pipeline bi pokupio kopije
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Odaberite mapu samo za glazbu: ova sadrži i druge vaše stvari
+t-5deedb91 = Odaberite mapu samo za glazbu: ova sadrži i druge vaše stvari
+
+# pt: Faixas convertidas: {n}
+# tr: Pretvorene pjesme: {n}
+t-6153e4f3 = Pretvorene pjesme: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Pretvorene pjesme: {n}. Neuspjele: {f}
+t-58b9b8c8 = Pretvorene pjesme: { $n }. Neuspjele: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Nisu pretvorene: {n}. {k}: {m}
+t-10af62e0 = Nisu pretvorene: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows ne dopušta pisanje u ovu mapu
+t-e7c5a970 = Windows ne dopušta pisanje u ovu mapu
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Drugi izlaz već koristi ovu mapu ili jednu unutar nje
+t-a298aac7 = Drugi izlaz već koristi ovu mapu ili jednu unutar nje
+
+# pt: Saída {p}
+# tr: Izlaz {p}
+t-bde1e528 = Izlaz { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Izlaz {p}: pretvorba pauzirana
+t-e619759a = Izlaz { $p }: pretvorba pauzirana
+
+# pt: a pasta da saída não está no lugar
+# tr: mapa izlaza nije na mjestu
+t-e27a4f52 = mapa izlaza nije na mjestu
+
+# pt: a saída não existe mais
+# tr: izlaz više ne postoji
+t-cc9dfb08 = izlaz više ne postoji
+
+# pt: erro inesperado
+# tr: neočekivana greška
+t-7f8b754b = neočekivana greška
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: na disku izlaza nema mjesta: oslobodite prostor i nastavite
+t-0e661c1a = na disku izlaza nema mjesta: oslobodite prostor i nastavite
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API ključ nije valjan: provjerite ga na last.fm/api/accounts
 t-52a2e9b4 = API ključ nije valjan: provjerite ga na last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Pregledaj sve
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Revizije odbačene: datoteke ostaju kakve jesu
 t-6750deae = Revizije odbačene: datoteke ostaju kakve jesu
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Izlaz uklonjen s popisa. Datoteke ostaju u mapi
+t-237fa683 = Izlaz uklonjen s popisa. Datoteke ostaju u mapi
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Samo oni koji čekaju vas. Wishlist, karantena i vaša kolekcija ostaju kakvi jesu.
@@ -8705,10 +8765,6 @@ t-1894f084 = Osvijetli riječ po riječ
 # tr: Prati mape
 t-b64083fb = Prati mape
 
-# pt: Acrescentar uma saída
-# tr: Dodaj izlaz
-t-43480438 = Dodaj izlaz
-
 # pt: Adicionar
 # tr: Dodaj
 t-b04d86b5 = Dodaj
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Ugrađeni omot
 # tr: Omot na ikoni trake zadataka
 t-52bffc7a = Omot na ikoni trake zadataka
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Izvorna čuva cijelu sliku, dobra za arhiv
-t-0b8f289b = Izvorna čuva cijelu sliku, dobra za arhiv
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Mali omot, naziv i kontrole jedno pokraj drugog
 t-f6739841 = Mali omot, naziv i kontrole jedno pokraj drugog
@@ -9096,10 +9148,6 @@ t-1744711a = Isključeno, povezuju se samo već upareni uređaji
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Isključeno: MP3 (ponekad najbolje pronađeno izdanje) ide kako jest, bez gubitka kvalitete
 t-51f14abd = Isključeno: MP3 (ponekad najbolje pronađeno izdanje) ide kako jest, bez gubitka kvalitete
-
-# pt: Desligar esta saída
-# tr: Isključi ovaj izlaz
-t-8f277000 = Isključi ovaj izlaz
 
 # pt: Destaque
 # tr: Naglasak
@@ -9372,10 +9420,6 @@ t-051d5c16 = Uključeno, ali se nije pokrenulo (pogledajte zapis)
 # pt: Ligar IPv6
 # tr: Uključi IPv6
 t-fb395fcd = Uključi IPv6
-
-# pt: Ligar esta saída
-# tr: Uključi ovaj izlaz
-t-e43dc292 = Uključi ovaj izlaz
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Viša vremenska crta i glasnoća, lakše za hvatanje mišem
@@ -9689,10 +9733,6 @@ t-080848de = Organiziraj datoteke
 # tr: Organiziraj i pretvori
 t-361b9cad = Organiziraj i pretvori
 
-# pt: Original
-# tr: Izvorno
-t-a2fe7692 = Izvorno
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Preuzimanja u tijeku izlaze iz {a0} i prelaze u unutarnju mapu aplikacije
 t-c49d20ba = Preuzimanja u tijeku izlaze iz { $a0 } i prelaze u unutarnju mapu aplikacije
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Sličica u sekundi
 t-05da61e8 = Sličica u sekundi
 
-# pt: Qualidade e capa
-# tr: Kvaliteta i naslovnica
-t-e75af6bd = Kvaliteta i naslovnica
-
 # pt: Qualidade para o celular
 # tr: Kvaliteta za telefon
 t-c563844e = Kvaliteta za telefon
@@ -9936,10 +9972,6 @@ t-c68b6abe = Izlaz sada
 # pt: Saída escolhida (desligada agora)
 # tr: Odabrani izlaz (sada isključen)
 t-356e2f5f = Odabrani izlaz (sada isključen)
-
-# pt: Saída {n}
-# tr: Izlaz {n}
-t-c20f0b12 = Izlaz { $n }
 
 # pt: Saídas extras
 # tr: Dodatni izlazi
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Ukloni
 # tr: Ukloni iz zbirke
 t-a9869760 = Ukloni iz zbirke
 
-# pt: Tirar esta saída
-# tr: Ukloni ovaj izlaz
-t-f90a44d9 = Ukloni ovaj izlaz
-
 # pt: Travar a posição
 # tr: Zaključaj položaj
 t-eda01912 = Zaključaj položaj
@@ -10124,10 +10152,6 @@ t-e791dd9d = Jedna pokraj svake pjesme
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Jedna pjesma utihne dok ulazi sljedeća. Isključeno: bez ikakve pauze
 t-b8a34cfe = Jedna pjesma utihne dok ulazi sljedeća. Isključeno: bez ikakve pauze
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
-t-8f3617d9 = Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Mapa žanra prije izvođača
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Aplikacija koristi zadanu temu dok ne ispravite
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · prima ono što preuzmete i to je mapa koju Soulseek dijeli
 t-2047bc87 = { $n } · prima ono što preuzmete i to je mapa koju Soulseek dijeli
-
-# pt: {p} · desligada
-# tr: {p} · isključeno
-t-8c40c430 = { $p } · isključeno
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ono što preuzmete stiže ovdje posloženo (promijeni u Zbirci)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } viška · oslobađa { $a2 }
 # tr: Najpotpuniji album
 t-a65061be = Najpotpuniji album
 
+# pt:  · falta 1
+# tr:  · nedostaje 1
+t-13cb0ce3 = {""} · nedostaje 1
+
+# pt:  · faltam {n}
+# tr:  · nedostaju {n}
+t-962a95c3 = {""} · nedostaju { $n }
+
+# pt:  · tudo em dia
+# tr:  · sve ažurno
+t-17461c12 = {""} · sve ažurno
+
+# pt:  · {l} livres no disco
+# tr:  · {l} slobodno na disku
+t-dc28174e = {""} · { $l } slobodno na disku
+
+# pt:  · {n} para você conferir
+# tr:  · {n} za provjeru
+t-c455fa27 = {""} · { $n } za provjeru
+
+# pt: Acrescentar uma saída
+# tr: Dodaj izlaz
+t-43480438 = Dodaj izlaz
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Obrisano iz mape nakon pretvorbe: {a}
+t-09822ef7 = Obrisano iz mape nakon pretvorbe: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Svaki zahtjev koji pipeline završi ide i u ovu mapu
+t-51eb2693 = Svaki zahtjev koji pipeline završi ide i u ovu mapu
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Izvorna čuva cijelu sliku, dobra za arhiv
+t-0b8f289b = Izvorna čuva cijelu sliku, dobra za arhiv
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Sa sličnom u mapi: {n}. Bez vašeg odgovora ne pretvaraju se
+t-b10e4709 = Sa sličnom u mapi: { $n }. Bez vašeg odgovora ne pretvaraju se
+
+# pt: Começa quando a outra saída terminar
+# tr: Počinje kad drugi izlaz završi
+t-7cb90edf = Počinje kad drugi izlaz završi
+
+# pt: Comparando a coleção com a pasta…
+# tr: Uspoređujem zbirku s mapom…
+t-b788f47d = Uspoređujem zbirku s mapom…
+
+# pt: Convertendo {n} de {t}
+# tr: Pretvaram {n} od {t}
+t-e237751f = Pretvaram { $n } od { $t }
+
+# pt: Converter
+# tr: Pretvori
+t-d9b78aef = Pretvori
+
+# pt: Converter as {n}
+# tr: Pretvori svih {n}
+t-ed226861 = Pretvori svih { $n }
+
+# pt: Converter o que falta
+# tr: Pretvori što nedostaje
+t-ddd7c11f = Pretvori što nedostaje
+
+# pt: Converter o que falta…
+# tr: Pretvori što nedostaje…
+t-0965e959 = Pretvori što nedostaje…
+
+# pt: Converter {n}
+# tr: Pretvori {n}
+t-f925762b = Pretvori { $n }
+
+# pt: Esta pasta não serve
+# tr: Ova mapa nije prikladna
+t-e602a4b1 = Ova mapa nije prikladna
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Već u mapi pod drugim imenom ili na drugom mjestu, neće se ponavljati: {n}
+t-0f005313 = Već u mapi pod drugim imenom ili na drugom mjestu, neće se ponavljati: { $n }
+
+# pt: Já tenho
+# tr: Već imam
+t-45adb70b = Već imam
+
+# pt: Já tenho as {n}
+# tr: Već imam svih {n}
+t-811ec5d5 = Već imam svih { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Čitam glazbu koja je već u mapi: {n} od {t}
+t-55476375 = Čitam glazbu koja je već u mapi: { $n } od { $t }
+
+# pt: Manter em dia
+# tr: Održavaj ažurnim
+t-f61f96b6 = Održavaj ažurnim
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Promijenjene izvan aplikacije i ostaju kakve jesu: {n}
+t-c02461e0 = Promijenjene izvan aplikacije i ostaju kakve jesu: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Mapu nije moguće provjeriti
+t-e57e1ef2 = Mapu nije moguće provjeriti
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Što stavite izravno u zbirku također se pretvara samo od sebe kad je računalo slobodno. Što već nedostaje ide preko gumba
+t-68a6c2ff = Što stavite izravno u zbirku također se pretvara samo od sebe kad je računalo slobodno. Što već nedostaje ide preko gumba
+
+# pt: Original
+# tr: Izvorno
+t-a2fe7692 = Izvorno
+
+# pt: Parecida na pasta: {a}
+# tr: Slično u mapi: {a}
+t-8d36ac37 = Slično u mapi: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Možda neće stati: pretvorba staje kad je disk gotovo pun, a možete nastaviti kasnije
+t-5c49ce69 = Možda neće stati: pretvorba staje kad je disk gotovo pun, a možete nastaviti kasnije
+
+# pt: Qualidade e capa
+# tr: Kvaliteta i naslovnica
+t-e75af6bd = Kvaliteta i naslovnica
+
+# pt: Receber os pedidos novos
+# tr: Primaj nove zahtjeve
+t-17199506 = Primaj nove zahtjeve
+
+# pt: Refazer com a configuração de agora
+# tr: Ponovi s trenutačnim postavkama
+t-bd577ea8 = Ponovi s trenutačnim postavkama
+
+# pt: Refazer {n}
+# tr: Ponovi {n}
+t-99eb29d2 = Ponovi { $n }
+
+# pt: Refazer {n}…
+# tr: Ponovi {n}…
+t-8b950d22 = Ponovi { $n }…
+
+# pt: Retomar
+# tr: Nastavi
+t-872e8f6f = Nastavi
+
+# pt: Saída {n}
+# tr: Izlaz {n}
+t-c20f0b12 = Izlaz { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Ulaze samo one koje je aplikacija napravila s drugim formatom, kvalitetom ili omotom. Svaka se zamjenjuje kad je nova spremna
+t-b006921d = Ulaze samo one koje je aplikacija napravila s drugim formatom, kvalitetom ili omotom. Svaka se zamjenjuje kad je nova spremna
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Ukloni ovaj izlaz (datoteke ostaju)
+t-6c5154b0 = Ukloni ovaj izlaz (datoteke ostaju)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
+t-8f3617d9 = Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
+
+# pt: Vendo o que falta…
+# tr: Provjera što nedostaje…
+t-7f3176dd = Provjera što nedostaje…
+
+# pt: conferindo…
+# tr: provjeravam…
+t-e2d7e66e = provjeravam…
+
+# pt: faixa para converter
+# tr: pjesma za pretvorbu
+t-93fd896a = pjesma za pretvorbu
+
+# pt: faixas para converter
+# tr: pjesme za pretvorbu
+t-bd6b860d = pjesme za pretvorbu
+
+# pt: falta menos de 1 min
+# tr: preostalo manje od 1 min
+t-a54ee4a3 = preostalo manje od 1 min
+
+# pt: faltam {t}
+# tr: preostalo {t}
+t-5d403b2c = preostalo { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · oko {e}
+t-5b2b2ae0 = { $f } · oko { $e }
+
+# pt: {n} de {t}
+# tr: {n} od {t}
+t-24749fe0 = { $n } od { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Zadnja pretvorba {q}: {n}
+t-53738f25 = Zadnja pretvorba { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} u redu
 t-eb31c332 = {""} · { $a0 } u redu
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Mreža
 # pt: Responder a buscas
 # tr: Odgovaraj na pretrage
 t-9ebbd88d = Odgovaraj na pretrage
-
-# pt: Retomar
-# tr: Nastavi
-t-872e8f6f = Nastavi
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Ako je pitao za Audiophile, dopusti. VPN također može blokirati odgovore.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: ništa nije uklonjeno, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: više se ne prikazuje kao duplikat
 t-7301ab8a = { $titulo }: više se ne prikazuje kao duplikat
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Pretvorba otkazana. Ono što je već pretvoreno ostaje u mapi
+t-2926151e = Pretvorba otkazana. Ono što je već pretvoreno ostaje u mapi
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Ključ i tajna imaju po 32 slova i brojeva. Kopirajte oba sa stranice API-ja.

@@ -460,10 +460,6 @@ t-d30f9840 = PCから音楽を受信中
 # tr: PCから受信
 t-271e974b = PCから受信
 
-# pt: falta menos de 1 min
-# tr: 残り1分未満
-t-a54ee4a3 = 残り1分未満
-
 # pt: faltam ~{h} h {m} min
 # tr: 残り約{h}時間{m}分
 t-119d6d3d = 残り約{ $h }時間{ $m }分
@@ -4080,6 +4076,66 @@ t-ef004b3c = ファイルがコレクションのフォルダー外にありま�
 # tr: {a0} はまだアプリのごみ箱にあります: {e}
 t-7bccf2f5 = { $a0 } はまだアプリのごみ箱にあります: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: 出力先はコレクションの中にも、コレクションが出力先の中にもできません
+t-0add6053 = 出力先はコレクションの中にも、コレクションが出力先の中にもできません
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: 出力先は携帯端末用の準備済みファイルと同じフォルダーにはできません
+t-f0dfdf66 = 出力先は携帯端末用の準備済みファイルと同じフォルダーにはできません
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: 出力先はダウンロードフォルダーにはできません：パイプラインがコピーを取り込んでしまいます
+t-7cf638f5 = 出力先はダウンロードフォルダーにはできません：パイプラインがコピーを取り込んでしまいます
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: 音楽専用のフォルダーを選んでください：このフォルダーには他のファイルもあります
+t-5deedb91 = 音楽専用のフォルダーを選んでください：このフォルダーには他のファイルもあります
+
+# pt: Faixas convertidas: {n}
+# tr: 変換された曲：{n}
+t-6153e4f3 = 変換された曲：{ $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: 変換された曲：{n}。失敗：{f}
+t-58b9b8c8 = 変換された曲：{ $n }。失敗：{ $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: 変換されていない：{n}。{k}：{m}
+t-10af62e0 = 変換されていない：{ $n }。{ $k }：{ $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windowsがこのフォルダーへの書き込みを許可していません
+t-e7c5a970 = Windowsがこのフォルダーへの書き込みを許可していません
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: 別の出力先がこのフォルダー、またはその中のフォルダーを使っています
+t-a298aac7 = 別の出力先がこのフォルダー、またはその中のフォルダーを使っています
+
+# pt: Saída {p}
+# tr: 出力 {p}
+t-bde1e528 = 出力 { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: 出力 {p}：変換を一時停止中
+t-e619759a = 出力 { $p }：変換を一時停止中
+
+# pt: a pasta da saída não está no lugar
+# tr: 出力先のフォルダーが所定の場所にありません
+t-e27a4f52 = 出力先のフォルダーが所定の場所にありません
+
+# pt: a saída não existe mais
+# tr: 出力先がもうありません
+t-cc9dfb08 = 出力先がもうありません
+
+# pt: erro inesperado
+# tr: 予期しないエラー
+t-7f8b754b = 予期しないエラー
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: 出力先のディスクの空きがありません：空きを作って再開してください
+t-0e661c1a = 出力先のディスクの空きがありません：空きを作って再開してください
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API キーが無効です：last.fm/api/accounts で確認してください
 t-52a2e9b4 = API キーが無効です：last.fm/api/accounts で確認してください
@@ -6091,6 +6147,10 @@ t-8f48f994 = すべて確認
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: 修正を破棄しました。ファイルはそのままです
 t-6750deae = 修正を破棄しました。ファイルはそのままです
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: 出力をリストから外しました。ファイルはフォルダーに残ります
+t-237fa683 = 出力をリストから外しました。ファイルはフォルダーに残ります
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: 対応が必要なものだけです。Wishlist、隔離、コレクションはそのままです。
@@ -8705,10 +8765,6 @@ t-1894f084 = 単語ごとに点灯
 # tr: フォルダーを監視
 t-b64083fb = フォルダーを監視
 
-# pt: Acrescentar uma saída
-# tr: 出力を追加
-t-43480438 = 出力を追加
-
 # pt: Adicionar
 # tr: 追加
 t-b04d86b5 = 追加
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = 埋め込みジャケット
 # tr: タスクバーのアイコンにジャケットを使う
 t-52bffc7a = タスクバーのアイコンにジャケットを使う
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: 元サイズのカバーは画像全体を保存します。アーカイブに最適
-t-0b8f289b = 元サイズのカバーは画像全体を保存します。アーカイブに最適
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小さなジャケット、名前、コントロールを横並びに表示
 t-f6739841 = 小さなジャケット、名前、コントロールを横並びに表示
@@ -9096,10 +9148,6 @@ t-1744711a = オフの場合、ペアリング済みのデバイスだけが接�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: オフ: MP3（時に最良版）はそのまま、これ以上劣化せずに転送
 t-51f14abd = オフ: MP3（時に最良版）はそのまま、これ以上劣化せずに転送
-
-# pt: Desligar esta saída
-# tr: この出力をオフにする
-t-8f277000 = この出力をオフにする
 
 # pt: Destaque
 # tr: アクセント
@@ -9372,10 +9420,6 @@ t-051d5c16 = オンですが、起動しませんでした(ログを確認して
 # pt: Ligar IPv6
 # tr: IPv6をオンにする
 t-fb395fcd = IPv6をオンにする
-
-# pt: Ligar esta saída
-# tr: この出力をオンにする
-t-e43dc292 = この出力をオンにする
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: タイムラインと音量を大きくして、マウスでつかみやすくします
@@ -9689,10 +9733,6 @@ t-080848de = ファイルを整理
 # tr: 整理と変換
 t-361b9cad = 整理と変換
 
-# pt: Original
-# tr: 元サイズ
-t-a2fe7692 = 元サイズ
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: 進行中のダウンロードは {a0} から出て、アプリ内部のフォルダに移動します
 t-c49d20ba = 進行中のダウンロードは { $a0 } から出て、アプリ内部のフォルダに移動します
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: フレームレート
 t-05da61e8 = フレームレート
 
-# pt: Qualidade e capa
-# tr: 品質とカバー
-t-e75af6bd = 品質とカバー
-
 # pt: Qualidade para o celular
 # tr: スマホ用の品質
 t-c563844e = スマホ用の品質
@@ -9936,10 +9972,6 @@ t-c68b6abe = 現在の出力
 # pt: Saída escolhida (desligada agora)
 # tr: 選択した出力(現在はオフ)
 t-356e2f5f = 選択した出力(現在はオフ)
-
-# pt: Saída {n}
-# tr: 出力 {n}
-t-c20f0b12 = 出力 { $n }
 
 # pt: Saídas extras
 # tr: 追加の出力
@@ -10069,10 +10101,6 @@ t-02fe62f7 = 削除
 # tr: コレクションから削除
 t-a9869760 = コレクションから削除
 
-# pt: Tirar esta saída
-# tr: この出力を削除
-t-f90a44d9 = この出力を削除
-
 # pt: Travar a posição
 # tr: 位置を固定
 t-eda01912 = 位置を固定
@@ -10124,10 +10152,6 @@ t-e791dd9d = 各曲の横に1つ
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: 次の曲が始まるとき、前の曲がフェードアウトします。オフの場合は間隔なしで切り替わります
 t-b8a34cfe = 次の曲が始まるとき、前の曲がフェードアウトします。オフの場合は間隔なしで切り替わります
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
-t-8f3617d9 = もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
 
 # pt: Uma pasta de gênero antes do artista
 # tr: アーティストの前にジャンルのフォルダーを作成
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }。修正するまで、アプリは既定のテーマを使�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · ダウンロードしたものを受け取り、Soulseekが共有するフォルダです
 t-2047bc87 = { $n } · ダウンロードしたものを受け取り、Soulseekが共有するフォルダです
-
-# pt: {p} · desligada
-# tr: {p} · オフ
-t-8c40c430 = { $p } · オフ
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ダウンロードしたものは整理されてここに届きます(コレクションで変更)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · 余分 { $a1 } · { $a2 } 解放
 # tr: 最も完全なアルバム
 t-a65061be = 最も完全なアルバム
 
+# pt:  · falta 1
+# tr:  · 残り 1
+t-13cb0ce3 = {""} · 残り 1
+
+# pt:  · faltam {n}
+# tr:  · 残り {n}
+t-962a95c3 = {""} · 残り { $n }
+
+# pt:  · tudo em dia
+# tr:  · すべて最新
+t-17461c12 = {""} · すべて最新
+
+# pt:  · {l} livres no disco
+# tr:  · ディスクの空き {l}
+t-dc28174e = {""} · ディスクの空き { $l }
+
+# pt:  · {n} para você conferir
+# tr:  · {n} 件を確認してください
+t-c455fa27 = {""} · { $n } 件を確認してください
+
+# pt: Acrescentar uma saída
+# tr: 出力を追加
+t-43480438 = 出力を追加
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: 変換後にフォルダーから削除しました：{a}
+t-09822ef7 = 変換後にフォルダーから削除しました：{ $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: パイプラインが完了したリクエストは、このフォルダーにも入ります
+t-51eb2693 = パイプラインが完了したリクエストは、このフォルダーにも入ります
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 元サイズのカバーは画像全体を保存します。アーカイブに最適
+t-0b8f289b = 元サイズのカバーは画像全体を保存します。アーカイブに最適
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: フォルダーに似た曲が {n} 件あります。ご回答がない限り変換されません
+t-b10e4709 = フォルダーに似た曲が { $n } 件あります。ご回答がない限り変換されません
+
+# pt: Começa quando a outra saída terminar
+# tr: もう一方の出力が終わると始まります
+t-7cb90edf = もう一方の出力が終わると始まります
+
+# pt: Comparando a coleção com a pasta…
+# tr: コレクションとフォルダーを比較しています…
+t-b788f47d = コレクションとフォルダーを比較しています…
+
+# pt: Convertendo {n} de {t}
+# tr: {t} 中 {n} を変換しています
+t-e237751f = { $t } 中 { $n } を変換しています
+
+# pt: Converter
+# tr: 変換
+t-d9b78aef = 変換
+
+# pt: Converter as {n}
+# tr: {n} 件すべてを変換
+t-ed226861 = { $n } 件すべてを変換
+
+# pt: Converter o que falta
+# tr: 不足分を変換
+t-ddd7c11f = 不足分を変換
+
+# pt: Converter o que falta…
+# tr: 不足分を変換…
+t-0965e959 = 不足分を変換…
+
+# pt: Converter {n}
+# tr: {n} を変換
+t-f925762b = { $n } を変換
+
+# pt: Esta pasta não serve
+# tr: このフォルダーは使えません
+t-e602a4b1 = このフォルダーは使えません
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: 別の名前または別の場所で既にフォルダーにあるため、繰り返しません：{n}
+t-0f005313 = 別の名前または別の場所で既にフォルダーにあるため、繰り返しません：{ $n }
+
+# pt: Já tenho
+# tr: 持っています
+t-45adb70b = 持っています
+
+# pt: Já tenho as {n}
+# tr: {n} 件すべて持っています
+t-811ec5d5 = { $n } 件すべて持っています
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: フォルダーに既にある音楽を読み込んでいます：{t} 中 {n}
+t-55476375 = フォルダーに既にある音楽を読み込んでいます：{ $t } 中 { $n }
+
+# pt: Manter em dia
+# tr: 最新の状態を維持
+t-f61f96b6 = 最新の状態を維持
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: アプリ外で変更され、そのままになります：{n}
+t-c02461e0 = アプリ外で変更され、そのままになります：{ $n }
+
+# pt: Não deu para conferir a pasta
+# tr: フォルダーを確認できませんでした
+t-e57e1ef2 = フォルダーを確認できませんでした
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: コレクションに直接入れたものも、PCに余裕があるときは自動で変換されます。今すぐ不足しているものはボタンから処理します
+t-68a6c2ff = コレクションに直接入れたものも、PCに余裕があるときは自動で変換されます。今すぐ不足しているものはボタンから処理します
+
+# pt: Original
+# tr: 元サイズ
+t-a2fe7692 = 元サイズ
+
+# pt: Parecida na pasta: {a}
+# tr: フォルダー内の似た曲：{a}
+t-8d36ac37 = フォルダー内の似た曲：{ $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: 収まらないかもしれません：ディスクがほぼ満杯になると変換は止まります。後で再開できます
+t-5c49ce69 = 収まらないかもしれません：ディスクがほぼ満杯になると変換は止まります。後で再開できます
+
+# pt: Qualidade e capa
+# tr: 品質とカバー
+t-e75af6bd = 品質とカバー
+
+# pt: Receber os pedidos novos
+# tr: 新しいリクエストを受け取る
+t-17199506 = 新しいリクエストを受け取る
+
+# pt: Refazer com a configuração de agora
+# tr: 現在の設定でやり直す
+t-bd577ea8 = 現在の設定でやり直す
+
+# pt: Refazer {n}
+# tr: {n} をやり直す
+t-99eb29d2 = { $n } をやり直す
+
+# pt: Refazer {n}…
+# tr: {n} をやり直す…
+t-8b950d22 = { $n } をやり直す…
+
+# pt: Retomar
+# tr: 再開
+t-872e8f6f = 再開
+
+# pt: Saída {n}
+# tr: 出力 {n}
+t-c20f0b12 = 出力 { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: アプリが別の形式、品質、カバーで作ったものだけが対象です。新しいものが準備できると、それぞれ置き換えられます
+t-b006921d = アプリが別の形式、品質、カバーで作ったものだけが対象です。新しいものが準備できると、それぞれ置き換えられます
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: この出力を外す（ファイルは残ります）
+t-6c5154b0 = この出力を外す（ファイルは残ります）
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
+t-8f3617d9 = もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
+
+# pt: Vendo o que falta…
+# tr: 不足しているものを確認しています…
+t-7f3176dd = 不足しているものを確認しています…
+
+# pt: conferindo…
+# tr: 確認中…
+t-e2d7e66e = 確認中…
+
+# pt: faixa para converter
+# tr: 変換する曲
+t-93fd896a = 変換する曲
+
+# pt: faixas para converter
+# tr: 変換する曲
+t-bd6b860d = 変換する曲
+
+# pt: falta menos de 1 min
+# tr: 残り1分未満
+t-a54ee4a3 = 残り1分未満
+
+# pt: faltam {t}
+# tr: 残り {t}
+t-5d403b2c = 残り { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · 約 {e}
+t-5b2b2ae0 = { $f } · 約 { $e }
+
+# pt: {n} de {t}
+# tr: {t} 中 {n}
+t-24749fe0 = { $t } 中 { $n }
+
+# pt: Última conversão {q}: {n}
+# tr: 前回の変換 {q}：{n}
+t-53738f25 = 前回の変換 { $q }：{ $n }
+
 # pt:  · {a0} na fila
 # tr:  · キュー{a0}件
 t-eb31c332 = {""} · キュー{ $a0 }件
@@ -13376,10 +13592,6 @@ t-7a12ef5b = ネットワーク
 # pt: Responder a buscas
 # tr: 検索に応答
 t-9ebbd88d = 検索に応答
-
-# pt: Retomar
-# tr: 再開
-t-872e8f6f = 再開
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Audiophile について尋ねられた場合は許可してください。VPN が応答を遮断することもあります。
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: 何も削除されていません、{ $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: もう重複として表示されません
 t-7301ab8a = { $titulo }: もう重複として表示されません
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: 変換をキャンセルしました。変換済みのものはフォルダーに残ります
+t-2926151e = 変換をキャンセルしました。変換済みのものはフォルダーに残ります
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: キーとシークレットはそれぞれ32文字の英数字です。APIのページから両方コピーしてください。

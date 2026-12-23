@@ -460,10 +460,6 @@ t-d30f9840 = جارٍ استلام الموسيقى من الحاسوب
 # tr: الاستلام من الحاسوب
 t-271e974b = الاستلام من الحاسوب
 
-# pt: falta menos de 1 min
-# tr: بقي أقل من دقيقة
-t-a54ee4a3 = بقي أقل من دقيقة
-
 # pt: faltam ~{h} h {m} min
 # tr: بقي ~{h} س {m} د
 t-119d6d3d = بقي ~{ $h } س { $m } د
@@ -4080,6 +4076,66 @@ t-ef004b3c = الملف خارج مجلدات المجموعة
 # tr: “{a0}” ما زال في سلة مهملات التطبيق: {e}
 t-7bccf2f5 = “{ $a0 }” ما زال في سلة مهملات التطبيق: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: لا يمكن أن يكون المخرج داخل المجموعة، ولا المجموعة داخله
+t-0add6053 = لا يمكن أن يكون المخرج داخل المجموعة، ولا المجموعة داخله
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: لا يمكن أن يكون المخرج مع الملفات الجاهزة للهاتف
+t-f0dfdf66 = لا يمكن أن يكون المخرج مع الملفات الجاهزة للهاتف
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: لا يمكن أن يكون المخرج في مجلد التنزيلات: خط المعالجة سيلتقط النسخ
+t-7cf638f5 = لا يمكن أن يكون المخرج في مجلد التنزيلات: خط المعالجة سيلتقط النسخ
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: اختر مجلدًا خاصًا بالموسيقى فقط: هذا المجلد يحتوي على أشياء أخرى لك
+t-5deedb91 = اختر مجلدًا خاصًا بالموسيقى فقط: هذا المجلد يحتوي على أشياء أخرى لك
+
+# pt: Faixas convertidas: {n}
+# tr: المقاطع المحوّلة: {n}
+t-6153e4f3 = المقاطع المحوّلة: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: المقاطع المحوّلة: {n}. فشل: {f}
+t-58b9b8c8 = المقاطع المحوّلة: { $n }. فشل: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: لم تُحوَّل: {n}. {k}: {m}
+t-10af62e0 = لم تُحوَّل: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: ويندوز لا يسمح بالكتابة في هذا المجلد
+t-e7c5a970 = ويندوز لا يسمح بالكتابة في هذا المجلد
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: مخرج آخر يستخدم هذا المجلد، أو مجلدًا داخله
+t-a298aac7 = مخرج آخر يستخدم هذا المجلد، أو مجلدًا داخله
+
+# pt: Saída {p}
+# tr: المخرج {p}
+t-bde1e528 = المخرج { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: المخرج {p}: التحويل متوقف مؤقتًا
+t-e619759a = المخرج { $p }: التحويل متوقف مؤقتًا
+
+# pt: a pasta da saída não está no lugar
+# tr: مجلد المخرج ليس في مكانه
+t-e27a4f52 = مجلد المخرج ليس في مكانه
+
+# pt: a saída não existe mais
+# tr: المخرج لم يعد موجودًا
+t-cc9dfb08 = المخرج لم يعد موجودًا
+
+# pt: erro inesperado
+# tr: خطأ غير متوقع
+t-7f8b754b = خطأ غير متوقع
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: مساحة القرص الخاص بالمخرج ممتلئة: حرّر مساحة واستأنف
+t-0e661c1a = مساحة القرص الخاص بالمخرج ممتلئة: حرّر مساحة واستأنف
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: مفتاح API غير صالح: تحقق منه في last.fm/api/accounts
 t-52a2e9b4 = مفتاح API غير صالح: تحقق منه في last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = مراجعة الكل
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: أُهملت المراجعات: تبقى الملفات كما هي
 t-6750deae = أُهملت المراجعات: تبقى الملفات كما هي
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: أُزيل المخرج من القائمة. الملفات تبقى في المجلد
+t-237fa683 = أُزيل المخرج من القائمة. الملفات تبقى في المجلد
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: فقط الطلبات التي تنتظرك. قائمة الرغبات والحجر ومجموعتك تبقى كما هي.
@@ -8705,10 +8765,6 @@ t-1894f084 = إضاءة كلمة بكلمة
 # tr: مراقبة المجلدات
 t-b64083fb = مراقبة المجلدات
 
-# pt: Acrescentar uma saída
-# tr: إضافة مخرج
-t-43480438 = إضافة مخرج
-
 # pt: Adicionar
 # tr: إضافة
 t-b04d86b5 = إضافة
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = غلاف مضمّن
 # tr: الغلاف على أيقونة شريط المهام
 t-52bffc7a = الغلاف على أيقونة شريط المهام
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: الأصلي يحفظ الصورة كاملة، جيد للأرشفة
-t-0b8f289b = الأصلي يحفظ الصورة كاملة، جيد للأرشفة
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: غلاف صغير والاسم وعناصر التحكم جنبًا إلى جنب
 t-f6739841 = غلاف صغير والاسم وعناصر التحكم جنبًا إلى جنب
@@ -9096,10 +9148,6 @@ t-1744711a = عند الإيقاف، لا يتصل إلا الأجهزة الم�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: مُعطَّل: ملف MP3 (أحيانًا أفضل نسخة متاحة) يُنقل كما هو دون فقد جودة
 t-51f14abd = مُعطَّل: ملف MP3 (أحيانًا أفضل نسخة متاحة) يُنقل كما هو دون فقد جودة
-
-# pt: Desligar esta saída
-# tr: إيقاف هذا المخرج
-t-8f277000 = إيقاف هذا المخرج
 
 # pt: Destaque
 # tr: التمييز
@@ -9372,10 +9420,6 @@ t-051d5c16 = مفعّل، لكنه لم يعمل (راجع السجل)
 # pt: Ligar IPv6
 # tr: تشغيل IPv6
 t-fb395fcd = تشغيل IPv6
-
-# pt: Ligar esta saída
-# tr: تشغيل هذا المخرج
-t-e43dc292 = تشغيل هذا المخرج
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: شريط زمني ومستوى صوت أعلى، أسهل في الإمساك بالفأرة
@@ -9689,10 +9733,6 @@ t-080848de = تنظيم الملفات
 # tr: التنظيم والتحويل
 t-361b9cad = التنظيم والتحويل
 
-# pt: Original
-# tr: الأصلي
-t-a2fe7692 = الأصلي
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: التنزيلات الجارية تخرج من {a0} وتنتقل إلى مجلد داخلي للتطبيق
 t-c49d20ba = التنزيلات الجارية تخرج من { $a0 } وتنتقل إلى مجلد داخلي للتطبيق
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: إطارات في الثانية
 t-05da61e8 = إطارات في الثانية
 
-# pt: Qualidade e capa
-# tr: الجودة والغلاف
-t-e75af6bd = الجودة والغلاف
-
 # pt: Qualidade para o celular
 # tr: جودة الهاتف
 t-c563844e = جودة الهاتف
@@ -9936,10 +9972,6 @@ t-c68b6abe = الخرج الآن
 # pt: Saída escolhida (desligada agora)
 # tr: الخرج المختار (متوقف الآن)
 t-356e2f5f = الخرج المختار (متوقف الآن)
-
-# pt: Saída {n}
-# tr: المخرج {n}
-t-c20f0b12 = المخرج { $n }
 
 # pt: Saídas extras
 # tr: المخارج الإضافية
@@ -10069,10 +10101,6 @@ t-02fe62f7 = إزالة
 # tr: إزالة من المجموعة
 t-a9869760 = إزالة من المجموعة
 
-# pt: Tirar esta saída
-# tr: إزالة هذا المخرج
-t-f90a44d9 = إزالة هذا المخرج
-
 # pt: Travar a posição
 # tr: تثبيت الموضع
 t-eda01912 = تثبيت الموضع
@@ -10124,10 +10152,6 @@ t-e791dd9d = واحد بجانب كل أغنية
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: تتلاشى أغنية بينما تدخل التالية. عند الإيقاف: بلا أي فجوة
 t-b8a34cfe = تتلاشى أغنية بينما تدخل التالية. عند الإيقاف: بلا أي فجوة
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: مجلد إضافي بصيغة أخرى (مثلاً الكل بصيغة MP3، وهي تعمل في أي مكان)
-t-8f3617d9 = مجلد إضافي بصيغة أخرى (مثلاً الكل بصيغة MP3، وهي تعمل في أي مكان)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: مجلد للنوع قبل الفنان
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. يستخدم التطبيق السمة الافتراضية
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · يستقبل ما تنزّله، وهو المجلد الذي يشاركه Soulseek
 t-2047bc87 = { $n } · يستقبل ما تنزّله، وهو المجلد الذي يشاركه Soulseek
-
-# pt: {p} · desligada
-# tr: {p} · معطّلة
-t-8c40c430 = { $p } · معطّلة
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ما تنزّله يصل هنا منظمًا (غيّره في المجموعة)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } زيادة · يحرر { $a2 }
 # tr: أكمل ألبوم
 t-a65061be = أكمل ألبوم
 
+# pt:  · falta 1
+# tr:  · ناقص 1
+t-13cb0ce3 = {""} · ناقص 1
+
+# pt:  · faltam {n}
+# tr:  · ناقص {n}
+t-962a95c3 = {""} · ناقص { $n }
+
+# pt:  · tudo em dia
+# tr:  · كل شيء محدّث
+t-17461c12 = {""} · كل شيء محدّث
+
+# pt:  · {l} livres no disco
+# tr:  · {l} متاحة على القرص
+t-dc28174e = {""} · { $l } متاحة على القرص
+
+# pt:  · {n} para você conferir
+# tr:  · {n} للمراجعة من قبلك
+t-c455fa27 = {""} · { $n } للمراجعة من قبلك
+
+# pt: Acrescentar uma saída
+# tr: إضافة مخرج
+t-43480438 = إضافة مخرج
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: حُذفت من المجلد بعد التحويل: {a}
+t-09822ef7 = حُذفت من المجلد بعد التحويل: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: كل طلب ينتهي في خط المعالجة يذهب أيضًا إلى هذا المجلد
+t-51eb2693 = كل طلب ينتهي في خط المعالجة يذهب أيضًا إلى هذا المجلد
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: الأصلي يحفظ الصورة كاملة، جيد للأرشفة
+t-0b8f289b = الأصلي يحفظ الصورة كاملة، جيد للأرشفة
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: توجد أغنية مشابهة في المجلد: {n}. بدون ردك، لن تُحوَّل
+t-b10e4709 = توجد أغنية مشابهة في المجلد: { $n }. بدون ردك، لن تُحوَّل
+
+# pt: Começa quando a outra saída terminar
+# tr: يبدأ عندما ينتهي المخرج الآخر
+t-7cb90edf = يبدأ عندما ينتهي المخرج الآخر
+
+# pt: Comparando a coleção com a pasta…
+# tr: جارٍ مقارنة المجموعة بالمجلد…
+t-b788f47d = جارٍ مقارنة المجموعة بالمجلد…
+
+# pt: Convertendo {n} de {t}
+# tr: جارٍ تحويل {n} من {t}
+t-e237751f = جارٍ تحويل { $n } من { $t }
+
+# pt: Converter
+# tr: تحويل
+t-d9b78aef = تحويل
+
+# pt: Converter as {n}
+# tr: تحويل الـ{n}
+t-ed226861 = تحويل الـ{ $n }
+
+# pt: Converter o que falta
+# tr: تحويل ما ينقص
+t-ddd7c11f = تحويل ما ينقص
+
+# pt: Converter o que falta…
+# tr: تحويل ما ينقص…
+t-0965e959 = تحويل ما ينقص…
+
+# pt: Converter {n}
+# tr: تحويل {n}
+t-f925762b = تحويل { $n }
+
+# pt: Esta pasta não serve
+# tr: هذا المجلد غير صالح
+t-e602a4b1 = هذا المجلد غير صالح
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: موجودة في المجلد باسم آخر أو في مكان آخر، لن تتكرر: {n}
+t-0f005313 = موجودة في المجلد باسم آخر أو في مكان آخر، لن تتكرر: { $n }
+
+# pt: Já tenho
+# tr: عندي
+t-45adb70b = عندي
+
+# pt: Já tenho as {n}
+# tr: عندي كل الـ{n}
+t-811ec5d5 = عندي كل الـ{ $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: جارٍ قراءة الموسيقى الموجودة في المجلد: {n} من {t}
+t-55476375 = جارٍ قراءة الموسيقى الموجودة في المجلد: { $n } من { $t }
+
+# pt: Manter em dia
+# tr: إبقاؤه محدّثًا
+t-f61f96b6 = إبقاؤه محدّثًا
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: تغيّرت خارج التطبيق وتبقى كما هي: {n}
+t-c02461e0 = تغيّرت خارج التطبيق وتبقى كما هي: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: تعذّر فحص المجلد
+t-e57e1ef2 = تعذّر فحص المجلد
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: ما تضعه مباشرة في المجموعة يُحوَّل أيضًا تلقائيًا عندما يكون الكمبيوتر خاملًا. ما ينقص الآن يتم عبر الزر
+t-68a6c2ff = ما تضعه مباشرة في المجموعة يُحوَّل أيضًا تلقائيًا عندما يكون الكمبيوتر خاملًا. ما ينقص الآن يتم عبر الزر
+
+# pt: Original
+# tr: الأصلي
+t-a2fe7692 = الأصلي
+
+# pt: Parecida na pasta: {a}
+# tr: مشابهة في المجلد: {a}
+t-8d36ac37 = مشابهة في المجلد: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: قد لا تتسع: يتوقف التحويل عندما يمتلئ القرص تقريبًا، ويمكنك الاستئناف لاحقًا
+t-5c49ce69 = قد لا تتسع: يتوقف التحويل عندما يمتلئ القرص تقريبًا، ويمكنك الاستئناف لاحقًا
+
+# pt: Qualidade e capa
+# tr: الجودة والغلاف
+t-e75af6bd = الجودة والغلاف
+
+# pt: Receber os pedidos novos
+# tr: استقبال الطلبات الجديدة
+t-17199506 = استقبال الطلبات الجديدة
+
+# pt: Refazer com a configuração de agora
+# tr: إعادة بالإعدادات الحالية
+t-bd577ea8 = إعادة بالإعدادات الحالية
+
+# pt: Refazer {n}
+# tr: إعادة تحويل {n}
+t-99eb29d2 = إعادة تحويل { $n }
+
+# pt: Refazer {n}…
+# tr: إعادة تحويل {n}…
+t-8b950d22 = إعادة تحويل { $n }…
+
+# pt: Retomar
+# tr: استئناف
+t-872e8f6f = استئناف
+
+# pt: Saída {n}
+# tr: المخرج {n}
+t-c20f0b12 = المخرج { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: تدخل فقط الملفات التي أنشأها التطبيق بصيغة أو جودة أو غلاف آخر. يُستبدل كل ملف عندما يصبح الجديد جاهزًا
+t-b006921d = تدخل فقط الملفات التي أنشأها التطبيق بصيغة أو جودة أو غلاف آخر. يُستبدل كل ملف عندما يصبح الجديد جاهزًا
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: إزالة هذا المخرج (الملفات تبقى)
+t-6c5154b0 = إزالة هذا المخرج (الملفات تبقى)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: مجلد إضافي بصيغة أخرى (مثلاً الكل بصيغة MP3، وهي تعمل في أي مكان)
+t-8f3617d9 = مجلد إضافي بصيغة أخرى (مثلاً الكل بصيغة MP3، وهي تعمل في أي مكان)
+
+# pt: Vendo o que falta…
+# tr: جارٍ عرض ما ينقص…
+t-7f3176dd = جارٍ عرض ما ينقص…
+
+# pt: conferindo…
+# tr: جارٍ الفحص…
+t-e2d7e66e = جارٍ الفحص…
+
+# pt: faixa para converter
+# tr: مقطع للتحويل
+t-93fd896a = مقطع للتحويل
+
+# pt: faixas para converter
+# tr: مقاطع للتحويل
+t-bd6b860d = مقاطع للتحويل
+
+# pt: falta menos de 1 min
+# tr: بقي أقل من دقيقة
+t-a54ee4a3 = بقي أقل من دقيقة
+
+# pt: faltam {t}
+# tr: متبقٍ {t}
+t-5d403b2c = متبقٍ { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · حوالي {e}
+t-5b2b2ae0 = { $f } · حوالي { $e }
+
+# pt: {n} de {t}
+# tr: {n} من {t}
+t-24749fe0 = { $n } من { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: آخر تحويل {q}: {n}
+t-53738f25 = آخر تحويل { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} في قائمة الانتظار
 t-eb31c332 = {""} · { $a0 } في قائمة الانتظار
@@ -13376,10 +13592,6 @@ t-7a12ef5b = الشبكة
 # pt: Responder a buscas
 # tr: الرد على عمليات البحث
 t-9ebbd88d = الرد على عمليات البحث
-
-# pt: Retomar
-# tr: استئناف
-t-872e8f6f = استئناف
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: إذا سألت عن Audiophile فاسمح بذلك. قد يمنع VPN الردود أيضًا.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: لم يُزَل شيء، { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: لم يعد يظهر كمكرر
 t-7301ab8a = { $titulo }: لم يعد يظهر كمكرر
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: أُلغي التحويل. ما تم تحويله يبقى في المجلد
+t-2926151e = أُلغي التحويل. ما تم تحويله يبقى في المجلد
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: المفتاح والسر مكوّنان من 32 حرفًا ورقمًا لكلٍّ منهما. انسخهما من صفحة الـ API.

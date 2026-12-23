@@ -460,10 +460,6 @@ t-d30f9840 = Получаване на музика от компютъра
 # tr: Получаване от компютъра
 t-271e974b = Получаване от компютъра
 
-# pt: falta menos de 1 min
-# tr: остава по-малко от 1 мин
-t-a54ee4a3 = остава по-малко от 1 мин
-
 # pt: faltam ~{h} h {m} min
 # tr: остават ~{h} ч {m} мин
 t-119d6d3d = остават ~{ $h } ч { $m } мин
@@ -4080,6 +4076,66 @@ t-ef004b3c = файлът е извън папките на колекцията
 # tr: {a0} все още е в кошчето на приложението: {e}
 t-7bccf2f5 = { $a0 } все още е в кошчето на приложението: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Изходът не може да е в колекцията, нито колекцията в него
+t-0add6053 = Изходът не може да е в колекцията, нито колекцията в него
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Изходът не може да е заедно с готовите за телефона файлове
+t-f0dfdf66 = Изходът не може да е заедно с готовите за телефона файлове
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Изходът не може да е в папката за изтеглени: конвейерът ще вземе копията
+t-7cf638f5 = Изходът не може да е в папката за изтеглени: конвейерът ще вземе копията
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Изберете папка само за музика: тази съдържа и други ваши неща
+t-5deedb91 = Изберете папка само за музика: тази съдържа и други ваши неща
+
+# pt: Faixas convertidas: {n}
+# tr: Конвертирани песни: {n}
+t-6153e4f3 = Конвертирани песни: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Конвертирани песни: {n}. Неуспешни: {f}
+t-58b9b8c8 = Конвертирани песни: { $n }. Неуспешни: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Не са конвертирани: {n}. {k}: {m}
+t-10af62e0 = Не са конвертирани: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows не позволява запис в тази папка
+t-e7c5a970 = Windows не позволява запис в тази папка
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Друг изход вече използва тази папка или някоя в нея
+t-a298aac7 = Друг изход вече използва тази папка или някоя в нея
+
+# pt: Saída {p}
+# tr: Изход {p}
+t-bde1e528 = Изход { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Изход {p}: конвертирането е на пауза
+t-e619759a = Изход { $p }: конвертирането е на пауза
+
+# pt: a pasta da saída não está no lugar
+# tr: папката на изхода не е на мястото си
+t-e27a4f52 = папката на изхода не е на мястото си
+
+# pt: a saída não existe mais
+# tr: изходът вече не съществува
+t-cc9dfb08 = изходът вече не съществува
+
+# pt: erro inesperado
+# tr: неочаквана грешка
+t-7f8b754b = неочаквана грешка
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: няма място на диска на изхода: освободете място и продължете
+t-0e661c1a = няма място на диска на изхода: освободете място и продължете
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API ключът е невалиден: проверете го на last.fm/api/accounts
 t-52a2e9b4 = API ключът е невалиден: проверете го на last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Преглед на всички
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Прегледите са отхвърлени: файловете остават каквито са
 t-6750deae = Прегледите са отхвърлени: файловете остават каквито са
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Изходът е премахнат от списъка. Файловете остават в папката
+t-237fa683 = Изходът е премахнат от списъка. Файловете остават в папката
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Само тези, които чакат вас. Wishlist, карантината и колекцията ви остават така, както са.
@@ -8705,10 +8765,6 @@ t-1894f084 = Осветяване дума по дума
 # tr: Следене на папките
 t-b64083fb = Следене на папките
 
-# pt: Acrescentar uma saída
-# tr: Добави изход
-t-43480438 = Добави изход
-
 # pt: Adicionar
 # tr: Добави
 t-b04d86b5 = Добави
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Вградена корица
 # tr: Корица върху иконата в лентата на задачите
 t-52bffc7a = Корица върху иконата в лентата на задачите
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Оригиналната обложка запазва цялото изображение, добро за архив
-t-0b8f289b = Оригиналната обложка запазва цялото изображение, добро за архив
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Малка корица, име и контроли една до друга
 t-f6739841 = Малка корица, име и контроли една до друга
@@ -9096,10 +9148,6 @@ t-1744711a = Изключено: свързват се само вече сдв�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Изключено: MP3 (понякога най-добрата намерена версия) минава без промяна, без допълнителна загуба на качество
 t-51f14abd = Изключено: MP3 (понякога най-добрата намерена версия) минава без промяна, без допълнителна загуба на качество
-
-# pt: Desligar esta saída
-# tr: Изключи този изход
-t-8f277000 = Изключи този изход
 
 # pt: Destaque
 # tr: Акцент
@@ -9372,10 +9420,6 @@ t-051d5c16 = Включено, но не стартира (вижте лога)
 # pt: Ligar IPv6
 # tr: Включи IPv6
 t-fb395fcd = Включи IPv6
-
-# pt: Ligar esta saída
-# tr: Включи този изход
-t-e43dc292 = Включи този изход
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: По-високи времева линия и звук, по-лесни за хващане с мишката
@@ -9689,10 +9733,6 @@ t-080848de = Подреждане на файлове
 # tr: Подреждане и конвертиране
 t-361b9cad = Подреждане и конвертиране
 
-# pt: Original
-# tr: Оригинал
-t-a2fe7692 = Оригинал
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Свалянията в ход излизат от {a0} и отиват в една вътрешна папка на приложението
 t-c49d20ba = Свалянията в ход излизат от { $a0 } и отиват в една вътрешна папка на приложението
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Кадри в секунда
 t-05da61e8 = Кадри в секунда
 
-# pt: Qualidade e capa
-# tr: Качество и обложка
-t-e75af6bd = Качество и обложка
-
 # pt: Qualidade para o celular
 # tr: Качество за телефона
 t-c563844e = Качество за телефона
@@ -9936,10 +9972,6 @@ t-c68b6abe = Изход сега
 # pt: Saída escolhida (desligada agora)
 # tr: Избран изход (изключен сега)
 t-356e2f5f = Избран изход (изключен сега)
-
-# pt: Saída {n}
-# tr: Изход {n}
-t-c20f0b12 = Изход { $n }
 
 # pt: Saídas extras
 # tr: Допълнителни изходи
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Премахни
 # tr: Премахване от колекцията
 t-a9869760 = Премахване от колекцията
 
-# pt: Tirar esta saída
-# tr: Премахни този изход
-t-f90a44d9 = Премахни този изход
-
 # pt: Travar a posição
 # tr: Заключване на позицията
 t-eda01912 = Заключване на позицията
@@ -10124,10 +10152,6 @@ t-e791dd9d = По една до всяка песен
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Една песен заглъхва, докато следващата влиза. Изключено: без никаква пауза
 t-b8a34cfe = Една песен заглъхва, докато следващата влиза. Изключено: без никаква пауза
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Още една папка, в друг формат (напр. всичко и в MP3, което се възпроизвежда навсякъде)
-t-8f3617d9 = Още една папка, в друг формат (напр. всичко и в MP3, което се възпроизвежда навсякъде)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Папка с жанр преди изпълнителя
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Приложението използва стандарт�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · получава свалените неща и е тази, която Soulseek споделя
 t-2047bc87 = { $n } · получава свалените неща и е тази, която Soulseek споделя
-
-# pt: {p} · desligada
-# tr: {p} · изключено
-t-8c40c430 = { $p } · изключено
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · свалените неща идват тук подредени (смени в Колекция)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } повече · освобождава { $a2 }
 # tr: Най-пълен албум
 t-a65061be = Най-пълен албум
 
+# pt:  · falta 1
+# tr:  · липсва 1
+t-13cb0ce3 = {""} · липсва 1
+
+# pt:  · faltam {n}
+# tr:  · липсват {n}
+t-962a95c3 = {""} · липсват { $n }
+
+# pt:  · tudo em dia
+# tr:  · всичко е актуално
+t-17461c12 = {""} · всичко е актуално
+
+# pt:  · {l} livres no disco
+# tr:  · {l} свободни на диска
+t-dc28174e = {""} · { $l } свободни на диска
+
+# pt:  · {n} para você conferir
+# tr:  · {n} за проверка от вас
+t-c455fa27 = {""} · { $n } за проверка от вас
+
+# pt: Acrescentar uma saída
+# tr: Добави изход
+t-43480438 = Добави изход
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Изтрита от папката след конвертиране: {a}
+t-09822ef7 = Изтрита от папката след конвертиране: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Всяка заявка, която конвейерът завърши, отива и в тази папка
+t-51eb2693 = Всяка заявка, която конвейерът завърши, отива и в тази папка
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Оригиналната обложка запазва цялото изображение, добро за архив
+t-0b8f289b = Оригиналната обложка запазва цялото изображение, добро за архив
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Със сходна в папката: {n}. Без вашия отговор не се конвертират
+t-b10e4709 = Със сходна в папката: { $n }. Без вашия отговор не се конвертират
+
+# pt: Começa quando a outra saída terminar
+# tr: Започва, когато другият изход приключи
+t-7cb90edf = Започва, когато другият изход приключи
+
+# pt: Comparando a coleção com a pasta…
+# tr: Сравняване на колекцията с папката…
+t-b788f47d = Сравняване на колекцията с папката…
+
+# pt: Convertendo {n} de {t}
+# tr: Конвертиране на {n} от {t}
+t-e237751f = Конвертиране на { $n } от { $t }
+
+# pt: Converter
+# tr: Конвертирай
+t-d9b78aef = Конвертирай
+
+# pt: Converter as {n}
+# tr: Конвертирай всичките {n}
+t-ed226861 = Конвертирай всичките { $n }
+
+# pt: Converter o que falta
+# tr: Конвертирай липсващите
+t-ddd7c11f = Конвертирай липсващите
+
+# pt: Converter o que falta…
+# tr: Конвертирай липсващите…
+t-0965e959 = Конвертирай липсващите…
+
+# pt: Converter {n}
+# tr: Конвертирай {n}
+t-f925762b = Конвертирай { $n }
+
+# pt: Esta pasta não serve
+# tr: Тази папка не става
+t-e602a4b1 = Тази папка не става
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Вече в папката под друго име или на друго място, няма да се повтарят: {n}
+t-0f005313 = Вече в папката под друго име или на друго място, няма да се повтарят: { $n }
+
+# pt: Já tenho
+# tr: Вече го имам
+t-45adb70b = Вече го имам
+
+# pt: Já tenho as {n}
+# tr: Вече имам всичките {n}
+t-811ec5d5 = Вече имам всичките { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Четене на песните, които вече са в папката: {n} от {t}
+t-55476375 = Четене на песните, които вече са в папката: { $n } от { $t }
+
+# pt: Manter em dia
+# tr: Поддържай актуално
+t-f61f96b6 = Поддържай актуално
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Променени извън приложението и остават както са: {n}
+t-c02461e0 = Променени извън приложението и остават както са: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Папката не можа да се провери
+t-e57e1ef2 = Папката не можа да се провери
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Каквото сложите директно в колекцията също се конвертира само, когато компютърът е свободен. Което липсва сега, минава през бутона
+t-68a6c2ff = Каквото сложите директно в колекцията също се конвертира само, когато компютърът е свободен. Което липсва сега, минава през бутона
+
+# pt: Original
+# tr: Оригинал
+t-a2fe7692 = Оригинал
+
+# pt: Parecida na pasta: {a}
+# tr: Сходна в папката: {a}
+t-8d36ac37 = Сходна в папката: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Може да не се събере: конвертирането спира, когато дискът почти се запълни, и можете да продължите по-късно
+t-5c49ce69 = Може да не се събере: конвертирането спира, когато дискът почти се запълни, и можете да продължите по-късно
+
+# pt: Qualidade e capa
+# tr: Качество и обложка
+t-e75af6bd = Качество и обложка
+
+# pt: Receber os pedidos novos
+# tr: Получаване на нови заявки
+t-17199506 = Получаване на нови заявки
+
+# pt: Refazer com a configuração de agora
+# tr: Наново със сегашните настройки
+t-bd577ea8 = Наново със сегашните настройки
+
+# pt: Refazer {n}
+# tr: Наново {n}
+t-99eb29d2 = Наново { $n }
+
+# pt: Refazer {n}…
+# tr: Наново {n}…
+t-8b950d22 = Наново { $n }…
+
+# pt: Retomar
+# tr: Продължи
+t-872e8f6f = Продължи
+
+# pt: Saída {n}
+# tr: Изход {n}
+t-c20f0b12 = Изход { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Влизат само тези, които приложението е направило с друг формат, качество или корица. Всяка се заменя, когато новата е готова
+t-b006921d = Влизат само тези, които приложението е направило с друг формат, качество или корица. Всяка се заменя, когато новата е готова
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Премахни този изход (файловете остават)
+t-6c5154b0 = Премахни този изход (файловете остават)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Още една папка, в друг формат (напр. всичко и в MP3, което се възпроизвежда навсякъде)
+t-8f3617d9 = Още една папка, в друг формат (напр. всичко и в MP3, което се възпроизвежда навсякъде)
+
+# pt: Vendo o que falta…
+# tr: Проверка какво липсва…
+t-7f3176dd = Проверка какво липсва…
+
+# pt: conferindo…
+# tr: проверка…
+t-e2d7e66e = проверка…
+
+# pt: faixa para converter
+# tr: песен за конвертиране
+t-93fd896a = песен за конвертиране
+
+# pt: faixas para converter
+# tr: песни за конвертиране
+t-bd6b860d = песни за конвертиране
+
+# pt: falta menos de 1 min
+# tr: остава по-малко от 1 мин
+t-a54ee4a3 = остава по-малко от 1 мин
+
+# pt: faltam {t}
+# tr: остават {t}
+t-5d403b2c = остават { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · около {e}
+t-5b2b2ae0 = { $f } · около { $e }
+
+# pt: {n} de {t}
+# tr: {n} от {t}
+t-24749fe0 = { $n } от { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Последно конвертиране {q}: {n}
+t-53738f25 = Последно конвертиране { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} в опашката
 t-eb31c332 = {""} · { $a0 } в опашката
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Мрежа
 # pt: Responder a buscas
 # tr: Отговаряй на търсения
 t-9ebbd88d = Отговаряй на търсения
-
-# pt: Retomar
-# tr: Продължи
-t-872e8f6f = Продължи
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Ако е питал за Audiophile, разреши го. VPN също може да блокира отговорите.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: нищо не е премахнато, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: вече не се показва като повторение
 t-7301ab8a = { $titulo }: вече не се показва като повторение
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Конвертирането е отменено. Какво вече е конвертирано остава в папката
+t-2926151e = Конвертирането е отменено. Какво вече е конвертирано остава в папката
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Ключът и тайната са по 32 букви и цифри. Копирайте и двете от страницата на API.

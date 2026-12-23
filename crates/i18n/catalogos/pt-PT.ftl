@@ -460,10 +460,6 @@ t-d30f9840 = A receber música do PC
 # tr: Receber do PC
 t-271e974b = Receber do PC
 
-# pt: falta menos de 1 min
-# tr: falta menos de 1 min
-t-a54ee4a3 = falta menos de 1 min
-
 # pt: faltam ~{h} h {m} min
 # tr: faltam ~{h} h {m} min
 t-119d6d3d = faltam ~{ $h } h { $m } min
@@ -4080,6 +4076,66 @@ t-ef004b3c = o ficheiro está fora das pastas da coleção
 # tr: {a0} continua na reciclagem da app: {e}
 t-7bccf2f5 = { $a0 } continua na reciclagem da app: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+t-0add6053 = A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: A saída não pode ficar junto com os ficheiros prontos para o telemóvel
+t-f0dfdf66 = A saída não pode ficar junto com os ficheiros prontos para o telemóvel
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: A saída não pode ficar na pasta das transferências: a pipeline apanharia as cópias
+t-7cf638f5 = A saída não pode ficar na pasta das transferências: a pipeline apanharia as cópias
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Escolha uma pasta só para as músicas: esta tem outras coisas suas
+t-5deedb91 = Escolha uma pasta só para as músicas: esta tem outras coisas suas
+
+# pt: Faixas convertidas: {n}
+# tr: Faixas convertidas: {n}
+t-6153e4f3 = Faixas convertidas: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Faixas convertidas: {n}. Falharam: {f}
+t-58b9b8c8 = Faixas convertidas: { $n }. Falharam: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Não convertidas: {n}. {k}: {m}
+t-10af62e0 = Não convertidas: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: O Windows não permite gravar nesta pasta
+t-e7c5a970 = O Windows não permite gravar nesta pasta
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Outra saída já usa esta pasta, ou uma dentro dela
+t-a298aac7 = Outra saída já usa esta pasta, ou uma dentro dela
+
+# pt: Saída {p}
+# tr: Saída {p}
+t-bde1e528 = Saída { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Saída {p}: conversão em pausa
+t-e619759a = Saída { $p }: conversão em pausa
+
+# pt: a pasta da saída não está no lugar
+# tr: a pasta da saída não está no lugar
+t-e27a4f52 = a pasta da saída não está no lugar
+
+# pt: a saída não existe mais
+# tr: a saída já não existe
+t-cc9dfb08 = a saída já não existe
+
+# pt: erro inesperado
+# tr: erro inesperado
+t-7f8b754b = erro inesperado
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: falta espaço no disco da saída: liberte espaço e retome
+t-0e661c1a = falta espaço no disco da saída: liberte espaço e retome
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: a chave da API não é válida: confirme em last.fm/api/accounts
 t-52a2e9b4 = a chave da API não é válida: confirme em last.fm/api/accounts
@@ -6091,6 +6147,10 @@ t-8f48f994 = Rever tudo
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Revisões descartadas: os ficheiros ficam como estão
 t-6750deae = Revisões descartadas: os ficheiros ficam como estão
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Saída retirada da lista. Os ficheiros continuam na pasta
+t-237fa683 = Saída retirada da lista. Os ficheiros continuam na pasta
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Só os que o esperam. A lista de desejos, a quarentena e a sua coleção ficam como estão.
@@ -8705,10 +8765,6 @@ t-1894f084 = Acender palavra a palavra
 # tr: Acompanhar as pastas
 t-b64083fb = Acompanhar as pastas
 
-# pt: Acrescentar uma saída
-# tr: Acrescentar uma saída
-t-43480438 = Acrescentar uma saída
-
 # pt: Adicionar
 # tr: Adicionar
 t-b04d86b5 = Adicionar
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Capa incorporada
 # tr: Capa no ícone da barra de tarefas
 t-52bffc7a = Capa no ícone da barra de tarefas
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: A capa original guarda a imagem inteira, bom para arquivar
-t-0b8f289b = A capa original guarda a imagem inteira, bom para arquivar
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Capa pequena, nome e controlos lado a lado
 t-f6739841 = Capa pequena, nome e controlos lado a lado
@@ -9096,10 +9148,6 @@ t-1744711a = Desativado, só os dispositivos já emparelhados se ligam
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Desligado: um MP3 (por vezes a melhor edição encontrada) vai tal como está, sem perder mais qualidade
 t-51f14abd = Desligado: um MP3 (por vezes a melhor edição encontrada) vai tal como está, sem perder mais qualidade
-
-# pt: Desligar esta saída
-# tr: Desligar esta saída
-t-8f277000 = Desligar esta saída
 
 # pt: Destaque
 # tr: Destaque
@@ -9372,10 +9420,6 @@ t-051d5c16 = Ativada, mas não arrancou (veja o registo)
 # pt: Ligar IPv6
 # tr: Ligar IPv6
 t-fb395fcd = Ligar IPv6
-
-# pt: Ligar esta saída
-# tr: Ligar esta saída
-t-e43dc292 = Ligar esta saída
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Linha cronológica e volume mais altos, mais fáceis de agarrar com o rato
@@ -9689,10 +9733,6 @@ t-080848de = Organizar ficheiros
 # tr: Organizar e converter
 t-361b9cad = Organizar e converter
 
-# pt: Original
-# tr: Original
-t-a2fe7692 = Original
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: As transferências em curso saem de {a0} e vão para uma pasta interna da aplicação
 t-c49d20ba = As transferências em curso saem de { $a0 } e vão para uma pasta interna da aplicação
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Fotogramas por segundo
 t-05da61e8 = Fotogramas por segundo
 
-# pt: Qualidade e capa
-# tr: Qualidade e capa
-t-e75af6bd = Qualidade e capa
-
 # pt: Qualidade para o celular
 # tr: Qualidade para o telemóvel
 t-c563844e = Qualidade para o telemóvel
@@ -9936,10 +9972,6 @@ t-c68b6abe = Saída agora
 # pt: Saída escolhida (desligada agora)
 # tr: Saída escolhida (desativada agora)
 t-356e2f5f = Saída escolhida (desativada agora)
-
-# pt: Saída {n}
-# tr: Saída {n}
-t-c20f0b12 = Saída { $n }
 
 # pt: Saídas extras
 # tr: Saídas extras
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Remover
 # tr: Remover da coleção
 t-a9869760 = Remover da coleção
 
-# pt: Tirar esta saída
-# tr: Tirar esta saída
-t-f90a44d9 = Tirar esta saída
-
 # pt: Travar a posição
 # tr: Fixar a posição
 t-eda01912 = Fixar a posição
@@ -10124,10 +10152,6 @@ t-e791dd9d = Uma junto a cada faixa
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Uma faixa esbate-se enquanto a seguinte entra. Desativado: sem qualquer intervalo
 t-b8a34cfe = Uma faixa esbate-se enquanto a seguinte entra. Desativado: sem qualquer intervalo
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Uma pasta a mais, noutro formato (ex.: tudo também em MP3, que toca em qualquer lado)
-t-8f3617d9 = Uma pasta a mais, noutro formato (ex.: tudo também em MP3, que toca em qualquer lado)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Uma pasta de género antes do artista
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. A app está a usar o tema predefinido até corrigir
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · recebe o que transferir e é a que o Soulseek partilha
 t-2047bc87 = { $n } · recebe o que transferir e é a que o Soulseek partilha
-
-# pt: {p} · desligada
-# tr: {p} · desligada
-t-8c40c430 = { $p } · desligada
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · o que transferir chega aqui organizado (altere em Coleção)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } a mais · liberta { $a2 }
 # tr: Álbum mais completo
 t-a65061be = Álbum mais completo
 
+# pt:  · falta 1
+# tr:  · falta 1
+t-13cb0ce3 = {""} · falta 1
+
+# pt:  · faltam {n}
+# tr:  · faltam {n}
+t-962a95c3 = {""} · faltam { $n }
+
+# pt:  · tudo em dia
+# tr:  · tudo em dia
+t-17461c12 = {""} · tudo em dia
+
+# pt:  · {l} livres no disco
+# tr:  · {l} livres no disco
+t-dc28174e = {""} · { $l } livres no disco
+
+# pt:  · {n} para você conferir
+# tr:  · {n} para conferir
+t-c455fa27 = {""} · { $n } para conferir
+
+# pt: Acrescentar uma saída
+# tr: Acrescentar uma saída
+t-43480438 = Acrescentar uma saída
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Apagada da pasta depois de convertida: {a}
+t-09822ef7 = Apagada da pasta depois de convertida: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Cada pedido que a pipeline termina também vai para esta pasta
+t-51eb2693 = Cada pedido que a pipeline termina também vai para esta pasta
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: A capa original guarda a imagem inteira, bom para arquivar
+t-0b8f289b = A capa original guarda a imagem inteira, bom para arquivar
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+t-b10e4709 = Com uma parecida na pasta: { $n }. Sem a sua resposta, não são convertidas
+
+# pt: Começa quando a outra saída terminar
+# tr: Começa quando a outra saída terminar
+t-7cb90edf = Começa quando a outra saída terminar
+
+# pt: Comparando a coleção com a pasta…
+# tr: A comparar a coleção com a pasta…
+t-b788f47d = A comparar a coleção com a pasta…
+
+# pt: Convertendo {n} de {t}
+# tr: A converter {n} de {t}
+t-e237751f = A converter { $n } de { $t }
+
+# pt: Converter
+# tr: Converter
+t-d9b78aef = Converter
+
+# pt: Converter as {n}
+# tr: Converter as {n}
+t-ed226861 = Converter as { $n }
+
+# pt: Converter o que falta
+# tr: Converter o que falta
+t-ddd7c11f = Converter o que falta
+
+# pt: Converter o que falta…
+# tr: Converter o que falta…
+t-0965e959 = Converter o que falta…
+
+# pt: Converter {n}
+# tr: Converter {n}
+t-f925762b = Converter { $n }
+
+# pt: Esta pasta não serve
+# tr: Esta pasta não serve
+t-e602a4b1 = Esta pasta não serve
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Já na pasta com outro nome ou noutro lugar, não serão repetidas: {n}
+t-0f005313 = Já na pasta com outro nome ou noutro lugar, não serão repetidas: { $n }
+
+# pt: Já tenho
+# tr: Já tenho
+t-45adb70b = Já tenho
+
+# pt: Já tenho as {n}
+# tr: Já tenho as {n}
+t-811ec5d5 = Já tenho as { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: A ler as músicas que já estão na pasta: {n} de {t}
+t-55476375 = A ler as músicas que já estão na pasta: { $n } de { $t }
+
+# pt: Manter em dia
+# tr: Manter em dia
+t-f61f96b6 = Manter em dia
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Alteradas fora da aplicação e ficam como estão: {n}
+t-c02461e0 = Alteradas fora da aplicação e ficam como estão: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Não foi possível verificar a pasta
+t-e57e1ef2 = Não foi possível verificar a pasta
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: O que puser diretamente na coleção também é convertido, sozinho, quando o PC está livre. O que já falta agora segue pelo botão
+t-68a6c2ff = O que puser diretamente na coleção também é convertido, sozinho, quando o PC está livre. O que já falta agora segue pelo botão
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
+
+# pt: Parecida na pasta: {a}
+# tr: Parecida na pasta: {a}
+t-8d36ac37 = Parecida na pasta: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Pode não caber: a conversão para quando o disco estiver quase cheio, e pode retomar depois
+t-5c49ce69 = Pode não caber: a conversão para quando o disco estiver quase cheio, e pode retomar depois
+
+# pt: Qualidade e capa
+# tr: Qualidade e capa
+t-e75af6bd = Qualidade e capa
+
+# pt: Receber os pedidos novos
+# tr: Receber os pedidos novos
+t-17199506 = Receber os pedidos novos
+
+# pt: Refazer com a configuração de agora
+# tr: Refazer com a configuração atual
+t-bd577ea8 = Refazer com a configuração atual
+
+# pt: Refazer {n}
+# tr: Refazer {n}
+t-99eb29d2 = Refazer { $n }
+
+# pt: Refazer {n}…
+# tr: Refazer {n}…
+t-8b950d22 = Refazer { $n }…
+
+# pt: Retomar
+# tr: Retomar
+t-872e8f6f = Retomar
+
+# pt: Saída {n}
+# tr: Saída {n}
+t-c20f0b12 = Saída { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Só entram as que a aplicação gerou com outro formato, qualidade ou capa. Cada uma é substituída quando a nova estiver pronta
+t-b006921d = Só entram as que a aplicação gerou com outro formato, qualidade ou capa. Cada uma é substituída quando a nova estiver pronta
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Retirar esta saída (os ficheiros ficam)
+t-6c5154b0 = Retirar esta saída (os ficheiros ficam)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Uma pasta a mais, noutro formato (ex.: tudo também em MP3, que toca em qualquer lado)
+t-8f3617d9 = Uma pasta a mais, noutro formato (ex.: tudo também em MP3, que toca em qualquer lado)
+
+# pt: Vendo o que falta…
+# tr: A ver o que falta…
+t-7f3176dd = A ver o que falta…
+
+# pt: conferindo…
+# tr: a verificar…
+t-e2d7e66e = a verificar…
+
+# pt: faixa para converter
+# tr: faixa para converter
+t-93fd896a = faixa para converter
+
+# pt: faixas para converter
+# tr: faixas para converter
+t-bd6b860d = faixas para converter
+
+# pt: falta menos de 1 min
+# tr: falta menos de 1 min
+t-a54ee4a3 = falta menos de 1 min
+
+# pt: faltam {t}
+# tr: faltam {t}
+t-5d403b2c = faltam { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · cerca de {e}
+t-5b2b2ae0 = { $f } · cerca de { $e }
+
+# pt: {n} de {t}
+# tr: {n} de {t}
+t-24749fe0 = { $n } de { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Última conversão {q}: {n}
+t-53738f25 = Última conversão { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} na fila
 t-eb31c332 = {""} · { $a0 } na fila
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Rede
 # pt: Responder a buscas
 # tr: Responder a pesquisas
 t-9ebbd88d = Responder a pesquisas
-
-# pt: Retomar
-# tr: Retomar
-t-872e8f6f = Retomar
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Se perguntou sobre o Audiophile, permita. Uma VPN também pode bloquear as respostas.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: nada foi retirado, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: deixou de aparecer como repetida
 t-7301ab8a = { $titulo }: deixou de aparecer como repetida
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Conversão cancelada. O que já foi convertido fica na pasta
+t-2926151e = Conversão cancelada. O que já foi convertido fica na pasta
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: A chave e o segredo têm 32 letras e números cada. Copie ambos da página da API.

@@ -460,10 +460,6 @@ t-d30f9840 = Muzîk ji PC tê wergirtin
 # tr: Ji PC wergire
 t-271e974b = Ji PC wergire
 
-# pt: falta menos de 1 min
-# tr: kêmtir ji 1 deq maye
-t-a54ee4a3 = kêmtir ji 1 deq maye
-
 # pt: faltam ~{h} h {m} min
 # tr: ~{h} st {m} deq maye
 t-119d6d3d = ~{ $h } st { $m } deq maye
@@ -4080,6 +4076,66 @@ t-ef004b3c = pel li derveyî peldankên berhevokê ye
 # tr: {a0} hîn jî di şeleka sepetê ya sepanê de ye: {e}
 t-7bccf2f5 = { $a0 } hîn jî di şeleka sepetê ya sepanê de ye: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Derketin nikare di nav koleksiyonê de be, ne jî koleksiyon di nav wê de be
+t-0add6053 = Derketin nikare di nav koleksiyonê de be, ne jî koleksiyon di nav wê de be
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Derketin nikare bi pelên amade yên telefonê re di heman peldankê de be
+t-f0dfdf66 = Derketin nikare bi pelên amade yên telefonê re di heman peldankê de be
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Derketin nikare di peldanka dakêşanan de be: Boriya PC dê kopiyan bigire
+t-7cf638f5 = Derketin nikare di peldanka dakêşanan de be: Boriya PC dê kopiyan bigire
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Tenê ji bo muzîkê peldankek hilbijêre: ev yek tiştên din ên te jî tê de ne
+t-5deedb91 = Tenê ji bo muzîkê peldankek hilbijêre: ev yek tiştên din ên te jî tê de ne
+
+# pt: Faixas convertidas: {n}
+# tr: Stranên veguhezandî: {n}
+t-6153e4f3 = Stranên veguhezandî: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Stranên veguhezandî: {n}. Têkçûyî: {f}
+t-58b9b8c8 = Stranên veguhezandî: { $n }. Têkçûyî: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Nehatin veguhertin: {n}. {k}: {m}
+t-10af62e0 = Nehatin veguhertin: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows destûrê nade ku di vê peldankê de binivîse
+t-e7c5a970 = Windows destûrê nade ku di vê peldankê de binivîse
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Derketinek din jixwe vê peldankê an yekê di nav wê de bikar tîne
+t-a298aac7 = Derketinek din jixwe vê peldankê an yekê di nav wê de bikar tîne
+
+# pt: Saída {p}
+# tr: Derketin {p}
+t-bde1e528 = Derketin { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Derketin {p}: veguhertin raweste
+t-e619759a = Derketin { $p }: veguhertin raweste
+
+# pt: a pasta da saída não está no lugar
+# tr: peldanka derketinê ne li cihê xwe ye
+t-e27a4f52 = peldanka derketinê ne li cihê xwe ye
+
+# pt: a saída não existe mais
+# tr: derketin êdî tune ye
+t-cc9dfb08 = derketin êdî tune ye
+
+# pt: erro inesperado
+# tr: xeletiyeke nedîtî
+t-7f8b754b = xeletiyeke nedîtî
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: cihê dîska derketinê qediya: cih vala bike û bidomîne
+t-0e661c1a = cihê dîska derketinê qediya: cih vala bike û bidomîne
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: mifteya API ne derbasdar e: li last.fm/api/accounts kontrol bike
 t-52a2e9b4 = mifteya API ne derbasdar e: li last.fm/api/accounts kontrol bike
@@ -6091,6 +6147,10 @@ t-8f48f994 = Hemûyan binêre
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Vekolîn hatin avêtin: pel wekî ku hene dimînin
 t-6750deae = Vekolîn hatin avêtin: pel wekî ku hene dimînin
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Derketin ji lîsteyê hat derxistin. Pel di peldankê de dimînin
+t-237fa683 = Derketin ji lîsteyê hat derxistin. Pel di peldankê de dimînin
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Tenê yên ku li benda te ne. Wishlist, karantîn û koleksiyona te wek xwe dimînin.
@@ -8705,10 +8765,6 @@ t-1894f084 = Peyv bi peyv geş bike
 # tr: Peldankan bişopîne
 t-b64083fb = Peldankan bişopîne
 
-# pt: Acrescentar uma saída
-# tr: Derketinekê zêde bike
-t-43480438 = Derketinekê zêde bike
-
 # pt: Adicionar
 # tr: Zêde bike
 t-b04d86b5 = Zêde bike
@@ -8905,10 +8961,6 @@ t-ebb7aac1 = Berga di nav pelê de
 # tr: Berg li ser îkona barê karan
 t-52bffc7a = Berg li ser îkona barê karan
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
-t-0b8f289b = Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Berga biçûk, nav û kontrol li kêleka hev
 t-f6739841 = Berga biçûk, nav û kontrol li kêleka hev
@@ -9096,10 +9148,6 @@ t-1744711a = Girtî, tenê cîhazên berê girêdayî dikevin girêdanê
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Girtî: MP3 (carinan baştirîn guhertoya dîtî) wek e tê, bê windabûna kalîteyê
 t-51f14abd = Girtî: MP3 (carinan baştirîn guhertoya dîtî) wek e tê, bê windabûna kalîteyê
-
-# pt: Desligar esta saída
-# tr: Vê derketinê bigire
-t-8f277000 = Vê derketinê bigire
 
 # pt: Destaque
 # tr: Reng
@@ -9372,10 +9420,6 @@ t-051d5c16 = Vekirî, lê dest pê nekir (tomarê bibîne)
 # pt: Ligar IPv6
 # tr: IPv6 veke
 t-fb395fcd = IPv6 veke
-
-# pt: Ligar esta saída
-# tr: Vê derketinê veke
-t-e43dc292 = Vê derketinê veke
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Xeta demê û deng bilindtir, bi mişkê girtina wan hêsantir
@@ -9689,10 +9733,6 @@ t-080848de = Pelan birêxistin bike
 # tr: Birêxistin bike û vegerîne
 t-361b9cad = Birêxistin bike û vegerîne
 
-# pt: Original
-# tr: Orîjînal
-t-a2fe7692 = Orîjînal
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Daxistinên di pêşveçûnê de ji {a0} derdikevin û diçin klasoreke navxweyî ya sepanê
 t-c49d20ba = Daxistinên di pêşveçûnê de ji { $a0 } derdikevin û diçin klasoreke navxweyî ya sepanê
@@ -9861,10 +9901,6 @@ t-d40c0ffc = Q
 # tr: Çarçove di çirkeyê de
 t-05da61e8 = Çarçove di çirkeyê de
 
-# pt: Qualidade e capa
-# tr: Kalîte û berg
-t-e75af6bd = Kalîte û berg
-
 # pt: Qualidade para o celular
 # tr: Kalîteya ji bo telefonê
 t-c563844e = Kalîteya ji bo telefonê
@@ -9936,10 +9972,6 @@ t-c68b6abe = Derketina niha
 # pt: Saída escolhida (desligada agora)
 # tr: Derketina hilbijartî (niha girtî)
 t-356e2f5f = Derketina hilbijartî (niha girtî)
-
-# pt: Saída {n}
-# tr: Derketin {n}
-t-c20f0b12 = Derketin { $n }
 
 # pt: Saídas extras
 # tr: Derketinên zêde
@@ -10069,10 +10101,6 @@ t-02fe62f7 = Rake
 # tr: Ji koleksiyonê derxe
 t-a9869760 = Ji koleksiyonê derxe
 
-# pt: Tirar esta saída
-# tr: Vê derketinê jê bibe
-t-f90a44d9 = Vê derketinê jê bibe
-
 # pt: Travar a posição
 # tr: Cihê qefil bike
 t-eda01912 = Cihê qefil bike
@@ -10124,10 +10152,6 @@ t-e791dd9d = Yek li kêleka her stranê
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Stranek bi hêdî winda dibe dema ya din tê. Girtî: bê navber
 t-b8a34cfe = Stranek bi hêdî winda dibe dema ya din tê. Girtî: bê navber
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Peldankek din, forma cuda (mînak: hemû bi MP3, ku li her derê dilîze)
-t-8f3617d9 = Peldankek din, forma cuda (mînak: hemû bi MP3, ku li her derê dilîze)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Peldankek cureyê berî hunermend
@@ -10332,10 +10356,6 @@ t-27e9e1a9 = { $e }. Sepan temaya bingehîn bikar tîne heta tu rast bikî
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · ya ku hûn daxînin werdigire û ew e ku Soulseek parve dike
 t-2047bc87 = { $n } · ya ku hûn daxînin werdigire û ew e ku Soulseek parve dike
-
-# pt: {p} · desligada
-# tr: {p} · girtî
-t-8c40c430 = { $p } · girtî
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ya ku hûn daxînin vir rêzkirî tê (li Berhevokê biguherîne)
@@ -12637,6 +12657,202 @@ t-7180e34b = { $a0 } · { $a1 } zêde · { $a2 } azad dike
 # tr: Albûma herî temam
 t-a65061be = Albûma herî temam
 
+# pt:  · falta 1
+# tr:  · 1 kêm e
+t-13cb0ce3 = {""} · 1 kêm e
+
+# pt:  · faltam {n}
+# tr:  · {n} kêm in
+t-962a95c3 = {""} · { $n } kêm in
+
+# pt:  · tudo em dia
+# tr:  · hemû nû ye
+t-17461c12 = {""} · hemû nû ye
+
+# pt:  · {l} livres no disco
+# tr:  · {l} vala li dîskê
+t-dc28174e = {""} · { $l } vala li dîskê
+
+# pt:  · {n} para você conferir
+# tr:  · {n} ji bo kontrolkirina te
+t-c455fa27 = {""} · { $n } ji bo kontrolkirina te
+
+# pt: Acrescentar uma saída
+# tr: Derketinekê zêde bike
+t-43480438 = Derketinekê zêde bike
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Piştî veguhertinê ji peldankê hat jêbirin: {a}
+t-09822ef7 = Piştî veguhertinê ji peldankê hat jêbirin: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Her daxwaza ku Boriya PC diqedîne jî vê peldankê dibe
+t-51eb2693 = Her daxwaza ku Boriya PC diqedîne jî vê peldankê dibe
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
+t-0b8f289b = Orîjînal wêneya tevahî diparêze, ji bo arşîvê baş e
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Yekê dişibe li peldankê: {n}. Bê bersiva te nayên veguhertin
+t-b10e4709 = Yekê dişibe li peldankê: { $n }. Bê bersiva te nayên veguhertin
+
+# pt: Começa quando a outra saída terminar
+# tr: Dema derketina din biqede dest pê dike
+t-7cb90edf = Dema derketina din biqede dest pê dike
+
+# pt: Comparando a coleção com a pasta…
+# tr: Koleksiyon bi peldankê re tê berawirdkirin…
+t-b788f47d = Koleksiyon bi peldankê re tê berawirdkirin…
+
+# pt: Convertendo {n} de {t}
+# tr: Veguhertina {n} ji {t}
+t-e237751f = Veguhertina { $n } ji { $t }
+
+# pt: Converter
+# tr: Veguherîne
+t-d9b78aef = Veguherîne
+
+# pt: Converter as {n}
+# tr: Hemû {n} veguherîne
+t-ed226861 = Hemû { $n } veguherîne
+
+# pt: Converter o que falta
+# tr: Ya kêm veguherîne
+t-ddd7c11f = Ya kêm veguherîne
+
+# pt: Converter o que falta…
+# tr: Ya kêm veguherîne…
+t-0965e959 = Ya kêm veguherîne…
+
+# pt: Converter {n}
+# tr: {n} veguherîne
+t-f925762b = { $n } veguherîne
+
+# pt: Esta pasta não serve
+# tr: Ev peldank nabe
+t-e602a4b1 = Ev peldank nabe
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Jixwe di peldankê de bi navekî din an li cihekî din e, nayên dubarekirin: {n}
+t-0f005313 = Jixwe di peldankê de bi navekî din an li cihekî din e, nayên dubarekirin: { $n }
+
+# pt: Já tenho
+# tr: Min heye
+t-45adb70b = Min heye
+
+# pt: Já tenho as {n}
+# tr: Min hemû {n} heye
+t-811ec5d5 = Min hemû { $n } heye
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Muzîka ku jixwe di peldankê de ye tê xwendin: {n} ji {t}
+t-55476375 = Muzîka ku jixwe di peldankê de ye tê xwendin: { $n } ji { $t }
+
+# pt: Manter em dia
+# tr: Nûkirî bihêle
+t-f61f96b6 = Nûkirî bihêle
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Ji derveyî sepanê hatine guhertin û wek xwe dimînin: {n}
+t-c02461e0 = Ji derveyî sepanê hatine guhertin û wek xwe dimînin: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Peldank nehat kontrolkirin
+t-e57e1ef2 = Peldank nehat kontrolkirin
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Ya ku tu rasterast dixî koleksiyonê jî gava PC vala be, bi xwe tê veguhertin. Ya ku niha kêm e bi bişkojkê diçe
+t-68a6c2ff = Ya ku tu rasterast dixî koleksiyonê jî gava PC vala be, bi xwe tê veguhertin. Ya ku niha kêm e bi bişkojkê diçe
+
+# pt: Original
+# tr: Orîjînal
+t-a2fe7692 = Orîjînal
+
+# pt: Parecida na pasta: {a}
+# tr: Di peldankê de dişibe: {a}
+t-8d36ac37 = Di peldankê de dişibe: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Dibe ku nebe: dema dîsk hema hema tijî be veguherîn raweste, û tu paşê dikarî bidomînî
+t-5c49ce69 = Dibe ku nebe: dema dîsk hema hema tijî be veguherîn raweste, û tu paşê dikarî bidomînî
+
+# pt: Qualidade e capa
+# tr: Kalîte û berg
+t-e75af6bd = Kalîte û berg
+
+# pt: Receber os pedidos novos
+# tr: Daxwazên nû bistîne
+t-17199506 = Daxwazên nû bistîne
+
+# pt: Refazer com a configuração de agora
+# tr: Bi mîhengên niha ji nû ve veguherîne
+t-bd577ea8 = Bi mîhengên niha ji nû ve veguherîne
+
+# pt: Refazer {n}
+# tr: {n} ji nû ve veguherîne
+t-99eb29d2 = { $n } ji nû ve veguherîne
+
+# pt: Refazer {n}…
+# tr: {n} ji nû ve veguherîne…
+t-8b950d22 = { $n } ji nû ve veguherîne…
+
+# pt: Retomar
+# tr: Bidomîne
+t-872e8f6f = Bidomîne
+
+# pt: Saída {n}
+# tr: Derketin {n}
+t-c20f0b12 = Derketin { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Tenê yên ku sepanê bi formateke, kalîteyekê an bergeyeke din çêkirine dikevin. Her yek gava ya nû amade be tê guhertin
+t-b006921d = Tenê yên ku sepanê bi formateke, kalîteyekê an bergeyeke din çêkirine dikevin. Her yek gava ya nû amade be tê guhertin
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Vê derketinê derxe (pel dimînin)
+t-6c5154b0 = Vê derketinê derxe (pel dimînin)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Peldankek din, forma cuda (mînak: hemû bi MP3, ku li her derê dilîze)
+t-8f3617d9 = Peldankek din, forma cuda (mînak: hemû bi MP3, ku li her derê dilîze)
+
+# pt: Vendo o que falta…
+# tr: Tê dîtin ka çi kêm e…
+t-7f3176dd = Tê dîtin ka çi kêm e…
+
+# pt: conferindo…
+# tr: kontrol dike…
+t-e2d7e66e = kontrol dike…
+
+# pt: faixa para converter
+# tr: stran ji bo veguhertinê
+t-93fd896a = stran ji bo veguhertinê
+
+# pt: faixas para converter
+# tr: stran ji bo veguhertinê
+t-bd6b860d = stran ji bo veguhertinê
+
+# pt: falta menos de 1 min
+# tr: kêmtir ji 1 deq maye
+t-a54ee4a3 = kêmtir ji 1 deq maye
+
+# pt: faltam {t}
+# tr: {t} maye
+t-5d403b2c = { $t } maye
+
+# pt: {f} · cerca de {e}
+# tr: {f} · nêzî {e}
+t-5b2b2ae0 = { $f } · nêzî { $e }
+
+# pt: {n} de {t}
+# tr: {n} ji {t}
+t-24749fe0 = { $n } ji { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Veguhertina dawî {q}: {n}
+t-53738f25 = Veguhertina dawî { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} di rêzê de
 t-eb31c332 = {""} · { $a0 } di rêzê de
@@ -13376,10 +13592,6 @@ t-7a12ef5b = Tor
 # pt: Responder a buscas
 # tr: Li lêgerînan bersiv bide
 t-9ebbd88d = Li lêgerînan bersiv bide
-
-# pt: Retomar
-# tr: Bidomîne
-t-872e8f6f = Bidomîne
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Eger li ser Audiophile pirsî, destûrê bide. VPN jî dibe ku bersivan asteng bike.
@@ -15620,6 +15832,10 @@ t-9d653f32 = { $titulo }: tiştek nehat derxistin, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: êdî wekî dubare nayê nîşandan
 t-7301ab8a = { $titulo }: êdî wekî dubare nayê nîşandan
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Veguhertin betal bû. Ya ku berê hatiye veguhertin di peldankê de dimîne
+t-2926151e = Veguhertin betal bû. Ya ku berê hatiye veguhertin di peldankê de dimîne
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Mift û nepenî her yek 32 tîp û hejmar in. Herduyan ji rûpela API kopî bike.

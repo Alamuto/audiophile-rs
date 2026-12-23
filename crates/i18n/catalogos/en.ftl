@@ -457,10 +457,6 @@ t-d30f9840 = Receiving music from the PC
 # tr: Receive from PC
 t-271e974b = Receive from PC
 
-# pt: falta menos de 1 min
-# tr: less than 1 min left
-t-a54ee4a3 = less than 1 min left
-
 # pt: faltam ~{h} h {m} min
 # tr: ~{h} h {m} min left
 t-119d6d3d = ~{ $h } h { $m } min left
@@ -4077,6 +4073,66 @@ t-ef004b3c = the file is outside the collection folders
 # tr: {a0} is still in the app's trash: {e}
 t-7bccf2f5 = { $a0 } is still in the app's trash: { $e }
 
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: The output can't be inside the collection, nor the collection inside it
+t-0add6053 = The output can't be inside the collection, nor the collection inside it
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: The output can't share a folder with the phone's ready files
+t-f0dfdf66 = The output can't share a folder with the phone's ready files
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: The output can't be in the downloads folder: the pipeline would pick up the copies
+t-7cf638f5 = The output can't be in the downloads folder: the pipeline would pick up the copies
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Choose a folder just for music: this one has other things of yours in it
+t-5deedb91 = Choose a folder just for music: this one has other things of yours in it
+
+# pt: Faixas convertidas: {n}
+# tr: Tracks converted: {n}
+t-6153e4f3 = Tracks converted: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Tracks converted: {n}. Failed: {f}
+t-58b9b8c8 = Tracks converted: { $n }. Failed: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Not converted: {n}. {k}: {m}
+t-10af62e0 = Not converted: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows doesn't allow writing to this folder
+t-e7c5a970 = Windows doesn't allow writing to this folder
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Another output already uses this folder, or one inside it
+t-a298aac7 = Another output already uses this folder, or one inside it
+
+# pt: Saída {p}
+# tr: Output {p}
+t-bde1e528 = Output { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Output {p}: conversion paused
+t-e619759a = Output { $p }: conversion paused
+
+# pt: a pasta da saída não está no lugar
+# tr: the output folder is missing
+t-e27a4f52 = the output folder is missing
+
+# pt: a saída não existe mais
+# tr: the output no longer exists
+t-cc9dfb08 = the output no longer exists
+
+# pt: erro inesperado
+# tr: unexpected error
+t-7f8b754b = unexpected error
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: the output's drive is out of space: free some up and resume
+t-0e661c1a = the output's drive is out of space: free some up and resume
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: the API key isn't valid: check it at last.fm/api/accounts
 t-52a2e9b4 = the API key isn't valid: check it at last.fm/api/accounts
@@ -6088,6 +6144,10 @@ t-8f48f994 = Review all
 # pt: Revisões descartadas: os arquivos ficam como estão
 # tr: Reviews discarded: the files stay as they are
 t-6750deae = Reviews discarded: the files stay as they are
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Output removed from the list. The files stay in the folder
+t-237fa683 = Output removed from the list. The files stay in the folder
 
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Only the ones waiting for you. The wishlist, the quarantine and your collection stay as they are.
@@ -8702,10 +8762,6 @@ t-1894f084 = Light up word by word
 # tr: Watch the folders
 t-b64083fb = Watch the folders
 
-# pt: Acrescentar uma saída
-# tr: Add an output
-t-43480438 = Add an output
-
 # pt: Adicionar
 # tr: Add
 t-b04d86b5 = Add
@@ -8902,10 +8958,6 @@ t-ebb7aac1 = Embedded cover
 # tr: Cover on the taskbar icon
 t-52bffc7a = Cover on the taskbar icon
 
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Original cover keeps the full image, good for archiving
-t-0b8f289b = Original cover keeps the full image, good for archiving
-
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Small cover, name and controls side by side
 t-f6739841 = Small cover, name and controls side by side
@@ -9093,10 +9145,6 @@ t-1744711a = Off, only already paired devices connect
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Off: an MP3 (sometimes the best edition found) goes as is, without losing more quality
 t-51f14abd = Off: an MP3 (sometimes the best edition found) goes as is, without losing more quality
-
-# pt: Desligar esta saída
-# tr: Turn off this output
-t-8f277000 = Turn off this output
 
 # pt: Destaque
 # tr: Accent
@@ -9369,10 +9417,6 @@ t-051d5c16 = On, but didn't start (see the log)
 # pt: Ligar IPv6
 # tr: Turn on IPv6
 t-fb395fcd = Turn on IPv6
-
-# pt: Ligar esta saída
-# tr: Turn on this output
-t-e43dc292 = Turn on this output
 
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Taller timeline and volume, easier to grab with the mouse
@@ -9686,10 +9730,6 @@ t-080848de = Organize files
 # tr: Organize and convert
 t-361b9cad = Organize and convert
 
-# pt: Original
-# tr: Original
-t-a2fe7692 = Original
-
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Downloads in progress leave {a0} and move to an internal app folder
 t-c49d20ba = Downloads in progress leave { $a0 } and move to an internal app folder
@@ -9858,10 +9898,6 @@ t-d40c0ffc = Q
 # tr: Frames per second
 t-05da61e8 = Frames per second
 
-# pt: Qualidade e capa
-# tr: Quality and cover
-t-e75af6bd = Quality and cover
-
 # pt: Qualidade para o celular
 # tr: Quality for the phone
 t-c563844e = Quality for the phone
@@ -9933,10 +9969,6 @@ t-c68b6abe = Output now
 # pt: Saída escolhida (desligada agora)
 # tr: Chosen output (off now)
 t-356e2f5f = Chosen output (off now)
-
-# pt: Saída {n}
-# tr: Output {n}
-t-c20f0b12 = Output { $n }
 
 # pt: Saídas extras
 # tr: Extra outputs
@@ -10066,10 +10098,6 @@ t-02fe62f7 = Remove
 # tr: Remove from the collection
 t-a9869760 = Remove from the collection
 
-# pt: Tirar esta saída
-# tr: Remove this output
-t-f90a44d9 = Remove this output
-
 # pt: Travar a posição
 # tr: Lock the position
 t-eda01912 = Lock the position
@@ -10121,10 +10149,6 @@ t-e791dd9d = One next to each track
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: One track fades out while the next comes in. Off: no gap at all
 t-b8a34cfe = One track fades out while the next comes in. Off: no gap at all
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: One more folder, in another format (e.g. everything also in MP3, which plays anywhere)
-t-8f3617d9 = One more folder, in another format (e.g. everything also in MP3, which plays anywhere)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: A genre folder before the artist
@@ -10329,10 +10353,6 @@ t-27e9e1a9 = { $e }. The app is using the default theme until you fix it
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · receives what you download and is the one Soulseek shares
 t-2047bc87 = { $n } · receives what you download and is the one Soulseek shares
-
-# pt: {p} · desligada
-# tr: {p} · off
-t-8c40c430 = { $p } · off
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · what you download arrives organized here (change it in Collection)
@@ -12634,6 +12654,202 @@ t-7180e34b = { $a0 } · { $a1 } extra · frees { $a2 }
 # tr: Most complete album
 t-a65061be = Most complete album
 
+# pt:  · falta 1
+# tr:  · 1 missing
+t-13cb0ce3 = {""} · 1 missing
+
+# pt:  · faltam {n}
+# tr:  · {n} missing
+t-962a95c3 = {""} · { $n } missing
+
+# pt:  · tudo em dia
+# tr:  · all up to date
+t-17461c12 = {""} · all up to date
+
+# pt:  · {l} livres no disco
+# tr:  · {l} free on the drive
+t-dc28174e = {""} · { $l } free on the drive
+
+# pt:  · {n} para você conferir
+# tr:  · {n} for you to check
+t-c455fa27 = {""} · { $n } for you to check
+
+# pt: Acrescentar uma saída
+# tr: Add an output
+t-43480438 = Add an output
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Deleted from the folder after conversion: {a}
+t-09822ef7 = Deleted from the folder after conversion: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Every request the pipeline finishes also goes to this folder
+t-51eb2693 = Every request the pipeline finishes also goes to this folder
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Original cover keeps the full image, good for archiving
+t-0b8f289b = Original cover keeps the full image, good for archiving
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: With a similar one in the folder: {n}. Without your answer, they aren't converted
+t-b10e4709 = With a similar one in the folder: { $n }. Without your answer, they aren't converted
+
+# pt: Começa quando a outra saída terminar
+# tr: Starts when the other output finishes
+t-7cb90edf = Starts when the other output finishes
+
+# pt: Comparando a coleção com a pasta…
+# tr: Comparing the collection with the folder…
+t-b788f47d = Comparing the collection with the folder…
+
+# pt: Convertendo {n} de {t}
+# tr: Converting {n} of {t}
+t-e237751f = Converting { $n } of { $t }
+
+# pt: Converter
+# tr: Convert
+t-d9b78aef = Convert
+
+# pt: Converter as {n}
+# tr: Convert all {n}
+t-ed226861 = Convert all { $n }
+
+# pt: Converter o que falta
+# tr: Convert what's missing
+t-ddd7c11f = Convert what's missing
+
+# pt: Converter o que falta…
+# tr: Convert what's missing…
+t-0965e959 = Convert what's missing…
+
+# pt: Converter {n}
+# tr: Convert {n}
+t-f925762b = Convert { $n }
+
+# pt: Esta pasta não serve
+# tr: This folder won't work
+t-e602a4b1 = This folder won't work
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Already in the folder under another name or elsewhere, won't be repeated: {n}
+t-0f005313 = Already in the folder under another name or elsewhere, won't be repeated: { $n }
+
+# pt: Já tenho
+# tr: I have it
+t-45adb70b = I have it
+
+# pt: Já tenho as {n}
+# tr: I have all {n}
+t-811ec5d5 = I have all { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Reading the music already in the folder: {n} of {t}
+t-55476375 = Reading the music already in the folder: { $n } of { $t }
+
+# pt: Manter em dia
+# tr: Keep up to date
+t-f61f96b6 = Keep up to date
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Changed outside the app and left as they are: {n}
+t-c02461e0 = Changed outside the app and left as they are: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Couldn't check the folder
+t-e57e1ef2 = Couldn't check the folder
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: What you put straight into the collection is also converted, on its own, when the PC is idle. What is already missing goes through the button
+t-68a6c2ff = What you put straight into the collection is also converted, on its own, when the PC is idle. What is already missing goes through the button
+
+# pt: Original
+# tr: Original
+t-a2fe7692 = Original
+
+# pt: Parecida na pasta: {a}
+# tr: Similar in the folder: {a}
+t-8d36ac37 = Similar in the folder: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: It may not fit: conversion stops when the drive is almost full, and you can resume later
+t-5c49ce69 = It may not fit: conversion stops when the drive is almost full, and you can resume later
+
+# pt: Qualidade e capa
+# tr: Quality and cover
+t-e75af6bd = Quality and cover
+
+# pt: Receber os pedidos novos
+# tr: Receive new requests
+t-17199506 = Receive new requests
+
+# pt: Refazer com a configuração de agora
+# tr: Redo with the current settings
+t-bd577ea8 = Redo with the current settings
+
+# pt: Refazer {n}
+# tr: Redo {n}
+t-99eb29d2 = Redo { $n }
+
+# pt: Refazer {n}…
+# tr: Redo {n}…
+t-8b950d22 = Redo { $n }…
+
+# pt: Retomar
+# tr: Resume
+t-872e8f6f = Resume
+
+# pt: Saída {n}
+# tr: Output {n}
+t-c20f0b12 = Output { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Only those the app made with another format, quality or cover. Each one is replaced once the new one is ready
+t-b006921d = Only those the app made with another format, quality or cover. Each one is replaced once the new one is ready
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Remove this output (the files stay)
+t-6c5154b0 = Remove this output (the files stay)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: One more folder, in another format (e.g. everything also in MP3, which plays anywhere)
+t-8f3617d9 = One more folder, in another format (e.g. everything also in MP3, which plays anywhere)
+
+# pt: Vendo o que falta…
+# tr: Checking what's missing…
+t-7f3176dd = Checking what's missing…
+
+# pt: conferindo…
+# tr: checking…
+t-e2d7e66e = checking…
+
+# pt: faixa para converter
+# tr: track to convert
+t-93fd896a = track to convert
+
+# pt: faixas para converter
+# tr: tracks to convert
+t-bd6b860d = tracks to convert
+
+# pt: falta menos de 1 min
+# tr: less than 1 min left
+t-a54ee4a3 = less than 1 min left
+
+# pt: faltam {t}
+# tr: {t} left
+t-5d403b2c = { $t } left
+
+# pt: {f} · cerca de {e}
+# tr: {f} · about {e}
+t-5b2b2ae0 = { $f } · about { $e }
+
+# pt: {n} de {t}
+# tr: {n} of {t}
+t-24749fe0 = { $n } of { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Last conversion {q}: {n}
+t-53738f25 = Last conversion { $q }: { $n }
+
 # pt:  · {a0} na fila
 # tr:  · {a0} queued
 t-eb31c332 = {""} · { $a0 } queued
@@ -13373,10 +13589,6 @@ t-7a12ef5b = Network
 # pt: Responder a buscas
 # tr: Answer searches
 t-9ebbd88d = Answer searches
-
-# pt: Retomar
-# tr: Resume
-t-872e8f6f = Resume
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: If it asked about Audiophile, allow it. A VPN can also block the replies.
@@ -15617,6 +15829,10 @@ t-9d653f32 = { $titulo }: nothing was removed, { $e }
 # pt: {titulo}: não aparece mais como repetida
 # tr: {titulo}: no longer shown as a duplicate
 t-7301ab8a = { $titulo }: no longer shown as a duplicate
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Conversion cancelled. What was already converted stays in the folder
+t-2926151e = Conversion cancelled. What was already converted stays in the folder
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: The key and the secret are 32 letters and numbers each. Copy both from the API page.
