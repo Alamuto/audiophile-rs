@@ -844,6 +844,14 @@ t-3ced99fa = Přístup povolen · skladeb: { $n }
 # tr: Naskenovat QR kód z PC
 t-0cce3bfe = Naskenovat QR kód z PC
 
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: Na PC otevři Zařízení a přečti si tady kód, který se tam zobrazí: celá jeho knihovna začne hrát v tomto telefonu.
+t-ab56ed8b = Na PC otevři Zařízení a přečti si tady kód, který se tam zobrazí: celá jeho knihovna začne hrát v tomto telefonu.
+
+# pt: Não tenho
+# tr: Nemám
+t-617ad59e = Nemám
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile přehrává soubory z vašeho zařízení v původní kvalitě, bez reklam a bez internetu. Nechte ho přečíst složku Hudba.
 t-874d80ea = Audiophile přehrává soubory z vašeho zařízení v původní kvalitě, bez reklam a bez internetu. Nechte ho přečíst složku Hudba.
@@ -2340,6 +2348,10 @@ t-38bfb2c3 = Otevřít PC
 # tr: 200 nejposlouchanějších a „oblíbené“ se uloží v telefonu v dobré kvalitě a hrají i v letadle. „Stáhnout do telefonu“ v nabídce alba nebo skladby uloží víc.
 t-b24c635f = 200 nejposlouchanějších a „oblíbené“ se uloží v telefonu v dobré kvalitě a hrají i v letadle. „Stáhnout do telefonu“ v nabídce alba nebo skladby uloží víc.
 
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: Dokud tady nezazní první skladba. Aplikace si sama označí, co je hotové.
+t-35cd1a86 = Dokud tady nezazní první skladba. Aplikace si sama označí, co je hotové.
+
 # pt: Chamando o PC…
 # tr: Volám PC…
 t-7aa4443c = Volám PC…
@@ -2367,6 +2379,10 @@ t-483b3936 = V PC otevřete Zařízení. Potom odsud načtěte kód, který se t
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: Nezačíná to? Zkontrolujte, zda je PC zapnuté s otevřeným Audiophile a zda jsou obě zařízení ve stejné Wi-Fi.
 t-6f24c95a = Nezačíná to? Zkontrolujte, zda je PC zapnuté s otevřeným Audiophile a zda jsou obě zařízení ve stejné Wi-Fi.
+
+# pt: Não tenho o app no PC
+# tr: Na PC nemám aplikaci
+t-4934b6c0 = Na PC nemám aplikaci
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: Nehraje to? Zkontroluj, zda je PC zapnutý a otevřený Audiophile.
@@ -2483,6 +2499,14 @@ t-94a8fbc0 = Vypnuto: přijde do PC a ty posloucháš odtud bez zabírání mís
 # pt: Discografia
 # tr: Diskografie
 t-539b4ff1 = Diskografie
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: V „{tela}“ vybereš, co zůstane uložené pro přehrávání bez internetu. Mimo domov hraje i zbytek, v menší kvalitě.
+t-06b679a4 = V „{ $tela }“ vybereš, co zůstane uložené pro přehrávání bez internetu. Mimo domov hraje i zbytek, v menší kvalitě.
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: V „{tela}“ vybereš, co přichází z PC. Co už přišlo, hraje všude bez internetu.
+t-9d9f911b = V „{ $tela }“ vybereš, co přichází z PC. Co už přišlo, hraje všude bez internetu.
 
 # pt: Escolher fonte
 # tr: Vybrat zdroj
@@ -6220,6 +6244,18 @@ t-855da0be = „Doplnit diskografii“ v nabídce interpreta ukáže chybějíc�
 # tr: Celá kolekce z PC se objeví v telefonu a přehraje hned, bez předchozího stahování. Doma přijde originální soubor; venku lehká verze.
 t-5d2e827c = Celá kolekce z PC se objeví v telefonu a přehraje hned, bez předchozího stahování. Doma přijde originální soubor; venku lehká verze.
 
+# pt: A coleção tem {n}.
+# tr: Knihovna má {n}.
+t-3b2363be = Knihovna má { $n }.
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: Složka knihovny se sdílí sama. Na Soulseeku každý sdílí, co má.
+t-5a8aa9bd = Složka knihovny se sdílí sama. Na Soulseeku každý sdílí, co má.
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: Složka je prázdná. Stáhni první skladbu přes plugin nebo Soulseek.
+t-617cf86e = Složka je prázdná. Stáhni první skladbu přes plugin nebo Soulseek.
+
 # pt: Amei, na sua biblioteca
 # tr: Oblíbeno ve vaší knihovně
 t-5f646ea1 = Oblíbeno ve vaší knihovně
@@ -6231,6 +6267,10 @@ t-fb833f42 = Tvých 200 nejposlouchanějších skladeb a tvé „oblíbené“ z
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: Nejposlouchanější a „oblíbené“ už jsou uložené v telefonu
 t-e14129e9 = Nejposlouchanější a „oblíbené“ už jsou uložené v telefonu
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: Jakmile bude v knihovně hudba, stačí ji přehrát.
+t-c33c30c9 = Jakmile bude v knihovně hudba, stačí ji přehrát.
 
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: Stahuje se. Na Soulseeku může čekat na řadu ve frontě druhé osoby.
@@ -6247,6 +6287,14 @@ t-1c12756c = Získat návrh
 # pt: Buscar uma música
 # tr: Hledat píseň
 t-f482b982 = Hledat píseň
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Vyhledej skladbu a stáhni jeden výsledek. Do knihovny se dostane sama.
+t-fa3c10dd = Vyhledej skladbu a stáhni jeden výsledek. Do knihovny se dostane sama.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: Přišlo! Pipeline počká asi 2 minuty a pak to zařadí do knihovny.
+t-799f8207 = Přišlo! Pipeline počká asi 2 minuty a pak to zařadí do knihovny.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Dorazilo. Pipeline to uklízí.
@@ -6312,9 +6360,17 @@ t-f9775371 = Hledá, co si vyžádáš (web odkazu, pluginy a Soulseek), a po st
 # tr: V „Diagnostika připojení“ v telefonu vidíš, kudy hudba přichází a kolik dat spotřebovala tento měsíc.
 t-80dfac8e = V „Diagnostika připojení“ v telefonu vidíš, kudy hudba přichází a kolik dat spotřebovala tento měsíc.
 
+# pt: Entrando no Soulseek…
+# tr: Přihlašování do Soulseeku…
+t-62fab41c = Přihlašování do Soulseeku…
+
 # pt: Equalizador
 # tr: Ekvalizér
 t-cfd3613c = Ekvalizér
+
+# pt: Escolher a pasta
+# tr: Vybrat složku
+t-913d3e84 = Vybrat složku
 
 # pt: Escolher outra
 # tr: Vybrat jinou
@@ -6332,6 +6388,18 @@ t-d830bd91 = FLAC uchovává celý zvuk a zabírá víc místa. MP3 320 zní vel
 # tr: Nainstalovat plugin
 t-8cb7d3d2 = Nainstalovat plugin
 
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Nainstaluj aplikaci na Android a klepni na Spárovat. Přehraje celou knihovnu z PC, bez stahování.
+t-7842e979 = Nainstaluj aplikaci na Android a klepni na Spárovat. Přehraje celou knihovnu z PC, bez stahování.
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Už hraje. Celá tvoje knihovna je v postranním panelu.
+t-a0f85654 = Už hraje. Celá tvoje knihovna je v postranním panelu.
+
+# pt: Lendo a pasta…
+# tr: Čtení složky…
+t-d7ebe06b = Čtení složky…
+
 # pt: Ler de novo
 # tr: Načíst znovu
 t-2e9317c5 = Načíst znovu
@@ -6343,6 +6411,10 @@ t-32b0f706 = Text a fronta
 # pt: Ligar a Esteira
 # tr: Zapnout Pipeline
 t-da75ad7c = Zapnout Pipeline
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Zapni Pipeline: ta zařazuje do knihovny to, co stáhneš.
+t-d143d446 = Zapni Pipeline: ta zařazuje do knihovny to, co stáhneš.
 
 # pt: Modo offline
 # tr: Režim offline
@@ -6359,6 +6431,10 @@ t-fcd2c529 = Na Spotify hudba žije na jejich serverech. Tady je vaše: soubory 
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Nakonec připraví kopii, která jde do telefonu. Pokud potřebuje vás, žádost se objeví pod „Čeká na vás“.
 t-b6925e21 = Nakonec připraví kopii, která jde do telefonu. Pokud potřebuje vás, žádost se objeví pod „Čeká na vás“.
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: Složku {p} jsem nenašel. Připoj disk a načti znovu, nebo vyber jinou.
+t-9d37900f = Složku { $p } jsem nenašel. Připoj disk a načti znovu, nebo vyber jinou.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Nic nenalezeno? Zkuste jen interpreta nebo část názvu. Na Wishlistu aplikace hledání čas od času opakuje za vás.
@@ -6379,6 +6455,10 @@ t-1d28b035 = PC musí být zapnutý, s otevřeným Audiophile. Dokud je otevřen
 # pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
 # tr: PC hledá, stahuje, třídí a přehrává. Telefon přehrává kolekci z PC přes síť a ukládá ty, které posloucháš nejvíc.
 t-174815b3 = PC hledá, stahuje, třídí a přehrává. Telefon přehrává kolekci z PC přes síť a ukládá ty, které posloucháš nejvíc.
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek je odpojený. Připoj ho, aby šlo hledat.
+t-f9983ef6 = Soulseek je odpojený. Připoj ho, aby šlo hledat.
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek odmítl přihlášení: {m}
@@ -6404,6 +6484,10 @@ t-c2d43e1b = Tvé jméno účtu je veřejné. Ostatní vidí jen hudbu, kterou s
 # tr: Co dělá Pipeline
 t-ec81ed7a = Co dělá Pipeline
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: Co chybí, zůstane označeno v playlistu a „Stáhnout, co chybí“ vyžádá všechno najednou.
+t-eff7767a = Co chybí, zůstane označeno v playlistu a „Stáhnout, co chybí“ vyžádá všechno najednou.
+
 # pt: O que são os plugins
 # tr: Co jsou pluginy
 t-5ef8dcf5 = Co jsou pluginy
@@ -6416,9 +6500,21 @@ t-b1149a2f = Co je Soulseek
 # tr: Tlačítka na spodní liště
 t-e7fffd3f = Tlačítka na spodní liště
 
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Pluginy hledají jinde. Aplikace žádné nemá: instaluj jen ty od lidí, kterým věříš.
+t-853e3731 = Pluginy hledají jinde. Aplikace žádné nemá: instaluj jen ty od lidí, kterým věříš.
+
 # pt: Ouvir no celular sem baixar
 # tr: Poslouchat v telefonu bez stahování
 t-dcb892e7 = Poslouchat v telefonu bez stahování
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Spárovaný telefon přehrává celou knihovnu z PC, doma i venku, bez předchozího stahování.
+t-bf69f401 = Spárovaný telefon přehrává celou knihovnu z PC, doma i venku, bez předchozího stahování.
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Spárováno. V telefonu klepni na libovolnou skladbu: hned přijde z PC.
+t-daceb3e7 = Spárováno. V telefonu klepni na libovolnou skladbu: hned přijde z PC.
 
 # pt: Parear o celular
 # tr: Spárovat telefon
@@ -6448,6 +6544,10 @@ t-a7a642a0 = Rádio písně
 # tr: Sledovat interprety
 t-9ff8fa1d = Sledovat interprety
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: Zatím žádná hudba? Stáhni první přes Soulseek nebo plugin.
+t-11e1829a = Zatím žádná hudba? Stáhni první přes Soulseek nebo plugin.
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6464,6 +6564,10 @@ t-66958387 = Zkusit teď
 # tr: Přehrát hned
 t-b70ab696 = Přehrát hned
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Přehraj první. Pak stačí dvojklik na libovolnou stopu.
+t-8da10541 = Přehraj první. Pak stačí dvojklik na libovolnou stopu.
+
 # pt: Trocar a pasta
 # tr: Změnit složku
 t-a02ffebe = Změnit složku
@@ -6471,6 +6575,10 @@ t-a02ffebe = Změnit složku
 # pt: Trocar de conta
 # tr: Změnit účet
 t-ba4ccb02 = Změnit účet
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Všechno, co stáhneš, projde tudy: Pipeline to zkontroluje, opraví názvy a zařadí do knihovny.
+t-af8f8d9f = Všechno, co stáhneš, projde tudy: Pipeline to zkontroluje, opraví názvy a zařadí do knihovny.
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Zařízení chce vstoupit. Zkontrolujte název a povolte ho.
@@ -6491,6 +6599,10 @@ t-62b50240 = Zobrazit v Pipeline
 # pt: Ver os aparelhos
 # tr: Zobrazit zařízení
 t-21418bb7 = Zobrazit zařízení
+
+# pt: Você disse que não usa o celular com o app.
+# tr: Říkal jsi, že telefon s aplikací nepoužíváš.
+t-70d188d7 = Říkal jsi, že telefon s aplikací nepoužíváš.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: Síť, kde lidé vyměňují vlastní sbírky. Není tu žádný centrální katalog: každý výsledek je soubor v něčím počítači.
@@ -7889,9 +8001,17 @@ t-350315b8 = Vítejte v Audiophile
 # tr: Začít
 t-4fbc898c = Začít
 
+# pt: Começar a ouvir
+# tr: Začít poslouchat
+t-a18b779a = Začít poslouchat
+
 # pt: Continuar
 # tr: Pokračovat
 t-b9c116de = Pokračovat
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Vyber složku se svou hudbou. Ještě žádnou nemáš? Přeskoč to: hned potom ti aplikace pomůže stahovat.
+t-591116da = Vyber složku se svou hudbou. Ještě žádnou nemáš? Přeskoč to: hned potom ti aplikace pomůže stahovat.
 
 # pt: IDIOMA
 # tr: JAZYK
@@ -10981,6 +11101,10 @@ t-63002950 = Otevřít návod
 # tr: Uklidit
 t-9c3f5cfd = Uklidit
 
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: Dokud nezazní první skladba. Aplikace si sama označí, co je hotové.
+t-9245fca0 = Dokud nezazní první skladba. Aplikace si sama označí, co je hotové.
+
 # pt: Contar
 # tr: Zpětná vazba
 t-f5d5f602 = Zpětná vazba
@@ -11001,9 +11125,25 @@ t-904f0a12 = Hotovo
 # tr: Nespárovali jste? Nechte obě zařízení ve stejné Wi-Fi, s otevřenou aplikací na obou, a vygenerujte nový kód.
 t-f70f89b0 = Nespárovali jste? Nechte obě zařízení ve stejné Wi-Fi, s otevřenou aplikací na obou, a vygenerujte nový kód.
 
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: Nehraje to? Zkontroluj hlasitost a výstup zvuku v rohu spodního panelu.
+t-273460b4 = Nehraje to? Zkontroluj hlasitost a výstup zvuku v rohu spodního panelu.
+
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: Aplikace přehrává soubory: tvoje, nebo ty, které pro tebe stáhne.
+t-dc370977 = Aplikace přehrává soubory: tvoje, nebo ty, které pro tebe stáhne.
+
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: Telefon přehrává celou tvou kolekci bez stahování a ukládá ty skladby, které posloucháš nejvíc.
 t-5b505ee1 = Telefon přehrává celou tvou kolekci bez stahování a ukládá ty skladby, které posloucháš nejvíc.
+
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: Zvuk jde přesně tak, jak je v souboru, bez čehokoli mezi tím.
+t-be8d73dc = Zvuk jde přesně tak, jak je v souboru, bez čehokoli mezi tím.
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: Výukový průvodce tě provede až k přehrání první skladby.
+t-0e82144e = Výukový průvodce tě provede až k přehrání první skladby.
 
 # pt: Passo {a} de {b}
 # tr: Krok {a} z {b}
@@ -11012,6 +11152,10 @@ t-ac29b8ed = Krok { $a } z { $b }
 # pt: Precisa de atenção
 # tr: Potřebuje pozornost
 t-00d400fa = Potřebuje pozornost
+
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: Hotovo. Kterýkoli krok si můžeš kdykoli znovu projít.
+t-f6a053a8 = Hotovo. Kterýkoli krok si můžeš kdykoli znovu projít.
 
 # pt: Próximo passo
 # tr: Další krok
@@ -11025,9 +11169,17 @@ t-f7e1d734 = Přeskočeno
 # tr: Chcete pomoct se začátkem?
 t-79879d6f = Chcete pomoct se začátkem?
 
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: Žádná hudba a žádný účet? Soulseek je zdarma a chce jen jméno a heslo.
+t-f982e3ad = Žádná hudba a žádný účet? Soulseek je zdarma a chce jen jméno a heslo.
+
 # pt: Sua música
 # tr: Vaše hudba
 t-c9c4b5b6 = Vaše hudba
+
+# pt: Tocar a primeira
+# tr: Přehrát první
+t-94d77290 = Přehrát první
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Zaseklo se to v některém kroku? Řekněte, kde: pomůže to opravit to pro ty, kdo přijdou potom.
@@ -11036,6 +11188,10 @@ t-0ddb4146 = Zaseklo se to v některém kroku? Řekněte, kde: pomůže to oprav
 # pt: Ver o tutorial
 # tr: Zobrazit návod
 t-b59cca73 = Zobrazit návod
+
+# pt: Ver os passos
+# tr: Zobrazit kroky
+t-2c6cf72b = Zobrazit kroky
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Máte hotové {a} z {b} kroků návodu.

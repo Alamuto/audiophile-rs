@@ -844,6 +844,14 @@ t-3ced99fa = 已允許存取 · { $n } 首曲目
 # tr: 掃描電腦的 QR 碼
 t-0cce3bfe = 掃描電腦的 QR 碼
 
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: 在電腦上開啟「裝置」，在這裡讀取那裡顯示的代碼：他的整個收藏庫就會在這支手機上播放。
+t-ab56ed8b = 在電腦上開啟「裝置」，在這裡讀取那裡顯示的代碼：他的整個收藏庫就會在這支手機上播放。
+
+# pt: Não tenho
+# tr: 沒有
+t-617ad59e = 沒有
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile 會以原始音質播放裝置上的檔案，沒有廣告，也不需要網路。請讓它讀取「音樂」資料夾。
 t-874d80ea = Audiophile 會以原始音質播放裝置上的檔案，沒有廣告，也不需要網路。請讓它讀取「音樂」資料夾。
@@ -2340,6 +2348,10 @@ t-38bfb2c3 = 開啟電腦
 # tr: 播放最多的 200 首與「已喜愛」的歌曲會以高音質保存在手機上，搭飛機時也能播放。專輯或歌曲選單中的「下載到手機」可以保存更多。
 t-b24c635f = 播放最多的 200 首與「已喜愛」的歌曲會以高音質保存在手機上，搭飛機時也能播放。專輯或歌曲選單中的「下載到手機」可以保存更多。
 
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: 直到這裡播放第一首歌。App 會自動標記已完成的項目。
+t-35cd1a86 = 直到這裡播放第一首歌。App 會自動標記已完成的項目。
+
 # pt: Chamando o PC…
 # tr: 正在連絡電腦……
 t-7aa4443c = 正在連絡電腦……
@@ -2367,6 +2379,10 @@ t-483b3936 = 在電腦上打開「裝置」，然後在這裡掃描那邊顯示�
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: 無法開始？請確認電腦已開機並開啟 Audiophile，且兩者在同一個 Wi-Fi 下。
 t-6f24c95a = 無法開始？請確認電腦已開機並開啟 Audiophile，且兩者在同一個 Wi-Fi 下。
+
+# pt: Não tenho o app no PC
+# tr: 電腦上沒有這個 App
+t-4934b6c0 = 電腦上沒有這個 App
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: 無法播放？請確認電腦已開機，且 Audiophile 已開啟。
@@ -2483,6 +2499,14 @@ t-94a8fbc0 = 關機時，歌曲會到達電腦，你可以在這裡聽，不佔�
 # pt: Discografia
 # tr: 作品集
 t-539b4ff1 = 作品集
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: 在「{tela}」裡，你可以選擇保留哪些內容以便離線播放。外出時，其餘內容也能播放，但音質較低、比較省流量。
+t-06b679a4 = 在「{ $tela }」裡，你可以選擇保留哪些內容以便離線播放。外出時，其餘內容也能播放，但音質較低、比較省流量。
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: 在「{tela}」裡，你可以選擇哪些內容來自電腦。已經到達的內容，不需網路即可在任何地方播放。
+t-9d9f911b = 在「{ $tela }」裡，你可以選擇哪些內容來自電腦。已經到達的內容，不需網路即可在任何地方播放。
 
 # pt: Escolher fonte
 # tr: 選擇來源
@@ -6220,6 +6244,18 @@ t-855da0be = 藝人選單中的「補齊作品集」會顯示缺少的專輯，�
 # tr: 電腦的整個音樂庫會出現在手機上，不用先下載就能立即播放。在家時使用原始檔案；在外時使用輕量版本。
 t-5d2e827c = 電腦的整個音樂庫會出現在手機上，不用先下載就能立即播放。在家時使用原始檔案；在外時使用輕量版本。
 
+# pt: A coleção tem {n}.
+# tr: 收藏庫有{n}。
+t-3b2363be = 收藏庫有{ $n }。
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: 收藏庫資料夾會自動分享。在 Soulseek 上，每個人分享自己擁有的內容。
+t-5a8aa9bd = 收藏庫資料夾會自動分享。在 Soulseek 上，每個人分享自己擁有的內容。
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: 資料夾是空的。透過外掛或 Soulseek 下載第一首歌吧。
+t-617cf86e = 資料夾是空的。透過外掛或 Soulseek 下載第一首歌吧。
+
 # pt: Amei, na sua biblioteca
 # tr: 已喜愛，在你的音樂庫中
 t-5f646ea1 = 已喜愛，在你的音樂庫中
@@ -6231,6 +6267,10 @@ t-fb833f42 = 播放次數最多的 200 首和你「喜愛」的歌曲會以高�
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: 播放最多的歌曲與「已喜愛」的歌曲已保存在手機上
 t-e14129e9 = 播放最多的歌曲與「已喜愛」的歌曲已保存在手機上
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: 收藏庫裡一有音樂，直接播放即可。
+t-c33c30c9 = 收藏庫裡一有音樂，直接播放即可。
 
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: 下載中。在 Soulseek 上，可能要在對方的佇列中等待輪到。
@@ -6247,6 +6287,14 @@ t-1c12756c = 取得推薦
 # pt: Buscar uma música
 # tr: 搜尋歌曲
 t-f482b982 = 搜尋歌曲
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: 搜尋一首歌並下載一個結果，它會自動加入收藏庫。
+t-fa3c10dd = 搜尋一首歌並下載一個結果，它會自動加入收藏庫。
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: 到了！處理管線會等大約 2 分鐘，然後把它放進收藏庫。
+t-799f8207 = 到了！處理管線會等大約 2 分鐘，然後把它放進收藏庫。
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: 已送達。處理管線正在整理。
@@ -6312,9 +6360,17 @@ t-f9775371 = 它會搜尋你請求的內容（連結網站、外掛和 Soulseek�
 # tr: 在手機的「連線診斷」中，可以看到音樂是透過哪條路徑到達，以及本月用了多少流量。
 t-80dfac8e = 在手機的「連線診斷」中，可以看到音樂是透過哪條路徑到達，以及本月用了多少流量。
 
+# pt: Entrando no Soulseek…
+# tr: 正在登入 Soulseek…
+t-62fab41c = 正在登入 Soulseek…
+
 # pt: Equalizador
 # tr: 等化器
 t-cfd3613c = 等化器
+
+# pt: Escolher a pasta
+# tr: 選擇資料夾
+t-913d3e84 = 選擇資料夾
 
 # pt: Escolher outra
 # tr: 選擇其他
@@ -6332,6 +6388,18 @@ t-d830bd91 = FLAC 保留全部聲音，佔用更多空間。320 的 MP3 聽起�
 # tr: 安裝外掛
 t-8cb7d3d2 = 安裝外掛
 
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: 在 Android 上安裝 App 並點選「配對」。它會播放電腦上的整個收藏庫，無需下載。
+t-7842e979 = 在 Android 上安裝 App 並點選「配對」。它會播放電腦上的整個收藏庫，無需下載。
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: 已經播放了。你的整個收藏庫都在側邊欄。
+t-a0f85654 = 已經播放了。你的整個收藏庫都在側邊欄。
+
+# pt: Lendo a pasta…
+# tr: 正在讀取資料夾…
+t-d7ebe06b = 正在讀取資料夾…
+
 # pt: Ler de novo
 # tr: 重新讀取
 t-2e9317c5 = 重新讀取
@@ -6343,6 +6411,10 @@ t-32b0f706 = 歌詞與佇列
 # pt: Ligar a Esteira
 # tr: 啟用處理管線
 t-da75ad7c = 啟用處理管線
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: 開啟處理管線：它會把你下載的內容放進收藏庫。
+t-d143d446 = 開啟處理管線：它會把你下載的內容放進收藏庫。
 
 # pt: Modo offline
 # tr: 離線模式
@@ -6359,6 +6431,10 @@ t-fcd2c529 = 在 Spotify 上，音樂存放在他們的伺服器上。在這裡�
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: 最後，它會準備要傳送到手機的副本。如果需要你處理，請求會顯示在「等你處理」下。
 t-b6925e21 = 最後，它會準備要傳送到手機的副本。如果需要你處理，請求會顯示在「等你處理」下。
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: 找不到資料夾 {p}。請連接硬碟後重新讀取，或選擇其他資料夾。
+t-9d37900f = 找不到資料夾 { $p }。請連接硬碟後重新讀取，或選擇其他資料夾。
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: 找不到？試試只搜尋藝人，或標題的一部分。在願望清單中，App 會不時為你重複搜尋。
@@ -6379,6 +6455,10 @@ t-1d28b035 = 電腦需要開機，且 Audiophile 要開啟。只要應用程式�
 # pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
 # tr: 電腦負責尋找、下載、整理與播放。手機透過網路播放電腦的音樂庫，並保存你最常聽的歌曲。
 t-174815b3 = 電腦負責尋找、下載、整理與播放。手機透過網路播放電腦的音樂庫，並保存你最常聽的歌曲。
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek 已中斷連線。請連線後再搜尋。
+t-f9983ef6 = Soulseek 已中斷連線。請連線後再搜尋。
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek 拒絕登入：{m}
@@ -6404,6 +6484,10 @@ t-c2d43e1b = 你的帳號名稱是公開的。其他人只會看到你分享的�
 # tr: 處理管線的作用
 t-ec81ed7a = 處理管線的作用
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: 缺少的內容會在播放清單中標記，「下載缺少的內容」會一次全部請求。
+t-eff7767a = 缺少的內容會在播放清單中標記，「下載缺少的內容」會一次全部請求。
+
 # pt: O que são os plugins
 # tr: 什麼是外掛
 t-5ef8dcf5 = 什麼是外掛
@@ -6416,9 +6500,21 @@ t-b1149a2f = 什麼是 Soulseek
 # tr: 底部欄上的按鈕
 t-e7fffd3f = 底部欄上的按鈕
 
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: 外掛會在其他地方搜尋。App 不附帶任何外掛：只安裝你信任的人提供的外掛。
+t-853e3731 = 外掛會在其他地方搜尋。App 不附帶任何外掛：只安裝你信任的人提供的外掛。
+
 # pt: Ouvir no celular sem baixar
 # tr: 在手機上聽，不用下載
 t-dcb892e7 = 在手機上聽，不用下載
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: 配對後，手機無論在家或外出，都能播放電腦上的整個收藏庫，無需事先下載。
+t-bf69f401 = 配對後，手機無論在家或外出，都能播放電腦上的整個收藏庫，無需事先下載。
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: 已配對。在手機上點選任何一首歌：它會立即從電腦傳來。
+t-daceb3e7 = 已配對。在手機上點選任何一首歌：它會立即從電腦傳來。
 
 # pt: Parear o celular
 # tr: 配對手機
@@ -6448,6 +6544,10 @@ t-a7a642a0 = 歌曲電台
 # tr: 追蹤藝人
 t-9ff8fa1d = 追蹤藝人
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: 還沒有音樂？請透過 Soulseek 或外掛下載第一首。
+t-11e1829a = 還沒有音樂？請透過 Soulseek 或外掛下載第一首。
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6464,6 +6564,10 @@ t-66958387 = 立即嘗試
 # tr: 立即播放
 t-b70ab696 = 立即播放
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: 播放第一首。之後雙擊任何曲目即可。
+t-8da10541 = 播放第一首。之後雙擊任何曲目即可。
+
 # pt: Trocar a pasta
 # tr: 更換資料夾
 t-a02ffebe = 更換資料夾
@@ -6471,6 +6575,10 @@ t-a02ffebe = 更換資料夾
 # pt: Trocar de conta
 # tr: 切換帳號
 t-ba4ccb02 = 切換帳號
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: 你下載的所有內容都會經過這裡：處理管線會檢查、整理檔名，然後放進收藏庫。
+t-af8f8d9f = 你下載的所有內容都會經過這裡：處理管線會檢查、整理檔名，然後放進收藏庫。
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: 有裝置請求加入。請檢查名稱並允許。
@@ -6491,6 +6599,10 @@ t-62b50240 = 在處理管線中查看
 # pt: Ver os aparelhos
 # tr: 查看裝置
 t-21418bb7 = 查看裝置
+
+# pt: Você disse que não usa o celular com o app.
+# tr: 你說過不會和 App 一起使用手機。
+t-70d188d7 = 你說過不會和 App 一起使用手機。
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: 這是一個人們互相交換自己收藏的網路。沒有中央目錄：每個結果都是某人電腦上的一個檔案。
@@ -7889,9 +8001,17 @@ t-350315b8 = 歡迎使用 Audiophile
 # tr: 開始使用
 t-4fbc898c = 開始使用
 
+# pt: Começar a ouvir
+# tr: 開始聆聽
+t-a18b779a = 開始聆聽
+
 # pt: Continuar
 # tr: 繼續
 t-b9c116de = 繼續
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: 選擇你的音樂資料夾。還沒有？可以略過：接下來 App 會協助你下載。
+t-591116da = 選擇你的音樂資料夾。還沒有？可以略過：接下來 App 會協助你下載。
 
 # pt: IDIOMA
 # tr: 語言
@@ -10981,6 +11101,10 @@ t-63002950 = 開啟教學
 # tr: 整理
 t-9c3f5cfd = 整理
 
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: 直到第一首歌播放為止。App 會自動標記已完成的項目。
+t-9245fca0 = 直到第一首歌播放為止。App 會自動標記已完成的項目。
+
 # pt: Contar
 # tr: 意見回饋
 t-f5d5f602 = 意見回饋
@@ -11001,9 +11125,25 @@ t-904f0a12 = 完成
 # tr: 沒有配對？請讓兩台裝置處於同一個 Wi-Fi 下，並在兩邊都開啟 App，然後產生新代碼。
 t-f70f89b0 = 沒有配對？請讓兩台裝置處於同一個 Wi-Fi 下，並在兩邊都開啟 App，然後產生新代碼。
 
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: 沒有聲音？請檢查底列角落的音量和音訊輸出。
+t-273460b4 = 沒有聲音？請檢查底列角落的音量和音訊輸出。
+
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: App 播放檔案：你自己的檔案，或它為你下載的檔案。
+t-dc370977 = App 播放檔案：你自己的檔案，或它為你下載的檔案。
+
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: 手機會播放整個音樂庫，不用下載，並保存你最常聽的歌曲。
 t-5b505ee1 = 手機會播放整個音樂庫，不用下載，並保存你最常聽的歌曲。
+
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: 聲音會依檔案原樣輸出，中間不做任何處理。
+t-be8d73dc = 聲音會依檔案原樣輸出，中間不做任何處理。
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: 教學會一路帶你到第一首歌開始播放。
+t-0e82144e = 教學會一路帶你到第一首歌開始播放。
 
 # pt: Passo {a} de {b}
 # tr: 第 {a} 步，共 {b} 步
@@ -11012,6 +11152,10 @@ t-ac29b8ed = 第 { $a } 步，共 { $b } 步
 # pt: Precisa de atenção
 # tr: 需要注意
 t-00d400fa = 需要注意
+
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: 完成。你隨時都可以回頭檢視任何步驟。
+t-f6a053a8 = 完成。你隨時都可以回頭檢視任何步驟。
 
 # pt: Próximo passo
 # tr: 下一步
@@ -11025,9 +11169,17 @@ t-f7e1d734 = 已略過
 # tr: 需要幫助開始嗎？
 t-79879d6f = 需要幫助開始嗎？
 
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: 沒有音樂也沒有帳號？Soulseek 免費，只需要一個名稱和一個密碼。
+t-f982e3ad = 沒有音樂也沒有帳號？Soulseek 免費，只需要一個名稱和一個密碼。
+
 # pt: Sua música
 # tr: 你的音樂
 t-c9c4b5b6 = 你的音樂
+
+# pt: Tocar a primeira
+# tr: 播放第一首
+t-94d77290 = 播放第一首
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: 某一步卡住了嗎？告訴我們是哪一步：這有助於為之後的人修正。
@@ -11036,6 +11188,10 @@ t-0ddb4146 = 某一步卡住了嗎？告訴我們是哪一步：這有助於為�
 # pt: Ver o tutorial
 # tr: 查看教學
 t-b59cca73 = 查看教學
+
+# pt: Ver os passos
+# tr: 查看步驟
+t-2c6cf72b = 查看步驟
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: 你已完成教學的 {a} / {b} 步。

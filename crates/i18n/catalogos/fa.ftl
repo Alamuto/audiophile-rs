@@ -844,6 +844,14 @@ t-3ced99fa = دسترسی داده شد · { $n } آهنگ
 # tr: اسکن QR کامپیوتر
 t-0cce3bfe = اسکن QR کامپیوتر
 
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: در رایانه، «دستگاه‌ها» را باز کنید و کدی که آنجا نشان داده می‌شود را اینجا بخوانید: کل مجموعه‌اش روی این گوشی پخش می‌شود.
+t-ab56ed8b = در رایانه، «دستگاه‌ها» را باز کنید و کدی که آنجا نشان داده می‌شود را اینجا بخوانید: کل مجموعه‌اش روی این گوشی پخش می‌شود.
+
+# pt: Não tenho
+# tr: ندارم
+t-617ad59e = ندارم
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile فایل‌های روی دستگاه را با کیفیت اصلی، بدون تبلیغات و بدون اینترنت پخش می‌کند. اجازه دهید پوشه Music را بخواند.
 t-874d80ea = Audiophile فایل‌های روی دستگاه را با کیفیت اصلی، بدون تبلیغات و بدون اینترنت پخش می‌کند. اجازه دهید پوشه Music را بخواند.
@@ -2340,6 +2348,10 @@ t-38bfb2c3 = باز کردن کامپیوتر
 # tr: ۲۰۰ آهنگ پرشنونده و «موردعلاقه‌ها» با کیفیت خوب در گوشی نگه داشته می‌شوند و حتی در هواپیما پخش می‌شوند. «دانلود در گوشی» در منوی یک آلبوم یا آهنگ، بیشتر نگه می‌دارد.
 t-b24c635f = ۲۰۰ آهنگ پرشنونده و «موردعلاقه‌ها» با کیفیت خوب در گوشی نگه داشته می‌شوند و حتی در هواپیما پخش می‌شوند. «دانلود در گوشی» در منوی یک آلبوم یا آهنگ، بیشتر نگه می‌دارد.
 
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: تا وقتی اولین آهنگ اینجا پخش شود. برنامه خودش کارهای انجام‌شده را علامت می‌زند.
+t-35cd1a86 = تا وقتی اولین آهنگ اینجا پخش شود. برنامه خودش کارهای انجام‌شده را علامت می‌زند.
+
 # pt: Chamando o PC…
 # tr: در حال تماس با کامپیوتر…
 t-7aa4443c = در حال تماس با کامپیوتر…
@@ -2367,6 +2379,10 @@ t-483b3936 = روی کامپیوتر، دستگاه‌ها را باز کنید.
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: شروع نمی‌شود؟ بررسی کنید که کامپیوتر روشن و Audiophile باز باشد و هر دو در یک Wi-Fi باشند.
 t-6f24c95a = شروع نمی‌شود؟ بررسی کنید که کامپیوتر روشن و Audiophile باز باشد و هر دو در یک Wi-Fi باشند.
+
+# pt: Não tenho o app no PC
+# tr: برنامه را روی رایانه ندارم
+t-4934b6c0 = برنامه را روی رایانه ندارم
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: پخش نمی‌شود؟ بررسی کن رایانه روشن باشد و Audiophile باز باشد.
@@ -2483,6 +2499,14 @@ t-94a8fbc0 = وقتی خاموش است، به رایانه می‌رسد و ت�
 # pt: Discografia
 # tr: دیسکوگرافی
 t-539b4ff1 = دیسکوگرافی
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: در “{tela}” انتخاب می‌کنید چه چیزی برای پخش بدون اینترنت ذخیره بماند. بیرون از خانه، بقیه هم با کیفیت کمتر پخش می‌شود.
+t-06b679a4 = در “{ $tela }” انتخاب می‌کنید چه چیزی برای پخش بدون اینترنت ذخیره بماند. بیرون از خانه، بقیه هم با کیفیت کمتر پخش می‌شود.
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: در “{tela}” انتخاب می‌کنید چه چیزی از رایانه بیاید. آنچه رسیده، بدون اینترنت همه‌جا پخش می‌شود.
+t-9d9f911b = در “{ $tela }” انتخاب می‌کنید چه چیزی از رایانه بیاید. آنچه رسیده، بدون اینترنت همه‌جا پخش می‌شود.
 
 # pt: Escolher fonte
 # tr: انتخاب منبع
@@ -6220,6 +6244,18 @@ t-855da0be = «تکمیل دیسکوگرافی» در منوی یک هنرمند
 # tr: کل مجموعه‌ی رایانه روی گوشی ظاهر می‌شود و فوراً پخش می‌شود، بدون دانلود قبلی. در خانه فایل اصلی می‌آید؛ بیرون، نسخه‌ی سبک.
 t-5d2e827c = کل مجموعه‌ی رایانه روی گوشی ظاهر می‌شود و فوراً پخش می‌شود، بدون دانلود قبلی. در خانه فایل اصلی می‌آید؛ بیرون، نسخه‌ی سبک.
 
+# pt: A coleção tem {n}.
+# tr: مجموعه {n} دارد.
+t-3b2363be = مجموعه { $n } دارد.
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: پوشه مجموعه خودکار به اشتراک گذاشته می‌شود. در Soulseek، هرکس آنچه دارد را به اشتراک می‌گذارد.
+t-5a8aa9bd = پوشه مجموعه خودکار به اشتراک گذاشته می‌شود. در Soulseek، هرکس آنچه دارد را به اشتراک می‌گذارد.
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: پوشه خالی است. اولین آهنگ را از طریق افزونه یا Soulseek دانلود کنید.
+t-617cf86e = پوشه خالی است. اولین آهنگ را از طریق افزونه یا Soulseek دانلود کنید.
+
 # pt: Amei, na sua biblioteca
 # tr: دوست داشته شد، در کتابخانه شما
 t-5f646ea1 = دوست داشته شد، در کتابخانه شما
@@ -6231,6 +6267,10 @@ t-fb833f42 = ۲۰۰ آهنگ پرشنونده و «موردعلاقه‌ها»ی
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: پرشنونده‌ها و «موردعلاقه‌ها» از قبل در گوشی نگه داشته می‌شوند
 t-e14129e9 = پرشنونده‌ها و «موردعلاقه‌ها» از قبل در گوشی نگه داشته می‌شوند
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: به محض اینکه موسیقی در مجموعه باشد، فقط پخش کنید.
+t-c33c30c9 = به محض اینکه موسیقی در مجموعه باشد، فقط پخش کنید.
 
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: در حال دانلود. در Soulseek ممکن است نوبتش در صف فرد دیگر منتظر بماند.
@@ -6247,6 +6287,14 @@ t-1c12756c = دریافت پیشنهاد
 # pt: Buscar uma música
 # tr: جستجوی آهنگ
 t-f482b982 = جستجوی آهنگ
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: یک آهنگ جست‌وجو کنید و یک نتیجه را دانلود کنید. خودکار به مجموعه می‌آید.
+t-fa3c10dd = یک آهنگ جست‌وجو کنید و یک نتیجه را دانلود کنید. خودکار به مجموعه می‌آید.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: رسید! خط پردازش حدود ۲ دقیقه صبر می‌کند و بعد آن را به مجموعه اضافه می‌کند.
+t-799f8207 = رسید! خط پردازش حدود ۲ دقیقه صبر می‌کند و بعد آن را به مجموعه اضافه می‌کند.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: رسید. خط پردازش دارد مرتبش می‌کند.
@@ -6312,9 +6360,17 @@ t-f9775371 = خط پردازش آنچه را درخواست می‌کنید (س�
 # tr: در «عیب‌یابی اتصال» روی گوشی می‌بینی موسیقی از کدام مسیر می‌رسد و این ماه چقدر داده مصرف کرده.
 t-80dfac8e = در «عیب‌یابی اتصال» روی گوشی می‌بینی موسیقی از کدام مسیر می‌رسد و این ماه چقدر داده مصرف کرده.
 
+# pt: Entrando no Soulseek…
+# tr: در حال ورود به Soulseek…
+t-62fab41c = در حال ورود به Soulseek…
+
 # pt: Equalizador
 # tr: اکوالایزر
 t-cfd3613c = اکوالایزر
+
+# pt: Escolher a pasta
+# tr: انتخاب پوشه
+t-913d3e84 = انتخاب پوشه
 
 # pt: Escolher outra
 # tr: انتخاب دیگری
@@ -6332,6 +6388,18 @@ t-d830bd91 = FLAC تمام صدا را نگه می‌دارد و فضای بیش
 # tr: نصب یک افزونه
 t-8cb7d3d2 = نصب یک افزونه
 
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: برنامه را روی اندروید نصب کنید و روی جفت‌سازی بزنید. کل مجموعه رایانه را بدون دانلود پخش می‌کند.
+t-7842e979 = برنامه را روی اندروید نصب کنید و روی جفت‌سازی بزنید. کل مجموعه رایانه را بدون دانلود پخش می‌کند.
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: پخش شد. کل مجموعه‌تان در نوار کناری است.
+t-a0f85654 = پخش شد. کل مجموعه‌تان در نوار کناری است.
+
+# pt: Lendo a pasta…
+# tr: در حال خواندن پوشه…
+t-d7ebe06b = در حال خواندن پوشه…
+
 # pt: Ler de novo
 # tr: خواندن دوباره
 t-2e9317c5 = خواندن دوباره
@@ -6343,6 +6411,10 @@ t-32b0f706 = متن و صف
 # pt: Ligar a Esteira
 # tr: روشن کردن خط پردازش
 t-da75ad7c = روشن کردن خط پردازش
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: خط پردازش را روشن کنید: آنچه دانلود می‌کنید را به مجموعه اضافه می‌کند.
+t-d143d446 = خط پردازش را روشن کنید: آنچه دانلود می‌کنید را به مجموعه اضافه می‌کند.
 
 # pt: Modo offline
 # tr: حالت آفلاین
@@ -6359,6 +6431,10 @@ t-fcd2c529 = در Spotify موسیقی روی سرورهای آنهاست. ای�
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: در پایان، نسخه‌ای را که به گوشی می‌رود آماده می‌کند. اگر به شما نیاز داشته باشد، درخواست زیر «در انتظار شما» ظاهر می‌شود.
 t-b6925e21 = در پایان، نسخه‌ای را که به گوشی می‌رود آماده می‌کند. اگر به شما نیاز داشته باشد، درخواست زیر «در انتظار شما» ظاهر می‌شود.
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: پوشه {p} پیدا نشد. دیسک را وصل کنید و دوباره بخوانید، یا پوشه دیگری انتخاب کنید.
+t-9d37900f = پوشه { $p } پیدا نشد. دیسک را وصل کنید و دوباره بخوانید، یا پوشه دیگری انتخاب کنید.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: چیزی پیدا نکردید؟ فقط نام هنرمند یا بخشی از عنوان را امتحان کنید. در Wishlist، برنامه گاهی جستجو را برای شما تکرار می‌کند.
@@ -6379,6 +6455,10 @@ t-1d28b035 = رایانه باید روشن و Audiophile باز باشد. تا 
 # pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
 # tr: رایانه پیدا می‌کند، دانلود می‌کند، مرتب می‌کند و پخش می‌کند. گوشی مجموعه‌ی رایانه را از طریق شبکه پخش می‌کند و آهنگ‌هایی را که بیشتر گوش می‌دهی نگه می‌دارد.
 t-174815b3 = رایانه پیدا می‌کند، دانلود می‌کند، مرتب می‌کند و پخش می‌کند. گوشی مجموعه‌ی رایانه را از طریق شبکه پخش می‌کند و آهنگ‌هایی را که بیشتر گوش می‌دهی نگه می‌دارد.
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek قطع است. برای جست‌وجو وصل شوید.
+t-f9983ef6 = Soulseek قطع است. برای جست‌وجو وصل شوید.
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek ورود را رد کرد: {m}
@@ -6404,6 +6484,10 @@ t-c2d43e1b = نام حساب شما عمومی است. دیگران فقط مو�
 # tr: خط پردازش چه کاری انجام می‌دهد
 t-ec81ed7a = خط پردازش چه کاری انجام می‌دهد
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: آنچه کم است در فهرست پخش علامت می‌خورد و «دانلود مواردِ کم» همه را یک‌جا می‌خواهد.
+t-eff7767a = آنچه کم است در فهرست پخش علامت می‌خورد و «دانلود مواردِ کم» همه را یک‌جا می‌خواهد.
+
 # pt: O que são os plugins
 # tr: افزونه‌ها چه هستند
 t-5ef8dcf5 = افزونه‌ها چه هستند
@@ -6416,9 +6500,21 @@ t-b1149a2f = Soulseek چیست
 # tr: دکمه‌های نوار پایین
 t-e7fffd3f = دکمه‌های نوار پایین
 
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: افزونه‌ها جای دیگری جست‌وجو می‌کنند. برنامه هیچ‌کدام را همراه ندارد: فقط افزونه‌های کسانی را نصب کنید که به آن‌ها اعتماد دارید.
+t-853e3731 = افزونه‌ها جای دیگری جست‌وجو می‌کنند. برنامه هیچ‌کدام را همراه ندارد: فقط افزونه‌های کسانی را نصب کنید که به آن‌ها اعتماد دارید.
+
 # pt: Ouvir no celular sem baixar
 # tr: گوش دادن در گوشی بدون دانلود
 t-dcb892e7 = گوش دادن در گوشی بدون دانلود
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: وقتی جفت شد، گوشی کل مجموعه رایانه را در خانه یا بیرون پخش می‌کند، بدون دانلود قبلی.
+t-bf69f401 = وقتی جفت شد، گوشی کل مجموعه رایانه را در خانه یا بیرون پخش می‌کند، بدون دانلود قبلی.
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: جفت شد. روی گوشی هر آهنگی را بزنید: فوراً از رایانه می‌آید.
+t-daceb3e7 = جفت شد. روی گوشی هر آهنگی را بزنید: فوراً از رایانه می‌آید.
 
 # pt: Parear o celular
 # tr: جفت‌سازی گوشی
@@ -6448,6 +6544,10 @@ t-a7a642a0 = رادیوی آهنگ
 # tr: دنبال کردن هنرمندان
 t-9ff8fa1d = دنبال کردن هنرمندان
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: هنوز موسیقی ندارید؟ اولین را از طریق Soulseek یا افزونه دانلود کنید.
+t-11e1829a = هنوز موسیقی ندارید؟ اولین را از طریق Soulseek یا افزونه دانلود کنید.
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6464,6 +6564,10 @@ t-66958387 = همین حالا امتحان کن
 # tr: همین حالا پخش کن
 t-b70ab696 = همین حالا پخش کن
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: اولین را پخش کنید. بعد دابل‌کلیک روی هر قطعه کافی است.
+t-8da10541 = اولین را پخش کنید. بعد دابل‌کلیک روی هر قطعه کافی است.
+
 # pt: Trocar a pasta
 # tr: تغییر پوشه
 t-a02ffebe = تغییر پوشه
@@ -6471,6 +6575,10 @@ t-a02ffebe = تغییر پوشه
 # pt: Trocar de conta
 # tr: تعویض حساب
 t-ba4ccb02 = تعویض حساب
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: هرچه دانلود می‌کنید از اینجا رد می‌شود: خط پردازش بررسی می‌کند، نام‌ها را درست می‌کند و به مجموعه می‌افزاید.
+t-af8f8d9f = هرچه دانلود می‌کنید از اینجا رد می‌شود: خط پردازش بررسی می‌کند، نام‌ها را درست می‌کند و به مجموعه می‌افزاید.
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: یک دستگاه می‌خواهد وارد شود. نام را بررسی کنید و اجازه دهید.
@@ -6491,6 +6599,10 @@ t-62b50240 = دیدن در خط پردازش
 # pt: Ver os aparelhos
 # tr: دیدن دستگاه‌ها
 t-21418bb7 = دیدن دستگاه‌ها
+
+# pt: Você disse que não usa o celular com o app.
+# tr: گفته بودید گوشی را با برنامه استفاده نمی‌کنید.
+t-70d188d7 = گفته بودید گوشی را با برنامه استفاده نمی‌کنید.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: شبکه‌ای است که در آن مردم مجموعه‌های خودشان را با هم عوض می‌کنند. کاتالوگ مرکزی وجود ندارد: هر نتیجه فایلی روی کامپیوتر کسی است.
@@ -7889,9 +8001,17 @@ t-350315b8 = به Audiophile خوش آمدید
 # tr: شروع
 t-4fbc898c = شروع
 
+# pt: Começar a ouvir
+# tr: شروع به گوش دادن
+t-a18b779a = شروع به گوش دادن
+
 # pt: Continuar
 # tr: ادامه
 t-b9c116de = ادامه
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: پوشه موسیقی‌تان را انتخاب کنید. هنوز ندارید؟ رد کنید: بلافاصله بعدش برنامه در دانلود کمک می‌کند.
+t-591116da = پوشه موسیقی‌تان را انتخاب کنید. هنوز ندارید؟ رد کنید: بلافاصله بعدش برنامه در دانلود کمک می‌کند.
 
 # pt: IDIOMA
 # tr: زبان
@@ -10981,6 +11101,10 @@ t-63002950 = باز کردن آموزش
 # tr: مرتب کردن
 t-9c3f5cfd = مرتب کردن
 
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: تا وقتی اولین آهنگ پخش شود. برنامه خودش کارهای انجام‌شده را علامت می‌زند.
+t-9245fca0 = تا وقتی اولین آهنگ پخش شود. برنامه خودش کارهای انجام‌شده را علامت می‌زند.
+
 # pt: Contar
 # tr: بازخورد
 t-f5d5f602 = بازخورد
@@ -11001,9 +11125,25 @@ t-904f0a12 = انجام شد
 # tr: جفت نکرده‌اید؟ هر دو را در یک Wi-Fi نگه دارید، با برنامه باز روی هر دو، و یک کد جدید بسازید.
 t-f70f89b0 = جفت نکرده‌اید؟ هر دو را در یک Wi-Fi نگه دارید، با برنامه باز روی هر دو، و یک کد جدید بسازید.
 
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: پخش نمی‌شود؟ صدا و خروجی صدا را در گوشه نوار پایین بررسی کنید.
+t-273460b4 = پخش نمی‌شود؟ صدا و خروجی صدا را در گوشه نوار پایین بررسی کنید.
+
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: برنامه فایل پخش می‌کند: فایل‌های شما، یا آنچه برایتان دانلود می‌کند.
+t-dc370977 = برنامه فایل پخش می‌کند: فایل‌های شما، یا آنچه برایتان دانلود می‌کند.
+
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: گوشی کل مجموعه‌ات را بدون دانلود پخش می‌کند و آهنگ‌هایی را که بیشتر گوش می‌دهی نگه می‌دارد.
 t-5b505ee1 = گوشی کل مجموعه‌ات را بدون دانلود پخش می‌کند و آهنگ‌هایی را که بیشتر گوش می‌دهی نگه می‌دارد.
+
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: صدا همان‌طور که در فایل است بیرون می‌آید، بدون هیچ واسطه‌ای.
+t-be8d73dc = صدا همان‌طور که در فایل است بیرون می‌آید، بدون هیچ واسطه‌ای.
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: آموزش شما را تا پخش اولین آهنگ همراهی می‌کند.
+t-0e82144e = آموزش شما را تا پخش اولین آهنگ همراهی می‌کند.
 
 # pt: Passo {a} de {b}
 # tr: مرحله {a} از {b}
@@ -11012,6 +11152,10 @@ t-ac29b8ed = مرحله { $a } از { $b }
 # pt: Precisa de atenção
 # tr: نیاز به توجه دارد
 t-00d400fa = نیاز به توجه دارد
+
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: تمام. هر وقت خواستید می‌توانید هر مرحله را دوباره ببینید.
+t-f6a053a8 = تمام. هر وقت خواستید می‌توانید هر مرحله را دوباره ببینید.
 
 # pt: Próximo passo
 # tr: مرحله بعدی
@@ -11025,9 +11169,17 @@ t-f7e1d734 = رد شد
 # tr: برای شروع کمک می‌خواهید؟
 t-79879d6f = برای شروع کمک می‌خواهید؟
 
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: بدون موسیقی و بدون حساب؟ Soulseek رایگان است و فقط نام و رمز عبور می‌خواهد.
+t-f982e3ad = بدون موسیقی و بدون حساب؟ Soulseek رایگان است و فقط نام و رمز عبور می‌خواهد.
+
 # pt: Sua música
 # tr: موسیقی شما
 t-c9c4b5b6 = موسیقی شما
+
+# pt: Tocar a primeira
+# tr: اولین را پخش کنید
+t-94d77290 = اولین را پخش کنید
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: در یک مرحله گیر کردید؟ بگویید کجا: کمک می‌کند برای کسانی که بعد می‌آیند درست شود.
@@ -11036,6 +11188,10 @@ t-0ddb4146 = در یک مرحله گیر کردید؟ بگویید کجا: کم�
 # pt: Ver o tutorial
 # tr: دیدن آموزش
 t-b59cca73 = دیدن آموزش
+
+# pt: Ver os passos
+# tr: دیدن مراحل
+t-2c6cf72b = دیدن مراحل
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: {a} از {b} مرحله آموزش را انجام داده‌اید.

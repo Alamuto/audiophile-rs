@@ -844,6 +844,14 @@ t-3ced99fa = Acesso concedido · { $n } faixas
 # tr: Ler o QR do PC
 t-0cce3bfe = Ler o QR do PC
 
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: No PC, abra Dispositivos e leia aqui o código que aparece lá: toda a biblioteca dele passa a tocar neste telemóvel.
+t-ab56ed8b = No PC, abra Dispositivos e leia aqui o código que aparece lá: toda a biblioteca dele passa a tocar neste telemóvel.
+
+# pt: Não tenho
+# tr: Não tenho
+t-617ad59e = Não tenho
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: O Audiophile reproduz os ficheiros que estão no dispositivo, na qualidade original, sem anúncios e sem internet. Permita que leia a pasta Música.
 t-874d80ea = O Audiophile reproduz os ficheiros que estão no dispositivo, na qualidade original, sem anúncios e sem internet. Permita que leia a pasta Música.
@@ -2340,6 +2348,10 @@ t-38bfb2c3 = Abrir o PC
 # tr: As 200 mais ouvidas e as “Favoritas” ficam guardadas no telemóvel, em boa qualidade, e tocam até no avião. “Transferir para o telemóvel”, no menu de um álbum ou de uma música, guarda mais.
 t-b24c635f = As 200 mais ouvidas e as “Favoritas” ficam guardadas no telemóvel, em boa qualidade, e tocam até no avião. “Transferir para o telemóvel”, no menu de um álbum ou de uma música, guarda mais.
 
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: Até a primeira faixa tocar aqui. A app assinala sozinha o que já está feito.
+t-35cd1a86 = Até a primeira faixa tocar aqui. A app assinala sozinha o que já está feito.
+
 # pt: Chamando o PC…
 # tr: A contactar o PC…
 t-7aa4443c = A contactar o PC…
@@ -2367,6 +2379,10 @@ t-483b3936 = No PC, abre Dispositivos. Depois lê daqui o código que aparece l�
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: Não começa? Vê se o PC está ligado, com o Audiophile aberto, e se os dois estão na mesma rede Wi-Fi.
 t-6f24c95a = Não começa? Vê se o PC está ligado, com o Audiophile aberto, e se os dois estão na mesma rede Wi-Fi.
+
+# pt: Não tenho o app no PC
+# tr: Não tenho a app no PC
+t-4934b6c0 = Não tenho a app no PC
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: Não toca? Verifique se o PC está ligado, com o Audiophile aberto.
@@ -2483,6 +2499,14 @@ t-94a8fbc0 = Com a opção desligada, chega ao PC e ouve-se daqui sem ocupar esp
 # pt: Discografia
 # tr: Discografia
 t-539b4ff1 = Discografia
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: Em “{tela}”, escolha o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, em qualidade mais leve.
+t-06b679a4 = Em “{ $tela }”, escolha o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, em qualidade mais leve.
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: Em “{tela}”, escolha o que vem do PC. O que já chegou toca em qualquer lado, sem internet.
+t-9d9f911b = Em “{ $tela }”, escolha o que vem do PC. O que já chegou toca em qualquer lado, sem internet.
 
 # pt: Escolher fonte
 # tr: Escolher fonte
@@ -6220,6 +6244,18 @@ t-855da0be = «Completar a discografia», no menu de um artista, mostra os álbu
 # tr: A coleção inteira do PC aparece no telemóvel e toca logo, sem transferir antes. Em casa vai o ficheiro original; fora, uma versão leve.
 t-5d2e827c = A coleção inteira do PC aparece no telemóvel e toca logo, sem transferir antes. Em casa vai o ficheiro original; fora, uma versão leve.
 
+# pt: A coleção tem {n}.
+# tr: A biblioteca tem {n}.
+t-3b2363be = A biblioteca tem { $n }.
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: A pasta da biblioteca é partilhada automaticamente. No Soulseek, cada um partilha o que tem.
+t-5a8aa9bd = A pasta da biblioteca é partilhada automaticamente. No Soulseek, cada um partilha o que tem.
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: A pasta está vazia. Transfira a primeira faixa através de um plugin ou do Soulseek.
+t-617cf86e = A pasta está vazia. Transfira a primeira faixa através de um plugin ou do Soulseek.
+
 # pt: Amei, na sua biblioteca
 # tr: Favorita, na tua biblioteca
 t-5f646ea1 = Favorita, na tua biblioteca
@@ -6231,6 +6267,10 @@ t-fb833f42 = As 200 músicas mais ouvidas e as “Adoro” ficam guardadas no te
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: As mais ouvidas e as “Favoritas” já ficam no telemóvel
 t-e14129e9 = As mais ouvidas e as “Favoritas” já ficam no telemóvel
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: Assim que houver música na biblioteca, basta tocar.
+t-c33c30c9 = Assim que houver música na biblioteca, basta tocar.
 
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: A transferir. No Soulseek, pode ter de esperar a vez na fila da pessoa.
@@ -6247,6 +6287,14 @@ t-1c12756c = Obter a sugestão
 # pt: Buscar uma música
 # tr: Pesquisar uma música
 t-f482b982 = Pesquisar uma música
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Pesquise uma faixa e transfira um resultado. Entra sozinha na biblioteca.
+t-fa3c10dd = Pesquise uma faixa e transfira um resultado. Entra sozinha na biblioteca.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: Chegou! A Pipeline espera uns 2 minutos e depois coloca-a na biblioteca.
+t-799f8207 = Chegou! A Pipeline espera uns 2 minutos e depois coloca-a na biblioteca.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Chegou. A Pipeline está a arrumar.
@@ -6312,9 +6360,17 @@ t-f9775371 = Ela procura o que você pede (no site da ligação, nos plugins e n
 # tr: Em “Diagnóstico da ligação”, no telemóvel, pode ver por onde chega a música e quantos dados gastou este mês.
 t-80dfac8e = Em “Diagnóstico da ligação”, no telemóvel, pode ver por onde chega a música e quantos dados gastou este mês.
 
+# pt: Entrando no Soulseek…
+# tr: A entrar no Soulseek…
+t-62fab41c = A entrar no Soulseek…
+
 # pt: Equalizador
 # tr: Equalizador
 t-cfd3613c = Equalizador
+
+# pt: Escolher a pasta
+# tr: Escolher a pasta
+t-913d3e84 = Escolher a pasta
 
 # pt: Escolher outra
 # tr: Escolher outra
@@ -6332,6 +6388,18 @@ t-d830bd91 = O FLAC guarda o som inteiro e ocupa mais. O MP3 de 320 já soa muit
 # tr: Instalar um plugin
 t-8cb7d3d2 = Instalar um plugin
 
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Instale a app no Android e toque em Emparelhar. Toca a biblioteca inteira do PC, sem transferir.
+t-7842e979 = Instale a app no Android e toque em Emparelhar. Toca a biblioteca inteira do PC, sem transferir.
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Já tocou. A sua biblioteca inteira fica na barra lateral.
+t-a0f85654 = Já tocou. A sua biblioteca inteira fica na barra lateral.
+
+# pt: Lendo a pasta…
+# tr: A ler a pasta…
+t-d7ebe06b = A ler a pasta…
+
 # pt: Ler de novo
 # tr: Ler de novo
 t-2e9317c5 = Ler de novo
@@ -6343,6 +6411,10 @@ t-32b0f706 = Letra e fila
 # pt: Ligar a Esteira
 # tr: Ligar a Pipeline
 t-da75ad7c = Ligar a Pipeline
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Ligue a Pipeline: é ela que coloca na biblioteca o que transferir.
+t-d143d446 = Ligue a Pipeline: é ela que coloca na biblioteca o que transferir.
 
 # pt: Modo offline
 # tr: Modo offline
@@ -6359,6 +6431,10 @@ t-fcd2c529 = No Spotify a música fica no servidor deles. Aqui é tua: são fich
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: No fim, prepara a cópia que vai para o telemóvel. Se precisar de ti, o pedido aparece em «À sua espera».
 t-b6925e21 = No fim, prepara a cópia que vai para o telemóvel. Se precisar de ti, o pedido aparece em «À sua espera».
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: Não encontrei a pasta {p}. Ligue o disco e leia de novo, ou escolha outra.
+t-9d37900f = Não encontrei a pasta { $p }. Ligue o disco e leia de novo, ou escolha outra.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Não encontraste? Tenta só o artista, ou só parte do título. Na Wishlist, a app repete a pesquisa por ti de vez em quando.
@@ -6379,6 +6455,10 @@ t-1d28b035 = O PC tem de estar ligado, com o Audiophile aberto. Enquanto estiver
 # pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
 # tr: O PC procura, transfere, organiza e toca. O telemóvel toca a coleção do PC pela rede e guarda as que mais ouve.
 t-174815b3 = O PC procura, transfere, organiza e toca. O telemóvel toca a coleção do PC pela rede e guarda as que mais ouve.
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: O Soulseek está desligado. Ligue-o para pesquisar.
+t-f9983ef6 = O Soulseek está desligado. Ligue-o para pesquisar.
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: O Soulseek recusou o início de sessão: {m}
@@ -6404,6 +6484,10 @@ t-c2d43e1b = O nome da sua conta é público. Os outros veem apenas as músicas 
 # tr: O que faz a Pipeline
 t-ec81ed7a = O que faz a Pipeline
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: O que faltar fica assinalado na lista de reprodução, e “Transferir o que falta” pede tudo de uma vez.
+t-eff7767a = O que faltar fica assinalado na lista de reprodução, e “Transferir o que falta” pede tudo de uma vez.
+
 # pt: O que são os plugins
 # tr: O que são os plugins
 t-5ef8dcf5 = O que são os plugins
@@ -6416,9 +6500,21 @@ t-b1149a2f = O que é o Soulseek
 # tr: Os botões na barra de baixo
 t-e7fffd3f = Os botões na barra de baixo
 
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Os plugins procuram noutros locais. A app não inclui nenhum: instale apenas os de quem confia.
+t-853e3731 = Os plugins procuram noutros locais. A app não inclui nenhum: instale apenas os de quem confia.
+
 # pt: Ouvir no celular sem baixar
 # tr: Ouvir no telemóvel sem transferir
 t-dcb892e7 = Ouvir no telemóvel sem transferir
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Emparelhado, o telemóvel toca a biblioteca inteira do PC, em casa ou fora, sem transferir antes.
+t-bf69f401 = Emparelhado, o telemóvel toca a biblioteca inteira do PC, em casa ou fora, sem transferir antes.
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Emparelhado. No telemóvel, toque em qualquer faixa: vem do PC de imediato.
+t-daceb3e7 = Emparelhado. No telemóvel, toque em qualquer faixa: vem do PC de imediato.
 
 # pt: Parear o celular
 # tr: Emparelhar o telemóvel
@@ -6448,6 +6544,10 @@ t-a7a642a0 = Rádio da música
 # tr: Seguir artistas
 t-9ff8fa1d = Seguir artistas
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: Ainda sem música? Transfira a primeira pelo Soulseek ou por um plugin.
+t-11e1829a = Ainda sem música? Transfira a primeira pelo Soulseek ou por um plugin.
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6464,6 +6564,10 @@ t-66958387 = Tentar agora
 # tr: Tocar agora
 t-b70ab696 = Tocar agora
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Toque a primeira. Depois, basta um duplo clique em qualquer faixa.
+t-8da10541 = Toque a primeira. Depois, basta um duplo clique em qualquer faixa.
+
 # pt: Trocar a pasta
 # tr: Trocar a pasta
 t-a02ffebe = Trocar a pasta
@@ -6471,6 +6575,10 @@ t-a02ffebe = Trocar a pasta
 # pt: Trocar de conta
 # tr: Trocar de conta
 t-ba4ccb02 = Trocar de conta
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Tudo o que transferir passa por aqui: a Pipeline verifica, corrige os nomes e coloca na biblioteca.
+t-af8f8d9f = Tudo o que transferir passa por aqui: a Pipeline verifica, corrige os nomes e coloca na biblioteca.
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Um aparelho está a pedir para entrar. Confirma o nome e permite.
@@ -6491,6 +6599,10 @@ t-62b50240 = Ver na Pipeline
 # pt: Ver os aparelhos
 # tr: Ver os aparelhos
 t-21418bb7 = Ver os aparelhos
+
+# pt: Você disse que não usa o celular com o app.
+# tr: Disse que não usa o telemóvel com a app.
+t-70d188d7 = Disse que não usa o telemóvel com a app.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: É uma rede onde as pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um ficheiro no computador de alguém.
@@ -7889,9 +8001,17 @@ t-350315b8 = Bem-vindo ao Audiophile
 # tr: Começar
 t-4fbc898c = Começar
 
+# pt: Começar a ouvir
+# tr: Começar a ouvir
+t-a18b779a = Começar a ouvir
+
 # pt: Continuar
 # tr: Continuar
 t-b9c116de = Continuar
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Salte: logo a seguir, a app ajuda a transferir.
+t-591116da = Escolha a pasta das suas músicas. Ainda não tem nenhuma? Salte: logo a seguir, a app ajuda a transferir.
 
 # pt: IDIOMA
 # tr: IDIOMA
@@ -10981,6 +11101,10 @@ t-63002950 = Abrir o tutorial
 # tr: Arrumar
 t-9c3f5cfd = Arrumar
 
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: Até a primeira faixa tocar. A app assinala sozinha o que já está feito.
+t-9245fca0 = Até a primeira faixa tocar. A app assinala sozinha o que já está feito.
+
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
@@ -11001,9 +11125,25 @@ t-904f0a12 = Feito
 # tr: Não emparelhaste? Deixa os dois na mesma rede Wi-Fi, com a app aberta nos dois, e gera um código novo.
 t-f70f89b0 = Não emparelhaste? Deixa os dois na mesma rede Wi-Fi, com a app aberta nos dois, e gera um código novo.
 
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: Não tocou? Veja o volume e a saída de áudio, no canto da barra inferior.
+t-273460b4 = Não tocou? Veja o volume e a saída de áudio, no canto da barra inferior.
+
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: A app toca ficheiros: os seus, ou os que transferir para si.
+t-dc370977 = A app toca ficheiros: os seus, ou os que transferir para si.
+
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: O telemóvel toca a sua coleção inteira, sem transferir, e guarda as que mais ouve.
 t-5b505ee1 = O telemóvel toca a sua coleção inteira, sem transferir, e guarda as que mais ouve.
+
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: O som sai tal como está no ficheiro, sem nada pelo meio.
+t-be8d73dc = O som sai tal como está no ficheiro, sem nada pelo meio.
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: O tutorial leva-o até a primeira faixa tocar.
+t-0e82144e = O tutorial leva-o até a primeira faixa tocar.
 
 # pt: Passo {a} de {b}
 # tr: Passo {a} de {b}
@@ -11012,6 +11152,10 @@ t-ac29b8ed = Passo { $a } de { $b }
 # pt: Precisa de atenção
 # tr: Precisa de atenção
 t-00d400fa = Precisa de atenção
+
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: Pronto. Pode rever qualquer passo quando quiser.
+t-f6a053a8 = Pronto. Pode rever qualquer passo quando quiser.
 
 # pt: Próximo passo
 # tr: Próximo passo
@@ -11025,9 +11169,17 @@ t-f7e1d734 = Saltado
 # tr: Queres uma ajuda para começar?
 t-79879d6f = Queres uma ajuda para começar?
 
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: Sem música e sem conta? O Soulseek é gratuito e pede apenas um nome e uma palavra-passe.
+t-f982e3ad = Sem música e sem conta? O Soulseek é gratuito e pede apenas um nome e uma palavra-passe.
+
 # pt: Sua música
 # tr: A sua música
 t-c9c4b5b6 = A sua música
+
+# pt: Tocar a primeira
+# tr: Tocar a primeira
+t-94d77290 = Tocar a primeira
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Ficaste preso em algum passo? Diz onde: ajuda a arrumar para quem vier depois.
@@ -11036,6 +11188,10 @@ t-0ddb4146 = Ficaste preso em algum passo? Diz onde: ajuda a arrumar para quem v
 # pt: Ver o tutorial
 # tr: Ver o tutorial
 t-b59cca73 = Ver o tutorial
+
+# pt: Ver os passos
+# tr: Ver os passos
+t-2c6cf72b = Ver os passos
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Já fizeste {a} de {b} passos do tutorial.

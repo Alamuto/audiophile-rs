@@ -844,6 +844,14 @@ t-3ced99fa = Đã cấp quyền truy cập · { $n } bài hát
 # tr: Quét mã QR của PC
 t-0cce3bfe = Quét mã QR của PC
 
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: Trên PC, mở Thiết bị và đọc tại đây mã hiển thị ở đó: toàn bộ bộ sưu tập của anh ấy sẽ phát trên điện thoại này.
+t-ab56ed8b = Trên PC, mở Thiết bị và đọc tại đây mã hiển thị ở đó: toàn bộ bộ sưu tập của anh ấy sẽ phát trên điện thoại này.
+
+# pt: Não tenho
+# tr: Không có
+t-617ad59e = Không có
+
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile phát các tệp có trên thiết bị của bạn, ở chất lượng gốc, không quảng cáo và không cần internet. Hãy cho phép ứng dụng đọc thư mục Nhạc.
 t-874d80ea = Audiophile phát các tệp có trên thiết bị của bạn, ở chất lượng gốc, không quảng cáo và không cần internet. Hãy cho phép ứng dụng đọc thư mục Nhạc.
@@ -2340,6 +2348,10 @@ t-38bfb2c3 = Mở PC
 # tr: 200 bài nghe nhiều nhất và bài “Đã yêu thích” được giữ trên điện thoại, chất lượng tốt, và phát được cả khi trên máy bay. “Tải về điện thoại” trong menu album hoặc bài hát sẽ giữ thêm.
 t-b24c635f = 200 bài nghe nhiều nhất và bài “Đã yêu thích” được giữ trên điện thoại, chất lượng tốt, và phát được cả khi trên máy bay. “Tải về điện thoại” trong menu album hoặc bài hát sẽ giữ thêm.
 
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: Cho đến khi bài đầu tiên phát ở đây. Ứng dụng tự đánh dấu những gì đã xong.
+t-35cd1a86 = Cho đến khi bài đầu tiên phát ở đây. Ứng dụng tự đánh dấu những gì đã xong.
+
 # pt: Chamando o PC…
 # tr: Đang liên hệ với PC…
 t-7aa4443c = Đang liên hệ với PC…
@@ -2367,6 +2379,10 @@ t-483b3936 = Trên PC, mở Thiết bị. Sau đó quét từ đây mã hiện �
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: Không bắt đầu được? Kiểm tra PC đã bật và Audiophile đang mở, và cả hai ở cùng mạng Wi-Fi.
 t-6f24c95a = Không bắt đầu được? Kiểm tra PC đã bật và Audiophile đang mở, và cả hai ở cùng mạng Wi-Fi.
+
+# pt: Não tenho o app no PC
+# tr: Tôi không có ứng dụng trên PC
+t-4934b6c0 = Tôi không có ứng dụng trên PC
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: Không phát được? Hãy kiểm tra PC đang bật và Audiophile đang mở.
@@ -2483,6 +2499,14 @@ t-94a8fbc0 = Khi tắt, bài sẽ về PC và bạn nghe từ đây mà không c
 # pt: Discografia
 # tr: Danh sách đĩa nhạc
 t-539b4ff1 = Danh sách đĩa nhạc
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: Trong “{tela}”, bạn chọn những gì được lưu để phát khi không có mạng. Ngoài nhà, phần còn lại vẫn phát, ở chất lượng nhẹ hơn.
+t-06b679a4 = Trong “{ $tela }”, bạn chọn những gì được lưu để phát khi không có mạng. Ngoài nhà, phần còn lại vẫn phát, ở chất lượng nhẹ hơn.
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: Trong “{tela}”, bạn chọn những gì đến từ PC. Những gì đã đến thì phát được ở mọi nơi, không cần mạng.
+t-9d9f911b = Trong “{ $tela }”, bạn chọn những gì đến từ PC. Những gì đã đến thì phát được ở mọi nơi, không cần mạng.
 
 # pt: Escolher fonte
 # tr: Chọn nguồn
@@ -6220,6 +6244,18 @@ t-855da0be = "Bổ sung danh sách đĩa nhạc" trong menu của nghệ sĩ s�
 # tr: Toàn bộ bộ sưu tập PC hiện trên điện thoại và phát ngay, không cần tải trước. Ở nhà sẽ dùng tệp gốc; ở ngoài, dùng bản nhẹ.
 t-5d2e827c = Toàn bộ bộ sưu tập PC hiện trên điện thoại và phát ngay, không cần tải trước. Ở nhà sẽ dùng tệp gốc; ở ngoài, dùng bản nhẹ.
 
+# pt: A coleção tem {n}.
+# tr: Bộ sưu tập có {n}.
+t-3b2363be = Bộ sưu tập có { $n }.
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: Thư mục bộ sưu tập được chia sẻ tự động. Trên Soulseek, mỗi người chia sẻ những gì mình có.
+t-5a8aa9bd = Thư mục bộ sưu tập được chia sẻ tự động. Trên Soulseek, mỗi người chia sẻ những gì mình có.
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: Thư mục trống. Hãy tải bài đầu tiên qua plugin hoặc Soulseek.
+t-617cf86e = Thư mục trống. Hãy tải bài đầu tiên qua plugin hoặc Soulseek.
+
 # pt: Amei, na sua biblioteca
 # tr: Đã yêu thích, trong thư viện của bạn
 t-5f646ea1 = Đã yêu thích, trong thư viện của bạn
@@ -6231,6 +6267,10 @@ t-fb833f42 = 200 bài nghe nhiều nhất và các bài “Đã thích” đư�
 # pt: As mais ouvidas e as “Amei” já ficam no celular
 # tr: Bài nghe nhiều nhất và bài “Đã yêu thích” đã được giữ trên điện thoại
 t-e14129e9 = Bài nghe nhiều nhất và bài “Đã yêu thích” đã được giữ trên điện thoại
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: Khi có nhạc trong bộ sưu tập, chỉ cần phát.
+t-c33c30c9 = Khi có nhạc trong bộ sưu tập, chỉ cần phát.
 
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: Đang tải. Trên Soulseek, có thể phải chờ đến lượt trong hàng đợi của người kia.
@@ -6247,6 +6287,14 @@ t-1c12756c = Lấy gợi ý
 # pt: Buscar uma música
 # tr: Tìm một bài hát
 t-f482b982 = Tìm một bài hát
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Tìm một bài và tải một kết quả. Bài đó tự vào bộ sưu tập.
+t-fa3c10dd = Tìm một bài và tải một kết quả. Bài đó tự vào bộ sưu tập.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: Đã tới! Pipeline chờ khoảng 2 phút rồi đưa vào bộ sưu tập.
+t-799f8207 = Đã tới! Pipeline chờ khoảng 2 phút rồi đưa vào bộ sưu tập.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Đã đến. Pipeline đang sắp xếp lại.
@@ -6312,9 +6360,17 @@ t-f9775371 = Nó tìm những gì bạn yêu cầu (trang của liên kết, plu
 # tr: Trong “Chẩn đoán kết nối” trên điện thoại, bạn xem được nhạc đến qua đường nào và tháng này đã dùng bao nhiêu dữ liệu.
 t-80dfac8e = Trong “Chẩn đoán kết nối” trên điện thoại, bạn xem được nhạc đến qua đường nào và tháng này đã dùng bao nhiêu dữ liệu.
 
+# pt: Entrando no Soulseek…
+# tr: Đang đăng nhập Soulseek…
+t-62fab41c = Đang đăng nhập Soulseek…
+
 # pt: Equalizador
 # tr: Bộ cân bằng âm
 t-cfd3613c = Bộ cân bằng âm
+
+# pt: Escolher a pasta
+# tr: Chọn thư mục
+t-913d3e84 = Chọn thư mục
 
 # pt: Escolher outra
 # tr: Chọn cái khác
@@ -6332,6 +6388,18 @@ t-d830bd91 = FLAC giữ toàn bộ âm thanh và chiếm nhiều dung lượng h
 # tr: Cài một plugin
 t-8cb7d3d2 = Cài một plugin
 
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Cài ứng dụng trên Android và chạm Ghép đôi. Ứng dụng phát toàn bộ bộ sưu tập của PC, không cần tải.
+t-7842e979 = Cài ứng dụng trên Android và chạm Ghép đôi. Ứng dụng phát toàn bộ bộ sưu tập của PC, không cần tải.
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Đã phát rồi. Toàn bộ bộ sưu tập của bạn nằm ở thanh bên.
+t-a0f85654 = Đã phát rồi. Toàn bộ bộ sưu tập của bạn nằm ở thanh bên.
+
+# pt: Lendo a pasta…
+# tr: Đang đọc thư mục…
+t-d7ebe06b = Đang đọc thư mục…
+
 # pt: Ler de novo
 # tr: Đọc lại
 t-2e9317c5 = Đọc lại
@@ -6343,6 +6411,10 @@ t-32b0f706 = Lời bài hát và hàng đợi
 # pt: Ligar a Esteira
 # tr: Bật Pipeline
 t-da75ad7c = Bật Pipeline
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Bật Pipeline: nó sẽ đưa những gì bạn tải vào bộ sưu tập.
+t-d143d446 = Bật Pipeline: nó sẽ đưa những gì bạn tải vào bộ sưu tập.
 
 # pt: Modo offline
 # tr: Chế độ ngoại tuyến
@@ -6359,6 +6431,10 @@ t-fcd2c529 = Trên Spotify, nhạc nằm trên máy chủ của họ. Ở đây 
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Cuối cùng, nó chuẩn bị bản sao sẽ gửi đến điện thoại. Nếu cần bạn, yêu cầu sẽ hiện ở "Đang chờ bạn".
 t-b6925e21 = Cuối cùng, nó chuẩn bị bản sao sẽ gửi đến điện thoại. Nếu cần bạn, yêu cầu sẽ hiện ở "Đang chờ bạn".
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: Không tìm thấy thư mục {p}. Kết nối ổ đĩa rồi đọc lại, hoặc chọn thư mục khác.
+t-9d37900f = Không tìm thấy thư mục { $p }. Kết nối ổ đĩa rồi đọc lại, hoặc chọn thư mục khác.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Không tìm thấy? Thử chỉ tên nghệ sĩ, hoặc một phần tên bài. Trong Wishlist, ứng dụng sẽ lặp lại tìm kiếm cho bạn thỉnh thoảng.
@@ -6379,6 +6455,10 @@ t-1d28b035 = PC cần bật và Audiophile đang mở. Khi ứng dụng mở, m�
 # pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
 # tr: PC tìm, tải, sắp xếp và phát. Điện thoại phát bộ sưu tập của PC qua mạng và giữ các bài bạn nghe nhiều nhất.
 t-174815b3 = PC tìm, tải, sắp xếp và phát. Điện thoại phát bộ sưu tập của PC qua mạng và giữ các bài bạn nghe nhiều nhất.
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek đã ngắt kết nối. Kết nối để tìm kiếm.
+t-f9983ef6 = Soulseek đã ngắt kết nối. Kết nối để tìm kiếm.
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek từ chối đăng nhập: {m}
@@ -6404,6 +6484,10 @@ t-c2d43e1b = Tên tài khoản của bạn là công khai. Người khác chỉ 
 # tr: Pipeline làm gì
 t-ec81ed7a = Pipeline làm gì
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: Những gì thiếu sẽ được đánh dấu trong danh sách phát, và “Tải phần còn thiếu” sẽ yêu cầu tất cả cùng lúc.
+t-eff7767a = Những gì thiếu sẽ được đánh dấu trong danh sách phát, và “Tải phần còn thiếu” sẽ yêu cầu tất cả cùng lúc.
+
 # pt: O que são os plugins
 # tr: Plugin là gì
 t-5ef8dcf5 = Plugin là gì
@@ -6416,9 +6500,21 @@ t-b1149a2f = Soulseek là gì
 # tr: Các nút ở thanh dưới
 t-e7fffd3f = Các nút ở thanh dưới
 
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Plugin tìm kiếm ở nơi khác. Ứng dụng không kèm theo plugin nào: chỉ cài plugin của người bạn tin tưởng.
+t-853e3731 = Plugin tìm kiếm ở nơi khác. Ứng dụng không kèm theo plugin nào: chỉ cài plugin của người bạn tin tưởng.
+
 # pt: Ouvir no celular sem baixar
 # tr: Nghe trên điện thoại mà không cần tải
 t-dcb892e7 = Nghe trên điện thoại mà không cần tải
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Sau khi ghép đôi, điện thoại phát toàn bộ bộ sưu tập của PC, ở nhà hay ở ngoài, mà không cần tải trước.
+t-bf69f401 = Sau khi ghép đôi, điện thoại phát toàn bộ bộ sưu tập của PC, ở nhà hay ở ngoài, mà không cần tải trước.
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Đã ghép đôi. Trên điện thoại, chạm vào bất kỳ bài nào: nó đến từ PC ngay lập tức.
+t-daceb3e7 = Đã ghép đôi. Trên điện thoại, chạm vào bất kỳ bài nào: nó đến từ PC ngay lập tức.
 
 # pt: Parear o celular
 # tr: Ghép nối điện thoại
@@ -6448,6 +6544,10 @@ t-a7a642a0 = Radio bài hát
 # tr: Theo dõi nghệ sĩ
 t-9ff8fa1d = Theo dõi nghệ sĩ
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: Chưa có nhạc? Tải bài đầu tiên qua Soulseek hoặc plugin.
+t-11e1829a = Chưa có nhạc? Tải bài đầu tiên qua Soulseek hoặc plugin.
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6464,6 +6564,10 @@ t-66958387 = Thử ngay
 # tr: Phát ngay
 t-b70ab696 = Phát ngay
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Phát bài đầu tiên. Sau đó chỉ cần nhấp đúp vào bất kỳ bài nào.
+t-8da10541 = Phát bài đầu tiên. Sau đó chỉ cần nhấp đúp vào bất kỳ bài nào.
+
 # pt: Trocar a pasta
 # tr: Đổi thư mục
 t-a02ffebe = Đổi thư mục
@@ -6471,6 +6575,10 @@ t-a02ffebe = Đổi thư mục
 # pt: Trocar de conta
 # tr: Đổi tài khoản
 t-ba4ccb02 = Đổi tài khoản
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Mọi thứ bạn tải đều đi qua đây: Pipeline kiểm tra, sửa tên và đưa vào bộ sưu tập.
+t-af8f8d9f = Mọi thứ bạn tải đều đi qua đây: Pipeline kiểm tra, sửa tên và đưa vào bộ sưu tập.
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Một thiết bị muốn tham gia. Kiểm tra tên và cho phép.
@@ -6491,6 +6599,10 @@ t-62b50240 = Xem trong Pipeline
 # pt: Ver os aparelhos
 # tr: Xem các thiết bị
 t-21418bb7 = Xem các thiết bị
+
+# pt: Você disse que não usa o celular com o app.
+# tr: Bạn nói là không dùng điện thoại với ứng dụng.
+t-70d188d7 = Bạn nói là không dùng điện thoại với ứng dụng.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: Đó là một mạng nơi mọi người trao đổi bộ sưu tập của chính họ. Không có danh mục trung tâm: mỗi kết quả là một tệp trên máy tính của ai đó.
@@ -7889,9 +8001,17 @@ t-350315b8 = Chào mừng đến với Audiophile
 # tr: Bắt đầu
 t-4fbc898c = Bắt đầu
 
+# pt: Começar a ouvir
+# tr: Bắt đầu nghe
+t-a18b779a = Bắt đầu nghe
+
 # pt: Continuar
 # tr: Tiếp tục
 t-b9c116de = Tiếp tục
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Chọn thư mục nhạc của bạn. Chưa có? Bỏ qua: ngay sau đó ứng dụng sẽ giúp bạn tải.
+t-591116da = Chọn thư mục nhạc của bạn. Chưa có? Bỏ qua: ngay sau đó ứng dụng sẽ giúp bạn tải.
 
 # pt: IDIOMA
 # tr: NGÔN NGỮ
@@ -10981,6 +11101,10 @@ t-63002950 = Mở hướng dẫn
 # tr: Sắp xếp
 t-9c3f5cfd = Sắp xếp
 
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: Cho đến khi bài đầu tiên phát. Ứng dụng tự đánh dấu những gì đã xong.
+t-9245fca0 = Cho đến khi bài đầu tiên phát. Ứng dụng tự đánh dấu những gì đã xong.
+
 # pt: Contar
 # tr: Phản hồi
 t-f5d5f602 = Phản hồi
@@ -11001,9 +11125,25 @@ t-904f0a12 = Xong
 # tr: Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
 t-f70f89b0 = Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
 
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: Không phát? Kiểm tra âm lượng và đầu ra âm thanh ở góc thanh dưới.
+t-273460b4 = Không phát? Kiểm tra âm lượng và đầu ra âm thanh ở góc thanh dưới.
+
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: Ứng dụng phát tệp: tệp của bạn, hoặc những tệp nó tải cho bạn.
+t-dc370977 = Ứng dụng phát tệp: tệp của bạn, hoặc những tệp nó tải cho bạn.
+
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: Điện thoại phát toàn bộ bộ sưu tập, không cần tải, và giữ các bài bạn nghe nhiều nhất.
 t-5b505ee1 = Điện thoại phát toàn bộ bộ sưu tập, không cần tải, và giữ các bài bạn nghe nhiều nhất.
+
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: Âm thanh phát ra đúng như trong tệp, không qua xử lý nào ở giữa.
+t-be8d73dc = Âm thanh phát ra đúng như trong tệp, không qua xử lý nào ở giữa.
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: Hướng dẫn sẽ đưa bạn đến khi bài đầu tiên phát.
+t-0e82144e = Hướng dẫn sẽ đưa bạn đến khi bài đầu tiên phát.
 
 # pt: Passo {a} de {b}
 # tr: Bước {a} trên {b}
@@ -11012,6 +11152,10 @@ t-ac29b8ed = Bước { $a } trên { $b }
 # pt: Precisa de atenção
 # tr: Cần chú ý
 t-00d400fa = Cần chú ý
+
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: Xong. Bạn có thể xem lại bất kỳ bước nào khi muốn.
+t-f6a053a8 = Xong. Bạn có thể xem lại bất kỳ bước nào khi muốn.
 
 # pt: Próximo passo
 # tr: Bước tiếp theo
@@ -11025,9 +11169,17 @@ t-f7e1d734 = Đã bỏ qua
 # tr: Bạn có muốn được giúp để bắt đầu không?
 t-79879d6f = Bạn có muốn được giúp để bắt đầu không?
 
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: Không có nhạc và không có tài khoản? Soulseek miễn phí, chỉ cần tên và mật khẩu.
+t-f982e3ad = Không có nhạc và không có tài khoản? Soulseek miễn phí, chỉ cần tên và mật khẩu.
+
 # pt: Sua música
 # tr: Nhạc của bạn
 t-c9c4b5b6 = Nhạc của bạn
+
+# pt: Tocar a primeira
+# tr: Phát bài đầu tiên
+t-94d77290 = Phát bài đầu tiên
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Bị kẹt ở một bước nào đó? Hãy cho biết ở đâu: điều đó giúp sửa cho những người đến sau.
@@ -11036,6 +11188,10 @@ t-0ddb4146 = Bị kẹt ở một bước nào đó? Hãy cho biết ở đâu: 
 # pt: Ver o tutorial
 # tr: Xem hướng dẫn
 t-b59cca73 = Xem hướng dẫn
+
+# pt: Ver os passos
+# tr: Xem các bước
+t-2c6cf72b = Xem các bước
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Bạn đã hoàn thành {a} trên {b} bước của hướng dẫn.
