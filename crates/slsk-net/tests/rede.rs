@@ -618,10 +618,20 @@ async fn quem_nao_le_a_lista_perde_a_conexao() {
     let fs = ServidorFalso::iniciar().await.unwrap();
     let (mut a, porta) = ana_apressada(&fs).await;
     let mut s = bia_na_mao(&mut a, porta).await;
-    let l = lista(3 << 20);
+    // bem mais do que cabe nos buffers dos dois lados (256 KiB no envio, 16 KiB na recepção)
+    let l = lista(1 << 20);
     let total = Par::from(l.clone()).quadro().len();
     a.rede.par("bia", l);
-    tokio::time::sleep(PRAZO * 2 + Duration::from_millis(500)).await;
+    // sem ler nada, até a conexão cair: uma pausa fixa não serve, porque com a máquina cheia o envio começa tarde.
+    // Os pedidos também mostram que falar não segura a conexão de quem não lê
+    let pedido = Par::from(UserInfoRequest {}).quadro();
+    tokio::time::timeout(ESPERA * 4, async {
+        while s.write_all(&pedido).await.is_ok() {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+        }
+    })
+    .await
+    .expect("quem não lê segurou a conexão");
     let mut lido = 0;
     let mut b = vec![0u8; 64 * 1024];
     let r = tokio::time::timeout(ESPERA, async {
