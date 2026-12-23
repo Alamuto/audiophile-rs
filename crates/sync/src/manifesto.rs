@@ -378,10 +378,15 @@ mod testes {
         assert!(albuns.is_empty());
         assert_eq!(adiados.len(), 3);
         // pedido convertendo para o Mezzanine
+        let ocupada = if core_model::chaves::CAIXA_NAO_CONTA {
+            "massive attack/MEZZANINE"
+        } else {
+            "Massive Attack/Mezzanine"
+        };
         let (albuns, _, adiados) = listar(
             &d,
             &Regras {
-                ocupadas: vec![d.join("massive attack").join("MEZZANINE")],
+                ocupadas: vec![d.join(ocupada)],
                 ..Default::default()
             },
             agora,

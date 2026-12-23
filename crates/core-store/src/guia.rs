@@ -195,7 +195,13 @@ mod testes {
         pedido(&mut b, "pasta", "manual", "D:\\m\\Meu", "[]");
         assert_eq!(b.baixadas_pelo_app().unwrap().pedidos, 0);
 
-        let quando = pedido(&mut b, "pasta", "soulseek", "d:/m/novo", "[]");
+        // a mesma pasta escrita de outro jeito
+        let pasta = if core_model::chaves::CAIXA_NAO_CONTA {
+            "d:/m/novo"
+        } else {
+            "D:/m/Novo"
+        };
+        let quando = pedido(&mut b, "pasta", "soulseek", pasta, "[]");
         let r = b.baixadas_pelo_app().unwrap();
         assert_eq!((r.pedidos, r.tocou), (1, false));
         assert!(r.uma.is_some());

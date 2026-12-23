@@ -332,8 +332,8 @@ mod testes {
     fn perfis_diferentes_chaves_diferentes() {
         assert_ne!(chave_do_perfil(Path::new("C:/a")), chave_do_perfil(Path::new("C:/b")));
         assert_eq!(
-            chave_do_perfil(Path::new("C:/A/x")),
-            chave_do_perfil(Path::new("c:/a/X"))
+            chave_do_perfil(Path::new("C:/A/x")) == chave_do_perfil(Path::new("c:/a/X")),
+            core_model::chaves::CAIXA_NAO_CONTA
         );
         assert_ne!(codigo_novo(), codigo_novo());
     }

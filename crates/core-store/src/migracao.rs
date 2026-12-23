@@ -283,10 +283,15 @@ mod testes {
         let mut b = banco_com(&["D:\\m\\a.flac", "D:\\m\\b.flac"]);
         b.definir_nota(&["D:\\m\\a.flac".into()], 4).unwrap();
         b.contar_reproducao("D:\\m\\a.flac", 500).unwrap();
+        let outro_jeito = if core_model::chaves::CAIXA_NAO_CONTA {
+            "d:/M/A.flac"
+        } else {
+            "D:/m/a.flac"
+        };
         let r = b
             .juntar_uso(&[
                 UsoImportado {
-                    caminho: "d:/M/A.flac".into(),
+                    caminho: outro_jeito.into(),
                     nota: 3,
                     amada: true,
                     tocadas: 2,
