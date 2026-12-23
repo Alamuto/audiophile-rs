@@ -240,10 +240,14 @@ pub fn atributos(caminho: &Path, tamanho: u64) -> Vec<(u32, u32)> {
     let opcoes = lofty::config::ParseOptions::new()
         .read_tags(false)
         .read_cover_art(false);
-    let lido = lofty::probe::Probe::open(caminho)
-        .and_then(|p| Ok(p.options(opcoes).guess_file_type()?))
-        .and_then(lofty::probe::Probe::read);
-    let arquivo = match lido {
+    // cercada: um arquivo malformado perde os atributos, não a varredura dos compartilhados
+    let lido = core_model::protecao::sem_panico(|| {
+        lofty::probe::Probe::open(caminho)
+            .and_then(|p| Ok(p.options(opcoes).guess_file_type()?))
+            .and_then(lofty::probe::Probe::read)
+            .map_err(|e| e.to_string())
+    });
+    let arquivo = match lido.and_then(|r| r) {
         Ok(a) => a,
         Err(e) => {
             debug!("sem atributos de áudio: {e}");

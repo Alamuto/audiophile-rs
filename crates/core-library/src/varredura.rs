@@ -517,6 +517,27 @@ mod testes {
         v
     }
 
+    #[test]
+    fn arquivo_que_derruba_a_leitura_nao_para_a_varredura() {
+        let d = std::env::temp_dir().join(format!("audiophile-varrer-panico-{}", std::process::id()));
+        std::fs::create_dir_all(&d).unwrap();
+        for n in ["a.wav", "b-panico-na-tag.wav", "c.wav"] {
+            std::fs::write(d.join(n), wav(100)).unwrap();
+        }
+        let l = tags::ler(&d.join("b-panico-na-tag.wav")).faixa;
+        assert!(!l.leitura_ok && l.leitura_erro.contains("etiqueta malformada"));
+        assert_eq!(
+            (l.nome_arquivo.as_str(), l.formato.as_str()),
+            ("b-panico-na-tag.wav", "wav")
+        );
+        let mut banco = Banco::em_memoria().unwrap();
+        let pid = banco.adicionar_pasta(&d.to_string_lossy()).unwrap();
+        let op = Opcoes::new(d.join("capas"));
+        let r = varrer(&mut banco, pid, &d, None, &op, |_| {}).unwrap();
+        assert_eq!((r.encontrados, r.novos, r.erros_leitura), (3, 3, 1));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
     fn png(cor: u8) -> Vec<u8> {
         let mut b = Vec::new();
         image::DynamicImage::ImageRgb8(image::RgbImage::from_pixel(40, 40, image::Rgb([cor, 0, 0])))

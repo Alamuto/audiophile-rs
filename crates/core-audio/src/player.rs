@@ -17,6 +17,8 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
+use core_model::protecao::sem_panico;
+
 use crate::decodificar::{Decodificador, ErroDecodificar};
 use crate::dsp::{AjusteRg, Equalizador, Espectro, FiltroEq, Rampa, ganho_rg};
 use crate::fila::{Fila, Item, Repetir};
@@ -756,6 +758,10 @@ struct Fonte {
     tmp: Vec<f32>,
     tmp2: Vec<f32>,
     acabou: bool,
+    /// já saiu algum som dela
+    saiu: bool,
+    /// o decodificador entrou em pânico (e por quê): não se mexe mais nele
+    quebrada: Option<String>,
 }
 
 /// Mono vira todos os canais; muitos viram estéreo (média dos pares); o resto fica.
@@ -828,6 +834,32 @@ impl Fonte {
         out.extend(self.pend.drain(..n));
         Ok(n / cs)
     }
+
+    /// [`Fonte::ler`] cercada: um arquivo malformado que faça o decodificador entrar em pânico é só um erro dela, e a
+    /// linha produtora segue.
+    fn ler_cercada(&mut self, quadros: usize, out: &mut Vec<f32>) -> Result<usize, String> {
+        if let Some(e) = &self.quebrada {
+            return Err(e.clone());
+        }
+        let antes = out.len();
+        let r = sem_panico(|| {
+            #[cfg(test)]
+            testes::armadilha(&self.info.item.caminho, "panico-ao-ler");
+            self.ler(quadros, out)
+        });
+        match r {
+            Ok(Ok(n)) => {
+                self.saiu |= n > 0;
+                Ok(n)
+            }
+            Ok(Err(e)) => Err(e.to_string()),
+            Err(e) => {
+                out.truncate(antes);
+                self.quebrada = Some(e.clone());
+                Err(e)
+            }
+        }
+    }
 }
 
 struct Producao {
@@ -839,6 +871,8 @@ struct Producao {
     formato: Option<(FormatoSaida, Pedido)>,
     /// a faixa da posição dada terminou de entrar no buffer: abrir a seguinte
     abrir_depois_de: Option<usize>,
+    /// faixas seguidas que abriram e não deram som nenhum
+    mudas: usize,
 }
 
 struct Abertura {
@@ -864,6 +898,8 @@ fn abrir_fonte(
             .map(|(f, _)| *f);
         (c.rg, c.crossfade_s, c.exclusivo, c.dispositivo.clone(), manter)
     };
+    #[cfg(test)]
+    testes::armadilha(&item.caminho, "panico-ao-abrir");
     let mut dec = Decodificador::abrir(&item.caminho).map_err(|e| e.to_string())?;
     if dec.taxa == 0 || dec.canais == 0 {
         return Err("formato de áudio sem taxa ou sem canais".into());
@@ -941,12 +977,26 @@ fn abrir_fonte(
             tmp: Vec::new(),
             tmp2: Vec::new(),
             acabou: false,
+            saiu: false,
+            quebrada: None,
         },
         formato,
         pedido,
         intacta,
         etapas,
     })
+}
+
+/// [`abrir_fonte`] cercada contra o pânico de um decodificador (ela só segura a trava do controle para copiar os
+/// ajustes, antes de tocar no arquivo).
+fn abrir_cercada(
+    n: &Nucleo,
+    item: &Item,
+    pos: usize,
+    inicio: f64,
+    aberto: Option<&(FormatoSaida, Pedido)>,
+) -> Result<Abertura, String> {
+    sem_panico(|| abrir_fonte(n, item, pos, inicio, aberto)).and_then(|r| r)
 }
 
 impl Producao {
@@ -957,13 +1007,8 @@ impl Producao {
         while let Some(p) = pos {
             let item = n.ctrl.lock().unwrap().fila.item_em(p).cloned();
             let Some(item) = item else { break };
-            match abrir_fonte(
-                n,
-                &item,
-                p,
-                if tentativas == 0 { inicio } else { 0.0 },
-                self.formato.as_ref(),
-            ) {
+            let de = if tentativas == 0 { inicio } else { 0.0 };
+            match abrir_cercada(n, &item, p, de, self.formato.as_ref()) {
                 Ok(a) => {
                     let mut b = n.buf.lock().unwrap();
                     let em = b.escritas();
@@ -1002,6 +1047,10 @@ impl Producao {
             }
         }
         // nada mais para tocar
+        self.acabar(n);
+    }
+
+    fn acabar(&mut self, n: &Nucleo) {
         let mut b = n.buf.lock().unwrap();
         let em = b.escritas();
         b.marcas.push_back(Marca {
@@ -1010,6 +1059,7 @@ impl Producao {
         });
         self.atual = None;
         self.abrir_depois_de = None;
+        self.mudas = 0;
     }
 
     fn esvaziar(&mut self, n: &Nucleo) {
@@ -1018,6 +1068,7 @@ impl Producao {
         self.prox = None;
         self.xf = (0, 0);
         self.abrir_depois_de = None;
+        self.mudas = 0;
         // o formato da saída continua o mesmo até uma nova marca
     }
 }
@@ -1030,6 +1081,7 @@ fn produtora(n: &Nucleo) {
         pos_fila: None,
         formato: None,
         abrir_depois_de: None,
+        mudas: 0,
     };
     let mut a = Vec::with_capacity(PEDACO * 8);
     let mut bb = Vec::with_capacity(PEDACO * 8);
@@ -1131,7 +1183,7 @@ fn produtora(n: &Nucleo) {
                 if let Some(s) = seguinte {
                     let item = n.ctrl.lock().unwrap().fila.item_em(s).cloned();
                     if let Some(item) = item
-                        && let Ok(ab) = abrir_fonte(n, &item, s, 0.0, p.formato.as_ref())
+                        && let Ok(ab) = abrir_cercada(n, &item, s, 0.0, p.formato.as_ref())
                         && ab.formato == formato
                         && resto > 0
                     {
@@ -1160,12 +1212,12 @@ fn produtora(n: &Nucleo) {
         // um pedaço
         a.clear();
         let atual = p.atual.as_mut().expect("verificado acima");
-        let lidos = match atual.ler(PEDACO, &mut a) {
+        let lidos = match atual.ler_cercada(PEDACO, &mut a) {
             Ok(q) => q,
             Err(e) => {
                 n.avisar(EventoAudio::Erro {
                     caminho: Some(atual.info.item.caminho.clone()),
-                    mensagem: e.to_string(),
+                    mensagem: e,
                 });
                 n.ctrl.lock().unwrap().falhas += 1;
                 0
@@ -1174,7 +1226,7 @@ fn produtora(n: &Nucleo) {
         if let Some(prox) = &mut p.prox {
             bb.clear();
             let pedir = if lidos > 0 { lidos } else { PEDACO };
-            let lidos_b = prox.ler(pedir, &mut bb).unwrap_or(0);
+            let lidos_b = prox.ler_cercada(pedir, &mut bb).unwrap_or(0);
             let cs = formato.canais;
             let (total, feito) = p.xf;
             let quadros = lidos.max(lidos_b);
@@ -1198,8 +1250,15 @@ fn produtora(n: &Nucleo) {
                 p.xf = (0, 0);
             }
         } else if lidos == 0 {
-            p.abrir_depois_de = p.pos_fila;
-            p.atual = None;
+            // com a fila repetindo, faixas que abrem e não dão som passariam para sempre, uma atrás da outra: depois
+            // de uma volta inteira sem som, acaba
+            p.mudas = if atual.saiu { 0 } else { p.mudas + 1 };
+            if p.mudas > n.ctrl.lock().unwrap().fila.len() {
+                p.acabar(n);
+            } else {
+                p.abrir_depois_de = p.pos_fila;
+                p.atual = None;
+            }
         }
         if !a.is_empty() {
             let mut b = n.buf.lock().unwrap();
@@ -1672,6 +1731,98 @@ mod testes {
 
     fn item(p: &Path) -> Item {
         Item::arquivo(p)
+    }
+
+    /// Entra em pânico se o nome do arquivo pede, como um decodificador diante de um arquivo malformado.
+    pub(super) fn armadilha(p: &Path, quando: &str) {
+        assert!(!p.to_string_lossy().contains(quando), "arquivo malformado ({quando})");
+    }
+
+    fn erros(t: &Banco) -> usize {
+        let e = t.eventos.lock().unwrap();
+        e.iter().filter(|e| matches!(e, EventoAudio::Erro { .. })).count()
+    }
+
+    #[test]
+    fn panico_no_decodificador_pula_a_faixa_e_o_tocador_segue() {
+        let d = dir("player-panico");
+        let nomes = ["a", "panico-ao-abrir", "b", "panico-ao-ler", "c"];
+        let v: Vec<_> = nomes.iter().map(|n| d.join(format!("{n}.wav"))).collect();
+        v.iter().for_each(|p| drop(wav(p, 48_000, 2, 16, 4800)));
+        for crossfade in [0.0, 0.05] {
+            let t = montar(|_| {});
+            t.player.definir_crossfade(crossfade);
+            t.player.tocar_fila(v.iter().map(|p| item(p)).collect(), 0);
+            t.esperar_fim();
+            let tocadas = t.faixas_tocadas();
+            assert!([0, 2, 4].iter().all(|i| tocadas.contains(i)), "{tocadas:?}");
+            assert!(erros(&t) >= 2, "cada arquivo ruim fica registrado");
+            // e a linha continua viva: toca de novo
+            t.eventos.lock().unwrap().clear();
+            t.player.tocar_fila(vec![item(&v[0])], 0);
+            t.esperar_fim();
+            assert_eq!(t.faixas_tocadas(), [0]);
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn repetindo_so_arquivos_ruins_acaba_em_vez_de_girar() {
+        let d = dir("player-ruins");
+        let v = [d.join("panico-ao-ler.wav"), d.join("panico-ao-ler-2.wav")];
+        v.iter().for_each(|p| drop(wav(p, 48_000, 2, 16, 4800)));
+        let t = montar(|_| {});
+        t.player.definir_repetir(Repetir::Tudo);
+        t.player.tocar_fila(v.iter().map(|p| item(p)).collect(), 0);
+        t.esperar_fim();
+        assert_eq!(erros(&t), 3, "uma volta e para");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Arquivos de verdade estragados de muitos jeitos: nenhum pode parar o tocador.
+    #[test]
+    fn arquivos_malformados_nao_param_o_tocador() {
+        let d = dir("player-malformados");
+        let bom = d.join("bom.wav");
+        wav(&bom, 48_000, 2, 16, 2400);
+        let base = std::fs::read(&bom).unwrap();
+        let mut s = 0x9e37_79b9_7f4a_7c15u64;
+        let mut sorte = move |n: usize| {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            (s % n as u64) as usize
+        };
+        let mut itens = Vec::new();
+        for i in 0..48 {
+            let mut b = base.clone();
+            for _ in 0..=sorte(4) {
+                let onde = sorte(44);
+                b[onde] = sorte(256) as u8;
+            }
+            if i % 3 == 0 {
+                b.truncate(sorte(b.len()));
+            }
+            // o mesmo lixo com o começo de outros formatos
+            let marca: &[u8] = [
+                &b""[..],
+                b"fLaC\0\0\0\x22",
+                b"OggS\0\x02",
+                b"ID3\x04\0\0\x7f\x7f\x7f\x7f",
+            ][i % 4];
+            for (x, m) in b.iter_mut().zip(marca) {
+                *x = *m;
+            }
+            let p = d.join(format!("{i}.{}", ["wav", "flac", "opus", "mp3"][i % 4]));
+            std::fs::write(&p, b).unwrap();
+            itens.push(item(&p));
+        }
+        itens.push(item(&bom));
+        let t = montar(|_| {});
+        t.player.tocar_fila(itens, 0);
+        t.esperar_fim();
+        assert_eq!(t.faixas_tocadas().last(), Some(&48), "chega na boa, no fim da fila");
+        let _ = std::fs::remove_dir_all(&d);
     }
 
     #[test]

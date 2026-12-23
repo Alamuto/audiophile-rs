@@ -3,6 +3,7 @@
 
 use std::path::Path;
 
+use core_model::protecao::sem_panico;
 use core_store::{Credito, Faixa};
 use lofty::picture::PictureType;
 use lofty::prelude::*;
@@ -157,6 +158,10 @@ fn capa_de(tag: &Tag) -> Option<CapaEmbutida> {
 /// Só o álbum e o artista do álbum (ou o da faixa), sem ler a capa: o que a sincronização usa para
 /// reconhecer um álbum que o aparelho já tem por outro caminho (retorno 1.0, duplicatas no celular).
 pub fn album_e_artista(caminho: &Path) -> Option<(String, String)> {
+    sem_panico(|| ler_album_e_artista(caminho)).ok().flatten()
+}
+
+fn ler_album_e_artista(caminho: &Path) -> Option<(String, String)> {
     let opcoes = lofty::config::ParseOptions::new().read_cover_art(false);
     let arquivo = lofty::probe::Probe::open(caminho).ok()?.options(opcoes).read().ok()?;
     let tag = arquivo.primary_tag().or_else(|| arquivo.first_tag())?;
@@ -179,8 +184,20 @@ pub fn ler_sem_capa(caminho: &Path) -> Faixa {
     ler_com(caminho, false).faixa
 }
 
+/// A leitura cercada: a biblioteca de etiquetas em pânico com um arquivo malformado é uma leitura que falhou, e a
+/// varredura segue para o próximo.
 fn ler_com(caminho: &Path, com_capa: bool) -> Lido {
-    let mut f = Faixa {
+    sem_panico(|| ler_de_fato(caminho, com_capa)).unwrap_or_else(|e| {
+        let mut faixa = so_o_nome(caminho);
+        faixa.leitura_ok = false;
+        faixa.leitura_erro = e;
+        Lido { faixa, capa: None }
+    })
+}
+
+/// O que se sabe da faixa sem abrir o arquivo.
+fn so_o_nome(caminho: &Path) -> Faixa {
+    Faixa {
         caminho: caminho.to_string_lossy().into_owned(),
         nome_arquivo: caminho
             .file_name()
@@ -192,7 +209,16 @@ fn ler_com(caminho: &Path, com_capa: bool) -> Lido {
             .unwrap_or_default(),
         leitura_ok: true,
         ..Default::default()
-    };
+    }
+}
+
+fn ler_de_fato(caminho: &Path, com_capa: bool) -> Lido {
+    #[cfg(test)]
+    assert!(
+        !caminho.to_string_lossy().contains("panico-na-tag"),
+        "etiqueta malformada"
+    );
+    let mut f = so_o_nome(caminho);
     let lido = lofty::probe::Probe::open(caminho).and_then(|p| {
         p.options(lofty::config::ParseOptions::new().read_cover_art(com_capa))
             .read()
@@ -228,7 +254,8 @@ pub fn isrc(caminho: &Path) -> String {
     let op = lofty::config::ParseOptions::new()
         .read_properties(false)
         .read_cover_art(false);
-    let Ok(arq) = lofty::probe::Probe::open(caminho).and_then(|p| p.options(op).read()) else {
+    let lido = sem_panico(|| lofty::probe::Probe::open(caminho).and_then(|p| p.options(op).read()));
+    let Ok(Ok(arq)) = lido else {
         return String::new();
     };
     arq.tags()
