@@ -55,7 +55,7 @@ pub fn plugin_desfazer(b: &mut Bancada) -> Result<Option<String>, String> {
             .with_file_name("")
             .join("../instalados/bancada");
         let ficha = serde_json::json!({
-            "id": "bancada", "name": "Plugin da Bancada", "version": "1.0.0", "type": "lyrics", "kind": "lyrics",
+            "id": "bancada", "name": "Plugin da Bancada", "version": "1.0.0", "args": ["{file}"], "kind": "lyrics",
             "executable": { engine::plugins::ficha::plataforma(): "motor" },
         });
         preparo = std::fs::create_dir_all(&pasta)
@@ -73,7 +73,11 @@ pub fn plugin_desfazer(b: &mut Bancada) -> Result<Option<String>, String> {
             n
         };
         if !tem(b) {
-            return Err("o plugin da bancada não foi lido".to_owned());
+            let lido = std::fs::read_to_string(pasta.join("extension.json")).map_err(|e| e.to_string())?;
+            return Err(format!(
+                "o plugin da bancada não foi lido: {:?}",
+                engine::plugins::Ficha::ler(&lido).err()
+            ));
         }
         b.com_casca(|me, w, cx| {
             me.plugins.quadro = None;
@@ -150,39 +154,62 @@ pub fn verificador(b: &mut Bancada) -> Result<Option<String>, String> {
     r
 }
 
+/// Põe em dúvida as primeiras que faltam da playlist trazida; devolve os IDs do que há para conferir.
+fn por_duvidas(me: &mut app::Casca) -> Vec<i64> {
+    const N: usize = 6;
+    let mut ids = Vec::new();
+    me.spotify.sujo = true;
+    me.spotify.outro = false;
+    let Some(c) = me.colecao.clone().filter(|c| c.faixas.len() > N) else {
+        return ids;
+    };
+    let _ = me.motor.com_banco(|x| {
+        let mut v = x.spotify_abertos()?;
+        v.truncate(N);
+        for (n, i) in v.iter_mut().enumerate() {
+            i.situacao = engine::spotify::SituacaoSpotify::Conferir;
+            i.candidatos = vec![c.faixas[n].caminho.clone()];
+        }
+        x.spotify_resolver(&v)?;
+        ids = x.spotify_a_conferir(100)?.iter().map(|i| i.id).collect();
+        Ok(())
+    });
+    ids
+}
+
+/// Para as capturas `youtube_duvidas` e `verificador_pasta` (as telas cheias, sem rede).
+pub fn captura(me: &mut app::Casca, qual: &str, w: &mut gpui_kit::Window, cx: &mut gpui_kit::Context<app::Casca>) {
+    if qual == "youtube_duvidas" {
+        me.spotify.previa = None;
+        me.abrir_para_captura_agora("youtube_andamento", w, cx);
+        por_duvidas(me);
+        return;
+    }
+    let pasta = me.motor.locais().dados.join("bancada-verificador");
+    for i in 0..30 {
+        let _ = super::fluxos_verif::wav(&pasta.join(format!("{i:02} Faixa da pasta.wav")));
+    }
+    let _ = std::fs::write(pasta.join("99 Cortada.flac"), b"isto nao e um flac");
+    let acao = crate::verificador_ui::AcaoVerificador::Abrir(vec![pasta]);
+    me.executar(&app::Acao::Verificador(acao), w, cx);
+}
+
 /// Seis dúvidas de uma playlist trazida: três respostas seguidas sem diálogo, voltar atrás em todas (aviso e
 /// Ctrl Z), e "Ficar com as sugeridas" com uma pergunta só, também desfeita.
 pub fn duvidas(b: &mut Bancada) -> Result<Option<String>, String> {
-    use engine::spotify::SituacaoSpotify;
-    const N: usize = 6;
     fechar_dialogo(b);
     b.com_casca(|me, w, cx| me.abrir_para_captura_agora("youtube_andamento", w, cx));
     b.quadros(6);
     let mut ids = Vec::new();
     let mut playlist = None;
     b.com_casca(|me, _, _| {
-        let Some(c) = me.colecao.clone().filter(|c| c.faixas.len() > N) else {
-            return;
-        };
-        let _ = me.motor.com_banco(|x| {
-            let mut v = x.spotify_abertos()?;
-            v.truncate(N);
-            for (n, i) in v.iter_mut().enumerate() {
-                i.situacao = SituacaoSpotify::Conferir;
-                i.candidatos = vec![c.faixas[n].caminho.clone()];
-            }
-            x.spotify_resolver(&v)?;
-            ids = x.spotify_a_conferir(100)?.iter().map(|i| i.id).collect();
-            Ok(())
-        });
+        ids = por_duvidas(me);
         playlist = me
             .listas
             .playlists
             .iter()
             .find(|p| p.nome == "Domingo de Sol")
             .map(|p| p.id);
-        me.spotify.sujo = true;
-        me.spotify.outro = false;
     });
     let Some(pl) = playlist.filter(|_| ids.len() >= 4) else {
         return Ok(Some(format!("sem biblioteca ou sem dúvidas bastantes ({})", ids.len())));

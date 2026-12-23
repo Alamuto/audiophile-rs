@@ -15,9 +15,9 @@ const ALTO: f32 = 300.0;
 const EIXO: f32 = 52.0;
 /// Altura de uma linha da lista.
 const LINHA: f32 = 44.0;
-/// O que a tela gasta acima da lista com um arquivo aberto, e o mínimo da lista.
-const ACIMA: f32 = 690.0;
-const LISTA_MIN: f32 = LINHA * 6.0;
+/// O que a tela gasta fora da lista com um arquivo aberto, e o mínimo da lista.
+const FORA: f32 = 690.0;
+const LISTA_MIN: f32 = LINHA * 5.0;
 const TIQUE: std::time::Duration = std::time::Duration::from_millis(50);
 
 fn a(x: AcaoVerificador) -> Acao {
@@ -108,8 +108,9 @@ impl Casca {
             topo = topo.child(div().flex().flex_wrap().gap(px(8.0)).child(limpar).child(escolher));
             corpo = corpo
                 .child(Self::entrar(topo, 0, p))
-                .children(self.verificador_aberto(v, cx).map(|d| Self::entrar(d, 1, p)))
-                .child(Self::entrar(self.verificador_lista(altura, v, cx), 2, p));
+                .child(Self::entrar(self.verificador_lista(altura, v, cx), 1, p))
+                // com uma pasta, a lista fica em cima: abrir outro arquivo não esconde o lugar dela
+                .children(self.verificador_aberto(v, cx).map(|d| Self::entrar(d, 2, p)));
         }
         let acento = v.acento;
         div().size_full().child(
@@ -430,7 +431,7 @@ impl Casca {
                     .child(nada),
             );
         } else {
-            let alto = (visiveis.len() as f32 * LINHA).min((altura - ACIMA).max(LISTA_MIN));
+            let alto = (visiveis.len() as f32 * LINHA).min((altura - FORA).max(LISTA_MIN));
             let vv = *v;
             let linhas = uniform_list(
                 "verif_lista",
@@ -535,6 +536,7 @@ impl Casca {
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
         div()
             .id(("verif_linha", i))
+            .w_full()
             .h(px(LINHA))
             .px(px(12.0))
             .rounded(px(t().raio.medium))

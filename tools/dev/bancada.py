@@ -486,7 +486,7 @@ def galeria_um(exe, c, pasta, filtro, fora):
         real = (j.get("largura"), j.get("altura"))
         if real != (c["largura"], c["altura"]):
             print(f"aviso: {c['nome']} pediu {c['largura']}×{c['altura']} e ficou {real[0]}×{real[1]}")
-        casos = [k for k in falar(perfil, {"cmd": "casos"})["casos"] if filtro in k]
+        casos = [k for k in falar(perfil, {"cmd": "casos"})["casos"] if any(f in k for f in filtro.split("|"))]
         for i, caso in enumerate(casos):
             r = falar(perfil, {"cmd": "ir", "caso": caso})
             nome = f"{i:03d}-{caso.replace(':', '_')}"

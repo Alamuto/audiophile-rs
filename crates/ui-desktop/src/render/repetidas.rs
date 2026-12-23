@@ -501,40 +501,58 @@ impl Casca {
                         hsla(com_alfa(v.p.text, 0.045 * h))
                     })
                     .flex()
+                    .flex_wrap()
                     .items_center()
                     .gap(px(12.0))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .child(capa)
+                    // numa janela estreita os botões descem: o nome e o caminho nunca somem
                     .child(
                         div()
                             .flex_1()
-                            .min_w_0()
-                            .child(tipo(div(), t().tipo.callout).truncate().child(if f.album.is_empty() {
-                                tr!("Sem álbum").to_owned()
-                            } else {
-                                f.album.clone()
-                            }))
+                            .min_w(px(260.0))
+                            .flex()
+                            .items_center()
+                            .gap(px(12.0))
+                            .child(div().flex_none().child(capa))
                             .child(
-                                tipo(div(), t().tipo.caption)
-                                    .truncate()
-                                    .text_color(v.tenue())
-                                    .child(caminho),
+                                div()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .child(tipo(div(), t().tipo.callout).truncate().child(if f.album.is_empty() {
+                                        tr!("Sem álbum").to_owned()
+                                    } else {
+                                        f.album.clone()
+                                    }))
+                                    .child(
+                                        tipo(div(), t().tipo.caption)
+                                            .truncate()
+                                            .text_color(v.tenue())
+                                            .child(caminho),
+                                    ),
                             ),
                     )
-                    .when(sugerida, |d| d.child(etiqueta(motivo(grupo.porque), t().tom_ok)))
-                    .child(etiqueta(&f.qualidade(), v.p.text_muted))
                     .child(
-                        tipo(div(), t().tipo.caption)
-                            .flex_none()
-                            .text_color(v.tenue())
-                            .child(tempo(f.duracao_ms as f64 / 1000.0)),
-                    )
-                    .child(tocar)
-                    .child(pasta)
-                    .children(ficar),
+                        div()
+                            .flex()
+                            .items_center()
+                            .justify_end()
+                            .ml_auto()
+                            .gap(px(12.0))
+                            .when(sugerida, |d| d.child(etiqueta(motivo(grupo.porque), t().tom_ok)))
+                            .child(etiqueta(&f.qualidade(), v.p.text_muted))
+                            .child(
+                                tipo(div(), t().tipo.caption)
+                                    .flex_none()
+                                    .text_color(v.tenue())
+                                    .child(tempo(f.duracao_ms as f64 / 1000.0)),
+                            )
+                            .child(tocar)
+                            .child(pasta)
+                            .children(ficar),
+                    ),
             );
         }
         cartao

@@ -59,7 +59,7 @@ pub struct Retirada {
 
 fn linhas(tx: &Transaction, sql: &str, p: &dyn rusqlite::ToSql) -> Res<Vec<Linha>> {
     let mut st = tx.prepare(sql)?;
-    let colunas: Vec<String> = st.column_names().into_iter().map(str::to_owned).collect();
+    let colunas: Vec<String> = st.column_names().map(str::to_owned).collect();
     let v = st
         .query_map([p], |r| {
             Ok(Linha {

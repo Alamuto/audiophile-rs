@@ -1158,8 +1158,9 @@ impl Casca {
             .gap(px(16.0))
             .child(Self::entrar(cartao, 1, p))
             .children(avisos.map(|x| Self::entrar(x, 2, p)))
-            .child(Self::entrar(pe, 3, p))
-            .children(conferir.map(|x| Self::entrar(x, 4, p)))
+            // o que espera a pessoa vem antes do que ela pode fazer depois
+            .children(conferir.map(|x| Self::entrar(x, 3, p)))
+            .child(Self::entrar(pe, 4, p))
     }
 
     /// Uma dúvida: a faixa do Spotify, as parecidas da coleção e as respostas.

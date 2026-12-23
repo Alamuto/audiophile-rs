@@ -299,6 +299,11 @@ impl Casca {
             self.guia_demo(qual);
             return;
         }
+        #[cfg(feature = "bancada")]
+        if matches!(qual, "youtube_duvidas" | "verificador_pasta") {
+            crate::bancada::fluxos_abas::captura(self, qual, window, cx);
+            return;
+        }
         // `spotify` abre a tela; `spotify:ARQUIVO` para na prévia; `spotify_andamento:ARQUIVO` já aplica
         // e `spotify_playlists:ARQUIVO` vai às playlists
         if let Some(r) = qual.strip_prefix("spotify") {
@@ -4187,6 +4192,11 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "youtube",
     "youtube_previa",
     "youtube_andamento",
+    #[cfg(feature = "bancada")]
+    "youtube_duvidas",
+    "plugins",
+    #[cfg(feature = "bancada")]
+    "verificador_pasta",
     "inicio_editar",
     "inicio_albuns",
     "inicio_faixas",
