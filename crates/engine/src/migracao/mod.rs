@@ -23,7 +23,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::Locais;
 use crate::config::Config;
-use crate::credenciais::Credenciais;
+use crate::credenciais::{Cofre, Credenciais, Forma};
 pub use relatorio::{Estado, Item, OrigemAchada, Relatorio};
 
 /// Onde cada app antigo guarda as coisas. `None`: não achado.
@@ -185,7 +185,7 @@ fn aplicar_em(locais: &Locais, o: &Origens, simulacao: bool) -> Res<Relatorio> {
     let mut a = Alvo {
         locais,
         config,
-        cred: Credenciais::ler(&locais.credenciais()),
+        cred: locais.cofre().ler()?,
         banco: Banco::abrir(&locais.banco())?,
         agora: agora_s(),
         rel: Relatorio {
@@ -205,7 +205,7 @@ fn aplicar_em(locais: &Locais, o: &Origens, simulacao: bool) -> Res<Relatorio> {
         hub::importar(o, &mut a);
     }
     a.config.gravar(&locais.config)?;
-    a.cred.gravar(&locais.credenciais())?;
+    locais.cofre().mudar(|c| *c = a.cred)?;
     Ok(a.rel)
 }
 
@@ -288,6 +288,19 @@ pub fn pasta_pontos(locais: &Locais) -> PathBuf {
     locais.dados.join("migracao")
 }
 
+/// Os pontos de volta guardam uma cópia das credenciais de quando foram feitos: ela segue o arquivo de verdade, e
+/// não fica em texto ao lado dele.
+pub(crate) fn cifrar_pontos(locais: &Locais) {
+    if !matches!(locais.cofre().forma(), Ok(Some(Forma::Cifrado))) {
+        return;
+    }
+    for p in pontos(locais) {
+        if let Err(e) = Cofre::novo(p.join("credenciais.toml"), true).migrar() {
+            tracing::warn!("credenciais de um ponto de volta: {e}");
+        }
+    }
+}
+
 /// Pontos de volta, do mais novo ao mais velho.
 pub fn pontos(locais: &Locais) -> Vec<PathBuf> {
     let mut v: Vec<PathBuf> = std::fs::read_dir(pasta_pontos(locais))
@@ -365,7 +378,7 @@ pub fn trocar(
 ) -> Res<Relatorio> {
     // com o padrão no lugar do que não se leu, o `gravar` do fim apagaria todas as configurações
     let mut cfg = Config::ler(&locais.config)?;
-    let cred = Credenciais::ler(&locais.credenciais());
+    let cred = locais.cofre().ler()?;
     let tem_usuario = !cfg.soulseek.usuario.is_empty() && !cred.soulseek.senha.is_empty();
     let mut r = Relatorio {
         quando: agora_s(),

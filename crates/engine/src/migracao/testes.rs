@@ -240,7 +240,7 @@ fn simular_aplicar_e_desfazer() {
     assert_eq!(cfg.esteira.taxa_opus, "192k");
     assert_eq!(cfg.esteira.colecao, PathBuf::from("D:\\flacs"));
 
-    let cred = Credenciais::ler(&locais.credenciais());
+    let cred = locais.cofre().ler().unwrap();
     assert_eq!(cred.soulseek.senha, SENHA);
     assert_eq!(cred.listenbrainz.token, TOKEN);
     assert_eq!(cred.acoustid.chave, CHAVE);

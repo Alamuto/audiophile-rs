@@ -90,6 +90,9 @@ uso:
   audiophile atualizacoes | --check-updates
                                   procura uma versão nova no endereço de [atualizacoes] (R8.8); só
                                   mostra, nunca baixa (baixar e instalar é pelo app, em Configurações)
+  audiophile credenciais [texto|cifrar]
+                                  como as senhas dos serviços estão guardadas; texto as devolve ao
+                                  texto puro (antes de voltar a uma versão antiga do app)
   audiophile aparelho [OPÇÕES] COMANDO   faz de celular (teste do canal, R5.6):
       --pasta DIR                 onde o aparelho guarda a identidade, o PC e a fila
                                   (padrão: DADOS/aparelho-teste)
@@ -344,6 +347,10 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
     // R8.8: só lê a configuração (o app pode estar aberto)
     if cmd == "atualizacoes" || cmd == "--check-updates" {
         return Ok(atualizacoes(&locais));
+    }
+    // só o arquivo das senhas (o app pode estar aberto)
+    if cmd == "credenciais" {
+        return Ok(credenciais(&locais, params));
     }
     // a ajuda e as opções desconhecidas não abrem o motor: abrir migra o banco, e um app instalado mais antigo
     // não o abre mais (19/12)
@@ -713,6 +720,35 @@ fn atualizacoes(locais: &Locais) -> ExitCode {
             ExitCode::from(1)
         }
     }
+}
+
+/// Diz como as senhas estão guardadas, nunca quais são.
+fn credenciais(locais: &Locais, params: &[String]) -> ExitCode {
+    use engine::credenciais::Forma;
+    let cofre = locais.cofre();
+    let feito = match params {
+        [] => Ok(true),
+        [p] if p == "texto" => cofre.trocar_forma(Forma::TextoPedido),
+        [p] if p == "cifrar" => cofre.trocar_forma(Forma::Cifrado),
+        _ => {
+            eprint!("{AJUDA}");
+            return ExitCode::from(2);
+        }
+    };
+    match feito.and_then(|_| cofre.forma()) {
+        Ok(None) => println!("nenhuma senha guardada"),
+        Ok(Some(Forma::Cifrado)) => println!("senhas cifradas para esta conta do Windows"),
+        Ok(Some(Forma::Texto)) => println!("senhas em texto puro"),
+        Ok(Some(Forma::TextoPedido)) => println!(
+            "senhas em texto puro, a seu pedido: qualquer versão do app as lê, e quem copiar o arquivo também\n\
+             para cifrar de novo: audiophile credenciais cifrar"
+        ),
+        Err(e) => {
+            eprintln!("{e}");
+            return ExitCode::from(1);
+        }
+    }
+    ExitCode::SUCCESS
 }
 
 fn migrar(locais: &Locais, params: &[String]) -> ExitCode {

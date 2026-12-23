@@ -109,6 +109,10 @@ impl Locais {
     pub fn credenciais(&self) -> PathBuf {
         self.dados.join("credenciais.toml")
     }
+    /// Cifradas só no app instalado: uma pasta à parte (portátil, testes) pode ir para outro computador.
+    pub fn cofre(&self) -> credenciais::Cofre {
+        credenciais::Cofre::novo(self.credenciais(), self.dados == Self::padrao().dados)
+    }
     /// Fotos de artistas baixadas.
     pub fn artistas(&self) -> PathBuf {
         self.dados.join("artistas")
@@ -145,7 +149,8 @@ struct Interno {
     /// não esperarem a coleção inteira ser lida (o PC travava a cada varredura).
     varrendo: Mutex<()>,
     eventos: broadcast::Sender<Event>,
-    credenciais: Mutex<credenciais::Credenciais>,
+    /// `None`: o arquivo não abriu; tenta de novo quando alguém precisar.
+    credenciais: Mutex<Option<credenciais::Credenciais>>,
     painel: Mutex<servicos::PainelServicos>,
     sinais: OnceLock<Mutex<std::sync::mpsc::Sender<servicos::Sinal>>>,
     pedidos: OnceLock<Mutex<std::sync::mpsc::Sender<fundo::Pedido>>>,
@@ -211,7 +216,13 @@ impl Motor {
         std::fs::create_dir_all(&locais.dados)?;
         let banco = Banco::abrir(&locais.banco())?;
         let (eventos, _) = broadcast::channel(1024);
-        let cred = credenciais::Credenciais::ler(&locais.credenciais());
+        let cofre = locais.cofre();
+        // o que não se cifrar agora fica como está, e tenta de novo na próxima vez
+        if let Err(e) = cofre.migrar() {
+            warn!("credenciais: {e}");
+        }
+        migracao::cifrar_pontos(&locais);
+        let cred = cofre.ler().inspect_err(|e| warn!("credenciais: {e}")).ok();
         Ok(Self(Arc::new(Interno {
             locais,
             config: Mutex::new(config),
@@ -500,7 +511,7 @@ impl Motor {
         use core_store::servicos::{NAO_SE_APLICA, PENDENTE};
         let c = self.config();
         let (lfm, lb) = {
-            let cred = self.0.credenciais.lock().unwrap();
+            let cred = self.credenciais();
             (
                 c.lastfm.ligado && !cred.lastfm.sessao.is_empty(),
                 c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty(),
@@ -570,16 +581,17 @@ impl Motor {
     }
 
     pub fn credenciais(&self) -> credenciais::Credenciais {
-        self.0.credenciais.lock().unwrap().clone()
+        let mut c = self.0.credenciais.lock().unwrap();
+        if c.is_none() {
+            *c = self.0.locais.cofre().ler().ok();
+        }
+        c.clone().unwrap_or_default()
     }
 
-    /// Muda e grava as credenciais; os serviços releem.
+    /// Muda e grava as credenciais; os serviços releem. Se o arquivo não abrir, nada muda.
     pub fn mudar_credenciais(&self, f: impl FnOnce(&mut credenciais::Credenciais)) -> Res<()> {
         let mut c = self.0.credenciais.lock().unwrap();
-        let mut nova = c.clone();
-        f(&mut nova);
-        nova.gravar(&self.0.locais.credenciais())?;
-        *c = nova;
+        *c = Some(self.0.locais.cofre().mudar(f)?);
         Ok(())
     }
 
