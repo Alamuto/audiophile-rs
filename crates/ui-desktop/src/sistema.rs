@@ -10,8 +10,6 @@
 
 use std::path::PathBuf;
 
-use core_model::trava::Trava as _;
-
 /// O que o sistema pede ao programa.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ComandoSistema {
@@ -909,6 +907,7 @@ static ICONES_NOSSOS: std::sync::Mutex<Vec<isize>> = std::sync::Mutex::new(Vec::
 /// O equivalente no Windows ao `showAlbumArtOnDockIcon` do Dopamine.
 #[cfg(windows)]
 pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf], selo: Selo) {
+    use core_model::trava::Trava as _;
     use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
     use windows::Win32::UI::WindowsAndMessaging::{
         CreateIconFromResourceEx, DestroyIcon, HICON, ICON_BIG, ICON_SMALL, LR_DEFAULTCOLOR, SendMessageW, WM_SETICON,
