@@ -85,9 +85,11 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
             .iter()
             .filter(|r| r.papel == "rolagem" && !r.nome.is_empty() && e.nome.starts_with(&format!("{}.", r.nome)))
             .max_by_key(|r| r.nome.len())
-            .map(|r| r.nome.clone())
+            .map(|r| (r.nome.clone(), r.visivel[1]))
             .ok_or_else(|| format!("“{alvo}” não está visível e não há rolagem em volta"))?;
-        let dy = if e.area[1] < 0.0 { -240.0 } else { 240.0 };
+        // acima do alto da rolagem (que outro caso pode ter deixado no meio): sobe
+        let (rolagem, alto) = rolagem;
+        let dy = if e.area[1] < alto { -240.0 } else { 240.0 };
         b.acao(&Acao::Rolar { alvo: rolagem, dy })?;
         b.quadros(3);
     }
@@ -502,6 +504,8 @@ fn importar_do_youtube(b: &mut Bancada) -> Result<Option<String>, String> {
             ));
         }
     }
+    // quem vem depois encontra a tela do Spotify no começo
+    b.com_casca(|me, _, _| (me.spotify.outro, me.spotify.youtube) = (true, false));
     b.ir(Tela::Inicio);
     Ok(None)
 }

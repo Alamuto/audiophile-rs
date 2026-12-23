@@ -10,7 +10,7 @@ use crate::app::Tela;
 
 pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
     for (i, caso) in super::casos().into_iter().enumerate() {
-        if i < p.desde || !caso.contains(&p.filtro) || i % p.fatias.max(1) != p.fatia {
+        if i < p.desde || !p.filtro.split('|').any(|f| caso.contains(f)) || i % p.fatias.max(1) != p.fatia {
             continue;
         }
         *CASO.lock().unwrap_or_else(|p| p.into_inner()) = format!("{i}:{caso}");
