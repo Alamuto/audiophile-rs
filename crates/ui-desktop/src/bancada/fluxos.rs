@@ -45,7 +45,8 @@ pub const FLUXOS: &[&str] = &[
 /// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
 /// (a janela pequena com textos longos empurra a lista para baixo).
 pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, String> {
-    for rolou in 0..12 {
+    let mut passo: f32 = 240.0;
+    for rolou in 0..16 {
         let arv = b.arvore();
         let e = arv.achar(alvo)?.clone();
         if e.coberto && e.visivel[2] > 0.0 {
@@ -89,15 +90,25 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
             .ok_or_else(|| format!("“{alvo}” não está visível e não há rolagem em volta"))?;
         // acima do alto da rolagem (que outro caso pode ter deixado no meio): sobe
         let (rolagem, alto) = rolagem;
-        let dy = if e.area[1] < alto { -240.0 } else { 240.0 };
-        b.acao(&Acao::Rolar { alvo: rolagem, dy })?;
+        // passou por cima dele (janela baixa): volta com a metade do passo
+        if (e.area[1] < alto) != (passo < 0.0) {
+            passo *= if rolou == 0 { -1.0 } else { -0.5 };
+        }
+        b.acao(&Acao::Rolar {
+            alvo: rolagem,
+            dy: passo,
+        })?;
         b.quadros(3);
     }
-    Err(format!("“{alvo}” não apareceu rolando"))
+    let arv = b.arvore();
+    let onde = arv.achar(alvo).map(|e| (e.nome.clone(), e.area));
+    Err(format!("“{alvo}” não apareceu rolando: {onde:?}"))
 }
 
 /// Roda o fluxo `qual`. `Ok(None)`: conferiu; `Ok(Some(motivo))`: não se aplica ao cenário (sem biblioteca).
 pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
+    // o quadro do tutorial que uma captura deixou aberto cobre a página na janela mínima
+    b.com_casca(|me, _, _| me.guia = crate::guia_ui::GuiaUi::novo(&me.motor));
     match qual {
         "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
         "pop_baixar" => baixar_popular(b),

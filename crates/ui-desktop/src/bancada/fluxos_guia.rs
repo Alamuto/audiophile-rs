@@ -326,6 +326,8 @@ pub fn alvos(b: &mut Bancada) -> Result<Option<String>, String> {
         Destino::Aparelhos,
     ];
     let mut faltam = Vec::new();
+    // uma captura anterior pode ter deixado a rede "conectada": aí a tela não convida a criar a conta
+    b.com_casca(|me, _, _| me.slsk.estado = engine::soulseek::Estado::Desconectado);
     for d in destinos {
         if d.alvos().is_empty() {
             faltam.push(format!("{d:?}: sem alvo"));
