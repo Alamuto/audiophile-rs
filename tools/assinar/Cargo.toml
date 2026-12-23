@@ -10,6 +10,10 @@ description = "Assina os pacotes do Audiophile para o atualizador (Ed25519). Nã
 [workspace]
 
 [dependencies]
+# a chave guardada com senha: Argon2id e AES-256-GCM; MIT OR Apache-2.0
+aes-gcm = "0.10"
+argon2 = "0.5"
+rpassword = "7"
 ed25519-dalek = "3"
 getrandom = "0.3"
 sha2 = "0.10"
