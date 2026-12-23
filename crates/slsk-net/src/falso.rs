@@ -204,7 +204,7 @@ impl ServidorFalso {
             e.conn += 1;
             e.conn
         };
-        let laco = conexao::iniciar(id, s, Moldura::Servidor, tx);
+        let laco = conexao::iniciar(id, s, Moldura::Servidor, tx, None, None);
         let (saida, leitor) = (laco.saida, laco.leitor);
         tokio::spawn(async move {
             let mut pendente = Some((saida, leitor));

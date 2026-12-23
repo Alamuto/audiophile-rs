@@ -31,10 +31,16 @@ fn invalido(m: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, m.to_owned())
 }
 
-/// Pedaço da leitura: é também o máximo que um corpo ocupa antes de entrar na conta do orçamento.
-const PEDACO: usize = 64 * 1024;
+/// Pedaço da leitura e da escrita: é o máximo que um corpo ocupa antes de entrar na conta do orçamento e o que
+/// precisa passar inteiro, dentro do prazo, para a conexão contar como viva (um byte por vez não conta).
+pub(crate) const PEDACO: usize = 16 * 1024;
 
-async fn ler_corpo<R: AsyncRead + Unpin>(r: &mut R, n: usize, mut conta: Option<&mut Reserva>) -> io::Result<Vec<u8>> {
+async fn ler_corpo<R: AsyncRead + Unpin>(
+    r: &mut R,
+    n: usize,
+    mut conta: Option<&mut Reserva>,
+    avancou: impl Fn(),
+) -> io::Result<Vec<u8>> {
     let mut v = Vec::with_capacity(n.min(PEDACO));
     while v.len() < n {
         let pedir = (n - v.len()).min(PEDACO);
@@ -45,19 +51,24 @@ async fn ler_corpo<R: AsyncRead + Unpin>(r: &mut R, n: usize, mut conta: Option<
         if conta.as_mut().is_some_and(|c| !c.mais(lidos)) {
             return Err(io::Error::other("mensagens demais na memória"));
         }
+        avancou();
     }
     Ok(v)
 }
 
 /// `u32 tamanho | u32 código | corpo` (servidor e conexão P).
 pub async fn ler_longo<R: AsyncRead + Unpin>(r: &mut R, limite: impl Fn(u32) -> usize) -> io::Result<(u32, Vec<u8>)> {
-    ler_par(r, |c| (limite(c), None)).await.map(|(c, corpo, _)| (c, corpo))
+    ler_par(r, |c| (limite(c), None), || ())
+        .await
+        .map(|(c, corpo, _)| (c, corpo))
 }
 
-/// O mesmo, com a parte da mensagem no orçamento de memória (vive até a mensagem ser tratada).
+/// O mesmo, com a parte da mensagem no orçamento de memória (vive até a mensagem ser tratada). `avancou` é chamada
+/// a cada pedaço completo do corpo.
 pub(crate) async fn ler_par<R: AsyncRead + Unpin>(
     r: &mut R,
     limite: impl Fn(u32) -> (usize, Option<Reserva>),
+    avancou: impl Fn(),
 ) -> io::Result<(u32, Vec<u8>, Option<Reserva>)> {
     let tamanho = r.read_u32_le().await? as usize;
     if tamanho < 4 {
@@ -69,7 +80,7 @@ pub(crate) async fn ler_par<R: AsyncRead + Unpin>(
     if corpo > max {
         return Err(invalido("mensagem grande demais"));
     }
-    let b = ler_corpo(r, corpo, conta.as_mut()).await?;
+    let b = ler_corpo(r, corpo, conta.as_mut(), avancou).await?;
     Ok((codigo, b, conta))
 }
 
@@ -83,7 +94,7 @@ pub async fn ler_curto<R: AsyncRead + Unpin>(r: &mut R, limite: usize) -> io::Re
         return Err(invalido("mensagem grande demais"));
     }
     let codigo = r.read_u8().await?;
-    Ok((codigo, ler_corpo(r, tamanho - 1, None).await?))
+    Ok((codigo, ler_corpo(r, tamanho - 1, None, || ()).await?))
 }
 
 #[cfg(test)]

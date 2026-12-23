@@ -213,10 +213,10 @@ mod testes {
             b
         };
         let b = quadro_de(11);
-        let e = quadro::ler_par(&mut &b[..], |_| (1000, Some(o.reserva()))).await;
+        let e = quadro::ler_par(&mut &b[..], |_| (1000, Some(o.reserva())), || ()).await;
         assert!(e.is_err(), "não cabe");
         let b = quadro_de(10);
-        let (_, corpo, r) = quadro::ler_par(&mut &b[..], |_| (1000, Some(o.reserva())))
+        let (_, corpo, r) = quadro::ler_par(&mut &b[..], |_| (1000, Some(o.reserva())), || ())
             .await
             .unwrap();
         assert_eq!(corpo.len(), 10);

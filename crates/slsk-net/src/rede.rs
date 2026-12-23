@@ -7,12 +7,13 @@
 //!   tempo, pede ao servidor que o par se conecte a nós (ConnectToPeer); vale o que chegar primeiro;
 //!   sem nada em 20 s, desiste;
 //! - IP 0.0.0.0 na resposta do endereço quer dizer usuário desconectado;
-//! - conexões P paradas há 60 s fecham; D e F não;
+//! - conexões P paradas há 60 s fecham (a que ainda recebe ou envia uma lista não está parada); D e F não;
 //! - queda do servidor: reconecta depois de 5 a 15 s (sorteado), dobrando até 5 min; senha
 //!   recusada ou "a conta entrou em outro lugar" não reconectam.
 
 use std::collections::HashMap;
 use std::net::{Ipv4Addr, SocketAddrV4};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use slsk_proto::campo::Codigo;
@@ -27,7 +28,7 @@ use tokio::sync::{mpsc, oneshot};
 use tokio::task::AbortHandle;
 use tracing::{debug, info, warn};
 
-use crate::conexao::{self, Aviso, Moldura};
+use crate::conexao::{self, Andamento, Aviso, Moldura};
 use crate::limites::{Entrantes, Leitura, Orcamento, Pedidos, Vaga};
 use crate::porta::{self, Metodo};
 use crate::quadro;
@@ -35,7 +36,6 @@ use crate::quadro;
 const TEMPO_CONEXAO: Duration = Duration::from_secs(10);
 const TEMPO_INDIRETO: Duration = Duration::from_secs(20);
 const TEMPO_ABERTURA: Duration = Duration::from_secs(30);
-const OCIOSA_P: Duration = Duration::from_secs(60);
 const VALIDADE_ENDERECO: Duration = Duration::from_secs(1800);
 const TEMPO_TOKEN_ARQUIVO: Duration = Duration::from_secs(60);
 const MAX_ESPERA: u64 = 300;
@@ -62,6 +62,11 @@ pub struct Opcoes {
     pub espera: (u64, u64),
     /// segundos esperando a resposta do Login antes de desistir e tentar de novo
     pub espera_login: u64,
+    /// conexão entre pares sem receber nem enviar nada por esse tempo é fechada (numa mensagem grande, 16 KiB
+    /// recebidos contam como atividade)
+    pub ociosa: Duration,
+    /// quanto cada 16 KiB nossos podem demorar para sair numa conexão entre pares antes de ela contar como parada
+    pub envio_parado: Duration,
 }
 
 /// Motivo da espera quando o servidor aceita a conexão mas não responde ao Login.
@@ -82,6 +87,8 @@ impl Opcoes {
             escuta: Ipv4Addr::UNSPECIFIED,
             espera: (5, 15),
             espera_login: 20,
+            ociosa: Duration::from_secs(60),
+            envio_parado: Duration::from_secs(180),
         }
     }
 }
@@ -288,10 +295,8 @@ struct Conn {
     ip: Ipv4Addr,
     saida: mpsc::UnboundedSender<Vec<u8>>,
     leitor: AbortHandle,
-    ultimo: Instant,
+    andamento: Arc<Andamento>,
     init: Option<u64>,
-    /// o lugar dela entre as entrantes, até fechar
-    _vaga: Option<Vaga>,
 }
 
 /// Um pedido de conexão com um par, do começo até a conexão existir.
@@ -566,7 +571,7 @@ impl Nucleo {
         conexao::ajustar(&s, true);
         let id = self.proximo_id();
         let ip = s.peer_addr().map(conexao::ipv4).unwrap_or(Ipv4Addr::UNSPECIFIED);
-        let laco = conexao::iniciar(id, s, Moldura::Servidor, self.avisos());
+        let laco = conexao::iniciar(id, s, Moldura::Servidor, self.avisos(), None, None);
         self.conns.insert(
             id,
             Conn {
@@ -575,9 +580,8 @@ impl Nucleo {
                 ip,
                 saida: laco.saida,
                 leitor: laco.leitor,
-                ultimo: Instant::now(),
+                andamento: laco.andamento,
                 init: None,
-                _vaga: None,
             },
         );
         self.servidor = Some(id);
@@ -850,7 +854,7 @@ impl Nucleo {
             let conn = self.inits.get(&id).and_then(|i| i.conn);
             match conn.and_then(|c| self.conns.get_mut(&c)) {
                 Some(c) => {
-                    c.ultimo = Instant::now();
+                    c.andamento.andou();
                     let _ = c.saida.send(msg.quadro());
                 }
                 None => {
@@ -1054,7 +1058,8 @@ impl Nucleo {
         } else {
             Moldura::Distribuida
         };
-        let laco = conexao::iniciar(cid, stream, moldura, self.avisos());
+        let prazo_envio = self.opcoes.as_ref().filter(|_| tipo == Tipo::P).map(|o| o.envio_parado);
+        let laco = conexao::iniciar(cid, stream, moldura, self.avisos(), prazo_envio, vaga);
         if let Some(b) = abrir {
             let _ = laco.saida.send(b);
         }
@@ -1071,9 +1076,8 @@ impl Nucleo {
                 ip,
                 saida: laco.saida,
                 leitor: laco.leitor,
-                ultimo: Instant::now(),
+                andamento: laco.andamento,
                 init: Some(id),
-                _vaga: vaga,
             },
         );
         if tipo == Tipo::D {
@@ -1170,7 +1174,7 @@ impl Nucleo {
 
     fn quadro_de_par(&mut self, cid: u64, codigo: u32, corpo: &[u8]) {
         let Some(c) = self.conns.get_mut(&cid) else { return };
-        c.ultimo = Instant::now();
+        c.andamento.andou();
         let (usuario, ip) = (c.usuario.clone(), c.ip);
         if !self.pedidos.chegou(&usuario, codigo) {
             // nem abre: a lista descompactada ocupa muito mais do que o que chegou
@@ -1308,10 +1312,13 @@ impl Nucleo {
             }
             self.talvez_falhar(id);
         }
+        let Some(prazo) = self.opcoes.as_ref().map(|o| o.ociosa) else {
+            return;
+        };
         let ociosas: Vec<u64> = self
             .conns
             .iter()
-            .filter(|(_, c)| c.tipo == Some(Tipo::P) && agora.duration_since(c.ultimo) > OCIOSA_P)
+            .filter(|(_, c)| c.tipo == Some(Tipo::P) && c.andamento.ociosa(prazo))
             .map(|(id, _)| *id)
             .collect();
         for id in ociosas {

@@ -458,3 +458,181 @@ async fn lixo_na_porta_de_escuta_nao_derruba_nada() {
     let mut b = Cliente::entrar(&fs, "bia").await;
     mensagem_chega(&fs, &mut a, &mut b).await;
 }
+
+/// Prazos curtos: 2 s sem nada chegar ou 2 s para saírem 16 KiB.
+const PRAZO: Duration = Duration::from_secs(2);
+
+/// `ana` com os prazos curtos e a porta de escuta dela.
+async fn ana_apressada(fs: &ServidorFalso) -> (Cliente, u16) {
+    let mut a = Cliente::novo();
+    a.rede.enviar(Comando::Conectar(Opcoes {
+        ociosa: PRAZO,
+        envio_parado: PRAZO,
+        ..opcoes(fs, "ana")
+    }));
+    let e = a
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))
+        .await;
+    let Evento::Estado(Estado::Conectado { porta, .. }) = e else {
+        unreachable!()
+    };
+    (a, porta)
+}
+
+/// `bia` à mão: uma conexão P com a ana, já reconhecida. O buffer de recepção pequeno deixa a lentidão chegar nela.
+async fn bia_na_mao(a: &mut Cliente, porta: u16) -> tokio::net::TcpStream {
+    use slsk_net::proto::pares::abertura::{Abertura, PeerInit};
+    let s = tokio::net::TcpSocket::new_v4().unwrap();
+    s.set_recv_buffer_size(16 * 1024).unwrap();
+    let mut s = s.connect(([127, 0, 0, 1], porta).into()).await.unwrap();
+    s.write_all(&Abertura::from(PeerInit::novo("bia", "P")).quadro())
+        .await
+        .unwrap();
+    s.write_all(&Par::from(UserInfoRequest {}).quadro()).await.unwrap();
+    a.esperar(|e| matches!(e, Evento::Par { .. })).await;
+    s
+}
+
+/// Uma lista que ocupa pelo menos `min` bytes no fio (os nomes sorteados não comprimem bem).
+fn lista(min: usize) -> slsk_net::proto::pares::SharedFileListResponse {
+    use slsk_net::proto::pares::SharedFileListResponse;
+    use slsk_net::proto::tipos::Pasta;
+    let mut r = SharedFileListResponse::default();
+    while r.pastas.len() * 100 < min {
+        let caminho = (0..200).map(|_| fastrand::alphanumeric()).collect::<String>();
+        r.pastas.push(Pasta {
+            caminho,
+            arquivos: Vec::new(),
+        });
+    }
+    assert!(Par::from(r.clone()).quadro().len() >= min);
+    r
+}
+
+/// Lê até o fim e diz quanto demorou para a conexão fechar.
+async fn ate_fechar(s: &mut tokio::net::TcpStream) -> Duration {
+    let t = std::time::Instant::now();
+    let mut b = [0u8; 4096];
+    tokio::time::timeout(ESPERA, async {
+        while matches!(s.read(&mut b).await, Ok(n) if n > 0) {}
+    })
+    .await
+    .expect("a conexão devia ter fechado");
+    t.elapsed()
+}
+
+#[tokio::test]
+async fn lista_lenta_chega_inteira() {
+    use slsk_net::proto::pares::SharedFileListRequest;
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (mut a, porta) = ana_apressada(&fs).await;
+    let mut s = bia_na_mao(&mut a, porta).await;
+    a.rede.par("bia", SharedFileListRequest {});
+    let l = lista(240 * 1024);
+    let q = Par::from(l.clone()).quadro();
+    let t = std::time::Instant::now();
+    // três vezes o prazo, sem nenhuma pausa perto dele
+    for p in q.chunks(q.len() / 20 + 1) {
+        s.write_all(p).await.expect("fechada no meio da lista");
+        tokio::time::sleep(PRAZO * 3 / 20).await;
+    }
+    assert!(t.elapsed() > PRAZO * 2);
+    let e = a.esperar(|e| matches!(e, Evento::Par { .. })).await;
+    assert!(matches!(e, Evento::Par { msg: Par::SharedFileListResponse(r), .. } if r.pastas.len() == l.pastas.len()));
+}
+
+/// O par lê a nossa lista devagar e, no meio, pede outra coisa pela mesma conexão.
+#[tokio::test]
+async fn lista_lenta_sai_inteira_e_a_conexao_segue_ouvindo() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (mut a, porta) = ana_apressada(&fs).await;
+    let mut s = bia_na_mao(&mut a, porta).await;
+    let l = lista(3 << 20);
+    let q = Par::from(l.clone()).quadro();
+    a.rede.par("bia", l);
+    let mut lido = vec![0u8; q.len()];
+    let pedaco = q.len() / 30 + 1;
+    let mut n = 0;
+    for (i, p) in lido.chunks_mut(pedaco).enumerate() {
+        s.read_exact(p).await.expect("cortada no meio da lista");
+        n += p.len();
+        if i == 25 {
+            s.write_all(&Par::from(UserInfoRequest {}).quadro()).await.unwrap();
+        }
+        tokio::time::sleep(PRAZO * 3 / 30).await;
+    }
+    assert_eq!(n, q.len());
+    assert!(lido == q, "a lista chegou diferente");
+    a.esperar(|e| matches!(e, Evento::Par { .. })).await;
+}
+
+#[tokio::test]
+async fn conexao_parada_fecha() {
+    use slsk_net::proto::pares::SharedFileListRequest;
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (mut a, porta) = ana_apressada(&fs).await;
+    // sem nada
+    let mut s = bia_na_mao(&mut a, porta).await;
+    let t = ate_fechar(&mut s).await;
+    assert!(t < PRAZO * 3, "{t:?}");
+    // no meio de uma lista pedida
+    let mut s = bia_na_mao(&mut a, porta).await;
+    a.rede.par("bia", SharedFileListRequest {});
+    let q = Par::from(lista(200 * 1024)).quadro();
+    s.write_all(&q[..100 * 1024]).await.unwrap();
+    let t = ate_fechar(&mut s).await;
+    assert!(t < PRAZO * 3, "{t:?}");
+}
+
+#[tokio::test]
+async fn gotejo_fecha() {
+    use slsk_net::proto::pares::SharedFileListRequest;
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (mut a, porta) = ana_apressada(&fs).await;
+    let s = bia_na_mao(&mut a, porta).await;
+    a.rede.par("bia", SharedFileListRequest {});
+    let q = Par::from(lista(200 * 1024)).quadro();
+    let (mut le, mut escreve) = s.into_split();
+    let gota = tokio::spawn(async move {
+        for b in q {
+            if escreve.write_all(&[b]).await.is_err() {
+                return;
+            }
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    });
+    let t = std::time::Instant::now();
+    let mut b = [0u8; 1024];
+    tokio::time::timeout(ESPERA, async {
+        while matches!(le.read(&mut b).await, Ok(n) if n > 0) {}
+    })
+    .await
+    .expect("o gotejo segurou a conexão");
+    assert!(t.elapsed() < PRAZO * 3, "{:?}", t.elapsed());
+    gota.abort();
+}
+
+/// Quem pede a nossa lista e não lê não segura a conexão nem a memória dela.
+#[tokio::test]
+async fn quem_nao_le_a_lista_perde_a_conexao() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (mut a, porta) = ana_apressada(&fs).await;
+    let mut s = bia_na_mao(&mut a, porta).await;
+    let l = lista(3 << 20);
+    let total = Par::from(l.clone()).quadro().len();
+    a.rede.par("bia", l);
+    tokio::time::sleep(PRAZO * 2 + Duration::from_millis(500)).await;
+    let mut lido = 0;
+    let mut b = vec![0u8; 64 * 1024];
+    let r = tokio::time::timeout(ESPERA, async {
+        loop {
+            match s.read(&mut b).await {
+                Ok(0) | Err(_) => return,
+                Ok(n) => lido += n,
+            }
+        }
+    })
+    .await;
+    assert!(r.is_ok(), "a conexão devia ter fechado");
+    assert!(lido < total, "sobrou lista para ler: {lido} de {total}");
+}

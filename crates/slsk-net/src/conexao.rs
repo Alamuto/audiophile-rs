@@ -1,15 +1,19 @@
 //! Uma conexão com moldura (servidor, P ou D): uma tarefa lê e avisa o núcleo, outra escreve o
 //! que o núcleo manda. O núcleo fecha a conexão largando o canal de saída e abortando a leitura.
 
+use std::io;
 use std::net::SocketAddr;
-use std::time::Duration;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
 
 use tokio::io::AsyncWriteExt;
 use tokio::net::TcpStream;
+use tokio::net::tcp::OwnedWriteHalf;
 use tokio::sync::mpsc;
 use tokio::task::AbortHandle;
 
-use crate::limites::{Leitura, Reserva};
+use crate::limites::{Leitura, Reserva, Vaga};
 use crate::quadro;
 
 /// Como as mensagens dessa conexão são emolduradas.
@@ -40,7 +44,38 @@ pub(crate) enum Aviso {
 pub(crate) struct Laco {
     pub saida: mpsc::UnboundedSender<Vec<u8>>,
     pub leitor: AbortHandle,
+    pub andamento: Arc<Andamento>,
 }
+
+/// O quanto uma conexão andou, para fechar só a que parou de verdade.
+#[derive(Debug)]
+pub(crate) struct Andamento {
+    ultimo: Mutex<Instant>,
+    enviando: AtomicBool,
+}
+
+impl Andamento {
+    fn novo() -> Self {
+        Self {
+            ultimo: Mutex::new(Instant::now()),
+            enviando: AtomicBool::new(false),
+        }
+    }
+
+    pub fn andou(&self) {
+        *self.ultimo.lock().unwrap_or_else(PoisonError::into_inner) = Instant::now();
+    }
+
+    /// Nada chega há mais de `prazo` e nada está saindo (o envio tem o prazo dele).
+    pub fn ociosa(&self, prazo: Duration) -> bool {
+        !self.enviando.load(Ordering::Relaxed)
+            && self.ultimo.lock().unwrap_or_else(PoisonError::into_inner).elapsed() > prazo
+    }
+}
+
+/// Buffer de envio das conexões P. No tamanho automático ele chega a vários MB, e num par lento passaria minutos
+/// sem aceitar nada, igual a um par parado.
+const BUFFER_ENVIO: usize = 256 * 1024;
 
 /// Ajustes de soquete: sem atraso de Nagle e, no servidor, keepalive para notar queda em segundos.
 pub(crate) fn ajustar(s: &TcpStream, keepalive: bool) {
@@ -53,13 +88,53 @@ pub(crate) fn ajustar(s: &TcpStream, keepalive: bool) {
     }
 }
 
-pub(crate) fn iniciar(id: u64, stream: TcpStream, moldura: Moldura, avisos: mpsc::UnboundedSender<Aviso>) -> Laco {
+/// Escreve aos pedaços; cada um tem `prazo` para sair. `false`: a conexão parou.
+async fn escrever(w: &mut OwnedWriteHalf, b: &[u8], prazo: Duration) -> io::Result<bool> {
+    for p in b.chunks(quadro::PEDACO) {
+        match tokio::time::timeout(prazo, w.write_all(p)).await {
+            Ok(r) => r?,
+            Err(_) => return Ok(false),
+        }
+    }
+    Ok(true)
+}
+
+/// `prazo_envio`: quanto um pedaço pode demorar para sair (`None`: sem prazo). `vaga` fica com quem escreve, que é
+/// o último a largar o soquete.
+pub(crate) fn iniciar(
+    id: u64,
+    stream: TcpStream,
+    moldura: Moldura,
+    avisos: mpsc::UnboundedSender<Aviso>,
+    prazo_envio: Option<Duration>,
+    vaga: Option<Vaga>,
+) -> Laco {
+    if prazo_envio.is_some() {
+        let _ = socket2::SockRef::from(&stream).set_send_buffer_size(BUFFER_ENVIO);
+    }
+    let andamento = Arc::new(Andamento::novo());
+    let (anda_le, anda_escreve, avisos_escreve) = (andamento.clone(), andamento.clone(), avisos.clone());
     let (mut le, mut escreve) = stream.into_split();
     let (saida, mut rx) = mpsc::unbounded_channel::<Vec<u8>>();
     tokio::spawn(async move {
+        let _vaga = vaga;
         while let Some(b) = rx.recv().await {
-            if escreve.write_all(&b).await.is_err() {
-                break;
+            anda_escreve.enviando.store(true, Ordering::Relaxed);
+            let r = match prazo_envio {
+                Some(p) => escrever(&mut escreve, &b, p).await,
+                None => escreve.write_all(&b).await.map(|()| true),
+            };
+            anda_escreve.andou();
+            anda_escreve.enviando.store(false, Ordering::Relaxed);
+            match r {
+                Ok(true) => {}
+                Ok(false) => {
+                    // o par não lê: descarta o que ficou no buffer em vez de esperar por ele
+                    let _ = socket2::SockRef::from(escreve.as_ref()).set_linger(Some(Duration::ZERO));
+                    let _ = avisos_escreve.send(Aviso::Fechou { id });
+                    return;
+                }
+                Err(_) => break,
             }
         }
         let _ = escreve.shutdown().await;
@@ -70,7 +145,7 @@ pub(crate) fn iniciar(id: u64, stream: TcpStream, moldura: Moldura, avisos: mpsc
                 Moldura::Servidor => quadro::ler_longo(&mut le, |_| quadro::LIMITE_GRANDE)
                     .await
                     .map(|(c, b)| (c, b, None)),
-                Moldura::Par(l) => quadro::ler_par(&mut le, |c| l.limite(c)).await,
+                Moldura::Par(l) => quadro::ler_par(&mut le, |c| l.limite(c), || anda_le.andou()).await,
                 Moldura::Distribuida => quadro::ler_curto(&mut le, quadro::LIMITE_CURTO)
                     .await
                     .map(|(c, b)| (u32::from(c), b, None)),
@@ -95,7 +170,11 @@ pub(crate) fn iniciar(id: u64, stream: TcpStream, moldura: Moldura, avisos: mpsc
         }
     })
     .abort_handle();
-    Laco { saida, leitor }
+    Laco {
+        saida,
+        leitor,
+        andamento,
+    }
 }
 
 /// Endereço IPv4 do outro lado (o protocolo só fala IPv4).
