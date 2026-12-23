@@ -395,6 +395,42 @@ impl Palco {
         self.motor.pedido(id).unwrap().expect("pedido sumiu").estado
     }
 
+    /// Espera o download do pedido estar mesmo pela metade e diz quantos bytes chegaram. Não olha o rótulo
+    /// `Baixando`: com a máquina cheia a esteira pode ir de `NaFila` a `Verificando` de uma vez, e quem espera o
+    /// rótulo o perde. Se o download já acabou, falha na hora.
+    fn esperar_pela_metade(&self, id: &str) -> u64 {
+        ate(&format!("download do pedido {id} pela metade"), || {
+            use core_pipeline::busca::Rede as _;
+            let p = self.motor.pedido(id).unwrap().expect("pedido sumiu");
+            assert!(
+                matches!(
+                    p.estado,
+                    Estado::Novo | Estado::Buscando | Estado::Escolhendo | Estado::NaFila | Estado::Baixando
+                ),
+                "o download acabou antes de fecharmos: {:?}",
+                p.estado
+            );
+            let dl = &p.laudo["download"];
+            let (usuario, total) = (dl["usuario"].as_str()?, dl["total"].as_u64()?);
+            // direto do cliente Soulseek, sem esperar a esteira olhar
+            let bytes: u64 = engine::rede::RedeMotor(self.motor.clone())
+                .transferencias(usuario)
+                .iter()
+                .filter(|t| {
+                    dl["caminhos"]
+                        .as_array()
+                        .is_some_and(|c| c.iter().any(|c| c == t.caminho.as_str()))
+                })
+                .map(|t| t.feito)
+                .sum();
+            assert!(
+                bytes < total,
+                "o download acabou antes de fecharmos: {bytes} de {total}"
+            );
+            (bytes > 0).then_some(bytes)
+        })
+    }
+
     /// Espera o pedido chegar a `alvo`, imprimindo cada estado novo; falha se cair num estado final
     /// diferente.
     fn esperar_estado(&self, id: &str, alvo: Estado) -> Vec<Estado> {
@@ -805,16 +841,7 @@ fn fechar_no_meio_do_download_e_retomar() {
     // 4 faixas de ~1,4 MB a 64 KiB/s por par: dá tempo de sobra para fechar no meio
     let mut p = Palco::montar_com("retomar", &[DUMMY], Some(64));
     let id = p.pedir_album("Portishead Dummy");
-    p.esperar_estado(&id, Estado::Baixando);
-    let incompletos = p.motor.config().soulseek.transferencias.pasta_incompletos.clone();
-    let parcial = ate("bytes no arquivo incompleto", || {
-        let n: u64 = walk(&incompletos)
-            .iter()
-            .filter_map(|f| std::fs::metadata(incompletos.join(f)).ok())
-            .map(|m| m.len())
-            .sum();
-        (n > 0).then_some(n)
-    });
+    let parcial = p.esperar_pela_metade(&id);
     eprintln!("fechando com {parcial} bytes baixados");
     p.reabrir_motor();
     assert!(
@@ -1152,7 +1179,8 @@ fn fechar_com_varios_pedidos_andando() {
     let mut p = Palco::montar_com("varios-retomar", &[DUMMY, MEZZANINE], Some(96));
     let a = p.pedir_album("Portishead Dummy");
     let b = p.pedir_album("Massive Attack Mezzanine");
-    p.esperar_estado(&a, Estado::Baixando);
+    let parcial = p.esperar_pela_metade(&a);
+    eprintln!("fechando com {parcial} bytes baixados");
     p.reabrir_motor();
     for id in [&a, &b] {
         p.esperar_estado(id, Estado::Pronto);
