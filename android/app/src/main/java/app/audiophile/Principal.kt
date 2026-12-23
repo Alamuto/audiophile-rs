@@ -97,6 +97,8 @@ class Principal : ComponentActivity() {
         controle?.let { MediaController.releaseFuture(it) }
         controle = null
         Registro.passo("saiu da frente")
+        // girar a tela também passa por aqui, mas volta logo
+        estado.pc.saiuDaFrente()
         Diagnostico.gravar()
         super.onStop()
     }

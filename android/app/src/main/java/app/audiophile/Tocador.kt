@@ -294,6 +294,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         posMs = player.currentPosition
         if (tocando) seguir()
         salvar()
+        e.pc.reavaliarSono()
         val chave = caminhos.getOrNull(pos) to tocando
         if (chave != ultimoWidget) {
             ultimoWidget = chave
@@ -583,6 +584,22 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     var esperandoPc by mutableStateOf(false)
         private set
 
+    /** Toca (ou carrega) uma fila com alguma faixa que só o PC tem. */
+    val tocandoDoPc: Boolean
+        get() =
+            player.playWhenReady &&
+                (player.playbackState == Player.STATE_READY || player.playbackState == Player.STATE_BUFFERING) &&
+                caminhos.any { it.startsWith(Streaming.PREFIXO) && !tocaSemPc(it) }
+
+    /** Parada à espera do PC, sem a pessoa ter pausado. */
+    val paradaPeloPc: Boolean get() = esperandoPc && player.playWhenReady
+
+    private fun tocaSemPc(caminho: String): Boolean {
+        val c = e.colecao ?: return false
+        val f = c.porCaminho[caminho]?.let { c.faixas[it] } ?: return false
+        return e.streaming.noCelular(f) || caminho.removePrefix(Streaming.PREFIXO) in e.streaming.guardadas
+    }
+
     private fun contarAoPc() {
         val k = player.currentMediaItemIndex
         val prox = (k + 1..k + 3).filter { it < player.mediaItemCount }.map { player.getMediaItemAt(it).mediaId }
@@ -594,14 +611,11 @@ class Tocador(private val ctx: Context, private val e: Estado) {
      * fila inteira dando erro. `true`: já tratou.
      */
     private fun semOPc(): Boolean {
-        val c = e.colecao ?: return false
+        if (e.colecao == null) return false
         val alcanca = e.pc.podeOuvir && !e.streaming.semRede()
         if (alcanca) return false // o PC responde: o problema é da faixa
         val prox =
-            (player.currentMediaItemIndex + 1 until player.mediaItemCount).firstOrNull { k ->
-                val f = c.porCaminho[player.getMediaItemAt(k).mediaId]?.let { c.faixas[it] }
-                f != null && (f.local != null || !f.doPc || f.caminho.removePrefix(Streaming.PREFIXO) in e.streaming.guardadas)
-            }
+            (player.currentMediaItemIndex + 1 until player.mediaItemCount).firstOrNull { k -> tocaSemPc(player.getMediaItemAt(k).mediaId) }
         if (prox != null) {
             app.audiophile.ui.Ui.avisar(tr("Sem contato com o PC: pulei para uma faixa que está no celular"))
             player.seekTo(prox, 0L)

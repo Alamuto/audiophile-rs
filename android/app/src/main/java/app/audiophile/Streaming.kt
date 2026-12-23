@@ -124,6 +124,13 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         e.tocador.pcVoltou()
     }
 
+    /** A conexão vai fechar: o proxy era dela. O próximo som abre outra. */
+    fun dormir() {
+        som?.let { contarDados(it) }
+        aparelho = null
+        som = null
+    }
+
     suspend fun prepararSom(): Som? {
         som?.let { return it }
         val a = aparelho ?: e.pc.aparelhoOuNulo()?.also { aparelho = it } ?: return null

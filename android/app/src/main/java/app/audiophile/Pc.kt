@@ -10,12 +10,17 @@ import app.audiophile.ui.Ui
 import app.audiophile.ui.plural
 import java.io.File
 import java.time.Instant
+import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -204,6 +209,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     val a = runCatching { aparelho() }.getOrNull()
                     val ok = a != null && withTimeoutOrNull(LIMITE_MS) { eu(a) } == true
                     vigia.cancel()
+                    // dormiu ou trocou de PC no meio da tentativa: não é o PC fora de alcance
+                    ensureActive()
                     if (a == null || !ok && ligacao == Ligacao.Conectando) {
                         ligacao = Ligacao.Fora
                     } else {
@@ -225,6 +232,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
                     else espera = (espera * 2).coerceAtMost(if (e.tocador.esperandoPc) 8_000L else 60_000L)
                 }
             }
+        // aberto com o app fora da tela (o trabalho da sincronia, o widget): também tem hora para fechar
+        reavaliarSono()
     }
 
     /** A música está parada à espera do PC: não deixa para daqui a um minuto. */
@@ -243,6 +252,11 @@ class Pc(private val ctx: Context, private val e: Estado) {
         if (info == null) return
         e.escopo.launch {
             Registro.i("rede mudou")
+            // dormindo no fundo: só acorda se a música espera o PC (a sincronia adiada abre a conexão dela)
+            if (!naFrente && !aberta && !uso().esperandoPc) {
+                retomarSeAdiada()
+                return@launch
+            }
             ap?.let { runCatching { it.redeMudou() } }
             e.streaming.redeMudou()
             acordar.trySend(Unit)
@@ -260,8 +274,85 @@ class Pc(private val ctx: Context, private val e: Estado) {
      * reconexão podia estar numa espera de até 60 s; agora tenta já (e o iroh refaz os caminhos).
      */
     fun voltouAFrente() {
-        if (info == null || ligacao == Ligacao.Ok) return
-        redeMudou()
+        naFrente = true
+        reavaliarSono()
+        if (info == null) return
+        when {
+            // dormia: abre do zero, já pelos caminhos da rede de agora
+            !aberta -> {
+                Registro.i("ligação com o PC: acordou")
+                conectar()
+                retomarSeAdiada()
+            }
+            // uma rodada de fundo deixou a conexão aberta, sem ninguém seguindo os eventos
+            eventos?.isActive != true && ligacao == Ligacao.Ok -> conectar()
+            ligacao != Ligacao.Ok -> redeMudou()
+        }
+    }
+
+    fun saiuDaFrente() {
+        naFrente = false
+        reavaliarSono()
+    }
+
+    // ── dormir: com o app fora da tela e nada em uso, a conexão fecha ──
+
+    private var naFrente = false
+
+    /** Há conexão, ou alguém tentando abrir uma. */
+    private val aberta: Boolean get() = ap != null || eventos?.isActive == true
+    private var sono: Job? = null
+    private var esperaDoSono = 0L
+
+    /** Chamadas ao PC em andamento (um pedido do Tasker, por exemplo): a conexão não fecha no meio de uma. */
+    private val chamadas = AtomicInteger()
+
+    private fun uso() =
+        if (naFrente) UsoDaConexao(true)
+        else UsoDaConexao(false, sincronizando, e.tocador.tocandoDoPc, e.tocador.paradaPeloPc, ligacao == Ligacao.Pendente)
+
+    /** Algo que decide o sono mudou (a tela, o player, a rodada). Na linha principal. */
+    fun reavaliarSono() {
+        if (info == null) return
+        val u = uso()
+        val t = quantoAteDormir(u)
+        if (t == null) {
+            sono?.cancel()
+            sono = null
+            // a música do PC voltou a tocar pelo fone ou pela notificação, com o app ainda fora da tela
+            if (u.tocandoDoPc && eventos?.isActive != true && ligacao != Ligacao.Revogado) conectar()
+            return
+        }
+        if (!aberta || sono?.isActive == true && esperaDoSono == t) return
+        sono?.cancel()
+        esperaDoSono = t
+        sono =
+            e.escopo.launch {
+                delay(t)
+                while (chamadas.get() > 0 || e.streaming.lendo) delay(5_000)
+                sono = null
+                if (quantoAteDormir(uso()) != null) dormir()
+            }
+    }
+
+    private fun dormir() {
+        Registro.i("ligação com o PC: dorme até o app voltar")
+        eventos?.cancel()
+        eventos = null
+        e.streaming.dormir()
+        // o que se sabia do alcance fica: "Conectado" vira "ainda não se sabe", e "fora do ar" continua fora
+        if (ligacao == Ligacao.Ok) ligacao = Ligacao.Conectando
+        caminho = ""
+        if (e.prefs.sincronizar && haPedidoACaminho(pedidos.map { it.optString("state") })) Sincronizacao.verPedidos(ctx)
+        // à parte: voltar para a frente cancela o sono, não o fechamento. Quem abrir de novo espera a trava, porque
+        // dois pontos com a mesma identidade se atrapalham
+        e.escopo.launch {
+            travaAp.withLock {
+                val a = ap ?: return@withLock
+                ap = null
+                withContext(Dispatchers.IO) { withTimeoutOrNull(5_000) { runCatching { a.fechar() } } }
+            }
+        }
     }
 
     /** A rodada esperava o caminho direto: tenta de novo (a rede mudou, ou o caminho virou direto). */
@@ -289,12 +380,27 @@ class Pc(private val ctx: Context, private val e: Estado) {
         }
     }
 
-    private suspend fun aparelho(): Aparelho {
-        ap?.let { return it }
-        val a = abrirAparelho(pasta, RedeAparelho.INTERNET)
-        ap = a
-        meuId = runCatching { a.id() }.getOrNull()
-        return a
+    private val travaAp = Mutex()
+
+    private suspend fun aparelho(): Aparelho =
+        travaAp.withLock {
+            ap?.let { return it }
+            val a = abrirAparelho(pasta, RedeAparelho.INTERNET)
+            ap = a
+            meuId = runCatching { a.id() }.getOrNull()
+            // aberto por uma tarefa de fundo: alguém tem de fechar depois
+            e.escopo.launch { reavaliarSono() }
+            a
+        }
+
+    /** Usa o aparelho sem que o sono feche a conexão no meio. */
+    private suspend fun <T> usando(f: suspend (Aparelho) -> T): T {
+        chamadas.incrementAndGet()
+        try {
+            return f(aparelho())
+        } finally {
+            chamadas.decrementAndGet()
+        }
     }
 
     /** R7.10: o ID deste aparelho para o PC (o que o PC mostra em Aparelhos). */
@@ -345,6 +451,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
             }
 
     private fun tratar(x: Throwable) {
+        // a conexão fechou porque a daqui mandou (dormir, trocar de PC): não diz nada do PC
+        if (x is CancellationException && x !is TimeoutCancellationException) return
         Registro.w("pc", x)
         if (x is ErroAparelho.Remoto) {
             // só "revogado", "pendente" e "sem contato" (o núcleo daqui não alcançou o PC) mudam a ligação.
@@ -402,8 +510,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     /** Uma operação no PC; a resposta (o `dados`) em JSON. Erros sobem como [ErroAparelho]. */
     suspend fun chamar(op: JSONObject): JSONObject {
-        val a = aparelho()
-        val r = a.chamar(op.toString())
+        val r = usando { it.chamar(op.toString()) }
         return runCatching { JSONObject(r) }.getOrElse { JSONObject().put("valor", r) }
     }
 
@@ -411,7 +518,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun enviar(op: JSONObject, ok: String, aoAceitar: () -> Unit = {}) {
         Registro.passo("pediu ao PC: ${op.optString("op")}")
         e.escopo.launch {
-            val r = runCatching { aparelho().chamarOuEnfileirar(op.toString()) }
+            val r = runCatching { usando { it.chamarOuEnfileirar(op.toString()) } }
             r.onSuccess {
                 if (it.naFila != null) {
                     if (ap != null) lerFila() else naFila += 1
@@ -686,6 +793,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             withContext(NonCancellable + Dispatchers.Main) {
                 sincronizando = false
                 velocidadeSync = 0L
+                reavaliarSono()
             }
             travaSync.unlock()
         }
