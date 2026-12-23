@@ -373,6 +373,12 @@ private fun Saida(qualidade: String) {
             t.saida != null -> EtiquetaClara("bit-perfect", true)
             t.ganhoDb != null -> EtiquetaClara("RG ${"%+.1f".format(t.ganhoDb)} dB", false)
         }
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            while (true) {
+                estado.streaming.olharCaminho()
+                kotlinx.coroutines.delay(2_000)
+            }
+        }
         estado.streaming.agora?.let { a ->
             Spacer(Modifier.width(Tokens.x2))
             // R11: por onde o som chega. O formato ao lado é o do arquivo do PC

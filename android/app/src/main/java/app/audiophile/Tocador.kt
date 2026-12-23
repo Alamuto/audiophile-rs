@@ -33,6 +33,8 @@ import app.audiophile.tocar.BitPerfeito
 import app.audiophile.tocar.ComDuracao
 import app.audiophile.tocar.FonteDoPc
 import app.audiophile.tocar.ProcessadorGanho
+import app.audiophile.tocar.SemColarFontes
+import app.audiophile.tocar.trocouDeFonte
 import app.audiophile.tocar.uriDoPc
 import java.io.File
 import kotlin.math.min
@@ -69,7 +71,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             .setHandleAudioBecomingNoisy(true)
             // a música pode vir da rede com a tela apagada
             .setWakeMode(C.WAKE_MODE_NETWORK)
-            .setMediaSourceFactory(DefaultMediaSourceFactory(FonteDoPc.Fabrica(ctx, { e.streaming.cache.cache }) { id, meio -> e.streaming.origem(id, meio) }, ComDuracao { duracaoDe(Streaming.PREFIXO + it) }))
+            .setMediaSourceFactory(DefaultMediaSourceFactory(FonteDoPc.Fabrica(ctx, { e.streaming.cache.cache }) { id, antes -> e.streaming.origem(id, antes) }, ComDuracao { duracaoDe(Streaming.PREFIXO + it) }).setLoadErrorHandlingPolicy(SemColarFontes()))
             // guarda até 5 min à frente: um túnel ou um elevador não param a música
             .setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(60_000, 300_000, 1_500, 4_000).build())
             .build()
@@ -77,6 +79,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     /** O player que a sessão expõe: "anterior" e "próxima" seguem as configurações daqui. */
     val sessao: Player =
         object : ForwardingPlayer(player) {
+            override fun play() = continuar()
+
             override fun seekToPrevious() = anterior()
 
             override fun seekToNext() = proxima()
@@ -214,6 +218,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 }
 
                 override fun onMediaItemTransition(item: MediaItem?, motivo: Int) {
+                    // a mesma faixa, reaberta no mesmo ponto: não acabou nem começou nada
+                    if (reabrindo) return
                     contarSeTocou()
                     item?.let { Registro.i("tocando ${Registro.quem(it.mediaId)} (motivo $motivo)") }
                     // R7.8: repetir só o bloco: a faixa que acabou era a última da sequência dele
@@ -263,8 +269,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 override fun onPlayerError(x: PlaybackException) {
                     Registro.w("player: ${x.errorCodeName}", x)
                     // o arquivo baixou ou saiu do celular com a faixa tocando: recomeça a leitura, no mesmo ponto
-                    if (generateSequence<Throwable>(x) { it.cause }.any { it is app.audiophile.tocar.TrocouDeFonte }) {
-                        player.prepare()
+                    if (trocouDeFonte(x)) {
+                        reabrirAposErro()
                         return
                     }
                     if (idAtual != null && x.errorCode in ERROS_DE_REDE && semOPc()) return
@@ -315,6 +321,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                     if (++n % 20 == 0) salvar()
                     if (n % 50 == 0) {
                         e.streaming.passo()
+                        adiantar()
+                        refazerProxima()
                         conferirDuracao()
                     }
                     delay(200)
@@ -482,7 +490,34 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         Registro.passo(if (player.isPlaying) "pausar" else "continuar")
         if (player.playbackState == Player.STATE_IDLE) player.prepare()
         if (player.playbackState == Player.STATE_ENDED) player.seekTo(0, 0L)
-        if (player.isPlaying) player.pause() else player.play()
+        if (player.isPlaying) player.pause() else continuar()
+    }
+
+    /** Deixa pronta no PC a versão melhor da faixa atual, se o caminho melhorou: é nela que a música continua depois de uma pausa. */
+    fun adiantar() {
+        player.currentMediaItem?.let { e.streaming.adiantar(it.mediaId) }
+    }
+
+    private var retomada: Job? = null
+
+    /**
+     * Toca, ou continua o que estava pausado. Se a faixa foi aberta pelo relay e agora o caminho é melhor, ela reabre antes,
+     * no mesmo ponto: parada, a troca não corta nada. Só se o PC já a tem pronta; senão continua como estava.
+     */
+    fun continuar() {
+        if (retomada?.isActive == true) return
+        val c = player.currentMediaItem?.mediaId
+        if (c == null || player.playWhenReady || emPrevia || !e.streaming.viriaMelhor(c)) return player.play()
+        carregando = true
+        retomada =
+            e.escopo.launch {
+                val pronta = e.streaming.prontaNaDeAgora(c)
+                if (!pronta) Registro.i("som: ${Registro.quem(c)} continua como estava, o PC ainda converte a melhor")
+                // enquanto isso a pessoa escolheu outra coisa
+                if (player.currentMediaItem?.mediaId != c || player.playWhenReady) return@launch ler()
+                if (pronta && e.streaming.valeRefazer(c, retomando = true)) reabrir(player.currentPosition)
+                player.play()
+            }
     }
 
     fun proxima() {
@@ -564,13 +599,60 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 aviso.cancel()
                 if (!deu || idAtual != id) return@launch ler()
                 // reabrir a faixa: agora com o tamanho, ela aceita pular
-                val k = player.currentMediaItemIndex
-                val m = player.getMediaItemAt(k)
-                val v = (m.localConfiguration?.uri?.getQueryParameter("v")?.toIntOrNull() ?: 0) + 1
-                player.replaceMediaItem(k, m.buildUpon().setUri(uriDoPc(id).buildUpon().appendQueryParameter("v", "$v").build()).build())
-                player.seekTo(k, ms)
-                player.prepare()
+                reabrir(ms)
             }
+    }
+
+    /** O item com outro endereço (`?v=`): o player joga fora o que tinha carregado e abre a faixa do começo. */
+    private fun deNovo(m: MediaItem): MediaItem {
+        val v = (m.localConfiguration?.uri?.getQueryParameter("v")?.toIntOrNull() ?: 0) + 1
+        return m.buildUpon().setUri(uriDoPc(m.mediaId.removePrefix(Streaming.PREFIXO)).buildUpon().appendQueryParameter("v", "$v").build()).build()
+    }
+
+    private var reabrindo = false
+
+    /** Reabre a faixa atual neste ponto. */
+    private fun reabrir(ms: Long) {
+        val k = player.currentMediaItemIndex
+        reabrindo = true
+        try {
+            player.replaceMediaItem(k, deNovo(player.getMediaItemAt(k)))
+            player.seekTo(k, ms)
+        } finally {
+            reabrindo = false
+        }
+        player.prepare()
+    }
+
+    /**
+     * O resto da faixa vem de outro arquivo, e acabou o que já estava carregado: recomeça a leitura no mesmo ponto. Vindo da
+     * rede, só depois de o PC ter a faixa inteira; antes disso ela não aceita pular e recomeçaria do zero.
+     */
+    private fun reabrirAposErro() {
+        val id = idAtual ?: return player.prepare()
+        val c = player.currentMediaItem?.mediaId
+        if (!e.streaming.vemDaRede(id) || player.currentPosition < 1_000) return player.prepare()
+        carregando = true
+        buscaPendente?.cancel()
+        buscaPendente =
+            e.escopo.launch {
+                val tarefa = coroutineContext
+                withContext(Dispatchers.IO) { runCatching { e.streaming.esperarInteira(id) { tarefa.isActive } } }
+                if (player.currentMediaItem?.mediaId == c && player.playbackState == Player.STATE_IDLE) player.prepare()
+            }
+    }
+
+    /**
+     * A próxima da fila abre minutos antes de tocar. Se o caminho melhorou depois disso, abre de novo: ela ainda não começou,
+     * e a que toca não é mexida. Perto do fim fica como está, para não haver silêncio entre as duas.
+     */
+    private fun refazerProxima() {
+        val k = player.nextMediaItemIndex
+        if (k == C.INDEX_UNSET || k == player.currentMediaItemIndex || durMs - posMs < 20_000) return
+        val m = player.getMediaItemAt(k)
+        if (!e.streaming.valeRefazer(m.mediaId, retomando = false)) return
+        player.replaceMediaItem(k, deNovo(m))
+        contarAoPc()
     }
 
     private var conferida: MediaItem? = null

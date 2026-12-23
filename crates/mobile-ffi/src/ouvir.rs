@@ -50,25 +50,32 @@ pub struct Som {
 #[uniffi::export]
 impl Som {
     /// Onde tocar esta faixa. A qualidade é escolhida quando ela começa (`de_novo`) e fica até o fim: os pedidos de
-    /// outros trechos têm de sair do mesmo arquivo. `pausas`: quantas vezes o som parou para carregar há pouco.
+    /// outros trechos têm de sair do mesmo arquivo. A exceção é o caminho cair para o
+    /// relay, que só leva até 96k. `pausas`: quantas vezes o som parou para carregar há pouco.
     pub fn fluxo(&self, faixa: String, preferencia: PreferenciaDeSom, pausas: u32, de_novo: bool) -> FluxoDeSom {
         if de_novo {
             self.escolhidas.esquecer(&faixa);
         }
         let lugar = self.cel.cliente().lugar();
-        let pref = Preferencia {
-            em_casa: Qualidade::de(&preferencia.em_casa).unwrap_or(Qualidade::Original),
-            fora: Qualidade::de(&preferencia.fora).unwrap_or(Qualidade::Opus160),
-            economizar: preferencia.economizar,
-        };
-        let q = self.escolhidas.de(&faixa, || {
-            escolher_qualidade(lugar, self.proxy.numeros().velocidade_kbps, pausas, &pref)
-        });
-        FluxoDeSom {
-            url: format!("{}/{faixa}?q={}", self.proxy.base(), q.nome()),
-            qualidade: q.nome().into(),
-            lugar: lugar.into(),
-        }
+        let q = self
+            .escolhidas
+            .de(&faixa, lugar, || self.escolher(lugar, &preferencia, pausas));
+        self.fluxo_em(&faixa, q, lugar)
+    }
+
+    /// Como [`Self::fluxo`] se a faixa começasse agora, sem mudar o que está decidido.
+    pub fn fluxo_previsto(&self, faixa: String, preferencia: PreferenciaDeSom, pausas: u32) -> FluxoDeSom {
+        let lugar = self.cel.cliente().lugar();
+        self.fluxo_em(&faixa, self.escolher(lugar, &preferencia, pausas), lugar)
+    }
+
+    /// O caminho melhorou desde que esta faixa foi aberta, e reabri-la agora daria mais qualidade. `retomando`: ela está
+    /// pausada e vai continuar; senão, é uma que ainda não começou.
+    pub fn vale_refazer(&self, faixa: String, preferencia: PreferenciaDeSom, pausas: u32, retomando: bool) -> bool {
+        let lugar = self.cel.cliente().lugar();
+        let melhor = self.escolher(lugar, &preferencia, pausas);
+        self.escolhidas
+            .vale_refazer(&faixa, lugar, melhor, retomando, std::time::Instant::now())
     }
 
     pub fn numeros(&self) -> NumerosDeSom {
@@ -86,6 +93,25 @@ impl Som {
     /// A rede mudou: a velocidade medida na outra não vale mais.
     pub fn esquecer_velocidade(&self) {
         self.proxy.esquecer_velocidade();
+    }
+}
+
+impl Som {
+    fn escolher(&self, lugar: &str, p: &PreferenciaDeSom, pausas: u32) -> Qualidade {
+        let pref = Preferencia {
+            em_casa: Qualidade::de(&p.em_casa).unwrap_or(Qualidade::Original),
+            fora: Qualidade::de(&p.fora).unwrap_or(Qualidade::Opus160),
+            economizar: p.economizar,
+        };
+        escolher_qualidade(lugar, self.proxy.velocidade_por(lugar), pausas, &pref)
+    }
+
+    fn fluxo_em(&self, faixa: &str, q: Qualidade, lugar: &str) -> FluxoDeSom {
+        FluxoDeSom {
+            url: format!("{}/{faixa}?q={}", self.proxy.base(), q.nome()),
+            qualidade: q.nome().into(),
+            lugar: lugar.into(),
+        }
     }
 }
 
@@ -108,6 +134,11 @@ impl Aparelho {
     /// "local" (mesma rede), "direto" (pela internet), "relay" ou "" (sem conexão), sem esperar.
     pub fn lugar(&self) -> String {
         self.cel.cliente().lugar().into()
+    }
+
+    /// Há quantos ms a conexão está aberta; 0: não há conexão.
+    pub fn idade_da_conexao_ms(&self) -> u64 {
+        self.cel.cliente().idade().map_or(0, |d| d.as_millis() as u64)
     }
 
     /// A capa de uma faixa do PC, em JPEG. `lado`: o tamanho pedido, em pixels.

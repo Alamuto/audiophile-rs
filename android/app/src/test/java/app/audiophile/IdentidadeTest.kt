@@ -1,8 +1,12 @@
 package app.audiophile
 
+import app.audiophile.tocar.TrocouDeFonte
+import app.audiophile.tocar.trocouDeFonte
 import app.audiophile.ui.Alvo
 import app.audiophile.ui.Tela
+import java.io.IOException
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -82,6 +86,12 @@ class IdentidadeTest {
         val daTela = colecao(b, c)
         assertEquals(listOf(3, 0), daTela.posicoes(listOf("pc:/c1", "pc:/a1", "pc:/b1")))
         assertEquals(listOf(1, 0), daTela.albunsPor(listOf("pc:/c1", "pc:/a1", "pc:/b1", "pc:/b2")))
+    }
+
+    @Test
+    fun `a leitura que mudou de arquivo e reconhecida dentro de outro erro`() {
+        assertTrue(trocouDeFonte(RuntimeException(IOException(TrocouDeFonte()))))
+        assertFalse(trocouDeFonte(IOException("caiu")))
     }
 
     @Test

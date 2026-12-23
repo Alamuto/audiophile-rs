@@ -352,8 +352,12 @@ pub enum Operacao {
         #[serde(default)]
         de_fora: bool,
         faixas: Vec<String>,
+        /// Em que qualidade elas vão ser pedidas.
         #[serde(default)]
         qualidade: Qualidade,
+        /// A do que toca agora, quando é outra: o caminho mudou no meio da faixa.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        qualidade_tocando: Option<Qualidade>,
     },
     /// O que tocou no aparelho, para o histórico do PC. Mandar de novo não conta duas vezes.
     Ouvidas {

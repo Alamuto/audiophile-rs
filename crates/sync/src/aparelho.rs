@@ -173,6 +173,8 @@ pub struct Cliente {
     /// A conexão de agora. Trava curta (nunca atravessa um `await`): ler o caminho ou reaproveitar a
     /// conexão não espera uma tentativa de 30 s em andamento.
     conn: Mutex<Option<Connection>>,
+    /// Quando a conexão de agora abriu.
+    ligada_em: Mutex<Option<std::time::Instant>>,
     /// Uma tentativa de conectar por vez; quem chegou durante ela recebe o mesmo resultado.
     ligando: AMutex<()>,
     /// A última tentativa que falhou (quando, erro); some quando a rede muda.
@@ -216,6 +218,7 @@ impl Cliente {
             pc: Mutex::new(pc),
             relay: Mutex::new(None),
             conn: Mutex::new(None),
+            ligada_em: Mutex::new(None),
             ligando: AMutex::new(()),
             falha: Mutex::new(None),
             mudou: tokio::sync::Notify::new(),
@@ -428,6 +431,7 @@ impl Cliente {
                 *self.falha.trava() = None;
                 self.falhas.store(0, Relaxed);
                 *self.conn.trava() = Some(c.clone());
+                *self.ligada_em.trava() = Some(std::time::Instant::now());
                 Ok((c, false))
             }
             Err(e) => {
@@ -754,6 +758,12 @@ impl Cliente {
             }
         }
         l
+    }
+
+    /// Há quanto tempo a conexão está aberta. Uma recém-nascida quase sempre começa pelo relay e passa ao direto logo depois.
+    pub fn idade(&self) -> Option<Duration> {
+        self.viva()?;
+        self.ligada_em.trava().map(|t| t.elapsed())
     }
 
     /// O atraso de ida e volta do caminho de agora, em ms.

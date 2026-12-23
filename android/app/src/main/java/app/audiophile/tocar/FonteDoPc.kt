@@ -17,6 +17,8 @@ import androidx.media3.datasource.cache.CacheEvictor
 import androidx.media3.datasource.cache.CacheSpan
 import androidx.media3.datasource.cache.ContentMetadata
 import androidx.media3.datasource.cache.SimpleCache
+import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
+import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
 import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.extractor.Extractor
 import androidx.media3.extractor.ExtractorInput
@@ -36,6 +38,17 @@ fun uriDoPc(id: String): Uri = Uri.Builder().scheme(ESQUEMA_PC).authority("pc").
 
 /** O resto da faixa viria de outro arquivo (baixou, ou saiu do celular, no meio): quem abriu tem de recomeçar a leitura. */
 class TrocouDeFonte : IOException("a faixa mudou de arquivo no meio")
+
+/**
+ * O player tenta de novo um erro de leitura do byte em que parou. Com a faixa saindo agora de outro arquivo isso colaria os
+ * dois no meio: nesse caso ele só para quando acabar o que já carregou, e o Tocador recomeça a leitura.
+ */
+@OptIn(UnstableApi::class)
+class SemColarFontes : DefaultLoadErrorHandlingPolicy() {
+    override fun getRetryDelayMsFor(i: LoadErrorHandlingPolicy.LoadErrorInfo): Long = if (trocouDeFonte(i.exception)) C.TIME_UNSET else super.getRetryDelayMsFor(i)
+}
+
+fun trocouDeFonte(x: Throwable): Boolean = generateSequence(x) { it.cause }.any { it is TrocouDeFonte }
 
 /** De onde sai o som de uma faixa do PC, decidido na hora de abrir. */
 sealed interface DeOnde {
@@ -62,11 +75,17 @@ sealed interface DeOnde {
  * onde tirar: do arquivo que o celular tem, do cache do que já foi ouvido, ou do proxy local.
  */
 @OptIn(UnstableApi::class)
-class FonteDoPc private constructor(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String, Boolean) -> DeOnde) : DataSource {
+class FonteDoPc private constructor(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String, String?) -> DeOnde) : DataSource {
     private var dentro: DataSource? = null
+
+    /**
+     * De que conteúdo esta leitura saiu: o player usa uma fonte por leitura da faixa, e tudo dela tem de vir do mesmo arquivo,
+     * mesmo quando volta ao começo.
+     */
+    private var conteudo: String? = null
     private val ouvintes = mutableListOf<TransferListener>()
 
-    class Fabrica(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String, Boolean) -> DeOnde) : DataSource.Factory {
+    class Fabrica(private val ctx: Context, private val cache: () -> Cache?, private val resolver: (String, String?) -> DeOnde) : DataSource.Factory {
         override fun createDataSource(): DataSource = FonteDoPc(ctx, cache, resolver)
     }
 
@@ -79,7 +98,7 @@ class FonteDoPc private constructor(private val ctx: Context, private val cache:
         val (fonte, alvo) =
             if (spec.uri.scheme != ESQUEMA_PC) comum.createDataSource() to spec
             else {
-                when (val o = resolver(spec.uri.lastPathSegment ?: throw IOException("faixa sem ID"), spec.position > 0)) {
+                when (val o = resolver(spec.uri.lastPathSegment ?: throw IOException("faixa sem ID"), conteudo).also { conteudo = it.conteudo }) {
                     is DeOnde.Arquivo -> comum.createDataSource() to spec.withUri(Uri.fromFile(File(o.caminho)))
                     is DeOnde.Guardada -> cacheada(null, Uri.EMPTY, o.chave, spec)
                     is DeOnde.Rede -> cacheada(http(), Uri.parse(o.url), o.chave, spec)

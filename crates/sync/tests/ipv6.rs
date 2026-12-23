@@ -215,7 +215,8 @@ async fn celular(dir: &Path) {
         println!("reabriu com {} endereços guardados", guardado.enderecos.len());
     }
     let proxy = Proxy::iniciar(cel.clone()).await.unwrap();
-    tokio::spawn(tocar(format!("{}/abc?q=original", proxy.base()), t0));
+    // a qualidade que passa por todos os caminhos: pelo relay o proxy não leva mais que isto
+    tokio::spawn(tocar(format!("{}/abc?q=opus96", proxy.base()), t0));
     // o Android avisa o app quando a rede muda (Pc.kt, `redeMudou`): aqui o roteiro escreve num arquivo
     let (avisado, aviso) = (cel.clone(), dir.join("rede"));
     tokio::spawn(async move {

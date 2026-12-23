@@ -915,8 +915,9 @@ impl Hub for HubMotor {
                 de_fora,
                 faixas,
                 qualidade,
+                qualidade_tocando,
             } => {
-                m.aparelho_tocando(a, &tocando, de_fora.then_some(qualidade));
+                m.aparelho_tocando(a, &tocando, de_fora.then_some(qualidade_tocando.unwrap_or(qualidade)));
                 m.preparar_para_ouvir(&faixas, qualidade);
                 Ok(json!({"ok": true}))
             }

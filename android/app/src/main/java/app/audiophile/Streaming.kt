@@ -29,6 +29,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import uniffi.audiophile_nucleo.Aparelho
 import uniffi.audiophile_nucleo.FaixaInfo
+import uniffi.audiophile_nucleo.FluxoDeSom
 import uniffi.audiophile_nucleo.PreferenciaDeSom
 import uniffi.audiophile_nucleo.SituacaoDoPc
 import uniffi.audiophile_nucleo.Som
@@ -82,8 +83,8 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     var dados by mutableStateOf(lerDados())
         private set
 
-    /** Quantas vezes o som parou para carregar (nos últimos minutos): cada uma desce um nível de qualidade. */
-    private val pausas = ArrayDeque<Long>()
+    /** Quando o som parou para carregar, e por onde vinha: cada parada desce um nível de qualidade naquele caminho. */
+    private val pausas = ArrayDeque<Pair<Long, String>>()
     var pausasNaSessao by mutableIntStateOf(0)
         private set
 
@@ -221,28 +222,22 @@ class Streaming(private val ctx: Context, private val e: Estado) {
 
     // ── de onde sai o som (roda na linha de carga do player) ──
 
-    /** De que conteúdo saiu o começo de cada faixa aberta há pouco: o resto tem de sair do mesmo. */
-    private val abertas = LinkedHashMap<String, String>()
-
-    /** Bloqueia por pouco tempo: o player abre cada faixa numa linha dele. [meio]: continua uma leitura já começada. */
-    fun origem(id: String, meio: Boolean): DeOnde {
-        val antes = synchronized(abertas) { abertas[id] }.takeIf { meio }
+    /** Bloqueia por pouco tempo: o player abre cada faixa numa linha dele. [antes]: o conteúdo de que esta leitura já saiu; `null`: ela começa agora. */
+    fun origem(id: String, antes: String?): DeOnde {
         val o = decidir(id, antes)
-        // guarda antes de recusar: a leitura recomeçada já sai do novo. Sem isto, o PC sumir no meio de uma faixa que
-        // tinha baixado recusava toda reabertura (o "antes" continuava o da rede) e a faixa nunca mais tocava.
-        synchronized(abertas) {
-            abertas.remove(id)
-            abertas[id] = o.conteudo
-            if (abertas.size > 16) abertas.remove(abertas.keys.first())
+        if (antes != null && o.conteudo != antes) {
+            Registro.i("som: ${Registro.quem(PREFIXO + id)} mudou de fonte no meio")
+            // quando a leitura recomeçar, o PC já tem a nova pronta (sem o tamanho dela não dá para voltar ao ponto)
+            (o as? DeOnde.Rede)?.let { r -> e.escopo.launch(Dispatchers.IO) { tamanhoDe(r.url, 20_000) } }
+            throw app.audiophile.tocar.TrocouDeFonte()
         }
-        if (antes != null && o.conteudo != antes) throw app.audiophile.tocar.TrocouDeFonte()
         return o
     }
 
     private fun decidir(id: String, antes: String?): DeOnde {
         val f = e.bib?.faixaDoPc(PREFIXO + id) ?: throw IOException("a faixa não está mais na coleção do PC")
         // baixou enquanto tocava pela rede: esta vez acaba pela rede, sem interromper
-        f.local?.takeIf { antes == null || antes == it || e.pc.sumiu }?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { marcar(id, null, "", false) } }
+        f.local?.takeIf { antes == null || antes == it || e.pc.sumiu }?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { a -> marcar(id, null, "", false, Registro.quem(a.caminho) + if (f.proprio) " (da pessoa)" else "") } }
         val inteiras = (cache.cache?.getKeys() ?: emptySet()).filter { it.startsWith("$id@") && it.endsWith("@${f.rev}") && cache.inteira(it) }
         val guardada = inteiras.mapNotNull { k -> Qualidade.de(k.split('@')[1])?.let { it to k } }.minByOrNull { it.first }
         // já se sabe que o PC não responde: não adianta esperar o proxy insistir
@@ -255,16 +250,88 @@ class Streaming(private val ctx: Context, private val e: Estado) {
             guardada?.let { return usarGuardada(id, it) }
             throw IOException("sem contato com o PC")
         }
-        val novo = emUso != id
-        // com a conexão ainda nascendo não se sabe se é em casa: espera um pouco, para a primeira faixa não sair pior
-        if (novo) aparelho?.let { ap -> for (k in 1..15) if (ap.lugar().isEmpty()) Thread.sleep(200) else break }
+        // do começo, a qualidade se escolhe; no meio, continua a que está
+        val novo = antes == null
+        if (novo && guardada == null) aparelho?.let { esperarCaminho(it) }
         val fl = s.fluxo(id, preferencia(), pausasRecentes(), novo)
         val q = Qualidade.de(fl.qualidade) ?: Qualidade.Opus160
         // já ouvida inteira, nesta qualidade ou numa melhor: não gasta rede
         if (guardada != null && (guardada.first <= q || fl.lugar.isEmpty())) return usarGuardada(id, guardada)
-        emUso = id
         marcar(id, q, fl.lugar, false)
         return DeOnde.Rede(fl.url, "$id@${fl.qualidade}@${f.rev}")
+    }
+
+    /**
+     * Com a conexão ainda nascendo não se sabe por onde ela vai ficar: primeiro não há caminho nenhum, depois quase sempre o
+     * relay, e logo em seguida o direto. Espera um pouco (3 s no máximo), para a primeira faixa não sair pior.
+     */
+    private fun esperarCaminho(a: Aparelho) {
+        repeat(15) {
+            val l = a.lugar()
+            if (l.isNotEmpty() && (l != "relay" || a.idadeDaConexaoMs() >= 3_000u)) return
+            Thread.sleep(200)
+        }
+    }
+
+    /** O tamanho do que o proxy tem neste endereço, ou -1 (o PC ainda está convertendo, ou não respondeu). Bloqueia. */
+    private fun tamanhoDe(url: String, prazoMs: Int): Long {
+        val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+        return runCatching {
+            c.requestMethod = "HEAD"
+            c.readTimeout = prazoMs
+            c.contentLengthLong
+        }.getOrDefault(-1L).also { c.disconnect() }
+    }
+
+    /**
+     * A faixa foi aberta por um caminho pior que o de agora (a conexão passou do relay para o direto) e, reaberta, viria com
+     * mais qualidade. `retomando`: é a atual, pausada, que vai continuar; senão, a próxima, que ainda não começou.
+     */
+    fun valeRefazer(caminho: String, retomando: Boolean): Boolean {
+        val id = caminho.takeIf { it.startsWith(PREFIXO) }?.removePrefix(PREFIXO) ?: return false
+        val d = synchronized(decididas) { decididas[id] } ?: return false
+        if (d.qualidade == null || d.doCache) return false
+        val vale = som?.valeRefazer(id, preferencia(), pausasRecentes(), retomando) ?: false
+        if (vale) Registro.i("som: ${Registro.quem(caminho)} aberta em ${d.qualidade.fio} pelo ${d.lugar}; o caminho melhorou")
+        return vale
+    }
+
+    /** Aberta de novo agora, ela viria com mais qualidade. Só olha: não decide nem conta como troca ([valeRefazer]). */
+    fun viriaMelhor(caminho: String): Boolean = melhorDeAgora(caminho) != null
+
+    private fun melhorDeAgora(caminho: String): FluxoDeSom? {
+        val id = caminho.takeIf { it.startsWith(PREFIXO) }?.removePrefix(PREFIXO) ?: return null
+        val d = synchronized(decididas) { decididas[id] } ?: return null
+        val tem = d.qualidade?.takeIf { !d.doCache } ?: return null
+        val fl = som?.fluxoPrevisto(id, preferencia(), pausasRecentes()) ?: return null
+        return fl.takeIf { it.lugar.isNotEmpty() && it.lugar != "relay" && (Qualidade.de(it.qualidade) ?: tem) < tem }
+    }
+
+    @Volatile private var adiantada = ""
+
+    /** O caminho melhorou com esta faixa no meio: o PC já converte a versão melhor, para a pessoa pausar e continuar nela. */
+    fun adiantar(caminho: String) {
+        val fl = melhorDeAgora(caminho) ?: return
+        if (adiantada == fl.url) return
+        adiantada = fl.url
+        e.escopo.launch(Dispatchers.IO) { tamanhoDe(fl.url, 20_000) }
+    }
+
+    /** O PC já tem a faixa inteira na qualidade de agora: dá para trocar e voltar ao mesmo ponto. Espera pouco. */
+    suspend fun prontaNaDeAgora(caminho: String): Boolean =
+        withContext(Dispatchers.IO) {
+            val s = som ?: return@withContext false
+            tamanhoDe(s.fluxoPrevisto(caminho.removePrefix(PREFIXO), preferencia(), pausasRecentes()).url, 1_500) > 0
+        }
+
+    /** O que se decidiu por último para ela é tirar da rede. */
+    fun vemDaRede(id: String): Boolean = synchronized(decididas) { decididas[id] }?.let { it.qualidade != null && !it.doCache } ?: false
+
+    /** O caminho de agora na etiqueta da faixa que toca pela rede: ele muda no meio dela, e a qualidade não. */
+    fun olharCaminho() {
+        val a = agora?.takeIf { it.qualidade != null && !it.doCache } ?: return
+        val l = aparelho?.lugar().orEmpty()
+        if (l.isNotEmpty() && l != a.lugar) agora = a.copy(lugar = l)
     }
 
     /** A conversão no PC acabou: agora se sabe o tamanho, e dá para pular. Espera até 3 min; `continua` diz se ainda vale a pena. Bloqueia. */
@@ -273,34 +340,28 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         repeat(360) {
             if (!continua()) return false
             val url = s.fluxo(id, preferencia(), pausasRecentes(), false).url
-            val c = java.net.URL(url).openConnection() as java.net.HttpURLConnection
-            val tam =
-                runCatching {
-                    c.requestMethod = "HEAD"
-                    c.readTimeout = 20_000
-                    c.contentLengthLong
-                }.getOrDefault(-1L)
-            c.disconnect()
-            if (tam > 0) return true
+            if (tamanhoDe(url, 20_000) > 0) return true
             Thread.sleep(500)
         }
         return false
     }
 
     private fun usarGuardada(id: String, g: Pair<Qualidade, String>): DeOnde {
-        emUso = id
         marcar(id, g.first, "", true)
         return DeOnde.Guardada(g.second)
     }
 
-    /** A última faixa aberta: outro trecho dela sai do mesmo arquivo. */
-    @Volatile private var emUso = ""
-
     /** O que se decidiu para cada faixa aberta há pouco (a próxima da fila abre antes de tocar). */
     private val decididas = LinkedHashMap<String, SomDeAgora>()
 
-    private fun marcar(id: String, q: Qualidade?, lugar: String, doCache: Boolean) {
+    /** `arquivo`: o resumo do arquivo do celular, quando é dele que sai. */
+    private fun marcar(id: String, q: Qualidade?, lugar: String, doCache: Boolean, arquivo: String = "") {
         val s = SomDeAgora(id, q, lugar, doCache)
+        val mudou = synchronized(decididas) { decididas[id] != s }
+        if (mudou) {
+            val onde = if (q == null) "do arquivo $arquivo" else if (doCache) "do cache, ${q.fio}" else "da rede, ${q.fio}, caminho '$lugar'"
+            Registro.i("som: ${Registro.quem(PREFIXO + id)} $onde")
+        }
         synchronized(decididas) {
             decididas.remove(id)
             decididas[id] = s
@@ -327,15 +388,18 @@ class Streaming(private val ctx: Context, private val e: Estado) {
 
     private fun pausasRecentes(): UInt {
         val limite = SystemClock.elapsedRealtime() - 5 * 60_000
+        val lugar = aparelho?.lugar().orEmpty()
         return synchronized(pausas) {
-            while (pausas.isNotEmpty() && pausas.first() < limite) pausas.removeFirst()
-            pausas.size.toUInt()
+            while (pausas.isNotEmpty() && pausas.first().first < limite) pausas.removeFirst()
+            // o relay não ter dado conta não é motivo para o direto tocar pior
+            pausas.count { it.second == lugar }.toUInt()
         }
     }
 
     /** O som parou para carregar no meio de uma faixa da rede. */
     fun parouParaCarregar() {
-        synchronized(pausas) { pausas.addLast(SystemClock.elapsedRealtime()) }
+        olharCaminho()
+        synchronized(pausas) { pausas.addLast(SystemClock.elapsedRealtime() to aparelho?.lugar().orEmpty()) }
         pausasNaSessao++
         Registro.i("o som parou para carregar (${agora?.qualidade}, ${agora?.lugar})")
     }
@@ -346,12 +410,15 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     fun tocando(atual: String?, proximas: List<String>) {
         val id = atual?.takeIf { it.startsWith(PREFIXO) }?.removePrefix(PREFIXO)
         agora = id?.let { synchronized(decididas) { decididas[it] } }
+        olharCaminho()
         val a = aparelho ?: return
         if (!e.pc.podeOuvir) return
         val daRede = agora?.let { it.qualidade != null && !it.doCache } ?: false
-        val q = agora?.qualidade?.takeIf { daRede } ?: Qualidade.de(prefs.somFora) ?: Qualidade.Opus160
+        // a qualidade em que as próximas vão ser pedidas é a do caminho de agora, não a da faixa que toca
+        val q = som?.fluxoPrevisto(id.orEmpty(), preferencia(), pausasRecentes())?.takeIf { it.lugar.isNotEmpty() }?.let { Qualidade.de(it.qualidade) } ?: agora?.qualidade?.takeIf { daRede } ?: Qualidade.de(prefs.somFora) ?: Qualidade.Opus160
         val ids = proximas.filter { it.startsWith(PREFIXO) && e.colecao?.let { c -> c.porCaminho[it]?.let { i -> c.faixas[i].local } } == null }.map { it.removePrefix(PREFIXO) }
         val op = JSONObject().put("op", "preparar").put("tocando", id ?: "").put("de_fora", daRede).put("faixas", JSONArray(ids)).put("qualidade", q.fio)
+        agora?.qualidade?.takeIf { daRede && it != q }?.let { op.put("qualidade_tocando", it.fio) }
         e.escopo.launch { runCatching { a.chamar(op.toString()) } }
     }
 
@@ -361,6 +428,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     fun passo() {
         val s = som ?: return
         contarDados(s)
+        olharCaminho()
         // tocou de verdade uma música do PC: é a prova do tutorial
         if (agora != null) Guia.recebeu()
         if (++volta % 6 == 0) {

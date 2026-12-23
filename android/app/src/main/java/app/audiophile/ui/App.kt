@@ -227,6 +227,15 @@ fun App() {
         android.provider.Settings.Global.getFloat(ctxMov.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
     val nav = remember { Navegacao() }
     Ui.nav = nav
+    // a conexão nasce no relay e passa ao direto em segundos: a faixa pausada já fica pronta na qualidade do caminho novo
+    androidx.compose.runtime.LaunchedEffect(estado.pc.ligacao) {
+        if (estado.pc.ligacao == app.audiophile.Ligacao.Ok) {
+            repeat(5) {
+                kotlinx.coroutines.delay(2_000)
+                estado.tocador.adiantar()
+            }
+        }
+    }
     androidx.compose.runtime.LaunchedEffect(Ui.pendente) {
         Ui.pendente?.let {
             Ui.pendente = null

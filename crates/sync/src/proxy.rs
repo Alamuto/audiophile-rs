@@ -7,7 +7,7 @@
 //!   passar de [`INSISTIR`].
 //! - A velocidade é medida no próprio fluxo, só enquanto o player ainda está pedindo mais.
 
-use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::Relaxed};
+use std::sync::atomic::{AtomicU8, AtomicU32, AtomicU64, Ordering::Relaxed};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -26,12 +26,23 @@ pub const INSISTIR: Duration = Duration::from_secs(45);
 /// Sem um byte por este tempo, o fluxo é refeito (o prazo das baixadas, de 60 s, é longo demais para música).
 const SEM_BYTES: Duration = Duration::from_secs(8);
 const CABECALHO_MAX: usize = 8 * 1024;
+/// No relay público, nunca mais que isto (R11 3.8).
+pub const TETO_DO_RELAY: Qualidade = Qualidade::Opus96;
+/// O caminho caiu para o relay com uma faixa mais pesada que o teto no meio: espera a volta do direto por este tempo,
+/// sem gastar o relay, e então larga o pedido. O player tem música guardada e reabre a faixa numa qualidade que cabe.
+const ESPERA_DO_DIRETO: Duration = Duration::from_secs(5);
+/// O caminho melhor tem de durar isto para valer refazer o que já estava preparado.
+const FIRME: Duration = Duration::from_secs(8);
+/// E uma troca só por este tempo: um caminho que oscila não pode ficar reabrindo as faixas.
+const ENTRE_TROCAS: Duration = Duration::from_secs(60);
 
 /// Os números da sessão, para a escolha da qualidade e o diagnóstico.
 #[derive(Debug, Default)]
 struct Medidas {
     /// kbit/s, suavizada; 0: ainda não se sabe.
     velocidade: AtomicU32,
+    /// Por qual caminho ela foi medida ([`posto`]): a do relay nada diz do direto.
+    velocidade_por: AtomicU8,
     bytes_relay: AtomicU64,
     bytes_diretos: AtomicU64,
     retomadas: AtomicU32,
@@ -130,6 +141,16 @@ impl Proxy {
             retomadas: m.retomadas.load(Relaxed),
             falhas: m.falhas.load(Relaxed),
             ultimo_inicio_ms: m.ultimo_inicio_ms.load(Relaxed),
+        }
+    }
+
+    /// A velocidade medida neste caminho; 0: ainda não se sabe.
+    pub fn velocidade_por(&self, lugar: &str) -> u32 {
+        let m = &self.d.m;
+        if m.velocidade_por.load(Relaxed) == posto(lugar) {
+            m.velocidade.load(Relaxed)
+        } else {
+            0
         }
     }
 
@@ -391,7 +412,7 @@ impl Medidor {
         }
     }
 
-    fn somar(&mut self, n: usize, escrita: Duration, m: &Medidas) {
+    fn somar(&mut self, n: usize, escrita: Duration, lugar: &str, m: &Medidas) {
         if !self.vale {
             return;
         }
@@ -402,12 +423,31 @@ impl Medidor {
         let t = self.t0.elapsed().as_secs_f64();
         if self.bytes >= 96 * 1024 && t > 0.05 || (t > 4.0 && self.bytes > 0) {
             let kbps = (self.bytes as f64 * 8.0 / 1000.0 / t).min(1e6) as u32;
-            let antes = m.velocidade.load(Relaxed);
+            let mesmo = m.velocidade_por.swap(posto(lugar), Relaxed) == posto(lugar);
+            let antes = if mesmo { m.velocidade.load(Relaxed) } else { 0 };
             let nova = if antes == 0 { kbps } else { (antes * 2 + kbps) / 3 };
             m.velocidade.store(nova.max(1), Relaxed);
             *self = Self::novo();
         }
     }
+}
+
+/// `false`: o caminho é o relay, esta qualidade é demais para ele, e o direto não voltou a tempo (ou o player desistiu).
+async fn cabe_no_caminho(d: &Dentro, p: &Pedido, s: &TcpStream) -> bool {
+    let demais = || p.qualidade < TETO_DO_RELAY && d.cel.cliente().lugar() == "relay";
+    let t = Instant::now();
+    let mut um = [0u8; 1];
+    while demais() {
+        if t.elapsed() >= ESPERA_DO_DIRETO {
+            tracing::info!("ouvir {}: {} não vai pelo relay", p.faixa, p.qualidade.nome());
+            return false;
+        }
+        tokio::select! {
+            _ = tokio::time::sleep(Duration::from_millis(200)) => {}
+            _ = s.peek(&mut um) => return false,
+        }
+    }
+    true
 }
 
 async fn copiar(d: &Dentro, p: &Pedido, s: &mut TcpStream, mut a: Aberta, fim: Option<u64>, em_pedacos: bool) {
@@ -419,13 +459,18 @@ async fn copiar(d: &Dentro, p: &Pedido, s: &mut TcpStream, mut a: Aberta, fim: O
         if fim.is_some_and(|f| em >= f) {
             break;
         }
+        if !cabe_no_caminho(d, p, s).await {
+            let _ = a.fluxo.stop(0u32.into());
+            return; // sem o resto: o player reabre, e a qualidade se decide de novo
+        }
         let max = fim.map_or(buf.len(), |f| (f - em).min(buf.len() as u64) as usize);
         let lido = tokio::time::timeout(SEM_BYTES, a.fluxo.read(&mut buf[..max])).await;
         match lido {
             Ok(Ok(Some(n))) => {
                 caiu = None;
                 em += n as u64;
-                let c = if d.cel.cliente().lugar() == "relay" {
+                let lugar = d.cel.cliente().lugar();
+                let c = if lugar == "relay" {
                     &d.m.bytes_relay
                 } else {
                     &d.m.bytes_diretos
@@ -445,7 +490,7 @@ async fn copiar(d: &Dentro, p: &Pedido, s: &mut TcpStream, mut a: Aberta, fim: O
                     let _ = a.fluxo.stop(0u32.into());
                     return;
                 }
-                med.somar(n, t.elapsed(), &d.m);
+                med.somar(n, t.elapsed(), lugar, &d.m);
                 continue;
             }
             // o fim de verdade, quando não se sabia o tamanho
@@ -514,7 +559,7 @@ pub fn escolher_qualidade(lugar: &str, kbps: u32, pausas: u32, p: &Preferencia) 
         "local" => p.em_casa,
         "direto" => p.fora,
         // no relay público, nunca mais que 96k (3.8)
-        "relay" => p.fora.max(Qualidade::Opus96),
+        "relay" => p.fora.max(TETO_DO_RELAY),
         // sem conexão ainda: o meio-termo
         _ => p.fora.max(Qualidade::Opus160),
     };
@@ -537,28 +582,85 @@ pub fn escolher_qualidade(lugar: &str, kbps: u32, pausas: u32, p: &Preferencia) 
     q
 }
 
-/// Guarda a qualidade de cada faixa enquanto ela toca: um pedido de outro trecho da mesma faixa tem de sair do
-/// mesmo arquivo.
+/// Quanto o caminho aguenta, para comparar dois.
+fn posto(lugar: &str) -> u8 {
+    match lugar {
+        "relay" => 1,
+        "direto" => 2,
+        "local" => 3,
+        _ => 0,
+    }
+}
+
+#[derive(Debug, Clone)]
+struct Escolhida {
+    faixa: String,
+    qualidade: Qualidade,
+    /// Por onde se ia quando ela foi escolhida.
+    lugar: u8,
+}
+
 #[derive(Debug, Default)]
-pub struct Escolhidas(Mutex<Vec<(String, Qualidade)>>);
+struct Decisoes {
+    v: Vec<Escolhida>,
+    /// O caminho visto por último em [`Escolhidas::vale_refazer`], e desde quando.
+    visto: Option<(u8, Instant)>,
+    trocou: Option<Instant>,
+}
+
+/// Guarda a qualidade de cada faixa enquanto ela toca: um pedido de outro trecho da mesma faixa tem de sair do
+/// mesmo arquivo. Só duas coisas mudam isso: a faixa começar de novo ([`Self::esquecer`]) e o caminho cair para o relay
+/// com uma qualidade que ele não pode levar.
+#[derive(Debug, Default)]
+pub struct Escolhidas(Mutex<Decisoes>);
 
 impl Escolhidas {
-    pub fn de(&self, faixa: &str, escolher: impl FnOnce() -> Qualidade) -> Qualidade {
-        let mut v = self.0.trava();
-        if let Some((_, q)) = v.iter().find(|(f, _)| f == faixa) {
-            return *q;
+    pub fn de(&self, faixa: &str, lugar: &str, escolher: impl FnOnce() -> Qualidade) -> Qualidade {
+        let v = &mut self.0.trava().v;
+        if let Some(i) = v.iter().position(|e| e.faixa == faixa) {
+            if lugar != "relay" || v[i].qualidade >= TETO_DO_RELAY {
+                return v[i].qualidade;
+            }
+            v.remove(i);
         }
-        let q = escolher();
+        let qualidade = escolher();
         if v.len() >= 32 {
             v.remove(0);
         }
-        v.push((faixa.to_owned(), q));
-        q
+        v.push(Escolhida {
+            faixa: faixa.to_owned(),
+            qualidade,
+            lugar: posto(lugar),
+        });
+        qualidade
     }
 
     /// A faixa vai começar de novo: escolhe outra vez.
     pub fn esquecer(&self, faixa: &str) {
-        self.0.trava().retain(|(f, _)| f != faixa);
+        self.0.trava().v.retain(|e| e.faixa != faixa);
+    }
+
+    /// Esta faixa foi aberta por um caminho pior que o de agora, e `melhor` (a qualidade que ela teria se começasse já) é
+    /// mais alta: vale reabrir? `retomando`: a pessoa mandou continuar, e a música está parada mesmo; senão, só com o
+    /// caminho firme. Um "sim" conta como troca, e o próximo demora.
+    pub fn vale_refazer(&self, faixa: &str, lugar: &str, melhor: Qualidade, retomando: bool, agora: Instant) -> bool {
+        let mut g = self.0.trava();
+        let p = posto(lugar);
+        let desde = match g.visto {
+            Some((v, t)) if v == p => t,
+            _ => agora,
+        };
+        g.visto = Some((p, desde));
+        let passou = |t: Instant, quanto| agora.saturating_duration_since(t) >= quanto;
+        let vale =
+            g.v.iter()
+                .any(|e| e.faixa == faixa && p > e.lugar && melhor < e.qualidade)
+                && (retomando || passou(desde, FIRME))
+                && g.trocou.is_none_or(|t| passou(t, ENTRE_TROCAS));
+        if vale {
+            g.trocou = Some(agora);
+        }
+        vale
     }
 }
 
@@ -636,9 +738,65 @@ mod testes {
     #[test]
     fn a_faixa_nao_muda_de_qualidade_no_meio() {
         let e = Escolhidas::default();
-        assert_eq!(e.de("a", || Qualidade::Original), Qualidade::Original);
-        assert_eq!(e.de("a", || Qualidade::Opus64), Qualidade::Original);
+        assert_eq!(e.de("a", "local", || Qualidade::Original), Qualidade::Original);
+        assert_eq!(e.de("a", "local", || Qualidade::Opus64), Qualidade::Original);
+        assert_eq!(
+            e.de("a", "", || Qualidade::Opus64),
+            Qualidade::Original,
+            "sem conexão agora"
+        );
         e.esquecer("a");
-        assert_eq!(e.de("a", || Qualidade::Opus64), Qualidade::Opus64);
+        assert_eq!(e.de("a", "direto", || Qualidade::Opus64), Qualidade::Opus64);
+    }
+
+    #[test]
+    fn caiu_para_o_relay_no_meio_a_qualidade_desce_ao_teto() {
+        let (e, p) = (Escolhidas::default(), Preferencia::default());
+        let de = |lugar: &str| e.de("a", lugar, || escolher_qualidade(lugar, 0, 0, &p));
+        assert_eq!(de("direto"), Qualidade::Opus160);
+        assert_eq!(de("relay"), Qualidade::Opus96);
+        assert_eq!(de("direto"), Qualidade::Opus96, "e não fica subindo e descendo");
+    }
+
+    #[test]
+    fn o_caminho_melhorou_vale_reabrir_sem_oscilar() {
+        let (e, p) = (Escolhidas::default(), Preferencia::default());
+        let q = |lugar: &str| escolher_qualidade(lugar, 0, 0, &p);
+        let t = Instant::now();
+        let vale =
+            |f: &str, lugar: &str, parada, s| e.vale_refazer(f, lugar, q(lugar), parada, t + Duration::from_secs(s));
+        // a conexão nasceu no relay, e a próxima da fila já foi preparada assim
+        for f in ["a", "b"] {
+            assert_eq!(e.de(f, "relay", || q("relay")), Qualidade::Opus96);
+        }
+        assert!(!vale("a", "relay", false, 0));
+        assert!(!vale("a", "direto", false, 10), "acabou de melhorar");
+        assert!(!vale("a", "relay", false, 20), "e já caiu de novo");
+        assert!(!vale("a", "direto", false, 30));
+        assert!(vale("a", "direto", false, 40), "firme há 10 s");
+        e.esquecer("a");
+        assert_eq!(e.de("a", "direto", || q("direto")), Qualidade::Opus160);
+        assert!(!vale("a", "direto", false, 200), "já está na qualidade deste caminho");
+        assert!(!vale("b", "direto", true, 60), "uma troca por minuto");
+        assert!(vale("b", "direto", true, 110), "a pausada decide de novo ao continuar");
+        assert!(!vale("nunca aberta", "local", true, 900));
+        // melhor caminho sem ganho de som (a pessoa limitou): deixa como está
+        e.de("c", "relay", || Qualidade::Opus64);
+        assert!(!e.vale_refazer("c", "local", Qualidade::Opus64, true, t + Duration::from_secs(999)));
+    }
+
+    #[test]
+    fn a_velocidade_do_relay_nao_segura_o_direto() {
+        let m = Medidas::default();
+        let mede = |lugar: &str, kbytes: usize| {
+            let mut x = Medidor::novo();
+            x.t0 = Instant::now().checked_sub(Duration::from_secs(5)).unwrap();
+            x.somar(kbytes * 1024, Duration::ZERO, lugar, &m);
+            m.velocidade.load(Relaxed)
+        };
+        let r = mede("relay", 100);
+        assert!((100..200).contains(&r), "{r}");
+        let d = mede("direto", 10_000);
+        assert!(d > 15_000, "sem a média com a do relay: {d}");
     }
 }

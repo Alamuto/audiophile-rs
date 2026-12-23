@@ -224,9 +224,15 @@ fn som_do_original_do_pronto_e_convertido_na_hora() {
         de_fora: true,
         faixas: vec![dois.clone()],
         qualidade: Qualidade::Opus64,
+        qualidade_tocando: Some(Qualidade::Opus96),
     });
     let o = p.m.ouvintes();
     assert_eq!((o.len(), o[0].titulo.as_str(), o[0].nome.as_str()), (1, "Um", "Pixel"));
+    assert_eq!(
+        o[0].qualidade,
+        Some(Qualidade::Opus96),
+        "a do que toca, não a das próximas"
+    );
     let t0 = Instant::now();
     loop {
         let f = p.m.fonte_de(&dois, Qualidade::Opus64).unwrap();
@@ -242,6 +248,7 @@ fn som_do_original_do_pronto_e_convertido_na_hora() {
         de_fora: false,
         faixas: vec![],
         qualidade: Qualidade::Opus64,
+        qualidade_tocando: None,
     });
     assert!(p.m.ouvintes().is_empty());
     // só IDs do catálogo

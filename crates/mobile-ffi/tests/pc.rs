@@ -197,6 +197,19 @@ fn a_colecao_do_pc_no_celular() {
     let b = buscar(&f.url);
     assert_eq!(b, std::fs::read(p.dir.join("col/Ágata/Disco/01 Um.flac")).unwrap());
     assert!(som.numeros().bytes_diretos >= b.len() as u64);
+    // prever a qualidade não mexe na que está decidida
+    let baixa = PreferenciaDeSom {
+        em_casa: "opus96".into(),
+        ..pref.clone()
+    };
+    assert_eq!(
+        som.fluxo_previsto(info.id.clone(), baixa.clone(), 0).qualidade,
+        "opus96"
+    );
+    assert!(
+        !som.vale_refazer(info.id.clone(), pref.clone(), 0, true),
+        "o caminho é o mesmo"
+    );
     // a qualidade não muda no meio da faixa, mesmo que a preferência mude
     let leve = PreferenciaDeSom {
         economizar: true,
