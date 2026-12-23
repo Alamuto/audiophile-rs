@@ -140,7 +140,9 @@ e "Guardar" a sincronizada). Os nomes das ações da tela: `verif_agora`, `verif
 (`dados/bancada-repetidas`): doze cliques seguidos sem diálogo e sem a lista andar; "Ficar com as sugeridas" com uma
 pergunta; só o teclado. Os três desfazem tudo e comparam arquivos, notas, "Amei", playlist e IDs com os de antes. Os
 nomes: `rep_ficar-ID`, `rep_ignorar-N`, `rep_voltar-N`, `rep_volta-N`, `rep_comparar-ID`, `rep_sugeridas`, `rep_parar`,
-`rep_desfazer`, `rep_mais`; `aviso_desfazer` é o "Desfazer" de qualquer aviso. `aba_plugins` (remover e desfazer),
+`rep_desfazer`, `rep_mais`; `aviso_desfazer` é o "Desfazer" de qualquer aviso. `sino` (série, não
+lidas, dispensar, limpar, desfazer, abrir o lugar certo e reler do banco) e `sino_origens` (o que entra e o que não
+entra) são as notificações; `aba_plugins` (remover e desfazer),
 `aba_verificador` (pasta de 40 arquivos, ↓, Limpar e desfazer) e `aba_duvidas` (dúvidas de uma playlist trazida: uma
 a uma, Ctrl Z e em massa) cobrem as outras abas novas. `listas_sem_leitura`: com a tela da playlist vazia (o banco não
 respondeu), "Tirar as que faltam" só tira as que faltam, e pôr e tirar dos Salvos não mexe nas outras.
@@ -220,7 +222,8 @@ captura, a árvore e os problemas de cada quadro. Sai em `testes\relatorios\gale
 lado a lado por caso e configuração; ~280 MB). É o material para revisar a experiência: um agente de UX/UI
 olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` (também os da varredura) e `--filtro`
 (vários trechos separados por `|`: `--filtro "repetidas|verificador_pasta"`). `youtube_duvidas`,
-`verificador_pasta`, `verificador_colecao` e `plugins` são telas já com conteúdo de exemplo.
+`verificador_pasta`, `verificador_colecao`, `plugins` e `notificacoes` (com `_vazia` e `_longa`) são telas já com
+conteúdo de exemplo.
 
 ## O canal de controle
 

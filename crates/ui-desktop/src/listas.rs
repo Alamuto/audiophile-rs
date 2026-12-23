@@ -1325,7 +1325,7 @@ impl Casca {
                     }
                 }
                 if ids.is_empty() {
-                    self.avisar(tr!("Nada para tocar: a playlist está vazia."), true);
+                    self.recusar(tr!("Nada para tocar: a playlist está vazia."));
                     return;
                 }
                 self.tocar_ids(&ids, comeco, *aleatorio);
@@ -1642,12 +1642,9 @@ impl Casca {
                         let nome = format!("{} · {valor}", p.nome);
                         self.abrir_regras(None, p.pasta, &nome, nova, window, cx);
                     }
-                    None => self.avisar(
-                        tr!(
-                            "Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”."
-                        ),
-                        true,
-                    ),
+                    None => self.recusar(tr!(
+                        "Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”."
+                    )),
                 }
             }
             AcaoLista::Sortear => {
@@ -2046,7 +2043,7 @@ impl Casca {
 
     fn importar(&mut self, cx: &mut Context<Self>) {
         let Some(c) = self.colecao.clone() else {
-            self.avisar(tr!("Espere a coleção carregar para importar."), true);
+            self.recusar(tr!("Espere a coleção carregar para importar."));
             return;
         };
         let rx = cx.prompt_for_paths(PathPromptOptions {

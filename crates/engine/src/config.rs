@@ -40,6 +40,18 @@ pub struct Config {
     pub feedback: Feedback,
     /// as verificações automáticas da biblioteca, só pelos plugins
     pub verificacoes: crate::verificacoes::Config,
+    /// a lista de notificações do app (o sino)
+    pub notificacoes: Notificacoes,
+}
+
+/// A lista de notificações do app. As do Windows e as das mensagens do Soulseek têm as opções delas em `[soulseek]`.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Notificacoes {
+    /// Os tipos que não entram na lista (`musicas`, `soulseek`, `colecao`...). Vazio: todos.
+    pub fora: Vec<String>,
+    /// A última versão nova já anunciada: a mesma não volta a cada abertura.
+    pub versao_avisada: String,
 }
 
 /// Relatos (aba Feedback).
@@ -715,6 +727,7 @@ impl Default for Config {
             atualizacoes: Atualizacoes::default(),
             feedback: Feedback::default(),
             verificacoes: Default::default(),
+            notificacoes: Notificacoes::default(),
         }
     }
 }

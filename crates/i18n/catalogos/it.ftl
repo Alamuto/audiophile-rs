@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Separatori (uno spazio tra loro)
 # tr: Rimuovere l'app dai recenti ferma la musica
 t-27c7e1a1 = Rimuovere l'app dai recenti ferma la musica
 
-# pt: Tirar {caminho}
-# tr: Rimuovi {caminho}
-t-effc6602 = Rimuovi { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Prima i riprodotti da poco
 t-3d5b33d7 = Prima i riprodotti da poco
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Attendibili
 # tr: Cronologia
 t-c8fb2150 = Cronologia
 
-# pt: Hoje
-# tr: Oggi
-t-22ee0759 = Oggi
-
 # pt: ID copiado
 # tr: ID copiato
 t-60450e5d = ID copiato
@@ -2867,10 +2859,6 @@ t-c2416d13 = Nome di questo dispositivo
 # pt: O que você ouviu, por dia
 # tr: Cosa hai ascoltato, per giorno
 t-470f1941 = Cosa hai ascoltato, per giorno
-
-# pt: Ontem
-# tr: Ieri
-t-0bf5e492 = Ieri
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Richieste, sincronizzazione e controllo del PC
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Niente in riproduzione al momento.
 # pt: Nome
 # tr: Name
 t-20569a90 = Name
+
+# pt: Notificações
+# tr: Notifiche
+t-48b74a06 = Notifiche
 
 # pt: Nova lista inteligente
 # tr: Nuova lista intelligente
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Solo il nome del file
 # pt: {a0} liberados
 # tr: {a0} liberati
 t-02b3a84d = { $a0 } liberati
+
+# pt: Abrir {onde}
+# tr: Apri {onde}
+t-b07b7db3 = Apri { $onde }
+
+# pt: Aplicativo
+# tr: App
+t-1504faeb = App
+
+# pt: Discos novos de quem você acompanha
+# tr: Nuovi dischi di chi segui
+t-00f69c8b = Nuovi dischi di chi segui
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Download finiti o falliti e risultati della lista dei desideri
+t-ceec6a8f = Download finiti o falliti e risultati della lista dei desideri
+
+# pt: Este pedido não está mais na Esteira
+# tr: Questa richiesta non è più nella Pipeline
+t-3a141a8c = Questa richiesta non è più nella Pipeline
+
+# pt: Estou cuidando do seu relato
+# tr: Mi sto occupando della tua segnalazione
+t-0de11bdb = Mi sto occupando della tua segnalazione
+
+# pt: Hoje
+# tr: Oggi
+t-22ee0759 = Oggi
+
+# pt: Há {a0} dias
+# tr: {a0} giorni fa
+t-272ca9dd = { $a0 } giorni fa
+
+# pt: Lançamentos
+# tr: Uscite
+t-15a8c023 = Uscite
+
+# pt: Mensagens
+# tr: Messaggi
+t-6720b59c = Messaggi
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Messaggi arrivati mentre eri in un'altra schermata
+t-4d72c2d0 = Messaggi arrivati mentre eri in un'altra schermata
+
+# pt: Músicas
+# tr: Canzoni
+t-41af9026 = Canzoni
+
+# pt: Notificação dispensada
+# tr: Notifica rimossa
+t-525561af = Notifica rimossa
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Cosa ha portato la Pipeline, cosa non è riuscito e cosa ti aspetta
+t-a99d0c49 = Cosa ha portato la Pipeline, cosa non è riuscito e cosa ti aspetta
+
+# pt: Ontem
+# tr: Ieri
+t-0bf5e492 = Ieri
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Associazione, brani andati sul telefono e problemi
+t-985dd629 = Associazione, brani andati sul telefono e problemi
+
+# pt: Plugins que falharam
+# tr: Plugin non riusciti
+t-01539a1e = Plugin non riusciti
+
+# pt: Seu relato foi resolvido
+# tr: La tua segnalazione è stata risolta
+t-e89496f0 = La tua segnalazione è stata risolta
+
+# pt: Um relato seu foi recusado
+# tr: Una tua segnalazione è stata respinta
+t-5699ced9 = Una tua segnalazione è stata respinta
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Verifica completata: {n} risultato/i da rivedere
+t-72e74ebd = Verifica completata: { $n } risultato/i da rivedere
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Verifiche, conversioni, FLAC falso e cartelle con problemi
+t-1e6d0f6d = Verifiche, conversioni, FLAC falso e cartelle con problemi
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Nuova versione, segnalazioni con risposta e altri errori
+t-4c32fffe = Nuova versione, segnalazioni con risposta e altri errori
+
+# pt: Versão {v} disponível
+# tr: Versione {v} disponibile
+t-e0a69c4e = Versione { $v } disponibile
+
+# pt: aparelho quer entrar
+# tr: dispositivo vuole entrare
+t-bb46dff2 = dispositivo vuole entrare
+
+# pt: aparelhos querem entrar
+# tr: dispositivi vogliono entrare
+t-8a7b9f7f = dispositivi vogliono entrare
+
+# pt: download falhou
+# tr: download non riuscito
+t-dc81f46a = download non riuscito
+
+# pt: download terminou
+# tr: download terminato
+t-f9a3766e = download terminato
+
+# pt: downloads falharam
+# tr: download non riusciti
+t-007f74de = download non riusciti
+
+# pt: downloads terminaram
+# tr: download terminati
+t-4eb38612 = download terminati
+
+# pt: mensagem nova no Soulseek
+# tr: nuovo messaggio su Soulseek
+t-dde07ace = nuovo messaggio su Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: nuovi messaggi su Soulseek
+t-d02b63e9 = nuovi messaggi su Soulseek
+
+# pt: música chegou
+# tr: brano arrivato
+t-6553a198 = brano arrivato
+
+# pt: música foi para o aparelho
+# tr: brano andato sul dispositivo
+t-0b46f9d8 = brano andato sul dispositivo
+
+# pt: música não tocou
+# tr: brano non riprodotto
+t-58543e84 = brano non riprodotto
+
+# pt: músicas chegaram
+# tr: brani arrivati
+t-2cd56e08 = brani arrivati
+
+# pt: músicas foram para o aparelho
+# tr: brani andati sul dispositivo
+t-021352d4 = brani andati sul dispositivo
+
+# pt: músicas não tocaram
+# tr: brani non riprodotti
+t-9ad29b74 = brani non riprodotti
+
+# pt: notificação dispensada
+# tr: notifica rimossa
+t-78ec788f = notifica rimossa
+
+# pt: notificações dispensadas
+# tr: notifiche rimosse
+t-5e0b2a9f = notifiche rimosse
+
+# pt: pedido espera você
+# tr: richiesta ti aspetta
+t-695ae5fb = richiesta ti aspetta
+
+# pt: pedido não deu certo
+# tr: richiesta non riuscita
+t-9724221c = richiesta non riuscita
+
+# pt: pedidos esperam você
+# tr: richieste ti aspettano
+t-25f6afbd = richieste ti aspettano
+
+# pt: pedidos não deram certo
+# tr: richieste non riuscite
+t-6e6ac9e4 = richieste non riuscite
+
+# pt: problema na coleção
+# tr: problema nella raccolta
+t-72163226 = problema nella raccolta
+
+# pt: problemas na coleção
+# tr: problemi nella raccolta
+t-3a3ec113 = problemi nella raccolta
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} e altri {n}
+t-0270b66e = { $nomes } e altri { $n }
+
+# pt: {nome} pareado
+# tr: {nome} associato
+t-def64682 = { $nome } associato
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} volte)
+t-4658bc0e = { $titulo } ({ $n } volte)
 
 # pt: Amarelo claro, quente e macio
 # tr: Giallo chiaro, caldo e morbido
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Nomi che hanno un separatore ma sono un solo artista (Simon & Garfu
 # tr: Note
 t-f7e6fb46 = Note
 
+# pt: Notificações do Windows e das conversas
+# tr: Notifiche di Windows e delle conversazioni
+t-a3badb0f = Notifiche di Windows e delle conversazioni
+
+# pt: Notificações no sino
+# tr: Notifiche nella campanella
+t-1b9b9270 = Notifiche nella campanella
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Non lascia mai il picco superare il massimo, anche con la pre-amplificazione
 t-027fee1d = Non lascia mai il picco superare il massimo, anche con la pre-amplificazione
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Fotogrammi al secondo
 t-05da61e8 = Fotogrammi al secondo
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Quali messaggi avvisano, il suono e la notifica di Windows si trovano in Soulseek
+t-728f2b29 = Quali messaggi avvisano, il suono e la notifica di Windows si trovano in Soulseek
+
 # pt: Qualidade para o celular
 # tr: Qualità per il telefono
 t-c563844e = Qualità per il telefono
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Rimuovi
 # tr: Rimuovi dalla raccolta
 t-a9869760 = Rimuovi dalla raccolta
 
+# pt: Tirar {caminho}
+# tr: Rimuovi {caminho}
+t-effc6602 = Rimuovi { $caminho }
+
 # pt: Toque e mouse
 # tr: Tocco e mouse
 t-2d6e074d = Tocco e mouse
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Versione { $a0 } · ricostruzione in Rust
 # pt: Versão {v}
 # tr: Versione {v}
 t-a007f07a = Versione { $v }
-
-# pt: Versão {v} disponível
-# tr: Versione {v} disponibile
-t-e0a69c4e = Versione { $v } disponibile
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Versioni di prova, che arrivano prima e possono avere difetti
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps per coppia di canali; 160 è trasparente per quasi tutti
 # pt: na lateral
 # tr: nella barra laterale
 t-b897a917 = nella barra laterale
+
+# pt: notificações sino avisos
+# tr: notifiche campanella avvisi
+t-c7b08ce6 = notifiche campanella avvisi
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: non è raggiungibile al momento (disco spento?); i brani restano come erano
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · niente di troppo
 # tr: {a0} · {a1} di brani usciti dalla collezione
 t-7873fddd = { $a0 } · { $a1 } di brani usciti dalla collezione
 
+# pt: Esteira · {n} andando
+# tr: Pipeline · {n} in corso
+t-68c312e4 = Pipeline · { $n } in corso
+
+# pt: Mostrar mais
+# tr: Mostra altri
+t-d9f6a0cb = Mostra altri
+
+# pt: Nada novo por aqui
+# tr: Niente di nuovo qui
+t-6eccd7c0 = Niente di nuovo qui
+
+# pt: Nova
+# tr: Nuova
+t-043c2aff = Nuova
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Cosa è arrivato, cosa non è riuscito e cosa ti aspetta. Restano per 30 giorni.
+t-9be3be66 = Cosa è arrivato, cosa non è riuscito e cosa ti aspetta. Restano per 30 giorni.
+
+# pt: Opções
+# tr: Opzioni
+t-2dc5e1b4 = Opzioni
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Quando arriva un brano, un download non riesce, un dispositivo chiede di entrare o esce un disco di chi segui, appare qui.
+t-3072bc50 = Quando arriva un brano, un download non riesce, un dispositivo chiede di entrare o esce un disco di chi segui, appare qui.
+
+# pt: Todas
+# tr: Tutte
+t-ddc067a0 = Tutte
+
 # pt: Arquivo
 # tr: File
 t-e7d400cc = File
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Rimuovi tutti i non trovati
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Tutte
-t-ddc067a0 = Tutte
-
 # pt: Todas as faixas
 # tr: Tutti i brani
 t-52df57c8 = Tutti i brani
@@ -12513,10 +12745,6 @@ t-44b4a529 = Installane o attivane uno in Impostazioni, sezione Plugin.
 # tr: Testo attuale
 t-c2e93976 = Testo attuale
 
-# pt: Músicas
-# tr: Canzoni
-t-41af9026 = Canzoni
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Nessun plugin attivo ha trovato questo.
 t-47e4e7ce = Nessun plugin attivo ha trovato questo.
@@ -12608,10 +12836,6 @@ t-49681e5b = Più ascoltata
 # pt: Melhor qualidade
 # tr: Qualità migliore
 t-2fe60c00 = Qualità migliore
-
-# pt: Mostrar mais
-# tr: Mostra altri
-t-d9f6a0cb = Mostra altri
 
 # pt: Nada repetido
 # tr: Nessun doppione
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Nessuno
 # tr: All'ora del computer
 t-7e3129d6 = All'ora del computer
 
-# pt: Notificações
-# tr: Notifiche
-t-48b74a06 = Notifiche
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: In un file per persona, nella cartella dei dati (il formato di Nicotine+)
 t-bff69567 = In un file per persona, nella cartella dei dati (il formato di Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Aiuto
 # tr: Amici e chat di Soulseek (Ctrl 0)
 t-e317e658 = Amici e chat di Soulseek (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Attività: download e Pipeline (Ctrl E)
-t-f17653a2 = Attività: download e Pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Impostazioni (Ctrl ,)
 t-b895928b = Impostazioni (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Feedback: segnala un problema o suggerisci un'idea
 # pt: Mais abas
 # tr: Altre schede
 t-4609f34e = Altre schede
+
+# pt: Notificações (Ctrl N)
+# tr: Notifiche (Ctrl N)
+t-127903c8 = Notifiche (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Tu: strumenti, Tutorial e Feedback
@@ -17020,10 +17240,6 @@ t-b9243392 = Verifica annullata: { $n } risultato/i
 # pt: Verificação concluída: nada a melhorar
 # tr: Verifica completata: niente da migliorare
 t-e6796faf = Verifica completata: niente da migliorare
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Verifica completata: {n} risultato/i da rivedere
-t-72e74ebd = Verifica completata: { $n } risultato/i da rivedere
 
 # pt: {n} aceito(s)
 # tr: {n} accettato/i

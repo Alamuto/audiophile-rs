@@ -184,6 +184,8 @@ impl Casca {
                     .await;
                 let vivo = this.update(cx, |me, cx| {
                     if me.feedback.estado != e {
+                        let antes = std::mem::take(&mut me.feedback.estado.envios);
+                        me.notificar_relatos(&antes, &e.envios);
                         me.feedback.estado = e;
                         cx.notify();
                     }

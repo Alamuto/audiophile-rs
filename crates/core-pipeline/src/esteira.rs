@@ -212,6 +212,9 @@ pub type Analisador = Box<dyn Fn(&[PathBuf], usize, &AtomicBool) -> Result<espec
 /// Aviso para o usuário: título, texto, tom de atenção.
 pub type Aviso = Box<dyn Fn(&str, &str, bool) + Send>;
 
+/// O título do aviso de uma música que passou, mas parece FLAC falso (o pedido segue; nenhum estado conta isto).
+pub const FLAC_SUSPEITO: &str = "Possível FLAC falso";
+
 /// Faixas que saíram da coleção de propósito (versão antiga trocada): quem ouve tira os Opus delas dos
 /// prontos sem esperar a carência da remoção propagada.
 pub type Aposentadas = Box<dyn Fn(&[PathBuf]) + Send>;
@@ -799,7 +802,7 @@ impl Esteira {
             return Ok(true);
         }
         if alarme {
-            self.notificar("Possível FLAC falso", &texto);
+            self.notificar(FLAC_SUSPEITO, &texto);
         }
         Ok(false)
     }

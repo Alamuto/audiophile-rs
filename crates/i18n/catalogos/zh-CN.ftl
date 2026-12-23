@@ -1212,10 +1212,6 @@ t-32f0ffc4 = 分隔符（之间用一个空格隔开）
 # tr: 从最近任务中划掉应用会停止音乐
 t-27c7e1a1 = 从最近任务中划掉应用会停止音乐
 
-# pt: Tirar {caminho}
-# tr: 移除 {caminho}
-t-effc6602 = 移除 { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: 最近播放的优先
 t-3d5b33d7 = 最近播放的优先
@@ -2844,10 +2840,6 @@ t-4aef7c35 = 受信任
 # tr: 历史记录
 t-c8fb2150 = 历史记录
 
-# pt: Hoje
-# tr: 今天
-t-22ee0759 = 今天
-
 # pt: ID copiado
 # tr: ID 已复制
 t-60450e5d = ID 已复制
@@ -2867,10 +2859,6 @@ t-c2416d13 = 此设备的名称
 # pt: O que você ouviu, por dia
 # tr: 你每天听了什么
 t-470f1941 = 你每天听了什么
-
-# pt: Ontem
-# tr: 昨天
-t-0bf5e492 = 昨天
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: 请求、同步和电脑控制
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = 现在没有播放内容。
 # pt: Nome
 # tr: 名称
 t-20569a90 = 名称
+
+# pt: Notificações
+# tr: 通知
+t-48b74a06 = 通知
 
 # pt: Nova lista inteligente
 # tr: 新建智能列表
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = 仅文件名
 # pt: {a0} liberados
 # tr: 已释放 {a0}
 t-02b3a84d = 已释放 { $a0 }
+
+# pt: Abrir {onde}
+# tr: 打开{onde}
+t-b07b7db3 = 打开{ $onde }
+
+# pt: Aplicativo
+# tr: 应用
+t-1504faeb = 应用
+
+# pt: Discos novos de quem você acompanha
+# tr: 你关注的艺人的新专辑
+t-00f69c8b = 你关注的艺人的新专辑
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: 完成或失败的下载，以及心愿单的发现
+t-ceec6a8f = 完成或失败的下载，以及心愿单的发现
+
+# pt: Este pedido não está mais na Esteira
+# tr: 此请求已不在流水线中
+t-3a141a8c = 此请求已不在流水线中
+
+# pt: Estou cuidando do seu relato
+# tr: 我正在处理你的反馈
+t-0de11bdb = 我正在处理你的反馈
+
+# pt: Hoje
+# tr: 今天
+t-22ee0759 = 今天
+
+# pt: Há {a0} dias
+# tr: {a0} 天前
+t-272ca9dd = { $a0 } 天前
+
+# pt: Lançamentos
+# tr: 新发行
+t-15a8c023 = 新发行
+
+# pt: Mensagens
+# tr: 消息
+t-6720b59c = 消息
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: 你在其他界面时收到的消息
+t-4d72c2d0 = 你在其他界面时收到的消息
+
+# pt: Músicas
+# tr: 歌曲
+t-41af9026 = 歌曲
+
+# pt: Notificação dispensada
+# tr: 已移除通知
+t-525561af = 已移除通知
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: 流水线带来的、失败的，以及等你处理的
+t-a99d0c49 = 流水线带来的、失败的，以及等你处理的
+
+# pt: Ontem
+# tr: 昨天
+t-0bf5e492 = 昨天
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: 配对、传到手机的歌曲和问题
+t-985dd629 = 配对、传到手机的歌曲和问题
+
+# pt: Plugins que falharam
+# tr: 出错的插件
+t-01539a1e = 出错的插件
+
+# pt: Seu relato foi resolvido
+# tr: 你的反馈已解决
+t-e89496f0 = 你的反馈已解决
+
+# pt: Um relato seu foi recusado
+# tr: 你的一条反馈被拒绝
+t-5699ced9 = 你的一条反馈被拒绝
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 检查完成：{n} 个结果待审阅
+t-72e74ebd = 检查完成：{ $n } 个结果待审阅
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: 检查、转换、假 FLAC 和有问题的文件夹
+t-1e6d0f6d = 检查、转换、假 FLAC 和有问题的文件夹
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: 新版本、已回复的反馈和其他错误
+t-4c32fffe = 新版本、已回复的反馈和其他错误
+
+# pt: Versão {v} disponível
+# tr: 版本 {v} 可用
+t-e0a69c4e = 版本 { $v } 可用
+
+# pt: aparelho quer entrar
+# tr: 台设备想要加入
+t-bb46dff2 = 台设备想要加入
+
+# pt: aparelhos querem entrar
+# tr: 台设备想要加入
+t-8a7b9f7f = 台设备想要加入
+
+# pt: download falhou
+# tr: 个下载失败
+t-dc81f46a = 个下载失败
+
+# pt: download terminou
+# tr: 个下载完成
+t-f9a3766e = 个下载完成
+
+# pt: downloads falharam
+# tr: 个下载失败
+t-007f74de = 个下载失败
+
+# pt: downloads terminaram
+# tr: 个下载完成
+t-4eb38612 = 个下载完成
+
+# pt: mensagem nova no Soulseek
+# tr: 条新的 Soulseek 消息
+t-dde07ace = 条新的 Soulseek 消息
+
+# pt: mensagens novas no Soulseek
+# tr: 条新的 Soulseek 消息
+t-d02b63e9 = 条新的 Soulseek 消息
+
+# pt: música chegou
+# tr: 首歌曲已到达
+t-6553a198 = 首歌曲已到达
+
+# pt: música foi para o aparelho
+# tr: 首歌曲已传到设备
+t-0b46f9d8 = 首歌曲已传到设备
+
+# pt: música não tocou
+# tr: 首歌曲未能播放
+t-58543e84 = 首歌曲未能播放
+
+# pt: músicas chegaram
+# tr: 首歌曲已到达
+t-2cd56e08 = 首歌曲已到达
+
+# pt: músicas foram para o aparelho
+# tr: 首歌曲已传到设备
+t-021352d4 = 首歌曲已传到设备
+
+# pt: músicas não tocaram
+# tr: 首歌曲未能播放
+t-9ad29b74 = 首歌曲未能播放
+
+# pt: notificação dispensada
+# tr: 条通知已移除
+t-78ec788f = 条通知已移除
+
+# pt: notificações dispensadas
+# tr: 条通知已移除
+t-5e0b2a9f = 条通知已移除
+
+# pt: pedido espera você
+# tr: 个请求等你处理
+t-695ae5fb = 个请求等你处理
+
+# pt: pedido não deu certo
+# tr: 个请求未成功
+t-9724221c = 个请求未成功
+
+# pt: pedidos esperam você
+# tr: 个请求等你处理
+t-25f6afbd = 个请求等你处理
+
+# pt: pedidos não deram certo
+# tr: 个请求未成功
+t-6e6ac9e4 = 个请求未成功
+
+# pt: problema na coleção
+# tr: 个收藏问题
+t-72163226 = 个收藏问题
+
+# pt: problemas na coleção
+# tr: 个收藏问题
+t-3a3ec113 = 个收藏问题
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} 等另外 {n} 项
+t-0270b66e = { $nomes } 等另外 { $n } 项
+
+# pt: {nome} pareado
+# tr: {nome} 已配对
+t-def64682 = { $nome } 已配对
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo}（{n} 次）
+t-4658bc0e = { $titulo }（{ $n } 次）
 
 # pt: Amarelo claro, quente e macio
 # tr: 温暖柔和的浅黄
@@ -9673,6 +9861,14 @@ t-c286c4a1 = 含有分隔符但只是一位艺人的名称（Simon & Garfunkel�
 # tr: 备注
 t-f7e6fb46 = 备注
 
+# pt: Notificações do Windows e das conversas
+# tr: Windows 和对话的通知
+t-a3badb0f = Windows 和对话的通知
+
+# pt: Notificações no sino
+# tr: 铃铛中的通知
+t-1b9b9270 = 铃铛中的通知
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 即使有前置放大，峰值也绝不会超过上限
 t-027fee1d = 即使有前置放大，峰值也绝不会超过上限
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: 每秒帧数
 t-05da61e8 = 每秒帧数
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: 哪些消息会提醒、声音和 Windows 通知都在 Soulseek 中设置
+t-728f2b29 = 哪些消息会提醒、声音和 Windows 通知都在 Soulseek 中设置
+
 # pt: Qualidade para o celular
 # tr: 手机音质
 t-c563844e = 手机音质
@@ -10157,6 +10357,10 @@ t-02fe62f7 = 移除
 # tr: 从收藏中移除
 t-a9869760 = 从收藏中移除
 
+# pt: Tirar {caminho}
+# tr: 移除 {caminho}
+t-effc6602 = 移除 { $caminho }
+
 # pt: Toque e mouse
 # tr: 触控和鼠标
 t-2d6e074d = 触控和鼠标
@@ -10248,10 +10452,6 @@ t-43ac7f0e = 版本 { $a0 } · Rust 重构版
 # pt: Versão {v}
 # tr: 版本 {v}
 t-a007f07a = 版本 { $v }
-
-# pt: Versão {v} disponível
-# tr: 版本 {v} 可用
-t-e0a69c4e = 版本 { $v } 可用
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: 测试版，更早推出，可能有缺陷
@@ -10352,6 +10552,10 @@ t-877c7115 = 每个声道对的 kbps；160 对几乎所有人来说都是透明�
 # pt: na lateral
 # tr: 在侧边栏中
 t-b897a917 = 在侧边栏中
+
+# pt: notificações sino avisos
+# tr: 通知 铃铛 提醒
+t-c7b08ce6 = 通知 铃铛 提醒
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: 当前无法访问（磁盘已断开？）；歌曲保持原样
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · 没有多余内容
 # tr: {a0} · 其中 {a1} 来自已移出音乐库的歌曲
 t-7873fddd = { $a0 } · 其中 { $a1 } 来自已移出音乐库的歌曲
 
+# pt: Esteira · {n} andando
+# tr: 流水线 · {n} 个进行中
+t-68c312e4 = 流水线 · { $n } 个进行中
+
+# pt: Mostrar mais
+# tr: 显示更多
+t-d9f6a0cb = 显示更多
+
+# pt: Nada novo por aqui
+# tr: 这里没有新内容
+t-6eccd7c0 = 这里没有新内容
+
+# pt: Nova
+# tr: 新
+t-043c2aff = 新
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: 已到达的、失败的，以及等你处理的。保留 30 天。
+t-9be3be66 = 已到达的、失败的，以及等你处理的。保留 30 天。
+
+# pt: Opções
+# tr: 选项
+t-2dc5e1b4 = 选项
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: 当歌曲到达、下载失败、设备请求加入或你关注的艺人发行新专辑时，会显示在这里。
+t-3072bc50 = 当歌曲到达、下载失败、设备请求加入或你关注的艺人发行新专辑时，会显示在这里。
+
+# pt: Todas
+# tr: 全部
+t-ddc067a0 = 全部
+
 # pt: Arquivo
 # tr: 文件
 t-e7d400cc = 文件
@@ -12137,10 +12373,6 @@ t-bfafd8bf = 移除所有未找到的
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: 全部
-t-ddc067a0 = 全部
-
 # pt: Todas as faixas
 # tr: 所有歌曲
 t-52df57c8 = 所有歌曲
@@ -12513,10 +12745,6 @@ t-44b4a529 = 请在设置的“插件”部分安装或启用一个。
 # tr: 当前歌词
 t-c2e93976 = 当前歌词
 
-# pt: Músicas
-# tr: 歌曲
-t-41af9026 = 歌曲
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: 已启用的插件都没有找到。
 t-47e4e7ce = 已启用的插件都没有找到。
@@ -12608,10 +12836,6 @@ t-49681e5b = 最常播放
 # pt: Melhor qualidade
 # tr: 最佳音质
 t-2fe60c00 = 最佳音质
-
-# pt: Mostrar mais
-# tr: 显示更多
-t-d9f6a0cb = 显示更多
 
 # pt: Nada repetido
 # tr: 没有重复
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = 无人
 # tr: 按电脑时间
 t-7e3129d6 = 按电脑时间
 
-# pt: Notificações
-# tr: 通知
-t-48b74a06 = 通知
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: 每人一个文件，保存在数据文件夹中（Nicotine+ 的格式）
 t-bff69567 = 每人一个文件，保存在数据文件夹中（Nicotine+ 的格式）
@@ -15465,10 +15685,6 @@ t-304ee1f6 = 帮助
 # tr: Soulseek 好友和聊天 (Ctrl 0)
 t-e317e658 = Soulseek 好友和聊天 (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: 动态：下载和流水线 (Ctrl E)
-t-f17653a2 = 动态：下载和流水线 (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: 设置 (Ctrl ,)
 t-b895928b = 设置 (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = 反馈：报告问题或提出建议
 # pt: Mais abas
 # tr: 更多标签页
 t-4609f34e = 更多标签页
+
+# pt: Notificações (Ctrl N)
+# tr: 通知 (Ctrl N)
+t-127903c8 = 通知 (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: 你：工具、教程和反馈
@@ -17020,10 +17240,6 @@ t-b9243392 = 检查已取消：{ $n } 个结果
 # pt: Verificação concluída: nada a melhorar
 # tr: 检查完成：无需改进
 t-e6796faf = 检查完成：无需改进
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: 检查完成：{n} 个结果待审阅
-t-72e74ebd = 检查完成：{ $n } 个结果待审阅
 
 # pt: {n} aceito(s)
 # tr: 已接受 {n} 项

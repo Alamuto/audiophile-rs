@@ -984,7 +984,7 @@ impl Casca {
 
     fn exportar_colecao(&mut self, f: Formato, cx: &mut Context<Self>) {
         let Some(c) = self.colecao.clone().filter(|c| !c.faixas.is_empty()) else {
-            self.avisar(tr!("A coleção está vazia"), true);
+            self.recusar(tr!("A coleção está vazia"));
             return;
         };
         let nome = format!("audiophile.{}", f.extensao());
@@ -1090,7 +1090,7 @@ impl Casca {
             .letra_online(caminho)
             .and_then(|g| g.sincronizada.or(g.simples));
         let Some(texto) = texto else {
-            self.avisar(tr!("Não há letra baixada para esta faixa"), true);
+            self.recusar(tr!("Não há letra baixada para esta faixa"));
             return;
         };
         let (p, caminho) = (PathBuf::from(caminho), caminho.to_owned());

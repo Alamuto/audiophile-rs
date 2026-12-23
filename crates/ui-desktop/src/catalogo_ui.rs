@@ -100,13 +100,20 @@ impl Casca {
     fn catalogo_novidades(&mut self, cx: &mut Context<Self>) {
         let motor = self.motor.clone();
         cx.spawn(async move |this, cx| {
-            let n = cx
+            let novos: Vec<(String, String)> = cx
                 .background_executor()
-                .spawn(async move { motor.conferir_novidades() })
+                .spawn(async move {
+                    // as novas entram no começo da lista
+                    let n = motor.conferir_novidades();
+                    let v = motor.salvos().novidades.into_iter().take(n);
+                    v.map(|a| (a.grupo, format!("{} · {}", a.artista, a.titulo))).collect()
+                })
                 .await;
+            let n = novos.len();
             let _ = this.update(cx, |me, cx| {
                 me.catalogo_ui.salvos = None;
                 if n > 0 {
+                    me.notificar_discos(novos);
                     me.avisar(
                         trf!(
                             "{a0} de quem você acompanha: veja em Buscar",
@@ -188,7 +195,7 @@ impl Casca {
             return;
         }
         if crate::procurar_ui::e_playlist(link) {
-            self.avisar(crate::procurar_ui::aviso_de_playlist(), true);
+            self.recusar(crate::procurar_ui::aviso_de_playlist());
             return;
         }
         let link = core_meta::links::limpar(link);
@@ -230,7 +237,7 @@ impl Casca {
                 ),
                 true,
             ),
-            Ok(None) => self.avisar(crate::procurar_ui::aviso_de_playlist(), true),
+            Ok(None) => self.recusar(crate::procurar_ui::aviso_de_playlist()),
             Ok(Some((l, Some(n)))) => {
                 let youtube = core_meta::youtube::e_playlist(&link);
                 self.abrir_dialogo_simples(crate::listas::Dialogo::PlaylistGrande {
@@ -261,7 +268,7 @@ impl Casca {
         let t = cx.read_from_clipboard().and_then(|c| c.text()).unwrap_or_default();
         match t.split_whitespace().find(|p| core_pipeline::esteira::e_link(p)) {
             Some(l) => self.pedir_link(l, cx),
-            None => self.avisar(tr!("Copie o link de uma música ou de um álbum e tente de novo"), true),
+            None => self.recusar(tr!("Copie o link de uma música ou de um álbum e tente de novo")),
         }
     }
 }

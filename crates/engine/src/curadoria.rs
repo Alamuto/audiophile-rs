@@ -99,6 +99,7 @@ impl Motor {
                         title: "Remoção pendente".into(),
                         message: rel.bloqueio.clone(),
                         warn: true,
+                        about: core_model::NoticeAbout::Library,
                     });
                 }
                 if !rel.removidos.is_empty() {
@@ -219,6 +220,7 @@ impl Motor {
                 title: "Playlists".into(),
                 message: format!("{} playlist(s) do celular atualizada(s) no PC", r.para_o_app.len()),
                 warn: false,
+                about: core_model::NoticeAbout::Devices,
             });
         }
         if !r.importadas.is_empty() {

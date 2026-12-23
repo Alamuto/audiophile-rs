@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Разделители (через пробел)
 # tr: Смахивание приложения из недавних останавливает музыку
 t-27c7e1a1 = Смахивание приложения из недавних останавливает музыку
 
-# pt: Tirar {caminho}
-# tr: Убрать {caminho}
-t-effc6602 = Убрать { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Сначала недавно прослушанные
 t-3d5b33d7 = Сначала недавно прослушанные
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Доверенные
 # tr: История
 t-c8fb2150 = История
 
-# pt: Hoje
-# tr: Сегодня
-t-22ee0759 = Сегодня
-
 # pt: ID copiado
 # tr: ID скопирован
 t-60450e5d = ID скопирован
@@ -2867,10 +2859,6 @@ t-c2416d13 = Имя этого устройства
 # pt: O que você ouviu, por dia
 # tr: Что вы слушали, по дням
 t-470f1941 = Что вы слушали, по дням
-
-# pt: Ontem
-# tr: Вчера
-t-0bf5e492 = Вчера
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Запросы, синхронизация и управление ПК
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Сейчас ничего не играет.
 # pt: Nome
 # tr: Название
 t-20569a90 = Название
+
+# pt: Notificações
+# tr: Уведомления
+t-48b74a06 = Уведомления
 
 # pt: Nova lista inteligente
 # tr: Новый умный список
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Только имя файла
 # pt: {a0} liberados
 # tr: Освобождено {a0}
 t-02b3a84d = Освобождено { $a0 }
+
+# pt: Abrir {onde}
+# tr: Открыть: {onde}
+t-b07b7db3 = Открыть: { $onde }
+
+# pt: Aplicativo
+# tr: Приложение
+t-1504faeb = Приложение
+
+# pt: Discos novos de quem você acompanha
+# tr: Новые альбомы тех, на кого вы подписаны
+t-00f69c8b = Новые альбомы тех, на кого вы подписаны
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Завершённые и неудачные загрузки и находки из списка желаний
+t-ceec6a8f = Завершённые и неудачные загрузки и находки из списка желаний
+
+# pt: Este pedido não está mais na Esteira
+# tr: Этого запроса больше нет в Конвейере
+t-3a141a8c = Этого запроса больше нет в Конвейере
+
+# pt: Estou cuidando do seu relato
+# tr: Занимаюсь вашим сообщением
+t-0de11bdb = Занимаюсь вашим сообщением
+
+# pt: Hoje
+# tr: Сегодня
+t-22ee0759 = Сегодня
+
+# pt: Há {a0} dias
+# tr: {a0} дн. назад
+t-272ca9dd = { $a0 } дн. назад
+
+# pt: Lançamentos
+# tr: Релизы
+t-15a8c023 = Релизы
+
+# pt: Mensagens
+# tr: Сообщения
+t-6720b59c = Сообщения
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Сообщения, пришедшие, пока вы были на другом экране
+t-4d72c2d0 = Сообщения, пришедшие, пока вы были на другом экране
+
+# pt: Músicas
+# tr: Песни
+t-41af9026 = Песни
+
+# pt: Notificação dispensada
+# tr: Уведомление убрано
+t-525561af = Уведомление убрано
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Что принёс Конвейер, что не удалось и что ждёт вас
+t-a99d0c49 = Что принёс Конвейер, что не удалось и что ждёт вас
+
+# pt: Ontem
+# tr: Вчера
+t-0bf5e492 = Вчера
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Сопряжение, песни, отправленные на телефон, и проблемы
+t-985dd629 = Сопряжение, песни, отправленные на телефон, и проблемы
+
+# pt: Plugins que falharam
+# tr: Плагины со сбоями
+t-01539a1e = Плагины со сбоями
+
+# pt: Seu relato foi resolvido
+# tr: Ваше сообщение об ошибке решено
+t-e89496f0 = Ваше сообщение об ошибке решено
+
+# pt: Um relato seu foi recusado
+# tr: Одно из ваших сообщений отклонено
+t-5699ced9 = Одно из ваших сообщений отклонено
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Проверка завершена: результатов для просмотра: {n}
+t-72e74ebd = Проверка завершена: результатов для просмотра: { $n }
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Проверки, преобразования, поддельный FLAC и папки с проблемами
+t-1e6d0f6d = Проверки, преобразования, поддельный FLAC и папки с проблемами
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Новая версия, сообщения с ответом и другие ошибки
+t-4c32fffe = Новая версия, сообщения с ответом и другие ошибки
+
+# pt: Versão {v} disponível
+# tr: Доступна версия {v}
+t-e0a69c4e = Доступна версия { $v }
+
+# pt: aparelho quer entrar
+# tr: устройство хочет подключиться
+t-bb46dff2 = устройство хочет подключиться
+
+# pt: aparelhos querem entrar
+# tr: устройств хотят подключиться
+t-8a7b9f7f = устройств хотят подключиться
+
+# pt: download falhou
+# tr: загрузка не удалась
+t-dc81f46a = загрузка не удалась
+
+# pt: download terminou
+# tr: загрузка завершена
+t-f9a3766e = загрузка завершена
+
+# pt: downloads falharam
+# tr: загрузок не удалось
+t-007f74de = загрузок не удалось
+
+# pt: downloads terminaram
+# tr: загрузок завершено
+t-4eb38612 = загрузок завершено
+
+# pt: mensagem nova no Soulseek
+# tr: новое сообщение в Soulseek
+t-dde07ace = новое сообщение в Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: новых сообщений в Soulseek
+t-d02b63e9 = новых сообщений в Soulseek
+
+# pt: música chegou
+# tr: песня получена
+t-6553a198 = песня получена
+
+# pt: música foi para o aparelho
+# tr: песня отправлена на устройство
+t-0b46f9d8 = песня отправлена на устройство
+
+# pt: música não tocou
+# tr: песня не воспроизвелась
+t-58543e84 = песня не воспроизвелась
+
+# pt: músicas chegaram
+# tr: песен получено
+t-2cd56e08 = песен получено
+
+# pt: músicas foram para o aparelho
+# tr: песен отправлено на устройство
+t-021352d4 = песен отправлено на устройство
+
+# pt: músicas não tocaram
+# tr: песен не воспроизвелось
+t-9ad29b74 = песен не воспроизвелось
+
+# pt: notificação dispensada
+# tr: уведомление убрано
+t-78ec788f = уведомление убрано
+
+# pt: notificações dispensadas
+# tr: уведомлений убрано
+t-5e0b2a9f = уведомлений убрано
+
+# pt: pedido espera você
+# tr: запрос ждёт вас
+t-695ae5fb = запрос ждёт вас
+
+# pt: pedido não deu certo
+# tr: запрос не удался
+t-9724221c = запрос не удался
+
+# pt: pedidos esperam você
+# tr: запросов ждут вас
+t-25f6afbd = запросов ждут вас
+
+# pt: pedidos não deram certo
+# tr: запросов не удалось
+t-6e6ac9e4 = запросов не удалось
+
+# pt: problema na coleção
+# tr: проблема в коллекции
+t-72163226 = проблема в коллекции
+
+# pt: problemas na coleção
+# tr: проблем в коллекции
+t-3a3ec113 = проблем в коллекции
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} и ещё {n}
+t-0270b66e = { $nomes } и ещё { $n }
+
+# pt: {nome} pareado
+# tr: {nome}: сопряжено
+t-def64682 = { $nome }: сопряжено
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} раз)
+t-4658bc0e = { $titulo } ({ $n } раз)
 
 # pt: Amarelo claro, quente e macio
 # tr: Светло-жёлтый, тёплый и мягкий
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Имена с разделителем, но это один исп
 # tr: Заметки
 t-f7e6fb46 = Заметки
 
+# pt: Notificações do Windows e das conversas
+# tr: Уведомления Windows и бесед
+t-a3badb0f = Уведомления Windows и бесед
+
+# pt: Notificações no sino
+# tr: Уведомления в колокольчике
+t-1b9b9270 = Уведомления в колокольчике
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Никогда не даёт пику превысить максимум, даже с предусилением
 t-027fee1d = Никогда не даёт пику превысить максимум, даже с предусилением
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Кадров в секунду
 t-05da61e8 = Кадров в секунду
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: О каких сообщениях уведомлять, звук и уведомление Windows — в разделе Soulseek
+t-728f2b29 = О каких сообщениях уведомлять, звук и уведомление Windows — в разделе Soulseek
+
 # pt: Qualidade para o celular
 # tr: Качество для телефона
 t-c563844e = Качество для телефона
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Убрать
 # tr: Убрать из коллекции
 t-a9869760 = Убрать из коллекции
 
+# pt: Tirar {caminho}
+# tr: Убрать {caminho}
+t-effc6602 = Убрать { $caminho }
+
 # pt: Toque e mouse
 # tr: Касание и мышь
 t-2d6e074d = Касание и мышь
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Версия { $a0 } · перестройка на Rust
 # pt: Versão {v}
 # tr: Версия {v}
 t-a007f07a = Версия { $v }
-
-# pt: Versão {v} disponível
-# tr: Доступна версия {v}
-t-e0a69c4e = Доступна версия { $v }
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Тестовые версии: приходят раньше и могут содержать ошибки
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps на пару каналов; 160 прозрачно для п
 # pt: na lateral
 # tr: на боковой панели
 t-b897a917 = на боковой панели
+
+# pt: notificações sino avisos
+# tr: уведомления колокольчик оповещения
+t-c7b08ce6 = уведомления колокольчик оповещения
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: сейчас недоступно (диск отключён?); треки остаются как были
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · ничего лишнего
 # tr: {a0} · {a1} от песен, которых уже нет в коллекции
 t-7873fddd = { $a0 } · { $a1 } от песен, которых уже нет в коллекции
 
+# pt: Esteira · {n} andando
+# tr: Конвейер · в работе: {n}
+t-68c312e4 = Конвейер · в работе: { $n }
+
+# pt: Mostrar mais
+# tr: Показать ещё
+t-d9f6a0cb = Показать ещё
+
+# pt: Nada novo por aqui
+# tr: Ничего нового
+t-6eccd7c0 = Ничего нового
+
+# pt: Nova
+# tr: Новое
+t-043c2aff = Новое
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Что пришло, что не удалось и что ждёт вас. Хранятся 30 дней.
+t-9be3be66 = Что пришло, что не удалось и что ждёт вас. Хранятся 30 дней.
+
+# pt: Opções
+# tr: Параметры
+t-2dc5e1b4 = Параметры
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Когда придёт песня, не удастся загрузка, устройство попросит подключиться или выйдет альбом того, на кого вы подписаны, это появится здесь.
+t-3072bc50 = Когда придёт песня, не удастся загрузка, устройство попросит подключиться или выйдет альбом того, на кого вы подписаны, это появится здесь.
+
+# pt: Todas
+# tr: Все
+t-ddc067a0 = Все
+
 # pt: Arquivo
 # tr: Файл
 t-e7d400cc = Файл
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Убрать все ненайденные
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Все
-t-ddc067a0 = Все
-
 # pt: Todas as faixas
 # tr: Все треки
 t-52df57c8 = Все треки
@@ -12513,10 +12745,6 @@ t-44b4a529 = Установите или включите плагин в Нас
 # tr: Текущий текст
 t-c2e93976 = Текущий текст
 
-# pt: Músicas
-# tr: Песни
-t-41af9026 = Песни
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Ни один включённый плагин этого не нашёл.
 t-47e4e7ce = Ни один включённый плагин этого не нашёл.
@@ -12608,10 +12836,6 @@ t-49681e5b = Самые прослушиваемые
 # pt: Melhor qualidade
 # tr: Лучшее качество
 t-2fe60c00 = Лучшее качество
-
-# pt: Mostrar mais
-# tr: Показать ещё
-t-d9f6a0cb = Показать ещё
 
 # pt: Nada repetido
 # tr: Повторов нет
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Никто
 # tr: По времени компьютера
 t-7e3129d6 = По времени компьютера
 
-# pt: Notificações
-# tr: Уведомления
-t-48b74a06 = Уведомления
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: В одном файле на человека, в папке данных (формат Nicotine+)
 t-bff69567 = В одном файле на человека, в папке данных (формат Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Помощь
 # tr: Друзья и чаты Soulseek (Ctrl 0)
 t-e317e658 = Друзья и чаты Soulseek (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Активность: загрузки и конвейер (Ctrl E)
-t-f17653a2 = Активность: загрузки и конвейер (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Настройки (Ctrl ,)
 t-b895928b = Настройки (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Обратная связь: сообщить о проблеме �
 # pt: Mais abas
 # tr: Ещё вкладки
 t-4609f34e = Ещё вкладки
+
+# pt: Notificações (Ctrl N)
+# tr: Уведомления (Ctrl N)
+t-127903c8 = Уведомления (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Вы: инструменты, Обучение и Обратная связь
@@ -17020,10 +17240,6 @@ t-b9243392 = Проверка отменена: результатов { $n }
 # pt: Verificação concluída: nada a melhorar
 # tr: Проверка завершена: улучшать нечего
 t-e6796faf = Проверка завершена: улучшать нечего
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Проверка завершена: результатов для просмотра: {n}
-t-72e74ebd = Проверка завершена: результатов для просмотра: { $n }
 
 # pt: {n} aceito(s)
 # tr: принято: {n}

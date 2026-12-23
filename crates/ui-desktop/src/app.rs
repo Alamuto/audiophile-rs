@@ -54,6 +54,7 @@ pub enum Tela {
     Plugins,
     Repetidas,
     Verificacoes,
+    Notificacoes,
     Guia,
     Config,
 }
@@ -61,7 +62,7 @@ pub enum Tela {
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 23] = [
+    pub const TODAS: [Tela; 24] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -83,6 +84,7 @@ impl Tela {
         Tela::Plugins,
         Tela::Repetidas,
         Tela::Verificacoes,
+        Tela::Notificacoes,
         Tela::Guia,
         Tela::Config,
     ];
@@ -123,6 +125,7 @@ impl Tela {
             Tela::Plugins => tr!("Plugins"),
             Tela::Repetidas => tr!("Repetidas"),
             Tela::Verificacoes => tr!("Verificações"),
+            Tela::Notificacoes => tr!("Notificações"),
             Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
         }
@@ -151,6 +154,7 @@ impl Tela {
             Tela::Plugins => "plugins",
             Tela::Repetidas => "repetidas",
             Tela::Verificacoes => "verificacoes",
+            Tela::Notificacoes => "notificacoes",
             Tela::Guia => "guia",
             Tela::Config => "config",
         }
@@ -183,6 +187,7 @@ impl Tela {
             Tela::Plugins => "plug",
             Tela::Repetidas => "copy-check",
             Tela::Verificacoes => "shield-check",
+            Tela::Notificacoes => "bell",
             Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
         }
@@ -210,6 +215,7 @@ impl Tela {
             | Tela::Repetidas
             | Tela::Verificacoes
             | Tela::Guia => "",
+            Tela::Notificacoes => tr!("Ctrl N"),
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
             Tela::Aparelhos => tr!("Ctrl D"),
@@ -393,6 +399,8 @@ pub enum Acao {
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
     Verificacoes(crate::verificacoes_ui::AcaoVerif),
     Saidas(crate::saidas_ui::AcaoSaida),
+    /// O sino.
+    Notificacoes(crate::notificacoes_ui::AcaoNotif),
     Catalogo(crate::catalogo_ui::AcaoCatalogo),
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
@@ -525,6 +533,7 @@ pub struct Casca {
     pub nomes_ui: crate::nomes_ui::NomesUi,
     pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
     pub verificacoes_ui: crate::verificacoes_ui::VerificacoesUi,
+    pub notificacoes: crate::notificacoes_ui::Central,
     pub saidas_ui: crate::saidas_ui::SaidasUi,
     pub catalogo_ui: crate::catalogo_ui::CatalogoUi,
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
@@ -946,6 +955,13 @@ pub(crate) fn mostrar_na_pasta(caminho: &str) {
     let _ = r;
 }
 
+pub(crate) fn nome_do_arquivo(caminho: Option<&std::path::Path>) -> String {
+    caminho
+        .and_then(|c| c.file_stem())
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default()
+}
+
 /// Por que não tocou, em palavras; o caminho e o código do sistema ficam no detalhe do aviso.
 pub(crate) fn erro_ao_tocar(caminho: Option<&std::path::Path>) -> String {
     let nome = caminho
@@ -1116,6 +1132,7 @@ impl Casca {
             nomes_ui: Default::default(),
             repetidas_ui: Default::default(),
             verificacoes_ui: Default::default(),
+            notificacoes: Default::default(),
             saidas_ui: Default::default(),
             catalogo_ui: Default::default(),
             estatisticas: Default::default(),
@@ -1373,6 +1390,7 @@ impl Casca {
         me.bombear(cx);
         // as playlists já aparecem na lateral enquanto a coleção é montada
         me.recarregar_listas();
+        me.notificacoes_iniciar(cx);
         me.carregar_colecao(cx);
         me.iniciar_integracao(window, cx);
         me.slsk_ao_abrir(cx);
@@ -1838,8 +1856,14 @@ impl Casca {
             }
         }
         engine::trilha::passo(&format!("tela {}", tela.chave()));
+        if self.tela == Tela::Notificacoes {
+            self.notificacoes.novas.clear();
+        }
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
+        if tela == Tela::Notificacoes {
+            self.notificacoes.ver();
+        }
         self.linhas_abertas.clear();
         self.ao_ver_social();
         self.sel_faixas.clear();
@@ -1895,6 +1919,7 @@ impl Casca {
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
             Acao::Verificacoes(a) => self.executar_verificacoes(a, cx),
             Acao::Saidas(a) => self.executar_saidas(a, window, cx),
+            Acao::Notificacoes(a) => self.executar_notificacoes(a, window, cx),
             Acao::Catalogo(a) => {
                 if matches!(a, crate::catalogo_ui::AcaoCatalogo::PedirPlaylist(_)) {
                     self.fechar_dialogo(window, cx);
@@ -2318,7 +2343,9 @@ impl Casca {
             return;
         };
         if v.is_empty() {
-            self.avisar(tr!("A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção."), true);
+            self.recusar(tr!(
+                "A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção."
+            ));
             return;
         }
         let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
@@ -2338,11 +2365,17 @@ impl Casca {
         self.trecho_seguir_player();
     }
 
+    /// O aviso rápido. Um erro também entra nas notificações; o que foi feito na hora, não.
+    #[track_caller]
     pub fn avisar(&mut self, texto: impl Into<String>, erro: bool) {
         self.avisar_com_detalhe(texto, None, erro);
     }
 
-    /// Um aviso com texto humano na tela e o detalhe técnico guardado para o "Relatar isso".
+    /// O app não fez porque falta algo da pessoa ("Digite um pouco mais"): responde ao clique dela e não fica guardado.
+    pub fn recusar(&mut self, texto: impl Into<String>) {
+        self.mostrar_aviso(texto, None, true);
+    }
+
     /// Um aviso de algo feito na hora, com "Desfazer" (no lugar de pedir confirmação antes).
     pub fn avisar_com_desfazer(&mut self, texto: impl Into<String>, desfazer: Acao) {
         self.avisar_com_detalhe(texto, None, false);
@@ -2351,7 +2384,18 @@ impl Casca {
         }
     }
 
+    /// Um aviso com texto humano na tela e o detalhe técnico guardado para o "Relatar isso".
+    #[track_caller]
     pub fn avisar_com_detalhe(&mut self, texto: impl Into<String>, detalhe: Option<String>, erro: bool) {
+        let texto = texto.into();
+        if erro {
+            self.notificar_erro(&texto, std::panic::Location::caller().file());
+        }
+        self.mostrar_aviso(texto, detalhe, erro);
+    }
+
+    /// Só o aviso na tela: quem chama já pôs (ou não quer) isto nas notificações.
+    pub fn mostrar_aviso(&mut self, texto: impl Into<String>, detalhe: Option<String>, erro: bool) {
         let texto = texto.into();
         if erro {
             match &detalhe {
@@ -2920,6 +2964,9 @@ impl Casca {
                     if me.dormir_tique() {
                         cx.notify();
                     }
+                    if me.notificacoes_tique(cx) {
+                        cx.notify();
+                    }
                     if me.verificacoes_tique(cx) {
                         cx.notify();
                     }
@@ -2973,8 +3020,9 @@ impl Casca {
                 }
                 EventoAudio::Erro { caminho, mensagem } => {
                     let texto = erro_ao_tocar(caminho.as_deref());
+                    let nome = nome_do_arquivo(caminho.as_deref());
                     let onde = caminho.map(|c| c.to_string_lossy().to_string()).unwrap_or_default();
-                    erros.push((texto, format!("{onde}: {mensagem}")));
+                    erros.push((texto, format!("{onde}: {mensagem}"), nome));
                 }
                 EventoAudio::Posicao { .. } => self.sessao_mudou = true,
                 _ => {}
@@ -2999,8 +3047,11 @@ impl Casca {
             }
             self.atualizar_midia_estado();
         }
-        if let Some((texto, detalhe)) = erros.pop() {
-            self.avisar_com_detalhe(texto, Some(detalhe), true);
+        for (_, _, nome) in &erros {
+            self.notificar_nao_tocou(nome.clone());
+        }
+        if let Some((texto, detalhe, _)) = erros.pop() {
+            self.mostrar_aviso(texto, Some(detalhe), true);
         }
         // só posição: a barra e o relógio se interpolam de `pos_ref`; 4 redesenhos/s bastam
         if mudou && so_posicao && self.pos_redesenho.elapsed() < Duration::from_millis(250) {
@@ -3100,6 +3151,7 @@ impl Casca {
 
     /// Grava a sessão agora (ao fechar o app).
     pub fn salvar(&mut self) {
+        self.notificacoes_salvar();
         let s = self.sessao_atual();
         let _ = s.gravar(&self.motor.locais().dados);
     }

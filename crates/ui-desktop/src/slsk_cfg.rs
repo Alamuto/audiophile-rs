@@ -491,7 +491,7 @@ impl Casca {
         let Some(e) = self.campo_cfg(t) else { return };
         let valor = e.read(cx).value().to_string();
         if let Err(e) = t.validar(&valor) {
-            self.avisar(e, true);
+            self.recusar(e);
             self.tocar_som(Som::Erro);
             return;
         }
@@ -539,7 +539,7 @@ impl Casca {
                     let _ = this.update(cx, |me, cx| {
                         match std::fs::metadata(&p) {
                             Ok(m) if m.len() > 4 * 1024 * 1024 => {
-                                me.avisar(tr!("A imagem passa de 4 MB; escolha uma menor."), true);
+                                me.recusar(tr!("A imagem passa de 4 MB; escolha uma menor."));
                             }
                             Ok(_) => me.cfg_slsk(|c| c.perfil.imagem = p),
                             Err(e) => me.avisar(trf!("Não deu para ler a imagem: {e}", e = e), true),

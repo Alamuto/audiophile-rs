@@ -1151,10 +1151,9 @@ impl Casca {
                 self.fechar_suspenso();
                 match cx.read_from_clipboard().and_then(|c| c.text()) {
                     Some(t) if !t.trim().is_empty() => self.aplicar_autoeq(&t, tr!("perfil colado")),
-                    _ => self.avisar(
-                        tr!("A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ."),
-                        true,
-                    ),
+                    _ => self.recusar(tr!(
+                        "A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ."
+                    )),
                 }
             }
             AcaoConfig::AutoEqDe(arq) => self.importar_autoeq_de(&arq.clone()),
@@ -1514,7 +1513,7 @@ impl Casca {
         self.mudar_tema(m, window);
         self.recalcular_acento(cx);
         if let Some(a) = aviso {
-            self.avisar(a, true);
+            self.recusar(a);
         }
         window.refresh();
     }
@@ -1688,7 +1687,7 @@ impl Casca {
                 });
                 self.eq_sel = n;
             }
-            AcaoEq::Adicionar => self.avisar(trf!("No máximo {n} filtros", n = EQ_MAX_FILTROS), true),
+            AcaoEq::Adicionar => self.recusar(trf!("No máximo {n} filtros", n = EQ_MAX_FILTROS)),
             AcaoEq::Remover(i) if i < n => {
                 self.mudar_eq(true, |l| {
                     l.remove(i);
@@ -1817,11 +1816,10 @@ impl Casca {
         use engine::colecao::Problema;
         let problema = engine::colecao::problema(&p);
         if problema == Some(Problema::Pessoal) {
-            self.avisar(
+            self.recusar(
                 tr!(
                     "Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova."
-                ),
-                true,
+                )
             );
             self.tocar_som(Som::Atencao);
             return;
@@ -1833,11 +1831,10 @@ impl Casca {
         self.tocar_som(Som::Chegou);
         self.colecao_mudou(cx);
         if problema == Some(Problema::SemGravar) {
-            self.avisar(
+            self.recusar(
                 tr!(
                     "O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra."
-                ),
-                true,
+                )
             );
         }
     }

@@ -1212,10 +1212,6 @@ t-32f0ffc4 = 区切り文字(間にスペースを入れる)
 # tr: 最近使ったアプリから消すと音楽を停止
 t-27c7e1a1 = 最近使ったアプリから消すと音楽を停止
 
-# pt: Tirar {caminho}
-# tr: {caminho}を削除
-t-effc6602 = { $caminho }を削除
-
 # pt: Tocadas há pouco primeiro
 # tr: 最近再生した順
 t-3d5b33d7 = 最近再生した順
@@ -2844,10 +2840,6 @@ t-4aef7c35 = 信頼済み
 # tr: 履歴
 t-c8fb2150 = 履歴
 
-# pt: Hoje
-# tr: 今日
-t-22ee0759 = 今日
-
 # pt: ID copiado
 # tr: IDをコピーしました
 t-60450e5d = IDをコピーしました
@@ -2867,10 +2859,6 @@ t-c2416d13 = このデバイスの名前
 # pt: O que você ouviu, por dia
 # tr: 日別に聴いた曲
 t-470f1941 = 日別に聴いた曲
-
-# pt: Ontem
-# tr: 昨日
-t-0bf5e492 = 昨日
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: リクエスト、同期、PCの操作
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = 今は何も再生していません。
 # pt: Nome
 # tr: 名前
 t-20569a90 = 名前
+
+# pt: Notificações
+# tr: 通知
+t-48b74a06 = 通知
 
 # pt: Nova lista inteligente
 # tr: 新しいスマートリスト
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = ファイル名のみ
 # pt: {a0} liberados
 # tr: {a0}を解放しました
 t-02b3a84d = { $a0 }を解放しました
+
+# pt: Abrir {onde}
+# tr: {onde}を開く
+t-b07b7db3 = { $onde }を開く
+
+# pt: Aplicativo
+# tr: アプリ
+t-1504faeb = アプリ
+
+# pt: Discos novos de quem você acompanha
+# tr: フォロー中のアーティストの新しいアルバム
+t-00f69c8b = フォロー中のアーティストの新しいアルバム
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: 完了または失敗したダウンロードとウィッシュリストの発見
+t-ceec6a8f = 完了または失敗したダウンロードとウィッシュリストの発見
+
+# pt: Este pedido não está mais na Esteira
+# tr: このリクエストはもうパイプラインにありません
+t-3a141a8c = このリクエストはもうパイプラインにありません
+
+# pt: Estou cuidando do seu relato
+# tr: ご報告に対応しています
+t-0de11bdb = ご報告に対応しています
+
+# pt: Hoje
+# tr: 今日
+t-22ee0759 = 今日
+
+# pt: Há {a0} dias
+# tr: {a0}日前
+t-272ca9dd = { $a0 }日前
+
+# pt: Lançamentos
+# tr: リリース
+t-15a8c023 = リリース
+
+# pt: Mensagens
+# tr: メッセージ
+t-6720b59c = メッセージ
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: 別の画面にいる間に届いたメッセージ
+t-4d72c2d0 = 別の画面にいる間に届いたメッセージ
+
+# pt: Músicas
+# tr: 曲
+t-41af9026 = 曲
+
+# pt: Notificação dispensada
+# tr: 通知を消しました
+t-525561af = 通知を消しました
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: パイプラインが届けたもの、失敗したもの、あなたを待っているもの
+t-a99d0c49 = パイプラインが届けたもの、失敗したもの、あなたを待っているもの
+
+# pt: Ontem
+# tr: 昨日
+t-0bf5e492 = 昨日
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: ペアリング、スマートフォンに送った曲、問題
+t-985dd629 = ペアリング、スマートフォンに送った曲、問題
+
+# pt: Plugins que falharam
+# tr: 失敗したプラグイン
+t-01539a1e = 失敗したプラグイン
+
+# pt: Seu relato foi resolvido
+# tr: ご報告は解決しました
+t-e89496f0 = ご報告は解決しました
+
+# pt: Um relato seu foi recusado
+# tr: ご報告の一つが却下されました
+t-5699ced9 = ご報告の一つが却下されました
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 検証完了: 確認が必要な結果 {n} 件
+t-72e74ebd = 検証完了: 確認が必要な結果 { $n } 件
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: 検証、変換、偽 FLAC、問題のあるフォルダー
+t-1e6d0f6d = 検証、変換、偽 FLAC、問題のあるフォルダー
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: 新しいバージョン、回答済みの報告、その他のエラー
+t-4c32fffe = 新しいバージョン、回答済みの報告、その他のエラー
+
+# pt: Versão {v} disponível
+# tr: バージョン{v}が利用可能です
+t-e0a69c4e = バージョン{ $v }が利用可能です
+
+# pt: aparelho quer entrar
+# tr: 台のデバイスが参加を求めています
+t-bb46dff2 = 台のデバイスが参加を求めています
+
+# pt: aparelhos querem entrar
+# tr: 台のデバイスが参加を求めています
+t-8a7b9f7f = 台のデバイスが参加を求めています
+
+# pt: download falhou
+# tr: 件のダウンロードが失敗
+t-dc81f46a = 件のダウンロードが失敗
+
+# pt: download terminou
+# tr: 件のダウンロードが完了
+t-f9a3766e = 件のダウンロードが完了
+
+# pt: downloads falharam
+# tr: 件のダウンロードが失敗
+t-007f74de = 件のダウンロードが失敗
+
+# pt: downloads terminaram
+# tr: 件のダウンロードが完了
+t-4eb38612 = 件のダウンロードが完了
+
+# pt: mensagem nova no Soulseek
+# tr: 件の新しい Soulseek メッセージ
+t-dde07ace = 件の新しい Soulseek メッセージ
+
+# pt: mensagens novas no Soulseek
+# tr: 件の新しい Soulseek メッセージ
+t-d02b63e9 = 件の新しい Soulseek メッセージ
+
+# pt: música chegou
+# tr: 曲が届きました
+t-6553a198 = 曲が届きました
+
+# pt: música foi para o aparelho
+# tr: 曲をデバイスに送りました
+t-0b46f9d8 = 曲をデバイスに送りました
+
+# pt: música não tocou
+# tr: 曲を再生できませんでした
+t-58543e84 = 曲を再生できませんでした
+
+# pt: músicas chegaram
+# tr: 曲が届きました
+t-2cd56e08 = 曲が届きました
+
+# pt: músicas foram para o aparelho
+# tr: 曲をデバイスに送りました
+t-021352d4 = 曲をデバイスに送りました
+
+# pt: músicas não tocaram
+# tr: 曲を再生できませんでした
+t-9ad29b74 = 曲を再生できませんでした
+
+# pt: notificação dispensada
+# tr: 件の通知を消しました
+t-78ec788f = 件の通知を消しました
+
+# pt: notificações dispensadas
+# tr: 件の通知を消しました
+t-5e0b2a9f = 件の通知を消しました
+
+# pt: pedido espera você
+# tr: 件のリクエストがあなたを待っています
+t-695ae5fb = 件のリクエストがあなたを待っています
+
+# pt: pedido não deu certo
+# tr: 件のリクエストが失敗
+t-9724221c = 件のリクエストが失敗
+
+# pt: pedidos esperam você
+# tr: 件のリクエストがあなたを待っています
+t-25f6afbd = 件のリクエストがあなたを待っています
+
+# pt: pedidos não deram certo
+# tr: 件のリクエストが失敗
+t-6e6ac9e4 = 件のリクエストが失敗
+
+# pt: problema na coleção
+# tr: 件のコレクションの問題
+t-72163226 = 件のコレクションの問題
+
+# pt: problemas na coleção
+# tr: 件のコレクションの問題
+t-3a3ec113 = 件のコレクションの問題
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} ほか{n}件
+t-0270b66e = { $nomes } ほか{ $n }件
+
+# pt: {nome} pareado
+# tr: {nome}をペアリングしました
+t-def64682 = { $nome }をペアリングしました
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo}（{n}回）
+t-4658bc0e = { $titulo }（{ $n }回）
 
 # pt: Amarelo claro, quente e macio
 # tr: あたたかく柔らかい淡い黄色
@@ -9673,6 +9861,14 @@ t-c286c4a1 = 区切り文字を含むが1人のアーティストである名前
 # tr: 評価
 t-f7e6fb46 = 評価
 
+# pt: Notificações do Windows e das conversas
+# tr: Windows と会話の通知
+t-a3badb0f = Windows と会話の通知
+
+# pt: Notificações no sino
+# tr: ベルの通知
+t-1b9b9270 = ベルの通知
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: プリアンプを使っても、ピークが上限を超えないようにします
 t-027fee1d = プリアンプを使っても、ピークが上限を超えないようにします
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: フレームレート
 t-05da61e8 = フレームレート
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: 通知するメッセージ、音、Windows の通知は Soulseek にあります
+t-728f2b29 = 通知するメッセージ、音、Windows の通知は Soulseek にあります
+
 # pt: Qualidade para o celular
 # tr: スマホ用の品質
 t-c563844e = スマホ用の品質
@@ -10157,6 +10357,10 @@ t-02fe62f7 = 削除
 # tr: コレクションから削除
 t-a9869760 = コレクションから削除
 
+# pt: Tirar {caminho}
+# tr: {caminho}を削除
+t-effc6602 = { $caminho }を削除
+
 # pt: Toque e mouse
 # tr: タッチとマウス
 t-2d6e074d = タッチとマウス
@@ -10248,10 +10452,6 @@ t-43ac7f0e = バージョン { $a0 } · Rustによる再構築
 # pt: Versão {v}
 # tr: バージョン {v}
 t-a007f07a = バージョン { $v }
-
-# pt: Versão {v} disponível
-# tr: バージョン{v}が利用可能です
-t-e0a69c4e = バージョン{ $v }が利用可能です
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: テストバージョン。先行して届きますが、不具合がある可能性があります
@@ -10352,6 +10552,10 @@ t-877c7115 = チャンネルペアあたりのkbps。160はほとんどの人に
 # pt: na lateral
 # tr: サイドバーに表示
 t-b897a917 = サイドバーに表示
+
+# pt: notificações sino avisos
+# tr: 通知 ベル お知らせ
+t-c7b08ce6 = 通知 ベル お知らせ
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: は現在アクセスできません(ディスクがオフ?)。曲はそのままです
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · 不要なものはありません
 # tr: {a0} · うち{a1}はコレクションにない曲のもの
 t-7873fddd = { $a0 } · うち{ $a1 }はコレクションにない曲のもの
 
+# pt: Esteira · {n} andando
+# tr: パイプライン · {n}件進行中
+t-68c312e4 = パイプライン · { $n }件進行中
+
+# pt: Mostrar mais
+# tr: もっと見る
+t-d9f6a0cb = もっと見る
+
+# pt: Nada novo por aqui
+# tr: 新しいお知らせはありません
+t-6eccd7c0 = 新しいお知らせはありません
+
+# pt: Nova
+# tr: 新着
+t-043c2aff = 新着
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: 届いたもの、失敗したもの、あなたを待っているもの。30日間保存されます。
+t-9be3be66 = 届いたもの、失敗したもの、あなたを待っているもの。30日間保存されます。
+
+# pt: Opções
+# tr: オプション
+t-2dc5e1b4 = オプション
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: 曲が届いたとき、ダウンロードが失敗したとき、デバイスが参加を求めたとき、フォロー中のアーティストが新作を出したときに、ここに表示されます。
+t-3072bc50 = 曲が届いたとき、ダウンロードが失敗したとき、デバイスが参加を求めたとき、フォロー中のアーティストが新作を出したときに、ここに表示されます。
+
+# pt: Todas
+# tr: すべて
+t-ddc067a0 = すべて
+
 # pt: Arquivo
 # tr: ファイル
 t-e7d400cc = ファイル
@@ -12137,10 +12373,6 @@ t-bfafd8bf = 見つからないものをすべて削除
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: すべて
-t-ddc067a0 = すべて
-
 # pt: Todas as faixas
 # tr: すべての曲
 t-52df57c8 = すべての曲
@@ -12513,10 +12745,6 @@ t-44b4a529 = 設定の「プラグイン」でインストールするか、オ�
 # tr: 現在の歌詞
 t-c2e93976 = 現在の歌詞
 
-# pt: Músicas
-# tr: 曲
-t-41af9026 = 曲
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: オンになっているプラグインでは見つかりませんでした。
 t-47e4e7ce = オンになっているプラグインでは見つかりませんでした。
@@ -12608,10 +12836,6 @@ t-49681e5b = 再生回数順
 # pt: Melhor qualidade
 # tr: 最高の音質
 t-2fe60c00 = 最高の音質
-
-# pt: Mostrar mais
-# tr: もっと見る
-t-d9f6a0cb = もっと見る
 
 # pt: Nada repetido
 # tr: 重複なし
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = 誰も許可しない
 # tr: コンピューターの時刻
 t-7e3129d6 = コンピューターの時刻
 
-# pt: Notificações
-# tr: 通知
-t-48b74a06 = 通知
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: 人ごとに1ファイルで、データフォルダーに保存(Nicotine+の形式)
 t-bff69567 = 人ごとに1ファイルで、データフォルダーに保存(Nicotine+の形式)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = ヘルプ
 # tr: Soulseekのフレンドとチャット (Ctrl 0)
 t-e317e658 = Soulseekのフレンドとチャット (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: アクティビティ: ダウンロードとパイプライン (Ctrl E)
-t-f17653a2 = アクティビティ: ダウンロードとパイプライン (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: 設定 (Ctrl ,)
 t-b895928b = 設定 (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Feedback: 問題の報告またはご提案
 # pt: Mais abas
 # tr: その他のタブ
 t-4609f34e = その他のタブ
+
+# pt: Notificações (Ctrl N)
+# tr: 通知 (Ctrl N)
+t-127903c8 = 通知 (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: あなた: ツール、チュートリアル、フィードバック
@@ -17020,10 +17240,6 @@ t-b9243392 = 検証をキャンセルしました: { $n } 件の結果
 # pt: Verificação concluída: nada a melhorar
 # tr: 検証完了: 改善はありません
 t-e6796faf = 検証完了: 改善はありません
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: 検証完了: 確認が必要な結果 {n} 件
-t-72e74ebd = 検証完了: 確認が必要な結果 { $n } 件
 
 # pt: {n} aceito(s)
 # tr: {n} 件承認

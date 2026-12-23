@@ -214,9 +214,9 @@ fn evento_para_aparelho(m: &Motor, ev: &Event) -> Option<Value> {
         } if added + changed + removed > 0 => {
             Some(json!({"type": "library.changed", "files": added + changed, "removed": removed}))
         }
-        Event::Notice { title, message, warn } => {
-            Some(json!({"type": "notice", "title": title, "message": message, "warn": warn}))
-        }
+        Event::Notice {
+            title, message, warn, ..
+        } => Some(json!({"type": "notice", "title": title, "message": message, "warn": warn})),
         _ => None,
     }
 }
@@ -839,8 +839,16 @@ impl Hub for HubMotor {
             Operacao::Recebidos { arquivos, tudo } => {
                 let lista: Vec<(String, String)> = arquivos.into_iter().map(|r| (r.caminho, r.hash)).collect();
                 let n = lista.len();
-                m.com_banco(|b| b.sync_entregues_marcar(&a.id, &lista, tudo))
+                let novas = m
+                    .com_banco(|b| b.sync_entregues_marcar(&a.id, &lista, tudo))
                     .map_err(interno)?;
+                if novas > 0 {
+                    m.avisar(Event::DeviceSynced {
+                        id: a.id.clone(),
+                        name: a.nome.clone(),
+                        tracks: novas as u64,
+                    });
+                }
                 let movidos = m.sincronia_avaliar();
                 m.avisar(Event::DevicesChanged);
                 Ok(json!({"ok": true, "files": n, "moved": movidos}))
@@ -973,6 +981,7 @@ impl Hub for HubMotor {
                     title: "Aparelho novo".into(),
                     message: format!("{} quer entrar. Permita em Aparelhos.", ap.nome),
                     warn: true,
+                    about: core_model::NoticeAbout::Pairing,
                 });
                 if let Some(r) = self.m.remoto() {
                     r.servidor()

@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Διαχωριστικά (ένα κενό ανάμεσά τους)
 # tr: Το σάρωμα της εφαρμογής από τις πρόσφατες σταματά τη μουσική
 t-27c7e1a1 = Το σάρωμα της εφαρμογής από τις πρόσφατες σταματά τη μουσική
 
-# pt: Tirar {caminho}
-# tr: Αφαίρεση του {caminho}
-t-effc6602 = Αφαίρεση του { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Πρώτα τα πρόσφατα παιγμένα
 t-3d5b33d7 = Πρώτα τα πρόσφατα παιγμένα
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Αξιόπιστο
 # tr: Ιστορικό
 t-c8fb2150 = Ιστορικό
 
-# pt: Hoje
-# tr: Σήμερα
-t-22ee0759 = Σήμερα
-
 # pt: ID copiado
 # tr: Το ID αντιγράφηκε
 t-60450e5d = Το ID αντιγράφηκε
@@ -2867,10 +2859,6 @@ t-c2416d13 = Όνομα αυτής της συσκευής
 # pt: O que você ouviu, por dia
 # tr: Τι ακούσατε, ανά ημέρα
 t-470f1941 = Τι ακούσατε, ανά ημέρα
-
-# pt: Ontem
-# tr: Χθες
-t-0bf5e492 = Χθες
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Αιτήματα, συγχρονισμός και έλεγχος του PC
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Δεν παίζει τίποτα αυτή τη στιγμή.
 # pt: Nome
 # tr: Όνομα
 t-20569a90 = Όνομα
+
+# pt: Notificações
+# tr: Ειδοποιήσεις
+t-48b74a06 = Ειδοποιήσεις
 
 # pt: Nova lista inteligente
 # tr: Νέα έξυπνη λίστα
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Μόνο το όνομα του αρχείου
 # pt: {a0} liberados
 # tr: Ελευθερώθηκαν {a0}
 t-02b3a84d = Ελευθερώθηκαν { $a0 }
+
+# pt: Abrir {onde}
+# tr: Άνοιγμα: {onde}
+t-b07b7db3 = Άνοιγμα: { $onde }
+
+# pt: Aplicativo
+# tr: Εφαρμογή
+t-1504faeb = Εφαρμογή
+
+# pt: Discos novos de quem você acompanha
+# tr: Νέοι δίσκοι όσων ακολουθείτε
+t-00f69c8b = Νέοι δίσκοι όσων ακολουθείτε
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Λήψεις που ολοκληρώθηκαν ή απέτυχαν και ευρήματα της wishlist
+t-ceec6a8f = Λήψεις που ολοκληρώθηκαν ή απέτυχαν και ευρήματα της wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: Αυτό το αίτημα δεν είναι πια στη Γραμμή επεξεργασίας
+t-3a141a8c = Αυτό το αίτημα δεν είναι πια στη Γραμμή επεξεργασίας
+
+# pt: Estou cuidando do seu relato
+# tr: Ασχολούμαι με την αναφορά σας
+t-0de11bdb = Ασχολούμαι με την αναφορά σας
+
+# pt: Hoje
+# tr: Σήμερα
+t-22ee0759 = Σήμερα
+
+# pt: Há {a0} dias
+# tr: Πριν από {a0} ημέρες
+t-272ca9dd = Πριν από { $a0 } ημέρες
+
+# pt: Lançamentos
+# tr: Κυκλοφορίες
+t-15a8c023 = Κυκλοφορίες
+
+# pt: Mensagens
+# tr: Μηνύματα
+t-6720b59c = Μηνύματα
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Μηνύματα που ήρθαν ενώ ήσασταν σε άλλη οθόνη
+t-4d72c2d0 = Μηνύματα που ήρθαν ενώ ήσασταν σε άλλη οθόνη
+
+# pt: Músicas
+# tr: Τραγούδια
+t-41af9026 = Τραγούδια
+
+# pt: Notificação dispensada
+# tr: Η ειδοποίηση απορρίφθηκε
+t-525561af = Η ειδοποίηση απορρίφθηκε
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Τι έφερε η Γραμμή επεξεργασίας, τι απέτυχε και τι σας περιμένει
+t-a99d0c49 = Τι έφερε η Γραμμή επεξεργασίας, τι απέτυχε και τι σας περιμένει
+
+# pt: Ontem
+# tr: Χθες
+t-0bf5e492 = Χθες
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Σύζευξη, τραγούδια που πήγαν στο κινητό και προβλήματα
+t-985dd629 = Σύζευξη, τραγούδια που πήγαν στο κινητό και προβλήματα
+
+# pt: Plugins que falharam
+# tr: Πρόσθετα που απέτυχαν
+t-01539a1e = Πρόσθετα που απέτυχαν
+
+# pt: Seu relato foi resolvido
+# tr: Η αναφορά σας επιλύθηκε
+t-e89496f0 = Η αναφορά σας επιλύθηκε
+
+# pt: Um relato seu foi recusado
+# tr: Μια αναφορά σας απορρίφθηκε
+t-5699ced9 = Μια αναφορά σας απορρίφθηκε
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Ο έλεγχος ολοκληρώθηκε: {n} αποτελέσματα για έλεγχο
+t-72e74ebd = Ο έλεγχος ολοκληρώθηκε: { $n } αποτελέσματα για έλεγχο
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Έλεγχοι, μετατροπές, ψεύτικο FLAC και φάκελοι με πρόβλημα
+t-1e6d0f6d = Έλεγχοι, μετατροπές, ψεύτικο FLAC και φάκελοι με πρόβλημα
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Νέα έκδοση, απαντημένες αναφορές και άλλα σφάλματα
+t-4c32fffe = Νέα έκδοση, απαντημένες αναφορές και άλλα σφάλματα
+
+# pt: Versão {v} disponível
+# tr: Διαθέσιμη η έκδοση {v}
+t-e0a69c4e = Διαθέσιμη η έκδοση { $v }
+
+# pt: aparelho quer entrar
+# tr: συσκευή θέλει να συνδεθεί
+t-bb46dff2 = συσκευή θέλει να συνδεθεί
+
+# pt: aparelhos querem entrar
+# tr: συσκευές θέλουν να συνδεθούν
+t-8a7b9f7f = συσκευές θέλουν να συνδεθούν
+
+# pt: download falhou
+# tr: λήψη απέτυχε
+t-dc81f46a = λήψη απέτυχε
+
+# pt: download terminou
+# tr: λήψη ολοκληρώθηκε
+t-f9a3766e = λήψη ολοκληρώθηκε
+
+# pt: downloads falharam
+# tr: λήψεις απέτυχαν
+t-007f74de = λήψεις απέτυχαν
+
+# pt: downloads terminaram
+# tr: λήψεις ολοκληρώθηκαν
+t-4eb38612 = λήψεις ολοκληρώθηκαν
+
+# pt: mensagem nova no Soulseek
+# tr: νέο μήνυμα στο Soulseek
+t-dde07ace = νέο μήνυμα στο Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: νέα μηνύματα στο Soulseek
+t-d02b63e9 = νέα μηνύματα στο Soulseek
+
+# pt: música chegou
+# tr: τραγούδι έφτασε
+t-6553a198 = τραγούδι έφτασε
+
+# pt: música foi para o aparelho
+# tr: τραγούδι πήγε στη συσκευή
+t-0b46f9d8 = τραγούδι πήγε στη συσκευή
+
+# pt: música não tocou
+# tr: τραγούδι δεν έπαιξε
+t-58543e84 = τραγούδι δεν έπαιξε
+
+# pt: músicas chegaram
+# tr: τραγούδια έφτασαν
+t-2cd56e08 = τραγούδια έφτασαν
+
+# pt: músicas foram para o aparelho
+# tr: τραγούδια πήγαν στη συσκευή
+t-021352d4 = τραγούδια πήγαν στη συσκευή
+
+# pt: músicas não tocaram
+# tr: τραγούδια δεν έπαιξαν
+t-9ad29b74 = τραγούδια δεν έπαιξαν
+
+# pt: notificação dispensada
+# tr: ειδοποίηση απορρίφθηκε
+t-78ec788f = ειδοποίηση απορρίφθηκε
+
+# pt: notificações dispensadas
+# tr: ειδοποιήσεις απορρίφθηκαν
+t-5e0b2a9f = ειδοποιήσεις απορρίφθηκαν
+
+# pt: pedido espera você
+# tr: αίτημα σας περιμένει
+t-695ae5fb = αίτημα σας περιμένει
+
+# pt: pedido não deu certo
+# tr: αίτημα δεν πέτυχε
+t-9724221c = αίτημα δεν πέτυχε
+
+# pt: pedidos esperam você
+# tr: αιτήματα σας περιμένουν
+t-25f6afbd = αιτήματα σας περιμένουν
+
+# pt: pedidos não deram certo
+# tr: αιτήματα δεν πέτυχαν
+t-6e6ac9e4 = αιτήματα δεν πέτυχαν
+
+# pt: problema na coleção
+# tr: πρόβλημα στη συλλογή
+t-72163226 = πρόβλημα στη συλλογή
+
+# pt: problemas na coleção
+# tr: προβλήματα στη συλλογή
+t-3a3ec113 = προβλήματα στη συλλογή
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} και {n} ακόμη
+t-0270b66e = { $nomes } και { $n } ακόμη
+
+# pt: {nome} pareado
+# tr: Έγινε σύζευξη: {nome}
+t-def64682 = Έγινε σύζευξη: { $nome }
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} φορές)
+t-4658bc0e = { $titulo } ({ $n } φορές)
 
 # pt: Amarelo claro, quente e macio
 # tr: Ανοιχτό κίτρινο, ζεστό και απαλό
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Ονόματα που έχουν διαχωριστικό αλλά 
 # tr: Βαθμολογίες
 t-f7e6fb46 = Βαθμολογίες
 
+# pt: Notificações do Windows e das conversas
+# tr: Ειδοποιήσεις των Windows και των συνομιλιών
+t-a3badb0f = Ειδοποιήσεις των Windows και των συνομιλιών
+
+# pt: Notificações no sino
+# tr: Ειδοποιήσεις στο καμπανάκι
+t-1b9b9270 = Ειδοποιήσεις στο καμπανάκι
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Δεν αφήνει ποτέ την κορυφή να ξεπεράσει το μέγιστο, ακόμα και με προενίσχυση
 t-027fee1d = Δεν αφήνει ποτέ την κορυφή να ξεπεράσει το μέγιστο, ακόμα και με προενίσχυση
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Καρέ ανά δευτερόλεπτο
 t-05da61e8 = Καρέ ανά δευτερόλεπτο
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Ποια μηνύματα ειδοποιούν, ο ήχος και η ειδοποίηση των Windows βρίσκονται στο Soulseek
+t-728f2b29 = Ποια μηνύματα ειδοποιούν, ο ήχος και η ειδοποίηση των Windows βρίσκονται στο Soulseek
+
 # pt: Qualidade para o celular
 # tr: Ποιότητα για το κινητό
 t-c563844e = Ποιότητα για το κινητό
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Αφαίρεση
 # tr: Αφαίρεση από τη συλλογή
 t-a9869760 = Αφαίρεση από τη συλλογή
 
+# pt: Tirar {caminho}
+# tr: Αφαίρεση του {caminho}
+t-effc6602 = Αφαίρεση του { $caminho }
+
 # pt: Toque e mouse
 # tr: Αφή και ποντίκι
 t-2d6e074d = Αφή και ποντίκι
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Έκδοση { $a0 } · επανασχεδιασμός σε Rust
 # pt: Versão {v}
 # tr: Έκδοση {v}
 t-a007f07a = Έκδοση { $v }
-
-# pt: Versão {v} disponível
-# tr: Διαθέσιμη η έκδοση {v}
-t-e0a69c4e = Διαθέσιμη η έκδοση { $v }
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Δοκιμαστικές εκδόσεις, που φτάνουν νωρίτερα και μπορεί να έχουν σφάλματα
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps ανά ζεύγος καναλιών· τα 160 είναι δ�
 # pt: na lateral
 # tr: στην πλευρική γραμμή
 t-b897a917 = στην πλευρική γραμμή
+
+# pt: notificações sino avisos
+# tr: ειδοποιήσεις καμπανάκι
+t-c7b08ce6 = ειδοποιήσεις καμπανάκι
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: δεν είναι προσβάσιμος αυτή τη στιγμή (δίσκος σβηστός;)· τα κομμάτια μένουν όπως ήταν
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · τίποτα περιττό
 # tr: {a0} · {a1} από τραγούδια που έφυγαν από τη συλλογή
 t-7873fddd = { $a0 } · { $a1 } από τραγούδια που έφυγαν από τη συλλογή
 
+# pt: Esteira · {n} andando
+# tr: Γραμμή επεξεργασίας · {n} σε εξέλιξη
+t-68c312e4 = Γραμμή επεξεργασίας · { $n } σε εξέλιξη
+
+# pt: Mostrar mais
+# tr: Εμφάνιση περισσότερων
+t-d9f6a0cb = Εμφάνιση περισσότερων
+
+# pt: Nada novo por aqui
+# tr: Τίποτα νέο εδώ
+t-6eccd7c0 = Τίποτα νέο εδώ
+
+# pt: Nova
+# tr: Νέα
+t-043c2aff = Νέα
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Τι έφτασε, τι απέτυχε και τι σας περιμένει. Μένουν για 30 ημέρες.
+t-9be3be66 = Τι έφτασε, τι απέτυχε και τι σας περιμένει. Μένουν για 30 ημέρες.
+
+# pt: Opções
+# tr: Επιλογές
+t-2dc5e1b4 = Επιλογές
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Όταν φτάσει ένα τραγούδι, αποτύχει μια λήψη, ζητήσει να συνδεθεί μια συσκευή ή βγει δίσκος κάποιου που ακολουθείτε, θα εμφανιστεί εδώ.
+t-3072bc50 = Όταν φτάσει ένα τραγούδι, αποτύχει μια λήψη, ζητήσει να συνδεθεί μια συσκευή ή βγει δίσκος κάποιου που ακολουθείτε, θα εμφανιστεί εδώ.
+
+# pt: Todas
+# tr: Όλα
+t-ddc067a0 = Όλα
+
 # pt: Arquivo
 # tr: Αρχείο
 t-e7d400cc = Αρχείο
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Αφαίρεση όλων των μη βρεθέντων
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Όλα
-t-ddc067a0 = Όλα
-
 # pt: Todas as faixas
 # tr: Όλα τα κομμάτια
 t-52df57c8 = Όλα τα κομμάτια
@@ -12513,10 +12745,6 @@ t-44b4a529 = Εγκαταστήστε ή ενεργοποιήστε ένα στ�
 # tr: Τωρινοί στίχοι
 t-c2e93976 = Τωρινοί στίχοι
 
-# pt: Músicas
-# tr: Τραγούδια
-t-41af9026 = Τραγούδια
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Κανένα ενεργό πρόσθετο δεν το βρήκε.
 t-47e4e7ce = Κανένα ενεργό πρόσθετο δεν το βρήκε.
@@ -12608,10 +12836,6 @@ t-49681e5b = Περισσότερο ακουστή
 # pt: Melhor qualidade
 # tr: Καλύτερη ποιότητα
 t-2fe60c00 = Καλύτερη ποιότητα
-
-# pt: Mostrar mais
-# tr: Εμφάνιση περισσότερων
-t-d9f6a0cb = Εμφάνιση περισσότερων
 
 # pt: Nada repetido
 # tr: Τίποτα διπλό
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Κανείς
 # tr: Στην ώρα του υπολογιστή
 t-7e3129d6 = Στην ώρα του υπολογιστή
 
-# pt: Notificações
-# tr: Ειδοποιήσεις
-t-48b74a06 = Ειδοποιήσεις
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: Σε ένα αρχείο ανά άτομο, στον φάκελο δεδομένων (η μορφή του Nicotine+)
 t-bff69567 = Σε ένα αρχείο ανά άτομο, στον φάκελο δεδομένων (η μορφή του Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Βοήθεια
 # tr: Φίλοι και συνομιλίες του Soulseek (Ctrl 0)
 t-e317e658 = Φίλοι και συνομιλίες του Soulseek (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Δραστηριότητα: λήψεις και γραμμή επεξεργασίας (Ctrl E)
-t-f17653a2 = Δραστηριότητα: λήψεις και γραμμή επεξεργασίας (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Ρυθμίσεις (Ctrl ,)
 t-b895928b = Ρυθμίσεις (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Σχόλια: αναφορά προβλήματος ή πρότασ
 # pt: Mais abas
 # tr: Περισσότερες καρτέλες
 t-4609f34e = Περισσότερες καρτέλες
+
+# pt: Notificações (Ctrl N)
+# tr: Ειδοποιήσεις (Ctrl N)
+t-127903c8 = Ειδοποιήσεις (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Εσείς: εργαλεία, Σεμινάριο και Feedback
@@ -17020,10 +17240,6 @@ t-b9243392 = Ο έλεγχος ακυρώθηκε: { $n } αποτελέσματ
 # pt: Verificação concluída: nada a melhorar
 # tr: Ο έλεγχος ολοκληρώθηκε: τίποτα να βελτιωθεί
 t-e6796faf = Ο έλεγχος ολοκληρώθηκε: τίποτα να βελτιωθεί
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Ο έλεγχος ολοκληρώθηκε: {n} αποτελέσματα για έλεγχο
-t-72e74ebd = Ο έλεγχος ολοκληρώθηκε: { $n } αποτελέσματα για έλεγχο
 
 # pt: {n} aceito(s)
 # tr: αποδεκτά: {n}

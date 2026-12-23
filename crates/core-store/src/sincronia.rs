@@ -99,9 +99,18 @@ impl Banco {
     }
 
     /// O aparelho confirmou ter estes arquivos. `tudo`: a lista é tudo o que ele tem (o resto sai).
-    pub fn sync_entregues_marcar(&mut self, aparelho: &str, arquivos: &[(String, String)], tudo: bool) -> Res<()> {
+    /// Devolve quantas músicas são novas lá (ou mudaram).
+    pub fn sync_entregues_marcar(&mut self, aparelho: &str, arquivos: &[(String, String)], tudo: bool) -> Res<usize> {
         let agora = agora_s();
         let tx = self.conn.transaction()?;
+        let mut novas = 0;
+        {
+            let mut tem =
+                tx.prepare("SELECT 1 FROM sync_entregues WHERE aparelho = ?1 AND caminho = ?2 AND hash = ?3")?;
+            for (c, h) in arquivos.iter().filter(|(c, _)| e_musica(c)) {
+                novas += usize::from(!tem.exists(params![aparelho, c, h])?);
+            }
+        }
         if tudo {
             tx.execute("DELETE FROM sync_entregues WHERE aparelho = ?1", [aparelho])?;
         }
@@ -121,7 +130,7 @@ impl Banco {
             )?;
         }
         tx.commit()?;
-        Ok(())
+        Ok(novas)
     }
 
     /// O que o aparelho tem: caminho → hash.
@@ -219,8 +228,10 @@ mod testes {
     #[test]
     fn entregues_somam_ou_trocam_tudo() {
         let mut b = Banco::em_memoria().unwrap();
-        b.sync_entregues_marcar("k", &[("A/1.opus".into(), "h1".into())], false)
-            .unwrap();
+        let uma = [("A/1.opus".into(), "h1".into())];
+        assert_eq!(b.sync_entregues_marcar("k", &uma, false).unwrap(), 1);
+        // a mesma, de novo, não é novidade
+        assert_eq!(b.sync_entregues_marcar("k", &uma, false).unwrap(), 0);
         b.sync_entregues_marcar("k", &[("A/2.opus".into(), "h2".into())], false)
             .unwrap();
         assert_eq!(b.sync_entregues("k").unwrap().len(), 2);

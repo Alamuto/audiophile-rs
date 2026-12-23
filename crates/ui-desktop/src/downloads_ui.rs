@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, HashSet};
 use std::time::{Duration, Instant};
 
 use engine::soulseek::Pedido;
+use engine::soulseek::cliente::transferencia::Falha;
 use engine::soulseek::cliente::transferencia::{EstadoTransf, IdTransf, Transferencia};
 use gpui_kit::component::input::InputState;
 use gpui_kit::prelude::*;
@@ -73,6 +74,10 @@ impl Resumo {
 #[derive(Default)]
 pub struct Vigia {
     vistos: HashSet<IdTransf>,
+    /// as que uma tentativa da esteira pediu: se falham, ela tenta outra fonte e conta o fim da história
+    da_esteira: HashSet<IdTransf>,
+    /// quantas falharam na última fila sem ninguém cancelar e fora da esteira
+    pub falhas_soltas: usize,
 }
 
 impl Vigia {
@@ -88,13 +93,20 @@ impl Vigia {
             return None;
         }
         let mut r = Resumo::default();
+        self.falhas_soltas = 0;
+        let da_esteira = std::mem::take(&mut self.da_esteira);
         for id in std::mem::take(&mut self.vistos) {
             match mapa.get(&id).map(|t| (&t.estado, t.tamanho)) {
                 Some((EstadoTransf::Concluida, n)) => {
                     r.feitos += 1;
                     r.bytes += n;
                 }
-                Some((EstadoTransf::Falhou(_), _)) => r.falhas += 1,
+                Some((EstadoTransf::Falhou(f), _)) => {
+                    r.falhas += 1;
+                    if *f != Falha::Cancelada && !da_esteira.contains(&id) {
+                        self.falhas_soltas += 1;
+                    }
+                }
                 // pausado ou tirado da lista: não terminou nem falhou
                 _ => {}
             }
@@ -114,6 +126,17 @@ pub struct DownloadsUi {
     fechar_em: Option<Instant>,
     /// A fila acabou e a esteira ainda trabalha: fecha quando ela parar.
     fechar_depois: bool,
+}
+
+/// O pedido da esteira está baixando este arquivo?
+fn pediu(p: &core_pipeline::pedidos::Pedido, usuario: &str, caminho: &str) -> bool {
+    p.estado == core_pipeline::estados::Estado::Baixando
+        && p.laudo.get("download").is_some_and(|d| {
+            d.get("usuario").and_then(|u| u.as_str()) == Some(usuario)
+                && d.get("caminhos")
+                    .and_then(|c| c.as_array())
+                    .is_some_and(|c| c.iter().any(|x| x.as_str() == Some(caminho)))
+        })
 }
 
 impl Casca {
@@ -140,6 +163,14 @@ impl Casca {
         }
         self.downloads_espaco(cx);
         self.catalogo_ronda(cx);
+        for t in self.slsk.downloads.values() {
+            if (t.estado.na_fila() || t.estado.ativa())
+                && !self.downloads_ui.vigia.da_esteira.contains(&t.id)
+                && self.esteira.pedidos.iter().any(|p| pediu(p, &t.usuario, &t.caminho))
+            {
+                self.downloads_ui.vigia.da_esteira.insert(t.id);
+            }
+        }
         if let Some(r) = self.downloads_ui.vigia.olhar(&self.slsk.downloads) {
             self.downloads_acabou(&r, cx);
         }
@@ -221,12 +252,13 @@ impl Casca {
     }
 
     fn downloads_acabou(&mut self, r: &Resumo, cx: &mut Context<Self>) {
+        self.notificar_downloads(r.feitos, self.downloads_ui.vigia.falhas_soltas);
         // vale para uma fila só: a próxima começa sem ação marcada
         match std::mem::take(&mut self.downloads_ui.depois) {
             AoTerminar::Nada => {}
             AoTerminar::Avisar => {
                 self.tocar_som(Som::Chegou);
-                self.avisar(trf!("Downloads terminados: {a0}", a0 = r.texto()), r.falhas > 0);
+                self.mostrar_aviso(trf!("Downloads terminados: {a0}", a0 = r.texto()), None, r.falhas > 0);
                 if let Some(s) = &self.sistema {
                     s.notificar(tr!("Downloads terminados"), &r.texto(), "soulseek");
                 }
@@ -237,8 +269,9 @@ impl Casca {
             // com falha, a pessoa precisa ver a lista
             AoTerminar::Fechar if r.falhas == 0 => self.downloads_ui.fechar_depois = true,
             AoTerminar::Fechar | AoTerminar::AbrirPasta => {
-                self.avisar(
+                self.mostrar_aviso(
                     trf!("O app ficou aberto porque algo não baixou: {a0}", a0 = r.texto()),
+                    None,
                     true,
                 );
             }
@@ -352,7 +385,6 @@ impl Casca {
 #[cfg(test)]
 mod testes {
     use super::*;
-    use engine::soulseek::cliente::transferencia::Falha;
 
     fn t(id: IdTransf, estado: EstadoTransf) -> Transferencia {
         Transferencia {
@@ -401,7 +433,14 @@ mod testes {
                 bytes: 10
             })
         );
+        assert_eq!(v.falhas_soltas, 0, "a que a pessoa cancelou não é notícia");
         assert_eq!(v.olhar(&fim), None);
+        // uma falha da esteira e uma solta: só a solta é notícia
+        v.olhar(&mapa(vec![t(5, EstadoTransf::Pedindo), t(6, EstadoTransf::Pedindo)]));
+        v.da_esteira.insert(5);
+        let caiu = |id| t(id, EstadoTransf::Falhou(Falha::UsuarioSaiu));
+        assert_eq!(v.olhar(&mapa(vec![caiu(5), caiu(6)])).map(|r| r.falhas), Some(2));
+        assert_eq!(v.falhas_soltas, 1);
         v.olhar(&mapa(vec![t(4, EstadoTransf::Pedindo)]));
         assert_eq!(v.olhar(&mapa(vec![t(4, EstadoTransf::Pausada)])), None);
     }

@@ -262,7 +262,7 @@ impl Casca {
     /// Uma imagem da pessoa entra na lista, já marcada.
     pub fn imagens_soltar(&mut self, p: &Path) {
         let Some(o) = self.motor.opcao_de_arquivo(p) else {
-            self.avisar(tr!("Use uma imagem JPEG ou PNG de até 20 MB"), true);
+            self.recusar(tr!("Use uma imagem JPEG ou PNG de até 20 MB"));
             return;
         };
         if let Some(e) = self.imagens.as_mut() {

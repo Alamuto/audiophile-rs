@@ -82,13 +82,13 @@ impl Casca {
             .gap(px(2.0))
             .occlude()
             .child(self.acao_topo(
-                "topo_atividade",
+                "topo_notificacoes",
                 "bell",
-                tr!("Atividade: downloads e Esteira (Ctrl E)"),
-                self.atividade_pendente(),
+                tr!("Notificações (Ctrl N)"),
+                self.notificacoes.nao_lidas(),
                 v,
                 cx,
-                |me, w, cx| me.ir_pela_aba(Tela::Esteira, w, cx),
+                |me, w, cx| me.ir_pela_aba(Tela::Notificacoes, w, cx),
             ))
             .child(self.acao_topo(
                 "topo_amigos",
@@ -320,11 +320,6 @@ impl Casca {
             }))
     }
 
-    /// Pedidos andando na Esteira e downloads ativos (o número no sino).
-    fn atividade_pendente(&self) -> usize {
-        self.esteira.contagem(crate::esteira_ui::Filtro::Andando)
-    }
-
     /// As abas que cabem na faixa (índices em ordem): as fixas sempre; das abertas, as que cabem com
     /// `tab-min`, a ativa sempre entre elas (com as vizinhas mais perto dela).
     fn abas_visiveis(&self) -> Vec<usize> {
@@ -408,6 +403,7 @@ impl Casca {
                 tr!("Trazer do YouTube"),
                 Acao::Spotify(crate::spotify_ui::AcaoSpotify::AbrirYouTube(None)),
             ),
+            ItemSuspenso::novo("bell", tr!("Notificações"), Acao::Ir(Tela::Notificacoes)),
             ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),
             ItemSuspenso::novo("plug", tr!("Plugins"), Acao::Ir(Tela::Plugins)),
             ItemSuspenso::novo("copy-check", tr!("Repetidas"), Acao::Ir(Tela::Repetidas)),

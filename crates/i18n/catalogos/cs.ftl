@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Oddělovače (mezi nimi mezera)
 # tr: Odstranění aplikace z nedávných zastaví hudbu
 t-27c7e1a1 = Odstranění aplikace z nedávných zastaví hudbu
 
-# pt: Tirar {caminho}
-# tr: Odebrat {caminho}
-t-effc6602 = Odebrat { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Nedávno přehrané první
 t-3d5b33d7 = Nedávno přehrané první
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Důvěryhodné
 # tr: Historie
 t-c8fb2150 = Historie
 
-# pt: Hoje
-# tr: Dnes
-t-22ee0759 = Dnes
-
 # pt: ID copiado
 # tr: ID zkopírováno
 t-60450e5d = ID zkopírováno
@@ -2867,10 +2859,6 @@ t-c2416d13 = Název tohoto zařízení
 # pt: O que você ouviu, por dia
 # tr: Co jste poslouchali po dnech
 t-470f1941 = Co jste poslouchali po dnech
-
-# pt: Ontem
-# tr: Včera
-t-0bf5e492 = Včera
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Požadavky, synchronizace a ovládání PC
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Teď nic nehraje.
 # pt: Nome
 # tr: Název
 t-20569a90 = Název
+
+# pt: Notificações
+# tr: Oznámení
+t-48b74a06 = Oznámení
 
 # pt: Nova lista inteligente
 # tr: Nový chytrý seznam
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Jen název souboru
 # pt: {a0} liberados
 # tr: Uvolněno {a0}
 t-02b3a84d = Uvolněno { $a0 }
+
+# pt: Abrir {onde}
+# tr: Otevřít: {onde}
+t-b07b7db3 = Otevřít: { $onde }
+
+# pt: Aplicativo
+# tr: Aplikace
+t-1504faeb = Aplikace
+
+# pt: Discos novos de quem você acompanha
+# tr: Nová alba interpretů, které sledujete
+t-00f69c8b = Nová alba interpretů, které sledujete
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Dokončená nebo neúspěšná stahování a nálezy z wishlistu
+t-ceec6a8f = Dokončená nebo neúspěšná stahování a nálezy z wishlistu
+
+# pt: Este pedido não está mais na Esteira
+# tr: Tento požadavek už v Pipeline není
+t-3a141a8c = Tento požadavek už v Pipeline není
+
+# pt: Estou cuidando do seu relato
+# tr: Řeším vaše hlášení
+t-0de11bdb = Řeším vaše hlášení
+
+# pt: Hoje
+# tr: Dnes
+t-22ee0759 = Dnes
+
+# pt: Há {a0} dias
+# tr: Před {a0} dny
+t-272ca9dd = Před { $a0 } dny
+
+# pt: Lançamentos
+# tr: Novinky
+t-15a8c023 = Novinky
+
+# pt: Mensagens
+# tr: Zprávy
+t-6720b59c = Zprávy
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Zprávy, které přišly, když jste byli na jiné obrazovce
+t-4d72c2d0 = Zprávy, které přišly, když jste byli na jiné obrazovce
+
+# pt: Músicas
+# tr: Skladby
+t-41af9026 = Skladby
+
+# pt: Notificação dispensada
+# tr: Oznámení zavřeno
+t-525561af = Oznámení zavřeno
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Co Pipeline přinesla, co selhalo a co čeká na vás
+t-a99d0c49 = Co Pipeline přinesla, co selhalo a co čeká na vás
+
+# pt: Ontem
+# tr: Včera
+t-0bf5e492 = Včera
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Párování, skladby odeslané do telefonu a problémy
+t-985dd629 = Párování, skladby odeslané do telefonu a problémy
+
+# pt: Plugins que falharam
+# tr: Pluginy, které selhaly
+t-01539a1e = Pluginy, které selhaly
+
+# pt: Seu relato foi resolvido
+# tr: Vaše hlášení bylo vyřešeno
+t-e89496f0 = Vaše hlášení bylo vyřešeno
+
+# pt: Um relato seu foi recusado
+# tr: Jedno vaše hlášení bylo zamítnuto
+t-5699ced9 = Jedno vaše hlášení bylo zamítnuto
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrola hotová: výsledků k revizi {n}
+t-72e74ebd = Kontrola hotová: výsledků k revizi { $n }
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Kontroly, převody, falešný FLAC a složky s problémem
+t-1e6d0f6d = Kontroly, převody, falešný FLAC a složky s problémem
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Nová verze, zodpovězená hlášení a další chyby
+t-4c32fffe = Nová verze, zodpovězená hlášení a další chyby
+
+# pt: Versão {v} disponível
+# tr: Dostupná verze {v}
+t-e0a69c4e = Dostupná verze { $v }
+
+# pt: aparelho quer entrar
+# tr: zařízení se chce připojit
+t-bb46dff2 = zařízení se chce připojit
+
+# pt: aparelhos querem entrar
+# tr: zařízení se chtějí připojit
+t-8a7b9f7f = zařízení se chtějí připojit
+
+# pt: download falhou
+# tr: stahování selhalo
+t-dc81f46a = stahování selhalo
+
+# pt: download terminou
+# tr: stahování dokončeno
+t-f9a3766e = stahování dokončeno
+
+# pt: downloads falharam
+# tr: stahování selhalo
+t-007f74de = stahování selhalo
+
+# pt: downloads terminaram
+# tr: stahování dokončeno
+t-4eb38612 = stahování dokončeno
+
+# pt: mensagem nova no Soulseek
+# tr: nová zpráva na Soulseeku
+t-dde07ace = nová zpráva na Soulseeku
+
+# pt: mensagens novas no Soulseek
+# tr: nových zpráv na Soulseeku
+t-d02b63e9 = nových zpráv na Soulseeku
+
+# pt: música chegou
+# tr: skladba dorazila
+t-6553a198 = skladba dorazila
+
+# pt: música foi para o aparelho
+# tr: skladba odešla do zařízení
+t-0b46f9d8 = skladba odešla do zařízení
+
+# pt: música não tocou
+# tr: skladba se nepřehrála
+t-58543e84 = skladba se nepřehrála
+
+# pt: músicas chegaram
+# tr: skladeb dorazilo
+t-2cd56e08 = skladeb dorazilo
+
+# pt: músicas foram para o aparelho
+# tr: skladeb odešlo do zařízení
+t-021352d4 = skladeb odešlo do zařízení
+
+# pt: músicas não tocaram
+# tr: skladeb se nepřehrálo
+t-9ad29b74 = skladeb se nepřehrálo
+
+# pt: notificação dispensada
+# tr: oznámení zavřeno
+t-78ec788f = oznámení zavřeno
+
+# pt: notificações dispensadas
+# tr: oznámení zavřeno
+t-5e0b2a9f = oznámení zavřeno
+
+# pt: pedido espera você
+# tr: požadavek čeká na vás
+t-695ae5fb = požadavek čeká na vás
+
+# pt: pedido não deu certo
+# tr: požadavek se nezdařil
+t-9724221c = požadavek se nezdařil
+
+# pt: pedidos esperam você
+# tr: požadavků čeká na vás
+t-25f6afbd = požadavků čeká na vás
+
+# pt: pedidos não deram certo
+# tr: požadavků se nezdařilo
+t-6e6ac9e4 = požadavků se nezdařilo
+
+# pt: problema na coleção
+# tr: problém ve sbírce
+t-72163226 = problém ve sbírce
+
+# pt: problemas na coleção
+# tr: problémů ve sbírce
+t-3a3ec113 = problémů ve sbírce
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} a dalších {n}
+t-0270b66e = { $nomes } a dalších { $n }
+
+# pt: {nome} pareado
+# tr: {nome} spárováno
+t-def64682 = { $nome } spárováno
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n}×)
+t-4658bc0e = { $titulo } ({ $n }×)
 
 # pt: Amarelo claro, quente e macio
 # tr: Světle žlutá, teplá a jemná
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Jména, která obsahují oddělovač, ale jde o jednoho interpreta 
 # tr: Poznámky
 t-f7e6fb46 = Poznámky
 
+# pt: Notificações do Windows e das conversas
+# tr: Oznámení Windows a konverzací
+t-a3badb0f = Oznámení Windows a konverzací
+
+# pt: Notificações no sino
+# tr: Oznámení ve zvonku
+t-1b9b9270 = Oznámení ve zvonku
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nikdy nenechá špičku překročit maximum, ani s předzesílením
 t-027fee1d = Nikdy nenechá špičku překročit maximum, ani s předzesílením
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Snímků za sekundu
 t-05da61e8 = Snímků za sekundu
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Které zprávy upozorňují, zvuk a oznámení Windows najdete v části Soulseek
+t-728f2b29 = Které zprávy upozorňují, zvuk a oznámení Windows najdete v části Soulseek
+
 # pt: Qualidade para o celular
 # tr: Kvalita pro telefon
 t-c563844e = Kvalita pro telefon
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Odebrat
 # tr: Odebrat ze sbírky
 t-a9869760 = Odebrat ze sbírky
 
+# pt: Tirar {caminho}
+# tr: Odebrat {caminho}
+t-effc6602 = Odebrat { $caminho }
+
 # pt: Toque e mouse
 # tr: Dotyk a myš
 t-2d6e074d = Dotyk a myš
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Verze { $a0 } · přestavba v Rustu
 # pt: Versão {v}
 # tr: Verze {v}
 t-a007f07a = Verze { $v }
-
-# pt: Versão {v} disponível
-# tr: Dostupná verze {v}
-t-e0a69c4e = Dostupná verze { $v }
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Testovací verze, které přicházejí dříve a mohou mít chyby
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps na pár kanálů; 160 je pro téměř všechny transparentní
 # pt: na lateral
 # tr: v postranním panelu
 t-b897a917 = v postranním panelu
+
+# pt: notificações sino avisos
+# tr: oznámení zvonek upozornění
+t-c7b08ce6 = oznámení zvonek upozornění
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: teď není dostupné (odpojený disk?); skladby zůstávají, jak byly
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · nic navíc
 # tr: {a0} · {a1} po skladbách, které už ve sbírce nejsou
 t-7873fddd = { $a0 } · { $a1 } po skladbách, které už ve sbírce nejsou
 
+# pt: Esteira · {n} andando
+# tr: Pipeline · probíhá {n}
+t-68c312e4 = Pipeline · probíhá { $n }
+
+# pt: Mostrar mais
+# tr: Zobrazit další
+t-d9f6a0cb = Zobrazit další
+
+# pt: Nada novo por aqui
+# tr: Nic nového
+t-6eccd7c0 = Nic nového
+
+# pt: Nova
+# tr: Nové
+t-043c2aff = Nové
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Co dorazilo, co selhalo a co čeká na vás. Uchovává se 30 dní.
+t-9be3be66 = Co dorazilo, co selhalo a co čeká na vás. Uchovává se 30 dní.
+
+# pt: Opções
+# tr: Možnosti
+t-2dc5e1b4 = Možnosti
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Když dorazí skladba, selže stahování, zařízení požádá o připojení nebo vyjde album někoho, koho sledujete, objeví se to tady.
+t-3072bc50 = Když dorazí skladba, selže stahování, zařízení požádá o připojení nebo vyjde album někoho, koho sledujete, objeví se to tady.
+
+# pt: Todas
+# tr: Všechna
+t-ddc067a0 = Všechna
+
 # pt: Arquivo
 # tr: Soubor
 t-e7d400cc = Soubor
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Odebrat všechny nenalezené
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Všechna
-t-ddc067a0 = Všechna
-
 # pt: Todas as faixas
 # tr: Všechny skladby
 t-52df57c8 = Všechny skladby
@@ -12513,10 +12745,6 @@ t-44b4a529 = Nainstalujte nebo zapněte plugin v Nastavení, v části Pluginy.
 # tr: Současný text
 t-c2e93976 = Současný text
 
-# pt: Músicas
-# tr: Skladby
-t-41af9026 = Skladby
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Žádný zapnutý plugin to nenašel.
 t-47e4e7ce = Žádný zapnutý plugin to nenašel.
@@ -12608,10 +12836,6 @@ t-49681e5b = Nejvíce přehrávané
 # pt: Melhor qualidade
 # tr: Nejlepší kvalita
 t-2fe60c00 = Nejlepší kvalita
-
-# pt: Mostrar mais
-# tr: Zobrazit další
-t-d9f6a0cb = Zobrazit další
 
 # pt: Nada repetido
 # tr: Žádné duplikáty
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Nikdo
 # tr: V čase počítače
 t-7e3129d6 = V čase počítače
 
-# pt: Notificações
-# tr: Oznámení
-t-48b74a06 = Oznámení
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: V jednom souboru na osobu ve složce s daty (formát Nicotine+)
 t-bff69567 = V jednom souboru na osobu ve složce s daty (formát Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Nápověda
 # tr: Přátelé a konverzace v Soulseeku (Ctrl 0)
 t-e317e658 = Přátelé a konverzace v Soulseeku (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Aktivita: stahování a Pipeline (Ctrl E)
-t-f17653a2 = Aktivita: stahování a Pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Nastavení (Ctrl ,)
 t-b895928b = Nastavení (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Zpětná vazba: nahlásit problém nebo navrhnout nápad
 # pt: Mais abas
 # tr: Další karty
 t-4609f34e = Další karty
+
+# pt: Notificações (Ctrl N)
+# tr: Oznámení (Ctrl N)
+t-127903c8 = Oznámení (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Ty: nástroje, Návod a Zpětná vazba
@@ -17020,10 +17240,6 @@ t-b9243392 = Kontrola zrušena: výsledků { $n }
 # pt: Verificação concluída: nada a melhorar
 # tr: Kontrola hotová: nic ke zlepšení
 t-e6796faf = Kontrola hotová: nic ke zlepšení
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Kontrola hotová: výsledků k revizi {n}
-t-72e74ebd = Kontrola hotová: výsledků k revizi { $n }
 
 # pt: {n} aceito(s)
 # tr: přijato: {n}

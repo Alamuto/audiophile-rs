@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Avgränsare (ett mellanslag mellan dem)
 # tr: Att svepa bort appen från senaste stoppar musiken
 t-27c7e1a1 = Att svepa bort appen från senaste stoppar musiken
 
-# pt: Tirar {caminho}
-# tr: Ta bort {caminho}
-t-effc6602 = Ta bort { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Nyligen spelade först
 t-3d5b33d7 = Nyligen spelade först
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Betrodd
 # tr: Historik
 t-c8fb2150 = Historik
 
-# pt: Hoje
-# tr: Idag
-t-22ee0759 = Idag
-
 # pt: ID copiado
 # tr: ID kopierat
 t-60450e5d = ID kopierat
@@ -2867,10 +2859,6 @@ t-c2416d13 = Den här enhetens namn
 # pt: O que você ouviu, por dia
 # tr: Vad du lyssnade på, per dag
 t-470f1941 = Vad du lyssnade på, per dag
-
-# pt: Ontem
-# tr: Igår
-t-0bf5e492 = Igår
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Begäranden, synkronisering och styrning av PC:n
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Inget spelas just nu.
 # pt: Nome
 # tr: Namn
 t-20569a90 = Namn
+
+# pt: Notificações
+# tr: Aviseringar
+t-48b74a06 = Aviseringar
 
 # pt: Nova lista inteligente
 # tr: Ny smart lista
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Bara filnamnet
 # pt: {a0} liberados
 # tr: {a0} frigjort
 t-02b3a84d = { $a0 } frigjort
+
+# pt: Abrir {onde}
+# tr: Öppna {onde}
+t-b07b7db3 = Öppna { $onde }
+
+# pt: Aplicativo
+# tr: App
+t-1504faeb = App
+
+# pt: Discos novos de quem você acompanha
+# tr: Nya skivor från dem du följer
+t-00f69c8b = Nya skivor från dem du följer
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Nedladdningar som blev klara eller misslyckades och fynd från wishlist
+t-ceec6a8f = Nedladdningar som blev klara eller misslyckades och fynd från wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: Den här begäran finns inte längre i Pipelinen
+t-3a141a8c = Den här begäran finns inte längre i Pipelinen
+
+# pt: Estou cuidando do seu relato
+# tr: Jag tittar på din rapport
+t-0de11bdb = Jag tittar på din rapport
+
+# pt: Hoje
+# tr: Idag
+t-22ee0759 = Idag
+
+# pt: Há {a0} dias
+# tr: För {a0} dagar sedan
+t-272ca9dd = För { $a0 } dagar sedan
+
+# pt: Lançamentos
+# tr: Släpp
+t-15a8c023 = Släpp
+
+# pt: Mensagens
+# tr: Meddelanden
+t-6720b59c = Meddelanden
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Meddelanden som kom medan du var på en annan skärm
+t-4d72c2d0 = Meddelanden som kom medan du var på en annan skärm
+
+# pt: Músicas
+# tr: Låtar
+t-41af9026 = Låtar
+
+# pt: Notificação dispensada
+# tr: Aviseringen togs bort
+t-525561af = Aviseringen togs bort
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Vad Pipelinen hämtade, vad som misslyckades och vad som väntar på dig
+t-a99d0c49 = Vad Pipelinen hämtade, vad som misslyckades och vad som väntar på dig
+
+# pt: Ontem
+# tr: Igår
+t-0bf5e492 = Igår
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Parkoppling, låtar som gick till telefonen och problem
+t-985dd629 = Parkoppling, låtar som gick till telefonen och problem
+
+# pt: Plugins que falharam
+# tr: Tillägg som misslyckades
+t-01539a1e = Tillägg som misslyckades
+
+# pt: Seu relato foi resolvido
+# tr: Din rapport är löst
+t-e89496f0 = Din rapport är löst
+
+# pt: Um relato seu foi recusado
+# tr: En av dina rapporter avslogs
+t-5699ced9 = En av dina rapporter avslogs
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrollen klar: {n} resultat att granska
+t-72e74ebd = Kontrollen klar: { $n } resultat att granska
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Kontroller, konverteringar, falsk FLAC och mappar med problem
+t-1e6d0f6d = Kontroller, konverteringar, falsk FLAC och mappar med problem
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Ny version, besvarade rapporter och andra fel
+t-4c32fffe = Ny version, besvarade rapporter och andra fel
+
+# pt: Versão {v} disponível
+# tr: Version {v} finns
+t-e0a69c4e = Version { $v } finns
+
+# pt: aparelho quer entrar
+# tr: enhet vill ansluta
+t-bb46dff2 = enhet vill ansluta
+
+# pt: aparelhos querem entrar
+# tr: enheter vill ansluta
+t-8a7b9f7f = enheter vill ansluta
+
+# pt: download falhou
+# tr: nedladdning misslyckades
+t-dc81f46a = nedladdning misslyckades
+
+# pt: download terminou
+# tr: nedladdning klar
+t-f9a3766e = nedladdning klar
+
+# pt: downloads falharam
+# tr: nedladdningar misslyckades
+t-007f74de = nedladdningar misslyckades
+
+# pt: downloads terminaram
+# tr: nedladdningar klara
+t-4eb38612 = nedladdningar klara
+
+# pt: mensagem nova no Soulseek
+# tr: nytt meddelande på Soulseek
+t-dde07ace = nytt meddelande på Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: nya meddelanden på Soulseek
+t-d02b63e9 = nya meddelanden på Soulseek
+
+# pt: música chegou
+# tr: låt har kommit
+t-6553a198 = låt har kommit
+
+# pt: música foi para o aparelho
+# tr: låt gick till enheten
+t-0b46f9d8 = låt gick till enheten
+
+# pt: música não tocou
+# tr: låt spelades inte
+t-58543e84 = låt spelades inte
+
+# pt: músicas chegaram
+# tr: låtar har kommit
+t-2cd56e08 = låtar har kommit
+
+# pt: músicas foram para o aparelho
+# tr: låtar gick till enheten
+t-021352d4 = låtar gick till enheten
+
+# pt: músicas não tocaram
+# tr: låtar spelades inte
+t-9ad29b74 = låtar spelades inte
+
+# pt: notificação dispensada
+# tr: avisering borttagen
+t-78ec788f = avisering borttagen
+
+# pt: notificações dispensadas
+# tr: aviseringar borttagna
+t-5e0b2a9f = aviseringar borttagna
+
+# pt: pedido espera você
+# tr: begäran väntar på dig
+t-695ae5fb = begäran väntar på dig
+
+# pt: pedido não deu certo
+# tr: begäran lyckades inte
+t-9724221c = begäran lyckades inte
+
+# pt: pedidos esperam você
+# tr: begäranden väntar på dig
+t-25f6afbd = begäranden väntar på dig
+
+# pt: pedidos não deram certo
+# tr: begäranden lyckades inte
+t-6e6ac9e4 = begäranden lyckades inte
+
+# pt: problema na coleção
+# tr: problem i samlingen
+t-72163226 = problem i samlingen
+
+# pt: problemas na coleção
+# tr: problem i samlingen
+t-3a3ec113 = problem i samlingen
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} och {n} till
+t-0270b66e = { $nomes } och { $n } till
+
+# pt: {nome} pareado
+# tr: {nome} parkopplad
+t-def64682 = { $nome } parkopplad
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} gånger)
+t-4658bc0e = { $titulo } ({ $n } gånger)
 
 # pt: Amarelo claro, quente e macio
 # tr: Ljusgult, varmt och mjukt
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Namn som har en avgränsare men är en enda artist (Simon & Garfunk
 # tr: Anteckningar
 t-f7e6fb46 = Anteckningar
 
+# pt: Notificações do Windows e das conversas
+# tr: Aviseringar från Windows och konversationer
+t-a3badb0f = Aviseringar från Windows och konversationer
+
+# pt: Notificações no sino
+# tr: Aviseringar i klockan
+t-1b9b9270 = Aviseringar i klockan
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
 t-027fee1d = Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Bildrutor per sekund
 t-05da61e8 = Bildrutor per sekund
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Vilka meddelanden som aviserar, ljudet och Windows-aviseringen finns under Soulseek
+t-728f2b29 = Vilka meddelanden som aviserar, ljudet och Windows-aviseringen finns under Soulseek
+
 # pt: Qualidade para o celular
 # tr: Kvalitet för telefonen
 t-c563844e = Kvalitet för telefonen
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Ta bort
 # tr: Ta bort från samlingen
 t-a9869760 = Ta bort från samlingen
 
+# pt: Tirar {caminho}
+# tr: Ta bort {caminho}
+t-effc6602 = Ta bort { $caminho }
+
 # pt: Toque e mouse
 # tr: Pekning och mus
 t-2d6e074d = Pekning och mus
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Version { $a0 } · ombyggnad i Rust
 # pt: Versão {v}
 # tr: Version {v}
 t-a007f07a = Version { $v }
-
-# pt: Versão {v} disponível
-# tr: Version {v} finns
-t-e0a69c4e = Version { $v } finns
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Testversioner, som kommer tidigare och kan ha fel
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps per kanalpar; 160 är transparent för nästan alla
 # pt: na lateral
 # tr: i sidofältet
 t-b897a917 = i sidofältet
+
+# pt: notificações sino avisos
+# tr: aviseringar klocka notiser
+t-c7b08ce6 = aviseringar klocka notiser
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: går inte att nå just nu (disken av?); låtarna förblir som de var
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · inget över
 # tr: {a0} · {a1} från låtar som lämnat samlingen
 t-7873fddd = { $a0 } · { $a1 } från låtar som lämnat samlingen
 
+# pt: Esteira · {n} andando
+# tr: Pipeline · {n} pågår
+t-68c312e4 = Pipeline · { $n } pågår
+
+# pt: Mostrar mais
+# tr: Visa fler
+t-d9f6a0cb = Visa fler
+
+# pt: Nada novo por aqui
+# tr: Inget nytt här
+t-6eccd7c0 = Inget nytt här
+
+# pt: Nova
+# tr: Ny
+t-043c2aff = Ny
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Vad som kom, vad som misslyckades och vad som väntar på dig. Sparas i 30 dagar.
+t-9be3be66 = Vad som kom, vad som misslyckades och vad som väntar på dig. Sparas i 30 dagar.
+
+# pt: Opções
+# tr: Alternativ
+t-2dc5e1b4 = Alternativ
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: När en låt kommer, en nedladdning misslyckas, en enhet vill ansluta eller någon du följer släpper en skiva visas det här.
+t-3072bc50 = När en låt kommer, en nedladdning misslyckas, en enhet vill ansluta eller någon du följer släpper en skiva visas det här.
+
+# pt: Todas
+# tr: Alla
+t-ddc067a0 = Alla
+
 # pt: Arquivo
 # tr: Fil
 t-e7d400cc = Fil
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Ta bort alla som inte hittades
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Alla
-t-ddc067a0 = Alla
-
 # pt: Todas as faixas
 # tr: Alla låtar
 t-52df57c8 = Alla låtar
@@ -12513,10 +12745,6 @@ t-44b4a529 = Installera eller slå på ett i Inställningar, under Tillägg.
 # tr: Nuvarande låttext
 t-c2e93976 = Nuvarande låttext
 
-# pt: Músicas
-# tr: Låtar
-t-41af9026 = Låtar
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Inget aktivt tillägg hittade detta.
 t-47e4e7ce = Inget aktivt tillägg hittade detta.
@@ -12608,10 +12836,6 @@ t-49681e5b = Mest spelad
 # pt: Melhor qualidade
 # tr: Bästa kvalitet
 t-2fe60c00 = Bästa kvalitet
-
-# pt: Mostrar mais
-# tr: Visa fler
-t-d9f6a0cb = Visa fler
 
 # pt: Nada repetido
 # tr: Inga dubbletter
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Ingen
 # tr: I datorns tid
 t-7e3129d6 = I datorns tid
 
-# pt: Notificações
-# tr: Aviseringar
-t-48b74a06 = Aviseringar
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: I en fil per person, i datamappen (Nicotine+-formatet)
 t-bff69567 = I en fil per person, i datamappen (Nicotine+-formatet)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Hjälp
 # tr: Soulseek-vänner och chattar (Ctrl 0)
 t-e317e658 = Soulseek-vänner och chattar (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Aktivitet: nedladdningar och Pipeline (Ctrl E)
-t-f17653a2 = Aktivitet: nedladdningar och Pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Inställningar (Ctrl ,)
 t-b895928b = Inställningar (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Feedback: rapportera ett problem eller föreslå något
 # pt: Mais abas
 # tr: Fler flikar
 t-4609f34e = Fler flikar
+
+# pt: Notificações (Ctrl N)
+# tr: Aviseringar (Ctrl N)
+t-127903c8 = Aviseringar (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Du: verktyg, Guide och Feedback
@@ -17020,10 +17240,6 @@ t-b9243392 = Kontrollen avbröts: { $n } resultat
 # pt: Verificação concluída: nada a melhorar
 # tr: Kontrollen klar: inget att förbättra
 t-e6796faf = Kontrollen klar: inget att förbättra
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Kontrollen klar: {n} resultat att granska
-t-72e74ebd = Kontrollen klar: { $n } resultat att granska
 
 # pt: {n} aceito(s)
 # tr: {n} accepterad(e)

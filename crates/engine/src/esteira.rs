@@ -521,6 +521,11 @@ impl Motor {
                 title: titulo.into(),
                 message: texto.into(),
                 warn: atencao,
+                about: if titulo == core_pipeline::esteira::FLAC_SUSPEITO {
+                    core_model::NoticeAbout::FakeLossless
+                } else {
+                    core_model::NoticeAbout::Request
+                },
             });
         }));
         let eu = self.clone();

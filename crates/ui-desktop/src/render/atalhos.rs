@@ -33,6 +33,7 @@ pub(crate) fn grupos() -> Vec<(&'static str, Vec<(&'static str, &'static str)>)>
                 (tr!("Letra"), tr!("Ctrl L")),
                 (tr!("Fila"), tr!("Ctrl Q")),
                 (tr!("Esteira"), tr!("Ctrl E")),
+                (tr!("Notificações"), tr!("Ctrl N")),
                 (tr!("Aparelhos"), tr!("Ctrl D")),
                 (tr!("Configurações"), tr!("Ctrl ,")),
                 (tr!("Voltar"), tr!("Esc")),

@@ -261,6 +261,10 @@ impl Casca {
                         );
                     }
                 }
+                if me.aparelhos.lido.is_some() {
+                    let antes = std::mem::take(&mut me.aparelhos.lista);
+                    me.notificar_aparelhos(&antes, &lista);
+                }
                 let a = &mut me.aparelhos;
                 a.carregando = false;
                 a.lido = Some(Instant::now());
@@ -710,15 +714,13 @@ impl Casca {
             Err(NaoGravou::Mudou(atual)) => {
                 aberto.s = Selecao::juntar(&ed.base, &ed.s, &atual);
                 aberto.base = *atual;
-                self.avisar(
-                    tr!("A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo."),
-                    true,
-                );
+                self.recusar(tr!(
+                    "A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo."
+                ));
             }
-            Err(NaoGravou::SaiMais(_)) => self.avisar(
-                tr!("O que sai do aparelho mudou agora há pouco. Salve de novo para conferir."),
-                true,
-            ),
+            Err(NaoGravou::SaiMais(_)) => self.recusar(tr!(
+                "O que sai do aparelho mudou agora há pouco. Salve de novo para conferir."
+            )),
             Err(NaoGravou::Erro(e)) => self.avisar(trf!("Não gravei: {e}", e = e), true),
         }
         self.aparelhos_recarregar(cx);

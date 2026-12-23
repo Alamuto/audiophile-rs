@@ -258,7 +258,7 @@ impl Casca {
     /// Liga a rádio: o que vem depois da faixa atual dá lugar às parecidas.
     fn ligar_radio(&mut self) {
         let (Some(fi), Some(a)) = (self.indice_atual(), self.atual.clone()) else {
-            self.avisar(tr!("Toque uma faixa da biblioteca para começar uma rádio"), true);
+            self.recusar(tr!("Toque uma faixa da biblioteca para começar uma rádio"));
             return;
         };
         let semente = std::time::SystemTime::now()
@@ -282,7 +282,7 @@ impl Casca {
         let novas = self.lote_da_radio(fi, &mut radio);
         let n = novas.len();
         if n == 0 {
-            self.avisar(tr!("Não achei faixas parecidas na biblioteca"), true);
+            self.recusar(tr!("Não achei faixas parecidas na biblioteca"));
             return;
         }
         self.player.adicionar(novas);

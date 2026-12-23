@@ -470,6 +470,7 @@ impl Motor {
                 title: tr!("Verificador").to_owned(),
                 message: trf!("FLAC falsos entre as músicas novas: {n}", n = falsos),
                 warn: true,
+                about: core_model::NoticeAbout::FakeLossless,
             });
         }
         fim

@@ -1236,10 +1236,9 @@ impl Casca {
                 if quantos > 0 && self.motor.config().soulseek.notificacoes.desejo_encontrado =>
             {
                 let quanto = plural(quantos, tr!("resultado novo"), tr!("resultados novos"));
-                self.avisar(
-                    trf!("Wishlist: {quanto} para “{termo}”", quanto = quanto, termo = termo),
-                    false,
-                );
+                let texto = trf!("Wishlist: {quanto} para “{termo}”", quanto = quanto, termo = termo);
+                self.notificar_desejo(texto.clone(), &termo);
+                self.avisar(texto, false);
                 self.notificar_windows(
                     tr!("Wishlist encontrou algo"),
                     &trf!("{quanto} para “{termo}”", quanto = quanto, termo = termo),
@@ -1287,7 +1286,9 @@ impl Casca {
                         .map(|n| n.to_string_lossy().into_owned())
                         .unwrap_or_default();
                     let (_, _, porque, _) = l.selo();
-                    me.avisar(trf!("FLAC falso: {nome}. {a0}", nome = nome, a0 = porque), true);
+                    let texto = trf!("FLAC falso: {nome}. {a0}", nome = nome, a0 = porque);
+                    me.notificar_fim(&texto, Tela::Verificador, true);
+                    me.mostrar_aviso(texto, None, true);
                 }
                 cx.notify();
             });
@@ -1374,12 +1375,12 @@ impl Casca {
             AcaoSlsk::Buscar => {
                 let termo = self.termo_digitado(cx);
                 if termo.chars().count() < self.motor.config().soulseek.busca.min_caracteres.max(1) as usize {
-                    self.avisar(tr!("Digite um pouco mais para buscar."), true);
+                    self.recusar(tr!("Digite um pouco mais para buscar."));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
                 if !self.slsk.conectado() {
-                    self.avisar(tr!("Conecte ao Soulseek para buscar."), true);
+                    self.recusar(tr!("Conecte ao Soulseek para buscar."));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1389,7 +1390,7 @@ impl Casca {
                     ModoBusca::Usuario => {
                         let u = self.slsk.campo_usuario.read(cx).value().trim().to_owned();
                         if u.is_empty() {
-                            self.avisar(tr!("Escreva o nome do usuário no campo ao lado."), true);
+                            self.recusar(tr!("Escreva o nome do usuário no campo ao lado."));
                             self.tocar_som(Som::Atencao);
                             return;
                         }
@@ -1852,7 +1853,7 @@ impl Casca {
             }
             AcaoSlsk::BuscarDesejo(t) => {
                 if !self.slsk.conectado() {
-                    self.avisar(tr!("Conecte ao Soulseek para buscar."), true);
+                    self.recusar(tr!("Conecte ao Soulseek para buscar."));
                     self.tocar_som(Som::Atencao);
                     return;
                 }

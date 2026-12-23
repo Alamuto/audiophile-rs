@@ -3357,7 +3357,12 @@ impl Casca {
             el: div().px(px(10.0)).py(px(10.0)).child(padrao).into_any_element(),
         });
         let atualizar = self.linhas_atualizacoes(v, cx);
+        let sino = self.linhas_do_sino(v, cx);
         vec![
+            Bloco {
+                titulo: tr!("Notificações no sino"),
+                linhas: sino,
+            },
             Bloco {
                 titulo: tr!("Windows"),
                 linhas: windows,
@@ -3371,6 +3376,50 @@ impl Casca {
                 linhas: atualizar,
             },
         ]
+    }
+
+    /// O que entra na lista do sino, por tipo. As do Windows e as das mensagens têm as opções delas no Soulseek.
+    fn linhas_do_sino(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+        use crate::notificacoes_ui::{AcaoNotif, Tipo};
+        const IDS: [&str; 8] = [
+            "cfg_sino0",
+            "cfg_sino1",
+            "cfg_sino2",
+            "cfg_sino3",
+            "cfg_sino4",
+            "cfg_sino5",
+            "cfg_sino6",
+            "cfg_sino7",
+        ];
+        let fora = self.notificacoes.fora.clone();
+        let mut linhas = Vec::new();
+        for (id, x) in IDS.into_iter().zip(Tipo::TODOS) {
+            let ligado = !fora.iter().any(|f| f == x.chave());
+            let sw = self.chave_liga(id, ligado, true, v).into_any_element();
+            let mut l = self.linha_cfg(
+                id,
+                x.icone(),
+                x.nome(),
+                x.resumo(),
+                Some(sw),
+                Some(Acao::Notificacoes(AcaoNotif::Ligar(x))),
+                v,
+                cx,
+            );
+            l.sub = format!("{} {}", l.sub, tr!("notificações sino avisos"));
+            linhas.push(l);
+        }
+        linhas.push(self.linha_cfg(
+            "cfg_sino_slsk",
+            "bell",
+            tr!("Notificações do Windows e das conversas"),
+            tr!("Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek"),
+            Some(ico("chevron-right", 16.0, v.fraco()).into_any_element()),
+            Some(Acao::Notificacoes(AcaoNotif::Opcoes(Secao::Soulseek))),
+            v,
+            cx,
+        ));
+        linhas
     }
 
     /// R8.8: instalar neste PC, procurar versões novas, baixar e instalar.

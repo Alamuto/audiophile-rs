@@ -1212,10 +1212,6 @@ t-32f0ffc4 = جداکننده‌ها (یک فاصله بین آن‌ها)
 # tr: کنار زدن برنامه از اخیر، موسیقی را متوقف می‌کند
 t-27c7e1a1 = کنار زدن برنامه از اخیر، موسیقی را متوقف می‌کند
 
-# pt: Tirar {caminho}
-# tr: حذف {caminho}
-t-effc6602 = حذف { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: اخیراً پخش‌شده‌ها اول
 t-3d5b33d7 = اخیراً پخش‌شده‌ها اول
@@ -2844,10 +2840,6 @@ t-4aef7c35 = مورد اعتماد
 # tr: تاریخچه
 t-c8fb2150 = تاریخچه
 
-# pt: Hoje
-# tr: امروز
-t-22ee0759 = امروز
-
 # pt: ID copiado
 # tr: شناسه کپی شد
 t-60450e5d = شناسه کپی شد
@@ -2867,10 +2859,6 @@ t-c2416d13 = نام این دستگاه
 # pt: O que você ouviu, por dia
 # tr: آنچه گوش داده‌اید، به تفکیک روز
 t-470f1941 = آنچه گوش داده‌اید، به تفکیک روز
-
-# pt: Ontem
-# tr: دیروز
-t-0bf5e492 = دیروز
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: درخواست‌ها، همگام‌سازی و کنترل کامپیوتر
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = اکنون چیزی پخش نمی‌شود.
 # pt: Nome
 # tr: نام
 t-20569a90 = نام
+
+# pt: Notificações
+# tr: اعلان‌ها
+t-48b74a06 = اعلان‌ها
 
 # pt: Nova lista inteligente
 # tr: فهرست هوشمند جدید
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = تنها نام فایل
 # pt: {a0} liberados
 # tr: {a0} آزاد شد
 t-02b3a84d = { $a0 } آزاد شد
+
+# pt: Abrir {onde}
+# tr: باز کردن {onde}
+t-b07b7db3 = باز کردن { $onde }
+
+# pt: Aplicativo
+# tr: برنامه
+t-1504faeb = برنامه
+
+# pt: Discos novos de quem você acompanha
+# tr: آلبوم‌های تازهٔ کسانی که دنبال می‌کنید
+t-00f69c8b = آلبوم‌های تازهٔ کسانی که دنبال می‌کنید
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: دانلودهای تمام‌شده یا ناموفق و یافته‌های wishlist
+t-ceec6a8f = دانلودهای تمام‌شده یا ناموفق و یافته‌های wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: این درخواست دیگر در خط پردازش نیست
+t-3a141a8c = این درخواست دیگر در خط پردازش نیست
+
+# pt: Estou cuidando do seu relato
+# tr: در حال رسیدگی به گزارش شما هستم
+t-0de11bdb = در حال رسیدگی به گزارش شما هستم
+
+# pt: Hoje
+# tr: امروز
+t-22ee0759 = امروز
+
+# pt: Há {a0} dias
+# tr: {a0} روز پیش
+t-272ca9dd = { $a0 } روز پیش
+
+# pt: Lançamentos
+# tr: انتشارها
+t-15a8c023 = انتشارها
+
+# pt: Mensagens
+# tr: پیام‌ها
+t-6720b59c = پیام‌ها
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: پیام‌هایی که وقتی در صفحهٔ دیگری بودید رسیدند
+t-4d72c2d0 = پیام‌هایی که وقتی در صفحهٔ دیگری بودید رسیدند
+
+# pt: Músicas
+# tr: آهنگ‌ها
+t-41af9026 = آهنگ‌ها
+
+# pt: Notificação dispensada
+# tr: اعلان کنار گذاشته شد
+t-525561af = اعلان کنار گذاشته شد
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: آنچه خط پردازش آورد، آنچه ناموفق بود و آنچه منتظر شماست
+t-a99d0c49 = آنچه خط پردازش آورد، آنچه ناموفق بود و آنچه منتظر شماست
+
+# pt: Ontem
+# tr: دیروز
+t-0bf5e492 = دیروز
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: جفت‌سازی، آهنگ‌های فرستاده‌شده به گوشی و مشکلات
+t-985dd629 = جفت‌سازی، آهنگ‌های فرستاده‌شده به گوشی و مشکلات
+
+# pt: Plugins que falharam
+# tr: افزونه‌هایی که خطا دادند
+t-01539a1e = افزونه‌هایی که خطا دادند
+
+# pt: Seu relato foi resolvido
+# tr: گزارش شما حل شد
+t-e89496f0 = گزارش شما حل شد
+
+# pt: Um relato seu foi recusado
+# tr: یکی از گزارش‌های شما رد شد
+t-5699ced9 = یکی از گزارش‌های شما رد شد
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: بررسی کامل شد: {n} نتیجه برای بازبینی
+t-72e74ebd = بررسی کامل شد: { $n } نتیجه برای بازبینی
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: بررسی‌ها، تبدیل‌ها، FLAC جعلی و پوشه‌های مشکل‌دار
+t-1e6d0f6d = بررسی‌ها، تبدیل‌ها، FLAC جعلی و پوشه‌های مشکل‌دار
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: نسخهٔ تازه، گزارش‌های پاسخ‌داده‌شده و خطاهای دیگر
+t-4c32fffe = نسخهٔ تازه، گزارش‌های پاسخ‌داده‌شده و خطاهای دیگر
+
+# pt: Versão {v} disponível
+# tr: نسخه {v} در دسترس است
+t-e0a69c4e = نسخه { $v } در دسترس است
+
+# pt: aparelho quer entrar
+# tr: دستگاه می‌خواهد وصل شود
+t-bb46dff2 = دستگاه می‌خواهد وصل شود
+
+# pt: aparelhos querem entrar
+# tr: دستگاه می‌خواهند وصل شوند
+t-8a7b9f7f = دستگاه می‌خواهند وصل شوند
+
+# pt: download falhou
+# tr: دانلود ناموفق بود
+t-dc81f46a = دانلود ناموفق بود
+
+# pt: download terminou
+# tr: دانلود تمام شد
+t-f9a3766e = دانلود تمام شد
+
+# pt: downloads falharam
+# tr: دانلود ناموفق بود
+t-007f74de = دانلود ناموفق بود
+
+# pt: downloads terminaram
+# tr: دانلود تمام شد
+t-4eb38612 = دانلود تمام شد
+
+# pt: mensagem nova no Soulseek
+# tr: پیام تازه در Soulseek
+t-dde07ace = پیام تازه در Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: پیام تازه در Soulseek
+t-d02b63e9 = پیام تازه در Soulseek
+
+# pt: música chegou
+# tr: آهنگ رسید
+t-6553a198 = آهنگ رسید
+
+# pt: música foi para o aparelho
+# tr: آهنگ به دستگاه رفت
+t-0b46f9d8 = آهنگ به دستگاه رفت
+
+# pt: música não tocou
+# tr: آهنگ پخش نشد
+t-58543e84 = آهنگ پخش نشد
+
+# pt: músicas chegaram
+# tr: آهنگ رسید
+t-2cd56e08 = آهنگ رسید
+
+# pt: músicas foram para o aparelho
+# tr: آهنگ به دستگاه رفت
+t-021352d4 = آهنگ به دستگاه رفت
+
+# pt: músicas não tocaram
+# tr: آهنگ پخش نشد
+t-9ad29b74 = آهنگ پخش نشد
+
+# pt: notificação dispensada
+# tr: اعلان کنار گذاشته شد
+t-78ec788f = اعلان کنار گذاشته شد
+
+# pt: notificações dispensadas
+# tr: اعلان کنار گذاشته شد
+t-5e0b2a9f = اعلان کنار گذاشته شد
+
+# pt: pedido espera você
+# tr: درخواست منتظر شماست
+t-695ae5fb = درخواست منتظر شماست
+
+# pt: pedido não deu certo
+# tr: درخواست ناموفق بود
+t-9724221c = درخواست ناموفق بود
+
+# pt: pedidos esperam você
+# tr: درخواست منتظر شماست
+t-25f6afbd = درخواست منتظر شماست
+
+# pt: pedidos não deram certo
+# tr: درخواست ناموفق بود
+t-6e6ac9e4 = درخواست ناموفق بود
+
+# pt: problema na coleção
+# tr: مشکل در مجموعه
+t-72163226 = مشکل در مجموعه
+
+# pt: problemas na coleção
+# tr: مشکل در مجموعه
+t-3a3ec113 = مشکل در مجموعه
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} و {n} مورد دیگر
+t-0270b66e = { $nomes } و { $n } مورد دیگر
+
+# pt: {nome} pareado
+# tr: {nome} جفت شد
+t-def64682 = { $nome } جفت شد
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} بار)
+t-4658bc0e = { $titulo } ({ $n } بار)
 
 # pt: Amarelo claro, quente e macio
 # tr: زرد روشن، گرم و نرم
@@ -9673,6 +9861,14 @@ t-c286c4a1 = نام‌هایی که جداکننده دارند اما یک هن
 # tr: یادداشت‌ها
 t-f7e6fb46 = یادداشت‌ها
 
+# pt: Notificações do Windows e das conversas
+# tr: اعلان‌های Windows و گفتگوها
+t-a3badb0f = اعلان‌های Windows و گفتگوها
+
+# pt: Notificações no sino
+# tr: اعلان‌ها در زنگ
+t-1b9b9270 = اعلان‌ها در زنگ
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: اجازه نمی‌دهد اوج صدا از حداکثر بگذرد، حتی با پیش‌تقویت
 t-027fee1d = اجازه نمی‌دهد اوج صدا از حداکثر بگذرد، حتی با پیش‌تقویت
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: فریم بر ثانیه
 t-05da61e8 = فریم بر ثانیه
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: اینکه کدام پیام‌ها خبر می‌دهند، صدا و اعلان Windows در بخش Soulseek است
+t-728f2b29 = اینکه کدام پیام‌ها خبر می‌دهند، صدا و اعلان Windows در بخش Soulseek است
+
 # pt: Qualidade para o celular
 # tr: کیفیت برای گوشی
 t-c563844e = کیفیت برای گوشی
@@ -10157,6 +10357,10 @@ t-02fe62f7 = حذف
 # tr: حذف از مجموعه
 t-a9869760 = حذف از مجموعه
 
+# pt: Tirar {caminho}
+# tr: حذف {caminho}
+t-effc6602 = حذف { $caminho }
+
 # pt: Toque e mouse
 # tr: لمس و ماوس
 t-2d6e074d = لمس و ماوس
@@ -10248,10 +10452,6 @@ t-43ac7f0e = نسخه { $a0 } · بازسازی با Rust
 # pt: Versão {v}
 # tr: نسخه {v}
 t-a007f07a = نسخه { $v }
-
-# pt: Versão {v} disponível
-# tr: نسخه {v} در دسترس است
-t-e0a69c4e = نسخه { $v } در دسترس است
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: نسخه‌های آزمایشی که زودتر می‌رسند و ممکن است باگ داشته باشند
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps برای هر جفت کانال؛ ۱۶۰ برای تقریبا
 # pt: na lateral
 # tr: در کناره
 t-b897a917 = در کناره
+
+# pt: notificações sino avisos
+# tr: اعلان زنگ هشدار
+t-c7b08ce6 = اعلان زنگ هشدار
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: اکنون در دسترس نیست (دیسک خاموش است؟)؛ آهنگ‌ها همان‌طور که بودند می‌مانند
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · چیزی اضافه نیست
 # tr: {a0} · {a1} از آهنگ‌هایی که دیگر در مجموعه نیستند
 t-7873fddd = { $a0 } · { $a1 } از آهنگ‌هایی که دیگر در مجموعه نیستند
 
+# pt: Esteira · {n} andando
+# tr: خط پردازش · {n} در جریان
+t-68c312e4 = خط پردازش · { $n } در جریان
+
+# pt: Mostrar mais
+# tr: نمایش بیشتر
+t-d9f6a0cb = نمایش بیشتر
+
+# pt: Nada novo por aqui
+# tr: چیز تازه‌ای نیست
+t-6eccd7c0 = چیز تازه‌ای نیست
+
+# pt: Nova
+# tr: تازه
+t-043c2aff = تازه
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: آنچه رسید، آنچه ناموفق بود و آنچه منتظر شماست. ۳۰ روز می‌مانند.
+t-9be3be66 = آنچه رسید، آنچه ناموفق بود و آنچه منتظر شماست. ۳۰ روز می‌مانند.
+
+# pt: Opções
+# tr: گزینه‌ها
+t-2dc5e1b4 = گزینه‌ها
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: وقتی آهنگی برسد، دانلودی ناموفق شود، دستگاهی بخواهد وصل شود یا آلبومی از کسی که دنبال می‌کنید منتشر شود، اینجا دیده می‌شود.
+t-3072bc50 = وقتی آهنگی برسد، دانلودی ناموفق شود، دستگاهی بخواهد وصل شود یا آلبومی از کسی که دنبال می‌کنید منتشر شود، اینجا دیده می‌شود.
+
+# pt: Todas
+# tr: همه
+t-ddc067a0 = همه
+
 # pt: Arquivo
 # tr: فایل
 t-e7d400cc = فایل
@@ -12137,10 +12373,6 @@ t-bfafd8bf = حذف همه پیدا‌نشده‌ها
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: همه
-t-ddc067a0 = همه
-
 # pt: Todas as faixas
 # tr: همه آهنگ‌ها
 t-52df57c8 = همه آهنگ‌ها
@@ -12513,10 +12745,6 @@ t-44b4a529 = در تنظیمات، بخش افزونه‌ها، یکی را نص
 # tr: متن فعلی
 t-c2e93976 = متن فعلی
 
-# pt: Músicas
-# tr: آهنگ‌ها
-t-41af9026 = آهنگ‌ها
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: هیچ افزونهٔ روشنی این را پیدا نکرد.
 t-47e4e7ce = هیچ افزونهٔ روشنی این را پیدا نکرد.
@@ -12608,10 +12836,6 @@ t-49681e5b = پربازدیدترین
 # pt: Melhor qualidade
 # tr: بهترین کیفیت
 t-2fe60c00 = بهترین کیفیت
-
-# pt: Mostrar mais
-# tr: نمایش بیشتر
-t-d9f6a0cb = نمایش بیشتر
 
 # pt: Nada repetido
 # tr: چیزی تکراری نیست
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = هیچ‌کس
 # tr: به وقت کامپیوتر
 t-7e3129d6 = به وقت کامپیوتر
 
-# pt: Notificações
-# tr: اعلان‌ها
-t-48b74a06 = اعلان‌ها
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: در یک فایل برای هر نفر، در پوشه داده‌ها (قالب Nicotine+)
 t-bff69567 = در یک فایل برای هر نفر، در پوشه داده‌ها (قالب Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = راهنما
 # tr: دوستان و گفتگوهای Soulseek (Ctrl 0)
 t-e317e658 = دوستان و گفتگوهای Soulseek (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: فعالیت: دانلودها و خط پردازش (Ctrl E)
-t-f17653a2 = فعالیت: دانلودها و خط پردازش (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: تنظیمات (Ctrl ,)
 t-b895928b = تنظیمات (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = بازخورد: گزارش یک مشکل یا ارائهٔ پیشن
 # pt: Mais abas
 # tr: زبانه‌های بیشتر
 t-4609f34e = زبانه‌های بیشتر
+
+# pt: Notificações (Ctrl N)
+# tr: اعلان‌ها (Ctrl N)
+t-127903c8 = اعلان‌ها (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: شما: ابزارها، آموزش و بازخورد
@@ -17020,10 +17240,6 @@ t-b9243392 = بررسی لغو شد: { $n } نتیجه
 # pt: Verificação concluída: nada a melhorar
 # tr: بررسی کامل شد: چیزی برای بهبود نیست
 t-e6796faf = بررسی کامل شد: چیزی برای بهبود نیست
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: بررسی کامل شد: {n} نتیجه برای بازبینی
-t-72e74ebd = بررسی کامل شد: { $n } نتیجه برای بازبینی
 
 # pt: {n} aceito(s)
 # tr: {n} مورد پذیرفته شد

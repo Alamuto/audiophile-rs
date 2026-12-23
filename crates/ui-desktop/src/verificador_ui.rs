@@ -528,7 +528,7 @@ impl Casca {
             let _ = this.update(cx, |me, cx| {
                 me.verificador.procurando -= 1;
                 let Some(primeiro) = v.first().cloned() else {
-                    me.avisar(tr!("Nenhum arquivo de música aí"), true);
+                    me.recusar(tr!("Nenhum arquivo de música aí"));
                     cx.notify();
                     return;
                 };
@@ -789,7 +789,8 @@ impl Casca {
                 a2 = suspeitos
             )
         };
-        self.avisar(msg, falsos > 0);
+        self.notificar_fim(&msg, Tela::Verificador, falsos + suspeitos > 0);
+        self.mostrar_aviso(msg, None, falsos > 0);
     }
 
     /// Quem saiu da tela durante uma pasta grande fica sabendo do fim.

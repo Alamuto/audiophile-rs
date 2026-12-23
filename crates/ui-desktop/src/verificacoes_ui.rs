@@ -179,6 +179,9 @@ impl Casca {
         } else {
             trf!("Verificação concluída: {n} resultado(s) para revisar", n = achados)
         };
+        if !r.cancelada {
+            self.notificar_fim(&texto, crate::app::Tela::Verificacoes, achados > 0);
+        }
         self.avisar(texto, false);
     }
 

@@ -1212,10 +1212,6 @@ t-32f0ffc4 = 구분자 (사이에 공백 하나)
 # tr: 최근 앱에서 앱을 밀어서 닫으면 음악이 멈춰요
 t-27c7e1a1 = 최근 앱에서 앱을 밀어서 닫으면 음악이 멈춰요
 
-# pt: Tirar {caminho}
-# tr: {caminho} 제거
-t-effc6602 = { $caminho } 제거
-
 # pt: Tocadas há pouco primeiro
 # tr: 최근 재생한 순
 t-3d5b33d7 = 최근 재생한 순
@@ -2844,10 +2840,6 @@ t-4aef7c35 = 신뢰함
 # tr: 기록
 t-c8fb2150 = 기록
 
-# pt: Hoje
-# tr: 오늘
-t-22ee0759 = 오늘
-
 # pt: ID copiado
 # tr: ID를 복사했어요
 t-60450e5d = ID를 복사했어요
@@ -2867,10 +2859,6 @@ t-c2416d13 = 이 기기의 이름
 # pt: O que você ouviu, por dia
 # tr: 날짜별로 들은 음악
 t-470f1941 = 날짜별로 들은 음악
-
-# pt: Ontem
-# tr: 어제
-t-0bf5e492 = 어제
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: 요청, 동기화, PC 제어
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = 지금 재생 중인 곡이 없어요.
 # pt: Nome
 # tr: 이름
 t-20569a90 = 이름
+
+# pt: Notificações
+# tr: 알림
+t-48b74a06 = 알림
 
 # pt: Nova lista inteligente
 # tr: 새 스마트 목록
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = 파일 이름만
 # pt: {a0} liberados
 # tr: {a0} 확보
 t-02b3a84d = { $a0 } 확보
+
+# pt: Abrir {onde}
+# tr: {onde} 열기
+t-b07b7db3 = { $onde } 열기
+
+# pt: Aplicativo
+# tr: 앱
+t-1504faeb = 앱
+
+# pt: Discos novos de quem você acompanha
+# tr: 팔로우하는 아티스트의 새 음반
+t-00f69c8b = 팔로우하는 아티스트의 새 음반
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: 완료되거나 실패한 다운로드와 위시리스트에서 찾은 것
+t-ceec6a8f = 완료되거나 실패한 다운로드와 위시리스트에서 찾은 것
+
+# pt: Este pedido não está mais na Esteira
+# tr: 이 요청은 더 이상 파이프라인에 없어요
+t-3a141a8c = 이 요청은 더 이상 파이프라인에 없어요
+
+# pt: Estou cuidando do seu relato
+# tr: 제보를 처리하고 있어요
+t-0de11bdb = 제보를 처리하고 있어요
+
+# pt: Hoje
+# tr: 오늘
+t-22ee0759 = 오늘
+
+# pt: Há {a0} dias
+# tr: {a0}일 전
+t-272ca9dd = { $a0 }일 전
+
+# pt: Lançamentos
+# tr: 신보
+t-15a8c023 = 신보
+
+# pt: Mensagens
+# tr: 메시지
+t-6720b59c = 메시지
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: 다른 화면에 있을 때 온 메시지
+t-4d72c2d0 = 다른 화면에 있을 때 온 메시지
+
+# pt: Músicas
+# tr: 노래
+t-41af9026 = 노래
+
+# pt: Notificação dispensada
+# tr: 알림을 지웠어요
+t-525561af = 알림을 지웠어요
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: 파이프라인이 가져온 것, 실패한 것, 확인이 필요한 것
+t-a99d0c49 = 파이프라인이 가져온 것, 실패한 것, 확인이 필요한 것
+
+# pt: Ontem
+# tr: 어제
+t-0bf5e492 = 어제
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: 페어링, 휴대폰으로 보낸 곡, 문제
+t-985dd629 = 페어링, 휴대폰으로 보낸 곡, 문제
+
+# pt: Plugins que falharam
+# tr: 실패한 플러그인
+t-01539a1e = 실패한 플러그인
+
+# pt: Seu relato foi resolvido
+# tr: 제보가 해결됐어요
+t-e89496f0 = 제보가 해결됐어요
+
+# pt: Um relato seu foi recusado
+# tr: 제보 하나가 거절됐어요
+t-5699ced9 = 제보 하나가 거절됐어요
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 검사 완료: 검토할 결과 {n}개
+t-72e74ebd = 검사 완료: 검토할 결과 { $n }개
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: 검사, 변환, 가짜 FLAC, 문제가 있는 폴더
+t-1e6d0f6d = 검사, 변환, 가짜 FLAC, 문제가 있는 폴더
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: 새 버전, 답변된 제보, 기타 오류
+t-4c32fffe = 새 버전, 답변된 제보, 기타 오류
+
+# pt: Versão {v} disponível
+# tr: 버전 {v}을(를) 사용할 수 있어요
+t-e0a69c4e = 버전 { $v }을(를) 사용할 수 있어요
+
+# pt: aparelho quer entrar
+# tr: 개 기기가 연결을 원해요
+t-bb46dff2 = 개 기기가 연결을 원해요
+
+# pt: aparelhos querem entrar
+# tr: 개 기기가 연결을 원해요
+t-8a7b9f7f = 개 기기가 연결을 원해요
+
+# pt: download falhou
+# tr: 개 다운로드 실패
+t-dc81f46a = 개 다운로드 실패
+
+# pt: download terminou
+# tr: 개 다운로드 완료
+t-f9a3766e = 개 다운로드 완료
+
+# pt: downloads falharam
+# tr: 개 다운로드 실패
+t-007f74de = 개 다운로드 실패
+
+# pt: downloads terminaram
+# tr: 개 다운로드 완료
+t-4eb38612 = 개 다운로드 완료
+
+# pt: mensagem nova no Soulseek
+# tr: 개의 새 Soulseek 메시지
+t-dde07ace = 개의 새 Soulseek 메시지
+
+# pt: mensagens novas no Soulseek
+# tr: 개의 새 Soulseek 메시지
+t-d02b63e9 = 개의 새 Soulseek 메시지
+
+# pt: música chegou
+# tr: 곡이 도착했어요
+t-6553a198 = 곡이 도착했어요
+
+# pt: música foi para o aparelho
+# tr: 곡을 기기로 보냈어요
+t-0b46f9d8 = 곡을 기기로 보냈어요
+
+# pt: música não tocou
+# tr: 곡이 재생되지 않았어요
+t-58543e84 = 곡이 재생되지 않았어요
+
+# pt: músicas chegaram
+# tr: 곡이 도착했어요
+t-2cd56e08 = 곡이 도착했어요
+
+# pt: músicas foram para o aparelho
+# tr: 곡을 기기로 보냈어요
+t-021352d4 = 곡을 기기로 보냈어요
+
+# pt: músicas não tocaram
+# tr: 곡이 재생되지 않았어요
+t-9ad29b74 = 곡이 재생되지 않았어요
+
+# pt: notificação dispensada
+# tr: 개 알림을 지웠어요
+t-78ec788f = 개 알림을 지웠어요
+
+# pt: notificações dispensadas
+# tr: 개 알림을 지웠어요
+t-5e0b2a9f = 개 알림을 지웠어요
+
+# pt: pedido espera você
+# tr: 개 요청이 기다리고 있어요
+t-695ae5fb = 개 요청이 기다리고 있어요
+
+# pt: pedido não deu certo
+# tr: 개 요청이 실패했어요
+t-9724221c = 개 요청이 실패했어요
+
+# pt: pedidos esperam você
+# tr: 개 요청이 기다리고 있어요
+t-25f6afbd = 개 요청이 기다리고 있어요
+
+# pt: pedidos não deram certo
+# tr: 개 요청이 실패했어요
+t-6e6ac9e4 = 개 요청이 실패했어요
+
+# pt: problema na coleção
+# tr: 개의 컬렉션 문제
+t-72163226 = 개의 컬렉션 문제
+
+# pt: problemas na coleção
+# tr: 개의 컬렉션 문제
+t-3a3ec113 = 개의 컬렉션 문제
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} 외 {n}개
+t-0270b66e = { $nomes } 외 { $n }개
+
+# pt: {nome} pareado
+# tr: {nome} 페어링됨
+t-def64682 = { $nome } 페어링됨
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n}번)
+t-4658bc0e = { $titulo } ({ $n }번)
 
 # pt: Amarelo claro, quente e macio
 # tr: 따뜻하고 부드러운 연노랑
@@ -9673,6 +9861,14 @@ t-c286c4a1 = 구분자가 있지만 한 아티스트인 이름 (Simon & Garfunke
 # tr: 메모
 t-f7e6fb46 = 메모
 
+# pt: Notificações do Windows e das conversas
+# tr: Windows 및 대화 알림
+t-a3badb0f = Windows 및 대화 알림
+
+# pt: Notificações no sino
+# tr: 종 아이콘 알림
+t-1b9b9270 = 종 아이콘 알림
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 프리앰프를 써도 피크가 최대치를 넘지 않게 해요
 t-027fee1d = 프리앰프를 써도 피크가 최대치를 넘지 않게 해요
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: 초당 프레임 수
 t-05da61e8 = 초당 프레임 수
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: 어떤 메시지를 알릴지, 소리와 Windows 알림은 Soulseek에 있어요
+t-728f2b29 = 어떤 메시지를 알릴지, 소리와 Windows 알림은 Soulseek에 있어요
+
 # pt: Qualidade para o celular
 # tr: 휴대폰용 음질
 t-c563844e = 휴대폰용 음질
@@ -10157,6 +10357,10 @@ t-02fe62f7 = 제거
 # tr: 컬렉션에서 제거
 t-a9869760 = 컬렉션에서 제거
 
+# pt: Tirar {caminho}
+# tr: {caminho} 제거
+t-effc6602 = { $caminho } 제거
+
 # pt: Toque e mouse
 # tr: 터치와 마우스
 t-2d6e074d = 터치와 마우스
@@ -10248,10 +10452,6 @@ t-43ac7f0e = 버전 { $a0 } · Rust 재구축
 # pt: Versão {v}
 # tr: 버전 {v}
 t-a007f07a = 버전 { $v }
-
-# pt: Versão {v} disponível
-# tr: 버전 {v}을(를) 사용할 수 있어요
-t-e0a69c4e = 버전 { $v }을(를) 사용할 수 있어요
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: 먼저 제공되지만 버그가 있을 수 있는 테스트 버전
@@ -10352,6 +10552,10 @@ t-877c7115 = 채널 쌍당 kbps. 160이면 거의 모든 사람에게 차이가 
 # pt: na lateral
 # tr: 사이드바에
 t-b897a917 = 사이드바에
+
+# pt: notificações sino avisos
+# tr: 알림 종 소식
+t-c7b08ce6 = 알림 종 소식
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: 지금 접근할 수 없어요 (디스크가 꺼져 있나요?). 곡은 그대로 유지돼요
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · 남는 것 없음
 # tr: {a0} · 컬렉션에서 빠진 곡 {a1}
 t-7873fddd = { $a0 } · 컬렉션에서 빠진 곡 { $a1 }
 
+# pt: Esteira · {n} andando
+# tr: 파이프라인 · {n}개 진행 중
+t-68c312e4 = 파이프라인 · { $n }개 진행 중
+
+# pt: Mostrar mais
+# tr: 더 보기
+t-d9f6a0cb = 더 보기
+
+# pt: Nada novo por aqui
+# tr: 새로운 소식이 없어요
+t-6eccd7c0 = 새로운 소식이 없어요
+
+# pt: Nova
+# tr: 새 알림
+t-043c2aff = 새 알림
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: 도착한 것, 실패한 것, 확인이 필요한 것. 30일 동안 보관돼요.
+t-9be3be66 = 도착한 것, 실패한 것, 확인이 필요한 것. 30일 동안 보관돼요.
+
+# pt: Opções
+# tr: 옵션
+t-2dc5e1b4 = 옵션
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: 곡이 도착하거나, 다운로드가 실패하거나, 기기가 연결을 요청하거나, 팔로우하는 아티스트의 음반이 나오면 여기에 표시돼요.
+t-3072bc50 = 곡이 도착하거나, 다운로드가 실패하거나, 기기가 연결을 요청하거나, 팔로우하는 아티스트의 음반이 나오면 여기에 표시돼요.
+
+# pt: Todas
+# tr: 모두
+t-ddc067a0 = 모두
+
 # pt: Arquivo
 # tr: 파일
 t-e7d400cc = 파일
@@ -12137,10 +12373,6 @@ t-bfafd8bf = 찾을 수 없는 항목 모두 제거
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: 모두
-t-ddc067a0 = 모두
-
 # pt: Todas as faixas
 # tr: 모든 곡
 t-52df57c8 = 모든 곡
@@ -12513,10 +12745,6 @@ t-44b4a529 = 설정의 플러그인에서 하나를 설치하거나 켜세요.
 # tr: 현재 가사
 t-c2e93976 = 현재 가사
 
-# pt: Músicas
-# tr: 노래
-t-41af9026 = 노래
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: 켜진 플러그인에서 찾지 못했습니다.
 t-47e4e7ce = 켜진 플러그인에서 찾지 못했습니다.
@@ -12608,10 +12836,6 @@ t-49681e5b = 가장 많이 들은 곡
 # pt: Melhor qualidade
 # tr: 최고 음질
 t-2fe60c00 = 최고 음질
-
-# pt: Mostrar mais
-# tr: 더 보기
-t-d9f6a0cb = 더 보기
 
 # pt: Nada repetido
 # tr: 중복 없음
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = 아무도 없음
 # tr: 컴퓨터 시간 기준
 t-7e3129d6 = 컴퓨터 시간 기준
 
-# pt: Notificações
-# tr: 알림
-t-48b74a06 = 알림
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: 사용자당 파일 하나로 데이터 폴더에 저장해요 (Nicotine+ 형식)
 t-bff69567 = 사용자당 파일 하나로 데이터 폴더에 저장해요 (Nicotine+ 형식)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = 도움말
 # tr: Soulseek 친구와 대화 (Ctrl 0)
 t-e317e658 = Soulseek 친구와 대화 (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: 활동: 다운로드와 파이프라인 (Ctrl E)
-t-f17653a2 = 활동: 다운로드와 파이프라인 (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: 설정 (Ctrl ,)
 t-b895928b = 설정 (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Feedback: 문제를 신고하거나 제안하기
 # pt: Mais abas
 # tr: 탭 더 보기
 t-4609f34e = 탭 더 보기
+
+# pt: Notificações (Ctrl N)
+# tr: 알림 (Ctrl N)
+t-127903c8 = 알림 (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: 나: 도구, 튜토리얼, 피드백
@@ -17020,10 +17240,6 @@ t-b9243392 = 검사 취소됨: 결과 { $n }개
 # pt: Verificação concluída: nada a melhorar
 # tr: 검사 완료: 개선할 것이 없습니다
 t-e6796faf = 검사 완료: 개선할 것이 없습니다
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: 검사 완료: 검토할 결과 {n}개
-t-72e74ebd = 검사 완료: 검토할 결과 { $n }개
 
 # pt: {n} aceito(s)
 # tr: {n}개 수락됨

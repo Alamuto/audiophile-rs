@@ -1212,10 +1212,6 @@ t-32f0ffc4 = 分隔符號（以空格區隔）
 # tr: 從最近使用的 App 中滑掉此 App 會停止音樂
 t-27c7e1a1 = 從最近使用的 App 中滑掉此 App 會停止音樂
 
-# pt: Tirar {caminho}
-# tr: 移除 {caminho}
-t-effc6602 = 移除 { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: 最近播放的優先
 t-3d5b33d7 = 最近播放的優先
@@ -2844,10 +2840,6 @@ t-4aef7c35 = 信任的
 # tr: 紀錄
 t-c8fb2150 = 紀錄
 
-# pt: Hoje
-# tr: 今天
-t-22ee0759 = 今天
-
 # pt: ID copiado
 # tr: 已複製 ID
 t-60450e5d = 已複製 ID
@@ -2867,10 +2859,6 @@ t-c2416d13 = 此裝置的名稱
 # pt: O que você ouviu, por dia
 # tr: 你每天聽了什麼
 t-470f1941 = 你每天聽了什麼
-
-# pt: Ontem
-# tr: 昨天
-t-0bf5e492 = 昨天
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: 請求、同步與電腦控制
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = 目前沒有播放任何內容。
 # pt: Nome
 # tr: 名稱
 t-20569a90 = 名稱
+
+# pt: Notificações
+# tr: 通知
+t-48b74a06 = 通知
 
 # pt: Nova lista inteligente
 # tr: 新增智慧清單
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = 僅檔名
 # pt: {a0} liberados
 # tr: 已釋放 {a0}
 t-02b3a84d = 已釋放 { $a0 }
+
+# pt: Abrir {onde}
+# tr: 開啟{onde}
+t-b07b7db3 = 開啟{ $onde }
+
+# pt: Aplicativo
+# tr: 應用程式
+t-1504faeb = 應用程式
+
+# pt: Discos novos de quem você acompanha
+# tr: 你追蹤的藝人的新專輯
+t-00f69c8b = 你追蹤的藝人的新專輯
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: 完成或失敗的下載，以及願望清單的發現
+t-ceec6a8f = 完成或失敗的下載，以及願望清單的發現
+
+# pt: Este pedido não está mais na Esteira
+# tr: 此請求已不在處理管線中
+t-3a141a8c = 此請求已不在處理管線中
+
+# pt: Estou cuidando do seu relato
+# tr: 我正在處理你的回報
+t-0de11bdb = 我正在處理你的回報
+
+# pt: Hoje
+# tr: 今天
+t-22ee0759 = 今天
+
+# pt: Há {a0} dias
+# tr: {a0} 天前
+t-272ca9dd = { $a0 } 天前
+
+# pt: Lançamentos
+# tr: 新發行
+t-15a8c023 = 新發行
+
+# pt: Mensagens
+# tr: 訊息
+t-6720b59c = 訊息
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: 你在其他畫面時收到的訊息
+t-4d72c2d0 = 你在其他畫面時收到的訊息
+
+# pt: Músicas
+# tr: 歌曲
+t-41af9026 = 歌曲
+
+# pt: Notificação dispensada
+# tr: 已移除通知
+t-525561af = 已移除通知
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: 處理管線帶來的、失敗的，以及等你處理的
+t-a99d0c49 = 處理管線帶來的、失敗的，以及等你處理的
+
+# pt: Ontem
+# tr: 昨天
+t-0bf5e492 = 昨天
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: 配對、傳到手機的歌曲和問題
+t-985dd629 = 配對、傳到手機的歌曲和問題
+
+# pt: Plugins que falharam
+# tr: 發生錯誤的外掛
+t-01539a1e = 發生錯誤的外掛
+
+# pt: Seu relato foi resolvido
+# tr: 你的回報已解決
+t-e89496f0 = 你的回報已解決
+
+# pt: Um relato seu foi recusado
+# tr: 你的一則回報被拒絕
+t-5699ced9 = 你的一則回報被拒絕
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 檢查完成：{n} 個結果待檢視
+t-72e74ebd = 檢查完成：{ $n } 個結果待檢視
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: 檢查、轉換、假 FLAC 和有問題的資料夾
+t-1e6d0f6d = 檢查、轉換、假 FLAC 和有問題的資料夾
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: 新版本、已回覆的回報和其他錯誤
+t-4c32fffe = 新版本、已回覆的回報和其他錯誤
+
+# pt: Versão {v} disponível
+# tr: 有可用的版本 {v}
+t-e0a69c4e = 有可用的版本 { $v }
+
+# pt: aparelho quer entrar
+# tr: 台裝置想要加入
+t-bb46dff2 = 台裝置想要加入
+
+# pt: aparelhos querem entrar
+# tr: 台裝置想要加入
+t-8a7b9f7f = 台裝置想要加入
+
+# pt: download falhou
+# tr: 個下載失敗
+t-dc81f46a = 個下載失敗
+
+# pt: download terminou
+# tr: 個下載完成
+t-f9a3766e = 個下載完成
+
+# pt: downloads falharam
+# tr: 個下載失敗
+t-007f74de = 個下載失敗
+
+# pt: downloads terminaram
+# tr: 個下載完成
+t-4eb38612 = 個下載完成
+
+# pt: mensagem nova no Soulseek
+# tr: 則新的 Soulseek 訊息
+t-dde07ace = 則新的 Soulseek 訊息
+
+# pt: mensagens novas no Soulseek
+# tr: 則新的 Soulseek 訊息
+t-d02b63e9 = 則新的 Soulseek 訊息
+
+# pt: música chegou
+# tr: 首歌曲已送達
+t-6553a198 = 首歌曲已送達
+
+# pt: música foi para o aparelho
+# tr: 首歌曲已傳到裝置
+t-0b46f9d8 = 首歌曲已傳到裝置
+
+# pt: música não tocou
+# tr: 首歌曲無法播放
+t-58543e84 = 首歌曲無法播放
+
+# pt: músicas chegaram
+# tr: 首歌曲已送達
+t-2cd56e08 = 首歌曲已送達
+
+# pt: músicas foram para o aparelho
+# tr: 首歌曲已傳到裝置
+t-021352d4 = 首歌曲已傳到裝置
+
+# pt: músicas não tocaram
+# tr: 首歌曲無法播放
+t-9ad29b74 = 首歌曲無法播放
+
+# pt: notificação dispensada
+# tr: 則通知已移除
+t-78ec788f = 則通知已移除
+
+# pt: notificações dispensadas
+# tr: 則通知已移除
+t-5e0b2a9f = 則通知已移除
+
+# pt: pedido espera você
+# tr: 個請求等你處理
+t-695ae5fb = 個請求等你處理
+
+# pt: pedido não deu certo
+# tr: 個請求未成功
+t-9724221c = 個請求未成功
+
+# pt: pedidos esperam você
+# tr: 個請求等你處理
+t-25f6afbd = 個請求等你處理
+
+# pt: pedidos não deram certo
+# tr: 個請求未成功
+t-6e6ac9e4 = 個請求未成功
+
+# pt: problema na coleção
+# tr: 個收藏問題
+t-72163226 = 個收藏問題
+
+# pt: problemas na coleção
+# tr: 個收藏問題
+t-3a3ec113 = 個收藏問題
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} 等另外 {n} 項
+t-0270b66e = { $nomes } 等另外 { $n } 項
+
+# pt: {nome} pareado
+# tr: {nome} 已配對
+t-def64682 = { $nome } 已配對
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo}（{n} 次）
+t-4658bc0e = { $titulo }（{ $n } 次）
 
 # pt: Amarelo claro, quente e macio
 # tr: 溫暖柔和的淺黃
@@ -9673,6 +9861,14 @@ t-c286c4a1 = 含有分隔符號但屬於單一藝人的名稱（Simon & Garfunke
 # tr: 備註
 t-f7e6fb46 = 備註
 
+# pt: Notificações do Windows e das conversas
+# tr: Windows 和對話的通知
+t-a3badb0f = Windows 和對話的通知
+
+# pt: Notificações no sino
+# tr: 鈴鐺中的通知
+t-1b9b9270 = 鈴鐺中的通知
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 即使使用前置放大，也不會讓峰值超過上限
 t-027fee1d = 即使使用前置放大，也不會讓峰值超過上限
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: 每秒影格數
 t-05da61e8 = 每秒影格數
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: 哪些訊息會提醒、音效和 Windows 通知都在 Soulseek 中設定
+t-728f2b29 = 哪些訊息會提醒、音效和 Windows 通知都在 Soulseek 中設定
+
 # pt: Qualidade para o celular
 # tr: 手機音質
 t-c563844e = 手機音質
@@ -10157,6 +10357,10 @@ t-02fe62f7 = 移除
 # tr: 從收藏中移除
 t-a9869760 = 從收藏中移除
 
+# pt: Tirar {caminho}
+# tr: 移除 {caminho}
+t-effc6602 = 移除 { $caminho }
+
 # pt: Toque e mouse
 # tr: 觸控和滑鼠
 t-2d6e074d = 觸控和滑鼠
@@ -10248,10 +10452,6 @@ t-43ac7f0e = 版本 { $a0 } · 以 Rust 重建
 # pt: Versão {v}
 # tr: 版本 {v}
 t-a007f07a = 版本 { $v }
-
-# pt: Versão {v} disponível
-# tr: 有可用的版本 {v}
-t-e0a69c4e = 有可用的版本 { $v }
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: 測試版本，會較早推出，可能有錯誤
@@ -10352,6 +10552,10 @@ t-877c7115 = 每個聲道對的 kbps；160 對幾乎所有人來說都是透明�
 # pt: na lateral
 # tr: 在側邊欄
 t-b897a917 = 在側邊欄
+
+# pt: notificações sino avisos
+# tr: 通知 鈴鐺 提醒
+t-c7b08ce6 = 通知 鈴鐺 提醒
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: 目前無法存取（磁碟已關閉？）；曲目維持原狀
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · 沒有多餘內容
 # tr: {a0} · 其中 {a1} 來自已移出音樂庫的歌曲
 t-7873fddd = { $a0 } · 其中 { $a1 } 來自已移出音樂庫的歌曲
 
+# pt: Esteira · {n} andando
+# tr: 處理管線 · {n} 個進行中
+t-68c312e4 = 處理管線 · { $n } 個進行中
+
+# pt: Mostrar mais
+# tr: 顯示更多
+t-d9f6a0cb = 顯示更多
+
+# pt: Nada novo por aqui
+# tr: 這裡沒有新內容
+t-6eccd7c0 = 這裡沒有新內容
+
+# pt: Nova
+# tr: 新
+t-043c2aff = 新
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: 已送達的、失敗的，以及等你處理的。保留 30 天。
+t-9be3be66 = 已送達的、失敗的，以及等你處理的。保留 30 天。
+
+# pt: Opções
+# tr: 選項
+t-2dc5e1b4 = 選項
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: 當歌曲送達、下載失敗、裝置要求加入或你追蹤的藝人發行新專輯時，會顯示在這裡。
+t-3072bc50 = 當歌曲送達、下載失敗、裝置要求加入或你追蹤的藝人發行新專輯時，會顯示在這裡。
+
+# pt: Todas
+# tr: 全部
+t-ddc067a0 = 全部
+
 # pt: Arquivo
 # tr: 檔案
 t-e7d400cc = 檔案
@@ -12137,10 +12373,6 @@ t-bfafd8bf = 移除所有找不到的項目
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: 全部
-t-ddc067a0 = 全部
-
 # pt: Todas as faixas
 # tr: 所有曲目
 t-52df57c8 = 所有曲目
@@ -12513,10 +12745,6 @@ t-44b4a529 = 請在設定的「外掛」部分安裝或啟用一個。
 # tr: 目前的歌詞
 t-c2e93976 = 目前的歌詞
 
-# pt: Músicas
-# tr: 歌曲
-t-41af9026 = 歌曲
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: 已啟用的外掛都沒有找到。
 t-47e4e7ce = 已啟用的外掛都沒有找到。
@@ -12608,10 +12836,6 @@ t-49681e5b = 最常播放
 # pt: Melhor qualidade
 # tr: 最佳音質
 t-2fe60c00 = 最佳音質
-
-# pt: Mostrar mais
-# tr: 顯示更多
-t-d9f6a0cb = 顯示更多
 
 # pt: Nada repetido
 # tr: 沒有重複
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = 沒有人
 # tr: 使用電腦的時間
 t-7e3129d6 = 使用電腦的時間
 
-# pt: Notificações
-# tr: 通知
-t-48b74a06 = 通知
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: 每人一個檔案，存放在資料資料夾中（Nicotine+ 的格式）
 t-bff69567 = 每人一個檔案，存放在資料資料夾中（Nicotine+ 的格式）
@@ -15465,10 +15685,6 @@ t-304ee1f6 = 說明
 # tr: Soulseek 好友與聊天（Ctrl 0）
 t-e317e658 = Soulseek 好友與聊天（Ctrl 0）
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: 活動：下載與處理管線（Ctrl E）
-t-f17653a2 = 活動：下載與處理管線（Ctrl E）
-
 # pt: Configurações (Ctrl ,)
 # tr: 設定（Ctrl ,）
 t-b895928b = 設定（Ctrl ,）
@@ -15488,6 +15704,10 @@ t-92de8eee = 意見回饋：回報問題或提出建議
 # pt: Mais abas
 # tr: 更多分頁
 t-4609f34e = 更多分頁
+
+# pt: Notificações (Ctrl N)
+# tr: 通知 (Ctrl N)
+t-127903c8 = 通知 (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: 你：工具、教學和意見回饋
@@ -17020,10 +17240,6 @@ t-b9243392 = 檢查已取消：{ $n } 個結果
 # pt: Verificação concluída: nada a melhorar
 # tr: 檢查完成：沒有需要改進的地方
 t-e6796faf = 檢查完成：沒有需要改進的地方
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: 檢查完成：{n} 個結果待檢視
-t-72e74ebd = 檢查完成：{ $n } 個結果待檢視
 
 # pt: {n} aceito(s)
 # tr: 已接受 {n} 項

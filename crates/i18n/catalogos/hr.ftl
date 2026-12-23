@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Razdjelnici (razmak između njih)
 # tr: Uklanjanje aplikacije iz nedavnih zaustavlja glazbu
 t-27c7e1a1 = Uklanjanje aplikacije iz nedavnih zaustavlja glazbu
 
-# pt: Tirar {caminho}
-# tr: Ukloni {caminho}
-t-effc6602 = Ukloni { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Nedavno slušano prvo
 t-3d5b33d7 = Nedavno slušano prvo
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Pouzdano
 # tr: Povijest
 t-c8fb2150 = Povijest
 
-# pt: Hoje
-# tr: Danas
-t-22ee0759 = Danas
-
 # pt: ID copiado
 # tr: ID kopiran
 t-60450e5d = ID kopiran
@@ -2867,10 +2859,6 @@ t-c2416d13 = Naziv ovog uređaja
 # pt: O que você ouviu, por dia
 # tr: Što ste slušali, po danu
 t-470f1941 = Što ste slušali, po danu
-
-# pt: Ontem
-# tr: Jučer
-t-0bf5e492 = Jučer
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Zahtjevi, sinkronizacija i upravljanje PC-jem
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Trenutačno ništa ne svira.
 # pt: Nome
 # tr: Naziv
 t-20569a90 = Naziv
+
+# pt: Notificações
+# tr: Obavijesti
+t-48b74a06 = Obavijesti
 
 # pt: Nova lista inteligente
 # tr: Novi pametni popis
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Samo naziv datoteke
 # pt: {a0} liberados
 # tr: Oslobođeno {a0}
 t-02b3a84d = Oslobođeno { $a0 }
+
+# pt: Abrir {onde}
+# tr: Otvori: {onde}
+t-b07b7db3 = Otvori: { $onde }
+
+# pt: Aplicativo
+# tr: Aplikacija
+t-1504faeb = Aplikacija
+
+# pt: Discos novos de quem você acompanha
+# tr: Novi albumi izvođača koje pratite
+t-00f69c8b = Novi albumi izvođača koje pratite
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Preuzimanja koja su završila ili nisu uspjela i nalazi s wishliste
+t-ceec6a8f = Preuzimanja koja su završila ili nisu uspjela i nalazi s wishliste
+
+# pt: Este pedido não está mais na Esteira
+# tr: Ovaj zahtjev više nije u Pipelineu
+t-3a141a8c = Ovaj zahtjev više nije u Pipelineu
+
+# pt: Estou cuidando do seu relato
+# tr: Bavim se vašom prijavom
+t-0de11bdb = Bavim se vašom prijavom
+
+# pt: Hoje
+# tr: Danas
+t-22ee0759 = Danas
+
+# pt: Há {a0} dias
+# tr: Prije {a0} dana
+t-272ca9dd = Prije { $a0 } dana
+
+# pt: Lançamentos
+# tr: Izdanja
+t-15a8c023 = Izdanja
+
+# pt: Mensagens
+# tr: Poruke
+t-6720b59c = Poruke
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Poruke koje su stigle dok ste bili na drugom zaslonu
+t-4d72c2d0 = Poruke koje su stigle dok ste bili na drugom zaslonu
+
+# pt: Músicas
+# tr: Pjesme
+t-41af9026 = Pjesme
+
+# pt: Notificação dispensada
+# tr: Obavijest odbačena
+t-525561af = Obavijest odbačena
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Što je Pipeline donio, što nije uspjelo i što čeka vas
+t-a99d0c49 = Što je Pipeline donio, što nije uspjelo i što čeka vas
+
+# pt: Ontem
+# tr: Jučer
+t-0bf5e492 = Jučer
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Uparivanje, pjesme poslane na mobitel i problemi
+t-985dd629 = Uparivanje, pjesme poslane na mobitel i problemi
+
+# pt: Plugins que falharam
+# tr: Dodaci koji nisu uspjeli
+t-01539a1e = Dodaci koji nisu uspjeli
+
+# pt: Seu relato foi resolvido
+# tr: Vaša prijava je riješena
+t-e89496f0 = Vaša prijava je riješena
+
+# pt: Um relato seu foi recusado
+# tr: Jedna vaša prijava je odbijena
+t-5699ced9 = Jedna vaša prijava je odbijena
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Provjera završena: {n} rezultata za pregled
+t-72e74ebd = Provjera završena: { $n } rezultata za pregled
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Provjere, pretvorbe, lažni FLAC i mape s problemom
+t-1e6d0f6d = Provjere, pretvorbe, lažni FLAC i mape s problemom
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Nova verzija, odgovorene prijave i druge pogreške
+t-4c32fffe = Nova verzija, odgovorene prijave i druge pogreške
+
+# pt: Versão {v} disponível
+# tr: Dostupna je verzija {v}
+t-e0a69c4e = Dostupna je verzija { $v }
+
+# pt: aparelho quer entrar
+# tr: uređaj se želi pridružiti
+t-bb46dff2 = uređaj se želi pridružiti
+
+# pt: aparelhos querem entrar
+# tr: uređaja se želi pridružiti
+t-8a7b9f7f = uređaja se želi pridružiti
+
+# pt: download falhou
+# tr: preuzimanje nije uspjelo
+t-dc81f46a = preuzimanje nije uspjelo
+
+# pt: download terminou
+# tr: preuzimanje završeno
+t-f9a3766e = preuzimanje završeno
+
+# pt: downloads falharam
+# tr: preuzimanja nije uspjelo
+t-007f74de = preuzimanja nije uspjelo
+
+# pt: downloads terminaram
+# tr: preuzimanja završeno
+t-4eb38612 = preuzimanja završeno
+
+# pt: mensagem nova no Soulseek
+# tr: nova poruka na Soulseeku
+t-dde07ace = nova poruka na Soulseeku
+
+# pt: mensagens novas no Soulseek
+# tr: novih poruka na Soulseeku
+t-d02b63e9 = novih poruka na Soulseeku
+
+# pt: música chegou
+# tr: pjesma je stigla
+t-6553a198 = pjesma je stigla
+
+# pt: música foi para o aparelho
+# tr: pjesma je otišla na uređaj
+t-0b46f9d8 = pjesma je otišla na uređaj
+
+# pt: música não tocou
+# tr: pjesma se nije reproducirala
+t-58543e84 = pjesma se nije reproducirala
+
+# pt: músicas chegaram
+# tr: pjesama je stiglo
+t-2cd56e08 = pjesama je stiglo
+
+# pt: músicas foram para o aparelho
+# tr: pjesama je otišlo na uređaj
+t-021352d4 = pjesama je otišlo na uređaj
+
+# pt: músicas não tocaram
+# tr: pjesama se nije reproduciralo
+t-9ad29b74 = pjesama se nije reproduciralo
+
+# pt: notificação dispensada
+# tr: obavijest odbačena
+t-78ec788f = obavijest odbačena
+
+# pt: notificações dispensadas
+# tr: obavijesti odbačeno
+t-5e0b2a9f = obavijesti odbačeno
+
+# pt: pedido espera você
+# tr: zahtjev vas čeka
+t-695ae5fb = zahtjev vas čeka
+
+# pt: pedido não deu certo
+# tr: zahtjev nije uspio
+t-9724221c = zahtjev nije uspio
+
+# pt: pedidos esperam você
+# tr: zahtjeva vas čeka
+t-25f6afbd = zahtjeva vas čeka
+
+# pt: pedidos não deram certo
+# tr: zahtjeva nije uspjelo
+t-6e6ac9e4 = zahtjeva nije uspjelo
+
+# pt: problema na coleção
+# tr: problem u zbirci
+t-72163226 = problem u zbirci
+
+# pt: problemas na coleção
+# tr: problema u zbirci
+t-3a3ec113 = problema u zbirci
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} i još {n}
+t-0270b66e = { $nomes } i još { $n }
+
+# pt: {nome} pareado
+# tr: {nome} je uparen
+t-def64682 = { $nome } je uparen
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} puta)
+t-4658bc0e = { $titulo } ({ $n } puta)
 
 # pt: Amarelo claro, quente e macio
 # tr: Svijetložuta, topla i meka
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Nazivi koji imaju razdjelnik, ali su jedan izvođač (Simon & Garfu
 # tr: Ocjene
 t-f7e6fb46 = Ocjene
 
+# pt: Notificações do Windows e das conversas
+# tr: Obavijesti sustava Windows i razgovora
+t-a3badb0f = Obavijesti sustava Windows i razgovora
+
+# pt: Notificações no sino
+# tr: Obavijesti u zvonu
+t-1b9b9270 = Obavijesti u zvonu
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nikad ne dopušta da vrh prijeđe maksimum, čak ni uz pretpojačanje
 t-027fee1d = Nikad ne dopušta da vrh prijeđe maksimum, čak ni uz pretpojačanje
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Sličica u sekundi
 t-05da61e8 = Sličica u sekundi
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Koje poruke obavještavaju, zvuk i obavijest sustava Windows nalaze se u odjeljku Soulseek
+t-728f2b29 = Koje poruke obavještavaju, zvuk i obavijest sustava Windows nalaze se u odjeljku Soulseek
+
 # pt: Qualidade para o celular
 # tr: Kvaliteta za telefon
 t-c563844e = Kvaliteta za telefon
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Ukloni
 # tr: Ukloni iz zbirke
 t-a9869760 = Ukloni iz zbirke
 
+# pt: Tirar {caminho}
+# tr: Ukloni {caminho}
+t-effc6602 = Ukloni { $caminho }
+
 # pt: Toque e mouse
 # tr: Dodir i miš
 t-2d6e074d = Dodir i miš
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Verzija { $a0 } · prerada u Rustu
 # pt: Versão {v}
 # tr: Verzija {v}
 t-a007f07a = Verzija { $v }
-
-# pt: Versão {v} disponível
-# tr: Dostupna je verzija {v}
-t-e0a69c4e = Dostupna je verzija { $v }
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Probne verzije, koje stižu ranije i mogu imati pogreške
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps po paru kanala; 160 je transparentno za gotovo sve
 # pt: na lateral
 # tr: na bočnoj traci
 t-b897a917 = na bočnoj traci
+
+# pt: notificações sino avisos
+# tr: obavijesti zvono upozorenja
+t-c7b08ce6 = obavijesti zvono upozorenja
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: trenutačno nije dostupno (disk isključen?); pjesme ostaju kakve su bile
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · ništa viška
 # tr: {a0} · {a1} od pjesama koje više nisu u kolekciji
 t-7873fddd = { $a0 } · { $a1 } od pjesama koje više nisu u kolekciji
 
+# pt: Esteira · {n} andando
+# tr: Pipeline · {n} u tijeku
+t-68c312e4 = Pipeline · { $n } u tijeku
+
+# pt: Mostrar mais
+# tr: Prikaži više
+t-d9f6a0cb = Prikaži više
+
+# pt: Nada novo por aqui
+# tr: Ovdje nema ničeg novog
+t-6eccd7c0 = Ovdje nema ničeg novog
+
+# pt: Nova
+# tr: Novo
+t-043c2aff = Novo
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Što je stiglo, što nije uspjelo i što čeka vas. Čuva se 30 dana.
+t-9be3be66 = Što je stiglo, što nije uspjelo i što čeka vas. Čuva se 30 dana.
+
+# pt: Opções
+# tr: Opcije
+t-2dc5e1b4 = Opcije
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Kad stigne pjesma, preuzimanje ne uspije, uređaj zatraži pristup ili izađe album izvođača kojeg pratite, pojavit će se ovdje.
+t-3072bc50 = Kad stigne pjesma, preuzimanje ne uspije, uređaj zatraži pristup ili izađe album izvođača kojeg pratite, pojavit će se ovdje.
+
+# pt: Todas
+# tr: Sva
+t-ddc067a0 = Sva
+
 # pt: Arquivo
 # tr: Datoteka
 t-e7d400cc = Datoteka
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Ukloni sve nepronađene
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Sva
-t-ddc067a0 = Sva
-
 # pt: Todas as faixas
 # tr: Sve pjesme
 t-52df57c8 = Sve pjesme
@@ -12513,10 +12745,6 @@ t-44b4a529 = Instalirajte ili uključite dodatak u Postavkama, u odjeljku Dodaci
 # tr: Trenutačni tekst
 t-c2e93976 = Trenutačni tekst
 
-# pt: Músicas
-# tr: Pjesme
-t-41af9026 = Pjesme
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Nijedan uključeni dodatak to nije našao.
 t-47e4e7ce = Nijedan uključeni dodatak to nije našao.
@@ -12608,10 +12836,6 @@ t-49681e5b = Najslušanije
 # pt: Melhor qualidade
 # tr: Najbolja kvaliteta
 t-2fe60c00 = Najbolja kvaliteta
-
-# pt: Mostrar mais
-# tr: Prikaži više
-t-d9f6a0cb = Prikaži više
 
 # pt: Nada repetido
 # tr: Nema duplikata
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Nitko
 # tr: U vremenu računala
 t-7e3129d6 = U vremenu računala
 
-# pt: Notificações
-# tr: Obavijesti
-t-48b74a06 = Obavijesti
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: U jednoj datoteci po osobi, u mapi s podacima (format Nicotine+)
 t-bff69567 = U jednoj datoteci po osobi, u mapi s podacima (format Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Pomoć
 # tr: Prijatelji i razgovori na Soulseeku (Ctrl 0)
 t-e317e658 = Prijatelji i razgovori na Soulseeku (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Aktivnost: preuzimanja i pipeline (Ctrl E)
-t-f17653a2 = Aktivnost: preuzimanja i pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Postavke (Ctrl ,)
 t-b895928b = Postavke (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Povratne informacije: prijavi problem ili predloži ideju
 # pt: Mais abas
 # tr: Više kartica
 t-4609f34e = Više kartica
+
+# pt: Notificações (Ctrl N)
+# tr: Obavijesti (Ctrl N)
+t-127903c8 = Obavijesti (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Ti: alati, Vodič i Povratne informacije
@@ -17020,10 +17240,6 @@ t-b9243392 = Provjera otkazana: { $n } rezultata
 # pt: Verificação concluída: nada a melhorar
 # tr: Provjera završena: nema što poboljšati
 t-e6796faf = Provjera završena: nema što poboljšati
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Provjera završena: {n} rezultata za pregled
-t-72e74ebd = Provjera završena: { $n } rezultata za pregled
 
 # pt: {n} aceito(s)
 # tr: prihvaćeno: {n}

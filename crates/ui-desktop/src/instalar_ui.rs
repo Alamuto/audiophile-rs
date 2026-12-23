@@ -353,6 +353,9 @@ impl Casca {
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if let Ok(Estado::Nova(l)) = &r {
+                    if ao_abrir {
+                        me.notificar_versao(&l.versao.to_string());
+                    }
                     me.avisar(
                         trf!("Versão {v} disponível: Configurações › Sistema", v = l.versao),
                         false,
@@ -380,11 +383,11 @@ impl Casca {
             return;
         };
         let Some(p) = l.pacote.clone() else {
-            self.avisar(tr!("Esse lançamento não tem pacote para Windows; veja a página"), true);
+            self.recusar(tr!("Esse lançamento não tem pacote para Windows; veja a página"));
             return;
         };
         if crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !em_teste() {
-            self.avisar(tr!("Não vale no modo portátil"), true);
+            self.recusar(tr!("Não vale no modo portátil"));
             return;
         }
         let dados = self.motor.locais().dados.clone();
@@ -409,7 +412,7 @@ impl Casca {
     /// "Instalar neste PC": o próprio exe com `--instalar` (este fecha).
     pub fn instalar_aqui(&mut self, cx: &mut Context<Self>) {
         if crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !em_teste() {
-            self.avisar(tr!("Não vale no modo portátil"), true);
+            self.recusar(tr!("Não vale no modo portátil"));
             return;
         }
         if let Ok(exe) = std::env::current_exe() {

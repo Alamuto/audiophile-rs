@@ -1212,10 +1212,6 @@ t-32f0ffc4 = الفواصل (مسافة واحدة بينها)
 # tr: إزالة التطبيق من الأحدث توقف الموسيقى
 t-27c7e1a1 = إزالة التطبيق من الأحدث توقف الموسيقى
 
-# pt: Tirar {caminho}
-# tr: إزالة {caminho}
-t-effc6602 = إزالة { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: الأحدث تشغيلًا أولًا
 t-3d5b33d7 = الأحدث تشغيلًا أولًا
@@ -2844,10 +2840,6 @@ t-4aef7c35 = موثوق
 # tr: السجل
 t-c8fb2150 = السجل
 
-# pt: Hoje
-# tr: اليوم
-t-22ee0759 = اليوم
-
 # pt: ID copiado
 # tr: تم نسخ المعرّف
 t-60450e5d = تم نسخ المعرّف
@@ -2867,10 +2859,6 @@ t-c2416d13 = اسم هذا الجهاز
 # pt: O que você ouviu, por dia
 # tr: ما استمعت إليه، حسب اليوم
 t-470f1941 = ما استمعت إليه، حسب اليوم
-
-# pt: Ontem
-# tr: أمس
-t-0bf5e492 = أمس
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: الطلبات والمزامنة والتحكم في الكمبيوتر
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = لا شيء قيد التشغيل الآن.
 # pt: Nome
 # tr: الاسم
 t-20569a90 = الاسم
+
+# pt: Notificações
+# tr: التنبيهات
+t-48b74a06 = التنبيهات
 
 # pt: Nova lista inteligente
 # tr: قائمة ذكية جديدة
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = اسم الملف فقط
 # pt: {a0} liberados
 # tr: تم تحرير {a0}
 t-02b3a84d = تم تحرير { $a0 }
+
+# pt: Abrir {onde}
+# tr: فتح {onde}
+t-b07b7db3 = فتح { $onde }
+
+# pt: Aplicativo
+# tr: التطبيق
+t-1504faeb = التطبيق
+
+# pt: Discos novos de quem você acompanha
+# tr: أسطوانات جديدة لمن تتابعهم
+t-00f69c8b = أسطوانات جديدة لمن تتابعهم
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: التنزيلات التي انتهت أو فشلت وما وجدته wishlist
+t-ceec6a8f = التنزيلات التي انتهت أو فشلت وما وجدته wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: لم يعد هذا الطلب في خط المعالجة
+t-3a141a8c = لم يعد هذا الطلب في خط المعالجة
+
+# pt: Estou cuidando do seu relato
+# tr: أعمل على بلاغك
+t-0de11bdb = أعمل على بلاغك
+
+# pt: Hoje
+# tr: اليوم
+t-22ee0759 = اليوم
+
+# pt: Há {a0} dias
+# tr: قبل {a0} أيام
+t-272ca9dd = قبل { $a0 } أيام
+
+# pt: Lançamentos
+# tr: الإصدارات
+t-15a8c023 = الإصدارات
+
+# pt: Mensagens
+# tr: الرسائل
+t-6720b59c = الرسائل
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: الرسائل التي وصلت وأنت في شاشة أخرى
+t-4d72c2d0 = الرسائل التي وصلت وأنت في شاشة أخرى
+
+# pt: Músicas
+# tr: الأغاني
+t-41af9026 = الأغاني
+
+# pt: Notificação dispensada
+# tr: تم تجاهل التنبيه
+t-525561af = تم تجاهل التنبيه
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: ما جلبه خط المعالجة وما فشل وما ينتظرك
+t-a99d0c49 = ما جلبه خط المعالجة وما فشل وما ينتظرك
+
+# pt: Ontem
+# tr: أمس
+t-0bf5e492 = أمس
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: الاقتران والأغاني التي أُرسلت إلى الهاتف والمشكلات
+t-985dd629 = الاقتران والأغاني التي أُرسلت إلى الهاتف والمشكلات
+
+# pt: Plugins que falharam
+# tr: الإضافات التي فشلت
+t-01539a1e = الإضافات التي فشلت
+
+# pt: Seu relato foi resolvido
+# tr: تم حل بلاغك
+t-e89496f0 = تم حل بلاغك
+
+# pt: Um relato seu foi recusado
+# tr: رُفض أحد بلاغاتك
+t-5699ced9 = رُفض أحد بلاغاتك
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: اكتمل التحقق: {n} نتيجة للمراجعة
+t-72e74ebd = اكتمل التحقق: { $n } نتيجة للمراجعة
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: التحققات والتحويلات وFLAC المزيف والمجلدات التي بها مشكلات
+t-1e6d0f6d = التحققات والتحويلات وFLAC المزيف والمجلدات التي بها مشكلات
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: إصدار جديد وبلاغات تم الرد عليها وأخطاء أخرى
+t-4c32fffe = إصدار جديد وبلاغات تم الرد عليها وأخطاء أخرى
+
+# pt: Versão {v} disponível
+# tr: الإصدار {v} متاح
+t-e0a69c4e = الإصدار { $v } متاح
+
+# pt: aparelho quer entrar
+# tr: جهاز يريد الانضمام
+t-bb46dff2 = جهاز يريد الانضمام
+
+# pt: aparelhos querem entrar
+# tr: أجهزة تريد الانضمام
+t-8a7b9f7f = أجهزة تريد الانضمام
+
+# pt: download falhou
+# tr: تنزيل فشل
+t-dc81f46a = تنزيل فشل
+
+# pt: download terminou
+# tr: تنزيل انتهى
+t-f9a3766e = تنزيل انتهى
+
+# pt: downloads falharam
+# tr: تنزيلات فشلت
+t-007f74de = تنزيلات فشلت
+
+# pt: downloads terminaram
+# tr: تنزيلات انتهت
+t-4eb38612 = تنزيلات انتهت
+
+# pt: mensagem nova no Soulseek
+# tr: رسالة جديدة على Soulseek
+t-dde07ace = رسالة جديدة على Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: رسائل جديدة على Soulseek
+t-d02b63e9 = رسائل جديدة على Soulseek
+
+# pt: música chegou
+# tr: أغنية وصلت
+t-6553a198 = أغنية وصلت
+
+# pt: música foi para o aparelho
+# tr: أغنية أُرسلت إلى الجهاز
+t-0b46f9d8 = أغنية أُرسلت إلى الجهاز
+
+# pt: música não tocou
+# tr: أغنية لم تعمل
+t-58543e84 = أغنية لم تعمل
+
+# pt: músicas chegaram
+# tr: أغانٍ وصلت
+t-2cd56e08 = أغانٍ وصلت
+
+# pt: músicas foram para o aparelho
+# tr: أغانٍ أُرسلت إلى الجهاز
+t-021352d4 = أغانٍ أُرسلت إلى الجهاز
+
+# pt: músicas não tocaram
+# tr: أغانٍ لم تعمل
+t-9ad29b74 = أغانٍ لم تعمل
+
+# pt: notificação dispensada
+# tr: تنبيه تم تجاهله
+t-78ec788f = تنبيه تم تجاهله
+
+# pt: notificações dispensadas
+# tr: تنبيهات تم تجاهلها
+t-5e0b2a9f = تنبيهات تم تجاهلها
+
+# pt: pedido espera você
+# tr: طلب ينتظرك
+t-695ae5fb = طلب ينتظرك
+
+# pt: pedido não deu certo
+# tr: طلب لم ينجح
+t-9724221c = طلب لم ينجح
+
+# pt: pedidos esperam você
+# tr: طلبات تنتظرك
+t-25f6afbd = طلبات تنتظرك
+
+# pt: pedidos não deram certo
+# tr: طلبات لم تنجح
+t-6e6ac9e4 = طلبات لم تنجح
+
+# pt: problema na coleção
+# tr: مشكلة في المجموعة
+t-72163226 = مشكلة في المجموعة
+
+# pt: problemas na coleção
+# tr: مشكلات في المجموعة
+t-3a3ec113 = مشكلات في المجموعة
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} و{n} غيرها
+t-0270b66e = { $nomes } و{ $n } غيرها
+
+# pt: {nome} pareado
+# tr: تم إقران {nome}
+t-def64682 = تم إقران { $nome }
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} مرات)
+t-4658bc0e = { $titulo } ({ $n } مرات)
 
 # pt: Amarelo claro, quente e macio
 # tr: أصفر فاتح دافئ وناعم
@@ -9673,6 +9861,14 @@ t-c286c4a1 = أسماء فيها فاصل لكنها فنان واحد (Simon & 
 # tr: الملاحظات
 t-f7e6fb46 = الملاحظات
 
+# pt: Notificações do Windows e das conversas
+# tr: تنبيهات Windows والمحادثات
+t-a3badb0f = تنبيهات Windows والمحادثات
+
+# pt: Notificações no sino
+# tr: التنبيهات في الجرس
+t-1b9b9270 = التنبيهات في الجرس
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
 t-027fee1d = لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: إطارات في الثانية
 t-05da61e8 = إطارات في الثانية
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: الرسائل التي تنبّهك والصوت وتنبيه Windows موجودة في Soulseek
+t-728f2b29 = الرسائل التي تنبّهك والصوت وتنبيه Windows موجودة في Soulseek
+
 # pt: Qualidade para o celular
 # tr: جودة الهاتف
 t-c563844e = جودة الهاتف
@@ -10157,6 +10357,10 @@ t-02fe62f7 = إزالة
 # tr: إزالة من المجموعة
 t-a9869760 = إزالة من المجموعة
 
+# pt: Tirar {caminho}
+# tr: إزالة {caminho}
+t-effc6602 = إزالة { $caminho }
+
 # pt: Toque e mouse
 # tr: اللمس والماوس
 t-2d6e074d = اللمس والماوس
@@ -10248,10 +10452,6 @@ t-43ac7f0e = الإصدار { $a0 } · إعادة بناء بلغة Rust
 # pt: Versão {v}
 # tr: الإصدار {v}
 t-a007f07a = الإصدار { $v }
-
-# pt: Versão {v} disponível
-# tr: الإصدار {v} متاح
-t-e0a69c4e = الإصدار { $v } متاح
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: إصدارات تجريبية، تصل أبكر وقد تحتوي على أخطاء
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps لكل زوج قنوات؛ و160 شفاف لدى الجميع 
 # pt: na lateral
 # tr: في الشريط الجانبي
 t-b897a917 = في الشريط الجانبي
+
+# pt: notificações sino avisos
+# tr: تنبيهات جرس إشعارات
+t-c7b08ce6 = تنبيهات جرس إشعارات
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: لا يمكن الوصول إليه الآن (القرص مفصول؟)؛ وتبقى الأغاني كما كانت
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · لا شيء زائد
 # tr: {a0} · {a1} لأغانٍ خرجت من المجموعة
 t-7873fddd = { $a0 } · { $a1 } لأغانٍ خرجت من المجموعة
 
+# pt: Esteira · {n} andando
+# tr: خط المعالجة · {n} قيد التنفيذ
+t-68c312e4 = خط المعالجة · { $n } قيد التنفيذ
+
+# pt: Mostrar mais
+# tr: عرض المزيد
+t-d9f6a0cb = عرض المزيد
+
+# pt: Nada novo por aqui
+# tr: لا جديد هنا
+t-6eccd7c0 = لا جديد هنا
+
+# pt: Nova
+# tr: جديد
+t-043c2aff = جديد
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: ما وصل وما فشل وما ينتظرك. تبقى 30 يومًا.
+t-9be3be66 = ما وصل وما فشل وما ينتظرك. تبقى 30 يومًا.
+
+# pt: Opções
+# tr: الخيارات
+t-2dc5e1b4 = الخيارات
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: عندما تصل أغنية أو يفشل تنزيل أو يطلب جهاز الانضمام أو تصدر أسطوانة لمن تتابعه، يظهر ذلك هنا.
+t-3072bc50 = عندما تصل أغنية أو يفشل تنزيل أو يطلب جهاز الانضمام أو تصدر أسطوانة لمن تتابعه، يظهر ذلك هنا.
+
+# pt: Todas
+# tr: الكل
+t-ddc067a0 = الكل
+
 # pt: Arquivo
 # tr: الملف
 t-e7d400cc = الملف
@@ -12137,10 +12373,6 @@ t-bfafd8bf = إزالة كل غير الموجودة
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: الكل
-t-ddc067a0 = الكل
-
 # pt: Todas as faixas
 # tr: كل الأغاني
 t-52df57c8 = كل الأغاني
@@ -12513,10 +12745,6 @@ t-44b4a529 = ثبّت إضافة أو فعّلها من الإعدادات، ف�
 # tr: الكلمات الحالية
 t-c2e93976 = الكلمات الحالية
 
-# pt: Músicas
-# tr: الأغاني
-t-41af9026 = الأغاني
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: لم تجد أي إضافة مفعّلة هذا.
 t-47e4e7ce = لم تجد أي إضافة مفعّلة هذا.
@@ -12608,10 +12836,6 @@ t-49681e5b = الأكثر استماعًا
 # pt: Melhor qualidade
 # tr: أفضل جودة
 t-2fe60c00 = أفضل جودة
-
-# pt: Mostrar mais
-# tr: عرض المزيد
-t-d9f6a0cb = عرض المزيد
 
 # pt: Nada repetido
 # tr: لا مكررات
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = لا أحد
 # tr: بتوقيت الكمبيوتر
 t-7e3129d6 = بتوقيت الكمبيوتر
 
-# pt: Notificações
-# tr: التنبيهات
-t-48b74a06 = التنبيهات
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: في ملف لكل شخص، في مجلد البيانات (صيغة Nicotine+)
 t-bff69567 = في ملف لكل شخص، في مجلد البيانات (صيغة Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = مساعدة
 # tr: أصدقاء Soulseek والمحادثات (Ctrl 0)
 t-e317e658 = أصدقاء Soulseek والمحادثات (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: النشاط: التنزيلات وPipeline (Ctrl E)
-t-f17653a2 = النشاط: التنزيلات وPipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: الإعدادات (Ctrl ,)
 t-b895928b = الإعدادات (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = ملاحظات: الإبلاغ عن مشكلة أو اقتراح ف
 # pt: Mais abas
 # tr: علامات تبويب إضافية
 t-4609f34e = علامات تبويب إضافية
+
+# pt: Notificações (Ctrl N)
+# tr: التنبيهات (Ctrl N)
+t-127903c8 = التنبيهات (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: أنت: الأدوات والدليل التعليمي والملاحظات
@@ -17020,10 +17240,6 @@ t-b9243392 = أُلغي التحقق: { $n } نتيجة
 # pt: Verificação concluída: nada a melhorar
 # tr: اكتمل التحقق: لا شيء يحتاج إلى تحسين
 t-e6796faf = اكتمل التحقق: لا شيء يحتاج إلى تحسين
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: اكتمل التحقق: {n} نتيجة للمراجعة
-t-72e74ebd = اكتمل التحقق: { $n } نتيجة للمراجعة
 
 # pt: {n} aceito(s)
 # tr: تم قبول {n}

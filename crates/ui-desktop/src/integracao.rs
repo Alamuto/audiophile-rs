@@ -219,10 +219,7 @@ impl Casca {
             ComandoSistema::AtalhosOcupados(v) => {
                 // ao abrir, só guarda (o painel mostra); avisa quando o usuário acabou de ligá-los
                 if std::mem::take(&mut self.avisar_atalhos) {
-                    self.avisar(
-                        trf!("Estes atalhos já são de outro programa: {a0}", a0 = v.join(", ")),
-                        true,
-                    );
+                    self.recusar(trf!("Estes atalhos já são de outro programa: {a0}", a0 = v.join(", ")));
                 }
                 self.atalhos_ocupados = v;
                 cx.notify();
@@ -288,7 +285,8 @@ impl Casca {
                 // capas novas: a coleção relê (os álbuns ganham capa)
                 self.carregar_colecao(cx);
             }
-            Event::RequestChanged { state, .. } => {
+            Event::RequestChanged { id, state } => {
+                self.notificar_pedido(id, state);
                 // os sons do Audiofilo: precisa de você, falhou, ficou pronto, entrou na fila
                 use core_model::RequestState as R;
                 let som = match state {
@@ -344,8 +342,22 @@ impl Casca {
                 }
                 cx.notify();
             }
-            Event::Notice { title, message, warn } => {
-                self.avisar(format!("{title}: {message}"), warn);
+            Event::Notice {
+                title,
+                message,
+                warn,
+                about,
+            } => {
+                self.notificar_do_motor(&title, &message, warn, about);
+                self.mostrar_aviso(format!("{title}: {message}"), None, warn);
+                cx.notify();
+            }
+            Event::DeviceSynced { id, name, tracks } => {
+                self.notificar_sincronizado(&id, &name, tracks as usize);
+                cx.notify();
+            }
+            Event::Problem { message } => {
+                self.notificar_problema(&message);
                 cx.notify();
             }
             _ => {}

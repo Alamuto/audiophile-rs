@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Dấu phân tách (cách nhau một khoảng trắng)
 # tr: Vuốt ứng dụng khỏi mục gần đây sẽ dừng nhạc
 t-27c7e1a1 = Vuốt ứng dụng khỏi mục gần đây sẽ dừng nhạc
 
-# pt: Tirar {caminho}
-# tr: Bỏ {caminho}
-t-effc6602 = Bỏ { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: Phát gần đây nhất trước
 t-3d5b33d7 = Phát gần đây nhất trước
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Đáng tin cậy
 # tr: Lịch sử
 t-c8fb2150 = Lịch sử
 
-# pt: Hoje
-# tr: Hôm nay
-t-22ee0759 = Hôm nay
-
 # pt: ID copiado
 # tr: Đã sao chép ID
 t-60450e5d = Đã sao chép ID
@@ -2867,10 +2859,6 @@ t-c2416d13 = Tên thiết bị này
 # pt: O que você ouviu, por dia
 # tr: Những gì bạn đã nghe, theo ngày
 t-470f1941 = Những gì bạn đã nghe, theo ngày
-
-# pt: Ontem
-# tr: Hôm qua
-t-0bf5e492 = Hôm qua
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Yêu cầu, đồng bộ và điều khiển PC
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Hiện không phát gì.
 # pt: Nome
 # tr: Tên
 t-20569a90 = Tên
+
+# pt: Notificações
+# tr: Thông báo
+t-48b74a06 = Thông báo
 
 # pt: Nova lista inteligente
 # tr: Danh sách thông minh mới
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Chỉ tên tệp
 # pt: {a0} liberados
 # tr: Đã giải phóng {a0}
 t-02b3a84d = Đã giải phóng { $a0 }
+
+# pt: Abrir {onde}
+# tr: Mở {onde}
+t-b07b7db3 = Mở { $onde }
+
+# pt: Aplicativo
+# tr: Ứng dụng
+t-1504faeb = Ứng dụng
+
+# pt: Discos novos de quem você acompanha
+# tr: Đĩa mới của những nghệ sĩ bạn theo dõi
+t-00f69c8b = Đĩa mới của những nghệ sĩ bạn theo dõi
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Lượt tải đã xong hoặc thất bại và kết quả từ wishlist
+t-ceec6a8f = Lượt tải đã xong hoặc thất bại và kết quả từ wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: Yêu cầu này không còn trong Pipeline
+t-3a141a8c = Yêu cầu này không còn trong Pipeline
+
+# pt: Estou cuidando do seu relato
+# tr: Tôi đang xử lý báo cáo của bạn
+t-0de11bdb = Tôi đang xử lý báo cáo của bạn
+
+# pt: Hoje
+# tr: Hôm nay
+t-22ee0759 = Hôm nay
+
+# pt: Há {a0} dias
+# tr: {a0} ngày trước
+t-272ca9dd = { $a0 } ngày trước
+
+# pt: Lançamentos
+# tr: Phát hành
+t-15a8c023 = Phát hành
+
+# pt: Mensagens
+# tr: Tin nhắn
+t-6720b59c = Tin nhắn
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Tin nhắn đến khi bạn đang ở màn hình khác
+t-4d72c2d0 = Tin nhắn đến khi bạn đang ở màn hình khác
+
+# pt: Músicas
+# tr: Bài hát
+t-41af9026 = Bài hát
+
+# pt: Notificação dispensada
+# tr: Đã bỏ thông báo
+t-525561af = Đã bỏ thông báo
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Những gì Pipeline mang về, những gì thất bại và những gì đang chờ bạn
+t-a99d0c49 = Những gì Pipeline mang về, những gì thất bại và những gì đang chờ bạn
+
+# pt: Ontem
+# tr: Hôm qua
+t-0bf5e492 = Hôm qua
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Ghép nối, bài hát đã chuyển sang điện thoại và sự cố
+t-985dd629 = Ghép nối, bài hát đã chuyển sang điện thoại và sự cố
+
+# pt: Plugins que falharam
+# tr: Plugin gặp lỗi
+t-01539a1e = Plugin gặp lỗi
+
+# pt: Seu relato foi resolvido
+# tr: Báo cáo của bạn đã được giải quyết
+t-e89496f0 = Báo cáo của bạn đã được giải quyết
+
+# pt: Um relato seu foi recusado
+# tr: Một báo cáo của bạn đã bị từ chối
+t-5699ced9 = Một báo cáo của bạn đã bị từ chối
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kiểm tra xong: {n} kết quả cần xem lại
+t-72e74ebd = Kiểm tra xong: { $n } kết quả cần xem lại
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Kiểm tra, chuyển đổi, FLAC giả và thư mục có vấn đề
+t-1e6d0f6d = Kiểm tra, chuyển đổi, FLAC giả và thư mục có vấn đề
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Phiên bản mới, báo cáo đã trả lời và các lỗi khác
+t-4c32fffe = Phiên bản mới, báo cáo đã trả lời và các lỗi khác
+
+# pt: Versão {v} disponível
+# tr: Đã có phiên bản {v}
+t-e0a69c4e = Đã có phiên bản { $v }
+
+# pt: aparelho quer entrar
+# tr: thiết bị muốn tham gia
+t-bb46dff2 = thiết bị muốn tham gia
+
+# pt: aparelhos querem entrar
+# tr: thiết bị muốn tham gia
+t-8a7b9f7f = thiết bị muốn tham gia
+
+# pt: download falhou
+# tr: lượt tải thất bại
+t-dc81f46a = lượt tải thất bại
+
+# pt: download terminou
+# tr: lượt tải đã xong
+t-f9a3766e = lượt tải đã xong
+
+# pt: downloads falharam
+# tr: lượt tải thất bại
+t-007f74de = lượt tải thất bại
+
+# pt: downloads terminaram
+# tr: lượt tải đã xong
+t-4eb38612 = lượt tải đã xong
+
+# pt: mensagem nova no Soulseek
+# tr: tin nhắn mới trên Soulseek
+t-dde07ace = tin nhắn mới trên Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: tin nhắn mới trên Soulseek
+t-d02b63e9 = tin nhắn mới trên Soulseek
+
+# pt: música chegou
+# tr: bài hát đã đến
+t-6553a198 = bài hát đã đến
+
+# pt: música foi para o aparelho
+# tr: bài hát đã chuyển sang thiết bị
+t-0b46f9d8 = bài hát đã chuyển sang thiết bị
+
+# pt: música não tocou
+# tr: bài hát không phát được
+t-58543e84 = bài hát không phát được
+
+# pt: músicas chegaram
+# tr: bài hát đã đến
+t-2cd56e08 = bài hát đã đến
+
+# pt: músicas foram para o aparelho
+# tr: bài hát đã chuyển sang thiết bị
+t-021352d4 = bài hát đã chuyển sang thiết bị
+
+# pt: músicas não tocaram
+# tr: bài hát không phát được
+t-9ad29b74 = bài hát không phát được
+
+# pt: notificação dispensada
+# tr: thông báo đã bỏ
+t-78ec788f = thông báo đã bỏ
+
+# pt: notificações dispensadas
+# tr: thông báo đã bỏ
+t-5e0b2a9f = thông báo đã bỏ
+
+# pt: pedido espera você
+# tr: yêu cầu đang chờ bạn
+t-695ae5fb = yêu cầu đang chờ bạn
+
+# pt: pedido não deu certo
+# tr: yêu cầu không thành công
+t-9724221c = yêu cầu không thành công
+
+# pt: pedidos esperam você
+# tr: yêu cầu đang chờ bạn
+t-25f6afbd = yêu cầu đang chờ bạn
+
+# pt: pedidos não deram certo
+# tr: yêu cầu không thành công
+t-6e6ac9e4 = yêu cầu không thành công
+
+# pt: problema na coleção
+# tr: vấn đề trong bộ sưu tập
+t-72163226 = vấn đề trong bộ sưu tập
+
+# pt: problemas na coleção
+# tr: vấn đề trong bộ sưu tập
+t-3a3ec113 = vấn đề trong bộ sưu tập
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} và {n} mục khác
+t-0270b66e = { $nomes } và { $n } mục khác
+
+# pt: {nome} pareado
+# tr: Đã ghép nối {nome}
+t-def64682 = Đã ghép nối { $nome }
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} lần)
+t-4658bc0e = { $titulo } ({ $n } lần)
 
 # pt: Amarelo claro, quente e macio
 # tr: Vàng nhạt, ấm và dịu
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Những tên có dấu phân tách nhưng chỉ là một nghệ s�
 # tr: Ghi chú
 t-f7e6fb46 = Ghi chú
 
+# pt: Notificações do Windows e das conversas
+# tr: Thông báo của Windows và cuộc trò chuyện
+t-a3badb0f = Thông báo của Windows và cuộc trò chuyện
+
+# pt: Notificações no sino
+# tr: Thông báo ở biểu tượng chuông
+t-1b9b9270 = Thông báo ở biểu tượng chuông
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Không bao giờ để đỉnh vượt quá mức tối đa, kể cả khi có tiền khuếch đại
 t-027fee1d = Không bao giờ để đỉnh vượt quá mức tối đa, kể cả khi có tiền khuếch đại
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Khung hình mỗi giây
 t-05da61e8 = Khung hình mỗi giây
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Tin nhắn nào sẽ báo, âm thanh và thông báo Windows nằm trong mục Soulseek
+t-728f2b29 = Tin nhắn nào sẽ báo, âm thanh và thông báo Windows nằm trong mục Soulseek
+
 # pt: Qualidade para o celular
 # tr: Chất lượng cho điện thoại
 t-c563844e = Chất lượng cho điện thoại
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Bỏ
 # tr: Xóa khỏi bộ sưu tập
 t-a9869760 = Xóa khỏi bộ sưu tập
 
+# pt: Tirar {caminho}
+# tr: Bỏ {caminho}
+t-effc6602 = Bỏ { $caminho }
+
 # pt: Toque e mouse
 # tr: Cảm ứng và chuột
 t-2d6e074d = Cảm ứng và chuột
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Phiên bản { $a0 } · bản dựng lại bằng Rust
 # pt: Versão {v}
 # tr: Phiên bản {v}
 t-a007f07a = Phiên bản { $v }
-
-# pt: Versão {v} disponível
-# tr: Đã có phiên bản {v}
-t-e0a69c4e = Đã có phiên bản { $v }
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Các phiên bản thử nghiệm, đến sớm hơn và có thể có lỗi
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps mỗi cặp kênh; 160 là trong suốt với hầu hết mọ
 # pt: na lateral
 # tr: ở thanh bên
 t-b897a917 = ở thanh bên
+
+# pt: notificações sino avisos
+# tr: thông báo chuông nhắc
+t-c7b08ce6 = thông báo chuông nhắc
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: hiện không truy cập được (ổ đĩa đang tắt?); các bài hát giữ nguyên như cũ
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · không có gì thừa
 # tr: {a0} · {a1} của những bài đã rời bộ sưu tập
 t-7873fddd = { $a0 } · { $a1 } của những bài đã rời bộ sưu tập
 
+# pt: Esteira · {n} andando
+# tr: Pipeline · {n} đang chạy
+t-68c312e4 = Pipeline · { $n } đang chạy
+
+# pt: Mostrar mais
+# tr: Hiện thêm
+t-d9f6a0cb = Hiện thêm
+
+# pt: Nada novo por aqui
+# tr: Không có gì mới
+t-6eccd7c0 = Không có gì mới
+
+# pt: Nova
+# tr: Mới
+t-043c2aff = Mới
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Những gì đã đến, những gì thất bại và những gì đang chờ bạn. Lưu trong 30 ngày.
+t-9be3be66 = Những gì đã đến, những gì thất bại và những gì đang chờ bạn. Lưu trong 30 ngày.
+
+# pt: Opções
+# tr: Tùy chọn
+t-2dc5e1b4 = Tùy chọn
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Khi có bài hát đến, lượt tải thất bại, thiết bị xin tham gia hoặc nghệ sĩ bạn theo dõi ra đĩa mới, thông báo sẽ hiện ở đây.
+t-3072bc50 = Khi có bài hát đến, lượt tải thất bại, thiết bị xin tham gia hoặc nghệ sĩ bạn theo dõi ra đĩa mới, thông báo sẽ hiện ở đây.
+
+# pt: Todas
+# tr: Tất cả
+t-ddc067a0 = Tất cả
+
 # pt: Arquivo
 # tr: Tệp
 t-e7d400cc = Tệp
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Bỏ tất cả bài không tìm thấy
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Tất cả
-t-ddc067a0 = Tất cả
-
 # pt: Todas as faixas
 # tr: Tất cả bài hát
 t-52df57c8 = Tất cả bài hát
@@ -12513,10 +12745,6 @@ t-44b4a529 = Cài hoặc bật một plugin trong Cài đặt, mục Plugin.
 # tr: Lời hiện tại
 t-c2e93976 = Lời hiện tại
 
-# pt: Músicas
-# tr: Bài hát
-t-41af9026 = Bài hát
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Không plugin đang bật nào tìm thấy.
 t-47e4e7ce = Không plugin đang bật nào tìm thấy.
@@ -12608,10 +12836,6 @@ t-49681e5b = Nghe nhiều nhất
 # pt: Melhor qualidade
 # tr: Chất lượng tốt nhất
 t-2fe60c00 = Chất lượng tốt nhất
-
-# pt: Mostrar mais
-# tr: Hiện thêm
-t-d9f6a0cb = Hiện thêm
 
 # pt: Nada repetido
 # tr: Không có gì trùng
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Không ai
 # tr: Theo giờ của máy tính
 t-7e3129d6 = Theo giờ của máy tính
 
-# pt: Notificações
-# tr: Thông báo
-t-48b74a06 = Thông báo
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: Trong một tệp cho mỗi người, ở thư mục dữ liệu (định dạng của Nicotine+)
 t-bff69567 = Trong một tệp cho mỗi người, ở thư mục dữ liệu (định dạng của Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Trợ giúp
 # tr: Bạn bè và trò chuyện Soulseek (Ctrl 0)
 t-e317e658 = Bạn bè và trò chuyện Soulseek (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Hoạt động: tải về và Pipeline (Ctrl E)
-t-f17653a2 = Hoạt động: tải về và Pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Cài đặt (Ctrl ,)
 t-b895928b = Cài đặt (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Phản hồi: báo cáo sự cố hoặc gợi ý ý tưởng
 # pt: Mais abas
 # tr: Thêm tab
 t-4609f34e = Thêm tab
+
+# pt: Notificações (Ctrl N)
+# tr: Thông báo (Ctrl N)
+t-127903c8 = Thông báo (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Bạn: công cụ, Hướng dẫn và Phản hồi
@@ -17020,10 +17240,6 @@ t-b9243392 = Đã hủy kiểm tra: { $n } kết quả
 # pt: Verificação concluída: nada a melhorar
 # tr: Kiểm tra xong: không có gì để cải thiện
 t-e6796faf = Kiểm tra xong: không có gì để cải thiện
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Kiểm tra xong: {n} kết quả cần xem lại
-t-72e74ebd = Kiểm tra xong: { $n } kết quả cần xem lại
 
 # pt: {n} aceito(s)
 # tr: đã chấp nhận {n}

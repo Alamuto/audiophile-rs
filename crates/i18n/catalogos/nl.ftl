@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Scheidingstekens (een spatie ertussen)
 # tr: De app uit recente apps vegen stopt de muziek
 t-27c7e1a1 = De app uit recente apps vegen stopt de muziek
 
-# pt: Tirar {caminho}
-# tr: {caminho} verwijderen
-t-effc6602 = { $caminho } verwijderen
-
 # pt: Tocadas há pouco primeiro
 # tr: Onlangs afgespeeld eerst
 t-3d5b33d7 = Onlangs afgespeeld eerst
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Vertrouwd
 # tr: Geschiedenis
 t-c8fb2150 = Geschiedenis
 
-# pt: Hoje
-# tr: Vandaag
-t-22ee0759 = Vandaag
-
 # pt: ID copiado
 # tr: ID gekopieerd
 t-60450e5d = ID gekopieerd
@@ -2867,10 +2859,6 @@ t-c2416d13 = Naam van dit apparaat
 # pt: O que você ouviu, por dia
 # tr: Waar je naar luisterde, per dag
 t-470f1941 = Waar je naar luisterde, per dag
-
-# pt: Ontem
-# tr: Gisteren
-t-0bf5e492 = Gisteren
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Verzoeken, synchronisatie en bediening van de pc
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Er speelt nu niets.
 # pt: Nome
 # tr: Naam
 t-20569a90 = Naam
+
+# pt: Notificações
+# tr: Meldingen
+t-48b74a06 = Meldingen
 
 # pt: Nova lista inteligente
 # tr: Nieuwe slimme lijst
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Alleen de bestandsnaam
 # pt: {a0} liberados
 # tr: {a0} vrijgemaakt
 t-02b3a84d = { $a0 } vrijgemaakt
+
+# pt: Abrir {onde}
+# tr: {onde} openen
+t-b07b7db3 = { $onde } openen
+
+# pt: Aplicativo
+# tr: App
+t-1504faeb = App
+
+# pt: Discos novos de quem você acompanha
+# tr: Nieuwe albums van wie je volgt
+t-00f69c8b = Nieuwe albums van wie je volgt
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Downloads die klaar of mislukt zijn en vondsten van de verlanglijst
+t-ceec6a8f = Downloads die klaar of mislukt zijn en vondsten van de verlanglijst
+
+# pt: Este pedido não está mais na Esteira
+# tr: Dit verzoek staat niet meer in de Pipeline
+t-3a141a8c = Dit verzoek staat niet meer in de Pipeline
+
+# pt: Estou cuidando do seu relato
+# tr: Ik ben met je melding bezig
+t-0de11bdb = Ik ben met je melding bezig
+
+# pt: Hoje
+# tr: Vandaag
+t-22ee0759 = Vandaag
+
+# pt: Há {a0} dias
+# tr: {a0} dagen geleden
+t-272ca9dd = { $a0 } dagen geleden
+
+# pt: Lançamentos
+# tr: Releases
+t-15a8c023 = Releases
+
+# pt: Mensagens
+# tr: Berichten
+t-6720b59c = Berichten
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Berichten die kwamen terwijl je op een ander scherm was
+t-4d72c2d0 = Berichten die kwamen terwijl je op een ander scherm was
+
+# pt: Músicas
+# tr: Nummers
+t-41af9026 = Nummers
+
+# pt: Notificação dispensada
+# tr: Melding verwijderd
+t-525561af = Melding verwijderd
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Wat de Pipeline bracht, wat mislukte en wat op je wacht
+t-a99d0c49 = Wat de Pipeline bracht, wat mislukte en wat op je wacht
+
+# pt: Ontem
+# tr: Gisteren
+t-0bf5e492 = Gisteren
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Koppelen, nummers die naar de telefoon gingen en problemen
+t-985dd629 = Koppelen, nummers die naar de telefoon gingen en problemen
+
+# pt: Plugins que falharam
+# tr: Plug-ins die mislukten
+t-01539a1e = Plug-ins die mislukten
+
+# pt: Seu relato foi resolvido
+# tr: Je melding is opgelost
+t-e89496f0 = Je melding is opgelost
+
+# pt: Um relato seu foi recusado
+# tr: Een van je meldingen is afgewezen
+t-5699ced9 = Een van je meldingen is afgewezen
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Controle voltooid: {n} resultaat/resultaten om te bekijken
+t-72e74ebd = Controle voltooid: { $n } resultaat/resultaten om te bekijken
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Controles, conversies, nep-FLAC en mappen met problemen
+t-1e6d0f6d = Controles, conversies, nep-FLAC en mappen met problemen
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Nieuwe versie, beantwoorde meldingen en andere fouten
+t-4c32fffe = Nieuwe versie, beantwoorde meldingen en andere fouten
+
+# pt: Versão {v} disponível
+# tr: Versie {v} beschikbaar
+t-e0a69c4e = Versie { $v } beschikbaar
+
+# pt: aparelho quer entrar
+# tr: apparaat wil meedoen
+t-bb46dff2 = apparaat wil meedoen
+
+# pt: aparelhos querem entrar
+# tr: apparaten willen meedoen
+t-8a7b9f7f = apparaten willen meedoen
+
+# pt: download falhou
+# tr: download mislukt
+t-dc81f46a = download mislukt
+
+# pt: download terminou
+# tr: download klaar
+t-f9a3766e = download klaar
+
+# pt: downloads falharam
+# tr: downloads mislukt
+t-007f74de = downloads mislukt
+
+# pt: downloads terminaram
+# tr: downloads klaar
+t-4eb38612 = downloads klaar
+
+# pt: mensagem nova no Soulseek
+# tr: nieuw bericht op Soulseek
+t-dde07ace = nieuw bericht op Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: nieuwe berichten op Soulseek
+t-d02b63e9 = nieuwe berichten op Soulseek
+
+# pt: música chegou
+# tr: nummer aangekomen
+t-6553a198 = nummer aangekomen
+
+# pt: música foi para o aparelho
+# tr: nummer naar het apparaat
+t-0b46f9d8 = nummer naar het apparaat
+
+# pt: música não tocou
+# tr: nummer niet afgespeeld
+t-58543e84 = nummer niet afgespeeld
+
+# pt: músicas chegaram
+# tr: nummers aangekomen
+t-2cd56e08 = nummers aangekomen
+
+# pt: músicas foram para o aparelho
+# tr: nummers naar het apparaat
+t-021352d4 = nummers naar het apparaat
+
+# pt: músicas não tocaram
+# tr: nummers niet afgespeeld
+t-9ad29b74 = nummers niet afgespeeld
+
+# pt: notificação dispensada
+# tr: melding verwijderd
+t-78ec788f = melding verwijderd
+
+# pt: notificações dispensadas
+# tr: meldingen verwijderd
+t-5e0b2a9f = meldingen verwijderd
+
+# pt: pedido espera você
+# tr: verzoek wacht op je
+t-695ae5fb = verzoek wacht op je
+
+# pt: pedido não deu certo
+# tr: verzoek niet gelukt
+t-9724221c = verzoek niet gelukt
+
+# pt: pedidos esperam você
+# tr: verzoeken wachten op je
+t-25f6afbd = verzoeken wachten op je
+
+# pt: pedidos não deram certo
+# tr: verzoeken niet gelukt
+t-6e6ac9e4 = verzoeken niet gelukt
+
+# pt: problema na coleção
+# tr: probleem in de collectie
+t-72163226 = probleem in de collectie
+
+# pt: problemas na coleção
+# tr: problemen in de collectie
+t-3a3ec113 = problemen in de collectie
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} en nog {n}
+t-0270b66e = { $nomes } en nog { $n }
+
+# pt: {nome} pareado
+# tr: {nome} gekoppeld
+t-def64682 = { $nome } gekoppeld
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} keer)
+t-4658bc0e = { $titulo } ({ $n } keer)
 
 # pt: Amarelo claro, quente e macio
 # tr: Lichtgeel, warm en zacht
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Namen met een scheidingsteken maar die één artiest zijn (Simon & 
 # tr: Notities
 t-f7e6fb46 = Notities
 
+# pt: Notificações do Windows e das conversas
+# tr: Meldingen van Windows en gesprekken
+t-a3badb0f = Meldingen van Windows en gesprekken
+
+# pt: Notificações no sino
+# tr: Meldingen in de bel
+t-1b9b9270 = Meldingen in de bel
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Laat de piek nooit boven het maximum komen, ook niet met voorversterking
 t-027fee1d = Laat de piek nooit boven het maximum komen, ook niet met voorversterking
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Frames per seconde
 t-05da61e8 = Frames per seconde
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Welke berichten een melding geven, het geluid en de Windows-melding staan onder Soulseek
+t-728f2b29 = Welke berichten een melding geven, het geluid en de Windows-melding staan onder Soulseek
+
 # pt: Qualidade para o celular
 # tr: Kwaliteit voor de telefoon
 t-c563844e = Kwaliteit voor de telefoon
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Verwijderen
 # tr: Uit de collectie halen
 t-a9869760 = Uit de collectie halen
 
+# pt: Tirar {caminho}
+# tr: {caminho} verwijderen
+t-effc6602 = { $caminho } verwijderen
+
 # pt: Toque e mouse
 # tr: Aanraking en muis
 t-2d6e074d = Aanraking en muis
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Versie { $a0 } · herbouw in Rust
 # pt: Versão {v}
 # tr: Versie {v}
 t-a007f07a = Versie { $v }
-
-# pt: Versão {v} disponível
-# tr: Versie {v} beschikbaar
-t-e0a69c4e = Versie { $v } beschikbaar
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Testversies, die eerder uitkomen en fouten kunnen bevatten
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps per kanaalpaar; 160 is voor bijna iedereen transparant
 # pt: na lateral
 # tr: in de zijbalk
 t-b897a917 = in de zijbalk
+
+# pt: notificações sino avisos
+# tr: meldingen bel waarschuwingen
+t-c7b08ce6 = meldingen bel waarschuwingen
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: is nu niet bereikbaar (schijf uit?); de nummers blijven zoals ze waren
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · niets over
 # tr: {a0} · {a1} van nummers die niet meer in de collectie staan
 t-7873fddd = { $a0 } · { $a1 } van nummers die niet meer in de collectie staan
 
+# pt: Esteira · {n} andando
+# tr: Pipeline · {n} bezig
+t-68c312e4 = Pipeline · { $n } bezig
+
+# pt: Mostrar mais
+# tr: Meer tonen
+t-d9f6a0cb = Meer tonen
+
+# pt: Nada novo por aqui
+# tr: Niets nieuws hier
+t-6eccd7c0 = Niets nieuws hier
+
+# pt: Nova
+# tr: Nieuw
+t-043c2aff = Nieuw
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Wat aankwam, wat mislukte en wat op je wacht. Blijft 30 dagen bewaard.
+t-9be3be66 = Wat aankwam, wat mislukte en wat op je wacht. Blijft 30 dagen bewaard.
+
+# pt: Opções
+# tr: Opties
+t-2dc5e1b4 = Opties
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Als een nummer aankomt, een download mislukt, een apparaat wil meedoen of iemand die je volgt een album uitbrengt, staat het hier.
+t-3072bc50 = Als een nummer aankomt, een download mislukt, een apparaat wil meedoen of iemand die je volgt een album uitbrengt, staat het hier.
+
+# pt: Todas
+# tr: Alle
+t-ddc067a0 = Alle
+
 # pt: Arquivo
 # tr: Bestand
 t-e7d400cc = Bestand
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Alle niet-gevonden items verwijderen
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Alle
-t-ddc067a0 = Alle
-
 # pt: Todas as faixas
 # tr: Alle nummers
 t-52df57c8 = Alle nummers
@@ -12513,10 +12745,6 @@ t-44b4a529 = Installeer of activeer er een in Instellingen, bij Plug-ins.
 # tr: Huidige songtekst
 t-c2e93976 = Huidige songtekst
 
-# pt: Músicas
-# tr: Nummers
-t-41af9026 = Nummers
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Geen actieve plug-in heeft dit gevonden.
 t-47e4e7ce = Geen actieve plug-in heeft dit gevonden.
@@ -12608,10 +12836,6 @@ t-49681e5b = Meest gespeeld
 # pt: Melhor qualidade
 # tr: Beste kwaliteit
 t-2fe60c00 = Beste kwaliteit
-
-# pt: Mostrar mais
-# tr: Meer tonen
-t-d9f6a0cb = Meer tonen
 
 # pt: Nada repetido
 # tr: Niets dubbel
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Niemand
 # tr: In de tijd van de computer
 t-7e3129d6 = In de tijd van de computer
 
-# pt: Notificações
-# tr: Meldingen
-t-48b74a06 = Meldingen
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: In een bestand per persoon, in de gegevensmap (het formaat van Nicotine+)
 t-bff69567 = In een bestand per persoon, in de gegevensmap (het formaat van Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Help
 # tr: Soulseek-vrienden en gesprekken (Ctrl 0)
 t-e317e658 = Soulseek-vrienden en gesprekken (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Activiteit: downloads en Pipeline (Ctrl E)
-t-f17653a2 = Activiteit: downloads en Pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Instellingen (Ctrl ,)
 t-b895928b = Instellingen (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Feedback: een probleem melden of iets voorstellen
 # pt: Mais abas
 # tr: Meer tabbladen
 t-4609f34e = Meer tabbladen
+
+# pt: Notificações (Ctrl N)
+# tr: Meldingen (Ctrl N)
+t-127903c8 = Meldingen (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Jij: hulpmiddelen, Tutorial en Feedback
@@ -17020,10 +17240,6 @@ t-b9243392 = Controle geannuleerd: { $n } resultaat/resultaten
 # pt: Verificação concluída: nada a melhorar
 # tr: Controle voltooid: niets te verbeteren
 t-e6796faf = Controle voltooid: niets te verbeteren
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Controle voltooid: {n} resultaat/resultaten om te bekijken
-t-72e74ebd = Controle voltooid: { $n } resultaat/resultaten om te bekijken
 
 # pt: {n} aceito(s)
 # tr: {n} geaccepteerd

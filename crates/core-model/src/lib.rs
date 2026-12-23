@@ -156,6 +156,23 @@ impl Command {
     }
 }
 
+/// Do que trata um [`Event::Notice`]: diz à interface onde ele fica na lista de notificações e para onde leva.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NoticeAbout {
+    /// um pedido da esteira, que já anuncia cada estado em [`Event::RequestChanged`]
+    Request,
+    /// música que chegou com cara de FLAC falso
+    FakeLossless,
+    /// a coleção e as remoções dela
+    Library,
+    /// as saídas extras (conversões)
+    Outputs,
+    /// playlists que o celular mudou
+    Devices,
+    /// aparelho novo pedindo entrada, que já aparece em [`Event::DevicesChanged`]
+    Pairing,
+}
+
 /// Notícia do motor para quem estiver ouvindo (interface, celular).
 #[derive(Clone, Debug, PartialEq)]
 pub enum Event {
@@ -209,6 +226,13 @@ pub enum Event {
         title: String,
         message: String,
         warn: bool,
+        about: NoticeAbout,
+    },
+    /// O aparelho confirmou músicas novas (só as que ele não tinha).
+    DeviceSynced {
+        id: String,
+        name: String,
+        tracks: u64,
     },
     /// Algo trazido do Spotify mudou (chegou, foi conferido, a fila andou).
     SpotifyChanged {

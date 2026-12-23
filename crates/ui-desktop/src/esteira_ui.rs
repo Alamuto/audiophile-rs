@@ -283,7 +283,7 @@ impl Casca {
 
     fn esteira_mandar(&mut self, c: Comando) {
         if !self.motor.esteira(c) {
-            self.avisar(tr!("A esteira está desligada"), true);
+            self.recusar(tr!("A esteira está desligada"));
         }
     }
 
@@ -570,7 +570,7 @@ impl Casca {
                     let Some(pasta) = pastas.into_iter().next() else { return };
                     let _ = this.update(cx, |me, cx| {
                         if let Some(p) = engine::saidas::problema_ao_escolher(&me.motor.config(), &pasta, qual) {
-                            me.avisar(p.texto(), true);
+                            me.recusar(p.texto());
                             cx.notify();
                             return;
                         }
@@ -614,7 +614,7 @@ impl Casca {
         if self.motor.config().esteira.ligada {
             match self.motor.esteira_ligar() {
                 Ok(true) => {}
-                Ok(false) => self.avisar(tr!("Escolha a pasta da coleção para ligar a esteira"), true),
+                Ok(false) => self.recusar(tr!("Escolha a pasta da coleção para ligar a esteira")),
                 Err(e) => self.avisar(trf!("A esteira não ligou: {e}", e = e), true),
             }
         } else {
@@ -685,12 +685,12 @@ impl Casca {
     pub fn esteira_pedir(&mut self, consulta: String, tipo: Tipo, auto: bool, cx: &mut Context<Self>) -> bool {
         let sem_rede = core_pipeline::esteira::e_link(&consulta) || self.motor.traz_por_plugin();
         if !sem_rede && !self.slsk.conectado() {
-            self.avisar(tr!("Conecte ao Soulseek para buscar"), true);
+            self.recusar(tr!("Conecte ao Soulseek para buscar"));
             return false;
         }
         let (pedir, rx) = engine::esteira::pedir_do_app(&consulta, tipo, auto);
         if !self.motor.esteira(pedir) {
-            self.avisar(tr!("Ligue a esteira para buscar"), true);
+            self.recusar(tr!("Ligue a esteira para buscar"));
             return false;
         }
         // a resposta chega quando o pedido existe (a busca na rede leva alguns segundos)
@@ -756,10 +756,7 @@ impl Casca {
                     self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
                 }
             }
-            _ => self.avisar(
-                trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta),
-                true,
-            ),
+            _ => self.recusar(trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta)),
         }
         false
     }

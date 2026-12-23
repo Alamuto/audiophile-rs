@@ -587,6 +587,16 @@ impl Casca {
             }
             return;
         }
+        // o sino: `notificacoes` (cheia), `notificacoes_vazia` e `notificacoes_longa` (nomes que não cabem)
+        if let Some(q) = qual.strip_prefix("notificacoes") {
+            self.notificacoes_demo(match q {
+                "_vazia" => "vazia",
+                "_longa" => "longa",
+                _ => "cheia",
+            });
+            self.ir(Tela::Notificacoes);
+            return;
+        }
         // `repetidas`: a tela; `repetidas_sugeridas`: a pergunta da ação em massa
         // `repetidas_trecho`: uma cópia tocando um trecho
         if qual == "repetidas" || qual == "repetidas_sugeridas" || qual == "repetidas_trecho" {
@@ -4313,6 +4323,9 @@ const PAGINA_FALSA: &str = "";
 /// diálogo ou menu novo entra nela aqui, junto do seu caso em `abrir_para_captura_agora`.
 #[cfg_attr(not(feature = "bancada"), allow(dead_code))]
 pub(crate) const CAPTURAS: &[&str] = &[
+    "notificacoes",
+    "notificacoes_vazia",
+    "notificacoes_longa",
     "playlist_grande",
     "playlist_grande_yt",
     "youtube",

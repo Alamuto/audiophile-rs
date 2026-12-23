@@ -1212,10 +1212,6 @@ t-32f0ffc4 = מפרידים (רווח אחד ביניהם)
 # tr: הסרת האפליקציה מהאחרונים עוצרת את המוזיקה
 t-27c7e1a1 = הסרת האפליקציה מהאחרונים עוצרת את המוזיקה
 
-# pt: Tirar {caminho}
-# tr: הסרת {caminho}
-t-effc6602 = הסרת { $caminho }
-
 # pt: Tocadas há pouco primeiro
 # tr: הושמעו לאחרונה קודם
 t-3d5b33d7 = הושמעו לאחרונה קודם
@@ -2844,10 +2840,6 @@ t-4aef7c35 = מהימן
 # tr: היסטוריה
 t-c8fb2150 = היסטוריה
 
-# pt: Hoje
-# tr: היום
-t-22ee0759 = היום
-
 # pt: ID copiado
 # tr: המזהה הועתק
 t-60450e5d = המזהה הועתק
@@ -2867,10 +2859,6 @@ t-c2416d13 = שם המכשיר הזה
 # pt: O que você ouviu, por dia
 # tr: למה האזנתם, לפי יום
 t-470f1941 = למה האזנתם, לפי יום
-
-# pt: Ontem
-# tr: אתמול
-t-0bf5e492 = אתמול
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: בקשות, סנכרון ושליטה במחשב
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = כרגע לא מתנגן דבר.
 # pt: Nome
 # tr: שם
 t-20569a90 = שם
+
+# pt: Notificações
+# tr: התראות
+t-48b74a06 = התראות
 
 # pt: Nova lista inteligente
 # tr: רשימה חכמה חדשה
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = רק שם הקובץ
 # pt: {a0} liberados
 # tr: פונו {a0}
 t-02b3a84d = פונו { $a0 }
+
+# pt: Abrir {onde}
+# tr: פתיחת {onde}
+t-b07b7db3 = פתיחת { $onde }
+
+# pt: Aplicativo
+# tr: היישום
+t-1504faeb = היישום
+
+# pt: Discos novos de quem você acompanha
+# tr: אלבומים חדשים של מי שבמעקב שלך
+t-00f69c8b = אלבומים חדשים של מי שבמעקב שלך
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: הורדות שהסתיימו או נכשלו וממצאי ה-wishlist
+t-ceec6a8f = הורדות שהסתיימו או נכשלו וממצאי ה-wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: הבקשה הזו כבר לא בפס הייצור
+t-3a141a8c = הבקשה הזו כבר לא בפס הייצור
+
+# pt: Estou cuidando do seu relato
+# tr: אני מטפל בדיווח שלך
+t-0de11bdb = אני מטפל בדיווח שלך
+
+# pt: Hoje
+# tr: היום
+t-22ee0759 = היום
+
+# pt: Há {a0} dias
+# tr: לפני {a0} ימים
+t-272ca9dd = לפני { $a0 } ימים
+
+# pt: Lançamentos
+# tr: הוצאות חדשות
+t-15a8c023 = הוצאות חדשות
+
+# pt: Mensagens
+# tr: הודעות
+t-6720b59c = הודעות
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: הודעות שהגיעו בזמן שהיית במסך אחר
+t-4d72c2d0 = הודעות שהגיעו בזמן שהיית במסך אחר
+
+# pt: Músicas
+# tr: שירים
+t-41af9026 = שירים
+
+# pt: Notificação dispensada
+# tr: ההתראה הוסרה
+t-525561af = ההתראה הוסרה
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: מה פס הייצור הביא, מה נכשל ומה מחכה לך
+t-a99d0c49 = מה פס הייצור הביא, מה נכשל ומה מחכה לך
+
+# pt: Ontem
+# tr: אתמול
+t-0bf5e492 = אתמול
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: צימוד, שירים שעברו לטלפון ובעיות
+t-985dd629 = צימוד, שירים שעברו לטלפון ובעיות
+
+# pt: Plugins que falharam
+# tr: תוספים שנכשלו
+t-01539a1e = תוספים שנכשלו
+
+# pt: Seu relato foi resolvido
+# tr: הדיווח שלך נפתר
+t-e89496f0 = הדיווח שלך נפתר
+
+# pt: Um relato seu foi recusado
+# tr: אחד הדיווחים שלך נדחה
+t-5699ced9 = אחד הדיווחים שלך נדחה
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: הבדיקה הושלמה: {n} תוצאות לבדיקה
+t-72e74ebd = הבדיקה הושלמה: { $n } תוצאות לבדיקה
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: בדיקות, המרות, FLAC מזויף ותיקיות עם בעיה
+t-1e6d0f6d = בדיקות, המרות, FLAC מזויף ותיקיות עם בעיה
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: גרסה חדשה, דיווחים שנענו ושגיאות אחרות
+t-4c32fffe = גרסה חדשה, דיווחים שנענו ושגיאות אחרות
+
+# pt: Versão {v} disponível
+# tr: גרסה {v} זמינה
+t-e0a69c4e = גרסה { $v } זמינה
+
+# pt: aparelho quer entrar
+# tr: מכשיר רוצה להצטרף
+t-bb46dff2 = מכשיר רוצה להצטרף
+
+# pt: aparelhos querem entrar
+# tr: מכשירים רוצים להצטרף
+t-8a7b9f7f = מכשירים רוצים להצטרף
+
+# pt: download falhou
+# tr: הורדה נכשלה
+t-dc81f46a = הורדה נכשלה
+
+# pt: download terminou
+# tr: הורדה הסתיימה
+t-f9a3766e = הורדה הסתיימה
+
+# pt: downloads falharam
+# tr: הורדות נכשלו
+t-007f74de = הורדות נכשלו
+
+# pt: downloads terminaram
+# tr: הורדות הסתיימו
+t-4eb38612 = הורדות הסתיימו
+
+# pt: mensagem nova no Soulseek
+# tr: הודעה חדשה ב-Soulseek
+t-dde07ace = הודעה חדשה ב-Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: הודעות חדשות ב-Soulseek
+t-d02b63e9 = הודעות חדשות ב-Soulseek
+
+# pt: música chegou
+# tr: שיר הגיע
+t-6553a198 = שיר הגיע
+
+# pt: música foi para o aparelho
+# tr: שיר עבר למכשיר
+t-0b46f9d8 = שיר עבר למכשיר
+
+# pt: música não tocou
+# tr: שיר לא התנגן
+t-58543e84 = שיר לא התנגן
+
+# pt: músicas chegaram
+# tr: שירים הגיעו
+t-2cd56e08 = שירים הגיעו
+
+# pt: músicas foram para o aparelho
+# tr: שירים עברו למכשיר
+t-021352d4 = שירים עברו למכשיר
+
+# pt: músicas não tocaram
+# tr: שירים לא התנגנו
+t-9ad29b74 = שירים לא התנגנו
+
+# pt: notificação dispensada
+# tr: התראה הוסרה
+t-78ec788f = התראה הוסרה
+
+# pt: notificações dispensadas
+# tr: התראות הוסרו
+t-5e0b2a9f = התראות הוסרו
+
+# pt: pedido espera você
+# tr: בקשה מחכה לך
+t-695ae5fb = בקשה מחכה לך
+
+# pt: pedido não deu certo
+# tr: בקשה לא הצליחה
+t-9724221c = בקשה לא הצליחה
+
+# pt: pedidos esperam você
+# tr: בקשות מחכות לך
+t-25f6afbd = בקשות מחכות לך
+
+# pt: pedidos não deram certo
+# tr: בקשות לא הצליחו
+t-6e6ac9e4 = בקשות לא הצליחו
+
+# pt: problema na coleção
+# tr: בעיה באוסף
+t-72163226 = בעיה באוסף
+
+# pt: problemas na coleção
+# tr: בעיות באוסף
+t-3a3ec113 = בעיות באוסף
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} ועוד {n}
+t-0270b66e = { $nomes } ועוד { $n }
+
+# pt: {nome} pareado
+# tr: {nome} צומד
+t-def64682 = { $nome } צומד
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} פעמים)
+t-4658bc0e = { $titulo } ({ $n } פעמים)
 
 # pt: Amarelo claro, quente e macio
 # tr: צהוב בהיר, חם ורך
@@ -9673,6 +9861,14 @@ t-c286c4a1 = שמות שיש בהם מפריד אבל הם אמן אחד (Simon 
 # tr: הערות
 t-f7e6fb46 = הערות
 
+# pt: Notificações do Windows e das conversas
+# tr: התראות של Windows ושל השיחות
+t-a3badb0f = התראות של Windows ושל השיחות
+
+# pt: Notificações no sino
+# tr: התראות בפעמון
+t-1b9b9270 = התראות בפעמון
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: לעולם לא נותן לשיא לעבור את המרבי, גם עם הגברה מוקדמת
 t-027fee1d = לעולם לא נותן לשיא לעבור את המרבי, גם עם הגברה מוקדמת
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: פריימים לשנייה
 t-05da61e8 = פריימים לשנייה
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: אילו הודעות מתריעות, הצליל וההתראה של Windows נמצאים ב-Soulseek
+t-728f2b29 = אילו הודעות מתריעות, הצליל וההתראה של Windows נמצאים ב-Soulseek
+
 # pt: Qualidade para o celular
 # tr: איכות לטלפון
 t-c563844e = איכות לטלפון
@@ -10157,6 +10357,10 @@ t-02fe62f7 = הסרה
 # tr: הסרה מהאוסף
 t-a9869760 = הסרה מהאוסף
 
+# pt: Tirar {caminho}
+# tr: הסרת {caminho}
+t-effc6602 = הסרת { $caminho }
+
 # pt: Toque e mouse
 # tr: מגע ועכבר
 t-2d6e074d = מגע ועכבר
@@ -10248,10 +10452,6 @@ t-43ac7f0e = גרסה { $a0 } · בנייה מחדש ב-Rust
 # pt: Versão {v}
 # tr: גרסה {v}
 t-a007f07a = גרסה { $v }
-
-# pt: Versão {v} disponível
-# tr: גרסה {v} זמינה
-t-e0a69c4e = גרסה { $v } זמינה
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: גרסאות ניסיוניות, שמגיעות מוקדם יותר ועלולות להכיל תקלות
@@ -10352,6 +10552,10 @@ t-877c7115 = kbps לכל זוג ערוצים; 160 שקוף כמעט לכולם
 # pt: na lateral
 # tr: בצד
 t-b897a917 = בצד
+
+# pt: notificações sino avisos
+# tr: התראות פעמון הודעות
+t-c7b08ce6 = התראות פעמון הודעות
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: לא נגיש כרגע (הדיסק כבוי?); הרצועות נשארות כפי שהיו
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · שום דבר מיותר
 # tr: {a0} · {a1} של שירים שכבר אינם באוסף
 t-7873fddd = { $a0 } · { $a1 } של שירים שכבר אינם באוסף
 
+# pt: Esteira · {n} andando
+# tr: פס הייצור · {n} בתהליך
+t-68c312e4 = פס הייצור · { $n } בתהליך
+
+# pt: Mostrar mais
+# tr: להציג עוד
+t-d9f6a0cb = להציג עוד
+
+# pt: Nada novo por aqui
+# tr: אין כאן חדש
+t-6eccd7c0 = אין כאן חדש
+
+# pt: Nova
+# tr: חדש
+t-043c2aff = חדש
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: מה הגיע, מה נכשל ומה מחכה לך. נשמר 30 יום.
+t-9be3be66 = מה הגיע, מה נכשל ומה מחכה לך. נשמר 30 יום.
+
+# pt: Opções
+# tr: אפשרויות
+t-2dc5e1b4 = אפשרויות
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: כששיר יגיע, הורדה תיכשל, מכשיר יבקש להצטרף או ייצא אלבום של מי שבמעקב שלך, זה יופיע כאן.
+t-3072bc50 = כששיר יגיע, הורדה תיכשל, מכשיר יבקש להצטרף או ייצא אלבום של מי שבמעקב שלך, זה יופיע כאן.
+
+# pt: Todas
+# tr: הכול
+t-ddc067a0 = הכול
+
 # pt: Arquivo
 # tr: קובץ
 t-e7d400cc = קובץ
@@ -12137,10 +12373,6 @@ t-bfafd8bf = הסרת כל אלה שלא נמצאו
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: הכול
-t-ddc067a0 = הכול
-
 # pt: Todas as faixas
 # tr: כל הרצועות
 t-52df57c8 = כל הרצועות
@@ -12513,10 +12745,6 @@ t-44b4a529 = התקינו או הפעילו תוסף בהגדרות, במקטע 
 # tr: המילים הנוכחיות
 t-c2e93976 = המילים הנוכחיות
 
-# pt: Músicas
-# tr: שירים
-t-41af9026 = שירים
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: אף תוסף פעיל לא מצא את זה.
 t-47e4e7ce = אף תוסף פעיל לא מצא את זה.
@@ -12608,10 +12836,6 @@ t-49681e5b = הכי מושמעים
 # pt: Melhor qualidade
 # tr: האיכות הטובה ביותר
 t-2fe60c00 = האיכות הטובה ביותר
-
-# pt: Mostrar mais
-# tr: להציג עוד
-t-d9f6a0cb = להציג עוד
 
 # pt: Nada repetido
 # tr: אין כפילויות
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = אף אחד
 # tr: לפי שעון המחשב
 t-7e3129d6 = לפי שעון המחשב
 
-# pt: Notificações
-# tr: התראות
-t-48b74a06 = התראות
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: בקובץ אחד לכל אדם, בתיקיית הנתונים (הפורמט של Nicotine+)
 t-bff69567 = בקובץ אחד לכל אדם, בתיקיית הנתונים (הפורמט של Nicotine+)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = עזרה
 # tr: חברים ושיחות של Soulseek (Ctrl 0)
 t-e317e658 = חברים ושיחות של Soulseek (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: פעילות: הורדות ו-Pipeline (Ctrl E)
-t-f17653a2 = פעילות: הורדות ו-Pipeline (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: הגדרות (Ctrl ,)
 t-b895928b = הגדרות (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = משוב: דיווח על בעיה או הצעה
 # pt: Mais abas
 # tr: לשוניות נוספות
 t-4609f34e = לשוניות נוספות
+
+# pt: Notificações (Ctrl N)
+# tr: התראות (Ctrl N)
+t-127903c8 = התראות (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: אתה: כלים, מדריך ומשוב
@@ -17020,10 +17240,6 @@ t-b9243392 = הבדיקה בוטלה: { $n } תוצאות
 # pt: Verificação concluída: nada a melhorar
 # tr: הבדיקה הושלמה: אין מה לשפר
 t-e6796faf = הבדיקה הושלמה: אין מה לשפר
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: הבדיקה הושלמה: {n} תוצאות לבדיקה
-t-72e74ebd = הבדיקה הושלמה: { $n } תוצאות לבדיקה
 
 # pt: {n} aceito(s)
 # tr: {n} אושרו

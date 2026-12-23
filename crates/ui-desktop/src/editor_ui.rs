@@ -162,7 +162,7 @@ impl Casca {
             .filter(|p| editor::editavel(p))
             .collect();
         if caminhos.is_empty() {
-            self.avisar(tr!("Estes arquivos não guardam informações que dê para editar"), true);
+            self.recusar(tr!("Estes arquivos não guardam informações que dê para editar"));
             return;
         }
         let varias = caminhos.len() > 1;
@@ -238,7 +238,7 @@ impl Casca {
             Some((b, mime))
         });
         let Some((dados, mime)) = boa else {
-            self.avisar(tr!("Use uma imagem JPEG ou PNG de até 20 MB"), true);
+            self.recusar(tr!("Use uma imagem JPEG ou PNG de até 20 MB"));
             return;
         };
         if let Some(e) = self.editor.as_mut() {

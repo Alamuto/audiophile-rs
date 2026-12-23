@@ -702,6 +702,7 @@ impl Motor {
                             trf!("Faixas convertidas: {n}. Não deram certo: {f}", n = n, f = falhas)
                         },
                         warn: falhas > 0,
+                        about: core_model::NoticeAbout::Outputs,
                     });
                 }
                 if *n > 0 {
@@ -721,6 +722,7 @@ impl Motor {
                         title: trf!("Saída {p}: conversão pausada", p = nome),
                         message: e.clone(),
                         warn: true,
+                        about: core_model::NoticeAbout::Outputs,
                     });
                 }
             }

@@ -1212,10 +1212,6 @@ t-32f0ffc4 = Ayırıcılar (aralarında bir boşluk)
 # tr: Uygulamayı son kullanılanlardan kaydırmak müziği durdurur
 t-27c7e1a1 = Uygulamayı son kullanılanlardan kaydırmak müziği durdurur
 
-# pt: Tirar {caminho}
-# tr: {caminho} yolunu kaldır
-t-effc6602 = { $caminho } yolunu kaldır
-
 # pt: Tocadas há pouco primeiro
 # tr: Önce yakın zamanda çalınanlar
 t-3d5b33d7 = Önce yakın zamanda çalınanlar
@@ -2844,10 +2840,6 @@ t-4aef7c35 = Güvenilen
 # tr: Geçmiş
 t-c8fb2150 = Geçmiş
 
-# pt: Hoje
-# tr: Bugün
-t-22ee0759 = Bugün
-
 # pt: ID copiado
 # tr: Kimlik kopyalandı
 t-60450e5d = Kimlik kopyalandı
@@ -2867,10 +2859,6 @@ t-c2416d13 = Bu cihazın adı
 # pt: O que você ouviu, por dia
 # tr: Güne göre dinledikleriniz
 t-470f1941 = Güne göre dinledikleriniz
-
-# pt: Ontem
-# tr: Dün
-t-0bf5e492 = Dün
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: İstekler, eşitleme ve PC denetimi
@@ -4752,6 +4740,10 @@ t-6aac764b = Ctrl E
 # tr: Ctrl J
 t-67ac7192 = Ctrl J
 
+# pt: Ctrl N
+# tr: Ctrl N
+t-63ac6b46 = Ctrl N
+
 # pt: Ctrl R
 # tr: Ctrl R
 t-7fac975a = Ctrl R
@@ -4907,6 +4899,10 @@ t-43475c93 = Şu an bir şey çalmıyor.
 # pt: Nome
 # tr: Ad
 t-20569a90 = Ad
+
+# pt: Notificações
+# tr: Bildirimler
+t-48b74a06 = Bildirimler
 
 # pt: Nova lista inteligente
 # tr: Yeni akıllı liste
@@ -7188,6 +7184,198 @@ t-ecb0d9b8 = Yalnızca dosya adı
 # pt: {a0} liberados
 # tr: {a0} boşaltıldı
 t-02b3a84d = { $a0 } boşaltıldı
+
+# pt: Abrir {onde}
+# tr: Aç: {onde}
+t-b07b7db3 = Aç: { $onde }
+
+# pt: Aplicativo
+# tr: Uygulama
+t-1504faeb = Uygulama
+
+# pt: Discos novos de quem você acompanha
+# tr: Takip ettiklerinin yeni albümleri
+t-00f69c8b = Takip ettiklerinin yeni albümleri
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Biten veya başarısız olan indirmeler ve istek listesinde bulunanlar
+t-ceec6a8f = Biten veya başarısız olan indirmeler ve istek listesinde bulunanlar
+
+# pt: Este pedido não está mais na Esteira
+# tr: Bu istek artık İşlem hattında değil
+t-3a141a8c = Bu istek artık İşlem hattında değil
+
+# pt: Estou cuidando do seu relato
+# tr: Bildiriminle ilgileniyorum
+t-0de11bdb = Bildiriminle ilgileniyorum
+
+# pt: Hoje
+# tr: Bugün
+t-22ee0759 = Bugün
+
+# pt: Há {a0} dias
+# tr: {a0} gün önce
+t-272ca9dd = { $a0 } gün önce
+
+# pt: Lançamentos
+# tr: Çıkanlar
+t-15a8c023 = Çıkanlar
+
+# pt: Mensagens
+# tr: Mesajlar
+t-6720b59c = Mesajlar
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Sen başka bir ekrandayken gelen mesajlar
+t-4d72c2d0 = Sen başka bir ekrandayken gelen mesajlar
+
+# pt: Músicas
+# tr: Şarkılar
+t-41af9026 = Şarkılar
+
+# pt: Notificação dispensada
+# tr: Bildirim kaldırıldı
+t-525561af = Bildirim kaldırıldı
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: İşlem hattının getirdikleri, başarısız olanlar ve seni bekleyenler
+t-a99d0c49 = İşlem hattının getirdikleri, başarısız olanlar ve seni bekleyenler
+
+# pt: Ontem
+# tr: Dün
+t-0bf5e492 = Dün
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Eşleştirme, telefona giden şarkılar ve sorunlar
+t-985dd629 = Eşleştirme, telefona giden şarkılar ve sorunlar
+
+# pt: Plugins que falharam
+# tr: Başarısız olan eklentiler
+t-01539a1e = Başarısız olan eklentiler
+
+# pt: Seu relato foi resolvido
+# tr: Raporun çözüldü
+t-e89496f0 = Raporun çözüldü
+
+# pt: Um relato seu foi recusado
+# tr: Raporlarından biri reddedildi
+t-5699ced9 = Raporlarından biri reddedildi
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrol tamamlandı: incelenecek {n} sonuç
+t-72e74ebd = Kontrol tamamlandı: incelenecek { $n } sonuç
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Kontroller, dönüştürmeler, sahte FLAC ve sorunlu klasörler
+t-1e6d0f6d = Kontroller, dönüştürmeler, sahte FLAC ve sorunlu klasörler
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Yeni sürüm, yanıtlanan raporlar ve diğer hatalar
+t-4c32fffe = Yeni sürüm, yanıtlanan raporlar ve diğer hatalar
+
+# pt: Versão {v} disponível
+# tr: {v} sürümü hazır
+t-e0a69c4e = { $v } sürümü hazır
+
+# pt: aparelho quer entrar
+# tr: cihaz katılmak istiyor
+t-bb46dff2 = cihaz katılmak istiyor
+
+# pt: aparelhos querem entrar
+# tr: cihaz katılmak istiyor
+t-8a7b9f7f = cihaz katılmak istiyor
+
+# pt: download falhou
+# tr: indirme başarısız oldu
+t-dc81f46a = indirme başarısız oldu
+
+# pt: download terminou
+# tr: indirme bitti
+t-f9a3766e = indirme bitti
+
+# pt: downloads falharam
+# tr: indirme başarısız oldu
+t-007f74de = indirme başarısız oldu
+
+# pt: downloads terminaram
+# tr: indirme bitti
+t-4eb38612 = indirme bitti
+
+# pt: mensagem nova no Soulseek
+# tr: yeni Soulseek mesajı
+t-dde07ace = yeni Soulseek mesajı
+
+# pt: mensagens novas no Soulseek
+# tr: yeni Soulseek mesajı
+t-d02b63e9 = yeni Soulseek mesajı
+
+# pt: música chegou
+# tr: şarkı geldi
+t-6553a198 = şarkı geldi
+
+# pt: música foi para o aparelho
+# tr: şarkı cihaza gitti
+t-0b46f9d8 = şarkı cihaza gitti
+
+# pt: música não tocou
+# tr: şarkı çalmadı
+t-58543e84 = şarkı çalmadı
+
+# pt: músicas chegaram
+# tr: şarkı geldi
+t-2cd56e08 = şarkı geldi
+
+# pt: músicas foram para o aparelho
+# tr: şarkı cihaza gitti
+t-021352d4 = şarkı cihaza gitti
+
+# pt: músicas não tocaram
+# tr: şarkı çalmadı
+t-9ad29b74 = şarkı çalmadı
+
+# pt: notificação dispensada
+# tr: bildirim kaldırıldı
+t-78ec788f = bildirim kaldırıldı
+
+# pt: notificações dispensadas
+# tr: bildirim kaldırıldı
+t-5e0b2a9f = bildirim kaldırıldı
+
+# pt: pedido espera você
+# tr: istek seni bekliyor
+t-695ae5fb = istek seni bekliyor
+
+# pt: pedido não deu certo
+# tr: istek başarısız oldu
+t-9724221c = istek başarısız oldu
+
+# pt: pedidos esperam você
+# tr: istek seni bekliyor
+t-25f6afbd = istek seni bekliyor
+
+# pt: pedidos não deram certo
+# tr: istek başarısız oldu
+t-6e6ac9e4 = istek başarısız oldu
+
+# pt: problema na coleção
+# tr: koleksiyon sorunu
+t-72163226 = koleksiyon sorunu
+
+# pt: problemas na coleção
+# tr: koleksiyon sorunu
+t-3a3ec113 = koleksiyon sorunu
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} ve {n} tane daha
+t-0270b66e = { $nomes } ve { $n } tane daha
+
+# pt: {nome} pareado
+# tr: {nome} eşleştirildi
+t-def64682 = { $nome } eşleştirildi
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} kez)
+t-4658bc0e = { $titulo } ({ $n } kez)
 
 # pt: Amarelo claro, quente e macio
 # tr: Açık sarı, sıcak ve yumuşak
@@ -9673,6 +9861,14 @@ t-c286c4a1 = Ayırıcı içeren ama tek sanatçı olan adlar (Simon & Garfunkel)
 # tr: Notlar
 t-f7e6fb46 = Notlar
 
+# pt: Notificações do Windows e das conversas
+# tr: Windows ve sohbet bildirimleri
+t-a3badb0f = Windows ve sohbet bildirimleri
+
+# pt: Notificações no sino
+# tr: Zildeki bildirimler
+t-1b9b9270 = Zildeki bildirimler
+
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Ön yükseltmeyle bile tepe seviyesinin üst sınırı aşmasına asla izin vermez
 t-027fee1d = Ön yükseltmeyle bile tepe seviyesinin üst sınırı aşmasına asla izin vermez
@@ -9961,6 +10157,10 @@ t-d40c0ffc = Q
 # tr: Saniyedeki kare
 t-05da61e8 = Saniyedeki kare
 
+# pt: Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+# tr: Hangi mesajların haber vereceği, ses ve Windows bildirimi Soulseek bölümünde
+t-728f2b29 = Hangi mesajların haber vereceği, ses ve Windows bildirimi Soulseek bölümünde
+
 # pt: Qualidade para o celular
 # tr: Telefon için kalite
 t-c563844e = Telefon için kalite
@@ -10157,6 +10357,10 @@ t-02fe62f7 = Çıkar
 # tr: Koleksiyondan çıkar
 t-a9869760 = Koleksiyondan çıkar
 
+# pt: Tirar {caminho}
+# tr: {caminho} yolunu kaldır
+t-effc6602 = { $caminho } yolunu kaldır
+
 # pt: Toque e mouse
 # tr: Dokunma ve fare
 t-2d6e074d = Dokunma ve fare
@@ -10248,10 +10452,6 @@ t-43ac7f0e = Sürüm { $a0 } · Rust ile yeniden yazım
 # pt: Versão {v}
 # tr: Sürüm {v}
 t-a007f07a = Sürüm { $v }
-
-# pt: Versão {v} disponível
-# tr: {v} sürümü hazır
-t-e0a69c4e = { $v } sürümü hazır
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Daha erken gelen ve hata içerebilen test sürümleri
@@ -10352,6 +10552,10 @@ t-877c7115 = kanal çifti başına kbps; 160 hemen herkes için şeffaftır
 # pt: na lateral
 # tr: kenar çubuğunda
 t-b897a917 = kenar çubuğunda
+
+# pt: notificações sino avisos
+# tr: bildirimler zil uyarılar
+t-c7b08ce6 = bildirimler zil uyarılar
 
 # pt: não está acessível agora (disco desligado?); as faixas ficam como estavam
 # tr: şu an erişilemiyor (disk kapalı mı?); parçalar olduğu gibi kalır
@@ -11693,6 +11897,38 @@ t-41ad0573 = { $a0 } · fazlalık yok
 # tr: {a0} · {a1} koleksiyondan çıkan şarkılardan
 t-7873fddd = { $a0 } · { $a1 } koleksiyondan çıkan şarkılardan
 
+# pt: Esteira · {n} andando
+# tr: İşlem hattı · {n} sürüyor
+t-68c312e4 = İşlem hattı · { $n } sürüyor
+
+# pt: Mostrar mais
+# tr: Daha fazla göster
+t-d9f6a0cb = Daha fazla göster
+
+# pt: Nada novo por aqui
+# tr: Burada yeni bir şey yok
+t-6eccd7c0 = Burada yeni bir şey yok
+
+# pt: Nova
+# tr: Yeni
+t-043c2aff = Yeni
+
+# pt: O que chegou, o que falhou e o que espera você. Ficam por 30 dias.
+# tr: Gelenler, başarısız olanlar ve seni bekleyenler. 30 gün saklanır.
+t-9be3be66 = Gelenler, başarısız olanlar ve seni bekleyenler. 30 gün saklanır.
+
+# pt: Opções
+# tr: Seçenekler
+t-2dc5e1b4 = Seçenekler
+
+# pt: Quando uma música chegar, um download falhar, um aparelho pedir para entrar ou sair um disco de quem você acompanha, aparece aqui.
+# tr: Bir şarkı geldiğinde, bir indirme başarısız olduğunda, bir cihaz katılmak istediğinde veya takip ettiğin birinin albümü çıktığında burada görünür.
+t-3072bc50 = Bir şarkı geldiğinde, bir indirme başarısız olduğunda, bir cihaz katılmak istediğinde veya takip ettiğin birinin albümü çıktığında burada görünür.
+
+# pt: Todas
+# tr: Tümü
+t-ddc067a0 = Tümü
+
 # pt: Arquivo
 # tr: Dosya
 t-e7d400cc = Dosya
@@ -12137,10 +12373,6 @@ t-bfafd8bf = Bulunamayanların hepsini çıkar
 # tr: Titãs - Epitáfio
 t-1c969a74 = Titãs - Epitáfio
 
-# pt: Todas
-# tr: Tümü
-t-ddc067a0 = Tümü
-
 # pt: Todas as faixas
 # tr: Tüm parçalar
 t-52df57c8 = Tüm parçalar
@@ -12513,10 +12745,6 @@ t-44b4a529 = Ayarlar'da, Eklentiler bölümünden bir tane kurun veya açın.
 # tr: Mevcut sözler
 t-c2e93976 = Mevcut sözler
 
-# pt: Músicas
-# tr: Şarkılar
-t-41af9026 = Şarkılar
-
 # pt: Nenhum plugin ligado achou isto.
 # tr: Açık eklentilerden hiçbiri bunu bulamadı.
 t-47e4e7ce = Açık eklentilerden hiçbiri bunu bulamadı.
@@ -12608,10 +12836,6 @@ t-49681e5b = En çok dinlenen
 # pt: Melhor qualidade
 # tr: En iyi kalite
 t-2fe60c00 = En iyi kalite
-
-# pt: Mostrar mais
-# tr: Daha fazla göster
-t-d9f6a0cb = Daha fazla göster
 
 # pt: Nada repetido
 # tr: Yinelenen yok
@@ -14313,10 +14537,6 @@ t-5f16dcb5 = Hiç kimse
 # tr: Bilgisayarın saatiyle
 t-7e3129d6 = Bilgisayarın saatiyle
 
-# pt: Notificações
-# tr: Bildirimler
-t-48b74a06 = Bildirimler
-
 # pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
 # tr: Veri klasöründe kişi başına bir dosyada (Nicotine+ biçimi)
 t-bff69567 = Veri klasöründe kişi başına bir dosyada (Nicotine+ biçimi)
@@ -15465,10 +15685,6 @@ t-304ee1f6 = Yardım
 # tr: Soulseek arkadaşları ve sohbetleri (Ctrl 0)
 t-e317e658 = Soulseek arkadaşları ve sohbetleri (Ctrl 0)
 
-# pt: Atividade: downloads e Esteira (Ctrl E)
-# tr: Etkinlik: indirmeler ve PC işlem hattı (Ctrl E)
-t-f17653a2 = Etkinlik: indirmeler ve PC işlem hattı (Ctrl E)
-
 # pt: Configurações (Ctrl ,)
 # tr: Ayarlar (Ctrl ,)
 t-b895928b = Ayarlar (Ctrl ,)
@@ -15488,6 +15704,10 @@ t-92de8eee = Geri bildirim: bir sorunu bildirmek veya öneride bulunmak
 # pt: Mais abas
 # tr: Daha fazla sekme
 t-4609f34e = Daha fazla sekme
+
+# pt: Notificações (Ctrl N)
+# tr: Bildirimler (Ctrl N)
+t-127903c8 = Bildirimler (Ctrl N)
 
 # pt: Você: ferramentas, Tutorial e Feedback
 # tr: Sen: araçlar, Eğitim ve Geri bildirim
@@ -17020,10 +17240,6 @@ t-b9243392 = Kontrol iptal edildi: { $n } sonuç
 # pt: Verificação concluída: nada a melhorar
 # tr: Kontrol tamamlandı: iyileştirilecek bir şey yok
 t-e6796faf = Kontrol tamamlandı: iyileştirilecek bir şey yok
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Kontrol tamamlandı: incelenecek {n} sonuç
-t-72e74ebd = Kontrol tamamlandı: incelenecek { $n } sonuç
 
 # pt: {n} aceito(s)
 # tr: {n} kabul edildi

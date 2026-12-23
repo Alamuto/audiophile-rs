@@ -283,7 +283,8 @@ impl Casca {
     fn falhou_trecho(&mut self, caminho: &Path, mensagem: &str) {
         self.parar_trecho(true);
         let detalhe = format!("{}: {mensagem}", caminho.display());
-        self.avisar_com_detalhe(erro_ao_tocar(Some(caminho)), Some(detalhe), true);
+        self.notificar_nao_tocou(crate::app::nome_do_arquivo(Some(caminho)));
+        self.mostrar_aviso(erro_ao_tocar(Some(caminho)), Some(detalhe), true);
     }
 
     /// Para o trecho. `voltar`: a fila volta a tocar, se tocava antes dele; senão fica pausada onde estava.

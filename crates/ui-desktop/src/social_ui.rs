@@ -438,7 +438,7 @@ impl Casca {
                 }
             }
             Evento::SalaRecusada { sala } => {
-                self.avisar(trf!("A sala {sala} é privada de outra pessoa", sala = sala), true);
+                self.recusar(trf!("A sala {sala} é privada de outra pessoa", sala = sala));
                 self.tocar_som(Som::Erro);
             }
             Evento::SalaMensagem {
@@ -471,6 +471,9 @@ impl Casca {
                 if (!vendo || self.janela_fora()) && !nossa {
                     let previa: String = texto.chars().take(80).collect();
                     let alvo = format!("sala:{sala}");
+                    if (mencao && n.mencao_sala) || n.sala {
+                        self.notificar_mensagem(format!("{sala} · {usuario}: {previa}"), alvo.clone());
+                    }
                     if mencao && n.mencao_sala {
                         self.avisar(
                             trf!("{usuario} citou você em {sala}", usuario = usuario, sala = sala),
@@ -556,6 +559,7 @@ impl Casca {
                     && (n.mensagem_privada || (mencao && n.mencao_privada))
                 {
                     let previa: String = texto.chars().take(80).collect();
+                    self.notificar_mensagem(format!("{usuario}: {previa}"), format!("privada:{usuario}"));
                     self.avisar(format!("{usuario}: {previa}"), false);
                     self.notificar_windows(&usuario, &previa, &format!("privada:{usuario}"));
                     self.som_slsk(if mencao { Som::Atencao } else { Som::Chegou });
@@ -752,13 +756,13 @@ impl Casca {
             return Some(texto);
         }
         let Some(f) = self.atual.as_ref() else {
-            self.avisar(tr!("Nada tocando agora para anunciar"), true);
+            self.recusar(tr!("Nada tocando agora para anunciar"));
             self.tocar_som(Som::Atencao);
             return None;
         };
         let s = crate::slsk_cfg::np_de(&self.motor.config().soulseek.tocando_agora.formato, f);
         if s.is_empty() {
-            self.avisar(tr!("O modelo do /np ficou vazio para esta faixa"), true);
+            self.recusar(tr!("O modelo do /np ficou vazio para esta faixa"));
             return None;
         }
         Some(s)
@@ -846,7 +850,7 @@ impl Casca {
                     return;
                 }
                 if !conectado {
-                    self.avisar(tr!("Conecte ao Soulseek para entrar numa sala"), true);
+                    self.recusar(tr!("Conecte ao Soulseek para entrar numa sala"));
                     return;
                 }
                 self.social.esperando_sala = Some(nome.clone());
@@ -950,7 +954,7 @@ impl Casca {
                     return;
                 }
                 if !conectado {
-                    self.avisar(tr!("Conecte ao Soulseek para mandar mensagens"), true);
+                    self.recusar(tr!("Conecte ao Soulseek para mandar mensagens"));
                     return;
                 }
                 let Some(texto) = self.expandir_np(texto) else { return };

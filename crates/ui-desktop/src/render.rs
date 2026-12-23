@@ -45,6 +45,7 @@ mod inicio;
 pub(crate) mod lateral;
 mod mini;
 mod nomes;
+mod notificacoes;
 mod paginas;
 pub(crate) mod playlists;
 mod plugins;
@@ -592,6 +593,7 @@ impl Casca {
             Tela::Plugins => self.tela_plugins(p, v, cx),
             Tela::Repetidas => self.tela_repetidas(p, v, cx),
             Tela::Verificacoes => self.tela_verificacoes(p, v, cx),
+            Tela::Notificacoes => self.tela_notificacoes(p, v, cx),
             Tela::Guia => self.tela_guia(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
@@ -2453,6 +2455,9 @@ impl Render for Casca {
                         return;
                     }
                 }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.notificacoes_tecla(&k.key, ctrl, w, cx) {
+                    return;
+                }
                 if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.repetidas_tecla(&k.key, ctrl, w, cx) {
                     return;
                 }
@@ -2548,6 +2553,7 @@ impl Render for Casca {
                     (true, "r") => Acao::CiclarRepetir,
                     (true, ",") => Acao::Ir(Tela::Config),
                     (true, "e") => Acao::Ir(Tela::Esteira),
+                    (true, "n") => Acao::Ir(Tela::Notificacoes),
                     (true, "d") => Acao::Ir(Tela::Aparelhos),
                     (true, n @ ("1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "0")) => {
                         // Ctrl 1 a 3: as abas fixas; 4 a 0: as telas da Biblioteca, Soulseek e Comunidade

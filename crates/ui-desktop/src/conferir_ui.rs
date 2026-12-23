@@ -55,7 +55,7 @@ impl Casca {
                 );
                 self.buscar_arquivo_no_slsk(um, window, cx);
             } else {
-                self.avisar(falta, true);
+                self.recusar(falta);
             }
             return;
         }
