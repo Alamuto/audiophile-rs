@@ -1319,7 +1319,10 @@ impl Nucleo {
             .conns
             .iter()
             .filter(|(_, c)| c.tipo == Some(Tipo::P) && c.andamento.ociosa(prazo))
-            .map(|(id, _)| *id)
+            .map(|(id, c)| {
+                debug!("conexão {id}: parada há {:?}, fechada", c.andamento.parada_ha());
+                *id
+            })
             .collect();
         for id in ociosas {
             self.fechar(id);

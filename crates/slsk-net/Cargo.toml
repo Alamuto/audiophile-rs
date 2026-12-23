@@ -18,3 +18,7 @@ socket2 = "0.6"
 fastrand = "2"
 tracing = "0.1"
 igd-next = { version = "0.18", default-features = false, features = ["aio_tokio"] }
+
+[dev-dependencies]
+# por que a rede fechou uma conexão, na saída do teste que falhou
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt"] }

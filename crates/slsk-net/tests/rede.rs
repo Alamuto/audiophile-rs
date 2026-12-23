@@ -544,17 +544,38 @@ async fn lista_lenta_chega_inteira() {
 /// O par lê a nossa lista devagar e, no meio, pede outra coisa pela mesma conexão.
 #[tokio::test]
 async fn lista_lenta_sai_inteira_e_a_conexao_segue_ouvindo() {
+    // por que a conexão fechou, se o teste falhar
+    let _registro = tracing::subscriber::set_default(
+        tracing_subscriber::fmt()
+            .with_max_level(tracing::Level::DEBUG)
+            .with_test_writer()
+            .finish(),
+    );
+    // antes de abrir a conexão: montar a lista prende a única thread do teste (1 s num PC bom, mais de `PRAZO` no
+    // CI), e a rede, que roda nela, acharia a conexão parada antes de receber o envio
+    let l = lista(3 << 20);
+    let q = Par::from(l.clone()).quadro();
     let fs = ServidorFalso::iniciar().await.unwrap();
     let (mut a, porta) = ana_apressada(&fs).await;
     let mut s = bia_na_mao(&mut a, porta).await;
-    let l = lista(3 << 20);
-    let q = Par::from(l.clone()).quadro();
+    let t = std::time::Instant::now();
     a.rede.par("bia", l);
     let mut lido = vec![0u8; q.len()];
     let pedaco = q.len() / 30 + 1;
     let mut n = 0;
     for (i, p) in lido.chunks_mut(pedaco).enumerate() {
-        s.read_exact(p).await.expect("cortada no meio da lista");
+        let mut do_pedaco = 0;
+        while do_pedaco < p.len() {
+            match s.read(&mut p[do_pedaco..]).await {
+                Ok(b) if b > 0 => do_pedaco += b,
+                fim => panic!(
+                    "cortada no pedaço {i} de 30, com {} de {} bytes, {:?} depois do envio: {fim:?}",
+                    n + do_pedaco,
+                    q.len(),
+                    t.elapsed()
+                ),
+            }
+        }
         n += p.len();
         if i == 25 {
             s.write_all(&Par::from(UserInfoRequest {}).quadro()).await.unwrap();
@@ -615,12 +636,13 @@ async fn gotejo_fecha() {
 /// Quem pede a nossa lista e não lê não segura a conexão nem a memória dela.
 #[tokio::test]
 async fn quem_nao_le_a_lista_perde_a_conexao() {
+    // bem mais do que cabe nos buffers dos dois lados (256 KiB no envio, 16 KiB na recepção); montada antes de
+    // abrir a conexão, que senão pararia enquanto isso
+    let l = lista(1 << 20);
+    let total = Par::from(l.clone()).quadro().len();
     let fs = ServidorFalso::iniciar().await.unwrap();
     let (mut a, porta) = ana_apressada(&fs).await;
     let mut s = bia_na_mao(&mut a, porta).await;
-    // bem mais do que cabe nos buffers dos dois lados (256 KiB no envio, 16 KiB na recepção)
-    let l = lista(1 << 20);
-    let total = Par::from(l.clone()).quadro().len();
     a.rede.par("bia", l);
     // sem ler nada, até a conexão cair: uma pausa fixa não serve, porque com a máquina cheia o envio começa tarde.
     // Os pedidos também mostram que falar não segura a conexão de quem não lê

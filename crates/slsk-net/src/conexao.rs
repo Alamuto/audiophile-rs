@@ -69,7 +69,11 @@ impl Andamento {
 
     /// Nada chega há mais de `prazo` e nada está saindo (o envio tem o prazo dele).
     pub fn ociosa(&self, prazo: Duration) -> bool {
-        !self.enviando.load(Ordering::Relaxed) && self.ultimo.trava().elapsed() > prazo
+        !self.enviando.load(Ordering::Relaxed) && self.parada_ha() > prazo
+    }
+
+    pub fn parada_ha(&self) -> Duration {
+        self.ultimo.trava().elapsed()
     }
 }
 
@@ -129,12 +133,16 @@ pub(crate) fn iniciar(
             match r {
                 Ok(true) => {}
                 Ok(false) => {
+                    tracing::debug!("conexão {id}: o par não lê o que mandamos, fechada");
                     // o par não lê: descarta o que ficou no buffer em vez de esperar por ele
                     let _ = socket2::SockRef::from(escreve.as_ref()).set_linger(Some(Duration::ZERO));
                     let _ = avisos_escreve.send(Aviso::Fechou { id });
                     return;
                 }
-                Err(_) => break,
+                Err(e) => {
+                    tracing::debug!("conexão {id}: envio acabou: {e}");
+                    break;
+                }
             }
         }
         let _ = escreve.shutdown().await;
@@ -162,7 +170,8 @@ pub(crate) fn iniciar(
                         return;
                     }
                 }
-                Err(_) => {
+                Err(e) => {
+                    tracing::debug!("conexão {id}: leitura acabou: {e}");
                     let _ = avisos.send(Aviso::Fechou { id });
                     return;
                 }
