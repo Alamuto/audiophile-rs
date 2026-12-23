@@ -2690,6 +2690,9 @@ impl Render for Casca {
         if let Some(c) = self.guia_acomp_vista(&v, (largura, altura), esquerda, lay.barra_em_cima, cx) {
             raiz = raiz.child(c);
         }
+        if let Some(c) = self.guia_dica_vista(&v, lay.barra_em_cima, cx) {
+            raiz = raiz.child(c);
+        }
         if let Some(c) = voo {
             raiz = raiz.child(c);
         }

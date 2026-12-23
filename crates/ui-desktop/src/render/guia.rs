@@ -26,10 +26,8 @@ fn g(a: AcaoGuia) -> Acao {
 
 fn titulo(p: Passo) -> &'static str {
     match p {
-        Passo::Spotify => tr!("Trazer do Spotify"),
-        Passo::Conta => tr!("De onde vem a música"),
-        Passo::Compartilhar => tr!("Compartilhar no Soulseek"),
-        Passo::Baixar => tr!("Primeiro download"),
+        Passo::Musica => tr!("Sua música"),
+        Passo::Tocar => tr!("Tocar a primeira"),
         Passo::Celular => tr!("Ouvir no celular"),
     }
 }
@@ -37,18 +35,8 @@ fn titulo(p: Passo) -> &'static str {
 /// Por que vale a pena, em uma frase.
 fn porque(p: Passo) -> &'static str {
     match p {
-        Passo::Spotify => tr!("Assim você começa com as suas curtidas e playlists, e não do zero."),
-        Passo::Conta => {
-            tr!(
-                "O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois."
-            )
-        }
-        Passo::Compartilhar => {
-            tr!(
-                "A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha."
-            )
-        }
-        Passo::Baixar => tr!("Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona."),
+        Passo::Musica => tr!("O app toca arquivos: os seus, ou os que ele baixar para você."),
+        Passo::Tocar => tr!("O som sai como está no arquivo, sem nada no meio."),
         Passo::Celular => tr!("O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve."),
     }
 }
@@ -56,18 +44,10 @@ fn porque(p: Passo) -> &'static str {
 /// O que fazer quando não dá.
 fn se_nao_der(p: Passo) -> &'static str {
     match p {
-        Passo::Spotify => tr!("O arquivo não apareceu? Solte-o em cima da tela do Spotify."),
-        Passo::Conta => {
-            tr!(
-                "O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca."
-            )
+        Passo::Musica => {
+            tr!("Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.")
         }
-        Passo::Compartilhar => {
-            tr!("Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.")
-        }
-        Passo::Baixar => {
-            tr!("Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.")
-        }
+        Passo::Tocar => tr!("Não tocou? Veja o volume e a saída de som, no canto da barra de baixo."),
         Passo::Celular => {
             tr!("Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.")
         }
@@ -76,10 +56,8 @@ fn se_nao_der(p: Passo) -> &'static str {
 
 fn topico_do(p: Passo) -> Topico {
     match p {
-        Passo::Spotify => Topico::Equivalencias,
-        Passo::Conta => Topico::Plugins,
-        Passo::Compartilhar => Topico::Soulseek,
-        Passo::Baixar => Topico::Resultados,
+        Passo::Musica => Topico::Ideia,
+        Passo::Tocar => Topico::Equivalencias,
         Passo::Celular => Topico::Ouvir,
     }
 }
@@ -104,9 +82,9 @@ impl Casca {
         let topo = Self::cabecalho(
             tr!("Tutorial"),
             if pronto {
-                tr!("Você já fez os cinco passos. Dá para rever qualquer um quando quiser.")
+                tr!("Pronto. Dá para rever qualquer passo quando quiser.")
             } else {
-                tr!("Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.")
+                tr!("Até a primeira música tocar. O app marca sozinho o que já está feito.")
             },
             v,
         );
@@ -365,31 +343,17 @@ impl Casca {
             .flex_col()
             .gap(px(12.0))
             .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(porque(q)))
-            .when(q == Passo::Baixar, |d| d.child(self.guia_caminho(f, v)))
+            .when(q == Passo::Musica && !sit.resolvido() && f.tem_fonte(), |d| {
+                d.child(self.guia_caminho(f, v))
+            })
             .child(self.guia_estado(tom, &frase, v, cx))
             .when(n_botoes > 0, |d| d.child(acoes))
-            .when(!sit.resolvido() && !(q == Passo::Celular && f.do_banco.pareados > 0), |d| {
+            .when(!sit.resolvido(), |d| {
                 d.child(
                     tipo(div(), t().tipo.caption)
                         .text_color(v.tenue())
                         .child(se_nao_der(q)),
                 )
-            })
-            .when(q == Passo::Celular && f.do_banco.pareados > 0, |d| {
-                d.child(Self::guia_dica(
-                    "list-checks",
-                    tr!(
-                        "No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado."
-                    ),
-                    v,
-                ))
-                .child(Self::guia_dica(
-                    "wifi-off",
-                    tr!(
-                        "Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app."
-                    ),
-                    v,
-                ))
             })
             .child(div().flex().child(saiba))
     }
@@ -748,35 +712,29 @@ impl Casca {
         let estado = self.guia_estado(tom, &frase, v, cx);
         // só o que se faz noutro lugar: o botão desta tela já está à vista
         let aqui = self.tela;
-        let acao = self
+        let acoes: Vec<_> = self
             .guia_botoes(q, &f)
             .into_iter()
-            .take(1)
-            .find(|b| !matches!(&b.acao, Acao::Guia(AcaoGuia::Ir(_, d)) if d.tela() == aqui));
+            .filter(|b| !matches!(&b.acao, Acao::Guia(AcaoGuia::Ir(_, d)) if d.tela() == aqui))
+            .take(2)
+            .collect();
         let mut pe = div().flex().flex_wrap().items_center().gap(px(12.0));
         if sit == Situacao::Feito {
-            let rotulo = if f.completo() {
-                tr!("Ver o tutorial")
+            let (rotulo, acao) = if f.completo() {
+                (tr!("Ver o tutorial"), AcaoGuia::Abrir)
             } else {
-                tr!("Próximo passo")
+                (tr!("Próximo passo"), AcaoGuia::Seguir)
             };
-            pe = pe.child(self.botao(
-                "guia_a_seguir",
-                Some("arrow-right"),
-                rotulo,
-                true,
-                v,
-                cx,
-                g(AcaoGuia::Abrir),
-            ));
+            pe = pe.child(self.botao("guia_a_seguir", Some("arrow-right"), rotulo, true, v, cx, g(acao)));
         } else {
-            if let Some(b) = acao {
-                pe = pe.child(self.botao("guia_a_fazer", Some(b.icone), b.rotulo, true, v, cx, b.acao));
+            for (i, b) in acoes.into_iter().enumerate() {
+                let id = if i == 0 { "guia_a_fazer" } else { "guia_a_outro" };
+                pe = pe.child(self.botao(id, Some(b.icone), b.rotulo, i == 0, v, cx, b.acao));
             }
             pe = pe.child(self.guia_link(
                 "guia_a_volta",
-                "arrow-left",
-                tr!("Voltar ao tutorial"),
+                "list-checks",
+                tr!("Ver os passos"),
                 g(AcaoGuia::Abrir),
                 v,
                 cx,
@@ -880,6 +838,38 @@ impl Casca {
         )
     }
 
+    /// A dica da primeira visita, no canto de baixo à direita (o cartão que acompanha fica à esquerda).
+    pub(super) fn guia_dica_vista(&mut self, v: &V, barra_em_cima: bool, cx: &mut Context<Self>) -> Option<AnyElement> {
+        if self.capa_cheia || self.listas.dialogo.is_some() {
+            return None;
+        }
+        let (icone, texto) = self.guia_dica_agora()?;
+        let ok = self.botao("dica_ok", None, tr!("Entendi"), false, v, cx, g(AcaoGuia::DicaVista));
+        let aviso = self.aviso.as_ref().is_some_and(|a| a.mola.alvo > 0.0);
+        let base = if barra_em_cima { 16.0 } else { ALTURA_BARRA + 16.0 };
+        Some(
+            div()
+                .id("dica")
+                .absolute()
+                .right(px(20.0))
+                .bottom(px(base + if aviso { 96.0 } else { 0.0 }))
+                .w(px(LARGURA_ACOMP))
+                .p(px(14.0))
+                .rounded(px(t().raio.card))
+                .bg(hsla(v.p.surface_overlay))
+                .border_1()
+                .border_color(v.borda())
+                .shadow(sombra(3, self.escuro()))
+                .occlude()
+                .flex()
+                .flex_col()
+                .gap(px(10.0))
+                .child(Self::guia_dica(icone, texto, v))
+                .child(div().flex().justify_end().child(ok))
+                .into_any_element(),
+        )
+    }
+
     // ------------------------------------------------------------------ o destaque
 
     /// O anel em volta do alvo: pulsa devagar (parado no movimento reduzido).
@@ -947,7 +937,7 @@ impl Casca {
         let texto = if feitos > 0 {
             trf!("Você já fez {a} de {b} passos do tutorial.", a = feitos, b = total)
         } else {
-            tr!("O tutorial leva você da primeira busca até a música no celular.").to_owned()
+            tr!("O tutorial leva você até a primeira música tocando.").to_owned()
         };
         div()
             .p(px(18.0))
@@ -976,76 +966,6 @@ impl Casca {
             .child(div().flex().flex_none().gap(px(8.0)).child(nao).child(sim))
     }
 
-    /// O último passo das boas-vindas: o convite.
-    pub(super) fn bv_guia(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let mut lista = div().flex().flex_col().gap(px(10.0));
-        for (i, q) in Passo::TODOS.into_iter().enumerate() {
-            lista = lista.child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px(12.0))
-                    .child(
-                        tipo(div(), t().tipo.caption)
-                            .size(px(24.0))
-                            .flex_none()
-                            .rounded_full()
-                            .bg(v.ac_a(0.14))
-                            .text_color(v.ac())
-                            .font_weight(peso(700.0))
-                            .flex()
-                            .items_center()
-                            .justify_center()
-                            .child((i + 1).to_string()),
-                    )
-                    .child(tipo(div(), t().tipo.body).child(titulo(q))),
-            );
-        }
-        let nao = self.guia_link("bv_guia_nao", "", tr!("Agora não"), Acao::BoasVindas(None), v, cx);
-        let sim = self.botao(
-            "bv_guia_sim",
-            Some("graduation-cap"),
-            tr!("Começar o tutorial"),
-            true,
-            v,
-            cx,
-            g(AcaoGuia::Abrir),
-        );
-        let voltar = self.botao(
-            "bv_voltar",
-            Some("arrow-left"),
-            tr!("Voltar"),
-            false,
-            v,
-            cx,
-            Acao::BoasVindas(Some(3)),
-        );
-        div()
-            .flex()
-            .flex_col()
-            .gap(px(22.0))
-            .child(Self::bv_cabeca(
-                "graduation-cap",
-                tr!("Vamos fazer juntos?"),
-                tr!(
-                    "Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música \
-                     no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda."
-                ),
-                v,
-            ))
-            .child(lista)
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap(px(18.0))
-                    .mt(px(6.0))
-                    .child(voltar)
-                    .child(div().flex_1())
-                    .child(nao)
-                    .child(sim),
-            )
-    }
 }
 
 impl Destino {
@@ -1053,7 +973,7 @@ impl Destino {
         match self {
             Destino::Spotify => Tela::Spotify,
             Destino::Conta | Destino::Buscar => Tela::Soulseek,
-            Destino::Compartilhar | Destino::Plugins => Tela::Config,
+            Destino::Plugins => Tela::Config,
             Destino::Musicas => Tela::Plugins,
             Destino::Esteira => Tela::Esteira,
             Destino::Aparelhos => Tela::Aparelhos,

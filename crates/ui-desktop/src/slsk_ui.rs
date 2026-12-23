@@ -2009,7 +2009,6 @@ impl Casca {
             return;
         }
         self.guia_trocou_conta(&antes, &usuario);
-        self.guia_pular(engine::guia::Passo::Conta, false);
         self.listas.erro_dialogo = None;
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
