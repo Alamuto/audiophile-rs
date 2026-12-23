@@ -621,7 +621,9 @@ impl Casca {
                 }
                 _ => (
                     Neutro,
-                    s(tr!("Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.")),
+                    s(tr!(
+                        "Toque a primeira. Depois, é só dar dois cliques em qualquer faixa."
+                    )),
                 ),
             },
             Passo::Celular => self.guia_frase_celular(f),
@@ -664,12 +666,16 @@ impl Casca {
             return if f.tem_pasta {
                 (
                     Neutro,
-                    s(tr!("A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.")),
+                    s(tr!(
+                        "A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek."
+                    )),
                 )
             } else {
                 (
                     Neutro,
-                    s(tr!("Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.")),
+                    s(tr!(
+                        "Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin."
+                    )),
                 )
             };
         }
@@ -725,7 +731,9 @@ impl Casca {
             ),
             Estagio::Pronta | Estagio::Pedir => (
                 Neutro,
-                s(tr!("Busque uma música e baixe um resultado. Ela entra na coleção sozinha.")),
+                s(tr!(
+                    "Busque uma música e baixe um resultado. Ela entra na coleção sozinha."
+                )),
             ),
         }
     }
@@ -751,13 +759,17 @@ impl Casca {
         if f.do_banco.pareados > 0 {
             return (
                 Bom,
-                s(tr!("Pareado. No celular, toque em qualquer música: ela vem do PC na hora.")),
+                s(tr!(
+                    "Pareado. No celular, toque em qualquer música: ela vem do PC na hora."
+                )),
             );
         }
         if self.tela == Tela::Aparelhos && !self.motor.config().rede.ligada {
             return (
                 Neutro,
-                s(tr!("Clique em \"Ligar a conexão\": o código para o celular aparece em seguida.")),
+                s(tr!(
+                    "Clique em \"Ligar a conexão\": o código para o celular aparece em seguida."
+                )),
             );
         }
         (
@@ -852,7 +864,11 @@ impl Casca {
                     v.push(spotify);
                     return v;
                 }
-                let onde = if f.do_banco.plugins { Destino::Musicas } else { Destino::Buscar };
+                let onde = if f.do_banco.plugins {
+                    Destino::Musicas
+                } else {
+                    Destino::Buscar
+                };
                 let buscar = b("search", tr!("Buscar uma música"), AcaoGuia::Ir(p, onde));
                 let esteira = |r| b("workflow", r, AcaoGuia::Ir(p, Destino::Esteira));
                 let entrar = |rotulo| BotaoGuia {
@@ -874,10 +890,9 @@ impl Casca {
                     Estagio::SemEsteira => vec![esteira(tr!("Ligar a Esteira"))],
                     Estagio::SemConta => vec![b("plug", tr!("Conectar"), AcaoGuia::Testar), plugin],
                     Estagio::Pedir | Estagio::Pronta if f.do_banco.plugins => vec![buscar, spotify],
-                    Estagio::Pedir | Estagio::Pronta => vec![
-                        buscar,
-                        b("sparkles", tr!("Buscar a sugestão"), AcaoGuia::Sugestao),
-                    ],
+                    Estagio::Pedir | Estagio::Pronta => {
+                        vec![buscar, b("sparkles", tr!("Buscar a sugestão"), AcaoGuia::Sugestao)]
+                    }
                     Estagio::Parado => vec![esteira(tr!("Ver na Esteira")), buscar],
                     _ => vec![esteira(tr!("Ver na Esteira"))],
                 }

@@ -30,7 +30,13 @@ fn como_esta(b: &mut Bancada) -> String {
         let f = me.guia_fatos();
         let botoes: Vec<_> = Passo::TODOS
             .iter()
-            .map(|p| (p, f.situacao(*p), me.guia_botoes(*p, &f).iter().map(|b| b.rotulo).collect::<Vec<_>>()))
+            .map(|p| {
+                (
+                    p,
+                    f.situacao(*p),
+                    me.guia_botoes(*p, &f).iter().map(|b| b.rotulo).collect::<Vec<_>>(),
+                )
+            })
             .collect();
         r = format!(
             "tela {:?}, cartão {:?}, banco lido {}, passos {botoes:?}",
@@ -91,7 +97,11 @@ fn boas_vindas(b: &mut Bancada) -> Result<usize, String> {
 
 /// O cartão que acompanha aparece com o passo esperado.
 fn cartao_em(b: &mut Bancada, p: Passo) -> Result<(), String> {
-    if ate(b, &format!("cartão no passo {p:?}"), |me| me.guia.acompanhando == Some(p)).is_err() {
+    if ate(b, &format!("cartão no passo {p:?}"), |me| {
+        me.guia.acompanhando == Some(p)
+    })
+    .is_err()
+    {
         return Err(format!("o cartão não chegou ao passo {p:?}: {}", como_esta(b)));
     }
     b.quadros(10);
@@ -105,7 +115,9 @@ pub fn com_pasta(b: &mut Bancada) -> Result<Option<String>, String> {
     }
     do_zero(b, true);
     let n = boas_vindas(b)?;
-    ate(b, "o banco do tutorial", |me| me.guia.banco.is_some() && !me.guia.comecar)?;
+    ate(b, "o banco do tutorial", |me| {
+        me.guia.banco.is_some() && !me.guia.comecar
+    })?;
     let mut ja = false;
     b.com_casca(|me, _, _| ja = me.guia_fatos().situacao(Passo::Tocar) == Situacao::Feito);
     if ja {
@@ -176,7 +188,9 @@ pub fn sem_nada(b: &mut Bancada) -> Result<Option<String>, String> {
     b.acao(&Acao::Teclas {
         teclas: "escape".into(),
     })?;
-    ate(b, "o diálogo fechar", |me| me.listas.dialogo.is_none() || me.listas.dialogo_fechando)?;
+    ate(b, "o diálogo fechar", |me| {
+        me.listas.dialogo.is_none() || me.listas.dialogo_fechando
+    })?;
     // a dica do Soulseek apareceu uma vez e não volta
     let mut vista = false;
     b.com_casca(|me, _, _| vista = me.guia.marcas.dicas.iter().any(|d| d == "soulseek"));

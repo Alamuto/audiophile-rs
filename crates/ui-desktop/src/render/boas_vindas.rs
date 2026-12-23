@@ -377,7 +377,9 @@ impl Casca {
             .child(Self::bv_cabeca(
                 "folder-open",
                 tr!("Onde está a sua música?"),
-                tr!("Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar."),
+                tr!(
+                    "Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar."
+                ),
                 v,
             ))
             .child(lista)

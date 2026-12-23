@@ -349,11 +349,7 @@ impl Casca {
             .child(self.guia_estado(tom, &frase, v, cx))
             .when(n_botoes > 0, |d| d.child(acoes))
             .when(!sit.resolvido(), |d| {
-                d.child(
-                    tipo(div(), t().tipo.caption)
-                        .text_color(v.tenue())
-                        .child(se_nao_der(q)),
-                )
+                d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(se_nao_der(q)))
             })
             .child(div().flex().child(saiba))
     }
@@ -773,9 +769,8 @@ impl Casca {
             })
         };
         // encolhe para uma linha; se nem assim couber, muda de lado
-        let curto = sit == Situacao::Falta
-            && matches!(tom, TomGuia::Neutro)
-            && (self.guia_destacando() || tapa(ALTURA_ACOMP));
+        let curto =
+            sit == Situacao::Falta && matches!(tom, TomGuia::Neutro) && (self.guia_destacando() || tapa(ALTURA_ACOMP));
         let direita = tapa(if curto { ALTURA_CURTO } else { ALTURA_ACOMP });
         let apertado = direita || largura - esquerda < LARGURA_ACOMP + 440.0 + 60.0;
         self.alvo("guia_sobe", "smooth", if aviso && apertado { 1.0 } else { 0.0 });
@@ -967,7 +962,6 @@ impl Casca {
             )
             .child(div().flex().flex_none().gap(px(8.0)).child(nao).child(sim))
     }
-
 }
 
 impl Destino {

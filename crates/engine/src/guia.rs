@@ -234,7 +234,6 @@ fn pasta_sumida(c: &crate::config::Config) -> Option<PathBuf> {
     pastas.all(|p| !p.is_dir()).then_some(primeira)
 }
 
-
 #[cfg(test)]
 mod testes {
     use super::*;
