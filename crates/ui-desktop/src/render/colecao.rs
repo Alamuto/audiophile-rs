@@ -918,19 +918,20 @@ impl Casca {
         let artista = tipo(div(), t().tipo.headline)
             .id("alb_artista")
             .text_color(cor_mix(v.p.text_muted, v.acento, h_art))
-            .when(artista_idx.is_some(), |d| d.cursor_pointer())
             .child(a.artista.clone())
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
-                me.alvo("h_art", "snappy", if *e { 1.0 } else { 0.0 });
-                cx.notify();
-            }))
-            .on_click(cx.listener(move |me, _, w, cx| {
-                if let Some(i) = artista_idx {
-                    me.tela = Tela::Artistas;
-                    me.alvo("indicador", "smooth", Tela::Artistas.ordem() as f32);
-                    me.executar(&Acao::AbrirArtista(TipoArtista::Album, i), w, cx);
-                }
-            }));
+            // "Vários artistas" não tem página: é só texto
+            .when_some(artista_idx, |d, i| {
+                d.cursor_pointer()
+                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                        me.alvo("h_art", "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(cx.listener(move |me, _, w, cx| {
+                        me.tela = Tela::Artistas;
+                        me.alvo("indicador", "smooth", Tela::Artistas.ordem() as f32);
+                        me.executar(&Acao::AbrirArtista(TipoArtista::Album, i), w, cx);
+                    }))
+            });
         let artista = Self::com_esteira(
             artista,
             Some(crate::esteira_ui::AlvoEsteira::Artista(a.artista.clone())),
