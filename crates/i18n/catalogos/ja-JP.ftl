@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: {onde}にインストールしました
 t-93cd5ffa = { $onde }にインストールしました
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: 何も削除されていません。詳細は {pasta} にあります
+t-302e5434 = 何も削除されていません。詳細は { $pasta } にあります
+
+# pt: Não deu para abrir a biblioteca.
+# tr: ライブラリを開けませんでした。
+t-32bc289d = ライブラリを開けませんでした。
+
+# pt: Não deu para abrir a janela.
+# tr: ウィンドウを開けませんでした。
+t-e73772ac = ウィンドウを開けませんでした。
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: プロファイルを復元ポイント({p})に戻しました。
 t-6d08036f = プロファイルを復元ポイント({ $p })に戻しました。

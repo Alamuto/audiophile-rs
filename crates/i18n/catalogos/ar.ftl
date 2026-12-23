@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: تم التثبيت في {onde}
 t-93cd5ffa = تم التثبيت في { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: لم يُحذف أي شيء. التفاصيل موجودة في {pasta}
+t-302e5434 = لم يُحذف أي شيء. التفاصيل موجودة في { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: تعذّر فتح المكتبة.
+t-32bc289d = تعذّر فتح المكتبة.
+
+# pt: Não deu para abrir a janela.
+# tr: تعذّر فتح النافذة.
+t-e73772ac = تعذّر فتح النافذة.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: أُعيد الملف الشخصي إلى نقطة الاسترجاع ({p}).
 t-6d08036f = أُعيد الملف الشخصي إلى نقطة الاسترجاع ({ $p }).

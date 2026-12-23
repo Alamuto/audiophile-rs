@@ -143,11 +143,6 @@ fn main() {
         let _ = sistema::PASTA_PORTATIL.set(std::path::PathBuf::from(p));
     }
     // R8.8: instalar, desinstalar e o fim da atualização rodam antes de tudo e não abrem janela
-    instalar_ui::definir_teste(instalar_ui::Teste {
-        registro: arg("--registro-falso").map(Into::into),
-        pasta: arg("--pasta-instalar").map(Into::into),
-        atalho: arg("--atalho").map(Into::into),
-    });
     if tem("--instalar") || tem("--desinstalar") || arg("--desinstalar-fim").is_some() {
         i18n::definir(
             &engine::config::Config::ler(&locais.config)
@@ -205,25 +200,13 @@ fn main() {
             return;
         }
     }
-    let motor = match engine::Motor::abrir(locais) {
-        Ok(m) => m,
-        Err(e) => {
-            eprintln!("não consegui abrir a biblioteca: {e}");
-            std::process::exit(1);
-        }
-    };
-    // os logs do app em logs/ (a CLI liga os dela): sem isto o Diagnóstico ia sem o que o app fez.
-    // A guarda vive até o fim do `main`; soltá-la descarrega o que falta.
-    let queda = engine::trilha::ligar(&motor.locais().logs());
-    let _logs = {
-        let c = motor.config();
-        engine::logs::ligar(&motor.locais().logs(), c.filtro_de_log(), c.logs.dias, false).ok()
-    };
-    tracing::info!("audiophile-desktop {}", env!("CARGO_PKG_VERSION"));
+    let onde_logs = locais.logs();
+    // a guarda dos logs vive até o fim do `main`; soltá-la descarrega o que falta
+    let (motor, logs) = abrir_motor(locais, canal);
+    // depois de abrir: a queda da sessão anterior, lida uma vez só, precisa de um app aberto para ser mostrada
+    let queda = engine::trilha::ligar(&onde_logs);
     // antes de qualquer janela ou do painel de mídia: o Windows guarda a identidade na primeira vez
     sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
-    // R7.12: o idioma antes de qualquer texto (`--idioma en` só para capturas e testes)
-    i18n::definir(&arg("--idioma").unwrap_or_else(|| motor.config().interface.idioma));
     // a galeria da bancada no pseudo-idioma longo (docs/BANCADA.md): só com o canal, num perfil de teste
     // com o canal da bancada, "ligar aparelhos" fica no loopback (docs/TESTES.md, "Só loopback")
     #[cfg(feature = "bancada")]
@@ -282,6 +265,9 @@ fn main() {
     let volume = arg("--volume").and_then(|v| v.parse::<f32>().ok());
 
     let banco = motor.locais().banco();
+    // a guarda dos logs fica aqui até o fim; a janela que não abre a solta antes de avisar
+    let logs = std::rc::Rc::new(std::cell::Cell::new(logs));
+    let logs_da_janela = logs.clone();
     gpui_kit::application()
         .with_assets(assets::Recursos)
         .run(move |cx: &mut App| {
@@ -422,10 +408,13 @@ fn main() {
                 cx.new(|_| ilhas::Janela { casca: view, vis, prog })
             });
             match aberto {
-                Err(e) => {
-                    eprintln!("não consegui abrir a janela: {e}");
-                    cx.quit();
-                }
+                Err(e) => nao_abriu(
+                    tr!("Não deu para abrir a janela."),
+                    &e.to_string(),
+                    &onde_logs,
+                    logs_da_janela.take(),
+                    canal,
+                ),
                 #[cfg(feature = "bancada")]
                 Ok((h, j)) if canal => {
                     let casca = j.read(cx).casca.downgrade();
@@ -453,6 +442,54 @@ fn main() {
     }
 }
 
+/// Liga os logs e abre a biblioteca; se ela não abre, avisa e sai. `sem_caixa`: a bancada e os testes, sem ninguém
+/// para fechar a mensagem.
+fn abrir_motor(locais: engine::Locais, sem_caixa: bool) -> (engine::Motor, Option<impl Sized>) {
+    // os logs do app em logs/ (a CLI liga os dela): sem isto o Diagnóstico ia sem o que o app fez. Antes de abrir a
+    // biblioteca: se ela não abre, é no log que fica o porquê
+    let onde_logs = locais.logs();
+    let logs = {
+        // sem conseguir ler a configuração, os logs saem no padrão e quem diz o erro é o `Motor::abrir`
+        let c = engine::config::Config::ler(&locais.config).unwrap_or_default();
+        // R7.12: o idioma antes de qualquer texto (`--idioma en` só para capturas e testes)
+        i18n::definir(&arg("--idioma").unwrap_or_else(|| c.interface.idioma.clone()));
+        engine::logs::ligar(&onde_logs, c.filtro_de_log(), c.logs.dias, false).ok()
+    };
+    tracing::info!("audiophile-desktop {}", env!("CARGO_PKG_VERSION"));
+    match engine::Motor::abrir(locais) {
+        Ok(m) => (m, logs),
+        Err(e) => nao_abriu(
+            tr!("Não deu para abrir a biblioteca."),
+            &e.to_string(),
+            &onde_logs,
+            logs,
+            sem_caixa,
+        ),
+    }
+}
+
+/// O texto de uma falha que não deixa o app abrir: o que foi, o erro e onde está o registro.
+fn texto_nao_abriu(o_que: &str, erro: &str, logs: &std::path::Path) -> String {
+    format!(
+        "{o_que}\n\n{erro}\n\n{}",
+        trf!("Nada foi apagado. Os detalhes estão em {pasta}", pasta = logs.display())
+    )
+}
+
+/// O app não consegue abrir: anota no log, diz à pessoa e sai (no release não há console: sem isto ele sumia calado).
+fn nao_abriu(o_que: &str, erro: &str, pasta_logs: &std::path::Path, logs: impl Sized, sem_caixa: bool) -> ! {
+    tracing::error!(erro, "o app não abriu: {o_que}");
+    // o arquivo recebe a linha antes da caixa: quem fecha pelo Gerenciador também deixa o registro
+    drop(logs);
+    let texto = texto_nao_abriu(o_que, erro, pasta_logs);
+    if sem_caixa {
+        eprintln!("{texto}");
+    } else {
+        instalar_ui::mensagem(&texto, true, false);
+    }
+    std::process::exit(1)
+}
+
 /// Roda um passo da migração no perfil, antes do motor abrir, e guarda o texto para a seção Migração.
 fn migrar(locais: &engine::Locais, cmd: &str) -> String {
     use engine::migracao::{self, Origens};
@@ -472,4 +509,48 @@ fn migrar(locais: &engine::Locais, cmd: &str) -> String {
     let _ = std::fs::create_dir_all(&pasta);
     let _ = std::fs::write(pasta.join("ultimo.txt"), &texto);
     texto
+}
+
+#[cfg(test)]
+mod testes {
+    use std::process::Command;
+
+    /// Um perfil que não abre (o arquivo do banco não é um banco), pelo mesmo programa que a pessoa abre: ele tem de
+    /// sair com erro, dizer o que houve e deixar o porquê em `logs/`. O teste roda a si mesmo como processo filho.
+    #[test]
+    fn biblioteca_que_nao_abre_deixa_registro_e_mensagem() {
+        const PERFIL: &str = "AUDIOPHILE_TESTE_NAO_ABRE";
+        if let Ok(d) = std::env::var(PERFIL) {
+            super::abrir_motor(engine::Locais::em(std::path::Path::new(&d)), true);
+            // chegar aqui é a falha: o motor abriu um banco estragado
+            std::process::exit(0);
+        }
+        let d = std::env::temp_dir().join(format!("audiophile-nao-abre-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        let locais = engine::Locais::em(&d);
+        std::fs::create_dir_all(&locais.dados).unwrap();
+        let lixo = "isto não é um banco ".repeat(500);
+        std::fs::write(locais.banco(), &lixo).unwrap();
+        let s = Command::new(std::env::current_exe().unwrap())
+            .args(["biblioteca_que_nao_abre", "--nocapture"])
+            .env(PERFIL, &d)
+            .output()
+            .unwrap();
+        let texto = String::from_utf8_lossy(&s.stderr);
+        assert_eq!(s.status.code(), Some(1), "{texto}");
+        assert!(texto.contains("Não deu para abrir a biblioteca."), "{texto}");
+        assert!(texto.contains(&locais.logs().display().to_string()), "{texto}");
+        let registro: String = std::fs::read_dir(locais.logs())
+            .unwrap()
+            .flatten()
+            .filter_map(|e| std::fs::read_to_string(e.path()).ok())
+            .collect();
+        assert!(
+            registro.contains("ERROR") && registro.contains("o app não abriu"),
+            "o log devia ter o porquê: {registro}"
+        );
+        // e nada foi apagado
+        assert_eq!(std::fs::read_to_string(locais.banco()).unwrap(), lixo);
+        let _ = std::fs::remove_dir_all(&d);
+    }
 }

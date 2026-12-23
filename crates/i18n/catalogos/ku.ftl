@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Li {onde} hat sazkirin
 t-93cd5ffa = Li { $onde } hat sazkirin
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Tiştek nehat jêbirin. Hûrgulî di {pasta} de ne
+t-302e5434 = Tiştek nehat jêbirin. Hûrgulî di { $pasta } de ne
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Pirtûkxane venebû.
+t-32bc289d = Pirtûkxane venebû.
+
+# pt: Não deu para abrir a janela.
+# tr: Pencere venebû.
+t-e73772ac = Pencere venebû.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profîl bo xala vegerê hat vegerandin ({p}).
 t-6d08036f = Profîl bo xala vegerê hat vegerandin ({ $p }).

@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Đã cài đặt trong {onde}
 t-93cd5ffa = Đã cài đặt trong { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Không có gì bị xóa. Chi tiết nằm trong {pasta}
+t-302e5434 = Không có gì bị xóa. Chi tiết nằm trong { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Không mở được thư viện.
+t-32bc289d = Không mở được thư viện.
+
+# pt: Não deu para abrir a janela.
+# tr: Không mở được cửa sổ.
+t-e73772ac = Không mở được cửa sổ.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Đã đưa hồ sơ về điểm khôi phục ({p}).
 t-6d08036f = Đã đưa hồ sơ về điểm khôi phục ({ $p }).

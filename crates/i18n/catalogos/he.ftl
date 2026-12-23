@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: הותקן ב-{onde}
 t-93cd5ffa = הותקן ב-{ $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: שום דבר לא נמחק. הפרטים נמצאים ב-{pasta}
+t-302e5434 = שום דבר לא נמחק. הפרטים נמצאים ב-{ $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: לא ניתן לפתוח את הספרייה.
+t-32bc289d = לא ניתן לפתוח את הספרייה.
+
+# pt: Não deu para abrir a janela.
+# tr: לא ניתן לפתוח את החלון.
+t-e73772ac = לא ניתן לפתוח את החלון.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: הפרופיל הוחזר לנקודת השחזור ({p}).
 t-6d08036f = הפרופיל הוחזר לנקודת השחזור ({ $p }).

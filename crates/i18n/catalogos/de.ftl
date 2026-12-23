@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Installiert in {onde}
 t-93cd5ffa = Installiert in { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Es wurde nichts gelöscht. Die Details stehen in {pasta}
+t-302e5434 = Es wurde nichts gelöscht. Die Details stehen in { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Die Bibliothek konnte nicht geöffnet werden.
+t-32bc289d = Die Bibliothek konnte nicht geöffnet werden.
+
+# pt: Não deu para abrir a janela.
+# tr: Das Fenster konnte nicht geöffnet werden.
+t-e73772ac = Das Fenster konnte nicht geöffnet werden.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profil auf den Wiederherstellungspunkt zurückgesetzt ({p}).
 t-6d08036f = Profil auf den Wiederherstellungspunkt zurückgesetzt ({ $p }).

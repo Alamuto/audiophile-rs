@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Инсталирано в {onde}
 t-93cd5ffa = Инсталирано в { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Нищо не е изтрито. Подробностите са в {pasta}
+t-302e5434 = Нищо не е изтрито. Подробностите са в { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Библиотеката не можа да се отвори.
+t-32bc289d = Библиотеката не можа да се отвори.
+
+# pt: Não deu para abrir a janela.
+# tr: Прозорецът не можа да се отвори.
+t-e73772ac = Прозорецът не можа да се отвори.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Профилът е върнат към точката за връщане ({p}).
 t-6d08036f = Профилът е върнат към точката за връщане ({ $p }).

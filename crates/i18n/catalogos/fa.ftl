@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: در {onde} نصب شد
 t-93cd5ffa = در { $onde } نصب شد
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: چیزی پاک نشده است. جزئیات در {pasta} است
+t-302e5434 = چیزی پاک نشده است. جزئیات در { $pasta } است
+
+# pt: Não deu para abrir a biblioteca.
+# tr: کتابخانه باز نشد.
+t-32bc289d = کتابخانه باز نشد.
+
+# pt: Não deu para abrir a janela.
+# tr: پنجره باز نشد.
+t-e73772ac = پنجره باز نشد.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: پروفایل به نقطه بازگشت برگردانده شد ({p}).
 t-6d08036f = پروفایل به نقطه بازگشت برگردانده شد ({ $p }).

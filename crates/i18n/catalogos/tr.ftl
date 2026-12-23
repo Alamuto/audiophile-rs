@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: {onde} içine kuruldu
 t-93cd5ffa = { $onde } içine kuruldu
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Hiçbir şey silinmedi. Ayrıntılar {pasta} klasöründe
+t-302e5434 = Hiçbir şey silinmedi. Ayrıntılar { $pasta } klasöründe
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Kitaplık açılamadı.
+t-32bc289d = Kitaplık açılamadı.
+
+# pt: Não deu para abrir a janela.
+# tr: Pencere açılamadı.
+t-e73772ac = Pencere açılamadı.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profil geri dönüş noktasına döndürüldü ({p}).
 t-6d08036f = Profil geri dönüş noktasına döndürüldü ({ $p }).

@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Installerat i {onde}
 t-93cd5ffa = Installerat i { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Inget har raderats. Detaljerna finns i {pasta}
+t-302e5434 = Inget har raderats. Detaljerna finns i { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Det gick inte att öppna biblioteket.
+t-32bc289d = Det gick inte att öppna biblioteket.
+
+# pt: Não deu para abrir a janela.
+# tr: Det gick inte att öppna fönstret.
+t-e73772ac = Det gick inte att öppna fönstret.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profilen återställdes till återställningspunkten ({p}).
 t-6d08036f = Profilen återställdes till återställningspunkten ({ $p }).

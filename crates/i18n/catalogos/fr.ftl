@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Installé dans {onde}
 t-93cd5ffa = Installé dans { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Rien n'a été supprimé. Les détails sont dans {pasta}
+t-302e5434 = Rien n'a été supprimé. Les détails sont dans { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Impossible d'ouvrir la bibliothèque.
+t-32bc289d = Impossible d'ouvrir la bibliothèque.
+
+# pt: Não deu para abrir a janela.
+# tr: Impossible d'ouvrir la fenêtre.
+t-e73772ac = Impossible d'ouvrir la fenêtre.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profil rétabli au point de restauration ({p}).
 t-6d08036f = Profil rétabli au point de restauration ({ $p }).

@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Instalirano u {onde}
 t-93cd5ffa = Instalirano u { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Ništa nije izbrisano. Pojedinosti su u {pasta}
+t-302e5434 = Ništa nije izbrisano. Pojedinosti su u { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Biblioteka se nije mogla otvoriti.
+t-32bc289d = Biblioteka se nije mogla otvoriti.
+
+# pt: Não deu para abrir a janela.
+# tr: Prozor se nije mogao otvoriti.
+t-e73772ac = Prozor se nije mogao otvoriti.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profil vraćen na točku povratka ({p}).
 t-6d08036f = Profil vraćen na točku povratka ({ $p }).

@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: Nainstalováno do {onde}
 t-93cd5ffa = Nainstalováno do { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Nic nebylo smazáno. Podrobnosti jsou v {pasta}
+t-302e5434 = Nic nebylo smazáno. Podrobnosti jsou v { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Knihovnu se nepodařilo otevřít.
+t-32bc289d = Knihovnu se nepodařilo otevřít.
+
+# pt: Não deu para abrir a janela.
+# tr: Okno se nepodařilo otevřít.
+t-e73772ac = Okno se nepodařilo otevřít.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profil vrácen do bodu obnovení ({p}).
 t-6d08036f = Profil vrácen do bodu obnovení ({ $p }).

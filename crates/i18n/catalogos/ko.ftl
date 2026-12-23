@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: {onde}에 설치했어요
 t-93cd5ffa = { $onde }에 설치했어요
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: 삭제된 것은 없습니다. 자세한 내용은 {pasta}에 있습니다
+t-302e5434 = 삭제된 것은 없습니다. 자세한 내용은 { $pasta }에 있습니다
+
+# pt: Não deu para abrir a biblioteca.
+# tr: 라이브러리를 열 수 없습니다.
+t-32bc289d = 라이브러리를 열 수 없습니다.
+
+# pt: Não deu para abrir a janela.
+# tr: 창을 열 수 없습니다.
+t-e73772ac = 창을 열 수 없습니다.
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: 프로필을 복원 지점({p})으로 되돌렸어요.
 t-6d08036f = 프로필을 복원 지점({ $p })으로 되돌렸어요.

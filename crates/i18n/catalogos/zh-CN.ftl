@@ -7089,6 +7089,18 @@ t-1c449763 = Audiophile
 # tr: 已安装在 {onde}
 t-93cd5ffa = 已安装在 { $onde }
 
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: 没有删除任何内容。详细信息位于 {pasta}
+t-302e5434 = 没有删除任何内容。详细信息位于 { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: 无法打开音乐库。
+t-32bc289d = 无法打开音乐库。
+
+# pt: Não deu para abrir a janela.
+# tr: 无法打开窗口。
+t-e73772ac = 无法打开窗口。
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: 配置已还原到还原点（{p}）。
 t-6d08036f = 配置已还原到还原点（{ $p }）。
