@@ -140,13 +140,25 @@ pub enum ErroRelato {
     Rede(String),
 }
 
-/// `https://` sempre; `http://` só para este computador (testes).
+/// `https://` sempre; `http://` só para este computador (testes). Nunca com usuário ou senha: em
+/// `http://localhost@outro.example/`, quem responde é o outro. Lido com o mesmo tipo com que o `ureq` se conecta.
 pub fn endereco_valido(url: &str) -> bool {
-    let u = url.trim().to_lowercase();
-    u.starts_with("https://")
-        || u.starts_with("http://127.0.0.1")
-        || u.starts_with("http://localhost")
-        || u.starts_with("http://[::1]")
+    let Ok(u) = url.trim().to_lowercase().parse::<ureq::http::Uri>() else {
+        return false;
+    };
+    let Some(host) = u
+        .authority()
+        .filter(|a| !a.as_str().contains('@'))
+        .map(|a| a.host())
+        .filter(|h| !h.is_empty())
+    else {
+        return false;
+    };
+    match u.scheme_str() {
+        Some("https") => true,
+        Some("http") => matches!(host, "127.0.0.1" | "localhost" | "[::1]"),
+        _ => false,
+    }
 }
 
 fn agora() -> i64 {

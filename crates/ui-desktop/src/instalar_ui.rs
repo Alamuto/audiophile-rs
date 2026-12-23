@@ -373,7 +373,7 @@ impl Casca {
                 .background_executor()
                 .spawn(async move {
                     let zip = at::baixar(&p, &pasta, |_, _| {})?;
-                    at::extrair(&zip, &pasta.join("app"))
+                    at::extrair(&zip, p.sha256.as_deref(), &pasta.join("app"))
                 })
                 .await;
             let _ = this.update(cx, |me, cx| match r {
