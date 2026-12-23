@@ -6,7 +6,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 ## 2.5.0 publicada (23/12)
 
 Barra em tudo que rola, toque no PC, Configurações › Acessibilidade e notificações do app inteiro no sino. Notas em
-`docs/NOTAS-2.5.0.md`.
+`docs/arquivo/notas/NOTAS-2.5.0.md`.
 
 - **PC:** barra de rolagem que não cobre nada; modo toque automático, sempre ou nunca; texto até 200%, alto contraste,
   foco visível; nomes e papéis para o leitor de tela; central de notificações por dia, com filtro e Desfazer (migração 0018).
