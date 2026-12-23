@@ -207,6 +207,10 @@ fn com_mundo(
     b: &mut Bancada,
     fazer: impl FnOnce(&mut Bancada, &Path) -> Result<(), String>,
 ) -> Result<Option<String>, String> {
+    // sem lugar no banco não dá nem para pôr as repetidas nele
+    if std::env::var("AUDIOPHILE_BANCADA_DISCO").as_deref() == Ok("cheio") {
+        return Ok(Some("as repetidas do fluxo não cabem no banco cheio".into()));
+    }
     let pasta = preparar(b)?;
     let r = fazer(b, &pasta);
     limpar(b, &pasta);

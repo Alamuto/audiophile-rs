@@ -12241,9 +12241,9 @@ t-ab436f0f = Ji “hezkirî” derxe
 # tr: Vê rêzikê derxe
 t-c91dff29 = Vê rêzikê derxe
 
-# pt: Tirar todas as não encontradas…
-# tr: Hemû yên nehatine dîtin derxe…
-t-65979fb9 = Hemû yên nehatine dîtin derxe…
+# pt: Tirar todas as não encontradas
+# tr: Hemû yên nehatine dîtin derxe
+t-bfafd8bf = Hemû yên nehatine dîtin derxe
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

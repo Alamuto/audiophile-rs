@@ -12241,9 +12241,9 @@ t-ab436f0f = הסרה מה"אהבתי"
 # tr: הסרת הכלל הזה
 t-c91dff29 = הסרת הכלל הזה
 
-# pt: Tirar todas as não encontradas…
-# tr: הסרת כל אלה שלא נמצאו…
-t-65979fb9 = הסרת כל אלה שלא נמצאו…
+# pt: Tirar todas as não encontradas
+# tr: הסרת כל אלה שלא נמצאו
+t-bfafd8bf = הסרת כל אלה שלא נמצאו
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

@@ -12241,9 +12241,9 @@ t-ab436f0f = Ukloni iz voljenih
 # tr: Ukloni ovo pravilo
 t-c91dff29 = Ukloni ovo pravilo
 
-# pt: Tirar todas as não encontradas…
-# tr: Ukloni sve nepronađene…
-t-65979fb9 = Ukloni sve nepronađene…
+# pt: Tirar todas as não encontradas
+# tr: Ukloni sve nepronađene
+t-bfafd8bf = Ukloni sve nepronađene
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

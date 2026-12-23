@@ -12241,9 +12241,9 @@ t-ab436f0f = Uit favorieten halen
 # tr: Deze regel verwijderen
 t-c91dff29 = Deze regel verwijderen
 
-# pt: Tirar todas as não encontradas…
-# tr: Alle niet-gevonden items verwijderen…
-t-65979fb9 = Alle niet-gevonden items verwijderen…
+# pt: Tirar todas as não encontradas
+# tr: Alle niet-gevonden items verwijderen
+t-bfafd8bf = Alle niet-gevonden items verwijderen
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

@@ -12241,9 +12241,9 @@ t-ab436f0f = 取消“喜欢”
 # tr: 移除此规则
 t-c91dff29 = 移除此规则
 
-# pt: Tirar todas as não encontradas…
-# tr: 移除所有未找到的…
-t-65979fb9 = 移除所有未找到的…
+# pt: Tirar todas as não encontradas
+# tr: 移除所有未找到的
+t-bfafd8bf = 移除所有未找到的
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

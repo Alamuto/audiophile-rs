@@ -12238,9 +12238,9 @@ t-ab436f0f = Remove from loved
 # tr: Remove this rule
 t-c91dff29 = Remove this rule
 
-# pt: Tirar todas as não encontradas…
-# tr: Remove all not found…
-t-65979fb9 = Remove all not found…
+# pt: Tirar todas as não encontradas
+# tr: Remove all not found
+t-bfafd8bf = Remove all not found
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

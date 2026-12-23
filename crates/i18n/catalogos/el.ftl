@@ -12241,9 +12241,9 @@ t-ab436f0f = Αφαίρεση από τα αγαπημένα
 # tr: Αφαίρεση αυτού του κανόνα
 t-c91dff29 = Αφαίρεση αυτού του κανόνα
 
-# pt: Tirar todas as não encontradas…
-# tr: Αφαίρεση όλων των μη βρεθέντων…
-t-65979fb9 = Αφαίρεση όλων των μη βρεθέντων…
+# pt: Tirar todas as não encontradas
+# tr: Αφαίρεση όλων των μη βρεθέντων
+t-bfafd8bf = Αφαίρεση όλων των μη βρεθέντων
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

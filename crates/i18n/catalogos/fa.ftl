@@ -12241,9 +12241,9 @@ t-ab436f0f = حذف از مورد علاقه‌ها
 # tr: حذف این قاعده
 t-c91dff29 = حذف این قاعده
 
-# pt: Tirar todas as não encontradas…
-# tr: حذف همه پیدا‌نشده‌ها…
-t-65979fb9 = حذف همه پیدا‌نشده‌ها…
+# pt: Tirar todas as não encontradas
+# tr: حذف همه پیدا‌نشده‌ها
+t-bfafd8bf = حذف همه پیدا‌نشده‌ها
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

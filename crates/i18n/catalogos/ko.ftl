@@ -12241,9 +12241,9 @@ t-ab436f0f = 좋아요에서 제거
 # tr: 이 규칙 제거
 t-c91dff29 = 이 규칙 제거
 
-# pt: Tirar todas as não encontradas…
-# tr: 찾을 수 없는 항목 모두 제거…
-t-65979fb9 = 찾을 수 없는 항목 모두 제거…
+# pt: Tirar todas as não encontradas
+# tr: 찾을 수 없는 항목 모두 제거
+t-bfafd8bf = 찾을 수 없는 항목 모두 제거
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

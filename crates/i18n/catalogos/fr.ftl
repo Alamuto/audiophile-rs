@@ -12241,9 +12241,9 @@ t-ab436f0f = Retirer des aimés
 # tr: Retirer cette règle
 t-c91dff29 = Retirer cette règle
 
-# pt: Tirar todas as não encontradas…
-# tr: Retirer tous les introuvables…
-t-65979fb9 = Retirer tous les introuvables…
+# pt: Tirar todas as não encontradas
+# tr: Retirer tous les introuvables
+t-bfafd8bf = Retirer tous les introuvables
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

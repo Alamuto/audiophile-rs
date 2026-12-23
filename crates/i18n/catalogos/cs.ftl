@@ -12241,9 +12241,9 @@ t-ab436f0f = Odebrat z „oblíbených“
 # tr: Odebrat toto pravidlo
 t-c91dff29 = Odebrat toto pravidlo
 
-# pt: Tirar todas as não encontradas…
-# tr: Odebrat všechny nenalezené…
-t-65979fb9 = Odebrat všechny nenalezené…
+# pt: Tirar todas as não encontradas
+# tr: Odebrat všechny nenalezené
+t-bfafd8bf = Odebrat všechny nenalezené
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

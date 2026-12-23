@@ -12241,9 +12241,9 @@ t-ab436f0f = Ta bort från älskade
 # tr: Ta bort den här regeln
 t-c91dff29 = Ta bort den här regeln
 
-# pt: Tirar todas as não encontradas…
-# tr: Ta bort alla som inte hittades…
-t-65979fb9 = Ta bort alla som inte hittades…
+# pt: Tirar todas as não encontradas
+# tr: Ta bort alla som inte hittades
+t-bfafd8bf = Ta bort alla som inte hittades
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

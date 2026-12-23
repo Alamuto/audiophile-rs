@@ -12241,9 +12241,9 @@ t-ab436f0f = Beğenilenlerden çıkar
 # tr: Bu kuralı kaldır
 t-c91dff29 = Bu kuralı kaldır
 
-# pt: Tirar todas as não encontradas…
-# tr: Bulunamayanların hepsini çıkar…
-t-65979fb9 = Bulunamayanların hepsini çıkar…
+# pt: Tirar todas as não encontradas
+# tr: Bulunamayanların hepsini çıkar
+t-bfafd8bf = Bulunamayanların hepsini çıkar
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

@@ -2477,7 +2477,7 @@ impl Casca {
                                     .separado(),
                                     ItemSuspenso::novo(
                                         "file-question",
-                                        tr!("Tirar todas as não encontradas…"),
+                                        tr!("Tirar todas as não encontradas"),
                                         l(AcaoLista::TirarFaltando),
                                     ),
                                 ];

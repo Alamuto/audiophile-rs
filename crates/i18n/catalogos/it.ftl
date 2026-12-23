@@ -12241,9 +12241,9 @@ t-ab436f0f = Rimuovi dai preferiti
 # tr: Rimuovi questa regola
 t-c91dff29 = Rimuovi questa regola
 
-# pt: Tirar todas as não encontradas…
-# tr: Rimuovi tutti i non trovati…
-t-65979fb9 = Rimuovi tutti i non trovati…
+# pt: Tirar todas as não encontradas
+# tr: Rimuovi tutti i non trovati
+t-bfafd8bf = Rimuovi tutti i non trovati
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

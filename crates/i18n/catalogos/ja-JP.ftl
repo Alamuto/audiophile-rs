@@ -12241,9 +12241,9 @@ t-ab436f0f = お気に入りから外す
 # tr: このルールを削除
 t-c91dff29 = このルールを削除
 
-# pt: Tirar todas as não encontradas…
-# tr: 見つからないものをすべて削除…
-t-65979fb9 = 見つからないものをすべて削除…
+# pt: Tirar todas as não encontradas
+# tr: 見つからないものをすべて削除
+t-bfafd8bf = 見つからないものをすべて削除
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

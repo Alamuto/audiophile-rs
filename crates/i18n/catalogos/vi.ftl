@@ -12241,9 +12241,9 @@ t-ab436f0f = Bỏ khỏi mục yêu thích
 # tr: Bỏ quy tắc này
 t-c91dff29 = Bỏ quy tắc này
 
-# pt: Tirar todas as não encontradas…
-# tr: Bỏ tất cả bài không tìm thấy…
-t-65979fb9 = Bỏ tất cả bài không tìm thấy…
+# pt: Tirar todas as não encontradas
+# tr: Bỏ tất cả bài không tìm thấy
+t-bfafd8bf = Bỏ tất cả bài không tìm thấy
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

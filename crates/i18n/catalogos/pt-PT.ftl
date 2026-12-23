@@ -12241,9 +12241,9 @@ t-ab436f0f = Remover dos favoritos
 # tr: Remover esta regra
 t-c91dff29 = Remover esta regra
 
-# pt: Tirar todas as não encontradas…
-# tr: Remover todas as não encontradas…
-t-65979fb9 = Remover todas as não encontradas…
+# pt: Tirar todas as não encontradas
+# tr: Remover todas as não encontradas
+t-bfafd8bf = Remover todas as não encontradas
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

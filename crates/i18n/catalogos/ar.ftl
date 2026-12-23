@@ -12241,9 +12241,9 @@ t-ab436f0f = إزالة من المفضلة
 # tr: إزالة هذه القاعدة
 t-c91dff29 = إزالة هذه القاعدة
 
-# pt: Tirar todas as não encontradas…
-# tr: إزالة كل غير الموجودة…
-t-65979fb9 = إزالة كل غير الموجودة…
+# pt: Tirar todas as não encontradas
+# tr: إزالة كل غير الموجودة
+t-bfafd8bf = إزالة كل غير الموجودة
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio

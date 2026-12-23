@@ -12241,9 +12241,9 @@ t-ab436f0f = Убрать из любимых
 # tr: Убрать это правило
 t-c91dff29 = Убрать это правило
 
-# pt: Tirar todas as não encontradas…
-# tr: Убрать все ненайденные…
-t-65979fb9 = Убрать все ненайденные…
+# pt: Tirar todas as não encontradas
+# tr: Убрать все ненайденные
+t-bfafd8bf = Убрать все ненайденные
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio
