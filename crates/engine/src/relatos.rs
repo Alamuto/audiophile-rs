@@ -64,6 +64,8 @@ impl Motor {
             ("ListenBrainz", sim(cfg.listenbrainz.ligado)),
         ];
         r.retrato.extend(mais.map(|(n, t)| (n.into(), t)));
+        r.retrato
+            .extend(self.plugins().para_relato().map(|(n, t)| (n.into(), t)));
         let inst = self.correio().comecar().instalacao;
         Relato::montar(r, &self.conhecidos(), &inst, i18n::atual())
     }

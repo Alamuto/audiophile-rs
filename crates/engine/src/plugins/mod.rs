@@ -13,6 +13,7 @@ pub mod navegador;
 mod processo;
 mod rede_publica;
 pub mod regras;
+mod relatar;
 mod retomar;
 pub mod rodar;
 pub mod servico;

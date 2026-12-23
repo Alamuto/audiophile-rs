@@ -167,6 +167,18 @@ pub fn rodar(
     p: &Plugin,
     t: &Trabalho<'_>,
     cancelar: &AtomicBool,
+    contar: impl FnMut(&Aviso),
+) -> Result<Vec<PathBuf>, ErroRodar> {
+    let r = rodar_ate_o_fim(casa, p, t, cancelar, contar);
+    casa.lembrar_execucao(&p.ficha, r.as_ref().err());
+    r
+}
+
+fn rodar_ate_o_fim(
+    casa: &Plugins,
+    p: &Plugin,
+    t: &Trabalho<'_>,
+    cancelar: &AtomicBool,
     mut contar: impl FnMut(&Aviso),
 ) -> Result<Vec<PathBuf>, ErroRodar> {
     if t.link.is_empty() && matches!(p.ficha.tipo, Tipo::Baixar | Tipo::Links) {
@@ -462,6 +474,13 @@ mod testes {
         assert_eq!(
             com("motivo", script, "https://rede.example/1", false),
             Err(ErroRodar::Falhou("only tracks".into()))
+        );
+        // e o relato lembra que falhou, sem as palavras do plugin
+        let casa = Plugins::em(&std::env::temp_dir().join(format!("rodar-motivo-{}", std::process::id())));
+        let u = casa.ultima(Some("p")).expect("a execução ficou lembrada");
+        assert_eq!(
+            (u.erro.as_deref(), u.funcionou),
+            (Some("falhou, sem sinal conhecido"), false)
         );
     }
 }
