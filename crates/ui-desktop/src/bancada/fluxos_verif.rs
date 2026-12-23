@@ -334,15 +334,25 @@ pub fn letras(b: &mut Bancada) -> Result<Option<String>, String> {
                 "o cartão devia dizer que a letra achada é sincronizada; a tela tem: {tela}"
             ));
         }
-        // a primeira pendente é a simples (faixa 1): marcar à mão como instrumental
+        // a simples (faixa 1): marcar à mão como instrumental. As faixas são conferidas ao mesmo tempo, então ela pode
+        // ter chegado antes ou depois da sincronizada
+        let mut simples = None;
+        b.com_casca(|me, _, _| {
+            simples = me
+                .verificacoes_ui
+                .estado
+                .as_ref()
+                .and_then(|e| e.pendentes.iter().position(|x| x.caminho == faixas[0].caminho));
+        });
+        let simples = simples.ok_or("a faixa de letra simples devia estar na lista")?;
         let pendentes = |b: &mut Bancada| {
             let mut n = 0;
             b.com_casca(|me, _, _| n = me.verificacoes_ui.estado.as_ref().map_or(0, |e| e.pendentes.len()));
             n
         };
         let havia = pendentes(b);
-        clicar(b, "verif_instr-0")?;
-        // ela sai da lista em segundo plano; até lá o primeiro cartão ainda é o dela
+        clicar(b, &format!("verif_instr-{simples}"))?;
+        // ela sai da lista em segundo plano; até lá os cartões ainda têm os números de antes
         let ate = std::time::Instant::now() + std::time::Duration::from_secs(20);
         while pendentes(b) == havia {
             if std::time::Instant::now() > ate {
@@ -373,7 +383,19 @@ pub fn letras(b: &mut Bancada) -> Result<Option<String>, String> {
         }
         descer(b);
         if !guardada {
-            return Err("\"Guardar\" devia guardar a letra sincronizada no banco".into());
+            let mut como = String::new();
+            b.com_casca(|me, _, _| {
+                como = format!(
+                    "sobraram {sobrou}, letra no banco: {:?}, aviso: {:?}",
+                    me.motor
+                        .letra_online(&caminho3)
+                        .map(|g| (g.instrumental, g.simples.is_some())),
+                    me.aviso.as_ref().map(|a| (&a.texto, &a.detalhe))
+                );
+            });
+            return Err(format!(
+                "\"Guardar\" devia guardar a letra sincronizada no banco ({como})"
+            ));
         }
         if sobrou != 0 {
             return Err(format!("a lista devia ficar vazia; ficaram {sobrou}"));
