@@ -525,32 +525,40 @@ mod testes {
             // chegar aqui é a falha: o motor abriu um banco estragado
             std::process::exit(0);
         }
-        let d = std::env::temp_dir().join(format!("audiophile-nao-abre-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&d);
-        let locais = engine::Locais::em(&d);
-        std::fs::create_dir_all(&locais.dados).unwrap();
-        let lixo = "isto não é um banco ".repeat(500);
-        std::fs::write(locais.banco(), &lixo).unwrap();
-        let s = Command::new(std::env::current_exe().unwrap())
-            .args(["biblioteca_que_nao_abre", "--nocapture"])
-            .env(PERFIL, &d)
-            .output()
-            .unwrap();
-        let texto = String::from_utf8_lossy(&s.stderr);
-        assert_eq!(s.status.code(), Some(1), "{texto}");
-        assert!(texto.contains("Não deu para abrir a biblioteca."), "{texto}");
-        assert!(texto.contains(&locais.logs().display().to_string()), "{texto}");
-        let registro: String = std::fs::read_dir(locais.logs())
-            .unwrap()
-            .flatten()
-            .filter_map(|e| std::fs::read_to_string(e.path()).ok())
-            .collect();
-        assert!(
-            registro.contains("ERROR") && registro.contains("o app não abriu"),
-            "o log devia ter o porquê: {registro}"
-        );
-        // e nada foi apagado
-        assert_eq!(std::fs::read_to_string(locais.banco()).unwrap(), lixo);
-        let _ = std::fs::remove_dir_all(&d);
+        for (idioma, frase) in [
+            ("pt-BR", "Não deu para abrir a biblioteca."),
+            ("en", "Couldn't open the library."),
+        ] {
+            let d = std::env::temp_dir().join(format!("audiophile-nao-abre-{}-{idioma}", std::process::id()));
+            let _ = std::fs::remove_dir_all(&d);
+            let locais = engine::Locais::em(&d);
+            std::fs::create_dir_all(&locais.dados).unwrap();
+            let mut c = engine::config::Config::default();
+            c.interface.idioma = idioma.into();
+            c.gravar(&locais.config).unwrap();
+            let lixo = "isto não é um banco ".repeat(500);
+            std::fs::write(locais.banco(), &lixo).unwrap();
+            let s = Command::new(std::env::current_exe().unwrap())
+                .args(["biblioteca_que_nao_abre", "--nocapture"])
+                .env(PERFIL, &d)
+                .output()
+                .unwrap();
+            let texto = String::from_utf8_lossy(&s.stderr);
+            assert_eq!(s.status.code(), Some(1), "{texto}");
+            assert!(texto.contains(frase), "{texto}");
+            assert!(texto.contains(&locais.logs().display().to_string()), "{texto}");
+            let registro: String = std::fs::read_dir(locais.logs())
+                .unwrap()
+                .flatten()
+                .filter_map(|e| std::fs::read_to_string(e.path()).ok())
+                .collect();
+            assert!(
+                registro.contains("ERROR") && registro.contains("o app não abriu"),
+                "o log devia ter o porquê: {registro}"
+            );
+            // e nada foi apagado
+            assert_eq!(std::fs::read_to_string(locais.banco()).unwrap(), lixo);
+            let _ = std::fs::remove_dir_all(&d);
+        }
     }
 }
