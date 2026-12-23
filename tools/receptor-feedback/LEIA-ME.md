@@ -44,8 +44,13 @@ arquivo" no lugar de "Enviar".
 
 ## Limites
 
-10 relatos por dia por instalação, 200 no total (`POR_DIA`), 20 pedidos por minuto por endereço, 2 MB cada. O
-endereço IP só serve para o limite por minuto e não é gravado.
+Por dia: 10 relatos por instalação, 20 por endereço IP (em IPv6, por rede /64) e 200 no total (`POR_DIA`). Cada um
+com até 400 KB de registro, e 20 MB de registros por dia: passou disso, o relato entra sem o registro. Além disso, 20
+pedidos por minuto por endereço.
+
+O endereço IP não é gravado. Para o limite do dia fica, por dois dias, um resumo dele misturado à chave do GitHub, que
+não serve para voltar ao endereço sem ela. Os contadores do KV não são exatos: pedidos ao mesmo tempo podem passar um
+pouco do teto, nunca mais que os 20 por minuto de cada endereço.
 
 ## Testes
 

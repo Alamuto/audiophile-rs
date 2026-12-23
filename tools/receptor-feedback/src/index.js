@@ -4,10 +4,17 @@
 //   POST /v1/relatos            { ...relato }            -> 201 { numero }
 //   GET  /v1/relatos/:numero    cabeçalho x-relato: id   -> 200 { estado, versao }
 //
-// Nada do pedido vai para os logs. O endereço IP só serve de chave do limite por minuto e não é guardado.
+// Nada do pedido vai para os logs. O endereço IP só serve de chave dos limites. No do dia, o que se guarda (por
+// dois dias) é um resumo dele com a chave do GitHub no meio: sem ela, não dá para voltar dele ao endereço.
 
-const TAMANHO = 2 * 1024 * 1024;
+/** O app manda até 400 KiB de registro (`REGISTRO_MAX`); o corpo tem folga para os outros campos e os escapes. */
+const REGISTRO = 400 * 1024;
+const TAMANHO = 1024 * 1024;
 const POR_INSTALACAO = 10;
+/** O código da instalação é o cliente que escolhe; o endereço, não. O dobro, para uma casa com mais de um aparelho. */
+const POR_ENDERECO = 20;
+/** O que os registros de um dia podem pesar no repositório. Passou disso, o relato entra sem o registro. */
+const REGISTROS_POR_DIA = 20 * 1024 * 1024;
 const DIA = 24 * 3600;
 
 const TIPOS = { problema: "bug", queda: "queda", ideia: "ideia", opiniao: "opinião" };
@@ -41,7 +48,7 @@ export function validar(r) {
   if (!campos(r.campos, 10, 8000)) return "campos";
   if (!campos(r.retrato, 40, 8000)) return "retrato";
   if (!texto(r.passos, 8000)) return "passos";
-  if (!texto(r.registro, TAMANHO)) return "registro";
+  if (!texto(r.registro, TAMANHO) || new TextEncoder().encode(r.registro).length > REGISTRO) return "registro";
   if (!r.campos.length && !r.registro && r.nota == null) return "vazio";
   return null;
 }
@@ -62,7 +69,7 @@ const titulo = (t) =>
     .trim()
     .slice(0, 80);
 
-export function issue(r, arquivo) {
+export function issue(r, arquivo, semRegistro = false) {
   const primeiro = titulo(r.campos[0]?.texto ?? "");
   const nomes = { problema: "Problema", queda: "O app caiu", ideia: "Ideia", opiniao: "Opinião" };
   const p = [];
@@ -80,6 +87,7 @@ export function issue(r, arquivo) {
   ];
   p.push("### Retrato", bloco(ret.map(([a, b]) => `${a}: ${b}`).join("\n")));
   if (arquivo) p.push(`### Registro\n[${arquivo}](../blob/HEAD/${arquivo})`);
+  if (semRegistro) p.push("### Registro\nFicou de fora: os registros de hoje já chegaram ao limite.");
   p.push(`<!-- relato:${r.id} -->`);
   const labels = [TIPOS[r.tipo], `v${r.versao}`, r.sistema.split(" ")[0].slice(0, 40) || "?"];
   if (r.gravidade) labels.push(r.gravidade);
@@ -119,6 +127,23 @@ async function ler(pedido) {
   return new Blob(partes).text();
 }
 
+/** A rede de quem manda: em IPv6, uma casa inteira tem um /64 e troca de endereço à vontade dentro dele. */
+export function rede(ip) {
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [a, b = ""] = ip.toLowerCase().split("::");
+  const inicio = a ? a.split(":") : [];
+  const fim = b ? b.split(":") : [];
+  const zeros = ip.includes("::") ? Array(Math.max(0, 8 - inicio.length - fim.length)).fill("0") : [];
+  return [...inicio, ...zeros, ...fim].slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":");
+}
+
+async function resumo(env, hoje, ip) {
+  const bytes = (t) => new TextEncoder().encode(t);
+  const k = await crypto.subtle.importKey("raw", bytes(env.GITHUB_TOKEN), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const h = await crypto.subtle.sign("HMAC", k, bytes(`${hoje} ${rede(ip)}`));
+  return [...new Uint8Array(h).subarray(0, 12)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function receber(pedido, env) {
   const t = await ler(pedido);
   if (t === null) return resposta(413, { erro: "grande demais" });
@@ -138,11 +163,19 @@ async function receber(pedido, env) {
   const hoje = new Date().toISOString().slice(0, 10);
   const daqui = `d:${hoje}:${r.instalacao}`;
   const todos = `d:${hoje}`;
-  const [meus, total] = (await Promise.all([env.RELATOS.get(daqui), env.RELATOS.get(todos)])).map(Number);
-  if (meus >= POR_INSTALACAO || total >= Number(env.POR_DIA ?? 200)) return resposta(429, { erro: "limite do dia" });
+  const dali = `i:${hoje}:${await resumo(env, hoje, pedido.headers.get("cf-connecting-ip") ?? "?")}`;
+  const [a, b, c] = await Promise.all([daqui, dali, todos].map((k) => env.RELATOS.get(k)));
+  const [meus, doEndereco] = [Number(a), Number(b)];
+  // "relatos bytes", numa chave só: cada relato já custa quatro das mil gravações diárias do plano gratuito
+  const [total, peso = 0] = (c ?? "0").split(" ").map(Number);
+  if (meus >= POR_INSTALACAO || doEndereco >= POR_ENDERECO || total >= Number(env.POR_DIA ?? 200))
+    return resposta(429, { erro: "limite do dia" });
 
   let arquivo = "";
-  if (r.registro) {
+  let pesou = 0;
+  const tamanho = new TextEncoder().encode(r.registro).length;
+  if (tamanho && peso + tamanho <= REGISTROS_POR_DIA) {
+    pesou = tamanho;
     arquivo = `registros/${hoje.slice(0, 7)}/${r.id}.txt`;
     const g = await github(env, "PUT", `/contents/${arquivo}`, {
       message: `registro ${r.id.slice(0, 8)}`,
@@ -151,13 +184,14 @@ async function receber(pedido, env) {
     // 422: já estava lá, de uma tentativa que parou no meio
     if (!g.ok && g.status !== 422) return falhou(g);
   }
-  const g = await github(env, "POST", "/issues", issue(r, arquivo));
+  const g = await github(env, "POST", "/issues", issue(r, arquivo, tamanho > 0 && !pesou));
   if (!g.ok) return falhou(g);
   const numero = (await g.json()).number;
   await Promise.all([
     env.RELATOS.put(`r:${r.id}`, String(numero), { expirationTtl: 400 * DIA }),
     env.RELATOS.put(daqui, String(meus + 1), { expirationTtl: 2 * DIA }),
-    env.RELATOS.put(todos, String(total + 1), { expirationTtl: 2 * DIA }),
+    env.RELATOS.put(dali, String(doEndereco + 1), { expirationTtl: 2 * DIA }),
+    env.RELATOS.put(todos, `${total + 1} ${peso + pesou}`, { expirationTtl: 2 * DIA }),
   ]);
   return resposta(201, { numero });
 }
