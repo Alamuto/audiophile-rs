@@ -32,6 +32,9 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Tema"
         android:networkSecurityConfig="@xml/rede"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/copia"
+        android:fullBackupContent="@xml/copia_ate_11"
         android:supportsRtl="true">
         <activity
             android:name=".Principal"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a chave deste aparelho e o PC pareado não saem dele: outro celular com a mesma chave entraria no PC como se
+     fosse este. O aparelho novo pareia de novo; as estatísticas, playlists e configurações vão. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="aparelho/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="aparelho/" />
+    </device-transfer>
+</data-extraction-rules>

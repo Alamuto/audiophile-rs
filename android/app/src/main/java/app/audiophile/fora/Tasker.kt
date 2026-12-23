@@ -3,9 +3,14 @@ package app.audiophile.fora
 import app.audiophile.trf
 import app.audiophile.tr
 import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.core.app.NotificationCompat
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import app.audiophile.Principal
 import app.audiophile.estado
 import app.audiophile.tema.Tema
 import app.audiophile.tema.Texto
@@ -133,7 +139,11 @@ class ConfigPedir : ComponentActivity(), TaskerPluginConfig<PedirInput> {
                         Chip(tr("Faixa"), tipo == "faixa") { tipo = "faixa" }
                     }
                     Spacer(Modifier.height(Tokens.x6))
-                    BotaoGrande(app.audiophile.tema.Icones.check, tr("Salvar"), true) { ajudante.finishForTasker() }
+                    BotaoGrande(app.audiophile.tema.Icones.check, tr("Salvar"), true) {
+                        // montar a tarefa é o sim da pessoa
+                        estado.prefs.pedidosDoTasker = true
+                        ajudante.finishForTasker()
+                    }
                 }
             }
         }
@@ -145,8 +155,36 @@ class PedirRunner : TaskerPluginRunnerActionNoOutput<PedirInput>() {
         val q = input.regular.consulta?.trim().orEmpty()
         if (q.isEmpty()) return TaskerPluginResultError(1, tr("Consulta vazia"))
         if (!estado.pc.pareado) return TaskerPluginResultError(2, tr("Nenhum PC pareado"))
+        if (!estado.prefs.pedidosDoTasker) {
+            avisarBloqueio(context)
+            return TaskerPluginResultError(4, tr("O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele"))
+        }
         val tipo = if (input.regular.tipo == "faixa") "faixa" else "album"
         val r = runBlocking { runCatching { estado.pc.chamar(JSONObject().put("op", "pedir").put("consulta", q).put("tipo", tipo)) } }
         return r.fold({ TaskerPluginResultSucess() }, { TaskerPluginResultError(3, it.message ?: tr("O PC não respondeu")) })
     }
+}
+
+const val PERMITIR_TASKER = "app.audiophile.PERMITIR_TASKER"
+private const val CANAL = "pedidos-de-fora"
+private const val NOTA = 7302
+
+/** Quem já usava o Tasker precisa saber por que parou, e como voltar: um toque abre a pergunta no app. */
+private fun avisarBloqueio(ctx: Context) {
+    val nm = ctx.getSystemService(NotificationManager::class.java)
+    nm.createNotificationChannel(NotificationChannel(CANAL, tr("Pedidos de outros apps"), NotificationManager.IMPORTANCE_DEFAULT))
+    val abrir = Intent(ctx, Principal::class.java).setAction(PERMITIR_TASKER).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    val texto = tr("Toque para permitir, se foi você que montou essa tarefa no Tasker.")
+    nm.notify(
+        NOTA,
+        NotificationCompat.Builder(ctx, CANAL)
+            .setSmallIcon(app.audiophile.R.drawable.media3_notification_small_icon)
+            .setContentTitle(tr("Um app tentou pedir música ao PC"))
+            .setContentText(texto)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(texto))
+            .setOnlyAlertOnce(true)
+            .setAutoCancel(true)
+            .setContentIntent(PendingIntent.getActivity(ctx, 0, abrir, PendingIntent.FLAG_IMMUTABLE))
+            .build(),
+    )
 }

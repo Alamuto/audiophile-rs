@@ -141,6 +141,12 @@ class Principal : ComponentActivity() {
                 Ui.acoes = null
                 Ui.pendente = { Ui.nav?.irPc() }
             }
+            i.action == app.audiophile.fora.PERMITIR_TASKER ->
+                Ui.confirmar =
+                    Triple(
+                        tr("Deixar o Tasker pedir música ao PC?"),
+                        tr("Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização."),
+                    ) { estado.prefs.pedidosDoTasker = true }
             i.getBooleanExtra("abrir_player", false) -> Ui.player = true
         }
     }

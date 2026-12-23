@@ -198,6 +198,12 @@ class Preferencias(ctx: Context) {
     /** "ESCOLHA N": a pessoa viu que saem até N arquivos com esta escolha e confirmou. */
     var saidaConfirmada by texto("saida_confirmada", "")
 
+    /**
+     * As ações do Tasker podem pedir música ao PC. O Android deixa qualquer app instalado disparar essas ações, então
+     * só com o sim da pessoa.
+     */
+    var pedidosDoTasker by bool("pedidos_do_tasker", false)
+
     // ── 1.0.1: atualizador ──
     var atualizarAoAbrir by bool("atualizar_ao_abrir", true)
     var atualizacaoUltimaProcura by longo("atualizacao_ultima", 0L)

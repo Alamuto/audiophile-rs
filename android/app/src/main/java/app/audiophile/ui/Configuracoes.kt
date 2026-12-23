@@ -226,6 +226,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
         if (grupo == "pc") {
         item(key = "est") { Interruptor(Icones.chartBar, tr("Estatísticas junto com o PC"), tr("Na sincronização, as daqui vão ao PC e o que tocou no PC entra nas daqui"), p.enviarEstatisticas) { p.enviarEstatisticas = it } }
         item(key = "pls") { Interruptor(Icones.listMusic, tr("Mandar playlists ao PC"), tr("As playlists daqui aparecem no PC"), p.enviarPlaylists) { p.enviarPlaylists = it } }
+        item(key = "tasker") { Interruptor(Icones.zap, tr("Pedidos do Tasker"), tr("Outros apps do celular podem mandar o PC buscar e baixar música"), p.pedidosDoTasker) { p.pedidosDoTasker = it } }
         item(key = "pc") { Opcao(Icones.monitor, tr("Pareamento e sincronização"), estado.pc.info?.nome ?: tr("Nenhum PC")) { nav.irPc() } }
 
         }
