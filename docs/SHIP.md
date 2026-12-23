@@ -3,6 +3,29 @@
 O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. O que vem a seguir está em
 [AFAZERES.md](AFAZERES.md). No fim ficam o caminho até a 1.0 (plano L1–L10) e as versões 1.0.x.
 
+## 2.5.1 publicada (23/12)
+
+Consertos vindos dos relatos da aba Feedback, mais a reforma das travas. Notas em `docs/NOTAS-2.5.1.md`.
+
+- **PC:** o menu do ícone da bandeja derrubava o app (relatos 8, 12, 13 e 14; da 2.0.0 à 2.5.0); busca fechada ou cortada
+  pela queda não conta como "o Soulseek parou de responder" (relato 11).
+- **Celular:** a qualidade acompanha o caminho da conexão, na próxima faixa ou ao continuar (relato 15); telas, toques e
+  pares pela identidade da música, e registro do pedido e do que toca (relato 16, causa não provada).
+- **Travas:** um pânico com uma na mão não derruba o resto (`core-model/src/trava.rs`, `tools/dev/travas.py`).
+
+Provas:
+
+- Commit da versão `aef8c4e`; 1.128 testes e a bancada rápida (2.241 casos), sem falhas. Sem a bancada completa (x.y.z).
+- CI verde só ao repetir o job do Ubuntu: `lista_lenta_sai_inteira_e_a_conexao_segue_ouvindo` (`slsk-net`) falhou com "early
+  eof", como já tinha falhado em `e44019c`. **Causa não achada:** 24 execuções lentas e 126 variando o agendador no
+  Windows, e 37 no Linux do Docker (parte com pouca CPU), sem uma falha. O código de envio é equivalente ao da 2.5.0.
+- PC: zip `234cd922…98ec` (60,9 MB), `--version` 2.5.1, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo e por cima de um da 2.5.0; no pacote final, o menu da bandeja abre e o app segue vivo.
+- Celular: APK `a414ad2c…58c2` (53,5 MB, só arm64), versionCode 20501, certificado `5132e8c5…89e5`; emulador 2.5.0 → 2.5.1
+  sem FATAL/ANR (com o APK x86_64 da mesma origem).
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: celular real (4G, a troca de relay para direto, Android Auto).
+
 ## 2.5.0 publicada (23/12)
 
 Barra em tudo que rola, toque no PC, Configurações › Acessibilidade e notificações do app inteiro no sino. Notas em
