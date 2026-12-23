@@ -1148,6 +1148,7 @@ impl Casca {
     }
 
     /// Dados de exemplo para as capturas (`--abrir comunidade*`).
+    #[cfg(feature = "bancada")]
     pub fn social_demo(&mut self, qual: &str) {
         let h = |hm: &str| hm.to_owned();
         let msg = |hora: &str, autor: &str, texto: &str, nossa: bool| Mensagem {

@@ -7073,10 +7073,6 @@ t-54b7717e = الجذر
 # tr: {a0} (نسخة)
 t-6d56d814 = { $a0 } (نسخة)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} عادت إلى قوائم التشغيل
-t-fb2d74d6 = { $a0 } عادت إلى قوائم التشغيل
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} في «{nome}»{extra}
 t-b93d84fa = { $a0 } في «{ $nome }»{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = اختر قائمة تشغيل من اليسار.
 # tr: قائمة التشغيل هذه فارغة
 t-53f578eb = قائمة التشغيل هذه فارغة
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: خرجت هذه الملفات من المجموعة، لكن هناك نسخة أخرى بالعنوان نفسه. حدّد الملفات التي ستحل محلها؛ لن يتغير أي ملف.
-t-591b6ace = خرجت هذه الملفات من المجموعة، لكن هناك نسخة أخرى بالعنوان نفسه. حدّد الملفات التي ستحل محلها؛ لن يتغير أي ملف.
-
 # pt: Estúdio
 # tr: استوديو
 t-9279ba8a = استوديو
@@ -12345,10 +12337,6 @@ t-cc68760f = يُشغَّل من هنا
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: إزالة ما في قائمة التشغيل هذه…
-t-87f217d0 = إزالة ما في قائمة التشغيل هذه…
-
 # pt: Tirar da playlist
 # tr: إزالة من قائمة التشغيل
 t-cbb57864 = إزالة من قائمة التشغيل
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: كل الأغاني
 t-52df57c8 = كل الأغاني
-
-# pt: Trazer de volta às playlists
-# tr: إعادتها إلى قوائم التشغيل
-t-525ba92f = إعادتها إلى قوائم التشغيل
 
 # pt: Trocar {n}
 # tr: استبدال {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = تنازلي
 # pt: e
 # tr: و
 t-e00c22e0 = و
-
-# pt: mais de uma versão: confira
-# tr: أكثر من نسخة: راجعها
-t-589d17f4 = أكثر من نسخة: راجعها
 
 # pt: minutos
 # tr: دقائق

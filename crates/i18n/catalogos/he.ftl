@@ -7073,10 +7073,6 @@ t-54b7717e = השורש
 # tr: {a0} (עותק)
 t-6d56d814 = { $a0 } (עותק)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} חזרו לפלייליסטים
-t-fb2d74d6 = { $a0 } חזרו לפלייליסטים
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} ב-“{nome}”{extra}
 t-b93d84fa = { $a0 } ב-“{ $nome }”{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = בחרו פלייליסט מימין.
 # tr: הפלייליסט הזה ריק
 t-53f578eb = הפלייליסט הזה ריק
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: הקבצים האלה יצאו מהאוסף, אבל יש עותק נוסף עם אותה כותרת. סמנו את אלה שייכנסו למקומם; אף קובץ לא ישתנה.
-t-591b6ace = הקבצים האלה יצאו מהאוסף, אבל יש עותק נוסף עם אותה כותרת. סמנו את אלה שייכנסו למקומם; אף קובץ לא ישתנה.
-
 # pt: Estúdio
 # tr: אולפן
 t-9279ba8a = אולפן
@@ -12345,10 +12337,6 @@ t-cc68760f = מתנגן מכאן
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: הסרה מהפלייליסט הזה…
-t-87f217d0 = הסרה מהפלייליסט הזה…
-
 # pt: Tirar da playlist
 # tr: הסרה מהפלייליסט
 t-cbb57864 = הסרה מהפלייליסט
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: כל הרצועות
 t-52df57c8 = כל הרצועות
-
-# pt: Trazer de volta às playlists
-# tr: החזרה לפלייליסטים
-t-525ba92f = החזרה לפלייליסטים
 
 # pt: Trocar {n}
 # tr: החלפת {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = יורד
 # pt: e
 # tr: ו
 t-e00c22e0 = ו
-
-# pt: mais de uma versão: confira
-# tr: יותר מגרסה אחת: בדקו
-t-589d17f4 = יותר מגרסה אחת: בדקו
 
 # pt: minutos
 # tr: דקות

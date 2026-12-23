@@ -7073,10 +7073,6 @@ t-54b7717e = ルート
 # tr: {a0}(コピー)
 t-6d56d814 = { $a0 }(コピー)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} がプレイリストに戻りました
-t-fb2d74d6 = { $a0 } がプレイリストに戻りました
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0}を「{nome}」に{extra}
 t-b93d84fa = { $a0 }を「{ $nome }」に{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = 左のプレイリストを選んでください。
 # tr: このプレイリストは空です
 t-53f578eb = このプレイリストは空です
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: これらのファイルはコレクションから外れましたが、同じタイトルの別のコピーがあります。入れ替えるものにチェックを入れてください。ファイルは変更されません。
-t-591b6ace = これらのファイルはコレクションから外れましたが、同じタイトルの別のコピーがあります。入れ替えるものにチェックを入れてください。ファイルは変更されません。
-
 # pt: Estúdio
 # tr: スタジオ
 t-9279ba8a = スタジオ
@@ -12345,10 +12337,6 @@ t-cc68760f = ここから再生中
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: このプレイリストから外す…
-t-87f217d0 = このプレイリストから外す…
-
 # pt: Tirar da playlist
 # tr: プレイリストから削除
 t-cbb57864 = プレイリストから削除
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: すべての曲
 t-52df57c8 = すべての曲
-
-# pt: Trazer de volta às playlists
-# tr: プレイリストに戻す
-t-525ba92f = プレイリストに戻す
 
 # pt: Trocar {n}
 # tr: {n} 件を置き換え
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = 降順
 # pt: e
 # tr: かつ
 t-e00c22e0 = かつ
-
-# pt: mais de uma versão: confira
-# tr: 複数のバージョンあり: 確認
-t-589d17f4 = 複数のバージョンあり: 確認
 
 # pt: minutos
 # tr: 分

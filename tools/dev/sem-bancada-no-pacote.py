@@ -19,8 +19,9 @@ import sys
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SCRIPTS = ["tools/release/empacotar.ps1", "tools/android/dentro.sh"]
 # textos que só existem no código do canal e da varredura sem janela
-# (e os desvios de teste da instalação, `instalar_ui::teste`)
-MARCAS = [b"bancada.json", b"--bancada-sem-janela", b"bancada: canal em", b"--registro-falso", b"--sem-perguntar"]
+# (e os desvios de teste da instalação, `instalar_ui::teste`, e as telas de mentira de `--abrir`)
+MARCAS = [b"bancada.json", b"--bancada-sem-janela", b"bancada: canal em", b"--registro-falso", b"--sem-perguntar",
+          b"--mini-trocar", b"guia_alvo_plugin", b"playlist_grande_yt"]
 
 
 def features(*args):

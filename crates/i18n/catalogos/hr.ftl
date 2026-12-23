@@ -7073,10 +7073,6 @@ t-54b7717e = korijen
 # tr: {a0} (kopija)
 t-6d56d814 = { $a0 } (kopija)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} natrag na popisima za reprodukciju
-t-fb2d74d6 = { $a0 } natrag na popisima za reprodukciju
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} u “{nome}”{extra}
 t-b93d84fa = { $a0 } u “{ $nome }”{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Odaberite playlistu s lijeve strane.
 # tr: Ova playlista je prazna
 t-53f578eb = Ova playlista je prazna
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Ove datoteke su nestale iz zbirke, ali postoji još jedna kopija s istim naslovom. Označi one koje zauzimaju njihovo mjesto; nijedna datoteka se ne mijenja.
-t-591b6ace = Ove datoteke su nestale iz zbirke, ali postoji još jedna kopija s istim naslovom. Označi one koje zauzimaju njihovo mjesto; nijedna datoteka se ne mijenja.
-
 # pt: Estúdio
 # tr: Studio
 t-9279ba8a = Studio
@@ -12345,10 +12337,6 @@ t-cc68760f = SVIRA OVDJE
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Ukloni ove s ovog popisa…
-t-87f217d0 = Ukloni ove s ovog popisa…
-
 # pt: Tirar da playlist
 # tr: Ukloni iz playliste
 t-cbb57864 = Ukloni iz playliste
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Sve pjesme
 t-52df57c8 = Sve pjesme
-
-# pt: Trazer de volta às playlists
-# tr: Vrati na popise za reprodukciju
-t-525ba92f = Vrati na popise za reprodukciju
 
 # pt: Trocar {n}
 # tr: Zamijeni {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = silazno
 # pt: e
 # tr: i
 t-e00c22e0 = i
-
-# pt: mais de uma versão: confira
-# tr: više od jedne verzije: provjeri
-t-589d17f4 = više od jedne verzije: provjeri
 
 # pt: minutos
 # tr: minuta

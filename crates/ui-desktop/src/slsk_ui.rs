@@ -2075,6 +2075,7 @@ impl Casca {
     }
 
     /// Dados de exemplo para capturas da tela (`--abrir soulseek…`), sem rede.
+    #[cfg(feature = "bancada")]
     pub fn slsk_demo(&mut self, qual: &str) {
         use engine::soulseek::cliente::Arquivo;
         use engine::soulseek::cliente::transferencia::Falha;
@@ -2378,6 +2379,7 @@ impl Casca {
 impl Casca {
     /// Configuração de exemplo para capturas (só no modo portátil das capturas): wishlist,
     /// bloqueados e estatísticas.
+    #[cfg(feature = "bancada")]
     pub fn slsk_demo_cfg(&mut self) {
         use engine::soulseek::cliente::config::{Desejo, Estatisticas};
         let agora = engine::soulseek::cliente::transferencia::agora();

@@ -7073,10 +7073,6 @@ t-54b7717e = la raíz
 # tr: {a0} (copia)
 t-6d56d814 = { $a0 } (copia)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} de vuelta en las playlists
-t-fb2d74d6 = { $a0 } de vuelta en las playlists
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} en “{nome}”{extra}
 t-b93d84fa = { $a0 } en “{ $nome }”{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Elige una playlist a la izquierda.
 # tr: Esta playlist está vacía
 t-53f578eb = Esta playlist está vacía
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Estos archivos salieron de la colección, pero hay otra copia con el mismo título. Marca las que ocupan su lugar; ningún archivo se modifica.
-t-591b6ace = Estos archivos salieron de la colección, pero hay otra copia con el mismo título. Marca las que ocupan su lugar; ningún archivo se modifica.
-
 # pt: Estúdio
 # tr: Estudio
 t-9279ba8a = Estudio
@@ -12345,10 +12337,6 @@ t-cc68760f = SONANDO DESDE AQUÍ
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Quitar las de esta playlist…
-t-87f217d0 = Quitar las de esta playlist…
-
 # pt: Tirar da playlist
 # tr: Quitar de la playlist
 t-cbb57864 = Quitar de la playlist
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Todas las pistas
 t-52df57c8 = Todas las pistas
-
-# pt: Trazer de volta às playlists
-# tr: Devolver a las playlists
-t-525ba92f = Devolver a las playlists
 
 # pt: Trocar {n}
 # tr: Reemplazar {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = descendente
 # pt: e
 # tr: y
 t-e00c22e0 = y
-
-# pt: mais de uma versão: confira
-# tr: más de una versión: revisa
-t-589d17f4 = más de una versión: revisa
 
 # pt: minutos
 # tr: minutos

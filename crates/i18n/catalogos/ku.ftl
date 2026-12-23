@@ -7073,10 +7073,6 @@ t-54b7717e = rehê
 # tr: {a0} (kopî)
 t-6d56d814 = { $a0 } (kopî)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} vegeriyan lîsteyên lêdanê
-t-fb2d74d6 = { $a0 } vegeriyan lîsteyên lêdanê
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} di “{nome}” de{extra}
 t-b93d84fa = { $a0 } di “{ $nome }” de{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Lîsteyekê li çepê hilbijêre.
 # tr: Ev lîste vala ye
 t-53f578eb = Ev lîste vala ye
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Ev pel ji berhevokê derketin, lê kopiyeke din bi heman sernavê heye. Yên ku dê cihê wan bigirin nîşan bikin; ti pel naguhere.
-t-591b6ace = Ev pel ji berhevokê derketin, lê kopiyeke din bi heman sernavê heye. Yên ku dê cihê wan bigirin nîşan bikin; ti pel naguhere.
-
 # pt: Estúdio
 # tr: Stûdyo
 t-9279ba8a = Stûdyo
@@ -12345,10 +12337,6 @@ t-cc68760f = لێرەوە دەژەنرێت
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Ji vê lîsteyê bibe…
-t-87f217d0 = Ji vê lîsteyê bibe…
-
 # pt: Tirar da playlist
 # tr: Ji lîsteyê derxe
 t-cbb57864 = Ji lîsteyê derxe
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Hemû stran
 t-52df57c8 = Hemû stran
-
-# pt: Trazer de volta às playlists
-# tr: Vegerîne lîsteyên lêdanê
-t-525ba92f = Vegerîne lîsteyên lêdanê
 
 # pt: Trocar {n}
 # tr: {n} bi cih bike
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = kêmbûn
 # pt: e
 # tr: û
 t-e00c22e0 = û
-
-# pt: mais de uma versão: confira
-# tr: ji yek guhertoyê zêdetir: kontrol bike
-t-589d17f4 = ji yek guhertoyê zêdetir: kontrol bike
 
 # pt: minutos
 # tr: deqîqe

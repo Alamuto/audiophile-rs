@@ -34,6 +34,14 @@ pub enum Secao {
     Migracao,
 }
 
+/// Capturas: `config:N` é a seção N das configurações.
+#[cfg(feature = "bancada")]
+pub fn secao_do_pedido(qual: &str) -> Option<Secao> {
+    Secao::TODAS
+        .get(qual.strip_prefix("config:")?.parse::<usize>().ok()?)
+        .copied()
+}
+
 impl Secao {
     pub const TODAS: [Secao; 13] = [
         Secao::Aparencia,

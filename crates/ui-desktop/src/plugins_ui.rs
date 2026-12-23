@@ -17,6 +17,7 @@ use crate::sons::Som;
 pub enum AcaoPlugins {
     Escolher,
     /// Um pacote escolhido ou solto: lê a ficha e pergunta.
+    #[cfg(feature = "bancada")]
     Abrir(PathBuf),
     Instalar(PathBuf),
     /// Vários de uma vez: uma pergunta só, com a lista.
@@ -34,6 +35,7 @@ pub enum AcaoPlugins {
     Bloqueio,
     NavegadorEscolher,
     /// Um pacote de navegador escolhido: lê a ficha e pergunta.
+    #[cfg(feature = "bancada")]
     NavegadorAbrir(PathBuf),
     NavegadorInstalar(PathBuf),
     NavegadorRemover,
@@ -282,6 +284,7 @@ impl Casca {
                 })
                 .detach();
             }
+            #[cfg(feature = "bancada")]
             AcaoPlugins::Abrir(p) => self.plugins_abrir(vec![p.clone()], cx),
             AcaoPlugins::Instalar(p) => self.plugin_instalar(p, cx),
             AcaoPlugins::AbrirVarios(v) => self.plugins_abrir(v.clone(), cx),
@@ -412,6 +415,7 @@ impl Casca {
                 })
                 .detach();
             }
+            #[cfg(feature = "bancada")]
             AcaoPlugins::NavegadorAbrir(p) => self.navegador_pacote(p.clone(), false, cx),
             AcaoPlugins::NavegadorInstalar(p) => self.navegador_pacote(p.clone(), true, cx),
             AcaoPlugins::NavegadorRemover => self.abrir_dialogo_simples(Dialogo::Fazer {

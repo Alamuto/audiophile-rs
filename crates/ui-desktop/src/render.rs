@@ -2113,6 +2113,12 @@ impl Render for Casca {
             self.recarregar_visual(window, cx);
         }
         if self.colecao.is_some()
+            && let Some(s) = self.secao_inicial.take()
+        {
+            self.abrir_config_na(s, window, cx);
+        }
+        #[cfg(feature = "bancada")]
+        if self.colecao.is_some()
             && let Some(a) = self.abrir_inicial.take()
         {
             self.abrir_para_captura(&a, window, cx);

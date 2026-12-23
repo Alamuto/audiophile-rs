@@ -309,7 +309,7 @@ versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
   de …"), e o celular refaz o ponto iroh a cada 3 falhas seguidas (`Cliente::refazer_ponto`).
 - **Playlists.** Migração 0010: um gatilho guarda os dados da faixa de playlist que sai (`faixas_saidas`), e o fim da
   varredura religa à cópia com mesmo título, artista principal e duração a até 3 s. As mortas de antes só têm o nome
-  do arquivo: `consertos_de_playlists` sugere e a pessoa confirma; com mais de uma versão, vem desmarcada.
+  do arquivo: a caixa das substitutas (2.2.0) sugere e a pessoa confirma; com mais de uma versão, vem desmarcada.
 - **Janela ("RefCell already borrowed").** `ShowWindow`/`SetWindowPos` chamados com o GPUI emprestado reentravam no
   procedimento da janela. Agora saem de uma linha própria (`sistema::na_janela`). Minimizar e abrir de novo 5 vezes:
   16 erros no log da 1.0.9, nenhum na nova.

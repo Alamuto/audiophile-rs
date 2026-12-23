@@ -7073,10 +7073,6 @@ t-54b7717e = de hoofdmap
 # tr: {a0} (kopie)
 t-6d56d814 = { $a0 } (kopie)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} terug in de playlists
-t-fb2d74d6 = { $a0 } terug in de playlists
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} in “{nome}”{extra}
 t-b93d84fa = { $a0 } in “{ $nome }”{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Kies links een afspeellijst.
 # tr: Deze afspeellijst is leeg
 t-53f578eb = Deze afspeellijst is leeg
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Deze bestanden zijn uit de collectie verdwenen, maar er is nog een kopie met dezelfde titel. Markeer de bestanden die hun plek innemen; er wordt geen bestand gewijzigd.
-t-591b6ace = Deze bestanden zijn uit de collectie verdwenen, maar er is nog een kopie met dezelfde titel. Markeer de bestanden die hun plek innemen; er wordt geen bestand gewijzigd.
-
 # pt: Estúdio
 # tr: Studio
 t-9279ba8a = Studio
@@ -12345,10 +12337,6 @@ t-cc68760f = NU AFGESPEELD VANAF HIER
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Deze uit de playlist verwijderen…
-t-87f217d0 = Deze uit de playlist verwijderen…
-
 # pt: Tirar da playlist
 # tr: Uit afspeellijst halen
 t-cbb57864 = Uit afspeellijst halen
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Alle nummers
 t-52df57c8 = Alle nummers
-
-# pt: Trazer de volta às playlists
-# tr: Terugzetten in de playlists
-t-525ba92f = Terugzetten in de playlists
 
 # pt: Trocar {n}
 # tr: {n} vervangen
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = aflopend
 # pt: e
 # tr: en
 t-e00c22e0 = en
-
-# pt: mais de uma versão: confira
-# tr: meer dan één versie: controleer
-t-589d17f4 = meer dan één versie: controleer
 
 # pt: minutos
 # tr: minuten

@@ -775,18 +775,6 @@ impl Motor {
         Ok(n)
     }
 
-    /// O que dá para consertar nas playlists com faixas que saíram da coleção (só sugere).
-    pub fn consertos_de_playlists(&self) -> Res<Vec<core_store::religar::Conserto>> {
-        Ok(self.banco().consertos_de_playlists()?)
-    }
-
-    /// Aplica as trocas que a pessoa confirmou.
-    pub fn consertar_playlists(&self, trocas: &[core_store::religar::Conserto]) -> Res<usize> {
-        let n = self.banco().consertar_playlists(trocas)?;
-        info!(n, "playlists consertadas");
-        Ok(n)
-    }
-
     /// Procura substitutas para as faixas desta playlist cujo arquivo sumiu (`so`: só estes caminhos) e
     /// troca sozinho as que têm uma cópia certa na coleção. Nunca copia arquivo: só muda o caminho na
     /// playlist. Devolve as trocas feitas (para desfazer), as que pedem escolha e quantas ficaram sem par.

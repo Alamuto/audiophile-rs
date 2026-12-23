@@ -3,8 +3,7 @@
 //! - [`Banco::religar_playlists`] (no fim de cada varredura) é automático e só age com certeza: mesmo
 //!   título, mesmo artista principal e duração a até 3 s, pelos dados guardados quando a faixa saiu
 //!   (`faixas_saidas`).
-//! - [`Banco::consertos_de_playlists`] sugere, para a pessoa confirmar, o que saiu antes de existir esse
-//!   registro: só há o nome do arquivo.
+//! - O que saiu antes de existir esse registro (só há o nome do arquivo) é com as substitutas (`substitutas.rs`).
 
 use std::collections::{HashMap, HashSet};
 
@@ -15,21 +14,6 @@ use crate::{Banco, Res, agora_s};
 /// Diferença de duração em que duas cópias ainda são a mesma gravação.
 pub(crate) const FOLGA_MS: i64 = 3000;
 
-/// Uma troca sugerida numa playlist.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Conserto {
-    pub playlist: i64,
-    pub nome_playlist: String,
-    pub posicao: i64,
-    pub de: String,
-    pub para: String,
-    pub titulo: String,
-    pub artista: String,
-    pub album: String,
-    /// Há músicas com este título de mais de um artista, ou de mais de uma gravação: confira.
-    pub duvida: bool,
-}
-
 struct Candidata {
     caminho: String,
     titulo: String,
@@ -39,7 +23,6 @@ struct Candidata {
     qualidade: i64,
 }
 
-/// Só letras e números, sem acento nem caixa ("Weird Fishes_ Arpeggi" = "Weird Fishes/Arpeggi").
 pub(crate) use core_model::texto::so_letras_sem_acento as chave;
 
 /// O primeiro artista de ";A;;B;".
@@ -176,76 +159,6 @@ impl Banco {
         tx.commit()?;
         Ok(n)
     }
-
-    /// O que dá para consertar nas playlists comuns, pelo nome do arquivo que falta.
-    pub fn consertos_de_playlists(&self) -> Res<Vec<Conserto>> {
-        let mortas: Vec<(i64, String, i64, String, Option<String>)> = {
-            let mut st = self.conn.prepare(
-                "SELECT p.id, p.nome, f.posicao, f.caminho, s.artistas
-                   FROM playlist_faixas f JOIN playlists p ON p.id = f.playlist
-                   LEFT JOIN faixas_saidas s ON s.caminho = f.caminho
-                  WHERE p.regras = '' AND f.caminho NOT IN (SELECT caminho FROM faixas)
-                  ORDER BY p.nome COLLATE NOCASE, p.id, f.posicao",
-            )?;
-            st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?, r.get(4)?)))?
-                .collect::<Result<_, _>>()?
-        };
-        if mortas.is_empty() {
-            return Ok(Vec::new());
-        }
-        let cand = self.candidatas()?;
-        let mut v = Vec::new();
-        for (playlist, nome_playlist, posicao, de, artistas) in mortas {
-            let quem = artistas.as_deref().map(|a| chave(principal(a))).unwrap_or_default();
-            let achadas: Vec<&Candidata> = titulos_do_arquivo(&de)
-                .iter()
-                .find_map(|t| cand.get(t))
-                .map(|v| {
-                    v.iter()
-                        .filter(|c| quem.is_empty() || chave(principal(&c.artistas)) == quem)
-                        .collect()
-                })
-                .unwrap_or_default();
-            // a pasta do arquivo que falta, quando ainda existe, costuma ter a outra cópia
-            let pasta = de.rsplit_once(['/', '\\']).map_or("", |(d, _)| d);
-            let Some(c) = achadas.iter().max_by_key(|c| {
-                (
-                    !c.caminho.contains("_substituidos"),
-                    c.caminho.rsplit_once(['/', '\\']).map_or("", |(d, _)| d) == pasta,
-                    c.qualidade,
-                )
-            }) else {
-                continue;
-            };
-            let duvida = achadas.iter().any(|o| {
-                chave(principal(&o.artistas)) != chave(principal(&c.artistas))
-                    || (o.duracao_ms - c.duracao_ms).abs() > FOLGA_MS
-            });
-            v.push(Conserto {
-                playlist,
-                nome_playlist,
-                posicao,
-                de,
-                para: c.caminho.clone(),
-                titulo: c.titulo.clone(),
-                artista: principal(&c.artistas).to_owned(),
-                album: c.album.clone(),
-                duvida,
-            });
-        }
-        Ok(v)
-    }
-
-    /// Aplica as trocas confirmadas. Devolve quantas entradas mudaram.
-    pub fn consertar_playlists(&mut self, trocas: &[Conserto]) -> Res<usize> {
-        let tx = self.conn.unchecked_transaction()?;
-        let mut n = 0;
-        for t in trocas {
-            n += usize::from(self.trocar_na_playlist(t.playlist, t.posicao, &t.de, &t.para)?);
-        }
-        tx.commit()?;
-        Ok(n)
-    }
 }
 
 #[cfg(test)]
@@ -318,47 +231,5 @@ mod testes {
         b.conn.execute("DELETE FROM pastas WHERE id = ?1", [p]).unwrap();
         assert_eq!(b.religar_playlists().unwrap(), 1);
         assert_eq!(b.faixas_da_playlist(l).unwrap(), ["D:\\b\\1.flac"]);
-    }
-
-    #[test]
-    fn conserto_pelo_nome_do_arquivo() {
-        let mut b = Banco::em_memoria().unwrap();
-        let p = b.adicionar_pasta("D:\\m").unwrap();
-        b.gravar_faixas(
-            p,
-            &[
-                f(
-                    "D:\\m\\r\\04.flac",
-                    "Weird Fishes/Arpeggi",
-                    "Radiohead",
-                    "In Rainbows",
-                    318_000,
-                ),
-                f("D:\\m\\r\\01.flac", "15 Step", "Radiohead", "In Rainbows", 238_000),
-                f("D:\\m\\j\\01.flac", "Wave", "Jobim", "Wave", 176_000),
-                f("D:\\m\\s\\18.flac", "Wave", "Sinatra", "Reprise", 201_000),
-            ],
-        )
-        .unwrap();
-        let l = lista(
-            &mut b,
-            "L",
-            &[
-                "D:\\m\\l\\14 - Weird Fishes _ Arpeggi.flac",
-                "D:\\m\\l\\234 - 15 Step.flac",
-                "D:\\m\\l\\19 - Wave.flac",
-                "D:\\m\\l\\20 - Não Tem.flac",
-            ],
-        );
-        let c = b.consertos_de_playlists().unwrap();
-        let resumo: Vec<_> = c.iter().map(|c| (c.para.as_str(), c.duvida)).collect();
-        assert_eq!(
-            resumo[..2],
-            [("D:\\m\\r\\04.flac", false), ("D:\\m\\r\\01.flac", false)]
-        );
-        assert_eq!((c.len(), c[2].duvida), (3, true));
-        assert_eq!(b.consertar_playlists(&c[..2]).unwrap(), 2);
-        assert_eq!(b.faixas_da_playlist(l).unwrap()[1], "D:\\m\\r\\01.flac");
-        assert_eq!(b.consertos_de_playlists().unwrap().len(), 1);
     }
 }

@@ -7073,10 +7073,6 @@ t-54b7717e = ریشه
 # tr: {a0} (کپی)
 t-6d56d814 = { $a0 } (کپی)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} به فهرست‌های پخش برگشت
-t-fb2d74d6 = { $a0 } به فهرست‌های پخش برگشت
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} در «{nome}»{extra}
 t-b93d84fa = { $a0 } در «{ $nome }»{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = یک لیست پخش را از سمت چپ انتخاب کنید.
 # tr: این لیست پخش خالی است
 t-53f578eb = این لیست پخش خالی است
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: این فایل‌ها از مجموعه خارج شده‌اند، اما نسخهٔ دیگری با همین عنوان هست. آن‌هایی را که جای آن‌ها می‌آیند علامت بزنید؛ هیچ فایلی تغییر نمی‌کند.
-t-591b6ace = این فایل‌ها از مجموعه خارج شده‌اند، اما نسخهٔ دیگری با همین عنوان هست. آن‌هایی را که جای آن‌ها می‌آیند علامت بزنید؛ هیچ فایلی تغییر نمی‌کند.
-
 # pt: Estúdio
 # tr: استودیو
 t-9279ba8a = استودیو
@@ -12345,10 +12337,6 @@ t-cc68760f = از اینجا پخش می‌شود
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: حذف آن‌ها از این فهرست پخش…
-t-87f217d0 = حذف آن‌ها از این فهرست پخش…
-
 # pt: Tirar da playlist
 # tr: حذف از لیست پخش
 t-cbb57864 = حذف از لیست پخش
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: همه آهنگ‌ها
 t-52df57c8 = همه آهنگ‌ها
-
-# pt: Trazer de volta às playlists
-# tr: برگرداندن به فهرست‌های پخش
-t-525ba92f = برگرداندن به فهرست‌های پخش
 
 # pt: Trocar {n}
 # tr: جایگزینی {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = نزولی
 # pt: e
 # tr: و
 t-e00c22e0 = و
-
-# pt: mais de uma versão: confira
-# tr: بیش از یک نسخه: بررسی کنید
-t-589d17f4 = بیش از یک نسخه: بررسی کنید
 
 # pt: minutos
 # tr: دقیقه

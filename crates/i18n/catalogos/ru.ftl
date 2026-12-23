@@ -7073,10 +7073,6 @@ t-54b7717e = корень
 # tr: {a0} (копия)
 t-6d56d814 = { $a0 } (копия)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} вернулись в плейлисты
-t-fb2d74d6 = { $a0 } вернулись в плейлисты
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} в «{nome}»{extra}
 t-b93d84fa = { $a0 } в «{ $nome }»{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Выберите плейлист слева.
 # tr: Этот плейлист пуст
 t-53f578eb = Этот плейлист пуст
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Эти файлы убрали из коллекции, но есть другая копия с тем же названием. Отметьте те, что встанут на место; никакие файлы не изменятся.
-t-591b6ace = Эти файлы убрали из коллекции, но есть другая копия с тем же названием. Отметьте те, что встанут на место; никакие файлы не изменятся.
-
 # pt: Estúdio
 # tr: Студия
 t-9279ba8a = Студия
@@ -12345,10 +12337,6 @@ t-cc68760f = ИГРАЕТ ОТСЮДА
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Убрать из этого плейлиста…
-t-87f217d0 = Убрать из этого плейлиста…
-
 # pt: Tirar da playlist
 # tr: Убрать из плейлиста
 t-cbb57864 = Убрать из плейлиста
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Все треки
 t-52df57c8 = Все треки
-
-# pt: Trazer de volta às playlists
-# tr: Вернуть в плейлисты
-t-525ba92f = Вернуть в плейлисты
 
 # pt: Trocar {n}
 # tr: Заменить {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = по убыванию
 # pt: e
 # tr: и
 t-e00c22e0 = и
-
-# pt: mais de uma versão: confira
-# tr: больше одной версии: проверьте
-t-589d17f4 = больше одной версии: проверьте
 
 # pt: minutos
 # tr: минут

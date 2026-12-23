@@ -1138,6 +1138,7 @@ impl Casca {
     }
 
     /// Estados prontos para as capturas (`--abrir guia…`), sem nada real.
+    #[cfg(feature = "bancada")]
     pub fn guia_demo(&mut self, qual: &str) {
         let mut f = Fatos::default();
         let com_musica = |f: &mut Fatos| {

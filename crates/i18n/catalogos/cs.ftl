@@ -7073,10 +7073,6 @@ t-54b7717e = kořen
 # tr: {a0} (kopie)
 t-6d56d814 = { $a0 } (kopie)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} zpět v playlistech
-t-fb2d74d6 = { $a0 } zpět v playlistech
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} v „{nome}“{extra}
 t-b93d84fa = { $a0 } v „{ $nome }“{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Vyberte playlist vlevo.
 # tr: Tento playlist je prázdný
 t-53f578eb = Tento playlist je prázdný
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Tyto soubory z kolekce zmizely, ale existuje jiná kopie se stejným názvem. Označte ty, které je nahradí; žádný soubor se nezmění.
-t-591b6ace = Tyto soubory z kolekce zmizely, ale existuje jiná kopie se stejným názvem. Označte ty, které je nahradí; žádný soubor se nezmění.
-
 # pt: Estúdio
 # tr: Studio
 t-9279ba8a = Studio
@@ -12345,10 +12337,6 @@ t-cc68760f = HRAJE ODSUD
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Odebrat ty z tohoto playlistu…
-t-87f217d0 = Odebrat ty z tohoto playlistu…
-
 # pt: Tirar da playlist
 # tr: Odebrat z playlistu
 t-cbb57864 = Odebrat z playlistu
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Všechny skladby
 t-52df57c8 = Všechny skladby
-
-# pt: Trazer de volta às playlists
-# tr: Vrátit do playlistů
-t-525ba92f = Vrátit do playlistů
 
 # pt: Trocar {n}
 # tr: Nahradit {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = sestupně
 # pt: e
 # tr: a
 t-e00c22e0 = a
-
-# pt: mais de uma versão: confira
-# tr: více verzí: zkontrolujte
-t-589d17f4 = více verzí: zkontrolujte
 
 # pt: minutos
 # tr: minut

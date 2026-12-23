@@ -7073,10 +7073,6 @@ t-54b7717e = 根目錄
 # tr: {a0}（副本）
 t-6d56d814 = { $a0 }（副本）
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} 已回到播放清單
-t-fb2d74d6 = { $a0 } 已回到播放清單
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} 在「{nome}」{extra}
 t-b93d84fa = { $a0 } 在「{ $nome }」{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = 請從左側選擇一個播放清單。
 # tr: 此播放清單是空的
 t-53f578eb = 此播放清單是空的
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: 這些檔案已移出收藏，但有另一份同名副本。請勾選要替換進來的檔案；不會更改任何檔案。
-t-591b6ace = 這些檔案已移出收藏，但有另一份同名副本。請勾選要替換進來的檔案；不會更改任何檔案。
-
 # pt: Estúdio
 # tr: 錄音室
 t-9279ba8a = 錄音室
@@ -12345,10 +12337,6 @@ t-cc68760f = 正從此處播放
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: 從此播放清單移除…
-t-87f217d0 = 從此播放清單移除…
-
 # pt: Tirar da playlist
 # tr: 從播放清單移除
 t-cbb57864 = 從播放清單移除
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: 所有曲目
 t-52df57c8 = 所有曲目
-
-# pt: Trazer de volta às playlists
-# tr: 放回播放清單
-t-525ba92f = 放回播放清單
 
 # pt: Trocar {n}
 # tr: 取代 {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = 遞減
 # pt: e
 # tr: 且
 t-e00c22e0 = 且
-
-# pt: mais de uma versão: confira
-# tr: 有多個版本：請檢查
-t-589d17f4 = 有多個版本：請檢查
 
 # pt: minutos
 # tr: 分鐘

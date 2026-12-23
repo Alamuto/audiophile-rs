@@ -7073,10 +7073,6 @@ t-54b7717e = kök
 # tr: {a0} (kopya)
 t-6d56d814 = { $a0 } (kopya)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} playlist'lere geri döndü
-t-fb2d74d6 = { $a0 } playlist'lere geri döndü
-
 # pt: {a0} em “{nome}”{extra}
 # tr: “{nome}” içinde {a0}{extra}
 t-b93d84fa = “{ $nome }” içinde { $a0 }{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Soldan bir çalma listesi seçin.
 # tr: Bu çalma listesi boş
 t-53f578eb = Bu çalma listesi boş
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Bu dosyalar koleksiyondan çıktı, ama aynı başlıklı başka bir kopyası var. Yerine geçecekleri işaretleyin; hiçbir dosya değişmez.
-t-591b6ace = Bu dosyalar koleksiyondan çıktı, ama aynı başlıklı başka bir kopyası var. Yerine geçecekleri işaretleyin; hiçbir dosya değişmez.
-
 # pt: Estúdio
 # tr: Stüdyo
 t-9279ba8a = Stüdyo
@@ -12345,10 +12337,6 @@ t-cc68760f = BURADAN ÇALINIYOR
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Bu playlist'ten olanları kaldır…
-t-87f217d0 = Bu playlist'ten olanları kaldır…
-
 # pt: Tirar da playlist
 # tr: Çalma listesinden çıkar
 t-cbb57864 = Çalma listesinden çıkar
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Tüm parçalar
 t-52df57c8 = Tüm parçalar
-
-# pt: Trazer de volta às playlists
-# tr: Playlist'lere geri getir
-t-525ba92f = Playlist'lere geri getir
 
 # pt: Trocar {n}
 # tr: {n} değiştir
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = azalan
 # pt: e
 # tr: ve
 t-e00c22e0 = ve
-
-# pt: mais de uma versão: confira
-# tr: birden fazla sürüm: kontrol edin
-t-589d17f4 = birden fazla sürüm: kontrol edin
 
 # pt: minutos
 # tr: dakika

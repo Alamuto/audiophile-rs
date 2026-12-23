@@ -547,6 +547,7 @@ impl Casca {
     }
 
     /// Estados prontos para as capturas (`--abrir feedback…`), sem nada real.
+    #[cfg(feature = "bancada")]
     pub fn feedback_demo(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
         use engine::relato::Envio;
         self.feedback.ligado = !qual.ends_with("_desligado");

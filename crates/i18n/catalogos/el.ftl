@@ -7073,10 +7073,6 @@ t-54b7717e = τη ρίζα
 # tr: {a0} (αντίγραφο)
 t-6d56d814 = { $a0 } (αντίγραφο)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} πίσω στις playlists
-t-fb2d74d6 = { $a0 } πίσω στις playlists
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} στη λίστα «{nome}»{extra}
 t-b93d84fa = { $a0 } στη λίστα «{ $nome }»{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Επιλέξτε μια λίστα στα αριστερά.
 # tr: Αυτή η λίστα είναι κενή
 t-53f578eb = Αυτή η λίστα είναι κενή
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Αυτά τα αρχεία βγήκαν από τη συλλογή, αλλά υπάρχει άλλο αντίγραφο με τον ίδιο τίτλο. Επιλέξτε όσα πρέπει να μπουν στη θέση τους· κανένα αρχείο δεν αλλάζει.
-t-591b6ace = Αυτά τα αρχεία βγήκαν από τη συλλογή, αλλά υπάρχει άλλο αντίγραφο με τον ίδιο τίτλο. Επιλέξτε όσα πρέπει να μπουν στη θέση τους· κανένα αρχείο δεν αλλάζει.
-
 # pt: Estúdio
 # tr: Στούντιο
 t-9279ba8a = Στούντιο
@@ -12345,10 +12337,6 @@ t-cc68760f = ΠΑΙΖΕΙ ΑΠΟ ΕΔΩ
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Αφαίρεση από αυτή την playlist…
-t-87f217d0 = Αφαίρεση από αυτή την playlist…
-
 # pt: Tirar da playlist
 # tr: Αφαίρεση από τη λίστα
 t-cbb57864 = Αφαίρεση από τη λίστα
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Όλα τα κομμάτια
 t-52df57c8 = Όλα τα κομμάτια
-
-# pt: Trazer de volta às playlists
-# tr: Επαναφορά στις playlists
-t-525ba92f = Επαναφορά στις playlists
 
 # pt: Trocar {n}
 # tr: Αντικατάσταση {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = φθίνουσα
 # pt: e
 # tr: και
 t-e00c22e0 = και
-
-# pt: mais de uma versão: confira
-# tr: περισσότερες από μία εκδόσεις: ελέγξτε
-t-589d17f4 = περισσότερες από μία εκδόσεις: ελέγξτε
 
 # pt: minutos
 # tr: λεπτά

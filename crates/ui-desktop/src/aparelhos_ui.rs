@@ -353,6 +353,7 @@ impl Casca {
 
     /// Dados de exemplo para a captura (`--abrir aparelhos`): um pendente, dois permitidos (um
     /// conectado), um revogado e um convite. Não liga o canal.
+    #[cfg(feature = "bancada")]
     pub fn aparelhos_demo(&mut self) {
         let agora = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

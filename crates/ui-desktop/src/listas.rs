@@ -78,10 +78,6 @@ pub enum AcaoLista {
     TirarFaltando,
     /// O "Desfazer" do de cima: a playlist volta a ter estas faixas.
     DevolverFaixas(i64, Vec<String>),
-    /// As faixas que saíram da coleção: mostra a cópia sugerida para cada uma.
-    Consertar,
-    /// Marca ou desmarca a i-ésima sugestão.
-    MarcarConserto(usize),
     /// Procura uma cópia na coleção para as faixas que sumiram da playlist aberta (`None`: todas) e troca
     /// as certas; as duvidosas vão para a escolha.
     ProcurarSubstitutas(i64, Option<Vec<String>>),
@@ -275,8 +271,6 @@ pub enum Dialogo {
     Soulseek,
     /// por que a busca do Soulseek volta vazia
     RedeSoulseek,
-    /// faixas de playlist que saíram da coleção e a cópia sugerida (marcada ou não)
-    Consertar(Vec<(core_store::religar::Conserto, bool)>),
     /// substitutas em dúvida: a entrada e a opção escolhida (`None`: deixa como está)
     Substitutas(Vec<(core_store::substitutas::Falta, Option<usize>)>),
     // R5.5: o que vai para um aparelho
@@ -336,7 +330,6 @@ impl Dialogo {
             Dialogo::Atalho(_) => ("Atalho", false),
             Dialogo::Soulseek => ("Soulseek", false),
             Dialogo::RedeSoulseek => ("RedeSoulseek", true),
-            Dialogo::Consertar(_) => ("Consertar", false),
             Dialogo::Substitutas(_) => ("Substitutas", false),
             Dialogo::Escolha(_) => ("Escolha", false),
             Dialogo::Relato => ("Relato", false),
@@ -1038,22 +1031,6 @@ impl Casca {
             Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. } | Dialogo::RedeSoulseek | Dialogo::Ajuda(_)) => {
                 self.fechar_dialogo(window, cx)
             }
-            Some(Dialogo::Consertar(v)) => {
-                let trocas: Vec<_> = v.iter().filter(|(_, m)| *m).map(|(c, _)| c.clone()).collect();
-                if trocas.is_empty() {
-                    self.tocar_som(Som::Atencao);
-                    return;
-                }
-                self.fechar_dialogo(window, cx);
-                match self.motor.consertar_playlists(&trocas) {
-                    Ok(n) => {
-                        self.recarregar_listas();
-                        self.avisar(trf!("{a0} de volta nas playlists", a0 = plural_faixas(n)), false);
-                        self.tocar_som(Som::Chegou);
-                    }
-                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
-                }
-            }
             Some(Dialogo::Substitutas(v)) => {
                 let trocas: Vec<(i64, String, String)> = v
                     .iter()
@@ -1427,29 +1404,6 @@ impl Casca {
                     let it = itens.remove(*de);
                     itens.insert(para, it);
                     self.listas.itens = Rc::new(itens);
-                }
-            }
-            AcaoLista::Consertar => {
-                let v = self.motor.consertos_de_playlists().unwrap_or_default();
-                if v.is_empty() {
-                    self.executar_lista(&AcaoLista::TirarFaltando, window, cx);
-                    return;
-                }
-                // com dúvida fica desmarcada: a pessoa decide
-                let v = v
-                    .into_iter()
-                    .map(|c| {
-                        let m = !c.duvida;
-                        (c, m)
-                    })
-                    .collect();
-                self.abrir_dialogo_simples(Dialogo::Consertar(v));
-            }
-            AcaoLista::MarcarConserto(i) => {
-                if let Some(Dialogo::Consertar(v)) = self.listas.dialogo.as_mut()
-                    && let Some(x) = v.get_mut(*i)
-                {
-                    x.1 = !x.1;
                 }
             }
             AcaoLista::ProcurarSubstitutas(id, so) => {

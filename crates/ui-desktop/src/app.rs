@@ -731,7 +731,10 @@ pub struct Casca {
     /// o link da playlist do YouTube, na tela de trazer
     pub link_youtube: Entity<InputState>,
     pub ouvindo: Option<crate::listas::Ouvindo>,
+    /// a seção das configurações em que o app abre (depois de migrar, instalar ou atualizar)
+    pub secao_inicial: Option<crate::config_ui::Secao>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
+    #[cfg(feature = "bancada")]
     pub abrir_inicial: Option<String>,
 
     // R2.6
@@ -1285,6 +1288,8 @@ impl Casca {
             nome_lista,
             link_youtube,
             ouvindo: None,
+            secao_inicial: None,
+            #[cfg(feature = "bancada")]
             abrir_inicial: None,
             sistema: None,
             hwnd: 0,
@@ -1823,6 +1828,12 @@ impl Casca {
     }
 
     // ------------------------------------------------------------------ navegação
+
+    /// Vai para as configurações, já na seção.
+    pub fn abrir_config_na(&mut self, s: crate::config_ui::Secao, window: &mut Window, cx: &mut Context<Self>) {
+        self.ir(Tela::Config);
+        self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(s)), window, cx);
+    }
 
     pub fn ir(&mut self, tela: Tela) {
         if tela == self.tela {
@@ -2438,6 +2449,7 @@ impl Casca {
     }
 
     /// Uma música na barra sem tocar nada, para as capturas.
+    #[cfg(feature = "bancada")]
     pub(crate) fn atual_de_captura(&mut self) {
         let c = self
             .colecao

@@ -227,6 +227,7 @@ impl Casca {
     }
 
     /// Saídas de exemplo para as capturas: nada é lido nem convertido.
+    #[cfg(feature = "bancada")]
     pub fn saidas_demo(&mut self, qual: &str) {
         use engine::saidas::{Andamento, Contagem, Item, Situacao};
         let _ = self.motor.mudar_config(|c| {

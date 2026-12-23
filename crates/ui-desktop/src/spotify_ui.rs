@@ -449,6 +449,7 @@ impl Casca {
     }
 
     /// Para as capturas (`--abrir spotify_andamento:ARQUIVO`): lê e aplica sem perguntar.
+    #[cfg(feature = "bancada")]
     pub fn spotify_demo(&mut self, arquivo: &Path, cx: &mut Context<Self>) {
         let r = self
             .motor
@@ -464,6 +465,7 @@ impl Casca {
 
     /// Para as capturas (`--abrir youtube_andamento:PAGINA`): a página salva da playlist, lida e aplicada sem
     /// perguntar e sem rede.
+    #[cfg(feature = "bancada")]
     pub fn youtube_demo(&mut self, html: &str, cx: &mut Context<Self>) {
         let r = self
             .motor
@@ -479,6 +481,7 @@ impl Casca {
     }
 
     /// Para as capturas (`--abrir youtube:PAGINA`): a prévia de uma página salva, sem rede.
+    #[cfg(feature = "bancada")]
     pub fn youtube_previa_demo(&mut self, html: String, cx: &mut Context<Self>) {
         self.spotify.youtube = true;
         self.spotify.outro = true;

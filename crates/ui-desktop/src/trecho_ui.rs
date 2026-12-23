@@ -81,6 +81,7 @@ impl Trecho {
     }
 
     /// Para as capturas: a 12 s do começo, sem som nenhum.
+    #[cfg(feature = "bancada")]
     pub fn demo(&mut self, caminho: &str, tela: Tela) {
         self.atual = Some(Atual {
             caminho: caminho.into(),

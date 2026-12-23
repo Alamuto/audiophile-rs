@@ -7073,10 +7073,6 @@ t-54b7717e = roten
 # tr: {a0} (kopia)
 t-6d56d814 = { $a0 } (kopia)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} tillbaka i spellistorna
-t-fb2d74d6 = { $a0 } tillbaka i spellistorna
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} i ”{nome}”{extra}
 t-b93d84fa = { $a0 } i ”{ $nome }”{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Välj en spellista till vänster.
 # tr: Den här spellistan är tom
 t-53f578eb = Den här spellistan är tom
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Dessa filer har lämnat samlingen, men det finns en annan kopia med samma titel. Markera de som tar deras plats; inga filer ändras.
-t-591b6ace = Dessa filer har lämnat samlingen, men det finns en annan kopia med samma titel. Markera de som tar deras plats; inga filer ändras.
-
 # pt: Estúdio
 # tr: Studio
 t-9279ba8a = Studio
@@ -12345,10 +12337,6 @@ t-cc68760f = SPELAS HÄRIFRÅN
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Ta bort de från den här spellistan…
-t-87f217d0 = Ta bort de från den här spellistan…
-
 # pt: Tirar da playlist
 # tr: Ta bort från spellistan
 t-cbb57864 = Ta bort från spellistan
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Alla låtar
 t-52df57c8 = Alla låtar
-
-# pt: Trazer de volta às playlists
-# tr: Ta tillbaka till spellistorna
-t-525ba92f = Ta tillbaka till spellistorna
 
 # pt: Trocar {n}
 # tr: Byt ut {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = fallande
 # pt: e
 # tr: och
 t-e00c22e0 = och
-
-# pt: mais de uma versão: confira
-# tr: fler än en version: kontrollera
-t-589d17f4 = fler än en version: kontrollera
 
 # pt: minutos
 # tr: minuter

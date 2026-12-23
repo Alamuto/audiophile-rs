@@ -7073,10 +7073,6 @@ t-54b7717e = thư mục gốc
 # tr: {a0} (bản sao)
 t-6d56d814 = { $a0 } (bản sao)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} đã quay lại danh sách phát
-t-fb2d74d6 = { $a0 } đã quay lại danh sách phát
-
 # pt: {a0} em “{nome}”{extra}
 # tr: {a0} trong “{nome}”{extra}
 t-b93d84fa = { $a0 } trong “{ $nome }”{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = Hãy chọn một playlist ở bên trái.
 # tr: Playlist này đang trống
 t-53f578eb = Playlist này đang trống
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: Các tệp này đã rời khỏi bộ sưu tập, nhưng có một bản sao khác cùng tên. Đánh dấu những tệp sẽ thay thế; không tệp nào bị thay đổi.
-t-591b6ace = Các tệp này đã rời khỏi bộ sưu tập, nhưng có một bản sao khác cùng tên. Đánh dấu những tệp sẽ thay thế; không tệp nào bị thay đổi.
-
 # pt: Estúdio
 # tr: Phòng thu
 t-9279ba8a = Phòng thu
@@ -12345,10 +12337,6 @@ t-cc68760f = ĐANG PHÁT TỪ ĐÂY
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: Gỡ những bài trong danh sách này…
-t-87f217d0 = Gỡ những bài trong danh sách này…
-
 # pt: Tirar da playlist
 # tr: Bỏ khỏi playlist
 t-cbb57864 = Bỏ khỏi playlist
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: Tất cả bài hát
 t-52df57c8 = Tất cả bài hát
-
-# pt: Trazer de volta às playlists
-# tr: Đưa lại vào danh sách phát
-t-525ba92f = Đưa lại vào danh sách phát
 
 # pt: Trocar {n}
 # tr: Thay {n}
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = giảm dần
 # pt: e
 # tr: và
 t-e00c22e0 = và
-
-# pt: mais de uma versão: confira
-# tr: có hơn một phiên bản: kiểm tra
-t-589d17f4 = có hơn một phiên bản: kiểm tra
 
 # pt: minutos
 # tr: phút

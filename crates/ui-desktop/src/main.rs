@@ -17,7 +17,7 @@
 //!   audiophile-desktop --painel letra|fila painel do "Tocando agora"
 //!   audiophile-desktop --capa-cheia        abre na capa cheia (capturas)
 //!   audiophile-desktop --mini              abre o miniplayer (capturas)
-//!   audiophile-desktop --mini-trocar       idem, e troca o formato 2 s depois
+//!   audiophile-desktop --mini-trocar       idem, e troca o formato 2 s depois (build com `bancada`)
 //!   audiophile-desktop --demo              roteiro automático; imprime a medida dos quadros e fecha
 //!   audiophile-desktop --estresse          o mesmo roteiro em volta sem fim, trocando de faixa e buscando
 //!   audiophile-desktop --portatil P --bancada  liga o canal de controle da bancada (só no build com a feature `bancada`, docs/BANCADA.md)
@@ -244,26 +244,23 @@ fn main() {
     let filtro = arg("--filtro");
     let menu_ordem = tem("--menu-ordem");
     let menu_ctx = tem("--menu-ctx");
+    // depois de migrar, de instalar ou de atualizar, o app abre na seção que conta o que houve
+    let secao = if migrou.is_some() {
+        config_ui::Secao::TODAS.last().copied()
+    } else {
+        instalado.then_some(config_ui::Secao::Sistema)
+    };
     // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
-    let abrir = arg("--abrir")
-        .or_else(|| {
-            migrou
-                .as_ref()
-                .map(|_| format!("config:{}", config_ui::Secao::TODAS.len() - 1))
-        })
-        .or_else(|| {
-            instalado.then(|| {
-                config_ui::Secao::TODAS
-                    .iter()
-                    .position(|s| *s == config_ui::Secao::Sistema)
-                    .map(|i| format!("config:{i}"))
-            })?
-        });
+    #[cfg(feature = "bancada")]
+    let abrir = arg("--abrir");
     let arquivo = arg("--arquivo").or(solto.filter(|_| de_fora.is_none()));
     let em = arg("--em").and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.0);
     let painel = arg("--painel");
     let capa_cheia = tem("--capa-cheia");
+    #[cfg(feature = "bancada")]
     let mini_trocar = tem("--mini-trocar");
+    #[cfg(not(feature = "bancada"))]
+    let mini_trocar = false;
     let mini = tem("--mini") || mini_trocar;
     let volume = arg("--volume").and_then(|v| v.parse::<f32>().ok());
 
@@ -335,7 +332,11 @@ fn main() {
                     me.sincronizar_filtro(window, cx);
                     me.album_inicial = album;
                     me.menu_inicial = menu_ctx;
-                    me.abrir_inicial = abrir.clone();
+                    me.secao_inicial = secao;
+                    #[cfg(feature = "bancada")]
+                    {
+                        me.abrir_inicial = abrir.clone();
+                    }
                     if menu_ordem {
                         me.executar(&app::Acao::AlternarMenuOrdem, window, cx);
                     }
@@ -354,6 +355,7 @@ fn main() {
                     if mini {
                         me.executar(&app::Acao::AlternarMini, window, cx);
                     }
+                    #[cfg(feature = "bancada")]
                     if mini_trocar {
                         me.abrir_para_captura_agora("mini_trocar", window, cx);
                     }

@@ -1221,6 +1221,7 @@ impl Casca {
     }
 
     /// A lista de exemplo das capturas: `cheia`, `vazia` ou `longa` (nomes que não cabem).
+    #[cfg(feature = "bancada")]
     pub fn notificacoes_demo(&mut self, qual: &str) {
         self.notificacoes = Central {
             carregada: true,

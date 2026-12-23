@@ -7073,10 +7073,6 @@ t-54b7717e = 루트
 # tr: {a0} (사본)
 t-6d56d814 = { $a0 } (사본)
 
-# pt: {a0} de volta nas playlists
-# tr: {a0} 다시 재생목록에
-t-fb2d74d6 = { $a0 } 다시 재생목록에
-
 # pt: {a0} em “{nome}”{extra}
 # tr: “{nome}”에 {a0}{extra}
 t-b93d84fa = “{ $nome }”에 { $a0 }{ $extra }
@@ -12173,10 +12169,6 @@ t-de603032 = 왼쪽에서 재생목록을 선택하세요.
 # tr: 이 재생목록은 비어 있어요
 t-53f578eb = 이 재생목록은 비어 있어요
 
-# pt: Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado.
-# tr: 이 파일들은 컬렉션에서 빠졌지만, 같은 제목의 다른 복사본이 있습니다. 자리를 채울 항목을 표시하세요. 파일은 변경되지 않습니다.
-t-591b6ace = 이 파일들은 컬렉션에서 빠졌지만, 같은 제목의 다른 복사본이 있습니다. 자리를 채울 항목을 표시하세요. 파일은 변경되지 않습니다.
-
 # pt: Estúdio
 # tr: 스튜디오
 t-9279ba8a = 스튜디오
@@ -12345,10 +12337,6 @@ t-cc68760f = 여기서부터 재생 중
 # tr: Third
 t-1230b6de = Third
 
-# pt: Tirar as desta playlist…
-# tr: 이 재생목록에서 빼기…
-t-87f217d0 = 이 재생목록에서 빼기…
-
 # pt: Tirar da playlist
 # tr: 재생목록에서 제거
 t-cbb57864 = 재생목록에서 제거
@@ -12376,10 +12364,6 @@ t-1c969a74 = Titãs - Epitáfio
 # pt: Todas as faixas
 # tr: 모든 곡
 t-52df57c8 = 모든 곡
-
-# pt: Trazer de volta às playlists
-# tr: 재생목록으로 되돌리기
-t-525ba92f = 재생목록으로 되돌리기
 
 # pt: Trocar {n}
 # tr: {n}개 바꾸기
@@ -12416,10 +12400,6 @@ t-5ec59cf0 = 내림차순
 # pt: e
 # tr: 그리고
 t-e00c22e0 = 그리고
-
-# pt: mais de uma versão: confira
-# tr: 버전이 여러 개: 확인하세요
-t-589d17f4 = 버전이 여러 개: 확인하세요
 
 # pt: minutos
 # tr: 분

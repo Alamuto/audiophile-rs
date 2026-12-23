@@ -12,6 +12,7 @@ use super::colecao::{duracao_longa, plural};
 use super::lateral::ArrastoBib;
 use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
+#[cfg(feature = "bancada")]
 use crate::servicos_ui::AcaoServico;
 use crate::spotify_ui::AcaoSpotify;
 
@@ -266,13 +267,15 @@ impl Casca {
             }))
     }
 
-    /// Capturas (`--abrir`): abre um menu ou diálogo da R2.5 sem precisar de clique.
+    /// Capturas (`--abrir`), só no build da bancada: abre um menu ou diálogo da R2.5 sem precisar de clique.
     /// Para os casos que não esperam a janela principal desenhar (ela fica minimizada com o mini).
+    #[cfg(feature = "bancada")]
     pub(crate) fn abrir_para_captura_agora(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
         self.abrir_inicial = None;
         self.abrir_para_captura(qual, window, cx);
     }
 
+    #[cfg(feature = "bancada")]
     pub(super) fn abrir_para_captura(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
         let intel = self
             .listas
@@ -777,14 +780,8 @@ impl Casca {
             }
             return;
         }
-        // R7.14: `config:N` abre a seção N das configurações (0 Aparência … 9 Avançado)
-        if let Some(s) = qual
-            .strip_prefix("config:")
-            .and_then(|n| n.parse::<usize>().ok())
-            .and_then(|i| crate::config_ui::Secao::TODAS.get(i).copied())
-        {
-            self.ir(Tela::Config);
-            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(s)), window, cx);
+        if let Some(s) = crate::config_ui::secao_do_pedido(qual) {
+            self.abrir_config_na(s, window, cx);
             return;
         }
         if qual == "config_aparelhos" {
@@ -1112,7 +1109,6 @@ impl Casca {
                     self.executar(&l(AcaoLista::MoverPara { id: z, pasta: Some(1) }), window, cx);
                 }
             }
-            "consertar" => self.executar(&l(AcaoLista::Consertar), window, cx),
             // a página do artista da bancada: "Mais tocadas" com as que faltam (popularidade guardada)
             "artista_populares" => {
                 self.executar(&Acao::AbrirArtistaDoNome("Artista da Bancada".into()), window, cx);
@@ -3050,7 +3046,6 @@ impl Casca {
             Dialogo::Discord => (520.0, self.dialogo_discord(v, cx)),
             Dialogo::Soulseek => (500.0, self.dialogo_soulseek(v, cx)),
             Dialogo::RedeSoulseek => (560.0, self.dialogo_rede_slsk(v, cx)),
-            Dialogo::Consertar(_) => (640.0, self.dialogo_consertar(v, altura, cx)),
             Dialogo::Substitutas(_) => (640.0, self.dialogo_substitutas(v, altura, cx)),
             Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
             Dialogo::Relato => (680.0, self.dialogo_relato(v, altura, cx)),
@@ -3456,138 +3451,6 @@ impl Casca {
             );
         }
         out
-    }
-
-    /// As faixas de playlist que saíram da coleção, cada uma com a cópia que a substitui. Nada muda até
-    /// confirmar; a que tem mais de uma versão possível vem desmarcada.
-    fn dialogo_consertar(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
-        let Some(Dialogo::Consertar(itens)) = self.listas.dialogo.as_ref() else {
-            return div();
-        };
-        let itens = itens.clone();
-        let marcadas = itens.iter().filter(|(_, m)| *m).count();
-        let faltam_aqui = self.listas.itens.iter().any(|i| i.fi.is_none());
-        let mut lista = div()
-            .id("consertar_lista")
-            .max_h(px((altura - 340.0).clamp(160.0, 420.0)))
-            .overflow_y_scroll()
-            .mt(px(14.0))
-            .p(px(8.0))
-            .rounded(px(t().raio.medium))
-            .bg(hsla(v.p.surface_raised))
-            .border_1()
-            .border_color(v.borda())
-            .flex()
-            .flex_col();
-        let mut anterior = None;
-        for (i, (c, marcada)) in itens.iter().enumerate() {
-            if anterior != Some(c.playlist) {
-                lista = lista.child(
-                    tipo(div(), t().tipo.micro)
-                        .flex_none()
-                        .px(px(8.0))
-                        .pt(px(if anterior.is_some() { 14.0 } else { 4.0 }))
-                        .pb(px(4.0))
-                        .text_color(v.tenue())
-                        .child(c.nome_playlist.clone()),
-                );
-                anterior = Some(c.playlist);
-            }
-            let h_chave = format!("h_conserto{i}");
-            let h = self.v(&h_chave, 0.0);
-            let cor_caixa = if *marcada { v.ac() } else { v.tenue() };
-            let arquivo = c.de.rsplit(['/', '\\']).next().unwrap_or(&c.de).to_owned();
-            lista = lista.child(
-                div()
-                    .id(("conserto", i))
-                    .flex_none()
-                    .px(px(8.0))
-                    .py(px(6.0))
-                    .rounded(px(t().raio.small))
-                    .bg(v.ac_a(0.06 * h))
-                    .flex()
-                    .items_center()
-                    .gap(px(10.0))
-                    .cursor_pointer()
-                    .child(ico(if *marcada { "circle-check" } else { "circle" }, 16.0, cor_caixa))
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .flex()
-                            .flex_col()
-                            .child(
-                                tipo(div(), t().tipo.callout)
-                                    .truncate()
-                                    .child(format!("{} · {}", c.titulo, c.artista)),
-                            )
-                            .child(
-                                tipo(div(), t().tipo.caption)
-                                    .truncate()
-                                    .text_color(v.fraco())
-                                    .child(format!("{arquivo} → {}", c.album)),
-                            ),
-                    )
-                    .when(c.duvida, |d| {
-                        d.child(
-                            tipo(div(), t().tipo.caption)
-                                .flex_none()
-                                .text_color(crate::acesso_ui::tom(t().tom_aviso))
-                                .child(tr!("mais de uma versão: confira")),
-                        )
-                    })
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&l(AcaoLista::MarcarConserto(i)), w, cx))),
-            );
-        }
-        let cancelar = self.botao_dialogo(
-            "dlg_cancelar",
-            tr!("Cancelar"),
-            Estilo::Secundario,
-            v,
-            cx,
-            l(AcaoLista::Fechar),
-        );
-        let tirar = faltam_aqui.then(|| {
-            self.botao_dialogo(
-                "dlg_tirar",
-                tr!("Tirar as desta playlist…"),
-                Estilo::Secundario,
-                v,
-                cx,
-                l(AcaoLista::TirarFaltando),
-            )
-        });
-        let ok = self.botao_dialogo(
-            "dlg_ok",
-            &trf!("Trocar {n}", n = marcadas),
-            Estilo::Primario,
-            v,
-            cx,
-            l(AcaoLista::Confirmar),
-        );
-        div()
-            .flex()
-            .flex_col()
-            .child(tipo(div(), t().tipo.headline).child(tr!("Trazer de volta às playlists")))
-            .child(tipo(div(), t().tipo.body).pt(px(6.0)).text_color(v.fraco()).child(tr!(
-                "Estes arquivos saíram da coleção, mas há outra cópia com o mesmo título. Marque as que entram no lugar; nenhum arquivo é alterado."
-            )))
-            .child(lista)
-            .child(
-                div()
-                    .mt(px(20.0))
-                    .flex()
-                    .flex_wrap()
-                    .justify_end()
-                    .gap(px(10.0))
-                    .children(tirar)
-                    .child(cancelar)
-                    .child(ok),
-            )
     }
 
     /// As faixas que sumiram e têm mais de uma cópia possível na coleção: a pessoa escolhe qual entra no
@@ -4322,16 +4185,13 @@ impl Casca {
     }
 }
 
-/// A página falsa de uma playlist do YouTube (dados inventados), para as capturas sem rede. Só no build da
-/// bancada; nos pacotes, as capturas `youtube_previa` e `youtube_andamento` mostram o começo vazio.
+/// A página falsa de uma playlist do YouTube (dados inventados), para as capturas sem rede.
 #[cfg(feature = "bancada")]
 const PAGINA_FALSA: &str = include_str!("../../../core-meta/testes/youtube_pagina.html");
-#[cfg(not(feature = "bancada"))]
-const PAGINA_FALSA: &str = "";
 
 /// Tudo o que `abrir_para_captura_agora` sabe abrir. A bancada (docs/BANCADA.md) varre esta lista: um
 /// diálogo ou menu novo entra nela aqui, junto do seu caso em `abrir_para_captura_agora`.
-#[cfg_attr(not(feature = "bancada"), allow(dead_code))]
+#[cfg(feature = "bancada")]
 pub(crate) const CAPTURAS: &[&str] = &[
     "notificacoes",
     "notificacoes_vazia",
@@ -4341,10 +4201,8 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "youtube",
     "youtube_previa",
     "youtube_andamento",
-    #[cfg(feature = "bancada")]
     "youtube_duvidas",
     "plugins",
-    #[cfg(feature = "bancada")]
     "verificador_pasta",
     "verificador_colecao",
     "verificador_trecho",
@@ -4368,7 +4226,6 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "cfg_atalho",
     "cfg_item",
     "chegou",
-    "consertar",
     "esquecidas",
     "faixas_sel",
     "faltam",
