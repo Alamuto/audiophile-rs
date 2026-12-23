@@ -1,12 +1,11 @@
 # Lista de afazeres
 
 O que vem a seguir, na ordem, sem datas. O que já saiu está em [SHIP.md](SHIP.md); os itens de 14 a 19/12, com as
-decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.4.0**.
+decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.5.0**.
 
-## Plano depois da 2.4.0
+## Plano depois da 2.5.0
 
-1. **Próxima versão:** barra em tudo que rola, toque no PC, aba Acessibilidade e notificações gerais no sino; depois, as
-   três reformas grandes (travas, regra única, dividir a interface). Publicar só com o sim do usuário.
+1. **As três reformas grandes**, uma por vez: travas, regra única, dividir a interface. Publicar só com o sim do usuário.
 2. **Provar no aparelho e na rede de verdade** (lista abaixo).
 3. **Planejar as outras plataformas** (Linux, macOS, iOS), depois da passada de dívida técnica.
 4. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.
@@ -17,8 +16,9 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
 - **Spotify:** uma exportação real de uma conta grande, um download real saído dessa fila e as playlists no celular.
 - **Tutorial:** uma pessoa nova fazer os passos na rede de verdade.
 - **Soulseek:** a busca de teste depois de entrar contra o servidor real; o log da conta que parou de achar.
+- **Toque e acessibilidade no PC:** uma tela de toque (com a troca entre dedo e mouse), o teclado na tela e um leitor de tela.
+- **Sino:** avisos vindos da Esteira, do Soulseek e do celular de verdade.
 - **Plugins:** o navegador dos plugins com um navegador de verdade e downloads reais.
-- **Publicar o receptor de relatos** com os limites novos (`tools/receptor-feedback/`).
 
 ## Ficou de fora
 

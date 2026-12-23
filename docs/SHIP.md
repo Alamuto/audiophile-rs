@@ -3,6 +3,33 @@
 O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. O que vem a seguir está em
 [AFAZERES.md](AFAZERES.md). No fim ficam o caminho até a 1.0 (plano L1–L10) e as versões 1.0.x.
 
+## 2.5.0 publicada (23/12)
+
+Barra em tudo que rola, toque no PC, Configurações › Acessibilidade e notificações do app inteiro no sino. Notas em
+`docs/NOTAS-2.5.0.md`.
+
+- **PC:** barra de rolagem que não cobre nada; modo toque automático, sempre ou nunca; texto até 200%, alto contraste,
+  foco visível; nomes e papéis para o leitor de tela; central de notificações por dia, com filtro e Desfazer (migração 0018).
+- **Consertos:** "Mais tocadas" do artista trocava as empatadas de lugar a cada quadro (a ordem vinha de uma tabela sem
+  ordem); lista grande do Soulseek não é mais cortada em 60 s; quem goteja ou não lê perde a conexão.
+- **Celular:** só acompanha a versão.
+
+Provas:
+
+- Commit da versão `7f66e4a`, CI verde na primeira vez; 1.108 testes e a bancada rápida (2.241 casos), sem falhas.
+- Por decisão do usuário, a bancada completa não rodou: no lugar, 784 casos do que mudou em 7 cenários, sem falhas. Isso
+  foi antes dos últimos consertos (nome em três botões), que passaram em 192 casos de 6 cenários e na rápida.
+- A checagem reprovou duas vezes antes de passar: o fluxo `sino` não esperava a revisão da coleção na abertura (era do
+  teste; 40 de 40 depois), e o botão de tocar da capa cheia não tinha nome (era do app; a tela agora está em `CAPTURAS`).
+- PC: zip `fec65d86…b2fd` (60,9 MB), `--version` 2.5.0, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo (105 MB) e por cima de um da 2.4.0, com a cópia `biblioteca-v17-….db`.
+- Voltar para a 2.4.0: ela recusa o banco 18; com a cópia no lugar, abre.
+- Celular: APK `d875c837…f9cc` (53,5 MB, só arm64), versionCode 20500, certificado `5132e8c5…89e5`; emulador 2.3.0 → 2.5.0
+  sem FATAL/ANR (com o APK x86_64 da mesma origem). A partir da 2.4.0 não foi testado.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: tela de toque, teclado na tela e leitor de tela reais; o sino com Esteira, Soulseek e celular reais; celular
+  real.
+
 ## 2.4.0 publicada (23/12)
 
 A passada de dívida técnica inteira, mais o trecho curto em Repetidas e no Verificador e os plugins no diagnóstico.
