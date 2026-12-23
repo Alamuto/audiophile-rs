@@ -128,6 +128,7 @@ impl Interactivity {
         button: MouseButton,
         listener: impl Fn(&MouseDownEvent, &mut Window, &mut App) + 'static,
     ) {
+        self.menu_direito |= button == MouseButton::Right;
         self.mouse_down_listeners
             .push(Box::new(move |event, phase, hitbox, window, cx| {
                 if phase == DispatchPhase::Bubble
@@ -627,6 +628,7 @@ impl Interactivity {
     where
         Self: Sized,
     {
+        self.menu_direito = true;
         self.aux_click_listeners.push(Rc::new(listener));
     }
 
@@ -790,6 +792,30 @@ impl Interactivity {
 /// A trait for elements that want to use the standard GPUI event handlers that don't
 /// require any state.
 pub trait InteractiveElement: Sized {
+    /// Audiophile: a barra encostada por fora da borda direita; quem usa garante o espaço (src/acesso.rs).
+    fn barra_por_fora(mut self) -> Self {
+        self.interactivity().modo_barra = crate::acesso::ModoBarra::Fora;
+        self
+    }
+
+    /// Audiophile: esta área rola sem mostrar barra, e por quê (a bancada lista as exceções).
+    fn sem_barra(mut self, motivo: &'static str) -> Self {
+        self.interactivity().modo_barra = crate::acesso::ModoBarra::Nenhuma(motivo);
+        self
+    }
+
+    /// Audiophile: o dedo arrasta este controle no eixo dado, em vez de rolar a tela.
+    fn arrasta_com_o_dedo(mut self, eixo: crate::acesso::ArrastoDoDedo) -> Self {
+        self.interactivity().arrasto_do_dedo = Some(eixo);
+        self
+    }
+
+    /// Audiophile: este controle não cresce até o alvo mínimo, e por quê (a bancada lista as exceções).
+    fn alvo_livre(mut self, motivo: &'static str) -> Self {
+        self.interactivity().alvo_livre = Some(motivo);
+        self
+    }
+
     /// Retrieve the interactivity state associated with this element
     fn interactivity(&mut self) -> &mut Interactivity;
 
@@ -1803,7 +1829,8 @@ pub enum HoverListenerMode {
 impl HoverListenerMode {
     fn is_hovered(self, hitbox: &Hitbox, window: &Window) -> bool {
         match self {
-            Self::InputModalityAware => hitbox.is_hovered(window),
+            // Audiophile: o dedo não passa por cima de nada (sem isto o realce ficava aceso depois do toque)
+            Self::InputModalityAware => !window.last_input_was_touch() && hitbox.is_hovered(window),
             Self::InputModalityIndependent => hitbox.id.is_hovered_ignoring_last_input(window),
         }
     }
@@ -2009,6 +2036,7 @@ impl Element for Div {
         // Equivalent to an HTML div with no role.
         self.interactivity
             .override_role
+            .or_else(|| self.interactivity.botao_sozinho().then_some(accesskit::Role::Button))
             .filter(|role| *role != accesskit::Role::GenericContainer)
     }
 
@@ -2288,6 +2316,14 @@ pub struct Interactivity {
     pub(crate) override_role: Option<accesskit::Role>,
     pub(crate) aria: AriaProperties,
 
+    // Audiophile (src/acesso.rs)
+    pub(crate) modo_barra: crate::acesso::ModoBarra,
+    pub(crate) arrasto_do_dedo: Option<crate::acesso::ArrastoDoDedo>,
+    pub(crate) alvo_livre: Option<&'static str>,
+    pub(crate) menu_direito: bool,
+    pub(crate) rolagem_max: Cell<Point<Pixels>>,
+    pub(crate) barras: Vec<crate::acesso::Barra>,
+
     #[cfg(any(feature = "inspector", debug_assertions))]
     pub(crate) source_location: Option<&'static core::panic::Location<'static>>,
 
@@ -2337,6 +2373,13 @@ impl Interactivity {
                     if let Some(clicked_state) = element_state.clicked_state.as_ref() {
                         *clicked_state.borrow_mut() = ElementClickedState::default();
                     }
+                }
+
+                // Audiophile: quem se clica também se alcança pelo teclado
+                if self.botao_sozinho() && !self.focusable && self.tracked_focus_handle.is_none() {
+                    self.focusable = true;
+                    self.tab_index = Some(0);
+                    self.tab_stop = true;
                 }
 
                 // Ensure we store a focus handle in our element state if we're focusable.
@@ -2474,7 +2517,7 @@ impl Interactivity {
                     }
                 }
 
-                window.with_text_style(style.text_style().cloned(), |window| {
+                let resultado = window.with_text_style(style.text_style().cloned(), |window| {
                     window.with_content_mask(
                         style.overflow_mask(bounds, window.rem_size()),
                         |window| {
@@ -2486,15 +2529,86 @@ impl Interactivity {
 
                             let scroll_offset =
                                 self.clamp_scroll_position(bounds, &style, window, cx);
+                            if let Some(hitbox) = hitbox.as_ref()
+                                && (self.menu_direito || self.arrasto_do_dedo.is_some())
+                            {
+                                window.marcar_do_toque(
+                                    hitbox.id,
+                                    crate::acesso::DoToque {
+                                        arrasto: self.arrasto_do_dedo,
+                                        menu: self.menu_direito,
+                                    },
+                                );
+                            }
+                            self.foco_para_a_vista(bounds, window);
+                            if let Some(offset) = self.scroll_offset.clone() {
+                                crate::acesso::entrar_na_rolagem(bounds, offset, self.rolagem_max.get());
+                            }
                             let result = window.with_element_opacity(style.opacity, |window| {
                                 f(&style, scroll_offset, hitbox, window, cx)
                             });
-                            (result, element_state)
+                            if self.scroll_offset.is_some() {
+                                crate::acesso::sair_da_rolagem();
+                            }
+                            result
                         },
                     )
-                })
+                });
+                // Audiophile: a barra fica por cima do conteúdo e fora do recorte dele
+                self.barras.clear();
+                if let (Some(offset), Some(estado)) =
+                    (self.scroll_offset.as_ref(), element_state.as_mut())
+                    && style.visibility == Visibility::Visible
+                {
+                    let estado = estado.barra.get_or_insert_with(Default::default);
+                    self.barras = crate::acesso::preparar_barras(
+                        self.modo_barra,
+                        bounds,
+                        (
+                            style.overflow.x == Overflow::Scroll,
+                            style.overflow.y == Overflow::Scroll,
+                        ),
+                        self.rolagem_max.get(),
+                        offset,
+                        estado,
+                        window,
+                    );
+                }
+                (resultado, element_state)
             },
         )
+    }
+
+    /// Audiophile: um `on_click` com a mãozinha que a tela não apresentou ao leitor de tela nem ao teclado.
+    fn botao_sozinho(&self) -> bool {
+        !self.click_listeners.is_empty()
+            && self.element_id.is_some()
+            && self.base_style.mouse_cursor == Some(crate::CursorStyle::PointingHand)
+            && crate::acesso::atual().anel.is_some()
+    }
+
+    /// Audiophile: algo que a pessoa aperta, para o alvo mínimo.
+    fn e_controle(&self) -> bool {
+        !self.click_listeners.is_empty()
+            || (!self.mouse_down_listeners.is_empty()
+                && self.base_style.mouse_cursor == Some(crate::CursorStyle::PointingHand))
+    }
+
+    /// Audiophile: o foco que chegou pelo teclado aparece, mesmo que estivesse rolado para fora.
+    fn foco_para_a_vista(&self, bounds: Bounds<Pixels>, window: &mut Window) {
+        if (window.foco_pedido
+            || window.foco_a_vista != window.focus_generation && window.last_input_was_keyboard())
+            && self
+                .tracked_focus_handle
+                .as_ref()
+                .is_some_and(|f| f.is_focused(window))
+        {
+            window.foco_a_vista = window.focus_generation;
+            window.foco_pedido = false;
+            if crate::acesso::atual().barra.is_some() && crate::acesso::trazer_para_a_vista(bounds) {
+                window.request_animation_frame();
+            }
+        }
     }
 
     fn should_insert_hitbox(&self, style: &Style, window: &Window, cx: &App) -> bool {
@@ -2591,6 +2705,7 @@ impl Interactivity {
                 scroll_handle_state.max_offset = scroll_max;
                 scroll_handle_state.bounds = bounds;
             }
+            self.rolagem_max.set(scroll_max);
 
             *scroll_offset
         } else {
@@ -2738,6 +2853,15 @@ impl Interactivity {
                         });
                     });
                 });
+
+                let barras = mem::take(&mut self.barras);
+                if !barras.is_empty() {
+                    window.with_element_opacity(style.opacity, |window| {
+                        for b in barras {
+                            b.pintar(window, cx);
+                        }
+                    });
+                }
 
                 ((), element_state)
             },
@@ -3445,7 +3569,9 @@ impl Interactivity {
             let ongoing_scroll = self.ongoing_scroll.clone();
             let overflow = style.overflow;
             let allow_concurrent_scroll = style.allow_concurrent_scroll;
-            let restrict_scroll_to_axis = style.restrict_scroll_to_axis;
+            // Audiophile: com o dedo cada eixo é um (arrastar para baixo numa prateleira rola a página, não ela)
+            let restrict_scroll_to_axis =
+                style.restrict_scroll_to_axis || window.last_input_was_touch();
             let line_height = window.line_height();
             let hitbox = hitbox.clone();
             let current_view = window.current_view();
@@ -3541,7 +3667,7 @@ impl Interactivity {
 
             if let Some(focus_visible_style) = self.focus_visible_style.as_ref()
                 && focus_handle.is_focused(window)
-                && window.last_input_was_keyboard()
+                && (window.last_input_was_keyboard() || crate::acesso::atual().foco_sempre)
             {
                 style.refine(focus_visible_style);
             }
@@ -3637,6 +3763,29 @@ impl Interactivity {
             }
         }
 
+        // Audiophile: o anel de quem não trouxe o seu, a faixa da barra e o alvo mínimo
+        if self.focus_visible_style.is_none()
+            && self.botao_sozinho()
+            && (window.last_input_was_keyboard() || crate::acesso::atual().foco_sempre)
+            && self
+                .tracked_focus_handle
+                .as_ref()
+                .is_some_and(|f| f.is_focused(window))
+            && let Some(anel) = &crate::acesso::atual().anel
+        {
+            style.box_shadow = anel.clone();
+        }
+        let rem = window.rem_size();
+        if style.overflow.y == Overflow::Scroll
+            && self.element_id.is_some()
+            && self.modo_barra == crate::acesso::ModoBarra::Dentro
+        {
+            crate::acesso::reservar(&mut style, rem);
+        }
+        if self.alvo_livre.is_none() && self.e_controle() {
+            crate::acesso::alvo_minimo(&mut style, rem);
+        }
+
         style
     }
 
@@ -3670,11 +3819,27 @@ impl Interactivity {
             focavel: self.tracked_focus_handle.is_some() || self.focusable,
             focado,
             ponteiro: style.mouse_cursor == Some(crate::CursorStyle::PointingHand),
-            papel: self.override_role.map(|r| format!("{r:?}")),
+            papel: self
+                .override_role
+                .or_else(|| self.botao_sozinho().then_some(accesskit::Role::Button))
+                .map(|r| format!("{r:?}")),
             rotulo: self.aria.label.as_ref().map(|s| s.to_string()),
             valor: self.aria.value.as_ref().map(|s| s.to_string()),
             marcado: self.aria.toggled.map(|t| t == accesskit::Toggled::True),
             selecionado: self.aria.selected,
+            sobra: (
+                style.overflow.x == Overflow::Scroll && self.rolagem_max.get().x > px(1.0),
+                style.overflow.y == Overflow::Scroll && self.rolagem_max.get().y > px(1.0),
+            ),
+            barra_h: self.barras.iter().find(|b| !b.vertical()).map(|b| b.area()),
+            barra_v: self.barras.iter().find(|b| b.vertical()).map(|b| b.area()),
+            sem_barra: match self.modo_barra {
+                crate::acesso::ModoBarra::Nenhuma(m) => Some(m),
+                _ => None,
+            },
+            alvo_livre: self.alvo_livre,
+            controle: self.e_controle(),
+            arrasta_com_o_dedo: self.arrasto_do_dedo.is_some(),
             opacidade: window.element_opacity(),
             ordem: 0,
         };
@@ -3778,6 +3943,8 @@ pub struct InteractiveElementState {
     ongoing_scroll: Option<Rc<RefCell<OngoingScroll>>>,
     pub(crate) active_tooltip: Option<Rc<RefCell<Option<ActiveTooltip>>>>,
     long_press_tooltip_active: Option<Rc<Cell<bool>>>,
+    // Audiophile: a barra de rolagem (src/acesso.rs)
+    pub(crate) barra: Option<Rc<RefCell<crate::acesso::EstadoBarra>>>,
 }
 
 /// Whether or not the element or a group that contains it is clicked by the mouse.

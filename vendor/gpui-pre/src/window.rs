@@ -855,6 +855,8 @@ pub struct Hitbox {
     pub content_mask: ContentMask<Pixels>,
     /// Flags that specify hitbox behavior.
     pub behavior: HitboxBehavior,
+    /// Audiophile: o que o toque faz aqui (src/acesso.rs).
+    pub(crate) do_toque: crate::acesso::DoToque,
 }
 
 impl Hitbox {
@@ -1275,8 +1277,8 @@ pub struct Window {
     focus_listeners: SingleSubscriberSet<AnyWindowFocusListener>,
     pub(crate) focus_lost_listeners: SingleSubscriberSet<AnyObserver>,
     focus_lost_path: SmallVec<[FocusId; 8]>,
-    default_prevented: bool,
-    mouse_position: Point<Pixels>,
+    pub(crate) default_prevented: bool,
+    pub(crate) mouse_position: Point<Pixels>,
     mouse_hit_test: HitTest,
     modifiers: Modifiers,
     capslock: Capslock,
@@ -1304,6 +1306,12 @@ pub struct Window {
     touch_prediction_enabled: bool,
     long_press_timer: Option<Task<()>>,
     long_press_capture: Option<EntityId>,
+    // toque do Audiophile (src/acesso.rs)
+    pub(crate) dedo: Option<crate::acesso::DedoArrastando>,
+    mouse_ancora: Option<Point<Pixels>>,
+    dedos_na_tela: SmallVec<[crate::TouchId; 4]>,
+    pub(crate) foco_a_vista: u64,
+    pub(crate) foco_pedido: bool,
     pub(crate) refreshing: bool,
     pub(crate) activation_observers: SingleSubscriberSet<AnyObserver>,
     pub(crate) focus: Option<FocusId>,
@@ -2312,8 +2320,12 @@ impl Window {
             Box::new(move || {
                 handle
                     .update(&mut cx, |_, window, _cx| {
+                        // Audiophile: pelo ponto perguntado, não pela última posição do mouse
+                        let no_ponto = crate::acesso::ponto_do_teste()
+                            .map(|p| window.rendered_frame.hit_test(p));
+                        let teste = no_ponto.as_ref().unwrap_or(&window.mouse_hit_test);
                         for (area, hitbox) in &window.rendered_frame.window_control_hitboxes {
-                            if window.mouse_hit_test.ids.contains(&hitbox.id) {
+                            if teste.ids.contains(&hitbox.id) {
                                 return Some(*area);
                             }
                         }
@@ -2506,6 +2518,11 @@ impl Window {
             touch_prediction_enabled: true,
             long_press_timer: None,
             long_press_capture: None,
+            dedo: None,
+            mouse_ancora: None,
+            dedos_na_tela: SmallVec::new(),
+            foco_a_vista: 0,
+            foco_pedido: false,
             refreshing: false,
             activation_observers: SingleSubscriberSet::new(),
             focus: None,
@@ -5150,6 +5167,11 @@ impl Window {
         self.invalidator.debug_assert_paint();
 
         let opacity = self.element_opacity();
+        if crate::bancada::ligada() && !quad.background.is_transparent() {
+            let cor = quad.background.opacity(opacity);
+            let lisa = cor.tag == crate::color::BackgroundTag::Solid;
+            self.bancada_fundo(quad.bounds, lisa.then_some(cor.solid));
+        }
         let snapped_bounds = self.snap_bounds(quad.bounds);
         let snapped_border_widths = self.snap_border_widths(quad.border_widths);
         let quad = Quad {
@@ -5592,6 +5614,7 @@ impl Window {
     ) -> Result<()> {
         self.invalidator.debug_assert_paint();
 
+        self.bancada_fundo(bounds, None);
         let visible_bounds = bounds.intersect(&image_bounds);
         if visible_bounds.size.width <= Pixels::ZERO || visible_bounds.size.height <= Pixels::ZERO {
             return Ok(());
@@ -5917,6 +5940,7 @@ impl Window {
             bounds,
             content_mask,
             behavior,
+            do_toque: Default::default(),
         };
         self.next_frame.hitboxes.push(hitbox.clone());
         hitbox
@@ -6234,13 +6258,63 @@ impl Window {
         // Track input modality for focus-visible styling and hover suppression.
         // Hover is suppressed during keyboard modality so that keyboard navigation
         // doesn't show hover highlights on the item under the mouse cursor.
-        let old_modality = self.last_input_modality;
+        // Audiophile: o toque vale para todas as janelas do app
+        let old_modality = if crate::acesso::ultima_entrada() == crate::acesso::Entrada::Toque {
+            InputModality::Touch
+        } else {
+            self.last_input_modality
+        };
         self.last_input_modality = match &event {
             PlatformInput::KeyDown(_) => InputModality::Keyboard,
+            // Audiophile: a mensagem de mouse inventada a partir do toque conta como toque, a da caneta não muda
+            // o modo, e um esbarrão no mouse não tira do toque
+            PlatformInput::MouseMove(_) | PlatformInput::MouseDown(_)
+                if crate::acesso::origem() == crate::acesso::Origem::Toque =>
+            {
+                InputModality::Touch
+            }
+            PlatformInput::MouseMove(_) | PlatformInput::MouseDown(_)
+                if old_modality == InputModality::Touch
+                    && crate::acesso::origem() == crate::acesso::Origem::Caneta =>
+            {
+                InputModality::Touch
+            }
+            PlatformInput::MouseMove(mover)
+                if old_modality == InputModality::Touch
+                    && !crate::acesso::mouse_andou(&mut self.mouse_ancora, mover.position) =>
+            {
+                InputModality::Touch
+            }
             PlatformInput::MouseMove(_) | PlatformInput::MouseDown(_) => InputModality::Mouse,
+            // a roda e o touchpad de verdade; a rolagem do dedo não passa por aqui
+            PlatformInput::Scroll(_) if old_modality == InputModality::Touch => InputModality::Mouse,
             PlatformInput::Touch(_) => InputModality::Touch,
             _ => self.last_input_modality,
         };
+        if let PlatformInput::Touch(toque) = &event {
+            self.mouse_ancora = None;
+            self.dedos_na_tela.retain(|id| *id != toque.id);
+            if matches!(toque.phase, crate::TouchPhase::Started | crate::TouchPhase::Moved) {
+                self.dedos_na_tela.push(toque.id);
+            } else if self.dedos_na_tela.is_empty() {
+                // quem esperava o dedo sair para mudar o desenho muda agora
+                self.refresh();
+            }
+        }
+        if matches!(
+            event,
+            PlatformInput::KeyDown(_)
+                | PlatformInput::MouseMove(_)
+                | PlatformInput::MouseDown(_)
+                | PlatformInput::Scroll(_)
+                | PlatformInput::Touch(_)
+        ) {
+            crate::acesso::definir_ultima(match self.last_input_modality {
+                InputModality::Mouse => crate::acesso::Entrada::Mouse,
+                InputModality::Touch => crate::acesso::Entrada::Toque,
+                InputModality::Keyboard => crate::acesso::Entrada::Teclado,
+            });
+        }
         if self.last_input_modality != old_modality {
             self.refresh();
         }
@@ -6453,6 +6527,10 @@ impl Window {
         if !self.touch_prediction_enabled {
             event.predicted_position = None;
         }
+        // Audiophile: o dedo num deslizador ou numa barra arrasta o controle
+        if self.dedo_no_controle(&event, cx) {
+            return;
+        }
         let recognized_gestures = self.touch_gestures.handle_event(&event);
         if event.phase == crate::TouchPhase::Started
             && let Some(touch_drag) = self.touch_gestures.offer_touch_drag(event.id)
@@ -6521,6 +6599,12 @@ impl Window {
                 cx.propagate_event = true;
                 self.default_prevented = false;
                 let started = long_press.phase == crate::TouchPhase::Started;
+                // Audiophile: segurar o dedo é o botão direito do mouse, onde há menu
+                if started && self.dedo_segurado(long_press.start_position, cx) {
+                    self.dedo = None;
+                    self.touch_gestures.resolve_long_press(true);
+                    return;
+                }
                 let ended = matches!(
                     long_press.phase,
                     crate::TouchPhase::Ended | crate::TouchPhase::Cancelled
@@ -6538,6 +6622,27 @@ impl Window {
                 }
             }
         }
+    }
+
+    /// Audiophile: rola até o elemento com foco aparecer (o teclado na tela cobriu parte da janela).
+    pub fn mostrar_o_foco(&mut self) {
+        self.foco_pedido = true;
+        self.refresh();
+    }
+
+    /// Audiophile: há um dedo na tela? Mudar o tamanho das coisas debaixo dele faria o toque cair no lugar errado.
+    pub fn dedo_na_tela(&self) -> bool {
+        !self.dedos_na_tela.is_empty()
+    }
+
+    /// Audiophile: o gesto passou para um controle; o reconhecedor larga o dedo sem rolar nem tocar.
+    pub(crate) fn soltar_reconhecedor(&mut self, id: crate::TouchId) {
+        self.long_press_timer.take();
+        let _ = self.touch_gestures.handle_event(&TouchEvent {
+            id,
+            phase: crate::TouchPhase::Cancelled,
+            ..Default::default()
+        });
     }
 
     fn schedule_long_press_timer(&mut self, cx: &mut App) {
@@ -6574,7 +6679,7 @@ impl Window {
         });
     }
 
-    fn dispatch_mouse_event(&mut self, event: &dyn Any, cx: &mut App) {
+    pub(crate) fn dispatch_mouse_event(&mut self, event: &dyn Any, cx: &mut App) {
         self.mouse_hit_test = self.rendered_frame.hit_test(self.mouse_position());
 
         #[cfg(any(feature = "inspector", debug_assertions))]
@@ -7665,6 +7770,19 @@ impl Window {
     /// See the [accessibility guide](crate::_accessibility) for an overview.
     pub fn is_a11y_active(&self) -> bool {
         self.a11y.is_active()
+    }
+
+    /// Audiophile: um texto pintado que não tem nó próprio entra na árvore (nome do controle, ou um rótulo).
+    pub(crate) fn a11y_texto(&mut self, texto: &str, limites: Bounds<Pixels>) {
+        if self.a11y.is_active() && !texto.trim().is_empty() {
+            let escala = self.scale_factor();
+            self.a11y.nodes.texto(texto, limites, escala);
+        }
+    }
+
+    /// Audiophile: liga a árvore de acessibilidade sem leitor de tela (a bancada a confere).
+    pub fn forcar_a11y(&self) {
+        self.a11y.forcar();
     }
 
     /// Debug representation of the last frame's accessibility information.

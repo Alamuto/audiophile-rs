@@ -5,7 +5,7 @@
 //! visível, se o GPUI a encurtou). Desligada, custa uma leitura de um `AtomicBool` por elemento.
 //! Ligada, as views em cache são repintadas a cada quadro, senão o que veio do cache não apareceria.
 
-use crate::{Bounds, HitboxId, Pixels, Point, Size, Window};
+use crate::{Bounds, HitboxId, Hsla, Pixels, Point, Size, Window};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 static LIGADA: AtomicBool = AtomicBool::new(false);
@@ -71,6 +71,20 @@ pub struct No {
     pub marcado: Option<bool>,
     /// Selecionado (abas e listas).
     pub selecionado: Option<bool>,
+    /// Tem conteúdo sobrando para rolar (na horizontal, na vertical).
+    pub sobra: (bool, bool),
+    /// A barra de rolagem horizontal pintada.
+    pub barra_h: Option<Bounds<Pixels>>,
+    /// A barra de rolagem vertical pintada.
+    pub barra_v: Option<Bounds<Pixels>>,
+    /// A tela pediu para não haver barra, e por quê.
+    pub sem_barra: Option<&'static str>,
+    /// A tela pediu para o alvo não crescer, e por quê.
+    pub alvo_livre: Option<&'static str>,
+    /// Algo que a pessoa aperta (clique, ou apertar com a mãozinha).
+    pub controle: bool,
+    /// O dedo arrasta este controle.
+    pub arrasta_com_o_dedo: bool,
     /// Opacidade efetiva.
     pub opacidade: f32,
     /// Ordem de pintura (maior fica por cima).
@@ -90,7 +104,22 @@ pub struct Texto {
     pub encurtado: bool,
     /// Tamanho da letra.
     pub fonte: f32,
+    /// As cores das letras, já com a opacidade de quem as contém.
+    pub cores: Vec<Hsla>,
+    /// A opacidade de quem as contém (algo apagado de propósito ou no meio de uma animação).
+    pub opacidade: f32,
     /// Ordem de pintura.
+    pub ordem: usize,
+}
+
+/// Um fundo pintado.
+#[derive(Clone, Debug)]
+pub struct Fundo {
+    /// A parte visível.
+    pub visivel: Bounds<Pixels>,
+    /// A cor lisa; `None` para imagem ou degradê (não dá para saber a cor num ponto).
+    pub cor: Option<Hsla>,
+    /// Quantos nós e textos foram pintados antes dele.
     pub ordem: usize,
 }
 
@@ -101,6 +130,8 @@ pub struct Quadro {
     pub nos: Vec<No>,
     /// Linhas de texto, na ordem em que foram pintadas.
     pub textos: Vec<Texto>,
+    /// Os fundos, na ordem em que foram pintados.
+    pub fundos: Vec<Fundo>,
     /// Tamanho da janela (pixels lógicos).
     pub tamanho: Size<Pixels>,
     /// Escala da tela.
@@ -133,11 +164,37 @@ impl Window {
         }
     }
 
-    pub(crate) fn bancada_texto(&mut self, texto: &str, limites: Bounds<Pixels>, encurtado: bool, fonte: Pixels) {
+    pub(crate) fn bancada_fundo(&mut self, limites: Bounds<Pixels>, cor: Option<Hsla>) {
+        if !ligada() {
+            return;
+        }
+        let visivel = limites.intersect(&self.content_mask().bounds);
+        if let Some(q) = self.bancada_prox.as_mut() {
+            let ordem = q.proxima_ordem();
+            q.fundos.push(Fundo { visivel, cor, ordem });
+        }
+    }
+
+    pub(crate) fn bancada_texto(
+        &mut self,
+        texto: &str,
+        limites: Bounds<Pixels>,
+        encurtado: bool,
+        fonte: Pixels,
+        cores: impl Iterator<Item = Hsla>,
+    ) {
         if !ligada() || texto.trim().is_empty() {
             return;
         }
         let visivel = limites.intersect(&self.content_mask().bounds);
+        let opacidade = self.element_opacity();
+        let mut vistas: Vec<Hsla> = Vec::new();
+        for c in cores {
+            let c = c.opacity(opacidade);
+            if !vistas.contains(&c) {
+                vistas.push(c);
+            }
+        }
         if let Some(q) = self.bancada_prox.as_mut() {
             let ordem = q.proxima_ordem();
             q.textos.push(Texto {
@@ -146,6 +203,8 @@ impl Window {
                 visivel,
                 encurtado,
                 fonte: fonte.into(),
+                cores: vistas,
+                opacidade,
                 ordem,
             });
         }

@@ -10,7 +10,7 @@ use windows::{
         UI::{
             Controls::*,
             HiDpi::*,
-            Input::{Ime::*, KeyboardAndMouse::*},
+            Input::{Ime::*, KeyboardAndMouse::*, Pointer::*},
             WindowsAndMessaging::*,
         },
     },
@@ -89,6 +89,10 @@ impl WindowsWindowInner {
         wparam: WPARAM,
         lparam: LPARAM,
     ) -> LRESULT {
+        // Audiophile: de onde vem esta mensagem de mouse (o Windows inventa mensagens a partir do toque e da caneta)
+        if matches!(msg, WM_MOUSEFIRST..=WM_MOUSELAST | WM_NCMOUSEMOVE..=WM_NCXBUTTONDBLCLK) {
+            gpui::acesso::definir_origem(origem_do_mouse(unsafe { GetMessageExtraInfo() }.0));
+        }
         let handled = match msg {
             // `DefWindowProc` answers `MA_NOACTIVATE` for a left click on `HTCAPTION`.
             // The activation is only triggered when `DefWindowProc` handles the following `WM_NCLBUTTONDOWN`.
@@ -103,6 +107,15 @@ impl WindowsWindowInner {
                 Some(MA_NOACTIVATE as isize)
             }
             WM_MOUSEACTIVATE => Some(MA_ACTIVATE as isize),
+            // Audiophile: o toque de verdade; o original só recebia o mouse que o Windows inventava dele
+            WM_POINTERACTIVATE
+                if unsafe { GetWindowLongW(handle, GWL_EXSTYLE) } as u32 & WS_EX_NOACTIVATE.0 != 0 =>
+            {
+                Some(PA_NOACTIVATE as isize)
+            }
+            WM_POINTERDOWN | WM_POINTERUPDATE | WM_POINTERUP | WM_POINTERCAPTURECHANGED => {
+                self.handle_toque(handle, msg, wparam)
+            }
             WM_ACTIVATE => self.handle_activate_msg(wparam),
             WM_CREATE => self.handle_create_msg(handle),
             WM_MOVE => self.handle_move_msg(handle, lparam),
@@ -416,6 +429,68 @@ impl WindowsWindowInner {
         let handled = !func(input).propagate;
         self.state.callbacks.input.set(Some(func));
         if handled { Some(0) } else { Some(1) }
+    }
+
+    /// Audiophile: um dedo na tela vira `PlatformInput::Touch`. Caneta e touchpad seguem o caminho do mouse (None).
+    fn handle_toque(&self, handle: HWND, msg: u32, wparam: WPARAM) -> Option<isize> {
+        let ponteiro = wparam.loword() as u32;
+        let id = self.state.dedos.borrow().iter().find(|d| d.0 == ponteiro).map(|d| d.1);
+        let mut info = POINTER_INFO::default();
+        let lida = unsafe { GetPointerInfo(ponteiro, &mut info) }.is_ok();
+
+        let (id, fase) = match (msg, id) {
+            (WM_POINTERDOWN, _) => {
+                if !lida || info.pointerType != PT_TOUCH {
+                    return None;
+                }
+                // o número do ponteiro volta a ser usado; o do GPUI, nunca
+                let novo = self.state.proximo_dedo.get();
+                self.state.proximo_dedo.set(novo + 1);
+                let mut dedos = self.state.dedos.borrow_mut();
+                dedos.retain(|d| d.0 != ponteiro);
+                dedos.push((ponteiro, novo));
+                (novo, TouchPhase::Started)
+            }
+            (_, None) => return None,
+            (WM_POINTERUPDATE, Some(id)) => (id, TouchPhase::Moved),
+            (WM_POINTERUP, Some(id)) if !lida || !info.pointerFlags.contains(POINTER_FLAG_CANCELED) => {
+                (id, TouchPhase::Ended)
+            }
+            (_, Some(id)) => (id, TouchPhase::Cancelled),
+        };
+        if matches!(fase, TouchPhase::Ended | TouchPhase::Cancelled) {
+            self.state.dedos.borrow_mut().retain(|d| d.0 != ponteiro);
+        }
+
+        let position = if lida {
+            let mut p = info.ptPixelLocation;
+            unsafe { ScreenToClient(handle, &mut p) }.ok().log_err();
+            let p = logical_point(p.x as f32, p.y as f32, self.state.scale_factor.get());
+            self.state.ultimo_dedo.set(p);
+            p
+        } else {
+            self.state.ultimo_dedo.get()
+        };
+        // sem o DefWindowProc, o toque não traz a janela para a frente sozinho
+        if fase == TouchPhase::Started
+            && unsafe { GetWindowLongW(handle, GWL_EXSTYLE) } as u32 & WS_EX_NOACTIVATE.0 == 0
+            && unsafe { GetForegroundWindow() } != handle
+        {
+            unsafe { SetForegroundWindow(handle) }.ok().log_err();
+        }
+
+        if let Some(mut func) = self.state.callbacks.input.take() {
+            func(PlatformInput::Touch(TouchEvent {
+                id: TouchId(id),
+                phase: fase,
+                position,
+                predicted_position: None,
+                force: None,
+            }));
+            self.state.callbacks.input.set(Some(func));
+        }
+        // tratado: o Windows não inventa o clique por cima
+        Some(0)
     }
 
     fn handle_mouse_leave_msg(&self) -> Option<isize> {
@@ -1004,7 +1079,17 @@ impl WindowsWindowInner {
 
         let callback = self.state.callbacks.hit_test_window_control.take();
         let drag_area = if let Some(mut callback) = callback {
+            // Audiophile: a área é a do ponto perguntado (com o dedo, a última posição do mouse é outra)
+            let mut p = POINT {
+                x: lparam.signed_loword().into(),
+                y: lparam.signed_hiword().into(),
+            };
+            let ponto = unsafe { ScreenToClient(handle, &mut p) }
+                .as_bool()
+                .then(|| logical_point(p.x as f32, p.y as f32, self.state.scale_factor.get()));
+            gpui::acesso::definir_ponto_do_teste(ponto);
             let area = callback();
+            gpui::acesso::definir_ponto_do_teste(None);
             self.state
                 .callbacks
                 .hit_test_window_control
@@ -1877,5 +1962,33 @@ fn notify_frame_changed(handle: HWND) {
                 | SWP_NOZORDER,
         )
         .log_err();
+    }
+}
+
+/// Audiophile: a assinatura que o Windows põe na mensagem de mouse inventada (`GetMessageExtraInfo`).
+fn origem_do_mouse(extra: isize) -> gpui::acesso::Origem {
+    use gpui::acesso::Origem;
+    let extra = extra as u32;
+    if extra & 0xFFFF_FF00 != 0xFF51_5700 {
+        Origem::Mouse
+    } else if extra & 0x80 != 0 {
+        Origem::Toque
+    } else {
+        Origem::Caneta
+    }
+}
+
+#[cfg(test)]
+mod testes_do_toque {
+    use super::origem_do_mouse;
+    use gpui::acesso::Origem;
+
+    #[test]
+    fn mensagem_inventada_nao_passa_por_mouse() {
+        assert_eq!(origem_do_mouse(0), Origem::Mouse);
+        assert_eq!(origem_do_mouse(0x1234), Origem::Mouse);
+        assert_eq!(origem_do_mouse(0xFF51_5780u32 as isize), Origem::Toque);
+        assert_eq!(origem_do_mouse(0xFF51_5783u32 as i32 as isize), Origem::Toque);
+        assert_eq!(origem_do_mouse(0xFF51_5701u32 as isize), Origem::Caneta);
     }
 }

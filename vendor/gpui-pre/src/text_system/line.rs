@@ -152,6 +152,7 @@ impl ShapedLine {
                 Bounds::new(point(x, origin.y), size(self.layout.width, line_height)),
                 false,
                 self.layout.font_size,
+                self.decoration_runs.iter().map(|r| r.color),
             );
         }
         paint_line(

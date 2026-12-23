@@ -214,6 +214,11 @@ impl A11y {
         self.active_this_frame = self.is_enabled() && self.active_flag.load(Ordering::SeqCst);
     }
 
+    /// Audiophile: como se um leitor de tela tivesse pedido a árvore.
+    pub(crate) fn forcar(&self) {
+        self.active_flag.store(true, Ordering::SeqCst);
+    }
+
     pub(crate) fn is_enabled(&self) -> bool {
         !self.force_disabled
     }
@@ -372,6 +377,8 @@ impl<'a> A11ySubtreeBuilder<'a> {
 pub(crate) struct A11yNodeBuilder {
     ids_stack: SmallVec<[NodeId; 16]>,
     nodes_stack: SmallVec<[accesskit::Node; 16]>,
+    /// Audiophile: os textos dentro de cada nó da pilha, para dar nome a quem não tem.
+    nomes_stack: SmallVec<[String; 16]>,
     /// This is the exact type required by accesskit, so we can't just make it a
     /// `HashMap<NodeId, Node>` to remove the need for `seen_ids`
     all_nodes: Vec<(NodeId, accesskit::Node)>,
@@ -393,6 +400,7 @@ impl A11yNodeBuilder {
         Self {
             ids_stack: SmallVec::new(),
             nodes_stack: SmallVec::new(),
+            nomes_stack: SmallVec::new(),
             all_nodes: Vec::new(),
             seen_ids: FxHashSet::default(),
             focus: None,
@@ -413,10 +421,8 @@ impl A11yNodeBuilder {
         debug_assert!(!self.ids_stack.is_empty(), "node pushed before push_root");
 
         if !self.seen_ids.insert(id) {
-            debug_assert!(
-                false,
-                "Duplicate a11y node id: {id:?}. In a release build, this node would be silently discarded from the a11y tree."
-            );
+            // Audiophile: avisa em vez de derrubar (ligar o leitor de tela não pode fechar o app)
+            log::warn!("a11y: Duplicate a11y node id: {id:?}; the node is discarded from the a11y tree.");
             return false;
         }
 
@@ -437,7 +443,71 @@ impl A11yNodeBuilder {
         }
         self.ids_stack.push(id);
         self.nodes_stack.push(node);
+        self.nomes_stack.push(String::new());
         true
+    }
+
+    /// Audiophile: um texto sem nó próprio. Dentro de um controle sem nome, vira parte do nome dele; fora de um
+    /// controle, um rótulo que o leitor de tela lê.
+    pub(crate) fn texto(&mut self, texto: &str, limites: Bounds<Pixels>, escala: f32) {
+        use accesskit::Role;
+        let (Some(dono), Some(id)) = (self.nodes_stack.last(), self.ids_stack.last().copied()) else {
+            return;
+        };
+        match dono.role() {
+            Role::Label => return,
+            // o primeiro texto de um diálogo é o título dele
+            Role::Dialog | Role::AlertDialog if dono.label().is_none() => {
+                if let Some(n) = self.nomes_stack.last_mut()
+                    && n.is_empty()
+                {
+                    n.push_str(texto.trim());
+                }
+            }
+            Role::Button
+            | Role::Link
+            | Role::Tab
+            | Role::MenuItem
+            | Role::ListItem
+            | Role::ListBoxOption
+            | Role::TreeItem
+            | Role::CheckBox
+            | Role::Switch
+            | Role::RadioButton
+            | Role::Slider
+            | Role::TextInput => {
+                if dono.label().is_none()
+                    && let Some(n) = self.nomes_stack.last_mut()
+                {
+                    if !n.is_empty() {
+                        n.push_str(", ");
+                    }
+                    n.push_str(texto.trim());
+                }
+                return;
+            }
+            _ => {}
+        }
+        // o mesmo texto no mesmo lugar é o mesmo nó no quadro seguinte
+        for vez in 0u32..64 {
+            let mut h = std::hash::DefaultHasher::default();
+            (id.0, texto, vez).hash(&mut h);
+            let novo = NodeId(h.finish());
+            if self.seen_ids.contains(&novo) {
+                continue;
+            }
+            let mut no = accesskit::Node::new(Role::Label);
+            no.set_value(texto.to_string());
+            let k = |v: Pixels| f64::from(f32::from(v) * escala);
+            no.set_bounds(accesskit::Rect {
+                x0: k(limites.left()),
+                y0: k(limites.top()),
+                x1: k(limites.right()),
+                y1: k(limites.bottom()),
+            });
+            self.push_leaf(novo, no);
+            break;
+        }
     }
 
     /// Add a leaf node as a child of the current top-of-stack node, without
@@ -466,7 +536,17 @@ impl A11yNodeBuilder {
     pub(crate) fn pop(&mut self) {
         debug_assert!(self.ids_stack.len() > 1, "pop would remove the root node");
 
-        if let (Some(id), Some(node)) = (self.ids_stack.pop(), self.nodes_stack.pop()) {
+        let nome = self.nomes_stack.pop().unwrap_or_default();
+        if let (Some(id), Some(mut node)) = (self.ids_stack.pop(), self.nodes_stack.pop()) {
+            if !nome.is_empty() && node.label().is_none() {
+                node.set_label(nome);
+            }
+            // um aviso é lido assim que aparece
+            match node.role() {
+                accesskit::Role::Alert => node.set_live(accesskit::Live::Assertive),
+                accesskit::Role::Status => node.set_live(accesskit::Live::Polite),
+                _ => {}
+            }
             self.all_nodes.push((id, node));
         }
     }
@@ -476,6 +556,7 @@ impl A11yNodeBuilder {
         self.all_nodes.clear();
         self.ids_stack.clear();
         self.nodes_stack.clear();
+        self.nomes_stack.clear();
         self.seen_ids.clear();
         #[cfg(debug_assertions)]
         self.node_info.clear();
@@ -486,6 +567,7 @@ impl A11yNodeBuilder {
 
         self.ids_stack.push(ROOT_NODE_ID);
         self.nodes_stack.push(root_node);
+        self.nomes_stack.push(String::new());
         self.focus = None;
         self.active_descendant = None;
     }

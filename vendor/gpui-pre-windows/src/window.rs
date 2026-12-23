@@ -61,6 +61,10 @@ pub struct WindowsWindowState {
     pub last_reported_modifiers: Cell<Option<Modifiers>>,
     pub last_reported_capslock: Cell<Option<Capslock>>,
     pub hovered: Cell<bool>,
+    /// Audiophile: os dedos na tela (número do Windows, número do GPUI), o próximo número e a última posição.
+    pub dedos: RefCell<Vec<(u32, u64)>>,
+    pub proximo_dedo: Cell<u64>,
+    pub ultimo_dedo: Cell<Point<Pixels>>,
     pub last_visibility: Cell<Option<WindowVisibility>>,
     pub direct_manipulation: DirectManipulationHandler,
 
@@ -177,6 +181,9 @@ impl WindowsWindowState {
             last_reported_modifiers: Cell::new(last_reported_modifiers),
             last_reported_capslock: Cell::new(last_reported_capslock),
             hovered: Cell::new(hovered),
+            dedos: RefCell::new(Vec::new()),
+            proximo_dedo: Cell::new(1),
+            ultimo_dedo: Cell::new(Point::default()),
             last_visibility: Cell::new(None),
             renderer: RefCell::new(renderer),
             force_render_pending: Cell::new(false),

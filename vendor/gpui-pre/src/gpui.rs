@@ -20,6 +20,8 @@ pub extern crate subsecond;
 
 extern crate self as gpui;
 
+/// Barra de rolagem, alvo mínimo, foco e toque do Audiophile.
+pub mod acesso;
 /// Bancada de testes do Audiophile.
 pub mod bancada;
 pub mod colors;

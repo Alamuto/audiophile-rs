@@ -18,3 +18,11 @@ Windows, e o miniplayer sem moldura não arrastava. Posta `WM_SYSCOMMAND` com `S
 E `WM_MOUSEACTIVATE` (`src/events.rs`): o original sempre ativa a janela clicada. Uma janela com
 `WS_EX_NOACTIVATE` (a gaveta do miniplayer) recebe o clique sem vir para a frente da capa.
 - `sistema_de_texto()` (`src/gpui_windows.rs`): o DirectWrite público, para a bancada rodar a interface sem janela com medidas de texto reais.
+- Toque (`src/events.rs`, `handle_toque`; `dedos`, `proximo_dedo` e `ultimo_dedo` em `src/window.rs`): o original só via o
+  mouse que o Windows inventa a partir do dedo. `WM_POINTERDOWN/UPDATE/UP/CAPTURECHANGED` de um dedo vira
+  `PlatformInput::Touch`, e o reconhecedor de gestos do GPUI faz a rolagem com inércia, o toque e o segurar. Caneta e
+  touchpad seguem como antes. `WM_POINTERACTIVATE` respeita `WS_EX_NOACTIVATE`.
+- `origem_do_mouse` (`src/events.rs`): cada mensagem de mouse avisa ao GPUI se veio do mouse, do toque ou da caneta
+  (na barra de título o Windows ainda inventa o mouse a partir do toque).
+- `handle_hit_test_msg` (`src/events.rs`): a pergunta "isto é barra de título?" leva o ponto perguntado
+  (`gpui::acesso::definir_ponto_do_teste`); o original usava a última posição do mouse, e tocar numa aba arrastava a janela.
