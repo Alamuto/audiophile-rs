@@ -57,6 +57,19 @@ pub enum Comando {
     Trocar(TrocaPedida, Option<Sender<Result<String, String>>>),
 }
 
+/// Uma busca pedida na tela do app: o comando e por onde chega o ID do pedido (ou por que não deu).
+pub fn pedir_do_app(consulta: &str, tipo: Tipo, auto: bool) -> (Comando, Receiver<Result<String, String>>) {
+    let (tx, rx) = std::sync::mpsc::channel();
+    let busca = Busca {
+        consulta: consulta.to_owned(),
+        tipo,
+        auto,
+        origem: "app".into(),
+        ..Default::default()
+    };
+    (Comando::Pedir(busca, Some(tx)), rx)
+}
+
 /// Uma troca de versão pedida pelas verificações da biblioteca.
 #[derive(Debug, Clone)]
 pub struct TrocaPedida {

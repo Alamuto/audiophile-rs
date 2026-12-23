@@ -1347,9 +1347,6 @@ impl Casca {
                     self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx);
                     return;
                 }
-                if !c.ligado {
-                    let _ = self.motor.soulseek_mudar(|c| c.ligado = true);
-                }
                 self.slsk_ligar(cx);
                 self.motor.soulseek_conectar();
                 self.slsk.conectando_desde = Some(Instant::now());

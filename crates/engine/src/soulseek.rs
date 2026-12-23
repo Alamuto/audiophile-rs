@@ -150,11 +150,19 @@ impl Motor {
         })
     }
 
-    /// Entra na rede com a senha guardada. `false`: falta usuário ou senha.
+    /// Entra na rede com a senha guardada, e a conta fica ligada: é por ela estar ligada que os pedidos saem
+    /// ([`Motor::soulseek_configurado`]), então quem conecta (a tela, a CLI) não tem um caminho próprio.
+    /// `false`: falta usuário ou senha.
     pub fn soulseek_conectar(&self) -> bool {
         let senha = self.credenciais().soulseek.senha;
-        if senha.is_empty() || self.config().soulseek.usuario.trim().is_empty() {
+        let c = self.config().soulseek;
+        if senha.is_empty() || c.usuario.trim().is_empty() {
             return false;
+        }
+        if !c.ligado
+            && let Err(e) = self.soulseek_mudar(|c| c.ligado = true)
+        {
+            tracing::warn!(erro = %e, "a conta do Soulseek não ficou ligada na configuração");
         }
         self.soulseek_pedir(Pedido::Conectar { senha });
         true
@@ -162,11 +170,10 @@ impl Motor {
 
     /// A conta está ligada, com usuário e senha: a verificação única de quem manda pedido para o Soulseek (a
     /// esteira, a wishlist, o celular, o Spotify, o "Baixar" das mais tocadas). Estar conectado agora é outra
-    /// coisa: a conexão cai e volta sozinha, a conta não se configura sozinha. Conectado agora também vale: a
-    /// conta funciona, de onde quer que tenha vindo.
+    /// coisa ([`Motor::soulseek_conectado`]): a conexão cai e volta sozinha, a conta não se configura sozinha.
     pub fn soulseek_configurado(&self) -> bool {
         let c = self.config().soulseek;
-        (c.ligado && !c.usuario.trim().is_empty() && self.soulseek_tem_senha()) || self.soulseek_conectado()
+        c.ligado && !c.usuario.trim().is_empty() && self.soulseek_tem_senha()
     }
 
     pub fn soulseek_tem_senha(&self) -> bool {
@@ -266,6 +273,12 @@ mod testes {
         assert!(m.soulseek_configurado() && rede.configurada());
         m.mudar_config(|c| c.soulseek.ligado = false).unwrap();
         assert!(!m.soulseek_configurado(), "desligado de novo");
+        // conectar (o botão, a CLI) liga a conta, e isso fica gravado; sem a senha não liga nada
+        assert!(m.soulseek_conectar() && m.soulseek_configurado());
+        assert!(crate::config::Config::ler(&m.locais().config).unwrap().soulseek.ligado);
+        m.soulseek_senha("").unwrap();
+        m.mudar_config(|c| c.soulseek.ligado = false).unwrap();
+        assert!(!m.soulseek_conectar() && !m.config().soulseek.ligado);
         drop((m, rede));
         let _ = std::fs::remove_dir_all(&dir);
     }

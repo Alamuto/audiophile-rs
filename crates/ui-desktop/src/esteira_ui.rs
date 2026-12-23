@@ -10,7 +10,7 @@ use core_pipeline::busca::{Candidato, Tipo};
 use core_pipeline::estados::Estado;
 use core_pipeline::metadados::Pendente;
 use core_pipeline::pedidos::{Evento, Pedido};
-use engine::esteira::{Busca, Comando};
+use engine::esteira::Comando;
 use gpui_kit::{Context, PathPromptOptions, Window};
 
 use crate::app::{Casca, Tela};
@@ -688,15 +688,8 @@ impl Casca {
             self.avisar(tr!("Conecte ao Soulseek para buscar"), true);
             return false;
         }
-        let (tx, rx) = std::sync::mpsc::channel();
-        let busca = Busca {
-            consulta: consulta.clone(),
-            tipo,
-            auto,
-            origem: "app".into(),
-            ..Default::default()
-        };
-        if !self.motor.esteira(Comando::Pedir(busca, Some(tx))) {
+        let (pedir, rx) = engine::esteira::pedir_do_app(&consulta, tipo, auto);
+        if !self.motor.esteira(pedir) {
             self.avisar(tr!("Ligue a esteira para buscar"), true);
             return false;
         }
