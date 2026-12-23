@@ -34,7 +34,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -56,12 +55,11 @@ import app.audiophile.tema.acento
 import app.audiophile.tema.cores
 import app.audiophile.tr
 import app.audiophile.trf
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * O tutorial no celular (AFAZERES §4): parear, receber a primeira música, escolher o que vem e usar fora de casa. Cada
- * passo se marca com o que o app viu, nunca com um toque.
+ * O tutorial no celular: a mesma história do PC, em dois passos (ligar ao PC e tocar a primeira). Cada passo se marca
+ * com o que o app viu, nunca com um toque; o resto vira dica na primeira visita à tela do PC.
  */
 @Composable
 fun TelaGuia(nav: Navegacao, pad: PaddingValues) {
@@ -87,7 +85,7 @@ fun TelaGuia(nav: Navegacao, pad: PaddingValues) {
             }
             Texto(
                 if (f.completo) tr("Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.")
-                else tr("Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo."),
+                else tr("Até a primeira música tocar aqui. O app marca sozinho o que já está feito."),
                 Tokens.tipoCallout,
                 cores.textMuted,
                 linhas = 4,
@@ -95,7 +93,6 @@ fun TelaGuia(nav: Navegacao, pad: PaddingValues) {
             )
         }
         for (p in PassoGuia.entries) {
-            if (p == PassoGuia.Escolher) item(key = "opcional") { Texto(tr("Se quiser"), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1)) }
             item(key = p.name) {
                 CartaoPasso(p, f, aberto == p.name, { escolhido = if (aberto == p.name) "" else p.name }) { DentroDoPasso(p, f, nav) }
             }
@@ -143,8 +140,6 @@ private fun titulo(p: PassoGuia): String =
     when (p) {
         PassoGuia.Parear -> tr("Parear com o PC")
         PassoGuia.Receber -> if (estado.prefs.pcOuve) tr("Tocar uma música do PC") else tr("Receber a primeira música")
-        PassoGuia.Escolher -> if (estado.prefs.pcOuve) tr("Escolher o que fica baixado") else tr("Escolher o que vem")
-        PassoGuia.Fora -> tr("Usar fora de casa")
     }
 
 @Composable
@@ -158,7 +153,6 @@ private fun CartaoPasso(p: PassoGuia, f: FatosGuia, aberto: Boolean, tocar: () -
         ) {
             Box(Modifier.size(30.dp).clip(CircleShape).background(fundo), contentAlignment = Alignment.Center) {
                 if (feito) Icon(Icones.check, null, Modifier.size(16.dp), tint = Tokens.tomOk)
-                else if (p.opcional) Icon(if (p == PassoGuia.Escolher) Icones.listChecks else Icones.wifiOff, null, Modifier.size(15.dp), tint = cores.textMuted)
                 else Texto("${p.ordinal + 1}", Tokens.tipoCallout, cores.textMuted, peso = 700)
             }
             Spacer(Modifier.width(Tokens.x3))
@@ -210,6 +204,7 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
             Botoes {
                 if (!pc.pareado) Chip(tr("Ler o QR do PC"), true) { nav.abrir(Tela.LerQr) }
                 Chip(if (pc.pareado) tr("Abrir o PC") else tr("Outros jeitos de parear"), false) { nav.abrir(Tela.Pc) }
+                if (!pc.pareado) Chip(tr("Não tenho o app no PC"), false) { Guia.semPc() }
             }
             if (!feito) SeNaoDer(tr("Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo."))
         }
@@ -261,56 +256,6 @@ private fun DentroDoPasso(p: PassoGuia, f: FatosGuia, nav: Navegacao) {
             }
             if (!feito && f.feito(PassoGuia.Parear)) SeNaoDer(tr("Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi."))
         }
-        PassoGuia.Escolher -> {
-            Porque(
-                if (estado.prefs.pcOuve) tr("As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.")
-                else tr("Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço."),
-            )
-            if (feito) Vendo(Icones.circleCheck, if (estado.prefs.pcOuve) trf("Fica baixado: {escolha}.", "escolha" to pc.escolha.atual?.let { resumoDaEscolha(it) }.orEmpty()) else tr("Este celular recebe só o que você escolheu."), Tokens.tomOk)
-            if (pc.pareado) Botoes { Chip(tituloDaEscolha(), !feito) { nav.abrir(Tela.Escolha) } }
-            else Vendo(Icones.clock, tr("Primeiro pareie com o PC."))
-        }
-        PassoGuia.Fora -> ForaDeCasa(f, feito)
-    }
-}
-
-/** Só se marca quando o PC respondeu pelos dados móveis. */
-@Composable
-private fun ForaDeCasa(f: FatosGuia, feito: Boolean) {
-    val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
-    var movel by remember { mutableStateOf(Guia.redeMovel(ctx)) }
-    var testando by remember { mutableStateOf(false) }
-    var falhou by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            movel = Guia.redeMovel(ctx)
-            delay(1500)
-        }
-    }
-    Porque(
-        if (estado.prefs.pcOuve) tr("A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.")
-        else tr("O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa."),
-    )
-    when {
-        feito -> Vendo(Icones.circleCheck, tr("O PC já respondeu pelos dados móveis."), Tokens.tomOk)
-        !f.feito(PassoGuia.Parear) -> Vendo(Icones.clock, tr("Primeiro pareie com o PC."))
-        testando -> Vendo(Icones.refreshCw, tr("Chamando o PC…"), acento)
-        falhou -> Vendo(Icones.circleAlert, tr("O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco."), Tokens.tomWarn)
-        movel -> Vendo(Icones.wifiOff, tr("Você está nos dados móveis. O teste gasta quase nada."))
-        else -> Vendo(Icones.wifiOff, tr("Desligue o Wi-Fi do celular por um minuto para testar."))
-    }
-    if (!feito && movel && !testando && f.feito(PassoGuia.Parear)) {
-        Botoes {
-            Chip(tr("Testar agora"), true) {
-                testando = true
-                falhou = false
-                escopo.launch {
-                    falhou = !estado.pc.responde()
-                    testando = false
-                }
-            }
-        }
     }
 }
 
@@ -349,6 +294,28 @@ fun CartaoGuia(nav: Navegacao) {
         Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
             Chip(tr("Começar"), true) { nav.abrir(Tela.Guia) }
             Chip(tr("Agora não"), false) { Guia.lembrete = false }
+        }
+    }
+}
+
+/** A dica da primeira visita a uma tela: aparece uma vez e some no "Entendi" (ou na próxima visita). */
+@Composable
+fun DicaUmaVez(chave: String, icone: ImageVector, texto: String) {
+    var mostrar by rememberSaveable(chave) { mutableStateOf<Boolean?>(null) }
+    if (mostrar == null) mostrar = Guia.dicaNova(chave)
+    AnimatedVisibility(mostrar == true) {
+        Column(
+            Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard))
+                .background(cores.surfaceRaised).padding(Tokens.x4),
+        ) {
+            Row {
+                Icon(icone, null, Modifier.padding(top = 2.dp).size(16.dp), tint = acento)
+                Spacer(Modifier.width(Tokens.x2))
+                Texto(texto, Tokens.tipoCallout, cores.textMuted, linhas = 8, modifier = Modifier.weight(1f))
+            }
+            Row(Modifier.fillMaxWidth().padding(top = Tokens.x3), horizontalArrangement = Arrangement.End) {
+                Chip(tr("Entendi"), false) { mostrar = false }
+            }
         }
     }
 }

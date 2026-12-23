@@ -152,7 +152,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                             Cabeca(
                                 Icones.graduationCap,
                                 tr("Tem o Audiophile no PC?"),
-                                tr("Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial."),
+                                tr("No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular."),
                             )
                         }
                     }
@@ -168,14 +168,21 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
                 if (passo < 3) {
                     Botao(tr("Seguir")) { ir(passo + 1) }
                 } else {
-                    Box(Modifier.clip(RoundedCornerShape(Tokens.raioPill)).toque(rotulo = tr("Agora não")) { fechar() }.padding(horizontal = Tokens.x3, vertical = Tokens.x3)) {
-                        Texto(tr("Agora não"), Tokens.tipoCallout, cores.textMuted)
+                    Box(
+                        Modifier.clip(RoundedCornerShape(Tokens.raioPill)).toque(rotulo = tr("Não tenho")) {
+                            app.audiophile.Guia.semPc()
+                            fechar()
+                        }.padding(horizontal = Tokens.x3, vertical = Tokens.x3),
+                    ) {
+                        Texto(tr("Não tenho"), Tokens.tipoCallout, cores.textMuted)
                     }
                     Spacer(Modifier.width(Tokens.x2))
-                    Botao(tr("Começar")) {
+                    // o leitor por cima do tutorial: pareou, volta direto ao passo seguinte (tocar)
+                    Botao(tr("Ler o QR do PC")) {
                         fechar()
                         nav.ir(Aba.Voce)
                         nav.abrir(Tela.Guia)
+                        nav.abrir(Tela.LerQr)
                     }
                 }
             }

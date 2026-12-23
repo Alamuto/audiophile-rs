@@ -240,4 +240,8 @@ class Preferencias(ctx: Context) {
     /** "Fica para depois": o PC ainda não tinha música para mandar. */
     var guiaReceberDepois by texto("guia_receber_depois", "")
     var guiaFora by texto("guia_fora", "")
+    /** "Não tenho o Audiophile no PC", nas boas-vindas ou no tutorial. */
+    var guiaSemPc by bool("guia_sem_pc", false)
+    /** As telas cuja dica da primeira visita já apareceu, separadas por vírgula. */
+    var guiaDicas by texto("guia_dicas", "")
 }

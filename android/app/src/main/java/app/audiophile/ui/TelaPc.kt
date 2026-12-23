@@ -145,6 +145,14 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             return@LazyColumn
         }
         item(key = "status") { Status() }
+        item(key = "dica") {
+            DicaUmaVez(
+                "pc",
+                Icones.listChecks,
+                if (estado.prefs.pcOuve) trf("Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.", "tela" to tituloDaEscolha())
+                else trf("Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.", "tela" to tituloDaEscolha()),
+            )
+        }
         if (pc.ligacao == Ligacao.Ok || pc.naFila > 0 || pc.ligacao == Ligacao.Fora) {
             if (pc.pode("pedir") || pc.permissoes.isEmpty()) item(key = "pedir") { Pedir(nav) }
             if (pc.pode("controlar")) item(key = "tocando") { TocandoNoPc() }
