@@ -2880,10 +2880,6 @@ t-470f1941 = Güne göre dinledikleriniz
 # tr: Dün
 t-0bf5e492 = Dün
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Eşleştir, müzik al ve evin dışında kullan
-t-1a3638a9 = Eşleştir, müzik al ve evin dışında kullan
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: İstekler, eşitleme ve PC denetimi
 t-dbe96c86 = İstekler, eşitleme ve PC denetimi
@@ -3219,6 +3215,10 @@ t-daf1ff5f = pakette audiophile-desktop.exe yok
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
 t-0ed47a2c = paketin yayıncıdan geçerli bir imzası yok; hiçbir şey kurulmadı
+
+# pt: Verificador
+# tr: Denetleyici
+t-aafd9c75 = Denetleyici
 
 # pt: a pasta da coleção não está no lugar
 # tr: koleksiyon klasörü olması gereken yerde değil
@@ -5035,10 +5035,6 @@ t-5b24e19a = Spotify'dan içe aktar
 # pt: Tutorial
 # tr: Eğitim
 t-862a694f = Eğitim
-
-# pt: Verificador
-# tr: Denetleyici
-t-aafd9c75 = Denetleyici
 
 # pt: Verificações
 # tr: Kontroller

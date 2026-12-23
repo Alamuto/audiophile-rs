@@ -2880,10 +2880,6 @@ t-470f1941 = Ya te guhdarî kir, bi roj
 # tr: Duh
 t-0bf5e492 = Duh
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Cotkirin, wergirtina muzîkê û bikaranîna li derveyî malê
-t-1a3638a9 = Cotkirin, wergirtina muzîkê û bikaranîna li derveyî malê
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Daxwaz, hevgirtin û kontrola PC
 t-dbe96c86 = Daxwaz, hevgirtin û kontrola PC
@@ -3219,6 +3215,10 @@ t-daf1ff5f = di pakêtê de audiophile-desktop.exe tune ye
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
 t-0ed47a2c = pakêt îmzeyeke derbasdar a weşanger tune ye; tiştek nehat sazkirin
+
+# pt: Verificador
+# tr: Kontrolker
+t-aafd9c75 = Kontrolker
 
 # pt: a pasta da coleção não está no lugar
 # tr: peldanka koleksiyonê ne li cihê xwe ye
@@ -5035,10 +5035,6 @@ t-5b24e19a = Ji Spotify bîne
 # pt: Tutorial
 # tr: Tutoriyal
 t-862a694f = Tutoriyal
-
-# pt: Verificador
-# tr: Kontrolker
-t-aafd9c75 = Kontrolker
 
 # pt: Verificações
 # tr: Kontrol

@@ -2880,10 +2880,6 @@ t-470f1941 = Was du gehört hast, nach Tag
 # tr: Gestern
 t-0bf5e492 = Gestern
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Koppeln, Musik empfangen und unterwegs nutzen
-t-1a3638a9 = Koppeln, Musik empfangen und unterwegs nutzen
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Anfragen, Synchronisierung und Steuerung des PCs
 t-dbe96c86 = Anfragen, Synchronisierung und Steuerung des PCs
@@ -3219,6 +3215,10 @@ t-daf1ff5f = das Paket enthält die Datei audiophile-desktop.exe nicht
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: Das Paket hat keine gültige Signatur des Herausgebers; nichts wurde installiert
 t-0ed47a2c = Das Paket hat keine gültige Signatur des Herausgebers; nichts wurde installiert
+
+# pt: Verificador
+# tr: Prüfer
+t-aafd9c75 = Prüfer
 
 # pt: a pasta da coleção não está no lugar
 # tr: der Sammlungsordner ist nicht dort, wo er sein sollte
@@ -5035,10 +5035,6 @@ t-5b24e19a = Von Spotify importieren
 # pt: Tutorial
 # tr: Tutorial
 t-862a694f = Tutorial
-
-# pt: Verificador
-# tr: Prüfer
-t-aafd9c75 = Prüfer
 
 # pt: Verificações
 # tr: Prüfungen

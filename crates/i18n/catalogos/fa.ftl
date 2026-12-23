@@ -2880,10 +2880,6 @@ t-470f1941 = آنچه گوش داده‌اید، به تفکیک روز
 # tr: دیروز
 t-0bf5e492 = دیروز
 
-# pt: Parear, receber música e usar fora de casa
-# tr: جفت‌سازی، دریافت موسیقی و استفاده خارج از خانه
-t-1a3638a9 = جفت‌سازی، دریافت موسیقی و استفاده خارج از خانه
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: درخواست‌ها، همگام‌سازی و کنترل کامپیوتر
 t-dbe96c86 = درخواست‌ها، همگام‌سازی و کنترل کامپیوتر
@@ -3219,6 +3215,10 @@ t-daf1ff5f = بسته audiophile-desktop.exe را ندارد
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
 t-0ed47a2c = بسته امضای معتبری از ناشر ندارد؛ چیزی نصب نشد
+
+# pt: Verificador
+# tr: بررسی‌کننده
+t-aafd9c75 = بررسی‌کننده
 
 # pt: a pasta da coleção não está no lugar
 # tr: پوشهٔ مجموعه سر جای خودش نیست
@@ -5035,10 +5035,6 @@ t-5b24e19a = آوردن از Spotify
 # pt: Tutorial
 # tr: آموزش
 t-862a694f = آموزش
-
-# pt: Verificador
-# tr: بررسی‌کننده
-t-aafd9c75 = بررسی‌کننده
 
 # pt: Verificações
 # tr: بررسی‌ها

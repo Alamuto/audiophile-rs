@@ -2880,10 +2880,6 @@ t-470f1941 = Co jste poslouchali po dnech
 # tr: Včera
 t-0bf5e492 = Včera
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Spárovat, přijmout hudbu a používat mimo domov
-t-1a3638a9 = Spárovat, přijmout hudbu a používat mimo domov
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Požadavky, synchronizace a ovládání PC
 t-dbe96c86 = Požadavky, synchronizace a ovládání PC
@@ -3219,6 +3215,10 @@ t-daf1ff5f = balíček neobsahuje audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
 t-0ed47a2c = balíček nemá platný podpis vydavatele; nic nebylo nainstalováno
+
+# pt: Verificador
+# tr: Kontrola
+t-aafd9c75 = Kontrola
 
 # pt: a pasta da coleção não está no lugar
 # tr: složka sbírky není tam, kde má být
@@ -5035,10 +5035,6 @@ t-5b24e19a = Importovat ze Spotify
 # pt: Tutorial
 # tr: Návod
 t-862a694f = Návod
-
-# pt: Verificador
-# tr: Kontrola
-t-aafd9c75 = Kontrola
 
 # pt: Verificações
 # tr: Kontroly

@@ -2880,10 +2880,6 @@ t-470f1941 = Những gì bạn đã nghe, theo ngày
 # tr: Hôm qua
 t-0bf5e492 = Hôm qua
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Ghép nối, nhận nhạc và dùng ở ngoài nhà
-t-1a3638a9 = Ghép nối, nhận nhạc và dùng ở ngoài nhà
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Yêu cầu, đồng bộ và điều khiển PC
 t-dbe96c86 = Yêu cầu, đồng bộ và điều khiển PC
@@ -3219,6 +3215,10 @@ t-daf1ff5f = gói không có audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
 t-0ed47a2c = gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
+
+# pt: Verificador
+# tr: Trình kiểm tra
+t-aafd9c75 = Trình kiểm tra
 
 # pt: a pasta da coleção não está no lugar
 # tr: thư mục bộ sưu tập không còn ở đúng chỗ
@@ -5035,10 +5035,6 @@ t-5b24e19a = Nhập từ Spotify
 # pt: Tutorial
 # tr: Hướng dẫn
 t-862a694f = Hướng dẫn
-
-# pt: Verificador
-# tr: Trình kiểm tra
-t-aafd9c75 = Trình kiểm tra
 
 # pt: Verificações
 # tr: Kiểm tra

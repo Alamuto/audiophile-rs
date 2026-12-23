@@ -2880,10 +2880,6 @@ t-470f1941 = Ce que vous avez écouté, par jour
 # tr: Hier
 t-0bf5e492 = Hier
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Coupler, recevoir de la musique et utiliser hors de chez soi
-t-1a3638a9 = Coupler, recevoir de la musique et utiliser hors de chez soi
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Demandes, synchronisation et contrôle du PC
 t-dbe96c86 = Demandes, synchronisation et contrôle du PC
@@ -3219,6 +3215,10 @@ t-daf1ff5f = le paquet ne contient pas audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
 t-0ed47a2c = le paquet n'a pas de signature valide de l'éditeur ; rien n'a été installé
+
+# pt: Verificador
+# tr: Vérificateur
+t-aafd9c75 = Vérificateur
 
 # pt: a pasta da coleção não está no lugar
 # tr: le dossier de la collection n'est pas là où il devrait être
@@ -5035,10 +5035,6 @@ t-5b24e19a = Importer depuis Spotify
 # pt: Tutorial
 # tr: Tutoriel
 t-862a694f = Tutoriel
-
-# pt: Verificador
-# tr: Vérificateur
-t-aafd9c75 = Vérificateur
 
 # pt: Verificações
 # tr: Vérifications

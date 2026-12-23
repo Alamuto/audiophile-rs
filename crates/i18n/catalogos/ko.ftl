@@ -2880,10 +2880,6 @@ t-470f1941 = 날짜별로 들은 음악
 # tr: 어제
 t-0bf5e492 = 어제
 
-# pt: Parear, receber música e usar fora de casa
-# tr: 페어링, 음악 받기, 집 밖에서 사용하기
-t-1a3638a9 = 페어링, 음악 받기, 집 밖에서 사용하기
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: 요청, 동기화, PC 제어
 t-dbe96c86 = 요청, 동기화, PC 제어
@@ -3219,6 +3215,10 @@ t-daf1ff5f = 패키지에 audiophile-desktop.exe가 없어요
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
 t-0ed47a2c = 패키지에 배포자의 유효한 서명이 없습니다. 아무것도 설치되지 않았습니다
+
+# pt: Verificador
+# tr: 검사기
+t-aafd9c75 = 검사기
 
 # pt: a pasta da coleção não está no lugar
 # tr: 컬렉션 폴더가 있어야 할 곳에 없어요
@@ -5035,10 +5035,6 @@ t-5b24e19a = Spotify에서 가져오기
 # pt: Tutorial
 # tr: 튜토리얼
 t-862a694f = 튜토리얼
-
-# pt: Verificador
-# tr: 검사기
-t-aafd9c75 = 검사기
 
 # pt: Verificações
 # tr: 검사

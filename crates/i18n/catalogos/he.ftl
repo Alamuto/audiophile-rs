@@ -2880,10 +2880,6 @@ t-470f1941 = למה האזנתם, לפי יום
 # tr: אתמול
 t-0bf5e492 = אתמול
 
-# pt: Parear, receber música e usar fora de casa
-# tr: צימוד, קבלת מוזיקה ושימוש מחוץ לבית
-t-1a3638a9 = צימוד, קבלת מוזיקה ושימוש מחוץ לבית
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: בקשות, סנכרון ושליטה במחשב
 t-dbe96c86 = בקשות, סנכרון ושליטה במחשב
@@ -3219,6 +3215,10 @@ t-daf1ff5f = בחבילה אין את audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
 t-0ed47a2c = לחבילה אין חתימה תקפה של המפרסם; שום דבר לא הותקן
+
+# pt: Verificador
+# tr: בודק
+t-aafd9c75 = בודק
 
 # pt: a pasta da coleção não está no lugar
 # tr: תיקיית האוסף לא נמצאת במקום שלה
@@ -5035,10 +5035,6 @@ t-5b24e19a = ייבוא מ-Spotify
 # pt: Tutorial
 # tr: מדריך
 t-862a694f = מדריך
-
-# pt: Verificador
-# tr: בודק
-t-aafd9c75 = בודק
 
 # pt: Verificações
 # tr: בדיקות

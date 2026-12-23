@@ -2877,10 +2877,6 @@ t-470f1941 = What you listened to, by day
 # tr: Yesterday
 t-0bf5e492 = Yesterday
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Pair, receive music and use it away from home
-t-1a3638a9 = Pair, receive music and use it away from home
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Requests, sync and control of the PC
 t-dbe96c86 = Requests, sync and control of the PC
@@ -3216,6 +3212,10 @@ t-daf1ff5f = the package does not contain audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: the package has no valid signature from the publisher; nothing was installed
 t-0ed47a2c = the package has no valid signature from the publisher; nothing was installed
+
+# pt: Verificador
+# tr: Checker
+t-aafd9c75 = Checker
 
 # pt: a pasta da coleção não está no lugar
 # tr: the collection folder is not where it should be
@@ -5032,10 +5032,6 @@ t-5b24e19a = Bring from Spotify
 # pt: Tutorial
 # tr: Tutorial
 t-862a694f = Tutorial
-
-# pt: Verificador
-# tr: Checker
-t-aafd9c75 = Checker
 
 # pt: Verificações
 # tr: Checks

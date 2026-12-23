@@ -2880,10 +2880,6 @@ t-470f1941 = Što ste slušali, po danu
 # tr: Jučer
 t-0bf5e492 = Jučer
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Upari, primi glazbu i koristi izvan kuće
-t-1a3638a9 = Upari, primi glazbu i koristi izvan kuće
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Zahtjevi, sinkronizacija i upravljanje PC-jem
 t-dbe96c86 = Zahtjevi, sinkronizacija i upravljanje PC-jem
@@ -3219,6 +3215,10 @@ t-daf1ff5f = paket ne sadrži audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: paket nema valjan potpis izdavača; ništa nije instalirano
 t-0ed47a2c = paket nema valjan potpis izdavača; ništa nije instalirano
+
+# pt: Verificador
+# tr: Provjera
+t-aafd9c75 = Provjera
 
 # pt: a pasta da coleção não está no lugar
 # tr: mapa zbirke nije tamo gdje bi trebala biti
@@ -5035,10 +5035,6 @@ t-5b24e19a = Uvezi iz Spotifyja
 # pt: Tutorial
 # tr: Vodič
 t-862a694f = Vodič
-
-# pt: Verificador
-# tr: Provjera
-t-aafd9c75 = Provjera
 
 # pt: Verificações
 # tr: Provjere

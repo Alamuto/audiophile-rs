@@ -2880,10 +2880,6 @@ t-470f1941 = Что вы слушали, по дням
 # tr: Вчера
 t-0bf5e492 = Вчера
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Сопрягать, получать музыку и пользоваться вне дома
-t-1a3638a9 = Сопрягать, получать музыку и пользоваться вне дома
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Запросы, синхронизация и управление ПК
 t-dbe96c86 = Запросы, синхронизация и управление ПК
@@ -3219,6 +3215,10 @@ t-daf1ff5f = в пакете нет audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: у пакета нет действительной подписи издателя; ничего не установлено
 t-0ed47a2c = у пакета нет действительной подписи издателя; ничего не установлено
+
+# pt: Verificador
+# tr: Проверка
+t-aafd9c75 = Проверка
 
 # pt: a pasta da coleção não está no lugar
 # tr: папка коллекции не на месте
@@ -5035,10 +5035,6 @@ t-5b24e19a = Импорт из Spotify
 # pt: Tutorial
 # tr: Обучение
 t-862a694f = Обучение
-
-# pt: Verificador
-# tr: Проверка
-t-aafd9c75 = Проверка
 
 # pt: Verificações
 # tr: Проверки

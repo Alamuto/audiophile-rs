@@ -2880,10 +2880,6 @@ t-470f1941 = 你每天聽了什麼
 # tr: 昨天
 t-0bf5e492 = 昨天
 
-# pt: Parear, receber música e usar fora de casa
-# tr: 配對、接收音樂並在外出時使用
-t-1a3638a9 = 配對、接收音樂並在外出時使用
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: 請求、同步與電腦控制
 t-dbe96c86 = 請求、同步與電腦控制
@@ -3219,6 +3215,10 @@ t-daf1ff5f = 套件中沒有 audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: 安裝包沒有發布者的有效簽章；未安裝任何內容
 t-0ed47a2c = 安裝包沒有發布者的有效簽章；未安裝任何內容
+
+# pt: Verificador
+# tr: 檢查器
+t-aafd9c75 = 檢查器
 
 # pt: a pasta da coleção não está no lugar
 # tr: 收藏資料夾不在原本的位置
@@ -5035,10 +5035,6 @@ t-5b24e19a = 從 Spotify 匯入
 # pt: Tutorial
 # tr: 教學
 t-862a694f = 教學
-
-# pt: Verificador
-# tr: 檢查器
-t-aafd9c75 = 檢查器
 
 # pt: Verificações
 # tr: 檢查

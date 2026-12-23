@@ -2880,10 +2880,6 @@ t-470f1941 = Vad du lyssnade på, per dag
 # tr: Igår
 t-0bf5e492 = Igår
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Para ihop, ta emot musik och använd utanför hemmet
-t-1a3638a9 = Para ihop, ta emot musik och använd utanför hemmet
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Begäranden, synkronisering och styrning av PC:n
 t-dbe96c86 = Begäranden, synkronisering och styrning av PC:n
@@ -3219,6 +3215,10 @@ t-daf1ff5f = paketet innehåller inte audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: paketet saknar giltig signatur från utgivaren; inget installerades
 t-0ed47a2c = paketet saknar giltig signatur från utgivaren; inget installerades
+
+# pt: Verificador
+# tr: Granskaren
+t-aafd9c75 = Granskaren
 
 # pt: a pasta da coleção não está no lugar
 # tr: samlingsmappen är inte där den ska vara
@@ -5035,10 +5035,6 @@ t-5b24e19a = Importera från Spotify
 # pt: Tutorial
 # tr: Guide
 t-862a694f = Guide
-
-# pt: Verificador
-# tr: Granskaren
-t-aafd9c75 = Granskaren
 
 # pt: Verificações
 # tr: Kontroller

@@ -2880,10 +2880,6 @@ t-470f1941 = ما استمعت إليه، حسب اليوم
 # tr: أمس
 t-0bf5e492 = أمس
 
-# pt: Parear, receber música e usar fora de casa
-# tr: إقران واستلام الموسيقى واستخدامها خارج المنزل
-t-1a3638a9 = إقران واستلام الموسيقى واستخدامها خارج المنزل
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: الطلبات والمزامنة والتحكم في الكمبيوتر
 t-dbe96c86 = الطلبات والمزامنة والتحكم في الكمبيوتر
@@ -3219,6 +3215,10 @@ t-daf1ff5f = الحزمة لا تحتوي على audiophile-desktop.exe
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
 t-0ed47a2c = الحزمة لا تحمل توقيعًا صالحًا من الناشر؛ لم يُثبَّت شيء
+
+# pt: Verificador
+# tr: الفاحص
+t-aafd9c75 = الفاحص
 
 # pt: a pasta da coleção não está no lugar
 # tr: المجلد الخاص بالمجموعة ليس في مكانه
@@ -5035,10 +5035,6 @@ t-5b24e19a = إحضار من Spotify
 # pt: Tutorial
 # tr: الدليل التعليمي
 t-862a694f = الدليل التعليمي
-
-# pt: Verificador
-# tr: الفاحص
-t-aafd9c75 = الفاحص
 
 # pt: Verificações
 # tr: التحققات

@@ -2880,10 +2880,6 @@ t-470f1941 = Waar je naar luisterde, per dag
 # tr: Gisteren
 t-0bf5e492 = Gisteren
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Koppelen, muziek ontvangen en buitenshuis gebruiken
-t-1a3638a9 = Koppelen, muziek ontvangen en buitenshuis gebruiken
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Verzoeken, synchronisatie en bediening van de pc
 t-dbe96c86 = Verzoeken, synchronisatie en bediening van de pc
@@ -3219,6 +3215,10 @@ t-daf1ff5f = het pakket bevat audiophile-desktop.exe niet
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
 t-0ed47a2c = het pakket heeft geen geldige handtekening van de uitgever; er is niets geïnstalleerd
+
+# pt: Verificador
+# tr: Controle
+t-aafd9c75 = Controle
 
 # pt: a pasta da coleção não está no lugar
 # tr: de collectiemap staat niet op de goede plek
@@ -5035,10 +5035,6 @@ t-5b24e19a = Importeren uit Spotify
 # pt: Tutorial
 # tr: Tutorial
 t-862a694f = Tutorial
-
-# pt: Verificador
-# tr: Controle
-t-aafd9c75 = Controle
 
 # pt: Verificações
 # tr: Controles

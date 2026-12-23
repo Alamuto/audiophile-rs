@@ -2880,10 +2880,6 @@ t-470f1941 = Τι ακούσατε, ανά ημέρα
 # tr: Χθες
 t-0bf5e492 = Χθες
 
-# pt: Parear, receber música e usar fora de casa
-# tr: Σύζευξη, λήψη μουσικής και χρήση εκτός σπιτιού
-t-1a3638a9 = Σύζευξη, λήψη μουσικής και χρήση εκτός σπιτιού
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: Αιτήματα, συγχρονισμός και έλεγχος του PC
 t-dbe96c86 = Αιτήματα, συγχρονισμός και έλεγχος του PC
@@ -3219,6 +3215,10 @@ t-daf1ff5f = το πακέτο δεν περιέχει το audiophile-desktop.e
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: το πακέτο δεν έχει έγκυρη υπογραφή του εκδότη· δεν εγκαταστάθηκε τίποτα
 t-0ed47a2c = το πακέτο δεν έχει έγκυρη υπογραφή του εκδότη· δεν εγκαταστάθηκε τίποτα
+
+# pt: Verificador
+# tr: Ελεγκτής
+t-aafd9c75 = Ελεγκτής
 
 # pt: a pasta da coleção não está no lugar
 # tr: ο φάκελος της συλλογής δεν βρίσκεται εκεί που πρέπει
@@ -5035,10 +5035,6 @@ t-5b24e19a = Εισαγωγή από το Spotify
 # pt: Tutorial
 # tr: Σεμινάριο
 t-862a694f = Σεμινάριο
-
-# pt: Verificador
-# tr: Ελεγκτής
-t-aafd9c75 = Ελεγκτής
 
 # pt: Verificações
 # tr: Έλεγχοι

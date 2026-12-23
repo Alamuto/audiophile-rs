@@ -2880,10 +2880,6 @@ t-470f1941 = 日別に聴いた曲
 # tr: 昨日
 t-0bf5e492 = 昨日
 
-# pt: Parear, receber música e usar fora de casa
-# tr: ペアリング、曲の受け取り、外出先での利用
-t-1a3638a9 = ペアリング、曲の受け取り、外出先での利用
-
 # pt: Pedidos, sincronia e controle do PC
 # tr: リクエスト、同期、PCの操作
 t-dbe96c86 = リクエスト、同期、PCの操作
@@ -3219,6 +3215,10 @@ t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 # pt: o pacote não tem uma assinatura válida de quem publica; nada foi instalado
 # tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
 t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
+
+# pt: Verificador
+# tr: チェッカー
+t-aafd9c75 = チェッカー
 
 # pt: a pasta da coleção não está no lugar
 # tr: コレクションのフォルダーが正しい場所にありません
@@ -5035,10 +5035,6 @@ t-5b24e19a = Spotify から取り込む
 # pt: Tutorial
 # tr: チュートリアル
 t-862a694f = チュートリアル
-
-# pt: Verificador
-# tr: チェッカー
-t-aafd9c75 = チェッカー
 
 # pt: Verificações
 # tr: 検証
