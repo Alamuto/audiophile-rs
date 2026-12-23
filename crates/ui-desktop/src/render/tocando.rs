@@ -202,6 +202,7 @@ impl Casca {
             .child(Self::com_esteira(
                 div()
                     .id("capa_toc")
+                    .botao_a11y(tr!("Capa cheia"))
                     .relative()
                     .w(px(lado))
                     .opacity(if self.voo.is_some() { 0.0 } else { suave(0.0, 0.6, p) })
@@ -243,6 +244,7 @@ impl Casca {
                         tipo(div(), t().tipo.title1)
                             .id("toc_titulo")
                             .line_clamp(2)
+                            .text_ellipsis()
                             .child(a.titulo.clone()),
                         Some(AlvoEsteira::Faixa(id_atual)),
                         cx,
@@ -1048,7 +1050,7 @@ impl Casca {
             .flex()
             .items_center()
             .justify_center()
-            .opacity(h)
+            .opacity(revelar(h))
             .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
             .cursor_pointer()
             .child(ico("x", 14.0, v.fraco()))
@@ -1376,6 +1378,7 @@ impl Casca {
                                     tipo(div(), t().tipo.title1)
                                         .text_center()
                                         .line_clamp(2)
+                                        .text_ellipsis()
                                         .child(a.titulo.clone()),
                                 )
                                 .child(
@@ -1830,7 +1833,7 @@ impl Casca {
             (nota, amada)
         });
         let seps = itens.iter().filter(|x| x.4).count() as f32;
-        let alto_itens = itens.len() as f32 * ITEM + seps * 9.0;
+        let alto_itens = itens.len() as f32 * alvo(ITEM) + seps * 9.0;
         let max_itens = (altura - 160.0).max(200.0);
         let alto = 44.0
             + alto_itens.min(max_itens)
@@ -1920,7 +1923,7 @@ impl Casca {
             let coracao = self.coracao_el("menu_amei", caminhos.clone(), amada, 16.0, v, cx);
             caixa = caixa.child(
                 div()
-                    .h(px(40.0))
+                    .h(px(alvo(40.0)))
                     .mx(px(4.0))
                     .mb(px(6.0))
                     .px(px(6.0))
@@ -2027,7 +2030,7 @@ impl Casca {
                         },
                     ))
                     .com_papel(Role::MenuItem, rotulo.clone())
-                    .h(px(ITEM))
+                    .h(px(alvo(ITEM)))
                     .flex_none()
                     .px(px(10.0))
                     .rounded(px(t().raio.small))

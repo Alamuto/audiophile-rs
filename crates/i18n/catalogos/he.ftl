@@ -5400,6 +5400,10 @@ t-18e91240 = הלוח ריק. העתיקו את הטקסט של ParametricEQ א�
 # tr: פתיחת קובץ AutoEQ…
 t-e19e01ea = פתיחת קובץ AutoEQ…
 
+# pt: Acessibilidade
+# tr: נגישות
+t-87e1635f = נגישות
+
 # pt: Acústico
 # tr: אקוסטי
 t-1a71ebec = אקוסטי
@@ -5576,6 +5580,10 @@ t-4f91b7be = כתום
 # tr: מילים, נתונים, קישורים והורדות באמצעות תוכנות נפרדות
 t-b0ebe61a = מילים, נתונים, קישורים והורדות באמצעות תוכנות נפרדות
 
+# pt: Ligado
+# tr: פעיל
+t-7488843b = פעיל
+
 # pt: Maior
 # tr: גדול יותר
 t-90114a6b = גדול יותר
@@ -5624,6 +5632,10 @@ t-58de2772 = רגיל
 # tr: מפריד אמנים חדש
 t-17e36570 = מפריד אמנים חדש
 
+# pt: Nunca
+# tr: אף פעם
+t-d8464a9a = אף פעם
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: לא ניתן לפתוח את הקובץ: {e}
 t-c490d0fe = לא ניתן לפתוח את הקובץ: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows לא מאפשר כתיבה לתיקייה הזאת: אפש�
 # tr: Windows לא הפעיל את IPv6
 t-3d1f28ba = Windows לא הפעיל את IPv6
 
+# pt: O do Windows
+# tr: לפי Windows
+t-9d1df9e2 = לפי Windows
+
 # pt: O endereço precisa começar com https://
 # tr: הכתובת חייבת להתחיל ב-https://
 t-482c0ec8 = הכתובת חייבת להתחיל ב-https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = השם החדש יחול כשהערוץ יופעל מחדש
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: מה שמופיע בזמן ההשמעה, מילים וכוכבים
 t-dc763a07 = מה שמופיע בזמן ההשמעה, מילים וכוכבים
+
+# pt: Opacidade
+# tr: שקיפות
+t-2f40c651 = שקיפות
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: החבילה נוצרה. ערכו את tokens.toml ושמרו: האפליקציה מחילה מיד.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = שטוח
 # tr: לדוגמה: feat.  ·  ft.  ·  &  ·  ;  (עם רווחים מסביב, אם צריך)
 t-a38598b2 = לדוגמה: feat.  ·  ft.  ·  &  ·  ;  (עם רווחים מסביב, אם צריך)
 
+# pt: Pré-amplificação
+# tr: הגברה מוקדמת
+t-f8ead167 = הגברה מוקדמת
+
 # pt: Próxima
 # tr: הבאה
 t-15b7d664 = הבאה
@@ -5752,17 +5776,33 @@ t-946e6a72 = ורוד
 # tr: פלט, מעברים, איזון עוצמה ואקולייזר
 t-4a19dac9 = פלט, מעברים, איזון עוצמה ואקולייזר
 
+# pt: Sempre
+# tr: תמיד
+t-d1b5c8e1 = תמיד
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: ערכת נושא, צבע ותנועה
-t-0516de21 = ערכת נושא, צבע ותנועה
+# pt: Tamanho da letra
+# tr: גודל המילים
+t-881ba71a = גודל המילים
+
+# pt: Tema, cor e tamanho
+# tr: ערכת נושא, צבע וגודל
+t-e0d02eeb = ערכת נושא, צבע וגודל
 
 # pt: Tocar ou pausar
 # tr: השמעה או השהיה
 t-7ccc577a = השמעה או השהיה
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: מגע, טקסט, ניגודיות, מיקוד ותנועה
+t-d8ac5c84 = מגע, טקסט, ניגודיות, מיקוד ותנועה
+
+# pt: Transição entre faixas
+# tr: מעבר בין רצועות
+t-62c23a03 = מעבר בין רצועות
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: גופן מחבילת ערכת הנושא לא נטען; משתמשים ב-Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = עצירה
 # tr: השהיה (Space)
 t-355a7a68 = השהיה (Space)
 
+# pt: Posição na música
+# tr: מיקום בשיר
+t-86a8e278 = מיקום בשיר
+
 # pt: Próxima (Ctrl →)
 # tr: הבאה (Ctrl →)
 t-646426fe = הבאה (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = השמעה (Space)
 # pt: Voltar
 # tr: חזרה
 t-f730f279 = חזרה
+
+# pt: Volume
+# tr: עוצמת קול
+t-74f576af = עוצמת קול
 
 # pt: abrir
 # tr: פתיחה
@@ -7676,10 +7724,6 @@ t-5d38f64b = ניקוי
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: כשהוא פעיל, הטלפון מתחבר באמצעות QR, מנגן את האוסף של המחשב, מבקש אלבומים, שולט בנגן ושומר את השירים שתבחר. אף מכשיר לא נכנס בלי אישור שלך, ולכל אחד יש הרשאות משלו.
 t-ce790c59 = כשהוא פעיל, הטלפון מתחבר באמצעות QR, מנגן את האוסף של המחשב, מבקש אלבומים, שולט בנגן ושומר את השירים שתבחר. אף מכשיר לא נכנס בלי אישור שלך, ולכל אחד יש הרשאות משלו.
-
-# pt: Ligado
-# tr: פעיל
-t-7488843b = פעיל
 
 # pt: Ligar a conexão
 # tr: הפעל את החיבור
@@ -8064,10 +8108,6 @@ t-2f63872e = חזרה
 # pt: Selecionar tudo
 # tr: בחר הכול
 t-b0a57ece = בחר הכול
-
-# pt: Volume
-# tr: עוצמת קול
-t-74f576af = עוצמת קול
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: אלבומים, אמנים, ז'אנרים, שירים, פלייליסטים
@@ -8617,6 +8657,10 @@ t-71065778 = השמעות
 # tr: השמעת התיקייה
 t-851585e5 = השמעת התיקייה
 
+# pt: Tocar {a0}
+# tr: נגן את {a0}
+t-42bfb2c9 = נגן את { $a0 }
+
 # pt: Trocar capa
 # tr: החלף עטיפה
 t-aff3a515 = החלף עטיפה
@@ -8829,6 +8873,14 @@ t-61074fb8 = עדיין לא ניתן לבדוק ברשת הזו
 # tr: עדיין לא נבדק בהפעלה הזו
 t-2c9de66c = עדיין לא נבדק בהפעלה הזו
 
+# pt: Alto contraste
+# tr: ניגודיות גבוהה
+t-26ee8720 = ניגודיות גבוהה
+
+# pt: Alvos maiores
+# tr: יעדים גדולים יותר
+t-cd7dc850 = יעדים גדולים יותר
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: בפתיחת רשימת הרצועות היא גוללת אל הרצועה המתנגנת. Ctrl+J עושה זאת בכל רגע
 t-bde69777 = בפתיחת רשימת הרצועות היא גוללת אל הרצועה המתנגנת. Ctrl+J עושה זאת בכל רגע
@@ -8937,6 +8989,10 @@ t-80d0b63b = פס
 # tr: סרגל ההשמעה
 t-34d6ff82 = סרגל ההשמעה
 
+# pt: Barra de rolagem larga
+# tr: פס גלילה רחב
+t-c821fdbe = פס גלילה רחב
+
 # pt: Barra de título do Windows
 # tr: סרגל הכותרת של Windows
 t-094018dc = סרגל הכותרת של Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = נקודה
 # pt: Botão parar
 # tr: כפתור עצירה
 t-61347135 = כפתור עצירה
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: לחצנים ושורות של 44 פיקסלים ומעלה גם עם העכבר
+t-3fde80b9 = לחצנים ושורות של 44 פיקסלים ומעלה גם עם העכבר
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: לחצנים גדולים יותר ושום דבר לא מוסתר מאחורי העכבר. במצב אוטומטי, נגיעה במסך מפעילה אותו והזזת העכבר מכבה
+t-b41c2c7b = לחצנים גדולים יותר ושום דבר לא מוסתר מאחורי העכבר. במצב אוטומטי, נגיעה במסך מפעילה אותו והזזת העכבר מכבה
 
 # pt: Busca que perdoa erros
 # tr: חיפוש שסולח על שגיאות הקלדה
@@ -9301,6 +9365,10 @@ t-f7ca18fb = מסנן
 # tr: מסנן {n}
 t-166c3c27 = מסנן { $n }
 
+# pt: Foco sempre visível
+# tr: המיקוד תמיד גלוי
+t-c6d72fd1 = המיקוד תמיד גלוי
+
 # pt: Fora de casa
 # tr: מחוץ לבית
 t-836c74aa = מחוץ לבית
@@ -9332,6 +9400,10 @@ t-403a87a9 = פועלים גם כשהאפליקציה ברקע · חלקם כב�
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: פועל: הטלפון יכול להגיע ישירות למחשב הזה, גם כשהספק מחלק את ה-IPv4 בין לקוחות
 t-3dd80ca9 = פועל: הטלפון יכול להגיע ישירות למחשב הזה, גם כשהספק מחלק את ה-IPv4 בין לקוחות
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: רקע וטקסט נקיים וקווי מתאר חזקים יותר, בכל ערכת נושא
+t-c7a068bb = רקע וטקסט נקיים וקווי מתאר חזקים יותר, בכל ערכת נושא
 
 # pt: Ganho
 # tr: הגבר
@@ -9445,6 +9517,10 @@ t-44273a93 = רשימת רצועות קומפקטית
 # tr: פח
 t-51e0bdc1 = פח
 
+# pt: Mais fácil de ver e de agarrar
+# tr: קל יותר לראות ולתפוס
+t-95f115fb = קל יותר לראות ולתפוס
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: יותר פריימים הופכים את התנועה לחלקה יותר וצורכים מעט יותר סוללה
 t-b5ea4add = יותר פריימים הופכים את התנועה לחלקה יותר וצורכים מעט יותר סוללה
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = מזעור לאזור ההודעות
 # pt: Modo exclusivo
 # tr: מצב בלעדי
 t-33eb18e2 = מצב בלעדי
+
+# pt: Modo toque
+# tr: מצב מגע
+t-0aa8b52a = מצב מגע
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: מציג את כל מה שיועבר, פריט אחר פריט, בלי לשנות דבר
@@ -9593,10 +9673,6 @@ t-c286c4a1 = שמות שיש בהם מפריד אבל הם אמן אחד (Simon 
 # tr: הערות
 t-f7e6fb46 = הערות
 
-# pt: Nunca
-# tr: אף פעם
-t-d8464a9a = אף פעם
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: לעולם לא נותן לשיא לעבור את המרבי, גם עם הגברה מוקדמת
 t-027fee1d = לעולם לא נותן לשיא לעבור את המרבי, גם עם הגברה מוקדמת
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = האפליקציה נסגרת והספרייה חוזרת למצב�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: הטלפון מתחבר, מנגן את האוסף של המחשב, מבקש אלבומים ושולט בנגן
 t-639a3f3d = הטלפון מתחבר, מנגן את האוסף של המחשב, מבקש אלבומים ושולט בנגן
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: המסגרת של הפקד שבשימוש מופיעה גם אחרי לחיצה, לא רק עם המקלדת
+t-21bf7c12 = המסגרת של הפקד שבשימוש מופיעה גם אחרי לחיצה, לא רק עם המקלדת
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: הלב ב"מתנגן עכשיו", בסרגל ובתפריט
@@ -9716,10 +9796,6 @@ t-e857d8d0 = איפה נשמרים האלבומים המסודרים
 # pt: Onde o som toca
 # tr: איפה הצליל מתנגן
 t-e804dfe4 = איפה הצליל מתנגן
-
-# pt: Opacidade
-# tr: שקיפות
-t-2f40c651 = שקיפות
 
 # pt: Organizar arquivos
 # tr: ארגון קבצים
@@ -9873,10 +9949,6 @@ t-2fe06f61 = בדיקה עכשיו
 # tr: בדיקת גרסאות חדשות בפתיחה
 t-a4657252 = בדיקת גרסאות חדשות בפתיחה
 
-# pt: Pré-amplificação
-# tr: הגברה מוקדמת
-t-f8ead167 = הגברה מוקדמת
-
 # pt: Pré-lançamento {v} disponível
 # tr: גרסה מקדימה {v} זמינה
 t-1ebec997 = גרסה מקדימה { $v } זמינה
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = סמל
 # tr: רק העטיפה
 t-04e70a32 = רק העטיפה
 
+# pt: Só as opções desta página
+# tr: רק האפשרויות בדף הזה
+t-c55a706f = רק האפשרויות בדף הזה
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: רק מודיע; הורדה והתקנה הן תמיד לפי בקשתכם
 t-93610bcc = רק מודיע; הורדה והתקנה הן תמיד לפי בקשתכם
@@ -10052,10 +10128,6 @@ t-e962fbb8 = תקף רק בפריסת עטיפה
 # pt: Tamanho da interface
 # tr: גודל הממשק
 t-fe568ae5 = גודל הממשק
-
-# pt: Tamanho da letra
-# tr: גודל המילים
-t-881ba71a = גודל המילים
 
 # pt: Tamanho do texto
 # tr: גודל הטקסט
@@ -10084,6 +10156,10 @@ t-02fe62f7 = הסרה
 # pt: Tirar da coleção
 # tr: הסרה מהאוסף
 t-a9869760 = הסרה מהאוסף
+
+# pt: Toque e mouse
+# tr: מגע ועכבר
+t-2d6e074d = מגע ועכבר
 
 # pt: Travar a posição
 # tr: נעילת המיקום
@@ -10161,6 +10237,10 @@ t-593040fc = V0 ו-V2: קצב משתנה (V0 הטוב ביותר); ברירת מ
 # tr: הצגה
 t-e4bb0022 = הצגה
 
+# pt: Ver melhor
+# tr: לראות טוב יותר
+t-a051f095 = לראות טוב יותר
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: גרסה {a0} · בנייה מחדש ב-Rust
 t-43ac7f0e = גרסה { $a0 } · בנייה מחדש ב-Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = חזור לזה
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: חזרה למסך, או פתיחה מחדש של האפליקציה, משאירה את הרשימה במקום שבו עצרתם
 t-7547e2ff = חזרה למסך, או פתיחה מחדש של האפליקציה, משאירה את הרשימה במקום שבו עצרתם
+
+# pt: Voltar ao padrão
+# tr: חזרה לברירת המחדל
+t-964f5ac7 = חזרה לברירת המחדל
 
 # pt: Voltar aos padrões
 # tr: איפוס לברירות המחדל
@@ -11936,6 +12020,10 @@ t-780ff338 = עדיין אין מה להשמיע בפלייליסט הזה
 # pt: Nenhuma faixa casa com as regras
 # tr: אף רצועה לא תואמת לכללים
 t-bc34f3ed = אף רצועה לא תואמת לכללים
+
+# pt: Nota {k} de 5
+# tr: דירוג {k} מתוך 5
+t-b7d6f028 = דירוג { $k } מתוך 5
 
 # pt: Nova lista inteligente aqui
 # tr: רשימה חכמה חדשה כאן

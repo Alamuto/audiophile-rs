@@ -5400,6 +5400,10 @@ t-18e91240 = 剪贴板为空。请复制 AutoEQ 的 ParametricEQ 或 GraphicEQ �
 # tr: 打开 AutoEQ 文件…
 t-e19e01ea = 打开 AutoEQ 文件…
 
+# pt: Acessibilidade
+# tr: 辅助功能
+t-87e1635f = 辅助功能
+
 # pt: Acústico
 # tr: 原声
 t-1a71ebec = 原声
@@ -5576,6 +5580,10 @@ t-4f91b7be = 橙色
 # tr: 通过独立程序提供歌词、资料、链接和下载
 t-b0ebe61a = 通过独立程序提供歌词、资料、链接和下载
 
+# pt: Ligado
+# tr: 已开启
+t-7488843b = 已开启
+
 # pt: Maior
 # tr: 更大
 t-90114a6b = 更大
@@ -5624,6 +5632,10 @@ t-58de2772 = 正常
 # tr: 新的艺人分隔符
 t-17e36570 = 新的艺人分隔符
 
+# pt: Nunca
+# tr: 从不
+t-d8464a9a = 从不
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: 无法打开文件：{e}
 t-c490d0fe = 无法打开文件：{ $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows 不允许写入这个文件夹：你可以听里面的内�
 # tr: Windows 未能开启 IPv6
 t-3d1f28ba = Windows 未能开启 IPv6
 
+# pt: O do Windows
+# tr: 跟随 Windows
+t-9d1df9e2 = 跟随 Windows
+
 # pt: O endereço precisa começar com https://
 # tr: 地址必须以 https:// 开头
 t-482c0ec8 = 地址必须以 https:// 开头
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = 新名称将在通道重新开启后生效
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: 播放时显示的内容、歌词和星级
 t-dc763a07 = 播放时显示的内容、歌词和星级
+
+# pt: Opacidade
+# tr: 不透明度
+t-2f40c651 = 不透明度
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: 包已创建。编辑 tokens.toml 并保存：应用会立即应用。
@@ -5728,6 +5748,10 @@ t-a4c58c67 = 平坦
 # tr: 例如：feat.  ·  ft.  ·  &  ·  ;  （如有需要，前后加空格）
 t-a38598b2 = 例如：feat.  ·  ft.  ·  &  ·  ;  （如有需要，前后加空格）
 
+# pt: Pré-amplificação
+# tr: 前置放大
+t-f8ead167 = 前置放大
+
 # pt: Próxima
 # tr: 下一首
 t-15b7d664 = 下一首
@@ -5752,17 +5776,33 @@ t-946e6a72 = 粉色
 # tr: 输出、过渡、音量均衡和均衡器
 t-4a19dac9 = 输出、过渡、音量均衡和均衡器
 
+# pt: Sempre
+# tr: 始终
+t-d1b5c8e1 = 始终
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: 主题、颜色与动效
-t-0516de21 = 主题、颜色与动效
+# pt: Tamanho da letra
+# tr: 歌词大小
+t-881ba71a = 歌词大小
+
+# pt: Tema, cor e tamanho
+# tr: 主题、颜色和大小
+t-e0d02eeb = 主题、颜色和大小
 
 # pt: Tocar ou pausar
 # tr: 播放或暂停
 t-7ccc577a = 播放或暂停
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: 触控、文字、对比度、焦点和动效
+t-d8ac5c84 = 触控、文字、对比度、焦点和动效
+
+# pt: Transição entre faixas
+# tr: 曲目间过渡
+t-62c23a03 = 曲目间过渡
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: 主题包中的一个字体未能加载；改用 Figtree。
@@ -7533,6 +7573,10 @@ t-35833fbb = 停止
 # tr: 暂停（空格）
 t-355a7a68 = 暂停（空格）
 
+# pt: Posição na música
+# tr: 歌曲播放位置
+t-86a8e278 = 歌曲播放位置
+
 # pt: Próxima (Ctrl →)
 # tr: 下一首 (Ctrl →)
 t-646426fe = 下一首 (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = 播放（空格）
 # pt: Voltar
 # tr: 返回
 t-f730f279 = 返回
+
+# pt: Volume
+# tr: 音量
+t-74f576af = 音量
 
 # pt: abrir
 # tr: 打开
@@ -7676,10 +7724,6 @@ t-5d38f64b = 清理
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: 开启后，手机可通过二维码配对，播放电脑的收藏，请求专辑，控制播放器，并保存你选择的音乐。未经允许，没有设备能接入，每台设备都有自己的权限。
 t-ce790c59 = 开启后，手机可通过二维码配对，播放电脑的收藏，请求专辑，控制播放器，并保存你选择的音乐。未经允许，没有设备能接入，每台设备都有自己的权限。
-
-# pt: Ligado
-# tr: 已开启
-t-7488843b = 已开启
 
 # pt: Ligar a conexão
 # tr: 开启连接
@@ -8064,10 +8108,6 @@ t-2f63872e = 重复播放
 # pt: Selecionar tudo
 # tr: 全选
 t-b0a57ece = 全选
-
-# pt: Volume
-# tr: 音量
-t-74f576af = 音量
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: 专辑、艺人、流派、歌曲、歌单
@@ -8617,6 +8657,10 @@ t-71065778 = 播放
 # tr: 播放文件夹
 t-851585e5 = 播放文件夹
 
+# pt: Tocar {a0}
+# tr: 播放 {a0}
+t-42bfb2c9 = 播放 { $a0 }
+
 # pt: Trocar capa
 # tr: 更换封面
 t-aff3a515 = 更换封面
@@ -8829,6 +8873,14 @@ t-61074fb8 = 在此网络中尚无法检查
 # tr: 本次会话尚未检查
 t-2c9de66c = 本次会话尚未检查
 
+# pt: Alto contraste
+# tr: 高对比度
+t-26ee8720 = 高对比度
+
+# pt: Alvos maiores
+# tr: 更大的点击区域
+t-cd7dc850 = 更大的点击区域
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: 打开歌曲列表时会滚动到正在播放的那首。Ctrl+J 可随时执行
 t-bde69777 = 打开歌曲列表时会滚动到正在播放的那首。Ctrl+J 可随时执行
@@ -8937,6 +8989,10 @@ t-80d0b63b = 条形
 # tr: 播放栏
 t-34d6ff82 = 播放栏
 
+# pt: Barra de rolagem larga
+# tr: 宽滚动条
+t-c821fdbe = 宽滚动条
+
 # pt: Barra de título do Windows
 # tr: Windows 标题栏
 t-094018dc = Windows 标题栏
@@ -8952,6 +9008,14 @@ t-29dbdc66 = 圆点
 # pt: Botão parar
 # tr: 停止按钮
 t-61347135 = 停止按钮
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: 使用鼠标时按钮和行也不小于 44 px
+t-3fde80b9 = 使用鼠标时按钮和行也不小于 44 px
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: 按钮更大，不再有需要鼠标悬停才显示的内容。自动模式下，触摸屏幕会开启，移动鼠标会关闭
+t-b41c2c7b = 按钮更大，不再有需要鼠标悬停才显示的内容。自动模式下，触摸屏幕会开启，移动鼠标会关闭
 
 # pt: Busca que perdoa erros
 # tr: 容错搜索
@@ -9301,6 +9365,10 @@ t-f7ca18fb = 滤波器
 # tr: 滤波器 {n}
 t-166c3c27 = 滤波器 { $n }
 
+# pt: Foco sempre visível
+# tr: 始终显示焦点
+t-c6d72fd1 = 始终显示焦点
+
 # pt: Fora de casa
 # tr: 外出
 t-836c74aa = 外出
@@ -9332,6 +9400,10 @@ t-403a87a9 = 应用在后台时也能使用 · 有些已被其他程序占用
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: 正常：即使运营商让多个用户共用 IPv4，手机也能直接连接这台电脑
 t-3dd80ca9 = 正常：即使运营商让多个用户共用 IPv4，手机也能直接连接这台电脑
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: 在任何主题下使用纯色背景和文字以及更明显的轮廓
+t-c7a068bb = 在任何主题下使用纯色背景和文字以及更明显的轮廓
 
 # pt: Ganho
 # tr: 增益
@@ -9445,6 +9517,10 @@ t-44273a93 = 紧凑的歌曲列表
 # tr: 回收站
 t-51e0bdc1 = 回收站
 
+# pt: Mais fácil de ver e de agarrar
+# tr: 更容易看清和拖动
+t-95f115fb = 更容易看清和拖动
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: 帧数越多，动画越流畅，也会多耗一点电量
 t-b5ea4add = 帧数越多，动画越流畅，也会多耗一点电量
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = 最小化到通知区域
 # pt: Modo exclusivo
 # tr: 独占模式
 t-33eb18e2 = 独占模式
+
+# pt: Modo toque
+# tr: 触控模式
+t-0aa8b52a = 触控模式
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: 逐项显示将导入的全部内容，不做任何更改
@@ -9593,10 +9673,6 @@ t-c286c4a1 = 含有分隔符但只是一位艺人的名称（Simon & Garfunkel�
 # tr: 备注
 t-f7e6fb46 = 备注
 
-# pt: Nunca
-# tr: 从不
-t-d8464a9a = 从不
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 即使有前置放大，峰值也绝不会超过上限
 t-027fee1d = 即使有前置放大，峰值也绝不会超过上限
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = 应用关闭后，音乐库将恢复为当天的状态。当前的�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: 手机配对，播放电脑的收藏，请求专辑并控制播放器
 t-639a3f3d = 手机配对，播放电脑的收藏，请求专辑并控制播放器
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: 正在使用的控件在点击后也显示轮廓，而不仅限于键盘操作
+t-21bf7c12 = 正在使用的控件在点击后也显示轮廓，而不仅限于键盘操作
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: “正在播放”、播放栏和菜单中的爱心
@@ -9716,10 +9796,6 @@ t-e857d8d0 = 整理好的专辑存放的位置
 # pt: Onde o som toca
 # tr: 声音播放的位置
 t-e804dfe4 = 声音播放的位置
-
-# pt: Opacidade
-# tr: 不透明度
-t-2f40c651 = 不透明度
 
 # pt: Organizar arquivos
 # tr: 整理文件
@@ -9873,10 +9949,6 @@ t-2fe06f61 = 立即检查
 # tr: 启动时检查新版本
 t-a4657252 = 启动时检查新版本
 
-# pt: Pré-amplificação
-# tr: 前置放大
-t-f8ead167 = 前置放大
-
 # pt: Pré-lançamento {v} disponível
 # tr: 预发布版 {v} 可用
 t-1ebec997 = 预发布版 { $v } 可用
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = 符号
 # tr: 仅封面
 t-04e70a32 = 仅封面
 
+# pt: Só as opções desta página
+# tr: 仅限本页的选项
+t-c55a706f = 仅限本页的选项
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 只会通知你；下载和安装始终由你决定
 t-93610bcc = 只会通知你；下载和安装始终由你决定
@@ -10052,10 +10128,6 @@ t-e962fbb8 = 仅在封面布局下生效
 # pt: Tamanho da interface
 # tr: 界面大小
 t-fe568ae5 = 界面大小
-
-# pt: Tamanho da letra
-# tr: 歌词大小
-t-881ba71a = 歌词大小
 
 # pt: Tamanho do texto
 # tr: 文字大小
@@ -10084,6 +10156,10 @@ t-02fe62f7 = 移除
 # pt: Tirar da coleção
 # tr: 从收藏中移除
 t-a9869760 = 从收藏中移除
+
+# pt: Toque e mouse
+# tr: 触控和鼠标
+t-2d6e074d = 触控和鼠标
 
 # pt: Travar a posição
 # tr: 锁定位置
@@ -10161,6 +10237,10 @@ t-593040fc = V0 和 V2：可变比特率（V0 最佳）；默认 { $q }
 # tr: 查看
 t-e4bb0022 = 查看
 
+# pt: Ver melhor
+# tr: 看得更清楚
+t-a051f095 = 看得更清楚
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 版本 {a0} · Rust 重构版
 t-43ac7f0e = 版本 { $a0 } · Rust 重构版
@@ -10196,6 +10276,10 @@ t-b9372e81 = 返回此项
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: 返回某个页面或重新打开应用时，列表会停留在你离开的位置
 t-7547e2ff = 返回某个页面或重新打开应用时，列表会停留在你离开的位置
+
+# pt: Voltar ao padrão
+# tr: 恢复默认
+t-964f5ac7 = 恢复默认
 
 # pt: Voltar aos padrões
 # tr: 恢复默认设置
@@ -11936,6 +12020,10 @@ t-780ff338 = 此歌单里还没有可播放的内容
 # pt: Nenhuma faixa casa com as regras
 # tr: 没有歌曲符合规则
 t-bc34f3ed = 没有歌曲符合规则
+
+# pt: Nota {k} de 5
+# tr: 评分 {k}/5
+t-b7d6f028 = 评分 { $k }/5
 
 # pt: Nova lista inteligente aqui
 # tr: 在此新建智能列表

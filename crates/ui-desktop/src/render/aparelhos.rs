@@ -162,7 +162,10 @@ impl Casca {
         let (texto, cor_p) = if !ligado {
             (tr!("Desligado").to_owned(), v.tenue())
         } else if conectados > 0 {
-            (plural(conectados, tr!("conectado"), tr!("conectados")), hsla(VERDE))
+            (
+                plural(conectados, tr!("conectado"), tr!("conectados")),
+                crate::acesso_ui::tom(VERDE),
+            )
         } else {
             (tr!("Ligado").to_owned(), v.ac())
         };
@@ -337,7 +340,7 @@ impl Casca {
                             .child(trf!("Ou digite o código · {a0}", a0 = validade(convite.vence))),
                     ),
             )
-            .child(div().flex().gap(px(8.0)).child(novo).child(copiar))
+            .child(div().flex().flex_wrap().gap(px(8.0)).child(novo).child(copiar))
             .child(ajuda);
         self.guia_alvo("ap_qr", c, v, cx)
     }
@@ -360,7 +363,7 @@ impl Casca {
             Estilo::Primario => (cor::misturar(v.acento, v.sobre, 0.10 * h), V::h(v.sobre), None),
             Estilo::Perigo => (
                 cor::misturar(v.p.surface_raised, t().tom_erro, 0.10 + 0.10 * h),
-                hsla(t().tom_erro),
+                crate::acesso_ui::tom(t().tom_erro),
                 Some(hsla(com_alfa(t().tom_erro, 0.4))),
             ),
             Estilo::Secundario => (
@@ -511,11 +514,11 @@ impl Casca {
         let (linha, cor_ponto) = match ap.estado {
             EstadoAparelho::Pendente => (
                 trf!("Quer parear · pediu {a0}", a0 = ha_quanto(ap.criado.max(0) as u64)),
-                Some(hsla(AMBAR)),
+                Some(crate::acesso_ui::tom(AMBAR)),
             ),
             EstadoAparelho::Revogado => (tr!("Revogado: não conecta mais").to_owned(), None),
             EstadoAparelho::Permitido => match (conectado, ap.visto) {
-                (Some(c), _) => (trf!("Conectado agora · {c}", c = c), Some(hsla(VERDE))),
+                (Some(c), _) => (trf!("Conectado agora · {c}", c = c), Some(crate::acesso_ui::tom(VERDE))),
                 (None, Some(t)) => (trf!("Visto {a0}", a0 = ha_quanto(t.max(0) as u64)), None),
                 (None, None) => (tr!("Ainda não conectou").to_owned(), None),
             },
@@ -635,7 +638,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(8.0))
-                    .child(ico("circle-alert", 16.0, hsla(AMBAR)))
+                    .child(ico("circle-alert", 16.0, crate::acesso_ui::tom(AMBAR)))
                     .child(tipo(div(), t().tipo.caption).flex_1().min_w_0().text_color(v.texto()).child(tr!(
                         "Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando."
                     ))),
@@ -739,7 +742,7 @@ impl Casca {
                         .rounded_full()
                         .bg(hsla(com_alfa(v.p.outline, 0.5)))
                         .child(div().h_full().w(relative(k)).rounded_full().bg(if completo {
-                            hsla(VERDE)
+                            crate::acesso_ui::tom(VERDE)
                         } else {
                             v.ac()
                         })),
@@ -1142,7 +1145,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(8.0))
-                    .child(ico(if vazia { "circle-alert" } else { "circle-check" }, 16.0, if vazia { hsla(AMBAR) } else { v.ac() }))
+                    .child(ico(if vazia { "circle-alert" } else { "circle-check" }, 16.0, if vazia { crate::acesso_ui::tom(AMBAR) } else { v.ac() }))
                     .child(tipo(div(), t().tipo.callout).flex_1().min_w_0().child(if vazia {
                         tr!("Nada escolhido: nada novo vai para o aparelho (o que já está lá fica).").to_owned()
                     } else {
@@ -1153,6 +1156,7 @@ impl Casca {
                 div()
                     .mt(px(16.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(8.0))
                     .child(cancelar)
@@ -1237,6 +1241,7 @@ impl Casca {
                 div()
                     .mt(px(16.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(8.0))
                     .child(voltar)

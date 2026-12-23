@@ -32,9 +32,9 @@ pub(super) const VERMELHO: Cor = [0.898, 0.282, 0.302, 1.0];
 
 pub(super) fn cor_tom(t: Tom, v: &V) -> Hsla {
     match t {
-        Tom::Bom => hsla(VERDE),
-        Tom::Andando => hsla(AMBAR),
-        Tom::Ruim => hsla(VERMELHO),
+        Tom::Bom => crate::acesso_ui::tom(VERDE),
+        Tom::Andando => crate::acesso_ui::tom(AMBAR),
+        Tom::Ruim => crate::acesso_ui::tom(VERMELHO),
         Tom::Neutro => v.tenue(),
     }
 }
@@ -218,7 +218,11 @@ impl Casca {
                     .bg(cor_ponto),
             );
         let ausente = sl.conectado() && self.motor.config().soulseek.ausente;
-        let cor_ponto = if ausente { hsla(AMBAR) } else { cor_ponto };
+        let cor_ponto = if ausente {
+            crate::acesso_ui::tom(AMBAR)
+        } else {
+            cor_ponto
+        };
         let ponto = if ausente {
             div().size(px(10.0)).flex_none().rounded_full().bg(cor_ponto)
         } else {
@@ -592,7 +596,7 @@ impl Casca {
         v: &V,
     ) -> Div {
         div()
-            .h(px(40.0))
+            .h(px(alvo(40.0)))
             .px(px(12.0))
             .rounded(px(t().raio.medium))
             .bg(hsla(v.p.surface_raised))
@@ -602,12 +606,7 @@ impl Casca {
             .items_center()
             .gap(px(8.0))
             .child(ico(icone, 16.0, v.tenue()))
-            .child(
-                div()
-                    .flex_1()
-                    .min_w_0()
-                    .child(Input::new(ent).appearance(false).bordered(false).cleanable(true)),
-            )
+            .child(div().flex_1().min_w_0().child(Entrada::nova(ent, v).limpavel()))
     }
 
     /// Estado vazio no meio da área: ícone num círculo, título, texto e um botão opcional.
@@ -1076,7 +1075,7 @@ impl Casca {
                             .flex()
                             .items_center()
                             .bg(v.ac_a(if sel { 0.22 } else { 0.10 }))
-                            .text_color(v.ac())
+                            .text_color(if sel { v.texto() } else { v.ac() })
                             .font_features(tnum())
                             .child(formatar_num(total as u64)),
                     )
@@ -1480,7 +1479,7 @@ impl Casca {
         let base = div()
             .id(("slsk_res", i))
             .w_full()
-            .h(px(ALTURA_RES))
+            .h(px(alvo(ALTURA_RES)))
             .px(px(12.0))
             .flex()
             .items_center()
@@ -1609,6 +1608,7 @@ impl Casca {
                             .w(px(66.0))
                             .flex_none()
                             .flex()
+                            .flex_wrap()
                             .justify_end()
                             .gap(px(6.0))
                             .child(navegar)
@@ -1672,7 +1672,7 @@ impl Casca {
                             .child(if privado {
                                 div()
                                     .id(("slsk_res_priv", i))
-                                    .child(ico("lock", 14.0, hsla(AMBAR)))
+                                    .child(ico("lock", 14.0, crate::acesso_ui::tom(AMBAR)))
                                     .tooltip(|w, cx| {
                                         Tooltip::new(tr!("Privado: o dono só libera para amigos dele")).build(w, cx)
                                     })
@@ -1722,13 +1722,11 @@ impl Casca {
             .flex()
             .items_center()
             .gap(px(8.0))
-            .child(
-                div()
-                    .size(px(8.0))
-                    .flex_none()
-                    .rounded_full()
-                    .bg(if vaga { hsla(VERDE) } else { hsla(AMBAR) }),
-            )
+            .child(div().size(px(8.0)).flex_none().rounded_full().bg(if vaga {
+                crate::acesso_ui::tom(VERDE)
+            } else {
+                crate::acesso_ui::tom(AMBAR)
+            }))
             .child(
                 div()
                     .min_w_0()
@@ -1752,9 +1750,13 @@ impl Casca {
     /// Ícone do estado de um download (na linha do resultado já pedido).
     fn selo_estado(e: &EstadoTransf, v: &V) -> Stateful<Div> {
         let (icone, cor_i, dica): (&str, Hsla, &'static str) = match e {
-            EstadoTransf::Concluida => ("check", hsla(VERDE), tr!("Já baixado")),
+            EstadoTransf::Concluida => ("check", crate::acesso_ui::tom(VERDE), tr!("Já baixado")),
             EstadoTransf::Transferindo => ("download", v.ac(), tr!("Baixando")),
-            EstadoTransf::Falhou(_) => ("circle-alert", hsla(VERMELHO), tr!("Falhou; veja em Downloads")),
+            EstadoTransf::Falhou(_) => (
+                "circle-alert",
+                crate::acesso_ui::tom(VERMELHO),
+                tr!("Falhou; veja em Downloads"),
+            ),
             EstadoTransf::Pausada => ("pause", v.fraco(), tr!("Pausado")),
             _ => ("clock", v.fraco(), tr!("Na fila")),
         };
@@ -1936,6 +1938,7 @@ impl Casca {
         });
         let barra = div()
             .flex()
+            .flex_wrap()
             .items_center()
             .gap(px(10.0))
             .child(
@@ -1947,7 +1950,7 @@ impl Casca {
             .child(
                 tipo(div(), t().tipo.caption)
                     .flex_1()
-                    .min_w_0()
+                    .min_w(px(140.0))
                     .truncate()
                     .text_color(v.fraco())
                     .font_features(tnum())
@@ -2053,8 +2056,8 @@ impl Casca {
             EstadoTransf::Pedindo => ("loader-circle", v.ac()),
             EstadoTransf::NaFila { .. } => ("clock", v.fraco()),
             EstadoTransf::Pausada => ("pause", v.fraco()),
-            EstadoTransf::Concluida => ("check", hsla(VERDE)),
-            EstadoTransf::Falhou(_) => ("circle-alert", hsla(VERMELHO)),
+            EstadoTransf::Concluida => ("check", crate::acesso_ui::tom(VERDE)),
+            EstadoTransf::Falhou(_) => ("circle-alert", crate::acesso_ui::tom(VERMELHO)),
         };
         let simbolo = if t.estado == EstadoTransf::Pedindo {
             Self::girando(16.0, v).into_any_element()
@@ -2174,9 +2177,9 @@ impl Casca {
                 Some(l) => {
                     let (icone, texto, porque, tom) = l.selo();
                     let cor = match tom {
-                        0 => hsla(VERDE),
-                        1 => hsla(crate::tokens::t().tom_aviso),
-                        2 => hsla(VERMELHO),
+                        0 => crate::acesso_ui::tom(VERDE),
+                        1 => crate::acesso_ui::tom(crate::tokens::t().tom_aviso),
+                        2 => crate::acesso_ui::tom(VERMELHO),
                         _ => v.tenue(),
                     };
                     div()
@@ -2259,7 +2262,7 @@ impl Casca {
                                 tipo(div(), crate::tokens::t().tipo.caption)
                                     .flex_none()
                                     .text_color(match t.estado {
-                                        EstadoTransf::Falhou(_) => hsla(VERMELHO),
+                                        EstadoTransf::Falhou(_) => crate::acesso_ui::tom(VERMELHO),
                                         _ => v.fraco(),
                                     })
                                     .font_features(tnum())
@@ -2425,9 +2428,9 @@ impl Casca {
                 } else {
                     tr!("Conectado")
                 },
-                hsla(VERDE),
+                crate::acesso_ui::tom(VERDE),
             ),
-            Some((1, _)) => (tr!("Ausente"), hsla(AMBAR)),
+            Some((1, _)) => (tr!("Ausente"), crate::acesso_ui::tom(AMBAR)),
             Some(_) => (tr!("Desconectado"), v.tenue()),
             None => (tr!("Status chegando…"), v.tenue()),
         };
@@ -2603,7 +2606,7 @@ impl Casca {
                 .flex()
                 .items_center()
                 .bg(hsla(com_alfa(VERMELHO, 0.14)))
-                .text_color(hsla(VERMELHO))
+                .text_color(crate::acesso_ui::tom(VERMELHO))
                 .child(txt)
         });
         div()
@@ -2626,7 +2629,7 @@ impl Casca {
                     .child(
                         div()
                             .flex_1()
-                            .min_w_0()
+                            .min_w(px(120.0))
                             .flex()
                             .flex_col()
                             .gap(px(4.0))
@@ -2651,8 +2654,10 @@ impl Casca {
                     )
                     .child(
                         div()
-                            .flex_none()
+                            .min_w_0()
                             .flex()
+                            .flex_wrap()
+                            .justify_end()
                             .items_center()
                             .gap(px(6.0))
                             .child(buscar)
@@ -2799,7 +2804,7 @@ impl Casca {
         div()
             .id(("slsk_pu", i))
             .w_full()
-            .h(px(ALTURA_PASTA))
+            .h(px(alvo(ALTURA_PASTA)))
             .pl(px(8.0 + 14.0 * nivel.min(8) as f32))
             .pr(px(10.0))
             .flex()
@@ -2910,9 +2915,13 @@ impl Casca {
                             )),
                     )
                     .when(trancada, |d| {
-                        d.child(tipo(div(), t().tipo.caption).text_color(hsla(AMBAR)).child(tr!(
-                            "Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado."
-                        )))
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .text_color(crate::acesso_ui::tom(AMBAR))
+                                .child(tr!(
+                                    "Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado."
+                                )),
+                        )
                     }),
             )
             .child(baixar);
@@ -3007,7 +3016,7 @@ impl Casca {
         div()
             .id(("slsk_au", ai))
             .w_full()
-            .h(px(ALTURA_ARQ))
+            .h(px(alvo(ALTURA_ARQ)))
             .px(px(10.0))
             .flex()
             .items_center()
@@ -3123,6 +3132,7 @@ impl Casca {
                 div()
                     .mt(px(22.0))
                     .flex()
+                    .flex_wrap()
                     .gap(px(10.0))
                     .child(trocar)
                     .child(div().flex_1())
@@ -3287,6 +3297,7 @@ impl Casca {
                 div()
                     .mt(px(22.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(porta)
@@ -3298,8 +3309,8 @@ impl Casca {
 
 fn cor_status(st: u32, v: &V) -> Hsla {
     match st {
-        2 => hsla(VERDE),
-        1 => hsla(AMBAR),
+        2 => crate::acesso_ui::tom(VERDE),
+        1 => crate::acesso_ui::tom(AMBAR),
         _ => v.tenue(),
     }
 }

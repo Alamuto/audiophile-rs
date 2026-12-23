@@ -768,7 +768,9 @@ impl Casca {
         let f = c.faixas[fi].clone();
         let a = &c.albuns[f.album_idx];
         // com pouca altura (janela mínima, aviso aberto) a capa encolhe até 160; se nem assim couber, a página rola
-        let lado = (altura - 330.0).clamp(160.0, 460.0).min(largura - 260.0);
+        let lado = (altura - 330.0)
+            .clamp(160.0, 460.0)
+            .min(largura - 72.0 - 188.0 * crate::tokens::escala().max(1.35));
         let k = self.v("desc_troca", 1.0);
         let dir = self.descobrir.direcao;
         let dur = f.duracao_ms as f64 / 1000.0;
@@ -957,6 +959,7 @@ impl Casca {
         });
         let capa = div()
             .id("desc_capa")
+            .botao_a11y(tr!("Tocar ou pausar"))
             .relative()
             .cursor_pointer()
             .rounded(px(t().raio.large))
@@ -1022,6 +1025,7 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.title1)
                             .line_clamp(2)
+                            .text_ellipsis()
                             .child(f.titulo_ou_arquivo().to_owned()),
                     )
                     .child(
@@ -1045,9 +1049,9 @@ impl Casca {
             .items_center()
             .justify_center()
             .gap(px(36.0))
-            .child(navegar)
+            .child(navegar.flex_none())
             .child(cartao)
-            .child(acoes)
+            .child(acoes.flex_none())
             .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
                 // a roda sobre o palco troca a faixa (não rola a página)
                 cx.stop_propagation();
@@ -1120,6 +1124,7 @@ pub(super) fn cartao_categoria(nome: &str, sub: Option<&str>, icone: &'static st
                 .left(px(16.0))
                 .right(px(64.0))
                 .line_clamp(2)
+                .text_ellipsis()
                 .text_color(hsla(texto))
                 .child(nome.to_owned()),
         )

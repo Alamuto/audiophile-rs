@@ -628,11 +628,15 @@ pub struct Casca {
     pub ordens_lateral: Option<Arc<crate::render::lateral::OrdensLateral>>,
     /// A largura da tabela de faixas desenhada agora: diz quantas colunas cabem.
     pub largura_tabela: f32,
+    /// A página é baixa (a janela mínima): os cabeçalhos das listas encolhem para sobrar lugar para as linhas.
+    pub pagina_baixa: bool,
+    /// A largura que cada seletor de segmentos teve no último quadro.
+    pub larguras_seg: HashMap<&'static str, Rc<Cell<f32>>>,
     /// Onde está cada fixado na coleção: (tipo de artista, os fixados, índices).
     pub fixados_lateral: Option<(TipoArtista, Vec<String>, Vec<Option<usize>>)>,
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
-    /// a barra de rolagem que está sendo arrastada (chave da rolagem)
-    pub rolagem_agarrada: Option<&'static str>,
+    /// Modo toque, alto contraste e teclado na tela (acesso_ui.rs).
+    pub acesso: crate::acesso_ui::Estado,
     /// prateleiras da página Início (refeitas quando a coleção muda ou vira o dia)
     pub prateleiras: Option<Rc<crate::render::Prateleiras>>,
     /// rolagens lidas da sessão, aplicadas quando cada lista aparece pela primeira vez
@@ -702,7 +706,7 @@ pub struct Casca {
     /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
     pub mini_topo: Option<bool>,
     /// Formato do mini já aplicado à janela (true: capa).
-    pub mini_formato: Option<bool>,
+    pub mini_formato: Option<(bool, bool)>,
     /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
     /// R8.9: o visualizador é uma ilha (`ilhas::Visualizador`); a casca só diz onde e como
     pub vis_estado: crate::ilhas::VisCompartilhado,
@@ -1078,7 +1082,12 @@ impl Casca {
         let contagens = motor.contagens().unwrap_or_default();
         let inst = player.instantaneo();
         let acento = t().acento_padrao;
-        let lab = cor::oklab(acento);
+        // já legível no tema em que o app abre
+        let lab = cor::oklab(cor::legivel(
+            acento,
+            crate::acesso_ui::pior_superficie(&papeis),
+            crate::acesso_ui::minimo_do_texto(),
+        ));
         let mut molas = HashMap::new();
         for (i, v) in lab.iter().enumerate() {
             molas.insert(format!("acento{i}"), Mola::de("gentle", *v));
@@ -1208,6 +1217,8 @@ impl Casca {
             vistas: Vistas::default(),
             ordens_lateral: None,
             largura_tabela: f32::MAX,
+            pagina_baixa: false,
+            larguras_seg: HashMap::new(),
             fixados_lateral: None,
             rolagens_salvas: if cfg.vista.lembrar_rolagem {
                 sessao.rolagens.clone()
@@ -1218,7 +1229,7 @@ impl Casca {
             sel_faixas: std::collections::BTreeSet::new(),
             ancora_sel: None,
             rolagens: HashMap::new(),
-            rolagem_agarrada: None,
+            acesso: crate::acesso_ui::Estado::novo(cx),
             prateleiras: None,
             capas_lru,
             grades: HashMap::new(),
@@ -1694,6 +1705,12 @@ impl Casca {
         self.tocar_som(Som::Enviado);
     }
 
+    /// Relê o movimento reduzido da configuração.
+    pub fn reler_movimento(&mut self, cx: &App) {
+        self.movimento = self.motor.config().interface.reduzir_movimento.clone();
+        self.reduzido = self.calcular_reduzido(cx);
+    }
+
     fn calcular_reduzido(&self, cx: &App) -> bool {
         match self.movimento.as_str() {
             "sim" => true,
@@ -1704,7 +1721,7 @@ impl Casca {
 
     pub fn papeis_do_modo(m: ModoTema, window: &Window) -> Papeis {
         let tk = t();
-        match m {
+        crate::acesso_ui::papeis(match m {
             ModoTema::Escuro => tk.escuro,
             ModoTema::Claro => tk.claro,
             ModoTema::Preto => tk.preto,
@@ -1712,7 +1729,7 @@ impl Casca {
                 gpui_kit::WindowAppearance::Light | gpui_kit::WindowAppearance::VibrantLight => tk.claro,
                 _ => tk.escuro,
             },
-        }
+        })
     }
 
     // ------------------------------------------------------------------ molas
@@ -1774,7 +1791,11 @@ impl Casca {
 
     fn mudar_acento(&mut self, base: Cor) {
         // legível sobre a superfície do tema de destino (WCAG AA para texto)
-        let alvo = cor::legivel(base, self.papeis_para.surface, t().contraste_texto);
+        let alvo = cor::legivel(
+            base,
+            crate::acesso_ui::pior_superficie(&self.papeis_para),
+            crate::acesso_ui::minimo_do_texto(),
+        );
         self.acento_alvo = base;
         let lab = cor::oklab(alvo);
         for (i, v) in lab.iter().enumerate() {

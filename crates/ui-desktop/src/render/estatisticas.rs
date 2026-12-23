@@ -179,12 +179,7 @@ impl Casca {
                         .font_features(tnum())
                         .child(formatar_num(u64::from(valor))),
                 )
-                .child(
-                    tipo(div(), t().tipo.caption)
-                        .truncate()
-                        .text_color(v.fraco())
-                        .child(rotulo),
-                )
+                .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(rotulo))
         };
         let dias = if c.dias_seguidos == 1 {
             tr!("dia seguido")

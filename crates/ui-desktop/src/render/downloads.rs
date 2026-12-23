@@ -73,7 +73,7 @@ impl Casca {
             algum = true;
             col = col.child(
                 faixa(t().tom_aviso)
-                    .child(ico("hard-drive", 16.0, hsla(t().tom_aviso)))
+                    .child(ico("hard-drive", 16.0, crate::acesso_ui::tom(t().tom_aviso)))
                     .child(tipo(div(), t().tipo.callout).flex_1().child(trf!(
                         "Só restam {a0} no disco dos downloads",
                         a0 = crate::slsk_ui::bytes(n)
@@ -144,6 +144,7 @@ impl Casca {
                 div()
                     .mt(px(24.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(cancelar)

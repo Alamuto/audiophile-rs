@@ -1146,7 +1146,7 @@ impl Casca {
                         .child(ico(
                             if banido { "ban" } else { "eye-off" },
                             15.0,
-                            hsla(super::slsk::VERMELHO),
+                            crate::acesso_ui::tom(super::slsk::VERMELHO),
                         )),
                 )
                 .child(

@@ -19,6 +19,7 @@ use crate::sons::Som;
 pub enum Secao {
     #[default]
     Aparencia,
+    Acessibilidade,
     Colecao,
     Reproducao,
     Tocando,
@@ -34,8 +35,9 @@ pub enum Secao {
 }
 
 impl Secao {
-    pub const TODAS: [Secao; 12] = [
+    pub const TODAS: [Secao; 13] = [
         Secao::Aparencia,
+        Secao::Acessibilidade,
         Secao::Colecao,
         Secao::Reproducao,
         Secao::Tocando,
@@ -52,6 +54,7 @@ impl Secao {
     pub fn nome(self) -> &'static str {
         match self {
             Secao::Aparencia => tr!("Aparência"),
+            Secao::Acessibilidade => tr!("Acessibilidade"),
             Secao::Colecao => tr!("Coleção"),
             Secao::Reproducao => tr!("Reprodução"),
             Secao::Tocando => tr!("Tocando agora"),
@@ -69,6 +72,7 @@ impl Secao {
     pub fn icone(self) -> &'static str {
         match self {
             Secao::Aparencia => "palette",
+            Secao::Acessibilidade => "accessibility",
             Secao::Colecao => "library",
             Secao::Reproducao => "sliders-horizontal",
             Secao::Tocando => "audio-lines",
@@ -85,7 +89,8 @@ impl Secao {
 
     pub fn resumo(self) -> &'static str {
         match self {
-            Secao::Aparencia => tr!("Tema, cor e movimento"),
+            Secao::Aparencia => tr!("Tema, cor e tamanho"),
+            Secao::Acessibilidade => tr!("Toque, texto, contraste, foco e movimento"),
             Secao::Colecao => tr!("Pastas, artistas e telas"),
             Secao::Reproducao => tr!("Saída, transições, volume igual e equalizador"),
             Secao::Tocando => tr!("O que aparece enquanto toca, letras e estrelas"),
@@ -129,6 +134,10 @@ pub enum Chave {
     MiniSempreMusica,
     BarrasGrossas,
     Visualizador,
+    /// `[acessibilidade]`
+    FocoSempre,
+    AlvosMaiores,
+    BarraLarga,
     /// Coluna visível na lista de faixas (chave de `COLUNAS`).
     Coluna(&'static str),
     /// Tela da coleção visível na lateral (`albuns`, `artistas`…).
@@ -170,6 +179,9 @@ impl Chave {
             Chave::MiniSempreMusica => c.tocando.mini_sempre_musica,
             Chave::BarrasGrossas => c.interface.barras_grossas,
             Chave::Visualizador => c.interface.visualizador,
+            Chave::FocoSempre => c.acessibilidade.foco_sempre,
+            Chave::AlvosMaiores => c.acessibilidade.alvos_maiores,
+            Chave::BarraLarga => c.acessibilidade.barra_larga,
             Chave::Coluna(k) => c.vista.colunas_faixas.iter().any(|x| x == k),
             Chave::Tela(t) => !c.interface.telas_ocultas.iter().any(|x| x == t),
             Chave::Esteira(k) => esteira_bool(&mut c.esteira.clone(), k).is_some_and(|b| *b),
@@ -210,6 +222,9 @@ impl Chave {
             Chave::MiniSempreMusica => c.tocando.mini_sempre_musica = v,
             Chave::BarrasGrossas => c.interface.barras_grossas = v,
             Chave::Visualizador => c.interface.visualizador = v,
+            Chave::FocoSempre => c.acessibilidade.foco_sempre = v,
+            Chave::AlvosMaiores => c.acessibilidade.alvos_maiores = v,
+            Chave::BarraLarga => c.acessibilidade.barra_larga = v,
             Chave::Coluna(k) => {
                 c.vista.colunas_faixas.retain(|x| x != k);
                 if v {
@@ -307,6 +322,17 @@ impl Ajuste {
             }
             Ajuste::LetraTamanho => c.tocando.letra_tamanho = v,
             Ajuste::MiniOpacidade => c.tocando.mini_opacidade = v,
+        }
+    }
+
+    /// O nome para o leitor de tela.
+    pub fn nome(self) -> String {
+        match self {
+            Ajuste::Crossfade => tr!("Transição entre faixas").into(),
+            Ajuste::Preamp => tr!("Pré-amplificação").into(),
+            Ajuste::Banda(i) => format!("{} Hz", BANDAS.get(i).copied().unwrap_or_default()),
+            Ajuste::LetraTamanho => tr!("Tamanho da letra").into(),
+            Ajuste::MiniOpacidade => tr!("Opacidade").into(),
         }
     }
 
@@ -663,6 +689,12 @@ pub enum AcaoConfig {
     /// `""` (o do tema), `"sistema"` ou `"#RRGGBB"`.
     Acento(String),
     TamanhoTexto(f32),
+    /// `auto`, `sempre` ou `nunca`.
+    ModoToque(&'static str),
+    /// `sistema`, `sim` ou `nao`.
+    AltoContraste(&'static str),
+    /// Tudo da seção Acessibilidade como veio de fábrica.
+    AcessibilidadePadrao,
     /// Retorno R9, item 20: `auto` ou a porcentagem.
     TamanhoInterface(String),
     /// R7.12: menu de idiomas e a escolha (`sistema` ou um código de `i18n::IDIOMAS`).
@@ -721,11 +753,26 @@ pub const ZOOMS: [(&str, &str); 6] = [
     ("150%", "150"),
 ];
 
-pub const TAMANHOS: [(&str, f32); 4] = [
+pub const TAMANHOS: [(&str, f32); 7] = [
     (tr_chave!("Menor"), 0.9),
     (tr_chave!("Normal"), 1.0),
     (tr_chave!("Maior"), 1.1),
     (tr_chave!("Grande"), 1.2),
+    ("140%", 1.4),
+    ("170%", 1.7),
+    ("200%", 2.0),
+];
+
+/// Modo toque e alto contraste: o rótulo e o valor gravado.
+pub const MODOS_TOQUE: [(&str, &str); 3] = [
+    (tr_chave!("Automático"), "auto"),
+    (tr_chave!("Sempre"), "sempre"),
+    (tr_chave!("Nunca"), "nunca"),
+];
+pub const CONTRASTES: [(&str, &str); 3] = [
+    (tr_chave!("O do Windows"), "sistema"),
+    (tr_chave!("Ligado"), "sim"),
+    (tr_chave!("Desligado"), "nao"),
 ];
 
 /// O nome de um idioma para os menus: no próprio idioma; `sistema` diz qual o sistema escolheu.
@@ -1290,12 +1337,33 @@ impl Casca {
             }
             AcaoConfig::TamanhoInterface(k) => {
                 let _ = self.motor.mudar_config(|c| c.interface.tamanho = k.clone());
-                crate::zoom::reaplicar(k, self.hwnd);
+                crate::zoom::reaplicar(k, self.motor.config().interface.tamanho_texto, self.hwnd);
             }
             AcaoConfig::TamanhoTexto(k) => {
                 let k = *k;
                 let _ = self.motor.mudar_config(|c| c.interface.tamanho_texto = k);
-                self.recarregar_visual(window, cx);
+                self.reaplicar_tamanhos(window, cx);
+            }
+            AcaoConfig::ModoToque(k) => {
+                let k = (*k).to_owned();
+                let _ = self.motor.mudar_config(|c| c.acessibilidade.toque = k);
+            }
+            AcaoConfig::AltoContraste(k) => {
+                let k = (*k).to_owned();
+                let _ = self.motor.mudar_config(|c| c.acessibilidade.alto_contraste = k);
+                self.acesso.reler_windows();
+            }
+            AcaoConfig::AcessibilidadePadrao => {
+                let _ = self.motor.mudar_config(|c| {
+                    let fabrica = engine::config::Interface::default();
+                    c.acessibilidade = Default::default();
+                    c.interface.tamanho_texto = fabrica.tamanho_texto;
+                    c.interface.reduzir_movimento = fabrica.reduzir_movimento;
+                });
+                self.acesso.reler_windows();
+                self.reler_movimento(cx);
+                self.reaplicar_tamanhos(window, cx);
+                self.tocar_som(Som::Chegou);
             }
             AcaoConfig::Pacote(nome) => self.trocar_pacote(nome.clone(), window, cx),
             AcaoConfig::MenuPacote => {
@@ -1413,6 +1481,13 @@ impl Casca {
         crate::pacote::definir(dir);
         self.pacotes_vistos.0 = None;
         self.tocar_som(Som::Chegou);
+        self.recarregar_visual(window, cx);
+    }
+
+    /// O tamanho do texto mudou: as letras pelos tokens, e o que passa de 140% pela escala da interface.
+    fn reaplicar_tamanhos(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let c = self.motor.config();
+        crate::zoom::reaplicar(&c.interface.tamanho, c.interface.tamanho_texto, self.hwnd);
         self.recarregar_visual(window, cx);
     }
 

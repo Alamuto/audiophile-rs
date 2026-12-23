@@ -5400,6 +5400,10 @@ t-18e91240 = クリップボードが空です。AutoEQのParametricEQまたはG
 # tr: AutoEQのファイルを開く…
 t-e19e01ea = AutoEQのファイルを開く…
 
+# pt: Acessibilidade
+# tr: アクセシビリティ
+t-87e1635f = アクセシビリティ
+
 # pt: Acústico
 # tr: アコースティック
 t-1a71ebec = アコースティック
@@ -5576,6 +5580,10 @@ t-4f91b7be = オレンジ
 # tr: 別プログラムによる歌詞、データ、リンク、ダウンロード
 t-b0ebe61a = 別プログラムによる歌詞、データ、リンク、ダウンロード
 
+# pt: Ligado
+# tr: オン
+t-7488843b = オン
+
 # pt: Maior
 # tr: 大きく
 t-90114a6b = 大きく
@@ -5624,6 +5632,10 @@ t-58de2772 = 標準
 # tr: 新しいアーティスト区切り文字
 t-17e36570 = 新しいアーティスト区切り文字
 
+# pt: Nunca
+# tr: しない
+t-d8464a9a = しない
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: ファイルを開けませんでした: {e}
 t-c490d0fe = ファイルを開けませんでした: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows がこのフォルダーへの書き込みを許可して�
 # tr: WindowsがIPv6をオンにしませんでした
 t-3d1f28ba = WindowsがIPv6をオンにしませんでした
 
+# pt: O do Windows
+# tr: Windows に合わせる
+t-9d1df9e2 = Windows に合わせる
+
 # pt: O endereço precisa começar com https://
 # tr: アドレスはhttps://で始まる必要があります
 t-482c0ec8 = アドレスはhttps://で始まる必要があります
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = 新しい名前はチャンネルを再起動すると反映され�
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: 再生中の表示、歌詞、星評価
 t-dc763a07 = 再生中の表示、歌詞、星評価
+
+# pt: Opacidade
+# tr: 不透明度
+t-2f40c651 = 不透明度
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: パックを作成しました。tokens.tomlを編集して保存すると、アプリがすぐに反映します。
@@ -5728,6 +5748,10 @@ t-a4c58c67 = フラット
 # tr: 例: feat.  ·  ft.  ·  &  ·  ;  (必要なら前後にスペースを入れます)
 t-a38598b2 = 例: feat.  ·  ft.  ·  &  ·  ;  (必要なら前後にスペースを入れます)
 
+# pt: Pré-amplificação
+# tr: プリアンプ
+t-f8ead167 = プリアンプ
+
 # pt: Próxima
 # tr: 次へ
 t-15b7d664 = 次へ
@@ -5752,17 +5776,33 @@ t-946e6a72 = ピンク
 # tr: 出力、トランジション、音量の均一化、イコライザー
 t-4a19dac9 = 出力、トランジション、音量の均一化、イコライザー
 
+# pt: Sempre
+# tr: 常に
+t-d1b5c8e1 = 常に
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: テーマ、色、モーション
-t-0516de21 = テーマ、色、モーション
+# pt: Tamanho da letra
+# tr: 歌詞のサイズ
+t-881ba71a = 歌詞のサイズ
+
+# pt: Tema, cor e tamanho
+# tr: テーマ、色、サイズ
+t-e0d02eeb = テーマ、色、サイズ
 
 # pt: Tocar ou pausar
 # tr: 再生/一時停止
 t-7ccc577a = 再生/一時停止
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: タッチ、文字、コントラスト、フォーカス、動き
+t-d8ac5c84 = タッチ、文字、コントラスト、フォーカス、動き
+
+# pt: Transição entre faixas
+# tr: 曲間のクロスフェード
+t-62c23a03 = 曲間のクロスフェード
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: テーマパックのフォントを読み込めなかったため、Figtreeを使用します。
@@ -7533,6 +7573,10 @@ t-35833fbb = 停止
 # tr: 一時停止 (Space)
 t-355a7a68 = 一時停止 (Space)
 
+# pt: Posição na música
+# tr: 曲の再生位置
+t-86a8e278 = 曲の再生位置
+
 # pt: Próxima (Ctrl →)
 # tr: 次へ (Ctrl →)
 t-646426fe = 次へ (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = 再生 (Space)
 # pt: Voltar
 # tr: 戻る
 t-f730f279 = 戻る
+
+# pt: Volume
+# tr: 音量
+t-74f576af = 音量
 
 # pt: abrir
 # tr: 開く
@@ -7676,10 +7724,6 @@ t-5d38f64b = クリーンアップ
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: オンにすると、スマホは QR でペアリングし、PC のコレクションを再生し、アルバムをリクエストし、プレーヤーを操作し、選んだ曲を保存できます。許可しないデバイスは接続できず、各デバイスには個別の権限があります。
 t-ce790c59 = オンにすると、スマホは QR でペアリングし、PC のコレクションを再生し、アルバムをリクエストし、プレーヤーを操作し、選んだ曲を保存できます。許可しないデバイスは接続できず、各デバイスには個別の権限があります。
-
-# pt: Ligado
-# tr: オン
-t-7488843b = オン
 
 # pt: Ligar a conexão
 # tr: 接続をオンにする
@@ -8064,10 +8108,6 @@ t-2f63872e = リピート
 # pt: Selecionar tudo
 # tr: すべて選択
 t-b0a57ece = すべて選択
-
-# pt: Volume
-# tr: 音量
-t-74f576af = 音量
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: アルバム、アーティスト、ジャンル、曲、プレイリスト
@@ -8617,6 +8657,10 @@ t-71065778 = 再生回数
 # tr: フォルダーを再生
 t-851585e5 = フォルダーを再生
 
+# pt: Tocar {a0}
+# tr: {a0} を再生
+t-42bfb2c9 = { $a0 } を再生
+
 # pt: Trocar capa
 # tr: カバーを変更
 t-aff3a515 = カバーを変更
@@ -8829,6 +8873,14 @@ t-61074fb8 = このネットワークではまだ確認できません
 # tr: このセッションではまだ確認していません
 t-2c9de66c = このセッションではまだ確認していません
 
+# pt: Alto contraste
+# tr: ハイコントラスト
+t-26ee8720 = ハイコントラスト
+
+# pt: Alvos maiores
+# tr: 大きめの操作領域
+t-cd7dc850 = 大きめの操作領域
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: 曲リストを開くと再生中の曲までスクロールします。Ctrl+Jでいつでも実行できます
 t-bde69777 = 曲リストを開くと再生中の曲までスクロールします。Ctrl+Jでいつでも実行できます
@@ -8937,6 +8989,10 @@ t-80d0b63b = バー
 # tr: 再生バー
 t-34d6ff82 = 再生バー
 
+# pt: Barra de rolagem larga
+# tr: 幅の広いスクロールバー
+t-c821fdbe = 幅の広いスクロールバー
+
 # pt: Barra de título do Windows
 # tr: Windowsのタイトルバー
 t-094018dc = Windowsのタイトルバー
@@ -8952,6 +9008,14 @@ t-29dbdc66 = ドット
 # pt: Botão parar
 # tr: 停止ボタン
 t-61347135 = 停止ボタン
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: マウスでもボタンと行を 44 px 以上にします
+t-3fde80b9 = マウスでもボタンと行を 44 px 以上にします
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: ボタンを大きくし、マウスを重ねないと出ないものも表示します。自動では、画面に触れるとオン、マウスを動かすとオフになります
+t-b41c2c7b = ボタンを大きくし、マウスを重ねないと出ないものも表示します。自動では、画面に触れるとオン、マウスを動かすとオフになります
 
 # pt: Busca que perdoa erros
 # tr: 打ち間違いに強い検索
@@ -9301,6 +9365,10 @@ t-f7ca18fb = フィルター
 # tr: フィルター {n}
 t-166c3c27 = フィルター { $n }
 
+# pt: Foco sempre visível
+# tr: フォーカスを常に表示
+t-c6d72fd1 = フォーカスを常に表示
+
 # pt: Fora de casa
 # tr: 外出先
 t-836c74aa = 外出先
@@ -9332,6 +9400,10 @@ t-403a87a9 = アプリがバックグラウンドでも動作します · 一部
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: 動作中：事業者がIPv4を利用者間で共有していても、スマホはこのPCに直接つながります
 t-3dd80ca9 = 動作中：事業者がIPv4を利用者間で共有していても、スマホはこのPCに直接つながります
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: どのテーマでも、純色の背景と文字、はっきりした輪郭にします
+t-c7a068bb = どのテーマでも、純色の背景と文字、はっきりした輪郭にします
 
 # pt: Ganho
 # tr: ゲイン
@@ -9445,6 +9517,10 @@ t-44273a93 = コンパクトな曲リスト
 # tr: ごみ箱
 t-51e0bdc1 = ごみ箱
 
+# pt: Mais fácil de ver e de agarrar
+# tr: 見やすく、つかみやすくなります
+t-95f115fb = 見やすく、つかみやすくなります
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: フレーム数を増やすと動きが滑らかになり、バッテリーを少し多く消費します
 t-b5ea4add = フレーム数を増やすと動きが滑らかになり、バッテリーを少し多く消費します
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = 通知領域に最小化
 # pt: Modo exclusivo
 # tr: 排他モード
 t-33eb18e2 = 排他モード
+
+# pt: Modo toque
+# tr: タッチモード
+t-0aa8b52a = タッチモード
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: 何も変更せずに、取り込まれる内容を項目ごとにすべて表示します
@@ -9593,10 +9673,6 @@ t-c286c4a1 = 区切り文字を含むが1人のアーティストである名前
 # tr: 評価
 t-f7e6fb46 = 評価
 
-# pt: Nunca
-# tr: しない
-t-d8464a9a = しない
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: プリアンプを使っても、ピークが上限を超えないようにします
 t-027fee1d = プリアンプを使っても、ピークが上限を超えないようにします
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = アプリが閉じ、ライブラリはこの日の状態に戻り�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: スマホはペアリングし、PC のコレクションを再生し、アルバムをリクエストし、プレーヤーを操作します
 t-639a3f3d = スマホはペアリングし、PC のコレクションを再生し、アルバムをリクエストし、プレーヤーを操作します
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: 使用中の項目の枠を、キーボードだけでなくクリックの後にも表示します
+t-21bf7c12 = 使用中の項目の枠を、キーボードだけでなくクリックの後にも表示します
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: 再生中、バー、メニューのハート
@@ -9716,10 +9796,6 @@ t-e857d8d0 = 整理済みアルバムの保存先
 # pt: Onde o som toca
 # tr: 音の出力先
 t-e804dfe4 = 音の出力先
-
-# pt: Opacidade
-# tr: 不透明度
-t-2f40c651 = 不透明度
 
 # pt: Organizar arquivos
 # tr: ファイルを整理
@@ -9873,10 +9949,6 @@ t-2fe06f61 = 今すぐ確認
 # tr: 起動時に新しいバージョンを確認
 t-a4657252 = 起動時に新しいバージョンを確認
 
-# pt: Pré-amplificação
-# tr: プリアンプ
-t-f8ead167 = プリアンプ
-
 # pt: Pré-lançamento {v} disponível
 # tr: プレリリース{v}が利用可能です
 t-1ebec997 = プレリリース{ $v }が利用可能です
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = シンボル
 # tr: カバーのみ
 t-04e70a32 = カバーのみ
 
+# pt: Só as opções desta página
+# tr: このページの設定だけ
+t-c55a706f = このページの設定だけ
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 通知のみ。ダウンロードとインストールは常にあなたが操作します
 t-93610bcc = 通知のみ。ダウンロードとインストールは常にあなたが操作します
@@ -10052,10 +10128,6 @@ t-e962fbb8 = ジャケット形式でのみ有効
 # pt: Tamanho da interface
 # tr: インターフェースの大きさ
 t-fe568ae5 = インターフェースの大きさ
-
-# pt: Tamanho da letra
-# tr: 歌詞のサイズ
-t-881ba71a = 歌詞のサイズ
 
 # pt: Tamanho do texto
 # tr: 文字サイズ
@@ -10084,6 +10156,10 @@ t-02fe62f7 = 削除
 # pt: Tirar da coleção
 # tr: コレクションから削除
 t-a9869760 = コレクションから削除
+
+# pt: Toque e mouse
+# tr: タッチとマウス
+t-2d6e074d = タッチとマウス
 
 # pt: Travar a posição
 # tr: 位置を固定
@@ -10161,6 +10237,10 @@ t-593040fc = V0 と V2: 可変ビットレート（V0 が最良）; 標準 { $q 
 # tr: 表示
 t-e4bb0022 = 表示
 
+# pt: Ver melhor
+# tr: 見やすさ
+t-a051f095 = 見やすさ
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: バージョン {a0} · Rustによる再構築
 t-43ac7f0e = バージョン { $a0 } · Rustによる再構築
@@ -10196,6 +10276,10 @@ t-b9372e81 = この曲に戻る
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: 画面に戻ったりアプリを開き直したりしても、リストは前回の位置のままです
 t-7547e2ff = 画面に戻ったりアプリを開き直したりしても、リストは前回の位置のままです
+
+# pt: Voltar ao padrão
+# tr: 既定に戻す
+t-964f5ac7 = 既定に戻す
 
 # pt: Voltar aos padrões
 # tr: 既定に戻す
@@ -11936,6 +12020,10 @@ t-780ff338 = このプレイリストにはまだ再生できる曲がありま�
 # pt: Nenhuma faixa casa com as regras
 # tr: ルールに一致する曲はありません
 t-bc34f3ed = ルールに一致する曲はありません
+
+# pt: Nota {k} de 5
+# tr: 評価 {k}/5
+t-b7d6f028 = 評価 { $k }/5
 
 # pt: Nova lista inteligente aqui
 # tr: ここに新しいスマートリスト

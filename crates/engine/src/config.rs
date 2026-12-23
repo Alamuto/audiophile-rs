@@ -16,6 +16,7 @@ pub struct Config {
     pub biblioteca: Biblioteca,
     pub audio: Audio,
     pub interface: Interface,
+    pub acessibilidade: Acessibilidade,
     pub avaliacao: Avaliacao,
     pub servicos: Servicos,
     pub lastfm: Lastfm,
@@ -282,6 +283,35 @@ pub struct FiltroEqCfg {
     pub q: f64,
 }
 
+/// Acessibilidade (Configurações › Acessibilidade). O padrão não muda nada em quem não precisa. O tamanho do texto e
+/// o movimento reduzido ficam em `[interface]`, onde sempre estiveram.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Acessibilidade {
+    /// Modo toque: `auto` (o primeiro toque liga, o mouse desliga), `sempre` ou `nunca`.
+    pub toque: String,
+    /// Alto contraste: `sistema` (o do Windows), `sim` ou `nao`.
+    pub alto_contraste: String,
+    /// O anel de foco aparece também depois de um clique.
+    pub foco_sempre: bool,
+    /// Alvos de 44 px também com o mouse.
+    pub alvos_maiores: bool,
+    /// Barra de rolagem mais larga.
+    pub barra_larga: bool,
+}
+
+impl Default for Acessibilidade {
+    fn default() -> Self {
+        Self {
+            toque: "auto".into(),
+            alto_contraste: "sistema".into(),
+            foco_sempre: false,
+            alvos_maiores: false,
+            barra_larga: false,
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Interface {
@@ -321,7 +351,7 @@ pub struct Interface {
     /// O acento quando a capa não dá cor (ou a cor da capa está desligada): vazio = o do tema,
     /// `sistema` = a cor de destaque do Windows, ou `#RRGGBB`.
     pub acento: String,
-    /// Escala do texto da interface (0,9 a 1,2).
+    /// Escala do texto da interface (0,9 a 2).
     pub tamanho_texto: f32,
     /// A parte tocada da linha do tempo ondula enquanto toca (Dopamine: `showWaveProgress`).
     pub barra_onda: bool,
@@ -668,6 +698,7 @@ impl Default for Config {
             biblioteca: Biblioteca::default(),
             audio: Audio::default(),
             interface: Interface::default(),
+            acessibilidade: Acessibilidade::default(),
             avaliacao: Avaliacao::default(),
             servicos: Servicos::default(),
             lastfm: Lastfm::default(),

@@ -28,7 +28,7 @@ pub(super) fn etiqueta(texto: &str, tom: Cor) -> Div {
         .flex_none()
         .rounded_full()
         .bg(hsla(com_alfa(tom, 0.14)))
-        .text_color(hsla(tom))
+        .text_color(crate::acesso_ui::tom(tom))
         .font_weight(peso(600.0))
         .child(texto.to_owned())
 }
@@ -241,8 +241,8 @@ impl Casca {
                     .child(f.versao.clone()),
             );
         let tom_sub = match &saude {
-            Some((false, _)) => hsla(t().tom_erro),
-            _ if falta.is_some() => hsla(t().tom_aviso),
+            Some((false, _)) => crate::acesso_ui::tom(t().tom_erro),
+            _ if falta.is_some() => crate::acesso_ui::tom(t().tom_aviso),
             _ => v.tenue(),
         };
         let cor_i = if ligado { v.ac() } else { v.tenue() };
@@ -532,7 +532,7 @@ impl Casca {
                     .p(px(10.0))
                     .rounded(px(t().raio.medium))
                     .bg(hsla(com_alfa(t().tom_erro, 0.10)))
-                    .text_color(hsla(t().tom_erro))
+                    .text_color(crate::acesso_ui::tom(t().tom_erro))
                     .child(e.clone())
                     .into_any_element(),
             });
@@ -714,7 +714,7 @@ impl Casca {
                 marca = "{version}"
             )))
             .when_some(previa, |d, (erro, texto)| {
-                let cor = if erro { hsla(t().tom_erro) } else { v.fraco() };
+                let cor = if erro { crate::acesso_ui::tom(t().tom_erro) } else { v.fraco() };
                 d.child(
                     tipo(div(), t().tipo.caption)
                         .mt(px(10.0))

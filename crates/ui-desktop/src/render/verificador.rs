@@ -507,7 +507,7 @@ impl Casca {
                         .items_center()
                         .justify_center()
                         .gap(px(10.0))
-                        .child(ico("circle-alert", 18.0, hsla(t().tom_erro)))
+                        .child(ico("circle-alert", 18.0, crate::acesso_ui::tom(t().tom_erro)))
                         .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(motivo)),
                 )
             }
@@ -591,7 +591,7 @@ impl Casca {
                         .py(px(2.0))
                         .rounded_full()
                         .bg(tom)
-                        .text_color(gpui_kit::white())
+                        .text_color(hsla(cor::sobre(t().tom_erro)))
                         .font_weight(peso(600.0))
                         .opacity(k)
                         .child(trf!("corte em {a0_f} kHz", a0_f = format!("{:.1}", c / 1000.0))),
@@ -849,7 +849,7 @@ impl Casca {
                 tr!("Na fila").to_owned(),
             ),
             Some(r) if r.danificado() => (
-                ico("shield-x", 16.0, hsla(t().tom_erro)).into_any_element(),
+                ico("shield-x", 16.0, crate::acesso_ui::tom(t().tom_erro)).into_any_element(),
                 tr!("Arquivo danificado").to_owned(),
             ),
             Some(_) if !sem_perda => (

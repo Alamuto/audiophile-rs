@@ -297,14 +297,14 @@ impl Casca {
             .py(px(2.0))
             .rounded_full()
             .bg(hsla(com_alfa(t().tom_aviso, 0.14)))
-            .text_color(hsla(t().tom_aviso))
+            .text_color(crate::acesso_ui::tom(t().tom_aviso))
             .child(if pedida { tr!("PEDIDA") } else { tr!("NÃO BAIXADA") });
         let botao: AnyElement = if pedida {
             div()
                 .w(px(28.0))
                 .flex()
                 .justify_center()
-                .child(ico("check", 15.0, hsla(t().tom_ok)))
+                .child(ico("check", 15.0, crate::acesso_ui::tom(t().tom_ok)))
                 .into_any_element()
         } else {
             let anel = v.ac();

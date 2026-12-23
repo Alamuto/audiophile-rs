@@ -302,10 +302,13 @@ impl Casca {
         let (estado, cor_e) = match e.andamento {
             Andamento::NaFila => (tr!("Na fila: sai quando houver conexão").to_owned(), v.tenue()),
             Andamento::Recebido => (tr!("Recebido").to_owned(), v.ac()),
-            Andamento::Andamento => (tr!("Em andamento").to_owned(), hsla(AMBAR)),
-            Andamento::Resolvido if e.versao.is_empty() => (tr!("Resolvido").to_owned(), hsla(VERDE)),
-            Andamento::Resolvido => (trf!("Resolvido na versão {v}", v = e.versao), hsla(VERDE)),
-            Andamento::Recusado => (tr!("Recusado").to_owned(), hsla(t().tom_erro)),
+            Andamento::Andamento => (tr!("Em andamento").to_owned(), crate::acesso_ui::tom(AMBAR)),
+            Andamento::Resolvido if e.versao.is_empty() => (tr!("Resolvido").to_owned(), crate::acesso_ui::tom(VERDE)),
+            Andamento::Resolvido => (
+                trf!("Resolvido na versão {v}", v = e.versao),
+                crate::acesso_ui::tom(VERDE),
+            ),
+            Andamento::Recusado => (tr!("Recusado").to_owned(), crate::acesso_ui::tom(t().tom_erro)),
         };
         // sem texto (uma queda), o tipo já é o título
         let mut sub = if e.titulo.is_empty() {
@@ -503,6 +506,7 @@ impl Casca {
                 div()
                     .mt(px(20.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(fechar)
@@ -558,6 +562,7 @@ impl Casca {
                 div()
                     .mt(px(20.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(agora_nao)

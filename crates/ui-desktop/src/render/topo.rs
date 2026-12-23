@@ -180,7 +180,7 @@ impl Casca {
         };
         let base = tipo(div(), t().tipo.callout)
             .id(("aba", i))
-            .h(px(ALTURA_ABA))
+            .h(px(alvo(ALTURA_ABA)))
             .flex()
             .flex_none()
             .items_center()
@@ -206,12 +206,7 @@ impl Casca {
             return base
                 .w(px(300.0))
                 .child(ico("search", 15.0, v.ac()))
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .child(Input::new(&self.busca).appearance(false).cleanable(true)),
-                )
+                .child(div().flex_1().min_w_0().child(Entrada::nova(&self.busca, v).limpavel()))
                 .on_click(cx.listener(|me, _, w, cx| {
                     me.busca.update(cx, |s, cx| s.focus(w, cx));
                 }));

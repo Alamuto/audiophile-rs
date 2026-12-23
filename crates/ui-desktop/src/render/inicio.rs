@@ -185,11 +185,11 @@ impl Casca {
                 },
                 v,
             ))
-            .child(div().flex().gap(px(8.0)).child(b_editar).child(botao));
+            .child(div().flex().flex_wrap().gap(px(8.0)).child(b_editar).child(botao));
 
         // pílulas de filtro
         let filtro = self.inicio_filtro;
-        let mut pilulas = div().flex().gap(px(8.0));
+        let mut pilulas = div().flex().flex_wrap().gap(px(8.0));
         for (i, (chave, nome, icone)) in FILTROS.iter().enumerate() {
             let ativa = *chave == filtro;
             let hk = format!("h_ini_f{i}");

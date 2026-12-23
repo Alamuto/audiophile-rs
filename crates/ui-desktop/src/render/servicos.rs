@@ -221,7 +221,7 @@ impl Casca {
                                     .min_w_0()
                                     .truncate()
                                     .text_color(if tom == Tom::Erro {
-                                        hsla(t().tom_erro)
+                                        crate::acesso_ui::tom(t().tom_erro)
                                     } else {
                                         v.fraco()
                                     })
@@ -706,6 +706,7 @@ impl Casca {
         div()
             .mt(px(22.0))
             .flex()
+            .flex_wrap()
             .justify_end()
             .gap(px(10.0))
             .child(voltar)
@@ -865,7 +866,7 @@ impl Casca {
                     .text_color(v.fraco())
                     .child(tr!("Na página do Last.fm que abriu no navegador, clique em “Yes, allow access”. Esta janela continua sozinha.")),
             )
-            .child(div().mt(px(22.0)).flex().gap(px(10.0)).child(voltar).child(reabrir))
+            .child(div().mt(px(22.0)).flex().flex_wrap().gap(px(10.0)).child(voltar).child(reabrir))
     }
 
     pub(super) fn dialogo_listenbrainz(&mut self, v: &V, cx: &mut Context<Self>) -> Div {

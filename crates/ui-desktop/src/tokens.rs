@@ -103,6 +103,7 @@ pub struct Tokens {
     pub layout: HashMap<String, f32>,
     pub som: Som,
     pub alvo_min: f32,
+    pub alvo_toque: f32,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -254,6 +255,7 @@ impl Tokens {
                 intervalo_min_ms: num(som, "min-gap-ms", "sound")? as u64,
             },
             alvo_min: num(tabela(&raiz, "target")?, "desktop-min", "target")?,
+            alvo_toque: num(tabela(&raiz, "target")?, "touch-min", "target")?,
         })
     }
 
@@ -378,10 +380,12 @@ pub fn t() -> &'static Tokens {
     }
 }
 
+/// Só a parte das letras do tamanho pedido: o resto é da escala da interface (`acesso_ui::partes_do_texto`).
 /// Relê os tokens (pacote trocado, arquivo do pacote editado ou escala nova). Devolve o aviso se o
 /// pacote não carregou (o app segue com o padrão).
 pub fn recarregar(nova_escala: f32) -> Option<String> {
-    ESCALA.store(nova_escala.clamp(0.8, 1.4).to_bits(), Ordering::Relaxed);
+    let (letras, _) = crate::acesso_ui::partes_do_texto(nova_escala);
+    ESCALA.store(letras.to_bits(), Ordering::Relaxed);
     let (tk, aviso) = carregar();
     ATUAL.store(Box::into_raw(Box::new(tk)), Ordering::Release);
     aviso

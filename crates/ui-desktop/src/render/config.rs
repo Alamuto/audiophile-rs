@@ -23,7 +23,10 @@ pub(super) struct Bloco {
 }
 
 const ALTURA_NAV: f32 = 40.0;
-const PASSO_NAV: f32 = 44.0;
+/// A altura do item e o vão até o próximo.
+fn passo_nav() -> f32 {
+    alvo(ALTURA_NAV) + 4.0
+}
 
 impl Casca {
     pub(super) fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
@@ -123,7 +126,7 @@ impl Casca {
             .w(px(260.0))
             .flex_shrink(1.0)
             .min_w(px(t().medida("label-min")))
-            .h(px(36.0))
+            .h(px(alvo(36.0)))
             .px(px(12.0))
             .rounded(px(t().raio.medium))
             .bg(hsla(v.p.surface_raised))
@@ -134,12 +137,10 @@ impl Casca {
             .gap(px(8.0))
             .child(ico("search", 15.0, v.tenue()))
             .child(
-                div().flex_1().min_w_0().child(
-                    gpui_kit::component::input::Input::new(&self.busca_config)
-                        .appearance(false)
-                        .bordered(false)
-                        .cleanable(true),
-                ),
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(Entrada::nova(&self.busca_config, v).limpavel()),
             );
         let cabeca = div()
             .flex()
@@ -178,7 +179,7 @@ impl Casca {
                     .gap(px(28.0))
                     .child(
                         // a lista rola sozinha numa janela baixa: os itens nunca encolhem, então o destaque
-                        // (PASSO_NAV por item) fica sempre em cima do item certo
+                        // (passo_nav() por item) fica sempre em cima do item certo
                         div()
                             .id("nav_cfg_rolagem")
                             .flex_none()
@@ -202,7 +203,7 @@ impl Casca {
             if area > 0.0 {
                 self.nav_cfg_vista = Some(i_sel as usize);
                 let y = -f32::from(self.nav_cfg_rolagem.offset().y);
-                let (topo, fim) = (PASSO_NAV * i_sel, PASSO_NAV * i_sel + ALTURA_NAV);
+                let (topo, fim) = (passo_nav() * i_sel, passo_nav() * i_sel + alvo(ALTURA_NAV));
                 let novo = if topo < y {
                     topo
                 } else if fim > y + area {
@@ -221,15 +222,15 @@ impl Casca {
             .flex_none()
             .flex()
             .flex_col()
-            .gap(px(PASSO_NAV - ALTURA_NAV))
+            .gap(px(passo_nav() - alvo(ALTURA_NAV)))
             .opacity(if buscando { 0.45 } else { 1.0 })
             .child(
                 div()
                     .absolute()
                     .left_0()
                     .right_0()
-                    .top(px(PASSO_NAV * y))
-                    .h(px(ALTURA_NAV))
+                    .top(px(passo_nav() * y))
+                    .h(px(alvo(ALTURA_NAV)))
                     .rounded(px(t().raio.medium))
                     .bg(v.ac_a(0.14))
                     .child(
@@ -238,7 +239,7 @@ impl Casca {
                             .left_0()
                             .top(px(10.0))
                             .w(px(3.0))
-                            .h(px(ALTURA_NAV - 20.0))
+                            .h(px(alvo(ALTURA_NAV) - 20.0))
                             .rounded_full()
                             .bg(v.ac()),
                     ),
@@ -250,9 +251,11 @@ impl Casca {
             nav = nav.child(
                 tipo(div(), t().tipo.callout)
                     .id(("nav_cfg", i))
+                    .com_papel(Role::Tab, s.nome())
+                    .aria_selected(sel)
                     .relative()
                     .flex_none()
-                    .h(px(ALTURA_NAV))
+                    .h(px(alvo(ALTURA_NAV)))
                     .px(px(14.0))
                     .rounded(px(t().raio.medium))
                     .bg(hsla(com_alfa(v.p.text, if sel { 0.0 } else { 0.05 * h })))
@@ -327,8 +330,16 @@ impl Casca {
         if h >= 0.5 {
             self.linhas_abertas.insert(id);
         }
-        let aberta = self.linhas_abertas.contains(id);
+        // com o dedo não há "passar por cima"
+        let aberta = self.linhas_abertas.contains(id) || crate::acesso_ui::toque() || crate::tokens::escala() > 1.2;
         let clicavel = acao.is_some();
+        let ligado = match &acao {
+            Some(Acao::Config(AcaoConfig::Alternar(k))) => Some(k.ler(&self.motor.config())),
+            Some(Acao::AlternarMovimento) => Some(self.reduzido),
+            Some(Acao::AlternarSons) => Some(self.sons_ligados),
+            Some(Acao::AlternarCorDaCapa) => Some(self.cor_da_capa),
+            _ => None,
+        };
         // retorno R9, item 23: linhas mais calmas: ícone sem caixa colorida e a explicação numa linha só,
         // inteira quando o mouse passa por cima
         let el = div()
@@ -371,7 +382,7 @@ impl Casca {
                         d.child(
                             tipo(div(), t().tipo.caption)
                                 .text_color(v.tenue())
-                                .when(!aberta, |d| d.line_clamp(2))
+                                .when(!aberta, |d| d.line_clamp(2).text_ellipsis())
                                 .child(sub.to_owned()),
                         )
                     }),
@@ -382,6 +393,11 @@ impl Casca {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
+            .when_some(ligado, |d, l| {
+                d.com_papel(Role::Switch, titulo.to_owned())
+                    .aria_description(sub.to_owned())
+                    .aria_toggled(if l { Toggled::True } else { Toggled::False })
+            })
             .when_some(acao, |d, a| {
                 d.on_click(cx.listener(move |me, _, w, cx| me.executar(&a, w, cx)))
             })
@@ -441,21 +457,22 @@ impl Casca {
         cx: &mut Context<Self>,
     ) -> Div {
         let valor = self.valor_ajuste(aj);
-        let alvo = aj.fracao(valor);
+        let quanto = aj.fracao(valor);
         let chave = format!("aj_{aj:?}");
         if self.arrastando_ajuste != Some(aj) {
-            self.alvo(&chave, "snappy", alvo);
+            self.alvo(&chave, "snappy", quanto);
         }
         let f = if self.arrastando_ajuste == Some(aj) {
-            alvo
+            quanto
         } else {
-            self.v(&chave, alvo).clamp(0.0, 1.0)
+            self.v(&chave, quanto).clamp(0.0, 1.0)
         };
         let hk = format!("h_{id}");
         let h = self
             .v(&hk, 0.0)
             .max(if self.arrastando_ajuste == Some(aj) { 1.0 } else { 0.0 });
         let b = self.ajuste_bounds.entry(aj).or_default().clone();
+        let alt = alvo(22.0);
         let cor_trilho = if habilitado { v.acento } else { v.p.text_muted };
         div()
             .w_full()
@@ -467,10 +484,28 @@ impl Casca {
                 div()
                     .id(id)
                     .relative()
-                    .flex_1()
-                    .min_w(px(largura))
-                    .h(px(22.0))
+                    // na linha estreita o trilho encolhe antes de cortar o valor
+                    .w(px(largura))
+                    .flex_grow(1.0)
+                    .flex_shrink(1.0)
+                    .min_w(px(largura.min(90.0)))
+                    .h(px(alt))
                     .cursor_pointer()
+                    .com_papel(Role::Slider, aj.nome())
+                    .aria_value(aj.texto(valor))
+                    .aria_numeric_value(f64::from(valor))
+                    .aria_min_numeric_value(f64::from(aj.faixa().0))
+                    .aria_max_numeric_value(f64::from(aj.faixa().1))
+                    .when(habilitado, |d| {
+                        d.focavel()
+                            .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
+                            .on_key_down(cx.listener(move |me, ev: &KeyDownEvent, w, cx| {
+                                if let Some(d) = crate::acesso_ui::passo_da_tecla(ev) {
+                                    cx.stop_propagation();
+                                    me.executar(&c(AcaoConfig::Passo(aj, d as i32)), w, cx);
+                                }
+                            }))
+                    })
                     .child(
                         canvas(move |bb, _, _| b.set(bb), |_, _, _, _| {})
                             .absolute()
@@ -481,7 +516,7 @@ impl Casca {
                             .absolute()
                             .left_0()
                             .right_0()
-                            .top(px(11.0 - (2.0 + h)))
+                            .top(px(alt / 2.0 - (2.0 + h)))
                             .h(px(4.0 + 2.0 * h))
                             .rounded_full()
                             .bg(hsla(com_alfa(v.p.text, 0.12)))
@@ -491,7 +526,7 @@ impl Casca {
                         div()
                             .absolute()
                             .left(relative(f))
-                            .top(px(11.0 - 8.0 - 1.5 * h))
+                            .top(px(alt / 2.0 - 8.0 - 1.5 * h))
                             .ml(px(-8.0 - 1.5 * h))
                             .size(px(16.0 + 3.0 * h))
                             .rounded_full()
@@ -517,6 +552,10 @@ impl Casca {
                         )
                         .on_scroll(cx.listener(
                             move |me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                                // com o dedo, passar por cima rola a tela
+                                if w.last_input_was_touch() {
+                                    return;
+                                }
                                 let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
                                 if d != 0.0 {
                                     cx.stop_propagation();
@@ -528,7 +567,8 @@ impl Casca {
             )
             .child(
                 tipo(div(), t().tipo.callout)
-                    .w(px(64.0))
+                    .min_w(px(64.0))
+                    .flex_none()
                     .text_right()
                     .font_features(tnum())
                     .text_color(v.fraco())
@@ -565,6 +605,7 @@ impl Casca {
             .bg(hsla(com_alfa(v.p.text, 0.03)))
             .border_1()
             .border_color(v.borda())
+            .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Livre)
             .cursor_crosshair();
         // grade: oitavas e dB
         for (i, rot) in crate::config_ui::BANDAS.iter().enumerate() {
@@ -710,7 +751,10 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_scroll(cx.listener(|me, e: &gpui_kit::ScrollEvent, _, cx| {
+            .on_scroll(cx.listener(|me, e: &gpui_kit::ScrollEvent, w, cx| {
+                if w.last_input_was_touch() {
+                    return;
+                }
                 let d = f32::from(e.delta.pixel_delta(px(20.0)).y);
                 if d != 0.0 && me.roda_eq(e.position, d > 0.0) {
                     cx.stop_propagation();
@@ -957,33 +1001,64 @@ impl Casca {
         let chave = format!("seg_{id}");
         self.alvo(&chave, "smooth", atual as f32);
         let x = self.v(&chave, atual as f32);
+        // sem largura para todos lado a lado eles quebram em linhas, e a marca deixa de deslizar
+        let teve = self
+            .larguras_seg
+            .entry(id)
+            .or_insert_with(|| std::rc::Rc::new(std::cell::Cell::new(f32::MAX)))
+            .clone();
+        let em_linhas = teve.get() + 1.0 < largura * opcoes.len() as f32 + 8.0;
         let mut seg = div()
             .relative()
             .flex()
+            .when(em_linhas, |d| d.flex_wrap())
             .p(px(3.0))
             .rounded(px(t().raio.medium))
             .bg(hsla(v.p.surface_raised))
             .border_1()
             .border_color(v.borda())
             .child(
-                div()
-                    .absolute()
-                    .top(px(3.0))
-                    .left(px(3.0 + largura * x))
-                    .w(px(largura))
-                    .h(px(30.0))
-                    .rounded(px(t().raio.small + 1.0))
-                    .bg(v.sup())
-                    .shadow(sombra(2, self.escuro())),
-            );
+                canvas(
+                    move |b, w, _| {
+                        let l = f32::from(b.size.width);
+                        if (teve.replace(l) - l).abs() > 1.0 {
+                            w.request_animation_frame();
+                        }
+                    },
+                    |_, _, _, _| {},
+                )
+                .absolute()
+                .inset_0(),
+            )
+            .when(!em_linhas, |d| {
+                d.child(
+                    div()
+                        .absolute()
+                        .top(px(3.0))
+                        .left(px(3.0 + largura * x))
+                        .w(px(largura))
+                        .h(px(alvo(30.0)))
+                        .rounded(px(t().raio.small + 1.0))
+                        .bg(v.sup())
+                        .shadow(sombra(2, self.escuro())),
+                )
+            });
         for (i, ((icone, nome), acao)) in opcoes.iter().zip(acoes).enumerate() {
             let sel = i == atual;
             seg = seg.child(
                 tipo(div(), t().tipo.callout)
                     .id((id, i))
                     .relative()
+                    .flex_none()
                     .w(px(largura))
-                    .h(px(30.0))
+                    .max_w_full()
+                    .h(px(alvo(30.0)))
+                    .com_papel(Role::RadioButton, nome.clone())
+                    .focavel()
+                    .aria_selected(sel)
+                    .aria_toggled(if sel { Toggled::True } else { Toggled::False })
+                    .rounded(px(t().raio.small + 1.0))
+                    .when(em_linhas && sel, |d| d.bg(v.sup()))
                     .flex()
                     .items_center()
                     .justify_center()
@@ -998,14 +1073,8 @@ impl Casca {
                     .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }
-        // nunca passa do contêiner: sem espaço, rola na horizontal (o indicador rola junto)
-        div().max_w_full().min_w_0().child(
-            div()
-                .id(SharedString::from(format!("{id}_rolar")))
-                .max_w_full()
-                .overflow_x_scroll()
-                .child(seg),
-        )
+        // nunca passa do contêiner
+        div().max_w_full().min_w_0().flex().child(seg.min_w_0().max_w_full())
     }
 
     /// Botão que abre um menu suspenso logo abaixo dele.
@@ -1045,14 +1114,11 @@ impl Casca {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(move |me, e: &MouseDownEvent, w, cx| {
-                    cx.stop_propagation();
-                    me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
-                    me.executar(&acao, w, cx);
-                }),
-            )
+            .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, w, cx| {
+                cx.stop_propagation();
+                me.ponto_menu = (f32::from(e.position().x), f32::from(e.position().y));
+                me.executar(&acao, w, cx);
+            }))
     }
 
     /// Fichas de uma lista de palavras, com "×" em cada uma e "+" no fim.
@@ -1090,6 +1156,7 @@ impl Casca {
                     .child(
                         div()
                             .id((IDS[base], 1000 + i))
+                            .botao_a11y(trf!("Tirar {caminho}", caminho = item))
                             .size(px(20.0))
                             .rounded_full()
                             .flex()
@@ -1164,6 +1231,7 @@ impl Casca {
     fn blocos(&mut self, s: Secao, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         match s {
             Secao::Aparencia => self.blocos_aparencia(v, cx),
+            Secao::Acessibilidade => self.blocos_acessibilidade(v, cx),
             Secao::Colecao => self.blocos_colecao(v, cx),
             Secao::Reproducao => self.blocos_reproducao(v, cx),
             Secao::Tocando => self.blocos_tocando(v, cx),
@@ -1176,6 +1244,143 @@ impl Casca {
             Secao::Avancado => self.blocos_avancado(v, cx),
             Secao::Migracao => self.blocos_migracao(v, cx),
         }
+    }
+
+    /// Acessibilidade: cada opção vale na hora e no app inteiro; o padrão não muda nada em quem não precisa.
+    fn blocos_acessibilidade(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+        use crate::config_ui::{CONTRASTES, MODOS_TOQUE};
+        let a = self.motor.config().acessibilidade.clone();
+        let escolha = |opcoes: &'static [(&'static str, &'static str)], atual: &str| {
+            let i = opcoes.iter().position(|(_, k)| *k == atual).unwrap_or(0);
+            let nomes: Vec<(&'static str, &'static str)> = opcoes.iter().map(|(n, _)| ("", *n)).collect();
+            (i, nomes)
+        };
+        let (i, nomes) = escolha(&MODOS_TOQUE, &a.toque);
+        let acoes = MODOS_TOQUE.iter().map(|(_, k)| c(AcaoConfig::ModoToque(k))).collect();
+        let seg = self
+            .segmentos("modo_toque", &nomes, i, 92.0, acoes, v, cx)
+            .into_any_element();
+        let toque = self.linha_cfg(
+            "cfg_toque",
+            "pointer",
+            tr!("Modo toque"),
+            tr!("Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga"),
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let alvos = self.op_cfg(
+            "cfg_alvos",
+            "maximize",
+            tr!("Alvos maiores"),
+            tr!("Botões e linhas com 44 px ou mais também com o mouse"),
+            Chave::AlvosMaiores,
+            v,
+            cx,
+        );
+        let barra = self.op_cfg(
+            "cfg_barra_larga",
+            "panel-right",
+            tr!("Barra de rolagem larga"),
+            tr!("Mais fácil de ver e de agarrar"),
+            Chave::BarraLarga,
+            v,
+            cx,
+        );
+        let tam_atual = self.motor.config().interface.tamanho_texto;
+        let i_tam = TAMANHOS
+            .iter()
+            .position(|(_, k)| (k - tam_atual).abs() < 0.01)
+            .unwrap_or(1);
+        let op_tam: Vec<(&'static str, &'static str)> = TAMANHOS.iter().map(|(n, _)| ("", *n)).collect();
+        let ac_tam = TAMANHOS.iter().map(|(_, k)| c(AcaoConfig::TamanhoTexto(*k))).collect();
+        let seg_tam = self
+            .segmentos("tam_texto", &op_tam, i_tam, 70.0, ac_tam, v, cx)
+            .into_any_element();
+        let tamanho = self.linha_cfg(
+            "cfg_tam_texto",
+            "a-large-small",
+            tr!("Tamanho do texto"),
+            tr!("Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora"),
+            Some(seg_tam),
+            None,
+            v,
+            cx,
+        );
+        let (i, nomes) = escolha(&CONTRASTES, &a.alto_contraste);
+        let acoes = CONTRASTES
+            .iter()
+            .map(|(_, k)| c(AcaoConfig::AltoContraste(k)))
+            .collect();
+        let seg = self
+            .segmentos("contraste", &nomes, i, 92.0, acoes, v, cx)
+            .into_any_element();
+        let contraste = self.linha_cfg(
+            "cfg_contraste",
+            "contrast",
+            tr!("Alto contraste"),
+            tr!("Fundo e texto puros e contornos mais fortes, em qualquer tema"),
+            Some(seg),
+            None,
+            v,
+            cx,
+        );
+        let foco = self.op_cfg(
+            "cfg_foco",
+            "focus",
+            tr!("Foco sempre visível"),
+            tr!("O contorno do controle em uso aparece também depois de um clique, não só pelo teclado"),
+            Chave::FocoSempre,
+            v,
+            cx,
+        );
+        let sw = self.chave_liga("movimento", self.reduzido, true, v).into_any_element();
+        let mov = self.linha_cfg(
+            "cfg_movimento",
+            "wind",
+            tr!("Reduzir movimento"),
+            tr!("Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui"),
+            Some(sw),
+            Some(Acao::AlternarMovimento),
+            v,
+            cx,
+        );
+        let padrao = self
+            .botao(
+                "cfg_acesso_padrao",
+                Some("rotate-ccw"),
+                tr!("Voltar ao padrão"),
+                false,
+                v,
+                cx,
+                c(AcaoConfig::AcessibilidadePadrao),
+            )
+            .into_any_element();
+        let volta = self.linha_cfg(
+            "cfg_acesso_volta",
+            "rotate-ccw",
+            tr!("Voltar ao padrão"),
+            tr!("Só as opções desta página"),
+            Some(padrao),
+            None,
+            v,
+            cx,
+        );
+        vec![
+            Bloco {
+                titulo: tr!("Toque e mouse"),
+                linhas: vec![toque, alvos, barra],
+            },
+            Bloco {
+                titulo: tr!("Ver melhor"),
+                linhas: vec![tamanho, contraste, foco, mov],
+            },
+            Bloco {
+                titulo: tr!("Padrão"),
+                linhas: vec![volta],
+            },
+        ]
     }
 
     fn blocos_aparencia(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
@@ -1221,17 +1426,6 @@ impl Casca {
             v,
             cx,
         );
-        let sw = self.chave_liga("movimento", self.reduzido, true, v).into_any_element();
-        let mov = self.linha_cfg(
-            "cfg_movimento",
-            "wind",
-            tr!("Reduzir movimento"),
-            tr!("Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui"),
-            Some(sw),
-            Some(Acao::AlternarMovimento),
-            v,
-            cx,
-        );
         let excl = self.inst.exclusivo;
         let sw = self.chave_liga("sons", self.sons_ligados, true, v).into_any_element();
         let sons = self.linha_cfg(
@@ -1254,26 +1448,6 @@ impl Casca {
             ouvir = ouvir.child(self.botao(IDS[i], Some("volume-2"), s.nome(), false, v, cx, Acao::TestarSom(s)));
         }
         let destaque = self.linha_destaque(v, cx);
-        let tam_atual = self.motor.config().interface.tamanho_texto;
-        let i_tam = TAMANHOS
-            .iter()
-            .position(|(_, k)| (k - tam_atual).abs() < 0.01)
-            .unwrap_or(1);
-        let op_tam: Vec<(&'static str, &'static str)> = TAMANHOS.iter().map(|(n, _)| ("type", *n)).collect();
-        let ac_tam = TAMANHOS.iter().map(|(_, k)| c(AcaoConfig::TamanhoTexto(*k))).collect();
-        let seg_tam = self
-            .segmentos("tam_texto", &op_tam, i_tam, 92.0, ac_tam, v, cx)
-            .into_any_element();
-        let tamanho = self.linha_cfg(
-            "cfg_tam_texto",
-            "a-large-small",
-            tr!("Tamanho do texto"),
-            tr!("Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora"),
-            Some(seg_tam),
-            None,
-            v,
-            cx,
-        );
         // retorno R9, item 20: a interface inteira, por cima da escala do Windows
         let zoom_atual = self.motor.config().interface.tamanho.clone();
         let i_zoom = crate::config_ui::ZOOMS
@@ -1344,7 +1518,7 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Tema"),
-                linhas: vec![tema, cor, destaque, tamanho_ui, tamanho, mov, barra_win],
+                linhas: vec![tema, cor, destaque, tamanho_ui, barra_win],
             },
             Bloco {
                 titulo: tr!("Barra de reprodução"),
@@ -1643,7 +1817,7 @@ impl Casca {
                 d.child(div().absolute().top(px(6.0)).right(px(6.0)).child(ico(
                     "circle-alert",
                     14.0,
-                    hsla(t().tom_erro),
+                    crate::acesso_ui::tom(t().tom_erro),
                 )))
             });
         let sub = if let Some(e) = &p.erro {
@@ -1703,8 +1877,13 @@ impl Casca {
                     )
                     .child(
                         tipo(div(), t().tipo.caption)
-                            .text_color(if erro { hsla(t().tom_erro) } else { v.fraco() })
+                            .text_color(if erro {
+                                crate::acesso_ui::tom(t().tom_erro)
+                            } else {
+                                v.fraco()
+                            })
                             .line_clamp(2)
+                            .text_ellipsis()
                             .child(sub),
                     ),
             )
@@ -3146,7 +3325,7 @@ impl Casca {
                 .when(ocupado, |d| {
                     d.child(
                         tipo(div(), t().tipo.caption)
-                            .text_color(hsla(t().tom_erro))
+                            .text_color(crate::acesso_ui::tom(t().tom_erro))
                             .child(tr!("outro programa usa")),
                     )
                 })

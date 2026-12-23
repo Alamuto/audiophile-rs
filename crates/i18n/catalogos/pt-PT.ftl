@@ -5400,6 +5400,10 @@ t-18e91240 = A área de transferência está vazia. Copie o texto do ParametricE
 # tr: Abrir ficheiro do AutoEQ…
 t-e19e01ea = Abrir ficheiro do AutoEQ…
 
+# pt: Acessibilidade
+# tr: Acessibilidade
+t-87e1635f = Acessibilidade
+
 # pt: Acústico
 # tr: Acústico
 t-1a71ebec = Acústico
@@ -5576,6 +5580,10 @@ t-4f91b7be = Laranja
 # tr: Letras, dados, ligações e transferências por programas à parte
 t-b0ebe61a = Letras, dados, ligações e transferências por programas à parte
 
+# pt: Ligado
+# tr: Ativado
+t-7488843b = Ativado
+
 # pt: Maior
 # tr: Maior
 t-90114a6b = Maior
@@ -5624,6 +5632,10 @@ t-58de2772 = Normal
 # tr: Novo separador de artistas
 t-17e36570 = Novo separador de artistas
 
+# pt: Nunca
+# tr: Nunca
+t-d8464a9a = Nunca
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Não foi possível abrir o ficheiro: {e}
 t-c490d0fe = Não foi possível abrir o ficheiro: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = O Windows não permite gravar nesta pasta: consegues ouvir o que l�
 # tr: O Windows não ligou o IPv6
 t-3d1f28ba = O Windows não ligou o IPv6
 
+# pt: O do Windows
+# tr: O do Windows
+t-9d1df9e2 = O do Windows
+
 # pt: O endereço precisa começar com https://
 # tr: O endereço tem de começar por https://
 t-482c0ec8 = O endereço tem de começar por https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = O novo nome aplica-se quando o canal voltar a ligar
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: O que aparece durante a reprodução, letras e estrelas
 t-dc763a07 = O que aparece durante a reprodução, letras e estrelas
+
+# pt: Opacidade
+# tr: Opacidade
+t-2f40c651 = Opacidade
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pacote criado. Edite o tokens.toml e guarde: a app aplica de imediato.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Plano
 # tr: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços à volta, se necessário)
 t-a38598b2 = Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços à volta, se necessário)
 
+# pt: Pré-amplificação
+# tr: Pré-amplificação
+t-f8ead167 = Pré-amplificação
+
 # pt: Próxima
 # tr: Seguinte
 t-15b7d664 = Seguinte
@@ -5752,17 +5776,33 @@ t-946e6a72 = Rosa
 # tr: Saída, transições, volume uniforme e equalizador
 t-4a19dac9 = Saída, transições, volume uniforme e equalizador
 
+# pt: Sempre
+# tr: Sempre
+t-d1b5c8e1 = Sempre
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Tema, cor e movimento
-t-0516de21 = Tema, cor e movimento
+# pt: Tamanho da letra
+# tr: Tamanho da letra
+t-881ba71a = Tamanho da letra
+
+# pt: Tema, cor e tamanho
+# tr: Tema, cor e tamanho
+t-e0d02eeb = Tema, cor e tamanho
 
 # pt: Tocar ou pausar
 # tr: Reproduzir ou pausar
 t-7ccc577a = Reproduzir ou pausar
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Toque, texto, contraste, foco e movimento
+t-d8ac5c84 = Toque, texto, contraste, foco e movimento
+
+# pt: Transição entre faixas
+# tr: Transição entre faixas
+t-62c23a03 = Transição entre faixas
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Um tipo de letra do pacote de tema não carregou; a usar a Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = Parar
 # tr: Pausar (Espaço)
 t-355a7a68 = Pausar (Espaço)
 
+# pt: Posição na música
+# tr: Posição na música
+t-86a8e278 = Posição na música
+
 # pt: Próxima (Ctrl →)
 # tr: Seguinte (Ctrl →)
 t-646426fe = Seguinte (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Reproduzir (Espaço)
 # pt: Voltar
 # tr: Voltar
 t-f730f279 = Voltar
+
+# pt: Volume
+# tr: Volume
+t-74f576af = Volume
 
 # pt: abrir
 # tr: abrir
@@ -7676,10 +7724,6 @@ t-5d38f64b = LIMPEZA
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Ligado, o telemóvel emparelha pelo QR, reproduz a coleção do PC, pede álbuns, controla o leitor e guarda as músicas que você escolher. Nenhum dispositivo entra sem a sua permissão, e cada um tem as próprias permissões.
 t-ce790c59 = Ligado, o telemóvel emparelha pelo QR, reproduz a coleção do PC, pede álbuns, controla o leitor e guarda as músicas que você escolher. Nenhum dispositivo entra sem a sua permissão, e cada um tem as próprias permissões.
-
-# pt: Ligado
-# tr: Ativado
-t-7488843b = Ativado
 
 # pt: Ligar a conexão
 # tr: Ativar a ligação
@@ -8064,10 +8108,6 @@ t-2f63872e = Repetir
 # pt: Selecionar tudo
 # tr: Selecionar tudo
 t-b0a57ece = Selecionar tudo
-
-# pt: Volume
-# tr: Volume
-t-74f576af = Volume
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Álbuns, Artistas, Géneros, Faixas, Listas de reprodução
@@ -8617,6 +8657,10 @@ t-71065778 = Reproduções
 # tr: Reproduzir pasta
 t-851585e5 = Reproduzir pasta
 
+# pt: Tocar {a0}
+# tr: Reproduzir {a0}
+t-42bfb2c9 = Reproduzir { $a0 }
+
 # pt: Trocar capa
 # tr: Trocar capa
 t-aff3a515 = Trocar capa
@@ -8829,6 +8873,14 @@ t-61074fb8 = Ainda não foi possível verificar nesta rede
 # tr: Ainda não pesquisou nesta sessão
 t-2c9de66c = Ainda não pesquisou nesta sessão
 
+# pt: Alto contraste
+# tr: Alto contraste
+t-26ee8720 = Alto contraste
+
+# pt: Alvos maiores
+# tr: Alvos maiores
+t-cd7dc850 = Alvos maiores
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Ao abrir a lista de faixas, desloca-se até à que está a ser reproduzida. Ctrl+J faz isto a qualquer momento
 t-bde69777 = Ao abrir a lista de faixas, desloca-se até à que está a ser reproduzida. Ctrl+J faz isto a qualquer momento
@@ -8937,6 +8989,10 @@ t-80d0b63b = Barra
 # tr: Barra de reprodução
 t-34d6ff82 = Barra de reprodução
 
+# pt: Barra de rolagem larga
+# tr: Barra de deslocamento larga
+t-c821fdbe = Barra de deslocamento larga
+
 # pt: Barra de título do Windows
 # tr: Barra de título do Windows
 t-094018dc = Barra de título do Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Bola
 # pt: Botão parar
 # tr: Botão parar
 t-61347135 = Botão parar
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Botões e linhas com 44 px ou mais também com o rato
+t-3fde80b9 = Botões e linhas com 44 px ou mais também com o rato
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Botões maiores e nada escondido atrás do rato. No automático, tocar no ecrã liga e mexer o rato desliga
+t-b41c2c7b = Botões maiores e nada escondido atrás do rato. No automático, tocar no ecrã liga e mexer o rato desliga
 
 # pt: Busca que perdoa erros
 # tr: Pesquisa tolerante a erros
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filtro
 # tr: Filtro {n}
 t-166c3c27 = Filtro { $n }
 
+# pt: Foco sempre visível
+# tr: Foco sempre visível
+t-c6d72fd1 = Foco sempre visível
+
 # pt: Fora de casa
 # tr: Fora de casa
 t-836c74aa = Fora de casa
@@ -9332,6 +9400,10 @@ t-403a87a9 = Funcionam mesmo com a app em segundo plano · alguns já são usado
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: A funcionar: o telemóvel pode chegar diretamente a este PC, mesmo quando a operadora partilha o IPv4 entre clientes
 t-3dd80ca9 = A funcionar: o telemóvel pode chegar diretamente a este PC, mesmo quando a operadora partilha o IPv4 entre clientes
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Fundo e texto puros e contornos mais fortes, em qualquer tema
+t-c7a068bb = Fundo e texto puros e contornos mais fortes, em qualquer tema
 
 # pt: Ganho
 # tr: Ganho
@@ -9445,6 +9517,10 @@ t-44273a93 = Lista de faixas compacta
 # tr: Reciclagem
 t-51e0bdc1 = Reciclagem
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Mais fácil de ver e de agarrar
+t-95f115fb = Mais fácil de ver e de agarrar
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Mais fotogramas tornam o movimento mais fluido e gastam um pouco mais de bateria
 t-b5ea4add = Mais fotogramas tornam o movimento mais fluido e gastam um pouco mais de bateria
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Minimizar para a área de notificação
 # pt: Modo exclusivo
 # tr: Modo exclusivo
 t-33eb18e2 = Modo exclusivo
+
+# pt: Modo toque
+# tr: Modo tátil
+t-0aa8b52a = Modo tátil
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Mostra tudo o que viria, item a item, sem alterar nada
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Nomes que têm um separador mas são um só artista (Simon & Garfun
 # tr: Notas
 t-f7e6fb46 = Notas
 
-# pt: Nunca
-# tr: Nunca
-t-d8464a9a = Nunca
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 t-027fee1d = Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = A app fecha e a biblioteca volta a ser a deste dia. A atual também
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: O telemóvel emparelha, reproduz a coleção do PC, pede álbuns e controla o leitor
 t-639a3f3d = O telemóvel emparelha, reproduz a coleção do PC, pede álbuns e controla o leitor
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: O contorno do controlo em uso aparece também depois de um clique, não só pelo teclado
+t-21bf7c12 = O contorno do controlo em uso aparece também depois de um clique, não só pelo teclado
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: O coração em A reproduzir, na barra e no menu
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Onde ficam os álbuns organizados
 # pt: Onde o som toca
 # tr: Onde o som é reproduzido
 t-e804dfe4 = Onde o som é reproduzido
-
-# pt: Opacidade
-# tr: Opacidade
-t-2f40c651 = Opacidade
 
 # pt: Organizar arquivos
 # tr: Organizar ficheiros
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Verificar agora
 # tr: Procurar novas versões ao abrir
 t-a4657252 = Procurar novas versões ao abrir
 
-# pt: Pré-amplificação
-# tr: Pré-amplificação
-t-f8ead167 = Pré-amplificação
-
 # pt: Pré-lançamento {v} disponível
 # tr: Pré-lançamento {v} disponível
 t-1ebec997 = Pré-lançamento { $v } disponível
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Símbolo
 # tr: Só a capa
 t-04e70a32 = Só a capa
 
+# pt: Só as opções desta página
+# tr: Só as opções desta página
+t-c55a706f = Só as opções desta página
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Só avisa; transferir e instalar é sempre você quem pede
 t-93610bcc = Só avisa; transferir e instalar é sempre você quem pede
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Só se aplica no formato capa
 # pt: Tamanho da interface
 # tr: Tamanho da interface
 t-fe568ae5 = Tamanho da interface
-
-# pt: Tamanho da letra
-# tr: Tamanho da letra
-t-881ba71a = Tamanho da letra
 
 # pt: Tamanho do texto
 # tr: Tamanho do texto
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Remover
 # pt: Tirar da coleção
 # tr: Remover da coleção
 t-a9869760 = Remover da coleção
+
+# pt: Toque e mouse
+# tr: Toque e rato
+t-2d6e074d = Toque e rato
 
 # pt: Travar a posição
 # tr: Fixar a posição
@@ -10161,6 +10237,10 @@ t-593040fc = V0 e V2: taxa variável (V0 a melhor); padrão { $q }
 # tr: Ver
 t-e4bb0022 = Ver
 
+# pt: Ver melhor
+# tr: Ver melhor
+t-a051f095 = Ver melhor
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Versão {a0} · reconstrução em Rust
 t-43ac7f0e = Versão { $a0 } · reconstrução em Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = Voltar a esta
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Voltar a um ecrã, ou reabrir a app, deixa a lista onde parou
 t-7547e2ff = Voltar a um ecrã, ou reabrir a app, deixa a lista onde parou
+
+# pt: Voltar ao padrão
+# tr: Repor predefinições
+t-964f5ac7 = Repor predefinições
 
 # pt: Voltar aos padrões
 # tr: Repor as predefinições
@@ -11936,6 +12020,10 @@ t-780ff338 = Ainda nada para reproduzir nesta playlist
 # pt: Nenhuma faixa casa com as regras
 # tr: Nenhuma faixa corresponde às regras
 t-bc34f3ed = Nenhuma faixa corresponde às regras
+
+# pt: Nota {k} de 5
+# tr: Nota {k} de 5
+t-b7d6f028 = Nota { $k } de 5
 
 # pt: Nova lista inteligente aqui
 # tr: Nova lista inteligente aqui

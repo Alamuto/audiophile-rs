@@ -17,6 +17,7 @@ use gpui_kit::{
     point, px, relative, svg,
 };
 
+use crate::acesso_ui::{alvo, revelar};
 use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
 use crate::assets::icone;
 use crate::cor::{self, Cor, com_alfa, hsla};
@@ -47,7 +48,6 @@ mod nomes;
 mod paginas;
 pub(crate) mod playlists;
 mod plugins;
-mod rolagem;
 mod topo;
 pub use inicio::Prateleiras;
 mod catalogo;
@@ -77,6 +77,16 @@ pub fn atalhos(cx: &mut gpui_kit::App) {
 }
 
 pub(crate) const ALTURA_BARRA: f32 = 88.0;
+
+/// A barra de reprodução cresce com os alvos: os botões e a linha do tempo ficam um em cima do outro.
+pub(crate) fn altura_barra() -> f32 {
+    ALTURA_BARRA.max(alvo(0.0) * 2.0 + 16.0)
+}
+
+/// A faixa de cima (abas e botões da janela), com folga em volta dos alvos.
+fn altura_titulo() -> f32 {
+    f32::from(gpui_kit::component::TITLE_BAR_HEIGHT).max(alvo(0.0) + 2.0)
+}
 
 /// Cores do quadro, já misturadas (tema em transição e acento em mola).
 #[derive(Clone, Copy)]
@@ -298,7 +308,8 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(cx.listener(move |me, e, w, cx| {
+                me.anotar_clique(e);
                 me.executar(&acao, w, cx);
             }))
     }
@@ -352,6 +363,7 @@ impl Casca {
                 .border_1()
                 .border_color(gpui_kit::transparent_black())
                 .cursor_pointer()
+                .alvo_livre("link no texto; a linha inteira é o alvo")
                 .hover(move |st| st.text_color(realce).underline())
                 .focus_visible(move |st| st.border_color(anel).text_color(realce))
                 .botao_a11y(s.clone())
@@ -398,11 +410,12 @@ impl Casca {
         let r = t().raio.medium;
         let mut d = tipo(div(), t().tipo.callout)
             .id(id)
-            .h(px(36.0))
+            .h(px(alvo(36.0)))
             .px(px(16.0 * pr + 2.0 * (1.0 - pr) / 0.08))
             .rounded(px(r))
             .flex()
             .flex_none()
+            .max_w_full()
             .items_center()
             .gap(px(8.0))
             .bg(fundo)
@@ -425,7 +438,7 @@ impl Casca {
         }
         let rotulo: SharedString = rotulo.into();
         d.botao_a11y(rotulo.clone())
-            .child(rotulo)
+            .child(div().min_w_0().truncate().child(rotulo))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -447,7 +460,10 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(cx.listener(move |me, e, w, cx| {
+                me.anotar_clique(e);
+                me.executar(&acao, w, cx);
+            }))
     }
 
     /// Um botão que não age agora: esmaecido, com o cursor de "não pode" e uma dica do porquê.
@@ -552,6 +568,7 @@ impl Casca {
     }
 
     fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+        self.pagina_baixa = altura < 520.0;
         match tl {
             Tela::Inicio => self.tela_inicio(p, v, largura, cx),
             Tela::Buscar => self.tela_buscar(p, v, largura, cx),
@@ -688,6 +705,8 @@ impl Casca {
                     .truncate()
                     .text_color(h)
                     .when(tem, |d| d.cursor_pointer().hover(|s| s.underline()))
+                    // são três links em duas linhas de texto; com o dedo, "Tocando agora" leva ao artista e ao álbum
+                    .alvo_livre("links da faixa que toca; a tela Tocando tem os mesmos, maiores")
                     .child(texto),
                 alvo,
                 cx,
@@ -940,7 +959,7 @@ impl Casca {
         let picos = self.onda_atual();
         let cresce = self.v("onda_real", 0.0);
         let com_picos = picos.is_some();
-        let alt_busca = if com_picos { 20.0 } else { 18.0 };
+        let alt_busca = alvo(if com_picos { 20.0 } else { 18.0 });
         let base = if grossas { 7.0 } else { 4.0 };
         let grossura = base + 2.0 * hb;
         let amp_alvo = if onda_ligada && !com_picos && tocando && self.arrastando_busca.is_none() {
@@ -968,6 +987,21 @@ impl Casca {
             .flex_1()
             .h(px(alt_busca))
             .cursor_pointer()
+            .com_papel(Role::Slider, tr!("Posição na música"))
+            .aria_value(tempo(pos))
+            .aria_numeric_value(pos)
+            .aria_min_numeric_value(0.0)
+            .aria_max_numeric_value(dur.unwrap_or(0.0))
+            .focavel()
+            .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
+            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+                if let (Some(d), Some(dur)) = (crate::acesso_ui::passo_da_tecla(ev), me.duracao()) {
+                    cx.stop_propagation();
+                    let s = (me.inst.posicao + f64::from(d) * 5.0).clamp(0.0, dur);
+                    me.executar(&Acao::BuscarPara(s), w, cx);
+                    cx.notify();
+                }
+            }))
             .child(
                 canvas(
                     move |b, _, cx| {
@@ -1232,6 +1266,7 @@ impl Casca {
         let hv = self.v("h_vol", 0.0).max(if self.arrastando_volume { 1.0 } else { 0.0 });
         let celv = self.volume_bounds.clone();
         let base_vol = if grossas { 7.0 } else { 4.0 };
+        let alt_vol = alvo(18.0);
         let b_mudo = self.botao_icone(
             "mudo",
             icone_vol,
@@ -1246,9 +1281,22 @@ impl Casca {
             div()
                 .id("volume")
                 .relative()
-                .w(px(88.0))
-                .h(px(18.0))
+                .w(px(if alvo(0.0) > 0.0 { 120.0 } else { 88.0 }))
+                .h(px(alt_vol))
                 .cursor_pointer()
+                .com_papel(Role::Slider, tr!("Volume"))
+                .aria_value(format!("{:.0}%", vol * 100.0))
+                .aria_numeric_value(f64::from(vol * 100.0))
+                .aria_min_numeric_value(0.0)
+                .aria_max_numeric_value(100.0)
+                .focavel()
+                .on_key_down(cx.listener(|me, ev: &KeyDownEvent, _, cx| {
+                    if let Some(d) = crate::acesso_ui::passo_da_tecla(ev) {
+                        cx.stop_propagation();
+                        me.definir_volume(me.inst.volume + d * 0.05);
+                        cx.notify();
+                    }
+                }))
                 .child(
                     canvas(move |b, _, _| celv.set(b), |_, _, _, _| {})
                         .absolute()
@@ -1259,7 +1307,7 @@ impl Casca {
                         .absolute()
                         .left_0()
                         .right_0()
-                        .top(px(9.0 - (base_vol / 2.0 + hv)))
+                        .top(px(alt_vol / 2.0 - (base_vol / 2.0 + hv)))
                         .h(px(base_vol + 2.0 * hv))
                         .rounded_full()
                         .bg(hsla(com_alfa(v.p.text, 0.12)))
@@ -1273,7 +1321,7 @@ impl Casca {
                     div()
                         .absolute()
                         .left(relative(vol))
-                        .top(px(9.0 - 6.0 * hv))
+                        .top(px(alt_vol / 2.0 - 6.0 * hv))
                         .ml(px(-6.0 * hv))
                         .size(px(12.0 * hv))
                         .rounded_full()
@@ -1292,7 +1340,12 @@ impl Casca {
                         cx.notify();
                     }),
                 )
-                .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, _, cx| {
+                .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
+                .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                    // passar o dedo por cima rolando a tela não é girar a roda
+                    if w.last_input_was_touch() {
+                        return;
+                    }
                     let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);
                     let v = me.inst.volume + d.signum() * 0.05;
                     me.definir_volume(v);
@@ -1362,6 +1415,7 @@ impl Casca {
             .min_w(px(lado_barra(largura)))
             .flex()
             .items_center()
+            .flex_wrap()
             .justify_end()
             .gap(px(4.0))
             .children(ordenar_pecas(&lay.acoes, pecas_acao));
@@ -1372,7 +1426,7 @@ impl Casca {
         let fundo = cor::misturar(v.p.surface, v.acento, (if self.escuro() { 0.16 } else { 0.10 }) * k);
         div()
             .relative()
-            .h(px(ALTURA_BARRA))
+            .h(px(altura_barra()))
             .flex_none()
             .w_full()
             .px(px(16.0))
@@ -1440,6 +1494,7 @@ impl Casca {
                 .when(forte, |d| d.font_weight(peso(700.0)))
                 .text_color(if forte { v.texto() } else { v.fraco() })
                 .line_clamp(2)
+                .text_ellipsis()
                 .child(if s.is_empty() { " ".to_owned() } else { s })
         };
         Some(
@@ -1448,7 +1503,7 @@ impl Casca {
                 .absolute()
                 .occlude()
                 .right(px(20.0))
-                .bottom(px(ALTURA_BARRA + 12.0 - 10.0 * (1.0 - a)))
+                .bottom(px(altura_barra() + 12.0 - 10.0 * (1.0 - a)))
                 .w(px(380.0))
                 .opacity(a)
                 .p(px(18.0))
@@ -1476,6 +1531,7 @@ impl Casca {
                         .child(
                             div()
                                 .id("letra_flut_fechar")
+                                .botao_a11y(tr!("Fechar"))
                                 .cursor_pointer()
                                 .child(ico("x", 14.0, v.fraco()))
                                 .on_click(cx.listener(|me, _, w, cx| {
@@ -1659,7 +1715,7 @@ impl Casca {
                         div()
                             .flex_1()
                             .text_size(px(t().tipo.headline.tamanho))
-                            .child(Input::new(&self.paleta).appearance(false).bordered(false)),
+                            .child(Entrada::nova(&self.paleta, v)),
                     )
                     .child(Self::kbd(tr!("Esc"), v)),
             )
@@ -1810,6 +1866,8 @@ impl Casca {
         // está na tela, e o aviso nunca cobre ação nenhuma
         Some(
             div()
+                .id("aviso")
+                .com_papel(if a.erro { Role::Alert } else { Role::Status }, a.texto.clone())
                 .relative()
                 .top(px(12.0 * (1.0 - p)))
                 .opacity(p)
@@ -2056,6 +2114,7 @@ impl Render for Casca {
         {
             self.abrir_para_captura(&a, window, cx);
         }
+        self.quadro_acesso(window, cx);
         let dt = dt.min(0.05);
         let mut movendo = self.avancar(dt);
         if let Some(a) = &mut self.aviso {
@@ -2098,12 +2157,16 @@ impl Render for Casca {
             });
         }
 
+        self.quadro_foco(window, cx);
+        self.quadro_teclado(digitando_agora(self, window, cx), window, cx);
         let v = self.v_quadro();
         self.tema_dos_componentes(&v, cx);
         CORES_FOCO.with(|c| c.set((v.ac(), hsla(v.p.bg))));
 
         let vp = window.viewport_size();
-        let (largura, altura) = (f32::from(vp.width), f32::from(vp.height));
+        // o teclado na tela cobre o pé da janela: o app inteiro fica na parte que se vê
+        let coberto = self.acesso.coberto.min(f32::from(vp.height) * 0.7);
+        let (largura, altura) = (f32::from(vp.width), f32::from(vp.height) - coberto);
         // R7.13: o pacote de layout diz de que lado fica a lateral (ou se some) e onde vai a barra
         let lay = crate::layout::atual();
         let com_lateral = lay.lateral != crate::layout::Lado::Oculta;
@@ -2113,7 +2176,7 @@ impl Render for Casca {
         // encolhe junto, sem pulo
         let p_aviso = self.aviso.as_ref().map_or(0.0, |a| a.mola.pos.clamp(0.0, 1.0));
         let alt_aviso = self.aviso_altura.get() * p_aviso;
-        let area_a = altura - ALTURA_BARRA - 40.0 - alt_aviso;
+        let area_a = altura - altura_barra() - (altura_titulo() + 6.0) - alt_aviso;
 
         // conteúdo: a tela nova entra 24 px na direção da navegação; a anterior some mais depressa
         let p = self.v("tela", 1.0).clamp(0.0, 1.0);
@@ -2213,14 +2276,17 @@ impl Render for Casca {
         // arrastar a janela nem botões de janela
         let barra_titulo = if self.barra_sistema {
             div()
-                .h(gpui_kit::component::TITLE_BAR_HEIGHT)
+                .h(px(altura_titulo()))
                 .flex_none()
                 .flex()
                 .items_center()
                 .child(conteudo_titulo)
                 .into_any_element()
         } else {
-            TitleBar::new().child(conteudo_titulo).into_any_element()
+            TitleBar::new()
+                .h(px(altura_titulo()))
+                .child(conteudo_titulo)
+                .into_any_element()
         };
 
         let lateral = com_lateral.then(|| self.lateral_biblioteca(&v, cx));
@@ -2253,6 +2319,7 @@ impl Render for Casca {
 
         let mut raiz = div()
             .size_full()
+            .pb(px(coberto))
             .relative()
             .flex()
             .flex_col()
@@ -2269,19 +2336,20 @@ impl Render for Casca {
                 let k = &ev.keystroke;
                 // Tab e Shift Tab andam pelos botões (o anel de foco aparece); Esc devolve o foco à janela
                 if k.key == "tab" && !k.modifiers.control && !k.modifiers.platform && !k.modifiers.alt {
-                    if k.modifiers.shift {
-                        w.focus_prev(cx);
-                    } else {
-                        w.focus_next(cx);
-                    }
-                    cx.notify();
+                    me.andar_foco(k.modifiers.shift, w, cx);
+                    return;
+                }
+                if !k.modifiers.modified() && me.tecla_no_menu(&k.key, w, cx) {
                     return;
                 }
                 if botao_com_foco(me, w, cx) && !k.modifiers.modified() {
                     match k.key.as_str() {
                         // o próprio botão atende quando a tecla sobe
                         "space" | "enter" => return,
-                        "escape" => {
+                        // com um menu ou diálogo aberto o Esc é dele: um só aperto fecha
+                        "escape"
+                            if me.menu.is_none() && me.listas.suspenso.is_none() && me.listas.dialogo.is_none() =>
+                        {
                             w.focus(&me.foco, cx);
                             cx.notify();
                             return;
@@ -2405,16 +2473,6 @@ impl Render for Casca {
                         me.slsk.filtro.clone()
                     };
                     alvo.update(cx, |s, cx| s.focus(w, cx));
-                    cx.notify();
-                    return;
-                }
-                // Tab e Shift Tab andam pelos botões que aceitam foco (como o título da lateral)
-                if k.key == "tab" && !ctrl && !k.modifiers.alt && !digitando_agora(me, w, cx) {
-                    if k.modifiers.shift {
-                        w.focus_prev(cx);
-                    } else {
-                        w.focus_next(cx);
-                    }
                     cx.notify();
                     return;
                 }
@@ -2558,6 +2616,7 @@ impl Render for Casca {
                 .h_full()
                 .py(px(12.0))
                 .cursor(gpui_kit::CursorStyle::ResizeLeftRight)
+                .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
                 .flex()
                 .justify_center()
                 .child(
@@ -2806,6 +2865,74 @@ pub(crate) fn anel_de_foco() -> Vec<BoxShadow> {
         BoxShadow::new(px(0.0), px(0.0), acento).spread_radius(px(vao + anel)),
         BoxShadow::new(px(0.0), px(0.0), fundo).spread_radius(px(vao)),
     ]
+}
+
+thread_local! {
+    /// A dica de cada campo de texto (tirada do campo: a biblioteca a desenha cortada quando não cabe).
+    static DICAS: std::cell::RefCell<std::collections::HashMap<gpui_kit::EntityId, SharedString>> = Default::default();
+}
+
+/// Um campo de texto sem moldura. A dica que não cabe termina em reticências, e continua inteira para o leitor de tela.
+#[derive(IntoElement)]
+pub(crate) struct Entrada {
+    ent: gpui_kit::Entity<gpui_kit::component::input::InputState>,
+    limpavel: bool,
+    secreto: bool,
+    cor: gpui_kit::Hsla,
+}
+
+impl Entrada {
+    pub(crate) fn nova(ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>, v: &V) -> Self {
+        Self {
+            ent: ent.clone(),
+            limpavel: false,
+            secreto: false,
+            cor: v.tenue(),
+        }
+    }
+    /// Com o "x" que apaga o texto.
+    pub(crate) fn limpavel(mut self) -> Self {
+        self.limpavel = true;
+        self
+    }
+    /// Com o olho que mostra ou esconde o que foi digitado.
+    pub(crate) fn secreto(mut self, sim: bool) -> Self {
+        self.secreto = sim;
+        self
+    }
+}
+
+impl RenderOnce for Entrada {
+    fn render(self, window: &mut Window, cx: &mut gpui_kit::App) -> impl IntoElement {
+        let id = self.ent.entity_id();
+        let dica = self.ent.read(cx).presentation().placeholder().clone();
+        if !dica.is_empty() {
+            DICAS.with_borrow_mut(|d| d.insert(id, dica));
+            self.ent.update(cx, |s, cx| s.set_placeholder("", window, cx));
+        }
+        let dica = DICAS.with_borrow(|d| d.get(&id).cloned()).unwrap_or_default();
+        let vazio = self.ent.read(cx).value().is_empty();
+        let mut campo = Input::new(&self.ent)
+            .appearance(false)
+            .bordered(false)
+            .cleanable(self.limpavel)
+            .aria_label(dica.clone());
+        if self.secreto {
+            campo = campo.mask_toggle();
+        }
+        div().relative().w_full().min_w_0().child(campo).when(vazio, |d| {
+            d.child(
+                div()
+                    .absolute()
+                    .inset_0()
+                    // o olho fica à direita da dica
+                    .when(self.secreto, |d| d.right(px(28.0)))
+                    .flex()
+                    .items_center()
+                    .child(div().flex_1().min_w_0().truncate().text_color(self.cor).child(dica)),
+            )
+        })
+    }
 }
 
 /// "Tocar (Espaço)" → ("Tocar", Some("Espaço")).

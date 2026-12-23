@@ -5400,6 +5400,10 @@ t-18e91240 = Panoya kopîkirinê vala ye. Nivîsa ParametricEQ an GraphicEQ ji A
 # tr: Pelê AutoEQ veke…
 t-e19e01ea = Pelê AutoEQ veke…
 
+# pt: Acessibilidade
+# tr: Gihîştin
+t-87e1635f = Gihîştin
+
 # pt: Acústico
 # tr: Akustîk
 t-1a71ebec = Akustîk
@@ -5576,6 +5580,10 @@ t-4f91b7be = Porteqalî
 # tr: Gotin, dane, girêdan û daxistin bi bernameyên cuda
 t-b0ebe61a = Gotin, dane, girêdan û daxistin bi bernameyên cuda
 
+# pt: Ligado
+# tr: Vekirî
+t-7488843b = Vekirî
+
 # pt: Maior
 # tr: Mezintir
 t-90114a6b = Mezintir
@@ -5624,6 +5632,10 @@ t-58de2772 = Normal
 # tr: Veqetînerê nû yê hunermendan
 t-17e36570 = Veqetînerê nû yê hunermendan
 
+# pt: Nunca
+# tr: Tu carî
+t-d8464a9a = Tu carî
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Pel nehat vekirin: {e}
 t-c490d0fe = Pel nehat vekirin: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows destûrê nade nivîsandinê di vê peldankê de: tu dikar�
 # tr: Windowsê IPv6 venekir
 t-3d1f28ba = Windowsê IPv6 venekir
 
+# pt: O do Windows
+# tr: Wekî ya Windows
+t-9d1df9e2 = Wekî ya Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Navnîşan divê bi https:// dest pê bike
 t-482c0ec8 = Navnîşan divê bi https:// dest pê bike
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Navê nû dema kanal dîsa vebe derbas dibe
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Ya ku dema lê tê dan xuya dibe, şiir û stêrk
 t-dc763a07 = Ya ku dema lê tê dan xuya dibe, şiir û stêrk
+
+# pt: Opacidade
+# tr: Şefafî
+t-2f40c651 = Şefafî
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pakêt hat çêkirin. tokens.toml biguherîne û tomar bike: sepan di cih de dişopîne.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Wek
 # tr: Mînak: feat.  ·  ft.  ·  &  ·  ;  (bi valahiyan li dora wan, heke hewce be)
 t-a38598b2 = Mînak: feat.  ·  ft.  ·  &  ·  ;  (bi valahiyan li dora wan, heke hewce be)
 
+# pt: Pré-amplificação
+# tr: Pêşzêdekirin
+t-f8ead167 = Pêşzêdekirin
+
 # pt: Próxima
 # tr: Piştre
 t-15b7d664 = Piştre
@@ -5752,17 +5776,33 @@ t-946e6a72 = Pembe
 # tr: Derketin, veguhestin, dengê yeksan û ekolayzer
 t-4a19dac9 = Derketin, veguhestin, dengê yeksan û ekolayzer
 
+# pt: Sempre
+# tr: Her tim
+t-d1b5c8e1 = Her tim
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Tema, reng û tevger
-t-0516de21 = Tema, reng û tevger
+# pt: Tamanho da letra
+# tr: Mezinahiya şiiran
+t-881ba71a = Mezinahiya şiiran
+
+# pt: Tema, cor e tamanho
+# tr: Rûkar, reng û mezinahî
+t-e0d02eeb = Rûkar, reng û mezinahî
 
 # pt: Tocar ou pausar
 # tr: Lê bide an raweste
 t-7ccc577a = Lê bide an raweste
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Destdan, nivîs, dijberî, fokus û tevger
+t-d8ac5c84 = Destdan, nivîs, dijberî, fokus û tevger
+
+# pt: Transição entre faixas
+# tr: Derbasbûna navbera stranan
+t-62c23a03 = Derbasbûna navbera stranan
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Fontek ji pakêta temayê nehat barkirin; Figtree tê bikaranîn.
@@ -7533,6 +7573,10 @@ t-35833fbb = Bisekine
 # tr: Raweste (Valahî)
 t-355a7a68 = Raweste (Valahî)
 
+# pt: Posição na música
+# tr: Cihê di stranê de
+t-86a8e278 = Cihê di stranê de
+
 # pt: Próxima (Ctrl →)
 # tr: Ya piştre (Ctrl →)
 t-646426fe = Ya piştre (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Lê bide (Valahî)
 # pt: Voltar
 # tr: Vegere
 t-f730f279 = Vegere
+
+# pt: Volume
+# tr: Deng
+t-74f576af = Deng
 
 # pt: abrir
 # tr: veke
@@ -7676,10 +7724,6 @@ t-5d38f64b = PAQIJKIRIN
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Dema vekirî be, telefon bi QR tê girêdan, koleksiyona PC dilîze, albûman dixwaze, lîstikvanê kontrol dike û stranên ku tu hilbijêrî tomar dike. Ti amûr bêyî destûra te nayê hundur, û her yek mafên xwe yên taybet hene.
 t-ce790c59 = Dema vekirî be, telefon bi QR tê girêdan, koleksiyona PC dilîze, albûman dixwaze, lîstikvanê kontrol dike û stranên ku tu hilbijêrî tomar dike. Ti amûr bêyî destûra te nayê hundur, û her yek mafên xwe yên taybet hene.
-
-# pt: Ligado
-# tr: Vekirî
-t-7488843b = Vekirî
 
 # pt: Ligar a conexão
 # tr: Girêdanê veke
@@ -8064,10 +8108,6 @@ t-2f63872e = Dubare
 # pt: Selecionar tudo
 # tr: Hemûyan hilbijêre
 t-b0a57ece = Hemûyan hilbijêre
-
-# pt: Volume
-# tr: Deng
-t-74f576af = Deng
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Albûm, Hunermend, Cure, Stran, Lîsteyên lêdanê
@@ -8617,6 +8657,10 @@ t-71065778 = Lêdan
 # tr: Peldankê lê bide
 t-851585e5 = Peldankê lê bide
 
+# pt: Tocar {a0}
+# tr: {a0} lê bide
+t-42bfb2c9 = { $a0 } lê bide
+
 # pt: Trocar capa
 # tr: Berg biguhezîne
 t-aff3a515 = Berg biguhezîne
@@ -8829,6 +8873,14 @@ t-61074fb8 = Hîn li vê torê nehat kontrolkirin
 # tr: Di vê danişînê de hêj nehatiye lêgerîn
 t-2c9de66c = Di vê danişînê de hêj nehatiye lêgerîn
 
+# pt: Alto contraste
+# tr: Dijberiya bilind
+t-26ee8720 = Dijberiya bilind
+
+# pt: Alvos maiores
+# tr: Armancên mezintir
+t-cd7dc850 = Armancên mezintir
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Dema lîsteya stranan vedibe ew heta ya ku lê tê dan diçe. Ctrl+J her dem wê dike
 t-bde69777 = Dema lîsteya stranan vedibe ew heta ya ku lê tê dan diçe. Ctrl+J her dem wê dike
@@ -8937,6 +8989,10 @@ t-80d0b63b = Darik
 # tr: Darika lêdanê
 t-34d6ff82 = Darika lêdanê
 
+# pt: Barra de rolagem larga
+# tr: Darikê gerandinê yê fireh
+t-c821fdbe = Darikê gerandinê yê fireh
+
 # pt: Barra de título do Windows
 # tr: Darika sernavê ya Windows
 t-094018dc = Darika sernavê ya Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Xal
 # pt: Botão parar
 # tr: Bişkoja rawestandinê
 t-61347135 = Bişkoja rawestandinê
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Bişkok û rêzên 44 px an mezintir bi mişkê re jî
+t-3fde80b9 = Bişkok û rêzên 44 px an mezintir bi mişkê re jî
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Bişkokên mezintir û tiştek li pişt mişkê veşartî namîne. Di moda xweber de, destdana ekranê vedike û livandina mişkê digire
+t-b41c2c7b = Bişkokên mezintir û tiştek li pişt mişkê veşartî namîne. Di moda xweber de, destdana ekranê vedike û livandina mişkê digire
 
 # pt: Busca que perdoa erros
 # tr: Lêgerîna ku xeletiyan lê dibore
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Parzûn
 # tr: Parzûn {n}
 t-166c3c27 = Parzûn { $n }
 
+# pt: Foco sempre visível
+# tr: Fokus her tim xuya
+t-c6d72fd1 = Fokus her tim xuya
+
 # pt: Fora de casa
 # tr: Derveyî mal
 t-836c74aa = Derveyî mal
@@ -9332,6 +9400,10 @@ t-403a87a9 = Tevî sepan di paşperdeyê de jî dixebitin · hin ji wan berê ji
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Dixebite: telefon dikare rasterast bigihîje vê komputerê, heta dema operator IPv4 di nav xerîdaran de parve dike jî
 t-3dd80ca9 = Dixebite: telefon dikare rasterast bigihîje vê komputerê, heta dema operator IPv4 di nav xerîdaran de parve dike jî
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Paşxane û nivîsa saf û xêzên derve yên xurttir, di her rûkarê de
+t-c7a068bb = Paşxane û nivîsa saf û xêzên derve yên xurttir, di her rûkarê de
 
 # pt: Ganho
 # tr: Zêdekirin
@@ -9445,6 +9517,10 @@ t-44273a93 = Lîsteya stranan a kompakt
 # tr: Çop
 t-51e0bdc1 = Çop
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Dîtin û girtina wê hêsantir e
+t-95f115fb = Dîtin û girtina wê hêsantir e
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Çarçoveyên zêdetir tevgerê nermtir dikin û piçekî zêdetir bataryayê dixwin
 t-b5ea4add = Çarçoveyên zêdetir tevgerê nermtir dikin û piçekî zêdetir bataryayê dixwin
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Ber bi deverê agahdariyan ve biçûk bike
 # pt: Modo exclusivo
 # tr: Moda taybet
 t-33eb18e2 = Moda taybet
+
+# pt: Modo toque
+# tr: Moda destdanê
+t-0aa8b52a = Moda destdanê
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Her tiştê ku dihat, tişt bi tişt nîşan dide, bê ku tiştek biguherîne
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Navên ku veqetînerek heye lê tenê hunermendek in (Simon & Garfu
 # tr: Not
 t-f7e6fb46 = Not
 
-# pt: Nunca
-# tr: Tu carî
-t-d8464a9a = Tu carî
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Tu car nahêle lûtke ji herî zêde derbas bibe, tevî pêşzêdekirinê
 t-027fee1d = Tu car nahêle lûtke ji herî zêde derbas bibe, tevî pêşzêdekirinê
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Sepan digire û pirtûkxane vedigere wê rojê. Ya niha jî tê par
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Telefon girêdide, koleksiyona PC dilîze, albûman dixwaze û lîstikvanê kontrol dike
 t-639a3f3d = Telefon girêdide, koleksiyona PC dilîze, albûman dixwaze û lîstikvanê kontrol dike
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Çarçoveya kontrola ku tê bikaranîn piştî klîkê jî xuya dibe, ne tenê bi klavyeyê
+t-21bf7c12 = Çarçoveya kontrola ku tê bikaranîn piştî klîkê jî xuya dibe, ne tenê bi klavyeyê
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Dil di Niha lê dide, di darikê û di menûyê de
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Albûmên birêxistinkirî li ku dimînin
 # pt: Onde o som toca
 # tr: Deng li ku lê tê dan
 t-e804dfe4 = Deng li ku lê tê dan
-
-# pt: Opacidade
-# tr: Şefafî
-t-2f40c651 = Şefafî
 
 # pt: Organizar arquivos
 # tr: Pelan birêxistin bike
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Niha kontrol bike
 # tr: Dema vedibe li guhertoyên nû bigere
 t-a4657252 = Dema vedibe li guhertoyên nû bigere
 
-# pt: Pré-amplificação
-# tr: Pêşzêdekirin
-t-f8ead167 = Pêşzêdekirin
-
 # pt: Pré-lançamento {v} disponível
 # tr: Pêşweşana {v} heye
 t-1ebec997 = Pêşweşana { $v } heye
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Sembol
 # tr: Tenê berg
 t-04e70a32 = Tenê berg
 
+# pt: Só as opções desta página
+# tr: Tenê vebijarkên vê rûpelê
+t-c55a706f = Tenê vebijarkên vê rûpelê
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Tenê agahdar dike; daxistin û sazkirin her dem bi daxwaza te ye
 t-93610bcc = Tenê agahdar dike; daxistin û sazkirin her dem bi daxwaza te ye
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Tenê di çêkirina berg de derbas dibe
 # pt: Tamanho da interface
 # tr: Mezinahiya navrûyê
 t-fe568ae5 = Mezinahiya navrûyê
-
-# pt: Tamanho da letra
-# tr: Mezinahiya şiiran
-t-881ba71a = Mezinahiya şiiran
 
 # pt: Tamanho do texto
 # tr: Mezinahiya nivîsê
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Rake
 # pt: Tirar da coleção
 # tr: Ji koleksiyonê derxe
 t-a9869760 = Ji koleksiyonê derxe
+
+# pt: Toque e mouse
+# tr: Destdan û mişk
+t-2d6e074d = Destdan û mişk
 
 # pt: Travar a posição
 # tr: Cihê qefil bike
@@ -10161,6 +10237,10 @@ t-593040fc = V0 û V2: bitrate guhêrbar (V0 çêtirîn e); standard { $q }
 # tr: Bibîne
 t-e4bb0022 = Bibîne
 
+# pt: Ver melhor
+# tr: Çêtir bibîne
+t-a051f095 = Çêtir bibîne
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Guhertoya {a0} · ji nû ve avakirina bi Rust
 t-43ac7f0e = Guhertoya { $a0 } · ji nû ve avakirina bi Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = Vegere vê
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Vegera ser dîmenekê, an ji nû ve vekirina sepanê, lîsteyê li cihê ku te hişt dihêle
 t-7547e2ff = Vegera ser dîmenekê, an ji nû ve vekirina sepanê, lîsteyê li cihê ku te hişt dihêle
+
+# pt: Voltar ao padrão
+# tr: Vegere standardê
+t-964f5ac7 = Vegere standardê
 
 # pt: Voltar aos padrões
 # tr: Vegere bingehînan
@@ -11936,6 +12020,10 @@ t-780ff338 = Hê li vê lîsteyê tiştek ji bo lêdanê tune
 # pt: Nenhuma faixa casa com as regras
 # tr: Ti stran li gorî rêzikan nayê
 t-bc34f3ed = Ti stran li gorî rêzikan nayê
+
+# pt: Nota {k} de 5
+# tr: Nirx {k} ji 5
+t-b7d6f028 = Nirx { $k } ji 5
 
 # pt: Nova lista inteligente aqui
 # tr: Li vir lîsteyeke jîr a nû

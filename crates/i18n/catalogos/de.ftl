@@ -5400,6 +5400,10 @@ t-18e91240 = Die Zwischenablage ist leer. Kopiere den ParametricEQ- oder Graphic
 # tr: AutoEQ-Datei öffnen…
 t-e19e01ea = AutoEQ-Datei öffnen…
 
+# pt: Acessibilidade
+# tr: Barrierefreiheit
+t-87e1635f = Barrierefreiheit
+
 # pt: Acústico
 # tr: Akustisch
 t-1a71ebec = Akustisch
@@ -5576,6 +5580,10 @@ t-4f91b7be = Orange
 # tr: Songtexte, Daten, Links und Downloads über eigene Programme
 t-b0ebe61a = Songtexte, Daten, Links und Downloads über eigene Programme
 
+# pt: Ligado
+# tr: An
+t-7488843b = An
+
 # pt: Maior
 # tr: Größer
 t-90114a6b = Größer
@@ -5624,6 +5632,10 @@ t-58de2772 = Normal
 # tr: Neues Künstlertrennzeichen
 t-17e36570 = Neues Künstlertrennzeichen
 
+# pt: Nunca
+# tr: Nie
+t-d8464a9a = Nie
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Die Datei konnte nicht geöffnet werden: {e}
 t-c490d0fe = Die Datei konnte nicht geöffnet werden: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows erlaubt kein Schreiben in diesen Ordner: Du kannst hören, 
 # tr: Windows hat IPv6 nicht eingeschaltet
 t-3d1f28ba = Windows hat IPv6 nicht eingeschaltet
 
+# pt: O do Windows
+# tr: Wie in Windows
+t-9d1df9e2 = Wie in Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Die Adresse muss mit https:// beginnen
 t-482c0ec8 = Die Adresse muss mit https:// beginnen
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Der neue Name gilt, wenn der Kanal neu startet
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Was während der Wiedergabe angezeigt wird, Songtexte und Sterne
 t-dc763a07 = Was während der Wiedergabe angezeigt wird, Songtexte und Sterne
+
+# pt: Opacidade
+# tr: Deckkraft
+t-2f40c651 = Deckkraft
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paket erstellt. Bearbeite die tokens.toml und speichere: Die App übernimmt es sofort.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Flach
 # tr: Zum Beispiel: feat.  ·  ft.  ·  &  ·  ;  (bei Bedarf mit Leerzeichen drumherum)
 t-a38598b2 = Zum Beispiel: feat.  ·  ft.  ·  &  ·  ;  (bei Bedarf mit Leerzeichen drumherum)
 
+# pt: Pré-amplificação
+# tr: Vorverstärkung
+t-f8ead167 = Vorverstärkung
+
 # pt: Próxima
 # tr: Weiter
 t-15b7d664 = Weiter
@@ -5752,17 +5776,33 @@ t-946e6a72 = Pink
 # tr: Ausgabe, Übergänge, gleiche Lautstärke und Equalizer
 t-4a19dac9 = Ausgabe, Übergänge, gleiche Lautstärke und Equalizer
 
+# pt: Sempre
+# tr: Immer
+t-d1b5c8e1 = Immer
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Design, Farbe und Bewegung
-t-0516de21 = Design, Farbe und Bewegung
+# pt: Tamanho da letra
+# tr: Größe des Songtexts
+t-881ba71a = Größe des Songtexts
+
+# pt: Tema, cor e tamanho
+# tr: Design, Farbe und Größe
+t-e0d02eeb = Design, Farbe und Größe
 
 # pt: Tocar ou pausar
 # tr: Abspielen oder pausieren
 t-7ccc577a = Abspielen oder pausieren
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Touch, Text, Kontrast, Fokus und Bewegung
+t-d8ac5c84 = Touch, Text, Kontrast, Fokus und Bewegung
+
+# pt: Transição entre faixas
+# tr: Übergang zwischen Titeln
+t-62c23a03 = Übergang zwischen Titeln
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Eine Schrift aus dem Design-Paket konnte nicht geladen werden; Figtree wird verwendet.
@@ -7533,6 +7573,10 @@ t-35833fbb = Stopp
 # tr: Pause (Leertaste)
 t-355a7a68 = Pause (Leertaste)
 
+# pt: Posição na música
+# tr: Position im Titel
+t-86a8e278 = Position im Titel
+
 # pt: Próxima (Ctrl →)
 # tr: Weiter (Ctrl →)
 t-646426fe = Weiter (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Abspielen (Leertaste)
 # pt: Voltar
 # tr: Zurück
 t-f730f279 = Zurück
+
+# pt: Volume
+# tr: Lautstärke
+t-74f576af = Lautstärke
 
 # pt: abrir
 # tr: öffnen
@@ -7676,10 +7724,6 @@ t-5d38f64b = BEREINIGUNG
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Wenn eingeschaltet, koppelt sich das Smartphone per QR-Code, spielt die Sammlung des PCs ab, fordert Alben an, steuert den Player und speichert die Musik, die du auswählst. Kein Gerät kommt ohne deine Erlaubnis hinein, und jedes hat eigene Berechtigungen.
 t-ce790c59 = Wenn eingeschaltet, koppelt sich das Smartphone per QR-Code, spielt die Sammlung des PCs ab, fordert Alben an, steuert den Player und speichert die Musik, die du auswählst. Kein Gerät kommt ohne deine Erlaubnis hinein, und jedes hat eigene Berechtigungen.
-
-# pt: Ligado
-# tr: An
-t-7488843b = An
 
 # pt: Ligar a conexão
 # tr: Verbindung einschalten
@@ -8064,10 +8108,6 @@ t-2f63872e = Wiederholen
 # pt: Selecionar tudo
 # tr: Alles auswählen
 t-b0a57ece = Alles auswählen
-
-# pt: Volume
-# tr: Lautstärke
-t-74f576af = Lautstärke
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Alben, Künstler, Genres, Titel, Playlists
@@ -8617,6 +8657,10 @@ t-71065778 = Wiedergaben
 # tr: Ordner abspielen
 t-851585e5 = Ordner abspielen
 
+# pt: Tocar {a0}
+# tr: {a0} abspielen
+t-42bfb2c9 = { $a0 } abspielen
+
 # pt: Trocar capa
 # tr: Cover ändern
 t-aff3a515 = Cover ändern
@@ -8829,6 +8873,14 @@ t-61074fb8 = In diesem Netz noch nicht überprüfbar
 # tr: In dieser Sitzung noch nicht gesucht
 t-2c9de66c = In dieser Sitzung noch nicht gesucht
 
+# pt: Alto contraste
+# tr: Hoher Kontrast
+t-26ee8720 = Hoher Kontrast
+
+# pt: Alvos maiores
+# tr: Größere Ziele
+t-cd7dc850 = Größere Ziele
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Beim Öffnen der Titelliste scrollt sie zum laufenden Titel. Ctrl+J macht das jederzeit
 t-bde69777 = Beim Öffnen der Titelliste scrollt sie zum laufenden Titel. Ctrl+J macht das jederzeit
@@ -8937,6 +8989,10 @@ t-80d0b63b = Balken
 # tr: Wiedergabeleiste
 t-34d6ff82 = Wiedergabeleiste
 
+# pt: Barra de rolagem larga
+# tr: Breite Bildlaufleiste
+t-c821fdbe = Breite Bildlaufleiste
+
 # pt: Barra de título do Windows
 # tr: Windows-Titelleiste
 t-094018dc = Windows-Titelleiste
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Punkt
 # pt: Botão parar
 # tr: Stopp-Taste
 t-61347135 = Stopp-Taste
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Schaltflächen und Zeilen ab 44 px auch mit der Maus
+t-3fde80b9 = Schaltflächen und Zeilen ab 44 px auch mit der Maus
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Größere Schaltflächen, und nichts liegt hinter der Maus versteckt. Bei „Automatisch“ schaltet eine Berührung ihn ein und eine Mausbewegung aus
+t-b41c2c7b = Größere Schaltflächen, und nichts liegt hinter der Maus versteckt. Bei „Automatisch“ schaltet eine Berührung ihn ein und eine Mausbewegung aus
 
 # pt: Busca que perdoa erros
 # tr: Fehlertolerante Suche
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Foco sempre visível
+# tr: Fokus immer sichtbar
+t-c6d72fd1 = Fokus immer sichtbar
+
 # pt: Fora de casa
 # tr: Unterwegs
 t-836c74aa = Unterwegs
@@ -9332,6 +9400,10 @@ t-403a87a9 = Funktionieren auch, wenn die App im Hintergrund läuft · einige we
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Funktioniert: Das Handy kann diesen PC direkt erreichen, auch wenn der Anbieter IPv4 unter Kunden aufteilt
 t-3dd80ca9 = Funktioniert: Das Handy kann diesen PC direkt erreichen, auch wenn der Anbieter IPv4 unter Kunden aufteilt
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Reiner Hintergrund, reiner Text und stärkere Konturen, in jedem Design
+t-c7a068bb = Reiner Hintergrund, reiner Text und stärkere Konturen, in jedem Design
 
 # pt: Ganho
 # tr: Verstärkung
@@ -9445,6 +9517,10 @@ t-44273a93 = Kompakte Titelliste
 # tr: Papierkorb
 t-51e0bdc1 = Papierkorb
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Leichter zu sehen und zu greifen
+t-95f115fb = Leichter zu sehen und zu greifen
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Mehr Bilder pro Sekunde machen Bewegung flüssiger und verbrauchen etwas mehr Akku
 t-b5ea4add = Mehr Bilder pro Sekunde machen Bewegung flüssiger und verbrauchen etwas mehr Akku
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = In den Infobereich minimieren
 # pt: Modo exclusivo
 # tr: Exklusivmodus
 t-33eb18e2 = Exklusivmodus
+
+# pt: Modo toque
+# tr: Touch-Modus
+t-0aa8b52a = Touch-Modus
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Zeigt alles, was übernommen würde, Eintrag für Eintrag, ohne etwas zu ändern
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Namen, die ein Trennzeichen enthalten, aber ein einzelner Künstler
 # tr: Notizen
 t-f7e6fb46 = Notizen
 
-# pt: Nunca
-# tr: Nie
-t-d8464a9a = Nie
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Lässt den Pegel nie über das Maximum steigen, auch mit Vorverstärkung
 t-027fee1d = Lässt den Pegel nie über das Maximum steigen, auch mit Vorverstärkung
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Die App wird geschlossen, und die Mediathek kehrt zu dem Stand dies
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Das Smartphone koppelt sich, spielt die Sammlung des PCs ab, fordert Alben an und steuert den Player
 t-639a3f3d = Das Smartphone koppelt sich, spielt die Sammlung des PCs ab, fordert Alben an und steuert den Player
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Der Rahmen des aktiven Steuerelements erscheint auch nach einem Klick, nicht nur bei der Tastatur
+t-21bf7c12 = Der Rahmen des aktiven Steuerelements erscheint auch nach einem Klick, nicht nur bei der Tastatur
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Das Herz in der Wiedergabe, in der Leiste und im Menü
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Wohin geordnete Alben kommen
 # pt: Onde o som toca
 # tr: Wo der Ton abgespielt wird
 t-e804dfe4 = Wo der Ton abgespielt wird
-
-# pt: Opacidade
-# tr: Deckkraft
-t-2f40c651 = Deckkraft
 
 # pt: Organizar arquivos
 # tr: Dateien ordnen
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Jetzt prüfen
 # tr: Beim Start nach neuen Versionen suchen
 t-a4657252 = Beim Start nach neuen Versionen suchen
 
-# pt: Pré-amplificação
-# tr: Vorverstärkung
-t-f8ead167 = Vorverstärkung
-
 # pt: Pré-lançamento {v} disponível
 # tr: Vorabversion {v} verfügbar
 t-1ebec997 = Vorabversion { $v } verfügbar
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Symbol
 # tr: Nur Cover
 t-04e70a32 = Nur Cover
 
+# pt: Só as opções desta página
+# tr: Nur die Optionen dieser Seite
+t-c55a706f = Nur die Optionen dieser Seite
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Informiert nur; Herunterladen und Installieren stößt du immer selbst an
 t-93610bcc = Informiert nur; Herunterladen und Installieren stößt du immer selbst an
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Gilt nur im Cover-Layout
 # pt: Tamanho da interface
 # tr: Größe der Oberfläche
 t-fe568ae5 = Größe der Oberfläche
-
-# pt: Tamanho da letra
-# tr: Größe des Songtexts
-t-881ba71a = Größe des Songtexts
 
 # pt: Tamanho do texto
 # tr: Textgröße
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Entfernen
 # pt: Tirar da coleção
 # tr: Aus der Sammlung entfernen
 t-a9869760 = Aus der Sammlung entfernen
+
+# pt: Toque e mouse
+# tr: Touch und Maus
+t-2d6e074d = Touch und Maus
 
 # pt: Travar a posição
 # tr: Position sperren
@@ -10161,6 +10237,10 @@ t-593040fc = V0 und V2: variable Bitrate (V0 ist die beste); Standard { $q }
 # tr: Ansehen
 t-e4bb0022 = Ansehen
 
+# pt: Ver melhor
+# tr: Besser sehen
+t-a051f095 = Besser sehen
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · Neuaufbau in Rust
 t-43ac7f0e = Version { $a0 } · Neuaufbau in Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = Zurück zu diesem
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Wenn du zu einem Bildschirm zurückgehst oder die App neu öffnest, bleibt die Liste dort, wo du aufgehört hast
 t-7547e2ff = Wenn du zu einem Bildschirm zurückgehst oder die App neu öffnest, bleibt die Liste dort, wo du aufgehört hast
+
+# pt: Voltar ao padrão
+# tr: Standard wiederherstellen
+t-964f5ac7 = Standard wiederherstellen
 
 # pt: Voltar aos padrões
 # tr: Auf Standard zurücksetzen
@@ -11936,6 +12020,10 @@ t-780ff338 = In dieser Playlist gibt es noch nichts zum Abspielen
 # pt: Nenhuma faixa casa com as regras
 # tr: Kein Titel passt zu den Regeln
 t-bc34f3ed = Kein Titel passt zu den Regeln
+
+# pt: Nota {k} de 5
+# tr: Bewertung {k} von 5
+t-b7d6f028 = Bewertung { $k } von 5
 
 # pt: Nova lista inteligente aqui
 # tr: Neue intelligente Liste hier

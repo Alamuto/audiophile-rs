@@ -5400,6 +5400,10 @@ t-18e91240 = Bộ nhớ tạm đang trống. Hãy sao chép văn bản Parametri
 # tr: Mở tệp AutoEQ…
 t-e19e01ea = Mở tệp AutoEQ…
 
+# pt: Acessibilidade
+# tr: Trợ năng
+t-87e1635f = Trợ năng
+
 # pt: Acústico
 # tr: Acoustic
 t-1a71ebec = Acoustic
@@ -5576,6 +5580,10 @@ t-4f91b7be = Cam
 # tr: Lời bài hát, dữ liệu, liên kết và tải xuống qua các chương trình riêng
 t-b0ebe61a = Lời bài hát, dữ liệu, liên kết và tải xuống qua các chương trình riêng
 
+# pt: Ligado
+# tr: Bật
+t-7488843b = Bật
+
 # pt: Maior
 # tr: Lớn hơn
 t-90114a6b = Lớn hơn
@@ -5624,6 +5632,10 @@ t-58de2772 = Bình thường
 # tr: Dấu phân tách nghệ sĩ mới
 t-17e36570 = Dấu phân tách nghệ sĩ mới
 
+# pt: Nunca
+# tr: Không bao giờ
+t-d8464a9a = Không bao giờ
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Không mở được tệp: {e}
 t-c490d0fe = Không mở được tệp: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows không cho ghi vào thư mục này: bạn vẫn nghe đư�
 # tr: Windows chưa bật IPv6
 t-3d1f28ba = Windows chưa bật IPv6
 
+# pt: O do Windows
+# tr: Theo Windows
+t-9d1df9e2 = Theo Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Địa chỉ phải bắt đầu bằng https://
 t-482c0ec8 = Địa chỉ phải bắt đầu bằng https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Tên mới có hiệu lực khi kênh bật lại
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Những gì hiển thị khi phát, lời bài hát và số sao
 t-dc763a07 = Những gì hiển thị khi phát, lời bài hát và số sao
+
+# pt: Opacidade
+# tr: Độ mờ
+t-2f40c651 = Độ mờ
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Đã tạo gói. Chỉnh sửa tokens.toml và lưu: ứng dụng áp dụng ngay.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Phẳng
 # tr: Ví dụ: feat.  ·  ft.  ·  &  ·  ;  (có khoảng trắng xung quanh, nếu cần)
 t-a38598b2 = Ví dụ: feat.  ·  ft.  ·  &  ·  ;  (có khoảng trắng xung quanh, nếu cần)
 
+# pt: Pré-amplificação
+# tr: Tiền khuếch đại
+t-f8ead167 = Tiền khuếch đại
+
 # pt: Próxima
 # tr: Tiếp
 t-15b7d664 = Tiếp
@@ -5752,17 +5776,33 @@ t-946e6a72 = Hồng
 # tr: Đầu ra, chuyển bài, cân bằng âm lượng và bộ cân bằng âm
 t-4a19dac9 = Đầu ra, chuyển bài, cân bằng âm lượng và bộ cân bằng âm
 
+# pt: Sempre
+# tr: Luôn luôn
+t-d1b5c8e1 = Luôn luôn
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Giao diện, màu sắc và chuyển động
-t-0516de21 = Giao diện, màu sắc và chuyển động
+# pt: Tamanho da letra
+# tr: Cỡ chữ lời bài hát
+t-881ba71a = Cỡ chữ lời bài hát
+
+# pt: Tema, cor e tamanho
+# tr: Giao diện, màu và cỡ
+t-e0d02eeb = Giao diện, màu và cỡ
 
 # pt: Tocar ou pausar
 # tr: Phát hoặc tạm dừng
 t-7ccc577a = Phát hoặc tạm dừng
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Cảm ứng, chữ, tương phản, tiêu điểm và chuyển động
+t-d8ac5c84 = Cảm ứng, chữ, tương phản, tiêu điểm và chuyển động
+
+# pt: Transição entre faixas
+# tr: Chuyển tiếp giữa các bài
+t-62c23a03 = Chuyển tiếp giữa các bài
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Không tải được một phông chữ trong gói giao diện; đang dùng Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = Dừng
 # tr: Tạm dừng (Space)
 t-355a7a68 = Tạm dừng (Space)
 
+# pt: Posição na música
+# tr: Vị trí trong bài hát
+t-86a8e278 = Vị trí trong bài hát
+
 # pt: Próxima (Ctrl →)
 # tr: Tiếp (Ctrl →)
 t-646426fe = Tiếp (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Phát (Space)
 # pt: Voltar
 # tr: Quay lại
 t-f730f279 = Quay lại
+
+# pt: Volume
+# tr: Âm lượng
+t-74f576af = Âm lượng
 
 # pt: abrir
 # tr: mở
@@ -7676,10 +7724,6 @@ t-5d38f64b = DỌN DẸP
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Khi bật, điện thoại ghép đôi bằng mã QR, phát bộ sưu tập của PC, yêu cầu album, điều khiển trình phát và giữ các bản nhạc bạn chọn. Không thiết bị nào vào được nếu bạn chưa cho phép, và mỗi thiết bị có quyền riêng.
 t-ce790c59 = Khi bật, điện thoại ghép đôi bằng mã QR, phát bộ sưu tập của PC, yêu cầu album, điều khiển trình phát và giữ các bản nhạc bạn chọn. Không thiết bị nào vào được nếu bạn chưa cho phép, và mỗi thiết bị có quyền riêng.
-
-# pt: Ligado
-# tr: Bật
-t-7488843b = Bật
 
 # pt: Ligar a conexão
 # tr: Bật kết nối
@@ -8064,10 +8108,6 @@ t-2f63872e = Lặp lại
 # pt: Selecionar tudo
 # tr: Chọn tất cả
 t-b0a57ece = Chọn tất cả
-
-# pt: Volume
-# tr: Âm lượng
-t-74f576af = Âm lượng
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Album, Nghệ sĩ, Thể loại, Bài hát, Danh sách phát
@@ -8617,6 +8657,10 @@ t-71065778 = Lượt phát
 # tr: Phát thư mục
 t-851585e5 = Phát thư mục
 
+# pt: Tocar {a0}
+# tr: Phát {a0}
+t-42bfb2c9 = Phát { $a0 }
+
 # pt: Trocar capa
 # tr: Đổi ảnh bìa
 t-aff3a515 = Đổi ảnh bìa
@@ -8829,6 +8873,14 @@ t-61074fb8 = Chưa kiểm tra được trên mạng này
 # tr: Chưa kiểm tra trong phiên này
 t-2c9de66c = Chưa kiểm tra trong phiên này
 
+# pt: Alto contraste
+# tr: Tương phản cao
+t-26ee8720 = Tương phản cao
+
+# pt: Alvos maiores
+# tr: Vùng bấm lớn hơn
+t-cd7dc850 = Vùng bấm lớn hơn
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Khi mở danh sách bài hát, nó cuộn đến bài đang phát. Ctrl+J làm điều đó bất cứ lúc nào
 t-bde69777 = Khi mở danh sách bài hát, nó cuộn đến bài đang phát. Ctrl+J làm điều đó bất cứ lúc nào
@@ -8937,6 +8989,10 @@ t-80d0b63b = Thanh
 # tr: Thanh phát nhạc
 t-34d6ff82 = Thanh phát nhạc
 
+# pt: Barra de rolagem larga
+# tr: Thanh cuộn rộng
+t-c821fdbe = Thanh cuộn rộng
+
 # pt: Barra de título do Windows
 # tr: Thanh tiêu đề của Windows
 t-094018dc = Thanh tiêu đề của Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Chấm tròn
 # pt: Botão parar
 # tr: Nút dừng
 t-61347135 = Nút dừng
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Nút và hàng từ 44 px trở lên cả khi dùng chuột
+t-3fde80b9 = Nút và hàng từ 44 px trở lên cả khi dùng chuột
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Nút lớn hơn và không có gì ẩn sau con chuột. Ở chế độ tự động, chạm màn hình sẽ bật và di chuột sẽ tắt
+t-b41c2c7b = Nút lớn hơn và không có gì ẩn sau con chuột. Ở chế độ tự động, chạm màn hình sẽ bật và di chuột sẽ tắt
 
 # pt: Busca que perdoa erros
 # tr: Tìm kiếm chịu được lỗi gõ
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Bộ lọc
 # tr: Bộ lọc {n}
 t-166c3c27 = Bộ lọc { $n }
 
+# pt: Foco sempre visível
+# tr: Luôn thấy tiêu điểm
+t-c6d72fd1 = Luôn thấy tiêu điểm
+
 # pt: Fora de casa
 # tr: Ở ngoài nhà
 t-836c74aa = Ở ngoài nhà
@@ -9332,6 +9400,10 @@ t-403a87a9 = Hoạt động cả khi ứng dụng chạy nền · một số đ�
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Đang hoạt động: điện thoại có thể kết nối trực tiếp với PC này, kể cả khi nhà mạng chia sẻ IPv4 giữa các khách hàng
 t-3dd80ca9 = Đang hoạt động: điện thoại có thể kết nối trực tiếp với PC này, kể cả khi nhà mạng chia sẻ IPv4 giữa các khách hàng
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Nền và chữ thuần cùng đường viền đậm hơn, trong mọi giao diện
+t-c7a068bb = Nền và chữ thuần cùng đường viền đậm hơn, trong mọi giao diện
 
 # pt: Ganho
 # tr: Độ lợi
@@ -9445,6 +9517,10 @@ t-44273a93 = Danh sách bài hát gọn
 # tr: Thùng rác
 t-51e0bdc1 = Thùng rác
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Dễ thấy và dễ nắm hơn
+t-95f115fb = Dễ thấy và dễ nắm hơn
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Nhiều khung hình hơn giúp chuyển động mượt hơn và tốn pin hơn một chút
 t-b5ea4add = Nhiều khung hình hơn giúp chuyển động mượt hơn và tốn pin hơn một chút
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Thu nhỏ xuống khu vực thông báo
 # pt: Modo exclusivo
 # tr: Chế độ độc quyền
 t-33eb18e2 = Chế độ độc quyền
+
+# pt: Modo toque
+# tr: Chế độ cảm ứng
+t-0aa8b52a = Chế độ cảm ứng
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Hiển thị mọi thứ sẽ được chuyển sang, từng mục một, mà không thay đổi gì
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Những tên có dấu phân tách nhưng chỉ là một nghệ s�
 # tr: Ghi chú
 t-f7e6fb46 = Ghi chú
 
-# pt: Nunca
-# tr: Không bao giờ
-t-d8464a9a = Không bao giờ
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Không bao giờ để đỉnh vượt quá mức tối đa, kể cả khi có tiền khuếch đại
 t-027fee1d = Không bao giờ để đỉnh vượt quá mức tối đa, kể cả khi có tiền khuếch đại
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Ứng dụng đóng và thư viện quay lại như ngày đó. Th�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Điện thoại ghép đôi, phát bộ sưu tập của PC, yêu cầu album và điều khiển trình phát
 t-639a3f3d = Điện thoại ghép đôi, phát bộ sưu tập của PC, yêu cầu album và điều khiển trình phát
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Đường viền của mục đang dùng cũng hiện sau khi nhấp chuột, không chỉ khi dùng bàn phím
+t-21bf7c12 = Đường viền của mục đang dùng cũng hiện sau khi nhấp chuột, không chỉ khi dùng bàn phím
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Trái tim trong Đang phát, trên thanh phát nhạc và trong menu
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Nơi lưu các album đã sắp xếp
 # pt: Onde o som toca
 # tr: Nơi âm thanh phát ra
 t-e804dfe4 = Nơi âm thanh phát ra
-
-# pt: Opacidade
-# tr: Độ mờ
-t-2f40c651 = Độ mờ
 
 # pt: Organizar arquivos
 # tr: Sắp xếp tệp
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Kiểm tra ngay
 # tr: Kiểm tra phiên bản mới khi mở
 t-a4657252 = Kiểm tra phiên bản mới khi mở
 
-# pt: Pré-amplificação
-# tr: Tiền khuếch đại
-t-f8ead167 = Tiền khuếch đại
-
 # pt: Pré-lançamento {v} disponível
 # tr: Đã có bản phát hành trước {v}
 t-1ebec997 = Đã có bản phát hành trước { $v }
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Biểu tượng
 # tr: Chỉ ảnh bìa
 t-04e70a32 = Chỉ ảnh bìa
 
+# pt: Só as opções desta página
+# tr: Chỉ các tùy chọn trên trang này
+t-c55a706f = Chỉ các tùy chọn trên trang này
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Chỉ thông báo; tải về và cài đặt luôn do bạn quyết định
 t-93610bcc = Chỉ thông báo; tải về và cài đặt luôn do bạn quyết định
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Chỉ áp dụng ở bố cục ảnh bìa
 # pt: Tamanho da interface
 # tr: Kích thước giao diện
 t-fe568ae5 = Kích thước giao diện
-
-# pt: Tamanho da letra
-# tr: Cỡ chữ lời bài hát
-t-881ba71a = Cỡ chữ lời bài hát
 
 # pt: Tamanho do texto
 # tr: Cỡ chữ
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Bỏ
 # pt: Tirar da coleção
 # tr: Xóa khỏi bộ sưu tập
 t-a9869760 = Xóa khỏi bộ sưu tập
+
+# pt: Toque e mouse
+# tr: Cảm ứng và chuột
+t-2d6e074d = Cảm ứng và chuột
 
 # pt: Travar a posição
 # tr: Khóa vị trí
@@ -10161,6 +10237,10 @@ t-593040fc = V0 và V2: bitrate biến đổi (V0 là tốt nhất); mặc đị
 # tr: Xem
 t-e4bb0022 = Xem
 
+# pt: Ver melhor
+# tr: Nhìn rõ hơn
+t-a051f095 = Nhìn rõ hơn
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Phiên bản {a0} · bản dựng lại bằng Rust
 t-43ac7f0e = Phiên bản { $a0 } · bản dựng lại bằng Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = Quay lại mục này
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Quay lại một màn hình, hoặc mở lại ứng dụng, sẽ giữ danh sách ở nơi bạn dừng
 t-7547e2ff = Quay lại một màn hình, hoặc mở lại ứng dụng, sẽ giữ danh sách ở nơi bạn dừng
+
+# pt: Voltar ao padrão
+# tr: Khôi phục mặc định
+t-964f5ac7 = Khôi phục mặc định
 
 # pt: Voltar aos padrões
 # tr: Đặt lại về mặc định
@@ -11936,6 +12020,10 @@ t-780ff338 = Playlist này chưa có gì để phát
 # pt: Nenhuma faixa casa com as regras
 # tr: Không có bài hát nào khớp với các quy tắc
 t-bc34f3ed = Không có bài hát nào khớp với các quy tắc
+
+# pt: Nota {k} de 5
+# tr: Đánh giá {k} trên 5
+t-b7d6f028 = Đánh giá { $k } trên 5
 
 # pt: Nova lista inteligente aqui
 # tr: Danh sách thông minh mới ở đây

@@ -244,7 +244,7 @@ impl Casca {
     fn campo_filtro(&self, v: &V) -> Div {
         div()
             .w(px(260.0))
-            .h(px(36.0))
+            .h(px(alvo(36.0)))
             .px(px(12.0))
             .rounded(px(t().raio.medium))
             .bg(hsla(v.p.surface_raised))
@@ -255,17 +255,44 @@ impl Casca {
             .gap(px(8.0))
             .child(ico("list-filter", 15.0, v.tenue()))
             .child(
-                div().flex_1().min_w_0().child(
-                    Input::new(&self.filtro)
-                        .appearance(false)
-                        .bordered(false)
-                        .cleanable(true),
-                ),
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(Entrada::nova(&self.filtro, v).limpavel()),
             )
     }
 
     /// Título, subtítulo e os controles da direita.
     fn topo(&self, titulo: &str, sub: String, controles: Vec<AnyElement>, p: f32, v: &V) -> Div {
+        if self.pagina_baixa {
+            // numa linha só com os controles, para a lista ter mais que uma linha à vista
+            let cabeca = div()
+                .flex_1()
+                .min_w(px(110.0))
+                .flex()
+                .flex_col()
+                .child(tipo(div(), t().tipo.title2).truncate().child(titulo.to_owned()))
+                .when(!sub.is_empty(), |d| {
+                    d.child(
+                        tipo(div(), t().tipo.caption)
+                            .truncate()
+                            .text_color(v.fraco())
+                            .child(sub.clone()),
+                    )
+                });
+            return Self::entrar(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .items_center()
+                    .gap(px(10.0))
+                    .pb(px(10.0))
+                    .child(cabeca)
+                    .children(controles),
+                0,
+                p,
+            );
+        }
         Self::entrar(
             div()
                 .flex()
@@ -310,7 +337,7 @@ impl Casca {
                     .top(px(3.0))
                     .left(px(3.0 + W * x))
                     .w(px(W))
-                    .h(px(28.0))
+                    .h(px(alvo(28.0)))
                     .rounded(px(t().raio.small + 1.0))
                     .bg(v.sup())
                     .shadow(sombra(2, self.escuro())),
@@ -323,8 +350,9 @@ impl Casca {
                 tipo(div(), t().tipo.callout)
                     .id((id, i))
                     .relative()
+                    .flex_none()
                     .w(px(W))
-                    .h(px(28.0))
+                    .h(px(alvo(28.0)))
                     .flex()
                     .items_center()
                     .justify_center()
@@ -619,6 +647,8 @@ impl Casca {
         let corpo = if lista.is_empty() {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
+            // a barra tem o lugar dela, ao lado dos cartões
+            let largura = largura - crate::acesso_ui::trilho();
             let cols = ((largura + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
             self.colunas.insert(Tela::Albuns, cols);
             let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
@@ -685,24 +715,26 @@ impl Casca {
             .is_some_and(|f| a.faixas.iter().any(|&i| c.faixas[i].id == f.id));
         let raio = t().raio.card;
         let capa = self.capa_grade_el(a.capa.as_deref(), w, raio, v, cx);
+        let a_vista = revelar(h);
         let chave_play = format!("hp{ai}");
         let hp = self.v(&chave_play, 0.0);
         let play = div()
             .id(("play_alb", ai))
             .absolute()
             .right(px(10.0))
-            .bottom(px(10.0 - 6.0 * (1.0 - h)))
+            .bottom(px(10.0 - 6.0 * (1.0 - a_vista)))
             .size(px(44.0 + 4.0 * hp))
             .rounded_full()
             .bg(hsla(cor::misturar(v.acento, v.sobre_ui, 0.08 * hp)))
             .shadow(vec![
                 BoxShadow::new(px(0.0), px(4.0), hsla([0.0, 0.0, 0.0, 0.35])).blur_radius(px(12.0)),
             ])
-            .opacity(h)
+            .opacity(a_vista)
             .flex()
             .items_center()
             .justify_center()
             .cursor_pointer()
+            .aria_label(trf!("Tocar {a0}", a0 = a.titulo))
             .child(ico("play", 18.0, V::h(v.sobre_ui)))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hp{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
@@ -1001,6 +1033,7 @@ impl Casca {
             .gap(px(8.0))
             .child(
                 tipo(div(), t().tipo.callout)
+                    .max_w_full()
                     .text_color(v.fraco())
                     .font_features(tnum())
                     .child(meta.join(" · ")),
@@ -1009,7 +1042,7 @@ impl Casca {
                 d.child(Self::selo(a.qualidade.clone(), false, v))
             })
             .when(a.hi_res, |d| d.child(Self::selo(tr!("Hi-Res"), true, v)));
-        let botoes = div().flex().gap(px(10.0)).child(tocar).child(aleat);
+        let botoes = div().flex().flex_wrap().gap(px(10.0)).child(tocar).child(aleat);
         let painel_sel = self.painel_selecao(ai, v, cx);
         let sobre = self.sobre_album(&a.artista, &a.titulo, v, cx);
 
@@ -1108,6 +1141,7 @@ impl Casca {
                         tipo(div(), t().tipo.display)
                             .id("alb_titulo2")
                             .line_clamp(3)
+                            .text_ellipsis()
                             .child(a.titulo.clone()),
                         Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
                         cx,
@@ -1253,6 +1287,7 @@ impl Casca {
                     .w(px(28.0))
                     .flex()
                     .justify_center()
+                    .botao_a11y(tr!("Tocar"))
                     .child(num)
                     .on_click(cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();
@@ -1814,6 +1849,7 @@ impl Casca {
                 tipo(div(), t().tipo.headline)
                     .text_color(hsla(texto))
                     .line_clamp(2)
+                    .text_ellipsis()
                     .child(nome),
             )
             .child(
@@ -1919,7 +1955,15 @@ impl Casca {
                             plural(g.albuns.len(), tr!("álbum"), tr!("álbuns")),
                             plural(g.faixas.len(), tr!("faixa"), tr!("faixas"))
                         )))
-                        .child(div().mt(px(12.0)).flex().gap(px(10.0)).child(tocar).child(aleat)),
+                        .child(
+                            div()
+                                .mt(px(12.0))
+                                .flex()
+                                .flex_wrap()
+                                .gap(px(10.0))
+                                .child(tocar)
+                                .child(aleat),
+                        ),
                 )
                 .child(
                     tipo(div(), t().tipo.title2)
@@ -2096,12 +2140,12 @@ impl Casca {
                 }),
             )
             .track_scroll(&self.rolagem("faixas"))
+            // o cabeçalho das colunas fica fora da lista: a barra encosta por fora para as colunas não andarem
+            .barra_por_fora()
             .size_full()
             .opacity(suave(0.15, 0.9, p))
             .into_any_element()
         };
-        let base = self.rolagem("faixas").0.borrow().base_handle.clone();
-        let barra = self.barra_rolagem("faixas", &base, v, cx);
         div()
             .size_full()
             .flex()
@@ -2116,8 +2160,7 @@ impl Casca {
                     .min_h_0()
                     .pt(px(4.0))
                     .image_cache(self.capas_lru.clone())
-                    .child(corpo)
-                    .children(barra),
+                    .child(corpo),
             )
     }
 
@@ -2181,7 +2224,7 @@ impl Casca {
                 Rc::new(vec![f.caminho.clone()]),
                 f.nota,
                 13.0,
-                0.35 * h,
+                0.35 * revelar(h),
                 v,
                 cx,
             )
@@ -2194,14 +2237,14 @@ impl Casca {
         } else {
             tipo(div(), t().tipo.caption)
                 .font_features(tnum())
-                .text_color(if esta { v.ac() } else { v.tenue() })
+                .text_color(if esta { v.ac() } else { v.fraco() })
                 .child(formatar_num(pos as u64 + 1))
                 .into_any_element()
         };
         div()
             .id(("tf", fi))
             .w_full()
-            .h(px(if compacta { LINHA_COMPACTA } else { LINHA_FAIXA }))
+            .h(px(if compacta { alvo(LINHA_COMPACTA) } else { LINHA_FAIXA }))
             .px(px(12.0))
             .rounded(px(t().raio.small + 2.0))
             .bg(if selecionada {
@@ -2224,6 +2267,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .justify_center()
+                    .botao_a11y(tr!("Tocar"))
                     .child(num)
                     .on_click(cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();

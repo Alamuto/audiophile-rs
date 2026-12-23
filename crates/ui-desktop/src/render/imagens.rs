@@ -40,7 +40,7 @@ impl Casca {
                 .items_center()
                 .justify_center()
                 .cursor_pointer()
-                .opacity(0.0)
+                .opacity(revelar(0.0))
                 .group_hover(id, |s| s.opacity(1.0))
                 .child(ico("image-plus", 16.0, v.texto()))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))

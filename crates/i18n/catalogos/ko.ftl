@@ -5400,6 +5400,10 @@ t-18e91240 = 클립보드가 비어 있어요. AutoEQ의 ParametricEQ 또는 Gra
 # tr: AutoEQ 파일 열기…
 t-e19e01ea = AutoEQ 파일 열기…
 
+# pt: Acessibilidade
+# tr: 접근성
+t-87e1635f = 접근성
+
 # pt: Acústico
 # tr: 어쿠스틱
 t-1a71ebec = 어쿠스틱
@@ -5576,6 +5580,10 @@ t-4f91b7be = 주황
 # tr: 별도 프로그램을 통한 가사, 데이터, 링크, 다운로드
 t-b0ebe61a = 별도 프로그램을 통한 가사, 데이터, 링크, 다운로드
 
+# pt: Ligado
+# tr: 켜짐
+t-7488843b = 켜짐
+
 # pt: Maior
 # tr: 더 크게
 t-90114a6b = 더 크게
@@ -5624,6 +5632,10 @@ t-58de2772 = 보통
 # tr: 새 아티스트 구분자
 t-17e36570 = 새 아티스트 구분자
 
+# pt: Nunca
+# tr: 안 함
+t-d8464a9a = 안 함
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: 파일을 열지 못했어요: {e}
 t-c490d0fe = 파일을 열지 못했어요: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows가 이 폴더에 쓰기를 허용하지 않아요. 안에 �
 # tr: Windows가 IPv6를 켜지 않았습니다
 t-3d1f28ba = Windows가 IPv6를 켜지 않았습니다
 
+# pt: O do Windows
+# tr: Windows 설정 따르기
+t-9d1df9e2 = Windows 설정 따르기
+
 # pt: O endereço precisa começar com https://
 # tr: 주소는 https://로 시작해야 해요
 t-482c0ec8 = 주소는 https://로 시작해야 해요
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = 새 이름은 채널이 다시 켜질 때 적용돼요
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: 재생 중 표시되는 항목, 가사, 별점
 t-dc763a07 = 재생 중 표시되는 항목, 가사, 별점
+
+# pt: Opacidade
+# tr: 불투명도
+t-2f40c651 = 불투명도
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: 패키지를 만들었어요. tokens.toml을 편집하고 저장하면 앱에 바로 적용돼요.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = 평탄
 # tr: 예: feat.  ·  ft.  ·  &  ·  ;  (필요하면 앞뒤에 공백 포함)
 t-a38598b2 = 예: feat.  ·  ft.  ·  &  ·  ;  (필요하면 앞뒤에 공백 포함)
 
+# pt: Pré-amplificação
+# tr: 프리앰프
+t-f8ead167 = 프리앰프
+
 # pt: Próxima
 # tr: 다음
 t-15b7d664 = 다음
@@ -5752,17 +5776,33 @@ t-946e6a72 = 분홍
 # tr: 출력, 전환, 음량 균일화, 이퀄라이저
 t-4a19dac9 = 출력, 전환, 음량 균일화, 이퀄라이저
 
+# pt: Sempre
+# tr: 항상
+t-d1b5c8e1 = 항상
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: 테마, 색상, 움직임
-t-0516de21 = 테마, 색상, 움직임
+# pt: Tamanho da letra
+# tr: 가사 크기
+t-881ba71a = 가사 크기
+
+# pt: Tema, cor e tamanho
+# tr: 테마, 색, 크기
+t-e0d02eeb = 테마, 색, 크기
 
 # pt: Tocar ou pausar
 # tr: 재생 또는 일시정지
 t-7ccc577a = 재생 또는 일시정지
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: 터치, 글자, 대비, 포커스, 움직임
+t-d8ac5c84 = 터치, 글자, 대비, 포커스, 움직임
+
+# pt: Transição entre faixas
+# tr: 곡 사이 전환
+t-62c23a03 = 곡 사이 전환
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: 테마 팩의 글꼴을 불러오지 못해 Figtree를 사용해요.
@@ -7533,6 +7573,10 @@ t-35833fbb = 정지
 # tr: 일시정지 (Space)
 t-355a7a68 = 일시정지 (Space)
 
+# pt: Posição na música
+# tr: 곡 재생 위치
+t-86a8e278 = 곡 재생 위치
+
 # pt: Próxima (Ctrl →)
 # tr: 다음 (Ctrl →)
 t-646426fe = 다음 (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = 재생 (Space)
 # pt: Voltar
 # tr: 뒤로
 t-f730f279 = 뒤로
+
+# pt: Volume
+# tr: 볼륨
+t-74f576af = 볼륨
 
 # pt: abrir
 # tr: 열기
@@ -7676,10 +7724,6 @@ t-5d38f64b = 정리
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: 켜면 휴대폰이 QR로 페어링되어 PC의 컬렉션을 재생하고, 앨범을 요청하고, 플레이어를 조작하며, 골라 둔 음악을 저장해요. 허락하지 않은 기기는 들어올 수 없고, 기기마다 권한이 따로 있어요.
 t-ce790c59 = 켜면 휴대폰이 QR로 페어링되어 PC의 컬렉션을 재생하고, 앨범을 요청하고, 플레이어를 조작하며, 골라 둔 음악을 저장해요. 허락하지 않은 기기는 들어올 수 없고, 기기마다 권한이 따로 있어요.
-
-# pt: Ligado
-# tr: 켜짐
-t-7488843b = 켜짐
 
 # pt: Ligar a conexão
 # tr: 연결 켜기
@@ -8064,10 +8108,6 @@ t-2f63872e = 반복
 # pt: Selecionar tudo
 # tr: 모두 선택
 t-b0a57ece = 모두 선택
-
-# pt: Volume
-# tr: 볼륨
-t-74f576af = 볼륨
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: 앨범, 아티스트, 장르, 트랙, 재생목록
@@ -8617,6 +8657,10 @@ t-71065778 = 재생 횟수
 # tr: 폴더 재생
 t-851585e5 = 폴더 재생
 
+# pt: Tocar {a0}
+# tr: {a0} 재생
+t-42bfb2c9 = { $a0 } 재생
+
 # pt: Trocar capa
 # tr: 커버 바꾸기
 t-aff3a515 = 커버 바꾸기
@@ -8829,6 +8873,14 @@ t-61074fb8 = 이 네트워크에서는 아직 확인하지 못했습니다
 # tr: 이번 세션에서는 아직 확인하지 않았어요
 t-2c9de66c = 이번 세션에서는 아직 확인하지 않았어요
 
+# pt: Alto contraste
+# tr: 고대비
+t-26ee8720 = 고대비
+
+# pt: Alvos maiores
+# tr: 더 큰 조작 영역
+t-cd7dc850 = 더 큰 조작 영역
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: 곡 목록을 열면 재생 중인 곡으로 스크롤돼요. Ctrl+J로 언제든 이동할 수 있어요
 t-bde69777 = 곡 목록을 열면 재생 중인 곡으로 스크롤돼요. Ctrl+J로 언제든 이동할 수 있어요
@@ -8937,6 +8989,10 @@ t-80d0b63b = 바
 # tr: 재생 바
 t-34d6ff82 = 재생 바
 
+# pt: Barra de rolagem larga
+# tr: 넓은 스크롤 막대
+t-c821fdbe = 넓은 스크롤 막대
+
 # pt: Barra de título do Windows
 # tr: Windows 제목 표시줄
 t-094018dc = Windows 제목 표시줄
@@ -8952,6 +9008,14 @@ t-29dbdc66 = 점
 # pt: Botão parar
 # tr: 정지 버튼
 t-61347135 = 정지 버튼
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: 마우스를 쓸 때도 버튼과 행을 44px 이상으로
+t-3fde80b9 = 마우스를 쓸 때도 버튼과 행을 44px 이상으로
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: 버튼이 커지고 마우스를 올려야 보이던 것도 표시됩니다. 자동에서는 화면을 터치하면 켜지고 마우스를 움직이면 꺼집니다
+t-b41c2c7b = 버튼이 커지고 마우스를 올려야 보이던 것도 표시됩니다. 자동에서는 화면을 터치하면 켜지고 마우스를 움직이면 꺼집니다
 
 # pt: Busca que perdoa erros
 # tr: 오타를 허용하는 검색
@@ -9301,6 +9365,10 @@ t-f7ca18fb = 필터
 # tr: 필터 {n}
 t-166c3c27 = 필터 { $n }
 
+# pt: Foco sempre visível
+# tr: 포커스 항상 표시
+t-c6d72fd1 = 포커스 항상 표시
+
 # pt: Fora de casa
 # tr: 집 밖
 t-836c74aa = 집 밖
@@ -9332,6 +9400,10 @@ t-403a87a9 = 앱이 백그라운드에 있어도 작동해요 · 일부는 이�
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: 작동 중: 통신사가 IPv4를 여러 고객과 공유해도 휴대폰이 이 PC에 직접 연결할 수 있습니다
 t-3dd80ca9 = 작동 중: 통신사가 IPv4를 여러 고객과 공유해도 휴대폰이 이 PC에 직접 연결할 수 있습니다
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: 모든 테마에서 순수한 배경과 글자, 더 뚜렷한 윤곽선
+t-c7a068bb = 모든 테마에서 순수한 배경과 글자, 더 뚜렷한 윤곽선
 
 # pt: Ganho
 # tr: 게인
@@ -9445,6 +9517,10 @@ t-44273a93 = 간결한 곡 목록
 # tr: 휴지통
 t-51e0bdc1 = 휴지통
 
+# pt: Mais fácil de ver e de agarrar
+# tr: 더 잘 보이고 잡기 쉽습니다
+t-95f115fb = 더 잘 보이고 잡기 쉽습니다
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: 프레임이 많을수록 움직임이 부드러워지지만 배터리를 조금 더 써요
 t-b5ea4add = 프레임이 많을수록 움직임이 부드러워지지만 배터리를 조금 더 써요
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = 알림 영역으로 최소화
 # pt: Modo exclusivo
 # tr: 독점 모드
 t-33eb18e2 = 독점 모드
+
+# pt: Modo toque
+# tr: 터치 모드
+t-0aa8b52a = 터치 모드
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: 아무것도 바꾸지 않고, 가져올 모든 항목을 하나씩 보여 줘요
@@ -9593,10 +9673,6 @@ t-c286c4a1 = 구분자가 있지만 한 아티스트인 이름 (Simon & Garfunke
 # tr: 메모
 t-f7e6fb46 = 메모
 
-# pt: Nunca
-# tr: 안 함
-t-d8464a9a = 안 함
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 프리앰프를 써도 피크가 최대치를 넘지 않게 해요
 t-027fee1d = 프리앰프를 써도 피크가 최대치를 넘지 않게 해요
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = 앱이 닫히고 라이브러리는 이날의 상태로 돌아갑�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: 휴대폰이 페어링되어 PC의 컬렉션을 재생하고, 앨범을 요청하고, 플레이어를 조작해요
 t-639a3f3d = 휴대폰이 페어링되어 PC의 컬렉션을 재생하고, 앨범을 요청하고, 플레이어를 조작해요
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: 사용 중인 컨트롤의 윤곽선을 키보드뿐 아니라 클릭한 뒤에도 표시합니다
+t-21bf7c12 = 사용 중인 컨트롤의 윤곽선을 키보드뿐 아니라 클릭한 뒤에도 표시합니다
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: 재생 중 화면, 바, 메뉴의 하트
@@ -9716,10 +9796,6 @@ t-e857d8d0 = 정리된 앨범이 저장되는 위치
 # pt: Onde o som toca
 # tr: 소리가 재생되는 곳
 t-e804dfe4 = 소리가 재생되는 곳
-
-# pt: Opacidade
-# tr: 불투명도
-t-2f40c651 = 불투명도
 
 # pt: Organizar arquivos
 # tr: 파일 정리
@@ -9873,10 +9949,6 @@ t-2fe06f61 = 지금 확인
 # tr: 시작할 때 새 버전 확인
 t-a4657252 = 시작할 때 새 버전 확인
 
-# pt: Pré-amplificação
-# tr: 프리앰프
-t-f8ead167 = 프리앰프
-
 # pt: Pré-lançamento {v} disponível
 # tr: 사전 릴리스 {v}을(를) 사용할 수 있어요
 t-1ebec997 = 사전 릴리스 { $v }을(를) 사용할 수 있어요
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = 기호
 # tr: 커버만
 t-04e70a32 = 커버만
 
+# pt: Só as opções desta página
+# tr: 이 페이지의 옵션만
+t-c55a706f = 이 페이지의 옵션만
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 알림만 해요. 다운로드와 설치는 항상 직접 요청해야 해요
 t-93610bcc = 알림만 해요. 다운로드와 설치는 항상 직접 요청해야 해요
@@ -10052,10 +10128,6 @@ t-e962fbb8 = 커버 형식에서만 적용돼요
 # pt: Tamanho da interface
 # tr: 인터페이스 크기
 t-fe568ae5 = 인터페이스 크기
-
-# pt: Tamanho da letra
-# tr: 가사 크기
-t-881ba71a = 가사 크기
 
 # pt: Tamanho do texto
 # tr: 텍스트 크기
@@ -10084,6 +10156,10 @@ t-02fe62f7 = 제거
 # pt: Tirar da coleção
 # tr: 컬렉션에서 제거
 t-a9869760 = 컬렉션에서 제거
+
+# pt: Toque e mouse
+# tr: 터치와 마우스
+t-2d6e074d = 터치와 마우스
 
 # pt: Travar a posição
 # tr: 위치 고정
@@ -10161,6 +10237,10 @@ t-593040fc = V0 및 V2: 가변 비트레이트 (V0이 최고); 기본 { $q }
 # tr: 보기
 t-e4bb0022 = 보기
 
+# pt: Ver melhor
+# tr: 더 잘 보기
+t-a051f095 = 더 잘 보기
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 버전 {a0} · Rust 재구축
 t-43ac7f0e = 버전 { $a0 } · Rust 재구축
@@ -10196,6 +10276,10 @@ t-b9372e81 = 이 항목으로 돌아가기
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: 이전 화면으로 돌아가거나 앱을 다시 열면 목록이 멈춘 위치에 있어요
 t-7547e2ff = 이전 화면으로 돌아가거나 앱을 다시 열면 목록이 멈춘 위치에 있어요
+
+# pt: Voltar ao padrão
+# tr: 기본값으로 되돌리기
+t-964f5ac7 = 기본값으로 되돌리기
 
 # pt: Voltar aos padrões
 # tr: 기본값으로 되돌리기
@@ -11936,6 +12020,10 @@ t-780ff338 = 이 재생목록에는 아직 재생할 곡이 없어요
 # pt: Nenhuma faixa casa com as regras
 # tr: 규칙에 맞는 곡이 없어요
 t-bc34f3ed = 규칙에 맞는 곡이 없어요
+
+# pt: Nota {k} de 5
+# tr: 평점 {k}/5
+t-b7d6f028 = 평점 { $k }/5
 
 # pt: Nova lista inteligente aqui
 # tr: 여기에 새 스마트 목록

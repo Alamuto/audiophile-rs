@@ -28,6 +28,7 @@
 extern crate i18n;
 
 mod abas;
+mod acesso_ui;
 mod aparelhos_ui;
 mod app;
 mod assets;
@@ -273,7 +274,10 @@ fn main() {
         .with_assets(assets::Recursos)
         .run(move |cx: &mut App| {
             gpui_kit::init(cx);
-            zoom::aplicar(&motor.config().interface.tamanho);
+            zoom::aplicar(
+                &motor.config().interface.tamanho,
+                motor.config().interface.tamanho_texto,
+            );
             let _ = cx
                 .text_system()
                 .add_fonts(assets::FONTE.iter().map(|f| Cow::Borrowed(*f)).collect());

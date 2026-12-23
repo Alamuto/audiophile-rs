@@ -120,12 +120,15 @@ impl Casca {
     /// pela direita. Quem desenha o menu o vira para cima quando não cabe embaixo (retorno R9, item 9:
     /// antes ele abria num canto fixo, longe do botão quando a barra mudava de layout ou na capa cheia).
     fn perto_do_cursor(&self, window: &Window, largura: f32) -> (f32, f32) {
-        let m = window.mouse_position();
+        let m = match self.acesso.botao_do_teclado {
+            Some((x, y)) if window.last_input_was_keyboard() => gpui_kit::point(gpui_kit::px(x), gpui_kit::px(y)),
+            _ => window.mouse_position(),
+        };
         let tam = window.viewport_size();
         let x = (f32::from(m.x) - largura + 20.0).clamp(8.0, (f32::from(tam.width) - largura - 8.0).max(8.0));
         // o cursor pode estar fora da janela (atalho de teclado, mouse em outra tela): o menu se ancora
         // então no alto da barra, de onde ele abre para cima
-        let topo_barra = f32::from(tam.height) - crate::render::ALTURA_BARRA;
+        let topo_barra = f32::from(tam.height) - crate::render::altura_barra();
         let y = f32::from(m.y) - 14.0;
         (
             x,

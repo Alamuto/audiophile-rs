@@ -442,7 +442,6 @@ impl Casca {
                 Acao::Ir(Tela::Albuns),
             ));
         let h_rol = self.rolagem("lateral");
-        let barra = self.barra_rolagem("lateral", &h_rol.0.borrow().base_handle.clone(), v, cx);
         div()
             .w(px(self.lateral_w()))
             .flex_none()
@@ -466,27 +465,19 @@ impl Casca {
             .flex_col()
             .child(cabeca)
             .child(
-                div()
-                    .relative()
-                    .flex_1()
-                    .min_h_0()
-                    // o trilho da rolagem (14 px, à direita da lista) fica dentro da lateral: o vão de fora é
-                    // da alça de arrasto (retorno R9, item 22)
-                    .mr(px(10.0))
-                    .child(
-                        uniform_list(
-                            "lateral_bib",
-                            n,
-                            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                                r.filter_map(|i| Some((i, l2.linha(i)?)))
-                                    .map(|(i, l)| me.linha_lateral(i, &l, &vv, cx).into_any_element())
-                                    .collect()
-                            }),
-                        )
-                        .track_scroll(&h_rol)
-                        .size_full(),
+                div().relative().flex_1().min_h_0().child(
+                    uniform_list(
+                        "lateral_bib",
+                        n,
+                        cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                            r.filter_map(|i| Some((i, l2.linha(i)?)))
+                                .map(|(i, l)| me.linha_lateral(i, &l, &vv, cx).into_any_element())
+                                .collect()
+                        }),
                     )
-                    .children(barra),
+                    .track_scroll(&h_rol)
+                    .size_full(),
+                ),
             )
     }
 
@@ -875,13 +866,17 @@ impl Casca {
     /// A Biblioteca em tela cheia: as fichas no topo trocam entre as telas dela.
     pub(super) fn com_fichas(&mut self, atual: Tela, pagina: Div, v: &V, cx: &mut Context<Self>) -> Div {
         // sem espaço, as fichas quebram linha em vez de passar da borda do painel
-        let mut fichas = div().flex().flex_wrap().items_center().gap(px(8.0)).pb(px(18.0));
-        fichas = fichas.child(
-            tipo(div(), t().tipo.headline)
-                .mr(px(8.0))
-                .text_color(v.fraco())
-                .child(tr!("Sua biblioteca")),
-        );
+        let mut fichas = div().flex().flex_wrap().items_center().gap(px(8.0));
+        if self.pagina_baixa {
+            fichas = fichas.pb(px(10.0));
+        } else {
+            fichas = fichas.pb(px(18.0)).child(
+                tipo(div(), t().tipo.headline)
+                    .mr(px(8.0))
+                    .text_color(v.fraco())
+                    .child(tr!("Sua biblioteca")),
+            );
+        }
         for tl in [
             Tela::Playlists,
             Tela::Albuns,

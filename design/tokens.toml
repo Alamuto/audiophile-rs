@@ -148,6 +148,12 @@ tab-min        = 128   # aba do topo: ícone + ~6 letras + X; sem espaço, as ou
 tab-max        = 200
 menu-margin    = 8     # distância mínima de um menu suspenso à borda da janela
 toast-max      = 420   # largura máxima de um aviso
+# barra de rolagem: a faixa que o conteúdo deixa livre (e que aceita o clique) e o polegar dentro dela
+scrollbar            = 14
+scrollbar-thumb      = 6
+scrollbar-wide       = 22   # Configurações › Acessibilidade › Barra de rolagem larga
+scrollbar-wide-thumb = 12
+scrollbar-thumb-min  = 36   # o polegar não fica menor que isto, por maior que seja a lista
 
 # ── Som de interface (sintetizado pelo motor de áudio do próprio app, sem arquivos) ─────────────
 [sound]
@@ -170,4 +176,5 @@ drop     = "GESTURE_END"
 # ── Alvos e foco ────────────────────────────────────────────────────────────────────────────────
 [target]
 desktop-min = 24     # px, WCAG 2.5.8
+touch-min   = 44     # px, modo toque e "Alvos maiores" (WCAG 2.5.5)
 mobile-min  = 48     # dp

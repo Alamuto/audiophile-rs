@@ -453,6 +453,8 @@ pub struct Listas {
     pub dialogo: Option<Dialogo>,
     pub dialogo_fechando: bool,
     pub guarda: Guarda,
+    /// A abertura do diálogo cujo conteúdo não coube e não tem lista própria: ele rola inteiro.
+    pub inteiro: std::rc::Rc<std::cell::Cell<Option<u64>>>,
     pub erro_dialogo: Option<String>,
     pub suspenso: Option<Suspenso>,
     pub suspenso_fechando: bool,

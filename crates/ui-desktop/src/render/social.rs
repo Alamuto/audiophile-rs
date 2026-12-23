@@ -34,13 +34,13 @@ const CORES_AUTOR: [Cor; 8] = [
 
 fn cor_autor(nome: &str, v: &V) -> Hsla {
     let h = nome.bytes().fold(5381u32, |h, b| h.wrapping_mul(33) ^ u32::from(b));
-    hsla(cor::misturar(CORES_AUTOR[(h % 8) as usize], v.p.text, 0.18))
+    crate::acesso_ui::tom(cor::misturar(CORES_AUTOR[(h % 8) as usize], v.p.text, 0.18))
 }
 
 fn cor_status(st: Option<u32>, v: &V) -> Hsla {
     match st {
-        Some(2) => hsla(VERDE),
-        Some(1) => hsla(AMBAR),
+        Some(2) => crate::acesso_ui::tom(VERDE),
+        Some(1) => crate::acesso_ui::tom(AMBAR),
         _ => v.tenue(),
     }
 }
@@ -208,7 +208,15 @@ impl Casca {
                     tr!("Diga do que gosta e receba recomendações e pessoas parecidas."),
                     v,
                 ))
-                .child(div().pt(px(4.0)).flex().gap(px(10.0)).child(criar).child(entrar)),
+                .child(
+                    div()
+                        .pt(px(4.0))
+                        .flex()
+                        .flex_wrap()
+                        .gap(px(10.0))
+                        .child(criar)
+                        .child(entrar),
+                ),
         )
     }
 
@@ -694,7 +702,7 @@ impl Casca {
         let h = self.v("h_social_catalogo", 0.0);
         let catalogo = tipo(div(), t().tipo.callout)
             .id("social_catalogo")
-            .h(px(ALTURA_SALA))
+            .h(px(alvo(ALTURA_SALA)))
             .px(px(10.0))
             .rounded(px(t().raio.medium))
             .flex()
@@ -754,7 +762,7 @@ impl Casca {
             col = col.child(
                 tipo(div(), t().tipo.callout)
                     .id(("social_sala", i))
-                    .h(px(ALTURA_SALA))
+                    .h(px(alvo(ALTURA_SALA)))
                     .px(px(10.0))
                     .rounded(px(t().raio.medium))
                     .flex()
@@ -991,7 +999,7 @@ impl Casca {
                     .flex()
                     .justify_end()
                     .text_color(if aberta {
-                        hsla(VERDE)
+                        crate::acesso_ui::tom(VERDE)
                     } else {
                         hsla(cor::misturar(v.p.text_muted, v.acento, h))
                     })
@@ -1262,12 +1270,12 @@ impl Casca {
         let chave = format!("h_social_mb{j}");
         let h = self.v(&chave, 0.0);
         let (n1, n2, n3) = (nome.to_owned(), nome.to_owned(), nome.to_owned());
-        let botoes = (h > 0.05 && !eu).then(|| {
+        let botoes = (revelar(h) > 0.05 && !eu).then(|| {
             let mut b = div()
                 .flex()
                 .items_center()
                 .gap(px(2.0))
-                .opacity(h)
+                .opacity(revelar(h))
                 .child(self.mini_botao(
                     ("social_mb_msg", j),
                     "message-circle",
@@ -1302,7 +1310,7 @@ impl Casca {
         div()
             .id(("social_mb", j))
             .w_full()
-            .h(px(ALTURA_MEMBRO))
+            .h(px(alvo(ALTURA_MEMBRO)))
             .px(px(10.0))
             .rounded(px(t().raio.medium))
             .flex()
@@ -1411,7 +1419,7 @@ impl Casca {
                 }
             });
             let hora = ultima.map(|m| m.hora).unwrap_or_default();
-            let fechar = (h > 0.05).then(|| {
+            let fechar = (revelar(h) > 0.05).then(|| {
                 self.mini_botao(
                     ("social_pv_x", i),
                     "x",
@@ -1421,7 +1429,7 @@ impl Casca {
                     cx,
                     so(AcaoSocial::FecharPrivada(i)),
                 )
-                .opacity(h)
+                .opacity(revelar(h))
             });
             col = col.child(
                 div()
@@ -2177,7 +2185,7 @@ impl Casca {
         let it = item.to_owned();
         let it2 = item.to_owned();
         let fracao = (n.unsigned_abs() as f32 / maior as f32).clamp(0.04, 1.0);
-        let gostar = (h > 0.05).then(|| {
+        let gostar = (revelar(h) > 0.05).then(|| {
             self.mini_botao(
                 ("social_rc_add", i),
                 "thumbs-up",
@@ -2187,7 +2195,7 @@ impl Casca {
                 cx,
                 so(AcaoSocial::Item(it2.clone())),
             )
-            .opacity(h)
+            .opacity(revelar(h))
         });
         div()
             .id(("social_rc", i))
@@ -2215,7 +2223,7 @@ impl Casca {
                     .rounded_full()
                     .bg(v.ac_a(0.10))
                     .child(div().h_full().w(relative(fracao)).rounded_full().bg(if n < 0 {
-                        hsla(VERMELHO)
+                        crate::acesso_ui::tom(VERMELHO)
                     } else {
                         v.ac_a(0.6)
                     })),
@@ -2295,11 +2303,11 @@ impl Casca {
         let h = self.v(&chave, 0.0);
         let st = self.social.status.get(nome).copied();
         let (a, b) = (nome.to_owned(), nome.to_owned());
-        let botoes = (h > 0.05).then(|| {
+        let botoes = (revelar(h) > 0.05).then(|| {
             div()
                 .flex()
                 .gap(px(2.0))
-                .opacity(h)
+                .opacity(revelar(h))
                 .child(self.mini_botao(
                     ("social_sm_msg", i),
                     "message-circle",

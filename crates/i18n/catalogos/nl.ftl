@@ -5400,6 +5400,10 @@ t-18e91240 = Het klembord is leeg. Kopieer de tekst van ParametricEQ of GraphicE
 # tr: AutoEQ-bestand openen…
 t-e19e01ea = AutoEQ-bestand openen…
 
+# pt: Acessibilidade
+# tr: Toegankelijkheid
+t-87e1635f = Toegankelijkheid
+
 # pt: Acústico
 # tr: Akoestisch
 t-1a71ebec = Akoestisch
@@ -5576,6 +5580,10 @@ t-4f91b7be = Oranje
 # tr: Songteksten, gegevens, links en downloads via aparte programma's
 t-b0ebe61a = Songteksten, gegevens, links en downloads via aparte programma's
 
+# pt: Ligado
+# tr: Aan
+t-7488843b = Aan
+
 # pt: Maior
 # tr: Groter
 t-90114a6b = Groter
@@ -5624,6 +5632,10 @@ t-58de2772 = Normaal
 # tr: Nieuw artiestenscheidingsteken
 t-17e36570 = Nieuw artiestenscheidingsteken
 
+# pt: Nunca
+# tr: Nooit
+t-d8464a9a = Nooit
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Het bestand kon niet worden geopend: {e}
 t-c490d0fe = Het bestand kon niet worden geopend: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows staat niet toe dat er in deze map wordt geschreven: je kunt
 # tr: Windows heeft IPv6 niet ingeschakeld
 t-3d1f28ba = Windows heeft IPv6 niet ingeschakeld
 
+# pt: O do Windows
+# tr: Zoals in Windows
+t-9d1df9e2 = Zoals in Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Het adres moet beginnen met https://
 t-482c0ec8 = Het adres moet beginnen met https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = De nieuwe naam geldt zodra het kanaal opnieuw start
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Wat er tijdens het afspelen te zien is, songteksten en sterren
 t-dc763a07 = Wat er tijdens het afspelen te zien is, songteksten en sterren
+
+# pt: Opacidade
+# tr: Dekking
+t-2f40c651 = Dekking
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pakket gemaakt. Bewerk tokens.toml en sla op: de app past het meteen toe.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Vlak
 # tr: Bijvoorbeeld: feat.  ·  ft.  ·  &  ·  ;  (met spaties eromheen, indien nodig)
 t-a38598b2 = Bijvoorbeeld: feat.  ·  ft.  ·  &  ·  ;  (met spaties eromheen, indien nodig)
 
+# pt: Pré-amplificação
+# tr: Voorversterking
+t-f8ead167 = Voorversterking
+
 # pt: Próxima
 # tr: Volgende
 t-15b7d664 = Volgende
@@ -5752,17 +5776,33 @@ t-946e6a72 = Roze
 # tr: Uitvoer, overgangen, gelijk volume en equalizer
 t-4a19dac9 = Uitvoer, overgangen, gelijk volume en equalizer
 
+# pt: Sempre
+# tr: Altijd
+t-d1b5c8e1 = Altijd
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Thema, kleur en beweging
-t-0516de21 = Thema, kleur en beweging
+# pt: Tamanho da letra
+# tr: Grootte van de songtekst
+t-881ba71a = Grootte van de songtekst
+
+# pt: Tema, cor e tamanho
+# tr: Thema, kleur en grootte
+t-e0d02eeb = Thema, kleur en grootte
 
 # pt: Tocar ou pausar
 # tr: Afspelen of pauzeren
 t-7ccc577a = Afspelen of pauzeren
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Aanraking, tekst, contrast, focus en beweging
+t-d8ac5c84 = Aanraking, tekst, contrast, focus en beweging
+
+# pt: Transição entre faixas
+# tr: Overgang tussen nummers
+t-62c23a03 = Overgang tussen nummers
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Een lettertype uit het themapakket is niet geladen; Figtree wordt gebruikt.
@@ -7533,6 +7573,10 @@ t-35833fbb = Stoppen
 # tr: Pauzeren (Spatie)
 t-355a7a68 = Pauzeren (Spatie)
 
+# pt: Posição na música
+# tr: Positie in het nummer
+t-86a8e278 = Positie in het nummer
+
 # pt: Próxima (Ctrl →)
 # tr: Volgende (Ctrl →)
 t-646426fe = Volgende (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Afspelen (Spatie)
 # pt: Voltar
 # tr: Terug
 t-f730f279 = Terug
+
+# pt: Volume
+# tr: Volume
+t-74f576af = Volume
 
 # pt: abrir
 # tr: openen
@@ -7676,10 +7724,6 @@ t-5d38f64b = OPSCHONEN
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Aan: de telefoon koppelt via de QR-code, speelt de collectie van de pc af, vraagt albums aan, bedient de speler en bewaart de muziek die je kiest. Geen apparaat komt erin zonder jouw toestemming, en elk apparaat heeft eigen rechten.
 t-ce790c59 = Aan: de telefoon koppelt via de QR-code, speelt de collectie van de pc af, vraagt albums aan, bedient de speler en bewaart de muziek die je kiest. Geen apparaat komt erin zonder jouw toestemming, en elk apparaat heeft eigen rechten.
-
-# pt: Ligado
-# tr: Aan
-t-7488843b = Aan
 
 # pt: Ligar a conexão
 # tr: Verbinding aanzetten
@@ -8064,10 +8108,6 @@ t-2f63872e = Herhalen
 # pt: Selecionar tudo
 # tr: Alles selecteren
 t-b0a57ece = Alles selecteren
-
-# pt: Volume
-# tr: Volume
-t-74f576af = Volume
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Albums, Artiesten, Genres, Nummers, Afspeellijsten
@@ -8617,6 +8657,10 @@ t-71065778 = Afgespeeld
 # tr: Map afspelen
 t-851585e5 = Map afspelen
 
+# pt: Tocar {a0}
+# tr: {a0} afspelen
+t-42bfb2c9 = { $a0 } afspelen
+
 # pt: Trocar capa
 # tr: Hoes wijzigen
 t-aff3a515 = Hoes wijzigen
@@ -8829,6 +8873,14 @@ t-61074fb8 = Nog niet te controleren op dit netwerk
 # tr: In deze sessie nog niet gezocht
 t-2c9de66c = In deze sessie nog niet gezocht
 
+# pt: Alto contraste
+# tr: Hoog contrast
+t-26ee8720 = Hoog contrast
+
+# pt: Alvos maiores
+# tr: Grotere doelen
+t-cd7dc850 = Grotere doelen
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Bij het openen van de nummerlijst scrolt die naar het nummer dat speelt. Ctrl+J doet dat op elk moment
 t-bde69777 = Bij het openen van de nummerlijst scrolt die naar het nummer dat speelt. Ctrl+J doet dat op elk moment
@@ -8937,6 +8989,10 @@ t-80d0b63b = Balk
 # tr: Afspeelbalk
 t-34d6ff82 = Afspeelbalk
 
+# pt: Barra de rolagem larga
+# tr: Brede schuifbalk
+t-c821fdbe = Brede schuifbalk
+
 # pt: Barra de título do Windows
 # tr: Titelbalk van Windows
 t-094018dc = Titelbalk van Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Stip
 # pt: Botão parar
 # tr: Stopknop
 t-61347135 = Stopknop
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Knoppen en rijen van 44 px of meer, ook met de muis
+t-3fde80b9 = Knoppen en rijen van 44 px of meer, ook met de muis
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Grotere knoppen en niets verborgen achter de muis. Bij automatisch zet het scherm aanraken dit aan en de muis bewegen uit
+t-b41c2c7b = Grotere knoppen en niets verborgen achter de muis. Bij automatisch zet het scherm aanraken dit aan en de muis bewegen uit
 
 # pt: Busca que perdoa erros
 # tr: Zoeken dat typefouten vergeeft
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Foco sempre visível
+# tr: Focus altijd zichtbaar
+t-c6d72fd1 = Focus altijd zichtbaar
+
 # pt: Fora de casa
 # tr: Buiten huis
 t-836c74aa = Buiten huis
@@ -9332,6 +9400,10 @@ t-403a87a9 = Werken ook als de app op de achtergrond draait · sommige worden al
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Werkt: de telefoon kan deze pc direct bereiken, ook als de provider IPv4 over klanten verdeelt
 t-3dd80ca9 = Werkt: de telefoon kan deze pc direct bereiken, ook als de provider IPv4 over klanten verdeelt
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Zuivere achtergrond en tekst en sterkere randen, in elk thema
+t-c7a068bb = Zuivere achtergrond en tekst en sterkere randen, in elk thema
 
 # pt: Ganho
 # tr: Versterking
@@ -9445,6 +9517,10 @@ t-44273a93 = Compacte nummerlijst
 # tr: Prullenbak
 t-51e0bdc1 = Prullenbak
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Makkelijker te zien en vast te pakken
+t-95f115fb = Makkelijker te zien en vast te pakken
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Meer frames maken de beweging vloeiender en gebruiken iets meer batterij
 t-b5ea4add = Meer frames maken de beweging vloeiender en gebruiken iets meer batterij
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Minimaliseren naar het systeemvak
 # pt: Modo exclusivo
 # tr: Exclusieve modus
 t-33eb18e2 = Exclusieve modus
+
+# pt: Modo toque
+# tr: Aanraakmodus
+t-0aa8b52a = Aanraakmodus
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Toont alles wat zou worden overgezet, item voor item, zonder iets te wijzigen
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Namen met een scheidingsteken maar die één artiest zijn (Simon & 
 # tr: Notities
 t-f7e6fb46 = Notities
 
-# pt: Nunca
-# tr: Nooit
-t-d8464a9a = Nooit
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Laat de piek nooit boven het maximum komen, ook niet met voorversterking
 t-027fee1d = Laat de piek nooit boven het maximum komen, ook niet met voorversterking
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = De app sluit en de bibliotheek keert terug naar die van deze dag. D
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: De telefoon koppelt, speelt de collectie van de pc af, vraagt albums aan en bedient de speler
 t-639a3f3d = De telefoon koppelt, speelt de collectie van de pc af, vraagt albums aan en bedient de speler
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: De rand van het gebruikte element verschijnt ook na een klik, niet alleen met het toetsenbord
+t-21bf7c12 = De rand van het gebruikte element verschijnt ook na een klik, niet alleen met het toetsenbord
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Het hartje in Nu afspelen, in de balk en in het menu
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Waar de geordende albums komen
 # pt: Onde o som toca
 # tr: Waar het geluid speelt
 t-e804dfe4 = Waar het geluid speelt
-
-# pt: Opacidade
-# tr: Dekking
-t-2f40c651 = Dekking
 
 # pt: Organizar arquivos
 # tr: Bestanden ordenen
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Nu controleren
 # tr: Bij het starten op nieuwe versies controleren
 t-a4657252 = Bij het starten op nieuwe versies controleren
 
-# pt: Pré-amplificação
-# tr: Voorversterking
-t-f8ead167 = Voorversterking
-
 # pt: Pré-lançamento {v} disponível
 # tr: Pre-release {v} beschikbaar
 t-1ebec997 = Pre-release { $v } beschikbaar
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Symbool
 # tr: Alleen hoes
 t-04e70a32 = Alleen hoes
 
+# pt: Só as opções desta página
+# tr: Alleen de opties op deze pagina
+t-c55a706f = Alleen de opties op deze pagina
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Meldt het alleen; downloaden en installeren vraag jij altijd zelf
 t-93610bcc = Meldt het alleen; downloaden en installeren vraag jij altijd zelf
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Geldt alleen in de coverindeling
 # pt: Tamanho da interface
 # tr: Grootte van de interface
 t-fe568ae5 = Grootte van de interface
-
-# pt: Tamanho da letra
-# tr: Grootte van de songtekst
-t-881ba71a = Grootte van de songtekst
 
 # pt: Tamanho do texto
 # tr: Tekstgrootte
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Verwijderen
 # pt: Tirar da coleção
 # tr: Uit de collectie halen
 t-a9869760 = Uit de collectie halen
+
+# pt: Toque e mouse
+# tr: Aanraking en muis
+t-2d6e074d = Aanraking en muis
 
 # pt: Travar a posição
 # tr: De positie vergrendelen
@@ -10161,6 +10237,10 @@ t-593040fc = V0 en V2: variabele bitrate (V0 is het beste); standaard { $q }
 # tr: Bekijken
 t-e4bb0022 = Bekijken
 
+# pt: Ver melhor
+# tr: Beter zien
+t-a051f095 = Beter zien
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Versie {a0} · herbouw in Rust
 t-43ac7f0e = Versie { $a0 } · herbouw in Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = Terug naar deze
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Teruggaan naar een scherm, of de app opnieuw openen, laat de lijst staan waar je was gebleven
 t-7547e2ff = Teruggaan naar een scherm, of de app opnieuw openen, laat de lijst staan waar je was gebleven
+
+# pt: Voltar ao padrão
+# tr: Standaard herstellen
+t-964f5ac7 = Standaard herstellen
 
 # pt: Voltar aos padrões
 # tr: Standaardwaarden herstellen
@@ -11936,6 +12020,10 @@ t-780ff338 = Nog niets om af te spelen in deze afspeellijst
 # pt: Nenhuma faixa casa com as regras
 # tr: Geen enkel nummer voldoet aan de regels
 t-bc34f3ed = Geen enkel nummer voldoet aan de regels
+
+# pt: Nota {k} de 5
+# tr: Beoordeling {k} van 5
+t-b7d6f028 = Beoordeling { $k } van 5
 
 # pt: Nova lista inteligente aqui
 # tr: Nieuwe slimme lijst hier

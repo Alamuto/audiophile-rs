@@ -180,7 +180,7 @@ impl Casca {
         } else if atual {
             (tr!("Trabalhando"), v.ac())
         } else {
-            (tr!("Ligada"), hsla(VERDE))
+            (tr!("Ligada"), crate::acesso_ui::tom(VERDE))
         };
         let colar = ligada.then(|| {
             self.botao(
@@ -286,7 +286,7 @@ impl Casca {
                 .flex()
                 .items_center()
                 .gap(px(12.0))
-                .child(ico("circle-alert", 18.0, hsla(AMBAR)))
+                .child(ico("circle-alert", 18.0, crate::acesso_ui::tom(AMBAR)))
                 .child(tipo(div(), t().tipo.callout).flex_1().child(trf!(
                     "{a0} da coleção sumiram de uma vez. Confirme para tirar as versões do celular \
                              (vão para a lixeira por 30 dias).",
@@ -338,7 +338,7 @@ impl Casca {
                                 } else {
                                     v.ac_a(0.12)
                                 })
-                                .text_color(if realce { hsla(AMBAR) } else { v.ac() })
+                                .text_color(if realce { crate::acesso_ui::tom(AMBAR) } else { v.ac() })
                                 .child(n.to_string()),
                         )
                     })
@@ -363,7 +363,7 @@ impl Casca {
         if let Some(err) = &self.esteira.erro {
             d = d.child(
                 tipo(div(), t().tipo.caption)
-                    .text_color(hsla(VERMELHO))
+                    .text_color(crate::acesso_ui::tom(VERMELHO))
                     .child(trf!("Não li os pedidos: {err}", err = err)),
             );
         }
@@ -613,7 +613,7 @@ impl Casca {
                     .flex()
                     .items_start()
                     .gap(px(10.0))
-                    .child(ico("circle-x", 16.0, hsla(VERMELHO)))
+                    .child(ico("circle-x", 16.0, crate::acesso_ui::tom(VERMELHO)))
                     .child(tipo(div(), t().tipo.callout).flex_1().child(p.erro.clone())),
             );
         }
@@ -660,7 +660,7 @@ impl Casca {
                     .flex()
                     .items_start()
                     .gap(px(10.0))
-                    .child(ico("clock", 16.0, hsla(AMBAR)))
+                    .child(ico("clock", 16.0, crate::acesso_ui::tom(AMBAR)))
                     .child(
                         div()
                             .flex_1()
@@ -917,8 +917,8 @@ impl Casca {
             let chave = format!("h_est_c{i}");
             let h = self.v(&chave, 0.0);
             let (cor_c, rot_c) = match c.confianca {
-                Confianca::Alta => (hsla(VERDE), "alta"),
-                Confianca::Media => (hsla(AMBAR), tr!("média")),
+                Confianca::Alta => (crate::acesso_ui::tom(VERDE), "alta"),
+                Confianca::Media => (crate::acesso_ui::tom(AMBAR), tr!("média")),
                 Confianca::Baixa => (v.tenue(), "baixa"),
             };
             let faixas = if c.faixas_esperadas > 0 {
@@ -1018,7 +1018,7 @@ impl Casca {
                                 d.child(
                                     tipo(div(), t().tipo.caption)
                                         .truncate()
-                                        .text_color(hsla(AMBAR))
+                                        .text_color(crate::acesso_ui::tom(AMBAR))
                                         .child(avisos),
                                 )
                             }),
@@ -1060,7 +1060,7 @@ impl Casca {
             if ruins > 0 {
                 linhas.push((
                     "circle-x",
-                    hsla(VERMELHO),
+                    crate::acesso_ui::tom(VERMELHO),
                     trf!(
                         "Integridade: {a0} com defeito",
                         a0 = plural(ruins, tr!("arquivo"), tr!("arquivos"))
@@ -1069,7 +1069,7 @@ impl Casca {
             } else {
                 linhas.push((
                     "shield-check",
-                    hsla(VERDE),
+                    crate::acesso_ui::tom(VERDE),
                     trf!("Integridade: {a0} conferidos, nenhum defeito", a0 = ok),
                 ));
             }
@@ -1079,9 +1079,9 @@ impl Casca {
             let veredito = texto_de(s, "veredito");
             let rotulo = texto_de(s, "rotulo");
             let (icone, cor_e) = match veredito.as_str() {
-                "ok" => ("audio-waveform", hsla(VERDE)),
-                "com_perdas" => ("circle-alert", hsla(VERMELHO)),
-                "suspeito" => ("circle-alert", hsla(AMBAR)),
+                "ok" => ("audio-waveform", crate::acesso_ui::tom(VERDE)),
+                "com_perdas" => ("circle-alert", crate::acesso_ui::tom(VERMELHO)),
+                "suspeito" => ("circle-alert", crate::acesso_ui::tom(AMBAR)),
                 _ => ("audio-waveform", v.tenue()),
             };
             linhas.push((

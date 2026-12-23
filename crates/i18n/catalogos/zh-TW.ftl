@@ -5400,6 +5400,10 @@ t-18e91240 = 剪貼簿是空的。請複製 AutoEQ 的 ParametricEQ 或 GraphicE
 # tr: 開啟 AutoEQ 檔案…
 t-e19e01ea = 開啟 AutoEQ 檔案…
 
+# pt: Acessibilidade
+# tr: 協助工具
+t-87e1635f = 協助工具
+
 # pt: Acústico
 # tr: 原聲
 t-1a71ebec = 原聲
@@ -5576,6 +5580,10 @@ t-4f91b7be = 橘色
 # tr: 透過獨立程式提供歌詞、資料、連結和下載
 t-b0ebe61a = 透過獨立程式提供歌詞、資料、連結和下載
 
+# pt: Ligado
+# tr: 已開啟
+t-7488843b = 已開啟
+
 # pt: Maior
 # tr: 較大
 t-90114a6b = 較大
@@ -5624,6 +5632,10 @@ t-58de2772 = 一般
 # tr: 新的藝人分隔符號
 t-17e36570 = 新的藝人分隔符號
 
+# pt: Nunca
+# tr: 永不
+t-d8464a9a = 永不
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: 無法開啟檔案：{e}
 t-c490d0fe = 無法開啟檔案：{ $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows 不允許寫入這個資料夾：你可以聽裡面的內�
 # tr: Windows 未能開啟 IPv6
 t-3d1f28ba = Windows 未能開啟 IPv6
 
+# pt: O do Windows
+# tr: 跟隨 Windows
+t-9d1df9e2 = 跟隨 Windows
+
 # pt: O endereço precisa começar com https://
 # tr: 位址必須以 https:// 開頭
 t-482c0ec8 = 位址必須以 https:// 開頭
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = 新名稱會在通道重新開啟時生效
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: 播放時顯示的內容、歌詞與星等
 t-dc763a07 = 播放時顯示的內容、歌詞與星等
+
+# pt: Opacidade
+# tr: 不透明度
+t-2f40c651 = 不透明度
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: 套件已建立。編輯 tokens.toml 並儲存：App 會立即套用。
@@ -5728,6 +5748,10 @@ t-a4c58c67 = 平面
 # tr: 例如：feat.  ·  ft.  ·  &  ·  ;（必要時前後加空格）
 t-a38598b2 = 例如：feat.  ·  ft.  ·  &  ·  ;（必要時前後加空格）
 
+# pt: Pré-amplificação
+# tr: 前置放大
+t-f8ead167 = 前置放大
+
 # pt: Próxima
 # tr: 下一首
 t-15b7d664 = 下一首
@@ -5752,17 +5776,33 @@ t-946e6a72 = 粉紅色
 # tr: 輸出、轉場、音量平衡與等化器
 t-4a19dac9 = 輸出、轉場、音量平衡與等化器
 
+# pt: Sempre
+# tr: 一律
+t-d1b5c8e1 = 一律
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: 主題、色彩與動態
-t-0516de21 = 主題、色彩與動態
+# pt: Tamanho da letra
+# tr: 歌詞大小
+t-881ba71a = 歌詞大小
+
+# pt: Tema, cor e tamanho
+# tr: 主題、色彩和大小
+t-e0d02eeb = 主題、色彩和大小
 
 # pt: Tocar ou pausar
 # tr: 播放或暫停
 t-7ccc577a = 播放或暫停
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: 觸控、文字、對比、焦點和動態效果
+t-d8ac5c84 = 觸控、文字、對比、焦點和動態效果
+
+# pt: Transição entre faixas
+# tr: 曲目間轉場
+t-62c23a03 = 曲目間轉場
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: 主題套件中的某個字型無法載入；改用 Figtree。
@@ -7533,6 +7573,10 @@ t-35833fbb = 停止
 # tr: 暫停（空白鍵）
 t-355a7a68 = 暫停（空白鍵）
 
+# pt: Posição na música
+# tr: 歌曲播放位置
+t-86a8e278 = 歌曲播放位置
+
 # pt: Próxima (Ctrl →)
 # tr: 下一首（Ctrl →）
 t-646426fe = 下一首（Ctrl →）
@@ -7568,6 +7612,10 @@ t-0e16276b = 播放（空白鍵）
 # pt: Voltar
 # tr: 返回
 t-f730f279 = 返回
+
+# pt: Volume
+# tr: 音量
+t-74f576af = 音量
 
 # pt: abrir
 # tr: 開啟
@@ -7676,10 +7724,6 @@ t-5d38f64b = 清理
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: 開啟後，手機可透過 QR 碼配對、播放電腦的收藏、請求專輯、控制播放器，並保存你選擇的音樂。未經允許不會有任何裝置加入，且每台裝置都有各自的權限。
 t-ce790c59 = 開啟後，手機可透過 QR 碼配對、播放電腦的收藏、請求專輯、控制播放器，並保存你選擇的音樂。未經允許不會有任何裝置加入，且每台裝置都有各自的權限。
-
-# pt: Ligado
-# tr: 已開啟
-t-7488843b = 已開啟
 
 # pt: Ligar a conexão
 # tr: 開啟連線
@@ -8064,10 +8108,6 @@ t-2f63872e = 重複播放
 # pt: Selecionar tudo
 # tr: 全選
 t-b0a57ece = 全選
-
-# pt: Volume
-# tr: 音量
-t-74f576af = 音量
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: 專輯、藝人、流派、曲目、播放清單
@@ -8617,6 +8657,10 @@ t-71065778 = 播放次數
 # tr: 播放資料夾
 t-851585e5 = 播放資料夾
 
+# pt: Tocar {a0}
+# tr: 播放 {a0}
+t-42bfb2c9 = 播放 { $a0 }
+
 # pt: Trocar capa
 # tr: 更換封面
 t-aff3a515 = 更換封面
@@ -8829,6 +8873,14 @@ t-61074fb8 = 在此網路中尚無法檢查
 # tr: 本次工作階段尚未檢查
 t-2c9de66c = 本次工作階段尚未檢查
 
+# pt: Alto contraste
+# tr: 高對比
+t-26ee8720 = 高對比
+
+# pt: Alvos maiores
+# tr: 更大的點按區域
+t-cd7dc850 = 更大的點按區域
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: 開啟曲目清單時會捲動到正在播放的曲目。隨時可按 Ctrl+J 執行
 t-bde69777 = 開啟曲目清單時會捲動到正在播放的曲目。隨時可按 Ctrl+J 執行
@@ -8937,6 +8989,10 @@ t-80d0b63b = 列
 # tr: 播放列
 t-34d6ff82 = 播放列
 
+# pt: Barra de rolagem larga
+# tr: 寬捲軸
+t-c821fdbe = 寬捲軸
+
 # pt: Barra de título do Windows
 # tr: Windows 標題列
 t-094018dc = Windows 標題列
@@ -8952,6 +9008,14 @@ t-29dbdc66 = 圓點
 # pt: Botão parar
 # tr: 停止按鈕
 t-61347135 = 停止按鈕
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: 使用滑鼠時按鈕和列也不小於 44 px
+t-3fde80b9 = 使用滑鼠時按鈕和列也不小於 44 px
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: 按鈕更大，不再有需要滑鼠停留才顯示的內容。自動模式下，觸碰螢幕會開啟，移動滑鼠會關閉
+t-b41c2c7b = 按鈕更大，不再有需要滑鼠停留才顯示的內容。自動模式下，觸碰螢幕會開啟，移動滑鼠會關閉
 
 # pt: Busca que perdoa erros
 # tr: 容錯搜尋
@@ -9301,6 +9365,10 @@ t-f7ca18fb = 濾波器
 # tr: 濾波器 {n}
 t-166c3c27 = 濾波器 { $n }
 
+# pt: Foco sempre visível
+# tr: 一律顯示焦點
+t-c6d72fd1 = 一律顯示焦點
+
 # pt: Fora de casa
 # tr: 外出
 t-836c74aa = 外出
@@ -9332,6 +9400,10 @@ t-403a87a9 = 即使 App 在背景執行也能運作 · 有些已被其他程式�
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: 正常：即使電信業者讓多個用戶共用 IPv4，手機也能直接連線這部電腦
 t-3dd80ca9 = 正常：即使電信業者讓多個用戶共用 IPv4，手機也能直接連線這部電腦
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: 在任何主題下使用純色背景和文字以及更明顯的外框
+t-c7a068bb = 在任何主題下使用純色背景和文字以及更明顯的外框
 
 # pt: Ganho
 # tr: 增益
@@ -9445,6 +9517,10 @@ t-44273a93 = 精簡曲目清單
 # tr: 資源回收筒
 t-51e0bdc1 = 資源回收筒
 
+# pt: Mais fácil de ver e de agarrar
+# tr: 更容易看清和拖曳
+t-95f115fb = 更容易看清和拖曳
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: 更多影格會讓動態更流暢，但耗電稍多
 t-b5ea4add = 更多影格會讓動態更流暢，但耗電稍多
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = 最小化到通知區域
 # pt: Modo exclusivo
 # tr: 獨佔模式
 t-33eb18e2 = 獨佔模式
+
+# pt: Modo toque
+# tr: 觸控模式
+t-0aa8b52a = 觸控模式
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: 逐項列出所有會帶入的內容，但不做任何變更
@@ -9593,10 +9673,6 @@ t-c286c4a1 = 含有分隔符號但屬於單一藝人的名稱（Simon & Garfunke
 # tr: 備註
 t-f7e6fb46 = 備註
 
-# pt: Nunca
-# tr: 永不
-t-d8464a9a = 永不
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: 即使使用前置放大，也不會讓峰值超過上限
 t-027fee1d = 即使使用前置放大，也不會讓峰值超過上限
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = App 關閉後，音樂庫會回到當天的狀態。目前的也會
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: 手機配對、播放電腦的收藏、請求專輯並控制播放器
 t-639a3f3d = 手機配對、播放電腦的收藏、請求專輯並控制播放器
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: 使用中的控制項在點按後也會顯示外框，而不只在使用鍵盤時
+t-21bf7c12 = 使用中的控制項在點按後也會顯示外框，而不只在使用鍵盤時
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: 播放中頁面、播放列與選單中的愛心
@@ -9716,10 +9796,6 @@ t-e857d8d0 = 整理後專輯的存放位置
 # pt: Onde o som toca
 # tr: 聲音播放的位置
 t-e804dfe4 = 聲音播放的位置
-
-# pt: Opacidade
-# tr: 不透明度
-t-2f40c651 = 不透明度
 
 # pt: Organizar arquivos
 # tr: 整理檔案
@@ -9873,10 +9949,6 @@ t-2fe06f61 = 立即檢查
 # tr: 啟動時檢查新版本
 t-a4657252 = 啟動時檢查新版本
 
-# pt: Pré-amplificação
-# tr: 前置放大
-t-f8ead167 = 前置放大
-
 # pt: Pré-lançamento {v} disponível
 # tr: 有可用的預先發行版 {v}
 t-1ebec997 = 有可用的預先發行版 { $v }
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = 符號
 # tr: 僅封面
 t-04e70a32 = 僅封面
 
+# pt: Só as opções desta página
+# tr: 僅限本頁的選項
+t-c55a706f = 僅限本頁的選項
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: 只會通知你；下載與安裝一律由你決定
 t-93610bcc = 只會通知你；下載與安裝一律由你決定
@@ -10052,10 +10128,6 @@ t-e962fbb8 = 僅適用於封面版面
 # pt: Tamanho da interface
 # tr: 介面大小
 t-fe568ae5 = 介面大小
-
-# pt: Tamanho da letra
-# tr: 歌詞大小
-t-881ba71a = 歌詞大小
 
 # pt: Tamanho do texto
 # tr: 文字大小
@@ -10084,6 +10156,10 @@ t-02fe62f7 = 移除
 # pt: Tirar da coleção
 # tr: 從收藏中移除
 t-a9869760 = 從收藏中移除
+
+# pt: Toque e mouse
+# tr: 觸控和滑鼠
+t-2d6e074d = 觸控和滑鼠
 
 # pt: Travar a posição
 # tr: 鎖定位置
@@ -10161,6 +10237,10 @@ t-593040fc = V0 和 V2：可變位元率（V0 最佳）；預設 { $q }
 # tr: 檢視
 t-e4bb0022 = 檢視
 
+# pt: Ver melhor
+# tr: 看得更清楚
+t-a051f095 = 看得更清楚
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 版本 {a0} · 以 Rust 重建
 t-43ac7f0e = 版本 { $a0 } · 以 Rust 重建
@@ -10196,6 +10276,10 @@ t-b9372e81 = 返回此項
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: 回到某個畫面或重新開啟 App 時，清單會停在你上次的位置
 t-7547e2ff = 回到某個畫面或重新開啟 App 時，清單會停在你上次的位置
+
+# pt: Voltar ao padrão
+# tr: 還原預設值
+t-964f5ac7 = 還原預設值
 
 # pt: Voltar aos padrões
 # tr: 還原為預設值
@@ -11936,6 +12020,10 @@ t-780ff338 = 此播放清單還沒有可播放的內容
 # pt: Nenhuma faixa casa com as regras
 # tr: 沒有曲目符合這些規則
 t-bc34f3ed = 沒有曲目符合這些規則
+
+# pt: Nota {k} de 5
+# tr: 評分 {k}/5
+t-b7d6f028 = 評分 { $k }/5
 
 # pt: Nova lista inteligente aqui
 # tr: 在此新增智慧清單

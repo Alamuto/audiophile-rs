@@ -101,8 +101,8 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(8.0))
-                    .text_color(hsla(t().tom_erro))
-                    .child(ico("circle-alert", 14.0, hsla(t().tom_erro)))
+                    .text_color(crate::acesso_ui::tom(t().tom_erro))
+                    .child(ico("circle-alert", 14.0, crate::acesso_ui::tom(t().tom_erro)))
                     .child(r),
             );
         } else if exemplos.is_empty() {
@@ -154,6 +154,7 @@ impl Casca {
                 div()
                     .mt(px(24.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(cancelar)

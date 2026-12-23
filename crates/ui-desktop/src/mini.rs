@@ -34,6 +34,8 @@ const MARGEM: f32 = 24.0;
 pub const FOLGA_ARRASTO: f32 = 4.0;
 /// O mouse pode ficar fora por este tempo antes de a gaveta fechar.
 const TOLERANCIA: Duration = Duration::from_millis(280);
+/// No toque não há mouse que saia de cima: a gaveta fecha depois deste tempo sem toque.
+const SEM_TOQUE: Duration = Duration::from_secs(5);
 
 /// Tamanho da janela do mini (lógico) para o formato.
 pub fn tamanho(capa: bool) -> (f32, f32) {
@@ -44,12 +46,14 @@ pub fn tamanho(capa: bool) -> (f32, f32) {
     }
 }
 
-/// Tamanho da gaveta (lógico), com a aba.
+/// Tamanho da gaveta (lógico), com a aba. No toque os botões são maiores: no formato capa eles vão em duas linhas.
 pub fn tamanho_gaveta(capa: bool) -> (f32, f32) {
-    if capa {
-        (LADO_CAPA, 156.0 + ABA)
-    } else {
-        (332.0, 42.0 + ABA)
+    let toque = crate::acesso_ui::alvo(0.0) > 0.0;
+    match (capa, toque) {
+        (true, false) => (LADO_CAPA, 156.0 + ABA),
+        (true, true) => (LADO_CAPA, 196.0 + ABA),
+        (false, false) => (332.0, 42.0 + ABA),
+        (false, true) => (332.0, 52.0 + ABA),
     }
 }
 
@@ -73,10 +77,10 @@ impl Ret {
             a: y1 - y0,
         }
     }
-    fn dir(&self) -> i32 {
+    pub(crate) fn dir(&self) -> i32 {
         self.x + self.l
     }
-    fn base(&self) -> i32 {
+    pub(crate) fn base(&self) -> i32 {
         self.y + self.a
     }
     /// O mesmo tamanho, empurrado para dentro de `area` (o canto de cima à esquerda vence se não couber).
@@ -500,10 +504,14 @@ impl Casca {
                 cx.background_executor().timer(Duration::from_millis(60)).await;
                 let segue = me.update(cx, |me, cx| {
                     let segurar = sistema::mouse_apertado() || me.mini_arrasto.is_some() || me.mini_pisca_trava;
+                    let tocado = me.acesso.mini_toque.map(|q| q.elapsed() < SEM_TOQUE);
                     let Some(g) = me.mini_gaveta.as_mut().filter(|g| g.hwnd_mini == dono) else {
                         return false;
                     };
-                    let dentro = sistema::mouse_em(&[g.hwnd_mini, g.hwnd]).unwrap_or(g.sobre[0] || g.sobre[1]);
+                    let dentro = match tocado {
+                        Some(sim) if crate::acesso_ui::toque() => sim,
+                        _ => sistema::mouse_em(&[g.hwnd_mini, g.hwnd]).unwrap_or(g.sobre[0] || g.sobre[1]),
+                    };
                     if dentro || segurar {
                         fora = None;
                         return true;
@@ -524,6 +532,30 @@ impl Casca {
             }
         })
         .detach();
+    }
+
+    /// Um toque no mini ou na gaveta: abre a gaveta e conta o tempo de novo.
+    pub(crate) fn mini_tocou(&mut self, cx: &mut Context<Self>) {
+        if gpui_kit::acesso::ultima_entrada() == gpui_kit::acesso::Entrada::Toque {
+            self.acesso.mini_toque = Some(Instant::now());
+            self.mini_abrir_gaveta(cx);
+        }
+    }
+
+    /// O dedo leva o mini: a janela anda o mesmo que ele. (O laço de mover do Windows só segue o mouse.)
+    pub(crate) fn mini_levar(&mut self, dedo: (f32, f32), window: &Window, cx: &App) {
+        let (agora, area, escala) = medidas(window, cx);
+        let tela = (agora.x as f32 + dedo.0 * escala, agora.y as f32 + dedo.1 * escala);
+        let (de, pega) = *self.acesso.mini_levado.get_or_insert((agora, tela));
+        let anda = |v: i32, d: f32, min: i32, max: i32| (v + d.round() as i32).clamp(min, max.max(min));
+        let r = Ret {
+            x: anda(de.x, tela.0 - pega.0, area.x, area.dir() - de.l),
+            y: anda(de.y, tela.1 - pega.1, area.y, area.base() - de.a),
+            ..de
+        };
+        if let Some(g) = &self.mini_gaveta {
+            sistema::posicionar(g.hwnd_mini, 0, r, true);
+        }
     }
 
     /// O mini andou (arrastado, ou o Windows mudou a tela): a gaveta vai junto, e o lado é refeito.

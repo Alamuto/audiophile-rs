@@ -5400,6 +5400,10 @@ t-18e91240 = Schránka je prázdná. Zkopírujte text ParametricEQ nebo GraphicE
 # tr: Otevřít soubor AutoEQ…
 t-e19e01ea = Otevřít soubor AutoEQ…
 
+# pt: Acessibilidade
+# tr: Přístupnost
+t-87e1635f = Přístupnost
+
 # pt: Acústico
 # tr: Akustická
 t-1a71ebec = Akustická
@@ -5576,6 +5580,10 @@ t-4f91b7be = Oranžová
 # tr: Texty, údaje, odkazy a stahování přes samostatné programy
 t-b0ebe61a = Texty, údaje, odkazy a stahování přes samostatné programy
 
+# pt: Ligado
+# tr: Zapnuto
+t-7488843b = Zapnuto
+
 # pt: Maior
 # tr: Větší
 t-90114a6b = Větší
@@ -5624,6 +5632,10 @@ t-58de2772 = Normální
 # tr: Nový oddělovač interpretů
 t-17e36570 = Nový oddělovač interpretů
 
+# pt: Nunca
+# tr: Nikdy
+t-d8464a9a = Nikdy
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Soubor se nepodařilo otevřít: {e}
 t-c490d0fe = Soubor se nepodařilo otevřít: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows nedovolí zápis do této složky: můžeš poslouchat, co 
 # tr: Windows nezapnul IPv6
 t-3d1f28ba = Windows nezapnul IPv6
 
+# pt: O do Windows
+# tr: Podle Windows
+t-9d1df9e2 = Podle Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Adresa musí začínat https://
 t-482c0ec8 = Adresa musí začínat https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Nový název platí po opětovném zapnutí kanálu
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Co se zobrazuje při přehrávání, texty a hvězdičky
 t-dc763a07 = Co se zobrazuje při přehrávání, texty a hvězdičky
+
+# pt: Opacidade
+# tr: Průhlednost
+t-2f40c651 = Průhlednost
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Balíček vytvořen. Upravte tokens.toml a uložte: aplikace to použije hned.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Ploché
 # tr: Například: feat.  ·  ft.  ·  &  ·  ;  (v případě potřeby s mezerami kolem)
 t-a38598b2 = Například: feat.  ·  ft.  ·  &  ·  ;  (v případě potřeby s mezerami kolem)
 
+# pt: Pré-amplificação
+# tr: Předzesílení
+t-f8ead167 = Předzesílení
+
 # pt: Próxima
 # tr: Další
 t-15b7d664 = Další
@@ -5752,17 +5776,33 @@ t-946e6a72 = Růžová
 # tr: Výstup, přechody, vyrovnání hlasitosti a ekvalizér
 t-4a19dac9 = Výstup, přechody, vyrovnání hlasitosti a ekvalizér
 
+# pt: Sempre
+# tr: Vždy
+t-d1b5c8e1 = Vždy
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Motiv, barva a pohyb
-t-0516de21 = Motiv, barva a pohyb
+# pt: Tamanho da letra
+# tr: Velikost textu skladby
+t-881ba71a = Velikost textu skladby
+
+# pt: Tema, cor e tamanho
+# tr: Motiv, barva a velikost
+t-e0d02eeb = Motiv, barva a velikost
 
 # pt: Tocar ou pausar
 # tr: Přehrát nebo pozastavit
 t-7ccc577a = Přehrát nebo pozastavit
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Dotyk, text, kontrast, fokus a pohyb
+t-d8ac5c84 = Dotyk, text, kontrast, fokus a pohyb
+
+# pt: Transição entre faixas
+# tr: Přechod mezi skladbami
+t-62c23a03 = Přechod mezi skladbami
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Písmo z balíčku motivu se nenačetlo; používá se Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = Zastavit
 # tr: Pozastavit (mezerník)
 t-355a7a68 = Pozastavit (mezerník)
 
+# pt: Posição na música
+# tr: Pozice ve skladbě
+t-86a8e278 = Pozice ve skladbě
+
 # pt: Próxima (Ctrl →)
 # tr: Další (Ctrl →)
 t-646426fe = Další (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Přehrát (mezerník)
 # pt: Voltar
 # tr: Zpět
 t-f730f279 = Zpět
+
+# pt: Volume
+# tr: Hlasitost
+t-74f576af = Hlasitost
 
 # pt: abrir
 # tr: otevřít
@@ -7676,10 +7724,6 @@ t-5d38f64b = ČIŠTĚNÍ
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Když je zapnuté, telefon se páruje přes QR kód, přehrává sbírku z PC, vyžaduje alba, ovládá přehrávač a uchovává hudbu, kterou vybereš. Žádné zařízení se nepřipojí bez tvého svolení a každé má vlastní oprávnění.
 t-ce790c59 = Když je zapnuté, telefon se páruje přes QR kód, přehrává sbírku z PC, vyžaduje alba, ovládá přehrávač a uchovává hudbu, kterou vybereš. Žádné zařízení se nepřipojí bez tvého svolení a každé má vlastní oprávnění.
-
-# pt: Ligado
-# tr: Zapnuto
-t-7488843b = Zapnuto
 
 # pt: Ligar a conexão
 # tr: Zapnout připojení
@@ -8064,10 +8108,6 @@ t-2f63872e = Opakovat
 # pt: Selecionar tudo
 # tr: Vybrat vše
 t-b0a57ece = Vybrat vše
-
-# pt: Volume
-# tr: Hlasitost
-t-74f576af = Hlasitost
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Alba, Interpreti, Žánry, Skladby, Playlisty
@@ -8617,6 +8657,10 @@ t-71065778 = Přehrání
 # tr: Přehrát složku
 t-851585e5 = Přehrát složku
 
+# pt: Tocar {a0}
+# tr: Přehrát {a0}
+t-42bfb2c9 = Přehrát { $a0 }
+
 # pt: Trocar capa
 # tr: Změnit obal
 t-aff3a515 = Změnit obal
@@ -8829,6 +8873,14 @@ t-61074fb8 = V této síti se to zatím nepodařilo ověřit
 # tr: V této relaci se ještě nehledalo
 t-2c9de66c = V této relaci se ještě nehledalo
 
+# pt: Alto contraste
+# tr: Vysoký kontrast
+t-26ee8720 = Vysoký kontrast
+
+# pt: Alvos maiores
+# tr: Větší cíle
+t-cd7dc850 = Větší cíle
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Po otevření seznamu skladeb se posune na skladbu, která hraje. Ctrl+J to udělá kdykoli
 t-bde69777 = Po otevření seznamu skladeb se posune na skladbu, která hraje. Ctrl+J to udělá kdykoli
@@ -8937,6 +8989,10 @@ t-80d0b63b = Lišta
 # tr: Lišta přehrávání
 t-34d6ff82 = Lišta přehrávání
 
+# pt: Barra de rolagem larga
+# tr: Široký posuvník
+t-c821fdbe = Široký posuvník
+
 # pt: Barra de título do Windows
 # tr: Záhlaví okna Windows
 t-094018dc = Záhlaví okna Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Tečka
 # pt: Botão parar
 # tr: Tlačítko Zastavit
 t-61347135 = Tlačítko Zastavit
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Tlačítka a řádky od 44 px i s myší
+t-3fde80b9 = Tlačítka a řádky od 44 px i s myší
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Větší tlačítka a nic schovaného za myší. V automatickém režimu ho zapne dotyk obrazovky a vypne pohyb myši
+t-b41c2c7b = Větší tlačítka a nic schovaného za myší. V automatickém režimu ho zapne dotyk obrazovky a vypne pohyb myši
 
 # pt: Busca que perdoa erros
 # tr: Vyhledávání odpouštějící překlepy
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filtr
 # tr: Filtr {n}
 t-166c3c27 = Filtr { $n }
 
+# pt: Foco sempre visível
+# tr: Fokus vždy viditelný
+t-c6d72fd1 = Fokus vždy viditelný
+
 # pt: Fora de casa
 # tr: Mimo domov
 t-836c74aa = Mimo domov
@@ -9332,6 +9400,10 @@ t-403a87a9 = Fungují i s aplikací na pozadí · některé už používá jiný
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Funguje: telefon se k tomuto PC dostane přímo, i když operátor sdílí IPv4 mezi zákazníky
 t-3dd80ca9 = Funguje: telefon se k tomuto PC dostane přímo, i když operátor sdílí IPv4 mezi zákazníky
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Čisté pozadí a text a výraznější obrysy, v každém motivu
+t-c7a068bb = Čisté pozadí a text a výraznější obrysy, v každém motivu
 
 # pt: Ganho
 # tr: Zisk
@@ -9445,6 +9517,10 @@ t-44273a93 = Kompaktní seznam skladeb
 # tr: Koš
 t-51e0bdc1 = Koš
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Snáz se vidí i uchopí
+t-95f115fb = Snáz se vidí i uchopí
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Více snímků znamená plynulejší pohyb a o něco vyšší spotřebu baterie
 t-b5ea4add = Více snímků znamená plynulejší pohyb a o něco vyšší spotřebu baterie
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Minimalizovat do oznamovací oblasti
 # pt: Modo exclusivo
 # tr: Exkluzivní režim
 t-33eb18e2 = Exkluzivní režim
+
+# pt: Modo toque
+# tr: Dotykový režim
+t-0aa8b52a = Dotykový režim
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Ukáže všechno, co by se přeneslo, položku po položce, bez jakékoli změny
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Jména, která obsahují oddělovač, ale jde o jednoho interpreta 
 # tr: Poznámky
 t-f7e6fb46 = Poznámky
 
-# pt: Nunca
-# tr: Nikdy
-t-d8464a9a = Nikdy
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nikdy nenechá špičku překročit maximum, ani s předzesílením
 t-027fee1d = Nikdy nenechá špičku překročit maximum, ani s předzesílením
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Aplikace se zavře a knihovna se vrátí do stavu z toho dne. Aktu�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Telefon se spáruje, přehrává sbírku z PC, vyžaduje alba a ovládá přehrávač
 t-639a3f3d = Telefon se spáruje, přehrává sbírku z PC, vyžaduje alba a ovládá přehrávač
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Obrys používaného prvku se ukáže i po kliknutí, nejen při ovládání klávesnicí
+t-21bf7c12 = Obrys používaného prvku se ukáže i po kliknutí, nejen při ovládání klávesnicí
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Srdce v Právě hraje, na liště a v nabídce
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Kam se ukládají uspořádaná alba
 # pt: Onde o som toca
 # tr: Kde zvuk hraje
 t-e804dfe4 = Kde zvuk hraje
-
-# pt: Opacidade
-# tr: Průhlednost
-t-2f40c651 = Průhlednost
 
 # pt: Organizar arquivos
 # tr: Organizovat soubory
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Zkontrolovat teď
 # tr: Při spuštění hledat nové verze
 t-a4657252 = Při spuštění hledat nové verze
 
-# pt: Pré-amplificação
-# tr: Předzesílení
-t-f8ead167 = Předzesílení
-
 # pt: Pré-lançamento {v} disponível
 # tr: Dostupné předběžné vydání {v}
 t-1ebec997 = Dostupné předběžné vydání { $v }
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Symbol
 # tr: Jen obal
 t-04e70a32 = Jen obal
 
+# pt: Só as opções desta página
+# tr: Jen možnosti na této stránce
+t-c55a706f = Jen možnosti na této stránce
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Jen upozorní; stažení a instalaci vždy spouštíte vy
 t-93610bcc = Jen upozorní; stažení a instalaci vždy spouštíte vy
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Platí jen v rozvržení s obalem
 # pt: Tamanho da interface
 # tr: Velikost rozhraní
 t-fe568ae5 = Velikost rozhraní
-
-# pt: Tamanho da letra
-# tr: Velikost textu skladby
-t-881ba71a = Velikost textu skladby
 
 # pt: Tamanho do texto
 # tr: Velikost textu
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Odebrat
 # pt: Tirar da coleção
 # tr: Odebrat ze sbírky
 t-a9869760 = Odebrat ze sbírky
+
+# pt: Toque e mouse
+# tr: Dotyk a myš
+t-2d6e074d = Dotyk a myš
 
 # pt: Travar a posição
 # tr: Zamknout pozici
@@ -10161,6 +10237,10 @@ t-593040fc = V0 a V2: proměnlivý datový tok (V0 nejlepší); výchozí { $q }
 # tr: Zobrazit
 t-e4bb0022 = Zobrazit
 
+# pt: Ver melhor
+# tr: Lepší viditelnost
+t-a051f095 = Lepší viditelnost
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verze {a0} · přestavba v Rustu
 t-43ac7f0e = Verze { $a0 } · přestavba v Rustu
@@ -10196,6 +10276,10 @@ t-b9372e81 = Vrátit se k tomuto
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Návrat na obrazovku nebo znovuotevření aplikace nechá seznam tam, kde jste skončili
 t-7547e2ff = Návrat na obrazovku nebo znovuotevření aplikace nechá seznam tam, kde jste skončili
+
+# pt: Voltar ao padrão
+# tr: Obnovit výchozí
+t-964f5ac7 = Obnovit výchozí
 
 # pt: Voltar aos padrões
 # tr: Obnovit výchozí
@@ -11936,6 +12020,10 @@ t-780ff338 = V tomto playlistu zatím není co přehrát
 # pt: Nenhuma faixa casa com as regras
 # tr: Pravidlům neodpovídá žádná skladba
 t-bc34f3ed = Pravidlům neodpovídá žádná skladba
+
+# pt: Nota {k} de 5
+# tr: Hodnocení {k} z 5
+t-b7d6f028 = Hodnocení { $k } z 5
 
 # pt: Nova lista inteligente aqui
 # tr: Nový chytrý seznam sem

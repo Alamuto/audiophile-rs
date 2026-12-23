@@ -168,6 +168,11 @@ impl Casca {
                     .items_center()
                     .justify_center()
                     .cursor_pointer()
+                    // no menu da faixa há espaço para o alvo inteiro; nas linhas, não
+                    .when(tamanho < 16.0, |d| {
+                        d.alvo_livre("cinco estrelas numa linha; a nota também se dá pelo menu da faixa")
+                    })
+                    .aria_label(trf!("Nota {k} de 5", k = k))
                     .opacity(if cheia || sobre.is_some() { 1.0 } else { vazias })
                     .child(ico(if cheia { "star-fill" } else { "star" }, tamanho * escala, cor))
                     .on_hover(cx.listener(move |me, e: &bool, _, cx| {
@@ -294,7 +299,7 @@ impl Casca {
         // `guia` (e `guia_tocar`, `guia_acomp`, `guia_alvo`…): o tutorial com fatos de exemplo
         if qual.starts_with("guia") {
             match qual {
-                "guia_alvo_plugin" => self.abrir_para_captura("config:9", window, cx),
+                "guia_alvo_plugin" => self.abrir_para_captura("config:10", window, cx),
                 "guia_alvo" => self.abrir_para_captura("soulseek_novo", window, cx),
                 "guia_dialogo" => self.abrir_dialogo_simples(Dialogo::Ajuda(crate::guia_ui::Topico::Equivalencias)),
                 _ => {}
@@ -625,7 +630,7 @@ impl Casca {
         // `nomes`: o diálogo de pastas e nomes; `nomes:MODELO` com um modelo digitado
         if qual == "nomes" || qual.starts_with("nomes:") {
             use crate::nomes_ui::AcaoNomes;
-            self.abrir_para_captura("config:1", window, cx);
+            self.abrir_para_captura("config:2", window, cx);
             self.executar(&Acao::Nomes(AcaoNomes::Abrir), window, cx);
             let modelo = qual.strip_prefix("nomes:").map(str::to_owned);
             if let (Some(m), Some((e, _))) = (modelo, &self.nomes_ui.campo) {
@@ -953,10 +958,10 @@ impl Casca {
                 let sel: Vec<usize> = v.iter().skip(2).take(4).copied().collect();
                 self.menu_de_faixas(tr!("4 faixas").into(), &sel, None, 700.0, 420.0);
             }
-            // capturas da R2.7: cfg0..cfg6 (seções), cfg_item, cfg_atalho, cfg_busca
+            // capturas da R2.7: cfg0..cfg12 (seções, na ordem de `Secao::TODAS`), cfg_item, cfg_atalho, cfg_busca
             q if q.starts_with("cfg") => {
                 use crate::config_ui::{AcaoConfig, Lista, Secao};
-                if q.starts_with("cfg5") || q.starts_with("cfg_busca:slsk") {
+                if q.starts_with("cfg6") || q.starts_with("cfg_busca:slsk") {
                     self.slsk_demo_cfg();
                 }
                 self.executar(&Acao::Ir(Tela::Config), window, cx);
@@ -984,11 +989,11 @@ impl Casca {
                         self.busca_config.update(cx, |i, cx| i.set_value(texto, window, cx));
                     }
                     _ => {
-                        // `cfg2_fim`: a seção rolada até o fim
+                        // `cfg3_fim`: a seção rolada até o fim
                         let (n, fim) = q[3..].split_once('_').unwrap_or((&q[3..], ""));
                         let i = n.parse::<usize>().unwrap_or(0).min(Secao::TODAS.len() - 1);
                         self.executar(&cfg(AcaoConfig::Secao(Secao::TODAS[i])), window, cx);
-                        // `cfg5_avancado`: o fim do Soulseek com o bloco Avançado aberto
+                        // `cfg6_avancado`: o fim do Soulseek com o bloco Avançado aberto
                         if fim == "avancado" {
                             self.slsk.ver_avancado = true;
                         }
@@ -1510,20 +1515,17 @@ impl Casca {
                 me.alvo("h_pl_mais", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(|me, e: &MouseDownEvent, _, cx| {
-                    cx.stop_propagation();
-                    let itens = me.itens_mais();
-                    me.abrir_suspenso(
-                        itens,
-                        f32::from(e.position.x) - 8.0,
-                        f32::from(e.position.y) + 14.0,
-                        300.0,
-                    );
-                    cx.notify();
-                }),
-            );
+            .on_click(cx.listener(|me, e: &gpui_kit::ClickEvent, _, cx| {
+                cx.stop_propagation();
+                let itens = me.itens_mais();
+                me.abrir_suspenso(
+                    itens,
+                    f32::from(e.position().x) - 8.0,
+                    f32::from(e.position().y) + 14.0,
+                    300.0,
+                );
+                cx.notify();
+            }));
         let realce = v.ac_a(0.12);
         let cabeca = div()
             .id("pl_cabeca_raiz")
@@ -1633,7 +1635,11 @@ impl Casca {
         };
         let mut d = tipo(div(), t().tipo.callout)
             .id(SharedString::from(chave.clone()))
-            .h(px(if conta.is_some() { LINHA_ARVORE_PL } else { LINHA_ARVORE }))
+            .h(px(if conta.is_some() {
+                LINHA_ARVORE_PL
+            } else {
+                alvo(LINHA_ARVORE)
+            }))
             .pl(px(6.0 + nivel as f32 * 16.0))
             .pr(px(10.0))
             .rounded(px(t().raio.medium))
@@ -1671,7 +1677,7 @@ impl Casca {
                                 .truncate()
                                 .font_weight(peso(400.0))
                                 .font_features(tnum())
-                                .text_color(if sel { v.ac_a(0.8) } else { v.tenue() })
+                                .text_color(if sel { v.fraco() } else { v.tenue() })
                                 .child(sub),
                         ),
                 );
@@ -1866,11 +1872,11 @@ impl Casca {
                     .items_center()
                     .gap(px(6.0))
                     .bg(hsla(com_alfa(t().tom_aviso, 0.12 + 0.08 * h)))
-                    .text_color(hsla(t().tom_aviso))
+                    .text_color(crate::acesso_ui::tom(t().tom_aviso))
                     .cursor_pointer()
                     .max_w_full()
                     .min_w_0()
-                    .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
+                    .child(ico("file-question", 13.0, crate::acesso_ui::tom(t().tom_aviso)))
                     .child(div().min_w_0().truncate().child(if faltando == 1 {
                         tr!("1 não encontrada · resolver").to_owned()
                     } else {
@@ -1929,13 +1935,19 @@ impl Casca {
                         )
                     }),
             )
-            .child(tipo(div(), t().tipo.title1).line_clamp(3).child(pl.nome.clone()))
+            .child(
+                tipo(div(), t().tipo.title1)
+                    .line_clamp(3)
+                    .text_ellipsis()
+                    .child(pl.nome.clone()),
+            )
             .child(sub);
         if let Some(r) = &regras {
             info = info.child(
                 tipo(div(), t().tipo.caption)
                     .text_color(v.tenue())
                     .line_clamp(2)
+                    .text_ellipsis()
                     .child(resumo_regras(r)),
             );
         }
@@ -2040,23 +2052,20 @@ impl Casca {
                 me.alvo("h_pl_exportar", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
-                    cx.stop_propagation();
-                    let itens = Formato::TODOS
-                        .into_iter()
-                        .map(|f| ItemSuspenso::novo("upload", f.nome(), l(AcaoLista::Exportar(id, f))))
-                        .collect();
-                    me.abrir_suspenso(
-                        itens,
-                        f32::from(e.position.x) - 20.0,
-                        f32::from(e.position.y) + 16.0,
-                        260.0,
-                    );
-                    cx.notify();
-                }),
-            );
+            .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+                cx.stop_propagation();
+                let itens = Formato::TODOS
+                    .into_iter()
+                    .map(|f| ItemSuspenso::novo("upload", f.nome(), l(AcaoLista::Exportar(id, f))))
+                    .collect();
+                me.abrir_suspenso(
+                    itens,
+                    f32::from(e.position().x) - 20.0,
+                    f32::from(e.position().y) + 16.0,
+                    260.0,
+                );
+                cx.notify();
+            }));
         botoes = botoes.child(exportar);
         let h_mais = self.v("h_pl_tres", 0.0);
         botoes = botoes.child(
@@ -2076,20 +2085,17 @@ impl Casca {
                     me.alvo("h_pl_tres", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(move |me, e: &MouseDownEvent, _, cx| {
-                        cx.stop_propagation();
-                        let itens = me.itens_da_playlist(id);
-                        me.abrir_suspenso(
-                            itens,
-                            f32::from(e.position.x) - 20.0,
-                            f32::from(e.position.y) + 16.0,
-                            264.0,
-                        );
-                        cx.notify();
-                    }),
-                ),
+                .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+                    cx.stop_propagation();
+                    let itens = me.itens_da_playlist(id);
+                    me.abrir_suspenso(
+                        itens,
+                        f32::from(e.position().x) - 20.0,
+                        f32::from(e.position().y) + 16.0,
+                        264.0,
+                    );
+                    cx.notify();
+                })),
         );
         let topo = div()
             .flex()
@@ -2325,7 +2331,7 @@ impl Casca {
         } else if h > 0.5 && presente {
             ico("play", 14.0, v.texto()).into_any_element()
         } else if !presente {
-            ico("file-question", 14.0, hsla(t().tom_aviso)).into_any_element()
+            ico("file-question", 14.0, crate::acesso_ui::tom(t().tom_aviso)).into_any_element()
         } else {
             tipo(div(), t().tipo.caption)
                 .font_features(tnum())
@@ -2341,7 +2347,7 @@ impl Casca {
                 caminhos,
                 nota,
                 13.0,
-                0.35 * h,
+                0.35 * revelar(h),
                 v,
                 cx,
             )
@@ -2360,7 +2366,7 @@ impl Casca {
                 .flex()
                 .items_center()
                 .justify_center()
-                .opacity(h)
+                .opacity(revelar(h))
                 .hover(|s| s.bg(hsla(com_alfa(v.p.text, 0.10))))
                 .cursor_pointer()
                 .child(ico("x", 14.0, v.fraco()))
@@ -2404,6 +2410,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .justify_center()
+                    .botao_a11y(tr!("Tocar"))
                     .child(num)
                     .on_click(cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();
@@ -2446,7 +2453,7 @@ impl Casca {
                                     div()
                                         .id(("pl_trocada", pos))
                                         .flex_none()
-                                        .child(ico("arrow-right-left", 12.0, hsla(t().tom_ok)))
+                                        .child(ico("arrow-right-left", 12.0, crate::acesso_ui::tom(t().tom_ok)))
                                         .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx)),
                                 )
                             }),
@@ -2455,7 +2462,11 @@ impl Casca {
                         self.celula_link(
                             ("pl_art", pos),
                             artista,
-                            if presente { v.fraco() } else { hsla(t().tom_aviso) },
+                            if presente {
+                                v.fraco()
+                            } else {
+                                crate::acesso_ui::tom(t().tom_aviso)
+                            },
                             ir_artista,
                             v,
                             cx,
@@ -2583,7 +2594,7 @@ impl Casca {
         let w = s.largura;
         let seps = itens.iter().filter(|i| i.separador_antes).count() as f32;
         let secoes = itens.iter().filter(|i| i.secao.is_some()).count() as f32;
-        let alto_total = itens.len() as f32 * ITEM_SUSPENSO + seps * 9.0 + secoes * 24.0 + 12.0;
+        let alto_total = itens.len() as f32 * alvo(ITEM_SUSPENSO) + seps * 9.0 + secoes * 24.0 + 12.0;
         let alto = alto_total.min(altura - 24.0);
         let x =
             s.x.min(largura - w - t().medida("menu-margin"))
@@ -2595,6 +2606,8 @@ impl Casca {
         let y = y.min(altura - alto - margem).max(margem);
         let mut caixa = div()
             .id("suspenso")
+            .track_focus(&self.acesso.foco_menu)
+            .role(Role::Menu)
             .absolute()
             .left(px(x))
             .top(px(y - 4.0 * (1.0 - k)))
@@ -2630,13 +2643,13 @@ impl Casca {
                         .flex()
                         .items_center()
                         .text_color(v.tenue())
-                        .child(titulo),
+                        .child(div().min_w_0().truncate().child(titulo)),
                 );
             }
             let chave = format!("hs{i}");
             let h = self.v(&chave, 0.0);
             let cor = if it.perigo {
-                hsla(t().tom_erro)
+                crate::acesso_ui::tom(t().tom_erro)
             } else if h > 0.5 {
                 v.ac()
             } else {
@@ -2660,7 +2673,7 @@ impl Casca {
                         it.rotulo.clone(),
                     )
                     .when(it.marcado, |d| d.aria_toggled(Toggled::True))
-                    .h(px(ITEM_SUSPENSO))
+                    .h(px(alvo(ITEM_SUSPENSO)))
                     .flex_none()
                     .px(px(10.0))
                     .rounded(px(t().raio.small))
@@ -2669,7 +2682,11 @@ impl Casca {
                     .items_center()
                     .gap(px(10.0))
                     .cursor_pointer()
-                    .text_color(if it.perigo { hsla(t().tom_erro) } else { v.texto() })
+                    .text_color(if it.perigo {
+                        crate::acesso_ui::tom(t().tom_erro)
+                    } else {
+                        v.texto()
+                    })
                     .child(ico(it.icone, 15.0, cor))
                     .child(div().flex_1().min_w_0().truncate().child(it.rotulo.clone()))
                     .when(it.marcado, |d| d.child(ico("check", 14.0, v.ac())))
@@ -2746,8 +2763,10 @@ impl Casca {
         };
         let mut d = tipo(div(), t().tipo.callout)
             .id(id)
-            .h(px(36.0))
+            .h(px(alvo(36.0)))
             .min_w(px(96.0))
+            .max_w_full()
+            .flex_none()
             .px(px(16.0))
             .rounded(px(t().raio.medium))
             .flex()
@@ -2757,7 +2776,7 @@ impl Casca {
             .text_color(frente)
             .font_weight(peso(600.0))
             .cursor_pointer()
-            .child(rotulo.to_owned());
+            .child(div().min_w_0().truncate().child(rotulo.to_owned()));
         d = match estilo {
             Estilo::Secundario => d.border_1().border_color(v.borda()),
             _ => d.shadow(vec![
@@ -2803,10 +2822,7 @@ impl Casca {
         secreto: bool,
         v: &V,
     ) -> Div {
-        let mut entrada = Input::new(ent).appearance(false).bordered(false);
-        if secreto {
-            entrada = entrada.mask_toggle();
-        }
+        let entrada = Entrada::nova(ent, v).secreto(secreto);
         let d = div()
             .h(px(36.0))
             .px(px(12.0))
@@ -2926,20 +2942,17 @@ impl Casca {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
-                    cx.stop_propagation();
-                    let v = itens(me);
-                    me.abrir_suspenso(
-                        v,
-                        f32::from(e.position.x) - 16.0,
-                        f32::from(e.position.y) + 16.0,
-                        largura.max(200.0),
-                    );
-                    cx.notify();
-                }),
-            )
+            .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+                cx.stop_propagation();
+                let v = itens(me);
+                me.abrir_suspenso(
+                    v,
+                    f32::from(e.position().x) - 16.0,
+                    f32::from(e.position().y) + 16.0,
+                    largura.max(200.0),
+                );
+                cx.notify();
+            }))
     }
 
     /// A faixa de cima que é do sistema (arrastar, minimizar, fechar); zero com a barra do Windows.
@@ -3032,11 +3045,18 @@ impl Casca {
             }
         };
         let (w, conteudo) = corpo;
+        let geracao = self.listas.guarda.geracao;
+        let passou = self.listas.inteiro.clone();
+        let inteiro = passou.get() == Some(geracao);
+        let caixa = Rc::new(std::cell::Cell::new(0.0));
+        let pe = caixa.clone();
         let w = w.min(largura - 48.0);
         let escuro = self.escuro();
         let topo = self.altura_barra_titulo();
         let cartao = div()
             .id("dialogo")
+            .track_focus(&self.acesso.foco_dialogo)
+            .role(Role::Dialog)
             .w(px(w))
             .max_h(px(altura - 64.0))
             // coluna: o conteúdo encolhe até caber; num diálogo com corpo rolável (`flex_shrink` +
@@ -3068,7 +3088,36 @@ impl Casca {
                     .flex()
                     .flex_col()
                     .overflow_y_scroll()
-                    .child(conteudo.min_h_0().flex_shrink(1.0)),
+                    .child(
+                        conteudo
+                            .relative()
+                            .map(|d| {
+                                if inteiro {
+                                    d.flex_none()
+                                } else {
+                                    d.min_h_0().flex_shrink(1.0)
+                                }
+                            })
+                            .child(
+                                canvas(move |b, _, _| caixa.set(f32::from(b.bottom())), |_, _, _, _| {})
+                                    .absolute()
+                                    .inset_0(),
+                            )
+                            .child(
+                                canvas(
+                                    move |b, w, _| {
+                                        if !inteiro && f32::from(b.top()) > pe.get() + 1.0 {
+                                            passou.set(Some(geracao));
+                                            w.request_animation_frame();
+                                        }
+                                    },
+                                    |_, _, _, _| {},
+                                )
+                                .flex_none()
+                                .w_full()
+                                .h(px(0.0)),
+                            ),
+                    ),
             );
         Some(
             div()
@@ -3158,7 +3207,7 @@ impl Casca {
             .items_center()
             .justify_between()
             .child(dicas_el)
-            .child(div().flex().gap(px(10.0)).child(cancelar).child(ok))
+            .child(div().flex().flex_wrap().gap(px(10.0)).child(cancelar).child(ok))
     }
 
     pub(super) fn linha_erro(&self) -> Option<Div> {
@@ -3168,8 +3217,8 @@ impl Casca {
                 .flex()
                 .items_center()
                 .gap(px(6.0))
-                .text_color(hsla(t().tom_erro))
-                .child(ico("circle-alert", 14.0, hsla(t().tom_erro)))
+                .text_color(crate::acesso_ui::tom(t().tom_erro))
+                .child(ico("circle-alert", 14.0, crate::acesso_ui::tom(t().tom_erro)))
                 .child(e)
         })
     }
@@ -3279,7 +3328,7 @@ impl Casca {
                     .items_center()
                     .gap(px(8.0))
                     .text_color(v.fraco())
-                    .child(ico("file-question", 13.0, hsla(t().tom_aviso)))
+                    .child(ico("file-question", 13.0, crate::acesso_ui::tom(t().tom_aviso)))
                     .child(div().flex_1().min_w_0().truncate().child(f.clone())),
             );
         }
@@ -3314,8 +3363,8 @@ impl Casca {
                 .max_w_full()
                 .min_w_0()
                 .bg(hsla(com_alfa(cor, 0.12 + 0.08 * h)))
-                .text_color(hsla(cor))
-                .child(ico(icone, 13.0, hsla(cor)))
+                .text_color(crate::acesso_ui::tom(cor))
+                .child(ico(icone, 13.0, crate::acesso_ui::tom(cor)))
                 .child(div().min_w_0().truncate().child(texto))
         };
         if sel.is_some() && self.listas.procurando == sel {
@@ -3463,7 +3512,7 @@ impl Casca {
                         d.child(
                             tipo(div(), t().tipo.caption)
                                 .flex_none()
-                                .text_color(hsla(t().tom_aviso))
+                                .text_color(crate::acesso_ui::tom(t().tom_aviso))
                                 .child(tr!("mais de uma versão: confira")),
                         )
                     })
@@ -3512,6 +3561,7 @@ impl Casca {
                 div()
                     .mt(px(20.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .children(tirar)
@@ -3552,7 +3602,7 @@ impl Casca {
                         .flex()
                         .items_center()
                         .gap(px(8.0))
-                        .child(ico("file-question", 14.0, hsla(t().tom_aviso)))
+                        .child(ico("file-question", 14.0, crate::acesso_ui::tom(t().tom_aviso)))
                         .child(tipo(div(), t().tipo.callout).flex_1().min_w_0().truncate().child(
                             if f.artista.is_empty() {
                                 f.titulo.clone()
@@ -3664,6 +3714,7 @@ impl Casca {
                 div()
                     .mt(px(20.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(cancelar)
@@ -3775,9 +3826,11 @@ impl Casca {
                                 me.alvo(&format!("h_faltam{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
-                            .on_click(cx.listener(move |me, _, w, cx| {
-                                me.executar(&l(AcaoLista::PedirQueFalta(i)), w, cx);
-                            })),
+                            .when(!pedido, |d| {
+                                d.on_click(cx.listener(move |me, _, w, cx| {
+                                    me.executar(&l(AcaoLista::PedirQueFalta(i)), w, cx);
+                                }))
+                            }),
                     );
                 }
                 let n = albuns.len();
@@ -3967,7 +4020,15 @@ impl Casca {
                 .justify_center()
                 .bg(hsla(com_alfa(t().tom_erro, 0.12 * h)))
                 .cursor_pointer()
-                .child(ico("x", 15.0, if h > 0.5 { hsla(t().tom_erro) } else { v.tenue() }))
+                .child(ico(
+                    "x",
+                    15.0,
+                    if h > 0.5 {
+                        crate::acesso_ui::tom(t().tom_erro)
+                    } else {
+                        v.tenue()
+                    },
+                ))
                 .tooltip(|w, cx| Tooltip::new(tr!("Tirar esta regra")).build(w, cx))
                 .botao_a11y(tr!("Tirar esta regra"))
                 .on_hover(cx.listener(move |me, e: &bool, _, cx| {
@@ -4020,6 +4081,13 @@ impl Casca {
         let medida = regras.limite.map_or(Medida::Faixas, |x| x.medida);
         let caixa = div()
             .id("rg_limitar")
+            .com_papel(Role::CheckBox, tr!("Limitar a"))
+            .aria_toggled(if limitado {
+                gpui_kit::Toggled::True
+            } else {
+                gpui_kit::Toggled::False
+            })
+            .focavel()
             .size(px(20.0))
             .flex_none()
             .rounded(px(5.0))

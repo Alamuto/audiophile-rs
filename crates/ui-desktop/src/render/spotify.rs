@@ -363,7 +363,7 @@ impl Casca {
     /// O erro da última leitura, em vermelho.
     fn erro_spotify(&self) -> Option<Div> {
         self.spotify.erro.clone().map(|e| {
-            let c = hsla(t().tom_erro);
+            let c = crate::acesso_ui::tom(t().tom_erro);
             tipo(div(), t().tipo.callout)
                 .px(px(14.0))
                 .py(px(10.0))
@@ -483,6 +483,7 @@ impl Casca {
                 div()
                     .mt(px(22.0))
                     .flex()
+                    .flex_wrap()
                     .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
@@ -736,7 +737,11 @@ impl Casca {
             numeros = numeros.child(Self::numero_spotify(num(c.conferir), tr!("para conferir"), None, v));
         }
         let livre = pr.livre.map(|l| {
-            let tom = if l > c.bytes { v.tenue() } else { hsla(AMBAR) };
+            let tom = if l > c.bytes {
+                v.tenue()
+            } else {
+                crate::acesso_ui::tom(AMBAR)
+            };
             (trf!("{a0} livres no disco", a0 = bytes(l)), tom)
         });
         let espaco = if c.bytes == 0 {
@@ -877,6 +882,7 @@ impl Casca {
             .border_t_1()
             .border_color(v.borda())
             .flex()
+            .flex_wrap()
             .justify_end()
             .gap(px(10.0))
             .child(cancelar)
@@ -935,7 +941,11 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(8.0))
-                    .child(ico(icone, 15.0, if atencao { hsla(AMBAR) } else { v.ac() }))
+                    .child(ico(
+                        icone,
+                        15.0,
+                        if atencao { crate::acesso_ui::tom(AMBAR) } else { v.ac() },
+                    ))
                     .child(frase),
             )
             .when(!contas.is_empty(), |d| {
@@ -950,7 +960,11 @@ impl Casca {
                 d.child(
                     tipo(div(), t().tipo.caption)
                         .pl(px(23.0))
-                        .text_color(if paradas { hsla(AMBAR) } else { v.tenue() })
+                        .text_color(if paradas {
+                            crate::acesso_ui::tom(AMBAR)
+                        } else {
+                            v.tenue()
+                        })
                         .child(r),
                 )
             });

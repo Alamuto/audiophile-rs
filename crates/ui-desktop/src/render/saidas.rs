@@ -550,7 +550,11 @@ impl Casca {
             .children(notas.into_iter().map(|(aviso, x)| {
                 tipo(div(), t().tipo.callout)
                     .pt(px(4.0))
-                    .text_color(if aviso { hsla(t().tom_aviso) } else { v.fraco() })
+                    .text_color(if aviso {
+                        crate::acesso_ui::tom(t().tom_aviso)
+                    } else {
+                        v.fraco()
+                    })
                     .child(x)
             }))
             .children(em_massa)
@@ -559,6 +563,7 @@ impl Casca {
                 div()
                     .mt(px(20.0))
                     .flex()
+                    .flex_wrap()
                     .justify_end()
                     .gap(px(10.0))
                     .child(cancelar)
@@ -598,7 +603,11 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.caption)
                             .truncate()
-                            .text_color(if it.em_duvida() { hsla(t().tom_aviso) } else { v.fraco() })
+                            .text_color(if it.em_duvida() {
+                                crate::acesso_ui::tom(t().tom_aviso)
+                            } else {
+                                v.fraco()
+                            })
                             .child(sub),
                     ),
             );

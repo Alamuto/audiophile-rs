@@ -5400,6 +5400,10 @@ t-18e91240 = Međuspremnik je prazan. Kopirajte tekst ParametricEQ ili GraphicEQ
 # tr: Otvori AutoEQ datoteku…
 t-e19e01ea = Otvori AutoEQ datoteku…
 
+# pt: Acessibilidade
+# tr: Pristupačnost
+t-87e1635f = Pristupačnost
+
 # pt: Acústico
 # tr: Akustična
 t-1a71ebec = Akustična
@@ -5576,6 +5580,10 @@ t-4f91b7be = Narančasta
 # tr: Tekstovi, podaci, poveznice i preuzimanja preko zasebnih programa
 t-b0ebe61a = Tekstovi, podaci, poveznice i preuzimanja preko zasebnih programa
 
+# pt: Ligado
+# tr: Uključeno
+t-7488843b = Uključeno
+
 # pt: Maior
 # tr: Veće
 t-90114a6b = Veće
@@ -5624,6 +5632,10 @@ t-58de2772 = Normalno
 # tr: Novi razdjelnik izvođača
 t-17e36570 = Novi razdjelnik izvođača
 
+# pt: Nunca
+# tr: Nikad
+t-d8464a9a = Nikad
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Datoteka se nije mogla otvoriti: {e}
 t-c490d0fe = Datoteka se nije mogla otvoriti: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows ne dopušta upis u ovu mapu: možeš slušati što je u njo
 # tr: Windows nije uključio IPv6
 t-3d1f28ba = Windows nije uključio IPv6
 
+# pt: O do Windows
+# tr: Kao u sustavu Windows
+t-9d1df9e2 = Kao u sustavu Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Adresa mora počinjati s https://
 t-482c0ec8 = Adresa mora počinjati s https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Novi naziv vrijedi kad se kanal ponovno pokrene
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Što se prikazuje dok svira, tekstovi i ocjene
 t-dc763a07 = Što se prikazuje dok svira, tekstovi i ocjene
+
+# pt: Opacidade
+# tr: Neprozirnost
+t-2f40c651 = Neprozirnost
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paket stvoren. Uredite tokens.toml i spremite: aplikacija ga odmah primjenjuje.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Ravno
 # tr: Na primjer: feat.  ·  ft.  ·  &  ·  ;  (s razmacima oko njih, ako treba)
 t-a38598b2 = Na primjer: feat.  ·  ft.  ·  &  ·  ;  (s razmacima oko njih, ako treba)
 
+# pt: Pré-amplificação
+# tr: Pretpojačanje
+t-f8ead167 = Pretpojačanje
+
 # pt: Próxima
 # tr: Sljedeća
 t-15b7d664 = Sljedeća
@@ -5752,17 +5776,33 @@ t-946e6a72 = Ružičasta
 # tr: Izlaz, prijelazi, izjednačena glasnoća i ekvalizator
 t-4a19dac9 = Izlaz, prijelazi, izjednačena glasnoća i ekvalizator
 
+# pt: Sempre
+# tr: Uvijek
+t-d1b5c8e1 = Uvijek
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Tema, boja i kretanje
-t-0516de21 = Tema, boja i kretanje
+# pt: Tamanho da letra
+# tr: Veličina teksta pjesme
+t-881ba71a = Veličina teksta pjesme
+
+# pt: Tema, cor e tamanho
+# tr: Tema, boja i veličina
+t-e0d02eeb = Tema, boja i veličina
 
 # pt: Tocar ou pausar
 # tr: Sviraj ili pauziraj
 t-7ccc577a = Sviraj ili pauziraj
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Dodir, tekst, kontrast, fokus i kretanje
+t-d8ac5c84 = Dodir, tekst, kontrast, fokus i kretanje
+
+# pt: Transição entre faixas
+# tr: Prijelaz između pjesama
+t-62c23a03 = Prijelaz između pjesama
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Font iz paketa teme nije se učitao; koristi se Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = Zaustavi
 # tr: Pauziraj (Razmaknica)
 t-355a7a68 = Pauziraj (Razmaknica)
 
+# pt: Posição na música
+# tr: Položaj u pjesmi
+t-86a8e278 = Položaj u pjesmi
+
 # pt: Próxima (Ctrl →)
 # tr: Sljedeća (Ctrl →)
 t-646426fe = Sljedeća (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Sviraj (Razmaknica)
 # pt: Voltar
 # tr: Natrag
 t-f730f279 = Natrag
+
+# pt: Volume
+# tr: Glasnoća
+t-74f576af = Glasnoća
 
 # pt: abrir
 # tr: otvori
@@ -7676,10 +7724,6 @@ t-5d38f64b = ČIŠĆENJE
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Kad je uključen, telefon se upari putem QR koda, reproducira zbirku s računala, traži albume, upravlja playerom i sprema skladbe koje odabereš. Nijedan uređaj ne ulazi bez tvog dopuštenja, a svaki ima svoja dopuštenja.
 t-ce790c59 = Kad je uključen, telefon se upari putem QR koda, reproducira zbirku s računala, traži albume, upravlja playerom i sprema skladbe koje odabereš. Nijedan uređaj ne ulazi bez tvog dopuštenja, a svaki ima svoja dopuštenja.
-
-# pt: Ligado
-# tr: Uključeno
-t-7488843b = Uključeno
 
 # pt: Ligar a conexão
 # tr: Uključi vezu
@@ -8064,10 +8108,6 @@ t-2f63872e = Ponovi
 # pt: Selecionar tudo
 # tr: Odaberi sve
 t-b0a57ece = Odaberi sve
-
-# pt: Volume
-# tr: Glasnoća
-t-74f576af = Glasnoća
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Albumi, Izvođači, Žanrovi, Skladbe, Popisi za reprodukciju
@@ -8617,6 +8657,10 @@ t-71065778 = Slušanja
 # tr: Sviraj mapu
 t-851585e5 = Sviraj mapu
 
+# pt: Tocar {a0}
+# tr: Reproduciraj {a0}
+t-42bfb2c9 = Reproduciraj { $a0 }
+
 # pt: Trocar capa
 # tr: Promijeni naslovnicu
 t-aff3a515 = Promijeni naslovnicu
@@ -8829,6 +8873,14 @@ t-61074fb8 = Na ovoj mreži još nije moguće provjeriti
 # tr: U ovoj sesiji još nije provjereno
 t-2c9de66c = U ovoj sesiji još nije provjereno
 
+# pt: Alto contraste
+# tr: Visoki kontrast
+t-26ee8720 = Visoki kontrast
+
+# pt: Alvos maiores
+# tr: Veće mete
+t-cd7dc850 = Veće mete
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Pri otvaranju popisa pjesama on se pomiče do one koja svira. Ctrl+J to radi bilo kada
 t-bde69777 = Pri otvaranju popisa pjesama on se pomiče do one koja svira. Ctrl+J to radi bilo kada
@@ -8937,6 +8989,10 @@ t-80d0b63b = Traka
 # tr: Traka reprodukcije
 t-34d6ff82 = Traka reprodukcije
 
+# pt: Barra de rolagem larga
+# tr: Široka traka za pomicanje
+t-c821fdbe = Široka traka za pomicanje
+
 # pt: Barra de título do Windows
 # tr: Naslovna traka sustava Windows
 t-094018dc = Naslovna traka sustava Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Točkica
 # pt: Botão parar
 # tr: Gumb za zaustavljanje
 t-61347135 = Gumb za zaustavljanje
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Gumbi i redci od 44 px ili više i s mišem
+t-3fde80b9 = Gumbi i redci od 44 px ili više i s mišem
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Veći gumbi i ništa skriveno iza miša. U automatskom načinu dodir zaslona ga uključuje, a pomicanje miša isključuje
+t-b41c2c7b = Veći gumbi i ništa skriveno iza miša. U automatskom načinu dodir zaslona ga uključuje, a pomicanje miša isključuje
 
 # pt: Busca que perdoa erros
 # tr: Pretraga koja oprašta pogreške
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filtar
 # tr: Filtar {n}
 t-166c3c27 = Filtar { $n }
 
+# pt: Foco sempre visível
+# tr: Fokus uvijek vidljiv
+t-c6d72fd1 = Fokus uvijek vidljiv
+
 # pt: Fora de casa
 # tr: Izvan kuće
 t-836c74aa = Izvan kuće
@@ -9332,6 +9400,10 @@ t-403a87a9 = Rade čak i kad je aplikacija u pozadini · neke već koristi drugi
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Radi: telefon može izravno doći do ovog PC-a, čak i kad operater dijeli IPv4 među korisnicima
 t-3dd80ca9 = Radi: telefon može izravno doći do ovog PC-a, čak i kad operater dijeli IPv4 među korisnicima
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Čista pozadina i tekst te jači obrisi, u svakoj temi
+t-c7a068bb = Čista pozadina i tekst te jači obrisi, u svakoj temi
 
 # pt: Ganho
 # tr: Pojačanje
@@ -9445,6 +9517,10 @@ t-44273a93 = Sažet popis pjesama
 # tr: Smeće
 t-51e0bdc1 = Smeće
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Lakše se vidi i hvata
+t-95f115fb = Lakše se vidi i hvata
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Više sličica čini kretanje glađim i troši nešto više baterije
 t-b5ea4add = Više sličica čini kretanje glađim i troši nešto više baterije
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Minimiziraj u područje obavijesti
 # pt: Modo exclusivo
 # tr: Ekskluzivni način
 t-33eb18e2 = Ekskluzivni način
+
+# pt: Modo toque
+# tr: Način za dodir
+t-0aa8b52a = Način za dodir
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Prikazuje sve što bi prešlo, stavku po stavku, bez ikakve promjene
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Nazivi koji imaju razdjelnik, ali su jedan izvođač (Simon & Garfu
 # tr: Ocjene
 t-f7e6fb46 = Ocjene
 
-# pt: Nunca
-# tr: Nikad
-t-d8464a9a = Nikad
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nikad ne dopušta da vrh prijeđe maksimum, čak ni uz pretpojačanje
 t-027fee1d = Nikad ne dopušta da vrh prijeđe maksimum, čak ni uz pretpojačanje
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Aplikacija se zatvara, a biblioteka se vraća na stanje tog dana. T
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Telefon se upari, reproducira zbirku s računala, traži albume i upravlja playerom
 t-639a3f3d = Telefon se upari, reproducira zbirku s računala, traži albume i upravlja playerom
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Obris kontrole u upotrebi pojavljuje se i nakon klika, ne samo uz tipkovnicu
+t-21bf7c12 = Obris kontrole u upotrebi pojavljuje se i nakon klika, ne samo uz tipkovnicu
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Srce u prikazu Trenutačno svira, na traci i u izborniku
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Gdje idu organizirani albumi
 # pt: Onde o som toca
 # tr: Gdje zvuk svira
 t-e804dfe4 = Gdje zvuk svira
-
-# pt: Opacidade
-# tr: Neprozirnost
-t-2f40c651 = Neprozirnost
 
 # pt: Organizar arquivos
 # tr: Organiziraj datoteke
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Provjeri sada
 # tr: Provjeri nove verzije pri pokretanju
 t-a4657252 = Provjeri nove verzije pri pokretanju
 
-# pt: Pré-amplificação
-# tr: Pretpojačanje
-t-f8ead167 = Pretpojačanje
-
 # pt: Pré-lançamento {v} disponível
 # tr: Dostupno predizdanje {v}
 t-1ebec997 = Dostupno predizdanje { $v }
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Simbol
 # tr: Samo naslovnica
 t-04e70a32 = Samo naslovnica
 
+# pt: Só as opções desta página
+# tr: Samo opcije na ovoj stranici
+t-c55a706f = Samo opcije na ovoj stranici
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Samo obavještava; preuzimanje i instalaciju uvijek vi tražite
 t-93610bcc = Samo obavještava; preuzimanje i instalaciju uvijek vi tražite
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Vrijedi samo u rasporedu s omotom
 # pt: Tamanho da interface
 # tr: Veličina sučelja
 t-fe568ae5 = Veličina sučelja
-
-# pt: Tamanho da letra
-# tr: Veličina teksta pjesme
-t-881ba71a = Veličina teksta pjesme
 
 # pt: Tamanho do texto
 # tr: Veličina teksta
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Ukloni
 # pt: Tirar da coleção
 # tr: Ukloni iz zbirke
 t-a9869760 = Ukloni iz zbirke
+
+# pt: Toque e mouse
+# tr: Dodir i miš
+t-2d6e074d = Dodir i miš
 
 # pt: Travar a posição
 # tr: Zaključaj položaj
@@ -10161,6 +10237,10 @@ t-593040fc = V0 i V2: promjenjivi bitrate (V0 je najbolji); zadano { $q }
 # tr: Prikaži
 t-e4bb0022 = Prikaži
 
+# pt: Ver melhor
+# tr: Bolja vidljivost
+t-a051f095 = Bolja vidljivost
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verzija {a0} · prerada u Rustu
 t-43ac7f0e = Verzija { $a0 } · prerada u Rustu
@@ -10196,6 +10276,10 @@ t-b9372e81 = Vrati se na ovo
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Povratak na zaslon ili ponovno otvaranje aplikacije ostavlja popis tamo gdje ste stali
 t-7547e2ff = Povratak na zaslon ili ponovno otvaranje aplikacije ostavlja popis tamo gdje ste stali
+
+# pt: Voltar ao padrão
+# tr: Vrati zadano
+t-964f5ac7 = Vrati zadano
 
 # pt: Voltar aos padrões
 # tr: Vrati na zadano
@@ -11936,6 +12020,10 @@ t-780ff338 = Na ovoj playlisti još nema što svirati
 # pt: Nenhuma faixa casa com as regras
 # tr: Nijedna pjesma ne odgovara pravilima
 t-bc34f3ed = Nijedna pjesma ne odgovara pravilima
+
+# pt: Nota {k} de 5
+# tr: Ocjena {k} od 5
+t-b7d6f028 = Ocjena { $k } od 5
 
 # pt: Nova lista inteligente aqui
 # tr: Novi pametni popis ovdje

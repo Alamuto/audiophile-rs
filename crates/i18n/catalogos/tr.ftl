@@ -5400,6 +5400,10 @@ t-18e91240 = Pano boş. AutoEQ'daki ParametricEQ veya GraphicEQ metnini kopyalay
 # tr: AutoEQ dosyasını aç…
 t-e19e01ea = AutoEQ dosyasını aç…
 
+# pt: Acessibilidade
+# tr: Erişilebilirlik
+t-87e1635f = Erişilebilirlik
+
 # pt: Acústico
 # tr: Akustik
 t-1a71ebec = Akustik
@@ -5576,6 +5580,10 @@ t-4f91b7be = Turuncu
 # tr: Ayrı programlarla şarkı sözü, bilgi, bağlantı ve indirme
 t-b0ebe61a = Ayrı programlarla şarkı sözü, bilgi, bağlantı ve indirme
 
+# pt: Ligado
+# tr: Açık
+t-7488843b = Açık
+
 # pt: Maior
 # tr: Daha büyük
 t-90114a6b = Daha büyük
@@ -5624,6 +5632,10 @@ t-58de2772 = Normal
 # tr: Yeni sanatçı ayırıcı
 t-17e36570 = Yeni sanatçı ayırıcı
 
+# pt: Nunca
+# tr: Asla
+t-d8464a9a = Asla
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Dosya açılamadı: {e}
 t-c490d0fe = Dosya açılamadı: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows bu klasöre yazmaya izin vermiyor: içindekileri dinleyebil
 # tr: Windows IPv6'yı açmadı
 t-3d1f28ba = Windows IPv6'yı açmadı
 
+# pt: O do Windows
+# tr: Windows'taki gibi
+t-9d1df9e2 = Windows'taki gibi
+
 # pt: O endereço precisa começar com https://
 # tr: Adres https:// ile başlamalı
 t-482c0ec8 = Adres https:// ile başlamalı
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Yeni ad, kanal yeniden başladığında geçerli olur
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Çalarken görünenler, sözler ve puanlar
 t-dc763a07 = Çalarken görünenler, sözler ve puanlar
+
+# pt: Opacidade
+# tr: Opaklık
+t-2f40c651 = Opaklık
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paket oluşturuldu. tokens.toml dosyasını düzenleyip kaydedin: uygulama hemen uygular.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Düz
 # tr: Örneğin: feat.  ·  ft.  ·  &  ·  ;  (gerekirse çevresinde boşluklarla)
 t-a38598b2 = Örneğin: feat.  ·  ft.  ·  &  ·  ;  (gerekirse çevresinde boşluklarla)
 
+# pt: Pré-amplificação
+# tr: Ön yükseltme
+t-f8ead167 = Ön yükseltme
+
 # pt: Próxima
 # tr: Sonraki
 t-15b7d664 = Sonraki
@@ -5752,17 +5776,33 @@ t-946e6a72 = Pembe
 # tr: Çıkış, geçişler, eşit ses ve ekolayzır
 t-4a19dac9 = Çıkış, geçişler, eşit ses ve ekolayzır
 
+# pt: Sempre
+# tr: Her zaman
+t-d1b5c8e1 = Her zaman
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Tema, renk ve hareket
-t-0516de21 = Tema, renk ve hareket
+# pt: Tamanho da letra
+# tr: Söz boyutu
+t-881ba71a = Söz boyutu
+
+# pt: Tema, cor e tamanho
+# tr: Tema, renk ve boyut
+t-e0d02eeb = Tema, renk ve boyut
 
 # pt: Tocar ou pausar
 # tr: Çal veya duraklat
 t-7ccc577a = Çal veya duraklat
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Dokunma, metin, kontrast, odak ve hareket
+t-d8ac5c84 = Dokunma, metin, kontrast, odak ve hareket
+
+# pt: Transição entre faixas
+# tr: Parçalar arası geçiş
+t-62c23a03 = Parçalar arası geçiş
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Tema paketindeki bir yazı tipi yüklenemedi; Figtree kullanılıyor.
@@ -7533,6 +7573,10 @@ t-35833fbb = Durdur
 # tr: Duraklat (Boşluk)
 t-355a7a68 = Duraklat (Boşluk)
 
+# pt: Posição na música
+# tr: Şarkıdaki konum
+t-86a8e278 = Şarkıdaki konum
+
 # pt: Próxima (Ctrl →)
 # tr: Sonraki (Ctrl →)
 t-646426fe = Sonraki (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Çal (Boşluk)
 # pt: Voltar
 # tr: Geri
 t-f730f279 = Geri
+
+# pt: Volume
+# tr: Ses
+t-74f576af = Ses
 
 # pt: abrir
 # tr: aç
@@ -7676,10 +7724,6 @@ t-5d38f64b = TEMİZLİK
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Açıkken telefon QR ile eşleşir, PC'nin koleksiyonunu çalar, albüm ister, oynatıcıyı yönetir ve seçtiğin müzikleri saklar. Hiçbir cihaz senin iznin olmadan giremez; her birinin kendi izinleri vardır.
 t-ce790c59 = Açıkken telefon QR ile eşleşir, PC'nin koleksiyonunu çalar, albüm ister, oynatıcıyı yönetir ve seçtiğin müzikleri saklar. Hiçbir cihaz senin iznin olmadan giremez; her birinin kendi izinleri vardır.
-
-# pt: Ligado
-# tr: Açık
-t-7488843b = Açık
 
 # pt: Ligar a conexão
 # tr: Bağlantıyı aç
@@ -8064,10 +8108,6 @@ t-2f63872e = Tekrarla
 # pt: Selecionar tudo
 # tr: Tümünü seç
 t-b0a57ece = Tümünü seç
-
-# pt: Volume
-# tr: Ses
-t-74f576af = Ses
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Albümler, Sanatçılar, Türler, Parçalar, Çalma listeleri
@@ -8617,6 +8657,10 @@ t-71065778 = Çalınanlar
 # tr: Klasörü çal
 t-851585e5 = Klasörü çal
 
+# pt: Tocar {a0}
+# tr: Çal: {a0}
+t-42bfb2c9 = Çal: { $a0 }
+
 # pt: Trocar capa
 # tr: Kapağı değiştir
 t-aff3a515 = Kapağı değiştir
@@ -8829,6 +8873,14 @@ t-61074fb8 = Bu ağda henüz denetlenemedi
 # tr: Bu oturumda henüz aranmadı
 t-2c9de66c = Bu oturumda henüz aranmadı
 
+# pt: Alto contraste
+# tr: Yüksek kontrast
+t-26ee8720 = Yüksek kontrast
+
+# pt: Alvos maiores
+# tr: Daha büyük hedefler
+t-cd7dc850 = Daha büyük hedefler
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: Parça listesini açınca çalan parçaya kayar. Ctrl+J bunu istediğiniz zaman yapar
 t-bde69777 = Parça listesini açınca çalan parçaya kayar. Ctrl+J bunu istediğiniz zaman yapar
@@ -8937,6 +8989,10 @@ t-80d0b63b = Çubuk
 # tr: Oynatma çubuğu
 t-34d6ff82 = Oynatma çubuğu
 
+# pt: Barra de rolagem larga
+# tr: Geniş kaydırma çubuğu
+t-c821fdbe = Geniş kaydırma çubuğu
+
 # pt: Barra de título do Windows
 # tr: Windows başlık çubuğu
 t-094018dc = Windows başlık çubuğu
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Nokta
 # pt: Botão parar
 # tr: Durdur düğmesi
 t-61347135 = Durdur düğmesi
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Fareyle de 44 px veya daha büyük düğmeler ve satırlar
+t-3fde80b9 = Fareyle de 44 px veya daha büyük düğmeler ve satırlar
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Daha büyük düğmeler ve farenin arkasında gizli hiçbir şey yok. Otomatikte ekrana dokunmak açar, fareyi oynatmak kapatır
+t-b41c2c7b = Daha büyük düğmeler ve farenin arkasında gizli hiçbir şey yok. Otomatikte ekrana dokunmak açar, fareyi oynatmak kapatır
 
 # pt: Busca que perdoa erros
 # tr: Yazım hatalarını tolere eden arama
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filtre
 # tr: Filtre {n}
 t-166c3c27 = Filtre { $n }
 
+# pt: Foco sempre visível
+# tr: Odak her zaman görünür
+t-c6d72fd1 = Odak her zaman görünür
+
 # pt: Fora de casa
 # tr: Evden uzakta
 t-836c74aa = Evden uzakta
@@ -9332,6 +9400,10 @@ t-403a87a9 = Uygulama arka plandayken de çalışırlar · bazıları zaten baş
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Çalışıyor: operatör IPv4'ü müşteriler arasında paylaştırsa bile telefon bu bilgisayara doğrudan ulaşabilir
 t-3dd80ca9 = Çalışıyor: operatör IPv4'ü müşteriler arasında paylaştırsa bile telefon bu bilgisayara doğrudan ulaşabilir
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Her temada saf arka plan ve metin, daha güçlü kenarlıklar
+t-c7a068bb = Her temada saf arka plan ve metin, daha güçlü kenarlıklar
 
 # pt: Ganho
 # tr: Kazanç
@@ -9445,6 +9517,10 @@ t-44273a93 = Kompakt parça listesi
 # tr: Çöp kutusu
 t-51e0bdc1 = Çöp kutusu
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Görmesi ve tutması daha kolay
+t-95f115fb = Görmesi ve tutması daha kolay
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Daha çok kare hareketi akıcı yapar ve biraz daha fazla pil harcar
 t-b5ea4add = Daha çok kare hareketi akıcı yapar ve biraz daha fazla pil harcar
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Bildirim alanına küçült
 # pt: Modo exclusivo
 # tr: Özel mod
 t-33eb18e2 = Özel mod
+
+# pt: Modo toque
+# tr: Dokunma modu
+t-0aa8b52a = Dokunma modu
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Gelecek her şeyi, hiçbir şeyi değiştirmeden, öğe öğe gösterir
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Ayırıcı içeren ama tek sanatçı olan adlar (Simon & Garfunkel)
 # tr: Notlar
 t-f7e6fb46 = Notlar
 
-# pt: Nunca
-# tr: Asla
-t-d8464a9a = Asla
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Ön yükseltmeyle bile tepe seviyesinin üst sınırı aşmasına asla izin vermez
 t-027fee1d = Ön yükseltmeyle bile tepe seviyesinin üst sınırı aşmasına asla izin vermez
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Uygulama kapanır ve kitaplık o günkü haline döner. Mevcut olan
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Telefon eşleşir, PC'nin koleksiyonunu çalar, albüm ister ve oynatıcıyı yönetir
 t-639a3f3d = Telefon eşleşir, PC'nin koleksiyonunu çalar, albüm ister ve oynatıcıyı yönetir
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Kullanılan denetimin çerçevesi yalnızca klavyeyle değil, tıklamadan sonra da görünür
+t-21bf7c12 = Kullanılan denetimin çerçevesi yalnızca klavyeyle değil, tıklamadan sonra da görünür
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Şimdi çalıyor'da, çubukta ve menüde kalp
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Düzenlenen albümlerin gittiği yer
 # pt: Onde o som toca
 # tr: Sesin çaldığı yer
 t-e804dfe4 = Sesin çaldığı yer
-
-# pt: Opacidade
-# tr: Opaklık
-t-2f40c651 = Opaklık
 
 # pt: Organizar arquivos
 # tr: Dosyaları düzenle
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Şimdi denetle
 # tr: Açılışta yeni sürümleri denetle
 t-a4657252 = Açılışta yeni sürümleri denetle
 
-# pt: Pré-amplificação
-# tr: Ön yükseltme
-t-f8ead167 = Ön yükseltme
-
 # pt: Pré-lançamento {v} disponível
 # tr: {v} ön sürümü hazır
 t-1ebec997 = { $v } ön sürümü hazır
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Simge
 # tr: Yalnızca kapak
 t-04e70a32 = Yalnızca kapak
 
+# pt: Só as opções desta página
+# tr: Yalnızca bu sayfadaki seçenekler
+t-c55a706f = Yalnızca bu sayfadaki seçenekler
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Yalnızca haber verir; indirmek ve kurmak her zaman sizin kararınız
 t-93610bcc = Yalnızca haber verir; indirmek ve kurmak her zaman sizin kararınız
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Yalnızca kapak biçiminde geçerli
 # pt: Tamanho da interface
 # tr: Arayüz boyutu
 t-fe568ae5 = Arayüz boyutu
-
-# pt: Tamanho da letra
-# tr: Söz boyutu
-t-881ba71a = Söz boyutu
 
 # pt: Tamanho do texto
 # tr: Metin boyutu
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Çıkar
 # pt: Tirar da coleção
 # tr: Koleksiyondan çıkar
 t-a9869760 = Koleksiyondan çıkar
+
+# pt: Toque e mouse
+# tr: Dokunma ve fare
+t-2d6e074d = Dokunma ve fare
 
 # pt: Travar a posição
 # tr: Konumu kilitle
@@ -10161,6 +10237,10 @@ t-593040fc = V0 ve V2: değişken bit hızı (V0 en iyisi); varsayılan { $q }
 # tr: Göster
 t-e4bb0022 = Göster
 
+# pt: Ver melhor
+# tr: Daha iyi görme
+t-a051f095 = Daha iyi görme
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Sürüm {a0} · Rust ile yeniden yazım
 t-43ac7f0e = Sürüm { $a0 } · Rust ile yeniden yazım
@@ -10196,6 +10276,10 @@ t-b9372e81 = Buna geri dön
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Bir ekrana geri dönmek veya uygulamayı yeniden açmak listeyi kaldığınız yerde bırakır
 t-7547e2ff = Bir ekrana geri dönmek veya uygulamayı yeniden açmak listeyi kaldığınız yerde bırakır
+
+# pt: Voltar ao padrão
+# tr: Varsayılana dön
+t-964f5ac7 = Varsayılana dön
 
 # pt: Voltar aos padrões
 # tr: Varsayılanlara dön
@@ -11936,6 +12020,10 @@ t-780ff338 = Bu çalma listesinde henüz çalınacak bir şey yok
 # pt: Nenhuma faixa casa com as regras
 # tr: Kurallara uyan parça yok
 t-bc34f3ed = Kurallara uyan parça yok
+
+# pt: Nota {k} de 5
+# tr: Puan: {k} / 5
+t-b7d6f028 = Puan: { $k } / 5
 
 # pt: Nova lista inteligente aqui
 # tr: Buraya yeni akıllı liste

@@ -13,6 +13,7 @@ const ALVO_TRILHA: f32 = 20.0;
 impl Casca {
     /// A janela do mini.
     pub(crate) fn mini_vista(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
+        self.quadro_acesso(window, cx);
         let v = self.v_quadro();
         mini_conferir_tamanho(window);
         self.mini_aplicar(&v, window, cx);
@@ -34,11 +35,15 @@ impl Casca {
             .text_color(v.texto())
             .on_hover(cx.listener(|me, e: &bool, _, _| me.mini_sobre(0, *e)))
             .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)))
+            .capture_any_mouse_down(cx.listener(|me, _: &MouseDownEvent, _, cx| me.mini_tocou(cx)))
             .child(ouvir_mouse(
                 cx.entity(),
                 |_| {},
                 |me, ev, w, cx| me.mini_puxar(ev, w, cx),
-                |me, _| me.mini_pega = None,
+                |me, _| {
+                    me.mini_pega = None;
+                    me.acesso.mini_levado = None;
+                },
             ));
         if formato_capa {
             // a janela inteira é a capa, sem nada por cima, e a capa inteira é a alça
@@ -114,7 +119,8 @@ impl Casca {
                 LadoGaveta::Direita => d.pl(px(ABA)),
             })
             .on_hover(cx.listener(|me, e: &bool, _, _| me.mini_sobre(1, *e)))
-            .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)));
+            .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)))
+            .capture_any_mouse_down(cx.listener(|me, _: &MouseDownEvent, _, cx| me.mini_tocou(cx)));
         let [formato, topo, trava, expandir] = self.mini_opcoes(&v, cx);
         if !formato_capa {
             // o nome da opção sob o mouse (uma dica flutuante taparia os botões desta janelinha), ou o álbum
@@ -175,17 +181,23 @@ impl Casca {
                     .when_some(dur, |d, s| d.child(mini_relogio(s, &v))),
             );
         let controles = self.mini_controles(&v, cx);
-        let botoes = div()
-            .flex_1()
-            .px(px(10.0))
-            .flex()
-            .items_center()
-            .justify_between()
-            .child(formato)
-            .child(topo)
-            .children(controles)
-            .child(trava)
-            .child(expandir);
+        let linha = || div().flex_1().px(px(10.0)).flex().items_center().justify_between();
+        let botoes = if alvo(0.0) > 0.0 {
+            // sete botões de 44 px não cabem lado a lado
+            div()
+                .flex_1()
+                .flex()
+                .flex_col()
+                .child(linha().justify_center().gap(px(16.0)).children(controles))
+                .child(linha().child(formato).child(topo).child(trava).child(expandir))
+        } else {
+            linha()
+                .child(formato)
+                .child(topo)
+                .children(controles)
+                .child(trava)
+                .child(expandir)
+        };
         // em repouso para baixo só a ponta de baixo aparece: é lá que o nome fica
         let nome_na_ponta = lado == LadoGaveta::Baixo && sempre;
         raiz.flex()
@@ -218,10 +230,12 @@ impl Casca {
             // sem janelas ainda (o primeiro desenho é durante a abertura), aplica no próximo
             self.mini_topo = (mini != 0 || !cfg!(windows)).then_some(no_topo);
         }
+        let formato = (formato_capa, alvo(0.0) > 0.0);
         match self.mini_formato {
-            Some(f) if f != formato_capa => crate::mini::reabrir(self, window, cx),
+            // no toque a gaveta tem outro tamanho; com o dedo na tela a janela não se refaz
+            Some(f) if f != formato && !window.dedo_na_tela() => crate::mini::reabrir(self, window, cx),
             Some(_) => {}
-            None => self.mini_formato = Some(formato_capa),
+            None => self.mini_formato = Some(formato),
         }
     }
 
@@ -254,7 +268,7 @@ impl Casca {
             div()
                 .id(id)
                 .flex_none()
-                .size(px(34.0))
+                .size(px(alvo(34.0)))
                 .rounded_full()
                 .flex()
                 .items_center()
@@ -268,7 +282,7 @@ impl Casca {
         let play = div()
             .id("mini_play")
             .flex_none()
-            .size(px(40.0))
+            .size(px(alvo(40.0)))
             .rounded_full()
             .bg(v.ac())
             .hover(|s| s.opacity(0.9))
@@ -323,7 +337,7 @@ impl Casca {
             div()
                 .id(id)
                 .flex_none()
-                .size(px(30.0))
+                .size(px(alvo(30.0)))
                 .rounded_full()
                 .flex()
                 .items_center()
@@ -387,7 +401,22 @@ impl Casca {
             .group("mini_trilha")
             .relative()
             .w_full()
-            .h(px(ALVO_TRILHA))
+            .h(px(alvo(ALVO_TRILHA)))
+            .com_papel(Role::Slider, tr!("Posição na música"))
+            .aria_value(tempo(self.mini_posicao()))
+            .aria_numeric_value(self.mini_posicao())
+            .aria_min_numeric_value(0.0)
+            .aria_max_numeric_value(dur.unwrap_or(0.0))
+            .focavel()
+            .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
+            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+                if let (Some(d), Some(dur)) = (crate::acesso_ui::passo_da_tecla(ev), me.duracao()) {
+                    cx.stop_propagation();
+                    let s = (me.inst.posicao + f64::from(d) * 5.0).clamp(0.0, dur);
+                    me.executar(&Acao::BuscarPara(s), w, cx);
+                    cx.notify();
+                }
+            }))
             .flex()
             .items_center()
             .when(dur.is_some(), |d| d.cursor_pointer())
@@ -420,7 +449,7 @@ impl Casca {
                                 .size(px(12.0))
                                 .rounded_full()
                                 .bg(v.texto())
-                                .opacity(if puxando { 1.0 } else { 0.0 })
+                                .opacity(if puxando { 1.0 } else { revelar(0.0) })
                                 .group_hover("mini_trilha", |s| s.opacity(1.0)),
                         )
                     }),
@@ -452,6 +481,7 @@ impl Casca {
     fn mini_alca(&self, id: &'static str, cx: &mut Context<Self>) -> Stateful<Div> {
         div()
             .id(id)
+            .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Livre)
             .when(!self.motor.config().tocando.mini_travado, |d| d.cursor_grab())
             .on_mouse_down(
                 MouseButton::Left,
@@ -474,6 +504,12 @@ impl Casca {
             return;
         }
         let (dx, dy) = (f32::from(ev.position.x - p.x), f32::from(ev.position.y - p.y));
+        if gpui_kit::acesso::ultima_entrada() == gpui_kit::acesso::Entrada::Toque {
+            if dx.hypot(dy) >= FOLGA_ARRASTO || self.acesso.mini_levado.is_some() {
+                self.mini_levar((ev.position.x.into(), ev.position.y.into()), w, cx);
+            }
+            return;
+        }
         if dx.hypot(dy) >= FOLGA_ARRASTO {
             self.mini_pega = None;
             w.start_window_move();

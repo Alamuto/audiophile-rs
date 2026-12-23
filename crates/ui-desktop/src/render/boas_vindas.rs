@@ -352,7 +352,7 @@ impl Casca {
                                 .truncate()
                                 .child(fim_do_caminho(p)),
                         )
-                        .child(ico("check", 15.0, hsla(t().tom_ok))),
+                        .child(ico("check", 15.0, crate::acesso_ui::tom(t().tom_ok))),
                 );
             }
             lista = lista.child(div().child(self.botao(

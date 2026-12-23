@@ -5397,6 +5397,10 @@ t-18e91240 = The clipboard is empty. Copy the ParametricEQ or GraphicEQ text fro
 # tr: Open AutoEQ file…
 t-e19e01ea = Open AutoEQ file…
 
+# pt: Acessibilidade
+# tr: Accessibility
+t-87e1635f = Accessibility
+
 # pt: Acústico
 # tr: Acoustic
 t-1a71ebec = Acoustic
@@ -5573,6 +5577,10 @@ t-4f91b7be = Orange
 # tr: Lyrics, data, links and downloads through separate programs
 t-b0ebe61a = Lyrics, data, links and downloads through separate programs
 
+# pt: Ligado
+# tr: On
+t-7488843b = On
+
 # pt: Maior
 # tr: Larger
 t-90114a6b = Larger
@@ -5621,6 +5629,10 @@ t-58de2772 = Normal
 # tr: New artist separator
 t-17e36570 = New artist separator
 
+# pt: Nunca
+# tr: Never
+t-d8464a9a = Never
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Couldn't open the file: {e}
 t-c490d0fe = Couldn't open the file: { $e }
@@ -5653,6 +5665,10 @@ t-d0b93886 = Windows doesn't allow writing to this folder: you can listen to wha
 # tr: Windows did not turn on IPv6
 t-3d1f28ba = Windows did not turn on IPv6
 
+# pt: O do Windows
+# tr: Follow Windows
+t-9d1df9e2 = Follow Windows
+
 # pt: O endereço precisa começar com https://
 # tr: The address must start with https://
 t-482c0ec8 = The address must start with https://
@@ -5672,6 +5688,10 @@ t-6e7eb9ed = The new name applies when the channel restarts
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: What shows while playing, lyrics and ratings
 t-dc763a07 = What shows while playing, lyrics and ratings
+
+# pt: Opacidade
+# tr: Opacity
+t-2f40c651 = Opacity
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Pack created. Edit tokens.toml and save: the app applies it right away.
@@ -5725,6 +5745,10 @@ t-a4c58c67 = Flat
 # tr: For example: feat.  ·  ft.  ·  &  ·  ;  (with spaces around them, if needed)
 t-a38598b2 = For example: feat.  ·  ft.  ·  &  ·  ;  (with spaces around them, if needed)
 
+# pt: Pré-amplificação
+# tr: Pre-amp
+t-f8ead167 = Pre-amp
+
 # pt: Próxima
 # tr: Next
 t-15b7d664 = Next
@@ -5749,17 +5773,33 @@ t-946e6a72 = Pink
 # tr: Output, transitions, volume leveling and equalizer
 t-4a19dac9 = Output, transitions, volume leveling and equalizer
 
+# pt: Sempre
+# tr: Always
+t-d1b5c8e1 = Always
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Theme, color and motion
-t-0516de21 = Theme, color and motion
+# pt: Tamanho da letra
+# tr: Lyrics size
+t-881ba71a = Lyrics size
+
+# pt: Tema, cor e tamanho
+# tr: Theme, color and size
+t-e0d02eeb = Theme, color and size
 
 # pt: Tocar ou pausar
 # tr: Play or pause
 t-7ccc577a = Play or pause
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Touch, text, contrast, focus and motion
+t-d8ac5c84 = Touch, text, contrast, focus and motion
+
+# pt: Transição entre faixas
+# tr: Crossfade between tracks
+t-62c23a03 = Crossfade between tracks
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: A font from the theme pack didn't load; using Figtree.
@@ -7530,6 +7570,10 @@ t-35833fbb = Stop
 # tr: Pause (Space)
 t-355a7a68 = Pause (Space)
 
+# pt: Posição na música
+# tr: Position in the song
+t-86a8e278 = Position in the song
+
 # pt: Próxima (Ctrl →)
 # tr: Next (Ctrl →)
 t-646426fe = Next (Ctrl →)
@@ -7565,6 +7609,10 @@ t-0e16276b = Play (Space)
 # pt: Voltar
 # tr: Back
 t-f730f279 = Back
+
+# pt: Volume
+# tr: Volume
+t-74f576af = Volume
 
 # pt: abrir
 # tr: open
@@ -7673,10 +7721,6 @@ t-5d38f64b = CLEANUP
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: When it's on, the phone pairs with the QR code, plays the PC's collection, requests albums, controls the player and keeps the music you choose. No device gets in without your permission, and each one has its own permissions.
 t-ce790c59 = When it's on, the phone pairs with the QR code, plays the PC's collection, requests albums, controls the player and keeps the music you choose. No device gets in without your permission, and each one has its own permissions.
-
-# pt: Ligado
-# tr: On
-t-7488843b = On
 
 # pt: Ligar a conexão
 # tr: Turn on the connection
@@ -8061,10 +8105,6 @@ t-2f63872e = Repeat
 # pt: Selecionar tudo
 # tr: Select all
 t-b0a57ece = Select all
-
-# pt: Volume
-# tr: Volume
-t-74f576af = Volume
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Albums, Artists, Genres, Tracks, Playlists
@@ -8614,6 +8654,10 @@ t-71065778 = Plays
 # tr: Play folder
 t-851585e5 = Play folder
 
+# pt: Tocar {a0}
+# tr: Play {a0}
+t-42bfb2c9 = Play { $a0 }
+
 # pt: Trocar capa
 # tr: Change cover
 t-aff3a515 = Change cover
@@ -8826,6 +8870,14 @@ t-61074fb8 = Couldn't check on this network yet
 # tr: Not checked yet in this session
 t-2c9de66c = Not checked yet in this session
 
+# pt: Alto contraste
+# tr: High contrast
+t-26ee8720 = High contrast
+
+# pt: Alvos maiores
+# tr: Larger targets
+t-cd7dc850 = Larger targets
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: When you open the track list it scrolls to the one playing. Ctrl+J does it any time
 t-bde69777 = When you open the track list it scrolls to the one playing. Ctrl+J does it any time
@@ -8934,6 +8986,10 @@ t-80d0b63b = Bar
 # tr: Playback bar
 t-34d6ff82 = Playback bar
 
+# pt: Barra de rolagem larga
+# tr: Wide scrollbar
+t-c821fdbe = Wide scrollbar
+
 # pt: Barra de título do Windows
 # tr: Windows title bar
 t-094018dc = Windows title bar
@@ -8949,6 +9005,14 @@ t-29dbdc66 = Dot
 # pt: Botão parar
 # tr: Stop button
 t-61347135 = Stop button
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Buttons and rows of 44 px or more with the mouse too
+t-3fde80b9 = Buttons and rows of 44 px or more with the mouse too
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Larger buttons and nothing hidden behind the mouse. On automatic, touching the screen turns it on and moving the mouse turns it off
+t-b41c2c7b = Larger buttons and nothing hidden behind the mouse. On automatic, touching the screen turns it on and moving the mouse turns it off
 
 # pt: Busca que perdoa erros
 # tr: Typo-tolerant search
@@ -9298,6 +9362,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Foco sempre visível
+# tr: Focus always visible
+t-c6d72fd1 = Focus always visible
+
 # pt: Fora de casa
 # tr: Away from home
 t-836c74aa = Away from home
@@ -9329,6 +9397,10 @@ t-403a87a9 = Work even with the app in the background · some are already used b
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Working: the phone can reach this PC directly, even when the carrier shares IPv4 among customers
 t-3dd80ca9 = Working: the phone can reach this PC directly, even when the carrier shares IPv4 among customers
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Pure background and text and stronger outlines, in any theme
+t-c7a068bb = Pure background and text and stronger outlines, in any theme
 
 # pt: Ganho
 # tr: Gain
@@ -9442,6 +9514,10 @@ t-44273a93 = Compact track list
 # tr: Trash
 t-51e0bdc1 = Trash
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Easier to see and to grab
+t-95f115fb = Easier to see and to grab
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: More frames make motion smoother and use a bit more battery
 t-b5ea4add = More frames make motion smoother and use a bit more battery
@@ -9473,6 +9549,10 @@ t-c7ef7b9f = Minimize to the notification area
 # pt: Modo exclusivo
 # tr: Exclusive mode
 t-33eb18e2 = Exclusive mode
+
+# pt: Modo toque
+# tr: Touch mode
+t-0aa8b52a = Touch mode
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Shows everything that would come over, item by item, without changing anything
@@ -9590,10 +9670,6 @@ t-c286c4a1 = Names that have a separator but are a single artist (Simon & Garfun
 # tr: Notes
 t-f7e6fb46 = Notes
 
-# pt: Nunca
-# tr: Never
-t-d8464a9a = Never
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Never lets the peak go over the maximum, even with pre-amp
 t-027fee1d = Never lets the peak go over the maximum, even with pre-amp
@@ -9637,6 +9713,10 @@ t-fd1ffdcb = The app closes and the library goes back to how it was on this day.
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: The phone pairs, plays the PC's collection, requests albums and controls the player
 t-639a3f3d = The phone pairs, plays the PC's collection, requests albums and controls the player
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: The outline of the control in use also shows after a click, not only with the keyboard
+t-21bf7c12 = The outline of the control in use also shows after a click, not only with the keyboard
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: The heart in now playing, in the bar and in the menu
@@ -9713,10 +9793,6 @@ t-e857d8d0 = Where organized albums go
 # pt: Onde o som toca
 # tr: Where the sound plays
 t-e804dfe4 = Where the sound plays
-
-# pt: Opacidade
-# tr: Opacity
-t-2f40c651 = Opacity
 
 # pt: Organizar arquivos
 # tr: Organize files
@@ -9870,10 +9946,6 @@ t-2fe06f61 = Check now
 # tr: Check for new versions on start
 t-a4657252 = Check for new versions on start
 
-# pt: Pré-amplificação
-# tr: Pre-amp
-t-f8ead167 = Pre-amp
-
 # pt: Pré-lançamento {v} disponível
 # tr: Pre-release {v} available
 t-1ebec997 = Pre-release { $v } available
@@ -10026,6 +10098,10 @@ t-3ddcdf2b = Symbol
 # tr: Cover only
 t-04e70a32 = Cover only
 
+# pt: Só as opções desta página
+# tr: Only the options on this page
+t-c55a706f = Only the options on this page
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Only tells you; downloading and installing is always your call
 t-93610bcc = Only tells you; downloading and installing is always your call
@@ -10049,10 +10125,6 @@ t-e962fbb8 = Only applies in cover layout
 # pt: Tamanho da interface
 # tr: Interface size
 t-fe568ae5 = Interface size
-
-# pt: Tamanho da letra
-# tr: Lyrics size
-t-881ba71a = Lyrics size
 
 # pt: Tamanho do texto
 # tr: Text size
@@ -10081,6 +10153,10 @@ t-02fe62f7 = Remove
 # pt: Tirar da coleção
 # tr: Remove from the collection
 t-a9869760 = Remove from the collection
+
+# pt: Toque e mouse
+# tr: Touch and mouse
+t-2d6e074d = Touch and mouse
 
 # pt: Travar a posição
 # tr: Lock the position
@@ -10158,6 +10234,10 @@ t-593040fc = V0 and V2: variable bitrate (V0 is the best); default { $q }
 # tr: View
 t-e4bb0022 = View
 
+# pt: Ver melhor
+# tr: See better
+t-a051f095 = See better
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · Rust rebuild
 t-43ac7f0e = Version { $a0 } · Rust rebuild
@@ -10193,6 +10273,10 @@ t-b9372e81 = Go back to this one
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Going back to a screen, or reopening the app, leaves the list where you stopped
 t-7547e2ff = Going back to a screen, or reopening the app, leaves the list where you stopped
+
+# pt: Voltar ao padrão
+# tr: Restore defaults
+t-964f5ac7 = Restore defaults
 
 # pt: Voltar aos padrões
 # tr: Reset to defaults
@@ -11933,6 +12017,10 @@ t-780ff338 = Nothing to play in this playlist yet
 # pt: Nenhuma faixa casa com as regras
 # tr: No tracks match the rules
 t-bc34f3ed = No tracks match the rules
+
+# pt: Nota {k} de 5
+# tr: Rating {k} of 5
+t-b7d6f028 = Rating { $k } of 5
 
 # pt: Nova lista inteligente aqui
 # tr: New smart list here

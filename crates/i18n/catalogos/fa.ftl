@@ -5400,6 +5400,10 @@ t-18e91240 = کلیپ‌بورد خالی است. متن ParametricEQ یا Graph
 # tr: باز کردن فایل AutoEQ…
 t-e19e01ea = باز کردن فایل AutoEQ…
 
+# pt: Acessibilidade
+# tr: دسترس‌پذیری
+t-87e1635f = دسترس‌پذیری
+
 # pt: Acústico
 # tr: آکوستیک
 t-1a71ebec = آکوستیک
@@ -5576,6 +5580,10 @@ t-4f91b7be = نارنجی
 # tr: متن ترانه، داده، پیوند و بارگیری با برنامه‌های جداگانه
 t-b0ebe61a = متن ترانه، داده، پیوند و بارگیری با برنامه‌های جداگانه
 
+# pt: Ligado
+# tr: روشن
+t-7488843b = روشن
+
 # pt: Maior
 # tr: بزرگ‌تر
 t-90114a6b = بزرگ‌تر
@@ -5624,6 +5632,10 @@ t-58de2772 = عادی
 # tr: جداکننده جدید هنرمندان
 t-17e36570 = جداکننده جدید هنرمندان
 
+# pt: Nunca
+# tr: هرگز
+t-d8464a9a = هرگز
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: فایل باز نشد: {e}
 t-c490d0fe = فایل باز نشد: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = ویندوز اجازهٔ نوشتن در این پوشه را نم
 # tr: ویندوز IPv6 را روشن نکرد
 t-3d1f28ba = ویندوز IPv6 را روشن نکرد
 
+# pt: O do Windows
+# tr: مطابق Windows
+t-9d1df9e2 = مطابق Windows
+
 # pt: O endereço precisa começar com https://
 # tr: نشانی باید با https:// شروع شود
 t-482c0ec8 = نشانی باید با https:// شروع شود
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = نام جدید وقتی کانال دوباره روشن شود ا
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: آنچه هنگام پخش نمایش داده می‌شود، متن ترانه و ستاره‌ها
 t-dc763a07 = آنچه هنگام پخش نمایش داده می‌شود، متن ترانه و ستاره‌ها
+
+# pt: Opacidade
+# tr: شفافیت
+t-2f40c651 = شفافیت
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: بسته ساخته شد. tokens.toml را ویرایش و ذخیره کنید: برنامه بلافاصله اعمال می‌کند.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = تخت
 # tr: مثلاً: feat.  ·  ft.  ·  &  ·  ;  (در صورت نیاز با فاصله دو طرف)
 t-a38598b2 = مثلاً: feat.  ·  ft.  ·  &  ·  ;  (در صورت نیاز با فاصله دو طرف)
 
+# pt: Pré-amplificação
+# tr: پیش‌تقویت
+t-f8ead167 = پیش‌تقویت
+
 # pt: Próxima
 # tr: بعدی
 t-15b7d664 = بعدی
@@ -5752,17 +5776,33 @@ t-946e6a72 = صورتی
 # tr: خروجی، گذارها، یکسان‌سازی صدا و اکوالایزر
 t-4a19dac9 = خروجی، گذارها، یکسان‌سازی صدا و اکوالایزر
 
+# pt: Sempre
+# tr: همیشه
+t-d1b5c8e1 = همیشه
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: پوسته، رنگ و حرکت
-t-0516de21 = پوسته، رنگ و حرکت
+# pt: Tamanho da letra
+# tr: اندازه متن ترانه
+t-881ba71a = اندازه متن ترانه
+
+# pt: Tema, cor e tamanho
+# tr: پوسته، رنگ و اندازه
+t-e0d02eeb = پوسته، رنگ و اندازه
 
 # pt: Tocar ou pausar
 # tr: پخش یا توقف
 t-7ccc577a = پخش یا توقف
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: لمس، متن، کنتراست، فوکوس و حرکت
+t-d8ac5c84 = لمس، متن، کنتراست، فوکوس و حرکت
+
+# pt: Transição entre faixas
+# tr: گذار بین قطعه‌ها
+t-62c23a03 = گذار بین قطعه‌ها
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: یک فونت از بسته پوسته بارگذاری نشد؛ از Figtree استفاده می‌شود.
@@ -7533,6 +7573,10 @@ t-35833fbb = توقف
 # tr: توقف (Space)
 t-355a7a68 = توقف (Space)
 
+# pt: Posição na música
+# tr: موقعیت در آهنگ
+t-86a8e278 = موقعیت در آهنگ
+
 # pt: Próxima (Ctrl →)
 # tr: بعدی (Ctrl →)
 t-646426fe = بعدی (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = پخش (Space)
 # pt: Voltar
 # tr: بازگشت
 t-f730f279 = بازگشت
+
+# pt: Volume
+# tr: صدا
+t-74f576af = صدا
 
 # pt: abrir
 # tr: باز کردن
@@ -7676,10 +7724,6 @@ t-5d38f64b = پاک‌سازی
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: وقتی روشن باشد، گوشی با QR جفت می‌شود، مجموعه کامپیوتر را پخش می‌کند، آلبوم درخواست می‌کند، پخش‌کننده را کنترل می‌کند و موسیقی‌های انتخابی‌تان را نگه می‌دارد. هیچ دستگاهی بدون اجازه شما وارد نمی‌شود و هر کدام دسترسی‌های خودشان را دارند.
 t-ce790c59 = وقتی روشن باشد، گوشی با QR جفت می‌شود، مجموعه کامپیوتر را پخش می‌کند، آلبوم درخواست می‌کند، پخش‌کننده را کنترل می‌کند و موسیقی‌های انتخابی‌تان را نگه می‌دارد. هیچ دستگاهی بدون اجازه شما وارد نمی‌شود و هر کدام دسترسی‌های خودشان را دارند.
-
-# pt: Ligado
-# tr: روشن
-t-7488843b = روشن
 
 # pt: Ligar a conexão
 # tr: روشن کردن اتصال
@@ -8064,10 +8108,6 @@ t-2f63872e = تکرار
 # pt: Selecionar tudo
 # tr: انتخاب همه
 t-b0a57ece = انتخاب همه
-
-# pt: Volume
-# tr: صدا
-t-74f576af = صدا
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: آلبوم‌ها، هنرمندان، ژانرها، آهنگ‌ها، پلی‌لیست‌ها
@@ -8617,6 +8657,10 @@ t-71065778 = پخش‌ها
 # tr: پخش پوشه
 t-851585e5 = پخش پوشه
 
+# pt: Tocar {a0}
+# tr: پخش {a0}
+t-42bfb2c9 = پخش { $a0 }
+
 # pt: Trocar capa
 # tr: عوض کردن کاور
 t-aff3a515 = عوض کردن کاور
@@ -8829,6 +8873,14 @@ t-61074fb8 = هنوز در این شبکه بررسی نشد
 # tr: در این نشست هنوز بررسی نشده
 t-2c9de66c = در این نشست هنوز بررسی نشده
 
+# pt: Alto contraste
+# tr: کنتراست بالا
+t-26ee8720 = کنتراست بالا
+
+# pt: Alvos maiores
+# tr: هدف‌های بزرگ‌تر
+t-cd7dc850 = هدف‌های بزرگ‌تر
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: با باز کردن فهرست آهنگ‌ها، تا آهنگ در حال پخش پیمایش می‌شود. Ctrl+J هر زمان این کار را می‌کند
 t-bde69777 = با باز کردن فهرست آهنگ‌ها، تا آهنگ در حال پخش پیمایش می‌شود. Ctrl+J هر زمان این کار را می‌کند
@@ -8937,6 +8989,10 @@ t-80d0b63b = نوار
 # tr: نوار پخش
 t-34d6ff82 = نوار پخش
 
+# pt: Barra de rolagem larga
+# tr: نوار پیمایش پهن
+t-c821fdbe = نوار پیمایش پهن
+
 # pt: Barra de título do Windows
 # tr: نوار عنوان Windows
 t-094018dc = نوار عنوان Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = نقطه
 # pt: Botão parar
 # tr: دکمه توقف
 t-61347135 = دکمه توقف
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: دکمه‌ها و ردیف‌های ۴۴ پیکسل یا بیشتر، با ماوس هم
+t-3fde80b9 = دکمه‌ها و ردیف‌های ۴۴ پیکسل یا بیشتر، با ماوس هم
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: دکمه‌های بزرگ‌تر و هیچ چیز پشت ماوس پنهان نیست. در حالت خودکار، لمس صفحه آن را روشن و حرکت ماوس خاموش می‌کند
+t-b41c2c7b = دکمه‌های بزرگ‌تر و هیچ چیز پشت ماوس پنهان نیست. در حالت خودکار، لمس صفحه آن را روشن و حرکت ماوس خاموش می‌کند
 
 # pt: Busca que perdoa erros
 # tr: جستجوی مقاوم در برابر غلط تایپی
@@ -9301,6 +9365,10 @@ t-f7ca18fb = فیلتر
 # tr: فیلتر {n}
 t-166c3c27 = فیلتر { $n }
 
+# pt: Foco sempre visível
+# tr: فوکوس همیشه پیدا
+t-c6d72fd1 = فوکوس همیشه پیدا
+
 # pt: Fora de casa
 # tr: بیرون از خانه
 t-836c74aa = بیرون از خانه
@@ -9332,6 +9400,10 @@ t-403a87a9 = حتی وقتی برنامه در پس‌زمینه است کار �
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: کار می‌کند: گوشی می‌تواند مستقیم به این رایانه برسد، حتی وقتی اپراتور IPv4 را میان مشتریان تقسیم می‌کند
 t-3dd80ca9 = کار می‌کند: گوشی می‌تواند مستقیم به این رایانه برسد، حتی وقتی اپراتور IPv4 را میان مشتریان تقسیم می‌کند
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: پس‌زمینه و متن خالص و خط دور پررنگ‌تر، در هر پوسته
+t-c7a068bb = پس‌زمینه و متن خالص و خط دور پررنگ‌تر، در هر پوسته
 
 # pt: Ganho
 # tr: بهره
@@ -9445,6 +9517,10 @@ t-44273a93 = فهرست آهنگ‌های فشرده
 # tr: سطل زباله
 t-51e0bdc1 = سطل زباله
 
+# pt: Mais fácil de ver e de agarrar
+# tr: دیدن و گرفتنش آسان‌تر است
+t-95f115fb = دیدن و گرفتنش آسان‌تر است
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: فریم‌های بیشتر حرکت را روان‌تر می‌کند و کمی باتری بیشتری مصرف می‌کند
 t-b5ea4add = فریم‌های بیشتر حرکت را روان‌تر می‌کند و کمی باتری بیشتری مصرف می‌کند
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = کوچک کردن به ناحیه اعلان
 # pt: Modo exclusivo
 # tr: حالت انحصاری
 t-33eb18e2 = حالت انحصاری
+
+# pt: Modo toque
+# tr: حالت لمسی
+t-0aa8b52a = حالت لمسی
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: همه آنچه منتقل می‌شد را مورد به مورد نشان می‌دهد، بدون تغییر دادن چیزی
@@ -9593,10 +9673,6 @@ t-c286c4a1 = نام‌هایی که جداکننده دارند اما یک هن
 # tr: یادداشت‌ها
 t-f7e6fb46 = یادداشت‌ها
 
-# pt: Nunca
-# tr: هرگز
-t-d8464a9a = هرگز
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: اجازه نمی‌دهد اوج صدا از حداکثر بگذرد، حتی با پیش‌تقویت
 t-027fee1d = اجازه نمی‌دهد اوج صدا از حداکثر بگذرد، حتی با پیش‌تقویت
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = برنامه بسته می‌شود و کتابخانه به هما
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: گوشی جفت می‌شود، مجموعه کامپیوتر را پخش می‌کند، آلبوم درخواست می‌کند و پخش‌کننده را کنترل می‌کند
 t-639a3f3d = گوشی جفت می‌شود، مجموعه کامپیوتر را پخش می‌کند، آلبوم درخواست می‌کند و پخش‌کننده را کنترل می‌کند
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: خط دور کنترلِ در حال استفاده پس از کلیک هم دیده می‌شود، نه فقط با صفحه‌کلید
+t-21bf7c12 = خط دور کنترلِ در حال استفاده پس از کلیک هم دیده می‌شود، نه فقط با صفحه‌کلید
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: قلب در «در حال پخش»، نوار و منو
@@ -9716,10 +9796,6 @@ t-e857d8d0 = جای آلبوم‌های سازمان‌یافته
 # pt: Onde o som toca
 # tr: جایی که صدا پخش می‌شود
 t-e804dfe4 = جایی که صدا پخش می‌شود
-
-# pt: Opacidade
-# tr: شفافیت
-t-2f40c651 = شفافیت
 
 # pt: Organizar arquivos
 # tr: سازمان‌دهی فایل‌ها
@@ -9873,10 +9949,6 @@ t-2fe06f61 = بررسی اکنون
 # tr: بررسی نسخه‌های جدید هنگام شروع
 t-a4657252 = بررسی نسخه‌های جدید هنگام شروع
 
-# pt: Pré-amplificação
-# tr: پیش‌تقویت
-t-f8ead167 = پیش‌تقویت
-
 # pt: Pré-lançamento {v} disponível
 # tr: پیش‌انتشار {v} در دسترس است
 t-1ebec997 = پیش‌انتشار { $v } در دسترس است
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = نماد
 # tr: فقط جلد
 t-04e70a32 = فقط جلد
 
+# pt: Só as opções desta página
+# tr: فقط گزینه‌های این صفحه
+t-c55a706f = فقط گزینه‌های این صفحه
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: فقط خبر می‌دهد؛ دانلود و نصب همیشه با درخواست خود شماست
 t-93610bcc = فقط خبر می‌دهد؛ دانلود و نصب همیشه با درخواست خود شماست
@@ -10052,10 +10128,6 @@ t-e962fbb8 = فقط در چیدمان کاور اعمال می‌شود
 # pt: Tamanho da interface
 # tr: اندازهٔ رابط
 t-fe568ae5 = اندازهٔ رابط
-
-# pt: Tamanho da letra
-# tr: اندازه متن ترانه
-t-881ba71a = اندازه متن ترانه
 
 # pt: Tamanho do texto
 # tr: اندازه متن
@@ -10084,6 +10156,10 @@ t-02fe62f7 = حذف
 # pt: Tirar da coleção
 # tr: حذف از مجموعه
 t-a9869760 = حذف از مجموعه
+
+# pt: Toque e mouse
+# tr: لمس و ماوس
+t-2d6e074d = لمس و ماوس
 
 # pt: Travar a posição
 # tr: قفل کردن موقعیت
@@ -10161,6 +10237,10 @@ t-593040fc = V0 و V2: نرخ متغیر (V0 بهترین)؛ پیش‌فرض { $
 # tr: دیدن
 t-e4bb0022 = دیدن
 
+# pt: Ver melhor
+# tr: دید بهتر
+t-a051f095 = دید بهتر
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: نسخه {a0} · بازسازی با Rust
 t-43ac7f0e = نسخه { $a0 } · بازسازی با Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = برگشت به این
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: برگشتن به یک صفحه یا باز کردن دوباره برنامه، فهرست را همان‌جا که ماندید نگه می‌دارد
 t-7547e2ff = برگشتن به یک صفحه یا باز کردن دوباره برنامه، فهرست را همان‌جا که ماندید نگه می‌دارد
+
+# pt: Voltar ao padrão
+# tr: بازگشت به پیش‌فرض
+t-964f5ac7 = بازگشت به پیش‌فرض
 
 # pt: Voltar aos padrões
 # tr: بازگشت به پیش‌فرض‌ها
@@ -11936,6 +12020,10 @@ t-780ff338 = هنوز چیزی برای پخش در این لیست پخش نی�
 # pt: Nenhuma faixa casa com as regras
 # tr: هیچ آهنگی با قاعده‌ها مطابقت ندارد
 t-bc34f3ed = هیچ آهنگی با قاعده‌ها مطابقت ندارد
+
+# pt: Nota {k} de 5
+# tr: امتیاز {k} از 5
+t-b7d6f028 = امتیاز { $k } از 5
 
 # pt: Nova lista inteligente aqui
 # tr: فهرست هوشمند جدید اینجا

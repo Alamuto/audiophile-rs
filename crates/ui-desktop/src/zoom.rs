@@ -37,9 +37,10 @@ pub fn largura_da_tela() -> f32 {
     1920.0
 }
 
-/// Põe o zoom da configuração antes de abrir janelas.
-pub fn aplicar(cfg: &str) -> f32 {
-    let z = fator(cfg, largura_da_tela());
+/// Põe o zoom da configuração antes de abrir janelas. `texto` é o tamanho do texto: acima de 140% a interface cresce
+/// junto, para nada ser cortado.
+pub fn aplicar(cfg: &str, texto: f32) -> f32 {
+    let z = (fator(cfg, largura_da_tela()) * crate::acesso_ui::partes_do_texto(texto).1).min(2.5);
     #[cfg(windows)]
     gpui_windows::definir_zoom(z);
     z
@@ -48,10 +49,10 @@ pub fn aplicar(cfg: &str) -> f32 {
 /// Troca o zoom com a janela aberta: grava o fator e pede à janela que releia o DPI (mensagem
 /// postada, tratada depois do clique, fora do laço em que estamos).
 #[cfg(windows)]
-pub fn reaplicar(cfg: &str, hwnd: isize) {
+pub fn reaplicar(cfg: &str, texto: f32, hwnd: isize) {
     use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
     use windows::Win32::UI::WindowsAndMessaging::PostMessageW;
-    aplicar(cfg);
+    aplicar(cfg, texto);
     if hwnd != 0 {
         // SAFETY: a janela é do próprio programa; a mensagem não leva ponteiros
         let _ = unsafe {
@@ -66,8 +67,8 @@ pub fn reaplicar(cfg: &str, hwnd: isize) {
 }
 
 #[cfg(not(windows))]
-pub fn reaplicar(cfg: &str, _hwnd: isize) {
-    aplicar(cfg);
+pub fn reaplicar(cfg: &str, texto: f32, _hwnd: isize) {
+    aplicar(cfg, texto);
 }
 
 #[cfg(test)]

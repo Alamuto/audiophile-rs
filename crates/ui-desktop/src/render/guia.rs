@@ -64,9 +64,9 @@ fn topico_do(p: Passo) -> Topico {
 
 fn cor_do_tom(tom: TomGuia, v: &V) -> Hsla {
     match tom {
-        TomGuia::Bom => hsla(t().tom_ok),
+        TomGuia::Bom => crate::acesso_ui::tom(t().tom_ok),
         TomGuia::Andando => v.ac(),
-        TomGuia::Atencao => hsla(AMBAR),
+        TomGuia::Atencao => crate::acesso_ui::tom(AMBAR),
         TomGuia::Neutro => v.fraco(),
     }
 }
@@ -200,12 +200,12 @@ impl Casca {
             Situacao::Feito => (
                 hsla(com_alfa(t().tom_ok, 0.16)),
                 hsla(com_alfa(t().tom_ok, 0.0)),
-                ico("check", 16.0 * ok.clamp(0.2, 1.3), hsla(t().tom_ok)).into_any_element(),
+                ico("check", 16.0 * ok.clamp(0.2, 1.3), crate::acesso_ui::tom(t().tom_ok)).into_any_element(),
             ),
             Situacao::Atencao => (
                 hsla(com_alfa(AMBAR, 0.16)),
                 hsla(com_alfa(AMBAR, 0.0)),
-                ico("circle-alert", 16.0, hsla(AMBAR)).into_any_element(),
+                ico("circle-alert", 16.0, crate::acesso_ui::tom(AMBAR)).into_any_element(),
             ),
             Situacao::Pulado => (
                 hsla(com_alfa(v.p.text, 0.06)),
@@ -757,7 +757,7 @@ impl Casca {
         // numa janela estreita, o aviso do canto direito não fica por cima
         let aviso = self.aviso.as_ref().is_some_and(|a| a.mola.alvo > 0.0);
         let lado = LARGURA_ACOMP.min(largura - esquerda - 40.0);
-        let base = if barra_em_cima { 16.0 } else { ALTURA_BARRA + 16.0 };
+        let base = if barra_em_cima { 16.0 } else { altura_barra() + 16.0 };
         // nunca por cima do botão para onde o passo apontou
         let caixa = self.guia.caixa.get();
         let tapa = |h: f32| {
@@ -843,7 +843,7 @@ impl Casca {
         let (icone, texto) = self.guia_dica_agora()?;
         let ok = self.botao("dica_ok", None, tr!("Entendi"), false, v, cx, g(AcaoGuia::DicaVista));
         let aviso = self.aviso.as_ref().is_some_and(|a| a.mola.alvo > 0.0);
-        let base = if barra_em_cima { 16.0 } else { ALTURA_BARRA + 16.0 };
+        let base = if barra_em_cima { 16.0 } else { altura_barra() + 16.0 };
         Some(
             div()
                 .id("dica")

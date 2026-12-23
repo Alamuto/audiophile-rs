@@ -211,7 +211,7 @@ impl Casca {
         let busca = self.busca_artista.read(cx).value().trim().to_string();
         let campo = div()
             .w(px(272.0))
-            .h(px(36.0))
+            .h(px(alvo(36.0)))
             .px(px(12.0))
             .rounded_full()
             .bg(hsla(com_alfa(v.p.surface_raised, 0.85)))
@@ -222,12 +222,10 @@ impl Casca {
             .gap(px(8.0))
             .child(ico("search", 15.0, v.tenue()))
             .child(
-                div().flex_1().min_w_0().child(
-                    Input::new(&self.busca_artista)
-                        .appearance(false)
-                        .bordered(false)
-                        .cleanable(true),
-                ),
+                div()
+                    .flex_1()
+                    .min_w_0()
+                    .child(Entrada::nova(&self.busca_artista, v).limpavel()),
             );
 
         let cabeca = div()
@@ -753,6 +751,7 @@ impl Casca {
                     .child(
                         tipo(div(), t().tipo.display)
                             .line_clamp(2)
+                            .text_ellipsis()
                             .child(f.titulo_ou_arquivo().to_owned()),
                     )
                     .child(links)

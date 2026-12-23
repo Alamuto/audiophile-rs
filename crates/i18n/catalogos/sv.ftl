@@ -5400,6 +5400,10 @@ t-18e91240 = Urklippet är tomt. Kopiera texten för ParametricEQ eller GraphicE
 # tr: Öppna AutoEQ-fil…
 t-e19e01ea = Öppna AutoEQ-fil…
 
+# pt: Acessibilidade
+# tr: Tillgänglighet
+t-87e1635f = Tillgänglighet
+
 # pt: Acústico
 # tr: Akustisk
 t-1a71ebec = Akustisk
@@ -5576,6 +5580,10 @@ t-4f91b7be = Orange
 # tr: Låttexter, data, länkar och nedladdningar via separata program
 t-b0ebe61a = Låttexter, data, länkar och nedladdningar via separata program
 
+# pt: Ligado
+# tr: På
+t-7488843b = På
+
 # pt: Maior
 # tr: Större
 t-90114a6b = Större
@@ -5624,6 +5632,10 @@ t-58de2772 = Normal
 # tr: Ny artistavgränsare
 t-17e36570 = Ny artistavgränsare
 
+# pt: Nunca
+# tr: Aldrig
+t-d8464a9a = Aldrig
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: Det gick inte att öppna filen: {e}
 t-c490d0fe = Det gick inte att öppna filen: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = Windows tillåter inte att man skriver till den här mappen: du kan
 # tr: Windows slog inte på IPv6
 t-3d1f28ba = Windows slog inte på IPv6
 
+# pt: O do Windows
+# tr: Som i Windows
+t-9d1df9e2 = Som i Windows
+
 # pt: O endereço precisa começar com https://
 # tr: Adressen måste börja med https://
 t-482c0ec8 = Adressen måste börja med https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = Det nya namnet gäller när kanalen startar om
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: Vad som visas medan det spelas, texter och betyg
 t-dc763a07 = Vad som visas medan det spelas, texter och betyg
+
+# pt: Opacidade
+# tr: Opacitet
+t-2f40c651 = Opacitet
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = Platt
 # tr: Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
 t-a38598b2 = Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
 
+# pt: Pré-amplificação
+# tr: Förstärkning
+t-f8ead167 = Förstärkning
+
 # pt: Próxima
 # tr: Nästa
 t-15b7d664 = Nästa
@@ -5752,17 +5776,33 @@ t-946e6a72 = Pink
 # tr: Utgång, övergångar, jämn volym och equalizer
 t-4a19dac9 = Utgång, övergångar, jämn volym och equalizer
 
+# pt: Sempre
+# tr: Alltid
+t-d1b5c8e1 = Alltid
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: Tema, färg och rörelse
-t-0516de21 = Tema, färg och rörelse
+# pt: Tamanho da letra
+# tr: Textstorlek för låttext
+t-881ba71a = Textstorlek för låttext
+
+# pt: Tema, cor e tamanho
+# tr: Tema, färg och storlek
+t-e0d02eeb = Tema, färg och storlek
 
 # pt: Tocar ou pausar
 # tr: Spela eller pausa
 t-7ccc577a = Spela eller pausa
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Pekning, text, kontrast, fokus och rörelse
+t-d8ac5c84 = Pekning, text, kontrast, fokus och rörelse
+
+# pt: Transição entre faixas
+# tr: Övergång mellan låtar
+t-62c23a03 = Övergång mellan låtar
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: Ett typsnitt i temapaketet kunde inte läsas in; använder Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = Stoppa
 # tr: Pausa (Mellanslag)
 t-355a7a68 = Pausa (Mellanslag)
 
+# pt: Posição na música
+# tr: Position i låten
+t-86a8e278 = Position i låten
+
 # pt: Próxima (Ctrl →)
 # tr: Nästa (Ctrl →)
 t-646426fe = Nästa (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = Spela (Mellanslag)
 # pt: Voltar
 # tr: Tillbaka
 t-f730f279 = Tillbaka
+
+# pt: Volume
+# tr: Volym
+t-74f576af = Volym
 
 # pt: abrir
 # tr: öppna
@@ -7676,10 +7724,6 @@ t-5d38f64b = RENSNING
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: När den är på parar telefonen med QR-koden, spelar upp datorns samling, begär album, styr spelaren och sparar de låtar du väljer. Ingen enhet släpps in utan din tillåtelse, och var och en har sina egna behörigheter.
 t-ce790c59 = När den är på parar telefonen med QR-koden, spelar upp datorns samling, begär album, styr spelaren och sparar de låtar du väljer. Ingen enhet släpps in utan din tillåtelse, och var och en har sina egna behörigheter.
-
-# pt: Ligado
-# tr: På
-t-7488843b = På
 
 # pt: Ligar a conexão
 # tr: Starta anslutningen
@@ -8064,10 +8108,6 @@ t-2f63872e = Upprepa
 # pt: Selecionar tudo
 # tr: Markera allt
 t-b0a57ece = Markera allt
-
-# pt: Volume
-# tr: Volym
-t-74f576af = Volym
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: Album, Artister, Genrer, Spår, Spellistor
@@ -8617,6 +8657,10 @@ t-71065778 = Spelningar
 # tr: Spela mapp
 t-851585e5 = Spela mapp
 
+# pt: Tocar {a0}
+# tr: Spela {a0}
+t-42bfb2c9 = Spela { $a0 }
+
 # pt: Trocar capa
 # tr: Byt omslag
 t-aff3a515 = Byt omslag
@@ -8829,6 +8873,14 @@ t-61074fb8 = Kunde inte kontrolleras på det här nätverket än
 # tr: Inte sökt ännu under den här sessionen
 t-2c9de66c = Inte sökt ännu under den här sessionen
 
+# pt: Alto contraste
+# tr: Hög kontrast
+t-26ee8720 = Hög kontrast
+
+# pt: Alvos maiores
+# tr: Större målytor
+t-cd7dc850 = Större målytor
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: När du öppnar låtlistan rullar den till låten som spelas. Ctrl+J gör det när som helst
 t-bde69777 = När du öppnar låtlistan rullar den till låten som spelas. Ctrl+J gör det när som helst
@@ -8937,6 +8989,10 @@ t-80d0b63b = Fält
 # tr: Uppspelningsfält
 t-34d6ff82 = Uppspelningsfält
 
+# pt: Barra de rolagem larga
+# tr: Bred rullningslist
+t-c821fdbe = Bred rullningslist
+
 # pt: Barra de título do Windows
 # tr: Windows namnlist
 t-094018dc = Windows namnlist
@@ -8952,6 +9008,14 @@ t-29dbdc66 = Prick
 # pt: Botão parar
 # tr: Stoppknapp
 t-61347135 = Stoppknapp
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: Knappar och rader på minst 44 px även med musen
+t-3fde80b9 = Knappar och rader på minst 44 px även med musen
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: Större knappar och inget dolt bakom musen. I automatiskt läge slås det på när du rör skärmen och av när du rör musen
+t-b41c2c7b = Större knappar och inget dolt bakom musen. I automatiskt läge slås det på när du rör skärmen och av när du rör musen
 
 # pt: Busca que perdoa erros
 # tr: Sökning som tål felstavning
@@ -9301,6 +9365,10 @@ t-f7ca18fb = Filter
 # tr: Filter {n}
 t-166c3c27 = Filter { $n }
 
+# pt: Foco sempre visível
+# tr: Fokus alltid synligt
+t-c6d72fd1 = Fokus alltid synligt
+
 # pt: Fora de casa
 # tr: Utanför hemmet
 t-836c74aa = Utanför hemmet
@@ -9332,6 +9400,10 @@ t-403a87a9 = Fungerar även när appen är i bakgrunden · vissa används redan 
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: Fungerar: telefonen kan nå den här datorn direkt, även när operatören delar IPv4 mellan kunder
 t-3dd80ca9 = Fungerar: telefonen kan nå den här datorn direkt, även när operatören delar IPv4 mellan kunder
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: Ren bakgrund och text och starkare konturer, i alla teman
+t-c7a068bb = Ren bakgrund och text och starkare konturer, i alla teman
 
 # pt: Ganho
 # tr: Förstärkning
@@ -9445,6 +9517,10 @@ t-44273a93 = Kompakt låtlista
 # tr: Papperskorg
 t-51e0bdc1 = Papperskorg
 
+# pt: Mais fácil de ver e de agarrar
+# tr: Lättare att se och greppa
+t-95f115fb = Lättare att se och greppa
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Fler bildrutor ger jämnare rörelse och drar lite mer batteri
 t-b5ea4add = Fler bildrutor ger jämnare rörelse och drar lite mer batteri
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = Minimera till aviseringsfältet
 # pt: Modo exclusivo
 # tr: Exklusivt läge
 t-33eb18e2 = Exklusivt läge
+
+# pt: Modo toque
+# tr: Pekläge
+t-0aa8b52a = Pekläge
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: Visar allt som skulle komma med, post för post, utan att ändra något
@@ -9593,10 +9673,6 @@ t-c286c4a1 = Namn som har en avgränsare men är en enda artist (Simon & Garfunk
 # tr: Anteckningar
 t-f7e6fb46 = Anteckningar
 
-# pt: Nunca
-# tr: Aldrig
-t-d8464a9a = Aldrig
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
 t-027fee1d = Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = Appen stängs och biblioteket går tillbaka till hur det var den h�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: Telefonen parar, spelar upp datorns samling, begär album och styr spelaren
 t-639a3f3d = Telefonen parar, spelar upp datorns samling, begär album och styr spelaren
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: Ramen runt kontrollen som används syns även efter ett klick, inte bara med tangentbordet
+t-21bf7c12 = Ramen runt kontrollen som används syns även efter ett klick, inte bara med tangentbordet
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: Hjärtat i Spelas nu, i fältet och i menyn
@@ -9716,10 +9796,6 @@ t-e857d8d0 = Var de organiserade albumen hamnar
 # pt: Onde o som toca
 # tr: Var ljudet spelas
 t-e804dfe4 = Var ljudet spelas
-
-# pt: Opacidade
-# tr: Opacitet
-t-2f40c651 = Opacitet
 
 # pt: Organizar arquivos
 # tr: Organisera filer
@@ -9873,10 +9949,6 @@ t-2fe06f61 = Sök nu
 # tr: Sök efter nya versioner vid start
 t-a4657252 = Sök efter nya versioner vid start
 
-# pt: Pré-amplificação
-# tr: Förstärkning
-t-f8ead167 = Förstärkning
-
 # pt: Pré-lançamento {v} disponível
 # tr: Förhandsutgåva {v} finns
 t-1ebec997 = Förhandsutgåva { $v } finns
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = Symbol
 # tr: Bara omslag
 t-04e70a32 = Bara omslag
 
+# pt: Só as opções desta página
+# tr: Bara alternativen på den här sidan
+t-c55a706f = Bara alternativen på den här sidan
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: Meddelar bara; att hämta och installera bestämmer alltid du
 t-93610bcc = Meddelar bara; att hämta och installera bestämmer alltid du
@@ -10052,10 +10128,6 @@ t-e962fbb8 = Gäller bara i omslagsformatet
 # pt: Tamanho da interface
 # tr: Gränssnittets storlek
 t-fe568ae5 = Gränssnittets storlek
-
-# pt: Tamanho da letra
-# tr: Textstorlek för låttext
-t-881ba71a = Textstorlek för låttext
 
 # pt: Tamanho do texto
 # tr: Textstorlek
@@ -10084,6 +10156,10 @@ t-02fe62f7 = Ta bort
 # pt: Tirar da coleção
 # tr: Ta bort från samlingen
 t-a9869760 = Ta bort från samlingen
+
+# pt: Toque e mouse
+# tr: Pekning och mus
+t-2d6e074d = Pekning och mus
 
 # pt: Travar a posição
 # tr: Lås positionen
@@ -10161,6 +10237,10 @@ t-593040fc = V0 och V2: variabel bitrate (V0 är bäst); standard { $q }
 # tr: Visa
 t-e4bb0022 = Visa
 
+# pt: Ver melhor
+# tr: Se bättre
+t-a051f095 = Se bättre
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Version {a0} · ombyggnad i Rust
 t-43ac7f0e = Version { $a0 } · ombyggnad i Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = Gå tillbaka till den här
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: Att gå tillbaka till en skärm, eller öppna appen igen, lämnar listan där du slutade
 t-7547e2ff = Att gå tillbaka till en skärm, eller öppna appen igen, lämnar listan där du slutade
+
+# pt: Voltar ao padrão
+# tr: Återställ standard
+t-964f5ac7 = Återställ standard
 
 # pt: Voltar aos padrões
 # tr: Återställ till standard
@@ -11936,6 +12020,10 @@ t-780ff338 = Inget att spela i den här spellistan ännu
 # pt: Nenhuma faixa casa com as regras
 # tr: Ingen låt matchar reglerna
 t-bc34f3ed = Ingen låt matchar reglerna
+
+# pt: Nota {k} de 5
+# tr: Betyg {k} av 5
+t-b7d6f028 = Betyg { $k } av 5
 
 # pt: Nova lista inteligente aqui
 # tr: Ny smart lista här

@@ -349,7 +349,7 @@ impl Casca {
                     .flex()
                     .items_center()
                     .gap(px(12.0))
-                    .child(ico("circle-check", 20.0, hsla(t().tom_ok)))
+                    .child(ico("circle-check", 20.0, crate::acesso_ui::tom(t().tom_ok)))
                     .child(
                         div()
                             .flex_1()

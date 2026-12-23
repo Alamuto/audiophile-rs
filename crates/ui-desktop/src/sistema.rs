@@ -628,6 +628,62 @@ pub fn mouse_em(_: &[isize]) -> Option<bool> {
     None
 }
 
+/// Mostra ou esconde o teclado do Windows na tela. Com um teclado de verdade ligado o próprio Windows não o mostra.
+/// Na linha da interface, mas de fora de uma atualização do GPUI: a chamada pode entregar mensagens à janela.
+#[cfg(windows)]
+pub fn teclado_na_tela(hwnd: isize, mostrar: bool) {
+    use windows::UI::ViewManagement::InputPane;
+    use windows::Win32::Foundation::HWND;
+    use windows::Win32::System::WinRT::IInputPaneInterop;
+    if hwnd == 0 {
+        return;
+    }
+    let pedir = || -> windows::core::Result<bool> {
+        let fabrica = windows::core::factory::<InputPane, IInputPaneInterop>()?;
+        // SAFETY: uma janela que já fechou só faz a chamada falhar
+        let painel: InputPane = unsafe { fabrica.GetForWindow(HWND(hwnd as *mut _))? };
+        if mostrar { painel.TryShow() } else { painel.TryHide() }
+    };
+    if let Err(e) = pedir() {
+        tracing::debug!(erro = %e, "o teclado na tela não atendeu");
+    }
+}
+
+#[cfg(not(windows))]
+pub fn teclado_na_tela(_: isize, _: bool) {}
+
+/// Quanto do pé da janela o teclado na tela cobre (px físicos).
+#[cfg(windows)]
+pub fn teclado_cobre(hwnd: isize) -> f32 {
+    use windows::Win32::System::Com::{CLSCTX_INPROC_SERVER, CoCreateInstance};
+    use windows::Win32::UI::Shell::{FrameworkInputPane, IFrameworkInputPane};
+    let Some(j) = ret_janela(hwnd) else { return 0.0 };
+    // SAFETY: só leitura; sem COM na linha a criação falha e a resposta é "nada coberto"
+    let t = unsafe {
+        CoCreateInstance::<_, IFrameworkInputPane>(&FrameworkInputPane, None, CLSCTX_INPROC_SERVER)
+            .and_then(|p| p.Location())
+    };
+    match t {
+        Ok(t) => coberto_por(j, crate::mini::Ret::entre(t.left, t.top, t.right, t.bottom)),
+        Err(_) => 0.0,
+    }
+}
+
+#[cfg(not(windows))]
+pub fn teclado_cobre(_: isize) -> f32 {
+    0.0
+}
+
+/// A altura do pé de `janela` que fica embaixo de `teclado`. Um teclado solto no meio da tela (que não chega ao pé
+/// dela) não encolhe nada: a pessoa o arrasta.
+fn coberto_por(janela: crate::mini::Ret, teclado: crate::mini::Ret) -> f32 {
+    let lado_a_lado = teclado.dir() <= janela.x || teclado.x >= janela.dir();
+    if teclado.a <= 0 || lado_a_lado || teclado.base() < janela.base() - 8 {
+        return 0.0;
+    }
+    (janela.base() - teclado.y).clamp(0, janela.a) as f32
+}
+
 /// Algum botão do mouse está apertado (a janela ou um controle sendo arrastado)?
 #[cfg(windows)]
 pub fn mouse_apertado() -> bool {
@@ -2032,6 +2088,20 @@ pub fn esperar_processo(_: u32, _: u32) {}
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn o_teclado_na_tela_so_encolhe_quando_cobre_o_pe() {
+        use crate::mini::Ret;
+        let j = Ret::entre(0, 0, 1920, 1080);
+        assert_eq!(coberto_por(j, Ret::entre(0, 680, 1920, 1080)), 400.0);
+        assert_eq!(coberto_por(j, Ret::default()), 0.0, "fechado");
+        assert_eq!(coberto_por(j, Ret::entre(300, 200, 900, 500)), 0.0, "solto no meio");
+        assert_eq!(
+            coberto_por(Ret::entre(0, 0, 1920, 600), Ret::entre(0, 680, 1920, 1080)),
+            0.0,
+            "abaixo da janela"
+        );
+    }
 
     #[test]
     fn conhece_os_programas_do_soulseek() {

@@ -5400,6 +5400,10 @@ t-18e91240 = الحافظة فارغة. انسخ نص ParametricEQ أو GraphicE
 # tr: فتح ملف AutoEQ…
 t-e19e01ea = فتح ملف AutoEQ…
 
+# pt: Acessibilidade
+# tr: إمكانية الوصول
+t-87e1635f = إمكانية الوصول
+
 # pt: Acústico
 # tr: أكوستيك
 t-1a71ebec = أكوستيك
@@ -5576,6 +5580,10 @@ t-4f91b7be = برتقالي
 # tr: كلمات وبيانات وروابط وتنزيلات عبر برامج مستقلة
 t-b0ebe61a = كلمات وبيانات وروابط وتنزيلات عبر برامج مستقلة
 
+# pt: Ligado
+# tr: مفعّل
+t-7488843b = مفعّل
+
 # pt: Maior
 # tr: أكبر
 t-90114a6b = أكبر
@@ -5624,6 +5632,10 @@ t-58de2772 = عادي
 # tr: فاصل فنانين جديد
 t-17e36570 = فاصل فنانين جديد
 
+# pt: Nunca
+# tr: أبدًا
+t-d8464a9a = أبدًا
+
 # pt: Não consegui abrir o arquivo: {e}
 # tr: تعذّر فتح الملف: {e}
 t-c490d0fe = تعذّر فتح الملف: { $e }
@@ -5656,6 +5668,10 @@ t-d0b93886 = ويندوز لا يسمح بالكتابة في هذا المجل�
 # tr: لم يشغّل Windows ‏IPv6
 t-3d1f28ba = لم يشغّل Windows ‏IPv6
 
+# pt: O do Windows
+# tr: حسب Windows
+t-9d1df9e2 = حسب Windows
+
 # pt: O endereço precisa começar com https://
 # tr: يجب أن يبدأ العنوان بـ https://
 t-482c0ec8 = يجب أن يبدأ العنوان بـ https://
@@ -5675,6 +5691,10 @@ t-6e7eb9ed = يسري الاسم الجديد عند إعادة تشغيل ال�
 # pt: O que aparece enquanto toca, letras e estrelas
 # tr: ما يظهر أثناء التشغيل، والكلمات والنجوم
 t-dc763a07 = ما يظهر أثناء التشغيل، والكلمات والنجوم
+
+# pt: Opacidade
+# tr: الشفافية
+t-2f40c651 = الشفافية
 
 # pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
 # tr: تم إنشاء الحزمة. عدّل tokens.toml واحفظ: يطبّق التطبيق التغيير فورًا.
@@ -5728,6 +5748,10 @@ t-a4c58c67 = مسطّح
 # tr: مثال: feat.  ·  ft.  ·  &  ·  ;  (مع مسافات حولها إن لزم)
 t-a38598b2 = مثال: feat.  ·  ft.  ·  &  ·  ;  (مع مسافات حولها إن لزم)
 
+# pt: Pré-amplificação
+# tr: التضخيم المسبق
+t-f8ead167 = التضخيم المسبق
+
 # pt: Próxima
 # tr: التالي
 t-15b7d664 = التالي
@@ -5752,17 +5776,33 @@ t-946e6a72 = وردي
 # tr: الخرج والانتقالات وتسوية الصوت والمعادل
 t-4a19dac9 = الخرج والانتقالات وتسوية الصوت والمعادل
 
+# pt: Sempre
+# tr: دائمًا
+t-d1b5c8e1 = دائمًا
+
 # pt: Shift+
 # tr: Shift+
 t-f08e8d24 = Shift+
 
-# pt: Tema, cor e movimento
-# tr: السمة واللون والحركة
-t-0516de21 = السمة واللون والحركة
+# pt: Tamanho da letra
+# tr: حجم الكلمات
+t-881ba71a = حجم الكلمات
+
+# pt: Tema, cor e tamanho
+# tr: السمة واللون والحجم
+t-e0d02eeb = السمة واللون والحجم
 
 # pt: Tocar ou pausar
 # tr: تشغيل أو إيقاف مؤقت
 t-7ccc577a = تشغيل أو إيقاف مؤقت
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: اللمس والنص والتباين والتركيز والحركة
+t-d8ac5c84 = اللمس والنص والتباين والتركيز والحركة
+
+# pt: Transição entre faixas
+# tr: الانتقال بين المقاطع
+t-62c23a03 = الانتقال بين المقاطع
 
 # pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
 # tr: تعذّر تحميل خط من حزمة السمة؛ يُستخدم Figtree.
@@ -7533,6 +7573,10 @@ t-35833fbb = إيقاف
 # tr: إيقاف مؤقت (Space)
 t-355a7a68 = إيقاف مؤقت (Space)
 
+# pt: Posição na música
+# tr: الموضع في الأغنية
+t-86a8e278 = الموضع في الأغنية
+
 # pt: Próxima (Ctrl →)
 # tr: التالي (Ctrl →)
 t-646426fe = التالي (Ctrl →)
@@ -7568,6 +7612,10 @@ t-0e16276b = تشغيل (Space)
 # pt: Voltar
 # tr: رجوع
 t-f730f279 = رجوع
+
+# pt: Volume
+# tr: مستوى الصوت
+t-74f576af = مستوى الصوت
 
 # pt: abrir
 # tr: فتح
@@ -7676,10 +7724,6 @@ t-5d38f64b = التنظيف
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: عند التشغيل، يقترن الهاتف عبر رمز QR، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل، ويحتفظ بالموسيقى التي تختارها. لا يدخل أي جهاز دون إذنك، ولكل جهاز صلاحياته الخاصة.
 t-ce790c59 = عند التشغيل، يقترن الهاتف عبر رمز QR، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل، ويحتفظ بالموسيقى التي تختارها. لا يدخل أي جهاز دون إذنك، ولكل جهاز صلاحياته الخاصة.
-
-# pt: Ligado
-# tr: مفعّل
-t-7488843b = مفعّل
 
 # pt: Ligar a conexão
 # tr: تشغيل الاتصال
@@ -8064,10 +8108,6 @@ t-2f63872e = تكرار
 # pt: Selecionar tudo
 # tr: تحديد الكل
 t-b0a57ece = تحديد الكل
-
-# pt: Volume
-# tr: مستوى الصوت
-t-74f576af = مستوى الصوت
 
 # pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
 # tr: الألبومات، الفنانون، الأنواع، المقاطع، قوائم التشغيل
@@ -8617,6 +8657,10 @@ t-71065778 = مرات التشغيل
 # tr: تشغيل المجلد
 t-851585e5 = تشغيل المجلد
 
+# pt: Tocar {a0}
+# tr: تشغيل {a0}
+t-42bfb2c9 = تشغيل { $a0 }
+
 # pt: Trocar capa
 # tr: تغيير الغلاف
 t-aff3a515 = تغيير الغلاف
@@ -8829,6 +8873,14 @@ t-61074fb8 = تعذر التحقق على هذه الشبكة حتى الآن
 # tr: لم يُبحث بعد في هذه الجلسة
 t-2c9de66c = لم يُبحث بعد في هذه الجلسة
 
+# pt: Alto contraste
+# tr: تباين عالٍ
+t-26ee8720 = تباين عالٍ
+
+# pt: Alvos maiores
+# tr: أهداف أكبر
+t-cd7dc850 = أهداف أكبر
+
 # pt: Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
 # tr: عند فتح قائمة الأغاني تنتقل إلى الأغنية التي تُشغَّل. Ctrl+J يفعل ذلك في أي وقت
 t-bde69777 = عند فتح قائمة الأغاني تنتقل إلى الأغنية التي تُشغَّل. Ctrl+J يفعل ذلك في أي وقت
@@ -8937,6 +8989,10 @@ t-80d0b63b = شريط
 # tr: شريط التشغيل
 t-34d6ff82 = شريط التشغيل
 
+# pt: Barra de rolagem larga
+# tr: شريط تمرير عريض
+t-c821fdbe = شريط تمرير عريض
+
 # pt: Barra de título do Windows
 # tr: شريط عنوان Windows
 t-094018dc = شريط عنوان Windows
@@ -8952,6 +9008,14 @@ t-29dbdc66 = نقطة
 # pt: Botão parar
 # tr: زر الإيقاف
 t-61347135 = زر الإيقاف
+
+# pt: Botões e linhas com 44 px ou mais também com o mouse
+# tr: أزرار وصفوف بحجم 44 بكسل أو أكثر مع الماوس أيضًا
+t-3fde80b9 = أزرار وصفوف بحجم 44 بكسل أو أكثر مع الماوس أيضًا
+
+# pt: Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+# tr: أزرار أكبر ولا شيء مخفي خلف الماوس. في الوضع التلقائي، لمس الشاشة يشغّله وتحريك الماوس يوقفه
+t-b41c2c7b = أزرار أكبر ولا شيء مخفي خلف الماوس. في الوضع التلقائي، لمس الشاشة يشغّله وتحريك الماوس يوقفه
 
 # pt: Busca que perdoa erros
 # tr: بحث يتسامح مع الأخطاء الإملائية
@@ -9301,6 +9365,10 @@ t-f7ca18fb = مرشح
 # tr: مرشح {n}
 t-166c3c27 = مرشح { $n }
 
+# pt: Foco sempre visível
+# tr: التركيز ظاهر دائمًا
+t-c6d72fd1 = التركيز ظاهر دائمًا
+
 # pt: Fora de casa
 # tr: خارج المنزل
 t-836c74aa = خارج المنزل
@@ -9332,6 +9400,10 @@ t-403a87a9 = تعمل حتى والتطبيق في الخلفية · بعضها 
 # pt: Funcionando: o celular pode chegar direto a este PC, mesmo quando a operadora divide o IPv4 entre clientes
 # tr: يعمل: يستطيع الهاتف الوصول مباشرة إلى هذا الكمبيوتر، حتى عندما يوزع المشغّل IPv4 بين العملاء
 t-3dd80ca9 = يعمل: يستطيع الهاتف الوصول مباشرة إلى هذا الكمبيوتر، حتى عندما يوزع المشغّل IPv4 بين العملاء
+
+# pt: Fundo e texto puros e contornos mais fortes, em qualquer tema
+# tr: خلفية ونص صافيان وحدود أوضح، في أي سمة
+t-c7a068bb = خلفية ونص صافيان وحدود أوضح، في أي سمة
 
 # pt: Ganho
 # tr: الكسب
@@ -9445,6 +9517,10 @@ t-44273a93 = قائمة أغانٍ مضغوطة
 # tr: سلة المهملات
 t-51e0bdc1 = سلة المهملات
 
+# pt: Mais fácil de ver e de agarrar
+# tr: أسهل في الرؤية والإمساك
+t-95f115fb = أسهل في الرؤية والإمساك
+
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: المزيد من الإطارات يجعل الحركة أنعم ويستهلك قدرًا أكبر قليلًا من البطارية
 t-b5ea4add = المزيد من الإطارات يجعل الحركة أنعم ويستهلك قدرًا أكبر قليلًا من البطارية
@@ -9476,6 +9552,10 @@ t-c7ef7b9f = التصغير إلى منطقة الإشعارات
 # pt: Modo exclusivo
 # tr: الوضع الحصري
 t-33eb18e2 = الوضع الحصري
+
+# pt: Modo toque
+# tr: وضع اللمس
+t-0aa8b52a = وضع اللمس
 
 # pt: Mostra tudo o que viria, item por item, sem mudar nada
 # tr: يعرض كل ما سيُنقل، عنصرًا عنصرًا، دون تغيير أي شيء
@@ -9593,10 +9673,6 @@ t-c286c4a1 = أسماء فيها فاصل لكنها فنان واحد (Simon & 
 # tr: الملاحظات
 t-f7e6fb46 = الملاحظات
 
-# pt: Nunca
-# tr: أبدًا
-t-d8464a9a = أبدًا
-
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
 t-027fee1d = لا يترك الذروة تتجاوز الحد الأقصى أبدًا، حتى مع التضخيم المسبق
@@ -9640,6 +9716,10 @@ t-fd1ffdcb = يُغلق التطبيق وتعود المكتبة إلى ما ك�
 # pt: O celular pareia, toca a coleção do PC, pede álbuns e controla o player
 # tr: يقترن الهاتف، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل
 t-639a3f3d = يقترن الهاتف، ويشغّل مجموعة الكمبيوتر، ويطلب الألبومات، ويتحكم في المشغّل
+
+# pt: O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+# tr: يظهر إطار العنصر المستخدم بعد النقر أيضًا، وليس مع لوحة المفاتيح فقط
+t-21bf7c12 = يظهر إطار العنصر المستخدم بعد النقر أيضًا، وليس مع لوحة المفاتيح فقط
 
 # pt: O coração no tocando agora, na barra e no menu
 # tr: القلب في «قيد التشغيل» وفي الشريط وفي القائمة
@@ -9716,10 +9796,6 @@ t-e857d8d0 = أين تذهب الألبومات المنظّمة
 # pt: Onde o som toca
 # tr: أين يُشغَّل الصوت
 t-e804dfe4 = أين يُشغَّل الصوت
-
-# pt: Opacidade
-# tr: الشفافية
-t-2f40c651 = الشفافية
 
 # pt: Organizar arquivos
 # tr: تنظيم الملفات
@@ -9873,10 +9949,6 @@ t-2fe06f61 = البحث الآن
 # tr: البحث عن إصدارات جديدة عند البدء
 t-a4657252 = البحث عن إصدارات جديدة عند البدء
 
-# pt: Pré-amplificação
-# tr: التضخيم المسبق
-t-f8ead167 = التضخيم المسبق
-
 # pt: Pré-lançamento {v} disponível
 # tr: إصدار تجريبي {v} متاح
 t-1ebec997 = إصدار تجريبي { $v } متاح
@@ -10029,6 +10101,10 @@ t-3ddcdf2b = الرمز
 # tr: الغلاف فقط
 t-04e70a32 = الغلاف فقط
 
+# pt: Só as opções desta página
+# tr: خيارات هذه الصفحة فقط
+t-c55a706f = خيارات هذه الصفحة فقط
+
 # pt: Só avisa; baixar e instalar é sempre você quem pede
 # tr: يخبرك فقط؛ والتنزيل والتثبيت دائمًا بطلب منك
 t-93610bcc = يخبرك فقط؛ والتنزيل والتثبيت دائمًا بطلب منك
@@ -10052,10 +10128,6 @@ t-e962fbb8 = يسري في نمط الغلاف فقط
 # pt: Tamanho da interface
 # tr: حجم الواجهة
 t-fe568ae5 = حجم الواجهة
-
-# pt: Tamanho da letra
-# tr: حجم الكلمات
-t-881ba71a = حجم الكلمات
 
 # pt: Tamanho do texto
 # tr: حجم النص
@@ -10084,6 +10156,10 @@ t-02fe62f7 = إزالة
 # pt: Tirar da coleção
 # tr: إزالة من المجموعة
 t-a9869760 = إزالة من المجموعة
+
+# pt: Toque e mouse
+# tr: اللمس والماوس
+t-2d6e074d = اللمس والماوس
 
 # pt: Travar a posição
 # tr: تثبيت الموضع
@@ -10161,6 +10237,10 @@ t-593040fc = V0 وV2: معدّل بت متغيّر (V0 الأفضل)؛ الاف�
 # tr: عرض
 t-e4bb0022 = عرض
 
+# pt: Ver melhor
+# tr: رؤية أفضل
+t-a051f095 = رؤية أفضل
+
 # pt: Versão {a0} · reconstrução em Rust
 # tr: الإصدار {a0} · إعادة بناء بلغة Rust
 t-43ac7f0e = الإصدار { $a0 } · إعادة بناء بلغة Rust
@@ -10196,6 +10276,10 @@ t-b9372e81 = العودة إلى هذه
 # pt: Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
 # tr: العودة إلى شاشة، أو إعادة فتح التطبيق، تترك القائمة حيث توقفت
 t-7547e2ff = العودة إلى شاشة، أو إعادة فتح التطبيق، تترك القائمة حيث توقفت
+
+# pt: Voltar ao padrão
+# tr: استعادة الافتراضي
+t-964f5ac7 = استعادة الافتراضي
 
 # pt: Voltar aos padrões
 # tr: استعادة الإعدادات الافتراضية
@@ -11936,6 +12020,10 @@ t-780ff338 = لا شيء لتشغيله في قائمة التشغيل هذه ب
 # pt: Nenhuma faixa casa com as regras
 # tr: لا توجد أغانٍ تطابق القواعد
 t-bc34f3ed = لا توجد أغانٍ تطابق القواعد
+
+# pt: Nota {k} de 5
+# tr: التقييم {k} من 5
+t-b7d6f028 = التقييم { $k } من 5
 
 # pt: Nova lista inteligente aqui
 # tr: قائمة ذكية جديدة هنا
