@@ -597,6 +597,16 @@ impl Casca {
             self.ir(Tela::Notificacoes);
             return;
         }
+        // a capa em tela cheia, com a primeira música da coleção (ou uma inventada, na coleção vazia)
+        if qual == "capa_cheia" {
+            if self.atual.is_none() {
+                self.atual_de_captura();
+            }
+            if !self.capa_cheia {
+                self.executar(&Acao::AlternarCapaCheia, window, cx);
+            }
+            return;
+        }
         // `repetidas`: a tela; `repetidas_sugeridas`: a pergunta da ação em massa
         // `repetidas_trecho`: uma cópia tocando um trecho
         if qual == "repetidas" || qual == "repetidas_sugeridas" || qual == "repetidas_trecho" {
@@ -4425,4 +4435,5 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "dlg_instalar_varios",
     "dlg_editar",
     "dlg_imagens",
+    "capa_cheia",
 ];

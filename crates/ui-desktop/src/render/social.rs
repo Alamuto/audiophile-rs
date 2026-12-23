@@ -501,6 +501,7 @@ impl Casca {
                     .cursor_pointer()
                     .bg(v.ac_a(0.06 * h))
                     .child(ico("x", 12.0, v.fraco()))
+                    .botao_a11y(tr!("Tirar da lista"))
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                     .on_click(cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();

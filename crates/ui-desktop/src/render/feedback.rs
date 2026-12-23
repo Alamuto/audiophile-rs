@@ -365,6 +365,7 @@ impl Casca {
                     .justify_center()
                     .opacity(0.35 + 0.65 * h)
                     .child(ico("x", 14.0, v.fraco()))
+                    .botao_a11y(tr!("Tirar da lista"))
                     .tooltip(|w, cx| Tooltip::new(tr!("Tirar da lista")).build(w, cx))
                     .on_click(cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();

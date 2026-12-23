@@ -22,10 +22,20 @@ fn titulos(b: &mut Bancada) -> Vec<String> {
     com(b, |me| me.notificacoes.lista.iter().map(nu::titulo).collect())
 }
 
-/// Lista vazia, no Início. Espera a leitura do banco, que é em segundo plano.
+/// Lista vazia, no Início. Antes, espera o que a abertura do app faz em segundo plano: a leitura das guardadas e a
+/// revisão da coleção, que avisa (com razão) que a pasta dos cenários não existe. Chegando no meio do fluxo, esse aviso
+/// contava como uma notificação a mais.
 fn do_zero(b: &mut Bancada) {
     b.ir(Tela::Inicio);
-    b.quadros(4);
+    let ate = std::time::Instant::now() + std::time::Duration::from_secs(10);
+    // quieto por 50 ms: o aviso sai da revisão antes de ela terminar, mas passa pela fila dos eventos do motor
+    let mut quieto = 0;
+    while quieto < 10 && std::time::Instant::now() < ate {
+        let ocupado = com(b, |me| me.atualizando || !me.notificacoes.carregada());
+        quieto = if ocupado { 0 } else { quieto + 1 };
+        b.quadro();
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
     com(b, |me| {
         me.notificacoes_demo("vazia");
         me.aviso = None;
@@ -78,8 +88,11 @@ pub fn sino(b: &mut Bancada) -> Result<Option<String>, String> {
     .ok_or("falta a verificação na lista")?;
     clicar_visivel(b, &format!("notif_x-{id}"))?;
     b.quadros(3);
-    let sobram = titulos(b).len();
-    confere(sobram == 2, format!("dispensar uma devia deixar 2, deixou {sobram}"))?;
+    let sobram = titulos(b);
+    confere(
+        sobram.len() == 2,
+        format!("dispensar uma devia deixar 2, ficaram {sobram:?}"),
+    )?;
     clicar_visivel(b, "aviso_desfazer")?;
     b.quadros(3);
     confere(titulos(b).len() == 3, "Desfazer devia devolver a dispensada")?;

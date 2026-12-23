@@ -6,7 +6,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 ## 2.4.0 publicada (23/12)
 
 A passada de dívida técnica inteira, mais o trecho curto em Repetidas e no Verificador e os plugins no diagnóstico.
-Notas em `docs/NOTAS-2.4.0.md`.
+Notas em `docs/arquivo/notas/NOTAS-2.4.0.md`.
 
 - **PC:** tutorial em três passos (sua música, tocar, celular); abas novas com ação na hora, em massa e com Desfazer
   (Repetidas, Plugins, Verificador, Spotify/YouTube, Aparelhos, Feedback); verificações da biblioteca mais rápidas;

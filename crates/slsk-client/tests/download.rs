@@ -380,13 +380,16 @@ async fn comando_ao_terminar() {
     pedir(&a, ARQ, conteudo.len() as u64);
     enviar(&mut b, ARQ, &conteudo).await;
     esperar(&a, |e| matches!(e, Evento::DownloadConcluido { .. })).await;
-    for _ in 0..50 {
-        if copia.exists() {
+    // o arquivo aparece antes de o comando acabar de gravar: até lá, ler dá "em uso" ou só um pedaço
+    let mut lido = std::fs::read(&copia);
+    for _ in 0..100 {
+        if lido.as_ref().is_ok_and(|l| *l == conteudo) {
             break;
         }
         tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        lido = std::fs::read(&copia);
     }
-    assert_eq!(std::fs::read(&copia).unwrap(), conteudo);
+    assert_eq!(lido.unwrap(), conteudo);
     let _ = std::fs::remove_dir_all(pasta);
 }
 

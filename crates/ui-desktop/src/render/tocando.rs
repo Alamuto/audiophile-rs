@@ -1231,6 +1231,7 @@ impl Casca {
             .justify_center()
             .cursor_pointer()
             .child(ico(if tocando { "pause" } else { "play" }, 24.0, V::h(v.sobre_ui)))
+            .botao_a11y(if tocando { tr!("Pausar") } else { tr!("Tocar") })
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_cc_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();

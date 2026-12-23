@@ -2450,6 +2450,16 @@ impl Casca {
             })
     }
 
+    /// Uma música na barra sem tocar nada, para as capturas.
+    pub(crate) fn atual_de_captura(&mut self) {
+        let c = self
+            .colecao
+            .as_ref()
+            .and_then(|c| c.faixas.first())
+            .map(|f| f.caminho.clone());
+        self.atual = Some(self.meta_de(std::path::Path::new(c.as_deref().unwrap_or("Música de exemplo.flac"))));
+    }
+
     fn trocar_atual(&mut self, nova: Option<ParaTocar>, cx: &mut Context<Self>) {
         if self.atual.as_ref().map(|a| &a.caminho) == nova.as_ref().map(|a| &a.caminho) {
             return;

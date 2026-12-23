@@ -392,6 +392,12 @@ pub struct Central {
 }
 
 impl Central {
+    /// O banco já respondeu.
+    #[cfg(feature = "bancada")]
+    pub fn carregada(&self) -> bool {
+        self.carregada
+    }
+
     /// O que estava no banco, por baixo do que já chegou nesta abertura.
     fn carregar(&mut self, guardadas: Vec<Notificacao>, agora: i64) {
         self.ultimo_id = guardadas.iter().map(|n| n.id).max().unwrap_or(0).max(self.ultimo_id);
