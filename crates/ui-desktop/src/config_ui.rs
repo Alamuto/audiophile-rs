@@ -887,6 +887,13 @@ impl Casca {
                 self.soltar_ajuste();
             }
             AcaoConfig::EscolherColecao => {
+                // bancada: o seletor do Windows não se aciona pelo canal; a pasta vem pronta
+                #[cfg(feature = "bancada")]
+                if let Some(p) = std::env::var_os("AUDIOPHILE_BANCADA_PASTA") {
+                    self.colecao_escolhida(p.into(), cx);
+                    cx.notify();
+                    return;
+                }
                 if std::mem::replace(&mut self.escolhendo, true) {
                     return;
                 }
