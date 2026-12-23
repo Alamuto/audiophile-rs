@@ -225,6 +225,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                             espera = 2_000L
                         }
                     }
+                    ensureActive()
                     Registro.i("ligação com o PC: ${ligacao.name}, nova tentativa em até ${espera / 1000} s")
                     if (ligacao == Ligacao.Revogado) break
                     // a rede mudou (redeMudou): tenta já, sem esperar o resto da espera
