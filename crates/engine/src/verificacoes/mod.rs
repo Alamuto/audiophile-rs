@@ -394,9 +394,16 @@ impl Motor {
 
     fn mexer_verificacoes<T>(&self, f: impl FnOnce(&mut Estado) -> T) -> T {
         let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
-        let mut e = self.ler_verificacoes();
-        let r = f(&mut e);
         let caminho = self.arquivo_verificacoes();
+        let mut e: Estado = match core_library::guardado::ler_para_mudar(&caminho) {
+            Ok(e) => e,
+            Err(err) => {
+                // gravar agora apagaria o que está lá
+                warn!("verificações: não deu para ler o estado, nada foi gravado: {err}");
+                return f(&mut Estado::default());
+            }
+        };
+        let r = f(&mut e);
         let tmp = caminho.with_extension("json.tmp");
         match serde_json::to_vec_pretty(&e) {
             Ok(b) => {

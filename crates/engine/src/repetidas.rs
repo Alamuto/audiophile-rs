@@ -170,7 +170,14 @@ impl Motor {
             .unwrap_or_default()
     }
 
-    pub fn gravar_repetidas_ignoradas(&self, v: &[BTreeSet<String>]) -> Res<()> {
+    /// Muda os grupos ignorados; se não der para ler os de antes, nada é gravado.
+    pub fn mudar_repetidas_ignoradas(&self, f: impl FnOnce(&mut Vec<BTreeSet<String>>)) -> Res<()> {
+        let mut v = core_library::guardado::ler_para_mudar(&self.arquivo_ignoradas())?;
+        f(&mut v);
+        self.gravar_repetidas_ignoradas(&v)
+    }
+
+    fn gravar_repetidas_ignoradas(&self, v: &[BTreeSet<String>]) -> Res<()> {
         let destino = self.arquivo_ignoradas();
         let novo = destino.with_extension("json.novo");
         std::fs::write(&novo, serde_json::to_vec(v).map_err(|e| Erro::Arquivo(e.to_string()))?)?;
@@ -314,7 +321,17 @@ mod testes {
         let a = Amb::new("ignoradas");
         assert!(a.m().repetidas_ignoradas().is_empty());
         let g = BTreeSet::from(["x".to_owned(), "y".to_owned()]);
-        a.m().gravar_repetidas_ignoradas(std::slice::from_ref(&g)).unwrap();
+        a.m().mudar_repetidas_ignoradas(|v| v.push(g.clone())).unwrap();
         assert_eq!(a.m().repetidas_ignoradas(), [g]);
+        // o arquivo existe e não abre: nada é gravado por cima
+        let arq = a.m().arquivo_ignoradas();
+        std::fs::remove_file(&arq).unwrap();
+        std::fs::create_dir(&arq).unwrap();
+        assert!(a.m().mudar_repetidas_ignoradas(Vec::clear).is_err());
+        assert!(a.m().mexer_salvos(|_| ()).is_ok());
+        let salvos = a.m().locais().dados.join("salvos.json");
+        std::fs::remove_file(&salvos).unwrap();
+        std::fs::create_dir(&salvos).unwrap();
+        assert!(a.m().mexer_salvos(|_| ()).is_err());
     }
 }

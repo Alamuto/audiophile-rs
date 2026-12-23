@@ -566,14 +566,12 @@ impl Casca {
                 .map(|&i| c.faixas[i].caminho.clone())
                 .collect()
         };
-        let mut v: Vec<BTreeSet<String>> = self
-            .motor
-            .repetidas_ignoradas()
-            .into_iter()
-            .filter(|x| !self.repetidas_ui.grupos.iter().any(|g| caminhos(g).is_subset(x)))
-            .collect();
-        v.extend(self.repetidas_ui.grupos.iter().filter(|g| g.ignorado).map(caminhos));
-        if let Err(e) = self.motor.gravar_repetidas_ignoradas(&v) {
+        let grupos = &self.repetidas_ui.grupos;
+        let r = self.motor.mudar_repetidas_ignoradas(|v| {
+            v.retain(|x| !grupos.iter().any(|g| caminhos(g).is_subset(x)));
+            v.extend(grupos.iter().filter(|g| g.ignorado).map(caminhos));
+        });
+        if let Err(e) = r {
             self.avisar(trf!("Não deu para guardar: {e}", e = e), true);
         }
     }

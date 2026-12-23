@@ -166,7 +166,7 @@ impl Motor {
     pub fn mexer_salvos<T>(&self, f: impl FnOnce(&mut Salvos) -> T) -> Res<T> {
         let _um = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
         let arq = self.arquivo_salvos();
-        let mut s = ler(&arq);
+        let mut s: Salvos = core_library::guardado::ler_para_mudar(&arq)?;
         let r = f(&mut s);
         gravar(&arq, &s).map_err(|e| Erro::Arquivo(e.to_string()))?;
         Ok(r)

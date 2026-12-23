@@ -290,7 +290,10 @@ impl Casca {
                         }
                     },
                 };
-                let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true));
+                if let Err(e) = self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true)) {
+                    self.avisar(trf!("Não deu: {e}", e = e), true);
+                    return;
+                }
                 self.recarregar_listas();
                 self.avisar(
                     trf!("{a0} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ela ficar guardada no celular", a0 = crate::listas::plural_faixas(caminhos.len()), PARA_CELULAR = PARA_CELULAR),

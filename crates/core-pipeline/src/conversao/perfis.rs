@@ -67,12 +67,19 @@ pub type Perfis = BTreeMap<String, Vec<Destino>>;
 /// Os perfis (vazio se o arquivo não existe ou não se lê). Ordem alfabética (o Python mantinha a de
 /// criação).
 pub fn carregar(caminho: &Path) -> Perfis {
-    let Some(v) = std::fs::read(caminho)
+    std::fs::read(caminho)
         .ok()
         .and_then(|b| serde_json::from_slice::<Value>(&b).ok())
-    else {
-        return Perfis::new();
-    };
+        .map(|v| de_json(&v))
+        .unwrap_or_default()
+}
+
+/// Para mudar e gravar: o arquivo que existe e não abre é erro, para não apagar os perfis da pessoa.
+fn carregar_para_mudar(caminho: &Path) -> std::io::Result<Perfis> {
+    core_library::guardado::ler_para_mudar::<Value>(caminho).map(|v| de_json(&v))
+}
+
+fn de_json(v: &Value) -> Perfis {
     let texto = |v: &Value| match v {
         Value::String(s) => s.clone(),
         Value::Null => String::new(),
@@ -132,7 +139,7 @@ fn mesma_saida(a: &Path, b: &Path) -> bool {
 /// Acrescenta `d` ao perfil (criando-o). Um destino com a mesma pasta de saída é substituído. Devolve
 /// quantos destinos o perfil passou a ter.
 pub fn salvar_destino(perfil: &str, d: Destino, caminho: &Path) -> std::io::Result<usize> {
-    let mut perfis = carregar(caminho);
+    let mut perfis = carregar_para_mudar(caminho)?;
     let mut ds: Vec<Destino> = perfis
         .remove(perfil)
         .unwrap_or_default()
@@ -147,7 +154,7 @@ pub fn salvar_destino(perfil: &str, d: Destino, caminho: &Path) -> std::io::Resu
 }
 
 pub fn apagar(perfil: &str, caminho: &Path) -> std::io::Result<bool> {
-    let mut perfis = carregar(caminho);
+    let mut perfis = carregar_para_mudar(caminho)?;
     if perfis.remove(perfil).is_none() {
         return Ok(false);
     }
@@ -195,6 +202,19 @@ mod testes {
             args: args.iter().map(|s| (*s).to_owned()).collect(),
             nome: String::new(),
         }
+    }
+
+    #[test]
+    fn arquivo_que_nao_se_le_nao_e_trocado_por_um_so_com_o_perfil_novo() {
+        let t = Tmp::new("perfis-ilegivel");
+        let c = t.0.join("p.json");
+        std::fs::write(&c, r#"{"version": 1, "profiles": {"Carro": [{"name""#).unwrap();
+        salvar_destino("Novo", d(&["a", "b"]), &c).unwrap();
+        let guardado = std::fs::read_to_string(t.0.join("p.json.ruim")).unwrap();
+        assert!(guardado.contains("Carro"));
+        std::fs::remove_file(&c).unwrap();
+        std::fs::create_dir(&c).unwrap();
+        assert!(apagar("Novo", &c).is_err());
     }
 
     #[test]

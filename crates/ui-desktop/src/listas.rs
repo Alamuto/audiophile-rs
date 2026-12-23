@@ -1497,17 +1497,24 @@ impl Casca {
             }
             AcaoLista::TirarFaltando => {
                 let Some(id) = self.listas.sel else { return };
-                let Ok(antes) = self.motor.com_banco(|b| b.faixas_da_playlist(id)) else {
+                // sem a coleção lida, todas pareceriam faltar
+                if self.colecao.is_none() {
                     return;
+                }
+                // a partir do que o banco tem, não da tela: ela fica vazia quando a leitura falha
+                let antes = match self.motor.com_banco(|b| b.faixas_da_playlist(id)) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        self.avisar(trf!("Não deu: {e}", e = e), true);
+                        return;
+                    }
                 };
-                let ficam: Vec<String> = self
-                    .listas
-                    .itens
+                let ficam: Vec<String> = antes
                     .iter()
-                    .filter(|i| i.fi.is_some())
-                    .map(|i| i.caminho.clone())
+                    .filter(|c| self.listas.por_caminho.contains_key(*c))
+                    .cloned()
                     .collect();
-                let saem = self.listas.itens.len() - ficam.len();
+                let saem = antes.len() - ficam.len();
                 match self.motor.com_banco(|b| b.definir_faixas_da_playlist(id, &ficam)) {
                     Ok(_) => {
                         self.recarregar_listas();

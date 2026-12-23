@@ -291,15 +291,20 @@ impl Casca {
             },
         };
         if self.descobrir_salvas.contains(&caminho) {
-            let atuais = self.motor.com_banco(|b| b.faixas_da_playlist(id)).unwrap_or_default();
-            let sem: Vec<String> = atuais.into_iter().filter(|x| *x != caminho).collect();
-            let _ = self.motor.com_banco(|b| b.definir_faixas_da_playlist(id, &sem));
+            if let Err(e) = self.motor.com_banco(|b| b.tirar_da_playlist(id, &caminho)) {
+                self.avisar(trf!("Não deu: {e}", e = e), true);
+                return;
+            }
             self.descobrir_salvas.remove(&caminho);
             self.avisar(tr!("Tirada dos Salvos"), false);
         } else {
-            let _ = self
+            let r = self
                 .motor
                 .com_banco(|b| b.adicionar_a_playlist(id, std::slice::from_ref(&caminho), true));
+            if let Err(e) = r {
+                self.avisar(trf!("Não deu: {e}", e = e), true);
+                return;
+            }
             self.descobrir_salvas.insert(caminho);
             self.avisar(tr!("Salva em Salvos"), false);
         }
@@ -318,30 +323,27 @@ impl Casca {
                 }
             },
         };
-        let atuais: HashSet<String> = self
-            .motor
-            .com_banco(|b| b.faixas_da_playlist(id))
-            .unwrap_or_default()
-            .into_iter()
-            .collect();
-        let novas: Vec<String> = caminhos.iter().filter(|c| !atuais.contains(*c)).cloned().collect();
-        if !novas.is_empty() {
-            let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, &novas, true));
-            self.descobrir_salvas.extend(novas.iter().cloned());
+        let n = match self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true)) {
+            Ok(n) => n,
+            Err(e) => {
+                self.avisar(trf!("Não deu: {e}", e = e), true);
+                return 0;
+            }
+        };
+        if n > 0 {
+            self.descobrir_salvas.extend(caminhos.iter().cloned());
             self.recarregar_listas();
         }
-        novas.len()
+        n
     }
 
     /// Lê quais faixas já estão nos Salvos (uma vez, ao abrir o Descobrir).
     pub fn ler_salvas(&mut self) {
         if let Some(id) = self.id_salvos() {
-            self.descobrir_salvas = self
-                .motor
-                .com_banco(|b| b.faixas_da_playlist(id))
-                .unwrap_or_default()
-                .into_iter()
-                .collect();
+            // sem conseguir ler, fica o que já se sabia
+            if let Ok(v) = self.motor.com_banco(|b| b.faixas_da_playlist(id)) {
+                self.descobrir_salvas = v.into_iter().collect();
+            }
         }
     }
 }

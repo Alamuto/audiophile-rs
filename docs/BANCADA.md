@@ -130,7 +130,8 @@ pergunta; só o teclado. Os três desfazem tudo e comparam arquivos, notas, "Ame
 nomes: `rep_ficar-ID`, `rep_ignorar-N`, `rep_voltar-N`, `rep_volta-N`, `rep_comparar-ID`, `rep_sugeridas`, `rep_parar`,
 `rep_desfazer`, `rep_mais`; `aviso_desfazer` é o "Desfazer" de qualquer aviso. `aba_plugins` (remover e desfazer),
 `aba_verificador` (pasta de 40 arquivos, ↓, Limpar e desfazer) e `aba_duvidas` (dúvidas de uma playlist trazida: uma
-a uma, Ctrl Z e em massa) cobrem as outras abas novas.
+a uma, Ctrl Z e em massa) cobrem as outras abas novas. `listas_sem_leitura`: com a tela da playlist vazia (o banco não
+respondeu), "Tirar as que faltam" só tira as que faltam, e pôr e tirar dos Salvos não mexe nas outras.
 
 `dialogos_0` a `dialogos_7` fazem, em cada captura que abre um diálogo, os gestos de quem não queria responder:
 arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e

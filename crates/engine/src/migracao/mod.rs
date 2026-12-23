@@ -363,7 +363,8 @@ pub fn trocar(
     reg: &mut dyn troca::Registro,
     simular: bool,
 ) -> Res<Relatorio> {
-    let mut cfg = Config::ler(&locais.config).unwrap_or_default();
+    // com o padrão no lugar do que não se leu, o `gravar` do fim apagaria todas as configurações
+    let mut cfg = Config::ler(&locais.config)?;
     let cred = Credenciais::ler(&locais.credenciais());
     let tem_usuario = !cfg.soulseek.usuario.is_empty() && !cred.soulseek.senha.is_empty();
     let mut r = Relatorio {

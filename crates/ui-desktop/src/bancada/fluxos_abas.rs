@@ -263,3 +263,69 @@ pub fn duvidas(b: &mut Bancada) -> Result<Option<String>, String> {
     b.ir(Tela::Inicio);
     Ok(None)
 }
+
+/// A tela da playlist fica vazia quando o banco não responde; "Tirar as que faltam" não pode gravar esse vazio. E os
+/// Salvos: pôr e tirar uma faixa deixa as outras como estavam.
+pub fn listas_sem_leitura(b: &mut Bancada) -> Result<Option<String>, String> {
+    fechar_dialogo(b);
+    let mut pl = None;
+    b.com_casca(|me, _, _| {
+        me.recarregar_listas();
+        pl = me
+            .listas
+            .playlists
+            .iter()
+            .find(|p| p.nome == super::mundo::PLAYLIST_FALTANDO)
+            .map(|p| p.id);
+    });
+    let Some(pl) = pl else {
+        return Ok(Some("sem biblioteca".into()));
+    };
+    let faixas = |b: &mut Bancada| {
+        let mut v = Vec::new();
+        b.com_casca(|me, _, _| v = me.motor.com_banco(|x| x.faixas_da_playlist(pl)).unwrap_or_default());
+        v
+    };
+    let antes = faixas(b);
+    let mut ha = Vec::new();
+    b.com_casca(|me, w, cx| {
+        ha = antes
+            .iter()
+            .filter(|c| me.listas.por_caminho.contains_key(*c))
+            .cloned()
+            .collect();
+        me.listas.sel = Some(pl);
+        me.listas.itens = Default::default();
+        me.executar_lista(&AcaoLista::TirarFaltando, w, cx);
+    });
+    let depois = faixas(b);
+    // volta como era, para os outros fluxos
+    b.com_casca(|me, w, cx| me.executar_lista(&AcaoLista::DevolverFaixas(pl, antes.clone()), w, cx));
+    if ha.is_empty() || ha.len() == antes.len() {
+        return Err("a playlist da bancada devia ter faixas na coleção e faltando".into());
+    }
+    if depois != ha {
+        return Err(format!(
+            "deviam ficar as {} da coleção, ficaram {}",
+            ha.len(),
+            depois.len()
+        ));
+    }
+    let mut salvos = (0, 0, Vec::new());
+    b.com_casca(|me, _, _| {
+        salvos.0 = me.salvar_caminhos(&ha);
+        salvos.1 = me.salvar_caminhos(&ha);
+        if let Some(id) = me.id_salvos() {
+            let _ = me.motor.com_banco(|x| x.tirar_da_playlist(id, &ha[0]));
+            salvos.2 = me.motor.com_banco(|x| x.faixas_da_playlist(id)).unwrap_or_default();
+            let _ = me.motor.com_banco(|x| x.apagar_playlist(id));
+        }
+        me.recarregar_listas();
+        me.ler_salvas();
+    });
+    if salvos != (ha.len(), 0, ha[1..].to_vec()) {
+        return Err(format!("Salvos: {salvos:?}"));
+    }
+    b.ir(Tela::Inicio);
+    Ok(None)
+}

@@ -118,8 +118,13 @@ impl Plugins {
         Estado::ler(&self.arquivo_de_estado())
     }
 
+    /// Para mudar e gravar: se o arquivo existe e não abre, é erro (gravar apagaria as escolhas da pessoa).
+    fn estado_para_mudar(&self) -> std::io::Result<Estado> {
+        core_library::guardado::ler_para_mudar(&self.arquivo_de_estado())
+    }
+
     pub fn ligar(&self, id: &str, sim: bool) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         if sim {
             e.desligados.remove(id);
         } else {
@@ -130,27 +135,27 @@ impl Plugins {
 
     /// Os plugins de baixar antes do Soulseek.
     pub fn preferir(&self, sim: bool) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.primeiro = sim;
         e.gravar(&self.arquivo_de_estado())
     }
 
     /// Velocidade máxima, em KB/s, dos plugins que a respeitam; 0: sem limite.
     pub fn limitar(&self, kbps: u64) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.limite_kbps = kbps;
         e.gravar(&self.arquivo_de_estado())
     }
 
     /// Quantos plugins baixam ao mesmo tempo.
     pub fn juntos(&self, n: usize) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.juntos = n.clamp(1, 8);
         e.gravar(&self.arquivo_de_estado())
     }
 
     pub fn escolher(&self, id: &str, opcao: &str, valor: &str) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.opcoes
             .entry(id.to_owned())
             .or_default()
@@ -261,7 +266,9 @@ impl Plugins {
         if antigos.is_empty() {
             return;
         }
-        let mut e = self.estado();
+        let lido = self.estado_para_mudar();
+        let da_para_gravar = lido.is_ok();
+        let mut e = lido.unwrap_or_default();
         for p in antigos {
             let id = &p.ficha.id;
             if e.desligados.remove(id) {
@@ -276,7 +283,9 @@ impl Plugins {
             }
             let _ = std::fs::remove_dir_all(self.instalados().join(id));
         }
-        let _ = e.gravar(&self.arquivo_de_estado());
+        if da_para_gravar {
+            let _ = e.gravar(&self.arquivo_de_estado());
+        }
     }
 
     /// O último plugin tirado espera aqui, fora de uso, para o "Desfazer".
@@ -560,6 +569,10 @@ mod testes {
         assert_eq!(e.opcoes["a"]["formato"], "lrc");
         p.ligar("a", true).unwrap();
         assert!(p.estado().desligados.is_empty());
+        // o arquivo existe e não abre: é erro, e as escolhas não são trocadas pelo padrão
+        std::fs::remove_file(p.arquivo_de_estado()).unwrap();
+        std::fs::create_dir(p.arquivo_de_estado()).unwrap();
+        assert!(p.juntos(3).is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 }

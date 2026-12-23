@@ -287,7 +287,10 @@ impl Motor {
     /// Marca (ou desmarca) um pedido para baixar no aparelho. Os que não existem mais saem da lista.
     pub fn pedido_no_celular(&self, aparelho: &str, pedido: &str, sim: bool) -> Res<()> {
         let vivos: HashSet<String> = self.pedidos(1000)?.into_iter().map(|p| p.id).collect();
-        let mut v = self.pedidos_no_celular(aparelho);
+        let mut v: HashSet<String> = self
+            .com_banco(|b| b.ajuste(&format!("pedidos_no_celular.{aparelho}")))?
+            .and_then(|t| serde_json::from_str(&t).ok())
+            .unwrap_or_default();
         v.retain(|p| vivos.contains(p) && p != pedido);
         if sim {
             v.insert(pedido.to_owned());

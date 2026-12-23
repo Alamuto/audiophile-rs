@@ -339,13 +339,14 @@ impl Banco {
         let conn = Connection::open(caminho)?;
         conn.busy_timeout(Duration::from_secs(5))?;
         let atual: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
-        if atual > 0 && atual < MIGRACOES.len() as u32 {
-            if let Err(e) = copias::fazer(&conn, caminho, atual) {
-                // outro processo pode ter migrado (com a cópia dele) no meio desta cópia
-                let agora: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
-                if agora < MIGRACOES.len() as u32 {
-                    return Err(e);
-                }
+        if atual > 0
+            && atual < MIGRACOES.len() as u32
+            && let Err(e) = copias::fazer(&conn, caminho, atual)
+        {
+            // outro processo pode ter migrado (com a cópia dele) no meio desta cópia
+            let agora: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
+            if agora < MIGRACOES.len() as u32 {
+                return Err(e);
             }
         }
         conn.pragma_update(None, "journal_mode", "WAL")?;
