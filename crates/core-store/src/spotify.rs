@@ -597,10 +597,9 @@ impl Banco {
         let chave = |t: &str, a: &str| crate::dobrar(&format!("{t}\n{a}"));
         let fim = |quando: i64, ms: u64| quando + (ms / 1000) as i64;
         let mut vistas: HashMap<String, BTreeMap<i64, u64>> = HashMap::new();
+        let tx = self.conn.transaction()?;
         {
-            let mut st = self
-                .conn
-                .prepare("SELECT titulo, artistas, quando, tocado_ms FROM historico WHERE aparelho = ?1")?;
+            let mut st = tx.prepare("SELECT titulo, artistas, quando, tocado_ms FROM historico WHERE aparelho = ?1")?;
             let mut linhas = st.query([APARELHO])?;
             while let Some(r) = linhas.next()? {
                 let ms = r.get::<_, i64>(3)? as u64;
@@ -610,7 +609,6 @@ impl Banco {
                     .insert(fim(r.get(2)?, ms), ms);
             }
         }
-        let tx = self.conn.transaction()?;
         let mut n = 0;
         {
             let mut por = tx.prepare(
