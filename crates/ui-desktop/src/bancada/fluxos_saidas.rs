@@ -65,7 +65,7 @@ fn esperar(b: &mut Bancada, o_que: &str, pronto: impl Fn(&Situacao) -> bool) -> 
 
 /// Clica no botão da linha e espera a lista ficar pronta.
 fn abrir_previa(b: &mut Bancada, botao: &str) -> Result<(), String> {
-    clicar_visivel(b, botao)?;
+    let onde = clicar_visivel(b, botao)?;
     let t = Instant::now();
     loop {
         b.quadros(2);
@@ -79,7 +79,14 @@ fn abrir_previa(b: &mut Bancada, botao: &str) -> Result<(), String> {
         });
         match r {
             Some(r) => return r,
-            None if t.elapsed() > Duration::from_secs(20) => return Err("a prévia não ficou pronta".into()),
+            None if t.elapsed() > Duration::from_secs(20) => {
+                let mut tela = String::new();
+                b.com_casca(|me, _, _| {
+                    let p = me.saidas_ui.previa.is_some();
+                    tela = format!("prévia aberta: {p}, diálogo: {}", me.listas.dialogo.is_some());
+                });
+                return Err(format!("a prévia não ficou pronta (clicou em {onde}; {tela})"));
+            }
             None => std::thread::sleep(Duration::from_millis(20)),
         }
     }

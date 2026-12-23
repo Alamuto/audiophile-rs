@@ -50,8 +50,10 @@ A escolha, em camadas:
    árvore e ações, mais o estado interno e a captura da janela pelo próprio app (PrintWindow).
 5. **Mundo falso e cenários** (`bancada/mundo.rs` e a lista em `bancada.py`): cada cenário é uma combinação
    das dimensões; o modo completo cobre os pares, não o produto inteiro (o produto daria milhares).
-6. **Processos em paralelo** (um por cenário e fatia), relatório JSON + HTML, cada caso ruim com o comando
-   que o repete.
+6. **Um processo e um perfil novo por caso**, em paralelo: nenhum caso vê o que o anterior deixou (diálogo, menu,
+   playlist, configuração, variável estática), e a ordem não importa. Abrir o app custa 0,1 a 1 s, então o perfil
+   `bancada` compila com `opt-level = 1`. A partir de 50 mil faixas as telas e os diálogos vão em oito grupos por
+   cenário (abrir custaria minutos); os fluxos, nunca. Relatório JSON + HTML, cada caso ruim com o comando que o repete.
 
 Por que isto é o estado da arte *para este app*: junta o executor determinístico do próprio GPUI (o que o
 Zed usa) com localizadores e ações reais no estilo Playwright, sobre uma árvore que vem do quadro pintado, não
@@ -100,8 +102,10 @@ perfil no mesmo passo) e `guia_alvos`, que falha se algum destino de passo apont
 (`Destino::alvos`, em `guia_ui.rs`): ao mudar um id de botão, atualize os alvos ali.
 
 Os **fluxos** (`fluxo:NOME`, em `bancada/fluxos.rs`) são casos com conferência: cliques de verdade pela árvore e,
-no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório; num cenário
-sem biblioteca ele é pulado (`pulou`). Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
+no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório. **Pular é exceção
+declarada**: `fluxos::nao_se_aplica` diz em que cenário um fluxo não cabe (sem biblioteca, banco cheio), e desistir por
+qualquer outro motivo é falha. Nos modos `rapido` e `completo`, um fluxo que não conferiu em cenário nenhum e um caso
+sem resposta também são falha. Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
 playlist "Faltando (bancada)" abrem a página certa) e `pop_baixar` ("Mais tocadas" do artista da bancada
 mostra as três que faltam e "Baixar" pede na hora, sem diálogo; com a esteira desligada nada é baixado). O mundo falso
 guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC. `nav_ficha`
@@ -156,6 +160,10 @@ contrário: o clique simples fora fecha só quem não guarda nada (`Dialogo::reg
 `dialogos_todos` lê as variantes de `enum Dialogo` no código e falha se alguma não tem captura. Os gestos rodam nos
 cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse nos primeiros 350 ms (`listas::Guarda`): a
 `Bancada::acao` espera sozinha; pelo canal, espere meio segundo depois de abrir um.
+
+`pl_voltar` abre uma playlist na janela estreita, volta à árvore e chega a uma linha da tabela rolando.
+`colecao_encolhe` tira um álbum da coleção: o que as telas guardaram da anterior tem de sair (um índice velho
+derrubava o Início).
 
 ## Fora dos pacotes publicados
 

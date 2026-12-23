@@ -335,7 +335,21 @@ pub fn letras(b: &mut Bancada) -> Result<Option<String>, String> {
             ));
         }
         // a primeira pendente é a simples (faixa 1): marcar à mão como instrumental
+        let pendentes = |b: &mut Bancada| {
+            let mut n = 0;
+            b.com_casca(|me, _, _| n = me.verificacoes_ui.estado.as_ref().map_or(0, |e| e.pendentes.len()));
+            n
+        };
+        let havia = pendentes(b);
         clicar(b, "verif_instr-0")?;
+        // ela sai da lista em segundo plano; até lá o primeiro cartão ainda é o dela
+        let ate = std::time::Instant::now() + std::time::Duration::from_secs(20);
+        while pendentes(b) == havia {
+            if std::time::Instant::now() > ate {
+                return Err("a marcada como instrumental não saiu da lista".into());
+            }
+            b.quadros(2);
+        }
         b.quadros(4);
         // sobra a sincronizada: guardar
         clicar(b, "verif_letra-0")?;
@@ -343,8 +357,9 @@ pub fn letras(b: &mut Bancada) -> Result<Option<String>, String> {
         let mut sobrou = usize::MAX;
         let caminho3 = faixas[2].caminho.clone();
         // guardar é em segundo plano: com o PC ocupado leva mais que uns quadros
-        for _ in 0..40 {
-            b.quadros(12);
+        let ate = std::time::Instant::now() + std::time::Duration::from_secs(20);
+        while std::time::Instant::now() < ate {
+            b.quadros(4);
             b.com_casca(|me, _, _| {
                 guardada = me
                     .motor

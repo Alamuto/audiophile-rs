@@ -11,6 +11,8 @@ use crate::listas::AcaoLista;
 pub const FLUXOS: &[&str] = &[
     "pl_album",
     "pl_artista",
+    "pl_voltar",
+    "colecao_encolhe",
     "pop_baixar",
     "nav_ficha",
     "yt_importar",
@@ -43,11 +45,46 @@ pub const FLUXOS: &[&str] = &[
     "dialogos_7",
 ];
 
+/// Espera `alvo` estar (ou deixar de estar) na tela: com o movimento ligado os avisos e cartões chegam e saem em
+/// alguns quadros, no relógio de verdade das molas.
+pub(super) fn aparecer(b: &mut Bancada, alvo: &str, na_tela: bool) -> bool {
+    let ate = std::time::Instant::now() + std::time::Duration::from_secs(3);
+    loop {
+        let arv = b.arvore();
+        let ha = arv.achar(alvo).is_ok_and(|e| {
+            let rolavel = arv
+                .elementos
+                .iter()
+                .any(|r| r.papel == "rolagem" && !r.nome.is_empty() && e.nome.starts_with(&format!("{}.", r.nome)));
+            // subindo, só a beirada aparece: ainda não dá para clicar
+            let inteiro = e.visivel[3] > 0.0 && e.visivel[3] + 0.5 >= e.area[3] && !e.coberto;
+            rolavel || e.visivel[2] > 0.0 && (inteiro || !na_tela)
+        });
+        if ha == na_tela || std::time::Instant::now() > ate {
+            return ha == na_tela;
+        }
+        b.quadro();
+        std::thread::sleep(std::time::Duration::from_millis(4));
+    }
+}
+
 /// Clica em `alvo` (um nome ou `#n`); se ele está fora da vista, rola a rolagem que o contém até aparecer
 /// (a janela pequena com textos longos empurra a lista para baixo).
 pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, String> {
     let mut passo: f32 = 240.0;
-    for rolou in 0..16 {
+    // um diálogo que se despede ainda cobre a tela (e segura a rolagem) por alguns quadros
+    let ate = std::time::Instant::now() + std::time::Duration::from_secs(3);
+    let mut saindo = true;
+    while saindo && std::time::Instant::now() < ate {
+        b.com_casca(|me, _, _| saindo = me.listas.dialogo_fechando);
+        if saindo {
+            b.quadro();
+            std::thread::sleep(std::time::Duration::from_millis(4));
+        }
+    }
+    aparecer(b, alvo, true);
+    let (mut onde_estava, mut paradas, mut voltas, mut rolou) = (None, 0, 0, 0);
+    while rolou < 16 {
         let arv = b.arvore();
         let e = arv.achar(alvo)?.clone();
         // só a beirada à vista, com outra coisa no meio dela: rolar resolve
@@ -76,6 +113,21 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
             } else {
                 e.nome.clone()
             };
+            // como a pessoa: o mouse chega antes do clique, e a página pode andar com isso (a linha que ele deixou volta
+            // a duas linhas de texto) ou por um texto que chega. Só clica no que parou
+            if paradas < 3 && voltas < 60 {
+                voltas += 1;
+                if onde_estava == Some(e.area) {
+                    paradas += 1;
+                } else {
+                    paradas = 0;
+                    onde_estava = Some(e.area);
+                    b.acao(&Acao::Pairar { alvo: nome })?;
+                }
+                b.quadro();
+                std::thread::sleep(std::time::Duration::from_millis(4));
+                continue;
+            }
             let onde = format!("{nome} em {:?}, depois de rolar {rolou} vez(es)", e.visivel);
             b.acao(&Acao::Clicar {
                 alvo: nome,
@@ -103,27 +155,55 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
             dy: passo,
         })?;
         b.quadros(3);
+        rolou += 1;
     }
     let arv = b.arvore();
     let onde = arv.achar(alvo).map(|e| (e.nome.clone(), e.area));
     Err(format!("“{alvo}” não apareceu rolando: {onde:?}"))
 }
 
-/// Roda o fluxo `qual`. `Ok(None)`: conferiu; `Ok(Some(motivo))`: não se aplica ao cenário (sem biblioteca).
-pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
-    // o que uma captura pode ter deixado: o tutorial, as boas-vindas, a letra e o aviso cobrem a página, e a tela do Spotify
-    // fica no meio de uma importação
-    b.com_casca(|me, _, _| {
-        me.guia = crate::guia_ui::GuiaUi::novo(&me.motor);
-        me.boas_vindas = None;
-        me.boas_vindas_fechando = false;
-        me.aviso = None;
-        me.letra_flutuante = false;
-        me.spotify.previa = None;
-        (me.spotify.outro, me.spotify.youtube) = (true, false);
-    });
+/// Por que o fluxo não se aplica ao cenário. É a única lista de pulos: um fluxo que desiste por conta própria, por
+/// qualquer outro motivo, falha (`rodar`), e o orquestrador cobra que cada fluxo confira em algum cenário.
+pub fn nao_se_aplica(qual: &str, c: &super::mundo::Cenario, soulseek: bool) -> Option<&'static str> {
+    let cheio = c.disco == "cheio";
+    match qual {
+        "pl_album" | "pl_artista" | "pl_voltar" | "colecao_encolhe" | "pop_baixar" | "verif_versoes" | "guia_pasta"
+        | "listas_sem_leitura"
+            if c.faixas == 0 =>
+        {
+            Some("sem biblioteca")
+        }
+        // as dúvidas apontam para seis faixas da coleção
+        "aba_duvidas" if c.faixas < 6 => Some("sem biblioteca"),
+        "guia_sem_nada" | "guia_spotify" if c.faixas > 0 => Some("com biblioteca"),
+        "guia_sem_nada" if soulseek => Some("com conta do Soulseek"),
+        "rep_fila" | "rep_lote" | "rep_teclado" | "verificador_colecao" if cheio => {
+            Some("as faixas do fluxo não cabem no banco cheio")
+        }
+        // os gestos não dependem do tamanho da coleção: numa enorme (ou sem nenhuma, num núcleo só) só demorariam
+        k if k.starts_with("dialogos_") && k != "dialogos_todos" && !(1..=10_000).contains(&c.faixas) => {
+            Some("os gestos rodam nos cenários com até 10 mil faixas")
+        }
+        _ => None,
+    }
+}
+
+/// Roda o fluxo `qual`. `Ok(None)`: conferiu; `Ok(Some(motivo))`: não se aplica ao cenário ([`nao_se_aplica`]).
+pub fn rodar(b: &mut Bancada, qual: &str, p: &super::sem_janela::Pedido) -> Result<Option<String>, String> {
+    if let Some(m) = nao_se_aplica(qual, &p.cenario, p.soulseek_falso) {
+        return Ok(Some(m.into()));
+    }
+    match fluxo(b, qual)? {
+        Some(m) => Err(format!("desistiu sem conferir: {m}")),
+        None => Ok(None),
+    }
+}
+
+fn fluxo(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
     match qual {
         "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
+        "pl_voltar" => voltar_as_playlists(b),
+        "colecao_encolhe" => colecao_encolhe(b),
         "pop_baixar" => baixar_popular(b),
         "nav_ficha" => ficha_do_navegador(b),
         "yt_importar" => importar_do_youtube(b),
@@ -147,6 +227,134 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "guia_retomar" => super::fluxos_guia::com_restauro(b, super::fluxos_guia::retomar),
         "guia_alvos" => super::fluxos_guia::com_restauro(b, super::fluxos_guia::alvos),
         _ => Err(format!("fluxo desconhecido: {qual}")),
+    }
+}
+
+/// A coleção perde um álbum e é relida: o que o Início e as páginas guardaram da anterior não vale mais (o cache pelo
+/// endereço dela acertava por engano quando a memória era reaproveitada, e o índice velho derrubava o app).
+fn colecao_encolhe(b: &mut Bancada) -> Result<Option<String>, String> {
+    b.quadros(4);
+    let mut antes = 0;
+    let mut velhos = None;
+    b.com_casca(|me, w, cx| {
+        let Some(c) = me.colecao.clone() else { return };
+        antes = c.albuns.len();
+        let pagina = c.albuns.last().and_then(|a| me.pagina_do_artista(&a.artista));
+        velhos = me.prateleiras.clone().zip(pagina);
+        me.executar(&app::Acao::Ir(Tela::Config), w, cx);
+    });
+    let Some((prateleiras, pagina)) = velhos else {
+        return Err("o Início e a página do artista deviam estar montados".into());
+    };
+    let mut r = Ok(());
+    b.com_casca(|me, _, cx| {
+        let Some(c) = me.colecao.clone() else { return };
+        let Some(a) = c.albuns.last() else { return };
+        let saem: Vec<String> = a.faixas.iter().map(|&i| c.faixas[i].caminho.clone()).collect();
+        r = me
+            .motor
+            .com_banco(|x| x.apagar_faixas(&saem))
+            .map(|_| ())
+            .map_err(|e| e.to_string());
+        me.carregar_colecao(cx);
+    });
+    r?;
+    let ate = std::time::Instant::now() + std::time::Duration::from_secs(30);
+    let (mut n, mut sobrou, mut lendo) = (antes, true, true);
+    while std::time::Instant::now() < ate && lendo {
+        b.quadro();
+        b.com_casca(|me, _, _| {
+            n = me.colecao.as_ref().map_or(0, |c| c.albuns.len());
+            sobrou = me
+                .prateleiras
+                .as_ref()
+                .is_some_and(|p| std::rc::Rc::ptr_eq(p, &prateleiras))
+                || me
+                    .cache_artista
+                    .as_ref()
+                    .is_some_and(|c| std::rc::Rc::ptr_eq(&c.pagina, &pagina));
+            lendo = me.carregando;
+        });
+    }
+    if n >= antes {
+        return Err(format!("a coleção devia perder um álbum: {antes} antes, {n} agora"));
+    }
+    if sobrou {
+        return Err("sobrou no Início (ou na página do artista) o que era da coleção anterior".into());
+    }
+    b.ir(Tela::Inicio);
+    b.quadros(4);
+    Ok(None)
+}
+
+/// Na janela estreita a página Playlists mostra a lista delas ou a playlist, e o botão "Ver as playlists" vai de uma à
+/// outra; na larga, as duas ficam lado a lado e o botão não existe.
+fn voltar_as_playlists(b: &mut Bancada) -> Result<Option<String>, String> {
+    let mut id = None;
+    b.com_casca(|me, w, cx| {
+        id = me.listas.playlists.first().map(|p| p.id);
+        if let Some(id) = id {
+            me.executar(&app::Acao::Lista(AcaoLista::Selecionar(id)), w, cx);
+        }
+    });
+    let id = id.ok_or("sem a playlist da bancada")?;
+    b.quadros(6);
+    // com altura para usar: numa janela baixa a tabela pode começar fora da vista, com a página rolando até ela
+    let a_vista = |b: &mut Bancada, alvo: &str| b.arvore().achar(alvo).is_ok_and(|e| e.area[3] > 100.0);
+    let ver = |b: &mut Bancada, quando: &str, lista: bool, playlist: bool| {
+        let agora = (a_vista(b, "arvore_playlists"), a_vista(b, "tabela_playlist"));
+        match agora == (lista, playlist) {
+            true => Ok(()),
+            false => Err(format!(
+                "{quando}: a lista e a playlist à vista deviam ser {:?}, são {agora:?}",
+                (lista, playlist)
+            )),
+        }
+    };
+    if b.arvore().achar("pl_voltar").is_err() {
+        ver(b, "na janela larga", true, true)?;
+        return Ok(None);
+    }
+    ver(b, "na janela estreita", false, true)?;
+    clicar_visivel(b, "pl_voltar")?;
+    b.quadros(6);
+    ver(b, "depois de “Ver as playlists”", true, false)?;
+    clicar_visivel(b, &format!("ha_l{id}"))?;
+    b.quadros(6);
+    ver(b, "depois de escolher a playlist", false, true)?;
+    // e a linha dela dá para clicar, com os selos das substitutas já no cabeçalho
+    let mut linha = None;
+    for _ in 0..6 {
+        linha = b
+            .arvore()
+            .elementos
+            .iter()
+            .filter(|e| e.visivel[3] > 12.0 && !e.coberto)
+            .find_map(|e| {
+                e.nome
+                    .rsplit('.')
+                    .next()
+                    .filter(|n| n.starts_with("pl_alb-"))
+                    .map(str::to_owned)
+            });
+        if linha.is_some() {
+            break;
+        }
+        // a tabela começa abaixo da vista: a pessoa rola a página
+        b.acao(&Acao::Rolar {
+            alvo: format!("pl_detalhe_{id}"),
+            dy: 60.0,
+        })?;
+        b.quadros(3);
+    }
+    let linha = linha.ok_or("nenhuma linha da playlist aparece rolando a página")?;
+    clicar_visivel(b, &linha)?;
+    b.quadros(6);
+    let mut detalhe = None;
+    b.com_casca(|me, _, _| detalhe = me.detalhe);
+    match detalhe {
+        Some(Detalhe::Album(_)) => Ok(None),
+        d => Err(format!("o álbum de “{linha}” devia abrir, abriu {d:?}")),
     }
 }
 
@@ -186,26 +394,24 @@ fn link_da_playlist(b: &mut Bancada, album: bool) -> Result<Option<String>, Stri
         return Err("a primeira linha da playlist da bancada não está na coleção".into());
     };
     let alvo = if album { "pl_alb-0" } else { "pl_art-0" };
-    // Numa janela estreita a página das playlists (lateral + árvore) espreme a tabela e a coluna fica sem
-    // largura para clicar: isso é o layout da página, não o link; o fluxo pula e diz por quê.
     let arv = b.arvore();
     let Ok(link) = arv.achar(alvo) else {
         // sem a linha: a tabela pode ter ficado sem altura (cabeçalho alto numa janela baixa)
         if let Ok(tabela) = arv.achar("tabela_playlist")
             && tabela.area[3] < 20.0
         {
-            return Ok(Some(format!(
+            return Err(format!(
                 "a tabela da playlist ficou com {:.0} px de altura nesta janela: nenhuma linha aparece",
                 tabela.area[3]
-            )));
+            ));
         }
         return Err(format!("nenhum elemento “{alvo}” na playlist"));
     };
     let largura = link.area[2];
     if largura < 8.0 {
-        return Ok(Some(format!(
+        return Err(format!(
             "a coluna de “{alvo}” ficou com {largura:.1} px nesta janela (a tabela da playlist não cabe)"
-        )));
+        ));
     }
     let onde = clicar_visivel(b, alvo)?;
     b.quadros(6);

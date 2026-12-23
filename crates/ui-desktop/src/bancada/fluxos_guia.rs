@@ -142,7 +142,10 @@ fn cartao_em(b: &mut Bancada, p: Passo) -> Result<(), String> {
         return Err(format!("o cartão não chegou ao passo {p:?}: {}", como_esta(b)));
     }
     b.quadros(10);
-    b.arvore().achar("guia_a_titulo").map(|_| ())
+    match super::fluxos::aparecer(b, "guia_a_titulo", true) {
+        true => Ok(()),
+        false => Err(format!("o cartão do passo {p:?} não apareceu")),
+    }
 }
 
 /// Pessoa 1: tem uma pasta de músicas. Três cliques nas boas-vindas e um no cartão: a música toca.
@@ -285,8 +288,7 @@ pub fn retomar(b: &mut Bancada) -> Result<Option<String>, String> {
     })?;
     b.quadros(10);
     clicar_visivel(b, "guia_a_x")?;
-    b.quadros(10);
-    if b.arvore().achar("guia_a_titulo").is_ok() {
+    if !super::fluxos::aparecer(b, "guia_a_titulo", false) {
         return Err("o cartão não fechou".into());
     }
     clicar_visivel(b, "topo_voce")?;
@@ -326,9 +328,10 @@ pub fn alvos(b: &mut Bancada) -> Result<Option<String>, String> {
         Destino::Aparelhos,
     ];
     let mut faltam = Vec::new();
-    // uma captura anterior pode ter deixado a rede "conectada": aí a tela não convida a criar a conta
-    b.com_casca(|me, _, _| me.slsk.estado = engine::soulseek::Estado::Desconectado);
-    for d in destinos {
+    // com a conta já guardada o tutorial não manda criar uma
+    let mut com_conta = false;
+    b.com_casca(|me, _, _| com_conta = me.motor.soulseek_configurado());
+    for d in destinos.into_iter().filter(|d| !(com_conta && *d == Destino::Conta)) {
         if d.alvos().is_empty() {
             faltam.push(format!("{d:?}: sem alvo"));
             continue;

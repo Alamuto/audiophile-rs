@@ -24,6 +24,7 @@ import datetime
 import html
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -112,45 +113,62 @@ def compilar(perfil):
     return time.time() - t
 
 
-def um_processo(exe, pasta, cenario, extra, modo, opcoes, fatia, fatias):
-    """Roda um cenário (ou uma fatia dele) até o fim, continuando depois de pânicos e travamentos."""
-    nome = cenario["nome"] + (f"#{fatia}" if fatias > 1 else "")
+def um_processo(exe, pasta, t):
+    """Um processo: um caso da varredura (ou uma sequência aleatória) num app recém-aberto, num perfil só dele."""
+    cenario, nome, casos = t["cenario"], t["nome"], t["casos"]
     saida = os.path.join(pasta, f"{nome}.jsonl")
     perfil = os.path.join(pasta, "perfis", nome)
-    desde = 0
-    linhas = []
+    pedido = {"cenario": cenario, "perfil": perfil, "saida": saida, "modo": t["modo"], "casos": casos, **t["opcoes"]}
+    arq = os.path.join(pasta, f"{nome}.pedido.json")
+    with open(arq, "w", encoding="utf8") as f:
+        json.dump(pedido, f, ensure_ascii=False)
     t0 = time.time()
-    for _ in range(25):
-        pedido = {"cenario": cenario, "perfil": perfil, "saida": saida, "modo": modo, "desde": desde,
-                  "fatia": fatia, "fatias": fatias, **opcoes, **extra}
-        arq = os.path.join(pasta, f"{nome}.pedido.json")
-        with open(arq, "w", encoding="utf8") as f:
-            json.dump(pedido, f, ensure_ascii=False)
-        antes = len(linhas)
-        p = subprocess.run([exe, "--bancada-sem-janela", arq], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           text=True, encoding="utf8", errors="replace", timeout=6 * 3600)
-        linhas = ler_jsonl(saida)
-        novas = linhas[antes:]
-        if p.returncode == 0 or modo != "varrer":
-            if p.returncode not in (0, 101, 102):
-                linhas.append({"cenario": cenario["nome"], "caso": "processo", "falhou":
-                               f"saiu com {p.returncode}: {p.stdout[-2000:]}"})
-            break
-        # pânico ou travamento: continua do caso seguinte ao que quebrou
-        ultimo = next((l for l in reversed(novas) if "caso" in l and ("panico" in l or "travou" in l)), None)
-        n = None
-        if ultimo:
-            cab = str(ultimo["caso"]).split(":", 1)[0]
-            n = int(cab) if cab.isdigit() else None
-        if n is None:
-            linhas.append({"cenario": cenario["nome"], "caso": "processo", "falhou":
-                           f"saiu com {p.returncode} sem dizer onde: {p.stdout[-2000:]}"})
-            break
-        desde = n + 1
+    p = subprocess.run([exe, "--bancada-sem-janela", arq], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                       text=True, encoding="utf8", errors="replace", timeout=6 * 3600)
+    linhas = ler_jsonl(saida)
+    # 101 e 102: pânico e travamento, já escritos com o caso e a pilha
+    if p.returncode not in (0, 101, 102):
+        linhas.append({"cenario": cenario["nome"], "caso": "processo", "falhou":
+                       f"saiu com {p.returncode}: {p.stdout[-2000:]}"})
+    # cada caso pedido tem de ter dado resposta: um que some não pode passar por bom
+    # (num pânico ou travamento o caso vem como "12:tela:config > botão")
+    feitos = {re.sub(r"^\d+:", "", str(l["caso"])).split(" > ")[0] for l in linhas if "caso" in l}
+    for c in casos:
+        if c not in feitos:
+            linhas.append({"cenario": cenario["nome"], "caso": c, "sem_resposta": True,
+                           "falhou": f"não deu resultado (o processo saiu com {p.returncode})"})
     shutil.rmtree(perfil, ignore_errors=True)
+    s = time.time() - t0
     for l in linhas:
-        l["_fatia"] = nome
-    return nome, time.time() - t0, linhas
+        l["_processo"] = nome
+    return nome, s, linhas
+
+
+def listar_casos(exe, pasta):
+    arq, saida = os.path.join(pasta, "casos.pedido.json"), os.path.join(pasta, "casos.json")
+    with open(arq, "w", encoding="utf8") as f:
+        json.dump({"modo": "casos", "saida": saida}, f)
+    subprocess.run([exe, "--bancada-sem-janela", arq], check=True)
+    with open(saida, encoding="utf8") as f:
+        return json.load(f)
+
+
+# Acima disto, abrir o app para cada tela custaria minutos: as telas e os diálogos vão em grupos (os fluxos, nunca)
+FAIXAS_DEMAIS = 50_000
+
+
+def repartir(c, casos):
+    """Os casos de cada processo do cenário: um por processo, para nada do caso anterior ficar (B3)."""
+    if c["faixas"] < FAIXAS_DEMAIS:
+        return [[k] for k in casos]
+    olhar = [k for k in casos if not k.startswith("fluxo:")]
+    return [g for g in (olhar[i::8] for i in range(8)) if g] + [[k] for k in casos if k.startswith("fluxo:")]
+
+
+def fluxos_sem_prova(linhas, casos):
+    """Os fluxos que não conferiram em cenário nenhum: pulado em todos, o teste não prova nada (U5)."""
+    bons = {l["caso"] for l in linhas if "medidas" in l and not l.get("pulou") and not l.get("falhou")}
+    return [k for k in casos if k.startswith("fluxo:") and k not in bons]
 
 
 def ler_jsonl(caminho):
@@ -213,7 +231,7 @@ def resumir(linhas, tempos, modo_nome, t_compilar, t_total):
         elif "travou" in l:
             r["travou"] += 1
             grave = "travou: " + l["travou"]
-        elif l.get("falhou") and (l.get("caso") in ("abrir", "processo")
+        elif l.get("falhou") and (l.get("sem_resposta") or l.get("caso") in ("abrir", "processo", "bancada")
                                   or str(l.get("caso", "")).startswith("fluxo:")):
             r["falhas"] += 1
             grave = "falhou: " + str(l["falhou"])
@@ -263,7 +281,7 @@ td,th{{border:1px solid #333;padding:4px 8px;text-align:left;vertical-align:top}
         f.write(doc)
 
 
-def rodar(cenarios, modo, opcoes, a, nome_modo, fatias_por=1):
+def rodar(cenarios, modo, opcoes, a, nome_modo):
     t0 = time.time()
     t_c = 0.0 if a.sem_compilar else compilar(a.perfil_cargo)
     exe = a.exe or exe_padrao(a.perfil_cargo)
@@ -282,17 +300,24 @@ def rodar(cenarios, modo, opcoes, a, nome_modo, fatias_por=1):
         shutil.rmtree(os.path.join(pasta, "perfis", f"bib-{c['faixas']}-{c['semente']}"), ignore_errors=True)
     with ThreadPoolExecutor(a.juntos) as ex:
         list(ex.map(gerar, bibs.values()))
+    casos = [k for k in listar_casos(exe, pasta) if any(f in k for f in a.filtro.split("|"))]
     trabalhos = []
     for c, extra in cenarios:
-        m = "aleatorio" if "passos" in extra else modo
-        n = 1 if m != "varrer" else fatias_por
-        for f in range(n):
-            trabalhos.append((c, extra, m, f, n))
-    # os grandes primeiro: o tempo total é o do mais lento
-    trabalhos.sort(key=lambda t: -(t[0]["faixas"] + t[1].get("passos", 0) * 50 + t[1].get("explorar", opcoes.get("explorar", 0)) * 5000))
+        if "passos" in extra:
+            trabalhos.append({"cenario": c, "modo": "aleatorio", "casos": [], "nome": c["nome"], "opcoes": {**opcoes, **extra}})
+            continue
+        for n, grupo in enumerate(repartir(c, casos)):
+            trabalhos.append({"cenario": c, "modo": modo, "casos": grupo, "nome": f"{c['nome']}#{n:03d}",
+                              "opcoes": {**opcoes, **extra}})
+    # os demorados primeiro (as sequências, os gestos nos diálogos, as bibliotecas grandes): o tempo total é o do mais lento
+    trabalhos.sort(key=lambda t: -(t["opcoes"].get("passos", 0) * 1000 + t["cenario"]["faixas"]
+                                   + 40_000 * any("dialogos" in k for k in t["casos"])))
     with ThreadPoolExecutor(a.juntos) as ex:
-        res = list(ex.map(lambda t: um_processo(exe, pasta, t[0], t[1], t[2], dict(opcoes), t[3], t[4]), trabalhos))
+        res = list(ex.map(lambda t: um_processo(exe, pasta, t), trabalhos))
     linhas = [l for _, _, ls in res for l in ls]
+    if nome_modo in ("rapido", "completo"):
+        for k in fluxos_sem_prova(linhas, casos):
+            linhas.append({"cenario": "todos", "caso": "bancada", "falhou": f"{k} não conferiu em cenário nenhum"})
     r = resumir(linhas, [(n, s) for n, s, _ in res], nome_modo, t_c, time.time() - t0)
     os.makedirs(RELATORIOS, exist_ok=True)
     base = os.path.join(RELATORIOS, f"bancada-{nome_modo}-{carimbo}")
@@ -310,6 +335,15 @@ def rodar(cenarios, modo, opcoes, a, nome_modo, fatias_por=1):
         print(f"  RUIM {x['cenario']} | {x['caso']} | {x['o_que'][:200]}\n       {x['repetir']}")
     for p in r["problemas"][:8]:
         print(f"  tela {p['tipo']} {p['onde'][-60:]} \"{p['texto'][:50]}\" ({p['vezes']}x em {len(p['cenarios'])} cenários)")
+    por_cen = {}
+    for t, (_, s, _) in zip(trabalhos, res):
+        por_cen[t["cenario"]["nome"]] = por_cen.get(t["cenario"]["nome"], 0) + s
+    print("  tempo somado: " + ", ".join(f"{c} {s:.0f} s" for c, s in por_cen.items()) + "; mais lentos: "
+          + ", ".join(f"{' '.join(t['casos'][:1]) or n} {s:.0f} s" for t, (n, s, _) in
+                      sorted(zip(trabalhos, res), key=lambda x: -x[1][1])[:4]))
+    pulos = sorted({(l["caso"], l["pulou"]) for l in linhas if l.get("pulou")})
+    if pulos and nome_modo == "varrer":
+        print("  não se aplicam ao cenário: " + "; ".join(f"{k} ({m})" for k, m in pulos))
     print(f"relatório: {base}.html")
     return 1 if graves else 0
 
@@ -584,7 +618,6 @@ def principal():
     ap.add_argument("--cenario", action="append")
     ap.add_argument("--filtro", default="")
     ap.add_argument("--explorar", type=int)
-    ap.add_argument("--fatias", type=int, default=1, help="varrer: divide os casos entre N processos")
     ap.add_argument("--semente", type=int)
     ap.add_argument("--passos", type=int)
     ap.add_argument("--juntos", type=int, default=max(2, (os.cpu_count() or 4) - 2))
@@ -624,13 +657,12 @@ def principal():
     if a.modo == "galeria":
         return cmd_galeria(a)
     if a.modo == "rapido":
-        # um cenário explora (clica em até 3 elementos por caso); os outros só olham. Fatiado em 8: os fluxos
-        # `dialogos_N` são os mais longos e caem um em cada fatia
+        # um cenário explora (clica em até 3 elementos por caso); os outros só olham
         lista = [(RAPIDO[0][0], {"explorar": 3})] + RAPIDO[1:] + RAPIDO_ALEATORIO
-        return rodar(lista, "varrer", base, a, "rapido", fatias_por=8)
+        return rodar(lista, "varrer", base, a, "rapido")
     if a.modo == "completo":
         return rodar(COMPLETO + COMPLETO_ALEATORIO, "varrer", {**base, "explorar": 10, "quadros": 10}, a,
-                     "completo", fatias_por=4)
+                     "completo")
     t = todos()
     escolhidos = []
     for n in a.cenario or ["padrao"]:
@@ -647,10 +679,10 @@ def principal():
         if a.explorar is not None:
             e["explorar"] = a.explorar
         escolhidos.append((c, e))
-    opcoes = {**base, "filtro": a.filtro}
+    opcoes = dict(base)
     if a.arvores:
         opcoes["arvores"] = os.path.join(TMP, "arvores")
-    return rodar(escolhidos, "varrer", opcoes, a, a.modo, fatias_por=a.fatias)
+    return rodar(escolhidos, "varrer", opcoes, a, a.modo)
 
 
 if __name__ == "__main__":

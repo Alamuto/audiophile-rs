@@ -155,6 +155,26 @@ pub fn verificador(b: &mut Bancada) -> Result<Option<String>, String> {
     r
 }
 
+/// A página falsa dos testes com mais `n` vídeos (cópias do primeiro, com outro id e outro título).
+fn pagina_com_mais(n: usize) -> Result<String, String> {
+    const PAGINA: &str = include_str!("../../../core-meta/testes/youtube_pagina.html");
+    const VIDEO: &str = "{\"lockupViewModel\"";
+    let ini = PAGINA.find(VIDEO).ok_or("a página falsa mudou de formato")?;
+    let fim = PAGINA[ini + 1..]
+        .find(VIDEO)
+        .map(|f| ini + 1 + f)
+        .ok_or("a página falsa só tem um vídeo")?;
+    let video = &PAGINA[ini..fim];
+    let mais: String = (0..n)
+        .map(|i| {
+            video
+                .replace("vid00000001", &format!("vidmais000{i}"))
+                .replace("Manhã", &format!("Canção {i}"))
+        })
+        .collect();
+    Ok(format!("{}{mais}{}", &PAGINA[..ini], &PAGINA[ini..]))
+}
+
 /// Põe em dúvida as primeiras que faltam da playlist trazida; devolve os IDs do que há para conferir.
 fn por_duvidas(me: &mut app::Casca) -> Vec<i64> {
     const N: usize = 6;
@@ -203,7 +223,11 @@ pub fn captura(me: &mut app::Casca, qual: &str, w: &mut gpui_kit::Window, cx: &m
 /// Ctrl Z), e "Ficar com as sugeridas" com uma pergunta só, também desfeita.
 pub fn duvidas(b: &mut Bancada) -> Result<Option<String>, String> {
     fechar_dialogo(b);
-    b.com_casca(|me, w, cx| me.abrir_para_captura_agora("youtube_andamento", w, cx));
+    // a página falsa só tem três vídeos: mais cinco, para sobrar dúvida depois de três respostas
+    let mut arq = std::path::PathBuf::new();
+    b.com_casca(|me, _, _| arq = me.motor.locais().dados.join("bancada-duvidas.html"));
+    std::fs::write(&arq, pagina_com_mais(5)?).map_err(|e| e.to_string())?;
+    b.abrir(&format!("youtube_andamento:{}", arq.display()));
     b.quadros(6);
     let mut ids = Vec::new();
     let mut playlist = None;
@@ -217,7 +241,10 @@ pub fn duvidas(b: &mut Bancada) -> Result<Option<String>, String> {
             .map(|p| p.id);
     });
     let Some(pl) = playlist.filter(|_| ids.len() >= 4) else {
-        return Ok(Some(format!("sem biblioteca ou sem dúvidas bastantes ({})", ids.len())));
+        return Err(format!(
+            "a playlist trazida devia ter dúvidas bastantes, tem {}",
+            ids.len()
+        ));
     };
     let total = ids.len();
     let faixas = |b: &mut Bancada| {

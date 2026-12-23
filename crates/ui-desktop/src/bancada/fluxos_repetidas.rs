@@ -174,7 +174,7 @@ fn abertos(b: &mut Bancada) -> Vec<(i64, i64)> {
 
 fn sem_dialogo(b: &mut Bancada, quando: &str) -> Result<(), String> {
     let mut aberto = false;
-    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some());
+    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some() && !me.listas.dialogo_fechando);
     if aberto {
         return Err(format!("abriu um diálogo {quando}"));
     }
@@ -192,6 +192,23 @@ fn esperar(b: &mut Bancada) -> Result<(), String> {
         }
     }
     Err("a fila das repetidas não terminou".into())
+}
+
+/// Depois de desfazer: a fila vazia e a coleção relida (um grupo só volta à lista com as faixas dele de volta na
+/// coleção, 0,8 s de relógio de verdade depois da última escolha).
+fn assentar(b: &mut Bancada) -> Result<(), String> {
+    esperar(b)?;
+    let ate = std::time::Instant::now() + std::time::Duration::from_secs(30);
+    while std::time::Instant::now() < ate {
+        b.quadro();
+        let mut falta = true;
+        b.com_casca(|me, _, _| falta = me.repetidas_ui.vai_reler() || me.carregando);
+        if !falta {
+            return Ok(());
+        }
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    Err("a coleção não foi relida depois de desfazer".into())
 }
 
 fn iguais(antes: &Retrato, agora: &Retrato) -> Result<(), String> {
@@ -256,7 +273,7 @@ pub fn fila(b: &mut Bancada) -> Result<Option<String>, String> {
         }
         // o aviso traz o Desfazer da última; o resto por Ctrl Z
         clicar_visivel(b, "aviso_desfazer")?;
-        esperar(b)?;
+        assentar(b)?;
         if abertos(b).len() != GRUPOS - 11 {
             return Err("o Desfazer do aviso devia devolver um grupo".into());
         }
@@ -265,8 +282,11 @@ pub fn fila(b: &mut Bancada) -> Result<Option<String>, String> {
                 teclas: "ctrl-z".into(),
             })?;
         }
-        esperar(b)?;
+        assentar(b)?;
         sem_dialogo(b, "ao desfazer")?;
+        if abertos(b) != v {
+            return Err("desfazer tudo devia devolver os grupos na mesma ordem".into());
+        }
         iguais(&antes, &retrato(b, pasta))
     })
 }
@@ -338,9 +358,12 @@ pub fn teclado(b: &mut Bancada) -> Result<Option<String>, String> {
         for _ in 0..6 {
             tecla(b, "ctrl-z")?;
         }
-        esperar(b)?;
-        if abertos(b) != v {
-            return Err("desfazer devia devolver os grupos na mesma ordem".into());
+        assentar(b)?;
+        let agora = abertos(b);
+        if agora != v {
+            return Err(format!(
+                "desfazer devia devolver os grupos na mesma ordem:\nantes {v:?}\nagora {agora:?}"
+            ));
         }
         iguais(&antes, &retrato(b, pasta))
     })

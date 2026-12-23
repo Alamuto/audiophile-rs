@@ -391,10 +391,6 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
     let fatia = qual.strip_prefix("dialogos_").and_then(|n| n.parse::<usize>().ok());
     let mut faixas = 0;
     b.com_casca(|me, _, _| faixas = me.colecao.as_ref().map_or(0, |c| c.faixas.len()));
-    // os gestos não dependem do tamanho da coleção: numa enorme (ou sem nenhuma, num núcleo só) só demorariam
-    if fatia.is_some() && !(1..=10_000).contains(&faixas) {
-        return Ok(Some("os gestos rodam nos cenários com até 10 mil faixas".into()));
-    }
     let (mut buscava, mut preparo) = ((false, false), Ok(()));
     b.com_casca(|me, _, _| {
         let s = me.motor.config().servicos;

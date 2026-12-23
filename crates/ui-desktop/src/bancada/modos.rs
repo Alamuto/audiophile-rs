@@ -10,7 +10,7 @@ use crate::app::Tela;
 
 pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
     for (i, caso) in super::casos().into_iter().enumerate() {
-        if i < p.desde || !p.filtro.split('|').any(|f| caso.contains(f)) || i % p.fatias.max(1) != p.fatia {
+        if !p.casos.is_empty() && !p.casos.contains(&caso) {
             continue;
         }
         *CASO.lock().unwrap_or_else(|p| p.into_inner()) = format!("{i}:{caso}");
@@ -28,7 +28,7 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
         if let Some(k) = caso.strip_prefix("fluxo:") {
             b.ir(Tela::Inicio);
             b.quadros_ms.clear();
-            let r = super::fluxos::rodar(b, k);
+            let r = super::fluxos::rodar(b, k, p);
             b.quadros(2);
             let arv = b.arvore();
             let extra = match r {

@@ -15,7 +15,12 @@ pub(super) fn limitar_maquina(c: &Cenario) {
             let mascara = if c.nucleos >= usize::BITS as usize {
                 usize::MAX
             } else {
-                (1usize << c.nucleos) - 1
+                // cada processo nos seus núcleos: todos no primeiro mediriam a fila, não o computador simulado
+                let ha = std::thread::available_parallelism()
+                    .map_or(1, |n| n.get())
+                    .min(usize::BITS as usize);
+                let folga = ha.saturating_sub(c.nucleos) + 1;
+                ((1usize << c.nucleos) - 1) << (std::process::id() as usize / 4 % folga)
             };
             let _ = SetProcessAffinityMask(GetCurrentProcess(), mascara);
         }
