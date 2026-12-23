@@ -428,6 +428,7 @@ pub fn rodar(argv: &[String]) -> ExitCode {
         playlists: a.playlists,
         recursivo: !a.no_recursive,
         orfaos: if a.prune { Orfaos::Apagar } else { Orfaos::Ignorar },
+        ..Ajustes::default()
     };
     let extensoes: Vec<String> = match &a.ext {
         Some(e) => e

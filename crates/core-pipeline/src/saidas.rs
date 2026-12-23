@@ -139,16 +139,17 @@ pub fn fontes(colecao: &Path) -> Vec<PathBuf> {
 
 /// A origem tem perdas, pela extensão (o `.m4a` pode ser ALAC: conta como sem perdas até abrir).
 fn com_perdas(p: &Path) -> bool {
-    matches!(
-        extensao(p).as_str(),
-        "mp3" | "aac" | "ogg" | "oga" | "opus" | "wma"
-    )
+    matches!(extensao(p).as_str(), "mp3" | "aac" | "ogg" | "oga" | "opus" | "wma")
 }
 
 /// Bits por segundo que a saída deve ter, quando a qualidade diz.
 fn bits_por_segundo(op: &Opcoes) -> Option<u64> {
     let f: &Formato = op.formato;
-    if let Some(t) = op.taxa.as_deref().or(if op.qualidade.is_none() { f.taxa_padrao } else { None }) {
+    if let Some(t) = op
+        .taxa
+        .as_deref()
+        .or(if op.qualidade.is_none() { f.taxa_padrao } else { None })
+    {
         return formatos::taxa_bits(t).and_then(|b| u64::try_from(b).ok());
     }
     if f.nome == "mp3" {
@@ -197,7 +198,12 @@ mod testes {
     #[test]
     fn as_fontes_deixam_de_fora_o_que_saiu_da_colecao() {
         let t = Tmp::new("sai-fontes");
-        for r in ["A/1.flac", "_quarentena/X/1.flac", "_substituidos/2020/1.flac", ".audiophile-lixeira/9/1.flac"] {
+        for r in [
+            "A/1.flac",
+            "_quarentena/X/1.flac",
+            "_substituidos/2020/1.flac",
+            ".audiophile-lixeira/9/1.flac",
+        ] {
             flac(&t.0.join(r), 0.2);
         }
         assert_eq!(fontes(&t.0), [t.0.join("A").join("1.flac")]);
@@ -243,7 +249,10 @@ mod testes {
         assert_eq!((r.ok, r.falhas), (1, 1));
         assert!(dst.join("A/1.flac").is_file() && !dst.join("A/1.opus").exists());
         assert_eq!(std::fs::read(dst.join("A/2.flac")).unwrap(), b"da pessoa");
-        assert!(dst.join("A/2.opus").is_file(), "a que não coube no lugar fica como estava");
+        assert!(
+            dst.join("A/2.opus").is_file(),
+            "a que não coube no lugar fica como estava"
+        );
     }
 
     #[test]
@@ -256,7 +265,10 @@ mod testes {
         // na mesma pasta e do mesmo álbum, com o volume já medido por outro programa
         let dela = dst.join("D/9.flac");
         let mut com_rg = tags("Nove").to_vec();
-        com_rg.extend([("REPLAYGAIN_TRACK_GAIN", "-3.00 dB"), ("REPLAYGAIN_TRACK_PEAK", "0.500000")]);
+        com_rg.extend([
+            ("REPLAYGAIN_TRACK_GAIN", "-3.00 dB"),
+            ("REPLAYGAIN_TRACK_PEAK", "0.500000"),
+        ]);
         gravar_flac(&dela, &amostras, &com_rg);
         let antes = std::fs::read(&dela).unwrap();
         let r = lote_(&col, &saida(&dst, "flac", ""), false);
@@ -272,8 +284,14 @@ mod testes {
     fn estimativas() {
         let s = |f: &str, q: &str| opcoes(&saida(Path::new("x"), f, q), false).unwrap();
         // 4 minutos a 320k: 9,6 MB e a capa
-        assert_eq!(estimar(&s("mp3", "320k"), Path::new("a.flac"), 30_000_000, 240_000), 9_900_000);
-        assert_eq!(estimar(&s("mp3", "320k"), Path::new("a.ogg"), 5_000_000, 240_000), 5_000_000);
+        assert_eq!(
+            estimar(&s("mp3", "320k"), Path::new("a.flac"), 30_000_000, 240_000),
+            9_900_000
+        );
+        assert_eq!(
+            estimar(&s("mp3", "320k"), Path::new("a.ogg"), 5_000_000, 240_000),
+            5_000_000
+        );
         assert!(estimar(&s("mp3", "V0"), Path::new("a.flac"), 30_000_000, 240_000) < 8_000_000);
         assert_eq!(estimar(&s("flac", ""), Path::new("a.flac"), 30_000_000, 0), 30_000_000);
     }

@@ -239,12 +239,13 @@ fn pos_processar(
                 .map(|r| r.destino.clone())
                 .collect();
             // só nas saídas do registro: a pasta pode ter músicas da pessoa
-            let nossas: HashMap<String, PathBuf> = manifesto
-                .entradas()
-                .into_iter()
-                .map(|(o, d)| (chave(&d), o))
-                .collect();
-            let nossa = |p: &Path| nossas.get(&chave(p)).is_some_and(|o| !aj.so_intactas || manifesto.saida_intacta(o));
+            let nossas: HashMap<String, PathBuf> =
+                manifesto.entradas().into_iter().map(|(o, d)| (chave(&d), o)).collect();
+            let nossa = |p: &Path| {
+                nossas
+                    .get(&chave(p))
+                    .is_some_and(|o| !aj.so_intactas || manifesto.saida_intacta(o))
+            };
             let regravadas;
             (resumo.albuns_replaygain, regravadas) = sonoridade::aplicar_album_em(&novas, &nossa, cancelar);
             for p in regravadas {

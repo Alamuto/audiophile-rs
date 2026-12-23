@@ -6,8 +6,8 @@
 //! - [`Motor::spotify_completar`] roda depois de cada varredura: o que chegou entra nas listas;
 //! - [`Motor::spotify_lote`] é chamado pela linha da esteira e faz os pedidos, com limite por dia.
 
-mod casar;
-mod ler;
+pub(crate) mod casar;
+pub(crate) mod ler;
 pub mod youtube;
 
 use std::collections::{HashMap, HashSet};
