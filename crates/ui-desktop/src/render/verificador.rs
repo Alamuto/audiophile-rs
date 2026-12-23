@@ -54,7 +54,10 @@ impl Casca {
         let modo = self.verificador.modo;
         let modos = self.segmentos(
             "verif_modo",
-            &[("library", "Minha coleção"), ("folder-open", "Arquivos")],
+            &[
+                ("library", tr_chave!("Minha coleção")),
+                ("folder-open", tr_chave!("Arquivos")),
+            ],
             usize::from(modo == Modo::Arquivos),
             120.0,
             vec![

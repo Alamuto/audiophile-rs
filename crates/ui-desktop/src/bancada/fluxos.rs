@@ -50,7 +50,9 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
     for rolou in 0..16 {
         let arv = b.arvore();
         let e = arv.achar(alvo)?.clone();
-        if e.coberto && e.visivel[2] > 0.0 {
+        // só a beirada à vista, com outra coisa no meio dela: rolar resolve
+        let beirada = e.coberto && e.visivel[3] + 0.5 < e.area[3];
+        if e.coberto && e.visivel[2] > 0.0 && !beirada {
             let [x, y, w, h] = e.visivel;
             let (cx, cy) = (x + w / 2., y + h / 2.);
             let por_cima = arv
@@ -67,7 +69,7 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
                 e.nome, e.visivel
             ));
         }
-        if e.visivel[2] > 0.0 && e.visivel[3] > 0.0 {
+        if e.visivel[2] > 0.0 && e.visivel[3] > 0.0 && !beirada {
             // o nome é estável; o `#n` muda a cada árvore
             let nome = if e.nome.is_empty() {
                 alvo.to_owned()
@@ -109,8 +111,15 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
 
 /// Roda o fluxo `qual`. `Ok(None)`: conferiu; `Ok(Some(motivo))`: não se aplica ao cenário (sem biblioteca).
 pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
-    // o quadro do tutorial que uma captura deixou aberto cobre a página na janela mínima
-    b.com_casca(|me, _, _| me.guia = crate::guia_ui::GuiaUi::novo(&me.motor));
+    // o que uma captura pode ter deixado: o quadro do tutorial e as boas-vindas cobrem a página, e a tela do Spotify
+    // fica no meio de uma importação
+    b.com_casca(|me, _, _| {
+        me.guia = crate::guia_ui::GuiaUi::novo(&me.motor);
+        me.boas_vindas = None;
+        me.boas_vindas_fechando = false;
+        me.spotify.previa = None;
+        (me.spotify.outro, me.spotify.youtube) = (true, false);
+    });
     match qual {
         "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
         "pop_baixar" => baixar_popular(b),
