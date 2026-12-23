@@ -1,7 +1,8 @@
-//! As regras do tutorial (AFAZERES §4): cinco passos que se marcam sozinhos com o que o app vê.
+//! As regras do tutorial: três passos que se marcam sozinhos com o que o app vê. A meta é a primeira música tocando;
+//! o resto (Spotify, Soulseek, plugins, Esteira) se aprende onde se usa, numa dica curta na primeira visita.
 //!
-//! Quase tudo sai de dados que já existem (o que veio do Spotify, os pedidos, os aparelhos). Só se guarda o que é
-//! um acontecimento e não deixa rastro: a rede ter respondido à conta, a primeira música baixada ter tocado.
+//! Quase tudo sai de dados que já existem (as faixas da coleção, o que tocou, os aparelhos). Só se guarda o que é
+//! um acontecimento e não deixa rastro.
 
 use std::path::PathBuf;
 
@@ -9,29 +10,23 @@ use serde::{Deserialize, Serialize};
 
 use crate::{Motor, Res};
 
-/// Quanto tempo depois do "Agora não" o lembrete aparece no Início.
+/// Quanto tempo depois do convite o lembrete aparece no Início.
 pub const DIAS_LEMBRETE: i64 = 3;
 /// A chave em `esteira_meta` (o banco guarda; nada vai para o `config.toml`).
 const META: &str = "guia";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Passo {
-    Spotify,
-    /// De onde a música vem: um plugin que baixa, ou a conta do Soulseek.
-    Conta,
-    Compartilhar,
-    Baixar,
+    /// Ter música na coleção: escolher a pasta, ou baixar a primeira (plugin ou Soulseek).
+    Musica,
+    /// Tocar uma música.
+    Tocar,
+    /// Levar a coleção para o celular (dá para pular).
     Celular,
 }
 
 impl Passo {
-    pub const TODOS: [Passo; 5] = [
-        Passo::Spotify,
-        Passo::Conta,
-        Passo::Baixar,
-        Passo::Compartilhar,
-        Passo::Celular,
-    ];
+    pub const TODOS: [Passo; 3] = [Passo::Musica, Passo::Tocar, Passo::Celular];
 }
 
 /// O que fica guardado entre uma abertura e outra.
@@ -44,18 +39,19 @@ pub struct Marcas {
     pub lembrete_visto: bool,
     /// A conta do Soulseek que já recebeu resposta de uma busca. Trocou de conta, vale de novo.
     pub respondeu_para: String,
-    /// Já houve arquivo compartilhado: vale enquanto a pasta não é lida nesta sessão.
+    /// Já houve arquivo compartilhado (de versões antigas; fica para não perder o que estava guardado).
     pub compartilhou: bool,
-    /// Uma música baixada pelo app já tocou (a música pode sair da coleção depois).
+    /// Uma música baixada pelo app já tocou.
     pub tocou: bool,
-    /// A pessoa disse que não precisa baixar agora (quem só quer tocar o que já tem).
+    /// Alguma música já tocou neste app.
+    pub ouviu: bool,
     pub baixar_pulado: bool,
     /// A pessoa disse que não usa o celular com o app.
     pub celular_pulado: bool,
-    /// A pessoa disse que não quer o Soulseek: sem conta, compartilhar e baixar também ficam de lado.
     pub conta_pulada: bool,
-    /// A pessoa deixou o compartilhar para depois.
     pub compartilhar_pulado: bool,
+    /// As abas cuja dica da primeira visita já apareceu.
+    pub dicas: Vec<String>,
 }
 
 /// O que a última tentativa de usar a conta mostrou, nesta sessão.
@@ -73,14 +69,13 @@ pub enum Sinal {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Fatos {
     pub spotify_trouxe: bool,
-    pub spotify_pulado: bool,
-    /// O nome da conta, com a senha guardada; vazio sem conta.
+    /// O nome da conta do Soulseek, com a senha guardada; vazio sem conta.
     pub conta: String,
     pub sinal: Sinal,
-    /// Há pasta escolhida para compartilhar.
+    /// Há pasta da coleção escolhida.
     pub tem_pasta: bool,
-    /// Arquivos compartilhados agora; `None` enquanto as pastas não foram lidas.
-    pub compartilhados: Option<u32>,
+    /// A coleção ainda está sendo lida.
+    pub lendo: bool,
     pub do_banco: DoBanco,
     pub marcas: Marcas,
 }
@@ -89,9 +84,11 @@ pub struct Fatos {
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct DoBanco {
     pub baixadas: core_store::guia::Baixadas,
+    /// Faixas na coleção, uma delas para tocar agora, e se alguma já tocou.
+    pub colecao: core_store::guia::Colecao,
     pub pareados: usize,
     pub sincronizados: usize,
-    /// A pasta da coleção (ou todas as compartilhadas) não está onde devia: apagada, movida, pen drive fora.
+    /// A pasta da coleção não está onde devia: apagada, movida, pen drive fora.
     pub pasta_sumida: Option<PathBuf>,
     /// Há um plugin de baixar ligado.
     pub plugins: bool,
@@ -117,50 +114,35 @@ impl Fatos {
     pub fn situacao(&self, p: Passo) -> Situacao {
         use Situacao::*;
         match p {
-            Passo::Spotify if self.spotify_trouxe => Feito,
-            Passo::Spotify if self.spotify_pulado => Pulado,
-            Passo::Spotify => Falta,
-            Passo::Conta if self.conta_provada() => Feito,
-            Passo::Conta if self.conta.is_empty() && self.do_banco.plugins => Feito,
-            Passo::Conta if self.marcas.conta_pulada => Pulado,
-            Passo::Conta if !self.conta.is_empty() && self.sinal != Sinal::Nenhum => Atencao,
-            Passo::Conta => Falta,
-            Passo::Compartilhar if self.sem_soulseek() || self.marcas.compartilhar_pulado => Pulado,
-            // a pasta escolhida sumiu: dizer "está vazia, e tudo bem" enganaria
-            Passo::Compartilhar if self.tem_pasta && self.do_banco.pasta_sumida.is_some() => Atencao,
-            // uma pasta vazia também vale: o que chegar nela passa a ser compartilhado (quem começa sem música
-            // não tem o que mostrar ainda, e não pode ficar parado aqui)
-            Passo::Compartilhar => match self.compartilhados {
-                Some(n) if n > 0 || self.tem_pasta => Feito,
-                None if self.tem_pasta && self.marcas.compartilhou => Feito,
-                _ => Falta,
-            },
-            Passo::Baixar if self.marcas.tocou || self.do_banco.baixadas.tocou => Feito,
-            Passo::Baixar if self.marcas.baixar_pulado || self.sem_fonte() => Pulado,
-            Passo::Baixar => Falta,
-            Passo::Celular if self.do_banco.sincronizados > 0 => Feito,
+            // a pasta sumiu: as faixas do banco não tocam, e dizer "pronto" enganaria
+            Passo::Musica if self.tem_pasta && self.do_banco.pasta_sumida.is_some() => Atencao,
+            Passo::Musica if self.do_banco.colecao.faixas > 0 => Feito,
+            Passo::Musica => Falta,
+            Passo::Tocar if self.ouviu() => Feito,
+            Passo::Tocar => Falta,
+            Passo::Celular if self.do_banco.pareados > 0 || self.do_banco.sincronizados > 0 => Feito,
             Passo::Celular if self.marcas.celular_pulado => Pulado,
             Passo::Celular => Falta,
         }
     }
 
+    /// Alguma música já tocou (aqui ou num aparelho).
+    pub fn ouviu(&self) -> bool {
+        self.marcas.ouviu || self.marcas.tocou || self.do_banco.colecao.tocou || self.do_banco.baixadas.tocou
+    }
+
     /// A rede já respondeu a esta conta, e nada nesta sessão diz o contrário.
-    fn conta_provada(&self) -> bool {
+    pub fn conta_provada(&self) -> bool {
         !self.conta.is_empty()
             && self.sinal == Sinal::Nenhum
             && (self.marcas.respondeu_para == self.conta
-                // quem já baixava antes do tutorial existir: música que chegou prova que a rede respondia
+                // quem já baixava antes: música que chegou prova que a rede respondia
                 || self.marcas.respondeu_para.is_empty() && self.do_banco.baixadas.pedidos > 0)
     }
 
-    /// Não há conta, e a pessoa não quer ou não precisa do Soulseek: o que só serve para ele não se cobra.
-    pub fn sem_soulseek(&self) -> bool {
-        self.conta.is_empty() && (self.marcas.conta_pulada || self.do_banco.plugins)
-    }
-
-    /// Nem plugin, nem Soulseek: não há de onde baixar.
-    pub fn sem_fonte(&self) -> bool {
-        self.sem_soulseek() && !self.do_banco.plugins
+    /// Há de onde baixar: um plugin, ou a conta do Soulseek.
+    pub fn tem_fonte(&self) -> bool {
+        self.do_banco.plugins || !self.conta.is_empty()
     }
 
     pub fn resolvidos(&self) -> usize {
@@ -185,25 +167,21 @@ impl Fatos {
             .find(|q| !self.situacao(*q).resolvido())
     }
 
-    /// O lembrete do Início: uma vez, alguns dias depois do convite, e só se falta algo além do Spotify (quem usa o
-    /// app e nunca quis trazer nada de lá não precisa ouvir de novo).
+    /// O lembrete do Início: uma vez, alguns dias depois do convite, e só se a primeira música ainda não tocou (o
+    /// celular é opcional e não é cobrado).
     pub fn lembrar(&self, agora: i64) -> bool {
         let m = &self.marcas;
         !m.lembrete_visto
             && m.convite_em > 0
             && agora - m.convite_em >= DIAS_LEMBRETE * 86_400
-            && Passo::TODOS
-                .into_iter()
-                .any(|p| p != Passo::Spotify && !self.situacao(p).resolvido())
+            && !self.situacao(Passo::Tocar).resolvido()
     }
 
     /// Os acontecimentos que acabaram de ser provados e ainda não estão nas marcas.
     pub fn marcas_novas(&self) -> Option<Marcas> {
         let mut m = self.marcas.clone();
         m.tocou |= self.do_banco.baixadas.tocou;
-        if self.compartilhados.is_some() {
-            m.compartilhou = self.tem_pasta;
-        }
+        m.ouviu |= self.do_banco.colecao.tocou || m.tocou;
         (m != self.marcas).then_some(m)
     }
 }
@@ -230,6 +208,7 @@ impl Motor {
             let (pareados, sincronizados) = b.aparelhos_sincronizados()?;
             Ok(DoBanco {
                 baixadas: b.baixadas_pelo_app()?,
+                colecao: b.guia_colecao()?,
                 pareados,
                 sincronizados,
                 pasta_sumida,
@@ -263,242 +242,110 @@ mod testes {
 
     const DIA: i64 = 86_400;
 
-    fn com_conta() -> Fatos {
+    fn com_musica(n: usize) -> Fatos {
         Fatos {
-            conta: "ouvinte".into(),
-            ..Default::default()
-        }
-    }
-
-    fn antigo() -> Fatos {
-        Fatos {
-            spotify_trouxe: true,
-            conta: "ouvinte".into(),
             tem_pasta: true,
-            compartilhados: Some(120),
             do_banco: DoBanco {
-                baixadas: core_store::guia::Baixadas {
-                    pedidos: 9,
-                    tocou: true,
-                    uma: None,
+                colecao: core_store::guia::Colecao {
+                    faixas: n,
+                    uma: (n > 0).then_some(1),
+                    tocou: false,
                 },
-                pareados: 1,
-                sincronizados: 1,
-                pasta_sumida: None,
-                plugins: false,
+                ..Default::default()
             },
             ..Default::default()
         }
     }
 
     #[test]
-    fn perfil_novo_comeca_do_zero() {
+    fn perfil_novo_comeca_pela_musica() {
         let f = Fatos::default();
         assert_eq!(f.resolvidos(), 0);
-        assert_eq!(f.proximo(), Some(Passo::Spotify));
+        assert_eq!(f.proximo(), Some(Passo::Musica));
         assert!(Passo::TODOS.iter().all(|p| f.situacao(*p) == Falta));
+        assert!(!f.tem_fonte());
     }
 
     #[test]
-    fn spotify_pulado_nao_segura_o_tutorial() {
-        let mut f = antigo();
-        f.spotify_trouxe = false;
-        assert!(!f.completo());
-        f.spotify_pulado = true;
-        assert_eq!(f.situacao(Passo::Spotify), Pulado);
-        assert!(f.completo());
-        // pulou e trouxe depois: é feito, não pulado
-        f.spotify_trouxe = true;
-        assert_eq!(f.situacao(Passo::Spotify), Feito);
+    fn quem_tem_pasta_pula_direto_para_tocar() {
+        let f = com_musica(3);
+        assert_eq!(f.situacao(Passo::Musica), Feito);
+        assert_eq!(f.proximo(), Some(Passo::Tocar));
     }
 
     #[test]
-    fn conta_so_com_resposta_da_rede() {
-        // o caso do amigo: a conta entrou, ninguém respondeu
-        let mut f = com_conta();
-        assert_eq!(f.situacao(Passo::Conta), Falta);
-        f.sinal = Sinal::SemResposta;
-        assert_eq!(f.situacao(Passo::Conta), Atencao);
-        f.sinal = Sinal::Nenhum;
-        f.marcas.respondeu_para = "ouvinte".into();
-        assert_eq!(f.situacao(Passo::Conta), Feito);
-        // parou de responder depois: avisa, em vez de repetir a marca velha
-        f.sinal = Sinal::SemResposta;
-        assert_eq!(f.situacao(Passo::Conta), Atencao);
-        f.sinal = Sinal::Recusada;
-        assert_eq!(f.situacao(Passo::Conta), Atencao);
-        // outra conta, ou nenhuma
-        f.sinal = Sinal::Nenhum;
-        f.conta = "outra".into();
-        assert_eq!(f.situacao(Passo::Conta), Falta);
-        f.conta.clear();
-        assert_eq!(f.situacao(Passo::Conta), Falta);
-    }
-
-    #[test]
-    fn compartilhar_precisa_de_pasta_lida_mesmo_vazia() {
-        let mut f = com_conta();
-        f.compartilhados = Some(0);
-        assert_eq!(f.situacao(Passo::Compartilhar), Falta);
-        // quem chega sem música escolhe a pasta da coleção vazia: vale, e fica valendo
-        f.tem_pasta = true;
-        assert_eq!(f.situacao(Passo::Compartilhar), Feito);
-        assert!(f.marcas_novas().unwrap().compartilhou);
-        // a pasta ainda não foi lida nesta sessão: só vale se já foi antes
-        f.compartilhados = None;
-        assert_eq!(f.situacao(Passo::Compartilhar), Falta);
-        f.marcas.compartilhou = true;
-        assert_eq!(f.situacao(Passo::Compartilhar), Feito);
-        f.tem_pasta = false;
-        assert_eq!(f.situacao(Passo::Compartilhar), Falta);
-        f.tem_pasta = true;
-        f.compartilhados = Some(1);
-        assert_eq!(f.situacao(Passo::Compartilhar), Feito);
-    }
-
-    #[test]
-    fn download_e_celular() {
-        let mut f = com_conta();
-        f.do_banco.baixadas.pedidos = 1;
-        assert_eq!(f.situacao(Passo::Baixar), Falta);
-        f.do_banco.baixadas.tocou = true;
-        assert_eq!(f.situacao(Passo::Baixar), Feito);
-        // o acontecimento fica, mesmo se a música sair da coleção
-        f.marcas = f.marcas_novas().unwrap();
-        f.do_banco.baixadas = Default::default();
-        assert_eq!(f.situacao(Passo::Baixar), Feito);
-        assert_eq!(f.marcas_novas(), None);
-
-        f.do_banco.pareados = 1;
-        assert_eq!(f.situacao(Passo::Celular), Falta);
-        f.do_banco.sincronizados = 1;
-        assert_eq!(f.situacao(Passo::Celular), Feito);
-    }
-
-    #[test]
-    fn quem_chega_sem_nada_termina_sem_beco() {
-        // sem música, sem Spotify, sem celular: cada passo tem saída, e pular só vale quando a pessoa diz
-        let mut f = com_conta();
-        f.spotify_pulado = true;
-        f.marcas.respondeu_para = "ouvinte".into();
-        f.tem_pasta = true;
-        f.compartilhados = Some(0);
-        assert_eq!(f.proximo(), Some(Passo::Baixar));
-        f.marcas.baixar_pulado = true;
-        assert_eq!(f.situacao(Passo::Baixar), Pulado);
+    fn tocar_qualquer_musica_fecha_o_passo() {
+        let mut f = com_musica(3);
+        f.do_banco.colecao.tocou = true;
+        assert_eq!(f.situacao(Passo::Tocar), Feito);
+        assert!(f.marcas_novas().is_some_and(|m| m.ouviu));
         assert_eq!(f.proximo(), Some(Passo::Celular));
-        f.marcas.celular_pulado = true;
-        assert!(f.completo());
-        assert!(!f.lembrar(100 * DIA));
-        // baixou e tocou depois: é feito, não pulado
-        f.do_banco.baixadas.tocou = true;
-        assert_eq!(f.situacao(Passo::Baixar), Feito);
     }
 
     #[test]
-    fn sem_soulseek_o_tutorial_termina() {
-        // quem só quer tocar o que já tem: recusar a conta resolve os três passos que dependem dela
-        let mut f = Fatos {
-            spotify_pulado: true,
-            ..Default::default()
-        };
-        f.marcas.conta_pulada = true;
-        for p in [Passo::Conta, Passo::Compartilhar, Passo::Baixar] {
-            assert_eq!(f.situacao(p), Pulado, "{p:?}");
-        }
-        f.marcas.celular_pulado = true;
-        assert!(f.completo());
-        // mudou de ideia: a conta que funciona é feita, e os outros voltam a valer
-        f.conta = "ouvinte".into();
-        assert_eq!(f.situacao(Passo::Baixar), Falta);
-        // com a conta criada e o servidor fora, pular continua valendo
-        f.sinal = Sinal::SemResposta;
-        assert_eq!(f.situacao(Passo::Conta), Pulado);
-        f.sinal = Sinal::Nenhum;
-        f.marcas.respondeu_para = "ouvinte".into();
-        assert_eq!(f.situacao(Passo::Conta), Feito);
-        // compartilhar sozinho também pode ficar para depois
-        f.marcas.compartilhar_pulado = true;
-        assert_eq!(f.situacao(Passo::Compartilhar), Pulado);
+    fn pasta_que_sumiu_pede_atencao() {
+        let mut f = com_musica(3);
+        f.do_banco.pasta_sumida = Some(PathBuf::from("E:\\musica"));
+        assert_eq!(f.situacao(Passo::Musica), Atencao);
+        assert_eq!(f.proximo(), Some(Passo::Musica));
     }
 
     #[test]
-    fn um_plugin_de_baixar_dispensa_o_soulseek() {
+    fn plugin_ou_conta_e_fonte() {
         let mut f = Fatos::default();
         f.do_banco.plugins = true;
-        assert_eq!(f.situacao(Passo::Conta), Feito);
-        assert_eq!(f.situacao(Passo::Compartilhar), Pulado);
-        assert_eq!(f.situacao(Passo::Baixar), Falta);
-        // quem também cria a conta volta a ver o que é dela
-        f.conta = "ouvinte".into();
-        assert_eq!(f.situacao(Passo::Conta), Falta);
-        assert_eq!(f.situacao(Passo::Compartilhar), Falta);
+        assert!(f.tem_fonte());
+        let f = Fatos {
+            conta: "ouvinte".into(),
+            ..Default::default()
+        };
+        assert!(f.tem_fonte());
+        assert!(!f.conta_provada());
     }
 
     #[test]
-    fn pasta_que_sumiu_nao_conta_como_vazia() {
-        let mut f = com_conta();
-        f.tem_pasta = true;
-        f.compartilhados = Some(0);
-        assert_eq!(f.situacao(Passo::Compartilhar), Feito);
-        f.do_banco.pasta_sumida = Some("E:/Musica".into());
-        assert_eq!(f.situacao(Passo::Compartilhar), Atencao);
-
-        let dir = std::env::temp_dir().join(format!("audiophile-guia-sumida-{}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let mut c = crate::config::Config::default();
-        assert_eq!(pasta_sumida(&c), None, "sem pasta escolhida não há o que sumir");
-        // pastas separadas (antes da 1.1.1): basta uma estar no lugar
-        let p = |c: &std::path::Path| slsk_client::config::Pasta {
-            nome: "M".into(),
-            caminho: c.into(),
-        };
-        c.soulseek.transferencias.compartilhadas = vec![p(&dir.join("nao_ha")), p(&dir)];
-        assert_eq!(pasta_sumida(&c), None);
-        c.soulseek.transferencias.compartilhadas.pop();
-        assert_eq!(pasta_sumida(&c), Some(dir.join("nao_ha")));
-        c.biblioteca.colecao = dir.clone();
-        assert_eq!(pasta_sumida(&c), None);
-        std::fs::remove_dir_all(&dir).unwrap();
-        assert_eq!(pasta_sumida(&c), Some(dir));
+    fn celular_pareado_ou_pulado() {
+        let mut f = com_musica(1);
+        f.marcas.ouviu = true;
+        assert!(!f.completo());
+        f.marcas.celular_pulado = true;
+        assert!(f.completo());
+        f.marcas.celular_pulado = false;
+        f.do_banco.pareados = 1;
+        assert_eq!(f.situacao(Passo::Celular), Feito);
+        assert!(f.completo());
     }
 
     #[test]
     fn o_seguinte_vem_depois_do_que_terminou() {
-        let mut f = com_conta();
-        f.marcas.respondeu_para = "ouvinte".into();
-        // o Spotify ficou para trás: terminar a conta leva ao download, não de volta a ele
-        assert_eq!(f.proximo(), Some(Passo::Spotify));
-        assert_eq!(f.proximo_depois(Passo::Conta), Some(Passo::Baixar));
-        // do último, dá a volta
-        assert_eq!(f.proximo_depois(Passo::Celular), Some(Passo::Spotify));
-        assert_eq!(antigo().proximo_depois(Passo::Conta), None);
+        let f = Fatos::default();
+        assert_eq!(f.proximo_depois(Passo::Musica), Some(Passo::Tocar));
+        assert_eq!(f.proximo_depois(Passo::Celular), Some(Passo::Musica));
     }
 
     #[test]
-    fn quem_ja_usa_o_app_aparece_feito_e_nao_e_lembrado() {
-        let mut f = antigo();
-        assert!(f.completo());
-        assert_eq!(f.proximo(), None);
-        f.marcas.convite_em = 1;
-        assert!(!f.lembrar(100 * DIA));
-        // só falta o Spotify: também não incomoda
-        f.spotify_trouxe = false;
-        assert!(!f.lembrar(100 * DIA));
-    }
-
-    #[test]
-    fn lembrete_uma_vez_dias_depois() {
-        let mut f = com_conta();
-        assert!(!f.lembrar(100 * DIA), "sem convite, sem lembrete");
-        f.marcas.convite_em = 10 * DIA;
-        assert!(!f.lembrar(10 * DIA + 60));
-        assert!(!f.lembrar(13 * DIA - 1));
-        assert!(f.lembrar(13 * DIA));
-        // o relógio do computador voltou
-        assert!(!f.lembrar(DIA));
+    fn lembrete_uma_vez_dias_depois_e_so_sem_musica_tocando() {
+        let mut f = Fatos::default();
+        f.marcas.convite_em = 1_000;
+        assert!(!f.lembrar(1_000 + DIA));
+        assert!(f.lembrar(1_000 + 3 * DIA));
         f.marcas.lembrete_visto = true;
-        assert!(!f.lembrar(400 * DIA));
+        assert!(!f.lembrar(1_000 + 9 * DIA));
+        let mut g = com_musica(2);
+        g.marcas.convite_em = 1_000;
+        g.marcas.ouviu = true;
+        assert!(!g.lembrar(1_000 + 9 * DIA), "o celular sozinho não é lembrado");
+    }
+
+    #[test]
+    fn marcas_antigas_ainda_se_leem() {
+        let m: Marcas = serde_json::from_str(r#"{"convite_em":5,"tocou":true,"conta_pulada":true}"#).unwrap();
+        assert_eq!(m.convite_em, 5);
+        let f = Fatos {
+            marcas: m,
+            ..com_musica(1)
+        };
+        assert_eq!(f.situacao(Passo::Tocar), Feito);
     }
 
     #[test]
@@ -507,15 +354,10 @@ mod testes {
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let m = Marcas {
-            convite_em: 7,
-            lembrete_visto: true,
-            respondeu_para: "ouvinte".into(),
-            compartilhou: true,
-            tocou: true,
-            baixar_pulado: true,
-            celular_pulado: false,
-            conta_pulada: false,
-            compartilhar_pulado: true,
+            convite_em: 42,
+            ouviu: true,
+            dicas: vec!["esteira".into()],
+            ..Default::default()
         };
         {
             let motor = Motor::abrir(Locais::em(&dir)).unwrap();
@@ -525,13 +367,6 @@ mod testes {
         }
         let motor = Motor::abrir(Locais::em(&dir)).unwrap();
         assert_eq!(motor.guia_marcas(), m);
-        let f = Fatos {
-            conta: "ouvinte".into(),
-            marcas: motor.guia_marcas(),
-            ..Default::default()
-        };
-        assert_eq!(f.situacao(Passo::Conta), Feito);
-        assert_eq!(f.situacao(Passo::Baixar), Feito);
         drop(motor);
         let _ = std::fs::remove_dir_all(&dir);
     }

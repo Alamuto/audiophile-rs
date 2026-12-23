@@ -196,7 +196,7 @@ impl Fundo {
     }
 
     fn atender(&mut self, p: Pedido) {
-        let c = self.motor.config().servicos;
+        let c = self.motor.config().servicos.clone();
         match p {
             Pedido::Letra(f) if c.baixar_letras => {
                 // o pedido da tela tenta mesmo depois de uma falha de rede
@@ -231,7 +231,7 @@ impl Fundo {
 
     /// Um item do trabalho de fundo, revezando entre letras, lançamentos, artistas e capas.
     fn um_passo(&mut self) -> Resultado {
-        let c = self.motor.config().servicos;
+        let c = self.motor.config().servicos.clone();
         let mut algum_pausado = false;
         for _ in 0..4 {
             self.vez = (self.vez + 1) % 4;
@@ -505,7 +505,7 @@ impl Fundo {
             return Resultado::Nada;
         }
         self.vistos.insert(format!("artista:{chave}"));
-        let idioma = self.motor.config().interface.idioma;
+        let idioma = self.motor.config().interface.idioma.clone();
         if let Ok(Some(a)) = self.motor.com_banco(|b| b.artista_info(&chave))
             && if a.achou {
                 // o resumo noutro idioma (a interface mudou) é buscado de novo, no máximo uma vez por dia

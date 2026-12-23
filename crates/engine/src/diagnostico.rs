@@ -160,6 +160,15 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
     z.start_file("resumo.json", op)?;
     z.write_all(limpo(&serde_json::to_string_pretty(&resumo).unwrap_or_default()).as_bytes())?;
 
+    let plugins: serde_json::Map<String, serde_json::Value> = motor
+        .plugins()
+        .para_relato()
+        .into_iter()
+        .map(|(n, t)| (n.to_owned(), t.into()))
+        .collect();
+    z.start_file("plugins.json", op)?;
+    z.write_all(limpo(&serde_json::to_string_pretty(&plugins).unwrap_or_default()).as_bytes())?;
+
     // a esteira (R4.7): os últimos pedidos, a última rodada da curadoria e o "PC acordado"
     let pedidos: Vec<serde_json::Value> = motor
         .pedidos(LIMITE_PEDIDOS)

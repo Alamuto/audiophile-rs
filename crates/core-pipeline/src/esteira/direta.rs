@@ -20,6 +20,9 @@ pub struct Encomenda {
     /// O que procurar: palavras, ou um link.
     pub consulta: String,
     pub faixa: bool,
+    /// Só os plugins (a troca das verificações da biblioteca): nada de identificar o link nas fontes abertas,
+    /// nem baixar do próprio site; o que os plugins não trouxerem fica sem resultado, nunca vai ao Soulseek.
+    pub so_plugins: bool,
 }
 
 /// Como vai uma encomenda.
@@ -89,6 +92,11 @@ pub fn vem_direto(p: &Pedido) -> bool {
     p.estado == Estado::Baixando && p.laudo.pointer("/direta/fonte").is_some() && !tentada(p)
 }
 
+/// O pedido só aceita os plugins (`so_plugins` no laudo, posto pelas verificações da biblioteca).
+pub fn so_plugins(p: &Pedido) -> bool {
+    p.laudo.get("so_plugins").and_then(Value::as_bool).unwrap_or(false)
+}
+
 impl Esteira {
     /// Liga a fonte direta (os plugins de baixar).
     pub fn com_direta(mut self, d: Box<dyn Direta>) -> Self {
@@ -136,6 +144,7 @@ impl Esteira {
             pedido: p.id.clone(),
             consulta,
             faixa: tipo == Tipo::Faixa.chave(),
+            so_plugins: so_plugins(p),
         });
         if !aceitou {
             return Ok(false);
@@ -338,8 +347,9 @@ impl Esteira {
             m.insert("tentada".into(), json!(true));
             m.insert("motivo".into(), json!(motivo));
         })?;
-        // um link que ninguém soube dizer o que é não vira busca: as palavras dele não são de música nenhuma
-        if p.consulta.as_deref().is_some_and(e_link) {
+        // um link que ninguém soube dizer o que é não vira busca: as palavras dele não são de música nenhuma; e o
+        // pedido só de plugins nunca vai ao Soulseek
+        if p.consulta.as_deref().is_some_and(e_link) || so_plugins(p) {
             if p.estado == Estado::Baixando {
                 self.pedidos.mover(&p.id, Estado::Buscando, motivo)?;
             }

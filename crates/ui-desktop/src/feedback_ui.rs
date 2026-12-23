@@ -7,7 +7,7 @@ use engine::relato::{Andamento, Correio, ErroRelato, EstadoFeedback, Gravidade, 
 use gpui_kit::component::input::{InputState, TextareaState};
 use gpui_kit::{AppContext, Context, Entity, ScrollHandle, Window};
 
-use crate::app::{Casca, Tela};
+use crate::app::{Acao, Casca, Tela};
 use crate::listas::Dialogo;
 use crate::sons::Som;
 
@@ -90,7 +90,10 @@ pub enum AcaoFeedback {
     Cartao(bool),
     Ver(String),
     Esquecer(String),
+    /// O último tirado da lista volta.
+    Devolver,
     NovoCodigo,
+    VoltarCodigo(String),
 }
 
 /// Um relato pronto, na prévia.
@@ -111,6 +114,7 @@ pub struct FeedbackUi {
     pub com_musicas: bool,
     /// O registro da queda da sessão anterior, até a pessoa responder.
     pub queda: Option<String>,
+    tirado: Option<engine::relato::Tirado>,
     pub pronto: Option<Pronto>,
     /// Montando ou mandando: os botões esperam.
     pub ocupado: bool,
@@ -136,6 +140,7 @@ impl FeedbackUi {
                 .new(|cx| InputState::new(window, cx).placeholder(tr!("E-mail, só se quiser resposta (opcional)"))),
             com_musicas: false,
             queda: None,
+            tirado: None,
             pronto: None,
             ocupado: false,
             estado: correio.comecar(),
@@ -495,16 +500,33 @@ impl Casca {
             }
             AcaoFeedback::Esquecer(id) => {
                 let c = self.motor.correio();
-                c.esquecer(id);
+                self.feedback.tirado = c.tirar(id);
+                self.feedback.estado = c.estado();
+                if self.feedback.tirado.is_some() {
+                    self.avisar_com_desfazer(tr!("Relato fora da lista"), Acao::Feedback(AcaoFeedback::Devolver));
+                }
+            }
+            AcaoFeedback::Devolver => {
+                let Some(t) = self.feedback.tirado.take() else { return };
+                let c = self.motor.correio();
+                if let Err(e) = c.devolver(&t) {
+                    self.avisar(trf!("Não deu para desfazer: {e}", e = e), true);
+                }
+                self.feedback.estado = c.estado();
+            }
+            AcaoFeedback::VoltarCodigo(antes) => {
+                let c = self.motor.correio();
+                c.voltar_codigo(antes);
                 self.feedback.estado = c.estado();
             }
             AcaoFeedback::NovoCodigo => {
                 let c = self.motor.correio();
+                let antes = c.estado().instalacao;
                 c.novo_codigo();
                 self.feedback.estado = c.estado();
-                self.avisar(
+                self.avisar_com_desfazer(
                     tr!("Código trocado: os próximos relatos não se ligam aos anteriores."),
-                    false,
+                    Acao::Feedback(AcaoFeedback::VoltarCodigo(antes)),
                 );
             }
         }

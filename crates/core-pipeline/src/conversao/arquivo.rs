@@ -20,7 +20,7 @@ use super::discos;
 use super::formatos::{self, Estrategia, Formato, Gravador, Modo};
 use super::manifesto::{Manifesto, assinatura};
 use super::plano;
-use crate::arquivos::extensao;
+use crate::arquivos::{extensao, mesmo_lugar};
 use crate::flac::{EscritorFlac, Imagem};
 use crate::nomes;
 use crate::opus::{self, EscritorOpus};
@@ -47,6 +47,9 @@ pub struct Opcoes {
     pub copiar_capa: bool,
     pub sobrescrever: bool,
     pub atualizar: bool,
+    /// Refaz só o que o próprio programa gerou (pelo registro) e ninguém mexeu depois; qualquer outro
+    /// arquivo no caminho fica como está.
+    pub refazer: bool,
     pub padrao_nomes: String,
     pub normalizar: bool,
     pub lufs_alvo: f64,
@@ -73,6 +76,7 @@ impl Opcoes {
             copiar_capa: true,
             sobrescrever: false,
             atualizar: false,
+            refazer: false,
             padrao_nomes: String::new(),
             normalizar: false,
             lufs_alvo: LUFS_PADRAO,
@@ -198,18 +202,36 @@ fn converter_dentro(
     }
     let mut destino = destino.to_path_buf();
     let mut anterior = ctx.manifesto.and_then(|m| m.saida(origem));
-    if let Some((existente, motivo)) =
+    let refazendo = op.refazer && ctx.manifesto.is_some_and(|m| m.saida_intacta(origem));
+    if refazendo {
+        // o destino é o do registro, só com a extensão nova
+        if let Some(a) = &anterior {
+            let ext = destino.extension().map(|e| e.to_os_string()).unwrap_or_default();
+            destino.clone_from(a);
+            destino.set_extension(ext);
+        }
+    } else if let Some((existente, motivo)) =
         plano::saida_existente(origem, &destino, ctx.manifesto, op.sobrescrever, op.atualizar)
     {
         return Resultado::novo(origem, &existente, Status::Pulado, motivo);
     }
     let mut sobrescrever = op.sobrescrever;
-    let vencida = if sobrescrever {
+    let vencida = if refazendo {
+        anterior.clone()
+    } else if sobrescrever {
         None
     } else {
         plano::saida_vencida(origem, &destino, ctx.manifesto, op.atualizar)
     };
-    if let Some(v) = &vencida {
+    if refazendo {
+        // só por cima da própria saída antiga
+        sobrescrever = anterior.as_deref().is_some_and(|a| mesmo_lugar(a, &destino));
+        *tmp = discos::parcial(&destino);
+        limpar.0.push(tmp.clone());
+        if !sobrescrever && destino.exists() {
+            return Resultado::novo(origem, &destino, Status::Falhou, ALHEIO);
+        }
+    } else if let Some(v) = &vencida {
         sobrescrever = true;
         anterior = Some(v.clone());
     }
@@ -239,6 +261,9 @@ fn converter_dentro(
     if est.modo == Modo::Manter && extensao(origem) != extensao(&destino) {
         // o arquivo final fica com a extensão da origem; o registro lembra dele nas próximas vezes
         destino.set_extension(extensao(origem));
+        if refazendo {
+            sobrescrever = anterior.as_deref().is_some_and(|a| mesmo_lugar(a, &destino));
+        }
         tmp.set_extension(extensao(origem));
         limpar.0.push(tmp.clone());
         if !sobrescrever && destino.exists() {
@@ -302,6 +327,10 @@ fn converter_dentro(
     }
     {
         let _vez = FINALIZAR.lock().unwrap_or_else(|e| e.into_inner());
+        // a conversão demora: a pessoa pode ter mexido na saída antiga nesse meio-tempo
+        if refazendo && !ctx.manifesto.is_some_and(|m| m.saida_intacta(origem)) {
+            return Resultado::novo(origem, &destino, Status::Pulado, ALHEIO);
+        }
         if final_ != destino {
             final_ = nomes::sem_colisao(&final_, anterior.as_deref().filter(|_| sobrescrever));
         } else if destino.exists() && !sobrescrever {
@@ -328,14 +357,40 @@ fn converter_dentro(
     }
     res.tamanho_saida = std::fs::metadata(&final_).map(|m| m.len()).unwrap_or(0);
     if let Some(v) = vencida
-        && v != final_
+        && !mesmo_lugar(&v, &final_)
     {
         let _ = std::fs::remove_file(v); // a versão antiga desta música foi substituída
     }
     if let Some(m) = ctx.manifesto {
         m.registrar(origem, &final_, assin);
+        m.anotar_receita(origem, &receita(op, res.modo));
+        m.assinar_saida(origem);
     }
     res
+}
+
+/// Há no lugar um arquivo que não foi o programa que fez (ou que alguém mudou depois).
+const ALHEIO: &str = "há no lugar um arquivo que não é do app; ele fica como está";
+
+/// Como uma saída foi feita, para saber depois se a configuração mudou. O áudio copiado da origem não
+/// depende da qualidade.
+pub fn receita(op: &Opcoes, modo: Modo) -> String {
+    match modo {
+        Modo::Manter => "original".into(),
+        Modo::Copiar => format!("{} copia capa={}", op.formato.nome, op.capa_max),
+        Modo::Codificar => {
+            let q = match (&op.taxa, &op.qualidade) {
+                (Some(t), _) => t.to_lowercase(),
+                (None, Some(q)) => format!("v{q}"),
+                (None, None) => match (op.formato.taxa_padrao, op.formato.qualidade_padrao) {
+                    (Some(t), _) => t.to_lowercase(),
+                    (None, Some(q)) => format!("v{q}"),
+                    (None, None) => "padrao".into(),
+                },
+            };
+            format!("{} {q} capa={}", op.formato.nome, op.capa_max)
+        }
+    }
 }
 
 enum Falha {
@@ -454,10 +509,45 @@ fn sem_janela(cmd: &mut Command) {
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
-        cmd.creation_flags(0x0800_0000);
+        // CREATE_NO_WINDOW e, na linha de execução leve, IDLE_PRIORITY_CLASS
+        cmd.creation_flags(0x0800_0000 | if LEVE.get() { 0x40 } else { 0 });
     }
     #[cfg(not(windows))]
     let _ = cmd;
+}
+
+thread_local! {
+    static LEVE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Esta linha de execução (e os ffmpeg que ela abrir) só usa o processador e o disco que sobrarem.
+pub fn ficar_leve() {
+    LEVE.set(true);
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::System::Threading::{
+            GetCurrentThread, SetThreadPriority, THREAD_MODE_BACKGROUND_BEGIN,
+        };
+        // SAFETY: o identificador da própria linha vale sempre; a falha só deixa a prioridade normal
+        unsafe {
+            SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);
+        }
+    }
+}
+
+/// Esta linha de execução dá a vez a quem precisar do processador, sem parar quando o PC está ocupado: para o que
+/// a pessoa pediu e está esperando.
+pub fn ficar_atras() {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::System::Threading::{
+            GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_BELOW_NORMAL,
+        };
+        // SAFETY: o identificador da própria linha vale sempre; a falha só deixa a prioridade normal
+        unsafe {
+            SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
+        }
+    }
 }
 
 impl Cano {

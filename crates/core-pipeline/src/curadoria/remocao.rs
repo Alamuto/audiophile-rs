@@ -79,6 +79,9 @@ pub struct Propagador {
     /// Origens que o próprio usuário apagou: saem já na próxima rodada, sem carência nem a trava de
     /// quantidade (as outras travas continuam).
     autorizadas: std::collections::HashSet<String>,
+    /// O que saiu a pedido do usuário nesta sessão: origem → (lugar nos prontos, lugar na lixeira), para o
+    /// desfazer.
+    saiu: HashMap<String, Vec<(PathBuf, PathBuf)>>,
     /// Quantos esperam confirmação (0: nada).
     pub pendentes: usize,
     pub max_automatico: usize,
@@ -95,6 +98,33 @@ impl Propagador {
     /// O usuário apagou estas faixas da coleção (pelo app): os Opus delas não esperam a carência.
     pub fn autorizar(&mut self, origens: &[PathBuf]) {
         self.autorizadas.extend(origens.iter().map(|o| chave(o)));
+    }
+
+    /// O usuário desfez: as origens voltaram à coleção. Tira a autorização e devolve aos prontos o que já
+    /// tinha saído. Devolve quantos arquivos voltaram.
+    pub fn devolver(&mut self, prontos: &Path, origens: &[PathBuf]) -> usize {
+        let mut n = 0;
+        let mut m = None;
+        for o in origens {
+            let k = chave(o);
+            self.autorizadas.remove(&k);
+            self.visto.remove(&k);
+            for (d, guardado) in self.saiu.remove(&k).unwrap_or_default() {
+                if d.exists() || !guardado.is_file() || mover(&guardado, &d).is_err() {
+                    continue;
+                }
+                // só o áudio tem entrada no registro das conversões
+                if crate::arquivos::extensao(&d) != "lrc" {
+                    m.get_or_insert_with(|| Manifesto::abrir(prontos))
+                        .registrar(o, &d, None);
+                    n += 1;
+                }
+            }
+        }
+        if let Some(m) = m {
+            m.gravar();
+        }
+        n
     }
 
     /// Uma rodada. `agora` em segundos; `confirmar` tira as travas de tempo e quantidade.
@@ -150,12 +180,14 @@ impl Propagador {
             };
             let junto = [d.clone(), d.with_extension("lrc")];
             let mut erro = None;
+            let mut guardados = Vec::new();
             for f in junto.iter().filter(|f| f.exists()) {
                 let rel_f = f.strip_prefix(prontos).unwrap_or(f);
                 if let Err(e) = mover(f, &destino.join(rel_f)) {
                     erro = Some(e);
                     break;
                 }
+                guardados.push((f.clone(), destino.join(rel_f)));
             }
             if let Some(e) = erro {
                 r.erros
@@ -167,7 +199,9 @@ impl Propagador {
                 pais.push(p.to_path_buf());
             }
             self.visto.remove(&chave(&o));
-            self.autorizadas.remove(&chave(&o));
+            if self.autorizadas.remove(&chave(&o)) {
+                self.saiu.insert(chave(&o), guardados);
+            }
             r.removidos.push(rel);
         }
         if !r.removidos.is_empty() {
@@ -233,6 +267,27 @@ mod testes {
             self.p
                 .rodar(&self.colecao, &self.prontos, &self.lixeira, confirmar, self.agora)
         }
+    }
+
+    #[test]
+    fn desfazer_devolve_os_prontos() {
+        let mut a = Amb::new("rem-devolver");
+        let f = a.colecao.join("Art").join("Disco").join("01.flac");
+        let opus = a.prontos.join("Art").join("Disco").join("01.opus");
+        let guardado = a.colecao.join("guardado");
+        std::fs::rename(&f, &guardado).unwrap();
+        a.p.autorizar(std::slice::from_ref(&f));
+        assert_eq!(a.rodar(false).removidos.len(), 1);
+        assert!(!opus.exists());
+        std::fs::rename(&guardado, &f).unwrap();
+        assert_eq!(a.p.devolver(&a.prontos, std::slice::from_ref(&f)), 1);
+        assert!(opus.exists() && opus.with_extension("lrc").exists());
+        a.agora += 1000.0;
+        assert_eq!(a.rodar(false), Relatorio::default(), "o registro voltou: nada a tirar");
+        // e, se a origem sair outra vez, o Opus sai de novo
+        std::fs::remove_file(&f).unwrap();
+        a.p.autorizar(std::slice::from_ref(&f));
+        assert_eq!(a.rodar(false).removidos.len(), 1);
     }
 
     #[test]

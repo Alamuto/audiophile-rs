@@ -26,7 +26,7 @@ members = [
 exclude = ["vendor"]
 
 [workspace.package]
-version = "2.2.0"
+version = "2.4.0"
 edition = "2024"
 license = "GPL-3.0-or-later"
 rust-version = "1.98"
@@ -71,6 +71,8 @@ debug = false
 # mesmo perfil do `cargo build` normal um recompilaria o outro a cada troca.
 [profile.bancada]
 inherits = "dev"
+# cada caso abre o app de novo num perfil limpo: um pouco de otimização paga a compilação (as checagens ficam)
+opt-level = 1
 
 # Os testes geram, convertem e analisam áudio de verdade: otimiza
 # as bibliotecas de áudio e o nosso código de áudio; o resto continua compilando rápido.

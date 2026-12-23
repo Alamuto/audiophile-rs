@@ -59,6 +59,16 @@ pub(crate) fn grupos() -> Vec<(&'static str, Vec<(&'static str, &'static str)>)>
                 (tr!("Pular para a letra"), tr!("A a Z")),
             ],
         ),
+        (
+            tr!("Repetidas"),
+            vec![
+                (tr!("Ficar com a escolhida"), tr!("Enter")),
+                (tr!("Ficar com uma pelo número"), tr!("1 a 9")),
+                (tr!("Não são repetidas"), "I"),
+                (tr!("Comparar no Verificador"), "C"),
+                (tr!("Desfazer"), tr!("Ctrl Z")),
+            ],
+        ),
     ]
 }
 

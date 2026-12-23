@@ -18,6 +18,16 @@ pub struct Baixadas {
     pub uma: Option<i64>,
 }
 
+/// A coleção, para o tutorial: quantas faixas, uma para tocar agora, e se alguma já tocou.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Colecao {
+    pub faixas: usize,
+    /// A primeira faixa do primeiro disco (id em `faixas`).
+    pub uma: Option<i64>,
+    /// Alguma faixa já tocou, no PC ou num aparelho.
+    pub tocou: bool,
+}
+
 /// Quantos pedidos olhar: os mais recentes bastam para saber se algo tocou.
 const OLHAR: i64 = 500;
 
@@ -96,6 +106,29 @@ impl Banco {
             }
         }
         Ok(r)
+    }
+
+    pub fn guia_colecao(&self) -> Res<Colecao> {
+        let faixas: i64 = self.conn.query_row("SELECT COUNT(*) FROM faixas", [], |r| r.get(0))?;
+        let uma: Option<i64> = self
+            .conn
+            .query_row(
+                "SELECT id FROM faixas ORDER BY artistas_album, album, disco_numero, faixa_numero, nome_arquivo LIMIT 1",
+                [],
+                |r| r.get(0),
+            )
+            .ok();
+        let tocou: bool = self.conn.query_row(
+            "SELECT EXISTS(SELECT 1 FROM faixas WHERE tocada_em > 0)
+                 OR EXISTS(SELECT 1 FROM aparelho_tocadas WHERE vezes > 0)",
+            [],
+            |r| r.get(0),
+        )?;
+        Ok(Colecao {
+            faixas: faixas as usize,
+            uma,
+            tocou,
+        })
     }
 
     /// Aparelhos permitidos: (quantos, quantos já terminaram uma sincronização com músicas).

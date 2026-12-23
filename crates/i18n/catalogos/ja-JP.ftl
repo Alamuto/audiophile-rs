@@ -216,6 +216,30 @@ t-af39f9f0 = 速度、ピッチ、無音スキップはここにはありませ�
 # tr: {r}: ここでの選択が維持されます
 t-28cac137 = { $r }: ここでの選択が維持されます
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: このスマートフォンはすでにペアリング済みです。今後は「{novo}」とだけ通信します。元に戻すには再度ペアリングが必要です。受信済みの音楽は残ります。
+t-abf8214e = このスマートフォンはすでにペアリング済みです。今後は「{ $novo }」とだけ通信します。元に戻すには再度ペアリングが必要です。受信済みの音楽は残ります。
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: このペアリングリンクは無効です。PCのリンクをもう一度コピーしてください。
+t-8eaf2c2a = このペアリングリンクは無効です。PCのリンクをもう一度コピーしてください。
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PCはこのスマートフォンに音楽を送り、リクエストと統計を受け取ります。コード {codigo} がお使いのPCに表示されている場合だけ確認してください。
+t-e5b65967 = PCはこのスマートフォンに音楽を送り、リクエストと統計を受け取ります。コード { $codigo } がお使いのPCに表示されている場合だけ確認してください。
+
+# pt: PC sem nome
+# tr: 名前のないPC
+t-4c9022d8 = 名前のないPC
+
+# pt: Parear com “{nome}”?
+# tr: 「{nome}」とペアリングしますか？
+t-214958ea = 「{ $nome }」とペアリングしますか？
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: PCを切り替えて「{nome}」から離れますか？
+t-9b1c20f1 = PCを切り替えて「{ $nome }」から離れますか？
+
 # pt: Baixa no celular quando chegar no PC
 # tr: PCに届いたら、スマホにダウンロードされます
 t-1a3a43ed = PCに届いたら、スマホにダウンロードされます
@@ -400,6 +424,10 @@ t-863cd580 = ジャケットなし
 # tr: 曲のみ
 t-52c8c4a4 = 曲のみ
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: TaskerがPCに音楽をリクエストするのを許可しますか？
+t-9c3e991d = TaskerがPCに音楽をリクエストするのを許可しますか？
+
 # pt: Embaralhando
 # tr: シャッフル中
 t-a0273d9d = シャッフル中
@@ -416,6 +444,10 @@ t-d098505c = ペアリングしました。次にPCでこのスマホを許可�
 # tr: PCとペアリングして音楽をリクエスト
 t-c800217d = PCとペアリングして音楽をリクエスト
 
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: このスマートフォンのどのアプリも、確認なしでPCに検索とダウンロードをさせられるようになります。設定 › PC と同期 でオフにできます。
+t-be26231e = このスマートフォンのどのアプリも、確認なしでPCに検索とダウンロードをさせられるようになります。設定 › PC と同期 でオフにできます。
+
 # pt: O PC está montando a lista…
 # tr: PCがリストを作成中…
 t-49ad99a7 = PCがリストを作成中…
@@ -427,10 +459,6 @@ t-d30f9840 = PCから音楽を受信中
 # pt: Receber do PC
 # tr: PCから受信
 t-271e974b = PCから受信
-
-# pt: falta menos de 1 min
-# tr: 残り1分未満
-t-a54ee4a3 = 残り1分未満
 
 # pt: faltam ~{h} h {m} min
 # tr: 残り約{h}時間{m}分
@@ -492,6 +520,10 @@ t-4305a558 = %avcommのようなTasker変数を使えます。
 # tr: 検索語が空です
 t-5e8097ed = 検索語が空です
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophileがブロックしました。アプリの設定でTaskerのリクエストを許可してください
+t-e9a0bbc8 = Audiophileがブロックしました。アプリの設定でTaskerのリクエストを許可してください
+
 # pt: O player não respondeu
 # tr: プレーヤーから応答がありません
 t-f8ae5723 = プレーヤーから応答がありません
@@ -500,6 +532,10 @@ t-f8ae5723 = プレーヤーから応答がありません
 # tr: PCにリクエスト: {c} ({t})
 t-e0c71b4a = PCにリクエスト: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: 他のアプリからのリクエスト
+t-9ecb3fe8 = 他のアプリからのリクエスト
+
 # pt: Pedir ao PC
 # tr: PCにリクエスト
 t-9dafd74c = PCにリクエスト
@@ -507,6 +543,14 @@ t-9dafd74c = PCにリクエスト
 # pt: Toca a fila do Audiophile
 # tr: Audiophileのキューを再生
 t-d8cbcc8a = Audiophileのキューを再生
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Taskerでこのタスクを作ったのがあなたなら、タップして許可してください。
+t-07ab6aa9 = Taskerでこのタスクを作ったのがあなたなら、タップして許可してください。
+
+# pt: Um app tentou pedir música ao PC
+# tr: アプリがPCに音楽をリクエストしようとしました
+t-3cff1134 = アプリがPCに音楽をリクエストしようとしました
 
 # pt: Toque para abrir o Audiophile
 # tr: タップしてAudiophileを開く
@@ -792,9 +836,17 @@ t-3af782af = アクセスを許可しました
 # tr: アクセスを許可しました · {n}曲
 t-3ced99fa = アクセスを許可しました · { $n }曲
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: このチュートリアルを強くおすすめします。このスマホをPCにつなぎ、最初の曲を届けてくれます。後でやりたい場合は、あなた › チュートリアルに残ります。
-t-417db0fb = このチュートリアルを強くおすすめします。このスマホをPCにつなぎ、最初の曲を届けてくれます。後でやりたい場合は、あなた › チュートリアルに残ります。
+# pt: Ler o QR do PC
+# tr: PCのQRコードを読み取る
+t-0cce3bfe = PCのQRコードを読み取る
+
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: PCで「デバイス」を開き、そこに表示されるコードをここで読み取ってください。コレクション全体がこのスマホで再生されるようになります。
+t-ab56ed8b = PCで「デバイス」を開き、そこに表示されるコードをここで読み取ってください。コレクション全体がこのスマホで再生されるようになります。
+
+# pt: Não tenho
+# tr: 持っていません
+t-617ad59e = 持っていません
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophileは端末内のファイルを、広告なし・インターネット不要で、元の音質のまま再生します。Musicフォルダの読み取りを許可してください。
@@ -807,10 +859,6 @@ t-7c285f4d = アクセスを許可
 # pt: Seguir
 # tr: 次へ
 t-50e20016 = 次へ
-
-# pt: Sua música
-# tr: あなたの音楽
-t-c9c4b5b6 = あなたの音楽
 
 # pt: Tem o Audiophile no PC?
 # tr: PCにAudiophileはありますか?
@@ -1076,6 +1124,10 @@ t-964caa46 = 中にあるものはコレクションから除外されます
 # tr: デフォルト( ; / feat. & )
 t-88479987 = デフォルト( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: スマートフォンの他のアプリがPCに音楽の検索とダウンロードをさせられます
+t-e8c27d54 = スマートフォンの他のアプリがPCに音楽の検索とダウンロードをさせられます
+
 # pt: Ouvir a coleção do PC
 # tr: PCのコレクションを聴く
 t-3d1f04a9 = PCのコレクションを聴く
@@ -1107,6 +1159,10 @@ t-cc00670e = 音楽フォルダー
 # pt: Pastas excluídas
 # tr: 除外したフォルダー
 t-007d6e30 = 除外したフォルダー
+
+# pt: Pedidos do Tasker
+# tr: Taskerのリクエスト
+t-7bc589e0 = Taskerのリクエスト
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: コレクションが大きいと数分かかることがあります。再生回数とお気に入りは保持されます。
@@ -1483,6 +1539,10 @@ t-ec3e3205 = ハイレゾ{ $hiRes }曲 · すべて端末内、インターネ�
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: PCの「デバイス」画面のQRコードにかざしてください
 t-2996bde2 = PCの「デバイス」画面のQRコードにかざしてください
+
+# pt: Pareando…
+# tr: ペアリング中…
+t-b840be23 = ペアリング中…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: カメラがないとQRコードを読み取れません
@@ -1916,10 +1976,6 @@ t-ab5d87da = いいね
 # tr: 破棄
 t-98568a5a = 破棄
 
-# pt: Desmarcar todos
-# tr: すべて解除
-t-1a62c54c = すべて解除
-
 # pt: Desmarcar {x}
 # tr: {x}を解除
 t-b4d3d0bb = { $x }を解除
@@ -2035,10 +2091,6 @@ t-318a6590 = クリーンアップオン: PCでは「すべて」経由で入り
 # pt: Marcados ({n})
 # tr: チェック済み ({n})
 t-847b7e88 = チェック済み ({ $n })
-
-# pt: Marcar todos
-# tr: すべてチェック
-t-1e1c83ae = すべてチェック
 
 # pt: Marcar {x}
 # tr: {x}をチェック
@@ -2244,10 +2296,6 @@ t-cb6c309d = Audiophileは一人の開発者が空き時間に作っています
 # tr: スマホから送られるのは、これだけです。開発者だけが読める非公開の受信箱に届きます。< > の中のコードは、名前・ファイル・アドレスの代わりに置かれています。
 t-b7c4b3a0 = スマホから送られるのは、これだけです。開発者だけが読める非公開の受信箱に届きます。< > の中のコードは、名前・ファイル・アドレスの代わりに置かれています。
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: PCのコレクションは、外出先でもモバイルデータで再生できます（データ節約のため軽い版）。このテストは、PCがモバイルデータ経由で応答するかを確認します。
-t-42ac0e04 = PCのコレクションは、外出先でもモバイルデータで再生できます（データ節約のため軽い版）。このテストは、PCがモバイルデータ経由で応答するかを確認します。
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: PCのコレクション全体がここに表示され、ダウンロードせずにすぐ再生できます。
 t-31172c2b = PCのコレクション全体がここに表示され、ダウンロードせずにすぐ再生できます。
@@ -2284,45 +2332,21 @@ t-8f5cad10 = ライブラリを開く
 # tr: PCを開く
 t-38bfb2c3 = PCを開く
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: よく聴かれた上位200曲と「お気に入り済み」の曲はスマホに保存され、インターネットなしでも再生できます。数を変更したり、アーティスト、アルバム、プレイリストを追加したり、容量の上限を設定できます。
-t-c7579176 = よく聴かれた上位200曲と「お気に入り済み」の曲はスマホに保存され、インターネットなしでも再生できます。数を変更したり、アーティスト、アルバム、プレイリストを追加したり、容量の上限を設定できます。
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: よく聴かれた上位200曲と「お気に入り済み」の曲は、高音質でスマホに保存され、機内でも再生できます。アルバムや曲のメニューにある「スマホにダウンロード」で、さらに保存できます。
 t-b24c635f = よく聴かれた上位200曲と「お気に入り済み」の曲は、高音質でスマホに保存され、機内でも再生できます。アルバムや曲のメニューにある「スマホにダウンロード」で、さらに保存できます。
+
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: ここで最初の曲が再生されるまで。アプリが完了した項目を自動でチェックします。
+t-35cd1a86 = ここで最初の曲が再生されるまで。アプリが完了した項目を自動でチェックします。
 
 # pt: Chamando o PC…
 # tr: PCに接続しています…
 t-7aa4443c = PCに接続しています…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: テストのため、1分間スマホのWi-Fiをオフにしてください。
-t-957f9137 = テストのため、1分間スマホのWi-Fiをオフにしてください。
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: ペアリングからここで曲が再生されるまで。うまくいったことはアプリが自動で記録します。
-t-4a26d2ba = ペアリングからここで曲が再生されるまで。うまくいったことはアプリが自動で記録します。
-
-# pt: Escolher o que fica baixado
-# tr: ダウンロードするものを選ぶ
-t-ac913cbf = ダウンロードするものを選ぶ
-
-# pt: Escolher o que vem
-# tr: 届くものを選ぶ
-t-ee8f303c = 届くものを選ぶ
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: このスマホには、選んだものだけが届きます。
-t-8863374c = このスマホには、選んだものだけが届きます。
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: このスマホをPCで許可する必要があります。PCでデバイスを開いてください。
 t-66eff14a = このスマホをPCで許可する必要があります。PCでデバイスを開いてください。
-
-# pt: Fica baixado: {escolha}.
-# tr: ダウンロード済みのまま: {escolha}。
-t-72919745 = ダウンロード済みのまま: { $escolha }。
 
 # pt: Fica para depois
 # tr: あとで
@@ -2336,10 +2360,6 @@ t-69713e2b = PCに音楽が入るまで待機します。入ればここに自�
 # tr: PCに音楽ができたら、次の同期で自動的に届きます。
 t-fc329adb = PCに音楽ができたら、次の同期で自動的に届きます。
 
-# pt: Ler o QR do PC
-# tr: PCのQRコードを読み取る
-t-0cce3bfe = PCのQRコードを読み取る
-
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: PCでデバイスを開きます。次に、そこに表示されるコードをここからスキャンしてください。
 t-483b3936 = PCでデバイスを開きます。次に、そこに表示されるコードをここからスキャンしてください。
@@ -2347,6 +2367,10 @@ t-483b3936 = PCでデバイスを開きます。次に、そこに表示され�
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: 始まらない場合は、PCの電源が入っていて Audiophile が開いているか、両方が同じWi-Fiにあるかを確認してください。
 t-6f24c95a = 始まらない場合は、PCの電源が入っていて Audiophile が開いているか、両方が同じWi-Fiにあるかを確認してください。
+
+# pt: Não tenho o app no PC
+# tr: PCにアプリがありません
+t-4934b6c0 = PCにアプリがありません
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: 再生できませんか？ Audiophileを開いたPCの電源が入っているか確認してください。
@@ -2360,10 +2384,6 @@ t-2a366391 = PCにはまだ送る音楽がありませんが、問題ありま�
 # tr: PCにはまだ音楽がありませんが、問題ありません。入ったら、ここに自動で表示されます。
 t-4326db99 = PCにはまだ音楽がありませんが、問題ありません。入ったら、ここに自動で表示されます。
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: PCはすでにモバイルデータ経由で応答しています。
-t-6f5c28c0 = PCはすでにモバイルデータ経由で応答しています。
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: このネットワークではPCから応答がありませんでした。PCの電源が入っていて Audiophile が開いているか確認し、少し待ってからもう一度試してください。
 t-3268b057 = このネットワークではPCから応答がありませんでした。PCの電源が入っていて Audiophile が開いているか確認し、少し待ってからもう一度試してください。
@@ -2371,10 +2391,6 @@ t-3268b057 = このネットワークではPCから応答がありませんで�
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: PCがこのスマホのアクセスを取り消しました。PCを削除してもう一度ペアリングしてください。
 t-1f74c3f0 = PCがこのスマホのアクセスを取り消しました。PCを削除してもう一度ペアリングしてください。
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: スマホにすでにある曲は、どこでも再生できます。このテストは、外出先で曲をリクエストして受け取るためのものです。
-t-7f658399 = スマホにすでにある曲は、どこでも再生できます。このテストは、外出先で曲をリクエストして受け取るためのものです。
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: チュートリアルは、このスマホをPCにつなぎ、最初の曲を届けてくれます。その後は、あなた › チュートリアルに残ります。
@@ -2396,10 +2412,6 @@ t-88e3b70d = 最初にPCとペアリングしてください。
 # tr: 最初の曲を受け取る
 t-7418562b = 最初の曲を受け取る
 
-# pt: Se quiser
-# tr: 必要なら
-t-5f2f739e = 必要なら
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: スマホはすでにPCから曲を受け取っています。どのステップも好きなときに見直せます。
 t-a7e32aa3 = スマホはすでにPCから曲を受け取っています。どのステップも好きなときに見直せます。
@@ -2408,10 +2420,6 @@ t-a7e32aa3 = スマホはすでにPCから曲を受け取っています。ど�
 # tr: 今すぐ同期
 t-6f06ac6d = 今すぐ同期
 
-# pt: Testar agora
-# tr: 今すぐテスト
-t-354c3a36 = 今すぐテスト
-
 # pt: Tocar uma música do PC
 # tr: PCの曲を再生する
 t-3082b09f = PCの曲を再生する
@@ -2419,18 +2427,6 @@ t-3082b09f = PCの曲を再生する
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: 今すぐ同期をタップし、最初の回はアプリを開いたままにしてください。
 t-c2534085 = 今すぐ同期をタップし、最初の回はアプリを開いたままにしてください。
-
-# pt: Usar fora de casa
-# tr: 外出先で使う
-t-daef7eb1 = 外出先で使う
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: 選ぶまで、すべて届きます。アーティスト、アルバム、プレイリストの一部だけを受け取って容量を節約することもできます。
-t-2b19231b = 選ぶまで、すべて届きます。アーティスト、アルバム、プレイリストの一部だけを受け取って容量を節約することもできます。
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: モバイルデータを使用中です。テストはほとんど通信量を使いません。
-t-ca55f168 = モバイルデータを使用中です。テストはほとんど通信量を使いません。
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: 曲を探し、ダウンロードして保存するのはPCです。スマホはリクエストを送り、PCを通して再生します。
@@ -2491,6 +2487,14 @@ t-94a8fbc0 = オフのときは、PCに届き、ここから容量を使わず�
 # pt: Discografia
 # tr: ディスコグラフィ
 t-539b4ff1 = ディスコグラフィ
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: 「{tela}」では、インターネットなしで再生するために保存しておくものを選べます。外出先では残りも軽い画質で再生されます。
+t-06b679a4 = 「{ $tela }」では、インターネットなしで再生するために保存しておくものを選べます。外出先では残りも軽い画質で再生されます。
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: 「{tela}」では、PCから届くものを選べます。届いたものは、インターネットなしでどこでも再生できます。
+t-9d9f911b = 「{ $tela }」では、PCから届くものを選べます。届いたものは、インターネットなしでどこでも再生できます。
 
 # pt: Escolher fonte
 # tr: ソースを選ぶ
@@ -2568,13 +2572,9 @@ t-40d983ac = スマホはリクエストも同期も行わなくなります。�
 # tr: 選んだものは自動的に届きます
 t-8065b58b = 選んだものは自動的に届きます
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
-t-b817045a = または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
-
-# pt: Pareando…
-# tr: ペアリング中…
-t-b840be23 = ペアリング中…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: または標準カメラでQRのリンクをタップ：アプリが開き、ペアリングの前に確認します。
+t-867a6b24 = または標準カメラでQRのリンクをタップ：アプリが開き、ペアリングの前に確認します。
 
 # pt: Parear
 # tr: ペアリング
@@ -2772,10 +2772,6 @@ t-b7a7c8da = { $artista }の足りないもの
 # tr: 結果は届き次第ここに表示されます。
 t-af7453d5 = 結果は届き次第ここに表示されます。
 
-# pt: Pedido cancelado
-# tr: リクエストをキャンセルしました
-t-692e5e4c = リクエストをキャンセルしました
-
 # pt: Procurando outra fonte
 # tr: 別のソースを探しています
 t-efbe5cb1 = 別のソースを探しています
@@ -2875,10 +2871,6 @@ t-470f1941 = 日別に聴いた曲
 # pt: Ontem
 # tr: 昨日
 t-0bf5e492 = 昨日
-
-# pt: Parear, receber música e usar fora de casa
-# tr: ペアリング、曲の受け取り、外出先での利用
-t-1a3638a9 = ペアリング、曲の受け取り、外出先での利用
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: リクエスト、同期、PCの操作
@@ -3148,6 +3140,10 @@ t-70eb465d = {""}.lrcファイル
 # tr: ファイルのタグ
 t-df019b42 = ファイルのタグ
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: このプレイリストを読み取れませんでした。公開または限定公開である必要があります。
+t-50debac3 = このプレイリストを読み取れませんでした。公開または限定公開である必要があります。
+
 # pt: Esperando o Soulseek
 # tr: Soulseekを待機中
 t-82952cc2 = Soulseekを待機中
@@ -3212,13 +3208,25 @@ t-daf1ff5f = パッケージにaudiophile-desktop.exeが含まれていません
 # tr: パッケージに発行者の有効な署名がありません。何もインストールされていません
 t-0ed47a2c = パッケージに発行者の有効な署名がありません。何もインストールされていません
 
-# pt: a versão que ficaria está danificada: {a0}
-# tr: 残すほうのファイルが壊れています: {a0}
-t-63af2b14 = 残すほうのファイルが壊れています: { $a0 }
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: パッケージはアプリより新しくありません。何もインストールされませんでした
+t-ccd9e644 = パッケージはアプリより新しくありません。何もインストールされませんでした
 
-# pt: o arquivo está fora das pastas da coleção
-# tr: ファイルがコレクションのフォルダー外にあります
-t-ef004b3c = ファイルがコレクションのフォルダー外にあります
+# pt: O arquivo não está mais lá
+# tr: ファイルはもうありません
+t-ef66dbf0 = ファイルはもうありません
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: 新しい曲の中の偽 FLAC: {n}
+t-cf52302b = 新しい曲の中の偽 FLAC: { $n }
+
+# pt: Verificador
+# tr: チェッカー
+t-aafd9c75 = チェッカー
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: パスワードのファイル（{arquivo}）を読み取れませんでした。上書きはしていません
+t-e151c936 = パスワードのファイル（{ $arquivo }）を読み取れませんでした。上書きはしていません
 
 # pt: a pasta da coleção não está no lugar
 # tr: コレクションのフォルダーが正しい場所にありません
@@ -3239,6 +3247,10 @@ t-199162d3 = Windows起動時に開始
 # pt: não achei {nome} em {pasta}
 # tr: {pasta}内に{nome}が見つかりません
 t-1d02b1de = { $pasta }内に{ $nome }が見つかりません
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: ダウンロードが止まりました。1分間何も届きませんでした
+t-1fb08718 = ダウンロードが止まりました。1分間何も届きませんでした
 
 # pt: Playlist importada
 # tr: プレイリストをインポートしました
@@ -3928,6 +3940,10 @@ t-f9f2cc02 = ブラウザー
 # tr: 不明
 t-bcb5cbed = 不明
 
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: アドレスがローカルネットワークを指しています。アプリはインターネットからのみダウンロードします
+t-104ec540 = アドレスがローカルネットワークを指しています。アプリはインターネットからのみダウンロードします
+
 # pt: nenhum plugin cuida desse link
 # tr: このリンクに対応するプラグインがありません
 t-883044d9 = このリンクに対応するプラグインがありません
@@ -4064,6 +4080,78 @@ t-8feeabc5 = 読めるトラックがありません
 # tr: アルバムがコレクションにありません
 t-1a1bc7a6 = アルバムがコレクションにありません
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: 残すほうのファイルが壊れています: {a0}
+t-63af2b14 = 残すほうのファイルが壊れています: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: ファイルがコレクションのフォルダー外にあります
+t-ef004b3c = ファイルがコレクションのフォルダー外にあります
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} はまだアプリのごみ箱にあります: {e}
+t-7bccf2f5 = { $a0 } はまだアプリのごみ箱にあります: { $e }
+
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: 出力先はコレクションの中にも、コレクションが出力先の中にもできません
+t-0add6053 = 出力先はコレクションの中にも、コレクションが出力先の中にもできません
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: 出力先は携帯端末用の準備済みファイルと同じフォルダーにはできません
+t-f0dfdf66 = 出力先は携帯端末用の準備済みファイルと同じフォルダーにはできません
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: 出力先はダウンロードフォルダーにはできません：パイプラインがコピーを取り込んでしまいます
+t-7cf638f5 = 出力先はダウンロードフォルダーにはできません：パイプラインがコピーを取り込んでしまいます
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: 音楽専用のフォルダーを選んでください：このフォルダーには他のファイルもあります
+t-5deedb91 = 音楽専用のフォルダーを選んでください：このフォルダーには他のファイルもあります
+
+# pt: Faixas convertidas: {n}
+# tr: 変換された曲：{n}
+t-6153e4f3 = 変換された曲：{ $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: 変換された曲：{n}。失敗：{f}
+t-58b9b8c8 = 変換された曲：{ $n }。失敗：{ $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: 変換されていない：{n}。{k}：{m}
+t-10af62e0 = 変換されていない：{ $n }。{ $k }：{ $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windowsがこのフォルダーへの書き込みを許可していません
+t-e7c5a970 = Windowsがこのフォルダーへの書き込みを許可していません
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: 別の出力先がこのフォルダー、またはその中のフォルダーを使っています
+t-a298aac7 = 別の出力先がこのフォルダー、またはその中のフォルダーを使っています
+
+# pt: Saída {p}
+# tr: 出力 {p}
+t-bde1e528 = 出力 { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: 出力 {p}：変換を一時停止中
+t-e619759a = 出力 { $p }：変換を一時停止中
+
+# pt: a pasta da saída não está no lugar
+# tr: 出力先のフォルダーが所定の場所にありません
+t-e27a4f52 = 出力先のフォルダーが所定の場所にありません
+
+# pt: a saída não existe mais
+# tr: 出力先がもうありません
+t-cc9dfb08 = 出力先がもうありません
+
+# pt: erro inesperado
+# tr: 予期しないエラー
+t-7f8b754b = 予期しないエラー
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: 出力先のディスクの空きがありません：空きを作って再開してください
+t-0e661c1a = 出力先のディスクの空きがありません：空きを作って再開してください
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API キーが無効です：last.fm/api/accounts で確認してください
 t-52a2e9b4 = API キーが無効です：last.fm/api/accounts で確認してください
@@ -4080,6 +4168,14 @@ t-28c1e3da = Last.fm でアクセスが取り消されました：もう一度�
 # tr: トークンが無効になりました：新しいものを貼り付けてください
 t-bf1cda3d = トークンが無効になりました：新しいものを貼り付けてください
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: このリンクは YouTube または YouTube Music のプレイリストではありません。
+t-88b728aa = このリンクは YouTube または YouTube Music のプレイリストではありません。
+
+# pt: Playlist do YouTube
+# tr: YouTube のプレイリスト
+t-ad993cc1 = YouTube のプレイリスト
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: この曲はPCのコレクションにもうありません
 t-5ef1cd09 = この曲はPCのコレクションにもうありません
@@ -4087,6 +4183,86 @@ t-5ef1cd09 = この曲はPCのコレクションにもうありません
 # pt: o arquivo não está acessível no PC (o disco está ligado?)
 # tr: PCでファイルにアクセスできません（ドライブは接続されていますか？）
 t-be04580d = PCでファイルにアクセスできません（ドライブは接続されていますか？）
+
+# pt: Desligado
+# tr: オフ
+t-e7641a39 = オフ
+
+# pt: PC parado
+# tr: PCのアイドル時
+t-dd578097 = PCのアイドル時
+
+# pt: Toda semana
+# tr: 毎週
+t-7ac55976 = 毎週
+
+# pt: Todo dia
+# tr: 毎日
+t-04757f63 = 毎日
+
+# pt: Capa
+# tr: ジャケット
+t-374f724e = ジャケット
+
+# pt: Número
+# tr: 番号
+t-c03a9d65 = 番号
+
+# pt: Dados e metadados
+# tr: データとメタデータ
+t-6e0ba2fb = データとメタデータ
+
+# pt: Letras
+# tr: 歌詞
+t-9fba25b8 = 歌詞
+
+# pt: Versões melhores
+# tr: より良いバージョン
+t-e16347fa = より良いバージョン
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: 提案されたカバーは JPEG でも PNG でもありません
+t-301e9a89 = 提案されたカバーは JPEG でも PNG でもありません
+
+# pt: a capa sugerida sumiu
+# tr: 提案されたカバーが見つかりません
+t-e1887942 = 提案されたカバーが見つかりません
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: 古いバージョンはもう _substituidos にありません
+t-966c1ec1 = 古いバージョンはもう _substituidos にありません
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: 以前のバージョンに戻しました。新しいものは _substituidos にあります
+t-bb4b9e23 = 以前のバージョンに戻しました。新しいものは _substituidos にあります
+
+# pt: este resultado não existe mais
+# tr: この結果はもうありません
+t-bda4352c = この結果はもうありません
+
+# pt: letra guardada
+# tr: 保存された歌詞
+t-41c5a99a = 保存された歌詞
+
+# pt: ligue a esteira para trocar a versão
+# tr: パイプラインを起動して、バージョンを入れ替えてください
+t-e6baf56e = パイプラインを起動して、バージョンを入れ替えてください
+
+# pt: o pedido da troca não existe mais
+# tr: 入れ替えのリクエストはもうありません
+t-97dc6e2e = 入れ替えのリクエストはもうありません
+
+# pt: troca cancelada antes de chegar
+# tr: 到着前に入れ替えをキャンセルしました
+t-9ea78836 = 到着前に入れ替えをキャンセルしました
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: パイプラインからの入れ替え依頼 ({plugin})
+t-7bf26dde = パイプラインからの入れ替え依頼 ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: {n} 項目を保存しました
+t-cc51d545 = { $n } 項目を保存しました
 
 # pt: Nada para desfazer
 # tr: 元に戻すものはありません
@@ -4252,6 +4428,10 @@ t-3596dbcb = 試行が多すぎます。数分待ってください
 # tr: お気に入りリストを作成できませんでした: {e}
 t-17cdc99a = お気に入りリストを作成できませんでした: { $e }
 
+# pt: Trazer do YouTube
+# tr: YouTube から取り込む
+t-2b6085f9 = YouTube から取り込む
+
 # pt:  · até {a0}
 # tr:  · 最大{a0}
 t-777806b4 = {""} · 最大{ $a0 }
@@ -4259,6 +4439,10 @@ t-777806b4 = {""} · 最大{ $a0 }
 # pt:  · tira o que não toca há {a0} meses
 # tr:  · {a0}か月間再生されていない曲を除外します
 t-48bbdc74 = {""} · { $a0 }か月間再生されていない曲を除外します
+
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: そこへ送る内容の選択も失われ、これは元に戻せません。戻すには、もう一度ペアリングしてください。
+t-0b924664 = そこへ送る内容の選択も失われ、これは元に戻せません。戻すには、もう一度ペアリングしてください。
 
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: 編集中にスマホで選択が変わりました。両方をまとめました。もう一度確認して保存してください。
@@ -4287,6 +4471,14 @@ t-bd594bdf = 新しいコードです。以前のQRコードは無効になり�
 # pt: Domingo
 # tr: 日曜日
 t-1a02da56 = 日曜日
+
+# pt: Esquecer
+# tr: 削除
+t-b824faf4 = 削除
+
+# pt: Esquecer {nome}?
+# tr: {nome} を忘れますか？
+t-4dc752d8 = { $nome } を忘れますか？
 
 # pt: Favoritas
 # tr: お気に入り
@@ -4348,6 +4540,22 @@ t-784caf2d = Titãs
 # tr: パイプラインが準備したすべて
 t-c8f3c1a9 = パイプラインが準備したすべて
 
+# pt: aparelho
+# tr: デバイス
+t-4754c577 = デバイス
+
+# pt: aparelho revogado
+# tr: デバイスを取り消しました
+t-17f1017e = デバイスを取り消しました
+
+# pt: aparelhos
+# tr: デバイス
+t-4e72254c = デバイス
+
+# pt: aparelhos revogados
+# tr: 取り消し済みのデバイス
+t-ac165424 = 取り消し済みのデバイス
+
 # pt: artista
 # tr: アーティスト
 t-7e24d0ad = アーティスト
@@ -4396,6 +4604,10 @@ t-0eed86c8 = プレイリスト
 # tr: {a0}と{ultimo}
 t-2c047b51 = { $a0 }と{ $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} をリストから削除しました
+t-f7397cbc = { $a0 } をリストから削除しました
+
 # pt: {a0} permitido
 # tr: {a0}を許可しました
 t-21ef7855 = { $a0 }を許可しました
@@ -4411,10 +4623,6 @@ t-96b458fa = { $a0 }を拒否しました
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0}を取り消しました。接続が切れ、通信できなくなります
 t-e2dcff5b = { $a0 }を取り消しました。接続が切れ、通信できなくなります
-
-# pt: {a0} saiu da lista
-# tr: {a0}がリストから外れました
-t-f968f0ec = { $a0 }がリストから外れました
 
 # pt: álbum
 # tr: アルバム
@@ -4844,9 +5052,9 @@ t-5b24e19a = Spotify から取り込む
 # tr: チュートリアル
 t-862a694f = チュートリアル
 
-# pt: Verificador
-# tr: チェッカー
-t-aafd9c75 = チェッカー
+# pt: Verificações
+# tr: 検証
+t-cbf8ea2e = 検証
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: WikipediaとWikimedia Commons
@@ -4927,6 +5135,10 @@ t-e5ac3781 = アルバム
 # pt: “{nome}” fora da fila
 # tr: 「{nome}」をキューから削除しました
 t-e3f73788 = 「{ $nome }」をキューから削除しました
+
+# pt: Sincronizada
+# tr: 同期あり
+t-31adee86 = 同期あり
 
 # pt: Adicionar à fila
 # tr: キューに追加
@@ -5076,13 +5288,29 @@ t-a62f1404 = { $nome } の新譜が出たらお知らせします
 # tr: 曲またはアルバムのリンクをコピーして、もう一度お試しください
 t-2d471a7d = 曲またはアルバムのリンクをコピーして、もう一度お試しください
 
+# pt: Lendo a playlist…
+# tr: プレイリストを読み込み中…
+t-c9845b64 = プレイリストを読み込み中…
+
 # pt: Link recebido: vendo que música é
 # tr: リンクを受け取りました。曲を確認しています
 t-e21f9ed5 = リンクを受け取りました。曲を確認しています
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: このプレイリストを読み取れませんでした: {e}
+t-047339fc = このプレイリストを読み取れませんでした: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 保存できませんでした: {e}
 t-7dc8589a = 保存できませんでした: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: プレイリストの曲をリクエスト中
+t-190a10d0 = プレイリストの曲をリクエスト中
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: プレイリストの {a0} 曲をリクエスト中
+t-58dd8b0d = プレイリストの { $a0 } 曲をリクエスト中
 
 # pt: disco novo
 # tr: 新譜
@@ -5108,13 +5336,9 @@ t-aec9aa37 = パイプラインはオフです
 # tr: パイプラインが応答しません。もう一度お試しください
 t-a057f85d = パイプラインが応答しません。もう一度お試しください
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: {a0} 件を確認: すべて本物のロスレス
-t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: {a0} 件を確認: 偽 FLAC {a1} 件、疑わしいもの {a2} 件
-t-1caa78dd = { $a0 } 件を確認: 偽 FLAC { $a1 } 件、疑わしいもの { $a2 } 件
+# pt: Arquivo danificado
+# tr: 壊れたファイル
+t-85dc69e2 = 壊れたファイル
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: すでにパイプラインに依頼済み: パイプライン画面で確認
@@ -5124,17 +5348,17 @@ t-5f7d0da0 = すでにパイプラインに依頼済み: パイプライン画�
 # tr: リストをコピーしました: {a0}
 t-fa9d666e = リストをコピーしました: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: コレクションに確認できるロスレス音源がありません
-t-fd5ae2ef = コレクションに確認できるロスレス音源がありません
-
-# pt: O Soulseek não está conectado
-# tr: Soulseekに接続されていません
-t-b5f3f334 = Soulseekに接続されていません
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: ダウンロードプラグインがオンになっておらず、Soulseek に接続されていません
+t-f560d72f = ダウンロードプラグインがオンになっておらず、Soulseek に接続されていません
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: {a0} の本物のロスレス版を検索中: 古いものは新しいものが届いて検証を通ってから移されます(パイプライン画面で確認)
 t-213d6c56 = { $a0 } の本物のロスレス版を検索中: 古いものは新しいものが届いて検証を通ってから移されます(パイプライン画面で確認)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: {a0} のロスレス版を探しています。新しいものはコレクションに入り、お使いのファイルはそのままです
+t-81add93e = { $a0 } のロスレス版を探しています。新しいものはコレクションに入り、お使いのファイルはそのままです
 
 # pt: arquivo
 # tr: ファイル
@@ -5147,10 +5371,6 @@ t-61f3db8d = ファイル
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: 選べるようにSoulseekの検索を開きます
 t-038cef45 = { $falta }: 選べるようにSoulseekの検索を開きます
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
-t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
 # pt: : 1 filtro, exato
 # tr: ：フィルター 1 個（正確）
@@ -5876,6 +6096,10 @@ t-64f5b4f2 = プロファイルを実行するためのaudiophile.exeがアプ�
 # tr: 設定を保存できませんでした: {e}
 t-c467f777 = 設定を保存できませんでした: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseekに接続されていません
+t-b5f3f334 = Soulseekに接続されていません
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: プロファイル「{nome}」を実行できませんでした: {e}
 t-0212dc0f = プロファイル「{ $nome }」を実行できませんでした: { $e }
@@ -5932,6 +6156,10 @@ t-8f48f994 = すべて確認
 # tr: 修正を破棄しました。ファイルはそのままです
 t-6750deae = 修正を破棄しました。ファイルはそのままです
 
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: 出力をリストから外しました。ファイルはフォルダーに残ります
+t-237fa683 = 出力をリストから外しました。ファイルはフォルダーに残ります
+
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: 対応が必要なものだけです。Wishlist、隔離、コレクションはそのままです。
 t-868c64c8 = 対応が必要なものだけです。Wishlist、隔離、コレクションはそのままです。
@@ -5943,6 +6171,10 @@ t-f5e31faa = すべて
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: ウィッシュリストに追加します。パイプラインが時々再試行します
 t-f6679fc1 = ウィッシュリストに追加します。パイプラインが時々再試行します
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: パイプラインをオンにしてSoulseekに接続してください
+t-10adb368 = { $falta }: パイプラインをオンにしてSoulseekに接続してください
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 検索がぐるぐる回ったまま、何も見つかりませんでした
@@ -5971,6 +6203,10 @@ t-a980b525 = 自由に書いてください
 # pt: Não deu para abrir a pasta
 # tr: フォルダーを開けませんでした
 t-7cd22b2c = フォルダーを開けませんでした
+
+# pt: Não deu para desfazer: {e}
+# tr: 元に戻せませんでした: {e}
+t-8660cf8b = 元に戻せませんでした: { $e }
 
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: 送信されませんでした。報告に個人的な内容が残っていました（{o}）。匿名データをオフにして、もう一度お試しください。
@@ -6024,6 +6260,10 @@ t-b8f0b1c3 = なぜそれが役立つのでしょうか？
 # tr: 受け取りました。ありがとうございます。レポート番号は {n} です。進み具合は「マイレポート」で確認できます。
 t-c8464b05 = 受け取りました。ありがとうございます。レポート番号は { $n } です。進み具合は「マイレポート」で確認できます。
 
+# pt: Relato fora da lista
+# tr: 報告をリストから削除しました
+t-9c0e54ec = 報告をリストから削除しました
+
 # pt: Relato salvo
 # tr: レポートを保存しました
 t-3540c281 = レポートを保存しました
@@ -6076,33 +6316,17 @@ t-855da0be = アーティストのメニューにある「ディスコグラフ�
 # tr: PCのコレクション全体がスマホに表示され、ダウンロードせずにすぐ再生できます。自宅では元のファイル、外出先では軽いバージョンが使われます。
 t-5d2e827c = PCのコレクション全体がスマホに表示され、ダウンロードせずにすぐ再生できます。自宅では元のファイル、外出先では軽いバージョンが使われます。
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: アカウントには入れましたが、テスト検索に応答した人がいません。何が妨げになっているか確認してください。
-t-5a5f65a9 = アカウントには入れましたが、テスト検索に応答した人がいません。何が妨げになっているか確認してください。
+# pt: A coleção tem {n}.
+# tr: コレクションは{n}あります。
+t-3b2363be = コレクションは{ $n }あります。
 
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: アカウントには入れました。次は、ネットワークが検索に応答するか確認します。
-t-9b73f133 = アカウントには入れました。次は、ネットワークが検索に応答するか確認します。
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: コレクションのフォルダは自動で共有されます。Soulseekでは、各自が持っているものを共有します。
+t-5a8aa9bd = コレクションのフォルダは自動で共有されます。Soulseekでは、各自が持っているものを共有します。
 
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: アカウントを保存しました。次は接続して、ネットワークが応答するか確認します。
-t-d5f93e74 = アカウントを保存しました。次は接続して、ネットワークが応答するか確認します。
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: フォルダは選択済みです。次はアプリがそのファイルを読み取る必要があります。
-t-05cfb0bc = フォルダは選択済みです。次はアプリがそのファイルを読み取る必要があります。
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: フォルダは今のところ空ですが、問題ありません。ダウンロードしたものはここに入り、共有されます。Soulseekでは、それぞれが持っているものを共有します。
-t-af995304 = フォルダは今のところ空ですが、問題ありません。ダウンロードしたものはここに入り、共有されます。Soulseekでは、それぞれが持っているものを共有します。
-
-# pt: A rede respondeu às suas buscas.
-# tr: ネットワークが検索に応答しました。
-t-5d84ee08 = ネットワークが検索に応答しました。
-
-# pt: Agora não
-# tr: 今はやめておく
-t-800b43bc = 今はやめておく
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: フォルダが空です。プラグインかSoulseekで最初の曲をダウンロードしてください。
+t-617cf86e = フォルダが空です。プラグインかSoulseekで最初の曲をダウンロードしてください。
 
 # pt: Amei, na sua biblioteca
 # tr: ライブラリの「お気に入り」
@@ -6116,6 +6340,10 @@ t-fb833f42 = よく聴く上位200曲と「いいね」した曲は、高音質�
 # tr: よく聴く曲と「お気に入り済み」の曲はすでにスマホに保存されています
 t-e14129e9 = よく聴く曲と「お気に入り済み」の曲はすでにスマホに保存されています
 
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: コレクションに音楽が入ったら、再生するだけです。
+t-c33c30c9 = コレクションに音楽が入ったら、再生するだけです。
+
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: ダウンロード中。Soulseekでは相手のキューで順番を待つことがあります。
 t-3e0ebbfe = ダウンロード中。Soulseekでは相手のキューで順番を待つことがあります。
@@ -6128,17 +6356,17 @@ t-44127798 = アプリをダウンロード
 # tr: おすすめを取得
 t-1c12756c = おすすめを取得
 
-# pt: Buscar outra
-# tr: 別の検索
-t-336b51d0 = 別の検索
-
 # pt: Buscar uma música
 # tr: 曲を検索
 t-f482b982 = 曲を検索
 
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: 届きました！ 同じフォルダーから続けて届くかもしれないので、パイプラインは約2分待ってからすべて整理します。
-t-0b7338bd = 届きました！ 同じフォルダーから続けて届くかもしれないので、パイプラインは約2分待ってからすべて整理します。
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: 曲を検索して結果を1つダウンロードしてください。自動でコレクションに入ります。
+t-fa3c10dd = 曲を検索して結果を1つダウンロードしてください。自動でコレクションに入ります。
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: 届きました！パイプラインが約2分待ってから、コレクションに入れます。
+t-799f8207 = 届きました！パイプラインが約2分待ってから、コレクションに入れます。
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: 届きました。パイプラインが整理しています。
@@ -6204,33 +6432,21 @@ t-f9775371 = リクエストされたもの (リンク先のサイト、プラ�
 # tr: スマホの「接続診断」で、音楽がどの経路で届いているか、今月どれだけデータを使ったかを確認できます。
 t-80dfac8e = スマホの「接続診断」で、音楽がどの経路で届いているか、今月どれだけデータを使ったかを確認できます。
 
-# pt: Entrando na rede…
-# tr: ネットワークに接続しています…
-t-bfeeed51 = ネットワークに接続しています…
+# pt: Entrando no Soulseek…
+# tr: Soulseekに接続中…
+t-62fab41c = Soulseekに接続中…
 
 # pt: Equalizador
 # tr: イコライザー
 t-cfd3613c = イコライザー
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: 空でもかまわないので、コレクションのフォルダーを選んでください。自動で共有され、ほかの人に見えるのは音楽とアルバムの付属ファイル（歌詞、ジャケット、ブックレット）だけです。
-t-e307120a = 空でもかまわないので、コレクションのフォルダーを選んでください。自動で共有され、ほかの人に見えるのは音楽とアルバムの付属ファイル（歌詞、ジャケット、ブックレット）だけです。
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: 始め方を選んでください。プラグインは設定でインストールするファイルです。Soulseekは名前とパスワードだけで使えます。
-t-48deb86a = 始め方を選んでください。プラグインは設定でインストールするファイルです。Soulseekは名前とパスワードだけで使えます。
-
-# pt: Escolher a pasta da coleção
-# tr: コレクションのフォルダーを選択
-t-77696d25 = コレクションのフォルダーを選択
+# pt: Escolher a pasta
+# tr: フォルダを選ぶ
+t-913d3e84 = フォルダを選ぶ
 
 # pt: Escolher outra
 # tr: 別のものを選ぶ
 t-796759a5 = 別のものを選ぶ
-
-# pt: Escolher uma pasta
-# tr: フォルダを選ぶ
-t-32d290e2 = フォルダを選ぶ
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: 統計: ウィンドウ上部の棒グラフのアイコン
@@ -6244,13 +6460,17 @@ t-d830bd91 = FLAC はすべての音を保持するため、より多くの容�
 # tr: プラグインをインストール
 t-8cb7d3d2 = プラグインをインストール
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: すでにコレクションにあります。聴いてみてください。ステップは曲の途中で記録されます。
-t-ce95f941 = すでにコレクションにあります。聴いてみてください。ステップは曲の途中で記録されます。
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Androidにアプリをインストールし、「ペアリング」をタップしてください。ダウンロードせずにPCのコレクション全体を再生します。
+t-7842e979 = Androidにアプリをインストールし、「ペアリング」をタップしてください。ダウンロードせずにPCのコレクション全体を再生します。
 
-# pt: Lendo as pastas compartilhadas…
-# tr: 共有フォルダーを読み取り中…
-t-b031d77b = 共有フォルダーを読み取り中…
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: 再生できました。コレクション全体がサイドバーにあります。
+t-a0f85654 = 再生できました。コレクション全体がサイドバーにあります。
+
+# pt: Lendo a pasta…
+# tr: フォルダを読み込み中…
+t-d7ebe06b = フォルダを読み込み中…
 
 # pt: Ler de novo
 # tr: 再読み込み
@@ -6264,9 +6484,9 @@ t-32b0f706 = 歌詞とキュー
 # tr: パイプラインをオンにする
 t-da75ad7c = パイプラインをオンにする
 
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: スマホへ送信中: {vao} 曲のうち {la} 曲。
-t-3ef37cb5 = スマホへ送信中: { $vao } 曲のうち { $la } 曲。
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: パイプラインをオンにしてください。ダウンロードしたものをコレクションに入れてくれます。
+t-d143d446 = パイプラインをオンにしてください。ダウンロードしたものをコレクションに入れてくれます。
 
 # pt: Modo offline
 # tr: オフラインモード
@@ -6280,37 +6500,21 @@ t-87d6fec9 = お気に入りの曲
 # tr: Spotify では、曲は相手のサーバーにあります。ここでは、あなたの曲です。コンピュータ上のファイルです。
 t-fcd2c529 = Spotify では、曲は相手のサーバーにあります。ここでは、あなたの曲です。コンピュータ上のファイルです。
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: Android スマホで github.com/Alamuto/audiophile-releases を開き、.apk をダウンロードしてインストールします。アプリで「ペアリング」をタップし、ここに表示されるコードにカメラを向けてください。
-t-12b8a942 = Android スマホで github.com/Alamuto/audiophile-releases を開き、.apk をダウンロードしてインストールします。アプリで「ペアリング」をタップし、ここに表示されるコードにカメラを向けてください。
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: 最後に、スマホに送るコピーを準備します。あなたの操作が必要な場合は、「あなたの操作待ち」にリクエストが表示されます。
 t-b6925e21 = 最後に、スマホに送るコピーを準備します。あなたの操作が必要な場合は、「あなたの操作待ち」にリクエストが表示されます。
 
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: フォルダー {p} が見つかりません。USBメモリや外付けドライブにある場合は接続して、もう一度読み込んでください。場所を移動した場合は、もう一度選んでください。
-t-c3603a1c = フォルダー { $p } が見つかりません。USBメモリや外付けドライブにある場合は接続して、もう一度読み込んでください。場所を移動した場合は、もう一度選んでください。
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: フォルダ{p}が見つかりません。ディスクを接続して再読み込みするか、別のフォルダを選んでください。
+t-9d37900f = フォルダ{ $p }が見つかりません。ディスクを接続して再読み込みするか、別のフォルダを選んでください。
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: 見つかりませんか？アーティスト名だけ、またはタイトルの一部だけで試してください。ウィッシュリスト では、アプリが時々あなたに代わって検索を繰り返します。
 t-ddb02b96 = 見つかりませんか？アーティスト名だけ、またはタイトルの一部だけで試してください。ウィッシュリスト では、アプリが時々あなたに代わって検索を繰り返します。
 
-# pt: Não preciso agora
-# tr: 今は必要ありません
-t-5a4239ab = 今は必要ありません
-
-# pt: Não quero baixar músicas
-# tr: 音楽はダウンロードしない
-t-6576c4b0 = 音楽はダウンロードしない
-
 # pt: Não uso celular
 # tr: スマホは使いません
 t-1ce798cb = スマホは使いません
-
-# pt: Não uso o Spotify
-# tr: Spotify は使っていません
-t-340d1b3e = Spotify は使っていません
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: 「発見」では、すでに持っていてほとんど聴いていない曲の一部が流れます。
@@ -6324,17 +6528,13 @@ t-1d28b035 = PCの電源が入っていて、Audiophileが開いている必要�
 # tr: PCが探し、ダウンロードし、整理し、再生します。スマホはネットワーク経由でPCのコレクションを再生し、よく聴く曲を保存します。
 t-174815b3 = PCが探し、ダウンロードし、整理し、再生します。スマホはネットワーク経由でPCのコレクションを再生し、よく聴く曲を保存します。
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek が切断されています。検索するには接続してください。
-t-26444cf6 = Soulseek が切断されています。検索するには接続してください。
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseekが切断されています。検索するには接続してください。
+t-f9983ef6 = Soulseekが切断されています。検索するには接続してください。
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseekがサインインを拒否しました: {m}
 t-63bb9cac = Soulseekがサインインを拒否しました: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: ファイルが届きました。内容を確認して「Audiophile に取り込む」をクリックしてください。
-t-31904d5d = ファイルが届きました。内容を確認して「Audiophile に取り込む」をクリックしてください。
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: スマホはどのネットワークでも、ルーターのポートを開けずにPCを自動で見つけます。ダウンロード済みのものは、ネットワークがなくても再生できます。
@@ -6348,10 +6548,6 @@ t-c4207f0d = スマホがPCで再生する内容を操作します
 # tr: 外出先のスマホ
 t-fba5769f = 外出先のスマホ
 
-# pt: O celular já terminou uma sincronização.
-# tr: スマホが同期を完了しました。
-t-5cb4ba1f = スマホが同期を完了しました。
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: アカウント名は公開されます。他の人が見られるのは、あなたが共有した音楽と、アルバムに付属するもの (歌詞、カバー、ブックレット) だけです。
 t-c2d43e1b = アカウント名は公開されます。他の人が見られるのは、あなたが共有した音楽と、アルバムに付属するもの (歌詞、カバー、ブックレット) だけです。
@@ -6360,45 +6556,41 @@ t-c2d43e1b = アカウント名は公開されます。他の人が見られる�
 # tr: パイプラインの役割
 t-ec81ed7a = パイプラインの役割
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: 不足しているものはプレイリストに印が付き、「不足分をダウンロード」でまとめて取得します。
+t-eff7767a = 不足しているものはプレイリストに印が付き、「不足分をダウンロード」でまとめて取得します。
+
 # pt: O que são os plugins
 # tr: プラグインとは
 t-5ef8dcf5 = プラグインとは
-
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: Spotify から持ってきたものは、すでにここにあります。
-t-9f543fd6 = Spotify から持ってきたものは、すでにここにあります。
 
 # pt: O que é o Soulseek
 # tr: Soulseek とは
 t-b1149a2f = Soulseek とは
 
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: サーバーは入力を受け付けましたが、アカウントを確認できませんでした。検索結果が空になる場合があります。
-t-ff18263a = サーバーは入力を受け付けましたが、アカウントを確認できませんでした。検索結果が空になる場合があります。
-
 # pt: Os botões na barra de baixo
 # tr: 下部バーのボタン
 t-e7fffd3f = 下部バーのボタン
+
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: プラグインは別の場所を検索します。アプリには付属していません。信頼できる人のものだけインストールしてください。
+t-853e3731 = プラグインは別の場所を検索します。アプリには付属していません。信頼できる人のものだけインストールしてください。
 
 # pt: Ouvir no celular sem baixar
 # tr: ダウンロードせずにスマホで聴く
 t-dcb892e7 = ダウンロードせずにスマホで聴く
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: ペアリングしました。次にスマホで今すぐ同期をタップしてください。
-t-84c4905a = ペアリングしました。次にスマホで今すぐ同期をタップしてください。
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: ペアリングすると、スマホで自宅でも外出先でも、PCのコレクション全体を事前のダウンロードなしで再生します。
+t-bf69f401 = ペアリングすると、スマホで自宅でも外出先でも、PCのコレクション全体を事前のダウンロードなしで再生します。
 
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: ペアリング済み。まだ送る音楽がありません。音楽が届いたら、次の同期でスマホが自動的に受け取ります。
-t-41fa01f3 = ペアリング済み。まだ送る音楽がありません。音楽が届いたら、次の同期でスマホが自動的に受け取ります。
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: ペアリング済みです。スマホで好きな曲をタップすると、すぐにPCから届きます。
+t-daceb3e7 = ペアリング済みです。スマホで好きな曲をタップすると、すぐにPCから届きます。
 
 # pt: Parear o celular
 # tr: スマホをペアリング
 t-562ffa57 = スマホをペアリング
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: ネットワークに問い合わせ中: 最大30秒かかることがあります。
-t-ec4aa2f1 = ネットワークに問い合わせ中: 最大30秒かかることがあります。
 
 # pt: Playlists, na barra lateral
 # tr: プレイリスト（サイドバー）
@@ -6407,18 +6599,6 @@ t-1c670dc6 = プレイリスト（サイドバー）
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: 同じ検索でも日によって結果が変わり、相手がPCの電源を切ると、ダウンロードは順番を待つか停止することがあります。
 t-c2bc0e3d = 同じ検索でも日によって結果が変わり、相手がPCの電源を切ると、ダウンロードは順番を待つか停止することがあります。
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: まず手順2で音楽の入手先を選んでください。
-t-42bba1ea = まず手順2で音楽の入手先を選んでください。
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: まずパイプラインをオンにしてください。届いたものを整理して、コレクションに入れてくれます。
-t-1c8d741f = まずパイプラインをオンにしてください。届いたものを整理して、コレクションに入れてくれます。
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: 好きな曲を探して、結果のひとつをダウンロードしてみてください。アイデアがなければ、Nine Inch Nailsの『The Slip』を試してみてください。バンド自身がアルバムを無料で公開しています。
-t-63dedd6a = 好きな曲を探して、結果のひとつをダウンロードしてみてください。アイデアがなければ、Nine Inch Nailsの『The Slip』を試してみてください。バンド自身がアルバムを無料で公開しています。
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: 両方のネットワークが直接接続を許可しない場合、音楽は暗号化されたままリレーサーバーを経由し、最大96 kbpsで届きます。その間、ダウンロード分は直接経路を待ちます。
@@ -6436,6 +6616,10 @@ t-a7a642a0 = 曲のラジオ
 # tr: アーティストをフォロー
 t-9ff8fa1d = アーティストをフォロー
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: まだ音楽がありませんか？ SoulseekかプラグインでOK、最初の曲をダウンロードしてください。
+t-11e1829a = まだ音楽がありませんか？ SoulseekかプラグインでOK、最初の曲をダウンロードしてください。
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6444,25 +6628,29 @@ t-c4768193 = Spotify Connect
 # tr: 設定 › プラグインでインストールする小さなプログラムです。それぞれ、音楽のダウンロード、歌詞の取得、情報の修正、リンクの検索など、ひとつの役割を持ちます。
 t-0944958b = 設定 › プラグインでインストールする小さなプログラムです。それぞれ、音楽のダウンロード、歌詞の取得、情報の修正、リンクの検索など、ひとつの役割を持ちます。
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Soulseekを使う方だけ。使う場合は手順2から始めてください。
-t-caa796a4 = Soulseekを使う方だけ。使う場合は手順2から始めてください。
-
 # pt: Tentar agora
 # tr: 今すぐ試す
 t-66958387 = 今すぐ試す
-
-# pt: Testar a busca
-# tr: 検索をテスト
-t-c5070567 = 検索をテスト
 
 # pt: Tocar agora
 # tr: 今すぐ再生
 t-b70ab696 = 今すぐ再生
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: 最初の曲を再生してください。あとは好きな曲をダブルクリックするだけです。
+t-8da10541 = 最初の曲を再生してください。あとは好きな曲をダブルクリックするだけです。
+
+# pt: Trocar a pasta
+# tr: フォルダを変更
+t-a02ffebe = フォルダを変更
+
 # pt: Trocar de conta
 # tr: アカウントを切り替える
 t-ba4ccb02 = アカウントを切り替える
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: ダウンロードしたものはすべてここを通ります。パイプラインが確認し、名前を整えて、コレクションに入れます。
+t-af8f8d9f = ダウンロードしたものはすべてここを通ります。パイプラインが確認し、名前を整えて、コレクションに入れます。
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: デバイスが参加を求めています。名前を確認して許可してください。
@@ -6472,69 +6660,21 @@ t-371b0bf5 = デバイスが参加を求めています。名前を確認して�
 # tr: リクエストが止まり、あなたの操作が必要です。理由はパイプラインで確認できます。
 t-70106ac6 = リクエストが止まり、あなたの操作が必要です。理由はパイプラインで確認できます。
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: サイトがリストを含むファイルを作成し、アプリがダウンロードフォルダ内でそれを自動で見つけます。
-t-d7a55e28 = サイトがリストを含むファイルを作成し、アプリがダウンロードフォルダ内でそれを自動で見つけます。
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: アプリがダウンロードした曲は、すでに再生されています。
-t-d3ac08c1 = アプリがダウンロードした曲は、すでに再生されています。
-
 # pt: Usar o Soulseek
 # tr: Soulseekを使う
 t-896ebd7e = Soulseekを使う
-
-# pt: Ver a pasta
-# tr: フォルダを見る
-t-8ec7aae6 = フォルダを見る
 
 # pt: Ver na Esteira
 # tr: パイプラインで表示
 t-62b50240 = パイプラインで表示
 
-# pt: Ver o que atrapalha
-# tr: 妨げになっているものを表示
-t-bd9292c8 = 妨げになっているものを表示
-
-# pt: Ver o que veio
-# tr: 届いたものを表示
-t-fb52a7d3 = 届いたものを表示
-
 # pt: Ver os aparelhos
 # tr: デバイスを表示
 t-21418bb7 = デバイスを表示
 
-# pt: Você compartilha {a0}.
-# tr: {a0} を共有しています。
-t-8be4fdc3 = { $a0 } を共有しています。
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: こちらは後回しにしました。アプリはコレクションフォルダーに入れた曲を再生します。気が変わったら、ここに戻ってきてください。
-t-5359fd3f = こちらは後回しにしました。アプリはコレクションフォルダーに入れた曲を再生します。気が変わったら、ここに戻ってきてください。
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: 後回しにしてあります。いつでもここに戻ってきてください。
-t-ef6be262 = 後回しにしてあります。いつでもここに戻ってきてください。
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: 今は必要ないとのことでした。必要になったら、いつでもここに戻ってきてください。
-t-f6e64587 = 今は必要ないとのことでした。必要になったら、いつでもここに戻ってきてください。
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: アプリでスマホは使わないとのことでした。気が変わったら、いつでもここに戻ってきてください。
-t-60a0ab40 = アプリでスマホは使わないとのことでした。気が変わったら、いつでもここに戻ってきてください。
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: 使わないと言われましたね。気が変わったら、ここに戻ってください。
-t-6eb45c78 = 使わないと言われましたね。気が変わったら、ここに戻ってください。
-
-# pt: Você já compartilha músicas.
-# tr: すでに音楽を共有しています。
-t-d8c6ac85 = すでに音楽を共有しています。
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: すでに音楽をダウンロードできるプラグインがあります。Soulseekは任意です。
-t-b1116115 = すでに音楽をダウンロードできるプラグインがあります。Soulseekは任意です。
+# pt: Você disse que não usa o celular com o app.
+# tr: アプリでスマホを使っていないとのことでしたね。
+t-70d188d7 = アプリでスマホを使っていないとのことでしたね。
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: 人々が自分のコレクションを交換するネットワークです。中央のカタログはありません。各結果は、誰かのコンピュータ上のファイルです。
@@ -6833,10 +6973,6 @@ t-6cce1902 = バックアップを保存できませんでした: { $e }
 # tr: 削除できませんでした: {e}
 t-7e82dac3 = 削除できませんでした: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: 元に戻せませんでした: {e}
-t-8660cf8b = 元に戻せませんでした: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: プレイリストを統合できませんでした: {e}
 t-d8b561d4 = プレイリストを統合できませんでした: { $e }
@@ -6884,18 +7020,6 @@ t-001f803c = プレイリスト名を変更
 # pt: Restaurar
 # tr: 復元
 t-dea9007a = 復元
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: ファイルがコレクションにない曲はプレイリストから外れます。
-t-17637725 = ファイルがコレクションにない曲はプレイリストから外れます。
-
-# pt: Tirar
-# tr: 削除
-t-02fe62f7 = 削除
-
-# pt: Tirar {a0} não encontradas?
-# tr: 見つからない{a0}を削除しますか?
-t-90839286 = 見つからない{ $a0 }を削除しますか?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: 置き換えを元に戻しました: 曲は見つからなかった元の曲に戻りました
@@ -6964,6 +7088,18 @@ t-1c449763 = Audiophile
 # pt: Instalado em {onde}
 # tr: {onde}にインストールしました
 t-93cd5ffa = { $onde }にインストールしました
+
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: 何も削除されていません。詳細は {pasta} にあります
+t-302e5434 = 何も削除されていません。詳細は { $pasta } にあります
+
+# pt: Não deu para abrir a biblioteca.
+# tr: ライブラリを開けませんでした。
+t-32bc289d = ライブラリを開けませんでした。
+
+# pt: Não deu para abrir a janela.
+# tr: ウィンドウを開けませんでした。
+t-e73772ac = ウィンドウを開けませんでした。
 
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: プロファイルを復元ポイント({p})に戻しました。
@@ -7089,10 +7225,6 @@ t-9d9adfab = ワイン
 # tr: 曲が再び表示されるようになりました
 t-e24b8106 = 曲が再び表示されるようになりました
 
-# pt: Baixar
-# tr: ダウンロード
-t-21840a9a = ダウンロード
-
 # pt: Baixar todas
 # tr: すべてダウンロード
 t-1d15b55d = すべてダウンロード
@@ -7101,17 +7233,9 @@ t-1d15b55d = すべてダウンロード
 # tr: 不足している {a0} 件をダウンロードしますか？
 t-de55c11c = 不足している { $a0 } 件をダウンロードしますか？
 
-# pt: Baixar “{titulo}”?
-# tr: 「{titulo}」をダウンロードしますか？
-t-d77983e9 = 「{ $titulo }」をダウンロードしますか？
-
 # pt: Coletâneas
 # tr: コンピレーション
 t-f6b31750 = コンピレーション
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: パイプラインに送られます。まずプラグイン、どのプラグインにもない場合は Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。
-t-82d7c34b = パイプラインに送られます。まずプラグイン、どのプラグインにもない場合は Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: 1 件ずつパイプラインに送られます。まずプラグイン、次に Soulseek の順で、同じ品質ルールと同じ保存先フォルダーを使います。途中でキャンセルできます。
@@ -7156,6 +7280,10 @@ t-757381d2 = { $a0 } 「{ $PARA_CELULAR }」: このプレイリストをデバ�
 # pt: {a0} em {a1}
 # tr: {a1}の{a0}
 t-e3c3560e = { $a1 }の{ $a0 }
+
+# pt: Baixar
+# tr: ダウンロード
+t-21840a9a = ダウンロード
 
 # pt: Dados das músicas
 # tr: 曲のデータ
@@ -7213,10 +7341,6 @@ t-52d090bf = { $nome } をインストールしますか?
 # tr: {n}個のプラグインをインストールしますか？
 t-d1a9d4f0 = { $n }個のプラグインをインストールしますか？
 
-# pt: Letras
-# tr: 歌詞
-t-9fba25b8 = 歌詞
-
 # pt: Links
 # tr: リンク
 t-9202088e = リンク
@@ -7253,10 +7377,6 @@ t-66a25ebd = 削除
 # tr: プラグインブラウザーを削除しますか？
 t-037722e8 = プラグインブラウザーを削除しますか？
 
-# pt: Remover {nome}?
-# tr: {nome} を削除しますか?
-t-72ad693d = { $nome } を削除しますか?
-
 # pt: Sites que ele declara: {s}
 # tr: 記載されたサイト: {s}
 t-c8ebb11f = 記載されたサイト: { $s }
@@ -7264,10 +7384,6 @@ t-c8ebb11f = 記載されたサイト: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: これらは他の人が作ったプログラムで、お使いのコンピューターであなたの権限で動作します。作成者を信頼できる場合だけインストールしてください。
 t-2d047098 = これらは他の人が作ったプログラムで、お使いのコンピューターであなたの権限で動作します。作成者を信頼できる場合だけインストールしてください。
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: 削除されるのはプログラムだけです。再インストールに備えて設定は残ります。
-t-5f5de022 = 削除されるのはプログラムだけです。再インストールに備えて設定は残ります。
 
 # pt: Usar este
 # tr: これを使う
@@ -7285,9 +7401,17 @@ t-576810c6 = バージョン { $v }。ブラウザーが必要なプラグイン
 # tr: {nome}は今後 {p} を開きます
 t-3126490e = { $nome }は今後 { $p } を開きます
 
+# pt: {nome} de volta
+# tr: {nome} が戻りました
+t-2bb837eb = { $nome } が戻りました
+
 # pt: {nome} instalado
 # tr: {nome} をインストールしました
 t-792a934b = { $nome } をインストールしました
+
+# pt: {nome} removido
+# tr: {nome} を削除しました
+t-104a5843 = { $nome } を削除しました
 
 # pt: {n} plugins instalados
 # tr: {n}個のプラグインをインストール済み
@@ -7305,17 +7429,21 @@ t-2e99a0b2 = これは第三者が作ったプログラムで、あなたの権�
 # tr: 停止中: {a1} 件のうち {a0} 件をリクエスト済み
 t-fb1777cc = 停止中: { $a1 } 件のうち { $a0 } 件をリクエスト済み
 
+# pt: Pedido cancelado
+# tr: リクエストをキャンセルしました
+t-692e5e4c = リクエストをキャンセルしました
+
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} 件をリクエスト済み: パイプラインが検索してダウンロードします
 t-6fecb472 = { $a0 } 件をリクエスト済み: パイプラインが検索してダウンロードします
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: このプレイリストの曲は読み取れません。Spotify と YouTube のプレイリストは使えます。他のサイトでは、曲かアルバムのリンクを貼り付けてください。
+t-fd4a8629 = このプレイリストの曲は読み取れません。Spotify と YouTube のプレイリストは使えます。他のサイトでは、曲かアルバムのリンクを貼り付けてください。
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: このリンクはアルバムまたはプレイリストのものです。ここには1曲のリンクを貼ってください。
 t-67c3eef5 = このリンクはアルバムまたはプレイリストのものです。ここには1曲のリンクを貼ってください。
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: このリンクはプレイリストのものです。曲またはアルバムのリンクを貼ってください。
-t-a7e0d03d = このリンクはプレイリストのものです。曲またはアルバムのリンクを貼ってください。
 
 # pt: Nome ou link
 # tr: 名前またはリンク
@@ -7521,17 +7649,13 @@ t-596718e9 = リンクをコピー
 # tr: オフ
 t-f16429f7 = オフ
 
-# pt: Desligado
-# tr: オフ
-t-e7641a39 = オフ
-
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: このPCから来ていて、新しい選択には含まれていません。PCには残り、もう一度選べば端末に戻ります。端末にもともとあったものには触れません。
 t-b127e102 = このPCから来ていて、新しい選択には含まれていません。PCには残り、もう一度選べば端末に戻ります。端末にもともとあったものには触れません。
 
-# pt: Esquecer
-# tr: 削除
-t-b824faf4 = 削除
+# pt: Esquecer todos
+# tr: すべて削除
+t-1f921c35 = すべて削除
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: このスマホのアプリは古いバージョンです: 更新するとダウンロードせずにコレクション全体を聴けます。ほかの機能はそのまま使えます。
@@ -7709,17 +7833,9 @@ t-dbc39e1c = { $nome }から出ていきます: { $a0 }
 # tr: 許可済みのデバイス
 t-f30337fc = 許可済みのデバイス
 
-# pt: aparelho revogado
-# tr: デバイスを取り消しました
-t-17f1017e = デバイスを取り消しました
-
 # pt: aparelhos permitidos
 # tr: 許可済みのデバイス
 t-6c79420c = 許可済みのデバイス
-
-# pt: aparelhos revogados
-# tr: 取り消し済みのデバイス
-t-ac165424 = 取り消し済みのデバイス
 
 # pt: conectado
 # tr: オンライン
@@ -7789,6 +7905,10 @@ t-bf2cbd00 = 重複した曲は2回追加されません
 # tr: プレイリストにドロップ
 t-eb21abcf = プレイリストにドロップ
 
+# pt: 1 a 9
+# tr: 1〜9
+t-4001498c = 1〜9
+
 # pt: Aba anterior
 # tr: 前のタブ
 t-f747b0d3 = 前のタブ
@@ -7816,6 +7936,10 @@ t-83c19480 = リストを移動
 # pt: Capa cheia
 # tr: フルカバー
 t-44ce9a12 = フルカバー
+
+# pt: Comparar no Verificador
+# tr: チェッカーで比較
+t-aa22acb7 = チェッカーで比較
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -7869,6 +7993,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl+クリック
 t-360e5867 = Ctrl+クリック
@@ -7889,6 +8017,14 @@ t-ddbd6b0b = F11
 # tr: タブを閉じる
 t-0a497c7d = タブを閉じる
 
+# pt: Ficar com a escolhida
+# tr: 選んだものを残す
+t-f5a926ca = 選んだものを残す
+
+# pt: Ficar com uma pelo número
+# tr: 番号で1つ残す
+t-1ab9dd1e = 番号で1つ残す
+
 # pt: Fila
 # tr: キュー
 t-2f183caf = キュー
@@ -7900,6 +8036,10 @@ t-f3ebe221 = ホーム、Soulseek、検索
 # pt: Listas
 # tr: リスト
 t-6cf94949 = リスト
+
+# pt: Não são repetidas
+# tr: 重複ではない
+t-5420519b = 重複ではない
 
 # pt: Procurar qualquer coisa
 # tr: 何でも検索
@@ -7945,21 +8085,17 @@ t-350315b8 = Audiophileへようこそ
 # tr: 始める
 t-4fbc898c = 始める
 
+# pt: Começar a ouvir
+# tr: 聴き始める
+t-a18b779a = 聴き始める
+
 # pt: Continuar
 # tr: 続ける
 t-b9c116de = 続ける
 
-# pt: DESTAQUE · {a0}
-# tr: アクセント · {a0}
-t-89f5f1fb = アクセント · { $a0 }
-
-# pt: Do seu jeito
-# tr: あなたらしく
-t-d5bf689e = あなたらしく
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: 空でも構わないので、フォルダを1つ選んでください。Audiophileはそのフォルダの音楽を読み込み、ダウンロードしたものを整理した状態で保存し、Soulseekで共有します。後から設定 → コレクションで変更できます。
-t-df1ead2b = 空でも構わないので、フォルダを1つ選んでください。Audiophileはそのフォルダの音楽を読み込み、ダウンロードしたものを整理した状態で保存し、Soulseekで共有します。後から設定 → コレクションで変更できます。
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: 音楽のフォルダを選んでください。まだない場合はスキップしてください。その後すぐ、アプリがダウンロードを手伝います。
+t-591116da = 音楽のフォルダを選んでください。まだない場合はスキップしてください。その後すぐ、アプリがダウンロードを手伝います。
 
 # pt: IDIOMA
 # tr: 言語
@@ -7984,18 +8120,6 @@ t-8872148c = 今はスキップ
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: アプリが落ちたとき、エラーまでの操作手順を開発者に報告として送れます。名前、パスワード、ファイル、入力した内容は含まれません。初期状態ではオフです。オンにしていただけると大変助かります。多くの問題は、書く時間がある人がいないために私まで届かないのです。
 t-2b7cd085 = アプリが落ちたとき、エラーまでの操作手順を開発者に報告として送れます。名前、パスワード、ファイル、入力した内容は含まれません。初期状態ではオフです。オンにしていただけると大変助かります。多くの問題は、書く時間がある人がいないために私まで届かないのです。
-
-# pt: TEMA
-# tr: テーマ
-t-b2226d04 = テーマ
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: テーマとアクセントカラー。曲の再生中はジャケットから色が決まり、ここで選んだ色はジャケットに色がないときに使われます。すべて設定 → 外観で変更できます。
-t-dd0422d1 = テーマとアクセントカラー。曲の再生中はジャケットから色が決まり、ここで選んだ色はジャケットに色がないときに使われます。すべて設定 → 外観で変更できます。
-
-# pt: Trocar a pasta
-# tr: フォルダを変更
-t-a02ffebe = フォルダを変更
 
 # pt: Um pedido
 # tr: お願い
@@ -8145,6 +8269,10 @@ t-f0b0b60a = ↑ ↓ またはマウスホイールで切り替え · Sで保存
 # tr: フォロー: 新譜が出たらお知らせ
 t-2db9f3c8 = フォロー: 新譜が出たらお知らせ
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: 曲はそれぞれパイプラインへのリクエストになります。リンクからは Spotify で最大 50 曲、YouTube で最大 100 曲が届きます。それ以上の場合は、プレイリスト全体を取り込むことを提案します。
+t-a9cd2463 = 曲はそれぞれパイプラインへのリクエストになります。リンクからは Spotify で最大 50 曲、YouTube で最大 100 曲が届きます。それ以上の場合は、プレイリスト全体を取り込むことを提案します。
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: つづりを確認するか、Soulseekで直接検索してください。
 t-aaebc728 = つづりを確認するか、Soulseekで直接検索してください。
@@ -8216,6 +8344,10 @@ t-49cfe3c3 = 取り込む
 # pt: Trazer a música deste link
 # tr: このリンクの曲を取得
 t-b3f33a1f = このリンクの曲を取得
+
+# pt: Trazer as músicas desta playlist
+# tr: このプレイリストの曲を取り込む
+t-9de4de2b = このプレイリストの曲を取り込む
 
 # pt: Trazer o álbum deste link
 # tr: このリンクのアルバムを取得
@@ -8581,10 +8713,6 @@ t-fd28706a = 3時間
 # tr: 6時間
 t-b07506d9 = 6時間
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: パイプラインは本当のロスレス版を探します (プラグインと Soulseek)。届いて検証に合格したら差し替え、古いファイルは _substituidos に移動します
-t-d3fb6316 = パイプラインは本当のロスレス版を探します (プラグインと Soulseek)。届いて検証に合格したら差し替え、古いファイルは _substituidos に移動します
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: この日時点のライブラリ · {mb} MB
 t-04530aa2 = この日時点のライブラリ · { $mb } MB
@@ -8637,6 +8765,10 @@ t-592b2dd0 = Windowsへのサインイン時に最小化して開きます
 # tr: テーマフォルダーを開く
 t-c2eef1d4 = テーマフォルダーを開く
 
+# pt: Abrir o Verificador
+# tr: チェッカーを開く
+t-36d79b60 = チェッカーを開く
+
 # pt: Abrir o guia
 # tr: ガイドを開く
 t-62961b30 = ガイドを開く
@@ -8657,10 +8789,6 @@ t-1894f084 = 単語ごとに点灯
 # tr: フォルダーを監視
 t-b64083fb = フォルダーを監視
 
-# pt: Acrescentar uma saída
-# tr: 出力を追加
-t-43480438 = 出力を追加
-
 # pt: Adicionar
 # tr: 追加
 t-b04d86b5 = 追加
@@ -8676,6 +8804,10 @@ t-d71d9096 = フォルダーを追加…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 音楽のあるフォルダーを追加してください。アプリがタグを読み取ってコレクションを構築します
 t-a3775fe0 = 音楽のあるフォルダーを追加してください。アプリがタグを読み取ってコレクションを構築します
+
+# pt: Agora não
+# tr: 今はやめておく
+t-800b43bc = 今はやめておく
 
 # pt: Agora: {nome_atual}
 # tr: 現在: {nome_atual}
@@ -8833,17 +8965,9 @@ t-4039cd54 = 検索、ダウンロード、確認、整理、変換を自動で�
 # tr: インターネットで歌詞を検索
 t-0a3fc820 = インターネットで歌詞を検索
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Soulseek で検索して手動で選ぶ
-t-264e017e = Soulseek で検索して手動で選ぶ
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
 t-afe49416 = 各フォルダーを1枚のアルバムとして扱います。タグが乱れているコレクションに便利です
-
-# pt: Capa
-# tr: ジャケット
-t-374f724e = ジャケット
 
 # pt: Capa das playlists
 # tr: プレイリストのジャケット
@@ -8856,10 +8980,6 @@ t-ebb7aac1 = 埋め込みジャケット
 # pt: Capa no ícone da barra de tarefas
 # tr: タスクバーのアイコンにジャケットを使う
 t-52bffc7a = タスクバーのアイコンにジャケットを使う
-
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: 元サイズのカバーは画像全体を保存します。アーカイブに最適
-t-0b8f289b = 元サイズのカバーは画像全体を保存します。アーカイブに最適
 
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小さなジャケット、名前、コントロールを横並びに表示
@@ -8929,17 +9049,9 @@ t-91cc4877 = スマホとの接続
 # tr: 確認
 t-ec4c4717 = 確認
 
-# pt: Conferir de novo
-# tr: もう一度確認
-t-973a5412 = もう一度確認
-
 # pt: Conferir integridade
 # tr: 整合性を確認
 t-65f747df = 整合性を確認
-
-# pt: Conferir se é sem perda de verdade
-# tr: 本物のロスレスか確認
-t-c06be522 = 本物のロスレスか確認
 
 # pt: Contas
 # tr: アカウント
@@ -8960,10 +9072,6 @@ t-51a065fd = アプリをプログラムフォルダーにコピーし、スタ�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: プロファイルをコピーして旧アプリを読み取り中
 t-78dd6ce3 = プロファイルをコピーして旧アプリを読み取り中
-
-# pt: Copiar a lista
-# tr: リストをコピー
-t-1e0d9697 = リストをコピー
 
 # pt: Cor da capa
 # tr: ジャケットの色
@@ -9048,10 +9156,6 @@ t-1744711a = オフの場合、ペアリング済みのデバイスだけが接�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: オフ: MP3（時に最良版）はそのまま、これ以上劣化せずに転送
 t-51f14abd = オフ: MP3（時に最良版）はそのまま、これ以上劣化せずに転送
-
-# pt: Desligar esta saída
-# tr: この出力をオフにする
-t-8f277000 = この出力をオフにする
 
 # pt: Destaque
 # tr: アクセント
@@ -9325,10 +9429,6 @@ t-051d5c16 = オンですが、起動しませんでした(ログを確認して
 # tr: IPv6をオンにする
 t-fb395fcd = IPv6をオンにする
 
-# pt: Ligar esta saída
-# tr: この出力をオンにする
-t-e43dc292 = この出力をオンにする
-
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: タイムラインと音量を大きくして、マウスでつかみやすくします
 t-94160f94 = タイムラインと音量を大きくして、マウスでつかみやすくします
@@ -9396,10 +9496,6 @@ t-d7aa66b6 = アルバムを表示
 # pt: Mostrar o “amei”
 # tr: お気に入りを表示
 t-8723fa51 = お気に入りを表示
-
-# pt: Mostrar todos ({a0})
-# tr: すべて表示 ({a0})
-t-4c8ffd50 = すべて表示 ({ $a0 })
 
 # pt: Muda ao reabrir o Audiophile
 # tr: Audiophileを開き直すと反映されます
@@ -9573,10 +9669,6 @@ t-50ecc3cd = 開いている各プレイリストの上部のモザイク
 # tr: コンピューター名
 t-ae30b322 = コンピューター名
 
-# pt: O que fazer com eles
-# tr: これらをどうするか
-t-2d5a2469 = これらをどうするか
-
 # pt: O que forma um álbum
 # tr: アルバムの判定基準
 t-8642aa40 = アルバムの判定基準
@@ -9613,10 +9705,6 @@ t-0525edd6 = Audiophile のアイコンには再生中の曲のカバーが表�
 # tr: MP3のカットオフをスペクトルで確認します
 t-317dbf72 = MP3のカットオフをスペクトルで確認します
 
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: コレクション内のすべての FLAC（と WAV、AIFF…）のスペクトルを調べ、変換された MP3 を探します。時間がかかることがあります。何も変更しません
-t-0286347f = コレクション内のすべての FLAC（と WAV、AIFF…）のスペクトルを調べ、変換された MP3 を探します。時間がかかることがあります。何も変更しません
-
 # pt: Onda na linha do tempo
 # tr: タイムラインに波形を表示
 t-4611039e = タイムラインに波形を表示
@@ -9640,10 +9728,6 @@ t-080848de = ファイルを整理
 # pt: Organizar e converter
 # tr: 整理と変換
 t-361b9cad = 整理と変換
-
-# pt: Original
-# tr: 元サイズ
-t-a2fe7692 = 元サイズ
 
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: 進行中のダウンロードは {a0} から出て、アプリ内部のフォルダに移動します
@@ -9733,14 +9817,6 @@ t-329aed8b = 「すべて」でも、スマホには決して送らないフォ�
 # tr: 送らないフォルダー
 t-722401e2 = 送らないフォルダー
 
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: パイプラインに依頼済み: パイプライン画面で確認
-t-fe67f70d = パイプラインに依頼済み: パイプライン画面で確認
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: パイプラインに本物のロスレス版を依頼
-t-6d332ca9 = パイプラインに本物のロスレス版を依頼
-
 # pt: Pequenas
 # tr: 小
 t-42125457 = 小
@@ -9813,10 +9889,6 @@ t-d40c0ffc = Q
 # tr: フレームレート
 t-05da61e8 = フレームレート
 
-# pt: Qualidade e capa
-# tr: 品質とカバー
-t-e75af6bd = 品質とカバー
-
 # pt: Qualidade para o celular
 # tr: スマホ用の品質
 t-c563844e = スマホ用の品質
@@ -9888,10 +9960,6 @@ t-c68b6abe = 現在の出力
 # pt: Saída escolhida (desligada agora)
 # tr: 選択した出力(現在はオフ)
 t-356e2f5f = 選択した出力(現在はオフ)
-
-# pt: Saída {n}
-# tr: 出力 {n}
-t-c20f0b12 = 出力 { $n }
 
 # pt: Saídas extras
 # tr: 追加の出力
@@ -9993,10 +10061,6 @@ t-881ba71a = 歌詞のサイズ
 # tr: 文字サイズ
 t-54d49e38 = 文字サイズ
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: 疑わしいものも (合計 {a0})
-t-27ad5b9f = 疑わしいものも (合計 { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: メディアキー、音量パネル、ロック画面
 t-43f992eb = メディアキー、音量パネル、ロック画面
@@ -10013,13 +10077,13 @@ t-2f47f124 = テーマ
 # tr: 別の言葉をお試しください: テーマ、フォルダー、イコライザー、ショートカット…
 t-c54be087 = 別の言葉をお試しください: テーマ、フォルダー、イコライザー、ショートカット…
 
+# pt: Tirar
+# tr: 削除
+t-02fe62f7 = 削除
+
 # pt: Tirar da coleção
 # tr: コレクションから削除
 t-a9869760 = コレクションから削除
-
-# pt: Tirar esta saída
-# tr: この出力を削除
-t-f90a44d9 = この出力を削除
 
 # pt: Travar a posição
 # tr: 位置を固定
@@ -10049,10 +10113,6 @@ t-8ae0ba69 = ここでの変更はすぐに反映され、保存されます。
 # tr: Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 {a0}%
 t-0319af46 = Windows の拡大率に加えて、すべてが一緒に大きくなります · 現在 { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: すべてパイプラインに依頼済み: パイプライン画面で確認
-t-b7efc892 = すべてパイプラインに依頼済み: パイプライン画面で確認
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: すべてが {p} フォルダを使うようになります。ファイルは場所を動かず、元に戻すこともできます。
 t-63976daf = すべてが { $p } フォルダを使うようになります。ファイルは場所を動かず、元に戻すこともできます。
@@ -10072,10 +10132,6 @@ t-e791dd9d = 各曲の横に1つ
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: 次の曲が始まるとき、前の曲がフェードアウトします。オフの場合は間隔なしで切り替わります
 t-b8a34cfe = 次の曲が始まるとき、前の曲がフェードアウトします。オフの場合は間隔なしで切り替わります
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
-t-8f3617d9 = もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
 
 # pt: Uma pasta de gênero antes do artista
 # tr: アーティストの前にジャンルのフォルダーを作成
@@ -10104,10 +10160,6 @@ t-593040fc = V0 と V2: 可変ビットレート（V0 が最良）; 標準 { $q 
 # pt: Ver
 # tr: 表示
 t-e4bb0022 = 表示
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: 偽 FLAC のロスレス版 ({a0})
-t-ae8bc49e = 偽 FLAC のロスレス版 ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: バージョン {a0} · Rustによる再構築
@@ -10237,21 +10289,9 @@ t-0976818c = 聴取中 プロファイル リッチプレゼンス
 # tr: スクロブル お気に入り プロファイル アカウント
 t-04298155 = スクロブル お気に入り プロファイル アカウント
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: {a0} 件確認 · 問題あり {a1} 件（下記）
-t-59918071 = { $a0 } 件確認 · 問題あり { $a1 } 件（下記）
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: {a0} 件確認: すべて本物のロスレス
-t-d25916e6 = { $a0 } 件確認: すべて本物のロスレス
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 色 アクセント windows バイオレット ブルー グリーン ピンク
 t-5a8b8e48 = { $a0 } 色 アクセント windows バイオレット ブルー グリーン ピンク
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a1} 件中 {a0} 件 · 問題あり {a2} 件
-t-53e01cae = { $a1 } 件中 { $a0 } 件 · 問題あり { $a2 } 件
 
 # pt: {a0} fontes
 # tr: フォント{a0}件
@@ -10280,10 +10320,6 @@ t-27e9e1a9 = { $e }。修正するまで、アプリは既定のテーマを使�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · ダウンロードしたものを受け取り、Soulseekが共有するフォルダです
 t-2047bc87 = { $n } · ダウンロードしたものを受け取り、Soulseekが共有するフォルダです
-
-# pt: {p} · desligada
-# tr: {p} · オフ
-t-8c40c430 = { $p } · オフ
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ダウンロードしたものは整理されてここに届きます(コレクションで変更)
@@ -10632,6 +10668,10 @@ t-d5e9b3d5 = ソースを選択 · { $a0 }
 # pt: Escolhas, quarentenas e erros aparecem aqui.
 # tr: 選択、隔離、エラーがここに表示されます。
 t-233ada8c = 選択、隔離、エラーがここに表示されます。
+
+# pt: Escolher a pasta da coleção
+# tr: コレクションのフォルダーを選択
+t-77696d25 = コレクションのフォルダーを選択
 
 # pt: Escolher coleção
 # tr: コレクションを選択
@@ -11037,10 +11077,6 @@ t-d28470ae = すべてのアルバム
 # tr: 星{a0}つ以上
 t-6b21e2df = 星{ $a0 }つ以上
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: このネットワークは、人々が共有しているからこそ成り立っています。共有している人にだけダウンロードを許す人も多くいます。
-t-66b92f86 = このネットワークは、人々が共有しているからこそ成り立っています。共有している人にだけダウンロードを許す人も多くいます。
-
 # pt: Abrir o tutorial
 # tr: チュートリアルを開く
 t-63002950 = チュートリアルを開く
@@ -11049,77 +11085,49 @@ t-63002950 = チュートリアルを開く
 # tr: 整理
 t-9c3f5cfd = 整理
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: こうすると、ゼロからではなく、お気に入りとプレイリストから始められます。
-t-14593091 = こうすると、ゼロからではなく、お気に入りとプレイリストから始められます。
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: 実際の画面で行う5つのステップです。うまくいったことはアプリが自動で記録します。
-t-a5b25764 = 実際の画面で行う5つのステップです。うまくいったことはアプリが自動で記録します。
-
-# pt: Começar o tutorial
-# tr: チュートリアルを開始
-t-f491ea95 = チュートリアルを開始
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: 最初の曲が再生されるまで。アプリが完了した項目を自動でチェックします。
+t-9245fca0 = 最初の曲が再生されるまで。アプリが完了した項目を自動でチェックします。
 
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
 
-# pt: De onde vem a música
-# tr: 音楽の入手先
-t-c5a7deb9 = 音楽の入手先
-
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: その後は、プロフィールメニュー（上部）の「ヘルプ」にあります。
 t-5954f869 = その後は、プロフィールメニュー（上部）の「ヘルプ」にあります。
-
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: 次に、Wi-Fiから切り替えて曲を再生してみてください。結果はアプリのチュートリアルに表示されます。
-t-f214ec76 = 次に、Wi-Fiから切り替えて曲を再生してみてください。結果はアプリのチュートリアルに表示されます。
 
 # pt: Dúvidas rápidas
 # tr: クイック質問
 t-61536cb8 = クイック質問
 
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: リクエストから再生まで、一度すべての流れを試して、どのように動くか確認してください。
-t-e98bd049 = リクエストから再生まで、一度すべての流れを試して、どのように動くか確認してください。
-
 # pt: Feito
 # tr: 完了
 t-904f0a12 = 完了
-
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: スマホでどの曲でもタップしてください。PCからすぐに届きます。「スマホにダウンロード済み」で、保存するものを選べます。
-t-8fa95745 = スマホでどの曲でもタップしてください。PCからすぐに届きます。「スマホにダウンロード済み」で、保存するものを選べます。
 
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: ペアリングしていませんか？両方を同じWi-Fiに入れ、両方でアプリを開いたまま、新しいコードを作成してください。
 t-f70f89b0 = ペアリングしていませんか？両方を同じWi-Fiに入れ、両方でアプリを開いたまま、新しいコードを作成してください。
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: 進まない場合は、別の結果か、別の方法（プラグインまたはSoulseek）を試してください。
-t-ef213606 = 進まない場合は、別の結果か、別の方法（プラグインまたはSoulseek）を試してください。
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: 再生されませんか？ 下のバーの右端で音量と音声出力を確認してください。
+t-273460b4 = 再生されませんか？ 下のバーの右端で音量と音声出力を確認してください。
 
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: アプリは2つの方法でダウンロードします: インストールしたプラグインとSoulseek。どちらか一方で十分で、両方使うこともできます。
-t-dd46d85f = アプリは2つの方法でダウンロードします: インストールしたプラグインとSoulseek。どちらか一方で十分で、両方使うこともできます。
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: アプリにはプラグインが付属していません。信頼できる人のものだけをインストールしてください。Soulseekでは、誰かが検索に応答すると手順にチェックが付きます。
-t-785033b2 = アプリにはプラグインが付属していません。信頼できる人のものだけをインストールしてください。Soulseekでは、誰かが検索に応答すると手順にチェックが付きます。
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: ファイルが表示されませんか？Spotify の画面にドラッグしてください。
-t-09d90ccc = ファイルが表示されませんか？Spotify の画面にドラッグしてください。
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: アプリはファイルを再生します。自分のファイル、またはアプリがダウンロードしたファイルです。
+t-dc370977 = アプリはファイルを再生します。自分のファイル、またはアプリがダウンロードしたファイルです。
 
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: スマホは、コレクション全体をダウンロードせずに再生し、よく聴く曲を保存します。
 t-5b505ee1 = スマホは、コレクション全体をダウンロードせずに再生し、よく聴く曲を保存します。
 
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: チュートリアルでは、最初の検索からスマホで曲を聴くまで案内します。
-t-a5af99fc = チュートリアルでは、最初の検索からスマホで曲を聴くまで案内します。
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: 音は、ファイルに入っているとおりに、途中で何も加えずに出力されます。
+t-be8d73dc = 音は、ファイルに入っているとおりに、途中で何も加えずに出力されます。
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: チュートリアルで最初の曲の再生まで案内します。
+t-0e82144e = チュートリアルで最初の曲の再生まで案内します。
 
 # pt: Passo {a} de {b}
 # tr: ステップ {a} / {b}
@@ -11129,9 +11137,9 @@ t-ac29b8ed = ステップ { $a } / { $b }
 # tr: 確認が必要です
 t-00d400fa = 確認が必要です
 
-# pt: Primeiro download
-# tr: 最初のダウンロード
-t-21e4669c = 最初のダウンロード
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: 完了です。いつでも各ステップを見直せます。
+t-f6a053a8 = 完了です。いつでも各ステップを見直せます。
 
 # pt: Próximo passo
 # tr: 次のステップ
@@ -11145,29 +11153,29 @@ t-f7e1d734 = スキップ
 # tr: 始めるのを手伝ってほしいですか？
 t-79879d6f = 始めるのを手伝ってほしいですか？
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: チュートリアルをぜひお試しください。実際の画面で、最初の検索からスマホでの再生まで5つのステップで進みます。後で見たい場合は、プロフィールメニュー（上部）の「ヘルプ」にあります。
-t-17e123bf = チュートリアルをぜひお試しください。実際の画面で、最初の検索からスマホでの再生まで5つのステップで進みます。後で見たい場合は、プロフィールメニュー（上部）の「ヘルプ」にあります。
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: 音楽もアカウントもない？ Soulseekは無料で、名前とパスワードだけ必要です。
+t-f982e3ad = 音楽もアカウントもない？ Soulseekは無料で、名前とパスワードだけ必要です。
+
+# pt: Sua música
+# tr: あなたの音楽
+t-c9c4b5b6 = あなたの音楽
+
+# pt: Tocar a primeira
+# tr: 最初の曲を再生
+t-94d77290 = 最初の曲を再生
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: どこかのステップで止まっていますか？場所を教えてください。後から来る人のための修正に役立ちます。
 t-0ddb4146 = どこかのステップで止まっていますか？場所を教えてください。後から来る人のための修正に役立ちます。
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: 大きなフォルダは最初の読み取りに数分かかります。アプリは使い続けられます。
-t-390e2582 = 大きなフォルダは最初の読み取りに数分かかります。アプリは使い続けられます。
-
-# pt: Vamos fazer juntos?
-# tr: 一緒にやりましょうか？
-t-7264b6e1 = 一緒にやりましょうか？
-
 # pt: Ver o tutorial
 # tr: チュートリアルを見る
 t-b59cca73 = チュートリアルを見る
 
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: 5つのステップはすべて完了しました。好きなときにどれでも見直せます。
-t-08e26c73 = 5つのステップはすべて完了しました。好きなときにどれでも見直せます。
+# pt: Ver os passos
+# tr: 手順を見る
+t-2c6cf72b = 手順を見る
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: チュートリアルのステップを {a} / {b} 完了しました。
@@ -12033,9 +12041,9 @@ t-ab436f0f = お気に入りから外す
 # tr: このルールを削除
 t-c91dff29 = このルールを削除
 
-# pt: Tirar todas as não encontradas…
-# tr: 見つからないものをすべて削除…
-t-65979fb9 = 見つからないものをすべて削除…
+# pt: Tirar todas as não encontradas
+# tr: 見つからないものをすべて削除
+t-bfafd8bf = 見つからないものをすべて削除
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio
@@ -12064,6 +12072,10 @@ t-99446055 = タイトル
 # pt: Uma lista inteligente nova: estas regras mais o filtro
 # tr: 新しいスマートリスト: これらのルールとフィルター
 t-be6a79b8 = 新しいスマートリスト: これらのルールとフィルター
+
+# pt: Ver as playlists
+# tr: プレイリストを見る
+t-4b67b3c9 = プレイリストを見る
 
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: 探していた日本盤のプレスを見つけました
@@ -12169,6 +12181,10 @@ t-2781b730 = 先にプラグインでダウンロード
 # tr: 今すぐサービスを確認
 t-67003ffc = 今すぐサービスを確認
 
+# pt: Conferir todos
+# tr: すべて確認
+t-5c8b1dba = すべて確認
+
 # pt: Editar
 # tr: 編集
 t-39461426 = 編集
@@ -12249,6 +12265,10 @@ t-1a5ac945 = リクエスト
 # tr: 確認を求める
 t-72b24dcd = 確認を求める
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: 各デバイスに、そのサービスが今動いているか確認します
+t-7eca0e6f = 各デバイスに、そのサービスが今動いているか確認します
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: プラグインは別のプログラムです。歌詞、データ、音楽を探す場所を増やせます。
 t-5f775124 = プラグインは別のプログラムです。歌詞、データ、音楽を探す場所を増やせます。
@@ -12276,6 +12296,10 @@ t-3b31d64a = サブフォルダーなし：変数にはパッケージのフォ�
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: .fext か .zip に対応。インストール前に動作内容を表示します
 t-adb78637 = {""}.fext か .zip に対応。インストール前に動作内容を表示します
+
+# pt: Serviços dos plugins
+# tr: プラグインのサービス
+t-63706526 = プラグインのサービス
 
 # pt: Solte aqui um ou vários plugins
 # tr: ここに1つ以上のプラグインをドロップ
@@ -12433,13 +12457,9 @@ t-84524be9 = 数秒かかることがあります。
 # tr: 検索
 t-bf378159 = 検索
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: 曲を検索するか、リンクを貼り付けてください。取り込んだものはパイプラインを通ります。
-t-deaecabe = 曲を検索するか、リンクを貼り付けてください。取り込んだものはパイプラインを通ります。
-
-# pt: Sincronizada
-# tr: 同期あり
-t-31adee86 = 同期あり
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: 曲を検索するか、Spotify や YouTube の曲・アルバム・プレイリストのリンクを貼り付けてください。取り込んだものはすべてパイプラインを通ります。
+t-43eff7b5 = 曲を検索するか、Spotify や YouTube の曲・アルバム・プレイリストのリンクを貼り付けてください。取り込んだものはすべてパイプラインを通ります。
 
 # pt: Toque uma música, ou use o menu dela.
 # tr: 曲を再生するか、曲のメニューを使ってください。
@@ -12457,25 +12477,45 @@ t-bb1317c2 = 使用してファイルに書き込む
 # tr: 曲がほかにどこにあるか、名前かリンクで調べます。
 t-f40f2c1d = 曲がほかにどこにあるか、名前かリンクで調べます。
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: 同じ曲が複数保存されています。外したものはアプリのごみ箱に入ります。
-t-419eb8ed = 同じ曲が複数保存されています。外したものはアプリのごみ箱に入ります。
+# pt: A mais antiga; são iguais
+# tr: 古い方；同一です
+t-de581a39 = 古い方；同一です
+
+# pt: As outras são cópias
+# tr: ほかはコピーです
+t-61435ffb = ほかはコピーです
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: コレクションの曲はどれも1つだけ保存されています。
 t-9eaccde3 = コレクションの曲はどれも1つだけ保存されています。
 
-# pt: Comparar no Verificador
-# tr: チェッカーで比較
-t-aa22acb7 = チェッカーで比較
+# pt: Desfazer a última
+# tr: 最後の操作を元に戻す
+t-9afcf7ce = 最後の操作を元に戻す
 
 # pt: Em álbuns diferentes
 # tr: 別々のアルバム
 t-83393d1e = 別々のアルバム
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: 残すバージョンを選んでください。ほかはアプリのごみ箱に入り、すべて元に戻せます。
+t-4c30183c = 残すバージョンを選んでください。ほかはアプリのごみ箱に入り、すべて元に戻せます。
+
+# pt: Ficar com esta
+# tr: これを残す
+t-09a0e066 = これを残す
+
+# pt: Ignoradas
+# tr: 無視中
+t-fb94eb99 = 無視中
+
 # pt: Lendo a coleção…
 # tr: コレクションを読み込み中…
 t-250d8a38 = コレクションを読み込み中…
+
+# pt: Mais ouvida
+# tr: 再生回数順
+t-49681e5b = 再生回数順
 
 # pt: Melhor qualidade
 # tr: 最高の音質
@@ -12489,6 +12529,10 @@ t-d9f6a0cb = もっと見る
 # tr: 重複なし
 t-e4016b51 = 重複なし
 
+# pt: Nenhum grupo ignorado
+# tr: 無視中のグループはありません
+t-77618de0 = 無視中のグループはありません
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: 同じトラックが2つあるアルバムはありません。
 t-17be3c6b = 同じトラックが2つあるアルバムはありません。
@@ -12501,13 +12545,61 @@ t-fe48c25c = 複数のアルバムにあるトラックはありません。
 # tr: 同じアルバム内
 t-d73ed433 = 同じアルバム内
 
+# pt: Ouvir um trecho
+# tr: 一部を試聴
+t-6d820707 = 一部を試聴
+
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: 「重複ではない」にすると、このグループはここに保存されます。
+t-09a86e21 = 「重複ではない」にすると、このグループはここに保存されます。
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: {a0}/{a1} を解決中。アプリはそのまま使えます。
+t-b029725d = { $a0 }/{ $a1 } を解決中。アプリはそのまま使えます。
+
 # pt: Sem álbum
 # tr: アルバムなし
 t-9f2e6788 = アルバムなし
 
+# pt: Tem capa
+# tr: カバーあり
+t-8de1a4fc = カバーあり
+
 # pt: Um instante.
 # tr: 少々お待ちください。
 t-7e2b4ec1 = 少々お待ちください。
+
+# pt: Voltar para a lista
+# tr: リストに戻る
+t-6ef35681 = リストに戻る
+
+# pt: desfazer
+# tr: 元に戻す
+t-fb60c437 = 元に戻す
+
+# pt: escolher
+# tr: 選ぶ
+t-81953c04 = 選ぶ
+
+# pt: ficar com esta
+# tr: これを残す
+t-e704d946 = これを残す
+
+# pt: grupo
+# tr: グループ
+t-1470de0a = グループ
+
+# pt: grupo ignorado
+# tr: 無視中のグループ
+t-d781ab65 = 無視中のグループ
+
+# pt: grupos ignorados
+# tr: 無視中のグループ
+t-7b6405d7 = 無視中のグループ
+
+# pt: guardando {n}
+# tr: {n} を保存中
+t-3af30978 = { $n } を保存中
 
 # pt: música repetida
 # tr: 重複した曲
@@ -12517,9 +12609,221 @@ t-7ca4b221 = 重複した曲
 # tr: 重複した曲
 t-f8379321 = 重複した曲
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · 余分は{a1}
-t-7bfcafac = { $a0 } · 余分は{ $a1 }
+# pt: não são repetidas
+# tr: 重複ではない
+t-1446007b = 重複ではない
+
+# pt: versão
+# tr: バージョン
+t-32e951a2 = バージョン
+
+# pt: voltar para a lista
+# tr: リストに戻る
+t-d50b2261 = リストに戻る
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · 余分 {a1} · {a2} 解放
+t-7180e34b = { $a0 } · 余分 { $a1 } · { $a2 } 解放
+
+# pt: Álbum mais completo
+# tr: 最も完全なアルバム
+t-a65061be = 最も完全なアルバム
+
+# pt:  · falta 1
+# tr:  · 残り 1
+t-13cb0ce3 = {""} · 残り 1
+
+# pt:  · faltam {n}
+# tr:  · 残り {n}
+t-962a95c3 = {""} · 残り { $n }
+
+# pt:  · tudo em dia
+# tr:  · すべて最新
+t-17461c12 = {""} · すべて最新
+
+# pt:  · {l} livres no disco
+# tr:  · ディスクの空き {l}
+t-dc28174e = {""} · ディスクの空き { $l }
+
+# pt:  · {n} para você conferir
+# tr:  · {n} 件を確認してください
+t-c455fa27 = {""} · { $n } 件を確認してください
+
+# pt: Acrescentar uma saída
+# tr: 出力を追加
+t-43480438 = 出力を追加
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: 変換後にフォルダーから削除しました：{a}
+t-09822ef7 = 変換後にフォルダーから削除しました：{ $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: パイプラインが完了したリクエストは、このフォルダーにも入ります
+t-51eb2693 = パイプラインが完了したリクエストは、このフォルダーにも入ります
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 元サイズのカバーは画像全体を保存します。アーカイブに最適
+t-0b8f289b = 元サイズのカバーは画像全体を保存します。アーカイブに最適
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: フォルダーに似た曲が {n} 件あります。ご回答がない限り変換されません
+t-b10e4709 = フォルダーに似た曲が { $n } 件あります。ご回答がない限り変換されません
+
+# pt: Começa quando a outra saída terminar
+# tr: もう一方の出力が終わると始まります
+t-7cb90edf = もう一方の出力が終わると始まります
+
+# pt: Comparando a coleção com a pasta…
+# tr: コレクションとフォルダーを比較しています…
+t-b788f47d = コレクションとフォルダーを比較しています…
+
+# pt: Convertendo {n} de {t}
+# tr: {t} 中 {n} を変換しています
+t-e237751f = { $t } 中 { $n } を変換しています
+
+# pt: Converter
+# tr: 変換
+t-d9b78aef = 変換
+
+# pt: Converter as {n}
+# tr: {n} 件すべてを変換
+t-ed226861 = { $n } 件すべてを変換
+
+# pt: Converter o que falta
+# tr: 不足分を変換
+t-ddd7c11f = 不足分を変換
+
+# pt: Converter o que falta…
+# tr: 不足分を変換…
+t-0965e959 = 不足分を変換…
+
+# pt: Converter {n}
+# tr: {n} を変換
+t-f925762b = { $n } を変換
+
+# pt: Esta pasta não serve
+# tr: このフォルダーは使えません
+t-e602a4b1 = このフォルダーは使えません
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: 別の名前または別の場所で既にフォルダーにあるため、繰り返しません：{n}
+t-0f005313 = 別の名前または別の場所で既にフォルダーにあるため、繰り返しません：{ $n }
+
+# pt: Já tenho
+# tr: 持っています
+t-45adb70b = 持っています
+
+# pt: Já tenho as {n}
+# tr: {n} 件すべて持っています
+t-811ec5d5 = { $n } 件すべて持っています
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: フォルダーに既にある音楽を読み込んでいます：{t} 中 {n}
+t-55476375 = フォルダーに既にある音楽を読み込んでいます：{ $t } 中 { $n }
+
+# pt: Manter em dia
+# tr: 最新の状態を維持
+t-f61f96b6 = 最新の状態を維持
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: アプリ外で変更され、そのままになります：{n}
+t-c02461e0 = アプリ外で変更され、そのままになります：{ $n }
+
+# pt: Não deu para conferir a pasta
+# tr: フォルダーを確認できませんでした
+t-e57e1ef2 = フォルダーを確認できませんでした
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: コレクションに直接入れたものも、PCに余裕があるときは自動で変換されます。今すぐ不足しているものはボタンから処理します
+t-68a6c2ff = コレクションに直接入れたものも、PCに余裕があるときは自動で変換されます。今すぐ不足しているものはボタンから処理します
+
+# pt: Original
+# tr: 元サイズ
+t-a2fe7692 = 元サイズ
+
+# pt: Parecida na pasta: {a}
+# tr: フォルダー内の似た曲：{a}
+t-8d36ac37 = フォルダー内の似た曲：{ $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: 収まらないかもしれません：ディスクがほぼ満杯になると変換は止まります。後で再開できます
+t-5c49ce69 = 収まらないかもしれません：ディスクがほぼ満杯になると変換は止まります。後で再開できます
+
+# pt: Qualidade e capa
+# tr: 品質とカバー
+t-e75af6bd = 品質とカバー
+
+# pt: Receber os pedidos novos
+# tr: 新しいリクエストを受け取る
+t-17199506 = 新しいリクエストを受け取る
+
+# pt: Refazer com a configuração de agora
+# tr: 現在の設定でやり直す
+t-bd577ea8 = 現在の設定でやり直す
+
+# pt: Refazer {n}
+# tr: {n} をやり直す
+t-99eb29d2 = { $n } をやり直す
+
+# pt: Refazer {n}…
+# tr: {n} をやり直す…
+t-8b950d22 = { $n } をやり直す…
+
+# pt: Retomar
+# tr: 再開
+t-872e8f6f = 再開
+
+# pt: Saída {n}
+# tr: 出力 {n}
+t-c20f0b12 = 出力 { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: アプリが別の形式、品質、カバーで作ったものだけが対象です。新しいものが準備できると、それぞれ置き換えられます
+t-b006921d = アプリが別の形式、品質、カバーで作ったものだけが対象です。新しいものが準備できると、それぞれ置き換えられます
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: この出力を外す（ファイルは残ります）
+t-6c5154b0 = この出力を外す（ファイルは残ります）
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
+t-8f3617d9 = もう一つのフォルダを別の形式で（例: すべて MP3 でも。どこでも再生可能）
+
+# pt: Vendo o que falta…
+# tr: 不足しているものを確認しています…
+t-7f3176dd = 不足しているものを確認しています…
+
+# pt: conferindo…
+# tr: 確認中…
+t-e2d7e66e = 確認中…
+
+# pt: faixa para converter
+# tr: 変換する曲
+t-93fd896a = 変換する曲
+
+# pt: faixas para converter
+# tr: 変換する曲
+t-bd6b860d = 変換する曲
+
+# pt: falta menos de 1 min
+# tr: 残り1分未満
+t-a54ee4a3 = 残り1分未満
+
+# pt: faltam {t}
+# tr: 残り {t}
+t-5d403b2c = 残り { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · 約 {e}
+t-5b2b2ae0 = { $f } · 約 { $e }
+
+# pt: {n} de {t}
+# tr: {t} 中 {n}
+t-24749fe0 = { $t } 中 { $n }
+
+# pt: Última conversão {q}: {n}
+# tr: 前回の変換 {q}：{n}
+t-53738f25 = 前回の変換 { $q }：{ $n }
 
 # pt:  · {a0} na fila
 # tr:  · キュー{a0}件
@@ -13033,10 +13337,6 @@ t-effff663 = ウィッシュリストに保存: ときどき自動で検索さ�
 # tr: 探しても見つからないものを保存しておくと、アプリが自動で検索し、見つかったときに通知します。開いている検索の星でも保存できます。
 t-6cf9cfdf = 探しても見つからないものを保存しておくと、アプリが自動で検索し、見つかったときに通知します。開いている検索の星でも保存できます。
 
-# pt: Ignorado
-# tr: 無視中
-t-2dfb5fda = 無視中
-
 # pt: Ignorado e banido
 # tr: 無視中・ブロック済み
 t-1d83efce = 無視中・ブロック済み
@@ -13052,6 +13352,10 @@ t-7231e56f = ダウンロード済み
 # pt: Já tenho conta
 # tr: アカウントを持っています
 t-bbc5aec0 = アカウントを持っています
+
+# pt: Lendo as pastas compartilhadas…
+# tr: 共有フォルダーを読み取り中…
+t-b031d77b = 共有フォルダーを読み取り中…
 
 # pt: Lendo as pastas…
 # tr: フォルダーを読み取り中…
@@ -13217,6 +13521,10 @@ t-d89ef59b = プロフィールをリクエスト中…
 # tr: リストとプロフィールを再リクエスト
 t-2fc6573c = リストとプロフィールを再リクエスト
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: ネットワークに問い合わせ中: 最大30秒かかることがあります。
+t-ec4aa2f1 = ネットワークに問い合わせ中: 最大30秒かかることがあります。
+
 # pt: Perguntando à rede…
 # tr: ネットワークに問い合わせ中…
 t-72954b01 = ネットワークに問い合わせ中…
@@ -13256,10 +13564,6 @@ t-7a12ef5b = ネットワーク
 # pt: Responder a buscas
 # tr: 検索に応答
 t-9ebbd88d = 検索に応答
-
-# pt: Retomar
-# tr: 再開
-t-872e8f6f = 再開
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Audiophile について尋ねられた場合は許可してください。VPN が応答を遮断することもあります。
@@ -13316,6 +13620,10 @@ t-2c7a0662 = 別のファイル名またはユーザーをお試しください�
 # pt: Testar
 # tr: テスト
 t-282d443a = テスト
+
+# pt: Testar a busca
+# tr: 検索をテスト
+t-c5070567 = 検索をテスト
 
 # pt: Testar a porta
 # tr: ポートをテスト
@@ -14529,6 +14837,10 @@ t-9f4bea12 = パイプラインが複数のバージョンを見つけました
 # tr: パイプラインはオフです。音楽をダウンロードするのはパイプラインです
 t-d360aa58 = パイプラインはオフです。音楽をダウンロードするのはパイプラインです
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: 同じプレイリストをもう一度取り込むと、新しい曲だけが追加されます。重複はしません。
+t-ee7e1c66 = 同じプレイリストをもう一度取り込むと、新しい曲だけが追加されます。重複はしません。
+
 # pt: Abra o Exportify no navegador
 # tr: ブラウザで Exportify を開く
 t-2b076fd0 = ブラウザで Exportify を開く
@@ -14569,6 +14881,10 @@ t-f9de7604 = 検索を一時停止中：Soulseekが検索に応答しなくな�
 # tr: 「{a0}」をクリックし、Spotify にサインインしてから「{a1}」をクリックしてください。プレイリストが多いと数分かかることがあります。
 t-21fd3c9b = 「{ $a0 }」をクリックし、Spotify にサインインしてから「{ $a1 }」をクリックしてください。プレイリストが多いと数分かかることがあります。
 
+# pt: Cole o link da playlist
+# tr: プレイリストのリンクを貼り付け
+t-d25446e4 = プレイリストのリンクを貼り付け
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: コレクションと比較中：{a1} 曲中 {a0} 曲
 t-2f27e5d6 = コレクションと比較中：{ $a1 } 曲中 { $a0 } 曲
@@ -14584,6 +14900,10 @@ t-66306b23 = 除外
 # pt: Downloads do Spotify em pausa
 # tr: Spotify のダウンロードを一時停止中
 t-e1f37e67 = Spotify のダウンロードを一時停止中
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: 公開または限定公開である必要があります。YouTube と YouTube Music のリンクはどちらも使えます。複数を取り込むには、すべてのリンクをまとめて貼り付けてください。
+t-75023f97 = 公開または限定公開である必要があります。YouTube と YouTube Music のリンクはどちらも使えます。複数を取り込むには、すべてのリンクをまとめて貼り付けてください。
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Spotify から来た曲として記録され、Last.fm には送信されません
@@ -14605,6 +14925,10 @@ t-909ea399 = ダウンロードフォルダーのファイルを待っていま�
 # tr: Spotify の {a0} を待っています
 t-07acb5d4 = Spotify の { $a0 } を待っています
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: このプレイリストには {a0} 曲を超える可能性があります
+t-cc5df25e = このプレイリストには { $a0 } 曲を超える可能性があります
+
 # pt: Exporte tudo
 # tr: すべてエクスポート
 t-d568f618 = すべてエクスポート
@@ -14621,13 +14945,29 @@ t-7e1ecc45 = あと約 { $a0 } 日
 # tr: ファイルはもうお持ちですか？ここにドロップしてください
 t-e8e50cbd = ファイルはもうお持ちですか？ここにドロップしてください
 
+# pt: Lendo a lista de músicas da playlist
+# tr: プレイリストの曲一覧を読み込み中
+t-bdb58910 = プレイリストの曲一覧を読み込み中
+
+# pt: Lendo a playlist do YouTube
+# tr: YouTube のプレイリストを読み込み中
+t-bfb69440 = YouTube のプレイリストを読み込み中
+
 # pt: Lendo o que veio do Spotify
 # tr: Spotify から届いたデータを読み込み中
 t-7346d141 = Spotify から届いたデータを読み込み中
 
+# pt: Ler a playlist
+# tr: プレイリストを読み込む
+t-87a76c7f = プレイリストを読み込む
+
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 約 {a0} 日かかります。いつでも一時停止できます。
 t-620ad507 = 約 { $a0 } 日かかります。いつでも一時停止できます。
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: 回答するにつれ、あと {a0} 件出てきます
+t-901473de = 回答するにつれ、あと { $a0 } 件出てきます
 
 # pt: Marque pelo menos uma linha
 # tr: 少なくとも 1 行をチェックしてください
@@ -14661,6 +15001,10 @@ t-77ffcf9a = Soulseekではオンラインの人が変わります。1週間後�
 # tr: 見つからない：{a0}
 t-b888b940 = 見つからない：{ $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile はプレイリストの名前だけを読み、YouTube の音声は決してダウンロードしません。足りない曲は、ほかのリクエストと同じくパイプラインでリクエストされます。
+t-c333e59e = Audiophile はプレイリストの名前だけを読み、YouTube の音声は決してダウンロードしません。足りない曲は、ほかのリクエストと同じくパイプラインでリクエストされます。
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify はプレイリスト名を小文字に変換します。あとで名前を変更できます。
 t-f7902a31 = Exportify はプレイリスト名を小文字に変換します。あとで名前を変更できます。
@@ -14669,13 +15013,25 @@ t-f7902a31 = Exportify はプレイリスト名を小文字に変換します。
 # tr: ダウンロードが終わると、ファイルは自動的に認識されます。
 t-591b7aed = ダウンロードが終わると、ファイルは自動的に認識されます。
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: アーティストと曲名は各動画のタイトルから取ります。確信が持てない場合は、追加前に確認できるよう曲があなたのところに回ります。
+t-47d793a3 = アーティストと曲名は各動画のタイトルから取ります。確信が持てない場合は、追加前に確認できるよう曲があなたのところに回ります。
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: 今日の上限に達しました。明日は自動で続きます。
 t-9e9b6c04 = 今日の上限に達しました。明日は自動で続きます。
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify のリンクは「{a1}」の最初の {a0} 曲しか表示しません。プレイリスト全体を取り込むには、Exportify を使って Spotify から取り込んでください。すべての曲とともにここに作成されます。
+t-7e239baa = Spotify のリンクは「{ $a1 }」の最初の { $a0 } 曲しか表示しません。プレイリスト全体を取り込むには、Exportify を使って Spotify から取り込んでください。すべての曲とともにここに作成されます。
+
 # pt: O que você já ouviu → Histórico
 # tr: すでに聴いた曲 → 履歴
 t-df66952f = すでに聴いた曲 → 履歴
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: 名前は各動画のタイトルから取りました。あいまいなものは、あとで進行状況の画面から確認できます。
+t-c5300816 = 名前は各動画のタイトルから取りました。あいまいなものは、あとで進行状況の画面から確認できます。
 
 # pt: Para conferir
 # tr: 確認する
@@ -14697,9 +15053,25 @@ t-f77a20f6 = リクエスト済み
 # tr: Spotify にリクエスト
 t-c7dc985d = Spotify にリクエスト
 
+# pt: Pedir só as {a0}
+# tr: {a0} だけリクエスト
+t-712077d1 = { $a0 } だけリクエスト
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: パイプライン経由、お気に入りの曲が最初
 t-cc67b7c5 = パイプライン経由、お気に入りの曲が最初
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: パイプラインを通して、プレイリストの順番どおりに
+t-2cb407b1 = パイプラインを通して、プレイリストの順番どおりに
+
+# pt: Playlist {a0} de {a1}
+# tr: プレイリスト {a1} 件中 {a0} 件目
+t-2638a7c5 = プレイリスト { $a1 } 件中 { $a0 } 件目
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: ここでは「{a1}」の最初の {a0} 曲だけがリクエストになります。プレイリスト全体は YouTube から取り込んでください。ここに作成され、曲が届くにつれて埋まっていきます。
+t-697f7b2f = ここでは「{ $a1 }」の最初の { $a0 } 曲だけがリクエストになります。プレイリスト全体は YouTube から取り込んでください。ここに作成され、曲が届くにつれて埋まっていきます。
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: ディスクの空き容量が少なくなっています。続けるには空きを増やしてください
@@ -14717,9 +15089,17 @@ t-c0ffc7df = Exportify の .zip または .csv、Spotify が送ってくる .zip
 # tr: お気に入りの曲、プレイリスト、保存したアルバムがここに届きます。すでに持っている曲はすぐに追加されます。
 t-7d5754cd = お気に入りの曲、プレイリスト、保存したアルバムがここに届きます。すでに持っている曲はすぐに追加されます。
 
+# pt: Só a lista de músicas
+# tr: 曲一覧だけ
+t-08cbb52e = 曲一覧だけ
+
 # pt: Só as curtidas
 # tr: お気に入りの曲だけ
 t-8946065b = お気に入りの曲だけ
+
+# pt: Trazer de novo atualiza
+# tr: もう一度取り込むと更新されます
+t-dd8fdb27 = もう一度取り込むと更新されます
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: もう一度取り込むと、新しいものだけが追加されます。ここで変更した内容はそのまま残ります。
@@ -14737,13 +15117,17 @@ t-d876f02c = Audiophile に取り込む
 # tr: すべて 1 日で終わります
 t-6b04beb9 = すべて 1 日で終わります
 
+# pt: Títulos de vídeo são bagunçados
+# tr: 動画のタイトルがばらばらです
+t-ef83f487 = 動画のタイトルがばらばらです
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: {n} 分に1回の検索で、Soulseekアカウントがブロックされないようわざと遅くしています：残りは{tempo}。
 t-c6e071ac = { $n } 分に1回の検索で、Soulseekアカウントがブロックされないようわざと遅くしています：残りは{ $tempo }。
 
-# pt: Ver as playlists
-# tr: プレイリストを見る
-t-4b67b3c9 = プレイリストを見る
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube または YouTube Music のプレイリストがここに届きます。すでに持っている曲はすぐに入り、残りはパイプラインを通して届きます。
+t-5255694c = YouTube または YouTube Music のプレイリストがここに届きます。すでに持っている曲はすぐに入り、残りはパイプラインを通して届きます。
 
 # pt: Voltar ao andamento
 # tr: 進行状況に戻る
@@ -15029,17 +15413,257 @@ t-8a7aa373 = 戻る (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
-# pt: Arquivo danificado
-# tr: 壊れたファイル
-t-85dc69e2 = 壊れたファイル
+# pt:  · fora da rodada: {q}
+# tr:  · 今回の確認から除外: {q}
+t-f81c1a19 = {""} · 今回の確認から除外: { $q }
+
+# pt:  · sem plugin para: {q}
+# tr:  · 対応するプラグインなし: {q}
+t-c1ffeb3d = {""} · 対応するプラグインなし: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} 件は自動で適用済み
+t-37235977 = {""} · { $n } 件は自動で適用済み
+
+# pt:  · {n} já verificadas
+# tr:  · {n} 件は確認済み
+t-447c0061 = {""} · { $n } 件は確認済み
+
+# pt: (vazio)
+# tr: (空)
+t-ee093fd3 = (空)
+
+# pt: Aceitar
+# tr: 承認
+t-939b2c3a = 承認
+
+# pt: Aceitar a faixa toda
+# tr: トラック全体を承認
+t-6bfca34c = トラック全体を承認
+
+# pt: Aceitar todas
+# tr: すべて承認
+t-b32e8ffd = すべて承認
+
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: まだ確認していません。初回はプラグインのペースで時間がかかります。その後は変わったものだけです。
+t-bd0f27eb = まだ確認していません。初回はプラグインのペースで時間がかかります。その後は変わったものだけです。
+
+# pt: Automático ou só sugerir
+# tr: 自動、または提案のみ
+t-2017793e = 自動、または提案のみ
+
+# pt: Dados ({n})
+# tr: データ ({n})
+t-f0d4f2ab = データ ({ $n })
+
+# pt: Desfeita
+# tr: 元に戻しました
+t-f0e591c6 = 元に戻しました
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: 順番待ち: プラグインがパイプラインでダウンロード中です
+t-c9c2d406 = 順番待ち: プラグインがパイプラインでダウンロード中です
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: 歌詞やタイミングがないトラックは、同期歌詞を探します。インストゥルメンタルなら問題ありません。
+t-df2ac9d6 = 歌詞やタイミングがないトラックは、同期歌詞を探します。インストゥルメンタルなら問題ありません。
+
+# pt: Ignorar todas
+# tr: すべて無視
+t-b9df0180 = すべて無視
+
+# pt: Letras ({n})
+# tr: 歌詞 ({n})
+t-593f5c0b = 歌詞 ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: 以下の検証を少なくとも1つオンにしてください
+t-58980e79 = 以下の検証を少なくとも1つオンにしてください
+
+# pt: Nada para revisar
+# tr: 確認するものはありません
+t-fb362039 = 確認するものはありません
+
+# pt: Nunca mais sugerir
+# tr: 今後は提案しない
+t-d6a03799 = 今後は提案しない
+
+# pt: Não é instrumental
+# tr: インストゥルメンタルではない
+t-9467e3e4 = インストゥルメンタルではない
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: プラグインが応答すると、結果がここに表示されます。
+t-a94d52d9 = プラグインが応答すると、結果がここに表示されます。
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: PCのアイドル時：{n}分間操作がなく、電源につながっているときだけ。
+t-3d55bbba = PCのアイドル時：{ $n }分間操作がなく、電源につながっているときだけ。
+
+# pt: Pausada
+# tr: 一時停止中
+t-b665dc9a = 一時停止中
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: 検証で改善が見つかると、ここに表示されるので判断できます。
+t-3a3bbc15 = 検証で改善が見つかると、ここに表示されるので判断できます。
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: プラグインのペースを守り、パイプラインがプラグイン経由でダウンロードしている間は順番を待ちます。
+t-494e6525 = プラグインのペースを守り、パイプラインがプラグイン経由でダウンロードしている間は順番を待ちます。
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: 損失なしは損失ありより優先; 次にビット数とサンプルレート; 次に同じマスター。古いファイルは _substituidos に移動し、入れ替えは元に戻せます。
+t-759b53ca = 損失なしは損失ありより優先; 次にビット数とサンプルレート; 次に同じマスター。古いファイルは _substituidos に移動し、入れ替えは元に戻せます。
+
+# pt: Simples
+# tr: シンプル
+t-0e010f84 = シンプル
+
+# pt: Só sugerir
+# tr: 提案のみ
+t-4616fa79 = 提案のみ
+
+# pt: Todas ({n})
+# tr: すべて ({n})
+t-60669aa3 = すべて ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。
+t-888cf00c = タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。自動モードは、設定で「星評価をファイルに書き込む」がオンのときだけ書き込みます。
+t-3aa673cc = タイトル、アーティスト、アルバム、年、番号、ジャンル、カバーを項目ごとに比較します。自動モードは、設定で「星評価をファイルに書き込む」がオンのときだけ書き込みます。
+
+# pt: Uma hora antes
+# tr: 1時間前
+t-1a8a2017 = 1時間前
+
+# pt: Uma hora depois
+# tr: 1時間後
+t-29038754 = 1時間後
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: {a0} / {a1} を検証中 · {a2} 件見つかりました
+t-f62023ff = { $a0 } / { $a1 } を検証中 · { $a2 } 件見つかりました
+
+# pt: Verificar agora
+# tr: 今すぐ検証
+t-78a53566 = 今すぐ検証
+
+# pt: Verificar sozinho
+# tr: 自動で検証
+t-758ea804 = 自動で検証
+
+# pt: Verificar tudo de novo
+# tr: すべてもう一度確認
+t-bf0de00d = すべてもう一度確認
+
+# pt: Versões ({n})
+# tr: バージョン ({n})
+t-2426bbe0 = バージョン ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: より良いバージョン、データ、歌詞を、プラグインにだけ問い合わせます。承認するまで何も変わりません。
+t-adf32d74 = より良いバージョン、データ、歌詞を、プラグインにだけ問い合わせます。承認するまで何も変わりません。
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: 拒否した {n} 件を再び提案する
+t-9901d7ba = 拒否した { $n } 件を再び提案する
+
+# pt: a partir das {h}:00
+# tr: {h}:00 以降
+t-7ec34122 = { $h }:00 以降
+
+# pt: cancelada
+# tr: キャンセル済み
+t-e550f2ad = キャンセル済み
+
+# pt: falta cerca de {t}
+# tr: 残り約 {t}
+t-74665c12 = 残り約 { $t }
+
+# pt: fora da rodada: {q}
+# tr: 今回の確認から除外: {q}
+t-d4f8e79a = 今回の確認から除外: { $q }
+
+# pt: lento: {q}
+# tr: 遅い: {q}
+t-be179e76 = 遅い: { $q }
+
+# pt: {nome}: instrumental
+# tr: {nome}: インストゥルメンタル
+t-54c08b3c = { $nome }: インストゥルメンタル
+
+# pt: {n} já verificadas
+# tr: {n} 件は確認済み
+t-9f5cb5ba = { $n } 件は確認済み
+
+# pt: {n} por minuto
+# tr: 毎分 {n} 件
+t-6fa6f07c = 毎分 { $n } 件
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · アルバム {album}
+t-fa0ce0b2 = { $plugin } · アルバム { $album }
+
+# pt: É instrumental
+# tr: インストゥルメンタルです
+t-652bb0e3 = インストゥルメンタルです
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: 最終: {quando} · {a0} · バージョン {a1} 件、データあり {a2} 件、歌詞 {a3} 件 · インストゥルメンタル OK {a4} 件
+t-95a6ee6c = 最終: { $quando } · { $a0 } · バージョン { $a1 } 件、データあり { $a2 } 件、歌詞 { $a3 } 件 · インストゥルメンタル OK { $a4 } 件
 
 # pt: Arquivo íntegro
 # tr: 正常なファイル
 t-bb6ceb89 = 正常なファイル
 
+# pt: Buscar à mão
+# tr: 手動で検索
+t-22ac79f2 = 手動で検索
+
+# pt: Coleção conferida
+# tr: コレクションのチェック完了
+t-3e7eca8e = コレクションのチェック完了
+
+# pt: Com problema
+# tr: 問題あり
+t-e5702288 = 問題あり
+
+# pt: Conferir as novas sozinho
+# tr: 新しい曲を自動でチェック
+t-671a5dc4 = 新しい曲を自動でチェック
+
+# pt: Conferir se é sem perda de verdade
+# tr: 本物のロスレスか確認
+t-c06be522 = 本物のロスレスか確認
+
+# pt: Conferência parada
+# tr: チェック一時停止中
+t-4491e829 = チェック一時停止中
+
+# pt: Contando o que já foi conferido…
+# tr: チェック済みの数を数えています…
+t-0e32bd66 = チェック済みの数を数えています…
+
+# pt: Copiar a lista
+# tr: リストをコピー
+t-1e0d9697 = リストをコピー
+
 # pt: Desenhando o espectro…
 # tr: スペクトルを描画中…
 t-007123be = スペクトルを描画中…
+
+# pt: Desmarcar
+# tr: 選択解除
+t-eb52cf3d = 選択解除
+
+# pt: Desmarcar todos
+# tr: すべて解除
+t-1a62c54c = すべて解除
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: {b}ビットとされていますが、実際は{u}ビットだけです
@@ -15049,9 +15673,21 @@ t-98952983 = { $b }ビットとされていますが、実際は{ $u }ビット�
 # tr: ファイルを選ぶ
 t-02705940 = ファイルを選ぶ
 
+# pt: Escolher pasta
+# tr: フォルダーを選ぶ
+t-fc6f2773 = フォルダーを選ぶ
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: この形式はもともと非可逆です。高音の欠けは正常です。
 t-55d52d5a = この形式はもともと非可逆です。高音の欠けは正常です。
+
+# pt: Está bom, não avisar de novo
+# tr: 問題なし、今後は通知しない
+t-029be921 = 問題なし、今後は通知しない
+
+# pt: Estão bons, não avisar de novo
+# tr: 問題なし、今後は通知しない
+t-7dbab81c = 問題なし、今後は通知しない
 
 # pt: Integridade não conferida
 # tr: 整合性は未確認
@@ -15061,33 +15697,121 @@ t-5f1b4a07 = 整合性は未確認
 # tr: ファイル全体を読み込み中…
 t-0c46b52d = ファイル全体を読み込み中…
 
+# pt: Marcados como bons
+# tr: 良いとマーク済み
+t-4c54eb85 = 良いとマーク済み
+
+# pt: Marcar
+# tr: マーク
+t-047f1f6b = マーク
+
+# pt: Marcar todos
+# tr: すべてチェック
+t-1e1c83ae = すべてチェック
+
+# pt: Minha coleção
+# tr: マイコレクション
+t-782c3b22 = マイコレクション
+
+# pt: Nenhum FLAC falso
+# tr: 偽 FLAC なし
+t-f091dd7b = 偽 FLAC なし
+
+# pt: Nenhum arquivo com problema
+# tr: 問題のあるファイルはありません
+t-7351cea8 = 問題のあるファイルはありません
+
+# pt: Nenhum arquivo marcado como bom
+# tr: 良いとマークされたファイルなし
+t-3e52157e = 良いとマークされたファイルなし
+
+# pt: Nenhum problema até agora
+# tr: 今のところ問題はありません
+t-eaf5ba1f = 今のところ問題はありません
+
+# pt: Nenhum suspeito
+# tr: 疑わしいものなし
+t-c92f1b24 = 疑わしいものなし
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: スペクトルを描画できませんでした: {e}
 t-ce5ddd57 = スペクトルを描画できませんでした: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: 今後コレクションに入るものは、PC が空いているときにチェックされます
+t-81a9a8c6 = 今後コレクションに入るものは、PC が空いているときにチェックされます
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: コレクション内のすべての FLAC、WAV、AIFF のスペクトルを調べ、MP3 からの変換がないか確認します。途中で止めて後から再開できます
+t-28d260ba = コレクション内のすべての FLAC、WAV、AIFF のスペクトルを調べ、MP3 からの変換がないか確認します。途中で止めて後から再開できます
+
+# pt: Pedido: ver na Esteira
+# tr: リクエスト済み：パイプラインで見る
+t-4b321e1b = リクエスト済み：パイプラインで見る
+
+# pt: Pedir versão melhor
+# tr: より良いバージョンをリクエスト
+t-380f4f0f = より良いバージョンをリクエスト
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: 偽 FLAC のより良いバージョンをリクエスト（{n}）
+t-f46c5502 = 偽 FLAC のより良いバージョンをリクエスト（{ $n }）
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: マーク済みのより良いバージョンをリクエスト（{n}）
+t-d33590e2 = マーク済みのより良いバージョンをリクエスト（{ $n }）
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: 曲またはフォルダーをここにドロップ
 t-c85ff353 = 曲またはフォルダーをここにドロップ
 
+# pt: Suspeitos
+# tr: 疑わしいもの
+t-afbd8e1e = 疑わしいもの
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3をFLACに変換すると高音が失われ、スペクトルの上部がまっすぐ切れて見えます。チェッカーは曲全体を描画し、見つけたことを知らせます。
 t-ba3947c0 = MP3をFLACに変換すると高音が失われ、スペクトルの上部がまっすぐ切れて見えます。チェッカーは曲全体を描画し、見つけたことを知らせます。
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: どのフォルダーのファイルでも、本当に可逆かどうかを確認できます。何も変更しません。
-t-f578d36a = どのフォルダーのファイルでも、本当に可逆かどうかを確認できます。何も変更しません。
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: 音楽が本当にロスレスか確認します。チェックで何かが変わることはありません。
+t-5670a20e = 音楽が本当にロスレスか確認します。チェックで何かが変わることはありません。
+
+# pt: Ver o espectro dos suspeitos
+# tr: 疑わしいもののスペクトルを見る
+t-3518257d = 疑わしいもののスペクトルを見る
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: 問題なしと設定済み：今後は通知しません
+t-96d0b70d = 問題なしと設定済み：今後は通知しません
+
+# pt: Voltar a avisar
+# tr: 再度通知する
+t-d33d004a = 再度通知する
+
+# pt: está bom para você
+# tr: あなたにとって問題なし
+t-f6d50bd0 = あなたにとって問題なし
+
+# pt: nenhum problema
+# tr: 問題なし
+t-6b3116b2 = 問題なし
+
+# pt: por conferir: {n}
+# tr: 未チェック：{n}
+t-ebd5621e = 未チェック：{ $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} / {a1} チェック済み
+t-f214b747 = { $a0 } / { $a1 } チェック済み
 
 # pt: {a0} de {a1} conferidos
 # tr: {a1}件中{a0}件を確認
 t-f205acbd = { $a1 }件中{ $a0 }件を確認
 
-# pt: {a0} · nenhum problema
-# tr: {a0} · 問題なし
-t-6d3b79b8 = { $a0 } · 問題なし
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · 問題あり{a1}
-t-1f77eef2 = { $a0 } · 問題あり{ $a1 }
+# pt: {n} com problema
+# tr: 問題あり {n} 件
+t-fd8458cc = 問題あり { $n } 件
 
 # pt: Barras
 # tr: バー
@@ -15121,33 +15845,45 @@ t-50a754e7 = 同期歌詞が見つかりました
 # tr: コレクションを書き出しました: {a0}
 t-5cef719a = コレクションを書き出しました: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: 元に戻しました: すべて元どおりです
+t-bf6e6215 = 元に戻しました: すべて元どおりです
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: この曲にはすでに同期歌詞があります
 t-9252cb58 = この曲にはすでに同期歌詞があります
 
-# pt: Ficar com esta
-# tr: これを残す
-t-09a0e066 = これを残す
+# pt: Ficar com a sugerida em {a0}?
+# tr: {a0} の候補を残しますか？
+t-98c1bc44 = { $a0 } の候補を残しますか？
 
-# pt: Ficar só com a versão {a0}?
-# tr: {a0} だけを残しますか?
-t-34674dee = { $a0 } だけを残しますか?
+# pt: Ficar com as sugeridas
+# tr: 候補を残す
+t-c056db7e = 候補を残す
 
 # pt: Letra gravada no arquivo
 # tr: 歌詞をファイルに書き込みました
 t-a21a888f = 歌詞をファイルに書き込みました
 
-# pt: Nada foi tirado: {e}
-# tr: 何も外されませんでした: {e}
-t-cf4ebb45 = 何も外されませんでした: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: プラグインにも LRCLIB にもより良い歌詞はありません
 t-673e466d = プラグインにも LRCLIB にもより良い歌詞はありません
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: すべてを元に戻せませんでした: {e}
+t-732ae1d5 = すべてを元に戻せませんでした: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: 保存できませんでした: {e}
+t-7335f9fb = 保存できませんでした: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: このトラックのダウンロード済み歌詞はありません
 t-de535dca = このトラックのダウンロード済み歌詞はありません
+
+# pt: O grupo voltou para a lista
+# tr: グループをリストに戻しました
+t-3703cb28 = グループをリストに戻しました
 
 # pt: Procurando a letra…
 # tr: 歌詞を探しています…
@@ -15157,13 +15893,37 @@ t-47deaabd = 歌詞を探しています…
 # tr: より良い歌詞を検索中…
 t-32f05c5c = より良い歌詞を検索中…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: アプリのごみ箱へ移動: {lista}。評価とお気に入りは残すほうに引き継がれ、プレイリストも更新されます。
-t-22a5d88b = アプリのごみ箱へ移動: { $lista }。評価とお気に入りは残すほうに引き継がれ、プレイリストも更新されます。
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: バージョン {a0} を残し、{a1} はアプリのごみ箱へ
+t-101f4543 = バージョン { $a0 } を残し、{ $a1 } はアプリのごみ箱へ
 
-# pt: {a0} na lixeira do app
-# tr: {a0}をアプリのごみ箱に入れました
-t-9292b5ed = { $a0 }をアプリのごみ箱に入れました
+# pt: guardado como “não são repetidas”
+# tr: 「重複ではない」として保存しました
+t-1336fc19 = 「重複ではない」として保存しました
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) はアプリのごみ箱に入ります。ごみ箱は30日後に空になります。評価、お気に入り、プレイリストは残すほうに移ります。まとめて元に戻せます。
+t-ffeb1c01 = { $a0 } ({ $a1 }) はアプリのごみ箱に入ります。ごみ箱は30日後に空になります。評価、お気に入り、プレイリストは残すほうに移ります。まとめて元に戻せます。
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} を解決、{a1} はリストに残っています。{e}
+t-9a393143 = { $a0 } を解決、{ $a1 } はリストに残っています。{ $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} を解決、{a1} はアプリのごみ箱へ
+t-c09bf3ff = { $a0 } を解決、{ $a1 } はアプリのごみ箱へ
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: 何も削除されていません、{e}
+t-9d653f32 = { $titulo }: 何も削除されていません、{ $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: もう重複として表示されません
+t-7301ab8a = { $titulo }: もう重複として表示されません
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: 変換をキャンセルしました。変換済みのものはフォルダーに残ります
+t-2926151e = 変換をキャンセルしました。変換済みのものはフォルダーに残ります
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: キーとシークレットはそれぞれ32文字の英数字です。APIのページから両方コピーしてください。
@@ -15633,6 +16393,10 @@ t-444024d0 = ユーザー名は30文字までで、前後にスペースを入�
 # tr: 常に検索するもの(例: miles davis kind of blue)
 t-6d21d0a7 = 常に検索するもの(例: miles davis kind of blue)
 
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: サーバーは入力を受け付けましたが、アカウントを確認できませんでした。検索結果が空になる場合があります。
+t-ff18263a = サーバーは入力を受け付けましたが、アカウントを確認できませんでした。検索結果が空になる場合があります。
+
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: サーバーがアカウント {usuario} を確認できませんでした。いったんサインアウトして再度サインインするか、別の名前を選んでください
 t-1d5b146e = サーバーがアカウント { $usuario } を確認できませんでした。いったんサインアウトして再度サインインするか、別の名前を選んでください
@@ -16081,9 +16845,29 @@ t-8724036a = { $u }がルームへのアクセスを失いました
 # tr: 注意
 t-abed719c = 注意
 
+# pt: Baixar {n}?
+# tr: {n} をダウンロードしますか？
+t-9451f10f = { $n } をダウンロードしますか？
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: 各質問には、コレクション内で最初に似ている曲が割り当てられます。あとから元に戻せます。
+t-0d6da09c = 各質問には、コレクション内で最初に似ている曲が割り当てられます。あとから元に戻せます。
+
+# pt: De volta às dúvidas
+# tr: 質問に戻しました
+t-d415e490 = 質問に戻しました
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: 似た曲はどれも合わず、すべてダウンロード待ちに入ります。あとから元に戻せます。
+t-257217d8 = 似た曲はどれも合わず、すべてダウンロード待ちに入ります。あとから元に戻せます。
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Spotify から取り込めませんでした：{e}
 t-762b1e47 = Spotify から取り込めませんでした：{ $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: YouTube から取り込めませんでした: {e}
+t-23c38e9a = YouTube から取り込めませんでした: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: このファイルは認識できません。Exportify の .zip または .csv、あるいは Spotify が送る .zip であれば使えます。
@@ -16093,18 +16877,110 @@ t-f0d4c503 = このファイルは認識できません。Exportify の .zip ま
 # tr: 完了：チェックした内容はすでにここにあります。
 t-0e1d78cf = 完了：チェックした内容はすでにここにあります。
 
+# pt: dúvida
+# tr: 質問
+t-d490698c = 質問
+
+# pt: dúvidas
+# tr: 質問
+t-9e56dc6d = 質問
+
 # pt: o arquivo é grande demais
 # tr: ファイルが大きすぎます
 t-a69ec6bd = ファイルが大きすぎます
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} をまとめて解決
+t-6b48778d = { $a0 } をまとめて解決
+
+# pt: “{nome}” ficou de fora
+# tr: 「{nome}」は除外されました
+t-dccb54d2 = 「{ $nome }」は除外されました
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: 「{nome}」はダウンロード待ちに入ります
+t-e63114c0 = 「{ $nome }」はダウンロード待ちに入ります
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: 「{nome}」: コレクション内の曲に割り当てました
+t-9ad13813 = 「{ $nome }」: コレクション内の曲に割り当てました
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: テーマパックのtokens.tomlを読み込めませんでした({e})。既定のものを使用します。
 t-f936d01c = テーマパックのtokens.tomlを読み込めませんでした({ $e })。既定のものを使用します。
 
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: 解除しました: 次の検証で歌詞を探します
+t-aeb803a7 = 解除しました: 次の検証で歌詞を探します
+
+# pt: Ignorado
+# tr: 無視中
+t-2dfb5fda = 無視中
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: インストゥルメンタルとして設定: 歌詞がなくても問題ありません
+t-7a75db77 = インストゥルメンタルとして設定: 歌詞がなくても問題ありません
+
+# pt: Não vou sugerir isto de novo
+# tr: この提案は二度と表示しません
+t-dbacb059 = この提案は二度と表示しません
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: 検証をキャンセルしました: {n} 件の結果
+t-b9243392 = 検証をキャンセルしました: { $n } 件の結果
+
+# pt: Verificação concluída: nada a melhorar
+# tr: 検証完了: 改善はありません
+t-e6796faf = 検証完了: 改善はありません
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 検証完了: 確認が必要な結果 {n} 件
+t-72e74ebd = 検証完了: 確認が必要な結果 { $n } 件
+
+# pt: {n} aceito(s)
+# tr: {n} 件承認
+t-75ee6082 = { $n } 件承認
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} 件承認、{f} 件は失敗: {e}
+t-cab0d37c = { $n } 件承認、{ $f } 件は失敗: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} 件の拒否を解除しました
+t-f229f796 = { $n } 件の拒否を解除しました
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} 件の結果を無視しました
+t-1fca34b3 = { $n } 件の結果を無視しました
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} 件の結果は今後表示されません
+t-65f35d7a = { $n } 件の結果は今後表示されません
+
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: {a0} 件を確認: すべて本物のロスレス
+t-581998d4 = { $a0 } 件を確認: すべて本物のロスレス
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: {a0} 件を確認: 偽 FLAC {a1} 件、疑わしいもの {a2} 件
+t-1caa78dd = { $a0 } 件を確認: 偽 FLAC { $a1 } 件、疑わしいもの { $a2 } 件
+
 # pt: Nenhum arquivo de música aí
 # tr: 音楽ファイルがありません
 t-42cd2d0b = 音楽ファイルがありません
 
+# pt: Não avisa de novo: {a0}
+# tr: 今後通知しない：{a0}
+t-063ded86 = 今後通知しない：{ $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: コレクションに確認できるロスレス音源がありません
+t-fd5ae2ef = コレクションに確認できるロスレス音源がありません
+
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 最初の{a0}個を読み込みました。一度に扱える上限です
 t-9841c7c7 = 最初の{ $a0 }個を読み込みました。一度に扱える上限です
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: チェッカー: {a0} · 問題あり {a1}
+t-6ff51e5c = チェッカー: { $a0 } · 問題あり { $a1 }

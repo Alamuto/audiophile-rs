@@ -90,6 +90,9 @@ uso:
   audiophile atualizacoes | --check-updates
                                   procura uma versão nova no endereço de [atualizacoes] (R8.8); só
                                   mostra, nunca baixa (baixar e instalar é pelo app, em Configurações)
+  audiophile credenciais [texto|cifrar]
+                                  como as senhas dos serviços estão guardadas; texto as devolve ao
+                                  texto puro (antes de voltar a uma versão antiga do app)
   audiophile aparelho [OPÇÕES] COMANDO   faz de celular (teste do canal, R5.6):
       --pasta DIR                 onde o aparelho guarda a identidade, o PC e a fila
                                   (padrão: DADOS/aparelho-teste)
@@ -345,6 +348,10 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
     if cmd == "atualizacoes" || cmd == "--check-updates" {
         return Ok(atualizacoes(&locais));
     }
+    // só o arquivo das senhas (o app pode estar aberto)
+    if cmd == "credenciais" {
+        return Ok(credenciais(&locais, params));
+    }
     // a ajuda e as opções desconhecidas não abrem o motor: abrir migra o banco, e um app instalado mais antigo
     // não o abre mais (19/12)
     if cmd.starts_with('-') || cmd == "ajuda" {
@@ -578,7 +585,7 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             );
         }
         "pastas" => {
-            for p in m.config().biblioteca.pastas {
+            for p in m.config().biblioteca.pastas.clone() {
                 println!("  {}{}", p.display(), if p.is_dir() { "" } else { "  (inacessível)" });
             }
         }
@@ -713,6 +720,35 @@ fn atualizacoes(locais: &Locais) -> ExitCode {
             ExitCode::from(1)
         }
     }
+}
+
+/// Diz como as senhas estão guardadas, nunca quais são.
+fn credenciais(locais: &Locais, params: &[String]) -> ExitCode {
+    use engine::credenciais::Forma;
+    let cofre = locais.cofre();
+    let feito = match params {
+        [] => Ok(true),
+        [p] if p == "texto" => cofre.trocar_forma(Forma::TextoPedido),
+        [p] if p == "cifrar" => cofre.trocar_forma(Forma::Cifrado),
+        _ => {
+            eprint!("{AJUDA}");
+            return ExitCode::from(2);
+        }
+    };
+    match feito.and_then(|_| cofre.forma()) {
+        Ok(None) => println!("nenhuma senha guardada"),
+        Ok(Some(Forma::Cifrado)) => println!("senhas cifradas para esta conta do Windows"),
+        Ok(Some(Forma::Texto)) => println!("senhas em texto puro"),
+        Ok(Some(Forma::TextoPedido)) => println!(
+            "senhas em texto puro, a seu pedido: qualquer versão do app as lê, e quem copiar o arquivo também\n\
+             para cifrar de novo: audiophile credenciais cifrar"
+        ),
+        Err(e) => {
+            eprintln!("{e}");
+            return ExitCode::from(1);
+        }
+    }
+    ExitCode::SUCCESS
 }
 
 fn migrar(locais: &Locais, params: &[String]) -> ExitCode {
@@ -1076,7 +1112,7 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
     use core_pipeline::pedidos::Pedidos;
     let sub = params.first().map(String::as_str).unwrap_or("");
     if sub.is_empty() || sub == "listar" {
-        let c = m.config().esteira;
+        let c = m.config().esteira.clone();
         let pasta = |p: &std::path::Path| {
             if p.as_os_str().is_empty() {
                 "?".to_owned()
@@ -1160,7 +1196,7 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
                 c.esteira.recebidos = p.clone();
             }
         })?;
-        let c = m.config().esteira;
+        let c = m.config().esteira.clone();
         if ligar && c.colecao.as_os_str().is_empty() {
             eprintln!("ligada, mas sem coleção: audiophile esteira ligar PASTA");
             return Ok(ExitCode::from(2));
@@ -1649,7 +1685,7 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
     let alvo = params.get(1).map(String::as_str).unwrap_or("");
     match sub {
         "" | "listar" => {
-            let c = m.config().rede;
+            let c = m.config().rede.clone();
             println!(
                 "canal dos aparelhos: {}{}",
                 if c.ligada {

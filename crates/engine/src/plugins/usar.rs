@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use tracing::{debug, info};
 
+use super::regras::Regras;
 use super::rodar::{Aviso, ErroRodar, Trabalho, pode, rodar};
 use super::{Efeito, Plugin, Plugins, Tipo};
 use crate::Motor;
@@ -191,8 +192,17 @@ impl Plugins {
     }
 
     fn letra_de(&self, p: &Plugin, arquivo: &Path, cancelar: &AtomicBool) -> Option<String> {
-        let b = self.bancada().ok()?;
-        let copia = b.copia_de(arquivo).ok()?;
+        self.letra_em(p, arquivo, cancelar)
+            .inspect_err(|e| debug!(plugin = %p.ficha.id, erro = %e, "letra"))
+            .ok()
+            .flatten()
+    }
+
+    /// A letra de um plugin: `Ok(None)` quando ele rodou e não achou; o erro quando ele não respondeu.
+    pub fn letra_em(&self, p: &Plugin, arquivo: &Path, cancelar: &AtomicBool) -> Result<Option<String>, ErroRodar> {
+        let falha = |e: std::io::Error| ErroRodar::Falhou(e.to_string());
+        let b = self.bancada().map_err(falha)?;
+        let copia = b.copia_de(arquivo).map_err(falha)?;
         let t = Trabalho {
             link: "",
             arquivo: &copia,
@@ -200,16 +210,13 @@ impl Plugins {
             opcoes: &self.opcoes_de(p),
             prazo: PRAZO_CURTO,
         };
-        if let Err(e) = rodar(self, p, &t, cancelar, |_| {}) {
-            debug!(plugin = %p.ficha.id, erro = %e, "letra");
-            return None;
-        }
-        arquivos(&b.0)
+        rodar(self, p, &t, cancelar, |_| {})?;
+        Ok(arquivos(&b.0)
             .into_iter()
             .filter(|f| com_extensao(f, &["lrc", "txt"]))
             .find_map(|f| std::fs::read_to_string(f).ok())
             .filter(|t| !t.trim().is_empty())
-            .inspect(|_| info!(plugin = %p.ficha.id, "letra por plugin"))
+            .inspect(|_| info!(plugin = %p.ficha.id, "letra por plugin")))
     }
 
     /// A letra (texto do `.lrc` ou simples) pelo primeiro plugin que a trouxer.
@@ -253,58 +260,81 @@ impl Plugins {
     pub fn procurar(&self, q: &str, cancelar: &AtomicBool) -> Result<Vec<Resultado>, ErroRodar> {
         let regras = self.regras().0;
         let (mut v, mut erro, mut foi) = (Vec::new(), None, false);
-        for mut p in self.ativos(Tipo::Baixar) {
-            let Some(m) = p.ficha.busca.clone() else { continue };
+        for p in self.ativos(Tipo::Baixar) {
+            if p.ficha.busca.is_none() {
+                continue;
+            }
             if cancelar.load(Ordering::Relaxed) {
                 return Err(ErroRodar::Cancelado);
             }
-            let link = core_meta::links::com_consulta(&m, q);
-            let nome = p.ficha.nome.clone();
-            if let Err(e) = pode(&regras, &p, &link).and_then(|()| self.pronto_para(&p.ficha)) {
-                erro = Some(e);
-                continue;
-            }
-            let Some(lista) = p.ficha.lista.take() else {
-                foi = true;
-                v.push(Resultado {
-                    titulo: q.to_owned(),
-                    link,
-                    plugin: nome,
-                    ..Default::default()
-                });
-                continue;
-            };
-            p.ficha.args = lista;
-            let b = self.bancada().map_err(|e| ErroRodar::Falhou(e.to_string()))?;
-            let t = Trabalho {
-                link: &link,
-                arquivo: Path::new(""),
-                saida: &b.0,
-                opcoes: &self.opcoes_de(&p),
-                prazo: PRAZO_CURTO,
-            };
-            let mut deste: Vec<Resultado> = Vec::new();
-            match rodar(self, &p, &t, cancelar, |a| {
-                if let Aviso::Resultado(r) = a
-                    && deste.len() < MAX_RESULTADOS
-                {
-                    deste.push(Resultado {
-                        plugin: nome.clone(),
-                        ..r.clone()
-                    });
+            match self.procurar_em(p, &regras, q, cancelar) {
+                Ok(deste) => {
+                    foi = true;
+                    v.extend(deste);
                 }
-            }) {
-                Ok(_) => foi = true,
                 Err(ErroRodar::Cancelado) => return Err(ErroRodar::Cancelado),
                 Err(e) => erro = Some(e),
             }
-            // o que as regras recusam nem aparece
-            v.extend(deste.into_iter().filter(|r| pode(&regras, &p, &r.link).is_ok()));
         }
         match erro {
             Some(e) if !foi && v.is_empty() => Err(e),
             _ => Ok(v),
         }
+    }
+
+    /// A procura por palavras num plugin de baixar só (`regras` de [`Plugins::regras`]). Quem não sabe listar
+    /// responde com um resultado só: a própria procura.
+    pub fn procurar_em(
+        &self,
+        mut p: Plugin,
+        regras: &Regras,
+        q: &str,
+        cancelar: &AtomicBool,
+    ) -> Result<Vec<Resultado>, ErroRodar> {
+        let Some(m) = p.ficha.busca.clone() else {
+            return Ok(Vec::new());
+        };
+        let link = core_meta::links::com_consulta(&m, q);
+        let nome = p.ficha.nome.clone();
+        pode(regras, &p, &link).and_then(|()| self.pronto_para(&p.ficha))?;
+        let Some(lista) = p.ficha.lista.take() else {
+            return Ok(vec![Resultado {
+                titulo: q.to_owned(),
+                link,
+                plugin: nome,
+                ..Default::default()
+            }]);
+        };
+        p.ficha.args = lista;
+        let b = self.bancada().map_err(|e| ErroRodar::Falhou(e.to_string()))?;
+        let t = Trabalho {
+            link: &link,
+            arquivo: Path::new(""),
+            saida: &b.0,
+            opcoes: &self.opcoes_de(&p),
+            prazo: PRAZO_CURTO,
+        };
+        let mut deste: Vec<Resultado> = Vec::new();
+        let r = rodar(self, &p, &t, cancelar, |a| {
+            if let Aviso::Resultado(r) = a
+                && deste.len() < MAX_RESULTADOS
+            {
+                deste.push(Resultado {
+                    plugin: nome.clone(),
+                    ..r.clone()
+                });
+            }
+        });
+        // o que veio antes de um erro vale (o cancelado, não)
+        match r {
+            Err(e) if deste.is_empty() || e == ErroRodar::Cancelado => return Err(e),
+            _ => {}
+        }
+        // o que as regras recusam nem aparece
+        Ok(deste
+            .into_iter()
+            .filter(|r| pode(regras, &p, &r.link).is_ok())
+            .collect())
     }
 
     /// Onde mais está uma música, pelo nome: os links públicos dela e o que os plugins de links dizem deles.
@@ -424,6 +454,37 @@ impl Plugins {
             _ => {}
         })?;
         Ok(a)
+    }
+
+    /// As faixas de um link de playlist, se o plugin de links do site souber listar: um evento `track` por
+    /// faixa, na ordem. Um só `track` é a música do link, não uma lista (vazio).
+    pub fn lista(&self, link: &str, cancelar: &AtomicBool) -> Result<Vec<Achado>, ErroRodar> {
+        let p = self.para_link(Tipo::Links, link)?;
+        let b = self.bancada().map_err(|e| ErroRodar::Falhou(e.to_string()))?;
+        let t = Trabalho {
+            link,
+            arquivo: Path::new(""),
+            saida: &b.0,
+            opcoes: &self.opcoes_de(&p),
+            prazo: PRAZO_CURTO,
+        };
+        let mut v = Vec::new();
+        rodar(self, &p, &t, cancelar, |x| {
+            if let Aviso::Faixa { titulo, artista, album } = x
+                && !titulo.is_empty()
+            {
+                v.push(Achado {
+                    titulo: titulo.clone(),
+                    artista: artista.clone(),
+                    album: album.clone(),
+                    links: Vec::new(),
+                });
+            }
+        })?;
+        if v.len() < 2 {
+            v.clear();
+        }
+        Ok(v)
     }
 
     /// Baixa um link com um plugin para uma pasta nova dentro dos recebidos. Nada vai direto para a coleção: quem
@@ -638,6 +699,34 @@ mod testes {
         instalar(&c, &f, LISTA);
         let r = c.procurar("sol", &nao).unwrap();
         assert_eq!(r[0].link, "https://rede.example/s?q=sol");
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[cfg(windows)]
+    const FAIXAS: &str = "@echo off\r\necho @audiophile {\"event\":\"track\",\"title\":\"Sol\",\"artist\":\"Banda\"}\r\necho @audiophile {\"event\":\"track\",\"title\":\"Lua\",\"artist\":\"Banda\"}\r\necho @audiophile {\"event\":\"track\",\"title\":\"\"}\r\n";
+    #[cfg(unix)]
+    const FAIXAS: &str = "#!/bin/sh\necho '@audiophile {\"event\":\"track\",\"title\":\"Sol\",\"artist\":\"Banda\"}'\necho '@audiophile {\"event\":\"track\",\"title\":\"Lua\",\"artist\":\"Banda\"}'\necho '@audiophile {\"event\":\"track\",\"title\":\"\"}'\n";
+    #[cfg(windows)]
+    const UMA: &str = "@echo off\r\necho @audiophile {\"event\":\"track\",\"title\":\"Sol\"}\r\n";
+    #[cfg(unix)]
+    const UMA: &str = "#!/bin/sh\necho '@audiophile {\"event\":\"track\",\"title\":\"Sol\"}'\n";
+
+    #[test]
+    fn varias_faixas_de_um_plugin_de_links_viram_a_lista() {
+        let (d, c) = casa("lista");
+        instalar(&c, &ficha("k", Tipo::Links, &["{url}"]), FAIXAS);
+        let nao = AtomicBool::new(false);
+        let v = c.lista("https://rede.example/lista", &nao).unwrap();
+        let nomes: Vec<_> = v.iter().map(|a| (a.artista.as_str(), a.titulo.as_str())).collect();
+        assert_eq!(nomes, [("Banda", "Sol"), ("Banda", "Lua")]);
+        // uma faixa só não é lista: quem chama lê a página
+        instalar(&c, &ficha("k", Tipo::Links, &["{url}"]), UMA);
+        assert!(c.lista("https://rede.example/lista", &nao).unwrap().is_empty());
+        // outro site: nenhum plugin cuida
+        assert_eq!(
+            c.lista("https://outro.example/lista", &nao).unwrap_err(),
+            ErroRodar::OutroSite
+        );
         let _ = std::fs::remove_dir_all(&d);
     }
 

@@ -140,13 +140,25 @@ pub enum ErroRelato {
     Rede(String),
 }
 
-/// `https://` sempre; `http://` só para este computador (testes).
+/// `https://` sempre; `http://` só para este computador (testes). Nunca com usuário ou senha: em
+/// `http://localhost@outro.example/`, quem responde é o outro. Lido com o mesmo tipo com que o `ureq` se conecta.
 pub fn endereco_valido(url: &str) -> bool {
-    let u = url.trim().to_lowercase();
-    u.starts_with("https://")
-        || u.starts_with("http://127.0.0.1")
-        || u.starts_with("http://localhost")
-        || u.starts_with("http://[::1]")
+    let Ok(u) = url.trim().to_lowercase().parse::<ureq::http::Uri>() else {
+        return false;
+    };
+    let Some(host) = u
+        .authority()
+        .filter(|a| !a.as_str().contains('@'))
+        .map(|a| a.host())
+        .filter(|h| !h.is_empty())
+    else {
+        return false;
+    };
+    match u.scheme_str() {
+        Some("https") => true,
+        Some("http") => matches!(host, "127.0.0.1" | "localhost" | "[::1]"),
+        _ => false,
+    }
 }
 
 fn agora() -> i64 {
@@ -344,6 +356,14 @@ pub struct Correio {
     endereco: String,
 }
 
+/// Um envio tirado da lista, para o "Desfazer".
+#[derive(Debug, Clone)]
+pub struct Tirado {
+    lugar: usize,
+    envio: Envio,
+    relato: Option<Relato>,
+}
+
 /// Uma entrega por vez (a interface e o fundo podem pedir juntas) e uma escrita do estado por vez.
 static ENTREGA: Mutex<()> = Mutex::new(());
 static ESTADO: Mutex<()> = Mutex::new(());
@@ -409,6 +429,11 @@ impl Correio {
         self.estado()
     }
 
+    /// O código de antes de um [`novo_codigo`](Self::novo_codigo) desfeito.
+    pub fn voltar_codigo(&self, antes: &str) {
+        let _ = self.mudar(|e| antes.clone_into(&mut e.instalacao));
+    }
+
     /// Troca o código desta instalação: os próximos relatos não se ligam aos de antes.
     pub fn novo_codigo(&self) {
         let _ = self.mudar(|e| e.instalacao = aleatorio(8));
@@ -457,10 +482,36 @@ impl Correio {
 
     /// Esquece um envio da lista (e tira da fila, se ainda não saiu).
     pub fn esquecer(&self, id: &str) {
-        let _ = self.mudar(|e| e.envios.retain(|x| x.id != id));
+        self.tirar(id);
+    }
+
+    /// O mesmo, devolvendo o que saiu, para [`devolver`](Self::devolver).
+    pub fn tirar(&self, id: &str) -> Option<Tirado> {
+        let relato = self.ler(id);
+        let saiu = self
+            .mudar(|e| {
+                let i = e.envios.iter().position(|x| x.id == id)?;
+                Some((i, e.envios.remove(i)))
+            })
+            .ok()
+            .flatten();
         if id.bytes().all(|c| c.is_ascii_hexdigit()) {
             let _ = std::fs::remove_file(self.arquivo(id));
         }
+        let (lugar, envio) = saiu?;
+        Some(Tirado { lugar, envio, relato })
+    }
+
+    /// Põe de volta um envio tirado da lista, no mesmo lugar (e na fila, se ainda não tinha saído).
+    pub fn devolver(&self, t: &Tirado) -> std::io::Result<()> {
+        if let Some(r) = &t.relato {
+            std::fs::write(self.arquivo(&r.id), serde_json::to_string(r).unwrap_or_default())?;
+        }
+        self.mudar(|e| {
+            if !e.envios.iter().any(|x| x.id == t.envio.id) {
+                e.envios.insert(t.lugar.min(e.envios.len()), t.envio.clone());
+            }
+        })
     }
 
     /// O relato de um envio, como saiu.
@@ -807,8 +858,12 @@ mod testes {
         assert!(v[0].starts_with("POST /v1/relatos ") && v[0].contains(&rs[0].id));
         assert!(v[3].starts_with("GET /v1/relatos/7 ") && v[3].contains(&rs[0].id));
         assert_eq!(c.ler(&rs[2].id).as_ref(), Some(&rs[2]));
-        c.esquecer(&rs[2].id);
-        assert!(c.ler(&rs[2].id).is_none());
+        let antes = c.estado().envios;
+        let t = c.tirar(&rs[2].id).unwrap();
+        assert!(c.ler(&rs[2].id).is_none() && c.estado().envios.len() == antes.len() - 1);
+        c.devolver(&t).unwrap();
+        c.devolver(&t).unwrap();
+        assert_eq!((c.estado().envios, c.ler(&rs[2].id).as_ref()), (antes, Some(&rs[2])));
         let _ = std::fs::remove_dir_all(&d);
     }
 }

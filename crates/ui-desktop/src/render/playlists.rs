@@ -16,6 +16,10 @@ use crate::servicos_ui::AcaoServico;
 use crate::spotify_ui::AcaoSpotify;
 
 const LARGURA_ARVORE: f32 = 288.0;
+/// Com menos que isto ao lado da árvore, a página mostra uma coisa por vez: a árvore ou a playlist (U5).
+const DETALHE_MIN: f32 = 520.0;
+/// O mínimo de altura da tabela de uma playlist.
+const TABELA_MIN: f32 = 170.0;
 const LINHA_ARVORE: f32 = 34.0;
 const LINHA_ARVORE_PL: f32 = 52.0;
 const MINI_ARVORE: f32 = 40.0;
@@ -109,8 +113,8 @@ fn nome_medida(m: Medida) -> &'static str {
 impl Casca {
     /// Estrelas e "amei" de uma faixa pela coleção.
     pub(crate) fn avaliacao_de(&self, caminho: &str) -> (u32, bool) {
-        match (&self.colecao, self.listas.por_caminho.get(caminho)) {
-            (Some(c), Some(&i)) => (c.faixas[i].nota, c.faixas[i].amada),
+        match (&self.colecao, self.indice_do_caminho(caminho)) {
+            (Some(c), Some(i)) => (c.faixas[i].nota, c.faixas[i].amada),
             _ => (0, false),
         }
     }
@@ -287,16 +291,23 @@ impl Casca {
             }
             return;
         }
-        // `guia` (e `guia_conta`, `guia_baixar`, `guia_alvo`…): o tutorial com fatos de exemplo
+        // `guia` (e `guia_tocar`, `guia_acomp`, `guia_alvo`…): o tutorial com fatos de exemplo
         if qual.starts_with("guia") {
             match qual {
-                "guia_alvo_pasta" => self.abrir_para_captura("config:5", window, cx),
-                "guia_alvo" => self.abrir_para_captura("soulseek_conta", window, cx),
-                "guia_acomp" => self.abrir_para_captura("soulseek_novo", window, cx),
+                "guia_alvo_plugin" => self.abrir_para_captura("config:9", window, cx),
+                "guia_alvo" => self.abrir_para_captura("soulseek_novo", window, cx),
                 "guia_dialogo" => self.abrir_dialogo_simples(Dialogo::Ajuda(crate::guia_ui::Topico::Equivalencias)),
                 _ => {}
             }
             self.guia_demo(qual);
+            return;
+        }
+        #[cfg(feature = "bancada")]
+        if matches!(
+            qual,
+            "youtube_duvidas" | "verificador_pasta" | "verificador_colecao" | "verificador_trecho"
+        ) {
+            crate::bancada::fluxos_abas::captura(self, qual, window, cx);
             return;
         }
         // `spotify` abre a tela; `spotify:ARQUIVO` para na prévia; `spotify_andamento:ARQUIVO` já aplica
@@ -310,6 +321,43 @@ impl Casca {
             } else if let Some(a) = r.strip_prefix("_playlists:") {
                 self.spotify_demo(std::path::Path::new(a), cx);
                 self.tela = Tela::Playlists;
+            }
+            return;
+        }
+        // `playlist_grande` e `playlist_grande_yt`: o aviso de um link de playlist que pode ter mais (aba Plugins)
+        if let Some(r) = qual.strip_prefix("playlist_grande") {
+            let youtube = r == "_yt";
+            self.tela = Tela::Plugins;
+            self.abrir_dialogo_simples(Dialogo::PlaylistGrande {
+                link: if youtube {
+                    "https://www.youtube.com/playlist?list=PLexemplo0001".into()
+                } else {
+                    "https://open.spotify.com/playlist/exemplo0001".into()
+                },
+                nome: "Domingo de Sol".into(),
+                n: if youtube { 100 } else { 50 },
+                youtube,
+            });
+            return;
+        }
+        // `youtube` abre o começo do YouTube; `youtube:PAGINA` para na prévia de uma página salva e
+        // `youtube_andamento:PAGINA` já aplica. Sem arquivo (`youtube_previa`, `youtube_andamento`), a bancada
+        // usa a página falsa dos testes; nada sai do PC.
+        if let Some(r) = qual.strip_prefix("youtube") {
+            self.tela = Tela::Spotify;
+            self.spotify.youtube = true;
+            self.spotify.outro = true;
+            let pagina = |a: &str| std::fs::read_to_string(a).ok();
+            match r {
+                "_previa" => self.youtube_previa_demo(PAGINA_FALSA.to_owned(), cx),
+                "_andamento" => self.youtube_demo(PAGINA_FALSA, cx),
+                _ => {
+                    if let Some(h) = r.strip_prefix(':').and_then(pagina) {
+                        self.youtube_previa_demo(h, cx);
+                    } else if let Some(h) = r.strip_prefix("_andamento:").and_then(pagina) {
+                        self.youtube_demo(&h, cx);
+                    }
+                }
             }
             return;
         }
@@ -534,13 +582,17 @@ impl Casca {
             }
             return;
         }
-        // `repetidas`: a tela; `repetidas_ficar`: a pergunta da primeira
-        if qual == "repetidas" || qual == "repetidas_ficar" {
+        // `repetidas`: a tela; `repetidas_sugeridas`: a pergunta da ação em massa
+        // `repetidas_trecho`: uma cópia tocando um trecho
+        if qual == "repetidas" || qual == "repetidas_sugeridas" || qual == "repetidas_trecho" {
             self.ir(Tela::Repetidas);
-            if let (true, Some(g), Some(c)) = (qual != "repetidas", self.repetidas(), self.colecao.clone())
-                && let Some(&i) = g.first().and_then(|g| g.first())
-            {
-                let acao = crate::repetidas_ui::AcaoRepetidas::Ficar(c.faixas[i].id);
+            if qual == "repetidas_trecho" {
+                let id = self.repetidas().and_then(|g| g.first().map(|g| g.sugerida));
+                if let (Some(c), Some(&i)) = (self.colecao.clone(), id.and_then(|id| self.por_id.get(&id))) {
+                    self.trecho.demo(&c.faixas[i].caminho, Tela::Repetidas);
+                }
+            } else if qual != "repetidas" {
+                let acao = crate::repetidas_ui::AcaoRepetidas::Sugeridas;
                 self.executar(&Acao::Repetidas(acao), window, cx);
             }
             return;
@@ -648,6 +700,18 @@ impl Casca {
             }
             return;
         }
+        if qual.starts_with("saidas") {
+            self.ir(Tela::Config);
+            self.executar(
+                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Esteira)),
+                window,
+                cx,
+            );
+            self.saidas_demo(qual);
+            self.config_rolagem
+                .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-780.0)));
+            return;
+        }
         if qual == "config_esteira" || qual == "config_esteira_fim" {
             if qual.ends_with("_fim") {
                 self.rolar_config_fim = 3;
@@ -733,6 +797,38 @@ impl Casca {
         if qual.starts_with("feedback") {
             self.feedback_demo(qual, window, cx);
             return;
+        }
+        // diálogos que só abrem por um caminho comprido: um exemplo de cada (docs/BANCADA.md, fluxo `dialogos`)
+        match qual {
+            "dlg_atalhos" => return self.abrir_dialogo_simples(Dialogo::Atalhos),
+            "dlg_ficha_navegador" => {
+                // sem um navegador instalado não há ficha
+                if matches!(self.plugins_quadro().navegador, engine::plugins::Situacao::Pronto(_)) {
+                    self.abrir_dialogo_servico(Dialogo::FichaNavegador, window, cx);
+                }
+                return;
+            }
+            "dlg_instalar_varios" => {
+                self.tela = Tela::Plugins;
+                let v = vec!["exemplo-um.fext".into(), "exemplo-dois.fext".into()];
+                return self.abrir_dialogo_simples(Dialogo::Fazer {
+                    icone: "plug",
+                    titulo: trf!("Instalar {n} plugins?", n = v.len()),
+                    texto: "Exemplo Um\nExemplo Dois".into(),
+                    botao: tr!("Instalar todos").into(),
+                    acao: Box::new(Acao::Plugins(crate::plugins_ui::AcaoPlugins::InstalarVarios(v))),
+                });
+            }
+            "dlg_imagens" => {
+                let a = crate::imagens_ui::AcaoImagens::Foto("Artista da Bancada".into());
+                return self.executar(&Acao::Imagens(a), window, cx);
+            }
+            // o arquivo não existe: os campos abrem vazios
+            "dlg_editar" => {
+                let a = crate::editor_ui::AcaoEditor::Abrir(vec!["exemplo.flac".into()]);
+                return self.executar(&Acao::Editor(a), window, cx);
+            }
+            _ => {}
         }
         if qual.starts_with("soulseek") {
             match qual {
@@ -828,7 +924,7 @@ impl Casca {
                 }
             }
             // R2.7c: faixas com 4 selecionadas e o menu delas
-            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" | "boas_vindas3" | "boas_vindas4" => {
+            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" => {
                 let n = qual.as_bytes()[11] - b'0';
                 self.boas_vindas = Some(0);
                 self.passo_boas_vindas(Some(n as usize));
@@ -920,7 +1016,7 @@ impl Casca {
                     String::new(),
                     std::time::Instant::now(),
                 ));
-                self.listas.dialogo = Some(Dialogo::LastfmEspera);
+                self.listas.mostrar(Dialogo::LastfmEspera);
             }
             "artista_foto" => {
                 // o primeiro artista que já tem foto baixada
@@ -1014,6 +1110,7 @@ impl Casca {
                 if self.listas.dialogo.is_none() {
                     use core_store::substitutas::{Falta, Opcao, Par};
                     let o = |album: &str, dur, formato: &str, bits, taxa| Opcao {
+                        fonte_kbps: 0,
                         caminho: format!("C:\\musica\\{album}\\03 Duas Gravações.flac"),
                         titulo: tr!("Duas Gravações").into(),
                         artista: tr!("Artista da Bancada").into(),
@@ -1039,7 +1136,7 @@ impl Casca {
                 self.alvo("dialogo", "smooth", 1.0);
             }
             "faltando" => {
-                self.listas.dialogo = Some(Dialogo::Faltando {
+                self.listas.mostrar(Dialogo::Faltando {
                     nome: tr!("Rock nacional").into(),
                     achadas: 38,
                     faltando: vec![
@@ -1058,7 +1155,7 @@ impl Casca {
                     ano: Some(ano),
                     mbid: String::new(),
                 };
-                self.listas.dialogo = Some(Dialogo::Faltam {
+                self.listas.mostrar(Dialogo::Faltam {
                     artista: tr!("Portishead").into(),
                     lista: Some(Ok(vec![
                         a(tr!("Dummy"), 1994),
@@ -1094,9 +1191,16 @@ impl Casca {
         if self.listas.playlists.is_empty() && self.listas.pastas.is_empty() {
             return self.sem_playlists(p, v, cx);
         }
+        let sel = self.listas.selecionada().cloned();
+        if largura - LARGURA_ARVORE - 57.0 < DETALHE_MIN {
+            return match sel.filter(|_| !self.listas.arvore_na_frente) {
+                Some(pl) => div().size_full().child(self.detalhe_playlist(pl, true, p, v, cx)),
+                None => Self::entrar(self.arvore_vista(p, v, cx).w_full(), 0, p).h_full(),
+            };
+        }
         let arvore = self.arvore_vista(p, v, cx);
-        let detalhe = match self.listas.selecionada().cloned() {
-            Some(pl) => self.detalhe_playlist(pl, p, v, cx).into_any_element(),
+        let detalhe = match sel {
+            Some(pl) => self.detalhe_playlist(pl, false, p, v, cx).into_any_element(),
             None => self.nada_selecionado(v).into_any_element(),
         };
         div()
@@ -1157,6 +1261,15 @@ impl Casca {
             cx,
             Acao::Spotify(AcaoSpotify::Abrir),
         );
+        let youtube = self.botao(
+            "pl_vazio_youtube",
+            Some("link"),
+            tr!("Trazer do YouTube"),
+            false,
+            v,
+            cx,
+            Acao::Spotify(AcaoSpotify::AbrirYouTube(None)),
+        );
         div()
             .flex()
             .flex_col()
@@ -1199,7 +1312,7 @@ impl Casca {
                             .child(intel)
                             .child(importar),
                     )
-                    .child(div().flex().child(spotify)),
+                    .child(div().flex().gap(px(10.0)).child(spotify).child(youtube)),
                 1,
                 p,
             ))
@@ -1241,6 +1354,11 @@ impl Casca {
             ItemSuspenso::novo("folder-plus", tr!("Nova pasta"), l(AcaoLista::NovaPasta { pai: None })),
             ItemSuspenso::novo("download", tr!("Importar playlist…"), l(AcaoLista::Importar)).separado(),
             ItemSuspenso::novo("inbox", tr!("Trazer do Spotify"), Acao::Spotify(AcaoSpotify::Abrir)),
+            ItemSuspenso::novo(
+                "link",
+                tr!("Trazer do YouTube"),
+                Acao::Spotify(AcaoSpotify::AbrirYouTube(None)),
+            ),
         ];
         if self.listas.repetidas > 0 {
             v.push(
@@ -1697,7 +1815,15 @@ impl Casca {
         grade.into_any_element()
     }
 
-    fn detalhe_playlist(&mut self, pl: core_store::Playlist, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    /// `estreita`: sem a árvore ao lado; a capa encolhe e um botão volta à lista de playlists.
+    fn detalhe_playlist(
+        &mut self,
+        pl: core_store::Playlist,
+        estreita: bool,
+        p: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
         let itens = self.listas.itens.clone();
         let regras = Regras::de_json(&pl.regras);
         let inteligente = regras.is_some();
@@ -1713,6 +1839,7 @@ impl Casca {
         let troca = self.v("lista_troca", 1.0).clamp(0.0, 1.0);
 
         let alvo_lado = match self.motor.config().vista.capa_playlist.as_str() {
+            _ if estreita => 104.0,
             "pequena" => 104.0,
             "grande" => 184.0,
             _ => 132.0,
@@ -1852,8 +1979,21 @@ impl Casca {
         let mut botoes = div()
             .flex()
             .items_center()
+            .flex_wrap()
             .gap(px(10.0))
             .mt(px(10.0))
+            .when(estreita, |d| {
+                d.child(self.botao_icone(
+                    "pl_voltar",
+                    "arrow-left",
+                    18.0,
+                    false,
+                    tr!("Ver as playlists"),
+                    v,
+                    cx,
+                    l(AcaoLista::VerArvore),
+                ))
+            })
             .child(tocar)
             .child(aleatorio);
         if inteligente {
@@ -2019,13 +2159,16 @@ impl Casca {
             .flex_col()
             .opacity(suave(0.0, 0.9, troca))
             .mt(px(8.0 * (1.0 - troca)))
-            .child(Self::entrar(topo, 1, p))
-            .children(filtros.map(|f| Self::entrar(f, 2, p)))
-            .child(Self::entrar(cab, 2, p))
+            // janela baixa: a tabela fica com umas três linhas e a página rola (U5: ela chegava a 0 px)
+            .id(SharedString::from(format!("pl_detalhe_{id}")))
+            .overflow_y_scroll()
+            .child(Self::entrar(topo, 1, p).flex_none())
+            .children(filtros.map(|f| Self::entrar(f, 2, p).flex_none()))
+            .child(Self::entrar(cab, 2, p).flex_none())
             .child(
                 div()
                     .flex_1()
-                    .min_h_0()
+                    .min_h(px(TABELA_MIN))
                     .pt(px(4.0))
                     .opacity(suave(0.15, 0.9, p))
                     .image_cache(self.capas_lru.clone())
@@ -2391,7 +2534,7 @@ impl Casca {
                                     .separado(),
                                     ItemSuspenso::novo(
                                         "file-question",
-                                        tr!("Tirar todas as não encontradas…"),
+                                        tr!("Tirar todas as não encontradas"),
                                         l(AcaoLista::TirarFaltando),
                                     ),
                                 ];
@@ -2549,8 +2692,12 @@ impl Casca {
                 .size_full()
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|me, _, _, cx| {
+                    cx.listener(|me, e: &MouseDownEvent, _, cx| {
                         me.fechar_suspenso();
+                        // num diálogo, o clique que fecha o menu não aciona também o que está embaixo
+                        if me.listas.dialogo.is_some() && e.position.y >= me.altura_barra_titulo() {
+                            cx.stop_propagation();
+                        }
                         cx.notify();
                     }),
                 )
@@ -2795,6 +2942,23 @@ impl Casca {
             )
     }
 
+    /// A faixa de cima que é do sistema (arrastar, minimizar, fechar); zero com a barra do Windows.
+    fn altura_barra_titulo(&self) -> Pixels {
+        if self.barra_sistema {
+            px(0.0)
+        } else {
+            gpui_kit::component::TITLE_BAR_HEIGHT
+        }
+    }
+
+    /// O clique que já estava a caminho quando o diálogo apareceu (ou que chega com ele saindo) para aqui.
+    fn aperto_no_dialogo(&mut self, e: &MouseDownEvent, _: &mut Window, cx: &mut Context<Self>) {
+        let agora = cx.background_executor().now();
+        if !self.listas.guarda.apertou(e.click_count, agora) || self.listas.dialogo_fechando {
+            cx.stop_propagation();
+        }
+    }
+
     pub(super) fn dialogo_vista(
         &mut self,
         v: &V,
@@ -2807,6 +2971,8 @@ impl Casca {
             self.listas.dialogo = None;
             self.listas.dialogo_fechando = false;
         }
+        let (variante, _) = self.listas.dialogo.as_ref()?.regra();
+        self.listas.guarda.quadro(variante, cx.background_executor().now());
         let corpo: (f32, Div) = match self.listas.dialogo.as_ref()? {
             Dialogo::Nome { titulo, botao, .. } => {
                 let (titulo, botao) = (titulo.clone(), botao.clone());
@@ -2841,7 +3007,7 @@ impl Casca {
                 (480.0, self.dialogo_faltando(&n, a, &f, v, cx))
             }
             Dialogo::Faltam { .. } => (520.0, self.dialogo_faltam(v, cx)),
-            Dialogo::Regras(_) => (720.0, self.dialogo_regras(v, altura, cx)),
+            Dialogo::Regras(_) => (760.0, self.dialogo_regras(v, altura, cx)),
             Dialogo::Servicos => (640.0, self.dialogo_servicos(v, altura, cx)),
             Dialogo::ItemDeLista(l) => (480.0, self.dialogo_item_lista(*l, v, cx)),
             Dialogo::Atalho(i) => (480.0, self.dialogo_atalho(*i, v, cx)),
@@ -2859,10 +3025,16 @@ impl Casca {
             Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
             Dialogo::Atalhos => (720.0, self.dialogo_atalhos(v, altura, cx)),
             Dialogo::FichaNavegador => (560.0, self.dialogo_ficha_navegador(v, cx)),
+            Dialogo::Saida => (680.0, self.dialogo_saida(v, altura, cx)),
+            Dialogo::PlaylistGrande { link, nome, n, youtube } => {
+                let (l, nome, n, y) = (link.clone(), nome.clone(), *n, *youtube);
+                (500.0, self.dialogo_playlist_grande(&l, &nome, n, y, v, cx))
+            }
         };
         let (w, conteudo) = corpo;
         let w = w.min(largura - 48.0);
         let escuro = self.escuro();
+        let topo = self.altura_barra_titulo();
         let cartao = div()
             .id("dialogo")
             .w(px(w))
@@ -2880,6 +3052,8 @@ impl Casca {
             .border_color(v.borda())
             .shadow(sombra(4, escuro))
             .occlude()
+            // antes de qualquer peça do diálogo
+            .capture_any_mouse_down(cx.listener(Self::aperto_no_dialogo))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             // sem corpo rolável próprio, o diálogo inteiro rola dentro do cartão (nada passa da borda)
             .child(
@@ -2898,7 +3072,7 @@ impl Casca {
             );
         Some(
             div()
-                .id("dialogo_fundo")
+                .id(gpui_kit::ElementId::Integer(self.listas.guarda.geracao))
                 .absolute()
                 .top_0()
                 .left_0()
@@ -2907,12 +3081,46 @@ impl Casca {
                 .flex()
                 .items_center()
                 .justify_center()
-                .on_mouse_down(
-                    MouseButton::Left,
-                    cx.listener(|me, _, w, cx| {
-                        me.fechar_dialogo(w, cx);
-                        cx.notify();
-                    }),
+                // a barra de título: nada nela se aciona, mas a janela continua se arrastando (o bloqueio que
+                // deixa passar a rolagem também deixa o sistema achar a área de arrastar embaixo)
+                .child(
+                    div()
+                        .id("dialogo_barra")
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        // os botões da janela ficam livres
+                        .right(gpui_kit::component::TITLE_BAR_HEIGHT * 3.0)
+                        .h(topo)
+                        .block_mouse_except_scroll(),
+                )
+                .child(
+                    div()
+                        .id("dialogo_fundo")
+                        .absolute()
+                        .top(topo)
+                        .left_0()
+                        .right_0()
+                        .bottom_0()
+                        .occlude()
+                        .capture_any_mouse_down(cx.listener(Self::aperto_no_dialogo))
+                        .on_mouse_down(
+                            MouseButton::Left,
+                            cx.listener(|me, e: &MouseDownEvent, _, _| me.listas.guarda.apertou_fora(e.position)),
+                        )
+                        .on_mouse_move(
+                            cx.listener(|me, e: &MouseMoveEvent, _, _| me.listas.guarda.moveu_fora(e.position)),
+                        )
+                        .on_mouse_up(
+                            MouseButton::Left,
+                            cx.listener(|me, e: &MouseUpEvent, w, cx| {
+                                let clicou = me.listas.guarda.soltou_fora(e.position);
+                                if clicou && me.listas.dialogo.as_ref().is_some_and(|d| d.regra().1) {
+                                    me.fechar_dialogo(w, cx);
+                                    cx.notify();
+                                }
+                            }),
+                        ),
                 )
                 .child(cartao)
                 .into_any_element(),
@@ -4026,22 +4234,42 @@ impl Casca {
     }
 }
 
+/// A página falsa de uma playlist do YouTube (dados inventados), para as capturas sem rede. Só no build da
+/// bancada; nos pacotes, as capturas `youtube_previa` e `youtube_andamento` mostram o começo vazio.
+#[cfg(feature = "bancada")]
+const PAGINA_FALSA: &str = include_str!("../../../core-meta/testes/youtube_pagina.html");
+#[cfg(not(feature = "bancada"))]
+const PAGINA_FALSA: &str = "";
+
 /// Tudo o que `abrir_para_captura_agora` sabe abrir. A bancada (docs/BANCADA.md) varre esta lista: um
 /// diálogo ou menu novo entra nela aqui, junto do seu caso em `abrir_para_captura_agora`.
 #[cfg_attr(not(feature = "bancada"), allow(dead_code))]
 pub(crate) const CAPTURAS: &[&str] = &[
+    "playlist_grande",
+    "playlist_grande_yt",
+    "youtube",
+    "youtube_previa",
+    "youtube_andamento",
+    #[cfg(feature = "bancada")]
+    "youtube_duvidas",
+    "plugins",
+    #[cfg(feature = "bancada")]
+    "verificador_pasta",
+    "verificador_colecao",
+    "verificador_trecho",
     "inicio_editar",
     "inicio_albuns",
     "inicio_faixas",
     "substitutas",
     "artista_populares",
     "guia",
+    "guia_tocar",
+    "guia_acomp",
+    "guia_alvo",
     "guia_dialogo",
     "boas_vindas0",
     "boas_vindas1",
     "boas_vindas2",
-    "boas_vindas3",
-    "boas_vindas4",
     "apagar",
     "aparelhos",
     "escolha",
@@ -4098,10 +4326,22 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "plano_marcado",
     "radio",
     "repetidas",
-    "repetidas_ficar",
+    "repetidas_sugeridas",
+    "repetidas_trecho",
     "soulseek_filtros",
     "soulseek_novo",
     "trocar_foto",
     "soulseek",
     "soulseek_downloads",
+    "feedback_queda",
+    "feedback_previa",
+    "dlg_atalhos",
+    "saidas",
+    "saidas_andando",
+    "saidas_previa",
+    "saidas_refazer",
+    "dlg_ficha_navegador",
+    "dlg_instalar_varios",
+    "dlg_editar",
+    "dlg_imagens",
 ];

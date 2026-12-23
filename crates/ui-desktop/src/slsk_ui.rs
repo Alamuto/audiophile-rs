@@ -208,10 +208,10 @@ pub struct Laudinho {
 }
 
 impl Laudinho {
-    pub fn de(l: &core_pipeline::espectro::LaudoArquivo) -> Self {
+    pub fn do_registro(r: &engine::conferencia::Registro) -> Self {
         Laudinho {
-            veredito: l.veredito,
-            corte_hz: l.corte_hz,
+            veredito: r.veredito().unwrap_or(core_pipeline::espectro::Veredito::Indeterminado),
+            corte_hz: r.espectro.as_ref().and_then(|e| e.corte_hz),
         }
     }
 
@@ -912,7 +912,7 @@ fn atributos(r: &Resultado) -> Vec<(u32, u32)> {
 impl Casca {
     /// Abertura do app: com a conta guardada e "conectar ao abrir", entra sozinho.
     pub fn slsk_ao_abrir(&mut self, cx: &mut Context<Self>) {
-        let c = self.motor.config().soulseek;
+        let c = self.motor.config().soulseek.clone();
         if c.ligado && c.conectar_ao_iniciar && self.motor.soulseek_tem_senha() && !c.usuario.trim().is_empty() {
             self.slsk_ligar(cx);
             self.motor.soulseek_conectar();
@@ -1265,17 +1265,21 @@ impl Casca {
             return;
         }
         self.slsk.laudos.insert(id, None);
+        let motor = self.motor.clone();
         cx.spawn(async move |this, cx| {
             let alvo = arquivo.clone();
             let l = cx
                 .background_executor()
                 .spawn(async move {
                     let nunca = std::sync::atomic::AtomicBool::new(false);
-                    core_pipeline::espectro::analisar_arquivo(&alvo, &nunca)
+                    motor.conferir_arquivo(&alvo, false, &nunca)
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                let l = Laudinho::de(&l);
+                let Some(l) = l.as_ref().map(Laudinho::do_registro) else {
+                    me.slsk.laudos.remove(&id); // já saiu dali
+                    return;
+                };
                 me.slsk.laudos.insert(id, Some(l));
                 if l.veredito == core_pipeline::espectro::Veredito::ComPerdas {
                     let nome = arquivo
@@ -1337,14 +1341,11 @@ impl Casca {
             }
             AcaoSlsk::TestarBusca => self.testar_busca(cx),
             AcaoSlsk::Conectar => {
-                let c = self.motor.config().soulseek;
+                let c = self.motor.config().soulseek.clone();
                 if c.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha() {
                     self.slsk.criando = false;
                     self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx);
                     return;
-                }
-                if !c.ligado {
-                    let _ = self.motor.soulseek_mudar(|c| c.ligado = true);
                 }
                 self.slsk_ligar(cx);
                 self.motor.soulseek_conectar();
@@ -1451,7 +1452,7 @@ impl Casca {
                 let Some(f) = self.slsk.buscas.get(self.slsk.busca_sel).map(|b| b.filtros.clone()) else {
                     return;
                 };
-                let c = self.motor.config().soulseek.busca;
+                let c = self.motor.config().soulseek.busca.clone();
                 let ja = c.filtros_ligados && c.filtros_padrao == f;
                 self.slsk_cfg(|c| {
                     c.busca.filtros_ligados = !ja && f.ativos() > 0;
@@ -1866,7 +1867,7 @@ impl Casca {
     /// Aba nova de busca, já com os filtros padrão (se ligados).
     fn nova_busca(&self, token: u32, termo: String, modo: Modo) -> Busca {
         let mut b = Busca::nova(token, termo, modo);
-        let c = self.motor.config().soulseek.busca;
+        let c = self.motor.config().soulseek.busca.clone();
         if c.filtros_ligados {
             b.filtros = c.filtros_padrao;
         }
@@ -1924,7 +1925,7 @@ impl Casca {
 
     /// Onde os downloads caem (a pasta configurada, ou a padrão).
     pub fn slsk_pasta_downloads(&self) -> PathBuf {
-        let p = self.motor.config().soulseek.transferencias.pasta_downloads;
+        let p = self.motor.config().soulseek.transferencias.pasta_downloads.clone();
         if p.as_os_str().is_empty() {
             dirs_downloads().join("Soulseek")
         } else {
@@ -1997,7 +1998,7 @@ impl Casca {
             self.tocar_som(Som::Atencao);
             return;
         }
-        let antes = self.motor.config().soulseek.usuario;
+        let antes = self.motor.config().soulseek.usuario.clone();
         let r = self.motor.soulseek_senha(&senha).and_then(|_| {
             self.motor.soulseek_mudar(|c| {
                 c.usuario = usuario.clone();
@@ -2009,7 +2010,6 @@ impl Casca {
             return;
         }
         self.guia_trocou_conta(&antes, &usuario);
-        self.guia_pular(engine::guia::Passo::Conta, false);
         self.listas.erro_dialogo = None;
         self.listas.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);

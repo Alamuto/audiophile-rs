@@ -13,6 +13,34 @@ use crate::{Banco, Reproducao, Res, agora_s};
 /// O nome de aparelho das reproduções trazidas do Spotify.
 pub const APARELHO: &str = "spotify";
 
+/// Um item como era antes da resposta.
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ItemAntes {
+    id: i64,
+    situacao: String,
+    caminho: String,
+    decidido: bool,
+    baixar: bool,
+}
+
+/// O que as respostas da conferência mudaram, para o "Desfazer" ([`Banco::spotify_desdecidir`]).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Decidido {
+    itens: Vec<ItemAntes>,
+    /// (lista, item) que passaram a valer.
+    aplicados: Vec<(i64, i64)>,
+    /// (playlist, caminho) que entraram.
+    entraram: Vec<(i64, String)>,
+    /// Caminhos que viraram "Amei".
+    amadas: Vec<String>,
+}
+
+impl Decidido {
+    pub fn quantas(&self) -> usize {
+        self.itens.len()
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Situacao {
     #[default]
@@ -350,20 +378,100 @@ impl Banco {
 
     /// A resposta da conferência: é esta faixa da coleção (`Some`), ou não é nenhuma e então `baixar`
     /// diz se entra na fila ou fica de fora.
-    pub fn spotify_decidir(&mut self, id: i64, caminho: Option<&str>, baixar: bool) -> Res<usize> {
+    pub fn spotify_decidir(&mut self, id: i64, caminho: Option<&str>, baixar: bool) -> Res<Decidido> {
+        self.spotify_decidir_varias(&[(id, caminho.map(str::to_owned), baixar)])
+    }
+
+    /// Várias respostas de uma vez. O que volta serve a [`Self::spotify_desdecidir`].
+    pub fn spotify_decidir_varias(&mut self, v: &[(i64, Option<String>, bool)]) -> Res<Decidido> {
         let tx = self.conn.transaction()?;
-        let s = match (caminho, baixar) {
-            (Some(_), _) => Situacao::Tem,
-            (None, true) => Situacao::Falta,
-            (None, false) => Situacao::Fora,
-        };
-        tx.execute(
-            "UPDATE spotify_itens SET situacao = ?2, caminho = ?3, decidido = 1, baixar = MAX(baixar, ?4) WHERE id = ?1",
-            params![id, s.chave(), caminho.unwrap_or(""), baixar],
-        )?;
-        let n = completar(&tx)?;
+        let mut d = Decidido::default();
+        // o que as listas ainda não tinham, para saber depois o que entrou por causa destas respostas
+        let mut esperando = Vec::new();
+        for (id, caminho, baixar) in v {
+            let s = match (caminho, baixar) {
+                (Some(_), _) => Situacao::Tem,
+                (None, true) => Situacao::Falta,
+                (None, false) => Situacao::Fora,
+            };
+            let antes = tx
+                .prepare_cached("SELECT situacao, caminho, decidido, baixar FROM spotify_itens WHERE id = ?1")?
+                .query_row([id], |r| {
+                    Ok(ItemAntes {
+                        id: *id,
+                        situacao: r.get(0)?,
+                        caminho: r.get(1)?,
+                        decidido: r.get(2)?,
+                        baixar: r.get(3)?,
+                    })
+                })
+                .optional()?;
+            let Some(antes) = antes else { continue };
+            d.itens.push(antes);
+            tx.prepare_cached(
+                "UPDATE spotify_itens SET situacao = ?2, caminho = ?3, decidido = 1, baixar = MAX(baixar, ?4)
+                  WHERE id = ?1",
+            )?
+            .execute(params![id, s.chave(), caminho.as_deref().unwrap_or(""), baixar])?;
+            let Some(c) = caminho else { continue };
+            let listas: Vec<(i64, bool, Option<i64>, bool)> = tx
+                .prepare_cached(
+                    "SELECT l.id, l.curtidas, l.playlist,
+                            CASE WHEN l.curtidas = 1 THEN EXISTS (SELECT 1 FROM faixas WHERE caminho = ?2 AND amada = 1)
+                                 ELSE EXISTS (SELECT 1 FROM playlist_faixas WHERE playlist = l.playlist AND caminho = ?2) END
+                       FROM spotify_lista_itens li JOIN spotify_listas l ON l.id = li.lista
+                      WHERE li.item = ?1 AND li.aplicado = 0",
+                )?
+                .query_map(params![id, c], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)))?
+                .collect::<Result<_, _>>()?;
+            esperando.extend(listas.into_iter().map(|l| (*id, c.clone(), l)));
+        }
+        completar(&tx)?;
+        for (item, caminho, (lista, curtidas, playlist, ja)) in esperando {
+            let aplicou: bool = tx
+                .prepare_cached("SELECT aplicado FROM spotify_lista_itens WHERE lista = ?1 AND item = ?2")?
+                .query_row([lista, item], |r| r.get(0))?;
+            if !aplicou {
+                continue;
+            }
+            d.aplicados.push((lista, item));
+            if ja {
+                continue;
+            }
+            if curtidas {
+                d.amadas.push(caminho);
+            } else if let Some(p) = playlist {
+                d.entraram.push((p, caminho));
+            }
+        }
         tx.commit()?;
-        Ok(n)
+        Ok(d)
+    }
+
+    /// Desfaz as respostas: as dúvidas voltam a ser perguntadas, e o que entrou nas playlists e nas "Amei"
+    /// por causa delas sai. O que a pessoa mudou depois fica.
+    pub fn spotify_desdecidir(&mut self, d: &Decidido) -> Res<()> {
+        let tx = self.conn.transaction()?;
+        for i in &d.itens {
+            tx.prepare_cached(
+                "UPDATE spotify_itens SET situacao = ?2, caminho = ?3, decidido = ?4, baixar = ?5 WHERE id = ?1",
+            )?
+            .execute(params![i.id, i.situacao, i.caminho, i.decidido, i.baixar])?;
+        }
+        for (lista, item) in &d.aplicados {
+            tx.prepare_cached("UPDATE spotify_lista_itens SET aplicado = 0 WHERE lista = ?1 AND item = ?2")?
+                .execute([lista, item])?;
+        }
+        for (p, c) in &d.entraram {
+            tx.prepare_cached("DELETE FROM playlist_faixas WHERE playlist = ?1 AND caminho = ?2")?
+                .execute(params![p, c])?;
+        }
+        for c in &d.amadas {
+            tx.prepare_cached("UPDATE faixas SET amada = 0 WHERE caminho = ?1")?
+                .execute([c])?;
+        }
+        tx.commit()?;
+        Ok(())
     }
 
     pub fn spotify_a_conferir(&self, limite: usize) -> Res<Vec<Item>> {
@@ -489,10 +597,9 @@ impl Banco {
         let chave = |t: &str, a: &str| crate::dobrar(&format!("{t}\n{a}"));
         let fim = |quando: i64, ms: u64| quando + (ms / 1000) as i64;
         let mut vistas: HashMap<String, BTreeMap<i64, u64>> = HashMap::new();
+        let tx = self.conn.transaction()?;
         {
-            let mut st = self
-                .conn
-                .prepare("SELECT titulo, artistas, quando, tocado_ms FROM historico WHERE aparelho = ?1")?;
+            let mut st = tx.prepare("SELECT titulo, artistas, quando, tocado_ms FROM historico WHERE aparelho = ?1")?;
             let mut linhas = st.query([APARELHO])?;
             while let Some(r) = linhas.next()? {
                 let ms = r.get::<_, i64>(3)? as u64;
@@ -502,7 +609,6 @@ impl Banco {
                     .insert(fim(r.get(2)?, ms), ms);
             }
         }
-        let tx = self.conn.transaction()?;
         let mut n = 0;
         {
             let mut por = tx.prepare(

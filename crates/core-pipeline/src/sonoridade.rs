@@ -281,6 +281,17 @@ fn valor_album(ext: &str, a: &Sonoridade) -> String {
 /// que recebeu faixa nova. As faixas do mesmo álbum convertidas antes também entram (o valor delas é lido
 /// das etiquetas). Só regrava o que mudou. Devolve quantos álbuns foram gravados.
 pub fn aplicar_album(novas: &[PathBuf], cancelar: &std::sync::atomic::AtomicBool) -> usize {
+    aplicar_album_em(novas, &|_| true, cancelar).0
+}
+
+/// O mesmo, só entre os arquivos que `pode` aceita (os outros não são lidos na conta nem regravados).
+/// Devolve também os arquivos regravados.
+pub fn aplicar_album_em(
+    novas: &[PathBuf],
+    pode: &dyn Fn(&Path) -> bool,
+    cancelar: &std::sync::atomic::AtomicBool,
+) -> (usize, Vec<PathBuf>) {
+    let mut regravados = Vec::new();
     let mut por_pasta: BTreeMap<PathBuf, HashSet<PathBuf>> = BTreeMap::new();
     for p in novas {
         if let Some(d) = p.parent() {
@@ -296,7 +307,7 @@ pub fn aplicar_album(novas: &[PathBuf], cancelar: &std::sync::atomic::AtomicBool
         let mut arquivos: Vec<PathBuf> = ler
             .filter_map(Result::ok)
             .map(|e| e.path())
-            .filter(|p| p.is_file() && FORMATOS.contains(&extensao(p).as_str()))
+            .filter(|p| p.is_file() && FORMATOS.contains(&extensao(p).as_str()) && pode(p))
             .collect();
         arquivos.sort();
         let mut albuns: BTreeMap<(String, String), Vec<Gravada>> = BTreeMap::new();
@@ -318,12 +329,16 @@ pub fn aplicar_album(novas: &[PathBuf], cancelar: &std::sync::atomic::AtomicBool
                 if m.valor_album.as_deref() == Some(valor_album(&ext, &a).as_str()) {
                     continue;
                 }
-                ok &= gravar_etiquetas(&m.caminho, &etiquetas(&ext, None, Some(&a))).is_ok();
+                let gravou = gravar_etiquetas(&m.caminho, &etiquetas(&ext, None, Some(&a))).is_ok();
+                if gravou {
+                    regravados.push(m.caminho.clone());
+                }
+                ok &= gravou;
             }
             feitos += usize::from(ok);
         }
     }
-    feitos
+    (feitos, regravados)
 }
 
 /// Etiquetas de volume que não devem ser copiadas da fonte (seriam de outra medição).

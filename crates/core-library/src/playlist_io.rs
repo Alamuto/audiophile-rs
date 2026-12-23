@@ -124,6 +124,12 @@ fn para_url(caminho: &str) -> String {
     s
 }
 
+/// Dois algarismos hexadecimais → o byte.
+fn hex(alto: u8, baixo: u8) -> Option<u8> {
+    let n = |c: u8| char::from(c).to_digit(16);
+    u8::try_from(n(alto)? * 16 + n(baixo)?).ok()
+}
+
 /// `file:///D:/a%20b.flac` → `D:\a b.flac` no Windows (`/a b.flac` nos outros).
 fn de_url(url: &str) -> String {
     let resto = url.trim().trim_start_matches("file://");
@@ -132,8 +138,7 @@ fn de_url(url: &str) -> String {
     let mut i = 0;
     while i < b.len() {
         if b[i] == b'%'
-            && i + 2 < b.len()
-            && let Ok(v) = u8::from_str_radix(&resto[i + 1..i + 3], 16)
+            && let Some(v) = b.get(i + 1).zip(b.get(i + 2)).and_then(|(&x, &y)| hex(x, y))
         {
             bytes.push(v);
             i += 3;
@@ -605,6 +610,18 @@ pub fn nome_de_arquivo(nome: &str, formato: Formato) -> PathBuf {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn porcento_mal_formado_fica_como_esta() {
+        let fim = |u: &str| de_url(u).rsplit(['/', '\\']).next().unwrap().to_owned();
+        assert_eq!(fim("file:///C:/m%aé.flac"), "m%aé.flac");
+        assert_eq!(fim("file:///C:/m%é.flac"), "m%é.flac");
+        assert_eq!(fim("file:///C:/100%"), "100%");
+        assert_eq!(fim("file:///C:/100%2"), "100%2");
+        assert_eq!(fim("file:///C:/a%+1b"), "a%+1b");
+        assert_eq!(fim("file:///C:/fim%41"), "fimA");
+        assert_eq!(fim("file:///C:/%C3%A9.flac"), "é.flac");
+    }
 
     fn base() -> &'static str {
         if cfg!(windows) { "D:\\m" } else { "/m" }

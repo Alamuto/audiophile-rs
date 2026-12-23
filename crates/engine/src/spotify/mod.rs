@@ -6,8 +6,9 @@
 //! - [`Motor::spotify_completar`] roda depois de cada varredura: o que chegou entra nas listas;
 //! - [`Motor::spotify_lote`] é chamado pela linha da esteira e faz os pedidos, com limite por dia.
 
-mod casar;
-mod ler;
+pub(crate) mod casar;
+pub(crate) mod ler;
+pub mod youtube;
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -20,12 +21,12 @@ use core_store::Reproducao;
 use core_store::spotify::{Item, ListaNova, Situacao};
 use tracing::{info, warn};
 
-pub use core_store::spotify::{Andamento, Item as ItemSpotify, Situacao as SituacaoSpotify};
+pub use core_store::spotify::{Andamento, Decidido, Item as ItemSpotify, Situacao as SituacaoSpotify};
 pub use ler::{ErroLeitura, Fonte, Pacote, reconhecer};
 
 use crate::esteira::Busca;
 use crate::{Erro, Motor, Res};
-use casar::{Indice, Veredito};
+use casar::{Folga, Indice, Veredito};
 use ler::{FaixaSpotify, ler};
 
 /// O site que exporta a conta (código aberto, MIT) e a página do arquivo oficial.
@@ -39,6 +40,8 @@ pub const HISTORICO: &str = "\0historico";
 
 /// A pasta de playlists onde entram as trazidas.
 pub const PASTA: &str = "Spotify";
+/// E as do YouTube.
+pub const PASTA_YOUTUBE: &str = "YouTube";
 
 /// Pedidos do Spotify ainda buscando ao mesmo tempo: sobra busca para o que a pessoa pedir. Quem já está
 /// baixando não ocupa vaga de busca (até a 1.1.0 ocupava, e seis downloads lentos paravam a fila).
@@ -255,7 +258,24 @@ fn associar(i: &mut Item, idx: &Indice, col: &Colecao) {
         })
         .map_or(Veredito::Falta, Veredito::Tem)
     } else {
-        idx.faixa(&alvo(i))
+        let a = alvo(i);
+        match youtube::confianca(&i.chave) {
+            None | Some(youtube::Confianca::Faixa) => idx.faixa(&a),
+            Some(youtube::Confianca::Video) => idx.faixa_com(&a, Folga::VIDEO),
+            // o artista é só o canal: nada é certo, e o título sozinho ainda pode achar
+            Some(youtube::Confianca::Incerta) => match idx.faixa_com(&a, Folga::VIDEO) {
+                Veredito::Tem(n) => Veredito::Duvida(vec![n]),
+                Veredito::Falta => {
+                    let v = idx.so_pelo_titulo(&a, Folga::VIDEO);
+                    if v.is_empty() {
+                        Veredito::Falta
+                    } else {
+                        Veredito::Duvida(v)
+                    }
+                }
+                d => d,
+            },
+        }
     };
     i.caminho.clear();
     i.candidatos.clear();
@@ -336,6 +356,11 @@ impl Motor {
         if pacote.vazio() {
             return Err(Erro::Arquivo(ErroLeitura::Desconhecido.to_string()));
         }
+        self.previa_do_pacote(pacote, andar)
+    }
+
+    /// Compara o que veio (de um arquivo ou de um link) com a coleção, sem mudar nada.
+    fn previa_do_pacote(&self, pacote: Pacote, andar: impl Fn(usize, usize)) -> Res<Previa> {
         let col = self.colecao()?;
         let conhecidos: HashMap<String, Item> = self
             .com_banco(|b| b.spotify_itens())?
@@ -464,9 +489,9 @@ impl Motor {
 
     fn spotify_livre(&self) -> Option<u64> {
         let cfg = self.config();
-        let c = Some(cfg.esteira.colecao)
+        let c = Some(cfg.esteira.colecao.clone())
             .filter(|c| !c.as_os_str().is_empty())
-            .or_else(|| cfg.biblioteca.pastas.into_iter().next())?;
+            .or_else(|| cfg.biblioteca.pastas.clone().into_iter().next())?;
         core_pipeline::conversao::plano::espaco_livre(&c)
     }
 
@@ -553,8 +578,13 @@ impl Motor {
                 recriar: l.apagada,
             })
             .collect();
+        let pasta = if p.fonte == Fonte::YouTube {
+            PASTA_YOUTUBE
+        } else {
+            PASTA
+        };
         let mut r = Resumo {
-            entraram: self.com_banco(|b| b.spotify_aplicar(&itens, &listas, PASTA))?,
+            entraram: self.com_banco(|b| b.spotify_aplicar(&itens, &listas, pasta))?,
             ouvidas: 0,
         };
         if trazer.contains(HISTORICO) && !p.ouvidas.is_empty() {
@@ -660,8 +690,30 @@ impl Motor {
     }
 
     /// A resposta da pessoa: é esta faixa, ou nenhuma (e aí, baixar ou deixar de fora).
-    pub fn spotify_decidir(&self, id: i64, caminho: Option<&str>, baixar: bool) -> Res<()> {
-        self.com_banco(|b| b.spotify_decidir(id, caminho, baixar))?;
+    pub fn spotify_decidir(&self, id: i64, caminho: Option<&str>, baixar: bool) -> Res<Decidido> {
+        let d = self.com_banco(|b| b.spotify_decidir(id, caminho, baixar))?;
+        self.avisar(Event::SpotifyChanged {
+            library: caminho.is_some(),
+        });
+        Ok(d)
+    }
+
+    /// Todas as dúvidas de uma vez: com `sugeridas`, cada uma fica com a primeira parecida; sem, nenhuma
+    /// serve e todas entram na fila de baixar.
+    pub fn spotify_decidir_todas(&self, sugeridas: bool) -> Res<Decidido> {
+        let v: Vec<_> = self
+            .spotify_a_conferir(i64::MAX as usize)?
+            .into_iter()
+            .filter(|i| !sugeridas || !i.candidatos.is_empty())
+            .map(|i| (i.id, i.candidatos.into_iter().next().filter(|_| sugeridas), !sugeridas))
+            .collect();
+        let d = self.com_banco(|b| b.spotify_decidir_varias(&v))?;
+        self.avisar(Event::SpotifyChanged { library: sugeridas });
+        Ok(d)
+    }
+
+    pub fn spotify_desdecidir(&self, d: &Decidido) -> Res<()> {
+        self.com_banco(|b| b.spotify_desdecidir(d))?;
         self.avisar(Event::SpotifyChanged { library: true });
         Ok(())
     }
@@ -840,7 +892,12 @@ fn busca_do_grupo(g: &[Item]) -> Busca {
         // só os álbuns salvos ficam na lista de desejos: milhares de faixas tomariam todas as buscas
         wishlist: i.album_todo,
         com_perdas: false,
-        origem: "spotify".into(),
+        origem: if youtube::confianca(&i.chave).is_some() {
+            "youtube"
+        } else {
+            "spotify"
+        }
+        .into(),
         chave_idem: Some(if sozinho {
             format!("spotify:{}:{}", i.id, i.tentativas)
         } else {

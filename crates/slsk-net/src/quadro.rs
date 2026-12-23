@@ -6,6 +6,8 @@ use std::io;
 
 use tokio::io::{AsyncRead, AsyncReadExt};
 
+use crate::limites::Reserva;
+
 /// Abertura de conexão entre pares e mensagens da rede distribuída (o mesmo do Nicotine+).
 pub const LIMITE_CURTO: usize = 16 * 1024;
 /// Servidor, listas de compartilhamento e perfis (listas grandes de verdade existem).
@@ -29,27 +31,46 @@ fn invalido(m: &str) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidData, m.to_owned())
 }
 
-async fn ler_corpo<R: AsyncRead + Unpin>(r: &mut R, n: usize) -> io::Result<Vec<u8>> {
-    let mut v = Vec::with_capacity(n.min(64 * 1024));
-    let lidos = (&mut *r).take(n as u64).read_to_end(&mut v).await?;
-    if lidos != n {
-        return Err(io::ErrorKind::UnexpectedEof.into());
+/// Pedaço da leitura: é também o máximo que um corpo ocupa antes de entrar na conta do orçamento.
+const PEDACO: usize = 64 * 1024;
+
+async fn ler_corpo<R: AsyncRead + Unpin>(r: &mut R, n: usize, mut conta: Option<&mut Reserva>) -> io::Result<Vec<u8>> {
+    let mut v = Vec::with_capacity(n.min(PEDACO));
+    while v.len() < n {
+        let pedir = (n - v.len()).min(PEDACO);
+        let lidos = (&mut *r).take(pedir as u64).read_to_end(&mut v).await?;
+        if lidos != pedir {
+            return Err(io::ErrorKind::UnexpectedEof.into());
+        }
+        if conta.as_mut().is_some_and(|c| !c.mais(lidos)) {
+            return Err(io::Error::other("mensagens demais na memória"));
+        }
     }
     Ok(v)
 }
 
 /// `u32 tamanho | u32 código | corpo` (servidor e conexão P).
 pub async fn ler_longo<R: AsyncRead + Unpin>(r: &mut R, limite: impl Fn(u32) -> usize) -> io::Result<(u32, Vec<u8>)> {
+    ler_par(r, |c| (limite(c), None)).await.map(|(c, corpo, _)| (c, corpo))
+}
+
+/// O mesmo, com a parte da mensagem no orçamento de memória (vive até a mensagem ser tratada).
+pub(crate) async fn ler_par<R: AsyncRead + Unpin>(
+    r: &mut R,
+    limite: impl Fn(u32) -> (usize, Option<Reserva>),
+) -> io::Result<(u32, Vec<u8>, Option<Reserva>)> {
     let tamanho = r.read_u32_le().await? as usize;
     if tamanho < 4 {
         return Err(invalido("mensagem sem código"));
     }
     let codigo = r.read_u32_le().await?;
     let corpo = tamanho - 4;
-    if corpo > limite(codigo) {
+    let (max, mut conta) = limite(codigo);
+    if corpo > max {
         return Err(invalido("mensagem grande demais"));
     }
-    Ok((codigo, ler_corpo(r, corpo).await?))
+    let b = ler_corpo(r, corpo, conta.as_mut()).await?;
+    Ok((codigo, b, conta))
 }
 
 /// `u32 tamanho | u8 código | corpo` (abertura e conexão D).
@@ -62,7 +83,7 @@ pub async fn ler_curto<R: AsyncRead + Unpin>(r: &mut R, limite: usize) -> io::Re
         return Err(invalido("mensagem grande demais"));
     }
     let codigo = r.read_u8().await?;
-    Ok((codigo, ler_corpo(r, tamanho - 1).await?))
+    Ok((codigo, ler_corpo(r, tamanho - 1, None).await?))
 }
 
 #[cfg(test)]

@@ -5,7 +5,7 @@ em dezenas de configurações de computador ao mesmo tempo. Comandos em `tools/d
 lista todos); regras de onde testar em [TESTES.md](TESTES.md).
 
 ```powershell
-python -X utf8 tools/dev/bancada.py rapido      # ~50 s: todo envio (já incluso em antes-de-enviar.ps1)
+python -X utf8 tools/dev/bancada.py rapido      # ~2 min: todo envio (já incluso em antes-de-enviar.ps1)
 python -X utf8 tools/dev/bancada.py completo    # ~40 min, até os limites: antes de versões
 python -X utf8 tools/dev/bancada.py galeria     # ~5 min: o app de verdade, uma captura de cada caso em 5 configurações
 python -X utf8 tools/dev/bancada.py varrer --cenario padrao --filtro "tela:nova"   # só a parte nova
@@ -50,8 +50,10 @@ A escolha, em camadas:
    árvore e ações, mais o estado interno e a captura da janela pelo próprio app (PrintWindow).
 5. **Mundo falso e cenários** (`bancada/mundo.rs` e a lista em `bancada.py`): cada cenário é uma combinação
    das dimensões; o modo completo cobre os pares, não o produto inteiro (o produto daria milhares).
-6. **Processos em paralelo** (um por cenário e fatia), relatório JSON + HTML, cada caso ruim com o comando
-   que o repete.
+6. **Um processo e um perfil novo por caso**, em paralelo: nenhum caso vê o que o anterior deixou (diálogo, menu,
+   playlist, configuração, variável estática), e a ordem não importa. Abrir o app custa 0,1 a 1 s, então o perfil
+   `bancada` compila com `opt-level = 1`. A partir de 50 mil faixas as telas e os diálogos vão em oito grupos por
+   cenário (abrir custaria minutos); os fluxos, nunca. Relatório JSON + HTML, cada caso ruim com o comando que o repete.
 
 Por que isto é o estado da arte *para este app*: junta o executor determinístico do próprio GPUI (o que o
 Zed usa) com localizadores e ações reais no estilo Playwright, sobre uma árvore que vem do quadro pintado, não
@@ -92,14 +94,84 @@ app sabe abrir sozinho (as chaves de `--abrir`). Com `--explorar N`, em cada cas
 espalhados, um de cada vez, voltando ao estado do caso. O aleatório escolhe cliques, rolagens, arrastos,
 digitação (com Unicode e texto hostil) e teclas de atalho pela semente.
 
+O **tutorial** tem cinco fluxos (`bancada/fluxos_guia.rs`), como três pessoas novas: `guia_pasta` (tem pasta de
+músicas: boas-vindas e um clique no cartão, a música toca; falha com mais de 4 cliques), `guia_sem_nada` (sem música,
+conta nem plugin: o cartão leva ao Soulseek, "Criar conta" acende sem ficar coberto e o diálogo abre e fecha com Esc),
+`guia_spotify` (a lista de passos leva à tela do Spotify), `guia_retomar` (fechar o cartão e voltar pelo menu do
+perfil no mesmo passo) e `guia_alvos`, que falha se algum destino de passo aponta para um elemento que saiu da tela
+(`Destino::alvos`, em `guia_ui.rs`): ao mudar um id de botão, atualize os alvos ali.
+
 Os **fluxos** (`fluxo:NOME`, em `bancada/fluxos.rs`) são casos com conferência: cliques de verdade pela árvore e,
-no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório; num cenário
-sem biblioteca ele é pulado (`pulou`). Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
+no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório. **Pular é exceção
+declarada**: `fluxos::nao_se_aplica` diz em que cenário um fluxo não cabe (sem biblioteca, banco cheio), e desistir por
+qualquer outro motivo é falha. Nos modos `rapido` e `completo`, um fluxo que não conferiu em cenário nenhum e um caso
+sem resposta também são falha. Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
 playlist "Faltando (bancada)" abrem a página certa) e `pop_baixar` ("Mais tocadas" do artista da bancada
-mostra as três que faltam e "Baixar" pede confirmação; com a esteira desligada nada é baixado). O mundo falso
+mostra as três que faltam e "Baixar" pede na hora, sem diálogo; com a esteira desligada nada é baixado). O mundo falso
 guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC. `nav_ficha`
 instala um navegador de mentira no perfil, abre o lápis "Editar a ficha" em Configurações › Plugins e confere o
-diálogo dos campos `home_env` e `home_layout`: um valor ruim fica no diálogo com o erro, o bom grava e fecha.
+diálogo dos campos `home_env` e `home_layout`: um valor ruim fica no diálogo com o erro, o bom grava e fecha. `yt_importar`
+abre a prévia de uma playlist do YouTube pela página falsa dos testes (`core-meta/testes/youtube_pagina.html`,
+dados inventados, nada sai do PC), traz com "Nada agora" e confere a playlist na pasta YouTube; trazer de novo não a
+repete. `plugins_playlist` simula a leitura de um link de playlist da aba Plugins que veio no limite (100 do YouTube,
+50 do Spotify) e confere o aviso: "Pedir só as N" à vista, Cancelar fecha e, no Spotify, o botão principal abre
+"Trazer do Spotify". As capturas `youtube`, `youtube_previa`, `youtube_andamento`, `playlist_grande` e
+`playlist_grande_yt` mostram as mesmas telas sem cliques; `youtube:PAGINA` e `youtube_andamento:PAGINA` usam uma
+página salva.
+`verif_versoes`, `verif_dados` e `verif_letras` são as verificações da biblioteca com os plugins falsos do motor
+(`engine::verificacoes::fontes::FontesFalsas`, sem processo nem rede): um de qualidade que oferece "FLAC 24/96" (o
+cartão mostra antes → depois; "Trocar" com a esteira desligada não troca e o resultado continua), um de metadados
+com divergências (num WAV de verdade no perfil: "Aceitar" só no título grava o título e deixa ano e gênero
+pendentes) e um de letras com sincronizada, simples e "instrumental" (a instrumental fica ok; "É instrumental" à mão
+e "Guardar" a sincronizada). Os nomes das ações da tela: `verif_agora`, `verif_pausar`, `verif_cancelar`,
+`verif_filtro`, `verif_todas-0/1/2` (aceitar, ignorar, nunca mais), `verif_trocar-N`, `verif_campo-K`, `verif_tudo-N`,
+`verif_letra-N`, `verif_instr-N`, `verif_ign-N`, `verif_nunca-N`, `verif_desfazer-N`, `verif_ligar-N`,
+`verif_sozinho-N`, `verif_agenda`, `verif_hora-0/1`.
+
+`rep_fila`, `rep_lote` e `rep_teclado` são as Repetidas, com 14 grupos de WAVs de verdade no perfil
+(`dados/bancada-repetidas`): doze cliques seguidos sem diálogo e sem a lista andar; "Ficar com as sugeridas" com uma
+pergunta; só o teclado. Os três desfazem tudo e comparam arquivos, notas, "Amei", playlist e IDs com os de antes. Os
+nomes: `rep_ficar-ID`, `rep_ignorar-N`, `rep_voltar-N`, `rep_volta-N`, `rep_comparar-ID`, `rep_sugeridas`, `rep_parar`,
+`rep_desfazer`, `rep_mais`; `aviso_desfazer` é o "Desfazer" de qualquer aviso. `aba_plugins` (remover e desfazer),
+`aba_verificador` (pasta de 40 arquivos, ↓, Limpar e desfazer) e `aba_duvidas` (dúvidas de uma playlist trazida: uma
+a uma, Ctrl Z e em massa) cobrem as outras abas novas. `listas_sem_leitura`: com a tela da playlist vazia (o banco não
+respondeu), "Tirar as que faltam" só tira as que faltam, e pôr e tirar dos Salvos não mexe nas outras.
+
+`trecho_repetidas` e `trecho_verificador` ouvem um trecho para conferir, com a fila tocando (repetir e aleatório ligados):
+trocar de cópia, parar, sair da tela, acabar sozinho, arquivo estragado ou sumido e tocar outra coisa no meio. A fila tem de
+voltar igual, e nada do trecho vai para o histórico nem para a sessão. O som sai pela saída nula, no tempo de verdade. Os
+nomes: `rep_tocar-ID` e `verif_ouvir`.
+
+`saida_faltam` é o "Converter o que falta" de uma saída extra, com WAVs de verdade no perfil (`dados/bancada-saidas`): a
+linha conta 2 de 6 (uma solta com outro nome, um arquivo da pessoa no lugar), a dúvida é respondida na prévia, as quatro
+convertem, trocar a capa oferece refazer só essas quatro, e os arquivos da pessoa saem com os mesmos bytes. Os nomes:
+`saida_converter_N`, `saida_refazer_N`, `saida_pausar_N`, `saida_retomar_N`, `saida_cancelar_N`, `liga_saida_N`,
+`emdia_saida_N`; na prévia, `saida_ja-I`, `saida_conv-I`, `saida_duv_ja` e `saida_duv_conv`. As capturas `saidas`,
+`saidas_andando`, `saidas_previa` e `saidas_refazer` mostram os mesmos estados sem ler nada.
+
+`verificador_colecao` confere a coleção pela tela, com cinco WAVs gerados no perfil (`dados/bancada-conferencia`: dois
+cortados em 16 kHz e um em 20,1 kHz): o atalho das Configurações abre "Minha coleção", a conferência acha dois FLAC
+falsos e um suspeito, a coleção montada passa a contar os falsos como com perdas, pedir sem plugin nem Soulseek só avisa,
+"Estão bons" e o "Desfazer" vão e voltam, e abrir a tela de novo mostra o guardado sem conferir outra vez. Os nomes:
+`cfg_verificador`, `verif_modo`, `verif_colecao`, `verif_novas`, `verif_f_*` (filtros), `verif_marca-N`,
+`verif_pedir_falsos`, `verif_pedir_marcados`, `verif_bom_marcados`, `verif_ver_suspeitos`, `verif_copiar`; no arquivo
+aberto, `verif_ouvir`, `verif_melhorar`, `verif_buscar` e `verif_bom`.
+
+`dialogos_0` a `dialogos_7` fazem, em cada captura que abre um diálogo, os gestos de quem não queria responder:
+arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e
+soltar depois, clicar na hora em que ele aparece (em cada botão), o segundo clique de um duplo, arrastar do cartão para
+fora, apertar num diálogo e soltar no seguinte. Nada pode fechar nem executar uma ação (`bancada::acoes_feitas`). E o
+contrário: o clique simples fora fecha só quem não guarda nada (`Dialogo::regra`), Esc e Cancelar sempre saem (o Esc também com o foco em cada campo e num campo que saiu da tela).
+`dialogos_todos` lê as variantes de `enum Dialogo` no código e falha se alguma não tem captura. Os gestos rodam nos
+cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse nos primeiros 350 ms (`listas::Guarda`): a
+`Bancada::acao` espera sozinha; pelo canal, espere meio segundo depois de abrir um.
+
+`pl_voltar` abre uma playlist na janela estreita, volta à árvore e chega a uma linha da tabela rolando.
+`lateral_guardada` confere que a lateral não reordena a coleção entre um quadro e outro e que já mostra as playlists
+enquanto a coleção é montada; `faixas_colunas`, que os cabeçalhos da tabela de Faixas têm lugar e não se sobrepõem;
+`config_linha`, que a linha das Configurações aberta pelo mouse não encolhe quando ele desce para a seguinte.
+`colecao_encolhe` tira um álbum da coleção: o que as telas guardaram da anterior tem de sair (um índice velho
+derrubava o Início).
 
 ## Fora dos pacotes publicados
 
@@ -117,7 +189,8 @@ recusado.
 
 - Tela nova (`Tela::TODAS`) e seção nova da configuração entram sozinhas na varredura e na galeria.
 - Diálogo ou menu novo: uma chave em `CAPTURAS` (render/playlists.rs), junto do seu caso em
-  `abrir_para_captura_agora`. A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
+  `abrir_para_captura_agora`. O diálogo aparece por `Listas::mostrar` e diz em `Dialogo::regra` se um clique fora o
+  fecha (só se não guarda nada da pessoa). A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
 - Fluxo novo (clicar e conferir o resultado): um nome em `FLUXOS` e a função em `bancada/fluxos.rs`.
 - Cenário novo: uma linha `cen(...)` em `tools/dev/bancada.py`. Dimensão nova do mundo falso: um campo em
   `Cenario` (`bancada/mundo.rs`) e o que ele faz em `preparar`/`iniciar`.
@@ -131,7 +204,9 @@ recusado.
 janela fora da área visível da tela (`--visivel` para ver), e passa por cada caso pelo canal (`ir`), gravando a
 captura, a árvore e os problemas de cada quadro. Sai em `testes\relatorios\galeria-*` (`index.html`, as capturas
 lado a lado por caso e configuração; ~280 MB). É o material para revisar a experiência: um agente de UX/UI
-olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` e `--filtro`.
+olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` e `--filtro`
+(vários trechos separados por `|`: `--filtro "repetidas|verificador_pasta"`). `youtube_duvidas`,
+`verificador_pasta`, `verificador_colecao` e `plugins` são telas já com conteúdo de exemplo.
 
 ## O canal de controle
 

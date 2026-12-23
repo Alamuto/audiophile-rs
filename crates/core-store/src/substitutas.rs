@@ -35,23 +35,30 @@ pub struct Opcao {
     pub bits: i64,
     pub taxa: i64,
     pub kbps: i64,
+    /// FLAC falso (o Verificador): os kbps prováveis de onde veio. 0: não é falso, ou não se sabe
+    pub fonte_kbps: i64,
 }
 
 impl Opcao {
     pub fn sem_perdas(&self) -> bool {
         let f = self.formato.trim_start_matches('.').to_ascii_lowercase();
-        SEM_PERDAS.contains(&f.as_str())
+        self.fonte_kbps == 0 && SEM_PERDAS.contains(&f.as_str())
     }
 
     /// Maior é melhor: sem perdas ganha de com perdas; depois mais bits, maior amostragem e maior taxa.
     /// A cópia guardada em `_substituidos` (a velha, depois de uma troca de qualidade) perde de todas.
     fn nota(&self) -> (bool, bool, i64, i64, i64) {
+        let (bits, taxa, kbps) = if self.fonte_kbps > 0 {
+            (0, 0, self.fonte_kbps)
+        } else {
+            (self.bits, self.taxa, self.kbps)
+        };
         (
             !self.caminho.contains("_substituidos"),
             self.sem_perdas(),
-            self.bits,
-            self.taxa,
-            self.kbps,
+            bits,
+            taxa,
+            kbps,
         )
     }
 }
@@ -227,6 +234,7 @@ impl Banco {
                 bits: r.get(6)?,
                 taxa: r.get(7)?,
                 kbps: r.get(8)?,
+                fonte_kbps: 0,
             })
         })? {
             let o = o?;
@@ -259,6 +267,16 @@ impl Banco {
     /// Procura uma substituta para cada entrada da playlist cujo arquivo sumiu (`so`: só estes caminhos).
     /// Uma playlist inteligente não guarda faixas: volta vazio.
     pub fn procurar_substitutas(&self, playlist: i64, so: Option<&[String]>) -> Res<Vec<Falta>> {
+        self.procurar_substitutas_com(playlist, so, &|_| 0)
+    }
+
+    /// O mesmo, sabendo quais são FLAC falsos: `fonte_kbps` diz de quantos kbps o arquivo veio (0: não é falso).
+    pub fn procurar_substitutas_com(
+        &self,
+        playlist: i64,
+        so: Option<&[String]>,
+        fonte_kbps: &dyn Fn(&str) -> u32,
+    ) -> Res<Vec<Falta>> {
         let mortas: Vec<(String, Option<Saida>)> = {
             let mut st = self.conn.prepare(
                 "SELECT DISTINCT f.caminho, s.titulo, s.artistas, s.album, s.duracao_ms
@@ -288,7 +306,10 @@ impl Banco {
         if mortas.is_empty() {
             return Ok(Vec::new());
         }
-        let opcoes = self.opcoes_da_colecao()?;
+        let mut opcoes = self.opcoes_da_colecao()?;
+        for o in opcoes.values_mut().flatten() {
+            o.fonte_kbps = fonte_kbps(&o.caminho).into();
+        }
         Ok(mortas
             .into_iter()
             .map(|(de, tags)| {
@@ -556,6 +577,7 @@ mod testes {
             bits: 0,
             taxa: 48_000,
             kbps: 320,
+            fonte_kbps: 0,
         };
         let b_ = Opcao {
             caminho: "b.flac".into(),
@@ -563,9 +585,16 @@ mod testes {
             bits: 16,
             taxa: 44_100,
             kbps: 700,
+            fonte_kbps: 0,
             ..a.clone()
         };
         assert_eq!(melhor(&[&a, &b_]).caminho, "b.flac");
+        // o FLAC falso, feito de um MP3 de 128, perde do MP3 320 de verdade
+        let falso = Opcao {
+            fonte_kbps: 128,
+            ..b_.clone()
+        };
+        assert_eq!(melhor(&[&a, &falso]).caminho, a.caminho);
     }
 
     #[test]

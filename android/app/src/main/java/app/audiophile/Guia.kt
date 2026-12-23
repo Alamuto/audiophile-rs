@@ -7,12 +7,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 
-/** Os passos do tutorial no celular. Os dois últimos são sugestões: não seguram o tutorial. */
-enum class PassoGuia(val opcional: Boolean) {
-    Parear(false),
-    Receber(false),
-    Escolher(true),
-    Fora(true),
+/**
+ * Os passos do tutorial no celular: a mesma história do PC (a música chega, e toca). O que fica baixado e o uso fora de
+ * casa viraram dicas da primeira visita à tela do PC.
+ */
+enum class PassoGuia {
+    Parear,
+    Receber,
 }
 
 /** O que o app viu, com o PC de agora. A regra não olha mais nada. */
@@ -22,22 +23,20 @@ data class FatosGuia(
     val recebeu: Boolean = false,
     /** A pessoa deixou para quando o PC tiver música (um PC novo, sem nada, não pode travar o passo). */
     val adiou: Boolean = false,
-    val escolheu: Boolean = false,
-    val fora: Boolean = false,
+    /** A pessoa disse que não tem o Audiophile no PC: o app só toca a música do aparelho, e não há o que ensinar. */
+    val semPc: Boolean = false,
     val conviteEm: Long = 0,
     val lembreteVisto: Boolean = false,
 ) {
     fun feito(p: PassoGuia): Boolean =
         when (p) {
-            PassoGuia.Parear -> pareado && permitido
-            PassoGuia.Receber -> pareado && (recebeu || adiou)
-            PassoGuia.Escolher -> pareado && escolheu
-            PassoGuia.Fora -> pareado && fora
+            PassoGuia.Parear -> semPc || pareado && permitido
+            PassoGuia.Receber -> semPc || pareado && (recebeu || adiou)
         }
 
-    val completo: Boolean get() = PassoGuia.entries.none { !it.opcional && !feito(it) }
+    val completo: Boolean get() = PassoGuia.entries.all { feito(it) }
 
-    /** O primeiro por fazer; as sugestões só depois do que importa. */
+    /** O primeiro por fazer. */
     val proximo: PassoGuia? get() = PassoGuia.entries.firstOrNull { !feito(it) }
 
     /** Um lembrete só, alguns dias depois do convite. */
@@ -75,8 +74,7 @@ object Guia {
             },
             recebeu = recebeu,
             adiou = prova(p.guiaReceberDepois),
-            escolheu = estado.pc.escolha.atual?.tudo == false,
-            fora = prova(p.guiaFora),
+            semPc = p.guiaSemPc && !estado.pc.pareado,
             conviteEm = p.guiaConviteEm,
             lembreteVisto = p.guiaLembreteVisto,
         )
@@ -103,11 +101,24 @@ object Guia {
     }
 
     /** O PC respondeu e este aparelho está permitido. */
+    @Suppress("UNUSED_PARAMETER")
     fun falou(ctx: Context) {
         val k = chave
         if (k.isEmpty()) return
         if (estado.prefs.guiaPermitiu != k) estado.prefs.guiaPermitiu = k
-        if (estado.prefs.guiaFora != k && redeMovel(ctx)) estado.prefs.guiaFora = k
+    }
+
+    /** "Não tenho o Audiophile no PC": o tutorial termina (pareando depois, ele volta a valer). */
+    fun semPc() {
+        estado.prefs.guiaSemPc = true
+    }
+
+    /** A dica da primeira visita a uma tela já apareceu? Marca na primeira vez que se pergunta. */
+    fun dicaNova(chave: String): Boolean {
+        val vistas = estado.prefs.guiaDicas.split(',').filter { it.isNotEmpty() }
+        if (chave in vistas) return false
+        estado.prefs.guiaDicas = (vistas + chave).joinToString(",")
+        return true
     }
 
     private val extensoes = setOf("opus", "mp3", "m4a", "flac", "ogg", "wav", "aac", "aif", "aiff")

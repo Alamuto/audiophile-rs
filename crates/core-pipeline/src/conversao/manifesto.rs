@@ -132,6 +132,57 @@ impl Manifesto {
         Some((num("mtime_ns")?, u64::try_from(num("size")?).ok()?))
     }
 
+    fn campo(&self, origem: &Path, k: &str) -> Option<Value> {
+        let e = self.estado.lock().unwrap();
+        e.dados.get(&chave(origem))?.as_object()?.get(k).cloned()
+    }
+
+    /// Como a saída foi feita (formato, qualidade, capa); `None` numa entrada de antes disto existir.
+    pub fn receita(&self, origem: &Path) -> Option<String> {
+        self.campo(origem, "receita")?.as_str().map(str::to_owned)
+    }
+
+    /// A saída registrada ainda é a que o programa gravou? Falso quando sumiu ou quando alguém mexeu nela
+    /// depois. Sem a assinatura (entrada antiga), vale o registro.
+    pub fn saida_intacta(&self, origem: &Path) -> bool {
+        let Some(agora) = self.saida(origem).and_then(|s| assinatura(&s)) else {
+            return false;
+        };
+        match self.campo(origem, "saida").and_then(|v| v.as_array().cloned()) {
+            Some(v) => {
+                v.first().and_then(Value::as_i64).map(i128::from) == Some(agora.0)
+                    && v.get(1).and_then(Value::as_u64) == Some(agora.1)
+            }
+            None => true,
+        }
+    }
+
+    /// Guarda como a saída ficou no disco (depois do ganho de álbum, que regrava as etiquetas).
+    pub fn assinar_saida(&self, origem: &Path) {
+        let Some((ns, tam)) = self.saida(origem).and_then(|s| assinatura(&s)) else {
+            return;
+        };
+        self.mudar(origem, |o| {
+            o.insert("saida".into(), json!([i64::try_from(ns).unwrap_or(i64::MAX), tam]));
+        });
+    }
+
+    pub fn anotar_receita(&self, origem: &Path, receita: &str) {
+        self.mudar(origem, |o| {
+            o.insert("receita".into(), json!(receita));
+        });
+    }
+
+    fn mudar(&self, origem: &Path, f: impl FnOnce(&mut Map<String, Value>)) {
+        let mut e = self.estado.lock().unwrap();
+        let k = chave(origem);
+        if let Some(Value::Object(o)) = e.dados.get_mut(&k) {
+            f(o);
+            let v = Value::Object(o.clone());
+            e.mudancas.insert(k, Some(v));
+        }
+    }
+
     /// Todos os pares (origem, saída).
     pub fn entradas(&self) -> Vec<(PathBuf, PathBuf)> {
         let e = self.estado.lock().unwrap();

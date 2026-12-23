@@ -37,6 +37,8 @@ pub struct Config {
     pub atualizacoes: Atualizacoes,
     /// relatos ao desenvolvedor
     pub feedback: Feedback,
+    /// as verificações automáticas da biblioteca, só pelos plugins
+    pub verificacoes: crate::verificacoes::Config,
 }
 
 /// Relatos (aba Feedback).
@@ -185,6 +187,8 @@ pub struct SaidaExtraCfg {
     pub qualidade: String,
     /// Lado máximo da capa embutida; 0 = a capa original (bom para arquivar).
     pub capa_max: u32,
+    /// O que entrar na coleção por fora da esteira também vai para cá, sozinho, com o PC folgado.
+    pub manter_em_dia: bool,
 }
 
 impl Default for SaidaExtraCfg {
@@ -195,6 +199,7 @@ impl Default for SaidaExtraCfg {
             formato: "mp3".into(),
             qualidade: String::new(),
             capa_max: 0,
+            manter_em_dia: false,
         }
     }
 }
@@ -495,6 +500,8 @@ pub struct Biblioteca {
     pub esconder_duplicadas: bool,
     /// O que define um álbum: "titulo_artista", "titulo" ou "pasta" (Dopamine: `albumsDefinedBy*`).
     pub albuns_por: String,
+    /// O Verificador confere sozinho as músicas novas, quando o PC está folgado.
+    pub conferir_novas: bool,
 }
 
 /// Estrelas e "amei" (Dopamine: `showRating`, `showLove`, `saveRatingToAudioFiles`).
@@ -676,6 +683,7 @@ impl Default for Config {
             streaming: Default::default(),
             atualizacoes: Atualizacoes::default(),
             feedback: Feedback::default(),
+            verificacoes: Default::default(),
         }
     }
 }
@@ -698,6 +706,7 @@ impl Default for Biblioteca {
             busca_aproximada: true,
             esconder_duplicadas: true,
             albuns_por: "titulo_artista".into(),
+            conferir_novas: false,
         }
     }
 }

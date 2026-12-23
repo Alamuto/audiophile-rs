@@ -42,6 +42,8 @@ impl Casca {
         if let Err(e) = self.motor.esteira_ligar() {
             tracing::warn!("esteira: {e}");
         }
+        self.motor.iniciar_saidas();
+        self.motor.iniciar_conferencia();
         self.hwnd = hwnd_de(window);
         // pastas mudando no disco: a coleção se revê sozinha (e, ao abrir, revê o que mudou com o app
         // fechado; o observador liga de novo no fim)
@@ -104,7 +106,7 @@ impl Casca {
         let eu = cx.weak_entity();
         window.on_window_should_close(cx, move |_, cx| {
             let _ = eu.update(cx, |me, _| me.salvar());
-            let c = motor.config().sistema;
+            let c = motor.config().sistema.clone();
             if c.fechar_para_bandeja && c.icone_na_bandeja && hwnd != 0 {
                 sistema::esconder(hwnd);
                 false
@@ -155,11 +157,12 @@ impl Casca {
                 }
             }
             ComandoSistema::Pausar => {
+                self.parar_trecho(false);
                 if self.inst.estado == Estado::Tocando {
                     self.executar(&Acao::TocarPausar, window, cx);
                 }
             }
-            ComandoSistema::Parar => self.player.parar(),
+            ComandoSistema::Parar => self.executar(&Acao::Parar, window, cx),
             ComandoSistema::Proxima => self.executar(&Acao::Proxima, window, cx),
             ComandoSistema::Anterior => self.executar(&Acao::Anterior, window, cx),
             ComandoSistema::VolumeMais => self.definir_volume(self.inst.volume + 0.05),
@@ -521,7 +524,7 @@ impl Casca {
     pub fn contar_amei_aos_servicos(&self, caminhos: &[String], amada: bool) {
         let Some(c) = self.colecao.as_ref() else { return };
         for cam in caminhos.iter().take(50) {
-            let Some(&i) = self.listas.por_caminho.get(cam) else {
+            let Some(i) = c.indice_do_caminho(cam) else {
                 continue;
             };
             let f = &c.faixas[i];

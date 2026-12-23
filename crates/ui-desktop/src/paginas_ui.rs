@@ -50,7 +50,7 @@ pub enum AcaoPagina {
     Ocultar(String),
     /// põe as faixas na playlist "Para o celular" (que o celular sincroniza se estiver na escolha)
     ParaCelular(Vec<String>),
-    /// "Mais tocadas": pergunta antes de pedir à esteira uma que não está na coleção
+    /// "Mais tocadas": pede à esteira uma que não está na coleção
     BaixarPopular {
         consulta: String,
         titulo: String,
@@ -60,6 +60,8 @@ pub enum AcaoPagina {
     /// confirmado: pede à esteira, uma de cada vez
     PedirPopulares(Vec<(String, String)>),
     CancelarPopulares,
+    /// O "Desfazer" do pedido de uma só (a consulta dela).
+    DesfazerPopular(String),
 }
 
 /// A página do artista calculada (guardada enquanto a coleção e o nome não mudam).
@@ -181,19 +183,7 @@ impl Casca {
     pub fn executar_pagina(&mut self, a: &AcaoPagina, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoPagina::BaixarPopular { consulta, titulo } => {
-                self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
-                    icone: "download",
-                    titulo: trf!("Baixar “{titulo}”?", titulo = titulo),
-                    texto: tr!(
-                        "Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino."
-                    )
-                    .to_owned(),
-                    botao: tr!("Baixar").to_owned(),
-                    acao: Box::new(Acao::Pagina(AcaoPagina::PedirPopulares(vec![(
-                        consulta.clone(),
-                        titulo.clone(),
-                    )]))),
-                });
+                self.pedir_popular(consulta.clone(), titulo, cx);
             }
             AcaoPagina::BaixarFaltando(l) => {
                 self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
@@ -212,6 +202,7 @@ impl Casca {
             }
             AcaoPagina::PedirPopulares(l) => self.pedir_populares(l.clone(), cx),
             AcaoPagina::CancelarPopulares => self.cancelar_populares(),
+            AcaoPagina::DesfazerPopular(q) => self.desfazer_popular(q),
             AcaoPagina::AbaArtista(i) => {
                 self.artista_aba = (*i).min(ABAS_ARTISTA.len() - 1);
                 self.rolagem_pagina.set_offset(Default::default());
@@ -299,7 +290,10 @@ impl Casca {
                         }
                     },
                 };
-                let _ = self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true));
+                if let Err(e) = self.motor.com_banco(|b| b.adicionar_a_playlist(id, caminhos, true)) {
+                    self.avisar(trf!("Não deu: {e}", e = e), true);
+                    return;
+                }
                 self.recarregar_listas();
                 self.avisar(
                     trf!("{a0} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ela ficar guardada no celular", a0 = crate::listas::plural_faixas(caminhos.len()), PARA_CELULAR = PARA_CELULAR),

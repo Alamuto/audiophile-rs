@@ -10,6 +10,28 @@ argumentos e lê o que ele escreve, uma linha por evento: `@audiophile {json}`.
 | `lyrics` | traz a letra | `{file}` | um `.lrc` ou `.txt` ao lado de `{file}` |
 | `metadata` | corrige informações e capa | `{file}` | o próprio `{file}`, que é uma cópia |
 
+## Verificações da biblioteca
+
+A tela Verificações pergunta SOMENTE aos plugins (nunca ao Soulseek nem às fontes abertas do app):
+
+- **Versões melhores**: a busca por palavras dos `downloader` (`search` + `list`, abaixo) com "Artista Título". O campo
+  `quality` de cada `result` diz a qualidade: `FLAC 24/96`, `FLAC 16/44.1`, `ALAC 24-bit 192kHz`, `MP3 320`, `Hi-Res`.
+  Sem perda ganha de com perda; depois mais bits e taxa; no empate, o mesmo álbum (o mesmo master). Qualidade que o
+  texto não diz não prova nada. A troca é um pedido da esteira com o `url` do resultado, só por plugins.
+- **Dados e metadados**: os `metadata`, como sempre, numa cópia; o app compara campo a campo e só grava o que a pessoa
+  aceitar.
+- **Letras**: os `lyrics`. Para dizer que a faixa é instrumental (sem letra, e isso está certo), o plugin grava um
+  `.lrc` ou `.txt` só com `[instrumental]` (ou `instrumental`, ou `[au:instrumental]`).
+
+Como as verificações chamam os plugins: cada plugin tem a sua fila, no máximo 2 chamadas juntas e 1,2 s entre o
+começo de duas; no total, até 4 juntas, sempre deixando uma vaga da mesa para os downloads da pessoa. Um erro com
+"429", "rate limit", "too many", "espere", "aguarde" ou "try again later" no texto faz só esse plugin esperar (30 s,
+dobrando até 5 min) e tentar de novo. Três falhas seguidas (erro ou prazo estourado) tiram o plugin da rodada,
+com aviso na tela. O que já foi verificado com os mesmos plugins (id e `version`) não é perguntado de novo por 30
+dias, até o arquivo mudar ou um plugin entrar ou mudar de versão; a mesma procura de versões (artista e título)
+vale para as faixas iguais. Os `metadata` e `lyrics` continuam recebendo a cópia inteira do arquivo: podem ouvir o
+áudio e gravam nela.
+
 ## Capas e fotos
 
 O app aproveita as imagens dos plugins sem que eles precisem de nada novo:
@@ -21,6 +43,19 @@ O app aproveita as imagens dos plugins sem que eles precisem de nada novo:
   `cover.webp`. Ao lado de uma música só, qualquer nome serve.
 
 JPEG, PNG ou WebP, até 20 MB.
+
+## Playlists do YouTube
+
+"Trazer do YouTube" (Playlists) e o link de playlist colado na aba Plugins pedem a lista primeiro ao `resolver` que
+cuida do site. Se ele mandar dois ou mais eventos `track`, cada um é uma música da playlist, na ordem em que chegam:
+
+```
+@audiophile {"event":"track","title":"Manhã","artist":"Banda Sol"}
+@audiophile {"event":"track","title":"Noite","artist":"Banda Sol"}
+```
+
+Com um `track` só (ou nenhum), o app lê a página pública da playlist, como qualquer visitante: sem chave e sem conta.
+Ele só lê os nomes. Nunca baixa o áudio do YouTube; cada música que falta é pedida pela Esteira, como sempre.
 
 ## Procurar por palavras
 

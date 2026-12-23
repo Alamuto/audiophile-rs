@@ -119,14 +119,47 @@ pub fn ligar(
         })
         .map_err(|e| e.to_string())?;
     let perfil = perfil.to_path_buf();
+    let cfg = casca.update(cx, |me, _| me.motor.config()).map_err(|e| e.to_string())?;
     cx.spawn(async move |cx| {
+        let mut casca = casca;
         while let Ok((pedido, resposta)) = rx.recv().await {
+            // cada caso da galeria começa numa casca nova, com a configuração do começo (B3)
+            if pedido.cmd == "ir"
+                && let Err(e) = casca_nova(janela, &mut casca, &cfg, cx)
+            {
+                let _ = resposta.send(json!({"ok": false, "erro": e}));
+                continue;
+            }
             let v = atender(pedido, janela, &casca, &perfil, cx).await;
             let _ = resposta.send(v);
         }
     })
     .detach();
     Ok(arquivo)
+}
+
+/// Troca a casca da janela por outra recém-criada: nenhum diálogo, menu, painel ou aviso do caso anterior fica.
+/// O banco do perfil é o mesmo (uma playlist que um caso trouxe continua lá).
+fn casca_nova(
+    janela: AnyWindowHandle,
+    casca: &mut WeakEntity<Casca>,
+    cfg: &engine::config::Config,
+    cx: &mut AsyncApp,
+) -> Result<(), String> {
+    let (motor, hwnd) = casca
+        .update(cx, |me, _| (me.motor.clone(), me.hwnd))
+        .map_err(|e| e.to_string())?;
+    motor.mudar_config(|c| *c = cfg.clone()).map_err(|e| e.to_string())?;
+    *casca = cx
+        .update_window(janela, |_, w, cx| {
+            let j = super::sem_janela::montar(motor, w, cx);
+            let nova = j.casca.clone();
+            nova.update(cx, |me, _| me.hwnd = hwnd);
+            w.replace_root(cx, |_, _| j);
+            nova.downgrade()
+        })
+        .map_err(|e| e.to_string())?;
+    Ok(())
 }
 
 fn atender_conexao(c: TcpStream, senha: &str, tx: async_channel::Sender<Recado>) {

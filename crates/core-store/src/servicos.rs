@@ -95,6 +95,16 @@ pub struct Pendente {
     pub mb_gravacao: String,
 }
 
+pub(crate) fn sql_pendentes(coluna: &str) -> String {
+    format!(
+        "SELECT h.id, h.titulo, h.artistas, COALESCE(f.artistas_album, ''), h.album, h.duracao_ms, h.quando,
+                COALESCE(f.mb_gravacao, '')
+           FROM historico h LEFT JOIN faixas f ON f.id = h.faixa_id
+          WHERE h.{coluna} = 0 AND h.quando >= ?1
+          ORDER BY h.quando, h.id LIMIT ?2"
+    )
+}
+
 impl Banco {
     // ------------------------------------------------------------------ letras
 
@@ -442,13 +452,7 @@ impl Banco {
     /// Reproduções pendentes para o serviço, desde `desde` (segundos Unix), das mais velhas às novas.
     pub fn pendentes(&self, s: Servico, desde: i64, limite: usize) -> Res<Vec<Pendente>> {
         let col = s.coluna();
-        let mut st = self.conn.prepare(&format!(
-            "SELECT h.id, h.titulo, h.artistas, COALESCE(f.artistas_album, ''), h.album, h.duracao_ms, h.quando,
-                    COALESCE(f.mb_gravacao, '')
-             FROM historico h LEFT JOIN faixas f ON f.id = h.faixa_id
-             WHERE h.{col} = 0 AND h.quando >= ?1
-             ORDER BY h.quando, h.id LIMIT ?2"
-        ))?;
+        let mut st = self.conn.prepare(&sql_pendentes(col))?;
         let v = st
             .query_map(params![desde, limite as i64], |r| {
                 Ok(Pendente {

@@ -13,8 +13,8 @@ use gpui_kit::component::{Theme, TitleBar};
 use gpui_kit::prelude::*;
 use gpui_kit::{
     AnyElement, BoxShadow, Context, Div, FontFeatures, FontWeight, Hsla, KeyDownEvent, MouseButton, MouseDownEvent,
-    MouseMoveEvent, ObjectFit, Role, SharedString, Stateful, Toggled, Window, canvas, div, img, point, px, relative,
-    svg,
+    MouseMoveEvent, MouseUpEvent, ObjectFit, Pixels, Role, SharedString, Stateful, Toggled, Window, canvas, div, img,
+    point, px, relative, svg,
 };
 
 use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
@@ -25,7 +25,7 @@ use crate::tokens::{Degrau, Papeis, t};
 mod arrastar;
 mod atalhos;
 mod boas_vindas;
-mod colecao;
+pub(crate) mod colecao;
 pub use colecao::COLUNAS;
 mod aparelhos;
 mod buscar;
@@ -41,7 +41,7 @@ mod feedback;
 mod guia;
 mod imagens;
 mod inicio;
-mod lateral;
+pub(crate) mod lateral;
 mod mini;
 mod nomes;
 mod paginas;
@@ -55,12 +55,14 @@ mod downloads;
 mod editor;
 mod procurar;
 mod repetidas;
+mod saidas;
 mod servicos;
 mod slsk;
 mod slsk_cfg;
 mod social;
 mod spotify;
 mod tocando;
+mod verificacoes;
 mod verificador;
 pub(crate) mod visual;
 
@@ -567,11 +569,12 @@ impl Casca {
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
             Tela::Estatisticas => self.tela_estatisticas(p, v, largura, cx),
-            Tela::Feedback => self.tela_feedback(p, v, cx),
+            Tela::Feedback => self.tela_feedback(p, v, largura, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
-            Tela::Verificador => self.tela_verificador(p, v, cx),
+            Tela::Verificador => self.tela_verificador(p, v, altura, cx),
             Tela::Plugins => self.tela_plugins(p, v, cx),
             Tela::Repetidas => self.tela_repetidas(p, v, cx),
+            Tela::Verificacoes => self.tela_verificacoes(p, v, cx),
             Tela::Guia => self.tela_guia(p, v, cx),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
                 let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
@@ -2034,6 +2037,7 @@ impl Render for Casca {
         contar_quadro(self.animando);
         self.passo_demo(window, cx);
         self.seguir_abas(window, cx);
+        self.seguir_trecho();
         self.seguir_descobrir(cx);
         if self.tela == Tela::Inicio && self.boas_vindas.is_none() {
             self.guia_reler(cx);
@@ -2229,7 +2233,20 @@ impl Render for Casca {
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
         let voo = self.voo_vista(&v);
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
+        let antes = self.listas.guarda.geracao_vista();
         let dialogo = self.dialogo_vista(&v, largura, altura, cx);
+        if dialogo.is_some() && self.listas.guarda.geracao_vista() != antes {
+            // o foco pode ter ficado num campo que saiu da tela (o do passo anterior, o da página de antes): sem
+            // isto o Esc e o Enter não chegam ao diálogo. Depois do desenho, quando os campos dele já existem.
+            let casca = cx.entity().downgrade();
+            window.defer(cx, move |w, cx| {
+                let _ = casca.update(cx, |me, cx| {
+                    if me.listas.dialogo.is_some() && !me.foco.contains_focused(w, cx) {
+                        w.focus(&me.foco, cx);
+                    }
+                });
+            });
+        }
         let suspenso = self.suspenso_vista(&v, largura, altura, cx);
         let soltar = self.painel_soltar(&v, cx);
         let boas_vindas = self.boas_vindas_vista(&v, largura, cx);
@@ -2367,6 +2384,15 @@ impl Render for Casca {
                         me.executar(&Acao::Descobrir(a), w, cx);
                         return;
                     }
+                }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.repetidas_tecla(&k.key, ctrl, w, cx) {
+                    return;
+                }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.spotify_tecla(&k.key, ctrl, w, cx) {
+                    return;
+                }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.verificador_tecla(&k.key, ctrl, w, cx) {
+                    return;
                 }
                 if me.slsk_tecla(&k.key, w, cx) || me.social_tecla(&k.key, w, cx) {
                     cx.notify();
@@ -2664,6 +2690,9 @@ impl Render for Casca {
             0.0
         };
         if let Some(c) = self.guia_acomp_vista(&v, (largura, altura), esquerda, lay.barra_em_cima, cx) {
+            raiz = raiz.child(c);
+        }
+        if let Some(c) = self.guia_dica_vista(&v, lay.barra_em_cima, cx) {
             raiz = raiz.child(c);
         }
         if let Some(c) = voo {

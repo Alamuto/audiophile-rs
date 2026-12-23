@@ -227,8 +227,23 @@ macro_rules! mensagem {
     ($($(#[$m:meta])* pub struct $nome:ident { $($(#[$fm:meta])* pub $campo:ident : $tipo:ty),* $(,)? })*) => {
         $(
             $(#[$m])*
-            #[derive(Debug, Clone, PartialEq, Eq)]
+            #[derive(Clone, PartialEq, Eq)]
             pub struct $nome { $($(#[$fm])* pub $campo: $tipo,)* }
+
+            // à mão por causa da senha (e do MD5 dela): nenhum `{:?}` pode levá-la para o registro ou para um relato
+            impl std::fmt::Debug for $nome {
+                fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                    #[allow(unused_mut)]
+                    let mut s = f.debug_struct(stringify!($nome));
+                    $(
+                        match stringify!($campo) {
+                            "senha" | "checksum" => s.field(stringify!($campo), &"***"),
+                            _ => s.field(stringify!($campo), &self.$campo),
+                        };
+                    )*
+                    s.finish()
+                }
+            }
 
             impl $crate::campo::Campo for $nome {
                 #[allow(unused_variables)]

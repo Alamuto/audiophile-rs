@@ -216,6 +216,30 @@ t-af39f9f0 = tốc độ, cao độ và bỏ qua khoảng lặng không có ở 
 # tr: {r}: giữ lựa chọn đã chọn ở đây
 t-28cac137 = { $r }: giữ lựa chọn đã chọn ở đây
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Điện thoại này đã được ghép nối. Từ nay nó chỉ liên lạc với “{novo}”; muốn quay lại thì phải ghép nối lại. Nhạc đã nhận vẫn còn.
+t-abf8214e = Điện thoại này đã được ghép nối. Từ nay nó chỉ liên lạc với “{ $novo }”; muốn quay lại thì phải ghép nối lại. Nhạc đã nhận vẫn còn.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Liên kết ghép nối này không hợp lệ. Hãy sao chép lại liên kết từ PC.
+t-8eaf2c2a = Liên kết ghép nối này không hợp lệ. Hãy sao chép lại liên kết từ PC.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PC sẽ gửi nhạc tới điện thoại này và nhận yêu cầu cùng số liệu thống kê từ đây. Chỉ xác nhận nếu mã {codigo} đang hiện trên PC của bạn.
+t-e5b65967 = PC sẽ gửi nhạc tới điện thoại này và nhận yêu cầu cùng số liệu thống kê từ đây. Chỉ xác nhận nếu mã { $codigo } đang hiện trên PC của bạn.
+
+# pt: PC sem nome
+# tr: PC chưa có tên
+t-4c9022d8 = PC chưa có tên
+
+# pt: Parear com “{nome}”?
+# tr: Ghép nối với “{nome}”?
+t-214958ea = Ghép nối với “{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Đổi PC và rời “{nome}”?
+t-9b1c20f1 = Đổi PC và rời “{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Sẽ tải về điện thoại khi đến PC
 t-1a3a43ed = Sẽ tải về điện thoại khi đến PC
@@ -400,6 +424,10 @@ t-863cd580 = Không ảnh bìa
 # tr: Chỉ bài hát
 t-52c8c4a4 = Chỉ bài hát
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Cho phép Tasker yêu cầu nhạc từ PC?
+t-9c3e991d = Cho phép Tasker yêu cầu nhạc từ PC?
+
 # pt: Embaralhando
 # tr: Đang phát ngẫu nhiên
 t-a0273d9d = Đang phát ngẫu nhiên
@@ -416,6 +444,10 @@ t-d098505c = Đã ghép nối. Giờ hãy cho phép điện thoại này trên P
 # tr: Ghép đôi với máy tính để yêu cầu nhạc
 t-c800217d = Ghép đôi với máy tính để yêu cầu nhạc
 
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Mọi ứng dụng trên điện thoại này sẽ có thể bảo PC tìm và tải xuống mà không hỏi. Có thể tắt trong Cài đặt › PC và đồng bộ.
+t-be26231e = Mọi ứng dụng trên điện thoại này sẽ có thể bảo PC tìm và tải xuống mà không hỏi. Có thể tắt trong Cài đặt › PC và đồng bộ.
+
 # pt: O PC está montando a lista…
 # tr: Máy tính đang lập danh sách…
 t-49ad99a7 = Máy tính đang lập danh sách…
@@ -427,10 +459,6 @@ t-d30f9840 = Đang nhận nhạc từ máy tính
 # pt: Receber do PC
 # tr: Nhận từ máy tính
 t-271e974b = Nhận từ máy tính
-
-# pt: falta menos de 1 min
-# tr: còn dưới 1 phút
-t-a54ee4a3 = còn dưới 1 phút
 
 # pt: faltam ~{h} h {m} min
 # tr: còn ~{h} giờ {m} phút
@@ -492,6 +520,10 @@ t-4305a558 = Hỗ trợ biến của Tasker, như %avcomm.
 # tr: Truy vấn trống
 t-5e8097ed = Truy vấn trống
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile đã chặn: hãy cho phép yêu cầu từ Tasker trong cài đặt của ứng dụng
+t-e9a0bbc8 = Audiophile đã chặn: hãy cho phép yêu cầu từ Tasker trong cài đặt của ứng dụng
+
 # pt: O player não respondeu
 # tr: Trình phát không phản hồi
 t-f8ae5723 = Trình phát không phản hồi
@@ -500,6 +532,10 @@ t-f8ae5723 = Trình phát không phản hồi
 # tr: Yêu cầu PC: {c} ({t})
 t-e0c71b4a = Yêu cầu PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Yêu cầu từ ứng dụng khác
+t-9ecb3fe8 = Yêu cầu từ ứng dụng khác
+
 # pt: Pedir ao PC
 # tr: Yêu cầu PC
 t-9dafd74c = Yêu cầu PC
@@ -507,6 +543,14 @@ t-9dafd74c = Yêu cầu PC
 # pt: Toca a fila do Audiophile
 # tr: Phát danh sách chờ của Audiophile
 t-d8cbcc8a = Phát danh sách chờ của Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Chạm để cho phép, nếu chính bạn đã tạo tác vụ này trong Tasker.
+t-07ab6aa9 = Chạm để cho phép, nếu chính bạn đã tạo tác vụ này trong Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Một ứng dụng đã thử yêu cầu nhạc từ PC
+t-3cff1134 = Một ứng dụng đã thử yêu cầu nhạc từ PC
 
 # pt: Toque para abrir o Audiophile
 # tr: Chạm để mở Audiophile
@@ -792,9 +836,17 @@ t-3af782af = Đã cấp quyền truy cập
 # tr: Đã cấp quyền truy cập · {n} bài hát
 t-3ced99fa = Đã cấp quyền truy cập · { $n } bài hát
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: Mình rất khuyên bạn làm hướng dẫn: nó kết nối điện thoại này với PC và đưa bản nhạc đầu tiên về. Nếu muốn làm sau, nó sẽ nằm ở Bạn › Hướng dẫn.
-t-417db0fb = Mình rất khuyên bạn làm hướng dẫn: nó kết nối điện thoại này với PC và đưa bản nhạc đầu tiên về. Nếu muốn làm sau, nó sẽ nằm ở Bạn › Hướng dẫn.
+# pt: Ler o QR do PC
+# tr: Quét mã QR của PC
+t-0cce3bfe = Quét mã QR của PC
+
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: Trên PC, mở Thiết bị và đọc tại đây mã hiển thị ở đó: toàn bộ bộ sưu tập của anh ấy sẽ phát trên điện thoại này.
+t-ab56ed8b = Trên PC, mở Thiết bị và đọc tại đây mã hiển thị ở đó: toàn bộ bộ sưu tập của anh ấy sẽ phát trên điện thoại này.
+
+# pt: Não tenho
+# tr: Không có
+t-617ad59e = Không có
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile phát các tệp có trên thiết bị của bạn, ở chất lượng gốc, không quảng cáo và không cần internet. Hãy cho phép ứng dụng đọc thư mục Nhạc.
@@ -807,10 +859,6 @@ t-7c285f4d = Cho phép truy cập
 # pt: Seguir
 # tr: Tiếp
 t-50e20016 = Tiếp
-
-# pt: Sua música
-# tr: Nhạc của bạn
-t-c9c4b5b6 = Nhạc của bạn
 
 # pt: Tem o Audiophile no PC?
 # tr: Bạn có Audiophile trên PC không?
@@ -1076,6 +1124,10 @@ t-964caa46 = Nội dung trong các thư mục này sẽ không nằm trong bộ 
 # tr: Mặc định ( ; / feat. & )
 t-88479987 = Mặc định ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Các ứng dụng khác trên điện thoại có thể bảo PC tìm và tải nhạc
+t-e8c27d54 = Các ứng dụng khác trên điện thoại có thể bảo PC tìm và tải nhạc
+
 # pt: Ouvir a coleção do PC
 # tr: Nghe bộ sưu tập của PC
 t-3d1f04a9 = Nghe bộ sưu tập của PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Thư mục nhạc
 # pt: Pastas excluídas
 # tr: Thư mục bị loại trừ
 t-007d6e30 = Thư mục bị loại trừ
+
+# pt: Pedidos do Tasker
+# tr: Yêu cầu từ Tasker
+t-7bc589e0 = Yêu cầu từ Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Có thể mất vài phút với bộ sưu tập lớn. Số lượt phát và mục yêu thích vẫn được giữ.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } ở độ phân giải cao · tất cả trên thiết b
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Hướng vào mã QR trên màn hình Thiết bị của PC
 t-2996bde2 = Hướng vào mã QR trên màn hình Thiết bị của PC
+
+# pt: Pareando…
+# tr: Đang ghép nối…
+t-b840be23 = Đang ghép nối…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Không có camera thì không quét được mã QR
@@ -1916,10 +1976,6 @@ t-ab5d87da = Đã thích
 # tr: Bỏ
 t-98568a5a = Bỏ
 
-# pt: Desmarcar todos
-# tr: Bỏ chọn tất cả
-t-1a62c54c = Bỏ chọn tất cả
-
 # pt: Desmarcar {x}
 # tr: Bỏ chọn {x}
 t-b4d3d0bb = Bỏ chọn { $x }
@@ -2035,10 +2091,6 @@ t-318a6590 = Dọn dẹp đang bật: trên PC, những gì được thêm qua T
 # pt: Marcados ({n})
 # tr: Đã đánh dấu ({n})
 t-847b7e88 = Đã đánh dấu ({ $n })
-
-# pt: Marcar todos
-# tr: Đánh dấu tất cả
-t-1e1c83ae = Đánh dấu tất cả
 
 # pt: Marcar {x}
 # tr: Đánh dấu {x}
@@ -2244,10 +2296,6 @@ t-cb6c309d = Audiophile do một người làm trong thời gian rảnh. Tôi kh
 # tr: Chỉ những thứ này, và không gì khác, rời khỏi điện thoại của bạn. Dữ liệu được gửi tới một hộp thư riêng mà chỉ nhà phát triển đọc. Các mã giữa < > thay cho tên, tệp và địa chỉ.
 t-b7c4b3a0 = Chỉ những thứ này, và không gì khác, rời khỏi điện thoại của bạn. Dữ liệu được gửi tới một hộp thư riêng mà chỉ nhà phát triển đọc. Các mã giữa < > thay cho tên, tệp và địa chỉ.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: Bộ sưu tập PC cũng phát được khi ở xa nhà, nhẹ hơn để tiết kiệm dữ liệu. Bài thử này kiểm tra PC có phản hồi qua dữ liệu di động không.
-t-42ac0e04 = Bộ sưu tập PC cũng phát được khi ở xa nhà, nhẹ hơn để tiết kiệm dữ liệu. Bài thử này kiểm tra PC có phản hồi qua dữ liệu di động không.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: Toàn bộ bộ sưu tập PC hiện ở đây và phát ngay, không cần tải trước.
 t-31172c2b = Toàn bộ bộ sưu tập PC hiện ở đây và phát ngay, không cần tải trước.
@@ -2284,45 +2332,21 @@ t-8f5cad10 = Mở thư viện
 # tr: Mở PC
 t-38bfb2c3 = Mở PC
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: 200 bài nghe nhiều nhất và bài “Đã yêu thích” được giữ trên điện thoại và phát cả khi không có mạng. Bạn có thể đổi số lượng, thêm nghệ sĩ, album, danh sách phát, và đặt giới hạn dung lượng.
-t-c7579176 = 200 bài nghe nhiều nhất và bài “Đã yêu thích” được giữ trên điện thoại và phát cả khi không có mạng. Bạn có thể đổi số lượng, thêm nghệ sĩ, album, danh sách phát, và đặt giới hạn dung lượng.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: 200 bài nghe nhiều nhất và bài “Đã yêu thích” được giữ trên điện thoại, chất lượng tốt, và phát được cả khi trên máy bay. “Tải về điện thoại” trong menu album hoặc bài hát sẽ giữ thêm.
 t-b24c635f = 200 bài nghe nhiều nhất và bài “Đã yêu thích” được giữ trên điện thoại, chất lượng tốt, và phát được cả khi trên máy bay. “Tải về điện thoại” trong menu album hoặc bài hát sẽ giữ thêm.
+
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: Cho đến khi bài đầu tiên phát ở đây. Ứng dụng tự đánh dấu những gì đã xong.
+t-35cd1a86 = Cho đến khi bài đầu tiên phát ở đây. Ứng dụng tự đánh dấu những gì đã xong.
 
 # pt: Chamando o PC…
 # tr: Đang liên hệ với PC…
 t-7aa4443c = Đang liên hệ với PC…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: Tắt Wi-Fi của điện thoại trong một phút để thử.
-t-957f9137 = Tắt Wi-Fi của điện thoại trong một phút để thử.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: Từ lúc ghép nối đến khi nhạc phát ở đây. Ứng dụng tự đánh dấu những gì đã thành công.
-t-4a26d2ba = Từ lúc ghép nối đến khi nhạc phát ở đây. Ứng dụng tự đánh dấu những gì đã thành công.
-
-# pt: Escolher o que fica baixado
-# tr: Chọn những gì được giữ tải
-t-ac913cbf = Chọn những gì được giữ tải
-
-# pt: Escolher o que vem
-# tr: Chọn những gì sẽ đến
-t-ee8f303c = Chọn những gì sẽ đến
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: Điện thoại này chỉ nhận những gì bạn đã chọn.
-t-8863374c = Điện thoại này chỉ nhận những gì bạn đã chọn.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: Vẫn cần cho phép điện thoại này trên PC: mở Thiết bị ở đó.
 t-66eff14a = Vẫn cần cho phép điện thoại này trên PC: mở Thiết bị ở đó.
-
-# pt: Fica baixado: {escolha}.
-# tr: Được giữ tải: {escolha}.
-t-72919745 = Được giữ tải: { $escolha }.
 
 # pt: Fica para depois
 # tr: Để sau
@@ -2336,10 +2360,6 @@ t-69713e2b = Chờ đến khi PC có nhạc: nó sẽ tự hiện ở đây.
 # tr: Chờ đến khi PC có nhạc: nhạc sẽ tự chuyển sang trong lần đồng bộ tiếp theo.
 t-fc329adb = Chờ đến khi PC có nhạc: nhạc sẽ tự chuyển sang trong lần đồng bộ tiếp theo.
 
-# pt: Ler o QR do PC
-# tr: Quét mã QR của PC
-t-0cce3bfe = Quét mã QR của PC
-
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: Trên PC, mở Thiết bị. Sau đó quét từ đây mã hiện ở đó.
 t-483b3936 = Trên PC, mở Thiết bị. Sau đó quét từ đây mã hiện ở đó.
@@ -2347,6 +2367,10 @@ t-483b3936 = Trên PC, mở Thiết bị. Sau đó quét từ đây mã hiện �
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: Không bắt đầu được? Kiểm tra PC đã bật và Audiophile đang mở, và cả hai ở cùng mạng Wi-Fi.
 t-6f24c95a = Không bắt đầu được? Kiểm tra PC đã bật và Audiophile đang mở, và cả hai ở cùng mạng Wi-Fi.
+
+# pt: Não tenho o app no PC
+# tr: Tôi không có ứng dụng trên PC
+t-4934b6c0 = Tôi không có ứng dụng trên PC
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: Không phát được? Hãy kiểm tra PC đang bật và Audiophile đang mở.
@@ -2360,10 +2384,6 @@ t-2a366391 = PC chưa có nhạc để gửi, và không sao: khi có bản nh�
 # tr: PC chưa có nhạc, không sao cả: khi có bài mới về đó, nó sẽ tự hiện ở đây.
 t-4326db99 = PC chưa có nhạc, không sao cả: khi có bài mới về đó, nó sẽ tự hiện ở đây.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: PC đã trả lời qua dữ liệu di động.
-t-6f5c28c0 = PC đã trả lời qua dữ liệu di động.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: PC không trả lời trên mạng này. Kiểm tra PC đã bật và Audiophile đang mở, rồi thử lại sau ít phút.
 t-3268b057 = PC không trả lời trên mạng này. Kiểm tra PC đã bật và Audiophile đang mở, rồi thử lại sau ít phút.
@@ -2371,10 +2391,6 @@ t-3268b057 = PC không trả lời trên mạng này. Kiểm tra PC đã bật v
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: PC đã thu hồi quyền truy cập của điện thoại này. Hãy quên PC và ghép nối lại.
 t-1f74c3f0 = PC đã thu hồi quyền truy cập của điện thoại này. Hãy quên PC và ghép nối lại.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: Những gì đã có trong điện thoại phát được ở bất cứ đâu. Bài kiểm tra này để yêu cầu và nhận nhạc khi ở ngoài nhà.
-t-7f658399 = Những gì đã có trong điện thoại phát được ở bất cứ đâu. Bài kiểm tra này để yêu cầu và nhận nhạc khi ở ngoài nhà.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: Hướng dẫn kết nối điện thoại này với PC của bạn và đưa bản nhạc đầu tiên về. Sau đó nó nằm ở Bạn › Hướng dẫn.
@@ -2396,10 +2412,6 @@ t-88e3b70d = Hãy ghép nối với PC trước.
 # tr: Nhận bản nhạc đầu tiên
 t-7418562b = Nhận bản nhạc đầu tiên
 
-# pt: Se quiser
-# tr: Nếu bạn muốn
-t-5f2f739e = Nếu bạn muốn
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: Điện thoại của bạn đã nhận nhạc từ PC. Bạn có thể xem lại bất kỳ bước nào khi muốn.
 t-a7e32aa3 = Điện thoại của bạn đã nhận nhạc từ PC. Bạn có thể xem lại bất kỳ bước nào khi muốn.
@@ -2408,10 +2420,6 @@ t-a7e32aa3 = Điện thoại của bạn đã nhận nhạc từ PC. Bạn có t
 # tr: Đồng bộ ngay
 t-6f06ac6d = Đồng bộ ngay
 
-# pt: Testar agora
-# tr: Thử ngay
-t-354c3a36 = Thử ngay
-
 # pt: Tocar uma música do PC
 # tr: Phát một bài từ PC
 t-3082b09f = Phát một bài từ PC
@@ -2419,18 +2427,6 @@ t-3082b09f = Phát một bài từ PC
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Chạm Đồng bộ ngay và để ứng dụng mở trong lần đầu.
 t-c2534085 = Chạm Đồng bộ ngay và để ứng dụng mở trong lần đầu.
-
-# pt: Usar fora de casa
-# tr: Dùng ở ngoài nhà
-t-daef7eb1 = Dùng ở ngoài nhà
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: Mọi thứ sẽ đến, cho đến khi bạn chọn. Bạn có thể chỉ nhận một số nghệ sĩ, album hoặc danh sách phát để tiết kiệm dung lượng.
-t-2b19231b = Mọi thứ sẽ đến, cho đến khi bạn chọn. Bạn có thể chỉ nhận một số nghệ sĩ, album hoặc danh sách phát để tiết kiệm dung lượng.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: Bạn đang dùng dữ liệu di động. Bài kiểm tra hầu như không tốn gì.
-t-ca55f168 = Bạn đang dùng dữ liệu di động. Bài kiểm tra hầu như không tốn gì.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: PC là nơi tìm, tải và lưu nhạc. Điện thoại gửi yêu cầu và nghe qua PC.
@@ -2491,6 +2487,14 @@ t-94a8fbc0 = Khi tắt, bài sẽ về PC và bạn nghe từ đây mà không c
 # pt: Discografia
 # tr: Danh sách đĩa nhạc
 t-539b4ff1 = Danh sách đĩa nhạc
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: Trong “{tela}”, bạn chọn những gì được lưu để phát khi không có mạng. Ngoài nhà, phần còn lại vẫn phát, ở chất lượng nhẹ hơn.
+t-06b679a4 = Trong “{ $tela }”, bạn chọn những gì được lưu để phát khi không có mạng. Ngoài nhà, phần còn lại vẫn phát, ở chất lượng nhẹ hơn.
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: Trong “{tela}”, bạn chọn những gì đến từ PC. Những gì đã đến thì phát được ở mọi nơi, không cần mạng.
+t-9d9f911b = Trong “{ $tela }”, bạn chọn những gì đến từ PC. Những gì đã đến thì phát được ở mọi nơi, không cần mạng.
 
 # pt: Escolher fonte
 # tr: Chọn nguồn
@@ -2568,13 +2572,9 @@ t-40d983ac = Điện thoại sẽ ngừng yêu cầu và đồng bộ. Nhạc đ
 # tr: Những gì bạn chọn sẽ tự về
 t-8065b58b = Những gì bạn chọn sẽ tự về
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
-t-b817045a = Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
-
-# pt: Pareando…
-# tr: Đang ghép nối…
-t-b840be23 = Đang ghép nối…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Hoặc chạm vào liên kết QR bằng máy ảnh hệ thống: ứng dụng sẽ mở và hỏi trước khi ghép nối.
+t-867a6b24 = Hoặc chạm vào liên kết QR bằng máy ảnh hệ thống: ứng dụng sẽ mở và hỏi trước khi ghép nối.
 
 # pt: Parear
 # tr: Ghép nối
@@ -2772,10 +2772,6 @@ t-b7a7c8da = Những gì còn thiếu của { $artista }
 # tr: Kết quả sẽ hiện ở đây khi có.
 t-af7453d5 = Kết quả sẽ hiện ở đây khi có.
 
-# pt: Pedido cancelado
-# tr: Đã hủy yêu cầu
-t-692e5e4c = Đã hủy yêu cầu
-
 # pt: Procurando outra fonte
 # tr: Đang tìm nguồn khác
 t-efbe5cb1 = Đang tìm nguồn khác
@@ -2875,10 +2871,6 @@ t-470f1941 = Những gì bạn đã nghe, theo ngày
 # pt: Ontem
 # tr: Hôm qua
 t-0bf5e492 = Hôm qua
-
-# pt: Parear, receber música e usar fora de casa
-# tr: Ghép nối, nhận nhạc và dùng ở ngoài nhà
-t-1a3638a9 = Ghép nối, nhận nhạc và dùng ở ngoài nhà
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Yêu cầu, đồng bộ và điều khiển PC
@@ -3148,6 +3140,10 @@ t-70eb465d = tệp .lrc
 # tr: thẻ của tệp
 t-df019b42 = thẻ của tệp
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Không đọc được danh sách phát này. Danh sách phải ở chế độ công khai hoặc không liệt kê.
+t-50debac3 = Không đọc được danh sách phát này. Danh sách phải ở chế độ công khai hoặc không liệt kê.
+
 # pt: Esperando o Soulseek
 # tr: Đang chờ Soulseek
 t-82952cc2 = Đang chờ Soulseek
@@ -3212,13 +3208,25 @@ t-daf1ff5f = gói không có audiophile-desktop.exe
 # tr: gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
 t-0ed47a2c = gói không có chữ ký hợp lệ của nhà phát hành; không có gì được cài đặt
 
-# pt: a versão que ficaria está danificada: {a0}
-# tr: bản sẽ giữ lại bị hỏng: {a0}
-t-63af2b14 = bản sẽ giữ lại bị hỏng: { $a0 }
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: gói không mới hơn ứng dụng; chưa cài đặt gì
+t-ccd9e644 = gói không mới hơn ứng dụng; chưa cài đặt gì
 
-# pt: o arquivo está fora das pastas da coleção
-# tr: tệp nằm ngoài các thư mục của bộ sưu tập
-t-ef004b3c = tệp nằm ngoài các thư mục của bộ sưu tập
+# pt: O arquivo não está mais lá
+# tr: Tệp không còn ở đó nữa
+t-ef66dbf0 = Tệp không còn ở đó nữa
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: FLAC giả trong các bài mới: {n}
+t-cf52302b = FLAC giả trong các bài mới: { $n }
+
+# pt: Verificador
+# tr: Trình kiểm tra
+t-aafd9c75 = Trình kiểm tra
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: không đọc được tệp mật khẩu ({arquivo}); không có gì bị ghi đè
+t-e151c936 = không đọc được tệp mật khẩu ({ $arquivo }); không có gì bị ghi đè
 
 # pt: a pasta da coleção não está no lugar
 # tr: thư mục bộ sưu tập không còn ở đúng chỗ
@@ -3239,6 +3247,10 @@ t-199162d3 = Khởi động cùng Windows
 # pt: não achei {nome} em {pasta}
 # tr: không tìm thấy {nome} trong {pasta}
 t-1d02b1de = không tìm thấy { $nome } trong { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: quá trình tải xuống đã dừng: suốt một phút không nhận được gì
+t-1fb08718 = quá trình tải xuống đã dừng: suốt một phút không nhận được gì
 
 # pt: Playlist importada
 # tr: Đã nhập playlist
@@ -3928,6 +3940,10 @@ t-f9f2cc02 = Trình duyệt
 # tr: không rõ
 t-bcb5cbed = không rõ
 
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: địa chỉ trỏ tới mạng nội bộ, còn ứng dụng chỉ tải xuống từ internet
+t-104ec540 = địa chỉ trỏ tới mạng nội bộ, còn ứng dụng chỉ tải xuống từ internet
+
 # pt: nenhum plugin cuida desse link
 # tr: không plugin nào xử lý liên kết này
 t-883044d9 = không plugin nào xử lý liên kết này
@@ -4064,6 +4080,78 @@ t-8feeabc5 = không có bài đọc được
 # tr: album ngoài bộ sưu tập
 t-1a1bc7a6 = album ngoài bộ sưu tập
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: bản sẽ giữ lại bị hỏng: {a0}
+t-63af2b14 = bản sẽ giữ lại bị hỏng: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: tệp nằm ngoài các thư mục của bộ sưu tập
+t-ef004b3c = tệp nằm ngoài các thư mục của bộ sưu tập
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} vẫn còn trong thùng rác của ứng dụng: {e}
+t-7bccf2f5 = { $a0 } vẫn còn trong thùng rác của ứng dụng: { $e }
+
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Đầu ra không được nằm trong bộ sưu tập, và bộ sưu tập cũng không được nằm trong đầu ra
+t-0add6053 = Đầu ra không được nằm trong bộ sưu tập, và bộ sưu tập cũng không được nằm trong đầu ra
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Đầu ra không được chung thư mục với các tệp đã sẵn sàng cho điện thoại
+t-f0dfdf66 = Đầu ra không được chung thư mục với các tệp đã sẵn sàng cho điện thoại
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Đầu ra không được nằm trong thư mục Tải xuống: pipeline sẽ lấy nhầm các bản sao
+t-7cf638f5 = Đầu ra không được nằm trong thư mục Tải xuống: pipeline sẽ lấy nhầm các bản sao
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Chỉ chọn thư mục cho nhạc: thư mục này còn có những thứ khác của bạn
+t-5deedb91 = Chỉ chọn thư mục cho nhạc: thư mục này còn có những thứ khác của bạn
+
+# pt: Faixas convertidas: {n}
+# tr: Bài đã chuyển đổi: {n}
+t-6153e4f3 = Bài đã chuyển đổi: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Bài đã chuyển đổi: {n}. Lỗi: {f}
+t-58b9b8c8 = Bài đã chuyển đổi: { $n }. Lỗi: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Chưa chuyển đổi: {n}. {k}: {m}
+t-10af62e0 = Chưa chuyển đổi: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows không cho ghi vào thư mục này
+t-e7c5a970 = Windows không cho ghi vào thư mục này
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Một đầu ra khác đang dùng thư mục này, hoặc một thư mục nằm trong nó
+t-a298aac7 = Một đầu ra khác đang dùng thư mục này, hoặc một thư mục nằm trong nó
+
+# pt: Saída {p}
+# tr: Đầu ra {p}
+t-bde1e528 = Đầu ra { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Đầu ra {p}: đang tạm dừng chuyển đổi
+t-e619759a = Đầu ra { $p }: đang tạm dừng chuyển đổi
+
+# pt: a pasta da saída não está no lugar
+# tr: thư mục đầu ra không còn ở đúng chỗ
+t-e27a4f52 = thư mục đầu ra không còn ở đúng chỗ
+
+# pt: a saída não existe mais
+# tr: đầu ra không còn tồn tại
+t-cc9dfb08 = đầu ra không còn tồn tại
+
+# pt: erro inesperado
+# tr: lỗi không xác định
+t-7f8b754b = lỗi không xác định
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: ổ đĩa của đầu ra hết dung lượng: hãy giải phóng và tiếp tục
+t-0e661c1a = ổ đĩa của đầu ra hết dung lượng: hãy giải phóng và tiếp tục
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: khóa API không hợp lệ: kiểm tra tại last.fm/api/accounts
 t-52a2e9b4 = khóa API không hợp lệ: kiểm tra tại last.fm/api/accounts
@@ -4080,6 +4168,14 @@ t-28c1e3da = quyền truy cập trên Last.fm đã bị thu hồi: hãy đăng n
 # tr: token không còn hiệu lực: dán token mới
 t-bf1cda3d = token không còn hiệu lực: dán token mới
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Liên kết này không phải của danh sách phát YouTube hay YouTube Music.
+t-88b728aa = Liên kết này không phải của danh sách phát YouTube hay YouTube Music.
+
+# pt: Playlist do YouTube
+# tr: Danh sách phát YouTube
+t-ad993cc1 = Danh sách phát YouTube
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: bài này không còn trong bộ sưu tập của PC
 t-5ef1cd09 = bài này không còn trong bộ sưu tập của PC
@@ -4087,6 +4183,86 @@ t-5ef1cd09 = bài này không còn trong bộ sưu tập của PC
 # pt: o arquivo não está acessível no PC (o disco está ligado?)
 # tr: không truy cập được tệp trên PC (ổ đĩa đã kết nối chưa?)
 t-be04580d = không truy cập được tệp trên PC (ổ đĩa đã kết nối chưa?)
+
+# pt: Desligado
+# tr: Tắt
+t-e7641a39 = Tắt
+
+# pt: PC parado
+# tr: Máy rảnh
+t-dd578097 = Máy rảnh
+
+# pt: Toda semana
+# tr: Mỗi tuần
+t-7ac55976 = Mỗi tuần
+
+# pt: Todo dia
+# tr: Mỗi ngày
+t-04757f63 = Mỗi ngày
+
+# pt: Capa
+# tr: Ảnh bìa
+t-374f724e = Ảnh bìa
+
+# pt: Número
+# tr: Số
+t-c03a9d65 = Số
+
+# pt: Dados e metadados
+# tr: Dữ liệu và siêu dữ liệu
+t-6e0ba2fb = Dữ liệu và siêu dữ liệu
+
+# pt: Letras
+# tr: Lời bài hát
+t-9fba25b8 = Lời bài hát
+
+# pt: Versões melhores
+# tr: Phiên bản tốt hơn
+t-e16347fa = Phiên bản tốt hơn
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: ảnh bìa gợi ý không phải JPEG hay PNG
+t-301e9a89 = ảnh bìa gợi ý không phải JPEG hay PNG
+
+# pt: a capa sugerida sumiu
+# tr: ảnh bìa gợi ý đã biến mất
+t-e1887942 = ảnh bìa gợi ý đã biến mất
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: phiên bản cũ không còn trong _substituidos
+t-966c1ec1 = phiên bản cũ không còn trong _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: phiên bản trước đã quay lại; phiên bản mới nằm trong _substituidos
+t-bb4b9e23 = phiên bản trước đã quay lại; phiên bản mới nằm trong _substituidos
+
+# pt: este resultado não existe mais
+# tr: kết quả này không còn nữa
+t-bda4352c = kết quả này không còn nữa
+
+# pt: letra guardada
+# tr: lời bài hát đã lưu
+t-41c5a99a = lời bài hát đã lưu
+
+# pt: ligue a esteira para trocar a versão
+# tr: bật dây chuyền để đổi phiên bản
+t-e6baf56e = bật dây chuyền để đổi phiên bản
+
+# pt: o pedido da troca não existe mais
+# tr: yêu cầu đổi không còn nữa
+t-97dc6e2e = yêu cầu đổi không còn nữa
+
+# pt: troca cancelada antes de chegar
+# tr: đã hủy đổi trước khi kịp về
+t-9ea78836 = đã hủy đổi trước khi kịp về
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: đổi do dây chuyền yêu cầu ({plugin})
+t-7bf26dde = đổi do dây chuyền yêu cầu ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: đã ghi {n} trường
+t-cc51d545 = đã ghi { $n } trường
 
 # pt: Nada para desfazer
 # tr: Không có gì để hoàn tác
@@ -4252,6 +4428,10 @@ t-3596dbcb = quá nhiều lần thử; chờ vài phút
 # tr: Không tạo được danh sách Yêu thích: {e}
 t-17cdc99a = Không tạo được danh sách Yêu thích: { $e }
 
+# pt: Trazer do YouTube
+# tr: Nhập từ YouTube
+t-2b6085f9 = Nhập từ YouTube
+
 # pt:  · até {a0}
 # tr:  · tối đa {a0}
 t-777806b4 = {""} · tối đa { $a0 }
@@ -4259,6 +4439,10 @@ t-777806b4 = {""} · tối đa { $a0 }
 # pt:  · tira o que não toca há {a0} meses
 # tr:  · loại bỏ những bài không phát trong {a0} tháng
 t-48bbdc74 = {""} · loại bỏ những bài không phát trong { $a0 } tháng
+
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Lựa chọn những gì sẽ chuyển sang thiết bị đó cũng sẽ mất, và việc này không thể hoàn tác. Để đưa lại, bạn phải ghép đôi lại.
+t-0b924664 = Lựa chọn những gì sẽ chuyển sang thiết bị đó cũng sẽ mất, và việc này không thể hoàn tác. Để đưa lại, bạn phải ghép đôi lại.
 
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: Lựa chọn đã đổi trên điện thoại khi bạn đang chỉnh sửa. Tôi đã gộp cả hai: hãy kiểm tra và lưu lại.
@@ -4287,6 +4471,14 @@ t-bd594bdf = Mã mới: mã QR trước đó đã hết hiệu lực
 # pt: Domingo
 # tr: Chủ nhật
 t-1a02da56 = Chủ nhật
+
+# pt: Esquecer
+# tr: Quên
+t-b824faf4 = Quên
+
+# pt: Esquecer {nome}?
+# tr: Quên {nome}?
+t-4dc752d8 = Quên { $nome }?
 
 # pt: Favoritas
 # tr: Yêu thích
@@ -4348,6 +4540,22 @@ t-784caf2d = Titãs
 # tr: Tất cả những gì Pipeline đã chuẩn bị
 t-c8f3c1a9 = Tất cả những gì Pipeline đã chuẩn bị
 
+# pt: aparelho
+# tr: thiết bị
+t-4754c577 = thiết bị
+
+# pt: aparelho revogado
+# tr: thiết bị đã bị thu hồi
+t-17f1017e = thiết bị đã bị thu hồi
+
+# pt: aparelhos
+# tr: thiết bị
+t-4e72254c = thiết bị
+
+# pt: aparelhos revogados
+# tr: thiết bị đã bị thu hồi
+t-ac165424 = thiết bị đã bị thu hồi
+
 # pt: artista
 # tr: nghệ sĩ
 t-7e24d0ad = nghệ sĩ
@@ -4396,6 +4604,10 @@ t-0eed86c8 = playlist
 # tr: {a0} và {ultimo}
 t-2c047b51 = { $a0 } và { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: Đã bỏ {a0} khỏi danh sách
+t-f7397cbc = Đã bỏ { $a0 } khỏi danh sách
+
 # pt: {a0} permitido
 # tr: {a0} đã được cho phép
 t-21ef7855 = { $a0 } đã được cho phép
@@ -4411,10 +4623,6 @@ t-96b458fa = { $a0 } đã bị từ chối
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} đã bị thu hồi: kết nối đã ngắt và không còn gì được truyền qua
 t-e2dcff5b = { $a0 } đã bị thu hồi: kết nối đã ngắt và không còn gì được truyền qua
-
-# pt: {a0} saiu da lista
-# tr: {a0} đã rời khỏi danh sách
-t-f968f0ec = { $a0 } đã rời khỏi danh sách
 
 # pt: álbum
 # tr: album
@@ -4844,9 +5052,9 @@ t-5b24e19a = Nhập từ Spotify
 # tr: Hướng dẫn
 t-862a694f = Hướng dẫn
 
-# pt: Verificador
-# tr: Trình kiểm tra
-t-aafd9c75 = Trình kiểm tra
+# pt: Verificações
+# tr: Kiểm tra
+t-cbf8ea2e = Kiểm tra
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedia và Wikimedia Commons
@@ -4927,6 +5135,10 @@ t-e5ac3781 = Album
 # pt: “{nome}” fora da fila
 # tr: “{nome}” đã được gỡ khỏi danh sách chờ
 t-e3f73788 = “{ $nome }” đã được gỡ khỏi danh sách chờ
+
+# pt: Sincronizada
+# tr: Đồng bộ
+t-31adee86 = Đồng bộ
 
 # pt: Adicionar à fila
 # tr: Thêm vào danh sách chờ
@@ -5076,13 +5288,29 @@ t-a62f1404 = Bạn sẽ được báo khi { $nome } ra đĩa mới
 # tr: Hãy sao chép liên kết của một bài hát hoặc album rồi thử lại
 t-2d471a7d = Hãy sao chép liên kết của một bài hát hoặc album rồi thử lại
 
+# pt: Lendo a playlist…
+# tr: Đang đọc danh sách phát…
+t-c9845b64 = Đang đọc danh sách phát…
+
 # pt: Link recebido: vendo que música é
 # tr: Đã nhận liên kết: đang xem đó là nhạc gì
 t-e21f9ed5 = Đã nhận liên kết: đang xem đó là nhạc gì
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Không đọc được danh sách phát này: {e}
+t-047339fc = Không đọc được danh sách phát này: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Không lưu được: {e}
 t-7dc8589a = Không lưu được: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Đang yêu cầu các bài trong danh sách phát
+t-190a10d0 = Đang yêu cầu các bài trong danh sách phát
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Đang yêu cầu {a0} bài trong danh sách phát
+t-58dd8b0d = Đang yêu cầu { $a0 } bài trong danh sách phát
 
 # pt: disco novo
 # tr: đĩa mới
@@ -5108,13 +5336,9 @@ t-aec9aa37 = Pipeline đang tắt
 # tr: Pipeline không phản hồi; hãy thử lại
 t-a057f85d = Pipeline không phản hồi; hãy thử lại
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
-t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Đã kiểm tra {a0}: {a1} FLAC giả và {a2} đáng ngờ
-t-1caa78dd = Đã kiểm tra { $a0 }: { $a1 } FLAC giả và { $a2 } đáng ngờ
+# pt: Arquivo danificado
+# tr: Tệp bị hỏng
+t-85dc69e2 = Tệp bị hỏng
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Đã yêu cầu pipeline: theo dõi ở màn hình Pipeline
@@ -5124,17 +5348,17 @@ t-5f7d0da0 = Đã yêu cầu pipeline: theo dõi ở màn hình Pipeline
 # tr: Đã sao chép danh sách: {a0}
 t-fa9d666e = Đã sao chép danh sách: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Bộ sưu tập không có nhạc lossless để kiểm tra
-t-fd5ae2ef = Bộ sưu tập không có nhạc lossless để kiểm tra
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek chưa được kết nối
-t-b5f3f334 = Soulseek chưa được kết nối
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Chưa bật plugin tải xuống và Soulseek chưa kết nối
+t-f560d72f = Chưa bật plugin tải xuống và Soulseek chưa kết nối
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Đang tìm bản lossless thật của {a0}: bản cũ chỉ bị thay khi bản mới về và qua kiểm tra (theo dõi ở màn hình Pipeline)
 t-213d6c56 = Đang tìm bản lossless thật của { $a0 }: bản cũ chỉ bị thay khi bản mới về và qua kiểm tra (theo dõi ở màn hình Pipeline)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Đang tìm bản không mất dữ liệu của {a0}: bản mới sẽ vào bộ sưu tập, còn tệp của bạn vẫn ở nguyên chỗ cũ
+t-81add93e = Đang tìm bản không mất dữ liệu của { $a0 }: bản mới sẽ vào bộ sưu tập, còn tệp của bạn vẫn ở nguyên chỗ cũ
 
 # pt: arquivo
 # tr: tệp
@@ -5147,10 +5371,6 @@ t-61f3db8d = tệp
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: đang mở tìm kiếm Soulseek để bạn chọn
 t-038cef45 = { $falta }: đang mở tìm kiếm Soulseek để bạn chọn
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: hãy bật pipeline và kết nối với Soulseek
-t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 bộ lọc, chính xác
@@ -5876,6 +6096,10 @@ t-64f5b4f2 = Không tìm thấy audiophile.exe cạnh ứng dụng để chạy 
 # tr: Không lưu được cài đặt: {e}
 t-c467f777 = Không lưu được cài đặt: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek chưa được kết nối
+t-b5f3f334 = Soulseek chưa được kết nối
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Hồ sơ “{nome}” không chạy được: {e}
 t-0212dc0f = Hồ sơ “{ $nome }” không chạy được: { $e }
@@ -5932,6 +6156,10 @@ t-8f48f994 = Xem lại tất cả
 # tr: Đã bỏ các bản xem xét: các tệp giữ nguyên như hiện tại
 t-6750deae = Đã bỏ các bản xem xét: các tệp giữ nguyên như hiện tại
 
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Đã xóa đầu ra khỏi danh sách. Các tệp vẫn ở trong thư mục
+t-237fa683 = Đã xóa đầu ra khỏi danh sách. Các tệp vẫn ở trong thư mục
+
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Chỉ những mục đang chờ bạn. Danh sách mong muốn, cách ly và bộ sưu tập của bạn vẫn giữ nguyên.
 t-868c64c8 = Chỉ những mục đang chờ bạn. Danh sách mong muốn, cách ly và bộ sưu tập của bạn vẫn giữ nguyên.
@@ -5943,6 +6171,10 @@ t-f5e31faa = Tất cả
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
 t-f6679fc1 = Chuyển vào wishlist: pipeline sẽ thử lại theo định kỳ
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: hãy bật pipeline và kết nối với Soulseek
+t-10adb368 = { $falta }: hãy bật pipeline và kết nối với Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Tìm kiếm cứ quay mãi mà không ra kết quả nào
@@ -5971,6 +6203,10 @@ t-a980b525 = Viết theo cách của bạn
 # pt: Não deu para abrir a pasta
 # tr: Không mở được thư mục
 t-7cd22b2c = Không mở được thư mục
+
+# pt: Não deu para desfazer: {e}
+# tr: Không thể hoàn tác: {e}
+t-8660cf8b = Không thể hoàn tác: { $e }
 
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Chưa gửi: trong báo cáo còn sót thông tin cá nhân ({o}). Hãy tắt dữ liệu ẩn danh rồi thử lại.
@@ -6024,6 +6260,10 @@ t-b8f0b1c3 = Điều này sẽ giúp ích như thế nào?
 # tr: Đã nhận, cảm ơn bạn. Số báo cáo của bạn là {n}; bạn có thể theo dõi tiến độ trong mục Báo cáo của bạn.
 t-c8464b05 = Đã nhận, cảm ơn bạn. Số báo cáo của bạn là { $n }; bạn có thể theo dõi tiến độ trong mục Báo cáo của bạn.
 
+# pt: Relato fora da lista
+# tr: Đã bỏ báo cáo khỏi danh sách
+t-9c0e54ec = Đã bỏ báo cáo khỏi danh sách
+
 # pt: Relato salvo
 # tr: Đã lưu báo cáo
 t-3540c281 = Đã lưu báo cáo
@@ -6076,33 +6316,17 @@ t-855da0be = "Bổ sung danh sách đĩa nhạc" trong menu của nghệ sĩ s�
 # tr: Toàn bộ bộ sưu tập PC hiện trên điện thoại và phát ngay, không cần tải trước. Ở nhà sẽ dùng tệp gốc; ở ngoài, dùng bản nhẹ.
 t-5d2e827c = Toàn bộ bộ sưu tập PC hiện trên điện thoại và phát ngay, không cần tải trước. Ở nhà sẽ dùng tệp gốc; ở ngoài, dùng bản nhẹ.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: Tài khoản đã đăng nhập, nhưng không ai trả lời tìm kiếm thử. Hãy xem điều gì có thể đang cản trở.
-t-5a5f65a9 = Tài khoản đã đăng nhập, nhưng không ai trả lời tìm kiếm thử. Hãy xem điều gì có thể đang cản trở.
+# pt: A coleção tem {n}.
+# tr: Bộ sưu tập có {n}.
+t-3b2363be = Bộ sưu tập có { $n }.
 
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: Tài khoản đã đăng nhập. Còn lại là xem mạng có trả lời các tìm kiếm không.
-t-9b73f133 = Tài khoản đã đăng nhập. Còn lại là xem mạng có trả lời các tìm kiếm không.
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: Thư mục bộ sưu tập được chia sẻ tự động. Trên Soulseek, mỗi người chia sẻ những gì mình có.
+t-5a8aa9bd = Thư mục bộ sưu tập được chia sẻ tự động. Trên Soulseek, mỗi người chia sẻ những gì mình có.
 
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: Tài khoản đã được lưu. Còn lại là kết nối và xem mạng có trả lời không.
-t-d5f93e74 = Tài khoản đã được lưu. Còn lại là kết nối và xem mạng có trả lời không.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: Thư mục đã được chọn. Ứng dụng vẫn cần đọc các tệp trong đó.
-t-05cfb0bc = Thư mục đã được chọn. Ứng dụng vẫn cần đọc các tệp trong đó.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: Hiện thư mục còn trống, và không sao: những gì bạn tải về sẽ nằm trong đó và được chia sẻ. Trên Soulseek, mỗi người chia sẻ những gì mình có.
-t-af995304 = Hiện thư mục còn trống, và không sao: những gì bạn tải về sẽ nằm trong đó và được chia sẻ. Trên Soulseek, mỗi người chia sẻ những gì mình có.
-
-# pt: A rede respondeu às suas buscas.
-# tr: Mạng đã trả lời các tìm kiếm của bạn.
-t-5d84ee08 = Mạng đã trả lời các tìm kiếm của bạn.
-
-# pt: Agora não
-# tr: Để sau
-t-800b43bc = Để sau
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: Thư mục trống. Hãy tải bài đầu tiên qua plugin hoặc Soulseek.
+t-617cf86e = Thư mục trống. Hãy tải bài đầu tiên qua plugin hoặc Soulseek.
 
 # pt: Amei, na sua biblioteca
 # tr: Đã yêu thích, trong thư viện của bạn
@@ -6116,6 +6340,10 @@ t-fb833f42 = 200 bài nghe nhiều nhất và các bài “Đã thích” đư�
 # tr: Bài nghe nhiều nhất và bài “Đã yêu thích” đã được giữ trên điện thoại
 t-e14129e9 = Bài nghe nhiều nhất và bài “Đã yêu thích” đã được giữ trên điện thoại
 
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: Khi có nhạc trong bộ sưu tập, chỉ cần phát.
+t-c33c30c9 = Khi có nhạc trong bộ sưu tập, chỉ cần phát.
+
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: Đang tải. Trên Soulseek, có thể phải chờ đến lượt trong hàng đợi của người kia.
 t-3e0ebbfe = Đang tải. Trên Soulseek, có thể phải chờ đến lượt trong hàng đợi của người kia.
@@ -6128,17 +6356,17 @@ t-44127798 = Tải ứng dụng
 # tr: Lấy gợi ý
 t-1c12756c = Lấy gợi ý
 
-# pt: Buscar outra
-# tr: Tìm cái khác
-t-336b51d0 = Tìm cái khác
-
 # pt: Buscar uma música
 # tr: Tìm một bài hát
 t-f482b982 = Tìm một bài hát
 
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: Đã tới! Pipeline chờ khoảng 2 phút, phòng khi có thêm từ cùng thư mục, rồi sắp xếp mọi thứ.
-t-0b7338bd = Đã tới! Pipeline chờ khoảng 2 phút, phòng khi có thêm từ cùng thư mục, rồi sắp xếp mọi thứ.
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Tìm một bài và tải một kết quả. Bài đó tự vào bộ sưu tập.
+t-fa3c10dd = Tìm một bài và tải một kết quả. Bài đó tự vào bộ sưu tập.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: Đã tới! Pipeline chờ khoảng 2 phút rồi đưa vào bộ sưu tập.
+t-799f8207 = Đã tới! Pipeline chờ khoảng 2 phút rồi đưa vào bộ sưu tập.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Đã đến. Pipeline đang sắp xếp lại.
@@ -6204,33 +6432,21 @@ t-f9775371 = Nó tìm những gì bạn yêu cầu (trang của liên kết, plu
 # tr: Trong “Chẩn đoán kết nối” trên điện thoại, bạn xem được nhạc đến qua đường nào và tháng này đã dùng bao nhiêu dữ liệu.
 t-80dfac8e = Trong “Chẩn đoán kết nối” trên điện thoại, bạn xem được nhạc đến qua đường nào và tháng này đã dùng bao nhiêu dữ liệu.
 
-# pt: Entrando na rede…
-# tr: Đang vào mạng…
-t-bfeeed51 = Đang vào mạng…
+# pt: Entrando no Soulseek…
+# tr: Đang đăng nhập Soulseek…
+t-62fab41c = Đang đăng nhập Soulseek…
 
 # pt: Equalizador
 # tr: Bộ cân bằng âm
 t-cfd3613c = Bộ cân bằng âm
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: Chọn thư mục bộ sưu tập, dù còn trống: nó tự được chia sẻ, và người khác chỉ thấy nhạc cùng những gì đi kèm album (lời bài hát, ảnh bìa, sách nhỏ).
-t-e307120a = Chọn thư mục bộ sưu tập, dù còn trống: nó tự được chia sẻ, và người khác chỉ thấy nhạc cùng những gì đi kèm album (lời bài hát, ảnh bìa, sách nhỏ).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: Chọn nơi bắt đầu. Plugin là một tệp bạn cài trong Cài đặt; Soulseek chỉ cần tên và mật khẩu.
-t-48deb86a = Chọn nơi bắt đầu. Plugin là một tệp bạn cài trong Cài đặt; Soulseek chỉ cần tên và mật khẩu.
-
-# pt: Escolher a pasta da coleção
-# tr: Chọn thư mục bộ sưu tập
-t-77696d25 = Chọn thư mục bộ sưu tập
+# pt: Escolher a pasta
+# tr: Chọn thư mục
+t-913d3e84 = Chọn thư mục
 
 # pt: Escolher outra
 # tr: Chọn cái khác
 t-796759a5 = Chọn cái khác
-
-# pt: Escolher uma pasta
-# tr: Chọn thư mục
-t-32d290e2 = Chọn thư mục
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: Thống kê: biểu tượng cột ở đầu cửa sổ
@@ -6244,13 +6460,17 @@ t-d830bd91 = FLAC giữ toàn bộ âm thanh và chiếm nhiều dung lượng h
 # tr: Cài một plugin
 t-8cb7d3d2 = Cài một plugin
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: Đã có trong bộ sưu tập của bạn. Hãy nghe: bước được đánh dấu giữa bài hát.
-t-ce95f941 = Đã có trong bộ sưu tập của bạn. Hãy nghe: bước được đánh dấu giữa bài hát.
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Cài ứng dụng trên Android và chạm Ghép đôi. Ứng dụng phát toàn bộ bộ sưu tập của PC, không cần tải.
+t-7842e979 = Cài ứng dụng trên Android và chạm Ghép đôi. Ứng dụng phát toàn bộ bộ sưu tập của PC, không cần tải.
 
-# pt: Lendo as pastas compartilhadas…
-# tr: Đang đọc các thư mục chia sẻ…
-t-b031d77b = Đang đọc các thư mục chia sẻ…
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Đã phát rồi. Toàn bộ bộ sưu tập của bạn nằm ở thanh bên.
+t-a0f85654 = Đã phát rồi. Toàn bộ bộ sưu tập của bạn nằm ở thanh bên.
+
+# pt: Lendo a pasta…
+# tr: Đang đọc thư mục…
+t-d7ebe06b = Đang đọc thư mục…
 
 # pt: Ler de novo
 # tr: Đọc lại
@@ -6264,9 +6484,9 @@ t-32b0f706 = Lời bài hát và hàng đợi
 # tr: Bật Pipeline
 t-da75ad7c = Bật Pipeline
 
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: Đang gửi đến điện thoại: {la} trên {vao} bài hát.
-t-3ef37cb5 = Đang gửi đến điện thoại: { $la } trên { $vao } bài hát.
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Bật Pipeline: nó sẽ đưa những gì bạn tải vào bộ sưu tập.
+t-d143d446 = Bật Pipeline: nó sẽ đưa những gì bạn tải vào bộ sưu tập.
 
 # pt: Modo offline
 # tr: Chế độ ngoại tuyến
@@ -6280,37 +6500,21 @@ t-87d6fec9 = Bài hát yêu thích
 # tr: Trên Spotify, nhạc nằm trên máy chủ của họ. Ở đây nhạc là của bạn: các tệp trên máy tính của bạn.
 t-fcd2c529 = Trên Spotify, nhạc nằm trên máy chủ của họ. Ở đây nhạc là của bạn: các tệp trên máy tính của bạn.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: Trên điện thoại Android, mở github.com/Alamuto/audiophile-releases, tải tệp .apk và cài đặt. Sau đó, trong ứng dụng, nhấn Ghép nối và hướng camera vào mã hiển thị ở đây.
-t-12b8a942 = Trên điện thoại Android, mở github.com/Alamuto/audiophile-releases, tải tệp .apk và cài đặt. Sau đó, trong ứng dụng, nhấn Ghép nối và hướng camera vào mã hiển thị ở đây.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Cuối cùng, nó chuẩn bị bản sao sẽ gửi đến điện thoại. Nếu cần bạn, yêu cầu sẽ hiện ở "Đang chờ bạn".
 t-b6925e21 = Cuối cùng, nó chuẩn bị bản sao sẽ gửi đến điện thoại. Nếu cần bạn, yêu cầu sẽ hiện ở "Đang chờ bạn".
 
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: Không tìm thấy thư mục {p}. Nếu nó nằm trên USB hoặc ổ cứng ngoài, hãy cắm vào và quét lại. Nếu đã chuyển chỗ, hãy chọn lại.
-t-c3603a1c = Không tìm thấy thư mục { $p }. Nếu nó nằm trên USB hoặc ổ cứng ngoài, hãy cắm vào và quét lại. Nếu đã chuyển chỗ, hãy chọn lại.
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: Không tìm thấy thư mục {p}. Kết nối ổ đĩa rồi đọc lại, hoặc chọn thư mục khác.
+t-9d37900f = Không tìm thấy thư mục { $p }. Kết nối ổ đĩa rồi đọc lại, hoặc chọn thư mục khác.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Không tìm thấy? Thử chỉ tên nghệ sĩ, hoặc một phần tên bài. Trong Wishlist, ứng dụng sẽ lặp lại tìm kiếm cho bạn thỉnh thoảng.
 t-ddb02b96 = Không tìm thấy? Thử chỉ tên nghệ sĩ, hoặc một phần tên bài. Trong Wishlist, ứng dụng sẽ lặp lại tìm kiếm cho bạn thỉnh thoảng.
 
-# pt: Não preciso agora
-# tr: Chưa cần
-t-5a4239ab = Chưa cần
-
-# pt: Não quero baixar músicas
-# tr: Tôi không muốn tải nhạc
-t-6576c4b0 = Tôi không muốn tải nhạc
-
 # pt: Não uso celular
 # tr: Tôi không dùng điện thoại
 t-1ce798cb = Tôi không dùng điện thoại
-
-# pt: Não uso o Spotify
-# tr: Tôi không dùng Spotify
-t-340d1b3e = Tôi không dùng Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Khám phá phát các đoạn nhạc bạn đã có nhưng hầu như không nghe.
@@ -6324,17 +6528,13 @@ t-1d28b035 = PC cần bật và Audiophile đang mở. Khi ứng dụng mở, m�
 # tr: PC tìm, tải, sắp xếp và phát. Điện thoại phát bộ sưu tập của PC qua mạng và giữ các bài bạn nghe nhiều nhất.
 t-174815b3 = PC tìm, tải, sắp xếp và phát. Điện thoại phát bộ sưu tập của PC qua mạng và giữ các bài bạn nghe nhiều nhất.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek đang ngắt kết nối. Hãy kết nối để có thể tìm kiếm.
-t-26444cf6 = Soulseek đang ngắt kết nối. Hãy kết nối để có thể tìm kiếm.
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek đã ngắt kết nối. Kết nối để tìm kiếm.
+t-f9983ef6 = Soulseek đã ngắt kết nối. Kết nối để tìm kiếm.
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek từ chối đăng nhập: {m}
 t-63bb9cac = Soulseek từ chối đăng nhập: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: Tệp đã tới. Xem những gì đến rồi nhấn "Đưa vào Audiophile".
-t-31904d5d = Tệp đã tới. Xem những gì đến rồi nhấn "Đưa vào Audiophile".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: Điện thoại tự tìm PC trên mọi mạng, không cần mở cổng trên router. Những gì đã tải về phát được cả khi không có mạng.
@@ -6348,10 +6548,6 @@ t-c4207f0d = Điện thoại điều khiển những gì đang phát trên PC
 # tr: Điện thoại khi ở ngoài nhà
 t-fba5769f = Điện thoại khi ở ngoài nhà
 
-# pt: O celular já terminou uma sincronização.
-# tr: Điện thoại đã đồng bộ xong.
-t-5cb4ba1f = Điện thoại đã đồng bộ xong.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: Tên tài khoản của bạn là công khai. Người khác chỉ thấy các bản nhạc bạn chia sẻ và những gì đi kèm đĩa (lời bài hát, bìa, tờ hướng dẫn).
 t-c2d43e1b = Tên tài khoản của bạn là công khai. Người khác chỉ thấy các bản nhạc bạn chia sẻ và những gì đi kèm đĩa (lời bài hát, bìa, tờ hướng dẫn).
@@ -6360,45 +6556,41 @@ t-c2d43e1b = Tên tài khoản của bạn là công khai. Người khác chỉ 
 # tr: Pipeline làm gì
 t-ec81ed7a = Pipeline làm gì
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: Những gì thiếu sẽ được đánh dấu trong danh sách phát, và “Tải phần còn thiếu” sẽ yêu cầu tất cả cùng lúc.
+t-eff7767a = Những gì thiếu sẽ được đánh dấu trong danh sách phát, và “Tải phần còn thiếu” sẽ yêu cầu tất cả cùng lúc.
+
 # pt: O que são os plugins
 # tr: Plugin là gì
 t-5ef8dcf5 = Plugin là gì
-
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: Những gì bạn mang từ Spotify đã có ở đây.
-t-9f543fd6 = Những gì bạn mang từ Spotify đã có ở đây.
 
 # pt: O que é o Soulseek
 # tr: Soulseek là gì
 t-b1149a2f = Soulseek là gì
 
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài khoản: tìm kiếm có thể trả về rỗng.
-t-ff18263a = Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài khoản: tìm kiếm có thể trả về rỗng.
-
 # pt: Os botões na barra de baixo
 # tr: Các nút ở thanh dưới
 t-e7fffd3f = Các nút ở thanh dưới
+
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Plugin tìm kiếm ở nơi khác. Ứng dụng không kèm theo plugin nào: chỉ cài plugin của người bạn tin tưởng.
+t-853e3731 = Plugin tìm kiếm ở nơi khác. Ứng dụng không kèm theo plugin nào: chỉ cài plugin của người bạn tin tưởng.
 
 # pt: Ouvir no celular sem baixar
 # tr: Nghe trên điện thoại mà không cần tải
 t-dcb892e7 = Nghe trên điện thoại mà không cần tải
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: Đã ghép nối. Bây giờ, trên điện thoại, chạm Đồng bộ ngay.
-t-84c4905a = Đã ghép nối. Bây giờ, trên điện thoại, chạm Đồng bộ ngay.
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Sau khi ghép đôi, điện thoại phát toàn bộ bộ sưu tập của PC, ở nhà hay ở ngoài, mà không cần tải trước.
+t-bf69f401 = Sau khi ghép đôi, điện thoại phát toàn bộ bộ sưu tập của PC, ở nhà hay ở ngoài, mà không cần tải trước.
 
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: Đã ghép đôi. Chưa có nhạc để gửi: khi có bản nhạc nào, điện thoại sẽ tự nhận được trong lần đồng bộ tiếp theo.
-t-41fa01f3 = Đã ghép đôi. Chưa có nhạc để gửi: khi có bản nhạc nào, điện thoại sẽ tự nhận được trong lần đồng bộ tiếp theo.
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Đã ghép đôi. Trên điện thoại, chạm vào bất kỳ bài nào: nó đến từ PC ngay lập tức.
+t-daceb3e7 = Đã ghép đôi. Trên điện thoại, chạm vào bất kỳ bài nào: nó đến từ PC ngay lập tức.
 
 # pt: Parear o celular
 # tr: Ghép nối điện thoại
 t-562ffa57 = Ghép nối điện thoại
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Đang hỏi mạng: có thể mất tới 30 giây.
-t-ec4aa2f1 = Đang hỏi mạng: có thể mất tới 30 giây.
 
 # pt: Playlists, na barra lateral
 # tr: Danh sách phát, trong thanh bên
@@ -6407,18 +6599,6 @@ t-1c670dc6 = Danh sách phát, trong thanh bên
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: Vì vậy cùng một tìm kiếm thay đổi từ ngày này sang ngày khác, và một lần tải có thể chờ đến lượt hoặc dừng nếu người đó tắt máy tính.
 t-c2bc0e3d = Vì vậy cùng một tìm kiếm thay đổi từ ngày này sang ngày khác, và một lần tải có thể chờ đến lượt hoặc dừng nếu người đó tắt máy tính.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: Trước tiên hãy chọn nguồn nhạc ở bước 2.
-t-42bba1ea = Trước tiên hãy chọn nguồn nhạc ở bước 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: Trước hết hãy bật Pipeline: nó sắp xếp những gì đến và đưa vào bộ sưu tập của bạn.
-t-1c8d741f = Trước hết hãy bật Pipeline: nó sắp xếp những gì đến và đưa vào bộ sưu tập của bạn.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: Tìm một bài hát bạn thích rồi tải một trong các kết quả. Chưa có ý tưởng? Thử The Slip của Nine Inch Nails: chính ban nhạc đã phát hành album miễn phí.
-t-63dedd6a = Tìm một bài hát bạn thích rồi tải một trong các kết quả. Chưa có ý tưởng? Thử The Slip của Nine Inch Nails: chính ban nhạc đã phát hành album miễn phí.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: Khi hai mạng không cho kết nối trực tiếp, nhạc đi qua một máy chủ relay, được mã hóa, tối đa 96 kbps. Khi đó các bài đã tải phải chờ đường trực tiếp.
@@ -6436,6 +6616,10 @@ t-a7a642a0 = Radio bài hát
 # tr: Theo dõi nghệ sĩ
 t-9ff8fa1d = Theo dõi nghệ sĩ
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: Chưa có nhạc? Tải bài đầu tiên qua Soulseek hoặc plugin.
+t-11e1829a = Chưa có nhạc? Tải bài đầu tiên qua Soulseek hoặc plugin.
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6444,25 +6628,29 @@ t-c4768193 = Spotify Connect
 # tr: Đây là các chương trình nhỏ bạn cài trong Cài đặt › Plugin. Mỗi cái làm một việc: tải nhạc, lấy lời bài hát, sửa thông tin hoặc tìm liên kết.
 t-0944958b = Đây là các chương trình nhỏ bạn cài trong Cài đặt › Plugin. Mỗi cái làm một việc: tải nhạc, lấy lời bài hát, sửa thông tin hoặc tìm liên kết.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Chỉ dành cho người dùng Soulseek. Nếu muốn dùng, hãy bắt đầu từ bước 2.
-t-caa796a4 = Chỉ dành cho người dùng Soulseek. Nếu muốn dùng, hãy bắt đầu từ bước 2.
-
 # pt: Tentar agora
 # tr: Thử ngay
 t-66958387 = Thử ngay
-
-# pt: Testar a busca
-# tr: Thử tìm kiếm
-t-c5070567 = Thử tìm kiếm
 
 # pt: Tocar agora
 # tr: Phát ngay
 t-b70ab696 = Phát ngay
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Phát bài đầu tiên. Sau đó chỉ cần nhấp đúp vào bất kỳ bài nào.
+t-8da10541 = Phát bài đầu tiên. Sau đó chỉ cần nhấp đúp vào bất kỳ bài nào.
+
+# pt: Trocar a pasta
+# tr: Đổi thư mục
+t-a02ffebe = Đổi thư mục
+
 # pt: Trocar de conta
 # tr: Đổi tài khoản
 t-ba4ccb02 = Đổi tài khoản
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Mọi thứ bạn tải đều đi qua đây: Pipeline kiểm tra, sửa tên và đưa vào bộ sưu tập.
+t-af8f8d9f = Mọi thứ bạn tải đều đi qua đây: Pipeline kiểm tra, sửa tên và đưa vào bộ sưu tập.
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Một thiết bị muốn tham gia. Kiểm tra tên và cho phép.
@@ -6472,69 +6660,21 @@ t-371b0bf5 = Một thiết bị muốn tham gia. Kiểm tra tên và cho phép.
 # tr: Một yêu cầu đã dừng và cần bạn: xem lý do trong Pipeline.
 t-70106ac6 = Một yêu cầu đã dừng và cần bạn: xem lý do trong Pipeline.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: Một trang web tạo tệp có danh sách của bạn, và ứng dụng tự tìm thấy trong thư mục Downloads.
-t-d7a55e28 = Một trang web tạo tệp có danh sách của bạn, và ứng dụng tự tìm thấy trong thư mục Downloads.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: Một bài hát do ứng dụng tải đã được phát.
-t-d3ac08c1 = Một bài hát do ứng dụng tải đã được phát.
-
 # pt: Usar o Soulseek
 # tr: Dùng Soulseek
 t-896ebd7e = Dùng Soulseek
-
-# pt: Ver a pasta
-# tr: Xem thư mục
-t-8ec7aae6 = Xem thư mục
 
 # pt: Ver na Esteira
 # tr: Xem trong Pipeline
 t-62b50240 = Xem trong Pipeline
 
-# pt: Ver o que atrapalha
-# tr: Xem điều gì đang cản trở
-t-bd9292c8 = Xem điều gì đang cản trở
-
-# pt: Ver o que veio
-# tr: Xem những gì đã đến
-t-fb52a7d3 = Xem những gì đã đến
-
 # pt: Ver os aparelhos
 # tr: Xem các thiết bị
 t-21418bb7 = Xem các thiết bị
 
-# pt: Você compartilha {a0}.
-# tr: Bạn đang chia sẻ {a0}.
-t-8be4fdc3 = Bạn đang chia sẻ { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Bạn đã bỏ qua mục này. Ứng dụng phát các bài bạn đặt trong thư mục bộ sưu tập. Nếu đổi ý, chỉ cần quay lại đây.
-t-5359fd3f = Bạn đã bỏ qua mục này. Ứng dụng phát các bài bạn đặt trong thư mục bộ sưu tập. Nếu đổi ý, chỉ cần quay lại đây.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: Bạn để việc này sau. Khi nào muốn, chỉ cần quay lại đây.
-t-ef6be262 = Bạn để việc này sau. Khi nào muốn, chỉ cần quay lại đây.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: Bạn đã nói rằng chưa cần. Khi nào muốn, chỉ cần quay lại đây.
-t-f6e64587 = Bạn đã nói rằng chưa cần. Khi nào muốn, chỉ cần quay lại đây.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: Bạn đã nói rằng không dùng điện thoại với ứng dụng. Nếu đổi ý, chỉ cần quay lại đây.
-t-60a0ab40 = Bạn đã nói rằng không dùng điện thoại với ứng dụng. Nếu đổi ý, chỉ cần quay lại đây.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: Bạn đã nói là không dùng. Nếu đổi ý, chỉ cần quay lại đây.
-t-6eb45c78 = Bạn đã nói là không dùng. Nếu đổi ý, chỉ cần quay lại đây.
-
-# pt: Você já compartilha músicas.
-# tr: Bạn đã chia sẻ nhạc.
-t-d8c6ac85 = Bạn đã chia sẻ nhạc.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: Bạn đã có một plugin tải nhạc. Soulseek là tùy chọn.
-t-b1116115 = Bạn đã có một plugin tải nhạc. Soulseek là tùy chọn.
+# pt: Você disse que não usa o celular com o app.
+# tr: Bạn nói là không dùng điện thoại với ứng dụng.
+t-70d188d7 = Bạn nói là không dùng điện thoại với ứng dụng.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: Đó là một mạng nơi mọi người trao đổi bộ sưu tập của chính họ. Không có danh mục trung tâm: mỗi kết quả là một tệp trên máy tính của ai đó.
@@ -6833,10 +6973,6 @@ t-6cce1902 = Không lưu được bản sao lưu: { $e }
 # tr: Không xóa được: {e}
 t-7e82dac3 = Không xóa được: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: Không thể hoàn tác: {e}
-t-8660cf8b = Không thể hoàn tác: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Không gộp được các playlist: {e}
 t-d8b561d4 = Không gộp được các playlist: { $e }
@@ -6884,18 +7020,6 @@ t-001f803c = Đổi tên playlist
 # pt: Restaurar
 # tr: Khôi phục
 t-dea9007a = Khôi phục
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Những bài hát có tệp không còn trong bộ sưu tập sẽ bị loại khỏi playlist.
-t-17637725 = Những bài hát có tệp không còn trong bộ sưu tập sẽ bị loại khỏi playlist.
-
-# pt: Tirar
-# tr: Bỏ
-t-02fe62f7 = Bỏ
-
-# pt: Tirar {a0} não encontradas?
-# tr: Bỏ {a0} bài không tìm thấy?
-t-90839286 = Bỏ { $a0 } bài không tìm thấy?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: Đã hoàn tác thay thế: bài hát trở lại thành bài chưa được tìm thấy
@@ -6964,6 +7088,18 @@ t-1c449763 = Audiophile
 # pt: Instalado em {onde}
 # tr: Đã cài đặt trong {onde}
 t-93cd5ffa = Đã cài đặt trong { $onde }
+
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Không có gì bị xóa. Chi tiết nằm trong {pasta}
+t-302e5434 = Không có gì bị xóa. Chi tiết nằm trong { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Không mở được thư viện.
+t-32bc289d = Không mở được thư viện.
+
+# pt: Não deu para abrir a janela.
+# tr: Không mở được cửa sổ.
+t-e73772ac = Không mở được cửa sổ.
 
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Đã đưa hồ sơ về điểm khôi phục ({p}).
@@ -7089,10 +7225,6 @@ t-9d9adfab = Rượu vang
 # tr: Bài hát đã hiện lại
 t-e24b8106 = Bài hát đã hiện lại
 
-# pt: Baixar
-# tr: Tải về
-t-21840a9a = Tải về
-
 # pt: Baixar todas
 # tr: Tải tất cả
 t-1d15b55d = Tải tất cả
@@ -7101,17 +7233,9 @@ t-1d15b55d = Tải tất cả
 # tr: Tải {a0} mục còn thiếu?
 t-de55c11c = Tải { $a0 } mục còn thiếu?
 
-# pt: Baixar “{titulo}”?
-# tr: Tải “{titulo}”?
-t-d77983e9 = Tải “{ $titulo }”?
-
 # pt: Coletâneas
 # tr: Tuyển tập
 t-f6b31750 = Tuyển tập
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: Mục này được chuyển vào hàng đợi: trước tiên là plugin, sau đó là Soulseek nếu không plugin nào có, với cùng quy tắc chất lượng và cùng thư mục đích.
-t-82d7c34b = Mục này được chuyển vào hàng đợi: trước tiên là plugin, sau đó là Soulseek nếu không plugin nào có, với cùng quy tắc chất lượng và cùng thư mục đích.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: Các mục này được đưa vào hàng đợi lần lượt: trước tiên là plugin, sau đó là Soulseek, với cùng quy tắc chất lượng và cùng thư mục đích. Có thể hủy giữa chừng.
@@ -7156,6 +7280,10 @@ t-757381d2 = { $a0 } trong “{ $PARA_CELULAR }”: đánh dấu danh sách phá
 # pt: {a0} em {a1}
 # tr: {a0} trong {a1}
 t-e3c3560e = { $a0 } trong { $a1 }
+
+# pt: Baixar
+# tr: Tải về
+t-21840a9a = Tải về
 
 # pt: Dados das músicas
 # tr: Dữ liệu bài hát
@@ -7213,10 +7341,6 @@ t-52d090bf = Cài đặt { $nome }?
 # tr: Cài {n} plugin?
 t-d1a9d4f0 = Cài { $n } plugin?
 
-# pt: Letras
-# tr: Lời bài hát
-t-9fba25b8 = Lời bài hát
-
 # pt: Links
 # tr: Liên kết
 t-9202088e = Liên kết
@@ -7253,10 +7377,6 @@ t-66a25ebd = Gỡ bỏ
 # tr: Xóa trình duyệt plugin?
 t-037722e8 = Xóa trình duyệt plugin?
 
-# pt: Remover {nome}?
-# tr: Gỡ bỏ {nome}?
-t-72ad693d = Gỡ bỏ { $nome }?
-
 # pt: Sites que ele declara: {s}
 # tr: Các trang web được khai báo: {s}
 t-c8ebb11f = Các trang web được khai báo: { $s }
@@ -7264,10 +7384,6 @@ t-c8ebb11f = Các trang web được khai báo: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: Đây là các chương trình do người khác làm và chạy trên máy tính của bạn với quyền của bạn: chỉ cài khi bạn tin người đã làm từng cái.
 t-2d047098 = Đây là các chương trình do người khác làm và chạy trên máy tính của bạn với quyền của bạn: chỉ cài khi bạn tin người đã làm từng cái.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Chỉ chương trình bị gỡ. Các tùy chọn vẫn được giữ phòng khi bạn cài lại.
-t-5f5de022 = Chỉ chương trình bị gỡ. Các tùy chọn vẫn được giữ phòng khi bạn cài lại.
 
 # pt: Usar este
 # tr: Dùng cái này
@@ -7285,9 +7401,17 @@ t-576810c6 = Phiên bản { $v }. Các plugin cần trình duyệt sẽ mở b�
 # tr: {nome} giờ mở {p}
 t-3126490e = { $nome } giờ mở { $p }
 
+# pt: {nome} de volta
+# tr: {nome} đã quay lại
+t-2bb837eb = { $nome } đã quay lại
+
 # pt: {nome} instalado
 # tr: Đã cài đặt {nome}
 t-792a934b = Đã cài đặt { $nome }
+
+# pt: {nome} removido
+# tr: Đã xóa {nome}
+t-104a5843 = Đã xóa { $nome }
 
 # pt: {n} plugins instalados
 # tr: Đã cài {n} plugin
@@ -7305,17 +7429,21 @@ t-2e99a0b2 = Đây là chương trình do người khác làm và chạy trên m
 # tr: Đã dừng: {a0}/{a1} mục đã yêu cầu
 t-fb1777cc = Đã dừng: { $a0 }/{ $a1 } mục đã yêu cầu
 
+# pt: Pedido cancelado
+# tr: Đã hủy yêu cầu
+t-692e5e4c = Đã hủy yêu cầu
+
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} mục đã yêu cầu: hàng đợi tìm và tải
 t-6fecb472 = { $a0 } mục đã yêu cầu: hàng đợi tìm và tải
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Mình không đọc được các bài trong danh sách phát này. Danh sách của Spotify và YouTube dùng được; với trang khác, hãy dán liên kết một bài hoặc một album.
+t-fd4a8629 = Mình không đọc được các bài trong danh sách phát này. Danh sách của Spotify và YouTube dùng được; với trang khác, hãy dán liên kết một bài hoặc một album.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Liên kết này là của một album hoặc playlist. Hãy dán liên kết của một bài hát duy nhất vào đây.
 t-67c3eef5 = Liên kết này là của một album hoặc playlist. Hãy dán liên kết của một bài hát duy nhất vào đây.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Đây là liên kết playlist. Hãy dán liên kết của một bài hát hoặc một album.
-t-a7e0d03d = Đây là liên kết playlist. Hãy dán liên kết của một bài hát hoặc một album.
 
 # pt: Nome ou link
 # tr: Tên hoặc liên kết
@@ -7521,17 +7649,13 @@ t-596718e9 = Sao chép liên kết
 # tr: Tắt
 t-f16429f7 = Tắt
 
-# pt: Desligado
-# tr: Tắt
-t-e7641a39 = Tắt
-
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Chúng đến từ PC này và không có trong lựa chọn mới. Chúng vẫn ở trên PC, và sẽ quay lại thiết bị nếu bạn chọn lại. Những gì đã có trên thiết bị không bị động tới.
 t-b127e102 = Chúng đến từ PC này và không có trong lựa chọn mới. Chúng vẫn ở trên PC, và sẽ quay lại thiết bị nếu bạn chọn lại. Những gì đã có trên thiết bị không bị động tới.
 
-# pt: Esquecer
-# tr: Quên
-t-b824faf4 = Quên
+# pt: Esquecer todos
+# tr: Quên tất cả
+t-1f921c35 = Quên tất cả
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: Điện thoại này có phiên bản ứng dụng cũ: hãy cập nhật để nghe toàn bộ bộ sưu tập mà không cần tải. Phần còn lại vẫn hoạt động.
@@ -7709,17 +7833,9 @@ t-dbc39e1c = Sẽ rời khỏi { $nome }: { $a0 }
 # tr: thiết bị được phép
 t-f30337fc = thiết bị được phép
 
-# pt: aparelho revogado
-# tr: thiết bị đã bị thu hồi
-t-17f1017e = thiết bị đã bị thu hồi
-
 # pt: aparelhos permitidos
 # tr: thiết bị được phép
 t-6c79420c = thiết bị được phép
-
-# pt: aparelhos revogados
-# tr: thiết bị đã bị thu hồi
-t-ac165424 = thiết bị đã bị thu hồi
 
 # pt: conectado
 # tr: đang kết nối
@@ -7789,6 +7905,10 @@ t-bf2cbd00 = Bài hát trùng lặp không được thêm hai lần
 # tr: Thả vào một playlist
 t-eb21abcf = Thả vào một playlist
 
+# pt: 1 a 9
+# tr: 1 đến 9
+t-4001498c = 1 đến 9
+
 # pt: Aba anterior
 # tr: Tab trước
 t-f747b0d3 = Tab trước
@@ -7816,6 +7936,10 @@ t-83c19480 = Di chuyển trong danh sách
 # pt: Capa cheia
 # tr: Bìa đầy đủ
 t-44ce9a12 = Bìa đầy đủ
+
+# pt: Comparar no Verificador
+# tr: So sánh trong Trình kiểm tra
+t-aa22acb7 = So sánh trong Trình kiểm tra
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -7869,6 +7993,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl nhấp
 t-360e5867 = Ctrl nhấp
@@ -7889,6 +8017,14 @@ t-ddbd6b0b = F11
 # tr: Đóng tab
 t-0a497c7d = Đóng tab
 
+# pt: Ficar com a escolhida
+# tr: Giữ bản đã chọn
+t-f5a926ca = Giữ bản đã chọn
+
+# pt: Ficar com uma pelo número
+# tr: Giữ một bản theo số
+t-1ab9dd1e = Giữ một bản theo số
+
 # pt: Fila
 # tr: Hàng đợi
 t-2f183caf = Hàng đợi
@@ -7900,6 +8036,10 @@ t-f3ebe221 = Trang chủ, Soulseek và Tìm kiếm
 # pt: Listas
 # tr: Danh sách
 t-6cf94949 = Danh sách
+
+# pt: Não são repetidas
+# tr: Không trùng lặp
+t-5420519b = Không trùng lặp
 
 # pt: Procurar qualquer coisa
 # tr: Tìm bất cứ thứ gì
@@ -7945,21 +8085,17 @@ t-350315b8 = Chào mừng đến với Audiophile
 # tr: Bắt đầu
 t-4fbc898c = Bắt đầu
 
+# pt: Começar a ouvir
+# tr: Bắt đầu nghe
+t-a18b779a = Bắt đầu nghe
+
 # pt: Continuar
 # tr: Tiếp tục
 t-b9c116de = Tiếp tục
 
-# pt: DESTAQUE · {a0}
-# tr: MÀU NHẤN · {a0}
-t-89f5f1fb = MÀU NHẤN · { $a0 }
-
-# pt: Do seu jeito
-# tr: Theo cách của bạn
-t-d5bf689e = Theo cách của bạn
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: Chỉ chọn một thư mục, dù đang trống. Audiophile đọc nhạc trong đó, lưu vào đó những gì bạn tải về đã được sắp xếp, và chia sẻ trên Soulseek. Sau này bạn có thể đổi trong Cài đặt → Bộ sưu tập.
-t-df1ead2b = Chỉ chọn một thư mục, dù đang trống. Audiophile đọc nhạc trong đó, lưu vào đó những gì bạn tải về đã được sắp xếp, và chia sẻ trên Soulseek. Sau này bạn có thể đổi trong Cài đặt → Bộ sưu tập.
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Chọn thư mục nhạc của bạn. Chưa có? Bỏ qua: ngay sau đó ứng dụng sẽ giúp bạn tải.
+t-591116da = Chọn thư mục nhạc của bạn. Chưa có? Bỏ qua: ngay sau đó ứng dụng sẽ giúp bạn tải.
 
 # pt: IDIOMA
 # tr: NGÔN NGỮ
@@ -7984,18 +8120,6 @@ t-8872148c = Bỏ qua lúc này
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: Nếu ứng dụng bị đóng đột ngột, nó có thể gửi cho tôi một báo cáo gồm các bước dẫn đến lỗi, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ. Mục này mặc định tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn sự cố không bao giờ đến tay tôi, vì không ai có thời gian viết.
 t-2b7cd085 = Nếu ứng dụng bị đóng đột ngột, nó có thể gửi cho tôi một báo cáo gồm các bước dẫn đến lỗi, không kèm tên, mật khẩu, tệp hay những gì bạn đã gõ. Mục này mặc định tắt. Nếu bạn bật được, điều đó giúp tôi rất nhiều: phần lớn sự cố không bao giờ đến tay tôi, vì không ai có thời gian viết.
-
-# pt: TEMA
-# tr: GIAO DIỆN
-t-b2226d04 = GIAO DIỆN
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: Giao diện và màu nhấn. Khi đang phát nhạc, màu lấy từ ảnh bìa; màu này áp dụng khi ảnh bìa không có màu. Mọi thứ nằm trong Cài đặt → Giao diện.
-t-dd0422d1 = Giao diện và màu nhấn. Khi đang phát nhạc, màu lấy từ ảnh bìa; màu này áp dụng khi ảnh bìa không có màu. Mọi thứ nằm trong Cài đặt → Giao diện.
-
-# pt: Trocar a pasta
-# tr: Đổi thư mục
-t-a02ffebe = Đổi thư mục
 
 # pt: Um pedido
 # tr: Một yêu cầu
@@ -8145,6 +8269,10 @@ t-f0b0b60a = ↑ ↓ hoặc con lăn chuột để chuyển · S để lưu · E
 # tr: Theo dõi: báo khi có đĩa mới
 t-2db9f3c8 = Theo dõi: báo khi có đĩa mới
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Mỗi bài thành một yêu cầu trong pipeline. Từ một liên kết sẽ có tối đa 50 bài Spotify hoặc 100 bài YouTube; nhiều hơn thì ứng dụng đề nghị lấy cả danh sách.
+t-a9cd2463 = Mỗi bài thành một yêu cầu trong pipeline. Từ một liên kết sẽ có tối đa 50 bài Spotify hoặc 100 bài YouTube; nhiều hơn thì ứng dụng đề nghị lấy cả danh sách.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Hãy kiểm tra chính tả hoặc tìm trực tiếp trên Soulseek.
 t-aaebc728 = Hãy kiểm tra chính tả hoặc tìm trực tiếp trên Soulseek.
@@ -8216,6 +8344,10 @@ t-49cfe3c3 = Chuyển sang
 # pt: Trazer a música deste link
 # tr: Lấy bài hát từ liên kết này
 t-b3f33a1f = Lấy bài hát từ liên kết này
+
+# pt: Trazer as músicas desta playlist
+# tr: Lấy các bài của danh sách này
+t-9de4de2b = Lấy các bài của danh sách này
 
 # pt: Trazer o álbum deste link
 # tr: Lấy album từ liên kết này
@@ -8581,10 +8713,6 @@ t-fd28706a = 3 giờ
 # tr: 6 giờ
 t-b07506d9 = 6 giờ
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Pipeline tìm một phiên bản thực sự không mất dữ liệu (trong plugin và trên Soulseek), rồi thay thế khi bản đó về và qua kiểm tra; bản cũ sẽ chuyển vào _substituidos
-t-d3fb6316 = Pipeline tìm một phiên bản thực sự không mất dữ liệu (trong plugin và trên Soulseek), rồi thay thế khi bản đó về và qua kiểm tra; bản cũ sẽ chuyển vào _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Thư viện như lúc này trong ngày · {mb} MB
 t-04530aa2 = Thư viện như lúc này trong ngày · { $mb } MB
@@ -8637,6 +8765,10 @@ t-592b2dd0 = Mở ở trạng thái thu nhỏ khi bạn đăng nhập Windows
 # tr: Mở thư mục giao diện
 t-c2eef1d4 = Mở thư mục giao diện
 
+# pt: Abrir o Verificador
+# tr: Mở Trình kiểm tra
+t-36d79b60 = Mở Trình kiểm tra
+
 # pt: Abrir o guia
 # tr: Mở hướng dẫn
 t-62961b30 = Mở hướng dẫn
@@ -8657,10 +8789,6 @@ t-1894f084 = Làm sáng từng từ một
 # tr: Theo dõi các thư mục
 t-b64083fb = Theo dõi các thư mục
 
-# pt: Acrescentar uma saída
-# tr: Thêm một đầu ra
-t-43480438 = Thêm một đầu ra
-
 # pt: Adicionar
 # tr: Thêm
 t-b04d86b5 = Thêm
@@ -8676,6 +8804,10 @@ t-d71d9096 = Thêm thư mục…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Thêm thư mục chứa nhạc của bạn; ứng dụng đọc thẻ và dựng bộ sưu tập
 t-a3775fe0 = Thêm thư mục chứa nhạc của bạn; ứng dụng đọc thẻ và dựng bộ sưu tập
+
+# pt: Agora não
+# tr: Để sau
+t-800b43bc = Để sau
 
 # pt: Agora: {nome_atual}
 # tr: Hiện tại: {nome_atual}
@@ -8833,17 +8965,9 @@ t-4039cd54 = Tự tìm, tải, kiểm tra, sắp xếp và chuyển đổi
 # tr: Tìm lời bài hát trên internet
 t-0a3fc820 = Tìm lời bài hát trên internet
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Tìm trên Soulseek và tự chọn
-t-264e017e = Tìm trên Soulseek và tự chọn
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
 t-afe49416 = Mỗi thư mục là một album: phù hợp với bộ sưu tập có thẻ lộn xộn
-
-# pt: Capa
-# tr: Ảnh bìa
-t-374f724e = Ảnh bìa
 
 # pt: Capa das playlists
 # tr: Ảnh bìa playlist
@@ -8856,10 +8980,6 @@ t-ebb7aac1 = Ảnh bìa nhúng trong tệp
 # pt: Capa no ícone da barra de tarefas
 # tr: Ảnh bìa trên biểu tượng thanh tác vụ
 t-52bffc7a = Ảnh bìa trên biểu tượng thanh tác vụ
-
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
-t-0b8f289b = Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
 
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Ảnh bìa nhỏ, tên và các nút điều khiển cạnh nhau
@@ -8929,17 +9049,9 @@ t-91cc4877 = Kết nối với điện thoại
 # tr: Kiểm tra
 t-ec4c4717 = Kiểm tra
 
-# pt: Conferir de novo
-# tr: Kiểm tra lại
-t-973a5412 = Kiểm tra lại
-
 # pt: Conferir integridade
 # tr: Kiểm tra tính toàn vẹn
 t-65f747df = Kiểm tra tính toàn vẹn
-
-# pt: Conferir se é sem perda de verdade
-# tr: Kiểm tra có thật sự lossless không
-t-c06be522 = Kiểm tra có thật sự lossless không
 
 # pt: Contas
 # tr: Tài khoản
@@ -8960,10 +9072,6 @@ t-51a065fd = Sao chép ứng dụng vào thư mục chương trình của bạn,
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Đang sao chép hồ sơ và đọc các ứng dụng cũ
 t-78dd6ce3 = Đang sao chép hồ sơ và đọc các ứng dụng cũ
-
-# pt: Copiar a lista
-# tr: Sao chép danh sách
-t-1e0d9697 = Sao chép danh sách
 
 # pt: Cor da capa
 # tr: Màu ảnh bìa
@@ -9048,10 +9156,6 @@ t-1744711a = Khi tắt, chỉ các thiết bị đã ghép nối mới kết n�
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Tắt: MP3 (đôi khi là bản tốt nhất) được giữ nguyên, không mất thêm chất lượng
 t-51f14abd = Tắt: MP3 (đôi khi là bản tốt nhất) được giữ nguyên, không mất thêm chất lượng
-
-# pt: Desligar esta saída
-# tr: Tắt đầu ra này
-t-8f277000 = Tắt đầu ra này
 
 # pt: Destaque
 # tr: Màu nhấn
@@ -9325,10 +9429,6 @@ t-051d5c16 = Đang bật, nhưng chưa khởi động được (xem nhật ký)
 # tr: Bật IPv6
 t-fb395fcd = Bật IPv6
 
-# pt: Ligar esta saída
-# tr: Bật đầu ra này
-t-e43dc292 = Bật đầu ra này
-
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Dòng thời gian và âm lượng cao hơn, dễ kéo bằng chuột hơn
 t-94160f94 = Dòng thời gian và âm lượng cao hơn, dễ kéo bằng chuột hơn
@@ -9396,10 +9496,6 @@ t-d7aa66b6 = Hiện album
 # pt: Mostrar o “amei”
 # tr: Hiện mục yêu thích
 t-8723fa51 = Hiện mục yêu thích
-
-# pt: Mostrar todos ({a0})
-# tr: Hiện tất cả ({a0})
-t-4c8ffd50 = Hiện tất cả ({ $a0 })
 
 # pt: Muda ao reabrir o Audiophile
 # tr: Thay đổi khi mở lại Audiophile
@@ -9573,10 +9669,6 @@ t-50ecc3cd = Ảnh ghép ở đầu mỗi playlist đang mở
 # tr: Tên của máy tính
 t-ae30b322 = Tên của máy tính
 
-# pt: O que fazer com eles
-# tr: Làm gì với chúng
-t-2d5a2469 = Làm gì với chúng
-
 # pt: O que forma um álbum
 # tr: Điều gì tạo nên một album
 t-8642aa40 = Điều gì tạo nên một album
@@ -9613,10 +9705,6 @@ t-0525edd6 = Biểu tượng Audiophile hiển thị bìa của bài đang phát
 # tr: Xem phổ tần để tìm điểm cắt của MP3
 t-317dbf72 = Xem phổ tần để tìm điểm cắt của MP3
 
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Xem phổ của từng FLAC (và WAV, AIFF…) trong bộ sưu tập để tìm MP3 bị chuyển đổi. Có thể mất thời gian; không thay đổi gì
-t-0286347f = Xem phổ của từng FLAC (và WAV, AIFF…) trong bộ sưu tập để tìm MP3 bị chuyển đổi. Có thể mất thời gian; không thay đổi gì
-
 # pt: Onda na linha do tempo
 # tr: Sóng trên dòng thời gian
 t-4611039e = Sóng trên dòng thời gian
@@ -9640,10 +9728,6 @@ t-080848de = Sắp xếp tệp
 # pt: Organizar e converter
 # tr: Sắp xếp và chuyển đổi
 t-361b9cad = Sắp xếp và chuyển đổi
-
-# pt: Original
-# tr: Gốc
-t-a2fe7692 = Gốc
 
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Các lượt tải đang chạy sẽ rời {a0} và chuyển vào một thư mục nội bộ của ứng dụng
@@ -9733,14 +9817,6 @@ t-329aed8b = Các thư mục không bao giờ chuyển sang điện thoại, k�
 # tr: Thư mục không được gửi
 t-722401e2 = Thư mục không được gửi
 
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Đã yêu cầu pipeline: xem ở màn hình Pipeline
-t-fe67f70d = Đã yêu cầu pipeline: xem ở màn hình Pipeline
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Yêu cầu pipeline một bản lossless thật
-t-6d332ca9 = Yêu cầu pipeline một bản lossless thật
-
 # pt: Pequenas
 # tr: Nhỏ
 t-42125457 = Nhỏ
@@ -9813,10 +9889,6 @@ t-d40c0ffc = Q
 # tr: Khung hình mỗi giây
 t-05da61e8 = Khung hình mỗi giây
 
-# pt: Qualidade e capa
-# tr: Chất lượng và ảnh bìa
-t-e75af6bd = Chất lượng và ảnh bìa
-
 # pt: Qualidade para o celular
 # tr: Chất lượng cho điện thoại
 t-c563844e = Chất lượng cho điện thoại
@@ -9888,10 +9960,6 @@ t-c68b6abe = Đầu ra hiện tại
 # pt: Saída escolhida (desligada agora)
 # tr: Đầu ra đã chọn (hiện đang tắt)
 t-356e2f5f = Đầu ra đã chọn (hiện đang tắt)
-
-# pt: Saída {n}
-# tr: Đầu ra {n}
-t-c20f0b12 = Đầu ra { $n }
 
 # pt: Saídas extras
 # tr: Đầu ra phụ
@@ -9993,10 +10061,6 @@ t-881ba71a = Cỡ chữ lời bài hát
 # tr: Cỡ chữ
 t-54d49e38 = Cỡ chữ
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: Cả những tệp đáng ngờ (tổng {a0})
-t-27ad5b9f = Cả những tệp đáng ngờ (tổng { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Phím media, bảng âm lượng và màn hình khóa
 t-43f992eb = Phím media, bảng âm lượng và màn hình khóa
@@ -10013,13 +10077,13 @@ t-2f47f124 = Giao diện
 # tr: Hãy thử từ khác: giao diện, thư mục, bộ cân bằng âm, phím tắt…
 t-c54be087 = Hãy thử từ khác: giao diện, thư mục, bộ cân bằng âm, phím tắt…
 
+# pt: Tirar
+# tr: Bỏ
+t-02fe62f7 = Bỏ
+
 # pt: Tirar da coleção
 # tr: Xóa khỏi bộ sưu tập
 t-a9869760 = Xóa khỏi bộ sưu tập
-
-# pt: Tirar esta saída
-# tr: Xóa đầu ra này
-t-f90a44d9 = Xóa đầu ra này
 
 # pt: Travar a posição
 # tr: Khóa vị trí
@@ -10049,10 +10113,6 @@ t-8ae0ba69 = Mọi thứ ở đây có hiệu lực ngay và được lưu lại
 # tr: Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện {a0}%
 t-0319af46 = Mọi thứ cùng lớn lên, trên tỷ lệ của Windows · hiện { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Mọi thứ đã được yêu cầu pipeline: theo dõi ở màn hình Pipeline
-t-b7efc892 = Mọi thứ đã được yêu cầu pipeline: theo dõi ở màn hình Pipeline
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Mọi thứ giờ dùng thư mục {p}. Không tệp nào rời khỏi chỗ của nó, và có thể hoàn tác.
 t-63976daf = Mọi thứ giờ dùng thư mục { $p }. Không tệp nào rời khỏi chỗ của nó, và có thể hoàn tác.
@@ -10072,10 +10132,6 @@ t-e791dd9d = Một mục cạnh mỗi bài hát
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Bài hát này nhỏ dần trong khi bài tiếp theo vào. Khi tắt: không có khoảng ngắt nào
 t-b8a34cfe = Bài hát này nhỏ dần trong khi bài tiếp theo vào. Khi tắt: không có khoảng ngắt nào
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
-t-8f3617d9 = Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Một thư mục thể loại trước thư mục nghệ sĩ
@@ -10104,10 +10160,6 @@ t-593040fc = V0 và V2: bitrate biến đổi (V0 là tốt nhất); mặc đị
 # pt: Ver
 # tr: Xem
 t-e4bb0022 = Xem
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Bản lossless của các FLAC giả ({a0})
-t-ae8bc49e = Bản lossless của các FLAC giả ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Phiên bản {a0} · bản dựng lại bằng Rust
@@ -10237,21 +10289,9 @@ t-0976818c = đang nghe hồ sơ rich presence
 # tr: scrobbling yêu thích hồ sơ tài khoản
 t-04298155 = scrobbling yêu thích hồ sơ tài khoản
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Đã kiểm tra {a0} · {a1} có vấn đề (bên dưới)
-t-59918071 = Đã kiểm tra { $a0 } · { $a1 } có vấn đề (bên dưới)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
-t-d25916e6 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} màu nhấn windows tím xanh dương xanh lá hồng color accent
 t-5a8b8e48 = { $a0 } màu nhấn windows tím xanh dương xanh lá hồng color accent
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} / {a1} · {a2} có vấn đề
-t-53e01cae = { $a0 } / { $a1 } · { $a2 } có vấn đề
 
 # pt: {a0} fontes
 # tr: {a0} phông chữ
@@ -10280,10 +10320,6 @@ t-27e9e1a9 = { $e }. Ứng dụng đang dùng giao diện mặc định cho đ�
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · nhận những gì bạn tải về và là thư mục mà Soulseek chia sẻ
 t-2047bc87 = { $n } · nhận những gì bạn tải về và là thư mục mà Soulseek chia sẻ
-
-# pt: {p} · desligada
-# tr: {p} · tắt
-t-8c40c430 = { $p } · tắt
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · những gì bạn tải về sẽ đến đây đã được sắp xếp (đổi trong Bộ sưu tập)
@@ -10632,6 +10668,10 @@ t-d5e9b3d5 = Chọn một nguồn · { $a0 }
 # pt: Escolhas, quarentenas e erros aparecem aqui.
 # tr: Các lựa chọn, mục cách ly và lỗi sẽ hiện ở đây.
 t-233ada8c = Các lựa chọn, mục cách ly và lỗi sẽ hiện ở đây.
+
+# pt: Escolher a pasta da coleção
+# tr: Chọn thư mục bộ sưu tập
+t-77696d25 = Chọn thư mục bộ sưu tập
 
 # pt: Escolher coleção
 # tr: Chọn bộ sưu tập
@@ -11037,10 +11077,6 @@ t-d28470ae = Tất cả album
 # tr: Từ {a0} sao trở lên
 t-6b21e2df = Từ { $a0 } sao trở lên
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: Mạng chỉ tồn tại vì mọi người chia sẻ, và nhiều người chỉ cho tải xuống những ai cũng chia sẻ.
-t-66b92f86 = Mạng chỉ tồn tại vì mọi người chia sẻ, và nhiều người chỉ cho tải xuống những ai cũng chia sẻ.
-
 # pt: Abrir o tutorial
 # tr: Mở hướng dẫn
 t-63002950 = Mở hướng dẫn
@@ -11049,77 +11085,49 @@ t-63002950 = Mở hướng dẫn
 # tr: Sắp xếp
 t-9c3f5cfd = Sắp xếp
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: Như vậy bạn bắt đầu với bài hát yêu thích và danh sách phát của mình, không phải từ con số không.
-t-14593091 = Như vậy bạn bắt đầu với bài hát yêu thích và danh sách phát của mình, không phải từ con số không.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: Năm bước, làm trên màn hình thật. Ứng dụng tự đánh dấu những gì đã thành công.
-t-a5b25764 = Năm bước, làm trên màn hình thật. Ứng dụng tự đánh dấu những gì đã thành công.
-
-# pt: Começar o tutorial
-# tr: Bắt đầu hướng dẫn
-t-f491ea95 = Bắt đầu hướng dẫn
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: Cho đến khi bài đầu tiên phát. Ứng dụng tự đánh dấu những gì đã xong.
+t-9245fca0 = Cho đến khi bài đầu tiên phát. Ứng dụng tự đánh dấu những gì đã xong.
 
 # pt: Contar
 # tr: Phản hồi
 t-f5d5f602 = Phản hồi
 
-# pt: De onde vem a música
-# tr: Nhạc đến từ đâu
-t-c5a7deb9 = Nhạc đến từ đâu
-
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: Sau đó, bạn tìm thấy nó trong menu hồ sơ, ở trên cùng, mục Trợ giúp.
 t-5954f869 = Sau đó, bạn tìm thấy nó trong menu hồ sơ, ở trên cùng, mục Trợ giúp.
-
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: Sau đó thử rời Wi-Fi và phát một bài. Kết quả sẽ hiện trong hướng dẫn của ứng dụng.
-t-f214ec76 = Sau đó thử rời Wi-Fi và phát một bài. Kết quả sẽ hiện trong hướng dẫn của ứng dụng.
 
 # pt: Dúvidas rápidas
 # tr: Câu hỏi nhanh
 t-61536cb8 = Câu hỏi nhanh
 
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: Đi hết con đường một lần, từ yêu cầu đến phát nhạc, để xem nó hoạt động thế nào.
-t-e98bd049 = Đi hết con đường một lần, từ yêu cầu đến phát nhạc, để xem nó hoạt động thế nào.
-
 # pt: Feito
 # tr: Xong
 t-904f0a12 = Xong
-
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: Trên điện thoại, chạm vào bất kỳ bài nào: nó đến từ PC ngay. Trong “Tải về điện thoại”, bạn chọn những gì được giữ lại.
-t-8fa95745 = Trên điện thoại, chạm vào bất kỳ bài nào: nó đến từ PC ngay. Trong “Tải về điện thoại”, bạn chọn những gì được giữ lại.
 
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
 t-f70f89b0 = Chưa ghép nối? Giữ cả hai trên cùng Wi-Fi, mở ứng dụng trên cả hai, và tạo mã mới.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: Chưa tiến triển? Thử kết quả khác, hoặc cách kia: một plugin hoặc Soulseek.
-t-ef213606 = Chưa tiến triển? Thử kết quả khác, hoặc cách kia: một plugin hoặc Soulseek.
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: Không phát? Kiểm tra âm lượng và đầu ra âm thanh ở góc thanh dưới.
+t-273460b4 = Không phát? Kiểm tra âm lượng và đầu ra âm thanh ở góc thanh dưới.
 
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: Ứng dụng tải theo hai cách: các plugin bạn cài và Soulseek. Chỉ cần một cách, và có thể dùng cả hai.
-t-dd46d85f = Ứng dụng tải theo hai cách: các plugin bạn cài và Soulseek. Chỉ cần một cách, và có thể dùng cả hai.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: Ứng dụng không đi kèm plugin: chỉ cài những plugin từ người bạn tin. Trên Soulseek, bước này được đánh dấu khi có người trả lời tìm kiếm.
-t-785033b2 = Ứng dụng không đi kèm plugin: chỉ cài những plugin từ người bạn tin. Trên Soulseek, bước này được đánh dấu khi có người trả lời tìm kiếm.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: Tệp không hiện ra? Kéo thả nó lên màn hình Spotify.
-t-09d90ccc = Tệp không hiện ra? Kéo thả nó lên màn hình Spotify.
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: Ứng dụng phát tệp: tệp của bạn, hoặc những tệp nó tải cho bạn.
+t-dc370977 = Ứng dụng phát tệp: tệp của bạn, hoặc những tệp nó tải cho bạn.
 
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: Điện thoại phát toàn bộ bộ sưu tập, không cần tải, và giữ các bài bạn nghe nhiều nhất.
 t-5b505ee1 = Điện thoại phát toàn bộ bộ sưu tập, không cần tải, và giữ các bài bạn nghe nhiều nhất.
 
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: Hướng dẫn đưa bạn từ tìm kiếm đầu tiên đến nhạc trên điện thoại.
-t-a5af99fc = Hướng dẫn đưa bạn từ tìm kiếm đầu tiên đến nhạc trên điện thoại.
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: Âm thanh phát ra đúng như trong tệp, không qua xử lý nào ở giữa.
+t-be8d73dc = Âm thanh phát ra đúng như trong tệp, không qua xử lý nào ở giữa.
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: Hướng dẫn sẽ đưa bạn đến khi bài đầu tiên phát.
+t-0e82144e = Hướng dẫn sẽ đưa bạn đến khi bài đầu tiên phát.
 
 # pt: Passo {a} de {b}
 # tr: Bước {a} trên {b}
@@ -11129,9 +11137,9 @@ t-ac29b8ed = Bước { $a } trên { $b }
 # tr: Cần chú ý
 t-00d400fa = Cần chú ý
 
-# pt: Primeiro download
-# tr: Lần tải đầu tiên
-t-21e4669c = Lần tải đầu tiên
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: Xong. Bạn có thể xem lại bất kỳ bước nào khi muốn.
+t-f6a053a8 = Xong. Bạn có thể xem lại bất kỳ bước nào khi muốn.
 
 # pt: Próximo passo
 # tr: Bước tiếp theo
@@ -11145,29 +11153,29 @@ t-f7e1d734 = Đã bỏ qua
 # tr: Bạn có muốn được giúp để bắt đầu không?
 t-79879d6f = Bạn có muốn được giúp để bắt đầu không?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: Tôi rất khuyên bạn nên xem hướng dẫn: năm bước trên màn hình thật, từ lần tìm kiếm đầu tiên đến nhạc trên điện thoại. Nếu muốn để sau, bạn tìm thấy nó trong menu hồ sơ, ở trên cùng, mục Trợ giúp.
-t-17e123bf = Tôi rất khuyên bạn nên xem hướng dẫn: năm bước trên màn hình thật, từ lần tìm kiếm đầu tiên đến nhạc trên điện thoại. Nếu muốn để sau, bạn tìm thấy nó trong menu hồ sơ, ở trên cùng, mục Trợ giúp.
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: Không có nhạc và không có tài khoản? Soulseek miễn phí, chỉ cần tên và mật khẩu.
+t-f982e3ad = Không có nhạc và không có tài khoản? Soulseek miễn phí, chỉ cần tên và mật khẩu.
+
+# pt: Sua música
+# tr: Nhạc của bạn
+t-c9c4b5b6 = Nhạc của bạn
+
+# pt: Tocar a primeira
+# tr: Phát bài đầu tiên
+t-94d77290 = Phát bài đầu tiên
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Bị kẹt ở một bước nào đó? Hãy cho biết ở đâu: điều đó giúp sửa cho những người đến sau.
 t-0ddb4146 = Bị kẹt ở một bước nào đó? Hãy cho biết ở đâu: điều đó giúp sửa cho những người đến sau.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: Một thư mục lớn cần vài phút ở lần đọc đầu tiên. Bạn có thể tiếp tục dùng ứng dụng.
-t-390e2582 = Một thư mục lớn cần vài phút ở lần đọc đầu tiên. Bạn có thể tiếp tục dùng ứng dụng.
-
-# pt: Vamos fazer juntos?
-# tr: Cùng làm nhé?
-t-7264b6e1 = Cùng làm nhé?
-
 # pt: Ver o tutorial
 # tr: Xem hướng dẫn
 t-b59cca73 = Xem hướng dẫn
 
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: Bạn đã hoàn thành cả năm bước. Bạn có thể xem lại bất kỳ bước nào khi muốn.
-t-08e26c73 = Bạn đã hoàn thành cả năm bước. Bạn có thể xem lại bất kỳ bước nào khi muốn.
+# pt: Ver os passos
+# tr: Xem các bước
+t-2c6cf72b = Xem các bước
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Bạn đã hoàn thành {a} trên {b} bước của hướng dẫn.
@@ -12033,9 +12041,9 @@ t-ab436f0f = Bỏ khỏi mục yêu thích
 # tr: Bỏ quy tắc này
 t-c91dff29 = Bỏ quy tắc này
 
-# pt: Tirar todas as não encontradas…
-# tr: Bỏ tất cả bài không tìm thấy…
-t-65979fb9 = Bỏ tất cả bài không tìm thấy…
+# pt: Tirar todas as não encontradas
+# tr: Bỏ tất cả bài không tìm thấy
+t-bfafd8bf = Bỏ tất cả bài không tìm thấy
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio
@@ -12064,6 +12072,10 @@ t-99446055 = TIÊU ĐỀ
 # pt: Uma lista inteligente nova: estas regras mais o filtro
 # tr: Một danh sách thông minh mới: các quy tắc này cộng với bộ lọc
 t-be6a79b8 = Một danh sách thông minh mới: các quy tắc này cộng với bộ lọc
+
+# pt: Ver as playlists
+# tr: Xem playlist
+t-4b67b3c9 = Xem playlist
 
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: tìm thấy bản ép Nhật Bản mà bạn đang tìm
@@ -12169,6 +12181,10 @@ t-2781b730 = Tải qua plugin trước
 # tr: Kiểm tra dịch vụ ngay
 t-67003ffc = Kiểm tra dịch vụ ngay
 
+# pt: Conferir todos
+# tr: Kiểm tra tất cả
+t-5c8b1dba = Kiểm tra tất cả
+
 # pt: Editar
 # tr: Chỉnh sửa
 t-39461426 = Chỉnh sửa
@@ -12249,6 +12265,10 @@ t-1a5ac945 = Yêu cầu
 # tr: Yêu cầu xác nhận
 t-72b24dcd = Yêu cầu xác nhận
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Hỏi từng thiết bị xem dịch vụ của nó có đang chạy không
+t-7eca0e6f = Hỏi từng thiết bị xem dịch vụ của nó có đang chạy không
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Plugin là các chương trình riêng: thêm nơi để tìm lời bài hát, dữ liệu và nhạc.
 t-5f775124 = Plugin là các chương trình riêng: thêm nơi để tìm lời bài hát, dữ liệu và nhạc.
@@ -12276,6 +12296,10 @@ t-3b31d64a = Không có thư mục con: biến nhận thư mục của gói
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Dùng được .fext hoặc .zip. Ứng dụng cho biết nó làm gì trước khi cài
 t-adb78637 = Dùng được .fext hoặc .zip. Ứng dụng cho biết nó làm gì trước khi cài
+
+# pt: Serviços dos plugins
+# tr: Dịch vụ plugin
+t-63706526 = Dịch vụ plugin
 
 # pt: Solte aqui um ou vários plugins
 # tr: Thả một hoặc nhiều plugin vào đây
@@ -12433,13 +12457,9 @@ t-84524be9 = Có thể mất vài giây.
 # tr: Tìm
 t-bf378159 = Tìm
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Tìm một bài hát hoặc dán liên kết. Những gì bạn mang về sẽ đi qua Pipeline.
-t-deaecabe = Tìm một bài hát hoặc dán liên kết. Những gì bạn mang về sẽ đi qua Pipeline.
-
-# pt: Sincronizada
-# tr: Đồng bộ
-t-31adee86 = Đồng bộ
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Tìm một bài hoặc dán liên kết bài, album, hay danh sách phát của Spotify hoặc YouTube. Mọi thứ bạn lấy về đều đi qua pipeline.
+t-43eff7b5 = Tìm một bài hoặc dán liên kết bài, album, hay danh sách phát của Spotify hoặc YouTube. Mọi thứ bạn lấy về đều đi qua pipeline.
 
 # pt: Toque uma música, ou use o menu dela.
 # tr: Phát một bài hát hoặc dùng menu của bài đó.
@@ -12457,25 +12477,45 @@ t-bb1317c2 = Dùng và ghi vào tệp
 # tr: Xem bài hát còn có ở đâu, theo tên hoặc liên kết.
 t-f40f2c1d = Xem bài hát còn có ở đâu, theo tên hoặc liên kết.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: Cùng một bài hát được lưu nhiều lần. Những gì bạn bỏ sẽ vào thùng rác của ứng dụng.
-t-419eb8ed = Cùng một bài hát được lưu nhiều lần. Những gì bạn bỏ sẽ vào thùng rác của ứng dụng.
+# pt: A mais antiga; são iguais
+# tr: Bản cũ nhất; hai bản giống nhau
+t-de581a39 = Bản cũ nhất; hai bản giống nhau
+
+# pt: As outras são cópias
+# tr: Các bản còn lại là bản sao
+t-61435ffb = Các bản còn lại là bản sao
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Mỗi bài hát trong bộ sưu tập chỉ được lưu một lần.
 t-9eaccde3 = Mỗi bài hát trong bộ sưu tập chỉ được lưu một lần.
 
-# pt: Comparar no Verificador
-# tr: So sánh trong Trình kiểm tra
-t-aa22acb7 = So sánh trong Trình kiểm tra
+# pt: Desfazer a última
+# tr: Hoàn tác lần cuối
+t-9afcf7ce = Hoàn tác lần cuối
 
 # pt: Em álbuns diferentes
 # tr: Ở các album khác nhau
 t-83393d1e = Ở các album khác nhau
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Chọn phiên bản sẽ giữ lại. Các bản còn lại sẽ vào thùng rác của ứng dụng, và mọi thứ đều có thể hoàn tác.
+t-4c30183c = Chọn phiên bản sẽ giữ lại. Các bản còn lại sẽ vào thùng rác của ứng dụng, và mọi thứ đều có thể hoàn tác.
+
+# pt: Ficar com esta
+# tr: Giữ bản này
+t-09a0e066 = Giữ bản này
+
+# pt: Ignoradas
+# tr: Đã bỏ qua
+t-fb94eb99 = Đã bỏ qua
+
 # pt: Lendo a coleção…
 # tr: Đang đọc bộ sưu tập…
 t-250d8a38 = Đang đọc bộ sưu tập…
+
+# pt: Mais ouvida
+# tr: Nghe nhiều nhất
+t-49681e5b = Nghe nhiều nhất
 
 # pt: Melhor qualidade
 # tr: Chất lượng tốt nhất
@@ -12489,6 +12529,10 @@ t-d9f6a0cb = Hiện thêm
 # tr: Không có gì trùng
 t-e4016b51 = Không có gì trùng
 
+# pt: Nenhum grupo ignorado
+# tr: Không có nhóm bỏ qua
+t-77618de0 = Không có nhóm bỏ qua
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Không album nào có cùng một bài hai lần.
 t-17be3c6b = Không album nào có cùng một bài hai lần.
@@ -12501,13 +12545,61 @@ t-fe48c25c = Không bài nào có trong nhiều album.
 # tr: Trong cùng album
 t-d73ed433 = Trong cùng album
 
+# pt: Ouvir um trecho
+# tr: Nghe thử một đoạn
+t-6d820707 = Nghe thử một đoạn
+
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Khi bạn đánh dấu “Không trùng lặp”, nhóm sẽ được lưu ở đây.
+t-09a86e21 = Khi bạn đánh dấu “Không trùng lặp”, nhóm sẽ được lưu ở đây.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: Đang xử lý {a0} trên {a1}. Bạn vẫn có thể dùng ứng dụng.
+t-b029725d = Đang xử lý { $a0 } trên { $a1 }. Bạn vẫn có thể dùng ứng dụng.
+
 # pt: Sem álbum
 # tr: Không có album
 t-9f2e6788 = Không có album
 
+# pt: Tem capa
+# tr: Có ảnh bìa
+t-8de1a4fc = Có ảnh bìa
+
 # pt: Um instante.
 # tr: Chờ một chút.
 t-7e2b4ec1 = Chờ một chút.
+
+# pt: Voltar para a lista
+# tr: Quay lại danh sách
+t-6ef35681 = Quay lại danh sách
+
+# pt: desfazer
+# tr: hoàn tác
+t-fb60c437 = hoàn tác
+
+# pt: escolher
+# tr: chọn
+t-81953c04 = chọn
+
+# pt: ficar com esta
+# tr: giữ bản này
+t-e704d946 = giữ bản này
+
+# pt: grupo
+# tr: nhóm
+t-1470de0a = nhóm
+
+# pt: grupo ignorado
+# tr: nhóm đã bỏ qua
+t-d781ab65 = nhóm đã bỏ qua
+
+# pt: grupos ignorados
+# tr: các nhóm đã bỏ qua
+t-7b6405d7 = các nhóm đã bỏ qua
+
+# pt: guardando {n}
+# tr: đang lưu {n}
+t-3af30978 = đang lưu { $n }
 
 # pt: música repetida
 # tr: bài hát trùng
@@ -12517,9 +12609,221 @@ t-7ca4b221 = bài hát trùng
 # tr: bài hát trùng
 t-f8379321 = bài hát trùng
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · thừa {a1}
-t-7bfcafac = { $a0 } · thừa { $a1 }
+# pt: não são repetidas
+# tr: không trùng lặp
+t-1446007b = không trùng lặp
+
+# pt: versão
+# tr: phiên bản
+t-32e951a2 = phiên bản
+
+# pt: voltar para a lista
+# tr: quay lại danh sách
+t-d50b2261 = quay lại danh sách
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · dư {a1} · giải phóng {a2}
+t-7180e34b = { $a0 } · dư { $a1 } · giải phóng { $a2 }
+
+# pt: Álbum mais completo
+# tr: Album đầy đủ nhất
+t-a65061be = Album đầy đủ nhất
+
+# pt:  · falta 1
+# tr:  · còn thiếu 1
+t-13cb0ce3 = {""} · còn thiếu 1
+
+# pt:  · faltam {n}
+# tr:  · còn thiếu {n}
+t-962a95c3 = {""} · còn thiếu { $n }
+
+# pt:  · tudo em dia
+# tr:  · đã cập nhật đủ
+t-17461c12 = {""} · đã cập nhật đủ
+
+# pt:  · {l} livres no disco
+# tr:  · {l} trống trên ổ đĩa
+t-dc28174e = {""} · { $l } trống trên ổ đĩa
+
+# pt:  · {n} para você conferir
+# tr:  · {n} cần bạn kiểm tra
+t-c455fa27 = {""} · { $n } cần bạn kiểm tra
+
+# pt: Acrescentar uma saída
+# tr: Thêm một đầu ra
+t-43480438 = Thêm một đầu ra
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Đã xóa khỏi thư mục sau khi chuyển đổi: {a}
+t-09822ef7 = Đã xóa khỏi thư mục sau khi chuyển đổi: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Mọi yêu cầu pipeline hoàn tất cũng được đưa vào thư mục này
+t-51eb2693 = Mọi yêu cầu pipeline hoàn tất cũng được đưa vào thư mục này
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
+t-0b8f289b = Ảnh bìa gốc giữ nguyên toàn bộ ảnh, phù hợp để lưu trữ
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Có bài tương tự trong thư mục: {n}. Nếu không có phản hồi của bạn, các bài này sẽ không được chuyển đổi
+t-b10e4709 = Có bài tương tự trong thư mục: { $n }. Nếu không có phản hồi của bạn, các bài này sẽ không được chuyển đổi
+
+# pt: Começa quando a outra saída terminar
+# tr: Bắt đầu khi đầu ra kia kết thúc
+t-7cb90edf = Bắt đầu khi đầu ra kia kết thúc
+
+# pt: Comparando a coleção com a pasta…
+# tr: Đang so sánh bộ sưu tập với thư mục…
+t-b788f47d = Đang so sánh bộ sưu tập với thư mục…
+
+# pt: Convertendo {n} de {t}
+# tr: Đang chuyển đổi {n} trên {t}
+t-e237751f = Đang chuyển đổi { $n } trên { $t }
+
+# pt: Converter
+# tr: Chuyển đổi
+t-d9b78aef = Chuyển đổi
+
+# pt: Converter as {n}
+# tr: Chuyển đổi tất cả {n}
+t-ed226861 = Chuyển đổi tất cả { $n }
+
+# pt: Converter o que falta
+# tr: Chuyển đổi phần còn thiếu
+t-ddd7c11f = Chuyển đổi phần còn thiếu
+
+# pt: Converter o que falta…
+# tr: Chuyển đổi phần còn thiếu…
+t-0965e959 = Chuyển đổi phần còn thiếu…
+
+# pt: Converter {n}
+# tr: Chuyển đổi {n}
+t-f925762b = Chuyển đổi { $n }
+
+# pt: Esta pasta não serve
+# tr: Thư mục này không dùng được
+t-e602a4b1 = Thư mục này không dùng được
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Đã có trong thư mục dưới tên khác hoặc ở nơi khác, sẽ không lặp lại: {n}
+t-0f005313 = Đã có trong thư mục dưới tên khác hoặc ở nơi khác, sẽ không lặp lại: { $n }
+
+# pt: Já tenho
+# tr: Tôi đã có
+t-45adb70b = Tôi đã có
+
+# pt: Já tenho as {n}
+# tr: Tôi đã có đủ {n}
+t-811ec5d5 = Tôi đã có đủ { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Đang đọc nhạc đã có trong thư mục: {n} trên {t}
+t-55476375 = Đang đọc nhạc đã có trong thư mục: { $n } trên { $t }
+
+# pt: Manter em dia
+# tr: Giữ cập nhật
+t-f61f96b6 = Giữ cập nhật
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Đã thay đổi ngoài ứng dụng và giữ nguyên: {n}
+t-c02461e0 = Đã thay đổi ngoài ứng dụng và giữ nguyên: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Không kiểm tra được thư mục
+t-e57e1ef2 = Không kiểm tra được thư mục
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Những gì bạn đưa thẳng vào bộ sưu tập cũng được tự động chuyển đổi khi máy tính rảnh. Phần còn thiếu hiện tại sẽ đi qua nút bấm
+t-68a6c2ff = Những gì bạn đưa thẳng vào bộ sưu tập cũng được tự động chuyển đổi khi máy tính rảnh. Phần còn thiếu hiện tại sẽ đi qua nút bấm
+
+# pt: Original
+# tr: Gốc
+t-a2fe7692 = Gốc
+
+# pt: Parecida na pasta: {a}
+# tr: Tương tự trong thư mục: {a}
+t-8d36ac37 = Tương tự trong thư mục: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Có thể không đủ chỗ: việc chuyển đổi sẽ dừng khi ổ đĩa gần đầy, và bạn có thể tiếp tục sau
+t-5c49ce69 = Có thể không đủ chỗ: việc chuyển đổi sẽ dừng khi ổ đĩa gần đầy, và bạn có thể tiếp tục sau
+
+# pt: Qualidade e capa
+# tr: Chất lượng và ảnh bìa
+t-e75af6bd = Chất lượng và ảnh bìa
+
+# pt: Receber os pedidos novos
+# tr: Nhận yêu cầu mới
+t-17199506 = Nhận yêu cầu mới
+
+# pt: Refazer com a configuração de agora
+# tr: Làm lại với cài đặt hiện tại
+t-bd577ea8 = Làm lại với cài đặt hiện tại
+
+# pt: Refazer {n}
+# tr: Làm lại {n}
+t-99eb29d2 = Làm lại { $n }
+
+# pt: Refazer {n}…
+# tr: Làm lại {n}…
+t-8b950d22 = Làm lại { $n }…
+
+# pt: Retomar
+# tr: Tiếp tục
+t-872e8f6f = Tiếp tục
+
+# pt: Saída {n}
+# tr: Đầu ra {n}
+t-c20f0b12 = Đầu ra { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Chỉ những bản do ứng dụng tạo với định dạng, chất lượng hoặc ảnh bìa khác mới được đưa vào. Mỗi bản được thay thế khi bản mới sẵn sàng
+t-b006921d = Chỉ những bản do ứng dụng tạo với định dạng, chất lượng hoặc ảnh bìa khác mới được đưa vào. Mỗi bản được thay thế khi bản mới sẵn sàng
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Xóa đầu ra này (các tệp vẫn còn)
+t-6c5154b0 = Xóa đầu ra này (các tệp vẫn còn)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
+t-8f3617d9 = Thêm một thư mục khác, định dạng khác (vd: tất cả cũng ở MP3, phát được ở mọi nơi)
+
+# pt: Vendo o que falta…
+# tr: Đang xem còn thiếu gì…
+t-7f3176dd = Đang xem còn thiếu gì…
+
+# pt: conferindo…
+# tr: đang kiểm tra…
+t-e2d7e66e = đang kiểm tra…
+
+# pt: faixa para converter
+# tr: bài cần chuyển đổi
+t-93fd896a = bài cần chuyển đổi
+
+# pt: faixas para converter
+# tr: bài cần chuyển đổi
+t-bd6b860d = bài cần chuyển đổi
+
+# pt: falta menos de 1 min
+# tr: còn dưới 1 phút
+t-a54ee4a3 = còn dưới 1 phút
+
+# pt: faltam {t}
+# tr: còn {t}
+t-5d403b2c = còn { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · khoảng {e}
+t-5b2b2ae0 = { $f } · khoảng { $e }
+
+# pt: {n} de {t}
+# tr: {n} trên {t}
+t-24749fe0 = { $n } trên { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Lần chuyển đổi gần nhất {q}: {n}
+t-53738f25 = Lần chuyển đổi gần nhất { $q }: { $n }
 
 # pt:  · {a0} na fila
 # tr:  · {a0} trong hàng đợi
@@ -13033,10 +13337,6 @@ t-effff663 = Lưu vào wishlist: tự động tìm theo định kỳ
 # tr: Lưu những gì bạn đang tìm mà chưa thấy: ứng dụng tự tìm và báo khi có. Ngôi sao trên một lượt tìm đang mở cũng sẽ lưu.
 t-6cf9cfdf = Lưu những gì bạn đang tìm mà chưa thấy: ứng dụng tự tìm và báo khi có. Ngôi sao trên một lượt tìm đang mở cũng sẽ lưu.
 
-# pt: Ignorado
-# tr: Đã phớt lờ
-t-2dfb5fda = Đã phớt lờ
-
 # pt: Ignorado e banido
 # tr: Đã phớt lờ và chặn
 t-1d83efce = Đã phớt lờ và chặn
@@ -13052,6 +13352,10 @@ t-7231e56f = Đã tải xuống
 # pt: Já tenho conta
 # tr: Tôi đã có tài khoản
 t-bbc5aec0 = Tôi đã có tài khoản
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Đang đọc các thư mục chia sẻ…
+t-b031d77b = Đang đọc các thư mục chia sẻ…
 
 # pt: Lendo as pastas…
 # tr: Đang đọc các thư mục…
@@ -13217,6 +13521,10 @@ t-d89ef59b = Đang yêu cầu hồ sơ…
 # tr: Yêu cầu lại danh sách và hồ sơ
 t-2fc6573c = Yêu cầu lại danh sách và hồ sơ
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Đang hỏi mạng: có thể mất tới 30 giây.
+t-ec4aa2f1 = Đang hỏi mạng: có thể mất tới 30 giây.
+
 # pt: Perguntando à rede…
 # tr: Đang hỏi mạng…
 t-72954b01 = Đang hỏi mạng…
@@ -13256,10 +13564,6 @@ t-7a12ef5b = Mạng
 # pt: Responder a buscas
 # tr: Trả lời các lượt tìm kiếm
 t-9ebbd88d = Trả lời các lượt tìm kiếm
-
-# pt: Retomar
-# tr: Tiếp tục
-t-872e8f6f = Tiếp tục
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Nếu nó hỏi về Audiophile, hãy cho phép. VPN cũng có thể chặn phản hồi.
@@ -13316,6 +13620,10 @@ t-2c7a0662 = Hãy thử tên tệp hoặc người dùng khác.
 # pt: Testar
 # tr: Kiểm tra
 t-282d443a = Kiểm tra
+
+# pt: Testar a busca
+# tr: Thử tìm kiếm
+t-c5070567 = Thử tìm kiếm
 
 # pt: Testar a porta
 # tr: Thử cổng
@@ -14529,6 +14837,10 @@ t-9f4bea12 = Pipeline tìm thấy nhiều hơn một phiên bản
 # tr: Pipeline đang tắt: chính nó là thứ tải nhạc xuống
 t-d360aa58 = Pipeline đang tắt: chính nó là thứ tải nhạc xuống
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Lấy lại cùng danh sách phát chỉ thêm các bài mới, không lặp lại gì.
+t-ee7e1c66 = Lấy lại cùng danh sách phát chỉ thêm các bài mới, không lặp lại gì.
+
 # pt: Abra o Exportify no navegador
 # tr: Mở Exportify trên trình duyệt
 t-2b076fd0 = Mở Exportify trên trình duyệt
@@ -14569,6 +14881,10 @@ t-f9de7604 = Đã tạm dừng tìm kiếm: Soulseek đã ngừng phản hồi c
 # tr: Nhấn “{a0}”, đăng nhập Spotify rồi nhấn “{a1}”. Với nhiều playlist, có thể mất vài phút.
 t-21fd3c9b = Nhấn “{ $a0 }”, đăng nhập Spotify rồi nhấn “{ $a1 }”. Với nhiều playlist, có thể mất vài phút.
 
+# pt: Cole o link da playlist
+# tr: Dán liên kết danh sách phát
+t-d25446e4 = Dán liên kết danh sách phát
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: So với bộ sưu tập: {a0} trên {a1} bài
 t-2f27e5d6 = So với bộ sưu tập: { $a0 } trên { $a1 } bài
@@ -14584,6 +14900,10 @@ t-66306b23 = Bỏ qua
 # pt: Downloads do Spotify em pausa
 # tr: Đã tạm dừng tải từ Spotify
 t-e1f37e67 = Đã tạm dừng tải từ Spotify
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Phải là công khai hoặc không liệt kê. Liên kết YouTube và YouTube Music đều được. Để thêm nhiều bài, hãy dán tất cả liên kết cùng lúc.
+t-75023f97 = Phải là công khai hoặc không liệt kê. Liên kết YouTube và YouTube Music đều được. Để thêm nhiều bài, hãy dán tất cả liên kết cùng lúc.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Được đánh dấu là đến từ Spotify và không gửi tới Last.fm
@@ -14605,6 +14925,10 @@ t-909ea399 = Đang chờ tệp trong thư mục Tải xuống…
 # tr: Đang chờ {a0} từ Spotify
 t-07acb5d4 = Đang chờ { $a0 } từ Spotify
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Danh sách phát này có thể có hơn {a0} bài
+t-cc5df25e = Danh sách phát này có thể có hơn { $a0 } bài
+
 # pt: Exporte tudo
 # tr: Xuất tất cả
 t-d568f618 = Xuất tất cả
@@ -14621,13 +14945,29 @@ t-7e1ecc45 = Còn khoảng { $a0 } ngày
 # tr: Đã có tệp? Thả vào đây
 t-e8e50cbd = Đã có tệp? Thả vào đây
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Đang đọc danh sách bài của danh sách phát
+t-bdb58910 = Đang đọc danh sách bài của danh sách phát
+
+# pt: Lendo a playlist do YouTube
+# tr: Đang đọc danh sách phát YouTube
+t-bfb69440 = Đang đọc danh sách phát YouTube
+
 # pt: Lendo o que veio do Spotify
 # tr: Đang đọc những gì đến từ Spotify
 t-7346d141 = Đang đọc những gì đến từ Spotify
 
+# pt: Ler a playlist
+# tr: Đọc danh sách phát
+t-87a76c7f = Đọc danh sách phát
+
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Mất khoảng {a0} ngày. Bạn có thể tạm dừng bất cứ lúc nào.
 t-620ad507 = Mất khoảng { $a0 } ngày. Bạn có thể tạm dừng bất cứ lúc nào.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: Còn {a0} nữa sẽ hiện khi bạn trả lời
+t-901473de = Còn { $a0 } nữa sẽ hiện khi bạn trả lời
 
 # pt: Marque pelo menos uma linha
 # tr: Đánh dấu ít nhất một dòng
@@ -14661,6 +15001,10 @@ t-77ffcf9a = Trên Soulseek, ai đang trực tuyến sẽ thay đổi: tôi sẽ
 # tr: Không tìm thấy: {a0}
 t-b888b940 = Không tìm thấy: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile chỉ đọc tên danh sách phát và không bao giờ tải âm thanh YouTube. Phần còn thiếu được yêu cầu qua pipeline, như mọi yêu cầu khác.
+t-c333e59e = Audiophile chỉ đọc tên danh sách phát và không bao giờ tải âm thanh YouTube. Phần còn thiếu được yêu cầu qua pipeline, như mọi yêu cầu khác.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify chuyển tên playlist thành chữ thường. Bạn có thể đổi tên sau.
 t-f7902a31 = Exportify chuyển tên playlist thành chữ thường. Bạn có thể đổi tên sau.
@@ -14669,13 +15013,25 @@ t-f7902a31 = Exportify chuyển tên playlist thành chữ thường. Bạn có 
 # tr: Tệp được nhận diện tự động ngay khi tải xong.
 t-591b7aed = Tệp được nhận diện tự động ngay khi tải xong.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Nghệ sĩ và tên bài lấy từ tiêu đề mỗi video. Khi không chắc, bài sẽ gửi đến bạn kiểm tra trước khi thêm vào.
+t-47d793a3 = Nghệ sĩ và tên bài lấy từ tiêu đề mỗi video. Khi không chắc, bài sẽ gửi đến bạn kiểm tra trước khi thêm vào.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Đã hết hạn mức hôm nay. Ngày mai sẽ tự tiếp tục.
 t-9e9b6c04 = Đã hết hạn mức hôm nay. Ngày mai sẽ tự tiếp tục.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Liên kết Spotify chỉ hiện {a0} bài đầu của “{a1}”. Để có cả danh sách, hãy lấy từ Spotify bằng Exportify: danh sách sẽ được tạo ở đây với đủ mọi bài.
+t-7e239baa = Liên kết Spotify chỉ hiện { $a0 } bài đầu của “{ $a1 }”. Để có cả danh sách, hãy lấy từ Spotify bằng Exportify: danh sách sẽ được tạo ở đây với đủ mọi bài.
+
 # pt: O que você já ouviu → Histórico
 # tr: Những gì đã nghe → Lịch sử
 t-df66952f = Những gì đã nghe → Lịch sử
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Tên bài lấy từ tiêu đề mỗi video. Phần nào còn nghi ngờ, bạn kiểm tra lại sau, trong phần tiến trình.
+t-c5300816 = Tên bài lấy từ tiêu đề mỗi video. Phần nào còn nghi ngờ, bạn kiểm tra lại sau, trong phần tiến trình.
 
 # pt: Para conferir
 # tr: Cần kiểm tra
@@ -14697,9 +15053,25 @@ t-f77a20f6 = Đã yêu cầu
 # tr: Yêu cầu Spotify
 t-c7dc985d = Yêu cầu Spotify
 
+# pt: Pedir só as {a0}
+# tr: Chỉ yêu cầu {a0}
+t-712077d1 = Chỉ yêu cầu { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Qua Pipeline, bài hát yêu thích trước
 t-cc67b7c5 = Qua Pipeline, bài hát yêu thích trước
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Qua pipeline, theo thứ tự danh sách phát
+t-2cb407b1 = Qua pipeline, theo thứ tự danh sách phát
+
+# pt: Playlist {a0} de {a1}
+# tr: Playlist {a0} trên {a1}
+t-2638a7c5 = Playlist { $a0 } trên { $a1 }
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Ở đây chỉ {a0} bài đầu của “{a1}” thành yêu cầu. Để có cả danh sách, hãy lấy từ YouTube: danh sách sẽ được tạo ở đây và đầy dần khi các bài về.
+t-697f7b2f = Ở đây chỉ { $a0 } bài đầu của “{ $a1 }” thành yêu cầu. Để có cả danh sách, hãy lấy từ YouTube: danh sách sẽ được tạo ở đây và đầy dần khi các bài về.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Ít dung lượng đĩa: giải phóng bớt để tiếp tục
@@ -14717,9 +15089,17 @@ t-c0ffc7df = Dùng được với .zip hoặc .csv của Exportify, và .zip do 
 # tr: Bài hát yêu thích, playlist và album đã lưu của bạn sẽ về đây. Những gì bạn đã có sẽ được thêm ngay.
 t-7d5754cd = Bài hát yêu thích, playlist và album đã lưu của bạn sẽ về đây. Những gì bạn đã có sẽ được thêm ngay.
 
+# pt: Só a lista de músicas
+# tr: Chỉ danh sách bài
+t-08cbb52e = Chỉ danh sách bài
+
 # pt: Só as curtidas
 # tr: Chỉ bài hát yêu thích
 t-8946065b = Chỉ bài hát yêu thích
+
+# pt: Trazer de novo atualiza
+# tr: Lấy lại sẽ cập nhật
+t-dd8fdb27 = Lấy lại sẽ cập nhật
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Nhập lại chỉ thêm những gì mới. Những thay đổi bạn làm ở đây vẫn được giữ.
@@ -14737,13 +15117,17 @@ t-d876f02c = Đưa vào Audiophile
 # tr: Mọi thứ gọn trong một ngày
 t-6b04beb9 = Mọi thứ gọn trong một ngày
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Tiêu đề video lộn xộn
+t-ef83f487 = Tiêu đề video lộn xộn
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Mỗi {n} phút một tìm kiếm, cố ý chậm để tài khoản Soulseek của bạn không bị chặn: còn lại {tempo}.
 t-c6e071ac = Mỗi { $n } phút một tìm kiếm, cố ý chậm để tài khoản Soulseek của bạn không bị chặn: còn lại { $tempo }.
 
-# pt: Ver as playlists
-# tr: Xem playlist
-t-4b67b3c9 = Xem playlist
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: Một danh sách phát YouTube hoặc YouTube Music sẽ được chuyển về đây. Những gì bạn đã có vào ngay, phần còn lại đến qua pipeline.
+t-5255694c = Một danh sách phát YouTube hoặc YouTube Music sẽ được chuyển về đây. Những gì bạn đã có vào ngay, phần còn lại đến qua pipeline.
 
 # pt: Voltar ao andamento
 # tr: Quay lại tiến trình
@@ -15029,17 +15413,257 @@ t-8a7aa373 = Quay lại (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
-# pt: Arquivo danificado
-# tr: Tệp bị hỏng
-t-85dc69e2 = Tệp bị hỏng
+# pt:  · fora da rodada: {q}
+# tr:  · bị loại khỏi lượt: {q}
+t-f81c1a19 = {""} · bị loại khỏi lượt: { $q }
+
+# pt:  · sem plugin para: {q}
+# tr:  · không có plugin cho: {q}
+t-c1ffeb3d = {""} · không có plugin cho: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} áp dụng tự động
+t-37235977 = {""} · { $n } áp dụng tự động
+
+# pt:  · {n} já verificadas
+# tr:  · {n} đã kiểm tra
+t-447c0061 = {""} · { $n } đã kiểm tra
+
+# pt: (vazio)
+# tr: (trống)
+t-ee093fd3 = (trống)
+
+# pt: Aceitar
+# tr: Chấp nhận
+t-939b2c3a = Chấp nhận
+
+# pt: Aceitar a faixa toda
+# tr: Chấp nhận cả bài
+t-6bfca34c = Chấp nhận cả bài
+
+# pt: Aceitar todas
+# tr: Chấp nhận tất cả
+t-b32e8ffd = Chấp nhận tất cả
+
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Chưa kiểm tra. Lần đầu sẽ mất một lúc, theo nhịp của plugin; sau đó chỉ kiểm tra những gì đã thay đổi.
+t-bd0f27eb = Chưa kiểm tra. Lần đầu sẽ mất một lúc, theo nhịp của plugin; sau đó chỉ kiểm tra những gì đã thay đổi.
+
+# pt: Automático ou só sugerir
+# tr: Tự động hoặc chỉ gợi ý
+t-2017793e = Tự động hoặc chỉ gợi ý
+
+# pt: Dados ({n})
+# tr: Dữ liệu ({n})
+t-f0d4f2ab = Dữ liệu ({ $n })
+
+# pt: Desfeita
+# tr: Đã hoàn tác
+t-f0e591c6 = Đã hoàn tác
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Đang chờ đến lượt: plugin đang tải qua dây chuyền
+t-c9c2d406 = Đang chờ đến lượt: plugin đang tải qua dây chuyền
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Bài thiếu lời hoặc thời gian sẽ tìm bản đồng bộ. Nhạc không lời thì không sao.
+t-df2ac9d6 = Bài thiếu lời hoặc thời gian sẽ tìm bản đồng bộ. Nhạc không lời thì không sao.
+
+# pt: Ignorar todas
+# tr: Bỏ qua tất cả
+t-b9df0180 = Bỏ qua tất cả
+
+# pt: Letras ({n})
+# tr: Lời bài hát ({n})
+t-593f5c0b = Lời bài hát ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Bật ít nhất một trong các kiểm tra bên dưới
+t-58980e79 = Bật ít nhất một trong các kiểm tra bên dưới
+
+# pt: Nada para revisar
+# tr: Không có gì để xem lại
+t-fb362039 = Không có gì để xem lại
+
+# pt: Nunca mais sugerir
+# tr: Không gợi ý nữa
+t-d6a03799 = Không gợi ý nữa
+
+# pt: Não é instrumental
+# tr: Không phải nhạc không lời
+t-9467e3e4 = Không phải nhạc không lời
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Kết quả sẽ hiện ở đây khi plugin trả lời.
+t-a94d52d9 = Kết quả sẽ hiện ở đây khi plugin trả lời.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Máy rảnh: sau {n} phút không dùng, chỉ khi đang cắm sạc.
+t-3d55bbba = Máy rảnh: sau { $n } phút không dùng, chỉ khi đang cắm sạc.
+
+# pt: Pausada
+# tr: Đã tạm dừng
+t-b665dc9a = Đã tạm dừng
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Khi kiểm tra tìm được bản tốt hơn, nó sẽ hiện ở đây để bạn quyết định.
+t-3a3bbc15 = Khi kiểm tra tìm được bản tốt hơn, nó sẽ hiện ở đây để bạn quyết định.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Tôn trọng nhịp của plugin và chờ đến lượt khi dây chuyền đang tải qua chúng.
+t-494e6525 = Tôn trọng nhịp của plugin và chờ đến lượt khi dây chuyền đang tải qua chúng.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Không mất dữ liệu thắng có mất dữ liệu; sau đó nhiều bit và tần số lấy mẫu hơn; sau đó cùng master. Bản cũ sẽ vào _substituidos và có thể hoàn tác việc đổi.
+t-759b53ca = Không mất dữ liệu thắng có mất dữ liệu; sau đó nhiều bit và tần số lấy mẫu hơn; sau đó cùng master. Bản cũ sẽ vào _substituidos và có thể hoàn tác việc đổi.
+
+# pt: Simples
+# tr: Đơn giản
+t-0e010f84 = Đơn giản
+
+# pt: Só sugerir
+# tr: Chỉ gợi ý
+t-4616fa79 = Chỉ gợi ý
+
+# pt: Todas ({n})
+# tr: Tất cả ({n})
+t-60669aa3 = Tất cả ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một.
+t-888cf00c = Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một. Chế độ tự động chỉ ghi khi bật "Ghi số sao vào các tệp" trong Cài đặt.
+t-3aa673cc = Tiêu đề, nghệ sĩ, album, năm, số, thể loại và ảnh bìa, từng trường một. Chế độ tự động chỉ ghi khi bật "Ghi số sao vào các tệp" trong Cài đặt.
+
+# pt: Uma hora antes
+# tr: Trước đó một giờ
+t-1a8a2017 = Trước đó một giờ
+
+# pt: Uma hora depois
+# tr: Sau đó một giờ
+t-29038754 = Sau đó một giờ
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Đang kiểm tra {a0} trên {a1} · {a2} phát hiện
+t-f62023ff = Đang kiểm tra { $a0 } trên { $a1 } · { $a2 } phát hiện
+
+# pt: Verificar agora
+# tr: Kiểm tra ngay
+t-78a53566 = Kiểm tra ngay
+
+# pt: Verificar sozinho
+# tr: Tự kiểm tra
+t-758ea804 = Tự kiểm tra
+
+# pt: Verificar tudo de novo
+# tr: Kiểm tra lại tất cả
+t-bf0de00d = Kiểm tra lại tất cả
+
+# pt: Versões ({n})
+# tr: Phiên bản ({n})
+t-2426bbe0 = Phiên bản ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Phiên bản tốt hơn, dữ liệu và lời bài hát, chỉ hỏi các plugin của bạn. Không có gì thay đổi nếu bạn chưa chấp nhận.
+t-adf32d74 = Phiên bản tốt hơn, dữ liệu và lời bài hát, chỉ hỏi các plugin của bạn. Không có gì thay đổi nếu bạn chưa chấp nhận.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Gợi ý lại {n} mục đã từ chối
+t-9901d7ba = Gợi ý lại { $n } mục đã từ chối
+
+# pt: a partir das {h}:00
+# tr: từ {h}:00
+t-7ec34122 = từ { $h }:00
+
+# pt: cancelada
+# tr: đã hủy
+t-e550f2ad = đã hủy
+
+# pt: falta cerca de {t}
+# tr: còn khoảng {t}
+t-74665c12 = còn khoảng { $t }
+
+# pt: fora da rodada: {q}
+# tr: bị loại khỏi lượt: {q}
+t-d4f8e79a = bị loại khỏi lượt: { $q }
+
+# pt: lento: {q}
+# tr: chậm: {q}
+t-be179e76 = chậm: { $q }
+
+# pt: {nome}: instrumental
+# tr: {nome}: nhạc không lời
+t-54c08b3c = { $nome }: nhạc không lời
+
+# pt: {n} já verificadas
+# tr: {n} đã kiểm tra
+t-9f5cb5ba = { $n } đã kiểm tra
+
+# pt: {n} por minuto
+# tr: {n} mỗi phút
+t-6fa6f07c = { $n } mỗi phút
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Là nhạc không lời
+t-652bb0e3 = Là nhạc không lời
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Gần nhất: {quando} · {a0} · {a1} phiên bản, {a2} có dữ liệu, {a3} lời · {a4} nhạc không lời ổn
+t-95a6ee6c = Gần nhất: { $quando } · { $a0 } · { $a1 } phiên bản, { $a2 } có dữ liệu, { $a3 } lời · { $a4 } nhạc không lời ổn
 
 # pt: Arquivo íntegro
 # tr: Tệp nguyên vẹn
 t-bb6ceb89 = Tệp nguyên vẹn
 
+# pt: Buscar à mão
+# tr: Tìm thủ công
+t-22ac79f2 = Tìm thủ công
+
+# pt: Coleção conferida
+# tr: Đã kiểm tra bộ sưu tập
+t-3e7eca8e = Đã kiểm tra bộ sưu tập
+
+# pt: Com problema
+# tr: Có vấn đề
+t-e5702288 = Có vấn đề
+
+# pt: Conferir as novas sozinho
+# tr: Tự kiểm tra các bài mới
+t-671a5dc4 = Tự kiểm tra các bài mới
+
+# pt: Conferir se é sem perda de verdade
+# tr: Kiểm tra có thật sự lossless không
+t-c06be522 = Kiểm tra có thật sự lossless không
+
+# pt: Conferência parada
+# tr: Đã tạm dừng kiểm tra
+t-4491e829 = Đã tạm dừng kiểm tra
+
+# pt: Contando o que já foi conferido…
+# tr: Đang đếm những gì đã kiểm tra…
+t-0e32bd66 = Đang đếm những gì đã kiểm tra…
+
+# pt: Copiar a lista
+# tr: Sao chép danh sách
+t-1e0d9697 = Sao chép danh sách
+
 # pt: Desenhando o espectro…
 # tr: Đang vẽ phổ âm…
 t-007123be = Đang vẽ phổ âm…
+
+# pt: Desmarcar
+# tr: Bỏ chọn
+t-eb52cf3d = Bỏ chọn
+
+# pt: Desmarcar todos
+# tr: Bỏ chọn tất cả
+t-1a62c54c = Bỏ chọn tất cả
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Ghi là {b} bit nhưng chỉ dùng {u}
@@ -15049,9 +15673,21 @@ t-98952983 = Ghi là { $b } bit nhưng chỉ dùng { $u }
 # tr: Chọn tệp
 t-02705940 = Chọn tệp
 
+# pt: Escolher pasta
+# tr: Chọn thư mục
+t-fc6f2773 = Chọn thư mục
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Định dạng này vốn đã mất dữ liệu: âm cao bị cắt là bình thường.
 t-55d52d5a = Định dạng này vốn đã mất dữ liệu: âm cao bị cắt là bình thường.
+
+# pt: Está bom, não avisar de novo
+# tr: Ổn rồi, đừng cảnh báo nữa
+t-029be921 = Ổn rồi, đừng cảnh báo nữa
+
+# pt: Estão bons, não avisar de novo
+# tr: Ổn cả rồi, đừng cảnh báo nữa
+t-7dbab81c = Ổn cả rồi, đừng cảnh báo nữa
 
 # pt: Integridade não conferida
 # tr: Chưa kiểm tra tính toàn vẹn
@@ -15061,33 +15697,121 @@ t-5f1b4a07 = Chưa kiểm tra tính toàn vẹn
 # tr: Đang đọc toàn bộ tệp…
 t-0c46b52d = Đang đọc toàn bộ tệp…
 
+# pt: Marcados como bons
+# tr: Đã đánh dấu là tốt
+t-4c54eb85 = Đã đánh dấu là tốt
+
+# pt: Marcar
+# tr: Đánh dấu
+t-047f1f6b = Đánh dấu
+
+# pt: Marcar todos
+# tr: Đánh dấu tất cả
+t-1e1c83ae = Đánh dấu tất cả
+
+# pt: Minha coleção
+# tr: Bộ sưu tập của tôi
+t-782c3b22 = Bộ sưu tập của tôi
+
+# pt: Nenhum FLAC falso
+# tr: Không có FLAC giả
+t-f091dd7b = Không có FLAC giả
+
+# pt: Nenhum arquivo com problema
+# tr: Không có tệp nào gặp sự cố
+t-7351cea8 = Không có tệp nào gặp sự cố
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Không có tệp nào được đánh dấu là tốt
+t-3e52157e = Không có tệp nào được đánh dấu là tốt
+
+# pt: Nenhum problema até agora
+# tr: Chưa có sự cố nào
+t-eaf5ba1f = Chưa có sự cố nào
+
+# pt: Nenhum suspeito
+# tr: Không có tệp đáng ngờ
+t-c92f1b24 = Không có tệp đáng ngờ
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Không vẽ được phổ âm: {e}
 t-ce5ddd57 = Không vẽ được phổ âm: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Từ giờ, bài nào vào bộ sưu tập sẽ được kiểm tra khi máy tính rảnh
+t-81a9a8c6 = Từ giờ, bài nào vào bộ sưu tập sẽ được kiểm tra khi máy tính rảnh
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Xem phổ tần của từng tệp FLAC, WAV hoặc AIFF trong bộ sưu tập để tìm MP3 đã chuyển đổi. Có thể dừng và tiếp tục sau
+t-28d260ba = Xem phổ tần của từng tệp FLAC, WAV hoặc AIFF trong bộ sưu tập để tìm MP3 đã chuyển đổi. Có thể dừng và tiếp tục sau
+
+# pt: Pedido: ver na Esteira
+# tr: Yêu cầu: xem trong Pipeline
+t-4b321e1b = Yêu cầu: xem trong Pipeline
+
+# pt: Pedir versão melhor
+# tr: Yêu cầu bản tốt hơn
+t-380f4f0f = Yêu cầu bản tốt hơn
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Yêu cầu bản tốt hơn cho các FLAC giả ({n})
+t-f46c5502 = Yêu cầu bản tốt hơn cho các FLAC giả ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Yêu cầu bản tốt hơn cho các mục đã đánh dấu ({n})
+t-d33590e2 = Yêu cầu bản tốt hơn cho các mục đã đánh dấu ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Thả bài hát hoặc một thư mục vào đây
 t-c85ff353 = Thả bài hát hoặc một thư mục vào đây
 
+# pt: Suspeitos
+# tr: Đáng ngờ
+t-afbd8e1e = Đáng ngờ
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 chuyển sang FLAC bị mất âm cao, thể hiện trên phổ âm bằng một đường cắt thẳng ở phía trên. Trình kiểm tra vẽ cả bài và cho biết điều nó tìm thấy.
 t-ba3947c0 = MP3 chuyển sang FLAC bị mất âm cao, thể hiện trên phổ âm bằng một đường cắt thẳng ở phía trên. Trình kiểm tra vẽ cả bài và cho biết điều nó tìm thấy.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Xem một tệp có thật sự không mất dữ liệu hay không, từ bất kỳ thư mục nào. Không có gì bị thay đổi.
-t-f578d36a = Xem một tệp có thật sự không mất dữ liệu hay không, từ bất kỳ thư mục nào. Không có gì bị thay đổi.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Xem nhạc của bạn có thật sự không mất dữ liệu không. Kiểm tra không thay đổi gì cả.
+t-5670a20e = Xem nhạc của bạn có thật sự không mất dữ liệu không. Kiểm tra không thay đổi gì cả.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Xem phổ tần của các tệp đáng ngờ
+t-3518257d = Xem phổ tần của các tệp đáng ngờ
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Bạn đã nói là ổn: sẽ không cảnh báo nữa
+t-96d0b70d = Bạn đã nói là ổn: sẽ không cảnh báo nữa
+
+# pt: Voltar a avisar
+# tr: Cảnh báo lại
+t-d33d004a = Cảnh báo lại
+
+# pt: está bom para você
+# tr: ổn với bạn
+t-f6d50bd0 = ổn với bạn
+
+# pt: nenhum problema
+# tr: không có vấn đề
+t-6b3116b2 = không có vấn đề
+
+# pt: por conferir: {n}
+# tr: còn cần kiểm tra: {n}
+t-ebd5621e = còn cần kiểm tra: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} / {a1} đã kiểm tra
+t-f214b747 = { $a0 } / { $a1 } đã kiểm tra
 
 # pt: {a0} de {a1} conferidos
 # tr: Đã kiểm tra {a0} / {a1}
 t-f205acbd = Đã kiểm tra { $a0 } / { $a1 }
 
-# pt: {a0} · nenhum problema
-# tr: {a0} · không có vấn đề
-t-6d3b79b8 = { $a0 } · không có vấn đề
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} có vấn đề
-t-1f77eef2 = { $a0 } · { $a1 } có vấn đề
+# pt: {n} com problema
+# tr: {n} có sự cố
+t-fd8458cc = { $n } có sự cố
 
 # pt: Barras
 # tr: Thanh
@@ -15121,33 +15845,45 @@ t-50a754e7 = Đã tìm thấy lời đồng bộ
 # tr: Đã xuất bộ sưu tập: {a0}
 t-5cef719a = Đã xuất bộ sưu tập: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Đã hoàn tác: mọi thứ như cũ
+t-bf6e6215 = Đã hoàn tác: mọi thứ như cũ
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: Bài này đã có lời đồng bộ
 t-9252cb58 = Bài này đã có lời đồng bộ
 
-# pt: Ficar com esta
-# tr: Giữ bản này
-t-09a0e066 = Giữ bản này
+# pt: Ficar com a sugerida em {a0}?
+# tr: Giữ bản được gợi ý cho {a0}?
+t-98c1bc44 = Giữ bản được gợi ý cho { $a0 }?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Chỉ giữ bản {a0}?
-t-34674dee = Chỉ giữ bản { $a0 }?
+# pt: Ficar com as sugeridas
+# tr: Giữ các bản được gợi ý
+t-c056db7e = Giữ các bản được gợi ý
 
 # pt: Letra gravada no arquivo
 # tr: Đã ghi lời bài hát vào tệp
 t-a21a888f = Đã ghi lời bài hát vào tệp
 
-# pt: Nada foi tirado: {e}
-# tr: Không bỏ gì cả: {e}
-t-cf4ebb45 = Không bỏ gì cả: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: Không có lời tốt hơn trong plugin hay trên LRCLIB
 t-673e466d = Không có lời tốt hơn trong plugin hay trên LRCLIB
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Không hoàn tác được hết: {e}
+t-732ae1d5 = Không hoàn tác được hết: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Không lưu được: {e}
+t-7335f9fb = Không lưu được: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Không có lời bài hát đã tải cho bài này
 t-de535dca = Không có lời bài hát đã tải cho bài này
+
+# pt: O grupo voltou para a lista
+# tr: Nhóm đã quay lại danh sách
+t-3703cb28 = Nhóm đã quay lại danh sách
 
 # pt: Procurando a letra…
 # tr: Đang tìm lời bài hát…
@@ -15157,13 +15893,37 @@ t-47deaabd = Đang tìm lời bài hát…
 # tr: Đang tìm lời tốt hơn…
 t-32f05c5c = Đang tìm lời tốt hơn…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Vào thùng rác của ứng dụng: {lista}. Điểm và lượt thích chuyển sang bản được giữ, và các playlist được cập nhật.
-t-22a5d88b = Vào thùng rác của ứng dụng: { $lista }. Điểm và lượt thích chuyển sang bản được giữ, và các playlist được cập nhật.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: đã giữ phiên bản {a0}, {a1} trong thùng rác của ứng dụng
+t-101f4543 = đã giữ phiên bản { $a0 }, { $a1 } trong thùng rác của ứng dụng
 
-# pt: {a0} na lixeira do app
-# tr: {a0} trong thùng rác của ứng dụng
-t-9292b5ed = { $a0 } trong thùng rác của ứng dụng
+# pt: guardado como “não são repetidas”
+# tr: đã lưu là “không trùng lặp”
+t-1336fc19 = đã lưu là “không trùng lặp”
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) sẽ vào thùng rác của ứng dụng, nơi được làm trống sau 30 ngày. Đánh giá, dấu yêu thích và playlist sẽ chuyển sang bản được giữ. Bạn có thể hoàn tác tất cả cùng lúc.
+t-ffeb1c01 = { $a0 } ({ $a1 }) sẽ vào thùng rác của ứng dụng, nơi được làm trống sau 30 ngày. Đánh giá, dấu yêu thích và playlist sẽ chuyển sang bản được giữ. Bạn có thể hoàn tác tất cả cùng lúc.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: Đã xử lý {a0}, còn {a1} trong danh sách. {e}
+t-9a393143 = Đã xử lý { $a0 }, còn { $a1 } trong danh sách. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: Đã xử lý {a0}, {a1} trong thùng rác của ứng dụng
+t-c09bf3ff = Đã xử lý { $a0 }, { $a1 } trong thùng rác của ứng dụng
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: chưa xóa gì, {e}
+t-9d653f32 = { $titulo }: chưa xóa gì, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: không còn hiện là bản trùng
+t-7301ab8a = { $titulo }: không còn hiện là bản trùng
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Đã hủy chuyển đổi. Phần đã chuyển đổi vẫn ở trong thư mục
+t-2926151e = Đã hủy chuyển đổi. Phần đã chuyển đổi vẫn ở trong thư mục
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Khóa và bí mật đều gồm 32 chữ và số. Sao chép cả hai từ trang API.
@@ -15633,6 +16393,10 @@ t-444024d0 = Tên người dùng tối đa 30 ký tự, không có khoảng tr�
 # tr: Luôn tìm kiếm (ví dụ: miles davis kind of blue)
 t-6d21d0a7 = Luôn tìm kiếm (ví dụ: miles davis kind of blue)
 
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài khoản: tìm kiếm có thể trả về rỗng.
+t-ff18263a = Máy chủ đã nhận dữ liệu nhưng chưa xác nhận tài khoản: tìm kiếm có thể trả về rỗng.
+
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Máy chủ chưa xác nhận tài khoản {usuario}: đăng xuất rồi đăng nhập lại, hoặc chọn tên khác
 t-1d5b146e = Máy chủ chưa xác nhận tài khoản { $usuario }: đăng xuất rồi đăng nhập lại, hoặc chọn tên khác
@@ -16081,9 +16845,29 @@ t-8724036a = { $u } đã mất quyền truy cập phòng
 # tr: chú ý
 t-abed719c = chú ý
 
+# pt: Baixar {n}?
+# tr: Tải {n} xuống?
+t-9451f10f = Tải { $n } xuống?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Mỗi câu hỏi sẽ lấy bài giống đầu tiên trong bộ sưu tập của bạn. Bạn có thể hoàn tác sau.
+t-0d6da09c = Mỗi câu hỏi sẽ lấy bài giống đầu tiên trong bộ sưu tập của bạn. Bạn có thể hoàn tác sau.
+
+# pt: De volta às dúvidas
+# tr: Đã đưa lại vào các câu hỏi
+t-d415e490 = Đã đưa lại vào các câu hỏi
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Không bài giống nào phù hợp, và tất cả sẽ vào hàng đợi tải xuống. Bạn có thể hoàn tác sau.
+t-257217d8 = Không bài giống nào phù hợp, và tất cả sẽ vào hàng đợi tải xuống. Bạn có thể hoàn tác sau.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Không thể đưa từ Spotify: {e}
 t-762b1e47 = Không thể đưa từ Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Không lấy được từ YouTube: {e}
+t-23c38e9a = Không lấy được từ YouTube: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Tôi không nhận ra tệp này. Dùng được .zip hoặc .csv từ Exportify, hoặc .zip mà Spotify gửi.
@@ -16093,18 +16877,110 @@ t-f0d4c503 = Tôi không nhận ra tệp này. Dùng được .zip hoặc .csv t
 # tr: Xong: những gì bạn đã chọn đã có ở đây.
 t-0e1d78cf = Xong: những gì bạn đã chọn đã có ở đây.
 
+# pt: dúvida
+# tr: câu hỏi
+t-d490698c = câu hỏi
+
+# pt: dúvidas
+# tr: câu hỏi
+t-9e56dc6d = câu hỏi
+
 # pt: o arquivo é grande demais
 # tr: tệp quá lớn
 t-a69ec6bd = tệp quá lớn
+
+# pt: {a0} resolvidas de uma vez
+# tr: Đã xử lý {a0} cùng lúc
+t-6b48778d = Đã xử lý { $a0 } cùng lúc
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}” bị bỏ ra ngoài
+t-dccb54d2 = “{ $nome }” bị bỏ ra ngoài
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}” sẽ vào hàng đợi tải xuống
+t-e63114c0 = “{ $nome }” sẽ vào hàng đợi tải xuống
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”: đã ghép với bài trong bộ sưu tập
+t-9ad13813 = “{ $nome }”: đã ghép với bài trong bộ sưu tập
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: Không tải được tokens.toml của gói giao diện ({e}); dùng mặc định.
 t-f936d01c = Không tải được tokens.toml của gói giao diện ({ $e }); dùng mặc định.
 
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Đã bỏ chọn: lần kiểm tra tới sẽ tìm lời
+t-aeb803a7 = Đã bỏ chọn: lần kiểm tra tới sẽ tìm lời
+
+# pt: Ignorado
+# tr: Đã phớt lờ
+t-2dfb5fda = Đã phớt lờ
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Đã đánh dấu nhạc không lời: không có lời là ổn
+t-7a75db77 = Đã đánh dấu nhạc không lời: không có lời là ổn
+
+# pt: Não vou sugerir isto de novo
+# tr: Sẽ không gợi ý lại điều này
+t-dbacb059 = Sẽ không gợi ý lại điều này
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Đã hủy kiểm tra: {n} kết quả
+t-b9243392 = Đã hủy kiểm tra: { $n } kết quả
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kiểm tra xong: không có gì để cải thiện
+t-e6796faf = Kiểm tra xong: không có gì để cải thiện
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kiểm tra xong: {n} kết quả cần xem lại
+t-72e74ebd = Kiểm tra xong: { $n } kết quả cần xem lại
+
+# pt: {n} aceito(s)
+# tr: đã chấp nhận {n}
+t-75ee6082 = đã chấp nhận { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: đã chấp nhận {n}, {f} không: {e}
+t-cab0d37c = đã chấp nhận { $n }, { $f } không: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} từ chối đã được quên
+t-f229f796 = { $n } từ chối đã được quên
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: Đã bỏ qua {n} kết quả
+t-1fca34b3 = Đã bỏ qua { $n } kết quả
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} kết quả sẽ không quay lại nữa
+t-65f35d7a = { $n } kết quả sẽ không quay lại nữa
+
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Đã kiểm tra {a0}: tất cả thật sự lossless
+t-581998d4 = Đã kiểm tra { $a0 }: tất cả thật sự lossless
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Đã kiểm tra {a0}: {a1} FLAC giả và {a2} đáng ngờ
+t-1caa78dd = Đã kiểm tra { $a0 }: { $a1 } FLAC giả và { $a2 } đáng ngờ
+
 # pt: Nenhum arquivo de música aí
 # tr: Không có tệp nhạc nào ở đó
 t-42cd2d0b = Không có tệp nhạc nào ở đó
 
+# pt: Não avisa de novo: {a0}
+# tr: Không cảnh báo nữa: {a0}
+t-063ded86 = Không cảnh báo nữa: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Bộ sưu tập không có nhạc lossless để kiểm tra
+t-fd5ae2ef = Bộ sưu tập không có nhạc lossless để kiểm tra
+
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Đã lấy {a0} tệp đầu tiên: đó là giới hạn mỗi lần
 t-9841c7c7 = Đã lấy { $a0 } tệp đầu tiên: đó là giới hạn mỗi lần
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Trình kiểm tra: {a0} · {a1} có sự cố
+t-6ff51e5c = Trình kiểm tra: { $a0 } · { $a1 } có sự cố

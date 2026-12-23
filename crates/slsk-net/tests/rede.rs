@@ -354,6 +354,81 @@ async fn rede_distribuida() {
     d.esperar(|e| matches!(e, Evento::Busca { token: 11, .. })).await;
 }
 
+/// Abre conexões e cala: passando do teto por IP, as novas fecham na hora; quando elas saem, o lugar volta.
+#[tokio::test]
+async fn conexoes_caladas_nao_tomam_a_porta() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::novo();
+    a.rede.enviar(Comando::Conectar(opcoes(&fs, "ana")));
+    let e = a
+        .esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))
+        .await;
+    let Evento::Estado(Estado::Conectado { porta, .. }) = e else {
+        unreachable!()
+    };
+    let mut caladas = Vec::new();
+    for _ in 0..80 {
+        caladas.push(tokio::net::TcpStream::connect(("127.0.0.1", porta)).await.unwrap());
+    }
+    let mut fechadas = 0;
+    for s in &mut caladas {
+        let mut b = [0u8; 1];
+        if let Ok(r) = tokio::time::timeout(Duration::from_millis(20), s.read(&mut b)).await {
+            assert!(!matches!(r, Ok(n) if n > 0));
+            fechadas += 1;
+        }
+    }
+    assert_eq!(fechadas, 16, "80 de um IP só, com teto de 64");
+    drop(caladas);
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    let mut b = Cliente::entrar(&fs, "bia").await;
+    mensagem_chega(&fs, &mut a, &mut b).await;
+}
+
+/// Uma lista de compartilhados que ninguém pediu não vira evento; a pedida, sim.
+#[tokio::test]
+async fn lista_so_a_pedida() {
+    use slsk_net::proto::pares::{SharedFileListRequest, SharedFileListResponse};
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let mut a = Cliente::entrar(&fs, "ana").await;
+    let mut b = Cliente::entrar(&fs, "bia").await;
+    b.rede.par("ana", SharedFileListResponse::default());
+    b.rede.par("ana", UserInfoRequest {});
+    let e = a.esperar(|e| matches!(e, Evento::Par { .. })).await;
+    assert!(
+        matches!(
+            e,
+            Evento::Par {
+                msg: Par::UserInfoRequest(_),
+                ..
+            }
+        ),
+        "a lista não pedida foi ignorada: {e:?}"
+    );
+    a.rede.par("bia", SharedFileListRequest {});
+    b.esperar(|e| {
+        matches!(
+            e,
+            Evento::Par {
+                msg: Par::SharedFileListRequest(_),
+                ..
+            }
+        )
+    })
+    .await;
+    b.rede.par("ana", SharedFileListResponse::default());
+    a.esperar(|e| {
+        matches!(
+            e,
+            Evento::Par {
+                msg: Par::SharedFileListResponse(_),
+                ..
+            }
+        )
+    })
+    .await;
+}
+
 #[tokio::test]
 async fn lixo_na_porta_de_escuta_nao_derruba_nada() {
     let fs = ServidorFalso::iniciar().await.unwrap();

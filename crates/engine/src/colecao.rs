@@ -256,7 +256,7 @@ impl Motor {
 
     /// Volta as pastas como estavam antes de juntar. `false`: não havia o que desfazer.
     pub fn colecao_desfazer(&self) -> Res<bool> {
-        let Some(antes) = self.config().biblioteca.antes_de_juntar else {
+        let Some(antes) = self.config().biblioteca.antes_de_juntar.clone() else {
             return Ok(false);
         };
         self.mudar_config(|c| {
@@ -276,7 +276,7 @@ impl Motor {
 
     /// O cliente do Soulseek recebe as pastas novas (compartilhamento, downloads).
     fn colecao_avisar_cliente(&self) {
-        self.soulseek_pedir(slsk_client::Pedido::Config(Box::new(self.config().soulseek)));
+        self.soulseek_pedir(slsk_client::Pedido::Config(Box::new(self.config().soulseek.clone())));
     }
 }
 
@@ -402,7 +402,7 @@ mod testes {
         assert_eq!(c.esteira.prontos, PathBuf::from("D:/music/prontos"));
         assert!(m.colecao_previa().is_none());
         assert!(m.colecao_desfazer().unwrap());
-        let mut depois = m.config();
+        let mut depois = Config::clone(&m.config());
         assert!(
             depois.biblioteca.juntar_recusado,
             "desfeito, a tela não oferece de novo sozinha"

@@ -29,6 +29,8 @@ pub fn agora_s() -> i64 {
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoLista {
     Selecionar(i64),
+    /// Na janela estreita: volta da playlist para a lista delas.
+    VerArvore,
     AlternarPasta(i64),
     NovaPlaylist {
         pasta: Option<i64>,
@@ -74,6 +76,8 @@ pub enum AcaoLista {
         para: usize,
     },
     TirarFaltando,
+    /// O "Desfazer" do de cima: a playlist volta a ter estas faixas.
+    DevolverFaixas(i64, Vec<String>),
     /// As faixas que saíram da coleção: mostra a cópia sugerida para cada uma.
     Consertar,
     /// Marca ou desmarca a i-ésima sugestão.
@@ -287,6 +291,63 @@ pub enum Dialogo {
     Atalhos,
     /// `home_env` e `home_layout` da ficha do navegador dos plugins (campos em `Casca::campos_servico`)
     FichaNavegador,
+    /// Um link de playlist na aba Plugins trouxe o máximo que o link mostra (`n`): pedir só essas ou trazer a
+    /// playlist inteira pela tela de trazer.
+    PlaylistGrande {
+        link: String,
+        nome: String,
+        n: usize,
+        youtube: bool,
+    },
+    /// "Converter o que falta" numa saída extra: a lista para conferir (em `Casca::saidas_ui`)
+    Saida,
+}
+
+impl Listas {
+    /// Põe um diálogo na tela. Sempre por aqui: é o que avisa a guarda de que ele acabou de aparecer.
+    pub fn mostrar(&mut self, d: Dialogo) {
+        self.dialogo = Some(d);
+        self.guarda.nova();
+    }
+}
+
+impl Dialogo {
+    /// O nome da variante e se um clique fora do cartão o fecha. Fecha só o que não guarda nada da pessoa;
+    /// arquivos escolhidos, texto digitado, marcas e confirmações de importar ou instalar só saem por Cancelar
+    /// ou Esc. Sem `_`: um diálogo novo decide aqui, e o fluxo `dialogos` da bancada cobra a captura dele.
+    pub fn regra(&self) -> (&'static str, bool) {
+        match self {
+            Dialogo::Nome { .. } => ("Nome", false),
+            Dialogo::Regras(_) => ("Regras", false),
+            Dialogo::Confirmar { .. } => ("Confirmar", true),
+            Dialogo::Editar => ("Editar", false),
+            Dialogo::Imagens => ("Imagens", false),
+            Dialogo::PlanoDownloads => ("PlanoDownloads", false),
+            Dialogo::Nomes => ("Nomes", false),
+            Dialogo::Fazer { .. } => ("Fazer", false),
+            Dialogo::Faltando { .. } => ("Faltando", true),
+            Dialogo::Faltam { .. } => ("Faltam", true),
+            Dialogo::Servicos => ("Servicos", true),
+            Dialogo::Lastfm => ("Lastfm", false),
+            Dialogo::LastfmEspera => ("LastfmEspera", false),
+            Dialogo::ListenBrainz => ("ListenBrainz", false),
+            Dialogo::Discord => ("Discord", false),
+            Dialogo::ItemDeLista(_) => ("ItemDeLista", false),
+            Dialogo::Atalho(_) => ("Atalho", false),
+            Dialogo::Soulseek => ("Soulseek", false),
+            Dialogo::RedeSoulseek => ("RedeSoulseek", true),
+            Dialogo::Consertar(_) => ("Consertar", false),
+            Dialogo::Substitutas(_) => ("Substitutas", false),
+            Dialogo::Escolha(_) => ("Escolha", false),
+            Dialogo::Relato => ("Relato", false),
+            Dialogo::Queda => ("Queda", false),
+            Dialogo::Ajuda(_) => ("Ajuda", true),
+            Dialogo::Atalhos => ("Atalhos", true),
+            Dialogo::FichaNavegador => ("FichaNavegador", false),
+            Dialogo::PlaylistGrande { .. } => ("PlaylistGrande", false),
+            Dialogo::Saida => ("Saida", false),
+        }
+    }
 }
 
 /// Uma linha da playlist aberta.
@@ -304,11 +365,84 @@ pub struct Ouvindo {
     pub contada: bool,
 }
 
+/// O tempo que a pessoa leva para ver um diálogo: antes disso, um clique já estava a caminho de outra coisa.
+const CALMA: std::time::Duration = std::time::Duration::from_millis(350);
+/// Até quanto o mouse treme num clique; mais que isto é arrasto.
+const TREMOR: f32 = 4.0;
+
+/// Protege o diálogo aberto dos gestos sem querer: um clique que já estava a caminho quando ele apareceu não chega
+/// nele, e fora do cartão só conta apertar e soltar no mesmo lugar.
+#[derive(Default)]
+pub struct Guarda {
+    /// Muda a cada diálogo: é o id do elemento, então um aperto num diálogo não vira clique no seguinte.
+    pub geracao: u64,
+    variante: &'static str,
+    /// O primeiro quadro dele.
+    desde: Option<std::time::Instant>,
+    /// Já houve um primeiro clique com ele na tela (o segundo de um duplo que começou antes não vale).
+    viu_primeiro: bool,
+    aperto_fora: Option<gpui_kit::Point<gpui_kit::Pixels>>,
+}
+
+impl Guarda {
+    /// Um diálogo que acabou de abrir, mesmo que da mesma variante do anterior.
+    pub fn nova(&mut self) {
+        *self = Self {
+            geracao: self.geracao + 1,
+            ..Self::default()
+        };
+    }
+
+    /// A cada quadro com um diálogo. A troca de um diálogo por outro sem passar por `nova` também conta.
+    pub fn quadro(&mut self, variante: &'static str, agora: std::time::Instant) {
+        if self.variante != variante {
+            self.nova();
+            self.variante = variante;
+        }
+        self.desde.get_or_insert(agora);
+    }
+
+    /// A geração que já teve um quadro na tela.
+    pub fn geracao_vista(&self) -> Option<u64> {
+        self.desde.map(|_| self.geracao)
+    }
+
+    pub fn cedo(&self, agora: std::time::Instant) -> bool {
+        self.desde.is_none_or(|d| agora.saturating_duration_since(d) < CALMA)
+    }
+
+    /// Um aperto chegando ao diálogo. `false`: não pode passar.
+    pub fn apertou(&mut self, vezes: usize, agora: std::time::Instant) -> bool {
+        self.aperto_fora = None;
+        self.viu_primeiro |= vezes <= 1;
+        self.viu_primeiro && !self.cedo(agora)
+    }
+
+    pub fn apertou_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) {
+        self.aperto_fora = Some(p);
+    }
+
+    pub fn moveu_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) {
+        self.aperto_fora = self.aperto_fora.filter(|a| perto(*a, p));
+    }
+
+    /// Soltou fora do cartão: foi um clique?
+    pub fn soltou_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) -> bool {
+        self.aperto_fora.take().is_some_and(|a| perto(a, p))
+    }
+}
+
+fn perto(a: gpui_kit::Point<gpui_kit::Pixels>, b: gpui_kit::Point<gpui_kit::Pixels>) -> bool {
+    f32::from(a.x - b.x).hypot(f32::from(a.y - b.y)) <= TREMOR
+}
+
 #[derive(Default)]
 pub struct Listas {
     pub pastas: Vec<PastaPlaylist>,
     pub playlists: Vec<Playlist>,
     pub sel: Option<i64>,
+    /// Na janela estreita só cabe um por vez: a árvore (`true`) ou a playlist escolhida.
+    pub arvore_na_frente: bool,
     pub abertas: HashSet<i64>,
     pub itens: Rc<Vec<ItemLista>>,
     /// faixas de cada lista inteligente (calculadas)
@@ -318,6 +452,7 @@ pub struct Listas {
     pub semente: u64,
     pub dialogo: Option<Dialogo>,
     pub dialogo_fechando: bool,
+    pub guarda: Guarda,
     pub erro_dialogo: Option<String>,
     pub suspenso: Option<Suspenso>,
     pub suspenso_fechando: bool,
@@ -327,7 +462,6 @@ pub struct Listas {
     pub repetidas: usize,
     /// o menu de contexto está na página "Mais opções"
     pub menu_extras: bool,
-    pub por_caminho: HashMap<String, usize>,
     /// linha recém-chegada (pisca no acento) e quando
     pub destaque: Option<(i64, Instant)>,
     /// estrela sob o mouse: (peça, nota que o clique daria)
@@ -453,18 +587,9 @@ impl Casca {
         self.recalcular_itens();
     }
 
-    pub fn indexar_caminhos(&mut self) {
-        self.listas.por_caminho = self
-            .colecao
-            .as_ref()
-            .map(|c| {
-                c.faixas
-                    .iter()
-                    .enumerate()
-                    .map(|(i, f)| (f.caminho.clone(), i))
-                    .collect()
-            })
-            .unwrap_or_default();
+    /// O índice, na coleção, da faixa deste arquivo.
+    pub fn indice_do_caminho(&self, caminho: &str) -> Option<usize> {
+        self.colecao.as_ref()?.indice_do_caminho(caminho)
     }
 
     fn contar_inteligentes(&mut self) {
@@ -494,8 +619,10 @@ impl Casca {
                 capas.insert(p.id, quatro(&mut fis.into_iter()));
             } else {
                 let caminhos = self.motor.com_banco(|b| b.faixas_da_playlist(p.id)).unwrap_or_default();
-                let por = &self.listas.por_caminho;
-                capas.insert(p.id, quatro(&mut caminhos.iter().filter_map(|k| por.get(k).copied())));
+                capas.insert(
+                    p.id,
+                    quatro(&mut caminhos.iter().filter_map(|k| c.indice_do_caminho(k))),
+                );
             }
         }
         self.listas.capas = capas;
@@ -564,7 +691,7 @@ impl Casca {
                 .unwrap_or_default()
                 .into_iter()
                 .map(|caminho| ItemLista {
-                    fi: self.listas.por_caminho.get(&caminho).copied(),
+                    fi: self.indice_do_caminho(&caminho),
                     caminho,
                 })
                 .collect()
@@ -584,10 +711,7 @@ impl Casca {
 
     /// Muda as faixas da coleção em memória (a cópia só acontece se outro dono segura a coleção).
     fn mudar_na_colecao(&mut self, caminhos: &[String], f: impl Fn(&mut core_library::colecao::Faixa)) {
-        let idx: Vec<usize> = caminhos
-            .iter()
-            .filter_map(|c| self.listas.por_caminho.get(c).copied())
-            .collect();
+        let idx: Vec<usize> = caminhos.iter().filter_map(|c| self.indice_do_caminho(c)).collect();
         if idx.is_empty() {
             return;
         }
@@ -621,7 +745,7 @@ impl Casca {
     ) {
         self.fechar_menu_ctx();
         self.listas.suspenso = None;
-        self.listas.dialogo = Some(Dialogo::Nome {
+        self.listas.mostrar(Dialogo::Nome {
             titulo: titulo.into(),
             botao: botao.into(),
             destino,
@@ -652,7 +776,7 @@ impl Casca {
         self.fechar_menu_ctx();
         self.listas.suspenso = None;
         self.listas.erro_dialogo = None;
-        self.listas.dialogo = Some(d);
+        self.listas.mostrar(d);
         self.listas.dialogo_fechando = false;
         self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
             .saltar_para(0.0);
@@ -681,7 +805,7 @@ impl Casca {
         let quanto = regras.limite.map_or(25, |l| l.quanto).to_string();
         let (limite, s) = self.campo_de_valor(&quanto, window, cx);
         subs.push(s);
-        self.listas.dialogo = Some(Dialogo::Regras(Box::new(EditorRegras {
+        self.listas.mostrar(Dialogo::Regras(Box::new(EditorRegras {
             id,
             pasta,
             regras,
@@ -733,7 +857,7 @@ impl Casca {
         ) {
             self.lastfm_espera = None;
             self.listas.erro_dialogo = None;
-            self.listas.dialogo = Some(Dialogo::Servicos);
+            self.listas.mostrar(Dialogo::Servicos);
             return;
         }
         if matches!(self.listas.dialogo, Some(Dialogo::Editar))
@@ -769,6 +893,10 @@ impl Casca {
     }
 
     fn confirmar_dialogo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        // já respondido, só terminando de sair: um segundo clique ou Enter não faz a ação de novo
+        if self.listas.dialogo_fechando {
+            return;
+        }
         let nome = self.nome_lista.read(cx).value().trim().to_owned();
         match self.listas.dialogo.as_ref() {
             Some(Dialogo::Nome { destino, .. }) => {
@@ -886,6 +1014,23 @@ impl Casca {
                 self.fechar_dialogo(window, cx);
                 self.executar(&acao, window, cx);
             }
+            Some(Dialogo::Saida) => {
+                if self.saidas_confirmar() {
+                    self.fechar_dialogo(window, cx);
+                } else {
+                    self.tocar_som(Som::Atencao);
+                }
+            }
+            Some(Dialogo::PlaylistGrande { link, youtube, .. }) => {
+                use crate::spotify_ui::AcaoSpotify;
+                let acao = if *youtube {
+                    AcaoSpotify::AbrirYouTube(Some(link.clone()))
+                } else {
+                    AcaoSpotify::Abrir
+                };
+                self.fechar_dialogo(window, cx);
+                self.executar(&crate::app::Acao::Spotify(acao), window, cx);
+            }
             // o Enter nunca manda um relato: só o botão
             Some(Dialogo::Relato | Dialogo::Queda) => {}
             Some(Dialogo::Faltando { .. } | Dialogo::Faltam { .. } | Dialogo::RedeSoulseek | Dialogo::Ajuda(_)) => {
@@ -971,25 +1116,6 @@ impl Casca {
                     Err(e) => self.avisar(trf!("Não deu para apagar: {e}", e = e), true),
                 }
             }
-            AcaoLista::TirarFaltando => {
-                let Some(id) = self.listas.sel else { return };
-                let ficam: Vec<String> = self
-                    .listas
-                    .itens
-                    .iter()
-                    .filter(|i| i.fi.is_some())
-                    .map(|i| i.caminho.clone())
-                    .collect();
-                let saem = self.listas.itens.len() - ficam.len();
-                if self
-                    .motor
-                    .com_banco(|b| b.definir_faixas_da_playlist(id, &ficam))
-                    .is_ok()
-                {
-                    self.recarregar_listas();
-                    self.avisar(trf!("{a0} fora da playlist", a0 = plural_faixas(saem)), false);
-                }
-            }
             _ => {}
         }
     }
@@ -1024,7 +1150,9 @@ impl Casca {
         self.fechar_suspenso();
         match a {
             AcaoLista::PedirQueFalta(i) => self.pedir_que_falta(*i, window, cx),
+            AcaoLista::VerArvore => self.listas.arvore_na_frente = true,
             AcaoLista::Selecionar(id) => {
+                self.listas.arvore_na_frente = false;
                 let abriu = self.listas.sel != Some(*id) || self.tela != Tela::Playlists;
                 if self.listas.sel != Some(*id) {
                     self.listas.sel = Some(*id);
@@ -1373,14 +1501,40 @@ impl Casca {
                 }
             }
             AcaoLista::TirarFaltando => {
-                let n = self.listas.itens.iter().filter(|i| i.fi.is_none()).count();
-                self.abrir_confirmacao(
-                    trf!("Tirar {a0} não encontradas?", a0 = plural_faixas(n)),
-                    tr!("Saem da playlist as faixas cujos arquivos não estão mais na coleção.").into(),
-                    tr!("Tirar"),
-                    a.clone(),
-                );
+                let Some(id) = self.listas.sel else { return };
+                // sem a coleção lida, todas pareceriam faltar
+                if self.colecao.is_none() {
+                    return;
+                }
+                // a partir do que o banco tem, não da tela: ela fica vazia quando a leitura falha
+                let antes = match self.motor.com_banco(|b| b.faixas_da_playlist(id)) {
+                    Ok(v) => v,
+                    Err(e) => {
+                        self.avisar(trf!("Não deu: {e}", e = e), true);
+                        return;
+                    }
+                };
+                let ficam: Vec<String> = antes
+                    .iter()
+                    .filter(|c| self.indice_do_caminho(c).is_some())
+                    .cloned()
+                    .collect();
+                let saem = antes.len() - ficam.len();
+                match self.motor.com_banco(|b| b.definir_faixas_da_playlist(id, &ficam)) {
+                    Ok(_) => {
+                        self.recarregar_listas();
+                        self.avisar_com_desfazer(
+                            trf!("{a0} fora da playlist", a0 = plural_faixas(saem)),
+                            Acao::Lista(AcaoLista::DevolverFaixas(id, antes)),
+                        );
+                    }
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
+                }
             }
+            AcaoLista::DevolverFaixas(id, v) => match self.motor.com_banco(|b| b.definir_faixas_da_playlist(*id, v)) {
+                Ok(_) => self.recarregar_listas(),
+                Err(e) => self.avisar(trf!("Não deu para desfazer: {e}", e = e), true),
+            },
             AcaoLista::Estrelas { caminhos, n } => self.dar_estrelas(caminhos.clone(), *n, cx),
             AcaoLista::Amar { caminhos, amada } => {
                 let amada = *amada;
@@ -1958,7 +2112,7 @@ impl Casca {
                         );
                         me.tocar_som(Som::Chegou);
                     } else {
-                        me.listas.dialogo = Some(Dialogo::Faltando {
+                        me.listas.mostrar(Dialogo::Faltando {
                             nome: nomes.join(", "),
                             achadas,
                             faltando: faltando_tudo,

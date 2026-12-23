@@ -161,9 +161,17 @@ impl Banco {
             dados: String,
             sumiu: i64,
         }
-        let versao = self.catalogo_versao()? + 1;
         let agora = agora_s();
         let tx = self.conn.transaction()?;
+        // dentro da transação: duas conexões não podem dar o mesmo número a mudanças diferentes
+        let versao = tx
+            .query_row("SELECT valor FROM ajustes WHERE chave = ?1", [VERSAO], |r| {
+                r.get::<_, String>(0)
+            })
+            .optional()?
+            .and_then(|v| v.parse::<i64>().ok())
+            .unwrap_or(0)
+            + 1;
         let mut mudou = false;
         {
             let mut por_caminho: HashMap<String, Antes> = HashMap::new();

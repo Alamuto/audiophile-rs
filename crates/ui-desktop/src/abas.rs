@@ -49,6 +49,7 @@ pub fn e_ferramenta(t: Tela) -> bool {
             | Tela::Verificador
             | Tela::Plugins
             | Tela::Repetidas
+            | Tela::Verificacoes
             | Tela::Guia
             | Tela::Config
     )
@@ -549,6 +550,11 @@ impl Casca {
             && let Some(p) = l.playlist.and_then(|id| self.listas.playlist(id))
         {
             return (p.nome.clone(), "list-music");
+        }
+        // a mesma tela traz do YouTube
+        if l.tela == Tela::Spotify && self.spotify.youtube && self.spotify.fase() != crate::spotify_ui::Fase::Andamento
+        {
+            return (tr!("Trazer do YouTube").to_owned(), "link");
         }
         (l.tela.nome().to_owned(), l.tela.icone())
     }

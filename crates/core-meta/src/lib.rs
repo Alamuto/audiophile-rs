@@ -15,6 +15,7 @@ pub mod listenbrainz;
 pub mod lrclib;
 pub mod musicbrainz;
 pub mod wikidata;
+pub mod youtube;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use core_model as _;
@@ -51,7 +52,7 @@ mod tests {
 #[cfg(test)]
 mod rede {
     #[test]
-    #[ignore]
+    #[ignore = "usa a internet: serviços de verdade"]
     fn rede_servicos_abertos() {
         let l = crate::lrclib::buscar("Radiohead", "Karma Police", "OK Computer", 264)
             .unwrap()

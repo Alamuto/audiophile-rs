@@ -38,8 +38,9 @@ impl Casca {
                     }
                     Err(e) => {
                         tracing::debug!(erro = %e, "história do álbum");
-                        // sem rede: tenta de novo na próxima vez que a página abrir
-                        me.historias.remove(&chave);
+                        // sem rede: tenta de novo na próxima vez que uma página abrir. Esquecer já aqui fazia o
+                        // quadro seguinte pedir outra vez, sem parar, enquanto a página estivesse aberta
+                        me.historias_sem_rede.push(chave);
                     }
                 }
                 cx.notify();

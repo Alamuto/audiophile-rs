@@ -18,6 +18,11 @@ pub fn abridor_padrao() -> Box<dyn Abridor> {
     }
 }
 
+/// O da fila e o dos trechos de conferir (dois players, uma saída).
+pub fn abridores() -> (Box<dyn Abridor>, Box<dyn Abridor>) {
+    core_audio::saida::em_turnos(abridor_padrao(), abridor_padrao())
+}
+
 /// Item da fila com o ReplayGain lido das tags.
 pub fn item_do_arquivo(caminho: &Path) -> Item {
     let f = core_library::tags::ler(caminho).faixa;

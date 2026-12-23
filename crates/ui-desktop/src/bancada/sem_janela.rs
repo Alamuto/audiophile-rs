@@ -36,10 +36,9 @@ pub struct Pedido {
     /// `varrer` (todas as telas e diálogos), `aleatorio` (sequência reproduzível pela semente) ou
     /// `roteiro` (as ações de `roteiro`, na ordem).
     pub modo: String,
-    /// Pula os casos antes deste (para continuar depois de um pânico).
-    pub desde: usize,
-    /// Só os casos cujo nome contém isto.
-    pub filtro: String,
+    /// Os casos da varredura (vazio = todos). O orquestrador manda um por processo: cada caso começa num app
+    /// recém-aberto num perfil novo, sem nada do anterior (B3).
+    pub casos: Vec<String>,
     /// Em cada caso da varredura, quantos elementos clicar (0 = nenhum, só olhar).
     pub explorar: usize,
     /// Passos do modo aleatório.
@@ -55,9 +54,6 @@ pub struct Pedido {
     pub rede: String,
     /// Segundos sem progresso até contar como travamento.
     pub limite_s: u64,
-    /// Divide os casos da varredura entre processos: este faz os de índice `fatia` módulo `fatias`.
-    pub fatia: usize,
-    pub fatias: usize,
     /// Quanto o relógio salta depois de cada caso (segundos): cada temporizador periódico dispara
     /// uma vez por intervalo, então saltos grandes custam caro numa biblioteca grande.
     pub relogio_s: u64,
@@ -70,8 +66,7 @@ impl Default for Pedido {
             perfil: PathBuf::new(),
             saida: PathBuf::new(),
             modo: "varrer".into(),
-            desde: 0,
-            filtro: String::new(),
+            casos: Vec::new(),
             explorar: 0,
             passos: 200,
             quadros: 6,
@@ -80,8 +75,6 @@ impl Default for Pedido {
             soulseek_falso: false,
             rede: "cortada".into(),
             limite_s: 60,
-            fatia: 0,
-            fatias: 1,
             relogio_s: 60,
         }
     }
@@ -90,6 +83,8 @@ impl Default for Pedido {
 pub(super) static SAIDA: Mutex<Option<std::fs::File>> = Mutex::new(None);
 pub(super) static CASO: Mutex<String> = Mutex::new(String::new());
 pub(super) static PROGRESSO: AtomicU64 = AtomicU64::new(0);
+/// Sem placa de som: a saída é a nula, no tempo de verdade.
+pub static MUDO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 /// Onde o caso está agora (entregar um evento, rodar as tarefas, desenhar): o travamento diz qual.
 pub(super) static FASE: Mutex<&'static str> = Mutex::new("");
 
@@ -141,7 +136,8 @@ impl<S: tracing::Subscriber> tracing_subscriber::Layer<S> for Coletor {
     }
 }
 
-fn montar(motor: engine::Motor, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App) -> Entity<ilhas::Janela> {
+/// A raiz da janela com uma casca nova (como em `main`).
+pub(super) fn montar(motor: engine::Motor, window: &mut gpui_kit::Window, cx: &mut gpui_kit::App) -> ilhas::Janela {
     let view = cx.new(|cx| Casca::new(motor, None, window, cx));
     view.update(cx, |me, cx| window.focus(&me.foco, cx));
     let (estado, leitor) = {
@@ -154,7 +150,7 @@ fn montar(motor: engine::Motor, window: &mut gpui_kit::Window, cx: &mut gpui_kit
         me.vis = Some(vis.downgrade());
         me.prog = Some(prog.downgrade());
     });
-    cx.new(|_| ilhas::Janela { casca: view, vis, prog })
+    ilhas::Janela { casca: view, vis, prog }
 }
 
 /// O app sem janela, pronto para receber ações.
@@ -211,6 +207,15 @@ impl Bancada {
 
     /// Executa uma ação e desenha o quadro seguinte.
     pub fn acao(&mut self, a: &Acao) -> Result<(), String> {
+        // um diálogo recém-aberto ignora o mouse por um instante (`listas::Guarda`): a pessoa também espera
+        let mut cedo = false;
+        self.com_casca(|me, _, cx| {
+            cedo = me.listas.dialogo.is_some() && me.listas.guarda.cedo(cx.background_executor().now());
+        });
+        if cedo {
+            self.cx.advance_clock(Duration::from_millis(400));
+            self.quadro();
+        }
         let arv = self.arvore();
         let v = passos(&arv, a)?;
         for p in v {
@@ -241,7 +246,12 @@ impl Bancada {
                 teclas: "escape".into(),
             });
         }
-        self.com_casca(|me, w, cx| me.executar(&app::Acao::Ir(tela), w, cx));
+        self.com_casca(|me, w, cx| {
+            if let Some(d) = me.listas.dialogo.as_ref().filter(|_| !me.listas.dialogo_fechando) {
+                tracing::error!(dialogo = d.regra().0, "três Esc não fecharam o diálogo");
+            }
+            me.executar(&app::Acao::Ir(tela), w, cx)
+        });
     }
 
     pub fn abrir(&mut self, qual: &str) {
@@ -306,7 +316,8 @@ pub fn iniciar(p: &Pedido) -> Result<Bancada, String> {
     let tema = app::ModoTema::de_chave(&c.tema);
     let janela = cx
         .open_window(size(px(c.largura), px(c.altura)), move |window, cx| {
-            montar(motor, window, cx)
+            let j = montar(motor, window, cx);
+            cx.new(|_| j)
         })
         .map_err(|e| e.to_string())?;
     let casca = cx
@@ -391,6 +402,16 @@ pub fn rodar(arquivo: &str) -> i32 {
             }
         };
     }
+    if p.modo == "casos" {
+        // a lista dos casos, para o orquestrador repartir
+        return match serde_json::to_string(&super::casos()).map(|s| std::fs::write(&p.saida, s)) {
+            Ok(Ok(())) => 0,
+            e => {
+                eprintln!("{e:?}");
+                3
+            }
+        };
+    }
     match std::fs::OpenOptions::new().create(true).append(true).open(&p.saida) {
         Ok(f) => *SAIDA.lock().unwrap_or_else(|p| p.into_inner()) = Some(f),
         Err(e) => {
@@ -440,6 +461,7 @@ pub fn rodar(arquivo: &str) -> i32 {
         }
     });
     limitar_maquina(&p.cenario);
+    MUDO.store(true, Ordering::Relaxed);
     let t0 = Instant::now();
     let mut b = match iniciar(&p) {
         Ok(b) => b,

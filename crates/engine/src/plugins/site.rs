@@ -16,16 +16,21 @@ use core_pipeline::arquivos::{e_fonte, extensao, fica, limpar_nome};
 use core_pipeline::texto::tokens;
 use regex::Regex;
 use ureq::ResponseExt;
+use ureq::unversioned::transport::DefaultConnector;
 use url::Url;
 
+use super::rede_publica;
 use super::regras::site_do_link;
 use super::rodar::ErroRodar;
 use super::usar::{Bancada, livre};
 use super::{Efeito, Plugins, Tipo};
+use crate::leitura::{PARADO, Partes};
 
 /// Uma página com mais que isto é um acervo ou um programa inteiro, não um disco.
 const MAX_ARQUIVOS: usize = 100;
 const MAX_PAGINA: u64 = 8 * 1024 * 1024;
+/// Quantas vezes um endereço pode mandar para outro.
+const MAX_DESVIOS: usize = 8;
 /// Por pedido, já descompactado.
 const MAX_BYTES: u64 = 12 * 1024 * 1024 * 1024;
 /// Do melhor ao pior, quando o site oferece a mesma música em vários formatos.
@@ -54,15 +59,34 @@ fn nao_oferece() -> ErroRodar {
 }
 
 fn agente() -> ureq::Agent {
-    ureq::Agent::config_builder()
+    let config = ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(20)))
         .timeout_recv_response(Some(Duration::from_secs(60)))
         .timeout_recv_body(Some(Duration::from_secs(2 * 3600)))
-        .max_redirects(8)
+        // quem segue os desvios é o `abrir`, que confere cada parada antes de ir a ela
+        .max_redirects(0)
         .user_agent(core_meta::http::USER_AGENT)
         .http_status_as_error(false)
-        .build()
-        .new_agent()
+        .build();
+    ureq::Agent::with_parts(config, DefaultConnector::default(), rede_publica::SoPublica::default())
+}
+
+/// O corpo de uma página ou ficha, até [`MAX_PAGINA`] (o resto é jogado fora).
+fn ler_pagina(r: Resposta, cancelar: &AtomicBool) -> Result<Vec<u8>, ErroRodar> {
+    let mut partes = Partes::de(r.into_body().into_reader().take(MAX_PAGINA), PARADO);
+    let mut corpo = Vec::new();
+    while let Some(b) = partes.proxima(Some(cancelar)).map_err(da_leitura)? {
+        corpo.extend(b);
+    }
+    Ok(corpo)
+}
+
+fn da_leitura(e: std::io::Error) -> ErroRodar {
+    if e.kind() == std::io::ErrorKind::Interrupted {
+        ErroRodar::Cancelado
+    } else {
+        falha(e)
+    }
 }
 
 fn nome_do(url: &Url) -> String {
@@ -331,11 +355,25 @@ impl Plugins {
         Ok(())
     }
 
-    /// Abre um endereço; as regras valem também para onde ele levar.
+    /// Abre um endereço. As regras e a recusa da rede local valem também para cada lugar a que ele levar, e antes
+    /// de o app ir lá: pedir já é agir, num roteador ou noutro aparelho da casa.
     fn abrir(&self, a: &ureq::Agent, url: &str) -> Result<Resposta, ErroRodar> {
-        self.permitido(url)?;
-        let r = a.get(url).call().map_err(falha)?;
-        self.permitido(&r.get_uri().to_string())?;
+        let mut url = Url::parse(url).map_err(falha)?;
+        let mut desvios = 0;
+        let r = loop {
+            self.permitido(url.as_str())?;
+            rede_publica::conferir(&url)?;
+            let r = a.get(url.as_str()).call().map_err(rede_publica::erro)?;
+            if !matches!(r.status().as_u16(), 301 | 302 | 303 | 307 | 308) {
+                break r;
+            }
+            desvios += 1;
+            if desvios > MAX_DESVIOS {
+                return Err(falha(ureq::Error::TooManyRedirects));
+            }
+            url = url.join(cabecalho(&r, "location")).map_err(falha)?;
+            url.set_fragment(None);
+        };
         if !r.status().is_success() {
             return Err(ErroRodar::Falhou(i18n::trf!(
                 "o site respondeu {a0}",
@@ -362,16 +400,11 @@ impl Plugins {
         let u = Url::parse(link.trim()).map_err(falha)?;
         let mut aberta = None;
         let pagina = if let Some(id) = item_do_archive(&u) {
-            let mut r = self.abrir(&a, &format!("https://archive.org/metadata/{id}"))?;
-            let corpo = r
-                .body_mut()
-                .with_config()
-                .limit(MAX_PAGINA)
-                .read_to_vec()
-                .map_err(falha)?;
+            let r = self.abrir(&a, &format!("https://archive.org/metadata/{id}"))?;
+            let corpo = ler_pagina(r, cancelar)?;
             do_archive(&id, &serde_json::from_slice(&corpo).map_err(falha)?)
         } else {
-            let mut r = self.abrir(&a, u.as_str())?;
+            let r = self.abrir(&a, u.as_str())?;
             if let Some(n) = arquivo_da(&r) {
                 aberta = Some(r);
                 let titulo = Path::new(&n).file_stem().map(|s| s.to_string_lossy().into_owned());
@@ -381,12 +414,7 @@ impl Plugins {
                 }
             } else {
                 let base = Url::parse(&r.get_uri().to_string()).unwrap_or(u);
-                let mut corpo = Vec::new();
-                r.body_mut()
-                    .as_reader()
-                    .take(MAX_PAGINA)
-                    .read_to_end(&mut corpo)
-                    .map_err(falha)?;
+                let corpo = ler_pagina(r, cancelar)?;
                 da_pagina(&base, &String::from_utf8_lossy(&corpo))
             }
         };
@@ -412,7 +440,7 @@ impl Plugins {
                 Some(r) => Ok(r),
                 None => self.abrir(&a, o.url.as_str()),
             };
-            let mut r = match r {
+            let r = match r {
                 Ok(r) => r,
                 // um arquivo de um lugar recusado não derruba os outros
                 Err(e @ ErroRodar::Recusado(_)) => {
@@ -427,20 +455,12 @@ impl Plugins {
             let alvo = livre_arquivo(&b.0.join(limpar_nome(nome)));
             let tamanho = r.body().content_length().unwrap_or(0);
             let mut f = std::fs::File::create(&alvo).map_err(falha)?;
-            let mut leitor = r.body_mut().as_reader();
-            let mut buf = vec![0u8; 256 * 1024];
+            let mut partes = Partes::de(r.into_body().into_reader(), PARADO);
             let mut lido = 0u64;
-            loop {
-                if cancelar.load(Ordering::Relaxed) {
-                    return Err(ErroRodar::Cancelado);
-                }
-                let k = leitor.read(&mut buf).map_err(falha)?;
-                if k == 0 {
-                    break;
-                }
-                f.write_all(&buf[..k]).map_err(falha)?;
-                lido += k as u64;
-                total += k as u64;
+            while let Some(b) = partes.proxima(Some(cancelar)).map_err(da_leitura)? {
+                f.write_all(&b).map_err(falha)?;
+                lido += b.len() as u64;
+                total += b.len() as u64;
                 if total > MAX_BYTES {
                     return Err(falha(i18n::tr!("o pacote é grande demais")));
                 }

@@ -11,7 +11,8 @@ use gpui_kit::{ClipboardItem, Context, Window};
 use sync::aparelhos::{Aparelho, EstadoAparelho};
 use sync::selecao::Selecao;
 
-use crate::app::{Casca, Tela};
+use crate::app::{Acao, Casca, Tela};
+use crate::slsk_ui::plural;
 
 /// De quanto em quanto a tela relê com ela aberta (visto por último, conectados, andamento).
 const RELER: Duration = Duration::from_secs(5);
@@ -73,7 +74,11 @@ pub enum AcaoAparelhos {
     /// Pendente recusado: some da lista (pode parear de novo com outro código).
     Recusar(String),
     Revogar(String),
+    /// Some da lista de vez: pergunta antes (a escolha dele vai junto).
     Esquecer(String),
+    EsquecerJa(Vec<String>),
+    /// Todos os revogados, com uma pergunta só.
+    EsquecerRevogados,
     Permissao(String, Permission, bool),
     VerRevogados,
     /// Abre o diálogo da escolha.
@@ -313,6 +318,16 @@ impl Casca {
         self.aparelhos_recarregar(cx);
     }
 
+    fn perguntar_esquecer(&mut self, titulo: String, v: Vec<String>) {
+        self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+            icone: "trash-2",
+            titulo,
+            texto: tr!("A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.").into(),
+            botao: tr!("Esquecer").into(),
+            acao: Box::new(Acao::Aparelhos(AcaoAparelhos::EsquecerJa(v))),
+        });
+    }
+
     fn nome_do_aparelho(&self, id: &str) -> String {
         self.aparelhos
             .lista
@@ -532,11 +547,46 @@ impl Casca {
                     "{a0} revogado: a conexão caiu e nada mais passa",
                     a0 = self.nome_do_aparelho(id)
                 );
-                self.mudar_aparelho(id, MudarAparelho::Revogar, Some(aviso), cx);
+                match self.motor.aparelho_mudar(id, MudarAparelho::Revogar) {
+                    // as permissões e a escolha ficam: permitir de novo volta tudo
+                    Ok(()) => self.avisar_com_desfazer(aviso, Acao::Aparelhos(AcaoAparelhos::Permitir(id.clone()))),
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
+                }
+                self.aparelhos_recarregar(cx);
             }
             AcaoAparelhos::Esquecer(id) => {
-                let aviso = trf!("{a0} saiu da lista", a0 = self.nome_do_aparelho(id));
-                self.mudar_aparelho(id, MudarAparelho::Esquecer, Some(aviso), cx);
+                let nome = self.nome_do_aparelho(id);
+                self.perguntar_esquecer(trf!("Esquecer {nome}?", nome = nome), vec![id.clone()]);
+            }
+            AcaoAparelhos::EsquecerRevogados => {
+                let v: Vec<String> = self
+                    .aparelhos
+                    .lista
+                    .iter()
+                    .filter(|a| a.estado == EstadoAparelho::Revogado)
+                    .map(|a| a.id.clone())
+                    .collect();
+                if !v.is_empty() {
+                    let n = plural(v.len(), tr!("aparelho revogado"), tr!("aparelhos revogados"));
+                    self.perguntar_esquecer(trf!("Esquecer {nome}?", nome = n), v);
+                }
+            }
+            AcaoAparelhos::EsquecerJa(v) => {
+                let aviso = match v.as_slice() {
+                    [id] => self.nome_do_aparelho(id),
+                    _ => plural(v.len(), tr!("aparelho"), tr!("aparelhos")),
+                };
+                let mut erro = None;
+                for id in v {
+                    if let Err(e) = self.motor.aparelho_mudar(id, MudarAparelho::Esquecer) {
+                        erro = Some(e);
+                    }
+                }
+                match erro {
+                    None => self.avisar(trf!("{a0} fora da lista", a0 = aviso), false),
+                    Some(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
+                }
+                self.aparelhos_recarregar(cx);
             }
             AcaoAparelhos::Permissao(id, p, sim) => {
                 let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
@@ -554,7 +604,7 @@ impl Casca {
                 let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
                     return;
                 };
-                self.listas.dialogo = Some(Dialogo::Escolha(Box::new(EditorEscolha {
+                self.listas.mostrar(Dialogo::Escolha(Box::new(EditorEscolha {
                     id: id.clone(),
                     nome: ap.nome.clone(),
                     s: Selecao::de(&ap.selecao),

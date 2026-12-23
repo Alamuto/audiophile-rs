@@ -69,3 +69,24 @@ fn quadros_e_compressao_hostis_nao_derrubam() {
     q.extend([1, 0, 0, 0]);
     assert!(slsk_proto::split_frame(&q).is_err());
 }
+
+/// Nem a senha nem o MD5 dela saem num `{:?}`, sozinhos ou dentro do enum do canal.
+#[test]
+fn senha_fora_do_debug() {
+    use slsk_proto::servidor::envio::{ChangePassword, Envio, Login};
+    let l = Login::novo("fulana", "segredo-123");
+    let md5 = l.checksum.clone();
+    let troca = ChangePassword {
+        senha: "segredo-123".into(),
+    };
+    for t in [
+        format!("{l:?}"),
+        format!("{:#?}", Envio::from(l.clone())),
+        format!("{troca:?}"),
+        format!("{:?}", Envio::from(troca.clone())),
+    ] {
+        assert!(!t.contains("segredo-123") && !t.contains(&md5), "{t}");
+        assert!(t.contains("senha") && t.contains("***"), "{t}");
+    }
+    assert!(format!("{l:?}").contains("fulana"));
+}

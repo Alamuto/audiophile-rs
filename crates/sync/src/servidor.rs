@@ -54,6 +54,14 @@ const ESPERA_CONVERSAO: Duration = Duration::from_secs(30);
 /// Prioridade do streaming no QUIC, acima das baixadas (0) na mesma conexão.
 const PRIORIDADE_OUVIR: i32 = 10;
 
+/// Conexões de quem não foi permitido (chaves novas, pendentes, revogados) ao mesmo tempo, de todas as origens:
+/// criar uma chave não custa nada. Passando disto, sai a mais antiga: quem está pareando agora entra.
+const MAX_DESCONHECIDAS: usize = 64;
+/// Fluxos ao mesmo tempo numa conexão dessas.
+const FLUXOS_DE_DESCONHECIDO: usize = 8;
+/// O que uma conexão dessas pode ter a caminho sem ser lido (o de um aparelho permitido é bem maior).
+const JANELA_DE_DESCONHECIDO: u32 = 256 * 1024;
+
 /// O que o motor faz pelos aparelhos.
 pub trait Hub: Send + Sync + 'static {
     /// Uma operação de um aparelho permitido (o acesso já foi conferido). Pode bloquear: roda fora
@@ -137,6 +145,14 @@ impl Crescendo {
         match *self.tx.borrow() {
             Etapa::Pronto(n) => Some(n),
             _ => None,
+        }
+    }
+
+    /// Quantos bytes já há (ou o tamanho final).
+    pub fn bytes(&self) -> u64 {
+        match *self.tx.borrow() {
+            Etapa::Andando(n) | Etapa::Pronto(n) => n,
+            Etapa::Falhou(_) => 0,
         }
     }
 
@@ -236,6 +252,8 @@ struct Nucleo {
     nome: String,
     parear_ligado: AtomicBool,
     conexoes: Mutex<HashMap<String, Vec<Connection>>>,
+    /// As de quem não estava permitido ao conectar, da mais antiga para a mais nova.
+    desconhecidas: Mutex<VecDeque<Connection>>,
     eventos: watch::Sender<i64>,
     ritmo: Mutex<HashMap<String, VecDeque<Instant>>>,
     /// Fluxos de streaming abertos por aparelho.
@@ -308,15 +326,43 @@ fn interno(e: impl std::fmt::Display) -> ErroRemoto {
     ErroRemoto::novo(codigos::INTERNO, e.to_string())
 }
 
+/// Roda algo que pode parar (o banco ocupado espera até 5 s) sem levar junto as outras conexões da mesma linha do
+/// tokio: o streaming de um aparelho não corta porque outro espera o banco.
+fn pode_parar<T>(f: impl FnOnce() -> T) -> T {
+    use tokio::runtime::{Handle, RuntimeFlavor};
+    match Handle::try_current().map(|h| h.runtime_flavor()) {
+        Ok(RuntimeFlavor::MultiThread) => tokio::task::block_in_place(f),
+        _ => f(),
+    }
+}
+
 impl Nucleo {
+    fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> T) -> T {
+        pode_parar(|| f(&mut self.banco.lock().unwrap()))
+    }
+
     fn aparelho(&self, id: &str) -> Result<Option<Aparelho>, ErroRemoto> {
-        Ok(self
-            .banco
-            .lock()
-            .unwrap()
-            .aparelho(id)
-            .map_err(interno)?
-            .map(Aparelho::from))
+        Ok(self.com_banco(|b| b.aparelho(id)).map_err(interno)?.map(Aparelho::from))
+    }
+
+    fn permitido(&self, id: &str) -> bool {
+        matches!(self.aparelho(id), Ok(Some(a)) if a.estado == EstadoAparelho::Permitido)
+    }
+
+    /// Guarda a conexão de quem não está permitido e fecha a mais antiga delas se passou do teto. Quem foi permitido
+    /// depois de conectar só sai da conta.
+    fn entrou_desconhecida(&self, conn: &Connection) {
+        conn.set_receive_window(JANELA_DE_DESCONHECIDO.into());
+        let sai = {
+            let mut v = self.desconhecidas.lock().unwrap();
+            v.push_back(conn.clone());
+            (v.len() > MAX_DESCONHECIDAS).then(|| v.pop_front()).flatten()
+        };
+        if let Some(c) = sai
+            && !self.permitido(&c.remote_id().to_string())
+        {
+            c.close(2u32.into(), b"cheio");
+        }
     }
 
     fn ritmo(&self, id: &str) -> Result<(), ErroRemoto> {
@@ -376,10 +422,7 @@ impl Nucleo {
             Some(a) if a.estado == EstadoAparelho::Permitido => (EstadoAparelho::Permitido, a.permissoes.join(",")),
             _ => (EstadoAparelho::Pendente, escrever_permissoes(PERMISSOES_PADRAO)),
         };
-        self.banco
-            .lock()
-            .unwrap()
-            .aparelho_parear(id, &nome, tipo, estado.nome(), &permissoes)
+        self.com_banco(|b| b.aparelho_parear(id, &nome, tipo, estado.nome(), &permissoes))
             .map_err(interno)?;
         let a = self.aparelho(id)?.ok_or_else(|| interno("o aparelho sumiu do banco"))?;
         if estado == EstadoAparelho::Pendente {
@@ -483,7 +526,7 @@ impl Nucleo {
             if c.feita.is_some_and(|f| agora() - f > FILA_VALIDADE_S) {
                 return Err(ErroRemoto::novo(codigos::VENCIDO, "pedido da fila com mais de 14 dias"));
             }
-            let guardada = self.banco.lock().unwrap().remoto_visto(id, fila).map_err(interno)?;
+            let guardada = self.com_banco(|b| b.remoto_visto(id, fila)).map_err(interno)?;
             if let Some(r) = guardada {
                 debug!("fila: {fila} de {id} já processado");
                 return serde_json::from_str::<Resposta>(&r)
@@ -501,7 +544,7 @@ impl Nucleo {
             && r.as_ref().err().is_none_or(|e| !e.repetir)
         {
             let guardar = serde_json::to_string(&Resposta::from(r.clone())).unwrap_or_default();
-            if let Err(e) = self.banco.lock().unwrap().remoto_marcar(id, fila, &guardar) {
+            if let Err(e) = self.com_banco(|b| b.remoto_marcar(id, fila, &guardar)) {
                 warn!("fila: não marquei {fila}: {e}");
             }
         }
@@ -512,11 +555,11 @@ impl Nucleo {
     /// O fluxo de eventos: o início, os guardados depois de `desde` e os novos, até o aparelho fechar.
     async fn eventos(self: &Arc<Self>, id: &str, desde: i64, s: &mut SendStream) -> Result<(), quadro::ErroQuadro> {
         let mut rx = self.eventos.subscribe();
-        let ultimo = self.banco.lock().unwrap().remoto_ultimo_evento().unwrap_or(0);
+        let ultimo = self.com_banco(|b| b.remoto_ultimo_evento()).unwrap_or(0);
         let (mut cursor, recarregar) = if desde <= 0 {
             (ultimo, false)
         } else {
-            match self.banco.lock().unwrap().remoto_eventos_desde(desde, 0) {
+            match self.com_banco(|b| b.remoto_eventos_desde(desde, 0)) {
                 Ok(Some(_)) => (desde, false),
                 _ => (ultimo, true),
             }
@@ -524,10 +567,7 @@ impl Nucleo {
         quadro::escrever(s, &InicioEventos { ultimo, recarregar }).await?;
         loop {
             let lote = self
-                .banco
-                .lock()
-                .unwrap()
-                .remoto_eventos_desde(cursor, 200)
+                .com_banco(|b| b.remoto_eventos_desde(cursor, 200))
                 .ok()
                 .flatten()
                 .unwrap_or_default();
@@ -537,7 +577,7 @@ impl Nucleo {
                 cursor = *seq;
             }
             if !lote.is_empty() {
-                let _ = self.banco.lock().unwrap().aparelho_cursor(id, cursor);
+                let _ = self.com_banco(|b| b.aparelho_cursor(id, cursor));
                 if lote.len() == 200 {
                     continue;
                 }
@@ -768,7 +808,12 @@ impl Nucleo {
     }
 
     async fn fluxo(self: Arc<Self>, id: String, mut s: SendStream, mut r: RecvStream) {
-        let c = match tokio::time::timeout(ESPERA_CHAMADA, quadro::ler::<Chamada>(&mut r)).await {
+        let c = match tokio::time::timeout(
+            ESPERA_CHAMADA,
+            quadro::ler_de::<Chamada>(&mut r, || self.permitido(&id)),
+        )
+        .await
+        {
             Ok(Ok(Some(c))) => c,
             Ok(Ok(None)) | Err(_) => return,
             Ok(Err(e)) => {
@@ -833,7 +878,7 @@ impl ProtocolHandler for Protocolo {
         let conhecido = n.aparelho(&id).ok().flatten();
         if let Some(a) = &conhecido {
             let caminho = ponto::caminho(&conn);
-            let _ = n.banco.lock().unwrap().aparelho_visto(&id, caminho);
+            let _ = n.com_banco(|b| b.aparelho_visto(&id, caminho));
             // o diagnóstico do "ficou no relay": os caminhos agora e depois que o iroh tentou os diretos
             tracing::info!(
                 "aparelhos: {} caminhos ao conectar: {}",
@@ -867,9 +912,27 @@ impl ProtocolHandler for Protocolo {
             .entry(id.clone())
             .or_default()
             .push(conn.clone());
-        while let Ok((s, r)) = conn.accept_bi().await {
-            tokio::spawn(n.clone().fluxo(id.clone(), s, r));
+        if !n.permitido(&id) {
+            n.entrou_desconhecida(&conn);
         }
+        let abertos = Arc::new(());
+        while let Ok((mut s, mut r)) = conn.accept_bi().await {
+            // `strong_count` conta também o daqui. Pergunta de novo a cada vez: pode ter sido permitido no meio
+            if Arc::strong_count(&abertos) > FLUXOS_DE_DESCONHECIDO && !n.permitido(&id) {
+                let _ = s.reset(1u32.into());
+                let _ = r.stop(1u32.into());
+                continue;
+            }
+            let (f, vez) = (n.clone().fluxo(id.clone(), s, r), abertos.clone());
+            tokio::spawn(async move {
+                f.await;
+                drop(vez);
+            });
+        }
+        n.desconhecidas
+            .lock()
+            .unwrap()
+            .retain(|c| c.stable_id() != conn.stable_id());
         {
             let mut m = n.conexoes.lock().unwrap();
             if let Some(v) = m.get_mut(&id) {
@@ -880,7 +943,7 @@ impl ProtocolHandler for Protocolo {
             }
         }
         if conhecido.is_some() {
-            let _ = n.banco.lock().unwrap().aparelho_visto(&id, "");
+            let _ = n.com_banco(|b| b.aparelho_visto(&id, ""));
             n.hub.aviso(Aviso::Desconectou { id });
         }
         Ok(())
@@ -962,6 +1025,7 @@ impl Servidor {
             nome: cfg.nome,
             parear_ligado: AtomicBool::new(true),
             conexoes: Mutex::new(HashMap::new()),
+            desconhecidas: Mutex::new(VecDeque::new()),
             eventos: watch::channel(ultimo).0,
             ritmo: Mutex::new(HashMap::new()),
             fluxos: Mutex::new(HashMap::new()),
@@ -1143,6 +1207,12 @@ impl Servidor {
         ponto::atraso_ms(g.get(id)?.last()?)
     }
 
+    /// Quantas faixas o aparelho ainda pode abrir ao mesmo tempo ([`FLUXOS_POR_APARELHO`] com nenhuma aberta).
+    pub fn vagas_de_ouvir(&self, id: &str) -> usize {
+        let g = self.n.fluxos.lock().unwrap();
+        g.get(id).map_or(FLUXOS_POR_APARELHO, |s| s.available_permits())
+    }
+
     /// Por onde um aparelho conectado fala: "local", "direto" ou "relay".
     pub fn lugar(&self, id: &str) -> Option<&'static str> {
         let g = self.n.conexoes.lock().unwrap();
@@ -1193,6 +1263,23 @@ mod testes {
 
     fn a(s: &str) -> SocketAddr {
         s.parse().unwrap()
+    }
+
+    /// Com uma linha só no tokio, quem espera o banco não segura as outras tarefas.
+    #[test]
+    fn esperar_o_banco_nao_para_as_outras_conexoes() {
+        let rt = tokio::runtime::Builder::new_multi_thread()
+            .worker_threads(1)
+            .build()
+            .unwrap();
+        let (manda, recebe) = std::sync::mpsc::channel();
+        let espera = rt.spawn(async move {
+            let outra = tokio::spawn(async move { manda.send(()).unwrap() });
+            let andou = super::pode_parar(|| recebe.recv_timeout(std::time::Duration::from_secs(5)).is_ok());
+            outra.await.unwrap();
+            andou
+        });
+        assert!(rt.block_on(espera).unwrap(), "a outra tarefa só andou depois");
     }
 
     #[test]

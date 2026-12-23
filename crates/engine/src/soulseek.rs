@@ -59,7 +59,7 @@ impl Motor {
         let pasta = self.soulseek_pasta();
         std::fs::create_dir_all(&pasta)?;
         self.soulseek_limpar_historico();
-        let c = slsk_client::Cliente::iniciar(self.config().soulseek, pasta)?;
+        let c = slsk_client::Cliente::iniciar(self.config().soulseek.clone(), pasta)?;
         let original = c.eventos();
         let (tx, rx) = async_channel::unbounded();
         let eu = self.clone();
@@ -120,6 +120,9 @@ impl Motor {
     }
 
     pub fn soulseek_pedir(&self, p: Pedido) {
+        if !core_meta::http::sentinela::pode("soulseek") {
+            return;
+        }
         if let Some(c) = self.0.soulseek.lock().unwrap().as_ref() {
             c.pedir(p);
         }
@@ -127,6 +130,9 @@ impl Motor {
 
     /// Começa uma busca; `None` sem cliente.
     pub fn soulseek_buscar(&self, termo: &str, modo: Modo) -> Option<u32> {
+        if !core_meta::http::sentinela::pode("soulseek") {
+            return None;
+        }
         self.0.soulseek.lock().unwrap().as_ref().map(|c| c.buscar(termo, modo))
     }
 
@@ -144,11 +150,19 @@ impl Motor {
         })
     }
 
-    /// Entra na rede com a senha guardada. `false`: falta usuário ou senha.
+    /// Entra na rede com a senha guardada, e a conta fica ligada: é por ela estar ligada que os pedidos saem
+    /// ([`Motor::soulseek_configurado`]), então quem conecta (a tela, a CLI) não tem um caminho próprio.
+    /// `false`: falta usuário ou senha.
     pub fn soulseek_conectar(&self) -> bool {
         let senha = self.credenciais().soulseek.senha;
-        if senha.is_empty() || self.config().soulseek.usuario.trim().is_empty() {
+        let c = self.config().soulseek.clone();
+        if senha.is_empty() || c.usuario.trim().is_empty() {
             return false;
+        }
+        if !c.ligado
+            && let Err(e) = self.soulseek_mudar(|c| c.ligado = true)
+        {
+            tracing::warn!(erro = %e, "a conta do Soulseek não ficou ligada na configuração");
         }
         self.soulseek_pedir(Pedido::Conectar { senha });
         true
@@ -156,11 +170,10 @@ impl Motor {
 
     /// A conta está ligada, com usuário e senha: a verificação única de quem manda pedido para o Soulseek (a
     /// esteira, a wishlist, o celular, o Spotify, o "Baixar" das mais tocadas). Estar conectado agora é outra
-    /// coisa: a conexão cai e volta sozinha, a conta não se configura sozinha. Conectado agora também vale: a
-    /// conta funciona, de onde quer que tenha vindo.
+    /// coisa ([`Motor::soulseek_conectado`]): a conexão cai e volta sozinha, a conta não se configura sozinha.
     pub fn soulseek_configurado(&self) -> bool {
-        let c = self.config().soulseek;
-        (c.ligado && !c.usuario.trim().is_empty() && self.soulseek_tem_senha()) || self.soulseek_conectado()
+        let c = self.config().soulseek.clone();
+        c.ligado && !c.usuario.trim().is_empty() && self.soulseek_tem_senha()
     }
 
     pub fn soulseek_tem_senha(&self) -> bool {
@@ -175,7 +188,7 @@ impl Motor {
     /// Muda a configuração do Soulseek: grava e manda ao cliente.
     pub fn soulseek_mudar(&self, f: impl FnOnce(&mut ConfigSoulseek)) -> Res<()> {
         self.mudar_config(|c| f(&mut c.soulseek))?;
-        self.soulseek_pedir(Pedido::Config(Box::new(self.config().soulseek)));
+        self.soulseek_pedir(Pedido::Config(Box::new(self.config().soulseek.clone())));
         Ok(())
     }
 
@@ -260,6 +273,12 @@ mod testes {
         assert!(m.soulseek_configurado() && rede.configurada());
         m.mudar_config(|c| c.soulseek.ligado = false).unwrap();
         assert!(!m.soulseek_configurado(), "desligado de novo");
+        // conectar (o botão, a CLI) liga a conta, e isso fica gravado; sem a senha não liga nada
+        assert!(m.soulseek_conectar() && m.soulseek_configurado());
+        assert!(crate::config::Config::ler(&m.locais().config).unwrap().soulseek.ligado);
+        m.soulseek_senha("").unwrap();
+        m.mudar_config(|c| c.soulseek.ligado = false).unwrap();
+        assert!(!m.soulseek_conectar() && !m.config().soulseek.ligado);
         drop((m, rede));
         let _ = std::fs::remove_dir_all(&dir);
     }

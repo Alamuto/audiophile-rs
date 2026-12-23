@@ -216,6 +216,30 @@ t-af39f9f0 = 这里没有速度、音调和跳过静音
 # tr: {r}：保留此处所做的选择
 t-28cac137 = { $r }：保留此处所做的选择
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: 这部手机已经配对。之后它只与“{novo}”通信；要换回来，需要重新配对。已收到的音乐会保留。
+t-abf8214e = 这部手机已经配对。之后它只与“{ $novo }”通信；要换回来，需要重新配对。已收到的音乐会保留。
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: 此配对链接无效。请从电脑重新复制。
+t-8eaf2c2a = 此配对链接无效。请从电脑重新复制。
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: 电脑会向这部手机发送音乐，并接收它的请求和统计。只有当代码 {codigo} 与您电脑上显示的一致时才确认。
+t-e5b65967 = 电脑会向这部手机发送音乐，并接收它的请求和统计。只有当代码 { $codigo } 与您电脑上显示的一致时才确认。
+
+# pt: PC sem nome
+# tr: 未命名的电脑
+t-4c9022d8 = 未命名的电脑
+
+# pt: Parear com “{nome}”?
+# tr: 与“{nome}”配对？
+t-214958ea = 与“{ $nome }”配对？
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: 更换电脑并离开“{nome}”？
+t-9b1c20f1 = 更换电脑并离开“{ $nome }”？
+
 # pt: Baixa no celular quando chegar no PC
 # tr: 电脑上有了内容后会下载到手机
 t-1a3a43ed = 电脑上有了内容后会下载到手机
@@ -400,6 +424,10 @@ t-863cd580 = 无封面
 # tr: 仅该歌曲
 t-52c8c4a4 = 仅该歌曲
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: 允许 Tasker 向电脑请求音乐？
+t-9c3e991d = 允许 Tasker 向电脑请求音乐？
+
 # pt: Embaralhando
 # tr: 随机播放中
 t-a0273d9d = 随机播放中
@@ -416,6 +444,10 @@ t-d098505c = 已配对。现在请在电脑上允许这部手机。
 # tr: 与电脑配对后即可点播音乐
 t-c800217d = 与电脑配对后即可点播音乐
 
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: 这部手机上的任何应用都能让电脑搜索和下载，且不再询问。可在 设置 › 电脑与同步 中关闭。
+t-be26231e = 这部手机上的任何应用都能让电脑搜索和下载，且不再询问。可在 设置 › 电脑与同步 中关闭。
+
 # pt: O PC está montando a lista…
 # tr: 电脑正在生成列表…
 t-49ad99a7 = 电脑正在生成列表…
@@ -427,10 +459,6 @@ t-d30f9840 = 正在从电脑接收音乐
 # pt: Receber do PC
 # tr: 从电脑接收
 t-271e974b = 从电脑接收
-
-# pt: falta menos de 1 min
-# tr: 剩余不到 1 分钟
-t-a54ee4a3 = 剩余不到 1 分钟
 
 # pt: faltam ~{h} h {m} min
 # tr: 剩余约 {h} 小时 {m} 分钟
@@ -492,6 +520,10 @@ t-4305a558 = 支持 Tasker 变量，例如 %avcomm。
 # tr: 查询为空
 t-5e8097ed = 查询为空
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile 已阻止：请在其设置中允许 Tasker 请求
+t-e9a0bbc8 = Audiophile 已阻止：请在其设置中允许 Tasker 请求
+
 # pt: O player não respondeu
 # tr: 播放器没有响应
 t-f8ae5723 = 播放器没有响应
@@ -500,6 +532,10 @@ t-f8ae5723 = 播放器没有响应
 # tr: 询问电脑：{c}（{t}）
 t-e0c71b4a = 询问电脑：{ $c }（{ $t }）
 
+# pt: Pedidos de outros apps
+# tr: 其他应用的请求
+t-9ecb3fe8 = 其他应用的请求
+
 # pt: Pedir ao PC
 # tr: 请电脑处理
 t-9dafd74c = 请电脑处理
@@ -507,6 +543,14 @@ t-9dafd74c = 请电脑处理
 # pt: Toca a fila do Audiophile
 # tr: 播放 Audiophile 的队列
 t-d8cbcc8a = 播放 Audiophile 的队列
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: 如果这个 Tasker 任务是您创建的，点按即可允许。
+t-07ab6aa9 = 如果这个 Tasker 任务是您创建的，点按即可允许。
+
+# pt: Um app tentou pedir música ao PC
+# tr: 有应用试图向电脑请求音乐
+t-3cff1134 = 有应用试图向电脑请求音乐
 
 # pt: Toque para abrir o Audiophile
 # tr: 点按以打开 Audiophile
@@ -792,9 +836,17 @@ t-3af782af = 已允许访问
 # tr: 已允许访问 · {n} 首歌曲
 t-3ced99fa = 已允许访问 · { $n } 首歌曲
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: 我强烈推荐教程：它会把这部手机连接到电脑，并带来第一首音乐。如果你想以后再做，它会留在“我 › 教程”里。
-t-417db0fb = 我强烈推荐教程：它会把这部手机连接到电脑，并带来第一首音乐。如果你想以后再做，它会留在“我 › 教程”里。
+# pt: Ler o QR do PC
+# tr: 扫描电脑上的二维码
+t-0cce3bfe = 扫描电脑上的二维码
+
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: 在电脑上打开“设备”，在这里读取那里显示的代码：他的整个收藏就会在这部手机上播放。
+t-ab56ed8b = 在电脑上打开“设备”，在这里读取那里显示的代码：他的整个收藏就会在这部手机上播放。
+
+# pt: Não tenho
+# tr: 没有
+t-617ad59e = 没有
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile 播放设备上的文件，保持原始音质，没有广告，也无需联网。请允许它读取“音乐”文件夹。
@@ -807,10 +859,6 @@ t-7c285f4d = 允许访问
 # pt: Seguir
 # tr: 下一步
 t-50e20016 = 下一步
-
-# pt: Sua música
-# tr: 你的音乐
-t-c9c4b5b6 = 你的音乐
 
 # pt: Tem o Audiophile no PC?
 # tr: 电脑上有 Audiophile 吗？
@@ -1076,6 +1124,10 @@ t-964caa46 = 其中的内容不会进入收藏
 # tr: 默认值（ ; / feat. & ）
 t-88479987 = 默认值（ ; / feat. & ）
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: 手机上的其他应用可以让电脑搜索和下载音乐
+t-e8c27d54 = 手机上的其他应用可以让电脑搜索和下载音乐
+
 # pt: Ouvir a coleção do PC
 # tr: 收听电脑上的收藏
 t-3d1f04a9 = 收听电脑上的收藏
@@ -1107,6 +1159,10 @@ t-cc00670e = 音乐文件夹
 # pt: Pastas excluídas
 # tr: 已排除的文件夹
 t-007d6e30 = 已排除的文件夹
+
+# pt: Pedidos do Tasker
+# tr: Tasker 请求
+t-7bc589e0 = Tasker 请求
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: 收藏较大时可能需要几分钟。播放次数和喜欢会保留。
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } 首高分辨率 · 全部在设备上，无需联网
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: 对准电脑“设备”页面上的二维码
 t-2996bde2 = 对准电脑“设备”页面上的二维码
+
+# pt: Pareando…
+# tr: 正在配对…
+t-b840be23 = 正在配对…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: 没有相机就无法读取二维码
@@ -1916,10 +1976,6 @@ t-ab5d87da = 喜欢
 # tr: 放弃
 t-98568a5a = 放弃
 
-# pt: Desmarcar todos
-# tr: 全部取消勾选
-t-1a62c54c = 全部取消勾选
-
 # pt: Desmarcar {x}
 # tr: 取消勾选 {x}
 t-b4d3d0bb = 取消勾选 { $x }
@@ -2035,10 +2091,6 @@ t-318a6590 = 清理已开启：电脑上，经“全部”进入且 { $n } 个�
 # pt: Marcados ({n})
 # tr: 已勾选 ({n})
 t-847b7e88 = 已勾选 ({ $n })
-
-# pt: Marcar todos
-# tr: 全部勾选
-t-1e1c83ae = 全部勾选
 
 # pt: Marcar {x}
 # tr: 勾选 {x}
@@ -2244,10 +2296,6 @@ t-cb6c309d = Audiophile 由一个人利用业余时间开发。我看不到你�
 # tr: 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
 t-b7c4b3a0 = 只有这些，而且仅有这些，会从你的手机发出。它会进入一个只有开发者能读取的私密收件箱。< > 中的代码代表名称、文件和地址。
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: 电脑的音乐库在外出时也能播放，为节省流量会使用较轻的版本。此测试会检查电脑能否通过移动数据响应。
-t-42ac0e04 = 电脑的音乐库在外出时也能播放，为节省流量会使用较轻的版本。此测试会检查电脑能否通过移动数据响应。
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: 电脑的整个音乐库显示在这里，无需先下载即可立即播放。
 t-31172c2b = 电脑的整个音乐库显示在这里，无需先下载即可立即播放。
@@ -2284,45 +2332,21 @@ t-8f5cad10 = 打开音乐库
 # tr: 打开电脑
 t-38bfb2c3 = 打开电脑
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: 播放最多的 200 首和“已喜欢”的歌曲会保存在手机上，即使没有网络也能播放。你可以更改数量，添加艺术家、专辑和播放列表，并设置存储上限。
-t-c7579176 = 播放最多的 200 首和“已喜欢”的歌曲会保存在手机上，即使没有网络也能播放。你可以更改数量，添加艺术家、专辑和播放列表，并设置存储上限。
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: 播放最多的 200 首和“已喜欢”的歌曲会以高音质保存在手机上，即使在飞机上也能播放。专辑或歌曲菜单中的“下载到手机”可以保存更多。
 t-b24c635f = 播放最多的 200 首和“已喜欢”的歌曲会以高音质保存在手机上，即使在飞机上也能播放。专辑或歌曲菜单中的“下载到手机”可以保存更多。
+
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: 直到这里播放第一首歌。应用会自动标记已完成的内容。
+t-35cd1a86 = 直到这里播放第一首歌。应用会自动标记已完成的内容。
 
 # pt: Chamando o PC…
 # tr: 正在联系电脑……
 t-7aa4443c = 正在联系电脑……
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: 为了测试，请关闭手机的 Wi-Fi 一分钟。
-t-957f9137 = 为了测试，请关闭手机的 Wi-Fi 一分钟。
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: 从配对到这里开始播放音乐。应用会自动标记哪些步骤成功了。
-t-4a26d2ba = 从配对到这里开始播放音乐。应用会自动标记哪些步骤成功了。
-
-# pt: Escolher o que fica baixado
-# tr: 选择保留下载的内容
-t-ac913cbf = 选择保留下载的内容
-
-# pt: Escolher o que vem
-# tr: 选择要接收的内容
-t-ee8f303c = 选择要接收的内容
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: 这部手机只接收你选择的内容。
-t-8863374c = 这部手机只接收你选择的内容。
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: 还需要在电脑上允许这部手机：请在那边打开“设备”。
 t-66eff14a = 还需要在电脑上允许这部手机：请在那边打开“设备”。
-
-# pt: Fica baixado: {escolha}.
-# tr: 保留下载：{escolha}。
-t-72919745 = 保留下载：{ $escolha }。
 
 # pt: Fica para depois
 # tr: 稍后再说
@@ -2336,10 +2360,6 @@ t-69713e2b = 等电脑有音乐后再说：它会自动出现在这里。
 # tr: 等电脑有音乐后再说：下次同步时会自动送达。
 t-fc329adb = 等电脑有音乐后再说：下次同步时会自动送达。
 
-# pt: Ler o QR do PC
-# tr: 扫描电脑上的二维码
-t-0cce3bfe = 扫描电脑上的二维码
-
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: 在电脑上打开“设备”，然后在这里扫描那边显示的代码。
 t-483b3936 = 在电脑上打开“设备”，然后在这里扫描那边显示的代码。
@@ -2347,6 +2367,10 @@ t-483b3936 = 在电脑上打开“设备”，然后在这里扫描那边显示�
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: 无法开始？请检查电脑是否开机并打开了 Audiophile，且两者在同一 Wi-Fi 下。
 t-6f24c95a = 无法开始？请检查电脑是否开机并打开了 Audiophile，且两者在同一 Wi-Fi 下。
+
+# pt: Não tenho o app no PC
+# tr: 电脑上没有这个应用
+t-4934b6c0 = 电脑上没有这个应用
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: 无法播放？请检查电脑是否开机且 Audiophile 已打开。
@@ -2360,10 +2384,6 @@ t-2a366391 = 电脑上暂时还没有可发送的音乐，没关系：那边有�
 # tr: 电脑暂时还没有音乐，没关系：有新音乐到达后，它会自动出现在这里。
 t-4326db99 = 电脑暂时还没有音乐，没关系：有新音乐到达后，它会自动出现在这里。
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: 电脑已经通过移动数据做出了响应。
-t-6f5c28c0 = 电脑已经通过移动数据做出了响应。
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: 电脑在这个网络上没有响应。请检查它是否开机并打开了 Audiophile，稍后再试。
 t-3268b057 = 电脑在这个网络上没有响应。请检查它是否开机并打开了 Audiophile，稍后再试。
@@ -2371,10 +2391,6 @@ t-3268b057 = 电脑在这个网络上没有响应。请检查它是否开机并�
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: 电脑已撤销这部手机的访问权限。请忘记这台电脑并重新配对。
 t-1f74c3f0 = 电脑已撤销这部手机的访问权限。请忘记这台电脑并重新配对。
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: 手机里已有的音乐可以在任何地方播放。这个测试是为了在外出时请求和接收音乐。
-t-7f658399 = 手机里已有的音乐可以在任何地方播放。这个测试是为了在外出时请求和接收音乐。
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: 教程会把这部手机连接到你的电脑，并带来第一首音乐。之后它会留在“我 › 教程”里。
@@ -2396,10 +2412,6 @@ t-88e3b70d = 请先与电脑配对。
 # tr: 接收第一首音乐
 t-7418562b = 接收第一首音乐
 
-# pt: Se quiser
-# tr: 如果你愿意
-t-5f2f739e = 如果你愿意
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: 你的手机已经在接收电脑上的音乐。你可以随时回看任何步骤。
 t-a7e32aa3 = 你的手机已经在接收电脑上的音乐。你可以随时回看任何步骤。
@@ -2408,10 +2420,6 @@ t-a7e32aa3 = 你的手机已经在接收电脑上的音乐。你可以随时回�
 # tr: 立即同步
 t-6f06ac6d = 立即同步
 
-# pt: Testar agora
-# tr: 立即测试
-t-354c3a36 = 立即测试
-
 # pt: Tocar uma música do PC
 # tr: 播放电脑上的一首歌
 t-3082b09f = 播放电脑上的一首歌
@@ -2419,18 +2427,6 @@ t-3082b09f = 播放电脑上的一首歌
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: 点击“立即同步”，第一次请保持应用打开。
 t-c2534085 = 点击“立即同步”，第一次请保持应用打开。
-
-# pt: Usar fora de casa
-# tr: 在外出时使用
-t-daef7eb1 = 在外出时使用
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: 在你选择之前，所有内容都会到达。你可以只接收部分艺术家、专辑或播放列表，以节省空间。
-t-2b19231b = 在你选择之前，所有内容都会到达。你可以只接收部分艺术家、专辑或播放列表，以节省空间。
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: 你正在使用移动数据。测试几乎不消耗流量。
-t-ca55f168 = 你正在使用移动数据。测试几乎不消耗流量。
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: 查找、下载和保存音乐的是电脑。手机发出请求，并通过电脑播放。
@@ -2491,6 +2487,14 @@ t-94a8fbc0 = 关机时，歌曲会到达电脑，你可以在这里收听而不�
 # pt: Discografia
 # tr: 全部专辑
 t-539b4ff1 = 全部专辑
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: 在“{tela}”里，你可以选择保存哪些内容以便离线播放。外出时，其余内容也能播放，但音质更低，更省流量。
+t-06b679a4 = 在“{ $tela }”里，你可以选择保存哪些内容以便离线播放。外出时，其余内容也能播放，但音质更低，更省流量。
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: 在“{tela}”里，你可以选择哪些内容来自电脑。已经到达的内容，无需网络即可在任何地方播放。
+t-9d9f911b = 在“{ $tela }”里，你可以选择哪些内容来自电脑。已经到达的内容，无需网络即可在任何地方播放。
 
 # pt: Escolher fonte
 # tr: 选择来源
@@ -2568,13 +2572,9 @@ t-40d983ac = 手机将不再发出请求和同步。已经传来的音乐会保�
 # tr: 你选择的内容会自动到达
 t-8065b58b = 你选择的内容会自动到达
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
-t-b817045a = 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
-
-# pt: Pareando…
-# tr: 正在配对…
-t-b840be23 = 正在配对…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: 或者用系统相机点按二维码链接：应用会打开，并在配对前询问。
+t-867a6b24 = 或者用系统相机点按二维码链接：应用会打开，并在配对前询问。
 
 # pt: Parear
 # tr: 配对
@@ -2772,10 +2772,6 @@ t-b7a7c8da = { $artista } 缺少的内容
 # tr: 结果会在到达后显示在这里。
 t-af7453d5 = 结果会在到达后显示在这里。
 
-# pt: Pedido cancelado
-# tr: 请求已取消
-t-692e5e4c = 请求已取消
-
 # pt: Procurando outra fonte
 # tr: 正在寻找其他来源
 t-efbe5cb1 = 正在寻找其他来源
@@ -2875,10 +2871,6 @@ t-470f1941 = 你每天听了什么
 # pt: Ontem
 # tr: 昨天
 t-0bf5e492 = 昨天
-
-# pt: Parear, receber música e usar fora de casa
-# tr: 配对、接收音乐并在外出时使用
-t-1a3638a9 = 配对、接收音乐并在外出时使用
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: 请求、同步和电脑控制
@@ -3148,6 +3140,10 @@ t-70eb465d = {""}.lrc 文件
 # tr: 文件标签
 t-df019b42 = 文件标签
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: 无法读取这个歌单。它必须是公开或不公开列出的。
+t-50debac3 = 无法读取这个歌单。它必须是公开或不公开列出的。
+
 # pt: Esperando o Soulseek
 # tr: 正在等待 Soulseek
 t-82952cc2 = 正在等待 Soulseek
@@ -3212,13 +3208,25 @@ t-daf1ff5f = 安装包中没有 audiophile-desktop.exe
 # tr: 安装包没有发布者的有效签名；未安装任何内容
 t-0ed47a2c = 安装包没有发布者的有效签名；未安装任何内容
 
-# pt: a versão que ficaria está danificada: {a0}
-# tr: 要保留的版本已损坏:{a0}
-t-63af2b14 = 要保留的版本已损坏:{ $a0 }
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: 该软件包不比当前应用新；未安装任何内容
+t-ccd9e644 = 该软件包不比当前应用新；未安装任何内容
 
-# pt: o arquivo está fora das pastas da coleção
-# tr: 文件不在音乐库文件夹内
-t-ef004b3c = 文件不在音乐库文件夹内
+# pt: O arquivo não está mais lá
+# tr: 文件已不在了
+t-ef66dbf0 = 文件已不在了
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: 新歌中的假 FLAC：{n}
+t-cf52302b = 新歌中的假 FLAC：{ $n }
+
+# pt: Verificador
+# tr: 检查器
+t-aafd9c75 = 检查器
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: 无法读取密码文件（{arquivo}）；未覆盖其内容
+t-e151c936 = 无法读取密码文件（{ $arquivo }）；未覆盖其内容
 
 # pt: a pasta da coleção não está no lugar
 # tr: 收藏文件夹不在原来的位置
@@ -3239,6 +3247,10 @@ t-199162d3 = 随 Windows 启动
 # pt: não achei {nome} em {pasta}
 # tr: 在 {pasta} 中找不到 {nome}
 t-1d02b1de = 在 { $pasta } 中找不到 { $nome }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: 下载已停滞：一分钟内没有收到任何数据
+t-1fb08718 = 下载已停滞：一分钟内没有收到任何数据
 
 # pt: Playlist importada
 # tr: 歌单已导入
@@ -3928,6 +3940,10 @@ t-f9f2cc02 = 浏览器
 # tr: 未知
 t-bcb5cbed = 未知
 
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: 该地址指向本地网络，而应用只从互联网下载
+t-104ec540 = 该地址指向本地网络，而应用只从互联网下载
+
 # pt: nenhum plugin cuida desse link
 # tr: 没有插件能处理此链接
 t-883044d9 = 没有插件能处理此链接
@@ -4064,6 +4080,78 @@ t-8feeabc5 = 没有可读取的曲目
 # tr: 专辑不在收藏中
 t-1a1bc7a6 = 专辑不在收藏中
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: 要保留的版本已损坏:{a0}
+t-63af2b14 = 要保留的版本已损坏:{ $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: 文件不在音乐库文件夹内
+t-ef004b3c = 文件不在音乐库文件夹内
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} 仍在应用的回收站中：{e}
+t-7bccf2f5 = { $a0 } 仍在应用的回收站中：{ $e }
+
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: 输出不能放在收藏里，收藏也不能放在输出里
+t-0add6053 = 输出不能放在收藏里，收藏也不能放在输出里
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: 输出不能与手机的就绪文件放在一起
+t-f0dfdf66 = 输出不能与手机的就绪文件放在一起
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: 输出不能放在下载文件夹里：流水线会把副本也抓走
+t-7cf638f5 = 输出不能放在下载文件夹里：流水线会把副本也抓走
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: 请只为音乐选择一个文件夹：这个文件夹里还有你的其他东西
+t-5deedb91 = 请只为音乐选择一个文件夹：这个文件夹里还有你的其他东西
+
+# pt: Faixas convertidas: {n}
+# tr: 已转换曲目：{n}
+t-6153e4f3 = 已转换曲目：{ $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: 已转换曲目：{n}。失败：{f}
+t-58b9b8c8 = 已转换曲目：{ $n }。失败：{ $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: 未转换：{n}。{k}：{m}
+t-10af62e0 = 未转换：{ $n }。{ $k }：{ $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows 不允许写入此文件夹
+t-e7c5a970 = Windows 不允许写入此文件夹
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: 另一个输出已在使用此文件夹，或其中的某个文件夹
+t-a298aac7 = 另一个输出已在使用此文件夹，或其中的某个文件夹
+
+# pt: Saída {p}
+# tr: 输出 {p}
+t-bde1e528 = 输出 { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: 输出 {p}：转换已暂停
+t-e619759a = 输出 { $p }：转换已暂停
+
+# pt: a pasta da saída não está no lugar
+# tr: 输出文件夹不在原位
+t-e27a4f52 = 输出文件夹不在原位
+
+# pt: a saída não existe mais
+# tr: 输出已不存在
+t-cc9dfb08 = 输出已不存在
+
+# pt: erro inesperado
+# tr: 意外错误
+t-7f8b754b = 意外错误
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: 输出所在磁盘空间不足：请释放空间后继续
+t-0e661c1a = 输出所在磁盘空间不足：请释放空间后继续
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API 密钥无效：请在 last.fm/api/accounts 检查
 t-52a2e9b4 = API 密钥无效：请在 last.fm/api/accounts 检查
@@ -4080,6 +4168,14 @@ t-28c1e3da = Last.fm 上的访问已被撤销：请重新登录
 # tr: 令牌已失效：请粘贴新的令牌
 t-bf1cda3d = 令牌已失效：请粘贴新的令牌
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: 这个链接不是 YouTube 或 YouTube Music 歌单的链接。
+t-88b728aa = 这个链接不是 YouTube 或 YouTube Music 歌单的链接。
+
+# pt: Playlist do YouTube
+# tr: YouTube 歌单
+t-ad993cc1 = YouTube 歌单
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: 这首曲目已不在电脑收藏中
 t-5ef1cd09 = 这首曲目已不在电脑收藏中
@@ -4087,6 +4183,86 @@ t-5ef1cd09 = 这首曲目已不在电脑收藏中
 # pt: o arquivo não está acessível no PC (o disco está ligado?)
 # tr: 电脑无法访问该文件（硬盘是否已连接？）
 t-be04580d = 电脑无法访问该文件（硬盘是否已连接？）
+
+# pt: Desligado
+# tr: 已关闭
+t-e7641a39 = 已关闭
+
+# pt: PC parado
+# tr: 电脑空闲时
+t-dd578097 = 电脑空闲时
+
+# pt: Toda semana
+# tr: 每周
+t-7ac55976 = 每周
+
+# pt: Todo dia
+# tr: 每天
+t-04757f63 = 每天
+
+# pt: Capa
+# tr: 封面
+t-374f724e = 封面
+
+# pt: Número
+# tr: 编号
+t-c03a9d65 = 编号
+
+# pt: Dados e metadados
+# tr: 数据和元数据
+t-6e0ba2fb = 数据和元数据
+
+# pt: Letras
+# tr: 歌词
+t-9fba25b8 = 歌词
+
+# pt: Versões melhores
+# tr: 更好的版本
+t-e16347fa = 更好的版本
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: 建议的封面不是 JPEG 也不是 PNG
+t-301e9a89 = 建议的封面不是 JPEG 也不是 PNG
+
+# pt: a capa sugerida sumiu
+# tr: 建议的封面不见了
+t-e1887942 = 建议的封面不见了
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: 旧版本已不在 _substituidos 中
+t-966c1ec1 = 旧版本已不在 _substituidos 中
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: 已恢复之前的版本；新版本在 _substituidos 中
+t-bb4b9e23 = 已恢复之前的版本；新版本在 _substituidos 中
+
+# pt: este resultado não existe mais
+# tr: 此结果已不存在
+t-bda4352c = 此结果已不存在
+
+# pt: letra guardada
+# tr: 已保存的歌词
+t-41c5a99a = 已保存的歌词
+
+# pt: ligue a esteira para trocar a versão
+# tr: 请开启流水线以替换版本
+t-e6baf56e = 请开启流水线以替换版本
+
+# pt: o pedido da troca não existe mais
+# tr: 替换请求已不存在
+t-97dc6e2e = 替换请求已不存在
+
+# pt: troca cancelada antes de chegar
+# tr: 到达前已取消替换
+t-9ea78836 = 到达前已取消替换
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: 流水线请求的替换 ({plugin})
+t-7bf26dde = 流水线请求的替换 ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: 已保存 {n} 个字段
+t-cc51d545 = 已保存 { $n } 个字段
 
 # pt: Nada para desfazer
 # tr: 没有可撤销的内容
@@ -4252,6 +4428,10 @@ t-3596dbcb = 尝试次数太多；请等几分钟
 # tr: 无法创建“喜欢”列表：{e}
 t-17cdc99a = 无法创建“喜欢”列表：{ $e }
 
+# pt: Trazer do YouTube
+# tr: 从 YouTube 导入
+t-2b6085f9 = 从 YouTube 导入
+
 # pt:  · até {a0}
 # tr:  · 最多 {a0}
 t-777806b4 = {""} · 最多 { $a0 }
@@ -4259,6 +4439,10 @@ t-777806b4 = {""} · 最多 { $a0 }
 # pt:  · tira o que não toca há {a0} meses
 # tr:  · 移除 {a0} 个月没有播放的内容
 t-48bbdc74 = {""} · 移除 { $a0 } 个月没有播放的内容
+
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: 发送到它的内容选择也会一并丢失，且无法撤销。要恢复，只能重新配对。
+t-0b924664 = 发送到它的内容选择也会一并丢失，且无法撤销。要恢复，只能重新配对。
 
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: 你编辑时手机上的选择发生了变化。我已合并两者：请重新检查并保存。
@@ -4287,6 +4471,14 @@ t-bd594bdf = 新代码：之前的二维码已失效
 # pt: Domingo
 # tr: 星期日
 t-1a02da56 = 星期日
+
+# pt: Esquecer
+# tr: 忘记
+t-b824faf4 = 忘记
+
+# pt: Esquecer {nome}?
+# tr: 要忘记 {nome} 吗？
+t-4dc752d8 = 要忘记 { $nome } 吗？
 
 # pt: Favoritas
 # tr: 收藏
@@ -4348,6 +4540,22 @@ t-784caf2d = Titãs
 # tr: 流水线已准备好的全部内容
 t-c8f3c1a9 = 流水线已准备好的全部内容
 
+# pt: aparelho
+# tr: 设备
+t-4754c577 = 设备
+
+# pt: aparelho revogado
+# tr: 设备已撤销
+t-17f1017e = 设备已撤销
+
+# pt: aparelhos
+# tr: 设备
+t-4e72254c = 设备
+
+# pt: aparelhos revogados
+# tr: 台设备已撤销
+t-ac165424 = 台设备已撤销
+
 # pt: artista
 # tr: 艺人
 t-7e24d0ad = 艺人
@@ -4396,6 +4604,10 @@ t-0eed86c8 = 歌单
 # tr: {a0}和{ultimo}
 t-2c047b51 = { $a0 }和{ $ultimo }
 
+# pt: {a0} fora da lista
+# tr: 已从列表中移除 {a0}
+t-f7397cbc = 已从列表中移除 { $a0 }
+
 # pt: {a0} permitido
 # tr: 已允许 {a0}
 t-21ef7855 = 已允许 { $a0 }
@@ -4411,10 +4623,6 @@ t-96b458fa = 已拒绝 { $a0 }
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: 已撤销 {a0}：连接已断开，不再传输任何内容
 t-e2dcff5b = 已撤销 { $a0 }：连接已断开，不再传输任何内容
-
-# pt: {a0} saiu da lista
-# tr: {a0} 已从列表中移除
-t-f968f0ec = { $a0 } 已从列表中移除
 
 # pt: álbum
 # tr: 专辑
@@ -4844,9 +5052,9 @@ t-5b24e19a = 从 Spotify 导入
 # tr: 教程
 t-862a694f = 教程
 
-# pt: Verificador
-# tr: 检查器
-t-aafd9c75 = 检查器
+# pt: Verificações
+# tr: 检查
+t-cbf8ea2e = 检查
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: 维基百科和维基共享资源
@@ -4927,6 +5135,10 @@ t-e5ac3781 = 专辑
 # pt: “{nome}” fora da fila
 # tr: “{nome}”已移出队列
 t-e3f73788 = “{ $nome }”已移出队列
+
+# pt: Sincronizada
+# tr: 已同步
+t-31adee86 = 已同步
 
 # pt: Adicionar à fila
 # tr: 添加到队列
@@ -5076,13 +5288,29 @@ t-a62f1404 = { $nome } 发行新作时会通知你
 # tr: 请复制歌曲或专辑的链接后重试
 t-2d471a7d = 请复制歌曲或专辑的链接后重试
 
+# pt: Lendo a playlist…
+# tr: 正在读取歌单…
+t-c9845b64 = 正在读取歌单…
+
 # pt: Link recebido: vendo que música é
 # tr: 已收到链接:正在识别音乐
 t-e21f9ed5 = 已收到链接:正在识别音乐
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: 无法读取这个歌单：{e}
+t-047339fc = 无法读取这个歌单：{ $e }
+
 # pt: Não deu para gravar: {e}
 # tr: 无法保存：{e}
 t-7dc8589a = 无法保存：{ $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: 正在请求歌单中的歌曲
+t-190a10d0 = 正在请求歌单中的歌曲
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: 正在请求歌单中的 {a0} 首歌曲
+t-58dd8b0d = 正在请求歌单中的 { $a0 } 首歌曲
 
 # pt: disco novo
 # tr: 张新专辑
@@ -5108,13 +5336,9 @@ t-aec9aa37 = 流水线已关闭
 # tr: 流水线没有响应；请重试
 t-a057f85d = 流水线没有响应；请重试
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: 已检查 {a0} 首：全部是真正的无损
-t-581998d4 = 已检查 { $a0 } 首：全部是真正的无损
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: 已检查 {a0} 首：{a1} 个假 FLAC，{a2} 个可疑
-t-1caa78dd = 已检查 { $a0 } 首：{ $a1 } 个假 FLAC，{ $a2 } 个可疑
+# pt: Arquivo danificado
+# tr: 文件已损坏
+t-85dc69e2 = 文件已损坏
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: 已向流水线请求：在流水线界面查看
@@ -5124,17 +5348,17 @@ t-5f7d0da0 = 已向流水线请求：在流水线界面查看
 # tr: 已复制列表：{a0}
 t-fa9d666e = 已复制列表：{ $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: 收藏中没有可检查的无损音乐
-t-fd5ae2ef = 收藏中没有可检查的无损音乐
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek 未连接
-t-b5f3f334 = Soulseek 未连接
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: 没有开启下载插件，Soulseek 也未连接
+t-f560d72f = 没有开启下载插件，Soulseek 也未连接
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: 正在寻找 {a0} 的真正无损版本：新版本到达并通过校验后才会替换旧版本（在流水线界面查看）
 t-213d6c56 = 正在寻找 { $a0 } 的真正无损版本：新版本到达并通过校验后才会替换旧版本（在流水线界面查看）
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: 正在寻找 {a0} 的无损版本：新版本会加入收藏，你的文件保持原位
+t-81add93e = 正在寻找 { $a0 } 的无损版本：新版本会加入收藏，你的文件保持原位
 
 # pt: arquivo
 # tr: 个文件
@@ -5147,10 +5371,6 @@ t-61f3db8d = 个文件
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}：正在打开 Soulseek 搜索，供你选择
 t-038cef45 = { $falta }：正在打开 Soulseek 搜索，供你选择
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}：请开启流水线并连接 Soulseek
-t-10adb368 = { $falta }：请开启流水线并连接 Soulseek
 
 # pt: : 1 filtro, exato
 # tr: ：1 个滤波器，精确
@@ -5876,6 +6096,10 @@ t-64f5b4f2 = 在应用旁边找不到 audiophile.exe，无法运行该配置
 # tr: 未能保存设置：{e}
 t-c467f777 = 未能保存设置：{ $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek 未连接
+t-b5f3f334 = Soulseek 未连接
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: 配置“{nome}”未能运行：{e}
 t-0212dc0f = 配置“{ $nome }”未能运行：{ $e }
@@ -5932,6 +6156,10 @@ t-8f48f994 = 全部查看
 # tr: 审核已放弃：文件保持原样
 t-6750deae = 审核已放弃：文件保持原样
 
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: 已将输出移出列表。文件仍保留在文件夹中
+t-237fa683 = 已将输出移出列表。文件仍保留在文件夹中
+
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: 只处理正在等待你的项目。愿望单、隔离区和你的收藏保持不变。
 t-868c64c8 = 只处理正在等待你的项目。愿望单、隔离区和你的收藏保持不变。
@@ -5943,6 +6171,10 @@ t-f5e31faa = 全部
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: 加入心愿单：流水线会不时重试
 t-f6679fc1 = 加入心愿单：流水线会不时重试
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}：请开启流水线并连接 Soulseek
+t-10adb368 = { $falta }：请开启流水线并连接 Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: 搜索一直转圈，什么也没找到
@@ -5971,6 +6203,10 @@ t-a980b525 = 按你自己的方式写
 # pt: Não deu para abrir a pasta
 # tr: 无法打开文件夹
 t-7cd22b2c = 无法打开文件夹
+
+# pt: Não deu para desfazer: {e}
+# tr: 无法撤销：{e}
+t-8660cf8b = 无法撤销：{ $e }
 
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: 未发送：报告中残留了个人信息（{o}）。请关闭匿名数据后重试。
@@ -6024,6 +6260,10 @@ t-b8f0b1c3 = 这为什么会有帮助？
 # tr: 已收到，谢谢。你的报告编号是 {n}，可在「我的报告」中查看进度。
 t-c8464b05 = 已收到，谢谢。你的报告编号是 { $n }，可在「我的报告」中查看进度。
 
+# pt: Relato fora da lista
+# tr: 已从列表中移除报告
+t-9c0e54ec = 已从列表中移除报告
+
 # pt: Relato salvo
 # tr: 报告已保存
 t-3540c281 = 报告已保存
@@ -6076,33 +6316,17 @@ t-855da0be = 艺术家菜单中的“补全全部专辑”会显示缺少的专�
 # tr: 电脑的整个音乐库显示在手机上，无需先下载即可立即播放。在家时使用原始文件；在外时使用轻量版本。
 t-5d2e827c = 电脑的整个音乐库显示在手机上，无需先下载即可立即播放。在家时使用原始文件；在外时使用轻量版本。
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: 账号已登录，但没有人响应测试搜索。请检查可能在阻碍的原因。
-t-5a5f65a9 = 账号已登录，但没有人响应测试搜索。请检查可能在阻碍的原因。
+# pt: A coleção tem {n}.
+# tr: 收藏库有{n}。
+t-3b2363be = 收藏库有{ $n }。
 
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: 账号已登录。接下来需要确认网络能否响应搜索。
-t-9b73f133 = 账号已登录。接下来需要确认网络能否响应搜索。
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: 收藏库文件夹会自动共享。在 Soulseek 上，每个人分享自己拥有的内容。
+t-5a8aa9bd = 收藏库文件夹会自动共享。在 Soulseek 上，每个人分享自己拥有的内容。
 
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: 账号已保存。接下来需要连接，并确认网络能否响应。
-t-d5f93e74 = 账号已保存。接下来需要连接，并确认网络能否响应。
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: 文件夹已选择。应用仍需读取其中的文件。
-t-05cfb0bc = 文件夹已选择。应用仍需读取其中的文件。
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: 文件夹暂时是空的，没关系：你下载的内容会放进这里并被共享。在 Soulseek 上，每个人都共享自己拥有的内容。
-t-af995304 = 文件夹暂时是空的，没关系：你下载的内容会放进这里并被共享。在 Soulseek 上，每个人都共享自己拥有的内容。
-
-# pt: A rede respondeu às suas buscas.
-# tr: 网络已响应你的搜索。
-t-5d84ee08 = 网络已响应你的搜索。
-
-# pt: Agora não
-# tr: 暂不
-t-800b43bc = 暂不
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: 文件夹是空的。通过插件或 Soulseek 下载第一首歌吧。
+t-617cf86e = 文件夹是空的。通过插件或 Soulseek 下载第一首歌吧。
 
 # pt: Amei, na sua biblioteca
 # tr: 已喜欢，在你的音乐库中
@@ -6116,6 +6340,10 @@ t-fb833f42 = 播放次数最多的 200 首和你的“喜欢”会以高音质�
 # tr: 播放最多的歌曲和“已喜欢”的歌曲已保存在手机上
 t-e14129e9 = 播放最多的歌曲和“已喜欢”的歌曲已保存在手机上
 
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: 收藏库里一有音乐，直接播放即可。
+t-c33c30c9 = 收藏库里一有音乐，直接播放即可。
+
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: 下载中。在 Soulseek 上，可能要在对方的队列中等待轮到。
 t-3e0ebbfe = 下载中。在 Soulseek 上，可能要在对方的队列中等待轮到。
@@ -6128,17 +6356,17 @@ t-44127798 = 下载应用
 # tr: 获取推荐
 t-1c12756c = 获取推荐
 
-# pt: Buscar outra
-# tr: 搜索其他
-t-336b51d0 = 搜索其他
-
 # pt: Buscar uma música
 # tr: 搜索歌曲
 t-f482b982 = 搜索歌曲
 
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: 收到了！流水线会等待约 2 分钟，看看同一文件夹里是否还有更多内容，然后统一整理。
-t-0b7338bd = 收到了！流水线会等待约 2 分钟，看看同一文件夹里是否还有更多内容，然后统一整理。
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: 搜索一首歌并下载一个结果，它会自动进入收藏库。
+t-fa3c10dd = 搜索一首歌并下载一个结果，它会自动进入收藏库。
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: 到了！流水线会等待约2分钟，然后把它放进收藏库。
+t-799f8207 = 到了！流水线会等待约2分钟，然后把它放进收藏库。
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: 已到达。处理管线正在整理。
@@ -6204,33 +6432,21 @@ t-f9775371 = 它会搜索你请求的内容（链接所在网站、插件和 Sou
 # tr: 在手机的“连接诊断”中，可以查看音乐通过哪条路径到达，以及本月用了多少流量。
 t-80dfac8e = 在手机的“连接诊断”中，可以查看音乐通过哪条路径到达，以及本月用了多少流量。
 
-# pt: Entrando na rede…
-# tr: 正在加入网络……
-t-bfeeed51 = 正在加入网络……
+# pt: Entrando no Soulseek…
+# tr: 正在登录 Soulseek…
+t-62fab41c = 正在登录 Soulseek…
 
 # pt: Equalizador
 # tr: 均衡器
 t-cfd3613c = 均衡器
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: 请选择收藏文件夹，空的也可以：它会自动共享，别人只能看到音乐和专辑附带的文件（歌词、封面、内页）。
-t-e307120a = 请选择收藏文件夹，空的也可以：它会自动共享，别人只能看到音乐和专辑附带的文件（歌词、封面、内页）。
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: 请选择从哪里开始。插件是你在设置中安装的文件；Soulseek 只需要一个用户名和密码。
-t-48deb86a = 请选择从哪里开始。插件是你在设置中安装的文件；Soulseek 只需要一个用户名和密码。
-
-# pt: Escolher a pasta da coleção
-# tr: 选择收藏文件夹
-t-77696d25 = 选择收藏文件夹
+# pt: Escolher a pasta
+# tr: 选择文件夹
+t-913d3e84 = 选择文件夹
 
 # pt: Escolher outra
 # tr: 选择其他
 t-796759a5 = 选择其他
-
-# pt: Escolher uma pasta
-# tr: 选择文件夹
-t-32d290e2 = 选择文件夹
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: 统计：窗口顶部的柱状图图标
@@ -6244,13 +6460,17 @@ t-d830bd91 = FLAC 保留全部声音，占用更多空间。320 的 MP3 听起�
 # tr: 安装插件
 t-8cb7d3d2 = 安装插件
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: 已经在你的收藏中了。听一听：这个步骤会在歌曲中间标记。
-t-ce95f941 = 已经在你的收藏中了。听一听：这个步骤会在歌曲中间标记。
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: 在 Android 上安装应用并点击“配对”。它会播放电脑上的整个收藏库，无需下载。
+t-7842e979 = 在 Android 上安装应用并点击“配对”。它会播放电脑上的整个收藏库，无需下载。
 
-# pt: Lendo as pastas compartilhadas…
-# tr: 正在读取共享文件夹…
-t-b031d77b = 正在读取共享文件夹…
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: 已经播放了。你的整个收藏库都在侧边栏里。
+t-a0f85654 = 已经播放了。你的整个收藏库都在侧边栏里。
+
+# pt: Lendo a pasta…
+# tr: 正在读取文件夹…
+t-d7ebe06b = 正在读取文件夹…
 
 # pt: Ler de novo
 # tr: 重新读取
@@ -6264,9 +6484,9 @@ t-32b0f706 = 歌词与队列
 # tr: 开启流水线
 t-da75ad7c = 开启流水线
 
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: 正在发送到手机：{vao} 首中的 {la} 首。
-t-3ef37cb5 = 正在发送到手机：{ $vao } 首中的 { $la } 首。
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: 打开流水线：它会把你下载的内容放进收藏库。
+t-d143d446 = 打开流水线：它会把你下载的内容放进收藏库。
 
 # pt: Modo offline
 # tr: 离线模式
@@ -6280,37 +6500,21 @@ t-87d6fec9 = 喜欢的歌曲
 # tr: 在 Spotify 上，音乐存放在他们的服务器上。在这里，它属于你：你电脑上的文件。
 t-fcd2c529 = 在 Spotify 上，音乐存放在他们的服务器上。在这里，它属于你：你电脑上的文件。
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: 在 Android 手机上，打开 github.com/Alamuto/audiophile-releases，下载 .apk 并安装。然后在应用中点按“配对”，用相机对准这里显示的配对码。
-t-12b8a942 = 在 Android 手机上，打开 github.com/Alamuto/audiophile-releases，下载 .apk 并安装。然后在应用中点按“配对”，用相机对准这里显示的配对码。
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: 最后，它会准备要发送到手机的副本。如果需要你处理，请求会显示在“等你处理”下。
 t-b6925e21 = 最后，它会准备要发送到手机的副本。如果需要你处理，请求会显示在“等你处理”下。
 
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: 找不到文件夹 {p}。如果它在 U 盘或外置硬盘上，请连接后重新读取。如果它被移动了，请重新选择。
-t-c3603a1c = 找不到文件夹 { $p }。如果它在 U 盘或外置硬盘上，请连接后重新读取。如果它被移动了，请重新选择。
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: 没找到文件夹 {p}。请连接硬盘后重新读取，或选择其他文件夹。
+t-9d37900f = 没找到文件夹 { $p }。请连接硬盘后重新读取，或选择其他文件夹。
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: 没找到？试试只搜艺术家，或标题的一部分。在心愿单中，应用会不时为你重复搜索。
 t-ddb02b96 = 没找到？试试只搜艺术家，或标题的一部分。在心愿单中，应用会不时为你重复搜索。
 
-# pt: Não preciso agora
-# tr: 暂时不需要
-t-5a4239ab = 暂时不需要
-
-# pt: Não quero baixar músicas
-# tr: 我不想下载音乐
-t-6576c4b0 = 我不想下载音乐
-
 # pt: Não uso celular
 # tr: 我不用手机
 t-1ce798cb = 我不用手机
-
-# pt: Não uso o Spotify
-# tr: 我不用 Spotify
-t-340d1b3e = 我不用 Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: “发现”会播放你已有但很少听的音乐片段。
@@ -6324,17 +6528,13 @@ t-1d28b035 = 电脑需要开机且 Audiophile 处于打开状态。应用打开�
 # tr: 电脑负责查找、下载、整理和播放。手机通过网络播放电脑的音乐库，并保存你最常听的歌曲。
 t-174815b3 = 电脑负责查找、下载、整理和播放。手机通过网络播放电脑的音乐库，并保存你最常听的歌曲。
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
+# pt: O Soulseek está desconectado. Conecte para buscar.
 # tr: Soulseek 已断开连接。请连接后再搜索。
-t-26444cf6 = Soulseek 已断开连接。请连接后再搜索。
+t-f9983ef6 = Soulseek 已断开连接。请连接后再搜索。
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek 拒绝了登录：{m}
 t-63bb9cac = Soulseek 拒绝了登录：{ $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: 文件已收到。查看收到的内容，然后点击“导入到 Audiophile”。
-t-31904d5d = 文件已收到。查看收到的内容，然后点击“导入到 Audiophile”。
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: 手机能在任何网络中自动找到电脑，无需在路由器上开放端口。已下载的内容即使没有网络也能播放。
@@ -6348,10 +6548,6 @@ t-c4207f0d = 手机控制电脑上播放的内容
 # tr: 手机在外出时
 t-fba5769f = 手机在外出时
 
-# pt: O celular já terminou uma sincronização.
-# tr: 手机已完成同步。
-t-5cb4ba1f = 手机已完成同步。
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: 你的账户名是公开的。其他人只能看到你分享的音乐，以及专辑附带的内容（歌词、封面、小册子）。
 t-c2d43e1b = 你的账户名是公开的。其他人只能看到你分享的音乐，以及专辑附带的内容（歌词、封面、小册子）。
@@ -6360,45 +6556,41 @@ t-c2d43e1b = 你的账户名是公开的。其他人只能看到你分享的音�
 # tr: 处理管线的作用
 t-ec81ed7a = 处理管线的作用
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: 缺少的内容会在播放列表中标记，“下载缺失内容”会一次性请求全部。
+t-eff7767a = 缺少的内容会在播放列表中标记，“下载缺失内容”会一次性请求全部。
+
 # pt: O que são os plugins
 # tr: 什么是插件
 t-5ef8dcf5 = 什么是插件
-
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: 你从 Spotify 带来的内容已经在这里了。
-t-9f543fd6 = 你从 Spotify 带来的内容已经在这里了。
 
 # pt: O que é o Soulseek
 # tr: 什么是 Soulseek
 t-b1149a2f = 什么是 Soulseek
 
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: 服务器已接收输入，但未确认账户：搜索结果可能为空。
-t-ff18263a = 服务器已接收输入，但未确认账户：搜索结果可能为空。
-
 # pt: Os botões na barra de baixo
 # tr: 底部栏上的按钮
 t-e7fffd3f = 底部栏上的按钮
+
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: 插件会在其他地方搜索。应用不自带任何插件：只安装你信任的人提供的插件。
+t-853e3731 = 插件会在其他地方搜索。应用不自带任何插件：只安装你信任的人提供的插件。
 
 # pt: Ouvir no celular sem baixar
 # tr: 在手机上收听，无需下载
 t-dcb892e7 = 在手机上收听，无需下载
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: 已配对。现在，在手机上点击“立即同步”。
-t-84c4905a = 已配对。现在，在手机上点击“立即同步”。
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: 配对后，手机无论在家还是外出，都能播放电脑上的整个收藏库，无需事先下载。
+t-bf69f401 = 配对后，手机无论在家还是外出，都能播放电脑上的整个收藏库，无需事先下载。
 
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: 已配对。暂时还没有可发送的音乐：有音乐时，手机会在下次同步时自动收到。
-t-41fa01f3 = 已配对。暂时还没有可发送的音乐：有音乐时，手机会在下次同步时自动收到。
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: 已配对。在手机上点按任意一首歌：它会立即从电脑传来。
+t-daceb3e7 = 已配对。在手机上点按任意一首歌：它会立即从电脑传来。
 
 # pt: Parear o celular
 # tr: 配对手机
 t-562ffa57 = 配对手机
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: 正在向网络查询：可能需要 30 秒。
-t-ec4aa2f1 = 正在向网络查询：可能需要 30 秒。
 
 # pt: Playlists, na barra lateral
 # tr: 播放列表，在侧边栏中
@@ -6407,18 +6599,6 @@ t-1c670dc6 = 播放列表，在侧边栏中
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: 因此同一搜索会每天都有变化，而且如果对方关闭电脑，下载可能会等待或停止。
 t-c2bc0e3d = 因此同一搜索会每天都有变化，而且如果对方关闭电脑，下载可能会等待或停止。
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: 请先在第 2 步选择音乐来源。
-t-42bba1ea = 请先在第 2 步选择音乐来源。
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: 请先打开处理管线：它会整理到达的内容，并放入你的收藏。
-t-1c8d741f = 请先打开处理管线：它会整理到达的内容，并放入你的收藏。
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: 找一首你喜欢的歌，下载其中一个结果。没有头绪？试试 Nine Inch Nails 的 The Slip：乐队本人已免费发布了这张专辑。
-t-63dedd6a = 找一首你喜欢的歌，下载其中一个结果。没有头绪？试试 Nine Inch Nails 的 The Slip：乐队本人已免费发布了这张专辑。
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: 当两个网络无法直连时，音乐会经过加密后通过中继服务器传输，最高 96 kbps。届时已下载的内容将等待直连路径。
@@ -6436,6 +6616,10 @@ t-a7a642a0 = 歌曲电台
 # tr: 关注艺术家
 t-9ff8fa1d = 关注艺术家
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: 还没有音乐？请通过 Soulseek 或插件下载第一首。
+t-11e1829a = 还没有音乐？请通过 Soulseek 或插件下载第一首。
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6444,25 +6628,29 @@ t-c4768193 = Spotify Connect
 # tr: 它们是你在 设置 › 插件 中安装的小程序。每个只做一件事：下载音乐、获取歌词、修正信息或查找链接。
 t-0944958b = 它们是你在 设置 › 插件 中安装的小程序。每个只做一件事：下载音乐、获取歌词、修正信息或查找链接。
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: 仅适用于使用 Soulseek 的人。如果想用，请从第 2 步开始。
-t-caa796a4 = 仅适用于使用 Soulseek 的人。如果想用，请从第 2 步开始。
-
 # pt: Tentar agora
 # tr: 立即尝试
 t-66958387 = 立即尝试
-
-# pt: Testar a busca
-# tr: 测试搜索
-t-c5070567 = 测试搜索
 
 # pt: Tocar agora
 # tr: 立即播放
 t-b70ab696 = 立即播放
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: 播放第一首。之后双击任意曲目即可。
+t-8da10541 = 播放第一首。之后双击任意曲目即可。
+
+# pt: Trocar a pasta
+# tr: 更换文件夹
+t-a02ffebe = 更换文件夹
+
 # pt: Trocar de conta
 # tr: 切换账户
 t-ba4ccb02 = 切换账户
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: 你下载的所有内容都会经过这里：流水线会检查、整理文件名，然后放进收藏库。
+t-af8f8d9f = 你下载的所有内容都会经过这里：流水线会检查、整理文件名，然后放进收藏库。
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: 有设备请求加入。请检查名称并允许。
@@ -6472,69 +6660,21 @@ t-371b0bf5 = 有设备请求加入。请检查名称并允许。
 # tr: 一个请求已停止，需要你处理：请在处理管线中查看原因。
 t-70106ac6 = 一个请求已停止，需要你处理：请在处理管线中查看原因。
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: 某个网站会生成包含你列表的文件，应用会自动在下载文件夹中找到它。
-t-d7a55e28 = 某个网站会生成包含你列表的文件，应用会自动在下载文件夹中找到它。
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: 应用下载的一首歌曲已经播放过了。
-t-d3ac08c1 = 应用下载的一首歌曲已经播放过了。
-
 # pt: Usar o Soulseek
 # tr: 使用 Soulseek
 t-896ebd7e = 使用 Soulseek
-
-# pt: Ver a pasta
-# tr: 查看文件夹
-t-8ec7aae6 = 查看文件夹
 
 # pt: Ver na Esteira
 # tr: 在处理管线中查看
 t-62b50240 = 在处理管线中查看
 
-# pt: Ver o que atrapalha
-# tr: 查看阻碍原因
-t-bd9292c8 = 查看阻碍原因
-
-# pt: Ver o que veio
-# tr: 查看已到达的内容
-t-fb52a7d3 = 查看已到达的内容
-
 # pt: Ver os aparelhos
 # tr: 查看设备
 t-21418bb7 = 查看设备
 
-# pt: Você compartilha {a0}.
-# tr: 你正在分享 {a0}。
-t-8be4fdc3 = 你正在分享 { $a0 }。
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: 你已暂时搁置此项。应用会播放你放进收藏文件夹里的音乐。如果改变主意，随时回到这里即可。
-t-5359fd3f = 你已暂时搁置此项。应用会播放你放进收藏文件夹里的音乐。如果改变主意，随时回到这里即可。
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: 你先放到以后再做了。随时回到这里即可。
-t-ef6be262 = 你先放到以后再做了。随时回到这里即可。
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: 你说暂时不需要。想用的时候，回到这里就行。
-t-f6e64587 = 你说暂时不需要。想用的时候，回到这里就行。
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: 你说不用手机配合这款应用。如果改变主意，回到这里就行。
-t-60a0ab40 = 你说不用手机配合这款应用。如果改变主意，回到这里就行。
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: 你说过不用它。如果改变主意，回到这里即可。
-t-6eb45c78 = 你说过不用它。如果改变主意，回到这里即可。
-
-# pt: Você já compartilha músicas.
-# tr: 你已经在分享音乐了。
-t-d8c6ac85 = 你已经在分享音乐了。
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: 你已经有一个可下载音乐的插件。Soulseek 是可选的。
-t-b1116115 = 你已经有一个可下载音乐的插件。Soulseek 是可选的。
+# pt: Você disse que não usa o celular com o app.
+# tr: 你说过不会和应用一起使用手机。
+t-70d188d7 = 你说过不会和应用一起使用手机。
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: 这是一个人们互相交换自己收藏的网络。没有中央目录：每个结果都是某人电脑上的一个文件。
@@ -6833,10 +6973,6 @@ t-6cce1902 = 无法保存备份：{ $e }
 # tr: 无法删除：{e}
 t-7e82dac3 = 无法删除：{ $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: 无法撤销：{e}
-t-8660cf8b = 无法撤销：{ $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: 无法合并播放列表：{e}
 t-d8b561d4 = 无法合并播放列表：{ $e }
@@ -6884,18 +7020,6 @@ t-001f803c = 重命名歌单
 # pt: Restaurar
 # tr: 恢复
 t-dea9007a = 恢复
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: 文件已不在收藏中的歌曲会从歌单中移除。
-t-17637725 = 文件已不在收藏中的歌曲会从歌单中移除。
-
-# pt: Tirar
-# tr: 移除
-t-02fe62f7 = 移除
-
-# pt: Tirar {a0} não encontradas?
-# tr: 移除未找到的 {a0}？
-t-90839286 = 移除未找到的 { $a0 }？
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: 已撤销替换：曲目又变回未找到的那一首
@@ -6964,6 +7088,18 @@ t-1c449763 = Audiophile
 # pt: Instalado em {onde}
 # tr: 已安装在 {onde}
 t-93cd5ffa = 已安装在 { $onde }
+
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: 没有删除任何内容。详细信息位于 {pasta}
+t-302e5434 = 没有删除任何内容。详细信息位于 { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: 无法打开音乐库。
+t-32bc289d = 无法打开音乐库。
+
+# pt: Não deu para abrir a janela.
+# tr: 无法打开窗口。
+t-e73772ac = 无法打开窗口。
 
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: 配置已还原到还原点（{p}）。
@@ -7089,10 +7225,6 @@ t-9d9adfab = 酒红
 # tr: 该歌曲已重新显示
 t-e24b8106 = 该歌曲已重新显示
 
-# pt: Baixar
-# tr: 下载
-t-21840a9a = 下载
-
 # pt: Baixar todas
 # tr: 全部下载
 t-1d15b55d = 全部下载
@@ -7101,17 +7233,9 @@ t-1d15b55d = 全部下载
 # tr: 下载缺失的 {a0} 项？
 t-de55c11c = 下载缺失的 { $a0 } 项？
 
-# pt: Baixar “{titulo}”?
-# tr: 下载“{titulo}”？
-t-d77983e9 = 下载“{ $titulo }”？
-
 # pt: Coletâneas
 # tr: 合辑
 t-f6b31750 = 合辑
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: 它会进入流水线：先尝试插件，若没有插件提供，则使用 Soulseek，采用相同的质量规则和相同的目标文件夹。
-t-82d7c34b = 它会进入流水线：先尝试插件，若没有插件提供，则使用 Soulseek，采用相同的质量规则和相同的目标文件夹。
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: 它们会逐个进入流水线：先尝试插件，再使用 Soulseek，采用相同的质量规则和相同的目标文件夹。可中途取消。
@@ -7156,6 +7280,10 @@ t-757381d2 = { $a0 } 于“{ $PARA_CELULAR }”：在设备选择中勾选此歌
 # pt: {a0} em {a1}
 # tr: {a1}中的 {a0}
 t-e3c3560e = { $a1 }中的 { $a0 }
+
+# pt: Baixar
+# tr: 下载
+t-21840a9a = 下载
 
 # pt: Dados das músicas
 # tr: 歌曲资料
@@ -7213,10 +7341,6 @@ t-52d090bf = 安装 { $nome }?
 # tr: 安装 {n} 个插件？
 t-d1a9d4f0 = 安装 { $n } 个插件？
 
-# pt: Letras
-# tr: 歌词
-t-9fba25b8 = 歌词
-
 # pt: Links
 # tr: 链接
 t-9202088e = 链接
@@ -7253,10 +7377,6 @@ t-66a25ebd = 移除
 # tr: 移除插件浏览器？
 t-037722e8 = 移除插件浏览器？
 
-# pt: Remover {nome}?
-# tr: 移除 {nome}?
-t-72ad693d = 移除 { $nome }?
-
 # pt: Sites que ele declara: {s}
 # tr: 它声明的网站:{s}
 t-c8ebb11f = 它声明的网站:{ $s }
@@ -7264,10 +7384,6 @@ t-c8ebb11f = 它声明的网站:{ $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: 这些程序由其他人开发，会以你的权限在电脑上运行：只有在你信任开发者的情况下才安装。
 t-2d047098 = 这些程序由其他人开发，会以你的权限在电脑上运行：只有在你信任开发者的情况下才安装。
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: 只移除程序。它的选项会保留,方便你以后重新安装。
-t-5f5de022 = 只移除程序。它的选项会保留,方便你以后重新安装。
 
 # pt: Usar este
 # tr: 使用此项
@@ -7285,9 +7401,17 @@ t-576810c6 = 版本 { $v }。需要浏览器的插件将改为打开这个。
 # tr: {nome} 现在会打开 {p}
 t-3126490e = { $nome } 现在会打开 { $p }
 
+# pt: {nome} de volta
+# tr: {nome} 已回来
+t-2bb837eb = { $nome } 已回来
+
 # pt: {nome} instalado
 # tr: {nome} 已安装
 t-792a934b = { $nome } 已安装
+
+# pt: {nome} removido
+# tr: 已移除 {nome}
+t-104a5843 = 已移除 { $nome }
 
 # pt: {n} plugins instalados
 # tr: 已安装 {n} 个插件
@@ -7305,17 +7429,21 @@ t-2e99a0b2 = 这是他人制作的程序,会以你的权限在电脑上运行:�
 # tr: 已暂停：{a1} 个中已请求 {a0} 个
 t-fb1777cc = 已暂停：{ $a1 } 个中已请求 { $a0 } 个
 
+# pt: Pedido cancelado
+# tr: 请求已取消
+t-692e5e4c = 请求已取消
+
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: 已请求 {a0} 个：流水线正在搜索并下载
 t-6fecb472 = 已请求 { $a0 } 个：流水线正在搜索并下载
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: 我无法读取这个歌单中的歌曲。Spotify 和 YouTube 的歌单可以用；其他网站请粘贴一首歌或一张专辑的链接。
+t-fd4a8629 = 我无法读取这个歌单中的歌曲。Spotify 和 YouTube 的歌单可以用；其他网站请粘贴一首歌或一张专辑的链接。
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: 这是专辑或歌单的链接。这里请粘贴单曲的链接。
 t-67c3eef5 = 这是专辑或歌单的链接。这里请粘贴单曲的链接。
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: 这是歌单的链接。请粘贴一首歌曲或一张专辑的链接。
-t-a7e0d03d = 这是歌单的链接。请粘贴一首歌曲或一张专辑的链接。
 
 # pt: Nome ou link
 # tr: 名称或链接
@@ -7521,17 +7649,13 @@ t-596718e9 = 复制链接
 # tr: 已关闭
 t-f16429f7 = 已关闭
 
-# pt: Desligado
-# tr: 已关闭
-t-e7641a39 = 已关闭
-
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: 它们来自这台电脑，但不在新的选择中。它们会保留在电脑上，如果你重新选择，会再回到设备。设备上原有的内容不会被改动。
 t-b127e102 = 它们来自这台电脑，但不在新的选择中。它们会保留在电脑上，如果你重新选择，会再回到设备。设备上原有的内容不会被改动。
 
-# pt: Esquecer
-# tr: 忘记
-t-b824faf4 = 忘记
+# pt: Esquecer todos
+# tr: 全部忘记
+t-1f921c35 = 全部忘记
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: 此手机的应用版本较旧：请更新，以便无需下载即可收听整个收藏。其他功能仍可正常使用。
@@ -7709,17 +7833,9 @@ t-dbc39e1c = 将从 { $nome } 移出：{ $a0 }
 # tr: 设备已允许
 t-f30337fc = 设备已允许
 
-# pt: aparelho revogado
-# tr: 设备已撤销
-t-17f1017e = 设备已撤销
-
 # pt: aparelhos permitidos
 # tr: 台设备已允许
 t-6c79420c = 台设备已允许
-
-# pt: aparelhos revogados
-# tr: 台设备已撤销
-t-ac165424 = 台设备已撤销
 
 # pt: conectado
 # tr: 在线
@@ -7789,6 +7905,10 @@ t-bf2cbd00 = 重复的歌曲不会加入两次
 # tr: 拖放到歌单
 t-eb21abcf = 拖放到歌单
 
+# pt: 1 a 9
+# tr: 1 到 9
+t-4001498c = 1 到 9
+
 # pt: Aba anterior
 # tr: 上一个标签页
 t-f747b0d3 = 上一个标签页
@@ -7816,6 +7936,10 @@ t-83c19480 = 浏览列表
 # pt: Capa cheia
 # tr: 满屏封面
 t-44ce9a12 = 满屏封面
+
+# pt: Comparar no Verificador
+# tr: 在检查器中比较
+t-aa22acb7 = 在检查器中比较
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -7869,6 +7993,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl 点击
 t-360e5867 = Ctrl 点击
@@ -7889,6 +8017,14 @@ t-ddbd6b0b = F11
 # tr: 关闭标签页
 t-0a497c7d = 关闭标签页
 
+# pt: Ficar com a escolhida
+# tr: 保留所选的
+t-f5a926ca = 保留所选的
+
+# pt: Ficar com uma pelo número
+# tr: 按编号保留一个
+t-1ab9dd1e = 按编号保留一个
+
 # pt: Fila
 # tr: 队列
 t-2f183caf = 队列
@@ -7900,6 +8036,10 @@ t-f3ebe221 = 主页、Soulseek 和搜索
 # pt: Listas
 # tr: 列表
 t-6cf94949 = 列表
+
+# pt: Não são repetidas
+# tr: 不是重复项
+t-5420519b = 不是重复项
 
 # pt: Procurar qualquer coisa
 # tr: 搜索任何内容
@@ -7945,21 +8085,17 @@ t-350315b8 = 欢迎使用 Audiophile
 # tr: 开始
 t-4fbc898c = 开始
 
+# pt: Começar a ouvir
+# tr: 开始聆听
+t-a18b779a = 开始聆听
+
 # pt: Continuar
 # tr: 继续
 t-b9c116de = 继续
 
-# pt: DESTAQUE · {a0}
-# tr: 强调色 · {a0}
-t-89f5f1fb = 强调色 · { $a0 }
-
-# pt: Do seu jeito
-# tr: 按你的方式
-t-d5bf689e = 按你的方式
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: 只选择一个文件夹，即使是空的。Audiophile 会读取其中的音乐，把你下载的内容整理好后保存在里面，并在 Soulseek 上共享。之后可以在"设置 → 收藏"中更改。
-t-df1ead2b = 只选择一个文件夹，即使是空的。Audiophile 会读取其中的音乐，把你下载的内容整理好后保存在里面，并在 Soulseek 上共享。之后可以在"设置 → 收藏"中更改。
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: 选择你的音乐文件夹。还没有？可以跳过：接下来应用会帮你下载。
+t-591116da = 选择你的音乐文件夹。还没有？可以跳过：接下来应用会帮你下载。
 
 # pt: IDIOMA
 # tr: 语言
@@ -7984,18 +8120,6 @@ t-8872148c = 暂时跳过
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: 如果应用闪退，它可以向我发送一份报告，包含直到出错为止的操作步骤，但不包括你的姓名、密码、文件或你输入的内容。默认是关闭的。如果你能打开，将大有帮助：大多数问题从来不会到我这里，因为没人有时间写报告。
 t-2b7cd085 = 如果应用闪退，它可以向我发送一份报告，包含直到出错为止的操作步骤，但不包括你的姓名、密码、文件或你输入的内容。默认是关闭的。如果你能打开，将大有帮助：大多数问题从来不会到我这里，因为没人有时间写报告。
-
-# pt: TEMA
-# tr: 主题
-t-b2226d04 = 主题
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
-t-dd0422d1 = 主题和强调色。有歌曲播放时，颜色来自封面；封面没有颜色时才使用这里的颜色。所有设置都在 设置 → 外观 中。
-
-# pt: Trocar a pasta
-# tr: 更换文件夹
-t-a02ffebe = 更换文件夹
 
 # pt: Um pedido
 # tr: 一个请求
@@ -8145,6 +8269,10 @@ t-f0b0b60a = ↑ ↓ 或鼠标滚轮切换 · S 保存 · Enter 播放完整歌�
 # tr: 关注:有新专辑时通知
 t-2db9f3c8 = 关注:有新专辑时通知
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: 每首歌都会变成流水线中的一个请求。通过链接最多可获取 50 首 Spotify 歌曲或 100 首 YouTube 歌曲；超过的话，应用会提议获取整个歌单。
+t-a9cd2463 = 每首歌都会变成流水线中的一个请求。通过链接最多可获取 50 首 Spotify 歌曲或 100 首 YouTube 歌曲；超过的话，应用会提议获取整个歌单。
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: 请检查拼写,或直接在 Soulseek 中搜索。
 t-aaebc728 = 请检查拼写,或直接在 Soulseek 中搜索。
@@ -8216,6 +8344,10 @@ t-49cfe3c3 = 导入
 # pt: Trazer a música deste link
 # tr: 获取此链接的歌曲
 t-b3f33a1f = 获取此链接的歌曲
+
+# pt: Trazer as músicas desta playlist
+# tr: 获取这个歌单的歌曲
+t-9de4de2b = 获取这个歌单的歌曲
 
 # pt: Trazer o álbum deste link
 # tr: 获取此链接的专辑
@@ -8581,10 +8713,6 @@ t-fd28706a = 3 小时
 # tr: 6 小时
 t-b07506d9 = 6 小时
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: 流水线会寻找真正的无损版本（在你的插件和 Soulseek 中），找到并通过检查后替换；旧版本将移到 _substituidos
-t-d3fb6316 = 流水线会寻找真正的无损版本（在你的插件和 Soulseek 中），找到并通过检查后替换；旧版本将移到 _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: 当天的音乐库 · {mb} MB
 t-04530aa2 = 当天的音乐库 · { $mb } MB
@@ -8637,6 +8765,10 @@ t-592b2dd0 = 登录 Windows 时以最小化方式打开
 # tr: 打开主题文件夹
 t-c2eef1d4 = 打开主题文件夹
 
+# pt: Abrir o Verificador
+# tr: 打开检查器
+t-36d79b60 = 打开检查器
+
 # pt: Abrir o guia
 # tr: 打开指南
 t-62961b30 = 打开指南
@@ -8657,10 +8789,6 @@ t-1894f084 = 逐词点亮
 # tr: 监视文件夹
 t-b64083fb = 监视文件夹
 
-# pt: Acrescentar uma saída
-# tr: 添加输出
-t-43480438 = 添加输出
-
 # pt: Adicionar
 # tr: 添加
 t-b04d86b5 = 添加
@@ -8676,6 +8804,10 @@ t-d71d9096 = 添加文件夹…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: 添加存放音乐的文件夹；应用会读取标签并建立收藏
 t-a3775fe0 = 添加存放音乐的文件夹；应用会读取标签并建立收藏
+
+# pt: Agora não
+# tr: 暂不
+t-800b43bc = 暂不
 
 # pt: Agora: {nome_atual}
 # tr: 当前：{nome_atual}
@@ -8833,17 +8965,9 @@ t-4039cd54 = 自动搜索、下载、校验、整理和转换
 # tr: 在线查找歌词
 t-0a3fc820 = 在线查找歌词
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: 在 Soulseek 搜索并手动选择
-t-264e017e = 在 Soulseek 搜索并手动选择
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: 每个文件夹是一张专辑：适合标签混乱的收藏
 t-afe49416 = 每个文件夹是一张专辑：适合标签混乱的收藏
-
-# pt: Capa
-# tr: 封面
-t-374f724e = 封面
 
 # pt: Capa das playlists
 # tr: 歌单封面
@@ -8856,10 +8980,6 @@ t-ebb7aac1 = 内嵌封面
 # pt: Capa no ícone da barra de tarefas
 # tr: 任务栏图标上显示封面
 t-52bffc7a = 任务栏图标上显示封面
-
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: 原始封面保留完整图片，适合存档
-t-0b8f289b = 原始封面保留完整图片，适合存档
 
 # pt: Capa pequena, nome e controles lado a lado
 # tr: 小封面、名称和控件并排显示
@@ -8929,17 +9049,9 @@ t-91cc4877 = 手机连接
 # tr: 检查
 t-ec4c4717 = 检查
 
-# pt: Conferir de novo
-# tr: 重新检查
-t-973a5412 = 重新检查
-
 # pt: Conferir integridade
 # tr: 检查完整性
 t-65f747df = 检查完整性
-
-# pt: Conferir se é sem perda de verdade
-# tr: 检查是否真正无损
-t-c06be522 = 检查是否真正无损
 
 # pt: Contas
 # tr: 账号
@@ -8960,10 +9072,6 @@ t-51a065fd = 把应用复制到你的程序文件夹，并添加到开始菜单�
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: 正在复制配置并读取旧应用
 t-78dd6ce3 = 正在复制配置并读取旧应用
-
-# pt: Copiar a lista
-# tr: 复制列表
-t-1e0d9697 = 复制列表
 
 # pt: Cor da capa
 # tr: 封面颜色
@@ -9048,10 +9156,6 @@ t-1744711a = 关闭时，只有已配对的设备可以连接
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: 关闭：MP3（有时是最佳版本）原样传输，不再损失音质
 t-51f14abd = 关闭：MP3（有时是最佳版本）原样传输，不再损失音质
-
-# pt: Desligar esta saída
-# tr: 关闭此输出
-t-8f277000 = 关闭此输出
 
 # pt: Destaque
 # tr: 强调色
@@ -9325,10 +9429,6 @@ t-051d5c16 = 已开启，但未能启动（请查看日志）
 # tr: 开启 IPv6
 t-fb395fcd = 开启 IPv6
 
-# pt: Ligar esta saída
-# tr: 开启此输出
-t-e43dc292 = 开启此输出
-
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: 更高的时间线和音量条，更容易用鼠标抓取
 t-94160f94 = 更高的时间线和音量条，更容易用鼠标抓取
@@ -9396,10 +9496,6 @@ t-d7aa66b6 = 显示专辑
 # pt: Mostrar o “amei”
 # tr: 显示“喜欢”
 t-8723fa51 = 显示“喜欢”
-
-# pt: Mostrar todos ({a0})
-# tr: 全部显示（{a0}）
-t-4c8ffd50 = 全部显示（{ $a0 }）
 
 # pt: Muda ao reabrir o Audiophile
 # tr: 重新打开 Audiophile 后生效
@@ -9573,10 +9669,6 @@ t-50ecc3cd = 每个打开的歌单顶部的拼贴
 # tr: 电脑的名称
 t-ae30b322 = 电脑的名称
 
-# pt: O que fazer com eles
-# tr: 如何处理它们
-t-2d5a2469 = 如何处理它们
-
 # pt: O que forma um álbum
 # tr: 如何构成一张专辑
 t-8642aa40 = 如何构成一张专辑
@@ -9613,10 +9705,6 @@ t-0525edd6 = Audiophile 图标显示正在播放内容的封面；歌单则显�
 # tr: 通过频谱查看是否有 MP3 截止
 t-317dbf72 = 通过频谱查看是否有 MP3 截止
 
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: 查看收藏中每个 FLAC（以及 WAV、AIFF…）的频谱，找出转换来的 MP3。可能需要一些时间；不会改动任何文件
-t-0286347f = 查看收藏中每个 FLAC（以及 WAV、AIFF…）的频谱，找出转换来的 MP3。可能需要一些时间；不会改动任何文件
-
 # pt: Onda na linha do tempo
 # tr: 时间线上的波形
 t-4611039e = 时间线上的波形
@@ -9640,10 +9728,6 @@ t-080848de = 整理文件
 # pt: Organizar e converter
 # tr: 整理和转换
 t-361b9cad = 整理和转换
-
-# pt: Original
-# tr: 原始
-t-a2fe7692 = 原始
 
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: 正在进行的下载将从 {a0} 移出，转到应用内部的文件夹
@@ -9733,14 +9817,6 @@ t-329aed8b = 即使选择“全部”，这些文件夹也永远不会同步到�
 # tr: 不发送的文件夹
 t-722401e2 = 不发送的文件夹
 
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: 已向流水线请求：在流水线界面查看
-t-fe67f70d = 已向流水线请求：在流水线界面查看
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: 向流水线请求真正的无损版本
-t-6d332ca9 = 向流水线请求真正的无损版本
-
 # pt: Pequenas
 # tr: 小
 t-42125457 = 小
@@ -9813,10 +9889,6 @@ t-d40c0ffc = Q
 # tr: 每秒帧数
 t-05da61e8 = 每秒帧数
 
-# pt: Qualidade e capa
-# tr: 音质与封面
-t-e75af6bd = 音质与封面
-
 # pt: Qualidade para o celular
 # tr: 手机音质
 t-c563844e = 手机音质
@@ -9888,10 +9960,6 @@ t-c68b6abe = 当前输出
 # pt: Saída escolhida (desligada agora)
 # tr: 所选输出（当前已关闭）
 t-356e2f5f = 所选输出（当前已关闭）
-
-# pt: Saída {n}
-# tr: 输出 {n}
-t-c20f0b12 = 输出 { $n }
 
 # pt: Saídas extras
 # tr: 额外输出
@@ -9993,10 +10061,6 @@ t-881ba71a = 歌词大小
 # tr: 文字大小
 t-54d49e38 = 文字大小
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: 连同可疑文件（共 {a0}）
-t-27ad5b9f = 连同可疑文件（共 { $a0 }）
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: 媒体键、音量面板和锁屏界面
 t-43f992eb = 媒体键、音量面板和锁屏界面
@@ -10013,13 +10077,13 @@ t-2f47f124 = 主题
 # tr: 试试其他词：主题、文件夹、均衡器、快捷键…
 t-c54be087 = 试试其他词：主题、文件夹、均衡器、快捷键…
 
+# pt: Tirar
+# tr: 移除
+t-02fe62f7 = 移除
+
 # pt: Tirar da coleção
 # tr: 从收藏中移除
 t-a9869760 = 从收藏中移除
-
-# pt: Tirar esta saída
-# tr: 移除此输出
-t-f90a44d9 = 移除此输出
 
 # pt: Travar a posição
 # tr: 锁定位置
@@ -10049,10 +10113,6 @@ t-8ae0ba69 = 这里的所有设置都会立即生效并保存。
 # tr: 在 Windows 缩放的基础上整体放大 · 当前 {a0}%
 t-0319af46 = 在 Windows 缩放的基础上整体放大 · 当前 { $a0 }%
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: 全部已向流水线请求：在流水线界面查看
-t-b7efc892 = 全部已向流水线请求：在流水线界面查看
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: 所有内容现在都使用 {p} 文件夹。没有任何文件离开原位，并且可以撤销。
 t-63976daf = 所有内容现在都使用 { $p } 文件夹。没有任何文件离开原位，并且可以撤销。
@@ -10072,10 +10132,6 @@ t-e791dd9d = 每首歌曲旁边一个
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: 一首歌曲淡出的同时下一首淡入。关闭时：完全没有间隔
 t-b8a34cfe = 一首歌曲淡出的同时下一首淡入。关闭时：完全没有间隔
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
-t-8f3617d9 = 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
 
 # pt: Uma pasta de gênero antes do artista
 # tr: 在艺人之前加一级曲风文件夹
@@ -10104,10 +10160,6 @@ t-593040fc = V0 和 V2：可变比特率（V0 最佳）；默认 { $q }
 # pt: Ver
 # tr: 查看
 t-e4bb0022 = 查看
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: 假 FLAC 的无损版本（{a0}）
-t-ae8bc49e = 假 FLAC 的无损版本（{ $a0 }）
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: 版本 {a0} · Rust 重构版
@@ -10237,21 +10289,9 @@ t-0976818c = 正在收听 个人资料 rich presence
 # tr: scrobbling 喜欢 个人资料 账号
 t-04298155 = scrobbling 喜欢 个人资料 账号
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: 已检查 {a0} 首 · {a1} 首有问题（见下方）
-t-59918071 = 已检查 { $a0 } 首 · { $a1 } 首有问题（见下方）
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: 已检查 {a0} 首：全部是真正的无损
-t-d25916e6 = 已检查 { $a0 } 首：全部是真正的无损
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} 颜色 强调色 windows 紫色 蓝色 绿色 粉色
 t-5a8b8e48 = { $a0 } 颜色 强调色 windows 紫色 蓝色 绿色 粉色
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} / {a1} · {a2} 首有问题
-t-53e01cae = { $a0 } / { $a1 } · { $a2 } 首有问题
 
 # pt: {a0} fontes
 # tr: {a0} 个字体
@@ -10280,10 +10320,6 @@ t-27e9e1a9 = { $e }。在你修正之前，应用将使用默认主题
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · 接收你下载的内容，也是 Soulseek 共享的文件夹
 t-2047bc87 = { $n } · 接收你下载的内容，也是 Soulseek 共享的文件夹
-
-# pt: {p} · desligada
-# tr: {p} · 已关闭
-t-8c40c430 = { $p } · 已关闭
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · 你下载的内容会整理后保存到这里（可在收藏中更改）
@@ -10632,6 +10668,10 @@ t-d5e9b3d5 = 选择来源 · { $a0 }
 # pt: Escolhas, quarentenas e erros aparecem aqui.
 # tr: 选择、隔离和错误会显示在这里。
 t-233ada8c = 选择、隔离和错误会显示在这里。
+
+# pt: Escolher a pasta da coleção
+# tr: 选择收藏文件夹
+t-77696d25 = 选择收藏文件夹
 
 # pt: Escolher coleção
 # tr: 选择收藏
@@ -11037,10 +11077,6 @@ t-d28470ae = 所有专辑
 # tr: {a0} 星或以上
 t-6b21e2df = { $a0 } 星或以上
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: 这个网络之所以存在，是因为人们在分享，而很多人只允许同样在分享的人下载。
-t-66b92f86 = 这个网络之所以存在，是因为人们在分享，而很多人只允许同样在分享的人下载。
-
 # pt: Abrir o tutorial
 # tr: 打开教程
 t-63002950 = 打开教程
@@ -11049,77 +11085,49 @@ t-63002950 = 打开教程
 # tr: 整理
 t-9c3f5cfd = 整理
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: 这样你可以从喜欢的歌曲和播放列表开始，而不是从零开始。
-t-14593091 = 这样你可以从喜欢的歌曲和播放列表开始，而不是从零开始。
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: 在真实界面上完成五个步骤。应用会自动标记哪些步骤成功了。
-t-a5b25764 = 在真实界面上完成五个步骤。应用会自动标记哪些步骤成功了。
-
-# pt: Começar o tutorial
-# tr: 开始教程
-t-f491ea95 = 开始教程
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: 直到第一首歌播放为止。应用会自动标记已完成的内容。
+t-9245fca0 = 直到第一首歌播放为止。应用会自动标记已完成的内容。
 
 # pt: Contar
 # tr: 反馈
 t-f5d5f602 = 反馈
 
-# pt: De onde vem a música
-# tr: 音乐来源
-t-c5a7deb9 = 音乐来源
-
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: 之后可在顶部的个人资料菜单中的“帮助”里找到。
 t-5954f869 = 之后可在顶部的个人资料菜单中的“帮助”里找到。
-
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: 然后尝试离开 Wi-Fi 并播放一首歌。结果会显示在应用的教程中。
-t-f214ec76 = 然后尝试离开 Wi-Fi 并播放一首歌。结果会显示在应用的教程中。
 
 # pt: Dúvidas rápidas
 # tr: 快速问答
 t-61536cb8 = 快速问答
 
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: 完整走一遍从请求到播放的流程，看看它是如何工作的。
-t-e98bd049 = 完整走一遍从请求到播放的流程，看看它是如何工作的。
-
 # pt: Feito
 # tr: 完成
 t-904f0a12 = 完成
-
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: 在手机上点按任意歌曲：它会立即从电脑传来。在“下载到手机”中，你可以选择保留的内容。
-t-8fa95745 = 在手机上点按任意歌曲：它会立即从电脑传来。在“下载到手机”中，你可以选择保留的内容。
 
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: 没有配对？请让两台设备处于同一 Wi-Fi 下，并在两边都打开应用，然后生成新代码。
 t-f70f89b0 = 没有配对？请让两台设备处于同一 Wi-Fi 下，并在两边都打开应用，然后生成新代码。
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: 没有进展？请尝试其他结果，或另一种途径：插件或 Soulseek。
-t-ef213606 = 没有进展？请尝试其他结果，或另一种途径：插件或 Soulseek。
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: 没有声音？请检查底栏角落的音量和音频输出。
+t-273460b4 = 没有声音？请检查底栏角落的音量和音频输出。
 
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: 应用有两种下载途径：你安装的插件和 Soulseek。用其中一种即可，两种也可以同时使用。
-t-dd46d85f = 应用有两种下载途径：你安装的插件和 Soulseek。用其中一种即可，两种也可以同时使用。
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: 应用不自带插件：请只安装你信任的人提供的插件。在 Soulseek 上，当有人回应搜索时，这一步会被标记。
-t-785033b2 = 应用不自带插件：请只安装你信任的人提供的插件。在 Soulseek 上，当有人回应搜索时，这一步会被标记。
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: 文件没有出现？把它拖到 Spotify 界面上。
-t-09d90ccc = 文件没有出现？把它拖到 Spotify 界面上。
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: 应用播放文件：你自己的文件，或它为你下载的文件。
+t-dc370977 = 应用播放文件：你自己的文件，或它为你下载的文件。
 
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: 手机播放整个音乐库，无需下载，并保留你最常听的歌曲。
 t-5b505ee1 = 手机播放整个音乐库，无需下载，并保留你最常听的歌曲。
 
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: 教程会引导你从第一次搜索直到在手机上听到音乐。
-t-a5af99fc = 教程会引导你从第一次搜索直到在手机上听到音乐。
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: 声音会按文件原样输出，中间不做任何处理。
+t-be8d73dc = 声音会按文件原样输出，中间不做任何处理。
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: 教程会一直带你到第一首歌开始播放。
+t-0e82144e = 教程会一直带你到第一首歌开始播放。
 
 # pt: Passo {a} de {b}
 # tr: 第 {a} 步，共 {b} 步
@@ -11129,9 +11137,9 @@ t-ac29b8ed = 第 { $a } 步，共 { $b } 步
 # tr: 需要注意
 t-00d400fa = 需要注意
 
-# pt: Primeiro download
-# tr: 第一次下载
-t-21e4669c = 第一次下载
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: 完成。你可以随时回看任何步骤。
+t-f6a053a8 = 完成。你可以随时回看任何步骤。
 
 # pt: Próximo passo
 # tr: 下一步
@@ -11145,29 +11153,29 @@ t-f7e1d734 = 已跳过
 # tr: 需要帮助开始吗？
 t-79879d6f = 需要帮助开始吗？
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: 强烈推荐教程：通过五个步骤，在真实界面中从第一次搜索一路到手机上听歌。如果想以后再看，可以在顶部的个人资料菜单中的“帮助”里找到。
-t-17e123bf = 强烈推荐教程：通过五个步骤，在真实界面中从第一次搜索一路到手机上听歌。如果想以后再看，可以在顶部的个人资料菜单中的“帮助”里找到。
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: 没有音乐也没有账号？Soulseek 免费，只需要一个名字和一个密码。
+t-f982e3ad = 没有音乐也没有账号？Soulseek 免费，只需要一个名字和一个密码。
+
+# pt: Sua música
+# tr: 你的音乐
+t-c9c4b5b6 = 你的音乐
+
+# pt: Tocar a primeira
+# tr: 播放第一首
+t-94d77290 = 播放第一首
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: 某一步卡住了吗？告诉我们是哪一步：这有助于为后来的人修复。
 t-0ddb4146 = 某一步卡住了吗？告诉我们是哪一步：这有助于为后来的人修复。
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: 大型文件夹在第一次读取时需要几分钟。你仍可以继续使用应用。
-t-390e2582 = 大型文件夹在第一次读取时需要几分钟。你仍可以继续使用应用。
-
-# pt: Vamos fazer juntos?
-# tr: 我们一起做吧？
-t-7264b6e1 = 我们一起做吧？
-
 # pt: Ver o tutorial
 # tr: 查看教程
 t-b59cca73 = 查看教程
 
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: 你已完成全部五个步骤。你可以随时回看其中任何一步。
-t-08e26c73 = 你已完成全部五个步骤。你可以随时回看其中任何一步。
+# pt: Ver os passos
+# tr: 查看步骤
+t-2c6cf72b = 查看步骤
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: 你已完成教程的 {a} / {b} 步。
@@ -12033,9 +12041,9 @@ t-ab436f0f = 取消“喜欢”
 # tr: 移除此规则
 t-c91dff29 = 移除此规则
 
-# pt: Tirar todas as não encontradas…
-# tr: 移除所有未找到的…
-t-65979fb9 = 移除所有未找到的…
+# pt: Tirar todas as não encontradas
+# tr: 移除所有未找到的
+t-bfafd8bf = 移除所有未找到的
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio
@@ -12064,6 +12072,10 @@ t-99446055 = 标题
 # pt: Uma lista inteligente nova: estas regras mais o filtro
 # tr: 一个新的智能列表：这些规则加上筛选
 t-be6a79b8 = 一个新的智能列表：这些规则加上筛选
+
+# pt: Ver as playlists
+# tr: 查看歌单
+t-4b67b3c9 = 查看歌单
 
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: 找到你要找的那版日本压片了
@@ -12169,6 +12181,10 @@ t-2781b730 = 优先通过插件下载
 # tr: 立即检查服务
 t-67003ffc = 立即检查服务
 
+# pt: Conferir todos
+# tr: 全部检查
+t-5c8b1dba = 全部检查
+
 # pt: Editar
 # tr: 编辑
 t-39461426 = 编辑
@@ -12249,6 +12265,10 @@ t-1a5ac945 = 请求
 # tr: 要求确认
 t-72b24dcd = 要求确认
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: 逐个询问其服务当前是否正常
+t-7eca0e6f = 逐个询问其服务当前是否正常
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: 插件是独立程序:为查找歌词、资料和音乐提供更多来源。
 t-5f775124 = 插件是独立程序:为查找歌词、资料和音乐提供更多来源。
@@ -12276,6 +12296,10 @@ t-3b31d64a = 无子文件夹：变量获得软件包所在文件夹
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: 支持 .fext 或 .zip。安装前应用会显示它的作用
 t-adb78637 = 支持 .fext 或 .zip。安装前应用会显示它的作用
+
+# pt: Serviços dos plugins
+# tr: 插件服务
+t-63706526 = 插件服务
 
 # pt: Solte aqui um ou vários plugins
 # tr: 将一个或多个插件拖放到这里
@@ -12433,13 +12457,9 @@ t-84524be9 = 可能需要几秒钟。
 # tr: 搜索
 t-bf378159 = 搜索
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: 搜索歌曲或粘贴链接。你带来的内容会经过流水线。
-t-deaecabe = 搜索歌曲或粘贴链接。你带来的内容会经过流水线。
-
-# pt: Sincronizada
-# tr: 已同步
-t-31adee86 = 已同步
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: 搜索一首歌，或粘贴 Spotify 或 YouTube 的歌曲、专辑或歌单链接。你获取的内容都会经过流水线。
+t-43eff7b5 = 搜索一首歌，或粘贴 Spotify 或 YouTube 的歌曲、专辑或歌单链接。你获取的内容都会经过流水线。
 
 # pt: Toque uma música, ou use o menu dela.
 # tr: 播放一首歌，或使用它的菜单。
@@ -12457,25 +12477,45 @@ t-bb1317c2 = 使用并写入文件
 # tr: 按名称或链接查看一首歌还在哪里。
 t-f40f2c1d = 按名称或链接查看一首歌还在哪里。
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: 同一首歌曲保存了多次。移除的内容会进入应用的回收站。
-t-419eb8ed = 同一首歌曲保存了多次。移除的内容会进入应用的回收站。
+# pt: A mais antiga; são iguais
+# tr: 最早的；两者相同
+t-de581a39 = 最早的；两者相同
+
+# pt: As outras são cópias
+# tr: 其余为副本
+t-61435ffb = 其余为副本
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: 音乐库中的每首歌曲都只保存了一次。
 t-9eaccde3 = 音乐库中的每首歌曲都只保存了一次。
 
-# pt: Comparar no Verificador
-# tr: 在检查器中比较
-t-aa22acb7 = 在检查器中比较
+# pt: Desfazer a última
+# tr: 撤销上一步
+t-9afcf7ce = 撤销上一步
 
 # pt: Em álbuns diferentes
 # tr: 在不同专辑中
 t-83393d1e = 在不同专辑中
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: 选择要保留的版本。其余版本将移入应用回收站，所有操作均可撤销。
+t-4c30183c = 选择要保留的版本。其余版本将移入应用回收站，所有操作均可撤销。
+
+# pt: Ficar com esta
+# tr: 保留这个
+t-09a0e066 = 保留这个
+
+# pt: Ignoradas
+# tr: 已忽略
+t-fb94eb99 = 已忽略
+
 # pt: Lendo a coleção…
 # tr: 正在读取音乐库…
 t-250d8a38 = 正在读取音乐库…
+
+# pt: Mais ouvida
+# tr: 最常播放
+t-49681e5b = 最常播放
 
 # pt: Melhor qualidade
 # tr: 最佳音质
@@ -12489,6 +12529,10 @@ t-d9f6a0cb = 显示更多
 # tr: 没有重复
 t-e4016b51 = 没有重复
 
+# pt: Nenhum grupo ignorado
+# tr: 没有已忽略的分组
+t-77618de0 = 没有已忽略的分组
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: 没有专辑包含两次相同的曲目。
 t-17be3c6b = 没有专辑包含两次相同的曲目。
@@ -12501,13 +12545,61 @@ t-fe48c25c = 没有曲目出现在多张专辑中。
 # tr: 在同一专辑中
 t-d73ed433 = 在同一专辑中
 
+# pt: Ouvir um trecho
+# tr: 试听片段
+t-6d820707 = 试听片段
+
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: 标记“不是重复项”后，该分组会保存在这里。
+t-09a86e21 = 标记“不是重复项”后，该分组会保存在这里。
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: 正在处理第 {a0} 个，共 {a1} 个。您可以继续使用应用。
+t-b029725d = 正在处理第 { $a0 } 个，共 { $a1 } 个。您可以继续使用应用。
+
 # pt: Sem álbum
 # tr: 无专辑
 t-9f2e6788 = 无专辑
 
+# pt: Tem capa
+# tr: 有封面
+t-8de1a4fc = 有封面
+
 # pt: Um instante.
 # tr: 请稍候。
 t-7e2b4ec1 = 请稍候。
+
+# pt: Voltar para a lista
+# tr: 返回列表
+t-6ef35681 = 返回列表
+
+# pt: desfazer
+# tr: 撤销
+t-fb60c437 = 撤销
+
+# pt: escolher
+# tr: 选择
+t-81953c04 = 选择
+
+# pt: ficar com esta
+# tr: 保留这一个
+t-e704d946 = 保留这一个
+
+# pt: grupo
+# tr: 分组
+t-1470de0a = 分组
+
+# pt: grupo ignorado
+# tr: 已忽略的分组
+t-d781ab65 = 已忽略的分组
+
+# pt: grupos ignorados
+# tr: 已忽略的分组
+t-7b6405d7 = 已忽略的分组
+
+# pt: guardando {n}
+# tr: 正在保存 {n}
+t-3af30978 = 正在保存 { $n }
 
 # pt: música repetida
 # tr: 首重复歌曲
@@ -12517,9 +12609,221 @@ t-7ca4b221 = 首重复歌曲
 # tr: 首重复歌曲
 t-f8379321 = 首重复歌曲
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · 多出 {a1}
-t-7bfcafac = { $a0 } · 多出 { $a1 }
+# pt: não são repetidas
+# tr: 不是重复项
+t-1446007b = 不是重复项
+
+# pt: versão
+# tr: 版本
+t-32e951a2 = 版本
+
+# pt: voltar para a lista
+# tr: 返回列表
+t-d50b2261 = 返回列表
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · 多出 {a1} · 可释放 {a2}
+t-7180e34b = { $a0 } · 多出 { $a1 } · 可释放 { $a2 }
+
+# pt: Álbum mais completo
+# tr: 最完整的专辑
+t-a65061be = 最完整的专辑
+
+# pt:  · falta 1
+# tr:  · 缺 1 首
+t-13cb0ce3 = {""} · 缺 1 首
+
+# pt:  · faltam {n}
+# tr:  · 缺 {n} 首
+t-962a95c3 = {""} · 缺 { $n } 首
+
+# pt:  · tudo em dia
+# tr:  · 全部已是最新
+t-17461c12 = {""} · 全部已是最新
+
+# pt:  · {l} livres no disco
+# tr:  · 磁盘剩余 {l}
+t-dc28174e = {""} · 磁盘剩余 { $l }
+
+# pt:  · {n} para você conferir
+# tr:  · {n} 项待你确认
+t-c455fa27 = {""} · { $n } 项待你确认
+
+# pt: Acrescentar uma saída
+# tr: 添加输出
+t-43480438 = 添加输出
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: 转换后已从文件夹删除：{a}
+t-09822ef7 = 转换后已从文件夹删除：{ $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: 流水线完成的每个请求也会放入此文件夹
+t-51eb2693 = 流水线完成的每个请求也会放入此文件夹
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: 原始封面保留完整图片，适合存档
+t-0b8f289b = 原始封面保留完整图片，适合存档
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: 文件夹中有相似的：{n}。若不回复，这些不会被转换
+t-b10e4709 = 文件夹中有相似的：{ $n }。若不回复，这些不会被转换
+
+# pt: Começa quando a outra saída terminar
+# tr: 另一个输出完成后开始
+t-7cb90edf = 另一个输出完成后开始
+
+# pt: Comparando a coleção com a pasta…
+# tr: 正在比对收藏与文件夹…
+t-b788f47d = 正在比对收藏与文件夹…
+
+# pt: Convertendo {n} de {t}
+# tr: 正在转换 {t} 中的 {n}
+t-e237751f = 正在转换 { $t } 中的 { $n }
+
+# pt: Converter
+# tr: 转换
+t-d9b78aef = 转换
+
+# pt: Converter as {n}
+# tr: 转换全部 {n}
+t-ed226861 = 转换全部 { $n }
+
+# pt: Converter o que falta
+# tr: 转换缺少的部分
+t-ddd7c11f = 转换缺少的部分
+
+# pt: Converter o que falta…
+# tr: 转换缺少的部分…
+t-0965e959 = 转换缺少的部分…
+
+# pt: Converter {n}
+# tr: 转换 {n}
+t-f925762b = 转换 { $n }
+
+# pt: Esta pasta não serve
+# tr: 此文件夹不可用
+t-e602a4b1 = 此文件夹不可用
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: 已以其他名称或在其他位置存在于文件夹中，不会重复：{n}
+t-0f005313 = 已以其他名称或在其他位置存在于文件夹中，不会重复：{ $n }
+
+# pt: Já tenho
+# tr: 我已有
+t-45adb70b = 我已有
+
+# pt: Já tenho as {n}
+# tr: 我已有全部 {n}
+t-811ec5d5 = 我已有全部 { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: 正在读取文件夹中已有的音乐：{t} 中的 {n}
+t-55476375 = 正在读取文件夹中已有的音乐：{ $t } 中的 { $n }
+
+# pt: Manter em dia
+# tr: 保持最新
+t-f61f96b6 = 保持最新
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: 在应用外被修改，保持原样：{n}
+t-c02461e0 = 在应用外被修改，保持原样：{ $n }
+
+# pt: Não deu para conferir a pasta
+# tr: 无法检查文件夹
+t-e57e1ef2 = 无法检查文件夹
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: 直接放进收藏的内容，在电脑空闲时也会自动转换。当前缺少的部分可通过按钮处理
+t-68a6c2ff = 直接放进收藏的内容，在电脑空闲时也会自动转换。当前缺少的部分可通过按钮处理
+
+# pt: Original
+# tr: 原始
+t-a2fe7692 = 原始
+
+# pt: Parecida na pasta: {a}
+# tr: 文件夹中相似的：{a}
+t-8d36ac37 = 文件夹中相似的：{ $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: 可能放不下：磁盘快满时转换会停止，之后可以继续
+t-5c49ce69 = 可能放不下：磁盘快满时转换会停止，之后可以继续
+
+# pt: Qualidade e capa
+# tr: 音质与封面
+t-e75af6bd = 音质与封面
+
+# pt: Receber os pedidos novos
+# tr: 接收新请求
+t-17199506 = 接收新请求
+
+# pt: Refazer com a configuração de agora
+# tr: 用当前设置重新转换
+t-bd577ea8 = 用当前设置重新转换
+
+# pt: Refazer {n}
+# tr: 重新转换 {n}
+t-99eb29d2 = 重新转换 { $n }
+
+# pt: Refazer {n}…
+# tr: 重新转换 {n}…
+t-8b950d22 = 重新转换 { $n }…
+
+# pt: Retomar
+# tr: 继续
+t-872e8f6f = 继续
+
+# pt: Saída {n}
+# tr: 输出 {n}
+t-c20f0b12 = 输出 { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: 只包括应用以其他格式、音质或封面生成的文件。新文件准备好后，逐个替换
+t-b006921d = 只包括应用以其他格式、音质或封面生成的文件。新文件准备好后，逐个替换
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: 移除此输出（文件保留）
+t-6c5154b0 = 移除此输出（文件保留）
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
+t-8f3617d9 = 另一个文件夹，使用其他格式（例如全部也转为 MP3，任何地方都能播放）
+
+# pt: Vendo o que falta…
+# tr: 正在查看缺少的部分…
+t-7f3176dd = 正在查看缺少的部分…
+
+# pt: conferindo…
+# tr: 检查中…
+t-e2d7e66e = 检查中…
+
+# pt: faixa para converter
+# tr: 待转换的曲目
+t-93fd896a = 待转换的曲目
+
+# pt: faixas para converter
+# tr: 待转换的曲目
+t-bd6b860d = 待转换的曲目
+
+# pt: falta menos de 1 min
+# tr: 剩余不到 1 分钟
+t-a54ee4a3 = 剩余不到 1 分钟
+
+# pt: faltam {t}
+# tr: 剩余 {t}
+t-5d403b2c = 剩余 { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · 约 {e}
+t-5b2b2ae0 = { $f } · 约 { $e }
+
+# pt: {n} de {t}
+# tr: {n} / {t}
+t-24749fe0 = { $n } / { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: 上次转换 {q}：{n}
+t-53738f25 = 上次转换 { $q }：{ $n }
 
 # pt:  · {a0} na fila
 # tr:  · {a0} 个在队列中
@@ -13033,10 +13337,6 @@ t-effff663 = 保存到心愿单：会不时自动搜索
 # tr: 保存你在找但找不到的内容：应用会自动搜索，出现时通知你。点击已打开搜索上的星标也可保存。
 t-6cf9cfdf = 保存你在找但找不到的内容：应用会自动搜索，出现时通知你。点击已打开搜索上的星标也可保存。
 
-# pt: Ignorado
-# tr: 已忽略
-t-2dfb5fda = 已忽略
-
 # pt: Ignorado e banido
 # tr: 已忽略并封禁
 t-1d83efce = 已忽略并封禁
@@ -13052,6 +13352,10 @@ t-7231e56f = 已下载
 # pt: Já tenho conta
 # tr: 我已有账号
 t-bbc5aec0 = 我已有账号
+
+# pt: Lendo as pastas compartilhadas…
+# tr: 正在读取共享文件夹…
+t-b031d77b = 正在读取共享文件夹…
 
 # pt: Lendo as pastas…
 # tr: 正在读取文件夹…
@@ -13217,6 +13521,10 @@ t-d89ef59b = 正在请求个人资料…
 # tr: 重新请求列表和个人资料
 t-2fc6573c = 重新请求列表和个人资料
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: 正在向网络查询：可能需要 30 秒。
+t-ec4aa2f1 = 正在向网络查询：可能需要 30 秒。
+
 # pt: Perguntando à rede…
 # tr: 正在询问网络…
 t-72954b01 = 正在询问网络…
@@ -13256,10 +13564,6 @@ t-7a12ef5b = 网络
 # pt: Responder a buscas
 # tr: 回复搜索
 t-9ebbd88d = 回复搜索
-
-# pt: Retomar
-# tr: 继续
-t-872e8f6f = 继续
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: 如果它询问 Audiophile，请允许。VPN 也可能拦截响应。
@@ -13316,6 +13620,10 @@ t-2c7a0662 = 试试其他文件名或用户。
 # pt: Testar
 # tr: 测试
 t-282d443a = 测试
+
+# pt: Testar a busca
+# tr: 测试搜索
+t-c5070567 = 测试搜索
 
 # pt: Testar a porta
 # tr: 测试端口
@@ -14529,6 +14837,10 @@ t-9f4bea12 = 流水线找到了不止一个版本
 # tr: 流水线已关闭：是它在下载音乐
 t-d360aa58 = 流水线已关闭：是它在下载音乐
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: 再次获取同一个歌单只会添加新歌曲，不会重复任何内容。
+t-ee7e1c66 = 再次获取同一个歌单只会添加新歌曲，不会重复任何内容。
+
 # pt: Abra o Exportify no navegador
 # tr: 在浏览器中打开 Exportify
 t-2b076fd0 = 在浏览器中打开 Exportify
@@ -14569,6 +14881,10 @@ t-f9de7604 = 搜索已暂停：Soulseek 不再响应你的搜索。只要你的�
 # tr: 点击“{a0}”，登录 Spotify，然后点击“{a1}”。歌单较多时可能需要几分钟。
 t-21fd3c9b = 点击“{ $a0 }”，登录 Spotify，然后点击“{ $a1 }”。歌单较多时可能需要几分钟。
 
+# pt: Cole o link da playlist
+# tr: 粘贴歌单链接
+t-d25446e4 = 粘贴歌单链接
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: 与你的收藏对比：{a1} 首中的 {a0} 首
 t-2f27e5d6 = 与你的收藏对比：{ $a1 } 首中的 { $a0 } 首
@@ -14584,6 +14900,10 @@ t-66306b23 = 排除
 # pt: Downloads do Spotify em pausa
 # tr: Spotify 下载已暂停
 t-e1f37e67 = Spotify 下载已暂停
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: 必须是公开或不列出的。YouTube 和 YouTube Music 的链接都可以。要导入多个，请把所有链接一起粘贴。
+t-75023f97 = 必须是公开或不列出的。YouTube 和 YouTube Music 的链接都可以。要导入多个，请把所有链接一起粘贴。
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: 标记为来自 Spotify，且不会发送到 Last.fm
@@ -14605,6 +14925,10 @@ t-909ea399 = 等待“下载”文件夹中的文件…
 # tr: 等待来自 Spotify 的 {a0}
 t-07acb5d4 = 等待来自 Spotify 的 { $a0 }
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: 这个歌单可能有超过 {a0} 首歌曲
+t-cc5df25e = 这个歌单可能有超过 { $a0 } 首歌曲
+
 # pt: Exporte tudo
 # tr: 全部导出
 t-d568f618 = 全部导出
@@ -14621,13 +14945,29 @@ t-7e1ecc45 = 约 { $a0 } 天后完成
 # tr: 已经有文件了？拖到这里
 t-e8e50cbd = 已经有文件了？拖到这里
 
+# pt: Lendo a lista de músicas da playlist
+# tr: 正在读取歌单的歌曲列表
+t-bdb58910 = 正在读取歌单的歌曲列表
+
+# pt: Lendo a playlist do YouTube
+# tr: 正在读取 YouTube 歌单
+t-bfb69440 = 正在读取 YouTube 歌单
+
 # pt: Lendo o que veio do Spotify
 # tr: 正在读取从 Spotify 导入的内容
 t-7346d141 = 正在读取从 Spotify 导入的内容
 
+# pt: Ler a playlist
+# tr: 读取歌单
+t-87a76c7f = 读取歌单
+
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: 大约需要 {a0} 天。可随时暂停。
 t-620ad507 = 大约需要 { $a0 } 天。可随时暂停。
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: 回答时还会出现 {a0} 个
+t-901473de = 回答时还会出现 { $a0 } 个
 
 # pt: Marque pelo menos uma linha
 # tr: 请至少勾选一行
@@ -14661,6 +15001,10 @@ t-77ffcf9a = Soulseek 上在线的人会变化：一周后我会自己再试一�
 # tr: 未找到：{a0}
 t-b888b940 = 未找到：{ $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile 只读取歌单的名称，从不下载 YouTube 的音频。缺少的部分会像其他请求一样，通过流水线进行请求。
+t-c333e59e = Audiophile 只读取歌单的名称，从不下载 YouTube 的音频。缺少的部分会像其他请求一样，通过流水线进行请求。
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify 会把歌单名称转为小写。之后可以重命名。
 t-f7902a31 = Exportify 会把歌单名称转为小写。之后可以重命名。
@@ -14669,13 +15013,25 @@ t-f7902a31 = Exportify 会把歌单名称转为小写。之后可以重命名。
 # tr: 下载完成后会自动识别文件。
 t-591b7aed = 下载完成后会自动识别文件。
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: 歌手和歌名取自每个视频的标题。无法确定时，歌曲会先交给你确认，再加入。
+t-47d793a3 = 歌手和歌名取自每个视频的标题。无法确定时，歌曲会先交给你确认，再加入。
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: 今天的额度已用完。明天会自动继续。
 t-9e9b6c04 = 今天的额度已用完。明天会自动继续。
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify 链接只显示“{a1}”的前 {a0} 首。要获取整个歌单，请用 Exportify 从 Spotify 获取：它会带着所有歌曲在这里创建。
+t-7e239baa = Spotify 链接只显示“{ $a1 }”的前 { $a0 } 首。要获取整个歌单，请用 Exportify 从 Spotify 获取：它会带着所有歌曲在这里创建。
+
 # pt: O que você já ouviu → Histórico
 # tr: 你已经听过的 → 历史记录
 t-df66952f = 你已经听过的 → 历史记录
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: 名称取自每个视频的标题。有疑问的部分，你可以稍后在进度中查看。
+t-c5300816 = 名称取自每个视频的标题。有疑问的部分，你可以稍后在进度中查看。
 
 # pt: Para conferir
 # tr: 待检查
@@ -14697,9 +15053,25 @@ t-f77a20f6 = 已请求
 # tr: 向 Spotify 请求
 t-c7dc985d = 向 Spotify 请求
 
+# pt: Pedir só as {a0}
+# tr: 只请求 {a0} 首
+t-712077d1 = 只请求 { $a0 } 首
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: 通过流水线，喜欢的歌曲优先
 t-cc67b7c5 = 通过流水线，喜欢的歌曲优先
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: 通过流水线，按歌单顺序
+t-2cb407b1 = 通过流水线，按歌单顺序
+
+# pt: Playlist {a0} de {a1}
+# tr: 播放列表 {a0}/{a1}
+t-2638a7c5 = 播放列表 { $a0 }/{ $a1 }
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: 这里只有“{a1}”的前 {a0} 首会变成请求。要获取整个歌单，请从 YouTube 获取：它会在这里创建，并随着歌曲到达而逐渐补全。
+t-697f7b2f = 这里只有“{ $a1 }”的前 { $a0 } 首会变成请求。要获取整个歌单，请从 YouTube 获取：它会在这里创建，并随着歌曲到达而逐渐补全。
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: 磁盘空间不足：请释放一些空间后继续
@@ -14717,9 +15089,17 @@ t-c0ffc7df = 支持 Exportify 的 .zip 或 .csv，以及 Spotify 自己发送的
 # tr: 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里。你已有的内容会立即加入。
 t-7d5754cd = 你喜欢的歌曲、歌单和收藏的专辑都会导入到这里。你已有的内容会立即加入。
 
+# pt: Só a lista de músicas
+# tr: 只要歌曲列表
+t-08cbb52e = 只要歌曲列表
+
 # pt: Só as curtidas
 # tr: 仅喜欢的歌曲
 t-8946065b = 仅喜欢的歌曲
+
+# pt: Trazer de novo atualiza
+# tr: 再次获取会更新
+t-dd8fdb27 = 再次获取会更新
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: 再次导入只会添加新内容。你在这里做的更改会保留。
@@ -14737,13 +15117,17 @@ t-d876f02c = 导入到 Audiophile
 # tr: 一天就能完成
 t-6b04beb9 = 一天就能完成
 
+# pt: Títulos de vídeo são bagunçados
+# tr: 视频标题很杂乱
+t-ef83f487 = 视频标题很杂乱
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: 每 {n} 分钟一次搜索，刻意放慢，以免你的 Soulseek 账号被封：其余 {tempo}。
 t-c6e071ac = 每 { $n } 分钟一次搜索，刻意放慢，以免你的 Soulseek 账号被封：其余 { $tempo }。
 
-# pt: Ver as playlists
-# tr: 查看歌单
-t-4b67b3c9 = 查看歌单
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube 或 YouTube Music 歌单会来到这里。你已有的内容会立即加入，其余的通过流水线获取。
+t-5255694c = YouTube 或 YouTube Music 歌单会来到这里。你已有的内容会立即加入，其余的通过流水线获取。
 
 # pt: Voltar ao andamento
 # tr: 返回进度
@@ -15029,17 +15413,257 @@ t-8a7aa373 = 返回 (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
-# pt: Arquivo danificado
-# tr: 文件已损坏
-t-85dc69e2 = 文件已损坏
+# pt:  · fora da rodada: {q}
+# tr:  · 已退出本轮：{q}
+t-f81c1a19 = {""} · 已退出本轮：{ $q }
+
+# pt:  · sem plugin para: {q}
+# tr:  · 没有对应的插件: {q}
+t-c1ffeb3d = {""} · 没有对应的插件: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} 个已自动应用
+t-37235977 = {""} · { $n } 个已自动应用
+
+# pt:  · {n} já verificadas
+# tr:  · {n} 首已检查
+t-447c0061 = {""} · { $n } 首已检查
+
+# pt: (vazio)
+# tr: （空）
+t-ee093fd3 = （空）
+
+# pt: Aceitar
+# tr: 接受
+t-939b2c3a = 接受
+
+# pt: Aceitar a faixa toda
+# tr: 接受整个曲目
+t-6bfca34c = 接受整个曲目
+
+# pt: Aceitar todas
+# tr: 全部接受
+t-b32e8ffd = 全部接受
+
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: 尚未检查。第一次需要一些时间，按插件的节奏进行；之后只检查有变化的部分。
+t-bd0f27eb = 尚未检查。第一次需要一些时间，按插件的节奏进行；之后只检查有变化的部分。
+
+# pt: Automático ou só sugerir
+# tr: 自动或仅建议
+t-2017793e = 自动或仅建议
+
+# pt: Dados ({n})
+# tr: 数据 ({n})
+t-f0d4f2ab = 数据 ({ $n })
+
+# pt: Desfeita
+# tr: 已撤销
+t-f0e591c6 = 已撤销
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: 等待中：插件正通过流水线下载
+t-c9c2d406 = 等待中：插件正通过流水线下载
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: 缺少歌词或时间信息的曲目会查找同步歌词。纯音乐无需歌词。
+t-df2ac9d6 = 缺少歌词或时间信息的曲目会查找同步歌词。纯音乐无需歌词。
+
+# pt: Ignorar todas
+# tr: 全部忽略
+t-b9df0180 = 全部忽略
+
+# pt: Letras ({n})
+# tr: 歌词 ({n})
+t-593f5c0b = 歌词 ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: 请至少开启下列一项检查
+t-58980e79 = 请至少开启下列一项检查
+
+# pt: Nada para revisar
+# tr: 没有需要审阅的内容
+t-fb362039 = 没有需要审阅的内容
+
+# pt: Nunca mais sugerir
+# tr: 不再建议
+t-d6a03799 = 不再建议
+
+# pt: Não é instrumental
+# tr: 不是纯音乐
+t-9467e3e4 = 不是纯音乐
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: 插件回复后，结果会显示在这里。
+t-a94d52d9 = 插件回复后，结果会显示在这里。
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: 电脑空闲时：{n} 分钟未使用，且仅在接通电源时。
+t-3d55bbba = 电脑空闲时：{ $n } 分钟未使用，且仅在接通电源时。
+
+# pt: Pausada
+# tr: 已暂停
+t-b665dc9a = 已暂停
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: 检查发现更好的内容时，会在这里出现，由你决定。
+t-3a3bbc15 = 检查发现更好的内容时，会在这里出现，由你决定。
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: 尊重插件的节奏；流水线通过插件下载时会等待轮到。
+t-494e6525 = 尊重插件的节奏；流水线通过插件下载时会等待轮到。
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: 无损优先于有损；其次是更多位深和采样率；再次是相同的母带。旧文件将移至 _substituidos，替换可以撤销。
+t-759b53ca = 无损优先于有损；其次是更多位深和采样率；再次是相同的母带。旧文件将移至 _substituidos，替换可以撤销。
+
+# pt: Simples
+# tr: 简单
+t-0e010f84 = 简单
+
+# pt: Só sugerir
+# tr: 仅建议
+t-4616fa79 = 仅建议
+
+# pt: Todas ({n})
+# tr: 全部 ({n})
+t-60669aa3 = 全部 ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: 逐项比较标题、艺术家、专辑、年份、编号、流派和封面。
+t-888cf00c = 逐项比较标题、艺术家、专辑、年份、编号、流派和封面。
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: 逐项比较标题、艺术家、专辑、年份、编号、流派和封面。自动模式仅在设置中开启“把星级写入文件”时才会写入。
+t-3aa673cc = 逐项比较标题、艺术家、专辑、年份、编号、流派和封面。自动模式仅在设置中开启“把星级写入文件”时才会写入。
+
+# pt: Uma hora antes
+# tr: 一小时前
+t-1a8a2017 = 一小时前
+
+# pt: Uma hora depois
+# tr: 一小时后
+t-29038754 = 一小时后
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: 正在检查 {a0} / {a1} · 找到 {a2} 项
+t-f62023ff = 正在检查 { $a0 } / { $a1 } · 找到 { $a2 } 项
+
+# pt: Verificar agora
+# tr: 立即检查
+t-78a53566 = 立即检查
+
+# pt: Verificar sozinho
+# tr: 自动检查
+t-758ea804 = 自动检查
+
+# pt: Verificar tudo de novo
+# tr: 全部重新检查
+t-bf0de00d = 全部重新检查
+
+# pt: Versões ({n})
+# tr: 版本 ({n})
+t-2426bbe0 = 版本 ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: 仅向你的插件查询更好的版本、数据和歌词。未经你接受，不会有任何改动。
+t-adf32d74 = 仅向你的插件查询更好的版本、数据和歌词。未经你接受，不会有任何改动。
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: 重新建议 {n} 个已拒绝的项
+t-9901d7ba = 重新建议 { $n } 个已拒绝的项
+
+# pt: a partir das {h}:00
+# tr: 从 {h}:00 起
+t-7ec34122 = 从 { $h }:00 起
+
+# pt: cancelada
+# tr: 已取消
+t-e550f2ad = 已取消
+
+# pt: falta cerca de {t}
+# tr: 还剩约 {t}
+t-74665c12 = 还剩约 { $t }
+
+# pt: fora da rodada: {q}
+# tr: 已退出本轮：{q}
+t-d4f8e79a = 已退出本轮：{ $q }
+
+# pt: lento: {q}
+# tr: 较慢：{q}
+t-be179e76 = 较慢：{ $q }
+
+# pt: {nome}: instrumental
+# tr: {nome}：纯音乐
+t-54c08b3c = { $nome }：纯音乐
+
+# pt: {n} já verificadas
+# tr: {n} 首已检查
+t-9f5cb5ba = { $n } 首已检查
+
+# pt: {n} por minuto
+# tr: 每分钟 {n} 首
+t-6fa6f07c = 每分钟 { $n } 首
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · 专辑 {album}
+t-fa0ce0b2 = { $plugin } · 专辑 { $album }
+
+# pt: É instrumental
+# tr: 这是纯音乐
+t-652bb0e3 = 这是纯音乐
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: 上次：{quando} · {a0} · {a1} 个版本，{a2} 个有数据，{a3} 个歌词 · {a4} 个纯音乐已确认
+t-95a6ee6c = 上次：{ $quando } · { $a0 } · { $a1 } 个版本，{ $a2 } 个有数据，{ $a3 } 个歌词 · { $a4 } 个纯音乐已确认
 
 # pt: Arquivo íntegro
 # tr: 文件完好
 t-bb6ceb89 = 文件完好
 
+# pt: Buscar à mão
+# tr: 手动搜索
+t-22ac79f2 = 手动搜索
+
+# pt: Coleção conferida
+# tr: 收藏已检查
+t-3e7eca8e = 收藏已检查
+
+# pt: Com problema
+# tr: 有问题
+t-e5702288 = 有问题
+
+# pt: Conferir as novas sozinho
+# tr: 自动检查新歌
+t-671a5dc4 = 自动检查新歌
+
+# pt: Conferir se é sem perda de verdade
+# tr: 检查是否真正无损
+t-c06be522 = 检查是否真正无损
+
+# pt: Conferência parada
+# tr: 检查已暂停
+t-4491e829 = 检查已暂停
+
+# pt: Contando o que já foi conferido…
+# tr: 正在统计已检查的数量…
+t-0e32bd66 = 正在统计已检查的数量…
+
+# pt: Copiar a lista
+# tr: 复制列表
+t-1e0d9697 = 复制列表
+
 # pt: Desenhando o espectro…
 # tr: 正在绘制频谱…
 t-007123be = 正在绘制频谱…
+
+# pt: Desmarcar
+# tr: 取消选择
+t-eb52cf3d = 取消选择
+
+# pt: Desmarcar todos
+# tr: 全部取消勾选
+t-1a62c54c = 全部取消勾选
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: 标称 {b} 位,实际只用了 {u} 位
@@ -15049,9 +15673,21 @@ t-98952983 = 标称 { $b } 位,实际只用了 { $u } 位
 # tr: 选择文件
 t-02705940 = 选择文件
 
+# pt: Escolher pasta
+# tr: 选择文件夹
+t-fc6f2773 = 选择文件夹
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: 此格式本来就是有损的:高频被截断属于正常现象。
 t-55d52d5a = 此格式本来就是有损的:高频被截断属于正常现象。
+
+# pt: Está bom, não avisar de novo
+# tr: 没问题，不再提醒
+t-029be921 = 没问题，不再提醒
+
+# pt: Estão bons, não avisar de novo
+# tr: 没问题，不再提醒
+t-7dbab81c = 没问题，不再提醒
 
 # pt: Integridade não conferida
 # tr: 未检查完整性
@@ -15061,33 +15697,121 @@ t-5f1b4a07 = 未检查完整性
 # tr: 正在读取整个文件…
 t-0c46b52d = 正在读取整个文件…
 
+# pt: Marcados como bons
+# tr: 已标为好的
+t-4c54eb85 = 已标为好的
+
+# pt: Marcar
+# tr: 选择
+t-047f1f6b = 选择
+
+# pt: Marcar todos
+# tr: 全部勾选
+t-1e1c83ae = 全部勾选
+
+# pt: Minha coleção
+# tr: 我的收藏
+t-782c3b22 = 我的收藏
+
+# pt: Nenhum FLAC falso
+# tr: 没有假 FLAC
+t-f091dd7b = 没有假 FLAC
+
+# pt: Nenhum arquivo com problema
+# tr: 没有有问题的文件
+t-7351cea8 = 没有有问题的文件
+
+# pt: Nenhum arquivo marcado como bom
+# tr: 没有标为好的文件
+t-3e52157e = 没有标为好的文件
+
+# pt: Nenhum problema até agora
+# tr: 目前没有问题
+t-eaf5ba1f = 目前没有问题
+
+# pt: Nenhum suspeito
+# tr: 没有可疑的
+t-c92f1b24 = 没有可疑的
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: 无法绘制频谱:{e}
 t-ce5ddd57 = 无法绘制频谱:{ $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: 之后加入收藏的歌曲，会在电脑空闲时检查
+t-81a9a8c6 = 之后加入收藏的歌曲，会在电脑空闲时检查
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: 查看收藏中每个 FLAC、WAV 或 AIFF 的频谱，看是否有转换自 MP3 的文件。可以随时暂停，之后再继续
+t-28d260ba = 查看收藏中每个 FLAC、WAV 或 AIFF 的频谱，看是否有转换自 MP3 的文件。可以随时暂停，之后再继续
+
+# pt: Pedido: ver na Esteira
+# tr: 已请求：在流水线中查看
+t-4b321e1b = 已请求：在流水线中查看
+
+# pt: Pedir versão melhor
+# tr: 请求更好的版本
+t-380f4f0f = 请求更好的版本
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: 请求假 FLAC 的更好版本（{n}）
+t-f46c5502 = 请求假 FLAC 的更好版本（{ $n }）
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: 请求已选文件的更好版本（{n}）
+t-d33590e2 = 请求已选文件的更好版本（{ $n }）
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: 将歌曲或文件夹拖放到这里
 t-c85ff353 = 将歌曲或文件夹拖放到这里
 
+# pt: Suspeitos
+# tr: 可疑项
+t-afbd8e1e = 可疑项
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: 由 MP3 转成的 FLAC 会丢失高频,在频谱上表现为顶部的一条平直截断。检查器会绘制整首曲目并告诉你结果。
 t-ba3947c0 = 由 MP3 转成的 FLAC 会丢失高频,在频谱上表现为顶部的一条平直截断。检查器会绘制整首曲目并告诉你结果。
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: 检查任意文件夹中的文件是否真正无损。不会更改任何内容。
-t-f578d36a = 检查任意文件夹中的文件是否真正无损。不会更改任何内容。
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: 看看你的音乐是否真的无损。检查不会改动任何东西。
+t-5670a20e = 看看你的音乐是否真的无损。检查不会改动任何东西。
+
+# pt: Ver o espectro dos suspeitos
+# tr: 查看可疑项的频谱
+t-3518257d = 查看可疑项的频谱
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: 你说没问题：不再提醒
+t-96d0b70d = 你说没问题：不再提醒
+
+# pt: Voltar a avisar
+# tr: 重新提醒
+t-d33d004a = 重新提醒
+
+# pt: está bom para você
+# tr: 对你来说没问题
+t-f6d50bd0 = 对你来说没问题
+
+# pt: nenhum problema
+# tr: 没有问题
+t-6b3116b2 = 没有问题
+
+# pt: por conferir: {n}
+# tr: 待检查：{n}
+t-ebd5621e = 待检查：{ $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: 已检查 {a0} / {a1}
+t-f214b747 = 已检查 { $a0 } / { $a1 }
 
 # pt: {a0} de {a1} conferidos
 # tr: 已检查 {a0} / {a1}
 t-f205acbd = 已检查 { $a0 } / { $a1 }
 
-# pt: {a0} · nenhum problema
-# tr: {a0} · 没有问题
-t-6d3b79b8 = { $a0 } · 没有问题
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · {a1} 有问题
-t-1f77eef2 = { $a0 } · { $a1 } 有问题
+# pt: {n} com problema
+# tr: {n} 个有问题
+t-fd8458cc = { $n } 个有问题
 
 # pt: Barras
 # tr: 条形
@@ -15121,33 +15845,45 @@ t-50a754e7 = 已找到同步歌词
 # tr: 音乐库已导出:{a0}
 t-5cef719a = 音乐库已导出:{ $a0 }
 
+# pt: Desfeito: está como antes
+# tr: 已撤销：一切恢复原样
+t-bf6e6215 = 已撤销：一切恢复原样
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: 此曲目已有同步歌词
 t-9252cb58 = 此曲目已有同步歌词
 
-# pt: Ficar com esta
-# tr: 保留这个
-t-09a0e066 = 保留这个
+# pt: Ficar com a sugerida em {a0}?
+# tr: 保留 {a0} 的建议项吗？
+t-98c1bc44 = 保留 { $a0 } 的建议项吗？
 
-# pt: Ficar só com a versão {a0}?
-# tr: 只保留 {a0} 版本?
-t-34674dee = 只保留 { $a0 } 版本?
+# pt: Ficar com as sugeridas
+# tr: 保留建议项
+t-c056db7e = 保留建议项
 
 # pt: Letra gravada no arquivo
 # tr: 歌词已写入文件
 t-a21a888f = 歌词已写入文件
 
-# pt: Nada foi tirado: {e}
-# tr: 没有移除任何内容:{e}
-t-cf4ebb45 = 没有移除任何内容:{ $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: 插件和 LRCLIB 上都没有更好的歌词
 t-673e466d = 插件和 LRCLIB 上都没有更好的歌词
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: 无法全部撤销：{e}
+t-732ae1d5 = 无法全部撤销：{ $e }
+
+# pt: Não deu para guardar: {e}
+# tr: 无法保存：{e}
+t-7335f9fb = 无法保存：{ $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: 此曲目没有已下载的歌词
 t-de535dca = 此曲目没有已下载的歌词
+
+# pt: O grupo voltou para a lista
+# tr: 该分组已回到列表中
+t-3703cb28 = 该分组已回到列表中
 
 # pt: Procurando a letra…
 # tr: 正在查找歌词…
@@ -15157,13 +15893,37 @@ t-47deaabd = 正在查找歌词…
 # tr: 正在查找更好的歌词…
 t-32f05c5c = 正在查找更好的歌词…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: 移入应用的回收站:{lista}。评分和喜欢会转到保留的版本,播放列表也会更新。
-t-22a5d88b = 移入应用的回收站:{ $lista }。评分和喜欢会转到保留的版本,播放列表也会更新。
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: 保留版本 {a0}，{a1} 已移入应用回收站
+t-101f4543 = 保留版本 { $a0 }，{ $a1 } 已移入应用回收站
 
-# pt: {a0} na lixeira do app
-# tr: {a0} 已移入应用的回收站
-t-9292b5ed = { $a0 } 已移入应用的回收站
+# pt: guardado como “não são repetidas”
+# tr: 已保存为“不是重复项”
+t-1336fc19 = 已保存为“不是重复项”
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0}（{a1}）将移入应用回收站，回收站 30 天后清空。评分、喜欢标记和播放列表会转移到保留的那一个。可以一次性全部撤销。
+t-ffeb1c01 = { $a0 }（{ $a1 }）将移入应用回收站，回收站 30 天后清空。评分、喜欢标记和播放列表会转移到保留的那一个。可以一次性全部撤销。
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: 已处理 {a0}，{a1} 仍在列表中。{e}
+t-9a393143 = 已处理 { $a0 }，{ $a1 } 仍在列表中。{ $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: 已处理 {a0}，{a1} 在应用回收站中
+t-c09bf3ff = 已处理 { $a0 }，{ $a1 } 在应用回收站中
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}：没有移除任何内容，{e}
+t-9d653f32 = { $titulo }：没有移除任何内容，{ $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}：不再显示为重复项
+t-7301ab8a = { $titulo }：不再显示为重复项
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: 转换已取消。已转换的内容保留在文件夹中
+t-2926151e = 转换已取消。已转换的内容保留在文件夹中
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: 密钥和密文各为 32 位字母和数字。请从 API 页面复制这两项。
@@ -15633,6 +16393,10 @@ t-444024d0 = 用户名最长 30 个字符，首尾不能有空格。
 # tr: 始终要搜索的内容（例如：miles davis kind of blue）
 t-6d21d0a7 = 始终要搜索的内容（例如：miles davis kind of blue）
 
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: 服务器已接收输入，但未确认账户：搜索结果可能为空。
+t-ff18263a = 服务器已接收输入，但未确认账户：搜索结果可能为空。
+
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: 服务器未能确认账户 {usuario}：请退出后重新登录，或选择其他名称
 t-1d5b146e = 服务器未能确认账户 { $usuario }：请退出后重新登录，或选择其他名称
@@ -16081,9 +16845,29 @@ t-8724036a = { $u } 已失去房间访问权限
 # tr: 注意
 t-abed719c = 注意
 
+# pt: Baixar {n}?
+# tr: 下载 {n}？
+t-9451f10f = 下载 { $n }？
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: 每个问题都会匹配您收藏库中第一首相似的曲目。之后可以撤销。
+t-0d6da09c = 每个问题都会匹配您收藏库中第一首相似的曲目。之后可以撤销。
+
+# pt: De volta às dúvidas
+# tr: 已放回问题列表
+t-d415e490 = 已放回问题列表
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: 相似的曲目都不合适，它们都会加入下载队列。之后可以撤销。
+t-257217d8 = 相似的曲目都不合适，它们都会加入下载队列。之后可以撤销。
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: 无法从 Spotify 导入：{e}
 t-762b1e47 = 无法从 Spotify 导入：{ $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: 无法从 YouTube 获取：{e}
+t-23c38e9a = 无法从 YouTube 获取：{ $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: 无法识别这个文件。可以使用 Exportify 的 .zip 或 .csv，或 Spotify 发送的 .zip。
@@ -16093,18 +16877,110 @@ t-f0d4c503 = 无法识别这个文件。可以使用 Exportify 的 .zip 或 .csv
 # tr: 完成：你勾选的内容已经在这里了。
 t-0e1d78cf = 完成：你勾选的内容已经在这里了。
 
+# pt: dúvida
+# tr: 问题
+t-d490698c = 问题
+
+# pt: dúvidas
+# tr: 问题
+t-9e56dc6d = 问题
+
 # pt: o arquivo é grande demais
 # tr: 文件太大
 t-a69ec6bd = 文件太大
+
+# pt: {a0} resolvidas de uma vez
+# tr: 一次处理 {a0} 个
+t-6b48778d = 一次处理 { $a0 } 个
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}”被跳过了
+t-dccb54d2 = “{ $nome }”被跳过了
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}”将加入下载队列
+t-e63114c0 = “{ $nome }”将加入下载队列
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”：已匹配收藏库中的那一首
+t-9ad13813 = “{ $nome }”：已匹配收藏库中的那一首
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: 主题包的 tokens.toml 未能加载（{e}）；使用默认值。
 t-f936d01c = 主题包的 tokens.toml 未能加载（{ $e }）；使用默认值。
 
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: 已取消标记：下次检查会查找歌词
+t-aeb803a7 = 已取消标记：下次检查会查找歌词
+
+# pt: Ignorado
+# tr: 已忽略
+t-2dfb5fda = 已忽略
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: 已标记为纯音乐：没有歌词也没关系
+t-7a75db77 = 已标记为纯音乐：没有歌词也没关系
+
+# pt: Não vou sugerir isto de novo
+# tr: 不再建议此项
+t-dbacb059 = 不再建议此项
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: 检查已取消：{n} 个结果
+t-b9243392 = 检查已取消：{ $n } 个结果
+
+# pt: Verificação concluída: nada a melhorar
+# tr: 检查完成：无需改进
+t-e6796faf = 检查完成：无需改进
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: 检查完成：{n} 个结果待审阅
+t-72e74ebd = 检查完成：{ $n } 个结果待审阅
+
+# pt: {n} aceito(s)
+# tr: 已接受 {n} 项
+t-75ee6082 = 已接受 { $n } 项
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: 已接受 {n} 项，{f} 项失败：{e}
+t-cab0d37c = 已接受 { $n } 项，{ $f } 项失败：{ $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: 已忘记 {n} 项拒绝
+t-f229f796 = 已忘记 { $n } 项拒绝
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: 已忽略 {n} 个结果
+t-1fca34b3 = 已忽略 { $n } 个结果
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} 个结果不再返回
+t-65f35d7a = { $n } 个结果不再返回
+
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: 已检查 {a0} 首：全部是真正的无损
+t-581998d4 = 已检查 { $a0 } 首：全部是真正的无损
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: 已检查 {a0} 首：{a1} 个假 FLAC，{a2} 个可疑
+t-1caa78dd = 已检查 { $a0 } 首：{ $a1 } 个假 FLAC，{ $a2 } 个可疑
+
 # pt: Nenhum arquivo de música aí
 # tr: 那里没有音乐文件
 t-42cd2d0b = 那里没有音乐文件
 
+# pt: Não avisa de novo: {a0}
+# tr: 不再提醒：{a0}
+t-063ded86 = 不再提醒：{ $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: 收藏中没有可检查的无损音乐
+t-fd5ae2ef = 收藏中没有可检查的无损音乐
+
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: 已取前 {a0} 个文件:这是单次上限
 t-9841c7c7 = 已取前 { $a0 } 个文件:这是单次上限
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: 检查器：{a0} · {a1} 个有问题
+t-6ff51e5c = 检查器：{ $a0 } · { $a1 } 个有问题

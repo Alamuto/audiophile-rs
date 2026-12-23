@@ -1,7 +1,7 @@
 # Onde e como testar
 
-Um só lugar para todas as sessões. Raiz: `C:\Users\Alamuto\Documents\projeto audiofilo\testes\` (fora de qualquer
-repositório, nunca em commit). Em outra máquina, defina `AUDIOPHILE_TESTES` com a pasta que quiser.
+Um só lugar para todas as sessões. Raiz: a pasta `testes\` ao lado do repositório (`..\testes\`, fora de qualquer
+repositório, nunca em commit). Para usar outra, defina `AUDIOPHILE_TESTES`.
 
 | O quê | Onde |
 |---|---|
@@ -21,6 +21,7 @@ pwsh -File tools/dev/limpar-testes.ps1 [-Dias 7] [-Simular] # apaga perfis, tmp 
 python -X utf8 tools/dev/so-loopback.py                     # testes, exemplos e bancada só no loopback (abaixo)
 pwsh -File tools/dev/antes-de-enviar.ps1                    # ANTES DE CADA ENVIO (abaixo)
 python -X utf8 tools/dev/bancada.py rapido|completo         # a bancada da interface (docs/BANCADA.md)
+python -X utf8 tools/dev/bancada.py galeria                 # folha com as capturas (docs/BANCADA.md)
 python -X utf8 tools/dev/bancada.py app / canal arvore      # o app inteiro (build próprio com a feature bancada)
 python -X utf8 tools/dev/sem-bancada-no-pacote.py            # prova que a bancada não vai aos pacotes publicados
 ```
@@ -55,7 +56,8 @@ de verdade continua em todas as interfaces (pares do Soulseek e celular chegam d
 As provas: `python -X utf8 tools/dev/so-loopback.py` (no `antes-de-enviar` e na CI) recusa bind de teste fora do
 loopback e bind do app em todas as interfaces sem a marca `escuta-todas` num comentário; e, rodando, o `testes.py` e
 a bancada leem o `netstat -ano` e falham se um programa de `target\` escutar fora do loopback
-(`tools/dev/vigia_portas.py`; sozinho, olha uma vez). `firewall-testes.ps1` deixou de ser preciso.
+(`tools/dev/vigia_portas.py`; sozinho, olha uma vez). `firewall-testes.ps1` deixou de ser preciso (o script continua em `tools/dev/`; quem já criou as
+regras tira com `-Desfazer`).
 
 ## Regras
 
@@ -70,7 +72,7 @@ a bancada leem o `netstat -ano` e falham se um programa de `target\` escutar for
 
 ## Parágrafo para copiar em pedidos a sessões novas
 
-> Teste só em `C:\Users\Alamuto\Documents\projeto audiofilo\testes\` (leia `docs/TESTES.md` do audiophile-rs):
+> Teste só na pasta `testes\` ao lado do repositório (leia `docs/TESTES.md` do audiophile-rs):
 > perfis por `tools/dev/perfil.ps1 -Nome assunto`, capturas em `capturas\`, áudio de teste em `amostras\`, testes de
 > código por `python -X utf8 tools/dev/testes.py`; antes de cada `git push`, `pwsh -File tools/dev/antes-de-enviar.ps1`
 > (para no que falhar); a interface se vê e se aciona pelo nome com `tools/dev/bancada.py` (docs/BANCADA.md). Desktop só com `--portatil` e CLI só com `--dados` nessas pastas,

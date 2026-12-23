@@ -103,10 +103,12 @@ pub fn limpar_antigos(pasta: &Path, dias: u64, agora: jiff::Timestamp) -> usize 
     n
 }
 
+/// O que foi para a lixeira: (de onde saiu, onde ficou). Arquivo ou pasta inteira.
+pub type Movidos = Vec<(PathBuf, PathBuf)>;
+
 /// Move as faixas (e a letra, o cue e o log de mesmo nome) para `alvo`, mantendo o caminho relativo a
-/// `base`. Devolve os destinos das faixas.
-fn mover_faixas(faixas: &[&PathBuf], base: &Path, alvo: &Path) -> io::Result<Vec<PathBuf>> {
-    let mut v = Vec::new();
+/// `base`. `v` recebe cada mudança na hora, também se uma falhar no meio.
+fn mover_faixas(faixas: &[&PathBuf], base: &Path, alvo: &Path, v: &mut Movidos) -> io::Result<()> {
     for f in faixas {
         let rel = f
             .strip_prefix(base)
@@ -119,12 +121,46 @@ fn mover_faixas(faixas: &[&PathBuf], base: &Path, alvo: &Path) -> io::Result<Vec
         for de in std::iter::once(f.to_path_buf()).chain(junto) {
             let para = alvo.join(rel.with_extension(de.extension().unwrap_or_default()));
             mover(&de, &para)?;
-            if de == **f {
-                v.push(para);
-            }
+            v.push((de, para));
         }
     }
-    Ok(v)
+    Ok(())
+}
+
+/// Desfaz a ida para a lixeira: cada coisa volta para onde estava, do último para o primeiro. O que já tem
+/// outro arquivo no lugar fica na lixeira e entra na lista devolvida; nada é sobrescrito.
+pub fn devolver(movidos: &[(PathBuf, PathBuf)]) -> Vec<(PathBuf, io::Error)> {
+    let mut falhas = Vec::new();
+    for (de, para) in movidos.iter().rev() {
+        juntar_de_volta(para, de, &mut falhas);
+        // as pastas da lixeira que ficaram vazias saem (a da data, "flacs", as do artista)
+        let mut p = para.parent();
+        while let Some(d) = p.filter(|d| d.file_name().is_some_and(|n| n != LIXEIRA)) {
+            if std::fs::remove_dir(d).is_err() {
+                break;
+            }
+            p = d.parent();
+        }
+    }
+    falhas
+}
+
+fn juntar_de_volta(guardado: &Path, lugar: &Path, falhas: &mut Vec<(PathBuf, io::Error)>) {
+    if !lugar.exists() {
+        if let Err(e) = mover(guardado, lugar) {
+            falhas.push((lugar.to_path_buf(), e));
+        }
+        return;
+    }
+    // a pasta já existe de novo (outra faixa voltou antes): entra o que falta nela
+    if guardado.is_dir() && lugar.is_dir() {
+        for e in std::fs::read_dir(guardado).into_iter().flatten().flatten() {
+            juntar_de_volta(&e.path(), &lugar.join(e.file_name()), falhas);
+        }
+        let _ = std::fs::remove_dir(guardado);
+        return;
+    }
+    falhas.push((lugar.to_path_buf(), io::ErrorKind::AlreadyExists.into()));
 }
 
 /// Apagar um álbum: as faixas vão para a lixeira (`<lixeira>/<data>/flacs/…`), nada sai de vez. Se a pasta
@@ -135,6 +171,19 @@ pub fn apagar_para_lixeira(
     colecao: &Path,
     lixeira: &Path,
     agora: jiff::Timestamp,
+) -> io::Result<Option<PathBuf>> {
+    let mut v = Movidos::new();
+    mandar_para_lixeira(faixas, colecao, lixeira, agora, &mut v)
+}
+
+/// O mesmo que [`apagar_para_lixeira`], anotando cada mudança em `movidos` (também o que já foi quando uma
+/// falha no meio), para [`devolver`].
+pub fn mandar_para_lixeira(
+    faixas: &[PathBuf],
+    colecao: &Path,
+    lixeira: &Path,
+    agora: jiff::Timestamp,
+    movidos: &mut Movidos,
 ) -> io::Result<Option<PathBuf>> {
     let faixas: Vec<&PathBuf> = faixas.iter().filter(|f| f.is_file() && dentro_de(f, colecao)).collect();
     if faixas.is_empty() {
@@ -155,12 +204,13 @@ pub fn apagar_para_lixeira(
             let rel = pasta.strip_prefix(colecao).unwrap_or(pasta);
             let destino = alvo.join(rel);
             mover(pasta, &destino)?;
+            movidos.push((pasta.to_path_buf(), destino.clone()));
             // a pasta do artista que ficou vazia sai também (nunca a coleção)
             remover_pastas_vazias(pasta.parent().into_iter(), colecao);
             return Ok(Some(destino));
         }
     }
-    mover_faixas(&faixas, colecao, &alvo)?;
+    mover_faixas(&faixas, colecao, &alvo, movidos)?;
     remover_pastas_vazias(pastas.iter().copied(), colecao);
     Ok(Some(alvo))
 }
@@ -206,6 +256,32 @@ mod testes {
                 .unwrap()
                 .is_none()
         );
+    }
+
+    #[test]
+    fn a_lixeira_devolve_tudo_em_qualquer_ordem() {
+        let t = Tmp::new("cur-devolver");
+        let (colecao, lixeira) = (t.0.join("flacs"), t.0.join(LIXEIRA));
+        let pasta = colecao.join("Art").join("Disco");
+        let (a, b) = (toca(&pasta.join("01.flac")), toca(&pasta.join("02.flac")));
+        toca(&pasta.join("01.lrc"));
+        toca(&pasta.join("cover.jpg"));
+        let (mut m1, mut m2) = (Movidos::new(), Movidos::new());
+        mandar_para_lixeira(std::slice::from_ref(&a), &colecao, &lixeira, agora(), &mut m1).unwrap();
+        // a segunda leva a pasta inteira
+        mandar_para_lixeira(std::slice::from_ref(&b), &colecao, &lixeira, agora(), &mut m2).unwrap();
+        assert!(!colecao.join("Art").exists());
+        assert!(devolver(&m1).is_empty());
+        assert!(a.exists() && !b.exists());
+        assert!(devolver(&m2).is_empty());
+        assert!(b.exists() && pasta.join("01.lrc").exists() && pasta.join("cover.jpg").exists());
+        assert!(!lixeira.exists() || std::fs::read_dir(&lixeira).unwrap().next().is_none());
+        // outro arquivo no lugar nunca é sobrescrito
+        let mut m = Movidos::new();
+        mandar_para_lixeira(std::slice::from_ref(&a), &colecao, &lixeira, agora(), &mut m).unwrap();
+        std::fs::write(&a, b"novo").unwrap();
+        assert_eq!(devolver(&m).len(), 1);
+        assert_eq!(std::fs::read(&a).unwrap(), b"novo");
     }
 
     #[test]

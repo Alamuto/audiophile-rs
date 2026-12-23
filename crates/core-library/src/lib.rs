@@ -12,6 +12,7 @@ pub mod descobrir;
 pub mod facetas;
 pub mod flac_comentario;
 pub mod generos;
+pub mod guardado;
 pub mod inteligente;
 mod nomes_com_barra;
 pub mod observar;

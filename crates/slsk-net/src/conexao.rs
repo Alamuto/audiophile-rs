@@ -9,23 +9,32 @@ use tokio::net::TcpStream;
 use tokio::sync::mpsc;
 use tokio::task::AbortHandle;
 
+use crate::limites::{Leitura, Reserva};
 use crate::quadro;
 
 /// Como as mensagens dessa conexão são emolduradas.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug)]
 pub(crate) enum Moldura {
     /// servidor: código de 4 bytes, limite grande
     Servidor,
-    /// P: código de 4 bytes, limite pelo código
-    Par,
+    /// P: código de 4 bytes, limite pelo código e pelo que pedimos
+    Par(Leitura),
     /// D: código de 1 byte, limite curto
     Distribuida,
 }
 
 /// O que as tarefas de conexão contam ao núcleo.
 pub(crate) enum Aviso {
-    Quadro { id: u64, codigo: u32, corpo: Vec<u8> },
-    Fechou { id: u64 },
+    Quadro {
+        id: u64,
+        codigo: u32,
+        corpo: Vec<u8>,
+        /// a parte dela no orçamento de memória, até ela ser tratada
+        conta: Option<Reserva>,
+    },
+    Fechou {
+        id: u64,
+    },
 }
 
 pub(crate) struct Laco {
@@ -57,16 +66,24 @@ pub(crate) fn iniciar(id: u64, stream: TcpStream, moldura: Moldura, avisos: mpsc
     });
     let leitor = tokio::spawn(async move {
         loop {
-            let r = match moldura {
-                Moldura::Servidor => quadro::ler_longo(&mut le, |_| quadro::LIMITE_GRANDE).await,
-                Moldura::Par => quadro::ler_longo(&mut le, quadro::limite_par).await,
+            let r = match &moldura {
+                Moldura::Servidor => quadro::ler_longo(&mut le, |_| quadro::LIMITE_GRANDE)
+                    .await
+                    .map(|(c, b)| (c, b, None)),
+                Moldura::Par(l) => quadro::ler_par(&mut le, |c| l.limite(c)).await,
                 Moldura::Distribuida => quadro::ler_curto(&mut le, quadro::LIMITE_CURTO)
                     .await
-                    .map(|(c, b)| (u32::from(c), b)),
+                    .map(|(c, b)| (u32::from(c), b, None)),
             };
             match r {
-                Ok((codigo, corpo)) => {
-                    if avisos.send(Aviso::Quadro { id, codigo, corpo }).is_err() {
+                Ok((codigo, corpo, conta)) => {
+                    let a = Aviso::Quadro {
+                        id,
+                        codigo,
+                        corpo,
+                        conta,
+                    };
+                    if avisos.send(a).is_err() {
                         return;
                     }
                 }

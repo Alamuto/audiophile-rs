@@ -106,7 +106,7 @@ impl Casca {
             vez,
         });
         self.abrir_dialogo_simples(Dialogo::Imagens);
-        let servicos = self.motor.config().servicos;
+        let servicos = self.motor.config().servicos.clone();
         let liga = match alvo {
             Alvo::Capa(_) => servicos.baixar_capas,
             Alvo::Foto(_) => servicos.imagens_de_artistas,

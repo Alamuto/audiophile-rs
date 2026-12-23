@@ -37,6 +37,7 @@ import uniffi.audiophile_nucleo.AndamentoSync
 object Sincronizacao {
     private const val PERIODICA = "sync-periodica"
     private const val AGORA = "sync-agora"
+    private const val PEDIDOS = "sync-pedidos"
     const val PELA_PESSOA = "pela-pessoa"
     private const val PELO_USUARIO = "sync-usuario"
 
@@ -71,11 +72,19 @@ object Sincronizacao {
         WorkManager.getInstance(ctx).enqueueUniqueWork(PELO_USUARIO, ExistingWorkPolicy.KEEP, w)
     }
 
+    /** Há um pedido a caminho e a conexão vai fechar: uma rodada daqui a pouco vê se ele chegou. */
+    fun verPedidos(ctx: Context) {
+        val w =
+            OneTimeWorkRequestBuilder<TrabalhoSync>().setConstraints(restricoes(estado.prefs)).setInitialDelay(20, TimeUnit.MINUTES).build()
+        WorkManager.getInstance(ctx).enqueueUniqueWork(PEDIDOS, ExistingWorkPolicy.KEEP, w)
+    }
+
     fun cancelar(ctx: Context) {
         val wm = WorkManager.getInstance(ctx)
         wm.cancelUniqueWork(PERIODICA)
         wm.cancelUniqueWork(AGORA)
         wm.cancelUniqueWork(PELO_USUARIO)
+        wm.cancelUniqueWork(PEDIDOS)
     }
 
     private fun energia(ctx: Context) = ctx.getSystemService(PowerManager::class.java)

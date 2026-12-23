@@ -40,7 +40,9 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import app.audiophile.OrigemDoConvite
 import app.audiophile.estado
+import app.audiophile.pedirParaParear
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
@@ -72,8 +74,12 @@ fun TelaLerQr(nav: Navegacao) {
                 if (lido || !texto.startsWith("audiophile:")) return@Camera
                 lido = true
                 view.post { view.tato(Tato.Confirmar) }
-                situacao = "Pareando…"
-                estado.pc.parear(texto) { erro ->
+                situacao = tr("Pareando…")
+                // com um PC já pareado há perguntas: elas aparecem sobre a tela de antes, sem a câmera relendo o QR
+                val direto = !estado.pc.pareado
+                if (!direto) nav.voltar()
+                estado.pc.pedirParaParear(texto, OrigemDoConvite.Qr) { erro ->
+                    if (!direto) return@pedirParaParear Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC."))
                     if (erro == null) {
                         Ui.avisar(tr("Pareado. Agora permita este celular no PC."))
                         nav.voltar()

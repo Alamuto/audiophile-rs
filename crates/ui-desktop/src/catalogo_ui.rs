@@ -5,6 +5,7 @@ use std::collections::HashSet;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
+use core_meta::links;
 use core_pipeline::busca::Tipo;
 use engine::salvos::{Achados, Album, Artista, Salvos};
 use gpui_kit::Context;
@@ -22,6 +23,8 @@ const RONDA: Duration = Duration::from_secs(3600);
 pub enum AcaoCatalogo {
     /// Traz a música (ou o álbum) do link.
     Link(String),
+    /// Pede uma por uma as músicas de um link de playlist (as que o link mostra).
+    PedirPlaylist(String),
     /// Traz o que está escrito na busca (`true`: uma faixa).
     Trazer(String, bool),
     Pedir(Album),
@@ -135,6 +138,7 @@ impl Casca {
     pub fn executar_catalogo(&mut self, a: &AcaoCatalogo, cx: &mut Context<Self>) {
         match a {
             AcaoCatalogo::Link(l) => self.pedir_link(l, cx),
+            AcaoCatalogo::PedirPlaylist(l) => self.pedir_playlist(l, 0, cx),
             AcaoCatalogo::Trazer(q, faixa) => {
                 let tipo = if *faixa { Tipo::Faixa } else { Tipo::Album };
                 if self.esteira_pedir(q.clone(), tipo, true, cx) {
@@ -176,8 +180,13 @@ impl Casca {
         cx.notify();
     }
 
-    /// Pede o que está num link; o que ele é se descobre já dentro do pedido.
+    /// Pede o que está num link; o que ele é se descobre já dentro do pedido. Uma playlist do Spotify ou do
+    /// YouTube é lida antes: se o link pode não mostrar a playlist toda, a pessoa escolhe o que fazer.
     pub fn pedir_link(&mut self, link: &str, cx: &mut Context<Self>) {
+        if links::e_playlist_legivel(link) {
+            self.ler_playlist_do_link(link, cx);
+            return;
+        }
         if crate::procurar_ui::e_playlist(link) {
             self.avisar(crate::procurar_ui::aviso_de_playlist(), true);
             return;
@@ -185,6 +194,64 @@ impl Casca {
         let link = core_meta::links::limpar(link);
         if self.esteira_pedir(link, Tipo::Album, true, cx) {
             self.avisar(tr!("Link recebido: vendo que música é"), false);
+            self.ir(crate::app::Tela::Esteira);
+        }
+    }
+
+    fn ler_playlist_do_link(&mut self, link: &str, cx: &mut Context<Self>) {
+        let link = links::limpar(link);
+        self.avisar(tr!("Lendo a playlist…"), false);
+        cx.spawn(async move |this, cx| {
+            let l = link.clone();
+            let r = cx
+                .background_executor()
+                .spawn(async move { links::ver_playlist(&l) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                me.depois_de_ler_playlist(link, r, cx);
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// O que fazer com a playlist lida do link (separado para a bancada e os testes chamarem sem rede).
+    pub fn depois_de_ler_playlist(
+        &mut self,
+        link: String,
+        r: core_meta::http::Res<Option<(links::ListaDoLink, Option<usize>)>>,
+        cx: &mut Context<Self>,
+    ) {
+        match r {
+            Err(e) => self.avisar(
+                trf!(
+                    "Não consegui ler esta playlist: {e}",
+                    e = i18n::traduzir(&e.to_string())
+                ),
+                true,
+            ),
+            Ok(None) => self.avisar(crate::procurar_ui::aviso_de_playlist(), true),
+            Ok(Some((l, Some(n)))) => {
+                let youtube = core_meta::youtube::e_playlist(&link);
+                self.abrir_dialogo_simples(crate::listas::Dialogo::PlaylistGrande {
+                    link,
+                    nome: l.titulo,
+                    n,
+                    youtube,
+                });
+            }
+            Ok(Some((l, None))) => self.pedir_playlist(&link, l.faixas.len(), cx),
+        }
+    }
+
+    fn pedir_playlist(&mut self, link: &str, n: usize, cx: &mut Context<Self>) {
+        if self.esteira_pedir(link.to_owned(), Tipo::Album, true, cx) {
+            let texto = if n > 0 {
+                trf!("Pedindo as {a0} músicas da playlist", a0 = n)
+            } else {
+                tr!("Pedindo as músicas da playlist").to_owned()
+            };
+            self.avisar(texto, false);
             self.ir(crate::app::Tela::Esteira);
         }
     }

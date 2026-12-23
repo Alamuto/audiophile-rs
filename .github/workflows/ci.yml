@@ -79,6 +79,9 @@ jobs:
   # uma sequência aleatória, sem janela. Em paralelo aos outros jobs, com o cache dela
   bancada:
     runs-on: windows-latest
+    env:
+      # cada caso abre o app de novo: otimizar um pouco paga a compilação (as checagens de depuração ficam)
+      CARGO_PROFILE_DEV_OPT_LEVEL: 1
     permissions:
       contents: read
       # para achar o último CI que passou (gh run list)
@@ -168,4 +171,5 @@ jobs:
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/main' }}
       - working-directory: android
-        run: ./gradlew --no-daemon --console=plain assembleDebug
+        # o APK de depuração e os testes de unidade do Kotlin (android/app/src/test)
+        run: ./gradlew --no-daemon --console=plain assembleDebug testDebugUnitTest

@@ -284,13 +284,15 @@ fn tem_parte(link: &str, partes: &[&str]) -> bool {
     e_link(link) && caminho.split('/').skip(3).any(|p| partes.contains(&p))
 }
 
-/// Link de playlist: um pedido cuida de uma música ou de um álbum por vez.
+/// Link de playlist. As do Spotify e do YouTube são lidas (`links::e_playlist_legivel`); as de outros sites, não.
 pub fn e_playlist(link: &str) -> bool {
     tem_parte(link, &["playlist", "playlists"])
 }
 
 pub fn aviso_de_playlist() -> &'static str {
-    tr!("Este link é de uma playlist. Cole o link de uma música ou de um álbum.")
+    tr!(
+        "Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum."
+    )
 }
 
 /// Só as palavras, uma linha por verso.

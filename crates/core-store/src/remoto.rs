@@ -111,6 +111,12 @@ fn passar_uso(tx: &Transaction, de: &str, para: &str) -> Res<bool> {
     Ok(amou && !ja_amada)
 }
 
+/// O índice vai escolhido: sozinho, o SQLite prefere o do aparelho ou a tabela inteira, e no celular quase todas as
+/// linhas são dele; as que faltam mandar são poucas.
+pub(crate) const OUVIDAS_PARA_MANDAR: &str = "SELECT id, substr(caminho, 5), quando, tocado_ms
+       FROM historico INDEXED BY historico_lastfm
+      WHERE lastfm = 0 AND aparelho = 'celular' AND substr(caminho, 1, 4) = ?1 ORDER BY id LIMIT ?2";
+
 impl Banco {
     /// Grava as faixas do PC que chegaram. O "Amei" é o do PC, menos nas de `minhas` (mudadas aqui e ainda não
     /// mandadas).
@@ -291,10 +297,7 @@ impl Banco {
     /// As reproduções daqui de faixas do PC que ele ainda não sabe: (linha, ID da faixa, começo, ms). A coluna
     /// `lastfm`, sem uso no celular, marca as mandadas.
     pub fn ouvidas_para_mandar(&self, limite: usize) -> Res<Vec<(i64, String, i64, u64)>> {
-        let mut st = self.conn.prepare(
-            "SELECT id, substr(caminho, 5), quando, tocado_ms FROM historico
-              WHERE lastfm = 0 AND aparelho = 'celular' AND substr(caminho, 1, 4) = ?1 ORDER BY id LIMIT ?2",
-        )?;
+        let mut st = self.conn.prepare(OUVIDAS_PARA_MANDAR)?;
         let v = st
             .query_map(params![PREFIXO, limite as i64], |r| {
                 Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get::<_, i64>(3)? as u64))

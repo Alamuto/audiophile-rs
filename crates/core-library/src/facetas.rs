@@ -21,11 +21,12 @@ impl Qualidade {
     pub const TODAS: [Qualidade; 3] = [Qualidade::AltaResolucao, Qualidade::SemPerdas, Qualidade::ComPerdas];
 }
 
-/// A faixa é sem perdas? (O mesmo critério do rótulo de qualidade: formato com perdas ou sem bits, não.)
+/// A faixa é sem perdas? (O mesmo critério do rótulo de qualidade: formato com perdas ou sem bits, não. Nem o FLAC
+/// que o Verificador achou falso.)
 pub fn sem_perdas(f: &Faixa) -> bool {
     let fmt = f.formato.to_uppercase();
     let perdas = matches!(fmt.as_str(), "MP3" | "AAC" | "M4A" | "OGG" | "OPUS" | "VORBIS" | "WMA");
-    !perdas && f.bits > 0
+    !perdas && f.bits > 0 && f.fonte_kbps == 0
 }
 
 fn degrau(f: &Faixa, q: Qualidade) -> bool {

@@ -618,8 +618,8 @@ const PROCURA: &str = if cfg!(windows) {
     "#!/bin/sh\nif [ -z \"${NAVEGADOR_EXEMPLO_HOME+x}\" ]; then echo nada; exit 0; fi\necho \"home[$NAVEGADOR_EXEMPLO_HOME]\"\necho \"browser[$3]\"\nfor d in \"$NAVEGADOR_EXEMPLO_HOME\"/motor-*; do if [ -f \"$d/p.sh\" ]; then echo \"achou[$d/p.sh]\"; fi; done\n"
 };
 
-/// Instala um `.fext` de verdade (cifrado como o formato manda) com o script `PROCURA`.
-fn plugin_fext(c: &Plugins, d: &Path, id: &str, navegador: bool) -> Plugin {
+/// Instala um `.fext` de verdade (cifrado como o formato manda).
+fn plugin_fext(c: &Plugins, d: &Path, id: &str, navegador: bool, script: &str) -> Plugin {
     use aes_gcm::aead::{Aead, KeyInit, Payload};
     let ficha = Ficha {
         sites: vec!["rede.example".into()],
@@ -630,7 +630,7 @@ fn plugin_fext(c: &Plugins, d: &Path, id: &str, navegador: bool) -> Plugin {
     };
     let z = zip_com(&[
         ("extension.json", serde_json::to_string(&ficha).unwrap().as_bytes()),
-        (SCRIPT, PROCURA.as_bytes()),
+        (SCRIPT, script.as_bytes()),
     ]);
     let cifrado = aes_gcm::Aes256Gcm::new(super::super::CHAVE.into())
         .encrypt(
@@ -658,7 +658,7 @@ fn entre<'a>(v: &'a [String], marca: &str) -> Option<&'a str> {
 fn um_plugin_fext_so_acha_o_navegador_com_a_ficha_preenchida() {
     let (d, c) = casa("fext");
     com_navegador(&d, &c);
-    let pede = plugin_fext(&c, &d, "outro-app", true);
+    let pede = plugin_fext(&c, &d, "outro-app", true, PROCURA);
     let programa = c.pasta_do_navegador().join("bin").join(SCRIPT);
 
     // sem os campos, a variável nem existe
@@ -688,7 +688,7 @@ fn um_plugin_fext_so_acha_o_navegador_com_a_ficha_preenchida() {
     assert_eq!(perfis(&c), 0);
 
     // quem não pede navegador não vê a variável, nem com a ficha preenchida
-    let nao = plugin_fext(&c, &d, "sem-navegador", false);
+    let nao = plugin_fext(&c, &d, "sem-navegador", false, PROCURA);
     assert_eq!(linhas(&c, &nao, &d), ["nada"]);
 
     // a ficha do plugin que declara a variável manda nela
@@ -834,7 +834,7 @@ fn o_bloqueio_vale_para_home_env() {
     )
     .unwrap();
     assert!(matches!(c.navegador(), Situacao::Bloqueado(n, _) if n == "Leve"));
-    let p = plugin_fext(&c, &d, "outro-app", true);
+    let p = plugin_fext(&c, &d, "outro-app", true, PROCURA);
     assert!(matches!(
         vai(&c, &p, &d, Duration::from_secs(5), &AtomicBool::new(false), |_| {}),
         Err(ErroRodar::SemNavegador(_))
@@ -920,4 +920,46 @@ fn com_um_pacote_de_verdade_a_ponte_aponta_para_a_pasta_do_programa() {
     assert!(nav.programa.is_file());
     assert_eq!(contar(&pacote), antes, "o pacote original mudou");
     c.remover_navegador().unwrap();
+}
+
+/// Chama um programa do PATH, procura as pastas e lista tudo o que recebeu.
+const HERDOU: &str = if cfg!(windows) {
+    "@echo off\r\nwhoami >nul && echo tem-path\r\nif exist \"%TEMP%\\\" echo tem-temp\r\nif exist \"%USERPROFILE%\\\" echo tem-casa\r\nset\r\n"
+} else {
+    "#!/bin/sh\nwhoami >/dev/null && echo tem-path\n[ -d \"${TMPDIR:-/tmp}\" ] && echo tem-temp\n[ -d \"$HOME\" ] && echo tem-casa\nenv\n"
+};
+
+#[test]
+fn nenhum_dos_dois_formatos_herda_o_ambiente_do_app() {
+    use crate::plugins::ambiente::herdado;
+    assert!(
+        herdado(std::env::vars_os()).count() < std::env::vars_os().count(),
+        "sem nada a barrar, o teste não prova nada"
+    );
+    let (d, c) = casa("ambiente");
+    com_navegador(&d, &c);
+    for p in [
+        plugin(&c, "proprio", true, HERDOU),
+        plugin_fext(&c, &d, "fext", true, HERDOU),
+    ] {
+        let v = linhas(&c, &p, &d);
+        for t in [
+            "tem-path",
+            "tem-temp",
+            "tem-casa",
+            "AUDIOPHILE_EVENTS=1",
+            "FLACORA_EVENTS=1",
+        ] {
+            assert!(v.iter().any(|l| l == t), "{}: falta {t}", p.ficha.id);
+        }
+        let nomes = v.iter().filter_map(|l| l.split_once('=')).map(|(k, _)| k);
+        let demais: Vec<&str> = nomes
+            .filter(|k| !["AUDIOPHILE_", "FLACORA_"].iter().any(|p| k.starts_with(p)))
+            // o próprio interpretador do script acrescenta estas
+            .filter(|k| !["PROMPT", "PWD", "OLDPWD", "SHLVL", "_"].contains(k))
+            .filter(|k| herdado([((*k).into(), "".into())].into_iter()).count() == 0)
+            .collect();
+        assert!(demais.is_empty(), "{}: {demais:?}", p.ficha.id);
+    }
+    let _ = std::fs::remove_dir_all(&d);
 }

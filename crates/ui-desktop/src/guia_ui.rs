@@ -183,6 +183,39 @@ pub fn equivalencias() -> Vec<(&'static str, &'static str)> {
     ]
 }
 
+/// A dica curta da primeira visita a uma aba (as funções novas se aprendem onde se usam): chave guardada, ícone,
+/// texto. Só as abas cujo próprio cabeçalho não diz isso.
+pub fn dica_da_tela(t: Tela) -> Option<(&'static str, &'static str, &'static str)> {
+    Some(match t {
+        Tela::Soulseek => (
+            "soulseek",
+            "radio",
+            tr!("A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem."),
+        ),
+        Tela::Esteira => (
+            "esteira",
+            "workflow",
+            tr!("Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção."),
+        ),
+        Tela::Plugins => (
+            "plugins",
+            "plug",
+            tr!("Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia."),
+        ),
+        Tela::Spotify => (
+            "spotify",
+            "inbox",
+            tr!("O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez."),
+        ),
+        Tela::Aparelhos => (
+            "aparelhos",
+            "smartphone",
+            tr!("Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes."),
+        ),
+        _ => return None,
+    })
+}
+
 /// Para onde um passo leva; o destaque acende no alvo.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Destino {
@@ -192,7 +225,6 @@ pub enum Destino {
     Plugins,
     /// Procurar nos plugins.
     Musicas,
-    Compartilhar,
     Buscar,
     Esteira,
     Aparelhos,
@@ -200,13 +232,22 @@ pub enum Destino {
 
 impl Destino {
     /// Os ids que podem estar na tela (o alvo muda com o estado dela).
-    fn alvos(self) -> &'static [&'static str] {
+    pub fn alvos(self) -> &'static [&'static str] {
         match self {
-            Destino::Spotify => &["sp_exportify"],
+            // o começo, a prévia do arquivo, o andamento ou o resumo: a tela muda com o que já veio
+            Destino::Spotify => &[
+                "sp_exportify",
+                "sp_trazer",
+                "sp_ligar",
+                "sp_pausar",
+                "sp_denovo",
+                "sp_todas_baixar",
+            ],
             Destino::Conta => &["slsk_criar"],
-            Destino::Plugins | Destino::Musicas => &[],
-            Destino::Compartilhar => &["cfg_slsk_add"],
-            Destino::Buscar => &["slsk_campo"],
+            Destino::Plugins => &["plugin_escolher"],
+            Destino::Musicas => &["proc_ir", "proc_instalar"],
+            // sem conta, a aba mostra a entrada; desconectado, o botão de conectar
+            Destino::Buscar => &["slsk_campo", "slsk_criar", "slsk_conectar"],
             Destino::Esteira => &["est_ligar_v", "est_colecao"],
             Destino::Aparelhos => &["ap_ligar_v", "ap_qr"],
         }
@@ -219,8 +260,10 @@ pub const SUGESTAO: &str = "Nine Inch Nails The Slip";
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoGuia {
-    /// Abre o tutorial (do menu, do fim das boas-vindas ou do lembrete).
+    /// Abre o tutorial (do menu, do lembrete, do cartão que acompanha).
     Abrir,
+    /// O fim das boas-vindas: o primeiro passo que falta, na tela de verdade, sem abrir a lista.
+    Comecar,
     /// Abre ou fecha um passo na lista.
     Passo(Passo),
     Ir(Passo, Destino),
@@ -228,8 +271,7 @@ pub enum AcaoGuia {
     Testar,
     LerPastas,
     TocarBaixada(i64),
-    PularSpotify(bool),
-    /// "Não preciso agora", "Não quero usar o Soulseek"…: pula o passo, ou desfaz.
+    /// "Não uso celular": pula o passo, ou desfaz.
     Pular(Passo, bool),
     /// A página com o app do celular.
     PaginaDoApp,
@@ -240,6 +282,10 @@ pub enum AcaoGuia {
     Ver(Topico),
     /// Fecha o cartão que acompanha nas outras telas.
     Largar,
+    /// O cartão que acompanha passa ao próximo passo que falta, ali mesmo.
+    Seguir,
+    /// "Entendi" na dica da primeira visita.
+    DicaVista,
     LembreteNao,
 }
 
@@ -270,12 +316,16 @@ pub struct GuiaUi {
     pub fechados: bool,
     /// O passo que a pessoa foi fazer noutra tela.
     pub acompanhando: Option<Passo>,
+    /// A dica da primeira visita à vista: some ao trocar de tela ou no "Entendi".
+    pub dica: Option<Tela>,
+    /// Acabou de sair das boas-vindas: quando o banco responder, o cartão mostra o primeiro passo que falta.
+    pub comecar: bool,
     alvos: &'static [&'static str],
     alvo_desde: Instant,
     /// Onde o alvo foi desenhado (para rolar até ele).
     pub caixa: Rc<Cell<Option<Bounds<Pixels>>>>,
     pub rolar: bool,
-    antes: Option<[bool; 5]>,
+    antes: Option<[bool; Passo::TODOS.len()]>,
     /// Quando o último download terminou, nesta sessão.
     pub chegou: Option<Instant>,
     /// Onde o passo aberto foi desenhado, e se falta rolar a lista até ele.
@@ -306,6 +356,8 @@ impl GuiaUi {
             aberto: None,
             fechados: false,
             acompanhando: None,
+            comecar: false,
+            dica: None,
             alvos: &[],
             alvo_desde: Instant::now(),
             caixa: Rc::default(),
@@ -329,15 +381,14 @@ impl Casca {
         }
         let cfg = self.motor.config();
         let s = &self.slsk;
-        let t = &cfg.soulseek.transferencias;
         let conta = if self.motor.soulseek_tem_senha() {
             cfg.soulseek.usuario.trim().to_owned()
         } else {
             String::new()
         };
+        let bib = &cfg.biblioteca;
         Fatos {
             spotify_trouxe: self.spotify.trouxe(),
-            spotify_pulado: cfg.interface.spotify_dispensado,
             conta,
             sinal: if matches!(s.estado, Estado::Recusado { .. }) || s.conta_ativa == Some(false) {
                 Sinal::Recusada
@@ -346,10 +397,8 @@ impl Casca {
             } else {
                 Sinal::Nenhum
             },
-            tem_pasta: [&t.compartilhadas, &t.so_amigos, &t.de_confianca]
-                .iter()
-                .any(|l| !l.is_empty()),
-            compartilhados: s.compartilhado_lido.then_some(s.compartilhado.2),
+            tem_pasta: !bib.colecao.as_os_str().is_empty() || !bib.pastas.is_empty(),
+            lendo: self.varredura.is_some(),
             do_banco: self.guia.banco.clone().unwrap_or_default(),
             marcas: self.guia.marcas.clone(),
         }
@@ -468,6 +517,12 @@ impl Casca {
         if let Some(m) = f.marcas_novas() {
             self.guia_guardar(m);
         }
+        if std::mem::take(&mut self.guia.comecar) {
+            self.guia.acompanhando = f.proximo();
+            self.mola("guia_acomp", || crate::mola::Mola::de("smooth", 0.0))
+                .saltar_para(0.0);
+            self.alvo("guia_acomp", "smooth", 1.0);
+        }
         let agora = Passo::TODOS.map(|p| f.situacao(p) == Situacao::Feito);
         let Some(antes) = self.guia.antes.replace(agora) else {
             return;
@@ -506,8 +561,10 @@ impl Casca {
         let aberto = self.guia_aberto(&f);
         let i = aberto.and_then(|p| Passo::TODOS.iter().position(|q| *q == p));
         match tecla {
-            "down" => self.guia_abrir_passo(Some(Passo::TODOS[i.map_or(0, |i| (i + 1).min(4))])),
-            "up" => self.guia_abrir_passo(Some(Passo::TODOS[i.map_or(4, |i| i.saturating_sub(1))])),
+            "down" => self.guia_abrir_passo(Some(Passo::TODOS[i.map_or(0, |i| (i + 1).min(Passo::TODOS.len() - 1))])),
+            "up" => self.guia_abrir_passo(Some(
+                Passo::TODOS[i.map_or(Passo::TODOS.len() - 1, |i| i.saturating_sub(1))],
+            )),
             "enter" => {
                 let Some(b) = aberto.and_then(|p| self.guia_botoes(p, &f).into_iter().next()) else {
                     return false;
@@ -520,11 +577,40 @@ impl Casca {
         true
     }
 
+    /// A dica da primeira visita a esta tela: marcada como vista assim que aparece (não volta), e fica até trocar
+    /// de tela ou o "Entendi". Nada por cima das boas-vindas nem do tutorial.
+    pub fn guia_dica_agora(&mut self) -> Option<(&'static str, &'static str)> {
+        if self.guia.dica.is_some_and(|t| t != self.tela) {
+            self.guia.dica = None;
+        }
+        let (chave, icone, texto) = dica_da_tela(self.tela)?;
+        // no meio de uma importação a dica não ajuda e cobriria a prévia numa janela pequena
+        if self.tela == Tela::Spotify && self.spotify.fase() != crate::spotify_ui::Fase::Inicio {
+            return None;
+        }
+        if self.guia.dica == Some(self.tela) {
+            return Some((icone, texto));
+        }
+        if self.boas_vindas.is_some() || self.guia.demo.is_some() || self.guia.marcas.dicas.iter().any(|d| d == chave) {
+            return None;
+        }
+        let mut m = self.guia.marcas.clone();
+        m.dicas.push(chave.to_owned());
+        self.guia_guardar(m);
+        self.guia.dica = Some(self.tela);
+        Some((icone, texto))
+    }
+
     // ------------------------------------------------------------------ destaque
 
     /// Este id é o alvo do passo em andamento?
     pub fn guia_destaca(&self, id: &str) -> bool {
         self.guia.alvos.contains(&id) && self.guia.alvo_desde.elapsed() < DESTAQUE
+    }
+
+    /// Há um alvo aceso nesta tela: o cartão que acompanha encolhe e deixa a tela falar.
+    pub fn guia_destacando(&self) -> bool {
+        !self.guia.alvos.is_empty() && self.guia.alvo_desde.elapsed() < DESTAQUE
     }
 
     pub fn guia_apagar_destaque(&mut self) {
@@ -537,44 +623,34 @@ impl Casca {
     /// O que o app vê agora neste passo.
     pub fn guia_frase(&self, p: Passo, f: &Fatos) -> (TomGuia, String) {
         use TomGuia::*;
-        let sit = f.situacao(p);
         let s = |t: &str| t.to_owned();
         match p {
-            Passo::Spotify => match sit {
-                Situacao::Feito => (Bom, s(tr!("O que você trouxe do Spotify já está aqui."))),
-                Situacao::Pulado => (
-                    Neutro,
-                    s(tr!("Você disse que não usa. Se mudar de ideia, é só voltar aqui.")),
-                ),
-                _ if self.guia.demo.is_none() && self.spotify.previa.is_some() => (
-                    Neutro,
-                    s(tr!(
-                        "O arquivo chegou. Confira o que vem e clique em \"Trazer para o Audiophile\"."
-                    )),
-                ),
+            Passo::Musica => self.guia_frase_musica(f),
+            Passo::Tocar => match f.situacao(p) {
+                Situacao::Feito => (Bom, s(tr!("Já tocou. A sua coleção inteira fica na barra lateral."))),
+                _ if f.situacao(Passo::Musica) != Situacao::Feito => {
+                    (Neutro, s(tr!("Assim que houver música na coleção, é só tocar.")))
+                }
                 _ => (
                     Neutro,
                     s(tr!(
-                        "Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads."
+                        "Toque a primeira. Depois, é só dar dois cliques em qualquer faixa."
                     )),
                 ),
             },
-            Passo::Conta => self.guia_frase_conta(f),
-            Passo::Compartilhar => match (sit, f.compartilhados) {
-                (Situacao::Pulado, _) if f.sem_soulseek() => (
-                    Neutro,
-                    s(tr!(
-                        "Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2."
-                    )),
-                ),
-                (Situacao::Pulado, _) => (
-                    Neutro,
-                    s(tr!("Você deixou para depois. Quando quiser, é só voltar aqui.")),
-                ),
-                (Situacao::Atencao, _) => (
+            Passo::Celular => self.guia_frase_celular(f),
+        }
+    }
+
+    fn guia_frase_musica(&self, f: &Fatos) -> (TomGuia, String) {
+        use TomGuia::*;
+        let s = |t: &str| t.to_owned();
+        match f.situacao(Passo::Musica) {
+            Situacao::Atencao => {
+                return (
                     Atencao,
                     trf!(
-                        "Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.",
+                        "Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.",
                         p = f
                             .do_banco
                             .pasta_sumida
@@ -582,180 +658,93 @@ impl Casca {
                             .map(|p| p.display().to_string())
                             .unwrap_or_default()
                     ),
-                ),
-                (Situacao::Feito, Some(0)) => (
-                    Bom,
-                    s(tr!(
-                        "A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem."
-                    )),
-                ),
-                (Situacao::Feito, Some(n)) => (
-                    Bom,
-                    trf!(
-                        "Você compartilha {a0}.",
-                        a0 = plural(n as usize, tr!("arquivo"), tr!("arquivos"))
-                    ),
-                ),
-                (Situacao::Feito, None) => (Bom, s(tr!("Você já compartilha músicas."))),
-                _ if self.slsk.compartilhado.0 && f.tem_pasta => (Andando, s(tr!("Lendo as pastas compartilhadas…"))),
-                _ if f.tem_pasta => (
-                    Neutro,
-                    s(tr!("A pasta está escolhida. Falta o app ler os arquivos dela.")),
-                ),
-                _ => (
-                    Neutro,
-                    s(tr!(
-                        "Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte)."
-                    )),
-                ),
-            },
-            Passo::Baixar => self.guia_frase_baixar(f),
-            Passo::Celular => self.guia_frase_celular(f),
-        }
-    }
-
-    /// O que dizer enquanto não há de onde baixar.
-    fn guia_sem_fonte() -> &'static str {
-        tr!("Primeiro escolha de onde a música vem, no passo 2.")
-    }
-
-    fn guia_frase_conta(&self, f: &Fatos) -> (TomGuia, String) {
-        use TomGuia::*;
-        let s = |t: &str| t.to_owned();
-        let sit = f.situacao(Passo::Conta);
-        if f.conta.is_empty() && f.do_banco.plugins {
-            return (
-                Bom,
-                s(tr!("Você já tem um plugin que baixa músicas. O Soulseek é opcional.")),
-            );
-        }
-        if f.sem_soulseek() {
-            return (
-                Neutro,
-                s(tr!(
-                    "Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui."
-                )),
-            );
-        }
-        if f.conta.is_empty() {
-            return (
-                Neutro,
-                s(tr!(
-                    "Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha."
-                )),
-            );
-        }
-        match &self.slsk.estado {
-            Estado::Conectando => return (Andando, s(tr!("Entrando na rede…"))),
-            Estado::Recusado { motivo } => {
-                return (
-                    Atencao,
-                    trf!(
-                        "O Soulseek recusou a entrada: {m}",
-                        m = crate::slsk_ui::motivo_login(motivo)
-                    ),
                 );
             }
-            // sem internet, servidor fora: o app tenta de novo sozinho, e a frase diz quando
-            Estado::Esperando { .. } => {
+            Situacao::Feito => {
                 return (
-                    Atencao,
-                    crate::slsk_ui::texto_conexao(&self.slsk.estado, None).0
-                        + ". "
-                        + tr!("Confira a sua internet. O app continua tentando sozinho."),
+                    Bom,
+                    trf!(
+                        "A coleção tem {n}.",
+                        n = plural(f.do_banco.colecao.faixas, tr!("música"), tr!("músicas"))
+                    ),
                 );
-            }
-            Estado::Substituido => {
-                return (Atencao, crate::slsk_ui::aviso_substituido(self.slsk.outro_programa));
-            }
-            Estado::SemPorta { erro } => {
-                return (Atencao, crate::slsk_ui::aviso_sem_porta(self.slsk.outro_programa, erro));
             }
             _ => {}
         }
-        if matches!(self.slsk.teste, TesteBusca::Andando(_)) {
-            return (Andando, s(tr!("Perguntando à rede: pode levar até 30 segundos.")));
+        if f.lendo {
+            return (Andando, s(tr!("Lendo a pasta…")));
         }
-        match sit {
-            Situacao::Feito => (Bom, s(tr!("A rede respondeu às suas buscas."))),
-            Situacao::Atencao if f.sinal == Sinal::Recusada => (
-                Atencao,
-                s(tr!(
-                    "O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias."
-                )),
-            ),
-            Situacao::Atencao => (
-                Atencao,
-                s(tr!(
-                    "A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando."
-                )),
-            ),
-            _ if self.slsk.conectado() => (
-                Neutro,
-                s(tr!("A conta entrou. Falta ver se a rede responde às buscas.")),
-            ),
-            _ => (
-                Neutro,
-                s(tr!("A conta está guardada. Falta conectar e ver se a rede responde.")),
-            ),
+        if !f.tem_fonte() {
+            return if f.tem_pasta {
+                (
+                    Neutro,
+                    s(tr!(
+                        "A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek."
+                    )),
+                )
+            } else {
+                (
+                    Neutro,
+                    s(tr!(
+                        "Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin."
+                    )),
+                )
+            };
         }
-    }
-
-    fn guia_frase_baixar(&self, f: &Fatos) -> (TomGuia, String) {
-        use TomGuia::*;
-        let s = |t: &str| t.to_owned();
-        if f.situacao(Passo::Baixar) == Situacao::Pulado && f.sem_fonte() {
-            return (Neutro, s(Self::guia_sem_fonte()));
-        }
-        if f.situacao(Passo::Baixar) == Situacao::Pulado {
-            return (
-                Neutro,
-                s(tr!(
-                    "Você disse que não precisa agora. Quando quiser, é só voltar aqui."
-                )),
-            );
+        // há de onde baixar: o caminho do primeiro download
+        if !f.conta.is_empty() && !f.do_banco.plugins {
+            match &self.slsk.estado {
+                Estado::Conectando => return (Andando, s(tr!("Entrando no Soulseek…"))),
+                Estado::Recusado { motivo } => {
+                    return (
+                        Atencao,
+                        trf!(
+                            "O Soulseek recusou a entrada: {m}",
+                            m = crate::slsk_ui::motivo_login(motivo)
+                        ),
+                    );
+                }
+                // sem internet, servidor fora: o app tenta de novo sozinho, e a frase diz quando
+                Estado::Esperando { .. } => {
+                    return (
+                        Atencao,
+                        crate::slsk_ui::texto_conexao(&self.slsk.estado, None).0
+                            + ". "
+                            + tr!("Confira a sua internet. O app continua tentando sozinho."),
+                    );
+                }
+                Estado::Substituido => {
+                    return (Atencao, crate::slsk_ui::aviso_substituido(self.slsk.outro_programa));
+                }
+                Estado::SemPorta { erro } => {
+                    return (Atencao, crate::slsk_ui::aviso_sem_porta(self.slsk.outro_programa, erro));
+                }
+                _ => {}
+            }
         }
         match self.guia_estagio(f) {
-            Estagio::Tocou => (Bom, s(tr!("Uma música baixada pelo app já tocou."))),
             Estagio::SemEsteira => (
                 Neutro,
-                s(tr!(
-                    "Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção."
-                )),
+                s(tr!("Ligue a Esteira: é ela que põe na coleção o que você baixar.")),
             ),
-            Estagio::SemConta if f.conta.is_empty() => (Neutro, s(Self::guia_sem_fonte())),
-            Estagio::SemConta if matches!(self.slsk.estado, Estado::Conectando) => {
-                (Andando, s(tr!("Entrando na rede…")))
-            }
-            Estagio::SemConta => (
-                Atencao,
-                s(tr!("O Soulseek está desconectado. Conecte para poder buscar.")),
-            ),
-            Estagio::Chegou => (
-                Andando,
-                s(tr!(
-                    "Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo."
-                )),
-            ),
-            Estagio::Pedir => (
-                Neutro,
-                s(tr!(
-                    "Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça."
-                )),
-            ),
+            Estagio::SemConta => (Atencao, s(tr!("O Soulseek está desconectado. Conecte para buscar."))),
             Estagio::Baixando => (
                 Andando,
                 s(tr!("Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.")),
+            ),
+            Estagio::Chegou => (
+                Andando,
+                s(tr!("Chegou! A Esteira espera uns 2 minutos e então põe na coleção.")),
             ),
             Estagio::Arrumando => (Andando, s(tr!("Chegou. A Esteira está arrumando."))),
             Estagio::Parado => (
                 Atencao,
                 s(tr!("Um pedido parou e precisa de você: veja o motivo na Esteira.")),
             ),
-            Estagio::Pronta => (
+            Estagio::Pronta | Estagio::Pedir => (
                 Neutro,
                 s(tr!(
-                    "Já está na sua coleção. Ouça: o passo se marca na metade da música."
+                    "Busque uma música e baixe um resultado. Ela entra na coleção sozinha."
                 )),
             ),
         }
@@ -764,16 +753,8 @@ impl Casca {
     fn guia_frase_celular(&self, f: &Fatos) -> (TomGuia, String) {
         use TomGuia::*;
         let s = |t: &str| t.to_owned();
-        if f.situacao(Passo::Celular) == Situacao::Feito {
-            return (Bom, s(tr!("O celular já terminou uma sincronização.")));
-        }
         if f.situacao(Passo::Celular) == Situacao::Pulado {
-            return (
-                Neutro,
-                s(tr!(
-                    "Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui."
-                )),
-            );
+            return (Neutro, s(tr!("Você disse que não usa o celular com o app.")));
         }
         if self.guia.demo.is_none()
             && self
@@ -787,7 +768,15 @@ impl Casca {
                 s(tr!("Um aparelho está pedindo para entrar. Confira o nome e permita.")),
             );
         }
-        if f.do_banco.pareados == 0 && self.tela == Tela::Aparelhos && !self.motor.config().rede.ligada {
+        if f.do_banco.pareados > 0 {
+            return (
+                Bom,
+                s(tr!(
+                    "Pareado. No celular, toque em qualquer música: ela vem do PC na hora."
+                )),
+            );
+        }
+        if self.tela == Tela::Aparelhos && !self.motor.config().rede.ligada {
             return (
                 Neutro,
                 s(tr!(
@@ -795,45 +784,17 @@ impl Casca {
                 )),
             );
         }
-        if f.do_banco.pareados == 0 {
-            return (
-                Neutro,
-                s(tr!(
-                    "No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui."
-                )),
-            );
-        }
-        let (vao, la) = self
-            .aparelhos
-            .andamento
-            .values()
-            .fold((0, 0), |(v, l), a| (v + a.musicas, l + a.musicas_no_aparelho));
-        if vao == 0 {
-            return (
-                Neutro,
-                s(tr!(
-                    "Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização."
-                )),
-            );
-        }
-        if la > 0 && la < vao {
-            return (
-                Andando,
-                trf!("Mandando para o celular: {la} de {vao} músicas.", la = la, vao = vao),
-            );
-        }
         (
             Neutro,
-            s(tr!("Pareado. Agora, no celular, toque em Sincronizar agora.")),
+            s(tr!(
+                "Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar."
+            )),
         )
     }
 
-    /// Onde está o primeiro download, do pedido até tocar.
+    /// Onde está o primeiro download, do pedido até chegar à coleção.
     pub fn guia_estagio(&self, f: &Fatos) -> Estagio {
         use core_pipeline::estados::Estado as E;
-        if f.situacao(Passo::Baixar) == Situacao::Feito {
-            return Estagio::Tocou;
-        }
         if f.do_banco.baixadas.uma.is_some() {
             return Estagio::Pronta;
         }
@@ -878,179 +839,82 @@ impl Casca {
         Estagio::Pedir
     }
 
-    /// O que dá para fazer neste passo agora; o primeiro é o principal.
+    /// O que dá para fazer neste passo agora; o primeiro é o principal. Nunca vazio enquanto falta algo: sempre há
+    /// um próximo passo claro (sem pasta, sem conta, sem plugin ou sem internet).
     pub fn guia_botoes(&self, p: Passo, f: &Fatos) -> Vec<BotaoGuia> {
         let b = |icone, rotulo, acao| BotaoGuia {
             icone,
             rotulo,
             acao: Acao::Guia(acao),
         };
+        let pasta = |rotulo| BotaoGuia {
+            icone: "folder-open",
+            rotulo,
+            acao: Acao::Config(AcaoConfig::EscolherColecao),
+        };
         let sit = f.situacao(p);
         match p {
-            Passo::Spotify => {
-                let ir = AcaoGuia::Ir(p, Destino::Spotify);
-                match sit {
-                    Situacao::Feito => vec![b("heart", tr!("Ver o que veio"), ir)],
-                    Situacao::Pulado => vec![b("inbox", tr!("Trazer do Spotify"), ir)],
-                    _ => vec![
-                        b("inbox", tr!("Trazer do Spotify"), ir),
-                        b("x", tr!("Não uso o Spotify"), AcaoGuia::PularSpotify(true)),
-                    ],
+            Passo::Musica => {
+                if sit == Situacao::Atencao {
+                    return vec![
+                        b("refresh-cw", tr!("Ler de novo"), AcaoGuia::LerPastas),
+                        pasta(tr!("Escolher outra")),
+                    ];
                 }
-            }
-            Passo::Conta if f.conta.is_empty() => {
-                let mut v = vec![
-                    b("plug", tr!("Instalar um plugin"), AcaoGuia::Ir(p, Destino::Plugins)),
-                    b("radio", tr!("Usar o Soulseek"), AcaoGuia::Ir(p, Destino::Conta)),
-                ];
-                if sit == Situacao::Falta {
-                    v.push(b("x", tr!("Não quero baixar músicas"), AcaoGuia::Pular(p, true)));
+                if sit == Situacao::Feito || f.lendo {
+                    return vec![pasta(tr!("Trocar a pasta"))];
                 }
-                v
-            }
-            Passo::Conta => {
-                let testar = b("refresh-cw", tr!("Testar a busca"), AcaoGuia::Testar);
+                let plugin = b("plug", tr!("Instalar um plugin"), AcaoGuia::Ir(p, Destino::Plugins));
+                let soulseek = b("radio", tr!("Usar o Soulseek"), AcaoGuia::Ir(p, Destino::Conta));
+                let spotify = b("inbox", tr!("Trazer do Spotify"), AcaoGuia::Ir(p, Destino::Spotify));
+                if !f.tem_fonte() {
+                    // a pasta já foi perguntada nas boas-vindas: quem pulou provavelmente não tem música
+                    let mut v = vec![soulseek, plugin];
+                    if !f.tem_pasta {
+                        v.push(pasta(tr!("Escolher a pasta")));
+                    }
+                    v.push(spotify);
+                    return v;
+                }
+                let onde = if f.do_banco.plugins {
+                    Destino::Musicas
+                } else {
+                    Destino::Buscar
+                };
+                let buscar = b("search", tr!("Buscar uma música"), AcaoGuia::Ir(p, onde));
+                let esteira = |r| b("workflow", r, AcaoGuia::Ir(p, Destino::Esteira));
                 let entrar = |rotulo| BotaoGuia {
                     icone: "pencil",
                     rotulo,
                     acao: Acao::Slsk(AcaoSlsk::Entrar),
                 };
-                // com o servidor fora, a pessoa pode seguir sem este passo
-                let mut fim = Vec::new();
-                if !sit.resolvido() {
-                    fim.push(b("x", tr!("Agora não"), AcaoGuia::Pular(p, true)));
-                }
-                let com = |mut v: Vec<BotaoGuia>| {
-                    v.extend(fim);
-                    v
-                };
-                match &self.slsk.estado {
-                    Estado::Recusado { .. } => return com(vec![entrar(tr!("Corrigir a conta"))]),
-                    Estado::Conectando => return com(vec![entrar(tr!("Trocar de conta"))]),
-                    Estado::Esperando { .. } | Estado::Substituido | Estado::SemPorta { .. } => {
-                        return com(vec![
-                            b("refresh-cw", tr!("Tentar agora"), AcaoGuia::Testar),
-                            entrar(tr!("Trocar de conta")),
-                        ]);
-                    }
-                    _ => {}
-                }
-                if matches!(self.slsk.teste, TesteBusca::Andando(_)) {
-                    return Vec::new();
-                }
-                if sit == Situacao::Atencao {
-                    return com(vec![
-                        BotaoGuia {
-                            icone: "activity",
-                            rotulo: tr!("Ver o que atrapalha"),
-                            acao: Acao::Slsk(AcaoSlsk::VerRede),
-                        },
-                        testar,
-                    ]);
-                }
-                com(vec![testar])
-            }
-            Passo::Compartilhar => {
-                let ir = AcaoGuia::Ir(p, Destino::Compartilhar);
-                if f.sem_soulseek() {
-                    return vec![b(
-                        "radio",
-                        tr!("Usar o Soulseek"),
-                        AcaoGuia::Ir(Passo::Conta, Destino::Conta),
-                    )];
-                }
-                // a pasta da coleção já sai compartilhada; quem tem pastas separadas escolhe a de compartilhar
-                let bib = self.motor.config().biblioteca;
-                let da_colecao = !bib.colecao.as_os_str().is_empty() || bib.pastas.is_empty();
-                let escolher = |rotulo| {
-                    if da_colecao {
-                        BotaoGuia {
-                            icone: "folder-plus",
-                            rotulo,
-                            acao: Acao::Config(AcaoConfig::EscolherColecao),
+                if !f.conta.is_empty() && !f.do_banco.plugins {
+                    match &self.slsk.estado {
+                        Estado::Recusado { .. } => return vec![entrar(tr!("Corrigir a conta")), plugin],
+                        Estado::Conectando => return vec![entrar(tr!("Trocar de conta"))],
+                        Estado::Esperando { .. } | Estado::Substituido | Estado::SemPorta { .. } => {
+                            return vec![b("refresh-cw", tr!("Tentar agora"), AcaoGuia::Testar), plugin];
                         }
-                    } else {
-                        b("folder-plus", rotulo, ir.clone())
-                    }
-                };
-                let depois = || b("x", tr!("Agora não"), AcaoGuia::Pular(p, true));
-                match sit {
-                    Situacao::Feito => vec![b("folder-open", tr!("Ver a pasta"), ir)],
-                    Situacao::Atencao => vec![
-                        escolher(tr!("Escolher outra")),
-                        b("refresh-cw", tr!("Ler de novo"), AcaoGuia::LerPastas),
-                        depois(),
-                    ],
-                    _ if f.tem_pasta => vec![
-                        b("refresh-cw", tr!("Ler de novo"), AcaoGuia::LerPastas),
-                        escolher(tr!("Escolher outra")),
-                        depois(),
-                    ],
-                    _ => {
-                        let mut v = vec![escolher(if da_colecao {
-                            tr!("Escolher a pasta da coleção")
-                        } else {
-                            tr!("Escolher uma pasta")
-                        })];
-                        if sit == Situacao::Falta {
-                            v.push(depois());
-                        }
-                        v
+                        _ => {}
                     }
                 }
-            }
-            Passo::Baixar => {
-                let esteira = |r| b("workflow", r, AcaoGuia::Ir(p, Destino::Esteira));
-                // quem tem plugin de baixar procura por ele
-                let nos_plugins = f.do_banco.plugins;
-                let onde = if nos_plugins { Destino::Musicas } else { Destino::Buscar };
-                let buscar = |r| b("search", r, AcaoGuia::Ir(p, onde));
-                let pular = b("x", tr!("Não preciso agora"), AcaoGuia::Pular(p, true));
-                let fonte = || {
-                    vec![
-                        b(
-                            "plug",
-                            tr!("Instalar um plugin"),
-                            AcaoGuia::Ir(Passo::Conta, Destino::Plugins),
-                        ),
-                        b(
-                            "radio",
-                            tr!("Usar o Soulseek"),
-                            AcaoGuia::Ir(Passo::Conta, Destino::Conta),
-                        ),
-                    ]
-                };
-                if f.sem_fonte() {
-                    return fonte();
-                }
-                if sit == Situacao::Pulado {
-                    return vec![buscar(tr!("Buscar uma música"))];
-                }
-                let mut v = match self.guia_estagio(f) {
-                    Estagio::Tocou => return vec![buscar(tr!("Buscar uma música"))],
-                    Estagio::SemConta if f.conta.is_empty() => fonte(),
-                    Estagio::SemConta if matches!(self.slsk.estado, Estado::Conectando) => Vec::new(),
-                    Estagio::SemConta => vec![b("plug", tr!("Conectar"), AcaoGuia::Testar)],
-                    Estagio::Pedir if nos_plugins => vec![buscar(tr!("Buscar uma música"))],
-                    Estagio::Pedir => vec![
-                        buscar(tr!("Buscar uma música")),
-                        b("sparkles", tr!("Buscar a sugestão"), AcaoGuia::Sugestao),
-                    ],
+                match self.guia_estagio(f) {
                     Estagio::SemEsteira => vec![esteira(tr!("Ligar a Esteira"))],
-                    Estagio::Pronta => {
-                        let mut v = Vec::new();
-                        if let Some(id) = f.do_banco.baixadas.uma {
-                            v.push(b("play", tr!("Tocar agora"), AcaoGuia::TocarBaixada(id)));
-                        }
-                        v.push(esteira(tr!("Ver na Esteira")));
-                        v
+                    Estagio::SemConta => vec![b("plug", tr!("Conectar"), AcaoGuia::Testar), plugin],
+                    Estagio::Pedir | Estagio::Pronta if f.do_banco.plugins => vec![buscar, spotify],
+                    Estagio::Pedir | Estagio::Pronta => {
+                        vec![buscar, b("sparkles", tr!("Buscar a sugestão"), AcaoGuia::Sugestao)]
                     }
-                    Estagio::Parado => vec![esteira(tr!("Ver na Esteira")), buscar(tr!("Buscar outra"))],
+                    Estagio::Parado => vec![esteira(tr!("Ver na Esteira")), buscar],
                     _ => vec![esteira(tr!("Ver na Esteira"))],
-                };
-                v.push(pular);
-                v
+                }
             }
+            Passo::Tocar => match f.do_banco.baixadas.uma.or(f.do_banco.colecao.uma) {
+                Some(id) if sit != Situacao::Feito => {
+                    vec![b("play", tr!("Tocar agora"), AcaoGuia::TocarBaixada(id))]
+                }
+                _ => Vec::new(),
+            },
             Passo::Celular => {
                 let mut v = vec![b(
                     "smartphone",
@@ -1061,10 +925,8 @@ impl Casca {
                     },
                     AcaoGuia::Ir(p, Destino::Aparelhos),
                 )];
-                if !sit.resolvido() && f.do_banco.pareados == 0 {
-                    v.push(b("download", tr!("Baixar o app"), AcaoGuia::PaginaDoApp));
-                }
                 if !sit.resolvido() {
+                    v.push(b("download", tr!("Baixar o app"), AcaoGuia::PaginaDoApp));
                     v.push(b("x", tr!("Não uso celular"), AcaoGuia::Pular(p, true)));
                 }
                 v
@@ -1081,6 +943,15 @@ impl Casca {
                     self.passo_boas_vindas(None);
                 }
                 self.guia_abrir(window, cx);
+            }
+            AcaoGuia::Comecar => {
+                if self.boas_vindas.is_some() && !self.boas_vindas_fechando {
+                    self.passo_boas_vindas(None);
+                }
+                self.guia.sujo = true;
+                self.guia.comecar = true;
+                self.guia_reler(cx);
+                self.guia_ao_mostrar(cx);
             }
             AcaoGuia::LembreteNao => self.guia.lembrete = false,
             AcaoGuia::Passo(p) => {
@@ -1109,12 +980,17 @@ impl Casca {
                     self.executar_slsk(&AcaoSlsk::Reescanear, window, cx);
                 }
             }
-            AcaoGuia::TocarBaixada(id) => self.executar(&Acao::TocarFaixa(*id), window, cx),
-            AcaoGuia::PularSpotify(sim) => {
-                let sim = *sim;
-                let _ = self.motor.mudar_config(|c| c.interface.spotify_dispensado = sim);
-                let depois = self.guia_fatos().proximo_depois(Passo::Spotify);
-                self.guia_abrir_passo(depois);
+            AcaoGuia::TocarBaixada(id) => {
+                self.executar(&Acao::TocarFaixa(*id), window, cx);
+                // tocou pelo tutorial: o passo fecha na hora, sem esperar o banco
+                if !self.guia.marcas.ouviu {
+                    let m = Marcas {
+                        ouviu: true,
+                        ..self.guia.marcas.clone()
+                    };
+                    self.guia_guardar(m);
+                    self.guia_conferir();
+                }
             }
             AcaoGuia::Pular(p, sim) => {
                 self.guia_pular(*p, *sim);
@@ -1123,7 +999,7 @@ impl Casca {
             }
             AcaoGuia::PaginaDoApp => cx.open_url(PAGINA_DO_APP),
             AcaoGuia::Sugestao => {
-                self.guia_levar(Passo::Baixar, Destino::Buscar, window, cx);
+                self.guia_levar(Passo::Musica, Destino::Buscar, window, cx);
                 self.slsk
                     .campo_busca
                     .update(cx, |s, cx| s.set_value(SUGESTAO, window, cx));
@@ -1136,6 +1012,15 @@ impl Casca {
                 self.alvo("guia_topico", "smooth", 1.0);
             }
             AcaoGuia::Ver(t) => self.abrir_dialogo_simples(Dialogo::Ajuda(*t)),
+            AcaoGuia::DicaVista => self.guia.dica = None,
+            AcaoGuia::Seguir => {
+                let f = self.guia_fatos();
+                self.guia.acompanhando = self.guia.acompanhando.and_then(|p| f.proximo_depois(p));
+                self.guia_apagar_destaque();
+                self.mola("guia_acomp", || crate::mola::Mola::de("smooth", 0.0))
+                    .saltar_para(0.0);
+                self.alvo("guia_acomp", "smooth", 1.0);
+            }
             AcaoGuia::Largar => {
                 self.guia.acompanhando = None;
                 self.guia_apagar_destaque();
@@ -1144,20 +1029,16 @@ impl Casca {
         cx.notify();
     }
 
-    /// Marca (ou desmarca) um passo como "não é para mim, ou não agora".
+    /// Marca (ou desmarca) um passo como "não é para mim". Só o celular se pula: os outros levam à música.
     pub fn guia_pular(&mut self, p: Passo, sim: bool) {
-        let mut m = self.guia.marcas.clone();
-        match p {
-            Passo::Conta => m.conta_pulada = sim,
-            Passo::Compartilhar => m.compartilhar_pulado = sim,
-            Passo::Baixar => m.baixar_pulado = sim,
-            Passo::Celular => m.celular_pulado = sim,
-            // o do Spotify mora na configuração (o cartão das Playlists também olha para ele)
-            Passo::Spotify => {}
+        if p != Passo::Celular || self.guia.marcas.celular_pulado == sim {
+            return;
         }
-        if m != self.guia.marcas {
-            self.guia_guardar(m);
-        }
+        let m = Marcas {
+            celular_pulado: sim,
+            ..self.guia.marcas.clone()
+        };
+        self.guia_guardar(m);
     }
 
     fn guia_abrir(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -1203,7 +1084,11 @@ impl Casca {
         self.guia.acompanhando = (!ja).then_some(p);
         match d {
             Destino::Spotify => self.ir_pela_aba(Tela::Spotify, window, cx),
-            Destino::Conta => self.ir_pela_aba(Tela::Soulseek, window, cx),
+            // a entrada fica na aba Buscar: quem deixou outra aba aberta não acharia o botão
+            Destino::Conta => {
+                self.ir_pela_aba(Tela::Soulseek, window, cx);
+                self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
+            }
             Destino::Plugins => {
                 self.ir_pela_aba(Tela::Config, window, cx);
                 self.executar(&Acao::Config(AcaoConfig::Secao(Secao::Plugins)), window, cx);
@@ -1217,24 +1102,14 @@ impl Casca {
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
                 self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
             }
-            Destino::Compartilhar => {
-                // sem o cliente de pé, a pasta escolhida não seria lida
-                self.slsk_ligar(cx);
-                self.ir_pela_aba(Tela::Config, window, cx);
-                self.executar(&Acao::Config(AcaoConfig::Secao(Secao::Soulseek)), window, cx);
-            }
             Destino::Esteira => self.ir_pela_aba(Tela::Esteira, window, cx),
             Destino::Aparelhos => self.ir_pela_aba(Tela::Aparelhos, window, cx),
         }
-        // um passo já feito não precisa de seta; a pasta fica no meio das configurações, então sempre se mostra
-        self.guia.alvos = if ja && d != Destino::Compartilhar {
-            &[]
-        } else {
-            d.alvos()
-        };
+        // um passo já feito não precisa de seta; o botão de instalar plugin fica no meio das configurações
+        self.guia.alvos = if ja { &[] } else { d.alvos() };
         self.guia.alvo_desde = Instant::now();
         self.guia.caixa.set(None);
-        self.guia.rolar = d == Destino::Compartilhar;
+        self.guia.rolar = d == Destino::Plugins;
         self.mola("guia_acomp", || crate::mola::Mola::de("smooth", 0.0))
             .saltar_para(0.0);
         self.alvo("guia_acomp", "smooth", 1.0);
@@ -1264,45 +1139,33 @@ impl Casca {
 
     /// Estados prontos para as capturas (`--abrir guia…`), sem nada real.
     pub fn guia_demo(&mut self, qual: &str) {
-        let mut f = Fatos {
-            conta: "ouvinte_exemplo".into(),
-            ..Default::default()
+        let mut f = Fatos::default();
+        let com_musica = |f: &mut Fatos| {
+            f.tem_pasta = true;
+            f.do_banco.colecao = core_store::guia::Colecao {
+                faixas: 214,
+                uma: Some(1),
+                tocou: false,
+            };
         };
         self.tela = Tela::Guia;
         match qual {
-            "guia_plugin" => {
-                f.conta.clear();
-                f.spotify_pulado = true;
-                f.do_banco.plugins = true;
-            }
-            "guia_fonte" => {
-                f.conta.clear();
-                f.spotify_pulado = true;
-            }
+            "guia_plugin" => f.do_banco.plugins = true,
             "guia_conta" => {
-                f.spotify_pulado = true;
-                f.sinal = Sinal::SemResposta;
-            }
-            "guia_baixar" | "guia_acomp" => {
-                f.spotify_trouxe = true;
+                f.conta = "ouvinte_exemplo".into();
                 f.marcas.respondeu_para = f.conta.clone();
-                f.compartilhados = Some(214);
-                f.do_banco.baixadas.pedidos = 1;
-                f.do_banco.baixadas.uma = Some(1);
             }
-            "guia_celular" => {
-                f.spotify_trouxe = true;
-                f.marcas.respondeu_para = f.conta.clone();
-                f.compartilhados = Some(214);
-                f.marcas.tocou = true;
+            "guia_vazio" => f.tem_pasta = true,
+            "guia_tocar" | "guia_acomp" => com_musica(&mut f),
+            "guia_celular" | "guia_alvo_celular" => {
+                com_musica(&mut f);
+                f.marcas.ouviu = true;
             }
-            "guia_pronto" => {
-                f.spotify_pulado = true;
-                f.marcas.respondeu_para = f.conta.clone();
-                f.compartilhados = Some(214);
-                f.marcas.tocou = true;
+            "guia_pronto" | "guia_pareado" => {
+                com_musica(&mut f);
+                f.marcas.ouviu = true;
                 f.do_banco.pareados = 1;
-                f.do_banco.sincronizados = 1;
+                f.do_banco.sincronizados = usize::from(qual == "guia_pronto");
             }
             "guia_ajuda" => {
                 self.guia.topico = Some(Topico::Equivalencias);
@@ -1310,41 +1173,25 @@ impl Casca {
                     .rolagem
                     .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-420.0)));
             }
-            "guia_pareado" => {
-                f.spotify_trouxe = true;
-                f.marcas.respondeu_para = f.conta.clone();
-                f.compartilhados = Some(214);
-                f.marcas.tocou = true;
-                f.do_banco.pareados = 1;
-            }
-            // quem chega sem nada: sem Spotify, a pasta da coleção vazia, sem celular
-            "guia_vazio" | "guia_vazio_celular" => {
-                f.spotify_pulado = true;
-                f.marcas.respondeu_para = f.conta.clone();
-                f.tem_pasta = true;
-                f.compartilhados = Some(0);
-                f.marcas.baixar_pulado = qual == "guia_vazio_celular";
-            }
             "guia_lembrete" => {
                 self.guia.lembrete = true;
                 self.tela = Tela::Inicio;
             }
-            _ => f.conta.clear(),
+            _ => {}
         }
         let acompanhar = match qual {
-            "guia_acomp" => Some((Passo::Baixar, Destino::Buscar, Tela::Soulseek)),
-            "guia_alvo" => Some((Passo::Conta, Destino::Conta, Tela::Soulseek)),
-            "guia_alvo_pasta" => Some((Passo::Compartilhar, Destino::Compartilhar, Tela::Config)),
-            "guia_alvo_esteira" => Some((Passo::Baixar, Destino::Esteira, Tela::Esteira)),
-            "guia_alvo_celular" => Some((Passo::Celular, Destino::Aparelhos, Tela::Aparelhos)),
+            "guia_acomp" => Some((Passo::Tocar, None, Tela::Inicio)),
+            "guia_alvo" => Some((Passo::Musica, Some(Destino::Conta), Tela::Soulseek)),
+            "guia_alvo_plugin" => Some((Passo::Musica, Some(Destino::Plugins), Tela::Config)),
+            "guia_alvo_celular" => Some((Passo::Celular, Some(Destino::Aparelhos), Tela::Aparelhos)),
             _ => None,
         };
         if let Some((p, d, tela)) = acompanhar {
             self.guia.acompanhando = Some(p);
             self.tela = tela;
-            self.guia.alvos = d.alvos();
+            self.guia.alvos = d.map_or(&[], Destino::alvos);
             self.guia.alvo_desde = Instant::now();
-            self.guia.rolar = d == Destino::Compartilhar;
+            self.guia.rolar = d == Some(Destino::Plugins);
             self.mola("guia_acomp", || crate::mola::Mola::de("smooth", 1.0));
         }
         self.guia.banco = Some(f.do_banco.clone());
@@ -1365,18 +1212,16 @@ pub enum Estagio {
     /// Um pedido espera a pessoa (ou falhou).
     Parado,
     Pronta,
-    Tocou,
 }
 
 impl Estagio {
-    /// Em que trecho do caminho (0 pedir, 1 baixar, 2 arrumar, 3 tocar, 4 tudo feito).
+    /// Em que trecho do caminho (0 pedir, 1 baixar, 2 arrumar, 3 tocar).
     pub fn trecho(self) -> usize {
         match self {
             Estagio::SemEsteira | Estagio::SemConta | Estagio::Pedir => 0,
             Estagio::Baixando | Estagio::Parado => 1,
             Estagio::Chegou | Estagio::Arrumando => 2,
             Estagio::Pronta => 3,
-            Estagio::Tocou => 4,
         }
     }
 }

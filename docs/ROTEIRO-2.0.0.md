@@ -1,4 +1,6 @@
-# Testar a prévia da 2.0 (uns 20 minutos, e um passeio)
+# Testar a 2.x no celular de verdade (uns 20 minutos, e um passeio)
+
+Escrito para a prévia da 2.0 e ainda não feito. Vale para a 2.3.0, que é a publicada.
 
 Atualize o PC primeiro e depois o celular. Os dois copiam a biblioteca antes de mudar qualquer coisa.
 

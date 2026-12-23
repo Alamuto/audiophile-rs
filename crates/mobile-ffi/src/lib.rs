@@ -481,6 +481,24 @@ pub fn pc_pareado(pasta: String) -> Option<PcInfo> {
     })
 }
 
+/// O que um link de pareamento diz, para a pessoa conferir antes (o nome é o que o link quis pôr).
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct ConviteInfo {
+    pub chave: String,
+    pub nome: String,
+    pub codigo: String,
+}
+
+/// Lê o link do QR sem falar com ninguém nem mudar o pareamento de agora.
+#[uniffi::export]
+pub fn ler_convite(link: String) -> Option<ConviteInfo> {
+    sync::pareamento::Convite::ler(&link).map(|c| ConviteInfo {
+        chave: c.pc,
+        nome: c.nome,
+        codigo: c.codigo,
+    })
+}
+
 /// Esquece o PC (para parear com outro).
 #[uniffi::export]
 pub fn esquecer_pc(pasta: String) -> bool {

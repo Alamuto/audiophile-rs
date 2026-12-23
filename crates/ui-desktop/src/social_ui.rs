@@ -354,7 +354,7 @@ impl Casca {
     }
 
     fn nosso_nome(&self) -> String {
-        self.motor.config().soulseek.usuario
+        self.motor.config().soulseek.usuario.clone()
     }
 
     /// A conversa privada está na frente do usuário (não conta como não lida).
@@ -451,7 +451,7 @@ impl Casca {
                 let vendo = self.vendo_sala(&sala);
                 let fim = Social::no_fim(&self.social.rolagem_sala);
                 let nossa = usuario == nosso;
-                let n = self.motor.config().soulseek.notificacoes;
+                let n = self.motor.config().soulseek.notificacoes.clone();
                 if let Some(s) = self.social.sala(&sala) {
                     empurrar(
                         &mut s.mensagens,
@@ -549,7 +549,7 @@ impl Casca {
                     self.social.descer = true;
                 }
                 self.social.chegou = Some(Instant::now());
-                let n = self.motor.config().soulseek.notificacoes;
+                let n = self.motor.config().soulseek.notificacoes.clone();
                 if !nossa
                     && (!vendo || self.janela_fora())
                     && nova
@@ -621,6 +621,7 @@ impl Casca {
                     .config()
                     .soulseek
                     .amigos
+                    .clone()
                     .into_iter()
                     .find(|a| a.nome == usuario);
                 if let (Some(a), Some(antes)) = (amigo, antes)
@@ -730,7 +731,15 @@ impl Casca {
     }
 
     fn mudar_amigo(&mut self, nome: &str, f: impl FnOnce(&mut Amigo)) {
-        if let Some(mut a) = self.motor.config().soulseek.amigos.into_iter().find(|a| a.nome == nome) {
+        if let Some(mut a) = self
+            .motor
+            .config()
+            .soulseek
+            .amigos
+            .clone()
+            .into_iter()
+            .find(|a| a.nome == nome)
+        {
             f(&mut a);
             self.social_pedir(PedidoSocial::MudarAmigo(a));
         }
@@ -981,6 +990,7 @@ impl Casca {
                     .config()
                     .soulseek
                     .amigos
+                    .clone()
                     .into_iter()
                     .find(|a| a.nome == *n)
                     .map(|a| a.nota)

@@ -14,6 +14,29 @@ const IGUAL_MS: u64 = 3_000;
 const PARECIDA_MS: u64 = 30_000;
 const MAX_CANDIDATOS: usize = 4;
 
+/// Quanto a duração pode variar e ainda ser a mesma gravação.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Folga {
+    /// até aqui pode ser a mesma, e quem decide é a pessoa
+    pub parecida_ms: u64,
+    /// uma só candidata do mesmo artista e mesmo título, até aqui mais longa, vale como certa (o clipe tem
+    /// introdução e final); 0: nunca
+    pub unica_mais_longa_ms: u64,
+}
+
+impl Folga {
+    /// O arquivo do Spotify diz a duração da faixa.
+    pub const FAIXA: Folga = Folga {
+        parecida_ms: PARECIDA_MS,
+        unica_mais_longa_ms: 0,
+    };
+    /// A duração de um clipe: introdução, final, cenas sem música.
+    pub const VIDEO: Folga = Folga {
+        parecida_ms: 10 * 60_000,
+        unica_mais_longa_ms: 45_000,
+    };
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Veredito {
     /// índice em `Colecao::faixas`
@@ -292,6 +315,10 @@ impl<'a> Indice<'a> {
     }
 
     pub fn faixa(&self, alvo: &FaixaSpotify) -> Veredito {
+        self.faixa_com(alvo, Folga::FAIXA)
+    }
+
+    pub fn faixa_com(&self, alvo: &FaixaSpotify, folga: Folga) -> Veredito {
         if let Some(v) = self.por_isrc.get(&alvo.isrc).filter(|_| !alvo.isrc.is_empty()) {
             return Veredito::Tem(self.melhor(v, alvo));
         }
@@ -301,13 +328,16 @@ impl<'a> Indice<'a> {
             let d = self.col.faixas[i].duracao_ms;
             (d > 0 && alvo.duracao_ms > 0).then(|| d.abs_diff(alvo.duracao_ms))
         };
-        let (mut certas, mut talvez) = (Vec::new(), Vec::new());
+        let (mut certas, mut talvez, mut quase) = (Vec::new(), Vec::new(), Vec::new());
         for i in self.do_artista(&alvo.artistas) {
             let f = &self.faixas[i];
             if f.base == base && f.versoes == versoes {
                 match dif(i) {
                     Some(d) if d <= IGUAL_MS => certas.push(i),
-                    Some(d) if d <= PARECIDA_MS => talvez.push(i),
+                    Some(d) if d <= folga.unica_mais_longa_ms && alvo.duracao_ms > self.col.faixas[i].duracao_ms => {
+                        quase.push(i)
+                    }
+                    Some(d) if d <= folga.parecida_ms => talvez.push(i),
                     Some(_) => {}
                     None if !album.is_empty() && f.album == album => certas.push(i),
                     None => talvez.push(i),
@@ -327,6 +357,11 @@ impl<'a> Indice<'a> {
         if !certas.is_empty() {
             return Veredito::Tem(self.melhor(&certas, alvo));
         }
+        quase.retain(|&i| self.col.faixas[i].copia_de.is_none());
+        if quase.len() == 1 && talvez.is_empty() {
+            return Veredito::Tem(quase[0]);
+        }
+        talvez.extend(quase);
         if talvez.is_empty() {
             // o artista escrito de outro jeito ("Jorge Ben" e "Jorge Ben Jor")
             let palavras = |a: &[String]| -> HashSet<String> {
@@ -356,6 +391,42 @@ impl<'a> Indice<'a> {
         } else {
             Veredito::Duvida(talvez)
         }
+    }
+
+    /// `i` diz ser a mesma gravação que `t` (as duas ao vivo, as duas de estúdio…)? "Interlúdio 1" e
+    /// "Interlúdio 2" são parecidas no texto e outra música.
+    pub fn mesma_versao(&self, i: usize, t: &str) -> bool {
+        let numeros = |s: &str| -> Vec<String> {
+            s.split(|c: char| !c.is_ascii_digit())
+                .filter(|x| !x.is_empty())
+                .map(|x| x.trim_start_matches('0').to_owned())
+                .collect()
+        };
+        let (base, versoes) = titulo(t);
+        let (a, b) = (numeros(&base), numeros(&titulo(&self.col.faixas[i].titulo).0));
+        self.faixas[i].versoes == versoes && (a.is_empty() || b.is_empty() || a == b)
+    }
+
+    /// Quando o artista é só um palpite: as faixas de mesmo título e mesma versão, com a duração perto,
+    /// de qualquer artista (para a pessoa conferir).
+    pub fn so_pelo_titulo(&self, alvo: &FaixaSpotify, folga: Folga) -> Vec<usize> {
+        let (base, versoes) = titulo(&alvo.titulo);
+        let mut v: Vec<usize> = self
+            .por_titulo
+            .get(&base)
+            .into_iter()
+            .flatten()
+            .copied()
+            .filter(|&i| {
+                let d = self.col.faixas[i].duracao_ms;
+                self.faixas[i].versoes == versoes
+                    && self.col.faixas[i].copia_de.is_none()
+                    && (d == 0 || alvo.duracao_ms == 0 || d.abs_diff(alvo.duracao_ms) <= folga.parecida_ms)
+            })
+            .collect();
+        v.sort_by_key(|&i| (self.col.faixas[i].duracao_ms.abs_diff(alvo.duracao_ms), i));
+        v.truncate(MAX_CANDIDATOS);
+        v
     }
 
     /// A faixa de uma reprodução antiga, pelo artista e título iguais (o histórico não traz a duração, e a
@@ -473,6 +544,41 @@ mod testes {
         // sem duração (arquivo oficial): o álbum decide
         assert_eq!(f("Airbag", "Radiohead", "OK Computer (Deluxe)", 0), Veredito::Tem(1));
         assert_eq!(f("Airbag", "Radiohead", "Best of", 0), Veredito::Duvida(vec![1]));
+    }
+
+    #[test]
+    fn o_clipe_tem_folga_na_duracao() {
+        let c = col(&[
+            ("Manhã", "Banda Sol", "Disco", 200_000),
+            ("Noite", "Banda Sol", "Disco", 180_000),
+            ("Noite", "Banda Sol", "Ao Vivo", 260_000),
+            ("Tarde", "Lua", "Outro", 150_000),
+        ]);
+        let i = Indice::novo(&c);
+        let v = |t, a, ms| i.faixa_com(&alvo(t, a, "", ms), Folga::VIDEO);
+        // o clipe 30 s mais longo, uma só candidata: é ela
+        assert_eq!(v("Manhã", "Banda Sol", 230_000), Veredito::Tem(0));
+        // pelo arquivo do Spotify, a mesma diferença deixa dúvida, e 40 s já é outra gravação
+        assert_eq!(
+            i.faixa(&alvo("Manhã", "Banda Sol", "", 230_000)),
+            Veredito::Duvida(vec![0])
+        );
+        assert_eq!(i.faixa(&alvo("Manhã", "Banda Sol", "", 240_000)), Veredito::Falta);
+        assert_eq!(v("Manhã", "Banda Sol", 240_000), Veredito::Tem(0));
+        // bem mais longo ou mais curto: pergunta
+        assert_eq!(v("Manhã", "Banda Sol", 320_000), Veredito::Duvida(vec![0]));
+        assert_eq!(v("Manhã", "Banda Sol", 170_000), Veredito::Duvida(vec![0]));
+        // duas parecidas: pergunta
+        assert_eq!(v("Noite", "Banda Sol", 210_000), Veredito::Duvida(vec![1, 2]));
+        // o artista era só o canal: pelo título, para conferir
+        assert_eq!(
+            i.so_pelo_titulo(&alvo("Tarde", "Canal", "", 151_000), Folga::VIDEO),
+            [3]
+        );
+        assert!(
+            i.so_pelo_titulo(&alvo("Tarde (Live)", "Canal", "", 151_000), Folga::VIDEO)
+                .is_empty()
+        );
     }
 
     #[test]

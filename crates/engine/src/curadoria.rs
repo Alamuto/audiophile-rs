@@ -2,7 +2,6 @@
 //! estatísticas do PC, playlists com o celular, limpeza diária das lixeiras), apagar álbum para a lixeira
 //! e manter o PC acordado enquanto a esteira trabalha.
 
-use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use core_pipeline::curadoria::{self, biblioteca, estatisticas, playlists, remocao};
@@ -48,7 +47,7 @@ impl Motor {
     /// A pasta que vem do celular (a configurada, ou `<pai dos prontos>/do-celular` se existir, ou a
     /// `do-celular` dos dados do app, onde o canal dos aparelhos grava, R5).
     pub fn do_celular(&self) -> Option<PathBuf> {
-        let e = self.config().esteira;
+        let e = self.config().esteira.clone();
         if !e.do_celular.as_os_str().is_empty() {
             return Some(e.do_celular);
         }
@@ -69,7 +68,7 @@ impl Motor {
 
     /// A lixeira da curadoria.
     pub fn lixeira(&self) -> PathBuf {
-        let e = self.config().esteira;
+        let e = self.config().esteira.clone();
         let prontos = Some(e.prontos.as_path()).filter(|p| !p.as_os_str().is_empty());
         curadoria::raiz_lixeira(prontos, &e.colecao)
     }
@@ -245,6 +244,15 @@ impl Motor {
         self.esteira(crate::esteira::Comando::Curar(false));
     }
 
+    /// As faixas voltaram à coleção (desfazer): os Opus que já tinham saído dos prontos voltam também.
+    pub(crate) fn devolver_aos_prontos(&self, faixas: &[PathBuf]) -> usize {
+        let prontos = self.config().esteira.prontos.clone();
+        let mut g = self.0.curadoria.lock().unwrap();
+        g.propagador
+            .get_or_insert_with(remocao::Propagador::new)
+            .devolver(&prontos, faixas)
+    }
+
     /// Apaga um álbum: as faixas vão para a lixeira (30 dias), nada sai de vez; a remoção propagada tira
     /// os Opus dos prontos logo em seguida. Devolve onde ficou.
     pub fn apagar_album(&self, faixas: &[PathBuf]) -> Res<PathBuf> {
@@ -269,68 +277,6 @@ impl Motor {
                 "os arquivos do álbum não existem mais (ou não são da coleção)".into(),
             )),
         }
-    }
-
-    /// Fica com `fica` e manda as outras versões da mesma música para a lixeira. A nota e o "amei" delas
-    /// passam para a que ficou; as playlists são religadas na próxima varredura. A que fica é conferida
-    /// inteira antes: se não abrir, nada sai. Bloqueia; chame de uma thread de trabalho.
-    pub fn ficar_com_uma(
-        &self,
-        fica: &Path,
-        saem: &[PathBuf],
-        nota: u32,
-        amada: bool,
-        cancelar: &std::sync::atomic::AtomicBool,
-    ) -> Res<usize> {
-        if saem.iter().any(|s| core_pipeline::arquivos::mesmo_lugar(s, fica)) {
-            return Err(crate::Erro::Arquivo("as duas versões são o mesmo arquivo".into()));
-        }
-        let c = core_pipeline::verificar::conferir(fica, cancelar);
-        if !c.ok || !fica.is_file() {
-            return Err(crate::Erro::Arquivo(i18n::trf!(
-                "a versão que ficaria está danificada: {a0}",
-                a0 = c.problema
-            )));
-        }
-        let cfg = self.config();
-        let mut raizes = cfg.biblioteca.pastas.clone();
-        if !cfg.esteira.colecao.as_os_str().is_empty() {
-            raizes.push(cfg.esteira.colecao.clone());
-        }
-        // a raiz mais funda que contém cada arquivo
-        raizes.sort_by_key(|r| std::cmp::Reverse(r.as_os_str().len()));
-        let mut por_raiz: BTreeMap<PathBuf, Vec<PathBuf>> = BTreeMap::new();
-        for s in saem.iter().filter(|s| s.is_file()) {
-            let r = raizes
-                .iter()
-                .find(|r| core_pipeline::arquivos::dentro_de(s, r))
-                .ok_or_else(|| crate::Erro::Arquivo(i18n::tr!("o arquivo está fora das pastas da coleção").into()))?;
-            por_raiz.entry(r.clone()).or_default().push(s.clone());
-        }
-        // antes de tirar: se algo falhar no meio, a avaliação já está salva
-        let ficou = [fica.to_string_lossy().into_owned()];
-        if nota > 0 {
-            self.avaliar(&ficou, nota)?;
-        }
-        if amada {
-            self.amar(&ficou, true)?;
-        }
-        let mut n = 0;
-        let sem_esteira = cfg.esteira.colecao.as_os_str().is_empty() && cfg.esteira.prontos.as_os_str().is_empty();
-        for (raiz, v) in por_raiz {
-            // sem a esteira montada, a lixeira fica ao lado da pasta de músicas
-            let lixeira = if sem_esteira {
-                curadoria::raiz_lixeira(None, &raiz)
-            } else {
-                self.lixeira()
-            };
-            if curadoria::apagar_para_lixeira(&v, &raiz, &lixeira, jiff::Timestamp::now())?.is_some() {
-                n += v.len();
-                self.tirar_dos_prontos(&v);
-            }
-        }
-        info!("repetidas: {n} arquivo(s) para a lixeira");
-        Ok(n)
     }
 
     /// Liga ou desliga o "PC acordado" conforme haja trabalho. Chamar sempre da mesma linha de execução
@@ -399,43 +345,6 @@ mod testes {
         assert_eq!(a.atualizar(true), esperado);
         assert_eq!(a.atualizar(true), esperado);
         assert!(!a.atualizar(false));
-    }
-
-    #[test]
-    fn ficar_com_uma_guarda_as_outras_e_nao_tira_se_a_que_fica_esta_ruim() {
-        let dir = std::env::temp_dir().join(format!("motor-rep-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        let m = Motor::abrir(crate::Locais::em(&dir.join("dados"))).unwrap();
-        let musica = dir.join("musica");
-        std::fs::create_dir_all(&musica).unwrap();
-        let (boa, outra, ruim) = (musica.join("a.wav"), musica.join("b.wav"), musica.join("c.flac"));
-        let mut wav =
-            b"RIFF\x24\x04\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x44\xac\0\0\x88\x58\x01\0\x02\0\x10\0data\0\x04\0\0"
-                .to_vec();
-        wav.extend([0u8; 1024]);
-        std::fs::write(&boa, &wav).unwrap();
-        std::fs::write(&outra, &wav).unwrap();
-        std::fs::write(&ruim, b"nada").unwrap();
-        m.mudar_config(|c| c.biblioteca.pastas = vec![musica.clone()]).unwrap();
-        let nao = std::sync::atomic::AtomicBool::new(false);
-        assert!(
-            m.ficar_com_uma(&ruim, std::slice::from_ref(&outra), 0, false, &nao)
-                .is_err()
-        );
-        assert!(
-            m.ficar_com_uma(&boa, std::slice::from_ref(&boa), 0, false, &nao)
-                .is_err()
-        );
-        assert!(boa.exists() && outra.exists());
-        assert_eq!(
-            m.ficar_com_uma(&boa, std::slice::from_ref(&outra), 0, false, &nao)
-                .unwrap(),
-            1
-        );
-        assert!(boa.exists() && !outra.exists());
-        assert!(dir.join(curadoria::LIXEIRA).is_dir(), "nada é apagado de vez");
-        drop(m);
-        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

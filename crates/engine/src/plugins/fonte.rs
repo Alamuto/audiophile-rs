@@ -168,7 +168,7 @@ impl Fonte {
         let link = e_link(&e.consulta).then(|| links::limpar(e.consulta.trim()));
         let lista = link
             .as_deref()
-            .filter(|l| !e.faixa && !links::e_de_faixa(l))
+            .filter(|l| !e.so_plugins && !e.faixa && !links::e_de_faixa(l))
             .and_then(|l| self.onde.faixas(l));
         if let Some(l) = lista.as_ref().filter(|l| l.playlist) {
             self.identificou(e, eu, &l.titulo, true, Parte::TUDO);
@@ -239,6 +239,7 @@ impl Fonte {
                 pedido: e.pedido.clone(),
                 consulta: f.consulta(),
                 faixa: true,
+                so_plugins: e.so_plugins,
             };
             let conhecida = DoLink {
                 artista: f.artista.clone(),
@@ -289,7 +290,8 @@ impl Fonte {
         let mut recusa = None;
         if e_link(&consulta) {
             let link = links::limpar(&consulta);
-            let mut d = conhecida.or_else(|| self.onde.identificar(&link));
+            // só plugins: quem diz que música é são eles (as fontes abertas ficam de fora)
+            let mut d = conhecida.or_else(|| (!e.so_plugins).then(|| self.onde.identificar(&link)).flatten());
             // o plugin de links também conhece a música, e diz onde mais ela está (um por vez: um álbum de
             // muitas faixas não abre um programa por faixa de uma vez)
             let achado = match self.mesa.entrar(self.casa.estado().juntos, eu) {
@@ -315,7 +317,7 @@ impl Fonte {
                 self.identificou(e, eu, &consulta, d.incerto(), parte);
             }
         }
-        if let Some(l) = candidatos.first().filter(|_| !parou()) {
+        if let Some(l) = candidatos.first().filter(|_| !parou() && !e.so_plugins) {
             match self.do_site(e, l, &consulta, eu, parte) {
                 Ok(x) => return Ok(x),
                 Err(x) => {
@@ -338,7 +340,7 @@ impl Fonte {
                     Err(x) => recusa = Some(x.to_string()),
                 }
             }
-            if prontos && !e_link(&consulta) {
+            if prontos && !e_link(&consulta) && !e.so_plugins {
                 // quem sabe procurar por palavras vem antes: não depende de ninguém ter guardado o link
                 for p in self.casa.ativos(Tipo::Baixar) {
                     if let Some(m) = p.ficha.busca.as_deref().filter(|_| !parou()) {
@@ -615,6 +617,7 @@ mod testes {
             pedido: "1".into(),
             consulta: consulta.into(),
             faixa: true,
+            so_plugins: false,
         })
     }
 
@@ -783,6 +786,7 @@ mod testes {
             pedido: "1".into(),
             consulta: link.into(),
             faixa: false,
+            so_plugins: false,
         })
     }
 

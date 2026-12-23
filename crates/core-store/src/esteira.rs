@@ -266,9 +266,7 @@ impl Banco {
         pode: impl FnOnce(&str) -> bool,
     ) -> Res<Mudanca> {
         let agora = agora_ms();
-        let tx = self
-            .conn
-            .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let tx = self.conn.transaction()?;
         let atual: Option<String> = tx
             .query_row("SELECT estado FROM pedidos WHERE id = ?1", [id], |r| r.get(0))
             .optional()?;

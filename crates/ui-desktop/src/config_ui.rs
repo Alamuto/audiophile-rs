@@ -665,16 +665,6 @@ pub enum AcaoConfig {
     TamanhoTexto(f32),
     /// Retorno R9, item 20: `auto` ou a porcentagem.
     TamanhoInterface(String),
-    /// Retorno R9, item 16: conferir (ou parar de conferir) as músicas sem perda da coleção.
-    ConferirSemPerda,
-    PararConferencia,
-    /// Depois da conferência: pedir à esteira uma versão sem perdas de verdade destes arquivos.
-    MelhorarConferidos(Vec<String>),
-    /// Buscar o arquivo à mão no Soulseek (artista e título).
-    BuscarConferido(String),
-    /// Mostrar a lista inteira (ou só o começo).
-    ConferenciaTodos(bool),
-    CopiarConferidos,
     /// R7.12: menu de idiomas e a escolha (`sistema` ou um código de `i18n::IDIOMAS`).
     MenuIdioma,
     Idioma(String),
@@ -863,6 +853,7 @@ impl Casca {
             AcaoConfig::Secao(s) => {
                 if self.secao_config != *s {
                     self.secao_config = *s;
+                    self.linhas_abertas.clear();
                     self.config_rolagem
                         .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
                     // o conteúdo novo entra deslizando
@@ -887,6 +878,13 @@ impl Casca {
                 self.soltar_ajuste();
             }
             AcaoConfig::EscolherColecao => {
+                // bancada: o seletor do Windows não se aciona pelo canal; a pasta vem pronta
+                #[cfg(feature = "bancada")]
+                if let Some(p) = std::env::var_os("AUDIOPHILE_BANCADA_PASTA") {
+                    self.colecao_escolhida(p.into(), cx);
+                    cx.notify();
+                    return;
+                }
                 if std::mem::replace(&mut self.escolhendo, true) {
                     return;
                 }
@@ -997,18 +995,8 @@ impl Casca {
             }
             AcaoConfig::AbrirPasta(p) => abrir_no_sistema(p),
             AcaoConfig::Atualizar => self.atualizar_colecao(cx),
-            AcaoConfig::ConferirSemPerda => self.conferir_sem_perda(cx),
-            AcaoConfig::PararConferencia => self.parar_conferencia(),
-            AcaoConfig::MelhorarConferidos(l) => self.melhorar_conferidos(l, window, cx),
-            AcaoConfig::BuscarConferido(c) => self.buscar_conferido_no_slsk(c, window, cx),
-            AcaoConfig::ConferenciaTodos(b) => {
-                if let Some(c) = self.conferencia.as_mut() {
-                    c.todos = *b;
-                }
-            }
-            AcaoConfig::CopiarConferidos => self.copiar_conferidos(cx),
             AcaoConfig::MenuSaida => {
-                let atual = self.motor.config().audio.dispositivo;
+                let atual = self.motor.config().audio.dispositivo.clone();
                 let mut itens = vec![{
                     let mut i = crate::listas::ItemSuspenso::novo(
                         "speaker",
@@ -1048,7 +1036,7 @@ impl Casca {
                 aplicar_audio(&self.player, &self.motor.config().audio);
             }
             AcaoConfig::MenuPredefinido => {
-                let atual = self.motor.config().audio.eq_predefinido;
+                let atual = self.motor.config().audio.eq_predefinido.clone();
                 let itens = PREDEFINIDOS
                     .iter()
                     .enumerate()
@@ -1270,7 +1258,7 @@ impl Casca {
                 self.recalcular_acento(cx);
             }
             AcaoConfig::MenuIdioma => {
-                let atual = self.motor.config().interface.idioma;
+                let atual = self.motor.config().interface.idioma.clone();
                 let mut itens = vec![
                     crate::listas::ItemSuspenso::novo(
                         "monitor",
@@ -1487,7 +1475,7 @@ impl Casca {
     /// Deslizador arrastado: muda o valor (a gravação no arquivo fica para quando soltar).
     pub fn ajustar(&mut self, aj: Ajuste, fracao: f32) {
         let v = aj.de_fracao(fracao);
-        let mut c = self.motor.config();
+        let mut c = engine::Config::clone(&self.motor.config());
         if (aj.ler(&c) - v).abs() < f32::EPSILON {
             return;
         }
@@ -1552,7 +1540,10 @@ impl Casca {
     /// Muda a lista de filtros (o editor paramétrico). `gravar`: vai para o arquivo agora; senão fica em
     /// edição (o arrasto grava ao soltar). Ganhos de ±20 dB, Q de 0,1 a 10, 20 Hz a 20 kHz.
     pub fn mudar_eq(&mut self, gravar: bool, f: impl FnOnce(&mut Vec<engine::config::FiltroEqCfg>)) {
-        let mut c = self.config_em_edicao.clone().unwrap_or_else(|| self.motor.config());
+        let mut c = self
+            .config_em_edicao
+            .clone()
+            .unwrap_or_else(|| engine::Config::clone(&self.motor.config()));
         let mut l = filtros_editor(&c.audio);
         f(&mut l);
         for x in &mut l {
@@ -1857,7 +1848,7 @@ impl Casca {
     /// Liga (ou desliga) o observador das pastas, conforme a configuração.
     pub fn reiniciar_observador(&mut self) {
         self.observador = None;
-        let c = self.motor.config().biblioteca;
+        let c = self.motor.config().biblioteca.clone();
         if c.observar_pastas && !c.pastas.is_empty() {
             match self.motor.observar() {
                 Ok(o) => self.observador = Some(o),

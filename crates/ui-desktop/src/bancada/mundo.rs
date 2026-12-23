@@ -183,7 +183,7 @@ pub fn gerar_biblioteca(banco: &Path, dir_capas: &Path, n: usize, semente: u64) 
     if n == 0 {
         return Ok(());
     }
-    let raiz = "C:\\bancada\\musica";
+    let raiz = RAIZ_FALSA;
     let pasta = b.adicionar_pasta(raiz).map_err(|e| e.to_string())?;
     let capas = capas(dir_capas);
     let mut s = Sorteio::new(semente);
@@ -414,6 +414,9 @@ fn semear_playlist_faltando(b: &mut core_store::Banco, pasta: i64, raiz: &str) -
     Ok(())
 }
 
+/// A pasta de música do banco semeado (não existe no disco).
+const RAIZ_FALSA: &str = "C:\\bancada\\musica";
+
 /// A raiz dos testes (`AUDIOPHILE_TESTES` ou `projeto audiofilo\testes`).
 pub fn raiz_testes() -> PathBuf {
     if let Ok(r) = std::env::var("AUDIOPHILE_TESTES") {
@@ -461,6 +464,8 @@ pub fn preparar(dir: &Path, c: &Cenario) -> Result<engine::Locais, String> {
     cfg.soulseek.interface = "127.0.0.1".into();
     cfg.soulseek.mapear_porta = false;
     cfg.biblioteca.colecao = dir.join("colecao");
+    // a mesma do banco: fora da configuração, a primeira varredura a tiraria da coleção com as faixas
+    cfg.biblioteca.pastas = vec![RAIZ_FALSA.into()];
     if let Some(p) = locais.config.parent() {
         std::fs::create_dir_all(p).map_err(|e| e.to_string())?;
     }

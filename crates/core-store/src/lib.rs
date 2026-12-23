@@ -5,9 +5,10 @@
 
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
+use std::sync::Mutex;
 use std::time::Duration;
 
-use rusqlite::{Connection, OptionalExtension, Transaction, params};
+use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 
 pub mod aparelhos;
 pub mod catalogo;
@@ -22,6 +23,7 @@ pub mod migracao;
 pub mod populares;
 pub mod religar;
 pub mod remoto;
+pub mod retiradas;
 pub mod servicos;
 pub mod sincronia;
 pub mod spotify;
@@ -51,6 +53,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0014_imagens.sql"),
     include_str!("../migracoes/0015_trocas.sql"),
     include_str!("../migracoes/0016_populares.sql"),
+    include_str!("../migracoes/0017_indices_do_historico.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -266,6 +269,9 @@ pub struct LinhaColecao {
     pub tocada_em: i64,
     pub amada: bool,
     pub nota: u32,
+    /// FLAC falso (o Verificador): os kbps prováveis de onde veio. 0: não é falso, ou não se sabe. Não está no
+    /// banco: o motor preenche.
+    pub fonte_kbps: u32,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -330,11 +336,21 @@ impl Banco {
             // o banco de agora vale; sem isto a mesma falha se repetiria a cada abertura
             let _ = copias::pedir_volta(caminho, None);
         }
+        // uma abertura por vez neste processo: a troca para WAL, a cópia e a migração não podem se cruzar
+        static ABRINDO: Mutex<()> = Mutex::new(());
+        let _vez = ABRINDO.lock().unwrap_or_else(|e| e.into_inner());
         let conn = Connection::open(caminho)?;
         conn.busy_timeout(Duration::from_secs(5))?;
         let atual: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
-        if atual > 0 && atual < MIGRACOES.len() as u32 {
-            copias::fazer(&conn, caminho, atual)?;
+        if atual > 0
+            && atual < MIGRACOES.len() as u32
+            && let Err(e) = copias::fazer(&conn, caminho, atual)
+        {
+            // outro processo pode ter migrado (com a cópia dele) no meio desta cópia
+            let agora: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
+            if agora < MIGRACOES.len() as u32 {
+                return Err(e);
+            }
         }
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
@@ -380,6 +396,10 @@ impl Banco {
     fn preparar(mut conn: Connection) -> Res<Self> {
         conn.pragma_update(None, "foreign_keys", "ON")?;
         conn.busy_timeout(Duration::from_secs(5))?;
+        // Toda transação daqui grava. A comum (DEFERRED) que lê primeiro e outra conexão grava no meio falha na
+        // hora com "database is locked", sem esperar o `busy_timeout`; a IMMEDIATE pega a vez de gravar já no
+        // começo, esperando se preciso.
+        conn.set_transaction_behavior(TransactionBehavior::Immediate);
         migrar(&mut conn)?;
         Ok(Self { conn })
     }
@@ -599,6 +619,7 @@ impl Banco {
                     tocada_em: r.get(19)?,
                     amada: r.get::<_, i64>(20)? != 0,
                     nota: r.get(21)?,
+                    fonte_kbps: 0,
                 })
             })?
             .collect::<Result<_, _>>()?;
@@ -724,12 +745,7 @@ impl Banco {
     pub fn historico_ultima_de(&self, aparelho: &str) -> Res<Option<Reproducao>> {
         Ok(self
             .conn
-            .query_row(
-                "SELECT faixa_id, caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho
-                 FROM historico WHERE aparelho = ?1 ORDER BY quando DESC, id DESC LIMIT 1",
-                [aparelho],
-                Reproducao::da_linha,
-            )
+            .query_row(HISTORICO_ULTIMA_DE, [aparelho], Reproducao::da_linha)
             .optional()?)
     }
 
@@ -1032,33 +1048,13 @@ impl Banco {
 
     /// Os caminhos da playlist, na ordem dela.
     pub fn faixas_da_playlist(&self, id: i64) -> Res<Vec<String>> {
-        let mut st = self
-            .conn
-            .prepare("SELECT caminho FROM playlist_faixas WHERE playlist = ?1 ORDER BY posicao")?;
-        let v = st.query_map([id], |r| r.get(0))?.collect::<Result<_, _>>()?;
-        Ok(v)
+        ler_faixas(&self.conn, id)
     }
 
     /// Troca todas as faixas da playlist (reordenar, remover, importar: tudo passa por aqui).
     pub fn definir_faixas_da_playlist(&mut self, id: i64, caminhos: &[String]) -> Res<()> {
-        let agora = agora_s();
         let tx = self.conn.transaction()?;
-        // guarda quando cada caminho entrou, para não perder a data ao reordenar
-        let antigas: HashMap<String, i64> = {
-            let mut st = tx.prepare("SELECT caminho, adicionada FROM playlist_faixas WHERE playlist = ?1")?;
-            st.query_map([id], |r| Ok((r.get(0)?, r.get(1)?)))?
-                .collect::<Result<_, _>>()?
-        };
-        tx.execute("DELETE FROM playlist_faixas WHERE playlist = ?1", [id])?;
-        {
-            let mut st = tx.prepare_cached(
-                "INSERT INTO playlist_faixas (playlist, posicao, caminho, adicionada) VALUES (?1, ?2, ?3, ?4)",
-            )?;
-            for (i, c) in caminhos.iter().enumerate() {
-                st.execute(params![id, i as i64, c, antigas.get(c).copied().unwrap_or(agora)])?;
-            }
-        }
-        tx.execute("UPDATE playlists SET modificada = ?2 WHERE id = ?1", params![id, agora])?;
+        definir_faixas(&tx, id, caminhos)?;
         tx.commit()?;
         Ok(())
     }
@@ -1066,7 +1062,8 @@ impl Banco {
     /// Põe faixas no fim da playlist; devolve quantas entraram (as repetidas também entram, como no
     /// Dopamine, a menos que `sem_repetir`).
     pub fn adicionar_a_playlist(&mut self, id: i64, caminhos: &[String], sem_repetir: bool) -> Res<usize> {
-        let mut atuais = self.faixas_da_playlist(id)?;
+        let tx = self.conn.transaction()?;
+        let mut atuais = ler_faixas(&tx, id)?;
         let ja: HashSet<String> = if sem_repetir {
             atuais.iter().cloned().collect()
         } else {
@@ -1075,9 +1072,56 @@ impl Banco {
         let novos: Vec<String> = caminhos.iter().filter(|c| !ja.contains(*c)).cloned().collect();
         let n = novos.len();
         atuais.extend(novos);
-        self.definir_faixas_da_playlist(id, &atuais)?;
+        definir_faixas(&tx, id, &atuais)?;
+        tx.commit()?;
         Ok(n)
     }
+
+    /// Tira uma faixa da playlist (todas as vezes que ela aparece); devolve quantas entradas saíram. Lê e grava
+    /// na mesma transação: se a leitura falhar, a playlist fica como estava.
+    pub fn tirar_da_playlist(&mut self, id: i64, caminho: &str) -> Res<usize> {
+        let tx = self.conn.transaction()?;
+        let mut faixas = ler_faixas(&tx, id)?;
+        let antes = faixas.len();
+        faixas.retain(|c| c != caminho);
+        let n = antes - faixas.len();
+        if n > 0 {
+            definir_faixas(&tx, id, &faixas)?;
+            tx.commit()?;
+        }
+        Ok(n)
+    }
+}
+
+const HISTORICO_ULTIMA_DE: &str =
+    "SELECT faixa_id, caminho, titulo, artistas, album, duracao_ms, quando, tocado_ms, aparelho
+       FROM historico WHERE aparelho = ?1 ORDER BY quando DESC, id DESC LIMIT 1";
+
+fn ler_faixas(conn: &Connection, playlist: i64) -> Res<Vec<String>> {
+    let mut st = conn.prepare("SELECT caminho FROM playlist_faixas WHERE playlist = ?1 ORDER BY posicao")?;
+    let v = st.query_map([playlist], |r| r.get(0))?.collect::<Result<_, _>>()?;
+    Ok(v)
+}
+
+fn definir_faixas(tx: &Transaction, id: i64, caminhos: &[String]) -> Res<()> {
+    let agora = agora_s();
+    // guarda quando cada caminho entrou, para não perder a data ao reordenar
+    let antigas: HashMap<String, i64> = {
+        let mut st = tx.prepare("SELECT caminho, adicionada FROM playlist_faixas WHERE playlist = ?1")?;
+        st.query_map([id], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<Result<_, _>>()?
+    };
+    tx.execute("DELETE FROM playlist_faixas WHERE playlist = ?1", [id])?;
+    {
+        let mut st = tx.prepare_cached(
+            "INSERT INTO playlist_faixas (playlist, posicao, caminho, adicionada) VALUES (?1, ?2, ?3, ?4)",
+        )?;
+        for (i, c) in caminhos.iter().enumerate() {
+            st.execute(params![id, i as i64, c, antigas.get(c).copied().unwrap_or(agora)])?;
+        }
+    }
+    tx.execute("UPDATE playlists SET modificada = ?2 WHERE id = ?1", params![id, agora])?;
+    Ok(())
 }
 
 fn migrar(conn: &mut Connection) -> Res<()> {
@@ -1087,10 +1131,20 @@ fn migrar(conn: &mut Connection) -> Res<()> {
         return Err(Erro::VersaoFutura { banco: atual, programa });
     }
     for (i, sql) in MIGRACOES.iter().enumerate().skip(atual as usize) {
-        let tx = conn.transaction()?;
+        let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        // relida já com a vez de gravar: outro processo pode ter feito este passo enquanto se esperava
+        let feita: u32 = tx.pragma_query_value(None, "user_version", |r| r.get(0))?;
+        if feita as usize > i {
+            continue;
+        }
         tx.execute_batch(sql)?;
         tx.pragma_update(None, "user_version", (i + 1) as u32)?;
         tx.commit()?;
+    }
+    // e pode ser um programa mais novo
+    let banco: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
+    if banco > programa {
+        return Err(Erro::VersaoFutura { banco, programa });
     }
     Ok(())
 }
@@ -1372,6 +1426,167 @@ mod testes {
         // reabrir não reaplica nada
         assert_eq!(Banco::abrir(&arq).unwrap().versao().unwrap(), MIGRACOES.len() as u32);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn pasta_de_teste(nome: &str) -> std::path::PathBuf {
+        let d = std::env::temp_dir().join(format!("audiophile-store-{nome}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    /// Como no app: a varredura, o servidor do sync e as telas, cada um com a sua conexão, gravando ao mesmo tempo.
+    /// Transação comum que lê e depois grava falhava aqui com "database is locked".
+    #[test]
+    fn varias_conexoes_leem_e_gravam_sem_banco_travado() {
+        const VEZES: usize = 120;
+        let d = pasta_de_teste("concorrencia");
+        let arq = d.join("t.db");
+        let lista = Banco::abrir(&arq).unwrap().criar_playlist("p", None, "").unwrap();
+        let largada = std::sync::Barrier::new(4);
+        let abrir = || {
+            let b = Banco::abrir(&arq).unwrap();
+            largada.wait();
+            b
+        };
+        std::thread::scope(|s| {
+            for t in 0..2 {
+                s.spawn(move || {
+                    let mut b = abrir();
+                    for i in 0..VEZES {
+                        b.adicionar_a_playlist(lista, &[format!("{t}/{i}")], true).unwrap();
+                    }
+                });
+            }
+            s.spawn(|| {
+                let mut b = abrir();
+                for i in 0..VEZES {
+                    let l = catalogo::LinhaCatalogo {
+                        caminho: "a.flac".into(),
+                        chave: "a".into(),
+                        dados: i.to_string(),
+                    };
+                    b.catalogo_atualizar(&[l]).unwrap();
+                }
+            });
+            s.spawn(|| {
+                let mut b = abrir();
+                for i in 0..VEZES {
+                    b.remoto_evento("{}").unwrap();
+                    b.remoto_marcar("ap", &i.to_string(), "ok").unwrap();
+                }
+            });
+        });
+        let b = Banco::abrir(&arq).unwrap();
+        assert_eq!(
+            b.faixas_da_playlist(lista).unwrap().len(),
+            2 * VEZES,
+            "uma conexão não apaga o que a outra pôs"
+        );
+        assert_eq!(b.catalogo_versao().unwrap(), VEZES as i64);
+        drop(b);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Conexões cruas, sem a vez de abrir do processo: é o que dois processos (o app e a linha de comando) fazem.
+    #[test]
+    fn dois_programas_migram_o_mesmo_banco_sem_repetir_passo() {
+        let d = pasta_de_teste("migrar");
+        for rodada in 0..5 {
+            let arq = d.join(format!("{rodada}.db"));
+            let c = Connection::open(&arq).unwrap();
+            c.pragma_update(None, "journal_mode", "WAL").unwrap();
+            let largada = std::sync::Barrier::new(4);
+            std::thread::scope(|s| {
+                for _ in 0..4 {
+                    s.spawn(|| {
+                        let c = Connection::open(&arq).unwrap();
+                        largada.wait();
+                        let b = Banco::preparar(c).unwrap();
+                        assert_eq!(b.versao().unwrap(), MIGRACOES.len() as u32);
+                    });
+                }
+            });
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Várias linhas do app abrem um banco velho juntas: uma cópia só, e todas abrem.
+    #[test]
+    fn abrir_junto_um_banco_velho_faz_uma_copia() {
+        let d = pasta_de_teste("abrir-junto");
+        let arq = d.join("t.db");
+        {
+            let c = Connection::open(&arq).unwrap();
+            for sql in &MIGRACOES[..16] {
+                c.execute_batch(sql).unwrap();
+            }
+            c.pragma_update(None, "user_version", 16).unwrap();
+        }
+        let largada = std::sync::Barrier::new(4);
+        std::thread::scope(|s| {
+            for _ in 0..4 {
+                s.spawn(|| {
+                    largada.wait();
+                    Banco::abrir(&arq).unwrap();
+                });
+            }
+        });
+        assert_eq!(copias::listar(&arq).len(), 1);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn tirar_da_playlist_so_tira_a_faixa_e_nao_esvazia_com_erro_de_leitura() {
+        let mut b = Banco::em_memoria().unwrap();
+        let id = b.criar_playlist("Salvos", None, "").unwrap();
+        let v: Vec<String> = ["a", "b", "a", "c"].map(String::from).to_vec();
+        b.definir_faixas_da_playlist(id, &v).unwrap();
+        assert_eq!(b.tirar_da_playlist(id, "x").unwrap(), 0);
+        assert_eq!(b.tirar_da_playlist(id, "a").unwrap(), 2);
+        assert_eq!(b.faixas_da_playlist(id).unwrap(), ["b", "c"]);
+        // uma linha que não se lê (o caminho não é texto): nada é gravado
+        b.conn
+            .execute(
+                "UPDATE playlist_faixas SET caminho = x'ff' WHERE playlist = ?1 AND posicao = 0",
+                [id],
+            )
+            .unwrap();
+        assert!(b.tirar_da_playlist(id, "c").is_err());
+        let n: i64 = b
+            .conn
+            .query_row("SELECT COUNT(*) FROM playlist_faixas", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(n, 2);
+    }
+
+    /// Nenhuma destas consultas pode voltar a ler o histórico inteiro (são as do app, com os mesmos filtros).
+    #[test]
+    fn consultas_do_historico_usam_indice() {
+        let b = Banco::em_memoria().unwrap();
+        let plano = |sql: &str| -> String {
+            let mut st = b.conn.prepare(&format!("EXPLAIN QUERY PLAN {sql}")).unwrap();
+            let n = st.parameter_count();
+            let v: Vec<String> = st
+                .query_map(rusqlite::params_from_iter(vec![1; n]), |r| r.get(3))
+                .unwrap()
+                .collect::<Result<_, _>>()
+                .unwrap();
+            v.join(" | ")
+        };
+        for (sql, indice) in [
+            (HISTORICO_ULTIMA_DE.to_owned(), "historico_aparelho"),
+            (servicos::sql_pendentes("lastfm"), "historico_lastfm"),
+            (servicos::sql_pendentes("listenbrainz"), "historico_listenbrainz"),
+            (remoto::OUVIDAS_PARA_MANDAR.to_owned(), "historico_lastfm"),
+            (
+                "UPDATE historico SET caminho = ?2, faixa_id = ?3 WHERE caminho = ?1".to_owned(),
+                "historico_caminho",
+            ),
+        ] {
+            let p = plano(&sql);
+            assert!(p.contains(indice), "{sql}\n{p}");
+        }
     }
 
     #[test]

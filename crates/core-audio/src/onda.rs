@@ -61,8 +61,13 @@ impl Onda {
     }
 }
 
-/// Decodifica a faixa inteira e mede picos e energia em blocos de 0,1 s.
+/// Decodifica a faixa inteira e mede picos e energia em blocos de 0,1 s. Um arquivo malformado é só um erro.
 pub fn analisar(caminho: &Path, cancelar: &AtomicBool) -> Result<Onda, ErroDecodificar> {
+    core_model::protecao::sem_panico(|| medir(caminho, cancelar))
+        .unwrap_or_else(|e| Err(ErroDecodificar::Abrir(std::io::Error::other(e))))
+}
+
+fn medir(caminho: &Path, cancelar: &AtomicBool) -> Result<Onda, ErroDecodificar> {
     let mut dec = Decodificador::abrir(caminho)?;
     let canais = dec.canais.max(1);
     let bloco = (dec.taxa.max(1) as usize / 10).max(1) * canais;

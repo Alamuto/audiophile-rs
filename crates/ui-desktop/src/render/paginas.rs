@@ -210,7 +210,7 @@ impl Casca {
 
         let busca = self.busca_artista.read(cx).value().trim().to_string();
         let campo = div()
-            .w(px(240.0))
+            .w(px(272.0))
             .h(px(36.0))
             .px(px(12.0))
             .rounded_full()
@@ -277,12 +277,14 @@ impl Casca {
                         div()
                             .mt(px(12.0))
                             .flex()
+                            // sem lugar ao lado dos botões, a busca desce inteira
+                            .flex_wrap()
                             .items_center()
                             .gap(px(10.0))
                             .child(tocar)
                             .child(aleat)
                             .child(div().flex_1())
-                            .child(campo),
+                            .child(campo.flex_none().max_w_full()),
                     ),
             );
 

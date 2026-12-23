@@ -1,4 +1,319 @@
-# Caminho até o lançamento (1.0)
+# Registro dos lançamentos
+
+O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. O que vem a seguir está em
+[AFAZERES.md](AFAZERES.md). No fim ficam o caminho até a 1.0 (plano L1–L10) e as versões 1.0.x.
+
+## 2.4.0 publicada (23/12)
+
+A passada de dívida técnica inteira, mais o trecho curto em Repetidas e no Verificador e os plugins no diagnóstico.
+Notas em `docs/NOTAS-2.4.0.md`.
+
+- **PC:** tutorial em três passos (sua música, tocar, celular); abas novas com ação na hora, em massa e com Desfazer
+  (Repetidas, Plugins, Verificador, Spotify/YouTube, Aparelhos, Feedback); verificações da biblioteca mais rápidas;
+  Verificador numa tela só (coleção e arquivos soltos); saídas extras com "Converter o que falta".
+- **Celular:** parear pede confirmação, e trocar de PC pede um segundo sim; pedido vindo do Tasker só com permissão;
+  a conexão com o PC dorme com o app fora da tela; tutorial em dois passos; o APK de lançamento passa a ser só arm64.
+- **Segurança e robustez:** credenciais cifradas para a conta do Windows no app instalado; atualizador que exige
+  assinatura e só aceita versão mais nova; plugins com ambiente e recursos limitados e sem acesso à rede local;
+  tetos no sync e no Soulseek; arquivo estragado ou texto acentuado não derruba o app; gravação concorrente no banco
+  sem "database is locked" (migração 0017).
+- **Tela e desempenho:** coleção grande com menos memória e quadros mais curtos; janela estreita em Faixas e Playlists.
+- **Receptor de relatos:** limites novos no código e no ar desde 23/12/2026.
+
+Provas:
+
+- Commit da versão `4bebf63`, CI verde na segunda vez (na primeira, `rajada_de_verdade_avisa_uma_vez` pegou uma pausa da
+  máquina do GitHub; o teste agora mede a pausa); todos os testes de código (1.143) e a bancada rápida (1.771 casos).
+- Bancada completa: 36.776 casos em 32 cenários, 1 falha (tolerância curta do fluxo `trecho_verificador` no cenário de 2
+  núcleos lentos, corrigida e repetida com sucesso) e 28 tipos de problema de tela (eram 73), 15 deles novos.
+- PC: zip `729d4bc4…da94` (60,6 MB), `--version` 2.4.0, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo (102 MB). Senhas falsas cifradas e devolvidas a texto pelo programa do pacote.
+- Voltar para a 2.3.0: ela recusa o banco 17; com a cópia `copias/biblioteca-v16-….db` no lugar, abre.
+- Celular: APK `752f5d18…3f82` (53,1 MB, só arm64), versionCode 20400, certificado `5132e8c5…89e5`; emulador 2.3.0 → 2.4.0
+  sem FATAL/ANR (com o APK x86_64 da mesma origem).
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: celular real, o som do trecho numa placa de verdade (só saída simulada), plugins e Soulseek reais.
+
+## 2.3.0 publicada (22/12)
+
+Verificações da biblioteca só com plugins (versões, dados, letras), playlists do YouTube, link de playlist na aba
+Plugins, diálogos que não se perdem com um arrasto, `serde_json` corrigido e checagem de dependências no CI. Notas em
+`docs/arquivo/notas/NOTAS-2.3.0.md`.
+
+- Commit da versão `aa323e1`, CI verde; `antes-de-enviar` verde (388 s).
+- PC: zip `31a8a8bc…f430` (59,7 MB), `--version` 2.3.0, 0 caminhos locais, bancada fora do pacote, assinatura de
+  atualização confere, abriu num perfil novo (102 MB).
+- Celular: APK `09a955ef…b277`, versionCode 20300, certificado `5132e8c5…89e5`; emulador 2.2.0 → 2.3.0 sem FATAL/ANR.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não usado com dados reais: importar do YouTube pelo app e as verificações com plugins de verdade.
+
+## 2.2.0 publicada (22/12)
+
+Celular reconecta sozinho (fim do laço de refazer o ponto, chave nunca trocada por cima, aviso de versão e de bateria),
+revisão de tela do PC (225 → 8 problemas no mínimo com texto longo), substitutas em playlists, letras em massa, Mais
+tocadas do artista, álbum e artista clicáveis, link de álbum na Esteira, Soulseek sem conta, compatibilidade `.fext`
+do navegador (`home_env`/`home_layout`), bancada de testes e testes só no loopback. Notas em `docs/arquivo/notas/NOTAS-2.2.0.md`.
+
+- Commit da versão `eb82ebf`, CI verde; `antes-de-enviar` verde (543 s).
+- PC: zip `c7e7a1ed…f756` (59,1 MB), `--version` 2.2.0, 0 caminhos locais, bancada fora do pacote, assinatura de
+  atualização confere, abriu num perfil novo (95 MB).
+- Celular: APK `37d0923f…f551`, versionCode 20200, certificado `5132e8c5…89e5`; emulador 2.1.1 → 2.2.0 sem FATAL/ANR.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+
+## 2.1.1 publicada (21/12)
+
+Notas em `docs/arquivo/notas/NOTAS-2.1.1.md`: navegador dos plugins sem `browser.json` (ficha gerada pelo conteúdo, programa trocável) e
+limite próprio (8192 arquivos, 4 GB); teste de privadas do Soulseek sem corrida. Antes do envio: o pacote de navegador do
+usuário (pasta e zip montado dela) instalou num perfil de teste, programa principal certo entre 7, versão lida, sem args;
+956 testes e clippy limpos. Zip `cba4a8fc…ec4a` (assinado, `--version` 2.1.1, sem caminhos locais, abre num perfil novo),
+apk `versionCode` 20101, certificado `5132e8c5…89e5`; emulador 2.1.0 → 2.1.1 sem falhas. CI verde no `9b06542`.
+Downloads de `latest` iguais aos locais.
+
+## 2.1.0 publicada (21/12)
+
+Notas em `docs/arquivo/notas/NOTAS-2.1.0.md`: capas que faltam e foto do artista (Trocar capa/foto, também no celular), navegador dos
+plugins entregue pelo app (contrato em `docs/NAVEGADOR-DOS-PLUGINS.md`) e lista de bloqueio, paridade com o formato `.fext`,
+avisos da Esteira. Textos novos só em PT e EN. Zip `f818f3b6…6215` (assinado, `--version` 2.1.0, sem caminhos locais,
+abre num perfil novo), apk `versionCode` 20100, certificado `5132e8c5…89e5`; no emulador a 2.0.1 oficial atualizou para a
+2.1.0 e abriu sem falhas. CI verde no `8ea6fc0`. Downloads de `latest` iguais aos locais. Não provado: celular real e 4G,
+o navegador dos plugins com um navegador de verdade, downloads reais.
+
+## 2.0.1 publicada (21/12)
+
+Notas em `docs/arquivo/notas/NOTAS-2.0.1.md`: correções no PC vindas do uso (plugins, letras, abas, Esteira). Zip `0042c4ba…17da` (assinado,
+`--version` 2.0.1, sem caminhos locais, abre num perfil novo), apk `cd5be2fb…32ff`, certificado `5132e8c5…89e5`, versionCode
+20001. CI verde no `09d6fc2`; depois dele só entrou a instalação de vários plugins, com os testes locais. `latest` = v2.0.1.
+Não visto na tela: os botões Rever/Cancelar todos e a pergunta de vários plugins.
+
+## 2.0.0 publicada (21/12)
+
+Notas em `docs/arquivo/notas/NOTAS-2.0.0.md`. CI verde (ubuntu, windows, android) no commit `d26815f`. Zip `96f8b669…1d86` (assinado,
+`--version` 2.0.0, sem caminhos locais, abre num perfil novo), apk `9b66c6ff…125b`, certificado `5132e8c5…89e5`,
+versionCode 20000; no emulador, atualizou da 1.1.1 e abriu. `latest` = v2.0.0. As frases novas do tutorial estão só em
+português e inglês. Falta provar: celular de verdade, 4G e a rede real do Soulseek.
+
+## 1.1.1 publicada (20/12)
+
+Notas em `docs/arquivo/notas/NOTAS-1.1.1.md`. CI verde (ubuntu, windows, android) no commit `42fcb08`. Downloads reconferidos: zip
+`bf06e45a…f178` (assinatura confere, `--version` 1.1.1, sem caminhos locais, abre num perfil novo), apk `10761703…7d02`,
+certificado `5132e8c5…89e5`, versionCode 10101; `latest` = v1.1.1. README e guia de `audiophile-releases` atualizados.
+Falta provar: rede real do Soulseek, celular de verdade, arrasto do miniplayer com o mouse.
+
+### O que entrou na 1.1.1 (detalhes)
+
+Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas em `docs/arquivo/notas/NOTAS-1.1.1.md`):
+
+1. **Buscas automáticas fora da aba Buscar.** As buscas da esteira usavam o mesmo pedido do cliente Soulseek que as
+   da tela, e a tela abria uma aba para todo `BuscaIniciada` (e gravava no histórico). Agora o pedido leva `auto`; a
+   tela ignora essas e o histórico não as grava. Uma vez por perfil, o histórico perde as consultas que a esteira já fez.
+2. **"Sincronização" lenta = Trazer do Spotify.** O perfil deste PC nunca usou a importação (0 itens; nenhum pedido novo
+   desde 16/12; compartilha 869 arquivos) e a captura diz "Nada compartilhado ainda": era o perfil novo de outra
+   pessoa, baixando uma lista do Spotify. Causas: a esteira fazia no máximo 60 buscas por hora (1 a cada 5 s, 4
+   juntas); o Spotify só abria pedido novo com menos de 6 andando, contando os que baixavam; e cada faixa era uma
+   busca. Agora: até 6 buscando e 40 andando, faixas do mesmo álbum numa busca de álbum com `faltam`, e "não
+   achado" só volta sozinho depois de 7 dias (até 3 vezes).
+   **Depois (mesmo dia): conta de um amigo parou de achar qualquer coisa** ("linkin park" com 0 resultados, logo depois
+   de ~55 buscas automáticas em rajada). Decisão do usuário: as automáticas nunca podem disparar o bloqueio. Agora
+   elas só saem pela wishlist do servidor (`WishlistSearch`, código 103), uma por intervalo que o servidor manda
+   (`WishlistInterval`, código 104: "quase sempre 12 minutos, 2 para privilegiados" segundo o SLSKPROTOCOL do
+   Nicotine+, que faz uma por intervalo em `_do_next_wishlist_search`), dividindo a vez com a wishlist da pessoa
+   (`slsk_client::vez`). Pedidos feitos pela pessoa (origem `app`/`celular`, primeira busca) saem como busca comum em
+   `LimitesBusca::PESSOA` (1 a cada 10 s, 3 juntas, 20/h); o resto espera a vez, álbum antes de faixa e nova tentativa
+   por último. Cada automática junta respostas por 40 s. Se duas buscas da pessoa seguidas voltam vazias depois de
+   outras terem achado, o cliente pausa as automáticas (`Evento::BuscasPararam`) até uma voltar a achar; a busca
+   vazia e o diagnóstico da rede dizem a causa, e o diagnóstico refaz a busca de teste se ela tem mais de 5 min.
+   Medida (`cargo test -p engine ritmo -- --nocapture`, 500 faixas falsas, 3 em 10 sem resultado, 8 min por
+   download): 1.1.0, 500 buscas comuns em 8,7 h (em rajada); agora 180 buscas pela wishlist em 36 h. 500 álbuns
+   inteiros = 500 buscas ≈ 100 h (uns 4 dias). Hipóteses conferidas no código: a busca de teste já exigia um
+   resultado real que confere com "love" (não "qualquer sinal"); porta fechada recebe resultados pela conexão
+   indireta (teste novo `quem_esta_com_a_porta_fechada_recebe_resultados_pela_conexao_indireta`); o Nicotine+ não
+   olha se quem busca compartilha. Falta o log da conta do amigo para confirmar o bloqueio.
+3. **Tutorial sem beco para quem chega sem nada.** Percorrido num perfil vazio (`--portatil`, capturas por
+   `PrintWindow`, demos novas `--abrir guia_vazio` e `guia_vazio_celular`). Travas achadas: pasta vazia ficava em
+   "atenção" para sempre; Baixar não tinha sugestão nem saída; Celular sem celular não terminava; no celular, Receber
+   esperava música que o PC não tinha; o Início vazio oferecia "Tocar tudo no aleatório" e repetia "Sua coleção".
+   Agora: pasta lida (mesmo vazia) conta como compartilhada; Baixar tem "Buscar a sugestão" (The Slip, do Nine Inch
+   Nails, liberado de graça pela banda) e "Não preciso agora"; Celular tem "Não uso celular"; pular só vale quando a
+   pessoa diz (`Marcas::baixar_pulado`/`celular_pulado`); no celular, "Fica para depois" em Receber; Início vazio
+   mostra "Como começar". A tela de estatísticas vazia não foi vista (o `--abrir` não abre essa tela).
+4. **Uma pasta da coleção.** Antes eram cinco pastas independentes: `biblioteca.pastas` (lida), `esteira.colecao`
+   (onde a esteira guarda), `esteira.recebidos`/`soulseek.transferencias.pasta_downloads` (downloads, por padrão
+   `~/Music/Soulseek/downloads`, à vista), `esteira.prontos` (cópias para o celular) e
+   `soulseek.transferencias.compartilhadas`. Agora `biblioteca.colecao` é a pasta e `engine::colecao::derivar` põe o
+   resto: biblioteca = ela, esteira = ela, compartilhada = ela; incompletos e baixados em `<dados>/soulseek`, prontos
+   em `<dados>/celular` (os prontos de quem já tinha ficam onde estavam). Só configuração, sem migração de banco
+   (segue v12). Ao atualizar nada muda: Configurações › Coleção mostra a prévia ("Juntar", "Agora não"); juntar
+   guarda `antes_de_juntar` e "Desfazer" volta igual. Boas-vindas e tutorial pedem uma pasta só; escolher a pasta na
+   tela da Esteira, para quem tem pastas separadas, continua como na 1.1.0. O celular não mostra pastas do PC.
+   Conferido na tela (perfil com pastas separadas: prévia; depois de juntar: uma linha + desfazer); as boas-vindas
+   novas não foram vistas na tela (precisam de clique).
+5. **Tutorial do PC testado de ponta a ponta.** App de verdade em perfis descartáveis, com o servidor falso do exemplo
+   `palco` (`cargo run -p slsk-client --example palco`). Casos, achados, correções e o que falta provar em
+   `docs/arquivo/testes/TUTORIAL-TESTE.md`. A Esteira também não recria mais vazia a pasta da coleção que sumiu.
+6. **O Soulseek compartilha só música e o que acompanha o disco** (decisão do usuário, 20/12). Antes saía qualquer
+   arquivo da pasta. As extensões moram num lugar só, `core_model::arquivos`, e valem para a biblioteca, a importação e
+   o compartilhamento (`ACOMPANHANTES`: jpg, jpeg, png, webp, cue, log, lrc, m3u, m3u8, txt, nfo, pdf, accurip, md5,
+   sfv, ffp; o `.nfo` passou a vir também na importação). Regra, em `slsk_client::compartilhar::escanear`:
+   - áudio que o app reconhece sai sempre;
+   - acompanhante só sai numa pasta de disco: com música direto nela, com `CD1`/`Disc 2`... com música dentro, ou nas
+     pastas `Scans`, `Artwork`, `Encarte`, `Lyrics`... de um disco;
+   - a pasta escolhida nunca é um disco: música solta na raiz sai, o resto da raiz não. Quem compartilhar direto a
+     pasta de um álbum só manda as músicas;
+   - ocultos, de sistema, temporários, parciais, downloads pela metade e pastas de trabalho da esteira não saem;
+   - pasta sem nada a compartilhar não mostra nem o nome.
+   Busca, navegação, conteúdo de pasta e pedido de envio leem só esse índice, refeito em memória a cada abertura; em
+   disco há só o cache dos atributos de áudio, então não existe índice antigo para migrar. Os filtros "Não
+   compartilhar" da pessoa tiram mais, nunca põem de volta.
+
+## 1.1.0 publicada (20/12)
+
+Spotify, escolha do celular e tutorial (abaixo), estatísticas no PC, bandeja e miniplayer. Notas em
+`docs/arquivo/notas/NOTAS-1.1.0.md`. CI verde (ubuntu, windows, android) no código dos pacotes. Downloads reconferidos: zip
+`ce6cddc0…420b` (assinatura confere, `--version` 1.1.0, sem caminhos locais), apk `838df48a…792d`, certificado
+`5132e8c5…89e5`, versionCode 10100 (daqui em diante: maior×10000 + menor×100 + correção); `latest` = v1.1.0. O README e
+o guia de `audiophile-releases` foram atualizados junto. Não testada num celular de verdade.
+
+- **`audiophile --help` migrava o banco do usuário.** Qualquer opção desconhecida abria o motor no perfil real. Em 19/12
+  isso, rodado durante o desenvolvimento, levou um banco de verdade à versão 12, que a 1.0.10 instalada não abre.
+  Corrigido: ajuda e opções desconhecidas não abrem o motor. Em teste, `audiophile.exe` usa `--dados PASTA` e `audiophile-desktop.exe` usa `--portatil PASTA`; o app de janela
+  ignora `--dados`.
+- **Fechar vai para a área de notificação (20/12).** Um segundo tratador de fechar no `main.rs` anulava o da bandeja. E só há
+  uma cópia por perfil, também depois de instalar e com a primeira ainda abrindo. Conferido no `.exe` do pacote.
+- **Estatísticas no PC (20/12).** Tela nova ao lado de Você; a conta foi para `core-store::estatisticas` e o celular usa a mesma. O que toca no celular fica de fora: só chegam contagens sem data.
+- **Miniplayer (20/12).** No formato capa, apertar um botão começava o arrasto da janela e o clique se perdia. Nome,
+  controles, linha do tempo e opções foram para uma segunda janela que desliza para o lado com espaço, sem cobrir a
+  capa. Provado com mouse real num monitor a 175%; dois monitores só em teste de unidade.
+- **Voltar da 1.1.0 para a 1.0.x não funciona** com o mesmo banco (versão 12; a 1.0.10 vai até a 10).
+
+**19/12:** "Trazer do Spotify" no PC, a primeira parte da 1.1 (`docs/AFAZERES.md`, item 3).
+Testado com .zips montados à mão (leitura, associação, reimportação, fila com limite, histórico) e na janela, em claro e
+escuro, com um perfil de teste. Para a prova real: abrir a tela, exportar no Exportify e conferir a prévia.
+
+**19/12: o tutorial**, a última parte de código da 1.1 (`docs/AFAZERES.md`, item 4). Cinco passos no PC,
+cada um feito na tela de verdade e marcado pelo que o app vê; versão curta no celular; ajudas curtas no lugar da dúvida.
+A rede do Soulseek foi simulada: falta ver os passos 2 a 5 com uma conta nova e um celular de verdade.
+
+### O que entrou na 1.1.0 (detalhes)
+
+**O celular escolhe o que recebe do PC (19/12).** Em "Você" → PC → "O que recebo do PC". As opções se somam: Tudo,
+músicas mais tocadas, álbuns mais tocados, curtidas, o que eu pedi daqui, playlists, artistas, álbuns e músicas uma a
+uma, com limite de espaço. O diálogo "Mudar" do PC edita a mesma escolha.
+
+- **Onde mora.** Uma escolha por aparelho, no banco do PC (`aparelhos.selecao`, `sync::selecao::Selecao`). O celular
+  guarda só a última que viu e o rascunho. JSON antigo continua valendo: campo novo ausente = desligado.
+- **Nada mudou de sentido.** `mais_tocadas` continua sendo N **álbuns** e `playlists` continua sendo os álbuns
+  inteiros. As novidades têm campo próprio: `mais_musicas` (N **músicas**), `playlists_musicas`, `musicas`, `curtidas`
+  e `pedidos`.
+- **Prioridade com limite:** músicas uma a uma → o resto escolhido à mão → mais tocadas → Tudo. Com Tudo ligado e sem
+  limite, o resto não muda nada, e a tela diz isso.
+- **Álbum parcial.** Vão os áudios escolhidos, a letra e a capa, sem o `.m3u` do álbum. O celular não o conta como
+  álbum completo (`chave` vazia, `chave_parcial`).
+- **Só a pasta Prontos.** O que ainda não foi convertido não aparece para escolher; a tela diz quantas músicas são.
+- **Prévia antes de aplicar:** quantas ficam, quanto baixa e quais saem. A lista do que sai volta ao PC junto com a
+  escolha; se ela mudou nesse meio-tempo, nada é aplicado e a conta aparece de novo. Enquanto a folha está aberta, o
+  recebimento espera. `MAX_REMOVER` (200) continua valendo: passar dele só com a confirmação daquela escolha
+  (`Remocao::DaEscolha`). Escolha que não leva nada não apaga nada, e arquivo que não veio do PC não é tocado.
+- **Os dois lados mudaram.** Quem grava manda a escolha de onde partiu (`base`). Se não é mais a do PC, as duas são
+  juntadas em três vias e a pessoa confere de novo.
+- **No meio de um recebimento**, a rodada para em até 250 ms, guarda o que chegou e recomeça com a lista nova.
+- **Sem o PC**, a tela mostra a última escolha conhecida e guarda o rascunho, que só vale depois de conferido com o PC.
+  **PC antigo:** aviso para atualizar, e continua chegando o que está escolhido lá.
+- **Catálogo.** O PC manda a lista em páginas, com versão; o celular guarda e só pede de novo quando ela muda. As capas
+  vêm em lotes de 48 e não são pedidas pelo relay.
+- **Testado** com perfil de teste e emulador (Android 15, APK de lançamento) e uma biblioteca fictícia de 5.200
+  músicas: listas e busca, prévia, 4.991 saídas confirmadas com 441 arquivos de outras pastas intactos, troca no meio
+  (sem arquivo parcial sobrando), conflito, sem o PC, PC 1.0.9, claro, escuro e fonte grande. Falta um celular de
+  verdade e a rede pelo relay.
+- **Continua como era:** todas as playlists da pasta Prontos vão para o celular, então uma que não tenha música
+  escolhida aparece com 0 faixas.
+- **Tema claro do celular:** pílulas, interruptores desligados e trilhos de progresso eram brancos sobre o cartão
+  branco; agora usam `Cores.peca`.
+
+**Feedback no PC:** o destaque de "O que é?" e "Onde aconteceu?" acompanha a opção escolhida na hora.
+
+**Testes de reconexão do canal no Linux (19/12): porta errada, não reconexão.** `ponto_refeito_…` falhava em 8 de 12 e
+`celular_guarda_o_pc_…` em 7 de 16 no Docker. O iroh abre um soquete IPv4 e outro IPv6, cada um com a sua porta, e
+`Servidor::endereco()` escrevia as duas como `127.0.0.1`. Os testes usam a menor: quando era a do IPv6, discavam uma
+porta em que o PC não atende em IPv4.
+
+- **Prova.** Com o `tracing` do iroh dos dois lados, na falha o PC não recebeu pacote nenhum depois da troca de
+  endereço. Com o prazo de 30 s também falhou (1 de 2), pelo mesmo motivo: não era prazo curto, ponto refeito nem
+  estado velho do mesmo aparelho.
+- **Correção.** A porta do IPv6 sai como `::1`, e o `eu` procura a porta do IPv4 pelo tipo do soquete, não pela ordem.
+  Depois: 0 falhas em 40 do teste e 0 em 20 do arquivo `canal`, no mesmo Docker. Teste novo: `endereco_local_do_pc_atende`.
+- **Quem usa o app não era atingido por isto.** O celular recebe os endereços pelo `eu`, sem os de `127.0.0.1`, e o
+  iroh 1.6 lista o soquete IPv4 primeiro.
+- **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
+  chegava nenhum. A causa daquele caso continua não provada.
+
+## 1.0.10 publicada (19/12)
+
+Notas em `docs/arquivo/notas/NOTAS-1.0.10.md`. CI verde (ubuntu, windows, android). Downloads reconferidos: zip `0980b9f0…3520`
+(assinatura confere, `--version` 1.0.10, sem caminhos locais), apk `f63138fc…f64a`, certificado `5132e8c5…89e5`,
+versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
+
+- **Celular sem conexão desde 14/12: causa não provada.** O log do PC tem 481 "authentication failed" (17 e 18/12): o
+  primeiro pacote QUIC não abre, antes de saber quem chama. Pode nem ser o celular. Sondas contra o app em uso
+  conectaram sempre (direto, só relay, com endereços velhos), e um cliente de vida longa reconectou a um PC
+  reiniciado em outra porta. O que entrou: o PC registra a origem dessas tentativas ("tentativa de conexão ilegível
+  de …"), e o celular refaz o ponto iroh a cada 3 falhas seguidas (`Cliente::refazer_ponto`).
+- **Playlists.** Migração 0010: um gatilho guarda os dados da faixa de playlist que sai (`faixas_saidas`), e o fim da
+  varredura religa à cópia com mesmo título, artista principal e duração a até 3 s. As mortas de antes só têm o nome
+  do arquivo: `consertos_de_playlists` sugere e a pessoa confirma; com mais de uma versão, vem desmarcada.
+- **Janela ("RefCell already borrowed").** `ShowWindow`/`SetWindowPos` chamados com o GPUI emprestado reentravam no
+  procedimento da janela. Agora saem de uma linha própria (`sistema::na_janela`). Minimizar e abrir de novo 5 vezes:
+  16 erros no log da 1.0.9, nenhum na nova.
+- **Diagnóstico** sem a pasta pessoal nem o nome da conta do computador.
+- **Soulseek:** ver o item 1 de `docs/AFAZERES.md`.
+- **Feedback e trilha (PC).** `engine::trilha` guarda as últimas 2.000 linhas e grava `logs/trilha.txt` a cada 3 s;
+  um pânico ou exceção nativa vira `logs/queda.txt`, com a primeira falha preservada. `engine::anonimo` troca nomes,
+  caminhos, IPs e músicas por códigos, e `conferir` barra o envio se sobrar algo. `engine::relato` monta, enfileira e
+  envia. Receptor em `tools/receptor-feedback` (6 testes; no ar desde 18/12 em `audiophile-feedback.audiophiliac.workers.dev`). Testado de ponta a ponta no computador: queda
+  simulada → próxima abertura → envio automático → issue no GitHub de mentira. `RECEPTOR` aponta para o
+  Worker; para publicar de novo, `tools/receptor-feedback/publicar.ps1`.
+- **Feedback no celular e uma chave só (19/12).** Trilha, limpeza e fila saíram do motor para a crate `feedback`, usada
+  pelo PC e pelo `mobile-ffi`. `config.feedback.dados_anonimos` (PC) e `dados_anonimos` (celular) são a única chave;
+  desligada, vai só o que a pessoa escreveu. O celular manda direto ao receptor, porque muitas vezes é a ligação com
+  o PC que falha. Testado no emulador (Android 15, APK de lançamento) com o receptor real: relato, queda com a chave
+  ligada e desligada, prévia. Falta um celular de verdade e um travamento (ANR).
+- **DNS do celular.** O iroh no Android precisa de `install_android_jni_context`; sem ele, caía em `1.1.1.1`/`8.8.8.8`
+  e não lia as placas de rede (a trilha mostrou o pânico na primeira abertura). Registrado em `Contexto.registrar`,
+  antes de qualquer rede. É uma causa possível, não provada, das falhas de ligação celular ↔ PC.
+- **Novidades** saiu do celular.
+
+## 1.0.9 publicada (14/12)
+
+Conexão direta pelos endereços que o PC manda no `eu`, playlists do PC no celular, pedido do celular pelo relay,
+botões da janela com muitas abas, ícone novo na barra de status e nas notificações. Notas em `docs/arquivo/notas/NOTAS-1.0.9.md`.
+CI verde (ubuntu, windows, android). Downloads reconferidos: zip `db39cab6…9866` (assinatura confere, `--version`
+1.0.9, sem caminhos locais), apk `46ee238c…5336`, certificado `5132e8c5…89e5`, versionCode 109; `latest` = v1.0.9.
+A troca relay → direto ainda não foi vista num celular de verdade: o log do PC agora mostra os caminhos de cada
+conexão.
+
+### O que entrou na 1.0.9 (detalhes)
+
+- **Playlists do PC chegavam vazias no celular.** O PC manda `Playlists/*.m3u8`, mas só o Auxio lia esses arquivos; o app
+  do celular não (as do backup do Auxio vieram com 0 faixas). Agora o núcleo do celular (`importar_playlists_do_pc`)
+  lê os m3u8 depois de cada varredura e de cada sincronia: cria ou enche a playlist de mesmo nome (sem o sufixo
+  " (Audiophile)"), cresce quando chegam mais faixas e não sobrescreve uma que você editou no celular.
+- **Botões da janela sumiam com muitas abas.** O `TitleBar` do gpui-component não encolhe abaixo do conteúdo; a barra
+  de cima agora fica numa camada absoluta, as abas abertas encolhem até o ícone e o X, e minimizar, maximizar e
+  fechar ficam sempre. Conferido no app de teste.
+- **Pedido parado em "Enviando ao celular".** Fora do caminho direto (outro roteador da casa, 4G), a rodada automática
+  esperava o direto sem dizer nada. Agora um pedido feito pelo celular vai mesmo pelo relay (é um álbum), e a linha
+  diz "Esperando a rede do PC" quando a rodada foi adiada.
+- **Celular no relay mesmo na mesma rede (14/12, roteadores em modo AP).** O PC pinga o celular (pela rede de casa), o
+  firewall libera o app, mas desde a reabertura das 12:20 nenhuma conexão foi direta. A descoberta do iroh publica
+  só o relay; os endereços diretos eram trocados pelo próprio relay, que estava limitando o PC ("rate-limiting this
+  endpoint"). Agora o PC manda os endereços diretos no `eu`, o celular guarda no `pc.json` e, se a conexão está no
+  relay, abre outra discando direto (no máximo uma tentativa por minuto). O PC também registra no log os caminhos de
+  cada conexão, ao conectar e 20 s depois. Sem isso, "O PC está montando a lista…" levava minutos (o manifesto
+  inteiro pelo relay).
+- **Ícone antigo.** A barra de status do celular (notificações do player e da sincronia) usava a onda sonora; agora
+  é o "a" do Monograma. As notificações do Windows usavam o disco violeta antigo, gravado uma vez em
+  `nucleo/audiophile.png`; agora `audiophile-monograma.png`, tirado do ícone do .exe.
+
+## O caminho até a 1.0 e as versões 1.0.x
 
 Escrito em 12/12/2026. A R9 está aceita: o kit de imagens e texto do uso real (`R9_RETORNO.md`, 25 pontos, todos
 feitos) fez o papel do vídeo do `ACEITE.md`. O resto do questionário foi aceito ("todo o restante aceito").
@@ -8,7 +323,7 @@ começa quando o anterior está verde.
 
 | # | Passo | Quem | Pronto quando |
 | --- | --- | --- | --- |
-| L1 | **Versão 1.0.0**: workspace `1.0.0`, celular `versionName 1.0.0` / `versionCode 100`, notas da versão (`docs/NOTAS-1.0.md`, em português e inglês) | eu | versões batem nos dois apps; o app mostra 1.0.0 em Sobre |
+| L1 | **Versão 1.0.0**: workspace `1.0.0`, celular `versionName 1.0.0` / `versionCode 100`, notas da versão (`docs/arquivo/notas/NOTAS-1.0.md`, em português e inglês) | eu | versões batem nos dois apps; o app mostra 1.0.0 em Sobre |
 | L2 | **Chave de assinatura do celular**: hoje o release usa a chave de depuração (`build.gradle.kts`), que não serve para distribuir. Criar a chave própria do app (`app.audiophile`), fora do repositório; a senha fica num arquivo local que nunca vai para log, relatório ou commit; você guarda uma cópia (sem ela não há atualização do app no celular) | eu cria, você guarda | APK release assinado com a chave nova; `apksigner verify` ok |
 | L3 | **Build do celular**: abrir o Docker Desktop (os contêineres do Immich sobem junto), recompilar o núcleo e o APK release (`tools/android/docker.sh`, depois `release`); está sem compilar desde a R8.10 e ganhou o ícone novo | eu | APK gerado; emulador: abre, toca, pareia com o PC de rascunho, sincroniza; macaco de 5 000 eventos sem queda |
 | L4 | **Pacote do PC**: `tools/release/empacotar.ps1` → `dist/Audiophile-1.0.0-windows-x64.zip` + `.sha256`; conferir que o zip abre e roda num perfil de rascunho | eu | zip e SHA-256 conferidos |
@@ -19,21 +334,10 @@ começa quando o anterior está verde.
 | L9 | **Celular**: instalar o APK, parear (QR) e sincronizar; testar fora de casa (4G) e no carro (Android Auto) | você | pedido, sincronia e carro funcionando no celular real |
 | L10 | **Troca**: depois de alguns dias usando só o app novo, `migrar trocar confirmar` aposenta o Dopamine, o Nicotine+, o Audiophile em Python e o Auxio (com volta) | você | só o app novo em uso; 1.0 lançada |
 
-## Depois da 1.0
-
-**Em main, ainda sem versão (19/12):** "Trazer do Spotify" no PC, a primeira parte da 1.1 (`docs/AFAZERES.md`, item 3).
-Testado com .zips montados à mão (leitura, associação, reimportação, fila com limite, histórico) e na janela, em claro e
-escuro, com um perfil de teste. Para a prova real: abrir a tela, exportar no Exportify e conferir a prévia.
-
-**Também em main (19/12): o tutorial**, a última parte de código da 1.1 (`docs/AFAZERES.md`, item 4). Cinco passos no PC,
-cada um feito na tela de verdade e marcado pelo que o app vê; versão curta no celular; ajudas curtas no lugar da dúvida.
-A rede do Soulseek foi simulada: falta ver os passos 2 a 5 com uma conta nova e um celular de verdade.
+## Depois da 1.0 (plano de 12/12)
 
 Os problemas que você achar no uso real (L7–L10) viram a 1.0.1. Depois disso vem a R10 (paridade com o SoulSync,
 começando pelo Bemo), e então plugins, iOS e streaming (R-D7, R-D8, R-D10).
-
-**Lista de afazeres em ordem (14/12):** `docs/AFAZERES.md`: conta do Soulseek criada pelo app, logs anônimos e aba de Feedback, importar a conta
-do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada para quando o usuário pedir).
 
 ## Pendências conhecidas que não impedem a 1.0
 
@@ -46,7 +350,7 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
 
 ## Andamento
 
-- **L1 ✅ (12/12):** workspace `1.0.0`; celular `1.0.0` (`versionCode 100`); notas em `docs/NOTAS-1.0.md`.
+- **L1 ✅ (12/12):** workspace `1.0.0`; celular `1.0.0` (`versionCode 100`); notas em `docs/arquivo/notas/NOTAS-1.0.md`.
 - **L2 ✅ (12/12):** chave `audiophile-lancamento.jks` (RSA 4096, 100 anos, CN=Audiophile) em
   `%USERPROFILE%\.audiophile-assinatura\`, com a senha em `assinatura.properties` (gerada, nunca mostrada).
   Criada por `tools/android/criar_chave.sh`; o Docker monta a pasta em `/assinatura` (só leitura) e o
@@ -124,9 +428,9 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
     no artista ou no álbum; só a aproximada. As mais tocadas desempatam. A busca aproximada continua.
     Custo medido em 30 mil faixas: busca ampla ("a") de ~65 ms para ~95 ms; típica de ~5 ms para ~13 ms.
   - Arquivos publicados (SHA-256): `Audiophile-1.0.2-windows-x64.zip` `3786ba4d…ded78d0`;
-    `Audiophile-1.0.2.apk` `f85a2856…0288d1` (mesma chave da 1.0.0/1.0.1). Notas em `docs/NOTAS-1.0.2.md`.
+    `Audiophile-1.0.2.apk` `f85a2856…0288d1` (mesma chave da 1.0.0/1.0.1). Notas em `docs/arquivo/notas/NOTAS-1.0.2.md`.
 - **1.0.3 (12/12, publicada):** `Audiophile-1.0.3-windows-x64.zip` `ab0b4013…7b72dd8`, `Audiophile-1.0.3.apk`
-  `5c58bf7f…b5af6d9` (mesma chave). Notas em `docs/NOTAS-1.0.3.md`. O que entrou:
+  `5c58bf7f…b5af6d9` (mesma chave). Notas em `docs/arquivo/notas/NOTAS-1.0.3.md`. O que entrou:
   - *Depois da conferência de qualidade, as ações:* em Configurações › Coleção › Qualidade, acabada a
     conferência, aparecem "Versão sem perdas dos FLAC falsos (N)", "Também os suspeitos (N ao todo)", "Copiar a
     lista" e "Mostrar todos" (a lista mostrava só 60). Cada linha ganhou "Pedir à esteira uma versão sem perdas
@@ -149,13 +453,13 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
     confiança alta; sem um, pede a escolha) e com o "Aceita MP3" (campo novo `permitir_perdas` no pedido; um PC
     antigo ignora).
 - **1.0.4 (13/12, publicada):** `Audiophile-1.0.4-windows-x64.zip` `e420d8f9…bd628f2`, `Audiophile-1.0.4.apk`
-  `07ffd0d7…ec9c3dd` (mesma chave, conferido com `apksigner`). Notas em `docs/NOTAS-1.0.4.md`. Entram as duas
+  `07ffd0d7…ec9c3dd` (mesma chave, conferido com `apksigner`). Notas em `docs/arquivo/notas/NOTAS-1.0.4.md`. Entram as duas
   entradas abaixo. Zip sem caminhos desta máquina, abre num perfil de rascunho; a API do GitHub dá a v1.0.4
   como a mais nova. A consulta da 1.0.3 do PC deu 403 (limite de 60/h do IP estourado na hora; ver pendência
   do atualizador do PC acima).
 - **1.0.5 (13/12, publicada):** `Audiophile-1.0.5-windows-x64.zip` `b4ad7b08…dd53444d`, `Audiophile-1.0.5.apk`
   `84865420…71acb819` (mesma chave da 1.0.4, conferido com `apksigner`; versionCode 105). Notas em
-  `docs/NOTAS-1.0.5.md`. Entram a sincronização do celular corrigida, o teste PC↔celular, relay → direto e o
+  `docs/arquivo/notas/NOTAS-1.0.5.md`. Entram a sincronização do celular corrigida, o teste PC↔celular, relay → direto e o
   estresse da ligação (entradas abaixo). `releases/latest` aponta para a v1.0.5.
 - **L7–L10 ✅ (dito pelo usuário em 14/12):** usa o app todo dia desde a 1.0.0, fez a migração e aposentou o
   setup antigo (Dopamine, Nicotine+, Audiophile em Python, Auxio). A 1.0 está lançada; o retorno do uso real
@@ -164,7 +468,7 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
   `Audiophile-1.0.8.apk` `20cc7add…655cb7fe0` (versionCode 108, mesmo certificado `5132e8c5…89e5`); os dois
   conferidos baixando do GitHub. CI verde (Windows, Linux, Android); o macOS saiu do CI de cada envio
   (`.github/workflows/macos.yml`, só à mão), porque a fila sem máquina reprovava o envio. Notas em
-  `docs/NOTAS-1.0.8.md`. Cache de compilação: `tools/dev/limpar-target.ps1` (105 → 9 GB).
+  `docs/arquivo/notas/NOTAS-1.0.8.md`. Cache de compilação: `tools/dev/limpar-target.ps1` (105 → 9 GB).
 - **Retorno do uso diário (14/12; publicado na 1.0.8):**
   - *EQ paramétrico de verdade na tela:* o motor já era paramétrico (1.0.6), mas a tela seguia com 10
     deslizadores. Agora é um gráfico: pontos numerados arrastáveis (frequência e ganho), roda do mouse em cima
@@ -218,7 +522,7 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
 - **1.0.7 (14/12, publicada):** `Audiophile-1.0.7-windows-x64.zip` `b38cb38e…44f72a1a` + `.sha256` + `.sig`
   (conferida baixando do GitHub), `Audiophile-1.0.7.apk` `18b3ca38…438f16be` (versionCode 107, mesmo certificado
   `5132e8c5…89e5`, núcleo recompilado no build do APK; instalou por cima da 1.0.6 no emulador e abriu sem
-  erro). CI verde nos 3 sistemas + Android. Notas em `docs/NOTAS-1.0.7.md`. É a primeira atualização que a 1.0.6
+  erro). CI verde nos 3 sistemas + Android. Notas em `docs/arquivo/notas/NOTAS-1.0.7.md`. É a primeira atualização que a 1.0.6
   instala exigindo a assinatura.
 - **Transferência direta mais rápida (14/12; publicado na 1.0.7):** medido no Linux com `tc netem` (atraso,
   banda e perda feitos pelo próprio sistema), o mesmo conteúdo antes (1.0.6) → depois, `zz_velocidade_direta`:
@@ -240,7 +544,7 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
 - **1.0.6 (13/12, publicada):** `Audiophile-1.0.6-windows-x64.zip` `ae320236…d55ece27f` + `.sha256` + `.sig`
   (primeira assinada; conferida baixando do GitHub com a chave embutida), `Audiophile-1.0.6.apk` `e81170bf…69d2722f`
   (versionCode 106, mesmo certificado `5132e8c5…89e5`; instalou por cima no emulador e abriu). Notas em
-  `docs/NOTAS-1.0.6.md`. Antes, CI estável de novo (`4015088`, verde nos 3 sistemas + Android): `remoto_desligar`
+  `docs/arquivo/notas/NOTAS-1.0.6.md`. Antes, CI estável de novo (`4015088`, verde nos 3 sistemas + Android): `remoto_desligar`
   fecha o servidor na hora (com outra cópia viva ele seguia respondendo; o macOS do CI pegou), `social.rs` espera o
   `MessageAcked`, e o passo do apt tira a fonte da Microsoft que dava 403.
 - **CI verde de novo (13/12):** o `ci` do GitHub falhava desde a R0 (114 de 122 execuções) e mandava e-mail a cada push: `cargo fmt` nunca rodado; o app do PC não compilava fora do Windows (stubs faltando); testes com caminhos do Windows rodando no Linux/macOS (agora só no Windows); teste de disco exigindo HD/SSD numa máquina virtual. O macOS achou um defeito real: o limite de envio do Soulseek só valia depois do "EnvioComecou" (corrida; o começo saía sem freio); agora vale desde o primeiro byte. Commits 5888b6d, d3e6c6c, eda1c20.
@@ -396,261 +700,3 @@ do Spotify, tutorial para quem vem do Spotify, e depois a R11 (2.0, guardada par
     mexida nas últimas 24 h sempre é relida, porque arquivo ainda não indexado pelo Android não aparece; "Ler
     tudo de novo" ignora o lembrado). 20 mil faixas: primeira varredura 122 s → 30 s, abrir sem mudança
     96 s → 0,2–1 s; álbum novo e álbum apagado conferidos. A listagem mostra "N arquivos até agora".
-
-### Depois da 1.0.8 (14/12, ainda sem versão)
-
-- **Playlists do PC chegavam vazias no celular.** O PC manda `Playlists/*.m3u8`, mas só o Auxio lia esses arquivos; o app
-  do celular não (as do backup do Auxio vieram com 0 faixas). Agora o núcleo do celular (`importar_playlists_do_pc`)
-  lê os m3u8 depois de cada varredura e de cada sincronia: cria ou enche a playlist de mesmo nome (sem o sufixo
-  " (Audiophile)"), cresce quando chegam mais faixas e não sobrescreve uma que você editou no celular.
-- **Botões da janela sumiam com muitas abas.** O `TitleBar` do gpui-component não encolhe abaixo do conteúdo; a barra
-  de cima agora fica numa camada absoluta, as abas abertas encolhem até o ícone e o X, e minimizar, maximizar e
-  fechar ficam sempre. Conferido no app de teste.
-- **Pedido parado em "Enviando ao celular".** Fora do caminho direto (outro roteador da casa, 4G), a rodada automática
-  esperava o direto sem dizer nada. Agora um pedido feito pelo celular vai mesmo pelo relay (é um álbum), e a linha
-  diz "Esperando a rede do PC" quando a rodada foi adiada.
-- **Celular no relay mesmo na mesma rede (14/12, roteadores em modo AP).** O PC pinga o celular (192.168.0.x), o
-  firewall libera o app, mas desde a reabertura das 12:20 nenhuma conexão foi direta. A descoberta do iroh publica
-  só o relay; os endereços diretos eram trocados pelo próprio relay, que estava limitando o PC ("rate-limiting this
-  endpoint"). Agora o PC manda os endereços diretos no `eu`, o celular guarda no `pc.json` e, se a conexão está no
-  relay, abre outra discando direto (no máximo uma tentativa por minuto). O PC também registra no log os caminhos de
-  cada conexão, ao conectar e 20 s depois. Sem isso, "O PC está montando a lista…" levava minutos (o manifesto
-  inteiro pelo relay).
-- **Ícone antigo.** A barra de status do celular (notificações do player e da sincronia) usava a onda sonora; agora
-  é o "a" do Monograma. As notificações do Windows usavam o disco violeta antigo, gravado uma vez em
-  `nucleo/audiophile.png`; agora `audiophile-monograma.png`, tirado do ícone do .exe.
-
-### 1.0.9 publicada (14/12)
-
-Conexão direta pelos endereços que o PC manda no `eu`, playlists do PC no celular, pedido do celular pelo relay,
-botões da janela com muitas abas, ícone novo na barra de status e nas notificações. Notas em `docs/NOTAS-1.0.9.md`.
-CI verde (ubuntu, windows, android). Downloads reconferidos: zip `db39cab6…9866` (assinatura confere, `--version`
-1.0.9, sem caminhos locais), apk `46ee238c…5336`, certificado `5132e8c5…89e5`, versionCode 109; `latest` = v1.0.9.
-A troca relay → direto ainda não foi vista num celular de verdade: o log do PC agora mostra os caminhos de cada
-conexão.
-
-### 1.0.10 publicada (19/12)
-
-Notas em `docs/NOTAS-1.0.10.md`. CI verde (ubuntu, windows, android). Downloads reconferidos: zip `0980b9f0…3520`
-(assinatura confere, `--version` 1.0.10, sem caminhos locais), apk `f63138fc…f64a`, certificado `5132e8c5…89e5`,
-versionCode 110; `latest` = v1.0.10. Não testada num celular de verdade.
-
-- **Celular sem conexão desde 14/12: causa não provada.** O log do PC tem 481 "authentication failed" (17 e 18/12): o
-  primeiro pacote QUIC não abre, antes de saber quem chama. Pode nem ser o celular. Sondas contra o app em uso
-  conectaram sempre (direto, só relay, com endereços velhos), e um cliente de vida longa reconectou a um PC
-  reiniciado em outra porta. O que entrou: o PC registra a origem dessas tentativas ("tentativa de conexão ilegível
-  de …"), e o celular refaz o ponto iroh a cada 3 falhas seguidas (`Cliente::refazer_ponto`).
-- **Playlists.** Migração 0010: um gatilho guarda os dados da faixa de playlist que sai (`faixas_saidas`), e o fim da
-  varredura religa à cópia com mesmo título, artista principal e duração a até 3 s. As mortas de antes só têm o nome
-  do arquivo: `consertos_de_playlists` sugere e a pessoa confirma; com mais de uma versão, vem desmarcada.
-- **Janela ("RefCell already borrowed").** `ShowWindow`/`SetWindowPos` chamados com o GPUI emprestado reentravam no
-  procedimento da janela. Agora saem de uma linha própria (`sistema::na_janela`). Minimizar e abrir de novo 5 vezes:
-  16 erros no log da 1.0.9, nenhum na nova.
-- **Diagnóstico** sem a pasta pessoal nem o nome da conta do computador.
-- **Soulseek:** ver o item 1 de `docs/AFAZERES.md`.
-- **Feedback e trilha (PC).** `engine::trilha` guarda as últimas 2.000 linhas e grava `logs/trilha.txt` a cada 3 s;
-  um pânico ou exceção nativa vira `logs/queda.txt`, com a primeira falha preservada. `engine::anonimo` troca nomes,
-  caminhos, IPs e músicas por códigos, e `conferir` barra o envio se sobrar algo. `engine::relato` monta, enfileira e
-  envia. Receptor em `tools/receptor-feedback` (6 testes; no ar desde 18/12 em `audiophile-feedback.audiophiliac.workers.dev`). Testado de ponta a ponta no computador: queda
-  simulada → próxima abertura → envio automático → issue no GitHub de mentira. `RECEPTOR` aponta para o
-  Worker; para publicar de novo, `tools/receptor-feedback/publicar.ps1`.
-- **Feedback no celular e uma chave só (19/12).** Trilha, limpeza e fila saíram do motor para a crate `feedback`, usada
-  pelo PC e pelo `mobile-ffi`. `config.feedback.dados_anonimos` (PC) e `dados_anonimos` (celular) são a única chave;
-  desligada, vai só o que a pessoa escreveu. O celular manda direto ao receptor, porque muitas vezes é a ligação com
-  o PC que falha. Testado no emulador (Android 15, APK de lançamento) com o receptor real: relato, queda com a chave
-  ligada e desligada, prévia. Falta um celular de verdade e um travamento (ANR).
-- **DNS do celular.** O iroh no Android precisa de `install_android_jni_context`; sem ele, caía em `1.1.1.1`/`8.8.8.8`
-  e não lia as placas de rede (a trilha mostrou o pânico na primeira abertura). Registrado em `Contexto.registrar`,
-  antes de qualquer rede. É uma causa possível, não provada, das falhas de ligação celular ↔ PC.
-- **Novidades** saiu do celular.
-
-### 1.1.0 publicada (20/12)
-
-Spotify, escolha do celular e tutorial (abaixo), estatísticas no PC, bandeja e miniplayer. Notas em
-`docs/NOTAS-1.1.0.md`. CI verde (ubuntu, windows, android) no código dos pacotes. Downloads reconferidos: zip
-`ce6cddc0…420b` (assinatura confere, `--version` 1.1.0, sem caminhos locais), apk `838df48a…792d`, certificado
-`5132e8c5…89e5`, versionCode 10100 (daqui em diante: maior×10000 + menor×100 + correção); `latest` = v1.1.0. O README e
-o guia de `audiophile-releases` foram atualizados junto. Não testada num celular de verdade.
-
-- **`audiophile --help` migrava o banco do usuário.** Qualquer opção desconhecida abria o motor no perfil real. Em 19/12
-  isso, rodado durante o desenvolvimento, levou um banco de verdade à versão 12, que a 1.0.10 instalada não abre.
-  Corrigido: ajuda e opções desconhecidas não abrem o motor. Em teste, `audiophile.exe` usa `--dados PASTA` e `audiophile-desktop.exe` usa `--portatil PASTA`; o app de janela
-  ignora `--dados`.
-- **Fechar vai para a área de notificação (20/12).** Um segundo tratador de fechar no `main.rs` anulava o da bandeja. E só há
-  uma cópia por perfil, também depois de instalar e com a primeira ainda abrindo. Conferido no `.exe` do pacote.
-- **Estatísticas no PC (20/12).** Tela nova ao lado de Você; a conta foi para `core-store::estatisticas` e o celular usa a mesma. O que toca no celular fica de fora: só chegam contagens sem data.
-- **Miniplayer (20/12).** No formato capa, apertar um botão começava o arrasto da janela e o clique se perdia. Nome,
-  controles, linha do tempo e opções foram para uma segunda janela que desliza para o lado com espaço, sem cobrir a
-  capa. Provado com mouse real num monitor a 175%; dois monitores só em teste de unidade.
-- **Voltar da 1.1.0 para a 1.0.x não funciona** com o mesmo banco (versão 12; a 1.0.10 vai até a 10).
-
-### O que entrou na 1.1.0 (detalhes)
-
-**O celular escolhe o que recebe do PC (19/12).** Em "Você" → PC → "O que recebo do PC". As opções se somam: Tudo,
-músicas mais tocadas, álbuns mais tocados, curtidas, o que eu pedi daqui, playlists, artistas, álbuns e músicas uma a
-uma, com limite de espaço. O diálogo "Mudar" do PC edita a mesma escolha.
-
-- **Onde mora.** Uma escolha por aparelho, no banco do PC (`aparelhos.selecao`, `sync::selecao::Selecao`). O celular
-  guarda só a última que viu e o rascunho. JSON antigo continua valendo: campo novo ausente = desligado.
-- **Nada mudou de sentido.** `mais_tocadas` continua sendo N **álbuns** e `playlists` continua sendo os álbuns
-  inteiros. As novidades têm campo próprio: `mais_musicas` (N **músicas**), `playlists_musicas`, `musicas`, `curtidas`
-  e `pedidos`.
-- **Prioridade com limite:** músicas uma a uma → o resto escolhido à mão → mais tocadas → Tudo. Com Tudo ligado e sem
-  limite, o resto não muda nada, e a tela diz isso.
-- **Álbum parcial.** Vão os áudios escolhidos, a letra e a capa, sem o `.m3u` do álbum. O celular não o conta como
-  álbum completo (`chave` vazia, `chave_parcial`).
-- **Só a pasta Prontos.** O que ainda não foi convertido não aparece para escolher; a tela diz quantas músicas são.
-- **Prévia antes de aplicar:** quantas ficam, quanto baixa e quais saem. A lista do que sai volta ao PC junto com a
-  escolha; se ela mudou nesse meio-tempo, nada é aplicado e a conta aparece de novo. Enquanto a folha está aberta, o
-  recebimento espera. `MAX_REMOVER` (200) continua valendo: passar dele só com a confirmação daquela escolha
-  (`Remocao::DaEscolha`). Escolha que não leva nada não apaga nada, e arquivo que não veio do PC não é tocado.
-- **Os dois lados mudaram.** Quem grava manda a escolha de onde partiu (`base`). Se não é mais a do PC, as duas são
-  juntadas em três vias e a pessoa confere de novo.
-- **No meio de um recebimento**, a rodada para em até 250 ms, guarda o que chegou e recomeça com a lista nova.
-- **Sem o PC**, a tela mostra a última escolha conhecida e guarda o rascunho, que só vale depois de conferido com o PC.
-  **PC antigo:** aviso para atualizar, e continua chegando o que está escolhido lá.
-- **Catálogo.** O PC manda a lista em páginas, com versão; o celular guarda e só pede de novo quando ela muda. As capas
-  vêm em lotes de 48 e não são pedidas pelo relay.
-- **Testado** com perfil de teste e emulador (Android 15, APK de lançamento) e uma biblioteca fictícia de 5.200
-  músicas: listas e busca, prévia, 4.991 saídas confirmadas com 441 arquivos de outras pastas intactos, troca no meio
-  (sem arquivo parcial sobrando), conflito, sem o PC, PC 1.0.9, claro, escuro e fonte grande. Falta um celular de
-  verdade e a rede pelo relay.
-- **Continua como era:** todas as playlists da pasta Prontos vão para o celular, então uma que não tenha música
-  escolhida aparece com 0 faixas.
-- **Tema claro do celular:** pílulas, interruptores desligados e trilhos de progresso eram brancos sobre o cartão
-  branco; agora usam `Cores.peca`.
-
-**Feedback no PC:** o destaque de "O que é?" e "Onde aconteceu?" acompanha a opção escolhida na hora.
-
-**Testes de reconexão do canal no Linux (19/12): porta errada, não reconexão.** `ponto_refeito_…` falhava em 8 de 12 e
-`celular_guarda_o_pc_…` em 7 de 16 no Docker. O iroh abre um soquete IPv4 e outro IPv6, cada um com a sua porta, e
-`Servidor::endereco()` escrevia as duas como `127.0.0.1`. Os testes usam a menor: quando era a do IPv6, discavam uma
-porta em que o PC não atende em IPv4.
-
-- **Prova.** Com o `tracing` do iroh dos dois lados, na falha o PC não recebeu pacote nenhum depois da troca de
-  endereço. Com o prazo de 30 s também falhou (1 de 2), pelo mesmo motivo: não era prazo curto, ponto refeito nem
-  estado velho do mesmo aparelho.
-- **Correção.** A porta do IPv6 sai como `::1`, e o `eu` procura a porta do IPv4 pelo tipo do soquete, não pela ordem.
-  Depois: 0 falhas em 40 do teste e 0 em 20 do arquivo `canal`, no mesmo Docker. Teste novo: `endereco_local_do_pc_atende`.
-- **Quem usa o app não era atingido por isto.** O celular recebe os endereços pelo `eu`, sem os de `127.0.0.1`, e o
-  iroh 1.6 lista o soquete IPv4 primeiro.
-- **Não explica os 481 "authentication failed" da 1.0.10.** Lá os pacotes chegavam ao PC e não abriam; aqui não
-  chegava nenhum. A causa daquele caso continua não provada.
-
-## 2.2.0 publicada (22/12)
-
-Celular reconecta sozinho (fim do laço de refazer o ponto, chave nunca trocada por cima, aviso de versão e de bateria),
-revisão de tela do PC (225 → 8 problemas no mínimo com texto longo), substitutas em playlists, letras em massa, Mais
-tocadas do artista, álbum e artista clicáveis, link de álbum na Esteira, Soulseek sem conta, compatibilidade `.fext`
-do navegador (`home_env`/`home_layout`), bancada de testes e testes só no loopback. Notas em `docs/NOTAS-2.2.0.md`.
-
-- Commit da versão `eb82ebf`, CI verde; `antes-de-enviar` verde (543 s).
-- PC: zip `c7e7a1ed…f756` (59,1 MB), `--version` 2.2.0, 0 caminhos locais, bancada fora do pacote, assinatura de
-  atualização confere, abriu num perfil novo (95 MB).
-- Celular: APK `37d0923f…f551`, versionCode 20200, certificado `5132e8c5…89e5`; emulador 2.1.1 → 2.2.0 sem FATAL/ANR.
-- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
-
-## 2.1.1 publicada (21/12)
-
-Notas em `docs/NOTAS-2.1.1.md`: navegador dos plugins sem `browser.json` (ficha gerada pelo conteúdo, programa trocável) e
-limite próprio (8192 arquivos, 4 GB); teste de privadas do Soulseek sem corrida. Antes do envio: o pacote de navegador do
-usuário (pasta e zip montado dela) instalou num perfil de teste, programa principal certo entre 7, versão lida, sem args;
-956 testes e clippy limpos. Zip `cba4a8fc…ec4a` (assinado, `--version` 2.1.1, sem caminhos locais, abre num perfil novo),
-apk `versionCode` 20101, certificado `5132e8c5…89e5`; emulador 2.1.0 → 2.1.1 sem falhas. CI verde no `9b06542`.
-Downloads de `latest` iguais aos locais.
-
-## 2.1.0 publicada (21/12)
-
-Notas em `docs/NOTAS-2.1.0.md`: capas que faltam e foto do artista (Trocar capa/foto, também no celular), navegador dos
-plugins entregue pelo app (contrato em `docs/NAVEGADOR-DOS-PLUGINS.md`) e lista de bloqueio, paridade com o formato `.fext`,
-avisos da Esteira. Textos novos só em PT e EN. Zip `f818f3b6…6215` (assinado, `--version` 2.1.0, sem caminhos locais,
-abre num perfil novo), apk `versionCode` 20100, certificado `5132e8c5…89e5`; no emulador a 2.0.1 oficial atualizou para a
-2.1.0 e abriu sem falhas. CI verde no `8ea6fc0`. Downloads de `latest` iguais aos locais. Não provado: celular real e 4G,
-o navegador dos plugins com um navegador de verdade, downloads reais.
-
-## 2.0.1 publicada (21/12)
-
-Notas em `docs/NOTAS-2.0.1.md`: correções no PC vindas do uso (plugins, letras, abas, Esteira). Zip `0042c4ba…17da` (assinado,
-`--version` 2.0.1, sem caminhos locais, abre num perfil novo), apk `cd5be2fb…32ff`, certificado `5132e8c5…89e5`, versionCode
-20001. CI verde no `09d6fc2`; depois dele só entrou a instalação de vários plugins, com os testes locais. `latest` = v2.0.1.
-Não visto na tela: os botões Rever/Cancelar todos e a pergunta de vários plugins.
-
-## 2.0.0 publicada (21/12)
-
-Notas em `docs/NOTAS-2.0.0.md`. CI verde (ubuntu, windows, android) no commit `d26815f`. Zip `96f8b669…1d86` (assinado,
-`--version` 2.0.0, sem caminhos locais, abre num perfil novo), apk `9b66c6ff…125b`, certificado `5132e8c5…89e5`,
-versionCode 20000; no emulador, atualizou da 1.1.1 e abriu. `latest` = v2.0.0. As frases novas do tutorial estão só em
-português e inglês. Falta provar: celular de verdade, 4G e a rede real do Soulseek.
-
-## 1.1.1 publicada (20/12)
-
-Notas em `docs/NOTAS-1.1.1.md`. CI verde (ubuntu, windows, android) no commit `42fcb08`. Downloads reconferidos: zip
-`bf06e45a…f178` (assinatura confere, `--version` 1.1.1, sem caminhos locais, abre num perfil novo), apk `10761703…7d02`,
-certificado `5132e8c5…89e5`, versionCode 10101; `latest` = v1.1.1. README e guia de `audiophile-releases` atualizados.
-Falta provar: rede real do Soulseek, celular de verdade, arrasto do miniplayer com o mouse.
-
-### O que entrou na 1.1.1 (detalhes)
-
-Retorno do usuário de 20/12/2026 sobre a 1.1.0 (correções para a 1.1.1, notas em `docs/NOTAS-1.1.1.md`):
-
-1. **Buscas automáticas fora da aba Buscar.** As buscas da esteira usavam o mesmo pedido do cliente Soulseek que as
-   da tela, e a tela abria uma aba para todo `BuscaIniciada` (e gravava no histórico). Agora o pedido leva `auto`; a
-   tela ignora essas e o histórico não as grava. Uma vez por perfil, o histórico perde as consultas que a esteira já fez.
-2. **"Sincronização" lenta = Trazer do Spotify.** O perfil deste PC nunca usou a importação (0 itens; nenhum pedido novo
-   desde 16/12; compartilha 869 arquivos) e a captura diz "Nada compartilhado ainda": era o perfil novo de outra
-   pessoa, baixando uma lista do Spotify. Causas: a esteira fazia no máximo 60 buscas por hora (1 a cada 5 s, 4
-   juntas); o Spotify só abria pedido novo com menos de 6 andando, contando os que baixavam; e cada faixa era uma
-   busca. Agora: até 6 buscando e 40 andando, faixas do mesmo álbum numa busca de álbum com `faltam`, e "não
-   achado" só volta sozinho depois de 7 dias (até 3 vezes).
-   **Depois (mesmo dia): conta de um amigo parou de achar qualquer coisa** ("linkin park" com 0 resultados, logo depois
-   de ~55 buscas automáticas em rajada). Decisão do usuário: as automáticas nunca podem disparar o bloqueio. Agora
-   elas só saem pela wishlist do servidor (`WishlistSearch`, código 103), uma por intervalo que o servidor manda
-   (`WishlistInterval`, código 104: "quase sempre 12 minutos, 2 para privilegiados" segundo o SLSKPROTOCOL do
-   Nicotine+, que faz uma por intervalo em `_do_next_wishlist_search`), dividindo a vez com a wishlist da pessoa
-   (`slsk_client::vez`). Pedidos feitos pela pessoa (origem `app`/`celular`, primeira busca) saem como busca comum em
-   `LimitesBusca::PESSOA` (1 a cada 10 s, 3 juntas, 20/h); o resto espera a vez, álbum antes de faixa e nova tentativa
-   por último. Cada automática junta respostas por 40 s. Se duas buscas da pessoa seguidas voltam vazias depois de
-   outras terem achado, o cliente pausa as automáticas (`Evento::BuscasPararam`) até uma voltar a achar; a busca
-   vazia e o diagnóstico da rede dizem a causa, e o diagnóstico refaz a busca de teste se ela tem mais de 5 min.
-   Medida (`cargo test -p engine ritmo -- --nocapture`, 500 faixas falsas, 3 em 10 sem resultado, 8 min por
-   download): 1.1.0, 500 buscas comuns em 8,7 h (em rajada); agora 180 buscas pela wishlist em 36 h. 500 álbuns
-   inteiros = 500 buscas ≈ 100 h (uns 4 dias). Hipóteses conferidas no código: a busca de teste já exigia um
-   resultado real que confere com "love" (não "qualquer sinal"); porta fechada recebe resultados pela conexão
-   indireta (teste novo `quem_esta_com_a_porta_fechada_recebe_resultados_pela_conexao_indireta`); o Nicotine+ não
-   olha se quem busca compartilha. Falta o log da conta do amigo para confirmar o bloqueio.
-3. **Tutorial sem beco para quem chega sem nada.** Percorrido num perfil vazio (`--portatil`, capturas por
-   `PrintWindow`, demos novas `--abrir guia_vazio` e `guia_vazio_celular`). Travas achadas: pasta vazia ficava em
-   "atenção" para sempre; Baixar não tinha sugestão nem saída; Celular sem celular não terminava; no celular, Receber
-   esperava música que o PC não tinha; o Início vazio oferecia "Tocar tudo no aleatório" e repetia "Sua coleção".
-   Agora: pasta lida (mesmo vazia) conta como compartilhada; Baixar tem "Buscar a sugestão" (The Slip, do Nine Inch
-   Nails, liberado de graça pela banda) e "Não preciso agora"; Celular tem "Não uso celular"; pular só vale quando a
-   pessoa diz (`Marcas::baixar_pulado`/`celular_pulado`); no celular, "Fica para depois" em Receber; Início vazio
-   mostra "Como começar". A tela de estatísticas vazia não foi vista (o `--abrir` não abre essa tela).
-4. **Uma pasta da coleção.** Antes eram cinco pastas independentes: `biblioteca.pastas` (lida), `esteira.colecao`
-   (onde a esteira guarda), `esteira.recebidos`/`soulseek.transferencias.pasta_downloads` (downloads, por padrão
-   `~/Music/Soulseek/downloads`, à vista), `esteira.prontos` (cópias para o celular) e
-   `soulseek.transferencias.compartilhadas`. Agora `biblioteca.colecao` é a pasta e `engine::colecao::derivar` põe o
-   resto: biblioteca = ela, esteira = ela, compartilhada = ela; incompletos e baixados em `<dados>/soulseek`, prontos
-   em `<dados>/celular` (os prontos de quem já tinha ficam onde estavam). Só configuração, sem migração de banco
-   (segue v12). Ao atualizar nada muda: Configurações › Coleção mostra a prévia ("Juntar", "Agora não"); juntar
-   guarda `antes_de_juntar` e "Desfazer" volta igual. Boas-vindas e tutorial pedem uma pasta só; escolher a pasta na
-   tela da Esteira, para quem tem pastas separadas, continua como na 1.1.0. O celular não mostra pastas do PC.
-   Conferido na tela (perfil com pastas separadas: prévia; depois de juntar: uma linha + desfazer); as boas-vindas
-   novas não foram vistas na tela (precisam de clique).
-5. **Tutorial do PC testado de ponta a ponta.** App de verdade em perfis descartáveis, com o servidor falso do exemplo
-   `palco` (`cargo run -p slsk-client --example palco`). Casos, achados, correções e o que falta provar em
-   `docs/TUTORIAL-TESTE.md`. A Esteira também não recria mais vazia a pasta da coleção que sumiu.
-6. **O Soulseek compartilha só música e o que acompanha o disco** (decisão do usuário, 20/12). Antes saía qualquer
-   arquivo da pasta. As extensões moram num lugar só, `core_model::arquivos`, e valem para a biblioteca, a importação e
-   o compartilhamento (`ACOMPANHANTES`: jpg, jpeg, png, webp, cue, log, lrc, m3u, m3u8, txt, nfo, pdf, accurip, md5,
-   sfv, ffp; o `.nfo` passou a vir também na importação). Regra, em `slsk_client::compartilhar::escanear`:
-   - áudio que o app reconhece sai sempre;
-   - acompanhante só sai numa pasta de disco: com música direto nela, com `CD1`/`Disc 2`... com música dentro, ou nas
-     pastas `Scans`, `Artwork`, `Encarte`, `Lyrics`... de um disco;
-   - a pasta escolhida nunca é um disco: música solta na raiz sai, o resto da raiz não. Quem compartilhar direto a
-     pasta de um álbum só manda as músicas;
-   - ocultos, de sistema, temporários, parciais, downloads pela metade e pastas de trabalho da esteira não saem;
-   - pasta sem nada a compartilhar não mostra nem o nome.
-   Busca, navegação, conteúdo de pasta e pedido de envio leem só esse índice, refeito em memória a cada abertura; em
-   disco há só o cache dos atributos de áudio, então não existe índice antigo para migrar. Os filtros "Não
-   compartilhar" da pessoa tiram mais, nunca põem de volta.

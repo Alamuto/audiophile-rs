@@ -106,7 +106,8 @@ impl Casca {
     }
 
     pub(super) fn tela_soulseek(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        let cfg = self.motor.config().soulseek;
+        let cfg = self.motor.config();
+        let cfg = &cfg.soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();
         let demo = matches!(&self.slsk.estado, engine::soulseek::Estado::Conectado { usuario, .. } if usuario == "ouvinte_exemplo");
         let topo = self.topo_slsk(
@@ -833,7 +834,8 @@ impl Casca {
 
     /// A wishlist: o que buscar sozinho, de tempos em tempos (o servidor dá o intervalo).
     fn painel_desejos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let desejos = self.motor.config().soulseek.busca.desejos;
+        let desejos = self.motor.config();
+        let desejos = &desejos.soulseek.busca.desejos;
         let intervalo = self.slsk.intervalo_desejos;
         let guardar = self.botao(
             "slsk_wish_add",
@@ -1317,7 +1319,8 @@ impl Casca {
     /// Filtros avançados da busca aberta, na sintaxe do Nicotine+. Valem enquanto se digita.
     fn painel_filtros(&mut self, sel: usize, k: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let f = self.slsk.buscas[sel].filtros.clone();
-        let c = self.motor.config().soulseek.busca;
+        let c = self.motor.config();
+        let c = &c.soulseek.busca;
         let padrao = c.filtros_ligados && c.filtros_padrao == f && f.ativos() > 0;
         use crate::slsk_ui::CampoFiltro as C;
         let campos = self.slsk.campos_filtro.clone();
@@ -2535,7 +2538,8 @@ impl Casca {
             cx,
             s(AcaoSlsk::RecarregarUsuario(sel)),
         );
-        let cfg = self.motor.config().soulseek;
+        let cfg = self.motor.config();
+        let cfg = &cfg.soulseek;
         let amigo = cfg.amigos.iter().any(|a| a.nome == nome);
         let ignorado = cfg.ignorados.contains(&nome);
         let banido = cfg.banidos.contains(&nome);
@@ -3357,7 +3361,8 @@ impl Casca {
     }
 
     pub(super) fn blocos_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
-        let c = self.motor.config().soulseek;
+        let c = self.motor.config();
+        let c = &c.soulseek;
         let t_ = &c.transferencias;
         let tem_senha = self.motor.soulseek_tem_senha();
         let tem_conta = !c.usuario.trim().is_empty() && tem_senha;
@@ -3368,7 +3373,7 @@ impl Casca {
             _ if tem_conta => trf!("{a0} · senha guardada neste computador", a0 = c.usuario),
             _ => tr!("Nenhuma conta. Um nome livre e uma senha criam a conta no primeiro login.").to_owned(),
         };
-        let mut ctl = div().flex().items_center().gap(px(8.0));
+        let mut ctl = div().flex().flex_wrap().items_center().gap(px(8.0));
         if !tem_conta {
             ctl = ctl.child(self.botao(
                 "cfg_slsk_criar",
@@ -3770,7 +3775,7 @@ impl Casca {
             v,
             cx,
         );
-        let x = self.extras_slsk(&c, v, cx);
+        let x = self.extras_slsk(c, v, cx);
         let mut conta_l = vec![conta, ao_abrir];
         conta_l.extend(x.conta);
         comp.extend(x.compartilhamento);
@@ -3800,7 +3805,7 @@ impl Casca {
                 linhas: up,
             },
         ];
-        blocos.extend(self.blocos_slsk_extra(&c, v, cx));
+        blocos.extend(self.blocos_slsk_extra(c, v, cx));
         blocos
     }
 }

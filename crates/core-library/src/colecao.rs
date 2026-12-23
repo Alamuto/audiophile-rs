@@ -57,6 +57,8 @@ pub struct Faixa {
     pub tocada_em: i64,
     pub amada: bool,
     pub nota: u32,
+    /// FLAC falso (o Verificador): os kbps prováveis de onde veio. 0: não é falso, ou não se sabe.
+    pub fonte_kbps: u32,
     /// índice em `Colecao::albuns`
     pub album_idx: usize,
     /// texto dobrado (sem acento, minúsculo) de título, artistas e álbum, para o filtro
@@ -68,6 +70,15 @@ pub struct Faixa {
 }
 
 impl Faixa {
+    /// (bits, taxa, kbps) para comparar duas cópias: um FLAC falso vale o arquivo com perdas de onde veio.
+    pub fn nota_qualidade(&self) -> (u32, u32, u32) {
+        if self.fonte_kbps > 0 {
+            (0, 0, self.fonte_kbps)
+        } else {
+            (self.bits, self.taxa, self.kbps)
+        }
+    }
+
     /// Título para mostrar: o da tag, ou o nome do arquivo sem extensão.
     pub fn titulo_ou_arquivo(&self) -> &str {
         if self.titulo.trim().is_empty() {
@@ -132,6 +143,18 @@ pub struct Album {
     pub busca: String,
     chave_titulo: String,
     chave_artista: String,
+}
+
+/// Por que uma versão é a sugerida entre as repetidas (ver [`Colecao::melhor_repetida`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PorQue {
+    Qualidade,
+    NaoECopia,
+    AlbumMaisCompleto,
+    TemCapa,
+    MaisOuvida,
+    /// nada as separa: fica a que chegou primeiro
+    Iguais,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -274,26 +297,69 @@ pub struct Colecao {
     pub busca_aproximada: bool,
     /// A lista de faixas mostra uma só de cada música repetida (Dopamine: `hideDuplicateTracks`).
     pub esconder_duplicadas: bool,
+    caminhos: Caminhos,
+}
+
+/// De caminho para índice em `Colecao::faixas`, sem outra cópia dos caminhos: guarda só o resumo de cada um e
+/// confere na própria faixa (um mapa por texto custava uns 100 bytes por faixa).
+#[derive(Debug, Clone, Default)]
+struct Caminhos {
+    sal: std::collections::hash_map::RandomState,
+    por_resumo: HashMap<u64, u32>,
+    /// os de resumo igual ao de outro caminho (raríssimos)
+    choques: Vec<u32>,
+}
+
+impl Caminhos {
+    fn montar(faixas: &[Faixa]) -> Self {
+        let mut c = Self {
+            por_resumo: HashMap::with_capacity(faixas.len()),
+            ..Self::default()
+        };
+        for (i, f) in faixas.iter().enumerate() {
+            let r = c.resumo(&f.caminho);
+            c.guardar(r, i as u32);
+        }
+        c
+    }
+
+    fn resumo(&self, caminho: &str) -> u64 {
+        use std::hash::BuildHasher as _;
+        self.sal.hash_one(caminho)
+    }
+
+    fn guardar(&mut self, resumo: u64, i: u32) {
+        if let Some(outro) = self.por_resumo.insert(resumo, i) {
+            self.choques.push(outro);
+        }
+    }
+
+    fn achar(&self, faixas: &[Faixa], caminho: &str) -> Option<usize> {
+        let e_ele = |i: &&u32| faixas.get(**i as usize).is_some_and(|f| f.caminho == caminho);
+        let achado = self.por_resumo.get(&self.resumo(caminho))?;
+        Some(achado)
+            .filter(e_ele)
+            .or_else(|| self.choques.iter().rev().find(e_ele))
+            .map(|&i| i as usize)
+    }
 }
 
 impl Colecao {
     /// Monta tudo. `raizes` são as pastas vigiadas (para a árvore de pastas).
     pub fn montar(linhas: Vec<LinhaColecao>, separadores: &[&str], excecoes: &[&str], raizes: &[String]) -> Self {
-        let de_album: Vec<String> = linhas.iter().flat_map(|l| limpos(&l.artistas_album)).collect();
-        let inteiros: Vec<String> = linhas.iter().flat_map(|l| limpos(&l.artistas)).collect();
         let conhecidos = crate::agrupar::ArtistasConhecidos::novo(
-            de_album.iter().map(String::as_str),
-            inteiros.iter().map(String::as_str),
+            linhas.iter().flat_map(|l| limpos(&l.artistas_album)),
+            linhas.iter().flat_map(|l| limpos(&l.artistas)),
         );
         let mut faixas: Vec<Faixa> = linhas
             .into_iter()
             .map(|l| {
-                let artistas = crate::agrupar::separar_artistas_na_colecao(
+                let artistas = justo(crate::agrupar::separar_artistas_na_colecao(
                     &limpos(&l.artistas),
                     separadores,
                     excecoes,
                     &conhecidos,
-                );
+                ));
                 let artistas_album = limpos(&l.artistas_album);
                 let generos = limpos(&l.generos);
                 Faixa {
@@ -318,6 +384,7 @@ impl Colecao {
                     tocada_em: l.tocada_em,
                     amada: l.amada,
                     nota: l.nota,
+                    fonte_kbps: l.fonte_kbps,
                     album_idx: 0,
                     busca: String::new(),
                     copia_de: None,
@@ -379,8 +446,7 @@ impl Colecao {
                         artistas_faixa.push(n.clone());
                     }
                 }
-                let nota = |x: &Faixa| (x.bits, x.taxa, x.kbps);
-                if melhor.is_none_or(|m| nota(f) > nota(m)) {
+                if melhor.is_none_or(|m| f.nota_qualidade() > m.nota_qualidade()) {
                     melhor = Some(f);
                 }
             }
@@ -395,7 +461,7 @@ impl Colecao {
             };
             if let Some(m) = melhor {
                 a.qualidade = m.qualidade();
-                a.hi_res = m.bits > 16 || m.taxa > 48_000;
+                a.hi_res = m.fonte_kbps == 0 && (m.bits > 16 || m.taxa > 48_000);
             }
             // numa coletânea cada faixa traz a capa do seu disco de origem, e a primeira que aparecesse virava a da
             // coletânea (retorno R9, item 12: Tom Waits na "Test Speakers"); ver `capa_album`
@@ -405,6 +471,10 @@ impl Colecao {
             a.chave_titulo = dobrar(&a.titulo);
             a.chave_artista = dobrar(&a.artista);
             a.busca = format!("{} {}", a.chave_titulo, a.chave_artista);
+            a.faixas.shrink_to_fit();
+            a.chave_titulo.shrink_to_fit();
+            a.chave_artista.shrink_to_fit();
+            a.busca.shrink_to_fit();
         }
         for (ai, a) in albuns.iter().enumerate() {
             for &i in &a.faixas {
@@ -422,7 +492,11 @@ impl Colecao {
                 f.artistas.join(" "),
                 f.album
             ));
+            f.busca.shrink_to_fit();
         }
+        faixas.shrink_to_fit();
+        albuns.shrink_to_fit();
+        let caminhos = Caminhos::montar(&faixas);
 
         let artistas_faixa = agrupar(&faixas, |f| f.artistas.clone());
         let artistas_album = agrupar(&faixas, |f| {
@@ -461,7 +535,13 @@ impl Colecao {
             esconder_duplicadas: false,
             generos,
             pastas,
+            caminhos,
         }
+    }
+
+    /// O índice, em `faixas`, da faixa deste arquivo.
+    pub fn indice_do_caminho(&self, caminho: &str) -> Option<usize> {
+        self.caminhos.achar(&self.faixas, caminho)
     }
 
     /// Ordena ignorando palavras do começo do nome ("The Beatles" entra no B). O nome mostrado não
@@ -561,13 +641,21 @@ impl Colecao {
                 .cmp(&al[f[y].album_idx].chave_titulo)
                 .then_with(|| ordem_no_disco(&f[x], &f[y]))
         };
-        let chave_texto = |s: &str| dobrar(s);
+        // o texto dobrado de cada faixa, uma vez só (dentro da comparação eram duas Strings novas por par)
+        let mut textos: Vec<String> = Vec::new();
+        if matches!(coluna, ColunaFaixa::Titulo | ColunaFaixa::Artista) {
+            textos.resize(f.len(), String::new());
+            for &i in &v {
+                textos[i] = if coluna == ColunaFaixa::Titulo {
+                    dobrar(f[i].titulo_ou_arquivo())
+                } else {
+                    dobrar(&f[i].artistas_texto())
+                };
+            }
+        }
         v.sort_by(|&x, &y| {
             let o = match coluna {
-                ColunaFaixa::Titulo => {
-                    chave_texto(f[x].titulo_ou_arquivo()).cmp(&chave_texto(f[y].titulo_ou_arquivo()))
-                }
-                ColunaFaixa::Artista => chave_texto(&f[x].artistas_texto()).cmp(&chave_texto(&f[y].artistas_texto())),
+                ColunaFaixa::Titulo | ColunaFaixa::Artista => textos[x].cmp(&textos[y]),
                 ColunaFaixa::Album => Ordering::Equal,
                 ColunaFaixa::Duracao => f[x].duracao_ms.cmp(&f[y].duracao_ms),
                 ColunaFaixa::Qualidade => (f[x].bits, f[x].taxa, f[x].kbps).cmp(&(f[y].bits, f[y].taxa, f[y].kbps)),
@@ -653,6 +741,49 @@ impl Colecao {
         saida.into_iter().map(|(_, g)| g).collect()
     }
 
+    /// Qual versão de um grupo de repetidas vale a pena guardar, e por quê. `None` só no grupo vazio.
+    pub fn melhor_repetida(&self, g: &[usize]) -> Option<(usize, PorQue)> {
+        let f = &self.faixas;
+        // entre arquivos sem perdas o bitrate só diz o quanto comprimiu
+        let qualidade = |i: usize| match f[i].nota_qualidade() {
+            (0, _, k) => (0, 0, k),
+            (b, t, _) => (b, t, 0),
+        };
+        let no_album = |i: usize| self.albuns.get(f[i].album_idx).map_or(0, |a| a.faixas.len());
+        // cada critério corta os candidatos; o primeiro que separa alguém é o motivo
+        type Nota<'a> = (PorQue, Box<dyn Fn(usize) -> (u64, u64, u64) + 'a>);
+        let criterios: [Nota; 5] = [
+            (
+                PorQue::Qualidade,
+                Box::new(|i| {
+                    let (b, t, k) = qualidade(i);
+                    (b.into(), t.into(), k.into())
+                }),
+            ),
+            (
+                PorQue::NaoECopia,
+                Box::new(|i| (u64::from(f[i].copia_de.is_none()), 0, 0)),
+            ),
+            (PorQue::AlbumMaisCompleto, Box::new(|i| (no_album(i) as u64, 0, 0))),
+            (PorQue::TemCapa, Box::new(|i| (u64::from(f[i].capa.is_some()), 0, 0))),
+            (PorQue::MaisOuvida, Box::new(|i| (f[i].tocada_vezes.into(), 0, 0))),
+        ];
+        let mut v = g.to_vec();
+        let mut motivo = None;
+        for (q, nota) in &criterios {
+            let teto = v.iter().map(|&i| nota(i)).max()?;
+            let antes = v.len();
+            v.retain(|&i| nota(i) == teto);
+            if v.len() < antes && motivo.is_none() {
+                motivo = Some(*q);
+            }
+        }
+        let i = v
+            .into_iter()
+            .min_by_key(|&i| (f[i].adicionada_em, f[i].caminho.clone()))?;
+        Some((i, motivo.unwrap_or(PorQue::Iguais)))
+    }
+
     /// Tira as repetidas (mesmo título, mesmos artistas, duração a menos de 2 s), ficando com a de
     /// melhor qualidade, na posição da primeira que apareceu.
     pub fn sem_duplicadas(&self, v: &mut Vec<usize>) {
@@ -669,7 +800,7 @@ impl Colecao {
             let k = chave(i);
             match melhor.get_mut(&k) {
                 Some(m) => {
-                    if (f[i].bits, f[i].taxa, f[i].kbps) > (f[*m].bits, f[*m].taxa, f[*m].kbps) {
+                    if f[i].nota_qualidade() > f[*m].nota_qualidade() {
                         *m = i;
                     }
                 }
@@ -709,11 +840,22 @@ impl Faixa {
 
 /// Valores de um campo delimitado, sem os vazios.
 fn limpos(s: &str) -> Vec<String> {
-    de_delimitado(s)
+    let v = de_delimitado(s)
         .into_iter()
         .map(|x| x.trim().to_owned())
         .filter(|x| !x.is_empty())
-        .collect()
+        .collect();
+    justo(v)
+}
+
+/// Sem folga: um `Vec` que cresce reserva lugar para quatro valores, e quase toda faixa tem um só (três listas
+/// por faixa: ~200 bytes à toa em cada uma).
+fn justo(mut v: Vec<String>) -> Vec<String> {
+    v.shrink_to_fit();
+    for s in &mut v {
+        s.shrink_to_fit();
+    }
+    v
 }
 
 fn ordem_no_disco(x: &Faixa, y: &Faixa) -> Ordering {
@@ -766,9 +908,7 @@ fn condensar_copias(faixas: &[Faixa], do_album: &[usize]) -> Vec<(usize, usize)>
             .max_by_key(|&&i| {
                 let f = &faixas[i];
                 (
-                    f.bits,
-                    f.taxa,
-                    f.kbps,
+                    f.nota_qualidade(),
                     na_pasta.get(&pasta(i)).copied().unwrap_or(0),
                     std::cmp::Reverse(i),
                 )
@@ -814,6 +954,9 @@ fn agrupar(faixas: &[Faixa], nomes: impl Fn(&Faixa) -> Vec<String>) -> Vec<Artis
     for g in &mut grupos {
         let mut vistos = std::collections::HashSet::with_capacity(g.albuns.len());
         g.albuns.retain(|a| vistos.insert(*a));
+        g.albuns.shrink_to_fit();
+        g.faixas.shrink_to_fit();
+        g.busca.shrink_to_fit();
     }
     grupos.sort_by(|a, b| {
         a.nome
@@ -1441,6 +1584,75 @@ mod testes {
     }
 
     #[test]
+    fn acha_a_faixa_pelo_caminho_ate_com_resumos_iguais() {
+        let c = colecao();
+        for (i, f) in c.faixas.iter().enumerate() {
+            assert_eq!(c.indice_do_caminho(&f.caminho), Some(i));
+        }
+        assert_eq!(c.indice_do_caminho("nao/existe.flac"), None);
+        // todos com o mesmo resumo: quem decide é o caminho
+        let mut m = Caminhos::default();
+        let faixas = &c.faixas[..3];
+        for (i, f) in faixas.iter().enumerate() {
+            let r = m.resumo(&faixas[0].caminho);
+            m.guardar(r, i as u32);
+            assert!(i == 0 || f.caminho != faixas[0].caminho);
+        }
+        assert_eq!(m.achar(faixas, &faixas[0].caminho), Some(0));
+        let r = m.resumo("nao/existe.flac");
+        m.guardar(r, 2);
+        assert_eq!(m.achar(faixas, "nao/existe.flac"), None);
+    }
+
+    /// A memória de uma biblioteca grande: nenhum texto nem lista de cada faixa com lugar sobrando.
+    #[test]
+    fn a_colecao_nao_guarda_folga() {
+        let c = colecao();
+        for f in &c.faixas {
+            for v in [&f.artistas, &f.artistas_album, &f.generos] {
+                assert_eq!(v.capacity(), v.len(), "{}", f.caminho);
+            }
+            assert_eq!(f.busca.capacity(), f.busca.len());
+        }
+        for a in &c.albuns {
+            assert_eq!(a.faixas.capacity(), a.faixas.len());
+            assert_eq!(a.busca.capacity(), a.busca.len());
+        }
+        for a in c.artistas(TipoArtista::Todos) {
+            assert_eq!(a.faixas.capacity(), a.faixas.len());
+            assert_eq!(a.albuns.capacity(), a.albuns.len());
+        }
+    }
+
+    /// A ordem com o texto dobrado de antemão é a mesma de dobrar a cada comparação.
+    #[test]
+    fn a_ordem_do_titulo_e_do_artista_nao_mudou() {
+        let c = colecao();
+        let f = &c.faixas;
+        for desc in [false, true] {
+            for (coluna, texto) in [
+                (
+                    ColunaFaixa::Titulo,
+                    (|f| dobrar(f.titulo_ou_arquivo())) as fn(&Faixa) -> String,
+                ),
+                (ColunaFaixa::Artista, |f| dobrar(&f.artistas_texto())),
+            ] {
+                let mut v: Vec<usize> = (0..f.len()).filter(|&i| f[i].copia_de.is_none()).collect();
+                v.sort_by(|&x, &y| {
+                    let o = texto(&f[x]).cmp(&texto(&f[y]));
+                    (if desc { o.reverse() } else { o })
+                        .then_with(|| {
+                            let t = |i: usize| &c.albuns[f[i].album_idx].chave_titulo;
+                            t(x).cmp(t(y))
+                        })
+                        .then_with(|| ordem_no_disco(&f[x], &f[y]))
+                });
+                assert_eq!(c.faixas_em(coluna, desc, ""), v);
+            }
+        }
+    }
+
+    #[test]
     fn generos_e_pastas() {
         let c = colecao();
         assert_eq!(c.generos.len(), 2, "Rock e o desconhecido");
@@ -1501,6 +1713,30 @@ mod testes_duplicadas {
     }
 
     #[test]
+    fn um_flac_falso_perde_do_mp3_de_verdade() {
+        let falso = LinhaColecao {
+            fonte_kbps: 128,
+            ..l(1, "Almost Blue", "Um", 200_000, 16)
+        };
+        let mp3 = LinhaColecao {
+            caminho: "m2.mp3".into(),
+            formato: "MP3".into(),
+            kbps: 320,
+            ..l(2, "Almost Blue", "Outro", 200_000, 0)
+        };
+        let c = Colecao::montar(vec![falso, mp3], &[], &[], &[]);
+        let id = |i: usize| c.faixas[i].id;
+        assert_eq!(
+            c.melhor_repetida(&[0, 1]).map(|(i, q)| (id(i), q)),
+            Some((2, PorQue::Qualidade))
+        );
+        let mut v = vec![0, 1];
+        c.sem_duplicadas(&mut v);
+        assert_eq!(v.into_iter().map(id).collect::<Vec<_>>(), [2]);
+        assert!(!crate::facetas::sem_perdas(&c.faixas[0]));
+    }
+
+    #[test]
     fn repetida_fica_a_de_melhor_qualidade_no_lugar_da_primeira() {
         let c = Colecao::montar(
             vec![
@@ -1545,6 +1781,26 @@ mod testes_duplicadas {
             .map(|g| g.iter().map(|&i| c.faixas[i].id).collect())
             .collect();
         assert_eq!(ids, vec![vec![2, 5], vec![3, 1]]);
+        // a sugerida e o motivo
+        let sugere = |c: &Colecao| {
+            c.repetidas()
+                .iter()
+                .map(|g| c.melhor_repetida(g).map(|(i, q)| (c.faixas[i].id, q)))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(sugere(&c)[1], Some((3, PorQue::Qualidade)));
+        let mut c2 = c.clone();
+        for f in &mut c2.faixas {
+            // o bitrate de um arquivo sem perdas não é qualidade
+            (f.bits, f.taxa) = (16, 44_100);
+            f.kbps = 900 + f.id as u32;
+            (f.album_idx, f.copia_de) = (0, None);
+            f.adicionada_em = f.id;
+        }
+        assert_eq!(sugere(&c2)[0], Some((2, PorQue::Iguais)));
+        c2.faixas.iter_mut().for_each(|f| f.tocada_vezes = u32::from(f.id == 5));
+        assert_eq!(sugere(&c2)[0], Some((5, PorQue::MaisOuvida)));
+        assert_eq!(c2.melhor_repetida(&[]), None);
         let csv = crate::playlist_io::exportar_colecao(&c.faixas, crate::playlist_io::Formato::Csv, None);
         assert_eq!(csv.lines().count(), 6);
         let colunas = csv.lines().next().unwrap().split(',').count();

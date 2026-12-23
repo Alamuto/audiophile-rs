@@ -6,6 +6,9 @@ use super::*;
 /// Um site de mentira: caminho → (tipo, corpo). `->` no tipo é um desvio. Vive até o fim do processo.
 pub fn servir(paginas: Vec<(&'static str, &'static str, Vec<u8>)>) -> String {
     let l = TcpListener::bind("127.0.0.1:0").unwrap();
+    // faz as vezes de um site da internet: a recusa da rede local não vale para ele
+    let porta = l.local_addr().unwrap().port();
+    rede_publica::testes::LIBERADOS.lock().unwrap().insert(porta);
     let base = format!("http://{}", l.local_addr().unwrap());
     std::thread::spawn(move || {
         for s in l.incoming() {
@@ -155,4 +158,49 @@ fn o_acervo_so_entrega_o_que_nao_e_restrito() {
     );
     v["metadata"]["access-restricted-item"] = "true".into();
     assert!(do_archive("item1", &v).ofertas.is_empty());
+}
+
+/// Um aparelho da casa: conta quantas vezes bateram nele.
+fn da_casa() -> (String, std::sync::Arc<std::sync::atomic::AtomicUsize>) {
+    let l = TcpListener::bind("127.0.0.1:0").unwrap();
+    let base = format!("http://{}", l.local_addr().unwrap());
+    let n = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let conta = n.clone();
+    std::thread::spawn(move || {
+        for _ in l.incoming().flatten() {
+            conta.fetch_add(1, Ordering::SeqCst);
+        }
+    });
+    (base, n)
+}
+
+#[test]
+fn nem_a_pagina_nem_um_desvio_levam_a_rede_local() {
+    let (casa_ip, bateram) = da_casa();
+    let casa_nome = casa_ip.replace("127.0.0.1", "localhost");
+    let html = format!("<a href='{casa_ip}/a.flac'>a</a> <a href='{casa_nome}/b.flac'>b</a> <a href='/bom.flac'>c</a>");
+    let base = servir(vec![
+        ("/disco", "text/html", html.into_bytes()),
+        ("/bom.flac", "audio/flac", b"bom".to_vec()),
+        ("/d1", "->", format!("{casa_ip}/apagar").into_bytes()),
+        ("/d2", "->", b"/d1".to_vec()),
+        ("/roda", "->", b"/roda".to_vec()),
+        ("/certo", "->", b"bom.flac".to_vec()),
+    ]);
+    let (d, p, rec) = casa("rede-local");
+    let de = |l: &str| baixa(&p, &rec, l, "", false);
+    // a página ainda serve pelo que tem na internet
+    assert_eq!(nomes(&de(&format!("{base}/disco")).unwrap()), ["bom.flac"]);
+    assert_eq!(nomes(&de(&format!("{base}/certo")).unwrap()), ["bom.flac"]);
+    for l in [
+        format!("{base}/d1"),
+        format!("{base}/d2"),
+        format!("{casa_ip}/a.flac"),
+        format!("{casa_nome}/a.flac"),
+    ] {
+        assert!(matches!(de(&l), Err(ErroRodar::Recusado(_))), "{l}");
+    }
+    assert!(matches!(de(&format!("{base}/roda")), Err(ErroRodar::Falhou(_))));
+    assert_eq!(bateram.load(Ordering::SeqCst), 0, "nenhum pedido chegou ao aparelho");
+    let _ = std::fs::remove_dir_all(&d);
 }

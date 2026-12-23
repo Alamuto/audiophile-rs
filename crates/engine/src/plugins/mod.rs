@@ -4,13 +4,16 @@
 //! [`regras`], um arquivo de dados. Um plugin é um programa de terceiros rodando com os direitos da pessoa:
 //! instalar é sempre um pedido dela, e as regras leem o que ele declara, não o que ele faz por dentro.
 
+mod ambiente;
 pub mod bloqueio;
 pub mod estado;
 pub mod ficha;
 pub mod fonte;
 pub mod navegador;
 mod processo;
+mod rede_publica;
 pub mod regras;
+mod relatar;
 mod retomar;
 pub mod rodar;
 pub mod servico;
@@ -118,8 +121,13 @@ impl Plugins {
         Estado::ler(&self.arquivo_de_estado())
     }
 
+    /// Para mudar e gravar: se o arquivo existe e não abre, é erro (gravar apagaria as escolhas da pessoa).
+    fn estado_para_mudar(&self) -> std::io::Result<Estado> {
+        core_library::guardado::ler_para_mudar(&self.arquivo_de_estado())
+    }
+
     pub fn ligar(&self, id: &str, sim: bool) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         if sim {
             e.desligados.remove(id);
         } else {
@@ -130,27 +138,27 @@ impl Plugins {
 
     /// Os plugins de baixar antes do Soulseek.
     pub fn preferir(&self, sim: bool) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.primeiro = sim;
         e.gravar(&self.arquivo_de_estado())
     }
 
     /// Velocidade máxima, em KB/s, dos plugins que a respeitam; 0: sem limite.
     pub fn limitar(&self, kbps: u64) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.limite_kbps = kbps;
         e.gravar(&self.arquivo_de_estado())
     }
 
     /// Quantos plugins baixam ao mesmo tempo.
     pub fn juntos(&self, n: usize) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.juntos = n.clamp(1, 8);
         e.gravar(&self.arquivo_de_estado())
     }
 
     pub fn escolher(&self, id: &str, opcao: &str, valor: &str) -> std::io::Result<()> {
-        let mut e = self.estado();
+        let mut e = self.estado_para_mudar()?;
         e.opcoes
             .entry(id.to_owned())
             .or_default()
@@ -261,7 +269,9 @@ impl Plugins {
         if antigos.is_empty() {
             return;
         }
-        let mut e = self.estado();
+        let lido = self.estado_para_mudar();
+        let da_para_gravar = lido.is_ok();
+        let mut e = lido.unwrap_or_default();
         for p in antigos {
             let id = &p.ficha.id;
             if e.desligados.remove(id) {
@@ -274,17 +284,43 @@ impl Plugins {
             if dados.exists() && !self.dados_de(&nova.id).exists() {
                 let _ = std::fs::rename(dados, self.dados_de(&nova.id));
             }
-            let _ = self.remover(id);
+            let _ = std::fs::remove_dir_all(self.instalados().join(id));
         }
-        let _ = e.gravar(&self.arquivo_de_estado());
+        if da_para_gravar {
+            let _ = e.gravar(&self.arquivo_de_estado());
+        }
     }
 
-    /// Tira o plugin; a pasta de dados dele fica, para quando voltar.
+    /// O último plugin tirado espera aqui, fora de uso, para o "Desfazer".
+    fn removidos(&self) -> PathBuf {
+        self.raiz.join("removidos")
+    }
+
+    /// Tira o plugin; a pasta de dados dele fica, para quando voltar. [`Self::devolver`] desfaz, até
+    /// outro ser tirado.
     pub fn remover(&self, id: &str) -> std::io::Result<()> {
         if !ficha::caminho_seguro(id) || id.contains(['/', '\\']) {
             return Err(std::io::ErrorKind::InvalidInput.into());
         }
-        std::fs::remove_dir_all(self.instalados().join(id))
+        let (pasta, espera) = (self.instalados().join(id), self.removidos());
+        if !pasta.is_dir() {
+            return Err(std::io::ErrorKind::NotFound.into());
+        }
+        let _ = std::fs::remove_dir_all(&espera);
+        std::fs::create_dir_all(&espera)?;
+        std::fs::rename(pasta, espera.join(id))
+    }
+
+    /// Põe de volta o último plugin tirado. As regras valem de novo na próxima leitura.
+    pub fn devolver(&self, id: &str) -> std::io::Result<()> {
+        if !ficha::caminho_seguro(id) || id.contains(['/', '\\']) {
+            return Err(std::io::ErrorKind::InvalidInput.into());
+        }
+        let pasta = self.instalados().join(id);
+        if pasta.exists() {
+            return Err(std::io::ErrorKind::AlreadyExists.into());
+        }
+        std::fs::rename(self.removidos().join(id), pasta)
     }
 }
 
@@ -476,6 +512,10 @@ mod testes {
         assert!(p.remover("../rede").is_err());
         p.remover("rede").unwrap();
         assert!(p.listar().is_empty());
+        assert!(p.remover("rede").is_err(), "já saiu: a que espera não some");
+        p.devolver("rede").unwrap();
+        assert_eq!(p.listar()[0].ficha.versao, "2.0.0");
+        assert!(p.devolver("rede").is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 
@@ -532,6 +572,10 @@ mod testes {
         assert_eq!(e.opcoes["a"]["formato"], "lrc");
         p.ligar("a", true).unwrap();
         assert!(p.estado().desligados.is_empty());
+        // o arquivo existe e não abre: é erro, e as escolhas não são trocadas pelo padrão
+        std::fs::remove_file(p.arquivo_de_estado()).unwrap();
+        std::fs::create_dir(p.arquivo_de_estado()).unwrap();
+        assert!(p.juntos(3).is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 }

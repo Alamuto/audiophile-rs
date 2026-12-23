@@ -1,4 +1,5 @@
 //! A tela "Trazer do Spotify": os passos no Exportify, a prévia única e o andamento, com as dúvidas para conferir.
+//! A mesma tela traz uma playlist do YouTube: o começo é o campo do link, e o resto é igual.
 
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -8,7 +9,7 @@ use engine::spotify::{
 };
 
 use super::colecao::plural;
-use super::playlists::LINHA_PLAYLIST;
+use super::playlists::{Estilo, LINHA_PLAYLIST};
 use super::slsk::AMBAR;
 use super::*;
 use crate::slsk_ui::bytes;
@@ -90,9 +91,18 @@ impl Casca {
     pub(super) fn tela_spotify(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         self.spotify_ao_mostrar(cx);
         let fase = self.spotify.fase();
+        let youtube = self.spotify.youtube && fase != Fase::Andamento;
         let topo = Self::cabecalho(
-            tr!("Trazer do Spotify"),
+            if youtube {
+                tr!("Trazer do YouTube")
+            } else {
+                tr!("Trazer do Spotify")
+            },
             match fase {
+                Fase::Inicio | Fase::Lendo if youtube => tr!(
+                    "Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e \
+                     o resto vem pela Esteira."
+                ),
                 Fase::Inicio | Fase::Lendo => {
                     tr!("Suas curtidas, playlists e álbuns salvos vêm para cá. O que você já tem entra na hora.")
                 }
@@ -104,6 +114,7 @@ impl Casca {
         let k = self.v("spotify_fase", 1.0).clamp(0.0, 1.0);
         let corpo = match fase {
             _ if self.spotify.quadro.is_none() => div(),
+            Fase::Inicio if youtube => self.youtube_passos(p, v, cx),
             Fase::Inicio => self.spotify_passos(p, v, cx),
             Fase::Lendo => self.spotify_lendo(v, cx),
             Fase::Previa => self.spotify_previa_vista(p, v, cx),
@@ -311,20 +322,7 @@ impl Casca {
                     me.executar(&s(AcaoSpotify::Ler(a.clone())), w, cx);
                 }
             }));
-        let erro = self.spotify.erro.clone().map(|e| {
-            let c = hsla(t().tom_erro);
-            tipo(div(), t().tipo.callout)
-                .px(px(14.0))
-                .py(px(10.0))
-                .rounded(px(t().raio.medium))
-                .bg(hsla(com_alfa(t().tom_erro, 0.10)))
-                .text_color(c)
-                .flex()
-                .items_center()
-                .gap(px(8.0))
-                .child(ico("circle-alert", 15.0, c))
-                .child(div().flex_1().min_w_0().child(e))
-        });
+        let erro = self.erro_spotify();
 
         let pedir = self.botao(
             "sp_dados",
@@ -350,17 +348,7 @@ impl Casca {
                 v,
             ))
             .child(pedir);
-        let voltar = self.spotify.outro.then(|| {
-            self.botao(
-                "sp_voltar",
-                Some("arrow-left"),
-                tr!("Voltar ao andamento"),
-                false,
-                v,
-                cx,
-                s(AcaoSpotify::Cancelar),
-            )
-        });
+        let voltar = self.voltar_ao_andamento(v, cx);
         div()
             .flex()
             .flex_col()
@@ -372,6 +360,202 @@ impl Casca {
             .child(Self::entrar(historico, 3, p))
     }
 
+    /// O erro da última leitura, em vermelho.
+    fn erro_spotify(&self) -> Option<Div> {
+        self.spotify.erro.clone().map(|e| {
+            let c = hsla(t().tom_erro);
+            tipo(div(), t().tipo.callout)
+                .px(px(14.0))
+                .py(px(10.0))
+                .rounded(px(t().raio.medium))
+                .bg(hsla(com_alfa(t().tom_erro, 0.10)))
+                .text_color(c)
+                .flex()
+                .items_center()
+                .gap(px(8.0))
+                .child(ico("circle-alert", 15.0, c))
+                .child(div().flex_1().min_w_0().child(e))
+        })
+    }
+
+    /// Só quando já trouxe alguma coisa antes.
+    fn voltar_ao_andamento(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+        (self.spotify.outro && self.spotify.trouxe()).then(|| {
+            self.botao(
+                "sp_voltar",
+                Some("arrow-left"),
+                tr!("Voltar ao andamento"),
+                false,
+                v,
+                cx,
+                s(AcaoSpotify::Cancelar),
+            )
+        })
+    }
+
+    /// O link de playlist da aba Plugins trouxe o máximo que ele mostra. Pedir só essas, ou trazer a playlist
+    /// inteira pela tela de trazer (o Enter).
+    pub(super) fn dialogo_playlist_grande(
+        &mut self,
+        link: &str,
+        nome: &str,
+        n: usize,
+        youtube: bool,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        use crate::catalogo_ui::AcaoCatalogo;
+        let titulo = trf!("Esta playlist pode ter mais de {a0} músicas", a0 = num(n));
+        let texto = if youtube {
+            trf!(
+                "Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do \
+                 YouTube: ela é criada aqui e se completa conforme as músicas chegam.",
+                a0 = num(n),
+                a1 = nome
+            )
+        } else {
+            trf!(
+                "O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do \
+                 Spotify pelo Exportify: ela é criada aqui com todas as músicas.",
+                a0 = num(n),
+                a1 = nome
+            )
+        };
+        let cancelar = self.botao_dialogo(
+            "dlg_cancelar",
+            tr!("Cancelar"),
+            Estilo::Secundario,
+            v,
+            cx,
+            Acao::Lista(crate::listas::AcaoLista::Fechar),
+        );
+        let so = trf!("Pedir só as {a0}", a0 = num(n));
+        let so = self.botao_dialogo(
+            "dlg_so",
+            &so,
+            Estilo::Secundario,
+            v,
+            cx,
+            Acao::Catalogo(AcaoCatalogo::PedirPlaylist(link.to_owned())),
+        );
+        let trazer = self.botao_dialogo(
+            "dlg_ok",
+            if youtube {
+                tr!("Trazer do YouTube")
+            } else {
+                tr!("Trazer do Spotify")
+            },
+            Estilo::Primario,
+            v,
+            cx,
+            Acao::Lista(crate::listas::AcaoLista::Confirmar),
+        );
+        div()
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .flex()
+                    .gap(px(16.0))
+                    .child(
+                        div()
+                            .size(px(44.0))
+                            .flex_none()
+                            .rounded_full()
+                            .bg(v.ac_a(0.14))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(ico("list-music", 20.0, v.ac())),
+                    )
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .gap(px(6.0))
+                            .child(tipo(div(), t().tipo.headline).child(titulo))
+                            .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(texto)),
+                    ),
+            )
+            .child(
+                div()
+                    .mt(px(22.0))
+                    .flex()
+                    .flex_wrap()
+                    .justify_end()
+                    .gap(px(10.0))
+                    .child(cancelar)
+                    .child(so)
+                    .child(trazer),
+            )
+    }
+
+    /// O começo do YouTube: o campo do link e o que acontece com ele.
+    fn youtube_passos(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let campo = self.campo(&self.link_youtube.clone(), None, v);
+        let ler = self.botao(
+            "yt_ler",
+            Some("arrow-right"),
+            tr!("Ler a playlist"),
+            true,
+            v,
+            cx,
+            s(AcaoSpotify::LerYouTube),
+        );
+        let link = Self::cartao_spotify_caixa(v)
+            .gap(px(14.0))
+            .child(par(
+                tr!("Cole o link da playlist").into(),
+                tr!("Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos."),
+                v,
+            ))
+            .child(div().flex().items_center().gap(px(10.0)).child(campo).child(ler));
+        let como = |icone: &'static str, titulo: &str, texto: &str| {
+            div()
+                .flex()
+                .gap(px(14.0))
+                .child(div().pt(px(2.0)).child(ico(icone, 18.0, v.fraco())))
+                .child(par(titulo.into(), texto, v))
+        };
+        let explica = div()
+            .px(px(20.0))
+            .flex()
+            .flex_col()
+            .gap(px(16.0))
+            .child(como(
+                "list-music",
+                tr!("Só a lista de músicas"),
+                tr!(
+                    "O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido \
+                     pela Esteira, como qualquer pedido."
+                ),
+            ))
+            .child(como(
+                "scan-search",
+                tr!("Títulos de vídeo são bagunçados"),
+                tr!(
+                    "O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música \
+                     vai para você conferir antes de entrar."
+                ),
+            ))
+            .child(como(
+                "refresh-cw",
+                tr!("Trazer de novo atualiza"),
+                tr!("A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada."),
+            ));
+        let voltar = self.voltar_ao_andamento(v, cx);
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(16.0))
+            .children(voltar.map(|b| div().flex().child(b)))
+            .children(self.erro_spotify())
+            .child(Self::entrar(link, 1, p))
+            .child(Self::entrar(explica, 2, p))
+    }
+
     fn spotify_lendo(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let (feitos, total) = self
             .spotify
@@ -379,21 +563,44 @@ impl Casca {
             .as_ref()
             .map_or((0, 0), |x| (x.0.load(Ordering::Relaxed), x.1.load(Ordering::Relaxed)));
         self.agendar_tique(TIQUE, cx);
+        let youtube = self.spotify.youtube;
         let texto = if total > 0 {
             trf!(
                 "Comparando com a sua coleção: {a0} de {a1} faixas",
                 a0 = num(feitos),
                 a1 = num(total)
             )
+        } else if youtube {
+            tr!("Lendo a lista de músicas da playlist").to_owned()
         } else {
             tr!("Abrindo o arquivo").to_owned()
         };
+        let parar = self.botao(
+            "sp_parar",
+            Some("x"),
+            tr!("Cancelar"),
+            false,
+            v,
+            cx,
+            s(AcaoSpotify::Cancelar),
+        );
+        let texto = match self.spotify.links_total {
+            n if youtube && n > 1 => format!(
+                "{} · {texto}",
+                trf!("Playlist {a0} de {a1}", a0 = n - self.spotify.links.len(), a1 = n)
+            ),
+            _ => texto,
+        };
         Self::cartao_spotify_caixa(v).pb(px(56.0)).child(Self::vazio_slsk(
             "",
-            tr!("Lendo o que veio do Spotify"),
+            if youtube {
+                tr!("Lendo a playlist do YouTube")
+            } else {
+                tr!("Lendo o que veio do Spotify")
+            },
             &texto,
             true,
-            None,
+            Some(parar.into_any_element()),
             v,
         ))
     }
@@ -573,6 +780,7 @@ impl Casca {
             ));
         }
         let sem_nome = pr.fonte == Fonte::Exportify && playlists > 0;
+        let youtube = pr.fonte == Fonte::YouTube;
         let lista = div()
             .flex()
             .flex_col()
@@ -582,13 +790,27 @@ impl Casca {
                 d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!(
                     "O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear."
                 )))
+            })
+            .when(youtube, |d| {
+                d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!(
+                    "Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento."
+                )))
             });
 
-        let escolhas = [Baixar::Tudo, Baixar::SoCurtidas, Baixar::Nada];
-        let opcoes = [("", tr!("Tudo")), ("", tr!("Só as curtidas")), ("", tr!("Nada agora"))];
+        let (escolhas, opcoes): (&[Baixar], &[(&'static str, &'static str)]) = if youtube {
+            (
+                &[Baixar::Tudo, Baixar::Nada],
+                &[("", tr!("Tudo")), ("", tr!("Nada agora"))],
+            )
+        } else {
+            (
+                &[Baixar::Tudo, Baixar::SoCurtidas, Baixar::Nada],
+                &[("", tr!("Tudo")), ("", tr!("Só as curtidas")), ("", tr!("Nada agora"))],
+            )
+        };
         let i = escolhas.iter().position(|x| *x == self.spotify.baixar).unwrap_or(0);
         let acoes = escolhas.iter().map(|x| s(AcaoSpotify::Baixar(*x))).collect();
-        let quais = self.segmentos("sp_baixar", &opcoes, i, 140.0, acoes, v, cx);
+        let quais = self.segmentos("sp_baixar", opcoes, i, 140.0, acoes, v, cx);
         let sub_dias = match c.baixar.div_ceil(self.spotify.limite.max(1)) {
             0 => String::new(),
             1 => tr!("Tudo cabe num dia só").to_owned(),
@@ -597,7 +819,11 @@ impl Casca {
         let limites = self.limites_spotify("sp_limite", self.spotify.limite, v, cx);
         let mut ajustes = Self::cartao_spotify_caixa(v).gap(px(16.0)).child(Self::linha_ajuste(
             tr!("Baixar o que falta").into(),
-            tr!("Pela Esteira, com as curtidas primeiro"),
+            if youtube {
+                tr!("Pela Esteira, na ordem da playlist")
+            } else {
+                tr!("Pela Esteira, com as curtidas primeiro")
+            },
             quais,
             v,
         ));
@@ -832,6 +1058,38 @@ impl Casca {
             for i in &duvidas {
                 lista = lista.child(self.duvida_spotify(i, v, cx));
             }
+            let massa = (a.conferir > 1).then(|| {
+                let d = div().flex().flex_none().flex_wrap().gap(px(8.0));
+                if self.spotify.decidindo {
+                    return d.child(Self::girando(18.0, v));
+                }
+                d.child(self.botao(
+                    "sp_todas_baixar",
+                    Some("download"),
+                    tr!("Baixar todas"),
+                    false,
+                    v,
+                    cx,
+                    s(AcaoSpotify::DecidirTodas(false)),
+                ))
+                .child(self.botao(
+                    "sp_todas_sugeridas",
+                    Some("check"),
+                    tr!("Ficar com as sugeridas"),
+                    false,
+                    v,
+                    cx,
+                    s(AcaoSpotify::DecidirTodas(true)),
+                ))
+            });
+            let restam = a.conferir.saturating_sub(duvidas.len());
+            let mais = (restam > 0).then(|| {
+                tipo(div(), t().tipo.caption)
+                    .px(px(12.0))
+                    .py(px(8.0))
+                    .text_color(v.tenue())
+                    .child(trf!("Mais {a0} aparecem conforme você responde", a0 = num(restam)))
+            });
             div()
                 .flex()
                 .flex_col()
@@ -848,7 +1106,8 @@ impl Casca {
                                 .child(tr!("Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?")),
                         ),
                 )
-                .child(lista)
+                .children(massa)
+                .child(lista.children(mais))
         });
         let ver = self.botao(
             "sp_playlists",
@@ -868,11 +1127,28 @@ impl Casca {
             cx,
             s(AcaoSpotify::OutroArquivo),
         );
+        let youtube = self.botao(
+            "sp_youtube",
+            Some("link"),
+            tr!("Trazer do YouTube"),
+            false,
+            v,
+            cx,
+            s(AcaoSpotify::AbrirYouTube(None)),
+        );
         let pe = div()
             .flex()
             .flex_col()
             .gap(px(8.0))
-            .child(div().flex().gap(px(10.0)).child(ver).child(outro))
+            .child(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .gap(px(10.0))
+                    .child(ver)
+                    .child(outro)
+                    .child(youtube),
+            )
             .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(tr!(
                 "Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica."
             )));
@@ -882,8 +1158,9 @@ impl Casca {
             .gap(px(16.0))
             .child(Self::entrar(cartao, 1, p))
             .children(avisos.map(|x| Self::entrar(x, 2, p)))
-            .child(Self::entrar(pe, 3, p))
-            .children(conferir.map(|x| Self::entrar(x, 4, p)))
+            // o que espera a pessoa vem antes do que ela pode fazer depois
+            .children(conferir.map(|x| Self::entrar(x, 3, p)))
+            .child(Self::entrar(pe, 4, p))
     }
 
     /// Uma dúvida: a faixa do Spotify, as parecidas da coleção e as respostas.
@@ -935,11 +1212,9 @@ impl Casca {
                 .child(fora),
         );
         for (n, cam) in i.candidatos.iter().enumerate() {
-            let f = self
-                .listas
-                .por_caminho
-                .get(cam)
-                .and_then(|fi| col.as_ref().map(|c| (c, &c.faixas[*fi])));
+            let f = col
+                .as_ref()
+                .and_then(|c| c.indice_do_caminho(cam).map(|fi| (c, &c.faixas[fi])));
             let (titulo, sub) = match f {
                 Some((c, f)) => (
                     f.titulo_ou_arquivo().to_owned(),

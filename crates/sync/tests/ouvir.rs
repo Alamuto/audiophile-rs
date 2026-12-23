@@ -16,7 +16,7 @@ use sync::celular::Celular;
 use sync::ponto::Rede;
 use sync::protocolo::{ErroRemoto, Operacao, Qualidade, codigos};
 use sync::proxy::Proxy;
-use sync::servidor::{ConfigServidor, Crescendo, Fonte, Hub, PedidoColecao, Servidor};
+use sync::servidor::{ConfigServidor, Crescendo, FLUXOS_POR_APARELHO, Fonte, Hub, PedidoColecao, Servidor};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 #[derive(Default)]
@@ -454,28 +454,46 @@ async fn quatro_g_simulado() {
     c.fim().await;
 }
 
-/// Pular várias faixas seguidas não prende as vagas de streaming do aparelho.
+/// Pular várias faixas seguidas não prende as vagas de streaming do aparelho: cada uma largada no meio devolve a dela.
+/// Conta as vagas, não o tempo: os prazos daqui só impedem o teste de ficar parado para sempre.
 #[tokio::test]
 async fn pular_muitas_faixas_nao_trava() {
     let (c, _) = cena("pular", false).await;
-    let b = c.faixa("abc", 3_000_000);
+    // maior que tudo o que cabe no caminho: largada no meio, ela só acaba se o PC souber que foi largada
+    let b = c.faixa("abc", 24_000_000);
     let p = Proxy::iniciar(c.cel.clone()).await.unwrap();
     let url = format!("{}/abc?q=original", p.base());
     let (host, caminho) = url.strip_prefix("http://").unwrap().split_once('/').unwrap();
-    for _ in 0..12 {
+    let id = c.cel.cliente().id();
+    let livres = || c.pc.vagas_de_ouvir(&id);
+    let todas = async |quando: String| {
+        let espera = tokio::time::timeout(Duration::from_secs(60), async {
+            while livres() < FLUXOS_POR_APARELHO {
+                tokio::time::sleep(Duration::from_millis(5)).await;
+            }
+        });
+        assert!(espera.await.is_ok(), "{quando}: {} vagas livres", livres());
+    };
+    for n in 0..12 {
         let mut s = tokio::net::TcpStream::connect(host).await.unwrap();
         s.write_all(format!("GET /{caminho} HTTP/1.1\r\n\r\n").as_bytes())
             .await
             .unwrap();
         let mut um = [0u8; 200];
-        assert!(s.read(&mut um).await.unwrap() > 0);
+        let lido = s.read(&mut um).await.unwrap();
+        let inicio = String::from_utf8_lossy(&um[..lido]).into_owned();
+        assert!(inicio.starts_with("HTTP/1.1 200"), "faixa {n}: {inicio}");
+        // parada no meio (ninguém lê o resto), ela ocupa a vaga; largada, devolve
+        assert!(livres() < FLUXOS_POR_APARELHO, "faixa {n}: não ocupou vaga");
+        drop(s);
+        // as primeiras são puladas sem esperar, como quem aperta "próxima" depressa
+        if n >= 6 {
+            todas(format!("faixa {n} largada")).await;
+        }
     }
-    let t0 = Instant::now();
+    todas("depois das 12".into()).await;
     let r = http(&url, "GET", None).await;
-    assert!(
-        r.corpo == b && t0.elapsed() < Duration::from_secs(3),
-        "{:?}",
-        t0.elapsed()
-    );
+    assert!(r.codigo == 200 && r.inteiro && r.corpo == b, "{}", r.cab);
+    todas("depois de tocar inteira".into()).await;
     c.fim().await;
 }

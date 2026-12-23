@@ -28,6 +28,7 @@ use tokio::task::AbortHandle;
 use tracing::{debug, info, warn};
 
 use crate::conexao::{self, Aviso, Moldura};
+use crate::limites::{Entrantes, Leitura, Orcamento, Pedidos, Vaga};
 use crate::porta::{self, Metodo};
 use crate::quadro;
 
@@ -269,6 +270,7 @@ enum Interno {
         stream: TcpStream,
         ip: Ipv4Addr,
         abertura: Abertura,
+        vaga: Vaga,
     },
     Conectado {
         init: u64,
@@ -288,6 +290,8 @@ struct Conn {
     leitor: AbortHandle,
     ultimo: Instant,
     init: Option<u64>,
+    /// o lugar dela entre as entrantes, até fechar
+    _vaga: Option<Vaga>,
 }
 
 /// Um pedido de conexão com um par, do começo até a conexão existir.
@@ -354,6 +358,9 @@ struct Nucleo {
     token: u32,
     id: u64,
     dist: Dist,
+    entrantes: Entrantes,
+    pedidos: Pedidos,
+    orcamento: Orcamento,
 }
 
 impl Nucleo {
@@ -385,6 +392,9 @@ impl Nucleo {
             token: fastrand::u32(1..1 << 30),
             id: 0,
             dist: Dist::default(),
+            entrantes: Entrantes::default(),
+            pedidos: Pedidos::default(),
+            orcamento: Orcamento::default(),
         }
     }
 
@@ -524,15 +534,20 @@ impl Nucleo {
             std.set_nonblocking(true).map_err(|e| e.to_string())?;
             let l = TcpListener::from_std(std).map_err(|e| e.to_string())?;
             let tx = self.tx.clone();
+            let entrantes = self.entrantes.clone();
             let h = tokio::spawn(async move {
                 loop {
                     let Ok((s, a)) = l.accept().await else {
                         tokio::time::sleep(Duration::from_millis(100)).await;
                         continue;
                     };
+                    let ip = conexao::ipv4(a);
+                    let Some(vaga) = entrantes.entrar(ip) else {
+                        debug!("conexão recusada: já há demais");
+                        continue;
+                    };
                     conexao::ajustar(&s, false);
-                    let tx = tx.clone();
-                    tokio::spawn(abertura_entrante(s, conexao::ipv4(a), tx));
+                    tokio::spawn(abertura_entrante(s, ip, vaga, tx.clone()));
                 }
             });
             info!("escutando na porta {porta}");
@@ -562,6 +577,7 @@ impl Nucleo {
                 leitor: laco.leitor,
                 ultimo: Instant::now(),
                 init: None,
+                _vaga: None,
             },
         );
         self.servidor = Some(id);
@@ -636,6 +652,7 @@ impl Nucleo {
         }
         self.esperando_endereco.clear();
         self.enderecos.clear();
+        self.pedidos.limpar();
         let (vel, min, razao) = (self.dist.velocidade, self.dist.vel_minima, self.dist.razao);
         self.dist = Dist {
             velocidade: vel,
@@ -826,6 +843,9 @@ impl Nucleo {
     }
 
     fn enviar_par(&mut self, usuario: String, msg: Par) {
+        if self.logado {
+            self.pedidos.mandando(&usuario, &msg);
+        }
         if let Some(&id) = self.por_chave.get(&(Tipo::P, usuario.clone())) {
             let conn = self.inits.get(&id).and_then(|i| i.conn);
             match conn.and_then(|c| self.conns.get_mut(&c)) {
@@ -1000,6 +1020,7 @@ impl Nucleo {
             return;
         }
         debug!("sem conexão {} com {}", i.tipo.texto(), i.usuario);
+        self.pedidos.desistir(&i.usuario);
         self.emitir(Evento::FalhaPar {
             usuario: i.usuario,
             mensagens: i.fila,
@@ -1008,7 +1029,7 @@ impl Nucleo {
     }
 
     /// A conexão do pedido `id` existe (direta, ou o par veio até nós com PierceFireWall).
-    fn estabelecer(&mut self, id: u64, stream: TcpStream, abrir: Option<Vec<u8>>) {
+    fn estabelecer(&mut self, id: u64, stream: TcpStream, abrir: Option<Vec<u8>>, vaga: Option<Vaga>) {
         let Some(i) = self.inits.get_mut(&id) else { return };
         if let Some((t, _)) = i.indireto.take() {
             self.por_token.remove(&t);
@@ -1020,12 +1041,16 @@ impl Nucleo {
         if tipo == Tipo::F {
             let Some(i) = self.remover_init(id) else { return };
             let ev = self.eventos.clone();
-            tokio::spawn(arquivo_pronto(stream, abrir, i.arquivo, usuario, ev));
+            tokio::spawn(arquivo_pronto(stream, abrir, i.arquivo, usuario, ev, vaga));
             return;
         }
         let cid = self.proximo_id();
         let moldura = if tipo == Tipo::P {
-            Moldura::Par
+            Moldura::Par(Leitura {
+                usuario: usuario.clone(),
+                pedidos: self.pedidos.clone(),
+                orcamento: self.orcamento.clone(),
+            })
         } else {
             Moldura::Distribuida
         };
@@ -1048,6 +1073,7 @@ impl Nucleo {
                 leitor: laco.leitor,
                 ultimo: Instant::now(),
                 init: Some(id),
+                _vaga: vaga,
             },
         );
         if tipo == Tipo::D {
@@ -1070,10 +1096,10 @@ impl Nucleo {
             Some(token) => Abertura::from(abertura::PierceFireWall { token }).quadro(),
             None => Abertura::from(abertura::PeerInit::novo(&self.nosso, i.tipo.texto())).quadro(),
         };
-        self.estabelecer(id, stream, Some(abrir));
+        self.estabelecer(id, stream, Some(abrir), None);
     }
 
-    fn entrada(&mut self, stream: TcpStream, ip: Ipv4Addr, a: Abertura) {
+    fn entrada(&mut self, stream: TcpStream, ip: Ipv4Addr, a: Abertura, vaga: Vaga) {
         match a {
             Abertura::PierceFireWall(p) => {
                 let Some(id) = self.por_token.remove(&p.token) else {
@@ -1084,7 +1110,7 @@ impl Nucleo {
                 if tem_conn {
                     return;
                 }
-                self.estabelecer(id, stream, None);
+                self.estabelecer(id, stream, None, Some(vaga));
             }
             Abertura::PeerInit(p) => {
                 let Some(tipo) = Tipo::de(&p.tipo) else { return };
@@ -1099,7 +1125,7 @@ impl Nucleo {
                 match tipo {
                     Tipo::F => {
                         let ev = self.eventos.clone();
-                        tokio::spawn(arquivo_pronto(stream, None, None, p.usuario, ev));
+                        tokio::spawn(arquivo_pronto(stream, None, None, p.usuario, ev, Some(vaga)));
                     }
                     Tipo::P => {
                         // substitui a conexão que houver, levando as mensagens que esperavam
@@ -1112,7 +1138,7 @@ impl Nucleo {
                             }
                             None => self.novo_init(p.usuario.clone(), Tipo::P),
                         };
-                        self.estabelecer(id, stream, None);
+                        self.estabelecer(id, stream, None, Some(vaga));
                     }
                     Tipo::D => {
                         if self.dist.candidatos.contains_key(&p.usuario) {
@@ -1121,14 +1147,14 @@ impl Nucleo {
                                 Some(id) => id,
                                 None => self.novo_init(p.usuario.clone(), Tipo::D),
                             };
-                            self.estabelecer(id, stream, None);
+                            self.estabelecer(id, stream, None, Some(vaga));
                             return;
                         }
                         if !self.pode_aceitar_filho(&p.usuario) {
                             return;
                         }
                         let id = self.novo_init(p.usuario.clone(), Tipo::D);
-                        self.estabelecer(id, stream, None);
+                        self.estabelecer(id, stream, None, Some(vaga));
                         let cid = self.inits.get(&id).and_then(|i| i.conn);
                         if let Some(cid) = cid {
                             self.aceitar_filho(cid, p.usuario);
@@ -1146,6 +1172,11 @@ impl Nucleo {
         let Some(c) = self.conns.get_mut(&cid) else { return };
         c.ultimo = Instant::now();
         let (usuario, ip) = (c.usuario.clone(), c.ip);
+        if !self.pedidos.chegou(&usuario, codigo) {
+            // nem abre: a lista descompactada ocupa muito mais do que o que chegou
+            debug!("{} de {usuario} sem termos pedido", Par::nome_do_codigo(codigo));
+            return;
+        }
         match Par::decodificar(codigo, corpo) {
             Ok(Par::Desconhecida { codigo, .. }) => {
                 debug!("mensagem P desconhecida {codigo} de {usuario}");
@@ -1193,7 +1224,12 @@ impl Nucleo {
 
     fn interno(&mut self, i: Interno) {
         match i {
-            Interno::Conexao(Aviso::Quadro { id, codigo, corpo }) => {
+            Interno::Conexao(Aviso::Quadro {
+                id,
+                codigo,
+                corpo,
+                conta: _conta,
+            }) => {
                 if self.servidor == Some(id) {
                     self.quadro_do_servidor(codigo, &corpo);
                     return;
@@ -1219,9 +1255,14 @@ impl Nucleo {
                     self.agendar_reconexao(e);
                 }
             }
-            Interno::Entrada { stream, ip, abertura } => {
+            Interno::Entrada {
+                stream,
+                ip,
+                abertura,
+                vaga,
+            } => {
                 if self.logado {
-                    self.entrada(stream, ip, abertura);
+                    self.entrada(stream, ip, abertura, vaga);
                 }
             }
             Interno::Conectado { init, stream } => self.conectado(init, stream),
@@ -1566,7 +1607,7 @@ pub fn max_filhos(velocidade: u32, minima: u32, razao: u32) -> u32 {
 }
 
 /// Lê a primeira mensagem de uma conexão que chegou e entrega ao núcleo.
-async fn abertura_entrante(mut s: TcpStream, ip: Ipv4Addr, tx: mpsc::UnboundedSender<Interno>) {
+async fn abertura_entrante(mut s: TcpStream, ip: Ipv4Addr, vaga: Vaga, tx: mpsc::UnboundedSender<Interno>) {
     let r = tokio::time::timeout(TEMPO_ABERTURA, quadro::ler_curto(&mut s, quadro::LIMITE_CURTO)).await;
     let Ok(Ok((codigo, corpo))) = r else { return };
     let Ok(abertura) = Abertura::decodificar(codigo, &corpo) else {
@@ -1576,6 +1617,7 @@ async fn abertura_entrante(mut s: TcpStream, ip: Ipv4Addr, tx: mpsc::UnboundedSe
         stream: s,
         ip,
         abertura,
+        vaga,
     });
 }
 
@@ -1587,6 +1629,8 @@ async fn arquivo_pronto(
     saida: Option<(u32, oneshot::Sender<Result<ArquivoSaida, String>>)>,
     usuario: String,
     eventos: mpsc::UnboundedSender<Evento>,
+    // até a transferência começar: quem abre e cala também ocupa um lugar
+    _vaga: Option<Vaga>,
 ) {
     if let Some(b) = abrir
         && s.write_all(&b).await.is_err()

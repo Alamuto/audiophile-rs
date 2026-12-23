@@ -53,6 +53,7 @@ pub enum Tela {
     Verificador,
     Plugins,
     Repetidas,
+    Verificacoes,
     Guia,
     Config,
 }
@@ -60,7 +61,7 @@ pub enum Tela {
 impl Tela {
     /// Na ordem dos atalhos: Ctrl 1 a Ctrl 0 são as dez primeiras (as três abas fixas primeiro: Início,
     /// Soulseek e Buscar; o Descobrir saiu da barra a pedido do usuário e fica no Ctrl 9 e no Explorar).
-    pub const TODAS: [Tela; 22] = [
+    pub const TODAS: [Tela; 23] = [
         Tela::Inicio,
         Tela::Soulseek,
         Tela::Buscar,
@@ -81,6 +82,7 @@ impl Tela {
         Tela::Verificador,
         Tela::Plugins,
         Tela::Repetidas,
+        Tela::Verificacoes,
         Tela::Guia,
         Tela::Config,
     ];
@@ -120,6 +122,7 @@ impl Tela {
             Tela::Verificador => tr!("Verificador"),
             Tela::Plugins => tr!("Plugins"),
             Tela::Repetidas => tr!("Repetidas"),
+            Tela::Verificacoes => tr!("Verificações"),
             Tela::Guia => tr!("Tutorial"),
             Tela::Config => tr!("Configurações"),
         }
@@ -147,6 +150,7 @@ impl Tela {
             Tela::Verificador => "verificador",
             Tela::Plugins => "plugins",
             Tela::Repetidas => "repetidas",
+            Tela::Verificacoes => "verificacoes",
             Tela::Guia => "guia",
             Tela::Config => "config",
         }
@@ -178,6 +182,7 @@ impl Tela {
             Tela::Verificador => "scan-search",
             Tela::Plugins => "plug",
             Tela::Repetidas => "copy-check",
+            Tela::Verificacoes => "shield-check",
             Tela::Guia => "graduation-cap",
             Tela::Config => "settings",
         }
@@ -203,6 +208,7 @@ impl Tela {
             | Tela::Verificador
             | Tela::Plugins
             | Tela::Repetidas
+            | Tela::Verificacoes
             | Tela::Guia => "",
             Tela::Tocando => tr!("Ctrl J"),
             Tela::Esteira => tr!("Ctrl E"),
@@ -311,6 +317,11 @@ pub enum Acao {
     },
     LimparFila,
     TocarEmSeguida(Vec<i64>),
+    /// Ouvir um trecho só para conferir, sem mexer na fila (de novo: para). As outras cópias vão sendo analisadas.
+    Trecho {
+        caminho: PathBuf,
+        vizinhas: Vec<PathBuf>,
+    },
     AdicionarAFila(Vec<i64>),
     MostrarNaPasta(String),
     /// a esteira busca no Soulseek o álbum inteiro (índice em `Colecao::albuns`)
@@ -380,6 +391,8 @@ pub enum Acao {
     /// trocar a capa de um álbum ou a foto de um artista
     Imagens(crate::imagens_ui::AcaoImagens),
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
+    Verificacoes(crate::verificacoes_ui::AcaoVerif),
+    Saidas(crate::saidas_ui::AcaoSaida),
     Catalogo(crate::catalogo_ui::AcaoCatalogo),
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
@@ -511,6 +524,8 @@ pub struct Casca {
     pub downloads_ui: crate::downloads_ui::DownloadsUi,
     pub nomes_ui: crate::nomes_ui::NomesUi,
     pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
+    pub verificacoes_ui: crate::verificacoes_ui::VerificacoesUi,
+    pub saidas_ui: crate::saidas_ui::SaidasUi,
     pub catalogo_ui: crate::catalogo_ui::CatalogoUi,
     pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
@@ -601,6 +616,7 @@ pub struct Casca {
     pub filtros: HashMap<Tela, String>,
     _assinatura_filtro: Subscription,
     _assinatura_nome: Subscription,
+    _assinatura_youtube: Subscription,
     /// O campo da aba Buscar (R7.2): a aba vira este campo quando está ativa.
     pub busca: Entity<InputState>,
     _assinatura_busca: Subscription,
@@ -608,6 +624,12 @@ pub struct Casca {
     pub pasta_atual: Option<String>,
     pub menu_ordem: bool,
     pub vistas: Vistas,
+    /// Só mudam com a coleção (as estrelas e o "amei" não mexem nelas), ao contrário de `vistas`.
+    pub ordens_lateral: Option<Arc<crate::render::lateral::OrdensLateral>>,
+    /// A largura da tabela de faixas desenhada agora: diz quantas colunas cabem.
+    pub largura_tabela: f32,
+    /// Onde está cada fixado na coleção: (tipo de artista, os fixados, índices).
+    pub fixados_lateral: Option<(TipoArtista, Vec<String>, Vec<Option<usize>>)>,
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
     /// a barra de rolagem que está sendo arrastada (chave da rolagem)
     pub rolagem_agarrada: Option<&'static str>,
@@ -693,6 +715,8 @@ pub struct Casca {
     pub listas: crate::listas::Listas,
     /// o campo de nome dos diálogos de playlist (e do editor de regras)
     pub nome_lista: Entity<InputState>,
+    /// o link da playlist do YouTube, na tela de trazer
+    pub link_youtube: Entity<InputState>,
     pub ouvindo: Option<crate::listas::Ouvindo>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
     pub abrir_inicial: Option<String>,
@@ -739,6 +763,7 @@ pub struct Casca {
     pub mouse: (f32, f32),
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
     pub descobrir: crate::descobrir_ui::Descobrir,
+    pub trecho: crate::trecho_ui::Trecho,
     pub descobrir_salvas: std::collections::HashSet<String>,
     /// R7.6: a aba de resultado aberta e a categoria do Explorar
     pub busca_aba: usize,
@@ -784,6 +809,9 @@ pub struct Casca {
     pub atualizacao: crate::instalar_ui::Atualizacao,
     // R2.7: tela de configurações
     pub secao_config: crate::config_ui::Secao,
+    /// As linhas das Configurações que o mouse já abriu: ficam abertas até trocar de seção ou de tela. Se
+    /// encolhessem quando ele sai, puxariam o que a pessoa ia clicar.
+    pub linhas_abertas: std::collections::HashSet<&'static str>,
     pub config_rolagem: ScrollHandle,
     /// a lista das seções rola numa janela baixa; a seção mostrada da última vez (para rolar até a nova)
     pub nav_cfg_rolagem: ScrollHandle,
@@ -809,9 +837,10 @@ pub struct Casca {
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
     /// retorno R9, item 16: a conferência de sem perda da coleção
-    pub conferencia: Option<crate::conferir_ui::Conferencia>,
     /// retorno R9, item 24: histórias dos álbuns ("artista\u{1f}álbum"; `None`: buscando)
     pub historias: std::collections::HashMap<String, Option<std::rc::Rc<engine::historia::Historia>>>,
+    /// As que a rede não deixou buscar: pedidas de novo quando uma página abrir.
+    pub historias_sem_rede: Vec<String>,
     /// "Atualizar agora" rodando (as revisões do observador não contam)
     pub atualizando: bool,
     pub observador: Option<core_library::observar::Observador>,
@@ -913,6 +942,36 @@ pub(crate) fn mostrar_na_pasta(caminho: &str) {
     let _ = r;
 }
 
+/// Por que não tocou, em palavras; o caminho e o código do sistema ficam no detalhe do aviso.
+pub(crate) fn erro_ao_tocar(caminho: Option<&std::path::Path>) -> String {
+    let nome = caminho
+        .as_ref()
+        .and_then(|c| c.file_stem().map(|n| n.to_string_lossy().to_string()));
+    // o caminho do motor pode vir com "#id" no fim (a faixa dentro do arquivo)
+    let sumiu = caminho.as_ref().is_some_and(|c| {
+        let s = c.to_string_lossy();
+        let s = s.rsplit_once('#').map_or(&*s, |(a, b)| {
+            if b.chars().all(|ch| ch.is_ascii_digit()) {
+                a
+            } else {
+                &*s
+            }
+        });
+        !std::path::Path::new(s).exists()
+    });
+    match (&nome, sumiu) {
+        (Some(n), true) => trf!(
+            "Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?",
+            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
+        ),
+        (Some(n), false) => trf!(
+            "Não deu para tocar “{nome}”. O arquivo pode estar danificado.",
+            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
+        ),
+        (None, _) => tr!("Não deu para tocar esta música.").to_owned(),
+    }
+}
+
 fn item_de(f: &ParaTocar) -> Item {
     Item {
         id: f.id,
@@ -931,7 +990,8 @@ impl Casca {
     pub fn new(motor: Motor, tela_inicial: Option<Tela>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let motor_barra_sistema = motor.config().interface.barra_do_sistema;
         let (tx, rx) = async_channel::unbounded();
-        let player = Player::novo(engine::audio::abridor_padrao(), move |e| {
+        let (saida_da_fila, saida_do_trecho) = crate::trecho_ui::abridores();
+        let player = Player::novo(saida_da_fila, move |e| {
             let _ = tx.try_send(e);
         });
         let cfg = motor.config();
@@ -996,6 +1056,18 @@ impl Casca {
             },
         );
 
+        let link_youtube =
+            cx.new(|cx| InputState::new(window, cx).placeholder("https://music.youtube.com/playlist?list=…"));
+        let assinatura_youtube = cx.subscribe_in(
+            &link_youtube,
+            window,
+            |this: &mut Self, _, ev: &InputEvent, window, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) {
+                    this.executar_spotify(&crate::spotify_ui::AcaoSpotify::LerYouTube, window, cx);
+                }
+            },
+        );
+
         let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
         let papeis = Self::papeis_do_modo(modo_tema, window);
         let dir_capas = motor.locais().capas();
@@ -1034,6 +1106,8 @@ impl Casca {
             downloads_ui: Default::default(),
             nomes_ui: Default::default(),
             repetidas_ui: Default::default(),
+            verificacoes_ui: Default::default(),
+            saidas_ui: Default::default(),
             catalogo_ui: Default::default(),
             estatisticas: Default::default(),
             guia,
@@ -1125,12 +1199,16 @@ impl Casca {
             filtros: HashMap::new(),
             _assinatura_filtro: assinatura_filtro,
             _assinatura_nome: assinatura_nome,
+            _assinatura_youtube: assinatura_youtube,
             busca,
             _assinatura_busca: assinatura_busca,
             detalhe: None,
             pasta_atual: None,
             menu_ordem: false,
             vistas: Vistas::default(),
+            ordens_lateral: None,
+            largura_tabela: f32::MAX,
+            fixados_lateral: None,
             rolagens_salvas: if cfg.vista.lembrar_rolagem {
                 sessao.rolagens.clone()
             } else {
@@ -1190,6 +1268,7 @@ impl Casca {
                 ..Default::default()
             },
             nome_lista,
+            link_youtube,
             ouvindo: None,
             abrir_inicial: None,
             sistema: None,
@@ -1216,6 +1295,7 @@ impl Casca {
             rolagem_inicio_v: ScrollHandle::new(),
             mouse: (0.0, 0.0),
             descobrir: Default::default(),
+            trecho: crate::trecho_ui::Trecho::novo(saida_do_trecho),
             descobrir_salvas: Default::default(),
             busca_aba: 0,
             buscas: sessao.buscas.clone(),
@@ -1247,6 +1327,7 @@ impl Casca {
             migracao_ultimo: None,
             atualizacao: Default::default(),
             secao_config: Default::default(),
+            linhas_abertas: Default::default(),
             config_rolagem: ScrollHandle::new(),
             nav_cfg_rolagem: ScrollHandle::new(),
             nav_cfg_vista: None,
@@ -1262,8 +1343,8 @@ impl Casca {
             eq_caixa: Rc::default(),
             ajuste_bounds: HashMap::new(),
             varredura: None,
-            conferencia: None,
             historias: Default::default(),
+            historias_sem_rede: Vec::new(),
             atualizando: false,
             observador: None,
             avisar_atalhos: false,
@@ -1279,6 +1360,8 @@ impl Casca {
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
         me.bombear(cx);
+        // as playlists já aparecem na lateral enquanto a coleção é montada
+        me.recarregar_listas();
         me.carregar_colecao(cx);
         me.iniciar_integracao(window, cx);
         me.slsk_ao_abrir(cx);
@@ -1295,19 +1378,35 @@ impl Casca {
         }
         self.carregando = true;
         let motor = self.motor.clone();
+        let tipo = self.tipo_artista;
         cx.spawn(async move |this, cx| {
             let ini = Instant::now();
-            let c = cx.background_executor().spawn(async move { motor.colecao() }).await;
+            let c = cx
+                .background_executor()
+                .spawn(async move {
+                    let c = motor.colecao()?;
+                    let por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
+                    let ordens = crate::render::lateral::OrdensLateral::novas(&c, tipo);
+                    Ok::<_, engine::Erro>((c, por_id, ordens))
+                })
+                .await;
             let ms = ini.elapsed().as_secs_f32() * 1000.0;
             let _ = this.update(cx, |me, cx| {
                 me.carregando = false;
                 match c {
-                    Ok(c) => {
-                        me.por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
+                    Ok((c, por_id, ordens)) => {
+                        me.por_id = por_id;
                         me.colecao = Some(Arc::new(c));
+                        me.ordens_lateral = Some(Arc::new(ordens));
+                        me.fixados_lateral = None;
+                        // a chave destes é o endereço da coleção, e a memória de uma que se foi pode voltar com
+                        // outra: os índices velhos passavam do fim (pânico no Início)
+                        me.prateleiras = None;
+                        me.cache_artista = None;
+                        me.estatisticas.feita = None;
                         me.colecao_ms = Some(ms);
+                        me.verificador.recontar = true;
                         me.vistas = Vistas::default();
-                        me.indexar_caminhos();
                         me.recarregar_listas();
                         // a paleta aberta antes da coleção ganha agora as faixas da busca aproximada
                         if me.paleta_aberta {
@@ -1501,6 +1600,9 @@ impl Casca {
     }
 
     pub fn abrir_detalhe(&mut self, d: Detalhe) {
+        for k in std::mem::take(&mut self.historias_sem_rede) {
+            self.historias.remove(&k);
+        }
         self.detalhe = Some(d);
         self.menu_ordem = false;
         if let Some(m) = self.molas.get_mut("detalhe") {
@@ -1717,10 +1819,11 @@ impl Casca {
         engine::trilha::passo(&format!("tela {}", tela.chave()));
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
+        self.linhas_abertas.clear();
         self.ao_ver_social();
         self.sel_faixas.clear();
         self.ancora_sel = None;
-        let vista = self.motor.config().vista;
+        let vista = self.motor.config().vista.clone();
         if !vista.lembrar_rolagem {
             let nome = tela.chave();
             self.rolagens.retain(|k, _| *k != nome);
@@ -1762,12 +1865,21 @@ impl Casca {
     pub fn executar(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
         // a trilha dos relatos: só o nome da ação, nunca o conteúdo
         engine::trilha::passo(&engine::trilha::nome_da_acao(a));
+        #[cfg(feature = "bancada")]
+        crate::bancada::anotar_acao(a);
         match a {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
             Acao::Plugins(a) => self.executar_plugins(a, window, cx),
             Acao::Repetidas(a) => self.executar_repetidas(a, window, cx),
-            Acao::Catalogo(a) => self.executar_catalogo(a, cx),
+            Acao::Verificacoes(a) => self.executar_verificacoes(a, cx),
+            Acao::Saidas(a) => self.executar_saidas(a, window, cx),
+            Acao::Catalogo(a) => {
+                if matches!(a, crate::catalogo_ui::AcaoCatalogo::PedirPlaylist(_)) {
+                    self.fechar_dialogo(window, cx);
+                }
+                self.executar_catalogo(a, cx)
+            }
             Acao::LetraDeNovo(c) => self.letra_de_novo(c, cx),
             Acao::LetraMelhor(c) => self.letra_melhor(c, cx),
             Acao::LetraNoArquivo(c) => self.letra_no_arquivo(c, cx),
@@ -1950,6 +2062,7 @@ impl Casca {
                 );
                 self.tocar_som(Som::Enviado);
             }
+            Acao::Trecho { caminho, vizinhas } => self.ouvir_trecho(caminho, vizinhas, cx),
             Acao::AdicionarAFila(ids) => {
                 let bloco = self.novo_bloco(tr!("Postas na fila"), "list-end");
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
@@ -2066,7 +2179,10 @@ impl Casca {
                 self.player.proxima();
             }
             Acao::Anterior => self.player.anterior(),
-            Acao::Parar => self.player.parar(),
+            Acao::Parar => {
+                self.parar_trecho(false);
+                self.player.parar();
+            }
             Acao::BoasVindas(passo) => self.passo_boas_vindas(*passo),
             Acao::IrParaTocando => {
                 if self.atual.is_none() {
@@ -2147,6 +2263,7 @@ impl Casca {
             }
         }
         self.inst = self.player.instantaneo();
+        self.trecho_seguir_player();
         cx.notify();
     }
 
@@ -2197,6 +2314,7 @@ impl Casca {
             self.player.definir_mudo(false);
         }
         self.inst.volume = v;
+        self.trecho_seguir_player();
     }
 
     pub fn avisar(&mut self, texto: impl Into<String>, erro: bool) {
@@ -2591,7 +2709,7 @@ impl Casca {
         let Some(c) = self.colecao.clone() else {
             return false;
         };
-        let prefixos = self.motor.config().biblioteca.prefixos_ordem;
+        let prefixos = self.motor.config().biblioteca.prefixos_ordem.clone();
         let (lista, nomes): (Rc<Vec<usize>>, Vec<&str>) = match self.tela {
             Tela::Artistas => {
                 let l = self.vista_artistas();
@@ -2781,6 +2899,18 @@ impl Casca {
                     if me.dormir_tique() {
                         cx.notify();
                     }
+                    if me.verificacoes_tique(cx) {
+                        cx.notify();
+                    }
+                    if me.saidas_tique(cx) {
+                        cx.notify();
+                    }
+                    if me.verificador_tique(cx) {
+                        cx.notify();
+                    }
+                    if me.repetidas_tique(cx) {
+                        cx.notify();
+                    }
                     if let Some(a) = me.aviso.as_mut()
                         && a.desde.elapsed() > Duration::from_millis(u64::from(t().ms("toast")))
                         && a.mola.alvo > 0.0
@@ -2821,33 +2951,7 @@ impl Casca {
                     self.sessao_mudou = true;
                 }
                 EventoAudio::Erro { caminho, mensagem } => {
-                    // na tela, o que aconteceu em palavras; o caminho e o código do sistema ficam no detalhe
-                    let nome = caminho
-                        .as_ref()
-                        .and_then(|c| c.file_stem().map(|n| n.to_string_lossy().to_string()));
-                    // o caminho do motor pode vir com "#id" no fim (a faixa dentro do arquivo)
-                    let sumiu = caminho.as_ref().is_some_and(|c| {
-                        let s = c.to_string_lossy();
-                        let s = s.rsplit_once('#').map_or(&*s, |(a, b)| {
-                            if b.chars().all(|ch| ch.is_ascii_digit()) {
-                                a
-                            } else {
-                                &*s
-                            }
-                        });
-                        !std::path::Path::new(s).exists()
-                    });
-                    let texto = match (&nome, sumiu) {
-                        (Some(n), true) => trf!(
-                            "Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?",
-                            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
-                        ),
-                        (Some(n), false) => trf!(
-                            "Não deu para tocar “{nome}”. O arquivo pode estar danificado.",
-                            nome = n.rsplit_once('#').map_or(n.as_str(), |(a, _)| a)
-                        ),
-                        (None, _) => tr!("Não deu para tocar esta música.").to_owned(),
-                    };
+                    let texto = erro_ao_tocar(caminho.as_deref());
                     let onde = caminho.map(|c| c.to_string_lossy().to_string()).unwrap_or_default();
                     erros.push((texto, format!("{onde}: {mensagem}")));
                 }
@@ -2858,6 +2962,7 @@ impl Casca {
         if mudou {
             self.inst = self.player.instantaneo();
             self.pos_ref = (self.inst.posicao, Instant::now());
+            self.trecho_seguir_player();
             if fila_mudou {
                 let (itens, pos) = self.player.fila();
                 self.fila_len = itens.len();

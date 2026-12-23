@@ -216,6 +216,30 @@ t-af39f9f0 = brzina, visina tona i preskakanje tišine ovdje ne postoje
 # tr: {r}: ostaje izbor napravljen ovdje
 t-28cac137 = { $r }: ostaje izbor napravljen ovdje
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Ovaj je telefon već uparen. Ubuduće će razgovarati samo s „{novo}”; za povratak ga treba ponovno upariti. Glazba koja je već stigla ostaje.
+t-abf8214e = Ovaj je telefon već uparen. Ubuduće će razgovarati samo s „{ $novo }”; za povratak ga treba ponovno upariti. Glazba koja je već stigla ostaje.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Ova poveznica za uparivanje nije valjana. Ponovno kopiraj onu s računala.
+t-8eaf2c2a = Ova poveznica za uparivanje nije valjana. Ponovno kopiraj onu s računala.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Računalo će slati glazbu na ovaj telefon i primati njegove zahtjeve i statistiku. Potvrdi samo ako se kod {codigo} prikazuje na tvom računalu.
+t-e5b65967 = Računalo će slati glazbu na ovaj telefon i primati njegove zahtjeve i statistiku. Potvrdi samo ako se kod { $codigo } prikazuje na tvom računalu.
+
+# pt: PC sem nome
+# tr: Računalo bez naziva
+t-4c9022d8 = Računalo bez naziva
+
+# pt: Parear com “{nome}”?
+# tr: Upariti s „{nome}”?
+t-214958ea = Upariti s „{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Promijeniti računalo i napustiti „{nome}”?
+t-9b1c20f1 = Promijeniti računalo i napustiti „{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Preuzet će se na telefon kad stigne na PC
 t-1a3a43ed = Preuzet će se na telefon kad stigne na PC
@@ -400,6 +424,10 @@ t-863cd580 = Bez omota
 # tr: Samo pjesma
 t-52c8c4a4 = Samo pjesma
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Dopustiti Taskeru da traži glazbu od računala?
+t-9c3e991d = Dopustiti Taskeru da traži glazbu od računala?
+
 # pt: Embaralhando
 # tr: Miješanje
 t-a0273d9d = Miješanje
@@ -416,6 +444,10 @@ t-d098505c = Upareno. Sada dopustite ovaj telefon na PC-ju.
 # tr: Upari s računalom za traženje glazbe
 t-c800217d = Upari s računalom za traženje glazbe
 
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Svaka aplikacija na ovom telefonu moći će bez pitanja pokrenuti traženje i preuzimanje na računalu. Isključuje se u Postavke › Računalo i sinkronizacija.
+t-be26231e = Svaka aplikacija na ovom telefonu moći će bez pitanja pokrenuti traženje i preuzimanje na računalu. Isključuje se u Postavke › Računalo i sinkronizacija.
+
 # pt: O PC está montando a lista…
 # tr: Računalo slaže popis…
 t-49ad99a7 = Računalo slaže popis…
@@ -427,10 +459,6 @@ t-d30f9840 = Primanje glazbe s računala
 # pt: Receber do PC
 # tr: Primaj s računala
 t-271e974b = Primaj s računala
-
-# pt: falta menos de 1 min
-# tr: preostalo manje od 1 min
-t-a54ee4a3 = preostalo manje od 1 min
 
 # pt: faltam ~{h} h {m} min
 # tr: preostalo ~{h} h {m} min
@@ -492,6 +520,10 @@ t-4305a558 = Prihvaća Taskerove varijable, poput %avcomm.
 # tr: Prazan upit
 t-5e8097ed = Prazan upit
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile je to blokirao: dopusti zahtjeve Taskera u njegovim postavkama
+t-e9a0bbc8 = Audiophile je to blokirao: dopusti zahtjeve Taskera u njegovim postavkama
+
 # pt: O player não respondeu
 # tr: Player se nije odazvao
 t-f8ae5723 = Player se nije odazvao
@@ -500,6 +532,10 @@ t-f8ae5723 = Player se nije odazvao
 # tr: Traži od PC-ja: {c} ({t})
 t-e0c71b4a = Traži od PC-ja: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Zahtjevi drugih aplikacija
+t-9ecb3fe8 = Zahtjevi drugih aplikacija
+
 # pt: Pedir ao PC
 # tr: Zatraži od PC-ja
 t-9dafd74c = Zatraži od PC-ja
@@ -507,6 +543,14 @@ t-9dafd74c = Zatraži od PC-ja
 # pt: Toca a fila do Audiophile
 # tr: Svira red čekanja aplikacije Audiophile
 t-d8cbcc8a = Svira red čekanja aplikacije Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Dodirni za dopuštenje ako si taj zadatak u Taskeru napravio ti.
+t-07ab6aa9 = Dodirni za dopuštenje ako si taj zadatak u Taskeru napravio ti.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Aplikacija je pokušala zatražiti glazbu od računala
+t-3cff1134 = Aplikacija je pokušala zatražiti glazbu od računala
 
 # pt: Toque para abrir o Audiophile
 # tr: Dodirnite za otvaranje aplikacije Audiophile
@@ -792,9 +836,17 @@ t-3af782af = Pristup odobren
 # tr: Pristup odobren · pjesama: {n}
 t-3ced99fa = Pristup odobren · pjesama: { $n }
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: Iskreno ti preporučujem vodič: povezuje ovaj telefon s PC-jem i donosi prvu glazbu. Ako želiš to ostaviti za kasnije, ostat će u Ti › Vodič.
-t-417db0fb = Iskreno ti preporučujem vodič: povezuje ovaj telefon s PC-jem i donosi prvu glazbu. Ako želiš to ostaviti za kasnije, ostat će u Ti › Vodič.
+# pt: Ler o QR do PC
+# tr: Skeniraj QR kod s PC-ja
+t-0cce3bfe = Skeniraj QR kod s PC-ja
+
+# pt: No PC, abra Aparelhos e leia daqui o código que aparece lá: a coleção inteira dele passa a tocar neste celular.
+# tr: Na PC-u otvori Uređaje i ovdje pročitaj kod koji se tamo pojavi: njegova cijela kolekcija počinje svirati na ovom mobitelu.
+t-ab56ed8b = Na PC-u otvori Uređaje i ovdje pročitaj kod koji se tamo pojavi: njegova cijela kolekcija počinje svirati na ovom mobitelu.
+
+# pt: Não tenho
+# tr: Nemam
+t-617ad59e = Nemam
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile svira datoteke na vašem uređaju, u izvornoj kvaliteti, bez oglasa i bez interneta. Dopustite mu da čita mapu Glazba.
@@ -807,10 +859,6 @@ t-7c285f4d = Dopusti pristup
 # pt: Seguir
 # tr: Dalje
 t-50e20016 = Dalje
-
-# pt: Sua música
-# tr: Vaša glazba
-t-c9c4b5b6 = Vaša glazba
 
 # pt: Tem o Audiophile no PC?
 # tr: Imate Audiophile na PC-ju?
@@ -1076,6 +1124,10 @@ t-964caa46 = Ono što je u njima ostaje izvan zbirke
 # tr: Zadano ( ; / feat. & )
 t-88479987 = Zadano ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Druge aplikacije na telefonu mogu tražiti od računala da pronađe i preuzme glazbu
+t-e8c27d54 = Druge aplikacije na telefonu mogu tražiti od računala da pronađe i preuzme glazbu
+
 # pt: Ouvir a coleção do PC
 # tr: Slušaj kolekciju s PC-ja
 t-3d1f04a9 = Slušaj kolekciju s PC-ja
@@ -1107,6 +1159,10 @@ t-cc00670e = Mape s glazbom
 # pt: Pastas excluídas
 # tr: Izuzete mape
 t-007d6e30 = Izuzete mape
+
+# pt: Pedidos do Tasker
+# tr: Zahtjevi Taskera
+t-7bc589e0 = Zahtjevi Taskera
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Na velikoj zbirci može potrajati nekoliko minuta. Brojači slušanja i voljene ostaju.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } u visokoj razlučivosti · sve na uređaju, bez internet
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Usmjerite kameru na QR kod na zaslonu Uređaji na PC-ju
 t-2996bde2 = Usmjerite kameru na QR kod na zaslonu Uređaji na PC-ju
+
+# pt: Pareando…
+# tr: Uparivanje…
+t-b840be23 = Uparivanje…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Bez kamere QR kod se ne može pročitati
@@ -1916,10 +1976,6 @@ t-ab5d87da = Lajkovi
 # tr: Odbaci
 t-98568a5a = Odbaci
 
-# pt: Desmarcar todos
-# tr: Odznači sve
-t-1a62c54c = Odznači sve
-
 # pt: Desmarcar {x}
 # tr: Odznači {x}
 t-b4d3d0bb = Odznači { $x }
@@ -2035,10 +2091,6 @@ t-318a6590 = Čišćenje uključeno: na PC-u odlazi odavde ono što je došlo pr
 # pt: Marcados ({n})
 # tr: Označeno ({n})
 t-847b7e88 = Označeno ({ $n })
-
-# pt: Marcar todos
-# tr: Označi sve
-t-1e1c83ae = Označi sve
 
 # pt: Marcar {x}
 # tr: Označi {x}
@@ -2244,10 +2296,6 @@ t-cb6c309d = Audiophile radi jedna osoba u slobodno vrijeme. Ne vidim što se do
 # tr: Samo ovo, i ništa više, izlazi s tvog telefona. Ide u privatni pretinac koji čita samo osoba koja razvija aplikaciju. Kodovi između < > zamjenjuju imena, datoteke i adrese.
 t-b7c4b3a0 = Samo ovo, i ništa više, izlazi s tvog telefona. Ide u privatni pretinac koji čita samo osoba koja razvija aplikaciju. Kodovi između < > zamjenjuju imena, datoteke i adrese.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: Kolekcija s PC-a svira i izvan kuće, lakše da štedi podatke. Ovaj test provjerava odgovara li PC preko mobilnih podataka.
-t-42ac0e04 = Kolekcija s PC-a svira i izvan kuće, lakše da štedi podatke. Ovaj test provjerava odgovara li PC preko mobilnih podataka.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: Cijela kolekcija s PC-a pojavljuje se ovdje i svira odmah, bez prethodnog preuzimanja.
 t-31172c2b = Cijela kolekcija s PC-a pojavljuje se ovdje i svira odmah, bez prethodnog preuzimanja.
@@ -2284,45 +2332,21 @@ t-8f5cad10 = Otvori biblioteku
 # tr: Otvori PC
 t-38bfb2c3 = Otvori PC
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: 200 najslušanijih i „Voljene“ spremaju se i sviraju čak i bez interneta. Možeš promijeniti broj, dodati izvođače, albume i popise za reprodukciju te postaviti ograničenje prostora.
-t-c7579176 = 200 najslušanijih i „Voljene“ spremaju se i sviraju čak i bez interneta. Možeš promijeniti broj, dodati izvođače, albume i popise za reprodukciju te postaviti ograničenje prostora.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: 200 najslušanijih i „Voljene“ čuvaju se na telefonu, u dobroj kvaliteti, i sviraju čak i u avionu. „Preuzmi na telefon“ u izborniku albuma ili pjesme sprema više.
 t-b24c635f = 200 najslušanijih i „Voljene“ čuvaju se na telefonu, u dobroj kvaliteti, i sviraju čak i u avionu. „Preuzmi na telefon“ u izborniku albuma ili pjesme sprema više.
+
+# pt: Até a primeira música tocar aqui. O app marca sozinho o que já está feito.
+# tr: Dok prva pjesma ne zasvira ovdje. Aplikacija sama označi što je već gotovo.
+t-35cd1a86 = Dok prva pjesma ne zasvira ovdje. Aplikacija sama označi što je već gotovo.
 
 # pt: Chamando o PC…
 # tr: Pozivanje PC-ja…
 t-7aa4443c = Pozivanje PC-ja…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: Isključi Wi-Fi na telefonu na minutu za test.
-t-957f9137 = Isključi Wi-Fi na telefonu na minutu za test.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: Od uparivanja do sviranja glazbe ovdje. Aplikacija sama označava što je uspjelo.
-t-4a26d2ba = Od uparivanja do sviranja glazbe ovdje. Aplikacija sama označava što je uspjelo.
-
-# pt: Escolher o que fica baixado
-# tr: Odaberi što ostaje preuzeto
-t-ac913cbf = Odaberi što ostaje preuzeto
-
-# pt: Escolher o que vem
-# tr: Odaberi što dolazi
-t-ee8f303c = Odaberi što dolazi
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: Ovaj telefon prima samo ono što si odabrao.
-t-8863374c = Ovaj telefon prima samo ono što si odabrao.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: Još treba dopustiti ovaj telefon na PC-ju: tamo otvori Uređaje.
 t-66eff14a = Još treba dopustiti ovaj telefon na PC-ju: tamo otvori Uređaje.
-
-# pt: Fica baixado: {escolha}.
-# tr: Ostaje preuzeto: {escolha}.
-t-72919745 = Ostaje preuzeto: { $escolha }.
 
 # pt: Fica para depois
 # tr: Ostavi za kasnije
@@ -2336,10 +2360,6 @@ t-69713e2b = Čeka dok PC ne dobije glazbu: pojavit će se ovdje sama.
 # tr: Ostaje za kad PC bude imao glazbu: sama će doći pri sljedećoj sinkronizaciji.
 t-fc329adb = Ostaje za kad PC bude imao glazbu: sama će doći pri sljedećoj sinkronizaciji.
 
-# pt: Ler o QR do PC
-# tr: Skeniraj QR kod s PC-ja
-t-0cce3bfe = Skeniraj QR kod s PC-ja
-
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: Na PC-ju otvori Uređaje. Zatim odavde skeniraj kod koji se tamo prikazuje.
 t-483b3936 = Na PC-ju otvori Uređaje. Zatim odavde skeniraj kod koji se tamo prikazuje.
@@ -2347,6 +2367,10 @@ t-483b3936 = Na PC-ju otvori Uređaje. Zatim odavde skeniraj kod koji se tamo pr
 # pt: Não começa? Veja se o PC está ligado, com o Audiophile aberto, e se os dois estão no mesmo Wi-Fi.
 # tr: Ne počinje? Provjeri je li PC uključen s otvorenim Audiophileom i jesu li oba na istom Wi-Fi-ju.
 t-6f24c95a = Ne počinje? Provjeri je li PC uključen s otvorenim Audiophileom i jesu li oba na istom Wi-Fi-ju.
+
+# pt: Não tenho o app no PC
+# tr: Nemam aplikaciju na PC-u
+t-4934b6c0 = Nemam aplikaciju na PC-u
 
 # pt: Não toca? Veja se o PC está ligado, com o Audiophile aberto.
 # tr: Ne svira? Provjeri je li PC uključen, s otvorenim Audiophileom.
@@ -2360,10 +2384,6 @@ t-2a366391 = PC još nema glazbu za slanje, i to je u redu: kad se neka pojavi, 
 # tr: PC još nema glazbe, i to je u redu: kad neka stigne, pojavit će se ovdje sama.
 t-4326db99 = PC još nema glazbe, i to je u redu: kad neka stigne, pojavit će se ovdje sama.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: PC je već odgovorio preko mobilnih podataka.
-t-6f5c28c0 = PC je već odgovorio preko mobilnih podataka.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: PC nije odgovorio na ovoj mreži. Provjeri je li uključen s otvorenim Audiophileom i pokušaj ponovo za malo.
 t-3268b057 = PC nije odgovorio na ovoj mreži. Provjeri je li uključen s otvorenim Audiophileom i pokušaj ponovo za malo.
@@ -2371,10 +2391,6 @@ t-3268b057 = PC nije odgovorio na ovoj mreži. Provjeri je li uključen s otvore
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: PC je ukinuo pristup ovom telefonu. Zaboravite PC i uparite ponovno.
 t-1f74c3f0 = PC je ukinuo pristup ovom telefonu. Zaboravite PC i uparite ponovno.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: Ono što je već na telefonu svira bilo gdje. Ovaj test je za traženje i primanje glazbe izvan kuće.
-t-7f658399 = Ono što je već na telefonu svira bilo gdje. Ovaj test je za traženje i primanje glazbe izvan kuće.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: Vodič povezuje ovaj telefon s tvojim PC-jem i donosi prvu glazbu. Nakon toga ostaje u Ti › Vodič.
@@ -2396,10 +2412,6 @@ t-88e3b70d = Prvo se upari s PC-jem.
 # tr: Primi prvu glazbu
 t-7418562b = Primi prvu glazbu
 
-# pt: Se quiser
-# tr: Ako želiš
-t-5f2f739e = Ako želiš
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: Tvoj telefon već prima glazbu s PC-ja. Svaki korak možeš ponovno pogledati kad god želiš.
 t-a7e32aa3 = Tvoj telefon već prima glazbu s PC-ja. Svaki korak možeš ponovno pogledati kad god želiš.
@@ -2408,10 +2420,6 @@ t-a7e32aa3 = Tvoj telefon već prima glazbu s PC-ja. Svaki korak možeš ponovno
 # tr: Sinkroniziraj sada
 t-6f06ac6d = Sinkroniziraj sada
 
-# pt: Testar agora
-# tr: Testiraj sada
-t-354c3a36 = Testiraj sada
-
 # pt: Tocar uma música do PC
 # tr: Pusti pjesmu s PC-a
 t-3082b09f = Pusti pjesmu s PC-a
@@ -2419,18 +2427,6 @@ t-3082b09f = Pusti pjesmu s PC-a
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Dodirni Sinkroniziraj sada i ostavi aplikaciju otvorenu prvi put.
 t-c2534085 = Dodirni Sinkroniziraj sada i ostavi aplikaciju otvorenu prvi put.
-
-# pt: Usar fora de casa
-# tr: Koristi izvan kuće
-t-daef7eb1 = Koristi izvan kuće
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: Dolazi sve, dok ne odabereš. Možeš primiti samo neke izvođače, albume ili popise i uštedjeti prostor.
-t-2b19231b = Dolazi sve, dok ne odabereš. Možeš primiti samo neke izvođače, albume ili popise i uštedjeti prostor.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: Na mobilnim podacima si. Test potroši gotovo ništa.
-t-ca55f168 = Na mobilnim podacima si. Test potroši gotovo ništa.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: PC traži, preuzima i pohranjuje glazbu. Telefon šalje zahtjeve i sluša preko njega.
@@ -2491,6 +2487,14 @@ t-94a8fbc0 = Kad je isključeno, dolazi na PC i slušaš odavde bez zauzimanja p
 # pt: Discografia
 # tr: Diskografija
 t-539b4ff1 = Diskografija
+
+# pt: Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.
+# tr: U „{tela}“ biraš što ostaje spremljeno za reprodukciju bez interneta. Izvan kuće svira i ostatak, u manjoj kvaliteti.
+t-06b679a4 = U „{ $tela }“ biraš što ostaje spremljeno za reprodukciju bez interneta. Izvan kuće svira i ostatak, u manjoj kvaliteti.
+
+# pt: Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.
+# tr: U „{tela}“ biraš što dolazi s PC-a. Što je već stiglo, svira svugdje, bez interneta.
+t-9d9f911b = U „{ $tela }“ biraš što dolazi s PC-a. Što je već stiglo, svira svugdje, bez interneta.
 
 # pt: Escolher fonte
 # tr: Odaberi izvor
@@ -2568,13 +2572,9 @@ t-40d983ac = Telefon prestaje slati zahtjeve i sinkronizirati. Glazba koja je ve
 # tr: Što odaberete, stiže samo
 t-8065b58b = Što odaberete, stiže samo
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Ili dodirnite poveznicu QR koda kamerom sustava: aplikacija se otvara već u uparivanju.
-t-b817045a = Ili dodirnite poveznicu QR koda kamerom sustava: aplikacija se otvara već u uparivanju.
-
-# pt: Pareando…
-# tr: Uparivanje…
-t-b840be23 = Uparivanje…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Ili dodirni poveznicu QR koda kamerom sustava: aplikacija se otvara i pita prije uparivanja.
+t-867a6b24 = Ili dodirni poveznicu QR koda kamerom sustava: aplikacija se otvara i pita prije uparivanja.
 
 # pt: Parear
 # tr: Upari
@@ -2772,10 +2772,6 @@ t-b7a7c8da = Što nedostaje od izvođača { $artista }
 # tr: Rezultati se ovdje pojavljuju kako stižu.
 t-af7453d5 = Rezultati se ovdje pojavljuju kako stižu.
 
-# pt: Pedido cancelado
-# tr: Zahtjev otkazan
-t-692e5e4c = Zahtjev otkazan
-
 # pt: Procurando outra fonte
 # tr: Traženje drugog izvora
 t-efbe5cb1 = Traženje drugog izvora
@@ -2875,10 +2871,6 @@ t-470f1941 = Što ste slušali, po danu
 # pt: Ontem
 # tr: Jučer
 t-0bf5e492 = Jučer
-
-# pt: Parear, receber música e usar fora de casa
-# tr: Upari, primi glazbu i koristi izvan kuće
-t-1a3638a9 = Upari, primi glazbu i koristi izvan kuće
 
 # pt: Pedidos, sincronia e controle do PC
 # tr: Zahtjevi, sinkronizacija i upravljanje PC-jem
@@ -3148,6 +3140,10 @@ t-70eb465d = datoteka .lrc
 # tr: oznake datoteke
 t-df019b42 = oznake datoteke
 
+# pt: Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+# tr: Ovaj popis pjesama nisam mogao pročitati. Mora biti javan ili neobjavljen.
+t-50debac3 = Ovaj popis pjesama nisam mogao pročitati. Mora biti javan ili neobjavljen.
+
 # pt: Esperando o Soulseek
 # tr: Čekanje na Soulseek
 t-82952cc2 = Čekanje na Soulseek
@@ -3212,13 +3208,25 @@ t-daf1ff5f = paket ne sadrži audiophile-desktop.exe
 # tr: paket nema valjan potpis izdavača; ništa nije instalirano
 t-0ed47a2c = paket nema valjan potpis izdavača; ništa nije instalirano
 
-# pt: a versão que ficaria está danificada: {a0}
-# tr: verzija koja bi ostala je oštećena: {a0}
-t-63af2b14 = verzija koja bi ostala je oštećena: { $a0 }
+# pt: o pacote não é mais novo que o app; nada foi instalado
+# tr: paket nije noviji od aplikacije; ništa nije instalirano
+t-ccd9e644 = paket nije noviji od aplikacije; ništa nije instalirano
 
-# pt: o arquivo está fora das pastas da coleção
-# tr: datoteka je izvan mapa kolekcije
-t-ef004b3c = datoteka je izvan mapa kolekcije
+# pt: O arquivo não está mais lá
+# tr: Datoteka više nije tu
+t-ef66dbf0 = Datoteka više nije tu
+
+# pt: FLAC falsos entre as músicas novas: {n}
+# tr: Lažni FLAC-ovi među novim pjesmama: {n}
+t-cf52302b = Lažni FLAC-ovi među novim pjesmama: { $n }
+
+# pt: Verificador
+# tr: Provjera
+t-aafd9c75 = Provjera
+
+# pt: não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+# tr: nije moguće pročitati datoteku s lozinkama ({arquivo}); ništa nije zapisano preko nje
+t-e151c936 = nije moguće pročitati datoteku s lozinkama ({ $arquivo }); ništa nije zapisano preko nje
 
 # pt: a pasta da coleção não está no lugar
 # tr: mapa zbirke nije tamo gdje bi trebala biti
@@ -3239,6 +3247,10 @@ t-199162d3 = Pokreni sa sustavom Windows
 # pt: não achei {nome} em {pasta}
 # tr: nisam pronašao {nome} u {pasta}
 t-1d02b1de = nisam pronašao { $nome } u { $pasta }
+
+# pt: o download parou: não chegou nada por um minuto
+# tr: preuzimanje je stalo: minutu nije stiglo ništa
+t-1fb08718 = preuzimanje je stalo: minutu nije stiglo ništa
 
 # pt: Playlist importada
 # tr: Playlista uvezena
@@ -3928,6 +3940,10 @@ t-f9f2cc02 = Preglednik
 # tr: nepoznato
 t-bcb5cbed = nepoznato
 
+# pt: o endereço aponta para a rede local, e o app só baixa da internet
+# tr: adresa vodi na lokalnu mrežu, a aplikacija preuzima samo s interneta
+t-104ec540 = adresa vodi na lokalnu mrežu, a aplikacija preuzima samo s interneta
+
 # pt: nenhum plugin cuida desse link
 # tr: nijedan dodatak ne obrađuje ovu poveznicu
 t-883044d9 = nijedan dodatak ne obrađuje ovu poveznicu
@@ -4064,6 +4080,78 @@ t-8feeabc5 = nema čitljivih pjesama
 # tr: album izvan kolekcije
 t-1a1bc7a6 = album izvan kolekcije
 
+# pt: a versão que ficaria está danificada: {a0}
+# tr: verzija koja bi ostala je oštećena: {a0}
+t-63af2b14 = verzija koja bi ostala je oštećena: { $a0 }
+
+# pt: o arquivo está fora das pastas da coleção
+# tr: datoteka je izvan mapa kolekcije
+t-ef004b3c = datoteka je izvan mapa kolekcije
+
+# pt: {a0} continua na lixeira do app: {e}
+# tr: {a0} je još u smeću aplikacije: {e}
+t-7bccf2f5 = { $a0 } je još u smeću aplikacije: { $e }
+
+# pt: A saída não pode ficar dentro da coleção, nem a coleção dentro dela
+# tr: Izlaz ne može biti unutar zbirke, niti zbirka unutar njega
+t-0add6053 = Izlaz ne može biti unutar zbirke, niti zbirka unutar njega
+
+# pt: A saída não pode ficar junto com os prontos do celular
+# tr: Izlaz ne može biti zajedno s datotekama spremnima za mobitel
+t-f0dfdf66 = Izlaz ne može biti zajedno s datotekama spremnima za mobitel
+
+# pt: A saída não pode ficar na pasta dos downloads: a esteira pegaria as cópias
+# tr: Izlaz ne može biti u mapi Preuzimanja: pipeline bi pokupio kopije
+t-7cf638f5 = Izlaz ne može biti u mapi Preuzimanja: pipeline bi pokupio kopije
+
+# pt: Escolha uma pasta só para as músicas: esta tem outras coisas suas dentro
+# tr: Odaberite mapu samo za glazbu: ova sadrži i druge vaše stvari
+t-5deedb91 = Odaberite mapu samo za glazbu: ova sadrži i druge vaše stvari
+
+# pt: Faixas convertidas: {n}
+# tr: Pretvorene pjesme: {n}
+t-6153e4f3 = Pretvorene pjesme: { $n }
+
+# pt: Faixas convertidas: {n}. Não deram certo: {f}
+# tr: Pretvorene pjesme: {n}. Neuspjele: {f}
+t-58b9b8c8 = Pretvorene pjesme: { $n }. Neuspjele: { $f }
+
+# pt: Não converteram: {n}. {k}: {m}
+# tr: Nisu pretvorene: {n}. {k}: {m}
+t-10af62e0 = Nisu pretvorene: { $n }. { $k }: { $m }
+
+# pt: O Windows não deixa gravar nesta pasta
+# tr: Windows ne dopušta pisanje u ovu mapu
+t-e7c5a970 = Windows ne dopušta pisanje u ovu mapu
+
+# pt: Outra saída já usa esta pasta, ou uma dentro dela
+# tr: Drugi izlaz već koristi ovu mapu ili jednu unutar nje
+t-a298aac7 = Drugi izlaz već koristi ovu mapu ili jednu unutar nje
+
+# pt: Saída {p}
+# tr: Izlaz {p}
+t-bde1e528 = Izlaz { $p }
+
+# pt: Saída {p}: conversão pausada
+# tr: Izlaz {p}: pretvorba pauzirana
+t-e619759a = Izlaz { $p }: pretvorba pauzirana
+
+# pt: a pasta da saída não está no lugar
+# tr: mapa izlaza nije na mjestu
+t-e27a4f52 = mapa izlaza nije na mjestu
+
+# pt: a saída não existe mais
+# tr: izlaz više ne postoji
+t-cc9dfb08 = izlaz više ne postoji
+
+# pt: erro inesperado
+# tr: neočekivana greška
+t-7f8b754b = neočekivana greška
+
+# pt: falta espaço no disco da saída: libere espaço e retome
+# tr: na disku izlaza nema mjesta: oslobodite prostor i nastavite
+t-0e661c1a = na disku izlaza nema mjesta: oslobodite prostor i nastavite
+
 # pt: a chave da API não vale: confira em last.fm/api/accounts
 # tr: API ključ nije valjan: provjerite ga na last.fm/api/accounts
 t-52a2e9b4 = API ključ nije valjan: provjerite ga na last.fm/api/accounts
@@ -4080,6 +4168,14 @@ t-28c1e3da = pristup je opozvan na Last.fm-u: prijavite se ponovno
 # tr: token više ne vrijedi: zalijepite novi
 t-bf1cda3d = token više ne vrijedi: zalijepite novi
 
+# pt: Este link não é de uma playlist do YouTube ou do YouTube Music.
+# tr: Ova poveznica nije s YouTube ili YouTube Music popisa pjesama.
+t-88b728aa = Ova poveznica nije s YouTube ili YouTube Music popisa pjesama.
+
+# pt: Playlist do YouTube
+# tr: YouTube popis pjesama
+t-ad993cc1 = YouTube popis pjesama
+
 # pt: esta faixa não está mais na coleção do PC
 # tr: ove pjesme više nema u kolekciji PC-ja
 t-5ef1cd09 = ove pjesme više nema u kolekciji PC-ja
@@ -4087,6 +4183,86 @@ t-5ef1cd09 = ove pjesme više nema u kolekciji PC-ja
 # pt: o arquivo não está acessível no PC (o disco está ligado?)
 # tr: datoteka nije dostupna na PC-ju (je li disk spojen?)
 t-be04580d = datoteka nije dostupna na PC-ju (je li disk spojen?)
+
+# pt: Desligado
+# tr: Isključeno
+t-e7641a39 = Isključeno
+
+# pt: PC parado
+# tr: Računalo miruje
+t-dd578097 = Računalo miruje
+
+# pt: Toda semana
+# tr: Svaki tjedan
+t-7ac55976 = Svaki tjedan
+
+# pt: Todo dia
+# tr: Svaki dan
+t-04757f63 = Svaki dan
+
+# pt: Capa
+# tr: Omot
+t-374f724e = Omot
+
+# pt: Número
+# tr: Broj
+t-c03a9d65 = Broj
+
+# pt: Dados e metadados
+# tr: Podaci i metapodaci
+t-6e0ba2fb = Podaci i metapodaci
+
+# pt: Letras
+# tr: Tekstovi
+t-9fba25b8 = Tekstovi
+
+# pt: Versões melhores
+# tr: Bolje verzije
+t-e16347fa = Bolje verzije
+
+# pt: a capa sugerida não é JPEG nem PNG
+# tr: predložena naslovnica nije JPEG ni PNG
+t-301e9a89 = predložena naslovnica nije JPEG ni PNG
+
+# pt: a capa sugerida sumiu
+# tr: predložena naslovnica nestala je
+t-e1887942 = predložena naslovnica nestala je
+
+# pt: a versão antiga não está mais em _substituidos
+# tr: stara verzija više nije u _substituidos
+t-966c1ec1 = stara verzija više nije u _substituidos
+
+# pt: a versão de antes voltou; a nova está em _substituidos
+# tr: prethodna verzija vratila se; nova je u _substituidos
+t-bb4b9e23 = prethodna verzija vratila se; nova je u _substituidos
+
+# pt: este resultado não existe mais
+# tr: ovaj rezultat više ne postoji
+t-bda4352c = ovaj rezultat više ne postoji
+
+# pt: letra guardada
+# tr: spremljeni tekst
+t-41c5a99a = spremljeni tekst
+
+# pt: ligue a esteira para trocar a versão
+# tr: uključite tok da biste zamijenili verziju
+t-e6baf56e = uključite tok da biste zamijenili verziju
+
+# pt: o pedido da troca não existe mais
+# tr: zahtjev za zamjenom više ne postoji
+t-97dc6e2e = zahtjev za zamjenom više ne postoji
+
+# pt: troca cancelada antes de chegar
+# tr: zamjena otkazana prije dolaska
+t-9ea78836 = zamjena otkazana prije dolaska
+
+# pt: troca pedida pela esteira ({plugin})
+# tr: zamjenu je tražio tok ({plugin})
+t-7bf26dde = zamjenu je tražio tok ({ $plugin })
+
+# pt: {n} campo(s) gravado(s)
+# tr: upisanih polja: {n}
+t-cc51d545 = upisanih polja: { $n }
 
 # pt: Nada para desfazer
 # tr: Nema što poništiti
@@ -4252,6 +4428,10 @@ t-3596dbcb = previše pokušaja; pričekajte nekoliko minuta
 # tr: Popis Voljene nije se mogao stvoriti: {e}
 t-17cdc99a = Popis Voljene nije se mogao stvoriti: { $e }
 
+# pt: Trazer do YouTube
+# tr: Uvezi iz YouTubeja
+t-2b6085f9 = Uvezi iz YouTubeja
+
 # pt:  · até {a0}
 # tr:  · do {a0}
 t-777806b4 = {""} · do { $a0 }
@@ -4259,6 +4439,10 @@ t-777806b4 = {""} · do { $a0 }
 # pt:  · tira o que não toca há {a0} meses
 # tr:  · uklanja ono što se nije slušalo {a0} mjeseci
 t-48bbdc74 = {""} · uklanja ono što se nije slušalo { $a0 } mjeseci
+
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Izbor onoga što ide na njega također se gubi, i to se ne može poništiti. Da se vrati, treba ga ponovo upariti.
+t-0b924664 = Izbor onoga što ide na njega također se gubi, i to se ne može poništiti. Da se vrati, treba ga ponovo upariti.
 
 # pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
 # tr: Izbor se promijenio na telefonu dok ste uređivali. Spojila sam oba: provjerite i spremite ponovno.
@@ -4287,6 +4471,14 @@ t-bd594bdf = Novi kod: prethodni QR kod više ne vrijedi
 # pt: Domingo
 # tr: Nedjelja
 t-1a02da56 = Nedjelja
+
+# pt: Esquecer
+# tr: Zaboravi
+t-b824faf4 = Zaboravi
+
+# pt: Esquecer {nome}?
+# tr: Zaboraviti {nome}?
+t-4dc752d8 = Zaboraviti { $nome }?
 
 # pt: Favoritas
 # tr: Favoriti
@@ -4348,6 +4540,22 @@ t-784caf2d = Titãs
 # tr: Sve što je Pipeline pripremio
 t-c8f3c1a9 = Sve što je Pipeline pripremio
 
+# pt: aparelho
+# tr: uređaj
+t-4754c577 = uređaj
+
+# pt: aparelho revogado
+# tr: uređaj opozvan
+t-17f1017e = uređaj opozvan
+
+# pt: aparelhos
+# tr: uređaja
+t-4e72254c = uređaja
+
+# pt: aparelhos revogados
+# tr: uređaji opozvani
+t-ac165424 = uređaji opozvani
+
 # pt: artista
 # tr: izvođač
 t-7e24d0ad = izvođač
@@ -4396,6 +4604,10 @@ t-0eed86c8 = playliste
 # tr: {a0} i {ultimo}
 t-2c047b51 = { $a0 } i { $ultimo }
 
+# pt: {a0} fora da lista
+# tr: {a0} uklonjen s popisa
+t-f7397cbc = { $a0 } uklonjen s popisa
+
 # pt: {a0} permitido
 # tr: {a0} dopušteno
 t-21ef7855 = { $a0 } dopušteno
@@ -4411,10 +4623,6 @@ t-96b458fa = { $a0 } odbijeno
 # pt: {a0} revogado: a conexão caiu e nada mais passa
 # tr: {a0} opozvano: veza je pala i ništa više ne prolazi
 t-e2dcff5b = { $a0 } opozvano: veza je pala i ništa više ne prolazi
-
-# pt: {a0} saiu da lista
-# tr: {a0} je otišao s popisa
-t-f968f0ec = { $a0 } je otišao s popisa
 
 # pt: álbum
 # tr: album
@@ -4844,9 +5052,9 @@ t-5b24e19a = Uvezi iz Spotifyja
 # tr: Vodič
 t-862a694f = Vodič
 
-# pt: Verificador
-# tr: Provjera
-t-aafd9c75 = Provjera
+# pt: Verificações
+# tr: Provjere
+t-cbf8ea2e = Provjere
 
 # pt: Wikipédia e Wikimedia Commons
 # tr: Wikipedija i Wikimedia Commons
@@ -4927,6 +5135,10 @@ t-e5ac3781 = Albumi
 # pt: “{nome}” fora da fila
 # tr: “{nome}” uklonjeno iz reda čekanja
 t-e3f73788 = “{ $nome }” uklonjeno iz reda čekanja
+
+# pt: Sincronizada
+# tr: Sinkroniziran
+t-31adee86 = Sinkroniziran
 
 # pt: Adicionar à fila
 # tr: Dodaj u red čekanja
@@ -5076,13 +5288,29 @@ t-a62f1404 = Javit ćemo kad { $nome } objavi nešto novo
 # tr: Kopiraj poveznicu pjesme ili albuma i pokušaj ponovno
 t-2d471a7d = Kopiraj poveznicu pjesme ili albuma i pokušaj ponovno
 
+# pt: Lendo a playlist…
+# tr: Čitam popis pjesama…
+t-c9845b64 = Čitam popis pjesama…
+
 # pt: Link recebido: vendo que música é
 # tr: Poveznica primljena: otkrivam koja je glazba
 t-e21f9ed5 = Poveznica primljena: otkrivam koja je glazba
 
+# pt: Não consegui ler esta playlist: {e}
+# tr: Nisam mogao pročitati ovaj popis pjesama: {e}
+t-047339fc = Nisam mogao pročitati ovaj popis pjesama: { $e }
+
 # pt: Não deu para gravar: {e}
 # tr: Nije se moglo spremiti: {e}
 t-7dc8589a = Nije se moglo spremiti: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Tražim pjesme s popisa
+t-190a10d0 = Tražim pjesme s popisa
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Tražim {a0} pjesama s popisa
+t-58dd8b0d = Tražim { $a0 } pjesama s popisa
 
 # pt: disco novo
 # tr: novi album
@@ -5108,13 +5336,9 @@ t-aec9aa37 = Pipeline je isključen
 # tr: Pipeline nije odgovorio; pokušajte ponovno
 t-a057f85d = Pipeline nije odgovorio; pokušajte ponovno
 
-# pt: Conferidas {a0}: todas sem perda de verdade
-# tr: Provjereno {a0}: sve doista bez gubitaka
-t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
-
-# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
-# tr: Provjereno {a0}: lažni FLAC {a1}, sumnjivi {a2}
-t-1caa78dd = Provjereno { $a0 }: lažni FLAC { $a1 }, sumnjivi { $a2 }
+# pt: Arquivo danificado
+# tr: Oštećena datoteka
+t-85dc69e2 = Oštećena datoteka
 
 # pt: Já pedido à esteira: acompanhe na tela Esteira
 # tr: Već zatraženo od pipelinea: pratite na zaslonu Pipeline
@@ -5124,17 +5348,17 @@ t-5f7d0da0 = Već zatraženo od pipelinea: pratite na zaslonu Pipeline
 # tr: Popis kopiran: {a0}
 t-fa9d666e = Popis kopiran: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: U zbirci nema glazbe bez gubitaka za provjeru
-t-fd5ae2ef = U zbirci nema glazbe bez gubitaka za provjeru
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek nije povezan
-t-b5f3f334 = Soulseek nije povezan
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Nijedan dodatak za preuzimanje nije uključen, a Soulseek nije spojen
+t-f560d72f = Nijedan dodatak za preuzimanje nije uključen, a Soulseek nije spojen
 
 # pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
 # tr: Traženje stvarno bez gubitaka verzije {a0}: stara odlazi tek kad nova stigne i prođe provjeru (pratite na zaslonu Pipeline)
 t-213d6c56 = Traženje stvarno bez gubitaka verzije { $a0 }: stara odlazi tek kad nova stigne i prođe provjeru (pratite na zaslonu Pipeline)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Tražimo verziju bez gubitaka za {a0}: nova ide u zbirku, a tvoja datoteka ostaje gdje jest
+t-81add93e = Tražimo verziju bez gubitaka za { $a0 }: nova ide u zbirku, a tvoja datoteka ostaje gdje jest
 
 # pt: arquivo
 # tr: datoteka
@@ -5147,10 +5371,6 @@ t-61f3db8d = datoteke
 # pt: {falta}: abrindo a busca do Soulseek para você escolher
 # tr: {falta}: otvaram Soulseek pretragu da odaberete
 t-038cef45 = { $falta }: otvaram Soulseek pretragu da odaberete
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: uključite pipeline i spojite se na Soulseek
-t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
 # pt: : 1 filtro, exato
 # tr: : 1 filtar, točno
@@ -5876,6 +6096,10 @@ t-64f5b4f2 = Nisam pronašao audiophile.exe pokraj aplikacije za pokretanje prof
 # tr: Postavke nisu spremljene: {e}
 t-c467f777 = Postavke nisu spremljene: { $e }
 
+# pt: O Soulseek não está conectado
+# tr: Soulseek nije povezan
+t-b5f3f334 = Soulseek nije povezan
+
 # pt: O perfil “{nome}” não rodou: {e}
 # tr: Profil “{nome}” nije pokrenut: {e}
 t-0212dc0f = Profil “{ $nome }” nije pokrenut: { $e }
@@ -5932,6 +6156,10 @@ t-8f48f994 = Pregledaj sve
 # tr: Revizije odbačene: datoteke ostaju kakve jesu
 t-6750deae = Revizije odbačene: datoteke ostaju kakve jesu
 
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Izlaz uklonjen s popisa. Datoteke ostaju u mapi
+t-237fa683 = Izlaz uklonjen s popisa. Datoteke ostaju u mapi
+
 # pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
 # tr: Samo oni koji čekaju vas. Wishlist, karantena i vaša kolekcija ostaju kakvi jesu.
 t-868c64c8 = Samo oni koji čekaju vas. Wishlist, karantena i vaša kolekcija ostaju kakvi jesu.
@@ -5943,6 +6171,10 @@ t-f5e31faa = Sve
 # pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
 # tr: Ide na wishlist: pipeline povremeno pokušava ponovno
 t-f6679fc1 = Ide na wishlist: pipeline povremeno pokušava ponovno
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: uključite pipeline i spojite se na Soulseek
+t-10adb368 = { $falta }: uključite pipeline i spojite se na Soulseek
 
 # pt: A busca ficou girando e não trouxe nada
 # tr: Pretraga se vrtjela u krug i ništa nije pronašla
@@ -5971,6 +6203,10 @@ t-a980b525 = Napiši na svoj način
 # pt: Não deu para abrir a pasta
 # tr: Mapu nije bilo moguće otvoriti
 t-7cd22b2c = Mapu nije bilo moguće otvoriti
+
+# pt: Não deu para desfazer: {e}
+# tr: Poništavanje nije uspjelo: {e}
+t-8660cf8b = Poništavanje nije uspjelo: { $e }
 
 # pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
 # tr: Nije poslano: u izvješću je ostalo nešto osobno ({o}). Isključi anonimne podatke i pokušaj ponovo.
@@ -6024,6 +6260,10 @@ t-b8f0b1c3 = Zašto bi to pomoglo?
 # tr: Primljeno, hvala. Broj tvog izvješća je {n}; napredak možeš pratiti u odjeljku Moja izvješća.
 t-c8464b05 = Primljeno, hvala. Broj tvog izvješća je { $n }; napredak možeš pratiti u odjeljku Moja izvješća.
 
+# pt: Relato fora da lista
+# tr: Prijava uklonjena s popisa
+t-9c0e54ec = Prijava uklonjena s popisa
+
 # pt: Relato salvo
 # tr: Izvješće spremljeno
 t-3540c281 = Izvješće spremljeno
@@ -6076,33 +6316,17 @@ t-855da0be = „Dovrši diskografiju“ u izborniku izvođača prikazuje albume 
 # tr: Cijela kolekcija s PC-a pojavljuje se na telefonu i svira odmah, bez prethodnog preuzimanja. Kod kuće ide izvorna datoteka; izvan kuće lakša verzija.
 t-5d2e827c = Cijela kolekcija s PC-a pojavljuje se na telefonu i svira odmah, bez prethodnog preuzimanja. Kod kuće ide izvorna datoteka; izvan kuće lakša verzija.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: Račun se prijavio, ali nitko nije odgovorio na testno pretraživanje. Pogledaj što može smetati.
-t-5a5f65a9 = Račun se prijavio, ali nitko nije odgovorio na testno pretraživanje. Pogledaj što može smetati.
+# pt: A coleção tem {n}.
+# tr: Kolekcija ima {n}.
+t-3b2363be = Kolekcija ima { $n }.
 
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: Račun se prijavio. Ostaje provjeriti odgovara li mreža na pretraživanja.
-t-9b73f133 = Račun se prijavio. Ostaje provjeriti odgovara li mreža na pretraživanja.
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: Mapa kolekcije dijeli se sama. Na Soulseeku svatko dijeli što ima.
+t-5a8aa9bd = Mapa kolekcije dijeli se sama. Na Soulseeku svatko dijeli što ima.
 
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: Račun je spremljen. Ostaje se povezati i vidjeti odgovara li mreža.
-t-d5f93e74 = Račun je spremljen. Ostaje se povezati i vidjeti odgovara li mreža.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: Mapa je odabrana. Aplikacija još mora pročitati njene datoteke.
-t-05cfb0bc = Mapa je odabrana. Aplikacija još mora pročitati njene datoteke.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: Mapa je zasad prazna, i to je u redu: što god preuzmete, ući će u nju i bit će podijeljeno. Na Soulseeku svatko dijeli ono što ima.
-t-af995304 = Mapa je zasad prazna, i to je u redu: što god preuzmete, ući će u nju i bit će podijeljeno. Na Soulseeku svatko dijeli ono što ima.
-
-# pt: A rede respondeu às suas buscas.
-# tr: Mreža je odgovorila na tvoja pretraživanja.
-t-5d84ee08 = Mreža je odgovorila na tvoja pretraživanja.
-
-# pt: Agora não
-# tr: Ne sada
-t-800b43bc = Ne sada
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: Mapa je prazna. Preuzmi prvu pjesmu preko plugina ili Soulseeka.
+t-617cf86e = Mapa je prazna. Preuzmi prvu pjesmu preko plugina ili Soulseeka.
 
 # pt: Amei, na sua biblioteca
 # tr: Voljeno, u tvojoj knjižnici
@@ -6116,6 +6340,10 @@ t-fb833f42 = 200 najslušanijih skladbi i one označene “Sviđa mi se” ostaj
 # tr: Najslušanije i „Voljene“ već se čuvaju na telefonu
 t-e14129e9 = Najslušanije i „Voljene“ već se čuvaju na telefonu
 
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: Čim bude glazbe u kolekciji, samo je pusti.
+t-c33c30c9 = Čim bude glazbe u kolekciji, samo je pusti.
+
 # pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
 # tr: Preuzimanje. Na Soulseeku može čekati red u tuđoj čekaonici.
 t-3e0ebbfe = Preuzimanje. Na Soulseeku može čekati red u tuđoj čekaonici.
@@ -6128,17 +6356,17 @@ t-44127798 = Preuzmi aplikaciju
 # tr: Dohvati prijedlog
 t-1c12756c = Dohvati prijedlog
 
-# pt: Buscar outra
-# tr: Traži drugu
-t-336b51d0 = Traži drugu
-
 # pt: Buscar uma música
 # tr: Traži pjesmu
 t-f482b982 = Traži pjesmu
 
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: Stiglo je! Pipeline čeka oko 2 minute, za slučaj da dođe još iz iste mape, pa sve posloži.
-t-0b7338bd = Stiglo je! Pipeline čeka oko 2 minute, za slučaj da dođe još iz iste mape, pa sve posloži.
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Potraži pjesmu i preuzmi jedan rezultat. Sam ulazi u kolekciju.
+t-fa3c10dd = Potraži pjesmu i preuzmi jedan rezultat. Sam ulazi u kolekciju.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: Stiglo! Pipeline čeka oko 2 minute pa je stavlja u kolekciju.
+t-799f8207 = Stiglo! Pipeline čeka oko 2 minute pa je stavlja u kolekciju.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Stiglo. Pipeline to sređuje.
@@ -6204,33 +6432,21 @@ t-f9775371 = Traži što zatražiš (stranica poveznice, dodaci i Soulseek) i na
 # tr: U „Dijagnostici veze“ na telefonu vidiš kojim putem glazba dolazi i koliko je podataka potrošila ovaj mjesec.
 t-80dfac8e = U „Dijagnostici veze“ na telefonu vidiš kojim putem glazba dolazi i koliko je podataka potrošila ovaj mjesec.
 
-# pt: Entrando na rede…
-# tr: Povezivanje s mrežom…
-t-bfeeed51 = Povezivanje s mrežom…
+# pt: Entrando no Soulseek…
+# tr: Prijava na Soulseek…
+t-62fab41c = Prijava na Soulseek…
 
 # pt: Equalizador
 # tr: Ekvalizator
 t-cfd3613c = Ekvalizator
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: Odaberi mapu zbirke, čak i praznu: dijeli se sama, a drugi vide samo glazbu i ono što ide uz albume (tekstove, omote, knjižicu).
-t-e307120a = Odaberi mapu zbirke, čak i praznu: dijeli se sama, a drugi vide samo glazbu i ono što ide uz albume (tekstove, omote, knjižicu).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: Odaberite odakle krenuti. Dodatak je datoteka koju instalirate u Postavkama; Soulseek traži samo ime i lozinku.
-t-48deb86a = Odaberite odakle krenuti. Dodatak je datoteka koju instalirate u Postavkama; Soulseek traži samo ime i lozinku.
-
-# pt: Escolher a pasta da coleção
-# tr: Odaberi mapu zbirke
-t-77696d25 = Odaberi mapu zbirke
+# pt: Escolher a pasta
+# tr: Odaberi mapu
+t-913d3e84 = Odaberi mapu
 
 # pt: Escolher outra
 # tr: Odaberi drugu
 t-796759a5 = Odaberi drugu
-
-# pt: Escolher uma pasta
-# tr: Odaberi mapu
-t-32d290e2 = Odaberi mapu
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: Statistika: ikona stupića na vrhu prozora
@@ -6244,13 +6460,17 @@ t-d830bd91 = FLAC čuva cijeli zvuk i zauzima više prostora. MP3 od 320 zvuči 
 # tr: Instaliraj dodatak
 t-8cb7d3d2 = Instaliraj dodatak
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: Već je u tvojoj zbirci. Poslušaj: korak se označi na sredini pjesme.
-t-ce95f941 = Već je u tvojoj zbirci. Poslušaj: korak se označi na sredini pjesme.
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Instaliraj aplikaciju na Androidu i dodirni Upari. Svira cijelu kolekciju s PC-a, bez preuzimanja.
+t-7842e979 = Instaliraj aplikaciju na Androidu i dodirni Upari. Svira cijelu kolekciju s PC-a, bez preuzimanja.
 
-# pt: Lendo as pastas compartilhadas…
-# tr: Čitanje dijeljenih mapa…
-t-b031d77b = Čitanje dijeljenih mapa…
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Već svira. Cijela tvoja kolekcija je na bočnoj traci.
+t-a0f85654 = Već svira. Cijela tvoja kolekcija je na bočnoj traci.
+
+# pt: Lendo a pasta…
+# tr: Čitanje mape…
+t-d7ebe06b = Čitanje mape…
 
 # pt: Ler de novo
 # tr: Pročitaj ponovno
@@ -6264,9 +6484,9 @@ t-32b0f706 = Tekst i red
 # tr: Uključi Pipeline
 t-da75ad7c = Uključi Pipeline
 
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: Šalje se na telefon: {la} od {vao} pjesama.
-t-3ef37cb5 = Šalje se na telefon: { $la } od { $vao } pjesama.
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Uključi Pipeline: on stavlja u kolekciju ono što preuzmeš.
+t-d143d446 = Uključi Pipeline: on stavlja u kolekciju ono što preuzmeš.
 
 # pt: Modo offline
 # tr: Izvanmrežni način
@@ -6280,37 +6500,21 @@ t-87d6fec9 = Voljene pjesme
 # tr: Na Spotifyju glazba živi na njihovim poslužiteljima. Ovdje je tvoja: datoteke na tvom računalu.
 t-fcd2c529 = Na Spotifyju glazba živi na njihovim poslužiteljima. Ovdje je tvoja: datoteke na tvom računalu.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: Na Android mobitelu otvori github.com/Alamuto/audiophile-releases, preuzmi .apk i instaliraj ga. Zatim u aplikaciji dodirni Upari i usmjeri kameru na kod koji se prikazuje ovdje.
-t-12b8a942 = Na Android mobitelu otvori github.com/Alamuto/audiophile-releases, preuzmi .apk i instaliraj ga. Zatim u aplikaciji dodirni Upari i usmjeri kameru na kod koji se prikazuje ovdje.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Na kraju priprema kopiju koja ide na telefon. Ako treba tebe, zahtjev se pojavi pod „Čeka te“.
 t-b6925e21 = Na kraju priprema kopiju koja ide na telefon. Ako treba tebe, zahtjev se pojavi pod „Čeka te“.
 
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: Ne mogu pronaći mapu {p}. Ako je na USB stiku ili vanjskom disku, priključi ga i skeniraj ponovno. Ako je premještena, odaberi je opet.
-t-c3603a1c = Ne mogu pronaći mapu { $p }. Ako je na USB stiku ili vanjskom disku, priključi ga i skeniraj ponovno. Ako je premještena, odaberi je opet.
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: Ne nalazim mapu {p}. Priključi disk i čitaj ponovno ili odaberi drugu.
+t-9d37900f = Ne nalazim mapu { $p }. Priključi disk i čitaj ponovno ili odaberi drugu.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
 t-ddb02b96 = Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
 
-# pt: Não preciso agora
-# tr: Ne sada
-t-5a4239ab = Ne sada
-
-# pt: Não quero baixar músicas
-# tr: Ne želim preuzimati glazbu
-t-6576c4b0 = Ne želim preuzimati glazbu
-
 # pt: Não uso celular
 # tr: Ne koristim mobitel
 t-1ce798cb = Ne koristim mobitel
-
-# pt: Não uso o Spotify
-# tr: Ne koristim Spotify
-t-340d1b3e = Ne koristim Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Otkrij pušta isječke glazbe koju već imaš, a gotovo je ne slušaš.
@@ -6324,17 +6528,13 @@ t-1d28b035 = PC mora biti uključen, s otvorenim Audiophileom. Dok je otvoren, r
 # tr: PC traži, preuzima, sređuje i svira. Telefon svira kolekciju s PC-a preko mreže i čuva one koje najviše slušaš.
 t-174815b3 = PC traži, preuzima, sređuje i svira. Telefon svira kolekciju s PC-a preko mreže i čuva one koje najviše slušaš.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek je odspojen. Poveži ga da možeš tražiti.
-t-26444cf6 = Soulseek je odspojen. Poveži ga da možeš tražiti.
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek je isključen. Poveži ga za pretragu.
+t-f9983ef6 = Soulseek je isključen. Poveži ga za pretragu.
 
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek je odbio prijavu: {m}
 t-63bb9cac = Soulseek je odbio prijavu: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: Datoteka je stigla. Provjeri što dolazi i klikni "Uvezi u Audiophile".
-t-31904d5d = Datoteka je stigla. Provjeri što dolazi i klikni "Uvezi u Audiophile".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: Telefon sam pronalazi PC na bilo kojoj mreži, bez otvaranja porta na ruteru. Ono što je preuzeto svira i bez mreže.
@@ -6348,10 +6548,6 @@ t-c4207f0d = Telefon upravlja onim što svira na PC-ju
 # tr: Telefon izvan kuće
 t-fba5769f = Telefon izvan kuće
 
-# pt: O celular já terminou uma sincronização.
-# tr: Telefon je završio sinkronizaciju.
-t-5cb4ba1f = Telefon je završio sinkronizaciju.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: Naziv tvog računa je javan. Drugi vide samo glazbu koju dijeliš i ono što ide uz albume (tekstove, naslovnice, knjižicu).
 t-c2d43e1b = Naziv tvog računa je javan. Drugi vide samo glazbu koju dijeliš i ono što ide uz albume (tekstove, naslovnice, knjižicu).
@@ -6360,45 +6556,41 @@ t-c2d43e1b = Naziv tvog računa je javan. Drugi vide samo glazbu koju dijeliš i
 # tr: Što radi Pipeline
 t-ec81ed7a = Što radi Pipeline
 
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: Što nedostaje ostaje označeno na popisu, a „Preuzmi što nedostaje“ traži sve odjednom.
+t-eff7767a = Što nedostaje ostaje označeno na popisu, a „Preuzmi što nedostaje“ traži sve odjednom.
+
 # pt: O que são os plugins
 # tr: Što su dodaci
 t-5ef8dcf5 = Što su dodaci
-
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: Ono što si donio sa Spotifyja već je ovdje.
-t-9f543fd6 = Ono što si donio sa Spotifyja već je ovdje.
 
 # pt: O que é o Soulseek
 # tr: Što je Soulseek
 t-b1149a2f = Što je Soulseek
 
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
-t-ff18263a = Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
-
 # pt: Os botões na barra de baixo
 # tr: Gumbi na donjoj traci
 t-e7fffd3f = Gumbi na donjoj traci
+
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Plugini traže drugdje. Aplikacija ne dolazi ni s jednim: instaliraj samo one od ljudi kojima vjeruješ.
+t-853e3731 = Plugini traže drugdje. Aplikacija ne dolazi ni s jednim: instaliraj samo one od ljudi kojima vjeruješ.
 
 # pt: Ouvir no celular sem baixar
 # tr: Slušaj na telefonu bez preuzimanja
 t-dcb892e7 = Slušaj na telefonu bez preuzimanja
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: Upareno. Sad na telefonu dodirni Sinkroniziraj sada.
-t-84c4905a = Upareno. Sad na telefonu dodirni Sinkroniziraj sada.
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Upareni mobitel svira cijelu kolekciju s PC-a, kod kuće ili vani, bez prethodnog preuzimanja.
+t-bf69f401 = Upareni mobitel svira cijelu kolekciju s PC-a, kod kuće ili vani, bez prethodnog preuzimanja.
 
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: Upareno. Još nema glazbe za slanje: kad neka stigne, mobitel će je sam dobiti pri sljedećoj sinkronizaciji.
-t-41fa01f3 = Upareno. Još nema glazbe za slanje: kad neka stigne, mobitel će je sam dobiti pri sljedećoj sinkronizaciji.
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Upareno. Na mobitelu dodirni bilo koju pjesmu: odmah dolazi s PC-a.
+t-daceb3e7 = Upareno. Na mobitelu dodirni bilo koju pjesmu: odmah dolazi s PC-a.
 
 # pt: Parear o celular
 # tr: Upari telefon
 t-562ffa57 = Upari telefon
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Pitam mrežu: može potrajati do 30 sekundi.
-t-ec4aa2f1 = Pitam mrežu: može potrajati do 30 sekundi.
 
 # pt: Playlists, na barra lateral
 # tr: Popisi, u bočnoj traci
@@ -6407,18 +6599,6 @@ t-1c670dc6 = Popisi, u bočnoj traci
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
 t-c2bc0e3d = Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: Prvo odaberite odakle glazba dolazi, u koraku 2.
-t-42bba1ea = Prvo odaberite odakle glazba dolazi, u koraku 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
-t-1c8d741f = Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: Potražite pjesmu koja vam se sviđa i preuzmite jedan od rezultata. Nemate ideju? Probajte The Slip, od Nine Inch Nails: sam bend objavio je album besplatno.
-t-63dedd6a = Potražite pjesmu koja vam se sviđa i preuzmite jedan od rezultata. Nemate ideju? Probajte The Slip, od Nine Inch Nails: sam bend objavio je album besplatno.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: Kad dvije mreže ne dopuštaju izravnu vezu, glazba prolazi šifrirana kroz relay poslužitelj, do 96 kbps. Preuzimanja tada čekaju izravnu vezu.
@@ -6436,6 +6616,10 @@ t-a7a642a0 = Radio pjesme
 # tr: Prati izvođače
 t-9ff8fa1d = Prati izvođače
 
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: Još nema glazbe? Preuzmi prvu preko Soulseeka ili plugina.
+t-11e1829a = Još nema glazbe? Preuzmi prvu preko Soulseeka ili plugina.
+
 # pt: Spotify Connect
 # tr: Spotify Connect
 t-c4768193 = Spotify Connect
@@ -6444,25 +6628,29 @@ t-c4768193 = Spotify Connect
 # tr: To su mali programi koje instalirate u Postavke › Dodaci. Svaki radi jednu stvar: preuzima glazbu, donosi tekstove, ispravlja podatke ili traži poveznice.
 t-0944958b = To su mali programi koje instalirate u Postavke › Dodaci. Svaki radi jednu stvar: preuzima glazbu, donosi tekstove, ispravlja podatke ili traži poveznice.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Samo za one koji koriste Soulseek. Ako ga želite koristiti, počnite od koraka 2.
-t-caa796a4 = Samo za one koji koriste Soulseek. Ako ga želite koristiti, počnite od koraka 2.
-
 # pt: Tentar agora
 # tr: Pokušaj sada
 t-66958387 = Pokušaj sada
-
-# pt: Testar a busca
-# tr: Testiraj pretragu
-t-c5070567 = Testiraj pretragu
 
 # pt: Tocar agora
 # tr: Pusti odmah
 t-b70ab696 = Pusti odmah
 
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Pusti prvu. Zatim je dovoljan dvostruki klik na bilo koju skladbu.
+t-8da10541 = Pusti prvu. Zatim je dovoljan dvostruki klik na bilo koju skladbu.
+
+# pt: Trocar a pasta
+# tr: Promijeni mapu
+t-a02ffebe = Promijeni mapu
+
 # pt: Trocar de conta
 # tr: Promijeni račun
 t-ba4ccb02 = Promijeni račun
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Sve što preuzmeš prolazi ovuda: Pipeline provjerava, ispravlja nazive i stavlja u kolekciju.
+t-af8f8d9f = Sve što preuzmeš prolazi ovuda: Pipeline provjerava, ispravlja nazive i stavlja u kolekciju.
 
 # pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
 # tr: Uređaj želi ući. Provjeri ime i dopusti.
@@ -6472,69 +6660,21 @@ t-371b0bf5 = Uređaj želi ući. Provjeri ime i dopusti.
 # tr: Jedan zahtjev je stao i treba tebe: razlog vidi u Pipelineu.
 t-70106ac6 = Jedan zahtjev je stao i treba tebe: razlog vidi u Pipelineu.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: Stranica stvara datoteku s tvojim popisima, a aplikacija je sama pronalazi u mapi Downloads.
-t-d7a55e28 = Stranica stvara datoteku s tvojim popisima, a aplikacija je sama pronalazi u mapi Downloads.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: Pjesma koju je aplikacija preuzela već je svirala.
-t-d3ac08c1 = Pjesma koju je aplikacija preuzela već je svirala.
-
 # pt: Usar o Soulseek
 # tr: Koristi Soulseek
 t-896ebd7e = Koristi Soulseek
-
-# pt: Ver a pasta
-# tr: Pogledaj mapu
-t-8ec7aae6 = Pogledaj mapu
 
 # pt: Ver na Esteira
 # tr: Vidi u Pipelineu
 t-62b50240 = Vidi u Pipelineu
 
-# pt: Ver o que atrapalha
-# tr: Vidi što smeta
-t-bd9292c8 = Vidi što smeta
-
-# pt: Ver o que veio
-# tr: Vidi što je stiglo
-t-fb52a7d3 = Vidi što je stiglo
-
 # pt: Ver os aparelhos
 # tr: Vidi uređaje
 t-21418bb7 = Vidi uređaje
 
-# pt: Você compartilha {a0}.
-# tr: Dijeliš {a0}.
-t-8be4fdc3 = Dijeliš { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Ovo ste ostavili po strani. Aplikacija svira glazbu koju stavite u mapu kolekcije. Ako se predomislite, samo se vratite ovdje.
-t-5359fd3f = Ovo ste ostavili po strani. Aplikacija svira glazbu koju stavite u mapu kolekcije. Ako se predomislite, samo se vratite ovdje.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
-t-ef6be262 = Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
-t-f6e64587 = Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: Rekli ste da ne koristite mobitel s aplikacijom. Ako se predomislite, samo se vratite ovdje.
-t-60a0ab40 = Rekli ste da ne koristite mobitel s aplikacijom. Ako se predomislite, samo se vratite ovdje.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: Rekao si da to ne koristiš. Ako si predomislio, samo se vrati ovdje.
-t-6eb45c78 = Rekao si da to ne koristiš. Ako si predomislio, samo se vrati ovdje.
-
-# pt: Você já compartilha músicas.
-# tr: Već dijeliš glazbu.
-t-d8c6ac85 = Već dijeliš glazbu.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: Već imate dodatak koji preuzima glazbu. Soulseek je neobavezan.
-t-b1116115 = Već imate dodatak koji preuzima glazbu. Soulseek je neobavezan.
+# pt: Você disse que não usa o celular com o app.
+# tr: Rekao si da ne koristiš mobitel s aplikacijom.
+t-70d188d7 = Rekao si da ne koristiš mobitel s aplikacijom.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: To je mreža u kojoj ljudi razmjenjuju vlastite zbirke. Nema središnjeg kataloga: svaki rezultat je datoteka na nečijem računalu.
@@ -6833,10 +6973,6 @@ t-6cce1902 = Sigurnosna kopija nije spremljena: { $e }
 # tr: Brisanje nije uspjelo: {e}
 t-7e82dac3 = Brisanje nije uspjelo: { $e }
 
-# pt: Não deu para desfazer: {e}
-# tr: Poništavanje nije uspjelo: {e}
-t-8660cf8b = Poništavanje nije uspjelo: { $e }
-
 # pt: Não deu para juntar as playlists: {e}
 # tr: Popise za reprodukciju nije bilo moguće spojiti: {e}
 t-d8b561d4 = Popise za reprodukciju nije bilo moguće spojiti: { $e }
@@ -6884,18 +7020,6 @@ t-001f803c = Preimenuj playlistu
 # pt: Restaurar
 # tr: Vrati
 t-dea9007a = Vrati
-
-# pt: Saem da playlist as faixas cujos arquivos não estão mais na coleção.
-# tr: Pjesme čije datoteke više nisu u zbirci izlaze iz playliste.
-t-17637725 = Pjesme čije datoteke više nisu u zbirci izlaze iz playliste.
-
-# pt: Tirar
-# tr: Ukloni
-t-02fe62f7 = Ukloni
-
-# pt: Tirar {a0} não encontradas?
-# tr: Ukloniti nepronađene ({a0})?
-t-90839286 = Ukloniti nepronađene ({ $a0 })?
 
 # pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
 # tr: Zamjena poništena: pjesma je opet ona koja nije pronađena
@@ -6964,6 +7088,18 @@ t-1c449763 = Audiophile
 # pt: Instalado em {onde}
 # tr: Instalirano u {onde}
 t-93cd5ffa = Instalirano u { $onde }
+
+# pt: Nada foi apagado. Os detalhes estão em {pasta}
+# tr: Ništa nije izbrisano. Pojedinosti su u {pasta}
+t-302e5434 = Ništa nije izbrisano. Pojedinosti su u { $pasta }
+
+# pt: Não deu para abrir a biblioteca.
+# tr: Biblioteka se nije mogla otvoriti.
+t-32bc289d = Biblioteka se nije mogla otvoriti.
+
+# pt: Não deu para abrir a janela.
+# tr: Prozor se nije mogao otvoriti.
+t-e73772ac = Prozor se nije mogao otvoriti.
 
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profil vraćen na točku povratka ({p}).
@@ -7089,10 +7225,6 @@ t-9d9adfab = Vino
 # tr: Pjesma se ponovno prikazuje
 t-e24b8106 = Pjesma se ponovno prikazuje
 
-# pt: Baixar
-# tr: Preuzmi
-t-21840a9a = Preuzmi
-
 # pt: Baixar todas
 # tr: Preuzmi sve
 t-1d15b55d = Preuzmi sve
@@ -7101,17 +7233,9 @@ t-1d15b55d = Preuzmi sve
 # tr: Preuzeti {a0} nedostajućih?
 t-de55c11c = Preuzeti { $a0 } nedostajućih?
 
-# pt: Baixar “{titulo}”?
-# tr: Preuzeti „{titulo}“?
-t-d77983e9 = Preuzeti „{ $titulo }“?
-
 # pt: Coletâneas
 # tr: Kompilacije
 t-f6b31750 = Kompilacije
-
-# pt: Ela vai para a esteira: primeiro os plugins, depois o Soulseek se nenhum plugin tiver, com as mesmas regras de qualidade e a mesma pasta de destino.
-# tr: Ide u red: prvo dodaci, zatim Soulseek ako nijedan dodatak nema, uz ista pravila kvalitete i istu odredišnu mapu.
-t-82d7c34b = Ide u red: prvo dodaci, zatim Soulseek ako nijedan dodatak nema, uz ista pravila kvalitete i istu odredišnu mapu.
 
 # pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
 # tr: Idu u red jedna po jedna: prvo dodaci, zatim Soulseek, uz ista pravila kvalitete i istu odredišnu mapu. Može se otkazati usred postupka.
@@ -7156,6 +7280,10 @@ t-757381d2 = { $a0 } u "{ $PARA_CELULAR }": označi ovaj popis u odabiru uređaj
 # pt: {a0} em {a1}
 # tr: {a0} u {a1}
 t-e3c3560e = { $a0 } u { $a1 }
+
+# pt: Baixar
+# tr: Preuzmi
+t-21840a9a = Preuzmi
 
 # pt: Dados das músicas
 # tr: Podaci o pjesmama
@@ -7213,10 +7341,6 @@ t-52d090bf = Instalirati { $nome }?
 # tr: Instalirati {n} dodataka?
 t-d1a9d4f0 = Instalirati { $n } dodataka?
 
-# pt: Letras
-# tr: Tekstovi
-t-9fba25b8 = Tekstovi
-
 # pt: Links
 # tr: Poveznice
 t-9202088e = Poveznice
@@ -7253,10 +7377,6 @@ t-66a25ebd = Ukloni
 # tr: Ukloniti preglednik dodataka?
 t-037722e8 = Ukloniti preglednik dodataka?
 
-# pt: Remover {nome}?
-# tr: Ukloniti {nome}?
-t-72ad693d = Ukloniti { $nome }?
-
 # pt: Sites que ele declara: {s}
 # tr: Navedene stranice: {s}
 t-c8ebb11f = Navedene stranice: { $s }
@@ -7264,10 +7384,6 @@ t-c8ebb11f = Navedene stranice: { $s }
 # pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
 # tr: To su programi koje su napravili drugi ljudi i koji rade na vašem računalu s vašim dozvolama: instalirajte samo ako vjerujete onome tko je napravio svaki.
 t-2d047098 = To su programi koje su napravili drugi ljudi i koji rade na vašem računalu s vašim dozvolama: instalirajte samo ako vjerujete onome tko je napravio svaki.
-
-# pt: Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.
-# tr: Odlazi samo program. Njegove opcije ostaju spremljene ako ga ponovno instaliraš.
-t-5f5de022 = Odlazi samo program. Njegove opcije ostaju spremljene ako ga ponovno instaliraš.
 
 # pt: Usar este
 # tr: Koristi ovaj
@@ -7285,9 +7401,17 @@ t-576810c6 = Verzija { $v }. Dodaci kojima treba preglednik sada će otvarati ov
 # tr: {nome} sada otvara {p}
 t-3126490e = { $nome } sada otvara { $p }
 
+# pt: {nome} de volta
+# tr: {nome} je vraćen
+t-2bb837eb = { $nome } je vraćen
+
 # pt: {nome} instalado
 # tr: Instalirano: {nome}
 t-792a934b = Instalirano: { $nome }
+
+# pt: {nome} removido
+# tr: {nome} uklonjen
+t-104a5843 = { $nome } uklonjen
 
 # pt: {n} plugins instalados
 # tr: Instalirano dodataka: {n}
@@ -7305,17 +7429,21 @@ t-2e99a0b2 = To je program koji je napravio netko drugi i radi na tvom računalu
 # tr: Zaustavljeno: {a0} od {a1} traženih
 t-fb1777cc = Zaustavljeno: { $a0 } od { $a1 } traženih
 
+# pt: Pedido cancelado
+# tr: Zahtjev otkazan
+t-692e5e4c = Zahtjev otkazan
+
 # pt: {a0} pedidas: a esteira busca e baixa
 # tr: {a0} traženih: red traži i preuzima
 t-6fecb472 = { $a0 } traženih: red traži i preuzima
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Ne mogu pročitati pjesme s ovog popisa. Rade popisi sa Spotifyja i YouTubea; za druge stranice zalijepi poveznicu pjesme ili albuma.
+t-fd4a8629 = Ne mogu pročitati pjesme s ovog popisa. Rade popisi sa Spotifyja i YouTubea; za druge stranice zalijepi poveznicu pjesme ili albuma.
+
 # pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
 # tr: Ova poveznica vodi na album ili playlistu. Ovdje zalijepite poveznicu jedne pjesme.
 t-67c3eef5 = Ova poveznica vodi na album ili playlistu. Ovdje zalijepite poveznicu jedne pjesme.
-
-# pt: Este link é de uma playlist. Cole o link de uma música ou de um álbum.
-# tr: Ova poveznica vodi na playlistu. Zalijepite poveznicu pjesme ili albuma.
-t-a7e0d03d = Ova poveznica vodi na playlistu. Zalijepite poveznicu pjesme ili albuma.
 
 # pt: Nome ou link
 # tr: Naziv ili poveznica
@@ -7521,17 +7649,13 @@ t-596718e9 = Kopiraj poveznicu
 # tr: Isključeno
 t-f16429f7 = Isključeno
 
-# pt: Desligado
-# tr: Isključeno
-t-e7641a39 = Isključeno
-
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Došli su s ovog PC-a i nisu u novom izboru. Ostaju na PC-u i vraćaju se na uređaj ako ih ponovno odaberete. Ono što je već bilo na uređaju ne dira se.
 t-b127e102 = Došli su s ovog PC-a i nisu u novom izboru. Ostaju na PC-u i vraćaju se na uređaj ako ih ponovno odaberete. Ono što je već bilo na uređaju ne dira se.
 
-# pt: Esquecer
-# tr: Zaboravi
-t-b824faf4 = Zaboravi
+# pt: Esquecer todos
+# tr: Zaboravi sve
+t-1f921c35 = Zaboravi sve
 
 # pt: Este celular tem uma versão antiga do app: atualize-o para ouvir a coleção inteira sem baixar. O resto continua funcionando.
 # tr: Ovaj telefon ima staru verziju aplikacije: ažuriraj je da slušaš cijelu zbirku bez preuzimanja. Ostalo i dalje radi.
@@ -7709,17 +7833,9 @@ t-dbc39e1c = Odlaze iz { $nome }: { $a0 }
 # tr: uređaj dopušten
 t-f30337fc = uređaj dopušten
 
-# pt: aparelho revogado
-# tr: uređaj opozvan
-t-17f1017e = uređaj opozvan
-
 # pt: aparelhos permitidos
 # tr: uređaji dopušteni
 t-6c79420c = uređaji dopušteni
-
-# pt: aparelhos revogados
-# tr: uređaji opozvani
-t-ac165424 = uređaji opozvani
 
 # pt: conectado
 # tr: povezan
@@ -7789,6 +7905,10 @@ t-bf2cbd00 = Duplicirane pjesme ne ulaze dvaput
 # tr: Ispusti na playlistu
 t-eb21abcf = Ispusti na playlistu
 
+# pt: 1 a 9
+# tr: 1 do 9
+t-4001498c = 1 do 9
+
 # pt: Aba anterior
 # tr: Prethodna kartica
 t-f747b0d3 = Prethodna kartica
@@ -7816,6 +7936,10 @@ t-83c19480 = Kreći se po popisu
 # pt: Capa cheia
 # tr: Puna naslovnica
 t-44ce9a12 = Puna naslovnica
+
+# pt: Comparar no Verificador
+# tr: Usporedi u Provjeri
+t-aa22acb7 = Usporedi u Provjeri
 
 # pt: Ctrl 1 2 3
 # tr: Ctrl 1 2 3
@@ -7869,6 +7993,10 @@ t-b24b866b = Ctrl Tab
 # tr: Ctrl W
 t-7cac92a1 = Ctrl W
 
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
 # pt: Ctrl clique
 # tr: Ctrl klik
 t-360e5867 = Ctrl klik
@@ -7889,6 +8017,14 @@ t-ddbd6b0b = F11
 # tr: Zatvori karticu
 t-0a497c7d = Zatvori karticu
 
+# pt: Ficar com a escolhida
+# tr: Zadrži odabranu
+t-f5a926ca = Zadrži odabranu
+
+# pt: Ficar com uma pelo número
+# tr: Zadrži jednu po broju
+t-1ab9dd1e = Zadrži jednu po broju
+
 # pt: Fila
 # tr: Red
 t-2f183caf = Red
@@ -7900,6 +8036,10 @@ t-f3ebe221 = Početna, Soulseek i Pretraga
 # pt: Listas
 # tr: Popisi
 t-6cf94949 = Popisi
+
+# pt: Não são repetidas
+# tr: Nisu duplikati
+t-5420519b = Nisu duplikati
 
 # pt: Procurar qualquer coisa
 # tr: Pronađi bilo što
@@ -7945,21 +8085,17 @@ t-350315b8 = Dobro došli u Audiophile
 # tr: Započni
 t-4fbc898c = Započni
 
+# pt: Começar a ouvir
+# tr: Počni slušati
+t-a18b779a = Počni slušati
+
 # pt: Continuar
 # tr: Nastavi
 t-b9c116de = Nastavi
 
-# pt: DESTAQUE · {a0}
-# tr: NAGLASAK · {a0}
-t-89f5f1fb = NAGLASAK · { $a0 }
-
-# pt: Do seu jeito
-# tr: Po vašem
-t-d5bf689e = Po vašem
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: Odaberite jednu mapu, čak i ako je prazna. Audiophile čita glazbu iz nje, u nju sprema ono što preuzmete već posloženo i dijeli je na Soulseeku. Kasnije to možete promijeniti u Postavke → Zbirka.
-t-df1ead2b = Odaberite jednu mapu, čak i ako je prazna. Audiophile čita glazbu iz nje, u nju sprema ono što preuzmete već posloženo i dijeli je na Soulseeku. Kasnije to možete promijeniti u Postavke → Zbirka.
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Odaberi mapu sa svojom glazbom. Nemaš još nijednu? Preskoči: odmah poslije aplikacija pomaže s preuzimanjem.
+t-591116da = Odaberi mapu sa svojom glazbom. Nemaš još nijednu? Preskoči: odmah poslije aplikacija pomaže s preuzimanjem.
 
 # pt: IDIOMA
 # tr: JEZIK
@@ -7984,18 +8120,6 @@ t-8872148c = Preskoči za sada
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: Ako se aplikacija sruši, može mi poslati izvješće s koracima do greške, bez tvog imena, lozinki, datoteka i onoga što upisuješ. Dolazi isključeno. Ako je možeš uključiti, puno mi pomaže: većina problema mi nikad ne stigne, jer nitko nema vremena pisati.
 t-2b7cd085 = Ako se aplikacija sruši, može mi poslati izvješće s koracima do greške, bez tvog imena, lozinki, datoteka i onoga što upisuješ. Dolazi isključeno. Ako je možeš uključiti, puno mi pomaže: većina problema mi nikad ne stigne, jer nitko nema vremena pisati.
-
-# pt: TEMA
-# tr: THEME
-t-b2226d04 = THEME
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
-t-dd0422d1 = Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
-
-# pt: Trocar a pasta
-# tr: Promijeni mapu
-t-a02ffebe = Promijeni mapu
 
 # pt: Um pedido
 # tr: Zahtjev
@@ -8145,6 +8269,10 @@ t-f0b0b60a = ↑ ↓ ili kotačić miša mijenjaju · S sprema · Enter svira ci
 # tr: Prati: javlja kad izađe novi album
 t-2db9f3c8 = Prati: javlja kad izađe novi album
 
+# pt: Cada música vira um pedido na Esteira. Pelo link vêm até 50 do Spotify ou 100 do YouTube; com mais, o app oferece trazer a playlist inteira.
+# tr: Svaka pjesma postaje zahtjev u Pipelineu. S poveznice dolazi do 50 pjesama sa Spotifyja ili 100 s YouTubea; za više aplikacija nudi preuzimanje cijelog popisa.
+t-a9cd2463 = Svaka pjesma postaje zahtjev u Pipelineu. S poveznice dolazi do 50 pjesama sa Spotifyja ili 100 s YouTubea; za više aplikacija nudi preuzimanje cijelog popisa.
+
 # pt: Confira a escrita, ou procure direto no Soulseek.
 # tr: Provjeri pravopis ili traži izravno na Soulseeku.
 t-aaebc728 = Provjeri pravopis ili traži izravno na Soulseeku.
@@ -8216,6 +8344,10 @@ t-49cfe3c3 = Prenesi
 # pt: Trazer a música deste link
 # tr: Donesi pjesmu s ove poveznice
 t-b3f33a1f = Donesi pjesmu s ove poveznice
+
+# pt: Trazer as músicas desta playlist
+# tr: Dovedi pjesme s ovog popisa
+t-9de4de2b = Dovedi pjesme s ovog popisa
 
 # pt: Trazer o álbum deste link
 # tr: Donesi album s ove poveznice
@@ -8581,10 +8713,6 @@ t-fd28706a = 3 h
 # tr: 6 h
 t-b07506d9 = 6 h
 
-# pt: A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos
-# tr: Pipeline traži stvarno bezgubitnu verziju (u tvojim dodacima i na Soulseeku), zamjenjuje je kad stigne i prođe provjeru; stara ide u _substituidos
-t-d3fb6316 = Pipeline traži stvarno bezgubitnu verziju (u tvojim dodacima i na Soulseeku), zamjenjuje je kad stigne i prođe provjeru; stara ide u _substituidos
-
 # pt: A biblioteca como estava neste dia · {mb} MB
 # tr: Biblioteka kakva je bila tog dana · {mb} MB
 t-04530aa2 = Biblioteka kakva je bila tog dana · { $mb } MB
@@ -8637,6 +8765,10 @@ t-592b2dd0 = Otvara se minimiziran pri prijavi u Windows
 # tr: Otvori mapu tema
 t-c2eef1d4 = Otvori mapu tema
 
+# pt: Abrir o Verificador
+# tr: Otvori Provjeru
+t-36d79b60 = Otvori Provjeru
+
 # pt: Abrir o guia
 # tr: Otvori vodič
 t-62961b30 = Otvori vodič
@@ -8657,10 +8789,6 @@ t-1894f084 = Osvijetli riječ po riječ
 # tr: Prati mape
 t-b64083fb = Prati mape
 
-# pt: Acrescentar uma saída
-# tr: Dodaj izlaz
-t-43480438 = Dodaj izlaz
-
 # pt: Adicionar
 # tr: Dodaj
 t-b04d86b5 = Dodaj
@@ -8676,6 +8804,10 @@ t-d71d9096 = Dodaj mapu…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Dodajte mapu u kojoj je vaša glazba; aplikacija čita oznake i gradi zbirku
 t-a3775fe0 = Dodajte mapu u kojoj je vaša glazba; aplikacija čita oznake i gradi zbirku
+
+# pt: Agora não
+# tr: Ne sada
+t-800b43bc = Ne sada
 
 # pt: Agora: {nome_atual}
 # tr: Sada: {nome_atual}
@@ -8833,17 +8965,9 @@ t-4039cd54 = Sama traži, preuzima, provjerava, organizira i pretvara
 # tr: Traži tekstove na internetu
 t-0a3fc820 = Traži tekstove na internetu
 
-# pt: Buscar no Soulseek e escolher à mão
-# tr: Traži na Soulseeku i odaberi ručno
-t-264e017e = Traži na Soulseeku i odaberi ručno
-
 # pt: Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas
 # tr: Svaka mapa je album: dobro za zbirke s neurednim oznakama
 t-afe49416 = Svaka mapa je album: dobro za zbirke s neurednim oznakama
-
-# pt: Capa
-# tr: Omot
-t-374f724e = Omot
 
 # pt: Capa das playlists
 # tr: Omot playliste
@@ -8856,10 +8980,6 @@ t-ebb7aac1 = Ugrađeni omot
 # pt: Capa no ícone da barra de tarefas
 # tr: Omot na ikoni trake zadataka
 t-52bffc7a = Omot na ikoni trake zadataka
-
-# pt: Capa original guarda a imagem inteira, bom para arquivar
-# tr: Izvorna čuva cijelu sliku, dobra za arhiv
-t-0b8f289b = Izvorna čuva cijelu sliku, dobra za arhiv
 
 # pt: Capa pequena, nome e controles lado a lado
 # tr: Mali omot, naziv i kontrole jedno pokraj drugog
@@ -8929,17 +9049,9 @@ t-91cc4877 = Veza s telefonom
 # tr: Provjeri
 t-ec4c4717 = Provjeri
 
-# pt: Conferir de novo
-# tr: Provjeri ponovno
-t-973a5412 = Provjeri ponovno
-
 # pt: Conferir integridade
 # tr: Provjeri cjelovitost
 t-65f747df = Provjeri cjelovitost
-
-# pt: Conferir se é sem perda de verdade
-# tr: Provjeri je li doista bez gubitaka
-t-c06be522 = Provjeri je li doista bez gubitaka
 
 # pt: Contas
 # tr: Računi
@@ -8960,10 +9072,6 @@ t-51a065fd = Kopira aplikaciju u vašu mapu programa, dodaje je u izbornik Start
 # pt: Copiando o perfil e lendo os apps antigos
 # tr: Kopiranje profila i čitanje starih aplikacija
 t-78dd6ce3 = Kopiranje profila i čitanje starih aplikacija
-
-# pt: Copiar a lista
-# tr: Kopiraj popis
-t-1e0d9697 = Kopiraj popis
 
 # pt: Cor da capa
 # tr: Boja omota
@@ -9048,10 +9156,6 @@ t-1744711a = Isključeno, povezuju se samo već upareni uređaji
 # pt: Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
 # tr: Isključeno: MP3 (ponekad najbolje pronađeno izdanje) ide kako jest, bez gubitka kvalitete
 t-51f14abd = Isključeno: MP3 (ponekad najbolje pronađeno izdanje) ide kako jest, bez gubitka kvalitete
-
-# pt: Desligar esta saída
-# tr: Isključi ovaj izlaz
-t-8f277000 = Isključi ovaj izlaz
 
 # pt: Destaque
 # tr: Naglasak
@@ -9325,10 +9429,6 @@ t-051d5c16 = Uključeno, ali se nije pokrenulo (pogledajte zapis)
 # tr: Uključi IPv6
 t-fb395fcd = Uključi IPv6
 
-# pt: Ligar esta saída
-# tr: Uključi ovaj izlaz
-t-e43dc292 = Uključi ovaj izlaz
-
 # pt: Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
 # tr: Viša vremenska crta i glasnoća, lakše za hvatanje mišem
 t-94160f94 = Viša vremenska crta i glasnoća, lakše za hvatanje mišem
@@ -9396,10 +9496,6 @@ t-d7aa66b6 = Prikaži album
 # pt: Mostrar o “amei”
 # tr: Prikaži voljene
 t-8723fa51 = Prikaži voljene
-
-# pt: Mostrar todos ({a0})
-# tr: Prikaži sve ({a0})
-t-4c8ffd50 = Prikaži sve ({ $a0 })
 
 # pt: Muda ao reabrir o Audiophile
 # tr: Mijenja se pri ponovnom otvaranju aplikacije Audiophile
@@ -9573,10 +9669,6 @@ t-50ecc3cd = Mozaik na vrhu svake otvorene playliste
 # tr: Naziv računala
 t-ae30b322 = Naziv računala
 
-# pt: O que fazer com eles
-# tr: Što s njima
-t-2d5a2469 = Što s njima
-
 # pt: O que forma um álbum
 # tr: Što čini album
 t-8642aa40 = Što čini album
@@ -9613,10 +9705,6 @@ t-0525edd6 = Ikona Audiophilea prikazuje naslovnicu onoga što svira; za popis, 
 # tr: Promatra spektar tražeći MP3 odrez
 t-317dbf72 = Promatra spektar tražeći MP3 odrez
 
-# pt: Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido
-# tr: Pregledava spektar svakog FLAC-a (i WAV, AIFF…) u zbirci tražeći pretvorene MP3-ove. Može potrajati; ništa se ne mijenja
-t-0286347f = Pregledava spektar svakog FLAC-a (i WAV, AIFF…) u zbirci tražeći pretvorene MP3-ove. Može potrajati; ništa se ne mijenja
-
 # pt: Onda na linha do tempo
 # tr: Val na vremenskoj crti
 t-4611039e = Val na vremenskoj crti
@@ -9640,10 +9728,6 @@ t-080848de = Organiziraj datoteke
 # pt: Organizar e converter
 # tr: Organiziraj i pretvori
 t-361b9cad = Organiziraj i pretvori
-
-# pt: Original
-# tr: Izvorno
-t-a2fe7692 = Izvorno
 
 # pt: Os downloads em andamento saem de {a0} e vão para uma pasta interna do app
 # tr: Preuzimanja u tijeku izlaze iz {a0} i prelaze u unutarnju mapu aplikacije
@@ -9733,14 +9817,6 @@ t-329aed8b = Mape koje nikad ne idu na telefon, čak i uz "sve"
 # tr: Mape koje ne idu
 t-722401e2 = Mape koje ne idu
 
-# pt: Pedida à esteira: ver na tela Esteira
-# tr: Zatraženo od pipelinea: vidi zaslon Pipeline
-t-fe67f70d = Zatraženo od pipelinea: vidi zaslon Pipeline
-
-# pt: Pedir à esteira uma versão sem perdas de verdade
-# tr: Zatraži od pipelinea stvarno verziju bez gubitaka
-t-6d332ca9 = Zatraži od pipelinea stvarno verziju bez gubitaka
-
 # pt: Pequenas
 # tr: Male
 t-42125457 = Male
@@ -9813,10 +9889,6 @@ t-d40c0ffc = Q
 # tr: Sličica u sekundi
 t-05da61e8 = Sličica u sekundi
 
-# pt: Qualidade e capa
-# tr: Kvaliteta i naslovnica
-t-e75af6bd = Kvaliteta i naslovnica
-
 # pt: Qualidade para o celular
 # tr: Kvaliteta za telefon
 t-c563844e = Kvaliteta za telefon
@@ -9888,10 +9960,6 @@ t-c68b6abe = Izlaz sada
 # pt: Saída escolhida (desligada agora)
 # tr: Odabrani izlaz (sada isključen)
 t-356e2f5f = Odabrani izlaz (sada isključen)
-
-# pt: Saída {n}
-# tr: Izlaz {n}
-t-c20f0b12 = Izlaz { $n }
 
 # pt: Saídas extras
 # tr: Dodatni izlazi
@@ -9993,10 +10061,6 @@ t-881ba71a = Veličina teksta pjesme
 # tr: Veličina teksta
 t-54d49e38 = Veličina teksta
 
-# pt: Também os suspeitos ({a0} ao todo)
-# tr: I sumnjive (ukupno {a0})
-t-27ad5b9f = I sumnjive (ukupno { $a0 })
-
 # pt: Teclas de mídia, painel de volume e tela de bloqueio
 # tr: Medijske tipke, ploča glasnoće i zaključani zaslon
 t-43f992eb = Medijske tipke, ploča glasnoće i zaključani zaslon
@@ -10013,13 +10077,13 @@ t-2f47f124 = Theme
 # tr: Pokušajte drugu riječ: tema, mapa, ekvalizator, prečac…
 t-c54be087 = Pokušajte drugu riječ: tema, mapa, ekvalizator, prečac…
 
+# pt: Tirar
+# tr: Ukloni
+t-02fe62f7 = Ukloni
+
 # pt: Tirar da coleção
 # tr: Ukloni iz zbirke
 t-a9869760 = Ukloni iz zbirke
-
-# pt: Tirar esta saída
-# tr: Ukloni ovaj izlaz
-t-f90a44d9 = Ukloni ovaj izlaz
 
 # pt: Travar a posição
 # tr: Zaključaj položaj
@@ -10049,10 +10113,6 @@ t-8ae0ba69 = Sve ovdje vrijedi odmah i sprema se.
 # tr: Sve raste zajedno, povrh skaliranja sustava Windows · sada {a0} %
 t-0319af46 = Sve raste zajedno, povrh skaliranja sustava Windows · sada { $a0 } %
 
-# pt: Tudo já foi pedido à esteira: acompanhe na tela Esteira
-# tr: Sve je već zatraženo od pipelinea: pratite na zaslonu Pipeline
-t-b7efc892 = Sve je već zatraženo od pipelinea: pratite na zaslonu Pipeline
-
 # pt: Tudo passa a usar a pasta {p}. Nenhum arquivo sai do lugar, e dá para desfazer.
 # tr: Sve sada koristi mapu {p}. Nijedna datoteka ne napušta svoje mjesto, i moguće je poništiti.
 t-63976daf = Sve sada koristi mapu { $p }. Nijedna datoteka ne napušta svoje mjesto, i moguće je poništiti.
@@ -10072,10 +10132,6 @@ t-e791dd9d = Jedna pokraj svake pjesme
 # pt: Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
 # tr: Jedna pjesma utihne dok ulazi sljedeća. Isključeno: bez ikakve pauze
 t-b8a34cfe = Jedna pjesma utihne dok ulazi sljedeća. Isključeno: bez ikakve pauze
-
-# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
-# tr: Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
-t-8f3617d9 = Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
 
 # pt: Uma pasta de gênero antes do artista
 # tr: Mapa žanra prije izvođača
@@ -10104,10 +10160,6 @@ t-593040fc = V0 i V2: promjenjivi bitrate (V0 je najbolji); zadano { $q }
 # pt: Ver
 # tr: Prikaži
 t-e4bb0022 = Prikaži
-
-# pt: Versão sem perdas dos FLAC falsos ({a0})
-# tr: Verzija bez gubitaka lažnih FLAC-ova ({a0})
-t-ae8bc49e = Verzija bez gubitaka lažnih FLAC-ova ({ $a0 })
 
 # pt: Versão {a0} · reconstrução em Rust
 # tr: Verzija {a0} · prerada u Rustu
@@ -10237,21 +10289,9 @@ t-0976818c = slušanje profil rich presence
 # tr: scrobbling voljeno profil račun
 t-04298155 = scrobbling voljeno profil račun
 
-# pt: {a0} conferidas · {a1} com problema (abaixo)
-# tr: Provjereno {a0} · s problemom {a1} (ispod)
-t-59918071 = Provjereno { $a0 } · s problemom { $a1 } (ispod)
-
-# pt: {a0} conferidas: todas sem perda de verdade
-# tr: Provjereno {a0}: sve doista bez gubitaka
-t-d25916e6 = Provjereno { $a0 }: sve doista bez gubitaka
-
 # pt: {a0} cor acento windows violeta azul verde rosa
 # tr: {a0} boja naglasak windows ljubičasta plava zelena ružičasta
 t-5a8b8e48 = { $a0 } boja naglasak windows ljubičasta plava zelena ružičasta
-
-# pt: {a0} de {a1} · {a2} com problema
-# tr: {a0} od {a1} · s problemom {a2}
-t-53e01cae = { $a0 } od { $a1 } · s problemom { $a2 }
 
 # pt: {a0} fontes
 # tr: {a0} fontova
@@ -10280,10 +10320,6 @@ t-27e9e1a9 = { $e }. Aplikacija koristi zadanu temu dok ne ispravite
 # pt: {n} · recebe o que você baixa e é a que o Soulseek compartilha
 # tr: {n} · prima ono što preuzmete i to je mapa koju Soulseek dijeli
 t-2047bc87 = { $n } · prima ono što preuzmete i to je mapa koju Soulseek dijeli
-
-# pt: {p} · desligada
-# tr: {p} · isključeno
-t-8c40c430 = { $p } · isključeno
 
 # pt: {p} · o que você baixa chega organizado aqui (troque em Coleção)
 # tr: {p} · ono što preuzmete stiže ovdje posloženo (promijeni u Zbirci)
@@ -10632,6 +10668,10 @@ t-d5e9b3d5 = Odaberite izvor · { $a0 }
 # pt: Escolhas, quarentenas e erros aparecem aqui.
 # tr: Odabiri, karantene i pogreške pojavljuju se ovdje.
 t-233ada8c = Odabiri, karantene i pogreške pojavljuju se ovdje.
+
+# pt: Escolher a pasta da coleção
+# tr: Odaberi mapu zbirke
+t-77696d25 = Odaberi mapu zbirke
 
 # pt: Escolher coleção
 # tr: Odaberi zbirku
@@ -11037,10 +11077,6 @@ t-d28470ae = Svi albumi
 # tr: {a0} zvjezdica ili više
 t-6b21e2df = { $a0 } zvjezdica ili više
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: Mreža postoji samo zato što ljudi dijele, a mnogi dopuštaju preuzimanje samo onima koji i sami dijele.
-t-66b92f86 = Mreža postoji samo zato što ljudi dijele, a mnogi dopuštaju preuzimanje samo onima koji i sami dijele.
-
 # pt: Abrir o tutorial
 # tr: Otvori vodič
 t-63002950 = Otvori vodič
@@ -11049,77 +11085,49 @@ t-63002950 = Otvori vodič
 # tr: Sredi
 t-9c3f5cfd = Sredi
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: Tako počinješ s omiljenim pjesmama i popisima, a ne od nule.
-t-14593091 = Tako počinješ s omiljenim pjesmama i popisima, a ne od nule.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: Pet koraka, napravljenih na pravim ekranima. Aplikacija sama označava što je uspjelo.
-t-a5b25764 = Pet koraka, napravljenih na pravim ekranima. Aplikacija sama označava što je uspjelo.
-
-# pt: Começar o tutorial
-# tr: Pokreni vodič
-t-f491ea95 = Pokreni vodič
+# pt: Até a primeira música tocar. O app marca sozinho o que já está feito.
+# tr: Dok prva pjesma ne zasvira. Aplikacija sama označi što je već gotovo.
+t-9245fca0 = Dok prva pjesma ne zasvira. Aplikacija sama označi što je već gotovo.
 
 # pt: Contar
 # tr: Povratne informacije
 t-f5d5f602 = Povratne informacije
 
-# pt: De onde vem a música
-# tr: Odakle dolazi glazba
-t-c5a7deb9 = Odakle dolazi glazba
-
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: Poslije je u izborniku profila, na vrhu, pod Pomoć.
 t-5954f869 = Poslije je u izborniku profila, na vrhu, pod Pomoć.
-
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: Zatim probaj izaći s Wi-Fi-ja i pustiti pjesmu. Rezultat se pojavljuje u vodiču aplikacije.
-t-f214ec76 = Zatim probaj izaći s Wi-Fi-ja i pustiti pjesmu. Rezultat se pojavljuje u vodiču aplikacije.
 
 # pt: Dúvidas rápidas
 # tr: Brza pitanja
 t-61536cb8 = Brza pitanja
 
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: Prođi cijeli put jednom, od zahtjeva do sviranja, da vidiš kako radi.
-t-e98bd049 = Prođi cijeli put jednom, od zahtjeva do sviranja, da vidiš kako radi.
-
 # pt: Feito
 # tr: Gotovo
 t-904f0a12 = Gotovo
-
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: Na telefonu dodirni bilo koju pjesmu: dolazi s PC-a odmah. U „Preuzeto na telefon“ biraš što ostaje spremljeno.
-t-8fa95745 = Na telefonu dodirni bilo koju pjesmu: dolazi s PC-a odmah. U „Preuzeto na telefon“ biraš što ostaje spremljeno.
 
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
 t-f70f89b0 = Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: Ne miče se? Probajte drugi rezultat ili drugi put: dodatak ili Soulseek.
-t-ef213606 = Ne miče se? Probajte drugi rezultat ili drugi put: dodatak ili Soulseek.
+# pt: Não tocou? Veja o volume e a saída de som, no canto da barra de baixo.
+# tr: Ne svira? Provjeri glasnoću i izlaz zvuka u kutu donje trake.
+t-273460b4 = Ne svira? Provjeri glasnoću i izlaz zvuka u kutu donje trake.
 
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: Aplikacija preuzima na dva načina: dodacima koje instalirate i Soulseekom. Dovoljan je jedan, a možete koristiti oba.
-t-dd46d85f = Aplikacija preuzima na dva načina: dodacima koje instalirate i Soulseekom. Dovoljan je jedan, a možete koristiti oba.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: Aplikacija ne dolazi s dodacima: instalirajte samo one od ljudi kojima vjerujete. Na Soulseeku se korak označava kad netko odgovori na pretragu.
-t-785033b2 = Aplikacija ne dolazi s dodacima: instalirajte samo one od ljudi kojima vjerujete. Na Soulseeku se korak označava kad netko odgovori na pretragu.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
-t-09d90ccc = Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
+# pt: O app toca arquivos: os seus, ou os que ele baixar para você.
+# tr: Aplikacija pušta datoteke: tvoje ili one koje za tebe preuzme.
+t-dc370977 = Aplikacija pušta datoteke: tvoje ili one koje za tebe preuzme.
 
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: Telefon svira cijelu tvoju kolekciju, bez preuzimanja, i čuva pjesme koje najviše slušaš.
 t-5b505ee1 = Telefon svira cijelu tvoju kolekciju, bez preuzimanja, i čuva pjesme koje najviše slušaš.
 
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: Vodič te vodi od prvog pretraživanja do glazbe na telefonu.
-t-a5af99fc = Vodič te vodi od prvog pretraživanja do glazbe na telefonu.
+# pt: O som sai como está no arquivo, sem nada no meio.
+# tr: Zvuk izlazi kako je u datoteci, bez ičega između.
+t-be8d73dc = Zvuk izlazi kako je u datoteci, bez ičega između.
+
+# pt: O tutorial leva você até a primeira música tocando.
+# tr: Vodič te vodi sve do prve pjesme koja svira.
+t-0e82144e = Vodič te vodi sve do prve pjesme koja svira.
 
 # pt: Passo {a} de {b}
 # tr: Korak {a} od {b}
@@ -11129,9 +11137,9 @@ t-ac29b8ed = Korak { $a } od { $b }
 # tr: Treba pozornost
 t-00d400fa = Treba pozornost
 
-# pt: Primeiro download
-# tr: Prvo preuzimanje
-t-21e4669c = Prvo preuzimanje
+# pt: Pronto. Dá para rever qualquer passo quando quiser.
+# tr: Gotovo. Svaki korak možeš ponovno pogledati kad god želiš.
+t-f6a053a8 = Gotovo. Svaki korak možeš ponovno pogledati kad god želiš.
 
 # pt: Próximo passo
 # tr: Sljedeći korak
@@ -11145,29 +11153,29 @@ t-f7e1d734 = Preskočeno
 # tr: Želiš pomoć za početak?
 t-79879d6f = Želiš pomoć za početak?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: Toplo preporučam vodič: pet koraka na pravim zaslonima, od prvog pretraživanja do glazbe na telefonu. Ako radije ostavite za kasnije, nalazi se u izborniku profila, na vrhu, pod Pomoć.
-t-17e123bf = Toplo preporučam vodič: pet koraka na pravim zaslonima, od prvog pretraživanja do glazbe na telefonu. Ako radije ostavite za kasnije, nalazi se u izborniku profila, na vrhu, pod Pomoć.
+# pt: Sem música e sem conta? O Soulseek é grátis e pede só um nome e uma senha.
+# tr: Bez glazbe i bez računa? Soulseek je besplatan i traži samo ime i lozinku.
+t-f982e3ad = Bez glazbe i bez računa? Soulseek je besplatan i traži samo ime i lozinku.
+
+# pt: Sua música
+# tr: Vaša glazba
+t-c9c4b5b6 = Vaša glazba
+
+# pt: Tocar a primeira
+# tr: Pusti prvu
+t-94d77290 = Pusti prvu
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Zapeo si na nekom koraku? Reci gdje: pomaže to popraviti za one koji dolaze poslije.
 t-0ddb4146 = Zapeo si na nekom koraku? Reci gdje: pomaže to popraviti za one koji dolaze poslije.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: Velika mapa treba nekoliko minuta pri prvom čitanju. Možeš nastaviti koristiti aplikaciju.
-t-390e2582 = Velika mapa treba nekoliko minuta pri prvom čitanju. Možeš nastaviti koristiti aplikaciju.
-
-# pt: Vamos fazer juntos?
-# tr: Napravimo zajedno?
-t-7264b6e1 = Napravimo zajedno?
-
 # pt: Ver o tutorial
 # tr: Pogledaj vodič
 t-b59cca73 = Pogledaj vodič
 
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: Završio si svih pet koraka. Svaki možeš ponovno pogledati kad god želiš.
-t-08e26c73 = Završio si svih pet koraka. Svaki možeš ponovno pogledati kad god želiš.
+# pt: Ver os passos
+# tr: Vidi korake
+t-2c6cf72b = Vidi korake
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Završio si {a} od {b} koraka vodiča.
@@ -12033,9 +12041,9 @@ t-ab436f0f = Ukloni iz voljenih
 # tr: Ukloni ovo pravilo
 t-c91dff29 = Ukloni ovo pravilo
 
-# pt: Tirar todas as não encontradas…
-# tr: Ukloni sve nepronađene…
-t-65979fb9 = Ukloni sve nepronađene…
+# pt: Tirar todas as não encontradas
+# tr: Ukloni sve nepronađene
+t-bfafd8bf = Ukloni sve nepronađene
 
 # pt: Titãs - Epitáfio
 # tr: Titãs - Epitáfio
@@ -12064,6 +12072,10 @@ t-99446055 = NASLOV
 # pt: Uma lista inteligente nova: estas regras mais o filtro
 # tr: Novi pametni popis: ova pravila plus filtar
 t-be6a79b8 = Novi pametni popis: ova pravila plus filtar
+
+# pt: Ver as playlists
+# tr: Pogledaj playliste
+t-4b67b3c9 = Pogledaj playliste
 
 # pt: achei aquela prensagem japonesa que você procurava
 # tr: pronašao sam ono japansko izdanje koje ste tražili
@@ -12169,6 +12181,10 @@ t-2781b730 = Prvo preuzimaj preko dodataka
 # tr: Provjeri uslugu sada
 t-67003ffc = Provjeri uslugu sada
 
+# pt: Conferir todos
+# tr: Provjeri sve
+t-5c8b1dba = Provjeri sve
+
 # pt: Editar
 # tr: Uredi
 t-39461426 = Uredi
@@ -12249,6 +12265,10 @@ t-1a5ac945 = Zahtjevi
 # tr: Traži potvrdu
 t-72b24dcd = Traži potvrdu
 
+# pt: Pergunta a cada um se o serviço dele funciona agora
+# tr: Pita svakog radi li mu usluga sada
+t-7eca0e6f = Pita svakog radi li mu usluga sada
+
 # pt: Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.
 # tr: Dodaci su zasebni programi: donose više mjesta za traženje tekstova, podataka i glazbe.
 t-5f775124 = Dodaci su zasebni programi: donose više mjesta za traženje tekstova, podataka i glazbe.
@@ -12276,6 +12296,10 @@ t-3b31d64a = Bez podmape: varijabla dobiva mapu paketa
 # pt: Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
 # tr: Može .fext ili .zip. Aplikacija prije instalacije pokazuje što radi
 t-adb78637 = Može .fext ili .zip. Aplikacija prije instalacije pokazuje što radi
+
+# pt: Serviços dos plugins
+# tr: Usluge dodataka
+t-63706526 = Usluge dodataka
 
 # pt: Solte aqui um ou vários plugins
 # tr: Ovdje ispustite jedan ili više dodataka
@@ -12433,13 +12457,9 @@ t-84524be9 = Može potrajati nekoliko sekundi.
 # tr: Traži
 t-bf378159 = Traži
 
-# pt: Procure uma música ou cole um link. O que você trouxer passa pela Esteira.
-# tr: Potražite pjesmu ili zalijepite poveznicu. Ono što donesete prolazi kroz Pipeline.
-t-deaecabe = Potražite pjesmu ili zalijepite poveznicu. Ono što donesete prolazi kroz Pipeline.
-
-# pt: Sincronizada
-# tr: Sinkroniziran
-t-31adee86 = Sinkroniziran
+# pt: Procure uma música ou cole um link de música, de álbum ou de uma playlist do Spotify ou do YouTube. O que você trouxer passa pela Esteira.
+# tr: Traži pjesmu ili zalijepi poveznicu pjesme, albuma ili popisa sa Spotifyja ili YouTubea. Sve što dovedeš prolazi kroz Pipeline.
+t-43eff7b5 = Traži pjesmu ili zalijepi poveznicu pjesme, albuma ili popisa sa Spotifyja ili YouTubea. Sve što dovedeš prolazi kroz Pipeline.
 
 # pt: Toque uma música, ou use o menu dela.
 # tr: Pustite pjesmu ili upotrijebite njezin izbornik.
@@ -12457,25 +12477,45 @@ t-bb1317c2 = Upotrijebi i zapiši u datoteku
 # tr: Pogledajte gdje se još nalazi pjesma, po nazivu ili poveznici.
 t-f40f2c1d = Pogledajte gdje se još nalazi pjesma, po nazivu ili poveznici.
 
-# pt: A mesma música guardada mais de uma vez. O que você tirar vai para a lixeira do app.
-# tr: Ista pjesma spremljena više puta. Ono što ukloniš ide u koš aplikacije.
-t-419eb8ed = Ista pjesma spremljena više puta. Ono što ukloniš ide u koš aplikacije.
+# pt: A mais antiga; são iguais
+# tr: Najstarija; identične su
+t-de581a39 = Najstarija; identične su
+
+# pt: As outras são cópias
+# tr: Ostale su kopije
+t-61435ffb = Ostale su kopije
 
 # pt: Cada música da coleção está guardada uma vez só.
 # tr: Svaka pjesma u kolekciji spremljena je samo jednom.
 t-9eaccde3 = Svaka pjesma u kolekciji spremljena je samo jednom.
 
-# pt: Comparar no Verificador
-# tr: Usporedi u Provjeri
-t-aa22acb7 = Usporedi u Provjeri
+# pt: Desfazer a última
+# tr: Poništi zadnju
+t-9afcf7ce = Poništi zadnju
 
 # pt: Em álbuns diferentes
 # tr: Na različitim albumima
 t-83393d1e = Na različitim albumima
 
+# pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
+# tr: Odaberi verziju koja ostaje. Ostale idu u smeće aplikacije, a sve se može poništiti.
+t-4c30183c = Odaberi verziju koja ostaje. Ostale idu u smeće aplikacije, a sve se može poništiti.
+
+# pt: Ficar com esta
+# tr: Zadrži ovu
+t-09a0e066 = Zadrži ovu
+
+# pt: Ignoradas
+# tr: Zanemareno
+t-fb94eb99 = Zanemareno
+
 # pt: Lendo a coleção…
 # tr: Čitanje kolekcije…
 t-250d8a38 = Čitanje kolekcije…
+
+# pt: Mais ouvida
+# tr: Najslušanije
+t-49681e5b = Najslušanije
 
 # pt: Melhor qualidade
 # tr: Najbolja kvaliteta
@@ -12489,6 +12529,10 @@ t-d9f6a0cb = Prikaži više
 # tr: Nema duplikata
 t-e4016b51 = Nema duplikata
 
+# pt: Nenhum grupo ignorado
+# tr: Nema zanemarenih grupa
+t-77618de0 = Nema zanemarenih grupa
+
 # pt: Nenhum álbum tem a mesma faixa duas vezes.
 # tr: Nijedan album nema istu pjesmu dvaput.
 t-17be3c6b = Nijedan album nema istu pjesmu dvaput.
@@ -12501,13 +12545,61 @@ t-fe48c25c = Nijedna pjesma nije na više albuma.
 # tr: Na istom albumu
 t-d73ed433 = Na istom albumu
 
+# pt: Ouvir um trecho
+# tr: Poslušaj isječak
+t-6d820707 = Poslušaj isječak
+
+# pt: Quando você marca “Não são repetidas”, o grupo fica guardado aqui.
+# tr: Kad označiš „Nisu duplikati“, grupa se sprema ovdje.
+t-09a86e21 = Kad označiš „Nisu duplikati“, grupa se sprema ovdje.
+
+# pt: Resolvendo {a0} de {a1}. Pode continuar usando o app.
+# tr: Rješava se {a0} od {a1}. Možeš nastaviti koristiti aplikaciju.
+t-b029725d = Rješava se { $a0 } od { $a1 }. Možeš nastaviti koristiti aplikaciju.
+
 # pt: Sem álbum
 # tr: Bez albuma
 t-9f2e6788 = Bez albuma
 
+# pt: Tem capa
+# tr: Ima naslovnicu
+t-8de1a4fc = Ima naslovnicu
+
 # pt: Um instante.
 # tr: Trenutak.
 t-7e2b4ec1 = Trenutak.
+
+# pt: Voltar para a lista
+# tr: Natrag na popis
+t-6ef35681 = Natrag na popis
+
+# pt: desfazer
+# tr: poništi
+t-fb60c437 = poništi
+
+# pt: escolher
+# tr: odaberi
+t-81953c04 = odaberi
+
+# pt: ficar com esta
+# tr: zadrži ovu
+t-e704d946 = zadrži ovu
+
+# pt: grupo
+# tr: grupa
+t-1470de0a = grupa
+
+# pt: grupo ignorado
+# tr: zanemarena grupa
+t-d781ab65 = zanemarena grupa
+
+# pt: grupos ignorados
+# tr: zanemarene grupe
+t-7b6405d7 = zanemarene grupe
+
+# pt: guardando {n}
+# tr: spremanje {n}
+t-3af30978 = spremanje { $n }
 
 # pt: música repetida
 # tr: duplicirana pjesma
@@ -12517,9 +12609,221 @@ t-7ca4b221 = duplicirana pjesma
 # tr: duplicirane pjesme
 t-f8379321 = duplicirane pjesme
 
-# pt: {a0} · {a1} a mais
-# tr: {a0} · {a1} viška
-t-7bfcafac = { $a0 } · { $a1 } viška
+# pt: não são repetidas
+# tr: nisu duplikati
+t-1446007b = nisu duplikati
+
+# pt: versão
+# tr: verzija
+t-32e951a2 = verzija
+
+# pt: voltar para a lista
+# tr: natrag na popis
+t-d50b2261 = natrag na popis
+
+# pt: {a0} · {a1} a mais · libera {a2}
+# tr: {a0} · {a1} viška · oslobađa {a2}
+t-7180e34b = { $a0 } · { $a1 } viška · oslobađa { $a2 }
+
+# pt: Álbum mais completo
+# tr: Najpotpuniji album
+t-a65061be = Najpotpuniji album
+
+# pt:  · falta 1
+# tr:  · nedostaje 1
+t-13cb0ce3 = {""} · nedostaje 1
+
+# pt:  · faltam {n}
+# tr:  · nedostaju {n}
+t-962a95c3 = {""} · nedostaju { $n }
+
+# pt:  · tudo em dia
+# tr:  · sve ažurno
+t-17461c12 = {""} · sve ažurno
+
+# pt:  · {l} livres no disco
+# tr:  · {l} slobodno na disku
+t-dc28174e = {""} · { $l } slobodno na disku
+
+# pt:  · {n} para você conferir
+# tr:  · {n} za provjeru
+t-c455fa27 = {""} · { $n } za provjeru
+
+# pt: Acrescentar uma saída
+# tr: Dodaj izlaz
+t-43480438 = Dodaj izlaz
+
+# pt: Apagada da pasta depois de convertida: {a}
+# tr: Obrisano iz mape nakon pretvorbe: {a}
+t-09822ef7 = Obrisano iz mape nakon pretvorbe: { $a }
+
+# pt: Cada pedido que a esteira termina também vai para esta pasta
+# tr: Svaki zahtjev koji pipeline završi ide i u ovu mapu
+t-51eb2693 = Svaki zahtjev koji pipeline završi ide i u ovu mapu
+
+# pt: Capa original guarda a imagem inteira, bom para arquivar
+# tr: Izvorna čuva cijelu sliku, dobra za arhiv
+t-0b8f289b = Izvorna čuva cijelu sliku, dobra za arhiv
+
+# pt: Com uma parecida na pasta: {n}. Sem a sua resposta, não são convertidas
+# tr: Sa sličnom u mapi: {n}. Bez vašeg odgovora ne pretvaraju se
+t-b10e4709 = Sa sličnom u mapi: { $n }. Bez vašeg odgovora ne pretvaraju se
+
+# pt: Começa quando a outra saída terminar
+# tr: Počinje kad drugi izlaz završi
+t-7cb90edf = Počinje kad drugi izlaz završi
+
+# pt: Comparando a coleção com a pasta…
+# tr: Uspoređujem zbirku s mapom…
+t-b788f47d = Uspoređujem zbirku s mapom…
+
+# pt: Convertendo {n} de {t}
+# tr: Pretvaram {n} od {t}
+t-e237751f = Pretvaram { $n } od { $t }
+
+# pt: Converter
+# tr: Pretvori
+t-d9b78aef = Pretvori
+
+# pt: Converter as {n}
+# tr: Pretvori svih {n}
+t-ed226861 = Pretvori svih { $n }
+
+# pt: Converter o que falta
+# tr: Pretvori što nedostaje
+t-ddd7c11f = Pretvori što nedostaje
+
+# pt: Converter o que falta…
+# tr: Pretvori što nedostaje…
+t-0965e959 = Pretvori što nedostaje…
+
+# pt: Converter {n}
+# tr: Pretvori {n}
+t-f925762b = Pretvori { $n }
+
+# pt: Esta pasta não serve
+# tr: Ova mapa nije prikladna
+t-e602a4b1 = Ova mapa nije prikladna
+
+# pt: Já na pasta com outro nome ou em outro lugar, não serão repetidas: {n}
+# tr: Već u mapi pod drugim imenom ili na drugom mjestu, neće se ponavljati: {n}
+t-0f005313 = Već u mapi pod drugim imenom ili na drugom mjestu, neće se ponavljati: { $n }
+
+# pt: Já tenho
+# tr: Već imam
+t-45adb70b = Već imam
+
+# pt: Já tenho as {n}
+# tr: Već imam svih {n}
+t-811ec5d5 = Već imam svih { $n }
+
+# pt: Lendo as músicas que já estão na pasta: {n} de {t}
+# tr: Čitam glazbu koja je već u mapi: {n} od {t}
+t-55476375 = Čitam glazbu koja je već u mapi: { $n } od { $t }
+
+# pt: Manter em dia
+# tr: Održavaj ažurnim
+t-f61f96b6 = Održavaj ažurnim
+
+# pt: Mudaram fora do app e ficam como estão: {n}
+# tr: Promijenjene izvan aplikacije i ostaju kakve jesu: {n}
+t-c02461e0 = Promijenjene izvan aplikacije i ostaju kakve jesu: { $n }
+
+# pt: Não deu para conferir a pasta
+# tr: Mapu nije moguće provjeriti
+t-e57e1ef2 = Mapu nije moguće provjeriti
+
+# pt: O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+# tr: Što stavite izravno u zbirku također se pretvara samo od sebe kad je računalo slobodno. Što već nedostaje ide preko gumba
+t-68a6c2ff = Što stavite izravno u zbirku također se pretvara samo od sebe kad je računalo slobodno. Što već nedostaje ide preko gumba
+
+# pt: Original
+# tr: Izvorno
+t-a2fe7692 = Izvorno
+
+# pt: Parecida na pasta: {a}
+# tr: Slično u mapi: {a}
+t-8d36ac37 = Slično u mapi: { $a }
+
+# pt: Pode não caber: a conversão para quando o disco estiver quase cheio, e você retoma depois
+# tr: Možda neće stati: pretvorba staje kad je disk gotovo pun, a možete nastaviti kasnije
+t-5c49ce69 = Možda neće stati: pretvorba staje kad je disk gotovo pun, a možete nastaviti kasnije
+
+# pt: Qualidade e capa
+# tr: Kvaliteta i naslovnica
+t-e75af6bd = Kvaliteta i naslovnica
+
+# pt: Receber os pedidos novos
+# tr: Primaj nove zahtjeve
+t-17199506 = Primaj nove zahtjeve
+
+# pt: Refazer com a configuração de agora
+# tr: Ponovi s trenutačnim postavkama
+t-bd577ea8 = Ponovi s trenutačnim postavkama
+
+# pt: Refazer {n}
+# tr: Ponovi {n}
+t-99eb29d2 = Ponovi { $n }
+
+# pt: Refazer {n}…
+# tr: Ponovi {n}…
+t-8b950d22 = Ponovi { $n }…
+
+# pt: Retomar
+# tr: Nastavi
+t-872e8f6f = Nastavi
+
+# pt: Saída {n}
+# tr: Izlaz {n}
+t-c20f0b12 = Izlaz { $n }
+
+# pt: Só entram as que o app gerou com outro formato, qualidade ou capa. Cada uma é trocada quando a nova fica pronta
+# tr: Ulaze samo one koje je aplikacija napravila s drugim formatom, kvalitetom ili omotom. Svaka se zamjenjuje kad je nova spremna
+t-b006921d = Ulaze samo one koje je aplikacija napravila s drugim formatom, kvalitetom ili omotom. Svaka se zamjenjuje kad je nova spremna
+
+# pt: Tirar esta saída (os arquivos ficam)
+# tr: Ukloni ovaj izlaz (datoteke ostaju)
+t-6c5154b0 = Ukloni ovaj izlaz (datoteke ostaju)
+
+# pt: Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+# tr: Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
+t-8f3617d9 = Dodatna mapa, drugi format (npr. sve i u MP3, svira posvuda)
+
+# pt: Vendo o que falta…
+# tr: Provjera što nedostaje…
+t-7f3176dd = Provjera što nedostaje…
+
+# pt: conferindo…
+# tr: provjeravam…
+t-e2d7e66e = provjeravam…
+
+# pt: faixa para converter
+# tr: pjesma za pretvorbu
+t-93fd896a = pjesma za pretvorbu
+
+# pt: faixas para converter
+# tr: pjesme za pretvorbu
+t-bd6b860d = pjesme za pretvorbu
+
+# pt: falta menos de 1 min
+# tr: preostalo manje od 1 min
+t-a54ee4a3 = preostalo manje od 1 min
+
+# pt: faltam {t}
+# tr: preostalo {t}
+t-5d403b2c = preostalo { $t }
+
+# pt: {f} · cerca de {e}
+# tr: {f} · oko {e}
+t-5b2b2ae0 = { $f } · oko { $e }
+
+# pt: {n} de {t}
+# tr: {n} od {t}
+t-24749fe0 = { $n } od { $t }
+
+# pt: Última conversão {q}: {n}
+# tr: Zadnja pretvorba {q}: {n}
+t-53738f25 = Zadnja pretvorba { $q }: { $n }
 
 # pt:  · {a0} na fila
 # tr:  · {a0} u redu
@@ -13033,10 +13337,6 @@ t-effff663 = Spremi na wishlist: sama se povremeno pretražuje
 # tr: Spremite ono što tražite, a ne nalazite: aplikacija sama pretražuje i javlja kad se pojavi. Zvjezdica na otvorenoj pretrazi također sprema.
 t-6cf9cfdf = Spremite ono što tražite, a ne nalazite: aplikacija sama pretražuje i javlja kad se pojavi. Zvjezdica na otvorenoj pretrazi također sprema.
 
-# pt: Ignorado
-# tr: Ignoriran
-t-2dfb5fda = Ignoriran
-
 # pt: Ignorado e banido
 # tr: Ignoriran i blokiran
 t-1d83efce = Ignoriran i blokiran
@@ -13052,6 +13352,10 @@ t-7231e56f = Već preuzeto
 # pt: Já tenho conta
 # tr: Već imam račun
 t-bbc5aec0 = Već imam račun
+
+# pt: Lendo as pastas compartilhadas…
+# tr: Čitanje dijeljenih mapa…
+t-b031d77b = Čitanje dijeljenih mapa…
 
 # pt: Lendo as pastas…
 # tr: Čitanje mapa…
@@ -13217,6 +13521,10 @@ t-d89ef59b = Traženje profila…
 # tr: Ponovno zatraži popis i profil
 t-2fc6573c = Ponovno zatraži popis i profil
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Pitam mrežu: može potrajati do 30 sekundi.
+t-ec4aa2f1 = Pitam mrežu: može potrajati do 30 sekundi.
+
 # pt: Perguntando à rede…
 # tr: Pitanje mreže…
 t-72954b01 = Pitanje mreže…
@@ -13256,10 +13564,6 @@ t-7a12ef5b = Mreža
 # pt: Responder a buscas
 # tr: Odgovaraj na pretrage
 t-9ebbd88d = Odgovaraj na pretrage
-
-# pt: Retomar
-# tr: Nastavi
-t-872e8f6f = Nastavi
 
 # pt: Se ele perguntou sobre o Audiophile, permita. Uma VPN também pode barrar as respostas.
 # tr: Ako je pitao za Audiophile, dopusti. VPN također može blokirati odgovore.
@@ -13316,6 +13620,10 @@ t-2c7a0662 = Pokušajte s drugim nazivom datoteke ili korisnikom.
 # pt: Testar
 # tr: Testiraj
 t-282d443a = Testiraj
+
+# pt: Testar a busca
+# tr: Testiraj pretragu
+t-c5070567 = Testiraj pretragu
 
 # pt: Testar a porta
 # tr: Testiraj port
@@ -14529,6 +14837,10 @@ t-9f4bea12 = Pipeline je pronašao više od jedne verzije
 # tr: Pipeline je isključen: on preuzima glazbu
 t-d360aa58 = Pipeline je isključen: on preuzima glazbu
 
+# pt: A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada.
+# tr: Ponovno dovođenje istog popisa dodaje samo nove pjesme, bez ponavljanja.
+t-ee7e1c66 = Ponovno dovođenje istog popisa dodaje samo nove pjesme, bez ponavljanja.
+
 # pt: Abra o Exportify no navegador
 # tr: Otvori Exportify u pregledniku
 t-2b076fd0 = Otvori Exportify u pregledniku
@@ -14569,6 +14881,10 @@ t-f9de7604 = Pretraživanja pauzirana: Soulseek ne odgovara na tvoja pretraživa
 # tr: Klikni na „{a0}”, prijavi se u Spotify, pa klikni na „{a1}”. S mnogo playlista to može potrajati nekoliko minuta.
 t-21fd3c9b = Klikni na „{ $a0 }”, prijavi se u Spotify, pa klikni na „{ $a1 }”. S mnogo playlista to može potrajati nekoliko minuta.
 
+# pt: Cole o link da playlist
+# tr: Zalijepi poveznicu popisa
+t-d25446e4 = Zalijepi poveznicu popisa
+
 # pt: Comparando com a sua coleção: {a0} de {a1} faixas
 # tr: Uspoređivanje sa zbirkom: {a0} od {a1} pjesama
 t-2f27e5d6 = Uspoređivanje sa zbirkom: { $a0 } od { $a1 } pjesama
@@ -14584,6 +14900,10 @@ t-66306b23 = Izostavi
 # pt: Downloads do Spotify em pausa
 # tr: Spotify preuzimanja pauzirana
 t-e1f37e67 = Spotify preuzimanja pauzirana
+
+# pt: Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos.
+# tr: Mora biti javna ili nepopisana. Rade poveznice s YouTubea i YouTube Musica. Za više njih zalijepi sve poveznice zajedno.
+t-75023f97 = Mora biti javna ili nepopisana. Rade poveznice s YouTubea i YouTube Musica. Za više njih zalijepi sve poveznice zajedno.
 
 # pt: Entra marcado como vindo do Spotify e não vai para o Last.fm
 # tr: Označeno kao da dolazi iz Spotifyja i ne šalje se na Last.fm
@@ -14605,6 +14925,10 @@ t-909ea399 = Čeka se datoteka u mapi Preuzimanja…
 # tr: Čeka se {a0} iz Spotifyja
 t-07acb5d4 = Čeka se { $a0 } iz Spotifyja
 
+# pt: Esta playlist pode ter mais de {a0} músicas
+# tr: Ovaj popis može imati više od {a0} pjesama
+t-cc5df25e = Ovaj popis može imati više od { $a0 } pjesama
+
 # pt: Exporte tudo
 # tr: Izvezi sve
 t-d568f618 = Izvezi sve
@@ -14621,13 +14945,29 @@ t-7e1ecc45 = Još oko { $a0 } dana
 # tr: Već imaš datoteku? Ispusti je ovdje
 t-e8e50cbd = Već imaš datoteku? Ispusti je ovdje
 
+# pt: Lendo a lista de músicas da playlist
+# tr: Čitam popis pjesama s liste
+t-bdb58910 = Čitam popis pjesama s liste
+
+# pt: Lendo a playlist do YouTube
+# tr: Čitam YouTube popis pjesama
+t-bfb69440 = Čitam YouTube popis pjesama
+
 # pt: Lendo o que veio do Spotify
 # tr: Čita se što je stiglo iz Spotifyja
 t-7346d141 = Čita se što je stiglo iz Spotifyja
 
+# pt: Ler a playlist
+# tr: Pročitaj popis
+t-87a76c7f = Pročitaj popis
+
 # pt: Leva cerca de {a0} dias. Dá para pausar quando quiser.
 # tr: Traje oko {a0} dana. Možeš pauzirati kad god želiš.
 t-620ad507 = Traje oko { $a0 } dana. Možeš pauzirati kad god želiš.
+
+# pt: Mais {a0} aparecem conforme você responde
+# tr: Još {a0} pojavit će se dok odgovaraš
+t-901473de = Još { $a0 } pojavit će se dok odgovaraš
 
 # pt: Marque pelo menos uma linha
 # tr: Označi barem jedan redak
@@ -14661,6 +15001,10 @@ t-77ffcf9a = Na Soulseeku se mijenja tko je na vezi: pokušat ću ponovno sam za
 # tr: Nije pronađeno: {a0}
 t-b888b940 = Nije pronađeno: { $a0 }
 
+# pt: O Audiophile lê os nomes da playlist e nunca baixa o áudio do YouTube. O que faltar é pedido pela Esteira, como qualquer pedido.
+# tr: Audiophile čita samo imena s popisa i nikad ne preuzima zvuk s YouTubea. Što nedostaje traži se kroz Pipeline, kao i svaki zahtjev.
+t-c333e59e = Audiophile čita samo imena s popisa i nikad ne preuzima zvuk s YouTubea. Što nedostaje traži se kroz Pipeline, kao i svaki zahtjev.
+
 # pt: O Exportify troca o nome das playlists por minúsculas. Depois você pode renomear.
 # tr: Exportify pretvara nazive playlista u mala slova. Kasnije ih možeš preimenovati.
 t-f7902a31 = Exportify pretvara nazive playlista u mala slova. Kasnije ih možeš preimenovati.
@@ -14669,13 +15013,25 @@ t-f7902a31 = Exportify pretvara nazive playlista u mala slova. Kasnije ih može�
 # tr: Datoteka se sama prepoznaje čim preuzimanje završi.
 t-591b7aed = Datoteka se sama prepoznaje čim preuzimanje završi.
 
+# pt: O artista e a música saem do título de cada vídeo. Quando não dá para ter certeza, a música vai para você conferir antes de entrar.
+# tr: Izvođač i pjesma uzimaju se iz naslova svakog videa. Kad nije sigurno, pjesma ide tebi na provjeru prije dodavanja.
+t-47d793a3 = Izvođač i pjesma uzimaju se iz naslova svakog videa. Kad nije sigurno, pjesma ide tebi na provjeru prije dodavanja.
+
 # pt: O limite de hoje acabou. Amanhã continua sozinho.
 # tr: Dnevni limit je potrošen. Sutra se nastavlja sam.
 t-9e9b6c04 = Dnevni limit je potrošen. Sutra se nastavlja sam.
 
+# pt: O link do Spotify mostra só as {a0} primeiras de “{a1}”. Para ter a playlist inteira, traga do Spotify pelo Exportify: ela é criada aqui com todas as músicas.
+# tr: Spotify poveznica prikazuje samo prvih {a0} iz „{a1}“. Za cijeli popis dovedi ga sa Spotifyja preko Exportifyja: ovdje će se stvoriti sa svim pjesmama.
+t-7e239baa = Spotify poveznica prikazuje samo prvih { $a0 } iz „{ $a1 }“. Za cijeli popis dovedi ga sa Spotifyja preko Exportifyja: ovdje će se stvoriti sa svim pjesmama.
+
 # pt: O que você já ouviu → Histórico
 # tr: Što si već slušao → Povijest
 t-df66952f = Što si već slušao → Povijest
+
+# pt: Os nomes saíram do título de cada vídeo. O que ficou em dúvida você confere depois, no andamento.
+# tr: Imena su uzeta iz naslova svakog videa. Što je sumnjivo, možeš provjeriti kasnije, u napretku.
+t-c5300816 = Imena su uzeta iz naslova svakog videa. Što je sumnjivo, možeš provjeriti kasnije, u napretku.
 
 # pt: Para conferir
 # tr: Za provjeru
@@ -14697,9 +15053,25 @@ t-f77a20f6 = Zatraženo
 # tr: Zatraži od Spotifyja
 t-c7dc985d = Zatraži od Spotifyja
 
+# pt: Pedir só as {a0}
+# tr: Traži samo {a0}
+t-712077d1 = Traži samo { $a0 }
+
 # pt: Pela Esteira, com as curtidas primeiro
 # tr: Preko Pipelinea, omiljene pjesme prvo
 t-cc67b7c5 = Preko Pipelinea, omiljene pjesme prvo
+
+# pt: Pela Esteira, na ordem da playlist
+# tr: Kroz Pipeline, redom s popisa
+t-2cb407b1 = Kroz Pipeline, redom s popisa
+
+# pt: Playlist {a0} de {a1}
+# tr: Playlista {a0} od {a1}
+t-2638a7c5 = Playlista { $a0 } od { $a1 }
+
+# pt: Por aqui, só as {a0} primeiras de “{a1}” viram pedidos. Para ter a playlist inteira, traga do YouTube: ela é criada aqui e se completa conforme as músicas chegam.
+# tr: Ovdje samo prvih {a0} iz „{a1}“ postaju zahtjevi. Za cijeli popis dovedi ga s YouTubea: ovdje se stvara i nadopunjuje kako pjesme stižu.
+t-697f7b2f = Ovdje samo prvih { $a0 } iz „{ $a1 }“ postaju zahtjevi. Za cijeli popis dovedi ga s YouTubea: ovdje se stvara i nadopunjuje kako pjesme stižu.
 
 # pt: Pouco espaço no disco: libere um pouco para continuar
 # tr: Malo prostora na disku: oslobodi nešto da nastaviš
@@ -14717,9 +15089,17 @@ t-c0ffc7df = Radi s .zip ili .csv iz Exportifyja i .zip koji šalje sam Spotify
 # tr: Tvoje omiljene pjesme, playliste i spremljeni albumi dolaze ovamo. Ono što već imaš odmah se unosi.
 t-7d5754cd = Tvoje omiljene pjesme, playliste i spremljeni albumi dolaze ovamo. Ono što već imaš odmah se unosi.
 
+# pt: Só a lista de músicas
+# tr: Samo popis pjesama
+t-08cbb52e = Samo popis pjesama
+
 # pt: Só as curtidas
 # tr: Samo omiljene
 t-8946065b = Samo omiljene
+
+# pt: Trazer de novo atualiza
+# tr: Ponovno dovođenje ažurira
+t-dd8fdb27 = Ponovno dovođenje ažurira
 
 # pt: Trazer de novo só acrescenta o que é novo. O que você mudou aqui fica.
 # tr: Ponovni uvoz dodaje samo novo. Ono što si promijenio ovdje ostaje.
@@ -14737,13 +15117,17 @@ t-d876f02c = Uvezi u Audiophile
 # tr: Sve stane u jedan dan
 t-6b04beb9 = Sve stane u jedan dan
 
+# pt: Títulos de vídeo são bagunçados
+# tr: Naslovi videa su neuredni
+t-ef83f487 = Naslovi videa su neuredni
+
 # pt: Uma busca a cada {n} min, devagar de propósito para a sua conta do Soulseek não ser bloqueada: {tempo} para o resto.
 # tr: Jedno pretraživanje svakih {n} min, namjerno sporo da tvoj Soulseek račun ne bi bio blokiran: {tempo} za ostatak.
 t-c6e071ac = Jedno pretraživanje svakih { $n } min, namjerno sporo da tvoj Soulseek račun ne bi bio blokiran: { $tempo } za ostatak.
 
-# pt: Ver as playlists
-# tr: Pogledaj playliste
-t-4b67b3c9 = Pogledaj playliste
+# pt: Uma playlist do YouTube ou do YouTube Music vem para cá. O que você já tem entra na hora, e o resto vem pela Esteira.
+# tr: YouTube ili YouTube Music popis dolazi ovamo. Ono što već imaš ulazi odmah, a ostatak dolazi kroz Pipeline.
+t-5255694c = YouTube ili YouTube Music popis dolazi ovamo. Ono što već imaš ulazi odmah, a ostatak dolazi kroz Pipeline.
 
 # pt: Voltar ao andamento
 # tr: Natrag na napredak
@@ -15029,17 +15413,257 @@ t-8a7aa373 = Natrag (Alt ←)
 # tr: {rotulo} (Ctrl {a0})
 t-f6193259 = { $rotulo } (Ctrl { $a0 })
 
-# pt: Arquivo danificado
-# tr: Oštećena datoteka
-t-85dc69e2 = Oštećena datoteka
+# pt:  · fora da rodada: {q}
+# tr:  · izvan kruga: {q}
+t-f81c1a19 = {""} · izvan kruga: { $q }
+
+# pt:  · sem plugin para: {q}
+# tr:  · nema dodatka za: {q}
+t-c1ffeb3d = {""} · nema dodatka za: { $q }
+
+# pt:  · {n} aplicados sozinhos
+# tr:  · {n} primijenjeno samostalno
+t-37235977 = {""} · { $n } primijenjeno samostalno
+
+# pt:  · {n} já verificadas
+# tr:  · {n} već provjereno
+t-447c0061 = {""} · { $n } već provjereno
+
+# pt: (vazio)
+# tr: (prazno)
+t-ee093fd3 = (prazno)
+
+# pt: Aceitar
+# tr: Prihvati
+t-939b2c3a = Prihvati
+
+# pt: Aceitar a faixa toda
+# tr: Prihvati cijelu skladbu
+t-6bfca34c = Prihvati cijelu skladbu
+
+# pt: Aceitar todas
+# tr: Prihvati sve
+t-b32e8ffd = Prihvati sve
+
+# pt: Ainda não verificou. A primeira vez leva um tempo, no ritmo dos plugins; depois, só o que mudou.
+# tr: Još nije provjereno. Prvi put traje neko vrijeme, tempom dodataka; poslije samo ono što se promijenilo.
+t-bd0f27eb = Još nije provjereno. Prvi put traje neko vrijeme, tempom dodataka; poslije samo ono što se promijenilo.
+
+# pt: Automático ou só sugerir
+# tr: Automatski ili samo predlaži
+t-2017793e = Automatski ili samo predlaži
+
+# pt: Dados ({n})
+# tr: Podaci ({n})
+t-f0d4f2ab = Podaci ({ $n })
+
+# pt: Desfeita
+# tr: Poništeno
+t-f0e591c6 = Poništeno
+
+# pt: Esperando a vez: os plugins estão baixando pela esteira
+# tr: Čeka red: dodaci preuzimaju putem toka
+t-c9c2d406 = Čeka red: dodaci preuzimaju putem toka
+
+# pt: Faixas sem letra ou sem tempos procuram uma sincronizada. Instrumental está ok.
+# tr: Skladbe bez teksta ili vremenskih oznaka traže sinkronizirani. Instrumentalna je u redu.
+t-df2ac9d6 = Skladbe bez teksta ili vremenskih oznaka traže sinkronizirani. Instrumentalna je u redu.
+
+# pt: Ignorar todas
+# tr: Zanemari sve
+t-b9df0180 = Zanemari sve
+
+# pt: Letras ({n})
+# tr: Tekstovi ({n})
+t-593f5c0b = Tekstovi ({ $n })
+
+# pt: Ligue ao menos uma das verificações abaixo
+# tr: Uključite barem jednu od provjera ispod
+t-58980e79 = Uključite barem jednu od provjera ispod
+
+# pt: Nada para revisar
+# tr: Nema što pregledati
+t-fb362039 = Nema što pregledati
+
+# pt: Nunca mais sugerir
+# tr: Više nikad ne predlaži
+t-d6a03799 = Više nikad ne predlaži
+
+# pt: Não é instrumental
+# tr: Nije instrumentalna
+t-9467e3e4 = Nije instrumentalna
+
+# pt: Os resultados aparecem aqui assim que os plugins responderem.
+# tr: Rezultati će se pojaviti ovdje čim dodaci odgovore.
+t-a94d52d9 = Rezultati će se pojaviti ovdje čim dodaci odgovore.
+
+# pt: PC parado: depois de {n} min sem uso, só na tomada.
+# tr: Računalo miruje: nakon {n} min bez korištenja, samo na struji.
+t-3d55bbba = Računalo miruje: nakon { $n } min bez korištenja, samo na struji.
+
+# pt: Pausada
+# tr: Pauzirano
+t-b665dc9a = Pauzirano
+
+# pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
+# tr: Kad provjera nađe nešto bolje, pojavit će se ovdje da odlučite.
+t-3a3bbc15 = Kad provjera nađe nešto bolje, pojavit će se ovdje da odlučite.
+
+# pt: Respeita o ritmo dos plugins e espera a vez quando a esteira está baixando por eles.
+# tr: Poštuje ritam dodataka i čeka red kad tok preuzima preko njih.
+t-494e6525 = Poštuje ritam dodataka i čeka red kad tok preuzima preko njih.
+
+# pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
+# tr: Bez gubitka pobjeđuje s gubitkom; zatim više bitova i brzina uzorkovanja; zatim isti master. Stara verzija ide u _substituidos, a zamjena se može poništiti.
+t-759b53ca = Bez gubitka pobjeđuje s gubitkom; zatim više bitova i brzina uzorkovanja; zatim isti master. Stara verzija ide u _substituidos, a zamjena se može poništiti.
+
+# pt: Simples
+# tr: Jednostavno
+t-0e010f84 = Jednostavno
+
+# pt: Só sugerir
+# tr: Samo predlaži
+t-4616fa79 = Samo predlaži
+
+# pt: Todas ({n})
+# tr: Sve ({n})
+t-60669aa3 = Sve ({ $n })
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo.
+# tr: Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje.
+t-888cf00c = Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje.
+
+# pt: Título, artista, álbum, ano, número, gênero e capa, campo a campo. O modo automático só grava com "Gravar as estrelas nos arquivos" ligado em Configurações.
+# tr: Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje. Automatski način zapisuje samo uz uključeno „Upiši ocjene u datoteke” u postavkama.
+t-3aa673cc = Naslov, izvođač, album, godina, broj, žanr i naslovnica, polje po polje. Automatski način zapisuje samo uz uključeno „Upiši ocjene u datoteke” u postavkama.
+
+# pt: Uma hora antes
+# tr: Sat vremena prije
+t-1a8a2017 = Sat vremena prije
+
+# pt: Uma hora depois
+# tr: Sat vremena poslije
+t-29038754 = Sat vremena poslije
+
+# pt: Verificando {a0} de {a1} · {a2} achado(s)
+# tr: Provjera {a0} od {a1} · pronađeno: {a2}
+t-f62023ff = Provjera { $a0 } od { $a1 } · pronađeno: { $a2 }
+
+# pt: Verificar agora
+# tr: Provjeri sada
+t-78a53566 = Provjeri sada
+
+# pt: Verificar sozinho
+# tr: Provjeri sam
+t-758ea804 = Provjeri sam
+
+# pt: Verificar tudo de novo
+# tr: Provjeri sve ponovno
+t-bf0de00d = Provjeri sve ponovno
+
+# pt: Versões ({n})
+# tr: Verzije ({n})
+t-2426bbe0 = Verzije ({ $n })
+
+# pt: Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar.
+# tr: Bolje verzije, podaci i tekstovi, pitajući samo vaše dodatke. Ništa se ne mijenja dok ne prihvatite.
+t-adf32d74 = Bolje verzije, podaci i tekstovi, pitajući samo vaše dodatke. Ništa se ne mijenja dok ne prihvatite.
+
+# pt: Voltar a sugerir as {n} recusadas
+# tr: Ponovno predlaži {n} odbijenih
+t-9901d7ba = Ponovno predlaži { $n } odbijenih
+
+# pt: a partir das {h}:00
+# tr: od {h}:00
+t-7ec34122 = od { $h }:00
+
+# pt: cancelada
+# tr: otkazano
+t-e550f2ad = otkazano
+
+# pt: falta cerca de {t}
+# tr: preostalo oko {t}
+t-74665c12 = preostalo oko { $t }
+
+# pt: fora da rodada: {q}
+# tr: izvan kruga: {q}
+t-d4f8e79a = izvan kruga: { $q }
+
+# pt: lento: {q}
+# tr: sporo: {q}
+t-be179e76 = sporo: { $q }
+
+# pt: {nome}: instrumental
+# tr: {nome}: instrumentalna
+t-54c08b3c = { $nome }: instrumentalna
+
+# pt: {n} já verificadas
+# tr: {n} već provjereno
+t-9f5cb5ba = { $n } već provjereno
+
+# pt: {n} por minuto
+# tr: {n} u minuti
+t-6fa6f07c = { $n } u minuti
+
+# pt: {plugin} · álbum {album}
+# tr: {plugin} · album {album}
+t-fa0ce0b2 = { $plugin } · album { $album }
+
+# pt: É instrumental
+# tr: Instrumentalna je
+t-652bb0e3 = Instrumentalna je
+
+# pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
+# tr: Zadnja: {quando} · {a0} · verzija: {a1}, s podacima: {a2}, tekstova: {a3} · instrumentalnih u redu: {a4}
+t-95a6ee6c = Zadnja: { $quando } · { $a0 } · verzija: { $a1 }, s podacima: { $a2 }, tekstova: { $a3 } · instrumentalnih u redu: { $a4 }
 
 # pt: Arquivo íntegro
 # tr: Ispravna datoteka
 t-bb6ceb89 = Ispravna datoteka
 
+# pt: Buscar à mão
+# tr: Traži ručno
+t-22ac79f2 = Traži ručno
+
+# pt: Coleção conferida
+# tr: Zbirka provjerena
+t-3e7eca8e = Zbirka provjerena
+
+# pt: Com problema
+# tr: S problemom
+t-e5702288 = S problemom
+
+# pt: Conferir as novas sozinho
+# tr: Automatski provjeravaj nove
+t-671a5dc4 = Automatski provjeravaj nove
+
+# pt: Conferir se é sem perda de verdade
+# tr: Provjeri je li doista bez gubitaka
+t-c06be522 = Provjeri je li doista bez gubitaka
+
+# pt: Conferência parada
+# tr: Provjera pauzirana
+t-4491e829 = Provjera pauzirana
+
+# pt: Contando o que já foi conferido…
+# tr: Brojim što je već provjereno…
+t-0e32bd66 = Brojim što je već provjereno…
+
+# pt: Copiar a lista
+# tr: Kopiraj popis
+t-1e0d9697 = Kopiraj popis
+
 # pt: Desenhando o espectro…
 # tr: Crtanje spektra…
 t-007123be = Crtanje spektra…
+
+# pt: Desmarcar
+# tr: Odznači
+t-eb52cf3d = Odznači
+
+# pt: Desmarcar todos
+# tr: Odznači sve
+t-1a62c54c = Odznači sve
 
 # pt: Diz ter {b} bits, mas só usa {u}
 # tr: Navodi {b} bita, a koristi samo {u}
@@ -15049,9 +15673,21 @@ t-98952983 = Navodi { $b } bita, a koristi samo { $u }
 # tr: Odaberi datoteke
 t-02705940 = Odaberi datoteke
 
+# pt: Escolher pasta
+# tr: Odaberi mapu
+t-fc6f2773 = Odaberi mapu
+
 # pt: Este formato já é com perdas: o corte nos agudos é normal nele.
 # tr: Ovaj format već ima gubitke: rez u visokim tonovima kod njega je normalan.
 t-55d52d5a = Ovaj format već ima gubitke: rez u visokim tonovima kod njega je normalan.
+
+# pt: Está bom, não avisar de novo
+# tr: U redu je, ne upozoravaj više
+t-029be921 = U redu je, ne upozoravaj više
+
+# pt: Estão bons, não avisar de novo
+# tr: U redu su, ne upozoravaj više
+t-7dbab81c = U redu su, ne upozoravaj više
 
 # pt: Integridade não conferida
 # tr: Ispravnost nije provjerena
@@ -15061,33 +15697,121 @@ t-5f1b4a07 = Ispravnost nije provjerena
 # tr: Čitanje cijele datoteke…
 t-0c46b52d = Čitanje cijele datoteke…
 
+# pt: Marcados como bons
+# tr: Označeno kao dobro
+t-4c54eb85 = Označeno kao dobro
+
+# pt: Marcar
+# tr: Označi
+t-047f1f6b = Označi
+
+# pt: Marcar todos
+# tr: Označi sve
+t-1e1c83ae = Označi sve
+
+# pt: Minha coleção
+# tr: Moja zbirka
+t-782c3b22 = Moja zbirka
+
+# pt: Nenhum FLAC falso
+# tr: Nema lažnih FLAC-ova
+t-f091dd7b = Nema lažnih FLAC-ova
+
+# pt: Nenhum arquivo com problema
+# tr: Nema datoteka s problemima
+t-7351cea8 = Nema datoteka s problemima
+
+# pt: Nenhum arquivo marcado como bom
+# tr: Nijedna datoteka nije označena kao dobra
+t-3e52157e = Nijedna datoteka nije označena kao dobra
+
+# pt: Nenhum problema até agora
+# tr: Zasad nema problema
+t-eaf5ba1f = Zasad nema problema
+
+# pt: Nenhum suspeito
+# tr: Nema sumnjivih
+t-c92f1b24 = Nema sumnjivih
+
 # pt: Não deu para desenhar o espectro: {e}
 # tr: Nije moguće nacrtati spektar: {e}
 t-ce5ddd57 = Nije moguće nacrtati spektar: { $e }
+
+# pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+# tr: Sve što od sada uđe u zbirku provjerit će se kad je računalo slobodno
+t-81a9a8c6 = Sve što od sada uđe u zbirku provjerit će se kad je računalo slobodno
+
+# pt: Olha o espectro de cada FLAC, WAV ou AIFF da coleção atrás de MP3 convertido. Dá para parar e continuar depois
+# tr: Gleda spektar svakog FLAC-a, WAV-a ili AIFF-a u zbirci tražeći pretvorene MP3-e. Možeš stati i nastaviti kasnije
+t-28d260ba = Gleda spektar svakog FLAC-a, WAV-a ili AIFF-a u zbirci tražeći pretvorene MP3-e. Možeš stati i nastaviti kasnije
+
+# pt: Pedido: ver na Esteira
+# tr: Zatraženo: pogledaj u Pipelineu
+t-4b321e1b = Zatraženo: pogledaj u Pipelineu
+
+# pt: Pedir versão melhor
+# tr: Zatraži bolju verziju
+t-380f4f0f = Zatraži bolju verziju
+
+# pt: Pedir versão melhor dos FLAC falsos ({n})
+# tr: Zatraži bolje verzije lažnih FLAC-ova ({n})
+t-f46c5502 = Zatraži bolje verzije lažnih FLAC-ova ({ $n })
+
+# pt: Pedir versão melhor dos marcados ({n})
+# tr: Zatraži bolje verzije označenih ({n})
+t-d33590e2 = Zatraži bolje verzije označenih ({ $n })
 
 # pt: Solte músicas ou uma pasta aqui
 # tr: Ispusti pjesme ili mapu ovdje
 t-c85ff353 = Ispusti pjesme ili mapu ovdje
 
+# pt: Suspeitos
+# tr: Sumnjivi
+t-afbd8e1e = Sumnjivi
+
 # pt: Um MP3 convertido para FLAC perde os agudos, e isso aparece no espectro como um corte reto no alto. O Verificador desenha a faixa inteira e diz o que achou.
 # tr: MP3 pretvoren u FLAC gubi visoke tonove, što se u spektru vidi kao ravan rez pri vrhu. Provjera crta cijelu pjesmu i kaže što je našla.
 t-ba3947c0 = MP3 pretvoren u FLAC gubi visoke tonove, što se u spektru vidi kao ravan rez pri vrhu. Provjera crta cijelu pjesmu i kaže što je našla.
 
-# pt: Veja se um arquivo é sem perdas de verdade, de qualquer pasta. Nada é alterado.
-# tr: Provjeri je li datoteka stvarno bez gubitaka, iz bilo koje mape. Ništa se ne mijenja.
-t-f578d36a = Provjeri je li datoteka stvarno bez gubitaka, iz bilo koje mape. Ništa se ne mijenja.
+# pt: Veja se as músicas são sem perdas de verdade. Conferir não altera nada.
+# tr: Provjeri jesu li tvoje pjesme zaista bez gubitaka. Provjera ništa ne mijenja.
+t-5670a20e = Provjeri jesu li tvoje pjesme zaista bez gubitaka. Provjera ništa ne mijenja.
+
+# pt: Ver o espectro dos suspeitos
+# tr: Pogledaj spektar sumnjivih
+t-3518257d = Pogledaj spektar sumnjivih
+
+# pt: Você disse que está bom: não avisa de novo
+# tr: Po tebi je u redu: neću više upozoravati
+t-96d0b70d = Po tebi je u redu: neću više upozoravati
+
+# pt: Voltar a avisar
+# tr: Upozoravaj ponovno
+t-d33d004a = Upozoravaj ponovno
+
+# pt: está bom para você
+# tr: u redu za tebe
+t-f6d50bd0 = u redu za tebe
+
+# pt: nenhum problema
+# tr: nema problema
+t-6b3116b2 = nema problema
+
+# pt: por conferir: {n}
+# tr: za provjeru: {n}
+t-ebd5621e = za provjeru: { $n }
+
+# pt: {a0} de {a1} conferidas
+# tr: {a0} od {a1} provjereno
+t-f214b747 = { $a0 } od { $a1 } provjereno
 
 # pt: {a0} de {a1} conferidos
 # tr: Provjereno {a0} od {a1}
 t-f205acbd = Provjereno { $a0 } od { $a1 }
 
-# pt: {a0} · nenhum problema
-# tr: {a0} · bez problema
-t-6d3b79b8 = { $a0 } · bez problema
-
-# pt: {a0} · {a1} com problema
-# tr: {a0} · s problemom: {a1}
-t-1f77eef2 = { $a0 } · s problemom: { $a1 }
+# pt: {n} com problema
+# tr: {n} s problemima
+t-fd8458cc = { $n } s problemima
 
 # pt: Barras
 # tr: Stupci
@@ -15121,33 +15845,45 @@ t-50a754e7 = Pronađen sinkronizirani tekst
 # tr: Kolekcija izvezena: {a0}
 t-5cef719a = Kolekcija izvezena: { $a0 }
 
+# pt: Desfeito: está como antes
+# tr: Poništeno: sve je kao prije
+t-bf6e6215 = Poništeno: sve je kao prije
+
 # pt: Esta faixa já tem letra sincronizada
 # tr: Ova pjesma već ima sinkronizirani tekst
 t-9252cb58 = Ova pjesma već ima sinkronizirani tekst
 
-# pt: Ficar com esta
-# tr: Zadrži ovu
-t-09a0e066 = Zadrži ovu
+# pt: Ficar com a sugerida em {a0}?
+# tr: Zadržati predloženu za {a0}?
+t-98c1bc44 = Zadržati predloženu za { $a0 }?
 
-# pt: Ficar só com a versão {a0}?
-# tr: Zadržati samo verziju {a0}?
-t-34674dee = Zadržati samo verziju { $a0 }?
+# pt: Ficar com as sugeridas
+# tr: Zadrži predložene
+t-c056db7e = Zadrži predložene
 
 # pt: Letra gravada no arquivo
 # tr: Tekst zapisan u datoteku
 t-a21a888f = Tekst zapisan u datoteku
 
-# pt: Nada foi tirado: {e}
-# tr: Ništa nije uklonjeno: {e}
-t-cf4ebb45 = Ništa nije uklonjeno: { $e }
-
 # pt: Nenhuma letra melhor nos plugins nem no LRCLIB
 # tr: Nema boljeg teksta u dodacima ni na LRCLIB-u
 t-673e466d = Nema boljeg teksta u dodacima ni na LRCLIB-u
 
+# pt: Não deu para desfazer tudo: {e}
+# tr: Nije moguće poništiti sve: {e}
+t-732ae1d5 = Nije moguće poništiti sve: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Nije moguće spremiti: {e}
+t-7335f9fb = Nije moguće spremiti: { $e }
+
 # pt: Não há letra baixada para esta faixa
 # tr: Nema preuzetog teksta za ovu pjesmu
 t-de535dca = Nema preuzetog teksta za ovu pjesmu
+
+# pt: O grupo voltou para a lista
+# tr: Grupa je vraćena na popis
+t-3703cb28 = Grupa je vraćena na popis
 
 # pt: Procurando a letra…
 # tr: Traženje stihova…
@@ -15157,13 +15893,37 @@ t-47deaabd = Traženje stihova…
 # tr: Traženje boljeg teksta…
 t-32f05c5c = Traženje boljeg teksta…
 
-# pt: Vai para a lixeira do app: {lista}. A nota e o amei passam para a que fica, e as playlists são atualizadas.
-# tr: Ide u koš aplikacije: {lista}. Ocjena i oznaka sviđanja prelaze na onu koja ostaje, a playliste se ažuriraju.
-t-22a5d88b = Ide u koš aplikacije: { $lista }. Ocjena i oznaka sviđanja prelaze na onu koja ostaje, a playliste se ažuriraju.
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: zadržana verzija {a0}, {a1} u smeću aplikacije
+t-101f4543 = zadržana verzija { $a0 }, { $a1 } u smeću aplikacije
 
-# pt: {a0} na lixeira do app
-# tr: {a0} u košu aplikacije
-t-9292b5ed = { $a0 } u košu aplikacije
+# pt: guardado como “não são repetidas”
+# tr: spremljeno kao „nisu duplikati“
+t-1336fc19 = spremljeno kao „nisu duplikati“
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) idu u smeće aplikacije, koje se prazni nakon 30 dana. Ocjene, oznake sviđanja i playliste prelaze na onu koja ostaje. Sve možeš poništiti odjednom.
+t-ffeb1c01 = { $a0 } ({ $a1 }) idu u smeće aplikacije, koje se prazni nakon 30 dana. Ocjene, oznake sviđanja i playliste prelaze na onu koja ostaje. Sve možeš poništiti odjednom.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} riješeno, {a1} ostaje na popisu. {e}
+t-9a393143 = { $a0 } riješeno, { $a1 } ostaje na popisu. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} riješeno, {a1} u smeću aplikacije
+t-c09bf3ff = { $a0 } riješeno, { $a1 } u smeću aplikacije
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: ništa nije uklonjeno, {e}
+t-9d653f32 = { $titulo }: ništa nije uklonjeno, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: više se ne prikazuje kao duplikat
+t-7301ab8a = { $titulo }: više se ne prikazuje kao duplikat
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Pretvorba otkazana. Ono što je već pretvoreno ostaje u mapi
+t-2926151e = Pretvorba otkazana. Ono što je već pretvoreno ostaje u mapi
 
 # pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
 # tr: Ključ i tajna imaju po 32 slova i brojeva. Kopirajte oba sa stranice API-ja.
@@ -15633,6 +16393,10 @@ t-444024d0 = Korisničko ime ima do 30 znakova, bez razmaka na krajevima.
 # tr: Što uvijek tražiti (npr. miles davis kind of blue)
 t-6d21d0a7 = Što uvijek tražiti (npr. miles davis kind of blue)
 
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
+t-ff18263a = Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
+
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Poslužitelj nije potvrdio račun {usuario}: odjavi se pa se ponovno prijavi ili odaberi drugi naziv
 t-1d5b146e = Poslužitelj nije potvrdio račun { $usuario }: odjavi se pa se ponovno prijavi ili odaberi drugi naziv
@@ -16081,9 +16845,29 @@ t-8724036a = { $u } je izgubio pristup sobi
 # tr: pozor
 t-abed719c = pozor
 
+# pt: Baixar {n}?
+# tr: Preuzeti {n}?
+t-9451f10f = Preuzeti { $n }?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Svako pitanje dobiva prvu sličnu skladbu iz tvoje kolekcije. Kasnije možeš poništiti.
+t-0d6da09c = Svako pitanje dobiva prvu sličnu skladbu iz tvoje kolekcije. Kasnije možeš poništiti.
+
+# pt: De volta às dúvidas
+# tr: Natrag na pitanja
+t-d415e490 = Natrag na pitanja
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Nijedna od sličnih ne odgovara i sve idu u red za preuzimanje. Kasnije možeš poništiti.
+t-257217d8 = Nijedna od sličnih ne odgovara i sve idu u red za preuzimanje. Kasnije možeš poništiti.
+
 # pt: Não consegui trazer do Spotify: {e}
 # tr: Nisam mogao uvesti iz Spotifyja: {e}
 t-762b1e47 = Nisam mogao uvesti iz Spotifyja: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Nisam mogao dovesti s YouTubea: {e}
+t-23c38e9a = Nisam mogao dovesti s YouTubea: { $e }
 
 # pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
 # tr: Ne prepoznajem ovu datoteku. Odgovara .zip ili .csv iz Exportifyja ili .zip koji šalje Spotify.
@@ -16093,18 +16877,110 @@ t-f0d4c503 = Ne prepoznajem ovu datoteku. Odgovara .zip ili .csv iz Exportifyja 
 # tr: Gotovo: što si označio već je ovdje.
 t-0e1d78cf = Gotovo: što si označio već je ovdje.
 
+# pt: dúvida
+# tr: pitanje
+t-d490698c = pitanje
+
+# pt: dúvidas
+# tr: pitanja
+t-9e56dc6d = pitanja
+
 # pt: o arquivo é grande demais
 # tr: datoteka je prevelika
 t-a69ec6bd = datoteka je prevelika
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} riješeno odjednom
+t-6b48778d = { $a0 } riješeno odjednom
+
+# pt: “{nome}” ficou de fora
+# tr: „{nome}“ je izostavljen
+t-dccb54d2 = „{ $nome }“ je izostavljen
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: „{nome}“ ide u red za preuzimanje
+t-e63114c0 = „{ $nome }“ ide u red za preuzimanje
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: „{nome}“: uparen s onom iz kolekcije
+t-9ad13813 = „{ $nome }“: uparen s onom iz kolekcije
 
 # pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
 # tr: tokens.toml paketa teme nije učitan ({e}); koristi se zadani.
 t-f936d01c = tokens.toml paketa teme nije učitan ({ $e }); koristi se zadani.
 
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Odznačeno: sljedeća provjera tražit će tekst
+t-aeb803a7 = Odznačeno: sljedeća provjera tražit će tekst
+
+# pt: Ignorado
+# tr: Ignoriran
+t-2dfb5fda = Ignoriran
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Označeno kao instrumentalna: bez teksta je u redu
+t-7a75db77 = Označeno kao instrumentalna: bez teksta je u redu
+
+# pt: Não vou sugerir isto de novo
+# tr: Neću ovo više predlagati
+t-dbacb059 = Neću ovo više predlagati
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Provjera otkazana: {n} rezultata
+t-b9243392 = Provjera otkazana: { $n } rezultata
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Provjera završena: nema što poboljšati
+t-e6796faf = Provjera završena: nema što poboljšati
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Provjera završena: {n} rezultata za pregled
+t-72e74ebd = Provjera završena: { $n } rezultata za pregled
+
+# pt: {n} aceito(s)
+# tr: prihvaćeno: {n}
+t-75ee6082 = prihvaćeno: { $n }
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: prihvaćeno {n}, nije {f}: {e}
+t-cab0d37c = prihvaćeno { $n }, nije { $f }: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: zaboravljenih odbijanja: {n}
+t-f229f796 = zaboravljenih odbijanja: { $n }
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: Zanemareno rezultata: {n}
+t-1fca34b3 = Zanemareno rezultata: { $n }
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} rezultata se više neće vratiti
+t-65f35d7a = { $n } rezultata se više neće vratiti
+
+# pt: Conferidas {a0}: todas sem perda de verdade
+# tr: Provjereno {a0}: sve doista bez gubitaka
+t-581998d4 = Provjereno { $a0 }: sve doista bez gubitaka
+
+# pt: Conferidas {a0}: {a1} FLAC falsos e {a2} suspeitos
+# tr: Provjereno {a0}: lažni FLAC {a1}, sumnjivi {a2}
+t-1caa78dd = Provjereno { $a0 }: lažni FLAC { $a1 }, sumnjivi { $a2 }
+
 # pt: Nenhum arquivo de música aí
 # tr: Ondje nema glazbenih datoteka
 t-42cd2d0b = Ondje nema glazbenih datoteka
 
+# pt: Não avisa de novo: {a0}
+# tr: Neće više upozoravati: {a0}
+t-063ded86 = Neće više upozoravati: { $a0 }
+
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: U zbirci nema glazbe bez gubitaka za provjeru
+t-fd5ae2ef = U zbirci nema glazbe bez gubitaka za provjeru
+
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Uzete su prve datoteke, njih {a0}: to je ograničenje odjednom
 t-9841c7c7 = Uzete su prve datoteke, njih { $a0 }: to je ograničenje odjednom
+
+# pt: Verificador: {a0} · {a1} com problema
+# tr: Provjera: {a0} · {a1} s problemima
+t-6ff51e5c = Provjera: { $a0 } · { $a1 } s problemima

@@ -523,7 +523,9 @@ fn latin1(b: &[u8]) -> String {
 fn das_tags(musica: &Path) -> Option<String> {
     use lofty::file::TaggedFileExt;
     use lofty::prelude::ItemKey;
-    let f = lofty::read_from_path(musica).ok()?;
+    let f = core_model::protecao::sem_panico(|| lofty::read_from_path(musica))
+        .ok()?
+        .ok()?;
     for tag in f.tags() {
         for k in [ItemKey::Lyrics, ItemKey::UnsyncLyrics] {
             if let Some(s) = tag.get_string(k)

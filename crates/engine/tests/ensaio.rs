@@ -236,7 +236,7 @@ impl Palco {
         let motor = Motor::abrir(Locais::em(&dados)).unwrap();
         let pasta_ana = dir.join("ana");
         std::fs::create_dir_all(dir.join("colecao")).unwrap();
-        let cfg = config_slsk(&servidor, "ana", &pasta_ana);
+        let cfg = config_slsk(&servidor, "", &pasta_ana);
         motor
             .mudar_config(|c| {
                 c.soulseek = cfg;
@@ -250,7 +250,15 @@ impl Palco {
                 c.rede.sossego_s = 0;
             })
             .unwrap();
+        // a conta entra como pelo diálogo da tela: a senha, o usuário e a conta ligada
+        assert!(!motor.soulseek_configurado());
         motor.soulseek_senha("senha").unwrap();
+        motor
+            .soulseek_mudar(|c| {
+                c.usuario = "ana".into();
+                c.ligado = true;
+            })
+            .unwrap();
         Self::ligar(&motor, &rt);
 
         // o celular pareia e é permitido
@@ -285,6 +293,8 @@ impl Palco {
 
     /// Soulseek conectado, esteira e canal ligados (a configuração já está no perfil).
     fn ligar(motor: &Motor, rt: &tokio::runtime::Runtime) {
+        // a conta basta para os pedidos saírem, antes mesmo de conectar (é o que a tela tem ao abrir)
+        assert!(motor.soulseek_configurado());
         let ev = motor.soulseek_ligar().unwrap();
         assert!(motor.soulseek_conectar());
         rt.block_on(async {
@@ -335,7 +345,7 @@ impl Palco {
 
     /// Um álbum que já estava no PC: entra pela pasta de recebidos, como um download manual antigo.
     fn semear(&self, a: &Album) -> String {
-        let recebidos = self.motor.config().soulseek.transferencias.pasta_downloads;
+        let recebidos = self.motor.config().soulseek.transferencias.pasta_downloads.clone();
         let pasta = gravar_album(&recebidos, a);
         assert!(
             self.motor
@@ -354,7 +364,7 @@ impl Palco {
     }
 
     fn prontos(&self) -> PathBuf {
-        self.motor.config().esteira.prontos
+        self.motor.config().esteira.prontos.clone()
     }
 
     fn chamar(&self, op: Operacao) -> Value {
@@ -540,6 +550,39 @@ fn pedido_do_celular_chega_ao_celular() {
     eprintln!("o celular vê: {}", json!({"state": v["state"], "title": v["title"]}));
 }
 
+/// O "Pedir" da tela: o mesmo comando que o botão manda para a esteira, da resposta com o ID até o celular. Com a
+/// conta do Soulseek desligada o pedido existe e espera, sem buscar, mesmo com o cliente ainda conectado.
+#[test]
+fn pedido_da_tela_chega_ao_celular() {
+    let p = Palco::montar("tela", &[MEZZANINE, DUMMY]);
+    let pedir = |consulta: &str| {
+        let (comando, rx) = engine::esteira::pedir_do_app(consulta, core_pipeline::busca::Tipo::Album, true);
+        assert!(p.motor.esteira(comando), "a esteira está ligada");
+        rx.recv_timeout(ESPERA)
+            .expect("a esteira não respondeu")
+            .expect("pedido recusado")
+    };
+    let id = pedir("Massive Attack Mezzanine");
+    assert_eq!(p.motor.pedido(&id).unwrap().unwrap().origem, "app");
+    p.esperar_estado(&id, Estado::Pronto);
+    let r = p.sincronizar();
+    assert!(r.erros.is_empty(), "{:?}", r.erros);
+    assert_eq!(p.opus_no_celular(), 3, "{:?}", p.no_celular());
+    p.esperar_estado(&id, Estado::NoCelular);
+
+    p.motor.soulseek_mudar(|c| c.ligado = false).unwrap();
+    assert!(p.motor.soulseek_conectado(), "o cliente continua na rede");
+    let espera = pedir("Portishead Dummy");
+    let laudo = p.motor.pedido(&espera).unwrap().unwrap().laudo;
+    assert!(
+        laudo.get("espera_soulseek").is_some(),
+        "devia esperar a conta: {laudo:#}"
+    );
+    // ligada de novo, o mesmo pedido anda sozinho
+    p.motor.soulseek_mudar(|c| c.ligado = true).unwrap();
+    p.esperar_estado(&espera, Estado::Pronto);
+}
+
 /// 16.8.2: o que chegou fica no celular com o PC desligado, e sincronizar de novo não baixa nada.
 #[test]
 fn chegou_fica_sem_rede() {
@@ -694,7 +737,7 @@ fn melhorar_a_qualidade() {
         candidato,
     });
     p.esperar_estado(&id, Estado::Pronto);
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let substituidos: Vec<_> = walk(&colecao)
         .into_iter()
         .filter(|x| x.contains("_substituidos"))
@@ -763,7 +806,7 @@ fn fechar_no_meio_do_download_e_retomar() {
     let mut p = Palco::montar_com("retomar", &[DUMMY], Some(64));
     let id = p.pedir_album("Portishead Dummy");
     p.esperar_estado(&id, Estado::Baixando);
-    let incompletos = p.motor.config().soulseek.transferencias.pasta_incompletos;
+    let incompletos = p.motor.config().soulseek.transferencias.pasta_incompletos.clone();
     let parcial = ate("bytes no arquivo incompleto", || {
         let n: u64 = walk(&incompletos)
             .iter()
@@ -833,7 +876,7 @@ fn completar_album_pelo_celular() {
         _ => Some(()),
     });
     p.esperar_estado(&id, Estado::Pronto);
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let faixas: Vec<String> = walk(&colecao)
         .into_iter()
         .filter(|f| f.contains("Dummy") && f.ends_with(".flac"))
@@ -972,7 +1015,7 @@ fn muitos_pedidos_de_uma_vez() {
     for id in &ids {
         p.esperar_estado(id, Estado::NoCelular);
     }
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let flacs = walk(&colecao).into_iter().filter(|f| f.ends_with(".flac")).count();
     assert_eq!(flacs, 8, "nada duplicado na coleção: {:#?}", walk(&colecao));
 }
@@ -1004,7 +1047,7 @@ fn mesmo_album_pedido_duas_vezes() {
             eprintln!("  {id}: {:?} -> {:?}: {}", e.de, e.para, e.motivo);
         }
     }
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let flacs: Vec<String> = walk(&colecao)
         .into_iter()
         .filter(|f| f.ends_with(".flac") && !f.contains("_substituidos"))

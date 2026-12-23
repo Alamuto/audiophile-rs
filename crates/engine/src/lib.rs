@@ -4,6 +4,7 @@
 pub mod atualizacoes;
 pub mod audio;
 pub mod colecao;
+pub mod conferencia;
 pub mod config;
 pub mod credenciais;
 pub mod curadoria;
@@ -16,6 +17,7 @@ pub mod guia;
 pub mod historia;
 pub mod imagens;
 pub mod instalar;
+mod leitura;
 pub mod letras;
 pub mod logs;
 pub mod migracao;
@@ -24,12 +26,15 @@ pub mod populares;
 pub mod rede;
 mod relatos;
 pub mod remoto;
+pub mod repetidas;
+pub mod saidas;
 pub mod salvos;
 pub mod servicos;
 pub mod sincronia;
 pub mod soulseek;
 pub mod spotify;
 pub mod streaming;
+pub mod verificacoes;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -104,6 +109,10 @@ impl Locais {
     pub fn credenciais(&self) -> PathBuf {
         self.dados.join("credenciais.toml")
     }
+    /// Cifradas só no app instalado: uma pasta à parte (portátil, testes) pode ir para outro computador.
+    pub fn cofre(&self) -> credenciais::Cofre {
+        credenciais::Cofre::novo(self.credenciais(), self.dados == Self::padrao().dados)
+    }
     /// Fotos de artistas baixadas.
     pub fn artistas(&self) -> PathBuf {
         self.dados.join("artistas")
@@ -134,13 +143,14 @@ pub type Res<T> = Result<T, Erro>;
 
 struct Interno {
     locais: Locais,
-    config: Mutex<Config>,
+    config: Mutex<Arc<Config>>,
     banco: Mutex<Banco>,
     /// Uma varredura de cada vez; ela usa uma conexão só dela, para a tela, a esteira e os aparelhos
     /// não esperarem a coleção inteira ser lida (o PC travava a cada varredura).
     varrendo: Mutex<()>,
     eventos: broadcast::Sender<Event>,
-    credenciais: Mutex<credenciais::Credenciais>,
+    /// `None`: o arquivo não abriu; tenta de novo quando alguém precisar.
+    credenciais: Mutex<Option<credenciais::Credenciais>>,
     painel: Mutex<servicos::PainelServicos>,
     sinais: OnceLock<Mutex<std::sync::mpsc::Sender<servicos::Sinal>>>,
     pedidos: OnceLock<Mutex<std::sync::mpsc::Sender<fundo::Pedido>>>,
@@ -161,6 +171,12 @@ struct Interno {
     controle_remoto: std::sync::atomic::AtomicBool,
     /// Catálogo para completar álbum e álbuns que faltam (o MusicBrainz; trocável no ensaio sem internet).
     catalogo: Mutex<Option<Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>>>,
+    /// Quem responde às verificações da biblioteca (os plugins; trocável nos testes e na bancada).
+    verif_fontes: Mutex<Option<Arc<dyn verificacoes::fontes::Fontes>>>,
+    verif_contas: Mutex<Option<verificacoes::rodada::Contas>>,
+    /// As conversões das saídas extras ("Converter o que falta").
+    conferencia: conferencia::Painel,
+    saidas: saidas::Painel,
 }
 
 /// O resultado de uma procura de substitutas numa playlist.
@@ -200,10 +216,16 @@ impl Motor {
         std::fs::create_dir_all(&locais.dados)?;
         let banco = Banco::abrir(&locais.banco())?;
         let (eventos, _) = broadcast::channel(1024);
-        let cred = credenciais::Credenciais::ler(&locais.credenciais());
+        let cofre = locais.cofre();
+        // o que não se cifrar agora fica como está, e tenta de novo na próxima vez
+        if let Err(e) = cofre.migrar() {
+            warn!("credenciais: {e}");
+        }
+        migracao::cifrar_pontos(&locais);
+        let cred = cofre.ler().inspect_err(|e| warn!("credenciais: {e}")).ok();
         Ok(Self(Arc::new(Interno {
             locais,
-            config: Mutex::new(config),
+            config: Mutex::new(Arc::new(config)),
             banco: Mutex::new(banco),
             varrendo: Mutex::new(()),
             eventos,
@@ -221,6 +243,10 @@ impl Motor {
             streaming: streaming::Estado::default(),
             controle_remoto: std::sync::atomic::AtomicBool::new(false),
             catalogo: Mutex::new(None),
+            verif_fontes: Mutex::new(None),
+            verif_contas: Mutex::new(None),
+            conferencia: conferencia::Painel::default(),
+            saidas: saidas::Painel::default(),
             rede_aparelhos: Mutex::new(sync::ponto::Rede::Internet),
         })))
     }
@@ -229,17 +255,19 @@ impl Motor {
         &self.0.locais
     }
 
-    pub fn config(&self) -> Config {
+    /// A configuração de agora, compartilhada: ler não copia nada (eram ~110 alocações por chamada, várias por
+    /// quadro). Quem guarda o retorno fica com a foto daquele instante.
+    pub fn config(&self) -> Arc<Config> {
         self.0.config.lock().unwrap().clone()
     }
 
     /// Muda a configuração e grava o arquivo.
     pub fn mudar_config(&self, f: impl FnOnce(&mut Config)) -> Res<()> {
         let mut c = self.0.config.lock().unwrap();
-        let mut nova = c.clone();
+        let mut nova = Config::clone(&c);
         f(&mut nova);
         nova.gravar(&self.0.locais.config)?;
-        *c = nova;
+        *c = Arc::new(nova);
         Ok(())
     }
 
@@ -273,8 +301,14 @@ impl Motor {
     /// A coleção e os álbuns (índices) cuja capa as faixas não decidem.
     pub(crate) fn colecao_e_duvidas(&self) -> Res<(core_library::colecao::Colecao, Vec<usize>)> {
         let c = self.config();
-        let (linhas, pastas) =
+        let (mut linhas, pastas) =
             self.com_banco(|b| Ok((b.linhas_colecao_por(&c.biblioteca.albuns_por)?, b.pastas()?)))?;
+        let falsos = self.conferencia_falsos();
+        if !falsos.is_empty() {
+            for l in &mut linhas {
+                l.fonte_kbps = falsos.de(&l.caminho);
+            }
+        }
         let seps: Vec<&str> = c.biblioteca.separadores_artista.iter().map(String::as_str).collect();
         let exc: Vec<&str> = c.biblioteca.nao_separar.iter().map(String::as_str).collect();
         let raizes: Vec<String> = pastas.into_iter().filter(|p| p.na_colecao).map(|p| p.caminho).collect();
@@ -293,15 +327,15 @@ impl Motor {
     fn opcoes(&self) -> Opcoes {
         let c = self.config();
         let mut op = Opcoes::new(self.0.locais.capas());
-        op.separadores = c.biblioteca.separadores_artista;
-        op.excecoes = c.biblioteca.nao_separar;
+        op.separadores = c.biblioteca.separadores_artista.clone();
+        op.excecoes = c.biblioteca.nao_separar.clone();
         op
     }
 
     /// Acerta as pastas do banco com as da configuração: pasta nova entra, pasta tirada sai
     /// (com as faixas). Devolve (id, caminho) das pastas da coleção.
     fn acertar_pastas(&self, b: &mut Banco) -> Res<Vec<(i64, PathBuf)>> {
-        let pastas = self.config().biblioteca.pastas;
+        let pastas = self.config().biblioteca.pastas.clone();
         let chaves: Vec<String> = pastas.iter().map(|p| p.to_string_lossy().into_owned()).collect();
         for velha in b.pastas()? {
             if !chaves.contains(&velha.caminho) {
@@ -479,7 +513,7 @@ impl Motor {
         use core_store::servicos::{NAO_SE_APLICA, PENDENTE};
         let c = self.config();
         let (lfm, lb) = {
-            let cred = self.0.credenciais.lock().unwrap();
+            let cred = self.credenciais();
             (
                 c.lastfm.ligado && !cred.lastfm.sessao.is_empty(),
                 c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty(),
@@ -549,16 +583,17 @@ impl Motor {
     }
 
     pub fn credenciais(&self) -> credenciais::Credenciais {
-        self.0.credenciais.lock().unwrap().clone()
+        let mut c = self.0.credenciais.lock().unwrap();
+        if c.is_none() {
+            *c = self.0.locais.cofre().ler().ok();
+        }
+        c.clone().unwrap_or_default()
     }
 
-    /// Muda e grava as credenciais; os serviços releem.
+    /// Muda e grava as credenciais; os serviços releem. Se o arquivo não abrir, nada muda.
     pub fn mudar_credenciais(&self, f: impl FnOnce(&mut credenciais::Credenciais)) -> Res<()> {
         let mut c = self.0.credenciais.lock().unwrap();
-        let mut nova = c.clone();
-        f(&mut nova);
-        nova.gravar(&self.0.locais.credenciais())?;
-        *c = nova;
+        *c = Some(self.0.locais.cofre().mudar(f)?);
         Ok(())
     }
 
@@ -760,7 +795,8 @@ impl Motor {
     /// playlist. Devolve as trocas feitas (para desfazer), as que pedem escolha e quantas ficaram sem par.
     pub fn substitutas(&self, playlist: i64, so: Option<&[String]>) -> Res<Substitutas> {
         use core_store::substitutas::Par;
-        let faltas = self.banco().procurar_substitutas(playlist, so)?;
+        let falsos = self.conferencia_falsos();
+        let faltas = self.banco().procurar_substitutas_com(playlist, so, &|c| falsos.de(c))?;
         let mut r = Substitutas::default();
         for f in faltas {
             match f.par {
@@ -807,6 +843,21 @@ mod tests {
     #[test]
     fn module_name() {
         assert_eq!(super::MODULE, "engine");
+    }
+
+    #[test]
+    fn ler_a_config_nao_copia_e_a_foto_nao_muda() {
+        let base = std::env::temp_dir().join(format!("audiophile-config-arc-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let m = Motor::abrir(Locais::em(&base)).unwrap();
+        let antes = m.config();
+        assert!(Arc::ptr_eq(&antes, &m.config()), "a mesma config, sem cópia");
+        let volume = antes.audio.volume;
+        m.mudar_config(|c| c.audio.volume = volume / 2).unwrap();
+        assert_eq!(antes.audio.volume, volume, "quem já lia fica com a foto");
+        assert_eq!(m.config().audio.volume, volume / 2);
+        drop(m);
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]

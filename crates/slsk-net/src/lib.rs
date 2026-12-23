@@ -6,6 +6,7 @@
 
 mod conexao;
 pub mod falso;
+mod limites;
 pub mod porta;
 pub mod quadro;
 mod rede;

@@ -324,6 +324,10 @@ impl Casca {
         cx: &mut Context<Self>,
     ) -> Linha {
         let h = self.v(&format!("h_{id}"), 0.0);
+        if h >= 0.5 {
+            self.linhas_abertas.insert(id);
+        }
+        let aberta = self.linhas_abertas.contains(id);
         let clicavel = acao.is_some();
         // retorno R9, item 23: linhas mais calmas: ícone sem caixa colorida e a explicação numa linha só,
         // inteira quando o mouse passa por cima
@@ -363,11 +367,11 @@ impl Casca {
                             .child(titulo.to_owned()),
                     )
                     .when(!sub.is_empty(), |d| {
-                        // até duas linhas; inteira quando o mouse passa por cima
+                        // até duas linhas; inteira depois que o mouse passa por cima
                         d.child(
                             tipo(div(), t().tipo.caption)
                                 .text_color(v.tenue())
-                                .when(h < 0.5, |d| d.line_clamp(2))
+                                .when(!aberta, |d| d.line_clamp(2))
                                 .child(sub.to_owned()),
                         )
                     }),
@@ -827,7 +831,7 @@ impl Casca {
     }
 
     /// Segmentos de qualidade do formato (`V2 V0 256k 320k`...); sem opções (FLAC), um texto "sem perdas".
-    fn seg_qualidade(
+    pub(super) fn seg_qualidade(
         &mut self,
         id: &'static str,
         formato: &str,
@@ -881,6 +885,62 @@ impl Casca {
         self.segmentos_prontos(id, &opcoes, atual, largura, acoes, v, cx)
     }
 
+    /// A largura de cada opção. A pedida é o mínimo: um nome mais longo (outro idioma) alarga todas por igual, em
+    /// vez de ser cortado; a estimativa é a do degrau `callout` (~0,56 em por letra).
+    pub(super) fn largura_segmento<S: AsRef<str>>(opcoes: &[(&'static str, S)], minima: f32) -> f32 {
+        let letra = t().tipo.callout.tamanho * 0.56;
+        opcoes
+            .iter()
+            .map(|(i, n)| {
+                n.as_ref().chars().count() as f32 * letra
+                    + t().esp("x6")
+                    + if i.is_empty() { 0.0 } else { t().esp("x5") }
+            })
+            .fold(minima, f32::max)
+            .ceil()
+    }
+
+    /// As opções dos segmentos, uma por linha, para quando não cabem lado a lado.
+    pub(super) fn opcoes_em_coluna(
+        id: &'static str,
+        opcoes: &[(&'static str, &'static str)],
+        atual: usize,
+        acoes: Vec<Acao>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let mut d = div()
+            .w_full()
+            .p(px(3.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col();
+        for (i, ((icone, nome), acao)) in opcoes.iter().zip(acoes).enumerate() {
+            let sel = i == atual;
+            d = d.child(
+                tipo(div(), t().tipo.callout)
+                    .id((id, i))
+                    .min_h(px(32.0))
+                    .px(px(12.0))
+                    .rounded(px(t().raio.small + 1.0))
+                    .when(sel, |d| d.bg(v.sup()))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
+                    .child(div().flex_1().min_w_0().child(*nome))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+            );
+        }
+        d
+    }
+
     /// Os mesmos segmentos com textos montados na hora (números e tamanhos).
     #[allow(clippy::too_many_arguments)]
     pub(super) fn segmentos_prontos(
@@ -893,16 +953,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        // a largura pedida é o mínimo: um nome mais longo (outro idioma) alarga todas as opções por igual,
-        // em vez de ser cortado; a estimativa é a do degrau `callout` (~0,56 em por letra)
-        let letra = t().tipo.callout.tamanho * 0.56;
-        let largura = opcoes
-            .iter()
-            .map(|(i, n)| {
-                n.chars().count() as f32 * letra + t().esp("x6") + if i.is_empty() { 0.0 } else { t().esp("x5") }
-            })
-            .fold(largura, f32::max)
-            .ceil();
+        let largura = Self::largura_segmento(opcoes, largura);
         let chave = format!("seg_{id}");
         self.alvo(&chave, "smooth", atual as f32);
         let x = self.v(&chave, atual as f32);
@@ -1320,7 +1371,8 @@ impl Casca {
     /// Destaque: o do tema, o do Windows ou uma das cores fixas. Bolinhas com anel no escolhido.
     /// As bolinhas de cor do destaque (Configurações e boas-vindas) e o nome do escolhido.
     pub(super) fn bolinhas_destaque(&mut self, _v: &V, cx: &mut Context<Self>) -> (Div, String) {
-        let atual = self.motor.config().interface.acento;
+        let atual = self.motor.config();
+        let atual = &atual.interface.acento;
         let padrao = crate::tokens::padrao().acento_padrao;
         let mut opcoes: Vec<(String, String, Cor, Option<&'static str>)> = vec![
             (String::new(), tr!("Do tema").into(), t().acento_padrao, None),
@@ -1338,11 +1390,11 @@ impl Casca {
         }
         let nome_atual = opcoes
             .iter()
-            .find(|o| o.0.eq_ignore_ascii_case(&atual))
+            .find(|o| o.0.eq_ignore_ascii_case(atual))
             .map_or_else(|| tr!("Do tema").to_owned(), |o| o.1.clone());
         let mut fila = div().flex().items_center().gap(px(10.0));
         for (i, (chave, nome, cr, icone)) in opcoes.into_iter().enumerate() {
-            let sel = chave.eq_ignore_ascii_case(&atual);
+            let sel = chave.eq_ignore_ascii_case(atual);
             let ks = format!("sel_ac{i}");
             self.alvo(&ks, "bouncy", if sel { 1.0 } else { 0.0 });
             let s_ = self.v(&ks, 0.0).clamp(0.0, 1.2);
@@ -2161,11 +2213,7 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Qualidade"),
-                linhas: {
-                    let mut l = self.linhas_conferencia(v, cx);
-                    l.push(repetidas);
-                    l
-                },
+                linhas: vec![self.linha_verificador(v, cx), repetidas],
             },
             Bloco {
                 titulo: tr!("Álbuns, artistas e ordem"),
@@ -2186,55 +2234,23 @@ impl Casca {
         ]
     }
 
-    /// Retorno R9, item 16: "Conferir sem perda": o botão, o progresso e os arquivos que não passaram.
-    fn linhas_conferencia(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
-        let (titulo, sub, rodando, progresso) = match self.conferencia.as_ref() {
-            None => (
-                tr!("Conferir se é sem perda de verdade").to_owned(),
-                tr!("Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido").to_owned(),
-                false,
-                None,
-            ),
-            Some(c) if c.rodando => (
-                tr!("Conferindo…").to_owned(),
-                trf!("{a0} de {a1} · {a2} com problema", a0 = formatar_milhar(c.feitos), a1 = formatar_milhar(c.total), a2 = c.ruins.len()),
-                true,
-                Some(c.feitos as f32 / c.total.max(1) as f32),
-            ),
-            Some(c) => (
-                tr!("Conferir de novo").to_owned(),
-                if c.ruins.is_empty() {
-                    trf!("{a0} conferidas: todas sem perda de verdade", a0 = formatar_milhar(c.feitos))
-                } else {
-                    trf!("{a0} conferidas · {a1} com problema (abaixo)", a0 = formatar_milhar(c.feitos), a1 = c.ruins.len())
-                },
-                false,
-                None,
-            ),
-        };
-        let botao = if rodando {
-            self.botao(
-                "cfg_conferir",
-                Some("square"),
-                tr!("Parar"),
-                false,
-                v,
-                cx,
-                c(AcaoConfig::PararConferencia),
-            )
-        } else {
-            self.botao(
-                "cfg_conferir",
-                Some("scan-search"),
-                tr!("Conferir"),
-                false,
-                v,
-                cx,
-                c(AcaoConfig::ConferirSemPerda),
-            )
-        };
-        let mut linha = self.linha_cfg(
-            "cfg_conferir_l",
+    /// O atalho para o Verificador, com o resumo da coleção.
+    fn linha_verificador(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+        let (titulo, sub) = self.verificador_situacao();
+        let abrir = Acao::Verificador(crate::verificador_ui::AcaoVerificador::Modo(
+            crate::verificador_ui::Modo::Colecao,
+        ));
+        let botao = self.botao(
+            "cfg_verificador",
+            Some("scan-search"),
+            tr!("Abrir o Verificador"),
+            false,
+            v,
+            cx,
+            abrir,
+        );
+        self.linha_cfg(
+            "cfg_verificador_l",
             "audio-waveform",
             &titulo,
             &sub,
@@ -2242,193 +2258,7 @@ impl Casca {
             None,
             v,
             cx,
-        );
-        if let Some(f) = progresso {
-            let barra = div()
-                .mx(px(54.0))
-                .mb(px(10.0))
-                .h(px(4.0))
-                .rounded_full()
-                .bg(hsla(com_alfa(v.p.text, 0.10)))
-                .overflow_hidden()
-                .child(div().h_full().w(relative(f.clamp(0.02, 1.0))).rounded_full().bg(v.ac()));
-            linha.el = div().flex().flex_col().child(linha.el).child(barra).into_any_element();
-        }
-        let mut linhas = vec![linha];
-        // depois da conferência: o que fazer com os ruins, de uma vez
-        if let Some(c) = self.conferencia.as_ref().filter(|c| !c.rodando && !c.ruins.is_empty()) {
-            let (falsos, todos) = (c.a_pedir(false), c.a_pedir(true));
-            let (n_falsos, n_todos, total, ver_todos) = (falsos.len(), todos.len(), c.ruins.len(), c.todos);
-            let sub = if n_todos == 0 {
-                tr!("Tudo já foi pedido à esteira: acompanhe na tela Esteira").to_owned()
-            } else {
-                tr!("A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos").to_owned()
-            };
-            let mut botoes = div().flex().flex_wrap().gap(px(8.0));
-            if n_falsos > 0 {
-                botoes = botoes.child(self.botao(
-                    "cfg_conf_falsos",
-                    Some("sparkles"),
-                    trf!("Versão sem perdas dos FLAC falsos ({a0})", a0 = n_falsos),
-                    true,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::MelhorarConferidos(falsos)),
-                ));
-            }
-            if n_todos > n_falsos {
-                botoes = botoes.child(self.botao(
-                    "cfg_conf_todos",
-                    Some("sparkles"),
-                    trf!("Também os suspeitos ({a0} ao todo)", a0 = n_todos),
-                    n_falsos == 0,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::MelhorarConferidos(todos)),
-                ));
-            }
-            botoes = botoes.child(self.botao(
-                "cfg_conf_copiar",
-                Some("copy"),
-                tr!("Copiar a lista"),
-                false,
-                v,
-                cx,
-                Acao::Config(AcaoConfig::CopiarConferidos),
-            ));
-            if total > crate::conferir_ui::MOSTRAR {
-                let (rotulo, icone) = if ver_todos {
-                    (tr!("Mostrar menos").to_owned(), "chevron-up")
-                } else {
-                    (trf!("Mostrar todos ({a0})", a0 = total), "chevron-down")
-                };
-                botoes = botoes.child(self.botao(
-                    "cfg_conf_ver",
-                    Some(icone),
-                    rotulo,
-                    false,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::ConferenciaTodos(!ver_todos)),
-                ));
-            }
-            linhas.push(Linha {
-                titulo: tr!("O que fazer com eles").to_owned(),
-                sub: sub.clone(),
-                el: div()
-                    .px(px(16.0))
-                    .pb(px(10.0))
-                    .pl(px(54.0))
-                    .flex()
-                    .flex_col()
-                    .gap(px(8.0))
-                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(sub))
-                    .child(botoes)
-                    .into_any_element(),
-            });
-        }
-        let (ruins, pedidos): (
-            Vec<(String, crate::slsk_ui::Laudinho)>,
-            std::collections::HashSet<String>,
-        ) = self
-            .conferencia
-            .as_ref()
-            .map(|c| {
-                let n = if c.todos {
-                    c.ruins.len()
-                } else {
-                    crate::conferir_ui::MOSTRAR
-                };
-                (c.ruins.iter().take(n).cloned().collect(), c.pedidos.clone())
-            })
-            .unwrap_or_default();
-        for (i, (caminho, l)) in ruins.into_iter().enumerate() {
-            let pedido = pedidos.contains(&caminho);
-            let (icone, rotulo, porque, tom) = l.selo();
-            let cor = if tom == 2 {
-                hsla(t().tom_erro)
-            } else {
-                hsla(t().tom_aviso)
-            };
-            let p = std::path::Path::new(&caminho);
-            let nome = p
-                .file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
-            let pasta = p
-                .parent()
-                .and_then(|x| x.file_name())
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
-            let abrir = self.mini_botao(
-                ("cfg_conf_pasta", i),
-                "folder-open",
-                tr!("Mostrar na pasta"),
-                false,
-                v,
-                cx,
-                Acao::MostrarNaPasta(caminho.clone()),
-            );
-            let buscar = self.mini_botao(
-                ("cfg_conf_slsk", i),
-                "search",
-                tr!("Buscar no Soulseek e escolher à mão"),
-                false,
-                v,
-                cx,
-                Acao::Config(AcaoConfig::BuscarConferido(caminho.clone())),
-            );
-            let melhorar = if pedido {
-                self.mini_botao(
-                    ("cfg_conf_mel", i),
-                    "check",
-                    tr!("Pedida à esteira: ver na tela Esteira"),
-                    true,
-                    v,
-                    cx,
-                    Acao::Ir(Tela::Esteira),
-                )
-            } else {
-                self.mini_botao(
-                    ("cfg_conf_mel", i),
-                    "sparkles",
-                    tr!("Pedir à esteira uma versão sem perdas de verdade"),
-                    false,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::MelhorarConferidos(vec![caminho.clone()])),
-                )
-            };
-            linhas.push(Linha {
-                titulo: nome.clone(),
-                sub: porque.clone(),
-                el: div()
-                    .id(("cfg_conf", i))
-                    .px(px(16.0))
-                    .py(px(8.0))
-                    .flex()
-                    .items_center()
-                    .gap(px(12.0))
-                    .child(ico(icone, 16.0, cor))
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .flex()
-                            .flex_col()
-                            .child(tipo(div(), t().tipo.callout).truncate().child(nome))
-                            .child(
-                                tipo(div(), t().tipo.caption)
-                                    .text_color(v.tenue())
-                                    .truncate()
-                                    .child(format!("{rotulo} · {pasta} · {porque}")),
-                            ),
-                    )
-                    .child(div().flex().gap(px(6.0)).child(melhorar).child(buscar).child(abrir))
-                    .into_any_element(),
-            });
-        }
-        linhas
+        )
     }
 
     /// Como as listas aparecem: capas, linhas, colunas, busca, repetidas, rolagem.
@@ -3368,7 +3198,8 @@ impl Casca {
     fn linhas_atualizacoes(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         use crate::instalar_ui::{self as iu, Atualizacao};
         use engine::atualizacoes::{Estado, VERSAO};
-        let cfg = self.motor.config().atualizacoes;
+        let cfg = self.motor.config();
+        let cfg = &cfg.atualizacoes;
         let portatil = crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !iu::em_teste();
         let mut linhas = Vec::new();
 
@@ -3558,7 +3389,8 @@ impl Casca {
     /// Aparelhos (R5.5): o canal, o pareamento, o nome do PC e as pastas que não vão.
     fn blocos_aparelhos(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         use crate::aparelhos_ui::AcaoAparelhos;
-        let cfg = self.motor.config().rede;
+        let cfg = self.motor.config();
+        let cfg = &cfg.rede;
         let ligado = self.motor.remoto().is_some();
         let sw = self
             .chave_liga("cfg_rede_ligada", cfg.ligada, true, v)
@@ -3616,7 +3448,8 @@ impl Casca {
             cx,
         );
         use engine::streaming::PcAcordado;
-        let st = self.motor.config().streaming;
+        let st = self.motor.config();
+        let st = &st.streaming;
         const QUANDO: [PcAcordado; 3] = [PcAcordado::Sempre, PcAcordado::Ouvindo, PcAcordado::Nunca];
         let seg = self
             .segmentos(
@@ -3840,7 +3673,8 @@ impl Casca {
     fn blocos_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         use crate::esteira_ui::AcaoEsteira;
         let ee = |a: AcaoEsteira| Acao::Esteira(a);
-        let cfg = self.motor.config().esteira;
+        let cfg = self.motor.config();
+        let cfg = &cfg.esteira;
         let ligada = self.motor.esteira_ligada();
         let sw = self
             .chave_liga("cfg_est_ligada", cfg.ligada, true, v)
@@ -4282,189 +4116,7 @@ impl Casca {
                 cx,
             ));
         }
-        // saídas extras: cada pedido convertido também vai para elas (um arquivo em MP3, por exemplo)
-        type Ids = (
-            &'static str,
-            &'static str,
-            &'static str,
-            &'static str,
-            &'static str,
-            &'static str,
-            &'static str,
-            &'static str,
-        );
-        const IDS_SAIDA: [Ids; 4] = [
-            (
-                "cfg_saida_0",
-                "seg_saida_0",
-                "liga_saida_0",
-                "tira_saida_0",
-                "pasta_saida_0",
-                "q_saida_0",
-                "capa_saida_0",
-                "cfg_saida_q_0",
-            ),
-            (
-                "cfg_saida_1",
-                "seg_saida_1",
-                "liga_saida_1",
-                "tira_saida_1",
-                "pasta_saida_1",
-                "q_saida_1",
-                "capa_saida_1",
-                "cfg_saida_q_1",
-            ),
-            (
-                "cfg_saida_2",
-                "seg_saida_2",
-                "liga_saida_2",
-                "tira_saida_2",
-                "pasta_saida_2",
-                "q_saida_2",
-                "capa_saida_2",
-                "cfg_saida_q_2",
-            ),
-            (
-                "cfg_saida_3",
-                "seg_saida_3",
-                "liga_saida_3",
-                "tira_saida_3",
-                "pasta_saida_3",
-                "q_saida_3",
-                "capa_saida_3",
-                "cfg_saida_q_3",
-            ),
-        ];
-        let formatos_s = ["mp3", "opus", "m4a", "flac"];
-        let mut saidas = Vec::new();
-        for (i, s) in cfg.saidas_extras.iter().take(IDS_SAIDA.len()).enumerate() {
-            let (id, id_seg, id_liga, id_tira, id_pasta, id_q, id_capa, id_linha_q) = IDS_SAIDA[i];
-            let trocar_pasta = self.botao_icone(
-                id_pasta,
-                "folder-open",
-                14.0,
-                false,
-                tr!("Trocar a pasta"),
-                v,
-                cx,
-                ee(AcaoEsteira::PastaSaida(i)),
-            );
-            let i_f = formatos_s.iter().position(|x| *x == s.formato).unwrap_or(0);
-            let seg = self
-                .segmentos(
-                    id_seg,
-                    &[("", "MP3"), ("", "Opus"), ("", "AAC"), ("", "FLAC")],
-                    i_f,
-                    56.0,
-                    formatos_s.iter().map(|x| ee(AcaoEsteira::FormatoSaida(i, x))).collect(),
-                    v,
-                    cx,
-                )
-                .into_any_element();
-            let liga = self.botao_icone(
-                id_liga,
-                if s.ligada { "circle-check" } else { "circle" },
-                14.0,
-                s.ligada,
-                if s.ligada {
-                    tr!("Desligar esta saída")
-                } else {
-                    tr!("Ligar esta saída")
-                },
-                v,
-                cx,
-                ee(AcaoEsteira::LigarSaida(i)),
-            );
-            let tirar = self.botao_icone(
-                id_tira,
-                "trash-2",
-                14.0,
-                false,
-                tr!("Tirar esta saída"),
-                v,
-                cx,
-                ee(AcaoEsteira::RemoverSaida(i)),
-            );
-            let controles = div()
-                .flex()
-                .items_center()
-                .gap(px(6.0))
-                .child(seg)
-                .child(trocar_pasta)
-                .child(liga)
-                .child(tirar)
-                .into_any_element();
-            let sub = if s.ligada {
-                s.pasta.display().to_string()
-            } else {
-                trf!("{p} · desligada", p = s.pasta.display().to_string())
-            };
-            let linha_saida = self.linha_cfg(
-                id,
-                "folder",
-                &trf!("Saída {n}", n = i + 1),
-                &sub,
-                Some(controles),
-                None,
-                v,
-                cx,
-            );
-            saidas.push(linha_saida);
-            // qualidade e capa da saída
-            let seg_q = self.seg_qualidade(
-                id_q,
-                &s.formato,
-                &s.qualidade,
-                move |q| ee(AcaoEsteira::QualidadeSaida(i, q)),
-                v,
-                cx,
-            );
-            let capas_s = [0u32, 600, 1000];
-            let i_c = capas_s.iter().position(|c| *c == s.capa_max).unwrap_or(0);
-            let seg_c = self
-                .segmentos(
-                    id_capa,
-                    &[("", tr!("Original")), ("", "600"), ("", "1000")],
-                    i_c,
-                    64.0,
-                    capas_s.iter().map(|c| ee(AcaoEsteira::CapaSaida(i, *c))).collect(),
-                    v,
-                    cx,
-                )
-                .into_any_element();
-            saidas.push(
-                self.linha_cfg(
-                    id_linha_q,
-                    "audio-lines",
-                    tr!("Qualidade e capa"),
-                    tr!("Capa original guarda a imagem inteira, bom para arquivar"),
-                    Some(
-                        div()
-                            .flex()
-                            .items_center()
-                            .gap(px(6.0))
-                            .child(seg_q)
-                            .child(seg_c)
-                            .into_any_element(),
-                    ),
-                    None,
-                    v,
-                    cx,
-                ),
-            );
-        }
-        if cfg.saidas_extras.len() < IDS_SAIDA.len() {
-            saidas.push(self.linha_cfg(
-                "cfg_saida_mais",
-                "folder-plus",
-                tr!("Acrescentar uma saída"),
-                tr!("Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)"),
-                None,
-                Some(ee(AcaoEsteira::AdicionarSaida)),
-                v,
-                cx,
-            ));
-        }
+        let saidas = self.linhas_saidas(v, cx);
         vec![
             Bloco {
                 titulo: tr!("Esteira"),

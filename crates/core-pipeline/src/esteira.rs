@@ -1024,6 +1024,7 @@ impl Esteira {
             playlists: false,
             recursivo: true,
             orfaos: lote::Orfaos::Listar,
+            ..Default::default()
         };
         let cancelar = Arc::clone(&self.controle.cancelar);
         let r = lote::rodar(&pares, &op, &aj, &colecao, &prontos, &cancelar, &|_| {});
@@ -1114,7 +1115,7 @@ impl Esteira {
     /// Converte o pedido também para cada saída extra (o arquivo em MP3, por exemplo). Cada uma é
     /// independente: a que falhar fica no laudo `saidas_extras` e as outras seguem.
     fn saidas_extras(&mut self, p: &Pedido, colecao: &Path, fontes: &[PathBuf]) -> Res<()> {
-        use crate::conversao::{arquivo, formatos, lote, plano};
+        use crate::conversao::plano;
         let extras = self.ajustes.saidas_extras.clone();
         if extras.is_empty() {
             return Ok(());
@@ -1125,41 +1126,31 @@ impl Esteira {
                 return Ok(());
             }
             let nome = s.pasta.display().to_string();
-            if s.pasta.as_os_str().is_empty() || dentro_de(&s.pasta, colecao) || dentro_de(colecao, &s.pasta) {
+            if crate::saidas::choca(&s.pasta, colecao) {
                 laudo.push(json!({"pasta": nome, "erro": "pasta vazia ou dentro da coleção"}));
                 continue;
             }
-            let formato = match formatos::resolver(&s.formato) {
-                Ok(f) => f,
+            let op = match crate::saidas::opcoes(&s, self.ajustes.recomprimir_com_perdas) {
+                Ok(op) => op,
                 Err(e) => {
                     laudo.push(json!({"pasta": nome, "erro": e}));
                     continue;
                 }
             };
-            let (pares, _) = plano::pares(colecao, &s.pasta, fontes, formato.ext);
-            let mut op = arquivo::Opcoes::new(formato);
-            (op.taxa, op.qualidade) = formatos::separar_qualidade(&s.qualidade);
-            op.manter_com_perdas = !self.ajustes.recomprimir_com_perdas;
-            op.capa_max = s.capa_max;
-            op.replaygain = true;
-            let aj = lote::Ajustes {
-                tarefas: self.ajustes.tarefas.clamp(1, 8),
-                capa_de_pasta: false,
-                playlists: false,
-                recursivo: true,
-                orfaos: lote::Orfaos::Listar,
-            };
+            let (pares, _) = plano::pares(colecao, &s.pasta, fontes, op.formato.ext);
             let cancelar = Arc::clone(&self.controle.cancelar);
-            let r = lote::rodar(&pares, &op, &aj, colecao, &s.pasta, &cancelar, &|_| {});
+            let tarefas = self.ajustes.tarefas.clamp(1, 8);
+            let r = crate::saidas::rodar(&pares, &op, colecao, &s.pasta, tarefas, false, &cancelar, &|_| {});
             if r.falhas > 0 {
                 self.log(format!("{}: {} arquivo(s) não foram para {nome}", p.titulo, r.falhas));
             }
             laudo.push(json!({
                 "pasta": nome,
-                "formato": formato.nome,
+                "formato": op.formato.nome,
                 "ok": r.ok,
                 "pulados": r.pulados,
                 "falhas": r.falhas,
+                "motivo": r.falhas().next().map(|x| x.mensagem.clone()),
             }));
         }
         self.juntar_laudo(&p.id, "saidas_extras", json!(laudo))?;

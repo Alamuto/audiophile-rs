@@ -97,6 +97,8 @@ class Principal : ComponentActivity() {
         controle?.let { MediaController.releaseFuture(it) }
         controle = null
         Registro.passo("saiu da frente")
+        // girar a tela também passa por aqui, mas volta logo
+        estado.pc.saiuDaFrente()
         Diagnostico.gravar()
         super.onStop()
     }
@@ -113,7 +115,7 @@ class Principal : ComponentActivity() {
         when {
             dados?.scheme == "audiophile" -> {
                 Ui.pendente = { Ui.nav?.irPc() }
-                estado.pc.parear(dados.toString()) { erro -> Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC.")) }
+                estado.pc.pedirParaParear(dados.toString(), OrigemDoConvite.Link) { erro -> Ui.avisar(erro ?: tr("Pareado. Agora permita este celular no PC.")) }
             }
             i.action == "app.audiophile.EMBARALHAR" ->
                 estado.aoCarregar { c -> estado.tocador.tocar(c.faixas.indices.toList(), c.faixas.indices.random(), embaralhar = true, de = Origem(tr("Embaralhando"), tr("Todas as faixas"))); Ui.player = true }
@@ -139,6 +141,12 @@ class Principal : ComponentActivity() {
                 Ui.acoes = null
                 Ui.pendente = { Ui.nav?.irPc() }
             }
+            i.action == app.audiophile.fora.PERMITIR_TASKER ->
+                Ui.confirmar =
+                    Triple(
+                        tr("Deixar o Tasker pedir música ao PC?"),
+                        tr("Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização."),
+                    ) { estado.prefs.pedidosDoTasker = true }
             i.getBooleanExtra("abrir_player", false) -> Ui.player = true
         }
     }

@@ -422,7 +422,7 @@ pub fn np_de(formato: &str, f: &core_store::ParaTocar) -> String {
 impl Casca {
     /// Campos de texto das configurações, com o valor gravado. Enter ou sair do campo grava.
     pub fn slsk_criar_campos(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let c = self.motor.config().soulseek;
+        let c = self.motor.config().soulseek.clone();
         for t in Texto::TODOS {
             let valor = t.ler(&c);
             let e = cx.new(|cx| {
@@ -662,7 +662,7 @@ impl Casca {
         if !matches!(self.slsk.estado, Estado::Conectado { .. }) || self.slsk.ausente_auto {
             return false;
         }
-        let c = self.motor.config().soulseek;
+        let c = self.motor.config().soulseek.clone();
         if c.ausente || c.ausente_apos == 0 {
             return false;
         }

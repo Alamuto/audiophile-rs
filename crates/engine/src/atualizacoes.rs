@@ -8,20 +8,22 @@
 //! Só `https://` (ou `http://` para o próprio computador, nos testes). O pacote é um `.zip` com
 //! `audiophile-desktop.exe` e `audiophile.exe`; sem SHA-256 publicado ele não é baixado.
 //!
-//! Do repositório oficial, o pacote também precisa de uma **assinatura Ed25519** (`<pacote>.sig`) da
-//! chave de quem publica ([`CHAVE_PUBLICA`], embutida aqui). O SHA-256 vem do mesmo lugar que o
+//! O pacote também precisa de uma **assinatura Ed25519** (`<pacote>.sig`, ou o campo `sig` do JSON simples), venha
+//! de onde vier, de uma das chaves de quem publica ([`CHAVES_PUBLICAS`], embutidas aqui). O SHA-256 vem do mesmo lugar que o
 //! pacote, então só pega arquivo estragado; a assinatura pega pacote trocado mesmo com a conta do
 //! GitHub comprometida. A mensagem assinada leva a versão, e só versão maior que a atual é oferecida:
-//! um pacote antigo não volta disfarçado de novo. Quando a API do GitHub recusa (limite de 60
+//! um pacote antigo não volta disfarçado de novo, e o [`baixar`] confere isso outra vez. Quando a API do GitHub recusa (limite de 60
 //! consultas por hora por IP), segue o `releases/latest` da página, como o app do celular.
 
 use std::cmp::Ordering;
-use std::io::{Read, Write};
+use std::io::{Read, Seek, Write};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+
+use crate::leitura::{PARADO, Partes};
 
 /// A versão deste programa.
 pub const VERSAO: &str = env!("CARGO_PKG_VERSION");
@@ -128,10 +130,8 @@ pub struct Pacote {
     pub sha256: Option<String>,
     /// a versão do lançamento (vai na mensagem assinada)
     pub versao: String,
-    /// endereço da assinatura (`<pacote>.sig`), quando publicada
+    /// endereço da assinatura (`<pacote>.sig`); sem ela, não instala
     pub assinatura: Option<String>,
-    /// sem assinatura válida, não instala (o repositório oficial)
-    pub exige_assinatura: bool,
 }
 
 /// Um lançamento publicado.
@@ -196,7 +196,6 @@ fn ler_um(v: &Value) -> Option<Lancamento> {
                         tamanho: x.get("size").and_then(Value::as_u64).unwrap_or(0),
                         sha256: x.get("digest").and_then(Value::as_str).and_then(sha_de),
                         versao: tag.trim_start_matches(['v', 'V']).to_string(),
-                        exige_assinatura: false,
                     }
                 })
         });
@@ -222,7 +221,6 @@ fn ler_um(v: &Value) -> Option<Lancamento> {
         sha256: sha_de(&s(v, "sha256")),
         versao: versao.clone(),
         assinatura: Some(s(v, "sig")).filter(|x| !x.is_empty()),
-        exige_assinatura: false,
     });
     Some(Lancamento {
         pre: v.get("prerelease").and_then(Value::as_bool).unwrap_or(false) || ver.e_pre(),
@@ -247,14 +245,22 @@ pub fn escolher(lista: Vec<Lancamento>, atual: &str, pre: bool) -> Option<Lancam
 
 pub use feedback::relato::endereco_valido;
 
-fn agente() -> ureq::Agent {
+/// `corpo`: o prazo para receber tudo, depois dos cabeçalhos. De um endereço `https`, nenhum desvio leva a `http`.
+fn agente(url: &str, corpo: Duration) -> ureq::Agent {
     ureq::Agent::config_builder()
         .timeout_connect(Some(Duration::from_secs(15)))
         .timeout_recv_response(Some(Duration::from_secs(30)))
+        .timeout_recv_body(Some(corpo))
+        .https_only(url.trim().to_lowercase().starts_with("https://"))
         .user_agent(concat!("Audiophile/", env!("CARGO_PKG_VERSION")))
         .build()
         .new_agent()
 }
+
+/// O prazo do que é pequeno: a lista de versões, o SHA-256, a assinatura.
+const PRAZO_TEXTO: Duration = Duration::from_secs(60);
+/// O do pacote é só a rede de segurança; quem percebe a conexão parada é o [`Partes`].
+const PRAZO_PACOTE: Duration = Duration::from_secs(6 * 3600);
 
 /// O repositório público só de lançamentos (sem código).
 pub const OFICIAL: &str = "https://api.github.com/repos/Alamuto/audiophile-releases/releases";
@@ -264,6 +270,10 @@ const DOWNLOADS: &str = "https://github.com/Alamuto/audiophile-releases/releases
 
 /// A chave pública Ed25519 de quem publica (`tools/assinar`; a privada fica fora do repositório).
 pub const CHAVE_PUBLICA: &str = "4397173e5e40348d69164b7b402894fb6243800bab449c6f429224e7d01249d4";
+/// A pública da chave de reserva, que fica fora do computador para o dia em que a principal se perder ou vazar.
+/// Vazia: ainda não há uma, e nada confere com ela. Só vale nas versões publicadas depois de preenchida.
+pub const CHAVE_RESERVA: &str = "";
+pub const CHAVES_PUBLICAS: &[&str] = &[CHAVE_PUBLICA, CHAVE_RESERVA];
 
 /// O que a assinatura cobre: o nome do pacote, a versão e o SHA-256 (o mesmo texto do `tools/assinar`).
 pub fn mensagem_assinada(nome: &str, versao: &str, sha256: &str) -> String {
@@ -299,7 +309,7 @@ pub fn assinatura_confere(chave_hex: &str, nome: &str, versao: &str, sha256: &st
 }
 
 fn texto_curto(url: &str) -> Result<String, String> {
-    let mut r = agente().get(url).call().map_err(|e| e.to_string())?;
+    let mut r = agente(url, PRAZO_TEXTO).get(url).call().map_err(|e| e.to_string())?;
     r.body_mut()
         .with_config()
         .limit(16 * 1024)
@@ -311,7 +321,10 @@ fn texto_curto(url: &str) -> Result<String, String> {
 /// SHA-256 do `.sha256` publicado ao lado e a assinatura do `.sig`.
 fn pela_pagina(atual: &str) -> Result<Estado, String> {
     use ureq::ResponseExt as _;
-    let r = agente().get(ULTIMA).call().map_err(|e| e.to_string())?;
+    let r = agente(ULTIMA, PRAZO_TEXTO)
+        .get(ULTIMA)
+        .call()
+        .map_err(|e| e.to_string())?;
     let fim = r.get_uri().to_string();
     let tag = fim
         .split_once("/releases/tag/")
@@ -339,7 +352,6 @@ fn pela_pagina(atual: &str) -> Result<Estado, String> {
             tamanho: 0,
             sha256,
             versao,
-            exige_assinatura: true,
         }),
     };
     Ok(match escolher(vec![l], atual, false) {
@@ -370,7 +382,7 @@ pub fn verificar_contra(endereco: &str, atual: &str, pre: bool) -> Result<Estado
         return Err(i18n::tr!("o endereço das atualizações precisa ser https://").to_string());
     }
     let oficial = endereco == OFICIAL;
-    let mut r = match agente()
+    let mut r = match agente(endereco, PRAZO_TEXTO)
         .get(endereco)
         .header("Accept", "application/vnd.github+json, application/json")
         .call()
@@ -391,18 +403,41 @@ pub fn verificar_contra(endereco: &str, atual: &str, pre: bool) -> Result<Estado
         .map_err(|e| e.to_string())?;
     let v: Value = serde_json::from_slice(&corpo).map_err(|e| e.to_string())?;
     Ok(match escolher(ler_feed(&v), atual, pre) {
-        Some(mut l) => {
-            if let Some(p) = l.pacote.as_mut() {
-                p.exige_assinatura = oficial;
-            }
-            Estado::Nova(l)
-        }
+        Some(l) => Estado::Nova(l),
         None => Estado::EmDia,
     })
 }
 
-/// Baixa o pacote para `pasta`, conferindo o tamanho e o SHA-256. `progresso(baixado, total)`.
-pub fn baixar(p: &Pacote, pasta: &Path, mut progresso: impl FnMut(u64, u64)) -> Result<PathBuf, String> {
+/// Traz a versão nova: baixa, confere e extrai em `dados/atualizacoes/<versão>`. Devolve o `audiophile-desktop.exe`
+/// extraído, que roda com `--instalar`.
+pub fn trazer(p: &Pacote, dados: &Path) -> Result<PathBuf, String> {
+    trazer_com(p, dados, VERSAO, CHAVES_PUBLICAS)
+}
+
+fn trazer_com(p: &Pacote, dados: &Path, atual: &str, chaves: &[&str]) -> Result<PathBuf, String> {
+    let pasta = dados.join("atualizacoes").join(p.versao.replace(['/', '\\', ':'], "_"));
+    let zip = baixar_com(p, &pasta, atual, chaves, PARADO, |_, _| {})?;
+    extrair(&zip, p.sha256.as_deref(), &pasta.join("app"))
+}
+
+/// Baixa o pacote para `pasta`, conferindo a versão, o tamanho, o SHA-256 e a assinatura.
+/// `progresso(baixado, total)`.
+pub fn baixar(p: &Pacote, pasta: &Path, progresso: impl FnMut(u64, u64)) -> Result<PathBuf, String> {
+    baixar_com(p, pasta, VERSAO, CHAVES_PUBLICAS, PARADO, progresso)
+}
+
+fn baixar_com(
+    p: &Pacote,
+    pasta: &Path,
+    atual: &str,
+    chaves: &[&str],
+    parado: Duration,
+    mut progresso: impl FnMut(u64, u64),
+) -> Result<PathBuf, String> {
+    // a versão é a que a assinatura cobre: um pacote antigo, mesmo assinado, não passa por atualização
+    if Versao::ler(&p.versao) <= Versao::ler(atual) {
+        return Err(i18n::tr!("o pacote não é mais novo que o app; nada foi instalado").to_string());
+    }
     let Some(esperado) = p.sha256.clone() else {
         return Err(i18n::tr!("o lançamento não publicou o SHA-256 do pacote; baixe pela página").to_string());
     };
@@ -422,57 +457,102 @@ pub fn baixar(p: &Pacote, pasta: &Path, mut progresso: impl FnMut(u64, u64)) -> 
     std::fs::create_dir_all(pasta).map_err(|e| e.to_string())?;
     let destino = pasta.join(&nome);
     let parte = pasta.join(format!("{nome}.parte"));
-    let mut r = agente().get(&p.url).call().map_err(|e| e.to_string())?;
-    let total = r.body().content_length().unwrap_or(p.tamanho);
-    let mut leitor = r.body_mut().with_config().limit(1024 * 1024 * 1024).reader();
-    let mut f = std::fs::File::create(&parte).map_err(|e| e.to_string())?;
-    let mut h = Sha256::new();
-    let mut buf = vec![0u8; 256 * 1024];
-    let mut feito = 0u64;
-    loop {
-        let n = leitor.read(&mut buf).map_err(|e| e.to_string())?;
-        if n == 0 {
-            break;
-        }
-        h.update(&buf[..n]);
-        f.write_all(&buf[..n]).map_err(|e| e.to_string())?;
-        feito += n as u64;
-        progresso(feito, total);
-    }
-    f.sync_all().map_err(|e| e.to_string())?;
-    drop(f);
-    let achado: String = h.finalize().iter().map(|b| format!("{b:02x}")).collect();
-    if achado != esperado || (p.tamanho > 0 && feito != p.tamanho) {
-        let _ = std::fs::remove_file(&parte);
-        return Err(i18n::tr!("o pacote baixado não confere (SHA-256 diferente); nada foi instalado").to_string());
-    }
-    if let Err(e) = conferir_assinatura_do(p, &achado) {
+    let feito = receber(p, &parte, &esperado, parado, &mut progresso)
+        .and_then(|()| conferir_assinatura_do(p, &esperado, chaves))
+        .and_then(|()| std::fs::rename(&parte, &destino).map_err(|e| e.to_string()));
+    if let Err(e) = feito {
         let _ = std::fs::remove_file(&parte);
         return Err(e);
     }
-    std::fs::rename(&parte, &destino).map_err(|e| e.to_string())?;
     Ok(destino)
 }
 
-/// A assinatura do pacote, quando publicada (e obrigatória no repositório oficial).
-fn conferir_assinatura_do(p: &Pacote, sha256: &str) -> Result<(), String> {
+/// O pacote em `parte`, só se for o do SHA-256 publicado.
+fn receber(
+    p: &Pacote,
+    parte: &Path,
+    esperado: &str,
+    parado: Duration,
+    progresso: &mut impl FnMut(u64, u64),
+) -> Result<(), String> {
+    let r = agente(&p.url, PRAZO_PACOTE)
+        .get(&p.url)
+        .call()
+        .map_err(|e| e.to_string())?;
+    let total = r.body().content_length().unwrap_or(p.tamanho);
+    let corpo = r.into_body().into_with_config().limit(1024 * 1024 * 1024).reader();
+    let mut partes = Partes::de(corpo, parado);
+    let mut f = std::fs::File::create(parte).map_err(|e| e.to_string())?;
+    let mut h = Sha256::new();
+    let mut feito = 0u64;
+    while let Some(b) = partes.proxima(None).map_err(|e| e.to_string())? {
+        h.update(&b);
+        f.write_all(&b).map_err(|e| e.to_string())?;
+        feito += b.len() as u64;
+        progresso(feito, total);
+    }
+    f.sync_all().map_err(|e| e.to_string())?;
+    if em_hex(&h.finalize()) != esperado || (p.tamanho > 0 && feito != p.tamanho) {
+        return Err(nao_confere());
+    }
+    Ok(())
+}
+
+fn em_hex(b: &[u8]) -> String {
+    b.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+fn nao_confere() -> String {
+    i18n::tr!("o pacote baixado não confere (SHA-256 diferente); nada foi instalado").to_string()
+}
+
+/// A assinatura do pacote, com qualquer uma das chaves. Sem ela, ou sem conseguir lê-la, não instala.
+fn conferir_assinatura_do(p: &Pacote, sha256: &str, chaves: &[&str]) -> Result<(), String> {
     let sem = || i18n::tr!("o pacote não tem uma assinatura válida de quem publica; nada foi instalado").to_string();
     let Some(url) = p.assinatura.as_deref().filter(|u| endereco_valido(u)) else {
-        return if p.exige_assinatura { Err(sem()) } else { Ok(()) };
+        return Err(sem());
     };
-    match texto_curto(url) {
-        Ok(t) if assinatura_confere(CHAVE_PUBLICA, &p.nome, &p.versao, sha256, &t) => Ok(()),
-        Ok(_) => Err(sem()),
-        // assinatura publicada mas inalcançável: no oficial não instala; fora dele, segue o SHA-256
-        Err(_) if !p.exige_assinatura => Ok(()),
-        Err(e) => Err(format!("{}: {e}", sem())),
+    let t = texto_curto(url).map_err(|e| format!("{}: {e}", sem()))?;
+    if chaves
+        .iter()
+        .any(|k| assinatura_confere(k, &p.nome, &p.versao, sha256, &t))
+    {
+        Ok(())
+    } else {
+        Err(sem())
     }
 }
 
+/// Abre para ler sem deixar ninguém gravar nem trocar o arquivo enquanto isso (no Windows).
+fn abrir_preso(arquivo: &Path) -> std::io::Result<std::fs::File> {
+    let mut o = std::fs::OpenOptions::new();
+    o.read(true);
+    #[cfg(windows)]
+    {
+        use std::os::windows::fs::OpenOptionsExt as _;
+        // FILE_SHARE_READ
+        o.share_mode(1);
+    }
+    o.open(arquivo)
+}
+
 /// Tira do `.zip` só os arquivos esperados (pelo nome, sem pastas) para `pasta`. Devolve o
-/// `audiophile-desktop.exe` extraído.
-pub fn extrair(zip: &Path, pasta: &Path) -> Result<PathBuf, String> {
-    let f = std::fs::File::open(zip).map_err(|e| e.to_string())?;
+/// `audiophile-desktop.exe` extraído. `sha256` é o do pacote que o [`baixar`] conferiu: o arquivo ficou no disco
+/// desde então, e o que se extrai é o mesmo que se confere aqui.
+pub fn extrair(zip: &Path, sha256: Option<&str>, pasta: &Path) -> Result<PathBuf, String> {
+    let mut f = abrir_preso(zip).map_err(|e| e.to_string())?;
+    let mut h = Sha256::new();
+    let mut buf = vec![0u8; 256 * 1024];
+    loop {
+        match f.read(&mut buf).map_err(|e| e.to_string())? {
+            0 => break,
+            n => h.update(&buf[..n]),
+        }
+    }
+    if Some(em_hex(&h.finalize()).as_str()) != sha256 {
+        return Err(nao_confere());
+    }
+    f.rewind().map_err(|e| e.to_string())?;
     let mut z = zip::ZipArchive::new(f).map_err(|e| e.to_string())?;
     std::fs::create_dir_all(pasta).map_err(|e| e.to_string())?;
     let mut achados = Vec::new();
@@ -557,7 +637,19 @@ mod testes {
     fn enderecos() {
         assert!(endereco_valido("https://api.github.com/repos/a/b/releases"));
         assert!(endereco_valido("http://127.0.0.1:8000/feed.json"));
-        assert!(!endereco_valido("http://exemplo.com/feed.json"));
+        assert!(endereco_valido("http://[::1]:8000/") && endereco_valido("HTTPS://Exemplo.com/A"));
+        for u in [
+            "http://exemplo.com/feed.json",
+            "http://localhost@exemplo.com/feed.json",
+            "http://127.0.0.1:80@exemplo.com/",
+            "http://127.0.0.1.exemplo.com/",
+            "http://localhostx.exemplo.com/",
+            "https://a:b@exemplo.com/",
+            "https://",
+            "ftp://127.0.0.1/",
+        ] {
+            assert!(!endereco_valido(u), "{u}");
+        }
         assert_eq!(verificar_contra("", "0.0.1", false), Ok(Estado::Desligado));
         assert_eq!(efetivo("  "), OFICIAL);
         assert!(endereco_valido(OFICIAL));
@@ -574,7 +666,6 @@ mod testes {
             sha256: None,
             versao: "1.0.0".into(),
             assinatura: None,
-            exige_assinatura: false,
         };
         assert!(baixar(&p, &std::env::temp_dir(), |_, _| {}).is_err());
     }
@@ -610,7 +701,7 @@ mod testes {
     /// `AUDIOPHILE_PACOTE=<arquivo assinado> AUDIOPHILE_VERSAO=x cargo test … -- --ignored`: confere um
     /// pacote assinado pelo `tools/assinar` com a chave embutida (antes de publicar).
     #[test]
-    #[ignore]
+    #[ignore = "antes de publicar: precisa de AUDIOPHILE_PACOTE e AUDIOPHILE_VERSAO"]
     fn zz_pacote_assinado_confere() {
         let arq = std::path::PathBuf::from(std::env::var("AUDIOPHILE_PACOTE").unwrap());
         let versao = std::env::var("AUDIOPHILE_VERSAO").unwrap();
@@ -623,20 +714,211 @@ mod testes {
         assert!(assinatura_confere(CHAVE_PUBLICA, &nome, &versao, &sha, &sig));
     }
 
+    fn sha(b: &[u8]) -> String {
+        em_hex(&Sha256::digest(b))
+    }
+
+    fn pasta(nome: &str) -> PathBuf {
+        let d = std::env::temp_dir().join(format!("audiophile-at-{nome}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        d
+    }
+
+    /// Um lugar que publica o pacote `corpo` com a assinatura `sig`; em `/para`, manda a metade e emudece.
+    fn publicar(corpo: &'static [u8], sig: String) -> String {
+        servir(move |_, caminho| {
+            if caminho.ends_with(".sig") {
+                sig.clone().into_bytes()
+            } else {
+                corpo.to_vec()
+            }
+        })
+    }
+
+    /// Um servidor HTTP que responde `f(base, caminho)`; em `/para`, manda a metade e emudece.
+    fn servir(f: impl Fn(&str, &str) -> Vec<u8> + Send + 'static) -> String {
+        use std::io::{BufRead, BufReader};
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("http://{}", l.local_addr().unwrap());
+        let aqui = base.clone();
+        std::thread::spawn(move || {
+            let mut presos = Vec::new();
+            for mut s in l.incoming().flatten() {
+                let mut r = BufReader::new(s.try_clone().unwrap());
+                let mut linha = String::new();
+                let _ = r.read_line(&mut linha);
+                let mut h = String::new();
+                while r.read_line(&mut h).unwrap_or(0) > 0 && !h.trim().is_empty() {
+                    h.clear();
+                }
+                let caminho = linha.split(' ').nth(1).unwrap_or("");
+                let b = f(&aqui, caminho);
+                let _ = write!(
+                    s,
+                    "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n",
+                    b.len()
+                );
+                if caminho == "/para" {
+                    let _ = s.write_all(&b[..b.len() / 2]);
+                    presos.push(s);
+                } else {
+                    let _ = s.write_all(&b);
+                }
+            }
+        });
+        base
+    }
+
     #[test]
-    fn oficial_sem_assinatura_nao_instala() {
-        let mut p = Pacote {
+    fn so_instala_mais_novo_e_assinado_por_uma_das_chaves() {
+        use ed25519_dalek::{Signer, SigningKey};
+        const ZIP: &[u8] = b"pacote de mentira";
+        let (k, outra) = (SigningKey::from_bytes(&[7u8; 32]), SigningKey::from_bytes(&[8u8; 32]));
+        let (kh, outrah) = (
+            em_hex(k.verifying_key().as_bytes()),
+            em_hex(outra.verifying_key().as_bytes()),
+        );
+        let assinar = |v: &str| em_hex(&k.sign(mensagem_assinada("a.zip", v, &sha(ZIP)).as_bytes()).to_bytes());
+        let d = pasta("baixar");
+        let base = publicar(ZIP, assinar("9.0.0"));
+        let p = Pacote {
             nome: "a.zip".into(),
-            url: "https://x/a.zip".into(),
-            tamanho: 1,
-            sha256: Some("a".repeat(64)),
+            url: format!("{base}/a.zip"),
+            tamanho: ZIP.len() as u64,
+            sha256: Some(sha(ZIP)),
             versao: "9.0.0".into(),
-            assinatura: None,
-            exige_assinatura: true,
+            assinatura: Some(format!("{base}/a.zip.sig")),
         };
-        assert!(conferir_assinatura_do(&p, &"a".repeat(64)).is_err());
-        p.exige_assinatura = false;
-        assert!(conferir_assinatura_do(&p, &"a".repeat(64)).is_ok());
+        let vai = |p: &Pacote, atual: &str, chaves: &[&str]| baixar_com(p, &d, atual, chaves, PARADO, |_, _| {});
+        assert_eq!(std::fs::read(vai(&p, "1.0.0", &[&kh, ""]).unwrap()).unwrap(), ZIP);
+        // a de reserva vale igual, e a vaga vazia não vale por ninguém
+        assert!(vai(&p, "1.0.0", &[&outrah, &kh]).is_ok());
+        assert!(vai(&p, "1.0.0", &[&outrah, ""]).is_err());
+        // assinado de verdade, mas não é mais novo
+        assert!(vai(&p, "9.0.0", &[&kh]).is_err());
+        assert!(vai(&p, "9.1.0", &[&kh]).is_err());
+        // sem assinatura, ou com ela fora do ar, não instala, venha de onde vier
+        let sem = Pacote {
+            assinatura: None,
+            ..p.clone()
+        };
+        assert!(vai(&sem, "1.0.0", &[&kh]).is_err());
+        let fora = Pacote {
+            assinatura: Some("http://127.0.0.1:9/a.zip.sig".into()),
+            ..p.clone()
+        };
+        assert!(vai(&fora, "1.0.0", &[&kh]).is_err());
+        // o pacote antigo publicado como se fosse novo
+        let velho = Pacote {
+            assinatura: Some(format!("{}/a.zip.sig", publicar(ZIP, assinar("2.0.0")))),
+            ..p.clone()
+        };
+        assert!(vai(&velho, "3.0.0", &[&kh]).is_err());
+        // a conexão que parou não prende a tela, e nada fica pela metade
+        let para = Pacote {
+            url: format!("{base}/para"),
+            ..p.clone()
+        };
+        let t = std::time::Instant::now();
+        assert!(baixar_com(&para, &d, "1.0.0", &[&kh], Duration::from_millis(500), |_, _| {}).is_err());
+        assert!(t.elapsed() < Duration::from_secs(20));
+        assert!(!d.join("a.zip.parte").exists());
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// O caminho feliz inteiro, pelas funções que a tela chama: a lista de versões no formato do GitHub, o pacote
+    /// assinado, a troca dos executáveis de uma versão instalada e, no fim, "em dia". Só o registro do Windows é de
+    /// mentira, e a chave é a do teste.
+    #[test]
+    fn da_lista_de_versoes_ao_app_instalado() {
+        use crate::instalar as inst;
+        use crate::migracao::troca::{Registro as _, RegistroMemoria};
+        use ed25519_dalek::{Signer, SigningKey};
+        let d = pasta("feliz");
+        let k = SigningKey::from_bytes(&[7u8; 32]);
+        let kh = em_hex(k.verifying_key().as_bytes());
+        let mut zip = Vec::new();
+        {
+            let mut w = zip::ZipWriter::new(std::io::Cursor::new(&mut zip));
+            let o = zip::write::SimpleFileOptions::default();
+            for (n, c) in [("audiophile-desktop.exe", "app novo"), ("audiophile.exe", "cli nova")] {
+                w.start_file(format!("Audiophile/{n}"), o).unwrap();
+                w.write_all(c.as_bytes()).unwrap();
+            }
+            w.finish().unwrap();
+        }
+        let nome = "Audiophile-9.0.0-windows-x64.zip";
+        let digest = sha(&zip);
+        let sig = em_hex(&k.sign(mensagem_assinada(nome, "9.0.0", &digest).as_bytes()).to_bytes());
+        let base = servir(move |base, caminho| {
+            match caminho {
+            "/releases" => json!([
+                {"tag_name": "v9.0.0", "html_url": format!("{base}/p"), "body": "notas", "assets": [
+                    {"name": nome, "browser_download_url": format!("{base}/{nome}"), "size": zip.len(),
+                     "digest": format!("sha256:{digest}")},
+                    {"name": format!("{nome}.sig"), "browser_download_url": format!("{base}/{nome}.sig"), "size": 129}]},
+                {"tag_name": "v0.0.1", "html_url": format!("{base}/v"), "body": "", "assets": []}
+            ])
+            .to_string()
+            .into_bytes(),
+            c if c.ends_with(".sig") => sig.clone().into_bytes(),
+            _ => zip.clone(),
+        }
+        });
+        let feed = format!("{base}/releases");
+
+        // a versão de antes, instalada e iniciando com o Windows
+        let (instalada, antiga) = (d.join("Programs"), d.join("antiga"));
+        std::fs::create_dir_all(&antiga).unwrap();
+        for n in ARQUIVOS {
+            std::fs::write(antiga.join(n), "velho").unwrap();
+        }
+        let mut reg = RegistroMemoria::default();
+        inst::instalar(&antiga, &instalada, &mut reg).unwrap();
+        std::fs::remove_dir_all(&antiga).unwrap();
+
+        // "Procurar agora" → "Baixar e instalar"
+        let Estado::Nova(l) = verificar(&feed, false).unwrap() else {
+            panic!("devia achar a 9.0.0");
+        };
+        assert_eq!((l.versao.as_str(), l.notas.as_str()), ("9.0.0", "notas"));
+        let p = l.pacote.unwrap();
+        // com as chaves do app este pacote não passa: é a assinatura que vale
+        assert!(trazer(&p, &d).is_err());
+        let exe = trazer_com(&p, &d, VERSAO, &[&kh]).unwrap();
+        assert!(exe.starts_with(d.join("atualizacoes").join("9.0.0")));
+
+        // o exe novo com `--instalar`: instala o que está ao lado dele onde o app já estava
+        let onde = inst::instalado_em(&reg).unwrap();
+        let f = inst::instalar(exe.parent().unwrap(), &onde, &mut reg).unwrap();
+        assert_eq!(
+            (f.antes.as_deref(), &f.exe),
+            (Some(VERSAO), &instalada.join(ARQUIVOS[0]))
+        );
+        assert_eq!(std::fs::read_to_string(&f.exe).unwrap(), "app novo");
+        assert_eq!(
+            std::fs::read_to_string(instalada.join(ARQUIVOS[1])).unwrap(),
+            "cli nova"
+        );
+        assert_eq!(
+            std::fs::read_dir(&instalada).unwrap().count(),
+            2,
+            "nem .novo nem .velho"
+        );
+        assert!(reg.ler(inst::CHAVE_DESINSTALAR, "DisplayVersion").is_some());
+        // já atualizado, não oferece de novo
+        assert_eq!(verificar_contra(&feed, "9.0.0", false), Ok(Estado::EmDia));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A vaga da reserva, vazia ou preenchida, nunca pode ser um texto que não é chave.
+    #[test]
+    fn as_chaves_embutidas_sao_chaves() {
+        assert!(de_hex::<32>(CHAVE_PUBLICA).is_some());
+        assert!(CHAVE_RESERVA.is_empty() || de_hex::<32>(CHAVE_RESERVA).is_some());
+        assert_ne!(CHAVE_PUBLICA, CHAVE_RESERVA);
+        assert!(!assinatura_confere("", "a", "1", "b", &"0".repeat(128)));
     }
 
     #[test]
@@ -670,7 +952,12 @@ mod testes {
             }
             w.finish().unwrap();
         }
-        let exe = extrair(&z, &d.join("x")).unwrap();
+        let certo = sha(&std::fs::read(&z).unwrap());
+        // trocado depois de conferido: nada sai dele
+        assert!(extrair(&z, Some(&sha(b"outro")), &d.join("y")).is_err());
+        assert!(extrair(&z, None, &d.join("y")).is_err());
+        assert!(!d.join("y").exists());
+        let exe = extrair(&z, Some(&certo), &d.join("x")).unwrap();
         assert_eq!(std::fs::read_to_string(exe).unwrap(), "app");
         assert_eq!(std::fs::read_dir(d.join("x")).unwrap().count(), 2);
         assert!(!d.join("mal.exe").exists());

@@ -62,7 +62,9 @@ import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
 import app.audiophile.Ligacao
 import app.audiophile.Sincronizacao
+import app.audiophile.OrigemDoConvite
 import app.audiophile.estado
+import app.audiophile.pedirParaParear
 import app.audiophile.tema.Icones
 import app.audiophile.tema.LocalPaleta
 import app.audiophile.tema.Tato
@@ -143,6 +145,14 @@ fun TelaPc(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             return@LazyColumn
         }
         item(key = "status") { Status() }
+        item(key = "dica") {
+            DicaUmaVez(
+                "pc",
+                Icones.listChecks,
+                if (estado.prefs.pcOuve) trf("Em “{tela}” você escolhe o que fica guardado para tocar sem internet. Fora de casa, o resto também toca, mais leve.", "tela" to tituloDaEscolha())
+                else trf("Em “{tela}” você escolhe o que vem do PC. O que já chegou toca em qualquer lugar, sem internet.", "tela" to tituloDaEscolha()),
+            )
+        }
         if (pc.ligacao == Ligacao.Ok || pc.naFila > 0 || pc.ligacao == Ligacao.Fora) {
             if (pc.pode("pedir") || pc.permissoes.isEmpty()) item(key = "pedir") { Pedir(nav) }
             if (pc.pode("controlar")) item(key = "tocando") { TocandoNoPc() }
@@ -205,15 +215,14 @@ private fun Parear(nav: Navegacao) {
             val colado = cb.primaryClip?.getItemAt(0)?.text?.toString()?.takeIf { it.startsWith("audiophile:") } ?: ""
             Ui.texto =
                 PedidoTexto(tr("Link do PC"), colado, tr("Parear")) { link ->
-                    pareando = true
-                    estado.pc.parear(link) {
+                    estado.pc.pedirParaParear(link, OrigemDoConvite.Colado, { pareando = true }) {
                         pareando = false
                         erro = it
                     }
                 }
         }
         Spacer(Modifier.height(Tokens.x2))
-        Texto(tr("Ou toque no link do QR com a câmera do sistema: o app abre já pareando."), Tokens.tipoCaption, cores.textFaint, linhas = 2)
+        Texto(tr("Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear."), Tokens.tipoCaption, cores.textFaint, linhas = 2)
         if (pareando) Texto(tr("Pareando…"), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(top = Tokens.x3))
         erro?.let { Texto(it, Tokens.tipoCallout, Tokens.tomError, linhas = 3, modifier = Modifier.padding(top = Tokens.x3)) }
     }
