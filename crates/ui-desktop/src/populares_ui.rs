@@ -2,6 +2,7 @@
 //! juntas com as suas reproduções. As que estão na coleção tocam; as que faltam podem ser pedidas à esteira
 //! (o mesmo caminho do "Pedir": plugins primeiro, depois o Soulseek, com as regras de qualidade e de destino).
 
+use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::time::Duration;
@@ -108,7 +109,16 @@ pub fn juntar(pop: &[Popular], faixas: &[usize], c: &Colecao, limite: usize) -> 
             l.push((PESO_SUAS * f64::from(n) / max_suas, ItemPopular::Tem { fi, escutas: 0 }));
         }
     }
-    l.sort_by(|a, b| b.0.total_cmp(&a.0));
+    // empate: a tocada por último, depois o título e a faixa. Sem isto, as que vêm da tabela (sem ordem) trocavam
+    // de lugar a cada quadro, com a linha mudando debaixo do mouse
+    let empate = |i: &ItemPopular| match i {
+        ItemPopular::Tem { fi, .. } => {
+            let f = &c.faixas[*fi];
+            (Reverse(f.tocada_em), chave_titulo(f.titulo_ou_arquivo()), *fi)
+        }
+        ItemPopular::Falta(p) => (Reverse(0), chave_titulo(&p.titulo), usize::MAX),
+    };
+    l.sort_by(|a, b| b.0.total_cmp(&a.0).then_with(|| empate(&a.1).cmp(&empate(&b.1))));
     l.into_iter().take(limite).map(|(_, i)| i).collect()
 }
 
@@ -300,6 +310,27 @@ mod testes {
             titulo: titulo.into(),
             escutas,
             ..Default::default()
+        }
+    }
+
+    /// A página do artista refaz a lista a cada quadro: com o mesmo número de reproduções, a ordem não pode mudar.
+    #[test]
+    fn empatadas_ficam_no_lugar() {
+        let titulos = ["Wave", "Sabiá", "Garota", "Chega", "Samba", "Águas"];
+        let mut faixas: Vec<Faixa> = titulos.iter().map(|t| fx(t, 1, "flac", 16)).collect();
+        faixas[0].tocada_vezes = 2;
+        faixas[4].tocada_em = 20;
+        faixas[2].tocada_em = 10;
+        let c = colecao(faixas);
+        for _ in 0..100 {
+            let ordem: Vec<&str> = juntar(&[], &[0, 1, 2, 3, 4, 5], &c, 10)
+                .iter()
+                .map(|i| match i {
+                    ItemPopular::Tem { fi, .. } => titulos[*fi],
+                    ItemPopular::Falta(_) => "falta",
+                })
+                .collect();
+            assert_eq!(ordem, ["Wave", "Samba", "Garota", "Águas", "Chega", "Sabiá"]);
         }
     }
 
