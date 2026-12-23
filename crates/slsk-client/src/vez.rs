@@ -81,7 +81,7 @@ impl Vez {
 
 /// Vigia as buscas da pessoa: se elas começam a voltar vazias depois de terem dado resultado, o
 /// servidor provavelmente parou de passar as buscas desta conta adiante.
-#[derive(Debug, Default)]
+#[derive(Debug)]
 pub struct Vigia {
     /// buscas da pessoa ainda dentro da espera: (token, começo, resultados)
     abertas: Vec<(u32, Instant, usize)>,
@@ -90,6 +90,20 @@ pub struct Vigia {
     pub vazias_seguidas: u32,
     /// já avisou que parou (e ainda não voltou)
     pub parado: bool,
+    /// quanto esperar por respostas ([`ESPERA_VAZIA`]; os testes usam menos)
+    pub espera: Duration,
+}
+
+impl Default for Vigia {
+    fn default() -> Self {
+        Self {
+            abertas: Vec::new(),
+            ja_deu: false,
+            vazias_seguidas: 0,
+            parado: false,
+            espera: ESPERA_VAZIA,
+        }
+    }
 }
 
 /// O que mudou ao conferir as buscas.
@@ -106,6 +120,16 @@ impl Vigia {
         self.abertas.push((token, agora, 0));
     }
 
+    /// A pessoa fechou a busca: o que chegasse dela já não seria visto, então ela não prova nada.
+    pub fn fechou(&mut self, token: u32) {
+        self.abertas.retain(|b| b.0 != token);
+    }
+
+    /// A conexão caiu: as buscas no meio do caminho não têm como receber resposta e não contam.
+    pub fn caiu(&mut self) {
+        self.abertas.clear();
+    }
+
     /// Chegaram resultados (de qualquer busca: as automáticas também provam que a rede responde).
     pub fn resultados(&mut self, token: u32) -> Option<Veredito> {
         if let Some(b) = self.abertas.iter_mut().find(|b| b.0 == token) {
@@ -119,8 +143,9 @@ impl Vigia {
 
     /// Fecha as buscas que deram o tempo; diz se agora parece bloqueio.
     pub fn conferir(&mut self, agora: Instant) -> Option<Veredito> {
+        let espera = self.espera;
         self.abertas.retain(|&(_, t, n)| {
-            if agora.duration_since(t) < ESPERA_VAZIA {
+            if agora.duration_since(t) < espera {
                 return true;
             }
             if n == 0 {

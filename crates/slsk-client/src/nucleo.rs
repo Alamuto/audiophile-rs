@@ -62,6 +62,9 @@ pub enum Pedido {
     PararBusca {
         token: u32,
     },
+    /// quanto uma busca da pessoa espera antes de contar como vazia (só os testes mudam)
+    #[doc(hidden)]
+    EsperaVazia(Duration),
     /// manda a mesma busca de novo
     RepetirBusca {
         token: u32,
@@ -667,7 +670,9 @@ impl Nucleo {
                 modo,
                 auto,
             } => self.buscar(token, &termo, modo, auto),
+            Pedido::EsperaVazia(t) => self.vigia.espera = t,
             Pedido::PararBusca { token } => {
+                self.vigia.fechou(token);
                 if let Some(b) = self.buscas.get_mut(&token) {
                     if b.desejo.is_some() {
                         b.ativa = false;
@@ -842,7 +847,8 @@ impl Nucleo {
                 ativa: true,
             },
         );
-        if !auto && modo == Modo::Global {
+        // sem conexão ela nem sai (`enviar_busca` avisa): não há resposta a esperar
+        if !auto && modo == Modo::Global && self.logado() {
             self.vigia.comecou(token, Instant::now());
         }
         if auto && modo == Modo::Desejo {
@@ -1039,6 +1045,7 @@ impl Nucleo {
                 let saiu = !matches!(s, Estado::Conectado { .. }) && self.logado();
                 if saiu {
                     self.estado = s.clone();
+                    self.vigia.caiu();
                     self.downloads_ao_sair();
                     self.social_ao_sair();
                 }

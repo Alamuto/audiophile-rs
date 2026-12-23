@@ -236,3 +236,83 @@ async fn quem_esta_com_a_porta_fechada_recebe_resultados_pela_conexao_indireta()
     let e = esperar(&a, |e| matches!(e, Evento::Resultados { .. })).await;
     assert!(matches!(e, Evento::Resultados { token: t, .. } if t == token));
 }
+
+/// Uma busca que deu resultado: a partir daqui, vazias seguidas parecem bloqueio. A espera cai de 30 s para 1.
+async fn com_uma_busca_boa(fs: &ServidorFalso) -> (slsk_client::Cliente, Cru) {
+    let (a, _p) = cliente(fs, "ana").await;
+    a.pedir(Pedido::EsperaVazia(std::time::Duration::from_secs(1)));
+    let mut b = Cru::entrar(fs, "bia").await;
+    a.buscar("Miles Davis", Modo::Global);
+    responder(&mut b).await;
+    esperar(&a, |e| matches!(e, Evento::Resultados { .. })).await;
+    (a, b)
+}
+
+/// Passa da espera e da conferência (1 por segundo) e diz se as automáticas foram pausadas.
+async fn pausou(a: &slsk_client::Cliente) -> bool {
+    tokio::time::sleep(std::time::Duration::from_millis(3_200)).await;
+    let mut avisou = false;
+    while let Ok(e) = a.eventos().try_recv() {
+        avisou |= matches!(e, Evento::BuscasPararam { .. });
+    }
+    assert_eq!(avisou, a.vez().pausada, "o aviso e a pausa andam juntos");
+    avisou
+}
+
+#[tokio::test]
+async fn buscas_fechadas_antes_do_resultado_nao_pausam_as_automaticas() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (a, _b) = com_uma_busca_boa(&fs).await;
+    for termo in ["Coltrane", "Monk", "Mingus"] {
+        let token = a.buscar(termo, Modo::Global);
+        a.pedir(Pedido::PararBusca { token });
+    }
+    assert!(!pausou(&a).await);
+}
+
+#[tokio::test]
+async fn buscas_interrompidas_pela_queda_nao_pausam_as_automaticas() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (a, _b) = com_uma_busca_boa(&fs).await;
+    for termo in ["Coltrane", "Monk"] {
+        let token = a.buscar(termo, Modo::Global);
+        esperar(
+            &a,
+            |e| matches!(e, Evento::BuscaIniciada { token: t, .. } if *t == token),
+        )
+        .await;
+    }
+    fs.derrubar("ana");
+    esperar(
+        &a,
+        |e| matches!(e, Evento::Estado(s) if !matches!(s, slsk_client::Estado::Conectado { .. })),
+    )
+    .await;
+    // e as que a pessoa tenta sem conexão falham na hora: também não contam
+    for termo in ["Mingus", "Naima"] {
+        a.buscar(termo, Modo::Global);
+        esperar(&a, |e| matches!(e, Evento::BuscaFalhou { .. })).await;
+    }
+    assert!(!pausou(&a).await);
+}
+
+#[tokio::test]
+async fn buscas_vazias_de_verdade_ainda_pausam_as_automaticas_e_um_resultado_libera() {
+    let fs = ServidorFalso::iniciar().await.unwrap();
+    let (a, mut b) = com_uma_busca_boa(&fs).await;
+    // uma fechada no meio não esconde as duas que ficaram sem resposta
+    a.buscar("Coltrane", Modo::Global);
+    let token = a.buscar("Monk", Modo::Global);
+    a.pedir(Pedido::PararBusca { token });
+    a.buscar("Mingus", Modo::Global);
+    let e = esperar(&a, |e| matches!(e, Evento::BuscasPararam { .. })).await;
+    assert!(matches!(e, Evento::BuscasPararam { vazias: 2 }));
+    assert!(a.vez().pausada);
+    for _ in 0..3 {
+        b.esperar(|e| matches!(e, slsk_net::Evento::Busca { .. })).await;
+    }
+    a.buscar("Miles Davis", Modo::Global);
+    responder(&mut b).await;
+    esperar(&a, |e| matches!(e, Evento::BuscasVoltaram)).await;
+    assert!(!a.vez().pausada);
+}
