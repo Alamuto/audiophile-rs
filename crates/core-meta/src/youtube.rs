@@ -13,7 +13,7 @@ use std::time::Duration;
 
 use serde_json::{Value, json};
 
-use crate::http::{self, ErroRede, Res, Ritmo, dobrar};
+use crate::http::{self, ErroRede, Res, Ritmo, achar_sem_caixa, dobrar};
 
 /// Uma playlist enorme não vira uma leitura sem fim.
 pub const MAX_VIDEOS: usize = 5_000;
@@ -626,10 +626,9 @@ fn sem_sujeira_no_fim(t: &str) -> String {
 
 /// Separa os convidados soltos no título: "Música ft. X, Y (Ao Vivo)" → ("Música (Ao Vivo)", ["X", "Y"]).
 fn convidados(t: &str) -> (String, Vec<String>) {
-    let baixo = t.to_lowercase();
     let corte = [" ft. ", " ft ", " feat. ", " feat ", " featuring ", " part. "]
         .iter()
-        .filter_map(|m| baixo.find(m).map(|i| (i, m.len())))
+        .filter_map(|m| achar_sem_caixa(t, m).map(|i| (i, m.len())))
         .min();
     let Some((i, n)) = corte.filter(|(i, _)| *i > 0) else {
         return (t.to_owned(), Vec::new());
@@ -754,7 +753,6 @@ fn artista_limpo(a: &str) -> String {
 /// Corta o que vem depois de `|`, `#`, `@` e dos créditos soltos. "Música | Artista" vira "Artista - Música"
 /// quando o lado de lá é o canal.
 fn sem_rabo(t: &str, canal: &str) -> String {
-    let baixo = t.to_lowercase();
     let corte = ['|', '｜', '‖']
         .iter()
         .filter_map(|c| t.find(*c).map(|i| (i, c.len_utf8())))
@@ -770,7 +768,7 @@ fn sem_rabo(t: &str, canal: &str) -> String {
                 " prod. by ",
             ]
             .iter()
-            .filter_map(|m| baixo.find(m).map(|i| (i, m.len()))),
+            .filter_map(|m| achar_sem_caixa(t, m).map(|i| (i, m.len()))),
         )
         .filter(|(i, _)| *i > 0)
         .min();
@@ -855,6 +853,17 @@ mod testes {
     fn l(t: &str, c: &str) -> (String, String, Certeza) {
         let x = limpar(t, c, false);
         (x.artista(), x.titulo, x.certeza)
+    }
+
+    #[test]
+    fn letras_que_mudam_de_tamanho_em_minusculas() {
+        assert_eq!(
+            convidados("İİİİ ft. 日本 (Ao Vivo)"),
+            ("İİİİ (Ao Vivo)".to_owned(), vec!["日本".to_owned()])
+        );
+        assert_eq!(sem_rabo("İİİİ Prod. By 日本", "canal"), "İİİİ");
+        // o caminho inteiro, com o canal também assim
+        let _ = l("İİİİ - 日本 FT. İé | İ", "İİİ Official");
     }
 
     #[test]

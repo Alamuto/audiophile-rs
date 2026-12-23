@@ -48,6 +48,13 @@ pub fn chave_artistas(artistas: &str, separadores: &[&str], excecoes: &[&str]) -
     para_delimitado(&individuais)
 }
 
+/// Os índices da versão em minúsculas valem para o próprio texto? `to_lowercase` muda o tamanho de alguns
+/// caracteres, e dois deles podem se compensar no total (`İ` cresce, `ẞ` encolhe): confere um por um.
+fn mesmos_indices(s: &str) -> bool {
+    s.chars()
+        .all(|c| c.to_lowercase().map(char::len_utf8).sum::<usize>() == c.len_utf8())
+}
+
 fn contem_sem_caixa(s: &str, parte: &str) -> bool {
     s.to_lowercase().contains(&parte.to_lowercase())
 }
@@ -59,7 +66,7 @@ fn trocar_sem_caixa(s: &str, alvo: &str, por: &str) -> String {
     }
     let (sl, al) = (s.to_lowercase(), alvo.to_lowercase());
     // to_lowercase pode mudar o tamanho em bytes; nesse caso raro, sem troca parcial
-    if sl.len() != s.len() || al.len() != alvo.len() {
+    if !mesmos_indices(s) || al.len() != alvo.len() {
         return s.replace(alvo, por);
     }
     let mut res = String::with_capacity(s.len());
@@ -76,7 +83,7 @@ fn trocar_sem_caixa(s: &str, alvo: &str, por: &str) -> String {
 /// Divide por " separador " (com espaço dos dois lados, sem diferenciar maiúsculas).
 fn dividir_por(s: &str, separadores: &[&str]) -> Vec<String> {
     let sl = s.to_lowercase();
-    let mesmos_bytes = sl.len() == s.len();
+    let mesmos_bytes = mesmos_indices(s);
     let alvos: Vec<String> = separadores.iter().map(|x| format!(" {} ", x.to_lowercase())).collect();
     let mut partes = Vec::new();
     let mut ini = 0;
@@ -216,6 +223,14 @@ pub fn juntar_nomes_com_barra<S: AsRef<str>>(valores: &[S]) -> Vec<String> {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn minusculas_de_outro_tamanho_nao_derrubam() {
+        // `İ` cresce um byte e `ẞ` encolhe um: o total fica igual e os índices não
+        assert_eq!(trocar_sem_caixa("İé AC/DCẞ", "ac/dc", "x"), "İé AC/DCẞ");
+        assert_eq!(dividir_por("İ日 & Bẞ", &["&"]).concat(), "İ日 & Bẞ");
+        assert_eq!(dividir_por("Ana E Bia", &["e"]), ["Ana", "Bia"]);
+    }
 
     // album-key-generator.spec.ts
     #[test]

@@ -115,7 +115,7 @@ impl Resposta {
     /// Erro com o começo do corpo (é onde os serviços explicam o motivo).
     pub fn erro(&self) -> ErroRede {
         let mut t = self.texto();
-        t.truncate(300);
+        t.truncate(t.floor_char_boundary(300));
         ErroRede::Status(self.status, t)
     }
 
@@ -238,6 +238,15 @@ pub fn s(v: &Value, chave: &str) -> String {
     v.get(chave).and_then(Value::as_str).unwrap_or_default().to_owned()
 }
 
+/// Onde está `marca` (só ASCII) em `t`, sem diferenciar maiúsculas. O índice vale para o próprio `t`: o da versão
+/// em minúsculas não vale, porque `to_lowercase` muda o tamanho de alguns caracteres (`İ`, `K` do Kelvin).
+pub(crate) fn achar_sem_caixa(t: &str, marca: &str) -> Option<usize> {
+    debug_assert!(marca.is_ascii() && !marca.is_empty());
+    t.as_bytes()
+        .windows(marca.len())
+        .position(|j| j.eq_ignore_ascii_case(marca.as_bytes()))
+}
+
 /// Título sem os enfeites que atrapalham a busca nos serviços: "(Remastered 2011)", "[Live]",
 /// " - 2011 Remaster", "feat. X".
 pub fn limpar_titulo(t: &str) -> String {
@@ -251,10 +260,9 @@ pub fn limpar_titulo(t: &str) -> String {
             _ => {}
         }
     }
-    let baixo = r.to_lowercase();
     let mut corte = r.len();
     for marca in [" - ", " feat. ", " feat ", " ft. ", " featuring "] {
-        if let Some(i) = baixo.find(marca) {
+        if let Some(i) = achar_sem_caixa(&r, marca) {
             corte = corte.min(i);
         }
     }
@@ -307,6 +315,33 @@ mod testes {
         assert_eq!(limpar_titulo("(Untitled)"), "(Untitled)");
         assert_eq!(primeiro_artista(";Björk;;Thom Yorke;"), "Björk");
         assert_eq!(dobrar("Björk & Sigur Rós"), "bjorksigurros");
+    }
+
+    #[test]
+    fn erro_com_acento_no_corte_nao_derruba() {
+        for (corpo, sobra) in [
+            (format!("{}é e mais", "a".repeat(299)).into_bytes(), 299),
+            // bytes inválidos viram U+FFFD, de 3 bytes
+            ([vec![b'a'; 298], vec![0xff; 5]].concat(), 298),
+            (vec![b'a'; 400], 300),
+            ("curto é".as_bytes().to_vec(), 8),
+        ] {
+            let r = Resposta {
+                status: 503,
+                corpo,
+                tipo: String::new(),
+            };
+            let ErroRede::Status(503, t) = r.erro() else {
+                panic!("devia ser o status")
+            };
+            assert_eq!(t.len(), sobra);
+        }
+    }
+
+    #[test]
+    fn titulo_que_muda_de_tamanho_em_minusculas() {
+        assert_eq!(limpar_titulo("İİİİ - 日本"), "İİİİ");
+        assert_eq!(limpar_titulo("\u{212a}\u{212a}é FEAT. Alguém"), "\u{212a}\u{212a}é");
     }
 
     #[test]

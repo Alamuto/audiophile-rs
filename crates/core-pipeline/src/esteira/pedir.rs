@@ -1223,7 +1223,8 @@ impl Esteira {
             let pr = partes(&f.caminho);
             let pai = pr[..pr.len().saturating_sub(1)].join("\\");
             let sub = if pai.to_lowercase().starts_with(&pasta.to_lowercase()) {
-                pai[pasta.len()..].trim_matches('\\').to_owned()
+                // `get`: caixas diferentes podem ter tamanhos diferentes
+                pai.get(pasta.len()..).unwrap_or_default().trim_matches('\\').to_owned()
             } else {
                 String::new()
             };
