@@ -269,6 +269,9 @@ pub struct LinhaColecao {
     pub tocada_em: i64,
     pub amada: bool,
     pub nota: u32,
+    /// FLAC falso (o Verificador): os kbps prováveis de onde veio. 0: não é falso, ou não se sabe. Não está no
+    /// banco: o motor preenche.
+    pub fonte_kbps: u32,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -616,6 +619,7 @@ impl Banco {
                     tocada_em: r.get(19)?,
                     amada: r.get::<_, i64>(20)? != 0,
                     nota: r.get(21)?,
+                    fonte_kbps: 0,
                 })
             })?
             .collect::<Result<_, _>>()?;

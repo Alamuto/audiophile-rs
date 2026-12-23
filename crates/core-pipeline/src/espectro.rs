@@ -21,7 +21,7 @@ use core_audio::decodificar::Decodificador;
 use rayon::prelude::*;
 use rustfft::FftPlanner;
 use rustfft::num_complex::Complex32;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Faixas de frequência (0..limite da amostragem).
 pub const LINHAS: usize = 512;
@@ -49,8 +49,12 @@ const PRATELEIRA_HZ: (f64, f64) = (18_500.0, 19_600.0);
 /// 88,2 kHz ou mais sem nada acima disso: veio de 44,1/48 kHz.
 const HIRES_TOPO_MIN_HZ: f64 = 27_000.0;
 
+/// A versão do detector: suba quando o mesmo arquivo puder ganhar outro veredito. Os resultados guardados com
+/// outra versão são refeitos.
+pub const DETECTOR: u32 = 1;
+
 /// Veredito de um arquivo ou do álbum.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Veredito {
     Ok,
@@ -211,6 +215,19 @@ pub fn fonte_provavel(corte_hz: f64) -> &'static str {
         "provável MP3 192–256 kbps"
     } else {
         "provável MP3 320 kbps / Opus / AAC alto"
+    }
+}
+
+/// Os kbps prováveis do arquivo com perdas de onde este veio (os mesmos degraus de [`fonte_provavel`]), para
+/// comparar um FLAC falso com um arquivo com perdas de verdade.
+pub fn kbps_da_fonte(corte_hz: Option<u32>) -> u32 {
+    match corte_hz {
+        Some(..11_500) => 64,
+        Some(..15_000) => 96,
+        Some(..17_000) | None => 128,
+        Some(..18_200) => 160,
+        Some(..19_600) => 192,
+        Some(_) => 320,
     }
 }
 

@@ -57,6 +57,8 @@ pub struct Faixa {
     pub tocada_em: i64,
     pub amada: bool,
     pub nota: u32,
+    /// FLAC falso (o Verificador): os kbps prováveis de onde veio. 0: não é falso, ou não se sabe.
+    pub fonte_kbps: u32,
     /// índice em `Colecao::albuns`
     pub album_idx: usize,
     /// texto dobrado (sem acento, minúsculo) de título, artistas e álbum, para o filtro
@@ -68,6 +70,15 @@ pub struct Faixa {
 }
 
 impl Faixa {
+    /// (bits, taxa, kbps) para comparar duas cópias: um FLAC falso vale o arquivo com perdas de onde veio.
+    pub fn nota_qualidade(&self) -> (u32, u32, u32) {
+        if self.fonte_kbps > 0 {
+            (0, 0, self.fonte_kbps)
+        } else {
+            (self.bits, self.taxa, self.kbps)
+        }
+    }
+
     /// Título para mostrar: o da tag, ou o nome do arquivo sem extensão.
     pub fn titulo_ou_arquivo(&self) -> &str {
         if self.titulo.trim().is_empty() {
@@ -330,6 +341,7 @@ impl Colecao {
                     tocada_em: l.tocada_em,
                     amada: l.amada,
                     nota: l.nota,
+                    fonte_kbps: l.fonte_kbps,
                     album_idx: 0,
                     busca: String::new(),
                     copia_de: None,
@@ -391,8 +403,7 @@ impl Colecao {
                         artistas_faixa.push(n.clone());
                     }
                 }
-                let nota = |x: &Faixa| (x.bits, x.taxa, x.kbps);
-                if melhor.is_none_or(|m| nota(f) > nota(m)) {
+                if melhor.is_none_or(|m| f.nota_qualidade() > m.nota_qualidade()) {
                     melhor = Some(f);
                 }
             }
@@ -407,7 +418,7 @@ impl Colecao {
             };
             if let Some(m) = melhor {
                 a.qualidade = m.qualidade();
-                a.hi_res = m.bits > 16 || m.taxa > 48_000;
+                a.hi_res = m.fonte_kbps == 0 && (m.bits > 16 || m.taxa > 48_000);
             }
             // numa coletânea cada faixa traz a capa do seu disco de origem, e a primeira que aparecesse virava a da
             // coletânea (retorno R9, item 12: Tom Waits na "Test Speakers"); ver `capa_album`
@@ -669,9 +680,9 @@ impl Colecao {
     pub fn melhor_repetida(&self, g: &[usize]) -> Option<(usize, PorQue)> {
         let f = &self.faixas;
         // entre arquivos sem perdas o bitrate só diz o quanto comprimiu
-        let qualidade = |i: usize| match f[i].bits {
-            0 => (0, 0, f[i].kbps),
-            b => (b, f[i].taxa, 0),
+        let qualidade = |i: usize| match f[i].nota_qualidade() {
+            (0, _, k) => (0, 0, k),
+            (b, t, _) => (b, t, 0),
         };
         let no_album = |i: usize| self.albuns.get(f[i].album_idx).map_or(0, |a| a.faixas.len());
         // cada critério corta os candidatos; o primeiro que separa alguém é o motivo
@@ -724,7 +735,7 @@ impl Colecao {
             let k = chave(i);
             match melhor.get_mut(&k) {
                 Some(m) => {
-                    if (f[i].bits, f[i].taxa, f[i].kbps) > (f[*m].bits, f[*m].taxa, f[*m].kbps) {
+                    if f[i].nota_qualidade() > f[*m].nota_qualidade() {
                         *m = i;
                     }
                 }
@@ -821,9 +832,7 @@ fn condensar_copias(faixas: &[Faixa], do_album: &[usize]) -> Vec<(usize, usize)>
             .max_by_key(|&&i| {
                 let f = &faixas[i];
                 (
-                    f.bits,
-                    f.taxa,
-                    f.kbps,
+                    f.nota_qualidade(),
                     na_pasta.get(&pasta(i)).copied().unwrap_or(0),
                     std::cmp::Reverse(i),
                 )
@@ -1553,6 +1562,30 @@ mod testes_duplicadas {
             adicionada_em: id,
             ..LinhaColecao::default()
         }
+    }
+
+    #[test]
+    fn um_flac_falso_perde_do_mp3_de_verdade() {
+        let falso = LinhaColecao {
+            fonte_kbps: 128,
+            ..l(1, "Almost Blue", "Um", 200_000, 16)
+        };
+        let mp3 = LinhaColecao {
+            caminho: "m2.mp3".into(),
+            formato: "MP3".into(),
+            kbps: 320,
+            ..l(2, "Almost Blue", "Outro", 200_000, 0)
+        };
+        let c = Colecao::montar(vec![falso, mp3], &[], &[], &[]);
+        let id = |i: usize| c.faixas[i].id;
+        assert_eq!(
+            c.melhor_repetida(&[0, 1]).map(|(i, q)| (id(i), q)),
+            Some((2, PorQue::Qualidade))
+        );
+        let mut v = vec![0, 1];
+        c.sem_duplicadas(&mut v);
+        assert_eq!(v.into_iter().map(id).collect::<Vec<_>>(), [2]);
+        assert!(!crate::facetas::sem_perdas(&c.faixas[0]));
     }
 
     #[test]

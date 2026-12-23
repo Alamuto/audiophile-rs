@@ -495,7 +495,13 @@ impl Motor {
                 state: p.estado.into(),
             });
         }));
-        let mut e = self.com_soulseek(Esteira::new(pedidos, a));
+        let eu = self.clone();
+        let detector = Box::new(
+            move |v: &[PathBuf], tarefas: usize, parar: &std::sync::atomic::AtomicBool| {
+                Ok(eu.conferencia_da_esteira(v, tarefas, parar))
+            },
+        );
+        let mut e = self.com_soulseek(Esteira::new(pedidos, a).com_analisador(detector));
         let eu = self.clone();
         e.ao_avisar(Box::new(move |titulo, texto, atencao| {
             eu.avisar(Event::Notice {

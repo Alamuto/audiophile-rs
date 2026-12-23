@@ -319,3 +319,19 @@ fn trocar_sem_esteira_diz_por_que_e_desfazer_devolve_a_antiga() {
         Desfeito::SoCancelou
     );
 }
+
+#[test]
+fn um_flac_falso_ganha_ate_de_um_mp3_melhor() {
+    let f = Faixa {
+        caminho: "a.flac".into(),
+        formato: "flac".into(),
+        bits: 16,
+        taxa: 44_100,
+        kbps: 900,
+        ..Faixa::default()
+    };
+    assert!(f.nivel().sem_perdas);
+    let falso = Faixa { fonte_kbps: 128, ..f };
+    assert!(!falso.nivel().sem_perdas);
+    assert_eq!(falso.nivel().kbps, 128);
+}

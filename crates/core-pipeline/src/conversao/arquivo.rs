@@ -521,7 +521,7 @@ thread_local! {
 }
 
 /// Esta linha de execução (e os ffmpeg que ela abrir) só usa o processador e o disco que sobrarem.
-pub(super) fn ficar_leve() {
+pub fn ficar_leve() {
     LEVE.set(true);
     #[cfg(windows)]
     {
@@ -531,6 +531,21 @@ pub(super) fn ficar_leve() {
         // SAFETY: o identificador da própria linha vale sempre; a falha só deixa a prioridade normal
         unsafe {
             SetThreadPriority(GetCurrentThread(), THREAD_MODE_BACKGROUND_BEGIN);
+        }
+    }
+}
+
+/// Esta linha de execução dá a vez a quem precisar do processador, sem parar quando o PC está ocupado: para o que
+/// a pessoa pediu e está esperando.
+pub fn ficar_atras() {
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::System::Threading::{
+            GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_BELOW_NORMAL,
+        };
+        // SAFETY: o identificador da própria linha vale sempre; a falha só deixa a prioridade normal
+        unsafe {
+            SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL);
         }
     }
 }

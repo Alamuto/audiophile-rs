@@ -4,6 +4,7 @@
 pub mod atualizacoes;
 pub mod audio;
 pub mod colecao;
+pub mod conferencia;
 pub mod config;
 pub mod credenciais;
 pub mod curadoria;
@@ -168,6 +169,7 @@ struct Interno {
     verif_fontes: Mutex<Option<Arc<dyn verificacoes::fontes::Fontes>>>,
     verif_contas: Mutex<Option<verificacoes::rodada::Contas>>,
     /// As conversões das saídas extras ("Converter o que falta").
+    conferencia: conferencia::Painel,
     saidas: saidas::Painel,
 }
 
@@ -231,6 +233,7 @@ impl Motor {
             catalogo: Mutex::new(None),
             verif_fontes: Mutex::new(None),
             verif_contas: Mutex::new(None),
+            conferencia: conferencia::Painel::default(),
             saidas: saidas::Painel::default(),
             rede_aparelhos: Mutex::new(sync::ponto::Rede::Internet),
         })))
@@ -284,8 +287,14 @@ impl Motor {
     /// A coleção e os álbuns (índices) cuja capa as faixas não decidem.
     pub(crate) fn colecao_e_duvidas(&self) -> Res<(core_library::colecao::Colecao, Vec<usize>)> {
         let c = self.config();
-        let (linhas, pastas) =
+        let (mut linhas, pastas) =
             self.com_banco(|b| Ok((b.linhas_colecao_por(&c.biblioteca.albuns_por)?, b.pastas()?)))?;
+        let falsos = self.conferencia_falsos();
+        if !falsos.is_empty() {
+            for l in &mut linhas {
+                l.fonte_kbps = falsos.de(&l.caminho);
+            }
+        }
         let seps: Vec<&str> = c.biblioteca.separadores_artista.iter().map(String::as_str).collect();
         let exc: Vec<&str> = c.biblioteca.nao_separar.iter().map(String::as_str).collect();
         let raizes: Vec<String> = pastas.into_iter().filter(|p| p.na_colecao).map(|p| p.caminho).collect();
@@ -771,7 +780,8 @@ impl Motor {
     /// playlist. Devolve as trocas feitas (para desfazer), as que pedem escolha e quantas ficaram sem par.
     pub fn substitutas(&self, playlist: i64, so: Option<&[String]>) -> Res<Substitutas> {
         use core_store::substitutas::Par;
-        let faltas = self.banco().procurar_substitutas(playlist, so)?;
+        let falsos = self.conferencia_falsos();
+        let faltas = self.banco().procurar_substitutas_com(playlist, so, &|c| falsos.de(c))?;
         let mut r = Substitutas::default();
         for f in faltas {
             match f.par {

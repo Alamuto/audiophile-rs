@@ -127,6 +127,8 @@ pub struct Faixa {
     pub taxa: u32,
     pub kbps: u32,
     pub duracao_ms: u64,
+    /// FLAC falso (o Verificador): os kbps prováveis de onde veio. 0: não é falso, ou não se sabe
+    pub fonte_kbps: u32,
 }
 
 impl Faixa {
@@ -144,10 +146,15 @@ impl Faixa {
             taxa: f.taxa,
             kbps: f.kbps,
             duracao_ms: f.duracao_ms,
+            fonte_kbps: f.fonte_kbps,
         }
     }
 
     fn nivel(&self) -> Nivel {
+        if self.fonte_kbps > 0 {
+            // um FLAC falso vale o arquivo com perdas de onde veio
+            return Nivel::do_arquivo("mp3", 0, self.taxa, self.fonte_kbps);
+        }
         let formato = if self.formato.is_empty() {
             core_pipeline::arquivos::extensao(Path::new(&self.caminho))
         } else {

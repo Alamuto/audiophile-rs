@@ -500,6 +500,8 @@ pub struct Biblioteca {
     pub esconder_duplicadas: bool,
     /// O que define um álbum: "titulo_artista", "titulo" ou "pasta" (Dopamine: `albumsDefinedBy*`).
     pub albuns_por: String,
+    /// O Verificador confere sozinho as músicas novas, quando o PC está folgado.
+    pub conferir_novas: bool,
 }
 
 /// Estrelas e "amei" (Dopamine: `showRating`, `showLove`, `saveRatingToAudioFiles`).
@@ -704,6 +706,7 @@ impl Default for Biblioteca {
             busca_aproximada: true,
             esconder_duplicadas: true,
             albuns_por: "titulo_artista".into(),
+            conferir_novas: false,
         }
     }
 }
