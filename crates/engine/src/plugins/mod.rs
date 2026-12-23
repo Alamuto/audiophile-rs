@@ -274,17 +274,41 @@ impl Plugins {
             if dados.exists() && !self.dados_de(&nova.id).exists() {
                 let _ = std::fs::rename(dados, self.dados_de(&nova.id));
             }
-            let _ = self.remover(id);
+            let _ = std::fs::remove_dir_all(self.instalados().join(id));
         }
         let _ = e.gravar(&self.arquivo_de_estado());
     }
 
-    /// Tira o plugin; a pasta de dados dele fica, para quando voltar.
+    /// O último plugin tirado espera aqui, fora de uso, para o "Desfazer".
+    fn removidos(&self) -> PathBuf {
+        self.raiz.join("removidos")
+    }
+
+    /// Tira o plugin; a pasta de dados dele fica, para quando voltar. [`Self::devolver`] desfaz, até
+    /// outro ser tirado.
     pub fn remover(&self, id: &str) -> std::io::Result<()> {
         if !ficha::caminho_seguro(id) || id.contains(['/', '\\']) {
             return Err(std::io::ErrorKind::InvalidInput.into());
         }
-        std::fs::remove_dir_all(self.instalados().join(id))
+        let (pasta, espera) = (self.instalados().join(id), self.removidos());
+        if !pasta.is_dir() {
+            return Err(std::io::ErrorKind::NotFound.into());
+        }
+        let _ = std::fs::remove_dir_all(&espera);
+        std::fs::create_dir_all(&espera)?;
+        std::fs::rename(pasta, espera.join(id))
+    }
+
+    /// Põe de volta o último plugin tirado. As regras valem de novo na próxima leitura.
+    pub fn devolver(&self, id: &str) -> std::io::Result<()> {
+        if !ficha::caminho_seguro(id) || id.contains(['/', '\\']) {
+            return Err(std::io::ErrorKind::InvalidInput.into());
+        }
+        let pasta = self.instalados().join(id);
+        if pasta.exists() {
+            return Err(std::io::ErrorKind::AlreadyExists.into());
+        }
+        std::fs::rename(self.removidos().join(id), pasta)
     }
 }
 
@@ -476,6 +500,10 @@ mod testes {
         assert!(p.remover("../rede").is_err());
         p.remover("rede").unwrap();
         assert!(p.listar().is_empty());
+        assert!(p.remover("rede").is_err(), "já saiu: a que espera não some");
+        p.devolver("rede").unwrap();
+        assert_eq!(p.listar()[0].ficha.versao, "2.0.0");
+        assert!(p.devolver("rede").is_err());
         let _ = std::fs::remove_dir_all(&d);
     }
 

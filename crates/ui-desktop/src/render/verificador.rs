@@ -1,6 +1,5 @@
 //! A tela Verificador: solte um arquivo e veja se ele é sem perdas de verdade, com o espectro inteiro.
 
-use core_pipeline::espectro::Veredito;
 use core_pipeline::espectrograma::Espectrograma;
 
 use super::colecao::plural;
@@ -8,11 +7,17 @@ use super::plugins::etiqueta;
 use super::*;
 use crate::slsk_ui::Laudinho;
 use crate::verificador_ui::{AcaoVerificador, Item, Resultado};
+use gpui_kit::uniform_list;
 
 /// Altura do espectro desenhado.
 const ALTO: f32 = 300.0;
 /// Largura da coluna dos kHz.
 const EIXO: f32 = 52.0;
+/// Altura de uma linha da lista.
+const LINHA: f32 = 44.0;
+/// O que a tela gasta acima da lista com um arquivo aberto, e o mínimo da lista.
+const ACIMA: f32 = 690.0;
+const LISTA_MIN: f32 = LINHA * 6.0;
 const TIQUE: std::time::Duration = std::time::Duration::from_millis(50);
 
 fn a(x: AcaoVerificador) -> Acao {
@@ -44,7 +49,7 @@ fn marcas_khz(nyquist: f32) -> Vec<f32> {
 }
 
 impl Casca {
-    pub(super) fn tela_verificador(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn tela_verificador(&mut self, p: f32, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let vazio = self.verificador.itens.is_empty();
         let escolher = self.botao(
             "verif_escolher",
@@ -55,6 +60,23 @@ impl Casca {
             cx,
             a(AcaoVerificador::Escolher),
         );
+        let pasta = self.botao(
+            "verif_pasta_toda",
+            Some("folder-search"),
+            tr!("Escolher pasta"),
+            false,
+            v,
+            cx,
+            a(AcaoVerificador::EscolherPasta),
+        );
+        let escolher = div()
+            .flex()
+            .flex_wrap()
+            .items_center()
+            .gap(px(8.0))
+            .when(self.verificador.procurando > 0, |d| d.child(Self::girando(16.0, v)))
+            .child(pasta)
+            .child(escolher);
         let mut topo = div()
             .flex()
             .flex_wrap()
@@ -83,11 +105,11 @@ impl Casca {
                 cx,
                 a(AcaoVerificador::Limpar),
             );
-            topo = topo.child(div().flex().gap(px(8.0)).child(limpar).child(escolher));
+            topo = topo.child(div().flex().flex_wrap().gap(px(8.0)).child(limpar).child(escolher));
             corpo = corpo
                 .child(Self::entrar(topo, 0, p))
                 .children(self.verificador_aberto(v, cx).map(|d| Self::entrar(d, 1, p)))
-                .child(Self::entrar(self.verificador_lista(v, cx), 2, p));
+                .child(Self::entrar(self.verificador_lista(altura, v, cx), 2, p));
         }
         let acento = v.acento;
         div().size_full().child(
@@ -365,16 +387,16 @@ impl Casca {
 
     // ------------------------------------------------------------------ a lista
 
-    fn verificador_lista(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let itens: Vec<Item> = self.verificador.itens.clone();
-        let (feitos, total) = (self.verificador.feitos(), itens.len());
-        let ruins = itens
-            .iter()
-            .filter_map(|i| i.resultado.as_ref())
-            .filter(|r| !r.conferido.ok || matches!(r.laudo.veredito, Veredito::ComPerdas | Veredito::Suspeito))
-            .count();
+    fn verificador_lista(&mut self, altura: f32, v: &V, cx: &mut Context<Self>) -> Div {
+        let (feitos, total) = (self.verificador.feitos(), self.verificador.itens.len());
+        let ruins = self.verificador.itens.iter().filter(|i| i.com_problema()).count();
         let conta = if feitos < total {
-            trf!("{a0} de {a1} conferidos", a0 = feitos, a1 = total)
+            let c = trf!("{a0} de {a1} conferidos", a0 = feitos, a1 = total);
+            if ruins == 0 {
+                c
+            } else {
+                format!("{c} · {}", trf!("{n} com problema", n = ruins))
+            }
         } else if ruins == 0 {
             trf!(
                 "{a0} · nenhum problema",
@@ -393,17 +415,83 @@ impl Casca {
             .rounded(px(t().raio.card))
             .bg(hsla(v.p.surface_raised))
             .border_1()
-            .border_color(hsla(com_alfa(v.p.outline, 0.5)))
-            .flex()
-            .flex_col();
-        for (i, item) in itens.iter().enumerate() {
-            lista = lista.child(self.verificador_linha(i, item, v, cx));
+            .border_color(hsla(com_alfa(v.p.outline, 0.5)));
+        let visiveis = self.verificador.visiveis();
+        if visiveis.is_empty() {
+            let nada = if feitos < total {
+                tr!("Nenhum problema até agora")
+            } else {
+                tr!("Nenhum arquivo com problema")
+            };
+            lista = lista.child(
+                tipo(div(), t().tipo.callout)
+                    .p(px(18.0))
+                    .text_color(v.fraco())
+                    .child(nada),
+            );
+        } else {
+            let alto = (visiveis.len() as f32 * LINHA).min((altura - ACIMA).max(LISTA_MIN));
+            let vv = *v;
+            let linhas = uniform_list(
+                "verif_lista",
+                visiveis.len(),
+                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.filter_map(|n| {
+                        let i = visiveis[n];
+                        let item = me.verificador.itens.get(i)?.clone();
+                        Some(me.verificador_linha(i, &item, &vv, cx))
+                    })
+                    .collect()
+                }),
+            )
+            .track_scroll(&self.rolagem("verificador"))
+            .size_full();
+            lista = lista.child(div().h(px(alto)).child(linhas));
         }
+        let mut linha = div().flex().flex_wrap().items_center().gap(px(12.0)).child(
+            tipo(div(), t().tipo.callout)
+                .flex_1()
+                .text_color(v.fraco())
+                .child(conta),
+        );
+        if ruins > 0 || self.verificador.so_problemas {
+            let so = self.verificador.so_problemas;
+            linha = linha.child(self.segmentos(
+                "verif_quais",
+                &[("", "Todos"), ("", "Com problema")],
+                usize::from(so),
+                90.0,
+                vec![
+                    a(AcaoVerificador::SoProblemas(false)),
+                    a(AcaoVerificador::SoProblemas(true)),
+                ],
+                v,
+                cx,
+            ));
+        }
+        if feitos < total && total > 1 {
+            let (icone, rotulo, acao) = if self.verificador.parado {
+                ("play", tr!("Continuar"), AcaoVerificador::Continuar)
+            } else {
+                ("pause", tr!("Parar"), AcaoVerificador::Parar)
+            };
+            linha = linha.child(self.botao("verif_parar", Some(icone), rotulo, false, v, cx, a(acao)));
+        }
+        let barra = (feitos < total && total > 1).then(|| {
+            div().h(px(4.0)).w_full().rounded_full().bg(v.ac_a(0.14)).child(
+                div()
+                    .h_full()
+                    .w(relative(feitos as f32 / total as f32))
+                    .rounded_full()
+                    .bg(v.ac()),
+            )
+        });
         div()
             .flex()
             .flex_col()
             .gap(px(10.0))
-            .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(conta))
+            .child(linha)
+            .children(barra)
             .child(lista)
     }
 
@@ -413,7 +501,9 @@ impl Casca {
         let h = self.v(&hk, 0.0);
         let sem_perda = core_pipeline::espectro::sem_perdas(&item.caminho);
         let (simbolo, texto) = match &item.resultado {
-            None if sel => (Self::girando(16.0, v).into_any_element(), tr!("Conferindo…").to_owned()),
+            None if self.verificador.conferindo.as_ref() == Some(&item.caminho) => {
+                (Self::girando(16.0, v).into_any_element(), tr!("Conferindo…").to_owned())
+            }
             None => (
                 ico("clock", 16.0, v.tenue()).into_any_element(),
                 tr!("Na fila").to_owned(),
@@ -445,7 +535,7 @@ impl Casca {
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
         div()
             .id(("verif_linha", i))
-            .h(px(44.0))
+            .h(px(LINHA))
             .px(px(12.0))
             .rounded(px(t().raio.medium))
             .flex()

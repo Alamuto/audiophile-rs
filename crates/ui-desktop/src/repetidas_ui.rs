@@ -142,6 +142,9 @@ pub enum Cartao {
 #[derive(Default)]
 pub struct RepetidasUi {
     grupos: Vec<Grupo>,
+    /// Só os grupos com arquivos desta pasta (os do mundo falso da bancada não têm arquivo).
+    #[cfg(feature = "bancada")]
+    pub so_de: Option<String>,
     tamanhos: HashMap<i64, u64>,
     de: Option<Arc<Colecao>>,
     pub filtro: usize,
@@ -233,6 +236,17 @@ impl Casca {
                     })
                 })
                 .collect();
+            #[cfg(feature = "bancada")]
+            if let Some(raiz) = &u.so_de {
+                let c = &c;
+                let da_pasta: std::collections::HashSet<i64> = c
+                    .faixas
+                    .iter()
+                    .filter(|f| f.caminho.starts_with(raiz.as_str()))
+                    .map(|f| f.id)
+                    .collect();
+                u.grupos.retain(|g| da_pasta.contains(&g.chave()));
+            }
             let ids: Vec<i64> = u.grupos.iter().flat_map(|g| g.ids.iter().copied()).collect();
             u.tamanhos = self.motor.com_banco(|b| b.tamanhos(&ids)).unwrap_or_default();
             u.de = Some(c);

@@ -183,9 +183,18 @@ soltar ao reordenar).
   Soulseek. Busca aproximada, resultados por seção, mostra o atalho de cada comando.
 - **Atalhos de teclado em todas as telas**, listados com `?`. Também funcionam com controle e no controle
   remoto do celular.
-- **Desfazer em vez de "tem certeza?":** apagar, cancelar e remover viram ação imediata com aviso
-  "Desfeito? Desfazer" por 8 s. Confirmação só para o que não volta (apagar arquivos do disco), dizendo
-  exatamente o quê.
+- **Desfazer em vez de "tem certeza?":** o que dá para desfazer acontece na hora, sem diálogo, com um aviso
+  que tem "Desfazer" por 8 s; onde há lista, Ctrl Z desfaz também, uma ação de cada vez, até a primeira.
+  - "Desfazer" devolve tudo o que a ação mudou (arquivos, notas, "Amei", playlists, lugar na lista). Se não
+    devolve tudo, não é desfazível.
+  - **Confirmação** só para o que não volta (apagar de vez, esquecer um aparelho), para o que muda muita coisa de
+    uma vez, e para programas de outras pessoas (instalar plugin, escolher ou tirar o navegador dos plugins). Ela
+    diz quantos e quais, e aparece **uma vez por lote**, nunca uma por item.
+  - Trabalho que se repete tem **ação em massa** ("Ficar com as sugeridas", "Esquecer todos"): uma pergunta, um
+    "Desfazer" para o lote inteiro.
+  - Cliques seguidos entram numa fila. A tela não trava, e a lista não anda debaixo do mouse.
+  - O que demora mostra quanto falta e tem como parar. O que é solto ou colado durante o trabalho espera a vez,
+    nunca é ignorado.
 - **Estado vazio:** ícone animado discreto, uma frase e o próximo passo com botão.
 - **Erros:** o que aconteceu, por quê (se souber) e o que fazer, com o botão da ação. Código técnico só
   em "detalhes".

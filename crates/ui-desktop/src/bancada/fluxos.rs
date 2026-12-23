@@ -18,6 +18,12 @@ pub const FLUXOS: &[&str] = &[
     "verif_versoes",
     "verif_dados",
     "verif_letras",
+    "rep_fila",
+    "rep_lote",
+    "rep_teclado",
+    "aba_plugins",
+    "aba_verificador",
+    "aba_duvidas",
     "dialogos_todos",
     "dialogos_0",
     "dialogos_1",
@@ -92,6 +98,12 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "verif_versoes" => super::fluxos_verif::versoes(b),
         "verif_dados" => super::fluxos_verif::dados(b),
         k if k.starts_with("dialogos") => super::fluxos_dialogos::rodar(b, k),
+        "aba_plugins" => super::fluxos_abas::plugin_desfazer(b),
+        "aba_verificador" => super::fluxos_abas::verificador(b),
+        "aba_duvidas" => super::fluxos_abas::duvidas(b),
+        "rep_fila" => super::fluxos_repetidas::fila(b),
+        "rep_lote" => super::fluxos_repetidas::lote(b),
+        "rep_teclado" => super::fluxos_repetidas::teclado(b),
         "verif_letras" => super::fluxos_verif::letras(b),
         _ => Err(format!("fluxo desconhecido: {qual}")),
     }
@@ -186,8 +198,8 @@ fn link_da_playlist(b: &mut Bancada, album: bool) -> Result<Option<String>, Stri
     }
 }
 
-/// A página do artista da bancada: "Mais tocadas" mostra as que faltam; "Baixar" numa delas pergunta antes
-/// (o diálogo pede à esteira, o mesmo caminho do "Pedir"). Confirmar com a esteira desligada só avisa.
+/// A página do artista da bancada: "Mais tocadas" mostra as que faltam; "Baixar" numa delas pede
+/// na hora, sem pergunta (o mesmo caminho do "Pedir"); com a esteira desligada só avisa.
 fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
     let mut tem = false;
     b.com_casca(|me, w, cx| {
@@ -222,20 +234,18 @@ fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
     let alvo = faltam[0].nome.clone();
     clicar_visivel(b, &alvo)?;
     b.quadros(4);
-    let mut pede = false;
+    // com a esteira desligada nada é pedido (sem download de verdade)
+    let (mut dialogo, mut avisou) = (false, false);
     b.com_casca(|me, _, _| {
-        pede = matches!(
-            &me.listas.dialogo,
-            Some(crate::listas::Dialogo::Fazer { acao, .. })
-                if matches!(**acao, app::Acao::Pagina(crate::paginas_ui::AcaoPagina::PedirPopulares(ref l)) if l.len() == 1)
-        );
+        dialogo = me.listas.dialogo.is_some();
+        avisou = me.aviso.is_some();
     });
-    if !pede {
-        return Err("Baixar devia abrir a confirmação do pedido".into());
+    if dialogo {
+        return Err("Baixar uma música não devia abrir diálogo".into());
     }
-    // confirma: com a esteira desligada nada é pedido (sem download de verdade)
-    b.acao(&Acao::Teclas { teclas: "enter".into() })?;
-    b.quadros(4);
+    if !avisou {
+        return Err("Baixar devia dizer o que aconteceu".into());
+    }
     Ok(None)
 }
 

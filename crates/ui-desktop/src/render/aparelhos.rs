@@ -482,6 +482,18 @@ impl Casca {
                     .on_click(cx.listener(|me, _, w, cx| me.executar(&a(AcaoAparelhos::VerRevogados), w, cx))),
             );
             if ver {
+                if revogados.len() > 1 {
+                    let todos = self.botao_ap(
+                        "ap_esquecer_todos".to_owned(),
+                        "trash-2",
+                        tr!("Esquecer todos"),
+                        Estilo::Perigo,
+                        v,
+                        cx,
+                        a(AcaoAparelhos::EsquecerRevogados),
+                    );
+                    d = d.child(div().flex().child(todos));
+                }
                 for (i, ap) in lista
                     .iter()
                     .enumerate()

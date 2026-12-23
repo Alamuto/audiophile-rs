@@ -508,7 +508,7 @@ impl Casca {
             .gap(px(14.0))
             .child(par(
                 tr!("Cole o link da playlist").into(),
-                tr!("Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music."),
+                tr!("Ela precisa ser pública ou não listada. Serve o link do YouTube e o do YouTube Music. Para trazer várias, cole todos os links juntos."),
                 v,
             ))
             .child(div().flex().items_center().gap(px(10.0)).child(campo).child(ler));
@@ -575,6 +575,22 @@ impl Casca {
         } else {
             tr!("Abrindo o arquivo").to_owned()
         };
+        let parar = self.botao(
+            "sp_parar",
+            Some("x"),
+            tr!("Cancelar"),
+            false,
+            v,
+            cx,
+            s(AcaoSpotify::Cancelar),
+        );
+        let texto = match self.spotify.links_total {
+            n if youtube && n > 1 => format!(
+                "{} · {texto}",
+                trf!("Playlist {a0} de {a1}", a0 = n - self.spotify.links.len(), a1 = n)
+            ),
+            _ => texto,
+        };
         Self::cartao_spotify_caixa(v).pb(px(56.0)).child(Self::vazio_slsk(
             "",
             if youtube {
@@ -584,7 +600,7 @@ impl Casca {
             },
             &texto,
             true,
-            None,
+            Some(parar.into_any_element()),
             v,
         ))
     }
@@ -1042,6 +1058,38 @@ impl Casca {
             for i in &duvidas {
                 lista = lista.child(self.duvida_spotify(i, v, cx));
             }
+            let massa = (a.conferir > 1).then(|| {
+                let d = div().flex().flex_none().flex_wrap().gap(px(8.0));
+                if self.spotify.decidindo {
+                    return d.child(Self::girando(18.0, v));
+                }
+                d.child(self.botao(
+                    "sp_todas_baixar",
+                    Some("download"),
+                    tr!("Baixar todas"),
+                    false,
+                    v,
+                    cx,
+                    s(AcaoSpotify::DecidirTodas(false)),
+                ))
+                .child(self.botao(
+                    "sp_todas_sugeridas",
+                    Some("check"),
+                    tr!("Ficar com as sugeridas"),
+                    false,
+                    v,
+                    cx,
+                    s(AcaoSpotify::DecidirTodas(true)),
+                ))
+            });
+            let restam = a.conferir.saturating_sub(duvidas.len());
+            let mais = (restam > 0).then(|| {
+                tipo(div(), t().tipo.caption)
+                    .px(px(12.0))
+                    .py(px(8.0))
+                    .text_color(v.tenue())
+                    .child(trf!("Mais {a0} aparecem conforme você responde", a0 = num(restam)))
+            });
             div()
                 .flex()
                 .flex_col()
@@ -1058,7 +1106,8 @@ impl Casca {
                                 .child(tr!("Parecem as mesmas, mas não deu para ter certeza. Qual é a certa?")),
                         ),
                 )
-                .child(lista)
+                .children(massa)
+                .child(lista.children(mais))
         });
         let ver = self.botao(
             "sp_playlists",

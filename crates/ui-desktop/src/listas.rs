@@ -74,6 +74,8 @@ pub enum AcaoLista {
         para: usize,
     },
     TirarFaltando,
+    /// O "Desfazer" do de cima: a playlist volta a ter estas faixas.
+    DevolverFaixas(i64, Vec<String>),
     /// As faixas que saíram da coleção: mostra a cópia sugerida para cada uma.
     Consertar,
     /// Marca ou desmarca a i-ésima sugestão.
@@ -1111,25 +1113,6 @@ impl Casca {
                     Err(e) => self.avisar(trf!("Não deu para apagar: {e}", e = e), true),
                 }
             }
-            AcaoLista::TirarFaltando => {
-                let Some(id) = self.listas.sel else { return };
-                let ficam: Vec<String> = self
-                    .listas
-                    .itens
-                    .iter()
-                    .filter(|i| i.fi.is_some())
-                    .map(|i| i.caminho.clone())
-                    .collect();
-                let saem = self.listas.itens.len() - ficam.len();
-                if self
-                    .motor
-                    .com_banco(|b| b.definir_faixas_da_playlist(id, &ficam))
-                    .is_ok()
-                {
-                    self.recarregar_listas();
-                    self.avisar(trf!("{a0} fora da playlist", a0 = plural_faixas(saem)), false);
-                }
-            }
             _ => {}
         }
     }
@@ -1513,14 +1496,33 @@ impl Casca {
                 }
             }
             AcaoLista::TirarFaltando => {
-                let n = self.listas.itens.iter().filter(|i| i.fi.is_none()).count();
-                self.abrir_confirmacao(
-                    trf!("Tirar {a0} não encontradas?", a0 = plural_faixas(n)),
-                    tr!("Saem da playlist as faixas cujos arquivos não estão mais na coleção.").into(),
-                    tr!("Tirar"),
-                    a.clone(),
-                );
+                let Some(id) = self.listas.sel else { return };
+                let Ok(antes) = self.motor.com_banco(|b| b.faixas_da_playlist(id)) else {
+                    return;
+                };
+                let ficam: Vec<String> = self
+                    .listas
+                    .itens
+                    .iter()
+                    .filter(|i| i.fi.is_some())
+                    .map(|i| i.caminho.clone())
+                    .collect();
+                let saem = self.listas.itens.len() - ficam.len();
+                match self.motor.com_banco(|b| b.definir_faixas_da_playlist(id, &ficam)) {
+                    Ok(_) => {
+                        self.recarregar_listas();
+                        self.avisar_com_desfazer(
+                            trf!("{a0} fora da playlist", a0 = plural_faixas(saem)),
+                            Acao::Lista(AcaoLista::DevolverFaixas(id, antes)),
+                        );
+                    }
+                    Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),
+                }
             }
+            AcaoLista::DevolverFaixas(id, v) => match self.motor.com_banco(|b| b.definir_faixas_da_playlist(*id, v)) {
+                Ok(_) => self.recarregar_listas(),
+                Err(e) => self.avisar(trf!("Não deu para desfazer: {e}", e = e), true),
+            },
             AcaoLista::Estrelas { caminhos, n } => self.dar_estrelas(caminhos.clone(), *n, cx),
             AcaoLista::Amar { caminhos, amada } => {
                 let amada = *amada;

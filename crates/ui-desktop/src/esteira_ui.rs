@@ -684,6 +684,7 @@ impl Casca {
             let _ = this.update(cx, |me, cx| {
                 match r {
                     Ok(id) => {
+                        me.popular_chegou(&consulta, &id);
                         me.esteira.sel = Some(id);
                         me.esteira.sujo = true;
                     }

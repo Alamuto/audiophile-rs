@@ -96,7 +96,7 @@ Os **fluxos** (`fluxo:NOME`, em `bancada/fluxos.rs`) são casos com conferência
 no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório; num cenário
 sem biblioteca ele é pulado (`pulou`). Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da
 playlist "Faltando (bancada)" abrem a página certa) e `pop_baixar` ("Mais tocadas" do artista da bancada
-mostra as três que faltam e "Baixar" pede confirmação; com a esteira desligada nada é baixado). O mundo falso
+mostra as três que faltam e "Baixar" pede na hora, sem diálogo; com a esteira desligada nada é baixado). O mundo falso
 guarda a popularidade desse artista como se o ListenBrainz tivesse respondido: nada sai do PC. `nav_ficha`
 instala um navegador de mentira no perfil, abre o lápis "Editar a ficha" em Configurações › Plugins e confere o
 diálogo dos campos `home_env` e `home_layout`: um valor ruim fica no diálogo com o erro, o bom grava e fecha. `yt_importar`
@@ -116,6 +116,14 @@ e "Guardar" a sincronizada). Os nomes das ações da tela: `verif_agora`, `verif
 `verif_filtro`, `verif_todas-0/1/2` (aceitar, ignorar, nunca mais), `verif_trocar-N`, `verif_campo-K`, `verif_tudo-N`,
 `verif_letra-N`, `verif_instr-N`, `verif_ign-N`, `verif_nunca-N`, `verif_desfazer-N`, `verif_ligar-N`,
 `verif_sozinho-N`, `verif_agenda`, `verif_hora-0/1`.
+
+`rep_fila`, `rep_lote` e `rep_teclado` são as Repetidas, com 14 grupos de WAVs de verdade no perfil
+(`dados/bancada-repetidas`): doze cliques seguidos sem diálogo e sem a lista andar; "Ficar com as sugeridas" com uma
+pergunta; só o teclado. Os três desfazem tudo e comparam arquivos, notas, "Amei", playlist e IDs com os de antes. Os
+nomes: `rep_ficar-ID`, `rep_ignorar-N`, `rep_voltar-N`, `rep_volta-N`, `rep_comparar-ID`, `rep_sugeridas`, `rep_parar`,
+`rep_desfazer`, `rep_mais`; `aviso_desfazer` é o "Desfazer" de qualquer aviso. `aba_plugins` (remover e desfazer),
+`aba_verificador` (pasta de 40 arquivos, ↓, Limpar e desfazer) e `aba_duvidas` (dúvidas de uma playlist trazida: uma
+a uma, Ctrl Z e em massa) cobrem as outras abas novas.
 
 `dialogos_0` a `dialogos_7` fazem, em cada captura que abre um diálogo, os gestos de quem não queria responder:
 arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e

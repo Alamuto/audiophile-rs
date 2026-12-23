@@ -185,7 +185,7 @@ pub fn versoes(b: &mut Bancada) -> Result<Option<String>, String> {
 }
 
 /// Um WAV curto de verdade (o editor grava nele).
-fn wav(c: &Path) -> std::io::Result<()> {
+pub(super) fn wav(c: &Path) -> std::io::Result<()> {
     let dados = 4410u32 * 4;
     let mut v = Vec::new();
     v.extend_from_slice(b"RIFF");

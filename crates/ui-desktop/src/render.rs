@@ -570,7 +570,7 @@ impl Casca {
             Tela::Estatisticas => self.tela_estatisticas(p, v, largura, cx),
             Tela::Feedback => self.tela_feedback(p, v, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
-            Tela::Verificador => self.tela_verificador(p, v, cx),
+            Tela::Verificador => self.tela_verificador(p, v, altura, cx),
             Tela::Plugins => self.tela_plugins(p, v, cx),
             Tela::Repetidas => self.tela_repetidas(p, v, cx),
             Tela::Verificacoes => self.tela_verificacoes(p, v, cx),
@@ -2384,6 +2384,12 @@ impl Render for Casca {
                     }
                 }
                 if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.repetidas_tecla(&k.key, ctrl, w, cx) {
+                    return;
+                }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.spotify_tecla(&k.key, ctrl, w, cx) {
+                    return;
+                }
+                if !k.modifiers.alt && !digitando_agora(me, w, cx) && me.verificador_tecla(&k.key, ctrl, w, cx) {
                     return;
                 }
                 if me.slsk_tecla(&k.key, w, cx) || me.social_tecla(&k.key, w, cx) {

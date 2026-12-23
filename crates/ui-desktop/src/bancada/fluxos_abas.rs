@@ -1,0 +1,237 @@
+//! As abas novas como quem tem trabalho repetido: tirar um plugin e voltar atrás, conferir uma pasta inteira no
+//! Verificador, responder às dúvidas de uma importação. Nada disso abre diálogo, salvo a ação em massa (uma vez).
+
+use super::Acao;
+use super::fluxos::clicar_visivel;
+use super::sem_janela::Bancada;
+use crate::app::{self, Tela};
+use crate::listas::{AcaoLista, Dialogo};
+
+fn sem_dialogo(b: &mut Bancada, quando: &str) -> Result<(), String> {
+    let mut aberto = false;
+    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some() && !me.listas.dialogo_fechando);
+    if aberto {
+        return Err(format!("abriu um diálogo {quando}"));
+    }
+    Ok(())
+}
+
+fn teclas(b: &mut Bancada, t: &str) -> Result<(), String> {
+    b.acao(&Acao::Teclas { teclas: t.into() }).map(|_| ())
+}
+
+fn fechar_dialogo(b: &mut Bancada) {
+    b.com_casca(|me, w, cx| {
+        if me.listas.dialogo.is_some() {
+            me.executar(&app::Acao::Lista(AcaoLista::Fechar), w, cx);
+        }
+        me.aviso = None;
+    });
+    b.quadros(4);
+}
+
+/// Espera (com quadros) até `pronto` valer.
+fn ate(b: &mut Bancada, oque: &str, mut pronto: impl FnMut(&mut app::Casca) -> bool) -> Result<(), String> {
+    for _ in 0..300 {
+        b.quadro();
+        let mut sim = false;
+        b.com_casca(|me, _, _| sim = pronto(me));
+        if sim {
+            return Ok(());
+        }
+    }
+    Err(format!("não chegou a: {oque}"))
+}
+
+/// Configurações › Plugins: "Remover" tira na hora e o "Desfazer" do aviso devolve o mesmo plugin.
+pub fn plugin_desfazer(b: &mut Bancada) -> Result<Option<String>, String> {
+    let mut pasta = std::path::PathBuf::new();
+    let mut preparo = Ok(());
+    b.com_casca(|me, _, _| {
+        pasta = me
+            .motor
+            .plugins()
+            .dados_de("x")
+            .with_file_name("")
+            .join("../instalados/bancada");
+        let ficha = serde_json::json!({
+            "id": "bancada", "name": "Plugin da Bancada", "version": "1.0.0", "type": "lyrics", "kind": "lyrics",
+            "executable": { engine::plugins::ficha::plataforma(): "motor" },
+        });
+        preparo = std::fs::create_dir_all(&pasta)
+            .and_then(|()| std::fs::write(pasta.join("extension.json"), ficha.to_string()))
+            .and_then(|()| std::fs::write(pasta.join("motor"), b"x"))
+            .map_err(|e| e.to_string());
+    });
+    preparo?;
+    let r = (|| {
+        let tem = |b: &mut Bancada| {
+            let mut n = false;
+            b.com_casca(|me, _, _| {
+                n = me.motor.plugins().listar().iter().any(|p| p.ficha.id == "bancada");
+            });
+            n
+        };
+        if !tem(b) {
+            return Err("o plugin da bancada não foi lido".to_owned());
+        }
+        b.com_casca(|me, w, cx| {
+            me.plugins.quadro = None;
+            me.abrir_para_captura_agora("plugins", w, cx);
+        });
+        b.quadros(8);
+        fechar_dialogo(b);
+        clicar_visivel(b, "plugin_tirar-0")?;
+        b.quadros(4);
+        sem_dialogo(b, "ao remover um plugin")?;
+        if tem(b) {
+            return Err("Remover devia tirar o plugin na hora".into());
+        }
+        clicar_visivel(b, "aviso_desfazer")?;
+        b.quadros(4);
+        if !tem(b) {
+            return Err("Desfazer devia devolver o plugin".into());
+        }
+        Ok(None)
+    })();
+    let _ = std::fs::remove_dir_all(&pasta);
+    b.com_casca(|me, _, _| me.plugins.quadro = None);
+    b.ir(Tela::Inicio);
+    r
+}
+
+/// O Verificador com uma pasta de 40 arquivos: confere todos, ↓ anda, Limpar some com tudo sem perguntar e o
+/// "Desfazer" devolve a lista com o que já tinha sido conferido.
+pub fn verificador(b: &mut Bancada) -> Result<Option<String>, String> {
+    use crate::verificador_ui::AcaoVerificador;
+    const N: usize = 40;
+    let mut pasta = std::path::PathBuf::new();
+    b.com_casca(|me, _, _| pasta = me.motor.locais().dados.join("bancada-verificador"));
+    for i in 0..N {
+        super::fluxos_verif::wav(&pasta.join(format!("{i:02}.wav"))).map_err(|e| e.to_string())?;
+    }
+    let r = (|| {
+        fechar_dialogo(b);
+        let abrir = pasta.clone();
+        b.com_casca(|me, w, cx| {
+            me.verificador = Default::default();
+            me.executar(&app::Acao::Verificador(AcaoVerificador::Abrir(vec![abrir])), w, cx);
+        });
+        ate(b, "os 40 na lista", |me| me.verificador.itens.len() == N)?;
+        ate(b, "todos conferidos", |me| me.verificador.feitos() == N)?;
+        for _ in 0..25 {
+            teclas(b, "down")?;
+        }
+        let mut sel = None;
+        b.com_casca(|me, _, _| sel = me.verificador.sel);
+        if sel != Some(25) {
+            return Err(format!("↓ 25 vezes devia abrir o 26º arquivo, abriu {sel:?}"));
+        }
+        clicar_visivel(b, "verif_limpar")?;
+        b.quadros(2);
+        sem_dialogo(b, "ao limpar o Verificador")?;
+        let mut n = N;
+        b.com_casca(|me, _, _| n = me.verificador.itens.len());
+        if n != 0 {
+            return Err("Limpar devia esvaziar a lista".into());
+        }
+        clicar_visivel(b, "aviso_desfazer")?;
+        b.quadros(3);
+        let mut depois = (0, None);
+        b.com_casca(|me, _, _| depois = (me.verificador.feitos(), me.verificador.sel));
+        if depois != (N, Some(25)) {
+            return Err(format!("Desfazer devia devolver a lista conferida, voltou {depois:?}"));
+        }
+        Ok(None)
+    })();
+    b.com_casca(|me, _, _| me.verificador = Default::default());
+    b.ir(Tela::Inicio);
+    let _ = std::fs::remove_dir_all(&pasta);
+    r
+}
+
+/// Seis dúvidas de uma playlist trazida: três respostas seguidas sem diálogo, voltar atrás em todas (aviso e
+/// Ctrl Z), e "Ficar com as sugeridas" com uma pergunta só, também desfeita.
+pub fn duvidas(b: &mut Bancada) -> Result<Option<String>, String> {
+    use engine::spotify::SituacaoSpotify;
+    const N: usize = 6;
+    fechar_dialogo(b);
+    b.com_casca(|me, w, cx| me.abrir_para_captura_agora("youtube_andamento", w, cx));
+    b.quadros(6);
+    let mut ids = Vec::new();
+    let mut playlist = None;
+    b.com_casca(|me, _, _| {
+        let Some(c) = me.colecao.clone().filter(|c| c.faixas.len() > N) else {
+            return;
+        };
+        let _ = me.motor.com_banco(|x| {
+            let mut v = x.spotify_abertos()?;
+            v.truncate(N);
+            for (n, i) in v.iter_mut().enumerate() {
+                i.situacao = SituacaoSpotify::Conferir;
+                i.candidatos = vec![c.faixas[n].caminho.clone()];
+            }
+            x.spotify_resolver(&v)?;
+            ids = x.spotify_a_conferir(100)?.iter().map(|i| i.id).collect();
+            Ok(())
+        });
+        playlist = me
+            .listas
+            .playlists
+            .iter()
+            .find(|p| p.nome == "Domingo de Sol")
+            .map(|p| p.id);
+        me.spotify.sujo = true;
+        me.spotify.outro = false;
+    });
+    let Some(pl) = playlist.filter(|_| ids.len() >= 4) else {
+        return Ok(Some(format!("sem biblioteca ou sem dúvidas bastantes ({})", ids.len())));
+    };
+    let total = ids.len();
+    let faixas = |b: &mut Bancada| {
+        let mut v = Vec::new();
+        b.com_casca(|me, _, _| v = me.motor.com_banco(|x| x.faixas_da_playlist(pl)).unwrap_or_default());
+        v
+    };
+    let faltam = move |n: usize| {
+        move |me: &mut app::Casca| {
+            me.motor.spotify_a_conferir(100).map_or(0, |v| v.len()) == n
+                && me.spotify.quadro.as_ref().is_some_and(|q| q.andamento.conferir == n)
+        }
+    };
+    let antes = faixas(b);
+    ate(b, "as dúvidas na tela", faltam(total))?;
+    for id in &ids[..3] {
+        clicar_visivel(b, &format!("sp_e{id}_0"))?;
+        sem_dialogo(b, "ao responder uma dúvida")?;
+    }
+    ate(b, "três respondidas", faltam(total - 3))?;
+    if faixas(b).len() != antes.len() + 3 {
+        return Err("as três respostas deviam entrar na playlist".into());
+    }
+    clicar_visivel(b, "aviso_desfazer")?;
+    ate(b, "a última desfeita", faltam(total - 2))?;
+    teclas(b, "ctrl-z")?;
+    teclas(b, "ctrl-z")?;
+    ate(b, "todas desfeitas", faltam(total))?;
+    if faixas(b) != antes {
+        return Err("desfazer devia deixar a playlist como era".into());
+    }
+    clicar_visivel(b, "sp_todas_sugeridas")?;
+    b.quadros(3);
+    let mut pergunta = false;
+    b.com_casca(|me, _, _| pergunta = matches!(me.listas.dialogo, Some(Dialogo::Fazer { .. })));
+    if !pergunta {
+        return Err("a ação em massa devia perguntar uma vez".into());
+    }
+    teclas(b, "enter")?;
+    ate(b, "todas respondidas", faltam(0))?;
+    sem_dialogo(b, "depois da ação em massa")?;
+    clicar_visivel(b, "aviso_desfazer")?;
+    ate(b, "o lote desfeito", faltam(total))?;
+    if faixas(b) != antes {
+        return Err("desfazer o lote devia deixar a playlist como era".into());
+    }
+    b.ir(Tela::Inicio);
+    Ok(None)
+}

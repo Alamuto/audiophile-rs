@@ -21,7 +21,7 @@ use core_store::Reproducao;
 use core_store::spotify::{Item, ListaNova, Situacao};
 use tracing::{info, warn};
 
-pub use core_store::spotify::{Andamento, Item as ItemSpotify, Situacao as SituacaoSpotify};
+pub use core_store::spotify::{Andamento, Decidido, Item as ItemSpotify, Situacao as SituacaoSpotify};
 pub use ler::{ErroLeitura, Fonte, Pacote, reconhecer};
 
 use crate::esteira::Busca;
@@ -690,8 +690,30 @@ impl Motor {
     }
 
     /// A resposta da pessoa: é esta faixa, ou nenhuma (e aí, baixar ou deixar de fora).
-    pub fn spotify_decidir(&self, id: i64, caminho: Option<&str>, baixar: bool) -> Res<()> {
-        self.com_banco(|b| b.spotify_decidir(id, caminho, baixar))?;
+    pub fn spotify_decidir(&self, id: i64, caminho: Option<&str>, baixar: bool) -> Res<Decidido> {
+        let d = self.com_banco(|b| b.spotify_decidir(id, caminho, baixar))?;
+        self.avisar(Event::SpotifyChanged {
+            library: caminho.is_some(),
+        });
+        Ok(d)
+    }
+
+    /// Todas as dúvidas de uma vez: com `sugeridas`, cada uma fica com a primeira parecida; sem, nenhuma
+    /// serve e todas entram na fila de baixar.
+    pub fn spotify_decidir_todas(&self, sugeridas: bool) -> Res<Decidido> {
+        let v: Vec<_> = self
+            .spotify_a_conferir(i64::MAX as usize)?
+            .into_iter()
+            .filter(|i| !sugeridas || !i.candidatos.is_empty())
+            .map(|i| (i.id, i.candidatos.into_iter().next().filter(|_| sugeridas), !sugeridas))
+            .collect();
+        let d = self.com_banco(|b| b.spotify_decidir_varias(&v))?;
+        self.avisar(Event::SpotifyChanged { library: sugeridas });
+        Ok(d)
+    }
+
+    pub fn spotify_desdecidir(&self, d: &Decidido) -> Res<()> {
+        self.com_banco(|b| b.spotify_desdecidir(d))?;
         self.avisar(Event::SpotifyChanged { library: true });
         Ok(())
     }

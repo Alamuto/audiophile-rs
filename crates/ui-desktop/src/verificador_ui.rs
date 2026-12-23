@@ -2,6 +2,7 @@
 //!
 //! Só lê. A conferência da coleção inteira continua em Configurações → Esteira ([`crate::conferir_ui`]).
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -12,23 +13,31 @@ use core_pipeline::verificar::Conferido;
 use gpui_kit::{Context, PathPromptOptions, RenderImage, ScrollHandle, Window};
 use i18n::{tr, trf};
 
-use crate::app::{Casca, Tela};
+use crate::app::{Acao, Casca, Tela};
 use crate::cor::{Cor, misturar};
 use crate::mola::Mola;
+use crate::slsk_ui::plural;
 
 /// Colunas da imagem: o bastante para a janela larga, sem pesar.
 const COLUNAS: usize = 1100;
 /// Quantos arquivos uma pasta solta pode trazer de uma vez.
-const MAXIMO: usize = 500;
+const MAXIMO: usize = 5000;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoVerificador {
     Escolher,
+    EscolherPasta,
     /// Arquivos ou pastas escolhidos, soltos ou vindos do menu de uma faixa.
     Abrir(Vec<PathBuf>),
     Ver(usize),
     Tirar(usize),
     Limpar,
+    /// A lista de antes do Limpar, com o que já tinha sido conferido.
+    Desfazer,
+    Parar,
+    Continuar,
+    /// Só os que têm problema.
+    SoProblemas(bool),
 }
 
 #[derive(Debug, Clone)]
@@ -44,6 +53,14 @@ pub struct Item {
 }
 
 impl Item {
+    /// Danificado, ou "sem perdas" que não é.
+    pub fn com_problema(&self) -> bool {
+        use core_pipeline::espectro::Veredito;
+        self.resultado
+            .as_ref()
+            .is_some_and(|r| !r.conferido.ok || matches!(r.laudo.veredito, Veredito::ComPerdas | Veredito::Suspeito))
+    }
+
     pub fn nome(&self) -> String {
         self.caminho
             .file_name()
@@ -66,6 +83,15 @@ pub struct VerificadorUi {
     pub sel: Option<usize>,
     pub desenho: Option<Desenho>,
     pub rolagem: ScrollHandle,
+    pub so_problemas: bool,
+    /// A pessoa parou: os que faltam esperam o "Continuar".
+    pub parado: bool,
+    /// Lendo as pastas soltas.
+    pub procurando: usize,
+    /// O arquivo que está sendo conferido agora.
+    pub conferindo: Option<PathBuf>,
+    /// O que o Limpar tirou, para o "Desfazer".
+    limpos: Option<(Vec<Item>, Option<usize>)>,
     rodando: bool,
     /// Para o trabalho em andamento (o arquivo saiu da lista ou outro foi aberto).
     cancelar: Option<Arc<AtomicBool>>,
@@ -75,6 +101,13 @@ pub struct VerificadorUi {
 impl VerificadorUi {
     pub fn feitos(&self) -> usize {
         self.itens.iter().filter(|i| i.resultado.is_some()).count()
+    }
+
+    /// As posições que a lista mostra, com o filtro.
+    pub fn visiveis(&self) -> Vec<usize> {
+        (0..self.itens.len())
+            .filter(|i| !self.so_problemas || self.itens[*i].com_problema())
+            .collect()
     }
 }
 
@@ -160,13 +193,14 @@ fn expandir(entradas: &[PathBuf]) -> Vec<PathBuf> {
 impl Casca {
     pub fn executar_verificador(&mut self, a: &AcaoVerificador, window: &mut Window, cx: &mut Context<Self>) {
         match a {
-            AcaoVerificador::Escolher => {
+            AcaoVerificador::Escolher | AcaoVerificador::EscolherPasta => {
+                let pasta = *a == AcaoVerificador::EscolherPasta;
                 if std::mem::replace(&mut self.escolhendo, true) {
                     return;
                 }
                 let rx = cx.prompt_for_paths(PathPromptOptions {
-                    files: true,
-                    directories: false,
+                    files: !pasta,
+                    directories: pasta,
                     multiple: true,
                     prompt: Some(tr!("Abrir").into()),
                 });
@@ -212,7 +246,43 @@ impl Casca {
                     self.verificador_limpar();
                 }
             }
-            AcaoVerificador::Limpar => self.verificador_limpar(),
+            AcaoVerificador::Limpar => {
+                let ui = &mut self.verificador;
+                let antes = (ui.itens.clone(), ui.sel);
+                let n = antes.0.len();
+                self.verificador_limpar();
+                if n > 0 {
+                    self.verificador.limpos = Some(antes);
+                    self.avisar_com_desfazer(
+                        trf!("{a0} fora da lista", a0 = plural(n, tr!("arquivo"), tr!("arquivos"))),
+                        Acao::Verificador(AcaoVerificador::Desfazer),
+                    );
+                }
+            }
+            AcaoVerificador::Desfazer => {
+                let Some((mut itens, sel)) = self.verificador.limpos.take() else {
+                    return;
+                };
+                // o que entrou depois de limpar continua, no fim
+                let ha: HashSet<PathBuf> = itens.iter().map(|i| i.caminho.clone()).collect();
+                let novos = std::mem::take(&mut self.verificador.itens);
+                itens.extend(novos.into_iter().filter(|i| !ha.contains(&i.caminho)));
+                self.verificador.itens = itens;
+                self.verificador_ver(sel.unwrap_or(0), cx);
+                self.verificador_andar(cx);
+            }
+            AcaoVerificador::Parar => {
+                let ui = &mut self.verificador;
+                ui.parado = true;
+                if let Some(c) = &ui.cancelar {
+                    c.store(true, Ordering::Relaxed);
+                }
+            }
+            AcaoVerificador::Continuar => {
+                self.verificador.parado = false;
+                self.verificador_andar(cx);
+            }
+            AcaoVerificador::SoProblemas(sim) => self.verificador.so_problemas = *sim,
         }
         cx.notify();
     }
@@ -225,13 +295,51 @@ impl Casca {
         ui.itens.clear();
         ui.sel = None;
         ui.desenho = None;
+        ui.so_problemas = false;
+        ui.parado = false;
+    }
+
+    /// ↑ ↓ andam pela lista, Delete tira o aberto e Ctrl Z desfaz o Limpar.
+    pub fn verificador_tecla(&mut self, tecla: &str, ctrl: bool, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if self.tela != Tela::Verificador {
+            return false;
+        }
+        if ctrl {
+            let da = tecla == "z" && self.verificador.limpos.is_some();
+            if da {
+                self.executar(&Acao::Verificador(AcaoVerificador::Desfazer), window, cx);
+            }
+            return da;
+        }
+        let v = self.verificador.visiveis();
+        let atual = self.verificador.sel.and_then(|s| v.iter().position(|i| *i == s));
+        let alvo = match tecla {
+            "down" => atual.map_or(0, |p| p + 1),
+            "up" => atual.map_or(0, |p| p.saturating_sub(1)),
+            "delete" => {
+                let Some(s) = self.verificador.sel else { return false };
+                self.executar(&Acao::Verificador(AcaoVerificador::Tirar(s)), window, cx);
+                return true;
+            }
+            _ => return false,
+        };
+        let Some(i) = v.get(alvo.min(v.len().saturating_sub(1))) else {
+            return false;
+        };
+        self.verificador_ver(*i, cx);
+        self.rolagem("verificador")
+            .scroll_to_item(alvo.min(v.len() - 1), gpui_kit::ScrollStrategy::Nearest);
+        cx.notify();
+        true
     }
 
     /// Põe os arquivos na lista (sem repetir), abre o primeiro novo e começa a conferir.
     fn verificador_por(&mut self, entradas: Vec<PathBuf>, cx: &mut Context<Self>) {
+        self.verificador.procurando += 1;
         cx.spawn(async move |this, cx| {
             let v = cx.background_executor().spawn(async move { expandir(&entradas) }).await;
             let _ = this.update(cx, |me, cx| {
+                me.verificador.procurando -= 1;
                 let Some(primeiro) = v.first().cloned() else {
                     me.avisar(tr!("Nenhum arquivo de música aí"), true);
                     cx.notify();
@@ -243,8 +351,11 @@ impl Casca {
                         false,
                     );
                 }
+                let mut ha: HashSet<PathBuf> = me.verificador.itens.iter().map(|i| i.caminho.clone()).collect();
+                me.verificador.parado = false;
+                me.verificador.so_problemas = false;
                 for c in v {
-                    if !me.verificador.itens.iter().any(|i| i.caminho == c) {
+                    if ha.insert(c.clone()) {
                         me.verificador.itens.push(Item {
                             caminho: c,
                             resultado: None,
@@ -314,6 +425,23 @@ impl Casca {
         d.imagem.as_ref().map(|(i, _)| i.clone())
     }
 
+    /// Quem saiu da tela durante uma pasta grande fica sabendo do fim.
+    fn verificador_acabou(&mut self) {
+        let n = self.verificador.itens.len();
+        if n < 2 || self.tela == Tela::Verificador {
+            return;
+        }
+        let ruins = self.verificador.itens.iter().filter(|i| i.com_problema()).count();
+        self.avisar(
+            trf!(
+                "Verificador: {a0} · {a1} com problema",
+                a0 = plural(n, tr!("arquivo"), tr!("arquivos")),
+                a1 = ruins
+            ),
+            false,
+        );
+    }
+
     /// Confere os que faltam, um de cada vez, na ordem da lista (o aberto primeiro).
     fn verificador_andar(&mut self, cx: &mut Context<Self>) {
         if std::mem::replace(&mut self.verificador.rodando, true) {
@@ -323,30 +451,42 @@ impl Casca {
             loop {
                 let Ok(vez) = this.update(cx, |me, _| {
                     let ui = &mut me.verificador;
+                    ui.conferindo = None;
+                    let acabou = ui.itens.iter().all(|i| i.resultado.is_some());
+                    if ui.parado || acabou {
+                        ui.rodando = false;
+                        if acabou {
+                            me.verificador_acabou();
+                        }
+                        return None;
+                    }
                     let aberto = ui.sel.and_then(|s| ui.itens.get(s)).filter(|i| i.resultado.is_none());
                     let vez = aberto
                         .or_else(|| ui.itens.iter().find(|i| i.resultado.is_none()))
                         .map(|i| i.caminho.clone());
                     let k = Arc::new(AtomicBool::new(false));
                     ui.cancelar = Some(k.clone());
-                    ui.rodando = vez.is_some();
+                    ui.conferindo = vez.clone();
                     vez.map(|c| (c, k))
                 }) else {
                     return;
                 };
                 let Some((caminho, k)) = vez else { return };
-                let c2 = caminho.clone();
+                let (c2, k2) = (caminho.clone(), k.clone());
                 let r = cx
                     .background_executor()
                     .spawn(async move {
                         Resultado {
-                            laudo: espectro::analisar_arquivo(&c2, &k),
-                            conferido: core_pipeline::verificar::conferir(&c2, &k),
+                            laudo: espectro::analisar_arquivo(&c2, &k2),
+                            conferido: core_pipeline::verificar::conferir(&c2, &k2),
                         }
                     })
                     .await;
                 let vivo = this.update(cx, |me, cx| {
-                    if let Some(i) = me.verificador.itens.iter_mut().find(|i| i.caminho == caminho) {
+                    // parado no meio, o arquivo volta para a fila: meio laudo não vale
+                    if !k.load(Ordering::Relaxed)
+                        && let Some(i) = me.verificador.itens.iter_mut().find(|i| i.caminho == caminho)
+                    {
                         i.resultado = Some(r);
                     }
                     cx.notify();

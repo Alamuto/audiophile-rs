@@ -241,9 +241,39 @@ fn conferencia_decide_uma_vez() {
     c.motor.spotify_completar().unwrap();
     assert!(c.motor.spotify_a_conferir(10).unwrap().is_empty());
     assert_eq!(c.faixas("Minha lista"), ["um", "cinco"]);
-    // "é esta": entra
-    c.motor.spotify_decidir(v[0].id, Some(&c.c("seis")), false).unwrap();
+    // "é esta": entra; desfeita, sai e volta a ser pergunta
+    let d = c.motor.spotify_decidir(v[0].id, Some(&c.c("seis")), false).unwrap();
     assert_eq!(c.faixas("Minha lista"), ["um", "cinco", "seis"]);
+    c.motor.spotify_desdecidir(&d).unwrap();
+    assert_eq!(c.faixas("Minha lista"), ["um", "cinco"]);
+    assert!(
+        c.motor.spotify_a_conferir(10).unwrap().is_empty(),
+        "volta ao que era: já respondida antes"
+    );
+}
+
+#[test]
+fn todas_as_duvidas_de_uma_vez_e_desfazer() {
+    let c = Caso::novo("conferir-todas");
+    colecao_inicial(&c);
+    c.trazer(&exportacao());
+    let amadas = |c: &Caso| {
+        let mut v = c.motor.com_banco(|b| b.avaliacoes()).unwrap();
+        v.retain(|a| a.amada);
+        v.len()
+    };
+    let (antes, amei) = (c.faixas("Minha lista"), amadas(&c));
+    let d = c.motor.spotify_decidir_todas(true).unwrap();
+    assert_eq!(c.faixas("Minha lista"), ["um", "cinco", "seis"]);
+    assert!(c.motor.spotify_a_conferir(10).unwrap().is_empty());
+    c.motor.spotify_desdecidir(&d).unwrap();
+    assert_eq!((c.faixas("Minha lista"), amadas(&c)), (antes, amei));
+    assert_eq!(c.motor.spotify_a_conferir(10).unwrap().len(), 1);
+    // nenhuma serve: vão para a fila
+    let d = c.motor.spotify_decidir_todas(false).unwrap();
+    assert!(c.motor.spotify_a_conferir(10).unwrap().is_empty());
+    c.motor.spotify_desdecidir(&d).unwrap();
+    assert_eq!(c.motor.spotify_a_conferir(10).unwrap().len(), 1);
 }
 
 #[test]

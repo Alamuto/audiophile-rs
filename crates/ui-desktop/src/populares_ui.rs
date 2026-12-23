@@ -9,9 +9,11 @@ use std::time::Duration;
 use core_library::colecao::{Colecao, Faixa};
 use core_pipeline::busca::Tipo;
 use core_store::populares::Popular;
+use engine::esteira::Comando;
 use gpui_kit::Context;
 
-use crate::app::Casca;
+use crate::app::{Acao, Casca};
+use crate::paginas_ui::AcaoPagina;
 
 /// Quantas a seção mostra.
 pub const MOSTRAR: usize = 10;
@@ -133,6 +135,10 @@ pub struct Populares {
     pub buscando: HashSet<String>,
     /// as consultas já pedidas à esteira nesta sessão
     pub pedidas: HashSet<String>,
+    /// consulta → o ID do pedido, quando a esteira responde
+    pub ids: HashMap<String, String>,
+    /// desfeitas antes de o pedido existir: são canceladas ao chegar
+    pub desistidas: HashSet<String>,
     pub lote: Option<Lote>,
 }
 
@@ -175,16 +181,8 @@ impl Casca {
         if pedidos.is_empty() || self.populares.lote.is_some() {
             return;
         }
-        if pedidos.len() == 1 {
-            let (q, titulo) = pedidos.into_iter().next().unwrap_or_default();
-            if self.esteira_pedir(q.clone(), Tipo::Faixa, true, cx) {
-                self.populares.pedidas.insert(q);
-                self.avisar(
-                    trf!("“{titulo}” pedido: a esteira busca e baixa", titulo = titulo),
-                    false,
-                );
-            }
-            return;
+        if let [(q, titulo)] = pedidos.as_slice() {
+            return self.pedir_popular(q.clone(), titulo, cx);
         }
         self.populares.lote = Some(Lote {
             total: pedidos.len(),
@@ -235,6 +233,41 @@ impl Casca {
     }
 
     /// Para o "Baixar todas": o que já foi pedido continua na esteira.
+    /// Pede uma só, na hora, com "Desfazer".
+    pub fn pedir_popular(&mut self, q: String, titulo: &str, cx: &mut Context<Self>) {
+        if self.populares.pedidas.contains(&q) || !self.esteira_pedir(q.clone(), Tipo::Faixa, true, cx) {
+            return;
+        }
+        self.populares.desistidas.remove(&q);
+        self.populares.pedidas.insert(q.clone());
+        self.avisar_com_desfazer(
+            trf!("“{titulo}” pedido: a esteira busca e baixa", titulo = titulo),
+            Acao::Pagina(AcaoPagina::DesfazerPopular(q)),
+        );
+    }
+
+    pub fn desfazer_popular(&mut self, q: &str) {
+        self.populares.pedidas.remove(q);
+        match self.populares.ids.remove(q) {
+            Some(id) => {
+                self.motor.esteira(Comando::Cancelar(id));
+            }
+            None => {
+                self.populares.desistidas.insert(q.to_owned());
+            }
+        }
+        self.avisar(tr!("Pedido cancelado"), false);
+    }
+
+    /// A esteira criou o pedido desta consulta.
+    pub fn popular_chegou(&mut self, q: &str, id: &str) {
+        if self.populares.desistidas.remove(q) {
+            self.motor.esteira(Comando::Cancelar(id.to_owned()));
+        } else if self.populares.pedidas.contains(q) {
+            self.populares.ids.insert(q.to_owned(), id.to_owned());
+        }
+    }
+
     pub fn cancelar_populares(&mut self) {
         if let Some(l) = self.populares.lote.take() {
             self.avisar(trf!("Parado: {a0} de {a1} pedidas", a0 = l.feitas, a1 = l.total), false);

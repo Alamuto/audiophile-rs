@@ -27,7 +27,8 @@ pub enum AcaoPlugins {
     Opcao(String, usize),
     Escolha(String, String, String),
     Remover(String),
-    RemoverJa(String),
+    /// Põe de volta o último removido (id, nome).
+    Devolver(String, String),
     Regras,
     /// O arquivo do que o app não pode usar.
     Bloqueio,
@@ -51,6 +52,7 @@ pub enum AcaoPlugins {
     Limite(u64),
     /// Pergunta ao plugin se o serviço funciona agora.
     Conferir(String),
+    ConferirTodos,
     /// Abre o site do plugin.
     Site(String),
 }
@@ -80,9 +82,16 @@ pub struct PluginsUi {
     pub quadro: Option<std::rc::Rc<Quadro>>,
     /// Lendo ou instalando um pacote.
     pub trabalhando: bool,
+    /// Pacotes soltos enquanto outro era lido: abrem juntos quando ele terminar.
+    fila: Vec<PathBuf>,
     /// id → o que o serviço respondeu (verdadeiro: funciona)
     pub saude: std::collections::HashMap<String, (bool, String)>,
     pub conferindo: std::collections::HashSet<String>,
+}
+
+/// O plugin declara como saber se o serviço está no ar.
+pub fn pode_conferir(p: &Plugin) -> bool {
+    p.decisao.efeito != Efeito::Recusar && (!p.ficha.status.is_empty() || p.ficha.endereco_status.is_some())
 }
 
 /// O endereço do site do plugin, se a descrição traz um.
@@ -273,7 +282,7 @@ impl Casca {
                 })
                 .detach();
             }
-            AcaoPlugins::Abrir(p) => self.plugin_abrir(p, cx),
+            AcaoPlugins::Abrir(p) => self.plugins_abrir(vec![p.clone()], cx),
             AcaoPlugins::Instalar(p) => self.plugin_instalar(p, cx),
             AcaoPlugins::AbrirVarios(v) => self.plugins_abrir(v.clone(), cx),
             AcaoPlugins::InstalarVarios(v) => self.plugins_instalar(v.clone(), cx),
@@ -318,6 +327,12 @@ impl Casca {
                 self.plugin_gravou(r);
             }
             AcaoPlugins::Site(u) => crate::config_ui::abrir_no_sistema(std::path::Path::new(u)),
+            AcaoPlugins::ConferirTodos => {
+                let q = self.plugins_quadro();
+                for p in q.plugins.iter().filter(|p| pode_conferir(p)) {
+                    self.executar_plugins(&AcaoPlugins::Conferir(p.ficha.id.clone()), window, cx);
+                }
+            }
             AcaoPlugins::Conferir(id) => {
                 let q = self.plugins_quadro();
                 let Some(p) = q.plugins.iter().find(|p| &p.ficha.id == id).cloned() else {
@@ -349,17 +364,21 @@ impl Casca {
                     .iter()
                     .find(|p| &p.ficha.id == id)
                     .map_or_else(|| id.clone(), |p| p.ficha.nome.clone());
-                self.abrir_dialogo_simples(Dialogo::Fazer {
-                    icone: "trash-2",
-                    titulo: trf!("Remover {nome}?", nome = nome),
-                    texto: tr!("Só o programa sai. As opções dele ficam guardadas, caso você instale de novo.").into(),
-                    botao: tr!("Remover").into(),
-                    acao: Box::new(Acao::Plugins(AcaoPlugins::RemoverJa(id.clone()))),
-                });
+                self.plugins.quadro = None;
+                match self.motor.plugins().remover(id) {
+                    Ok(()) => self.avisar_com_desfazer(
+                        trf!("{nome} removido", nome = nome),
+                        Acao::Plugins(AcaoPlugins::Devolver(id.clone(), nome)),
+                    ),
+                    Err(e) => self.avisar(trf!("Não deu para remover: {e}", e = e), true),
+                }
             }
-            AcaoPlugins::RemoverJa(id) => {
-                let r = self.motor.plugins().remover(id);
-                self.plugin_gravou(r);
+            AcaoPlugins::Devolver(id, nome) => {
+                self.plugins.quadro = None;
+                match self.motor.plugins().devolver(id) {
+                    Ok(()) => self.avisar(trf!("{nome} de volta", nome = nome), false),
+                    Err(e) => self.avisar(trf!("Não deu para desfazer: {e}", e = e), true),
+                }
             }
             AcaoPlugins::Regras => match self.motor.plugins().criar_regras() {
                 Ok(f) => crate::config_ui::abrir_no_sistema(&f),
@@ -485,10 +504,19 @@ impl Casca {
                     }),
                     Err(e) => me.avisar(trf!("Não deu para instalar: {e}", e = e), true),
                 }
+                me.plugins_da_fila(cx);
                 cx.notify();
             });
         })
         .detach();
+    }
+
+    /// O que foi solto durante a leitura ou a instalação de outro.
+    fn plugins_da_fila(&mut self, cx: &mut Context<Self>) {
+        let v = std::mem::take(&mut self.plugins.fila);
+        if !v.is_empty() {
+            self.plugins_abrir(v, cx);
+        }
     }
 
     fn plugin_gravou(&mut self, r: std::io::Result<()>) {
@@ -499,7 +527,24 @@ impl Casca {
     }
 
     /// Lê a ficha de todos e pergunta uma vez só, mostrando o que cada um é e os que não servem.
-    fn plugins_abrir(&mut self, v: Vec<PathBuf>, cx: &mut Context<Self>) {
+    fn plugins_abrir(&mut self, mut v: Vec<PathBuf>, cx: &mut Context<Self>) {
+        if self.plugins.trabalhando {
+            self.plugins.fila.extend(v);
+            return;
+        }
+        // soltos com a pergunta de outros aberta: a pergunta passa a ser de todos
+        if let Some(Dialogo::Fazer { acao, .. }) =
+            self.listas.dialogo.as_ref().filter(|_| !self.listas.dialogo_fechando)
+        {
+            let antes = match &**acao {
+                Acao::Plugins(AcaoPlugins::Instalar(p)) => vec![p.clone()],
+                Acao::Plugins(AcaoPlugins::InstalarVarios(v)) => v.clone(),
+                _ => Vec::new(),
+            };
+            v.splice(0..0, antes);
+        }
+        let mut vistos = std::collections::HashSet::new();
+        v.retain(|p| vistos.insert(p.clone()));
         if let [p] = v.as_slice() {
             return self.plugin_abrir(p, cx);
         }
@@ -547,6 +592,7 @@ impl Casca {
                         acao: Box::new(Acao::Plugins(AcaoPlugins::InstalarVarios(bons))),
                     });
                 }
+                me.plugins_da_fila(cx);
                 cx.notify();
             });
         })
@@ -581,6 +627,7 @@ impl Casca {
                 if !erros.is_empty() {
                     me.avisar(trf!("Não deu para instalar: {e}", e = erros.join("; ")), true);
                 }
+                me.plugins_da_fila(cx);
                 cx.notify();
             });
         })
@@ -610,6 +657,7 @@ impl Casca {
                     }
                     Err(e) => me.avisar(trf!("Não deu para instalar: {e}", e = e), true),
                 }
+                me.plugins_da_fila(cx);
                 cx.notify();
             });
         })
@@ -636,6 +684,7 @@ impl Casca {
                     }
                     Err(e) => me.avisar(trf!("Não deu para instalar: {e}", e = e), true),
                 }
+                me.plugins_da_fila(cx);
                 cx.notify();
             });
         })

@@ -5,7 +5,7 @@ use engine::plugins::{Efeito, Plugin, Situacao};
 use super::config::{Bloco, Linha};
 use super::playlists::Estilo;
 use super::*;
-use crate::plugins_ui::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo};
+use crate::plugins_ui::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo, pode_conferir};
 
 fn a(x: AcaoPlugins) -> Acao {
     Acao::Plugins(x)
@@ -44,7 +44,34 @@ impl Casca {
         for (i, p) in q.plugins.iter().enumerate() {
             instalados.push(self.linha_plugin(i, p, &q, v, cx));
         }
-        if instalados.is_empty() {
+        if q.plugins.iter().filter(|p| pode_conferir(p)).count() > 1 {
+            let controle = if self.plugins.conferindo.is_empty() {
+                self.botao(
+                    "plugin_conferir_todos",
+                    Some("activity"),
+                    tr!("Conferir todos"),
+                    false,
+                    v,
+                    cx,
+                    a(AcaoPlugins::ConferirTodos),
+                )
+                .into_any_element()
+            } else {
+                Self::girando(18.0, v).into_any_element()
+            };
+            instalados.push(self.linha_cfg(
+                "plugin_todos",
+                "activity",
+                tr!("Serviços dos plugins"),
+                tr!("Pergunta a cada um se o serviço dele funciona agora"),
+                Some(controle),
+                None,
+                v,
+                cx,
+            ));
+        }
+        let nenhum = instalados.is_empty();
+        if nenhum {
             let titulo = tr!("Nenhum plugin instalado");
             let sub = tr!("Plugins são programas à parte: trazem mais lugares para procurar letras, dados e músicas.");
             instalados.push(Linha {
@@ -56,28 +83,36 @@ impl Casca {
                     .into_any_element(),
             });
         }
-        vec![
-            Bloco {
-                titulo: tr!("Instalados"),
-                linhas: instalados,
-            },
-            Bloco {
-                titulo: tr!("Pedidos"),
-                linhas: self.linhas_pedidos_plugin(&q, v, cx),
-            },
-            Bloco {
-                titulo: tr!("Instalar"),
-                linhas: vec![self.linha_instalar_plugin(v, cx)],
-            },
-            Bloco {
-                titulo: tr!("Navegador"),
-                linhas: vec![self.linha_navegador(&q, v, cx)],
-            },
-            Bloco {
-                titulo: tr!("Regras"),
-                linhas: self.linhas_regras(&q, v, cx),
-            },
-        ]
+        let instalados = Bloco {
+            titulo: tr!("Instalados"),
+            linhas: instalados,
+        };
+        let instalar = Bloco {
+            titulo: tr!("Instalar"),
+            linhas: vec![self.linha_instalar_plugin(nenhum, v, cx)],
+        };
+        // sem nenhum, instalar é a única coisa a fazer: vem primeiro
+        let topo = if nenhum {
+            [instalar, instalados]
+        } else {
+            [instalados, instalar]
+        };
+        topo.into_iter()
+            .chain([
+                Bloco {
+                    titulo: tr!("Pedidos"),
+                    linhas: self.linhas_pedidos_plugin(&q, v, cx),
+                },
+                Bloco {
+                    titulo: tr!("Navegador"),
+                    linhas: vec![self.linha_navegador(&q, v, cx)],
+                },
+                Bloco {
+                    titulo: tr!("Regras"),
+                    linhas: self.linhas_regras(&q, v, cx),
+                },
+            ])
+            .collect()
     }
 
     fn linha_plugin(&mut self, i: usize, p: &Plugin, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Linha {
@@ -117,8 +152,7 @@ impl Casca {
             cx,
             a(AcaoPlugins::Remover(f.id.clone())),
         );
-        let pode_conferir = !recusado && (!f.status.is_empty() || f.endereco_status.is_some());
-        let conferir = pode_conferir.then(|| {
+        let conferir = pode_conferir(p).then(|| {
             if self.plugins.conferindo.contains(&f.id) {
                 Self::girando(16.0, v).into_any_element()
             } else {
@@ -263,7 +297,7 @@ impl Casca {
         }
     }
 
-    fn linha_instalar_plugin(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn linha_instalar_plugin(&mut self, principal: bool, v: &V, cx: &mut Context<Self>) -> Linha {
         let controle = if self.plugins.trabalhando {
             Self::girando(18.0, v).into_any_element()
         } else {
@@ -271,7 +305,7 @@ impl Casca {
                 "plugin_escolher",
                 Some("folder-open"),
                 tr!("Escolher arquivo"),
-                false,
+                principal,
                 v,
                 cx,
                 a(AcaoPlugins::Escolher),
