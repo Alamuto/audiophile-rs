@@ -1088,7 +1088,7 @@ mod win {
     };
     use windows::Win32::UI::WindowsAndMessaging::{
         AppendMenuW, CreateIconIndirect, CreatePopupMenu, CreateWindowExW, DefWindowProcW, DestroyIcon, DestroyMenu,
-        DispatchMessageW, GetCursorPos, GetMessageW, HICON, ICONINFO, MF_GRAYED, MF_SEPARATOR, MF_STRING, MSG,
+        DispatchMessageW, EndMenu, GetCursorPos, GetMessageW, HICON, ICONINFO, MF_GRAYED, MF_SEPARATOR, MF_STRING, MSG,
         PostMessageW, PostQuitMessage, RegisterClassW, RegisterWindowMessageW, SetForegroundWindow, TPM_BOTTOMALIGN,
         TPM_NONOTIFY, TPM_RETURNCMD, TPM_RIGHTBUTTON, TrackPopupMenu, TranslateMessage, WINDOW_EX_STYLE, WM_APP,
         WM_HOTKEY, WM_LBUTTONUP, WM_RBUTTONUP, WNDCLASSW, WS_OVERLAPPED,
@@ -1242,10 +1242,33 @@ mod win {
         tocando: bool,
         atalhos: Vec<(i32, ComandoSistema)>,
         msg_barra_criada: u32,
+        /// o menu está na tela: o `TrackPopupMenu` roda o laço de mensagens dele até fechar
+        menu_aberto: bool,
+        /// pediram para sair com o menu aberto: sai quando ele fechar
+        saindo: bool,
     }
 
     thread_local! {
         static BANDEJA: RefCell<Option<Bandeja>> = const { RefCell::new(None) };
+    }
+
+    /// Lê ou muda o estado da bandeja. Nada de chamar o Windows em `f`: o menu, a troca de foco e o
+    /// `Shell_NotifyIconW` chamam [`proc_janela`] de novo, nesta mesma linha, e o estado tem de estar solto.
+    fn com<R>(f: impl FnOnce(&mut Bandeja) -> R) -> Option<R> {
+        BANDEJA.with(|c| c.borrow_mut().as_mut().map(f))
+    }
+
+    fn mandar(c: ComandoSistema) {
+        if let Some(tx) = com(|b| b.tx.clone()) {
+            let _ = tx.send_blocking(c);
+        }
+    }
+
+    /// Um pânico não pode sair de uma função chamada pelo Windows: ele encerraria o app na hora.
+    fn sem_cair<R>(onde: &str, f: impl FnOnce() -> R) -> Option<R> {
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(f))
+            .inspect_err(|_| tracing::error!("falha contida em {onde}"))
+            .ok()
     }
 
     fn largo(s: &str) -> Vec<u16> {
@@ -1339,172 +1362,210 @@ mod win {
         d
     }
 
-    fn mostrar_icone(b: &mut Bandeja, sim: bool) {
+    fn mostrar_icone(sim: bool) {
+        let Some((mostrando, falta)) = com(|b| (b.mostrando, b.icone.is_none().then_some(!b.invertido))) else {
+            return;
+        };
+        let acao = match (sim, mostrando) {
+            (true, false) => NIM_ADD,
+            (true, true) => NIM_MODIFY,
+            (false, true) => NIM_DELETE,
+            (false, false) => return,
+        };
+        if let Some(claro) = falta.filter(|_| acao == NIM_ADD) {
+            let i = criar_icone(claro);
+            com(|b| b.icone = i);
+        }
+        let Some(d) = com(|b| dados_icone(b)) else { return };
         // SAFETY: Shell_NotifyIconW com uma estrutura inteira e válida
-        unsafe {
-            if sim && !b.mostrando {
-                if b.icone.is_none() {
-                    b.icone = criar_icone(!b.invertido);
-                }
-                b.mostrando = Shell_NotifyIconW(NIM_ADD, &dados_icone(b)).as_bool();
-            } else if sim {
-                let _ = Shell_NotifyIconW(NIM_MODIFY, &dados_icone(b));
-            } else if b.mostrando {
-                let _ = Shell_NotifyIconW(NIM_DELETE, &dados_icone(b));
-                b.mostrando = false;
-            }
+        let deu = unsafe { Shell_NotifyIconW(acao, &d) }.as_bool();
+        if acao != NIM_MODIFY {
+            com(|b| b.mostrando = sim && deu);
         }
     }
 
-    fn registrar_atalhos(b: &mut Bandeja, lista: &[(String, ComandoSistema)]) -> Vec<String> {
+    fn registrar_atalhos(lista: &[(String, ComandoSistema)]) -> Vec<String> {
+        let Some((hwnd, antigos)) = com(|b| (b.hwnd, std::mem::take(&mut b.atalhos))) else {
+            return Vec::new();
+        };
+        let (mut novos, mut ocupados) = (Vec::new(), Vec::new());
         // SAFETY: atalhos da nossa janela, registrados e soltos nesta linha de execução
         unsafe {
-            for (id, _) in b.atalhos.drain(..) {
-                let _ = UnregisterHotKey(Some(b.hwnd), id);
+            for (id, _) in antigos {
+                let _ = UnregisterHotKey(Some(hwnd), id);
             }
-            let mut ocupados = Vec::new();
             for (i, (texto, cmd)) in lista.iter().enumerate() {
                 let Some((mods, vk)) = interpretar_atalho(texto) else {
                     ocupados.push(trf!("{texto} (não entendi)", texto = texto));
                     continue;
                 };
                 let id = 100 + i as i32;
-                if RegisterHotKey(Some(b.hwnd), id, HOT_KEY_MODIFIERS(mods) | MOD_NOREPEAT, vk).is_ok() {
-                    b.atalhos.push((id, cmd.clone()));
+                if RegisterHotKey(Some(hwnd), id, HOT_KEY_MODIFIERS(mods) | MOD_NOREPEAT, vk).is_ok() {
+                    novos.push((id, cmd.clone()));
                 } else {
                     ocupados.push(texto.clone());
                 }
             }
-            ocupados
+        }
+        com(|b| b.atalhos = novos);
+        ocupados
+    }
+
+    /// Mostra o menu e espera a escolha. Enquanto ele está aberto, as mensagens da janela continuam sendo
+    /// atendidas (por [`proc_janela`], de dentro do `TrackPopupMenu`).
+    fn menu() {
+        // um menu por vez
+        let Some(Some((hwnd, dica, tocando))) =
+            com(|b| (!std::mem::replace(&mut b.menu_aberto, true)).then(|| (b.hwnd, b.dica.clone(), b.tocando)))
+        else {
+            return;
+        };
+        let escolha = sem_cair("menu da bandeja", || mostrar_menu(hwnd, &dica, tocando)).unwrap_or(0);
+        let saindo = com(|b| {
+            b.menu_aberto = false;
+            b.saindo
+        });
+        match escolha {
+            CMD_TOCAR => mandar(ComandoSistema::TocarPausar),
+            CMD_PROXIMA => mandar(ComandoSistema::Proxima),
+            CMD_ANTERIOR => mandar(ComandoSistema::Anterior),
+            CMD_MOSTRAR => mandar(ComandoSistema::Mostrar),
+            CMD_SAIR => mandar(ComandoSistema::Sair),
+            _ => {}
+        }
+        if saindo == Some(true) {
+            // SAFETY: encerra o laço desta linha de execução
+            unsafe { PostQuitMessage(0) };
         }
     }
 
-    fn menu(b: &Bandeja) {
+    /// O comando escolhido (0: nenhum).
+    fn mostrar_menu(hwnd: HWND, dica: &str, tocando: bool) -> usize {
         // SAFETY: menu criado, mostrado e destruído aqui, com a nossa janela como dona
         unsafe {
-            let Ok(m) = CreatePopupMenu() else { return };
-            if !b.dica.is_empty() {
-                let t = largo(&b.dica);
+            let Ok(m) = CreatePopupMenu() else { return 0 };
+            if !dica.is_empty() {
+                let t = largo(dica);
                 let _ = AppendMenuW(m, MF_STRING | MF_GRAYED, 0, PCWSTR(t.as_ptr()));
                 let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
             }
-            let tocar = largo(if b.tocando { tr!("Pausar") } else { tr!("Tocar") });
-            let _ = AppendMenuW(m, MF_STRING, CMD_TOCAR, PCWSTR(tocar.as_ptr()));
-            let _ = AppendMenuW(m, MF_STRING, CMD_PROXIMA, &windows::core::HSTRING::from(tr!("Próxima")));
-            let _ = AppendMenuW(
-                m,
-                MF_STRING,
-                CMD_ANTERIOR,
-                &windows::core::HSTRING::from(tr!("Anterior")),
-            );
+            let item = |id: usize, texto: &str| {
+                let _ = AppendMenuW(m, MF_STRING, id, &HSTRING::from(texto));
+            };
+            item(CMD_TOCAR, if tocando { tr!("Pausar") } else { tr!("Tocar") });
+            item(CMD_PROXIMA, tr!("Próxima"));
+            item(CMD_ANTERIOR, tr!("Anterior"));
             let _ = AppendMenuW(m, MF_SEPARATOR, 0, PCWSTR::null());
-            let _ = AppendMenuW(
-                m,
-                MF_STRING,
-                CMD_MOSTRAR,
-                &windows::core::HSTRING::from(tr!("Mostrar o Audiophile")),
-            );
-            let _ = AppendMenuW(m, MF_STRING, CMD_SAIR, &windows::core::HSTRING::from(tr!("Sair")));
+            item(CMD_MOSTRAR, tr!("Mostrar o Audiophile"));
+            item(CMD_SAIR, tr!("Sair"));
             let mut p = POINT::default();
             let _ = GetCursorPos(&mut p);
             // sem isto o menu não fecha ao clicar fora (documentado no TrackPopupMenu)
-            let _ = SetForegroundWindow(b.hwnd);
+            let _ = SetForegroundWindow(hwnd);
             let escolha = TrackPopupMenu(
                 m,
                 TPM_RETURNCMD | TPM_NONOTIFY | TPM_RIGHTBUTTON | TPM_BOTTOMALIGN,
                 p.x,
                 p.y,
                 Some(0),
-                b.hwnd,
+                hwnd,
                 None,
             );
             let _ = DestroyMenu(m);
-            let cmd = match escolha.0 as usize {
-                CMD_TOCAR => Some(ComandoSistema::TocarPausar),
-                CMD_PROXIMA => Some(ComandoSistema::Proxima),
-                CMD_ANTERIOR => Some(ComandoSistema::Anterior),
-                CMD_MOSTRAR => Some(ComandoSistema::Mostrar),
-                CMD_SAIR => Some(ComandoSistema::Sair),
-                _ => None,
-            };
-            if let Some(c) = cmd {
-                let _ = b.tx.send_blocking(c);
-            }
+            escolha.0 as usize
         }
     }
 
-    fn atender_pedidos(b: &mut Bandeja) {
-        while let Ok(p) = b.rx.try_recv() {
+    fn atender_pedidos() {
+        while let Some(Some(p)) = com(|b| b.rx.try_recv().ok()) {
             match p {
                 PedidoBandeja::Faixa { dica, tocando } => {
-                    b.dica = dica;
-                    b.tocando = tocando;
-                    if b.mostrando {
-                        mostrar_icone(b, true);
+                    let mostrando = com(|b| {
+                        b.dica = dica;
+                        b.tocando = tocando;
+                        b.mostrando
+                    });
+                    if mostrando == Some(true) {
+                        mostrar_icone(true);
                     }
                 }
                 PedidoBandeja::Opcoes(o) => {
-                    if o.icone_invertido != b.invertido {
-                        b.invertido = o.icone_invertido;
-                        if let Some(i) = b.icone.take() {
-                            // SAFETY: ícone nosso, trocado por um novo logo abaixo
-                            unsafe {
-                                let _ = DestroyIcon(i);
+                    let mudou = com(|b| std::mem::replace(&mut b.invertido, o.icone_invertido) != o.icone_invertido);
+                    if mudou == Some(true) {
+                        let novo = criar_icone(!o.icone_invertido);
+                        let velho = com(|b| (b.mostrando, std::mem::replace(&mut b.icone, novo)));
+                        if let Some((mostrando, velho)) = velho {
+                            if mostrando {
+                                mostrar_icone(true);
+                            }
+                            if let Some(i) = velho {
+                                // SAFETY: ícone nosso, que a bandeja já trocou pelo novo
+                                unsafe {
+                                    let _ = DestroyIcon(i);
+                                }
                             }
                         }
-                        b.icone = criar_icone(!b.invertido);
-                        if b.mostrando {
-                            mostrar_icone(b, true);
-                        }
                     }
-                    mostrar_icone(b, o.icone);
-                    let ocupados = registrar_atalhos(b, &o.atalhos);
+                    mostrar_icone(o.icone);
+                    let ocupados = registrar_atalhos(&o.atalhos);
                     if !ocupados.is_empty() {
-                        let _ = b.tx.send_blocking(ComandoSistema::AtalhosOcupados(ocupados));
+                        mandar(ComandoSistema::AtalhosOcupados(ocupados));
                     }
                 }
             }
         }
     }
 
-    unsafe extern "system" fn proc_janela(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
-        let tratado = BANDEJA.with(|c| {
-            let mut g = c.borrow_mut();
-            let b = g.as_mut()?;
-            match msg {
-                WM_PEDIDO => atender_pedidos(b),
-                WM_ICONE => match lp.0 as u32 {
-                    WM_LBUTTONUP => {
-                        let _ = b.tx.send_blocking(ComandoSistema::AlternarJanela);
-                    }
-                    WM_RBUTTONUP => menu(b),
-                    _ => {}
-                },
-                WM_HOTKEY => {
-                    let id = wp.0 as i32;
-                    if let Some((_, c)) = b.atalhos.iter().find(|(i, _)| *i == id) {
-                        let _ = b.tx.send_blocking(c.clone());
-                    }
+    /// Atende uma mensagem da janela da bandeja; `false`: não é nossa.
+    fn atender(msg: u32, wp: WPARAM, lp: LPARAM) -> bool {
+        // sem o estado (a janela nascendo ou acabando), tudo segue o caminho padrão
+        let Some(barra_criada) = com(|b| b.msg_barra_criada) else {
+            return false;
+        };
+        match msg {
+            WM_PEDIDO => atender_pedidos(),
+            WM_ICONE => match lp.0 as u32 {
+                WM_LBUTTONUP => mandar(ComandoSistema::AlternarJanela),
+                WM_RBUTTONUP => menu(),
+                _ => {}
+            },
+            WM_HOTKEY => {
+                let id = wp.0 as i32;
+                let c = com(|b| b.atalhos.iter().find(|(i, _)| *i == id).map(|(_, c)| c.clone()));
+                if let Some(Some(c)) = c {
+                    mandar(c);
                 }
-                WM_SAIR => {
-                    mostrar_icone(b, false);
-                    let lista: Vec<(String, ComandoSistema)> = Vec::new();
-                    registrar_atalhos(b, &lista);
-                    // SAFETY: encerra o laço desta linha de execução
-                    unsafe { PostQuitMessage(0) };
-                }
-                m if m == b.msg_barra_criada && b.msg_barra_criada != 0 => {
-                    // o Explorer reiniciou: o ícone some e precisa voltar
-                    if b.mostrando {
-                        b.mostrando = false;
-                        mostrar_icone(b, true);
-                    }
-                }
-                _ => return None,
             }
-            Some(())
-        });
-        if tratado.is_some() {
+            WM_SAIR => {
+                mostrar_icone(false);
+                registrar_atalhos(&[]);
+                let aberto = com(|b| {
+                    b.saindo = true;
+                    b.menu_aberto
+                });
+                // SAFETY: fecha o nosso menu, ou encerra o laço desta linha de execução
+                unsafe {
+                    if aberto == Some(true) {
+                        // quem abriu o menu encerra o laço quando ele fechar
+                        let _ = EndMenu();
+                    } else {
+                        PostQuitMessage(0);
+                    }
+                }
+            }
+            m if m == barra_criada && m != 0 => {
+                // o Explorer reiniciou: o ícone some e precisa voltar
+                if com(|b| std::mem::replace(&mut b.mostrando, false)) == Some(true) {
+                    mostrar_icone(true);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    unsafe extern "system" fn proc_janela(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRESULT {
+        if sem_cair("bandeja", || atender(msg, wp, lp)) != Some(false) {
             return LRESULT(0);
         }
         // SAFETY: o resto vai para o tratamento padrão
@@ -1557,6 +1618,8 @@ mod win {
                     tocando: false,
                     atalhos: Vec::new(),
                     msg_barra_criada,
+                    menu_aberto: false,
+                    saindo: false,
                 })
             });
             let _ = hwnd_tx.send(hwnd.0 as isize);
@@ -1565,13 +1628,10 @@ mod win {
                 let _ = TranslateMessage(&m);
                 DispatchMessageW(&m);
             }
-            BANDEJA.with(|c| {
-                if let Some(b) = c.borrow_mut().take()
-                    && let Some(i) = b.icone
-                {
-                    let _ = DestroyIcon(i);
-                }
-            });
+            let fim = BANDEJA.with(|c| c.borrow_mut().take());
+            if let Some(i) = fim.and_then(|b| b.icone) {
+                let _ = DestroyIcon(i);
+            }
         }
     }
 
@@ -1788,7 +1848,7 @@ mod win {
         use windows::Win32::UI::Shell::DefSubclassProc;
         use windows::Win32::UI::WindowsAndMessaging::{SIZE_MINIMIZED, WM_COMMAND, WM_SIZE};
         if msg != 0 && msg == MSG_BOTAO_CRIADO.load(std::sync::atomic::Ordering::Relaxed) {
-            miniatura::criar_botoes(hwnd);
+            sem_cair("botões da barra de tarefas", || miniatura::criar_botoes(hwnd));
         }
         // THBN_CLICKED: um dos botões da miniatura da barra de tarefas
         if msg == WM_COMMAND && (wp.0 >> 16) & 0xFFFF == 0x1800 {
@@ -1846,6 +1906,7 @@ mod win {
         const TOCAR: u32 = 2;
         const PROX: u32 = 3;
 
+        #[derive(Clone)]
         struct Estado {
             barra: ITaskbarList3,
             hwnd: HWND,
@@ -1902,53 +1963,180 @@ mod win {
             ]
         }
 
+        // As chamadas à barra de tarefas esperam o Explorer atendendo mensagens, e a janela pode chamar
+        // `criar_botoes` de novo no meio: o estado fica solto enquanto elas rodam.
+
         pub fn criar_botoes(hwnd: HWND) {
-            ESTADO.with(|c| {
-                let mut g = c.borrow_mut();
-                // SAFETY: COM na linha da interface; a barra só é usada nela
-                unsafe {
-                    let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
-                    let Ok(barra) = CoCreateInstance::<_, ITaskbarList3>(&TaskbarList, None, CLSCTX_INPROC_SERVER)
-                    else {
-                        return;
-                    };
-                    if barra.HrInit().is_err() {
-                        return;
-                    }
-                    let tocando = g.as_ref().is_some_and(|e| e.tocando);
-                    let icones = g.as_ref().map(|e| e.icones).unwrap_or_else(|| {
-                        use super::super::Glifo::*;
-                        [icone(Anterior), icone(Tocar), icone(Pausar), icone(Proxima)]
-                    });
-                    let e = Estado {
-                        barra,
-                        hwnd,
-                        icones,
-                        tocando,
-                    };
-                    // a segunda vez (Explorer reiniciou) os botões já existem: atualiza
-                    if e.barra.ThumbBarAddButtons(hwnd, &botoes(&e)).is_err() {
-                        let _ = e.barra.ThumbBarUpdateButtons(hwnd, &botoes(&e));
-                    }
-                    *g = Some(e);
+            let antes = ESTADO.with(|c| c.borrow().as_ref().map(|e| (e.icones, e.tocando)));
+            // SAFETY: COM na linha da interface; a barra só é usada nela
+            unsafe {
+                let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
+                let Ok(barra) = CoCreateInstance::<_, ITaskbarList3>(&TaskbarList, None, CLSCTX_INPROC_SERVER) else {
+                    return;
+                };
+                if barra.HrInit().is_err() {
+                    return;
                 }
-            });
+                let (icones, tocando) = antes.unwrap_or_else(|| {
+                    use super::super::Glifo::*;
+                    ([icone(Anterior), icone(Tocar), icone(Pausar), icone(Proxima)], false)
+                });
+                let e = Estado {
+                    barra,
+                    hwnd,
+                    icones,
+                    tocando,
+                };
+                ESTADO.with(|c| *c.borrow_mut() = Some(e.clone()));
+                // a segunda vez (Explorer reiniciou) os botões já existem: atualiza
+                if e.barra.ThumbBarAddButtons(hwnd, &botoes(&e)).is_err() {
+                    let _ = e.barra.ThumbBarUpdateButtons(hwnd, &botoes(&e));
+                }
+            }
         }
 
         /// Troca o botão do meio entre tocar e pausar.
         pub fn tocando(sim: bool) {
-            ESTADO.with(|c| {
+            let e = ESTADO.with(|c| {
                 let mut g = c.borrow_mut();
-                let Some(e) = g.as_mut() else { return };
-                if e.tocando == sim {
-                    return;
-                }
+                let e = g.as_mut().filter(|e| e.tocando != sim)?;
                 e.tocando = sim;
+                Some(e.clone())
+            });
+            if let Some(e) = e {
                 // SAFETY: a mesma linha que criou os botões
                 unsafe {
-                    let _ = e.barra.ThumbBarUpdateButtons(e.hwnd, &botoes(e));
+                    let _ = e.barra.ThumbBarUpdateButtons(e.hwnd, &botoes(&e));
                 }
-            });
+            }
+        }
+    }
+
+    #[cfg(test)]
+    mod testes {
+        use std::time::{Duration, Instant};
+
+        use windows::Win32::UI::Input::KeyboardAndMouse::{VK_DOWN, VK_RETURN};
+        use windows::Win32::UI::WindowsAndMessaging::{
+            GUI_INMENUMODE, GUITHREADINFO, GetGUIThreadInfo, GetWindowThreadProcessId, WM_CANCELMODE, WM_KEYDOWN,
+        };
+
+        use super::*;
+
+        /// A bandeja de verdade (a janela e o laço dela), sem ícone na barra de tarefas.
+        struct Palco {
+            pedidos: mpsc::Sender<PedidoBandeja>,
+            comandos: async_channel::Receiver<ComandoSistema>,
+            hwnd: isize,
+            linha: std::thread::JoinHandle<()>,
+        }
+
+        fn ate(o_que: &str, mut f: impl FnMut() -> bool) {
+            let t = Instant::now();
+            while !f() {
+                assert!(t.elapsed() < Duration::from_secs(10), "não aconteceu a tempo: {o_que}");
+                std::thread::sleep(Duration::from_millis(5));
+            }
+        }
+
+        impl Palco {
+            fn novo() -> Self {
+                let (pedidos, rx) = mpsc::channel();
+                let (tx, comandos) = async_channel::unbounded();
+                let (htx, hrx) = mpsc::channel();
+                let linha = std::thread::spawn(move || rodar_bandeja(rx, tx, htx));
+                let hwnd = hrx.recv_timeout(Duration::from_secs(10)).unwrap();
+                Self {
+                    pedidos,
+                    comandos,
+                    hwnd,
+                    linha,
+                }
+            }
+
+            fn postar(&self, msg: u32, wp: usize, lp: u32) {
+                // SAFETY: mensagem para a janela deste teste
+                unsafe { PostMessageW(Some(HWND(self.hwnd as *mut _)), msg, WPARAM(wp), LPARAM(lp as isize)) }.unwrap();
+            }
+
+            fn menu_na_tela(&self) -> bool {
+                let mut g = GUITHREADINFO {
+                    cbSize: std::mem::size_of::<GUITHREADINFO>() as u32,
+                    ..Default::default()
+                };
+                // SAFETY: só lê o estado da linha dona da janela
+                unsafe {
+                    let id = GetWindowThreadProcessId(HWND(self.hwnd as *mut _), None);
+                    GetGUIThreadInfo(id, &mut g).is_ok() && g.flags.contains(GUI_INMENUMODE)
+                }
+            }
+
+            fn abrir_menu(&self) {
+                self.postar(WM_ICONE, 0, WM_RBUTTONUP);
+                ate("o menu abrir", || self.menu_na_tela());
+            }
+
+            /// Um atalho que não existe: a bandeja responde com ele, e assim se sabe que atendeu o pedido.
+            fn pedir_e_esperar(&self, atalho: &str) {
+                let o = OpcoesSistema {
+                    midia: false,
+                    icone: false,
+                    icone_invertido: false,
+                    atalhos: vec![(atalho.to_owned(), ComandoSistema::Amei)],
+                };
+                self.pedidos.send(PedidoBandeja::Opcoes(o)).unwrap();
+                self.postar(WM_PEDIDO, 0, 0);
+                let c = self.comando();
+                assert!(
+                    matches!(&c, ComandoSistema::AtalhosOcupados(v) if v[0].contains(atalho)),
+                    "{c:?}"
+                );
+            }
+
+            fn comando(&self) -> ComandoSistema {
+                let mut c = None;
+                ate("um comando", || {
+                    c = self.comandos.try_recv().ok();
+                    c.is_some()
+                });
+                c.unwrap()
+            }
+        }
+
+        #[test]
+        fn o_menu_da_bandeja_abre_atende_pedidos_e_nao_derruba_o_app() {
+            let p = Palco::novo();
+            p.pedir_e_esperar("antes");
+            p.abrir_menu();
+            // com o menu na tela, a faixa muda e as opções mudam: atendidas na hora, sem fechar o menu
+            let dica = "outra".to_owned();
+            p.pedidos.send(PedidoBandeja::Faixa { dica, tocando: true }).unwrap();
+            p.pedir_e_esperar("durante");
+            p.postar(WM_ICONE, 0, WM_RBUTTONUP);
+            p.pedir_e_esperar("outro clique");
+            assert!(p.menu_na_tela());
+            p.postar(WM_CANCELMODE, 0, 0);
+            ate("o menu fechar", || !p.menu_na_tela());
+            p.pedir_e_esperar("depois");
+            // e escolher um item manda o comando dele (sem a dica, que seria o primeiro item, apagado)
+            let dica = String::new();
+            p.pedidos.send(PedidoBandeja::Faixa { dica, tocando: false }).unwrap();
+            p.pedir_e_esperar("sem dica");
+            p.abrir_menu();
+            p.postar(WM_KEYDOWN, VK_DOWN.0 as usize, 0);
+            p.postar(WM_KEYDOWN, VK_RETURN.0 as usize, 0);
+            assert_eq!(p.comando(), ComandoSistema::TocarPausar);
+            // sair com o menu aberto fecha o menu e encerra a linha
+            p.abrir_menu();
+            p.postar(WM_SAIR, 0, 0);
+            ate("a bandeja encerrar", || p.linha.is_finished());
+            p.linha.join().unwrap();
+            assert!(p.comandos.is_empty());
+        }
+
+        #[test]
+        fn um_panico_na_bandeja_fica_nela() {
+            assert_eq!(sem_cair("teste", || panic!("de propósito")), None::<()>);
         }
     }
 }
