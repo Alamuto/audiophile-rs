@@ -351,24 +351,31 @@ mod testes {
 
     #[test]
     fn rajada_de_verdade_avisa_uma_vez() {
-        let raiz = std::env::temp_dir().join(format!("audiophile-rajada-{}", std::process::id()));
+        // com a máquina parada por quase uma calma entre dois arquivos, dois avisos são o certo: vale outra tentativa
+        assert!(
+            (0..5).any(rajada_sem_pausa),
+            "a máquina parou no meio das cinco tentativas"
+        );
+    }
+
+    /// `false`: a máquina parou no meio e a tentativa não prova nada.
+    fn rajada_sem_pausa(vez: u32) -> bool {
+        let calma = Duration::from_millis(600);
+        let raiz = std::env::temp_dir().join(format!("audiophile-rajada-{}-{vez}", std::process::id()));
         let _ = std::fs::remove_dir_all(&raiz);
         std::fs::create_dir_all(&raiz).unwrap();
         let raiz = raiz.canonicalize().unwrap();
         let (tx, rx) = mpsc::channel();
-        let _obs = observar(
-            std::slice::from_ref(&raiz),
-            Duration::from_millis(600),
-            move |p| tx.send(p).unwrap(),
-            |_| {},
-        )
-        .unwrap();
+        let _obs = observar(std::slice::from_ref(&raiz), calma, move |p| tx.send(p).unwrap(), |_| {}).unwrap();
         std::thread::sleep(Duration::from_millis(100));
         // um arquivo a cada ~150 ms (o tique do debouncer é calma/4): antes, cada um virava um aviso
+        let (mut ultimo, mut pausa) = (Instant::now(), Duration::ZERO);
         for i in 0..8 {
             let d = raiz.join("plugins").join(format!("p{i}"));
             std::fs::create_dir_all(&d).unwrap();
             std::fs::write(d.join("leia.txt"), b"x").unwrap();
+            pausa = pausa.max(ultimo.elapsed());
+            ultimo = Instant::now();
             std::thread::sleep(Duration::from_millis(150));
         }
         let primeiro = rx.recv_timeout(Duration::from_secs(10)).expect("nenhum aviso");
@@ -377,7 +384,14 @@ mod testes {
             .try_iter()
             .chain(rx.recv_timeout(Duration::from_millis(1500)).ok())
             .collect();
-        assert!(mais.is_empty(), "avisou de novo: {primeiro:?} e {mais:?}");
         let _ = std::fs::remove_dir_all(&raiz);
+        if !mais.is_empty() && pausa > calma / 2 {
+            return false;
+        }
+        assert!(
+            mais.is_empty(),
+            "avisou de novo (maior pausa {pausa:?}): {primeiro:?} e {mais:?}"
+        );
+        true
     }
 }

@@ -1,11 +1,12 @@
 # Lista de afazeres
 
 O que vem a seguir, na ordem, sem datas. O que já saiu está em [SHIP.md](SHIP.md); os itens de 14 a 19/12, com as
-decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.3.0**.
+decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.4.0**.
 
-## Plano depois da 2.3.0
+## Plano depois da 2.4.0
 
-1. **Publicar o que está no `main`** (ver o começo do `SHIP.md`). Publicar só com o sim do usuário.
+1. **Próxima versão:** barra em tudo que rola, toque no PC, aba Acessibilidade e notificações gerais no sino; depois, as
+   três reformas grandes (travas, regra única, dividir a interface). Publicar só com o sim do usuário.
 2. **Provar no aparelho e na rede de verdade** (lista abaixo).
 3. **Planejar as outras plataformas** (Linux, macOS, iOS), depois da passada de dívida técnica.
 4. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.

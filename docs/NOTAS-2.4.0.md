@@ -8,7 +8,7 @@ Uma versão de arrumação: o app ficou mais leve, mais seguro e mais fácil de 
 
 | | Antes (2.3.0) | Agora (2.4.0) |
 |---|---|---|
-| Ouvir em Repetidas, Verificador e telas parecidas | A música entrava na sua fila | Toca um trecho de até 30 segundos, e a fila volta como estava |
+| Ouvir em Repetidas e no Verificador | A música entrava na sua fila | Toca um trecho de até 30 segundos, e a fila volta como estava |
 | Resolver repetidas | Uma confirmação a cada escolha | Vale na hora, dá para fazer em massa e desfazer |
 | Conferir a biblioteca | Duas telas parecidas (Qualidade e Verificador), uma música por vez | Uma tela só, que verifica várias ao mesmo tempo, guarda os resultados e continua de onde parou |
 | Saídas extras (como uma pasta em MP3) | Só convertia o que chegasse depois | "Converter o que falta" completa a pasta, com prévia e pausa, sem alterar o que você já tinha |
@@ -32,7 +32,7 @@ Uma versão de arrumação: o app ficou mais leve, mais seguro e mais fácil de 
 
 ### Antes de atualizar
 
-- **Voltar para a 2.3.0 ou anterior:** rode antes `audiophile credenciais texto`. Sem isso, a versão antiga pede os logins de novo.
+- **Voltar para a 2.3.0 ou anterior:** a versão antiga não abre a biblioteca atualizada. Na primeira abertura, a 2.4.0 guarda uma cópia do jeito antigo na pasta `copias`, dentro de `%LOCALAPPDATA%\Audiophile\nucleo` (`biblioteca-v16-….db`). Com o app fechado, rode `audiophile credenciais texto` (senão a versão antiga pede os logins de novo), guarde os arquivos `biblioteca.db*` em outro lugar e ponha a cópia ali com o nome `biblioteca.db`. O que mudou depois da atualização não volta junto.
 - **Celular:** este APK é só para aparelhos de 64 bits (arm64).
 - **Plugins:** um plugin que precise de uma variável de ambiente própria tem de declará-la no manifesto.
 
@@ -46,7 +46,7 @@ A tidying-up release: the app is lighter, safer and easier to start with. The ch
 
 | | Before (2.3.0) | Now (2.4.0) |
 |---|---|---|
-| Listening in Duplicates, Checker and similar screens | The song went into your queue | Plays a snippet of up to 30 seconds, and the queue comes back as it was |
+| Listening in Duplicates and the Checker | The song went into your queue | Plays a snippet of up to 30 seconds, and the queue comes back as it was |
 | Sorting out duplicates | A confirmation for every choice | Applies at once, works in bulk and can be undone |
 | Checking the library | Two similar screens (Quality and Checker), one song at a time | One screen that checks several at once, keeps the results and resumes where it stopped |
 | Extra outputs (such as an MP3 folder) | Only converted what arrived later | "Convert what's missing" completes the folder, with preview and pause, never altering what you already had |
@@ -70,7 +70,7 @@ A tidying-up release: the app is lighter, safer and easier to start with. The ch
 
 ### Before updating
 
-- **Going back to 2.3.0 or earlier:** first run `audiophile credenciais texto`. Otherwise the older version asks for your logins again.
+- **Going back to 2.3.0 or earlier:** the older version does not open the updated library. The first time it opens, 2.4.0 saves a copy in the old format in the `copias` folder, inside `%LOCALAPPDATA%\Audiophile\nucleo` (`biblioteca-v16-….db`). With the app closed, run `audiophile credenciais texto` (otherwise the older version asks for your logins again), move the `biblioteca.db*` files elsewhere and put the copy there as `biblioteca.db`. Changes made after updating do not come back with it.
 - **Phone:** this APK is only for 64-bit devices (arm64).
 - **Plugins:** a plugin that needs its own environment variable must declare it in its manifest.
 

@@ -3,9 +3,10 @@
 O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. O que vem a seguir está em
 [AFAZERES.md](AFAZERES.md). No fim ficam o caminho até a 1.0 (plano L1–L10) e as versões 1.0.x.
 
-## Em main, ainda não publicado (depois da 2.3.0)
+## 2.4.0 publicada (23/12)
 
-A versão que as pessoas baixam segue sendo a **2.3.0**. O que está no `main` desde o commit dela (22 e 23/12):
+A passada de dívida técnica inteira, mais o trecho curto em Repetidas e no Verificador e os plugins no diagnóstico.
+Notas em `docs/NOTAS-2.4.0.md`.
 
 - **PC:** tutorial em três passos (sua música, tocar, celular); abas novas com ação na hora, em massa e com Desfazer
   (Repetidas, Plugins, Verificador, Spotify/YouTube, Aparelhos, Feedback); verificações da biblioteca mais rápidas;
@@ -19,14 +20,25 @@ A versão que as pessoas baixam segue sendo a **2.3.0**. O que está no `main` d
 - **Tela e desempenho:** coleção grande com menos memória e quadros mais curtos; janela estreita em Faixas e Playlists.
 - **Receptor de relatos:** limites novos no código e no ar desde 23/12/2026.
 
-Antes de voltar de uma versão com isso para a 2.3.0 ou anterior, rode `audiophile credenciais texto`; sem isso a versão
-antiga pede os logins de novo.
+Provas:
+
+- Commit da versão `4bebf63`, CI verde na segunda vez (na primeira, `rajada_de_verdade_avisa_uma_vez` pegou uma pausa da
+  máquina do GitHub; o teste agora mede a pausa); todos os testes de código (1.143) e a bancada rápida (1.771 casos).
+- Bancada completa: 36.776 casos em 32 cenários, 1 falha (tolerância curta do fluxo `trecho_verificador` no cenário de 2
+  núcleos lentos, corrigida e repetida com sucesso) e 28 tipos de problema de tela (eram 73), 15 deles novos.
+- PC: zip `729d4bc4…da94` (60,6 MB), `--version` 2.4.0, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo (102 MB). Senhas falsas cifradas e devolvidas a texto pelo programa do pacote.
+- Voltar para a 2.3.0: ela recusa o banco 17; com a cópia `copias/biblioteca-v16-….db` no lugar, abre.
+- Celular: APK `752f5d18…3f82` (53,1 MB, só arm64), versionCode 20400, certificado `5132e8c5…89e5`; emulador 2.3.0 → 2.4.0
+  sem FATAL/ANR (com o APK x86_64 da mesma origem).
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: celular real, o som do trecho numa placa de verdade (só saída simulada), plugins e Soulseek reais.
 
 ## 2.3.0 publicada (22/12)
 
 Verificações da biblioteca só com plugins (versões, dados, letras), playlists do YouTube, link de playlist na aba
 Plugins, diálogos que não se perdem com um arrasto, `serde_json` corrigido e checagem de dependências no CI. Notas em
-`docs/NOTAS-2.3.0.md`.
+`docs/arquivo/notas/NOTAS-2.3.0.md`.
 
 - Commit da versão `aa323e1`, CI verde; `antes-de-enviar` verde (388 s).
 - PC: zip `31a8a8bc…f430` (59,7 MB), `--version` 2.3.0, 0 caminhos locais, bancada fora do pacote, assinatura de

@@ -91,6 +91,17 @@ fn fila(b: &mut Bancada) -> (Fila, Estado, f64) {
 
 /// A fila está igual, no estado certo, e perto do segundo em que estava.
 fn conferir(b: &mut Bancada, quando: &str, antes: &(Fila, Estado, f64), estado: Estado) -> Result<(), String> {
+    conferir_desde(b, quando, antes, estado, None)
+}
+
+/// `livre`: quando `antes` foi lido, se de lá para cá a fila pôde tocar o tempo todo (o trecho nem começou).
+fn conferir_desde(
+    b: &mut Bancada,
+    quando: &str,
+    antes: &(Fila, Estado, f64),
+    estado: Estado,
+    livre: Option<std::time::Instant>,
+) -> Result<(), String> {
     let agora = fila(b);
     if agora.0 != antes.0 {
         return Err(format!(
@@ -102,7 +113,12 @@ fn conferir(b: &mut Bancada, quando: &str, antes: &(Fila, Estado, f64), estado: 
         return Err(format!("{quando}: esperava {estado:?}, está {:?}", agora.1));
     }
     let andou = agora.2 - antes.2;
-    if !(-0.1..1.5).contains(&andou) {
+    // tocando, a música anda junto com o relógio: num PC lento, os quadros entre as duas leituras levam segundos
+    let teto = match (estado, livre) {
+        (Estado::Tocando, Some(desde)) => desde.elapsed().as_secs_f64() + 0.5,
+        _ => 1.5,
+    };
+    if !(-0.1..teto).contains(&andou) {
         return Err(format!(
             "{quando}: a música estava em {:.2} s e foi a {:.2} s",
             antes.2, agora.2
@@ -221,12 +237,13 @@ fn fazer_repetidas(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
     std::fs::remove_file(&dois).map_err(|e| e.to_string())?;
     for (id, c) in [(id1, &um), (id2, &dois)] {
         b.com_casca(|me, _, _| me.aviso = None);
+        let desde = std::time::Instant::now();
         let antes = fila(b);
         clicar_visivel(b, &botao(id))?;
         ate(b, "o aviso do arquivo ruim", |me| {
             me.aviso.is_some() && me.trecho.de(c).is_none()
         })?;
-        conferir(b, "com o arquivo ruim", &antes, Estado::Tocando)?;
+        conferir_desde(b, "com o arquivo ruim", &antes, Estado::Tocando, Some(desde))?;
     }
 
     // tocar outra coisa de verdade ganha do trecho
@@ -315,10 +332,11 @@ fn fazer_verificador(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
 
     abrir(b, &ruim)?;
     b.com_casca(|me, _, _| me.aviso = None);
+    let desde = std::time::Instant::now();
     let antes = fila(b);
     clicar_visivel(b, "verif_ouvir")?;
     ate(b, "o aviso do arquivo ruim", |me| {
         me.aviso.is_some() && me.trecho.de(&ruim).is_none()
     })?;
-    conferir(b, "com o arquivo ruim", &antes, Estado::Tocando)
+    conferir_desde(b, "com o arquivo ruim", &antes, Estado::Tocando, Some(desde))
 }

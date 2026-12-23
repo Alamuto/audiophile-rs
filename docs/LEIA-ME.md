@@ -10,7 +10,7 @@
 
 | Assunto | Documento |
 |---|---|
-| Notas da versão publicada | [NOTAS-2.3.0.md](NOTAS-2.3.0.md) |
+| Notas da versão publicada | [NOTAS-2.4.0.md](NOTAS-2.4.0.md) |
 | Interface: cores, letras, movimento | [design-system.md](design-system.md) |
 | Testes da interface | [BANCADA.md](BANCADA.md) |
 | Plugins e o navegador deles | [PLUGINS.md](PLUGINS.md), [NAVEGADOR-DOS-PLUGINS.md](NAVEGADOR-DOS-PLUGINS.md) |
