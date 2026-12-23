@@ -73,7 +73,11 @@ A lista vive em `core-model` (`RequestState::tone()`, 17 estados), testada contr
   o seu valor em sp e respeita o tamanho de fonte do sistema até 200% sem cortar texto.
 - A hierarquia nasce de peso e cor (`text` / `muted` / `faint`), não de tamanho a mais.
 - Acessibilidade tem um "tamanho do texto" (90–200%). Até 140% só as letras crescem; daí em diante a interface inteira
-  cresce junto, para nada ser cortado.
+  cresce junto, para nada ser cortado. Quando falta lugar: rodapés de botões e seletores quebram em linhas, um diálogo sem
+  lista própria rola inteiro, e em página com menos de 520 px de altura o cabeçalho da coleção fica numa linha só.
+- Cores de texto do PC passam por `acesso_ui`: `legiveis` ajusta os textos secundários do tema e `tom(cor)` as cores de
+  aviso, erro e ok, sempre contra a pior superfície. Texto colorido novo usa `tom`, nunca a cor crua.
+- Campo de texto do PC é `Entrada::nova(...)`: a dica vira o nome para o leitor de tela e ganha reticências se não couber.
 - Ao trocar texto (título da faixa, contador) há crossfade com deslocamento de 4 px. Números que contam
   rolam dígito a dígito.
 
@@ -161,8 +165,8 @@ tela. No modo toque:
   botão direito.
 - Um controle de valor diz em que eixo o dedo o puxa (`.arrasta_com_o_dedo`): no outro eixo a tela rola.
 - Um campo em foco nunca fica atrás do teclado na tela: a janela se encolhe até a altura livre.
-- Alvo menor só declarado, com o motivo (`.alvo_livre("...")`). O único uso hoje: links no meio do texto de uma linha, em que a
-  linha inteira é o alvo, e as cinco estrelas de uma linha, que também estão no menu dela.
+- Alvo menor só declarado, com o motivo (`.alvo_livre("...")`). Usos hoje: links no meio do texto de uma linha, em que a
+  linha inteira é o alvo; links da faixa que toca, que a tela Tocando tem maiores; e as cinco estrelas de uma linha, que também estão no menu dela.
 
 ### Barra de rolagem
 

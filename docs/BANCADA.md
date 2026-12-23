@@ -218,7 +218,7 @@ recusado.
 janela fora da área visível da tela (`--visivel` para ver), e passa por cada caso pelo canal (`ir`), gravando a
 captura, a árvore e os problemas de cada quadro. Sai em `testes\relatorios\galeria-*` (`index.html`, as capturas
 lado a lado por caso e configuração; ~280 MB). É o material para revisar a experiência: um agente de UX/UI
-olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` e `--filtro`
+olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` (também os da varredura) e `--filtro`
 (vários trechos separados por `|`: `--filtro "repetidas|verificador_pasta"`). `youtube_duvidas`,
 `verificador_pasta`, `verificador_colecao` e `plugins` são telas já com conteúdo de exemplo.
 
