@@ -63,15 +63,21 @@ fn limpar(b: &mut Bancada, arquivos: Option<&Path>) {
 
 /// Rola a tela até `alvo` aparecer (só o que está pintado tem texto na árvore).
 fn ver(b: &mut Bancada, alvo: &str) -> Result<(), String> {
-    for _ in 0..16 {
-        let e = b.arvore().achar(alvo)?.clone();
+    let mut passo: f32 = 240.0;
+    for _ in 0..24 {
+        let arv = b.arvore();
+        let e = arv.achar(alvo)?.clone();
+        let alto = arv.achar("verif_rola")?.visivel[1];
         if e.visivel[2] > 0.0 && e.visivel[3] > 0.0 {
             return Ok(());
         }
-        let dy = if e.area[1] < 0.0 { -240.0 } else { 240.0 };
+        // passou por cima dele (janela baixa): volta com a metade do passo
+        if (e.area[1] < alto) != (passo < 0.0) {
+            passo *= -0.5;
+        }
         b.acao(&Acao::Rolar {
             alvo: "verif_rola".into(),
-            dy,
+            dy: passo,
         })?;
         b.quadros(3);
     }

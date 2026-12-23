@@ -70,7 +70,8 @@ número do passo, e o modo `aleatorio --passos N` repete até ali.
 |---|---|
 | Janela e escala | `largura`, `altura`, `escala` 1,0 a 2,5 (a janela de teste do GPUI muda o fator de escala) |
 | Tema, idioma | `tema` escuro/claro/preto; `idioma` qualquer catálogo ou `longo`: o pseudo-idioma (`i18n::pseudo_longo`), cada frase ~40% maior, acentuada e entre `⟦ ⟧` |
-| Tamanho do texto, movimento | `texto` (0,85 a 1,4), `reduzido` |
+| Tamanho do texto, movimento | `texto` (0,85 a 2,0), `reduzido` |
+| Toque, contraste | `toque` auto/sempre/nunca; `contraste` (o alto contraste do app; o do Windows é ignorado, para o resultado não mudar de um PC para outro) |
 | Núcleos | `nucleos`: a afinidade do processo (SetProcessAffinityMask) |
 | Memória | `memoria_mb`: limite do processo por um Job Object do Windows (a alocação falha como de verdade) |
 | Disco | `disco` lento (cada consulta ao SQLite demora mais) ou cheio (`max_page_count`: o SQLite responde como num disco cheio). Variável `AUDIOPHILE_BANCADA_DISCO`, lida só por `core-store` |
@@ -88,6 +89,13 @@ Tempo de cada quadro (p50, p95, máximo), memória (em uso e privada), pânicos 
 (60 s sem quadro), avisos e erros do `tracing`, **texto cortado** (o recorte comeu parte da largura sem
 reticências), **texto fora da janela**, **elemento fora da janela** (passou da borda sem estar numa rolagem),
 textos encurtados com reticências (contados, não são erro) e elementos cobertos.
+
+**As conferências de acesso** (`bancada/acesso.rs`) valem em todo caso de todo cenário e **reprovam o caso**: `sem_barra`
+(conteúdo sobrando numa rolagem sem barra), `barra_cobre` (barra por cima de texto), `sem_nome` (botão que o leitor de tela
+diria só "botão"), `sem_teclado` (botão fora do Tab), `alvo_pequeno` (menos de 44 px, só com o modo toque ou os alvos maiores)
+e `pouco_contraste` (texto abaixo de 4,5:1, ou 3:1 de 24 px para cima, contra as camadas pintadas embaixo dele). O contraste
+não julga texto sobre imagem ou degradê, nem o que está translúcido (desligado ou no meio de uma animação). As exceções
+declaradas na tela (`.sem_barra("motivo")`, `.alvo_livre("motivo")`) saem em `excecoes`, com o motivo.
 
 A varredura passa por todas as telas, todas as seções das configurações e cada diálogo, menu e estado que o
 app sabe abrir sozinho (as chaves de `--abrir`). Com `--explorar N`, em cada caso clica em N elementos
@@ -166,6 +174,12 @@ contrário: o clique simples fora fecha só quem não guarda nada (`Dialogo::reg
 cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse nos primeiros 350 ms (`listas::Guarda`): a
 `Bancada::acao` espera sozinha; pelo canal, espere meio segundo depois de abrir um.
 
+`acesso_gestos` usa o dedo pela mesma porta do Windows: rolar a partir de uma linha e de um botão não aciona nada, tocar
+aciona, segurar abre o menu, puxar o volume muda o volume, e alternar com o mouse liga e desliga o modo toque.
+`acesso_foco` confere que o Tab não sai de um diálogo, que um Esc o fecha e que o foco volta a quem estava com ele.
+`acesso_opcoes` muda cada opção de Configurações › Acessibilidade e volta ao padrão. As ações do dedo (`tocar`, `deslizar`,
+`segurar`) também existem no canal.
+
 `pl_voltar` abre uma playlist na janela estreita, volta à árvore e chega a uma linha da tabela rolando.
 `lateral_guardada` confere que a lateral não reordena a coleção entre um quadro e outro e que já mostra as playlists
 enquanto a coleção é montada; `faixas_colunas`, que os cabeçalhos da tabela de Faixas têm lugar e não se sobrepõem;
@@ -224,6 +238,8 @@ teste com biblioteca gerada, abre o app e espera o canal; `bancada.py canal ...`
   Trabalho pesado de fundo (montar 100–500 mil faixas com disco lento, gerar o pacote de diagnóstico, simular a
   migração) aparece como "travou" sem ser travamento no app de verdade: confira a pilha (`preso em`) antes de
   tratar como defeito. Os da primeira rodada completa (2026-12-22) eram todos desse tipo.
+- O dedo da bancada entra depois do Windows: a tradução das mensagens de toque, a inércia numa tela de verdade, o teclado na
+  tela e o que o leitor de tela fala só se provam num aparelho com toque.
 - Áudio de verdade, celular, plugins e navegador falsos, downloads completos do Soulseek, a bandeja e a segunda
   janela (mini) não estão nos cenários. Com a bancada ligada nada sai do processo (Explorer, links, outros
   programas, instalador): fica anotado em `bloqueados` no relatório.

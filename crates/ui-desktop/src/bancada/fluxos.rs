@@ -39,6 +39,9 @@ pub const FLUXOS: &[&str] = &[
     "guia_retomar",
     "guia_alvos",
     "listas_sem_leitura",
+    "acesso_gestos",
+    "acesso_foco",
+    "acesso_opcoes",
     "dialogos_todos",
     "dialogos_0",
     "dialogos_1",
@@ -178,6 +181,7 @@ pub fn nao_se_aplica(qual: &str, c: &super::mundo::Cenario, soulseek: bool) -> O
         {
             Some("sem biblioteca")
         }
+        "acesso_gestos" if c.faixas == 0 => Some("sem biblioteca"),
         "config_linha" if c.idioma != "longo" || c.largura > 960.0 => {
             Some("as explicações à vista cabem em duas linhas")
         }
@@ -225,6 +229,9 @@ fn fluxo(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "aba_plugins" => super::fluxos_abas::plugin_desfazer(b),
         "aba_verificador" => super::fluxos_abas::verificador(b),
         "aba_duvidas" => super::fluxos_abas::duvidas(b),
+        "acesso_gestos" => super::fluxos_acesso::gestos(b),
+        "acesso_foco" => super::fluxos_acesso::foco(b),
+        "acesso_opcoes" => super::fluxos_acesso::opcoes(b),
         "listas_sem_leitura" => super::fluxos_abas::listas_sem_leitura(b),
         "rep_fila" => super::fluxos_repetidas::fila(b),
         "rep_lote" => super::fluxos_repetidas::lote(b),

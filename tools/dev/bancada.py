@@ -9,7 +9,7 @@
   O app de verdade, pelo canal de controle (um perfil de teste, nunca o real):
     python -X utf8 tools/dev/bancada.py app [--exe CAMINHO] [--faixas N]   # monta o perfil, abre e espera o canal
     python -X utf8 tools/dev/bancada.py canal arvore [--tudo]
-    python -X utf8 tools/dev/bancada.py canal clicar ALVO | direito ALVO | rolar ALVO DY | digitar ALVO TEXTO
+    python -X utf8 tools/dev/bancada.py canal clicar ALVO | direito ALVO | tocar ALVO | segurar ALVO | deslizar ALVO DX DY | rolar ALVO DY | digitar ALVO TEXTO
     python -X utf8 tools/dev/bancada.py canal teclas "ctrl-k escape" | esperar TEXTO [MS] | estado | captura NOME | sair
 
 ALVO: o nome interno (ou o fim dele: `topo_config`), `texto=Configurações`, `texto==Sair` ou `#N` da última árvore.
@@ -46,7 +46,7 @@ MINIMO_LIVRE_GB = 10
 def cen(nome, **k):
     c = {"nome": nome, "largura": 1360, "altura": 860, "escala": 1.0, "tema": "escuro", "idioma": "pt-BR",
          "faixas": 2000, "nucleos": 0, "memoria_mb": 0, "disco": "normal", "texto": 1.0, "reduzido": True,
-         "semente": 1, "online": False}
+         "semente": 1, "online": False, "toque": "auto", "contraste": False}
     if "rede" in k:
         # rede ruim: as buscas na internet ligadas, e mais prazo (as tentativas esperam de verdade)
         k.setdefault("online", True)
@@ -62,6 +62,7 @@ RAPIDO = [
     cen("pequeno-150-longo", largura=960, altura=600, escala=1.5, idioma="longo", tema="claro"),
     cen("4k-200-en-20mil", largura=1920, altura=1080, escala=2.0, idioma="en", tema="preto", faixas=20000),
     cen("vazio-1nucleo", faixas=0, nucleos=1, disco="cheio"),
+    cen("toque-960", largura=960, altura=600, toque="sempre"),
 ]
 RAPIDO_ALEATORIO = [cen("aleatorio-rapido", semente=7, passos=120)]
 
@@ -74,6 +75,10 @@ COMPLETO = RAPIDO + [
     cen("ultra-larga-el", largura=3440, altura=1440, escala=1.0, idioma="el", tema="preto"),
     cen("alta-estreita", largura=960, altura=1400, escala=1.0, idioma="fr"),
     cen("texto-grande-longo", largura=1360, altura=860, texto=1.4, idioma="longo"),
+    cen("texto-200", largura=960, altura=600, texto=2.0),
+    cen("contraste-escuro", contraste=True),
+    cen("contraste-claro-toque", contraste=True, tema="claro", toque="sempre"),
+    cen("toque-largo-longo", toque="sempre", idioma="longo", largura=1920, altura=1080),
     cen("texto-pequeno-zh", texto=0.85, idioma="zh-CN", tema="claro"),
     cen("movimento-ligado", reduzido=False, tema="claro"),
     cen("500mil", faixas=500000, largura=1920, altura=1080, explorar=8),
@@ -235,6 +240,9 @@ def resumir(linhas, tempos, modo_nome, t_compilar, t_total):
                                   or str(l.get("caso", "")).startswith("fluxo:")):
             r["falhas"] += 1
             grave = "falhou: " + str(l["falhou"])
+        elif l.get("acesso"):
+            r["falhas"] += 1
+            grave = "acesso: " + str(l["acesso"])
         elif erros:
             grave = "erro: " + erros[0]
         if grave:
@@ -397,6 +405,9 @@ def cmd_canal(a):
         "direito": lambda: {"acao": "clicar_direito", "alvo": v[1]},
         "pairar": lambda: {"acao": "pairar", "alvo": v[1]},
         "rolar": lambda: {"acao": "rolar", "alvo": v[1], "dy": float(v[2])},
+        "tocar": lambda: {"acao": "tocar", "alvo": v[1]},
+        "segurar": lambda: {"acao": "segurar", "alvo": v[1]},
+        "deslizar": lambda: {"acao": "deslizar", "alvo": v[1], "dx": float(v[2]), "dy": float(v[3])},
         "arrastar": lambda: {"acao": "arrastar", "alvo": v[1], "ate": v[2]},
         "digitar": lambda: {"acao": "digitar", "alvo": v[1], "texto": v[2]},
         "teclas": lambda: {"acao": "teclas", "teclas": v[1]},
@@ -459,6 +470,12 @@ GALERIA = [
     cen("fullhd-150-en", largura=1920, altura=1080, escala=1.5, idioma="en", faixas=20000),
     cen("claro-es", tema="claro", idioma="es", faixas=5000),
     cen("vazio", faixas=0),
+    cen("toque", toque="sempre"),
+    cen("toque-960", largura=960, altura=600, toque="sempre"),
+    cen("texto-200", texto=2.0),
+    cen("texto-200-960", largura=960, altura=600, texto=2.0),
+    cen("contraste-escuro", contraste=True),
+    cen("contraste-claro-960", contraste=True, tema="claro", largura=960, altura=600),
 ]
 
 
@@ -557,6 +574,8 @@ def cmd_galeria(a):
     if not a.sem_compilar:
         compilar(a.perfil_cargo)
     cens = [c for c, _ in GALERIA if not a.cenario or c["nome"] in a.cenario]
+    # pedido pelo nome, serve também um cenário da varredura
+    cens += [c for c, _ in todos().values() if c["nome"] in (a.cenario or []) and c["nome"] not in {x["nome"] for x in cens}]
     carimbo = datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S")
     pasta = os.path.join(RELATORIOS, f"galeria-{carimbo}")
     os.makedirs(pasta, exist_ok=True)

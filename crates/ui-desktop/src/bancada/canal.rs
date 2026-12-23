@@ -41,7 +41,7 @@ struct Pedido {
     /// Na resposta de `acao`, a árvore depois dela (padrão: sim).
     #[serde(default)]
     sem_arvore: bool,
-    /// Para `ir`: um caso da varredura (`tela:biblioteca`, `abrir:config:3`, `abrir:menu_faixa`).
+    /// Para `ir`: um caso da varredura (`tela:biblioteca`, `abrir:config:4`, `abrir:menu_faixa`).
     #[serde(default)]
     caso: String,
     /// Para `janela`: posição e tamanho da área do app, em pixels da tela.
@@ -222,6 +222,10 @@ async fn atender(
                 Err(e) => return json!({"ok": false, "erro": e}),
             };
             for passo in v {
+                if let super::Passo::Espera(d) = passo {
+                    cx.background_executor().timer(d).await;
+                    continue;
+                }
                 let _ = cx.update_window(janela, |_, w, cx| entregar(passo, w, cx));
                 cx.background_executor().timer(Duration::from_millis(8)).await;
             }

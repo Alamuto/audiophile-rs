@@ -11,11 +11,13 @@
 //! determinístico e relógio simulado; e o canal de controle do app de verdade (`canal`), só com
 //! `--portatil` e `--bancada`.
 
+pub mod acesso;
 pub mod canal;
 #[cfg(feature = "bancada")]
 mod falsos;
 mod fluxos;
 pub mod fluxos_abas;
+mod fluxos_acesso;
 mod fluxos_colecao;
 mod fluxos_conferencia;
 mod fluxos_dialogos;
@@ -35,7 +37,7 @@ pub mod sem_janela;
 use gpui_kit::bancada::{No, Quadro, Texto};
 use gpui_kit::{
     App, Bounds, Keystroke, Modifiers, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels,
-    PlatformInput, Point, ScrollDelta, ScrollEvent, Window, point, px,
+    PlatformInput, Point, ScrollDelta, ScrollEvent, TouchEvent, TouchId, TouchPhase, Window, point, px,
 };
 use serde::{Deserialize, Serialize};
 
@@ -88,7 +90,7 @@ pub struct Elemento {
 /// Um problema visto num quadro.
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 pub struct Problema {
-    /// texto_cortado, texto_fora, elemento_fora, nome_repetido.
+    /// texto_cortado, texto_fora, elemento_fora, e os de acesso ([`GRAVES`]).
     pub tipo: String,
     /// O elemento (nome interno) onde aconteceu.
     pub onde: String,
@@ -97,6 +99,17 @@ pub struct Problema {
     pub texto: String,
     pub area: Area,
 }
+
+/// Os problemas que fazem o caso falhar: rolagem sem barra, barra por cima de texto, botão sem nome para o leitor de
+/// tela ou fora do Tab, alvo pequeno no modo toque e texto com pouco contraste.
+pub const GRAVES: [&str; 6] = [
+    "sem_barra",
+    "barra_cobre",
+    "sem_nome",
+    "sem_teclado",
+    "alvo_pequeno",
+    "pouco_contraste",
+];
 
 /// O que a tela mostra agora.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
@@ -110,6 +123,9 @@ pub struct Arvore {
     pub problemas: Vec<Problema>,
     /// Textos que o GPUI encurtou com reticências (de propósito; contados, não são erro).
     pub encurtados: usize,
+    /// O que a tela declarou de propósito (rolagem sem barra, alvo menor), com o motivo.
+    #[serde(default)]
+    pub excecoes: Vec<String>,
 }
 
 fn papel_de(no: &No) -> &'static str {
@@ -246,7 +262,14 @@ impl Arvore {
             // cortado: o recorte comeu um pedaço da largura sem reticências
             let w = f32::from(t.limites.size.width);
             let wv = f32::from(t.visivel.size.width);
-            if !t.encurtado && w - wv > 2.0 && w > 4.0 {
+            // o que rola na horizontal, com barra, continua ao alcance; e num campo o texto digitado anda com o cursor
+            let c_todo = t.limites.center().y;
+            let rola = nos.iter().any(|n| {
+                n.ordem < t.ordem
+                    && (n.sobra.0 && n.barra_h.is_some() || n.id.ends_with("input-state"))
+                    && n.visivel.contains(&point(t.visivel.center().x, c_todo))
+            });
+            if !t.encurtado && !rola && w - wv > 2.0 && w > 4.0 {
                 let fora = f32::from(t.limites.right()) > f32::from(janela.right()) + 1.0;
                 problemas.push(Problema {
                     tipo: if fora { "texto_fora" } else { "texto_cortado" }.into(),
@@ -318,6 +341,24 @@ impl Arvore {
         for (i, e) in elementos.iter_mut().enumerate() {
             e.n = i;
         }
+        problemas.extend(acesso::barras(q));
+        problemas.extend(acesso::nomes(q));
+        if crate::acesso_ui::alvo(0.0) > 0.0 {
+            problemas.extend(acesso::alvos(q, crate::acesso_ui::alvo(0.0)));
+        }
+        problemas.extend(acesso::contrastes(q));
+        let mut excecoes: Vec<String> = q
+            .nos
+            .iter()
+            .flat_map(|n| {
+                let barra = n.sem_barra.filter(|_| n.sobra.0 || n.sobra.1);
+                [barra.map(|m| ("sem barra", m)), n.alvo_livre.map(|m| ("alvo livre", m))]
+            })
+            .flatten()
+            .map(|(o_que, m)| format!("{o_que}: {m}"))
+            .collect();
+        excecoes.sort();
+        excecoes.dedup();
         Arvore {
             quadro: q.numero,
             janela: [f32::from(q.tamanho.width), f32::from(q.tamanho.height)],
@@ -325,6 +366,7 @@ impl Arvore {
             elementos,
             problemas,
             encurtados,
+            excecoes,
         }
     }
 
@@ -420,6 +462,22 @@ pub enum Acao {
         #[serde(default)]
         dy: f32,
     },
+    /// Um toque curto com o dedo no centro da parte visível.
+    Tocar {
+        alvo: String,
+    },
+    /// O dedo desce em `alvo`, anda (`dx`, `dy`) e sobe.
+    Deslizar {
+        alvo: String,
+        #[serde(default)]
+        dx: f32,
+        #[serde(default)]
+        dy: f32,
+    },
+    /// O dedo fica parado em `alvo` mais que o tempo do menu.
+    Segurar {
+        alvo: String,
+    },
     /// Clica no campo (se `alvo`) e digita o texto.
     Digitar {
         #[serde(default)]
@@ -439,6 +497,9 @@ impl Acao {
             | Acao::ClicarDireito { alvo }
             | Acao::Pairar { alvo }
             | Acao::Rolar { alvo, .. }
+            | Acao::Tocar { alvo }
+            | Acao::Deslizar { alvo, .. }
+            | Acao::Segurar { alvo }
             | Acao::Arrastar { alvo, .. } => Some(alvo),
             Acao::Digitar { alvo, .. } => alvo.as_deref(),
             Acao::Teclas { .. } => None,
@@ -451,6 +512,19 @@ impl Acao {
 pub enum Passo {
     Entrada(PlatformInput),
     Tecla(Keystroke),
+    /// O tempo passa (o gesto de segurar conta o relógio de verdade).
+    Espera(std::time::Duration),
+}
+
+/// Um evento do dedo.
+pub fn dedo(p: Point<Pixels>, phase: TouchPhase) -> Passo {
+    Passo::Entrada(PlatformInput::Touch(TouchEvent {
+        id: TouchId(1),
+        phase,
+        position: p,
+        predicted_position: None,
+        force: None,
+    }))
 }
 
 fn centro(e: &Elemento) -> Point<Pixels> {
@@ -542,6 +616,32 @@ pub fn passos(arv: &Arvore, acao: &Acao) -> Result<Vec<Passo>, String> {
             })));
             v
         }
+        Acao::Tocar { alvo } => {
+            let p = centro(achar(alvo)?);
+            vec![dedo(p, TouchPhase::Started), dedo(p, TouchPhase::Ended)]
+        }
+        Acao::Segurar { alvo } => {
+            let p = centro(achar(alvo)?);
+            vec![
+                dedo(p, TouchPhase::Started),
+                Passo::Espera(std::time::Duration::from_millis(650)),
+                dedo(p, TouchPhase::Ended),
+            ]
+        }
+        Acao::Deslizar { alvo, dx, dy } => {
+            let de = centro(achar(alvo)?);
+            let em = |f: f32| point(de.x + px(dx * f), de.y + px(dy * f));
+            let mut v = vec![dedo(de, TouchPhase::Started)];
+            for i in 1..=10 {
+                v.push(Passo::Espera(std::time::Duration::from_millis(8)));
+                v.push(dedo(em(i as f32 / 10.0), TouchPhase::Moved));
+            }
+            // parado antes de soltar: sem inércia, o teste mede só o que o dedo andou
+            v.push(Passo::Espera(std::time::Duration::from_millis(120)));
+            v.push(dedo(em(1.0), TouchPhase::Moved));
+            v.push(dedo(em(1.0), TouchPhase::Ended));
+            v
+        }
         Acao::Digitar { alvo, texto } => {
             let mut v = match alvo {
                 Some(a) => clique(centro(achar(a)?), MouseButton::Left, 1),
@@ -597,6 +697,8 @@ pub fn entregar(passo: Passo, window: &mut Window, cx: &mut App) {
         Passo::Entrada(e) => {
             window.dispatch_event(e, cx);
         }
+        // quem entrega espera de fora da janela
+        Passo::Espera(_) => {}
         Passo::Tecla(k) => {
             // como o sistema: a tecla desce e sobe (um botão com foco atende Enter e Espaço ao subir)
             window.dispatch_keystroke(k.clone(), cx);

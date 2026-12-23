@@ -72,7 +72,8 @@ A lista vive em `core-model` (`RequestState::tone()`, 17 estados), testada contr
 - A escala é fixa, com oito degraus (`display` → `micro`) definidos nos tokens. No celular cada degrau tem
   o seu valor em sp e respeita o tamanho de fonte do sistema até 200% sem cortar texto.
 - A hierarquia nasce de peso e cor (`text` / `muted` / `faint`), não de tamanho a mais.
-- A Aparência tem um "tamanho do texto" (90–130%) que multiplica a escala inteira.
+- Acessibilidade tem um "tamanho do texto" (90–200%). Até 140% só as letras crescem; daí em diante a interface inteira
+  cresce junto, para nada ser cortado.
 - Ao trocar texto (título da faixa, contador) há crossfade com deslocamento de 4 px. Números que contam
   rolam dígito a dígito.
 
@@ -146,7 +147,28 @@ Todo elemento interativo tem os seis estados, com as mesmas regras em toda parte
 | arrastando | elevação `e3`, escala 1,02, `drag` | igual + GESTURE_START |
 | carregando | o rótulo vira esqueleto ou anel, a largura se mantém | igual |
 
-Alvo mínimo: 24 px no computador (WCAG 2.5.8) e 48 dp no celular.
+Alvo mínimo: 24 px no computador com o mouse (WCAG 2.5.8), **44 px no modo toque** e 48 dp no celular.
+
+### Toque no computador
+
+O primeiro toque de verdade liga o modo toque e um mouse ou touchpad de verdade o desliga (o mouse que o Windows inventa a
+partir do toque não conta, nem um esbarrão de menos de 4 px). O teclado não muda o modo, e nada muda de tamanho com o dedo na
+tela. No modo toque:
+
+- Controles e linhas têm 44 px ou mais (`acesso_ui::alvo`); com o mouse a densidade é a de sempre.
+- O que aparecia só com o mouse em cima fica à vista (`acesso_ui::revelar`), e o realce de mouse some.
+- Arrastar rola com inércia, um eixo por vez, e nunca aciona o que está embaixo; um toque curto clica; segurar abre o menu do
+  botão direito.
+- Um controle de valor diz em que eixo o dedo o puxa (`.arrasta_com_o_dedo`): no outro eixo a tela rola.
+- Um campo em foco nunca fica atrás do teclado na tela: a janela se encolhe até a altura livre.
+- Alvo menor só declarado, com o motivo (`.alvo_livre("...")`). O único uso hoje: links no meio do texto de uma linha, em que a
+  linha inteira é o alvo, e as cinco estrelas de uma linha, que também estão no menu dela.
+
+### Barra de rolagem
+
+Tudo que rola com conteúdo sobrando mostra a barra, sempre à vista: 14 px de faixa (22 px na larga), polegar arrastável de no
+mínimo 36 px, clique na faixa pula uma página. A faixa é reservada, então a barra nunca cobre texto nem botão. Vem sozinha com
+`overflow_y_scroll`; `.barra_por_fora()` é para tabelas com cabeçalho alinhado, e `.sem_barra("motivo")` é a exceção.
 
 ## 7. Som
 
@@ -211,7 +233,16 @@ soltar ao reordenar).
   busca.
 - Contraste AA verificado no CI para os três temas e para os acentos gerados de uma amostra de capas.
 - Nenhuma informação só por cor: cada tom também tem ícone e texto.
-- Texto até 200% sem cortar; alto contraste do Windows respeitado.
+- Texto até 200% sem cortar; alto contraste do Windows respeitado, ou ligado no app: fundo e texto puros, contornos fortes e
+  texto a 7:1 em qualquer tema.
+- No computador, **Configurações › Acessibilidade** reúne modo toque, alvos maiores, barra larga, tamanho do texto, alto
+  contraste, foco sempre visível e movimento reduzido. O padrão não muda nada, e um botão volta a ele.
+- Quem tem `on_click`, id e a mãozinha já é botão para o leitor de tela e entra no Tab; o texto de dentro é o nome. Só ícone:
+  dê o nome com `botao_a11y` ou `aria_label`. Chaves, abas e deslizadores dizem o estado e atendem às setas.
+- Menu e diálogo prendem o Tab, Esc fecha um por vez, e o foco volta a quem abriu.
+- Avisos são lidos sozinhos: erro na hora, o resto quando o leitor termina a frase.
+- A bancada reprova o quadro com rolagem sem barra, botão sem nome ou fora do Tab, alvo pequeno no toque ou texto abaixo de AA
+  (docs/BANCADA.md).
 
 ## 11. Idiomas
 

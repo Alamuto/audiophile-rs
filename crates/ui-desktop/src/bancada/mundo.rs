@@ -40,6 +40,10 @@ pub struct Cenario {
     /// Buscas na internet ligadas (letras, MusicBrainz, capas, fotos). Sem elas, o padrão: nenhuma sai do PC
     /// de qualquer jeito (o proxy é falso), mas as tentativas com espera de verdade não seguram a bancada.
     pub online: bool,
+    /// O modo toque: auto, sempre ou nunca.
+    pub toque: String,
+    /// Alto contraste.
+    pub contraste: bool,
 }
 
 impl Default for Cenario {
@@ -59,6 +63,8 @@ impl Default for Cenario {
             reduzido: true,
             semente: 1,
             online: false,
+            toque: "auto".into(),
+            contraste: false,
         }
     }
 }
@@ -443,6 +449,9 @@ pub fn preparar(dir: &Path, c: &Cenario) -> Result<engine::Locais, String> {
     cfg.interface.boas_vindas = true;
     cfg.interface.sons = false;
     cfg.interface.tamanho_texto = c.texto;
+    cfg.acessibilidade.toque = c.toque.clone();
+    // o do Windows mudaria o resultado de um PC para outro
+    cfg.acessibilidade.alto_contraste = if c.contraste { "sim".into() } else { "nao".into() };
     // a escala vem do cenário, não do tamanho da tela
     cfg.interface.tamanho = "100".into();
     cfg.interface.reduzir_movimento = if c.reduzido { "sim".into() } else { "nao".into() };

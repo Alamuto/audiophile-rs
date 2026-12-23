@@ -219,6 +219,12 @@ impl Bancada {
         let arv = self.arvore();
         let v = passos(&arv, a)?;
         for p in v {
+            if let super::Passo::Espera(d) = p {
+                std::thread::sleep(d);
+                self.cx.advance_clock(d);
+                self.cx.run_until_parked();
+                continue;
+            }
             fase("entregar o evento");
             let _ = self.cx.update_window(self.h(), |_, window, cx| entregar(p, window, cx));
             fase("tarefas depois do evento");
@@ -237,6 +243,13 @@ impl Bancada {
             })
         });
         self.cx.run_until_parked();
+    }
+
+    /// A configuração de agora.
+    pub fn casca_config(&mut self) -> engine::config::Config {
+        let mut c = engine::config::Config::default();
+        self.com_casca(|me, _, _| c = engine::config::Config::clone(&me.motor.config()));
+        c
     }
 
     /// Fecha menus e diálogos e volta à tela.
@@ -306,7 +319,10 @@ pub fn iniciar(p: &Pedido) -> Result<Bancada, String> {
     gpui_kit::bancada::ligar(true);
     cx.update(|cx| {
         gpui_kit::init(cx);
-        crate::zoom::aplicar(&motor.config().interface.tamanho);
+        crate::zoom::aplicar(
+            &motor.config().interface.tamanho,
+            motor.config().interface.tamanho_texto,
+        );
         let _ = cx
             .text_system()
             .add_fonts(crate::assets::FONTE.iter().map(|f| Cow::Borrowed(*f)).collect());
@@ -360,10 +376,24 @@ pub(super) fn linha(b: &mut Bancada, p: &Pedido, caso: &str, extra: serde_json::
     let mut v = json!({
         "cenario": p.cenario.nome, "caso": caso, "medidas": medir(b),
         "elementos": arv.elementos.len(), "acionaveis": arv.acionaveis().count(),
-        "encurtados": arv.encurtados, "problemas": arv.problemas, "erros": erros,
+        "encurtados": arv.encurtados, "problemas": arv.problemas, "excecoes": arv.excecoes, "erros": erros,
         // o que o app tentou fazer fora do processo (Explorer, link, outro programa): bloqueado e anotado
         "bloqueados": gpui_kit::bancada::bloqueados(),
     });
+    // os problemas de acesso reprovam o caso
+    let graves: Vec<String> = arv
+        .problemas
+        .iter()
+        .filter(|p| super::GRAVES.contains(&p.tipo.as_str()))
+        .map(|p| format!("{} {} “{}” {:?}", p.tipo, p.onde, p.texto, p.area))
+        .collect();
+    if !graves.is_empty() {
+        v["acesso"] = json!(format!(
+            "{} de acesso: {}",
+            graves.len(),
+            graves[..graves.len().min(6)].join("; ")
+        ));
+    }
     if let (Some(o), Some(e)) = (v.as_object_mut(), extra.as_object()) {
         o.extend(e.clone());
     }

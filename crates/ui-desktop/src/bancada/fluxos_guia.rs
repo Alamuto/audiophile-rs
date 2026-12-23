@@ -293,7 +293,16 @@ pub fn retomar(b: &mut Bancada) -> Result<Option<String>, String> {
     }
     clicar_visivel(b, "topo_voce")?;
     b.quadros(12);
-    clicar_visivel(b, &format!("texto=={}", tr!("Tutorial")))?;
+    // pela posição: com os alvos do dedo o menu passa da janela, e o item espera embaixo, na rolagem
+    let mut item = None;
+    b.com_casca(|me, _, _| {
+        let s = me.listas.suspenso.as_ref();
+        item = s.and_then(|s| s.itens.iter().position(|i| i.rotulo == tr!("Tutorial")));
+    });
+    clicar_visivel(
+        b,
+        &format!("suspenso_item-{}", item.ok_or("o menu não tem o Tutorial")?),
+    )?;
     ate(b, "a lista de passos", |me| me.tela == Tela::Guia)?;
     let mut aberto = None;
     b.com_casca(|me, _, _| aberto = me.guia_aberto(&me.guia_fatos()));
