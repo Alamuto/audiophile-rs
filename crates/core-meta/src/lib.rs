@@ -52,7 +52,7 @@ mod tests {
 #[cfg(test)]
 mod rede {
     #[test]
-    #[ignore]
+    #[ignore = "usa a internet: serviços de verdade"]
     fn rede_servicos_abertos() {
         let l = crate::lrclib::buscar("Radiohead", "Karma Police", "OK Computer", 264)
             .unwrap()

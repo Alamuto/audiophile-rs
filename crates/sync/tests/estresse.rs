@@ -626,7 +626,7 @@ async fn pc_dorme_no_meio() {
 }
 
 #[tokio::test]
-#[ignore]
+#[ignore = "medida de velocidade: minutos, só imprime"]
 async fn zz_matriz_banda() {
     let p = pc("matriz", 1, 5, 1_000_000).await; // 5 MB
     let cabo = Cabo::ligar(p.addr_udp()).await;
@@ -667,7 +667,7 @@ async fn zz_matriz_banda() {
 
 /// 5. Pelo relay público da n0 (o caminho do 4G sem furo): quanto rende de verdade. Precisa de internet.
 #[tokio::test]
-#[ignore]
+#[ignore = "usa a internet: o relay público"]
 async fn zz_relay_de_verdade() {
     let p = pc_em("relay", 4, 5, 1_000_000, Rede::SoRelay).await; // 20 MB
     p.srv.online().await;
@@ -696,7 +696,7 @@ async fn zz_relay_de_verdade() {
 /// computador) e pelo cabo com o atraso de um Wi-Fi de casa. `cargo test --release -p sync --test
 /// estresse zz_velocidade -- --ignored --nocapture`.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-#[ignore]
+#[ignore = "medida de velocidade: rode em release"]
 async fn zz_velocidade() {
     async fn medir(rotulo: &str, p: &Pc, ap: &Cliente, nome: &str) {
         let t = Instant::now();
@@ -738,7 +738,7 @@ async fn zz_velocidade() {
 
 /// Só o caminho direto (sem o cabo), para medir com o atraso do próprio sistema (`tc netem` no Linux).
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-#[ignore]
+#[ignore = "medida de velocidade: rode em release, com `tc netem` no Linux"]
 async fn zz_velocidade_direta() {
     let rotulo = std::env::var("ROTULO").unwrap_or_default();
     let n = |k: &str, d: usize| std::env::var(k).ok().and_then(|v| v.parse().ok()).unwrap_or(d);

@@ -262,7 +262,7 @@ mod testes {
     }
 
     #[test]
-    #[ignore]
+    #[ignore = "medida de velocidade: só imprime"]
     fn zz_medir() {
         for (hz, de, para) in [
             (1000.0, 44_100, 48_000),

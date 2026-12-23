@@ -1141,7 +1141,7 @@ mod testes {
 
     /// Na rede de verdade (fora da CI): `cargo test -p core-meta youtube_na_rede -- --ignored`.
     #[test]
-    #[ignore]
+    #[ignore = "usa a internet: página de verdade"]
     fn youtube_na_rede() {
         let p = ler(
             "https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI",

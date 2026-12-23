@@ -714,7 +714,7 @@ mod testes {
 
     /// Na rede de verdade (fora da CI): `cargo test -p core-meta faixas_na_rede -- --ignored`.
     #[test]
-    #[ignore]
+    #[ignore = "usa a internet: páginas de verdade"]
     fn faixas_na_rede() {
         let l = faixas("https://open.spotify.com/intl-pt/album/0MlTOiC5ZYKFGeZ8h3D4rd?si=x")
             .unwrap()
