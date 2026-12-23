@@ -65,7 +65,7 @@ fn soltar(b: &mut Bancada, p: P, vezes: usize) {
     );
 }
 
-fn mover(b: &mut Bancada, p: P, botao: Option<MouseButton>) {
+pub(super) fn mover(b: &mut Bancada, p: P, botao: Option<MouseButton>) {
     evento(
         b,
         PlatformInput::MouseMove(MouseMoveEvent {
@@ -144,7 +144,7 @@ fn reabrir(b: &mut Bancada, captura: &str) -> Option<(&'static str, bool)> {
     aberto(b)
 }
 
-fn centro(e: &Elemento) -> P {
+pub(super) fn centro(e: &Elemento) -> P {
     let [x, y, w, h] = e.visivel;
     point(px(x + w / 2.), px(y + h / 2.))
 }

@@ -324,6 +324,10 @@ impl Casca {
         cx: &mut Context<Self>,
     ) -> Linha {
         let h = self.v(&format!("h_{id}"), 0.0);
+        if h >= 0.5 {
+            self.linhas_abertas.insert(id);
+        }
+        let aberta = self.linhas_abertas.contains(id);
         let clicavel = acao.is_some();
         // retorno R9, item 23: linhas mais calmas: ícone sem caixa colorida e a explicação numa linha só,
         // inteira quando o mouse passa por cima
@@ -363,11 +367,11 @@ impl Casca {
                             .child(titulo.to_owned()),
                     )
                     .when(!sub.is_empty(), |d| {
-                        // até duas linhas; inteira quando o mouse passa por cima
+                        // até duas linhas; inteira depois que o mouse passa por cima
                         d.child(
                             tipo(div(), t().tipo.caption)
                                 .text_color(v.tenue())
-                                .when(h < 0.5, |d| d.line_clamp(2))
+                                .when(!aberta, |d| d.line_clamp(2))
                                 .child(sub.to_owned()),
                         )
                     }),

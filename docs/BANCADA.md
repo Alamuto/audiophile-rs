@@ -163,7 +163,8 @@ cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse no
 
 `pl_voltar` abre uma playlist na janela estreita, volta à árvore e chega a uma linha da tabela rolando.
 `lateral_guardada` confere que a lateral não reordena a coleção entre um quadro e outro e que já mostra as playlists
-enquanto a coleção é montada; `faixas_colunas`, que os cabeçalhos da tabela de Faixas têm lugar e não se sobrepõem.
+enquanto a coleção é montada; `faixas_colunas`, que os cabeçalhos da tabela de Faixas têm lugar e não se sobrepõem;
+`config_linha`, que a linha das Configurações aberta pelo mouse não encolhe quando ele desce para a seguinte.
 `colecao_encolhe` tira um álbum da coleção: o que as telas guardaram da anterior tem de sair (um índice velho
 derrubava o Início).
 

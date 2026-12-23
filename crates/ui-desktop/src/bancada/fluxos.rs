@@ -15,6 +15,7 @@ pub const FLUXOS: &[&str] = &[
     "colecao_encolhe",
     "lateral_guardada",
     "faixas_colunas",
+    "config_linha",
     "pop_baixar",
     "nav_ficha",
     "yt_importar",
@@ -175,6 +176,9 @@ pub fn nao_se_aplica(qual: &str, c: &super::mundo::Cenario, soulseek: bool) -> O
         {
             Some("sem biblioteca")
         }
+        "config_linha" if c.idioma != "longo" || c.largura > 960.0 => {
+            Some("as explicações à vista cabem em duas linhas")
+        }
         // as dúvidas apontam para seis faixas da coleção
         "aba_duvidas" if c.faixas < 6 => Some("sem biblioteca"),
         "guia_sem_nada" | "guia_spotify" if c.faixas > 0 => Some("com biblioteca"),
@@ -208,6 +212,7 @@ fn fluxo(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "colecao_encolhe" => colecao_encolhe(b),
         "lateral_guardada" => super::fluxos_colecao::lateral(b),
         "faixas_colunas" => super::fluxos_colecao::colunas(b),
+        "config_linha" => super::fluxos_colecao::linha_de_config(b),
         "pop_baixar" => baixar_popular(b),
         "nav_ficha" => ficha_do_navegador(b),
         "yt_importar" => importar_do_youtube(b),

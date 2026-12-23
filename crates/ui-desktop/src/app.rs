@@ -803,6 +803,9 @@ pub struct Casca {
     pub atualizacao: crate::instalar_ui::Atualizacao,
     // R2.7: tela de configurações
     pub secao_config: crate::config_ui::Secao,
+    /// As linhas das Configurações que o mouse já abriu: ficam abertas até trocar de seção ou de tela. Se
+    /// encolhessem quando ele sai, puxariam o que a pessoa ia clicar.
+    pub linhas_abertas: std::collections::HashSet<&'static str>,
     pub config_rolagem: ScrollHandle,
     /// a lista das seções rola numa janela baixa; a seção mostrada da última vez (para rolar até a nova)
     pub nav_cfg_rolagem: ScrollHandle,
@@ -1286,6 +1289,7 @@ impl Casca {
             migracao_ultimo: None,
             atualizacao: Default::default(),
             secao_config: Default::default(),
+            linhas_abertas: Default::default(),
             config_rolagem: ScrollHandle::new(),
             nav_cfg_rolagem: ScrollHandle::new(),
             nav_cfg_vista: None,
@@ -1777,6 +1781,7 @@ impl Casca {
         engine::trilha::passo(&format!("tela {}", tela.chave()));
         self.tela_anterior = Some(self.tela);
         self.tela = tela;
+        self.linhas_abertas.clear();
         self.ao_ver_social();
         self.sel_faixas.clear();
         self.ancora_sel = None;

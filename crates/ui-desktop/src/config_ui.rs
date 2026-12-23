@@ -853,6 +853,7 @@ impl Casca {
             AcaoConfig::Secao(s) => {
                 if self.secao_config != *s {
                     self.secao_config = *s;
+                    self.linhas_abertas.clear();
                     self.config_rolagem
                         .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
                     // o conteúdo novo entra deslizando
