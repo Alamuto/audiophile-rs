@@ -6,8 +6,8 @@ plugins {
 }
 
 // L2 (docs/SHIP.md): a chave de lançamento mora fora do repositório. No Docker ela entra em /assinatura
-// (tools/android/docker.sh); fora dele, AUDIOPHILE_ASSINATURA aponta a pasta. Sem ela, o release sai com a
-// chave de depuração (serve para medir, não para distribuir).
+// (tools/android/docker.sh); fora dele, AUDIOPHILE_ASSINATURA aponta a pasta. Sem ela o release falha: assinado
+// com a de depuração, ele não atualiza por cima do oficial. Só para medir, -Pmedida aceita a de depuração.
 val pastaAssinatura = file(System.getenv("AUDIOPHILE_ASSINATURA") ?: "/assinatura")
 val propsAssinatura = File(pastaAssinatura, "assinatura.properties")
 val assinatura = Properties().apply { if (propsAssinatura.isFile) propsAssinatura.inputStream().use { load(it) } }
@@ -49,12 +49,10 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = if (assinatura.isNotEmpty()) {
-                signingConfigs.getByName("lancamento")
-            } else {
-                logger.warn("Audiophile: sem a chave de lançamento; o release sai com a chave de depuração")
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName(if (assinatura.isNotEmpty()) "lancamento" else "debug")
+            // nenhum celular usa a x86_64, e ela é metade do APK. O emulador precisa dela: -Pemulador
+            // (tools/android/docker.sh release-emulador), num APK que não se distribui
+            ndk { abiFilters += if (project.hasProperty("emulador")) listOf("arm64-v8a", "x86_64") else listOf("arm64-v8a") }
         }
     }
 
@@ -63,6 +61,12 @@ android {
 
     // As bibliotecas do núcleo já vêm sem símbolos (tools/android/dentro.sh).
     packaging { jniLibs { keepDebugSymbols += "**/libaudiophile_nucleo.so" } }
+}
+
+gradle.taskGraph.whenReady {
+    if (assinatura.isEmpty() && !project.hasProperty("medida") && allTasks.any { it.project == project && it.name == "packageRelease" }) {
+        throw GradleException("Sem a chave de lançamento em $pastaAssinatura: o release não sai com a de depuração (só para medir: -Pmedida)")
+    }
 }
 
 dependencies {
@@ -86,4 +90,5 @@ dependencies {
     implementation("androidx.work:work-runtime-ktx:2.10.1")
     // R6.6: ações do Tasker (a mesma biblioteca do Auxio Plus)
     implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
+    testImplementation("junit:junit:4.13.2")
 }

@@ -23,9 +23,15 @@ o cache do Gradle do Auxio Plus.
 docker build -t audiophile-android tools/android     # uma vez
 bash tools/android/docker.sh apk                     # núcleo (arm64 + x86_64) + Kotlin gerado + APK
 bash tools/android/docker.sh app                     # só o app, sem recompilar o núcleo
+bash tools/android/docker.sh testes                  # testes de unidade do Kotlin (depois de um dos de cima)
+bash tools/android/docker.sh release                 # o que se publica: só arm64, com a chave de lançamento
+bash tools/android/docker.sh release-emulador        # o mesmo release com a x86_64 a mais, para o emulador
 ```
 
-O APK sai em `android/app/build/outputs/apk/debug/`. O `.so` do núcleo e o Kotlin gerado pelo UniFFI
+O APK de prova sai em `android/app/build/outputs/apk/debug/` e o de lançamento em `.../apk/release/`. Sem a chave
+de lançamento o release falha (para só medir, `-Pmedida` no Gradle aceita a de depuração). O emulador `r11_teste` é
+x86_64 e não abre o APK publicado: teste o lançamento com o `release-emulador`, que tem o mesmo código e a mesma
+assinatura, sai em `android/app/build/emulador/Audiophile-so-emulador.apk` e nunca vai para `dist/`. O `.so` do núcleo e o Kotlin gerado pelo UniFFI
 não vão para o git; o script os recria.
 
 ## Prova 5 (04/12/2026, emulador `auxio_test`, Android 15, x86_64)
