@@ -696,7 +696,7 @@ impl Casca {
             );
             self.saidas_demo(qual);
             self.config_rolagem
-                .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1100.0)));
+                .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-780.0)));
             return;
         }
         if qual == "config_esteira" || qual == "config_esteira_fim" {

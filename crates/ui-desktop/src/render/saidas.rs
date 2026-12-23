@@ -179,7 +179,7 @@ impl Casca {
         let sw = self.chave_liga(id, saida.ligada, true, v).into_any_element();
         linhas.push(self.linha_cfg(
             id,
-            "package-check",
+            "inbox",
             tr!("Receber os pedidos novos"),
             tr!("Cada pedido que a esteira termina também vai para esta pasta"),
             Some(sw),
@@ -221,7 +221,7 @@ impl Casca {
         let (icone, titulo, sub);
         if let Some(p) = sit.problema {
             (icone, titulo, sub) = (
-                "triangle-alert",
+                "circle-alert",
                 tr!("Esta pasta não serve").to_owned(),
                 p.texto().to_owned(),
             );
@@ -279,7 +279,7 @@ impl Casca {
             let c = sit.contagem.clone().unwrap_or_default();
             let contando = self.saidas_ui.contando.as_deref() == Some(&k);
             icone = if sit.erro.is_some() {
-                "triangle-alert"
+                "circle-alert"
             } else {
                 "list-checks"
             };

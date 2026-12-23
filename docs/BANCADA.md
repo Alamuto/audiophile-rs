@@ -133,6 +133,13 @@ nomes: `rep_ficar-ID`, `rep_ignorar-N`, `rep_voltar-N`, `rep_volta-N`, `rep_comp
 a uma, Ctrl Z e em massa) cobrem as outras abas novas. `listas_sem_leitura`: com a tela da playlist vazia (o banco não
 respondeu), "Tirar as que faltam" só tira as que faltam, e pôr e tirar dos Salvos não mexe nas outras.
 
+`saida_faltam` é o "Converter o que falta" de uma saída extra, com WAVs de verdade no perfil (`dados/bancada-saidas`): a
+linha conta 2 de 6 (uma solta com outro nome, um arquivo da pessoa no lugar), a dúvida é respondida na prévia, as quatro
+convertem, trocar a capa oferece refazer só essas quatro, e os arquivos da pessoa saem com os mesmos bytes. Os nomes:
+`saida_converter_N`, `saida_refazer_N`, `saida_pausar_N`, `saida_retomar_N`, `saida_cancelar_N`, `liga_saida_N`,
+`emdia_saida_N`; na prévia, `saida_ja-I`, `saida_conv-I`, `saida_duv_ja` e `saida_duv_conv`. As capturas `saidas`,
+`saidas_andando`, `saidas_previa` e `saidas_refazer` mostram os mesmos estados sem ler nada.
+
 `dialogos_0` a `dialogos_7` fazem, em cada captura que abre um diálogo, os gestos de quem não queria responder:
 arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e
 soltar depois, clicar na hora em que ele aparece (em cada botão), o segundo clique de um duplo, arrastar do cartão para

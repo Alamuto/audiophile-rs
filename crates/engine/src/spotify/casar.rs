@@ -393,9 +393,18 @@ impl<'a> Indice<'a> {
         }
     }
 
-    /// `i` diz ser a mesma gravação que `t` (as duas ao vivo, as duas de estúdio…)?
+    /// `i` diz ser a mesma gravação que `t` (as duas ao vivo, as duas de estúdio…)? "Interlúdio 1" e
+    /// "Interlúdio 2" são parecidas no texto e outra música.
     pub fn mesma_versao(&self, i: usize, t: &str) -> bool {
-        self.faixas[i].versoes == titulo(t).1
+        let numeros = |s: &str| -> Vec<String> {
+            s.split(|c: char| !c.is_ascii_digit())
+                .filter(|x| !x.is_empty())
+                .map(|x| x.trim_start_matches('0').to_owned())
+                .collect()
+        };
+        let (base, versoes) = titulo(t);
+        let (a, b) = (numeros(&base), numeros(&titulo(&self.col.faixas[i].titulo).0));
+        self.faixas[i].versoes == versoes && (a.is_empty() || b.is_empty() || a == b)
     }
 
     /// Quando o artista é só um palpite: as faixas de mesmo título e mesma versão, com a duração perto,

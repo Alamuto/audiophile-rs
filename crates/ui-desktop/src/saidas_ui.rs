@@ -184,6 +184,12 @@ impl Casca {
     /// O relógio de 1 s: com a seção aberta, refaz a conta das saídas que mudaram; com uma conversão andando,
     /// redesenha.
     pub fn saidas_tique(&mut self, cx: &mut Context<Self>) -> bool {
+        // fechou a prévia: a leitura para e a conta da linha volta a andar, com o que a pessoa respondeu
+        if !matches!(self.listas.dialogo, Some(Dialogo::Saida))
+            && let Some(p) = self.saidas_ui.previa.take()
+        {
+            self.saidas_ui.vistas.remove(&p.chave);
+        }
         if self.tela != Tela::Config || self.secao_config != Secao::Esteira || self.saidas_ui.demo.is_some() {
             return false;
         }
@@ -251,8 +257,13 @@ impl Casca {
                 chave: "b".into(),
                 contagem: Some(Contagem {
                     total: 1300,
-                    tem: 1300,
+                    tem: 900,
+                    faltam: 400,
                     ..Default::default()
+                }),
+                trabalho: Some(engine::saidas::Trabalho {
+                    tipo: Tipo::Faltam,
+                    pausado: true,
                 }),
                 erro: Some(tr!("falta espaço no disco da saída: libere espaço e retome").into()),
                 ..Default::default()
