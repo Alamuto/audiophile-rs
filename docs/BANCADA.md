@@ -92,6 +92,13 @@ app sabe abrir sozinho (as chaves de `--abrir`). Com `--explorar N`, em cada cas
 espalhados, um de cada vez, voltando ao estado do caso. O aleatório escolhe cliques, rolagens, arrastos,
 digitação (com Unicode e texto hostil) e teclas de atalho pela semente.
 
+O **tutorial** tem cinco fluxos (`bancada/fluxos_guia.rs`), como três pessoas novas: `guia_pasta` (tem pasta de
+músicas: boas-vindas e um clique no cartão, a música toca; falha com mais de 4 cliques), `guia_sem_nada` (sem música,
+conta nem plugin: o cartão leva ao Soulseek, "Criar conta" acende sem ficar coberto e o diálogo abre e fecha com Esc),
+`guia_spotify` (a lista de passos leva à tela do Spotify), `guia_retomar` (fechar o cartão e voltar pelo menu do
+perfil no mesmo passo) e `guia_alvos`, que falha se algum destino de passo aponta para um elemento que saiu da tela
+(`Destino::alvos`, em `guia_ui.rs`): ao mudar um id de botão, atualize os alvos ali.
+
 Os **fluxos** (`fluxo:NOME`, em `bancada/fluxos.rs`) são casos com conferência: cliques de verdade pela árvore e,
 no fim, a pergunta "abriu o que devia?". Um fluxo que não confere conta como falha no relatório; num cenário
 sem biblioteca ele é pulado (`pulou`). Hoje: `pl_album` e `pl_artista` (o álbum e o artista de uma linha da

@@ -840,9 +840,9 @@ t-3af782af = Достъпът е разрешен
 # tr: Достъпът е разрешен · {n} песни
 t-3ced99fa = Достъпът е разрешен · { $n } песни
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: Силно ти препоръчвам урока: той свързва този телефон с компютъра и донася първата песен. Ако предпочиташ да го направиш по-късно, ще остане в Ти › Урок.
-t-417db0fb = Силно ти препоръчвам урока: той свързва този телефон с компютъра и донася първата песен. Ако предпочиташ да го направиш по-късно, ще остане в Ти › Урок.
+# pt: Ler o QR do PC
+# tr: Сканирай QR кода на PC
+t-0cce3bfe = Сканирай QR кода на PC
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile пуска файловете, които са на устройството, в оригинално качество, без реклами и без интернет. Позволете му да чете папката „Музика“.
@@ -855,10 +855,6 @@ t-7c285f4d = Разреши достъп
 # pt: Seguir
 # tr: Напред
 t-50e20016 = Напред
-
-# pt: Sua música
-# tr: Вашата музика
-t-c9c4b5b6 = Вашата музика
 
 # pt: Tem o Audiophile no PC?
 # tr: Имате ли Audiophile на PC?
@@ -2304,10 +2300,6 @@ t-cb6c309d = Audiophile се прави от един човек в свобод
 # tr: Точно това, и само това, излиза от телефона ти. Отива в частна кутия, която чете само разработчикът. Кодовете между < > стоят вместо имена, файлове и адреси.
 t-b7c4b3a0 = Точно това, и само това, излиза от телефона ти. Отива в частна кутия, която чете само разработчикът. Кодовете между < > стоят вместо имена, файлове и адреси.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: Колекцията от компютъра се пуска и далеч от дома, по-лека за да пести данни. Този тест проверява дали компютърът отговаря през мобилни данни.
-t-42ac0e04 = Колекцията от компютъра се пуска и далеч от дома, по-лека за да пести данни. Този тест проверява дали компютърът отговаря през мобилни данни.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: Цялата колекция от компютъра се показва тук и се пуска веднага, без предварително изтегляне.
 t-31172c2b = Цялата колекция от компютъра се показва тук и се пуска веднага, без предварително изтегляне.
@@ -2344,10 +2336,6 @@ t-8f5cad10 = Отвори библиотеката
 # tr: Отвори PC
 t-38bfb2c3 = Отвори PC
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: 200-те най-слушани и „Любимите“ се пазят и се пускат дори без интернет. Можеш да промениш броя, да добавиш изпълнители, албуми и списъци и да зададеш лимит за място.
-t-c7579176 = 200-те най-слушани и „Любимите“ се пазят и се пускат дори без интернет. Можеш да промениш броя, да добавиш изпълнители, албуми и списъци и да зададеш лимит за място.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: 200-те най-слушани и „Любимите“ се пазят на телефона, в добро качество, и се пускат дори в самолет. „Изтегли на телефона“ в менюто на албум или песен запазва повече.
 t-b24c635f = 200-те най-слушани и „Любимите“ се пазят на телефона, в добро качество, и се пускат дори в самолет. „Изтегли на телефона“ в менюто на албум или песен запазва повече.
@@ -2356,33 +2344,9 @@ t-b24c635f = 200-те най-слушани и „Любимите“ се па�
 # tr: Свързване с компютъра…
 t-7aa4443c = Свързване с компютъра…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: Изключи Wi-Fi на телефона за една минута, за да тестваш.
-t-957f9137 = Изключи Wi-Fi на телефона за една минута, за да тестваш.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: От сдвояването до пускането на музиката тук. Приложението сама отбелязва какво е сработило.
-t-4a26d2ba = От сдвояването до пускането на музиката тук. Приложението сама отбелязва какво е сработило.
-
-# pt: Escolher o que fica baixado
-# tr: Избери какво остава изтеглено
-t-ac913cbf = Избери какво остава изтеглено
-
-# pt: Escolher o que vem
-# tr: Избери какво идва
-t-ee8f303c = Избери какво идва
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: Този телефон получава само това, което си избрал.
-t-8863374c = Този телефон получава само това, което си избрал.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: Трябва още да разрешиш този телефон на компютъра: отвори Устройства там.
 t-66eff14a = Трябва още да разрешиш този телефон на компютъра: отвори Устройства там.
-
-# pt: Fica baixado: {escolha}.
-# tr: Остава изтеглено: {escolha}.
-t-72919745 = Остава изтеглено: { $escolha }.
 
 # pt: Fica para depois
 # tr: Оставете за по-късно
@@ -2395,10 +2359,6 @@ t-69713e2b = Изчаква компютърът да има музика: ще 
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: Остава за по-късно, когато PC-то има музика: тя ще дойде сама при следващото синхронизиране.
 t-fc329adb = Остава за по-късно, когато PC-то има музика: тя ще дойде сама при следващото синхронизиране.
-
-# pt: Ler o QR do PC
-# tr: Сканирай QR кода на PC
-t-0cce3bfe = Сканирай QR кода на PC
 
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: На компютъра отвори Устройства. После сканирай оттук кода, който се показва там.
@@ -2420,10 +2380,6 @@ t-2a366391 = PC-то още няма музика за изпращане и т�
 # tr: Компютърът още няма музика и това е наред: когато пристигне някаква, ще се появи тук сама.
 t-4326db99 = Компютърът още няма музика и това е наред: когато пристигне някаква, ще се появи тук сама.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: Компютърът вече отговори през мобилни данни.
-t-6f5c28c0 = Компютърът вече отговори през мобилни данни.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: Компютърът не отговори в тази мрежа. Провери дали е включен, с отворен Audiophile, и опитай пак след малко.
 t-3268b057 = Компютърът не отговори в тази мрежа. Провери дали е включен, с отворен Audiophile, и опитай пак след малко.
@@ -2431,10 +2387,6 @@ t-3268b057 = Компютърът не отговори в тази мрежа. 
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: PC отне достъпа на този телефон. Забравете PC и се сдвоете отново.
 t-1f74c3f0 = PC отне достъпа на този телефон. Забравете PC и се сдвоете отново.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: Това, което вече е в телефона, се пуска навсякъде. Този тест е за заявяване и получаване на музика далеч от дома.
-t-7f658399 = Това, което вече е в телефона, се пуска навсякъде. Този тест е за заявяване и получаване на музика далеч от дома.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: Урокът свързва този телефон с твоя компютър и донася първата песен. После остава в Ти › Урок.
@@ -2456,10 +2408,6 @@ t-88e3b70d = Първо се сдвои с компютъра.
 # tr: Получи първата песен
 t-7418562b = Получи първата песен
 
-# pt: Se quiser
-# tr: Ако искаш
-t-5f2f739e = Ако искаш
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: Телефонът ти вече получава музика от компютъра. Можеш да се върнеш към всяка стъпка, когато поискаш.
 t-a7e32aa3 = Телефонът ти вече получава музика от компютъра. Можеш да се върнеш към всяка стъпка, когато поискаш.
@@ -2468,10 +2416,6 @@ t-a7e32aa3 = Телефонът ти вече получава музика от
 # tr: Синхронизирай сега
 t-6f06ac6d = Синхронизирай сега
 
-# pt: Testar agora
-# tr: Тествай сега
-t-354c3a36 = Тествай сега
-
 # pt: Tocar uma música do PC
 # tr: Пусни песен от компютъра
 t-3082b09f = Пусни песен от компютъра
@@ -2479,18 +2423,6 @@ t-3082b09f = Пусни песен от компютъра
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Докосни Синхронизирай сега и остави приложението отворено при първото включване.
 t-c2534085 = Докосни Синхронизирай сега и остави приложението отворено при първото включване.
-
-# pt: Usar fora de casa
-# tr: Използване извън дома
-t-daef7eb1 = Използване извън дома
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: Идва всичко, докато не избереш. Можеш да получиш само някои изпълнители, албуми или плейлисти и да спестиш място.
-t-2b19231b = Идва всичко, докато не избереш. Можеш да получиш само някои изпълнители, албуми или плейлисти и да спестиш място.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: Използваш мобилни данни. Тестът изразходва почти нищо.
-t-ca55f168 = Използваш мобилни данни. Тестът изразходва почти нищо.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: Компютърът търси, изтегля и съхранява музиката. Телефонът прави заявки и я слуша през него.
@@ -6288,34 +6220,6 @@ t-855da0be = „Допълни дискографията“ в менюто н�
 # tr: Цялата колекция от компютъра се появява на телефона и се пуска веднага, без предварително изтегляне. У дома идва оригиналният файл; навън — лека версия.
 t-5d2e827c = Цялата колекция от компютъра се появява на телефона и се пуска веднага, без предварително изтегляне. У дома идва оригиналният файл; навън — лека версия.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: Акаунтът влезе, но никой не отговори на тестовото търсене. Виж какво може да пречи.
-t-5a5f65a9 = Акаунтът влезе, но никой не отговори на тестовото търсене. Виж какво може да пречи.
-
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: Акаунтът влезе. Остава да видим дали мрежата отговаря на търсенията.
-t-9b73f133 = Акаунтът влезе. Остава да видим дали мрежата отговаря на търсенията.
-
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: Акаунтът е запазен. Остава да се свържеш и да видиш дали мрежата отговаря.
-t-d5f93e74 = Акаунтът е запазен. Остава да се свържеш и да видиш дали мрежата отговаря.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: Папката е избрана. Остава приложението да прочете файловете ѝ.
-t-05cfb0bc = Папката е избрана. Остава приложението да прочете файловете ѝ.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: Папката засега е празна и това е наред: каквото свалите, ще влезе в нея и ще бъде споделено. В Soulseek всеки споделя каквото има.
-t-af995304 = Папката засега е празна и това е наред: каквото свалите, ще влезе в нея и ще бъде споделено. В Soulseek всеки споделя каквото има.
-
-# pt: A rede respondeu às suas buscas.
-# tr: Мрежата отговори на твоите търсения.
-t-5d84ee08 = Мрежата отговори на твоите търсения.
-
-# pt: Agora não
-# tr: Не сега
-t-800b43bc = Не сега
-
 # pt: Amei, na sua biblioteca
 # tr: Харесано в библиотеката ти
 t-5f646ea1 = Харесано в библиотеката ти
@@ -6340,17 +6244,9 @@ t-44127798 = Изтегли приложението
 # tr: Вземи предложението
 t-1c12756c = Вземи предложението
 
-# pt: Buscar outra
-# tr: Търси друга
-t-336b51d0 = Търси друга
-
 # pt: Buscar uma música
 # tr: Търси песен
 t-f482b982 = Търси песен
-
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: Пристигна! Конвейерът чака около 2 минути, за да види дали идва още от същата папка, и тогава подрежда всичко.
-t-0b7338bd = Пристигна! Конвейерът чака около 2 минути, за да види дали идва още от същата папка, и тогава подрежда всичко.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Пристигна. Конвейерът я подрежда.
@@ -6416,33 +6312,13 @@ t-f9775371 = Търси това, което поискаш (сайтът на �
 # tr: В „Диагностика на връзката“ на телефона виждаш по кой път стига музиката и колко данни е изразходвала този месец.
 t-80dfac8e = В „Диагностика на връзката“ на телефона виждаш по кой път стига музиката и колко данни е изразходвала този месец.
 
-# pt: Entrando na rede…
-# tr: Влизане в мрежата…
-t-bfeeed51 = Влизане в мрежата…
-
 # pt: Equalizador
 # tr: Еквалайзер
 t-cfd3613c = Еквалайзер
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: Избери папката на колекцията, дори да е празна: тя се споделя сама, а другите виждат само музиката и това, което върви с албумите (текстове, обложки, книжка).
-t-e307120a = Избери папката на колекцията, дори да е празна: тя се споделя сама, а другите виждат само музиката и това, което върви с албумите (текстове, обложки, книжка).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: Изберете откъде да започнете. Плъгинът е файл, който инсталирате в Настройките; Soulseek иска само име и парола.
-t-48deb86a = Изберете откъде да започнете. Плъгинът е файл, който инсталирате в Настройките; Soulseek иска само име и парола.
-
-# pt: Escolher a pasta da coleção
-# tr: Избор на папка на колекцията
-t-77696d25 = Избор на папка на колекцията
-
 # pt: Escolher outra
 # tr: Избери друга
 t-796759a5 = Избери друга
-
-# pt: Escolher uma pasta
-# tr: Избери папка
-t-32d290e2 = Избери папка
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: Статистика: иконата със стълбчета горе в прозореца
@@ -6456,14 +6332,6 @@ t-d830bd91 = FLAC запазва целия звук и заема повече 
 # tr: Инсталиране на плъгин
 t-8cb7d3d2 = Инсталиране на плъгин
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: Вече е в твоята колекция. Послушай: стъпката се отбелязва в средата на песента.
-t-ce95f941 = Вече е в твоята колекция. Послушай: стъпката се отбелязва в средата на песента.
-
-# pt: Lendo as pastas compartilhadas…
-# tr: Четат се споделените папки…
-t-b031d77b = Четат се споделените папки…
-
 # pt: Ler de novo
 # tr: Прочети отново
 t-2e9317c5 = Прочети отново
@@ -6475,10 +6343,6 @@ t-32b0f706 = Текст и опашка
 # pt: Ligar a Esteira
 # tr: Включи Конвейера
 t-da75ad7c = Включи Конвейера
-
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: Изпраща се към телефона: {la} от {vao} песни.
-t-3ef37cb5 = Изпраща се към телефона: { $la } от { $vao } песни.
 
 # pt: Modo offline
 # tr: Офлайн режим
@@ -6492,37 +6356,17 @@ t-87d6fec9 = Харесани песни
 # tr: В Spotify музиката е на техните сървъри. Тук тя е твоя: файлове в твоя компютър.
 t-fcd2c529 = В Spotify музиката е на техните сървъри. Тук тя е твоя: файлове в твоя компютър.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: На Android телефон отвори github.com/Alamuto/audiophile-releases, изтегли .apk и го инсталирай. После в приложението докосни Сдвои и насочи камерата към кода, който се вижда тук.
-t-12b8a942 = На Android телефон отвори github.com/Alamuto/audiophile-releases, изтегли .apk и го инсталирай. После в приложението докосни Сдвои и насочи камерата към кода, който се вижда тук.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Накрая подготвя копието, което отива в телефона. Ако има нужда от теб, заявката се появява в „Чака ви“.
 t-b6925e21 = Накрая подготвя копието, което отива в телефона. Ако има нужда от теб, заявката се появява в „Чака ви“.
-
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: Не намирам папката {p}. Ако е на флашка или външен диск, свържи я и сканирай отново. Ако е преместена, избери я пак.
-t-c3603a1c = Не намирам папката { $p }. Ако е на флашка или външен диск, свържи я и сканирай отново. Ако е преместена, избери я пак.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Не намери? Опитай само изпълнителя или част от заглавието. В Wishlist приложението повтаря търсенето вместо теб от време на време.
 t-ddb02b96 = Не намери? Опитай само изпълнителя или част от заглавието. В Wishlist приложението повтаря търсенето вместо теб от време на време.
 
-# pt: Não preciso agora
-# tr: Не сега
-t-5a4239ab = Не сега
-
-# pt: Não quero baixar músicas
-# tr: Не искам да сваля песни
-t-6576c4b0 = Не искам да сваля песни
-
 # pt: Não uso celular
 # tr: Не използвам телефон
 t-1ce798cb = Не използвам телефон
-
-# pt: Não uso o Spotify
-# tr: Не ползвам Spotify
-t-340d1b3e = Не ползвам Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Открий пуска откъси от музика, която вече имаш, но почти не слушаш.
@@ -6536,17 +6380,9 @@ t-1d28b035 = Компютърът трябва да е включен, с отв
 # tr: Компютърът търси, изтегля, подрежда и пуска. Телефонът пуска колекцията от компютъра през мрежата и пази песните, които слушаш най-много.
 t-174815b3 = Компютърът търси, изтегля, подрежда и пуска. Телефонът пуска колекцията от компютъра през мрежата и пази песните, които слушаш най-много.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek е изключен. Свържи го, за да можеш да търсиш.
-t-26444cf6 = Soulseek е изключен. Свържи го, за да можеш да търсиш.
-
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek отхвърли входа: {m}
 t-63bb9cac = Soulseek отхвърли входа: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: Файлът пристигна. Провери какво идва и натисни "Към Audiophile".
-t-31904d5d = Файлът пристигна. Провери какво идва и натисни "Към Audiophile".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: Телефонът намира компютъра сам, в каквато и да е мрежа, без отваряне на порт в рутера. Това, което е изтеглено, се пуска дори без мрежа.
@@ -6560,10 +6396,6 @@ t-c4207f0d = Телефонът управлява какво се пуска н
 # tr: Телефонът далеч от дома
 t-fba5769f = Телефонът далеч от дома
 
-# pt: O celular já terminou uma sincronização.
-# tr: Телефонът приключи синхронизация.
-t-5cb4ba1f = Телефонът приключи синхронизация.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: Името на акаунта ти е публично. Другите виждат само музиката, която споделяш, и това, което идва с албумите (текстове, обложки, брошура).
 t-c2d43e1b = Името на акаунта ти е публично. Другите виждат само музиката, която споделяш, и това, което идва с албумите (текстове, обложки, брошура).
@@ -6576,17 +6408,9 @@ t-ec81ed7a = Какво прави Конвейерът
 # tr: Какво са плъгините
 t-5ef8dcf5 = Какво са плъгините
 
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: Това, което донесе от Spotify, вече е тук.
-t-9f543fd6 = Това, което донесе от Spotify, вече е тук.
-
 # pt: O que é o Soulseek
 # tr: Какво е Soulseek
 t-b1149a2f = Какво е Soulseek
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Сървърът прие входа, но не потвърди акаунта: търсенията може да върнат празно.
-t-ff18263a = Сървърът прие входа, но не потвърди акаунта: търсенията може да върнат празно.
 
 # pt: Os botões na barra de baixo
 # tr: Бутоните в долната лента
@@ -6596,21 +6420,9 @@ t-e7fffd3f = Бутоните в долната лента
 # tr: Слушай на телефона без изтегляне
 t-dcb892e7 = Слушай на телефона без изтегляне
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: Сдвоено. Сега, в телефона, докосни Синхронизирай сега.
-t-84c4905a = Сдвоено. Сега, в телефона, докосни Синхронизирай сега.
-
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: Сдвоено. Още няма музика за изпращане: когато се появи, телефонът ще я получи сам при следващото синхронизиране.
-t-41fa01f3 = Сдвоено. Още няма музика за изпращане: когато се появи, телефонът ще я получи сам при следващото синхронизиране.
-
 # pt: Parear o celular
 # tr: Сдвои телефона
 t-562ffa57 = Сдвои телефона
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Питам мрежата: може да отнеме до 30 секунди.
-t-ec4aa2f1 = Питам мрежата: може да отнеме до 30 секунди.
 
 # pt: Playlists, na barra lateral
 # tr: Плейлисти, в страничната лента
@@ -6619,18 +6431,6 @@ t-1c670dc6 = Плейлисти, в страничната лента
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: Затова същото търсене се променя от ден на ден, а изтеглянето може да чака реда си или да спре, ако човекът изключи компютъра си.
 t-c2bc0e3d = Затова същото търсене се променя от ден на ден, а изтеглянето може да чака реда си или да спре, ако човекът изключи компютъра си.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: Първо изберете откъде идва музиката, в стъпка 2.
-t-42bba1ea = Първо изберете откъде идва музиката, в стъпка 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: Първо включи Конвейера: той подрежда какво пристига и го слага в твоята колекция.
-t-1c8d741f = Първо включи Конвейера: той подрежда какво пристига и го слага в твоята колекция.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: Потърсете песен, която харесвате, и свалете някой от резултатите. Нямате идея? Пробвайте The Slip от Nine Inch Nails: самата група пусна албума безплатно.
-t-63dedd6a = Потърсете песен, която харесвате, и свалете някой от резултатите. Нямате идея? Пробвайте The Slip от Nine Inch Nails: самата група пусна албума безплатно.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: Когато двете мрежи не позволяват директна връзка, музиката минава шифрована през релей сървър, до 96 kbps. Изтеглянията тогава чакат директния път.
@@ -6656,21 +6456,17 @@ t-c4768193 = Spotify Connect
 # tr: Това са малки програми, които инсталирате в Настройки › Плъгини. Всяка прави едно нещо: сваля песни, донася текстове, поправя данни или намира линкове.
 t-0944958b = Това са малки програми, които инсталирате в Настройки › Плъгини. Всяка прави едно нещо: сваля песни, донася текстове, поправя данни или намира линкове.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Само за тези, които ползват Soulseek. Ако искате да го ползвате, започнете от стъпка 2.
-t-caa796a4 = Само за тези, които ползват Soulseek. Ако искате да го ползвате, започнете от стъпка 2.
-
 # pt: Tentar agora
 # tr: Опитай сега
 t-66958387 = Опитай сега
 
-# pt: Testar a busca
-# tr: Тествай търсенето
-t-c5070567 = Тествай търсенето
-
 # pt: Tocar agora
 # tr: Пусни сега
 t-b70ab696 = Пусни сега
+
+# pt: Trocar a pasta
+# tr: Смени папката
+t-a02ffebe = Смени папката
 
 # pt: Trocar de conta
 # tr: Смени акаунта
@@ -6684,69 +6480,17 @@ t-371b0bf5 = Устройство иска да се присъедини. Пр�
 # tr: Една заявка спря и има нужда от теб: виж причината в Конвейера.
 t-70106ac6 = Една заявка спря и има нужда от теб: виж причината в Конвейера.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: Един сайт създава файл със списъците ти и приложението го открива само в папката Downloads.
-t-d7a55e28 = Един сайт създава файл със списъците ти и приложението го открива само в папката Downloads.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: Песен, изтеглена от приложението, вече е пусната.
-t-d3ac08c1 = Песен, изтеглена от приложението, вече е пусната.
-
 # pt: Usar o Soulseek
 # tr: Използвай Soulseek
 t-896ebd7e = Използвай Soulseek
-
-# pt: Ver a pasta
-# tr: Виж папката
-t-8ec7aae6 = Виж папката
 
 # pt: Ver na Esteira
 # tr: Виж в Конвейера
 t-62b50240 = Виж в Конвейера
 
-# pt: Ver o que atrapalha
-# tr: Виж какво пречи
-t-bd9292c8 = Виж какво пречи
-
-# pt: Ver o que veio
-# tr: Виж какво дойде
-t-fb52a7d3 = Виж какво дойде
-
 # pt: Ver os aparelhos
 # tr: Виж устройствата
 t-21418bb7 = Виж устройствата
-
-# pt: Você compartilha {a0}.
-# tr: Споделяш {a0}.
-t-8be4fdc3 = Споделяш { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Оставили сте това настрана. Приложението пуска песните, които сложите в папката на колекцията. Ако се предомислите, просто се върнете тук.
-t-5359fd3f = Оставили сте това настрана. Приложението пуска песните, които сложите в папката на колекцията. Ако се предомислите, просто се върнете тук.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: Това остана за по-късно. Когато поискаш, просто се върни тук.
-t-ef6be262 = Това остана за по-късно. Когато поискаш, просто се върни тук.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: Казахте, че засега не ви е нужно. Когато поискате, просто се върнете тук.
-t-f6e64587 = Казахте, че засега не ви е нужно. Когато поискате, просто се върнете тук.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: Казахте, че не използвате телефона с приложението. Ако си промените мнението, просто се върнете тук.
-t-60a0ab40 = Казахте, че не използвате телефона с приложението. Ако си промените мнението, просто се върнете тук.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: Каза, че не го ползваш. Ако си промениш мнението, просто се върни тук.
-t-6eb45c78 = Каза, че не го ползваш. Ако си промениш мнението, просто се върни тук.
-
-# pt: Você já compartilha músicas.
-# tr: Вече споделяш музика.
-t-d8c6ac85 = Вече споделяш музика.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: Вече имате плъгин, който сваля песни. Soulseek е по избор.
-t-b1116115 = Вече имате плъгин, който сваля песни. Soulseek е по избор.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: Мрежа, в която хората разменят собствените си колекции. Няма централен каталог: всеки резултат е файл на чий да е компютър.
@@ -8149,18 +7893,6 @@ t-4fbc898c = Начало
 # tr: Продължи
 t-b9c116de = Продължи
 
-# pt: DESTAQUE · {a0}
-# tr: АКЦЕНТ · {a0}
-t-89f5f1fb = АКЦЕНТ · { $a0 }
-
-# pt: Do seu jeito
-# tr: По ваш вкус
-t-d5bf689e = По ваш вкус
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: Изберете една папка, дори и празна. Audiophile чете музиката в нея, пази там свалените неща, вече подредени, и я споделя в Soulseek. По-късно можете да я смените в Настройки → Колекция.
-t-df1ead2b = Изберете една папка, дори и празна. Audiophile чете музиката в нея, пази там свалените неща, вече подредени, и я споделя в Soulseek. По-късно можете да я смените в Настройки → Колекция.
-
 # pt: IDIOMA
 # tr: ЕЗИК
 t-f14391d6 = ЕЗИК
@@ -8184,18 +7916,6 @@ t-8872148c = Пропусни засега
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: Ако приложението се срине, то може да ми изпрати доклад със стъпките до грешката, без името ти, паролите, файловете ти или това, което пишеш. Идва изключено. Ако можеш да го включиш, това много ми помага: повечето проблеми никога не стигат до мен, защото никой няма време да пише.
 t-2b7cd085 = Ако приложението се срине, то може да ми изпрати доклад със стъпките до грешката, без името ти, паролите, файловете ти или това, което пишеш. Идва изключено. Ако можеш да го включиш, това много ми помага: повечето проблеми никога не стигат до мен, защото никой няма време да пише.
-
-# pt: TEMA
-# tr: ТЕМА
-t-b2226d04 = ТЕМА
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
-t-dd0422d1 = Тема и акцентен цвят. Докато свири песен, цветът идва от корицата; този важи, когато корицата няма цвят. Всичко е в Настройки → Външен вид.
-
-# pt: Trocar a pasta
-# tr: Смени папката
-t-a02ffebe = Смени папката
 
 # pt: Um pedido
 # tr: Молба
@@ -8884,6 +8604,10 @@ t-d71d9096 = Добави папка…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Добавете папката, където е вашата музика; приложението чете таговете и изгражда колекцията
 t-a3775fe0 = Добавете папката, където е вашата музика; приложението чете таговете и изгражда колекцията
+
+# pt: Agora não
+# tr: Не сега
+t-800b43bc = Не сега
 
 # pt: Agora: {nome_atual}
 # tr: Сега: {nome_atual}
@@ -10841,6 +10565,10 @@ t-d5e9b3d5 = Изберете източник · { $a0 }
 # tr: Изборите, карантините и грешките се показват тук.
 t-233ada8c = Изборите, карантините и грешките се показват тук.
 
+# pt: Escolher a pasta da coleção
+# tr: Избор на папка на колекцията
+t-77696d25 = Избор на папка на колекцията
+
 # pt: Escolher coleção
 # tr: Избор на колекция
 t-2cb3e982 = Избор на колекция
@@ -11245,10 +10973,6 @@ t-d28470ae = Всички албуми
 # tr: {a0} звезди или повече
 t-6b21e2df = { $a0 } звезди или повече
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: Мрежата съществува само защото хората споделят, а мнозина позволяват изтегляне само на тези, които също споделят.
-t-66b92f86 = Мрежата съществува само защото хората споделят, а мнозина позволяват изтегляне само на тези, които също споделят.
-
 # pt: Abrir o tutorial
 # tr: Отвори урока
 t-63002950 = Отвори урока
@@ -11257,77 +10981,29 @@ t-63002950 = Отвори урока
 # tr: Подреди
 t-9c3f5cfd = Подреди
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: Така започваш с харесаните песни и плейлистите си, а не от нулата.
-t-14593091 = Така започваш с харесаните песни и плейлистите си, а не от нулата.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: Пет стъпки, изпълнени в истинските екрани. Приложението сама отбелязва какво е сработило.
-t-a5b25764 = Пет стъпки, изпълнени в истинските екрани. Приложението сама отбелязва какво е сработило.
-
-# pt: Começar o tutorial
-# tr: Започни урока
-t-f491ea95 = Започни урока
-
 # pt: Contar
 # tr: Обратна връзка
 t-f5d5f602 = Обратна връзка
-
-# pt: De onde vem a música
-# tr: Откъде идва музиката
-t-c5a7deb9 = Откъде идва музиката
 
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: После е в менюто на профила, най-горе, в Помощ.
 t-5954f869 = После е в менюто на профила, най-горе, в Помощ.
 
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: После опитай да излезеш от Wi-Fi и да пуснеш песен. Резултатът се вижда там, в урока на приложението.
-t-f214ec76 = После опитай да излезеш от Wi-Fi и да пуснеш песен. Резултатът се вижда там, в урока на приложението.
-
 # pt: Dúvidas rápidas
 # tr: Бързи въпроси
 t-61536cb8 = Бързи въпроси
-
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: Мини целия път веднъж, от заявката до пускането, за да видиш как работи.
-t-e98bd049 = Мини целия път веднъж, от заявката до пускането, за да видиш как работи.
 
 # pt: Feito
 # tr: Готово
 t-904f0a12 = Готово
 
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: На телефона докосни която и да е песен: идва от компютъра веднага. В „Изтеглено на телефона“ избираш какво се пази.
-t-8fa95745 = На телефона докосни която и да е песен: идва от компютъра веднага. В „Изтеглено на телефона“ избираш какво се пази.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Не си сдвоил? Остави двете в една Wi-Fi мрежа, с отворено приложение на двете, и генерирай нов код.
 t-f70f89b0 = Не си сдвоил? Остави двете в една Wi-Fi мрежа, с отворено приложение на двете, и генерирай нов код.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: Не мърда? Опитайте друг резултат или другия път: плъгин или Soulseek.
-t-ef213606 = Не мърда? Опитайте друг резултат или другия път: плъгин или Soulseek.
-
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: Приложението сваля по два начина: плъгините, които инсталирате, и Soulseek. Достатъчен е един, а можете да ползвате и двата.
-t-dd46d85f = Приложението сваля по два начина: плъгините, които инсталирате, и Soulseek. Достатъчен е един, а можете да ползвате и двата.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: Приложението не идва с плъгини: инсталирайте само от хора, на които се доверявате. В Soulseek стъпката се маркира, когато някой отговори на търсенето.
-t-785033b2 = Приложението не идва с плъгини: инсталирайте само от хора, на които се доверявате. В Soulseek стъпката се маркира, когато някой отговори на търсенето.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: Файлът не се появи? Пусни го върху екрана на Spotify.
-t-09d90ccc = Файлът не се появи? Пусни го върху екрана на Spotify.
-
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: Телефонът пуска цялата ти колекция, без изтегляне, и пази песните, които слушаш най-много.
 t-5b505ee1 = Телефонът пуска цялата ти колекция, без изтегляне, и пази песните, които слушаш най-много.
-
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: Урокът те води от първото търсене до музиката в телефона.
-t-a5af99fc = Урокът те води от първото търсене до музиката в телефона.
 
 # pt: Passo {a} de {b}
 # tr: Стъпка {a} от {b}
@@ -11336,10 +11012,6 @@ t-ac29b8ed = Стъпка { $a } от { $b }
 # pt: Precisa de atenção
 # tr: Изисква внимание
 t-00d400fa = Изисква внимание
-
-# pt: Primeiro download
-# tr: Първо изтегляне
-t-21e4669c = Първо изтегляне
 
 # pt: Próximo passo
 # tr: Следваща стъпка
@@ -11353,29 +11025,17 @@ t-f7e1d734 = Пропусната
 # tr: Искаш помощ за започване?
 t-79879d6f = Искаш помощ за започване?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: Горещо препоръчвам урока: пет стъпки на истинските екрани, от първото търсене до музиката на телефона. Ако предпочитате да го оставите за по-късно, той е в менюто на профила, най-горе, в Помощ.
-t-17e123bf = Горещо препоръчвам урока: пет стъпки на истинските екрани, от първото търсене до музиката на телефона. Ако предпочитате да го оставите за по-късно, той е в менюто на профила, най-горе, в Помощ.
+# pt: Sua música
+# tr: Вашата музика
+t-c9c4b5b6 = Вашата музика
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Засядаш на някоя стъпка? Кажи къде: помага за оправянето за следващите.
 t-0ddb4146 = Засядаш на някоя стъпка? Кажи къде: помага за оправянето за следващите.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: Голяма папка отнема няколко минути при първото четене. Можеш да продължиш да ползваш приложението.
-t-390e2582 = Голяма папка отнема няколко минути при първото четене. Можеш да продължиш да ползваш приложението.
-
-# pt: Vamos fazer juntos?
-# tr: Да го направим заедно?
-t-7264b6e1 = Да го направим заедно?
-
 # pt: Ver o tutorial
 # tr: Виж урока
 t-b59cca73 = Виж урока
-
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: Направи всичките пет стъпки. Можеш да се върнеш към която и да е, когато поискаш.
-t-08e26c73 = Направи всичките пет стъпки. Можеш да се върнеш към която и да е, когато поискаш.
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Направи {a} от {b} стъпки от урока.
@@ -13349,6 +13009,10 @@ t-7231e56f = Вече изтеглено
 # tr: Вече имам акаунт
 t-bbc5aec0 = Вече имам акаунт
 
+# pt: Lendo as pastas compartilhadas…
+# tr: Четат се споделените папки…
+t-b031d77b = Четат се споделените папки…
+
 # pt: Lendo as pastas…
 # tr: Четат се папките…
 t-8ad66f5f = Четат се папките…
@@ -13513,6 +13177,10 @@ t-d89ef59b = Иска се профилът…
 # tr: Поискай списъка и профила отново
 t-2fc6573c = Поискай списъка и профила отново
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Питам мрежата: може да отнеме до 30 секунди.
+t-ec4aa2f1 = Питам мрежата: може да отнеме до 30 секунди.
+
 # pt: Perguntando à rede…
 # tr: Пита се мрежата…
 t-72954b01 = Пита се мрежата…
@@ -13612,6 +13280,10 @@ t-2c7a0662 = Опитайте с друго име на файл или потр
 # pt: Testar
 # tr: Тествай
 t-282d443a = Тествай
+
+# pt: Testar a busca
+# tr: Тествай търсенето
+t-c5070567 = Тествай търсенето
 
 # pt: Testar a porta
 # tr: Тествай порта
@@ -16260,6 +15932,10 @@ t-444024d0 = Потребителското име е до 30 букви, без
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Какво да се търси винаги (напр. miles davis kind of blue)
 t-6d21d0a7 = Какво да се търси винаги (напр. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Сървърът прие входа, но не потвърди акаунта: търсенията може да върнат празно.
+t-ff18263a = Сървърът прие входа, но не потвърди акаунта: търсенията може да върнат празно.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Сървърът не потвърди акаунта {usuario}: излез и влез отново, или избери друго име

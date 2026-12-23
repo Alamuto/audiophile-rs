@@ -840,9 +840,9 @@ t-3af782af = הגישה אושרה
 # tr: הגישה אושרה · {n} רצועות
 t-3ced99fa = הגישה אושרה · { $n } רצועות
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: ממליצים בחום על המדריך: הוא מחבר את הטלפון הזה למחשב ומביא את השיר הראשון. אם תעדיף לעשות את זה אחר כך, הוא יישאר תחת את/ה › מדריך.
-t-417db0fb = ממליצים בחום על המדריך: הוא מחבר את הטלפון הזה למחשב ומביא את השיר הראשון. אם תעדיף לעשות את זה אחר כך, הוא יישאר תחת את/ה › מדריך.
+# pt: Ler o QR do PC
+# tr: סריקת קוד ה-QR של המחשב
+t-0cce3bfe = סריקת קוד ה-QR של המחשב
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile משמיע את הקבצים שבמכשיר, באיכות המקורית, בלי פרסומות ובלי אינטרנט. תנו לו לקרוא את תיקיית המוזיקה.
@@ -855,10 +855,6 @@ t-7c285f4d = אישור גישה
 # pt: Seguir
 # tr: הבא
 t-50e20016 = הבא
-
-# pt: Sua música
-# tr: המוזיקה שלך
-t-c9c4b5b6 = המוזיקה שלך
 
 # pt: Tem o Audiophile no PC?
 # tr: יש לך Audiophile במחשב?
@@ -2304,10 +2300,6 @@ t-cb6c309d = Audiophile נבנה על ידי אדם אחד בזמנו הפנוי
 # tr: רק זה, ולא שום דבר אחר, יוצא מהטלפון. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > באים במקום שמות, קבצים וכתובות.
 t-b7c4b3a0 = רק זה, ולא שום דבר אחר, יוצא מהטלפון. זה נשלח לתיבה פרטית שרק המפתח קורא. הקודים בין < > באים במקום שמות, קבצים וכתובות.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: אוסף המחשב מתנגן גם הרחק מהבית, קל יותר לחיסכון בנתונים. הבדיקה הזו בודקת אם המחשב עונה דרך נתוני סלולר.
-t-42ac0e04 = אוסף המחשב מתנגן גם הרחק מהבית, קל יותר לחיסכון בנתונים. הבדיקה הזו בודקת אם המחשב עונה דרך נתוני סלולר.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: כל אוסף המחשב מופיע כאן ומתנגן מיד, בלי להוריד קודם.
 t-31172c2b = כל אוסף המחשב מופיע כאן ומתנגן מיד, בלי להוריד קודם.
@@ -2344,10 +2336,6 @@ t-8f5cad10 = פתח את הספרייה
 # tr: פתיחת המחשב
 t-38bfb2c3 = פתיחת המחשב
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון ומתנגנים גם בלי אינטרנט. אפשר לשנות את הכמות, להוסיף אמנים, אלבומים ורשימות השמעה, ולהגדיר מגבלת מקום.
-t-c7579176 = ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון ומתנגנים גם בלי אינטרנט. אפשר לשנות את הכמות, להוסיף אמנים, אלבומים ורשימות השמעה, ולהגדיר מגבלת מקום.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון, באיכות טובה, ומתנגנים גם במטוס. “הורד לטלפון”, בתפריט של אלבום או שיר, שומר עוד.
 t-b24c635f = ה-200 הנשמעים ביותר ו“האהובות” נשמרים בטלפון, באיכות טובה, ומתנגנים גם במטוס. “הורד לטלפון”, בתפריט של אלבום או שיר, שומר עוד.
@@ -2356,33 +2344,9 @@ t-b24c635f = ה-200 הנשמעים ביותר ו“האהובות” נשמרי�
 # tr: מתקשר למחשב…
 t-7aa4443c = מתקשר למחשב…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: כבה את ה-Wi-Fi של הטלפון לדקה כדי לבדוק.
-t-957f9137 = כבה את ה-Wi-Fi של הטלפון לדקה כדי לבדוק.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: מהצימוד ועד שהמוזיקה מתנגנת כאן. האפליקציה מסמנת לבד מה הצליח.
-t-4a26d2ba = מהצימוד ועד שהמוזיקה מתנגנת כאן. האפליקציה מסמנת לבד מה הצליח.
-
-# pt: Escolher o que fica baixado
-# tr: בחר מה נשאר מורד
-t-ac913cbf = בחר מה נשאר מורד
-
-# pt: Escolher o que vem
-# tr: בחירה מה יגיע
-t-ee8f303c = בחירה מה יגיע
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: הטלפון הזה מקבל רק מה שבחרת.
-t-8863374c = הטלפון הזה מקבל רק מה שבחרת.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: עדיין צריך לאשר את הטלפון הזה במחשב: פתח שם מכשירים.
 t-66eff14a = עדיין צריך לאשר את הטלפון הזה במחשב: פתח שם מכשירים.
-
-# pt: Fica baixado: {escolha}.
-# tr: נשאר מורד: {escolha}.
-t-72919745 = נשאר מורד: { $escolha }.
 
 # pt: Fica para depois
 # tr: אחר כך
@@ -2395,10 +2359,6 @@ t-69713e2b = זה ממתין עד שיהיה במחשב מוזיקה: היא ת�
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: זה יישאר לזמן שבו למחשב יהיה מוזיקה: היא תגיע לבד בסנכרון הבא.
 t-fc329adb = זה יישאר לזמן שבו למחשב יהיה מוזיקה: היא תגיע לבד בסנכרון הבא.
-
-# pt: Ler o QR do PC
-# tr: סריקת קוד ה-QR של המחשב
-t-0cce3bfe = סריקת קוד ה-QR של המחשב
 
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: במחשב, פתח מכשירים. אחר כך סרוק מכאן את הקוד שמופיע שם.
@@ -2420,10 +2380,6 @@ t-2a366391 = למחשב עדיין אין מוזיקה לשלוח, וזה בסד
 # tr: במחשב עוד אין מוזיקה, וזה בסדר: כשיגיע לשם משהו, הוא יופיע כאן לבד.
 t-4326db99 = במחשב עוד אין מוזיקה, וזה בסדר: כשיגיע לשם משהו, הוא יופיע כאן לבד.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: המחשב כבר ענה דרך נתונים ניידים.
-t-6f5c28c0 = המחשב כבר ענה דרך נתונים ניידים.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: המחשב לא ענה ברשת הזו. בדוק שהוא דלוק עם Audiophile פתוח, ונסה שוב בעוד רגע.
 t-3268b057 = המחשב לא ענה ברשת הזו. בדוק שהוא דלוק עם Audiophile פתוח, ונסה שוב בעוד רגע.
@@ -2431,10 +2387,6 @@ t-3268b057 = המחשב לא ענה ברשת הזו. בדוק שהוא דלוק 
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: המחשב ביטל את הגישה של הטלפון הזה. שכחו את המחשב ובצעו צימוד מחדש.
 t-1f74c3f0 = המחשב ביטל את הגישה של הטלפון הזה. שכחו את המחשב ובצעו צימוד מחדש.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: מה שכבר בטלפון מתנגן בכל מקום. הבדיקה הזו מיועדת לבקש ולקבל מוזיקה מחוץ לבית.
-t-7f658399 = מה שכבר בטלפון מתנגן בכל מקום. הבדיקה הזו מיועדת לבקש ולקבל מוזיקה מחוץ לבית.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: המדריך מחבר את הטלפון הזה למחשב שלך ומביא את השיר הראשון. אחר כך הוא נשאר תחת את/ה › מדריך.
@@ -2456,10 +2408,6 @@ t-88e3b70d = קודם צמד את הטלפון למחשב.
 # tr: קבלת השיר הראשון
 t-7418562b = קבלת השיר הראשון
 
-# pt: Se quiser
-# tr: אם תרצה
-t-5f2f739e = אם תרצה
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: הטלפון שלך כבר מקבל מוזיקה מהמחשב. אפשר לחזור לכל שלב מתי שתרצה.
 t-a7e32aa3 = הטלפון שלך כבר מקבל מוזיקה מהמחשב. אפשר לחזור לכל שלב מתי שתרצה.
@@ -2468,10 +2416,6 @@ t-a7e32aa3 = הטלפון שלך כבר מקבל מוזיקה מהמחשב. אפ
 # tr: סנכרון עכשיו
 t-6f06ac6d = סנכרון עכשיו
 
-# pt: Testar agora
-# tr: בדיקה עכשיו
-t-354c3a36 = בדיקה עכשיו
-
 # pt: Tocar uma música do PC
 # tr: השמעת שיר מהמחשב
 t-3082b09f = השמעת שיר מהמחשב
@@ -2479,18 +2423,6 @@ t-3082b09f = השמעת שיר מהמחשב
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: הקש על סנכרן עכשיו והשאר את האפליקציה פתוחה בפעם הראשונה.
 t-c2534085 = הקש על סנכרן עכשיו והשאר את האפליקציה פתוחה בפעם הראשונה.
-
-# pt: Usar fora de casa
-# tr: שימוש מחוץ לבית
-t-daef7eb1 = שימוש מחוץ לבית
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: הכול מגיע, עד שתבחר. אפשר לקבל רק כמה אמנים, אלבומים או פלייליסטים ולחסוך מקום.
-t-2b19231b = הכול מגיע, עד שתבחר. אפשר לקבל רק כמה אמנים, אלבומים או פלייליסטים ולחסוך מקום.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: אתה על נתונים ניידים. הבדיקה צורכת כמעט כלום.
-t-ca55f168 = אתה על נתונים ניידים. הבדיקה צורכת כמעט כלום.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: המחשב הוא שמוצא, מוריד ושומר את המוזיקה. הטלפון מבקש ומאזין דרכו.
@@ -6288,34 +6220,6 @@ t-855da0be = "השלמת הדיסקוגרפיה" בתפריט של אמן מצי
 # tr: כל אוסף המחשב מופיע בטלפון ומתנגן מיד, בלי הורדה קודם. בבית מגיע הקובץ המקורי; מחוץ לבית, גרסה קלה.
 t-5d2e827c = כל אוסף המחשב מופיע בטלפון ומתנגן מיד, בלי הורדה קודם. בבית מגיע הקובץ המקורי; מחוץ לבית, גרסה קלה.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: החשבון נכנס, אבל אף אחד לא ענה לחיפוש הבדיקה. בדוק מה עלול להפריע.
-t-5a5f65a9 = החשבון נכנס, אבל אף אחד לא ענה לחיפוש הבדיקה. בדוק מה עלול להפריע.
-
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: החשבון נכנס. נשאר לבדוק אם הרשת עונה לחיפושים.
-t-9b73f133 = החשבון נכנס. נשאר לבדוק אם הרשת עונה לחיפושים.
-
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: החשבון נשמר. נשאר להתחבר ולבדוק אם הרשת עונה.
-t-d5f93e74 = החשבון נשמר. נשאר להתחבר ולבדוק אם הרשת עונה.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: התיקייה נבחרה. נשאר לאפליקציה לקרוא את הקבצים שבה.
-t-05cfb0bc = התיקייה נבחרה. נשאר לאפליקציה לקרוא את הקבצים שבה.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: התיקייה ריקה לעת עתה, וזה בסדר: כל מה שתוריד ייכנס אליה ויהיה משותף. ב-Soulseek כל אחד משתף את מה שיש לו.
-t-af995304 = התיקייה ריקה לעת עתה, וזה בסדר: כל מה שתוריד ייכנס אליה ויהיה משותף. ב-Soulseek כל אחד משתף את מה שיש לו.
-
-# pt: A rede respondeu às suas buscas.
-# tr: הרשת ענתה לחיפושים שלך.
-t-5d84ee08 = הרשת ענתה לחיפושים שלך.
-
-# pt: Agora não
-# tr: לא עכשיו
-t-800b43bc = לא עכשיו
-
 # pt: Amei, na sua biblioteca
 # tr: אהבתי, בספרייה שלך
 t-5f646ea1 = אהבתי, בספרייה שלך
@@ -6340,17 +6244,9 @@ t-44127798 = הורדת האפליקציה
 # tr: קבל הצעה
 t-1c12756c = קבל הצעה
 
-# pt: Buscar outra
-# tr: חפש אחר
-t-336b51d0 = חפש אחר
-
 # pt: Buscar uma música
 # tr: חפש שיר
 t-f482b982 = חפש שיר
-
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: הגיע! פס הייצור ממתין כ-2 דקות, למקרה שיגיע עוד מאותה תיקייה, ואז מסדר הכול.
-t-0b7338bd = הגיע! פס הייצור ממתין כ-2 דקות, למקרה שיגיע עוד מאותה תיקייה, ואז מסדר הכול.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: הגיע. פס הייצור מסדר אותו.
@@ -6416,33 +6312,13 @@ t-f9775371 = היא מחפשת את מה שביקשת (אתר הקישור, תו
 # tr: ב“אבחון החיבור”, בטלפון, רואים מאיזה נתיב מגיעה המוזיקה וכמה נתונים נוצלו החודש.
 t-80dfac8e = ב“אבחון החיבור”, בטלפון, רואים מאיזה נתיב מגיעה המוזיקה וכמה נתונים נוצלו החודש.
 
-# pt: Entrando na rede…
-# tr: מתחבר לרשת…
-t-bfeeed51 = מתחבר לרשת…
-
 # pt: Equalizador
 # tr: אקולייזר
 t-cfd3613c = אקולייזר
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת מעצמה, ואחרים רואים רק את המוזיקה ואת מה שמצורף לאלבומים (מילים, עטיפות, חוברת).
-t-e307120a = בחר את תיקיית האוסף, גם אם היא ריקה: היא משותפת מעצמה, ואחרים רואים רק את המוזיקה ואת מה שמצורף לאלבומים (מילים, עטיפות, חוברת).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: בחר מאיפה להתחיל. תוסף הוא קובץ שמתקינים בהגדרות; Soulseek מבקש רק שם וסיסמה.
-t-48deb86a = בחר מאיפה להתחיל. תוסף הוא קובץ שמתקינים בהגדרות; Soulseek מבקש רק שם וסיסמה.
-
-# pt: Escolher a pasta da coleção
-# tr: בחירת תיקיית האוסף
-t-77696d25 = בחירת תיקיית האוסף
-
 # pt: Escolher outra
 # tr: בחר אחרת
 t-796759a5 = בחר אחרת
-
-# pt: Escolher uma pasta
-# tr: בחר תיקייה
-t-32d290e2 = בחר תיקייה
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: סטטיסטיקה: סמל העמודות בחלק העליון של החלון
@@ -6456,14 +6332,6 @@ t-d830bd91 = FLAC שומר את כל הצליל ותופס יותר מקום. MP
 # tr: התקן תוסף
 t-8cb7d3d2 = התקן תוסף
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: זה כבר באוסף שלך. האזן: השלב מסומן באמצע השיר.
-t-ce95f941 = זה כבר באוסף שלך. האזן: השלב מסומן באמצע השיר.
-
-# pt: Lendo as pastas compartilhadas…
-# tr: קורא את התיקיות המשותפות…
-t-b031d77b = קורא את התיקיות המשותפות…
-
 # pt: Ler de novo
 # tr: קריאה מחדש
 t-2e9317c5 = קריאה מחדש
@@ -6475,10 +6343,6 @@ t-32b0f706 = מילים ותור
 # pt: Ligar a Esteira
 # tr: הפעל את פס הייצור
 t-da75ad7c = הפעל את פס הייצור
-
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: שולח לטלפון: {la} מתוך {vao} שירים.
-t-3ef37cb5 = שולח לטלפון: { $la } מתוך { $vao } שירים.
 
 # pt: Modo offline
 # tr: מצב לא מקוון
@@ -6492,37 +6356,17 @@ t-87d6fec9 = שירים אהובים
 # tr: ב-Spotify המוזיקה נמצאת בשרתים שלהם. כאן היא שלך: קבצים במחשב שלך.
 t-fcd2c529 = ב-Spotify המוזיקה נמצאת בשרתים שלהם. כאן היא שלך: קבצים במחשב שלך.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: בטלפון אנדרואיד, פתח את github.com/Alamuto/audiophile-releases, הורד את קובץ ה-.apk והתקן אותו. אחר כך, באפליקציה, הקש על צימוד וכוון את המצלמה אל הקוד שמוצג כאן.
-t-12b8a942 = בטלפון אנדרואיד, פתח את github.com/Alamuto/audiophile-releases, הורד את קובץ ה-.apk והתקן אותו. אחר כך, באפליקציה, הקש על צימוד וכוון את המצלמה אל הקוד שמוצג כאן.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: בסוף הוא מכין את העותק שהולך לטלפון. אם הוא צריך אותך, הבקשה מופיעה תחת "ממתין לך".
 t-b6925e21 = בסוף הוא מכין את העותק שהולך לטלפון. אם הוא צריך אותך, הבקשה מופיעה תחת "ממתין לך".
-
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: לא מצאתי את התיקייה {p}. אם היא נמצאת בכונן USB או בדיסק חיצוני, חבר אותו וסרוק שוב. אם היא הועברה, בחר אותה מחדש.
-t-c3603a1c = לא מצאתי את התיקייה { $p }. אם היא נמצאת בכונן USB או בדיסק חיצוני, חבר אותו וסרוק שוב. אם היא הועברה, בחר אותה מחדש.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: לא נמצא? נסה רק את האמן, או חלק מהכותרת. ברשימת Wishlist האפליקציה חוזרת על החיפוש בשבילך מדי פעם.
 t-ddb02b96 = לא נמצא? נסה רק את האמן, או חלק מהכותרת. ברשימת Wishlist האפליקציה חוזרת על החיפוש בשבילך מדי פעם.
 
-# pt: Não preciso agora
-# tr: לא עכשיו
-t-5a4239ab = לא עכשיו
-
-# pt: Não quero baixar músicas
-# tr: אני לא רוצה להוריד שירים
-t-6576c4b0 = אני לא רוצה להוריד שירים
-
 # pt: Não uso celular
 # tr: אני לא משתמש בטלפון
 t-1ce798cb = אני לא משתמש בטלפון
-
-# pt: Não uso o Spotify
-# tr: אני לא משתמש ב-Spotify
-t-340d1b3e = אני לא משתמש ב-Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: גילוי מנגן קטעים ממוזיקה שכבר יש לך וכמעט לא שמעת.
@@ -6536,17 +6380,9 @@ t-1d28b035 = המחשב צריך להיות דולק ו-Audiophile פתוח. כ�
 # tr: המחשב מוצא, מוריד, מסדר ומשמיע. הטלפון מנגן את אוסף המחשב דרך הרשת ושומר את השירים שאתה שומע הכי הרבה.
 t-174815b3 = המחשב מוצא, מוריד, מסדר ומשמיע. הטלפון מנגן את אוסף המחשב דרך הרשת ושומר את השירים שאתה שומע הכי הרבה.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek מנותק. התחבר כדי שתוכל לחפש.
-t-26444cf6 = Soulseek מנותק. התחבר כדי שתוכל לחפש.
-
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek דחה את הכניסה: {m}
 t-63bb9cac = Soulseek דחה את הכניסה: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: הקובץ הגיע. בדוק מה מגיע ולחץ על "הבא ל-Audiophile".
-t-31904d5d = הקובץ הגיע. בדוק מה מגיע ולחץ על "הבא ל-Audiophile".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: הטלפון מוצא את המחשב לבד, בכל רשת, בלי לפתוח פורט בנתב. מה שהורד מתנגן גם בלי רשת.
@@ -6560,10 +6396,6 @@ t-c4207f0d = הטלפון שולט במה שמתנגן במחשב
 # tr: הטלפון מחוץ לבית
 t-fba5769f = הטלפון מחוץ לבית
 
-# pt: O celular já terminou uma sincronização.
-# tr: הטלפון סיים סנכרון.
-t-5cb4ba1f = הטלפון סיים סנכרון.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: שם החשבון שלך ציבורי. אחרים רואים רק את המוזיקה ששיתפת ואת מה שמלווה את האלבומים (מילים, עטיפות, חוברת).
 t-c2d43e1b = שם החשבון שלך ציבורי. אחרים רואים רק את המוזיקה ששיתפת ואת מה שמלווה את האלבומים (מילים, עטיפות, חוברת).
@@ -6576,17 +6408,9 @@ t-ec81ed7a = מה עושה פס הייצור
 # tr: מה הם תוספים
 t-5ef8dcf5 = מה הם תוספים
 
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: מה שהבאת מ-Spotify כבר כאן.
-t-9f543fd6 = מה שהבאת מ-Spotify כבר כאן.
-
 # pt: O que é o Soulseek
 # tr: מה זה Soulseek
 t-b1149a2f = מה זה Soulseek
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: השרת קיבל את הקלט, אך לא אישר את החשבון: חיפושים עשויים לחזור ריקים.
-t-ff18263a = השרת קיבל את הקלט, אך לא אישר את החשבון: חיפושים עשויים לחזור ריקים.
 
 # pt: Os botões na barra de baixo
 # tr: הכפתורים בשורה התחתונה
@@ -6596,21 +6420,9 @@ t-e7fffd3f = הכפתורים בשורה התחתונה
 # tr: האזנה בטלפון בלי הורדה
 t-dcb892e7 = האזנה בטלפון בלי הורדה
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
-t-84c4905a = מצומד. עכשיו, בטלפון, הקש על סנכרן עכשיו.
-
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: מותאם. עדיין אין מוזיקה לשלוח: כשתגיע מוזיקה, הטלפון יקבל אותה לבד בסנכרון הבא.
-t-41fa01f3 = מותאם. עדיין אין מוזיקה לשלוח: כשתגיע מוזיקה, הטלפון יקבל אותה לבד בסנכרון הבא.
-
 # pt: Parear o celular
 # tr: צימוד הטלפון
 t-562ffa57 = צימוד הטלפון
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: שואלים את הרשת: זה עשוי לקחת עד 30 שניות.
-t-ec4aa2f1 = שואלים את הרשת: זה עשוי לקחת עד 30 שניות.
 
 # pt: Playlists, na barra lateral
 # tr: פלייליסטים, בסרגל הצד
@@ -6619,18 +6431,6 @@ t-1c670dc6 = פלייליסטים, בסרגל הצד
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: לכן אותו חיפוש משתנה מיום ליום, והורדה עשויה לחכות לתורה או להיעצר אם האדם מכבה את המחשב שלו.
 t-c2bc0e3d = לכן אותו חיפוש משתנה מיום ליום, והורדה עשויה לחכות לתורה או להיעצר אם האדם מכבה את המחשב שלו.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: קודם בחר מאיפה המוזיקה מגיעה, בשלב 2.
-t-42bba1ea = קודם בחר מאיפה המוזיקה מגיעה, בשלב 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: הדלק קודם את פס הייצור: הוא מסדר את מה שמגיע ומכניס אותו לאוסף שלך.
-t-1c8d741f = הדלק קודם את פס הייצור: הוא מסדר את מה שמגיע ומכניס אותו לאוסף שלך.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: חפש שיר שאתה אוהב והורד אחת מהתוצאות. אין לך רעיון? נסה את The Slip של Nine Inch Nails: הלהקה עצמה שחררה את האלבום בחינם.
-t-63dedd6a = חפש שיר שאתה אוהב והורד אחת מהתוצאות. אין לך רעיון? נסה את The Slip של Nine Inch Nails: הלהקה עצמה שחררה את האלבום בחינם.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: כששתי הרשתות לא מאפשרות חיבור ישיר, המוזיקה עוברת מוצפנת דרך שרת relay, עד 96 kbps. אז המורדים ממתינים לנתיב הישיר.
@@ -6656,21 +6456,17 @@ t-c4768193 = Spotify Connect
 # tr: תוכניות קטנות שמתקינים בהגדרות › תוספים. כל אחת עושה דבר אחד: מורידה שירים, מביאה מילים, מתקנת פרטים או מוצאת קישורים.
 t-0944958b = תוכניות קטנות שמתקינים בהגדרות › תוספים. כל אחת עושה דבר אחד: מורידה שירים, מביאה מילים, מתקנת פרטים או מוצאת קישורים.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: רק למי שמשתמש ב-Soulseek. אם תרצה להשתמש בו, התחל משלב 2.
-t-caa796a4 = רק למי שמשתמש ב-Soulseek. אם תרצה להשתמש בו, התחל משלב 2.
-
 # pt: Tentar agora
 # tr: נסה עכשיו
 t-66958387 = נסה עכשיו
 
-# pt: Testar a busca
-# tr: בדיקת חיפוש
-t-c5070567 = בדיקת חיפוש
-
 # pt: Tocar agora
 # tr: נגן עכשיו
 t-b70ab696 = נגן עכשיו
+
+# pt: Trocar a pasta
+# tr: החלף תיקייה
+t-a02ffebe = החלף תיקייה
 
 # pt: Trocar de conta
 # tr: החלף חשבון
@@ -6684,69 +6480,17 @@ t-371b0bf5 = מכשיר מבקש להצטרף. בדוק את השם ואשר.
 # tr: בקשה נעצרה וצריכה אותך: ראה את הסיבה בפס הייצור.
 t-70106ac6 = בקשה נעצרה וצריכה אותך: ראה את הסיבה בפס הייצור.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: אתר יוצר קובץ עם הרשימות שלך, והאפליקציה מוצאת אותו לבד בתיקיית ההורדות.
-t-d7a55e28 = אתר יוצר קובץ עם הרשימות שלך, והאפליקציה מוצאת אותו לבד בתיקיית ההורדות.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: שיר שהורד באפליקציה כבר התנגן.
-t-d3ac08c1 = שיר שהורד באפליקציה כבר התנגן.
-
 # pt: Usar o Soulseek
 # tr: שימוש ב-Soulseek
 t-896ebd7e = שימוש ב-Soulseek
-
-# pt: Ver a pasta
-# tr: הצג את התיקייה
-t-8ec7aae6 = הצג את התיקייה
 
 # pt: Ver na Esteira
 # tr: הצג בפס הייצור
 t-62b50240 = הצג בפס הייצור
 
-# pt: Ver o que atrapalha
-# tr: הצג מה מפריע
-t-bd9292c8 = הצג מה מפריע
-
-# pt: Ver o que veio
-# tr: הצג מה הגיע
-t-fb52a7d3 = הצג מה הגיע
-
 # pt: Ver os aparelhos
 # tr: הצג את המכשירים
 t-21418bb7 = הצג את המכשירים
-
-# pt: Você compartilha {a0}.
-# tr: אתה משתף את {a0}.
-t-8be4fdc3 = אתה משתף את { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: השארת את זה בצד. האפליקציה מנגנת את השירים שתשים בתיקיית האוסף. אם תשנה את דעתך, פשוט חזור לכאן.
-t-5359fd3f = השארת את זה בצד. האפליקציה מנגנת את השירים שתשים בתיקיית האוסף. אם תשנה את דעתך, פשוט חזור לכאן.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: השארת את זה לאחר כך. כשתרצה, פשוט חזור לכאן.
-t-ef6be262 = השארת את זה לאחר כך. כשתרצה, פשוט חזור לכאן.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: אמרת שאתה לא צריך את זה עכשיו. כשתרצה, פשוט חזור לכאן.
-t-f6e64587 = אמרת שאתה לא צריך את זה עכשיו. כשתרצה, פשוט חזור לכאן.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: אמרת שאתה לא משתמש בטלפון עם האפליקציה. אם תשנה את דעתך, פשוט חזור לכאן.
-t-60a0ab40 = אמרת שאתה לא משתמש בטלפון עם האפליקציה. אם תשנה את דעתך, פשוט חזור לכאן.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: אמרת שאתה לא משתמש בזה. אם תשנה את דעתך, פשוט חזור לכאן.
-t-6eb45c78 = אמרת שאתה לא משתמש בזה. אם תשנה את דעתך, פשוט חזור לכאן.
-
-# pt: Você já compartilha músicas.
-# tr: אתה כבר משתף מוזיקה.
-t-d8c6ac85 = אתה כבר משתף מוזיקה.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: כבר יש לך תוסף שמוריד שירים. Soulseek הוא אופציונלי.
-t-b1116115 = כבר יש לך תוסף שמוריד שירים. Soulseek הוא אופציונלי.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: זו רשת שבה אנשים מחליפים את האוספים שלהם. אין קטלוג מרכזי: כל תוצאה היא קובץ במחשב של מישהו.
@@ -8149,18 +7893,6 @@ t-4fbc898c = בואו נתחיל
 # tr: המשך
 t-b9c116de = המשך
 
-# pt: DESTAQUE · {a0}
-# tr: צבע בולט · {a0}
-t-89f5f1fb = צבע בולט · { $a0 }
-
-# pt: Do seu jeito
-# tr: בדרך שלכם
-t-d5bf689e = בדרך שלכם
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: בחר תיקייה אחת בלבד, גם אם היא ריקה. Audiophile קורא את המוזיקה שבה, שומר בה את מה שתוריד כבר מסודר, ומשתף אותה ב-Soulseek. אפשר לשנות אותה אחר כך בהגדרות ← אוסף.
-t-df1ead2b = בחר תיקייה אחת בלבד, גם אם היא ריקה. Audiophile קורא את המוזיקה שבה, שומר בה את מה שתוריד כבר מסודר, ומשתף אותה ב-Soulseek. אפשר לשנות אותה אחר כך בהגדרות ← אוסף.
-
 # pt: IDIOMA
 # tr: שפה
 t-f14391d6 = שפה
@@ -8184,18 +7916,6 @@ t-8872148c = לדלג בינתיים
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: אם האפליקציה קורסת, היא יכולה לשלוח לי דיווח עם הצעדים עד השגיאה, בלי השם, הסיסמאות, הקבצים או מה שהקלדת. זה מגיע כבוי. אם אפשר להפעיל, זה עוזר מאוד: רוב הבעיות אף פעם לא מגיעות אליי, כי אף אחד לא מוצא זמן לכתוב.
 t-2b7cd085 = אם האפליקציה קורסת, היא יכולה לשלוח לי דיווח עם הצעדים עד השגיאה, בלי השם, הסיסמאות, הקבצים או מה שהקלדת. זה מגיע כבוי. אם אפשר להפעיל, זה עוזר מאוד: רוב הבעיות אף פעם לא מגיעות אליי, כי אף אחד לא מוצא זמן לכתוב.
-
-# pt: TEMA
-# tr: ערכת נושא
-t-b2226d04 = ערכת נושא
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
-t-dd0422d1 = ערכת נושא וצבע בולט. כששיר מתנגן, הצבע נלקח מהעטיפה; זה תקף כשלעטיפה אין צבע. הכול נמצא בהגדרות ← מראה.
-
-# pt: Trocar a pasta
-# tr: החלף תיקייה
-t-a02ffebe = החלף תיקייה
 
 # pt: Um pedido
 # tr: בקשה
@@ -8884,6 +8604,10 @@ t-d71d9096 = הוספת תיקייה…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: הוסיפו את התיקייה שבה נמצאת המוזיקה שלכם; האפליקציה קוראת את התגיות ובונה את האוסף
 t-a3775fe0 = הוסיפו את התיקייה שבה נמצאת המוזיקה שלכם; האפליקציה קוראת את התגיות ובונה את האוסף
+
+# pt: Agora não
+# tr: לא עכשיו
+t-800b43bc = לא עכשיו
 
 # pt: Agora: {nome_atual}
 # tr: כעת: {nome_atual}
@@ -10841,6 +10565,10 @@ t-d5e9b3d5 = בחירת מקור · { $a0 }
 # tr: בחירות, הסגרים ושגיאות מופיעים כאן.
 t-233ada8c = בחירות, הסגרים ושגיאות מופיעים כאן.
 
+# pt: Escolher a pasta da coleção
+# tr: בחירת תיקיית האוסף
+t-77696d25 = בחירת תיקיית האוסף
+
 # pt: Escolher coleção
 # tr: בחירת אוסף
 t-2cb3e982 = בחירת אוסף
@@ -11245,10 +10973,6 @@ t-d28470ae = כל האלבומים
 # tr: {a0} כוכבים או יותר
 t-6b21e2df = { $a0 } כוכבים או יותר
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: הרשת קיימת רק כי אנשים משתפים, והרבה אנשים מורידים רק ממי ששיתף גם הוא.
-t-66b92f86 = הרשת קיימת רק כי אנשים משתפים, והרבה אנשים מורידים רק ממי ששיתף גם הוא.
-
 # pt: Abrir o tutorial
 # tr: פתח את המדריך
 t-63002950 = פתח את המדריך
@@ -11257,77 +10981,29 @@ t-63002950 = פתח את המדריך
 # tr: סדר
 t-9c3f5cfd = סדר
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: ככה מתחילים עם האהובים והפלייליסטים שלך, ולא מאפס.
-t-14593091 = ככה מתחילים עם האהובים והפלייליסטים שלך, ולא מאפס.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: חמישה שלבים, שנעשים במסכים האמיתיים. האפליקציה מסמנת לבד מה הצליח.
-t-a5b25764 = חמישה שלבים, שנעשים במסכים האמיתיים. האפליקציה מסמנת לבד מה הצליח.
-
-# pt: Começar o tutorial
-# tr: התחל את המדריך
-t-f491ea95 = התחל את המדריך
-
 # pt: Contar
 # tr: משוב
 t-f5d5f602 = משוב
-
-# pt: De onde vem a música
-# tr: מאיפה המוזיקה מגיעה
-t-c5a7deb9 = מאיפה המוזיקה מגיעה
 
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: אחר כך הוא נמצא בתפריט הפרופיל, למעלה, תחת עזרה.
 t-5954f869 = אחר כך הוא נמצא בתפריט הפרופיל, למעלה, תחת עזרה.
 
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: אחר כך נסה לצאת מ-Wi-Fi ולנגן שיר. התוצאה מופיעה שם, במדריך של האפליקציה.
-t-f214ec76 = אחר כך נסה לצאת מ-Wi-Fi ולנגן שיר. התוצאה מופיעה שם, במדריך של האפליקציה.
-
 # pt: Dúvidas rápidas
 # tr: שאלות מהירות
 t-61536cb8 = שאלות מהירות
-
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: עבור את כל הדרך פעם אחת, מהבקשה עד ההשמעה, כדי לראות איך זה עובד.
-t-e98bd049 = עבור את כל הדרך פעם אחת, מהבקשה עד ההשמעה, כדי לראות איך זה עובד.
 
 # pt: Feito
 # tr: בוצע
 t-904f0a12 = בוצע
 
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: בטלפון לחץ על כל שיר: הוא מגיע מהמחשב מיד. ב“הורד לטלפון” בוחרים מה נשמר.
-t-8fa95745 = בטלפון לחץ על כל שיר: הוא מגיע מהמחשב מיד. ב“הורד לטלפון” בוחרים מה נשמר.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
 t-f70f89b0 = לא צימדת? השאר את שניהם באותה רשת Wi-Fi, עם האפליקציה פתוחה בשניהם, וצור קוד חדש.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: לא זז? נסה תוצאה אחרת, או את הדרך האחרת: תוסף או Soulseek.
-t-ef213606 = לא זז? נסה תוצאה אחרת, או את הדרך האחרת: תוסף או Soulseek.
-
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: האפליקציה מורידה בשתי דרכים: התוספים שתתקין ו-Soulseek. מספיקה אחת, ואפשר להשתמש בשתיהן.
-t-dd46d85f = האפליקציה מורידה בשתי דרכים: התוספים שתתקין ו-Soulseek. מספיקה אחת, ואפשר להשתמש בשתיהן.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: האפליקציה לא מגיעה עם תוספים: התקן רק של מי שאתה סומך עליו. ב-Soulseek השלב מסומן כשמישהו עונה לחיפוש.
-t-785033b2 = האפליקציה לא מגיעה עם תוספים: התקן רק של מי שאתה סומך עליו. ב-Soulseek השלב מסומן כשמישהו עונה לחיפוש.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: הקובץ לא הופיע? גרור אותו אל מסך Spotify.
-t-09d90ccc = הקובץ לא הופיע? גרור אותו אל מסך Spotify.
-
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: הטלפון מנגן את כל האוסף שלך, בלי הורדה, ושומר את השירים שאתה שומע הכי הרבה.
 t-5b505ee1 = הטלפון מנגן את כל האוסף שלך, בלי הורדה, ושומר את השירים שאתה שומע הכי הרבה.
-
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: המדריך מוביל אותך מהחיפוש הראשון ועד המוזיקה בטלפון.
-t-a5af99fc = המדריך מוביל אותך מהחיפוש הראשון ועד המוזיקה בטלפון.
 
 # pt: Passo {a} de {b}
 # tr: שלב {a} מתוך {b}
@@ -11336,10 +11012,6 @@ t-ac29b8ed = שלב { $a } מתוך { $b }
 # pt: Precisa de atenção
 # tr: דורש תשומת לב
 t-00d400fa = דורש תשומת לב
-
-# pt: Primeiro download
-# tr: ההורדה הראשונה
-t-21e4669c = ההורדה הראשונה
 
 # pt: Próximo passo
 # tr: השלב הבא
@@ -11353,29 +11025,17 @@ t-f7e1d734 = דולג
 # tr: רוצה עזרה להתחיל?
 t-79879d6f = רוצה עזרה להתחיל?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: ממליץ בחום על המדריך: חמישה שלבים על המסכים האמיתיים, מהחיפוש הראשון ועד המוזיקה בטלפון. אם מעדיפים לדחות את זה, הוא נמצא בתפריט הפרופיל, למעלה, תחת עזרה.
-t-17e123bf = ממליץ בחום על המדריך: חמישה שלבים על המסכים האמיתיים, מהחיפוש הראשון ועד המוזיקה בטלפון. אם מעדיפים לדחות את זה, הוא נמצא בתפריט הפרופיל, למעלה, תחת עזרה.
+# pt: Sua música
+# tr: המוזיקה שלך
+t-c9c4b5b6 = המוזיקה שלך
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: נתקעת באיזשהו שלב? ספר איפה: זה עוזר לתקן למי שיבוא אחריך.
 t-0ddb4146 = נתקעת באיזשהו שלב? ספר איפה: זה עוזר לתקן למי שיבוא אחריך.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: תיקייה גדולה לוקחת כמה דקות בקריאה הראשונה. אפשר להמשיך להשתמש באפליקציה.
-t-390e2582 = תיקייה גדולה לוקחת כמה דקות בקריאה הראשונה. אפשר להמשיך להשתמש באפליקציה.
-
-# pt: Vamos fazer juntos?
-# tr: נעשה את זה יחד?
-t-7264b6e1 = נעשה את זה יחד?
-
 # pt: Ver o tutorial
 # tr: צפה במדריך
 t-b59cca73 = צפה במדריך
-
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: סיימת את חמשת השלבים. אפשר לחזור לכל אחד מתי שתרצה.
-t-08e26c73 = סיימת את חמשת השלבים. אפשר לחזור לכל אחד מתי שתרצה.
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: סיימת {a} מתוך {b} שלבי המדריך.
@@ -13349,6 +13009,10 @@ t-7231e56f = כבר הורד
 # tr: כבר יש לי חשבון
 t-bbc5aec0 = כבר יש לי חשבון
 
+# pt: Lendo as pastas compartilhadas…
+# tr: קורא את התיקיות המשותפות…
+t-b031d77b = קורא את התיקיות המשותפות…
+
 # pt: Lendo as pastas…
 # tr: קורא את התיקיות…
 t-8ad66f5f = קורא את התיקיות…
@@ -13513,6 +13177,10 @@ t-d89ef59b = מבקש את הפרופיל…
 # tr: בקשת הרשימה והפרופיל מחדש
 t-2fc6573c = בקשת הרשימה והפרופיל מחדש
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: שואלים את הרשת: זה עשוי לקחת עד 30 שניות.
+t-ec4aa2f1 = שואלים את הרשת: זה עשוי לקחת עד 30 שניות.
+
 # pt: Perguntando à rede…
 # tr: שואל את הרשת…
 t-72954b01 = שואל את הרשת…
@@ -13612,6 +13280,10 @@ t-2c7a0662 = נסו שם קובץ או משתמש אחר.
 # pt: Testar
 # tr: בדיקה
 t-282d443a = בדיקה
+
+# pt: Testar a busca
+# tr: בדיקת חיפוש
+t-c5070567 = בדיקת חיפוש
 
 # pt: Testar a porta
 # tr: בדיקת פורט
@@ -16260,6 +15932,10 @@ t-444024d0 = שם המשתמש עד 30 אותיות, בלי רווחים בקצ�
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: מה לחפש תמיד (למשל: miles davis kind of blue)
 t-6d21d0a7 = מה לחפש תמיד (למשל: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: השרת קיבל את הקלט, אך לא אישר את החשבון: חיפושים עשויים לחזור ריקים.
+t-ff18263a = השרת קיבל את הקלט, אך לא אישר את החשבון: חיפושים עשויים לחזור ריקים.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: השרת לא אישר את החשבון {usuario}: צא והיכנס מחדש, או בחר שם אחר

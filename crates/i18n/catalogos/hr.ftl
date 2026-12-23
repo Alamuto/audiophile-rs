@@ -840,9 +840,9 @@ t-3af782af = Pristup odobren
 # tr: Pristup odobren · pjesama: {n}
 t-3ced99fa = Pristup odobren · pjesama: { $n }
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: Iskreno ti preporučujem vodič: povezuje ovaj telefon s PC-jem i donosi prvu glazbu. Ako želiš to ostaviti za kasnije, ostat će u Ti › Vodič.
-t-417db0fb = Iskreno ti preporučujem vodič: povezuje ovaj telefon s PC-jem i donosi prvu glazbu. Ako želiš to ostaviti za kasnije, ostat će u Ti › Vodič.
+# pt: Ler o QR do PC
+# tr: Skeniraj QR kod s PC-ja
+t-0cce3bfe = Skeniraj QR kod s PC-ja
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile svira datoteke na vašem uređaju, u izvornoj kvaliteti, bez oglasa i bez interneta. Dopustite mu da čita mapu Glazba.
@@ -855,10 +855,6 @@ t-7c285f4d = Dopusti pristup
 # pt: Seguir
 # tr: Dalje
 t-50e20016 = Dalje
-
-# pt: Sua música
-# tr: Vaša glazba
-t-c9c4b5b6 = Vaša glazba
 
 # pt: Tem o Audiophile no PC?
 # tr: Imate Audiophile na PC-ju?
@@ -2304,10 +2300,6 @@ t-cb6c309d = Audiophile radi jedna osoba u slobodno vrijeme. Ne vidim što se do
 # tr: Samo ovo, i ništa više, izlazi s tvog telefona. Ide u privatni pretinac koji čita samo osoba koja razvija aplikaciju. Kodovi između < > zamjenjuju imena, datoteke i adrese.
 t-b7c4b3a0 = Samo ovo, i ništa više, izlazi s tvog telefona. Ide u privatni pretinac koji čita samo osoba koja razvija aplikaciju. Kodovi između < > zamjenjuju imena, datoteke i adrese.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: Kolekcija s PC-a svira i izvan kuće, lakše da štedi podatke. Ovaj test provjerava odgovara li PC preko mobilnih podataka.
-t-42ac0e04 = Kolekcija s PC-a svira i izvan kuće, lakše da štedi podatke. Ovaj test provjerava odgovara li PC preko mobilnih podataka.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: Cijela kolekcija s PC-a pojavljuje se ovdje i svira odmah, bez prethodnog preuzimanja.
 t-31172c2b = Cijela kolekcija s PC-a pojavljuje se ovdje i svira odmah, bez prethodnog preuzimanja.
@@ -2344,10 +2336,6 @@ t-8f5cad10 = Otvori biblioteku
 # tr: Otvori PC
 t-38bfb2c3 = Otvori PC
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: 200 najslušanijih i „Voljene“ spremaju se i sviraju čak i bez interneta. Možeš promijeniti broj, dodati izvođače, albume i popise za reprodukciju te postaviti ograničenje prostora.
-t-c7579176 = 200 najslušanijih i „Voljene“ spremaju se i sviraju čak i bez interneta. Možeš promijeniti broj, dodati izvođače, albume i popise za reprodukciju te postaviti ograničenje prostora.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: 200 najslušanijih i „Voljene“ čuvaju se na telefonu, u dobroj kvaliteti, i sviraju čak i u avionu. „Preuzmi na telefon“ u izborniku albuma ili pjesme sprema više.
 t-b24c635f = 200 najslušanijih i „Voljene“ čuvaju se na telefonu, u dobroj kvaliteti, i sviraju čak i u avionu. „Preuzmi na telefon“ u izborniku albuma ili pjesme sprema više.
@@ -2356,33 +2344,9 @@ t-b24c635f = 200 najslušanijih i „Voljene“ čuvaju se na telefonu, u dobroj
 # tr: Pozivanje PC-ja…
 t-7aa4443c = Pozivanje PC-ja…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: Isključi Wi-Fi na telefonu na minutu za test.
-t-957f9137 = Isključi Wi-Fi na telefonu na minutu za test.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: Od uparivanja do sviranja glazbe ovdje. Aplikacija sama označava što je uspjelo.
-t-4a26d2ba = Od uparivanja do sviranja glazbe ovdje. Aplikacija sama označava što je uspjelo.
-
-# pt: Escolher o que fica baixado
-# tr: Odaberi što ostaje preuzeto
-t-ac913cbf = Odaberi što ostaje preuzeto
-
-# pt: Escolher o que vem
-# tr: Odaberi što dolazi
-t-ee8f303c = Odaberi što dolazi
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: Ovaj telefon prima samo ono što si odabrao.
-t-8863374c = Ovaj telefon prima samo ono što si odabrao.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: Još treba dopustiti ovaj telefon na PC-ju: tamo otvori Uređaje.
 t-66eff14a = Još treba dopustiti ovaj telefon na PC-ju: tamo otvori Uređaje.
-
-# pt: Fica baixado: {escolha}.
-# tr: Ostaje preuzeto: {escolha}.
-t-72919745 = Ostaje preuzeto: { $escolha }.
 
 # pt: Fica para depois
 # tr: Ostavi za kasnije
@@ -2395,10 +2359,6 @@ t-69713e2b = Čeka dok PC ne dobije glazbu: pojavit će se ovdje sama.
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: Ostaje za kad PC bude imao glazbu: sama će doći pri sljedećoj sinkronizaciji.
 t-fc329adb = Ostaje za kad PC bude imao glazbu: sama će doći pri sljedećoj sinkronizaciji.
-
-# pt: Ler o QR do PC
-# tr: Skeniraj QR kod s PC-ja
-t-0cce3bfe = Skeniraj QR kod s PC-ja
 
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: Na PC-ju otvori Uređaje. Zatim odavde skeniraj kod koji se tamo prikazuje.
@@ -2420,10 +2380,6 @@ t-2a366391 = PC još nema glazbu za slanje, i to je u redu: kad se neka pojavi, 
 # tr: PC još nema glazbe, i to je u redu: kad neka stigne, pojavit će se ovdje sama.
 t-4326db99 = PC još nema glazbe, i to je u redu: kad neka stigne, pojavit će se ovdje sama.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: PC je već odgovorio preko mobilnih podataka.
-t-6f5c28c0 = PC je već odgovorio preko mobilnih podataka.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: PC nije odgovorio na ovoj mreži. Provjeri je li uključen s otvorenim Audiophileom i pokušaj ponovo za malo.
 t-3268b057 = PC nije odgovorio na ovoj mreži. Provjeri je li uključen s otvorenim Audiophileom i pokušaj ponovo za malo.
@@ -2431,10 +2387,6 @@ t-3268b057 = PC nije odgovorio na ovoj mreži. Provjeri je li uključen s otvore
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: PC je ukinuo pristup ovom telefonu. Zaboravite PC i uparite ponovno.
 t-1f74c3f0 = PC je ukinuo pristup ovom telefonu. Zaboravite PC i uparite ponovno.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: Ono što je već na telefonu svira bilo gdje. Ovaj test je za traženje i primanje glazbe izvan kuće.
-t-7f658399 = Ono što je već na telefonu svira bilo gdje. Ovaj test je za traženje i primanje glazbe izvan kuće.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: Vodič povezuje ovaj telefon s tvojim PC-jem i donosi prvu glazbu. Nakon toga ostaje u Ti › Vodič.
@@ -2456,10 +2408,6 @@ t-88e3b70d = Prvo se upari s PC-jem.
 # tr: Primi prvu glazbu
 t-7418562b = Primi prvu glazbu
 
-# pt: Se quiser
-# tr: Ako želiš
-t-5f2f739e = Ako želiš
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: Tvoj telefon već prima glazbu s PC-ja. Svaki korak možeš ponovno pogledati kad god želiš.
 t-a7e32aa3 = Tvoj telefon već prima glazbu s PC-ja. Svaki korak možeš ponovno pogledati kad god želiš.
@@ -2468,10 +2416,6 @@ t-a7e32aa3 = Tvoj telefon već prima glazbu s PC-ja. Svaki korak možeš ponovno
 # tr: Sinkroniziraj sada
 t-6f06ac6d = Sinkroniziraj sada
 
-# pt: Testar agora
-# tr: Testiraj sada
-t-354c3a36 = Testiraj sada
-
 # pt: Tocar uma música do PC
 # tr: Pusti pjesmu s PC-a
 t-3082b09f = Pusti pjesmu s PC-a
@@ -2479,18 +2423,6 @@ t-3082b09f = Pusti pjesmu s PC-a
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Dodirni Sinkroniziraj sada i ostavi aplikaciju otvorenu prvi put.
 t-c2534085 = Dodirni Sinkroniziraj sada i ostavi aplikaciju otvorenu prvi put.
-
-# pt: Usar fora de casa
-# tr: Koristi izvan kuće
-t-daef7eb1 = Koristi izvan kuće
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: Dolazi sve, dok ne odabereš. Možeš primiti samo neke izvođače, albume ili popise i uštedjeti prostor.
-t-2b19231b = Dolazi sve, dok ne odabereš. Možeš primiti samo neke izvođače, albume ili popise i uštedjeti prostor.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: Na mobilnim podacima si. Test potroši gotovo ništa.
-t-ca55f168 = Na mobilnim podacima si. Test potroši gotovo ništa.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: PC traži, preuzima i pohranjuje glazbu. Telefon šalje zahtjeve i sluša preko njega.
@@ -6288,34 +6220,6 @@ t-855da0be = „Dovrši diskografiju“ u izborniku izvođača prikazuje albume 
 # tr: Cijela kolekcija s PC-a pojavljuje se na telefonu i svira odmah, bez prethodnog preuzimanja. Kod kuće ide izvorna datoteka; izvan kuće lakša verzija.
 t-5d2e827c = Cijela kolekcija s PC-a pojavljuje se na telefonu i svira odmah, bez prethodnog preuzimanja. Kod kuće ide izvorna datoteka; izvan kuće lakša verzija.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: Račun se prijavio, ali nitko nije odgovorio na testno pretraživanje. Pogledaj što može smetati.
-t-5a5f65a9 = Račun se prijavio, ali nitko nije odgovorio na testno pretraživanje. Pogledaj što može smetati.
-
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: Račun se prijavio. Ostaje provjeriti odgovara li mreža na pretraživanja.
-t-9b73f133 = Račun se prijavio. Ostaje provjeriti odgovara li mreža na pretraživanja.
-
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: Račun je spremljen. Ostaje se povezati i vidjeti odgovara li mreža.
-t-d5f93e74 = Račun je spremljen. Ostaje se povezati i vidjeti odgovara li mreža.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: Mapa je odabrana. Aplikacija još mora pročitati njene datoteke.
-t-05cfb0bc = Mapa je odabrana. Aplikacija još mora pročitati njene datoteke.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: Mapa je zasad prazna, i to je u redu: što god preuzmete, ući će u nju i bit će podijeljeno. Na Soulseeku svatko dijeli ono što ima.
-t-af995304 = Mapa je zasad prazna, i to je u redu: što god preuzmete, ući će u nju i bit će podijeljeno. Na Soulseeku svatko dijeli ono što ima.
-
-# pt: A rede respondeu às suas buscas.
-# tr: Mreža je odgovorila na tvoja pretraživanja.
-t-5d84ee08 = Mreža je odgovorila na tvoja pretraživanja.
-
-# pt: Agora não
-# tr: Ne sada
-t-800b43bc = Ne sada
-
 # pt: Amei, na sua biblioteca
 # tr: Voljeno, u tvojoj knjižnici
 t-5f646ea1 = Voljeno, u tvojoj knjižnici
@@ -6340,17 +6244,9 @@ t-44127798 = Preuzmi aplikaciju
 # tr: Dohvati prijedlog
 t-1c12756c = Dohvati prijedlog
 
-# pt: Buscar outra
-# tr: Traži drugu
-t-336b51d0 = Traži drugu
-
 # pt: Buscar uma música
 # tr: Traži pjesmu
 t-f482b982 = Traži pjesmu
-
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: Stiglo je! Pipeline čeka oko 2 minute, za slučaj da dođe još iz iste mape, pa sve posloži.
-t-0b7338bd = Stiglo je! Pipeline čeka oko 2 minute, za slučaj da dođe još iz iste mape, pa sve posloži.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Stiglo. Pipeline to sređuje.
@@ -6416,33 +6312,13 @@ t-f9775371 = Traži što zatražiš (stranica poveznice, dodaci i Soulseek) i na
 # tr: U „Dijagnostici veze“ na telefonu vidiš kojim putem glazba dolazi i koliko je podataka potrošila ovaj mjesec.
 t-80dfac8e = U „Dijagnostici veze“ na telefonu vidiš kojim putem glazba dolazi i koliko je podataka potrošila ovaj mjesec.
 
-# pt: Entrando na rede…
-# tr: Povezivanje s mrežom…
-t-bfeeed51 = Povezivanje s mrežom…
-
 # pt: Equalizador
 # tr: Ekvalizator
 t-cfd3613c = Ekvalizator
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: Odaberi mapu zbirke, čak i praznu: dijeli se sama, a drugi vide samo glazbu i ono što ide uz albume (tekstove, omote, knjižicu).
-t-e307120a = Odaberi mapu zbirke, čak i praznu: dijeli se sama, a drugi vide samo glazbu i ono što ide uz albume (tekstove, omote, knjižicu).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: Odaberite odakle krenuti. Dodatak je datoteka koju instalirate u Postavkama; Soulseek traži samo ime i lozinku.
-t-48deb86a = Odaberite odakle krenuti. Dodatak je datoteka koju instalirate u Postavkama; Soulseek traži samo ime i lozinku.
-
-# pt: Escolher a pasta da coleção
-# tr: Odaberi mapu zbirke
-t-77696d25 = Odaberi mapu zbirke
-
 # pt: Escolher outra
 # tr: Odaberi drugu
 t-796759a5 = Odaberi drugu
-
-# pt: Escolher uma pasta
-# tr: Odaberi mapu
-t-32d290e2 = Odaberi mapu
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: Statistika: ikona stupića na vrhu prozora
@@ -6456,14 +6332,6 @@ t-d830bd91 = FLAC čuva cijeli zvuk i zauzima više prostora. MP3 od 320 zvuči 
 # tr: Instaliraj dodatak
 t-8cb7d3d2 = Instaliraj dodatak
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: Već je u tvojoj zbirci. Poslušaj: korak se označi na sredini pjesme.
-t-ce95f941 = Već je u tvojoj zbirci. Poslušaj: korak se označi na sredini pjesme.
-
-# pt: Lendo as pastas compartilhadas…
-# tr: Čitanje dijeljenih mapa…
-t-b031d77b = Čitanje dijeljenih mapa…
-
 # pt: Ler de novo
 # tr: Pročitaj ponovno
 t-2e9317c5 = Pročitaj ponovno
@@ -6475,10 +6343,6 @@ t-32b0f706 = Tekst i red
 # pt: Ligar a Esteira
 # tr: Uključi Pipeline
 t-da75ad7c = Uključi Pipeline
-
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: Šalje se na telefon: {la} od {vao} pjesama.
-t-3ef37cb5 = Šalje se na telefon: { $la } od { $vao } pjesama.
 
 # pt: Modo offline
 # tr: Izvanmrežni način
@@ -6492,37 +6356,17 @@ t-87d6fec9 = Voljene pjesme
 # tr: Na Spotifyju glazba živi na njihovim poslužiteljima. Ovdje je tvoja: datoteke na tvom računalu.
 t-fcd2c529 = Na Spotifyju glazba živi na njihovim poslužiteljima. Ovdje je tvoja: datoteke na tvom računalu.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: Na Android mobitelu otvori github.com/Alamuto/audiophile-releases, preuzmi .apk i instaliraj ga. Zatim u aplikaciji dodirni Upari i usmjeri kameru na kod koji se prikazuje ovdje.
-t-12b8a942 = Na Android mobitelu otvori github.com/Alamuto/audiophile-releases, preuzmi .apk i instaliraj ga. Zatim u aplikaciji dodirni Upari i usmjeri kameru na kod koji se prikazuje ovdje.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Na kraju priprema kopiju koja ide na telefon. Ako treba tebe, zahtjev se pojavi pod „Čeka te“.
 t-b6925e21 = Na kraju priprema kopiju koja ide na telefon. Ako treba tebe, zahtjev se pojavi pod „Čeka te“.
-
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: Ne mogu pronaći mapu {p}. Ako je na USB stiku ili vanjskom disku, priključi ga i skeniraj ponovno. Ako je premještena, odaberi je opet.
-t-c3603a1c = Ne mogu pronaći mapu { $p }. Ako je na USB stiku ili vanjskom disku, priključi ga i skeniraj ponovno. Ako je premještena, odaberi je opet.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
 t-ddb02b96 = Ništa nije nađeno? Probaj samo izvođača ili dio naslova. Na Wishlisti aplikacija povremeno ponavlja pretraživanje umjesto tebe.
 
-# pt: Não preciso agora
-# tr: Ne sada
-t-5a4239ab = Ne sada
-
-# pt: Não quero baixar músicas
-# tr: Ne želim preuzimati glazbu
-t-6576c4b0 = Ne želim preuzimati glazbu
-
 # pt: Não uso celular
 # tr: Ne koristim mobitel
 t-1ce798cb = Ne koristim mobitel
-
-# pt: Não uso o Spotify
-# tr: Ne koristim Spotify
-t-340d1b3e = Ne koristim Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Otkrij pušta isječke glazbe koju već imaš, a gotovo je ne slušaš.
@@ -6536,17 +6380,9 @@ t-1d28b035 = PC mora biti uključen, s otvorenim Audiophileom. Dok je otvoren, r
 # tr: PC traži, preuzima, sređuje i svira. Telefon svira kolekciju s PC-a preko mreže i čuva one koje najviše slušaš.
 t-174815b3 = PC traži, preuzima, sređuje i svira. Telefon svira kolekciju s PC-a preko mreže i čuva one koje najviše slušaš.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek je odspojen. Poveži ga da možeš tražiti.
-t-26444cf6 = Soulseek je odspojen. Poveži ga da možeš tražiti.
-
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek je odbio prijavu: {m}
 t-63bb9cac = Soulseek je odbio prijavu: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: Datoteka je stigla. Provjeri što dolazi i klikni "Uvezi u Audiophile".
-t-31904d5d = Datoteka je stigla. Provjeri što dolazi i klikni "Uvezi u Audiophile".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: Telefon sam pronalazi PC na bilo kojoj mreži, bez otvaranja porta na ruteru. Ono što je preuzeto svira i bez mreže.
@@ -6560,10 +6396,6 @@ t-c4207f0d = Telefon upravlja onim što svira na PC-ju
 # tr: Telefon izvan kuće
 t-fba5769f = Telefon izvan kuće
 
-# pt: O celular já terminou uma sincronização.
-# tr: Telefon je završio sinkronizaciju.
-t-5cb4ba1f = Telefon je završio sinkronizaciju.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: Naziv tvog računa je javan. Drugi vide samo glazbu koju dijeliš i ono što ide uz albume (tekstove, naslovnice, knjižicu).
 t-c2d43e1b = Naziv tvog računa je javan. Drugi vide samo glazbu koju dijeliš i ono što ide uz albume (tekstove, naslovnice, knjižicu).
@@ -6576,17 +6408,9 @@ t-ec81ed7a = Što radi Pipeline
 # tr: Što su dodaci
 t-5ef8dcf5 = Što su dodaci
 
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: Ono što si donio sa Spotifyja već je ovdje.
-t-9f543fd6 = Ono što si donio sa Spotifyja već je ovdje.
-
 # pt: O que é o Soulseek
 # tr: Što je Soulseek
 t-b1149a2f = Što je Soulseek
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
-t-ff18263a = Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
 
 # pt: Os botões na barra de baixo
 # tr: Gumbi na donjoj traci
@@ -6596,21 +6420,9 @@ t-e7fffd3f = Gumbi na donjoj traci
 # tr: Slušaj na telefonu bez preuzimanja
 t-dcb892e7 = Slušaj na telefonu bez preuzimanja
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: Upareno. Sad na telefonu dodirni Sinkroniziraj sada.
-t-84c4905a = Upareno. Sad na telefonu dodirni Sinkroniziraj sada.
-
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: Upareno. Još nema glazbe za slanje: kad neka stigne, mobitel će je sam dobiti pri sljedećoj sinkronizaciji.
-t-41fa01f3 = Upareno. Još nema glazbe za slanje: kad neka stigne, mobitel će je sam dobiti pri sljedećoj sinkronizaciji.
-
 # pt: Parear o celular
 # tr: Upari telefon
 t-562ffa57 = Upari telefon
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Pitam mrežu: može potrajati do 30 sekundi.
-t-ec4aa2f1 = Pitam mrežu: može potrajati do 30 sekundi.
 
 # pt: Playlists, na barra lateral
 # tr: Popisi, u bočnoj traci
@@ -6619,18 +6431,6 @@ t-1c670dc6 = Popisi, u bočnoj traci
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
 t-c2bc0e3d = Zato se isto pretraživanje mijenja iz dana u dan, a preuzimanje može čekati red ili stati ako osoba ugasi računalo.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: Prvo odaberite odakle glazba dolazi, u koraku 2.
-t-42bba1ea = Prvo odaberite odakle glazba dolazi, u koraku 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
-t-1c8d741f = Prvo uključi Pipeline: on sređuje ono što stiže i stavlja u tvoju zbirku.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: Potražite pjesmu koja vam se sviđa i preuzmite jedan od rezultata. Nemate ideju? Probajte The Slip, od Nine Inch Nails: sam bend objavio je album besplatno.
-t-63dedd6a = Potražite pjesmu koja vam se sviđa i preuzmite jedan od rezultata. Nemate ideju? Probajte The Slip, od Nine Inch Nails: sam bend objavio je album besplatno.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: Kad dvije mreže ne dopuštaju izravnu vezu, glazba prolazi šifrirana kroz relay poslužitelj, do 96 kbps. Preuzimanja tada čekaju izravnu vezu.
@@ -6656,21 +6456,17 @@ t-c4768193 = Spotify Connect
 # tr: To su mali programi koje instalirate u Postavke › Dodaci. Svaki radi jednu stvar: preuzima glazbu, donosi tekstove, ispravlja podatke ili traži poveznice.
 t-0944958b = To su mali programi koje instalirate u Postavke › Dodaci. Svaki radi jednu stvar: preuzima glazbu, donosi tekstove, ispravlja podatke ili traži poveznice.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Samo za one koji koriste Soulseek. Ako ga želite koristiti, počnite od koraka 2.
-t-caa796a4 = Samo za one koji koriste Soulseek. Ako ga želite koristiti, počnite od koraka 2.
-
 # pt: Tentar agora
 # tr: Pokušaj sada
 t-66958387 = Pokušaj sada
 
-# pt: Testar a busca
-# tr: Testiraj pretragu
-t-c5070567 = Testiraj pretragu
-
 # pt: Tocar agora
 # tr: Pusti odmah
 t-b70ab696 = Pusti odmah
+
+# pt: Trocar a pasta
+# tr: Promijeni mapu
+t-a02ffebe = Promijeni mapu
 
 # pt: Trocar de conta
 # tr: Promijeni račun
@@ -6684,69 +6480,17 @@ t-371b0bf5 = Uređaj želi ući. Provjeri ime i dopusti.
 # tr: Jedan zahtjev je stao i treba tebe: razlog vidi u Pipelineu.
 t-70106ac6 = Jedan zahtjev je stao i treba tebe: razlog vidi u Pipelineu.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: Stranica stvara datoteku s tvojim popisima, a aplikacija je sama pronalazi u mapi Downloads.
-t-d7a55e28 = Stranica stvara datoteku s tvojim popisima, a aplikacija je sama pronalazi u mapi Downloads.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: Pjesma koju je aplikacija preuzela već je svirala.
-t-d3ac08c1 = Pjesma koju je aplikacija preuzela već je svirala.
-
 # pt: Usar o Soulseek
 # tr: Koristi Soulseek
 t-896ebd7e = Koristi Soulseek
-
-# pt: Ver a pasta
-# tr: Pogledaj mapu
-t-8ec7aae6 = Pogledaj mapu
 
 # pt: Ver na Esteira
 # tr: Vidi u Pipelineu
 t-62b50240 = Vidi u Pipelineu
 
-# pt: Ver o que atrapalha
-# tr: Vidi što smeta
-t-bd9292c8 = Vidi što smeta
-
-# pt: Ver o que veio
-# tr: Vidi što je stiglo
-t-fb52a7d3 = Vidi što je stiglo
-
 # pt: Ver os aparelhos
 # tr: Vidi uređaje
 t-21418bb7 = Vidi uređaje
-
-# pt: Você compartilha {a0}.
-# tr: Dijeliš {a0}.
-t-8be4fdc3 = Dijeliš { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Ovo ste ostavili po strani. Aplikacija svira glazbu koju stavite u mapu kolekcije. Ako se predomislite, samo se vratite ovdje.
-t-5359fd3f = Ovo ste ostavili po strani. Aplikacija svira glazbu koju stavite u mapu kolekcije. Ako se predomislite, samo se vratite ovdje.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
-t-ef6be262 = Ovo je ostavljeno za kasnije. Kad poželiš, samo se vrati ovdje.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
-t-f6e64587 = Rekli ste da vam to sad ne treba. Kad poželite, samo se vratite ovdje.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: Rekli ste da ne koristite mobitel s aplikacijom. Ako se predomislite, samo se vratite ovdje.
-t-60a0ab40 = Rekli ste da ne koristite mobitel s aplikacijom. Ako se predomislite, samo se vratite ovdje.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: Rekao si da to ne koristiš. Ako si predomislio, samo se vrati ovdje.
-t-6eb45c78 = Rekao si da to ne koristiš. Ako si predomislio, samo se vrati ovdje.
-
-# pt: Você já compartilha músicas.
-# tr: Već dijeliš glazbu.
-t-d8c6ac85 = Već dijeliš glazbu.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: Već imate dodatak koji preuzima glazbu. Soulseek je neobavezan.
-t-b1116115 = Već imate dodatak koji preuzima glazbu. Soulseek je neobavezan.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: To je mreža u kojoj ljudi razmjenjuju vlastite zbirke. Nema središnjeg kataloga: svaki rezultat je datoteka na nečijem računalu.
@@ -8149,18 +7893,6 @@ t-4fbc898c = Započni
 # tr: Nastavi
 t-b9c116de = Nastavi
 
-# pt: DESTAQUE · {a0}
-# tr: NAGLASAK · {a0}
-t-89f5f1fb = NAGLASAK · { $a0 }
-
-# pt: Do seu jeito
-# tr: Po vašem
-t-d5bf689e = Po vašem
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: Odaberite jednu mapu, čak i ako je prazna. Audiophile čita glazbu iz nje, u nju sprema ono što preuzmete već posloženo i dijeli je na Soulseeku. Kasnije to možete promijeniti u Postavke → Zbirka.
-t-df1ead2b = Odaberite jednu mapu, čak i ako je prazna. Audiophile čita glazbu iz nje, u nju sprema ono što preuzmete već posloženo i dijeli je na Soulseeku. Kasnije to možete promijeniti u Postavke → Zbirka.
-
 # pt: IDIOMA
 # tr: JEZIK
 t-f14391d6 = JEZIK
@@ -8184,18 +7916,6 @@ t-8872148c = Preskoči za sada
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: Ako se aplikacija sruši, može mi poslati izvješće s koracima do greške, bez tvog imena, lozinki, datoteka i onoga što upisuješ. Dolazi isključeno. Ako je možeš uključiti, puno mi pomaže: većina problema mi nikad ne stigne, jer nitko nema vremena pisati.
 t-2b7cd085 = Ako se aplikacija sruši, može mi poslati izvješće s koracima do greške, bez tvog imena, lozinki, datoteka i onoga što upisuješ. Dolazi isključeno. Ako je možeš uključiti, puno mi pomaže: većina problema mi nikad ne stigne, jer nitko nema vremena pisati.
-
-# pt: TEMA
-# tr: THEME
-t-b2226d04 = THEME
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
-t-dd0422d1 = Tema i boja naglaska. Kad svira pjesma, boja dolazi s omota; ova vrijedi kad omot nema boju. Sve je u Postavke → Izgled.
-
-# pt: Trocar a pasta
-# tr: Promijeni mapu
-t-a02ffebe = Promijeni mapu
 
 # pt: Um pedido
 # tr: Zahtjev
@@ -8884,6 +8604,10 @@ t-d71d9096 = Dodaj mapu…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Dodajte mapu u kojoj je vaša glazba; aplikacija čita oznake i gradi zbirku
 t-a3775fe0 = Dodajte mapu u kojoj je vaša glazba; aplikacija čita oznake i gradi zbirku
+
+# pt: Agora não
+# tr: Ne sada
+t-800b43bc = Ne sada
 
 # pt: Agora: {nome_atual}
 # tr: Sada: {nome_atual}
@@ -10841,6 +10565,10 @@ t-d5e9b3d5 = Odaberite izvor · { $a0 }
 # tr: Odabiri, karantene i pogreške pojavljuju se ovdje.
 t-233ada8c = Odabiri, karantene i pogreške pojavljuju se ovdje.
 
+# pt: Escolher a pasta da coleção
+# tr: Odaberi mapu zbirke
+t-77696d25 = Odaberi mapu zbirke
+
 # pt: Escolher coleção
 # tr: Odaberi zbirku
 t-2cb3e982 = Odaberi zbirku
@@ -11245,10 +10973,6 @@ t-d28470ae = Svi albumi
 # tr: {a0} zvjezdica ili više
 t-6b21e2df = { $a0 } zvjezdica ili više
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: Mreža postoji samo zato što ljudi dijele, a mnogi dopuštaju preuzimanje samo onima koji i sami dijele.
-t-66b92f86 = Mreža postoji samo zato što ljudi dijele, a mnogi dopuštaju preuzimanje samo onima koji i sami dijele.
-
 # pt: Abrir o tutorial
 # tr: Otvori vodič
 t-63002950 = Otvori vodič
@@ -11257,77 +10981,29 @@ t-63002950 = Otvori vodič
 # tr: Sredi
 t-9c3f5cfd = Sredi
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: Tako počinješ s omiljenim pjesmama i popisima, a ne od nule.
-t-14593091 = Tako počinješ s omiljenim pjesmama i popisima, a ne od nule.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: Pet koraka, napravljenih na pravim ekranima. Aplikacija sama označava što je uspjelo.
-t-a5b25764 = Pet koraka, napravljenih na pravim ekranima. Aplikacija sama označava što je uspjelo.
-
-# pt: Começar o tutorial
-# tr: Pokreni vodič
-t-f491ea95 = Pokreni vodič
-
 # pt: Contar
 # tr: Povratne informacije
 t-f5d5f602 = Povratne informacije
-
-# pt: De onde vem a música
-# tr: Odakle dolazi glazba
-t-c5a7deb9 = Odakle dolazi glazba
 
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: Poslije je u izborniku profila, na vrhu, pod Pomoć.
 t-5954f869 = Poslije je u izborniku profila, na vrhu, pod Pomoć.
 
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: Zatim probaj izaći s Wi-Fi-ja i pustiti pjesmu. Rezultat se pojavljuje u vodiču aplikacije.
-t-f214ec76 = Zatim probaj izaći s Wi-Fi-ja i pustiti pjesmu. Rezultat se pojavljuje u vodiču aplikacije.
-
 # pt: Dúvidas rápidas
 # tr: Brza pitanja
 t-61536cb8 = Brza pitanja
-
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: Prođi cijeli put jednom, od zahtjeva do sviranja, da vidiš kako radi.
-t-e98bd049 = Prođi cijeli put jednom, od zahtjeva do sviranja, da vidiš kako radi.
 
 # pt: Feito
 # tr: Gotovo
 t-904f0a12 = Gotovo
 
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: Na telefonu dodirni bilo koju pjesmu: dolazi s PC-a odmah. U „Preuzeto na telefon“ biraš što ostaje spremljeno.
-t-8fa95745 = Na telefonu dodirni bilo koju pjesmu: dolazi s PC-a odmah. U „Preuzeto na telefon“ biraš što ostaje spremljeno.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
 t-f70f89b0 = Nisi se uparil? Ostavi oba na istom Wi-Fi-ju, s otvorenom aplikacijom na oba, i generiraj novi kod.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: Ne miče se? Probajte drugi rezultat ili drugi put: dodatak ili Soulseek.
-t-ef213606 = Ne miče se? Probajte drugi rezultat ili drugi put: dodatak ili Soulseek.
-
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: Aplikacija preuzima na dva načina: dodacima koje instalirate i Soulseekom. Dovoljan je jedan, a možete koristiti oba.
-t-dd46d85f = Aplikacija preuzima na dva načina: dodacima koje instalirate i Soulseekom. Dovoljan je jedan, a možete koristiti oba.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: Aplikacija ne dolazi s dodacima: instalirajte samo one od ljudi kojima vjerujete. Na Soulseeku se korak označava kad netko odgovori na pretragu.
-t-785033b2 = Aplikacija ne dolazi s dodacima: instalirajte samo one od ljudi kojima vjerujete. Na Soulseeku se korak označava kad netko odgovori na pretragu.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
-t-09d90ccc = Datoteka se nije pojavila? Povuci je na zaslon Spotifyja.
-
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: Telefon svira cijelu tvoju kolekciju, bez preuzimanja, i čuva pjesme koje najviše slušaš.
 t-5b505ee1 = Telefon svira cijelu tvoju kolekciju, bez preuzimanja, i čuva pjesme koje najviše slušaš.
-
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: Vodič te vodi od prvog pretraživanja do glazbe na telefonu.
-t-a5af99fc = Vodič te vodi od prvog pretraživanja do glazbe na telefonu.
 
 # pt: Passo {a} de {b}
 # tr: Korak {a} od {b}
@@ -11336,10 +11012,6 @@ t-ac29b8ed = Korak { $a } od { $b }
 # pt: Precisa de atenção
 # tr: Treba pozornost
 t-00d400fa = Treba pozornost
-
-# pt: Primeiro download
-# tr: Prvo preuzimanje
-t-21e4669c = Prvo preuzimanje
 
 # pt: Próximo passo
 # tr: Sljedeći korak
@@ -11353,29 +11025,17 @@ t-f7e1d734 = Preskočeno
 # tr: Želiš pomoć za početak?
 t-79879d6f = Želiš pomoć za početak?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: Toplo preporučam vodič: pet koraka na pravim zaslonima, od prvog pretraživanja do glazbe na telefonu. Ako radije ostavite za kasnije, nalazi se u izborniku profila, na vrhu, pod Pomoć.
-t-17e123bf = Toplo preporučam vodič: pet koraka na pravim zaslonima, od prvog pretraživanja do glazbe na telefonu. Ako radije ostavite za kasnije, nalazi se u izborniku profila, na vrhu, pod Pomoć.
+# pt: Sua música
+# tr: Vaša glazba
+t-c9c4b5b6 = Vaša glazba
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Zapeo si na nekom koraku? Reci gdje: pomaže to popraviti za one koji dolaze poslije.
 t-0ddb4146 = Zapeo si na nekom koraku? Reci gdje: pomaže to popraviti za one koji dolaze poslije.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: Velika mapa treba nekoliko minuta pri prvom čitanju. Možeš nastaviti koristiti aplikaciju.
-t-390e2582 = Velika mapa treba nekoliko minuta pri prvom čitanju. Možeš nastaviti koristiti aplikaciju.
-
-# pt: Vamos fazer juntos?
-# tr: Napravimo zajedno?
-t-7264b6e1 = Napravimo zajedno?
-
 # pt: Ver o tutorial
 # tr: Pogledaj vodič
 t-b59cca73 = Pogledaj vodič
-
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: Završio si svih pet koraka. Svaki možeš ponovno pogledati kad god želiš.
-t-08e26c73 = Završio si svih pet koraka. Svaki možeš ponovno pogledati kad god želiš.
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Završio si {a} od {b} koraka vodiča.
@@ -13349,6 +13009,10 @@ t-7231e56f = Već preuzeto
 # tr: Već imam račun
 t-bbc5aec0 = Već imam račun
 
+# pt: Lendo as pastas compartilhadas…
+# tr: Čitanje dijeljenih mapa…
+t-b031d77b = Čitanje dijeljenih mapa…
+
 # pt: Lendo as pastas…
 # tr: Čitanje mapa…
 t-8ad66f5f = Čitanje mapa…
@@ -13513,6 +13177,10 @@ t-d89ef59b = Traženje profila…
 # tr: Ponovno zatraži popis i profil
 t-2fc6573c = Ponovno zatraži popis i profil
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Pitam mrežu: može potrajati do 30 sekundi.
+t-ec4aa2f1 = Pitam mrežu: može potrajati do 30 sekundi.
+
 # pt: Perguntando à rede…
 # tr: Pitanje mreže…
 t-72954b01 = Pitanje mreže…
@@ -13612,6 +13280,10 @@ t-2c7a0662 = Pokušajte s drugim nazivom datoteke ili korisnikom.
 # pt: Testar
 # tr: Testiraj
 t-282d443a = Testiraj
+
+# pt: Testar a busca
+# tr: Testiraj pretragu
+t-c5070567 = Testiraj pretragu
 
 # pt: Testar a porta
 # tr: Testiraj port
@@ -16260,6 +15932,10 @@ t-444024d0 = Korisničko ime ima do 30 znakova, bez razmaka na krajevima.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Što uvijek tražiti (npr. miles davis kind of blue)
 t-6d21d0a7 = Što uvijek tražiti (npr. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
+t-ff18263a = Poslužitelj je prihvatio unos, ali nije potvrdio račun: pretraživanja se mogu vratiti prazna.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: Poslužitelj nije potvrdio račun {usuario}: odjavi se pa se ponovno prijavi ili odaberi drugi naziv

@@ -621,7 +621,7 @@ impl Casca {
                 }
                 _ => (
                     Neutro,
-                    s(tr!("Toque a primeira. Depois, dois cliques em qualquer faixa tocam ela.")),
+                    s(tr!("Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.")),
                 ),
             },
             Passo::Celular => self.guia_frase_celular(f),

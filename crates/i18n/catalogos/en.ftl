@@ -837,9 +837,9 @@ t-3af782af = Access granted
 # tr: Access granted · {n} tracks
 t-3ced99fa = Access granted · { $n } tracks
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: Then I really recommend the tutorial: it connects this phone to your PC and brings over the first music. If you'd rather do it later, it stays in You › Tutorial.
-t-417db0fb = Then I really recommend the tutorial: it connects this phone to your PC and brings over the first music. If you'd rather do it later, it stays in You › Tutorial.
+# pt: Ler o QR do PC
+# tr: Scan the PC's QR
+t-0cce3bfe = Scan the PC's QR
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile plays the files on your device, in their original quality, with no ads and no internet. Let it read the Music folder.
@@ -852,10 +852,6 @@ t-7c285f4d = Allow access
 # pt: Seguir
 # tr: Next
 t-50e20016 = Next
-
-# pt: Sua música
-# tr: Your music
-t-c9c4b5b6 = Your music
 
 # pt: Tem o Audiophile no PC?
 # tr: Have Audiophile on your PC?
@@ -2301,10 +2297,6 @@ t-cb6c309d = Audiophile is made by one person, in their spare time. I can't see 
 # tr: This, and only this, leaves your phone. It goes to a private inbox that only the developer reads. The codes between < > stand in for names, files and addresses.
 t-b7c4b3a0 = This, and only this, leaves your phone. It goes to a private inbox that only the developer reads. The codes between < > stand in for names, files and addresses.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: The PC's collection also plays away from home, lighter to save data. This test checks whether the PC answers over mobile data.
-t-42ac0e04 = The PC's collection also plays away from home, lighter to save data. This test checks whether the PC answers over mobile data.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: The PC's entire collection shows up here and plays right away, without downloading first.
 t-31172c2b = The PC's entire collection shows up here and plays right away, without downloading first.
@@ -2341,10 +2333,6 @@ t-8f5cad10 = Open the library
 # tr: Open the PC
 t-38bfb2c3 = Open the PC
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: The 200 most played and your loved songs are kept on the phone and play even without internet. You can change the number, add artists, albums and playlists, and set a storage limit.
-t-c7579176 = The 200 most played and your loved songs are kept on the phone and play even without internet. You can change the number, add artists, albums and playlists, and set a storage limit.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: The 200 most played and your loved songs are kept on the phone, in good quality, and play even on a plane. “Download to phone”, in the menu of an album or a song, keeps more.
 t-b24c635f = The 200 most played and your loved songs are kept on the phone, in good quality, and play even on a plane. “Download to phone”, in the menu of an album or a song, keeps more.
@@ -2353,33 +2341,9 @@ t-b24c635f = The 200 most played and your loved songs are kept on the phone, in 
 # tr: Calling the PC…
 t-7aa4443c = Calling the PC…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: Turn off the phone's Wi-Fi for a minute to test.
-t-957f9137 = Turn off the phone's Wi-Fi for a minute to test.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: From pairing to music playing here. The app marks what worked by itself.
-t-4a26d2ba = From pairing to music playing here. The app marks what worked by itself.
-
-# pt: Escolher o que fica baixado
-# tr: Choose what stays downloaded
-t-ac913cbf = Choose what stays downloaded
-
-# pt: Escolher o que vem
-# tr: Choose what comes over
-t-ee8f303c = Choose what comes over
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: This phone only gets what you chose.
-t-8863374c = This phone only gets what you chose.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: This phone still needs to be allowed on the PC: open Devices there.
 t-66eff14a = This phone still needs to be allowed on the PC: open Devices there.
-
-# pt: Fica baixado: {escolha}.
-# tr: Stays downloaded: {escolha}.
-t-72919745 = Stays downloaded: { $escolha }.
 
 # pt: Fica para depois
 # tr: Later
@@ -2392,10 +2356,6 @@ t-69713e2b = This waits until the PC has music: it shows up here on its own.
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: Stays for when the PC has music: it arrives on its own at the next sync.
 t-fc329adb = Stays for when the PC has music: it arrives on its own at the next sync.
-
-# pt: Ler o QR do PC
-# tr: Scan the PC's QR
-t-0cce3bfe = Scan the PC's QR
 
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: On the PC, open Devices. Then scan the code shown there from here.
@@ -2417,10 +2377,6 @@ t-2a366391 = The PC has no music to send yet, and that's fine: when some arrives
 # tr: The PC has no music yet, and that's fine: when some arrives there, it shows up here on its own.
 t-4326db99 = The PC has no music yet, and that's fine: when some arrives there, it shows up here on its own.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: The PC has already answered over mobile data.
-t-6f5c28c0 = The PC has already answered over mobile data.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: The PC didn't answer over this network. Check that it's on with Audiophile open, and try again in a little while.
 t-3268b057 = The PC didn't answer over this network. Check that it's on with Audiophile open, and try again in a little while.
@@ -2428,10 +2384,6 @@ t-3268b057 = The PC didn't answer over this network. Check that it's on with Aud
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: The PC revoked this phone's access. Forget the PC and pair again.
 t-1f74c3f0 = The PC revoked this phone's access. Forget the PC and pair again.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: What's already on the phone plays anywhere. This test is for requesting and receiving music away from home.
-t-7f658399 = What's already on the phone plays anywhere. This test is for requesting and receiving music away from home.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: The tutorial connects this phone to your PC and brings over the first music. Afterwards, it stays in You › Tutorial.
@@ -2453,10 +2405,6 @@ t-88e3b70d = Pair with the PC first.
 # tr: Receive your first music
 t-7418562b = Receive your first music
 
-# pt: Se quiser
-# tr: If you like
-t-5f2f739e = If you like
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: Your phone already gets music from the PC. You can go back to any step whenever you want.
 t-a7e32aa3 = Your phone already gets music from the PC. You can go back to any step whenever you want.
@@ -2465,10 +2413,6 @@ t-a7e32aa3 = Your phone already gets music from the PC. You can go back to any s
 # tr: Sync now
 t-6f06ac6d = Sync now
 
-# pt: Testar agora
-# tr: Test now
-t-354c3a36 = Test now
-
 # pt: Tocar uma música do PC
 # tr: Play a song from the PC
 t-3082b09f = Play a song from the PC
@@ -2476,18 +2420,6 @@ t-3082b09f = Play a song from the PC
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Tap Sync now and keep the app open the first time.
 t-c2534085 = Tap Sync now and keep the app open the first time.
-
-# pt: Usar fora de casa
-# tr: Use it away from home
-t-daef7eb1 = Use it away from home
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: Everything comes over until you choose. You can get only some artists, albums or playlists and save space.
-t-2b19231b = Everything comes over until you choose. You can get only some artists, albums or playlists and save space.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: You're on mobile data. The test uses almost none.
-t-ca55f168 = You're on mobile data. The test uses almost none.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: The PC is what finds, downloads and stores the music. The phone makes requests and plays through it.
@@ -6285,34 +6217,6 @@ t-855da0be = "Complete the discography", in an artist's menu, shows the missing 
 # tr: The PC's entire collection shows up on the phone and plays right away, without downloading first. At home you get the original file; away, a light version.
 t-5d2e827c = The PC's entire collection shows up on the phone and plays right away, without downloading first. At home you get the original file; away, a light version.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: The account got in, but nobody answered the test search. See what may be getting in the way.
-t-5a5f65a9 = The account got in, but nobody answered the test search. See what may be getting in the way.
-
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: The account got in. Now let's see if the network answers searches.
-t-9b73f133 = The account got in. Now let's see if the network answers searches.
-
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: The account is saved. Next: connect and see if the network answers.
-t-d5f93e74 = The account is saved. Next: connect and see if the network answers.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: The folder is chosen. The app still has to read its files.
-t-05cfb0bc = The folder is chosen. The app still has to read its files.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: The folder is empty for now, and that's fine: whatever you download goes into it and gets shared. On Soulseek, everyone shares what they have.
-t-af995304 = The folder is empty for now, and that's fine: whatever you download goes into it and gets shared. On Soulseek, everyone shares what they have.
-
-# pt: A rede respondeu às suas buscas.
-# tr: The network answered your searches.
-t-5d84ee08 = The network answered your searches.
-
-# pt: Agora não
-# tr: Not now
-t-800b43bc = Not now
-
 # pt: Amei, na sua biblioteca
 # tr: Loved, in your library
 t-5f646ea1 = Loved, in your library
@@ -6337,17 +6241,9 @@ t-44127798 = Download the app
 # tr: Get suggestion
 t-1c12756c = Get suggestion
 
-# pt: Buscar outra
-# tr: Search for another
-t-336b51d0 = Search for another
-
 # pt: Buscar uma música
 # tr: Search for a song
 t-f482b982 = Search for a song
-
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: It arrived! The Pipeline waits about 2 minutes, in case more comes from the same folder, then sorts everything out.
-t-0b7338bd = It arrived! The Pipeline waits about 2 minutes, in case more comes from the same folder, then sorts everything out.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: It arrived. The Pipeline is tidying it up.
@@ -6413,33 +6309,13 @@ t-f9775371 = It searches for what you request (the link's site, plugins and Soul
 # tr: “Connection diagnostics”, on the phone, shows which way the music arrives and how much data it used this month.
 t-80dfac8e = “Connection diagnostics”, on the phone, shows which way the music arrives and how much data it used this month.
 
-# pt: Entrando na rede…
-# tr: Joining the network…
-t-bfeeed51 = Joining the network…
-
 # pt: Equalizador
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: Choose the collection folder, even if empty: it's shared on its own, and others see only the music and what comes with the albums (lyrics, covers, booklet).
-t-e307120a = Choose the collection folder, even if empty: it's shared on its own, and others see only the music and what comes with the albums (lyrics, covers, booklet).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: Choose where to start. A plugin is a file you install in Settings; Soulseek only asks for a name and a password.
-t-48deb86a = Choose where to start. A plugin is a file you install in Settings; Soulseek only asks for a name and a password.
-
-# pt: Escolher a pasta da coleção
-# tr: Choose the collection folder
-t-77696d25 = Choose the collection folder
-
 # pt: Escolher outra
 # tr: Choose another
 t-796759a5 = Choose another
-
-# pt: Escolher uma pasta
-# tr: Choose a folder
-t-32d290e2 = Choose a folder
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: Statistics: the bars icon at the top of the window
@@ -6453,14 +6329,6 @@ t-d830bd91 = FLAC keeps all the sound and takes more space. MP3 at 320 already s
 # tr: Install a plugin
 t-8cb7d3d2 = Install a plugin
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: It's in your collection. Listen to it: the step is marked halfway through the song.
-t-ce95f941 = It's in your collection. Listen to it: the step is marked halfway through the song.
-
-# pt: Lendo as pastas compartilhadas…
-# tr: Reading the shared folders…
-t-b031d77b = Reading the shared folders…
-
 # pt: Ler de novo
 # tr: Read again
 t-2e9317c5 = Read again
@@ -6472,10 +6340,6 @@ t-32b0f706 = Lyrics and queue
 # pt: Ligar a Esteira
 # tr: Turn on the Pipeline
 t-da75ad7c = Turn on the Pipeline
-
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: Sending to the phone: {la} of {vao} songs.
-t-3ef37cb5 = Sending to the phone: { $la } of { $vao } songs.
 
 # pt: Modo offline
 # tr: Offline mode
@@ -6489,37 +6353,17 @@ t-87d6fec9 = Liked songs
 # tr: On Spotify, music lives on their servers. Here it's yours: files on your computer.
 t-fcd2c529 = On Spotify, music lives on their servers. Here it's yours: files on your computer.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: On your Android phone, open github.com/Alamuto/audiophile-releases, download the .apk and install it. Then, in the app, tap Pair and point the camera at the code shown here.
-t-12b8a942 = On your Android phone, open github.com/Alamuto/audiophile-releases, download the .apk and install it. Then, in the app, tap Pair and point the camera at the code shown here.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: At the end it prepares the copy that goes to your phone. If it needs you, the request shows up under "Waiting for you".
 t-b6925e21 = At the end it prepares the copy that goes to your phone. If it needs you, the request shows up under "Waiting for you".
-
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: I can't find the folder {p}. If it's on a USB stick or external drive, plug it in and scan again. If it moved, choose it again.
-t-c3603a1c = I can't find the folder { $p }. If it's on a USB stick or external drive, plug it in and scan again. If it moved, choose it again.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Nothing found? Try just the artist, or only part of the title. On the Wishlist, the app repeats the search for you from time to time.
 t-ddb02b96 = Nothing found? Try just the artist, or only part of the title. On the Wishlist, the app repeats the search for you from time to time.
 
-# pt: Não preciso agora
-# tr: Not now
-t-5a4239ab = Not now
-
-# pt: Não quero baixar músicas
-# tr: I don't want to download music
-t-6576c4b0 = I don't want to download music
-
 # pt: Não uso celular
 # tr: I don't use a phone
 t-1ce798cb = I don't use a phone
-
-# pt: Não uso o Spotify
-# tr: I don't use Spotify
-t-340d1b3e = I don't use Spotify
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Discover plays snippets of music you already have and hardly listen to.
@@ -6533,17 +6377,9 @@ t-1d28b035 = The PC needs to be on, with Audiophile open. While it's open, the c
 # tr: The PC finds, downloads, organizes and plays. The phone plays the PC's collection over the network and keeps the songs you play most.
 t-174815b3 = The PC finds, downloads, organizes and plays. The phone plays the PC's collection over the network and keeps the songs you play most.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek is disconnected. Connect to be able to search.
-t-26444cf6 = Soulseek is disconnected. Connect to be able to search.
-
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek refused the sign-in: {m}
 t-63bb9cac = Soulseek refused the sign-in: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: The file arrived. Check what's coming and click "Bring to Audiophile".
-t-31904d5d = The file arrived. Check what's coming and click "Bring to Audiophile".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: The phone finds the PC on its own, on any network, without opening a port on the router. What's downloaded plays even without a network.
@@ -6557,10 +6393,6 @@ t-c4207f0d = The phone controls what's playing on the PC
 # tr: Your phone away from home
 t-fba5769f = Your phone away from home
 
-# pt: O celular já terminou uma sincronização.
-# tr: The phone has finished a sync.
-t-5cb4ba1f = The phone has finished a sync.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: Your account name is public. Others only see the music you share and what comes with the albums (lyrics, covers, booklet).
 t-c2d43e1b = Your account name is public. Others only see the music you share and what comes with the albums (lyrics, covers, booklet).
@@ -6573,17 +6405,9 @@ t-ec81ed7a = What the Pipeline does
 # tr: What plugins are
 t-5ef8dcf5 = What plugins are
 
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: What you brought from Spotify is already here.
-t-9f543fd6 = What you brought from Spotify is already here.
-
 # pt: O que é o Soulseek
 # tr: What Soulseek is
 t-b1149a2f = What Soulseek is
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: The server accepted the sign-in, but did not confirm the account: searches may come back empty.
-t-ff18263a = The server accepted the sign-in, but did not confirm the account: searches may come back empty.
 
 # pt: Os botões na barra de baixo
 # tr: The buttons on the bottom bar
@@ -6593,21 +6417,9 @@ t-e7fffd3f = The buttons on the bottom bar
 # tr: Listen on the phone without downloading
 t-dcb892e7 = Listen on the phone without downloading
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: Paired. Now, on the phone, tap Sync now.
-t-84c4905a = Paired. Now, on the phone, tap Sync now.
-
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: Paired. There's no music to send yet: when some arrives, the phone gets it on its own at the next sync.
-t-41fa01f3 = Paired. There's no music to send yet: when some arrives, the phone gets it on its own at the next sync.
-
 # pt: Parear o celular
 # tr: Pair your phone
 t-562ffa57 = Pair your phone
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Asking the network: this can take up to 30 seconds.
-t-ec4aa2f1 = Asking the network: this can take up to 30 seconds.
 
 # pt: Playlists, na barra lateral
 # tr: Playlists, in the sidebar
@@ -6616,18 +6428,6 @@ t-1c670dc6 = Playlists, in the sidebar
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: That's why the same search changes from one day to the next, and why a download may wait its turn or stop if the person turns off their computer.
 t-c2bc0e3d = That's why the same search changes from one day to the next, and why a download may wait its turn or stop if the person turns off their computer.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: First choose where the music comes from, in step 2.
-t-42bba1ea = First choose where the music comes from, in step 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: First turn on the Pipeline: it tidies up what arrives and puts it in your collection.
-t-1c8d741f = First turn on the Pipeline: it tidies up what arrives and puts it in your collection.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: Find a song you like and download one of the results. No idea? Try The Slip, by Nine Inch Nails: the band itself released the album for free.
-t-63dedd6a = Find a song you like and download one of the results. No idea? Try The Slip, by Nine Inch Nails: the band itself released the album for free.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: When the two networks don't allow a direct connection, the music goes, encrypted, through a relay server, at up to 96 kbps. Downloads then wait for the direct path.
@@ -6653,21 +6453,17 @@ t-c4768193 = Spotify Connect
 # tr: They are small programs you install in Settings › Plugins. Each one does one thing: download music, bring lyrics, fix details or find links.
 t-0944958b = They are small programs you install in Settings › Plugins. Each one does one thing: download music, bring lyrics, fix details or find links.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Only for people who use Soulseek. If you want to use it, start with step 2.
-t-caa796a4 = Only for people who use Soulseek. If you want to use it, start with step 2.
-
 # pt: Tentar agora
 # tr: Try now
 t-66958387 = Try now
 
-# pt: Testar a busca
-# tr: Test the search
-t-c5070567 = Test the search
-
 # pt: Tocar agora
 # tr: Play now
 t-b70ab696 = Play now
+
+# pt: Trocar a pasta
+# tr: Change folder
+t-a02ffebe = Change folder
 
 # pt: Trocar de conta
 # tr: Switch account
@@ -6681,69 +6477,17 @@ t-371b0bf5 = A device is asking to join. Check the name and allow it.
 # tr: A request stopped and needs you: see why in the Pipeline.
 t-70106ac6 = A request stopped and needs you: see why in the Pipeline.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: A website creates a file with your lists, and the app finds it by itself in your Downloads folder.
-t-d7a55e28 = A website creates a file with your lists, and the app finds it by itself in your Downloads folder.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: A song downloaded by the app has already played.
-t-d3ac08c1 = A song downloaded by the app has already played.
-
 # pt: Usar o Soulseek
 # tr: Use Soulseek
 t-896ebd7e = Use Soulseek
-
-# pt: Ver a pasta
-# tr: See the folder
-t-8ec7aae6 = See the folder
 
 # pt: Ver na Esteira
 # tr: See in the Pipeline
 t-62b50240 = See in the Pipeline
 
-# pt: Ver o que atrapalha
-# tr: See what's in the way
-t-bd9292c8 = See what's in the way
-
-# pt: Ver o que veio
-# tr: See what came over
-t-fb52a7d3 = See what came over
-
 # pt: Ver os aparelhos
 # tr: See the devices
 t-21418bb7 = See the devices
-
-# pt: Você compartilha {a0}.
-# tr: You're sharing {a0}.
-t-8be4fdc3 = You're sharing { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: You set this aside. The app plays the music you put in the collection folder. If you change your mind, just come back here.
-t-5359fd3f = You set this aside. The app plays the music you put in the collection folder. If you change your mind, just come back here.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: You left this for later. Whenever you want, just come back here.
-t-ef6be262 = You left this for later. Whenever you want, just come back here.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: You said you don't need it now. Whenever you want, just come back here.
-t-f6e64587 = You said you don't need it now. Whenever you want, just come back here.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: You said you don't use the phone with the app. If you change your mind, just come back here.
-t-60a0ab40 = You said you don't use the phone with the app. If you change your mind, just come back here.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: You said you don't use it. If you change your mind, just come back here.
-t-6eb45c78 = You said you don't use it. If you change your mind, just come back here.
-
-# pt: Você já compartilha músicas.
-# tr: You're already sharing music.
-t-d8c6ac85 = You're already sharing music.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: You already have a plugin that downloads music. Soulseek is optional.
-t-b1116115 = You already have a plugin that downloads music. Soulseek is optional.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: It's a network where people swap their own collections. There's no central catalog: each result is a file on someone's computer.
@@ -8146,18 +7890,6 @@ t-4fbc898c = Get started
 # tr: Continue
 t-b9c116de = Continue
 
-# pt: DESTAQUE · {a0}
-# tr: ACCENT · {a0}
-t-89f5f1fb = ACCENT · { $a0 }
-
-# pt: Do seu jeito
-# tr: Your way
-t-d5bf689e = Your way
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: Choose a single folder, even if empty. Audiophile reads the music in it, keeps what you download in it already organized, and shares it on Soulseek. You can change it later in Settings → Collection.
-t-df1ead2b = Choose a single folder, even if empty. Audiophile reads the music in it, keeps what you download in it already organized, and shares it on Soulseek. You can change it later in Settings → Collection.
-
 # pt: IDIOMA
 # tr: LANGUAGE
 t-f14391d6 = LANGUAGE
@@ -8181,18 +7913,6 @@ t-8872148c = Skip for now
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: If the app crashes, it can send me a report with the steps that led to the error, without your name, your passwords, your files or what you typed. It comes turned off. If you can turn it on, it helps me a lot: most problems never reach me, because nobody has time to write.
 t-2b7cd085 = If the app crashes, it can send me a report with the steps that led to the error, without your name, your passwords, your files or what you typed. It comes turned off. If you can turn it on, it helps me a lot: most problems never reach me, because nobody has time to write.
-
-# pt: TEMA
-# tr: THEME
-t-b2226d04 = THEME
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: Theme and accent color. With a song playing, the color comes from the cover; this one applies when the cover has no color. Everything is in Settings → Appearance.
-t-dd0422d1 = Theme and accent color. With a song playing, the color comes from the cover; this one applies when the cover has no color. Everything is in Settings → Appearance.
-
-# pt: Trocar a pasta
-# tr: Change folder
-t-a02ffebe = Change folder
 
 # pt: Um pedido
 # tr: A request
@@ -8881,6 +8601,10 @@ t-d71d9096 = Add folder…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Add the folder where your music lives; the app reads the tags and builds the collection
 t-a3775fe0 = Add the folder where your music lives; the app reads the tags and builds the collection
+
+# pt: Agora não
+# tr: Not now
+t-800b43bc = Not now
 
 # pt: Agora: {nome_atual}
 # tr: Now: {nome_atual}
@@ -10838,6 +10562,10 @@ t-d5e9b3d5 = Choose a source · { $a0 }
 # tr: Choices, quarantines and errors show up here.
 t-233ada8c = Choices, quarantines and errors show up here.
 
+# pt: Escolher a pasta da coleção
+# tr: Choose the collection folder
+t-77696d25 = Choose the collection folder
+
 # pt: Escolher coleção
 # tr: Choose collection
 t-2cb3e982 = Choose collection
@@ -11242,10 +10970,6 @@ t-d28470ae = All albums
 # tr: {a0} stars or more
 t-6b21e2df = { $a0 } stars or more
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: The network only exists because people share, and many only let you download if you share too.
-t-66b92f86 = The network only exists because people share, and many only let you download if you share too.
-
 # pt: Abrir o tutorial
 # tr: Open the tutorial
 t-63002950 = Open the tutorial
@@ -11254,77 +10978,29 @@ t-63002950 = Open the tutorial
 # tr: Tidy up
 t-9c3f5cfd = Tidy up
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: That way you start with your liked songs and playlists, not from scratch.
-t-14593091 = That way you start with your liked songs and playlists, not from scratch.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: Five steps, done on the real screens. The app marks what worked by itself.
-t-a5b25764 = Five steps, done on the real screens. The app marks what worked by itself.
-
-# pt: Começar o tutorial
-# tr: Start the tutorial
-t-f491ea95 = Start the tutorial
-
 # pt: Contar
 # tr: Give feedback
 t-f5d5f602 = Give feedback
-
-# pt: De onde vem a música
-# tr: Where the music comes from
-t-c5a7deb9 = Where the music comes from
 
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: Later, you can find it in the profile menu at the top, under Help.
 t-5954f869 = Later, you can find it in the profile menu at the top, under Help.
 
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: Then try leaving Wi-Fi and playing a song. The result shows up there, in the app's tutorial.
-t-f214ec76 = Then try leaving Wi-Fi and playing a song. The result shows up there, in the app's tutorial.
-
 # pt: Dúvidas rápidas
 # tr: Quick questions
 t-61536cb8 = Quick questions
-
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: Go all the way once, from the request to playing, to see how it works.
-t-e98bd049 = Go all the way once, from the request to playing, to see how it works.
 
 # pt: Feito
 # tr: Done
 t-904f0a12 = Done
 
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: On the phone, tap any song: it comes from the PC right away. In “Downloaded to phone” you choose what is kept.
-t-8fa95745 = On the phone, tap any song: it comes from the PC right away. In “Downloaded to phone” you choose what is kept.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Didn't pair? Keep both on the same Wi-Fi, with the app open on both, and generate a new code.
 t-f70f89b0 = Didn't pair? Keep both on the same Wi-Fi, with the app open on both, and generate a new code.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: Not moving? Try another result, or the other route: a plugin or Soulseek.
-t-ef213606 = Not moving? Try another result, or the other route: a plugin or Soulseek.
-
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: The app downloads in two ways: the plugins you install and Soulseek. One is enough, and you can use both.
-t-dd46d85f = The app downloads in two ways: the plugins you install and Soulseek. One is enough, and you can use both.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: The app comes with no plugins: only install ones from people you trust. On Soulseek, the step is marked when someone answers the search.
-t-785033b2 = The app comes with no plugins: only install ones from people you trust. On Soulseek, the step is marked when someone answers the search.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: The file didn't show up? Drop it onto the Spotify screen.
-t-09d90ccc = The file didn't show up? Drop it onto the Spotify screen.
-
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: The phone plays your entire collection, without downloading, and keeps the songs you play most.
 t-5b505ee1 = The phone plays your entire collection, without downloading, and keeps the songs you play most.
-
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: The tutorial takes you from the first search to music on your phone.
-t-a5af99fc = The tutorial takes you from the first search to music on your phone.
 
 # pt: Passo {a} de {b}
 # tr: Step {a} of {b}
@@ -11333,10 +11009,6 @@ t-ac29b8ed = Step { $a } of { $b }
 # pt: Precisa de atenção
 # tr: Needs attention
 t-00d400fa = Needs attention
-
-# pt: Primeiro download
-# tr: First download
-t-21e4669c = First download
 
 # pt: Próximo passo
 # tr: Next step
@@ -11350,29 +11022,17 @@ t-f7e1d734 = Skipped
 # tr: Want a hand getting started?
 t-79879d6f = Want a hand getting started?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: I highly recommend the tutorial: five steps on the real screens, from your first search to the music on your phone. If you'd rather leave it for later, it's in the profile menu at the top, under Help.
-t-17e123bf = I highly recommend the tutorial: five steps on the real screens, from your first search to the music on your phone. If you'd rather leave it for later, it's in the profile menu at the top, under Help.
+# pt: Sua música
+# tr: Your music
+t-c9c4b5b6 = Your music
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Got stuck on a step? Tell me where: it helps fix it for whoever comes next.
 t-0ddb4146 = Got stuck on a step? Tell me where: it helps fix it for whoever comes next.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: A large folder takes a few minutes the first time it's read. You can keep using the app.
-t-390e2582 = A large folder takes a few minutes the first time it's read. You can keep using the app.
-
-# pt: Vamos fazer juntos?
-# tr: Shall we do it together?
-t-7264b6e1 = Shall we do it together?
-
 # pt: Ver o tutorial
 # tr: See the tutorial
 t-b59cca73 = See the tutorial
-
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: You've done all five steps. You can go back to any of them whenever you want.
-t-08e26c73 = You've done all five steps. You can go back to any of them whenever you want.
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: You've done {a} of {b} tutorial steps.
@@ -13346,6 +13006,10 @@ t-7231e56f = Already downloaded
 # tr: I already have an account
 t-bbc5aec0 = I already have an account
 
+# pt: Lendo as pastas compartilhadas…
+# tr: Reading the shared folders…
+t-b031d77b = Reading the shared folders…
+
 # pt: Lendo as pastas…
 # tr: Reading the folders…
 t-8ad66f5f = Reading the folders…
@@ -13510,6 +13174,10 @@ t-d89ef59b = Asking for the profile…
 # tr: Ask for the list and profile again
 t-2fc6573c = Ask for the list and profile again
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Asking the network: this can take up to 30 seconds.
+t-ec4aa2f1 = Asking the network: this can take up to 30 seconds.
+
 # pt: Perguntando à rede…
 # tr: Asking the network…
 t-72954b01 = Asking the network…
@@ -13609,6 +13277,10 @@ t-2c7a0662 = Try another file name or user.
 # pt: Testar
 # tr: Test
 t-282d443a = Test
+
+# pt: Testar a busca
+# tr: Test the search
+t-c5070567 = Test the search
 
 # pt: Testar a porta
 # tr: Test the port
@@ -16257,6 +15929,10 @@ t-444024d0 = The username has up to 30 characters, with no spaces at the ends.
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: What to always search for (e.g. miles davis kind of blue)
 t-6d21d0a7 = What to always search for (e.g. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: The server accepted the sign-in, but did not confirm the account: searches may come back empty.
+t-ff18263a = The server accepted the sign-in, but did not confirm the account: searches may come back empty.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: The server did not confirm account {usuario}: sign out and back in, or choose another name

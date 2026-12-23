@@ -840,9 +840,9 @@ t-3af782af = Toegang verleend
 # tr: Toegang verleend · {n} nummers
 t-3ced99fa = Toegang verleend · { $n } nummers
 
-# pt: Então recomendo muito o tutorial: ele liga este celular ao PC e traz a primeira música. Se preferir deixar para depois, ele fica em Você › Tutorial.
-# tr: Ik raad de tutorial echt aan: die koppelt deze telefoon aan de pc en haalt de eerste muziek binnen. Als je het liever later doet, blijft hij staan onder Jij › Tutorial.
-t-417db0fb = Ik raad de tutorial echt aan: die koppelt deze telefoon aan de pc en haalt de eerste muziek binnen. Als je het liever later doet, blijft hij staan onder Jij › Tutorial.
+# pt: Ler o QR do PC
+# tr: QR-code van de pc scannen
+t-0cce3bfe = QR-code van de pc scannen
 
 # pt: O Audiophile toca os arquivos que estão no aparelho, na qualidade original, sem anúncios e sem internet. Deixe ele ler a pasta Música.
 # tr: Audiophile speelt de bestanden op je apparaat af, in de originele kwaliteit, zonder advertenties en zonder internet. Laat de app de map Muziek lezen.
@@ -855,10 +855,6 @@ t-7c285f4d = Toegang toestaan
 # pt: Seguir
 # tr: Volgende
 t-50e20016 = Volgende
-
-# pt: Sua música
-# tr: Jouw muziek
-t-c9c4b5b6 = Jouw muziek
 
 # pt: Tem o Audiophile no PC?
 # tr: Heb je Audiophile op je pc?
@@ -2304,10 +2300,6 @@ t-cb6c309d = Audiophile wordt door één persoon in de vrije tijd gemaakt. Ik zi
 # tr: Alleen dit, en niets anders, verlaat je telefoon. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan in de plaats van namen, bestanden en adressen.
 t-b7c4b3a0 = Alleen dit, en niets anders, verlaat je telefoon. Het gaat naar een privébrievenbus die alleen de ontwikkelaar leest. De codes tussen < > staan in de plaats van namen, bestanden en adressen.
 
-# pt: A coleção do PC também toca longe de casa, mais leve para poupar os dados. Este teste confere se o PC responde pelos dados móveis.
-# tr: De collectie van de pc speelt ook af als je ver van huis bent, lichter om data te sparen. Deze test controleert of de pc antwoordt via mobiele data.
-t-42ac0e04 = De collectie van de pc speelt ook af als je ver van huis bent, lichter om data te sparen. Deze test controleert of de pc antwoordt via mobiele data.
-
 # pt: A coleção inteira do PC aparece aqui e toca na hora, sem baixar antes.
 # tr: De hele collectie van de pc verschijnt hier en speelt meteen af, zonder eerst te downloaden.
 t-31172c2b = De hele collectie van de pc verschijnt hier en speelt meteen af, zonder eerst te downloaden.
@@ -2344,10 +2336,6 @@ t-8f5cad10 = Bibliotheek openen
 # tr: De pc openen
 t-38bfb2c3 = De pc openen
 
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas e tocam até sem internet. Dá para mudar a quantidade, somar artistas, álbuns e playlists, e pôr um limite de espaço.
-# tr: De 200 meest beluisterde en de “Favorieten” worden bewaard en spelen ook zonder internet. Je kunt het aantal wijzigen, artiesten, albums en playlists toevoegen en een opslaglimiet instellen.
-t-c7579176 = De 200 meest beluisterde en de “Favorieten” worden bewaard en spelen ook zonder internet. Je kunt het aantal wijzigen, artiesten, albums en playlists toevoegen en een opslaglimiet instellen.
-
 # pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. “Baixar no celular”, no menu de um álbum ou de uma música, guarda mais.
 # tr: De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
 t-b24c635f = De 200 meest beluisterde en de “Favorieten” worden in goede kwaliteit op de telefoon bewaard en spelen zelfs in het vliegtuig. “Downloaden naar telefoon” in het menu van een album of nummer bewaart meer.
@@ -2356,33 +2344,9 @@ t-b24c635f = De 200 meest beluisterde en de “Favorieten” worden in goede kwa
 # tr: Verbinden met de pc…
 t-7aa4443c = Verbinden met de pc…
 
-# pt: Desligue o Wi-Fi do celular por um minuto para testar.
-# tr: Zet de wifi van de telefoon een minuut uit om te testen.
-t-957f9137 = Zet de wifi van de telefoon een minuut uit om te testen.
-
-# pt: Do pareamento até a música tocar aqui. O app marca sozinho o que deu certo.
-# tr: Van koppelen tot muziek die hier speelt. De app markeert zelf wat is gelukt.
-t-4a26d2ba = Van koppelen tot muziek die hier speelt. De app markeert zelf wat is gelukt.
-
-# pt: Escolher o que fica baixado
-# tr: Kiezen wat gedownload blijft
-t-ac913cbf = Kiezen wat gedownload blijft
-
-# pt: Escolher o que vem
-# tr: Kies wat binnenkomt
-t-ee8f303c = Kies wat binnenkomt
-
-# pt: Este celular recebe só o que você escolheu.
-# tr: Deze telefoon krijgt alleen wat je hebt gekozen.
-t-8863374c = Deze telefoon krijgt alleen wat je hebt gekozen.
-
 # pt: Falta permitir este celular no PC: abra Aparelhos por lá.
 # tr: Deze telefoon moet nog op de pc worden toegestaan: open daar Apparaten.
 t-66eff14a = Deze telefoon moet nog op de pc worden toegestaan: open daar Apparaten.
-
-# pt: Fica baixado: {escolha}.
-# tr: Blijft gedownload: {escolha}.
-t-72919745 = Blijft gedownload: { $escolha }.
 
 # pt: Fica para depois
 # tr: Later
@@ -2395,10 +2359,6 @@ t-69713e2b = Dit wacht tot de pc muziek heeft: het verschijnt hier vanzelf.
 # pt: Fica para quando o PC tiver música: ela vem sozinha na próxima sincronização.
 # tr: Blijft staan tot de pc muziek heeft: hij komt vanzelf bij de volgende synchronisatie.
 t-fc329adb = Blijft staan tot de pc muziek heeft: hij komt vanzelf bij de volgende synchronisatie.
-
-# pt: Ler o QR do PC
-# tr: QR-code van de pc scannen
-t-0cce3bfe = QR-code van de pc scannen
 
 # pt: No PC, abra Aparelhos. Depois leia daqui o código que aparece lá.
 # tr: Open op de pc Apparaten. Scan daarna vanaf hier de code die daar verschijnt.
@@ -2420,10 +2380,6 @@ t-2a366391 = De pc heeft nog geen muziek om te sturen, en dat is prima: zodra er
 # tr: De pc heeft nog geen muziek, en dat is prima: zodra er iets binnenkomt, verschijnt het hier vanzelf.
 t-4326db99 = De pc heeft nog geen muziek, en dat is prima: zodra er iets binnenkomt, verschijnt het hier vanzelf.
 
-# pt: O PC já respondeu pelos dados móveis.
-# tr: De pc heeft al geantwoord via mobiele data.
-t-6f5c28c0 = De pc heeft al geantwoord via mobiele data.
-
 # pt: O PC não respondeu por esta rede. Veja se ele está ligado, com o Audiophile aberto, e tente de novo daqui a pouco.
 # tr: De pc heeft op dit netwerk niet gereageerd. Controleer of hij aan staat met Audiophile open, en probeer het zo dadelijk opnieuw.
 t-3268b057 = De pc heeft op dit netwerk niet gereageerd. Controleer of hij aan staat met Audiophile open, en probeer het zo dadelijk opnieuw.
@@ -2431,10 +2387,6 @@ t-3268b057 = De pc heeft op dit netwerk niet gereageerd. Controleer of hij aan s
 # pt: O PC tirou o acesso deste celular. Esqueça o PC e pareie de novo.
 # tr: De pc heeft de toegang van deze telefoon ingetrokken. Vergeet de pc en koppel opnieuw.
 t-1f74c3f0 = De pc heeft de toegang van deze telefoon ingetrokken. Vergeet de pc en koppel opnieuw.
-
-# pt: O que já está no celular toca em qualquer lugar. Este teste é para pedir e receber música longe de casa.
-# tr: Wat al op de telefoon staat, speelt overal. Deze test is om muziek buitenshuis aan te vragen en te ontvangen.
-t-7f658399 = Wat al op de telefoon staat, speelt overal. Deze test is om muziek buitenshuis aan te vragen en te ontvangen.
 
 # pt: O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial.
 # tr: De tutorial koppelt deze telefoon aan je pc en haalt de eerste muziek binnen. Daarna blijft hij staan onder Jij › Tutorial.
@@ -2456,10 +2408,6 @@ t-88e3b70d = Koppel eerst met de pc.
 # tr: Eerste muziek ontvangen
 t-7418562b = Eerste muziek ontvangen
 
-# pt: Se quiser
-# tr: Als je wilt
-t-5f2f739e = Als je wilt
-
 # pt: Seu celular já recebe música do PC. Dá para rever qualquer passo quando quiser.
 # tr: Je telefoon krijgt al muziek van de pc. Je kunt elke stap altijd opnieuw bekijken.
 t-a7e32aa3 = Je telefoon krijgt al muziek van de pc. Je kunt elke stap altijd opnieuw bekijken.
@@ -2468,10 +2416,6 @@ t-a7e32aa3 = Je telefoon krijgt al muziek van de pc. Je kunt elke stap altijd op
 # tr: Nu synchroniseren
 t-6f06ac6d = Nu synchroniseren
 
-# pt: Testar agora
-# tr: Nu testen
-t-354c3a36 = Nu testen
-
 # pt: Tocar uma música do PC
 # tr: Een nummer van de pc afspelen
 t-3082b09f = Een nummer van de pc afspelen
@@ -2479,18 +2423,6 @@ t-3082b09f = Een nummer van de pc afspelen
 # pt: Toque em Sincronizar agora e deixe o app aberto na primeira vez.
 # tr: Tik op Nu synchroniseren en laat de app de eerste keer open.
 t-c2534085 = Tik op Nu synchroniseren en laat de app de eerste keer open.
-
-# pt: Usar fora de casa
-# tr: Buitenshuis gebruiken
-t-daef7eb1 = Buitenshuis gebruiken
-
-# pt: Vem tudo, até você escolher. Dá para receber só alguns artistas, álbuns ou playlists e poupar espaço.
-# tr: Alles komt binnen, tot je kiest. Je kunt alleen sommige artiesten, albums of playlists ontvangen en ruimte besparen.
-t-2b19231b = Alles komt binnen, tot je kiest. Je kunt alleen sommige artiesten, albums of playlists ontvangen en ruimte besparen.
-
-# pt: Você está nos dados móveis. O teste gasta quase nada.
-# tr: Je zit op mobiele data. De test verbruikt bijna niets.
-t-ca55f168 = Je zit op mobiele data. De test verbruikt bijna niets.
 
 # pt: É o PC que procura, baixa e guarda a música. O celular pede e ouve por ele.
 # tr: De pc zoekt, downloadt en bewaart de muziek. De telefoon vraagt erom en speelt het via de pc af.
@@ -6288,34 +6220,6 @@ t-855da0be = "De discografie aanvullen" in het menu van een artiest toont de ont
 # tr: De hele collectie van de pc verschijnt op de telefoon en speelt meteen af, zonder eerst te downloaden. Thuis krijg je het originele bestand; onderweg een lichte versie.
 t-5d2e827c = De hele collectie van de pc verschijnt op de telefoon en speelt meteen af, zonder eerst te downloaden. Thuis krijg je het originele bestand; onderweg een lichte versie.
 
-# pt: A conta entrou, mas ninguém respondeu à busca de teste. Veja o que pode estar atrapalhando.
-# tr: Het account is ingelogd, maar niemand heeft op de testzoekopdracht gereageerd. Kijk wat het kan tegenhouden.
-t-5a5f65a9 = Het account is ingelogd, maar niemand heeft op de testzoekopdracht gereageerd. Kijk wat het kan tegenhouden.
-
-# pt: A conta entrou. Falta ver se a rede responde às buscas.
-# tr: Het account is ingelogd. Nu moet nog worden gecontroleerd of het netwerk op zoekopdrachten reageert.
-t-9b73f133 = Het account is ingelogd. Nu moet nog worden gecontroleerd of het netwerk op zoekopdrachten reageert.
-
-# pt: A conta está guardada. Falta conectar e ver se a rede responde.
-# tr: Het account is opgeslagen. Nu nog verbinden en kijken of het netwerk reageert.
-t-d5f93e74 = Het account is opgeslagen. Nu nog verbinden en kijken of het netwerk reageert.
-
-# pt: A pasta está escolhida. Falta o app ler os arquivos dela.
-# tr: De map is gekozen. De app moet de bestanden er nog lezen.
-t-05cfb0bc = De map is gekozen. De app moet de bestanden er nog lezen.
-
-# pt: A pasta está vazia por enquanto, e tudo bem: o que você baixar entra nela e passa a ser compartilhado. No Soulseek, cada um divide o que tem.
-# tr: De map is voorlopig leeg, en dat is prima: wat je downloadt komt erin en wordt gedeeld. Op Soulseek deelt iedereen wat hij heeft.
-t-af995304 = De map is voorlopig leeg, en dat is prima: wat je downloadt komt erin en wordt gedeeld. Op Soulseek deelt iedereen wat hij heeft.
-
-# pt: A rede respondeu às suas buscas.
-# tr: Het netwerk heeft op je zoekopdrachten gereageerd.
-t-5d84ee08 = Het netwerk heeft op je zoekopdrachten gereageerd.
-
-# pt: Agora não
-# tr: Niet nu
-t-800b43bc = Niet nu
-
 # pt: Amei, na sua biblioteca
 # tr: Favoriet, in je bibliotheek
 t-5f646ea1 = Favoriet, in je bibliotheek
@@ -6340,17 +6244,9 @@ t-44127798 = Download de app
 # tr: Suggestie ophalen
 t-1c12756c = Suggestie ophalen
 
-# pt: Buscar outra
-# tr: Ander zoeken
-t-336b51d0 = Ander zoeken
-
 # pt: Buscar uma música
 # tr: Zoek een nummer
 t-f482b982 = Zoek een nummer
-
-# pt: Chegou! A Esteira espera uns 2 minutos, para ver se vem mais da mesma pasta, e então arruma tudo.
-# tr: Binnen! De Pipeline wacht ongeveer 2 minuten, voor het geval er meer uit dezelfde map komt, en ordent dan alles.
-t-0b7338bd = Binnen! De Pipeline wacht ongeveer 2 minuten, voor het geval er meer uit dezelfde map komt, en ordent dan alles.
 
 # pt: Chegou. A Esteira está arrumando.
 # tr: Aangekomen. De Pipeline ruimt het op.
@@ -6416,33 +6312,13 @@ t-f9775371 = Hij zoekt wat je vraagt (de site van de link, plugins en Soulseek) 
 # tr: Onder “Verbindingsdiagnose” zie je op de telefoon langs welke weg de muziek binnenkomt en hoeveel data die deze maand heeft gebruikt.
 t-80dfac8e = Onder “Verbindingsdiagnose” zie je op de telefoon langs welke weg de muziek binnenkomt en hoeveel data die deze maand heeft gebruikt.
 
-# pt: Entrando na rede…
-# tr: Verbinden met het netwerk…
-t-bfeeed51 = Verbinden met het netwerk…
-
 # pt: Equalizador
 # tr: Equalizer
 t-cfd3613c = Equalizer
 
-# pt: Escolha a pasta da coleção, mesmo vazia: ela é compartilhada sozinha, e os outros veem só as músicas e o que acompanha os discos (letras, capas, encarte).
-# tr: Kies de collectiemap, ook als die leeg is: hij wordt vanzelf gedeeld, en anderen zien alleen de muziek en wat bij de albums hoort (songteksten, hoezen, boekje).
-t-e307120a = Kies de collectiemap, ook als die leeg is: hij wordt vanzelf gedeeld, en anderen zien alleen de muziek en wat bij de albums hoort (songteksten, hoezen, boekje).
-
-# pt: Escolha por onde começar. Um plugin é um arquivo que você instala nas Configurações; o Soulseek pede só um nome e uma senha.
-# tr: Kies waar je wilt beginnen. Een plug-in is een bestand dat je installeert bij Instellingen; Soulseek vraagt alleen een naam en een wachtwoord.
-t-48deb86a = Kies waar je wilt beginnen. Een plug-in is een bestand dat je installeert bij Instellingen; Soulseek vraagt alleen een naam en een wachtwoord.
-
-# pt: Escolher a pasta da coleção
-# tr: De collectiemap kiezen
-t-77696d25 = De collectiemap kiezen
-
 # pt: Escolher outra
 # tr: Andere kiezen
 t-796759a5 = Andere kiezen
-
-# pt: Escolher uma pasta
-# tr: Map kiezen
-t-32d290e2 = Map kiezen
 
 # pt: Estatísticas: o ícone de barras no topo da janela
 # tr: Statistieken: het staafjespictogram bovenaan het venster
@@ -6456,14 +6332,6 @@ t-d830bd91 = FLAC bewaart al het geluid en neemt meer ruimte in. MP3 van 320 kli
 # tr: Een plug-in installeren
 t-8cb7d3d2 = Een plug-in installeren
 
-# pt: Já está na sua coleção. Ouça: o passo se marca na metade da música.
-# tr: Staat al in je collectie. Luister: de stap wordt gemarkeerd halverwege het nummer.
-t-ce95f941 = Staat al in je collectie. Luister: de stap wordt gemarkeerd halverwege het nummer.
-
-# pt: Lendo as pastas compartilhadas…
-# tr: De gedeelde mappen lezen…
-t-b031d77b = De gedeelde mappen lezen…
-
 # pt: Ler de novo
 # tr: Opnieuw lezen
 t-2e9317c5 = Opnieuw lezen
@@ -6475,10 +6343,6 @@ t-32b0f706 = Songtekst en wachtrij
 # pt: Ligar a Esteira
 # tr: De Pipeline inschakelen
 t-da75ad7c = De Pipeline inschakelen
-
-# pt: Mandando para o celular: {la} de {vao} músicas.
-# tr: Verzenden naar de telefoon: {la} van {vao} nummers.
-t-3ef37cb5 = Verzenden naar de telefoon: { $la } van { $vao } nummers.
 
 # pt: Modo offline
 # tr: Offlinemodus
@@ -6492,37 +6356,17 @@ t-87d6fec9 = Favoriete nummers
 # tr: Bij Spotify staat de muziek op hun servers. Hier is ze van jou: bestanden op je computer.
 t-fcd2c529 = Bij Spotify staat de muziek op hun servers. Hier is ze van jou: bestanden op je computer.
 
-# pt: No celular Android, abra github.com/Alamuto/audiophile-releases, baixe o .apk e instale. Depois, no app, toque em Parear e aponte para o código que aparece aqui.
-# tr: Open op je Android-telefoon github.com/Alamuto/audiophile-releases, download de .apk en installeer hem. Tik daarna in de app op Koppelen en richt de camera op de code die hier wordt getoond.
-t-12b8a942 = Open op je Android-telefoon github.com/Alamuto/audiophile-releases, download de .apk en installeer hem. Tik daarna in de app op Koppelen en richt de camera op de code die hier wordt getoond.
-
 # pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
 # tr: Aan het eind maakt het de kopie klaar die naar de telefoon gaat. Heeft het jou nodig, dan verschijnt het verzoek onder "Wacht op jou".
 t-b6925e21 = Aan het eind maakt het de kopie klaar die naar de telefoon gaat. Heeft het jou nodig, dan verschijnt het verzoek onder "Wacht op jou".
-
-# pt: Não achei a pasta {p}. Se ela fica num pen drive ou HD externo, conecte e leia de novo. Se mudou de lugar, escolha outra vez.
-# tr: Ik kan de map {p} niet vinden. Staat die op een usb-stick of externe schijf, sluit die dan aan en lees opnieuw. Is hij verplaatst, kies hem dan opnieuw.
-t-c3603a1c = Ik kan de map { $p } niet vinden. Staat die op een usb-stick of externe schijf, sluit die dan aan en lees opnieuw. Is hij verplaatst, kies hem dan opnieuw.
 
 # pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
 # tr: Niets gevonden? Probeer alleen de artiest, of een deel van de titel. Op de Verlanglijst herhaalt de app de zoekopdracht af en toe voor je.
 t-ddb02b96 = Niets gevonden? Probeer alleen de artiest, of een deel van de titel. Op de Verlanglijst herhaalt de app de zoekopdracht af en toe voor je.
 
-# pt: Não preciso agora
-# tr: Nu niet
-t-5a4239ab = Nu niet
-
-# pt: Não quero baixar músicas
-# tr: Ik wil geen muziek downloaden
-t-6576c4b0 = Ik wil geen muziek downloaden
-
 # pt: Não uso celular
 # tr: Ik gebruik geen telefoon
 t-1ce798cb = Ik gebruik geen telefoon
-
-# pt: Não uso o Spotify
-# tr: Ik gebruik Spotify niet
-t-340d1b3e = Ik gebruik Spotify niet
 
 # pt: O Descobrir toca trechos do que você já tem e quase não ouve.
 # tr: Ontdekken speelt fragmenten van muziek die je al hebt, maar bijna nooit luistert.
@@ -6536,17 +6380,9 @@ t-1d28b035 = De pc moet aan staan, met Audiophile open. Zolang hij open is, slaa
 # tr: De pc zoekt, downloadt, ordent en speelt af. De telefoon speelt de collectie van de pc af via het netwerk en bewaart de nummers die je het meest beluistert.
 t-174815b3 = De pc zoekt, downloadt, ordent en speelt af. De telefoon speelt de collectie van de pc af via het netwerk en bewaart de nummers die je het meest beluistert.
 
-# pt: O Soulseek está desconectado. Conecte para poder buscar.
-# tr: Soulseek is niet verbonden. Maak verbinding om te kunnen zoeken.
-t-26444cf6 = Soulseek is niet verbonden. Maak verbinding om te kunnen zoeken.
-
 # pt: O Soulseek recusou a entrada: {m}
 # tr: Soulseek weigerde de aanmelding: {m}
 t-63bb9cac = Soulseek weigerde de aanmelding: { $m }
-
-# pt: O arquivo chegou. Confira o que vem e clique em "Trazer para o Audiophile".
-# tr: Het bestand is binnen. Bekijk wat er komt en klik op "Naar Audiophile brengen".
-t-31904d5d = Het bestand is binnen. Bekijk wat er komt en klik op "Naar Audiophile brengen".
 
 # pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
 # tr: De telefoon vindt de pc vanzelf, op elk netwerk, zonder een poort op de router open te zetten. Wat gedownload is, speelt ook zonder netwerk.
@@ -6560,10 +6396,6 @@ t-c4207f0d = De telefoon bestuurt wat er op de pc speelt
 # tr: De telefoon buitenshuis
 t-fba5769f = De telefoon buitenshuis
 
-# pt: O celular já terminou uma sincronização.
-# tr: De telefoon heeft een synchronisatie afgerond.
-t-5cb4ba1f = De telefoon heeft een synchronisatie afgerond.
-
 # pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
 # tr: Je accountnaam is openbaar. Anderen zien alleen de muziek die je deelt en wat bij de albums hoort (songteksten, hoezen, boekje).
 t-c2d43e1b = Je accountnaam is openbaar. Anderen zien alleen de muziek die je deelt en wat bij de albums hoort (songteksten, hoezen, boekje).
@@ -6576,17 +6408,9 @@ t-ec81ed7a = Wat de Pipeline doet
 # tr: Wat zijn plug-ins
 t-5ef8dcf5 = Wat zijn plug-ins
 
-# pt: O que você trouxe do Spotify já está aqui.
-# tr: Wat je van Spotify hebt meegenomen, staat al hier.
-t-9f543fd6 = Wat je van Spotify hebt meegenomen, staat al hier.
-
 # pt: O que é o Soulseek
 # tr: Wat is Soulseek
 t-b1149a2f = Wat is Soulseek
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: De server heeft de invoer geaccepteerd, maar het account niet bevestigd: zoekopdrachten kunnen leeg terugkomen.
-t-ff18263a = De server heeft de invoer geaccepteerd, maar het account niet bevestigd: zoekopdrachten kunnen leeg terugkomen.
 
 # pt: Os botões na barra de baixo
 # tr: De knoppen in de onderbalk
@@ -6596,21 +6420,9 @@ t-e7fffd3f = De knoppen in de onderbalk
 # tr: Op de telefoon luisteren zonder downloaden
 t-dcb892e7 = Op de telefoon luisteren zonder downloaden
 
-# pt: Pareado. Agora, no celular, toque em Sincronizar agora.
-# tr: Gekoppeld. Tik nu op de telefoon op Nu synchroniseren.
-t-84c4905a = Gekoppeld. Tik nu op de telefoon op Nu synchroniseren.
-
-# pt: Pareado. Ainda não há música para mandar: quando chegar alguma, o celular recebe sozinho na próxima sincronização.
-# tr: Gekoppeld. Er is nog geen muziek om te sturen: zodra er een komt, ontvangt de telefoon die vanzelf bij de volgende synchronisatie.
-t-41fa01f3 = Gekoppeld. Er is nog geen muziek om te sturen: zodra er een komt, ontvangt de telefoon die vanzelf bij de volgende synchronisatie.
-
 # pt: Parear o celular
 # tr: De telefoon koppelen
 t-562ffa57 = De telefoon koppelen
-
-# pt: Perguntando à rede: pode levar até 30 segundos.
-# tr: Het netwerk wordt bevraagd: dit kan tot 30 seconden duren.
-t-ec4aa2f1 = Het netwerk wordt bevraagd: dit kan tot 30 seconden duren.
 
 # pt: Playlists, na barra lateral
 # tr: Playlists, in de zijbalk
@@ -6619,18 +6431,6 @@ t-1c670dc6 = Playlists, in de zijbalk
 # pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
 # tr: Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
 t-c2bc0e3d = Daarom verandert dezelfde zoekopdracht van dag tot dag, en kan een download op zijn beurt wachten of stoppen als de persoon zijn computer uitzet.
-
-# pt: Primeiro escolha de onde a música vem, no passo 2.
-# tr: Kies eerst waar de muziek vandaan komt, in stap 2.
-t-42bba1ea = Kies eerst waar de muziek vandaan komt, in stap 2.
-
-# pt: Primeiro ligue a Esteira: é ela que arruma o que chega e põe na sua coleção.
-# tr: Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
-t-1c8d741f = Zet eerst de Pipeline aan: die ruimt op wat binnenkomt en zet het in je collectie.
-
-# pt: Procure uma música de que você gosta e baixe um dos resultados. Sem ideia? Experimente The Slip, do Nine Inch Nails: a própria banda liberou o álbum de graça.
-# tr: Zoek een nummer dat je leuk vindt en download een van de resultaten. Geen idee? Probeer The Slip van Nine Inch Nails: de band zelf heeft het album gratis vrijgegeven.
-t-63dedd6a = Zoek een nummer dat je leuk vindt en download een van de resultaten. Geen idee? Probeer The Slip van Nine Inch Nails: de band zelf heeft het album gratis vrijgegeven.
 
 # pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
 # tr: Als de twee netwerken geen directe verbinding toestaan, gaat de muziek versleuteld via een relayserver, tot 96 kbps. Gedownloade nummers wachten dan op de directe route.
@@ -6656,21 +6456,17 @@ t-c4768193 = Spotify Connect
 # tr: Dit zijn kleine programma's die je installeert bij Instellingen › Plug-ins. Elk doet één ding: muziek downloaden, teksten ophalen, gegevens corrigeren of links zoeken.
 t-0944958b = Dit zijn kleine programma's die je installeert bij Instellingen › Plug-ins. Elk doet één ding: muziek downloaden, teksten ophalen, gegevens corrigeren of links zoeken.
 
-# pt: Só para quem usa o Soulseek. Se quiser usá-lo, comece pelo passo 2.
-# tr: Alleen voor wie Soulseek gebruikt. Wil je het gebruiken, begin dan bij stap 2.
-t-caa796a4 = Alleen voor wie Soulseek gebruikt. Wil je het gebruiken, begin dan bij stap 2.
-
 # pt: Tentar agora
 # tr: Nu proberen
 t-66958387 = Nu proberen
 
-# pt: Testar a busca
-# tr: De zoekopdracht testen
-t-c5070567 = De zoekopdracht testen
-
 # pt: Tocar agora
 # tr: Nu afspelen
 t-b70ab696 = Nu afspelen
+
+# pt: Trocar a pasta
+# tr: Map wijzigen
+t-a02ffebe = Map wijzigen
 
 # pt: Trocar de conta
 # tr: Account wisselen
@@ -6684,69 +6480,17 @@ t-371b0bf5 = Een apparaat wil binnenkomen. Controleer de naam en sta het toe.
 # tr: Een verzoek is gestopt en heeft jou nodig: zie de reden in de Pipeline.
 t-70106ac6 = Een verzoek is gestopt en heeft jou nodig: zie de reden in de Pipeline.
 
-# pt: Um site gera um arquivo com as suas listas, e o app o encontra sozinho na pasta Downloads.
-# tr: Een website maakt een bestand met je lijsten, en de app vindt het zelf in de map Downloads.
-t-d7a55e28 = Een website maakt een bestand met je lijsten, en de app vindt het zelf in de map Downloads.
-
-# pt: Uma música baixada pelo app já tocou.
-# tr: Een nummer dat de app heeft gedownload, is al afgespeeld.
-t-d3ac08c1 = Een nummer dat de app heeft gedownload, is al afgespeeld.
-
 # pt: Usar o Soulseek
 # tr: Soulseek gebruiken
 t-896ebd7e = Soulseek gebruiken
-
-# pt: Ver a pasta
-# tr: De map bekijken
-t-8ec7aae6 = De map bekijken
 
 # pt: Ver na Esteira
 # tr: Bekijken in de Pipeline
 t-62b50240 = Bekijken in de Pipeline
 
-# pt: Ver o que atrapalha
-# tr: Zien wat in de weg zit
-t-bd9292c8 = Zien wat in de weg zit
-
-# pt: Ver o que veio
-# tr: Zien wat er is binnengekomen
-t-fb52a7d3 = Zien wat er is binnengekomen
-
 # pt: Ver os aparelhos
 # tr: Apparaten bekijken
 t-21418bb7 = Apparaten bekijken
-
-# pt: Você compartilha {a0}.
-# tr: Je deelt {a0}.
-t-8be4fdc3 = Je deelt { $a0 }.
-
-# pt: Você deixou isto de lado. O app toca as músicas que você puser na pasta da coleção. Se mudar de ideia, é só voltar aqui.
-# tr: Je hebt dit opzijgezet. De app speelt de muziek af die je in de collectiemap zet. Bedenk je het later, dan kom je hier gewoon terug.
-t-5359fd3f = Je hebt dit opzijgezet. De app speelt de muziek af die je in de collectiemap zet. Bedenk je het later, dan kom je hier gewoon terug.
-
-# pt: Você deixou para depois. Quando quiser, é só voltar aqui.
-# tr: Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier terug.
-t-ef6be262 = Je hebt dit voor later gelaten. Wanneer je wilt, kom je gewoon hier terug.
-
-# pt: Você disse que não precisa agora. Quando quiser, é só voltar aqui.
-# tr: Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
-t-f6e64587 = Je zei dat je het nu niet nodig hebt. Als je wilt, kom je hier gewoon terug.
-
-# pt: Você disse que não usa o celular com o app. Se mudar de ideia, é só voltar aqui.
-# tr: Je zei dat je de telefoon niet met de app gebruikt. Als je van gedachten verandert, kom je hier gewoon terug.
-t-60a0ab40 = Je zei dat je de telefoon niet met de app gebruikt. Als je van gedachten verandert, kom je hier gewoon terug.
-
-# pt: Você disse que não usa. Se mudar de ideia, é só voltar aqui.
-# tr: Je zei dat je het niet gebruikt. Als je van gedachte verandert, kom dan hier terug.
-t-6eb45c78 = Je zei dat je het niet gebruikt. Als je van gedachte verandert, kom dan hier terug.
-
-# pt: Você já compartilha músicas.
-# tr: Je deelt al muziek.
-t-d8c6ac85 = Je deelt al muziek.
-
-# pt: Você já tem um plugin que baixa músicas. O Soulseek é opcional.
-# tr: Je hebt al een plug-in die muziek downloadt. Soulseek is optioneel.
-t-b1116115 = Je hebt al een plug-in die muziek downloadt. Soulseek is optioneel.
 
 # pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
 # tr: Het is een netwerk waarin mensen hun eigen collecties ruilen. Er is geen centrale catalogus: elk resultaat is een bestand op iemands computer.
@@ -8149,18 +7893,6 @@ t-4fbc898c = Beginnen
 # tr: Doorgaan
 t-b9c116de = Doorgaan
 
-# pt: DESTAQUE · {a0}
-# tr: ACCENT · {a0}
-t-89f5f1fb = ACCENT · { $a0 }
-
-# pt: Do seu jeito
-# tr: Op jouw manier
-t-d5bf689e = Op jouw manier
-
-# pt: Escolha uma pasta só, mesmo vazia. O Audiophile lê a música dela, guarda nela o que você baixar, já organizado, e a compartilha no Soulseek. Dá para trocar depois em Configurações → Coleção.
-# tr: Kies één map, ook als die leeg is. Audiophile leest de muziek erin, bewaart erin wat je downloadt, al georganiseerd, en deelt die op Soulseek. Je kunt dit later wijzigen onder Instellingen → Collectie.
-t-df1ead2b = Kies één map, ook als die leeg is. Audiophile leest de muziek erin, bewaart erin wat je downloadt, al georganiseerd, en deelt die op Soulseek. Je kunt dit later wijzigen onder Instellingen → Collectie.
-
 # pt: IDIOMA
 # tr: TAAL
 t-f14391d6 = TAAL
@@ -8184,18 +7916,6 @@ t-8872148c = Nu overslaan
 # pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
 # tr: Als de app crasht, kan hij me een rapport sturen met de stappen tot de fout, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt. Het staat standaard uit. Als je het kunt aanzetten, helpt dat me echt: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om te schrijven.
 t-2b7cd085 = Als de app crasht, kan hij me een rapport sturen met de stappen tot de fout, zonder je naam, wachtwoorden, bestanden of wat je hebt getypt. Het staat standaard uit. Als je het kunt aanzetten, helpt dat me echt: de meeste problemen bereiken me nooit, omdat niemand tijd heeft om te schrijven.
-
-# pt: TEMA
-# tr: THEMA
-t-b2226d04 = THEMA
-
-# pt: Tema e cor de destaque. Com uma música tocando, a cor vem da capa; esta vale quando a capa não tem cor. Tudo fica em Configurações → Aparência.
-# tr: Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
-t-dd0422d1 = Thema en accentkleur. Terwijl een nummer speelt, komt de kleur van de cover; deze geldt als de cover geen kleur heeft. Alles staat in Instellingen → Weergave.
-
-# pt: Trocar a pasta
-# tr: Map wijzigen
-t-a02ffebe = Map wijzigen
 
 # pt: Um pedido
 # tr: Een verzoek
@@ -8884,6 +8604,10 @@ t-d71d9096 = Map toevoegen…
 # pt: Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
 # tr: Voeg de map toe waar je muziek staat; de app leest de tags en bouwt de collectie op
 t-a3775fe0 = Voeg de map toe waar je muziek staat; de app leest de tags en bouwt de collectie op
+
+# pt: Agora não
+# tr: Niet nu
+t-800b43bc = Niet nu
 
 # pt: Agora: {nome_atual}
 # tr: Nu: {nome_atual}
@@ -10841,6 +10565,10 @@ t-d5e9b3d5 = Kies een bron · { $a0 }
 # tr: Keuzes, quarantaines en fouten verschijnen hier.
 t-233ada8c = Keuzes, quarantaines en fouten verschijnen hier.
 
+# pt: Escolher a pasta da coleção
+# tr: De collectiemap kiezen
+t-77696d25 = De collectiemap kiezen
+
 # pt: Escolher coleção
 # tr: Collectie kiezen
 t-2cb3e982 = Collectie kiezen
@@ -11245,10 +10973,6 @@ t-d28470ae = Alle albums
 # tr: {a0} sterren of meer
 t-6b21e2df = { $a0 } sterren of meer
 
-# pt: A rede só existe porque as pessoas compartilham, e muita gente só deixa baixar quem também compartilha.
-# tr: Het netwerk bestaat alleen omdat mensen delen, en veel mensen laten alleen downloaden wie zelf ook deelt.
-t-66b92f86 = Het netwerk bestaat alleen omdat mensen delen, en veel mensen laten alleen downloaden wie zelf ook deelt.
-
 # pt: Abrir o tutorial
 # tr: De tutorial openen
 t-63002950 = De tutorial openen
@@ -11257,77 +10981,29 @@ t-63002950 = De tutorial openen
 # tr: Opruimen
 t-9c3f5cfd = Opruimen
 
-# pt: Assim você começa com as suas curtidas e playlists, e não do zero.
-# tr: Zo begin je met je favoriete nummers en playlists, en niet bij nul.
-t-14593091 = Zo begin je met je favoriete nummers en playlists, en niet bij nul.
-
-# pt: Cinco passos, feitos nas telas de verdade. O app marca sozinho o que deu certo.
-# tr: Vijf stappen, gedaan op de echte schermen. De app markeert zelf wat is gelukt.
-t-a5b25764 = Vijf stappen, gedaan op de echte schermen. De app markeert zelf wat is gelukt.
-
-# pt: Começar o tutorial
-# tr: De tutorial starten
-t-f491ea95 = De tutorial starten
-
 # pt: Contar
 # tr: Feedback
 t-f5d5f602 = Feedback
-
-# pt: De onde vem a música
-# tr: Waar de muziek vandaan komt
-t-c5a7deb9 = Waar de muziek vandaan komt
 
 # pt: Depois, ele fica no menu do perfil, no topo, em Ajuda.
 # tr: Daarna staat het in het profielmenu, bovenaan, onder Help.
 t-5954f869 = Daarna staat het in het profielmenu, bovenaan, onder Help.
 
-# pt: Depois, experimente sair do Wi-Fi e tocar uma música. O resultado aparece lá, no tutorial do app.
-# tr: Probeer daarna het wifi te verlaten en een nummer af te spelen. Het resultaat verschijnt daar, in de tutorial van de app.
-t-f214ec76 = Probeer daarna het wifi te verlaten en een nummer af te spelen. Het resultaat verschijnt daar, in de tutorial van de app.
-
 # pt: Dúvidas rápidas
 # tr: Snelle vragen
 t-61536cb8 = Snelle vragen
-
-# pt: Faça o caminho inteiro uma vez, do pedido até tocar, para ver como funciona.
-# tr: Doorloop het hele traject één keer, van het verzoek tot het afspelen, om te zien hoe het werkt.
-t-e98bd049 = Doorloop het hele traject één keer, van het verzoek tot het afspelen, om te zien hoe het werkt.
 
 # pt: Feito
 # tr: Klaar
 t-904f0a12 = Klaar
 
-# pt: No celular, toque em qualquer música: ela vem do PC na hora. Em “Baixado no celular” você escolhe o que fica guardado.
-# tr: Tik op de telefoon op een willekeurig nummer: het komt meteen van de pc. Onder “Gedownload naar telefoon” kies je wat bewaard blijft.
-t-8fa95745 = Tik op de telefoon op een willekeurig nummer: het komt meteen van de pc. Onder “Gedownload naar telefoon” kies je wat bewaard blijft.
-
 # pt: Não pareou? Deixe os dois no mesmo Wi-Fi, com o app aberto nos dois, e gere um código novo.
 # tr: Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
 t-f70f89b0 = Niet gekoppeld? Laat beide op hetzelfde wifi-netwerk, met de app open op beide, en maak een nieuwe code.
 
-# pt: Não sai do lugar? Tente outro resultado, ou o outro caminho: um plugin ou o Soulseek.
-# tr: Komt er niets los? Probeer een ander resultaat, of de andere route: een plug-in of Soulseek.
-t-ef213606 = Komt er niets los? Probeer een ander resultaat, of de andere route: een plug-in of Soulseek.
-
-# pt: O app baixa por dois caminhos: os plugins que você instalar e o Soulseek. Basta um, e dá para usar os dois.
-# tr: De app downloadt op twee manieren: met de plug-ins die je installeert en via Soulseek. Eén is genoeg, en je kunt beide gebruiken.
-t-dd46d85f = De app downloadt op twee manieren: met de plug-ins die je installeert en via Soulseek. Eén is genoeg, en je kunt beide gebruiken.
-
-# pt: O app não vem com plugins: instale só os de quem você confia. No Soulseek, o passo se marca quando alguém responde à busca.
-# tr: De app heeft geen plug-ins: installeer alleen die van mensen die je vertrouwt. Op Soulseek wordt de stap afgevinkt zodra iemand op de zoekopdracht reageert.
-t-785033b2 = De app heeft geen plug-ins: installeer alleen die van mensen die je vertrouwt. Op Soulseek wordt de stap afgevinkt zodra iemand op de zoekopdracht reageert.
-
-# pt: O arquivo não apareceu? Solte-o em cima da tela do Spotify.
-# tr: Het bestand verscheen niet? Sleep het naar het Spotify-scherm.
-t-09d90ccc = Het bestand verscheen niet? Sleep het naar het Spotify-scherm.
-
 # pt: O celular toca a sua coleção inteira, sem baixar, e guarda as que você mais ouve.
 # tr: De telefoon speelt je hele collectie af, zonder downloaden, en bewaart de nummers die je het meest beluistert.
 t-5b505ee1 = De telefoon speelt je hele collectie af, zonder downloaden, en bewaart de nummers die je het meest beluistert.
-
-# pt: O tutorial leva você da primeira busca até a música no celular.
-# tr: De tutorial leidt je van de eerste zoekopdracht naar muziek op de telefoon.
-t-a5af99fc = De tutorial leidt je van de eerste zoekopdracht naar muziek op de telefoon.
 
 # pt: Passo {a} de {b}
 # tr: Stap {a} van {b}
@@ -11336,10 +11012,6 @@ t-ac29b8ed = Stap { $a } van { $b }
 # pt: Precisa de atenção
 # tr: Heeft aandacht nodig
 t-00d400fa = Heeft aandacht nodig
-
-# pt: Primeiro download
-# tr: Eerste download
-t-21e4669c = Eerste download
 
 # pt: Próximo passo
 # tr: Volgende stap
@@ -11353,29 +11025,17 @@ t-f7e1d734 = Overgeslagen
 # tr: Wil je hulp om te beginnen?
 t-79879d6f = Wil je hulp om te beginnen?
 
-# pt: Recomendo muito o tutorial: são cinco passos nas telas de verdade, da primeira busca até a música no celular. Se preferir deixar para depois, ele fica no menu do perfil, no topo, em Ajuda.
-# tr: Ik raad de tutorial echt aan: vijf stappen op de echte schermen, van je eerste zoekopdracht tot de muziek op je telefoon. Wil je het liever later doen? Dan staat het in het profielmenu, bovenaan, onder Help.
-t-17e123bf = Ik raad de tutorial echt aan: vijf stappen op de echte schermen, van je eerste zoekopdracht tot de muziek op je telefoon. Wil je het liever later doen? Dan staat het in het profielmenu, bovenaan, onder Help.
+# pt: Sua música
+# tr: Jouw muziek
+t-c9c4b5b6 = Jouw muziek
 
 # pt: Travou em algum passo? Conte onde foi: ajuda a arrumar para quem vem depois.
 # tr: Ben je ergens vastgelopen? Zeg waar: dat helpt om het te verbeteren voor wie na je komt.
 t-0ddb4146 = Ben je ergens vastgelopen? Zeg waar: dat helpt om het te verbeteren voor wie na je komt.
 
-# pt: Uma pasta grande demora alguns minutos na primeira leitura. Pode seguir usando o app.
-# tr: Een grote map kost bij de eerste keer lezen een paar minuten. Je kunt de app blijven gebruiken.
-t-390e2582 = Een grote map kost bij de eerste keer lezen een paar minuten. Je kunt de app blijven gebruiken.
-
-# pt: Vamos fazer juntos?
-# tr: Zullen we het samen doen?
-t-7264b6e1 = Zullen we het samen doen?
-
 # pt: Ver o tutorial
 # tr: De tutorial bekijken
 t-b59cca73 = De tutorial bekijken
-
-# pt: Você já fez os cinco passos. Dá para rever qualquer um quando quiser.
-# tr: Je hebt alle vijf de stappen gedaan. Je kunt elke stap altijd opnieuw bekijken.
-t-08e26c73 = Je hebt alle vijf de stappen gedaan. Je kunt elke stap altijd opnieuw bekijken.
 
 # pt: Você já fez {a} de {b} passos do tutorial.
 # tr: Je hebt {a} van {b} stappen van de tutorial gedaan.
@@ -13349,6 +13009,10 @@ t-7231e56f = Al gedownload
 # tr: Ik heb al een account
 t-bbc5aec0 = Ik heb al een account
 
+# pt: Lendo as pastas compartilhadas…
+# tr: De gedeelde mappen lezen…
+t-b031d77b = De gedeelde mappen lezen…
+
 # pt: Lendo as pastas…
 # tr: De mappen lezen…
 t-8ad66f5f = De mappen lezen…
@@ -13513,6 +13177,10 @@ t-d89ef59b = Het profiel opvragen…
 # tr: Lijst en profiel opnieuw opvragen
 t-2fc6573c = Lijst en profiel opnieuw opvragen
 
+# pt: Perguntando à rede: pode levar até 30 segundos.
+# tr: Het netwerk wordt bevraagd: dit kan tot 30 seconden duren.
+t-ec4aa2f1 = Het netwerk wordt bevraagd: dit kan tot 30 seconden duren.
+
 # pt: Perguntando à rede…
 # tr: Het netwerk vragen…
 t-72954b01 = Het netwerk vragen…
@@ -13612,6 +13280,10 @@ t-2c7a0662 = Probeer een andere bestandsnaam of gebruiker.
 # pt: Testar
 # tr: Testen
 t-282d443a = Testen
+
+# pt: Testar a busca
+# tr: De zoekopdracht testen
+t-c5070567 = De zoekopdracht testen
 
 # pt: Testar a porta
 # tr: De poort testen
@@ -16260,6 +15932,10 @@ t-444024d0 = De gebruikersnaam mag maximaal 30 tekens hebben, zonder spaties aan
 # pt: O que procurar sempre (ex.: miles davis kind of blue)
 # tr: Waar je altijd naar zoekt (bijv. miles davis kind of blue)
 t-6d21d0a7 = Waar je altijd naar zoekt (bijv. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: De server heeft de invoer geaccepteerd, maar het account niet bevestigd: zoekopdrachten kunnen leeg terugkomen.
+t-ff18263a = De server heeft de invoer geaccepteerd, maar het account niet bevestigd: zoekopdrachten kunnen leeg terugkomen.
 
 # pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
 # tr: De server kon account {usuario} niet bevestigen: meld je af en weer aan, of kies een andere naam
