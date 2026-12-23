@@ -299,7 +299,7 @@ impl Casca {
             return;
         }
         #[cfg(feature = "bancada")]
-        if matches!(qual, "youtube_duvidas" | "verificador_pasta") {
+        if matches!(qual, "youtube_duvidas" | "verificador_pasta" | "verificador_colecao") {
             crate::bancada::fluxos_abas::captura(self, qual, window, cx);
             return;
         }
@@ -1097,6 +1097,7 @@ impl Casca {
                 if self.listas.dialogo.is_none() {
                     use core_store::substitutas::{Falta, Opcao, Par};
                     let o = |album: &str, dur, formato: &str, bits, taxa| Opcao {
+                        fonte_kbps: 0,
                         caminho: format!("C:\\musica\\{album}\\03 Duas Gravações.flac"),
                         titulo: tr!("Duas Gravações").into(),
                         artista: tr!("Artista da Bancada").into(),
@@ -4209,6 +4210,7 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "plugins",
     #[cfg(feature = "bancada")]
     "verificador_pasta",
+    "verificador_colecao",
     "inicio_editar",
     "inicio_albuns",
     "inicio_faixas",

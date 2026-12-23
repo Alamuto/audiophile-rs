@@ -53,15 +53,7 @@ pub fn chave_titulo(t: &str) -> String {
 }
 
 fn melhor(a: &Faixa, b: &Faixa) -> bool {
-    let q = |f: &Faixa| {
-        (
-            f.tocada_vezes,
-            core_library::facetas::sem_perdas(f),
-            f.bits,
-            f.taxa,
-            f.kbps,
-        )
-    };
+    let q = |f: &Faixa| (f.tocada_vezes, core_library::facetas::sem_perdas(f), f.nota_qualidade());
     q(a) > q(b)
 }
 

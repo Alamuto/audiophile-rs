@@ -208,10 +208,10 @@ pub struct Laudinho {
 }
 
 impl Laudinho {
-    pub fn de(l: &core_pipeline::espectro::LaudoArquivo) -> Self {
+    pub fn do_registro(r: &engine::conferencia::Registro) -> Self {
         Laudinho {
-            veredito: l.veredito,
-            corte_hz: l.corte_hz,
+            veredito: r.veredito().unwrap_or(core_pipeline::espectro::Veredito::Indeterminado),
+            corte_hz: r.espectro.as_ref().and_then(|e| e.corte_hz),
         }
     }
 
@@ -1265,17 +1265,21 @@ impl Casca {
             return;
         }
         self.slsk.laudos.insert(id, None);
+        let motor = self.motor.clone();
         cx.spawn(async move |this, cx| {
             let alvo = arquivo.clone();
             let l = cx
                 .background_executor()
                 .spawn(async move {
                     let nunca = std::sync::atomic::AtomicBool::new(false);
-                    core_pipeline::espectro::analisar_arquivo(&alvo, &nunca)
+                    motor.conferir_arquivo(&alvo, false, &nunca)
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                let l = Laudinho::de(&l);
+                let Some(l) = l.as_ref().map(Laudinho::do_registro) else {
+                    me.slsk.laudos.remove(&id); // já saiu dali
+                    return;
+                };
                 me.slsk.laudos.insert(id, Some(l));
                 if l.veredito == core_pipeline::espectro::Veredito::ComPerdas {
                     let nome = arquivo

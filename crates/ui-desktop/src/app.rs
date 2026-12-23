@@ -822,7 +822,6 @@ pub struct Casca {
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
     /// retorno R9, item 16: a conferência de sem perda da coleção
-    pub conferencia: Option<crate::conferir_ui::Conferencia>,
     /// retorno R9, item 24: histórias dos álbuns ("artista\u{1f}álbum"; `None`: buscando)
     pub historias: std::collections::HashMap<String, Option<std::rc::Rc<engine::historia::Historia>>>,
     /// "Atualizar agora" rodando (as revisões do observador não contam)
@@ -1291,7 +1290,6 @@ impl Casca {
             eq_caixa: Rc::default(),
             ajuste_bounds: HashMap::new(),
             varredura: None,
-            conferencia: None,
             historias: Default::default(),
             atualizando: false,
             observador: None,
@@ -1335,6 +1333,7 @@ impl Casca {
                         me.por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
                         me.colecao = Some(Arc::new(c));
                         me.colecao_ms = Some(ms);
+                        me.verificador.recontar = true;
                         me.vistas = Vistas::default();
                         me.indexar_caminhos();
                         me.recarregar_listas();
@@ -2823,6 +2822,9 @@ impl Casca {
                         cx.notify();
                     }
                     if me.saidas_tique(cx) {
+                        cx.notify();
+                    }
+                    if me.verificador_tique(cx) {
                         cx.notify();
                     }
                     if me.repetidas_tique(cx) {

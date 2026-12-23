@@ -24,6 +24,7 @@ pub const FLUXOS: &[&str] = &[
     "saida_faltam",
     "aba_plugins",
     "aba_verificador",
+    "verificador_colecao",
     "aba_duvidas",
     "guia_pasta",
     "guia_sem_nada",
@@ -80,10 +81,11 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
             })?;
             return Ok(onde);
         }
-        // a rolagem mais funda que contém o alvo (pelo caminho de ids)
+        // a rolagem mais funda que contém o alvo (pelo caminho de ids) e está à vista
         let rolagem = arv
             .elementos
             .iter()
+            .filter(|r| r.visivel[3] > 0.0)
             .filter(|r| r.papel == "rolagem" && !r.nome.is_empty() && e.nome.starts_with(&format!("{}.", r.nome)))
             .max_by_key(|r| r.nome.len())
             .map(|r| (r.nome.clone(), r.visivel[1]))
@@ -125,6 +127,7 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "rep_fila" => super::fluxos_repetidas::fila(b),
         "rep_lote" => super::fluxos_repetidas::lote(b),
         "rep_teclado" => super::fluxos_repetidas::teclado(b),
+        "verificador_colecao" => super::fluxos_conferencia::colecao(b),
         "saida_faltam" => super::fluxos_saidas::faltam(b),
         "verif_letras" => super::fluxos_verif::letras(b),
         "guia_pasta" => super::fluxos_guia::com_restauro(b, super::fluxos_guia::com_pasta),

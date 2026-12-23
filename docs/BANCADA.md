@@ -140,6 +140,14 @@ convertem, trocar a capa oferece refazer só essas quatro, e os arquivos da pess
 `emdia_saida_N`; na prévia, `saida_ja-I`, `saida_conv-I`, `saida_duv_ja` e `saida_duv_conv`. As capturas `saidas`,
 `saidas_andando`, `saidas_previa` e `saidas_refazer` mostram os mesmos estados sem ler nada.
 
+`verificador_colecao` confere a coleção pela tela, com cinco WAVs gerados no perfil (`dados/bancada-conferencia`: dois
+cortados em 16 kHz e um em 20,1 kHz): o atalho das Configurações abre "Minha coleção", a conferência acha dois FLAC
+falsos e um suspeito, a coleção montada passa a contar os falsos como com perdas, pedir sem plugin nem Soulseek só avisa,
+"Estão bons" e o "Desfazer" vão e voltam, e abrir a tela de novo mostra o guardado sem conferir outra vez. Os nomes:
+`cfg_verificador`, `verif_modo`, `verif_colecao`, `verif_novas`, `verif_f_*` (filtros), `verif_marca-N`,
+`verif_pedir_falsos`, `verif_pedir_marcados`, `verif_bom_marcados`, `verif_ver_suspeitos`, `verif_copiar`; no arquivo
+aberto, `verif_ouvir`, `verif_melhorar`, `verif_buscar` e `verif_bom`.
+
 `dialogos_0` a `dialogos_7` fazem, em cada captura que abre um diálogo, os gestos de quem não queria responder:
 arrastar a partir do fundo (e voltar ao ponto), arrastar a janela pela barra de título, apertar antes de ele abrir e
 soltar depois, clicar na hora em que ele aparece (em cada botão), o segundo clique de um duplo, arrastar do cartão para
@@ -181,8 +189,8 @@ janela fora da área visível da tela (`--visivel` para ver), e passa por cada c
 captura, a árvore e os problemas de cada quadro. Sai em `testes\relatorios\galeria-*` (`index.html`, as capturas
 lado a lado por caso e configuração; ~280 MB). É o material para revisar a experiência: um agente de UX/UI
 olha os quadros e escreve um relatório ao lado. Apague a pasta depois da revisão. Aceita `--cenario` e `--filtro`
-(vários trechos separados por `|`: `--filtro "repetidas|verificador_pasta"`). `youtube_duvidas`, `verificador_pasta` e `plugins`
-são telas já com conteúdo de exemplo.
+(vários trechos separados por `|`: `--filtro "repetidas|verificador_pasta"`). `youtube_duvidas`,
+`verificador_pasta`, `verificador_colecao` e `plugins` são telas já com conteúdo de exemplo.
 
 ## O canal de controle
 

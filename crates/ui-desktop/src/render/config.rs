@@ -2161,11 +2161,7 @@ impl Casca {
             },
             Bloco {
                 titulo: tr!("Qualidade"),
-                linhas: {
-                    let mut l = self.linhas_conferencia(v, cx);
-                    l.push(repetidas);
-                    l
-                },
+                linhas: vec![self.linha_verificador(v, cx), repetidas],
             },
             Bloco {
                 titulo: tr!("Álbuns, artistas e ordem"),
@@ -2186,55 +2182,23 @@ impl Casca {
         ]
     }
 
-    /// Retorno R9, item 16: "Conferir sem perda": o botão, o progresso e os arquivos que não passaram.
-    fn linhas_conferencia(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
-        let (titulo, sub, rodando, progresso) = match self.conferencia.as_ref() {
-            None => (
-                tr!("Conferir se é sem perda de verdade").to_owned(),
-                tr!("Olha o espectro de cada FLAC (e WAV, AIFF…) da coleção atrás de MP3 convertido. Pode demorar; nada é mexido").to_owned(),
-                false,
-                None,
-            ),
-            Some(c) if c.rodando => (
-                tr!("Conferindo…").to_owned(),
-                trf!("{a0} de {a1} · {a2} com problema", a0 = formatar_milhar(c.feitos), a1 = formatar_milhar(c.total), a2 = c.ruins.len()),
-                true,
-                Some(c.feitos as f32 / c.total.max(1) as f32),
-            ),
-            Some(c) => (
-                tr!("Conferir de novo").to_owned(),
-                if c.ruins.is_empty() {
-                    trf!("{a0} conferidas: todas sem perda de verdade", a0 = formatar_milhar(c.feitos))
-                } else {
-                    trf!("{a0} conferidas · {a1} com problema (abaixo)", a0 = formatar_milhar(c.feitos), a1 = c.ruins.len())
-                },
-                false,
-                None,
-            ),
-        };
-        let botao = if rodando {
-            self.botao(
-                "cfg_conferir",
-                Some("square"),
-                tr!("Parar"),
-                false,
-                v,
-                cx,
-                c(AcaoConfig::PararConferencia),
-            )
-        } else {
-            self.botao(
-                "cfg_conferir",
-                Some("scan-search"),
-                tr!("Conferir"),
-                false,
-                v,
-                cx,
-                c(AcaoConfig::ConferirSemPerda),
-            )
-        };
-        let mut linha = self.linha_cfg(
-            "cfg_conferir_l",
+    /// O atalho para o Verificador, com o resumo da coleção.
+    fn linha_verificador(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+        let (titulo, sub) = self.verificador_situacao();
+        let abrir = Acao::Verificador(crate::verificador_ui::AcaoVerificador::Modo(
+            crate::verificador_ui::Modo::Colecao,
+        ));
+        let botao = self.botao(
+            "cfg_verificador",
+            Some("scan-search"),
+            tr!("Abrir o Verificador"),
+            false,
+            v,
+            cx,
+            abrir,
+        );
+        self.linha_cfg(
+            "cfg_verificador_l",
             "audio-waveform",
             &titulo,
             &sub,
@@ -2242,193 +2206,7 @@ impl Casca {
             None,
             v,
             cx,
-        );
-        if let Some(f) = progresso {
-            let barra = div()
-                .mx(px(54.0))
-                .mb(px(10.0))
-                .h(px(4.0))
-                .rounded_full()
-                .bg(hsla(com_alfa(v.p.text, 0.10)))
-                .overflow_hidden()
-                .child(div().h_full().w(relative(f.clamp(0.02, 1.0))).rounded_full().bg(v.ac()));
-            linha.el = div().flex().flex_col().child(linha.el).child(barra).into_any_element();
-        }
-        let mut linhas = vec![linha];
-        // depois da conferência: o que fazer com os ruins, de uma vez
-        if let Some(c) = self.conferencia.as_ref().filter(|c| !c.rodando && !c.ruins.is_empty()) {
-            let (falsos, todos) = (c.a_pedir(false), c.a_pedir(true));
-            let (n_falsos, n_todos, total, ver_todos) = (falsos.len(), todos.len(), c.ruins.len(), c.todos);
-            let sub = if n_todos == 0 {
-                tr!("Tudo já foi pedido à esteira: acompanhe na tela Esteira").to_owned()
-            } else {
-                tr!("A Esteira procura uma versão sem perdas de verdade (nos seus plugins e no Soulseek) e troca quando ela chega e passa na verificação; a antiga vai para _substituidos").to_owned()
-            };
-            let mut botoes = div().flex().flex_wrap().gap(px(8.0));
-            if n_falsos > 0 {
-                botoes = botoes.child(self.botao(
-                    "cfg_conf_falsos",
-                    Some("sparkles"),
-                    trf!("Versão sem perdas dos FLAC falsos ({a0})", a0 = n_falsos),
-                    true,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::MelhorarConferidos(falsos)),
-                ));
-            }
-            if n_todos > n_falsos {
-                botoes = botoes.child(self.botao(
-                    "cfg_conf_todos",
-                    Some("sparkles"),
-                    trf!("Também os suspeitos ({a0} ao todo)", a0 = n_todos),
-                    n_falsos == 0,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::MelhorarConferidos(todos)),
-                ));
-            }
-            botoes = botoes.child(self.botao(
-                "cfg_conf_copiar",
-                Some("copy"),
-                tr!("Copiar a lista"),
-                false,
-                v,
-                cx,
-                Acao::Config(AcaoConfig::CopiarConferidos),
-            ));
-            if total > crate::conferir_ui::MOSTRAR {
-                let (rotulo, icone) = if ver_todos {
-                    (tr!("Mostrar menos").to_owned(), "chevron-up")
-                } else {
-                    (trf!("Mostrar todos ({a0})", a0 = total), "chevron-down")
-                };
-                botoes = botoes.child(self.botao(
-                    "cfg_conf_ver",
-                    Some(icone),
-                    rotulo,
-                    false,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::ConferenciaTodos(!ver_todos)),
-                ));
-            }
-            linhas.push(Linha {
-                titulo: tr!("O que fazer com eles").to_owned(),
-                sub: sub.clone(),
-                el: div()
-                    .px(px(16.0))
-                    .pb(px(10.0))
-                    .pl(px(54.0))
-                    .flex()
-                    .flex_col()
-                    .gap(px(8.0))
-                    .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(sub))
-                    .child(botoes)
-                    .into_any_element(),
-            });
-        }
-        let (ruins, pedidos): (
-            Vec<(String, crate::slsk_ui::Laudinho)>,
-            std::collections::HashSet<String>,
-        ) = self
-            .conferencia
-            .as_ref()
-            .map(|c| {
-                let n = if c.todos {
-                    c.ruins.len()
-                } else {
-                    crate::conferir_ui::MOSTRAR
-                };
-                (c.ruins.iter().take(n).cloned().collect(), c.pedidos.clone())
-            })
-            .unwrap_or_default();
-        for (i, (caminho, l)) in ruins.into_iter().enumerate() {
-            let pedido = pedidos.contains(&caminho);
-            let (icone, rotulo, porque, tom) = l.selo();
-            let cor = if tom == 2 {
-                hsla(t().tom_erro)
-            } else {
-                hsla(t().tom_aviso)
-            };
-            let p = std::path::Path::new(&caminho);
-            let nome = p
-                .file_name()
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
-            let pasta = p
-                .parent()
-                .and_then(|x| x.file_name())
-                .map(|n| n.to_string_lossy().into_owned())
-                .unwrap_or_default();
-            let abrir = self.mini_botao(
-                ("cfg_conf_pasta", i),
-                "folder-open",
-                tr!("Mostrar na pasta"),
-                false,
-                v,
-                cx,
-                Acao::MostrarNaPasta(caminho.clone()),
-            );
-            let buscar = self.mini_botao(
-                ("cfg_conf_slsk", i),
-                "search",
-                tr!("Buscar no Soulseek e escolher à mão"),
-                false,
-                v,
-                cx,
-                Acao::Config(AcaoConfig::BuscarConferido(caminho.clone())),
-            );
-            let melhorar = if pedido {
-                self.mini_botao(
-                    ("cfg_conf_mel", i),
-                    "check",
-                    tr!("Pedida à esteira: ver na tela Esteira"),
-                    true,
-                    v,
-                    cx,
-                    Acao::Ir(Tela::Esteira),
-                )
-            } else {
-                self.mini_botao(
-                    ("cfg_conf_mel", i),
-                    "sparkles",
-                    tr!("Pedir à esteira uma versão sem perdas de verdade"),
-                    false,
-                    v,
-                    cx,
-                    Acao::Config(AcaoConfig::MelhorarConferidos(vec![caminho.clone()])),
-                )
-            };
-            linhas.push(Linha {
-                titulo: nome.clone(),
-                sub: porque.clone(),
-                el: div()
-                    .id(("cfg_conf", i))
-                    .px(px(16.0))
-                    .py(px(8.0))
-                    .flex()
-                    .items_center()
-                    .gap(px(12.0))
-                    .child(ico(icone, 16.0, cor))
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_w_0()
-                            .flex()
-                            .flex_col()
-                            .child(tipo(div(), t().tipo.callout).truncate().child(nome))
-                            .child(
-                                tipo(div(), t().tipo.caption)
-                                    .text_color(v.tenue())
-                                    .truncate()
-                                    .child(format!("{rotulo} · {pasta} · {porque}")),
-                            ),
-                    )
-                    .child(div().flex().gap(px(6.0)).child(melhorar).child(buscar).child(abrir))
-                    .into_any_element(),
-            });
-        }
-        linhas
+        )
     }
 
     /// Como as listas aparecem: capas, linhas, colunas, busca, repetidas, rolagem.
