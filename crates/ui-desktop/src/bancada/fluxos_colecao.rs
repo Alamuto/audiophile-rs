@@ -70,8 +70,30 @@ pub(super) fn lateral(b: &mut Bancada) -> Result<Option<String>, String> {
     Ok(None)
 }
 
-/// Os cabeçalhos da tabela de Faixas têm todos lugar para o nome e não passam uns por cima dos outros.
+/// Com todas as colunas ligadas, os cabeçalhos da tabela de Faixas têm lugar para o nome e não passam uns por cima dos
+/// outros.
 pub(super) fn colunas(b: &mut Bancada) -> Result<Option<String>, String> {
+    let mut antes = Vec::new();
+    let mut r = Ok(());
+    b.com_casca(|me, _, cx| {
+        antes = me.motor.config().vista.colunas_faixas.clone();
+        let todas = crate::render::colecao::COLUNAS.map(|c| c.0.to_owned()).to_vec();
+        r = me.motor.mudar_config(|c| c.vista.colunas_faixas = todas);
+        cx.notify();
+    });
+    r.map_err(|e| e.to_string())?;
+    let visto = conferir_cabecalhos(b);
+    let mut r = Ok(());
+    b.com_casca(|me, _, cx| {
+        r = me.motor.mudar_config(|c| c.vista.colunas_faixas = antes);
+        cx.notify();
+    });
+    r.map_err(|e| e.to_string())?;
+    b.quadros(2);
+    visto.map(|()| None)
+}
+
+fn conferir_cabecalhos(b: &mut Bancada) -> Result<(), String> {
     b.ir(Tela::Faixas);
     b.quadros(4);
     let arv = b.arvore();
@@ -94,5 +116,5 @@ pub(super) fn colunas(b: &mut Bancada) -> Result<Option<String>, String> {
             return Err(format!("“{}” passa por cima de “{}”", p[0].texto, p[1].texto));
         }
     }
-    Ok(None)
+    Ok(())
 }

@@ -25,7 +25,7 @@ use crate::tokens::{Degrau, Papeis, t};
 mod arrastar;
 mod atalhos;
 mod boas_vindas;
-mod colecao;
+pub(crate) mod colecao;
 pub use colecao::COLUNAS;
 mod aparelhos;
 mod buscar;
