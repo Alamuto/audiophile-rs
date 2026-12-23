@@ -17,7 +17,7 @@ A versão que as pessoas baixam segue sendo a **2.3.0**. O que está no `main` d
   tetos no sync e no Soulseek; arquivo estragado ou texto acentuado não derruba o app; gravação concorrente no banco
   sem "database is locked" (migração 0017).
 - **Tela e desempenho:** coleção grande com menos memória e quadros mais curtos; janela estreita em Faixas e Playlists.
-- **Receptor de relatos:** limites novos no código; o Worker no ar ainda não foi publicado com eles.
+- **Receptor de relatos:** limites novos no código e no ar desde 23/12/2026.
 
 Antes de voltar de uma versão com isso para a 2.3.0 ou anterior, rode `audiophile credenciais texto`; sem isso a versão
 antiga pede os logins de novo.

@@ -17,7 +17,7 @@
 | Ouvir fora de casa | [FORA-DE-CASA.md](FORA-DE-CASA.md) |
 | Celular por streaming (2.0): plano e provas | [R11.md](R11.md), [QUESTIONARIO_R11.md](QUESTIONARIO_R11.md) |
 | Teste no celular de verdade | [ROTEIRO-2.0.0.md](ROTEIRO-2.0.0.md) |
-| Próxima fase (paridade com o SoulSync) | [R10.md](R10.md), [BEMO.md](BEMO.md), [COMPARACAO_SOULSYNC.md](COMPARACAO_SOULSYNC.md) |
+| Próxima fase (paridade com o SoulSync) | [R10.md](R10.md), [BEMO.md](BEMO.md) (cortado), [COMPARACAO_SOULSYNC.md](COMPARACAO_SOULSYNC.md) |
 | Matriz de paridade (gerada por `tools/paridade.py`) | [paridade.md](paridade.md) |
 
 ## Arquivo

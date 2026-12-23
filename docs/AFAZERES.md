@@ -8,7 +8,7 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
 1. **Publicar o que está no `main`** (ver o começo do `SHIP.md`). Publicar só com o sim do usuário.
 2. **Provar no aparelho e na rede de verdade** (lista abaixo).
 3. **Planejar as outras plataformas** (Linux, macOS, iOS), depois da passada de dívida técnica.
-4. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md) e [BEMO.md](BEMO.md).
+4. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.
 
 ## Falta provar
 
