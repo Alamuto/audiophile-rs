@@ -32,7 +32,9 @@ Toda sessão roda `pwsh -File tools/dev/antes-de-enviar.ps1` antes de cada `git 
 com "Tudo certo". Ele roda, nesta ordem, e para no primeiro que falhar: `cargo fmt --check`, `cargo clippy` (com
 a feature da bancada), os testes de código dos pacotes afetados desde `origin/main` (e dos que dependem deles;
 `-Tudo` roda todos) e o modo rápido da bancada (~1 min). Envio só de texto: `-SemBancada`. A CI roda o mesmo modo
-rápido num job à parte; o modo completo fica no workflow manual `bancada-completo`, antes de versões.
+rápido num job à parte; o modo completo (também no workflow manual `bancada-completo`) roda uma vez
+antes de versões x.y (2.5, 3.0); numa versão menor (2.4.1) bastam o `antes-de-enviar` e os cenários ligados à mudança
+(`bancada.py varrer --cenario A --cenario B`).
 
 `perfil.ps1` recusa caminho fora de `testes\` e os dados reais (`%APPDATA%\Audiophile`, `%LOCALAPPDATA%\Audiophile`,
 a coleção). Exemplo: `audiophile_desktop.exe --portatil (pwsh -File tools/dev/perfil.ps1 -Nome plugins)`.

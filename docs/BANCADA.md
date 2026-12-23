@@ -6,7 +6,7 @@ lista todos); regras de onde testar em [TESTES.md](TESTES.md).
 
 ```powershell
 python -X utf8 tools/dev/bancada.py rapido      # ~2 min: todo envio (já incluso em antes-de-enviar.ps1)
-python -X utf8 tools/dev/bancada.py completo    # ~40 min, até os limites: antes de versões
+python -X utf8 tools/dev/bancada.py completo    # 20 a 40 min, até os limites: só antes de versões x.y (2.5, 3.0)
 python -X utf8 tools/dev/bancada.py galeria     # ~5 min: o app de verdade, uma captura de cada caso em 5 configurações
 python -X utf8 tools/dev/bancada.py varrer --cenario padrao --filtro "tela:nova"   # só a parte nova
 python -X utf8 tools/dev/bancada.py limpar      # apaga tudo o que a bancada guarda em testes\tmp\bancada
