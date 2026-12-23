@@ -255,8 +255,23 @@ fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
 
     // "Está bom" e o Desfazer
     clicar_visivel(b, "verif_f_susp")?;
+    ate(b, "o filtro dos suspeitos", |me| {
+        me.verificador.filtro() == Filtro::Suspeitos
+    })?;
     b.quadros(3);
-    clicar_visivel(b, "verif_marca-2")?;
+    // a linha é achada pelo arquivo: a posição muda com a ordem em que a coleção foi lida
+    let mut linha = None;
+    b.com_casca(|me, _, _| {
+        let v = &me.verificador;
+        linha = v
+            .visiveis()
+            .into_iter()
+            .find(|i| v.lista()[*i].caminho.starts_with(pasta));
+    });
+    let Some(linha) = linha else {
+        return Err("o suspeito não está na lista filtrada".into());
+    };
+    clicar_visivel(b, &format!("verif_marca-{linha}"))?;
     b.quadros(3);
     clicar_visivel(b, "verif_bom_marcados")?;
     b.quadros(3);
