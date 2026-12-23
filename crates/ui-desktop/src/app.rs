@@ -824,6 +824,8 @@ pub struct Casca {
     /// retorno R9, item 16: a conferência de sem perda da coleção
     /// retorno R9, item 24: histórias dos álbuns ("artista\u{1f}álbum"; `None`: buscando)
     pub historias: std::collections::HashMap<String, Option<std::rc::Rc<engine::historia::Historia>>>,
+    /// As que a rede não deixou buscar: pedidas de novo quando uma página abrir.
+    pub historias_sem_rede: Vec<String>,
     /// "Atualizar agora" rodando (as revisões do observador não contam)
     pub atualizando: bool,
     pub observador: Option<core_library::observar::Observador>,
@@ -1291,6 +1293,7 @@ impl Casca {
             ajuste_bounds: HashMap::new(),
             varredura: None,
             historias: Default::default(),
+            historias_sem_rede: Vec::new(),
             atualizando: false,
             observador: None,
             avisar_atalhos: false,
@@ -1332,6 +1335,11 @@ impl Casca {
                     Ok(c) => {
                         me.por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
                         me.colecao = Some(Arc::new(c));
+                        // a chave destes é o endereço da coleção, e a memória de uma que se foi pode voltar com
+                        // outra: os índices velhos passavam do fim (pânico no Início)
+                        me.prateleiras = None;
+                        me.cache_artista = None;
+                        me.estatisticas.feita = None;
                         me.colecao_ms = Some(ms);
                         me.verificador.recontar = true;
                         me.vistas = Vistas::default();
@@ -1529,6 +1537,9 @@ impl Casca {
     }
 
     pub fn abrir_detalhe(&mut self, d: Detalhe) {
+        for k in std::mem::take(&mut self.historias_sem_rede) {
+            self.historias.remove(&k);
+        }
         self.detalhe = Some(d);
         self.menu_ordem = false;
         if let Some(m) = self.molas.get_mut("detalhe") {

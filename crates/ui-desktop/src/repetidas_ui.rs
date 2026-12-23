@@ -205,6 +205,12 @@ impl RepetidasUi {
     pub fn na_fila(&self) -> usize {
         self.ops.iter().filter(|o| !matches!(o.fase, Fase::Feita(_))).count()
     }
+
+    /// A coleção ainda vai ser relida pelo que a fila fez.
+    #[cfg(feature = "bancada")]
+    pub fn vai_reler(&self) -> bool {
+        self.suja.is_some()
+    }
 }
 
 fn versao_sugerida(g: &Grupo) -> usize {
@@ -284,7 +290,8 @@ impl Casca {
             if let Some(s) = u.saindo.iter().find(|s| s.chave == g.chave())
                 && let Some(o) = u.ops.iter().find(|o| o.n == s.n)
             {
-                let k = self.v(&chave_mola(s.chave), 1.0).clamp(0.0, 1.0);
+                // a mesma altura que o `repetidas_quadro` devolveu na rolagem
+                let k = if s.fechando { s.ultima / (s.altura + VAO) } else { 1.0 };
                 v.push(Cartao::Resolvido(
                     s.chave,
                     s.n,
@@ -808,12 +815,23 @@ impl Casca {
         let parado = u.mouse.is_none_or(|(_, q)| q.elapsed().as_millis() >= PAUSA_MS);
         // o que sai de cima do mouse é compensado na rolagem, até onde ela alcança
         let mut folga = -f32::from(u.rolagem.offset().y);
+        // os que já encolhem ainda vão gastar a parte deles
+        folga -= u
+            .saindo
+            .iter()
+            .filter(|s| s.fechando && s.acima)
+            .map(|s| s.ultima)
+            .sum::<f32>();
         let mut vao = Vec::new();
         for s in u.saindo.iter().filter(|s| !s.fechando) {
             if s.desde.elapsed().as_millis() < PAUSA_MS {
                 continue;
             }
-            let acima = seguro.is_some_and(|y| limites.get(&s.chave).is_some_and(|b| f32::from(b.origin.y) < y));
+            // sem nada em aberto debaixo do mouse, o que já rolou para fora da vista também não puxa a lista
+            let acima = limites.get(&s.chave).is_some_and(|b| match seguro {
+                Some(y) => f32::from(b.origin.y) < y,
+                None => b.origin.y + b.size.height <= u.rolagem.bounds().origin.y,
+            });
             if acima {
                 if folga < s.altura + VAO {
                     continue;
@@ -844,7 +862,8 @@ impl Casca {
             let nome = chave_mola(s.chave);
             let k = self.v(&nome, 0.0).clamp(0.0, 1.0);
             let k = if k < 0.02 { 0.0 } else { k };
-            let altura = (s.altura + VAO) * k;
+            // em pixels inteiros: a tela arredonda cada cartão, e a soma saía diferente do que volta na rolagem
+            let altura = ((s.altura + VAO) * k).round();
             if s.acima {
                 sobe += s.ultima - altura;
             }

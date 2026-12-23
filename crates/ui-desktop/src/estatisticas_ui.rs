@@ -52,7 +52,7 @@ pub struct EstatisticasUi {
     pub periodo: Periodo,
     pub vista: Option<Rc<Vista>>,
     pub falhou: bool,
-    feita: Option<Chave>,
+    pub(crate) feita: Option<Chave>,
     contando: bool,
     versao: u64,
     pub rolagem: ScrollHandle,
