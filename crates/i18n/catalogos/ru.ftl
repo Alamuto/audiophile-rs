@@ -216,6 +216,30 @@ t-af39f9f0 = скорость, тон и пропуск тишины здесь 
 # tr: {r}: остаётся сделанный здесь выбор
 t-28cac137 = { $r }: остаётся сделанный здесь выбор
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Этот телефон уже связан с ПК. Теперь он будет работать только с «{novo}»; чтобы вернуться, придётся связать заново. Уже полученная музыка останется.
+t-abf8214e = Этот телефон уже связан с ПК. Теперь он будет работать только с «{ $novo }»; чтобы вернуться, придётся связать заново. Уже полученная музыка останется.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Эта ссылка для связывания недействительна. Скопируйте её с ПК ещё раз.
+t-8eaf2c2a = Эта ссылка для связывания недействительна. Скопируйте её с ПК ещё раз.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: ПК будет отправлять музыку на этот телефон и получать его запросы и статистику. Подтверждайте, только если код {codigo} показан на вашем ПК.
+t-e5b65967 = ПК будет отправлять музыку на этот телефон и получать его запросы и статистику. Подтверждайте, только если код { $codigo } показан на вашем ПК.
+
+# pt: PC sem nome
+# tr: ПК без имени
+t-4c9022d8 = ПК без имени
+
+# pt: Parear com “{nome}”?
+# tr: Связать с «{nome}»?
+t-214958ea = Связать с «{ $nome }»?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Сменить ПК и отключиться от «{nome}»?
+t-9b1c20f1 = Сменить ПК и отключиться от «{ $nome }»?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Загрузится на телефон, когда появится на ПК
 t-1a3a43ed = Загрузится на телефон, когда появится на ПК
@@ -400,6 +424,10 @@ t-863cd580 = Без обложек
 # tr: Только трек
 t-52c8c4a4 = Только трек
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Разрешить Tasker запрашивать музыку у ПК?
+t-9c3e991d = Разрешить Tasker запрашивать музыку у ПК?
+
 # pt: Embaralhando
 # tr: Перемешивание
 t-a0273d9d = Перемешивание
@@ -415,6 +443,10 @@ t-d098505c = Связано. Теперь разрешите этот телеф
 # pt: Pareie com o PC para pedir músicas
 # tr: Свяжите телефон с ПК, чтобы заказывать музыку
 t-c800217d = Свяжите телефон с ПК, чтобы заказывать музыку
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Любое приложение на телефоне сможет без вопросов заставить ПК искать и скачивать. Отключается в Настройки › ПК и синхронизация.
+t-be26231e = Любое приложение на телефоне сможет без вопросов заставить ПК искать и скачивать. Отключается в Настройки › ПК и синхронизация.
 
 # pt: O PC está montando a lista…
 # tr: Компьютер составляет список…
@@ -492,6 +524,10 @@ t-4305a558 = Поддерживает переменные Tasker, наприм�
 # tr: Пустой запрос
 t-5e8097ed = Пустой запрос
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile заблокировал: разрешите запросы Tasker в его настройках
+t-e9a0bbc8 = Audiophile заблокировал: разрешите запросы Tasker в его настройках
+
 # pt: O player não respondeu
 # tr: Плеер не ответил
 t-f8ae5723 = Плеер не ответил
@@ -500,6 +536,10 @@ t-f8ae5723 = Плеер не ответил
 # tr: Просит ПК: {c} ({t})
 t-e0c71b4a = Просит ПК: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Запросы других приложений
+t-9ecb3fe8 = Запросы других приложений
+
 # pt: Pedir ao PC
 # tr: Попросить ПК
 t-9dafd74c = Попросить ПК
@@ -507,6 +547,14 @@ t-9dafd74c = Попросить ПК
 # pt: Toca a fila do Audiophile
 # tr: Играет очередь Audiophile
 t-d8cbcc8a = Играет очередь Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Нажмите, чтобы разрешить, если эту задачу в Tasker создали вы.
+t-07ab6aa9 = Нажмите, чтобы разрешить, если эту задачу в Tasker создали вы.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Приложение пыталось запросить музыку у ПК
+t-3cff1134 = Приложение пыталось запросить музыку у ПК
 
 # pt: Toque para abrir o Audiophile
 # tr: Нажмите, чтобы открыть Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Содержимое этих папок не попадает в �
 # tr: Стандартные ( ; / feat. & )
 t-88479987 = Стандартные ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Другие приложения на телефоне могут поручать ПК искать и скачивать музыку
+t-e8c27d54 = Другие приложения на телефоне могут поручать ПК искать и скачивать музыку
+
 # pt: Ouvir a coleção do PC
 # tr: Слушать коллекцию с PC
 t-3d1f04a9 = Слушать коллекцию с PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Папки с музыкой
 # pt: Pastas excluídas
 # tr: Исключённые папки
 t-007d6e30 = Исключённые папки
+
+# pt: Pedidos do Tasker
+# tr: Запросы Tasker
+t-7bc589e0 = Запросы Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: В большой коллекции это может занять несколько минут. Счётчики и любимые сохранятся.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } в высоком разрешении · всё на у
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Наведите камеру на QR-код на экране «Устройства» на ПК
 t-2996bde2 = Наведите камеру на QR-код на экране «Устройства» на ПК
+
+# pt: Pareando…
+# tr: Связываем…
+t-b840be23 = Связываем…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Без камеры QR-код не прочитать
@@ -2568,13 +2628,9 @@ t-40d983ac = Телефон перестаёт делать запросы и с
 # tr: Что выберете, придёт само
 t-8065b58b = Что выберете, придёт само
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
-t-b817045a = Или нажмите на ссылку из QR-кода системной камерой: приложение откроется уже со связыванием.
-
-# pt: Pareando…
-# tr: Связываем…
-t-b840be23 = Связываем…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Или нажмите на ссылку из QR-кода в системной камере: приложение откроется и спросит перед связыванием.
+t-867a6b24 = Или нажмите на ссылку из QR-кода в системной камере: приложение откроется и спросит перед связыванием.
 
 # pt: Parear
 # tr: Связать

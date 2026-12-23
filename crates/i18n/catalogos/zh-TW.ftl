@@ -216,6 +216,30 @@ t-af39f9f0 = 這裡沒有速度、音調與跳過靜音功能
 # tr: {r}：保留你在這裡的選擇
 t-28cac137 = { $r }：保留你在這裡的選擇
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: 這支手機已經配對。之後它只會與「{novo}」連線；要換回來，需要重新配對。已收到的音樂會保留。
+t-abf8214e = 這支手機已經配對。之後它只會與「{ $novo }」連線；要換回來，需要重新配對。已收到的音樂會保留。
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: 此配對連結無效。請從電腦重新複製。
+t-8eaf2c2a = 此配對連結無效。請從電腦重新複製。
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: 電腦會傳送音樂到這支手機，並接收它的請求和統計。只有當代碼 {codigo} 與您電腦上顯示的一致時才確認。
+t-e5b65967 = 電腦會傳送音樂到這支手機，並接收它的請求和統計。只有當代碼 { $codigo } 與您電腦上顯示的一致時才確認。
+
+# pt: PC sem nome
+# tr: 未命名的電腦
+t-4c9022d8 = 未命名的電腦
+
+# pt: Parear com “{nome}”?
+# tr: 與「{nome}」配對？
+t-214958ea = 與「{ $nome }」配對？
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: 更換電腦並離開「{nome}」？
+t-9b1c20f1 = 更換電腦並離開「{ $nome }」？
+
 # pt: Baixa no celular quando chegar no PC
 # tr: 到達電腦後會下載到手機
 t-1a3a43ed = 到達電腦後會下載到手機
@@ -400,6 +424,10 @@ t-863cd580 = 無封面
 # tr: 僅此曲目
 t-52c8c4a4 = 僅此曲目
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: 允許 Tasker 向電腦請求音樂？
+t-9c3e991d = 允許 Tasker 向電腦請求音樂？
+
 # pt: Embaralhando
 # tr: 隨機播放中
 t-a0273d9d = 隨機播放中
@@ -415,6 +443,10 @@ t-d098505c = 已配對。現在請在電腦上允許這支手機。
 # pt: Pareie com o PC para pedir músicas
 # tr: 與電腦配對後即可點播音樂
 t-c800217d = 與電腦配對後即可點播音樂
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: 這支手機上的任何應用程式都能讓電腦搜尋和下載，且不再詢問。可在 設定 › 電腦與同步 中關閉。
+t-be26231e = 這支手機上的任何應用程式都能讓電腦搜尋和下載，且不再詢問。可在 設定 › 電腦與同步 中關閉。
 
 # pt: O PC está montando a lista…
 # tr: 電腦正在建立清單…
@@ -492,6 +524,10 @@ t-4305a558 = 支援 Tasker 變數，例如 %avcomm。
 # tr: 查詢內容為空
 t-5e8097ed = 查詢內容為空
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile 已阻擋：請在其設定中允許 Tasker 請求
+t-e9a0bbc8 = Audiophile 已阻擋：請在其設定中允許 Tasker 請求
+
 # pt: O player não respondeu
 # tr: 播放器沒有回應
 t-f8ae5723 = 播放器沒有回應
@@ -500,6 +536,10 @@ t-f8ae5723 = 播放器沒有回應
 # tr: 詢問電腦：{c}（{t}）
 t-e0c71b4a = 詢問電腦：{ $c }（{ $t }）
 
+# pt: Pedidos de outros apps
+# tr: 其他應用程式的請求
+t-9ecb3fe8 = 其他應用程式的請求
+
 # pt: Pedir ao PC
 # tr: 請電腦處理
 t-9dafd74c = 請電腦處理
@@ -507,6 +547,14 @@ t-9dafd74c = 請電腦處理
 # pt: Toca a fila do Audiophile
 # tr: 播放 Audiophile 佇列
 t-d8cbcc8a = 播放 Audiophile 佇列
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: 如果這個 Tasker 工作是您建立的，點一下即可允許。
+t-07ab6aa9 = 如果這個 Tasker 工作是您建立的，點一下即可允許。
+
+# pt: Um app tentou pedir música ao PC
+# tr: 有應用程式嘗試向電腦請求音樂
+t-3cff1134 = 有應用程式嘗試向電腦請求音樂
 
 # pt: Toque para abrir o Audiophile
 # tr: 點一下開啟 Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = 其中的內容不會列入收藏
 # tr: 預設值（ ; / feat. & ）
 t-88479987 = 預設值（ ; / feat. & ）
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: 手機上的其他應用程式可以讓電腦搜尋和下載音樂
+t-e8c27d54 = 手機上的其他應用程式可以讓電腦搜尋和下載音樂
+
 # pt: Ouvir a coleção do PC
 # tr: 聆聽電腦上的收藏
 t-3d1f04a9 = 聆聽電腦上的收藏
@@ -1107,6 +1159,10 @@ t-cc00670e = 音樂資料夾
 # pt: Pastas excluídas
 # tr: 已排除的資料夾
 t-007d6e30 = 已排除的資料夾
+
+# pt: Pedidos do Tasker
+# tr: Tasker 請求
+t-7bc589e0 = Tasker 請求
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: 收藏很大時可能需要幾分鐘。播放次數與喜愛會保留。
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } 首高解析度 · 全都在裝置上，不需網路
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: 對準電腦「裝置」畫面上的 QR 碼
 t-2996bde2 = 對準電腦「裝置」畫面上的 QR 碼
+
+# pt: Pareando…
+# tr: 配對中…
+t-b840be23 = 配對中…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: 沒有相機就無法讀取 QR 碼
@@ -2568,13 +2628,9 @@ t-40d983ac = 手機將停止請求與同步。已送達的音樂會保留。
 # tr: 你選擇的內容會自動到達
 t-8065b58b = 你選擇的內容會自動到達
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: 或用系統相機點選 QR 碼的連結：App 開啟後會直接開始配對。
-t-b817045a = 或用系統相機點選 QR 碼的連結：App 開啟後會直接開始配對。
-
-# pt: Pareando…
-# tr: 配對中…
-t-b840be23 = 配對中…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: 或用系統相機點一下 QR 連結：應用程式會開啟，並在配對前詢問。
+t-867a6b24 = 或用系統相機點一下 QR 連結：應用程式會開啟，並在配對前詢問。
 
 # pt: Parear
 # tr: 配對

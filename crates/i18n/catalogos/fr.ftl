@@ -216,6 +216,30 @@ t-af39f9f0 = la vitesse, la hauteur et le saut des silences n'existent pas ici
 # tr: {r} : votre choix fait ici est conservé
 t-28cac137 = { $r } : votre choix fait ici est conservé
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Ce téléphone est déjà associé. Il ne parlera plus qu'à « {novo} » ; pour revenir, il faudra l'associer de nouveau. La musique déjà reçue reste.
+t-abf8214e = Ce téléphone est déjà associé. Il ne parlera plus qu'à « { $novo } » ; pour revenir, il faudra l'associer de nouveau. La musique déjà reçue reste.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Ce lien d'association n'est pas valable. Copiez à nouveau celui du PC.
+t-8eaf2c2a = Ce lien d'association n'est pas valable. Copiez à nouveau celui du PC.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Le PC enverra de la musique à ce téléphone et recevra ses demandes et ses statistiques. Ne confirmez que si le code {codigo} est celui affiché sur votre PC.
+t-e5b65967 = Le PC enverra de la musique à ce téléphone et recevra ses demandes et ses statistiques. Ne confirmez que si le code { $codigo } est celui affiché sur votre PC.
+
+# pt: PC sem nome
+# tr: PC sans nom
+t-4c9022d8 = PC sans nom
+
+# pt: Parear com “{nome}”?
+# tr: Associer à « {nome} » ?
+t-214958ea = Associer à « { $nome } » ?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Changer de PC et quitter « {nome} » ?
+t-9b1c20f1 = Changer de PC et quitter « { $nome } » ?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Sera téléchargé sur le téléphone quand il arrivera sur le PC
 t-1a3a43ed = Sera téléchargé sur le téléphone quand il arrivera sur le PC
@@ -400,6 +424,10 @@ t-863cd580 = Sans pochettes
 # tr: Le titre seul
 t-52c8c4a4 = Le titre seul
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Autoriser Tasker à demander de la musique au PC ?
+t-9c3e991d = Autoriser Tasker à demander de la musique au PC ?
+
 # pt: Embaralhando
 # tr: Lecture aléatoire
 t-a0273d9d = Lecture aléatoire
@@ -415,6 +443,10 @@ t-d098505c = Associé. Autorisez maintenant ce téléphone sur le PC.
 # pt: Pareie com o PC para pedir músicas
 # tr: Associez le PC pour demander de la musique
 t-c800217d = Associez le PC pour demander de la musique
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: N'importe quelle appli de ce téléphone pourra faire chercher et télécharger le PC, sans demander. Désactivable dans Paramètres › PC et synchronisation.
+t-be26231e = N'importe quelle appli de ce téléphone pourra faire chercher et télécharger le PC, sans demander. Désactivable dans Paramètres › PC et synchronisation.
 
 # pt: O PC está montando a lista…
 # tr: Le PC prépare la liste…
@@ -492,6 +524,10 @@ t-4305a558 = Accepte les variables Tasker, comme %avcomm.
 # tr: Requête vide
 t-5e8097ed = Requête vide
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile l'a bloqué : autorisez les demandes de Tasker dans ses paramètres
+t-e9a0bbc8 = Audiophile l'a bloqué : autorisez les demandes de Tasker dans ses paramètres
+
 # pt: O player não respondeu
 # tr: Le lecteur n'a pas répondu
 t-f8ae5723 = Le lecteur n'a pas répondu
@@ -500,6 +536,10 @@ t-f8ae5723 = Le lecteur n'a pas répondu
 # tr: Demande au PC : {c} ({t})
 t-e0c71b4a = Demande au PC : { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Demandes d'autres applis
+t-9ecb3fe8 = Demandes d'autres applis
+
 # pt: Pedir ao PC
 # tr: Demander au PC
 t-9dafd74c = Demander au PC
@@ -507,6 +547,14 @@ t-9dafd74c = Demander au PC
 # pt: Toca a fila do Audiophile
 # tr: Lit la file d'attente d'Audiophile
 t-d8cbcc8a = Lit la file d'attente d'Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Touchez pour autoriser, si c'est vous qui avez créé cette tâche dans Tasker.
+t-07ab6aa9 = Touchez pour autoriser, si c'est vous qui avez créé cette tâche dans Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Une appli a essayé de demander de la musique au PC
+t-3cff1134 = Une appli a essayé de demander de la musique au PC
 
 # pt: Toque para abrir o Audiophile
 # tr: Touchez pour ouvrir Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Ce qu'ils contiennent reste hors de la collection
 # tr: Les valeurs par défaut ( ; / feat. & )
 t-88479987 = Les valeurs par défaut ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: D'autres applis du téléphone peuvent demander au PC de chercher et télécharger de la musique
+t-e8c27d54 = D'autres applis du téléphone peuvent demander au PC de chercher et télécharger de la musique
+
 # pt: Ouvir a coleção do PC
 # tr: Écouter la collection du PC
 t-3d1f04a9 = Écouter la collection du PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Dossiers de musique
 # pt: Pastas excluídas
 # tr: Dossiers exclus
 t-007d6e30 = Dossiers exclus
+
+# pt: Pedidos do Tasker
+# tr: Demandes de Tasker
+t-7bc589e0 = Demandes de Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Cela peut prendre quelques minutes sur une grande collection. Les compteurs et les titres aimés sont conservés.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } en haute résolution · tout sur l'appareil, sans intern
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Visez le QR code sur l'écran Appareils du PC
 t-2996bde2 = Visez le QR code sur l'écran Appareils du PC
+
+# pt: Pareando…
+# tr: Association…
+t-b840be23 = Association…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Sans la caméra, impossible de lire le QR code
@@ -2568,13 +2628,9 @@ t-40d983ac = Le téléphone n'envoie plus de demandes et ne se synchronise plus.
 # tr: Ce que vous choisissez arrive tout seul
 t-8065b58b = Ce que vous choisissez arrive tout seul
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Ou touchez le lien du QR code avec l'appareil photo du système : l'app s'ouvre déjà en cours d'association.
-t-b817045a = Ou touchez le lien du QR code avec l'appareil photo du système : l'app s'ouvre déjà en cours d'association.
-
-# pt: Pareando…
-# tr: Association…
-t-b840be23 = Association…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Ou touchez le lien du QR avec l'appareil photo du système : l'appli s'ouvre et demande avant d'associer.
+t-867a6b24 = Ou touchez le lien du QR avec l'appareil photo du système : l'appli s'ouvre et demande avant d'associer.
 
 # pt: Parear
 # tr: Associer

@@ -216,6 +216,30 @@ t-af39f9f0 = lez, deng û derbazkirina bêdengiyê li vir tune ne
 # tr: {r}: bijartina vir dimîne
 t-28cac137 = { $r }: bijartina vir dimîne
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Ev telefon jixwe girêdayî ye. Êdî ew ê tenê bi “{novo}” re biaxive; ji bo vegerê divê dîsa were girêdan. Muzîka ku hatiye dimîne.
+t-abf8214e = Ev telefon jixwe girêdayî ye. Êdî ew ê tenê bi “{ $novo }” re biaxive; ji bo vegerê divê dîsa were girêdan. Muzîka ku hatiye dimîne.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Ev lînka girêdanê ne derbasdar e. Ya PC'yê dîsa kopî bike.
+t-8eaf2c2a = Ev lînka girêdanê ne derbasdar e. Ya PC'yê dîsa kopî bike.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PC wê muzîkê ji vê telefonê re bişîne û daxwaz û statîstîkên wê bistîne. Tenê heke koda {codigo} li ser PC'ya te xuya dibe piştrast bike.
+t-e5b65967 = PC wê muzîkê ji vê telefonê re bişîne û daxwaz û statîstîkên wê bistîne. Tenê heke koda { $codigo } li ser PC'ya te xuya dibe piştrast bike.
+
+# pt: PC sem nome
+# tr: PC'ya bênav
+t-4c9022d8 = PC'ya bênav
+
+# pt: Parear com “{nome}”?
+# tr: Bi “{nome}” re were girêdan?
+t-214958ea = Bi “{ $nome }” re were girêdan?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: PC were guhertin û “{nome}” were hiştin?
+t-9b1c20f1 = PC were guhertin û “{ $nome }” were hiştin?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Dema ku digihîje komputerê, li ser telefonê tê daxistin
 t-1a3a43ed = Dema ku digihîje komputerê, li ser telefonê tê daxistin
@@ -400,6 +424,10 @@ t-863cd580 = Bê ber
 # tr: Tenê stran
 t-52c8c4a4 = Tenê stran
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Bila Tasker ji PC'yê muzîkê bixwaze?
+t-9c3e991d = Bila Tasker ji PC'yê muzîkê bixwaze?
+
 # pt: Embaralhando
 # tr: Tê tevlihevkirin
 t-a0273d9d = Tê tevlihevkirin
@@ -415,6 +443,10 @@ t-d098505c = Hat girêdan. Niha vê telefonê li ser PC destûr bide.
 # pt: Pareie com o PC para pedir músicas
 # tr: Ji bo daxwaza muzîkê bi PC re cot bike
 t-c800217d = Ji bo daxwaza muzîkê bi PC re cot bike
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Her sepana vê telefonê dikare bêyî pirsînê bi PC'yê lêgerîn û daxistinê bide kirin. Ew di Mîheng › PC û hevdemkirin de tê girtin.
+t-be26231e = Her sepana vê telefonê dikare bêyî pirsînê bi PC'yê lêgerîn û daxistinê bide kirin. Ew di Mîheng › PC û hevdemkirin de tê girtin.
 
 # pt: O PC está montando a lista…
 # tr: PC lîsteyê amade dike…
@@ -492,6 +524,10 @@ t-4305a558 = Guherbarên Tasker qebûl dike, wekî %avcomm.
 # tr: Pirsa vala
 t-5e8097ed = Pirsa vala
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile ew asteng kir: di mîhengên wê de destûrê bide daxwazên Tasker
+t-e9a0bbc8 = Audiophile ew asteng kir: di mîhengên wê de destûrê bide daxwazên Tasker
+
 # pt: O player não respondeu
 # tr: Lêder bersiv neda
 t-f8ae5723 = Lêder bersiv neda
@@ -500,6 +536,10 @@ t-f8ae5723 = Lêder bersiv neda
 # tr: Ji PC re dibêje: {c} ({t})
 t-e0c71b4a = Ji PC re dibêje: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Daxwazên sepanên din
+t-9ecb3fe8 = Daxwazên sepanên din
+
 # pt: Pedir ao PC
 # tr: Ji PC bixwaze
 t-9dafd74c = Ji PC bixwaze
@@ -507,6 +547,14 @@ t-9dafd74c = Ji PC bixwaze
 # pt: Toca a fila do Audiophile
 # tr: Rêzika Audiophile lê dide
 t-d8cbcc8a = Rêzika Audiophile lê dide
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Heke te ev kar di Tasker de çêkiriye, ji bo destûrdanê bitikîne.
+t-07ab6aa9 = Heke te ev kar di Tasker de çêkiriye, ji bo destûrdanê bitikîne.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Sepanekê xwest ji PC'yê muzîkê bixwaze
+t-3cff1134 = Sepanekê xwest ji PC'yê muzîkê bixwaze
 
 # pt: Toque para abrir o Audiophile
 # tr: Ji bo vekirina Audiophile bitikîne
@@ -1076,6 +1124,10 @@ t-964caa46 = Ya tê de ye ji koleksiyonê dernakeve
 # tr: Yên bingehîn ( ; / feat. & )
 t-88479987 = Yên bingehîn ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Sepanên din ên telefonê dikarin bi PC'yê muzîkê bidin gerîn û daxistin
+t-e8c27d54 = Sepanên din ên telefonê dikarin bi PC'yê muzîkê bidin gerîn û daxistin
+
 # pt: Ouvir a coleção do PC
 # tr: Berhevoka PC guhdar bike
 t-3d1f04a9 = Berhevoka PC guhdar bike
@@ -1107,6 +1159,10 @@ t-cc00670e = Peldankên muzîkê
 # pt: Pastas excluídas
 # tr: Peldankên derxistî
 t-007d6e30 = Peldankên derxistî
+
+# pt: Pedidos do Tasker
+# tr: Daxwazên Tasker
+t-7bc589e0 = Daxwazên Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Di koleksiyoneke mezin de dibe ku çend deqe bidome. Jimar û hezkirin dimînin.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } di rezolûsyona bilind de · her tişt li ser cîhazê, 
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Ber bi QR-ya li ser dîmena Cîhazên PC ve bibe
 t-2996bde2 = Ber bi QR-ya li ser dîmena Cîhazên PC ve bibe
+
+# pt: Pareando…
+# tr: Tê girêdan…
+t-b840be23 = Tê girêdan…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Bê kamera QR nayê xwendin
@@ -2568,13 +2628,9 @@ t-40d983ac = Telefon êdî daxwaz nake û hevgirtinê nake. Muzîka ku berê hat
 # tr: Ya ku hilbijêrî bixwe tê
 t-8065b58b = Ya ku hilbijêrî bixwe tê
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: An jî bi kamerayê pergalê li girêdana QR bitikîne: sepan ji berê ve di nav girêdanê de vedibe.
-t-b817045a = An jî bi kamerayê pergalê li girêdana QR bitikîne: sepan ji berê ve di nav girêdanê de vedibe.
-
-# pt: Pareando…
-# tr: Tê girêdan…
-t-b840be23 = Tê girêdan…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: An jî bi kameraya pergalê lînka QR bitikîne: sepan vedibe û berî girêdanê dipirse.
+t-867a6b24 = An jî bi kameraya pergalê lînka QR bitikîne: sepan vedibe û berî girêdanê dipirse.
 
 # pt: Parear
 # tr: Bigirêde

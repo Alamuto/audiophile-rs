@@ -216,6 +216,30 @@ t-af39f9f0 = rychlost, výška tónu a přeskakování ticha tu nejsou
 # tr: {r}: platí volba provedená tady
 t-28cac137 = { $r }: platí volba provedená tady
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Tento telefon už je spárovaný. Bude komunikovat jen s „{novo}“; pro návrat je nutné ho znovu spárovat. Hudba, která už dorazila, zůstane.
+t-abf8214e = Tento telefon už je spárovaný. Bude komunikovat jen s „{ $novo }“; pro návrat je nutné ho znovu spárovat. Hudba, která už dorazila, zůstane.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Tento párovací odkaz neplatí. Zkopírujte znovu odkaz z PC.
+t-8eaf2c2a = Tento párovací odkaz neplatí. Zkopírujte znovu odkaz z PC.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PC bude do tohoto telefonu posílat hudbu a přijímat jeho požadavky a statistiky. Potvrďte jen tehdy, když se kód {codigo} zobrazuje na vašem PC.
+t-e5b65967 = PC bude do tohoto telefonu posílat hudbu a přijímat jeho požadavky a statistiky. Potvrďte jen tehdy, když se kód { $codigo } zobrazuje na vašem PC.
+
+# pt: PC sem nome
+# tr: PC bez názvu
+t-4c9022d8 = PC bez názvu
+
+# pt: Parear com “{nome}”?
+# tr: Spárovat s „{nome}“?
+t-214958ea = Spárovat s „{ $nome }“?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Změnit PC a opustit „{nome}“?
+t-9b1c20f1 = Změnit PC a opustit „{ $nome }“?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Stáhne se do telefonu, až dorazí do PC
 t-1a3a43ed = Stáhne se do telefonu, až dorazí do PC
@@ -400,6 +424,10 @@ t-863cd580 = Bez obalů
 # tr: Jen skladba
 t-52c8c4a4 = Jen skladba
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Povolit Taskeru žádat PC o hudbu?
+t-9c3e991d = Povolit Taskeru žádat PC o hudbu?
+
 # pt: Embaralhando
 # tr: Náhodné pořadí
 t-a0273d9d = Náhodné pořadí
@@ -415,6 +443,10 @@ t-d098505c = Spárováno. Nyní povolte tento telefon v PC.
 # pt: Pareie com o PC para pedir músicas
 # tr: Spárujte s počítačem a žádejte o hudbu
 t-c800217d = Spárujte s počítačem a žádejte o hudbu
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Kterákoli aplikace v telefonu bude moci bez ptaní nechat PC hledat a stahovat. Vypnete to v Nastavení › PC a synchronizace.
+t-be26231e = Kterákoli aplikace v telefonu bude moci bez ptaní nechat PC hledat a stahovat. Vypnete to v Nastavení › PC a synchronizace.
 
 # pt: O PC está montando a lista…
 # tr: Počítač sestavuje seznam…
@@ -492,6 +524,10 @@ t-4305a558 = Přijímá proměnné Taskeru, například %avcomm.
 # tr: Prázdný dotaz
 t-5e8097ed = Prázdný dotaz
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile to zablokoval: povolte požadavky Taskeru v jeho nastavení
+t-e9a0bbc8 = Audiophile to zablokoval: povolte požadavky Taskeru v jeho nastavení
+
 # pt: O player não respondeu
 # tr: Přehrávač neodpověděl
 t-f8ae5723 = Přehrávač neodpověděl
@@ -500,6 +536,10 @@ t-f8ae5723 = Přehrávač neodpověděl
 # tr: Žádá PC: {c} ({t})
 t-e0c71b4a = Žádá PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Požadavky jiných aplikací
+t-9ecb3fe8 = Požadavky jiných aplikací
+
 # pt: Pedir ao PC
 # tr: Požádat PC
 t-9dafd74c = Požádat PC
@@ -507,6 +547,14 @@ t-9dafd74c = Požádat PC
 # pt: Toca a fila do Audiophile
 # tr: Přehraje frontu Audiophile
 t-d8cbcc8a = Přehraje frontu Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Klepnutím povolíte, pokud jste tuto úlohu v Taskeru vytvořili vy.
+t-07ab6aa9 = Klepnutím povolíte, pokud jste tuto úlohu v Taskeru vytvořili vy.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Aplikace se pokusila požádat PC o hudbu
+t-3cff1134 = Aplikace se pokusila požádat PC o hudbu
 
 # pt: Toque para abrir o Audiophile
 # tr: Klepnutím otevřete Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Co je v nich, zůstane mimo sbírku
 # tr: Výchozí ( ; / feat. & )
 t-88479987 = Výchozí ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Jiné aplikace v telefonu mohou nechat PC hledat a stahovat hudbu
+t-e8c27d54 = Jiné aplikace v telefonu mohou nechat PC hledat a stahovat hudbu
+
 # pt: Ouvir a coleção do PC
 # tr: Poslouchat sbírku z PC
 t-3d1f04a9 = Poslouchat sbírku z PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Složky s hudbou
 # pt: Pastas excluídas
 # tr: Vyloučené složky
 t-007d6e30 = Vyloučené složky
+
+# pt: Pedidos do Tasker
+# tr: Požadavky Taskeru
+t-7bc589e0 = Požadavky Taskeru
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: U velké sbírky to může trvat několik minut. Počty přehrání a oblíbené zůstanou.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } ve vysokém rozlišení · vše v zařízení, bez inter
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Zaměřte na QR kód na obrazovce Zařízení v PC
 t-2996bde2 = Zaměřte na QR kód na obrazovce Zařízení v PC
+
+# pt: Pareando…
+# tr: Páruje se…
+t-b840be23 = Páruje se…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Bez fotoaparátu nelze QR kód přečíst
@@ -2568,13 +2628,9 @@ t-40d983ac = Telefon přestane žádat a synchronizovat. Hudba, která už doraz
 # tr: Co vybereš, přijde samo
 t-8065b58b = Co vybereš, přijde samo
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Nebo klepněte na odkaz z QR kódu systémovým fotoaparátem: aplikace se otevře rovnou se spárováním.
-t-b817045a = Nebo klepněte na odkaz z QR kódu systémovým fotoaparátem: aplikace se otevře rovnou se spárováním.
-
-# pt: Pareando…
-# tr: Páruje se…
-t-b840be23 = Páruje se…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Nebo klepněte na odkaz z QR systémovým fotoaparátem: aplikace se otevře a před spárováním se zeptá.
+t-867a6b24 = Nebo klepněte na odkaz z QR systémovým fotoaparátem: aplikace se otevře a před spárováním se zeptá.
 
 # pt: Parear
 # tr: Spárovat

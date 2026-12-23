@@ -216,6 +216,30 @@ t-af39f9f0 = velocidade, tom e saltar silêncio não existem aqui
 # tr: {r}: mantém-se a escolha feita aqui
 t-28cac137 = { $r }: mantém-se a escolha feita aqui
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Este telemóvel já está emparelhado. Passa a falar só com “{novo}”; para voltar, é preciso emparelhar de novo. A música que já chegou fica.
+t-abf8214e = Este telemóvel já está emparelhado. Passa a falar só com “{ $novo }”; para voltar, é preciso emparelhar de novo. A música que já chegou fica.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Esta ligação de emparelhamento não é válida. Copie de novo a do PC.
+t-8eaf2c2a = Esta ligação de emparelhamento não é válida. Copie de novo a do PC.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: O PC vai enviar música para este telemóvel e receber os pedidos e as estatísticas daqui. Confirme apenas se o código {codigo} for o que aparece no seu PC.
+t-e5b65967 = O PC vai enviar música para este telemóvel e receber os pedidos e as estatísticas daqui. Confirme apenas se o código { $codigo } for o que aparece no seu PC.
+
+# pt: PC sem nome
+# tr: PC sem nome
+t-4c9022d8 = PC sem nome
+
+# pt: Parear com “{nome}”?
+# tr: Emparelhar com “{nome}”?
+t-214958ea = Emparelhar com “{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Mudar de PC e deixar “{nome}”?
+t-9b1c20f1 = Mudar de PC e deixar “{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Transfere para o telemóvel quando chegar ao PC
 t-1a3a43ed = Transfere para o telemóvel quando chegar ao PC
@@ -400,6 +424,10 @@ t-863cd580 = Sem capas
 # tr: Só a faixa
 t-52c8c4a4 = Só a faixa
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Deixar o Tasker pedir música ao PC?
+t-9c3e991d = Deixar o Tasker pedir música ao PC?
+
 # pt: Embaralhando
 # tr: Em modo aleatório
 t-a0273d9d = Em modo aleatório
@@ -415,6 +443,10 @@ t-d098505c = Emparelhado. Agora permita este telemóvel no PC.
 # pt: Pareie com o PC para pedir músicas
 # tr: Emparelhe com o PC para pedir músicas
 t-c800217d = Emparelhe com o PC para pedir músicas
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Qualquer app deste telemóvel passa a poder mandar o PC procurar e transferir, sem perguntar. Pode desligar em Definições › PC e sincronização.
+t-be26231e = Qualquer app deste telemóvel passa a poder mandar o PC procurar e transferir, sem perguntar. Pode desligar em Definições › PC e sincronização.
 
 # pt: O PC está montando a lista…
 # tr: O PC está a montar a lista…
@@ -492,6 +524,10 @@ t-4305a558 = Aceita variáveis do Tasker, como %avcomm.
 # tr: Consulta vazia
 t-5e8097ed = Consulta vazia
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: O Audiophile não deixou: permita os pedidos do Tasker nas definições dele
+t-e9a0bbc8 = O Audiophile não deixou: permita os pedidos do Tasker nas definições dele
+
 # pt: O player não respondeu
 # tr: O leitor não respondeu
 t-f8ae5723 = O leitor não respondeu
@@ -500,6 +536,10 @@ t-f8ae5723 = O leitor não respondeu
 # tr: Pede ao PC: {c} ({t})
 t-e0c71b4a = Pede ao PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Pedidos de outras apps
+t-9ecb3fe8 = Pedidos de outras apps
+
 # pt: Pedir ao PC
 # tr: Pedir ao PC
 t-9dafd74c = Pedir ao PC
@@ -507,6 +547,14 @@ t-9dafd74c = Pedir ao PC
 # pt: Toca a fila do Audiophile
 # tr: Reproduz a fila do Audiophile
 t-d8cbcc8a = Reproduz a fila do Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Toque para permitir, se foi você que criou esta tarefa no Tasker.
+t-07ab6aa9 = Toque para permitir, se foi você que criou esta tarefa no Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Uma app tentou pedir música ao PC
+t-3cff1134 = Uma app tentou pedir música ao PC
 
 # pt: Toque para abrir o Audiophile
 # tr: Toque para abrir o Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = O que está nelas fica fora da coleção
 # tr: Os predefinidos ( ; / feat. & )
 t-88479987 = Os predefinidos ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Outras apps do telemóvel podem mandar o PC procurar e transferir música
+t-e8c27d54 = Outras apps do telemóvel podem mandar o PC procurar e transferir música
+
 # pt: Ouvir a coleção do PC
 # tr: Ouvir a coleção do PC
 t-3d1f04a9 = Ouvir a coleção do PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Pastas com música
 # pt: Pastas excluídas
 # tr: Pastas excluídas
 t-007d6e30 = Pastas excluídas
+
+# pt: Pedidos do Tasker
+# tr: Pedidos do Tasker
+t-7bc589e0 = Pedidos do Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Pode demorar alguns minutos numa coleção grande. As contagens e os favoritos mantêm-se.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } em alta resolução · tudo no dispositivo, sem internet
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Aponte para o QR no ecrã Dispositivos do PC
 t-2996bde2 = Aponte para o QR no ecrã Dispositivos do PC
+
+# pt: Pareando…
+# tr: A emparelhar…
+t-b840be23 = A emparelhar…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Sem a câmara não é possível ler o QR
@@ -2568,13 +2628,9 @@ t-40d983ac = O telemóvel deixa de fazer pedidos e de sincronizar. A música que
 # tr: O que escolher chega sozinho
 t-8065b58b = O que escolher chega sozinho
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Ou toque na ligação do QR com a câmara do sistema: a app abre já a emparelhar.
-t-b817045a = Ou toque na ligação do QR com a câmara do sistema: a app abre já a emparelhar.
-
-# pt: Pareando…
-# tr: A emparelhar…
-t-b840be23 = A emparelhar…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Ou toque na ligação do QR com a câmara do sistema: a app abre e pergunta antes de emparelhar.
+t-867a6b24 = Ou toque na ligação do QR com a câmara do sistema: a app abre e pergunta antes de emparelhar.
 
 # pt: Parear
 # tr: Emparelhar

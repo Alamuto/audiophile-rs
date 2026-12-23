@@ -213,6 +213,30 @@ t-af39f9f0 = speed, pitch and skip silence don't exist here
 # tr: {r}: your choice here stays
 t-28cac137 = { $r }: your choice here stays
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: This phone is already paired. It will talk only to “{novo}” from now on; to go back, you have to pair again. The music already here stays.
+t-abf8214e = This phone is already paired. It will talk only to “{ $novo }” from now on; to go back, you have to pair again. The music already here stays.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: This pairing link isn't valid. Copy the one from the PC again.
+t-8eaf2c2a = This pairing link isn't valid. Copy the one from the PC again.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: The PC will send music to this phone and receive its requests and statistics. Only confirm if the code {codigo} is the one shown on your PC.
+t-e5b65967 = The PC will send music to this phone and receive its requests and statistics. Only confirm if the code { $codigo } is the one shown on your PC.
+
+# pt: PC sem nome
+# tr: Unnamed PC
+t-4c9022d8 = Unnamed PC
+
+# pt: Parear com “{nome}”?
+# tr: Pair with “{nome}”?
+t-214958ea = Pair with “{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Switch PCs and leave “{nome}”?
+t-9b1c20f1 = Switch PCs and leave “{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Downloads to the phone when it reaches the PC
 t-1a3a43ed = Downloads to the phone when it reaches the PC
@@ -397,6 +421,10 @@ t-863cd580 = No covers
 # tr: Just the track
 t-52c8c4a4 = Just the track
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Let Tasker request music from the PC?
+t-9c3e991d = Let Tasker request music from the PC?
+
 # pt: Embaralhando
 # tr: Shuffling
 t-a0273d9d = Shuffling
@@ -412,6 +440,10 @@ t-d098505c = Paired. Now allow this phone on the PC.
 # pt: Pareie com o PC para pedir músicas
 # tr: Pair with the PC to request music
 t-c800217d = Pair with the PC to request music
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Any app on this phone will be able to make the PC search and download, without asking. You can turn it off in Settings › PC and sync.
+t-be26231e = Any app on this phone will be able to make the PC search and download, without asking. You can turn it off in Settings › PC and sync.
 
 # pt: O PC está montando a lista…
 # tr: The PC is building the list…
@@ -489,6 +521,10 @@ t-4305a558 = Accepts Tasker variables, like %avcomm.
 # tr: Empty query
 t-5e8097ed = Empty query
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile blocked it: allow Tasker requests in its settings
+t-e9a0bbc8 = Audiophile blocked it: allow Tasker requests in its settings
+
 # pt: O player não respondeu
 # tr: The player didn't respond
 t-f8ae5723 = The player didn't respond
@@ -497,6 +533,10 @@ t-f8ae5723 = The player didn't respond
 # tr: Asks the PC: {c} ({t})
 t-e0c71b4a = Asks the PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Requests from other apps
+t-9ecb3fe8 = Requests from other apps
+
 # pt: Pedir ao PC
 # tr: Ask the PC
 t-9dafd74c = Ask the PC
@@ -504,6 +544,14 @@ t-9dafd74c = Ask the PC
 # pt: Toca a fila do Audiophile
 # tr: Plays the Audiophile queue
 t-d8cbcc8a = Plays the Audiophile queue
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Tap to allow it, if you set up this task in Tasker yourself.
+t-07ab6aa9 = Tap to allow it, if you set up this task in Tasker yourself.
+
+# pt: Um app tentou pedir música ao PC
+# tr: An app tried to request music from the PC
+t-3cff1134 = An app tried to request music from the PC
 
 # pt: Toque para abrir o Audiophile
 # tr: Tap to open Audiophile
@@ -1073,6 +1121,10 @@ t-964caa46 = What's in them stays out of the collection
 # tr: The defaults ( ; / feat. & )
 t-88479987 = The defaults ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Other apps on the phone can make the PC search for and download music
+t-e8c27d54 = Other apps on the phone can make the PC search for and download music
+
 # pt: Ouvir a coleção do PC
 # tr: Listen to the PC collection
 t-3d1f04a9 = Listen to the PC collection
@@ -1104,6 +1156,10 @@ t-cc00670e = Music folders
 # pt: Pastas excluídas
 # tr: Excluded folders
 t-007d6e30 = Excluded folders
+
+# pt: Pedidos do Tasker
+# tr: Tasker requests
+t-7bc589e0 = Tasker requests
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: It can take a few minutes on a large collection. Play counts and loves stay.
@@ -1480,6 +1536,10 @@ t-ec3e3205 = { $hiRes } in high resolution · all on the device, no internet
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Point at the QR code on the PC's Devices screen
 t-2996bde2 = Point at the QR code on the PC's Devices screen
+
+# pt: Pareando…
+# tr: Pairing…
+t-b840be23 = Pairing…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Without the camera the QR can't be read
@@ -2565,13 +2625,9 @@ t-40d983ac = The phone stops requesting and syncing. The music that already arri
 # tr: Whatever you choose arrives by itself
 t-8065b58b = Whatever you choose arrives by itself
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Or tap the QR link with the system camera: the app opens already pairing.
-t-b817045a = Or tap the QR link with the system camera: the app opens already pairing.
-
-# pt: Pareando…
-# tr: Pairing…
-t-b840be23 = Pairing…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Or tap the QR link with the system camera: the app opens and asks before pairing.
+t-867a6b24 = Or tap the QR link with the system camera: the app opens and asks before pairing.
 
 # pt: Parear
 # tr: Pair

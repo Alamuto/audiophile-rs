@@ -216,6 +216,30 @@ t-af39f9f0 = tốc độ, cao độ và bỏ qua khoảng lặng không có ở 
 # tr: {r}: giữ lựa chọn đã chọn ở đây
 t-28cac137 = { $r }: giữ lựa chọn đã chọn ở đây
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Điện thoại này đã được ghép nối. Từ nay nó chỉ liên lạc với “{novo}”; muốn quay lại thì phải ghép nối lại. Nhạc đã nhận vẫn còn.
+t-abf8214e = Điện thoại này đã được ghép nối. Từ nay nó chỉ liên lạc với “{ $novo }”; muốn quay lại thì phải ghép nối lại. Nhạc đã nhận vẫn còn.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Liên kết ghép nối này không hợp lệ. Hãy sao chép lại liên kết từ PC.
+t-8eaf2c2a = Liên kết ghép nối này không hợp lệ. Hãy sao chép lại liên kết từ PC.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PC sẽ gửi nhạc tới điện thoại này và nhận yêu cầu cùng số liệu thống kê từ đây. Chỉ xác nhận nếu mã {codigo} đang hiện trên PC của bạn.
+t-e5b65967 = PC sẽ gửi nhạc tới điện thoại này và nhận yêu cầu cùng số liệu thống kê từ đây. Chỉ xác nhận nếu mã { $codigo } đang hiện trên PC của bạn.
+
+# pt: PC sem nome
+# tr: PC chưa có tên
+t-4c9022d8 = PC chưa có tên
+
+# pt: Parear com “{nome}”?
+# tr: Ghép nối với “{nome}”?
+t-214958ea = Ghép nối với “{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Đổi PC và rời “{nome}”?
+t-9b1c20f1 = Đổi PC và rời “{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Sẽ tải về điện thoại khi đến PC
 t-1a3a43ed = Sẽ tải về điện thoại khi đến PC
@@ -400,6 +424,10 @@ t-863cd580 = Không ảnh bìa
 # tr: Chỉ bài hát
 t-52c8c4a4 = Chỉ bài hát
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Cho phép Tasker yêu cầu nhạc từ PC?
+t-9c3e991d = Cho phép Tasker yêu cầu nhạc từ PC?
+
 # pt: Embaralhando
 # tr: Đang phát ngẫu nhiên
 t-a0273d9d = Đang phát ngẫu nhiên
@@ -415,6 +443,10 @@ t-d098505c = Đã ghép nối. Giờ hãy cho phép điện thoại này trên P
 # pt: Pareie com o PC para pedir músicas
 # tr: Ghép đôi với máy tính để yêu cầu nhạc
 t-c800217d = Ghép đôi với máy tính để yêu cầu nhạc
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Mọi ứng dụng trên điện thoại này sẽ có thể bảo PC tìm và tải xuống mà không hỏi. Có thể tắt trong Cài đặt › PC và đồng bộ.
+t-be26231e = Mọi ứng dụng trên điện thoại này sẽ có thể bảo PC tìm và tải xuống mà không hỏi. Có thể tắt trong Cài đặt › PC và đồng bộ.
 
 # pt: O PC está montando a lista…
 # tr: Máy tính đang lập danh sách…
@@ -492,6 +524,10 @@ t-4305a558 = Hỗ trợ biến của Tasker, như %avcomm.
 # tr: Truy vấn trống
 t-5e8097ed = Truy vấn trống
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile đã chặn: hãy cho phép yêu cầu từ Tasker trong cài đặt của ứng dụng
+t-e9a0bbc8 = Audiophile đã chặn: hãy cho phép yêu cầu từ Tasker trong cài đặt của ứng dụng
+
 # pt: O player não respondeu
 # tr: Trình phát không phản hồi
 t-f8ae5723 = Trình phát không phản hồi
@@ -500,6 +536,10 @@ t-f8ae5723 = Trình phát không phản hồi
 # tr: Yêu cầu PC: {c} ({t})
 t-e0c71b4a = Yêu cầu PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Yêu cầu từ ứng dụng khác
+t-9ecb3fe8 = Yêu cầu từ ứng dụng khác
+
 # pt: Pedir ao PC
 # tr: Yêu cầu PC
 t-9dafd74c = Yêu cầu PC
@@ -507,6 +547,14 @@ t-9dafd74c = Yêu cầu PC
 # pt: Toca a fila do Audiophile
 # tr: Phát danh sách chờ của Audiophile
 t-d8cbcc8a = Phát danh sách chờ của Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Chạm để cho phép, nếu chính bạn đã tạo tác vụ này trong Tasker.
+t-07ab6aa9 = Chạm để cho phép, nếu chính bạn đã tạo tác vụ này trong Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Một ứng dụng đã thử yêu cầu nhạc từ PC
+t-3cff1134 = Một ứng dụng đã thử yêu cầu nhạc từ PC
 
 # pt: Toque para abrir o Audiophile
 # tr: Chạm để mở Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Nội dung trong các thư mục này sẽ không nằm trong bộ 
 # tr: Mặc định ( ; / feat. & )
 t-88479987 = Mặc định ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Các ứng dụng khác trên điện thoại có thể bảo PC tìm và tải nhạc
+t-e8c27d54 = Các ứng dụng khác trên điện thoại có thể bảo PC tìm và tải nhạc
+
 # pt: Ouvir a coleção do PC
 # tr: Nghe bộ sưu tập của PC
 t-3d1f04a9 = Nghe bộ sưu tập của PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Thư mục nhạc
 # pt: Pastas excluídas
 # tr: Thư mục bị loại trừ
 t-007d6e30 = Thư mục bị loại trừ
+
+# pt: Pedidos do Tasker
+# tr: Yêu cầu từ Tasker
+t-7bc589e0 = Yêu cầu từ Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Có thể mất vài phút với bộ sưu tập lớn. Số lượt phát và mục yêu thích vẫn được giữ.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } ở độ phân giải cao · tất cả trên thiết b
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Hướng vào mã QR trên màn hình Thiết bị của PC
 t-2996bde2 = Hướng vào mã QR trên màn hình Thiết bị của PC
+
+# pt: Pareando…
+# tr: Đang ghép nối…
+t-b840be23 = Đang ghép nối…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Không có camera thì không quét được mã QR
@@ -2568,13 +2628,9 @@ t-40d983ac = Điện thoại sẽ ngừng yêu cầu và đồng bộ. Nhạc đ
 # tr: Những gì bạn chọn sẽ tự về
 t-8065b58b = Những gì bạn chọn sẽ tự về
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
-t-b817045a = Hoặc chạm vào liên kết của mã QR bằng camera hệ thống: ứng dụng sẽ mở và tự ghép nối.
-
-# pt: Pareando…
-# tr: Đang ghép nối…
-t-b840be23 = Đang ghép nối…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Hoặc chạm vào liên kết QR bằng máy ảnh hệ thống: ứng dụng sẽ mở và hỏi trước khi ghép nối.
+t-867a6b24 = Hoặc chạm vào liên kết QR bằng máy ảnh hệ thống: ứng dụng sẽ mở và hỏi trước khi ghép nối.
 
 # pt: Parear
 # tr: Ghép nối

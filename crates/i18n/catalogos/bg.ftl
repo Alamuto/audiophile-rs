@@ -216,6 +216,30 @@ t-af39f9f0 = скоростта, тонът и прескачането на т�
 # tr: {r}: остава изборът, направен тук
 t-28cac137 = { $r }: остава изборът, направен тук
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Този телефон вече е сдвоен. Ще говори само с „{novo}“; за връщане трябва да се сдвои отново. Получената музика остава.
+t-abf8214e = Този телефон вече е сдвоен. Ще говори само с „{ $novo }“; за връщане трябва да се сдвои отново. Получената музика остава.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Тази връзка за сдвояване не е валидна. Копирайте отново тази от компютъра.
+t-8eaf2c2a = Тази връзка за сдвояване не е валидна. Копирайте отново тази от компютъра.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Компютърът ще изпраща музика на този телефон и ще получава заявките и статистиката му. Потвърдете само ако кодът {codigo} се вижда на вашия компютър.
+t-e5b65967 = Компютърът ще изпраща музика на този телефон и ще получава заявките и статистиката му. Потвърдете само ако кодът { $codigo } се вижда на вашия компютър.
+
+# pt: PC sem nome
+# tr: Компютър без име
+t-4c9022d8 = Компютър без име
+
+# pt: Parear com “{nome}”?
+# tr: Сдвояване с „{nome}“?
+t-214958ea = Сдвояване с „{ $nome }“?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Смяна на компютъра и напускане на „{nome}“?
+t-9b1c20f1 = Смяна на компютъра и напускане на „{ $nome }“?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Ще се изтегли на телефона, когато стигне до компютъра
 t-1a3a43ed = Ще се изтегли на телефона, когато стигне до компютъра
@@ -400,6 +424,10 @@ t-863cd580 = Без корици
 # tr: Само песента
 t-52c8c4a4 = Само песента
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Да може ли Tasker да иска музика от компютъра?
+t-9c3e991d = Да може ли Tasker да иска музика от компютъра?
+
 # pt: Embaralhando
 # tr: Разбърква се
 t-a0273d9d = Разбърква се
@@ -415,6 +443,10 @@ t-d098505c = Сдвоено. Сега разрешете този телефон
 # pt: Pareie com o PC para pedir músicas
 # tr: Сдвои с компютъра, за да поръчваш музика
 t-c800217d = Сдвои с компютъра, за да поръчваш музика
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Всяко приложение на телефона ще може да кара компютъра да търси и изтегля, без да пита. Изключва се в Настройки › Компютър и синхронизация.
+t-be26231e = Всяко приложение на телефона ще може да кара компютъра да търси и изтегля, без да пита. Изключва се в Настройки › Компютър и синхронизация.
 
 # pt: O PC está montando a lista…
 # tr: Компютърът подготвя списъка…
@@ -492,6 +524,10 @@ t-4305a558 = Приема променливи на Tasker, като %avcomm.
 # tr: Празна заявка
 t-5e8097ed = Празна заявка
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile го блокира: разрешете заявките от Tasker в настройките му
+t-e9a0bbc8 = Audiophile го блокира: разрешете заявките от Tasker в настройките му
+
 # pt: O player não respondeu
 # tr: Плейърът не отговори
 t-f8ae5723 = Плейърът не отговори
@@ -500,6 +536,10 @@ t-f8ae5723 = Плейърът не отговори
 # tr: Пита PC: {c} ({t})
 t-e0c71b4a = Пита PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Заявки от други приложения
+t-9ecb3fe8 = Заявки от други приложения
+
 # pt: Pedir ao PC
 # tr: Попитай PC
 t-9dafd74c = Попитай PC
@@ -507,6 +547,14 @@ t-9dafd74c = Попитай PC
 # pt: Toca a fila do Audiophile
 # tr: Пуска опашката на Audiophile
 t-d8cbcc8a = Пуска опашката на Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Докоснете, за да разрешите, ако вие сте създали тази задача в Tasker.
+t-07ab6aa9 = Докоснете, за да разрешите, ако вие сте създали тази задача в Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Приложение се опита да поиска музика от компютъра
+t-3cff1134 = Приложение се опита да поиска музика от компютъра
 
 # pt: Toque para abrir o Audiophile
 # tr: Докоснете, за да отворите Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Каквото е в тях, остава извън колекци
 # tr: Стандартните ( ; / feat. & )
 t-88479987 = Стандартните ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Други приложения на телефона могат да карат компютъра да търси и изтегля музика
+t-e8c27d54 = Други приложения на телефона могат да карат компютъра да търси и изтегля музика
+
 # pt: Ouvir a coleção do PC
 # tr: Слушай колекцията от PC
 t-3d1f04a9 = Слушай колекцията от PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Папки с музика
 # pt: Pastas excluídas
 # tr: Изключени папки
 t-007d6e30 = Изключени папки
+
+# pt: Pedidos do Tasker
+# tr: Заявки от Tasker
+t-7bc589e0 = Заявки от Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: При голяма колекция може да отнеме няколко минути. Броячите и любимите се запазват.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } във висока резолюция · всичко �
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Насочете към QR кода на екрана „Устройства“ на PC
 t-2996bde2 = Насочете към QR кода на екрана „Устройства“ на PC
+
+# pt: Pareando…
+# tr: Сдвояване…
+t-b840be23 = Сдвояване…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Без камера QR кодът не може да се прочете
@@ -2568,13 +2628,9 @@ t-40d983ac = Телефонът спира да подава заявки и д�
 # tr: Каквото изберете, идва само
 t-8065b58b = Каквото изберете, идва само
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Или докоснете линка на QR кода със системната камера: приложението се отваря вече в режим на сдвояване.
-t-b817045a = Или докоснете линка на QR кода със системната камера: приложението се отваря вече в режим на сдвояване.
-
-# pt: Pareando…
-# tr: Сдвояване…
-t-b840be23 = Сдвояване…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Или докоснете връзката от QR кода със системната камера: приложението се отваря и пита преди сдвояване.
+t-867a6b24 = Или докоснете връзката от QR кода със системната камера: приложението се отваря и пита преди сдвояване.
 
 # pt: Parear
 # tr: Сдвои

@@ -216,6 +216,30 @@ t-af39f9f0 = hız, perde ve sessizliği atlama burada yok
 # tr: {r}: burada yaptığınız seçim kalır
 t-28cac137 = { $r }: burada yaptığınız seçim kalır
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Bu telefon zaten eşleştirilmiş. Artık yalnızca “{novo}” ile konuşacak; geri dönmek için yeniden eşleştirmek gerekir. Gelen müzikler kalır.
+t-abf8214e = Bu telefon zaten eşleştirilmiş. Artık yalnızca “{ $novo }” ile konuşacak; geri dönmek için yeniden eşleştirmek gerekir. Gelen müzikler kalır.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Bu eşleştirme bağlantısı geçerli değil. Bilgisayardakini yeniden kopyalayın.
+t-8eaf2c2a = Bu eşleştirme bağlantısı geçerli değil. Bilgisayardakini yeniden kopyalayın.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Bilgisayar bu telefona müzik gönderecek, telefonun isteklerini ve istatistiklerini alacak. Yalnızca {codigo} kodu bilgisayarınızda görünüyorsa onaylayın.
+t-e5b65967 = Bilgisayar bu telefona müzik gönderecek, telefonun isteklerini ve istatistiklerini alacak. Yalnızca { $codigo } kodu bilgisayarınızda görünüyorsa onaylayın.
+
+# pt: PC sem nome
+# tr: Adsız bilgisayar
+t-4c9022d8 = Adsız bilgisayar
+
+# pt: Parear com “{nome}”?
+# tr: “{nome}” ile eşleştirilsin mi?
+t-214958ea = “{ $nome }” ile eşleştirilsin mi?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Bilgisayar değiştirilip “{nome}” bırakılsın mı?
+t-9b1c20f1 = Bilgisayar değiştirilip “{ $nome }” bırakılsın mı?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Bilgisayara ulaştığında telefona indirilecek
 t-1a3a43ed = Bilgisayara ulaştığında telefona indirilecek
@@ -400,6 +424,10 @@ t-863cd580 = Kapak yok
 # tr: Yalnızca parça
 t-52c8c4a4 = Yalnızca parça
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Tasker bilgisayardan müzik isteyebilsin mi?
+t-9c3e991d = Tasker bilgisayardan müzik isteyebilsin mi?
+
 # pt: Embaralhando
 # tr: Karıştırılıyor
 t-a0273d9d = Karıştırılıyor
@@ -415,6 +443,10 @@ t-d098505c = Eşleşti. Şimdi bu telefona PC'den izin verin.
 # pt: Pareie com o PC para pedir músicas
 # tr: Müzik istemek için bilgisayarla eşleştir
 t-c800217d = Müzik istemek için bilgisayarla eşleştir
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Bu telefondaki her uygulama, sormadan bilgisayara arama ve indirme yaptırabilir. Ayarlar › Bilgisayar ve eşitleme bölümünden kapatılabilir.
+t-be26231e = Bu telefondaki her uygulama, sormadan bilgisayara arama ve indirme yaptırabilir. Ayarlar › Bilgisayar ve eşitleme bölümünden kapatılabilir.
 
 # pt: O PC está montando a lista…
 # tr: Bilgisayar listeyi hazırlıyor…
@@ -492,6 +524,10 @@ t-4305a558 = %avcomm gibi Tasker değişkenlerini kabul eder.
 # tr: Boş sorgu
 t-5e8097ed = Boş sorgu
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile engelledi: ayarlarından Tasker isteklerine izin verin
+t-e9a0bbc8 = Audiophile engelledi: ayarlarından Tasker isteklerine izin verin
+
 # pt: O player não respondeu
 # tr: Oynatıcı yanıt vermedi
 t-f8ae5723 = Oynatıcı yanıt vermedi
@@ -500,6 +536,10 @@ t-f8ae5723 = Oynatıcı yanıt vermedi
 # tr: PC'ye sorar: {c} ({t})
 t-e0c71b4a = PC'ye sorar: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Diğer uygulamaların istekleri
+t-9ecb3fe8 = Diğer uygulamaların istekleri
+
 # pt: Pedir ao PC
 # tr: PC'den iste
 t-9dafd74c = PC'den iste
@@ -507,6 +547,14 @@ t-9dafd74c = PC'den iste
 # pt: Toca a fila do Audiophile
 # tr: Audiophile sırasını çalar
 t-d8cbcc8a = Audiophile sırasını çalar
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Bu görevi Tasker'da siz oluşturduysanız izin vermek için dokunun.
+t-07ab6aa9 = Bu görevi Tasker'da siz oluşturduysanız izin vermek için dokunun.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Bir uygulama bilgisayardan müzik istemeye çalıştı
+t-3cff1134 = Bir uygulama bilgisayardan müzik istemeye çalıştı
 
 # pt: Toque para abrir o Audiophile
 # tr: Audiophile'ı açmak için dokunun
@@ -1076,6 +1124,10 @@ t-964caa46 = İçlerindekiler koleksiyonun dışında kalır
 # tr: Varsayılanlar ( ; / feat. & )
 t-88479987 = Varsayılanlar ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Telefondaki diğer uygulamalar bilgisayara müzik aratıp indirtebilir
+t-e8c27d54 = Telefondaki diğer uygulamalar bilgisayara müzik aratıp indirtebilir
+
 # pt: Ouvir a coleção do PC
 # tr: PC koleksiyonunu dinle
 t-3d1f04a9 = PC koleksiyonunu dinle
@@ -1107,6 +1159,10 @@ t-cc00670e = Müzik klasörleri
 # pt: Pastas excluídas
 # tr: Hariç tutulan klasörler
 t-007d6e30 = Hariç tutulan klasörler
+
+# pt: Pedidos do Tasker
+# tr: Tasker istekleri
+t-7bc589e0 = Tasker istekleri
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Büyük bir koleksiyonda birkaç dakika sürebilir. Çalma sayıları ve beğeniler korunur.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } yüksek çözünürlük · her şey cihazda, internetsiz
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: PC'nin Cihazlar ekranındaki QR koduna doğrultun
 t-2996bde2 = PC'nin Cihazlar ekranındaki QR koduna doğrultun
+
+# pt: Pareando…
+# tr: Eşleştiriliyor…
+t-b840be23 = Eşleştiriliyor…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Kamera olmadan QR okunamaz
@@ -2568,13 +2628,9 @@ t-40d983ac = Telefon istek göndermeyi ve eşitlemeyi bırakır. Gelmiş olan m�
 # tr: Seçtiğin kendiliğinden gelir
 t-8065b58b = Seçtiğin kendiliğinden gelir
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
-t-b817045a = Veya QR bağlantısına sistem kamerasıyla dokunun: uygulama eşleştirmeye hazır açılır.
-
-# pt: Pareando…
-# tr: Eşleştiriliyor…
-t-b840be23 = Eşleştiriliyor…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Ya da sistem kamerasıyla QR bağlantısına dokunun: uygulama açılır ve eşleştirmeden önce sorar.
+t-867a6b24 = Ya da sistem kamerasıyla QR bağlantısına dokunun: uygulama açılır ve eşleştirmeden önce sorar.
 
 # pt: Parear
 # tr: Eşleştir

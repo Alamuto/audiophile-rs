@@ -216,6 +216,30 @@ t-af39f9f0 = 속도, 음높이, 무음 건너뛰기는 여기엔 없어요
 # tr: {r}: 여기서 선택한 값이 유지돼요
 t-28cac137 = { $r }: 여기서 선택한 값이 유지돼요
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: 이 휴대폰은 이미 페어링되어 있습니다. 앞으로 “{novo}”하고만 통신하며, 되돌리려면 다시 페어링해야 합니다. 이미 받은 음악은 남습니다.
+t-abf8214e = 이 휴대폰은 이미 페어링되어 있습니다. 앞으로 “{ $novo }”하고만 통신하며, 되돌리려면 다시 페어링해야 합니다. 이미 받은 음악은 남습니다.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: 이 페어링 링크는 유효하지 않습니다. PC의 링크를 다시 복사하세요.
+t-8eaf2c2a = 이 페어링 링크는 유효하지 않습니다. PC의 링크를 다시 복사하세요.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PC가 이 휴대폰으로 음악을 보내고 요청과 통계를 받습니다. 코드 {codigo}이(가) 내 PC에 표시된 것과 같을 때만 확인하세요.
+t-e5b65967 = PC가 이 휴대폰으로 음악을 보내고 요청과 통계를 받습니다. 코드 { $codigo }이(가) 내 PC에 표시된 것과 같을 때만 확인하세요.
+
+# pt: PC sem nome
+# tr: 이름 없는 PC
+t-4c9022d8 = 이름 없는 PC
+
+# pt: Parear com “{nome}”?
+# tr: “{nome}”와(과) 페어링할까요?
+t-214958ea = “{ $nome }”와(과) 페어링할까요?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: PC를 바꾸고 “{nome}”을(를) 떠날까요?
+t-9b1c20f1 = PC를 바꾸고 “{ $nome }”을(를) 떠날까요?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: PC에 도착하면 휴대폰에 다운로드됩니다
 t-1a3a43ed = PC에 도착하면 휴대폰에 다운로드됩니다
@@ -400,6 +424,10 @@ t-863cd580 = 커버 없음
 # tr: 해당 곡만
 t-52c8c4a4 = 해당 곡만
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Tasker가 PC에 음악을 요청하도록 허용할까요?
+t-9c3e991d = Tasker가 PC에 음악을 요청하도록 허용할까요?
+
 # pt: Embaralhando
 # tr: 셔플 중
 t-a0273d9d = 셔플 중
@@ -415,6 +443,10 @@ t-d098505c = 페어링했어요. 이제 PC에서 이 휴대폰을 허용해 주�
 # pt: Pareie com o PC para pedir músicas
 # tr: PC와 페어링하면 음악을 요청할 수 있어요
 t-c800217d = PC와 페어링하면 음악을 요청할 수 있어요
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: 이 휴대폰의 모든 앱이 묻지 않고 PC에 검색과 다운로드를 시킬 수 있게 됩니다. 설정 › PC와 동기화에서 끌 수 있습니다.
+t-be26231e = 이 휴대폰의 모든 앱이 묻지 않고 PC에 검색과 다운로드를 시킬 수 있게 됩니다. 설정 › PC와 동기화에서 끌 수 있습니다.
 
 # pt: O PC está montando a lista…
 # tr: PC가 목록을 만드는 중…
@@ -492,6 +524,10 @@ t-4305a558 = %avcomm 같은 Tasker 변수를 사용할 수 있어요.
 # tr: 빈 검색어
 t-5e8097ed = 빈 검색어
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile이 차단했습니다: 앱 설정에서 Tasker 요청을 허용하세요
+t-e9a0bbc8 = Audiophile이 차단했습니다: 앱 설정에서 Tasker 요청을 허용하세요
+
 # pt: O player não respondeu
 # tr: 플레이어가 응답하지 않았어요
 t-f8ae5723 = 플레이어가 응답하지 않았어요
@@ -500,6 +536,10 @@ t-f8ae5723 = 플레이어가 응답하지 않았어요
 # tr: PC에 요청: {c} ({t})
 t-e0c71b4a = PC에 요청: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: 다른 앱의 요청
+t-9ecb3fe8 = 다른 앱의 요청
+
 # pt: Pedir ao PC
 # tr: PC에 요청
 t-9dafd74c = PC에 요청
@@ -507,6 +547,14 @@ t-9dafd74c = PC에 요청
 # pt: Toca a fila do Audiophile
 # tr: Audiophile 대기열을 재생해요
 t-d8cbcc8a = Audiophile 대기열을 재생해요
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Tasker에서 이 작업을 직접 만들었다면 탭하여 허용하세요.
+t-07ab6aa9 = Tasker에서 이 작업을 직접 만들었다면 탭하여 허용하세요.
+
+# pt: Um app tentou pedir música ao PC
+# tr: 앱이 PC에 음악을 요청하려고 했습니다
+t-3cff1134 = 앱이 PC에 음악을 요청하려고 했습니다
 
 # pt: Toque para abrir o Audiophile
 # tr: 탭하여 Audiophile 열기
@@ -1076,6 +1124,10 @@ t-964caa46 = 이 폴더에 있는 항목은 컬렉션에서 제외돼요
 # tr: 기본값 ( ; / feat. & )
 t-88479987 = 기본값 ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: 휴대폰의 다른 앱이 PC에 음악 검색과 다운로드를 시킬 수 있습니다
+t-e8c27d54 = 휴대폰의 다른 앱이 PC에 음악 검색과 다운로드를 시킬 수 있습니다
+
 # pt: Ouvir a coleção do PC
 # tr: PC 컬렉션 듣기
 t-3d1f04a9 = PC 컬렉션 듣기
@@ -1107,6 +1159,10 @@ t-cc00670e = 음악 폴더
 # pt: Pastas excluídas
 # tr: 제외된 폴더
 t-007d6e30 = 제외된 폴더
+
+# pt: Pedidos do Tasker
+# tr: Tasker 요청
+t-7bc589e0 = Tasker 요청
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: 컬렉션이 크면 몇 분 걸릴 수 있어요. 재생 횟수와 좋아요는 유지돼요.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = 고해상도 { $hiRes }곡 · 모두 기기에 있어요, 인터넷
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: PC의 기기 화면에 있는 QR 코드를 비춰 주세요
 t-2996bde2 = PC의 기기 화면에 있는 QR 코드를 비춰 주세요
+
+# pt: Pareando…
+# tr: 페어링 중…
+t-b840be23 = 페어링 중…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: 카메라가 없으면 QR 코드를 읽을 수 없어요
@@ -2568,13 +2628,9 @@ t-40d983ac = 휴대폰이 더 이상 요청하거나 동기화하지 않아요. 
 # tr: 고른 것은 자동으로 도착해요
 t-8065b58b = 고른 것은 자동으로 도착해요
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: 또는 시스템 카메라로 QR 링크를 탭하세요. 앱이 열리면서 바로 페어링돼요.
-t-b817045a = 또는 시스템 카메라로 QR 링크를 탭하세요. 앱이 열리면서 바로 페어링돼요.
-
-# pt: Pareando…
-# tr: 페어링 중…
-t-b840be23 = 페어링 중…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: 또는 시스템 카메라로 QR 링크를 탭하세요: 앱이 열리고 페어링 전에 묻습니다.
+t-867a6b24 = 또는 시스템 카메라로 QR 링크를 탭하세요: 앱이 열리고 페어링 전에 묻습니다.
 
 # pt: Parear
 # tr: 페어링

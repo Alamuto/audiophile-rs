@@ -216,6 +216,30 @@ t-af39f9f0 = السرعة والنغمة وتخطي الصمت غير متوفر
 # tr: {r}: يبقى اختيارك هنا
 t-28cac137 = { $r }: يبقى اختيارك هنا
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: هذا الهاتف مقترن بالفعل. سيتواصل من الآن مع «{novo}» فقط؛ وللعودة يجب الاقتران من جديد. الموسيقى التي وصلت تبقى.
+t-abf8214e = هذا الهاتف مقترن بالفعل. سيتواصل من الآن مع «{ $novo }» فقط؛ وللعودة يجب الاقتران من جديد. الموسيقى التي وصلت تبقى.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: رابط الاقتران هذا غير صالح. انسخ رابط الكمبيوتر من جديد.
+t-8eaf2c2a = رابط الاقتران هذا غير صالح. انسخ رابط الكمبيوتر من جديد.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: سيرسل الكمبيوتر الموسيقى إلى هذا الهاتف ويستقبل طلباته وإحصاءاته. لا تؤكد إلا إذا كان الرمز {codigo} هو الظاهر على الكمبيوتر لديك.
+t-e5b65967 = سيرسل الكمبيوتر الموسيقى إلى هذا الهاتف ويستقبل طلباته وإحصاءاته. لا تؤكد إلا إذا كان الرمز { $codigo } هو الظاهر على الكمبيوتر لديك.
+
+# pt: PC sem nome
+# tr: كمبيوتر بلا اسم
+t-4c9022d8 = كمبيوتر بلا اسم
+
+# pt: Parear com “{nome}”?
+# tr: الاقتران مع «{nome}»؟
+t-214958ea = الاقتران مع «{ $nome }»؟
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: تغيير الكمبيوتر وترك «{nome}»؟
+t-9b1c20f1 = تغيير الكمبيوتر وترك «{ $nome }»؟
+
 # pt: Baixa no celular quando chegar no PC
 # tr: يُنزَّل على الهاتف عندما يصل إلى الكمبيوتر
 t-1a3a43ed = يُنزَّل على الهاتف عندما يصل إلى الكمبيوتر
@@ -400,6 +424,10 @@ t-863cd580 = بدون أغلفة
 # tr: الأغنية فقط
 t-52c8c4a4 = الأغنية فقط
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: السماح لـ Tasker بطلب الموسيقى من الكمبيوتر؟
+t-9c3e991d = السماح لـ Tasker بطلب الموسيقى من الكمبيوتر؟
+
 # pt: Embaralhando
 # tr: تشغيل عشوائي قيد العمل
 t-a0273d9d = تشغيل عشوائي قيد العمل
@@ -415,6 +443,10 @@ t-d098505c = تم الإقران. اسمح الآن لهذا الهاتف على
 # pt: Pareie com o PC para pedir músicas
 # tr: اقترن بالحاسوب لطلب الموسيقى
 t-c800217d = اقترن بالحاسوب لطلب الموسيقى
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: سيتمكن أي تطبيق على هذا الهاتف من جعل الكمبيوتر يبحث وينزّل دون سؤال. يمكن إيقاف ذلك من الإعدادات › الحاسوب والمزامنة.
+t-be26231e = سيتمكن أي تطبيق على هذا الهاتف من جعل الكمبيوتر يبحث وينزّل دون سؤال. يمكن إيقاف ذلك من الإعدادات › الحاسوب والمزامنة.
 
 # pt: O PC está montando a lista…
 # tr: الحاسوب يُعدّ القائمة…
@@ -492,6 +524,10 @@ t-4305a558 = يقبل متغيرات Tasker، مثل %avcomm.
 # tr: استعلام فارغ
 t-5e8097ed = استعلام فارغ
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: منعه Audiophile: اسمح بطلبات Tasker من إعداداته
+t-e9a0bbc8 = منعه Audiophile: اسمح بطلبات Tasker من إعداداته
+
 # pt: O player não respondeu
 # tr: لم يستجب المشغّل
 t-f8ae5723 = لم يستجب المشغّل
@@ -500,6 +536,10 @@ t-f8ae5723 = لم يستجب المشغّل
 # tr: يطلب من الكمبيوتر: {c} ({t})
 t-e0c71b4a = يطلب من الكمبيوتر: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: طلبات من تطبيقات أخرى
+t-9ecb3fe8 = طلبات من تطبيقات أخرى
+
 # pt: Pedir ao PC
 # tr: اطلب من الكمبيوتر
 t-9dafd74c = اطلب من الكمبيوتر
@@ -507,6 +547,14 @@ t-9dafd74c = اطلب من الكمبيوتر
 # pt: Toca a fila do Audiophile
 # tr: يشغّل قائمة انتظار Audiophile
 t-d8cbcc8a = يشغّل قائمة انتظار Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: انقر للسماح إذا كنت أنت من أنشأ هذه المهمة في Tasker.
+t-07ab6aa9 = انقر للسماح إذا كنت أنت من أنشأ هذه المهمة في Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: حاول تطبيق طلب موسيقى من الكمبيوتر
+t-3cff1134 = حاول تطبيق طلب موسيقى من الكمبيوتر
 
 # pt: Toque para abrir o Audiophile
 # tr: اضغط لفتح Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = ما بداخلها يبقى خارج المجموعة
 # tr: الافتراضية ( ; / feat. & )
 t-88479987 = الافتراضية ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: يمكن لتطبيقات أخرى على الهاتف جعل الكمبيوتر يبحث عن الموسيقى وينزّلها
+t-e8c27d54 = يمكن لتطبيقات أخرى على الهاتف جعل الكمبيوتر يبحث عن الموسيقى وينزّلها
+
 # pt: Ouvir a coleção do PC
 # tr: استمع إلى مجموعة الكمبيوتر
 t-3d1f04a9 = استمع إلى مجموعة الكمبيوتر
@@ -1107,6 +1159,10 @@ t-cc00670e = مجلدات الموسيقى
 # pt: Pastas excluídas
 # tr: المجلدات المستبعدة
 t-007d6e30 = المجلدات المستبعدة
+
+# pt: Pedidos do Tasker
+# tr: طلبات Tasker
+t-7bc589e0 = طلبات Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: قد يستغرق بضع دقائق في المجموعات الكبيرة. تبقى أعداد التشغيل والمفضلة.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } بدقة عالية · كله على الجهاز، بل
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: وجّه الكاميرا نحو رمز QR في شاشة الأجهزة على الكمبيوتر
 t-2996bde2 = وجّه الكاميرا نحو رمز QR في شاشة الأجهزة على الكمبيوتر
+
+# pt: Pareando…
+# tr: جارٍ الإقران…
+t-b840be23 = جارٍ الإقران…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: بدون الكاميرا لا يمكن قراءة رمز QR
@@ -2568,13 +2628,9 @@ t-40d983ac = يتوقف الهاتف عن الطلب والمزامنة. تبق�
 # tr: ما تختاره يصل وحده
 t-8065b58b = ما تختاره يصل وحده
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
-t-b817045a = أو اضغط على رابط رمز QR بكاميرا النظام: يفتح التطبيق وهو يُقرن مباشرة.
-
-# pt: Pareando…
-# tr: جارٍ الإقران…
-t-b840be23 = جارٍ الإقران…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: أو انقر رابط رمز QR بكاميرا النظام: يفتح التطبيق ويسأل قبل الاقتران.
+t-867a6b24 = أو انقر رابط رمز QR بكاميرا النظام: يفتح التطبيق ويسأل قبل الاقتران.
 
 # pt: Parear
 # tr: إقران

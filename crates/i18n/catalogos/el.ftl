@@ -216,6 +216,30 @@ t-af39f9f0 = η ταχύτητα, ο τόνος και η παράλειψη σ�
 # tr: {r}: μένει η επιλογή που έγινε εδώ
 t-28cac137 = { $r }: μένει η επιλογή που έγινε εδώ
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Αυτό το τηλέφωνο έχει ήδη συζευχθεί. Θα μιλά μόνο με το «{novo}»· για επιστροφή χρειάζεται νέα σύζευξη. Η μουσική που έχει ήδη έρθει μένει.
+t-abf8214e = Αυτό το τηλέφωνο έχει ήδη συζευχθεί. Θα μιλά μόνο με το «{ $novo }»· για επιστροφή χρειάζεται νέα σύζευξη. Η μουσική που έχει ήδη έρθει μένει.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Αυτός ο σύνδεσμος σύζευξης δεν ισχύει. Αντιγράψτε ξανά αυτόν του PC.
+t-8eaf2c2a = Αυτός ο σύνδεσμος σύζευξης δεν ισχύει. Αντιγράψτε ξανά αυτόν του PC.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Το PC θα στέλνει μουσική σε αυτό το τηλέφωνο και θα λαμβάνει τα αιτήματα και τα στατιστικά του. Επιβεβαιώστε μόνο αν ο κωδικός {codigo} εμφανίζεται στο PC σας.
+t-e5b65967 = Το PC θα στέλνει μουσική σε αυτό το τηλέφωνο και θα λαμβάνει τα αιτήματα και τα στατιστικά του. Επιβεβαιώστε μόνο αν ο κωδικός { $codigo } εμφανίζεται στο PC σας.
+
+# pt: PC sem nome
+# tr: PC χωρίς όνομα
+t-4c9022d8 = PC χωρίς όνομα
+
+# pt: Parear com “{nome}”?
+# tr: Σύζευξη με «{nome}»;
+t-214958ea = Σύζευξη με «{ $nome }»;
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Αλλαγή PC και αποχώρηση από το «{nome}»;
+t-9b1c20f1 = Αλλαγή PC και αποχώρηση από το «{ $nome }»;
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Κατεβαίνει στο κινητό όταν φτάσει στον υπολογιστή
 t-1a3a43ed = Κατεβαίνει στο κινητό όταν φτάσει στον υπολογιστή
@@ -400,6 +424,10 @@ t-863cd580 = Χωρίς εξώφυλλα
 # tr: Μόνο το κομμάτι
 t-52c8c4a4 = Μόνο το κομμάτι
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Να μπορεί το Tasker να ζητά μουσική από το PC;
+t-9c3e991d = Να μπορεί το Tasker να ζητά μουσική από το PC;
+
 # pt: Embaralhando
 # tr: Τυχαία αναπαραγωγή
 t-a0273d9d = Τυχαία αναπαραγωγή
@@ -415,6 +443,10 @@ t-d098505c = Η σύζευξη έγινε. Τώρα επιτρέψτε αυτό 
 # pt: Pareie com o PC para pedir músicas
 # tr: Σύζευξη με τον υπολογιστή για να ζητάς μουσική
 t-c800217d = Σύζευξη με τον υπολογιστή για να ζητάς μουσική
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Κάθε εφαρμογή του τηλεφώνου θα μπορεί να βάζει το PC να ψάχνει και να κατεβάζει, χωρίς ερώτηση. Απενεργοποιείται στις Ρυθμίσεις › Υπολογιστής και συγχρονισμός.
+t-be26231e = Κάθε εφαρμογή του τηλεφώνου θα μπορεί να βάζει το PC να ψάχνει και να κατεβάζει, χωρίς ερώτηση. Απενεργοποιείται στις Ρυθμίσεις › Υπολογιστής και συγχρονισμός.
 
 # pt: O PC está montando a lista…
 # tr: Ο υπολογιστής ετοιμάζει τη λίστα…
@@ -492,6 +524,10 @@ t-4305a558 = Δέχεται μεταβλητές του Tasker, όπως %avcomm
 # tr: Κενό ερώτημα
 t-5e8097ed = Κενό ερώτημα
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Το Audiophile το εμπόδισε: επιτρέψτε τα αιτήματα του Tasker στις ρυθμίσεις του
+t-e9a0bbc8 = Το Audiophile το εμπόδισε: επιτρέψτε τα αιτήματα του Tasker στις ρυθμίσεις του
+
 # pt: O player não respondeu
 # tr: Το πρόγραμμα αναπαραγωγής δεν απάντησε
 t-f8ae5723 = Το πρόγραμμα αναπαραγωγής δεν απάντησε
@@ -500,6 +536,10 @@ t-f8ae5723 = Το πρόγραμμα αναπαραγωγής δεν απάντ�
 # tr: Ζητά από το PC: {c} ({t})
 t-e0c71b4a = Ζητά από το PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Αιτήματα άλλων εφαρμογών
+t-9ecb3fe8 = Αιτήματα άλλων εφαρμογών
+
 # pt: Pedir ao PC
 # tr: Ζήτηση από το PC
 t-9dafd74c = Ζήτηση από το PC
@@ -507,6 +547,14 @@ t-9dafd74c = Ζήτηση από το PC
 # pt: Toca a fila do Audiophile
 # tr: Παίζει την ουρά του Audiophile
 t-d8cbcc8a = Παίζει την ουρά του Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Πατήστε για να το επιτρέψετε, αν φτιάξατε εσείς αυτή την εργασία στο Tasker.
+t-07ab6aa9 = Πατήστε για να το επιτρέψετε, αν φτιάξατε εσείς αυτή την εργασία στο Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Μια εφαρμογή προσπάθησε να ζητήσει μουσική από το PC
+t-3cff1134 = Μια εφαρμογή προσπάθησε να ζητήσει μουσική από το PC
 
 # pt: Toque para abrir o Audiophile
 # tr: Πατήστε για να ανοίξετε το Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Ό,τι περιέχουν μένει εκτός της συλλο�
 # tr: Τα προεπιλεγμένα ( ; / feat. & )
 t-88479987 = Τα προεπιλεγμένα ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Άλλες εφαρμογές του τηλεφώνου μπορούν να βάζουν το PC να ψάχνει και να κατεβάζει μουσική
+t-e8c27d54 = Άλλες εφαρμογές του τηλεφώνου μπορούν να βάζουν το PC να ψάχνει και να κατεβάζει μουσική
+
 # pt: Ouvir a coleção do PC
 # tr: Άκου τη συλλογή του PC
 t-3d1f04a9 = Άκου τη συλλογή του PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Φάκελοι με μουσική
 # pt: Pastas excluídas
 # tr: Εξαιρούμενοι φάκελοι
 t-007d6e30 = Εξαιρούμενοι φάκελοι
+
+# pt: Pedidos do Tasker
+# tr: Αιτήματα του Tasker
+t-7bc589e0 = Αιτήματα του Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Μπορεί να πάρει μερικά λεπτά σε μεγάλη συλλογή. Οι μετρήσεις και τα αγαπημένα μένουν.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } σε υψηλή ανάλυση · όλα στη συσκ
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Στρέψτε την κάμερα στον κωδικό QR στην οθόνη Συσκευές του PC
 t-2996bde2 = Στρέψτε την κάμερα στον κωδικό QR στην οθόνη Συσκευές του PC
+
+# pt: Pareando…
+# tr: Σύζευξη…
+t-b840be23 = Σύζευξη…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Χωρίς κάμερα δεν μπορεί να διαβαστεί ο κωδικός QR
@@ -2568,13 +2628,9 @@ t-40d983ac = Το κινητό σταματά να ζητά και να συγχ
 # tr: Ό,τι επιλέξετε έρχεται μόνο του
 t-8065b58b = Ό,τι επιλέξετε έρχεται μόνο του
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
-t-b817045a = Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει ήδη σε σύζευξη.
-
-# pt: Pareando…
-# tr: Σύζευξη…
-t-b840be23 = Σύζευξη…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει και ρωτά πριν από τη σύζευξη.
+t-867a6b24 = Ή πατήστε τον σύνδεσμο του QR με την κάμερα του συστήματος: η εφαρμογή ανοίγει και ρωτά πριν από τη σύζευξη.
 
 # pt: Parear
 # tr: Σύζευξη

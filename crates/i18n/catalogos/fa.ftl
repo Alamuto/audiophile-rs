@@ -216,6 +216,30 @@ t-af39f9f0 = سرعت، گام و رد کردن سکوت اینجا وجود ن�
 # tr: {r}: انتخاب انجام‌شده در اینجا می‌ماند
 t-28cac137 = { $r }: انتخاب انجام‌شده در اینجا می‌ماند
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: این گوشی از قبل جفت شده است. از این پس فقط با «{novo}» ارتباط دارد؛ برای برگشت باید دوباره جفت شود. موسیقی‌های رسیده می‌مانند.
+t-abf8214e = این گوشی از قبل جفت شده است. از این پس فقط با «{ $novo }» ارتباط دارد؛ برای برگشت باید دوباره جفت شود. موسیقی‌های رسیده می‌مانند.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: این پیوند جفت‌سازی معتبر نیست. پیوند رایانه را دوباره کپی کنید.
+t-8eaf2c2a = این پیوند جفت‌سازی معتبر نیست. پیوند رایانه را دوباره کپی کنید.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: رایانه برای این گوشی موسیقی می‌فرستد و درخواست‌ها و آمار آن را می‌گیرد. فقط اگر کد {codigo} همان است که روی رایانهٔ شما دیده می‌شود، تأیید کنید.
+t-e5b65967 = رایانه برای این گوشی موسیقی می‌فرستد و درخواست‌ها و آمار آن را می‌گیرد. فقط اگر کد { $codigo } همان است که روی رایانهٔ شما دیده می‌شود، تأیید کنید.
+
+# pt: PC sem nome
+# tr: رایانهٔ بی‌نام
+t-4c9022d8 = رایانهٔ بی‌نام
+
+# pt: Parear com “{nome}”?
+# tr: با «{nome}» جفت شود؟
+t-214958ea = با «{ $nome }» جفت شود؟
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: رایانه عوض شود و «{nome}» کنار گذاشته شود؟
+t-9b1c20f1 = رایانه عوض شود و «{ $nome }» کنار گذاشته شود؟
+
 # pt: Baixa no celular quando chegar no PC
 # tr: وقتی به رایانه برسد، در گوشی دانلود می‌شود
 t-1a3a43ed = وقتی به رایانه برسد، در گوشی دانلود می‌شود
@@ -400,6 +424,10 @@ t-863cd580 = بدون کاور
 # tr: فقط آهنگ
 t-52c8c4a4 = فقط آهنگ
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Tasker بتواند از رایانه موسیقی بخواهد؟
+t-9c3e991d = Tasker بتواند از رایانه موسیقی بخواهد؟
+
 # pt: Embaralhando
 # tr: در حال پخش تصادفی
 t-a0273d9d = در حال پخش تصادفی
@@ -415,6 +443,10 @@ t-d098505c = جفت شد. حالا این گوشی را روی کامپیوتر 
 # pt: Pareie com o PC para pedir músicas
 # tr: برای درخواست موسیقی با رایانه جفت شوید
 t-c800217d = برای درخواست موسیقی با رایانه جفت شوید
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: هر برنامه‌ای در این گوشی می‌تواند بدون پرسش رایانه را به جستجو و دانلود وادارد. در تنظیمات › رایانه و همگام‌سازی خاموش می‌شود.
+t-be26231e = هر برنامه‌ای در این گوشی می‌تواند بدون پرسش رایانه را به جستجو و دانلود وادارد. در تنظیمات › رایانه و همگام‌سازی خاموش می‌شود.
 
 # pt: O PC está montando a lista…
 # tr: رایانه در حال آماده‌کردن فهرست است…
@@ -492,6 +524,10 @@ t-4305a558 = متغیرهای Tasker مثل %avcomm را می‌پذیرد.
 # tr: جستجوی خالی
 t-5e8097ed = جستجوی خالی
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile جلوی آن را گرفت: درخواست‌های Tasker را در تنظیمات آن مجاز کنید
+t-e9a0bbc8 = Audiophile جلوی آن را گرفت: درخواست‌های Tasker را در تنظیمات آن مجاز کنید
+
 # pt: O player não respondeu
 # tr: پخش‌کننده پاسخ نداد
 t-f8ae5723 = پخش‌کننده پاسخ نداد
@@ -500,6 +536,10 @@ t-f8ae5723 = پخش‌کننده پاسخ نداد
 # tr: از کامپیوتر می‌خواهد: {c} ({t})
 t-e0c71b4a = از کامپیوتر می‌خواهد: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: درخواست‌های برنامه‌های دیگر
+t-9ecb3fe8 = درخواست‌های برنامه‌های دیگر
+
 # pt: Pedir ao PC
 # tr: درخواست از کامپیوتر
 t-9dafd74c = درخواست از کامپیوتر
@@ -507,6 +547,14 @@ t-9dafd74c = درخواست از کامپیوتر
 # pt: Toca a fila do Audiophile
 # tr: صف Audiophile را پخش می‌کند
 t-d8cbcc8a = صف Audiophile را پخش می‌کند
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: اگر خودتان این کار را در Tasker ساخته‌اید، برای اجازه دادن ضربه بزنید.
+t-07ab6aa9 = اگر خودتان این کار را در Tasker ساخته‌اید، برای اجازه دادن ضربه بزنید.
+
+# pt: Um app tentou pedir música ao PC
+# tr: برنامه‌ای خواست از رایانه موسیقی درخواست کند
+t-3cff1134 = برنامه‌ای خواست از رایانه موسیقی درخواست کند
 
 # pt: Toque para abrir o Audiophile
 # tr: برای باز کردن Audiophile ضربه بزنید
@@ -1076,6 +1124,10 @@ t-964caa46 = آنچه در آن‌هاست خارج از مجموعه می‌م�
 # tr: پیش‌فرض‌ها ( ; / feat. & )
 t-88479987 = پیش‌فرض‌ها ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: برنامه‌های دیگر گوشی می‌توانند رایانه را به جستجو و دانلود موسیقی وادارند
+t-e8c27d54 = برنامه‌های دیگر گوشی می‌توانند رایانه را به جستجو و دانلود موسیقی وادارند
+
 # pt: Ouvir a coleção do PC
 # tr: به مجموعه کامپیوتر گوش بده
 t-3d1f04a9 = به مجموعه کامپیوتر گوش بده
@@ -1107,6 +1159,10 @@ t-cc00670e = پوشه‌های موسیقی
 # pt: Pastas excluídas
 # tr: پوشه‌های مستثنی‌شده
 t-007d6e30 = پوشه‌های مستثنی‌شده
+
+# pt: Pedidos do Tasker
+# tr: درخواست‌های Tasker
+t-7bc589e0 = درخواست‌های Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: در مجموعه‌های بزرگ ممکن است چند دقیقه طول بکشد. تعداد پخش و علاقه‌مندی‌ها می‌مانند.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } با وضوح بالا · همه روی دستگاه، �
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: دوربین را روی QR در صفحه دستگاه‌های کامپیوتر بگیرید
 t-2996bde2 = دوربین را روی QR در صفحه دستگاه‌های کامپیوتر بگیرید
+
+# pt: Pareando…
+# tr: در حال جفت‌سازی…
+t-b840be23 = در حال جفت‌سازی…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: بدون دوربین نمی‌شود QR را خواند
@@ -2568,13 +2628,9 @@ t-40d983ac = گوشی دیگر درخواست نمی‌دهد و همگام نم
 # tr: هرچه انتخاب کنید خودبه‌خود می‌رسد
 t-8065b58b = هرچه انتخاب کنید خودبه‌خود می‌رسد
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و جفت‌سازی شروع می‌شود.
-t-b817045a = یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و جفت‌سازی شروع می‌شود.
-
-# pt: Pareando…
-# tr: در حال جفت‌سازی…
-t-b840be23 = در حال جفت‌سازی…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و پیش از جفت‌سازی می‌پرسد.
+t-867a6b24 = یا با دوربین سیستم روی پیوند QR ضربه بزنید: برنامه باز می‌شود و پیش از جفت‌سازی می‌پرسد.
 
 # pt: Parear
 # tr: جفت‌سازی

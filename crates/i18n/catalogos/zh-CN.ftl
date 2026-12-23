@@ -216,6 +216,30 @@ t-af39f9f0 = 这里没有速度、音调和跳过静音
 # tr: {r}：保留此处所做的选择
 t-28cac137 = { $r }：保留此处所做的选择
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: 这部手机已经配对。之后它只与“{novo}”通信；要换回来，需要重新配对。已收到的音乐会保留。
+t-abf8214e = 这部手机已经配对。之后它只与“{ $novo }”通信；要换回来，需要重新配对。已收到的音乐会保留。
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: 此配对链接无效。请从电脑重新复制。
+t-8eaf2c2a = 此配对链接无效。请从电脑重新复制。
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: 电脑会向这部手机发送音乐，并接收它的请求和统计。只有当代码 {codigo} 与您电脑上显示的一致时才确认。
+t-e5b65967 = 电脑会向这部手机发送音乐，并接收它的请求和统计。只有当代码 { $codigo } 与您电脑上显示的一致时才确认。
+
+# pt: PC sem nome
+# tr: 未命名的电脑
+t-4c9022d8 = 未命名的电脑
+
+# pt: Parear com “{nome}”?
+# tr: 与“{nome}”配对？
+t-214958ea = 与“{ $nome }”配对？
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: 更换电脑并离开“{nome}”？
+t-9b1c20f1 = 更换电脑并离开“{ $nome }”？
+
 # pt: Baixa no celular quando chegar no PC
 # tr: 电脑上有了内容后会下载到手机
 t-1a3a43ed = 电脑上有了内容后会下载到手机
@@ -400,6 +424,10 @@ t-863cd580 = 无封面
 # tr: 仅该歌曲
 t-52c8c4a4 = 仅该歌曲
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: 允许 Tasker 向电脑请求音乐？
+t-9c3e991d = 允许 Tasker 向电脑请求音乐？
+
 # pt: Embaralhando
 # tr: 随机播放中
 t-a0273d9d = 随机播放中
@@ -415,6 +443,10 @@ t-d098505c = 已配对。现在请在电脑上允许这部手机。
 # pt: Pareie com o PC para pedir músicas
 # tr: 与电脑配对后即可点播音乐
 t-c800217d = 与电脑配对后即可点播音乐
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: 这部手机上的任何应用都能让电脑搜索和下载，且不再询问。可在 设置 › 电脑与同步 中关闭。
+t-be26231e = 这部手机上的任何应用都能让电脑搜索和下载，且不再询问。可在 设置 › 电脑与同步 中关闭。
 
 # pt: O PC está montando a lista…
 # tr: 电脑正在生成列表…
@@ -492,6 +524,10 @@ t-4305a558 = 支持 Tasker 变量，例如 %avcomm。
 # tr: 查询为空
 t-5e8097ed = 查询为空
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile 已阻止：请在其设置中允许 Tasker 请求
+t-e9a0bbc8 = Audiophile 已阻止：请在其设置中允许 Tasker 请求
+
 # pt: O player não respondeu
 # tr: 播放器没有响应
 t-f8ae5723 = 播放器没有响应
@@ -500,6 +536,10 @@ t-f8ae5723 = 播放器没有响应
 # tr: 询问电脑：{c}（{t}）
 t-e0c71b4a = 询问电脑：{ $c }（{ $t }）
 
+# pt: Pedidos de outros apps
+# tr: 其他应用的请求
+t-9ecb3fe8 = 其他应用的请求
+
 # pt: Pedir ao PC
 # tr: 请电脑处理
 t-9dafd74c = 请电脑处理
@@ -507,6 +547,14 @@ t-9dafd74c = 请电脑处理
 # pt: Toca a fila do Audiophile
 # tr: 播放 Audiophile 的队列
 t-d8cbcc8a = 播放 Audiophile 的队列
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: 如果这个 Tasker 任务是您创建的，点按即可允许。
+t-07ab6aa9 = 如果这个 Tasker 任务是您创建的，点按即可允许。
+
+# pt: Um app tentou pedir música ao PC
+# tr: 有应用试图向电脑请求音乐
+t-3cff1134 = 有应用试图向电脑请求音乐
 
 # pt: Toque para abrir o Audiophile
 # tr: 点按以打开 Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = 其中的内容不会进入收藏
 # tr: 默认值（ ; / feat. & ）
 t-88479987 = 默认值（ ; / feat. & ）
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: 手机上的其他应用可以让电脑搜索和下载音乐
+t-e8c27d54 = 手机上的其他应用可以让电脑搜索和下载音乐
+
 # pt: Ouvir a coleção do PC
 # tr: 收听电脑上的收藏
 t-3d1f04a9 = 收听电脑上的收藏
@@ -1107,6 +1159,10 @@ t-cc00670e = 音乐文件夹
 # pt: Pastas excluídas
 # tr: 已排除的文件夹
 t-007d6e30 = 已排除的文件夹
+
+# pt: Pedidos do Tasker
+# tr: Tasker 请求
+t-7bc589e0 = Tasker 请求
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: 收藏较大时可能需要几分钟。播放次数和喜欢会保留。
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } 首高分辨率 · 全部在设备上，无需联网
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: 对准电脑“设备”页面上的二维码
 t-2996bde2 = 对准电脑“设备”页面上的二维码
+
+# pt: Pareando…
+# tr: 正在配对…
+t-b840be23 = 正在配对…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: 没有相机就无法读取二维码
@@ -2568,13 +2628,9 @@ t-40d983ac = 手机将不再发出请求和同步。已经传来的音乐会保�
 # tr: 你选择的内容会自动到达
 t-8065b58b = 你选择的内容会自动到达
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
-t-b817045a = 或者用系统相机点按二维码链接：应用打开后会直接开始配对。
-
-# pt: Pareando…
-# tr: 正在配对…
-t-b840be23 = 正在配对…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: 或者用系统相机点按二维码链接：应用会打开，并在配对前询问。
+t-867a6b24 = 或者用系统相机点按二维码链接：应用会打开，并在配对前询问。
 
 # pt: Parear
 # tr: 配对

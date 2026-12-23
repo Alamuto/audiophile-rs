@@ -216,6 +216,30 @@ t-af39f9f0 = 速度、ピッチ、無音スキップはここにはありませ�
 # tr: {r}: ここでの選択が維持されます
 t-28cac137 = { $r }: ここでの選択が維持されます
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: このスマートフォンはすでにペアリング済みです。今後は「{novo}」とだけ通信します。元に戻すには再度ペアリングが必要です。受信済みの音楽は残ります。
+t-abf8214e = このスマートフォンはすでにペアリング済みです。今後は「{ $novo }」とだけ通信します。元に戻すには再度ペアリングが必要です。受信済みの音楽は残ります。
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: このペアリングリンクは無効です。PCのリンクをもう一度コピーしてください。
+t-8eaf2c2a = このペアリングリンクは無効です。PCのリンクをもう一度コピーしてください。
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: PCはこのスマートフォンに音楽を送り、リクエストと統計を受け取ります。コード {codigo} がお使いのPCに表示されている場合だけ確認してください。
+t-e5b65967 = PCはこのスマートフォンに音楽を送り、リクエストと統計を受け取ります。コード { $codigo } がお使いのPCに表示されている場合だけ確認してください。
+
+# pt: PC sem nome
+# tr: 名前のないPC
+t-4c9022d8 = 名前のないPC
+
+# pt: Parear com “{nome}”?
+# tr: 「{nome}」とペアリングしますか？
+t-214958ea = 「{ $nome }」とペアリングしますか？
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: PCを切り替えて「{nome}」から離れますか？
+t-9b1c20f1 = PCを切り替えて「{ $nome }」から離れますか？
+
 # pt: Baixa no celular quando chegar no PC
 # tr: PCに届いたら、スマホにダウンロードされます
 t-1a3a43ed = PCに届いたら、スマホにダウンロードされます
@@ -400,6 +424,10 @@ t-863cd580 = ジャケットなし
 # tr: 曲のみ
 t-52c8c4a4 = 曲のみ
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: TaskerがPCに音楽をリクエストするのを許可しますか？
+t-9c3e991d = TaskerがPCに音楽をリクエストするのを許可しますか？
+
 # pt: Embaralhando
 # tr: シャッフル中
 t-a0273d9d = シャッフル中
@@ -415,6 +443,10 @@ t-d098505c = ペアリングしました。次にPCでこのスマホを許可�
 # pt: Pareie com o PC para pedir músicas
 # tr: PCとペアリングして音楽をリクエスト
 t-c800217d = PCとペアリングして音楽をリクエスト
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: このスマートフォンのどのアプリも、確認なしでPCに検索とダウンロードをさせられるようになります。設定 › PC と同期 でオフにできます。
+t-be26231e = このスマートフォンのどのアプリも、確認なしでPCに検索とダウンロードをさせられるようになります。設定 › PC と同期 でオフにできます。
 
 # pt: O PC está montando a lista…
 # tr: PCがリストを作成中…
@@ -492,6 +524,10 @@ t-4305a558 = %avcommのようなTasker変数を使えます。
 # tr: 検索語が空です
 t-5e8097ed = 検索語が空です
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophileがブロックしました。アプリの設定でTaskerのリクエストを許可してください
+t-e9a0bbc8 = Audiophileがブロックしました。アプリの設定でTaskerのリクエストを許可してください
+
 # pt: O player não respondeu
 # tr: プレーヤーから応答がありません
 t-f8ae5723 = プレーヤーから応答がありません
@@ -500,6 +536,10 @@ t-f8ae5723 = プレーヤーから応答がありません
 # tr: PCにリクエスト: {c} ({t})
 t-e0c71b4a = PCにリクエスト: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: 他のアプリからのリクエスト
+t-9ecb3fe8 = 他のアプリからのリクエスト
+
 # pt: Pedir ao PC
 # tr: PCにリクエスト
 t-9dafd74c = PCにリクエスト
@@ -507,6 +547,14 @@ t-9dafd74c = PCにリクエスト
 # pt: Toca a fila do Audiophile
 # tr: Audiophileのキューを再生
 t-d8cbcc8a = Audiophileのキューを再生
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Taskerでこのタスクを作ったのがあなたなら、タップして許可してください。
+t-07ab6aa9 = Taskerでこのタスクを作ったのがあなたなら、タップして許可してください。
+
+# pt: Um app tentou pedir música ao PC
+# tr: アプリがPCに音楽をリクエストしようとしました
+t-3cff1134 = アプリがPCに音楽をリクエストしようとしました
 
 # pt: Toque para abrir o Audiophile
 # tr: タップしてAudiophileを開く
@@ -1076,6 +1124,10 @@ t-964caa46 = 中にあるものはコレクションから除外されます
 # tr: デフォルト( ; / feat. & )
 t-88479987 = デフォルト( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: スマートフォンの他のアプリがPCに音楽の検索とダウンロードをさせられます
+t-e8c27d54 = スマートフォンの他のアプリがPCに音楽の検索とダウンロードをさせられます
+
 # pt: Ouvir a coleção do PC
 # tr: PCのコレクションを聴く
 t-3d1f04a9 = PCのコレクションを聴く
@@ -1107,6 +1159,10 @@ t-cc00670e = 音楽フォルダー
 # pt: Pastas excluídas
 # tr: 除外したフォルダー
 t-007d6e30 = 除外したフォルダー
+
+# pt: Pedidos do Tasker
+# tr: Taskerのリクエスト
+t-7bc589e0 = Taskerのリクエスト
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: コレクションが大きいと数分かかることがあります。再生回数とお気に入りは保持されます。
@@ -1483,6 +1539,10 @@ t-ec3e3205 = ハイレゾ{ $hiRes }曲 · すべて端末内、インターネ�
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: PCの「デバイス」画面のQRコードにかざしてください
 t-2996bde2 = PCの「デバイス」画面のQRコードにかざしてください
+
+# pt: Pareando…
+# tr: ペアリング中…
+t-b840be23 = ペアリング中…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: カメラがないとQRコードを読み取れません
@@ -2568,13 +2628,9 @@ t-40d983ac = スマホはリクエストも同期も行わなくなります。�
 # tr: 選んだものは自動的に届きます
 t-8065b58b = 選んだものは自動的に届きます
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
-t-b817045a = または、システムのカメラでQRのリンクをタップすると、アプリが開いてそのままペアリングが始まります。
-
-# pt: Pareando…
-# tr: ペアリング中…
-t-b840be23 = ペアリング中…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: または標準カメラでQRのリンクをタップ：アプリが開き、ペアリングの前に確認します。
+t-867a6b24 = または標準カメラでQRのリンクをタップ：アプリが開き、ペアリングの前に確認します。
 
 # pt: Parear
 # tr: ペアリング

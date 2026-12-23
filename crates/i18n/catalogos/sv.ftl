@@ -216,6 +216,30 @@ t-af39f9f0 = hastighet, tonhöjd och hoppa över tystnad finns inte här
 # tr: {r}: ditt val här behålls
 t-28cac137 = { $r }: ditt val här behålls
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Den här telefonen är redan ihopparad. Den pratar sedan bara med ”{novo}”; för att gå tillbaka måste du para ihop igen. Musiken som redan kommit stannar.
+t-abf8214e = Den här telefonen är redan ihopparad. Den pratar sedan bara med ”{ $novo }”; för att gå tillbaka måste du para ihop igen. Musiken som redan kommit stannar.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Den här länken för ihopparning är ogiltig. Kopiera den från datorn igen.
+t-8eaf2c2a = Den här länken för ihopparning är ogiltig. Kopiera den från datorn igen.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Datorn skickar musik till den här telefonen och tar emot dess begäranden och statistik. Bekräfta bara om koden {codigo} är den som visas på din dator.
+t-e5b65967 = Datorn skickar musik till den här telefonen och tar emot dess begäranden och statistik. Bekräfta bara om koden { $codigo } är den som visas på din dator.
+
+# pt: PC sem nome
+# tr: Dator utan namn
+t-4c9022d8 = Dator utan namn
+
+# pt: Parear com “{nome}”?
+# tr: Para ihop med ”{nome}”?
+t-214958ea = Para ihop med ”{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Byta dator och lämna ”{nome}”?
+t-9b1c20f1 = Byta dator och lämna ”{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Hämtas till telefonen när den når datorn
 t-1a3a43ed = Hämtas till telefonen när den når datorn
@@ -400,6 +424,10 @@ t-863cd580 = Inga omslag
 # tr: Bara låten
 t-52c8c4a4 = Bara låten
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Låta Tasker begära musik från datorn?
+t-9c3e991d = Låta Tasker begära musik från datorn?
+
 # pt: Embaralhando
 # tr: Blandar
 t-a0273d9d = Blandar
@@ -415,6 +443,10 @@ t-d098505c = Ihopparad. Tillåt nu den här mobilen på PC:n.
 # pt: Pareie com o PC para pedir músicas
 # tr: Parkoppla med datorn för att begära musik
 t-c800217d = Parkoppla med datorn för att begära musik
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Alla appar på telefonen kan då få datorn att söka och ladda ner, utan att fråga. Stängs av i Inställningar › Dator och synk.
+t-be26231e = Alla appar på telefonen kan då få datorn att söka och ladda ner, utan att fråga. Stängs av i Inställningar › Dator och synk.
 
 # pt: O PC está montando a lista…
 # tr: Datorn bygger listan…
@@ -492,6 +524,10 @@ t-4305a558 = Godtar Tasker-variabler, som %avcomm.
 # tr: Tom fråga
 t-5e8097ed = Tom fråga
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile stoppade det: tillåt begäranden från Tasker i appens inställningar
+t-e9a0bbc8 = Audiophile stoppade det: tillåt begäranden från Tasker i appens inställningar
+
 # pt: O player não respondeu
 # tr: Spelaren svarade inte
 t-f8ae5723 = Spelaren svarade inte
@@ -500,6 +536,10 @@ t-f8ae5723 = Spelaren svarade inte
 # tr: Frågar PC:n: {c} ({t})
 t-e0c71b4a = Frågar PC:n: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Begäranden från andra appar
+t-9ecb3fe8 = Begäranden från andra appar
+
 # pt: Pedir ao PC
 # tr: Fråga PC:n
 t-9dafd74c = Fråga PC:n
@@ -507,6 +547,14 @@ t-9dafd74c = Fråga PC:n
 # pt: Toca a fila do Audiophile
 # tr: Spelar Audiophiles kö
 t-d8cbcc8a = Spelar Audiophiles kö
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Tryck för att tillåta, om det var du som skapade uppgiften i Tasker.
+t-07ab6aa9 = Tryck för att tillåta, om det var du som skapade uppgiften i Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: En app försökte begära musik från datorn
+t-3cff1134 = En app försökte begära musik från datorn
 
 # pt: Toque para abrir o Audiophile
 # tr: Tryck för att öppna Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Det som finns i dem hålls utanför samlingen
 # tr: Standardvärdena ( ; / feat. & )
 t-88479987 = Standardvärdena ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Andra appar på telefonen kan få datorn att söka efter och ladda ner musik
+t-e8c27d54 = Andra appar på telefonen kan få datorn att söka efter och ladda ner musik
+
 # pt: Ouvir a coleção do PC
 # tr: Lyssna på datorns samling
 t-3d1f04a9 = Lyssna på datorns samling
@@ -1107,6 +1159,10 @@ t-cc00670e = Mappar med musik
 # pt: Pastas excluídas
 # tr: Uteslutna mappar
 t-007d6e30 = Uteslutna mappar
+
+# pt: Pedidos do Tasker
+# tr: Begäranden från Tasker
+t-7bc589e0 = Begäranden från Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Det kan ta några minuter i en stor samling. Antal spelningar och älskade behålls.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } i hög upplösning · allt på enheten, utan internet
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Rikta kameran mot QR-koden på PC:ns skärm Enheter
 t-2996bde2 = Rikta kameran mot QR-koden på PC:ns skärm Enheter
+
+# pt: Pareando…
+# tr: Parar ihop…
+t-b840be23 = Parar ihop…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Utan kameran går det inte att läsa QR-koden
@@ -2568,13 +2628,9 @@ t-40d983ac = Mobilen slutar att begära och synkronisera. Musiken som redan komm
 # tr: Det du väljer kommer av sig självt
 t-8065b58b = Det du väljer kommer av sig självt
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
-t-b817045a = Eller tryck på QR-länken med systemkameran: appen öppnas redan i ihopparning.
-
-# pt: Pareando…
-# tr: Parar ihop…
-t-b840be23 = Parar ihop…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Eller tryck på QR-länken med systemkameran: appen öppnas och frågar innan ihopparning.
+t-867a6b24 = Eller tryck på QR-länken med systemkameran: appen öppnas och frågar innan ihopparning.
 
 # pt: Parear
 # tr: Para ihop

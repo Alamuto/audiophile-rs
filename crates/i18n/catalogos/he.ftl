@@ -216,6 +216,30 @@ t-af39f9f0 = מהירות, גובה צליל ודילוג על שתיקות לא
 # tr: {r}: הבחירה שנעשתה כאן נשמרת
 t-28cac137 = { $r }: הבחירה שנעשתה כאן נשמרת
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: הטלפון הזה כבר מצומד. מעכשיו הוא ידבר רק עם „{novo}”; כדי לחזור צריך לצמד שוב. המוזיקה שכבר הגיעה נשארת.
+t-abf8214e = הטלפון הזה כבר מצומד. מעכשיו הוא ידבר רק עם „{ $novo }”; כדי לחזור צריך לצמד שוב. המוזיקה שכבר הגיעה נשארת.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: קישור הצימוד הזה אינו תקף. העתיקו שוב את הקישור מהמחשב.
+t-8eaf2c2a = קישור הצימוד הזה אינו תקף. העתיקו שוב את הקישור מהמחשב.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: המחשב ישלח מוזיקה לטלפון הזה ויקבל ממנו בקשות וסטטיסטיקה. אשרו רק אם הקוד {codigo} הוא זה שמופיע במחשב שלכם.
+t-e5b65967 = המחשב ישלח מוזיקה לטלפון הזה ויקבל ממנו בקשות וסטטיסטיקה. אשרו רק אם הקוד { $codigo } הוא זה שמופיע במחשב שלכם.
+
+# pt: PC sem nome
+# tr: מחשב ללא שם
+t-4c9022d8 = מחשב ללא שם
+
+# pt: Parear com “{nome}”?
+# tr: לצמד עם „{nome}”?
+t-214958ea = לצמד עם „{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: להחליף מחשב ולעזוב את „{nome}”?
+t-9b1c20f1 = להחליף מחשב ולעזוב את „{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: יורד לטלפון כשיגיע למחשב
 t-1a3a43ed = יורד לטלפון כשיגיע למחשב
@@ -400,6 +424,10 @@ t-863cd580 = בלי עטיפות
 # tr: הרצועה בלבד
 t-52c8c4a4 = הרצועה בלבד
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: לאפשר ל-Tasker לבקש מוזיקה מהמחשב?
+t-9c3e991d = לאפשר ל-Tasker לבקש מוזיקה מהמחשב?
+
 # pt: Embaralhando
 # tr: מערבב
 t-a0273d9d = מערבב
@@ -415,6 +443,10 @@ t-d098505c = הצימוד הושלם. עכשיו אשרו את הטלפון הז
 # pt: Pareie com o PC para pedir músicas
 # tr: יש לשייך למחשב כדי לבקש מוזיקה
 t-c800217d = יש לשייך למחשב כדי לבקש מוזיקה
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: כל אפליקציה בטלפון תוכל לגרום למחשב לחפש ולהוריד בלי לשאול. אפשר לכבות בהגדרות › מחשב וסנכרון.
+t-be26231e = כל אפליקציה בטלפון תוכל לגרום למחשב לחפש ולהוריד בלי לשאול. אפשר לכבות בהגדרות › מחשב וסנכרון.
 
 # pt: O PC está montando a lista…
 # tr: המחשב מכין את הרשימה…
@@ -492,6 +524,10 @@ t-4305a558 = תומך במשתני Tasker, כמו %avcomm.
 # tr: שאילתה ריקה
 t-5e8097ed = שאילתה ריקה
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile חסם את זה: אפשרו בקשות של Tasker בהגדרות שלו
+t-e9a0bbc8 = Audiophile חסם את זה: אפשרו בקשות של Tasker בהגדרות שלו
+
 # pt: O player não respondeu
 # tr: הנגן לא הגיב
 t-f8ae5723 = הנגן לא הגיב
@@ -500,6 +536,10 @@ t-f8ae5723 = הנגן לא הגיב
 # tr: מבקש מהמחשב: {c} ({t})
 t-e0c71b4a = מבקש מהמחשב: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: בקשות מאפליקציות אחרות
+t-9ecb3fe8 = בקשות מאפליקציות אחרות
+
 # pt: Pedir ao PC
 # tr: בקשה מהמחשב
 t-9dafd74c = בקשה מהמחשב
@@ -507,6 +547,14 @@ t-9dafd74c = בקשה מהמחשב
 # pt: Toca a fila do Audiophile
 # tr: משמיע את התור של Audiophile
 t-d8cbcc8a = משמיע את התור של Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: הקישו כדי לאפשר, אם אתם יצרתם את המשימה הזו ב-Tasker.
+t-07ab6aa9 = הקישו כדי לאפשר, אם אתם יצרתם את המשימה הזו ב-Tasker.
+
+# pt: Um app tentou pedir música ao PC
+# tr: אפליקציה ניסתה לבקש מוזיקה מהמחשב
+t-3cff1134 = אפליקציה ניסתה לבקש מוזיקה מהמחשב
 
 # pt: Toque para abrir o Audiophile
 # tr: הקישו כדי לפתוח את Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = מה שנמצא בהן נשאר מחוץ לאוסף
 # tr: ברירות המחדל ( ; / feat. & )
 t-88479987 = ברירות המחדל ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: אפליקציות אחרות בטלפון יכולות לגרום למחשב לחפש ולהוריד מוזיקה
+t-e8c27d54 = אפליקציות אחרות בטלפון יכולות לגרום למחשב לחפש ולהוריד מוזיקה
+
 # pt: Ouvir a coleção do PC
 # tr: האזן לאוסף של המחשב
 t-3d1f04a9 = האזן לאוסף של המחשב
@@ -1107,6 +1159,10 @@ t-cc00670e = תיקיות מוזיקה
 # pt: Pastas excluídas
 # tr: תיקיות שהוחרגו
 t-007d6e30 = תיקיות שהוחרגו
+
+# pt: Pedidos do Tasker
+# tr: בקשות של Tasker
+t-7bc589e0 = בקשות של Tasker
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: עלול לקחת כמה דקות באוסף גדול. הספירות והאהובות נשמרות.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } ברזולוציה גבוהה · הכול במכשיר, 
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: כוונו אל קוד ה-QR במסך המכשירים של המחשב
 t-2996bde2 = כוונו אל קוד ה-QR במסך המכשירים של המחשב
+
+# pt: Pareando…
+# tr: מבצע צימוד…
+t-b840be23 = מבצע צימוד…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: בלי המצלמה אי אפשר לקרוא את קוד ה-QR
@@ -2568,13 +2628,9 @@ t-40d983ac = הטלפון מפסיק לבקש ולסנכרן. המוזיקה ש�
 # tr: מה שתבחר מגיע לבד
 t-8065b58b = מה שתבחר מגיע לבד
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: או הקישו על קישור ה-QR במצלמה של המערכת: האפליקציה תיפתח וכבר תתחיל בצימוד.
-t-b817045a = או הקישו על קישור ה-QR במצלמה של המערכת: האפליקציה תיפתח וכבר תתחיל בצימוד.
-
-# pt: Pareando…
-# tr: מבצע צימוד…
-t-b840be23 = מבצע צימוד…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: או הקישו על קישור ה-QR במצלמת המערכת: האפליקציה נפתחת ושואלת לפני הצימוד.
+t-867a6b24 = או הקישו על קישור ה-QR במצלמת המערכת: האפליקציה נפתחת ושואלת לפני הצימוד.
 
 # pt: Parear
 # tr: צימוד

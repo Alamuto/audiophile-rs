@@ -216,6 +216,30 @@ t-af39f9f0 = brzina, visina tona i preskakanje tišine ovdje ne postoje
 # tr: {r}: ostaje izbor napravljen ovdje
 t-28cac137 = { $r }: ostaje izbor napravljen ovdje
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Ovaj je telefon već uparen. Ubuduće će razgovarati samo s „{novo}”; za povratak ga treba ponovno upariti. Glazba koja je već stigla ostaje.
+t-abf8214e = Ovaj je telefon već uparen. Ubuduće će razgovarati samo s „{ $novo }”; za povratak ga treba ponovno upariti. Glazba koja je već stigla ostaje.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Ova poveznica za uparivanje nije valjana. Ponovno kopiraj onu s računala.
+t-8eaf2c2a = Ova poveznica za uparivanje nije valjana. Ponovno kopiraj onu s računala.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Računalo će slati glazbu na ovaj telefon i primati njegove zahtjeve i statistiku. Potvrdi samo ako se kod {codigo} prikazuje na tvom računalu.
+t-e5b65967 = Računalo će slati glazbu na ovaj telefon i primati njegove zahtjeve i statistiku. Potvrdi samo ako se kod { $codigo } prikazuje na tvom računalu.
+
+# pt: PC sem nome
+# tr: Računalo bez naziva
+t-4c9022d8 = Računalo bez naziva
+
+# pt: Parear com “{nome}”?
+# tr: Upariti s „{nome}”?
+t-214958ea = Upariti s „{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Promijeniti računalo i napustiti „{nome}”?
+t-9b1c20f1 = Promijeniti računalo i napustiti „{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Preuzet će se na telefon kad stigne na PC
 t-1a3a43ed = Preuzet će se na telefon kad stigne na PC
@@ -400,6 +424,10 @@ t-863cd580 = Bez omota
 # tr: Samo pjesma
 t-52c8c4a4 = Samo pjesma
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Dopustiti Taskeru da traži glazbu od računala?
+t-9c3e991d = Dopustiti Taskeru da traži glazbu od računala?
+
 # pt: Embaralhando
 # tr: Miješanje
 t-a0273d9d = Miješanje
@@ -415,6 +443,10 @@ t-d098505c = Upareno. Sada dopustite ovaj telefon na PC-ju.
 # pt: Pareie com o PC para pedir músicas
 # tr: Upari s računalom za traženje glazbe
 t-c800217d = Upari s računalom za traženje glazbe
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Svaka aplikacija na ovom telefonu moći će bez pitanja pokrenuti traženje i preuzimanje na računalu. Isključuje se u Postavke › Računalo i sinkronizacija.
+t-be26231e = Svaka aplikacija na ovom telefonu moći će bez pitanja pokrenuti traženje i preuzimanje na računalu. Isključuje se u Postavke › Računalo i sinkronizacija.
 
 # pt: O PC está montando a lista…
 # tr: Računalo slaže popis…
@@ -492,6 +524,10 @@ t-4305a558 = Prihvaća Taskerove varijable, poput %avcomm.
 # tr: Prazan upit
 t-5e8097ed = Prazan upit
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile je to blokirao: dopusti zahtjeve Taskera u njegovim postavkama
+t-e9a0bbc8 = Audiophile je to blokirao: dopusti zahtjeve Taskera u njegovim postavkama
+
 # pt: O player não respondeu
 # tr: Player se nije odazvao
 t-f8ae5723 = Player se nije odazvao
@@ -500,6 +536,10 @@ t-f8ae5723 = Player se nije odazvao
 # tr: Traži od PC-ja: {c} ({t})
 t-e0c71b4a = Traži od PC-ja: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Zahtjevi drugih aplikacija
+t-9ecb3fe8 = Zahtjevi drugih aplikacija
+
 # pt: Pedir ao PC
 # tr: Zatraži od PC-ja
 t-9dafd74c = Zatraži od PC-ja
@@ -507,6 +547,14 @@ t-9dafd74c = Zatraži od PC-ja
 # pt: Toca a fila do Audiophile
 # tr: Svira red čekanja aplikacije Audiophile
 t-d8cbcc8a = Svira red čekanja aplikacije Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Dodirni za dopuštenje ako si taj zadatak u Taskeru napravio ti.
+t-07ab6aa9 = Dodirni za dopuštenje ako si taj zadatak u Taskeru napravio ti.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Aplikacija je pokušala zatražiti glazbu od računala
+t-3cff1134 = Aplikacija je pokušala zatražiti glazbu od računala
 
 # pt: Toque para abrir o Audiophile
 # tr: Dodirnite za otvaranje aplikacije Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = Ono što je u njima ostaje izvan zbirke
 # tr: Zadano ( ; / feat. & )
 t-88479987 = Zadano ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Druge aplikacije na telefonu mogu tražiti od računala da pronađe i preuzme glazbu
+t-e8c27d54 = Druge aplikacije na telefonu mogu tražiti od računala da pronađe i preuzme glazbu
+
 # pt: Ouvir a coleção do PC
 # tr: Slušaj kolekciju s PC-ja
 t-3d1f04a9 = Slušaj kolekciju s PC-ja
@@ -1107,6 +1159,10 @@ t-cc00670e = Mape s glazbom
 # pt: Pastas excluídas
 # tr: Izuzete mape
 t-007d6e30 = Izuzete mape
+
+# pt: Pedidos do Tasker
+# tr: Zahtjevi Taskera
+t-7bc589e0 = Zahtjevi Taskera
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Na velikoj zbirci može potrajati nekoliko minuta. Brojači slušanja i voljene ostaju.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } u visokoj razlučivosti · sve na uređaju, bez internet
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Usmjerite kameru na QR kod na zaslonu Uređaji na PC-ju
 t-2996bde2 = Usmjerite kameru na QR kod na zaslonu Uređaji na PC-ju
+
+# pt: Pareando…
+# tr: Uparivanje…
+t-b840be23 = Uparivanje…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Bez kamere QR kod se ne može pročitati
@@ -2568,13 +2628,9 @@ t-40d983ac = Telefon prestaje slati zahtjeve i sinkronizirati. Glazba koja je ve
 # tr: Što odaberete, stiže samo
 t-8065b58b = Što odaberete, stiže samo
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Ili dodirnite poveznicu QR koda kamerom sustava: aplikacija se otvara već u uparivanju.
-t-b817045a = Ili dodirnite poveznicu QR koda kamerom sustava: aplikacija se otvara već u uparivanju.
-
-# pt: Pareando…
-# tr: Uparivanje…
-t-b840be23 = Uparivanje…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Ili dodirni poveznicu QR koda kamerom sustava: aplikacija se otvara i pita prije uparivanja.
+t-867a6b24 = Ili dodirni poveznicu QR koda kamerom sustava: aplikacija se otvara i pita prije uparivanja.
 
 # pt: Parear
 # tr: Upari

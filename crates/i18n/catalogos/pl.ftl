@@ -216,6 +216,30 @@ t-af39f9f0 = prędkość, wysokość dźwięku i pomijanie ciszy tu nie istniej�
 # tr: {r}: zostaje wybór dokonany tutaj
 t-28cac137 = { $r }: zostaje wybór dokonany tutaj
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Ten telefon jest już sparowany. Będzie łączyć się tylko z „{novo}”; aby wrócić, trzeba sparować go ponownie. Muzyka, która już dotarła, zostaje.
+t-abf8214e = Ten telefon jest już sparowany. Będzie łączyć się tylko z „{ $novo }”; aby wrócić, trzeba sparować go ponownie. Muzyka, która już dotarła, zostaje.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Ten link parowania jest nieprawidłowy. Skopiuj ponownie link z komputera.
+t-8eaf2c2a = Ten link parowania jest nieprawidłowy. Skopiuj ponownie link z komputera.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: Komputer będzie wysyłać muzykę na ten telefon i odbierać jego żądania i statystyki. Potwierdź tylko, jeśli kod {codigo} widać na Twoim komputerze.
+t-e5b65967 = Komputer będzie wysyłać muzykę na ten telefon i odbierać jego żądania i statystyki. Potwierdź tylko, jeśli kod { $codigo } widać na Twoim komputerze.
+
+# pt: PC sem nome
+# tr: Komputer bez nazwy
+t-4c9022d8 = Komputer bez nazwy
+
+# pt: Parear com “{nome}”?
+# tr: Sparować z „{nome}”?
+t-214958ea = Sparować z „{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Zmienić komputer i zostawić „{nome}”?
+t-9b1c20f1 = Zmienić komputer i zostawić „{ $nome }”?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Pobierze się na telefon, gdy trafi na PC
 t-1a3a43ed = Pobierze się na telefon, gdy trafi na PC
@@ -400,6 +424,10 @@ t-863cd580 = Bez okładek
 # tr: Tylko utwór
 t-52c8c4a4 = Tylko utwór
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Pozwolić Taskerowi prosić komputer o muzykę?
+t-9c3e991d = Pozwolić Taskerowi prosić komputer o muzykę?
+
 # pt: Embaralhando
 # tr: Losowo
 t-a0273d9d = Losowo
@@ -415,6 +443,10 @@ t-d098505c = Sparowano. Teraz zezwól temu telefonowi na PC.
 # pt: Pareie com o PC para pedir músicas
 # tr: Sparuj z komputerem, aby zamawiać muzykę
 t-c800217d = Sparuj z komputerem, aby zamawiać muzykę
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Każda aplikacja na tym telefonie będzie mogła kazać komputerowi szukać i pobierać bez pytania. Wyłączysz to w Ustawienia › Komputer i synchronizacja.
+t-be26231e = Każda aplikacja na tym telefonie będzie mogła kazać komputerowi szukać i pobierać bez pytania. Wyłączysz to w Ustawienia › Komputer i synchronizacja.
 
 # pt: O PC está montando a lista…
 # tr: Komputer przygotowuje listę…
@@ -492,6 +524,10 @@ t-4305a558 = Obsługuje zmienne Taskera, np. %avcomm.
 # tr: Puste zapytanie
 t-5e8097ed = Puste zapytanie
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile to zablokował: zezwól na żądania Taskera w jego ustawieniach
+t-e9a0bbc8 = Audiophile to zablokował: zezwól na żądania Taskera w jego ustawieniach
+
 # pt: O player não respondeu
 # tr: Odtwarzacz nie odpowiedział
 t-f8ae5723 = Odtwarzacz nie odpowiedział
@@ -500,6 +536,10 @@ t-f8ae5723 = Odtwarzacz nie odpowiedział
 # tr: Pyta PC: {c} ({t})
 t-e0c71b4a = Pyta PC: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Żądania innych aplikacji
+t-9ecb3fe8 = Żądania innych aplikacji
+
 # pt: Pedir ao PC
 # tr: Zapytaj PC
 t-9dafd74c = Zapytaj PC
@@ -507,6 +547,14 @@ t-9dafd74c = Zapytaj PC
 # pt: Toca a fila do Audiophile
 # tr: Odtwarza kolejkę Audiophile
 t-d8cbcc8a = Odtwarza kolejkę Audiophile
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Dotknij, aby zezwolić, jeśli to Twoje zadanie w Taskerze.
+t-07ab6aa9 = Dotknij, aby zezwolić, jeśli to Twoje zadanie w Taskerze.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Aplikacja próbowała poprosić komputer o muzykę
+t-3cff1134 = Aplikacja próbowała poprosić komputer o muzykę
 
 # pt: Toque para abrir o Audiophile
 # tr: Dotknij, aby otworzyć Audiophile
@@ -1076,6 +1124,10 @@ t-964caa46 = To, co w nich jest, zostaje poza kolekcją
 # tr: Domyślne ( ; / feat. & )
 t-88479987 = Domyślne ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Inne aplikacje na telefonie mogą kazać komputerowi szukać i pobierać muzykę
+t-e8c27d54 = Inne aplikacje na telefonie mogą kazać komputerowi szukać i pobierać muzykę
+
 # pt: Ouvir a coleção do PC
 # tr: Słuchaj kolekcji z PC
 t-3d1f04a9 = Słuchaj kolekcji z PC
@@ -1107,6 +1159,10 @@ t-cc00670e = Foldery z muzyką
 # pt: Pastas excluídas
 # tr: Wykluczone foldery
 t-007d6e30 = Wykluczone foldery
+
+# pt: Pedidos do Tasker
+# tr: Żądania Taskera
+t-7bc589e0 = Żądania Taskera
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: W dużej kolekcji może to potrwać kilka minut. Liczniki odtworzeń i ulubione zostają.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } w wysokiej rozdzielczości · wszystko na urządzeniu, b
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Skieruj aparat na kod QR na ekranie Urządzenia na PC
 t-2996bde2 = Skieruj aparat na kod QR na ekranie Urządzenia na PC
+
+# pt: Pareando…
+# tr: Parowanie…
+t-b840be23 = Parowanie…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Bez aparatu nie da się odczytać kodu QR
@@ -2568,13 +2628,9 @@ t-40d983ac = Telefon przestaje wysyłać prośby i synchronizować. Muzyka, któ
 # tr: To, co wybierzesz, przychodzi samo
 t-8065b58b = To, co wybierzesz, przychodzi samo
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Albo dotknij linku z kodu QR aparatem systemowym: aplikacja otworzy się od razu w parowaniu.
-t-b817045a = Albo dotknij linku z kodu QR aparatem systemowym: aplikacja otworzy się od razu w parowaniu.
-
-# pt: Pareando…
-# tr: Parowanie…
-t-b840be23 = Parowanie…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Albo dotknij linku z kodu QR w aparacie systemowym: aplikacja otworzy się i zapyta przed sparowaniem.
+t-867a6b24 = Albo dotknij linku z kodu QR w aparacie systemowym: aplikacja otworzy się i zapyta przed sparowaniem.
 
 # pt: Parear
 # tr: Sparuj

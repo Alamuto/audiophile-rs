@@ -216,6 +216,30 @@ t-af39f9f0 = snelheid, toonhoogte en stiltes overslaan bestaan hier niet
 # tr: {r}: je keuze hier blijft behouden
 t-28cac137 = { $r }: je keuze hier blijft behouden
 
+# pt: Este celular já está pareado. Ele passa a falar só com “{novo}”; para voltar, é preciso parear de novo. A música que já chegou fica.
+# tr: Deze telefoon is al gekoppeld. Hij praat voortaan alleen met “{novo}”; om terug te gaan moet je opnieuw koppelen. De muziek die er al is, blijft.
+t-abf8214e = Deze telefoon is al gekoppeld. Hij praat voortaan alleen met “{ $novo }”; om terug te gaan moet je opnieuw koppelen. De muziek die er al is, blijft.
+
+# pt: Este link de pareamento não vale. Copie de novo o do PC.
+# tr: Deze koppelingslink is ongeldig. Kopieer die van de pc opnieuw.
+t-8eaf2c2a = Deze koppelingslink is ongeldig. Kopieer die van de pc opnieuw.
+
+# pt: O PC vai mandar música para este celular e receber os pedidos e as estatísticas daqui. Só confirme se o código {codigo} é o que aparece no seu PC.
+# tr: De pc stuurt muziek naar deze telefoon en ontvangt de verzoeken en statistieken ervan. Bevestig alleen als de code {codigo} op je pc staat.
+t-e5b65967 = De pc stuurt muziek naar deze telefoon en ontvangt de verzoeken en statistieken ervan. Bevestig alleen als de code { $codigo } op je pc staat.
+
+# pt: PC sem nome
+# tr: Pc zonder naam
+t-4c9022d8 = Pc zonder naam
+
+# pt: Parear com “{nome}”?
+# tr: Koppelen met “{nome}”?
+t-214958ea = Koppelen met “{ $nome }”?
+
+# pt: Trocar de PC e deixar “{nome}”?
+# tr: Van pc wisselen en “{nome}” verlaten?
+t-9b1c20f1 = Van pc wisselen en “{ $nome }” verlaten?
+
 # pt: Baixa no celular quando chegar no PC
 # tr: Wordt op de telefoon gezet zodra het de pc bereikt
 t-1a3a43ed = Wordt op de telefoon gezet zodra het de pc bereikt
@@ -400,6 +424,10 @@ t-863cd580 = Geen covers
 # tr: Alleen het nummer
 t-52c8c4a4 = Alleen het nummer
 
+# pt: Deixar o Tasker pedir música ao PC?
+# tr: Tasker muziek laten aanvragen bij de pc?
+t-9c3e991d = Tasker muziek laten aanvragen bij de pc?
+
 # pt: Embaralhando
 # tr: Willekeurig afspelen
 t-a0273d9d = Willekeurig afspelen
@@ -415,6 +443,10 @@ t-d098505c = Gekoppeld. Geef deze telefoon nu toestemming op de pc.
 # pt: Pareie com o PC para pedir músicas
 # tr: Koppel de pc om muziek aan te vragen
 t-c800217d = Koppel de pc om muziek aan te vragen
+
+# pt: Qualquer app deste celular passa a poder mandar o PC buscar e baixar, sem perguntar. Dá para desligar em Configurações › PC e sincronização.
+# tr: Elke app op deze telefoon kan de pc dan laten zoeken en downloaden, zonder te vragen. Uit te zetten via Instellingen › Pc en synchronisatie.
+t-be26231e = Elke app op deze telefoon kan de pc dan laten zoeken en downloaden, zonder te vragen. Uit te zetten via Instellingen › Pc en synchronisatie.
 
 # pt: O PC está montando a lista…
 # tr: De pc stelt de lijst samen…
@@ -492,6 +524,10 @@ t-4305a558 = Accepteert Tasker-variabelen, zoals %avcomm.
 # tr: Lege zoekopdracht
 t-5e8097ed = Lege zoekopdracht
 
+# pt: O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele
+# tr: Audiophile heeft het geblokkeerd: sta Tasker-verzoeken toe in de instellingen van de app
+t-e9a0bbc8 = Audiophile heeft het geblokkeerd: sta Tasker-verzoeken toe in de instellingen van de app
+
 # pt: O player não respondeu
 # tr: De speler reageerde niet
 t-f8ae5723 = De speler reageerde niet
@@ -500,6 +536,10 @@ t-f8ae5723 = De speler reageerde niet
 # tr: Vraagt de pc: {c} ({t})
 t-e0c71b4a = Vraagt de pc: { $c } ({ $t })
 
+# pt: Pedidos de outros apps
+# tr: Verzoeken van andere apps
+t-9ecb3fe8 = Verzoeken van andere apps
+
 # pt: Pedir ao PC
 # tr: Aan de pc vragen
 t-9dafd74c = Aan de pc vragen
@@ -507,6 +547,14 @@ t-9dafd74c = Aan de pc vragen
 # pt: Toca a fila do Audiophile
 # tr: Speelt de wachtrij van Audiophile af
 t-d8cbcc8a = Speelt de wachtrij van Audiophile af
+
+# pt: Toque para permitir, se foi você que montou essa tarefa no Tasker.
+# tr: Tik om toe te staan, als je deze taak zelf in Tasker hebt gemaakt.
+t-07ab6aa9 = Tik om toe te staan, als je deze taak zelf in Tasker hebt gemaakt.
+
+# pt: Um app tentou pedir música ao PC
+# tr: Een app probeerde muziek aan te vragen bij de pc
+t-3cff1134 = Een app probeerde muziek aan te vragen bij de pc
 
 # pt: Toque para abrir o Audiophile
 # tr: Tik om Audiophile te openen
@@ -1076,6 +1124,10 @@ t-964caa46 = Wat erin staat, blijft buiten de collectie
 # tr: De standaardwaarden ( ; / feat. & )
 t-88479987 = De standaardwaarden ( ; / feat. & )
 
+# pt: Outros apps do celular podem mandar o PC buscar e baixar música
+# tr: Andere apps op de telefoon kunnen de pc muziek laten zoeken en downloaden
+t-e8c27d54 = Andere apps op de telefoon kunnen de pc muziek laten zoeken en downloaden
+
 # pt: Ouvir a coleção do PC
 # tr: Luister naar de collectie van de pc
 t-3d1f04a9 = Luister naar de collectie van de pc
@@ -1107,6 +1159,10 @@ t-cc00670e = Muziekmappen
 # pt: Pastas excluídas
 # tr: Uitgesloten mappen
 t-007d6e30 = Uitgesloten mappen
+
+# pt: Pedidos do Tasker
+# tr: Tasker-verzoeken
+t-7bc589e0 = Tasker-verzoeken
 
 # pt: Pode levar alguns minutos numa coleção grande. Contagens e amadas ficam.
 # tr: Bij een grote collectie kan dit enkele minuten duren. Afspeeltellers en favorieten blijven behouden.
@@ -1483,6 +1539,10 @@ t-ec3e3205 = { $hiRes } in hoge resolutie · alles op het apparaat, zonder inter
 # pt: Aponte para o QR na tela Aparelhos do PC
 # tr: Richt op de QR-code op het scherm Apparaten van de pc
 t-2996bde2 = Richt op de QR-code op het scherm Apparaten van de pc
+
+# pt: Pareando…
+# tr: Koppelen…
+t-b840be23 = Koppelen…
 
 # pt: Sem a câmera não dá para ler o QR
 # tr: Zonder camera kan de QR-code niet worden gelezen
@@ -2568,13 +2628,9 @@ t-40d983ac = De telefoon stopt met aanvragen en synchroniseren. De muziek die al
 # tr: Wat je kiest komt vanzelf binnen
 t-8065b58b = Wat je kiest komt vanzelf binnen
 
-# pt: Ou toque no link do QR com a câmera do sistema: o app abre já pareando.
-# tr: Of tik met de systeemcamera op de QR-link: de app opent en begint meteen met koppelen.
-t-b817045a = Of tik met de systeemcamera op de QR-link: de app opent en begint meteen met koppelen.
-
-# pt: Pareando…
-# tr: Koppelen…
-t-b840be23 = Koppelen…
+# pt: Ou toque no link do QR com a câmera do sistema: o app abre e pergunta antes de parear.
+# tr: Of tik met de systeemcamera op de QR-link: de app opent en vraagt het voor het koppelen.
+t-867a6b24 = Of tik met de systeemcamera op de QR-link: de app opent en vraagt het voor het koppelen.
 
 # pt: Parear
 # tr: Koppelen
