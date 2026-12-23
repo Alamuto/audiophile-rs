@@ -1,7 +1,7 @@
-# Design system v2 do Audiophile
+# Design system v3 do Audiophile
 
 Uma só linguagem para o app do computador (GPUI) e o do celular (Compose). Herda tudo do v1
-(`app3/docs/projeto/DESIGN.md`, que hoje vale para o Dopamine e o Auxio Plus): os tons de estado, a grade
+(o `DESIGN.md` do repositório privado `app3`, do sistema antigo): os tons de estado, a grade
 de 4 px, os sons sintetizados, o tato com significado e a verificação por captura. A partir daí vai além,
 em movimento, material, cor, som e verificação.
 
@@ -66,8 +66,8 @@ A lista vive em `core-model` (`RequestState::tone()`, 17 estados), testada contr
 
 ## 3. Tipografia
 
-- **Inter variável** (licença OFL) vai embutida no app. Os recursos `cv11` e `ss01` deixam os dígitos mais
-  legíveis. Durações, contagens, tamanhos e velocidades usam **números tabulares** (`tnum`), para nada
+- **Figtree** (licença OFL), geométrica, vai embutida nos dois apps em quatro pesos estáticos (Regular, Medium,
+  SemiBold, Bold). Durações, contagens, tamanhos e velocidades usam **números tabulares** (`tnum`), para nada
   tremer enquanto o valor muda.
 - A escala é fixa, com oito degraus (`display` → `micro`) definidos nos tokens. No celular cada degrau tem
   o seu valor em sp e respeita o tamanho de fonte do sistema até 200% sem cortar texto.

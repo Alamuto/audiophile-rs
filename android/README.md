@@ -1,12 +1,14 @@
 # App Android (Kotlin + Compose sobre o núcleo Rust)
 
-O app do celular (R6): Compose sobre o núcleo Rust (`crates/mobile-ffi`, por UniFFI). A experiência é
-a de um app de streaming (abas Início, Buscar e Sua biblioteca, mini-player, telas de álbum e
-artista tingidas pela capa), mas com a sua coleção no aparelho, sem anúncios e sem internet. O plano
-está em `docs/R6.md`. A prova 5 (R0), que veio antes, está registrada abaixo.
+O app do celular: Compose sobre o núcleo Rust (`crates/mobile-ffi`, por UniFFI), com a experiência de um app de
+streaming (Início, Buscar e Sua biblioteca, mini-player, telas de álbum e artista tingidas pela capa). A coleção
+inteira do PC aparece no celular e toca pela rede, em casa e fora; as 200 mais ouvidas, as "Amei" e o que a pessoa
+escolher ficam baixadas e tocam sem o PC. Os pedidos de música nova ficam no PC. Sem anúncios. O desenho está em
+[`docs/R11.md`](../docs/R11.md) (streaming) e [`docs/arquivo/fases/R6.md`](../docs/arquivo/fases/R6.md) (o app). A
+prova 5 (R0), que veio antes, está registrada abaixo.
 
 Os tokens (`tema/Tokens.kt`), os ícones (`tema/Icones.kt`, Lucide, os mesmos do desktop) e as fontes
-(Inter) são gerados de `design/tokens.toml` e dos recursos do desktop:
+(Figtree) são gerados de `design/tokens.toml` e dos recursos do desktop:
 
 ```
 python tools/android/gerar.py              # regenera
@@ -36,7 +38,7 @@ não vão para o git; o script os recria.
 
 ## Prova 5 (04/12/2026, emulador `auxio_test`, Android 15, x86_64)
 
-![folha de contato](capturas/folha-de-contato.png)
+A folha de contato fica em `android/capturas/`, fora do git.
 
 | O que | Resultado |
 |---|---|

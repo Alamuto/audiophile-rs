@@ -9,6 +9,9 @@ o mesmo comportamento**, olhando o Bemo como especificação. Mudar o nome da pa
 **Decisão do usuário (09/12/2026):** a R-D15 e a regra de 06/12 (esteira sem busca no PC) estão revogadas, e
 o Bemo inteiro é a **prioridade máxima da R10** (etapa R10.B, antes de todas as outras).
 
+**Atenção (23/12/2026):** a pasta `../Bemo` não está mais na pasta de trabalho. Ela precisa voltar (ou o Antra 2.0
+ser obtido de novo) antes da R10.B; a tabela abaixo é o inventário que restou.
+
 ## O que será feito (R10.B)
 
 | Área do Bemo | Arquivos | No Audiophile |

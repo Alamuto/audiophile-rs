@@ -1,6 +1,6 @@
 # Navegador dos plugins (contrato v1)
 
-O Audiophile é um app de música para computador (Windows, Linux e macOS). Ele roda **plugins**: programas à parte, num
+O Audiophile é um app de música para computador (publicado para Windows; Linux e macOS ainda não). Ele roda **plugins**: programas à parte, num
 pacote `.zip` ou `.fext` com um `extension.json`. Alguns precisam de um navegador sem janela. Este documento diz como
 fazer esse navegador e como um plugin o usa. Ele se basta: não é preciso ler o código do app.
 

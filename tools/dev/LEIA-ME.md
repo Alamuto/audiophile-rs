@@ -1,17 +1,22 @@
 # Ferramentas de trabalho (fora do app)
 
-Scripts usados nas fases R4–R8 para conferir o app à mão. Vieram do scratchpad das sessões; nenhum guarda
-segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
+Scripts de teste e de apoio. Como testar (pastas, regras, o que rodar antes de enviar) está em
+[`docs/TESTES.md`](../../docs/TESTES.md). Nenhum guarda segredo. Rode com o PowerShell (os `.ps1`) ou `python -X utf8` (os `.py`).
 
 | Arquivo | Para quê |
 |---|---|
 | `antes-de-enviar.ps1` | **Antes de cada envio ao GitHub**: fmt, clippy, testes afetados e o modo rápido da bancada; para no que falhar. |
+| `testes.py` | Os testes de código, com os programas rodando juntos, em `target\testes`; `--afetados origin/main` roda só o que mudou. |
+| `so-loopback.py`, `vigia_portas.py` | Provam que testes, exemplos e bancada só escutam no loopback (no código e rodando). |
+| `limpar-target.ps1` | Apaga do cache de compilação as versões velhas, que o Cargo refaz sozinho. |
+| `icone_app.py` | Gera o ícone do app (.ico e PNG) a partir do desenho de `docs/marca/`. |
+| `firewall-testes.ps1` | Antigo, não é mais preciso (os testes ficam no loopback). Pede administrador; `-Desfazer` tira as regras que criou. |
 | `bancada.py` | A bancada da interface ([`docs/BANCADA.md`](../../docs/BANCADA.md)): árvore e ações por nome, sem janela ou no app de verdade pelo canal; varredura e aleatório em muitos cenários; relatório em `testes\relatorios`. Substitui `clicar.ps1` e as capturas por coordenada. Só existe no build com a feature `bancada`. |
 | `sem-bancada-no-pacote.py` | Prova que a bancada não vai ao zip do PC nem ao APK (features dos builds, scripts de pacote e, com `--exe`, o binário). Roda no `antes-de-enviar` e no CI. |
 | `perfil.ps1`, `limpar-testes.ps1` | Perfil de teste em `testes\perfis\AAAA-MM-DD-assunto` e limpeza do que ficou velho. Lugar padrão e regras: [`docs/TESTES.md`](../../docs/TESTES.md). |
 | `captura.ps1` | Abre o app e salva um PNG da janela (PrintWindow, ciente de DPI). `-Exe target\release\audiophile_desktop.exe -Saida x.png -Espera 6 -Argumentos '--portatil','PERFIL','--abrir','abas'`. O parâmetro não pode se chamar `$Args`; ele separa argumentos por espaço (aspas dentro de `--arquivo`). |
 | `captura_pid.ps1` | Igual, numa janela já aberta (por PID). |
-| `clicar.ps1` | Abre o app e executa passos (clique, tecla, captura). Cliques sintéticos às vezes não chegam ao GPUI: na dúvida, conferência interativa fica com o usuário. |
+| `clicar.ps1` | Antigo, substituído pela bancada. Abre o app e executa passos (clique, tecla, captura). Cliques sintéticos às vezes não chegam ao GPUI: na dúvida, conferência interativa fica com o usuário. |
 | `medir.ps1` | CPU/memória do app por N segundos (medidas sempre em build release). |
 | `soak.ps1`, `threads.ps1` | Teste longo (memória, handles, threads, CPU a cada 30 s em CSV) e contagem de threads. |
 | `feedback.ps1` | Lista os relatos que chegaram ao repositório privado; com `-Numero N`, mostra um e baixa o registro. |

@@ -39,7 +39,7 @@ Android, os SHA-256 e o guia de instalação. Este repositório é o **código-f
 | `design/tokens.toml` | Design system: cores, tipografia, movimento; o Android é gerado a partir dele |
 | `vendor/gpui-pre-windows` | GPUI com ajustes para o Windows (Apache-2.0) |
 | `tools/` | Empacotamento e assinatura, build do Android em Docker, i18n, receptor de feedback (Cloudflare Worker), matriz de paridade |
-| `docs/` | Plano por fases (R0–R11), [o que vem a seguir](docs/AFAZERES.md), design system, notas de versão e [o registro dos lançamentos](docs/SHIP.md) |
+| `docs/` | [Índice](docs/LEIA-ME.md): [o que vem a seguir](docs/AFAZERES.md), [o registro dos lançamentos](docs/SHIP.md), design system, testes, plugins e o arquivo das fases |
 
 ## Compilar
 
@@ -48,11 +48,7 @@ Android, os SHA-256 e o guia de instalação. Este repositório é o **código-f
 Precisa de Windows 10/11 x64, do [Rust](https://rustup.rs) (o `rust-toolchain.toml` fixa a versão, o rustup
 baixa sozinho) e das ferramentas de build do Visual Studio (MSVC).
 
-```powershell
-cargo run --release -p ui-desktop
-```
-
-Para testar sem tocar nos seus dados, use um perfil portátil:
+Para experimentar sem tocar nos seus dados, use um perfil portátil:
 
 ```powershell
 cargo run --release -p ui-desktop -- --portatil C:\caminho\perfil-de-teste
@@ -61,11 +57,16 @@ cargo run --release -p ui-desktop -- --portatil C:\caminho\perfil-de-teste
 Sem `--portatil`, o app abre a sua biblioteca de verdade e atualiza o banco, e uma versão mais antiga pode não abrir
 mais esse banco. A linha de comando (`audiophile.exe`) usa outra opção: `--dados PASTA`.
 
-Testes, lint e o pacote de uma versão:
+Testes e a verificação completa antes de enviar (ver [docs/TESTES.md](docs/TESTES.md)):
 
 ```powershell
-cargo test --workspace --release
-cargo clippy --workspace --release --all-targets -- -D warnings
+python -X utf8 tools/dev/testes.py
+pwsh -File tools/dev/antes-de-enviar.ps1
+```
+
+O pacote de uma versão:
+
+```powershell
 pwsh tools/release/empacotar.ps1
 ```
 
@@ -87,7 +88,7 @@ apontada por `AUDIOPHILE_ASSINATURA`; sem ela, usa a chave de depuração.
 
 ## Contribuir
 
-Issues e pull requests são bem-vindos. Antes de mandar código, rode os testes e o clippy acima. Textos da
+Issues e pull requests são bem-vindos. Antes de mandar código, rode o `antes-de-enviar.ps1` acima. Textos da
 interface passam pelo `tr!` (Rust) ou `tr` (Kotlin) e vão para os catálogos com `python tools/i18n/extrair.py`.
 
 ## Licença
@@ -108,7 +109,7 @@ GPL-3.0-or-later.
 - **Build on Windows:** install [Rust](https://rustup.rs) and the MSVC build tools, then run
   `cargo run --release -p ui-desktop` (add `-- --portatil <folder>` to use a throwaway
   profile; without it, the app opens and upgrades your real library).
-- **Test:** `cargo test --workspace --release` and `cargo clippy --workspace --release --all-targets -- -D warnings`.
+- **Test:** `python -X utf8 tools/dev/testes.py`; before sending code, `pwsh -File tools/dev/antes-de-enviar.ps1`.
 - **Android:** `docker build -t audiophile-android tools/android`, then `bash tools/android/docker.sh`
   (debug) or `bash tools/android/docker.sh release`.
 - The table above maps the folders; most code comments and docs are in Portuguese.
