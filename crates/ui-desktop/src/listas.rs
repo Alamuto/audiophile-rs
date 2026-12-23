@@ -29,6 +29,8 @@ pub fn agora_s() -> i64 {
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoLista {
     Selecionar(i64),
+    /// Na janela estreita: volta da playlist para a lista delas.
+    VerArvore,
     AlternarPasta(i64),
     NovaPlaylist {
         pasta: Option<i64>,
@@ -439,6 +441,8 @@ pub struct Listas {
     pub pastas: Vec<PastaPlaylist>,
     pub playlists: Vec<Playlist>,
     pub sel: Option<i64>,
+    /// Na janela estreita só cabe um por vez: a árvore (`true`) ou a playlist escolhida.
+    pub arvore_na_frente: bool,
     pub abertas: HashSet<i64>,
     pub itens: Rc<Vec<ItemLista>>,
     /// faixas de cada lista inteligente (calculadas)
@@ -1157,7 +1161,9 @@ impl Casca {
         self.fechar_suspenso();
         match a {
             AcaoLista::PedirQueFalta(i) => self.pedir_que_falta(*i, window, cx),
+            AcaoLista::VerArvore => self.listas.arvore_na_frente = true,
             AcaoLista::Selecionar(id) => {
+                self.listas.arvore_na_frente = false;
                 let abriu = self.listas.sel != Some(*id) || self.tela != Tela::Playlists;
                 if self.listas.sel != Some(*id) {
                     self.listas.sel = Some(*id);

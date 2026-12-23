@@ -16,6 +16,10 @@ use crate::servicos_ui::AcaoServico;
 use crate::spotify_ui::AcaoSpotify;
 
 const LARGURA_ARVORE: f32 = 288.0;
+/// Com menos que isto ao lado da árvore, a página mostra uma coisa por vez: a árvore ou a playlist (U5).
+const DETALHE_MIN: f32 = 520.0;
+/// O mínimo de altura da tabela de uma playlist.
+const TABELA_MIN: f32 = 170.0;
 const LINHA_ARVORE: f32 = 34.0;
 const LINHA_ARVORE_PL: f32 = 52.0;
 const MINI_ARVORE: f32 = 40.0;
@@ -1178,9 +1182,16 @@ impl Casca {
         if self.listas.playlists.is_empty() && self.listas.pastas.is_empty() {
             return self.sem_playlists(p, v, cx);
         }
+        let sel = self.listas.selecionada().cloned();
+        if largura - LARGURA_ARVORE - 57.0 < DETALHE_MIN {
+            return match sel.filter(|_| !self.listas.arvore_na_frente) {
+                Some(pl) => div().size_full().child(self.detalhe_playlist(pl, true, p, v, cx)),
+                None => Self::entrar(self.arvore_vista(p, v, cx).w_full(), 0, p).h_full(),
+            };
+        }
         let arvore = self.arvore_vista(p, v, cx);
-        let detalhe = match self.listas.selecionada().cloned() {
-            Some(pl) => self.detalhe_playlist(pl, p, v, cx).into_any_element(),
+        let detalhe = match sel {
+            Some(pl) => self.detalhe_playlist(pl, false, p, v, cx).into_any_element(),
             None => self.nada_selecionado(v).into_any_element(),
         };
         div()
@@ -1795,7 +1806,15 @@ impl Casca {
         grade.into_any_element()
     }
 
-    fn detalhe_playlist(&mut self, pl: core_store::Playlist, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    /// `estreita`: sem a árvore ao lado; a capa encolhe e um botão volta à lista de playlists.
+    fn detalhe_playlist(
+        &mut self,
+        pl: core_store::Playlist,
+        estreita: bool,
+        p: f32,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
         let itens = self.listas.itens.clone();
         let regras = Regras::de_json(&pl.regras);
         let inteligente = regras.is_some();
@@ -1811,6 +1830,7 @@ impl Casca {
         let troca = self.v("lista_troca", 1.0).clamp(0.0, 1.0);
 
         let alvo_lado = match self.motor.config().vista.capa_playlist.as_str() {
+            _ if estreita => 104.0,
             "pequena" => 104.0,
             "grande" => 184.0,
             _ => 132.0,
@@ -1950,8 +1970,21 @@ impl Casca {
         let mut botoes = div()
             .flex()
             .items_center()
+            .flex_wrap()
             .gap(px(10.0))
             .mt(px(10.0))
+            .when(estreita, |d| {
+                d.child(self.botao_icone(
+                    "pl_voltar",
+                    "arrow-left",
+                    18.0,
+                    false,
+                    tr!("Ver as playlists"),
+                    v,
+                    cx,
+                    l(AcaoLista::VerArvore),
+                ))
+            })
             .child(tocar)
             .child(aleatorio);
         if inteligente {
@@ -2117,13 +2150,16 @@ impl Casca {
             .flex_col()
             .opacity(suave(0.0, 0.9, troca))
             .mt(px(8.0 * (1.0 - troca)))
-            .child(Self::entrar(topo, 1, p))
-            .children(filtros.map(|f| Self::entrar(f, 2, p)))
-            .child(Self::entrar(cab, 2, p))
+            // janela baixa: a tabela fica com umas três linhas e a página rola (U5: ela chegava a 0 px)
+            .id(SharedString::from(format!("pl_detalhe_{id}")))
+            .overflow_y_scroll()
+            .child(Self::entrar(topo, 1, p).flex_none())
+            .children(filtros.map(|f| Self::entrar(f, 2, p).flex_none()))
+            .child(Self::entrar(cab, 2, p).flex_none())
             .child(
                 div()
                     .flex_1()
-                    .min_h_0()
+                    .min_h(px(TABELA_MIN))
                     .pt(px(4.0))
                     .opacity(suave(0.15, 0.9, p))
                     .image_cache(self.capas_lru.clone())
