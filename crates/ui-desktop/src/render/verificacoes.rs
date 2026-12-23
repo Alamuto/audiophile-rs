@@ -138,7 +138,7 @@ impl Casca {
                 let frac = if total == 0 { 0.0 } else { feitas as f32 / total as f32 };
                 let pausada = pr.pausar.load(Ordering::Relaxed);
                 let cancelando = pr.cancelar.load(Ordering::Relaxed);
-                let atual = pr.atual.lock().map(|g| g.clone()).unwrap_or_default();
+                let atual = pr.atual.trava().clone();
                 let achados = pr.versoes.load(Ordering::Relaxed)
                     + pr.metadados.load(Ordering::Relaxed)
                     + pr.letras.load(Ordering::Relaxed);
@@ -162,7 +162,7 @@ impl Casca {
                 if puladas > 0 {
                     info.push(trf!("{n} já verificadas", n = formatar_num(puladas as u64)));
                 }
-                let estados = pr.plugins.lock().map(|g| g.clone()).unwrap_or_default();
+                let estados = pr.plugins.trava().clone();
                 let lentos: Vec<String> = estados.iter().filter(|e| e.lento).map(|e| e.nome.clone()).collect();
                 let fora: Vec<String> = estados.iter().filter(|e| e.fora).map(|e| e.nome.clone()).collect();
                 if !lentos.is_empty() {

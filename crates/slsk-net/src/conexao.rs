@@ -4,9 +4,10 @@
 use std::io;
 use std::net::SocketAddr;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use tokio::io::AsyncWriteExt;
 use tokio::net::TcpStream;
 use tokio::net::tcp::OwnedWriteHalf;
@@ -63,13 +64,12 @@ impl Andamento {
     }
 
     pub fn andou(&self) {
-        *self.ultimo.lock().unwrap_or_else(PoisonError::into_inner) = Instant::now();
+        *self.ultimo.trava() = Instant::now();
     }
 
     /// Nada chega há mais de `prazo` e nada está saindo (o envio tem o prazo dele).
     pub fn ociosa(&self, prazo: Duration) -> bool {
-        !self.enviando.load(Ordering::Relaxed)
-            && self.ultimo.lock().unwrap_or_else(PoisonError::into_inner).elapsed() > prazo
+        !self.enviando.load(Ordering::Relaxed) && self.ultimo.trava().elapsed() > prazo
     }
 }
 

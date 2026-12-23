@@ -20,6 +20,8 @@
 
 use std::sync::{Arc, RwLock};
 
+use core_model::trava::TravaDeLeitura as _;
+
 /// De que lado fica uma peça.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Lado {
@@ -83,11 +85,7 @@ static ATUAL: RwLock<Option<Arc<Layout>>> = RwLock::new(None);
 
 /// O layout em uso (o padrão sem pacote ou sem `layout.toml`).
 pub fn atual() -> Arc<Layout> {
-    ATUAL
-        .read()
-        .ok()
-        .and_then(|g| g.clone())
-        .unwrap_or_else(|| Arc::new(Layout::default()))
+    ATUAL.ler().clone().unwrap_or_else(|| Arc::new(Layout::default()))
 }
 
 /// Relê o `layout.toml` do pacote escolhido. Devolve os avisos do que não valeu.
@@ -102,9 +100,7 @@ pub fn recarregar() -> Vec<String> {
             ),
         },
     };
-    if let Ok(mut g) = ATUAL.write() {
-        *g = Some(Arc::new(l));
-    }
+    *ATUAL.mudar() = Some(Arc::new(l));
     avisos
 }
 
@@ -271,5 +267,23 @@ cor = "azul"
         let (l, a) = ler(EXEMPLO);
         assert_eq!(l, Layout::default());
         assert!(a.is_empty(), "{a:?}");
+    }
+
+    /// Um pânico com o layout na mão: a janela continua desenhando e o próximo recarregar vale.
+    #[test]
+    fn panico_com_o_layout_na_mao_nao_derruba_a_janela() {
+        let r = std::thread::spawn(|| {
+            let _g = ATUAL.write().unwrap();
+            panic!("com o layout na mão");
+        });
+        assert!(r.join().is_err());
+        assert_eq!(*atual(), Layout::default());
+        let r = std::thread::spawn(|| {
+            let _g = ATUAL.write().unwrap();
+            panic!("com o layout na mão");
+        });
+        assert!(r.join().is_err());
+        *ATUAL.mudar() = Some(Arc::new(Layout::default()));
+        assert!(!ATUAL.is_poisoned());
     }
 }

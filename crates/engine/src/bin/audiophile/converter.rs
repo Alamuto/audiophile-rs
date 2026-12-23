@@ -8,6 +8,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{Duration, Instant, SystemTime};
 
+use core_model::trava::Trava as _;
 use core_pipeline::conversao::arquivo::{self, Opcoes, Status};
 use core_pipeline::conversao::lote::{self, Ajustes, Aviso, Orfaos, Resumo};
 use core_pipeline::conversao::manifesto::Manifesto;
@@ -611,7 +612,7 @@ fn lote_e_resumo(
                 Status::Cancelado => 3,
             };
             contas[i].fetch_add(1, Ordering::Relaxed);
-            let _vez = tela.lock();
+            let _vez = tela.trava();
             let n: Vec<usize> = contas.iter().map(|c| c.load(Ordering::Relaxed)).collect();
             let canc = if n[3] > 0 {
                 format!(" cancelados={}", n[3])

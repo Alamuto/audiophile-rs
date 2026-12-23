@@ -11,10 +11,11 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
-use std::sync::{Arc, Mutex, MutexGuard};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
 use core_model::Event;
+use core_model::trava::Trava as _;
 use core_pipeline::arquivos::dentro_de;
 use core_pipeline::conversao::arquivo::Status;
 use core_pipeline::conversao::lote::Aviso;
@@ -215,8 +216,8 @@ impl Andamento {
         a.feitas.store(20, Ordering::Relaxed);
         a.bytes.store(57, Ordering::Relaxed);
         a.bytes_feitos.store(20, Ordering::Relaxed);
-        *pegar(&a.fase) = Fase::Convertendo;
-        *pegar(&a.comeco) = Instant::now().checked_sub(Duration::from_secs(120));
+        *a.fase.trava() = Fase::Convertendo;
+        *a.comeco.trava() = Instant::now().checked_sub(Duration::from_secs(120));
         a
     }
 
@@ -230,7 +231,7 @@ impl Andamento {
 
     /// O tempo que falta, quando já dá para estimar.
     pub fn falta(&self) -> Option<Duration> {
-        let t = pegar(&self.comeco).as_ref()?.elapsed().as_secs_f64();
+        let t = self.comeco.trava().as_ref()?.elapsed().as_secs_f64();
         let f = f64::from(self.fracao());
         (t > 3.0 && f > 0.005).then(|| Duration::from_secs_f64((t / f * (1.0 - f)).min(1e7)))
     }
@@ -259,10 +260,6 @@ pub struct Painel {
     acordar: Mutex<Option<Sender<()>>>,
     /// uma conferência por vez (duas leriam as mesmas etiquetas)
     conferindo: Mutex<()>,
-}
-
-fn pegar<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
-    m.lock().unwrap_or_else(|e| e.into_inner())
 }
 
 fn agora() -> i64 {
@@ -295,7 +292,7 @@ impl Motor {
     }
 
     fn saidas_ler<T>(&self, f: impl FnOnce(&BTreeMap<String, Guardado>) -> T) -> T {
-        let mut g = pegar(&self.0.saidas.estado);
+        let mut g = self.0.saidas.estado.trava();
         f(g.get_or_insert_with(|| self.saidas_do_disco()))
     }
 
@@ -307,7 +304,7 @@ impl Motor {
     }
 
     fn saida_mexer(&self, chave: &str, f: impl FnOnce(&mut Guardado)) {
-        let mut g = pegar(&self.0.saidas.estado);
+        let mut g = self.0.saidas.estado.trava();
         let m = g.get_or_insert_with(|| self.saidas_do_disco());
         let e = m.entry(chave.to_owned()).or_default();
         let antes = e.clone();
@@ -336,7 +333,7 @@ impl Motor {
     /// Como está cada saída da configuração, na ordem dela.
     pub fn saidas_situacao(&self) -> Vec<Situacao> {
         let c = self.config();
-        let andando = pegar(&self.0.saidas.andamento).clone();
+        let andando = self.0.saidas.andamento.trava().clone();
         c.esteira
             .saidas_extras
             .iter()
@@ -366,7 +363,7 @@ impl Motor {
 
     /// Há conversão das saídas agora?
     pub fn saidas_andando(&self) -> bool {
-        !pegar(&self.0.saidas.andamento).is_empty()
+        !self.0.saidas.andamento.trava().is_empty()
     }
 
     /// A prévia: o que falta, o que está em dúvida e o que dá para refazer. Lê o disco: fora da linha da tela.
@@ -384,7 +381,7 @@ impl Motor {
         if let Some(p) = problema(&c, &s.pasta, qual) {
             return Err(p.texto().to_owned());
         }
-        let _uma = pegar(&self.0.saidas.conferindo);
+        let _uma = self.0.saidas.conferindo.trava();
         let g = self.saidas_ler(|m| m.get(chave).cloned()).unwrap_or_default();
         let r = plano::conferir(self, &s, &g, parar, avisar);
         match &r {
@@ -457,7 +454,7 @@ impl Motor {
     }
 
     fn saida_parar(&self, chave: &str) {
-        if let Some(a) = pegar(&self.0.saidas.andamento).get(chave) {
+        if let Some(a) = self.0.saidas.andamento.trava().get(chave) {
             a.parar.store(true, Ordering::Relaxed);
         }
     }
@@ -489,7 +486,11 @@ impl Motor {
         if let Some(k) = chave {
             self.saida_mexer(&k, |g| g.de_antes = None);
             if !ligar
-                && pegar(&self.0.saidas.andamento)
+                && self
+                    .0
+                    .saidas
+                    .andamento
+                    .trava()
                     .get(&k)
                     .is_some_and(|a| a.tipo == Tipo::EmDia)
             {
@@ -501,14 +502,14 @@ impl Motor {
     }
 
     fn saidas_acordar(&self) {
-        if let Some(tx) = pegar(&self.0.saidas.acordar).as_ref() {
+        if let Some(tx) = self.0.saidas.acordar.trava().as_ref() {
             let _ = tx.send(());
         }
     }
 
     /// Liga a linha de execução das saídas (uma vez): retoma o que ficou no meio e cuida do "manter em dia".
     pub fn iniciar_saidas(&self) {
-        let mut g = pegar(&self.0.saidas.acordar);
+        let mut g = self.0.saidas.acordar.trava();
         if g.is_some() {
             return;
         }
@@ -525,10 +526,10 @@ impl Motor {
     fn saida_trabalhar(&self, s: &SaidaExtraCfg, tipo: Tipo, jeito: &Jeito<'_>) -> Fim {
         let chave = motor_saidas::chave(&s.pasta);
         let a = Arc::new(Andamento::novo(tipo));
-        pegar(&self.0.saidas.andamento).insert(chave.clone(), a.clone());
+        self.0.saidas.andamento.trava().insert(chave.clone(), a.clone());
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| self.saida_blocos(s, &chave, &a, jeito)))
             .unwrap_or_else(|_| Fim::Erro(tr!("erro inesperado").to_owned()));
-        pegar(&self.0.saidas.andamento).remove(&chave);
+        self.0.saidas.andamento.trava().remove(&chave);
         r
     }
 
@@ -565,8 +566,8 @@ impl Motor {
         op.refazer = a.tipo == Tipo::Refazer;
         a.total.store(itens.len(), Ordering::Relaxed);
         a.bytes.store(itens.iter().map(peso).sum(), Ordering::Relaxed);
-        *pegar(&a.fase) = Fase::Convertendo;
-        *pegar(&a.comeco) = Some(Instant::now());
+        *a.fase.trava() = Fase::Convertendo;
+        *a.comeco.trava() = Some(Instant::now());
         let tarefas = if jeito.leve { 1 } else { c.tarefas.clamp(1, 8) };
         let mut ok = 0;
         for bloco in blocos(&itens) {
@@ -592,7 +593,7 @@ impl Motor {
                 })
                 .collect();
             let avisar = |x: Aviso<'_>| match x {
-                Aviso::Comecou { indice, .. } => pegar(&a.atual).clone_from(&bloco[indice].titulo),
+                Aviso::Comecou { indice, .. } => a.atual.trava().clone_from(&bloco[indice].titulo),
                 Aviso::Terminou { indice, resultado } if resultado.status != Status::Cancelado => {
                     a.feitas.fetch_add(1, Ordering::Relaxed);
                     a.bytes_feitos.fetch_add(peso(&bloco[indice]), Ordering::Relaxed);

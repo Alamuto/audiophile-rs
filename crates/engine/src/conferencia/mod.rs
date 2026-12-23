@@ -8,10 +8,11 @@ mod testes;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use core_model::Event;
+use core_model::trava::Trava as _;
 use core_pipeline::conversao::{arquivo, discos};
 use core_pipeline::espectro::{self, Laudo};
 use i18n::{tr, trf};
@@ -107,10 +108,6 @@ impl Falsos {
     }
 }
 
-fn pegar<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
-    m.lock().unwrap_or_else(PoisonError::into_inner)
-}
-
 fn agora_s() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
@@ -119,7 +116,7 @@ fn agora_s() -> i64 {
 
 impl Motor {
     fn na_guarda<T>(&self, f: impl FnOnce(&mut Guarda) -> T) -> T {
-        let mut g = pegar(&self.0.conferencia.guarda);
+        let mut g = self.0.conferencia.guarda.trava();
         f(g.get_or_insert_with(|| Guarda::abrir(self.locais().dados.join("conferencia.jsonl"))))
     }
 
@@ -255,12 +252,12 @@ impl Motor {
                 None => faltam.push((p, d)),
             }
         }
-        *pegar(&self.0.conferencia.conta) = Some(c);
+        *self.0.conferencia.conta.trava() = Some(c);
         faltam
     }
 
     fn conferencia_atualizar(&self, r: &Registro) {
-        if let Some(c) = pegar(&self.0.conferencia.conta).as_mut()
+        if let Some(c) = self.0.conferencia.conta.trava().as_mut()
             && c.ruins.iter().any(|x| x.caminho == r.caminho)
         {
             c.por(r.clone(), false);
@@ -268,11 +265,11 @@ impl Motor {
     }
 
     pub fn conferencia_conta(&self) -> Option<Conta> {
-        pegar(&self.0.conferencia.conta).clone()
+        self.0.conferencia.conta.trava().clone()
     }
 
     pub fn conferencia_andamento(&self) -> Option<Arc<Andamento>> {
-        pegar(&self.0.conferencia.andamento).clone()
+        self.0.conferencia.andamento.trava().clone()
     }
 
     /// Confere o que falta da coleção, ao fundo; de onde parou, se já tinha começado.
@@ -317,7 +314,7 @@ impl Motor {
             sozinha,
         });
         {
-            let mut g = pegar(&self.0.conferencia.andamento);
+            let mut g = self.0.conferencia.andamento.trava();
             if let Some(outra) = g.as_ref() {
                 // a pessoa mandou conferir tudo com as novas andando sozinhas: elas dão lugar
                 if outra.sozinha && !sozinha {
@@ -352,7 +349,7 @@ impl Motor {
                             break;
                         }
                         if let Some(r) = self.conferir_arquivo(p, false, &a.parar)
-                            && let Some(c) = pegar(&self.0.conferencia.conta).as_mut()
+                            && let Some(c) = self.0.conferencia.conta.trava().as_mut()
                         {
                             c.por(r, true);
                         }
@@ -361,7 +358,7 @@ impl Motor {
                 });
             }
         });
-        let mut g = pegar(&self.0.conferencia.andamento);
+        let mut g = self.0.conferencia.andamento.trava();
         if g.as_ref().is_some_and(|x| Arc::ptr_eq(x, &a)) {
             *g = None;
         }

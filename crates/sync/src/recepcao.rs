@@ -18,6 +18,7 @@
 use std::collections::{BTreeMap, HashMap};
 use std::path::{Path, PathBuf};
 
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -116,7 +117,7 @@ impl Remocao {
 }
 
 fn trava_da_pasta(raiz: &Path) -> std::sync::Arc<Vez> {
-    let mut v = RODADAS.lock().unwrap();
+    let mut v = RODADAS.trava();
     if let Some((_, t)) = v.iter().find(|(p, _)| p == raiz) {
         return t.clone();
     }
@@ -543,7 +544,7 @@ pub async fn sincronizar_reconhecendo(
                 .map(move |n| {
                     let (k, a) = trabalhos[n];
                     async move {
-                        *atual.lock().unwrap() = a.caminho.clone();
+                        *atual.trava() = a.caminho.clone();
                         (n, k, a, baixar(cliente, raiz, a, &feitos[n]).await)
                     }
                 })
@@ -563,7 +564,7 @@ pub async fn sincronizar_reconhecendo(
                 .zip(&feitos)
                 .map(|((_, a), f)| f.load(Ordering::Relaxed).min(a.tamanho))
                 .sum();
-            prog.atual = atual.lock().unwrap().clone();
+            prog.atual = atual.trava().clone();
         };
         loop {
             let (n, k, a, res) = tokio::select! {

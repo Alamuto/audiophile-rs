@@ -6,6 +6,7 @@ mod servir;
 mod social;
 mod usuarios;
 
+use core_model::trava::Trava as _;
 pub use social::PedidoSocial;
 
 use std::cell::Cell;
@@ -845,7 +846,7 @@ impl Nucleo {
             self.vigia.comecou(token, Instant::now());
         }
         if auto && modo == Modo::Desejo {
-            self.vez.lock().unwrap().saiu(Instant::now(), false);
+            self.vez.trava().saiu(Instant::now(), false);
         }
         self.emitir(Evento::BuscaIniciada {
             token,
@@ -932,7 +933,7 @@ impl Nucleo {
             b.ativa = true;
         }
         info!("buscando item da wishlist");
-        self.vez.lock().unwrap().saiu(Instant::now(), true);
+        self.vez.trava().saiu(Instant::now(), true);
         self.enviar_busca(token, &t, &Modo::Desejo);
         self.emitir(Evento::DesejoBuscado {
             termo: termo.to_owned(),
@@ -956,7 +957,7 @@ impl Nucleo {
         // o app pode ter usado a vez há pouco: espera o intervalo dela
         let agora = Instant::now();
         let falta = {
-            let v = self.vez.lock().unwrap();
+            let v = self.vez.trava();
             (!v.pessoa_pode(agora)).then(|| v.falta(agora))
         };
         if let Some(f) = falta {
@@ -1017,7 +1018,7 @@ impl Nucleo {
             self.emitir(Evento::DesejoEncontrado { termo: d, quantos });
         }
         if self.vigia.resultados(r.token) == Some(crate::vez::Veredito::Voltou) {
-            self.vez.lock().unwrap().pausada = false;
+            self.vez.trava().pausada = false;
             info!("buscas voltaram a dar resultado: automáticas seguem");
             self.emitir(Evento::BuscasVoltaram);
         }
@@ -1047,7 +1048,7 @@ impl Nucleo {
                     self.intervalo_desejos = 0;
                     self.proximo_desejo = None;
                     // a última busca fica: reconectar não abre uma rajada
-                    self.vez.lock().unwrap().intervalo_s = 0;
+                    self.vez.trava().intervalo_s = 0;
                 }
                 self.estado = s.clone();
                 self.emitir(Evento::Estado(s));
@@ -1111,7 +1112,7 @@ impl Nucleo {
         match m {
             Recebe::WishlistInterval(w) => {
                 self.intervalo_desejos = w.segundos;
-                self.vez.lock().unwrap().intervalo_s = w.segundos;
+                self.vez.trava().intervalo_s = w.segundos;
                 self.emitir(Evento::IntervaloDesejos(w.segundos));
                 if w.segundos > 0 {
                     self.proximo_desejo = Some(Instant::now() + Duration::from_secs(u64::from(w.segundos)));
@@ -1184,12 +1185,12 @@ impl Nucleo {
     fn relogio(&mut self) {
         let agora = Instant::now();
         if let Some(crate::vez::Veredito::Parou(vazias)) = self.vigia.conferir(agora) {
-            self.vez.lock().unwrap().pausada = true;
+            self.vez.trava().pausada = true;
             info!("{vazias} buscas seguidas sem resultado: automáticas pausadas");
             self.emitir(Evento::BuscasPararam { vazias });
         }
         let tem = self.config.busca.desejos.iter().any(|d| d.automatico);
-        self.vez.lock().unwrap().pessoa_tem = tem;
+        self.vez.trava().pessoa_tem = tem;
         if self.logado() && self.intervalo_desejos > 0 && self.proximo_desejo.is_some_and(|t| t <= agora) {
             self.proximo_desejo = Some(agora + Duration::from_secs(u64::from(self.intervalo_desejos)));
             self.proximo_da_wishlist();

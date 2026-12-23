@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 
 use crate::anonimo::{Anonimo, Conhecidos, conferir};
@@ -406,7 +407,7 @@ impl Correio {
     }
 
     fn mudar<R>(&self, f: impl FnOnce(&mut EstadoFeedback) -> R) -> std::io::Result<R> {
-        let _uma = ESTADO.lock().unwrap_or_else(|e| e.into_inner());
+        let _uma = ESTADO.trava();
         let mut e = self.estado();
         let r = f(&mut e);
         std::fs::create_dir_all(&self.pasta)?;
@@ -533,7 +534,7 @@ impl Correio {
         if !self.ligado() {
             return Ok(0);
         }
-        let _uma = ENTREGA.lock().unwrap_or_else(|e| e.into_inner());
+        let _uma = ENTREGA.trava();
         let e = self.estado();
         let ontem = agora() - 24 * 3600;
         let mut hoje = e

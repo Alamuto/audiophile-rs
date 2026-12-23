@@ -126,12 +126,7 @@ impl Biblioteca {
         let achar = |u: &str| uids.get(u).cloned();
 
         // Estatísticas
-        let ja = self
-            .banco
-            .lock()
-            .unwrap()
-            .migracao_feita(ORIGEM, "uso")
-            .map_err(falhou)?;
+        let ja = self.banco().migracao_feita(ORIGEM, "uso").map_err(falhou)?;
         let mut usos = Vec::new();
         let mut nao_achadas = 0u32;
         for s in raiz.get("stats").and_then(Value::as_array).into_iter().flatten() {
@@ -179,7 +174,7 @@ impl Biblioteca {
                 ));
             } else {
                 self.guardar_ponto()?;
-                let mut b = self.banco.lock().unwrap();
+                let mut b = self.banco();
                 let r = b.juntar_uso(&usos).map_err(falhou)?;
                 b.marcar_migracao(ORIGEM, "uso", agora_s(), &format!("{} faixas", r.com_uso))
                     .map_err(falhou)?;
@@ -194,9 +189,7 @@ impl Biblioteca {
 
         // Playlists
         let existentes: HashSet<String> = self
-            .banco
-            .lock()
-            .unwrap()
+            .banco()
             .playlists()
             .map_err(falhou)?
             .into_iter()
@@ -238,7 +231,7 @@ impl Biblioteca {
             };
             if !simular {
                 self.guardar_ponto()?;
-                let mut b = self.banco.lock().unwrap();
+                let mut b = self.banco();
                 let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
                 b.definir_faixas_da_playlist(id, &caminhos).map_err(falhou)?;
             }
@@ -275,7 +268,7 @@ impl Biblioteca {
             return Err(falhou(i18n::tr!("Nada para desfazer")));
         }
         let principal = dados.join("biblioteca.db");
-        let mut g = self.banco.lock().unwrap();
+        let mut g = self.banco();
         // Solta o arquivo principal abrindo outro no lugar por um instante.
         let temporario = dados.join("migracao").join("temporario.db");
         let velho = std::mem::replace(&mut *g, core_store::Banco::abrir(&temporario).map_err(falhou)?);
@@ -303,7 +296,7 @@ impl Biblioteca {
             return Ok(());
         }
         std::fs::create_dir_all(p.parent().unwrap()).map_err(falhou)?;
-        self.banco.lock().unwrap().copiar_para(&p).map_err(falhou)
+        self.banco().copiar_para(&p).map_err(falhou)
     }
 }
 
@@ -417,6 +410,32 @@ mod testes {
         assert!(!bib.pode_desfazer_auxio());
 
         assert!(bib.importar_backup_auxio("{}".into(), true).is_err());
+        drop(bib);
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// Desfazer a importação põe um banco de passagem no lugar; uma falha bem aí não pode deixar o app gravando nele.
+    #[test]
+    fn panico_no_meio_do_desfazer_volta_ao_banco_de_verdade() {
+        let base = std::env::temp_dir().join(format!("ffi-trava-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let bib = abrir_biblioteca(base.join("dados").to_string_lossy().into_owned()).unwrap();
+        bib.criar_playlist("de antes".into(), vec![]).unwrap();
+        let (b2, passagem) = (bib.clone(), base.join("passagem.db"));
+        let r = std::thread::spawn(move || {
+            let mut g = b2.banco.lock().unwrap();
+            *g = core_store::Banco::abrir(&passagem).unwrap();
+            let _c = b2.colecao.lock().unwrap();
+            let _f = b2.config.lock().unwrap();
+            panic!("com o banco trocado");
+        });
+        assert!(r.join().is_err());
+        assert_eq!(bib.playlists().unwrap().len(), 1, "o banco de sempre");
+        bib.criar_playlist("de depois".into(), vec![]).unwrap();
+        assert!(bib.colecao().unwrap().faixas.is_empty());
+        drop(bib);
+        let bib = abrir_biblioteca(base.join("dados").to_string_lossy().into_owned()).unwrap();
+        assert_eq!(bib.playlists().unwrap().len(), 2, "gravado no lugar certo");
         drop(bib);
         let _ = std::fs::remove_dir_all(&base);
     }

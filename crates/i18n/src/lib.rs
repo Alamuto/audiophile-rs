@@ -10,6 +10,7 @@
 use std::collections::HashMap;
 use std::sync::{LazyLock, RwLock};
 
+use core_model::trava::TravaDeLeitura as _;
 use fluent_bundle::concurrent::FluentBundle;
 use fluent_bundle::{FluentArgs, FluentResource, FluentValue};
 
@@ -143,7 +144,7 @@ pub fn definir(codigo: &str) -> &'static str {
     } else {
         escolher(codigo)
     };
-    let mut e = ESTADO.write().unwrap_or_else(|p| p.into_inner());
+    let mut e = ESTADO.mudar();
     if e.codigo == alvo && (alvo == "pt-BR" || e.bundle.is_some()) {
         return alvo;
     }
@@ -164,7 +165,7 @@ pub fn definir(codigo: &str) -> &'static str {
 }
 
 pub fn atual() -> &'static str {
-    ESTADO.read().unwrap_or_else(|p| p.into_inner()).codigo
+    ESTADO.ler().codigo
 }
 
 /// Os idiomas que escrevem números como o inglês: 1,234.5
@@ -217,7 +218,7 @@ static LONGO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new
 #[cfg(feature = "bancada")]
 pub fn pseudo_longo(sim: bool) {
     LONGO.store(sim, std::sync::atomic::Ordering::Relaxed);
-    ESTADO.write().unwrap_or_else(|p| p.into_inner()).cache.clear();
+    ESTADO.mudar().cache.clear();
 }
 
 /// Se o pseudo-idioma longo está ligado (sempre falso sem a feature `bancada`).
@@ -273,7 +274,7 @@ pub fn alongar(s: &str) -> String {
 pub fn tr(pt: &'static str) -> &'static str {
     let k = chave_u32(pt);
     if longo() {
-        let mut e = ESTADO.write().unwrap_or_else(|p| p.into_inner());
+        let mut e = ESTADO.mudar();
         if let Some(s) = e.cache.get(&k) {
             return s;
         }
@@ -282,7 +283,7 @@ pub fn tr(pt: &'static str) -> &'static str {
         return feito;
     }
     {
-        let e = ESTADO.read().unwrap_or_else(|p| p.into_inner());
+        let e = ESTADO.ler();
         if e.bundle.is_none() {
             return pt;
         }
@@ -290,7 +291,7 @@ pub fn tr(pt: &'static str) -> &'static str {
             return s;
         }
     }
-    let mut e = ESTADO.write().unwrap_or_else(|p| p.into_inner());
+    let mut e = ESTADO.mudar();
     let feito = formatar(&e, k, None).map_or(pt, |s| &*Box::leak(s.into_boxed_str()));
     e.cache.insert(k, feito);
     feito
@@ -301,7 +302,7 @@ pub fn traduzir(pt: &str) -> String {
     if longo() {
         return alongar(pt);
     }
-    let e = ESTADO.read().unwrap_or_else(|p| p.into_inner());
+    let e = ESTADO.ler();
     match formatar(&e, chave_u32(pt), None) {
         // sem argumentos o Fluent escreve `{$x}`: volta ao `{x}` do português
         Some(s) => s.replace("{$", "{"),
@@ -311,7 +312,7 @@ pub fn traduzir(pt: &str) -> String {
 
 /// Uma frase com variáveis: `trf("Completar a discografia de {a}", &[("a", &nome)])`.
 pub fn trf(pt: &str, args: &[(&str, &dyn std::fmt::Display)]) -> String {
-    let e = ESTADO.read().unwrap_or_else(|p| p.into_inner());
+    let e = ESTADO.ler();
     let mut fa = FluentArgs::new();
     for (n, v) in args {
         // sempre texto: o número já vem formatado do jeito do app ("007", "3,5"), e o Fluent o reescreveria

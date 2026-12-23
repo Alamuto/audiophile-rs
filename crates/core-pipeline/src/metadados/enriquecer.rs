@@ -15,6 +15,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
+use core_model::trava::Trava as _;
 use core_store::consultas::Consultas;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -147,7 +148,7 @@ impl CacheAlbum {
 
     pub fn get(&self, artista: Option<&str>, album: Option<&str>) -> Option<Correspondencia> {
         let k = Self::chave(artista, album)?;
-        let mut m = self.dados.lock().ok()?.get(&k).cloned();
+        let mut m = self.dados.trava().get(&k).cloned();
         if m.is_none() {
             m = self.do_disco(&k);
         }
@@ -175,9 +176,9 @@ impl CacheAlbum {
             ..Default::default()
         };
         if !d.faixas.is_empty() {
-            self.faixas.lock().ok()?.entry(k.clone()).or_insert(d.faixas);
+            self.faixas.trava().entry(k.clone()).or_insert(d.faixas);
         }
-        Some(self.dados.lock().ok()?.entry(k.clone()).or_insert(m).clone())
+        Some(self.dados.trava().entry(k.clone()).or_insert(m).clone())
     }
 
     /// Grava em disco o que já se sabe do álbum (só com o ID do lançamento).
@@ -185,18 +186,13 @@ impl CacheAlbum {
         let (Some(disco), Some(k)) = (&self.disco, Self::chave(artista, album)) else {
             return;
         };
-        let Some(m) = self.dados.lock().ok().and_then(|d| d.get(&k).cloned()) else {
+        let Some(m) = self.dados.trava().get(&k).cloned() else {
             return;
         };
         if m.lancamento.is_none() {
             return;
         }
-        let faixas = self
-            .faixas
-            .lock()
-            .ok()
-            .and_then(|f| f.get(&k).cloned())
-            .unwrap_or_default();
+        let faixas = self.faixas.trava().get(&k).cloned().unwrap_or_default();
         let d = NoDisco {
             artista: m.artista,
             album: m.album,
@@ -214,17 +210,17 @@ impl CacheAlbum {
     }
 
     pub fn put(&self, artista: Option<&str>, album: Option<&str>, m: &Correspondencia) {
-        if let (Some(k), Ok(mut d)) = (Self::chave(artista, album), self.dados.lock()) {
+        if let Some(k) = Self::chave(artista, album) {
             let mut m = m.clone();
             m.lista = None;
-            d.insert(k, m);
+            self.dados.trava().insert(k, m);
         }
     }
 
     /// Atualiza o que está guardado (gênero, data, capa achados depois).
     fn mexer(&self, artista: Option<&str>, album: Option<&str>, f: impl FnOnce(&mut Correspondencia)) {
-        if let (Some(k), Ok(mut d)) = (Self::chave(artista, album), self.dados.lock())
-            && let Some(m) = d.get_mut(&k)
+        if let Some(k) = Self::chave(artista, album)
+            && let Some(m) = self.dados.trava().get_mut(&k)
         {
             f(m);
         }
@@ -232,16 +228,16 @@ impl CacheAlbum {
 
     fn trava(&self, artista: Option<&str>, album: Option<&str>) -> Option<Arc<Mutex<()>>> {
         let k = Self::chave(artista, album)?;
-        Some(Arc::clone(self.travas.lock().ok()?.entry(k).or_default()))
+        Some(Arc::clone(self.travas.trava().entry(k).or_default()))
     }
 
     pub fn tem_faixas(&self, artista: Option<&str>, album: Option<&str>) -> bool {
-        Self::chave(artista, album).is_some_and(|k| self.faixas.lock().is_ok_and(|f| f.contains_key(&k)))
+        Self::chave(artista, album).is_some_and(|k| self.faixas.trava().contains_key(&k))
     }
 
     pub fn put_faixas(&self, artista: Option<&str>, album: Option<&str>, lista: ListaDeFaixas) {
-        if let (Some(k), Ok(mut f)) = (Self::chave(artista, album), self.faixas.lock()) {
-            f.insert(k, lista);
+        if let Some(k) = Self::chave(artista, album) {
+            self.faixas.trava().insert(k, lista);
         }
     }
 
@@ -252,7 +248,7 @@ impl CacheAlbum {
         titulo: Option<&str>,
     ) -> Option<(String, Option<String>)> {
         let k = Self::chave(artista, album)?;
-        let f = self.faixas.lock().ok()?;
+        let f = self.faixas.trava();
         achar_na_lista(f.get(&k)?, titulo)
     }
 }
@@ -671,7 +667,7 @@ pub fn enriquecer(caminho: &Path, p: Pedido<'_>, c: &Completar) -> Resultado {
     let usar_album = ca.is_some() && cb.is_some();
     let trava = if usar_album { c.cache.trava(ca, cb) } else { None };
     // tudo que consulta a internet roda sob a trava do álbum
-    let _vez = trava.as_ref().map(|t| t.lock().unwrap_or_else(|e| e.into_inner()));
+    let _vez = trava.as_ref().map(|t| t.trava());
 
     let mut m: Option<Correspondencia> = None;
     // 1) IDs gravados

@@ -16,6 +16,7 @@ use std::process::ExitCode;
 use std::time::Instant;
 
 use core_model::Event;
+use core_model::trava::Trava as _;
 use engine::{Locais, Motor, logs};
 
 #[path = "audiophile/converter.rs"]
@@ -2114,7 +2115,7 @@ fn aparelho_de_teste(locais: &Locais, params: &[String]) -> engine::Res<ExitCode
                 let (tx, mut parar) = tokio::sync::oneshot::channel::<()>();
                 let tx = std::sync::Mutex::new(Some(tx));
                 let _ = ctrlc::set_handler(move || {
-                    if let Some(t) = tx.lock().unwrap().take() {
+                    if let Some(t) = tx.trava().take() {
                         let _ = t.send(());
                     }
                 });

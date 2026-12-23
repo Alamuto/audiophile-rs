@@ -21,6 +21,7 @@ use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
 
 pub use config::ConfigSoulseek;
+use core_model::trava::Trava as _;
 pub use nucleo::{Evento, Pedido, PedidoSocial};
 pub use slsk_net::porta::url_teste;
 pub use slsk_net::proto::tipos::{Arquivo, Pasta};
@@ -87,7 +88,7 @@ impl Cliente {
     /// Começa uma busca automática (esteira, Spotify) pela wishlist do servidor, se for a vez dela
     /// ([`vez`]). `Err` diz por que ainda não; `token` (de [`Self::novo_token`]) identifica os resultados.
     pub fn buscar_automatica(&self, token: u32, termo: &str) -> Result<(), String> {
-        self.vez.lock().unwrap().reservar(std::time::Instant::now())?;
+        self.vez.trava().reservar(std::time::Instant::now())?;
         self.pedir(Pedido::Buscar {
             token,
             termo: termo.to_owned(),
@@ -99,7 +100,7 @@ impl Cliente {
 
     /// Como estão as buscas automáticas: o intervalo do servidor, quanto falta e se estão pausadas.
     pub fn vez(&self) -> vez::Vez {
-        self.vez.lock().unwrap().clone()
+        self.vez.trava().clone()
     }
 
     pub fn novo_token(&self) -> u32 {

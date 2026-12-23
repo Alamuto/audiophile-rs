@@ -8,6 +8,7 @@ use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
 
 use core_model::Event;
+use core_model::trava::Trava as _;
 use core_pipeline::busca::Tipo;
 use core_pipeline::esteira::{Ajustes, Controle, Esteira, PedidoDeBusca, album_da_pasta, alvos_de_melhoria};
 use core_pipeline::ja_tenho::{self, Entrada, JaTenho};
@@ -483,7 +484,7 @@ impl Motor {
     /// ajustes novos.
     pub fn esteira_ligar(&self) -> Res<bool> {
         let c = self.config();
-        let mut g = self.0.esteira.lock().unwrap();
+        let mut g = self.0.esteira.trava();
         let Some(mut a) = ajustes(&c).filter(|_| c.esteira.ligada) else {
             *g = None;
             return Ok(false);
@@ -548,16 +549,16 @@ impl Motor {
     }
 
     pub fn esteira_desligar(&self) {
-        self.0.esteira.lock().unwrap().take();
+        self.0.esteira.trava().take();
     }
 
     pub fn esteira_ligada(&self) -> bool {
-        self.0.esteira.lock().unwrap().is_some()
+        self.0.esteira.trava().is_some()
     }
 
     /// Manda um comando; `false` se a esteira estiver desligada.
     pub fn esteira(&self, c: Comando) -> bool {
-        let g = self.0.esteira.lock().unwrap();
+        let g = self.0.esteira.trava();
         let Some(l) = g.as_ref() else { return false };
         if let Comando::Cancelar(id) = &c {
             // o passo em andamento para já, sem esperar a fila de comandos
@@ -568,7 +569,7 @@ impl Motor {
 
     /// O pedido que está sendo trabalhado agora.
     pub fn esteira_atual(&self) -> Option<String> {
-        self.0.esteira.lock().unwrap().as_ref().and_then(|l| l.controle.atual())
+        self.0.esteira.trava().as_ref().and_then(|l| l.controle.atual())
     }
 
     /// Há pedido sendo buscado, baixado, conferido ou convertido agora.

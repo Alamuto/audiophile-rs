@@ -19,6 +19,8 @@ use crate::esteira::Comando;
 /// hash do arquivo: a segunda rodada não lê nada (retorno 1.0: duplicatas no celular).
 fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
     use std::sync::{Mutex, OnceLock};
+
+    use core_model::trava::Trava as _;
     static CACHE: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();
     let cache = CACHE.get_or_init(Default::default);
     // o álbum parcial leva a chave em outro campo (ver `AlbumNoManifesto::chave`)
@@ -37,7 +39,8 @@ fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
         }) else {
             continue;
         };
-        if let Some(c) = cache.lock().ok().and_then(|g| g.get(&a.hash).cloned()) {
+        let ja = cache.trava().get(&a.hash).cloned();
+        if let Some(c) = ja {
             por(al, c);
             continue;
         }
@@ -45,9 +48,7 @@ fn preencher_chaves(m: &mut Manifesto, prontos: &Path) {
         let c = core_library::tags::album_e_artista(&p)
             .map(|(ar, al)| manifesto::chave_aproximada(&ar, &al))
             .unwrap_or_default();
-        if let Ok(mut g) = cache.lock() {
-            g.insert(a.hash.clone(), c.clone());
-        }
+        cache.trava().insert(a.hash.clone(), c.clone());
         por(al, c);
     }
 }

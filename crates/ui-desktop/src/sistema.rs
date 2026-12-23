@@ -10,6 +10,8 @@
 
 use std::path::PathBuf;
 
+use core_model::trava::Trava as _;
+
 /// O que o sistema pede ao programa.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ComandoSistema {
@@ -920,7 +922,7 @@ pub fn icone_da_janela(hwnd: isize, capas: &[std::path::PathBuf], selo: Selo) {
         unsafe { CreateIconFromResourceEx(&png, true, 0x0003_0000, lado as i32, lado as i32, LR_DEFAULTCOLOR).ok() }
     };
     let (grande, pequeno) = (criar(64), criar(32));
-    let mut nossos = ICONES_NOSSOS.lock().unwrap();
+    let mut nossos = ICONES_NOSSOS.trava();
     let antigos = std::mem::take(&mut *nossos);
     unsafe {
         for (tipo, ic) in [(ICON_BIG, grande), (ICON_SMALL, pequeno)] {

@@ -5,6 +5,7 @@
 
 pub mod arquivos;
 pub mod protecao;
+pub mod trava;
 
 use std::fmt;
 

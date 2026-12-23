@@ -9,6 +9,7 @@ use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -126,7 +127,7 @@ impl Celular {
     }
 
     pub fn pc(&self) -> PcPareado {
-        self.pc.lock().unwrap().clone()
+        self.pc.trava().clone()
     }
 
     pub fn cliente(&self) -> &Cliente {
@@ -149,10 +150,10 @@ impl Celular {
             .and_then(Value::as_str)
             .filter(|u| ponto::ler_relay(u).is_some())
             .map(str::to_owned);
-        if self.pc.lock().unwrap().relay == relay {
+        if self.pc.trava().relay == relay {
             return;
         }
-        self.pc.lock().unwrap().relay = relay.clone();
+        self.pc.trava().relay = relay.clone();
         let _ = gravar_json(&self.dir.join(PC), &self.pc());
         self.cliente
             .usar_relay(relay.as_deref().and_then(ponto::ler_relay))
@@ -170,7 +171,7 @@ impl Celular {
             return;
         }
         let mudou_aqui = {
-            let mut pc = self.pc.lock().unwrap();
+            let mut pc = self.pc.trava();
             if pc.enderecos != enderecos {
                 pc.enderecos = enderecos.clone();
                 true
@@ -206,7 +207,7 @@ impl Celular {
             .cliente
             .eventos(desde, inicio, |e| {
                 let pc = {
-                    let mut g = self.pc.lock().unwrap();
+                    let mut g = self.pc.trava();
                     g.cursor = e.seq;
                     g.clone()
                 };
@@ -215,7 +216,7 @@ impl Celular {
             })
             .await?;
         let pc = {
-            let mut g = self.pc.lock().unwrap();
+            let mut g = self.pc.trava();
             g.cursor = ultimo;
             g.clone()
         };

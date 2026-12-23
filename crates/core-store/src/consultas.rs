@@ -14,6 +14,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+use core_model::trava::Trava as _;
 use rusqlite::{Connection, OptionalExtension, params};
 
 /// Cache de consultas: `(tipo, chave) -> valor` (texto, normalmente JSON).
@@ -85,12 +86,12 @@ impl Consultas {
     }
 
     pub fn ligado(&self) -> bool {
-        self.conexao.lock().map(|c| c.is_some()).unwrap_or(false)
+        self.conexao.trava().is_some()
     }
 
     /// O valor guardado, ou `None` se não houver ou estiver vencido.
     pub fn get(&self, tipo: &str, chave: &str) -> Option<String> {
-        let g = self.conexao.lock().ok()?;
+        let g = self.conexao.trava();
         let c = g.as_ref()?;
         let linha: Option<(String, f64)> = c
             .query_row(
@@ -114,8 +115,7 @@ impl Consultas {
     }
 
     pub fn put(&self, tipo: &str, chave: &str, valor: &str) {
-        let Ok(g) = self.conexao.lock() else { return };
-        if let Some(c) = g.as_ref() {
+        if let Some(c) = self.conexao.trava().as_ref() {
             let _ = c.execute(
                 "INSERT OR REPLACE INTO consulta (tipo, chave, valor, quando) VALUES (?1, ?2, ?3, ?4)",
                 params![tipo, chave, valor, agora()],

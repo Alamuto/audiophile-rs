@@ -7,6 +7,7 @@
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
+use core_model::trava::Trava as _;
 use core_pipeline::busca::{ArquivoFonte, Rede, Resposta, Situacao, Transf};
 use slsk_client::busca::Resultado;
 use slsk_client::transferencia::{EstadoTransf, Falha, IdTransf, Transferencia};
@@ -118,12 +119,12 @@ fn motivo(f: &Falha) -> String {
 impl Motor {
     /// Ligado e dentro da rede.
     pub fn soulseek_conectado(&self) -> bool {
-        self.soulseek_ligado() && self.0.espelho.lock().unwrap().conectado
+        self.soulseek_ligado() && self.0.espelho.trava().conectado
     }
 
     /// A vez das buscas automáticas (intervalo do servidor, pausa); `None` com o Soulseek desligado.
     pub fn soulseek_vez(&self) -> Option<slsk_client::vez::Vez> {
-        self.0.soulseek.lock().unwrap().as_ref().map(|c| c.vez())
+        self.0.soulseek.trava().as_ref().map(|c| c.vez())
     }
 }
 
@@ -160,10 +161,10 @@ impl Rede for RedeMotor {
             return Err("Soulseek desconectado".into());
         }
         // registra antes de pedir: as primeiras respostas podem chegar logo
-        let Some(token) = self.0.0.soulseek.lock().unwrap().as_ref().map(|c| c.novo_token()) else {
+        let Some(token) = self.0.0.soulseek.trava().as_ref().map(|c| c.novo_token()) else {
             return Err("Soulseek desligado".into());
         };
-        self.0.0.espelho.lock().unwrap().respostas.insert(token, Vec::new());
+        self.0.0.espelho.trava().respostas.insert(token, Vec::new());
         self.0.soulseek_pedir(Pedido::Buscar {
             token,
             termo: termo.to_owned(),
@@ -178,24 +179,24 @@ impl Rede for RedeMotor {
             return Err("Soulseek desconectado".into());
         }
         // um cadeado por vez (o espelho nunca é pego com o do cliente na mão)
-        let Some(token) = self.0.0.soulseek.lock().unwrap().as_ref().map(|c| c.novo_token()) else {
+        let Some(token) = self.0.0.soulseek.trava().as_ref().map(|c| c.novo_token()) else {
             return Err("Soulseek desligado".into());
         };
         // registra antes de pedir: as primeiras respostas podem chegar logo
-        self.0.0.espelho.lock().unwrap().respostas.insert(token, Vec::new());
-        let r = match self.0.0.soulseek.lock().unwrap().as_ref() {
+        self.0.0.espelho.trava().respostas.insert(token, Vec::new());
+        let r = match self.0.0.soulseek.trava().as_ref() {
             Some(c) => c.buscar_automatica(token, termo),
             None => Err("Soulseek desligado".into()),
         };
         if let Err(e) = r {
-            self.0.0.espelho.lock().unwrap().respostas.remove(&token);
+            self.0.0.espelho.trava().respostas.remove(&token);
             return Err(e);
         }
         Ok(token)
     }
 
     fn respostas(&self, token: u32, desde: usize) -> Vec<Resposta> {
-        let g = self.0.0.espelho.lock().unwrap();
+        let g = self.0.0.espelho.trava();
         g.respostas
             .get(&token)
             .map(|v| v.iter().skip(desde).cloned().collect())
@@ -203,7 +204,7 @@ impl Rede for RedeMotor {
     }
 
     fn encerrar(&self, token: u32) {
-        self.0.0.espelho.lock().unwrap().respostas.remove(&token);
+        self.0.0.espelho.trava().respostas.remove(&token);
         self.0.soulseek_pedir(Pedido::PararBusca { token });
     }
 
@@ -224,7 +225,7 @@ impl Rede for RedeMotor {
     }
 
     fn transferencias(&self, usuario: &str) -> Vec<Transf> {
-        let g = self.0.0.espelho.lock().unwrap();
+        let g = self.0.0.espelho.trava();
         g.downloads
             .values()
             .filter(|t| t.usuario == usuario)
@@ -243,7 +244,7 @@ impl Rede for RedeMotor {
     fn cancelar(&self, usuario: &str, caminhos: &[String]) {
         let quais: HashSet<&str> = caminhos.iter().map(String::as_str).collect();
         let ids: Vec<IdTransf> = {
-            let g = self.0.0.espelho.lock().unwrap();
+            let g = self.0.0.espelho.trava();
             g.downloads
                 .values()
                 .filter(|t| t.usuario == usuario && quais.contains(t.caminho.as_str()))

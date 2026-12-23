@@ -246,6 +246,28 @@ impl Fila {
         }
     }
 
+    /// Depois de um pânico no meio de uma mudança: se a ordem não bate com os itens, volta à ordem da lista.
+    pub(crate) fn consertar(&mut self) {
+        let n = self.itens.len();
+        let mut vistos = vec![false; n];
+        let certa = self.ordem.len() == n
+            && self
+                .ordem
+                .iter()
+                .all(|&i| i < n && !std::mem::replace(&mut vistos[i], true));
+        if !certa {
+            self.ordem = (0..n).collect();
+        }
+        self.pos = self.pos.filter(|_| n > 0).map(|p| p.min(n - 1));
+    }
+
+    /// Como um pânico no meio de uma mudança deixaria: a ordem aponta para um item que não existe.
+    #[cfg(test)]
+    pub(crate) fn quebrar(&mut self) {
+        self.itens.pop();
+        self.pos = Some(self.ordem.len());
+    }
+
     /// Tira o item da posição `pos` da ordem. Devolve `true` se era o atual.
     pub fn remover(&mut self, pos: usize) -> bool {
         if pos >= self.ordem.len() {

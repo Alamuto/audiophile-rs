@@ -15,6 +15,7 @@ use std::path::{Path, PathBuf};
 
 use core_library::colecao::Colecao;
 use core_model::Event;
+use core_model::trava::Trava as _;
 use core_pipeline::busca::Tipo;
 use core_pipeline::estados::Estado;
 use core_store::Reproducao;
@@ -620,7 +621,7 @@ impl Motor {
     pub fn spotify_completar(&self) -> Res<usize> {
         // uma de cada vez: duas pastas revistas juntas não completam a mesma lista duas vezes
         static UMA: std::sync::Mutex<()> = std::sync::Mutex::new(());
-        let _uma = UMA.lock().unwrap_or_else(|e| e.into_inner());
+        let _uma = UMA.trava();
         if !self.com_banco(|b| b.spotify_tem_abertos())? {
             return Ok(0);
         }

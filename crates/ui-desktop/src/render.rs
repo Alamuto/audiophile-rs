@@ -7,6 +7,7 @@ use std::time::Instant;
 use core_audio::fila::Repetir;
 use core_audio::player::Estado;
 use core_audio::saida::TipoAmostra;
+use core_model::trava::Trava as _;
 use gpui_kit::component::input::Input;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{Theme, TitleBar};
@@ -2976,7 +2977,7 @@ fn contar_quadro(animando: bool) {
     if animando {
         ANIM.fetch_add(1, Ordering::Relaxed);
     }
-    let mut d = DESDE.lock().unwrap_or_else(|p| p.into_inner());
+    let mut d = DESDE.trava();
     let t0 = *d.get_or_insert_with(Instant::now);
     if t0.elapsed().as_secs_f32() >= 5.0 {
         println!(

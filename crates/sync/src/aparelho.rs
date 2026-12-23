@@ -12,6 +12,7 @@ use std::sync::atomic::Ordering::Relaxed;
 use std::sync::atomic::{AtomicBool, AtomicU32};
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use iroh::endpoint::Connection;
 use iroh::{Endpoint, EndpointAddr, EndpointId, SecretKey};
 use serde::{Deserialize, Serialize};
@@ -188,7 +189,7 @@ pub struct Cliente {
 impl std::fmt::Debug for Cliente {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Cliente")
-            .field("pc", &self.pc.lock().unwrap().id)
+            .field("pc", &self.pc.trava().id)
             .finish_non_exhaustive()
     }
 }
@@ -243,7 +244,7 @@ impl Cliente {
     }
 
     fn ponto(&self) -> Endpoint {
-        self.ep.lock().unwrap().clone()
+        self.ep.trava().clone()
     }
 
     /// Quantas vezes o ponto iroh foi refeito.
@@ -263,11 +264,11 @@ impl Cliente {
         }
         match ponto::abrir(self.chave.clone(), self.rede, vec![]).await {
             Ok(novo) => {
-                let relay = self.relay.lock().unwrap().clone();
+                let relay = self.relay.trava().clone();
                 if let Some(u) = relay {
                     ponto::juntar_relay(&novo, &u).await;
                 }
-                *self.ep.lock().unwrap() = novo.clone();
+                *self.ep.trava() = novo.clone();
                 self.refeitos.fetch_add(1, Relaxed);
                 // encerrou enquanto abria: este também sai
                 if self.encerrado.load(Relaxed) {
@@ -281,8 +282,7 @@ impl Cliente {
 
     fn viva(&self) -> Option<Connection> {
         self.conn
-            .lock()
-            .unwrap()
+            .trava()
             .as_ref()
             .filter(|c| c.close_reason().is_none())
             .cloned()
@@ -295,12 +295,12 @@ impl Cliente {
 
     /// O relay próprio do PC (do `eu`): entra no endereço discado, ao lado do que a descoberta achar.
     pub async fn usar_relay(&self, u: Option<iroh::RelayUrl>) {
-        let antes = std::mem::replace(&mut *self.relay.lock().unwrap(), u.clone());
+        let antes = std::mem::replace(&mut *self.relay.trava(), u.clone());
         if antes == u {
             return;
         }
         {
-            let mut pc = self.pc.lock().unwrap();
+            let mut pc = self.pc.trava();
             let mut a = EndpointAddr::new(pc.id);
             for r in pc.relay_urls().filter(|r| Some(*r) != antes.as_ref()).chain(u.as_ref()) {
                 a = a.with_relay_url(r.clone());
@@ -324,7 +324,7 @@ impl Cliente {
     /// chamadas vão na nova). Devolve se mudou algo.
     pub async fn usar_enderecos(&self, enderecos: &[std::net::SocketAddr]) -> bool {
         let novo = {
-            let mut pc = self.pc.lock().unwrap();
+            let mut pc = self.pc.trava();
             let antes: std::collections::BTreeSet<_> = pc.ip_addrs().copied().collect();
             let mut a = EndpointAddr::new(pc.id);
             for u in pc.relay_urls() {
@@ -345,7 +345,7 @@ impl Cliente {
             && novo.ip_addrs().next().is_some()
         {
             {
-                let mut t = self.tentou_direto.lock().unwrap();
+                let mut t = self.tentou_direto.trava();
                 if !mudou && t.is_some_and(|t| t.elapsed() < Duration::from_secs(60)) {
                     return false;
                 }
@@ -357,7 +357,7 @@ impl Cliente {
                 for _ in 0..10 {
                     if ponto::caminho(&n) == "direto" {
                         tracing::info!("caminho direto pelos endereços do PC");
-                        *self.conn.lock().unwrap() = Some(n);
+                        *self.conn.trava() = Some(n);
                         return true;
                     }
                     tokio::time::sleep(Duration::from_millis(300)).await;
@@ -370,7 +370,7 @@ impl Cliente {
 
     /// A conexão aberta (`true` se foi reaproveitada) ou uma nova.
     async fn conexao_de(&self, nova: bool) -> Result<(Connection, bool), ErroRemoto> {
-        let antes = self.conn.lock().unwrap().clone();
+        let antes = self.conn.trava().clone();
         if !nova && let Some(c) = self.viva() {
             return Ok((c, true));
         }
@@ -383,7 +383,7 @@ impl Cliente {
             return Ok((c, false));
         }
         // outra tarefa acabou de falhar: o mesmo erro, sem mais 30 s de tentativa
-        if let Some((quando, e)) = self.falha.lock().unwrap().as_ref()
+        if let Some((quando, e)) = self.falha.trava().as_ref()
             && *quando >= pedi
         {
             return Err(e.clone());
@@ -406,7 +406,7 @@ impl Cliente {
             let preso_em = preso.unwrap_or(refazer_em);
             let resta = limite.saturating_duration_since(std::time::Instant::now());
             tokio::select! {
-                r = tokio::time::timeout(self.espera.min(resta), ep.connect(self.pc.lock().unwrap().clone(), ALPN)) => break r
+                r = tokio::time::timeout(self.espera.min(resta), ep.connect(self.pc.trava().clone(), ALPN)) => break r
                     .map_err(|_| sem_rede(format!("não achei o PC em {} s", self.espera.as_secs())))
                     .and_then(|r| r.map_err(sem_rede)),
                 // a rede mudou no meio: recomeça já, com o prazo inteiro
@@ -425,14 +425,14 @@ impl Cliente {
         };
         match r {
             Ok(c) => {
-                *self.falha.lock().unwrap() = None;
+                *self.falha.trava() = None;
                 self.falhas.store(0, Relaxed);
-                *self.conn.lock().unwrap() = Some(c.clone());
+                *self.conn.trava() = Some(c.clone());
                 Ok((c, false))
             }
             Err(e) => {
                 self.falhas.fetch_add(1, Relaxed);
-                *self.falha.lock().unwrap() = Some((std::time::Instant::now(), e.clone()));
+                *self.falha.trava() = Some((std::time::Instant::now(), e.clone()));
                 Err(e)
             }
         }
@@ -464,9 +464,9 @@ impl Cliente {
     /// (o monitor de rede dele é vazio lá): sem este aviso, só nas sondagens periódicas — minutos presos no
     /// relay ao chegar em casa. Com ele, refaz os endereços e tenta o caminho direto já.
     pub async fn rede_mudou(&self) {
-        self.falha.lock().unwrap().take();
+        self.falha.trava().take();
         // rede nova: a tentativa de há pouco não diz nada desta
-        self.tentou_direto.lock().unwrap().take();
+        self.tentou_direto.trava().take();
         self.ponto().network_change().await;
         self.mudou.notify_waiters();
         self.largar_se_muda().await;
@@ -530,7 +530,7 @@ impl Cliente {
             // ...mas se ela morreu por silêncio (a rede sumiu), outra tentativa só gastaria mais 30 s:
             // falha já (o que muda algo vai para a fila; o aviso de rede do Android reconecta)
             Err(e) if tinha && e.codigo == codigos::INDISPONIVEL && !self.morreu_calada() => {
-                if let Some(c) = self.conn.lock().unwrap().take() {
+                if let Some(c) = self.conn.trava().take() {
                     c.close(0u32.into(), b"parada");
                 }
                 self.uma_vez(c).await
@@ -565,7 +565,7 @@ impl Cliente {
         match self.chamar(op.clone()).await {
             Ok(v) => Ok(Ok(v)),
             Err(e) if e.codigo == codigos::INDISPONIVEL && op.muda_algo() => {
-                let id = self.fila.lock().unwrap().por(op).ok_or(e)?;
+                let id = self.fila.trava().por(op).ok_or(e)?;
                 Ok(Err(id))
             }
             Err(e) => Err(e),
@@ -584,8 +584,8 @@ impl Cliente {
 
     /// Manda o que está na fila. Para no primeiro "sem rede" (o resto espera a próxima vez).
     pub async fn esvaziar_fila(&self) -> Vec<Entregue> {
-        self.fila.lock().unwrap().podar(agora());
-        let itens: Vec<NaFila> = self.fila.lock().unwrap().itens().to_vec();
+        self.fila.trava().podar(agora());
+        let itens: Vec<NaFila> = self.fila.trava().itens().to_vec();
         let mut v = Vec::new();
         for i in itens {
             let id = i.chamada.fila.clone().unwrap_or_default();
@@ -594,8 +594,7 @@ impl Cliente {
                 Err(e) if e.repetir => {
                     if let Some(x) = self
                         .fila
-                        .lock()
-                        .unwrap()
+                        .trava()
                         .itens
                         .iter_mut()
                         .find(|x| x.chamada.fila.as_deref() == Some(&id))
@@ -607,7 +606,7 @@ impl Cliente {
                     }
                 }
                 _ => {
-                    self.fila.lock().unwrap().tirar(&id);
+                    self.fila.trava().tirar(&id);
                     v.push(Entregue {
                         fila: id,
                         op: i.chamada.op.clone(),
@@ -616,12 +615,12 @@ impl Cliente {
                 }
             }
         }
-        self.fila.lock().unwrap().gravar();
+        self.fila.trava().gravar();
         v
     }
 
     pub fn fila(&self) -> Vec<NaFila> {
-        self.fila.lock().unwrap().itens().to_vec()
+        self.fila.trava().itens().to_vec()
     }
 
     /// Acompanha os eventos: chama `f` com cada um até o PC fechar ou `f` devolver `false`.
@@ -749,7 +748,7 @@ impl Cliente {
         // e respondendo rápido
         if l == "direto" && ponto::atraso_ms(&c).is_some_and(|ms| ms < 30) {
             let meus: Vec<_> = ep.addr().ip_addrs().map(|a| a.ip()).collect();
-            let dele: Vec<_> = self.pc.lock().unwrap().ip_addrs().map(|a| a.ip()).collect();
+            let dele: Vec<_> = self.pc.trava().ip_addrs().map(|a| a.ip()).collect();
             if ponto::mesma_sub_rede(&meus, &dele) {
                 return "local";
             }
@@ -774,7 +773,7 @@ impl Cliente {
 
     /// Preso no relay, tenta de novo os endereços diretos do PC (no máximo uma vez por minuto).
     pub async fn tentar_direto(&self) {
-        let v: Vec<_> = self.pc.lock().unwrap().ip_addrs().copied().collect();
+        let v: Vec<_> = self.pc.trava().ip_addrs().copied().collect();
         if !v.is_empty() {
             self.usar_enderecos(&v).await;
         }
@@ -782,8 +781,7 @@ impl Cliente {
 
     fn morreu_calada(&self) -> bool {
         self.conn
-            .lock()
-            .unwrap()
+            .trava()
             .as_ref()
             .and_then(|c| c.close_reason())
             .is_some_and(|r| matches!(r, iroh::endpoint::ConnectionError::TimedOut))
@@ -791,7 +789,7 @@ impl Cliente {
 
     /// Fecha a conexão de agora (a próxima chamada conecta de novo).
     pub fn soltar(&self) {
-        if let Some(c) = self.conn.lock().unwrap().take() {
+        if let Some(c) = self.conn.trava().take() {
             c.close(0u32.into(), b"solta");
         }
     }
@@ -803,7 +801,7 @@ impl Cliente {
     /// Fecha a conexão e o ponto sem consumir o cliente (quem divide o cliente entre tarefas).
     pub async fn encerrar(&self) {
         self.encerrado.store(true, Relaxed);
-        let c = self.conn.lock().unwrap().take();
+        let c = self.conn.trava().take();
         if let Some(c) = c {
             c.close(0u32.into(), b"tchau");
         }

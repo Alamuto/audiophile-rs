@@ -18,6 +18,7 @@ use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
 use core_meta::http::sentinela::SoPlugins;
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 use tracing::{info, warn};
 
@@ -263,7 +264,7 @@ pub fn rodar(
     for (i, (faixa, tipo)) in trabalhos.into_iter().enumerate() {
         let quem: Vec<&Unidade> = unidades.iter().filter(|u| u.tipo == tipo).collect();
         for u in &quem {
-            u.fila.lock().unwrap().push_back(i);
+            u.fila.trava().push_back(i);
         }
         lista.push(Some(Trabalho {
             faixa,
@@ -276,7 +277,7 @@ pub fn rodar(
     let total = lista.len();
     let da_faixa: Vec<usize> = lista.iter().map(|t| t.as_ref().map_or(0, |t| t.faixa)).collect();
     p.trabalhos.store(total, Ordering::Relaxed);
-    *p.comeco.lock().unwrap_or_else(|e| e.into_inner()) = Some(Instant::now());
+    *p.comeco.trava() = Some(Instant::now());
     // os sem plugin nenhum (não devia haver: a verificação sem plugin nem entra) saem já
     let mut feitos = 0usize;
     for t in lista.iter_mut() {
@@ -402,14 +403,14 @@ fn publicar(unidades: &[Unidade], limites: &Limites, p: &Progresso) {
     let v: Vec<EstadoPlugin> = unidades
         .iter()
         .map(|u| {
-            let mut e = u.estado.lock().unwrap().clone();
+            let mut e = u.estado.trava().clone();
             e.fora = u.fora.load(Ordering::Relaxed);
-            e.esperando = !e.fora && *u.proxima.lock().unwrap() > Instant::now() + limites.intervalo;
+            e.esperando = !e.fora && *u.proxima.trava() > Instant::now() + limites.intervalo;
             e.lento = !e.fora && (e.esperando || (e.chamadas > 0 && e.media >= limites.lento));
             e
         })
         .collect();
-    *p.plugins.lock().unwrap_or_else(|e| e.into_inner()) = v;
+    *p.plugins.trava() = v;
 }
 
 #[allow(clippy::too_many_arguments, reason = "o que cada linha precisa")]
@@ -426,7 +427,7 @@ fn trabalhar(
     reaproveitadas: &AtomicUsize,
     tx: &mpsc::Sender<(usize, Result<Resposta, Falha>)>,
 ) {
-    let devolver = |i: usize| u.fila.lock().unwrap().push_front(i);
+    let devolver = |i: usize| u.fila.trava().push_front(i);
     loop {
         if vez.parar.load(Ordering::Relaxed) {
             return;
@@ -435,7 +436,7 @@ fn trabalhar(
             std::thread::sleep(Duration::from_millis(50));
             continue;
         }
-        let Some(i) = u.fila.lock().unwrap().pop_front() else {
+        let Some(i) = u.fila.trava().pop_front() else {
             return;
         };
         let f = &faixas[da_faixa[i]];
@@ -446,7 +447,7 @@ fn trabalhar(
         }
         let chave = (u.tipo == Tipo::Versoes).then(|| (u.fonte.id.clone(), consulta(f)));
         if let Some(c) = &chave
-            && let Some(v) = memo.lock().unwrap().get(c).cloned()
+            && let Some(v) = memo.trava().get(c).cloned()
         {
             reaproveitadas.fetch_add(1, Ordering::Relaxed);
             let _ = tx.send((i, Ok(Resposta::Ofertas(v))));
@@ -460,7 +461,7 @@ fn trabalhar(
                 esperou = true;
                 break;
             }
-            let mut prox = u.proxima.lock().unwrap();
+            let mut prox = u.proxima.trava();
             let agora = Instant::now();
             if agora < *prox {
                 let d = (*prox - agora).min(Duration::from_millis(50));
@@ -491,7 +492,7 @@ fn trabalhar(
         u.em_voo.fetch_sub(1, Ordering::Relaxed);
         vez.em_voo.fetch_sub(1, Ordering::Relaxed);
         {
-            let mut e = u.estado.lock().unwrap();
+            let mut e = u.estado.trava();
             e.chamadas += 1;
             // média que esquece devagar: um plugin que melhora sai de "lento"
             e.media = if e.chamadas == 1 {
@@ -504,17 +505,17 @@ fn trabalhar(
             Err(Falha::Interrompida) if !vez.parar.load(Ordering::Relaxed) => devolver(i),
             Err(Falha::Interrompida) => {}
             Err(Falha::Limite(msg)) => {
-                let mut esp = u.espera.lock().unwrap();
+                let mut esp = u.espera.trava();
                 warn!(plugin = %u.fonte.id, espera = ?*esp, %msg, "o serviço pediu para esperar");
-                *u.proxima.lock().unwrap() = Instant::now() + *esp;
+                *u.proxima.trava() = Instant::now() + *esp;
                 *esp = (*esp * 2).min(limites.espera_max);
                 devolver(i);
             }
             Ok(resp) => {
                 u.falhas.store(0, Ordering::Relaxed);
-                *u.espera.lock().unwrap() = limites.espera;
+                *u.espera.trava() = limites.espera;
                 if let (Some(c), Resposta::Ofertas(v)) = (chave, &resp) {
-                    memo.lock().unwrap().insert(c, v.clone());
+                    memo.trava().insert(c, v.clone());
                 }
                 let _ = tx.send((i, Ok(resp)));
             }

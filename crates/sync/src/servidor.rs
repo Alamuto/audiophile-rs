@@ -13,9 +13,10 @@
 use std::collections::{HashMap, VecDeque};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, MutexGuard};
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use core_store::Banco;
 use iroh::endpoint::{Connection, RecvStream, SendStream};
 use iroh::protocol::{AcceptError, ProtocolHandler, Router};
@@ -338,7 +339,14 @@ fn pode_parar<T>(f: impl FnOnce() -> T) -> T {
 
 impl Nucleo {
     fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> T) -> T {
-        pode_parar(|| f(&mut self.banco.lock().unwrap()))
+        pode_parar(|| f(&mut self.banco.trava()))
+    }
+
+    /// O código de pareamento. Depois de um pânico com ele na mão, a conta de tentativas pode estar errada: sai outro
+    /// código, em vez de deixar tentar mais vezes o de agora.
+    #[track_caller]
+    fn pareamento(&self) -> MutexGuard<'_, Pareamento> {
+        self.pareamento.trava_refeita(|p| p.trocar(agora()))
     }
 
     fn aparelho(&self, id: &str) -> Result<Option<Aparelho>, ErroRemoto> {
@@ -354,7 +362,7 @@ impl Nucleo {
     fn entrou_desconhecida(&self, conn: &Connection) {
         conn.set_receive_window(JANELA_DE_DESCONHECIDO.into());
         let sai = {
-            let mut v = self.desconhecidas.lock().unwrap();
+            let mut v = self.desconhecidas.trava();
             v.push_back(conn.clone());
             (v.len() > MAX_DESCONHECIDAS).then(|| v.pop_front()).flatten()
         };
@@ -367,7 +375,7 @@ impl Nucleo {
 
     fn ritmo(&self, id: &str) -> Result<(), ErroRemoto> {
         let agora = Instant::now();
-        let mut m = self.ritmo.lock().unwrap();
+        let mut m = self.ritmo.trava();
         let q = m.entry(id.to_string()).or_default();
         while q
             .front()
@@ -392,7 +400,7 @@ impl Nucleo {
                 "o pareamento de aparelhos está desligado no PC",
             ));
         }
-        match self.pareamento.lock().unwrap().conferir(codigo, agora()) {
+        match self.pareamento().conferir(codigo, agora()) {
             Ok(()) => {}
             Err(Recusa::CodigoErrado) => {
                 return Err(ErroRemoto::novo(
@@ -477,7 +485,7 @@ impl Nucleo {
             return Ok(
                 json!({ "id": a.id, "nome": a.nome, "estado": a.estado, "permissoes": a.permissoes,
                               "nome_pc": self.nome, "enderecos": enderecos_diretos(&self.ep),
-                              "relay": self.relay.lock().unwrap().as_ref().map(ToString::to_string),
+                              "relay": self.relay.trava().as_ref().map(ToString::to_string),
                               "selecao": crate::selecao::Selecao::de(&a.selecao).para_json(),
                               // o que este PC sabe fazer além do protocolo de base (o aparelho não tenta o que
                               // um PC antigo não entenderia)
@@ -489,7 +497,7 @@ impl Nucleo {
         }
         let a = a.ok_or_else(|| interno("sem aparelho"))?;
         if let Operacao::Diagnostico = c.op {
-            let conn = self.conexoes.lock().unwrap().get(id).and_then(|v| v.last().cloned());
+            let conn = self.conexoes.trava().get(id).and_then(|v| v.last().cloned());
             return Ok(json!({
                 "versao": env!("CARGO_PKG_VERSION"),
                 "rede": ponto::retrato(&self.ep),
@@ -659,7 +667,7 @@ impl Nucleo {
         s: &mut SendStream,
     ) -> Result<(), String> {
         let vez = {
-            let mut m = self.fluxos.lock().unwrap();
+            let mut m = self.fluxos.trava();
             m.entry(a.id.clone())
                 .or_insert_with(|| Arc::new(tokio::sync::Semaphore::new(FLUXOS_POR_APARELHO)))
                 .clone()
@@ -906,12 +914,7 @@ impl ProtocolHandler for Protocolo {
                 });
             }
         }
-        n.conexoes
-            .lock()
-            .unwrap()
-            .entry(id.clone())
-            .or_default()
-            .push(conn.clone());
+        n.conexoes.trava().entry(id.clone()).or_default().push(conn.clone());
         if !n.permitido(&id) {
             n.entrou_desconhecida(&conn);
         }
@@ -929,12 +932,9 @@ impl ProtocolHandler for Protocolo {
                 drop(vez);
             });
         }
-        n.desconhecidas
-            .lock()
-            .unwrap()
-            .retain(|c| c.stable_id() != conn.stable_id());
+        n.desconhecidas.trava().retain(|c| c.stable_id() != conn.stable_id());
         {
-            let mut m = n.conexoes.lock().unwrap();
+            let mut m = n.conexoes.trava();
             if let Some(v) = m.get_mut(&id) {
                 v.retain(|c| c.stable_id() != conn.stable_id());
                 if v.is_empty() {
@@ -958,7 +958,7 @@ impl Ilegiveis {
     /// Conta mais uma desta origem; devolve o total quando é hora de escrever no registro (a primeira, e
     /// depois no máximo uma vez por 10 min: em 18/12 foram 465 num dia).
     fn contar(&self, origem: &str) -> Option<u64> {
-        let mut m = self.0.lock().unwrap();
+        let mut m = self.0.trava();
         // origens inventadas não enchem a memória
         if m.len() >= 256 && !m.contains_key(origem) {
             m.clear();
@@ -1067,7 +1067,7 @@ impl Servidor {
     /// O relay próprio do usuário (R11.8), ou `None` para os públicos da n0. Vale na hora, e os aparelhos ficam
     /// sabendo pelo `eu`. Sem resposta dele em 30 s, os públicos voltam para a lista: ninguém fica sem caminho.
     pub async fn usar_relay(&self, u: Option<iroh::RelayUrl>) {
-        let antes = std::mem::replace(&mut *self.n.relay.lock().unwrap(), u.clone());
+        let antes = std::mem::replace(&mut *self.n.relay.trava(), u.clone());
         if antes == u {
             return;
         }
@@ -1080,7 +1080,7 @@ impl Servidor {
             loop {
                 tokio::time::sleep(Duration::from_secs(5)).await;
                 let Some(n) = n.upgrade() else { return };
-                if ep.is_closed() || n.relay.lock().unwrap().as_ref() != Some(&u) {
+                if ep.is_closed() || n.relay.trava().as_ref() != Some(&u) {
                     return;
                 }
                 faltas = if ponto::ligado_ao_relay(&ep, &u) { 0 } else { faltas + 1 };
@@ -1095,13 +1095,13 @@ impl Servidor {
 
     /// O relay próprio está ligado agora (`None`: não há um).
     pub fn relay_ligado(&self) -> Option<bool> {
-        let u = self.n.relay.lock().unwrap().clone()?;
+        let u = self.n.relay.trava().clone()?;
         Some(ponto::ligado_ao_relay(self.router.endpoint(), &u))
     }
 
     /// O QR de agora.
     pub fn convite(&self) -> Convite {
-        let (codigo, _) = self.n.pareamento.lock().unwrap().codigo(agora());
+        let (codigo, _) = self.n.pareamento().codigo(agora());
         Convite {
             pc: self.id(),
             codigo,
@@ -1111,12 +1111,12 @@ impl Servidor {
 
     /// Quando o código atual vence (segundos Unix).
     pub fn convite_vence(&self) -> i64 {
-        self.n.pareamento.lock().unwrap().codigo(agora()).1
+        self.n.pareamento().codigo(agora()).1
     }
 
     /// Outro código (o QR anterior para de valer).
     pub fn trocar_codigo(&self) {
-        self.n.pareamento.lock().unwrap().trocar(agora());
+        self.n.pareamento().trocar(agora());
     }
 
     /// Liga ou desliga novos pareamentos (os já pareados continuam).
@@ -1127,8 +1127,7 @@ impl Servidor {
     pub fn aparelhos(&self) -> Vec<Aparelho> {
         self.n
             .banco
-            .lock()
-            .unwrap()
+            .trava()
             .aparelhos()
             .unwrap_or_default()
             .into_iter()
@@ -1137,24 +1136,13 @@ impl Servidor {
     }
 
     pub fn permitir(&self, id: &str) -> bool {
-        self.n
-            .banco
-            .lock()
-            .unwrap()
-            .aparelho_estado(id, "permitido")
-            .unwrap_or(false)
+        self.n.banco.trava().aparelho_estado(id, "permitido").unwrap_or(false)
     }
 
     /// Revoga e derruba as conexões abertas dele.
     pub fn revogar(&self, id: &str) -> bool {
-        let ok = self
-            .n
-            .banco
-            .lock()
-            .unwrap()
-            .aparelho_estado(id, "revogado")
-            .unwrap_or(false);
-        if let Some(v) = self.n.conexoes.lock().unwrap().remove(id) {
+        let ok = self.n.banco.trava().aparelho_estado(id, "revogado").unwrap_or(false);
+        if let Some(v) = self.n.conexoes.trava().remove(id) {
             for c in v {
                 c.close(1u32.into(), b"revogado");
             }
@@ -1167,15 +1155,14 @@ impl Servidor {
     /// Tira da lista (revogando antes).
     pub fn esquecer(&self, id: &str) -> bool {
         self.revogar(id);
-        self.n.banco.lock().unwrap().aparelho_esquecer(id).unwrap_or(false)
+        self.n.banco.trava().aparelho_esquecer(id).unwrap_or(false)
     }
 
     pub fn mudar_permissoes(&self, id: &str, ps: &[core_model::Permission]) -> bool {
         let ok = self
             .n
             .banco
-            .lock()
-            .unwrap()
+            .trava()
             .aparelho_permissoes(id, &escrever_permissoes(ps))
             .unwrap_or(false);
         self.n.eventos.send_modify(|_| {});
@@ -1185,8 +1172,7 @@ impl Servidor {
     pub fn renomear(&self, id: &str, nome: &str) -> bool {
         self.n
             .banco
-            .lock()
-            .unwrap()
+            .trava()
             .aparelho_renomear(id, &limpar_nome(nome))
             .unwrap_or(false)
     }
@@ -1203,19 +1189,19 @@ impl Servidor {
 
     /// O atraso até um aparelho conectado, em ms.
     pub fn atraso_ms(&self, id: &str) -> Option<u64> {
-        let g = self.n.conexoes.lock().unwrap();
+        let g = self.n.conexoes.trava();
         ponto::atraso_ms(g.get(id)?.last()?)
     }
 
     /// Quantas faixas o aparelho ainda pode abrir ao mesmo tempo ([`FLUXOS_POR_APARELHO`] com nenhuma aberta).
     pub fn vagas_de_ouvir(&self, id: &str) -> usize {
-        let g = self.n.fluxos.lock().unwrap();
+        let g = self.n.fluxos.trava();
         g.get(id).map_or(FLUXOS_POR_APARELHO, |s| s.available_permits())
     }
 
     /// Por onde um aparelho conectado fala: "local", "direto" ou "relay".
     pub fn lugar(&self, id: &str) -> Option<&'static str> {
-        let g = self.n.conexoes.lock().unwrap();
+        let g = self.n.conexoes.trava();
         Some(ponto::lugar(self.router.endpoint(), g.get(id)?.last()?))
     }
 
@@ -1223,8 +1209,7 @@ impl Servidor {
     pub fn conectados(&self) -> Vec<(String, &'static str)> {
         self.n
             .conexoes
-            .lock()
-            .unwrap()
+            .trava()
             .iter()
             .filter_map(|(id, v)| v.last().map(|c| (id.clone(), ponto::caminho(c))))
             .collect()
@@ -1232,13 +1217,7 @@ impl Servidor {
 
     /// Publica um evento para os aparelhos (guardado com número, para retomar).
     pub fn publicar(&self, dados: &Value) -> i64 {
-        let seq = self
-            .n
-            .banco
-            .lock()
-            .unwrap()
-            .remoto_evento(&dados.to_string())
-            .unwrap_or(0);
+        let seq = self.n.banco.trava().remoto_evento(&dados.to_string()).unwrap_or(0);
         if seq > 0 {
             self.n.eventos.send_replace(seq);
         }
@@ -1298,5 +1277,55 @@ mod testes {
         let ligados = [a("127.0.0.1:5000"), a("[::1]:5001")];
         let v = juntar_diretos(ligados.to_vec(), &ligados, || panic!("não olha as interfaces"));
         assert_eq!(v, ["127.0.0.1:5000", "[::1]:5001"]);
+    }
+
+    struct HubVazio;
+    impl super::Hub for HubVazio {
+        fn atender(&self, _: &super::Aparelho, _: super::Operacao) -> Result<super::Value, super::ErroRemoto> {
+            Ok(super::Value::Null)
+        }
+    }
+
+    /// Um pânico com o banco, as conexões ou o código na mão: os aparelhos continuam sendo atendidos, e o código de
+    /// pareamento é outro (a conta de tentativas daquele podia ter se perdido).
+    #[tokio::test(flavor = "multi_thread")]
+    async fn panico_com_as_travas_na_mao_nao_derruba_o_servidor() {
+        let dir = std::env::temp_dir().join(format!("servidor-travas-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let rede = crate::ponto::Rede::Loopback;
+        let pc = super::Servidor::iniciar(
+            super::ConfigServidor {
+                chave: dir.join("pc.chave"),
+                pareamento: dir.join("pareamento.json"),
+                banco: dir.join("biblioteca.db"),
+                nome: "PC".into(),
+                rede,
+            },
+            std::sync::Arc::new(HubVazio),
+        )
+        .await
+        .unwrap();
+        let antes = pc.convite();
+        let n = pc.n.clone();
+        let r = std::thread::spawn(move || {
+            let _b = n.banco.lock().unwrap();
+            let _p = n.pareamento.lock().unwrap();
+            let _c = n.conexoes.lock().unwrap();
+            let _r = n.ritmo.lock().unwrap();
+            panic!("com as travas na mão");
+        });
+        assert!(r.join().is_err());
+        let convite = pc.convite();
+        assert_ne!(convite.codigo, antes.codigo);
+        let chave = crate::ponto::chave(&dir.join("celular.chave")).unwrap();
+        let cel = crate::aparelho::Cliente::abrir(chave, rede, pc.endereco(), None)
+            .await
+            .unwrap();
+        cel.parear(&convite, "celular", "celular").await.unwrap();
+        assert!(pc.permitir(&cel.id()));
+        cel.chamar(super::Operacao::Estado).await.unwrap();
+        pc.fechar().await;
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

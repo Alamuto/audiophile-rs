@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use tracing::field::{Field, Visit};
 use tracing_subscriber::layer::Context;
 
@@ -36,7 +37,7 @@ fn estado() -> &'static Mutex<Estado> {
 
 fn com<R>(f: impl FnOnce(&mut Estado) -> R) -> R {
     // uma linha que entrou em pânico não pode calar a trilha: ela existe para esse momento
-    f(&mut estado().lock().unwrap_or_else(|e| e.into_inner()))
+    f(&mut estado().trava())
 }
 
 /// Anota um passo: `passo("abriu Soulseek")`. Só nomes de telas e ações, nunca o que foi digitado.
@@ -307,7 +308,9 @@ pub fn registrar_queda(rastro: &str) {
     // a falha pode vir de quem segura a trava: aí não dá para saber a pasta, e esperar travaria a saída
     let mut e = match estado().try_lock() {
         Ok(e) => e,
+        // trava-direta: aqui não se registra nada (é a própria queda)
         Err(std::sync::TryLockError::Poisoned(e)) => e.into_inner(),
+        // trava-direta: idem
         Err(std::sync::TryLockError::WouldBlock) => return,
     };
     let Some(p) = e.pasta.as_deref().map(arquivo_queda) else {

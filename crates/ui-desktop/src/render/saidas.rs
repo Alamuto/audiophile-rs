@@ -228,7 +228,7 @@ impl Casca {
             );
         } else if let Some(a) = &sit.andamento {
             let (feitas, total) = (a.feitas.load(Ordering::Relaxed), a.total.load(Ordering::Relaxed));
-            let fase = a.fase.lock().map_or(Fase::Conferindo, |f| *f);
+            let fase = *a.fase.trava();
             icone = "audio-lines";
             if fase == Fase::Conferindo {
                 titulo = tr!("Vendo o que falta…").to_owned();
@@ -247,7 +247,7 @@ impl Casca {
                         trf!("faltam {t}", t = duracao_longa(d.as_millis() as u64))
                     });
                 }
-                partes.extend(a.atual.lock().ok().map(|x| x.clone()).filter(|x| !x.is_empty()));
+                partes.extend(Some(a.atual.trava().clone()).filter(|x| !x.is_empty()));
                 sub = partes.join(" · ");
                 botoes = botoes.child(
                     div()

@@ -5,6 +5,7 @@
 
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use serde_json::Value;
 
 use crate::http::{self, Res, Ritmo, s};
@@ -19,13 +20,11 @@ static RITMO_CAA: Ritmo = Ritmo::novo(Duration::from_millis(500));
 static CONTATO: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
 
 pub fn definir_contato(contato: &str) {
-    if let Ok(mut c) = CONTATO.lock() {
-        contato.trim().clone_into(&mut c);
-    }
+    contato.trim().clone_into(&mut CONTATO.trava());
 }
 
 fn agente_usuario() -> String {
-    let c = CONTATO.lock().map(|c| c.clone()).unwrap_or_default();
+    let c = CONTATO.trava().clone();
     if c.is_empty() {
         http::USER_AGENT.to_owned()
     } else {

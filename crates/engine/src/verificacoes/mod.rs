@@ -27,6 +27,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use core_meta::http::sentinela::SoPlugins;
+use core_model::trava::Trava as _;
 use core_pipeline::metadados::editor::{self, Edicao, MudarCapa};
 use core_store::servicos::LetraGuardada;
 use serde::{Deserialize, Serialize};
@@ -347,7 +348,7 @@ pub struct Progresso {
 impl Progresso {
     /// O ritmo (verificações por minuto) e o tempo que falta, quando já dá para estimar.
     pub fn ritmo(&self) -> Option<(f64, Duration)> {
-        let comeco = (*self.comeco.lock().unwrap_or_else(|e| e.into_inner()))?;
+        let comeco = (*self.comeco.trava())?;
         let feitos = self.trabalhos_feitos.load(Ordering::Relaxed);
         let total = self.trabalhos.load(Ordering::Relaxed);
         let t = comeco.elapsed().as_secs_f64();
@@ -388,7 +389,7 @@ impl Motor {
 
     /// O que as verificações guardaram.
     pub fn verificacoes(&self) -> Estado {
-        let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = ARQUIVO.trava();
         self.ler_verificacoes()
     }
 
@@ -400,7 +401,7 @@ impl Motor {
     }
 
     fn mexer_verificacoes<T>(&self, f: impl FnOnce(&mut Estado) -> T) -> T {
-        let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = ARQUIVO.trava();
         let caminho = self.arquivo_verificacoes();
         let mut e: Estado = match core_library::guardado::ler_para_mudar(&caminho) {
             Ok(e) => e,
@@ -428,11 +429,11 @@ impl Motor {
 
     /// Troca quem responde às verificações (os testes e a bancada usam [`fontes::FontesFalsas`]).
     pub fn verificacoes_usar_fontes(&self, f: Option<Arc<dyn Fontes>>) {
-        *self.0.verif_fontes.lock().unwrap() = f;
+        *self.0.verif_fontes.trava() = f;
     }
 
     fn fontes_das_verificacoes(&self) -> (Arc<dyn Fontes>, bool) {
-        match self.0.verif_fontes.lock().unwrap().clone() {
+        match self.0.verif_fontes.trava().clone() {
             Some(f) => (f, false),
             None => (Arc::new(FontesDePlugins::new(self.plugins())), true),
         }
@@ -536,7 +537,7 @@ impl Motor {
                 if !t.erro {
                     memoria.marcar(t.tipo, &f.caminho, &assinaturas[&t.tipo], hoje);
                 }
-                *p.atual.lock().unwrap_or_else(|e| e.into_inner()) = format!("{} — {}", f.artista, f.titulo);
+                *p.atual.trava() = format!("{} — {}", f.artista, f.titulo);
                 let grau = graus.get(&t.faixa).copied().unwrap_or(0);
                 match self.julgar(t.tipo, f, t.respostas, grau, &estado, p) {
                     None => lote.remover.push(id_de(t.tipo, &f.caminho)),
@@ -598,8 +599,8 @@ impl Motor {
             e.ultima = Some(resumo.quando);
             e.resumo = Some(resumo.clone());
         });
-        *p.resumo.lock().unwrap_or_else(|e| e.into_inner()) = Some(resumo);
-        *self.0.verif_contas.lock().unwrap_or_else(|e| e.into_inner()) = Some(contas);
+        *p.resumo.trava() = Some(resumo);
+        *self.0.verif_contas.trava() = Some(contas);
         p.fim.store(true, Ordering::Relaxed);
     }
 
@@ -609,13 +610,13 @@ impl Motor {
 
     /// "Verificar tudo de novo": esquece o que já foi verificado (os achados e o "nunca mais" ficam).
     pub fn verificacoes_esquecer_feitas(&self) {
-        let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+        let _g = ARQUIVO.trava();
         let _ = std::fs::remove_file(self.arquivo_feitas());
     }
 
     /// Os números da última rodada (os testes conferem o paralelismo e as chamadas).
     pub fn verificacoes_contas(&self) -> Option<rodada::Contas> {
-        self.0.verif_contas.lock().unwrap_or_else(|e| e.into_inner()).clone()
+        self.0.verif_contas.trava().clone()
     }
 
     fn gravar_lote(&self, lote: &mut Lote) {
@@ -917,7 +918,7 @@ impl Motor {
         });
         // a próxima verificação pergunta de novo por elas
         {
-            let _g = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+            let _g = ARQUIVO.trava();
             let mut m = rodada::Memoria::abrir(self.arquivo_feitas());
             for x in &sair {
                 m.esquecer(x.tipo(), &x.caminho);
@@ -1191,11 +1192,7 @@ impl Motor {
     /// Revê só as pastas destes arquivos (depois de gravar tags ou de desfazer uma troca).
     fn varrer_arquivos(&self, arquivos: &[PathBuf]) -> crate::Res<()> {
         let op = self.opcoes();
-        let _so_uma = self
-            .0
-            .varrendo
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _so_uma = self.0.varrendo.trava();
         let mut b = self.banco_da_varredura()?;
         let raizes = self.acertar_pastas(&mut b)?;
         let mut pastas: Vec<PathBuf> = arquivos

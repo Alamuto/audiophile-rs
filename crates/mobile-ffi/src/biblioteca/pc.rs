@@ -10,6 +10,7 @@ use std::sync::Arc;
 use core_library::agrupar;
 use core_library::colecao::Colecao;
 use core_library::delimitado::de_delimitado;
+use core_model::trava::Trava as _;
 use core_store::remoto::{LinhaRemota, PREFIXO, Par, Remota, caminho_de, id_de};
 use core_store::{Banco, Faixa};
 use sync::catalogo::{Cabecalho, FaixaPc, PAGINA_MAX, Pagina, PlaylistPc};
@@ -269,9 +270,7 @@ impl Biblioteca {
         if caminho.starts_with(PREFIXO) {
             return caminho.to_owned();
         }
-        self.banco
-            .lock()
-            .unwrap()
+        self.banco()
             .remoto_locais()
             .ok()
             .and_then(|m| m.get(caminho).map(|(id, _)| caminho_de(id)))
@@ -282,7 +281,7 @@ impl Biblioteca {
         if v.iter().all(|c| c.starts_with(PREFIXO)) {
             return v;
         }
-        let m = self.banco.lock().unwrap().remoto_locais().unwrap_or_default();
+        let m = self.banco().remoto_locais().unwrap_or_default();
         v.into_iter()
             .map(|c| m.get(&c).map_or(c, |(id, _)| caminho_de(id)))
             .collect()
@@ -292,7 +291,7 @@ impl Biblioteca {
     pub(super) fn no_disco(&self, caminho: &str) -> Option<String> {
         match id_de(caminho) {
             None => Some(caminho.to_owned()),
-            Some(id) => self.banco.lock().unwrap().remoto_faixa(id).ok()??.local,
+            Some(id) => self.banco().remoto_faixa(id).ok()??.local,
         }
     }
 
@@ -315,7 +314,7 @@ impl Biblioteca {
         if remotas.is_empty() {
             return Ok(false);
         }
-        let cfg = self.config.lock().unwrap().clone();
+        let cfg = self.config.trava().clone();
         let locais: Vec<_> = b
             .linhas_colecao()
             .map_err(falhou)?
@@ -365,7 +364,7 @@ impl Biblioteca {
             });
         }
         let (era, versao, conhecidas) = {
-            let b = self.banco.lock().unwrap();
+            let b = self.banco();
             let le = |k| b.ajuste(k).map_err(falhou).map_err(local);
             (
                 le(ERA)?.unwrap_or_default(),
@@ -425,7 +424,7 @@ impl Biblioteca {
             r.total = total;
             r.recebidas += novas.len() as u32;
             {
-                let mut b = self.banco.lock().unwrap();
+                let mut b = self.banco();
                 let minhas = amei_pendente(&b).into_keys().collect();
                 b.remoto_gravar(&novas, &minhas).map_err(invalido)?;
             }
@@ -440,14 +439,14 @@ impl Biblioteca {
         }
         sairam.retain(|id| conhecidas.contains(id));
         r.sairam = sairam.len() as u32;
-        self.banco.lock().unwrap().remoto_sumiram(&sairam).map_err(invalido)?;
+        self.banco().remoto_sumiram(&sairam).map_err(invalido)?;
         let casou = self.casar_com_o_pc().map_err(local)?;
         let listas = match playlists {
             Some(p) => self.playlists_do_catalogo(p).map_err(local)?,
             None => 0,
         };
         {
-            let b = self.banco.lock().unwrap();
+            let b = self.banco();
             for (k, v) in [(ERA, cab.era), (VERSAO, cab.versao.to_string()), (APP, cab.app)] {
                 b.definir_ajuste(k, &v).map_err(invalido)?;
             }
@@ -461,7 +460,7 @@ impl Biblioteca {
 
     async fn mandar(&self, cel: &Celular) -> Result<u32, ErroAparelho> {
         let mut n = 0;
-        let pend = amei_pendente(&self.banco.lock().unwrap());
+        let pend = amei_pendente(&self.banco());
         for amada in [true, false] {
             let v: Vec<String> = pend
                 .iter()
@@ -476,19 +475,14 @@ impl Biblioteca {
                 .await?;
                 n += lote.len() as u32;
                 // o que a pessoa mudou de novo enquanto ia fica para a próxima
-                let b = self.banco.lock().unwrap();
+                let b = self.banco();
                 let mut agora = amei_pendente(&b);
                 agora.retain(|id, a| !(*a == amada && lote.contains(id)));
                 guardar_amei(&b, &agora).map_err(local)?;
             }
         }
         loop {
-            let v = self
-                .banco
-                .lock()
-                .unwrap()
-                .ouvidas_para_mandar(OUVIDAS_POR_VEZ)
-                .map_err(invalido)?;
+            let v = self.banco().ouvidas_para_mandar(OUVIDAS_POR_VEZ).map_err(invalido)?;
             if v.is_empty() {
                 return Ok(n);
             }
@@ -502,7 +496,7 @@ impl Biblioteca {
                 .collect();
             cel.chamar(Operacao::Ouvidas { vezes }).await?;
             let linhas: Vec<i64> = v.iter().map(|l| l.0).collect();
-            self.banco.lock().unwrap().ouvidas_mandadas(&linhas).map_err(invalido)?;
+            self.banco().ouvidas_mandadas(&linhas).map_err(invalido)?;
             n += v.len() as u32;
         }
     }
@@ -512,11 +506,7 @@ impl Biblioteca {
 impl Biblioteca {
     /// A pasta em que a sincronização põe os arquivos (é por ela que a faixa do PC acha o arquivo daqui).
     pub fn definir_pasta_sync(&self, pasta: String) -> Result<(), ErroBiblioteca> {
-        self.banco
-            .lock()
-            .unwrap()
-            .definir_ajuste(PASTA_SYNC, &pasta)
-            .map_err(falhou)
+        self.banco().definir_ajuste(PASTA_SYNC, &pasta).map_err(falhou)
     }
 
     /// Lê do PC o que mudou na coleção dele desde a última vez. Na primeira, tudo.
@@ -542,7 +532,7 @@ impl Biblioteca {
     }
 
     pub fn situacao_do_pc(&self) -> SituacaoDoPc {
-        let b = self.banco.lock().unwrap();
+        let b = self.banco();
         let l = b.remoto_linhas().unwrap_or_default();
         SituacaoDoPc {
             lida: b.ajuste(VERSAO).ok().flatten().is_some(),
@@ -555,7 +545,7 @@ impl Biblioteca {
 
     /// Uma faixa do PC pelo caminho `pc:/<id>`. `None`: não é do PC.
     pub fn faixa_do_pc(&self, caminho: String) -> Option<FaixaDoPcInfo> {
-        let r = self.banco.lock().unwrap().remoto_faixa(id_de(&caminho)?).ok()??;
+        let r = self.banco().remoto_faixa(id_de(&caminho)?).ok()??;
         Some(FaixaDoPcInfo {
             id: r.id,
             rev: r.rev,
@@ -571,7 +561,7 @@ impl Biblioteca {
 
     /// Esqueceu o PC: as faixas dele saem, e o uso das que têm arquivo aqui volta a ele.
     pub fn esquecer_pc(&self) -> Result<(), ErroBiblioteca> {
-        self.banco.lock().unwrap().remoto_esquecer().map_err(falhou)?;
+        self.banco().remoto_esquecer().map_err(falhou)?;
         self.sujar();
         Ok(())
     }

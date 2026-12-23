@@ -1,6 +1,7 @@
 //! Os modos da bancada sem janela: varrer (cada caso, com exploração), aleatório (sequência com semente) e
 //! roteiro (passos dados).
 
+use core_model::trava::Trava as _;
 use serde_json::json;
 
 use super::mundo::Sorteio;
@@ -13,7 +14,7 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
         if !p.casos.is_empty() && !p.casos.contains(&caso) {
             continue;
         }
-        *CASO.lock().unwrap_or_else(|p| p.into_inner()) = format!("{i}:{caso}");
+        *CASO.trava() = format!("{i}:{caso}");
         let preparar = |b: &mut Bancada| {
             b.ir(Tela::Inicio);
             if let Some(t) = caso.strip_prefix("tela:") {
@@ -74,7 +75,7 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
                 e.nome.clone()
             };
             let texto = e.texto.clone();
-            *CASO.lock().unwrap_or_else(|p| p.into_inner()) = format!("{i}:{caso} > {nome}");
+            *CASO.trava() = format!("{i}:{caso} > {nome}");
             b.quadros_ms.clear();
             let r = b.acao(&Acao::Clicar {
                 alvo: alvo.clone(),
@@ -189,7 +190,7 @@ pub(super) fn aleatorio(b: &mut Bancada, p: &Pedido) {
             .alvo()
             .and_then(|a| arv.achar(a).ok())
             .map(|e| (e.nome.clone(), e.texto.clone()));
-        *CASO.lock().unwrap_or_else(|p| p.into_inner()) = format!("passo {passo}: {acao:?}");
+        *CASO.trava() = format!("passo {passo}: {acao:?}");
         // cada passo fica no relatório: com a semente, é o roteiro para repetir o que quebrou
         escrever(json!({"cenario": p.cenario.nome, "passo": passo, "acao": acao, "alvo": nome}));
         let r = b.acao(&acao);
@@ -214,7 +215,7 @@ pub(super) fn aleatorio(b: &mut Bancada, p: &Pedido) {
 
 pub(super) fn roteiro(b: &mut Bancada, p: &Pedido) {
     for (i, a) in p.roteiro.iter().enumerate() {
-        *CASO.lock().unwrap_or_else(|p| p.into_inner()) = format!("roteiro {i}: {a:?}");
+        *CASO.trava() = format!("roteiro {i}: {a:?}");
         let r = b.acao(a);
         b.quadros(p.quadros);
         let arv = b.arvore();

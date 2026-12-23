@@ -10,6 +10,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use core_model::{Command, Event};
 use core_pipeline::busca::Tipo;
 use core_pipeline::estados::Estado;
@@ -78,14 +79,14 @@ pub fn nome_do_pc(configurado: &str) -> String {
 impl Motor {
     /// Liga (ou desliga, conforme `[rede] ligada`) o servidor dos aparelhos. `true` se ficou ligado.
     pub fn remoto_ligar(&self) -> Res<bool> {
-        let rede = *self.0.rede_aparelhos.lock().unwrap();
+        let rede = *self.0.rede_aparelhos.trava();
         self.remoto_ligar_com(rede)
     }
 
     /// A rede em que [`Motor::remoto_ligar`] abre o servidor (o padrão é `Internet`). A bancada passa
     /// `Loopback`: um clique em "ligar" não abre porta para fora nem faz o firewall do Windows perguntar.
     pub fn usar_rede_aparelhos(&self, rede: sync::ponto::Rede) {
-        *self.0.rede_aparelhos.lock().unwrap() = rede;
+        *self.0.rede_aparelhos.trava() = rede;
     }
 
     /// Como [`Motor::remoto_ligar`], escolhendo a rede (testes usam `Loopback`).
@@ -163,13 +164,13 @@ impl Motor {
                 }
             })?;
         self.vigiar_o_sono(remoto.parar.clone());
-        *self.0.remoto.lock().unwrap() = Some(remoto);
+        *self.0.remoto.trava() = Some(remoto);
         self.avisar(Event::DevicesChanged);
         Ok(true)
     }
 
     pub fn remoto_desligar(&self) {
-        let r = self.0.remoto.lock().unwrap().take();
+        let r = self.0.remoto.trava().take();
         if let Some(r) = r {
             // fecha já, mesmo que outra parte ainda segure uma cópia (o `Drop` só viria depois dela)
             r.parar.store(true, Ordering::Relaxed);
@@ -181,12 +182,12 @@ impl Motor {
 
     /// O servidor, se ligado.
     pub fn remoto(&self) -> Option<Arc<Remoto>> {
-        self.0.remoto.lock().unwrap().clone()
+        self.0.remoto.trava().clone()
     }
 
     /// A interface conta o que está tocando (para o controle remoto mostrar).
     pub fn definir_tocando(&self, dados: Value) {
-        *self.0.tocando.lock().unwrap() = Some(dados);
+        *self.0.tocando.trava() = Some(dados);
     }
 
     /// Alguém (a interface) está ouvindo os comandos de reprodução.
@@ -389,7 +390,7 @@ impl HubMotor {
     /// "buscando" e tenta de novo; recusar aqui fazia o pedido feito em sequência se perder no celular.
     fn limite_de_busca(&self, aparelho: &str) -> Result<(), ErroRemoto> {
         let agora = std::time::Instant::now();
-        let mut g = self.buscas.lock().unwrap();
+        let mut g = self.buscas.trava();
         let q = g.entry(aparelho.to_owned()).or_default();
         while q
             .front()
@@ -416,7 +417,7 @@ impl HubMotor {
             .arquivos()
             .map(|x| (x.hash.clone(), (prontos.join(&x.caminho), x.tamanho)))
             .collect();
-        self.servidos.lock().unwrap().insert(a.id.clone(), mapa);
+        self.servidos.trava().insert(a.id.clone(), mapa);
         Ok(man)
     }
 
@@ -831,7 +832,7 @@ impl Hub for HubMotor {
             Operacao::Proxima => self.controle(a, Command::Next),
             Operacao::Anterior => self.controle(a, Command::Previous),
             Operacao::Volume { volume } => self.controle(a, Command::SetVolume(volume.clamp(0.0, 1.0))),
-            Operacao::Tocando => Ok(m.0.tocando.lock().unwrap().clone().unwrap_or(json!({"playing": false}))),
+            Operacao::Tocando => Ok(m.0.tocando.trava().clone().unwrap_or(json!({"playing": false}))),
             Operacao::Manifesto { livre } => {
                 let man = self.manifesto(a, livre)?;
                 serde_json::to_value(&man).map_err(interno)
@@ -886,7 +887,7 @@ impl Hub for HubMotor {
             }
             Operacao::Catalogo { versao, desde } => {
                 if desde > 0 {
-                    let g = self.catalogo.lock().unwrap().clone();
+                    let g = self.catalogo.trava().clone();
                     return match g.filter(|c| c.versao == versao) {
                         Some(c) => Ok(c.pagina(desde)),
                         None => Err(erro(codigos::CONFLITO, "a coleção do PC mudou; recomece a lista")),
@@ -905,7 +906,7 @@ impl Hub for HubMotor {
                 for (k, x) in m.catalogo_vivo(a, &c).as_object().into_iter().flatten() {
                     v[k] = x.clone();
                 }
-                *self.catalogo.lock().unwrap() = Some(c);
+                *self.catalogo.trava() = Some(c);
                 Ok(v)
             }
             Operacao::Capas { hashes } => Ok(m.capas_do_catalogo(&hashes)),
@@ -945,7 +946,7 @@ impl Hub for HubMotor {
     }
 
     fn arquivo(&self, a: &Aparelho, hash: &str) -> Option<(PathBuf, u64)> {
-        let g = self.servidos.lock().unwrap();
+        let g = self.servidos.trava();
         let (p, t) = g.get(&a.id)?.get(hash)?.clone();
         // ainda é o mesmo arquivo?
         (std::fs::metadata(&p).ok()?.len() == t).then_some((p, t))

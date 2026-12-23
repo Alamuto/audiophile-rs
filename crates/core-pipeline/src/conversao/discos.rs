@@ -13,6 +13,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 use crate::arquivos::MARCA_PARCIAL;
+use core_model::trava::Trava as _;
 
 const PEDACO: usize = 8 * 1024 * 1024;
 /// Arquivo maior que isto não é pré-lido (não cabe com folga no cache).
@@ -40,11 +41,11 @@ fn cache() -> &'static Mutex<HashMap<String, Option<bool>>> {
 pub fn e_hd(p: &Path) -> Option<bool> {
     let abs = std::path::absolute(p).ok()?;
     let u = unidade(&abs)?;
-    if let Some(v) = cache().lock().unwrap().get(&u) {
+    if let Some(v) = cache().trava().get(&u) {
         return *v;
     }
     let v = consultar(&u);
-    cache().lock().unwrap().insert(u, v);
+    cache().trava().insert(u, v);
     v
 }
 
@@ -111,7 +112,7 @@ pub fn pre_ler(origem: &Path, cancelar: &AtomicBool) -> bool {
     if std::fs::metadata(origem).map(|m| m.len()).unwrap_or(u64::MAX) > PRE_LEITURA_MAX {
         return false;
     }
-    let _vez = fila_de_leitura().lock().unwrap_or_else(|e| e.into_inner());
+    let _vez = fila_de_leitura().trava();
     let Ok(mut f) = std::fs::File::open(origem) else {
         return false;
     };

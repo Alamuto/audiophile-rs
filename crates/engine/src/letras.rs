@@ -13,6 +13,7 @@ use std::time::Duration;
 
 use core_meta::http::ErroRede;
 use core_meta::letras::{Origem, interpretar};
+use core_model::trava::Trava as _;
 use core_store::servicos::{FaixaSemLetra, LetraGuardada};
 use tracing::{debug, info};
 
@@ -235,7 +236,7 @@ impl Motor {
                     espera = (espera * 2).min(Duration::from_secs(600));
                 }
                 Err(e) => {
-                    *p.parou.lock().unwrap_or_else(|e| e.into_inner()) = Some(e.to_string());
+                    *p.parou.trava() = Some(e.to_string());
                     break;
                 }
             }

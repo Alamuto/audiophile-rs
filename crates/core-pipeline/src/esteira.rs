@@ -11,6 +11,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use serde_json::{Value, json};
 
 use crate::arquivos::{self, audio_em, dentro_de, mesmo_lugar};
@@ -189,14 +190,14 @@ pub struct Controle {
 impl Controle {
     /// Interrompe o passo em andamento se for deste pedido.
     pub fn cancelar(&self, id: &str) {
-        if self.atual.lock().unwrap().as_deref() == Some(id) {
+        if self.atual.trava().as_deref() == Some(id) {
             self.cancelar.store(true, Ordering::Relaxed);
         }
     }
 
     /// Pedido sendo trabalhado agora.
     pub fn atual(&self) -> Option<String> {
-        self.atual.lock().unwrap().clone()
+        self.atual.trava().clone()
     }
 
     /// Pede para tudo parar (o app está fechando).
@@ -581,7 +582,7 @@ impl Esteira {
 
     /// Leva o pedido adiante até parar. Erros inesperados viram o estado Erro, nunca derrubam a esteira.
     pub fn andar(&mut self, id: &str) {
-        *self.controle.atual.lock().unwrap() = Some(id.to_owned());
+        *self.controle.atual.trava() = Some(id.to_owned());
         self.controle.cancelar.store(false, Ordering::Relaxed);
         if let Err(e) = self.andar_dentro(id) {
             match e {
@@ -592,7 +593,7 @@ impl Esteira {
                 }
             }
         }
-        *self.controle.atual.lock().unwrap() = None;
+        *self.controle.atual.trava() = None;
     }
 
     fn andar_dentro(&mut self, id: &str) -> Res<()> {

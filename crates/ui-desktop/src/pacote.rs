@@ -16,6 +16,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{OnceLock, RwLock};
 use std::time::SystemTime;
 
+use core_model::trava::{Trava as _, TravaDeLeitura as _};
+
 static DIR: RwLock<Option<PathBuf>> = RwLock::new(None);
 static AVISOS: OnceLock<std::sync::Mutex<Vec<String>>> = OnceLock::new();
 /// Sobe a cada troca de pacote: entra no caminho dos ícones para o GPUI não reaproveitar o SVG velho.
@@ -34,14 +36,12 @@ pub fn definir(dir: Option<PathBuf>) {
         }
         ok
     });
-    if let Ok(mut g) = DIR.write() {
-        *g = dir;
-    }
+    *DIR.mudar() = dir;
     GERACAO.fetch_add(1, Ordering::Relaxed);
 }
 
 pub fn dir() -> Option<PathBuf> {
-    DIR.read().ok().and_then(|d| d.clone())
+    DIR.ler().clone()
 }
 
 pub fn geracao() -> u32 {
@@ -316,18 +316,12 @@ pub fn arquivo(relativo: &str) -> Option<PathBuf> {
 }
 
 pub fn avisar(texto: String) {
-    if let Ok(mut v) = AVISOS.get_or_init(Default::default).lock() {
-        v.push(texto);
-    }
+    AVISOS.get_or_init(Default::default).trava().push(texto);
 }
 
 /// Os avisos acumulados (lidos uma vez, ao abrir a janela).
 pub fn avisos() -> Vec<String> {
-    AVISOS
-        .get_or_init(Default::default)
-        .lock()
-        .map(|mut v| std::mem::take(&mut *v))
-        .unwrap_or_default()
+    std::mem::take(&mut *AVISOS.get_or_init(Default::default).trava())
 }
 
 /// Mistura `sobre` em `base`, tabela por tabela: o pacote só precisa das chaves que muda.

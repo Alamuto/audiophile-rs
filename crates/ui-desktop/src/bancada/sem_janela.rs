@@ -12,6 +12,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use gpui_kit::{AnyWindowHandle, AppContext, Entity, HeadlessAppContext, WindowHandle, px, size};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -89,12 +90,12 @@ pub static MUDO: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::
 pub(super) static FASE: Mutex<&'static str> = Mutex::new("");
 
 pub(super) fn fase(f: &'static str) {
-    *FASE.lock().unwrap_or_else(|p| p.into_inner()) = f;
+    *FASE.trava() = f;
 }
 pub(super) static ERROS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 pub(super) fn escrever(v: serde_json::Value) {
-    if let Some(f) = SAIDA.lock().unwrap_or_else(|p| p.into_inner()).as_mut() {
+    if let Some(f) = SAIDA.trava().as_mut() {
         let _ = writeln!(f, "{v}");
         let _ = f.flush();
     }
@@ -129,7 +130,7 @@ impl<S: tracing::Subscriber> tracing_subscriber::Layer<S> for Coletor {
         }
         let mut m = Msg(String::new());
         ev.record(&mut m);
-        let mut e = ERROS.lock().unwrap_or_else(|p| p.into_inner());
+        let mut e = ERROS.trava();
         if e.len() < 50 {
             e.push(format!("{} {}: {}", ev.metadata().level(), ev.metadata().target(), m.0));
         }
@@ -372,7 +373,7 @@ pub(super) fn medir(b: &mut Bancada) -> serde_json::Value {
 }
 
 pub(super) fn linha(b: &mut Bancada, p: &Pedido, caso: &str, extra: serde_json::Value, arv: &Arvore) {
-    let erros: Vec<String> = std::mem::take(&mut *ERROS.lock().unwrap_or_else(|p| p.into_inner()));
+    let erros: Vec<String> = std::mem::take(&mut *ERROS.trava());
     let mut v = json!({
         "cenario": p.cenario.nome, "caso": caso, "medidas": medir(b),
         "elementos": arv.elementos.len(), "acionaveis": arv.acionaveis().count(),
@@ -443,7 +444,7 @@ pub fn rodar(arquivo: &str) -> i32 {
         };
     }
     match std::fs::OpenOptions::new().create(true).append(true).open(&p.saida) {
-        Ok(f) => *SAIDA.lock().unwrap_or_else(|p| p.into_inner()) = Some(f),
+        Ok(f) => *SAIDA.trava() = Some(f),
         Err(e) => {
             eprintln!("saida {}: {e}", p.saida.display());
             return 2;
@@ -455,7 +456,7 @@ pub fn rodar(arquivo: &str) -> i32 {
     }
     let cenario = p.cenario.nome.clone();
     std::panic::set_hook(Box::new(move |info| {
-        let caso = CASO.lock().map(|c| c.clone()).unwrap_or_default();
+        let caso = CASO.trava().clone();
         let onde = info
             .location()
             .map(|l| format!("{}:{}", l.file(), l.line()))
@@ -481,8 +482,8 @@ pub fn rodar(arquivo: &str) -> i32 {
         loop {
             std::thread::sleep(Duration::from_secs(1));
             if agora_s().saturating_sub(PROGRESSO.load(Ordering::Relaxed)) > limite {
-                let caso = CASO.lock().map(|c| c.clone()).unwrap_or_default();
-                let f = *FASE.lock().unwrap_or_else(|p| p.into_inner());
+                let caso = CASO.trava().clone();
+                let f = *FASE.trava();
                 escrever(json!({"cenario": cenario, "caso": caso,
                                 "travou": format!("{limite} s sem um quadro (preso em: {f})"),
                                 "pilha": pilha_de(principal)}));

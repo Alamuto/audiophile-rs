@@ -7,6 +7,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use engine::verificacoes::agenda::Agenda;
 use engine::verificacoes::metadados::CampoV;
 use engine::verificacoes::{Estado, Parte, Progresso, Tipo};
@@ -170,7 +171,7 @@ impl Casca {
     }
 
     fn verificacoes_fim(&mut self, p: &Progresso) {
-        let r = p.resumo.lock().map(|g| g.clone()).unwrap_or(None).unwrap_or_default();
+        let r = p.resumo.trava().clone().unwrap_or_default();
         let achados = r.versoes + r.metadados + r.letras;
         let texto = if r.cancelada {
             trf!("Verificação cancelada: {n} resultado(s)", n = achados)

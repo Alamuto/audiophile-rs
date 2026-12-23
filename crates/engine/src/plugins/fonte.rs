@@ -9,6 +9,7 @@ use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
 
 use core_meta::links::{self, DoLink, FaixaDoLink, ListaDoLink};
+use core_model::trava::{Espera as _, Trava as _};
 use core_pipeline::arquivos::{self, limpar_nome};
 use core_pipeline::esteira::{Andamento, Direta, Encomenda, Faltou, e_link};
 use core_pipeline::texto::tokens;
@@ -105,7 +106,7 @@ struct Mesa {
 impl Mesa {
     /// Conta como vai, se ainda interessa a alguém.
     fn contar(&self, pedido: &str, eu: &Arc<AtomicBool>, a: Andamento) -> bool {
-        let mut t = self.trabalhos.lock().unwrap();
+        let mut t = self.trabalhos.trava();
         match t.get_mut(pedido).filter(|t| Arc::ptr_eq(&t.cancelar, eu)) {
             Some(t) => {
                 t.andamento = a;
@@ -117,12 +118,12 @@ impl Mesa {
 
     /// Espera uma vaga; `None`: cancelaram antes.
     fn entrar(&self, limite: usize, cancelar: &AtomicBool) -> Option<Vaga<'_>> {
-        let mut n = self.vagas.lock().unwrap();
+        let mut n = self.vagas.trava();
         while *n >= limite.max(1) {
             if cancelar.load(Ordering::Relaxed) {
                 return None;
             }
-            n = self.vagou.wait_timeout(n, Duration::from_millis(500)).unwrap().0;
+            n = self.vagou.esperar_ate(n, Duration::from_millis(500));
         }
         *n += 1;
         Some(Vaga(self))
@@ -133,7 +134,7 @@ struct Vaga<'a>(&'a Mesa);
 
 impl Drop for Vaga<'_> {
     fn drop(&mut self) {
-        *self.0.vagas.lock().unwrap() -= 1;
+        *self.0.vagas.trava() -= 1;
         self.0.vagou.notify_one();
     }
 }
@@ -498,7 +499,7 @@ impl Direta for Fonte {
             return false;
         }
         let cancelar = Arc::new(AtomicBool::new(false));
-        let velho = self.mesa.trabalhos.lock().unwrap().insert(
+        let velho = self.mesa.trabalhos.trava().insert(
             e.pedido.clone(),
             Trabalho {
                 andamento: Andamento::Procurando,
@@ -536,16 +537,11 @@ impl Direta for Fonte {
     }
 
     fn ver(&self, pedido: &str) -> Option<Andamento> {
-        self.mesa
-            .trabalhos
-            .lock()
-            .unwrap()
-            .get(pedido)
-            .map(|t| t.andamento.clone())
+        self.mesa.trabalhos.trava().get(pedido).map(|t| t.andamento.clone())
     }
 
     fn cancelar(&self, pedido: &str) {
-        if let Some(t) = self.mesa.trabalhos.lock().unwrap().remove(pedido) {
+        if let Some(t) = self.mesa.trabalhos.trava().remove(pedido) {
             t.cancelar.store(true, Ordering::Relaxed);
         }
     }

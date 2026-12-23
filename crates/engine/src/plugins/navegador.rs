@@ -10,6 +10,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Condvar, Mutex};
 use std::time::{Duration, Instant};
 
+use core_model::trava::{Espera as _, Trava as _};
 use serde::{Deserialize, Serialize};
 
 use super::ficha::{caminho_seguro, id_valido, plataforma};
@@ -159,7 +160,7 @@ struct Vez(PathBuf);
 impl Vez {
     fn esperar(raiz: &Path, limite: usize, prazo: Duration, cancelar: &AtomicBool) -> Result<Self, ErroRodar> {
         let ate = Instant::now() + prazo;
-        let mut m = EM_USO.lock().unwrap();
+        let mut m = EM_USO.trava();
         while m.get(raiz).is_some_and(|n| *n >= limite.max(1)) {
             if cancelar.load(Ordering::Relaxed) {
                 return Err(ErroRodar::Cancelado);
@@ -169,7 +170,7 @@ impl Vez {
                     i18n::tr!("o navegador dos plugins estava ocupado com outro pedido").to_owned(),
                 ));
             }
-            m = VAGOU.wait_timeout(m, Duration::from_millis(200)).unwrap().0;
+            m = VAGOU.esperar_ate(m, Duration::from_millis(200));
         }
         *m.entry(raiz.to_owned()).or_default() += 1;
         Ok(Vez(raiz.to_owned()))
@@ -178,7 +179,7 @@ impl Vez {
 
 impl Drop for Vez {
     fn drop(&mut self) {
-        let mut m = EM_USO.lock().unwrap();
+        let mut m = EM_USO.trava();
         if let Some(n) = m.get_mut(&self.0) {
             *n -= 1;
         }
@@ -540,7 +541,7 @@ impl Plugins {
     }
 
     fn navegador_livre(&self) -> Result<(), ErroPlugin> {
-        if EM_USO.lock().unwrap().get(&self.raiz).is_some_and(|n| *n > 0) {
+        if EM_USO.trava().get(&self.raiz).is_some_and(|n| *n > 0) {
             return Err(pacote(i18n::tr!(
                 "um plugin está usando o navegador agora; tente quando ele terminar"
             )));

@@ -5,6 +5,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use crate::dsp::{Ruido, para_inteiros};
+use core_model::trava::Trava as _;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TipoAmostra {
@@ -273,7 +274,7 @@ impl Abridor for AbridorNulo {
     }
 
     fn abrir(&self, _p: &Pedido, f: FormatoSaida) -> Result<Box<dyn Saida>, ErroSaida> {
-        self.captura.lock().unwrap().aberturas.push(f);
+        self.captura.trava().aberturas.push(f);
         Ok(Box::new(SaidaNula {
             f,
             tempo_real: self.tempo_real,
@@ -308,7 +309,7 @@ impl Saida for SaidaNula {
     }
 
     fn escrever(&mut self, amostras: &[f32], dither: bool) -> Result<(), ErroSaida> {
-        let mut c = self.captura.lock().unwrap();
+        let mut c = self.captura.trava();
         c.f32.extend_from_slice(amostras);
         if let TipoAmostra::Int { bits, .. } = self.f.amostra {
             para_inteiros(

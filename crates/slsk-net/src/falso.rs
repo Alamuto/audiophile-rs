@@ -9,6 +9,7 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use std::net::{Ipv4Addr, SocketAddr};
 use std::sync::{Arc, Mutex, MutexGuard};
 
+use core_model::trava::Trava as _;
 use slsk_proto::pares::distribuida::{self, Distribuida};
 use slsk_proto::servidor::envio::Envio;
 use slsk_proto::servidor::recebe::{self, Recebe};
@@ -117,7 +118,7 @@ impl ServidorFalso {
     }
 
     fn e(&self) -> MutexGuard<'_, Estado> {
-        self.estado.lock().unwrap_or_else(|p| p.into_inner())
+        self.estado.trava()
     }
 
     /// Cadastra uma conta com senha (para testar senha errada).
@@ -200,7 +201,7 @@ impl ServidorFalso {
         let ip = conexao::ipv4(a);
         let (tx, mut rx) = mpsc::unbounded_channel::<Aviso>();
         let id = {
-            let mut e = estado.lock().unwrap_or_else(|p| p.into_inner());
+            let mut e = estado.trava();
             e.conn += 1;
             e.conn
         };
@@ -209,7 +210,7 @@ impl ServidorFalso {
         tokio::spawn(async move {
             let mut pendente = Some((saida, leitor));
             while let Some(a) = rx.recv().await {
-                let mut e = estado.lock().unwrap_or_else(|p| p.into_inner());
+                let mut e = estado.trava();
                 match a {
                     Aviso::Quadro { codigo, corpo, .. } => {
                         let Ok(m) = Envio::decodificar(codigo, &corpo) else {

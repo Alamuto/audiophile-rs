@@ -8,6 +8,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
 use core_library::colecao::Colecao;
+use core_model::trava::Trava as _;
 use core_pipeline::conversao::discos::e_hd;
 use core_pipeline::conversao::manifesto::{Assinatura, Manifesto, assinatura};
 use core_pipeline::conversao::{formatos, plano};
@@ -167,13 +168,13 @@ impl Etiquetas {
                             break;
                         };
                         let e = etiqueta(p, *a);
-                        novas.lock().unwrap().push((k.clone(), e));
+                        novas.trava().push((k.clone(), e));
                         avisar(feitos.fetch_add(1, Ordering::Relaxed) + 1, velhas.len());
                     }
                 });
             }
         });
-        self.lidas.extend(novas.into_inner().unwrap());
+        self.lidas.extend(novas.destravado());
         self.mudou = true;
     }
 

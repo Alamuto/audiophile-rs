@@ -43,6 +43,7 @@ use std::time::Duration;
 use core_library::observar::{self, Observador};
 use core_library::varredura::{self, Fase, Opcoes, Relatorio};
 use core_model::Event;
+use core_model::trava::Trava as _;
 use core_store::Banco;
 use tokio::sync::broadcast;
 use tracing::{info, warn};
@@ -159,6 +160,8 @@ struct Interno {
     esteira: Mutex<Option<esteira::Ligada>>,
     espelho: Mutex<rede::Espelho>,
     curadoria: Mutex<curadoria::Estado>,
+    /// À parte da `curadoria`: fica preso a rodada inteira, movendo arquivos, e a tela lê a outra a cada quadro.
+    propagador: Mutex<Option<core_pipeline::curadoria::remocao::Propagador>>,
     /// O servidor dos aparelhos (R5), se ligado.
     remoto: Mutex<Option<Arc<remoto::Remoto>>>,
     /// A rede do servidor dos aparelhos: `Internet` no app; a bancada usa `Loopback` (docs/TESTES.md).
@@ -200,15 +203,14 @@ impl Motor {
     pub fn catalogo(&self) -> Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync> {
         self.0
             .catalogo
-            .lock()
-            .unwrap()
+            .trava()
             .clone()
             .unwrap_or_else(|| Arc::new(core_pipeline::busca::faltando::MusicBrainz))
     }
 
     /// Troca o catálogo (o ensaio usa um falso, sem internet).
     pub fn usar_catalogo(&self, c: Arc<dyn core_pipeline::busca::faltando::Catalogo + Send + Sync>) {
-        *self.0.catalogo.lock().unwrap() = Some(c);
+        *self.0.catalogo.trava() = Some(c);
     }
 
     pub fn abrir(locais: Locais) -> Res<Self> {
@@ -238,6 +240,7 @@ impl Motor {
             esteira: Mutex::new(None),
             espelho: Mutex::new(rede::Espelho::default()),
             curadoria: Mutex::new(curadoria::Estado::default()),
+            propagador: Mutex::new(None),
             remoto: Mutex::new(None),
             tocando: Mutex::new(None),
             streaming: streaming::Estado::default(),
@@ -258,12 +261,12 @@ impl Motor {
     /// A configuração de agora, compartilhada: ler não copia nada (eram ~110 alocações por chamada, várias por
     /// quadro). Quem guarda o retorno fica com a foto daquele instante.
     pub fn config(&self) -> Arc<Config> {
-        self.0.config.lock().unwrap().clone()
+        self.0.config.trava().clone()
     }
 
     /// Muda a configuração e grava o arquivo.
     pub fn mudar_config(&self, f: impl FnOnce(&mut Config)) -> Res<()> {
-        let mut c = self.0.config.lock().unwrap();
+        let mut c = self.0.config.trava();
         let mut nova = Config::clone(&c);
         f(&mut nova);
         nova.gravar(&self.0.locais.config)?;
@@ -281,8 +284,10 @@ impl Motor {
         let _ = self.0.eventos.send(e);
     }
 
+    /// Uma gravação que um pânico cortou no meio é desfeita pelo SQLite (a transação não fechou): dá para seguir.
+    #[track_caller]
     fn banco(&self) -> MutexGuard<'_, Banco> {
-        self.0.banco.lock().unwrap()
+        self.0.banco.trava()
     }
 
     /// Acesso de leitura ao banco, para consultas que o motor ainda não embrulha.
@@ -403,11 +408,7 @@ impl Motor {
     /// Revê todas as pastas da coleção. Bloqueia; chame de uma thread de trabalho.
     pub fn indexar(&self) -> Res<Vec<(PathBuf, Relatorio)>> {
         let op = self.opcoes();
-        let _so_uma = self
-            .0
-            .varrendo
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _so_uma = self.0.varrendo.trava();
         let mut b = self.banco_da_varredura()?;
         let mut res = Vec::new();
         for (id, raiz) in self.acertar_pastas(&mut b)? {
@@ -421,11 +422,7 @@ impl Motor {
     /// retorno.
     pub fn observar(&self) -> Res<Observador> {
         let raizes = {
-            let _so_uma = self
-                .0
-                .varrendo
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let _so_uma = self.0.varrendo.trava();
             self.acertar_pastas(&mut self.banco_da_varredura()?)?
         };
         let caminhos: Vec<PathBuf> = raizes.iter().map(|(_, p)| p.clone()).filter(|p| p.is_dir()).collect();
@@ -436,7 +433,7 @@ impl Motor {
             calma,
             move |pastas| {
                 let op = eu.opcoes();
-                let _so_uma = eu.0.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                let _so_uma = eu.0.varrendo.trava();
                 let mut b = match eu.banco_da_varredura() {
                     Ok(b) => b,
                     Err(e) => {
@@ -563,27 +560,27 @@ impl Motor {
     /// Conta algo aos serviços (sem efeito se não foram ligados).
     pub fn sinal(&self, s: servicos::Sinal) {
         if let Some(tx) = self.0.sinais.get() {
-            let _ = tx.lock().unwrap().send(s);
+            let _ = tx.trava().send(s);
         }
     }
 
     /// Pede um download com prioridade (a faixa tocando, o artista aberto).
     pub fn pedir(&self, p: fundo::Pedido) {
         if let Some(tx) = self.0.pedidos.get() {
-            let _ = tx.lock().unwrap().send(p);
+            let _ = tx.trava().send(p);
         }
     }
 
     pub fn painel(&self) -> servicos::PainelServicos {
-        self.0.painel.lock().unwrap().clone()
+        self.0.painel.trava().clone()
     }
 
     pub(crate) fn mudar_painel(&self, f: impl FnOnce(&mut servicos::PainelServicos)) {
-        f(&mut self.0.painel.lock().unwrap());
+        f(&mut self.0.painel.trava());
     }
 
     pub fn credenciais(&self) -> credenciais::Credenciais {
-        let mut c = self.0.credenciais.lock().unwrap();
+        let mut c = self.0.credenciais.trava();
         if c.is_none() {
             *c = self.0.locais.cofre().ler().ok();
         }
@@ -592,7 +589,7 @@ impl Motor {
 
     /// Muda e grava as credenciais; os serviços releem. Se o arquivo não abrir, nada muda.
     pub fn mudar_credenciais(&self, f: impl FnOnce(&mut credenciais::Credenciais)) -> Res<()> {
-        let mut c = self.0.credenciais.lock().unwrap();
+        let mut c = self.0.credenciais.trava();
         *c = Some(self.0.locais.cofre().mudar(f)?);
         Ok(())
     }
@@ -920,6 +917,36 @@ mod tests {
 
         let zip = diagnostico::gerar(&m, &base.join("diag.zip")).unwrap();
         assert!(std::fs::metadata(zip).unwrap().len() > 100);
+        drop(m);
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// Um pânico com o banco na mão derrubava tudo que viesse depois.
+    #[test]
+    fn panico_com_o_banco_na_mao_nao_derruba_o_motor() {
+        let base = std::env::temp_dir().join(format!("engine-trava-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let m = Motor::abrir(Locais::em(&base)).unwrap();
+        m.com_banco(|b| b.criar_playlist("antes", None, "")).unwrap();
+        let m2 = m.clone();
+        let r = std::thread::spawn(move || m2.com_banco(|_| -> core_store::Res<()> { panic!("com o banco na mão") }));
+        assert!(r.join().is_err());
+        assert_eq!(m.com_banco(|b| b.playlists()).unwrap().len(), 1);
+        m.com_banco(|b| b.criar_playlist("depois", None, "")).unwrap();
+        assert_eq!(m.com_banco(|b| b.playlists()).unwrap().len(), 2);
+
+        // e a configuração: quem a mudava caiu, a de antes fica
+        let (m2, taxa) = (m.clone(), m.config().biblioteca.calma_ms);
+        let r = std::thread::spawn(move || {
+            m2.mudar_config(|c| {
+                c.biblioteca.calma_ms += 1;
+                panic!("no meio da mudança");
+            })
+        });
+        assert!(r.join().is_err());
+        assert_eq!(m.config().biblioteca.calma_ms, taxa);
+        m.mudar_config(|c| c.biblioteca.calma_ms += 2).unwrap();
+        assert_eq!(m.config().biblioteca.calma_ms, taxa + 2);
         drop(m);
         let _ = std::fs::remove_dir_all(&base);
     }

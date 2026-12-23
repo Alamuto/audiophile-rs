@@ -5,11 +5,12 @@
 mod auxio;
 pub(crate) mod pc;
 pub use auxio::{ConfigAuxio, ImportacaoAuxio, ItemImportado};
+use core_model::trava::Trava as _;
 pub use pc::{FaixaDoPcInfo, LeituraDoPc, SituacaoDoPc};
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, MutexGuard};
 
 use core_library::colecao::{Colecao, TipoArtista};
 use core_library::{capas, varredura};
@@ -408,8 +409,18 @@ fn guardada_em_info(g: &core_store::servicos::LetraGuardada) -> Option<LetraInfo
 }
 
 impl Biblioteca {
+    /// O banco. Depois de um pânico com ele na mão, abre de novo o arquivo de sempre: desfazer a importação do Auxio
+    /// põe outro no lugar por um instante, e seguir com aquele perderia tudo que fosse gravado.
+    #[track_caller]
+    fn banco(&self) -> MutexGuard<'_, Banco> {
+        self.banco.trava_refeita(|b| match Banco::abrir(&self.arquivo_banco) {
+            Ok(novo) => *b = novo,
+            Err(e) => tracing::error!("o banco não reabriu depois de uma falha: {e}"),
+        })
+    }
+
     fn tipo_artista(&self) -> TipoArtista {
-        if self.config.lock().map(|c| c.colaboradores).unwrap_or(false) {
+        if self.config.trava().colaboradores {
             TipoArtista::Todos
         } else {
             TipoArtista::Album
@@ -417,11 +428,11 @@ impl Biblioteca {
     }
 
     fn montar(&self) -> Result<Arc<Montada>, ErroBiblioteca> {
-        if let Some(c) = self.colecao.lock().unwrap().clone() {
+        if let Some(c) = self.colecao.trava().clone() {
             return Ok(c);
         }
         let (linhas, raizes, pares) = {
-            let b = self.banco.lock().unwrap();
+            let b = self.banco();
             let linhas = b.linhas_colecao().map_err(falhou)?;
             let raizes: Vec<String> = b
                 .pastas()
@@ -432,7 +443,7 @@ impl Biblioteca {
                 .collect();
             (linhas, raizes, b.remoto_locais().map_err(falhou)?)
         };
-        let cfg = self.config.lock().unwrap().clone();
+        let cfg = self.config.trava().clone();
         // o arquivo que é o par de uma faixa do PC não aparece: quem aparece é a faixa, com ele dentro
         let mut capas_daqui: HashMap<String, String> = HashMap::new();
         let mut linhas: Vec<_> = linhas
@@ -467,7 +478,7 @@ impl Biblioteca {
             cfg.separadores.iter().map(String::as_str).collect()
         };
         let c = Arc::new(Montada::nova(Colecao::montar(linhas, &seps, &[], &raizes), locais));
-        *self.colecao.lock().unwrap() = Some(c.clone());
+        *self.colecao.trava() = Some(c.clone());
         Ok(c)
     }
 
@@ -487,7 +498,7 @@ impl Biblioteca {
         for (nome, faixas) in listas {
             let faixas = self.canonicos(faixas);
             let chave = nome.to_lowercase();
-            let mut b = self.banco.lock().unwrap();
+            let mut b = self.banco();
             let existente = b
                 .playlists()
                 .map_err(falhou)?
@@ -523,7 +534,7 @@ impl Biblioteca {
     }
 
     fn sujar(&self) {
-        *self.colecao.lock().unwrap() = None;
+        *self.colecao.trava() = None;
     }
 }
 
@@ -538,7 +549,7 @@ impl Biblioteca {
         ouvinte: Arc<dyn OuvinteVarredura>,
     ) -> Result<ResumoVarredura, ErroBiblioteca> {
         let t0 = std::time::Instant::now();
-        let _so_uma = self.varrendo.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _so_uma = self.varrendo.trava();
         let mut b = Banco::abrir(&self.arquivo_banco).map_err(falhou)?;
         // acerta a lista de pastas com o banco
         for p in b.pastas().map_err(falhou)? {
@@ -591,8 +602,8 @@ impl Biblioteca {
     /// A pasta da sincronização mudou de lugar: o banco passa a apontar para lá (contagens, notas,
     /// histórico e playlists continuam). Devolve quantas faixas mudaram.
     pub fn mover_pasta(&self, antiga: String, nova: String) -> Result<u32, ErroBiblioteca> {
-        let n = self.banco.lock().unwrap().mover_pasta(&antiga, &nova).map_err(falhou)?;
-        *self.colecao.lock().unwrap() = None;
+        let n = self.banco().mover_pasta(&antiga, &nova).map_err(falhou)?;
+        *self.colecao.trava() = None;
         Ok(n as u32)
     }
 
@@ -647,12 +658,7 @@ impl Biblioteca {
     pub fn albuns_alheios(&self, pasta: String) -> HashMap<String, u32> {
         let base = PathBuf::from(&pasta);
         let nossos = sync::recepcao::Indice::ler(&base);
-        let faixas = self
-            .banco
-            .lock()
-            .ok()
-            .and_then(|b| b.faixas_sob(&pasta).ok())
-            .unwrap_or_default();
+        let faixas = self.banco().faixas_sob(&pasta).unwrap_or_default();
         let raiz = pasta.trim_end_matches(['/', '\\']).replace('\\', "/");
         let mut v: HashMap<String, u32> = HashMap::new();
         for f in faixas {
@@ -678,10 +684,8 @@ impl Biblioteca {
     pub fn colecao(&self) -> Result<ColecaoInfo, ErroBiblioteca> {
         let c = self.montar()?;
         let fotos: HashMap<String, String> = self
-            .banco
-            .lock()
-            .ok()
-            .and_then(|b| b.remoto_fotos().ok())
+            .banco()
+            .remoto_fotos()
             .unwrap_or_default()
             .into_iter()
             .filter_map(|(nomes, hash)| {
@@ -823,9 +827,7 @@ impl Biblioteca {
     /// Os créditos das etiquetas de uma faixa (compositor, produtor...).
     pub fn creditos(&self, caminho: String) -> Vec<CreditoInfo> {
         let caminho = self.no_disco(&caminho).unwrap_or(caminho);
-        self.banco
-            .lock()
-            .unwrap()
+        self.banco()
             .creditos(&caminho)
             .unwrap_or_default()
             .into_iter()
@@ -895,7 +897,7 @@ impl Biblioteca {
         let c = self.montar()?;
         let f = c.faixas.iter().find(|f| f.caminho == caminho);
         let agora = agora_s();
-        let b = self.banco.lock().unwrap();
+        let b = self.banco();
         b.registrar_reproducao(&Reproducao {
             faixa_id: f.map(|f| f.id),
             caminho: caminho.clone(),
@@ -916,16 +918,15 @@ impl Biblioteca {
 
     /// A reprodução mais nova que veio do PC (0 sem nenhuma): de onde pedir as próximas.
     pub fn historico_pc_ultimo(&self) -> i64 {
-        self.banco.lock().ok().map_or(0, |b| {
-            // o PC 2.0 pula o que tocou aqui e diz até onde leu: um lote só com pulos não pode voltar sempre
-            let lido = b
-                .ajuste(LIDO_PC)
-                .ok()
-                .flatten()
-                .and_then(|v| v.parse().ok())
-                .unwrap_or(0);
-            b.historico_ultimo(ORIGEM_PC).unwrap_or(0).max(lido)
-        })
+        let b = self.banco();
+        // o PC 2.0 pula o que tocou aqui e diz até onde leu: um lote só com pulos não pode voltar sempre
+        let lido = b
+            .ajuste(LIDO_PC)
+            .ok()
+            .flatten()
+            .and_then(|v| v.parse().ok())
+            .unwrap_or(0);
+        b.historico_ultimo(ORIGEM_PC).unwrap_or(0).max(lido)
     }
 
     /// Junta ao histórico daqui as reproduções do PC (a resposta de `historico_pc`): as estatísticas do
@@ -946,7 +947,7 @@ impl Biblioteca {
             por_nome.entry((norma(f.titulo_ou_arquivo()), norma(art))).or_insert(i);
         }
         let ultimo = self.historico_pc_ultimo();
-        let b = self.banco.lock().unwrap();
+        let b = self.banco();
         let mut n = 0u32;
         for p in v["plays"].as_array().into_iter().flatten() {
             let quando = p["when"].as_i64().unwrap_or(0);
@@ -989,12 +990,7 @@ impl Biblioteca {
 
     /// As últimas faixas tocadas neste celular (caminhos, da mais recente), sem repetir.
     pub fn recentes(&self, limite: u32) -> Result<Vec<String>, ErroBiblioteca> {
-        let h = self
-            .banco
-            .lock()
-            .unwrap()
-            .historico(limite as usize * 8)
-            .map_err(falhou)?;
+        let h = self.banco().historico(limite as usize * 8).map_err(falhou)?;
         let mut v: Vec<String> = Vec::new();
         for r in h.into_iter().filter(|r| r.aparelho != ORIGEM_PC) {
             if !v.contains(&r.caminho) {
@@ -1009,7 +1005,7 @@ impl Biblioteca {
 
     /// R7.10: as últimas `limite` vezes que algo tocou, da mais nova (com repetidas).
     pub fn historico(&self, limite: u32) -> Result<Vec<Ouvida>, ErroBiblioteca> {
-        let h = self.banco.lock().unwrap().historico(limite as usize).map_err(falhou)?;
+        let h = self.banco().historico(limite as usize).map_err(falhou)?;
         Ok(h.into_iter()
             .map(|r| Ouvida {
                 caminho: r.caminho,
@@ -1024,7 +1020,7 @@ impl Biblioteca {
     pub fn amar(&self, caminhos: Vec<String>, amada: bool) -> Result<u32, ErroBiblioteca> {
         let caminhos = self.canonicos(caminhos);
         let n = {
-            let mut b = self.banco.lock().unwrap();
+            let mut b = self.banco();
             let n = b.definir_amada(&caminhos, amada).map_err(falhou)?;
             Self::anotar_amei(&b, &caminhos, amada)?;
             n
@@ -1035,8 +1031,8 @@ impl Biblioteca {
 
     /// Troca as configurações de biblioteca; a próxima `colecao()` já sai filtrada.
     pub fn configurar(&self, config: ConfigBiblioteca) {
-        let mudou = *self.config.lock().unwrap() != config;
-        *self.config.lock().unwrap() = config;
+        let mudou = *self.config.trava() != config;
+        *self.config.trava() = config;
         if mudou {
             self.sujar();
         }
@@ -1044,7 +1040,7 @@ impl Biblioteca {
 
     /// Ganho e formato de uma faixa, para o player.
     pub fn info_tocar(&self, caminho: String) -> Option<InfoTocar> {
-        let p = self.banco.lock().unwrap().para_tocar_caminho(&caminho).ok()??;
+        let p = self.banco().para_tocar_caminho(&caminho).ok()??;
         Some(InfoTocar {
             rg_faixa_ganho: p.rg_faixa_ganho,
             rg_faixa_pico: p.rg_faixa_pico,
@@ -1065,7 +1061,7 @@ impl Biblioteca {
         {
             return Some(letra_info(l, origem.nome()));
         }
-        let g = self.banco.lock().unwrap().letra_online(&caminho).ok()??;
+        let g = self.banco().letra_online(&caminho).ok()??;
         guardada_em_info(&g)
     }
 
@@ -1081,7 +1077,7 @@ impl Biblioteca {
         {
             return None;
         }
-        if let Ok(Some(g)) = self.banco.lock().unwrap().letra_online(&caminho)
+        if let Ok(Some(g)) = self.banco().letra_online(&caminho)
             && (g.achou || g.quando > agora_s() - DE_NOVO_S)
         {
             return guardada_em_info(&g);
@@ -1099,13 +1095,13 @@ impl Biblioteca {
             instrumental: achada.instrumental,
             quando: agora_s(),
         };
-        let _ = self.banco.lock().unwrap().gravar_letra_online(&caminho, &g);
+        let _ = self.banco().gravar_letra_online(&caminho, &g);
         guardada_em_info(&g)
     }
 
     /// As playlists comuns (as inteligentes ficam no PC), com as faixas.
     pub fn playlists(&self) -> Result<Vec<PlaylistInfo>, ErroBiblioteca> {
-        let b = self.banco.lock().unwrap();
+        let b = self.banco();
         let mut v = Vec::new();
         for p in b.playlists().map_err(falhou)? {
             if !p.regras.is_empty() {
@@ -1125,7 +1121,7 @@ impl Biblioteca {
 
     pub fn criar_playlist(&self, nome: String, caminhos: Vec<String>) -> Result<i64, ErroBiblioteca> {
         let caminhos = self.canonicos(caminhos);
-        let mut b = self.banco.lock().unwrap();
+        let mut b = self.banco();
         let id = b.criar_playlist(&nome, None, "").map_err(falhou)?;
         if !caminhos.is_empty() {
             b.definir_faixas_da_playlist(id, &caminhos).map_err(falhou)?;
@@ -1134,11 +1130,11 @@ impl Biblioteca {
     }
 
     pub fn renomear_playlist(&self, id: i64, nome: String) -> Result<(), ErroBiblioteca> {
-        self.banco.lock().unwrap().renomear_playlist(id, &nome).map_err(falhou)
+        self.banco().renomear_playlist(id, &nome).map_err(falhou)
     }
 
     pub fn apagar_playlist(&self, id: i64) -> Result<(), ErroBiblioteca> {
-        self.banco.lock().unwrap().apagar_playlist(id).map_err(falhou)
+        self.banco().apagar_playlist(id).map_err(falhou)
     }
 
     /// Acrescenta no fim; com `sem_repetir`, o que já está fica de fora. Devolve quantas entraram.
@@ -1150,9 +1146,7 @@ impl Biblioteca {
     ) -> Result<u32, ErroBiblioteca> {
         let caminhos = self.canonicos(caminhos);
         let n = self
-            .banco
-            .lock()
-            .unwrap()
+            .banco()
             .adicionar_a_playlist(id, &caminhos, sem_repetir)
             .map_err(falhou)?;
         Ok(n as u32)
@@ -1161,22 +1155,13 @@ impl Biblioteca {
     /// Reordenar ou tirar faixas: a lista nova inteira.
     pub fn definir_faixas_da_playlist(&self, id: i64, caminhos: Vec<String>) -> Result<(), ErroBiblioteca> {
         let caminhos = self.canonicos(caminhos);
-        self.banco
-            .lock()
-            .unwrap()
-            .definir_faixas_da_playlist(id, &caminhos)
-            .map_err(falhou)
+        self.banco().definir_faixas_da_playlist(id, &caminhos).map_err(falhou)
     }
 
     /// Estatísticas do que tocou desde `desde` (segundos Unix; 0 = sempre). `fuso_s` é o deslocamento
     /// da hora local (para "por hora" e para contar os dias).
     pub fn estatisticas(&self, desde: i64, fuso_s: i64, limite: u32) -> Result<Estatisticas, ErroBiblioteca> {
-        let h = self
-            .banco
-            .lock()
-            .unwrap()
-            .historico_para_contar(desde)
-            .map_err(falhou)?;
+        let h = self.banco().historico_para_contar(desde).map_err(falhou)?;
         let col = self.montar().ok();
         let faixas = col
             .iter()

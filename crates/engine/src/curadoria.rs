@@ -4,6 +4,7 @@
 
 use std::path::{Path, PathBuf};
 
+use core_model::trava::Trava as _;
 use core_pipeline::curadoria::{self, biblioteca, estatisticas, playlists, remocao};
 use serde::Serialize;
 use tracing::{info, warn};
@@ -16,7 +17,6 @@ pub const MAX_APAGAR: usize = 300;
 /// O que o motor lembra entre as rodadas.
 #[derive(Default)]
 pub struct Estado {
-    propagador: Option<remocao::Propagador>,
     ultima_limpeza: i64,
     /// A última rodada (para o diagnóstico e a tela).
     pub ultima: Option<Rodada>,
@@ -90,9 +90,14 @@ impl Motor {
         if let Some(prontos) = &prontos {
             if e.remocao_propagada || confirmar {
                 let rel = {
-                    let mut g = self.0.curadoria.lock().unwrap();
-                    let p = g.propagador.get_or_insert_with(remocao::Propagador::new);
-                    p.rodar(&colecao, prontos, &lixeira, confirmar, r.quando as f64)
+                    let mut g = self.0.propagador.trava();
+                    g.get_or_insert_with(remocao::Propagador::new).rodar(
+                        &colecao,
+                        prontos,
+                        &lixeira,
+                        confirmar,
+                        r.quando as f64,
+                    )
                 };
                 if rel.retidos > 0 {
                     self.avisar(core_model::Event::Notice {
@@ -163,7 +168,7 @@ impl Motor {
         }
         // limpeza das lixeiras, uma vez por dia
         let limpar = {
-            let mut g = self.0.curadoria.lock().unwrap();
+            let mut g = self.0.curadoria.trava();
             let sim = r.quando - g.ultima_limpeza >= 86_400;
             if sim {
                 g.ultima_limpeza = r.quando;
@@ -182,7 +187,7 @@ impl Motor {
         for err in r.erros.iter().take(5) {
             warn!("curadoria: {err}");
         }
-        self.0.curadoria.lock().unwrap().ultima = Some(r.clone());
+        self.0.curadoria.trava().ultima = Some(r.clone());
         Ok(r)
     }
 
@@ -237,10 +242,8 @@ impl Motor {
     /// sincronização saem dos aparelhos.
     pub(crate) fn tirar_dos_prontos(&self, faixas: &[PathBuf]) {
         self.0
-            .curadoria
-            .lock()
-            .unwrap()
             .propagador
+            .trava()
             .get_or_insert_with(remocao::Propagador::new)
             .autorizar(faixas);
         self.esteira(crate::esteira::Comando::Curar(false));
@@ -249,8 +252,9 @@ impl Motor {
     /// As faixas voltaram à coleção (desfazer): os Opus que já tinham saído dos prontos voltam também.
     pub(crate) fn devolver_aos_prontos(&self, faixas: &[PathBuf]) -> usize {
         let prontos = self.config().esteira.prontos.clone();
-        let mut g = self.0.curadoria.lock().unwrap();
-        g.propagador
+        self.0
+            .propagador
+            .trava()
             .get_or_insert_with(remocao::Propagador::new)
             .devolver(&prontos, faixas)
     }
@@ -285,18 +289,18 @@ impl Motor {
     /// (o Windows guarda o pedido por linha).
     pub(crate) fn manter_acordado(&self, ocupado: bool) -> bool {
         let ligado = ocupado && self.config().esteira.manter_acordado;
-        let mut g = self.0.curadoria.lock().unwrap();
+        let mut g = self.0.curadoria.trava();
         g.acordado.atualizar(ligado)
     }
 
     /// O "PC acordado" está pedido agora.
     pub fn acordado(&self) -> bool {
-        self.0.curadoria.lock().unwrap().acordado.ativo
+        self.0.curadoria.trava().acordado.ativo
     }
 
     /// A última rodada da curadoria.
     pub fn curadoria_ultima(&self) -> Option<Rodada> {
-        self.0.curadoria.lock().unwrap().ultima.clone()
+        self.0.curadoria.trava().ultima.clone()
     }
 }
 

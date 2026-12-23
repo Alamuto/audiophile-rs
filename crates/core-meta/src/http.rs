@@ -7,6 +7,7 @@
 use std::sync::{Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use serde_json::Value;
 
 /// Como o programa se apresenta aos serviços.
@@ -81,7 +82,7 @@ impl Ritmo {
 
     /// Espera a vez (dorme o necessário) e marca a requisição.
     pub fn esperar(&self) {
-        let mut u = self.ultima.lock().unwrap_or_else(|e| e.into_inner());
+        let mut u = self.ultima.trava();
         if let Some(t) = *u {
             let passou = t.elapsed();
             if passou < self.intervalo {

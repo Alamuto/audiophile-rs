@@ -10,6 +10,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
+use core_model::trava::Trava as _;
 use core_store::diretorios::DiretorioLembrado;
 use core_store::{Assinatura, Banco, Capa, Extra, Faixa};
 use rayon::prelude::*;
@@ -328,16 +329,13 @@ struct CacheCapas {
 
 impl CacheCapas {
     fn externa(&self, dir_capas: &Path, arquivo: &Path) -> Option<Capa> {
-        if let Some(c) = self.externas.lock().unwrap().get(arquivo) {
+        if let Some(c) = self.externas.trava().get(arquivo) {
             return c.clone();
         }
         let capa = std::fs::read(arquivo)
             .ok()
             .and_then(|b| capas::guardar(dir_capas, &b).ok());
-        self.externas
-            .lock()
-            .unwrap()
-            .insert(arquivo.to_path_buf(), capa.clone());
+        self.externas.trava().insert(arquivo.to_path_buf(), capa.clone());
         capa
     }
 }

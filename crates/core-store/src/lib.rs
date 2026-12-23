@@ -8,6 +8,7 @@ use std::path::Path;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use rusqlite::{Connection, OptionalExtension, Transaction, TransactionBehavior, params};
 
 pub mod aparelhos;
@@ -340,7 +341,7 @@ impl Banco {
         }
         // uma abertura por vez neste processo: a troca para WAL, a cópia e a migração não podem se cruzar
         static ABRINDO: Mutex<()> = Mutex::new(());
-        let _vez = ABRINDO.lock().unwrap_or_else(|e| e.into_inner());
+        let _vez = ABRINDO.trava();
         let conn = Connection::open(caminho)?;
         conn.busy_timeout(Duration::from_secs(5))?;
         let atual: u32 = conn.pragma_query_value(None, "user_version", |r| r.get(0))?;
@@ -1795,5 +1796,23 @@ mod testes {
             ["cue"]
         );
         assert_eq!(b.extras_de(r"D:\m\ab").unwrap().len(), 1);
+    }
+
+    /// Quem recupera o banco depois de um pânico conta com isto: a gravação cortada no meio não fica.
+    #[test]
+    fn panico_no_meio_de_uma_gravacao_a_desfaz() {
+        use core_model::trava::Trava as _;
+        let m = std::sync::Arc::new(std::sync::Mutex::new(banco_com_tres().0));
+        let m2 = m.clone();
+        let r = std::thread::spawn(move || {
+            let mut b = m2.lock().unwrap();
+            let tx = b.conn.transaction().unwrap();
+            tx.execute("DELETE FROM faixas", []).unwrap();
+            panic!("no meio da gravação");
+        });
+        assert!(r.join().is_err());
+        let mut b = m.trava();
+        assert_eq!(b.linhas_colecao().unwrap().len(), 3);
+        assert_eq!(b.definir_amada(&["D:\\m\\a\\01.flac".into()], true).unwrap(), 1);
     }
 }

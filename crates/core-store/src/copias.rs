@@ -9,6 +9,7 @@
 
 use std::path::{Path, PathBuf};
 
+use core_model::trava::Trava as _;
 use rusqlite::{Connection, OpenFlags};
 
 use crate::{Erro, Res, agora_s};
@@ -105,7 +106,7 @@ static ABERTOS: std::sync::Mutex<Vec<PathBuf>> = std::sync::Mutex::new(Vec::new(
 
 /// `true` uma vez por banco em cada processo.
 pub(crate) fn primeira_abertura(banco: &Path) -> bool {
-    let mut v = ABERTOS.lock().unwrap_or_else(|e| e.into_inner());
+    let mut v = ABERTOS.trava();
     if v.iter().any(|p| p == banco) {
         return false;
     }

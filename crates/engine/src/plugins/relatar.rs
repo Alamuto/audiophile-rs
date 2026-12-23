@@ -9,6 +9,7 @@ use std::sync::Mutex;
 
 use super::rodar::ErroRodar;
 use super::{Efeito, Ficha, Plugins, Situacao};
+use core_model::trava::Trava as _;
 
 /// Mais plugins que isto viram uma contagem.
 const MAX: usize = 30;
@@ -115,7 +116,7 @@ impl Plugins {
         if matches!(erro, Some(ErroRodar::Cancelado | ErroRodar::OutroSite)) {
             return;
         }
-        let mut u = ULTIMAS.lock().unwrap_or_else(|p| p.into_inner());
+        let mut u = ULTIMAS.trava();
         for quem in [Some(f.id.clone())].into_iter().chain(f.navegador.then_some(None)) {
             let x = u.entry((self.raiz.clone(), quem)).or_default();
             x.funcionou = erro.is_none();
@@ -126,7 +127,7 @@ impl Plugins {
     }
 
     pub(super) fn ultima(&self, id: Option<&str>) -> Option<Ultima> {
-        let u = ULTIMAS.lock().unwrap_or_else(|p| p.into_inner());
+        let u = ULTIMAS.trava();
         u.get(&(self.raiz.clone(), id.map(str::to_owned))).cloned()
     }
 

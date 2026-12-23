@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, Instant, SystemTime};
 
+use core_model::trava::Trava as _;
 use serde_json::{Map, Value, json};
 
 pub const NOME: &str = ".audio_converter_manifest.json";
@@ -115,12 +116,12 @@ impl Manifesto {
 
     /// A saída registrada para `origem`.
     pub fn saida(&self, origem: &Path) -> Option<PathBuf> {
-        let e = self.estado.lock().unwrap();
+        let e = self.estado.trava();
         e.dados.get(&chave(origem)).and_then(destino_de).map(PathBuf::from)
     }
 
     pub fn assinatura(&self, origem: &Path) -> Option<Assinatura> {
-        let e = self.estado.lock().unwrap();
+        let e = self.estado.trava();
         let o = e.dados.get(&chave(origem))?.as_object()?;
         let num = |k: &str| -> Option<i128> {
             let v = o.get(k)?;
@@ -133,7 +134,7 @@ impl Manifesto {
     }
 
     fn campo(&self, origem: &Path, k: &str) -> Option<Value> {
-        let e = self.estado.lock().unwrap();
+        let e = self.estado.trava();
         e.dados.get(&chave(origem))?.as_object()?.get(k).cloned()
     }
 
@@ -174,7 +175,7 @@ impl Manifesto {
     }
 
     fn mudar(&self, origem: &Path, f: impl FnOnce(&mut Map<String, Value>)) {
-        let mut e = self.estado.lock().unwrap();
+        let mut e = self.estado.trava();
         let k = chave(origem);
         if let Some(Value::Object(o)) = e.dados.get_mut(&k) {
             f(o);
@@ -185,7 +186,7 @@ impl Manifesto {
 
     /// Todos os pares (origem, saída).
     pub fn entradas(&self) -> Vec<(PathBuf, PathBuf)> {
-        let e = self.estado.lock().unwrap();
+        let e = self.estado.trava();
         e.dados
             .iter()
             .filter_map(|(k, v)| Some((PathBuf::from(k), PathBuf::from(destino_de(v)?))))
@@ -200,7 +201,7 @@ impl Manifesto {
             v["size"] = json!(tam);
         }
         let devido = {
-            let mut e = self.estado.lock().unwrap();
+            let mut e = self.estado.trava();
             let k = chave(origem);
             e.dados.insert(k.clone(), v.clone());
             e.mudancas.insert(k, Some(v));
@@ -212,7 +213,7 @@ impl Manifesto {
     }
 
     pub fn esquecer(&self, origem: &Path) {
-        let mut e = self.estado.lock().unwrap();
+        let mut e = self.estado.trava();
         let k = chave(origem);
         if e.dados.remove(&k).is_some() {
             e.mudancas.insert(k, None);
@@ -234,7 +235,7 @@ impl Manifesto {
     /// [`erro`](Self::erro) e as mudanças são tentadas de novo na próxima gravação.
     pub fn gravar(&self) {
         let (mudancas, foto) = {
-            let mut e = self.estado.lock().unwrap();
+            let mut e = self.estado.trava();
             e.ultima = Instant::now();
             (std::mem::take(&mut e.mudancas), e.dados.clone())
         };
@@ -275,7 +276,7 @@ impl Manifesto {
             }
             Ok(junto)
         })();
-        let mut e = self.estado.lock().unwrap();
+        let mut e = self.estado.trava();
         match r {
             Ok(junto) => {
                 // passa a enxergar o que outras instâncias gravaram, sem desfazer mudanças locais novas
@@ -286,13 +287,13 @@ impl Manifesto {
                         e.dados.insert(k, v);
                     }
                 }
-                self.erro.lock().unwrap().clear();
+                self.erro.trava().clear();
             }
             Err(err) => {
                 for (k, v) in mudancas {
                     e.mudancas.entry(k).or_insert(v);
                 }
-                *self.erro.lock().unwrap() = err.to_string();
+                *self.erro.trava() = err.to_string();
             }
         }
     }

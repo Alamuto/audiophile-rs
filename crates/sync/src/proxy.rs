@@ -11,6 +11,7 @@ use std::sync::atomic::{AtomicU32, AtomicU64, Ordering::Relaxed};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+use core_model::trava::Trava as _;
 use iroh::endpoint::RecvStream;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -543,7 +544,7 @@ pub struct Escolhidas(Mutex<Vec<(String, Qualidade)>>);
 
 impl Escolhidas {
     pub fn de(&self, faixa: &str, escolher: impl FnOnce() -> Qualidade) -> Qualidade {
-        let mut v = self.0.lock().unwrap();
+        let mut v = self.0.trava();
         if let Some((_, q)) = v.iter().find(|(f, _)| f == faixa) {
             return *q;
         }
@@ -557,7 +558,7 @@ impl Escolhidas {
 
     /// A faixa vai começar de novo: escolhe outra vez.
     pub fn esquecer(&self, faixa: &str) {
-        self.0.lock().unwrap().retain(|(f, _)| f != faixa);
+        self.0.trava().retain(|(f, _)| f != faixa);
     }
 }
 

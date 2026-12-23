@@ -82,7 +82,7 @@ impl Casca {
     }
 
     fn fim_das_letras(&mut self, p: &Progresso) {
-        let parou = p.parou.lock().map(|g| g.clone()).unwrap_or(None);
+        let parou = p.parou.trava().clone();
         let r = resumo(p);
         let texto = if let Some(e) = parou {
             trf!("Parou sem internet ({e}). {r}", e = e, r = r)

@@ -6,6 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::AtomicBool;
 
+use core_model::trava::Trava as _;
 use core_pipeline::curadoria;
 use core_store::retiradas::Retirada;
 use tracing::{info, warn};
@@ -67,11 +68,7 @@ impl Motor {
             por_raiz.entry(r.clone()).or_default().push(s.clone());
         }
         // a varredura não pode ver os arquivos no meio do caminho
-        let _so_uma = self
-            .0
-            .varrendo
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _so_uma = self.0.varrendo.trava();
         let nomes: Vec<String> = saem.iter().map(|s| caminho(s)).collect();
         let mut t = Tirada {
             fica: fica.to_path_buf(),
@@ -116,11 +113,7 @@ impl Motor {
     /// Desfaz [`Motor::ficar_com_uma`]: os arquivos voltam ao lugar, com a nota, o "amei", as contagens e as
     /// playlists de antes. Um arquivo que não puder voltar (há outro no lugar) fica na lixeira, e o erro diz.
     pub fn devolver_repetidas(&self, t: &Tirada) -> Res<()> {
-        let _so_uma = self
-            .0
-            .varrendo
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        let _so_uma = self.0.varrendo.trava();
         self.devolver_tirada(t)?;
         self.devolver_aos_prontos(&t.saem);
         info!("repetidas: {} arquivo(s) de volta da lixeira", t.saem.len());

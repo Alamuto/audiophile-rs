@@ -14,6 +14,7 @@ use crate::conversao::{lote, plano};
 use crate::curadoria::LIXEIRA;
 use crate::esteira::{QUARENTENA, SaidaExtra};
 use crate::organizar::SUBSTITUIDOS;
+use core_model::trava::Trava as _;
 
 /// Como converter para uma saída extra.
 pub fn opcoes(s: &SaidaExtra, recomprimir_com_perdas: bool) -> Result<Opcoes, String> {
@@ -85,10 +86,7 @@ pub fn receita_antiga_mudou(op: &Opcoes, origem: &Path, saida: &Path, kbps: u32)
 /// Uma conversão de cada vez em cada pasta de saída.
 fn trava(pasta: &Path) -> Arc<Mutex<()>> {
     static T: OnceLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> = OnceLock::new();
-    let mut m = T
-        .get_or_init(Default::default)
-        .lock()
-        .unwrap_or_else(|e| e.into_inner());
+    let mut m = T.get_or_init(Default::default).trava();
     m.entry(arquivos::chave(pasta)).or_default().clone()
 }
 
@@ -106,7 +104,7 @@ pub fn rodar(
     avisar: &(dyn Fn(lote::Aviso<'_>) + Sync),
 ) -> lote::Resumo {
     let t = trava(pasta);
-    let _vez = t.lock().unwrap_or_else(|e| e.into_inner());
+    let _vez = t.trava();
     let aj = lote::Ajustes {
         tarefas,
         orfaos: lote::Orfaos::Ignorar,

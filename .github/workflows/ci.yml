@@ -54,6 +54,9 @@ jobs:
       # testes, exemplos e bancada só escutam no loopback (docs/TESTES.md, "Só loopback")
       - if: matrix.tarefa == 'clippy' && runner.os == 'Linux'
         run: python -X utf8 tools/dev/so-loopback.py
+      # nenhuma trava pega direto, fora do ajudante que recupera do envenenamento
+      - if: matrix.tarefa == 'clippy' && runner.os == 'Linux'
+        run: python -X utf8 tools/dev/travas.py
       - if: matrix.tarefa == 'clippy'
         run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
       # o código da bancada (docs/BANCADA.md) só compila com a feature: confere à parte, no Windows

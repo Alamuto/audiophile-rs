@@ -3,8 +3,9 @@
 
 use std::collections::{HashMap, HashSet};
 use std::net::Ipv4Addr;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
 
+use core_model::trava::Trava as _;
 use slsk_proto::pares::Par;
 
 use crate::quadro;
@@ -33,7 +34,7 @@ pub(crate) struct Vaga {
 impl Entrantes {
     /// `None`: cheio, a conexão deve ser fechada.
     pub fn entrar(&self, ip: Ipv4Addr) -> Option<Vaga> {
-        let mut m = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut m = self.0.trava();
         let deste = m.get(&ip).copied().unwrap_or(0);
         if deste >= MAX_POR_IP || m.values().sum::<usize>() >= MAX_ENTRANTES {
             return None;
@@ -45,7 +46,7 @@ impl Entrantes {
 
 impl Drop for Vaga {
     fn drop(&mut self) {
-        let mut m = self.de.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut m = self.de.0.trava();
         if let Some(n) = m.get_mut(&self.ip) {
             *n -= 1;
             if *n == 0 {
@@ -78,7 +79,7 @@ impl Orcamento {
 impl Reserva {
     /// Chegaram mais `n` bytes. `false`: não cabem.
     pub(crate) fn mais(&mut self, n: usize) -> bool {
-        let mut t = self.de.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut t = self.de.0.trava();
         if *t + n > MAX_EM_LEITURA {
             return false;
         }
@@ -90,7 +91,7 @@ impl Reserva {
 
 impl Drop for Reserva {
     fn drop(&mut self) {
-        *self.de.0.lock().unwrap_or_else(PoisonError::into_inner) -= self.bytes;
+        *self.de.0.trava() -= self.bytes;
     }
 }
 
@@ -100,7 +101,7 @@ pub(crate) struct Pedidos(Arc<Mutex<HashSet<(String, u32)>>>);
 
 impl Pedidos {
     fn m(&self) -> std::sync::MutexGuard<'_, HashSet<(String, u32)>> {
-        self.0.lock().unwrap_or_else(PoisonError::into_inner)
+        self.0.trava()
     }
 
     /// Vamos mandar `msg`: se ela pede uma resposta grande, a resposta passa a ser esperada.

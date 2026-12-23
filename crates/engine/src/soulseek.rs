@@ -5,6 +5,7 @@
 //! mudanças que o cliente faz por dentro (histórico de buscas, wishlist) voltam por
 //! [`Motor::soulseek_config_do_cliente`] e só vão para o arquivo.
 
+use core_model::trava::Trava as _;
 pub use slsk_client as cliente;
 pub use slsk_client::busca::Modo;
 pub use slsk_client::{ConfigSoulseek, Estado, Evento, Pedido, PedidoSocial, SEM_RESPOSTA};
@@ -50,9 +51,9 @@ impl Motor {
     /// Sobe o cliente (se ainda não estiver de pé) e devolve o canal de eventos. O motor olha cada
     /// evento antes (downloads terminados vão para a esteira) e repassa todos.
     pub fn soulseek_ligar(&self) -> Res<async_channel::Receiver<Evento>> {
-        let mut g = self.0.soulseek.lock().unwrap();
+        let mut g = self.0.soulseek.trava();
         if g.is_some()
-            && let Some(rx) = self.0.soulseek_eventos.lock().unwrap().as_ref()
+            && let Some(rx) = self.0.soulseek_eventos.trava().as_ref()
         {
             return Ok(rx.clone());
         }
@@ -67,14 +68,14 @@ impl Motor {
             .name("soulseek-eventos".into())
             .spawn(move || {
                 while let Ok(ev) = original.recv_blocking() {
-                    eu.0.espelho.lock().unwrap().ver(&ev);
+                    eu.0.espelho.trava().ver(&ev);
                     eu.esteira_do_soulseek(&ev);
                     if tx.send_blocking(ev).is_err() {
                         break;
                     }
                 }
             })?;
-        *self.0.soulseek_eventos.lock().unwrap() = Some(rx.clone());
+        *self.0.soulseek_eventos.trava() = Some(rx.clone());
         *g = Some(c);
         Ok(rx)
     }
@@ -109,21 +110,21 @@ impl Motor {
 
     /// Derruba o cliente (sai da rede, grava a lista de transferências).
     pub fn soulseek_desligar(&self) {
-        let c = self.0.soulseek.lock().unwrap().take();
-        self.0.soulseek_eventos.lock().unwrap().take();
+        let c = self.0.soulseek.trava().take();
+        self.0.soulseek_eventos.trava().take();
         drop(c);
-        self.0.espelho.lock().unwrap().limpar();
+        self.0.espelho.trava().limpar();
     }
 
     pub fn soulseek_ligado(&self) -> bool {
-        self.0.soulseek.lock().unwrap().is_some()
+        self.0.soulseek.trava().is_some()
     }
 
     pub fn soulseek_pedir(&self, p: Pedido) {
         if !core_meta::http::sentinela::pode("soulseek") {
             return;
         }
-        if let Some(c) = self.0.soulseek.lock().unwrap().as_ref() {
+        if let Some(c) = self.0.soulseek.trava().as_ref() {
             c.pedir(p);
         }
     }
@@ -133,12 +134,12 @@ impl Motor {
         if !core_meta::http::sentinela::pode("soulseek") {
             return None;
         }
-        self.0.soulseek.lock().unwrap().as_ref().map(|c| c.buscar(termo, modo))
+        self.0.soulseek.trava().as_ref().map(|c| c.buscar(termo, modo))
     }
 
     /// A busca de teste do app: não entra nas buscas recentes da pessoa.
     pub fn soulseek_buscar_teste(&self, termo: &str) -> Option<u32> {
-        self.0.soulseek.lock().unwrap().as_ref().map(|c| {
+        self.0.soulseek.trava().as_ref().map(|c| {
             let token = c.novo_token();
             c.pedir(Pedido::Buscar {
                 token,

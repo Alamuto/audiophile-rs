@@ -1678,6 +1678,9 @@ dependencies = [
 [[package]]
 name = "core-model"
 version = "2.5.0"
+dependencies = [
+ "tracing",
+]
 
 [[package]]
 name = "core-pipeline"
@@ -1716,6 +1719,7 @@ dependencies = [
 name = "core-store"
 version = "2.5.0"
 dependencies = [
+ "core-model",
  "rusqlite",
  "serde",
  "serde_json",
@@ -2615,6 +2619,7 @@ name = "feedback"
 version = "2.5.0"
 dependencies = [
  "aho-corasick",
+ "core-model",
  "getrandom 0.4.3",
  "jiff",
  "serde",
@@ -4501,6 +4506,7 @@ dependencies = [
 name = "i18n"
 version = "2.5.0"
 dependencies = [
+ "core-model",
  "fluent-bundle",
  "sys-locale",
  "unic-langid",
@@ -9007,6 +9013,7 @@ dependencies = [
 name = "slsk-net"
 version = "2.5.0"
 dependencies = [
+ "core-model",
  "fastrand",
  "igd-next",
  "slsk-proto",

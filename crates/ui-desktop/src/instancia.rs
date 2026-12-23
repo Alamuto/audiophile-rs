@@ -14,6 +14,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::Duration;
 
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 
 use crate::sistema::ComandoSistema;
@@ -119,7 +120,7 @@ fn assumir(dados: &Path) -> std::io::Result<()> {
     let tmp = dados.join(format!("{ARQUIVO}.tmp"));
     std::fs::write(&tmp, serde_json::to_vec(&end).map_err(std::io::Error::other)?)?;
     std::fs::rename(&tmp, dados.join(ARQUIVO))?;
-    *ESCUTA.lock().unwrap() = Some((l, codigo));
+    *ESCUTA.trava() = Some((l, codigo));
     Ok(())
 }
 
@@ -248,7 +249,7 @@ fn atender(s: TcpStream, codigo: &str, tx: &async_channel::Sender<ComandoSistema
 
 /// Passa a atender as outras cópias (uma linha por conexão), mandando os pedidos para a interface.
 pub fn ouvir(tx: async_channel::Sender<ComandoSistema>) {
-    let Some((l, codigo)) = ESCUTA.lock().unwrap().take() else {
+    let Some((l, codigo)) = ESCUTA.trava().take() else {
         return;
     };
     let _ = std::thread::Builder::new().name("instancia".into()).spawn(move || {

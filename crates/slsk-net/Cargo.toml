@@ -11,6 +11,7 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+core-model = { path = "../core-model" }
 slsk-proto = { path = "../slsk-proto" }
 tokio = { version = "1", features = ["rt", "rt-multi-thread", "net", "time", "io-util", "sync", "macros", "process", "fs"] }
 socket2 = "0.6"

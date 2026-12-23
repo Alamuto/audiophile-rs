@@ -14,6 +14,7 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use core_audio::decodificar::Decodificador;
+use core_model::trava::Trava as _;
 
 use super::capas;
 use super::discos;
@@ -326,7 +327,7 @@ fn converter_dentro(
         }
     }
     {
-        let _vez = FINALIZAR.lock().unwrap_or_else(|e| e.into_inner());
+        let _vez = FINALIZAR.trava();
         // a conversão demora: a pessoa pode ter mexido na saída antiga nesse meio-tempo
         if refazendo && !ctx.manifesto.is_some_and(|m| m.saida_intacta(origem)) {
             return Resultado::novo(origem, &destino, Status::Pulado, ALHEIO);

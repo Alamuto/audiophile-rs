@@ -6,12 +6,13 @@ use std::fs::File;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use core_audio::decodificar::Decodificador;
 use core_model::Event;
 use core_model::protecao::sem_panico;
+use core_model::trava::Trava as _;
 use core_pipeline::curadoria::playlists::{self, ListaDoApp};
 use core_pipeline::opus::{Ajustes, EscritorOpus};
 use core_store::Reproducao;
@@ -256,7 +257,7 @@ struct EmCurso {
 
 impl Drop for EmCurso {
     fn drop(&mut self) {
-        let mut g = self.m.st().conversoes.lock().unwrap_or_else(PoisonError::into_inner);
+        let mut g = self.m.st().conversoes.trava();
         g.remove(&self.alvo);
         drop(g);
         let r = self.resultado.take();
@@ -475,7 +476,7 @@ impl Motor {
         let primeira = p.depois.is_empty();
         if primeira {
             // um por vez; quem chega junto usa o que o outro acabou de montar
-            let mut g = self.st().catalogo.lock().unwrap();
+            let mut g = self.st().catalogo.trava();
             if g.is_none_or(|t| t.elapsed() > CATALOGO_A_CADA) {
                 self.catalogo_do_celular().map_err(interno)?;
                 *g = Some(Instant::now());
@@ -510,7 +511,7 @@ impl Motor {
             .collect();
         let playlists = if primeira {
             // procurar os .m3u da coleção lê o disco inteiro: não a cada pedido
-            let mut g = self.st().listas.lock().unwrap();
+            let mut g = self.st().listas.trava();
             if g.as_ref()
                 .is_none_or(|(v, t, _)| *v != versao || t.elapsed() > LISTAS_A_CADA)
             {
@@ -611,7 +612,7 @@ impl Motor {
             rev: rev.clone(),
             duracao_ms,
         };
-        let mut g = self.st().conversoes.lock().unwrap();
+        let mut g = self.st().conversoes.trava();
         if let Some(c) = g.get(&destino) {
             return Ok(fonte(c.arquivo.clone(), None, Some(c.crescendo.clone())));
         }
@@ -673,7 +674,7 @@ impl Motor {
     /// lugar da anterior.
     pub fn preparar_para_ouvir(&self, faixas: &[String], q: Qualidade) {
         {
-            let mut g = self.st().preparar.lock().unwrap();
+            let mut g = self.st().preparar.trava();
             g.clear();
             g.extend(faixas.iter().take(PREPARAR_MAX).map(|f| (f.clone(), q)));
             if g.is_empty() {
@@ -687,11 +688,11 @@ impl Motor {
         let linha = std::thread::Builder::new().name("ouvir-preparar".into());
         let r = linha.spawn(move || {
             loop {
-                let proxima = m.st().preparar.lock().unwrap().pop_front();
+                let proxima = m.st().preparar.trava().pop_front();
                 let Some((id, q)) = proxima else {
                     m.st().preparando.store(false, Ordering::SeqCst);
                     // alguém pôs mais entre as duas linhas de cima?
-                    let vazia = m.st().preparar.lock().unwrap().is_empty();
+                    let vazia = m.st().preparar.trava().is_empty();
                     if vazia || m.st().preparando.swap(true, Ordering::SeqCst) {
                         return;
                     }
@@ -736,18 +737,18 @@ impl Motor {
     /// O aparelho abriu (`Some`) ou fechou um fluxo de uma faixa.
     pub(crate) fn aparelho_ouvindo(&self, a: &Aparelho, faixa: Option<(&str, Qualidade)>) {
         let Some((id, q)) = faixa else {
-            if let Some(t) = self.st().ouvindo.lock().unwrap().get_mut(&a.id) {
+            if let Some(t) = self.st().ouvindo.trava().get_mut(&a.id) {
                 t.abertos = t.abertos.saturating_sub(1);
                 t.visto = Instant::now();
             }
             return;
         };
         // a próxima carrega antes da hora: se o aparelho já disse o que toca, é ele quem sabe
-        let novo = !self.st().ouvindo.lock().unwrap().contains_key(&a.id);
+        let novo = !self.st().ouvindo.trava().contains_key(&a.id);
         if novo {
             self.aparelho_tocando(a, id, Some(q));
         }
-        if let Some(t) = self.st().ouvindo.lock().unwrap().get_mut(&a.id) {
+        if let Some(t) = self.st().ouvindo.trava().get_mut(&a.id) {
             t.abertos += 1;
             t.visto = Instant::now();
         }
@@ -765,7 +766,7 @@ impl Motor {
             .and_then(|r| r.servidor().lugar(&a.id))
             .unwrap_or_default();
         let mudou = {
-            let mut g = self.st().ouvindo.lock().unwrap();
+            let mut g = self.st().ouvindo.trava();
             match faixa {
                 None => g.remove(&a.id).is_some(),
                 Some((_, f)) => {
@@ -803,7 +804,7 @@ impl Motor {
 
     /// Quem está ouvindo agora.
     pub fn ouvintes(&self) -> Vec<Ouvinte> {
-        let mut g = self.st().ouvindo.lock().unwrap();
+        let mut g = self.st().ouvindo.trava();
         g.retain(|_, t| t.abertos > 0 || t.visto.elapsed() < t.duracao + PAROU_DE_OUVIR);
         let mut v: Vec<Ouvinte> = g.values().map(|t| t.o.clone()).collect();
         v.sort_by(|a, b| a.nome.cmp(&b.nome));
@@ -857,7 +858,7 @@ impl Motor {
         })?;
         let n = self.com_banco(|b| b.definir_amada(&caminhos, amada))?;
         // o próximo pedido do catálogo já vem com ele
-        *self.st().catalogo.lock().unwrap() = None;
+        *self.st().catalogo.trava() = None;
         self.avisar(Event::StreamingChanged);
         Ok(n)
     }

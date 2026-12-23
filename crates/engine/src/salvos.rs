@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 use core_meta::musicbrainz;
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -164,7 +165,7 @@ impl Motor {
     }
 
     pub fn mexer_salvos<T>(&self, f: impl FnOnce(&mut Salvos) -> T) -> Res<T> {
-        let _um = ARQUIVO.lock().unwrap_or_else(|e| e.into_inner());
+        let _um = ARQUIVO.trava();
         let arq = self.arquivo_salvos();
         let mut s: Salvos = core_library::guardado::ler_para_mudar(&arq)?;
         let r = f(&mut s);

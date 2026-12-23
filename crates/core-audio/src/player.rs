@@ -13,11 +13,12 @@
 use std::collections::VecDeque;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Condvar, Mutex};
+use std::sync::{Arc, Condvar, Mutex, MutexGuard};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
 use core_model::protecao::sem_panico;
+use core_model::trava::{Espera as _, Trava as _};
 
 use crate::decodificar::{Decodificador, ErroDecodificar};
 use crate::dsp::{AjusteRg, Equalizador, Espectro, FiltroEq, Rampa, ganho_rg};
@@ -314,6 +315,14 @@ struct Nucleo {
 }
 
 impl Nucleo {
+    /// O controle. Um pânico no meio de uma mudança da fila deixaria a ordem apontando para itens que não existem, e
+    /// as linhas do som cairiam ao ler: ela é conferida antes de seguir. O `buf` não precisa: no pior caso o som pula
+    /// um bloco.
+    #[track_caller]
+    fn ctrl(&self) -> MutexGuard<'_, Ctrl> {
+        self.ctrl.trava_refeita(|c| c.fila.consertar())
+    }
+
     fn avisar(&self, e: EventoAudio) {
         (self.ouvinte)(e);
     }
@@ -332,7 +341,7 @@ pub struct LeitorEspectro(Arc<Nucleo>);
 
 impl LeitorEspectro {
     pub fn bandas(&self, bandas: usize) -> Vec<f32> {
-        let e = self.0.espectro.lock().unwrap();
+        let e = self.0.espectro.trava();
         e.0.bandas(bandas, e.1)
     }
 }
@@ -391,7 +400,7 @@ impl Player {
     }
 
     fn com<T>(&self, f: impl FnOnce(&Nucleo, &mut Ctrl) -> T) -> T {
-        let mut c = self.n.ctrl.lock().unwrap();
+        let mut c = self.n.ctrl();
         let r = f(&self.n, &mut c);
         drop(c);
         self.n.acordar_saida.notify_all();
@@ -728,7 +737,7 @@ impl Player {
 
     /// `n` bandas de 0 a 1 do que está saindo agora, para o visualizador.
     pub fn espectro(&self, bandas: usize) -> Vec<f32> {
-        let e = self.n.espectro.lock().unwrap();
+        let e = self.n.espectro.trava();
         e.0.bandas(bandas, e.1)
     }
 
@@ -900,7 +909,7 @@ fn abrir_fonte(
     aberto: Option<&(FormatoSaida, Pedido)>,
 ) -> Result<Abertura, String> {
     let (rg, xf, exclusivo, dispositivo, manter) = {
-        let c = n.ctrl.lock().unwrap();
+        let c = n.ctrl();
         let manter = aberto
             .filter(|(f, p)| c.exclusivo && c.manter_taxa && f.exclusivo && p.dispositivo == c.dispositivo)
             .map(|(f, _)| *f);
@@ -1013,12 +1022,12 @@ impl Producao {
         let mut pos = Some(pos);
         let mut tentativas = 0;
         while let Some(p) = pos {
-            let item = n.ctrl.lock().unwrap().fila.item_em(p).cloned();
+            let item = n.ctrl().fila.item_em(p).cloned();
             let Some(item) = item else { break };
             let de = if tentativas == 0 { inicio } else { 0.0 };
             match abrir_cercada(n, &item, p, de, self.formato.as_ref()) {
                 Ok(a) => {
-                    let mut b = n.buf.lock().unwrap();
+                    let mut b = n.buf.trava();
                     let em = b.escritas();
                     let inicio_marca = a.fonte.dec.posicao as f64 / f64::from(a.fonte.dec.taxa);
                     b.marcas.push_back(Marca {
@@ -1040,13 +1049,13 @@ impl Producao {
                     return;
                 }
                 Err(e) => {
-                    n.ctrl.lock().unwrap().falhas += 1;
+                    n.ctrl().falhas += 1;
                     n.avisar(EventoAudio::Erro {
                         caminho: Some(item.caminho.clone()),
                         mensagem: e,
                     });
                     tentativas += 1;
-                    let c = n.ctrl.lock().unwrap();
+                    let c = n.ctrl();
                     if tentativas >= c.fila.len() {
                         break;
                     }
@@ -1059,7 +1068,7 @@ impl Producao {
     }
 
     fn acabar(&mut self, n: &Nucleo) {
-        let mut b = n.buf.lock().unwrap();
+        let mut b = n.buf.trava();
         let em = b.escritas();
         b.marcas.push_back(Marca {
             em,
@@ -1071,7 +1080,7 @@ impl Producao {
     }
 
     fn esvaziar(&mut self, n: &Nucleo) {
-        n.buf.lock().unwrap().esvaziar();
+        n.buf.trava().esvaziar();
         self.atual = None;
         self.prox = None;
         self.xf = (0, 0);
@@ -1095,7 +1104,7 @@ fn produtora(n: &Nucleo) {
     let mut bb = Vec::with_capacity(PEDACO * 8);
     while !n.sair.load(Ordering::SeqCst) {
         // comandos
-        let cmds: Vec<CmdProd> = n.ctrl.lock().unwrap().pendentes.drain(..).collect();
+        let cmds: Vec<CmdProd> = n.ctrl().pendentes.drain(..).collect();
         for cmd in cmds {
             match cmd {
                 CmdProd::Carregar { pos, inicio } => {
@@ -1103,7 +1112,7 @@ fn produtora(n: &Nucleo) {
                     p.abrir(n, pos, inicio, false);
                 }
                 CmdProd::Buscar(s) => {
-                    let pos = n.ctrl.lock().unwrap().fila.pos();
+                    let pos = n.ctrl().fila.pos();
                     if let Some(pos) = pos {
                         p.esvaziar(n);
                         p.abrir(n, pos, s, false);
@@ -1111,7 +1120,7 @@ fn produtora(n: &Nucleo) {
                 }
                 CmdProd::Reabrir => {
                     let (pos, seg, tocando) = {
-                        let c = n.ctrl.lock().unwrap();
+                        let c = n.ctrl();
                         (c.fila.pos(), c.posicao, c.estado != Estado::Parado)
                     };
                     p.esvaziar(n);
@@ -1122,9 +1131,9 @@ fn produtora(n: &Nucleo) {
                 }
                 CmdProd::FilaMudou | CmdProd::Ajustes => {
                     // o que já foi decodificado da faixa seguinte pode estar errado agora
-                    let cortou = n.buf.lock().unwrap().cortar_proximas();
+                    let cortou = n.buf.trava().cortar_proximas();
                     let (pos_tocando, formato) = {
-                        let c = n.ctrl.lock().unwrap();
+                        let c = n.ctrl();
                         (c.fila.pos(), c.formato_tocando.clone())
                     };
                     p.prox = None;
@@ -1134,7 +1143,7 @@ fn produtora(n: &Nucleo) {
                         p.formato = formato;
                         p.abrir_depois_de = pos_tocando;
                     } else if let Some(f) = &mut p.atual {
-                        let rg = n.ctrl.lock().unwrap().rg;
+                        let rg = n.ctrl().rg;
                         f.ganho = ganho_rg(&f.info.item.rg, &rg);
                     }
                 }
@@ -1147,11 +1156,11 @@ fn produtora(n: &Nucleo) {
 
         if p.atual.is_none() {
             if let Some(depois) = p.abrir_depois_de.take() {
-                let seguinte = n.ctrl.lock().unwrap().fila.seguinte(depois, true);
+                let seguinte = n.ctrl().fila.seguinte(depois, true);
                 match seguinte {
                     Some(s) => p.abrir(n, s, 0.0, true),
                     None => {
-                        let mut b = n.buf.lock().unwrap();
+                        let mut b = n.buf.trava();
                         let em = b.escritas();
                         b.marcas.push_back(Marca {
                             em,
@@ -1161,8 +1170,8 @@ fn produtora(n: &Nucleo) {
                 }
                 continue;
             }
-            let b = n.buf.lock().unwrap();
-            let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(50)).unwrap();
+            let b = n.buf.trava();
+            drop(n.acordar_prod.esperar_ate(b, Duration::from_millis(50)));
             continue;
         }
 
@@ -1170,15 +1179,15 @@ fn produtora(n: &Nucleo) {
         let (formato, _) = p.formato.clone().expect("formato definido ao abrir");
         let alvo = (ADIANTE_S * f64::from(formato.taxa)) as usize * formato.canais;
         {
-            let b = n.buf.lock().unwrap();
+            let b = n.buf.trava();
             if b.amostras.len() >= alvo {
-                let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(20)).unwrap();
+                drop(n.acordar_prod.esperar_ate(b, Duration::from_millis(20)));
                 continue;
             }
         }
 
         // crossfade: abrir a próxima quando faltar o tempo do crossfade
-        let xf_s = n.ctrl.lock().unwrap().crossfade_s;
+        let xf_s = n.ctrl().crossfade_s;
         if xf_s > 0.0
             && p.prox.is_none()
             && let Some(atual) = &p.atual
@@ -1187,15 +1196,15 @@ fn produtora(n: &Nucleo) {
             let xf_q = (f64::from(xf_s) * f64::from(formato.taxa)) as u64;
             if resto <= xf_q {
                 let pos = p.pos_fila.unwrap_or(0);
-                let seguinte = n.ctrl.lock().unwrap().fila.seguinte(pos, true);
+                let seguinte = n.ctrl().fila.seguinte(pos, true);
                 if let Some(s) = seguinte {
-                    let item = n.ctrl.lock().unwrap().fila.item_em(s).cloned();
+                    let item = n.ctrl().fila.item_em(s).cloned();
                     if let Some(item) = item
                         && let Ok(ab) = abrir_cercada(n, &item, s, 0.0, p.formato.as_ref())
                         && ab.formato == formato
                         && resto > 0
                     {
-                        let mut b = n.buf.lock().unwrap();
+                        let mut b = n.buf.trava();
                         let em = b.escritas();
                         b.marcas.push_back(Marca {
                             em,
@@ -1227,7 +1236,7 @@ fn produtora(n: &Nucleo) {
                     caminho: Some(atual.info.item.caminho.clone()),
                     mensagem: e,
                 });
-                n.ctrl.lock().unwrap().falhas += 1;
+                n.ctrl().falhas += 1;
                 0
             }
         };
@@ -1261,7 +1270,7 @@ fn produtora(n: &Nucleo) {
             // com a fila repetindo, faixas que abrem e não dão som passariam para sempre, uma atrás da outra: depois
             // de uma volta inteira sem som, acaba
             p.mudas = if atual.saiu { 0 } else { p.mudas + 1 };
-            if p.mudas > n.ctrl.lock().unwrap().fila.len() {
+            if p.mudas > n.ctrl().fila.len() {
                 p.acabar(n);
             } else {
                 p.abrir_depois_de = p.pos_fila;
@@ -1269,7 +1278,7 @@ fn produtora(n: &Nucleo) {
             }
         }
         if !a.is_empty() {
-            let mut b = n.buf.lock().unwrap();
+            let mut b = n.buf.trava();
             b.amostras.extend(a.iter().copied());
         }
     }
@@ -1311,7 +1320,7 @@ fn saida(n: &Nucleo) {
 
     while !n.sair.load(Ordering::SeqCst) {
         let (estado, vol, eqg, eqp, abaixada, soltar) = {
-            let mut c = n.ctrl.lock().unwrap();
+            let mut c = n.ctrl();
             let abaixada = c.abaixar_ate.is_some_and(|t| Instant::now() < t);
             c.soltar &= c.estado != Estado::Tocando;
             (
@@ -1333,7 +1342,7 @@ fn saida(n: &Nucleo) {
                 rampa.ir(0.0, (f.taxa * RAMPA_MS / 1000) as usize);
                 if let Ok(q) = d.esperar_espaco() {
                     bloco.clear();
-                    let mut b = n.buf.lock().unwrap();
+                    let mut b = n.buf.trava();
                     let k = (q * f.canais).min(b.amostras.len());
                     bloco.extend(b.amostras.drain(..k));
                     b.lidas += k as u64;
@@ -1346,7 +1355,7 @@ fn saida(n: &Nucleo) {
             }
             if estado == Estado::Parado {
                 if dev.take().is_some() {
-                    let mut c = n.ctrl.lock().unwrap();
+                    let mut c = n.ctrl();
                     c.saida = None;
                     c.faixa = None;
                     c.formato_tocando = None;
@@ -1356,7 +1365,7 @@ fn saida(n: &Nucleo) {
                 pedido_aberto = None;
                 fim_visto = false;
                 saida_avisada = None;
-                n.espectro.lock().unwrap().0.silenciar();
+                n.espectro.trava().0.silenciar();
             } else if let Some(d) = &mut dev
                 && !pausado_no_driver
             {
@@ -1367,18 +1376,18 @@ fn saida(n: &Nucleo) {
             if soltar && pausado_no_driver {
                 dev = None;
             }
-            let c = n.ctrl.lock().unwrap();
-            let _ = n.acordar_saida.wait_timeout(c, Duration::from_millis(50)).unwrap();
+            let c = n.ctrl();
+            drop(n.acordar_saida.esperar_ate(c, Duration::from_millis(50)));
             continue;
         }
 
         // solta durante a pausa (`soltar_saida`): reabre onde estava
         if pausado_no_driver && dev.is_none() && reabrir.is_none() {
-            reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+            reabrir = n.ctrl().formato_tocando.clone();
         }
         // marcas na cabeça do buffer; uma faixa em outro formato (ou sem saída aberta) reabre a saída
         {
-            let mut b = n.buf.lock().unwrap();
+            let mut b = n.buf.trava();
             while let Some(m) = b.marcas.front() {
                 if m.em > b.lidas {
                     break;
@@ -1419,11 +1428,11 @@ fn saida(n: &Nucleo) {
                     pausado_no_driver = false;
                     eq = Equalizador::novo(f.taxa, f.canais);
                     formato = Some(f);
-                    n.espectro.lock().unwrap().1 = f.taxa;
+                    n.espectro.trava().1 = f.taxa;
                     dev = Some(d);
                     saida_avisada = None;
                     pedido_aberto = Some(ped.clone());
-                    n.ctrl.lock().unwrap().formato_tocando = Some((f, ped));
+                    n.ctrl().formato_tocando = Some((f, ped));
                     // começo de faixa entra no volume certo, sem rampa (a rampa é só da pausa)
                     rampa = Rampa::new(vol);
                 }
@@ -1432,7 +1441,7 @@ fn saida(n: &Nucleo) {
                         caminho: None,
                         mensagem: format!("não consegui abrir a saída: {e}"),
                     });
-                    let mut c = n.ctrl.lock().unwrap();
+                    let mut c = n.ctrl();
                     c.estado = Estado::Pausado;
                     drop(c);
                     n.avisar(EventoAudio::Estado(Estado::Pausado));
@@ -1441,11 +1450,11 @@ fn saida(n: &Nucleo) {
             }
         }
         if let Some(Tocando { info, .. }) = &faixa
-            && n.ctrl.lock().unwrap().faixa.as_ref() != Some(info)
+            && n.ctrl().faixa.as_ref() != Some(info)
         {
             let info = info.clone();
             {
-                let mut c = n.ctrl.lock().unwrap();
+                let mut c = n.ctrl();
                 c.fila.ir_para(info.pos_fila);
                 c.faixa = Some(info.clone());
             }
@@ -1458,15 +1467,15 @@ fn saida(n: &Nucleo) {
                 continue;
             }
             // esperando a produtora
-            let b = n.buf.lock().unwrap();
-            let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(5)).unwrap();
+            let b = n.buf.trava();
+            drop(n.acordar_prod.esperar_ate(b, Duration::from_millis(5)));
             continue;
         };
         if pausado_no_driver {
             pausado_no_driver = false;
             if parado_desde.elapsed() > PAUSA_LONGA {
                 dev = None;
-                reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+                reabrir = n.ctrl().formato_tocando.clone();
                 continue;
             }
             let _ = d.iniciar();
@@ -1502,7 +1511,7 @@ fn saida(n: &Nucleo) {
                     });
                 }
                 dev = None;
-                reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+                reabrir = n.ctrl().formato_tocando.clone();
                 std::thread::sleep(Duration::from_millis(200));
                 continue;
             }
@@ -1512,14 +1521,14 @@ fn saida(n: &Nucleo) {
         }
         if !d.tempo_real() {
             // saída de teste: espera a produtora ter o bloco inteiro (ou chegar ao fim)
-            let b = n.buf.lock().unwrap();
+            let b = n.buf.trava();
             let tem = fim_visto
                 || b.amostras.len() >= quadros * f.canais
                 || b.marcas
                     .iter()
                     .any(|m| matches!(m.tipo, TipoMarca::Fim) || m.tipo.formato().is_some_and(|fm| fm != f));
             if !tem {
-                let _ = n.acordar_prod.wait_timeout(b, Duration::from_millis(5)).unwrap();
+                drop(n.acordar_prod.esperar_ate(b, Duration::from_millis(5)));
                 continue;
             }
         }
@@ -1527,7 +1536,7 @@ fn saida(n: &Nucleo) {
         let mut cruzou_faixa = None;
         let tirados;
         {
-            let mut b = n.buf.lock().unwrap();
+            let mut b = n.buf.trava();
             let mut quero = quadros * f.canais;
             // parar antes de uma faixa em outro formato: a saída reabre na próxima volta
             for m in &b.marcas {
@@ -1583,13 +1592,12 @@ fn saida(n: &Nucleo) {
             // faltou: completa com silêncio (só conta como falha se não é o fim nem troca de formato)
             let troca = n
                 .buf
-                .lock()
-                .unwrap()
+                .trava()
                 .marcas
                 .front()
                 .is_some_and(|m| m.tipo.formato().is_some_and(|fm| fm != f));
             if !fim_visto && !troca && tirados == 0 {
-                n.ctrl.lock().unwrap().falhas += 1;
+                n.ctrl().falhas += 1;
             }
             bloco.resize(quadros * f.canais, 0.0);
         }
@@ -1599,7 +1607,7 @@ fn saida(n: &Nucleo) {
 
         eq.processar(&mut bloco);
         // o visualizador mede antes do volume: o desenho não encolhe com o som baixo
-        n.espectro.lock().unwrap().0.alimentar(&bloco, f.canais);
+        n.espectro.trava().0.alimentar(&bloco, f.canais);
         rampa.processar(&mut bloco, f.canais);
         let intacta = faixa.as_ref().is_some_and(|x| x.intacta);
         let bitperfect = f.exclusivo && intacta && !eq.ativo() && rampa.parada_em(1.0);
@@ -1612,17 +1620,17 @@ fn saida(n: &Nucleo) {
                 });
             }
             dev = None;
-            reabrir = n.ctrl.lock().unwrap().formato_tocando.clone();
+            reabrir = n.ctrl().formato_tocando.clone();
             continue;
         }
         falhas_saida = 0;
 
         // avisos
         if let Some(Tocando { em, inicio, info, .. }) = &faixa {
-            let lidas = n.buf.lock().unwrap().lidas;
+            let lidas = n.buf.trava().lidas;
             let seg = inicio + lidas.saturating_sub(*em) as f64 / (f.taxa as f64 * f.canais as f64);
             let mudou_faixa = {
-                let mut c = n.ctrl.lock().unwrap();
+                let mut c = n.ctrl();
                 c.posicao = seg;
                 if c.faixa.as_ref() != Some(info) {
                     c.fila.ir_para(info.pos_fila);
@@ -1666,7 +1674,7 @@ fn saida(n: &Nucleo) {
                 caminho,
             };
             saida_avisada = Some(info.clone());
-            n.ctrl.lock().unwrap().saida = Some(info.clone());
+            n.ctrl().saida = Some(info.clone());
             n.avisar(EventoAudio::Saida(info));
         }
     }
@@ -1675,7 +1683,7 @@ fn saida(n: &Nucleo) {
 fn fim_da_fila(n: &Nucleo, fim_visto: &mut bool) {
     *fim_visto = false;
     {
-        let mut c = n.ctrl.lock().unwrap();
+        let mut c = n.ctrl();
         c.estado = Estado::Parado;
         c.faixa = None;
         c.posicao = 0.0;
@@ -1780,6 +1788,34 @@ mod testes {
             t.esperar_fim();
             assert_eq!(t.faixas_tocadas(), [0]);
         }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Um pânico com o controle (e a fila pela metade), o buffer ou o espectro na mão: o tocador segue.
+    #[test]
+    fn panico_com_as_travas_na_mao_nao_cala_o_tocador() {
+        let d = dir("player-travas");
+        let v: Vec<_> = ["a", "b", "c"].iter().map(|n| d.join(format!("{n}.wav"))).collect();
+        v.iter().for_each(|p| drop(wav(p, 48_000, 2, 16, 4800)));
+        let t = montar(|_| {});
+        let n = t.player.n.clone();
+        let r = std::thread::spawn(move || {
+            let mut c = n.ctrl.lock().unwrap();
+            c.fila.definir(vec![item(Path::new("x")), item(Path::new("y"))], 1);
+            c.fila.quebrar();
+            let _b = n.buf.lock().unwrap();
+            let _e = n.espectro.lock().unwrap();
+            panic!("com as travas na mão");
+        });
+        assert!(r.join().is_err());
+        // só sobrou o "x", e a ordem ainda falava em dois
+        let (itens, pos) = t.player.fila();
+        assert_eq!((itens.len(), pos), (1, Some(0)));
+        t.player.tocar_fila(v.iter().map(|p| item(p)).collect(), 0);
+        t.esperar_fim();
+        assert_eq!(t.faixas_tocadas(), [0, 1, 2]);
+        assert_eq!(erros(&t), 0);
+        assert_eq!(t.player.espectro(8).len(), 8);
         let _ = std::fs::remove_dir_all(&d);
     }
 

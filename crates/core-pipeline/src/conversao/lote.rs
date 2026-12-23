@@ -15,6 +15,7 @@ use super::playlists::{self, RelatorioPlaylists};
 use super::{capas, plano};
 use crate::arquivos::{chave, dentro_de};
 use crate::{nomes, sonoridade};
+use core_model::trava::Trava as _;
 
 /// O que fazer com as saídas sem origem.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -162,13 +163,13 @@ pub fn rodar(
                         indice: i,
                         resultado: &r,
                     });
-                    feitos.lock().unwrap().push(r);
+                    feitos.trava().push(r);
                 }
             });
         }
     });
     manifesto.gravar();
-    resumo.resultados = feitos.into_inner().unwrap();
+    resumo.resultados = feitos.destravado();
     for r in &resumo.resultados {
         match r.status {
             Status::Ok => {
@@ -199,7 +200,7 @@ pub fn rodar(
         &mut resumo,
     );
     manifesto.gravar();
-    let erro = manifesto.erro.lock().unwrap().clone();
+    let erro = manifesto.erro.trava().clone();
     if !erro.is_empty() {
         resumo.avisos.push(format!(
             "o registro de conversões não foi gravado ({erro}); a próxima execução pode reconverter arquivos"

@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 
+use core_model::trava::Trava as _;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -78,7 +79,7 @@ impl Sessao {
     fn gravar_na_ordem(&self, dados: &Path, n: u64) -> std::io::Result<()> {
         static GRAVADA: Mutex<u64> = Mutex::new(0);
         let corpo = serde_json::to_vec(self).expect("sessão sempre serializa");
-        let mut g = GRAVADA.lock().unwrap_or_else(|e| e.into_inner());
+        let mut g = GRAVADA.trava();
         if n < *g {
             return Ok(());
         }

@@ -11,4 +11,6 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+# a trava recuperada depois de um pânico vai ao registro (`trava.rs`); já no workspace
+tracing = "0.1"
 
