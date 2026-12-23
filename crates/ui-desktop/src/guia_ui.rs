@@ -238,7 +238,8 @@ impl Destino {
             Destino::Conta => &["slsk_criar"],
             Destino::Plugins => &["plugin_escolher"],
             Destino::Musicas => &["proc_ir", "proc_instalar"],
-            Destino::Buscar => &["slsk_campo"],
+            // sem conta, a aba mostra a entrada; desconectado, o botão de conectar
+            Destino::Buscar => &["slsk_campo", "slsk_criar", "slsk_conectar"],
             Destino::Esteira => &["est_ligar_v", "est_colecao"],
             Destino::Aparelhos => &["ap_ligar_v", "ap_qr"],
         }
@@ -595,6 +596,11 @@ impl Casca {
         self.guia.alvos.contains(&id) && self.guia.alvo_desde.elapsed() < DESTAQUE
     }
 
+    /// Há um alvo aceso nesta tela: o cartão que acompanha encolhe e deixa a tela falar.
+    pub fn guia_destacando(&self) -> bool {
+        !self.guia.alvos.is_empty() && self.guia.alvo_desde.elapsed() < DESTAQUE
+    }
+
     pub fn guia_apagar_destaque(&mut self) {
         self.guia.alvos = &[];
         self.guia.rolar = false;
@@ -661,7 +667,10 @@ impl Casca {
                     s(tr!("A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.")),
                 )
             } else {
-                (Neutro, s(tr!("Escolha a pasta onde estão as suas músicas.")))
+                (
+                    Neutro,
+                    s(tr!("Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.")),
+                )
             };
         }
         // há de onde baixar: o caminho do primeiro download
@@ -835,11 +844,12 @@ impl Casca {
                 let soulseek = b("radio", tr!("Usar o Soulseek"), AcaoGuia::Ir(p, Destino::Conta));
                 let spotify = b("inbox", tr!("Trazer do Spotify"), AcaoGuia::Ir(p, Destino::Spotify));
                 if !f.tem_fonte() {
-                    let mut v = Vec::new();
+                    // a pasta já foi perguntada nas boas-vindas: quem pulou provavelmente não tem música
+                    let mut v = vec![soulseek, plugin];
                     if !f.tem_pasta {
                         v.push(pasta(tr!("Escolher a pasta")));
                     }
-                    v.extend([soulseek, plugin, spotify]);
+                    v.push(spotify);
                     return v;
                 }
                 let onde = if f.do_banco.plugins { Destino::Musicas } else { Destino::Buscar };

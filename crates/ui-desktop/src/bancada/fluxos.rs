@@ -24,6 +24,11 @@ pub const FLUXOS: &[&str] = &[
     "aba_plugins",
     "aba_verificador",
     "aba_duvidas",
+    "guia_pasta",
+    "guia_sem_nada",
+    "guia_spotify",
+    "guia_retomar",
+    "guia_alvos",
     "dialogos_todos",
     "dialogos_0",
     "dialogos_1",
@@ -105,6 +110,11 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "rep_lote" => super::fluxos_repetidas::lote(b),
         "rep_teclado" => super::fluxos_repetidas::teclado(b),
         "verif_letras" => super::fluxos_verif::letras(b),
+        "guia_pasta" => super::fluxos_guia::com_pasta(b),
+        "guia_sem_nada" => super::fluxos_guia::sem_nada(b),
+        "guia_spotify" => super::fluxos_guia::do_spotify(b),
+        "guia_retomar" => super::fluxos_guia::retomar(b),
+        "guia_alvos" => super::fluxos_guia::alvos(b),
         _ => Err(format!("fluxo desconhecido: {qual}")),
     }
 }

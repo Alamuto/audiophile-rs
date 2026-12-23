@@ -322,9 +322,9 @@ impl Casca {
         cx: &mut Context<Self>,
     ) -> Div {
         let mut acoes = div().flex().flex_wrap().items_center().gap(px(10.0));
-        const IDS: [&str; 3] = ["guia_b0", "guia_b1", "guia_b2"];
+        const IDS: [&str; 4] = ["guia_b0", "guia_b1", "guia_b2", "guia_b3"];
         let n_botoes = self.guia_botoes(q, f).len();
-        for (i, b) in self.guia_botoes(q, f).into_iter().take(3).enumerate() {
+        for (i, b) in self.guia_botoes(q, f).into_iter().take(IDS.len()).enumerate() {
             let BotaoGuia { icone, rotulo, acao } = b;
             let principal = i == 0 && !sit.resolvido();
             acoes = acoes.child(self.botao(IDS[i], Some(icone), rotulo, principal, v, cx, acao));
@@ -716,7 +716,7 @@ impl Casca {
             .guia_botoes(q, &f)
             .into_iter()
             .filter(|b| !matches!(&b.acao, Acao::Guia(AcaoGuia::Ir(_, d)) if d.tela() == aqui))
-            .take(2)
+            .take(3)
             .collect();
         let mut pe = div().flex().flex_wrap().items_center().gap(px(12.0));
         if sit == Situacao::Feito {
@@ -728,7 +728,7 @@ impl Casca {
             pe = pe.child(self.botao("guia_a_seguir", Some("arrow-right"), rotulo, true, v, cx, g(acao)));
         } else {
             for (i, b) in acoes.into_iter().enumerate() {
-                let id = if i == 0 { "guia_a_fazer" } else { "guia_a_outro" };
+                let id = ["guia_a_fazer", "guia_a_outro", "guia_a_mais"][i];
                 pe = pe.child(self.botao(id, Some(b.icone), b.rotulo, i == 0, v, cx, b.acao));
             }
             pe = pe.child(self.guia_link(
@@ -773,7 +773,9 @@ impl Casca {
             })
         };
         // encolhe para uma linha; se nem assim couber, muda de lado
-        let curto = sit == Situacao::Falta && matches!(tom, TomGuia::Neutro) && tapa(ALTURA_ACOMP);
+        let curto = sit == Situacao::Falta
+            && matches!(tom, TomGuia::Neutro)
+            && (self.guia_destacando() || tapa(ALTURA_ACOMP));
         let direita = tapa(if curto { ALTURA_CURTO } else { ALTURA_ACOMP });
         let apertado = direita || largura - esquerda < LARGURA_ACOMP + 440.0 + 60.0;
         self.alvo("guia_sobe", "smooth", if aviso && apertado { 1.0 } else { 0.0 });

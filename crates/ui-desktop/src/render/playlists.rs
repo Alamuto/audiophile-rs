@@ -287,12 +287,11 @@ impl Casca {
             }
             return;
         }
-        // `guia` (e `guia_conta`, `guia_baixar`, `guia_alvo`…): o tutorial com fatos de exemplo
+        // `guia` (e `guia_tocar`, `guia_acomp`, `guia_alvo`…): o tutorial com fatos de exemplo
         if qual.starts_with("guia") {
             match qual {
-                "guia_alvo_pasta" => self.abrir_para_captura("config:5", window, cx),
-                "guia_alvo" => self.abrir_para_captura("soulseek_conta", window, cx),
-                "guia_acomp" => self.abrir_para_captura("soulseek_novo", window, cx),
+                "guia_alvo_plugin" => self.abrir_para_captura("config:9", window, cx),
+                "guia_alvo" => self.abrir_para_captura("soulseek_novo", window, cx),
                 "guia_dialogo" => self.abrir_dialogo_simples(Dialogo::Ajuda(crate::guia_ui::Topico::Equivalencias)),
                 _ => {}
             }
@@ -900,7 +899,7 @@ impl Casca {
                 }
             }
             // R2.7c: faixas com 4 selecionadas e o menu delas
-            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" | "boas_vindas3" | "boas_vindas4" => {
+            "boas_vindas0" | "boas_vindas1" | "boas_vindas2" => {
                 let n = qual.as_bytes()[11] - b'0';
                 self.boas_vindas = Some(0);
                 self.passo_boas_vindas(Some(n as usize));
@@ -4203,12 +4202,13 @@ pub(crate) const CAPTURAS: &[&str] = &[
     "substitutas",
     "artista_populares",
     "guia",
+    "guia_tocar",
+    "guia_acomp",
+    "guia_alvo",
     "guia_dialogo",
     "boas_vindas0",
     "boas_vindas1",
     "boas_vindas2",
-    "boas_vindas3",
-    "boas_vindas4",
     "apagar",
     "aparelhos",
     "escolha",
