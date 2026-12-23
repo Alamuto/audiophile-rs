@@ -234,7 +234,15 @@ impl Destino {
     /// Os ids que podem estar na tela (o alvo muda com o estado dela).
     pub fn alvos(self) -> &'static [&'static str] {
         match self {
-            Destino::Spotify => &["sp_exportify"],
+            // o começo, a prévia do arquivo, o andamento ou o resumo: a tela muda com o que já veio
+            Destino::Spotify => &[
+                "sp_exportify",
+                "sp_trazer",
+                "sp_ligar",
+                "sp_pausar",
+                "sp_denovo",
+                "sp_todas_baixar",
+            ],
             Destino::Conta => &["slsk_criar"],
             Destino::Plugins => &["plugin_escolher"],
             Destino::Musicas => &["proc_ir", "proc_instalar"],
@@ -1072,7 +1080,11 @@ impl Casca {
         self.guia.acompanhando = (!ja).then_some(p);
         match d {
             Destino::Spotify => self.ir_pela_aba(Tela::Spotify, window, cx),
-            Destino::Conta => self.ir_pela_aba(Tela::Soulseek, window, cx),
+            // a entrada fica na aba Buscar: quem deixou outra aba aberta não acharia o botão
+            Destino::Conta => {
+                self.ir_pela_aba(Tela::Soulseek, window, cx);
+                self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
+            }
             Destino::Plugins => {
                 self.ir_pela_aba(Tela::Config, window, cx);
                 self.executar(&Acao::Config(AcaoConfig::Secao(Secao::Plugins)), window, cx);

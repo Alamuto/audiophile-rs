@@ -10,6 +10,40 @@ use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
 use crate::guia_ui::{AcaoGuia, Destino, GuiaUi};
 
+/// Roda um fluxo do tutorial e devolve o mundo como estava (a pasta da coleção, as marcas, a tela): os fluxos
+/// seguintes não podem herdar um perfil "novo".
+pub fn com_restauro(
+    b: &mut Bancada,
+    f: fn(&mut Bancada) -> Result<Option<String>, String>,
+) -> Result<Option<String>, String> {
+    let mut antes = None;
+    b.com_casca(|me, _, _| {
+        let c = me.motor.config();
+        antes = Some((
+            c.biblioteca.colecao.clone(),
+            c.biblioteca.pastas.clone(),
+            me.motor.guia_marcas(),
+        ));
+    });
+    let r = f(b);
+    b.com_casca(|me, w, cx| {
+        if let Some((colecao, pastas, marcas)) = antes.take() {
+            let _ = me.motor.mudar_config(|c| {
+                c.biblioteca.colecao = colecao;
+                c.biblioteca.pastas = pastas;
+            });
+            let _ = me.motor.guia_marcar(&marcas);
+        }
+        me.guia = GuiaUi::novo(&me.motor);
+        me.boas_vindas = None;
+        me.boas_vindas_fechando = false;
+        me.listas.dialogo = None;
+        me.executar(&app::Acao::Ir(Tela::Inicio), w, cx);
+    });
+    b.quadros(6);
+    r
+}
+
 /// Espera (com quadros) até `pronto` valer.
 fn ate(b: &mut Bancada, oque: &str, mut pronto: impl FnMut(&mut app::Casca) -> bool) -> Result<(), String> {
     for _ in 0..400 {
@@ -225,7 +259,15 @@ pub fn do_spotify(b: &mut Bancada) -> Result<Option<String>, String> {
     clicar_visivel(b, &botao)?;
     ate(b, "a tela do Spotify", |me| me.tela == Tela::Spotify)?;
     b.quadros(10);
-    b.arvore().achar("sp_exportify").map(|_| None)
+    let arv = b.arvore();
+    if Destino::Spotify.alvos().iter().any(|a| arv.achar(a).is_ok()) {
+        Ok(None)
+    } else {
+        Err(format!(
+            "a tela do Spotify abriu sem nenhum de {:?}",
+            Destino::Spotify.alvos()
+        ))
+    }
 }
 
 /// Sair no meio e retomar: fechar o cartão, reabrir pelo menu do perfil (Ajuda › Tutorial), e o progresso
@@ -295,7 +337,9 @@ pub fn alvos(b: &mut Bancada) -> Result<Option<String>, String> {
         // o alvo muda com o estado da tela (sem conta / conectado, rede ligada / desligada): basta um
         let achou = d.alvos().iter().any(|a| arv.achar(a).is_ok());
         if !achou {
-            faltam.push(format!("{d:?}: nenhum de {:?} na tela", d.alvos()));
+            let mut ha: Vec<&str> = arv.elementos.iter().map(|e| e.nome.as_str()).collect();
+            ha.truncate(40);
+            faltam.push(format!("{d:?}: nenhum de {:?} na tela (há {ha:?})", d.alvos()));
         }
     }
     b.com_casca(|me, w, cx| {
