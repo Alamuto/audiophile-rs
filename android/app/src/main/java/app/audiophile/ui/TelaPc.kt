@@ -62,7 +62,9 @@ import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
 import app.audiophile.Ligacao
 import app.audiophile.Sincronizacao
+import app.audiophile.OrigemDoConvite
 import app.audiophile.estado
+import app.audiophile.pedirParaParear
 import app.audiophile.tema.Icones
 import app.audiophile.tema.LocalPaleta
 import app.audiophile.tema.Tato
