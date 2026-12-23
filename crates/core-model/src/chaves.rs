@@ -14,6 +14,10 @@
 //! As de agrupar a coleção (`chave_album`, `chave_artistas`) ficam em `core-library/src/agrupar.rs`: são as do
 //! Dopamine e dependem do campo delimitado dele. O PC e o celular podem ter versões diferentes: mudar uma chave
 //! "não" pede migração dos dois lados. O teste `chaves_gravadas` compara todas com as da 2.5.1.
+//!
+//! Outras comparações são de outra coisa e ficam onde são usadas, todas sobre [`crate::texto`]: título parecido
+//! (`busca/faltando`, `spotify/casar`, `playlist_io`) e imagens (`core-meta/src/imagens`). O manifesto da conversão e o
+//! cache de metadados guardam o texto quase como veio, de propósito: são o formato que o arquivo deles já tem.
 
 use std::path::{Component, Path};
 
