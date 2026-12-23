@@ -2007,7 +2007,8 @@ impl Casca {
         let controles = vec![self.campo_filtro(v).into_any_element(), tocar];
         let topo = self.topo(tr!("Faixas"), sub, controles, p, v);
         let pilulas = Self::entrar(self.pilulas_facetas(v, cx).pb(px(12.0)), 1, p);
-        let vista_cfg = self.motor.config().vista;
+        let vista_cfg = self.motor.config();
+        let vista_cfg = &vista_cfg.vista;
         let compacta = vista_cfg.faixas_compactas;
         let visiveis: Vec<_> = COLUNAS
             .iter()
@@ -2130,7 +2131,8 @@ impl Casca {
         let tocando = esta && self.inst.estado == Estado::Tocando;
         let chave = format!("ht{fi}");
         let h = self.v(&chave, 0.0);
-        let vista_cfg = self.motor.config().vista;
+        let vista_cfg = self.motor.config();
+        let vista_cfg = &vista_cfg.vista;
         let compacta = vista_cfg.faixas_compactas;
         let capa = (!compacta).then(|| self.capa_grade_el(f.capa.as_deref(), 36.0, t().raio.small, v, cx));
         let estrelas = self

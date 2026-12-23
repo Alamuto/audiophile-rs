@@ -59,7 +59,7 @@ impl Motor {
         let pasta = self.soulseek_pasta();
         std::fs::create_dir_all(&pasta)?;
         self.soulseek_limpar_historico();
-        let c = slsk_client::Cliente::iniciar(self.config().soulseek, pasta)?;
+        let c = slsk_client::Cliente::iniciar(self.config().soulseek.clone(), pasta)?;
         let original = c.eventos();
         let (tx, rx) = async_channel::unbounded();
         let eu = self.clone();
@@ -155,7 +155,7 @@ impl Motor {
     /// `false`: falta usuário ou senha.
     pub fn soulseek_conectar(&self) -> bool {
         let senha = self.credenciais().soulseek.senha;
-        let c = self.config().soulseek;
+        let c = self.config().soulseek.clone();
         if senha.is_empty() || c.usuario.trim().is_empty() {
             return false;
         }
@@ -172,7 +172,7 @@ impl Motor {
     /// esteira, a wishlist, o celular, o Spotify, o "Baixar" das mais tocadas). Estar conectado agora é outra
     /// coisa ([`Motor::soulseek_conectado`]): a conexão cai e volta sozinha, a conta não se configura sozinha.
     pub fn soulseek_configurado(&self) -> bool {
-        let c = self.config().soulseek;
+        let c = self.config().soulseek.clone();
         c.ligado && !c.usuario.trim().is_empty() && self.soulseek_tem_senha()
     }
 
@@ -188,7 +188,7 @@ impl Motor {
     /// Muda a configuração do Soulseek: grava e manda ao cliente.
     pub fn soulseek_mudar(&self, f: impl FnOnce(&mut ConfigSoulseek)) -> Res<()> {
         self.mudar_config(|c| f(&mut c.soulseek))?;
-        self.soulseek_pedir(Pedido::Config(Box::new(self.config().soulseek)));
+        self.soulseek_pedir(Pedido::Config(Box::new(self.config().soulseek.clone())));
         Ok(())
     }
 

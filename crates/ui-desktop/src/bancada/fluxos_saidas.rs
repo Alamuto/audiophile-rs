@@ -115,7 +115,7 @@ pub fn faltam(b: &mut Bancada) -> Result<Option<String>, String> {
         // a seção seguinte abre no alto
         me.config_rolagem.set_offset(Default::default());
         if let Some(c) = antes {
-            let _ = me.motor.mudar_config(|x| *x = c);
+            let _ = me.motor.mudar_config(|x| *x = engine::Config::clone(&c));
         }
         me.aviso = None;
         let _ = std::fs::remove_file(me.motor.locais().dados.join("saidas.json"));

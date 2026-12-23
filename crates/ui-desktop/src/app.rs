@@ -1759,7 +1759,7 @@ impl Casca {
         self.ao_ver_social();
         self.sel_faixas.clear();
         self.ancora_sel = None;
-        let vista = self.motor.config().vista;
+        let vista = self.motor.config().vista.clone();
         if !vista.lembrar_rolagem {
             let nome = tela.chave();
             self.rolagens.retain(|k, _| *k != nome);
@@ -2639,7 +2639,7 @@ impl Casca {
         let Some(c) = self.colecao.clone() else {
             return false;
         };
-        let prefixos = self.motor.config().biblioteca.prefixos_ordem;
+        let prefixos = self.motor.config().biblioteca.prefixos_ordem.clone();
         let (lista, nomes): (Rc<Vec<usize>>, Vec<&str>) = match self.tela {
             Tela::Artistas => {
                 let l = self.vista_artistas();

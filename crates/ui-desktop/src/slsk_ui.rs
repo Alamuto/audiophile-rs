@@ -912,7 +912,7 @@ fn atributos(r: &Resultado) -> Vec<(u32, u32)> {
 impl Casca {
     /// Abertura do app: com a conta guardada e "conectar ao abrir", entra sozinho.
     pub fn slsk_ao_abrir(&mut self, cx: &mut Context<Self>) {
-        let c = self.motor.config().soulseek;
+        let c = self.motor.config().soulseek.clone();
         if c.ligado && c.conectar_ao_iniciar && self.motor.soulseek_tem_senha() && !c.usuario.trim().is_empty() {
             self.slsk_ligar(cx);
             self.motor.soulseek_conectar();
@@ -1341,7 +1341,7 @@ impl Casca {
             }
             AcaoSlsk::TestarBusca => self.testar_busca(cx),
             AcaoSlsk::Conectar => {
-                let c = self.motor.config().soulseek;
+                let c = self.motor.config().soulseek.clone();
                 if c.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha() {
                     self.slsk.criando = false;
                     self.abrir_dialogo_servico(Dialogo::Soulseek, window, cx);
@@ -1452,7 +1452,7 @@ impl Casca {
                 let Some(f) = self.slsk.buscas.get(self.slsk.busca_sel).map(|b| b.filtros.clone()) else {
                     return;
                 };
-                let c = self.motor.config().soulseek.busca;
+                let c = self.motor.config().soulseek.busca.clone();
                 let ja = c.filtros_ligados && c.filtros_padrao == f;
                 self.slsk_cfg(|c| {
                     c.busca.filtros_ligados = !ja && f.ativos() > 0;
@@ -1867,7 +1867,7 @@ impl Casca {
     /// Aba nova de busca, já com os filtros padrão (se ligados).
     fn nova_busca(&self, token: u32, termo: String, modo: Modo) -> Busca {
         let mut b = Busca::nova(token, termo, modo);
-        let c = self.motor.config().soulseek.busca;
+        let c = self.motor.config().soulseek.busca.clone();
         if c.filtros_ligados {
             b.filtros = c.filtros_padrao;
         }
@@ -1925,7 +1925,7 @@ impl Casca {
 
     /// Onde os downloads caem (a pasta configurada, ou a padrão).
     pub fn slsk_pasta_downloads(&self) -> PathBuf {
-        let p = self.motor.config().soulseek.transferencias.pasta_downloads;
+        let p = self.motor.config().soulseek.transferencias.pasta_downloads.clone();
         if p.as_os_str().is_empty() {
             dirs_downloads().join("Soulseek")
         } else {
@@ -1998,7 +1998,7 @@ impl Casca {
             self.tocar_som(Som::Atencao);
             return;
         }
-        let antes = self.motor.config().soulseek.usuario;
+        let antes = self.motor.config().soulseek.usuario.clone();
         let r = self.motor.soulseek_senha(&senha).and_then(|_| {
             self.motor.soulseek_mudar(|c| {
                 c.usuario = usuario.clone();

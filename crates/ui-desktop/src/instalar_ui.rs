@@ -340,7 +340,7 @@ impl Casca {
         if matches!(self.atualizacao, Atualizacao::Procurando | Atualizacao::Baixando) {
             return;
         }
-        let cfg = self.motor.config().atualizacoes;
+        let cfg = self.motor.config().atualizacoes.clone();
         if ao_abrir && (!cfg.verificar || cfg.endereco.trim().is_empty()) {
             return;
         }

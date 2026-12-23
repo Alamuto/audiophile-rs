@@ -198,7 +198,7 @@ impl Casca {
         if self.saidas_ui.contando.is_some() || andando || self.saidas_ui.previa.is_some() {
             return andando;
         }
-        let cfgs = self.motor.config().esteira.saidas_extras;
+        let cfgs = self.motor.config().esteira.saidas_extras.clone();
         let vencida = sits.into_iter().zip(cfgs).find(|(s, c)| {
             s.problema.is_none()
                 && self

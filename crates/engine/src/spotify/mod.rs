@@ -489,9 +489,9 @@ impl Motor {
 
     fn spotify_livre(&self) -> Option<u64> {
         let cfg = self.config();
-        let c = Some(cfg.esteira.colecao)
+        let c = Some(cfg.esteira.colecao.clone())
             .filter(|c| !c.as_os_str().is_empty())
-            .or_else(|| cfg.biblioteca.pastas.into_iter().next())?;
+            .or_else(|| cfg.biblioteca.pastas.clone().into_iter().next())?;
         core_pipeline::conversao::plano::espaco_livre(&c)
     }
 

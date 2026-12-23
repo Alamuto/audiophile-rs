@@ -291,7 +291,7 @@ pub(super) fn conferir(
     parar: &AtomicBool,
     avisar: &(dyn Fn(usize, usize) + Sync),
 ) -> Result<Plano, String> {
-    let c = motor.config().esteira;
+    let c = motor.config().esteira.clone();
     let colecao = &c.colecao;
     if !colecao.is_dir() {
         return Err(i18n::tr!("a pasta da coleção não está no lugar").to_owned());
@@ -461,7 +461,7 @@ pub(super) fn conferir(
 
 /// As faixas da coleção como a biblioteca do player as conhece (sem abrir os arquivos).
 fn da_biblioteca(motor: &Motor, colecao: &Path) -> HashMap<String, Etiqueta> {
-    let por = motor.config().biblioteca.albuns_por;
+    let por = motor.config().biblioteca.albuns_por.clone();
     let linhas = match motor.com_banco(|b| b.linhas_colecao_por(&por)) {
         Ok(l) => l,
         Err(e) => {

@@ -1320,7 +1320,8 @@ impl Casca {
     /// Destaque: o do tema, o do Windows ou uma das cores fixas. Bolinhas com anel no escolhido.
     /// As bolinhas de cor do destaque (Configurações e boas-vindas) e o nome do escolhido.
     pub(super) fn bolinhas_destaque(&mut self, _v: &V, cx: &mut Context<Self>) -> (Div, String) {
-        let atual = self.motor.config().interface.acento;
+        let atual = self.motor.config();
+        let atual = &atual.interface.acento;
         let padrao = crate::tokens::padrao().acento_padrao;
         let mut opcoes: Vec<(String, String, Cor, Option<&'static str>)> = vec![
             (String::new(), tr!("Do tema").into(), t().acento_padrao, None),
@@ -3146,7 +3147,8 @@ impl Casca {
     fn linhas_atualizacoes(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         use crate::instalar_ui::{self as iu, Atualizacao};
         use engine::atualizacoes::{Estado, VERSAO};
-        let cfg = self.motor.config().atualizacoes;
+        let cfg = self.motor.config();
+        let cfg = &cfg.atualizacoes;
         let portatil = crate::sistema::PORTATIL.load(std::sync::atomic::Ordering::Relaxed) && !iu::em_teste();
         let mut linhas = Vec::new();
 
@@ -3336,7 +3338,8 @@ impl Casca {
     /// Aparelhos (R5.5): o canal, o pareamento, o nome do PC e as pastas que não vão.
     fn blocos_aparelhos(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         use crate::aparelhos_ui::AcaoAparelhos;
-        let cfg = self.motor.config().rede;
+        let cfg = self.motor.config();
+        let cfg = &cfg.rede;
         let ligado = self.motor.remoto().is_some();
         let sw = self
             .chave_liga("cfg_rede_ligada", cfg.ligada, true, v)
@@ -3394,7 +3397,8 @@ impl Casca {
             cx,
         );
         use engine::streaming::PcAcordado;
-        let st = self.motor.config().streaming;
+        let st = self.motor.config();
+        let st = &st.streaming;
         const QUANDO: [PcAcordado; 3] = [PcAcordado::Sempre, PcAcordado::Ouvindo, PcAcordado::Nunca];
         let seg = self
             .segmentos(
@@ -3618,7 +3622,8 @@ impl Casca {
     fn blocos_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         use crate::esteira_ui::AcaoEsteira;
         let ee = |a: AcaoEsteira| Acao::Esteira(a);
-        let cfg = self.motor.config().esteira;
+        let cfg = self.motor.config();
+        let cfg = &cfg.esteira;
         let ligada = self.motor.esteira_ligada();
         let sw = self
             .chave_liga("cfg_est_ligada", cfg.ligada, true, v)

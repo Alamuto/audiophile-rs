@@ -176,7 +176,7 @@ impl Motor {
             ..Default::default()
         };
         let pasta_de = |rel: &str| rel.rsplit_once('/').map(|(p, _)| p.to_owned());
-        let colecao = self.config().esteira.colecao;
+        let colecao = self.config().esteira.colecao.clone();
         if !colecao.as_os_str().is_empty() {
             let mapa = core_pipeline::curadoria::playlists::MapaFaixas::new(&colecao, prontos);
             let dos_prontos =
@@ -303,7 +303,7 @@ impl Motor {
 
     /// As faixas da coleção que um pedido pronto trouxe, pelos IDs do catálogo.
     pub(crate) fn faixas_do_pedido(&self, p: &core_pipeline::pedidos::Pedido) -> Vec<String> {
-        let c = self.config().esteira;
+        let c = self.config().esteira.clone();
         // o que acabou de chegar pode ainda não estar no catálogo
         let _ = self.catalogo_do_celular();
         let ids = self.com_banco(|b| b.catalogo_ids()).unwrap_or_default();
@@ -349,7 +349,7 @@ impl Motor {
     pub fn estatisticas_do_aparelho(&self, id: &str, dados: &serde_json::Value) -> Res<(usize, usize)> {
         use core_pipeline::curadoria::estatisticas::{FaixaColecao, resolver_celular};
         use core_store::sincronia::TocadaNoAparelho;
-        let colecao = self.config().esteira.colecao;
+        let colecao = self.config().esteira.colecao.clone();
         if colecao.as_os_str().is_empty() {
             return Ok((0, 0));
         }
@@ -424,7 +424,7 @@ impl Motor {
         albuns: &manifesto::Albuns,
         livre: Option<u64>,
     ) -> Escolha {
-        let prontos = self.config().esteira.prontos;
+        let prontos = self.config().esteira.prontos.clone();
         let vistos: Vec<AlbumPronto> = albuns.iter().map(|(p, arqs)| AlbumPronto::de(p, arqs)).collect();
         let teto = livre.map(|l| {
             let tem = self.com_banco(|b| b.sync_entregues(&a.id)).unwrap_or_default();
@@ -573,7 +573,7 @@ impl Motor {
     /// (um aparelho que deve receber tem todos os arquivos, com o hash de agora). Devolve quantos
     /// mudaram.
     pub fn sincronia_avaliar(&self) -> usize {
-        let prontos = self.config().esteira.prontos;
+        let prontos = self.config().esteira.prontos.clone();
         if prontos.as_os_str().is_empty() {
             return 0;
         }
@@ -784,7 +784,7 @@ impl Motor {
 
     /// Quanto da escolha do aparelho já chegou (lê os prontos, sem calcular hash).
     pub fn andamento(&self, a: &Aparelho) -> Andamento {
-        let prontos = self.config().esteira.prontos;
+        let prontos = self.config().esteira.prontos.clone();
         if prontos.as_os_str().is_empty() || !a.pode(core_model::Permission::Receive) {
             return Andamento::default();
         }
@@ -824,8 +824,8 @@ impl Motor {
     /// As pastas de primeiro nível dos prontos (os "artistas" da escolha) e as playlists de
     /// `Playlists/`, para a tela escolher.
     pub fn opcoes_de_escolha(&self) -> (Vec<String>, Vec<String>) {
-        let prontos = self.config().esteira.prontos;
-        let ignorar = self.config().rede.ignorar;
+        let prontos = self.config().esteira.prontos.clone();
+        let ignorar = self.config().rede.ignorar.clone();
         let mut artistas: Vec<String> = std::fs::read_dir(&prontos)
             .into_iter()
             .flatten()

@@ -640,7 +640,7 @@ impl Motor {
                 self.esteira(Comando::Avisar(pasta.clone(), "soulseek".into()));
             }
             slsk_client::Evento::DownloadConcluido { arquivo, usuario, .. } => {
-                let t = self.config().soulseek.transferencias;
+                let t = self.config().soulseek.transferencias.clone();
                 if solto(
                     arquivo,
                     &t.pasta_downloads,

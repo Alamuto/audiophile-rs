@@ -411,7 +411,7 @@ impl HubMotor {
             .m
             .manifesto_para_com(a, livre)
             .map_err(|e| erro(codigos::INDISPONIVEL, e.to_string()))?;
-        let prontos = self.m.config().esteira.prontos;
+        let prontos = self.m.config().esteira.prontos.clone();
         let mapa: std::collections::HashMap<String, (PathBuf, u64)> = man
             .arquivos()
             .map(|x| (x.hash.clone(), (prontos.join(&x.caminho), x.tamanho)))
@@ -463,7 +463,7 @@ impl HubMotor {
         artista: &str,
         album: &str,
     ) -> Result<(PathBuf, String), ErroRemoto> {
-        let c = self.m.config().esteira;
+        let c = self.m.config().esteira.clone();
         if c.colecao.as_os_str().is_empty() {
             return Err(erro(codigos::INDISPONIVEL, "a esteira não tem coleção escolhida"));
         }
@@ -755,7 +755,7 @@ impl Hub for HubMotor {
                 }))
             }
             Operacao::EstatisticasPc => {
-                let prontos = m.config().esteira.prontos;
+                let prontos = m.config().esteira.prontos.clone();
                 let arq = prontos
                     .join(core_pipeline::curadoria::AUDIOFILO)
                     .join(core_pipeline::curadoria::estatisticas::NOME_PC);
@@ -784,7 +784,7 @@ impl Hub for HubMotor {
                 }))
             }
             Operacao::Amigos => {
-                let s = m.config().soulseek;
+                let s = m.config().soulseek.clone();
                 Ok(json!({
                     "user": s.usuario,
                     "friends": s.amigos.iter().map(|a| json!({

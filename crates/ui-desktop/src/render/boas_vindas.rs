@@ -255,10 +255,11 @@ impl Casca {
         let pe = self.bv_rodape(None, (tr!("Começar"), Acao::BoasVindas(Some(1))), v, cx);
         // R7.12: o idioma logo na primeira tela (o do sistema já vem escolhido)
         // R8.10: com 25 idiomas, o mesmo menu das configurações (segmentos não cabem)
-        let atual = self.motor.config().interface.idioma;
+        let atual = self.motor.config();
+        let atual = &atual.interface.idioma;
         let idiomas = div().w(px(320.0)).child(self.seletor(
             "bv_idioma_sel",
-            crate::config_ui::nome_idioma(&atual),
+            crate::config_ui::nome_idioma(atual),
             Acao::Config(crate::config_ui::AcaoConfig::MenuIdioma),
             v,
             cx,
@@ -291,9 +292,9 @@ impl Casca {
         // uma pasta só (1.1.1): a da coleção; quem já tinha pastas separadas continua vendo as dele
         let cfg = self.motor.config();
         let pastas = if cfg.biblioteca.colecao.as_os_str().is_empty() {
-            cfg.biblioteca.pastas
+            cfg.biblioteca.pastas.clone()
         } else {
-            vec![cfg.biblioteca.colecao]
+            vec![cfg.biblioteca.colecao.clone()]
         };
         let mut lista = div().flex().flex_col().gap(px(8.0));
         if pastas.is_empty() {

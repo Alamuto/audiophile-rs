@@ -49,7 +49,8 @@ fn gb(b: u64) -> String {
 impl Casca {
     /// As linhas da caixa "Saídas extras".
     pub(super) fn linhas_saidas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
-        let cfg = self.motor.config().esteira;
+        let cfg = self.motor.config();
+        let cfg = &cfg.esteira;
         let sits = self
             .saidas_ui
             .demo

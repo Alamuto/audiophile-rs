@@ -106,7 +106,7 @@ impl Casca {
         let eu = cx.weak_entity();
         window.on_window_should_close(cx, move |_, cx| {
             let _ = eu.update(cx, |me, _| me.salvar());
-            let c = motor.config().sistema;
+            let c = motor.config().sistema.clone();
             if c.fechar_para_bandeja && c.icone_na_bandeja && hwnd != 0 {
                 sistema::esconder(hwnd);
                 false

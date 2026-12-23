@@ -60,7 +60,7 @@ impl Casca {
             return;
         }
         // só o que é da coleção é trocado; o arquivo de fora fica onde está, e a versão nova entra na coleção
-        let colecao = self.motor.config().esteira.colecao;
+        let colecao = self.motor.config().esteira.colecao.clone();
         let (da_colecao, de_fora): (Vec<PathBuf>, Vec<PathBuf>) = novos
             .iter()
             .cloned()

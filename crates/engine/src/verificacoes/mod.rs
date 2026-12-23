@@ -440,7 +440,7 @@ impl Motor {
 
     /// Está na hora da verificação agendada?
     pub fn verificacoes_devida(&self, parado_min: u64) -> bool {
-        let c = self.config().verificacoes;
+        let c = self.config().verificacoes.clone();
         if c.ligadas().is_empty() {
             return false;
         }
@@ -1058,7 +1058,7 @@ impl Motor {
     /// O pedido de troca: o link do plugin, só plugins; a faixa antiga vai para `_substituidos` quando a nova
     /// chegar.
     fn pedir_troca(&self, p: &Pendente, link: &str) -> Result<String, String> {
-        let colecao = self.config().esteira.colecao;
+        let colecao = self.config().esteira.colecao.clone();
         if colecao.as_os_str().is_empty() {
             return Err(i18n::tr!("escolha a pasta da coleção primeiro").to_owned());
         }
@@ -1098,7 +1098,7 @@ impl Motor {
             .pedido(pedido)
             .map_err(|e| e.to_string())?
             .ok_or_else(|| i18n::tr!("o pedido da troca não existe mais").to_owned())?;
-        let colecao = self.config().esteira.colecao;
+        let colecao = self.config().esteira.colecao.clone();
         let r = desfazer_troca(&colecao, &p.laudo, &p.arquivos, jiff::Timestamp::now());
         let msg = match r? {
             Desfeito::SoCancelou => {

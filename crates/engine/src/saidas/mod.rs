@@ -328,6 +328,7 @@ impl Motor {
         self.config()
             .esteira
             .saidas_extras
+            .clone()
             .into_iter()
             .find(|s| motor_saidas::chave(&s.pasta) == chave)
     }
@@ -556,7 +557,7 @@ impl Motor {
                 None => return Fim::Pronto(0),
             },
         };
-        let c = self.config().esteira;
+        let c = self.config().esteira.clone();
         let mut op = match motor_saidas::opcoes(&da_config(s), c.recomprimir_com_perdas) {
             Ok(op) => op,
             Err(e) => return Fim::Erro(e),
@@ -813,6 +814,7 @@ fn rodar(motor: &Motor, rx: &Receiver<()>) {
             .config()
             .esteira
             .saidas_extras
+            .clone()
             .into_iter()
             .filter(|s| s.manter_em_dia && s.ligada)
             .collect();
@@ -854,7 +856,7 @@ fn rodar(motor: &Motor, rx: &Receiver<()>) {
 /// O próximo trabalho pedido pela pessoa, na ordem da configuração.
 fn pendente(motor: &Motor) -> Option<(SaidaExtraCfg, String, Tipo)> {
     let c = motor.config();
-    c.esteira.saidas_extras.into_iter().find_map(|s| {
+    c.esteira.saidas_extras.clone().into_iter().find_map(|s| {
         let k = motor_saidas::chave(&s.pasta);
         let t = motor.saidas_ler(|m| m.get(&k).and_then(|g| g.trabalho.clone()))?;
         (!t.pausado).then_some((s, k, t.tipo))

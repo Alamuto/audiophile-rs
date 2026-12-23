@@ -105,7 +105,7 @@ impl Casca {
                     "listenbrainz" => Dialogo::ListenBrainz,
                     _ => {
                         // Discord com ID já salvo: só liga
-                        let id = self.motor.config().discord.id_aplicativo;
+                        let id = self.motor.config().discord.id_aplicativo.clone();
                         if !id.trim().is_empty() {
                             self.alternar_opcao(Opcao::Discord, Some(true));
                             return;
@@ -191,7 +191,7 @@ impl Casca {
             Dialogo::ListenBrainz => vec![secreto(tr!("Token do usuário"), window, cx)],
             Dialogo::Discord => {
                 let e = novo(tr!("ID do aplicativo (só números)"), window, cx);
-                let atual = self.motor.config().discord.id_aplicativo;
+                let atual = self.motor.config().discord.id_aplicativo.clone();
                 if !atual.is_empty() {
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
@@ -200,22 +200,22 @@ impl Casca {
             Dialogo::ItemDeLista(l) => {
                 let e = novo(l.dica(), window, cx);
                 if *l == crate::config_ui::Lista::NomePc {
-                    let atual = self.motor.config().rede.nome;
+                    let atual = self.motor.config().rede.nome.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
                 if *l == crate::config_ui::Lista::RelayProprio {
-                    let atual = self.motor.config().rede.relay;
+                    let atual = self.motor.config().rede.relay.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
                 if *l == crate::config_ui::Lista::EnderecoAtualizacoes {
-                    let atual = self.motor.config().atualizacoes.endereco;
+                    let atual = self.motor.config().atualizacoes.endereco.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
                 vec![e]
             }
             Dialogo::Soulseek => {
                 let u = novo(tr!("Nome de usuário"), window, cx);
-                let atual = self.motor.config().soulseek.usuario;
+                let atual = self.motor.config().soulseek.usuario.clone();
                 if !atual.is_empty() {
                     u.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }

@@ -585,7 +585,7 @@ fn rodar(args: Vec<String>) -> engine::Res<ExitCode> {
             );
         }
         "pastas" => {
-            for p in m.config().biblioteca.pastas {
+            for p in m.config().biblioteca.pastas.clone() {
                 println!("  {}{}", p.display(), if p.is_dir() { "" } else { "  (inacessível)" });
             }
         }
@@ -1112,7 +1112,7 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
     use core_pipeline::pedidos::Pedidos;
     let sub = params.first().map(String::as_str).unwrap_or("");
     if sub.is_empty() || sub == "listar" {
-        let c = m.config().esteira;
+        let c = m.config().esteira.clone();
         let pasta = |p: &std::path::Path| {
             if p.as_os_str().is_empty() {
                 "?".to_owned()
@@ -1196,7 +1196,7 @@ fn esteira(m: &Motor, params: &[String]) -> Result<ExitCode, Box<dyn std::error:
                 c.esteira.recebidos = p.clone();
             }
         })?;
-        let c = m.config().esteira;
+        let c = m.config().esteira.clone();
         if ligar && c.colecao.as_os_str().is_empty() {
             eprintln!("ligada, mas sem coleção: audiophile esteira ligar PASTA");
             return Ok(ExitCode::from(2));
@@ -1685,7 +1685,7 @@ fn aparelhos(m: &Motor, params: &[String]) -> engine::Res<ExitCode> {
     let alvo = params.get(1).map(String::as_str).unwrap_or("");
     match sub {
         "" | "listar" => {
-            let c = m.config().rede;
+            let c = m.config().rede.clone();
             println!(
                 "canal dos aparelhos: {}{}",
                 if c.ligada {

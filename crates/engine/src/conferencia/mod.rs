@@ -224,7 +224,7 @@ impl Motor {
 
     /// Os arquivos sem perdas da coleção (as cópias também: é entre elas que se escolhe), com a data de entrada.
     fn conferencia_lista(&self) -> Vec<(PathBuf, i64)> {
-        let por = self.config().biblioteca.albuns_por;
+        let por = self.config().biblioteca.albuns_por.clone();
         self.com_banco(|b| b.linhas_colecao_por(&por))
             .unwrap_or_default()
             .into_iter()

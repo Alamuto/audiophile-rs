@@ -115,7 +115,8 @@ impl Linha {
 impl Casca {
     /// As linhas da lateral na ordem de desenho.
     fn linhas_biblioteca(&self) -> Vec<Linha> {
-        let cfg = self.motor.config().interface;
+        let cfg = self.motor.config();
+        let cfg = &cfg.interface;
         let ocultas = &cfg.telas_ocultas;
         let recolhida = |k: &str| cfg.secoes_recolhidas.iter().any(|x| x == k);
         let mut v = Vec::new();

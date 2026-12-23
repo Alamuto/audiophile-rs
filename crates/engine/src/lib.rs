@@ -143,7 +143,7 @@ pub type Res<T> = Result<T, Erro>;
 
 struct Interno {
     locais: Locais,
-    config: Mutex<Config>,
+    config: Mutex<Arc<Config>>,
     banco: Mutex<Banco>,
     /// Uma varredura de cada vez; ela usa uma conexão só dela, para a tela, a esteira e os aparelhos
     /// não esperarem a coleção inteira ser lida (o PC travava a cada varredura).
@@ -225,7 +225,7 @@ impl Motor {
         let cred = cofre.ler().inspect_err(|e| warn!("credenciais: {e}")).ok();
         Ok(Self(Arc::new(Interno {
             locais,
-            config: Mutex::new(config),
+            config: Mutex::new(Arc::new(config)),
             banco: Mutex::new(banco),
             varrendo: Mutex::new(()),
             eventos,
@@ -255,17 +255,19 @@ impl Motor {
         &self.0.locais
     }
 
-    pub fn config(&self) -> Config {
+    /// A configuração de agora, compartilhada: ler não copia nada (eram ~110 alocações por chamada, várias por
+    /// quadro). Quem guarda o retorno fica com a foto daquele instante.
+    pub fn config(&self) -> Arc<Config> {
         self.0.config.lock().unwrap().clone()
     }
 
     /// Muda a configuração e grava o arquivo.
     pub fn mudar_config(&self, f: impl FnOnce(&mut Config)) -> Res<()> {
         let mut c = self.0.config.lock().unwrap();
-        let mut nova = c.clone();
+        let mut nova = Config::clone(&c);
         f(&mut nova);
         nova.gravar(&self.0.locais.config)?;
-        *c = nova;
+        *c = Arc::new(nova);
         Ok(())
     }
 
@@ -325,15 +327,15 @@ impl Motor {
     fn opcoes(&self) -> Opcoes {
         let c = self.config();
         let mut op = Opcoes::new(self.0.locais.capas());
-        op.separadores = c.biblioteca.separadores_artista;
-        op.excecoes = c.biblioteca.nao_separar;
+        op.separadores = c.biblioteca.separadores_artista.clone();
+        op.excecoes = c.biblioteca.nao_separar.clone();
         op
     }
 
     /// Acerta as pastas do banco com as da configuração: pasta nova entra, pasta tirada sai
     /// (com as faixas). Devolve (id, caminho) das pastas da coleção.
     fn acertar_pastas(&self, b: &mut Banco) -> Res<Vec<(i64, PathBuf)>> {
-        let pastas = self.config().biblioteca.pastas;
+        let pastas = self.config().biblioteca.pastas.clone();
         let chaves: Vec<String> = pastas.iter().map(|p| p.to_string_lossy().into_owned()).collect();
         for velha in b.pastas()? {
             if !chaves.contains(&velha.caminho) {
@@ -841,6 +843,21 @@ mod tests {
     #[test]
     fn module_name() {
         assert_eq!(super::MODULE, "engine");
+    }
+
+    #[test]
+    fn ler_a_config_nao_copia_e_a_foto_nao_muda() {
+        let base = std::env::temp_dir().join(format!("audiophile-config-arc-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let m = Motor::abrir(Locais::em(&base)).unwrap();
+        let antes = m.config();
+        assert!(Arc::ptr_eq(&antes, &m.config()), "a mesma config, sem cópia");
+        let volume = antes.audio.volume;
+        m.mudar_config(|c| c.audio.volume = volume / 2).unwrap();
+        assert_eq!(antes.audio.volume, volume, "quem já lia fica com a foto");
+        assert_eq!(m.config().audio.volume, volume / 2);
+        drop(m);
+        let _ = std::fs::remove_dir_all(&base);
     }
 
     #[test]

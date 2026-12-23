@@ -218,7 +218,7 @@ fn main() {
         i18n::pseudo_longo(true);
     }
     let barra_do_sistema = motor.config().interface.barra_do_sistema;
-    let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote);
+    let nome_pacote = arg("--pacote").unwrap_or_else(|| motor.config().interface.pacote.clone());
     pacote::definir((!nome_pacote.trim().is_empty()).then(|| motor.locais().temas().join(nome_pacote.trim())));
     if let Some(a) = tokens::recarregar(motor.config().interface.tamanho_texto) {
         pacote::avisar(a);

@@ -39,7 +39,7 @@ fn arquivo(motor: &Motor, artista: &str, album: &str) -> PathBuf {
 
 /// A história guardada, se ainda vale para o idioma de agora.
 pub fn guardada(motor: &Motor, artista: &str, album: &str) -> Option<Historia> {
-    let idioma = motor.config().interface.idioma;
+    let idioma = motor.config().interface.idioma.clone();
     let h: Historia = serde_json::from_slice(&std::fs::read(arquivo(motor, artista, album)).ok()?).ok()?;
     let vale = if h.texto.is_empty() {
         h.quando + DE_NOVO_S > agora()
@@ -54,7 +54,7 @@ pub fn buscar(motor: &Motor, artista: &str, album: &str) -> Result<Historia, cor
     if let Some(h) = guardada(motor, artista, album) {
         return Ok(h);
     }
-    let idioma = motor.config().interface.idioma;
+    let idioma = motor.config().interface.idioma.clone();
     let mut h = Historia {
         pedido_em: idioma.clone(),
         quando: agora(),

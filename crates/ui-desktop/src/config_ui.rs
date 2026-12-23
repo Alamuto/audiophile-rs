@@ -995,7 +995,7 @@ impl Casca {
             AcaoConfig::AbrirPasta(p) => abrir_no_sistema(p),
             AcaoConfig::Atualizar => self.atualizar_colecao(cx),
             AcaoConfig::MenuSaida => {
-                let atual = self.motor.config().audio.dispositivo;
+                let atual = self.motor.config().audio.dispositivo.clone();
                 let mut itens = vec![{
                     let mut i = crate::listas::ItemSuspenso::novo(
                         "speaker",
@@ -1035,7 +1035,7 @@ impl Casca {
                 aplicar_audio(&self.player, &self.motor.config().audio);
             }
             AcaoConfig::MenuPredefinido => {
-                let atual = self.motor.config().audio.eq_predefinido;
+                let atual = self.motor.config().audio.eq_predefinido.clone();
                 let itens = PREDEFINIDOS
                     .iter()
                     .enumerate()
@@ -1257,7 +1257,7 @@ impl Casca {
                 self.recalcular_acento(cx);
             }
             AcaoConfig::MenuIdioma => {
-                let atual = self.motor.config().interface.idioma;
+                let atual = self.motor.config().interface.idioma.clone();
                 let mut itens = vec![
                     crate::listas::ItemSuspenso::novo(
                         "monitor",
@@ -1474,7 +1474,7 @@ impl Casca {
     /// Deslizador arrastado: muda o valor (a gravação no arquivo fica para quando soltar).
     pub fn ajustar(&mut self, aj: Ajuste, fracao: f32) {
         let v = aj.de_fracao(fracao);
-        let mut c = self.motor.config();
+        let mut c = engine::Config::clone(&self.motor.config());
         if (aj.ler(&c) - v).abs() < f32::EPSILON {
             return;
         }
@@ -1539,7 +1539,10 @@ impl Casca {
     /// Muda a lista de filtros (o editor paramétrico). `gravar`: vai para o arquivo agora; senão fica em
     /// edição (o arrasto grava ao soltar). Ganhos de ±20 dB, Q de 0,1 a 10, 20 Hz a 20 kHz.
     pub fn mudar_eq(&mut self, gravar: bool, f: impl FnOnce(&mut Vec<engine::config::FiltroEqCfg>)) {
-        let mut c = self.config_em_edicao.clone().unwrap_or_else(|| self.motor.config());
+        let mut c = self
+            .config_em_edicao
+            .clone()
+            .unwrap_or_else(|| engine::Config::clone(&self.motor.config()));
         let mut l = filtros_editor(&c.audio);
         f(&mut l);
         for x in &mut l {
@@ -1844,7 +1847,7 @@ impl Casca {
     /// Liga (ou desliga) o observador das pastas, conforme a configuração.
     pub fn reiniciar_observador(&mut self) {
         self.observador = None;
-        let c = self.motor.config().biblioteca;
+        let c = self.motor.config().biblioteca.clone();
         if c.observar_pastas && !c.pastas.is_empty() {
             match self.motor.observar() {
                 Ok(o) => self.observador = Some(o),

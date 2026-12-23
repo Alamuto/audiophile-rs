@@ -128,7 +128,8 @@ impl Casca {
 
     /// "Verificar agora", ou o andamento com pausar e cancelar; e o resumo da última.
     fn verif_painel(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let cfg = self.motor.config().verificacoes;
+        let cfg = self.motor.config();
+        let cfg = &cfg.verificacoes;
         let mut cartao = Self::verif_cartao(v);
         match self.verificacoes_ui.rodando_agora() {
             Some(pr) => {

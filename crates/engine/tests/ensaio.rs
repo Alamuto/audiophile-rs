@@ -345,7 +345,7 @@ impl Palco {
 
     /// Um álbum que já estava no PC: entra pela pasta de recebidos, como um download manual antigo.
     fn semear(&self, a: &Album) -> String {
-        let recebidos = self.motor.config().soulseek.transferencias.pasta_downloads;
+        let recebidos = self.motor.config().soulseek.transferencias.pasta_downloads.clone();
         let pasta = gravar_album(&recebidos, a);
         assert!(
             self.motor
@@ -364,7 +364,7 @@ impl Palco {
     }
 
     fn prontos(&self) -> PathBuf {
-        self.motor.config().esteira.prontos
+        self.motor.config().esteira.prontos.clone()
     }
 
     fn chamar(&self, op: Operacao) -> Value {
@@ -737,7 +737,7 @@ fn melhorar_a_qualidade() {
         candidato,
     });
     p.esperar_estado(&id, Estado::Pronto);
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let substituidos: Vec<_> = walk(&colecao)
         .into_iter()
         .filter(|x| x.contains("_substituidos"))
@@ -806,7 +806,7 @@ fn fechar_no_meio_do_download_e_retomar() {
     let mut p = Palco::montar_com("retomar", &[DUMMY], Some(64));
     let id = p.pedir_album("Portishead Dummy");
     p.esperar_estado(&id, Estado::Baixando);
-    let incompletos = p.motor.config().soulseek.transferencias.pasta_incompletos;
+    let incompletos = p.motor.config().soulseek.transferencias.pasta_incompletos.clone();
     let parcial = ate("bytes no arquivo incompleto", || {
         let n: u64 = walk(&incompletos)
             .iter()
@@ -876,7 +876,7 @@ fn completar_album_pelo_celular() {
         _ => Some(()),
     });
     p.esperar_estado(&id, Estado::Pronto);
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let faixas: Vec<String> = walk(&colecao)
         .into_iter()
         .filter(|f| f.contains("Dummy") && f.ends_with(".flac"))
@@ -1015,7 +1015,7 @@ fn muitos_pedidos_de_uma_vez() {
     for id in &ids {
         p.esperar_estado(id, Estado::NoCelular);
     }
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let flacs = walk(&colecao).into_iter().filter(|f| f.ends_with(".flac")).count();
     assert_eq!(flacs, 8, "nada duplicado na coleção: {:#?}", walk(&colecao));
 }
@@ -1047,7 +1047,7 @@ fn mesmo_album_pedido_duas_vezes() {
             eprintln!("  {id}: {:?} -> {:?}: {}", e.de, e.para, e.motivo);
         }
     }
-    let colecao = p.motor.config().esteira.colecao;
+    let colecao = p.motor.config().esteira.colecao.clone();
     let flacs: Vec<String> = walk(&colecao)
         .into_iter()
         .filter(|f| f.ends_with(".flac") && !f.contains("_substituidos"))

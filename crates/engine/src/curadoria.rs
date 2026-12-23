@@ -47,7 +47,7 @@ impl Motor {
     /// A pasta que vem do celular (a configurada, ou `<pai dos prontos>/do-celular` se existir, ou a
     /// `do-celular` dos dados do app, onde o canal dos aparelhos grava, R5).
     pub fn do_celular(&self) -> Option<PathBuf> {
-        let e = self.config().esteira;
+        let e = self.config().esteira.clone();
         if !e.do_celular.as_os_str().is_empty() {
             return Some(e.do_celular);
         }
@@ -68,7 +68,7 @@ impl Motor {
 
     /// A lixeira da curadoria.
     pub fn lixeira(&self) -> PathBuf {
-        let e = self.config().esteira;
+        let e = self.config().esteira.clone();
         let prontos = Some(e.prontos.as_path()).filter(|p| !p.as_os_str().is_empty());
         curadoria::raiz_lixeira(prontos, &e.colecao)
     }
@@ -246,7 +246,7 @@ impl Motor {
 
     /// As faixas voltaram à coleção (desfazer): os Opus que já tinham saído dos prontos voltam também.
     pub(crate) fn devolver_aos_prontos(&self, faixas: &[PathBuf]) -> usize {
-        let prontos = self.config().esteira.prontos;
+        let prontos = self.config().esteira.prontos.clone();
         let mut g = self.0.curadoria.lock().unwrap();
         g.propagador
             .get_or_insert_with(remocao::Propagador::new)

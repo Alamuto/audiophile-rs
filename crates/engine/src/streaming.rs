@@ -549,7 +549,7 @@ impl Motor {
     /// De onde sai o som de uma faixa do catálogo nesta qualidade. Converte na hora se preciso.
     pub fn fonte_de(&self, id: &str, q: Qualidade) -> Result<Fonte, ErroRemoto> {
         let (original, f) = self.faixa_do_catalogo(id)?;
-        let prontos = self.config().esteira.prontos;
+        let prontos = self.config().esteira.prontos.clone();
         let pronto = (!f.rel.is_empty())
             .then(|| prontos.join(&f.rel))
             .filter(|p| p.is_file());
@@ -864,7 +864,7 @@ impl Motor {
 
     /// O PC tem estes arquivos agora? Lê cada um do disco: é a resposta que deixa o celular apagar o dele.
     pub(crate) fn conferir_arquivos(&self, v: &[sync::protocolo::RecebidoArquivo]) -> Vec<bool> {
-        let prontos = self.config().esteira.prontos;
+        let prontos = self.config().esteira.prontos.clone();
         if prontos.as_os_str().is_empty() {
             return vec![false; v.len()];
         }

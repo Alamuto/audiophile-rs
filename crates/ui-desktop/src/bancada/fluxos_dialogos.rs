@@ -112,7 +112,7 @@ fn aberto(b: &mut Bancada) -> Option<(&'static str, bool)> {
 fn abrir(b: &mut Bancada, captura: &str) -> Option<(&'static str, bool)> {
     // as páginas embaixo buscariam fotos e textos na internet, com espera de verdade entre as tentativas
     b.com_casca(|me, _, _| {
-        let s = me.motor.config().servicos;
+        let s = me.motor.config().servicos.clone();
         if s.imagens_de_artistas || s.baixar_capas {
             let _ = me.motor.mudar_config(|c| {
                 (c.servicos.imagens_de_artistas, c.servicos.baixar_capas) = (false, false);
@@ -393,7 +393,7 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
     b.com_casca(|me, _, _| faixas = me.colecao.as_ref().map_or(0, |c| c.faixas.len()));
     let (mut buscava, mut preparo) = ((false, false), Ok(()));
     b.com_casca(|me, _, _| {
-        let s = me.motor.config().servicos;
+        let s = me.motor.config().servicos.clone();
         buscava = (s.imagens_de_artistas, s.baixar_capas);
         // "Apagar playlist" pergunta sobre a escolhida
         me.listas.sel = me.listas.sel.or_else(|| me.listas.playlists.first().map(|p| p.id));

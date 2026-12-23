@@ -159,7 +159,7 @@ fn e_extra(rel: &str) -> bool {
 
 impl Motor {
     fn prontos_ou_erro(&self) -> Res<PathBuf> {
-        let p = self.config().esteira.prontos;
+        let p = self.config().esteira.prontos.clone();
         if p.as_os_str().is_empty() || !p.is_dir() {
             return Err(Erro::Arquivo("o PC não tem pasta de prontos".into()));
         }
@@ -185,7 +185,7 @@ impl Motor {
             .map(|x| chave_musica(&x.rel))
             .collect();
         // cada linha da biblioteca → a música dos prontos que saiu dela
-        let colecao = self.config().esteira.colecao;
+        let colecao = self.config().esteira.colecao.clone();
         let mapa = core_pipeline::curadoria::playlists::MapaFaixas::new(&colecao, &prontos);
         let mut linhas: HashMap<String, core_store::LinhaColecao> = HashMap::new();
         let mut fora = 0;

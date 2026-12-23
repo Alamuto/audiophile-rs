@@ -65,7 +65,8 @@ impl Casca {
     }
 
     pub(super) fn tela_comunidade(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        let cfg = self.motor.config().soulseek;
+        let cfg = self.motor.config();
+        let cfg = &cfg.soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();
         let demo = matches!(&self.slsk.estado, engine::soulseek::Estado::Conectado { usuario, .. } if usuario == "ouvinte_exemplo");
         let online = cfg
@@ -217,7 +218,8 @@ impl Casca {
         self.alvo("social_aba", "smooth", i_sel);
         let x = self.v("social_aba", i_sel);
         let sc = &self.social;
-        let amigos = self.motor.config().soulseek.amigos;
+        let amigos = self.motor.config();
+        let amigos = &amigos.soulseek.amigos;
         // (número, destaque): menções e não lidas pedem atenção; o resto só conta
         let contagem = |a: AbaSocial| -> (usize, bool) {
             match a {
@@ -1160,10 +1162,11 @@ impl Casca {
             .config()
             .soulseek
             .amigos
+            .clone()
             .into_iter()
             .map(|a| a.nome)
             .collect();
-        let nosso = self.motor.config().soulseek.usuario;
+        let nosso = self.motor.config().soulseek.usuario.clone();
         // sala privada nossa (ou em que somos operadores): dá para convidar
         let pode_convidar = s
             .privada
@@ -1624,7 +1627,7 @@ impl Casca {
     // ------------------------------------------------------------------ amigos
 
     fn aba_amigos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let mut amigos = self.motor.config().soulseek.amigos;
+        let mut amigos = self.motor.config().soulseek.amigos.clone();
         let st = |a: &Amigo, s: &crate::social_ui::Social| s.status.get(&a.nome).copied();
         // conectados primeiro, depois ausentes, depois o resto; por nome
         amigos.sort_by(|a, b| {
@@ -1921,7 +1924,8 @@ impl Casca {
     // ------------------------------------------------------------------ interesses
 
     fn aba_interesses(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let int = self.motor.config().soulseek.interesses;
+        let int = self.motor.config();
+        let int = &int.soulseek.interesses;
         let gosto = self.botao(
             "social_gosto",
             Some("thumbs-up"),

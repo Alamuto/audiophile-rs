@@ -59,7 +59,8 @@ fn qualidade(c: &Candidato) -> String {
 impl Casca {
     pub(super) fn tela_esteira(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         self.esteira_ao_mostrar(cx);
-        let c = self.motor.config().esteira;
+        let c = self.motor.config();
+        let c = &c.esteira;
         let ligada = self.motor.esteira_ligada();
         let topo = self.topo_esteira(ligada, c.colecao.as_os_str().is_empty(), p, v, cx);
         if c.colecao.as_os_str().is_empty() || !ligada {
