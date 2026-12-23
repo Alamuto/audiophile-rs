@@ -1656,7 +1656,13 @@ impl Casca {
                     } else {
                         v.ac_a(0.10)
                     })
-                    .text_color(if perda { v.fraco() } else { v.ac() })
+                    .text_color(if perda {
+                        v.fraco()
+                    } else {
+                        // legível também sobre a etiqueta tingida com o próprio acento
+                        let etiqueta = cor::misturar(v.p.surface_raised, v.acento, 0.2);
+                        hsla(cor::legivel(v.acento, etiqueta, 5.0))
+                    })
                     .font_features(tnum())
                     .child(qual);
                 base.bg(hsla(com_alfa(v.p.text, 0.035 * h)))
