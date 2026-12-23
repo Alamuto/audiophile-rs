@@ -1207,6 +1207,12 @@ impl Servidor {
         ponto::atraso_ms(g.get(id)?.last()?)
     }
 
+    /// Quantas faixas o aparelho ainda pode abrir ao mesmo tempo ([`FLUXOS_POR_APARELHO`] com nenhuma aberta).
+    pub fn vagas_de_ouvir(&self, id: &str) -> usize {
+        let g = self.n.fluxos.lock().unwrap();
+        g.get(id).map_or(FLUXOS_POR_APARELHO, |s| s.available_permits())
+    }
+
     /// Por onde um aparelho conectado fala: "local", "direto" ou "relay".
     pub fn lugar(&self, id: &str) -> Option<&'static str> {
         let g = self.n.conexoes.lock().unwrap();
