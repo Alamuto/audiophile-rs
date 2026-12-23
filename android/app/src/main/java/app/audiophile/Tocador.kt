@@ -292,7 +292,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         // sem a duração do player, a da biblioteca (nunca a da faixa anterior)
         durMs = if (d != C.TIME_UNSET && d > 0) d else player.currentMediaItem?.let { duracaoDe(it.mediaId) } ?: 0L
         posMs = player.currentPosition
-        if (tocando) seguir() else salvar()
+        if (tocando) seguir()
+        salvar()
         val chave = caminhos.getOrNull(pos) to tocando
         if (chave != ultimoWidget) {
             ultimoWidget = chave
@@ -779,16 +780,32 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     private var podeSalvar = false
 
     private fun salvar() {
-        if (!podeSalvar) return
-        guardado
-            .edit()
-            .putString("caminhos", caminhos.joinToString("\n"))
-            .putString("original", original.joinToString("\n"))
-            .putInt("pos", pos)
-            .putLong("ms", player.currentPosition)
-            .putBoolean("embaralhado", embaralhado)
-            .putInt("repetir", player.repeatMode)
-            .apply()
+        if (podeSalvar) gravador.guardar(FilaGuardada(caminhos, original, embaralhado, player.repeatMode), pos, player.currentPosition)
+    }
+
+    /** Num arquivo à parte: gravar a posição não regrava a fila (o SharedPreferences escreve o arquivo inteiro). */
+    private val guardadaPos = ctx.getSharedPreferences("fila_posicao", Context.MODE_PRIVATE)
+    private val gravador =
+        GravadorDaFila(
+            guardado.getLong("numero", 0L),
+            { f, p ->
+                guardado
+                    .edit()
+                    .putString("caminhos", f.caminhos.joinToString("\n"))
+                    .putString("original", f.original.joinToString("\n"))
+                    .putBoolean("embaralhado", f.embaralhado)
+                    .putInt("repetir", f.repetir)
+                    .putLong("numero", p.fila)
+                    .putInt("pos", p.indice)
+                    .putLong("ms", p.ms)
+                    .apply()
+            },
+            { p -> guardadaPos.edit().putLong("numero", p.fila).putInt("pos", p.indice).putLong("ms", p.ms).apply() },
+        )
+
+    private fun posicaoGuardada(): Posicao {
+        val ler = { s: android.content.SharedPreferences -> Posicao(s.getLong("numero", 0L), s.getInt("pos", 0), s.getLong("ms", 0L)) }
+        return posicaoParaRetomar(ler(guardado), if (guardadaPos.contains("numero")) ler(guardadaPos) else null)
     }
 
     /** Na primeira coleção do processo: a fila de antes volta, pausada onde estava. */
@@ -813,7 +830,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         original = guardado.getString("original", null)?.split('\n')?.filter { it.isNotEmpty() }?.let(hoje) ?: lista
         embaralhado = guardado.getBoolean("embaralhado", false)
         player.repeatMode = guardado.getInt("repetir", Player.REPEAT_MODE_OFF)
-        return MediaSession.MediaItemsWithStartPosition(lista.map { item(it) }, guardado.getInt("pos", 0).coerceIn(lista.indices), guardado.getLong("ms", 0L))
+        val p = posicaoGuardada()
+        return MediaSession.MediaItemsWithStartPosition(lista.map { item(it) }, p.indice.coerceIn(lista.indices), p.ms)
     }
 
     /** Uma varredura trouxe metadados novos (capa, título): atualiza os itens sem parar a música. */
