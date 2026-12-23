@@ -105,6 +105,8 @@ pub fn faltam(b: &mut Bancada) -> Result<Option<String>, String> {
             me.executar(&app::Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx);
         }
         me.saidas_ui.previa = None;
+        // a seção seguinte abre no alto
+        me.config_rolagem.set_offset(Default::default());
         if let Some(c) = antes {
             let _ = me.motor.mudar_config(|x| *x = c);
         }
