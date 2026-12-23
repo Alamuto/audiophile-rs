@@ -113,8 +113,8 @@ fn nome_medida(m: Medida) -> &'static str {
 impl Casca {
     /// Estrelas e "amei" de uma faixa pela coleção.
     pub(crate) fn avaliacao_de(&self, caminho: &str) -> (u32, bool) {
-        match (&self.colecao, self.listas.por_caminho.get(caminho)) {
-            (Some(c), Some(&i)) => (c.faixas[i].nota, c.faixas[i].amada),
+        match (&self.colecao, self.indice_do_caminho(caminho)) {
+            (Some(c), Some(i)) => (c.faixas[i].nota, c.faixas[i].amada),
             _ => (0, false),
         }
     }
@@ -2998,7 +2998,7 @@ impl Casca {
                 (480.0, self.dialogo_faltando(&n, a, &f, v, cx))
             }
             Dialogo::Faltam { .. } => (520.0, self.dialogo_faltam(v, cx)),
-            Dialogo::Regras(_) => (720.0, self.dialogo_regras(v, altura, cx)),
+            Dialogo::Regras(_) => (760.0, self.dialogo_regras(v, altura, cx)),
             Dialogo::Servicos => (640.0, self.dialogo_servicos(v, altura, cx)),
             Dialogo::ItemDeLista(l) => (480.0, self.dialogo_item_lista(*l, v, cx)),
             Dialogo::Atalho(i) => (480.0, self.dialogo_atalho(*i, v, cx)),

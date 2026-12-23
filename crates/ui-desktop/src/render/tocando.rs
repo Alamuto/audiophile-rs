@@ -1467,7 +1467,7 @@ impl Casca {
         use crate::listas::AcaoLista;
         let k = self.v("menu_ctx", 0.0).clamp(0.0, 1.0);
         let m = self.menu.clone()?;
-        const W: f32 = 264.0;
+        const W: f32 = 284.0;
         const ITEM: f32 = 32.0;
         let caminhos = self.caminhos_de_ids(&m.ids);
         let pagina = self.listas.pagina_menu;

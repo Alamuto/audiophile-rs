@@ -619,6 +619,12 @@ pub struct Casca {
     pub pasta_atual: Option<String>,
     pub menu_ordem: bool,
     pub vistas: Vistas,
+    /// Só mudam com a coleção (as estrelas e o "amei" não mexem nelas), ao contrário de `vistas`.
+    pub ordens_lateral: Option<Arc<crate::render::lateral::OrdensLateral>>,
+    /// A largura da tabela de faixas desenhada agora: diz quantas colunas cabem.
+    pub largura_tabela: f32,
+    /// Onde está cada fixado na coleção: (tipo de artista, os fixados, índices).
+    pub fixados_lateral: Option<(TipoArtista, Vec<String>, Vec<Option<usize>>)>,
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
     /// a barra de rolagem que está sendo arrastada (chave da rolagem)
     pub rolagem_agarrada: Option<&'static str>,
@@ -1160,6 +1166,9 @@ impl Casca {
             pasta_atual: None,
             menu_ordem: false,
             vistas: Vistas::default(),
+            ordens_lateral: None,
+            largura_tabela: f32::MAX,
+            fixados_lateral: None,
             rolagens_salvas: if cfg.vista.lembrar_rolagem {
                 sessao.rolagens.clone()
             } else {
@@ -1309,6 +1318,8 @@ impl Casca {
         me.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
         me.bombear(cx);
+        // as playlists já aparecem na lateral enquanto a coleção é montada
+        me.recarregar_listas();
         me.carregar_colecao(cx);
         me.iniciar_integracao(window, cx);
         me.slsk_ao_abrir(cx);
@@ -1325,16 +1336,27 @@ impl Casca {
         }
         self.carregando = true;
         let motor = self.motor.clone();
+        let tipo = self.tipo_artista;
         cx.spawn(async move |this, cx| {
             let ini = Instant::now();
-            let c = cx.background_executor().spawn(async move { motor.colecao() }).await;
+            let c = cx
+                .background_executor()
+                .spawn(async move {
+                    let c = motor.colecao()?;
+                    let por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
+                    let ordens = crate::render::lateral::OrdensLateral::novas(&c, tipo);
+                    Ok::<_, engine::Erro>((c, por_id, ordens))
+                })
+                .await;
             let ms = ini.elapsed().as_secs_f32() * 1000.0;
             let _ = this.update(cx, |me, cx| {
                 me.carregando = false;
                 match c {
-                    Ok(c) => {
-                        me.por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
+                    Ok((c, por_id, ordens)) => {
+                        me.por_id = por_id;
                         me.colecao = Some(Arc::new(c));
+                        me.ordens_lateral = Some(Arc::new(ordens));
+                        me.fixados_lateral = None;
                         // a chave destes é o endereço da coleção, e a memória de uma que se foi pode voltar com
                         // outra: os índices velhos passavam do fim (pânico no Início)
                         me.prateleiras = None;
@@ -1343,7 +1365,6 @@ impl Casca {
                         me.colecao_ms = Some(ms);
                         me.verificador.recontar = true;
                         me.vistas = Vistas::default();
-                        me.indexar_caminhos();
                         me.recarregar_listas();
                         // a paleta aberta antes da coleção ganha agora as faixas da busca aproximada
                         if me.paleta_aberta {

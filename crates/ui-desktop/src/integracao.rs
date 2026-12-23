@@ -523,7 +523,7 @@ impl Casca {
     pub fn contar_amei_aos_servicos(&self, caminhos: &[String], amada: bool) {
         let Some(c) = self.colecao.as_ref() else { return };
         for cam in caminhos.iter().take(50) {
-            let Some(&i) = self.listas.por_caminho.get(cam) else {
+            let Some(i) = c.indice_do_caminho(cam) else {
                 continue;
             };
             let f = &c.faixas[i];

@@ -3373,7 +3373,7 @@ impl Casca {
             _ if tem_conta => trf!("{a0} · senha guardada neste computador", a0 = c.usuario),
             _ => tr!("Nenhuma conta. Um nome livre e uma senha criam a conta no primeiro login.").to_owned(),
         };
-        let mut ctl = div().flex().items_center().gap(px(8.0));
+        let mut ctl = div().flex().flex_wrap().items_center().gap(px(8.0));
         if !tem_conta {
             ctl = ctl.child(self.botao(
                 "cfg_slsk_criar",
@@ -3775,7 +3775,7 @@ impl Casca {
             v,
             cx,
         );
-        let x = self.extras_slsk(&c, v, cx);
+        let x = self.extras_slsk(c, v, cx);
         let mut conta_l = vec![conta, ao_abrir];
         conta_l.extend(x.conta);
         comp.extend(x.compartilhamento);
@@ -3805,7 +3805,7 @@ impl Casca {
                 linhas: up,
             },
         ];
-        blocos.extend(self.blocos_slsk_extra(&c, v, cx));
+        blocos.extend(self.blocos_slsk_extra(c, v, cx));
         blocos
     }
 }

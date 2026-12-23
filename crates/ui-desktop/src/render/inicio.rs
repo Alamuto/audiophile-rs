@@ -228,7 +228,7 @@ impl Casca {
         // chip "Faixas": a tela Faixas da biblioteca (a mesma, com os filtros dela) no lugar das prateleiras
         if filtro == "faixas" && !editando {
             let faixas = if self.colecao.as_ref().is_some_and(|c| !c.faixas.is_empty()) {
-                self.tela_faixas(p, v, cx)
+                self.tela_faixas(p, v, largura - 74.0, cx)
             } else {
                 self.colecao_vazia(Tela::Faixas, p, v, cx)
             };
@@ -445,7 +445,7 @@ impl Casca {
                 let c = self.colecao.clone()?;
                 let albuns: Vec<usize> = caminhos
                     .iter()
-                    .filter_map(|cm| self.listas.por_caminho.get(cm).copied())
+                    .filter_map(|cm| c.indice_do_caminho(cm))
                     .map(|fi| c.faixas[fi].album_idx)
                     .filter(|a| vistos.insert(*a))
                     .take(NO_CARROSSEL)

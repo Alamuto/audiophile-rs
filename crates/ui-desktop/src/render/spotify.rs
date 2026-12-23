@@ -1212,11 +1212,9 @@ impl Casca {
                 .child(fora),
         );
         for (n, cam) in i.candidatos.iter().enumerate() {
-            let f = self
-                .listas
-                .por_caminho
-                .get(cam)
-                .and_then(|fi| col.as_ref().map(|c| (c, &c.faixas[*fi])));
+            let f = col
+                .as_ref()
+                .and_then(|c| c.indice_do_caminho(cam).map(|fi| (c, &c.faixas[fi])));
             let (titulo, sub) = match f {
                 Some((c, f)) => (
                     f.titulo_ou_arquivo().to_owned(),

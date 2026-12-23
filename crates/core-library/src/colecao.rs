@@ -297,26 +297,69 @@ pub struct Colecao {
     pub busca_aproximada: bool,
     /// A lista de faixas mostra uma só de cada música repetida (Dopamine: `hideDuplicateTracks`).
     pub esconder_duplicadas: bool,
+    caminhos: Caminhos,
+}
+
+/// De caminho para índice em `Colecao::faixas`, sem outra cópia dos caminhos: guarda só o resumo de cada um e
+/// confere na própria faixa (um mapa por texto custava uns 100 bytes por faixa).
+#[derive(Debug, Clone, Default)]
+struct Caminhos {
+    sal: std::collections::hash_map::RandomState,
+    por_resumo: HashMap<u64, u32>,
+    /// os de resumo igual ao de outro caminho (raríssimos)
+    choques: Vec<u32>,
+}
+
+impl Caminhos {
+    fn montar(faixas: &[Faixa]) -> Self {
+        let mut c = Self {
+            por_resumo: HashMap::with_capacity(faixas.len()),
+            ..Self::default()
+        };
+        for (i, f) in faixas.iter().enumerate() {
+            let r = c.resumo(&f.caminho);
+            c.guardar(r, i as u32);
+        }
+        c
+    }
+
+    fn resumo(&self, caminho: &str) -> u64 {
+        use std::hash::BuildHasher as _;
+        self.sal.hash_one(caminho)
+    }
+
+    fn guardar(&mut self, resumo: u64, i: u32) {
+        if let Some(outro) = self.por_resumo.insert(resumo, i) {
+            self.choques.push(outro);
+        }
+    }
+
+    fn achar(&self, faixas: &[Faixa], caminho: &str) -> Option<usize> {
+        let e_ele = |i: &&u32| faixas.get(**i as usize).is_some_and(|f| f.caminho == caminho);
+        let achado = self.por_resumo.get(&self.resumo(caminho))?;
+        Some(achado)
+            .filter(e_ele)
+            .or_else(|| self.choques.iter().rev().find(e_ele))
+            .map(|&i| i as usize)
+    }
 }
 
 impl Colecao {
     /// Monta tudo. `raizes` são as pastas vigiadas (para a árvore de pastas).
     pub fn montar(linhas: Vec<LinhaColecao>, separadores: &[&str], excecoes: &[&str], raizes: &[String]) -> Self {
-        let de_album: Vec<String> = linhas.iter().flat_map(|l| limpos(&l.artistas_album)).collect();
-        let inteiros: Vec<String> = linhas.iter().flat_map(|l| limpos(&l.artistas)).collect();
         let conhecidos = crate::agrupar::ArtistasConhecidos::novo(
-            de_album.iter().map(String::as_str),
-            inteiros.iter().map(String::as_str),
+            linhas.iter().flat_map(|l| limpos(&l.artistas_album)),
+            linhas.iter().flat_map(|l| limpos(&l.artistas)),
         );
         let mut faixas: Vec<Faixa> = linhas
             .into_iter()
             .map(|l| {
-                let artistas = crate::agrupar::separar_artistas_na_colecao(
+                let artistas = justo(crate::agrupar::separar_artistas_na_colecao(
                     &limpos(&l.artistas),
                     separadores,
                     excecoes,
                     &conhecidos,
-                );
+                ));
                 let artistas_album = limpos(&l.artistas_album);
                 let generos = limpos(&l.generos);
                 Faixa {
@@ -428,6 +471,10 @@ impl Colecao {
             a.chave_titulo = dobrar(&a.titulo);
             a.chave_artista = dobrar(&a.artista);
             a.busca = format!("{} {}", a.chave_titulo, a.chave_artista);
+            a.faixas.shrink_to_fit();
+            a.chave_titulo.shrink_to_fit();
+            a.chave_artista.shrink_to_fit();
+            a.busca.shrink_to_fit();
         }
         for (ai, a) in albuns.iter().enumerate() {
             for &i in &a.faixas {
@@ -445,7 +492,11 @@ impl Colecao {
                 f.artistas.join(" "),
                 f.album
             ));
+            f.busca.shrink_to_fit();
         }
+        faixas.shrink_to_fit();
+        albuns.shrink_to_fit();
+        let caminhos = Caminhos::montar(&faixas);
 
         let artistas_faixa = agrupar(&faixas, |f| f.artistas.clone());
         let artistas_album = agrupar(&faixas, |f| {
@@ -484,7 +535,13 @@ impl Colecao {
             esconder_duplicadas: false,
             generos,
             pastas,
+            caminhos,
         }
+    }
+
+    /// O índice, em `faixas`, da faixa deste arquivo.
+    pub fn indice_do_caminho(&self, caminho: &str) -> Option<usize> {
+        self.caminhos.achar(&self.faixas, caminho)
     }
 
     /// Ordena ignorando palavras do começo do nome ("The Beatles" entra no B). O nome mostrado não
@@ -584,13 +641,21 @@ impl Colecao {
                 .cmp(&al[f[y].album_idx].chave_titulo)
                 .then_with(|| ordem_no_disco(&f[x], &f[y]))
         };
-        let chave_texto = |s: &str| dobrar(s);
+        // o texto dobrado de cada faixa, uma vez só (dentro da comparação eram duas Strings novas por par)
+        let mut textos: Vec<String> = Vec::new();
+        if matches!(coluna, ColunaFaixa::Titulo | ColunaFaixa::Artista) {
+            textos.resize(f.len(), String::new());
+            for &i in &v {
+                textos[i] = if coluna == ColunaFaixa::Titulo {
+                    dobrar(f[i].titulo_ou_arquivo())
+                } else {
+                    dobrar(&f[i].artistas_texto())
+                };
+            }
+        }
         v.sort_by(|&x, &y| {
             let o = match coluna {
-                ColunaFaixa::Titulo => {
-                    chave_texto(f[x].titulo_ou_arquivo()).cmp(&chave_texto(f[y].titulo_ou_arquivo()))
-                }
-                ColunaFaixa::Artista => chave_texto(&f[x].artistas_texto()).cmp(&chave_texto(&f[y].artistas_texto())),
+                ColunaFaixa::Titulo | ColunaFaixa::Artista => textos[x].cmp(&textos[y]),
                 ColunaFaixa::Album => Ordering::Equal,
                 ColunaFaixa::Duracao => f[x].duracao_ms.cmp(&f[y].duracao_ms),
                 ColunaFaixa::Qualidade => (f[x].bits, f[x].taxa, f[x].kbps).cmp(&(f[y].bits, f[y].taxa, f[y].kbps)),
@@ -775,11 +840,22 @@ impl Faixa {
 
 /// Valores de um campo delimitado, sem os vazios.
 fn limpos(s: &str) -> Vec<String> {
-    de_delimitado(s)
+    let v = de_delimitado(s)
         .into_iter()
         .map(|x| x.trim().to_owned())
         .filter(|x| !x.is_empty())
-        .collect()
+        .collect();
+    justo(v)
+}
+
+/// Sem folga: um `Vec` que cresce reserva lugar para quatro valores, e quase toda faixa tem um só (três listas
+/// por faixa: ~200 bytes à toa em cada uma).
+fn justo(mut v: Vec<String>) -> Vec<String> {
+    v.shrink_to_fit();
+    for s in &mut v {
+        s.shrink_to_fit();
+    }
+    v
 }
 
 fn ordem_no_disco(x: &Faixa, y: &Faixa) -> Ordering {
@@ -878,6 +954,9 @@ fn agrupar(faixas: &[Faixa], nomes: impl Fn(&Faixa) -> Vec<String>) -> Vec<Artis
     for g in &mut grupos {
         let mut vistos = std::collections::HashSet::with_capacity(g.albuns.len());
         g.albuns.retain(|a| vistos.insert(*a));
+        g.albuns.shrink_to_fit();
+        g.faixas.shrink_to_fit();
+        g.busca.shrink_to_fit();
     }
     grupos.sort_by(|a, b| {
         a.nome
@@ -1502,6 +1581,75 @@ mod testes {
             c.faixas[c.faixas_em(ColunaFaixa::Titulo, false, "solto")[0]].titulo_ou_arquivo(),
             "solto"
         );
+    }
+
+    #[test]
+    fn acha_a_faixa_pelo_caminho_ate_com_resumos_iguais() {
+        let c = colecao();
+        for (i, f) in c.faixas.iter().enumerate() {
+            assert_eq!(c.indice_do_caminho(&f.caminho), Some(i));
+        }
+        assert_eq!(c.indice_do_caminho("nao/existe.flac"), None);
+        // todos com o mesmo resumo: quem decide é o caminho
+        let mut m = Caminhos::default();
+        let faixas = &c.faixas[..3];
+        for (i, f) in faixas.iter().enumerate() {
+            let r = m.resumo(&faixas[0].caminho);
+            m.guardar(r, i as u32);
+            assert!(i == 0 || f.caminho != faixas[0].caminho);
+        }
+        assert_eq!(m.achar(faixas, &faixas[0].caminho), Some(0));
+        let r = m.resumo("nao/existe.flac");
+        m.guardar(r, 2);
+        assert_eq!(m.achar(faixas, "nao/existe.flac"), None);
+    }
+
+    /// A memória de uma biblioteca grande: nenhum texto nem lista de cada faixa com lugar sobrando.
+    #[test]
+    fn a_colecao_nao_guarda_folga() {
+        let c = colecao();
+        for f in &c.faixas {
+            for v in [&f.artistas, &f.artistas_album, &f.generos] {
+                assert_eq!(v.capacity(), v.len(), "{}", f.caminho);
+            }
+            assert_eq!(f.busca.capacity(), f.busca.len());
+        }
+        for a in &c.albuns {
+            assert_eq!(a.faixas.capacity(), a.faixas.len());
+            assert_eq!(a.busca.capacity(), a.busca.len());
+        }
+        for a in c.artistas(TipoArtista::Todos) {
+            assert_eq!(a.faixas.capacity(), a.faixas.len());
+            assert_eq!(a.albuns.capacity(), a.albuns.len());
+        }
+    }
+
+    /// A ordem com o texto dobrado de antemão é a mesma de dobrar a cada comparação.
+    #[test]
+    fn a_ordem_do_titulo_e_do_artista_nao_mudou() {
+        let c = colecao();
+        let f = &c.faixas;
+        for desc in [false, true] {
+            for (coluna, texto) in [
+                (
+                    ColunaFaixa::Titulo,
+                    (|f| dobrar(f.titulo_ou_arquivo())) as fn(&Faixa) -> String,
+                ),
+                (ColunaFaixa::Artista, |f| dobrar(&f.artistas_texto())),
+            ] {
+                let mut v: Vec<usize> = (0..f.len()).filter(|&i| f[i].copia_de.is_none()).collect();
+                v.sort_by(|&x, &y| {
+                    let o = texto(&f[x]).cmp(&texto(&f[y]));
+                    (if desc { o.reverse() } else { o })
+                        .then_with(|| {
+                            let t = |i: usize| &c.albuns[f[i].album_idx].chave_titulo;
+                            t(x).cmp(t(y))
+                        })
+                        .then_with(|| ordem_no_disco(&f[x], &f[y]))
+                });
+                assert_eq!(c.faixas_em(coluna, desc, ""), v);
+            }
+        }
     }
 
     #[test]

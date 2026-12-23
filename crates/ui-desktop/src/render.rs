@@ -41,7 +41,7 @@ mod feedback;
 mod guia;
 mod imagens;
 mod inicio;
-mod lateral;
+pub(crate) mod lateral;
 mod mini;
 mod nomes;
 mod paginas;
@@ -569,7 +569,7 @@ impl Casca {
             Tela::Esteira => self.tela_esteira(p, v, largura, cx),
             Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
             Tela::Estatisticas => self.tela_estatisticas(p, v, largura, cx),
-            Tela::Feedback => self.tela_feedback(p, v, cx),
+            Tela::Feedback => self.tela_feedback(p, v, largura, cx),
             Tela::Spotify => self.tela_spotify(p, v, cx),
             Tela::Verificador => self.tela_verificador(p, v, altura, cx),
             Tela::Plugins => self.tela_plugins(p, v, cx),

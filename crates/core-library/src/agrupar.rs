@@ -150,8 +150,8 @@ pub struct ArtistasConhecidos {
 }
 
 impl ArtistasConhecidos {
-    pub fn novo<'a>(de_album: impl IntoIterator<Item = &'a str>, inteiros: impl IntoIterator<Item = &'a str>) -> Self {
-        let n = |s: &str| s.trim().to_lowercase();
+    pub fn novo<S: AsRef<str>>(de_album: impl IntoIterator<Item = S>, inteiros: impl IntoIterator<Item = S>) -> Self {
+        let n = |s: S| s.as_ref().trim().to_lowercase();
         Self {
             de_album: de_album.into_iter().map(n).filter(|s| !s.is_empty()).collect(),
             inteiros: inteiros.into_iter().map(n).filter(|s| !s.is_empty()).collect(),

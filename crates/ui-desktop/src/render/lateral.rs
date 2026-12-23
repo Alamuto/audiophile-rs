@@ -3,7 +3,9 @@
 //! Biblioteca em tela cheia. As telas que moravam aqui foram para as abas e para a barra de cima.
 
 use std::rc::Rc;
+use std::sync::Arc;
 
+use core_library::colecao::TipoArtista;
 use gpui_kit::{ClickEvent, uniform_list};
 
 use super::colecao::{cor_do_nome, cor_do_nome_girada};
@@ -61,7 +63,8 @@ pub const SECOES: [(&str, &str, &str); 5] = [
 #[derive(Debug, Clone, PartialEq)]
 enum Linha {
     Amei,
-    Secao(usize, usize),
+    /// a seção e quantos itens tem (`None`: ainda não se sabe)
+    Secao(usize, Option<usize>),
     Pasta(i64, usize),
     Playlist(i64, usize, bool),
     Album(usize, bool),
@@ -70,13 +73,107 @@ enum Linha {
     Vazio(&'static str),
     /// R7.9: os Fixados vazios viram um lugar para soltar
     SoltarFixados,
+    /// o lugar de um item enquanto a coleção é montada
+    Vindo,
+}
+
+/// O que a lateral mostra da coleção, já em ordem. Feito uma vez por coleção (fora da linha da interface): ordenar
+/// a cada quadro custava 20 ms com 500 mil faixas.
+pub struct OrdensLateral {
+    tipo: TipoArtista,
+    albuns: Vec<usize>,
+    artistas: Vec<usize>,
+    generos: Vec<usize>,
+}
+
+impl OrdensLateral {
+    pub fn novas(c: &core_library::colecao::Colecao, tipo: TipoArtista) -> Self {
+        let mut albuns: Vec<usize> = (0..c.albuns.len()).collect();
+        c.ordenar_albuns(&mut albuns, core_library::colecao::OrdemAlbum::TocadosAgora);
+        let lista = c.artistas(tipo);
+        let mut artistas: Vec<usize> = (0..lista.len()).collect();
+        artistas.sort_by_cached_key(|&i| crate::app::dobrar(&lista[i].nome));
+        let mut generos: Vec<usize> = (0..c.generos.len()).collect();
+        generos.sort_by_key(|&i| std::cmp::Reverse(c.generos[i].faixas.len()));
+        Self {
+            tipo,
+            albuns,
+            artistas,
+            generos,
+        }
+    }
+}
+
+/// Um trecho da lista: linhas prontas, ou uma seção inteira que se lê da ordem guardada.
+enum Parte {
+    Prontas(Vec<Linha>),
+    DaOrdem(usize, Arc<OrdensLateral>),
+}
+
+impl Parte {
+    fn len(&self) -> usize {
+        match self {
+            Parte::Prontas(v) => v.len(),
+            Parte::DaOrdem(si, o) => match SECOES[*si].0 {
+                "albuns" => o.albuns.len(),
+                "artistas" => o.artistas.len(),
+                _ => o.generos.len(),
+            },
+        }
+    }
+
+    fn linha(&self, i: usize) -> Option<Linha> {
+        match self {
+            Parte::Prontas(v) => v.get(i).cloned(),
+            Parte::DaOrdem(si, o) => match SECOES[*si].0 {
+                "albuns" => o.albuns.get(i).map(|&x| Linha::Album(x, false)),
+                "artistas" => o.artistas.get(i).map(|&x| Linha::Artista(x, false)),
+                _ => o.generos.get(i).map(|&x| Linha::Genero(x, false)),
+            },
+        }
+    }
+}
+
+/// As linhas da lateral; a lista é virtual, e só as que aparecem são lidas.
+#[derive(Default)]
+struct Linhas {
+    partes: Vec<Parte>,
+    n: usize,
+}
+
+impl Linhas {
+    fn por(&mut self, l: Linha) {
+        self.n += 1;
+        if let Some(Parte::Prontas(v)) = self.partes.last_mut() {
+            v.push(l);
+        } else {
+            self.partes.push(Parte::Prontas(vec![l]));
+        }
+    }
+
+    fn junta(&mut self, p: Parte) {
+        self.n += p.len();
+        self.partes.push(p);
+    }
+
+    fn linha(&self, mut i: usize) -> Option<Linha> {
+        for p in &self.partes {
+            if i < p.len() {
+                return p.linha(i);
+            }
+            i -= p.len();
+        }
+        None
+    }
 }
 
 impl Linha {
     fn chave_fixar(&self, me: &Casca) -> Option<String> {
+        if let Linha::Playlist(id, ..) = self {
+            return Some(format!("pl:{id}"));
+        }
         let c = me.colecao.as_ref()?;
         Some(match self {
-            Linha::Playlist(id, ..) => format!("pl:{id}"),
             Linha::Album(i, _) => format!("al:{}", c.albuns.get(*i)?.chave),
             Linha::Artista(i, _) => format!("ar:{}", c.artistas(me.tipo_artista).get(*i)?.nome),
             Linha::Genero(i, _) => format!("ge:{}", c.generos.get(*i)?.nome),
@@ -113,20 +210,79 @@ impl Linha {
 }
 
 impl Casca {
-    /// As linhas da lateral na ordem de desenho.
-    fn linhas_biblioteca(&self) -> Vec<Linha> {
+    /// As ordens da lateral: de `carregar_colecao`, ou refeitas aqui se o tipo de artista mudou.
+    fn ordens_lateral(&mut self, c: &core_library::colecao::Colecao) -> Arc<OrdensLateral> {
+        if let Some(o) = &self.ordens_lateral
+            && o.tipo == self.tipo_artista
+        {
+            return o.clone();
+        }
+        let o = Arc::new(OrdensLateral::novas(c, self.tipo_artista));
+        self.ordens_lateral = Some(o.clone());
+        o
+    }
+
+    /// Os fixados que existem, na ordem da pessoa. Achar cada um percorre a coleção: só quando a lista muda.
+    fn linhas_fixadas(&mut self, c: Option<&core_library::colecao::Colecao>, fixados: &[String]) -> Vec<Linha> {
+        let vale = c.is_none()
+            || self
+                .fixados_lateral
+                .as_ref()
+                .is_some_and(|(t, f, _)| *t == self.tipo_artista && f == fixados);
+        if !vale && let Some(c) = c {
+            let artistas = c.artistas(self.tipo_artista);
+            let onde = fixados
+                .iter()
+                .map(|f| {
+                    let (tp, resto) = f.split_once(':')?;
+                    match tp {
+                        "al" => c.albuns.iter().position(|a| a.chave == resto),
+                        "ar" => artistas.iter().position(|a| a.nome == resto),
+                        "ge" => c.generos.iter().position(|g| g.nome == resto),
+                        _ => None,
+                    }
+                })
+                .collect();
+            self.fixados_lateral = Some((self.tipo_artista, fixados.to_vec(), onde));
+        }
+        let onde = c.and(self.fixados_lateral.as_ref()).map(|(_, _, o)| o.as_slice());
+        fixados
+            .iter()
+            .enumerate()
+            .filter_map(|(n, f)| {
+                let (tp, resto) = f.split_once(':')?;
+                if tp == "pl" {
+                    let id = resto.parse().ok()?;
+                    return self.listas.playlist(id).map(|_| Linha::Playlist(id, 0, true));
+                }
+                let i = onde?.get(n).copied().flatten()?;
+                Some(match tp {
+                    "al" => Linha::Album(i, true),
+                    "ar" => Linha::Artista(i, true),
+                    _ => Linha::Genero(i, true),
+                })
+            })
+            .collect()
+    }
+
+    /// As linhas da lateral na ordem de desenho. Roda a cada quadro: o que é proporcional à coleção (as ordens,
+    /// achar os fixados) vem guardado.
+    fn linhas_biblioteca(&mut self) -> Linhas {
         let cfg = self.motor.config();
         let cfg = &cfg.interface;
         let ocultas = &cfg.telas_ocultas;
         let recolhida = |k: &str| cfg.secoes_recolhidas.iter().any(|x| x == k);
-        let mut v = Vec::new();
+        let mut v = Linhas::default();
         if !ocultas.iter().any(|o| o == "amei") {
-            v.push(Linha::Amei);
+            v.por(Linha::Amei);
         }
-        let Some(c) = self.colecao.as_ref() else {
+        let colecao = self.colecao.clone();
+        let c = colecao.as_deref();
+        // antes da coleção: as playlists já se sabe quais são; o resto diz que está vindo
+        if c.is_none() && !self.carregando {
             return v;
-        };
-        let artistas = c.artistas(self.tipo_artista);
+        }
+        let ordens = c.map(|c| self.ordens_lateral(c));
         for (si, (k, _, _)) in SECOES.iter().enumerate() {
             if ocultas.iter().any(|o| o == k) {
                 continue;
@@ -135,87 +291,61 @@ impl Casca {
             if *k == "playlists" && self.tela == Tela::Playlists && self.detalhe.is_none() {
                 continue;
             }
-            let itens: Vec<Linha> = match *k {
-                "fixados" => cfg
-                    .fixados
-                    .iter()
-                    .filter_map(|f| {
-                        let (tp, resto) = f.split_once(':')?;
-                        match tp {
-                            "pl" => {
-                                let id = resto.parse().ok()?;
-                                self.listas.playlist(id).map(|_| Linha::Playlist(id, 0, true))
-                            }
-                            "al" => c
-                                .albuns
-                                .iter()
-                                .position(|a| a.chave == resto)
-                                .map(|i| Linha::Album(i, true)),
-                            "ar" => artistas
-                                .iter()
-                                .position(|a| a.nome == resto)
-                                .map(|i| Linha::Artista(i, true)),
-                            "ge" => c
-                                .generos
-                                .iter()
-                                .position(|g| g.nome == resto)
-                                .map(|i| Linha::Genero(i, true)),
-                            _ => None,
-                        }
-                    })
-                    .collect(),
-                "playlists" => self
-                    .listas
-                    .arvore()
-                    .into_iter()
-                    .map(|(nivel, no)| match no {
-                        NoArvore::Pasta(id) => Linha::Pasta(id, nivel),
-                        NoArvore::Playlist(id) => Linha::Playlist(id, nivel, false),
-                    })
-                    .collect(),
-                "albuns" => {
-                    let mut a: Vec<usize> = (0..c.albuns.len()).collect();
-                    c.ordenar_albuns(&mut a, core_library::colecao::OrdemAlbum::TocadosAgora);
-                    a.into_iter().map(|i| Linha::Album(i, false)).collect()
+            let parte = match (*k, &ordens) {
+                ("fixados", _) => Parte::Prontas(self.linhas_fixadas(c, &cfg.fixados)),
+                ("playlists", _) => Parte::Prontas(
+                    self.listas
+                        .arvore()
+                        .into_iter()
+                        .map(|(nivel, no)| match no {
+                            NoArvore::Pasta(id) => Linha::Pasta(id, nivel),
+                            NoArvore::Playlist(id) => Linha::Playlist(id, nivel, false),
+                        })
+                        .collect(),
+                ),
+                (_, Some(o)) => Parte::DaOrdem(si, o.clone()),
+                (_, None) => {
+                    v.por(Linha::Secao(si, None));
+                    if !recolhida(k) {
+                        v.junta(Parte::Prontas(vec![Linha::Vindo; 3]));
+                    }
+                    continue;
                 }
-                "artistas" => {
-                    let mut a: Vec<usize> = (0..artistas.len()).collect();
-                    a.sort_by_key(|&i| crate::app::dobrar(&artistas[i].nome));
-                    a.into_iter().map(|i| Linha::Artista(i, false)).collect()
-                }
-                "generos" => {
-                    let mut g: Vec<usize> = (0..c.generos.len()).collect();
-                    g.sort_by_key(|&i| std::cmp::Reverse(c.generos[i].faixas.len()));
-                    g.into_iter().map(|i| Linha::Genero(i, false)).collect()
-                }
-                _ => Vec::new(),
             };
-            if *k == "fixados" && itens.is_empty() {
+            let n = parte.len();
+            if *k == "fixados" && n == 0 {
+                if c.is_none() && !cfg.fixados.is_empty() {
+                    v.por(Linha::Secao(si, None));
+                    if !recolhida(k) {
+                        v.junta(Parte::Prontas(vec![Linha::Vindo; cfg.fixados.len()]));
+                    }
+                    continue;
+                }
                 // vazios, os Fixados ficam como um lugar para soltar (R7.9)
-                v.push(Linha::Secao(si, 0));
+                v.por(Linha::Secao(si, Some(0)));
                 if !recolhida(k) {
-                    v.push(Linha::SoltarFixados);
+                    v.por(Linha::SoltarFixados);
                 }
                 continue;
             }
-            v.push(Linha::Secao(si, itens.len()));
+            v.por(Linha::Secao(si, Some(n)));
             if recolhida(k) {
                 continue;
             }
-            if itens.is_empty() {
-                v.push(Linha::Vazio(match *k {
+            if n == 0 {
+                v.por(Linha::Vazio(match *k {
                     "playlists" => tr!("Nenhuma playlist ainda"),
                     _ => tr!("Nada aqui ainda"),
                 }));
             }
-            v.extend(itens);
+            v.junta(parte);
         }
         v
     }
 
     pub(super) fn lateral_biblioteca(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let linhas = Rc::new(self.linhas_biblioteca());
-        let n = linhas.len();
+        let n = linhas.n;
         let vv = *v;
         let l2 = linhas.clone();
         // o título leva ao Início: hover do acento, foco pelo teclado (Tab) com anel, Enter ou Espaço
@@ -348,7 +478,8 @@ impl Casca {
                             "lateral_bib",
                             n,
                             cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                                r.map(|i| me.linha_lateral(i, &l2[i], &vv, cx).into_any_element())
+                                r.filter_map(|i| Some((i, l2.linha(i)?)))
+                                    .map(|(i, l)| me.linha_lateral(i, &l, &vv, cx).into_any_element())
                                     .collect()
                             }),
                         )
@@ -374,9 +505,8 @@ impl Casca {
                 me.alvo(&format!("h_lat{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
-        let Some(c) = self.colecao.clone() else {
-            return base;
-        };
+        let c = self.colecao.clone();
+        let c = c.as_deref();
         let texto = |titulo: String, sub: String, sel: bool| {
             div()
                 .flex_1()
@@ -458,7 +588,7 @@ impl Casca {
                         tipo(div(), t().tipo.caption)
                             .text_color(v.tenue())
                             .font_features(tnum())
-                            .child(total.to_string()),
+                            .children(total.map(|n| n.to_string())),
                     )
                     .on_click(cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Secao(k), w, cx);
@@ -501,6 +631,21 @@ impl Casca {
                         }
                         cx.notify();
                     }))
+            }
+            Linha::Vindo => {
+                let cor = hsla(com_alfa(v.p.text, 0.07));
+                let barra = |w: f32, h: f32| div().w(px(w)).max_w_full().h(px(h)).rounded(px(4.0)).bg(cor);
+                base.child(div().size(px(36.0)).flex_none().rounded(px(t().raio.small)).bg(cor))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .gap(px(6.0))
+                            .child(barra(120.0, 11.0))
+                            .child(barra(72.0, 9.0)),
+                    )
             }
             Linha::Vazio(msg) => base
                 .pl(px(34.0))
@@ -559,7 +704,12 @@ impl Casca {
                 } else {
                     tr!("Playlist")
                 };
-                let sub = super::colecao::plural(n, tr!("faixa"), tr!("faixas"));
+                // a conta de uma lista inteligente só sai com a coleção
+                let sub = if inteligente && c.is_none() {
+                    "…".into()
+                } else {
+                    super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                };
                 self.linha_navegavel(base, l.clone(), i, sel, h, cx)
                     .pl(px(8.0 + 14.0 * *nivel as f32))
                     .child(capa_el)
@@ -579,7 +729,7 @@ impl Casca {
                     .child(pino(*fixado))
             }
             Linha::Album(ai, fixado) => {
-                let Some(a) = c.albuns.get(*ai) else {
+                let Some(a) = c.and_then(|c| c.albuns.get(*ai)) else {
                     return base;
                 };
                 let sel = marcada(l.lugar(self));
@@ -590,7 +740,7 @@ impl Casca {
                     .child(pino(*fixado))
             }
             Linha::Artista(ai, fixado) => {
-                let Some(a) = c.artistas(self.tipo_artista).get(*ai) else {
+                let Some(a) = c.and_then(|c| c.artistas(self.tipo_artista).get(*ai)) else {
                     return base;
                 };
                 let nome = a.nome.clone();
@@ -602,7 +752,7 @@ impl Casca {
                     .child(pino(*fixado))
             }
             Linha::Genero(gi, fixado) => {
-                let Some(g) = c.generos.get(*gi) else {
+                let Some(g) = c.and_then(|c| c.generos.get(*gi)) else {
                     return base;
                 };
                 let sel = marcada(l.lugar(self));
@@ -853,4 +1003,39 @@ pub(super) fn capa_genero(nome: &str, lado: f32, v: &V) -> Div {
         .items_center()
         .justify_center()
         .child(ico("tags", lado * 0.42, hsla(cor::sobre(fundo))))
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn cada_linha_sai_do_seu_trecho() {
+        let ordem = Arc::new(OrdensLateral {
+            tipo: TipoArtista::Faixa,
+            albuns: vec![7, 3],
+            artistas: vec![1],
+            generos: Vec::new(),
+        });
+        let mut l = Linhas::default();
+        l.por(Linha::Amei);
+        l.por(Linha::Secao(2, Some(2)));
+        l.junta(Parte::DaOrdem(2, ordem.clone()));
+        l.por(Linha::Secao(3, Some(1)));
+        l.junta(Parte::DaOrdem(3, ordem.clone()));
+        l.junta(Parte::DaOrdem(4, ordem));
+        let todas: Vec<Linha> = (0..l.n).filter_map(|i| l.linha(i)).collect();
+        assert_eq!(
+            todas,
+            [
+                Linha::Amei,
+                Linha::Secao(2, Some(2)),
+                Linha::Album(7, false),
+                Linha::Album(3, false),
+                Linha::Secao(3, Some(1)),
+                Linha::Artista(1, false),
+            ]
+        );
+        assert_eq!(l.linha(l.n), None);
+    }
 }

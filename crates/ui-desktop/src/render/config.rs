@@ -881,6 +881,62 @@ impl Casca {
         self.segmentos_prontos(id, &opcoes, atual, largura, acoes, v, cx)
     }
 
+    /// A largura de cada opção. A pedida é o mínimo: um nome mais longo (outro idioma) alarga todas por igual, em
+    /// vez de ser cortado; a estimativa é a do degrau `callout` (~0,56 em por letra).
+    pub(super) fn largura_segmento<S: AsRef<str>>(opcoes: &[(&'static str, S)], minima: f32) -> f32 {
+        let letra = t().tipo.callout.tamanho * 0.56;
+        opcoes
+            .iter()
+            .map(|(i, n)| {
+                n.as_ref().chars().count() as f32 * letra
+                    + t().esp("x6")
+                    + if i.is_empty() { 0.0 } else { t().esp("x5") }
+            })
+            .fold(minima, f32::max)
+            .ceil()
+    }
+
+    /// As opções dos segmentos, uma por linha, para quando não cabem lado a lado.
+    pub(super) fn opcoes_em_coluna(
+        id: &'static str,
+        opcoes: &[(&'static str, &'static str)],
+        atual: usize,
+        acoes: Vec<Acao>,
+        v: &V,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let mut d = div()
+            .w_full()
+            .p(px(3.0))
+            .rounded(px(t().raio.medium))
+            .bg(hsla(v.p.surface_raised))
+            .border_1()
+            .border_color(v.borda())
+            .flex()
+            .flex_col();
+        for (i, ((icone, nome), acao)) in opcoes.iter().zip(acoes).enumerate() {
+            let sel = i == atual;
+            d = d.child(
+                tipo(div(), t().tipo.callout)
+                    .id((id, i))
+                    .min_h(px(32.0))
+                    .px(px(12.0))
+                    .rounded(px(t().raio.small + 1.0))
+                    .when(sel, |d| d.bg(v.sup()))
+                    .flex()
+                    .items_center()
+                    .gap(px(8.0))
+                    .cursor_pointer()
+                    .text_color(if sel { v.texto() } else { v.fraco() })
+                    .font_weight(peso(if sel { 600.0 } else { 500.0 }))
+                    .child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
+                    .child(div().flex_1().min_w_0().child(*nome))
+                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+            );
+        }
+        d
+    }
+
     /// Os mesmos segmentos com textos montados na hora (números e tamanhos).
     #[allow(clippy::too_many_arguments)]
     pub(super) fn segmentos_prontos(
@@ -893,16 +949,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        // a largura pedida é o mínimo: um nome mais longo (outro idioma) alarga todas as opções por igual,
-        // em vez de ser cortado; a estimativa é a do degrau `callout` (~0,56 em por letra)
-        let letra = t().tipo.callout.tamanho * 0.56;
-        let largura = opcoes
-            .iter()
-            .map(|(i, n)| {
-                n.chars().count() as f32 * letra + t().esp("x6") + if i.is_empty() { 0.0 } else { t().esp("x5") }
-            })
-            .fold(largura, f32::max)
-            .ceil();
+        let largura = Self::largura_segmento(opcoes, largura);
         let chave = format!("seg_{id}");
         self.alvo(&chave, "smooth", atual as f32);
         let x = self.v(&chave, atual as f32);
@@ -1339,11 +1386,11 @@ impl Casca {
         }
         let nome_atual = opcoes
             .iter()
-            .find(|o| o.0.eq_ignore_ascii_case(&atual))
+            .find(|o| o.0.eq_ignore_ascii_case(atual))
             .map_or_else(|| tr!("Do tema").to_owned(), |o| o.1.clone());
         let mut fila = div().flex().items_center().gap(px(10.0));
         for (i, (chave, nome, cr, icone)) in opcoes.into_iter().enumerate() {
-            let sel = chave.eq_ignore_ascii_case(&atual);
+            let sel = chave.eq_ignore_ascii_case(atual);
             let ks = format!("sel_ac{i}");
             self.alvo(&ks, "bouncy", if sel { 1.0 } else { 0.0 });
             let s_ = self.v(&ks, 0.0).clamp(0.0, 1.2);

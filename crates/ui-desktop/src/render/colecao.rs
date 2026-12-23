@@ -37,6 +37,36 @@ pub const COLUNAS: [(&str, ColunaFaixa, &str, Option<f32>, bool); 8] = [
     ("duracao", ColunaFaixa::Duracao, tr_chave!("Duração"), Some(64.0), true),
 ];
 const LINHA_COMPACTA: f32 = 32.0;
+/// Sem lugar para todas, saem nesta ordem; por último o artista desce para baixo do título.
+const COLUNAS_SAEM: [&str; 8] = [
+    "qualidade",
+    "nota",
+    "adicionada",
+    "tocadas",
+    "ano",
+    "album",
+    "artista",
+    "duracao",
+];
+/// O mínimo que uma coluna de texto precisa para dizer alguma coisa.
+const COLUNA_MIN: f32 = 130.0;
+
+/// Das colunas escolhidas, as que cabem em `largura` (na ordem da tabela). Com espaço, todas.
+fn colunas_que_cabem(escolhidas: &[String], largura: f32, compacta: bool) -> Vec<(&'static str, ColunaFaixa)> {
+    let mut v: Vec<_> = COLUNAS.iter().filter(|c| escolhidas.iter().any(|k| k == c.0)).collect();
+    let precisa = |v: &[&(&'static str, ColunaFaixa, &str, Option<f32>, bool)]| {
+        // as margens da linha, o número, a capa, o título e um vão antes de cada coluna
+        let fixo = 24.0 + 28.0 + if compacta { 0.0 } else { 36.0 + 14.0 } + 14.0 + COLUNA_MIN;
+        fixo + v.iter().map(|c| c.3.unwrap_or(COLUNA_MIN) + 14.0).sum::<f32>()
+    };
+    for sai in COLUNAS_SAEM {
+        if precisa(&v) <= largura {
+            break;
+        }
+        v.retain(|c| c.0 != sai);
+    }
+    v.into_iter().map(|c| (c.0, c.1)).collect()
+}
 
 /// Data curta (dd/mm/aaaa) de um instante em segundos desde 1970, no fuso UTC.
 pub fn data_curta(segundos: i64) -> String {
@@ -201,8 +231,11 @@ impl Casca {
             Tela::Albuns => self.tela_albuns(p, v, largura_util, cx),
             Tela::Artistas => self.tela_artistas(p, v, cx),
             Tela::Generos => self.tela_generos(p, v, largura_util, cx),
-            Tela::Faixas => self.tela_faixas(p, v, cx),
-            _ => self.tela_pastas(p, v, cx),
+            Tela::Faixas => self.tela_faixas(p, v, largura_util, cx),
+            _ => {
+                self.largura_tabela = largura_util;
+                self.tela_pastas(p, v, cx)
+            }
         }
     }
 
@@ -1925,10 +1958,10 @@ impl Casca {
             } else {
                 cor_mix(v.p.text_faint, v.p.text, 0.6 * h)
             })
-            .child(rotulo.to_uppercase())
-            .when(ativa, |d| d.child(ico(seta, 12.0, v.ac())));
+            .child(div().min_w_0().truncate().child(rotulo.to_uppercase()))
+            .when(ativa, |d| d.child(ico(seta, 12.0, v.ac()).flex_none()));
         d = match largura {
-            Some(w) => d.w(px(w)),
+            Some(w) => d.w(px(w)).flex_none(),
             None => d.flex_1().min_w_0(),
         };
         if direita {
@@ -1941,7 +1974,8 @@ impl Casca {
         .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::OrdenarFaixas(col), w, cx)))
     }
 
-    pub(super) fn tela_faixas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn tela_faixas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+        self.largura_tabela = largura;
         let lista = self.vista_faixas();
         let total = self.colecao.as_ref().map_or(0, |c| c.faixas.len());
         let q = self.filtro_de(Tela::Faixas);
@@ -2010,10 +2044,11 @@ impl Casca {
         let vista_cfg = self.motor.config();
         let vista_cfg = &vista_cfg.vista;
         let compacta = vista_cfg.faixas_compactas;
+        let cabem = colunas_que_cabem(&vista_cfg.colunas_faixas, largura, compacta);
         let visiveis: Vec<_> = COLUNAS
             .iter()
             .copied()
-            .filter(|c| vista_cfg.colunas_faixas.iter().any(|k| k == c.0))
+            .filter(|c| cabem.iter().any(|k| k.0 == c.0))
             .collect();
         let cab = div()
             .h(px(32.0))
@@ -2134,6 +2169,11 @@ impl Casca {
         let vista_cfg = self.motor.config();
         let vista_cfg = &vista_cfg.vista;
         let compacta = vista_cfg.faixas_compactas;
+        let cabem = colunas_que_cabem(&vista_cfg.colunas_faixas, self.largura_tabela, compacta);
+        // o artista que não coube como coluna vai para baixo do título
+        let artista_embaixo = !compacta
+            && vista_cfg.colunas_faixas.iter().any(|k| k == "artista")
+            && !cabem.iter().any(|c| c.0 == "artista");
         let capa = (!compacta).then(|| self.capa_grade_el(f.capa.as_deref(), 36.0, t().raio.small, v, cx));
         let estrelas = self
             .estrelas_el(
@@ -2199,73 +2239,80 @@ impl Casca {
                     }))
             })
             .when_some(capa, |d, c| d.child(c))
-            .child(
-                tipo(div(), t().tipo.callout)
-                    .flex_1()
+            .child({
+                let titulo = tipo(div(), t().tipo.callout)
                     .min_w_0()
                     .truncate()
                     .font_weight(peso(if esta { 600.0 } else { 500.0 }))
                     .text_color(if esta { v.ac() } else { v.texto() })
-                    .child(f.titulo_ou_arquivo().to_owned()),
-            )
-            .children(
-                COLUNAS
-                    .iter()
-                    .filter(|c| vista_cfg.colunas_faixas.iter().any(|k| k == c.0))
-                    .map(|&(chave, _, _, largura, direita)| -> AnyElement {
-                        let fixo = |s: String| {
-                            let d = tipo(div(), t().tipo.caption)
-                                .w(px(largura.unwrap_or(64.0)))
-                                .flex_none()
-                                .font_features(tnum())
-                                .text_color(v.tenue())
-                                .truncate();
-                            if direita {
-                                d.flex().justify_end().child(s)
-                            } else {
-                                d.child(s)
-                            }
-                        };
-                        match chave {
-                            "artista" => self
-                                .celula_link(
-                                    ("tf_art", pos),
-                                    f.artistas_texto(),
-                                    v.fraco(),
-                                    f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())),
-                                    v,
-                                    cx,
-                                )
-                                .into_any_element(),
-                            "album" => self
-                                .celula_link(
-                                    ("tf_alb", pos),
-                                    al.titulo.clone(),
-                                    v.fraco(),
-                                    Some(Acao::AbrirAlbum(f.album_idx)),
-                                    v,
-                                    cx,
-                                )
-                                .into_any_element(),
-                            "ano" => fixo(if f.ano > 0 { f.ano.to_string() } else { "–".into() }).into_any_element(),
-                            "qualidade" => fixo(f.qualidade()).into_any_element(),
-                            "nota" => estrelas
-                                .take()
-                                .map_or_else(|| div().into_any_element(), IntoElement::into_any_element),
-                            "tocadas" => fixo(formatar_num(u64::from(f.tocada_vezes))).into_any_element(),
-                            "adicionada" => fixo(data_curta(f.adicionada_em)).into_any_element(),
-                            _ => tipo(div(), t().tipo.callout)
-                                .w(px(64.0))
-                                .flex_none()
-                                .flex()
-                                .justify_end()
-                                .font_features(tnum())
-                                .text_color(v.fraco())
-                                .child(tempo(f.duracao_ms as f64 / 1000.0))
-                                .into_any_element(),
+                    .child(f.titulo_ou_arquivo().to_owned());
+                if artista_embaixo {
+                    div().flex_1().min_w_0().flex().flex_col().child(titulo).child(
+                        tipo(div(), t().tipo.caption)
+                            .min_w_0()
+                            .truncate()
+                            .text_color(v.fraco())
+                            .child(f.artistas_texto()),
+                    )
+                } else {
+                    titulo.flex_1()
+                }
+            })
+            .children(COLUNAS.iter().filter(|c| cabem.iter().any(|k| k.0 == c.0)).map(
+                |&(chave, _, _, largura, direita)| -> AnyElement {
+                    let fixo = |s: String| {
+                        let d = tipo(div(), t().tipo.caption)
+                            .w(px(largura.unwrap_or(64.0)))
+                            .flex_none()
+                            .font_features(tnum())
+                            .text_color(v.tenue())
+                            .truncate();
+                        if direita {
+                            d.flex().justify_end().child(s)
+                        } else {
+                            d.child(s)
                         }
-                    }),
-            )
+                    };
+                    match chave {
+                        "artista" => self
+                            .celula_link(
+                                ("tf_art", pos),
+                                f.artistas_texto(),
+                                v.fraco(),
+                                f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())),
+                                v,
+                                cx,
+                            )
+                            .into_any_element(),
+                        "album" => self
+                            .celula_link(
+                                ("tf_alb", pos),
+                                al.titulo.clone(),
+                                v.fraco(),
+                                Some(Acao::AbrirAlbum(f.album_idx)),
+                                v,
+                                cx,
+                            )
+                            .into_any_element(),
+                        "ano" => fixo(if f.ano > 0 { f.ano.to_string() } else { "–".into() }).into_any_element(),
+                        "qualidade" => fixo(f.qualidade()).into_any_element(),
+                        "nota" => estrelas
+                            .take()
+                            .map_or_else(|| div().into_any_element(), IntoElement::into_any_element),
+                        "tocadas" => fixo(formatar_num(u64::from(f.tocada_vezes))).into_any_element(),
+                        "adicionada" => fixo(data_curta(f.adicionada_em)).into_any_element(),
+                        _ => tipo(div(), t().tipo.callout)
+                            .w(px(64.0))
+                            .flex_none()
+                            .flex()
+                            .justify_end()
+                            .font_features(tnum())
+                            .text_color(v.fraco())
+                            .child(tempo(f.duracao_ms as f64 / 1000.0))
+                            .into_any_element(),
+                    }
+                },
+            ))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("ht{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -2566,4 +2613,26 @@ impl Casca {
 
 fn cor_mix(a: Cor, b: Cor, t: f32) -> Hsla {
     hsla(cor::misturar(a, b, t.clamp(0.0, 1.0)))
+}
+
+#[cfg(test)]
+mod testes {
+    use super::*;
+
+    #[test]
+    fn as_colunas_saem_na_ordem_e_so_quando_falta_lugar() {
+        let todas: Vec<String> = COLUNAS.iter().map(|c| c.0.to_owned()).collect();
+        let nomes = |l: f32| -> Vec<&str> { colunas_que_cabem(&todas, l, false).iter().map(|c| c.0).collect() };
+        assert_eq!(
+            nomes(1600.0),
+            COLUNAS.map(|c| c.0),
+            "com espaço, todas e na ordem da tabela"
+        );
+        let media = nomes(800.0);
+        assert!(!media.contains(&"qualidade") && media.contains(&"artista"), "{media:?}");
+        assert_eq!(nomes(420.0), ["duracao"], "o artista já desceu para baixo do título");
+        assert!(nomes(100.0).is_empty(), "o título nunca sai");
+        // o que a pessoa não escolheu não aparece
+        assert_eq!(colunas_que_cabem(&["ano".to_owned()], 1600.0, true).len(), 1);
+    }
 }

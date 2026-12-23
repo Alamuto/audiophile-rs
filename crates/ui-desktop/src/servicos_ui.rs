@@ -198,7 +198,12 @@ impl Casca {
                 vec![e]
             }
             Dialogo::ItemDeLista(l) => {
-                let e = novo(l.dica(), window, cx);
+                // a frase inteira já está no alto do diálogo; no campo, longa, era cortada até na janela padrão
+                let exemplo = match l {
+                    crate::config_ui::Lista::Separadores => "feat.",
+                    _ => l.dica(),
+                };
+                let e = novo(exemplo, window, cx);
                 if *l == crate::config_ui::Lista::NomePc {
                     let atual = self.motor.config().rede.nome.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));

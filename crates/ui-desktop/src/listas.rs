@@ -462,7 +462,6 @@ pub struct Listas {
     pub repetidas: usize,
     /// o menu de contexto está na página "Mais opções"
     pub menu_extras: bool,
-    pub por_caminho: HashMap<String, usize>,
     /// linha recém-chegada (pisca no acento) e quando
     pub destaque: Option<(i64, Instant)>,
     /// estrela sob o mouse: (peça, nota que o clique daria)
@@ -588,18 +587,9 @@ impl Casca {
         self.recalcular_itens();
     }
 
-    pub fn indexar_caminhos(&mut self) {
-        self.listas.por_caminho = self
-            .colecao
-            .as_ref()
-            .map(|c| {
-                c.faixas
-                    .iter()
-                    .enumerate()
-                    .map(|(i, f)| (f.caminho.clone(), i))
-                    .collect()
-            })
-            .unwrap_or_default();
+    /// O índice, na coleção, da faixa deste arquivo.
+    pub fn indice_do_caminho(&self, caminho: &str) -> Option<usize> {
+        self.colecao.as_ref()?.indice_do_caminho(caminho)
     }
 
     fn contar_inteligentes(&mut self) {
@@ -629,8 +619,10 @@ impl Casca {
                 capas.insert(p.id, quatro(&mut fis.into_iter()));
             } else {
                 let caminhos = self.motor.com_banco(|b| b.faixas_da_playlist(p.id)).unwrap_or_default();
-                let por = &self.listas.por_caminho;
-                capas.insert(p.id, quatro(&mut caminhos.iter().filter_map(|k| por.get(k).copied())));
+                capas.insert(
+                    p.id,
+                    quatro(&mut caminhos.iter().filter_map(|k| c.indice_do_caminho(k))),
+                );
             }
         }
         self.listas.capas = capas;
@@ -699,7 +691,7 @@ impl Casca {
                 .unwrap_or_default()
                 .into_iter()
                 .map(|caminho| ItemLista {
-                    fi: self.listas.por_caminho.get(&caminho).copied(),
+                    fi: self.indice_do_caminho(&caminho),
                     caminho,
                 })
                 .collect()
@@ -719,10 +711,7 @@ impl Casca {
 
     /// Muda as faixas da coleção em memória (a cópia só acontece se outro dono segura a coleção).
     fn mudar_na_colecao(&mut self, caminhos: &[String], f: impl Fn(&mut core_library::colecao::Faixa)) {
-        let idx: Vec<usize> = caminhos
-            .iter()
-            .filter_map(|c| self.listas.por_caminho.get(c).copied())
-            .collect();
+        let idx: Vec<usize> = caminhos.iter().filter_map(|c| self.indice_do_caminho(c)).collect();
         if idx.is_empty() {
             return;
         }
@@ -1527,7 +1516,7 @@ impl Casca {
                 };
                 let ficam: Vec<String> = antes
                     .iter()
-                    .filter(|c| self.listas.por_caminho.contains_key(*c))
+                    .filter(|c| self.indice_do_caminho(c).is_some())
                     .cloned()
                     .collect();
                 let saem = antes.len() - ficam.len();

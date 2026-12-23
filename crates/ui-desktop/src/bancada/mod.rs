@@ -16,6 +16,7 @@ pub mod canal;
 mod falsos;
 mod fluxos;
 pub mod fluxos_abas;
+mod fluxos_colecao;
 mod fluxos_conferencia;
 mod fluxos_dialogos;
 mod fluxos_guia;

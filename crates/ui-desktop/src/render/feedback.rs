@@ -28,7 +28,7 @@ fn nome_tipo(t: Tipo) -> (&'static str, &'static str) {
 }
 
 impl Casca {
-    pub(super) fn tela_feedback(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(super) fn tela_feedback(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let topo = Self::cabecalho(
             tr!("Feedback"),
             tr!(
@@ -38,7 +38,7 @@ impl Casca {
             ),
             v,
         );
-        let form = self.formulario_feedback(v, cx);
+        let form = self.formulario_feedback((largura - 74.0).min(LARGURA) - 42.0, v, cx);
         let envios = self.envios_feedback(v, cx);
         let ajustes = self.ajustes_feedback(v, cx);
         div().size_full().child(
@@ -74,7 +74,7 @@ impl Casca {
             .flex_col()
     }
 
-    fn formulario_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn formulario_feedback(&mut self, largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let tipo_atual = self.feedback.tipo;
         let tipos = [Tipo::Problema, Tipo::Ideia, Tipo::Opiniao];
         let opcoes = [
@@ -84,7 +84,13 @@ impl Casca {
         ];
         let i = tipos.iter().position(|x| *x == tipo_atual).unwrap_or(0);
         let acoes = tipos.iter().map(|x| f(AcaoFeedback::Tipo(*x))).collect();
-        let abas = self.segmentos("fb_tipo", &opcoes, i, 212.0, acoes, v, cx);
+        // lado a lado quando os três cabem; senão um por linha (a última opção ficava escondida numa rolagem)
+        let cabem = Self::largura_segmento(&opcoes, 212.0) * 3.0 + 8.0 <= largura;
+        let abas = if cabem {
+            self.segmentos("fb_tipo", &opcoes, i, 212.0, acoes, v, cx)
+        } else {
+            Self::opcoes_em_coluna("fb_tipo", &opcoes, i, acoes, v, cx)
+        };
 
         let mut corpo = Self::cartao_feedback_caixa(v)
             .gap(px(18.0))

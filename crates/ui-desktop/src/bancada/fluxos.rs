@@ -13,6 +13,8 @@ pub const FLUXOS: &[&str] = &[
     "pl_artista",
     "pl_voltar",
     "colecao_encolhe",
+    "lateral_guardada",
+    "faixas_colunas",
     "pop_baixar",
     "nav_ficha",
     "yt_importar",
@@ -167,8 +169,8 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
 pub fn nao_se_aplica(qual: &str, c: &super::mundo::Cenario, soulseek: bool) -> Option<&'static str> {
     let cheio = c.disco == "cheio";
     match qual {
-        "pl_album" | "pl_artista" | "pl_voltar" | "colecao_encolhe" | "pop_baixar" | "verif_versoes" | "guia_pasta"
-        | "listas_sem_leitura"
+        "pl_album" | "pl_artista" | "pl_voltar" | "colecao_encolhe" | "lateral_guardada" | "faixas_colunas"
+        | "pop_baixar" | "verif_versoes" | "guia_pasta" | "listas_sem_leitura"
             if c.faixas == 0 =>
         {
             Some("sem biblioteca")
@@ -204,6 +206,8 @@ fn fluxo(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
         "pl_album" | "pl_artista" => link_da_playlist(b, qual == "pl_album"),
         "pl_voltar" => voltar_as_playlists(b),
         "colecao_encolhe" => colecao_encolhe(b),
+        "lateral_guardada" => super::fluxos_colecao::lateral(b),
+        "faixas_colunas" => super::fluxos_colecao::colunas(b),
         "pop_baixar" => baixar_popular(b),
         "nav_ficha" => ficha_do_navegador(b),
         "yt_importar" => importar_do_youtube(b),

@@ -322,7 +322,7 @@ pub fn listas_sem_leitura(b: &mut Bancada) -> Result<Option<String>, String> {
     b.com_casca(|me, w, cx| {
         ha = antes
             .iter()
-            .filter(|c| me.listas.por_caminho.contains_key(*c))
+            .filter(|c| me.indice_do_caminho(c).is_some())
             .cloned()
             .collect();
         me.listas.sel = Some(pl);
