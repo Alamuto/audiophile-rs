@@ -25,6 +25,15 @@ pub fn dobrar(s: &str) -> String {
         .collect()
 }
 
+/// Tem alguma letra ou sinal que se vê (não é só espaço e caractere de largura zero)?
+pub fn visivel(s: &str) -> bool {
+    s.chars().any(|c| {
+        !c.is_whitespace()
+            && !c.is_control()
+            && !matches!(c, '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{2064}' | '\u{feff}')
+    })
+}
+
 /// Minúsculas, só letras e números; o acento conta.
 pub fn so_letras(s: &str) -> String {
     s.chars()

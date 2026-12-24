@@ -113,7 +113,7 @@ impl Casca {
         // achava o artista (retorno R9, item 7)
         let artista_principal = core_library::delimitado::de_delimitado(&a.artistas)
             .into_iter()
-            .find(|n| !n.trim().is_empty())
+            .find(|n| core_model::texto::visivel(n))
             .unwrap_or_default();
         let h_art = self.v("h_art_toc", 0.0);
         let artista = tipo(div(), t().tipo.headline)

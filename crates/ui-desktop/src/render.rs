@@ -744,7 +744,8 @@ pub(crate) fn fracao(b: &gpui_kit::Bounds<gpui_kit::Pixels>, x: gpui_kit::Pixels
 }
 
 pub(crate) fn artistas(s: &str) -> String {
-    let v = core_library::delimitado::de_delimitado(s);
+    let mut v = core_library::delimitado::de_delimitado(s);
+    v.retain(|n| core_model::texto::visivel(n));
     if v.is_empty() {
         tr!("Artista desconhecido").into()
     } else {
@@ -1685,6 +1686,18 @@ pub(crate) fn separar_atalho(r: &str) -> (String, Option<String>) {
 
 pub(crate) const LATERAL_MIN: f32 = 200.0;
 pub(crate) const LATERAL_MAX: f32 = 520.0;
+
+#[cfg(test)]
+mod testes_artistas {
+    #[test]
+    fn nome_que_nao_se_ve_nao_conta() {
+        let desconhecido = i18n::tr!("Artista desconhecido");
+        for s in ["", ";", "; ;", ";\u{200B};", ";\u{FEFF};;\u{2060} ;"] {
+            assert_eq!(super::artistas(s), desconhecido, "{s:?}");
+        }
+        assert_eq!(super::artistas(";\u{200B};;Ana;;Bia;"), "Ana, Bia");
+    }
+}
 
 #[cfg(test)]
 mod testes_a11y {
