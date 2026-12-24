@@ -530,17 +530,20 @@ impl Casca {
         match l.detalhe {
             Some(crate::app::Detalhe::Album(i)) => {
                 if let Some(al) = c.and_then(|c| c.albuns.get(i)) {
-                    return (al.titulo.clone(), "disc-3");
+                    return (
+                        visivel_ou(&al.titulo, core_library::colecao::ALBUM_DESCONHECIDO),
+                        "disc-3",
+                    );
                 }
             }
             Some(crate::app::Detalhe::Artista(tp, i)) => {
                 if let Some(ar) = c.and_then(|c| c.artistas(tp).get(i)) {
-                    return (ar.nome.clone(), "mic-vocal");
+                    return (visivel_ou(&ar.nome, "Artista desconhecido"), "mic-vocal");
                 }
             }
             Some(crate::app::Detalhe::Genero(i)) => {
                 if let Some(g) = c.and_then(|c| c.generos.get(i)) {
-                    return (g.nome.clone(), "tags");
+                    return (visivel_ou(&g.nome, core_library::colecao::GENERO_DESCONHECIDO), "tags");
                 }
             }
             Some(crate::app::Detalhe::Faixa(i)) => {
@@ -553,7 +556,7 @@ impl Casca {
         if l.tela == Tela::Playlists
             && let Some(p) = l.playlist.and_then(|id| self.listas.playlist(id))
         {
-            return (p.nome.clone(), "list-music");
+            return (visivel_ou(&p.nome, l.tela.nome()), "list-music");
         }
         // a mesma tela traz do YouTube
         if l.tela == Tela::Spotify
@@ -566,9 +569,30 @@ impl Casca {
     }
 }
 
+/// O nome, ou `vazio` (traduzido) se ele não tem nada que se veja: uma aba sem texto não diz o que é.
+fn visivel_ou(nome: &str, vazio: &'static str) -> String {
+    if core_model::texto::visivel(nome) {
+        nome.to_owned()
+    } else {
+        i18n::tr(vazio).to_owned()
+    }
+}
+
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn aba_de_nome_invisivel_diz_o_que_e() {
+        assert_eq!(visivel_ou("Azul", "Álbum desconhecido"), "Azul");
+        for n in ["", "  ", "\u{200B}", "\u{FEFF} "] {
+            assert_eq!(
+                visivel_ou(n, "Álbum desconhecido"),
+                i18n::tr("Álbum desconhecido"),
+                "{n:?}"
+            );
+        }
+    }
 
     fn album(i: usize) -> Lugar {
         Lugar {
