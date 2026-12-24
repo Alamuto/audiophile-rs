@@ -14,8 +14,8 @@ use gpui_kit::{Context, UniformListScrollHandle, Window};
 use i18n::tr;
 
 use crate::app::{Casca, Tela};
-use crate::config_ui::Secao;
 use crate::listas::Dialogo;
+use crate::telas::config::Secao;
 
 /// A conta da linha se refaz sozinha depois disto, com a tela aberta.
 const DE_NOVO: Duration = Duration::from_secs(120);

@@ -5,8 +5,8 @@
 
 use std::time::Duration;
 
-use crate::config_ui::AcaoConfig;
 use crate::render::*;
+use crate::telas::config::AcaoConfig;
 
 const PASSOS: usize = 3;
 /// Segundos (desde que o app abriu) em que a aura das boas-vindas se mexe.
@@ -259,8 +259,8 @@ impl Casca {
         let atual = &atual.interface.idioma;
         let idiomas = div().w(px(320.0)).child(self.seletor(
             "bv_idioma_sel",
-            crate::config_ui::nome_idioma(atual),
-            Acao::Config(crate::config_ui::AcaoConfig::MenuIdioma),
+            crate::telas::config::nome_idioma(atual),
+            Acao::Config(crate::telas::config::AcaoConfig::MenuIdioma),
             v,
             cx,
         ));

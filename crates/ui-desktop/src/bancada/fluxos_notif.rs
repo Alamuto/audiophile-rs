@@ -5,7 +5,7 @@ use core_pipeline::estados::Estado;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{Casca, Tela};
-use crate::config_ui::Secao;
+use crate::telas::config::Secao;
 use crate::telas::notificacoes::{self as nu, Alvo, Tipo};
 
 fn com<R>(b: &mut Bancada, f: impl FnOnce(&mut Casca) -> R) -> R {

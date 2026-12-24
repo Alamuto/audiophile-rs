@@ -12,7 +12,7 @@ use engine::saidas::Situacao;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
-use crate::config_ui::{AcaoConfig, Secao};
+use crate::telas::config::{AcaoConfig, Secao};
 use crate::telas::esteira::AcaoEsteira;
 
 /// Quatro segundos de silêncio, com título e (se houver) artista.

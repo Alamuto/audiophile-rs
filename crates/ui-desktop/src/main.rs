@@ -39,7 +39,6 @@ mod biblioteca_ui;
 mod buscar_ui;
 mod capa;
 mod capas_lru;
-mod config_ui;
 mod cor;
 mod descobrir_ui;
 mod dormir_ui;
@@ -59,7 +58,6 @@ mod paginas_ui;
 mod populares_ui;
 mod reindexar;
 mod render;
-mod servicos_ui;
 mod sessao;
 mod sistema;
 mod sons;
@@ -226,9 +224,9 @@ fn main() {
     let menu_ctx = tem("--menu-ctx");
     // depois de migrar, de instalar ou de atualizar, o app abre na seção que conta o que houve
     let secao = if migrou.is_some() {
-        config_ui::Secao::TODAS.last().copied()
+        telas::config::Secao::TODAS.last().copied()
     } else {
-        instalado.then_some(config_ui::Secao::Sistema)
+        instalado.then_some(telas::config::Secao::Sistema)
     };
     // capturas da R2.5: menu_playlist, mais, nome, regras, nova_regras, apagar, faltando
     #[cfg(feature = "bancada")]

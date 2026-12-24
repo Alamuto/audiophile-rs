@@ -4,9 +4,9 @@ use gpui_kit::{Context, Div, SharedString, div, px};
 
 use crate::app::{Acao, Casca};
 use crate::listas::AcaoLista;
-use crate::render::config::Linha;
 use crate::render::playlists::Estilo;
 use crate::render::*;
+use crate::telas::config::desenho::Linha;
 use crate::telas::nomes::{AcaoNomes, MODELOS, PARTES, Previa, previa, problema};
 
 fn a(x: AcaoNomes) -> Acao {

@@ -282,7 +282,7 @@ impl Casca {
     }
 
     fn executar_pasta(&self, p: std::path::PathBuf) {
-        crate::config_ui::abrir_no_sistema(&p);
+        crate::telas::config::abrir_no_sistema(&p);
     }
 
     pub fn executar_downloads(&mut self, a: &AcaoDownloads, window: &mut Window, cx: &mut Context<Self>) {

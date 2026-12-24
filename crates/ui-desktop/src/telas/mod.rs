@@ -2,6 +2,7 @@
 
 pub(crate) mod aparelhos;
 pub(crate) mod catalogo;
+pub(crate) mod config;
 pub(crate) mod downloads;
 pub(crate) mod editor;
 pub(crate) mod estatisticas;
@@ -15,6 +16,7 @@ pub(crate) mod plugins;
 pub(crate) mod procurar;
 pub(crate) mod repetidas;
 pub(crate) mod saidas;
+pub(crate) mod servicos;
 pub(crate) mod slsk;
 pub(crate) mod social;
 pub(crate) mod spotify;

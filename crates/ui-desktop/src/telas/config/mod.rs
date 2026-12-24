@@ -3,6 +3,8 @@
 //!
 //! As opções de serviços e do Windows continuam em `servicos_ui` (`Opcao`); aqui ficam as outras.
 
+pub(crate) mod desenho;
+
 use std::path::PathBuf;
 
 use core_audio::dsp::{AjusteRg, ModoRg};

@@ -699,7 +699,7 @@ impl Casca {
                 self.spotify.sujo = true;
             }
             AcaoSpotify::ConfigEsteira => {
-                use crate::config_ui::{AcaoConfig, Secao};
+                use crate::telas::config::{AcaoConfig, Secao};
                 self.ir_pela_aba(Tela::Config, window, cx);
                 self.executar(&Acao::Config(AcaoConfig::Secao(Secao::Esteira)), window, cx);
             }

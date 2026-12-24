@@ -7,8 +7,8 @@ use super::Elemento;
 use super::fluxos_dialogos::{centro, mover};
 use super::sem_janela::Bancada;
 use crate::app::Tela;
-use crate::config_ui::{AcaoConfig, Secao};
 use crate::listas::NoArvore;
+use crate::telas::config::{AcaoConfig, Secao};
 
 /// A lateral não reordena a coleção a cada quadro, e mostra as playlists enquanto a coleção ainda é montada.
 pub(super) fn lateral(b: &mut Bancada) -> Result<Option<String>, String> {

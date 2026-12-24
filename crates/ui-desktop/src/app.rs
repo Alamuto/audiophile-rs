@@ -352,8 +352,8 @@ pub enum Acao {
     // R2.5
     Lista(crate::listas::AcaoLista),
     // R2.6
-    Servico(crate::servicos_ui::AcaoServico),
-    Config(crate::config_ui::AcaoConfig),
+    Servico(crate::telas::servicos::AcaoServico),
+    Config(crate::telas::config::AcaoConfig),
     // R3.6
     Slsk(crate::telas::slsk::AcaoSlsk),
     Social(crate::telas::social::AcaoSocial),
@@ -732,7 +732,7 @@ pub struct Casca {
     pub link_youtube: Entity<InputState>,
     pub ouvindo: Option<crate::listas::Ouvindo>,
     /// a seção das configurações em que o app abre (depois de migrar, instalar ou atualizar)
-    pub secao_inicial: Option<crate::config_ui::Secao>,
+    pub secao_inicial: Option<crate::telas::config::Secao>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
     #[cfg(feature = "bancada")]
     pub abrir_inicial: Option<String>,
@@ -824,7 +824,7 @@ pub struct Casca {
     /// R8.8: procurar e baixar versões novas
     pub atualizacao: crate::instalar_ui::Atualizacao,
     // R2.7: tela de configurações
-    pub secao_config: crate::config_ui::Secao,
+    pub secao_config: crate::telas::config::Secao,
     /// As linhas das Configurações que o mouse já abriu: ficam abertas até trocar de seção ou de tela. Se
     /// encolhessem quando ele sai, puxariam o que a pessoa ia clicar.
     pub linhas_abertas: std::collections::HashSet<&'static str>,
@@ -841,7 +841,7 @@ pub struct Casca {
     pub ponto_menu: (f32, f32),
     /// configuração mudando enquanto um deslizador é arrastado (grava ao soltar)
     pub config_em_edicao: Option<engine::config::Config>,
-    pub arrastando_ajuste: Option<crate::config_ui::Ajuste>,
+    pub arrastando_ajuste: Option<crate::telas::config::Ajuste>,
     /// Equalizador paramétrico: o filtro escolhido, o que está sendo arrastado (com a escala em dB do
     /// gráfico no começo do arrasto) e a caixa do gráfico na tela.
     pub eq_sel: usize,
@@ -849,7 +849,7 @@ pub struct Casca {
     pub mini_pisca_trava: bool,
     pub eq_arrasto: Option<(usize, f64)>,
     pub eq_caixa: Rc<Cell<Bounds<Pixels>>>,
-    pub ajuste_bounds: HashMap<crate::config_ui::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
+    pub ajuste_bounds: HashMap<crate::telas::config::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
     /// retorno R9, item 16: a conferência de sem perda da coleção
@@ -1014,7 +1014,7 @@ impl Casca {
         if !cfg.audio.dispositivo.is_empty() {
             player.definir_dispositivo(Some(cfg.audio.dispositivo.clone()));
         }
-        crate::config_ui::aplicar_audio(&player, &cfg.audio);
+        crate::telas::config::aplicar_audio(&player, &cfg.audio);
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar")));
         let slsk = crate::telas::slsk::Slsk::novo(window, cx);
         let social = crate::telas::social::Social::novo(window, cx);
@@ -1838,9 +1838,9 @@ impl Casca {
     // ------------------------------------------------------------------ navegação
 
     /// Vai para as configurações, já na seção.
-    pub fn abrir_config_na(&mut self, s: crate::config_ui::Secao, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn abrir_config_na(&mut self, s: crate::telas::config::Secao, window: &mut Window, cx: &mut Context<Self>) {
         self.ir(Tela::Config);
-        self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(s)), window, cx);
+        self.executar(&Acao::Config(crate::telas::config::AcaoConfig::Secao(s)), window, cx);
     }
 
     pub fn ir(&mut self, tela: Tela) {
@@ -1942,7 +1942,7 @@ impl Casca {
             Acao::Verificador(a) => self.executar_verificador(a, window, cx),
             Acao::Procurar(crate::telas::procurar::AcaoProcurar::Instalar) => {
                 self.ir_pela_aba(Tela::Config, window, cx);
-                self.secao_config = crate::config_ui::Secao::Plugins;
+                self.secao_config = crate::telas::config::Secao::Plugins;
             }
             Acao::Procurar(a) => {
                 use crate::telas::procurar::AcaoProcurar::{Letras, OndeMais};
@@ -3387,7 +3387,7 @@ impl Casca {
             }
         }
         {
-            use crate::servicos_ui::{AcaoServico as S, Opcao};
+            use crate::telas::servicos::{AcaoServico as S, Opcao};
             let c = self.motor.config();
             let cred_lfm = c.lastfm.ligado && !c.lastfm.usuario.is_empty();
             let cred_lb = c.listenbrainz.ligado && !c.listenbrainz.usuario.is_empty();

@@ -13,7 +13,7 @@ use super::lateral::ArrastoBib;
 use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
 #[cfg(feature = "bancada")]
-use crate::servicos_ui::AcaoServico;
+use crate::telas::servicos::AcaoServico;
 use crate::telas::spotify::AcaoSpotify;
 
 const LARGURA_ARVORE: f32 = 288.0;
@@ -503,7 +503,7 @@ impl Casca {
         if qual == "menu_idioma" {
             // R8.10: o menu de idiomas (com a marca "a revisar") aberto no meio da janela
             self.ponto_menu = (700.0, 120.0);
-            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::MenuIdioma), window, cx);
+            self.executar(&Acao::Config(crate::telas::config::AcaoConfig::MenuIdioma), window, cx);
             return;
         }
         if qual == "menu_dormir" {
@@ -628,7 +628,7 @@ impl Casca {
         // `tema:ID`: aplica um tema pronto e mostra a galeria
         if let Some(id) = qual.strip_prefix("tema:") {
             self.abrir_para_captura("config:0", window, cx);
-            let acao = crate::config_ui::AcaoConfig::Pacote(id.to_owned());
+            let acao = crate::telas::config::AcaoConfig::Pacote(id.to_owned());
             self.executar(&Acao::Config(acao), window, cx);
             self.config_rolagem
                 .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-900.0)));
@@ -714,7 +714,7 @@ impl Casca {
         // `plugins`: a seção; `plugins:ARQUIVO` e `plugins_navegador:ARQUIVO` perguntam se instala
         if let Some(r) = qual.strip_prefix("plugins") {
             self.ir(Tela::Config);
-            self.secao_config = crate::config_ui::Secao::Plugins;
+            self.secao_config = crate::telas::config::Secao::Plugins;
             if r == "_fim" {
                 self.rolar_config_fim = 3;
             }
@@ -731,7 +731,9 @@ impl Casca {
         if qual.starts_with("saidas") {
             self.ir(Tela::Config);
             self.executar(
-                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Esteira)),
+                &Acao::Config(crate::telas::config::AcaoConfig::Secao(
+                    crate::telas::config::Secao::Esteira,
+                )),
                 window,
                 cx,
             );
@@ -746,7 +748,9 @@ impl Casca {
             }
             self.ir(Tela::Config);
             self.executar(
-                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Esteira)),
+                &Acao::Config(crate::telas::config::AcaoConfig::Secao(
+                    crate::telas::config::Secao::Esteira,
+                )),
                 window,
                 cx,
             );
@@ -756,7 +760,9 @@ impl Casca {
         if qual == "atualizar" || qual == "atualizar_baixar" {
             self.ir(Tela::Config);
             self.executar(
-                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Sistema)),
+                &Acao::Config(crate::telas::config::AcaoConfig::Secao(
+                    crate::telas::config::Secao::Sistema,
+                )),
                 window,
                 cx,
             );
@@ -769,25 +775,33 @@ impl Casca {
         if qual == "migracao_simular" || qual == "migracao_simular_meio" {
             self.ir(Tela::Config);
             self.executar(
-                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Migracao)),
+                &Acao::Config(crate::telas::config::AcaoConfig::Secao(
+                    crate::telas::config::Secao::Migracao,
+                )),
                 window,
                 cx,
             );
-            self.executar(&Acao::Config(crate::config_ui::AcaoConfig::MigrarSimular), window, cx);
+            self.executar(
+                &Acao::Config(crate::telas::config::AcaoConfig::MigrarSimular),
+                window,
+                cx,
+            );
             if qual == "migracao_simular_meio" {
                 self.config_rolagem
                     .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1150.0)));
             }
             return;
         }
-        if let Some(s) = crate::config_ui::secao_do_pedido(qual) {
+        if let Some(s) = crate::telas::config::secao_do_pedido(qual) {
             self.abrir_config_na(s, window, cx);
             return;
         }
         if qual == "config_aparelhos" {
             self.ir(Tela::Config);
             self.executar(
-                &Acao::Config(crate::config_ui::AcaoConfig::Secao(crate::config_ui::Secao::Aparelhos)),
+                &Acao::Config(crate::telas::config::AcaoConfig::Secao(
+                    crate::telas::config::Secao::Aparelhos,
+                )),
                 window,
                 cx,
             );
@@ -977,7 +991,7 @@ impl Casca {
             }
             // capturas da R2.7: cfg0..cfg12 (seções, na ordem de `Secao::TODAS`), cfg_item, cfg_atalho, cfg_busca
             q if q.starts_with("cfg") => {
-                use crate::config_ui::{AcaoConfig, Lista, Secao};
+                use crate::telas::config::{AcaoConfig, Lista, Secao};
                 if q.starts_with("cfg6") || q.starts_with("cfg_busca:slsk") {
                     self.slsk_demo_cfg();
                 }

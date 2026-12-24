@@ -204,7 +204,7 @@ impl Casca {
         match r {
             Preparo::NoSistema => {
                 self.parar_trecho(true);
-                crate::config_ui::abrir_no_sistema(&caminho);
+                crate::telas::config::abrir_no_sistema(&caminho);
             }
             Preparo::Falhou(m) => self.falhou_trecho(&caminho, &m),
             Preparo::Pronto { mut item, janela } => {
@@ -212,7 +212,7 @@ impl Casca {
                 self.player_do_trecho(cx);
                 let Some(p) = &self.trecho.player else { return };
                 let audio = &self.motor.config().audio;
-                crate::config_ui::aplicar_audio(p, audio);
+                crate::telas::config::aplicar_audio(p, audio);
                 p.definir_crossfade(0.0);
                 p.definir_exclusivo(self.inst.exclusivo);
                 p.definir_manter_taxa(self.inst.manter_taxa);

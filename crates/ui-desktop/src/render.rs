@@ -29,7 +29,6 @@ pub(crate) mod atalhos;
 pub(crate) mod colecao;
 pub use colecao::COLUNAS;
 pub(crate) mod buscar;
-pub(crate) mod config;
 pub(crate) mod filtros_faixas;
 pub(crate) mod letras_massa;
 pub(crate) mod populares;
@@ -42,7 +41,6 @@ pub(crate) mod paginas;
 pub(crate) mod playlists;
 pub(crate) mod topo;
 pub use inicio::Prateleiras;
-pub(crate) mod servicos;
 pub(crate) mod tocando;
 pub(crate) mod visual;
 
@@ -1977,11 +1975,11 @@ impl Casca {
 
 /// Fração de um deslizador de configuração: as bandas do equalizador são verticais (cima = mais).
 pub(crate) fn fracao_ajuste(
-    aj: crate::config_ui::Ajuste,
+    aj: crate::telas::config::Ajuste,
     b: &gpui_kit::Bounds<gpui_kit::Pixels>,
     p: gpui_kit::Point<gpui_kit::Pixels>,
 ) -> f32 {
-    if matches!(aj, crate::config_ui::Ajuste::Banda(_)) {
+    if matches!(aj, crate::telas::config::Ajuste::Banda(_)) {
         let h = f32::from(b.size.height).max(1.0);
         1.0 - ((f32::from(p.y) - f32::from(b.origin.y)) / h).clamp(0.0, 1.0)
     } else {

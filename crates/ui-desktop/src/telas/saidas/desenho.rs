@@ -7,9 +7,9 @@ use gpui_kit::uniform_list;
 
 use crate::listas::AcaoLista;
 use crate::render::colecao::{duracao_longa, plural};
-use crate::render::config::Linha;
 use crate::render::playlists::Estilo;
 use crate::render::*;
+use crate::telas::config::desenho::Linha;
 use crate::telas::esteira::AcaoEsteira;
 use crate::telas::saidas::AcaoSaida;
 

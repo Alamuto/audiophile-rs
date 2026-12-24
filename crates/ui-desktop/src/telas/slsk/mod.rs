@@ -1806,7 +1806,7 @@ impl Casca {
             AcaoSlsk::AbrirPastaDownloads => {
                 let p = self.slsk_pasta_downloads();
                 let _ = std::fs::create_dir_all(&p);
-                crate::config_ui::abrir_no_sistema(&p);
+                crate::telas::config::abrir_no_sistema(&p);
             }
             AcaoSlsk::Cfg(c) => self.executar_cfg(c, window, cx),
             AcaoSlsk::VerDesejos => {

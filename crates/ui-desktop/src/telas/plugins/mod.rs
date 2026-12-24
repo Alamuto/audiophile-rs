@@ -331,7 +331,7 @@ impl Casca {
                 let r = self.motor.plugins().limitar(*n);
                 self.plugin_gravou(r);
             }
-            AcaoPlugins::Site(u) => crate::config_ui::abrir_no_sistema(std::path::Path::new(u)),
+            AcaoPlugins::Site(u) => crate::telas::config::abrir_no_sistema(std::path::Path::new(u)),
             AcaoPlugins::ConferirTodos => {
                 let q = self.plugins_quadro();
                 for p in q.plugins.iter().filter(|p| pode_conferir(p)) {
@@ -386,11 +386,11 @@ impl Casca {
                 }
             }
             AcaoPlugins::Regras => match self.motor.plugins().criar_regras() {
-                Ok(f) => crate::config_ui::abrir_no_sistema(&f),
+                Ok(f) => crate::telas::config::abrir_no_sistema(&f),
                 Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
             },
             AcaoPlugins::Bloqueio => match self.motor.plugins().criar_bloqueio() {
-                Ok(f) => crate::config_ui::abrir_no_sistema(&f),
+                Ok(f) => crate::telas::config::abrir_no_sistema(&f),
                 Err(e) => self.avisar(trf!("Não deu para gravar: {e}", e = e), true),
             },
             AcaoPlugins::NavegadorEscolher => {
@@ -463,7 +463,7 @@ impl Casca {
                 }
             }
             AcaoPlugins::NavegadorFichaArquivo => {
-                crate::config_ui::abrir_no_sistema(&self.motor.plugins().ficha_do_navegador())
+                crate::telas::config::abrir_no_sistema(&self.motor.plugins().ficha_do_navegador())
             }
             AcaoPlugins::NavegadorRemoverJa => {
                 self.plugins.quadro = None;

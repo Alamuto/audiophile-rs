@@ -54,7 +54,7 @@ impl Casca {
             false,
             v,
             cx,
-            n(AcaoNotif::Opcoes(crate::config_ui::Secao::Sistema)),
+            n(AcaoNotif::Opcoes(crate::telas::config::Secao::Sistema)),
         ));
         let topo = div()
             .flex()

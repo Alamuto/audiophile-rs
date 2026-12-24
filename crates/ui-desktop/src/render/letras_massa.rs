@@ -8,8 +8,8 @@ use std::time::Duration;
 
 use engine::letras::Progresso;
 
-use super::config::Linha;
 use super::*;
+use crate::telas::config::desenho::Linha;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum AcaoLetras {

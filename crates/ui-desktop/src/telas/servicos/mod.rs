@@ -4,6 +4,8 @@
 //! O login do Last.fm é pelo navegador: o programa pede um token, abre a página do Last.fm, e fica
 //! perguntando a cada 2,5 s se a pessoa já autorizou (até 5 minutos). A senha nunca passa por aqui.
 
+pub(crate) mod desenho;
+
 use std::time::{Duration, Instant};
 
 use engine::config::Config;
@@ -200,19 +202,19 @@ impl Casca {
             Dialogo::ItemDeLista(l) => {
                 // a frase inteira já está no alto do diálogo; no campo, longa, era cortada até na janela padrão
                 let exemplo = match l {
-                    crate::config_ui::Lista::Separadores => "feat.",
+                    crate::telas::config::Lista::Separadores => "feat.",
                     _ => l.dica(),
                 };
                 let e = novo(exemplo, window, cx);
-                if *l == crate::config_ui::Lista::NomePc {
+                if *l == crate::telas::config::Lista::NomePc {
                     let atual = self.motor.config().rede.nome.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
-                if *l == crate::config_ui::Lista::RelayProprio {
+                if *l == crate::telas::config::Lista::RelayProprio {
                     let atual = self.motor.config().rede.relay.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }
-                if *l == crate::config_ui::Lista::EnderecoAtualizacoes {
+                if *l == crate::telas::config::Lista::EnderecoAtualizacoes {
                     let atual = self.motor.config().atualizacoes.endereco.clone();
                     e.update(cx, |s, cx| s.set_value(atual, window, cx));
                 }

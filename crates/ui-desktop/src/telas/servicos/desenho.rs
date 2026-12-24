@@ -3,10 +3,10 @@
 use std::cell::RefCell;
 use std::time::Instant;
 
-use super::playlists::Estilo;
-use super::*;
 use crate::listas::AcaoLista;
-use crate::servicos_ui::{AcaoServico, Opcao};
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::servicos::{AcaoServico, Opcao};
 
 fn s(a: AcaoServico) -> Acao {
     Acao::Servico(a)

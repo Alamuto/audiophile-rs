@@ -1,9 +1,9 @@
 //! Tela de configurações (R2.7): seções à esquerda, cartões à direita, busca que atravessa tudo.
 
-use super::playlists::Estilo;
-use super::*;
-use crate::config_ui::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, Chave, Lista, Secao, TAMANHOS, atalho};
 use crate::listas::AcaoLista;
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::config::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, Chave, Lista, Secao, TAMANHOS, atalho};
 
 fn c(a: AcaoConfig) -> Acao {
     Acao::Config(a)
@@ -579,7 +579,7 @@ impl Casca {
     /// O equalizador paramétrico: o gráfico (20 Hz a 20 kHz, escala log) com a curva somada e um ponto
     /// por filtro, e embaixo os números do filtro escolhido.
     fn editor_eq(&mut self, ligado: bool, v: &V, cx: &mut Context<Self>) -> Div {
-        use crate::config_ui::{AcaoEq, CampoEq, eq_curva, eq_faixa, eq_x, eq_y, texto_hz};
+        use crate::telas::config::{AcaoEq, CampoEq, eq_curva, eq_faixa, eq_x, eq_y, texto_hz};
         const ALTURA: f32 = 210.0;
         let l = self.filtros_na_tela();
         let n = l.len();
@@ -608,7 +608,7 @@ impl Casca {
             .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Livre)
             .cursor_crosshair();
         // grade: oitavas e dB
-        for (i, rot) in crate::config_ui::BANDAS.iter().enumerate() {
+        for (i, rot) in crate::telas::config::BANDAS.iter().enumerate() {
             let x = eq_x(core_audio::dsp::BANDAS[i]);
             grafico = grafico
                 .child(
@@ -1248,7 +1248,7 @@ impl Casca {
 
     /// Acessibilidade: cada opção vale na hora e no app inteiro; o padrão não muda nada em quem não precisa.
     fn blocos_acessibilidade(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
-        use crate::config_ui::{CONTRASTES, MODOS_TOQUE};
+        use crate::telas::config::{CONTRASTES, MODOS_TOQUE};
         let a = self.motor.config().acessibilidade.clone();
         let escolha = |opcoes: &'static [(&'static str, &'static str)], atual: &str| {
             let i = opcoes.iter().position(|(_, k)| *k == atual).unwrap_or(0);
@@ -1450,13 +1450,13 @@ impl Casca {
         let destaque = self.linha_destaque(v, cx);
         // retorno R9, item 20: a interface inteira, por cima da escala do Windows
         let zoom_atual = self.motor.config().interface.tamanho.clone();
-        let i_zoom = crate::config_ui::ZOOMS
+        let i_zoom = crate::telas::config::ZOOMS
             .iter()
             .position(|(_, k)| *k == zoom_atual)
             .unwrap_or(0);
         let op_zoom: Vec<(&'static str, &'static str)> =
-            crate::config_ui::ZOOMS.iter().map(|(n, _)| ("", *n)).collect();
-        let ac_zoom = crate::config_ui::ZOOMS
+            crate::telas::config::ZOOMS.iter().map(|(n, _)| ("", *n)).collect();
+        let ac_zoom = crate::telas::config::ZOOMS
             .iter()
             .map(|(_, k)| c(AcaoConfig::TamanhoInterface((*k).to_owned())))
             .collect();
@@ -1480,7 +1480,7 @@ impl Casca {
         );
         let sel_idioma = self.seletor(
             "cfg_idioma_sel",
-            crate::config_ui::nome_idioma(&self.motor.config().interface.idioma),
+            crate::telas::config::nome_idioma(&self.motor.config().interface.idioma),
             c(AcaoConfig::MenuIdioma),
             v,
             cx,
@@ -3163,7 +3163,7 @@ impl Casca {
     }
 
     fn blocos_sistema(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
-        use crate::servicos_ui::{AcaoServico, Opcao};
+        use crate::telas::servicos::{AcaoServico, Opcao};
         let cfg0 = self.motor.config();
         let icone = cfg0.sistema.icone_na_bandeja;
         // (id, ícone, título, explicação, palavras extras da busca, opção, habilitada)
@@ -3846,7 +3846,7 @@ impl Casca {
                 false,
                 v,
                 cx,
-                Acao::Servico(crate::servicos_ui::AcaoServico::AbrirUrl(
+                Acao::Servico(crate::telas::servicos::AcaoServico::AbrirUrl(
                     "https://github.com/Alamuto/audiophile-rs/blob/main/docs/FORA-DE-CASA.md".into(),
                 )),
             )
@@ -4660,7 +4660,7 @@ impl Casca {
             copias.push(self.linha_cfg(
                 id,
                 "history",
-                &super::colecao::data_curta(copia.quando),
+                &crate::render::colecao::data_curta(copia.quando),
                 &sub,
                 Some(botao.into_any_element()),
                 None,
@@ -4710,7 +4710,7 @@ impl Casca {
             false,
             v,
             cx,
-            Acao::Servico(crate::servicos_ui::AcaoServico::AbrirUrl(
+            Acao::Servico(crate::telas::servicos::AcaoServico::AbrirUrl(
                 "https://lite.ip2location.com".into(),
             )),
         );

@@ -3327,7 +3327,7 @@ fn cor_status(st: u32, v: &V) -> Hsla {
 
 // ---------------------------------------------------------------------- configurações
 
-use crate::render::config::{Bloco, Linha};
+use crate::telas::config::desenho::{Bloco, Linha};
 use crate::telas::slsk::{LIMITES, VAGAS};
 
 impl Casca {

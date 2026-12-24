@@ -15,7 +15,7 @@ use gpui_kit::{Context, ScrollHandle, Window};
 use sync::aparelhos::Aparelho;
 
 use crate::app::{Acao, Casca, Tela};
-use crate::config_ui::Secao;
+use crate::telas::config::Secao;
 use crate::telas::esteira::Filtro;
 use crate::telas::slsk::plural;
 
@@ -1139,7 +1139,7 @@ impl Casca {
 
     fn abrir_secao_config(&mut self, s: Secao, window: &mut Window, cx: &mut Context<Self>) {
         self.ir_pela_aba(Tela::Config, window, cx);
-        self.executar(&Acao::Config(crate::config_ui::AcaoConfig::Secao(s)), window, cx);
+        self.executar(&Acao::Config(crate::telas::config::AcaoConfig::Secao(s)), window, cx);
     }
 
     pub fn abrir_notificacao(&mut self, alvo: Alvo, window: &mut Window, cx: &mut Context<Self>) {

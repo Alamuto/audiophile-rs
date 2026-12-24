@@ -716,7 +716,7 @@ pub fn entregar(passo: Passo, window: &mut Window, cx: &mut App) {
 pub fn casos() -> Vec<String> {
     use crate::app::Tela;
     let mut v: Vec<String> = Tela::TODAS.iter().map(|t| format!("tela:{}", t.chave())).collect();
-    for i in 0..crate::config_ui::Secao::TODAS.len() {
+    for i in 0..crate::telas::config::Secao::TODAS.len() {
         v.push(format!("abrir:config:{i}"));
     }
     for k in crate::render::playlists::CAPTURAS {

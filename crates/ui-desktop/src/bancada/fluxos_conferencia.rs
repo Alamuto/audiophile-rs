@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Casca, Tela};
-use crate::config_ui::{AcaoConfig, Secao};
+use crate::telas::config::{AcaoConfig, Secao};
 use crate::telas::verificador::{Filtro, Modo};
 
 /// (nome, até onde o som vai, em Hz)

@@ -7,8 +7,8 @@ use super::sem_janela::Bancada;
 use super::{Acao, Elemento, acoes_feitas};
 use crate::acesso_ui;
 use crate::app::{self, Tela};
-use crate::config_ui::{AcaoConfig, Chave, Secao};
 use crate::listas::AcaoLista;
+use crate::telas::config::{AcaoConfig, Chave, Secao};
 
 fn tocar(b: &mut Bancada, alvo: &str) -> Result<(), String> {
     b.acao(&Acao::Tocar { alvo: alvo.into() })

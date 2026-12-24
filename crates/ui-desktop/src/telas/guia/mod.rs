@@ -13,9 +13,9 @@ use engine::soulseek::Estado;
 use gpui_kit::{Bounds, Context, Pixels, ScrollHandle, Window};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::config_ui::{AcaoConfig, Secao};
 use crate::listas::Dialogo;
 use crate::sons::Som;
+use crate::telas::config::{AcaoConfig, Secao};
 use crate::telas::slsk::{Aba, AcaoSlsk, TesteBusca, plural};
 
 /// Com o tutorial à vista, o banco é relido de tempos em tempos (um evento perdido não trava um passo).

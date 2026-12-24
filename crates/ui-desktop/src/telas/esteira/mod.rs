@@ -436,7 +436,7 @@ impl Casca {
                     false,
                 );
             }
-            AcaoEsteira::AbrirPasta(p) => crate::config_ui::abrir_no_sistema(p),
+            AcaoEsteira::AbrirPasta(p) => crate::telas::config::abrir_no_sistema(p),
             AcaoEsteira::EscolherPasta(qual) => {
                 let qual = *qual;
                 let rx = cx.prompt_for_paths(PathPromptOptions {

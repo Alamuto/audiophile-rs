@@ -2,9 +2,9 @@
 
 use engine::plugins::{Efeito, Plugin, Situacao};
 
-use crate::render::config::{Bloco, Linha};
 use crate::render::playlists::Estilo;
 use crate::render::*;
+use crate::telas::config::desenho::{Bloco, Linha};
 use crate::telas::plugins::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo, pode_conferir};
 
 fn a(x: AcaoPlugins) -> Acao {

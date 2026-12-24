@@ -4,8 +4,8 @@
 
 use engine::soulseek::cliente::config::{ConfigSoulseek, QuemBaixa};
 
-use crate::render::config::{Bloco, Linha};
 use crate::render::*;
+use crate::telas::config::desenho::{Bloco, Linha};
 use crate::telas::slsk::cfg::{AcaoCfg, Num, Op, Texto, np_de};
 use crate::telas::slsk::{AcaoSlsk, bytes, plural};
 use crate::telas::social::ha_quanto;
