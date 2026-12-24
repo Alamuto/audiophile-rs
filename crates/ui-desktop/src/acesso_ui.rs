@@ -68,6 +68,11 @@ pub fn trilho() -> f32 {
     TRILHO.get()
 }
 
+/// O que sobra para o conteúdo de uma página que rola, com a barra (a comum ou a larga) ao lado dele.
+pub fn ao_lado_da_barra(largura: f32) -> f32 {
+    largura - trilho() - 2.0
+}
+
 /// O contraste mínimo do texto no acento: AA, com folga para o texto sobre uma etiqueta tingida com o próprio acento,
 /// ou AAA no alto contraste.
 pub fn minimo_do_texto() -> f32 {
@@ -441,6 +446,15 @@ impl Casca {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn a_pagina_deixa_o_lugar_da_barra() {
+        for (barra, sobra) in [("scrollbar", 1000.0 - 16.0), ("scrollbar-wide", 1000.0 - 24.0)] {
+            TRILHO.set(t().medida(barra));
+            assert_eq!(ao_lado_da_barra(1000.0), sobra, "{barra}");
+        }
+        TRILHO.set(t().medida("scrollbar"));
+    }
 
     #[test]
     fn o_modo_toque_segue_a_ultima_entrada() {

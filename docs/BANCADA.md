@@ -179,7 +179,8 @@ cenários com 1 a 10 mil faixas; nos outros pulam. Um diálogo ignora o mouse no
 `acesso_gestos` usa o dedo pela mesma porta do Windows: rolar a partir de uma linha e de um botão não aciona nada, tocar
 aciona, segurar abre o menu, puxar o volume muda o volume, e alternar com o mouse liga e desliga o modo toque.
 `acesso_foco` confere que o Tab não sai de um diálogo, que um Esc o fecha e que o foco volta a quem estava com ele.
-`acesso_opcoes` muda cada opção de Configurações › Acessibilidade e volta ao padrão. As ações do dedo (`tocar`, `deslizar`,
+`acesso_opcoes` muda cada opção de Configurações › Acessibilidade e volta ao padrão; `acesso_barra_larga` passa por
+todas as telas com a barra de rolagem larga, que não pode cobrir texto. As ações do dedo (`tocar`, `deslizar`,
 `segurar`) também existem no canal.
 
 `pl_voltar` abre uma playlist na janela estreita, volta à árvore e chega a uma linha da tabela rolando.

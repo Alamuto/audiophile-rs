@@ -148,7 +148,7 @@ impl Casca {
             12..=17 => tr!("Boa tarde"),
             _ => tr!("Boa noite"),
         };
-        let util = (largura - 72.0 - 16.0).max(320.0);
+        let util = crate::acesso_ui::ao_lado_da_barra(largura - 72.0).max(320.0);
         let editando = self.inicio.editando;
         // coleção vazia: não há o que tocar; o botão leva ao tutorial, que diz como começar
         let botao = if self.contagens.faixas == 0 && self.varredura.is_none() {

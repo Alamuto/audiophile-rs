@@ -7,6 +7,7 @@ use super::sem_janela::Bancada;
 use super::{Acao, Elemento, acoes_feitas};
 use crate::acesso_ui;
 use crate::app::{self, Tela};
+use crate::telas::buscar::Categoria;
 use crate::telas::config::{AcaoConfig, Chave, Secao};
 use crate::telas::playlists::AcaoLista;
 
@@ -262,4 +263,53 @@ pub(super) fn opcoes(b: &mut Bancada) -> Result<Option<String>, String> {
 
 fn b_texto(b: &mut Bancada) -> f32 {
     b.casca_config().interface.tamanho_texto
+}
+
+/// Com a barra de rolagem larga, nenhuma tela deixa texto embaixo dela.
+pub(super) fn barra_larga(b: &mut Bancada) -> Result<Option<String>, String> {
+    let antes = b.casca_config().acessibilidade.barra_larga;
+    let por = |b: &mut Bancada, v: bool| {
+        if b.casca_config().acessibilidade.barra_larga != v {
+            b.com_casca(|me, w, cx| me.executar_config(&AcaoConfig::Alternar(Chave::BarraLarga), w, cx));
+            b.quadros(3);
+        }
+    };
+    por(b, true);
+    let mut cobertos = Vec::new();
+    let mut ver = |b: &mut Bancada, onde: String| {
+        b.quadros(3);
+        for p in b.arvore().problemas.iter().filter(|p| p.tipo == "barra_cobre") {
+            cobertos.push(format!("{onde}: {} por cima de “{}”", p.onde, p.texto));
+        }
+    };
+    for tela in Tela::TODAS {
+        b.ir(tela);
+        ver(b, format!("{tela:?}"));
+    }
+    // os cartões vão até a borda nas categorias e nos resultados
+    b.ir(Tela::Buscar);
+    for k in [1970, 1980, 1990, 2000, 2010, 2020]
+        .map(Categoria::Decada)
+        .into_iter()
+        .chain([Categoria::Chegou])
+    {
+        b.com_casca(move |me, _, _| me.buscar.categoria = Some(k));
+        ver(b, format!("Buscar, {k:?}"));
+    }
+    b.com_casca(|me, _, _| me.buscar.categoria = None);
+    b.com_casca(|me, w, cx| me.buscar.campo.update(cx, |s, cx| s.set_value("a", w, cx)));
+    for aba in 0..5 {
+        b.com_casca(move |me, _, _| me.buscar.aba = aba);
+        ver(b, format!("Buscar, aba {aba}"));
+    }
+    b.com_casca(|me, w, cx| {
+        me.buscar.aba = 0;
+        me.buscar.campo.update(cx, |s, cx| s.set_value("", w, cx));
+    });
+    por(b, antes);
+    if cobertos.is_empty() {
+        Ok(None)
+    } else {
+        Err(cobertos.join("; "))
+    }
 }

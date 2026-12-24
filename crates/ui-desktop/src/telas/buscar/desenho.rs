@@ -17,7 +17,7 @@ struct Achados {
 
 impl Casca {
     pub(crate) fn tela_buscar(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
-        let util = (largura - 72.0 - 16.0).max(320.0);
+        let util = crate::acesso_ui::ao_lado_da_barra(largura - 72.0).max(320.0);
         let q = self.buscar.campo.read(ds.cx).value().trim().to_string();
         let Some(c) = self.colecao.clone() else {
             return div();
