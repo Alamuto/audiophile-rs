@@ -40,7 +40,10 @@ impl Casca {
         let mut linha = div()
             .flex()
             .items_end()
-            .gap(px(22.0))
+            // numa janela estreita as últimas abas descem, em vez de sair da página
+            .flex_wrap()
+            .gap_x(px(22.0))
+            .gap_y(px(10.0))
             .border_b_1()
             .border_color(hsla(com_alfa(v.p.outline, 0.6)));
         for (i, mut aba) in abas.into_iter().enumerate() {

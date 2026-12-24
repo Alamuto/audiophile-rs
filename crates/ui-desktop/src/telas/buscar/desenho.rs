@@ -289,6 +289,7 @@ impl Casca {
             div()
                 .flex()
                 .flex_col()
+                .max_w(px(util))
                 .gap(px(14.0))
                 .child(tipo(div(), t().tipo.title1).truncate().child(format!("“{q}”")))
                 .child(self.abas_resultado(aba, &contagem, ds)),
