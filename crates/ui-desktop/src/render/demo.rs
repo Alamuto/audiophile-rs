@@ -2,6 +2,15 @@
 
 use crate::render::*;
 
+/// A demonstração andando (`--demo`, `--estresse`) e os quadros medidos.
+#[derive(Default)]
+pub struct DemoUi {
+    pub inicio: Option<(Instant, usize)>,
+    /// `--estresse`: o roteiro do `--demo` em volta sem fim (R7.15, caça a vazamentos)
+    pub estresse: Option<u32>,
+    pub quadros: Vec<f32>,
+}
+
 /// (n, p50, p99, pior) em ms.
 pub fn medir(q: &[f32]) -> Option<(usize, f32, f32, f32)> {
     if q.len() < 10 {
@@ -15,7 +24,9 @@ pub fn medir(q: &[f32]) -> Option<(usize, f32, f32, f32)> {
 
 impl Casca {
     pub(crate) fn passo_demo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let Some((inicio, passo)) = self.demo else { return };
+        let Some((inicio, passo)) = self.demo.inicio else {
+            return;
+        };
         let s = inicio.elapsed().as_secs_f32();
         // (segundo, ação). A grade de álbuns rola em saltos para medir a virtualização e o cache de capas.
         const ROTEIRO: [(f32, u8); 22] = [
@@ -45,7 +56,7 @@ impl Casca {
         if let Some(&(quando, acao)) = ROTEIRO.get(passo)
             && s >= quando
         {
-            self.demo = Some((inicio, passo + 1));
+            self.demo.inicio = Some((inicio, passo + 1));
             let n_albuns = self.colecao.as_ref().map_or(0, |c| c.albuns.len());
             match acao {
                 0 => self.ir(Tela::Albuns),
@@ -76,25 +87,25 @@ impl Casca {
                 19 => self.ir(Tela::Artistas),
                 20 => self.ir(Tela::Generos),
                 21 => self.ir(Tela::Pastas),
-                _ if self.estresse.is_some() => {
+                _ if self.demo.estresse.is_some() => {
                     // R7.15: uma volta a mais; troca de faixa, busca na paleta e recomeça
-                    let n = self.estresse.unwrap_or(0) + 1;
-                    self.estresse = Some(n);
+                    let n = self.demo.estresse.unwrap_or(0) + 1;
+                    self.demo.estresse = Some(n);
                     self.player.proxima();
                     self.abrir_paleta(window, cx);
                     let q: SharedString = ["a", "jazz", "zz", "the", "ç"][n as usize % 5].into();
-                    self.paleta.update(cx, |s, cx| s.set_value(q, window, cx));
+                    self.paleta.campo.update(cx, |s, cx| s.set_value(q, window, cx));
                     self.atualizar_paleta(cx);
                     self.fechar_paleta_com(window, cx);
-                    self.quadros.clear();
+                    self.demo.quadros.clear();
                     println!("volta {n}");
-                    self.demo = Some((Instant::now(), 0));
+                    self.demo.inicio = Some((Instant::now(), 0));
                 }
                 _ => {
-                    let m = medir(&self.quadros);
+                    let m = medir(&self.demo.quadros);
                     if let Some((n, p50, p99, pior)) = m {
-                        let acima = self.quadros.iter().filter(|q| **q > 8.33).count();
-                        let muito = self.quadros.iter().filter(|q| **q > 16.7).count();
+                        let acima = self.demo.quadros.iter().filter(|q| **q > 8.33).count();
+                        let muito = self.demo.quadros.iter().filter(|q| **q > 16.7).count();
                         println!(
                             "quadros animados: {n}  p50 {p50:.2} ms  p99 {p99:.2} ms  pior {pior:.2} ms  >8,3 ms: {acima}  >16,7 ms: {muito}"
                         );

@@ -46,10 +46,10 @@ impl Casca {
     pub(crate) fn executar_facetas(&mut self, a: &AcaoFacetas, _window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoFacetas::Definir(f) => {
-                if self.facetas != *f {
-                    self.facetas = f.clone();
-                    self.sel_faixas.clear();
-                    self.ancora_sel = None;
+                if self.colecao_ui.facetas != *f {
+                    self.colecao_ui.facetas = f.clone();
+                    self.colecao_ui.sel.clear();
+                    self.colecao_ui.ancora = None;
                     // a lista nova começa do topo
                     self.rolagens.remove("faixas");
                 }
@@ -60,7 +60,7 @@ impl Casca {
 
     /// As opções de um campo: as que existem na lista com os outros filtros ligados.
     fn opcoes_de(&self, campo: Campo) -> Vec<ItemSuspenso> {
-        let atual = self.facetas.clone();
+        let atual = self.colecao_ui.facetas.clone();
         let sem = |f: &mut Facetas| match campo {
             Campo::Artista => f.artista = None,
             Campo::Album => f.album = None,
@@ -162,7 +162,7 @@ impl Casca {
 
     /// As pílulas dos filtros, com "Limpar filtros" quando há algum ligado.
     pub(crate) fn pilulas_facetas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let f = self.facetas.clone();
+        let f = self.colecao_ui.facetas.clone();
         let campos: [(Campo, &'static str, &'static str, Option<String>); 5] = [
             (Campo::Artista, "faixas_f_artista", tr!("Artista"), f.artista.clone()),
             (Campo::Album, "faixas_f_album", tr!("Álbum"), f.album.clone()),

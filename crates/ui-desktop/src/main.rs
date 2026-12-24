@@ -286,21 +286,21 @@ fn main() {
                         me.aparencia.modo_tema = m;
                     }
                     if demo || estresse {
-                        me.demo = Some((Instant::now(), 0));
+                        me.demo.inicio = Some((Instant::now(), 0));
                     }
                     if estresse {
-                        me.estresse = Some(0);
+                        me.demo.estresse = Some(0);
                     }
                     me.feedback_iniciar(queda, cx);
                     // o que chegou com o app fechado (ou numa revisão interrompida) completa as listas do Spotify
                     me.motor.spotify_completar_atras();
                     window.focus(&me.foco, cx);
                     if let Some(q) = &filtro {
-                        me.filtros.insert(me.tela, q.clone());
+                        me.colecao_ui.filtros.insert(me.tela, q.clone());
                     }
                     me.sincronizar_filtro(window, cx);
-                    me.album_inicial = album;
-                    me.menu_inicial = menu_ctx;
+                    me.colecao_ui.album_inicial = album;
+                    me.colecao_ui.menu_inicial = menu_ctx;
                     me.config.secao_inicial = secao;
                     #[cfg(feature = "bancada")]
                     {
@@ -365,7 +365,7 @@ fn main() {
                     if paleta {
                         me.abrir_paleta(window, cx);
                         if let Some(q) = &busca {
-                            me.paleta.update(cx, |s, cx| s.set_value(q.clone(), window, cx));
+                            me.paleta.campo.update(cx, |s, cx| s.set_value(q.clone(), window, cx));
                             me.atualizar_paleta(cx);
                         }
                     }
@@ -374,13 +374,13 @@ fn main() {
                 // R8.9: a casca em cache e o visualizador como ilha por cima
                 let (estado, leitor) = {
                     let c = view.read(cx);
-                    (c.vis_estado.clone(), c.player.leitor_espectro())
+                    (c.barra.vis_estado.clone(), c.player.leitor_espectro())
                 };
                 let vis = cx.new(|_| ilhas::Visualizador::new(estado, leitor));
-                let prog = cx.new(|cx| ilhas::Progresso::new(view.read(cx).prog_estado.clone()));
+                let prog = cx.new(|cx| ilhas::Progresso::new(view.read(cx).barra.prog_estado.clone()));
                 view.update(cx, |me, _| {
-                    me.vis = Some(vis.downgrade());
-                    me.prog = Some(prog.downgrade());
+                    me.barra.vis = Some(vis.downgrade());
+                    me.barra.prog = Some(prog.downgrade());
                 });
                 cx.new(|_| ilhas::Janela { casca: view, vis, prog })
             });

@@ -344,7 +344,7 @@ pub fn estado(me: &Casca) -> Value {
         "tela": me.tela.chave(),
         "tela_anterior": me.tela_anterior.map(|t| t.chave()),
         "menu_aberto": me.menu.is_some(),
-        "paleta_aberta": me.paleta_aberta,
+        "paleta_aberta": me.paleta.aberta,
         "capa_cheia": me.capa_cheia,
         "contagens": format!("{:?}", me.contagens),
         "fila": me.fila_len,

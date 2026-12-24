@@ -767,8 +767,8 @@ impl Render for Casca {
         let agora = Instant::now();
         let dt = self.ultimo_quadro.map_or(0.0, |u| (agora - u).as_secs_f32());
         if self.animando && dt > 0.0 {
-            self.quadros.push(dt * 1000.0);
-            if let Some((t0, passo)) = self.demo
+            self.demo.quadros.push(dt * 1000.0);
+            if let Some((t0, passo)) = self.demo.inicio
                 && dt > 0.0167
             {
                 println!(
@@ -777,8 +777,8 @@ impl Render for Casca {
                     dt * 1000.0
                 );
             }
-            if self.quadros.len() > 4000 {
-                self.quadros.drain(..1000);
+            if self.demo.quadros.len() > 4000 {
+                self.demo.quadros.drain(..1000);
             }
         }
         self.ultimo_quadro = Some(agora);
@@ -791,8 +791,8 @@ impl Render for Casca {
             self.guia_reler(cx);
             self.guia_lembrete(window.is_window_active());
         }
-        if self.pular_pendente && self.colecao.is_some() {
-            self.pular_pendente = false;
+        if self.colecao_ui.pular_pendente && self.colecao.is_some() {
+            self.colecao_ui.pular_pendente = false;
             self.pular_para_tocando();
         }
         if self.aparencia.pacote_pendente {
@@ -830,7 +830,7 @@ impl Render for Casca {
         if self.voo.is_some() && self.v("voo", 1.0) >= 0.999 {
             self.voo = None;
         }
-        movendo |= self.demo.is_some();
+        movendo |= self.demo.inicio.is_some();
         // carregando num diálogo de serviço: o ícone gira
         movendo |= matches!(self.dialogos.dialogo, Some(crate::dialogos::Dialogo::LastfmEspera))
             || self.dialogos.erro_dialogo.as_deref().is_some_and(|e| e.ends_with('…'))
@@ -1026,7 +1026,7 @@ impl Render for Casca {
             .track_focus(&self.foco)
             .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
                 me.slsk_atividade();
-                if me.paleta_aberta {
+                if me.paleta.aberta {
                     return;
                 }
                 let k = &ev.keystroke;
@@ -1093,7 +1093,7 @@ impl Render for Casca {
                     && me.detalhe.is_none()
                     && !digitando_agora(me, w, cx)
                 {
-                    me.sel_faixas = me.vista_faixas().iter().copied().collect();
+                    me.colecao_ui.sel = me.vista_faixas().iter().copied().collect();
                     cx.notify();
                     return;
                 }
@@ -1179,7 +1179,7 @@ impl Render for Casca {
                     cx.notify();
                     return;
                 }
-                let digitando = gpui_kit::Focusable::focus_handle(&me.filtro, cx).is_focused(w);
+                let digitando = gpui_kit::Focusable::focus_handle(&me.colecao_ui.filtro, cx).is_focused(w);
                 // qualquer campo de texto (busca, nomes, padrões, mensagens...): o teclado é dele
                 let campo = digitando_agora(me, w, cx);
                 if k.key == "escape" || (k.modifiers.alt && k.key == "left" && !campo) {
@@ -1192,7 +1192,7 @@ impl Render for Casca {
                     return;
                 }
                 if ctrl && k.key == "f" && me.tela.e_colecao() {
-                    me.filtro.update(cx, |s, cx| s.focus(w, cx));
+                    me.colecao_ui.filtro.update(cx, |s, cx| s.focus(w, cx));
                     cx.notify();
                     return;
                 }
@@ -1280,13 +1280,13 @@ impl Render for Casca {
                     me.cursor_visivel = false;
                     cx.notify();
                 }
-                if me.arrastando_lateral.is_some() {
+                if me.lateral.arrastando.is_some() {
                     // tratado pelo ouvinte da janela (abaixo, no fim da raiz)
-                } else if me.arrastando_busca.is_some() {
-                    me.arrastando_busca = Some(fracao(&me.busca_bounds.get(), ev.position.x));
+                } else if me.barra.arrastando_busca.is_some() {
+                    me.barra.arrastando_busca = Some(fracao(&me.barra.busca_bounds.get(), ev.position.x));
                     cx.notify();
-                } else if me.arrastando_volume {
-                    let f = fracao(&me.volume_bounds.get(), ev.position.x);
+                } else if me.barra.arrastando_volume {
+                    let f = fracao(&me.barra.volume_bounds.get(), ev.position.x);
                     me.definir_volume(f);
                     cx.notify();
                 } else if me.config.eq_arrasto.is_some() {
@@ -1310,7 +1310,7 @@ impl Render for Casca {
             .child(barra_titulo);
         // retorno R9, item 22: a lateral se arrasta pela beirada (duplo clique volta ao tamanho padrão)
         let alca = lateral.is_some().then(|| {
-            let ativo = self.arrastando_lateral.is_some();
+            let ativo = self.lateral.arrastando.is_some();
             // uma faixa de verdade no vão (8 px) entre a lateral e o conteúdo: nada por cima nem por baixo dela
             div()
                 .id("alca_lateral")
@@ -1336,9 +1336,9 @@ impl Render for Casca {
                     cx.listener(|me, ev: &MouseDownEvent, _, cx| {
                         cx.stop_propagation();
                         if ev.click_count >= 2 {
-                            me.largura_lateral = None;
+                            me.lateral.largura = None;
                         } else {
-                            me.arrastando_lateral = Some((f32::from(ev.position.x), me.lateral_w()));
+                            me.lateral.arrastando = Some((f32::from(ev.position.x), me.lateral_w()));
                         }
                         cx.notify();
                     }),
@@ -1384,7 +1384,7 @@ impl Render for Casca {
         };
         // retorno R9, item 22: durante o arrasto da lateral, o movimento e a soltura valem na janela inteira
         // (o on_mouse_move da raiz só ouve onde ela não está coberta)
-        if self.arrastando_lateral.is_some() {
+        if self.lateral.arrastando.is_some() {
             let eu = cx.entity().downgrade();
             raiz = raiz.child(
                 canvas(
@@ -1396,14 +1396,14 @@ impl Render for Casca {
                                 return;
                             }
                             let _ = e1.update(cx, |me, cx| {
-                                if let Some((x0, w0)) = me.arrastando_lateral {
+                                if let Some((x0, w0)) = me.lateral.arrastando {
                                     let dx = f32::from(ev.position.x) - x0;
                                     let dx = if crate::layout::atual().lateral == crate::layout::Lado::Direita {
                                         -dx
                                     } else {
                                         dx
                                     };
-                                    me.largura_lateral = Some((w0 + dx).clamp(LATERAL_MIN, LATERAL_MAX));
+                                    me.lateral.largura = Some((w0 + dx).clamp(LATERAL_MIN, LATERAL_MAX));
                                     cx.notify();
                                 }
                             });
@@ -1499,16 +1499,17 @@ impl Render for Casca {
 impl Casca {
     /// A largura da lateral: a arrastada pelo usuário ou a do layout.
     pub(crate) fn lateral_w(&self) -> f32 {
-        self.largura_lateral
+        self.lateral
+            .largura
             .unwrap_or_else(|| crate::layout::atual().largura_lateral)
             .clamp(LATERAL_MIN, LATERAL_MAX)
     }
 
     pub(crate) fn soltar_arrasto(&mut self, cx: &mut Context<Self>) {
-        if self.arrastando_lateral.take().is_some() {
+        if self.lateral.arrastando.take().is_some() {
             self.salvar();
         }
-        if let Some(f) = self.arrastando_busca.take()
+        if let Some(f) = self.barra.arrastando_busca.take()
             && let Some(d) = self.duracao()
         {
             self.player.buscar(f as f64 * d);
@@ -1520,8 +1521,8 @@ impl Casca {
         if self.config.eq_arrasto.is_some() {
             self.soltar_eq();
         }
-        if self.arrastando_volume {
-            self.arrastando_volume = false;
+        if self.barra.arrastando_volume {
+            self.barra.arrastando_volume = false;
             let vol = (self.inst.volume * 100.0).round() as u8;
             let _ = self.motor.mudar_config(|c| c.audio.volume = vol);
         }

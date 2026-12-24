@@ -5,6 +5,36 @@
 pub(crate) mod desenho;
 
 use crate::app::Casca;
+use crate::sessao::Sessao;
+use core_library::colecao::TipoArtista;
+use gpui_kit::Context;
+use gpui_kit::FocusHandle;
+use std::sync::Arc;
+
+/// O estado da barra lateral.
+pub struct LateralUi {
+    /// O título "Sua biblioteca" da lateral (um botão que leva ao Início, alcançável pelo Tab).
+    pub foco_biblioteca: FocusHandle,
+    /// Só mudam com a coleção (as estrelas e o "amei" não mexem nelas), ao contrário de `vistas`.
+    pub ordens: Option<Arc<crate::telas::lateral::desenho::OrdensLateral>>,
+    /// Onde está cada fixado na coleção: (tipo de artista, os fixados, índices).
+    pub fixados: Option<(TipoArtista, Vec<String>, Vec<Option<usize>>)>,
+    /// retorno R9, item 22: a lateral arrastada (largura) e o arrasto em curso (x e largura no começo)
+    pub largura: Option<f32>,
+    pub arrastando: Option<(f32, f32)>,
+}
+
+impl LateralUi {
+    pub fn novo(sessao: &Sessao, cx: &mut Context<Casca>) -> Self {
+        Self {
+            foco_biblioteca: cx.focus_handle(),
+            ordens: None,
+            fixados: None,
+            largura: sessao.largura_lateral,
+            arrastando: None,
+        }
+    }
+}
 
 /// Põe `chave` nos fixados antes de `antes` (ou no fim); se já estava, só muda de lugar.
 pub fn fixar_em(fixados: &mut Vec<String>, chave: &str, antes: Option<&str>) {

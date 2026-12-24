@@ -67,7 +67,7 @@ impl Casca {
             tr!("No fim da faixa"),
             Acao::Dormir(EscolhaDormir::FimDaFaixa),
         ));
-        if self.dormir.is_some() {
+        if self.barra.dormir.is_some() {
             v.push(ItemSuspenso::novo(
                 "x",
                 tr!("Desligar o timer"),
@@ -79,14 +79,14 @@ impl Casca {
 
     /// "Timer para dormir" ou "Timer para dormir · 23 min".
     pub fn rotulo_dormir(&self) -> String {
-        match rotulo(self.dormir, Instant::now()) {
+        match rotulo(self.barra.dormir, Instant::now()) {
             Some(r) => trf!("Timer para dormir · {r}", r = r),
             None => tr!("Timer para dormir").into(),
         }
     }
 
     pub fn escolher_dormir(&mut self, e: EscolhaDormir) {
-        self.dormir = match e {
+        self.barra.dormir = match e {
             EscolhaDormir::Desligar => None,
             EscolhaDormir::Minutos(m) => Some(Dormir::Em(Instant::now() + Duration::from_secs(u64::from(m) * 60))),
             EscolhaDormir::FimDaFaixa => self.atual.as_ref().map(|a| Dormir::FimDaFaixa(a.id)),
@@ -94,7 +94,7 @@ impl Casca {
         let aviso = match e {
             EscolhaDormir::Desligar => tr!("Timer desligado").to_owned(),
             EscolhaDormir::Minutos(m) => trf!("Pausa em {m} minutos", m = m),
-            EscolhaDormir::FimDaFaixa if self.dormir.is_some() => tr!("Pausa no fim da faixa").to_owned(),
+            EscolhaDormir::FimDaFaixa if self.barra.dormir.is_some() => tr!("Pausa no fim da faixa").to_owned(),
             EscolhaDormir::FimDaFaixa => tr!("Nada tocando").to_owned(),
         };
         self.avisar(aviso, false);
@@ -102,14 +102,14 @@ impl Casca {
 
     /// No relógio de meio segundo: pausa quando der a hora. `true` se pausou.
     pub fn dormir_tique(&mut self) -> bool {
-        let Some(d) = self.dormir else { return false };
+        let Some(d) = self.barra.dormir else { return false };
         let s = self.player.instantaneo();
         let id = s.faixa.as_ref().map(|f| f.item.id);
         let dur = s.faixa.as_ref().and_then(|f| f.duracao);
         if hora_de_pausar(d, Instant::now(), id, s.posicao, dur) {
             self.parar_trecho(false);
             self.player.pausar();
-            self.dormir = None;
+            self.barra.dormir = None;
             self.avisar(tr!("Boa noite: pausado pelo timer"), false);
             return true;
         }

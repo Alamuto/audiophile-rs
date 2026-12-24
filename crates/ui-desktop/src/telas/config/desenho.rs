@@ -4685,7 +4685,7 @@ impl Casca {
                 cx,
             ));
         }
-        let medidas = medir(&self.quadros);
+        let medidas = medir(&self.demo.quadros);
         let quadros = medidas.map_or_else(
             || tr!("Mexa em algo para medir os quadros.").to_owned(),
             |m| {

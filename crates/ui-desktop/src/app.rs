@@ -1,7 +1,6 @@
 //! A casca do app: estado, ligação com o motor e o player, navegação, tema, paleta de comandos.
 //! O desenho fica em `render.rs`.
 
-use crate::acesso_ui::papeis;
 use crate::aparencia::ModoTema;
 use crate::menu_ctx::MenuCtx;
 use crate::telas::colecao::Vistas;
@@ -26,11 +25,11 @@ use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::{AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window};
 
 use crate::capas_lru::CapasLru;
-use crate::cor::{self, Cor};
+use crate::cor;
 use crate::mola::Mola;
 use crate::sessao::Sessao;
 use crate::sons::{Som, Sons};
-use crate::tokens::{Papeis, t};
+use crate::tokens::t;
 
 /// Quantas bandas o visualizador mede (espelhadas no estilo "chamas").
 pub const BANDAS_VIS: usize = 28;
@@ -429,6 +428,11 @@ pub struct Aviso {
 }
 
 pub struct Casca {
+    pub paleta: crate::telas::paleta::PaletaUi,
+    pub demo: crate::render::demo::DemoUi,
+    pub barra: crate::telas::barra::BarraUi,
+    pub lateral: crate::telas::lateral::LateralUi,
+    pub colecao_ui: crate::telas::colecao::ColecaoUi,
     pub aparencia: crate::aparencia::Aparencia,
     pub integracao: crate::integracao::Integracao,
     pub servicos: crate::telas::servicos::ServicosUi,
@@ -454,8 +458,6 @@ pub struct Casca {
     pub estatisticas: crate::telas::estatisticas::EstatisticasUi,
     pub guia: crate::telas::guia::GuiaUi,
     pub foco: FocusHandle,
-    /// O título "Sua biblioteca" da lateral (um botão que leva ao Início, alcançável pelo Tab).
-    pub foco_biblioteca: FocusHandle,
     pub motor: Motor,
     pub player: Player,
     rx: async_channel::Receiver<EventoAudio>,
@@ -481,25 +483,14 @@ pub struct Casca {
     pub molas: HashMap<String, Mola>,
     pub ultimo_quadro: Option<Instant>,
     pub animando: bool,
-    pub quadros: Vec<f32>,
 
-    pub paleta_aberta: bool,
-    pub paleta: Entity<InputState>,
-    pub itens_paleta: Vec<ItemPaleta>,
-    pub sel: usize,
-    _assinatura: Subscription,
-
-    pub busca_bounds: Rc<Cell<Bounds<Pixels>>>,
     /// A altura da faixa do aviso no quadro anterior (a página desconta dela)
     pub aviso_altura: Rc<Cell<f32>>,
-    pub volume_bounds: Rc<Cell<Bounds<Pixels>>>,
     /// onde a capa estava no último quadro, na barra e no "Tocando agora" (para a capa voar entre elas)
     pub caixa_capa_barra: Rc<Cell<Bounds<Pixels>>>,
     pub caixa_capa_toc: Rc<Cell<Bounds<Pixels>>>,
     /// capa voando: `Some(true)` da barra para o "Tocando agora", `Some(false)` de volta
     pub voo: Option<bool>,
-    pub arrastando_busca: Option<f32>,
-    pub arrastando_volume: bool,
 
     pub aviso: Option<Aviso>,
     pub titulo_anterior: Option<(String, String)>,
@@ -507,54 +498,24 @@ pub struct Casca {
     pub(crate) sessao_mudou: bool,
     /// Último redesenho pedido só por posição (o player avisa a 10 Hz; a barra se interpola).
     pos_redesenho: Instant,
-    pub demo: Option<(Instant, usize)>,
-    /// `--estresse`: o roteiro do `--demo` em volta sem fim (R7.15, caça a vazamentos)
-    pub estresse: Option<u32>,
 
     // coleção (R2.3)
     pub colecao: Option<Arc<Colecao>>,
     pub colecao_ms: Option<f32>,
     pub carregando: bool,
-    pub ordem_albuns: OrdemAlbum,
-    pub tipo_artista: TipoArtista,
-    pub coluna_faixas: ColunaFaixa,
-    pub faixas_desc: bool,
-    pub filtro: Entity<InputState>,
-    pub filtros: HashMap<Tela, String>,
-    _assinatura_filtro: Subscription,
     _assinatura_nome: Subscription,
     _assinatura_youtube: Subscription,
     pub detalhe: Option<Detalhe>,
-    pub pasta_atual: Option<String>,
-    pub menu_ordem: bool,
-    pub vistas: Vistas,
-    /// Só mudam com a coleção (as estrelas e o "amei" não mexem nelas), ao contrário de `vistas`.
-    pub ordens_lateral: Option<Arc<crate::telas::lateral::desenho::OrdensLateral>>,
-    /// A largura da tabela de faixas desenhada agora: diz quantas colunas cabem.
-    pub largura_tabela: f32,
     /// A página é baixa (a janela mínima): os cabeçalhos das listas encolhem para sobrar lugar para as linhas.
     pub pagina_baixa: bool,
     /// A largura que cada seletor de segmentos teve no último quadro.
     pub larguras_seg: HashMap<&'static str, Rc<Cell<f32>>>,
-    /// Onde está cada fixado na coleção: (tipo de artista, os fixados, índices).
-    pub fixados_lateral: Option<(TipoArtista, Vec<String>, Vec<Option<usize>>)>,
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
     /// Modo toque, alto contraste e teclado na tela (acesso_ui.rs).
     pub acesso: crate::acesso_ui::Estado,
     /// rolagens lidas da sessão, aplicadas quando cada lista aparece pela primeira vez
     pub rolagens_salvas: HashMap<String, f32>,
-    /// rolar a lista até a faixa tocando no próximo quadro
-    pub pular_pendente: bool,
-    /// Faixas selecionadas na lista de faixas (índices da coleção) e a âncora do Shift (posição na lista).
-    pub sel_faixas: std::collections::BTreeSet<usize>,
-    pub ancora_sel: Option<usize>,
     pub capas_lru: Entity<CapasLru>,
-    pub grades: HashMap<String, Option<PathBuf>>,
-    pub grades_pendentes: HashSet<String>,
-    /// Para capturas: posição na grade de álbuns a abrir quando a coleção ficar pronta.
-    pub album_inicial: Option<usize>,
-    /// capturas: abre o menu de contexto do primeiro álbum quando a coleção chega
-    pub menu_inicial: bool,
 
     // R2.4
     pub painel: Painel,
@@ -581,8 +542,6 @@ pub struct Casca {
     pub cursor: HashMap<Tela, usize>,
     /// o cursor só aparece depois de usar o teclado (some ao mexer o mouse)
     pub cursor_visivel: bool,
-    /// colunas das grades no último quadro (para as setas para cima e para baixo)
-    pub colunas: HashMap<Tela, usize>,
     pub tique_agendado: bool,
     /// Passo das boas-vindas abertas (0 a 2), ou fechadas.
     pub boas_vindas: Option<usize>,
@@ -593,13 +552,6 @@ pub struct Casca {
     pub escolhendo: bool,
     /// A pasta da coleção mudou com a leitura em andamento: lê de novo quando ela acabar.
     pub reler_colecao: bool,
-    /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
-    /// R8.9: o visualizador é uma ilha (`ilhas::Visualizador`); a casca só diz onde e como
-    pub vis_estado: crate::ilhas::VisCompartilhado,
-    pub vis: Option<gpui_kit::WeakEntity<crate::ilhas::Visualizador>>,
-    /// R8.9: a parte tocada da linha do tempo e o relógio (`ilhas::Progresso`)
-    pub prog_estado: crate::ilhas::ProgCompartilhado,
-    pub prog: Option<gpui_kit::WeakEntity<crate::ilhas::Progresso>>,
 
     // R2.5
     pub listas: crate::telas::playlists::Listas,
@@ -625,24 +577,11 @@ pub struct Casca {
     pub letra_pedida: Option<(String, std::time::Instant)>,
     /// o LRCLIB disse que esta faixa é instrumental
     pub letra_instrumental: Option<String>,
-    /// R7.3: a rádio local, a forma de onda da faixa atual (caminho, picos) e a letra flutuante
-    pub radio: Option<crate::telas::barra::Radio>,
-    /// R7.10: o timer para dormir ligado
-    pub dormir: Option<crate::telas::barra::dormir::Dormir>,
-    pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
-    pub letra_flutuante: bool,
-    /// Filtros da lista de faixas além do texto (artista, álbum, gênero, estrelas, qualidade).
-    pub facetas: core_library::facetas::Facetas,
     pub mouse: (f32, f32),
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
     pub descobrir: crate::telas::descobrir::Descobrir,
     pub trecho: crate::trecho_ui::Trecho,
     pub descobrir_salvas: std::collections::HashSet<String>,
-    /// retorno R9, item 22: a lateral arrastada (largura) e o arrasto em curso (x e largura no começo)
-    pub largura_lateral: Option<f32>,
-    /// os últimos comandos escolhidos na paleta (a chave de cada um), o mais recente primeiro
-    pub paleta_recentes: Vec<String>,
-    pub arrastando_lateral: Option<(f32, f32)>,
     /// `Path::exists` lembrado para as fotos (a tela pergunta a cada quadro)
     pub existe: HashMap<PathBuf, bool>,
     /// R8.8: procurar e baixar versões novas
@@ -778,22 +717,6 @@ impl Casca {
         let guia = crate::telas::guia::GuiaUi::novo(&motor);
         let feedback = crate::telas::feedback::FeedbackUi::novo(&motor.correio(), window, cx);
 
-        let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
-        let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::Change) {
-                this.atualizar_paleta(cx);
-                cx.notify();
-            }
-        });
-
-        let filtro = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Filtrar")));
-        let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::Change) {
-                let q = this.filtro.read(cx).value().to_string();
-                this.filtros.insert(this.tela_do_filtro(), q);
-                cx.notify();
-            }
-        });
         let capas_lru = cx.new(|_| CapasLru::novo(320));
         let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Nome")));
         // R7.10: Enter no campo de nova playlist dentro do menu cria na hora
@@ -854,7 +777,15 @@ impl Casca {
         let ui_buscar = crate::telas::buscar::BuscarUi::novo(&sessao, window, cx);
         let ui_paginas = crate::telas::paginas::PaginasUi::novo(&motor, window, cx);
         let ui_config = crate::telas::config::ConfigUi::novo(window, cx);
+        let ui_col = crate::telas::colecao::ColecaoUi::novo(&sessao, window, cx);
+        let ui_lateral = crate::telas::lateral::LateralUi::novo(&sessao, cx);
+        let ui_paleta = crate::telas::paleta::PaletaUi::novo(&sessao, window, cx);
         let mut me = Self {
+            paleta: ui_paleta,
+            demo: Default::default(),
+            barra: Default::default(),
+            lateral: ui_lateral,
+            colecao_ui: ui_col,
             aparencia: ui_aparencia,
             integracao: Default::default(),
             servicos: Default::default(),
@@ -880,7 +811,6 @@ impl Casca {
             estatisticas: Default::default(),
             guia,
             foco: cx.focus_handle(),
-            foco_biblioteca: cx.focus_handle(),
             motor,
             player,
             rx,
@@ -900,63 +830,31 @@ impl Casca {
             molas,
             ultimo_quadro: None,
             animando: false,
-            quadros: Vec::new(),
-            paleta_aberta: false,
-            paleta,
-            itens_paleta: Vec::new(),
-            sel: 0,
-            _assinatura: assinatura,
-            busca_bounds: Rc::default(),
             aviso_altura: Rc::default(),
-            volume_bounds: Rc::default(),
             caixa_capa_barra: Rc::default(),
             caixa_capa_toc: Rc::default(),
             voo: None,
-            arrastando_busca: None,
-            arrastando_volume: false,
             aviso: None,
             titulo_anterior: None,
             salvo_em: Instant::now(),
             sessao_mudou: false,
             pos_redesenho: Instant::now(),
-            demo: None,
-            estresse: None,
             colecao: None,
             colecao_ms: None,
             carregando: false,
-            ordem_albuns: OrdemAlbum::de_chave(&sessao.ordem_albuns).unwrap_or(OrdemAlbum::Recentes),
-            tipo_artista: tipo_de_chave(&sessao.tipo_artista),
-            coluna_faixas: ColunaFaixa::de_chave(&sessao.coluna_faixas).unwrap_or(ColunaFaixa::Titulo),
-            faixas_desc: sessao.faixas_desc,
-            filtro,
-            filtros: HashMap::new(),
-            _assinatura_filtro: assinatura_filtro,
             _assinatura_nome: assinatura_nome,
             _assinatura_youtube: assinatura_youtube,
             detalhe: None,
-            pasta_atual: None,
-            menu_ordem: false,
-            vistas: Vistas::default(),
-            ordens_lateral: None,
-            largura_tabela: f32::MAX,
             pagina_baixa: false,
             larguras_seg: HashMap::new(),
-            fixados_lateral: None,
             rolagens_salvas: if cfg.vista.lembrar_rolagem {
                 sessao.rolagens.clone()
             } else {
                 HashMap::new()
             },
-            pular_pendente: false,
-            sel_faixas: std::collections::BTreeSet::new(),
-            ancora_sel: None,
             rolagens: HashMap::new(),
             acesso: crate::acesso_ui::Estado::novo(cx),
             capas_lru,
-            grades: HashMap::new(),
-            grades_pendentes: HashSet::new(),
-            album_inicial: None,
-            menu_inicial: false,
             painel: Painel::de_chave(&sessao.painel),
             letra: None,
             rolagem_letra: ScrollHandle::new(),
@@ -973,7 +871,6 @@ impl Casca {
             por_id: HashMap::new(),
             cursor: HashMap::new(),
             cursor_visivel: false,
-            colunas: HashMap::new(),
             tique_agendado: false,
             // só para quem chega de mãos vazias: sem pastas e sem nada no banco
             boas_vindas: abrir_boas_vindas.then_some(0),
@@ -981,10 +878,6 @@ impl Casca {
             boas_vindas_fechando: false,
             escolhendo: false,
             reler_colecao: false,
-            vis_estado: Default::default(),
-            vis: None,
-            prog_estado: Default::default(),
-            prog: None,
             listas: crate::telas::playlists::Listas {
                 sel: (sessao.playlist > 0).then_some(sessao.playlist),
                 semente: crate::telas::playlists::agora_s() as u64 ^ 0x9e37_79b9_7f4a_7c15,
@@ -1002,18 +895,10 @@ impl Casca {
             lista_tocando: None,
             letra_pedida: None,
             letra_instrumental: None,
-            radio: None,
-            dormir: None,
-            onda: None,
-            letra_flutuante: false,
-            facetas: Default::default(),
             mouse: (0.0, 0.0),
             descobrir: Default::default(),
             trecho: crate::trecho_ui::Trecho::novo(saida_do_trecho),
             descobrir_salvas: Default::default(),
-            paleta_recentes: sessao.paleta_recentes.clone(),
-            largura_lateral: sessao.largura_lateral,
-            arrastando_lateral: None,
             existe: HashMap::new(),
             atualizacao: Default::default(),
             abas_rolagem: ScrollHandle::new(),
@@ -1047,7 +932,7 @@ impl Casca {
         }
         self.carregando = true;
         let motor = self.motor.clone();
-        let tipo = self.tipo_artista;
+        let tipo = self.colecao_ui.tipo_artista;
         cx.spawn(async move |this, cx| {
             let ini = Instant::now();
             let c = cx
@@ -1069,13 +954,13 @@ impl Casca {
                             let m = crate::reindexar::Mapa::novo(&velha, &c, &por_id);
                             me.detalhe = me.detalhe.and_then(|d| m.detalhe(d));
                             m.abas(&mut me.abas);
-                            me.sel_faixas = me.sel_faixas.iter().filter_map(|f| m.faixa(*f)).collect();
-                            me.ancora_sel = None;
+                            me.colecao_ui.sel = me.colecao_ui.sel.iter().filter_map(|f| m.faixa(*f)).collect();
+                            me.colecao_ui.ancora = None;
                         }
                         me.por_id = por_id;
                         me.colecao = Some(Arc::new(c));
-                        me.ordens_lateral = Some(Arc::new(ordens));
-                        me.fixados_lateral = None;
+                        me.lateral.ordens = Some(Arc::new(ordens));
+                        me.lateral.fixados = None;
                         // a chave destes é o endereço da coleção, e a memória de uma que se foi pode voltar com
                         // outra: os índices velhos passavam do fim (pânico no Início)
                         me.inicio.prateleiras = None;
@@ -1083,18 +968,18 @@ impl Casca {
                         me.estatisticas.feita = None;
                         me.colecao_ms = Some(ms);
                         me.verificador.recontar = true;
-                        me.vistas = Vistas::default();
+                        me.colecao_ui.vistas = Vistas::default();
                         me.recarregar_listas();
                         // a paleta aberta antes da coleção ganha agora as faixas da busca aproximada
-                        if me.paleta_aberta {
+                        if me.paleta.aberta {
                             me.atualizar_paleta(cx);
                         }
-                        if let Some(n) = me.album_inicial.take()
+                        if let Some(n) = me.colecao_ui.album_inicial.take()
                             && let Some(&a) = me.vista_albuns().get(n)
                         {
                             me.abrir_detalhe(Detalhe::Album(a));
                         }
-                        if std::mem::take(&mut me.menu_inicial)
+                        if std::mem::take(&mut me.colecao_ui.menu_inicial)
                             && let Some(&a) = me.vista_albuns().first()
                         {
                             me.menu_do_album(a, 330.0, 250.0);
@@ -1129,8 +1014,8 @@ impl Casca {
             self.fechar_menu();
             return true;
         }
-        if self.sel_faixas.len() > 1 {
-            self.sel_faixas.clear();
+        if self.colecao_ui.sel.len() > 1 {
+            self.colecao_ui.sel.clear();
             return true;
         }
         if self.capa_cheia {
@@ -1138,8 +1023,8 @@ impl Casca {
             self.alvo("capa_cheia", "smooth", 0.0);
             return true;
         }
-        if self.menu_ordem {
-            self.menu_ordem = false;
+        if self.colecao_ui.menu_ordem {
+            self.colecao_ui.menu_ordem = false;
             self.alvo("menu_ordem", "snappy", 0.0);
             return true;
         }
@@ -1154,14 +1039,14 @@ impl Casca {
             return true;
         }
         if self.tela == Tela::Pastas
-            && let Some(atual) = self.pasta_atual.clone()
+            && let Some(atual) = self.colecao_ui.pasta_atual.clone()
         {
             let raizes = self
                 .colecao
                 .as_ref()
                 .map(|c| c.pastas.raizes.clone())
                 .unwrap_or_default();
-            self.pasta_atual = if raizes.contains(&atual) {
+            self.colecao_ui.pasta_atual = if raizes.contains(&atual) {
                 None
             } else {
                 std::path::Path::new(&atual)
@@ -1275,15 +1160,15 @@ impl Casca {
         }
         self.config.linhas_abertas.clear();
         self.ao_ver_social();
-        self.sel_faixas.clear();
-        self.ancora_sel = None;
+        self.colecao_ui.sel.clear();
+        self.colecao_ui.ancora = None;
         let vista = self.motor.config().vista.clone();
         if !vista.lembrar_rolagem {
             let nome = tela.chave();
             self.rolagens.retain(|k, _| *k != nome);
         }
         if vista.pular_para_tocando && tela == Tela::Faixas {
-            self.pular_pendente = true;
+            self.colecao_ui.pular_pendente = true;
         }
         if let Some(m) = self.molas.get_mut("tela") {
             m.pos = 0.0;
@@ -1295,7 +1180,7 @@ impl Casca {
         }
         self.sessao_mudou = true;
         self.detalhe = None;
-        self.menu_ordem = false;
+        self.colecao_ui.menu_ordem = false;
     }
 
     // ------------------------------------------------------------------ player
@@ -1405,7 +1290,7 @@ impl Casca {
             Acao::AbrirArtista(tp, a) => self.abrir_detalhe(Detalhe::Artista(*tp, *a)),
             Acao::AbrirGenero(g) => self.abrir_detalhe(Detalhe::Genero(*g)),
             Acao::AbrirPasta(p) => {
-                self.pasta_atual = p.clone();
+                self.colecao_ui.pasta_atual = p.clone();
                 self.rolagens.remove("pastas");
             }
             Acao::Voltar => {
@@ -1421,29 +1306,29 @@ impl Casca {
             }
             Acao::TocarIds { ids, inicio, aleatorio } => self.tocar_ids(ids, *inicio, *aleatorio),
             Acao::OrdemAlbuns(o) => {
-                self.ordem_albuns = *o;
-                self.menu_ordem = false;
+                self.colecao_ui.ordem_albuns = *o;
+                self.colecao_ui.menu_ordem = false;
                 self.alvo("menu_ordem", "snappy", 0.0);
                 self.rolagens.remove("albuns");
                 self.sessao_mudou = true;
             }
             Acao::MostrarArtistas(tp) => {
-                self.tipo_artista = *tp;
+                self.colecao_ui.tipo_artista = *tp;
                 self.rolagens.remove("artistas");
                 self.sessao_mudou = true;
             }
             Acao::OrdenarFaixas(col) => {
-                if self.coluna_faixas == *col {
-                    self.faixas_desc = !self.faixas_desc;
+                if self.colecao_ui.coluna_faixas == *col {
+                    self.colecao_ui.faixas_desc = !self.colecao_ui.faixas_desc;
                 } else {
-                    self.coluna_faixas = *col;
-                    self.faixas_desc = false;
+                    self.colecao_ui.coluna_faixas = *col;
+                    self.colecao_ui.faixas_desc = false;
                 }
                 self.sessao_mudou = true;
             }
             Acao::AlternarMenuOrdem => {
-                self.menu_ordem = !self.menu_ordem;
-                let alvo = if self.menu_ordem { 1.0 } else { 0.0 };
+                self.colecao_ui.menu_ordem = !self.colecao_ui.menu_ordem;
+                let alvo = if self.colecao_ui.menu_ordem { 1.0 } else { 0.0 };
                 self.alvo("menu_ordem", "snappy", alvo);
             }
             Acao::Painel(p) => {
@@ -1609,7 +1494,7 @@ impl Casca {
             Acao::Esteira(a) => self.executar_esteira(a, window, cx),
             Acao::Aparelhos(a) => self.executar_aparelhos(a, window, cx),
             Acao::LimparFiltro => {
-                self.filtros.remove(&self.tela_do_filtro());
+                self.colecao_ui.filtros.remove(&self.tela_do_filtro());
                 self.sincronizar_filtro(window, cx);
             }
             Acao::TocarPausar => self.player.alternar(),
@@ -1629,10 +1514,10 @@ impl Casca {
                 } else if !self.pular_para_tocando() {
                     // fora da lista de faixas, ou filtrada sem ela: vai para a lista inteira
                     self.detalhe = None;
-                    self.filtros.remove(&Tela::Faixas);
+                    self.colecao_ui.filtros.remove(&Tela::Faixas);
                     self.ir(Tela::Faixas);
                     self.sincronizar_filtro(window, cx);
-                    self.pular_pendente = true;
+                    self.colecao_ui.pular_pendente = true;
                 }
             }
             Acao::AlternarAleatorio => {
@@ -2112,14 +1997,14 @@ impl Casca {
             let pos = self.inst.posicao;
             let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
             let mudou_ilha = {
-                let mut e = self.prog_estado.borrow_mut();
+                let mut e = self.barra.prog_estado.borrow_mut();
                 let texto = tempo(pos);
                 let m = e.frac.to_bits() != frac.to_bits() || e.texto != texto;
                 e.frac = frac;
                 e.texto = texto;
                 m
             };
-            if mudou_ilha && let Some(p) = self.prog.clone() {
+            if mudou_ilha && let Some(p) = self.barra.prog.clone() {
                 let _ = p.update(cx, |_, cx| cx.notify());
             }
             return false;
@@ -2133,13 +2018,13 @@ impl Casca {
     /// R8.9: nada além da barra mostra a posição agora (sem Tocando, capa cheia, miniplayer, letra
     /// flutuante, Descobrir ou Buscar, que tocam trechos)? Então a casca não precisa redesenhar por ela.
     fn posicao_so_na_barra(&self) -> bool {
-        self.prog.is_some()
-            && self.prog_estado.borrow().ativo
+        self.barra.prog.is_some()
+            && self.barra.prog_estado.borrow().ativo
             && !matches!(self.tela, Tela::Tocando | Tela::Descobrir | Tela::Buscar)
             && !self.capa_cheia
-            && !self.letra_flutuante
+            && !self.barra.letra_flutuante
             && self.mini.janela.is_none()
-            && self.arrastando_busca.is_none()
+            && self.barra.arrastando_busca.is_none()
     }
 
     fn restaurar(&mut self, s: &Sessao) {
@@ -2223,10 +2108,10 @@ impl Casca {
             .into(),
             aleatorio: i.aleatorio,
             tela: self.tela.chave().into(),
-            ordem_albuns: self.ordem_albuns.chave().into(),
-            tipo_artista: chave_tipo(self.tipo_artista).into(),
-            coluna_faixas: self.coluna_faixas.chave().into(),
-            faixas_desc: self.faixas_desc,
+            ordem_albuns: self.colecao_ui.ordem_albuns.chave().into(),
+            tipo_artista: chave_tipo(self.colecao_ui.tipo_artista).into(),
+            coluna_faixas: self.colecao_ui.coluna_faixas.chave().into(),
+            faixas_desc: self.colecao_ui.faixas_desc,
             painel: self.painel.chave().into(),
             playlist: self.listas.sel.unwrap_or(0),
             abas: self
@@ -2236,8 +2121,8 @@ impl Casca {
                 .collect(),
             aba_ativa: self.abas.ativa,
             buscas: self.buscar.recentes.clone(),
-            largura_lateral: self.largura_lateral,
-            paleta_recentes: self.paleta_recentes.clone(),
+            largura_lateral: self.lateral.largura,
+            paleta_recentes: self.paleta.recentes.clone(),
             rolagens: if self.motor.config().vista.lembrar_rolagem {
                 self.rolagens
                     .iter()

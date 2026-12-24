@@ -444,7 +444,7 @@ impl Casca {
         if self.listas.selecionada().is_some_and(|p| !p.regras.is_empty()) {
             self.recalcular_itens();
         }
-        self.vistas = crate::telas::colecao::Vistas::default();
+        self.colecao_ui.vistas = crate::telas::colecao::Vistas::default();
     }
 
     /// Muda as faixas da coleção em memória (a cópia só acontece se outro dono segura a coleção).

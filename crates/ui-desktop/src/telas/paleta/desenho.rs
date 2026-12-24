@@ -5,7 +5,7 @@ use crate::render::*;
 impl Casca {
     pub(crate) fn paleta_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         let pv = self.v("paleta", 0.0);
-        if pv <= 0.001 && !self.paleta_aberta {
+        if pv <= 0.001 && !self.paleta.aberta {
             return None;
         }
         let pvc = pv.clamp(0.0, 1.0);
@@ -16,7 +16,7 @@ impl Casca {
         let mut secao = "";
         let mut lista = div().relative().w_full();
         let mut linhas: Vec<AnyElement> = Vec::new();
-        for (i, it) in self.itens_paleta.iter().enumerate() {
+        for (i, it) in self.paleta.itens.iter().enumerate() {
             if it.secao != secao {
                 secao = it.secao;
                 linhas.push(
@@ -31,7 +31,7 @@ impl Casca {
                 y += CAB;
             }
             ys.push(y);
-            let sel = i == self.sel;
+            let sel = i == self.paleta.sel;
             linhas.push(
                 div()
                     .id(("pal", i))
@@ -82,14 +82,14 @@ impl Casca {
                     )
                     .children(it.atalho.map(|a| Self::kbd(a, v)))
                     .on_mouse_move(cx.listener(move |me, _: &MouseMoveEvent, _, cx| {
-                        if me.sel != i {
-                            me.sel = i;
+                        if me.paleta.sel != i {
+                            me.paleta.sel = i;
                             me.alvo("paleta_sel", "snappy", i as f32);
                             cx.notify();
                         }
                     }))
                     .on_click(cx.listener(move |me, _, w, cx| {
-                        me.sel = i;
+                        me.paleta.sel = i;
                         me.confirmar_paleta(w, cx);
                     }))
                     .into_any_element(),
@@ -98,7 +98,9 @@ impl Casca {
         }
         let altura_lista = (y + 4.0).min(420.0).max(if ys.is_empty() { 96.0 } else { 0.0 });
         if !ys.is_empty() {
-            let s = self.v("paleta_sel", self.sel as f32).clamp(0.0, (ys.len() - 1) as f32);
+            let s = self
+                .v("paleta_sel", self.paleta.sel as f32)
+                .clamp(0.0, (ys.len() - 1) as f32);
             let (a, b) = (s.floor() as usize, s.ceil() as usize);
             let ysel = ys[a] + (ys[b] - ys[a]) * (s - a as f32);
             // a rolagem acompanha a seleção
@@ -115,7 +117,7 @@ impl Casca {
             );
             lista = lista.child(div().absolute().top(px(-rolar)).size_full().children(linhas));
         } else {
-            let q = self.paleta.read(cx).value().to_string();
+            let q = self.paleta.campo.read(cx).value().to_string();
             lista = lista.child(
                 div()
                     .size_full()
@@ -171,7 +173,7 @@ impl Casca {
                         div()
                             .flex_1()
                             .text_size(px(t().tipo.headline.tamanho))
-                            .child(Entrada::nova(&self.paleta, v)),
+                            .child(Entrada::nova(&self.paleta.campo, v)),
                     )
                     .child(Self::kbd(tr!("Esc"), v)),
             )

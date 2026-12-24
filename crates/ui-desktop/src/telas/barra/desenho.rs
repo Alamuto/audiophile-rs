@@ -46,7 +46,7 @@ impl Casca {
     ) {
         let ativo = ativo && !self.ilhas_cobertas();
         let novo = {
-            let e = self.prog_estado.borrow();
+            let e = self.barra.prog_estado.borrow();
             crate::ilhas::EstadoProg {
                 ativo,
                 trilha: e.trilha,
@@ -63,11 +63,11 @@ impl Casca {
                 escuro: self.escuro(),
             }
         };
-        if self.prog_estado.borrow().igual(&novo) {
+        if self.barra.prog_estado.borrow().igual(&novo) {
             return;
         }
-        *self.prog_estado.borrow_mut() = novo;
-        if let Some(p) = self.prog.clone() {
+        *self.barra.prog_estado.borrow_mut() = novo;
+        if let Some(p) = self.barra.prog.clone() {
             cx.defer(move |cx| {
                 let _ = p.update(cx, |_, cx| cx.notify());
             });
@@ -79,6 +79,7 @@ impl Casca {
         let tocando = self.inst.estado == Estado::Tocando;
         let dur = self.duracao();
         let pos = self
+            .barra
             .arrastando_busca
             .map_or(self.inst.posicao, |f| f as f64 * dur.unwrap_or(0.0));
         let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
@@ -371,16 +372,18 @@ impl Casca {
             .children(ordenar_pecas(&lay.controles, pecas_ctl));
 
         // linha do tempo: a forma de onda da faixa quando a análise já chegou; senão, a linha (ou a senoide)
-        let hb = self
-            .v("h_busca", 0.0)
-            .max(if self.arrastando_busca.is_some() { 1.0 } else { 0.0 });
+        let hb = self.v("h_busca", 0.0).max(if self.barra.arrastando_busca.is_some() {
+            1.0
+        } else {
+            0.0
+        });
         let picos = self.onda_atual();
         let cresce = self.v("onda_real", 0.0);
         let com_picos = picos.is_some();
         let alt_busca = alvo(if com_picos { 20.0 } else { 18.0 });
         let base = if grossas { 7.0 } else { 4.0 };
         let grossura = base + 2.0 * hb;
-        let amp_alvo = if onda_ligada && !com_picos && tocando && self.arrastando_busca.is_none() {
+        let amp_alvo = if onda_ligada && !com_picos && tocando && self.barra.arrastando_busca.is_none() {
             1.0
         } else {
             0.0
@@ -389,7 +392,7 @@ impl Casca {
         let amp = self.v("onda", amp_alvo) * if grossas { 3.2 } else { 2.6 };
         let com_onda = !com_picos && onda_ligada && amp > 0.05;
         // R8.9: sem a senoide, a parte tocada, o botão e o relógio são da ilha `Progresso`
-        let ilha = !com_onda && self.prog.is_some();
+        let ilha = !com_onda && self.barra.prog.is_some();
         self.publicar_prog(ilha, frac, tempo(pos), picos.clone(), cresce, hb, grossura, v, cx);
         let frac_casca = if ilha { 0.0 } else { frac };
         let hb_casca = if ilha { 0.0 } else { hb };
@@ -400,8 +403,8 @@ impl Casca {
         };
         let cor_onda = v.ac();
         let resto = hsla(com_alfa(v.p.text, 0.20 + 0.08 * hb));
-        let cel = self.busca_bounds.clone();
-        let (prog_c, prog_e) = (self.prog_estado.clone(), self.prog.clone());
+        let cel = self.barra.busca_bounds.clone();
+        let (prog_c, prog_e) = (self.barra.prog_estado.clone(), self.barra.prog.clone());
         let meio_y = alt_busca / 2.0;
         let busca = div()
             .id("busca")
@@ -504,7 +507,7 @@ impl Casca {
                 MouseButton::Left,
                 cx.listener(|me, ev: &MouseDownEvent, _, cx| {
                     if me.duracao().is_some() {
-                        me.arrastando_busca = Some(fracao(&me.busca_bounds.get(), ev.position.x));
+                        me.barra.arrastando_busca = Some(fracao(&me.barra.busca_bounds.get(), ev.position.x));
                         cx.notify();
                     }
                 }),
@@ -535,8 +538,8 @@ impl Casca {
                     .gap(px(8.0))
                     .child(if ilha {
                         // o relógio é pintado pela ilha; aqui fica a caixa (e onde ela está)
-                        let c = self.prog_estado.clone();
-                        let prog = self.prog.clone();
+                        let c = self.barra.prog_estado.clone();
+                        let prog = self.barra.prog.clone();
                         tempo_txt(String::new()).relative().h(px(t().tipo.caption.linha)).child(
                             canvas(
                                 move |b, _, cx| {
@@ -626,7 +629,7 @@ impl Casca {
             cx,
             Acao::Barra(AcaoBarra::Playlist),
         );
-        let radio = self.radio.as_ref().map(|r| r.nome.clone());
+        let radio = self.barra.radio.as_ref().map(|r| r.nome.clone());
         let b_radio = (!estreita).then(|| {
             self.botao_icone(
                 "barra_radio",
@@ -648,7 +651,7 @@ impl Casca {
                 "barra_letra",
                 "mic-vocal",
                 16.0,
-                self.letra_flutuante,
+                self.barra.letra_flutuante,
                 tr!("Letra (Ctrl L)"),
                 v,
                 cx,
@@ -685,8 +688,10 @@ impl Casca {
         } else {
             "volume-2"
         };
-        let hv = self.v("h_vol", 0.0).max(if self.arrastando_volume { 1.0 } else { 0.0 });
-        let celv = self.volume_bounds.clone();
+        let hv = self
+            .v("h_vol", 0.0)
+            .max(if self.barra.arrastando_volume { 1.0 } else { 0.0 });
+        let celv = self.barra.volume_bounds.clone();
         let base_vol = if grossas { 7.0 } else { 4.0 };
         let alt_vol = alvo(18.0);
         let b_mudo = self.botao_icone(
@@ -756,8 +761,8 @@ impl Casca {
                 .on_mouse_down(
                     MouseButton::Left,
                     cx.listener(|me, ev: &MouseDownEvent, _, cx| {
-                        me.arrastando_volume = true;
-                        let f = fracao(&me.volume_bounds.get(), ev.position.x);
+                        me.barra.arrastando_volume = true;
+                        let f = fracao(&me.barra.volume_bounds.get(), ev.position.x);
                         me.definir_volume(f);
                         cx.notify();
                     }),
@@ -876,7 +881,11 @@ impl Casca {
 
     /// A letra flutuante (R7.3): um cartão sobre a barra, à direita, com a linha que toca e as vizinhas.
     pub(crate) fn cartao_letra(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
-        self.alvo("letra_flut", "snappy", if self.letra_flutuante { 1.0 } else { 0.0 });
+        self.alvo(
+            "letra_flut",
+            "snappy",
+            if self.barra.letra_flutuante { 1.0 } else { 0.0 },
+        );
         let a = self.v("letra_flut", 0.0);
         if a < 0.01 {
             return None;

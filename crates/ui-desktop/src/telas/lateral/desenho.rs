@@ -176,7 +176,7 @@ impl Linha {
         let c = me.colecao.as_ref()?;
         Some(match self {
             Linha::Album(i, _) => format!("al:{}", c.albuns.get(*i)?.chave),
-            Linha::Artista(i, _) => format!("ar:{}", c.artistas(me.tipo_artista).get(*i)?.nome),
+            Linha::Artista(i, _) => format!("ar:{}", c.artistas(me.colecao_ui.tipo_artista).get(*i)?.nome),
             Linha::Genero(i, _) => format!("ge:{}", c.generos.get(*i)?.nome),
             _ => return None,
         })
@@ -197,7 +197,7 @@ impl Linha {
             },
             Linha::Artista(i, _) => Lugar {
                 tela: Tela::Artistas,
-                detalhe: Some(Detalhe::Artista(me.tipo_artista, *i)),
+                detalhe: Some(Detalhe::Artista(me.colecao_ui.tipo_artista, *i)),
                 playlist: None,
             },
             Linha::Genero(i, _) => Lugar {
@@ -213,13 +213,13 @@ impl Linha {
 impl Casca {
     /// As ordens da lateral: de `carregar_colecao`, ou refeitas aqui se o tipo de artista mudou.
     fn ordens_lateral(&mut self, c: &core_library::colecao::Colecao) -> Arc<OrdensLateral> {
-        if let Some(o) = &self.ordens_lateral
-            && o.tipo == self.tipo_artista
+        if let Some(o) = &self.lateral.ordens
+            && o.tipo == self.colecao_ui.tipo_artista
         {
             return o.clone();
         }
-        let o = Arc::new(OrdensLateral::novas(c, self.tipo_artista));
-        self.ordens_lateral = Some(o.clone());
+        let o = Arc::new(OrdensLateral::novas(c, self.colecao_ui.tipo_artista));
+        self.lateral.ordens = Some(o.clone());
         o
     }
 
@@ -227,11 +227,12 @@ impl Casca {
     fn linhas_fixadas(&mut self, c: Option<&core_library::colecao::Colecao>, fixados: &[String]) -> Vec<Linha> {
         let vale = c.is_none()
             || self
-                .fixados_lateral
+                .lateral
+                .fixados
                 .as_ref()
-                .is_some_and(|(t, f, _)| *t == self.tipo_artista && f == fixados);
+                .is_some_and(|(t, f, _)| *t == self.colecao_ui.tipo_artista && f == fixados);
         if !vale && let Some(c) = c {
-            let artistas = c.artistas(self.tipo_artista);
+            let artistas = c.artistas(self.colecao_ui.tipo_artista);
             let onde = fixados
                 .iter()
                 .map(|f| {
@@ -244,9 +245,9 @@ impl Casca {
                     }
                 })
                 .collect();
-            self.fixados_lateral = Some((self.tipo_artista, fixados.to_vec(), onde));
+            self.lateral.fixados = Some((self.colecao_ui.tipo_artista, fixados.to_vec(), onde));
         }
-        let onde = c.and(self.fixados_lateral.as_ref()).map(|(_, _, o)| o.as_slice());
+        let onde = c.and(self.lateral.fixados.as_ref()).map(|(_, _, o)| o.as_slice());
         fixados
             .iter()
             .enumerate()
@@ -355,7 +356,7 @@ impl Casca {
         let anel = v.ac();
         let titulo = div()
             .id("lat_titulo")
-            .track_focus(&self.foco_biblioteca)
+            .track_focus(&self.lateral.foco_biblioteca)
             .tab_index(0)
             .botao_a11y(tr!("Sua biblioteca: ir para o Início"))
             .flex_1()
@@ -732,7 +733,7 @@ impl Casca {
                     .child(pino(*fixado))
             }
             Linha::Artista(ai, fixado) => {
-                let Some(a) = c.and_then(|c| c.artistas(self.tipo_artista).get(*ai)) else {
+                let Some(a) = c.and_then(|c| c.artistas(self.colecao_ui.tipo_artista).get(*ai)) else {
                     return base;
                 };
                 let nome = a.nome.clone();

@@ -32,7 +32,7 @@ impl Casca {
     /// próprios quadros enquanto houver som, sem redesenhar a casca).
     fn publicar_vis(&mut self, novo: crate::ilhas::EstadoVis, cx: &mut Context<Self>) {
         let mudou = {
-            let mut e = self.vis_estado.borrow_mut();
+            let mut e = self.barra.vis_estado.borrow_mut();
             // a caixa vem do desenho; quem a grava é o canvas abaixo
             let caixa = e.caixa;
             // as ilhas pintam por cima da janela inteira: com a capa cheia ou um diálogo na frente, somem
@@ -45,7 +45,7 @@ impl Casca {
             *e = novo;
             m
         };
-        if mudou && let Some(vis) = self.vis.clone() {
+        if mudou && let Some(vis) = self.barra.vis.clone() {
             cx.defer(move |cx| {
                 let _ = vis.update(cx, |_, cx| cx.notify());
             });
@@ -81,8 +81,8 @@ impl Casca {
         }
         let hv = self.v("h_vis", 0.0);
         let dica: SharedString = trf!("Visualizador · {a0} (clique troca)", a0 = rotulo_estilo(&estilo)).into();
-        let compartilhado = self.vis_estado.clone();
-        let vis = self.vis.clone();
+        let compartilhado = self.barra.vis_estado.clone();
+        let vis = self.barra.vis.clone();
         let coberta = self.ilhas_cobertas();
         Some(
             div()

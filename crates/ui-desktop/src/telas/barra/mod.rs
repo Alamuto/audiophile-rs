@@ -6,7 +6,11 @@ pub(crate) mod dormir;
 pub(crate) mod desenho;
 pub(crate) mod visual;
 
+use gpui_kit::Bounds;
+use gpui_kit::Pixels;
+use std::cell::Cell;
 use std::path::Path;
+use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
@@ -17,6 +21,28 @@ use gpui_kit::{Context, Window};
 
 use crate::app::{Acao, Casca};
 use crate::dialogos::ItemSuspenso;
+
+/// O estado da barra do player.
+#[derive(Default)]
+pub struct BarraUi {
+    pub busca_bounds: Rc<Cell<Bounds<Pixels>>>,
+    pub volume_bounds: Rc<Cell<Bounds<Pixels>>>,
+    pub arrastando_busca: Option<f32>,
+    pub arrastando_volume: bool,
+    /// R7.3: a rádio local, a forma de onda da faixa atual (caminho, picos) e a letra flutuante
+    pub radio: Option<crate::telas::barra::Radio>,
+    pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
+    pub letra_flutuante: bool,
+    /// R7.10: o timer para dormir ligado
+    pub dormir: Option<crate::telas::barra::dormir::Dormir>,
+    /// R8.9: a parte tocada da linha do tempo e o relógio (`ilhas::Progresso`)
+    pub prog_estado: crate::ilhas::ProgCompartilhado,
+    pub prog: Option<gpui_kit::WeakEntity<crate::ilhas::Progresso>>,
+    /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
+    /// R8.9: o visualizador é uma ilha (`ilhas::Visualizador`); a casca só diz onde e como
+    pub vis_estado: crate::ilhas::VisCompartilhado,
+    pub vis: Option<gpui_kit::WeakEntity<crate::ilhas::Visualizador>>,
+}
 
 /// Quantas faixas a rádio põe de cada vez, e com quantas restantes ela renova.
 const LOTE: usize = 20;
@@ -63,14 +89,14 @@ impl Casca {
     pub fn executar_barra(&mut self, a: &AcaoBarra, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoBarra::Radio => {
-                if self.radio.take().is_some() {
+                if self.barra.radio.take().is_some() {
                     self.avisar(tr!("Rádio desligada; a fila fica como está"), false);
                 } else {
                     self.ligar_radio();
                 }
             }
             AcaoBarra::NaoCurti => {
-                if let Some(r) = &mut self.radio
+                if let Some(r) = &mut self.barra.radio
                     && let Some(a) = &self.atual
                 {
                     for nome in de_delimitado(&a.artistas) {
@@ -87,7 +113,7 @@ impl Casca {
                 self.listas.pagina_menu = true;
                 self.listas.menu_extras = false;
             }
-            AcaoBarra::Letra => self.letra_flutuante = !self.letra_flutuante,
+            AcaoBarra::Letra => self.barra.letra_flutuante = !self.barra.letra_flutuante,
             AcaoBarra::Mais => self.menu_mais(window),
             AcaoBarra::Compartilhar => {
                 let Some(a) = self.atual.clone() else { return };
@@ -153,7 +179,7 @@ impl Casca {
     fn menu_mais(&mut self, window: &Window) {
         use crate::telas::paginas::AcaoPagina;
         let Some(a) = self.atual.clone() else { return };
-        let radio = self.radio.is_some();
+        let radio = self.barra.radio.is_some();
         let fi = self.indice_atual();
         let caminho = a.caminho.clone();
         let (_, amada) = self.avaliacao_de(&caminho);
@@ -294,7 +320,7 @@ impl Casca {
         }
         self.player.adicionar(novas);
         self.avisar(trf!("{a0}: {n} faixas a seguir", a0 = radio.nome, n = n), false);
-        self.radio = Some(radio);
+        self.barra.radio = Some(radio);
     }
 
     fn lote_da_radio(&self, fi: usize, radio: &mut Radio) -> Vec<core_audio::fila::Item> {
@@ -326,12 +352,12 @@ impl Casca {
             bloco,
         };
         radio.evitar.ids.insert(f.id);
-        self.radio = Some(radio);
+        self.barra.radio = Some(radio);
     }
 
     /// Chamada a cada troca de faixa: com a rádio ligada e a fila no fim, põe mais.
     pub fn renovar_radio(&mut self) {
-        let Some(mut r) = self.radio.take() else { return };
+        let Some(mut r) = self.barra.radio.take() else { return };
         if let Some(a) = &self.atual {
             r.evitar.ids.insert(a.id);
         }
@@ -344,19 +370,19 @@ impl Casca {
                 self.player.adicionar(novas);
             }
         }
-        self.radio = Some(r);
+        self.barra.radio = Some(r);
     }
 
     /// Pede a forma de onda da faixa atual (do cache ou analisando fora da linha da interface).
     pub fn carregar_onda(&mut self, cx: &mut Context<Self>) {
         let Some(caminho) = self.atual.as_ref().map(|a| a.caminho.clone()) else {
-            self.onda = None;
+            self.barra.onda = None;
             return;
         };
-        if self.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
+        if self.barra.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
             return;
         }
-        self.onda = Some((caminho.clone(), None));
+        self.barra.onda = Some((caminho.clone(), None));
         let cache = self.motor.locais().dados.join("ondas");
         cx.spawn(async move |this, cx| {
             let c2 = caminho.clone();
@@ -365,8 +391,8 @@ impl Casca {
                 .spawn(async move { core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok() })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                if me.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
-                    me.onda = Some((caminho, o.map(Arc::new)));
+                if me.barra.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {
+                    me.barra.onda = Some((caminho, o.map(Arc::new)));
                     me.alvo("onda_real", "gentle", 1.0);
                     cx.notify();
                 }
@@ -377,6 +403,6 @@ impl Casca {
 
     /// A onda da faixa atual, quando já analisada.
     pub fn onda_atual(&self) -> Option<Arc<Onda>> {
-        self.onda.as_ref().and_then(|(_, o)| o.clone())
+        self.barra.onda.as_ref().and_then(|(_, o)| o.clone())
     }
 }

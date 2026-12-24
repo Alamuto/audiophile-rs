@@ -233,7 +233,7 @@ impl Casca {
             Tela::Generos => self.tela_generos(p, v, largura_util, cx),
             Tela::Faixas => self.tela_faixas(p, v, largura_util, cx),
             _ => {
-                self.largura_tabela = largura_util;
+                self.colecao_ui.largura_tabela = largura_util;
                 self.tela_pastas(p, v, cx)
             }
         }
@@ -258,7 +258,7 @@ impl Casca {
                 div()
                     .flex_1()
                     .min_w_0()
-                    .child(Entrada::nova(&self.filtro, v).limpavel()),
+                    .child(Entrada::nova(&self.colecao_ui.filtro, v).limpavel()),
             )
     }
 
@@ -546,7 +546,7 @@ impl Casca {
 
     fn botao_ordem(&mut self, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let h = self.v("h_ordem", 0.0);
-        let aberto = self.menu_ordem;
+        let aberto = self.colecao_ui.menu_ordem;
         tipo(div(), t().tipo.callout)
             .id("ordem")
             .h(px(36.0))
@@ -564,7 +564,7 @@ impl Casca {
             .gap(px(8.0))
             .cursor_pointer()
             .child(ico("arrow-up-down", 15.0, v.fraco()))
-            .child(self.ordem_albuns.nome())
+            .child(self.colecao_ui.ordem_albuns.nome())
             .child(ico(if aberto { "chevron-up" } else { "chevron-down" }, 14.0, v.tenue()))
             .on_hover(cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_ordem", "snappy", if *e { 1.0 } else { 0.0 });
@@ -576,10 +576,10 @@ impl Casca {
     /// O menu de ordem, por cima da grade (cresce do botão).
     fn menu_ordem_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         let m = self.v("menu_ordem", 0.0);
-        if m < 0.01 && !self.menu_ordem {
+        if m < 0.01 && !self.colecao_ui.menu_ordem {
             return None;
         }
-        let atual = self.ordem_albuns;
+        let atual = self.colecao_ui.ordem_albuns;
         let mut lista = div()
             .id("menu_ordem")
             .absolute()
@@ -650,7 +650,7 @@ impl Casca {
             // a barra tem o lugar dela, ao lado dos cartões
             let largura = largura - crate::acesso_ui::trilho();
             let cols = ((largura + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
-            self.colunas.insert(Tela::Albuns, cols);
+            self.colecao_ui.colunas.insert(Tela::Albuns, cols);
             let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
             let linhas = lista.len().div_ceil(cols);
             let vv = *v;
@@ -1246,7 +1246,7 @@ impl Casca {
         let chave = format!("hf{fi}");
         let h = self.v(&chave, 0.0);
         // R7.7: seleção múltipla e faixas escondidas
-        let sel = self.sel_faixas.len() > 1 && self.sel_faixas.contains(&fi);
+        let sel = self.colecao_ui.sel.len() > 1 && self.colecao_ui.sel.contains(&fi);
         let oculta = self.oculta(&f.caminho);
         let ids_num = ids.clone();
         let num: AnyElement = if esta_tocando && tocando {
@@ -1349,7 +1349,7 @@ impl Casca {
                 MouseButton::Right,
                 cx.listener(move |me, e: &MouseDownEvent, _, cx| {
                     let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
-                    if me.sel_faixas.len() > 1 && me.sel_faixas.contains(&fi) {
+                    if me.colecao_ui.sel.len() > 1 && me.colecao_ui.sel.contains(&fi) {
                         let sel = me.selecao_do_album(fi);
                         me.menu_de_faixas(tr!("Seleção").to_owned(), &sel, None, x, y);
                     } else {
@@ -1395,10 +1395,10 @@ impl Casca {
             return Some(f);
         }
         let chave = format!("fundo:{hash}");
-        if self.grades.contains_key(&chave) {
+        if self.colecao_ui.grades.contains_key(&chave) {
             return None;
         }
-        self.grades.insert(chave, None);
+        self.colecao_ui.grades.insert(chave, None);
         let dir = self.dir_capas.clone();
         let h = hash.to_owned();
         let croma = t().croma_min;
@@ -1621,7 +1621,7 @@ impl Casca {
     }
 
     fn tela_artistas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        let tipo_a = self.tipo_artista;
+        let tipo_a = self.colecao_ui.tipo_artista;
         let lista = self.vista_artistas();
         let total = self.colecao.as_ref().map_or(0, |c| c.artistas(tipo_a).len());
         let q = self.filtro_de(Tela::Artistas);
@@ -1776,7 +1776,7 @@ impl Casca {
             self.sem_resultado(&q, v, cx).into_any_element()
         } else {
             let cols = ((largura + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
-            self.colunas.insert(Tela::Generos, cols);
+            self.colecao_ui.colunas.insert(Tela::Generos, cols);
             let cur = self.cursor_de(Tela::Generos);
             let acc = hsla(v.p.text);
             let w = (largura - 16.0 * (cols as f32 - 1.0)) / cols as f32;
@@ -1988,10 +1988,14 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
-        let ativa = self.coluna_faixas == col;
+        let ativa = self.colecao_ui.coluna_faixas == col;
         let chave = format!("hcol{}", col.chave());
         let h = self.v(&chave, 0.0);
-        let seta = if self.faixas_desc { "arrow-down" } else { "arrow-up" };
+        let seta = if self.colecao_ui.faixas_desc {
+            "arrow-down"
+        } else {
+            "arrow-up"
+        };
         let mut d = tipo(div(), t().tipo.micro)
             .id(("col", col as usize))
             .flex()
@@ -2020,7 +2024,7 @@ impl Casca {
     }
 
     pub(crate) fn tela_faixas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        self.largura_tabela = largura;
+        self.colecao_ui.largura_tabela = largura;
         let lista = self.vista_faixas();
         let total = self.colecao.as_ref().map_or(0, |c| c.faixas.len());
         let q = self.filtro_de(Tela::Faixas);
@@ -2028,7 +2032,7 @@ impl Casca {
             .colecao
             .as_ref()
             .map_or(0, |c| lista.iter().map(|&i| c.faixas[i].duracao_ms).sum());
-        let filtrada = !q.is_empty() || self.facetas.ativas() > 0;
+        let filtrada = !q.is_empty() || self.colecao_ui.facetas.ativas() > 0;
         let sub = if !filtrada && lista.len() == total {
             format!(
                 "{} · {}",
@@ -2050,7 +2054,7 @@ impl Casca {
                 a2 = duracao_longa(dur)
             )
         };
-        let n_sel = self.sel_faixas.len();
+        let n_sel = self.colecao_ui.sel.len();
         let sub = if n_sel > 1 {
             trf!(
                 "{a0} selecionadas · botão direito age em todas · Esc limpa",
@@ -2175,12 +2179,12 @@ impl Casca {
     ) -> Stateful<Div> {
         let el = self.linha_tabela_base(fi, pos, ids, v, cx);
         let Some(c) = self.colecao.clone() else { return el };
-        let (caminhos, rotulo) = if self.sel_faixas.len() > 1 && self.sel_faixas.contains(&fi) {
+        let (caminhos, rotulo) = if self.colecao_ui.sel.len() > 1 && self.colecao_ui.sel.contains(&fi) {
             // na ordem da lista, não na do conjunto
             let ordem = self.vista_faixas();
             let v_: Vec<String> = ordem
                 .iter()
-                .filter(|i| self.sel_faixas.contains(i))
+                .filter(|i| self.colecao_ui.sel.contains(i))
                 .map(|&i| c.faixas[i].caminho.clone())
                 .collect();
             let n = v_.len();
@@ -2206,14 +2210,14 @@ impl Casca {
         let f = &c.faixas[fi];
         let al = &c.albuns[f.album_idx];
         let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
-        let selecionada = self.sel_faixas.len() > 1 && self.sel_faixas.contains(&fi);
+        let selecionada = self.colecao_ui.sel.len() > 1 && self.colecao_ui.sel.contains(&fi);
         let tocando = esta && self.inst.estado == Estado::Tocando;
         let chave = format!("ht{fi}");
         let h = self.v(&chave, 0.0);
         let vista_cfg = self.motor.config();
         let vista_cfg = &vista_cfg.vista;
         let compacta = vista_cfg.faixas_compactas;
-        let cabem = colunas_que_cabem(&vista_cfg.colunas_faixas, self.largura_tabela, compacta);
+        let cabem = colunas_que_cabem(&vista_cfg.colunas_faixas, self.colecao_ui.largura_tabela, compacta);
         // o artista que não coube como coluna vai para baixo do título
         let artista_embaixo = !compacta
             && vista_cfg.colunas_faixas.iter().any(|k| k == "artista")
@@ -2366,10 +2370,14 @@ impl Casca {
                 MouseButton::Right,
                 cx.listener(move |me, e: &MouseDownEvent, _, cx| {
                     let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
-                    if me.sel_faixas.len() > 1 && me.sel_faixas.contains(&fi) {
+                    if me.colecao_ui.sel.len() > 1 && me.colecao_ui.sel.contains(&fi) {
                         // na ordem da lista
                         let ordem = me.vista_faixas();
-                        let sel: Vec<usize> = ordem.iter().copied().filter(|i| me.sel_faixas.contains(i)).collect();
+                        let sel: Vec<usize> = ordem
+                            .iter()
+                            .copied()
+                            .filter(|i| me.colecao_ui.sel.contains(i))
+                            .collect();
                         let titulo = tr!("Seleção").to_string();
                         me.menu_de_faixas(titulo, &sel, None, x, y);
                     } else {
@@ -2382,24 +2390,24 @@ impl Casca {
                 // Ctrl soma ou tira da seleção, Shift estende desde a última clicada
                 let m = e.modifiers();
                 if m.control || m.platform {
-                    if !me.sel_faixas.remove(&fi) {
-                        me.sel_faixas.insert(fi);
+                    if !me.colecao_ui.sel.remove(&fi) {
+                        me.colecao_ui.sel.insert(fi);
                     }
-                    me.ancora_sel = Some(pos);
+                    me.colecao_ui.ancora = Some(pos);
                     cx.notify();
                     return;
                 }
                 if m.shift {
                     let ordem = me.vista_faixas();
-                    let a = me.ancora_sel.unwrap_or(pos).min(ordem.len().saturating_sub(1));
+                    let a = me.colecao_ui.ancora.unwrap_or(pos).min(ordem.len().saturating_sub(1));
                     let (de, ate) = (a.min(pos), a.max(pos));
-                    me.sel_faixas = ordem[de..=ate].iter().copied().collect();
+                    me.colecao_ui.sel = ordem[de..=ate].iter().copied().collect();
                     cx.notify();
                     return;
                 }
-                me.sel_faixas.clear();
-                me.sel_faixas.insert(fi);
-                me.ancora_sel = Some(pos);
+                me.colecao_ui.sel.clear();
+                me.colecao_ui.sel.insert(fi);
+                me.colecao_ui.ancora = Some(pos);
                 cx.notify();
                 // na linha, dois cliques tocam (um clique no número, que vira ▶ no hover, também)
                 if e.click_count() >= 2 {
@@ -2422,7 +2430,7 @@ impl Casca {
         let Some(c) = self.colecao.clone() else {
             return div();
         };
-        let atual = self.pasta_atual.clone();
+        let atual = self.colecao_ui.pasta_atual.clone();
         // entradas: pastas (caminho, total) e depois faixas (índice)
         let (pastas, faixas): (Vec<(String, usize)>, Vec<usize>) = match &atual {
             None => (
@@ -2576,7 +2584,7 @@ impl Casca {
     fn linha_pasta(&mut self, i: usize, dir: String, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let chave = format!("hpa{i}");
         let h = self.v(&chave, 0.0);
-        let raiz = self.pasta_atual.is_none();
+        let raiz = self.colecao_ui.pasta_atual.is_none();
         let nome = if raiz {
             dir.clone()
         } else {

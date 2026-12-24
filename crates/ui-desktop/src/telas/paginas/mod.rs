@@ -285,27 +285,27 @@ impl Casca {
                 let ordem = c.albuns[c.faixas[*fi].album_idx].faixas.clone();
                 let pos = ordem.iter().position(|x| x == fi).unwrap_or(0);
                 if *shift {
-                    let a = self.ancora_sel.unwrap_or(pos).min(ordem.len().saturating_sub(1));
+                    let a = self.colecao_ui.ancora.unwrap_or(pos).min(ordem.len().saturating_sub(1));
                     let (de, ate) = (a.min(pos), a.max(pos));
-                    self.sel_faixas = ordem[de..=ate].iter().copied().collect();
+                    self.colecao_ui.sel = ordem[de..=ate].iter().copied().collect();
                 } else if *ctrl {
-                    if !self.sel_faixas.remove(fi) {
-                        self.sel_faixas.insert(*fi);
+                    if !self.colecao_ui.sel.remove(fi) {
+                        self.colecao_ui.sel.insert(*fi);
                     }
-                    self.ancora_sel = Some(pos);
+                    self.colecao_ui.ancora = Some(pos);
                 } else {
-                    self.sel_faixas.clear();
-                    self.sel_faixas.insert(*fi);
-                    self.ancora_sel = Some(pos);
+                    self.colecao_ui.sel.clear();
+                    self.colecao_ui.sel.insert(*fi);
+                    self.colecao_ui.ancora = Some(pos);
                 }
             }
             AcaoPagina::LimparSelecao => {
-                self.sel_faixas.clear();
-                self.ancora_sel = None;
+                self.colecao_ui.sel.clear();
+                self.colecao_ui.ancora = None;
             }
             AcaoPagina::SelecionarAlbum(ai) => {
                 if let Some(c) = &self.colecao {
-                    self.sel_faixas = c.albuns[*ai].faixas.iter().copied().collect();
+                    self.colecao_ui.sel = c.albuns[*ai].faixas.iter().copied().collect();
                 }
             }
             AcaoPagina::Salvar(l) => {
@@ -381,7 +381,7 @@ impl Casca {
             .faixas
             .iter()
             .copied()
-            .filter(|i| self.sel_faixas.contains(i))
+            .filter(|i| self.colecao_ui.sel.contains(i))
             .collect()
     }
 

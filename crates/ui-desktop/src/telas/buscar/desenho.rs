@@ -272,9 +272,9 @@ impl Casca {
             faixas: c.faixas_por_proximidade(q),
             albuns: c.albuns_por_proximidade(q),
             artistas: c
-                .artistas_por_proximidade(self.tipo_artista, q)
+                .artistas_por_proximidade(self.colecao_ui.tipo_artista, q)
                 .into_iter()
-                .map(|i| c.artistas(self.tipo_artista)[i].nome.clone())
+                .map(|i| c.artistas(self.colecao_ui.tipo_artista)[i].nome.clone())
                 .collect(),
             playlists: crate::telas::buscar::playlists_que_casam(&nomes, q),
         };

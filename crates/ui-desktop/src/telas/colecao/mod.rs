@@ -8,10 +8,85 @@ use crate::app::Acao;
 use crate::app::Casca;
 use crate::app::Detalhe;
 use crate::app::Tela;
+use crate::app::tipo_de_chave;
+use crate::sessao::Sessao;
 use core_library::colecao::{ColunaFaixa, OrdemAlbum, TipoArtista};
+use gpui_kit::AppContext;
+use gpui_kit::Entity;
+use gpui_kit::Subscription;
+use gpui_kit::component::input::InputEvent;
+use gpui_kit::component::input::InputState;
 use gpui_kit::{Context, Window};
+use std::collections::HashMap;
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::rc::Rc;
+
+/// O estado das telas da coleção (a coleção em si fica em `Casca::colecao`).
+pub struct ColecaoUi {
+    pub ordem_albuns: OrdemAlbum,
+    pub tipo_artista: TipoArtista,
+    pub coluna_faixas: ColunaFaixa,
+    pub faixas_desc: bool,
+    pub filtro: Entity<InputState>,
+    pub filtros: HashMap<Tela, String>,
+    pub _assinatura: Subscription,
+    /// Filtros da lista de faixas além do texto (artista, álbum, gênero, estrelas, qualidade).
+    pub facetas: core_library::facetas::Facetas,
+    pub pasta_atual: Option<String>,
+    pub menu_ordem: bool,
+    pub vistas: Vistas,
+    /// A largura da tabela de faixas desenhada agora: diz quantas colunas cabem.
+    pub largura_tabela: f32,
+    /// colunas das grades no último quadro (para as setas para cima e para baixo)
+    pub colunas: HashMap<Tela, usize>,
+    /// Faixas selecionadas na lista de faixas (índices da coleção) e a âncora do Shift (posição na lista).
+    pub sel: std::collections::BTreeSet<usize>,
+    pub ancora: Option<usize>,
+    /// rolar a lista até a faixa tocando no próximo quadro
+    pub pular_pendente: bool,
+    pub grades: HashMap<String, Option<PathBuf>>,
+    pub grades_pendentes: HashSet<String>,
+    /// Para capturas: posição na grade de álbuns a abrir quando a coleção ficar pronta.
+    pub album_inicial: Option<usize>,
+    /// capturas: abre o menu de contexto do primeiro álbum quando a coleção chega
+    pub menu_inicial: bool,
+}
+
+impl ColecaoUi {
+    pub fn novo(sessao: &Sessao, window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let filtro = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Filtrar")));
+        let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Casca, _, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::Change) {
+                let q = this.colecao_ui.filtro.read(cx).value().to_string();
+                this.colecao_ui.filtros.insert(this.tela_do_filtro(), q);
+                cx.notify();
+            }
+        });
+        Self {
+            ordem_albuns: OrdemAlbum::de_chave(&sessao.ordem_albuns).unwrap_or(OrdemAlbum::Recentes),
+            tipo_artista: tipo_de_chave(&sessao.tipo_artista),
+            coluna_faixas: ColunaFaixa::de_chave(&sessao.coluna_faixas).unwrap_or(ColunaFaixa::Titulo),
+            faixas_desc: sessao.faixas_desc,
+            filtro,
+            filtros: HashMap::new(),
+            _assinatura: assinatura_filtro,
+            facetas: Default::default(),
+            pasta_atual: None,
+            menu_ordem: false,
+            vistas: Vistas::default(),
+            largura_tabela: f32::MAX,
+            colunas: HashMap::new(),
+            sel: std::collections::BTreeSet::new(),
+            ancora: None,
+            pular_pendente: false,
+            grades: HashMap::new(),
+            grades_pendentes: HashSet::new(),
+            album_inicial: None,
+            menu_inicial: false,
+        }
+    }
+}
 
 /// Listas já ordenadas e filtradas, refeitas só quando a ordem ou o filtro mudam.
 #[derive(Default)]
@@ -27,7 +102,7 @@ pub type ChaveFaixas = (ColunaFaixa, bool, String, core_library::facetas::Faceta
 
 impl Casca {
     pub fn filtro_de(&self, tela: Tela) -> String {
-        self.filtros.get(&tela).cloned().unwrap_or_default()
+        self.colecao_ui.filtros.get(&tela).cloned().unwrap_or_default()
     }
 
     pub fn vista_albuns(&mut self) -> Rc<Vec<usize>> {
@@ -35,14 +110,14 @@ impl Casca {
             return Rc::default();
         };
         let f = self.filtro_de(Tela::Albuns);
-        if let Some((o, q, v)) = &self.vistas.albuns
-            && *o == self.ordem_albuns
+        if let Some((o, q, v)) = &self.colecao_ui.vistas.albuns
+            && *o == self.colecao_ui.ordem_albuns
             && *q == f
         {
             return v.clone();
         }
-        let v = Rc::new(c.albuns_em(self.ordem_albuns, &f));
-        self.vistas.albuns = Some((self.ordem_albuns, f, v.clone()));
+        let v = Rc::new(c.albuns_em(self.colecao_ui.ordem_albuns, &f));
+        self.colecao_ui.vistas.albuns = Some((self.colecao_ui.ordem_albuns, f, v.clone()));
         v
     }
 
@@ -51,14 +126,14 @@ impl Casca {
             return Rc::default();
         };
         let f = self.filtro_de(Tela::Artistas);
-        if let Some((tp, q, v)) = &self.vistas.artistas
-            && *tp == self.tipo_artista
+        if let Some((tp, q, v)) = &self.colecao_ui.vistas.artistas
+            && *tp == self.colecao_ui.tipo_artista
             && *q == f
         {
             return v.clone();
         }
-        let v = Rc::new(c.artistas_em(self.tipo_artista, &f));
-        self.vistas.artistas = Some((self.tipo_artista, f, v.clone()));
+        let v = Rc::new(c.artistas_em(self.colecao_ui.tipo_artista, &f));
+        self.colecao_ui.vistas.artistas = Some((self.colecao_ui.tipo_artista, f, v.clone()));
         v
     }
 
@@ -67,13 +142,13 @@ impl Casca {
             return Rc::default();
         };
         let f = self.filtro_de(Tela::Generos);
-        if let Some((q, v)) = &self.vistas.generos
+        if let Some((q, v)) = &self.colecao_ui.vistas.generos
             && *q == f
         {
             return v.clone();
         }
         let v = Rc::new(c.generos_em(&f));
-        self.vistas.generos = Some((f, v.clone()));
+        self.colecao_ui.vistas.generos = Some((f, v.clone()));
         v
     }
 
@@ -82,19 +157,24 @@ impl Casca {
             return Rc::default();
         };
         let f = self.filtro_de(Tela::Faixas);
-        if let Some(((col, d, q, fa), v)) = &self.vistas.faixas
-            && *col == self.coluna_faixas
-            && *d == self.faixas_desc
+        if let Some(((col, d, q, fa), v)) = &self.colecao_ui.vistas.faixas
+            && *col == self.colecao_ui.coluna_faixas
+            && *d == self.colecao_ui.faixas_desc
             && *q == f
-            && *fa == self.facetas
+            && *fa == self.colecao_ui.facetas
         {
             return v.clone();
         }
-        let mut v = c.faixas_em(self.coluna_faixas, self.faixas_desc, &f);
-        self.facetas.filtrar(&c.faixas, &mut v);
+        let mut v = c.faixas_em(self.colecao_ui.coluna_faixas, self.colecao_ui.faixas_desc, &f);
+        self.colecao_ui.facetas.filtrar(&c.faixas, &mut v);
         let v = Rc::new(v);
-        self.vistas.faixas = Some((
-            (self.coluna_faixas, self.faixas_desc, f, self.facetas.clone()),
+        self.colecao_ui.vistas.faixas = Some((
+            (
+                self.colecao_ui.coluna_faixas,
+                self.colecao_ui.faixas_desc,
+                f,
+                self.colecao_ui.facetas.clone(),
+            ),
             v.clone(),
         ));
         v
@@ -105,7 +185,11 @@ impl Casca {
         let Some(c) = self.colecao.as_ref() else {
             return Vec::new();
         };
-        c.faixas_em(self.coluna_faixas, self.faixas_desc, &self.filtro_de(Tela::Faixas))
+        c.faixas_em(
+            self.colecao_ui.coluna_faixas,
+            self.colecao_ui.faixas_desc,
+            &self.filtro_de(Tela::Faixas),
+        )
     }
 
     /// A tela cujo texto o campo de filtro edita: no Início com o chip "Faixas", é a das Faixas (a mesma
@@ -150,15 +234,15 @@ impl Casca {
     /// A miniatura de grade de uma capa. Na primeira vez gera em segundo plano e devolve `None` (o
     /// cartão mostra o esqueleto); quando fica pronta, a tela se redesenha.
     pub fn capa_grade(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<PathBuf> {
-        if let Some(r) = self.grades.get(hash) {
+        if let Some(r) = self.colecao_ui.grades.get(hash) {
             return r.clone();
         }
         let p = core_library::capas::miniatura_grade(&self.dir_capas, hash);
         if p.exists() {
-            self.grades.insert(hash.to_owned(), Some(p.clone()));
+            self.colecao_ui.grades.insert(hash.to_owned(), Some(p.clone()));
             return Some(p);
         }
-        if self.grades_pendentes.insert(hash.to_owned()) {
+        if self.colecao_ui.grades_pendentes.insert(hash.to_owned()) {
             let dir = self.dir_capas.clone();
             let h = hash.to_owned();
             cx.spawn(async move |this, cx| {
@@ -168,8 +252,8 @@ impl Casca {
                     .spawn(async move { core_library::capas::garantir_grade(&dir, &h2) })
                     .await;
                 let _ = this.update(cx, |me, cx| {
-                    me.grades_pendentes.remove(&h);
-                    me.grades.insert(h, r);
+                    me.colecao_ui.grades_pendentes.remove(&h);
+                    me.colecao_ui.grades.insert(h, r);
                     cx.notify();
                 });
             })
@@ -183,7 +267,7 @@ impl Casca {
             self.paginas.historias.remove(&k);
         }
         self.detalhe = Some(d);
-        self.menu_ordem = false;
+        self.colecao_ui.menu_ordem = false;
         if let Some(m) = self.molas.get_mut("detalhe") {
             m.pos = 0.0;
             m.vel = 0.0;
@@ -209,7 +293,7 @@ impl Casca {
         let Some(c) = &self.colecao else {
             return (Vec::new(), Vec::new());
         };
-        match &self.pasta_atual {
+        match &self.colecao_ui.pasta_atual {
             None => (
                 c.pastas.raizes.iter().map(|r| (r.clone(), c.pastas.total(r))).collect(),
                 Vec::new(),
@@ -234,7 +318,7 @@ impl Casca {
 
     /// Setas, Home, End, PageUp e PageDown nas listas e grades da coleção. `false` se não for com ela.
     pub fn mover_cursor(&mut self, tecla: &str) -> bool {
-        if !self.tela.e_colecao() || self.detalhe.is_some() || self.menu_ordem || self.menu.is_some() {
+        if !self.tela.e_colecao() || self.detalhe.is_some() || self.colecao_ui.menu_ordem || self.menu.is_some() {
             return false;
         }
         let n = self.itens_na_tela();
@@ -243,7 +327,7 @@ impl Casca {
         }
         let grade = matches!(self.tela, Tela::Albuns | Tela::Generos);
         let cols = if grade {
-            self.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
+            self.colecao_ui.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
         } else {
             1
         };
@@ -299,7 +383,7 @@ impl Casca {
         let (lista, nomes): (Rc<Vec<usize>>, Vec<&str>) = match self.tela {
             Tela::Artistas => {
                 let l = self.vista_artistas();
-                let a = c.artistas(self.tipo_artista);
+                let a = c.artistas(self.colecao_ui.tipo_artista);
                 let n = l.iter().map(|&i| a[i].nome.as_str()).collect();
                 (l, n)
             }
@@ -323,7 +407,7 @@ impl Casca {
             return true; // nenhuma com a letra: a tecla é desta tela, mas nada muda
         };
         let cols = if self.tela == Tela::Generos {
-            self.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
+            self.colecao_ui.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
         } else {
             1
         };
@@ -349,7 +433,7 @@ impl Casca {
             Tela::Artistas => self
                 .vista_artistas()
                 .get(c)
-                .map(|&a| Acao::AbrirArtista(self.tipo_artista, a)),
+                .map(|&a| Acao::AbrirArtista(self.colecao_ui.tipo_artista, a)),
             Tela::Generos => self.vista_generos().get(c).map(|&g| Acao::AbrirGenero(g)),
             Tela::Faixas => {
                 let l = self.vista_faixas();
@@ -391,7 +475,7 @@ impl Casca {
             Tela::Faixas => tr!("Filtrar faixas"),
             _ => tr!("Filtrar"),
         };
-        self.filtro.update(cx, |s, cx| {
+        self.colecao_ui.filtro.update(cx, |s, cx| {
             s.set_placeholder(ph, window, cx);
             s.set_value(q, window, cx);
         });

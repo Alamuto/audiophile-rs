@@ -143,13 +143,13 @@ pub(super) fn montar(motor: engine::Motor, window: &mut gpui_kit::Window, cx: &m
     view.update(cx, |me, cx| window.focus(&me.foco, cx));
     let (estado, leitor) = {
         let c = view.read(cx);
-        (c.vis_estado.clone(), c.player.leitor_espectro())
+        (c.barra.vis_estado.clone(), c.player.leitor_espectro())
     };
     let vis = cx.new(|_| ilhas::Visualizador::new(estado, leitor));
-    let prog = cx.new(|cx| ilhas::Progresso::new(view.read(cx).prog_estado.clone()));
+    let prog = cx.new(|cx| ilhas::Progresso::new(view.read(cx).barra.prog_estado.clone()));
     view.update(cx, |me, _| {
-        me.vis = Some(vis.downgrade());
-        me.prog = Some(prog.downgrade());
+        me.barra.vis = Some(vis.downgrade());
+        me.barra.prog = Some(prog.downgrade());
     });
     ilhas::Janela { casca: view, vis, prog }
 }

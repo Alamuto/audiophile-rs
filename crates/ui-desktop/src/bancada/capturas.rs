@@ -239,7 +239,7 @@ impl Casca {
             self.tela = Tela::Albuns;
             self.executar(&Acao::AbrirAlbum(n), window, cx);
             if let Some(c) = &self.colecao {
-                self.sel_faixas = c.albuns[n].faixas.iter().skip(1).take(3).copied().collect();
+                self.colecao_ui.sel = c.albuns[n].faixas.iter().skip(1).take(3).copied().collect();
             }
             return;
         }
@@ -362,7 +362,7 @@ impl Casca {
             return;
         }
         if qual == "letra_flut" {
-            self.letra_flutuante = true;
+            self.barra.letra_flutuante = true;
             return;
         }
         if qual == "radio" || qual == "barra_mais" {
@@ -778,7 +778,7 @@ impl Casca {
                 if let Some(c) = self.colecao.clone()
                     && let Some(&ai) = self.vista_artistas().first()
                 {
-                    let a = &c.artistas(self.tipo_artista)[ai];
+                    let a = &c.artistas(self.colecao_ui.tipo_artista)[ai];
                     self.menu_de_faixas(a.nome.clone(), &a.faixas.clone(), Some(a.nome.clone()), 420.0, 260.0);
                 }
             }
@@ -839,7 +839,7 @@ impl Casca {
             "faixas_sel" => {
                 self.executar(&Acao::Ir(Tela::Faixas), window, cx);
                 let v = self.vista_faixas();
-                self.sel_faixas = v.iter().skip(2).take(4).copied().collect();
+                self.colecao_ui.sel = v.iter().skip(2).take(4).copied().collect();
                 let sel: Vec<usize> = v.iter().skip(2).take(4).copied().collect();
                 self.menu_de_faixas(tr!("4 faixas").into(), &sel, None, 700.0, 420.0);
             }

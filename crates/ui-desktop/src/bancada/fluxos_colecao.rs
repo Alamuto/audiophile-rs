@@ -16,7 +16,7 @@ pub(super) fn lateral(b: &mut Bancada) -> Result<Option<String>, String> {
     b.quadros(2);
     let (mut ordens, mut nome) = (None, None);
     b.com_casca(|me, _, _| {
-        ordens = me.ordens_lateral.clone();
+        ordens = me.lateral.ordens.clone();
         nome = me.listas.arvore().iter().find_map(|(_, n)| match n {
             NoArvore::Playlist(id) => me.listas.playlist(*id).map(|p| p.nome.clone()),
             NoArvore::Pasta(_) => None,
@@ -31,14 +31,14 @@ pub(super) fn lateral(b: &mut Bancada) -> Result<Option<String>, String> {
             r = me
                 .motor
                 .mudar_config(|c| c.interface.barra_onda = !c.interface.barra_onda);
-            me.vistas = Default::default();
+            me.colecao_ui.vistas = Default::default();
             cx.notify();
         });
         r.map_err(|e| e.to_string())?;
         b.quadros(2);
     }
     let mut mesmas = false;
-    b.com_casca(|me, _, _| mesmas = me.ordens_lateral.as_ref().is_some_and(|o| Arc::ptr_eq(o, &ordens)));
+    b.com_casca(|me, _, _| mesmas = me.lateral.ordens.as_ref().is_some_and(|o| Arc::ptr_eq(o, &ordens)));
     if !mesmas {
         return Err("a lateral reordenou a coleção sem ela mudar".into());
     }

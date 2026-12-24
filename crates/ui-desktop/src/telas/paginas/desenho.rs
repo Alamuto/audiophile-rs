@@ -540,7 +540,7 @@ impl Casca {
             .faixas
             .iter()
             .copied()
-            .filter(|i| self.sel_faixas.contains(i))
+            .filter(|i| self.colecao_ui.sel.contains(i))
             .collect();
         if sel.len() < 2 {
             return None;

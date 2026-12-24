@@ -6,12 +6,49 @@ use crate::app::Acao;
 use crate::app::Casca;
 use crate::app::Tela;
 use crate::render::ModoTema;
+use crate::sessao::Sessao;
 use crate::sons::Som;
 use core_audio::fila::Repetir;
 use core_audio::player::Estado;
 use core_library::colecao::ColunaFaixa;
 pub use core_model::texto::dobrar;
+use gpui_kit::AppContext;
+use gpui_kit::Entity;
+use gpui_kit::Subscription;
+use gpui_kit::component::input::InputEvent;
+use gpui_kit::component::input::InputState;
 use gpui_kit::{Context, Window};
+
+/// O estado da paleta de comandos.
+pub struct PaletaUi {
+    pub aberta: bool,
+    pub campo: Entity<InputState>,
+    pub _assinatura: Subscription,
+    pub itens: Vec<ItemPaleta>,
+    pub sel: usize,
+    /// os últimos comandos escolhidos na paleta (a chave de cada um), o mais recente primeiro
+    pub recentes: Vec<String>,
+}
+
+impl PaletaUi {
+    pub fn novo(sessao: &Sessao, window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
+        let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Casca, _, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::Change) {
+                this.atualizar_paleta(cx);
+                cx.notify();
+            }
+        });
+        Self {
+            aberta: false,
+            campo: paleta,
+            _assinatura: assinatura,
+            itens: Vec::new(),
+            sel: 0,
+            recentes: sessao.paleta_recentes.clone(),
+        }
+    }
+}
 
 #[derive(Debug, Clone)]
 pub struct ItemPaleta {
@@ -67,18 +104,18 @@ fn lembrar_recente(recentes: &mut Vec<String>, chave: String) {
 
 impl Casca {
     pub fn abrir_paleta(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.paleta_aberta = true;
+        self.paleta.aberta = true;
         // vindo de um filtro sem resultado, a busca já começa com o que foi digitado
         let q = if self.tela.e_colecao() {
             self.filtro_de(self.tela)
         } else {
             String::new()
         };
-        self.paleta.update(cx, |s, cx| {
+        self.paleta.campo.update(cx, |s, cx| {
             s.set_value(q, window, cx);
             s.focus(window, cx);
         });
-        self.sel = 0;
+        self.paleta.sel = 0;
         self.atualizar_paleta(cx);
         self.alvo("paleta", "smooth", 1.0);
         self.alvo("paleta_sel", "snappy", 0.0);
@@ -395,7 +432,7 @@ impl Casca {
     }
 
     pub fn atualizar_paleta(&mut self, cx: &mut Context<Self>) {
-        let q = self.paleta.read(cx).value().to_string();
+        let q = self.paleta.campo.read(cx).value().to_string();
         let q = q.trim();
         let mut v: Vec<(usize, ItemPaleta)> = self
             .acoes()
@@ -414,7 +451,7 @@ impl Casca {
         } else {
             // sem nada digitado: os usados por último em cima, numa seção "Recentes"
             let mut recentes: Vec<(usize, ItemPaleta)> = Vec::new();
-            for chave in &self.paleta_recentes {
+            for chave in &self.paleta.recentes {
                 if let Some(i) = v.iter().position(|(_, it)| chave_paleta(&it.acao) == *chave) {
                     let (_, mut it) = v.remove(i);
                     it.secao = tr!("Recentes");
@@ -487,27 +524,27 @@ impl Casca {
                 }
             }
         }
-        self.itens_paleta = itens;
-        self.sel = self.sel.min(self.itens_paleta.len().saturating_sub(1));
-        let s = self.sel as f32;
+        self.paleta.itens = itens;
+        self.paleta.sel = self.paleta.sel.min(self.paleta.itens.len().saturating_sub(1));
+        let s = self.paleta.sel as f32;
         self.alvo("paleta_sel", "snappy", s);
     }
 
     pub fn mover_sel(&mut self, d: isize) {
-        let n = self.itens_paleta.len();
+        let n = self.paleta.itens.len();
         if n == 0 {
             return;
         }
-        self.sel = (self.sel as isize + d).rem_euclid(n as isize) as usize;
-        let s = self.sel as f32;
+        self.paleta.sel = (self.paleta.sel as isize + d).rem_euclid(n as isize) as usize;
+        let s = self.paleta.sel as f32;
         self.alvo("paleta_sel", "snappy", s);
     }
 
     pub fn confirmar_paleta(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(it) = self.itens_paleta.get(self.sel).cloned() {
+        if let Some(it) = self.paleta.itens.get(self.paleta.sel).cloned() {
             // as faixas achadas pela busca não entram nos recentes: só comandos e lugares
             if !matches!(it.acao, Acao::TocarFaixa(_)) {
-                lembrar_recente(&mut self.paleta_recentes, chave_paleta(&it.acao));
+                lembrar_recente(&mut self.paleta.recentes, chave_paleta(&it.acao));
                 self.sessao_mudou = true;
             }
             self.fechar_paleta_com(window, cx);
@@ -516,7 +553,7 @@ impl Casca {
     }
 
     pub fn fechar_paleta_com(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.paleta_aberta = false;
+        self.paleta.aberta = false;
         self.alvo("paleta", "smooth", 0.0);
         window.focus(&self.foco, cx);
     }
