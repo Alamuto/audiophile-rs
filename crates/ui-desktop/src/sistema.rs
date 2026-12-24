@@ -2076,15 +2076,48 @@ mod win {
                 ate("o menu abrir", || self.menu_na_tela());
             }
 
-            /// Um atalho que não existe: a bandeja responde com ele, e assim se sabe que atendeu o pedido.
-            fn pedir_e_esperar(&self, atalho: &str) {
-                let o = OpcoesSistema {
+            /// Abre o menu, desce uma vez e dá Enter. O menu abre onde está o mouse de quem usa o PC, e um movimento dele
+            /// marca outro item no meio: aí tenta de novo. Devolve o último comando que veio.
+            fn escolher_o_primeiro(&self) -> Option<ComandoSistema> {
+                let mut veio = None;
+                for _ in 0..20 {
+                    self.abrir_menu();
+                    self.postar(WM_KEYDOWN, VK_DOWN.0 as usize, 0);
+                    self.postar(WM_KEYDOWN, VK_RETURN.0 as usize, 0);
+                    let t = Instant::now();
+                    while self.menu_na_tela() && t.elapsed() < Duration::from_millis(500) {
+                        std::thread::sleep(Duration::from_millis(5));
+                    }
+                    // o item marcado podia ser um apagado, que não fecha o menu
+                    self.postar(WM_CANCELMODE, 0, 0);
+                    ate("o menu fechar", || !self.menu_na_tela());
+                    // a resposta do atalho vem depois do comando do item, se ele mandou algum
+                    self.pedidos.send(PedidoBandeja::Opcoes(Self::opcoes("fim"))).unwrap();
+                    self.postar(WM_PEDIDO, 0, 0);
+                    while let c = self.comando()
+                        && !matches!(c, ComandoSistema::AtalhosOcupados(_))
+                    {
+                        veio = Some(c);
+                    }
+                    if veio == Some(ComandoSistema::TocarPausar) {
+                        break;
+                    }
+                }
+                veio
+            }
+
+            fn opcoes(atalho: &str) -> OpcoesSistema {
+                OpcoesSistema {
                     midia: false,
                     icone: false,
                     icone_invertido: false,
                     atalhos: vec![(atalho.to_owned(), ComandoSistema::Amei)],
-                };
-                self.pedidos.send(PedidoBandeja::Opcoes(o)).unwrap();
+                }
+            }
+
+            /// Um atalho que não existe: a bandeja responde com ele, e assim se sabe que atendeu o pedido.
+            fn pedir_e_esperar(&self, atalho: &str) {
+                self.pedidos.send(PedidoBandeja::Opcoes(Self::opcoes(atalho))).unwrap();
                 self.postar(WM_PEDIDO, 0, 0);
                 let c = self.comando();
                 assert!(
@@ -2122,10 +2155,7 @@ mod win {
             let dica = String::new();
             p.pedidos.send(PedidoBandeja::Faixa { dica, tocando: false }).unwrap();
             p.pedir_e_esperar("sem dica");
-            p.abrir_menu();
-            p.postar(WM_KEYDOWN, VK_DOWN.0 as usize, 0);
-            p.postar(WM_KEYDOWN, VK_RETURN.0 as usize, 0);
-            assert_eq!(p.comando(), ComandoSistema::TocarPausar);
+            assert_eq!(p.escolher_o_primeiro(), Some(ComandoSistema::TocarPausar));
             // sair com o menu aberto fecha o menu e encerra a linha
             p.abrir_menu();
             p.postar(WM_SAIR, 0, 0);
