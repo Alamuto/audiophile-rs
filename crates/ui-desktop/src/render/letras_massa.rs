@@ -99,7 +99,7 @@ impl Casca {
     }
 
     /// A linha do bloco "Letras" nas Configurações → Serviços.
-    pub(super) fn linha_letras_massa(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    pub(crate) fn linha_letras_massa(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
         let lrclib = self.motor.config().servicos.baixar_letras;
         let plugins = !self.motor.plugins().ativos(engine::plugins::Tipo::Letras).is_empty();
         let fontes = match (plugins, lrclib) {

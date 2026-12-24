@@ -1,5 +1,7 @@
 //! O editor de informações: uma ou várias faixas, a capa e o ajuste de volume.
 
+pub(crate) mod desenho;
+
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -44,7 +46,7 @@ pub struct EditorTags {
     pub antes: BTreeMap<Campo, Option<String>>,
     pub campos: Vec<(Campo, Entity<InputState>)>,
     pub capa: Option<Arc<Image>>,
-    pub capa_nova: Option<MudarCapa>,
+    capa_nova: Option<MudarCapa>,
     /// Lendo os arquivos.
     pub lendo: bool,
     /// Ao terminar de ler, pergunta ao primeiro plugin de dados.
@@ -54,7 +56,7 @@ pub struct EditorTags {
     pub cancelar: Arc<AtomicBool>,
 }
 
-pub fn nome_do_campo(c: Campo) -> &'static str {
+fn nome_do_campo(c: Campo) -> &'static str {
     match c {
         Campo::Titulo => tr!("Título"),
         Campo::Artista => tr!("Artista"),

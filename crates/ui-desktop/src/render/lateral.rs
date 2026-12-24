@@ -343,7 +343,7 @@ impl Casca {
         v
     }
 
-    pub(super) fn lateral_biblioteca(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn lateral_biblioteca(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let linhas = Rc::new(self.linhas_biblioteca());
         let n = linhas.n;
         let vv = *v;
@@ -864,7 +864,7 @@ impl Casca {
     }
 
     /// A Biblioteca em tela cheia: as fichas no topo trocam entre as telas dela.
-    pub(super) fn com_fichas(&mut self, atual: Tela, pagina: Div, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn com_fichas(&mut self, atual: Tela, pagina: Div, v: &V, cx: &mut Context<Self>) -> Div {
         // sem espaço, as fichas quebram linha em vez de passar da borda do painel
         let mut fichas = div().flex().flex_wrap().items_center().gap(px(8.0));
         if self.pagina_baixa {
@@ -927,7 +927,7 @@ impl Casca {
 
     /// A capa de playlist (dicionário: "quadrado com aba/pilha no topo"): duas abas finas empilhadas
     /// acima da capa, que dizem "playlist" mesmo sem ler o texto.
-    pub(super) fn capa_pilha(&self, hash: Option<&str>, lado: f32, icone: &'static str, v: &V) -> Div {
+    pub(crate) fn capa_pilha(&self, hash: Option<&str>, lado: f32, icone: &'static str, v: &V) -> Div {
         let aba = (lado * 0.07).max(2.0);
         let raio = if lado < 60.0 { t().raio.small } else { t().raio.medium };
         let topo = |frac: f32, alfa: f32| {
@@ -981,7 +981,7 @@ fn capa_amei(lado: f32, v: &V) -> Div {
 }
 
 /// O gênero (dicionário: o tipo se vê pelo formato): quadrado na cor do gênero com a etiqueta.
-pub(super) fn capa_genero(nome: &str, lado: f32, v: &V) -> Div {
+pub(crate) fn capa_genero(nome: &str, lado: f32, v: &V) -> Div {
     let _ = v;
     let fundo = cor_do_nome_girada(nome, 0.55, 0.12, 40.0);
     let topo = cor_do_nome(nome, 0.68, 0.13);

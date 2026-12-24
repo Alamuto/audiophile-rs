@@ -1,9 +1,9 @@
 //! O plano da fila: o diálogo e os avisos em cima da lista de downloads.
 
-use super::playlists::Estilo;
-use super::*;
-use crate::downloads_ui::{AcaoDownloads, AoTerminar};
 use crate::listas::AcaoLista;
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::downloads::{AcaoDownloads, AoTerminar};
 
 fn a(x: AcaoDownloads) -> Acao {
     Acao::Downloads(x)
@@ -11,7 +11,7 @@ fn a(x: AcaoDownloads) -> Acao {
 
 impl Casca {
     /// Hora marcada, o que vem depois e pouco espaço.
-    pub(super) fn avisos_downloads(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    pub(crate) fn avisos_downloads(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
         let mut col = div().flex().flex_col().gap(px(8.0));
         let mut algum = false;
         let faixa = |cor: Cor| {
@@ -83,7 +83,7 @@ impl Casca {
         algum.then_some(col)
     }
 
-    pub(super) fn dialogo_plano_downloads(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_plano_downloads(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let Some(hora) = self.downloads_ui.hora.clone() else {
             return div();
         };

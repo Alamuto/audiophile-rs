@@ -1,5 +1,7 @@
 //! As estatísticas: o período escolhido, a conta feita fora da linha da interface e o que cada linha abre.
 
+pub(crate) mod desenho;
+
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -49,7 +51,7 @@ type Chave = (Periodo, u64, usize, i64);
 
 #[derive(Default)]
 pub struct EstatisticasUi {
-    pub periodo: Periodo,
+    periodo: Periodo,
     pub vista: Option<Rc<Vista>>,
     pub falhou: bool,
     pub(crate) feita: Option<Chave>,
@@ -138,7 +140,7 @@ impl Casca {
     }
 
     /// Refaz a conta se algo mudou. Chamado ao desenhar a tela; uma conta por vez.
-    pub fn estatisticas_reler(&mut self, cx: &mut Context<Self>) {
+    fn estatisticas_reler(&mut self, cx: &mut Context<Self>) {
         let colecao = self.colecao.clone();
         let e = &mut self.estatisticas;
         let chave: Chave = (

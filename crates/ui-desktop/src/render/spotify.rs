@@ -88,7 +88,7 @@ fn par(titulo: String, sub: &str, v: &V) -> Div {
 }
 
 impl Casca {
-    pub(super) fn tela_spotify(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_spotify(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         self.spotify_ao_mostrar(cx);
         let fase = self.spotify.fase();
         let youtube = self.spotify.youtube && fase != Fase::Andamento;
@@ -395,7 +395,7 @@ impl Casca {
 
     /// O link de playlist da aba Plugins trouxe o máximo que ele mostra. Pedir só essas, ou trazer a playlist
     /// inteira pela tela de trazer (o Enter).
-    pub(super) fn dialogo_playlist_grande(
+    pub(crate) fn dialogo_playlist_grande(
         &mut self,
         link: &str,
         nome: &str,
@@ -404,7 +404,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        use crate::catalogo_ui::AcaoCatalogo;
+        use crate::telas::catalogo::AcaoCatalogo;
         let titulo = trf!("Esta playlist pode ter mais de {a0} músicas", a0 = num(n));
         let texto = if youtube {
             trf!(
@@ -1277,7 +1277,7 @@ impl Casca {
     // ------------------------------------------------------------------ fora da tela
 
     /// Uma faixa do Spotify que a playlist ainda espera: apagada, sem ações.
-    pub(super) fn linha_que_falta(
+    pub(crate) fn linha_que_falta(
         &mut self,
         n: usize,
         i: &ItemSpotify,
@@ -1359,7 +1359,7 @@ impl Casca {
     }
 
     /// O selo no topo da playlist; leva ao andamento.
-    pub(super) fn selo_que_faltam(&mut self, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn selo_que_faltam(&mut self, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let texto = trf!("Esperando {a0} do Spotify", a0 = plural(n, tr!("faixa"), tr!("faixas")));
         self.pilula_spotify("pl_do_spotify".into(), "download", &texto, AcaoSpotify::Abrir, v, cx)
     }

@@ -1095,7 +1095,7 @@ impl Casca {
             }
             Destino::Musicas => {
                 self.ir_pela_aba(Tela::Plugins, window, cx);
-                let aba = crate::procurar_ui::AcaoProcurar::Aba(engine::plugins::Tipo::Baixar);
+                let aba = crate::telas::procurar::AcaoProcurar::Aba(engine::plugins::Tipo::Baixar);
                 self.executar_procurar(&aba, cx);
             }
             Destino::Buscar => {

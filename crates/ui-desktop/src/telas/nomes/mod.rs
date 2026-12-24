@@ -1,6 +1,8 @@
 //! Pastas e nomes do que chega: o modelo da pessoa, com a prévia nas músicas dela, e a faxina das capas
 //! guardadas que nenhuma música usa mais.
 
+pub(crate) mod desenho;
+
 use std::path::Path;
 
 use core_library::colecao::Faixa;
@@ -26,7 +28,7 @@ pub const MODELOS: [(&str, &str); 4] = [
 ];
 
 /// (nome, o que entra no modelo)
-pub const PARTES: [(&str, &str); 9] = [
+const PARTES: [(&str, &str); 9] = [
     (tr_chave!("Artista"), "{artist}"),
     (tr_chave!("Artista do álbum"), "{albumartist}"),
     (tr_chave!("Álbum"), "{album}"),
@@ -52,7 +54,7 @@ pub struct NomesUi {
     pub campo: Option<(Entity<InputState>, Subscription)>,
     /// (tudo, o que sobra), em bytes; medido ao abrir as configurações
     pub capas: Option<(u64, u64)>,
-    pub medindo: bool,
+    medindo: bool,
 }
 
 /// Uma linha da prévia.
@@ -125,7 +127,7 @@ pub fn previa(modelo: &str, faixas: &[Faixa]) -> Vec<Previa> {
 }
 
 impl Casca {
-    pub fn modelo_digitado(&self, cx: &gpui_kit::App) -> String {
+    fn modelo_digitado(&self, cx: &gpui_kit::App) -> String {
         self.nomes_ui
             .campo
             .as_ref()
@@ -183,7 +185,7 @@ impl Casca {
     }
 
     /// Mede as capas guardadas, uma vez por visita às configurações.
-    pub fn medir_capas(&mut self, cx: &mut Context<Self>) {
+    fn medir_capas(&mut self, cx: &mut Context<Self>) {
         if self.nomes_ui.capas.is_some() || self.nomes_ui.medindo {
             return;
         }

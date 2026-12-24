@@ -50,7 +50,7 @@ fn marcas_khz(nyquist: f32) -> Vec<f32> {
 }
 
 impl Casca {
-    pub(super) fn tela_verificador(&mut self, p: f32, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_verificador(&mut self, p: f32, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let modo = self.verificador.modo;
         let modos = self.segmentos(
             "verif_modo",
@@ -158,7 +158,7 @@ impl Casca {
     }
 
     /// Quanto da coleção já foi conferido, com o botão de conferir, continuar ou parar.
-    pub(super) fn verificador_situacao(&self) -> (String, String) {
+    pub(crate) fn verificador_situacao(&self) -> (String, String) {
         let r = self.verificador.resumo.unwrap_or_default();
         let anda = self.motor.conferencia_andamento();
         let (feitas, total) = (i18n::milhar(r.conferidas as u64), i18n::milhar(r.total as u64));

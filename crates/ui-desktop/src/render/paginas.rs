@@ -9,7 +9,7 @@ use crate::paginas_ui::{ABAS_ARTISTA, ABAS_FAIXA, AcaoPagina};
 use core_library::colecao::TipoArtista;
 
 /// Uma aba sublinhada: o rótulo, um ícone opcional e uma contagem opcional.
-pub(super) struct AbaSub {
+pub(crate) struct AbaSub {
     pub rotulo: String,
     pub icone: Option<&'static str>,
     pub n: Option<usize>,
@@ -28,7 +28,7 @@ impl AbaSub {
 impl Casca {
     /// Abas de texto com um traço embaixo da aberta (o traço cresce com uma mola). `chave` separa as
     /// molas de cada lugar; `acao(i)` é o que o clique na aba `i` faz. Abas com `n == Some(0)` somem.
-    pub(super) fn abas_sublinhadas(
+    pub(crate) fn abas_sublinhadas(
         &mut self,
         chave: &str,
         abas: Vec<AbaSub>,
@@ -151,7 +151,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ artista
 
-    pub(super) fn detalhe_artista(
+    pub(crate) fn detalhe_artista(
         &mut self,
         tipo_a: TipoArtista,
         ai: usize,
@@ -243,7 +243,7 @@ impl Casca {
                         .child(self.avatar_grande(&a.nome, 128.0)),
                     "art_foto_g",
                     tr!("Trocar foto"),
-                    crate::imagens_ui::AcaoImagens::Foto(a.nome.clone()),
+                    crate::telas::imagens::AcaoImagens::Foto(a.nome.clone()),
                     v,
                     cx,
                 ),
@@ -430,7 +430,7 @@ impl Casca {
     }
 
     /// A foto do artista atrás do topo da página, sumindo para o fundo.
-    pub(super) fn fundo_foto(&self, f: std::path::PathBuf, v: &V) -> Div {
+    pub(crate) fn fundo_foto(&self, f: std::path::PathBuf, v: &V) -> Div {
         div()
             .absolute()
             .top(px(-36.0))
@@ -534,7 +534,7 @@ impl Casca {
     // ------------------------------------------------------------------ álbum
 
     /// As ações em massa da seleção do álbum (aparece com duas ou mais faixas selecionadas).
-    pub(super) fn painel_selecao(&mut self, ai: usize, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    pub(crate) fn painel_selecao(&mut self, ai: usize, v: &V, cx: &mut Context<Self>) -> Option<Div> {
         let c = self.colecao.clone()?;
         let sel: Vec<usize> = c.albuns[ai]
             .faixas
@@ -658,7 +658,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ faixa
 
-    pub(super) fn detalhe_faixa(&mut self, fi: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn detalhe_faixa(&mut self, fi: usize, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let Some(c) = self.colecao.clone() else { return div() };
         let Some(f) = c.faixas.get(fi) else { return div() };
         let Some(info) = self.info_da_faixa(fi, cx) else {

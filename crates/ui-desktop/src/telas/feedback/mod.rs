@@ -1,6 +1,8 @@
 //! Feedback (AFAZERES, item 2): o estado da aba, as ações e o envio. Montar, guardar e entregar são do motor
 //! (`engine::relato`); aqui nada sai sem a prévia, a não ser o relatório de queda de quem ligou o automático.
 
+pub(crate) mod desenho;
+
 use std::time::Duration;
 
 use engine::relato::{Andamento, Correio, ErroRelato, EstadoFeedback, Gravidade, Rascunho, Relato, Tipo};
@@ -19,12 +21,12 @@ const DIAS_CARTAO: i64 = 7;
 /// As perguntas de cada tipo. O primeiro texto vai para o desenvolvedor, o segundo é o da tela.
 pub struct Pergunta {
     pub tipo: Tipo,
-    pub para_mim: &'static str,
+    para_mim: &'static str,
     pub titulo: &'static str,
     pub dica: &'static str,
 }
 
-pub const PERGUNTAS: [Pergunta; 7] = [
+const PERGUNTAS: [Pergunta; 7] = [
     Pergunta {
         tipo: Tipo::Problema,
         para_mim: "O que aconteceu",
@@ -106,12 +108,12 @@ pub struct Pronto {
 
 pub struct FeedbackUi {
     pub tipo: Tipo,
-    pub gravidade: Option<Gravidade>,
+    gravidade: Option<Gravidade>,
     pub nota: Option<u8>,
     /// Um campo por pergunta, na ordem de [`PERGUNTAS`].
     pub campos: Vec<Entity<TextareaState>>,
-    pub contato: Entity<InputState>,
-    pub com_musicas: bool,
+    contato: Entity<InputState>,
+    com_musicas: bool,
     /// O registro da queda da sessão anterior, até a pessoa responder.
     pub queda: Option<String>,
     tirado: Option<engine::relato::Tirado>,

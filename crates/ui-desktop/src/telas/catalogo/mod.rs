@@ -1,6 +1,8 @@
 //! O catálogo de fora na tela Buscar: procurar artistas e álbuns que ainda não estão na coleção, guardar para
 //! depois, acompanhar artistas e trazer uma música por link.
 
+pub(crate) mod desenho;
+
 use std::collections::HashSet;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -58,7 +60,7 @@ impl Casca {
     }
 
     /// Procura `q` no catálogo quando a pessoa para de digitar. Chamado ao desenhar a aba.
-    pub fn catalogo_procurar(&mut self, q: &str, cx: &mut Context<Self>) {
+    fn catalogo_procurar(&mut self, q: &str, cx: &mut Context<Self>) {
         if self.catalogo_ui.q == q {
             return;
         }
@@ -194,8 +196,8 @@ impl Casca {
             self.ler_playlist_do_link(link, cx);
             return;
         }
-        if crate::procurar_ui::e_playlist(link) {
-            self.recusar(crate::procurar_ui::aviso_de_playlist());
+        if crate::telas::procurar::e_playlist(link) {
+            self.recusar(crate::telas::procurar::aviso_de_playlist());
             return;
         }
         let link = core_meta::links::limpar(link);
@@ -237,7 +239,7 @@ impl Casca {
                 ),
                 true,
             ),
-            Ok(None) => self.recusar(crate::procurar_ui::aviso_de_playlist()),
+            Ok(None) => self.recusar(crate::telas::procurar::aviso_de_playlist()),
             Ok(Some((l, Some(n)))) => {
                 let youtube = core_meta::youtube::e_playlist(&link);
                 self.abrir_dialogo_simples(crate::listas::Dialogo::PlaylistGrande {

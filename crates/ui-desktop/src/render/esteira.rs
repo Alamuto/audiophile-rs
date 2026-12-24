@@ -57,7 +57,7 @@ fn qualidade(c: &Candidato) -> String {
 }
 
 impl Casca {
-    pub(super) fn tela_esteira(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_esteira(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         self.esteira_ao_mostrar(cx);
         let c = self.motor.config();
         let c = &c.esteira;

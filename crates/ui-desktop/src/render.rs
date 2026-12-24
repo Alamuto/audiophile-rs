@@ -1,71 +1,63 @@
 //! O desenho da casca. Tudo que se mexe anda por molas (design system, seção 5); cores e medidas vêm
 //! dos tokens.
 
-use std::sync::Arc;
-use std::time::Instant;
+pub(crate) use std::sync::Arc;
+pub(crate) use std::time::Instant;
 
-use core_audio::fila::Repetir;
-use core_audio::player::Estado;
-use core_audio::saida::TipoAmostra;
-use core_model::trava::Trava as _;
-use gpui_kit::component::input::Input;
-use gpui_kit::component::tooltip::Tooltip;
-use gpui_kit::component::{Theme, TitleBar};
-use gpui_kit::prelude::*;
-use gpui_kit::{
+pub(crate) use core_audio::fila::Repetir;
+pub(crate) use core_audio::player::Estado;
+pub(crate) use core_audio::saida::TipoAmostra;
+pub(crate) use core_model::trava::Trava as _;
+pub(crate) use gpui_kit::component::input::Input;
+pub(crate) use gpui_kit::component::tooltip::Tooltip;
+pub(crate) use gpui_kit::component::{Theme, TitleBar};
+pub(crate) use gpui_kit::prelude::*;
+pub(crate) use gpui_kit::{
     AnyElement, BoxShadow, Context, Div, FontFeatures, FontWeight, Hsla, KeyDownEvent, MouseButton, MouseDownEvent,
     MouseMoveEvent, MouseUpEvent, ObjectFit, Pixels, Role, SharedString, Stateful, Toggled, Window, canvas, div, img,
     point, px, relative, svg,
 };
 
-use crate::acesso_ui::{alvo, revelar};
-use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
-use crate::assets::icone;
-use crate::cor::{self, Cor, com_alfa, hsla};
-use crate::tokens::{Degrau, Papeis, t};
+pub(crate) use crate::acesso_ui::{alvo, revelar};
+pub(crate) use crate::app::{Acao, Casca, ModoTema, Tela, tempo};
+pub(crate) use crate::assets::icone;
+pub(crate) use crate::cor::{self, Cor, com_alfa, hsla};
+pub(crate) use crate::tokens::{Degrau, Papeis, t};
 
-mod arrastar;
-mod atalhos;
-mod boas_vindas;
+pub(crate) mod arrastar;
+pub(crate) mod atalhos;
+pub(crate) mod boas_vindas;
 pub(crate) mod colecao;
 pub use colecao::COLUNAS;
-mod aparelhos;
-mod buscar;
-mod config;
-mod estatisticas;
-mod filtros_faixas;
-mod letras_massa;
-mod populares;
+pub(crate) mod aparelhos;
+pub(crate) mod buscar;
+pub(crate) mod config;
+pub(crate) mod filtros_faixas;
+pub(crate) mod letras_massa;
+pub(crate) mod populares;
 pub(crate) use filtros_faixas::AcaoFacetas;
 pub(crate) use letras_massa::AcaoLetras;
-mod esteira;
-mod feedback;
-mod guia;
-mod imagens;
-mod inicio;
+pub(crate) mod esteira;
+pub(crate) mod guia;
+pub(crate) mod inicio;
 pub(crate) mod lateral;
-mod mini;
-mod nomes;
-mod notificacoes;
-mod paginas;
+pub(crate) mod mini;
+pub(crate) mod notificacoes;
+pub(crate) mod paginas;
 pub(crate) mod playlists;
-mod plugins;
-mod topo;
+pub(crate) mod plugins;
+pub(crate) mod topo;
 pub use inicio::Prateleiras;
-mod catalogo;
-mod downloads;
-mod editor;
-mod procurar;
-mod repetidas;
-mod saidas;
-mod servicos;
-mod slsk;
-mod slsk_cfg;
-mod social;
-mod spotify;
-mod tocando;
-mod verificacoes;
-mod verificador;
+pub(crate) mod repetidas;
+pub(crate) mod saidas;
+pub(crate) mod servicos;
+pub(crate) mod slsk;
+pub(crate) mod slsk_cfg;
+pub(crate) mod social;
+pub(crate) mod spotify;
+pub(crate) mod tocando;
+pub(crate) mod verificacoes;
+pub(crate) mod verificador;
 pub(crate) mod visual;
 
 gpui_kit::actions!(audiophile, [PaletaAcima, PaletaAbaixo, PaletaFechar]);
@@ -86,7 +78,7 @@ pub(crate) fn altura_barra() -> f32 {
 }
 
 /// A faixa de cima (abas e botões da janela), com folga em volta dos alvos.
-fn altura_titulo() -> f32 {
+pub(crate) fn altura_titulo() -> f32 {
     f32::from(gpui_kit::component::TITLE_BAR_HEIGHT).max(alvo(0.0) + 2.0)
 }
 
@@ -101,37 +93,37 @@ pub struct V {
 }
 
 impl V {
-    fn h(c: Cor) -> Hsla {
+    pub(crate) fn h(c: Cor) -> Hsla {
         hsla(c)
     }
-    fn bg(&self) -> Hsla {
+    pub(crate) fn bg(&self) -> Hsla {
         hsla(self.p.bg)
     }
-    fn sup(&self) -> Hsla {
+    pub(crate) fn sup(&self) -> Hsla {
         hsla(self.p.surface)
     }
-    fn texto(&self) -> Hsla {
+    pub(crate) fn texto(&self) -> Hsla {
         hsla(self.p.text)
     }
-    fn fraco(&self) -> Hsla {
+    pub(crate) fn fraco(&self) -> Hsla {
         hsla(self.p.text_muted)
     }
-    fn tenue(&self) -> Hsla {
+    pub(crate) fn tenue(&self) -> Hsla {
         hsla(self.p.text_faint)
     }
-    fn borda(&self) -> Hsla {
+    pub(crate) fn borda(&self) -> Hsla {
         hsla(self.p.outline)
     }
-    fn ac(&self) -> Hsla {
+    pub(crate) fn ac(&self) -> Hsla {
         hsla(self.acento)
     }
-    fn ac_a(&self, a: f32) -> Hsla {
+    pub(crate) fn ac_a(&self, a: f32) -> Hsla {
         hsla(com_alfa(self.acento, a))
     }
 }
 
 /// Peso dos tokens no peso que existe: a Figtree vai embutida em 400, 500, 600 e 700.
-fn peso(w: f32) -> FontWeight {
+pub(crate) fn peso(w: f32) -> FontWeight {
     FontWeight(match w {
         w if w < 450.0 => 400.0,
         w if w < 550.0 => 500.0,
@@ -149,12 +141,12 @@ pub(crate) fn tipo(d: Div, g: Degrau) -> Div {
 /// Algum campo de texto tem o foco? Aí as teclas soltas, como Espaço, são texto, não atalho.
 /// Um campo de texto tem o foco (o contexto "Input" está no caminho do foco). Um botão com o foco do
 /// Tab não conta: as teclas do app continuam valendo, e Espaço ou Enter ficam com o botão.
-fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
+pub(crate) fn digitando_agora(me: &Casca, w: &Window, _cx: &gpui_kit::App) -> bool {
     w.focused(_cx).is_some_and(|f| f != me.foco) && w.context_stack().iter().any(|c| c.contains("Input"))
 }
 
 /// Um botão (não a raiz nem um campo) tem o foco, levado pelo Tab.
-fn botao_com_foco(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
+pub(crate) fn botao_com_foco(me: &Casca, w: &Window, cx: &gpui_kit::App) -> bool {
     w.focused(cx).is_some_and(|f| f != me.foco) && !digitando_agora(me, w, cx)
 }
 
@@ -177,7 +169,7 @@ pub(crate) fn pulso_lento() -> f32 {
     0.5 + 0.5 * (segundos_desde_inicio() * 2.2).sin()
 }
 
-fn ico(nome: &str, tamanho: f32, cor: Hsla) -> gpui_kit::Svg {
+pub(crate) fn ico(nome: &str, tamanho: f32, cor: Hsla) -> gpui_kit::Svg {
     svg().path(icone(nome)).size(px(tamanho)).flex_none().text_color(cor)
 }
 
@@ -204,7 +196,7 @@ pub(crate) fn suave(a: f32, b: f32, x: f32) -> f32 {
 }
 
 impl Casca {
-    fn v_quadro(&self) -> V {
+    pub(crate) fn v_quadro(&self) -> V {
         let p = self.papeis();
         let acento = self.acento();
         V {
@@ -220,7 +212,7 @@ impl Casca {
     }
 
     /// Os componentes do `gpui-component` (campo de texto, dica) seguem as nossas cores.
-    fn tema_dos_componentes(&self, v: &V, cx: &mut Context<Self>) {
+    pub(crate) fn tema_dos_componentes(&self, v: &V, cx: &mut Context<Self>) {
         let th = Theme::global_mut(cx);
         let c = &mut th.colors;
         c.background = v.sup();
@@ -252,7 +244,7 @@ impl Casca {
 
     /// Botão redondo com ícone: camada de hover 8%, pressão 14% e escala 0,92 (molas `snappy`).
     #[allow(clippy::too_many_arguments)]
-    fn botao_icone(
+    pub(crate) fn botao_icone(
         &mut self,
         id: &'static str,
         nome: &str,
@@ -318,7 +310,7 @@ impl Casca {
 
     /// R7.11: o botão direito sobre a capa ou o nome abre o menu curto da esteira (completar,
     /// discografia, versão melhor). No celular é o dedo segurado.
-    fn com_esteira(
+    pub(crate) fn com_esteira(
         d: Stateful<Div>,
         alvo: Option<crate::esteira_ui::AlvoEsteira>,
         cx: &mut Context<Self>,
@@ -338,7 +330,7 @@ impl Casca {
 
     /// Texto de célula que leva a algum lugar (artista, álbum). Só o texto é clicável (o resto da
     /// célula continua sendo a linha) e o clique não chega à linha (retorno R9, item 8).
-    pub(super) fn celula_link(
+    pub(crate) fn celula_link(
         &mut self,
         id: (&'static str, usize),
         s: String,
@@ -386,7 +378,7 @@ impl Casca {
         clippy::too_many_arguments,
         reason = "um botão do design system; os parâmetros são o próprio desenho"
     )]
-    fn botao(
+    pub(crate) fn botao(
         &mut self,
         id: &'static str,
         nome_icone: Option<&'static str>,
@@ -470,7 +462,7 @@ impl Casca {
 
     /// Um botão que não age agora: esmaecido, com o cursor de "não pode" e uma dica do porquê.
     /// Uma película por cima segura o clique e o hover do botão de baixo.
-    fn desligado(id: &'static str, b: impl IntoElement, dica: &'static str) -> Stateful<Div> {
+    pub(crate) fn desligado(id: &'static str, b: impl IntoElement, dica: &'static str) -> Stateful<Div> {
         div()
             .id(id)
             .relative()
@@ -488,7 +480,7 @@ impl Casca {
             .botao_a11y(dica)
     }
 
-    fn kbd(texto: &str, v: &V) -> Div {
+    pub(crate) fn kbd(texto: &str, v: &V) -> Div {
         tipo(div(), t().tipo.micro)
             .px(px(6.0))
             .h(px(20.0))
@@ -502,7 +494,7 @@ impl Casca {
             .child(texto.to_owned())
     }
 
-    fn capa(&self, hash: Option<&str>, lado: f32, raio: f32, v: &V) -> AnyElement {
+    pub(crate) fn capa(&self, hash: Option<&str>, lado: f32, raio: f32, v: &V) -> AnyElement {
         let base = div()
             .size(px(lado))
             .flex_none()
@@ -543,7 +535,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ telas
 
-    fn cabecalho(titulo: &str, sub: &str, v: &V) -> Div {
+    pub(crate) fn cabecalho(titulo: &str, sub: &str, v: &V) -> Div {
         div()
             .flex()
             .flex_col()
@@ -556,20 +548,20 @@ impl Casca {
 
     /// O cabeçalho ao lado de ações (numa linha com `flex_wrap`): o título encolhe e quebra linha até
     /// `layout.header-min`; abaixo disso as ações descem para baixo dele, em vez de serem cortadas.
-    fn cabecalho_flex(titulo: &str, sub: &str, v: &V) -> Div {
+    pub(crate) fn cabecalho_flex(titulo: &str, sub: &str, v: &V) -> Div {
         div()
             .flex_1()
             .min_w(px(t().medida("header-min")))
             .child(Self::cabecalho(titulo, sub, v))
     }
 
-    fn entrar(d: Div, i: usize, p: f32) -> Div {
+    pub(crate) fn entrar(d: Div, i: usize, p: f32) -> Div {
         // cascata de 30 ms, no máximo 8 itens; sobe 10 px enquanto aparece
         let e = suave(i.min(8) as f32 * 0.06, 0.55 + i.min(8) as f32 * 0.06, p);
         d.opacity(e).mt(px(10.0 * (1.0 - e)))
     }
 
-    fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
         self.pagina_baixa = altura < 520.0;
         match tl {
             Tela::Inicio => self.tela_inicio(p, v, largura, cx),
@@ -617,7 +609,7 @@ impl Casca {
 
     /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
     #[allow(clippy::too_many_arguments)]
-    fn publicar_prog(
+    pub(crate) fn publicar_prog(
         &mut self,
         ativo: bool,
         frac: f32,
@@ -659,7 +651,7 @@ impl Casca {
         }
     }
 
-    fn barra(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn barra(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         use crate::barra_ui::AcaoBarra;
         let tocando = self.inst.estado == Estado::Tocando;
         let dur = self.duracao();
@@ -1456,7 +1448,7 @@ impl Casca {
     }
 
     /// A letra flutuante (R7.3): um cartão sobre a barra, à direita, com a linha que toca e as vizinhas.
-    fn cartao_letra(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+    pub(crate) fn cartao_letra(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
         self.alvo("letra_flut", "snappy", if self.letra_flutuante { 1.0 } else { 0.0 });
         let a = self.v("letra_flut", 0.0);
         if a < 0.01 {
@@ -1550,7 +1542,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ paleta
 
-    fn paleta_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn paleta_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         let pv = self.v("paleta", 0.0);
         if pv <= 0.001 && !self.paleta_aberta {
             return None;
@@ -1784,7 +1776,7 @@ impl Casca {
         )
     }
 
-    fn aviso_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn aviso_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         // um erro se relata dali mesmo, com o texto já no formulário
         let relatar = self
             .aviso
@@ -1808,7 +1800,7 @@ impl Casca {
                         cx.notify();
                     }))
                     .on_click(cx.listener(move |me, _, w, cx| {
-                        let a = crate::feedback_ui::AcaoFeedback::Relatar(e.clone());
+                        let a = crate::telas::feedback::AcaoFeedback::Relatar(e.clone());
                         me.executar(&Acao::Feedback(a), w, cx);
                     }))
             });
@@ -1899,7 +1891,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ demo (medida dos quadros)
 
-    fn passo_demo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn passo_demo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some((inicio, passo)) = self.demo else { return };
         let s = inicio.elapsed().as_secs_f32();
         // (segundo, ação). A grade de álbuns rola em saltos para medir a virtualização e o cache de capas.
@@ -2011,7 +2003,7 @@ pub(crate) fn fracao_ajuste(
     }
 }
 
-fn fracao(b: &gpui_kit::Bounds<gpui_kit::Pixels>, x: gpui_kit::Pixels) -> f32 {
+pub(crate) fn fracao(b: &gpui_kit::Bounds<gpui_kit::Pixels>, x: gpui_kit::Pixels) -> f32 {
     let w = f32::from(b.size.width).max(1.0);
     ((f32::from(x) - f32::from(b.origin.x)) / w).clamp(0.0, 1.0)
 }
@@ -2027,7 +2019,7 @@ pub fn medir(q: &[f32]) -> Option<(usize, f32, f32, f32)> {
     Some((v.len(), p(0.5), p(0.99), *v.last().unwrap()))
 }
 
-fn artistas(s: &str) -> String {
+pub(crate) fn artistas(s: &str) -> String {
     let v = core_library::delimitado::de_delimitado(s);
     if v.is_empty() {
         tr!("Artista desconhecido").into()
@@ -2041,7 +2033,7 @@ pub(crate) fn formatar_num(n: u64) -> String {
     i18n::milhar(n)
 }
 
-fn chrono_hora() -> u32 {
+pub(crate) fn chrono_hora() -> u32 {
     // hora local sem dependência: o Windows dá o fuso pela API de tempo do sistema
     #[cfg(windows)]
     {
@@ -2813,7 +2805,7 @@ impl Casca {
             .clamp(LATERAL_MIN, LATERAL_MAX)
     }
 
-    fn soltar_arrasto(&mut self, cx: &mut Context<Self>) {
+    pub(crate) fn soltar_arrasto(&mut self, cx: &mut Context<Self>) {
         if self.arrastando_lateral.take().is_some() {
             self.salvar();
         }
@@ -2957,7 +2949,7 @@ pub(crate) fn separar_atalho(r: &str) -> (String, Option<String>) {
 }
 
 /// R7.13: as peças com nome na ordem do layout; as que não estão na lista ficam de fora.
-fn ordenar_pecas(ordem: &[&'static str], mut pecas: Vec<(&str, AnyElement)>) -> Vec<AnyElement> {
+pub(crate) fn ordenar_pecas(ordem: &[&'static str], mut pecas: Vec<(&str, AnyElement)>) -> Vec<AnyElement> {
     let mut out = Vec::with_capacity(ordem.len());
     for nome in ordem {
         if let Some(i) = pecas.iter().position(|(n, _)| n == nome) {
@@ -2969,7 +2961,7 @@ fn ordenar_pecas(ordem: &[&'static str], mut pecas: Vec<(&str, AnyElement)>) -> 
 
 /// R7.14: `AUDIOPHILE_QUADROS=1` escreve, a cada 5 s, quantos quadros a janela desenhou e quantos
 /// pediram o seguinte (diagnóstico de CPU parado; não custa nada desligado).
-fn contar_quadro(animando: bool) {
+pub(crate) fn contar_quadro(animando: bool) {
     use std::sync::atomic::{AtomicU32, Ordering};
     use std::sync::{LazyLock, Mutex};
     static LIGADO: LazyLock<bool> = LazyLock::new(|| std::env::var_os("AUDIOPHILE_QUADROS").is_some());
@@ -2996,7 +2988,7 @@ fn contar_quadro(animando: bool) {
 }
 
 /// Retorno R9, item 21: a largura das laterais da barra (controles e ações), crescendo com a janela.
-fn lado_barra(largura: f32) -> f32 {
+pub(crate) fn lado_barra(largura: f32) -> f32 {
     if largura < 980.0 {
         260.0
     } else {
@@ -3004,8 +2996,8 @@ fn lado_barra(largura: f32) -> f32 {
     }
 }
 
-const LATERAL_MIN: f32 = 200.0;
-const LATERAL_MAX: f32 = 520.0;
+pub(crate) const LATERAL_MIN: f32 = 200.0;
+pub(crate) const LATERAL_MAX: f32 = 520.0;
 
 #[cfg(test)]
 mod testes_a11y {

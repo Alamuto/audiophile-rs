@@ -16,7 +16,7 @@ struct Achados {
 }
 
 impl Casca {
-    pub(super) fn tela_buscar(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_buscar(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let util = (largura - 72.0 - 16.0).max(320.0);
         let q = self.busca.read(cx).value().trim().to_string();
         let Some(c) = self.colecao.clone() else {
@@ -605,7 +605,7 @@ impl Casca {
                 ("bus_pedir_a", tr!("Pedir o álbum"), false),
             ]
             .map(|(id, rotulo, faixa)| {
-                let acao = Acao::Catalogo(crate::catalogo_ui::AcaoCatalogo::Trazer(q.to_owned(), faixa));
+                let acao = Acao::Catalogo(crate::telas::catalogo::AcaoCatalogo::Trazer(q.to_owned(), faixa));
                 self.botao_dialogo(id, rotulo, super::playlists::Estilo::Secundario, v, cx, acao)
             })
         });
@@ -694,7 +694,7 @@ impl Casca {
     }
 
     /// A aba Descobrir (R7.2; o feed de prévias chega na R7.5).
-    pub(super) fn tela_descobrir(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_descobrir(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
         use crate::descobrir_ui::{AcaoDescobrir as D, PREVIA};
         let generos = self.descobrir.generos.clone();
         let atual_g = self.descobrir.genero.clone();
@@ -1101,7 +1101,7 @@ impl Casca {
 
 /// O cartão de gênero (dicionário: o formato diz o tipo): o gradiente do gênero, o nome no alto e a
 /// etiqueta inclinada no canto de baixo, que é o sinal de "gênero" em todo o app.
-pub(super) fn cartao_categoria(nome: &str, sub: Option<&str>, icone: &'static str, largura: f32, h: f32) -> Div {
+pub(crate) fn cartao_categoria(nome: &str, sub: Option<&str>, icone: &'static str, largura: f32, h: f32) -> Div {
     let fundo = cor_do_nome_girada(nome, 0.52, 0.12, 40.0);
     let topo = cor_do_nome(nome, 0.64, 0.13);
     let texto = cor::sobre(fundo);

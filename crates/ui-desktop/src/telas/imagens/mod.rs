@@ -1,6 +1,8 @@
 //! "Trocar capa" e "Trocar foto": as imagens que as músicas já trazem, as da internet e a de um arquivo. A escolha
 //! fica no app (os arquivos de música não mudam) e nunca é trocada sozinha.
 
+pub(crate) mod desenho;
+
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -260,7 +262,7 @@ impl Casca {
     }
 
     /// Uma imagem da pessoa entra na lista, já marcada.
-    pub fn imagens_soltar(&mut self, p: &Path) {
+    fn imagens_soltar(&mut self, p: &Path) {
         let Some(o) = self.motor.opcao_de_arquivo(p) else {
             self.recusar(tr!("Use uma imagem JPEG ou PNG de até 20 MB"));
             return;

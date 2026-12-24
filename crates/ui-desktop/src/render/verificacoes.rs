@@ -75,7 +75,7 @@ impl Casca {
             }))
     }
 
-    pub(super) fn tela_verificacoes(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_verificacoes(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         if self.verificacoes_ui.estado.is_none() {
             self.verificacoes_reler();
         }

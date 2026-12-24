@@ -14,7 +14,7 @@ use crate::listas::AcaoLista;
 use crate::saidas_ui::AcaoSaida;
 
 /// Quantas saídas cabem na tela.
-pub(super) const MAX: usize = 4;
+pub(crate) const MAX: usize = 4;
 const ALTURA_ITEM: f32 = 48.0;
 
 /// Os ids de um elemento em cada saída.
@@ -48,7 +48,7 @@ fn gb(b: u64) -> String {
 
 impl Casca {
     /// As linhas da caixa "Saídas extras".
-    pub(super) fn linhas_saidas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+    pub(crate) fn linhas_saidas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let cfg = self.motor.config();
         let cfg = &cfg.esteira;
         let sits = self
@@ -372,7 +372,7 @@ impl Casca {
     }
 
     /// A prévia: quantas, quanto espaço, e a lista para conferir. É a única pergunta do trabalho.
-    pub(super) fn dialogo_saida(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_saida(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let Some(p) = &self.saidas_ui.previa else { return div() };
         let refazer = p.tipo == Tipo::Refazer;
         let (mut titulo, mut resumo, mut notas) = (String::new(), String::new(), Vec::<(bool, String)>::new());

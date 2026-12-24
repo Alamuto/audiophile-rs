@@ -38,7 +38,7 @@ impl Render for ArrastoFaixas {
 
 impl Casca {
     /// Deixa o elemento arrastável levando estas faixas.
-    pub(super) fn arrastavel(&self, el: Stateful<Div>, caminhos: Vec<String>, rotulo: String, v: &V) -> Stateful<Div> {
+    pub(crate) fn arrastavel(&self, el: Stateful<Div>, caminhos: Vec<String>, rotulo: String, v: &V) -> Stateful<Div> {
         if caminhos.is_empty() {
             return el;
         }
@@ -56,7 +56,7 @@ impl Casca {
     }
 
     /// O painel de soltar, à direita, enquanto há faixas na mão.
-    pub(super) fn painel_soltar(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn painel_soltar(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         if !cx.has_active_drag() {
             self.arrasto_faixas.set(false);
         }

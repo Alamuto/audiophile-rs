@@ -2,12 +2,12 @@
 
 use engine::salvos::{Album, Artista};
 
-use super::playlists::Estilo;
-use super::plugins::etiqueta;
-use super::*;
-use crate::catalogo_ui::{AcaoCatalogo, acao as a};
+use crate::render::playlists::Estilo;
+use crate::render::plugins::etiqueta;
+use crate::render::*;
+use crate::telas::catalogo::{AcaoCatalogo, acao as a};
 
-pub(super) fn quadrado(icone: &'static str, redondo: bool, v: &V) -> Div {
+pub(crate) fn quadrado(icone: &'static str, redondo: bool, v: &V) -> Div {
     let d = div()
         .size(px(44.0))
         .flex_none()
@@ -52,7 +52,7 @@ impl Lista {
 
 impl Casca {
     /// Uma linha de catálogo, que acende sob o cursor.
-    pub(super) fn linha_de_fora(&mut self, id: (&'static str, usize), v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn linha_de_fora(&mut self, id: (&'static str, usize), v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let hk = format!("h_{}{}", id.0, id.1);
         let h = self.v(&hk, 0.0);
         div()
@@ -72,7 +72,7 @@ impl Casca {
             }))
     }
 
-    pub(super) fn textos_catalogo(titulo: &str, sub: &str, v: &V) -> Div {
+    pub(crate) fn textos_catalogo(titulo: &str, sub: &str, v: &V) -> Div {
         div()
             .flex_1()
             .min_w_0()
@@ -213,7 +213,7 @@ impl Casca {
     }
 
     /// A aba Catálogo.
-    pub(super) fn aba_catalogo(&mut self, q: &str, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn aba_catalogo(&mut self, q: &str, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Div {
         self.catalogo_procurar(q, cx);
         let achados = match self.catalogo_ui.achados.clone() {
             None => {
@@ -276,7 +276,7 @@ impl Casca {
     }
 
     /// O que a pessoa guardou, na busca vazia. `None`: nada ainda.
-    pub(super) fn guardados(&mut self, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    pub(crate) fn guardados(&mut self, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Option<Div> {
         let s = self.salvos();
         if s.artistas.is_empty() && s.albuns.is_empty() && s.novidades.is_empty() {
             return None;
@@ -306,7 +306,7 @@ impl Casca {
     }
 
     /// Colaram um link na busca.
-    pub(super) fn buscar_link(&mut self, link: &str, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn buscar_link(&mut self, link: &str, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let faixa = core_meta::links::e_de_faixa(link);
         let botao = self.botao_dialogo(
             "bus_link",

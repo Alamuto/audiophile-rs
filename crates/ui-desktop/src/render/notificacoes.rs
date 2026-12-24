@@ -21,7 +21,7 @@ fn cor_do_tom(t_: Tom) -> Cor {
 }
 
 impl Casca {
-    pub(super) fn tela_notificacoes(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_notificacoes(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let vazia = self.notificacoes.no_filtro().next().is_none();
         let andando = self.esteira.contagem(Filtro::Andando);
         let mut botoes = div().flex().flex_wrap().gap(px(8.0));

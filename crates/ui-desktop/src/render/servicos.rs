@@ -13,7 +13,7 @@ fn s(a: AcaoServico) -> Acao {
 }
 
 type Resumo = (u64, usize, usize);
-pub(super) type LinhasServicos = (Vec<Stateful<Div>>, Vec<Stateful<Div>>, Vec<Stateful<Div>>);
+pub(crate) type LinhasServicos = (Vec<Stateful<Div>>, Vec<Stateful<Div>>, Vec<Stateful<Div>>);
 
 /// Números dos downloads, relidos no máximo a cada 2 s (a tela pede a cada quadro).
 fn resumo_fundo(motor: &engine::Motor) -> Resumo {
@@ -49,7 +49,7 @@ enum Tom {
 
 impl Casca {
     /// Interruptor liga/desliga com o botão deslizando em mola.
-    pub(super) fn chave_liga(&mut self, id: &str, ligado: bool, habilitado: bool, v: &V) -> Div {
+    pub(crate) fn chave_liga(&mut self, id: &str, ligado: bool, habilitado: bool, v: &V) -> Div {
         let chave = format!("sw_{id}");
         let alvo = if ligado { 1.0 } else { 0.0 };
         if !self.molas.contains_key(&chave) {
@@ -234,7 +234,7 @@ impl Casca {
 
     /// As linhas do painel de serviços: (contas, em segundo plano, Windows). O diálogo e a tela de
     /// configurações usam as mesmas.
-    pub(super) fn linhas_servicos(&mut self, v: &V, cx: &mut Context<Self>) -> LinhasServicos {
+    pub(crate) fn linhas_servicos(&mut self, v: &V, cx: &mut Context<Self>) -> LinhasServicos {
         let c = self.motor.config();
         let painel = self.motor.painel();
         let cred = self.motor.credenciais();
@@ -543,7 +543,7 @@ impl Casca {
         )
     }
 
-    pub(super) fn dialogo_servicos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_servicos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let (contas, fundo, windows) = self.linhas_servicos(v, cx);
         let lista = div()
             .id("servicos_lista")
@@ -605,7 +605,7 @@ impl Casca {
 
     /// Passos numerados de um diálogo de conta.
     #[allow(clippy::type_complexity)]
-    pub(super) fn passos(
+    pub(crate) fn passos(
         &mut self,
         passos: &[(&str, Option<(&'static str, &str, String)>)],
         v: &V,
@@ -678,7 +678,7 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)))
     }
 
-    pub(super) fn rotulo_campo(texto: &str, v: &V) -> Div {
+    pub(crate) fn rotulo_campo(texto: &str, v: &V) -> Div {
         tipo(div(), t().tipo.caption)
             .mt(px(12.0))
             .mb(px(4.0))
@@ -686,7 +686,7 @@ impl Casca {
             .child(texto.to_owned())
     }
 
-    pub(super) fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
         let voltar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Voltar"),
@@ -713,7 +713,7 @@ impl Casca {
             .child(ok)
     }
 
-    pub(super) fn cabeca_conta(icone: &str, titulo: &str, sub: &str, v: &V) -> Div {
+    pub(crate) fn cabeca_conta(icone: &str, titulo: &str, sub: &str, v: &V) -> Div {
         div()
             .flex()
             .items_center()
@@ -745,7 +745,7 @@ impl Casca {
             )
     }
 
-    pub(super) fn campo_servico(&mut self, i: usize, v: &V) -> Div {
+    pub(crate) fn campo_servico(&mut self, i: usize, v: &V) -> Div {
         match self.campos_servico.get(i).cloned() {
             Some(e) => {
                 let secreto = matches!(
@@ -758,7 +758,7 @@ impl Casca {
         }
     }
 
-    pub(super) fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
+    pub(crate) fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
         let e = self.listas.erro_dialogo.clone()?;
         // mensagens de andamento ("Falando com…") não são erro
         if e.ends_with('…') {
@@ -778,14 +778,14 @@ impl Casca {
     }
 
     /// Ícone de carregando, girando.
-    pub(super) fn girando(tamanho: f32, v: &V) -> gpui_kit::Svg {
+    pub(crate) fn girando(tamanho: f32, v: &V) -> gpui_kit::Svg {
         let t0 = crate::render::segundos_desde_inicio();
         ico("loader-circle", tamanho, v.ac()).with_transformation(gpui_kit::Transformation::rotate(gpui_kit::radians(
             t0 * std::f32::consts::TAU * 0.9,
         )))
     }
 
-    pub(super) fn dialogo_lastfm(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_lastfm(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let passos = self.passos(
             &[
                 (
@@ -826,7 +826,7 @@ impl Casca {
             .child(rodape)
     }
 
-    pub(super) fn dialogo_lastfm_espera(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_lastfm_espera(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let reabrir = self.botao_dialogo(
             "dlg_reabrir",
             tr!("Abrir a página de novo"),
@@ -869,7 +869,7 @@ impl Casca {
             .child(div().mt(px(22.0)).flex().flex_wrap().gap(px(10.0)).child(voltar).child(reabrir))
     }
 
-    pub(super) fn dialogo_listenbrainz(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_listenbrainz(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let passos = self.passos(
             &[
                 (
@@ -899,7 +899,7 @@ impl Casca {
             .child(rodape)
     }
 
-    pub(super) fn dialogo_discord(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_discord(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let passos = self.passos(
             &[
                 (

@@ -72,7 +72,7 @@ fn validade(vence: i64) -> String {
 }
 
 impl Casca {
-    pub(super) fn tela_aparelhos(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_aparelhos(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         if !self.aparelhos.demo {
             self.aparelhos_ao_mostrar(cx);
         }
@@ -829,7 +829,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogo da escolha
 
-    pub(super) fn dialogo_escolha(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_escolha(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_ref() else {
             return div();
         };

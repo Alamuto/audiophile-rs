@@ -4,15 +4,15 @@ use std::rc::Rc;
 
 use engine::estatisticas::Periodo;
 
-use super::colecao::{VAO, plural};
-use super::*;
-use crate::estatisticas_ui::{AcaoEstatisticas, Destino, Linha};
+use crate::render::colecao::{VAO, plural};
+use crate::render::*;
+use crate::telas::estatisticas::{AcaoEstatisticas, Destino, Linha};
 
 /// Altura das colunas dos gráficos.
 const COLUNA: f32 = 120.0;
 
 impl Casca {
-    pub(super) fn tela_estatisticas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_estatisticas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         self.estatisticas_reler(cx);
         let util = (largura - 72.0).max(320.0);
         let opcoes = [

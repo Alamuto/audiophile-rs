@@ -2,6 +2,8 @@
 //!
 //! Aqui não há nome de serviço nem de plugin: tudo vem da ficha de cada um, e só as regras dizem o que pode.
 
+pub(crate) mod desenho;
+
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -118,7 +120,7 @@ pub fn acao(a: AcaoProcurar) -> Acao {
 
 impl Casca {
     /// A faixa das abas Letras e Dados: a escolhida no menu ou a que toca.
-    pub fn procurar_alvo(&self) -> Option<Alvo> {
+    fn procurar_alvo(&self) -> Option<Alvo> {
         self.procurar.alvo.clone().or_else(|| {
             self.atual.as_ref().map(|a| Alvo {
                 caminho: a.caminho.clone(),
@@ -174,7 +176,7 @@ impl Casca {
     }
 
     /// A aba Plugins da Busca: procura `q` quando a pessoa para de digitar. Chamado ao desenhar.
-    pub fn procurar_na_busca(&mut self, q: &str, cx: &mut Context<Self>) {
+    fn procurar_na_busca(&mut self, q: &str, cx: &mut Context<Self>) {
         if self.procurar.q == q && self.procurar.aba == Tipo::Baixar {
             return;
         }
@@ -274,7 +276,7 @@ impl Casca {
     }
 }
 
-pub fn tem_tempo(letra: &str) -> bool {
+fn tem_tempo(letra: &str) -> bool {
     core_meta::letras::interpretar(letra).is_some_and(|x| x.sincronizada())
 }
 
@@ -296,7 +298,7 @@ pub fn aviso_de_playlist() -> &'static str {
 }
 
 /// Só as palavras, uma linha por verso.
-pub fn texto_limpo(l: &Letra) -> String {
+fn texto_limpo(l: &Letra) -> String {
     match l {
         Letra::Sincronizada(v) => v.iter().map(|x| x.texto.as_str()).collect::<Vec<_>>().join("\n"),
         Letra::Simples(v) => v.join("\n"),

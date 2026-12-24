@@ -15,11 +15,11 @@ fn cf(a: AcaoCfg) -> Acao {
 }
 
 /// Linhas que entram nos blocos que já existiam.
-pub(super) struct ExtrasSlsk {
-    pub(super) conta: Vec<Linha>,
-    pub(super) compartilhamento: Vec<Linha>,
-    pub(super) downloads: Vec<Linha>,
-    pub(super) envios: Vec<Linha>,
+pub(crate) struct ExtrasSlsk {
+    pub(crate) conta: Vec<Linha>,
+    pub(crate) compartilhamento: Vec<Linha>,
+    pub(crate) downloads: Vec<Linha>,
+    pub(crate) envios: Vec<Linha>,
 }
 
 impl Casca {
@@ -132,7 +132,7 @@ impl Casca {
         }
     }
 
-    pub(super) fn extras_slsk(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> ExtrasSlsk {
+    pub(crate) fn extras_slsk(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> ExtrasSlsk {
         let t_ = &c.transferencias;
 
         // conta: ausente
@@ -408,7 +408,7 @@ impl Casca {
     }
 
     /// Os blocos novos, depois de Envios.
-    pub(super) fn blocos_slsk_extra(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+    pub(crate) fn blocos_slsk_extra(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         vec![
             Bloco {
                 titulo: tr!("Perfil"),

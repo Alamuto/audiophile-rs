@@ -386,27 +386,27 @@ pub enum Acao {
     /// R7.8: os cabeçalhos dos blocos da fila
     Fila(crate::fila_ui::AcaoFila),
     /// relatos ao desenvolvedor
-    Feedback(crate::feedback_ui::AcaoFeedback),
+    Feedback(crate::telas::feedback::AcaoFeedback),
     Spotify(crate::spotify_ui::AcaoSpotify),
     Plugins(crate::plugins_ui::AcaoPlugins),
     Verificador(crate::verificador_ui::AcaoVerificador),
-    Procurar(crate::procurar_ui::AcaoProcurar),
-    Editor(crate::editor_ui::AcaoEditor),
-    Downloads(crate::downloads_ui::AcaoDownloads),
-    Nomes(crate::nomes_ui::AcaoNomes),
+    Procurar(crate::telas::procurar::AcaoProcurar),
+    Editor(crate::telas::editor::AcaoEditor),
+    Downloads(crate::telas::downloads::AcaoDownloads),
+    Nomes(crate::telas::nomes::AcaoNomes),
     /// trocar a capa de um álbum ou a foto de um artista
-    Imagens(crate::imagens_ui::AcaoImagens),
+    Imagens(crate::telas::imagens::AcaoImagens),
     Repetidas(crate::repetidas_ui::AcaoRepetidas),
     Verificacoes(crate::verificacoes_ui::AcaoVerif),
     Saidas(crate::saidas_ui::AcaoSaida),
     /// O sino.
     Notificacoes(crate::notificacoes_ui::AcaoNotif),
-    Catalogo(crate::catalogo_ui::AcaoCatalogo),
+    Catalogo(crate::telas::catalogo::AcaoCatalogo),
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
     LetraMelhor(String),
     LetraNoArquivo(String),
-    Estatisticas(crate::estatisticas_ui::AcaoEstatisticas),
+    Estatisticas(crate::telas::estatisticas::AcaoEstatisticas),
     Guia(crate::guia_ui::AcaoGuia),
 }
 
@@ -522,21 +522,21 @@ pub struct Aviso {
 }
 
 pub struct Casca {
-    pub feedback: crate::feedback_ui::FeedbackUi,
+    pub feedback: crate::telas::feedback::FeedbackUi,
     pub spotify: crate::spotify_ui::SpotifyUi,
     pub plugins: crate::plugins_ui::PluginsUi,
     pub verificador: crate::verificador_ui::VerificadorUi,
-    pub procurar: crate::procurar_ui::ProcurarUi,
-    pub editor: Option<crate::editor_ui::EditorTags>,
-    pub imagens: Option<crate::imagens_ui::EditorImagens>,
-    pub downloads_ui: crate::downloads_ui::DownloadsUi,
-    pub nomes_ui: crate::nomes_ui::NomesUi,
+    pub procurar: crate::telas::procurar::ProcurarUi,
+    pub editor: Option<crate::telas::editor::EditorTags>,
+    pub imagens: Option<crate::telas::imagens::EditorImagens>,
+    pub downloads_ui: crate::telas::downloads::DownloadsUi,
+    pub nomes_ui: crate::telas::nomes::NomesUi,
     pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
     pub verificacoes_ui: crate::verificacoes_ui::VerificacoesUi,
     pub notificacoes: crate::notificacoes_ui::Central,
     pub saidas_ui: crate::saidas_ui::SaidasUi,
-    pub catalogo_ui: crate::catalogo_ui::CatalogoUi,
-    pub estatisticas: crate::estatisticas_ui::EstatisticasUi,
+    pub catalogo_ui: crate::telas::catalogo::CatalogoUi,
+    pub estatisticas: crate::telas::estatisticas::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
     pub foco: FocusHandle,
     /// O título "Sua biblioteca" da lateral (um botão que leva ao Início, alcançável pelo Tab).
@@ -1018,10 +1018,10 @@ impl Casca {
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar")));
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
-        let procurar = crate::procurar_ui::ProcurarUi::novo(window, cx);
+        let procurar = crate::telas::procurar::ProcurarUi::novo(window, cx);
         let esteira = crate::esteira_ui::EsteiraUi::novo();
         let guia = crate::guia_ui::GuiaUi::novo(&motor);
-        let feedback = crate::feedback_ui::FeedbackUi::novo(&motor.correio(), window, cx);
+        let feedback = crate::telas::feedback::FeedbackUi::novo(&motor.correio(), window, cx);
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
         let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
@@ -1927,7 +1927,7 @@ impl Casca {
             Acao::Saidas(a) => self.executar_saidas(a, window, cx),
             Acao::Notificacoes(a) => self.executar_notificacoes(a, window, cx),
             Acao::Catalogo(a) => {
-                if matches!(a, crate::catalogo_ui::AcaoCatalogo::PedirPlaylist(_)) {
+                if matches!(a, crate::telas::catalogo::AcaoCatalogo::PedirPlaylist(_)) {
                     self.fechar_dialogo(window, cx);
                 }
                 self.executar_catalogo(a, cx)
@@ -1940,12 +1940,12 @@ impl Casca {
             Acao::Imagens(a) => self.executar_imagens(a, cx),
             Acao::Editor(a) => self.executar_editor(a, window, cx),
             Acao::Verificador(a) => self.executar_verificador(a, window, cx),
-            Acao::Procurar(crate::procurar_ui::AcaoProcurar::Instalar) => {
+            Acao::Procurar(crate::telas::procurar::AcaoProcurar::Instalar) => {
                 self.ir_pela_aba(Tela::Config, window, cx);
                 self.secao_config = crate::config_ui::Secao::Plugins;
             }
             Acao::Procurar(a) => {
-                use crate::procurar_ui::AcaoProcurar::{Letras, OndeMais};
+                use crate::telas::procurar::AcaoProcurar::{Letras, OndeMais};
                 if matches!(a, Letras(_) | OndeMais(_)) {
                     self.fechar_menu();
                     self.ir_pela_aba(Tela::Plugins, window, cx);

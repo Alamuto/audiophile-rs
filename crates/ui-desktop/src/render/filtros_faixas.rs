@@ -161,7 +161,7 @@ impl Casca {
     }
 
     /// As pílulas dos filtros, com "Limpar filtros" quando há algum ligado.
-    pub(super) fn pilulas_facetas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn pilulas_facetas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let f = self.facetas.clone();
         let campos: [(Campo, &'static str, &'static str, Option<String>); 5] = [
             (Campo::Artista, "faixas_f_artista", tr!("Artista"), f.artista.clone()),

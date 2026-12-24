@@ -64,7 +64,7 @@ impl Casca {
                 .is_some_and(|t| t.elapsed() < Duration::from_millis(450))
     }
 
-    pub(super) fn tela_comunidade(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_comunidade(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let cfg = self.motor.config();
         let cfg = &cfg.soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();

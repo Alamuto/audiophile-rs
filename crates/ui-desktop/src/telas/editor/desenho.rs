@@ -4,10 +4,10 @@ use std::sync::atomic::Ordering;
 
 use core_pipeline::metadados::editor::Campo;
 
-use super::playlists::Estilo;
-use super::*;
-use crate::editor_ui::{AcaoEditor, nome_do_campo};
 use crate::listas::AcaoLista;
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::editor::{AcaoEditor, nome_do_campo};
 
 const CAPA: f32 = 176.0;
 
@@ -16,7 +16,7 @@ fn a(x: AcaoEditor) -> Acao {
 }
 
 impl Casca {
-    pub(super) fn dialogo_editar(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_editar(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let Some(e) = self.editor.as_ref() else { return div() };
         let (n, lendo) = (e.caminhos.len(), e.lendo);
         let feitos = e.feitos.as_ref().map(|f| f.load(Ordering::Relaxed));

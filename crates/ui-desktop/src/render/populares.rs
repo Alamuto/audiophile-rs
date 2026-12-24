@@ -10,7 +10,7 @@ use crate::populares_ui::{self, ItemPopular};
 
 impl Casca {
     /// A seção, ou `None` quando não há nada a mostrar (nem popularidade nem faixa tocada).
-    pub(super) fn secao_mais_tocadas(
+    pub(crate) fn secao_mais_tocadas(
         &mut self,
         nome: &str,
         faixas: &[usize],

@@ -8,7 +8,7 @@ use crate::listas::ItemSuspenso;
 const ALTURA_ABA: f32 = 30.0;
 
 impl Casca {
-    pub(super) fn barra_topo(&mut self, v: &V, window: &mut Window, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn barra_topo(&mut self, v: &V, window: &mut Window, cx: &mut Context<Self>) -> Div {
         let pode_voltar = !self.abas.atual().atras.is_empty() || self.detalhe.is_some();
         let voltar = {
             let h = self.v("h_topo_voltar", 0.0);

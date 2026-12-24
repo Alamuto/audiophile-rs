@@ -54,7 +54,7 @@ impl Casca {
 
     /// O visualizador pequeno ao lado do título: um clique troca o estilo. A caixa é da casca; as barras
     /// são pintadas por cima pela ilha (`ilhas::Visualizador`).
-    pub(super) fn visualizador(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn visualizador(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
         let cfg = self.motor.config();
         let tocando = self.inst.estado == core_audio::player::Estado::Tocando;
         // na pausa ele se recolhe (e devolve o espaço ao título); ao tocar, abre de novo
@@ -134,7 +134,7 @@ impl Casca {
     }
 
     /// Pede o próximo quadro da barra quando a onda está mexendo (o visualizador anda sozinho, R8.9).
-    pub(super) fn tique_da_barra(&mut self, tocando: bool, cx: &mut Context<Self>) {
+    pub(crate) fn tique_da_barra(&mut self, tocando: bool, cx: &mut Context<Self>) {
         let cfg = self.motor.config();
         if cfg.interface.barra_onda && tocando && !self.reduzido {
             self.agendar_tique(Duration::from_millis(33), cx);

@@ -10,16 +10,16 @@ fn c(a: AcaoConfig) -> Acao {
 }
 
 /// Uma opção da tela: título e explicação (a busca procura nos dois) e o elemento desenhado.
-pub(super) struct Linha {
-    pub(super) titulo: String,
-    pub(super) sub: String,
-    pub(super) el: AnyElement,
+pub(crate) struct Linha {
+    pub(crate) titulo: String,
+    pub(crate) sub: String,
+    pub(crate) el: AnyElement,
 }
 
 /// Um cartão de opções.
-pub(super) struct Bloco {
-    pub(super) titulo: &'static str,
-    pub(super) linhas: Vec<Linha>,
+pub(crate) struct Bloco {
+    pub(crate) titulo: &'static str,
+    pub(crate) linhas: Vec<Linha>,
 }
 
 const ALTURA_NAV: f32 = 40.0;
@@ -29,7 +29,7 @@ fn passo_nav() -> f32 {
 }
 
 impl Casca {
-    pub(super) fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         if self.rolar_config_fim > 0 {
             self.rolar_config_fim -= 1;
             let max = self.config_rolagem.max_offset().y;
@@ -315,7 +315,7 @@ impl Casca {
 
     /// Linha genérica: ícone, título, explicação e um controle à direita. Com `acao`, a linha toda clica.
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn linha_cfg(
+    pub(crate) fn linha_cfg(
         &mut self,
         id: &'static str,
         icone: &'static str,
@@ -875,7 +875,7 @@ impl Casca {
     }
 
     /// Segmentos de qualidade do formato (`V2 V0 256k 320k`...); sem opções (FLAC), um texto "sem perdas".
-    pub(super) fn seg_qualidade(
+    pub(crate) fn seg_qualidade(
         &mut self,
         id: &'static str,
         formato: &str,
@@ -915,7 +915,7 @@ impl Casca {
         clippy::too_many_arguments,
         reason = "uma peça do design system; os parâmetros são o desenho"
     )]
-    pub(super) fn segmentos(
+    pub(crate) fn segmentos(
         &mut self,
         id: &'static str,
         opcoes: &[(&'static str, &'static str)],
@@ -931,7 +931,7 @@ impl Casca {
 
     /// A largura de cada opção. A pedida é o mínimo: um nome mais longo (outro idioma) alarga todas por igual, em
     /// vez de ser cortado; a estimativa é a do degrau `callout` (~0,56 em por letra).
-    pub(super) fn largura_segmento<S: AsRef<str>>(opcoes: &[(&'static str, S)], minima: f32) -> f32 {
+    pub(crate) fn largura_segmento<S: AsRef<str>>(opcoes: &[(&'static str, S)], minima: f32) -> f32 {
         let letra = t().tipo.callout.tamanho * 0.56;
         opcoes
             .iter()
@@ -945,7 +945,7 @@ impl Casca {
     }
 
     /// As opções dos segmentos, uma por linha, para quando não cabem lado a lado.
-    pub(super) fn opcoes_em_coluna(
+    pub(crate) fn opcoes_em_coluna(
         id: &'static str,
         opcoes: &[(&'static str, &'static str)],
         atual: usize,
@@ -987,7 +987,7 @@ impl Casca {
 
     /// Os mesmos segmentos com textos montados na hora (números e tamanhos).
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn segmentos_prontos(
+    pub(crate) fn segmentos_prontos(
         &mut self,
         id: &'static str,
         opcoes: &[(&'static str, String)],
@@ -1078,7 +1078,7 @@ impl Casca {
     }
 
     /// Botão que abre um menu suspenso logo abaixo dele.
-    pub(super) fn seletor(
+    pub(crate) fn seletor(
         &mut self,
         id: &'static str,
         texto: String,
@@ -1193,7 +1193,7 @@ impl Casca {
     }
 
     /// Teclas de um atalho, cada uma numa tampinha ("Ctrl" "Alt" "Espaço").
-    pub(super) fn tampinhas(texto: &str, grande: bool, v: &V) -> Div {
+    pub(crate) fn tampinhas(texto: &str, grande: bool, v: &V) -> Div {
         let mut d = div().flex().items_center().gap(px(if grande { 8.0 } else { 4.0 }));
         for (i, parte) in texto.split('+').filter(|p| !p.is_empty()).enumerate() {
             if i > 0 {
@@ -1544,7 +1544,7 @@ impl Casca {
 
     /// Destaque: o do tema, o do Windows ou uma das cores fixas. Bolinhas com anel no escolhido.
     /// As bolinhas de cor do destaque (Configurações e boas-vindas) e o nome do escolhido.
-    pub(super) fn bolinhas_destaque(&mut self, _v: &V, cx: &mut Context<Self>) -> (Div, String) {
+    pub(crate) fn bolinhas_destaque(&mut self, _v: &V, cx: &mut Context<Self>) -> (Div, String) {
         let atual = self.motor.config();
         let atual = &atual.interface.acento;
         let padrao = crate::tokens::padrao().acento_padrao;
@@ -4743,7 +4743,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogos
 
-    pub(super) fn dialogo_item_lista(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_item_lista(&mut self, l: Lista, v: &V, cx: &mut Context<Self>) -> Div {
         let campo = self.campo_servico(0, v);
         let rodape = self.rodape_cfg(tr!("Adicionar"), true, v, cx);
         div()
@@ -4755,7 +4755,7 @@ impl Casca {
             .child(rodape)
     }
 
-    pub(super) fn dialogo_atalho(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_atalho(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Div {
         let atual = atalho(&self.motor.config(), i);
         let pulso = 0.55 + 0.45 * crate::render::pulso_lento();
         let rodape = self.rodape_cfg("", false, v, cx);

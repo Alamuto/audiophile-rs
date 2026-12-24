@@ -26,11 +26,11 @@ const ALTURA_TRANSF: f32 = 60.0;
 const ALTURA_PASTA: f32 = 34.0;
 const ALTURA_ARQ: f32 = 40.0;
 /// estados: verde (bom), âmbar (andando), vermelho (falhou); os mesmos tons em todos os temas
-pub(super) const VERDE: Cor = [0.184, 0.702, 0.416, 1.0];
-pub(super) const AMBAR: Cor = [0.91, 0.64, 0.227, 1.0];
-pub(super) const VERMELHO: Cor = [0.898, 0.282, 0.302, 1.0];
+pub(crate) const VERDE: Cor = [0.184, 0.702, 0.416, 1.0];
+pub(crate) const AMBAR: Cor = [0.91, 0.64, 0.227, 1.0];
+pub(crate) const VERMELHO: Cor = [0.898, 0.282, 0.302, 1.0];
 
-pub(super) fn cor_tom(t: Tom, v: &V) -> Hsla {
+pub(crate) fn cor_tom(t: Tom, v: &V) -> Hsla {
     match t {
         Tom::Bom => crate::acesso_ui::tom(VERDE),
         Tom::Andando => crate::acesso_ui::tom(AMBAR),
@@ -105,7 +105,7 @@ impl Casca {
             })
     }
 
-    pub(super) fn tela_soulseek(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_soulseek(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let cfg = self.motor.config();
         let cfg = &cfg.soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();
@@ -154,7 +154,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ topo
 
-    pub(super) fn topo_slsk(
+    pub(crate) fn topo_slsk(
         &mut self,
         titulo: &str,
         sub_conectado: Option<String>,
@@ -503,7 +503,7 @@ impl Casca {
 
     /// Botãozinho redondo de ação numa linha (dica no hover).
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn mini_botao(
+    pub(crate) fn mini_botao(
         &mut self,
         id: (&'static str, usize),
         icone: &'static str,
@@ -550,7 +550,7 @@ impl Casca {
 
     /// Ficha liga/desliga (filtros rápidos).
     #[allow(clippy::too_many_arguments)]
-    pub(super) fn ficha_slsk(
+    pub(crate) fn ficha_slsk(
         &mut self,
         id: &'static str,
         icone: &'static str,
@@ -590,7 +590,7 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    pub(super) fn campo_slsk(
+    pub(crate) fn campo_slsk(
         ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>,
         icone: &str,
         v: &V,
@@ -610,7 +610,7 @@ impl Casca {
     }
 
     /// Estado vazio no meio da área: ícone num círculo, título, texto e um botão opcional.
-    pub(super) fn vazio_slsk(
+    pub(crate) fn vazio_slsk(
         icone: &str,
         titulo: &str,
         texto: &str,
@@ -1885,7 +1885,7 @@ impl Casca {
                         false,
                         v,
                         cx,
-                        Acao::Downloads(crate::downloads_ui::AcaoDownloads::CopiarFalhas),
+                        Acao::Downloads(crate::telas::downloads::AcaoDownloads::CopiarFalhas),
                     )
                     .into_any_element(),
                 );
@@ -1898,7 +1898,7 @@ impl Casca {
                     false,
                     v,
                     cx,
-                    Acao::Downloads(crate::downloads_ui::AcaoDownloads::Plano),
+                    Acao::Downloads(crate::telas::downloads::AcaoDownloads::Plano),
                 )
                 .into_any_element(),
             );
@@ -3074,7 +3074,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogo
 
-    pub(super) fn dialogo_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let criando = self.slsk.criando;
         let c0 = self.campo_servico(0, v);
         let c1 = self.campo_servico(1, v);
@@ -3148,7 +3148,7 @@ impl Casca {
     }
 
     /// Por que a busca volta vazia: cada peça da rede, se está boa, e o que fazer quando não está.
-    pub(super) fn dialogo_rede_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_rede_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         use crate::slsk_ui::TesteBusca;
         let conectado = self.slsk.conectado();
         let (texto, tom_conta) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
@@ -3377,7 +3377,7 @@ impl Casca {
             .into_any_element()
     }
 
-    pub(super) fn blocos_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+    pub(crate) fn blocos_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         let c = self.motor.config();
         let c = &c.soulseek;
         let t_ = &c.transferencias;

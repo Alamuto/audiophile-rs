@@ -1,6 +1,8 @@
 //! O plano da fila de downloads: começar numa hora marcada, o que fazer quando ela acabar e o aviso de
 //! pouco espaço.
 
+pub(crate) mod desenho;
+
 use std::collections::{BTreeMap, HashSet};
 use std::time::{Duration, Instant};
 
@@ -72,12 +74,12 @@ impl Resumo {
 
 /// Acompanha a fila e diz, uma vez só, quando ela acabou.
 #[derive(Default)]
-pub struct Vigia {
+struct Vigia {
     vistos: HashSet<IdTransf>,
     /// as que uma tentativa da esteira pediu: se falham, ela tenta outra fonte e conta o fim da história
     da_esteira: HashSet<IdTransf>,
     /// quantas falharam na última fila sem ninguém cancelar e fora da esteira
-    pub falhas_soltas: usize,
+    falhas_soltas: usize,
 }
 
 impl Vigia {
@@ -200,7 +202,7 @@ impl Casca {
     }
 
     /// A hora marcada (época, em segundos).
-    pub fn downloads_hora(&self) -> Option<i64> {
+    fn downloads_hora(&self) -> Option<i64> {
         Some(self.motor.config().soulseek.transferencias.comecar_em).filter(|h| *h > 0)
     }
 

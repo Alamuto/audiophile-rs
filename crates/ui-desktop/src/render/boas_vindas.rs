@@ -50,7 +50,7 @@ impl Casca {
         }
     }
 
-    pub(super) fn tecla_boas_vindas(&mut self, tecla: &str, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn tecla_boas_vindas(&mut self, tecla: &str, window: &mut Window, cx: &mut Context<Self>) {
         let passo = self.boas_vindas.unwrap_or(0);
         match tecla {
             "escape" => self.passo_boas_vindas(None),
@@ -62,7 +62,7 @@ impl Casca {
         cx.notify();
     }
 
-    pub(super) fn boas_vindas_vista(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn boas_vindas_vista(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Option<AnyElement> {
         let passo = self.boas_vindas?;
         if !self.boas_vindas_fechando {
             self.alvo("bv", "smooth", 1.0);
@@ -191,7 +191,7 @@ impl Casca {
         )
     }
 
-    pub(super) fn bv_cabeca(icone_n: &'static str, titulo: &str, texto: &str, v: &V) -> Div {
+    pub(crate) fn bv_cabeca(icone_n: &'static str, titulo: &str, texto: &str, v: &V) -> Div {
         let pulso = pulso_lento();
         // "marca": o Monograma âmbar (retorno R9, item 25), com a cor fixa da marca, não a do tema
         let marca = icone_n == "marca";

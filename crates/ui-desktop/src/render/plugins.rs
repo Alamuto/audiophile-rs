@@ -21,7 +21,7 @@ fn nome_do_efeito(e: Efeito) -> &'static str {
 }
 
 /// Uma pílula curta na cor dada.
-pub(super) fn etiqueta(texto: &str, tom: Cor) -> Div {
+pub(crate) fn etiqueta(texto: &str, tom: Cor) -> Div {
     tipo(div(), t().tipo.micro)
         .px(px(8.0))
         .py(px(2.0))
@@ -38,7 +38,7 @@ fn q_saude(me: &Casca, id: &str) -> Option<(bool, String)> {
 }
 
 impl Casca {
-    pub(super) fn blocos_plugins(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+    pub(crate) fn blocos_plugins(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
         let q = self.plugins_quadro();
         let mut instalados: Vec<Linha> = Vec::new();
         for (i, p) in q.plugins.iter().enumerate() {
@@ -614,7 +614,7 @@ impl Casca {
     }
 
     /// Os dois campos para plugins feitos para o Flacora (`.fext`), que procuram o navegador numa pasta própria.
-    pub(super) fn dialogo_ficha_navegador(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_ficha_navegador(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let Situacao::Pronto(n) = self.plugins_quadro().navegador.clone() else {
             return div();
         };

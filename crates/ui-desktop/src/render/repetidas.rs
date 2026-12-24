@@ -24,7 +24,7 @@ fn motivo(q: PorQue) -> &'static str {
 }
 
 impl Casca {
-    pub(super) fn tela_repetidas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_repetidas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let filtro = self.repetidas_ui.filtro;
         let seg = self.segmentos(
             "rep_filtro",

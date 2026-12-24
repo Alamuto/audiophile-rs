@@ -74,7 +74,7 @@ fn cor_do_tom(tom: TomGuia, v: &V) -> Hsla {
 impl Casca {
     // ------------------------------------------------------------------ a tela
 
-    pub(super) fn tela_guia(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_guia(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         self.guia_ao_mostrar(cx);
         self.guia_rolar_ao_passo(cx);
         let f = self.guia_fatos();
@@ -451,7 +451,7 @@ impl Casca {
     }
 
     /// Um texto que leva a algum lugar, sem peso de botão.
-    pub(super) fn guia_link(
+    pub(crate) fn guia_link(
         &mut self,
         id: &'static str,
         icone: &'static str,
@@ -488,7 +488,7 @@ impl Casca {
     }
 
     /// A ajuda curta no lugar da dúvida.
-    pub(super) fn link_ajuda(
+    pub(crate) fn link_ajuda(
         &mut self,
         id: &'static str,
         topico: Topico,
@@ -633,7 +633,7 @@ impl Casca {
             .child(contar)
     }
 
-    pub(super) fn dialogo_ajuda(&mut self, topico: Topico, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_ajuda(&mut self, topico: Topico, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let ver = (self.tela != Tela::Guia).then(|| {
             self.botao_dialogo(
                 "guia_dlg_ver",
@@ -687,7 +687,7 @@ impl Casca {
     // ------------------------------------------------------------------ o cartão que acompanha
 
     /// Enquanto a pessoa faz um passo noutra tela: o que o app vê, e a volta.
-    pub(super) fn guia_acomp_vista(
+    pub(crate) fn guia_acomp_vista(
         &mut self,
         v: &V,
         (largura, altura): (f32, f32),
@@ -836,7 +836,7 @@ impl Casca {
     }
 
     /// A dica da primeira visita, no canto de baixo à direita (o cartão que acompanha fica à esquerda).
-    pub(super) fn guia_dica_vista(&mut self, v: &V, barra_em_cima: bool, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn guia_dica_vista(&mut self, v: &V, barra_em_cima: bool, cx: &mut Context<Self>) -> Option<AnyElement> {
         if self.capa_cheia || self.listas.dialogo.is_some() {
             return None;
         }
@@ -870,7 +870,7 @@ impl Casca {
     // ------------------------------------------------------------------ o destaque
 
     /// O anel em volta do alvo: pulsa devagar (parado no movimento reduzido).
-    pub(super) fn guia_anel(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<BoxShadow> {
+    pub(crate) fn guia_anel(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<BoxShadow> {
         let a = if self.reduzido {
             // sem animação, só confere de vez em quando se o destaque já venceu
             self.agendar_tique(Duration::from_secs(2), cx);
@@ -888,7 +888,7 @@ impl Casca {
     }
 
     /// Mede onde o alvo foi desenhado.
-    pub(super) fn guia_medir(&self) -> impl IntoElement + use<> {
+    pub(crate) fn guia_medir(&self) -> impl IntoElement + use<> {
         let caixa = self.guia.caixa.clone();
         canvas(move |b, _, _| caixa.set(Some(b)), |_, _, _, _| {})
             .absolute()
@@ -898,7 +898,7 @@ impl Casca {
     }
 
     /// O mesmo destaque para um pedaço da tela que não é botão.
-    pub(super) fn guia_alvo(&mut self, id: &str, el: Div, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn guia_alvo(&mut self, id: &str, el: Div, v: &V, cx: &mut Context<Self>) -> Div {
         if self.guia_destaca(id) {
             let anel = self.guia_anel(v, cx);
             el.relative().shadow(anel).child(self.guia_medir())
@@ -910,7 +910,7 @@ impl Casca {
     // ------------------------------------------------------------------ convites
 
     /// O lembrete único do Início.
-    pub(super) fn cartao_guia_inicio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn cartao_guia_inicio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let f = self.guia_fatos();
         let (feitos, total) = (f.resolvidos(), N);
         let nao = self.botao(

@@ -2,12 +2,12 @@
 
 use engine::plugins::Tipo;
 
-use super::catalogo::quadrado;
-use super::plugins::etiqueta;
-use super::*;
-use crate::editor_ui::AcaoEditor;
-use crate::procurar_ui::{ABAS, AcaoProcurar, Alvo, Resposta, acao as a, tem_tempo, texto_limpo};
+use crate::render::plugins::etiqueta;
+use crate::render::*;
 use crate::servicos_ui::AcaoServico;
+use crate::telas::catalogo::desenho::quadrado;
+use crate::telas::editor::AcaoEditor;
+use crate::telas::procurar::{ABAS, AcaoProcurar, Alvo, Resposta, acao as a, tem_tempo, texto_limpo};
 
 /// Linhas da letra mostradas em cada cartão.
 const LINHAS: usize = 14;
@@ -34,7 +34,7 @@ fn explica(t: Tipo) -> &'static str {
 }
 
 impl Casca {
-    pub(super) fn tela_plugins(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_plugins(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let aba = self.procurar.aba;
         let abas: Vec<(&'static str, String)> = ABAS.iter().map(|x| ("", nome_da_aba(*x).to_owned())).collect();
         let atual = ABAS.iter().position(|x| *x == aba).unwrap_or(0);
@@ -78,7 +78,7 @@ impl Casca {
     }
 
     /// A aba Plugins da Busca, com o que está escrito nela.
-    pub(super) fn aba_plugins(&mut self, q: &str, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn aba_plugins(&mut self, q: &str, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let sabem = self.motor.plugins().ativos(Tipo::Baixar);
         if !sabem.iter().any(|x| x.ficha.busca.is_some()) {
             return Self::entrar(self.sem_plugin(v, cx), 1, p);

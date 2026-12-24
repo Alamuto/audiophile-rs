@@ -127,7 +127,7 @@ impl Casca {
         Some(p)
     }
 
-    pub(super) fn tela_inicio(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_inicio(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         use crate::inicio_ui::{AcaoInicio, FILTROS, filtro_aceita};
         let hora = chrono_hora();
         let saudacao = match hora {
@@ -475,7 +475,7 @@ impl Casca {
     }
 
     /// Cartões de playlist (capa empilhada com o mosaico, nome, quantas faixas).
-    pub(super) fn linha_playlists(&mut self, ids: &[i64], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn linha_playlists(&mut self, ids: &[i64], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let mut d = div().flex().gap(px(VAO));
         for &id in ids {
             let Some(pl) = self.listas.playlist(id).cloned() else {
@@ -719,7 +719,7 @@ impl Casca {
             .child(corpo)
     }
 
-    pub(super) fn prateleira(titulo: &str, sub: Option<&str>, conteudo: impl IntoElement, v: &V) -> Div {
+    pub(crate) fn prateleira(titulo: &str, sub: Option<&str>, conteudo: impl IntoElement, v: &V) -> Div {
         div()
             .flex()
             .flex_col()
@@ -744,7 +744,7 @@ impl Casca {
             .child(conteudo)
     }
 
-    pub(super) fn linha_albuns(&mut self, albuns: &[usize], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn linha_albuns(&mut self, albuns: &[usize], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let mut d = div().flex().gap(px(VAO));
         for &a in albuns {
             d = d.child(self.cartao_album(a, w, v, cx).flex_none());
@@ -752,7 +752,7 @@ impl Casca {
         d
     }
 
-    pub(super) fn linha_artistas(
+    pub(crate) fn linha_artistas(
         &mut self,
         nomes: &[String],
         cols: usize,
@@ -764,7 +764,7 @@ impl Casca {
     }
 
     /// Como `linha_artistas`, com os ids começando em `base` (para empilhar várias linhas numa grade).
-    pub(super) fn linha_artistas_de(
+    pub(crate) fn linha_artistas_de(
         &mut self,
         nomes: &[String],
         base: usize,
@@ -822,12 +822,12 @@ impl Casca {
     }
 
     /// Faixas tocadas há pouco em colunas de linhas compactas; o clique toca a lista a partir dali.
-    pub(super) fn faixas_recentes(&mut self, fis: &[usize], util: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn faixas_recentes(&mut self, fis: &[usize], util: f32, v: &V, cx: &mut Context<Self>) -> Div {
         self.faixas_grade(fis, util, 2, v, cx)
     }
 
     /// As faixas em colunas de linhas compactas, até `linhas` linhas (a aba Faixas da busca usa muitas).
-    pub(super) fn faixas_grade(
+    pub(crate) fn faixas_grade(
         &mut self,
         fis: &[usize],
         util: f32,

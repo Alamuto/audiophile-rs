@@ -1001,7 +1001,7 @@ impl Casca {
                 self.fazer_confirmado(&acao);
             }
             Some(Dialogo::Editar) => self.editor_salvar(window, cx),
-            Some(Dialogo::Imagens) => self.executar_imagens(&crate::imagens_ui::AcaoImagens::Usar, cx),
+            Some(Dialogo::Imagens) => self.executar_imagens(&crate::telas::imagens::AcaoImagens::Usar, cx),
             Some(Dialogo::PlanoDownloads) => self.downloads_confirmar_plano(window, cx),
             Some(Dialogo::Nomes) => self.nomes_confirmar(window, cx),
             Some(Dialogo::Fazer { acao, .. }) => {

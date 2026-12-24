@@ -50,7 +50,7 @@ impl Render for ArrastoFila {
 }
 
 impl Casca {
-    pub(super) fn tela_tocando(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_tocando(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
         let Some(a) = self.atual.clone() else {
             let b = self.botao(
                 "tocar_tudo_vazio",
@@ -829,7 +829,7 @@ impl Casca {
 
     /// Um redesenho daqui a `passo`, enquanto a letra preenche (sem pedir quadro a 144 Hz quando nada
     /// mais mexe).
-    pub(super) fn agendar_tique(&mut self, passo: Duration, cx: &mut Context<Self>) {
+    pub(crate) fn agendar_tique(&mut self, passo: Duration, cx: &mut Context<Self>) {
         if self.tique_agendado {
             return;
         }
@@ -1129,7 +1129,7 @@ impl Casca {
 
     /// A capa em voo entre a barra e o "Tocando agora", por cima de tudo, nas posições reais das duas
     /// pontas (lidas do quadro anterior).
-    pub(super) fn voo_vista(&mut self, v: &V) -> Option<AnyElement> {
+    pub(crate) fn voo_vista(&mut self, v: &V) -> Option<AnyElement> {
         let ida = self.voo?;
         let a = self.atual.clone()?;
         let k = self.v("voo", 1.0).clamp(0.0, 1.0);
@@ -1162,7 +1162,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ capa cheia
 
-    pub(super) fn capa_cheia_vista(
+    pub(crate) fn capa_cheia_vista(
         &mut self,
         v: &V,
         largura: f32,
@@ -1461,7 +1461,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ menu de contexto
 
-    pub(super) fn menu_ctx_vista(
+    pub(crate) fn menu_ctx_vista(
         &mut self,
         v: &V,
         largura: f32,
@@ -1626,7 +1626,7 @@ impl Casca {
                     true,
                     false,
                 ));
-                use crate::procurar_ui::AcaoProcurar;
+                use crate::telas::procurar::AcaoProcurar;
                 let casa = self.motor.plugins();
                 if !casa.ativos(engine::plugins::Tipo::Letras).is_empty() {
                     extras.push(item(
@@ -1736,7 +1736,7 @@ impl Casca {
                 extras.push(item(
                     "pencil",
                     tr!("Editar informações").into(),
-                    Acao::Editor(crate::editor_ui::AcaoEditor::Abrir(caminhos.clone())),
+                    Acao::Editor(crate::telas::editor::AcaoEditor::Abrir(caminhos.clone())),
                 ));
                 extras.push((
                     "scan-search",
@@ -1781,7 +1781,7 @@ impl Casca {
                     extras.push(item(
                         "image-plus",
                         tr!("Trocar capa").into(),
-                        Acao::Imagens(crate::imagens_ui::AcaoImagens::Capa(ai)),
+                        Acao::Imagens(crate::telas::imagens::AcaoImagens::Capa(ai)),
                     ));
                 }
                 // um grupo à parte (com separador), como o da playlist
@@ -1805,7 +1805,7 @@ impl Casca {
                 extras.push(item(
                     "user-round",
                     tr!("Trocar foto").into(),
-                    Acao::Imagens(crate::imagens_ui::AcaoImagens::Foto(a)),
+                    Acao::Imagens(crate::telas::imagens::AcaoImagens::Foto(a)),
                 ));
             }
             if extras_aberto {

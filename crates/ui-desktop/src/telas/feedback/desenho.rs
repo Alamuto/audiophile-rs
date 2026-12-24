@@ -4,12 +4,12 @@
 use engine::relato::{Andamento, Envio, Gravidade, Tipo};
 use gpui_kit::component::input::Textarea;
 
-use super::playlists::Estilo;
-use super::slsk::{AMBAR, VERDE};
-use super::*;
-use crate::feedback_ui::{AcaoFeedback, PERGUNTAS};
 use crate::listas::AcaoLista;
+use crate::render::playlists::Estilo;
+use crate::render::slsk::{AMBAR, VERDE};
+use crate::render::*;
 use crate::social_ui::ha_quanto;
+use crate::telas::feedback::{AcaoFeedback, PERGUNTAS};
 
 fn f(a: AcaoFeedback) -> Acao {
     Acao::Feedback(a)
@@ -28,7 +28,7 @@ fn nome_tipo(t: Tipo) -> (&'static str, &'static str) {
 }
 
 impl Casca {
-    pub(super) fn tela_feedback(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_feedback(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let topo = Self::cabecalho(
             tr!("Feedback"),
             tr!(
@@ -406,7 +406,7 @@ impl Casca {
     }
 
     /// A chave única dos dados anônimos (na aba, no aviso de queda e nas boas-vindas): fica como a pessoa deixar.
-    pub(super) fn linha_dados(&mut self, id: &'static str, v: &V, cx: &mut Context<Self>) -> AnyElement {
+    pub(crate) fn linha_dados(&mut self, id: &'static str, v: &V, cx: &mut Context<Self>) -> AnyElement {
         let liga = self.motor.config().feedback.dados_anonimos;
         let sw = self.chave_liga(id, liga, true, v).into_any_element();
         self.linha_cfg(
@@ -424,7 +424,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogos
 
-    pub(super) fn dialogo_relato(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_relato(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
         let Some(p) = &self.feedback.pronto else { return div() };
         let (enviado, texto) = (p.enviado, p.texto.clone());
         let ligado = self.feedback.ligado;
@@ -516,7 +516,7 @@ impl Casca {
             )
     }
 
-    pub(super) fn dialogo_queda(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_queda(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let ligado = self.feedback.ligado;
         let agora_nao = self.botao_dialogo(
             "dlg_cancelar",
@@ -573,7 +573,7 @@ impl Casca {
     }
 
     /// O cartão do Início, uma vez só, depois de uma semana.
-    pub(super) fn cartao_opiniao(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn cartao_opiniao(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let nao = self.botao(
             "fb_cartao_nao",
             None,

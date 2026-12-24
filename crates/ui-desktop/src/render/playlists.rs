@@ -24,7 +24,7 @@ const TABELA_MIN: f32 = 170.0;
 const LINHA_ARVORE: f32 = 34.0;
 const LINHA_ARVORE_PL: f32 = 52.0;
 const MINI_ARVORE: f32 = 40.0;
-pub(super) const LINHA_PLAYLIST: f32 = 52.0;
+pub(crate) const LINHA_PLAYLIST: f32 = 52.0;
 const ITEM_SUSPENSO: f32 = 32.0;
 
 /// O que se arrasta para reordenar a playlist (e a prévia que segue o mouse).
@@ -55,13 +55,13 @@ impl Render for ArrastoLista {
 }
 
 #[derive(Clone, Copy, PartialEq)]
-pub(super) enum Estilo {
+pub(crate) enum Estilo {
     Primario,
     Secundario,
     Perigo,
 }
 
-pub(super) fn l(a: AcaoLista) -> Acao {
+pub(crate) fn l(a: AcaoLista) -> Acao {
     Acao::Lista(a)
 }
 
@@ -128,7 +128,7 @@ impl Casca {
         clippy::too_many_arguments,
         reason = "uma peça do design system; os parâmetros são o desenho"
     )]
-    pub(super) fn estrelas_el(
+    pub(crate) fn estrelas_el(
         &mut self,
         id: SharedString,
         caminhos: Rc<Vec<String>>,
@@ -218,7 +218,7 @@ impl Casca {
     }
 
     /// O coração do "amei": bate (mola `bouncy`) ao ser marcado.
-    pub(super) fn coracao_el(
+    pub(crate) fn coracao_el(
         &mut self,
         id: &'static str,
         caminhos: Vec<String>,
@@ -276,7 +276,7 @@ impl Casca {
     }
 
     #[cfg(feature = "bancada")]
-    pub(super) fn abrir_para_captura(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn abrir_para_captura(&mut self, qual: &str, window: &mut Window, cx: &mut Context<Self>) {
         let intel = self
             .listas
             .playlists
@@ -577,7 +577,7 @@ impl Casca {
         }
         // `plano_downloads`: o diálogo sobre a aba de downloads; `plano_marcado`: com hora e ação marcadas
         if qual == "plano_downloads" || qual == "plano_marcado" {
-            use crate::downloads_ui::{AcaoDownloads, AoTerminar};
+            use crate::telas::downloads::{AcaoDownloads, AoTerminar};
             self.abrir_para_captura("soulseek_downloads", window, cx);
             self.downloads_ui.depois = AoTerminar::Avisar;
             if qual == "plano_marcado" {
@@ -636,7 +636,7 @@ impl Casca {
         }
         // `trocar_capa:TÍTULO` e `trocar_foto:NOME`: o diálogo, sobre a página do álbum ou do artista
         if let Some((qual, nome)) = qual.split_once(':').filter(|x| x.0.starts_with("trocar_")) {
-            use crate::imagens_ui::AcaoImagens;
+            use crate::telas::imagens::AcaoImagens;
             if qual == "trocar_foto" {
                 self.executar(&Acao::AbrirArtistaDoNome(nome.to_owned()), window, cx);
                 self.executar(&Acao::Imagens(AcaoImagens::Foto(nome.to_owned())), window, cx);
@@ -652,7 +652,7 @@ impl Casca {
         }
         // `nomes`: o diálogo de pastas e nomes; `nomes:MODELO` com um modelo digitado
         if qual == "nomes" || qual.starts_with("nomes:") {
-            use crate::nomes_ui::AcaoNomes;
+            use crate::telas::nomes::AcaoNomes;
             self.abrir_para_captura("config:2", window, cx);
             self.executar(&Acao::Nomes(AcaoNomes::Abrir), window, cx);
             let modelo = qual.strip_prefix("nomes:").map(str::to_owned);
@@ -681,27 +681,27 @@ impl Casca {
                 c.albuns[n].faixas.clone()
             };
             let v = fis.iter().map(|&f| c.faixas[f].caminho.clone()).collect();
-            self.executar(&Acao::Editor(crate::editor_ui::AcaoEditor::Abrir(v)), window, cx);
+            self.executar(&Acao::Editor(crate::telas::editor::AcaoEditor::Abrir(v)), window, cx);
             return;
         }
         // `sugerir:N`: o editor da faixa N, já com o plugin de dados
         if let (Some(n), Some(c)) = (qual.strip_prefix("sugerir:"), self.colecao.clone())
             && let Some(f) = c.faixas.get(n.parse::<usize>().unwrap_or(0))
         {
-            let acao = crate::editor_ui::AcaoEditor::AbrirComSugestao(f.caminho.clone());
+            let acao = crate::telas::editor::AcaoEditor::AbrirComSugestao(f.caminho.clone());
             self.executar(&Acao::Editor(acao), window, cx);
             return;
         }
         // `procurar:N`: a tela dos plugins na aba N; `procurar:N:TEXTO` já procura
         if let Some(r) = qual.strip_prefix("procurar:") {
-            use crate::procurar_ui::{ABAS, AcaoProcurar};
+            use crate::telas::procurar::{ABAS, AcaoProcurar};
             let (n, q) = r.split_once(':').unwrap_or((r, ""));
             self.ir_pela_aba(Tela::Plugins, window, cx);
             let aba = ABAS[n.parse().unwrap_or(0).min(ABAS.len() - 1)];
             self.executar_procurar(&AcaoProcurar::Aba(aba), cx);
             // as abas de faixa trabalham na primeira da coleção
             let primeira = self.colecao.as_ref().and_then(|c| c.faixas.first());
-            self.procurar.alvo = primeira.map(|f| crate::procurar_ui::Alvo {
+            self.procurar.alvo = primeira.map(|f| crate::telas::procurar::Alvo {
                 caminho: f.caminho.clone(),
                 titulo: f.titulo.clone(),
                 artista: f.artistas_texto(),
@@ -842,12 +842,12 @@ impl Casca {
                 });
             }
             "dlg_imagens" => {
-                let a = crate::imagens_ui::AcaoImagens::Foto("Artista da Bancada".into());
+                let a = crate::telas::imagens::AcaoImagens::Foto("Artista da Bancada".into());
                 return self.executar(&Acao::Imagens(a), window, cx);
             }
             // o arquivo não existe: os campos abrem vazios
             "dlg_editar" => {
-                let a = crate::editor_ui::AcaoEditor::Abrir(vec!["exemplo.flac".into()]);
+                let a = crate::telas::editor::AcaoEditor::Abrir(vec!["exemplo.flac".into()]);
                 return self.executar(&Acao::Editor(a), window, cx);
             }
             _ => {}
@@ -1205,7 +1205,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ tela
 
-    pub(super) fn tela_playlists(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_playlists(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         if self.colecao.is_none() {
             return self.esqueleto(Tela::Faixas, p, v, largura);
         }
@@ -1783,7 +1783,7 @@ impl Casca {
     }
 
     /// O mosaico a partir das capas já escolhidas (miniaturas da lista e cabeça da playlist).
-    pub(super) fn mosaico_capas(
+    pub(crate) fn mosaico_capas(
         &mut self,
         capas: Vec<String>,
         inteligente: bool,
@@ -2593,7 +2593,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ menu suspenso
 
-    pub(super) fn suspenso_vista(
+    pub(crate) fn suspenso_vista(
         &mut self,
         v: &V,
         largura: f32,
@@ -2748,7 +2748,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogos
 
-    pub(super) fn botao_dialogo(
+    pub(crate) fn botao_dialogo(
         &mut self,
         id: &'static str,
         rotulo: &str,
@@ -2821,7 +2821,7 @@ impl Casca {
         .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    pub(super) fn campo(
+    pub(crate) fn campo(
         &self,
         ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>,
         largura: Option<f32>,
@@ -2831,7 +2831,7 @@ impl Casca {
     }
 
     /// `secreto`: o campo ganha o olho para mostrar ou esconder o que foi digitado.
-    pub(super) fn campo_com(
+    pub(crate) fn campo_com(
         &self,
         ent: &gpui_kit::Entity<gpui_kit::component::input::InputState>,
         largura: Option<f32>,
@@ -2988,7 +2988,7 @@ impl Casca {
         }
     }
 
-    pub(super) fn dialogo_vista(
+    pub(crate) fn dialogo_vista(
         &mut self,
         v: &V,
         largura: f32,
@@ -3191,7 +3191,7 @@ impl Casca {
         )
     }
 
-    pub(super) fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, v: &V, cx: &mut Context<Self>) -> Div {
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Cancelar"),
@@ -3225,7 +3225,7 @@ impl Casca {
             .child(div().flex().flex_wrap().gap(px(10.0)).child(cancelar).child(ok))
     }
 
-    pub(super) fn linha_erro(&self) -> Option<Div> {
+    pub(crate) fn linha_erro(&self) -> Option<Div> {
         self.listas.erro_dialogo.clone().map(|e| {
             tipo(div(), t().tipo.callout)
                 .mt(px(10.0))

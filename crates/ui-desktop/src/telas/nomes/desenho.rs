@@ -2,12 +2,12 @@
 
 use gpui_kit::{Context, Div, SharedString, div, px};
 
-use super::config::Linha;
-use super::playlists::Estilo;
-use super::*;
 use crate::app::{Acao, Casca};
 use crate::listas::AcaoLista;
-use crate::nomes_ui::{AcaoNomes, MODELOS, PARTES, Previa, previa, problema};
+use crate::render::config::Linha;
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::nomes::{AcaoNomes, MODELOS, PARTES, Previa, previa, problema};
 
 fn a(x: AcaoNomes) -> Acao {
     Acao::Nomes(x)
@@ -59,7 +59,7 @@ impl Casca {
         l.child(div().flex_1().min_w_0().truncate().child(p.nome.clone()))
     }
 
-    pub(super) fn dialogo_nomes(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_nomes(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let Some(campo) = self.nomes_ui.campo.as_ref().map(|c| c.0.clone()) else {
             return div();
         };
@@ -163,7 +163,7 @@ impl Casca {
     }
 
     /// Configurações › Coleção.
-    pub(super) fn linha_nomes(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    pub(crate) fn linha_nomes(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
         let atual = self.motor.config().esteira.padrao_nomes.clone();
         let sub = MODELOS.iter().find(|(_, m)| *m == atual).map_or_else(
             || atual.clone(),
@@ -197,7 +197,7 @@ impl Casca {
     }
 
     /// Configurações › Avançado.
-    pub(super) fn linha_capas_guardadas(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    pub(crate) fn linha_capas_guardadas(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
         self.medir_capas(cx);
         let b = crate::slsk_ui::bytes;
         let (sub, sobra) = match self.nomes_ui.capas {

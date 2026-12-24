@@ -11,7 +11,7 @@ use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
 use super::*;
 use crate::app::Detalhe;
 
-pub(super) const VAO: f32 = 22.0;
+pub(crate) const VAO: f32 = 22.0;
 /// Colunas que a lista de faixas sabe mostrar: (chave na config, coluna, rótulo, largura fixa ou
 /// flexível, alinhada à direita). O título está sempre lá.
 pub const COLUNAS: [(&str, ColunaFaixa, &str, Option<f32>, bool); 8] = [
@@ -99,12 +99,12 @@ fn pulso() -> f32 {
 }
 
 /// Cor estável de um nome (avatar de artista, ladrilho de gênero): matiz do hash, em OKLCH.
-pub(super) fn cor_do_nome(nome: &str, l: f32, c: f32) -> Cor {
+pub(crate) fn cor_do_nome(nome: &str, l: f32, c: f32) -> Cor {
     cor_do_nome_girada(nome, l, c, 0.0)
 }
 
 /// Igual a [`cor_do_nome`], com a matiz girada `graus`: os degradês ficam numa família só.
-pub(super) fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor {
+pub(crate) fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor {
     let mut h: u32 = 2_166_136_261;
     for b in nome.to_lowercase().bytes() {
         h = (h ^ u32::from(b)).wrapping_mul(16_777_619);
@@ -114,7 +114,7 @@ pub(super) fn cor_do_nome_girada(nome: &str, l: f32, c: f32, graus: f32) -> Cor 
 }
 
 /// Rótulo do topo da página do artista, do tipo e do país no MusicBrainz ("GRUPO · REINO UNIDO").
-pub(super) fn tipo_de_artista_mb(tipo_mb: &str, pais: &str) -> String {
+pub(crate) fn tipo_de_artista_mb(tipo_mb: &str, pais: &str) -> String {
     let t = match tipo_mb {
         "Person" => tr!("ARTISTA"),
         "Group" => tr!("GRUPO"),
@@ -180,7 +180,7 @@ fn iniciais(nome: &str) -> String {
     }
 }
 
-pub(super) fn duracao_longa(ms: u64) -> String {
+pub(crate) fn duracao_longa(ms: u64) -> String {
     let min = ms / 60_000;
     if min >= 60 {
         trf!("{a0} h {a1} min", a0 = min / 60, a1 = min % 60)
@@ -189,13 +189,13 @@ pub(super) fn duracao_longa(ms: u64) -> String {
     }
 }
 
-pub(super) fn plural(n: usize, um: &str, varios: &str) -> String {
+pub(crate) fn plural(n: usize, um: &str, varios: &str) -> String {
     format!("{} {}", formatar_num(n as u64), if n == 1 { um } else { varios })
 }
 
 impl Casca {
     /// Entrada das telas da coleção.
-    pub(super) fn tela_colecao(
+    pub(crate) fn tela_colecao(
         &mut self,
         tl: Tela,
         p: f32,
@@ -411,7 +411,7 @@ impl Casca {
             .child(div().mt(px(4.0)).flex().gap(px(10.0)).child(limpar).child(buscar))
     }
 
-    pub(super) fn colecao_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn colecao_vazia(&mut self, tl: Tela, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let b = self.botao(
             "vazia_config",
             Some("folder-open"),
@@ -456,7 +456,7 @@ impl Casca {
     }
 
     /// Enquanto a coleção monta: cartões que pulsam no lugar dos de verdade.
-    pub(super) fn esqueleto(&self, tl: Tela, p: f32, v: &V, largura: f32) -> Div {
+    pub(crate) fn esqueleto(&self, tl: Tela, p: f32, v: &V, largura: f32) -> Div {
         let a = 0.35 + 0.35 * pulso();
         let base = hsla(com_alfa(v.p.text, 0.06 + 0.04 * a));
         let cols = (((largura - 74.0) + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
@@ -498,7 +498,7 @@ impl Casca {
     }
 
     /// Capa de grade: miniatura de 256 px pelo cache com limite; esqueleto enquanto não fica pronta.
-    pub(super) fn capa_grade_el(
+    pub(crate) fn capa_grade_el(
         &mut self,
         hash: Option<&str>,
         lado: f32,
@@ -694,7 +694,7 @@ impl Casca {
     }
 
     /// Cartão de álbum: sobe e ganha sombra no hover; o botão de tocar aparece sobre a capa.
-    pub(super) fn cartao_album(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn cartao_album(&mut self, ai: usize, w: f32, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let el = self.cartao_album_base(ai, w, v, cx);
         let Some(c) = self.colecao.clone() else { return el };
         let a = &c.albuns[ai];
@@ -823,7 +823,7 @@ impl Casca {
     }
 
     /// Grade de álbuns sem virtualizar (detalhes de artista e gênero, poucos itens).
-    pub(super) fn grade_simples(&mut self, albuns: &[usize], largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn grade_simples(&mut self, albuns: &[usize], largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
         let cols = ((largura + VAO) / (self.cartao_min() + VAO)).floor().max(2.0) as usize;
         let w = (largura - VAO * (cols as f32 - 1.0)) / cols as f32;
         let mut g = div().flex().flex_wrap().gap(px(VAO));
@@ -835,7 +835,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ detalhe de álbum
 
-    pub(super) fn botao_voltar(&mut self, rotulo: &str, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn botao_voltar(&mut self, rotulo: &str, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
         let h = self.v("h_voltar", 0.0);
         tipo(div(), t().tipo.callout)
             .id("voltar")
@@ -863,7 +863,7 @@ impl Casca {
             .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Voltar, w, cx)))
     }
 
-    pub(super) fn selo(texto: impl Into<SharedString>, destaque: bool, v: &V) -> Div {
+    pub(crate) fn selo(texto: impl Into<SharedString>, destaque: bool, v: &V) -> Div {
         tipo(div(), t().tipo.micro)
             .px(px(8.0))
             .h(px(22.0))
@@ -1072,7 +1072,7 @@ impl Casca {
                             .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v)),
                         "alb_capa_g",
                         tr!("Trocar capa"),
-                        crate::imagens_ui::AcaoImagens::Capa(ai),
+                        crate::telas::imagens::AcaoImagens::Capa(ai),
                         v,
                         cx,
                     ),
@@ -1123,7 +1123,7 @@ impl Casca {
                         .child(self.capa(a.capa.as_deref(), 224.0, t().raio.large, v)),
                     "alb_capa2_g",
                     tr!("Trocar capa"),
-                    crate::imagens_ui::AcaoImagens::Capa(ai),
+                    crate::telas::imagens::AcaoImagens::Capa(ai),
                     v,
                     cx,
                 ),
@@ -1386,7 +1386,7 @@ impl Casca {
     }
 
     /// Fundo desfocado de uma capa (gerado uma vez em segundo plano, como o do "tocando agora").
-    pub(super) fn fundo_de(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<std::path::PathBuf> {
+    pub(crate) fn fundo_de(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<std::path::PathBuf> {
         if let Some(d) = self.derivados.get(hash) {
             return d.fundo.clone();
         }
@@ -1419,7 +1419,7 @@ impl Casca {
 
     // ------------------------------------------------------------------ artistas
 
-    pub(super) fn avatar(nome: &str, lado: f32) -> Div {
+    pub(crate) fn avatar(nome: &str, lado: f32) -> Div {
         let fundo = cor_do_nome_girada(nome, 0.56, 0.10, 20.0);
         let topo = cor_do_nome(nome, 0.70, 0.12);
         div()
@@ -1441,7 +1441,7 @@ impl Casca {
     }
 
     /// Avatar com a foto baixada (miniatura quadrada), ou as iniciais enquanto não há.
-    pub(super) fn avatar_de(&mut self, nome: &str, lado: f32) -> AnyElement {
+    pub(crate) fn avatar_de(&mut self, nome: &str, lado: f32) -> AnyElement {
         let mini = self
             .foto_do_artista(nome)
             .map(|f| core_library::capas::miniatura_foto(&f))
@@ -1468,7 +1468,7 @@ impl Casca {
     }
 
     /// A foto inteira (para o topo da página do artista).
-    pub(super) fn avatar_grande(&mut self, nome: &str, lado: f32) -> AnyElement {
+    pub(crate) fn avatar_grande(&mut self, nome: &str, lado: f32) -> AnyElement {
         // a miniatura quadrada (a foto inteira mantém a proporção dela e vira oval)
         let foto = self.foto_do_artista(nome);
         let quadrada = foto
@@ -1507,7 +1507,7 @@ impl Casca {
     }
 
     /// Resumo da Wikipédia, com "Ler mais" e os créditos (texto e foto com a fonte).
-    pub(super) fn bio_artista(
+    pub(crate) fn bio_artista(
         &mut self,
         i: &core_store::servicos::ArtistaInfo,
         largura: f32,
@@ -2019,7 +2019,7 @@ impl Casca {
         .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::OrdenarFaixas(col), w, cx)))
     }
 
-    pub(super) fn tela_faixas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_faixas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         self.largura_tabela = largura;
         let lista = self.vista_faixas();
         let total = self.colecao.as_ref().map_or(0, |c| c.faixas.len());
@@ -2651,7 +2651,7 @@ impl Casca {
     }
 
     /// Para o roteiro de medida: rola a grade de álbuns até a linha `l`.
-    pub(super) fn rolar_albuns(&mut self, item: usize) {
+    pub(crate) fn rolar_albuns(&mut self, item: usize) {
         self.rolagem("albuns").scroll_to_item(item, ScrollStrategy::Top);
     }
 }

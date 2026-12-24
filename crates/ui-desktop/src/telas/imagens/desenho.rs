@@ -3,11 +3,11 @@
 use engine::imagens::{Opcao, Origem};
 use gpui_kit::{AnyElement, ClickEvent, Context, Div, ExternalPaths, ObjectFit, SharedString, Stateful, div, img, px};
 
-use super::playlists::Estilo;
-use super::*;
 use crate::app::{Acao, Casca};
-use crate::imagens_ui::{AcaoImagens, Alvo, Busca};
 use crate::listas::AcaoLista;
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::imagens::{AcaoImagens, Alvo, Busca};
 
 const LADO: f32 = 132.0;
 
@@ -17,7 +17,7 @@ fn a(x: AcaoImagens) -> Acao {
 
 impl Casca {
     /// A imagem com um botão de trocar no canto, que aparece com o mouse em cima.
-    pub(super) fn com_trocar(
+    pub(crate) fn com_trocar(
         d: Stateful<Div>,
         id: &'static str,
         dica: &'static str,
@@ -185,7 +185,7 @@ impl Casca {
         }
     }
 
-    pub(super) fn dialogo_imagens(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn dialogo_imagens(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Stateful<Div> {
         let Some(e) = self.imagens.as_ref() else {
             return div().id("img_dialogo");
         };
