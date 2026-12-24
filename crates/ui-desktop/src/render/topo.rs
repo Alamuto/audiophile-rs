@@ -206,9 +206,14 @@ impl Casca {
             return base
                 .w(px(300.0))
                 .child(ico("search", 15.0, v.ac()))
-                .child(div().flex_1().min_w_0().child(Entrada::nova(&self.busca, v).limpavel()))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w_0()
+                        .child(Entrada::nova(&self.buscar.campo, v).limpavel()),
+                )
                 .on_click(cx.listener(|me, _, w, cx| {
-                    me.busca.update(cx, |s, cx| s.focus(w, cx));
+                    me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
                 }));
         }
         let fechavel = aba.fixa.is_none();
@@ -255,7 +260,7 @@ impl Casca {
             .on_click(cx.listener(move |me, _, w, cx| {
                 me.executar(&Acao::Aba(AcaoAba::Ativar(i)), w, cx);
                 if me.tela == Tela::Buscar {
-                    me.busca.update(cx, |s, cx| s.focus(w, cx));
+                    me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
                 }
                 cx.notify();
             }))

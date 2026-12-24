@@ -1129,7 +1129,7 @@ impl Render for Casca {
                     }
                     if k.key == "t" {
                         me.ir_pela_aba(Tela::Buscar, w, cx);
-                        me.busca.update(cx, |s, cx| s.focus(w, cx));
+                        me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
                         cx.notify();
                         return;
                     }

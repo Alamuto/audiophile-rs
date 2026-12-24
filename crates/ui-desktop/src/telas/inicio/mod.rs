@@ -5,9 +5,34 @@
 pub(crate) mod desenho;
 
 use gpui_kit::{Context, ScrollHandle, Window, point, px};
+use std::collections::HashMap;
+use std::rc::Rc;
 
 use crate::app::{Acao, Casca};
 use crate::dialogos::ItemSuspenso;
+
+/// O estado da página Início.
+pub struct InicioUi {
+    /// prateleiras da página Início (refeitas quando a coleção muda ou vira o dia)
+    pub prateleiras: Option<Rc<crate::render::Prateleiras>>,
+    /// R7.4: Início (modo personalizar, pílula ativa, carrosséis) e o último clique (para menus)
+    pub editando: bool,
+    pub filtro: &'static str,
+    pub rolagens: HashMap<String, ScrollHandle>,
+    pub rolagem: ScrollHandle,
+}
+
+impl InicioUi {
+    pub fn novo() -> Self {
+        Self {
+            prateleiras: None,
+            editando: false,
+            filtro: "tudo",
+            rolagens: HashMap::new(),
+            rolagem: ScrollHandle::new(),
+        }
+    }
+}
 
 /// A ordem padrão das seções fixas.
 pub const PADRAO: [&str; 10] = [
@@ -102,7 +127,7 @@ impl Casca {
     }
 
     pub fn rolagem_inicio(&mut self, chave: &str) -> ScrollHandle {
-        self.rolagens_inicio.entry(chave.to_owned()).or_default().clone()
+        self.inicio.rolagens.entry(chave.to_owned()).or_default().clone()
     }
 
     fn mudar_ordem(&mut self, f: impl FnOnce(&mut Vec<String>)) {
@@ -114,14 +139,14 @@ impl Casca {
     pub fn executar_inicio(&mut self, a: &AcaoInicio, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoInicio::Filtro(f) => {
-                self.inicio_filtro = f;
+                self.inicio.filtro = f;
                 // o campo de filtro passa a editar o texto da lista certa
                 self.sincronizar_filtro(window, cx);
             }
             AcaoInicio::Editar => {
-                self.inicio_editando = !self.inicio_editando;
-                self.inicio_filtro = "tudo";
-                self.rolagem_inicio_v.set_offset(point(px(0.0), px(0.0)));
+                self.inicio.editando = !self.inicio.editando;
+                self.inicio.filtro = "tudo";
+                self.inicio.rolagem.set_offset(point(px(0.0), px(0.0)));
             }
             AcaoInicio::Mover(k, p) => self.mudar_ordem(|o| mover(o, k, *p)),
             AcaoInicio::Fixar(k) => self.mudar_ordem(|o| mover(o, k, -(o.len() as i32))),

@@ -140,9 +140,9 @@ impl Casca {
         if qual == "inicio_editar" || qual == "inicio_albuns" || qual == "inicio_faixas" {
             self.tela = Tela::Inicio;
             match qual {
-                "inicio_editar" => self.inicio_editando = true,
-                "inicio_albuns" => self.inicio_filtro = "albuns",
-                _ => self.inicio_filtro = "faixas",
+                "inicio_editar" => self.inicio.editando = true,
+                "inicio_albuns" => self.inicio.filtro = "albuns",
+                _ => self.inicio.filtro = "faixas",
             }
             return;
         }
@@ -221,8 +221,8 @@ impl Casca {
             let (q, n) = r.rsplit_once(':').unwrap_or((r, "0"));
             self.tela = Tela::Buscar;
             let q = q.to_owned();
-            self.busca.update(cx, |s, cx| s.set_value(q, window, cx));
-            self.busca_aba = n.parse().unwrap_or(0);
+            self.buscar.campo.update(cx, |s, cx| s.set_value(q, window, cx));
+            self.buscar.aba = n.parse().unwrap_or(0);
             return;
         }
         // R7.7: `artista:NOME[:ABA]`, `album_sel:N` (álbum N com três faixas selecionadas), `faixa:N[:ABA]`
@@ -231,7 +231,7 @@ impl Casca {
                 .rsplit_once(':')
                 .filter(|(_, a)| a.parse::<usize>().is_ok())
                 .unwrap_or((r, "0"));
-            self.artista_aba = aba.parse().unwrap_or(0);
+            self.paginas.artista_aba = aba.parse().unwrap_or(0);
             self.executar(&Acao::AbrirArtistaDoNome(nome.to_owned()), window, cx);
             return;
         }
@@ -252,14 +252,14 @@ impl Casca {
                     window,
                     cx,
                 );
-                self.faixa_aba = aba.parse().unwrap_or(0);
+                self.paginas.faixa_aba = aba.parse().unwrap_or(0);
             }
             return;
         }
         if let Some(k) = qual.strip_prefix("explorar:") {
             use crate::telas::buscar::Categoria;
             self.tela = Tela::Buscar;
-            self.busca_categoria = match k {
+            self.buscar.categoria = match k {
                 "chegou" => Some(Categoria::Chegou),
                 "esquecidas" => Some(Categoria::Esquecidas),
                 "nunca" => Some(Categoria::Nunca),

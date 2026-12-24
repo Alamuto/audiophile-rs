@@ -630,7 +630,7 @@ impl Casca {
         };
         // com o mini aberto a principal está minimizada: ninguém vê a letra acender
         if self.inst.estado == Estado::Tocando
-            && self.mini.is_none()
+            && self.mini.janela.is_none()
             && let Some(i) = ativa
         {
             // redesenha durante o esmaecer da palavra que acabou de acender e, depois, na hora da

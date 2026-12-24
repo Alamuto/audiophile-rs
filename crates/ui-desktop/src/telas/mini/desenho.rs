@@ -24,7 +24,7 @@ impl Casca {
             (c.mini_estilo == "capa", c.mini_opacidade.clamp(0.3, 1.0))
         };
         // inteiro com o mouse em cima dele ou da gaveta
-        let aberta = self.mini_gaveta.as_ref().is_some_and(|g| g.aberta);
+        let aberta = self.mini.gaveta.as_ref().is_some_and(|g| g.aberta);
         let raiz = div()
             .id("mini_raiz")
             .size_full()
@@ -41,7 +41,7 @@ impl Casca {
                 |_| {},
                 |me, ev, w, cx| me.mini_puxar(ev, w, cx),
                 |me, _| {
-                    me.mini_pega = None;
+                    me.mini.pega = None;
                     me.acesso.mini_levado = None;
                 },
             ));
@@ -101,7 +101,7 @@ impl Casca {
     pub(crate) fn mini_gaveta_vista(&mut self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         mini_conferir_tamanho(window);
         let v = self.v_quadro();
-        let lado = self.mini_gaveta.as_ref().map_or(LadoGaveta::Cima, |g| g.lado());
+        let lado = self.mini.gaveta.as_ref().map_or(LadoGaveta::Cima, |g| g.lado());
         let (formato_capa, sempre) = {
             let c = &self.motor.config().tocando;
             (c.mini_estilo == "capa", c.mini_sempre_musica)
@@ -124,7 +124,7 @@ impl Casca {
         let [formato, topo, trava, expandir] = self.mini_opcoes(&v, cx);
         if !formato_capa {
             // o nome da opção sob o mouse (uma dica flutuante taparia os botões desta janelinha), ou o álbum
-            let dica = self.mini_dica.map_or_else(
+            let dica = self.mini.dica.map_or_else(
                 || self.atual.as_ref().map(|a| a.album.clone()).unwrap_or_default(),
                 |id| self.mini_nome_opcao(id).to_owned(),
             );
@@ -156,7 +156,7 @@ impl Casca {
         }
         let (titulo, mut art) = self.mini_textos();
         // com o mouse numa opção, o nome dela toma a linha do artista: nada flutua por cima dos botões
-        if let Some(id) = self.mini_dica {
+        if let Some(id) = self.mini.dica {
             art = self.mini_nome_opcao(id).into();
         }
         let dur = self.duracao();
@@ -218,7 +218,7 @@ impl Casca {
             let c = &self.motor.config().tocando;
             (c.mini_no_topo, c.mini_estilo == "capa")
         };
-        if self.mini_topo != Some(no_topo) {
+        if self.mini.topo != Some(no_topo) {
             let [mini, gaveta] = self.mini_hwnds();
             // a gaveta primeiro: o mini fica por cima dela
             for h in [gaveta, mini] {
@@ -228,14 +228,14 @@ impl Casca {
             }
             self.mini_por_gaveta();
             // sem janelas ainda (o primeiro desenho é durante a abertura), aplica no próximo
-            self.mini_topo = (mini != 0 || !cfg!(windows)).then_some(no_topo);
+            self.mini.topo = (mini != 0 || !cfg!(windows)).then_some(no_topo);
         }
         let formato = (formato_capa, alvo(0.0) > 0.0);
-        match self.mini_formato {
+        match self.mini.formato {
             // no toque a gaveta tem outro tamanho; com o dedo na tela a janela não se refaz
             Some(f) if f != formato && !window.dedo_na_tela() => crate::telas::mini::reabrir(self, window, cx),
             Some(_) => {}
-            None => self.mini_formato = Some(formato),
+            None => self.mini.formato = Some(formato),
         }
     }
 
@@ -248,14 +248,14 @@ impl Casca {
 
     /// A posição a mostrar: a do arrasto, enquanto a linha do tempo é puxada.
     fn mini_posicao(&self) -> f64 {
-        match (self.mini_arrasto, self.duracao()) {
+        match (self.mini.arrasto, self.duracao()) {
             (Some(f), Some(d)) => f64::from(f) * d,
             _ => self.posicao_agora(),
         }
     }
 
     fn mini_sobre(&mut self, janela: usize, sim: bool) {
-        if let Some(g) = &mut self.mini_gaveta {
+        if let Some(g) = &mut self.mini.gaveta {
             g.sobre[janela] = sim;
         }
     }
@@ -326,7 +326,7 @@ impl Casca {
             (c.mini_no_topo, c.mini_travado, c.mini_estilo == "capa")
         };
         let hover = hsla(com_alfa(v.p.text, 0.10));
-        let pisca = self.mini_pisca_trava;
+        let pisca = self.mini.pisca_trava;
         let opcao = |id: &'static str, icone: &'static str, ligado: bool| {
             let aviso = id == "mini_trava" && pisca;
             let cor = match (aviso, ligado) {
@@ -351,9 +351,9 @@ impl Casca {
                 .botao_a11y(self.mini_nome_opcao(id))
                 .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                     if *e {
-                        me.mini_dica = Some(id);
-                    } else if me.mini_dica == Some(id) {
-                        me.mini_dica = None;
+                        me.mini.dica = Some(id);
+                    } else if me.mini.dica == Some(id) {
+                        me.mini.dica = None;
                     }
                     cx.notify();
                 }))
@@ -394,8 +394,8 @@ impl Casca {
     fn mini_linha_do_tempo(&self, v: &V, cx: &mut Context<Self>) -> AnyElement {
         let dur = self.duracao();
         let frac = dur.map_or(0.0, |d| (self.mini_posicao() / d).clamp(0.0, 1.0)) as f32;
-        let puxando = self.mini_arrasto.is_some();
-        let cel = self.mini_trilha.clone();
+        let puxando = self.mini.arrasto.is_some();
+        let cel = self.mini.trilha.clone();
         div()
             .id("mini_trilha")
             .group("mini_trilha")
@@ -424,8 +424,8 @@ impl Casca {
                 cx.entity(),
                 move |b| cel.set(b),
                 |me, ev, _, cx| {
-                    if me.mini_arrasto.is_some() {
-                        me.mini_arrasto = Some(fracao(&me.mini_trilha.get(), ev.position.x));
+                    if me.mini.arrasto.is_some() {
+                        me.mini.arrasto = Some(fracao(&me.mini.trilha.get(), ev.position.x));
                         cx.notify();
                     }
                 },
@@ -458,7 +458,7 @@ impl Casca {
                 MouseButton::Left,
                 cx.listener(|me, ev: &MouseDownEvent, _, cx| {
                     if me.duracao().is_some() {
-                        me.mini_arrasto = Some(fracao(&me.mini_trilha.get(), ev.position.x));
+                        me.mini.arrasto = Some(fracao(&me.mini.trilha.get(), ev.position.x));
                         cx.notify();
                     }
                 }),
@@ -467,7 +467,7 @@ impl Casca {
     }
 
     fn mini_soltar_tempo(&mut self, cx: &mut Context<Self>) {
-        let (Some(f), Some(d)) = (self.mini_arrasto.take(), self.duracao()) else {
+        let (Some(f), Some(d)) = (self.mini.arrasto.take(), self.duracao()) else {
             return;
         };
         let s = f64::from(f) * d;
@@ -489,7 +489,7 @@ impl Casca {
                     if me.motor.config().tocando.mini_travado {
                         me.mini_avisar_trava(cx);
                     } else {
-                        me.mini_pega = Some(ev.position);
+                        me.mini.pega = Some(ev.position);
                     }
                 }),
             )
@@ -498,9 +498,9 @@ impl Casca {
     /// Com a alça apertada, o mouse andou: entrega o arrasto ao Windows. (Começar já no aperto deixava um
     /// clique rápido preso no laço de mover.)
     fn mini_puxar(&mut self, ev: &MouseMoveEvent, w: &mut Window, cx: &mut Context<Self>) {
-        let Some(p) = self.mini_pega else { return };
+        let Some(p) = self.mini.pega else { return };
         if ev.pressed_button != Some(MouseButton::Left) {
-            self.mini_pega = None;
+            self.mini.pega = None;
             return;
         }
         let (dx, dy) = (f32::from(ev.position.x - p.x), f32::from(ev.position.y - p.y));
@@ -511,7 +511,7 @@ impl Casca {
             return;
         }
         if dx.hypot(dy) >= FOLGA_ARRASTO {
-            self.mini_pega = None;
+            self.mini.pega = None;
             w.start_window_move();
             cx.notify();
         }
@@ -520,14 +520,14 @@ impl Casca {
     /// Travado, o mini fica onde está e o cadeado acende um instante (com a gaveta aberta, para ser visto).
     fn mini_avisar_trava(&mut self, cx: &mut Context<Self>) {
         self.mini_abrir_gaveta(cx);
-        self.mini_pisca_trava = true;
+        self.mini.pisca_trava = true;
         cx.notify();
         cx.spawn(async move |me, cx| {
             cx.background_executor()
                 .timer(std::time::Duration::from_millis(900))
                 .await;
             let _ = me.update(cx, |me, cx| {
-                me.mini_pisca_trava = false;
+                me.mini.pisca_trava = false;
                 cx.notify();
             });
         })

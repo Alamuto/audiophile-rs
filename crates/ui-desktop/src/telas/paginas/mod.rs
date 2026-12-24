@@ -8,6 +8,11 @@ pub(crate) mod historia;
 pub(crate) mod populares;
 pub(crate) mod populares_desenho;
 
+use engine::Motor;
+use gpui_kit::AppContext;
+use gpui_kit::Entity;
+use gpui_kit::ScrollHandle;
+use gpui_kit::component::input::InputState;
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -17,6 +22,47 @@ use core_meta::letras::{Letra, Origem};
 use gpui_kit::{Context, Window};
 
 use crate::app::{Acao, Casca, Detalhe};
+
+/// O estado das páginas de artista, álbum e faixa.
+pub struct PaginasUi {
+    /// R7.7: as páginas
+    pub artista_aba: usize,
+    pub faixa_aba: usize,
+    pub rolagem: ScrollHandle,
+    pub busca_artista: Entity<InputState>,
+    pub cache_artista: Option<crate::telas::paginas::CachePagina>,
+    pub info_faixa: Option<Rc<crate::telas::paginas::InfoFaixa>>,
+    pub ocultas: std::collections::HashSet<String>,
+    /// a faixa escondida que o usuário mandou tocar (essa não é pulada)
+    pub tocar_explicito: Option<String>,
+    /// retorno R9, item 24: histórias dos álbuns ("artista\u{1f}álbum"; `None`: buscando)
+    pub historias: std::collections::HashMap<String, Option<std::rc::Rc<engine::historia::Historia>>>,
+    /// As que a rede não deixou buscar: pedidas de novo quando uma página abrir.
+    pub historias_sem_rede: Vec<String>,
+    /// "Mais tocadas" das páginas de artista (popularidade guardada, pedidos à esteira)
+    pub populares: crate::telas::paginas::populares::Populares,
+}
+
+impl PaginasUi {
+    pub fn novo(motor: &Motor, window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let ocultas_cfg: std::collections::HashSet<String> =
+            motor.config().interface.faixas_ocultas.iter().cloned().collect();
+        let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar neste artista")));
+        Self {
+            artista_aba: 0,
+            faixa_aba: 0,
+            rolagem: ScrollHandle::new(),
+            busca_artista,
+            cache_artista: None,
+            info_faixa: None,
+            ocultas: ocultas_cfg,
+            tocar_explicito: None,
+            historias: Default::default(),
+            historias_sem_rede: Vec::new(),
+            populares: Default::default(),
+        }
+    }
+}
 
 pub const ABAS_ARTISTA: [&str; 6] = [
     tr_chave!("Início"),
@@ -88,14 +134,14 @@ impl Casca {
     pub fn pagina_do_artista(&mut self, nome: &str) -> Option<Rc<PaginaArtista>> {
         let c = self.colecao.clone()?;
         let chave = Arc::as_ptr(&c) as usize;
-        if let Some(p) = &self.cache_artista
+        if let Some(p) = &self.paginas.cache_artista
             && p.colecao == chave
             && p.nome == nome
         {
             return Some(p.pagina.clone());
         }
         let p = Rc::new(core_library::artista::pagina(&c, nome, MAIS_TOCADAS));
-        self.cache_artista = Some(CachePagina {
+        self.paginas.cache_artista = Some(CachePagina {
             colecao: chave,
             nome: nome.to_owned(),
             pagina: p.clone(),
@@ -105,12 +151,12 @@ impl Casca {
 
     /// A faixa está escondida?
     pub fn oculta(&self, caminho: &str) -> bool {
-        self.ocultas.contains(caminho)
+        self.paginas.ocultas.contains(caminho)
     }
 
     /// Lê a letra, os créditos e as parecidas da faixa da página (só uma vez por faixa).
     pub fn info_da_faixa(&mut self, fi: usize, cx: &mut Context<Self>) -> Option<Rc<InfoFaixa>> {
-        if let Some(i) = &self.info_faixa
+        if let Some(i) = &self.paginas.info_faixa
             && i.fi == fi
         {
             return Some(i.clone());
@@ -158,30 +204,30 @@ impl Casca {
             creditos,
             parecidas,
         });
-        self.info_faixa = Some(i.clone());
+        self.paginas.info_faixa = Some(i.clone());
         cx.notify();
         Some(i)
     }
 
     /// Os ids das faixas escondidas (para tirar das listas automáticas).
     pub fn ids_ocultos(&self, c: &Colecao) -> std::collections::HashSet<i64> {
-        if self.ocultas.is_empty() {
+        if self.paginas.ocultas.is_empty() {
             return Default::default();
         }
         c.faixas
             .iter()
-            .filter(|f| self.ocultas.contains(&f.caminho))
+            .filter(|f| self.paginas.ocultas.contains(&f.caminho))
             .map(|f| f.id)
             .collect()
     }
 
     /// Tira as escondidas de uma lista de faixas (índices da coleção).
     pub fn sem_ocultas(&self, c: &Colecao, l: Vec<usize>) -> Vec<usize> {
-        if self.ocultas.is_empty() {
+        if self.paginas.ocultas.is_empty() {
             return l;
         }
         l.into_iter()
-            .filter(|&i| !self.ocultas.contains(&c.faixas[i].caminho))
+            .filter(|&i| !self.paginas.ocultas.contains(&c.faixas[i].caminho))
             .collect()
     }
 
@@ -209,10 +255,10 @@ impl Casca {
             AcaoPagina::CancelarPopulares => self.cancelar_populares(),
             AcaoPagina::DesfazerPopular(q) => self.desfazer_popular(q),
             AcaoPagina::AbaArtista(i) => {
-                self.artista_aba = (*i).min(ABAS_ARTISTA.len() - 1);
-                self.rolagem_pagina.set_offset(Default::default());
+                self.paginas.artista_aba = (*i).min(ABAS_ARTISTA.len() - 1);
+                self.paginas.rolagem.set_offset(Default::default());
             }
-            AcaoPagina::AbaFaixa(i) => self.faixa_aba = (*i).min(ABAS_FAIXA.len() - 1),
+            AcaoPagina::AbaFaixa(i) => self.paginas.faixa_aba = (*i).min(ABAS_FAIXA.len() - 1),
             AcaoPagina::TocarArtista(nome) => {
                 let (Some(c), Some(p)) = (self.colecao.clone(), self.pagina_do_artista(nome)) else {
                     return;
@@ -231,7 +277,7 @@ impl Casca {
             }
             AcaoPagina::Radio(fi) => self.radio_da_faixa(*fi),
             AcaoPagina::AbrirFaixa(fi) => {
-                self.faixa_aba = 0;
+                self.paginas.faixa_aba = 0;
                 self.abrir_detalhe(Detalhe::Faixa(*fi));
             }
             AcaoPagina::Selecionar { fi, ctrl, shift } => {
@@ -306,13 +352,13 @@ impl Casca {
                 );
             }
             AcaoPagina::Ocultar(caminho) => {
-                let agora = !self.ocultas.contains(caminho);
+                let agora = !self.paginas.ocultas.contains(caminho);
                 if agora {
-                    self.ocultas.insert(caminho.clone());
+                    self.paginas.ocultas.insert(caminho.clone());
                 } else {
-                    self.ocultas.remove(caminho);
+                    self.paginas.ocultas.remove(caminho);
                 }
-                let lista: Vec<String> = self.ocultas.iter().cloned().collect();
+                let lista: Vec<String> = self.paginas.ocultas.iter().cloned().collect();
                 let _ = self.motor.mudar_config(|c| c.interface.faixas_ocultas = lista);
                 self.avisar(
                     if agora {
@@ -345,7 +391,7 @@ impl Casca {
         if !self.oculta(&a.caminho) {
             return;
         }
-        if self.tocar_explicito.as_deref() == Some(a.caminho.as_str()) {
+        if self.paginas.tocar_explicito.as_deref() == Some(a.caminho.as_str()) {
             return;
         }
         self.player.proxima();

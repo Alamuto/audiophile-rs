@@ -18,14 +18,14 @@ struct Achados {
 impl Casca {
     pub(crate) fn tela_buscar(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
         let util = (largura - 72.0 - 16.0).max(320.0);
-        let q = self.busca.read(cx).value().trim().to_string();
+        let q = self.buscar.campo.read(cx).value().trim().to_string();
         let Some(c) = self.colecao.clone() else {
             return div();
         };
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
         let corpo = if q.is_empty() {
-            match self.busca_categoria {
+            match self.buscar.categoria {
                 Some(k) => self.buscar_categoria(k, &c, p, util, cols, w, v, cx),
                 None => self.buscar_explorar(&c, p, util, v, cx),
             }
@@ -39,7 +39,7 @@ impl Casca {
                 .id("buscar_rolagem")
                 .size_full()
                 .overflow_y_scroll()
-                .track_scroll(&self.rolagem_busca)
+                .track_scroll(&self.buscar.rolagem)
                 .child(corpo.pb(px(40.0))),
         )
     }
@@ -63,7 +63,7 @@ impl Casca {
             0,
             p,
         ));
-        if !self.buscas.is_empty() {
+        if !self.buscar.recentes.is_empty() {
             corpo = corpo.child(Self::entrar(self.buscas_recentes(v, cx), 0, p));
         }
         if let Some(g) = self.guardados(p, util, v, cx) {
@@ -287,7 +287,7 @@ impl Casca {
             None,
             None,
         ];
-        let aba = self.busca_aba.min(ABAS.len() - 1);
+        let aba = self.buscar.aba.min(ABAS.len() - 1);
         let mut corpo = div().flex().flex_col().gap(px(26.0));
         corpo = corpo.child(Self::entrar(
             div()
@@ -450,9 +450,15 @@ impl Casca {
 
     /// Retorno R9, item 6: as 3 últimas buscas numa linha discreta; "Ver tudo" abre o histórico inteiro.
     fn buscas_recentes(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let todas = self.buscas_todas;
-        let n = self.buscas.len();
-        let mostrar: Vec<String> = self.buscas.iter().take(if todas { n } else { 3 }).cloned().collect();
+        let todas = self.buscar.recentes_todas;
+        let n = self.buscar.recentes.len();
+        let mostrar: Vec<String> = self
+            .buscar
+            .recentes
+            .iter()
+            .take(if todas { n } else { 3 })
+            .cloned()
+            .collect();
         let link = |me: &mut Self, id: &'static str, rotulo: &'static str, acao: AcaoBusca, cx: &mut Context<Self>| {
             let hk = format!("h_{id}");
             let h = me.v(&hk, 0.0);

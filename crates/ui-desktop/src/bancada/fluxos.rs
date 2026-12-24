@@ -264,7 +264,7 @@ fn colecao_encolhe(b: &mut Bancada) -> Result<Option<String>, String> {
         let Some(c) = me.colecao.clone() else { return };
         antes = c.albuns.len();
         let pagina = c.albuns.last().and_then(|a| me.pagina_do_artista(&a.artista));
-        velhos = me.prateleiras.clone().zip(pagina);
+        velhos = me.inicio.prateleiras.clone().zip(pagina);
         me.executar(&app::Acao::Ir(Tela::Config), w, cx);
     });
     let Some((prateleiras, pagina)) = velhos else {
@@ -290,10 +290,12 @@ fn colecao_encolhe(b: &mut Bancada) -> Result<Option<String>, String> {
         b.com_casca(|me, _, _| {
             n = me.colecao.as_ref().map_or(0, |c| c.albuns.len());
             sobrou = me
+                .inicio
                 .prateleiras
                 .as_ref()
                 .is_some_and(|p| std::rc::Rc::ptr_eq(p, &prateleiras))
                 || me
+                    .paginas
                     .cache_artista
                     .as_ref()
                     .is_some_and(|c| std::rc::Rc::ptr_eq(&c.pagina, &pagina));

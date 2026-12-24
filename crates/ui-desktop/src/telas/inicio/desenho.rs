@@ -115,7 +115,7 @@ impl Casca {
         let c = self.colecao.clone()?;
         let dia = crate::telas::playlists::agora_s() / 86_400;
         let chave = (Arc::as_ptr(&c) as usize, dia);
-        if let Some(p) = &self.prateleiras
+        if let Some(p) = &self.inicio.prateleiras
             && p.chave == chave
         {
             return Some(p.clone());
@@ -123,7 +123,7 @@ impl Casca {
         let mut p = Prateleiras::montar(&c, dia);
         p.chave = chave;
         let p = Rc::new(p);
-        self.prateleiras = Some(p.clone());
+        self.inicio.prateleiras = Some(p.clone());
         Some(p)
     }
 
@@ -136,7 +136,7 @@ impl Casca {
             _ => tr!("Boa noite"),
         };
         let util = (largura - 72.0 - 16.0).max(320.0);
-        let editando = self.inicio_editando;
+        let editando = self.inicio.editando;
         // coleção vazia: não há o que tocar; o botão leva ao tutorial, que diz como começar
         let botao = if self.contagens.faixas == 0 && self.varredura.is_none() {
             self.botao(
@@ -188,7 +188,7 @@ impl Casca {
             .child(div().flex().flex_wrap().gap(px(8.0)).child(b_editar).child(botao));
 
         // pílulas de filtro
-        let filtro = self.inicio_filtro;
+        let filtro = self.inicio.filtro;
         let mut pilulas = div().flex().flex_wrap().gap(px(8.0));
         for (i, (chave, nome, icone)) in FILTROS.iter().enumerate() {
             let ativa = *chave == filtro;
@@ -317,7 +317,7 @@ impl Casca {
                 .id("inicio_rolagem")
                 .size_full()
                 .overflow_y_scroll()
-                .track_scroll(&self.rolagem_inicio_v)
+                .track_scroll(&self.inicio.rolagem)
                 .child(corpo),
         )
     }

@@ -31,7 +31,7 @@ impl Casca {
                 ItemPopular::Falta(p) => Some((populares::consulta(nome, p), p.titulo.clone())),
                 ItemPopular::Tem { .. } => None,
             })
-            .filter(|(q, _)| !self.populares.pedidas.contains(q))
+            .filter(|(q, _)| !self.paginas.populares.pedidas.contains(q))
             .collect();
         let ids: Rc<Vec<i64>> = Rc::new(
             itens
@@ -44,7 +44,7 @@ impl Casca {
         );
 
         // o topo: título, de onde vem e "Baixar todas as que faltam" (ou o progresso)
-        let lote = self.populares.lote.as_ref().map(|l| (l.feitas, l.total));
+        let lote = self.paginas.populares.lote.as_ref().map(|l| (l.feitas, l.total));
         let acoes: AnyElement = match lote {
             Some((feitas, total)) => {
                 let frac = if total == 0 { 0.0 } else { feitas as f32 / total as f32 };
@@ -146,7 +146,7 @@ impl Casca {
                 }
                 ItemPopular::Falta(p) => {
                     let q = populares::consulta(nome, p);
-                    let pedida = self.populares.pedidas.contains(&q);
+                    let pedida = self.paginas.populares.pedidas.contains(&q);
                     self.linha_popular_falta(pos, p, q, pedida, v, cx)
                 }
             };

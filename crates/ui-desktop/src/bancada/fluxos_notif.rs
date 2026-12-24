@@ -136,12 +136,12 @@ pub fn sino(b: &mut Bancada) -> Result<Option<String>, String> {
 
     // os discos novos ficam na busca vazia
     b.com_casca(|me, w, cx| {
-        me.busca.update(cx, |s, cx| s.set_value("texto antigo", w, cx));
+        me.buscar.campo.update(cx, |s, cx| s.set_value("texto antigo", w, cx));
         me.abrir_notificacao(Alvo::Tela(Tela::Buscar), w, cx);
     });
     b.quadros(4);
     let mut onde = (Tela::Inicio, String::new());
-    b.com_casca(|me, _, cx| onde = (me.tela, me.busca.read(cx).value().to_string()));
+    b.com_casca(|me, _, cx| onde = (me.tela, me.buscar.campo.read(cx).value().to_string()));
     confere(
         onde == (Tela::Buscar, String::new()),
         format!("um disco novo abriu {onde:?}"),

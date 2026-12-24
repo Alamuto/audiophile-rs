@@ -134,10 +134,10 @@ impl Casca {
     /// A lista do artista se já chegou; senão pede (uma vez) e volta `None` por enquanto.
     pub fn populares_de(&mut self, nome: &str, cx: &mut Context<Self>) -> Option<Rc<Vec<Popular>>> {
         let chave = engine::fundo::chave_do_artista(nome);
-        if let Some(l) = self.populares.listas.get(&chave) {
+        if let Some(l) = self.paginas.populares.listas.get(&chave) {
             return Some(l.clone());
         }
-        if self.populares.buscando.insert(chave.clone()) {
+        if self.paginas.populares.buscando.insert(chave.clone()) {
             let motor = self.motor.clone();
             let nome = nome.to_owned();
             cx.spawn(async move |this, cx| {
@@ -146,12 +146,15 @@ impl Casca {
                     .spawn(async move { motor.populares_do_artista(&nome) })
                     .await;
                 let _ = this.update(cx, |me, cx| {
-                    me.populares.buscando.remove(&chave);
+                    me.paginas.populares.buscando.remove(&chave);
                     // sem rede: lista vazia (a seção fica só com as suas), tenta de novo na próxima abertura
                     if let Err(e) = &r {
                         tracing::debug!(erro = %e, "mais tocadas do artista");
                     }
-                    me.populares.listas.insert(chave, Rc::new(r.unwrap_or_default()));
+                    me.paginas
+                        .populares
+                        .listas
+                        .insert(chave, Rc::new(r.unwrap_or_default()));
                     cx.notify();
                 });
             })
@@ -164,15 +167,15 @@ impl Casca {
     pub fn pedir_populares(&mut self, pedidos: Vec<(String, String)>, cx: &mut Context<Self>) {
         let pedidos: Vec<_> = pedidos
             .into_iter()
-            .filter(|(q, _)| !self.populares.pedidas.contains(q))
+            .filter(|(q, _)| !self.paginas.populares.pedidas.contains(q))
             .collect();
-        if pedidos.is_empty() || self.populares.lote.is_some() {
+        if pedidos.is_empty() || self.paginas.populares.lote.is_some() {
             return;
         }
         if let [(q, titulo)] = pedidos.as_slice() {
             return self.pedir_popular(q.clone(), titulo, cx);
         }
-        self.populares.lote = Some(Lote {
+        self.paginas.populares.lote = Some(Lote {
             total: pedidos.len(),
             fila: pedidos.into(),
             feitas: 0,
@@ -181,12 +184,12 @@ impl Casca {
             loop {
                 let seguir = this
                     .update(cx, |me, cx| {
-                        let Some(lote) = me.populares.lote.as_mut() else {
+                        let Some(lote) = me.paginas.populares.lote.as_mut() else {
                             return false;
                         };
                         let Some((q, _)) = lote.fila.pop_front() else {
                             let n = lote.feitas;
-                            me.populares.lote = None;
+                            me.paginas.populares.lote = None;
                             me.avisar(
                                 trf!(
                                     "{a0} pedidas: a esteira busca e baixa",
@@ -199,12 +202,12 @@ impl Casca {
                         };
                         if !me.esteira_pedir(q.clone(), Tipo::Faixa, true, cx) {
                             // a esteira desligada ou sem Soulseek e sem plugin: o aviso já disse o motivo
-                            me.populares.lote = None;
+                            me.paginas.populares.lote = None;
                             cx.notify();
                             return false;
                         }
-                        me.populares.pedidas.insert(q);
-                        if let Some(l) = me.populares.lote.as_mut() {
+                        me.paginas.populares.pedidas.insert(q);
+                        if let Some(l) = me.paginas.populares.lote.as_mut() {
                             l.feitas += 1;
                         }
                         cx.notify();
@@ -223,11 +226,11 @@ impl Casca {
     /// Para o "Baixar todas": o que já foi pedido continua na esteira.
     /// Pede uma só, na hora, com "Desfazer".
     pub fn pedir_popular(&mut self, q: String, titulo: &str, cx: &mut Context<Self>) {
-        if self.populares.pedidas.contains(&q) || !self.esteira_pedir(q.clone(), Tipo::Faixa, true, cx) {
+        if self.paginas.populares.pedidas.contains(&q) || !self.esteira_pedir(q.clone(), Tipo::Faixa, true, cx) {
             return;
         }
-        self.populares.desistidas.remove(&q);
-        self.populares.pedidas.insert(q.clone());
+        self.paginas.populares.desistidas.remove(&q);
+        self.paginas.populares.pedidas.insert(q.clone());
         self.avisar_com_desfazer(
             trf!("“{titulo}” pedido: a esteira busca e baixa", titulo = titulo),
             Acao::Pagina(AcaoPagina::DesfazerPopular(q)),
@@ -235,13 +238,13 @@ impl Casca {
     }
 
     pub fn desfazer_popular(&mut self, q: &str) {
-        self.populares.pedidas.remove(q);
-        match self.populares.ids.remove(q) {
+        self.paginas.populares.pedidas.remove(q);
+        match self.paginas.populares.ids.remove(q) {
             Some(id) => {
                 self.motor.esteira(Comando::Cancelar(id));
             }
             None => {
-                self.populares.desistidas.insert(q.to_owned());
+                self.paginas.populares.desistidas.insert(q.to_owned());
             }
         }
         self.avisar(tr!("Pedido cancelado"), false);
@@ -249,15 +252,15 @@ impl Casca {
 
     /// A esteira criou o pedido desta consulta.
     pub fn popular_chegou(&mut self, q: &str, id: &str) {
-        if self.populares.desistidas.remove(q) {
+        if self.paginas.populares.desistidas.remove(q) {
             self.motor.esteira(Comando::Cancelar(id.to_owned()));
-        } else if self.populares.pedidas.contains(q) {
-            self.populares.ids.insert(q.to_owned(), id.to_owned());
+        } else if self.paginas.populares.pedidas.contains(q) {
+            self.paginas.populares.ids.insert(q.to_owned(), id.to_owned());
         }
     }
 
     pub fn cancelar_populares(&mut self) {
-        if let Some(l) = self.populares.lote.take() {
+        if let Some(l) = self.paginas.populares.lote.take() {
             self.avisar(trf!("Parado: {a0} de {a1} pedidas", a0 = l.feitas, a1 = l.total), false);
         }
     }

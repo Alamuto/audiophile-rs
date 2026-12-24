@@ -208,7 +208,7 @@ impl Casca {
             .filter(|f| f.exists());
         let tem_bio = info.as_ref().is_some_and(|i| !i.bio.is_empty());
 
-        let busca = self.busca_artista.read(cx).value().trim().to_string();
+        let busca = self.paginas.busca_artista.read(cx).value().trim().to_string();
         let campo = div()
             .w(px(272.0))
             .h(px(alvo(36.0)))
@@ -225,7 +225,7 @@ impl Casca {
                 div()
                     .flex_1()
                     .min_w_0()
-                    .child(Entrada::nova(&self.busca_artista, v).limpavel()),
+                    .child(Entrada::nova(&self.paginas.busca_artista, v).limpavel()),
             );
 
         let cabeca = div()
@@ -286,7 +286,7 @@ impl Casca {
                     ),
             );
 
-        let aba = self.artista_aba.min(ABAS_ARTISTA.len() - 1);
+        let aba = self.paginas.artista_aba.min(ABAS_ARTISTA.len() - 1);
         let contagens = [
             None,
             Some(pg.albuns.len()),
@@ -414,7 +414,7 @@ impl Casca {
                 .id("det_artista")
                 .size_full()
                 .overflow_y_scroll()
-                .track_scroll(&self.rolagem_pagina)
+                .track_scroll(&self.paginas.rolagem)
                 .flex()
                 .flex_col()
                 .child(div().pb(px(18.0)).child(voltar))
@@ -780,7 +780,7 @@ impl Casca {
                     ),
             );
 
-        let aba = self.faixa_aba.min(ABAS_FAIXA.len() - 1);
+        let aba = self.paginas.faixa_aba.min(ABAS_FAIXA.len() - 1);
         let abas = vec![
             AbaSub {
                 rotulo: tr!("Letra").into(),

@@ -15,15 +15,15 @@ impl Casca {
             return None;
         }
         let chave = format!("{artista}\u{1f}{album}");
-        if let Some(h) = self.historias.get(&chave) {
+        if let Some(h) = self.paginas.historias.get(&chave) {
             return h.clone();
         }
         if let Some(h) = engine::historia::guardada(&self.motor, artista, album) {
             let h = Rc::new(h);
-            self.historias.insert(chave, Some(h.clone()));
+            self.paginas.historias.insert(chave, Some(h.clone()));
             return Some(h);
         }
-        self.historias.insert(chave.clone(), None);
+        self.paginas.historias.insert(chave.clone(), None);
         let motor = self.motor.clone();
         let (ar, al) = (artista.to_owned(), album.to_owned());
         cx.spawn(async move |this, cx| {
@@ -34,13 +34,13 @@ impl Casca {
             let _ = this.update(cx, |me, cx| {
                 match r {
                     Ok(h) => {
-                        me.historias.insert(chave, Some(Rc::new(h)));
+                        me.paginas.historias.insert(chave, Some(Rc::new(h)));
                     }
                     Err(e) => {
                         tracing::debug!(erro = %e, "história do álbum");
                         // sem rede: tenta de novo na próxima vez que uma página abrir. Esquecer já aqui fazia o
                         // quadro seguinte pedir outra vez, sem parar, enquanto a página estivesse aberta
-                        me.historias_sem_rede.push(chave);
+                        me.paginas.historias_sem_rede.push(chave);
                     }
                 }
                 cx.notify();

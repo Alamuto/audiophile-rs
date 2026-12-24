@@ -11,6 +11,7 @@
 
 pub(crate) mod desenho;
 
+use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use gpui_kit::{
@@ -21,6 +22,29 @@ use gpui_kit::{
 use crate::app::Casca;
 use crate::mola::Mola;
 use crate::sistema;
+
+/// O miniplayer aberto e a janela principal, para voltar a ela.
+#[derive(Default)]
+pub struct MiniUi {
+    pub janela: Option<AnyWindowHandle>,
+    /// a janela principal (para voltar a ela ao fechar o mini)
+    pub principal: Option<AnyWindowHandle>,
+    /// O painel que desliza de trás do mini (`mini::Gaveta`), enquanto o mini está aberto.
+    pub gaveta: Option<crate::telas::mini::Gaveta>,
+    /// Onde o botão desceu na capa do mini: vira arrasto da janela quando o mouse anda.
+    pub pega: Option<gpui_kit::Point<gpui_kit::Pixels>>,
+    /// A linha do tempo do mini sendo arrastada (0 a 1) e onde ela está na janela.
+    pub arrasto: Option<f32>,
+    pub trilha: Rc<std::cell::Cell<gpui_kit::Bounds<gpui_kit::Pixels>>>,
+    /// A opção do mini sob o mouse (a gaveta escreve o nome dela).
+    pub dica: Option<&'static str>,
+    /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
+    pub topo: Option<bool>,
+    /// Formato do mini já aplicado à janela (true: capa).
+    pub formato: Option<(bool, bool)>,
+    /// o mini travado foi puxado: o cadeado acende por um instante, mostrando por que não andou
+    pub pisca_trava: bool,
+}
 
 pub const LARGURA: f32 = 380.0;
 pub const ALTURA: f32 = 112.0;
@@ -245,8 +269,8 @@ impl Gaveta {
 
 /// Abre o mini (e minimiza a principal) ou fecha (e devolve a principal).
 pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
-    if let Some(h) = me.mini.take() {
-        let principal = me.principal;
+    if let Some(h) = me.mini.janela.take() {
+        let principal = me.mini.principal;
         let gaveta = largar(me);
         // fora do evento atual: o clique pode ter vindo da própria janela do mini
         cx.defer(move |cx| {
@@ -258,14 +282,14 @@ pub fn alternar(me: &mut Casca, window: &mut Window, cx: &mut Context<Casca>) {
         cx.notify();
         return;
     }
-    me.principal = Some(window.window_handle());
+    me.mini.principal = Some(window.window_handle());
     abrir(me, None, cx);
 }
 
 /// O formato mudou: a janela é refeita no tamanho novo, com o canto mais perto da borda da tela no mesmo
 /// lugar (mudar o tamanho da janela viva deixava o GPUI desenhando no tamanho antigo).
 pub fn reabrir(me: &mut Casca, window: &Window, cx: &mut Context<Casca>) {
-    let Some(h) = me.mini.take() else { return };
+    let Some(h) = me.mini.janela.take() else { return };
     let (mini, area, _) = medidas(window, cx);
     let gaveta = largar(me);
     cx.defer(move |cx| fechar([gaveta, Some(h)], cx));
@@ -274,12 +298,12 @@ pub fn reabrir(me: &mut Casca, window: &Window, cx: &mut Context<Casca>) {
 
 /// Zera o que era do mini aberto; devolve a janela da gaveta, para fechar.
 fn largar(me: &mut Casca) -> Option<AnyWindowHandle> {
-    me.mini_topo = None;
-    me.mini_formato = None;
-    me.mini_pega = None;
-    me.mini_arrasto = None;
-    me.mini_dica = None;
-    me.mini_gaveta.take().and_then(|g| g.janela)
+    me.mini.topo = None;
+    me.mini.formato = None;
+    me.mini.pega = None;
+    me.mini.arrasto = None;
+    me.mini.dica = None;
+    me.mini.gaveta.take().and_then(|g| g.janela)
 }
 
 fn fechar(janelas: [Option<AnyWindowHandle>; 2], cx: &mut App) {
@@ -342,7 +366,7 @@ fn abrir(me: &Casca, de: Option<(Ret, Ret)>, cx: &mut Context<Casca>) {
     // lido daqui (a casca está no meio de uma atualização: ler a entidade de novo entraria em pânico)
     let capa = me.motor.config().tocando.mini_estilo == "capa";
     let casca = cx.entity();
-    let principal = me.principal;
+    let principal = me.mini.principal;
     // fora da atualização da casca: abrir a janela já desenha o mini, que lê a casca
     cx.defer(move |cx| {
         let tela = cx
@@ -379,8 +403,8 @@ fn abrir(me: &Casca, de: Option<(Ret, Ret)>, cx: &mut Context<Casca>) {
             sistema::posicionar(hwnd_mini, 0, mini, true);
             let gaveta = em_pixels(tamanho_gaveta(capa), escala);
             casca.update(cx, |me, cx| {
-                me.mini = Some(h);
-                me.mini_gaveta = Some(Gaveta {
+                me.mini.janela = Some(h);
+                me.mini.gaveta = Some(Gaveta {
                     janela: None,
                     hwnd: 0,
                     hwnd_mini,
@@ -421,7 +445,7 @@ fn no_lugar(de: Option<(Ret, Ret)>, area: Ret, capa: bool, escala: f32) -> Ret {
 /// Cria a janela da gaveta. No Windows uma vez só, escondida atrás do mini (dali em diante ela só anda);
 /// nos outros sistemas uma janela aberta não muda de lugar, então ela nasce aberta e fecha ao sair.
 fn abrir_gaveta(casca: &Entity<Casca>, cx: &mut App) {
-    let Some((r, escala, dono)) = casca.read(cx).mini_gaveta.as_ref().map(|g| {
+    let Some((r, escala, dono)) = casca.read(cx).mini.gaveta.as_ref().map(|g| {
         let r = if cfg!(windows) {
             g.encaixe.fechada
         } else {
@@ -436,7 +460,7 @@ fn abrir_gaveta(casca: &Entity<Casca>, cx: &mut App) {
         cx.new(|cx| VistaGaveta {
             // escondida, não gasta quadros
             _observa: cx.observe(&alvo, |_, c, cx| {
-                if c.read(cx).mini_gaveta.as_ref().is_some_and(Gaveta::a_vista) {
+                if c.read(cx).mini.gaveta.as_ref().is_some_and(Gaveta::a_vista) {
                     cx.notify();
                 }
             }),
@@ -451,13 +475,13 @@ fn abrir_gaveta(casca: &Entity<Casca>, cx: &mut App) {
     sistema::sem_ativar(hwnd);
     sistema::prender_gaveta(dono);
     casca.update(cx, |me, cx| {
-        let Some(g) = me.mini_gaveta.as_mut().filter(|g| g.hwnd_mini == dono) else {
+        let Some(g) = me.mini.gaveta.as_mut().filter(|g| g.hwnd_mini == dono) else {
             return;
         };
         g.janela = Some(h);
         g.hwnd = hwnd;
         // a moldura e o "por cima" valem também para ela
-        me.mini_topo = None;
+        me.mini.topo = None;
         cx.notify();
     });
 }
@@ -467,7 +491,7 @@ fn abrir_gaveta(casca: &Entity<Casca>, cx: &mut App) {
 impl Casca {
     /// As janelas do mini e da gaveta, para o Windows (0: ainda não existe).
     pub(crate) fn mini_hwnds(&self) -> [isize; 2] {
-        self.mini_gaveta.as_ref().map_or([0; 2], |g| [g.hwnd_mini, g.hwnd])
+        self.mini.gaveta.as_ref().map_or([0; 2], |g| [g.hwnd_mini, g.hwnd])
     }
 
     /// Quanto da gaveta aparece agora: toda com o mouse em cima; o nome e o progresso com a música sempre à
@@ -488,7 +512,7 @@ impl Casca {
 
     /// O mouse chegou no mini ou na gaveta (ou o cadeado precisa ser visto): abre e passa a vigiar a saída.
     pub(crate) fn mini_abrir_gaveta(&mut self, cx: &mut Context<Self>) {
-        let Some(g) = self.mini_gaveta.as_mut() else { return };
+        let Some(g) = self.mini.gaveta.as_mut() else { return };
         if g.aberta {
             return;
         }
@@ -505,9 +529,9 @@ impl Casca {
             loop {
                 cx.background_executor().timer(Duration::from_millis(60)).await;
                 let segue = me.update(cx, |me, cx| {
-                    let segurar = sistema::mouse_apertado() || me.mini_arrasto.is_some() || me.mini_pisca_trava;
+                    let segurar = sistema::mouse_apertado() || me.mini.arrasto.is_some() || me.mini.pisca_trava;
                     let tocado = me.acesso.mini_toque.map(|q| q.elapsed() < SEM_TOQUE);
-                    let Some(g) = me.mini_gaveta.as_mut().filter(|g| g.hwnd_mini == dono) else {
+                    let Some(g) = me.mini.gaveta.as_mut().filter(|g| g.hwnd_mini == dono) else {
                         return false;
                     };
                     let dentro = match tocado {
@@ -523,7 +547,7 @@ impl Casca {
                     }
                     g.aberta = false;
                     g.vigiando = false;
-                    me.mini_dica = None;
+                    me.mini.dica = None;
                     cx.notify();
                     me.mini_animar(cx);
                     false
@@ -555,7 +579,7 @@ impl Casca {
             y: anda(de.y, tela.1 - pega.1, area.y, area.base() - de.a),
             ..de
         };
-        if let Some(g) = &self.mini_gaveta {
+        if let Some(g) = &self.mini.gaveta {
             sistema::posicionar(g.hwnd_mini, 0, r, true);
         }
     }
@@ -564,7 +588,7 @@ impl Casca {
     pub(crate) fn mini_moveu(&mut self, window: &Window, cx: &mut Context<Self>) {
         let (mini, area, escala) = medidas(window, cx);
         let (tam, aba) = self.mini_medidas_gaveta(escala);
-        let Some(g) = self.mini_gaveta.as_mut() else { return };
+        let Some(g) = self.mini.gaveta.as_mut() else { return };
         if (g.mini, g.area, g.escala) == (mini, area, escala) {
             return;
         }
@@ -582,7 +606,7 @@ impl Casca {
 
     /// Faz a gaveta andar até o alvo de agora, nos quadros da janela do mini (a principal está minimizada).
     pub(crate) fn mini_animar(&mut self, cx: &mut Context<Self>) {
-        let (Some(h), Some(g)) = (self.mini, self.mini_gaveta.as_mut()) else {
+        let (Some(h), Some(g)) = (self.mini.janela, self.mini.gaveta.as_mut()) else {
             return;
         };
         if std::mem::replace(&mut g.animando, true) {
@@ -597,7 +621,7 @@ impl Casca {
 
     /// Um quadro do deslize. Devolve se ainda falta andar.
     fn mini_passo(&mut self, cx: &mut Context<Self>) -> bool {
-        let Some(g) = self.mini_gaveta.as_ref() else {
+        let Some(g) = self.mini.gaveta.as_ref() else {
             return false;
         };
         let (tam, aba) = self.mini_medidas_gaveta(g.escala);
@@ -606,7 +630,7 @@ impl Casca {
         let trocar = certo.lado != g.encaixe.lado;
         let alvo = if trocar { 0.0 } else { self.mini_alvo(g) };
         let saltar = self.reduzido || !cfg!(windows);
-        let Some(g) = self.mini_gaveta.as_mut() else {
+        let Some(g) = self.mini.gaveta.as_mut() else {
             return false;
         };
         let dt = g.quadro.elapsed().as_secs_f32();
@@ -636,7 +660,7 @@ impl Casca {
     /// Põe a janela da gaveta onde a mola está, logo atrás do mini. Dali em diante ela anda junto com ele
     /// sozinha (`sistema::por_gaveta`).
     pub(crate) fn mini_por_gaveta(&self) {
-        let Some(g) = &self.mini_gaveta else { return };
+        let Some(g) = &self.mini.gaveta else { return };
         if g.hwnd == 0 {
             return;
         }
@@ -652,7 +676,7 @@ impl Casca {
 
     /// Fora do Windows: a janela da gaveta existe só enquanto aberta.
     fn mini_gaveta_sem_mover(&mut self, cx: &mut Context<Self>) {
-        let Some(g) = self.mini_gaveta.as_mut() else { return };
+        let Some(g) = self.mini.gaveta.as_mut() else { return };
         let mostrar = g.mola.pos > 0.0;
         let velha = g.janela.take();
         let casca = cx.entity();

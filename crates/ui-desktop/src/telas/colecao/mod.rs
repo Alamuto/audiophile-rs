@@ -112,7 +112,7 @@ impl Casca {
     /// lista da biblioteca).
     pub fn tela_do_filtro(&self) -> Tela {
         let inicio = self.tela == Tela::Inicio || (self.tela == Tela::Tocando && self.atual.is_none());
-        if inicio && self.inicio_filtro == "faixas" {
+        if inicio && self.inicio.filtro == "faixas" {
             Tela::Faixas
         } else {
             self.tela
@@ -179,8 +179,8 @@ impl Casca {
     }
 
     pub fn abrir_detalhe(&mut self, d: Detalhe) {
-        for k in std::mem::take(&mut self.historias_sem_rede) {
-            self.historias.remove(&k);
+        for k in std::mem::take(&mut self.paginas.historias_sem_rede) {
+            self.paginas.historias.remove(&k);
         }
         self.detalhe = Some(d);
         self.menu_ordem = false;

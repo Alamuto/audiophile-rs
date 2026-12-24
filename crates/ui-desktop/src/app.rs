@@ -23,7 +23,7 @@ use core_store::{Contagens, ParaTocar};
 use engine::Motor;
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::{
-    AnyWindowHandle, AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window,
+    AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window,
 };
 
 use crate::capas_lru::CapasLru;
@@ -430,6 +430,10 @@ pub struct Aviso {
 }
 
 pub struct Casca {
+    pub paginas: crate::telas::paginas::PaginasUi,
+    pub buscar: crate::telas::buscar::BuscarUi,
+    pub inicio: crate::telas::inicio::InicioUi,
+    pub mini: crate::telas::mini::MiniUi,
     pub feedback: crate::telas::feedback::FeedbackUi,
     pub spotify: crate::telas::spotify::SpotifyUi,
     pub plugins: crate::telas::plugins::PluginsUi,
@@ -534,9 +538,6 @@ pub struct Casca {
     _assinatura_filtro: Subscription,
     _assinatura_nome: Subscription,
     _assinatura_youtube: Subscription,
-    /// O campo da aba Buscar (R7.2): a aba vira este campo quando está ativa.
-    pub busca: Entity<InputState>,
-    _assinatura_busca: Subscription,
     pub detalhe: Option<Detalhe>,
     pub pasta_atual: Option<String>,
     pub menu_ordem: bool,
@@ -554,8 +555,6 @@ pub struct Casca {
     pub rolagens: HashMap<&'static str, gpui_kit::UniformListScrollHandle>,
     /// Modo toque, alto contraste e teclado na tela (acesso_ui.rs).
     pub acesso: crate::acesso_ui::Estado,
-    /// prateleiras da página Início (refeitas quando a coleção muda ou vira o dia)
-    pub prateleiras: Option<Rc<crate::render::Prateleiras>>,
     /// rolagens lidas da sessão, aplicadas quando cada lista aparece pela primeira vez
     pub rolagens_salvas: HashMap<String, f32>,
     /// rolar a lista até a faixa tocando no próximo quadro
@@ -590,9 +589,6 @@ pub struct Casca {
     pub capa_cheia: bool,
     /// último movimento do mouse na capa cheia (os controles somem depois de um tempo parado)
     pub capa_cheia_mov: std::time::Instant,
-    pub mini: Option<AnyWindowHandle>,
-    /// a janela principal (para voltar a ela ao fechar o mini)
-    pub principal: Option<AnyWindowHandle>,
     /// id da faixa → índice em `colecao.faixas`
     pub por_id: HashMap<i64, usize>,
     /// item com o cursor do teclado, por tela da coleção
@@ -611,19 +607,6 @@ pub struct Casca {
     pub escolhendo: bool,
     /// A pasta da coleção mudou com a leitura em andamento: lê de novo quando ela acabar.
     pub reler_colecao: bool,
-    /// O painel que desliza de trás do mini (`mini::Gaveta`), enquanto o mini está aberto.
-    pub mini_gaveta: Option<crate::telas::mini::Gaveta>,
-    /// Onde o botão desceu na capa do mini: vira arrasto da janela quando o mouse anda.
-    pub mini_pega: Option<gpui_kit::Point<gpui_kit::Pixels>>,
-    /// A linha do tempo do mini sendo arrastada (0 a 1) e onde ela está na janela.
-    pub mini_arrasto: Option<f32>,
-    pub mini_trilha: Rc<std::cell::Cell<gpui_kit::Bounds<gpui_kit::Pixels>>>,
-    /// A opção do mini sob o mouse (a gaveta escreve o nome dela).
-    pub mini_dica: Option<&'static str>,
-    /// O "por cima" já aplicado à janela do mini (None: ainda não, logo depois de abrir).
-    pub mini_topo: Option<bool>,
-    /// Formato do mini já aplicado à janela (true: capa).
-    pub mini_formato: Option<(bool, bool)>,
     /// Bandas do visualizador já suavizadas (sobem rápido, descem devagar) e quando mediram.
     /// R8.9: o visualizador é uma ilha (`ilhas::Visualizador`); a casca só diz onde e como
     pub vis_estado: crate::ilhas::VisCompartilhado,
@@ -673,45 +656,21 @@ pub struct Casca {
     pub dormir: Option<crate::telas::barra::dormir::Dormir>,
     pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
     pub letra_flutuante: bool,
-    /// R7.4: Início (modo personalizar, pílula ativa, carrosséis) e o último clique (para menus)
-    pub inicio_editando: bool,
-    pub inicio_filtro: &'static str,
     /// Filtros da lista de faixas além do texto (artista, álbum, gênero, estrelas, qualidade).
     pub facetas: core_library::facetas::Facetas,
     /// A procura de letras em massa em curso (e o resumo da última).
     pub letras_massa: Option<std::sync::Arc<engine::letras::Progresso>>,
-    /// "Mais tocadas" das páginas de artista (popularidade guardada, pedidos à esteira)
-    pub populares: crate::telas::paginas::populares::Populares,
     pub letras_resumo: Option<String>,
-    pub rolagens_inicio: HashMap<String, ScrollHandle>,
-    pub rolagem_inicio_v: ScrollHandle,
     pub mouse: (f32, f32),
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
     pub descobrir: crate::telas::descobrir::Descobrir,
     pub trecho: crate::trecho_ui::Trecho,
     pub descobrir_salvas: std::collections::HashSet<String>,
-    /// R7.6: a aba de resultado aberta e a categoria do Explorar
-    pub busca_aba: usize,
-    /// histórico da busca, a mais recente primeiro; `buscas_todas` abre a lista inteira
-    pub buscas: Vec<String>,
     /// retorno R9, item 22: a lateral arrastada (largura) e o arrasto em curso (x e largura no começo)
     pub largura_lateral: Option<f32>,
     /// os últimos comandos escolhidos na paleta (a chave de cada um), o mais recente primeiro
     pub paleta_recentes: Vec<String>,
     pub arrastando_lateral: Option<(f32, f32)>,
-    pub buscas_todas: bool,
-    pub busca_categoria: Option<crate::telas::buscar::Categoria>,
-    pub rolagem_busca: ScrollHandle,
-    /// R7.7: as páginas
-    pub artista_aba: usize,
-    pub faixa_aba: usize,
-    pub rolagem_pagina: ScrollHandle,
-    pub busca_artista: Entity<InputState>,
-    pub cache_artista: Option<crate::telas::paginas::CachePagina>,
-    pub info_faixa: Option<Rc<crate::telas::paginas::InfoFaixa>>,
-    pub ocultas: std::collections::HashSet<String>,
-    /// a faixa escondida que o usuário mandou tocar (essa não é pulada)
-    pub tocar_explicito: Option<String>,
     pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
     pub midia_estado: Option<Estado>,
     pub midia_pos: Option<(f64, Instant)>,
@@ -754,18 +713,11 @@ pub struct Casca {
     /// Equalizador paramétrico: o filtro escolhido, o que está sendo arrastado (com a escala em dB do
     /// gráfico no começo do arrasto) e a caixa do gráfico na tela.
     pub eq_sel: usize,
-    /// o mini travado foi puxado: o cadeado acende por um instante, mostrando por que não andou
-    pub mini_pisca_trava: bool,
     pub eq_arrasto: Option<(usize, f64)>,
     pub eq_caixa: Rc<Cell<Bounds<Pixels>>>,
     pub ajuste_bounds: HashMap<crate::telas::config::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
-    /// retorno R9, item 16: a conferência de sem perda da coleção
-    /// retorno R9, item 24: histórias dos álbuns ("artista\u{1f}álbum"; `None`: buscando)
-    pub historias: std::collections::HashMap<String, Option<std::rc::Rc<engine::historia::Historia>>>,
-    /// As que a rede não deixou buscar: pedidas de novo quando uma página abrir.
-    pub historias_sem_rede: Vec<String>,
     /// "Atualizar agora" rodando (as revisões do observador não contam)
     pub atualizando: bool,
     pub observador: Option<core_library::observar::Observador>,
@@ -912,19 +864,6 @@ impl Casca {
         });
 
         let filtro = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Filtrar")));
-        let busca = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("O que você quer ouvir?")));
-        let ocultas_cfg: std::collections::HashSet<String> =
-            motor.config().interface.faixas_ocultas.iter().cloned().collect();
-        let busca_artista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar neste artista")));
-        let assinatura_busca = cx.subscribe_in(&busca, window, |this: &mut Self, campo, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::PressEnter { .. }) {
-                let q = campo.read(cx).value().to_string();
-                this.lembrar_busca(&q);
-            }
-            if matches!(ev, InputEvent::Change | InputEvent::PressEnter { .. }) {
-                cx.notify();
-            }
-        });
         let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 let q = this.filtro.read(cx).value().to_string();
@@ -990,7 +929,14 @@ impl Casca {
         molas.insert("letra_y".into(), Mola::de("smooth", 0.0).em_pixels());
         molas.insert("voo".into(), Mola::de("smooth", 1.0));
 
+        let ui_inicio = crate::telas::inicio::InicioUi::novo();
+        let ui_buscar = crate::telas::buscar::BuscarUi::novo(&sessao, window, cx);
+        let ui_paginas = crate::telas::paginas::PaginasUi::novo(&motor, window, cx);
         let mut me = Self {
+            paginas: ui_paginas,
+            buscar: ui_buscar,
+            inicio: ui_inicio,
+            mini: Default::default(),
             feedback,
             spotify: Default::default(),
             plugins: Default::default(),
@@ -1096,8 +1042,6 @@ impl Casca {
             _assinatura_filtro: assinatura_filtro,
             _assinatura_nome: assinatura_nome,
             _assinatura_youtube: assinatura_youtube,
-            busca,
-            _assinatura_busca: assinatura_busca,
             detalhe: None,
             pasta_atual: None,
             menu_ordem: false,
@@ -1117,7 +1061,6 @@ impl Casca {
             ancora_sel: None,
             rolagens: HashMap::new(),
             acesso: crate::acesso_ui::Estado::novo(cx),
-            prateleiras: None,
             capas_lru,
             grades: HashMap::new(),
             grades_pendentes: HashSet::new(),
@@ -1136,8 +1079,6 @@ impl Casca {
             menu: None,
             capa_cheia: false,
             capa_cheia_mov: std::time::Instant::now(),
-            mini: None,
-            principal: None,
             por_id: HashMap::new(),
             cursor: HashMap::new(),
             cursor_visivel: false,
@@ -1149,13 +1090,6 @@ impl Casca {
             boas_vindas_fechando: false,
             escolhendo: false,
             reler_colecao: false,
-            mini_gaveta: None,
-            mini_pega: None,
-            mini_arrasto: None,
-            mini_trilha: Rc::default(),
-            mini_dica: None,
-            mini_topo: None,
-            mini_formato: None,
             vis_estado: Default::default(),
             vis: None,
             prog_estado: Default::default(),
@@ -1186,34 +1120,16 @@ impl Casca {
             dormir: None,
             onda: None,
             letra_flutuante: false,
-            inicio_editando: false,
-            inicio_filtro: "tudo",
             facetas: Default::default(),
             letras_massa: None,
-            populares: Default::default(),
             letras_resumo: None,
-            rolagens_inicio: HashMap::new(),
-            rolagem_inicio_v: ScrollHandle::new(),
             mouse: (0.0, 0.0),
             descobrir: Default::default(),
             trecho: crate::trecho_ui::Trecho::novo(saida_do_trecho),
             descobrir_salvas: Default::default(),
-            busca_aba: 0,
-            buscas: sessao.buscas.clone(),
             paleta_recentes: sessao.paleta_recentes.clone(),
             largura_lateral: sessao.largura_lateral,
             arrastando_lateral: None,
-            buscas_todas: false,
-            busca_categoria: None,
-            rolagem_busca: ScrollHandle::new(),
-            artista_aba: 0,
-            faixa_aba: 0,
-            rolagem_pagina: ScrollHandle::new(),
-            busca_artista,
-            cache_artista: None,
-            info_faixa: None,
-            ocultas: ocultas_cfg,
-            tocar_explicito: None,
             faixa_servicos: None,
             midia_estado: None,
             midia_pos: None,
@@ -1239,13 +1155,10 @@ impl Casca {
             config_em_edicao: None,
             arrastando_ajuste: None,
             eq_sel: 0,
-            mini_pisca_trava: false,
             eq_arrasto: None,
             eq_caixa: Rc::default(),
             ajuste_bounds: HashMap::new(),
             varredura: None,
-            historias: Default::default(),
-            historias_sem_rede: Vec::new(),
             atualizando: false,
             observador: None,
             avisar_atalhos: false,
@@ -1311,8 +1224,8 @@ impl Casca {
                         me.fixados_lateral = None;
                         // a chave destes é o endereço da coleção, e a memória de uma que se foi pode voltar com
                         // outra: os índices velhos passavam do fim (pânico no Início)
-                        me.prateleiras = None;
-                        me.cache_artista = None;
+                        me.inicio.prateleiras = None;
+                        me.paginas.cache_artista = None;
                         me.estatisticas.feita = None;
                         me.colecao_ms = Some(ms);
                         me.verificador.recontar = true;
@@ -1423,7 +1336,7 @@ impl Casca {
             inicio.min(v.len() - 1)
         };
         // a escondida que você escolheu tocar não é pulada
-        self.tocar_explicito = Some(v[inicio].caminho.clone());
+        self.paginas.tocar_explicito = Some(v[inicio].caminho.clone());
         self.icone_playlist = None;
         self.lista_tocando = None;
         let bloco = self.bloco_daqui();
@@ -2367,7 +2280,7 @@ impl Casca {
             && !matches!(self.tela, Tela::Tocando | Tela::Descobrir | Tela::Buscar)
             && !self.capa_cheia
             && !self.letra_flutuante
-            && self.mini.is_none()
+            && self.mini.janela.is_none()
             && self.arrastando_busca.is_none()
     }
 
@@ -2464,7 +2377,7 @@ impl Casca {
                 .map(|a| (a.lugar.tela.chave().to_owned(), a.lugar.playlist.unwrap_or(0)))
                 .collect(),
             aba_ativa: self.abas.ativa,
-            buscas: self.buscas.clone(),
+            buscas: self.buscar.recentes.clone(),
             largura_lateral: self.largura_lateral,
             paleta_recentes: self.paleta_recentes.clone(),
             rolagens: if self.motor.config().vista.lembrar_rolagem {

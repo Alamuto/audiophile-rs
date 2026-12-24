@@ -4,10 +4,55 @@
 
 pub(crate) mod desenho;
 
+use crate::sessao::Sessao;
 use core_library::colecao::Colecao;
+use gpui_kit::AppContext;
+use gpui_kit::Entity;
+use gpui_kit::ScrollHandle;
+use gpui_kit::Subscription;
+use gpui_kit::component::input::InputEvent;
+use gpui_kit::component::input::InputState;
 use gpui_kit::{Context, Window};
 
 use crate::app::{Casca, Tela};
+
+/// O estado da aba Buscar.
+pub struct BuscarUi {
+    /// O campo da aba Buscar (R7.2): a aba vira este campo quando está ativa.
+    pub campo: Entity<InputState>,
+    pub _assinatura: Subscription,
+    /// R7.6: a aba de resultado aberta e a categoria do Explorar
+    pub aba: usize,
+    /// histórico da busca, a mais recente primeiro; `recentes_todas` abre a lista inteira
+    pub recentes: Vec<String>,
+    pub recentes_todas: bool,
+    pub categoria: Option<crate::telas::buscar::Categoria>,
+    pub rolagem: ScrollHandle,
+}
+
+impl BuscarUi {
+    pub fn novo(sessao: &Sessao, window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let busca = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("O que você quer ouvir?")));
+        let assinatura_busca = cx.subscribe_in(&busca, window, |this: &mut Casca, campo, ev: &InputEvent, _, cx| {
+            if matches!(ev, InputEvent::PressEnter { .. }) {
+                let q = campo.read(cx).value().to_string();
+                this.lembrar_busca(&q);
+            }
+            if matches!(ev, InputEvent::Change | InputEvent::PressEnter { .. }) {
+                cx.notify();
+            }
+        });
+        Self {
+            campo: busca,
+            _assinatura: assinatura_busca,
+            aba: 0,
+            recentes: sessao.buscas.clone(),
+            recentes_todas: false,
+            categoria: None,
+            rolagem: ScrollHandle::new(),
+        }
+    }
+}
 
 /// As abas de resultado, na ordem em que aparecem.
 pub const ABAS: [&str; 8] = [
@@ -164,37 +209,37 @@ pub fn lembrar(historico: &mut Vec<String>, q: &str) -> bool {
 
 impl Casca {
     pub fn lembrar_busca(&mut self, q: &str) {
-        if lembrar(&mut self.buscas, q) {
+        if lembrar(&mut self.buscar.recentes, q) {
             self.sessao_mudou = true;
         }
     }
 
     /// Busca limpa e com o cursor no campo; o que estava escrito vai para o histórico.
     pub fn busca_nova(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let q = self.busca.read(cx).value().to_string();
+        let q = self.buscar.campo.read(cx).value().to_string();
         self.lembrar_busca(&q);
-        self.busca.update(cx, |s, cx| {
+        self.buscar.campo.update(cx, |s, cx| {
             s.set_value("", window, cx);
             s.focus(window, cx);
         });
-        self.busca_aba = 0;
-        self.busca_categoria = None;
-        self.buscas_todas = false;
-        self.rolagem_busca.set_offset(Default::default());
+        self.buscar.aba = 0;
+        self.buscar.categoria = None;
+        self.buscar.recentes_todas = false;
+        self.buscar.rolagem.set_offset(Default::default());
     }
 
     pub fn executar_busca(&mut self, a: &AcaoBusca, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoBusca::Aba(i) => {
-                self.busca_aba = (*i).min(ABAS.len() - 1);
-                self.rolagem_busca.set_offset(Default::default());
+                self.buscar.aba = (*i).min(ABAS.len() - 1);
+                self.buscar.rolagem.set_offset(Default::default());
             }
             AcaoBusca::Categoria(k) => {
-                self.busca_categoria = *k;
-                self.rolagem_busca.set_offset(Default::default());
+                self.buscar.categoria = *k;
+                self.buscar.rolagem.set_offset(Default::default());
             }
             AcaoBusca::Soulseek => {
-                let q = self.busca.read(cx).value().trim().to_string();
+                let q = self.buscar.campo.read(cx).value().trim().to_string();
                 if q.is_empty() {
                     return;
                 }
@@ -204,21 +249,21 @@ impl Casca {
             }
             AcaoBusca::Recente(q) => {
                 self.lembrar_busca(q);
-                self.busca.update(cx, |s, cx| {
+                self.buscar.campo.update(cx, |s, cx| {
                     s.set_value(q.clone(), window, cx);
                     s.focus(window, cx);
                 });
-                self.busca_aba = 0;
-                self.rolagem_busca.set_offset(Default::default());
+                self.buscar.aba = 0;
+                self.buscar.rolagem.set_offset(Default::default());
             }
             AcaoBusca::Esquecer(q) => {
-                self.buscas.retain(|h| h != q);
+                self.buscar.recentes.retain(|h| h != q);
                 self.sessao_mudou = true;
             }
-            AcaoBusca::HistoricoInteiro(b) => self.buscas_todas = *b,
+            AcaoBusca::HistoricoInteiro(b) => self.buscar.recentes_todas = *b,
             AcaoBusca::LimparHistorico => {
-                self.buscas.clear();
-                self.buscas_todas = false;
+                self.buscar.recentes.clear();
+                self.buscar.recentes_todas = false;
                 self.sessao_mudou = true;
             }
         }
