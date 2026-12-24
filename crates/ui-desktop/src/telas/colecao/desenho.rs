@@ -1769,10 +1769,12 @@ impl Casca {
                     r.map(|l| {
                         let mut linha = div().w_full().flex().gap(px(16.0)).pb(px(16.0));
                         for i in l * cols..((l + 1) * cols).min(lista.len()) {
-                            linha = linha.child(
-                                me.ladrilho_genero(lista[i], w, &mut Desenho { v: &vv, cx })
-                                    .when(cur == Some(i), |d| d.border_2().border_color(acc)),
-                            );
+                            linha = linha.child(me.ladrilho_genero(
+                                lista[i],
+                                w,
+                                (cur == Some(i)).then_some(acc),
+                                &mut Desenho { v: &vv, cx },
+                            ));
                         }
                         linha
                     })
@@ -1792,7 +1794,7 @@ impl Casca {
             .child(div().flex_1().min_h_0().child(corpo))
     }
 
-    fn ladrilho_genero(&mut self, gi: usize, w: f32, ds: &mut Desenho) -> Stateful<Div> {
+    fn ladrilho_genero(&mut self, gi: usize, w: f32, cursor: Option<Hsla>, ds: &mut Desenho) -> Stateful<Div> {
         let Some(c) = self.colecao.clone() else {
             return div().id(("gen", gi));
         };
@@ -1807,12 +1809,12 @@ impl Casca {
         let a = cor_do_nome(&nome, 0.52, 0.11);
         let b = cor_do_nome_girada(&nome, 0.42, 0.10, 35.0);
         let texto = cor::sobre(a);
-        div()
-            .id(("gen", gi))
+        // só o desenho sobe: se a área do mouse subisse junto, na beirada de baixo ele sairia dela, o cartão desceria
+        // e tudo recomeçaria a cada quadro
+        let cartao = div()
             .relative()
             .top(px(-3.0 * h))
-            .w(px(w))
-            .h(px(ALTURA_GENERO))
+            .size_full()
             .p(px(16.0))
             .rounded(px(t().raio.card))
             .overflow_hidden()
@@ -1825,7 +1827,6 @@ impl Casca {
             .flex()
             .flex_col()
             .justify_between()
-            .cursor_pointer()
             .child(
                 tipo(div(), t().tipo.headline)
                     .text_color(hsla(texto))
@@ -1842,6 +1843,14 @@ impl Casca {
                         plural(g.faixas.len(), tr!("faixa"), tr!("faixas"))
                     )),
             )
+            .when_some(cursor, |d, c| d.border_2().border_color(c));
+        div()
+            .id(("gen", gi))
+            .w(px(w))
+            .rounded(px(t().raio.card))
+            .h(px(ALTURA_GENERO))
+            .cursor_pointer()
+            .child(cartao)
             .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hg{gi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();

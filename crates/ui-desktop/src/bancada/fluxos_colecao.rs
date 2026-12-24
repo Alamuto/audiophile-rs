@@ -3,9 +3,12 @@
 
 use std::sync::Arc;
 
+use core_model::trava::Trava as _;
+use gpui_kit::{point, px};
+
 use super::Elemento;
 use super::fluxos_dialogos::{centro, mover};
-use super::sem_janela::Bancada;
+use super::sem_janela::{Bancada, CASO};
 use crate::app::Tela;
 use crate::telas::config::{AcaoConfig, Secao};
 use crate::telas::playlists::NoArvore;
@@ -193,4 +196,103 @@ fn linhas_que_abrem(b: &mut Bancada, s: Secao) -> Result<usize, String> {
         n += 1;
     }
     Ok(n)
+}
+
+/// O mouse chega a um elemento e ele não pode fugir: se a área dele encolhe ou anda para longe de onde o mouse o achou,
+/// na beirada ele perde o mouse, volta, ganha de novo, e treme sem parar (os cartões de Gêneros faziam isso até a 2.5.1).
+/// Passa por todas as telas e seções da configuração, rolando, nos dois primeiros de cada tipo e tamanho de elemento.
+pub(super) fn pairar_firme(b: &mut Bancada) -> Result<Option<String>, String> {
+    let mut tipos = std::collections::HashMap::new();
+    let mut vistos = 0;
+    let telas = Tela::TODAS.iter().filter(|t| **t != Tela::Config);
+    let lugares: Vec<(Tela, Option<Secao>)> = telas
+        .map(|t| (*t, None))
+        .chain(Secao::TODAS.into_iter().map(|s| (Tela::Config, Some(s))))
+        .collect();
+    for (tela, secao) in lugares {
+        b.ir(tela);
+        if let Some(s) = secao {
+            trocar_secao(b, s);
+        }
+        for _ in 0..8 {
+            mover(b, FORA, None);
+            b.quadros(3);
+            let arv = b.arvore();
+            for e in arv.acionaveis().filter(|e| !e.nome.is_empty()) {
+                // "conteudo.pagina.gen-12" e "conteudo.pagina.gen-3" são do mesmo tipo
+                let tipo: String = e.nome.chars().filter(|c| !c.is_ascii_digit()).collect();
+                let n = tipos.entry((tipo, e.area[2] as i32, e.area[3] as i32)).or_insert(0);
+                if *n < 2 {
+                    *n += 1;
+                    vistos += usize::from(pairar_na_beirada(b, &e.nome));
+                }
+            }
+            // a maior rolagem da página desce uma janela, até o fim
+            let Some(r) = arv
+                .elementos
+                .iter()
+                .filter(|e| e.papel == "rolagem" && e.nome.starts_with("conteudo.") && e.visivel[3] > 100.0)
+                .max_by(|a, b| (a.visivel[2] * a.visivel[3]).total_cmp(&(b.visivel[2] * b.visivel[3])))
+            else {
+                break;
+            };
+            let onde = |a: &super::Arvore| a.elementos.iter().map(|e| (e.nome.clone(), e.area)).collect::<Vec<_>>();
+            mover(b, FORA, None);
+            b.quadros(2);
+            let antes = onde(&b.arvore());
+            let rolar = super::Acao::Rolar {
+                alvo: r.nome.clone(),
+                dy: r.visivel[3] * 0.7,
+            };
+            if b.acao(&rolar).is_err() {
+                break;
+            }
+            mover(b, FORA, None);
+            b.quadros(2);
+            if onde(&b.arvore()) == antes {
+                break;
+            }
+        }
+    }
+    b.ir(Tela::Inicio);
+    if vistos < 50 {
+        return Err(format!("só {vistos} elementos conferidos"));
+    }
+    Ok(None)
+}
+
+/// Um canto sem nada que reaja ao mouse.
+const FORA: gpui_kit::Point<gpui_kit::Pixels> = point(px(1.0), px(1.0));
+
+/// Põe o mouse no elemento e depois na faixa que ele deixou descoberta ao reagir: quem treme não para mais de se
+/// redesenhar, e o vigia da bancada acusa o travamento com o nome dele no caso. Devolve se deu para conferir.
+fn pairar_na_beirada(b: &mut Bancada, nome: &str) -> bool {
+    let area = |b: &mut Bancada| b.arvore().elementos.iter().find(|e| e.nome == nome).cloned();
+    mover(b, FORA, None);
+    b.quadros(2);
+    let Some(antes) = area(b).filter(|e| !e.coberto && e.visivel[2] > 1.0 && e.visivel[3] > 1.0) else {
+        return false;
+    };
+    mover(b, centro(&antes), None);
+    b.quadros(2);
+    // saiu da tela (um botão que só existe sem o mouse): não há o que tremer
+    let Some(depois) = area(b) else { return false };
+    let ([x, y, w, h], [x2, y2, w2, h2]) = (antes.visivel, depois.area);
+    let (cx, cy, dir, baixo) = (x + w / 2.0, y + h / 2.0, x + w, y + h);
+    let faixas = [
+        (y2 > y + 0.5).then(|| (cx, (y + y2.min(baixo)) / 2.0)),
+        (y2 + h2 < baixo - 0.5).then(|| (cx, (baixo + (y2 + h2).max(y)) / 2.0)),
+        (x2 > x + 0.5).then(|| ((x + x2.min(dir)) / 2.0, cy)),
+        (x2 + w2 < dir - 0.5).then(|| ((dir + (x2 + w2).max(x)) / 2.0, cy)),
+    ];
+    let caso = CASO.trava().clone();
+    for (mx, my) in faixas.into_iter().flatten() {
+        *CASO.trava() = format!("{caso} > {nome} foge do mouse em ({mx}, {my})");
+        mover(b, FORA, None);
+        b.quadros(2);
+        mover(b, point(px(mx), px(my)), None);
+        b.quadros(2);
+    }
+    *CASO.trava() = caso;
+    true
 }

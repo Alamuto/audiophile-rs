@@ -1823,7 +1823,9 @@ impl Casca {
             .gap(px(8.0))
             .child(
                 div()
-                    .mt(px(-2.0 * h))
+                    // sem mudar a altura do cartão: encolhido, ele sairia de baixo do mouse na beirada
+                    .relative()
+                    .top(px(-2.0 * h))
                     .shadow(sombra(if h > 0.5 { 2 } else { 1 }, self.escuro()))
                     .rounded(px(10.0))
                     .child(amostra),

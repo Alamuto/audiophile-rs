@@ -256,6 +256,7 @@ impl Casca {
             linha = linha.child(
                 div()
                     .id(("fb_nota", n as usize))
+                    .aria_label(trf!("Nota {k} de 5", k = n))
                     .size(px(36.0))
                     .rounded_full()
                     .bg(v.ac_a(0.10 * h))

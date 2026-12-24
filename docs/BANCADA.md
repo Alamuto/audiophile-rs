@@ -187,6 +187,9 @@ todas as telas com a barra de rolagem larga, que não pode cobrir texto. As aç�
 `lateral_guardada` confere que a lateral não reordena a coleção entre um quadro e outro e que já mostra as playlists
 enquanto a coleção é montada; `faixas_colunas`, que os cabeçalhos da tabela de Faixas têm lugar e não se sobrepõem;
 `config_linha`, que a linha das Configurações aberta pelo mouse não encolhe quando ele desce para a seguinte.
+`pairar_firme` passa o mouse, em todas as telas e seções da configuração, pela faixa que um elemento deixa descoberta ao
+reagir a ele: quem sobe ou encolhe com a própria área do mouse treme sem parar na beirada (o desenho pode subir; a área
+com o `on_hover` fica parada). O defeito aparece como travamento, com o nome do elemento no caso.
 `colecao_encolhe` tira um álbum da coleção: o que as telas guardaram da anterior tem de sair (um índice velho
 derrubava o Início).
 
@@ -242,6 +245,11 @@ teste com biblioteca gerada, abre o app e espera o canal; `bancada.py canal ...`
   Trabalho pesado de fundo (montar 100–500 mil faixas com disco lento, gerar o pacote de diagnóstico, simular a
   migração) aparece como "travou" sem ser travamento no app de verdade: confira a pilha (`preso em`) antes de
   tratar como defeito. Os da primeira rodada completa (2026-12-22) eram todos desse tipo.
+- Sem janela, o GPUI redesenha dentro do próprio evento até nada mais mudar. Uma tela que pede outro quadro a cada quadro
+  trava ali (`flush_effects` e `draw` na pilha, "preso em: entregar o evento"); no app de verdade ela não trava: treme e
+  gasta processador. É defeito do app do mesmo jeito.
+- O `aleatorio` com a mesma semente sorteia os mesmos números, mas o que está na tela em cada passo varia um pouco com o
+  relógio de verdade: para repetir um caso raro, rode a semente umas vinte vezes ou monte um `roteiro` com o alvo pelo nome.
 - O dedo da bancada entra depois do Windows: a tradução das mensagens de toque, a inércia numa tela de verdade, o teclado na
   tela e o que o leitor de tela fala só se provam num aparelho com toque.
 - Áudio de verdade, celular, plugins e navegador falsos, downloads completos do Soulseek, a bandeja e a segunda
