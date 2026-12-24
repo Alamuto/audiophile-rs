@@ -444,7 +444,7 @@ impl Casca {
         if self.listas.selecionada().is_some_and(|p| !p.regras.is_empty()) {
             self.recalcular_itens();
         }
-        self.vistas = crate::app::Vistas::default();
+        self.vistas = crate::telas::colecao::Vistas::default();
     }
 
     /// Muda as faixas da coleção em memória (a cópia só acontece se outro dono segura a coleção).
@@ -797,14 +797,6 @@ impl Casca {
             }
             _ => {}
         }
-    }
-
-    pub(crate) fn fechar_menu_ctx(&mut self) {
-        self.menu = None;
-        self.listas.pagina_menu = false;
-        self.listas.menu_extras = false;
-        self.listas.nova_no_menu = false;
-        self.alvo("menu_ctx", "snappy", 0.0);
     }
 
     // ------------------------------------------------------------------ ações

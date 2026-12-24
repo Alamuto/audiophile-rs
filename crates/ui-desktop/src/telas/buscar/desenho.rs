@@ -2,10 +2,10 @@
 //! explora a coleção por categorias (Descobrir, Da sua coleção, Gêneros, Décadas); com texto, mostra
 //! os resultados em abas sublinhadas: Tudo, Faixas, Álbuns, Artistas, Playlists e Soulseek.
 
-use crate::render::colecao::VAO;
-use crate::render::colecao::{cor_do_nome, cor_do_nome_girada};
 use crate::render::*;
 use crate::telas::buscar::{ABA_CATALOGO, ABA_PLUGINS, ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
+use crate::telas::colecao::desenho::VAO;
+use crate::telas::colecao::desenho::{cor_do_nome, cor_do_nome_girada};
 
 /// O que a busca achou (calculado a cada quadro: a coleção já tem os índices prontos).
 struct Achados {
@@ -117,7 +117,7 @@ impl Casca {
             if n == 0 && cat != Categoria::Chegou {
                 continue;
             }
-            let sub = crate::render::colecao::plural(n, tr!("álbum"), tr!("álbuns"));
+            let sub = crate::telas::colecao::desenho::plural(n, tr!("álbum"), tr!("álbuns"));
             linha = linha.child(self.cartao_explorar(
                 &format!("exc{k}"),
                 &cat.titulo(),
@@ -142,7 +142,7 @@ impl Casca {
         let mut grade = div().flex().flex_wrap().gap(px(16.0));
         for (k, &gi) in gs.iter().take(gcols * 3).enumerate() {
             let nome = c.generos[gi].nome.clone();
-            let sub = crate::render::colecao::plural(c.generos[gi].albuns.len(), tr!("álbum"), tr!("álbuns"));
+            let sub = crate::telas::colecao::desenho::plural(c.generos[gi].albuns.len(), tr!("álbum"), tr!("álbuns"));
             let acao = Acao::AbrirLugar(crate::abas::Lugar {
                 tela: Tela::Generos,
                 detalhe: Some(crate::app::Detalhe::Genero(gi)),
@@ -160,7 +160,7 @@ impl Casca {
             let mut grade = div().flex().flex_wrap().gap(px(16.0));
             for (k, (d, n)) in ds.into_iter().rev().enumerate() {
                 let cat = Categoria::Decada(d);
-                let sub = crate::render::colecao::plural(n, tr!("álbum"), tr!("álbuns"));
+                let sub = crate::telas::colecao::desenho::plural(n, tr!("álbum"), tr!("álbuns"));
                 grade = grade.child(self.cartao_explorar(
                     &format!("exa{k}"),
                     &cat.titulo(),
@@ -227,7 +227,7 @@ impl Casca {
                     &format!(
                         "{} · {}",
                         k.subtitulo(),
-                        crate::render::colecao::plural(l.len(), tr!("álbum"), tr!("álbuns"))
+                        crate::telas::colecao::desenho::plural(l.len(), tr!("álbum"), tr!("álbuns"))
                     ),
                     v,
                 )),

@@ -1,6 +1,11 @@
 //! A barra do player da R7.3: forma de onda de verdade, Rádio local, "+ playlist", letra flutuante e o
 //! menu "Mais". O desenho fica em `render.rs` (`barra`); aqui ficam o estado e as ações.
 
+pub(crate) mod dormir;
+
+pub(crate) mod desenho;
+pub(crate) mod visual;
+
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
@@ -100,8 +105,10 @@ impl Casca {
                 }
                 match x {
                     AtalhoCheio::Dispositivos => self.executar(&Acao::Ir(crate::app::Tela::Aparelhos), window, cx),
-                    AtalhoCheio::Letra => self.executar(&Acao::Painel(crate::app::Painel::Letra), window, cx),
-                    AtalhoCheio::Fila => self.executar(&Acao::Painel(crate::app::Painel::Fila), window, cx),
+                    AtalhoCheio::Letra => {
+                        self.executar(&Acao::Painel(crate::telas::tocando::Painel::Letra), window, cx)
+                    }
+                    AtalhoCheio::Fila => self.executar(&Acao::Painel(crate::telas::tocando::Painel::Fila), window, cx),
                     AtalhoCheio::Mais => self.menu_mais(window),
                 }
             }

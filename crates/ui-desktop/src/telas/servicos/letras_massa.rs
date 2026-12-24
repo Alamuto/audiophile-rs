@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use engine::letras::Progresso;
 
-use super::*;
+use crate::render::*;
 use crate::telas::config::desenho::Linha;
 
 #[derive(Debug, Clone, PartialEq)]

@@ -201,7 +201,7 @@ impl Casca {
         let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, v, cx);
         // suas reproduções; a popular que você nunca tocou fica sem número (o lugar na lista já diz)
         let direita = if f.tocada_vezes > 0 {
-            crate::render::colecao::plural(f.tocada_vezes as usize, tr!("vez"), tr!("vezes"))
+            crate::telas::colecao::desenho::plural(f.tocada_vezes as usize, tr!("vez"), tr!("vezes"))
         } else {
             String::new()
         };

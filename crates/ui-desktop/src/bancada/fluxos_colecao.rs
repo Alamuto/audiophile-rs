@@ -80,7 +80,7 @@ pub(super) fn colunas(b: &mut Bancada) -> Result<Option<String>, String> {
     let mut r = Ok(());
     b.com_casca(|me, _, cx| {
         antes = me.motor.config().vista.colunas_faixas.clone();
-        let todas = crate::render::colecao::COLUNAS.map(|c| c.0.to_owned()).to_vec();
+        let todas = crate::telas::colecao::desenho::COLUNAS.map(|c| c.0.to_owned()).to_vec();
         r = me.motor.mudar_config(|c| c.vista.colunas_faixas = todas);
         cx.notify();
     });

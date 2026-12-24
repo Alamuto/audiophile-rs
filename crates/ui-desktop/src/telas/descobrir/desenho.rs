@@ -1,6 +1,7 @@
 //! O desenho da aba Descobrir: o feed de prévias, uma faixa por vez.
 
 use crate::render::*;
+use crate::telas::barra::visual;
 
 impl Casca {
     /// A aba Descobrir (R7.2; o feed de prévias chega na R7.5).

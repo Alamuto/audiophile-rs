@@ -6,8 +6,8 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use crate::render::colecao::VAO;
 use crate::render::*;
+use crate::telas::colecao::desenho::VAO;
 
 /// Itens candidatos de cada prateleira, já na ordem; a tela tira quantos couberem numa linha.
 #[derive(Default)]

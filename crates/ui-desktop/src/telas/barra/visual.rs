@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use gpui_kit::{Bounds, PathBuilder, Pixels, Point, fill, linear_color_stop, linear_gradient};
 
-use super::*;
+use crate::render::*;
 
 /// Estilos do visualizador, na ordem em que o clique alterna.
 pub const ESTILOS_VIS: [(&str, &str); 3] = [

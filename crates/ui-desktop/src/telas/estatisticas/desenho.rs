@@ -4,8 +4,8 @@ use std::rc::Rc;
 
 use engine::estatisticas::Periodo;
 
-use crate::render::colecao::{VAO, plural};
 use crate::render::*;
+use crate::telas::colecao::desenho::{VAO, plural};
 use crate::telas::estatisticas::{AcaoEstatisticas, Destino, Linha};
 
 /// Altura das colunas dos gráficos.

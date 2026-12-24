@@ -1,11 +1,11 @@
 //! O desenho do miniplayer: a janela parada (a capa, ou a barra) e a gaveta que desliza de trás dela com os
-//! controles e as opções (`crate::mini` cuida das janelas e do movimento). Nada é desenhado sobre a capa.
+//! controles e as opções (`crate::telas::mini` cuida das janelas e do movimento). Nada é desenhado sobre a capa.
 //!
 //! A principal fica minimizada, sem quadros, então aqui não se usam as molas da casca: o hover é dos
 //! estilos do próprio GPUI, e o deslize anda pelos quadros da janela do mini.
 
-use super::*;
-use crate::mini::{ABA, FOLGA_ARRASTO, LADO_CAPA, LadoGaveta, REPOUSO};
+use crate::render::*;
+use crate::telas::mini::{ABA, FOLGA_ARRASTO, LADO_CAPA, LadoGaveta, REPOUSO};
 
 /// Altura da área de clique da linha do tempo (o traço tem 4 px).
 const ALVO_TRILHA: f32 = 20.0;
@@ -233,7 +233,7 @@ impl Casca {
         let formato = (formato_capa, alvo(0.0) > 0.0);
         match self.mini_formato {
             // no toque a gaveta tem outro tamanho; com o dedo na tela a janela não se refaz
-            Some(f) if f != formato && !window.dedo_na_tela() => crate::mini::reabrir(self, window, cx),
+            Some(f) if f != formato && !window.dedo_na_tela() => crate::telas::mini::reabrir(self, window, cx),
             Some(_) => {}
             None => self.mini_formato = Some(formato),
         }

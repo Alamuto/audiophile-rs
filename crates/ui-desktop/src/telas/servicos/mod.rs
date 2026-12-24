@@ -5,6 +5,7 @@
 //! perguntando a cada 2,5 s se a pessoa já autorizou (até 5 minutos). A senha nunca passa por aqui.
 
 pub(crate) mod desenho;
+pub(crate) mod letras_massa;
 
 use std::time::{Duration, Instant};
 

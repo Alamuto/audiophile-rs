@@ -126,7 +126,9 @@ impl Render for Visualizador {
                     let mut b = caixa;
                     b.origin.y += desce;
                     w.with_content_mask(Some(ContentMask { bounds: caixa }), |w| {
-                        crate::render::visual::pintar_visualizador(b, &bandas, &e.estilo, e.acento, e.fundo, opac, w);
+                        crate::telas::barra::visual::pintar_visualizador(
+                            b, &bandas, &e.estilo, e.acento, e.fundo, opac, w,
+                        );
                     });
                 },
             )
@@ -222,7 +224,7 @@ impl Render for Progresso {
                         let n = ((larg / 4.0) as usize).clamp(24, 200);
                         let p = onda.em(n);
                         let nada = Hsla { a: 0.0, ..feito };
-                        crate::render::visual::pintar_picos(b, &p, frac, cresce, -1.0, feito, nada, w);
+                        crate::telas::barra::visual::pintar_picos(b, &p, frac, cresce, -1.0, feito, nada, w);
                     },
                 )
                 .absolute()

@@ -1,7 +1,7 @@
 //! A tela Repetidas: cada música com as versões lado a lado.
 
-use crate::render::colecao::plural;
 use crate::render::*;
+use crate::telas::colecao::desenho::plural;
 use crate::telas::plugins::desenho::etiqueta;
 use crate::telas::repetidas::{AcaoRepetidas, Cartao, Grupo, IGNORADAS, Lote, PAGINA, VAO};
 use crate::telas::slsk::bytes;

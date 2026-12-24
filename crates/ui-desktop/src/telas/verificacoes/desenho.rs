@@ -7,8 +7,8 @@ use engine::verificacoes::agenda::Agenda;
 use engine::verificacoes::metadados::tamanho;
 use engine::verificacoes::{Achado, Pendente, Tipo};
 
-use crate::render::colecao::{duracao_longa, plural};
 use crate::render::*;
+use crate::telas::colecao::desenho::{duracao_longa, plural};
 use crate::telas::plugins::desenho::etiqueta;
 use crate::telas::verificacoes::{AcaoVerif, PAGINA};
 use gpui_kit::ElementId;

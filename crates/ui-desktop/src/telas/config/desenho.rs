@@ -1,5 +1,6 @@
 //! Tela de configurações (R2.7): seções à esquerda, cartões à direita, busca que atravessa tudo.
 
+use crate::render::demo::medir;
 use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::config::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, Chave, Lista, Secao, TAMANHOS, atalho};
@@ -1922,7 +1923,7 @@ impl Casca {
             let n = n_faixas(col, self);
             let sub = trf!(
                 "{n} · recebe o que você baixa e é a que o Soulseek compartilha",
-                n = crate::render::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                n = crate::telas::colecao::desenho::plural(n, tr!("faixa"), tr!("faixas"))
             );
             let mut linha = self.linha_cfg(
                 "cfg_colecao",
@@ -2473,16 +2474,16 @@ impl Casca {
         let mut linhas = vec![onda, grossas, vis];
         if cfg.interface.visualizador {
             let icones = ["flame", "activity", "chart-no-axes-column"];
-            let op: Vec<(&'static str, &'static str)> = crate::render::visual::ESTILOS_VIS
+            let op: Vec<(&'static str, &'static str)> = crate::telas::barra::visual::ESTILOS_VIS
                 .iter()
                 .zip(icones)
                 .map(|((_, r), i)| (i, *r))
                 .collect();
-            let i_est = crate::render::visual::ESTILOS_VIS
+            let i_est = crate::telas::barra::visual::ESTILOS_VIS
                 .iter()
                 .position(|(k, _)| *k == cfg.interface.visualizador_estilo)
                 .unwrap_or(0);
-            let ac = crate::render::visual::ESTILOS_VIS
+            let ac = crate::telas::barra::visual::ESTILOS_VIS
                 .iter()
                 .map(|(k, _)| c(AcaoConfig::EstiloVis(k)))
                 .collect();
@@ -4660,7 +4661,7 @@ impl Casca {
             copias.push(self.linha_cfg(
                 id,
                 "history",
-                &crate::render::colecao::data_curta(copia.quando),
+                &crate::telas::colecao::desenho::data_curta(copia.quando),
                 &sub,
                 Some(botao.into_any_element()),
                 None,

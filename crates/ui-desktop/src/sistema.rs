@@ -351,7 +351,7 @@ pub fn por_cima(_: isize, _: bool) {}
 /// O que se vê da janela (a área do cliente) na tela, em pixels físicos. A moldura do Windows vai além, com
 /// bordas invisíveis dos lados e embaixo.
 #[cfg(windows)]
-pub fn ret_janela(hwnd: isize) -> Option<crate::mini::Ret> {
+pub fn ret_janela(hwnd: isize) -> Option<crate::telas::mini::Ret> {
     use windows::Win32::Foundation::{HWND, POINT, RECT};
     use windows::Win32::Graphics::Gdi::ClientToScreen;
     use windows::Win32::UI::WindowsAndMessaging::GetClientRect;
@@ -362,17 +362,17 @@ pub fn ret_janela(hwnd: isize) -> Option<crate::mini::Ret> {
         GetClientRect(h, &raw mut r).ok()?;
         ClientToScreen(h, &raw mut p).ok().ok()?;
     }
-    Some(crate::mini::Ret::entre(p.x, p.y, p.x + r.right, p.y + r.bottom))
+    Some(crate::telas::mini::Ret::entre(p.x, p.y, p.x + r.right, p.y + r.bottom))
 }
 
 #[cfg(not(windows))]
-pub fn ret_janela(_: isize) -> Option<crate::mini::Ret> {
+pub fn ret_janela(_: isize) -> Option<crate::telas::mini::Ret> {
     None
 }
 
 /// A área útil (sem a barra de tarefas) do monitor onde a janela está, em pixels físicos; 0: o principal.
 #[cfg(windows)]
-pub fn area_util(hwnd: isize) -> Option<crate::mini::Ret> {
+pub fn area_util(hwnd: isize) -> Option<crate::telas::mini::Ret> {
     use windows::Win32::Foundation::{HWND, POINT};
     use windows::Win32::Graphics::Gdi::{
         GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTOPRIMARY, MONITORINFO, MonitorFromPoint,
@@ -392,18 +392,18 @@ pub fn area_util(hwnd: isize) -> Option<crate::mini::Ret> {
         GetMonitorInfoW(m, &raw mut i).ok().ok()?;
     }
     let r = i.rcWork;
-    Some(crate::mini::Ret::entre(r.left, r.top, r.right, r.bottom))
+    Some(crate::telas::mini::Ret::entre(r.left, r.top, r.right, r.bottom))
 }
 
 #[cfg(not(windows))]
-pub fn area_util(_: isize) -> Option<crate::mini::Ret> {
+pub fn area_util(_: isize) -> Option<crate::telas::mini::Ret> {
     None
 }
 
 /// Põe o que se vê da janela exatamente em `r`. `atras_de`: logo abaixo dessa outra na pilha (0: não mexe na ordem).
 /// Nunca rouba o foco.
 #[cfg(windows)]
-pub fn posicionar(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: bool) {
+pub fn posicionar(hwnd: isize, atras_de: isize, r: crate::telas::mini::Ret, visivel: bool) {
     if hwnd != 0 {
         na_janela(move || posicionar_ja(hwnd, atras_de, r, visivel));
     }
@@ -411,7 +411,7 @@ pub fn posicionar(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: bo
 
 /// O mesmo, nesta linha de execução: só de fora de uma atualização do GPUI (ver [`na_janela`]).
 #[cfg(windows)]
-fn posicionar_ja(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: bool) {
+fn posicionar_ja(hwnd: isize, atras_de: isize, r: crate::telas::mini::Ret, visivel: bool) {
     use windows::Win32::Foundation::{HWND, RECT};
     use windows::Win32::UI::WindowsAndMessaging::{
         GetWindowRect, IsWindowVisible, SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_NOOWNERZORDER, SWP_NOZORDER,
@@ -442,7 +442,7 @@ fn posicionar_ja(hwnd: isize, atras_de: isize, r: crate::mini::Ret, visivel: boo
 }
 
 #[cfg(not(windows))]
-pub fn posicionar(_: isize, _: isize, _: crate::mini::Ret, _: bool) {}
+pub fn posicionar(_: isize, _: isize, _: crate::telas::mini::Ret, _: bool) {}
 
 /// A gaveta do miniplayer presa ao mini: quem a põe no lugar é a mensagem do Windows que move o mini, na
 /// mesma chamada, e não outra linha de execução nem um quadro seguinte (ela ficava um passo atrás no arrasto).
@@ -458,7 +458,7 @@ mod preso {
         WM_WINDOWPOSCHANGING,
     };
 
-    use crate::mini::{Presa, Ret};
+    use crate::telas::mini::{Presa, Ret};
 
     const ID: usize = 0xA0D2;
     /// "refaça o lugar da gaveta": postada, para rodar fora da atualização do GPUI que a pediu
@@ -588,7 +588,7 @@ pub use preso::{por as por_gaveta, prender as prender_gaveta};
 #[cfg(not(windows))]
 pub fn prender_gaveta(_: isize) {}
 #[cfg(not(windows))]
-pub fn por_gaveta(_: isize, _: isize, _: crate::mini::Presa) {}
+pub fn por_gaveta(_: isize, _: isize, _: crate::telas::mini::Presa) {}
 
 /// A janela recebe cliques sem ser ativada (nem subir na pilha).
 #[cfg(windows)]
@@ -664,7 +664,7 @@ pub fn teclado_cobre(hwnd: isize) -> f32 {
             .and_then(|p| p.Location())
     };
     match t {
-        Ok(t) => coberto_por(j, crate::mini::Ret::entre(t.left, t.top, t.right, t.bottom)),
+        Ok(t) => coberto_por(j, crate::telas::mini::Ret::entre(t.left, t.top, t.right, t.bottom)),
         Err(_) => 0.0,
     }
 }
@@ -676,7 +676,7 @@ pub fn teclado_cobre(_: isize) -> f32 {
 
 /// A altura do pé de `janela` que fica embaixo de `teclado`. Um teclado solto no meio da tela (que não chega ao pé
 /// dela) não encolhe nada: a pessoa o arrasta.
-fn coberto_por(janela: crate::mini::Ret, teclado: crate::mini::Ret) -> f32 {
+fn coberto_por(janela: crate::telas::mini::Ret, teclado: crate::telas::mini::Ret) -> f32 {
     let lado_a_lado = teclado.dir() <= janela.x || teclado.x >= janela.dir();
     if teclado.a <= 0 || lado_a_lado || teclado.base() < janela.base() - 8 {
         return 0.0;
@@ -2280,7 +2280,7 @@ mod testes {
 
     #[test]
     fn o_teclado_na_tela_so_encolhe_quando_cobre_o_pe() {
-        use crate::mini::Ret;
+        use crate::telas::mini::Ret;
         let j = Ret::entre(0, 0, 1920, 1080);
         assert_eq!(coberto_por(j, Ret::entre(0, 680, 1920, 1080)), 400.0);
         assert_eq!(coberto_por(j, Ret::default()), 0.0, "fechado");

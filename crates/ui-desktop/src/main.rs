@@ -29,25 +29,22 @@ extern crate i18n;
 
 mod abas;
 mod acesso_ui;
+mod aparencia;
 mod app;
 mod assets;
 // a bancada de testes (docs/BANCADA.md): só num build próprio, nunca nos pacotes publicados
 #[cfg(feature = "bancada")]
 mod bancada;
-mod barra_ui;
-mod biblioteca_ui;
 mod capa;
 mod capas_lru;
 mod cor;
 mod dialogos;
-mod dormir_ui;
-mod fila_ui;
 mod ilhas;
 mod instalar_ui;
 mod instancia;
 mod integracao;
 mod layout;
-mod mini;
+mod menu_ctx;
 mod mola;
 mod pacote;
 mod reindexar;
@@ -203,7 +200,7 @@ fn main() {
         pacote::avisar(a);
     }
     let tela = arg("--tela").and_then(|t| app::Tela::de_chave(&t));
-    let tema = arg("--tema").map(|t| app::ModoTema::de_chave(&t));
+    let tema = arg("--tema").map(|t| aparencia::ModoTema::de_chave(&t));
     let busca = arg("--buscar");
     let paleta = tem("--paleta") || busca.is_some();
     let demo = tem("--demo");
@@ -319,7 +316,7 @@ fn main() {
                         me.abrir_de_fora(std::path::absolute(a).unwrap_or_else(|_| a.into()), cx);
                     }
                     if let Some(p) = &painel {
-                        me.painel = app::Painel::de_chave(p);
+                        me.painel = telas::tocando::Painel::de_chave(p);
                     }
                     if capa_cheia {
                         me.executar(&app::Acao::AlternarCapaCheia, window, cx);

@@ -2,8 +2,8 @@
 //! Parecidas). O álbum em duas colunas fica em `colecao.rs` (`detalhe_album`). Aqui também mora o
 //! jeito de desenhar abas sublinhadas, que a Buscar usa.
 
-use crate::render::colecao::{VAO, plural};
 use crate::render::*;
+use crate::telas::colecao::desenho::{VAO, plural};
 
 use crate::telas::paginas::{ABAS_ARTISTA, ABAS_FAIXA, AcaoPagina};
 use core_library::colecao::TipoArtista;
@@ -199,7 +199,7 @@ impl Casca {
         let info = self.info_do_artista(&a.nome);
         let rotulo = info
             .as_ref()
-            .map(|i| crate::render::colecao::tipo_de_artista_mb(&i.tipo, &i.pais))
+            .map(|i| crate::telas::colecao::desenho::tipo_de_artista_mb(&i.tipo, &i.pais))
             .filter(|s| !s.is_empty())
             .unwrap_or_else(|| tr!("ARTISTA").to_owned());
         let fundo = self

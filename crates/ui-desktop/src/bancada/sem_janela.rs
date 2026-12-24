@@ -330,7 +330,7 @@ pub fn iniciar(p: &Pedido) -> Result<Bancada, String> {
         crate::render::atalhos(cx);
     });
     let _ = crate::tokens::recarregar(motor.config().interface.tamanho_texto);
-    let tema = app::ModoTema::de_chave(&c.tema);
+    let tema = crate::aparencia::ModoTema::de_chave(&c.tema);
     let janela = cx
         .open_window(size(px(c.largura), px(c.altura)), move |window, cx| {
             let j = montar(motor, window, cx);

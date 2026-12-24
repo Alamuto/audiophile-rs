@@ -8,11 +8,11 @@ use std::sync::Arc;
 use core_library::colecao::TipoArtista;
 use gpui_kit::{ClickEvent, uniform_list};
 
-use super::colecao::{cor_do_nome, cor_do_nome_girada};
-use super::*;
 use crate::abas::Lugar;
 use crate::app::{AcaoAba, Detalhe};
 use crate::dialogos::ItemSuspenso;
+use crate::render::*;
+use crate::telas::colecao::desenho::{cor_do_nome, cor_do_nome_girada};
 use crate::telas::playlists::{AcaoLista, NoArvore};
 
 /// R7.9: o que se arrasta na Biblioteca (e a prévia que segue o mouse).
@@ -543,7 +543,7 @@ impl Casca {
                         match n {
                             Some(n) => trf!(
                                 "Playlist · {a0}",
-                                a0 = super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                                a0 = crate::telas::colecao::desenho::plural(n, tr!("faixa"), tr!("faixas"))
                             ),
                             None => tr!("As faixas que você amou").into(),
                         },
@@ -700,7 +700,7 @@ impl Casca {
                 let sub = if inteligente && c.is_none() {
                     "…".into()
                 } else {
-                    super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                    crate::telas::colecao::desenho::plural(n, tr!("faixa"), tr!("faixas"))
                 };
                 self.linha_navegavel(base, l.clone(), i, sel, h, cx)
                     .pl(px(8.0 + 14.0 * *nivel as f32))
@@ -755,7 +755,7 @@ impl Casca {
                         g.nome.clone(),
                         trf!(
                             "Gênero · {a0}",
-                            a0 = super::colecao::plural(n, tr!("faixa"), tr!("faixas"))
+                            a0 = crate::telas::colecao::desenho::plural(n, tr!("faixa"), tr!("faixas"))
                         ),
                         sel,
                     ))

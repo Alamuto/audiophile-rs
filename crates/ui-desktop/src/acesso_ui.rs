@@ -216,7 +216,7 @@ pub struct Estado {
     /// O último toque no miniplayer: sem mouse para sair de cima, a gaveta fecha depois de um tempo sem toque.
     pub mini_toque: Option<Instant>,
     /// O mini levado pelo dedo: onde a janela estava e onde o dedo pegou, na tela.
-    pub mini_levado: Option<(crate::mini::Ret, (f32, f32))>,
+    pub mini_levado: Option<(crate::telas::mini::Ret, (f32, f32))>,
 }
 
 impl Estado {

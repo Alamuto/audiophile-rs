@@ -5,9 +5,9 @@ use std::sync::atomic::Ordering;
 use engine::saidas::{Fase, Item, Situacao, Tipo};
 use gpui_kit::uniform_list;
 
-use crate::render::colecao::{duracao_longa, plural};
 use crate::render::dialogos::Estilo;
 use crate::render::*;
+use crate::telas::colecao::desenho::{duracao_longa, plural};
 use crate::telas::config::desenho::Linha;
 use crate::telas::esteira::AcaoEsteira;
 use crate::telas::playlists::AcaoLista;

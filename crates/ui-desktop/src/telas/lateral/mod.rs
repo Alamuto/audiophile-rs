@@ -2,6 +2,8 @@
 //! qualquer item (playlist, álbum, artista, gênero) solto nos Fixados fica fixado, e um fixado solto
 //! sobre outro muda de lugar entre eles.
 
+pub(crate) mod desenho;
+
 use crate::app::Casca;
 
 /// Põe `chave` nos fixados antes de `antes` (ou no fim); se já estava, só muda de lugar.

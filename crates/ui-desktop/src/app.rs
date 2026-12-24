@@ -1,6 +1,12 @@
 //! A casca do app: estado, ligação com o motor e o player, navegação, tema, paleta de comandos.
 //! O desenho fica em `render.rs`.
 
+use crate::aparencia::ModoTema;
+use crate::menu_ctx::MenuCtx;
+use crate::telas::colecao::Vistas;
+use crate::telas::paleta::ItemPaleta;
+use crate::telas::tocando::LetraCarregada;
+use crate::telas::tocando::Painel;
 use std::cell::Cell;
 use std::collections::HashMap;
 use std::collections::HashSet;
@@ -13,12 +19,11 @@ use core_audio::dsp::ReplayGain;
 use core_audio::fila::{Item, Repetir};
 use core_audio::player::{Estado, EventoAudio, Instantaneo, Player};
 use core_library::colecao::{Colecao, ColunaFaixa, OrdemAlbum, TipoArtista};
-use core_meta::letras::{Letra, Origem};
 use core_store::{Contagens, ParaTocar};
 use engine::Motor;
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::{
-    AnyWindowHandle, App, AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window,
+    AnyWindowHandle, AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window,
 };
 
 use crate::capas_lru::CapasLru;
@@ -228,43 +233,6 @@ impl Tela {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum ModoTema {
-    Sistema,
-    Escuro,
-    Claro,
-    Preto,
-}
-
-impl ModoTema {
-    pub const TODOS: [ModoTema; 4] = [ModoTema::Sistema, ModoTema::Escuro, ModoTema::Claro, ModoTema::Preto];
-
-    pub fn nome(self) -> &'static str {
-        match self {
-            ModoTema::Sistema => tr!("Sistema"),
-            ModoTema::Escuro => tr!("Escuro"),
-            ModoTema::Claro => tr!("Claro"),
-            ModoTema::Preto => tr!("Preto"),
-        }
-    }
-
-    pub fn chave(self) -> &'static str {
-        match self {
-            ModoTema::Sistema => "sistema",
-            ModoTema::Escuro => "escuro",
-            ModoTema::Claro => "claro",
-            ModoTema::Preto => "preto",
-        }
-    }
-
-    pub fn de_chave(s: &str) -> ModoTema {
-        Self::TODOS
-            .into_iter()
-            .find(|m| m.chave() == s)
-            .unwrap_or(ModoTema::Sistema)
-    }
-}
-
 #[derive(Debug, Clone, PartialEq)]
 pub enum Acao {
     Ir(Tela),
@@ -345,7 +313,7 @@ pub enum Acao {
     AlternarMini,
     SeguirLetra,
     /// R7.10: o timer para dormir (escolha) e o submenu dele, perto da barra
-    Dormir(crate::dormir_ui::EscolhaDormir),
+    Dormir(crate::telas::barra::dormir::EscolhaDormir),
     MenuDormir,
     /// R7.10: copia um texto (Compartilhar no menu de uma faixa)
     Copiar(String),
@@ -376,7 +344,7 @@ pub enum Acao {
     /// Vai para um lugar na aba ativa.
     AbrirLugar(crate::abas::Lugar),
     // R7.3
-    Barra(crate::barra_ui::AcaoBarra),
+    Barra(crate::telas::barra::AcaoBarra),
     // R7.4
     Inicio(crate::telas::inicio::AcaoInicio),
     // R7.5
@@ -384,7 +352,7 @@ pub enum Acao {
     Busca(crate::telas::buscar::AcaoBusca),
     Pagina(crate::telas::paginas::AcaoPagina),
     /// R7.8: os cabeçalhos dos blocos da fila
-    Fila(crate::fila_ui::AcaoFila),
+    Fila(crate::telas::tocando::AcaoFila),
     /// relatos ao desenvolvedor
     Feedback(crate::telas::feedback::AcaoFeedback),
     Spotify(crate::telas::spotify::AcaoSpotify),
@@ -421,44 +389,6 @@ pub enum AcaoAba {
     Ferramenta(Tela),
 }
 
-/// O painel da direita no "Tocando agora".
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Painel {
-    Letra,
-    Fila,
-}
-
-impl Painel {
-    pub fn chave(self) -> &'static str {
-        match self {
-            Painel::Letra => "letra",
-            Painel::Fila => "fila",
-        }
-    }
-
-    pub fn de_chave(s: &str) -> Self {
-        if s == "fila" { Painel::Fila } else { Painel::Letra }
-    }
-}
-
-/// Menu de contexto (clique direito) sobre faixas e álbuns.
-#[derive(Debug, Clone)]
-pub struct MenuCtx {
-    pub titulo: String,
-    pub ids: Vec<i64>,
-    /// a faixa de referência (para "ir para o álbum" e "mostrar na pasta")
-    pub faixa: Option<i64>,
-    pub artista: Option<String>,
-    pub caminho: Option<String>,
-    /// linhas da playlist aberta a que o menu se refere ("Tirar desta playlist")
-    pub posicoes: Vec<usize>,
-    pub x: f32,
-    pub y: f32,
-}
-
-/// A letra da faixa atual: `None` enquanto lê ou quando não há.
-pub type LetraCarregada = Option<Rc<(Letra, Origem)>>;
-
 /// O que está aberto por cima da lista de uma tela da coleção.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Detalhe {
@@ -483,28 +413,6 @@ pub fn tipo_de_chave(s: &str) -> TipoArtista {
         "todos" => TipoArtista::Todos,
         _ => TipoArtista::Faixa,
     }
-}
-
-/// Listas já ordenadas e filtradas, refeitas só quando a ordem ou o filtro mudam.
-#[derive(Default)]
-pub struct Vistas {
-    pub albuns: Option<(OrdemAlbum, String, Rc<Vec<usize>>)>,
-    pub artistas: Option<(TipoArtista, String, Rc<Vec<usize>>)>,
-    pub generos: Option<(String, Rc<Vec<usize>>)>,
-    pub faixas: Option<(ChaveFaixas, Rc<Vec<usize>>)>,
-}
-
-/// O que decide a lista de faixas: coluna, sentido, texto do filtro e as facetas.
-pub type ChaveFaixas = (ColunaFaixa, bool, String, core_library::facetas::Facetas);
-
-#[derive(Debug, Clone)]
-pub struct ItemPaleta {
-    pub secao: &'static str,
-    pub icone: &'static str,
-    pub titulo: String,
-    pub detalhe: String,
-    pub atalho: Option<&'static str>,
-    pub acao: Acao,
 }
 
 /// Aviso passageiro (canto inferior direito).
@@ -578,7 +486,7 @@ pub struct Casca {
     pub sons_ligados: bool,
     pub movimento: String,
     pub reduzido: bool,
-    acento_alvo: Cor,
+    pub acento_alvo: Cor,
 
     pub molas: HashMap<String, Mola>,
     pub ultimo_quadro: Option<Instant>,
@@ -634,7 +542,7 @@ pub struct Casca {
     pub menu_ordem: bool,
     pub vistas: Vistas,
     /// Só mudam com a coleção (as estrelas e o "amei" não mexem nelas), ao contrário de `vistas`.
-    pub ordens_lateral: Option<Arc<crate::render::lateral::OrdensLateral>>,
+    pub ordens_lateral: Option<Arc<crate::telas::lateral::desenho::OrdensLateral>>,
     /// A largura da tabela de faixas desenhada agora: diz quantas colunas cabem.
     pub largura_tabela: f32,
     /// A página é baixa (a janela mínima): os cabeçalhos das listas encolhem para sobrar lugar para as linhas.
@@ -657,7 +565,7 @@ pub struct Casca {
     pub ancora_sel: Option<usize>,
     pub capas_lru: Entity<CapasLru>,
     pub grades: HashMap<String, Option<PathBuf>>,
-    grades_pendentes: HashSet<String>,
+    pub grades_pendentes: HashSet<String>,
     /// Para capturas: posição na grade de álbuns a abrir quando a coleção ficar pronta.
     pub album_inicial: Option<usize>,
     /// capturas: abre o menu de contexto do primeiro álbum quando a coleção chega
@@ -675,9 +583,9 @@ pub struct Casca {
     pub fila_itens: Vec<Item>,
     pub fila_pos: Option<usize>,
     /// R7.8: o nome de cada bloco da fila, o último número dado e as linhas do painel
-    pub blocos: HashMap<u32, crate::fila_ui::Bloco>,
+    pub blocos: HashMap<u32, crate::telas::tocando::Bloco>,
     pub bloco_seq: u32,
-    pub linhas_fila: Vec<crate::fila_ui::LinhaFila>,
+    pub linhas_fila: Vec<crate::telas::tocando::LinhaFila>,
     pub menu: Option<MenuCtx>,
     pub capa_cheia: bool,
     /// último movimento do mouse na capa cheia (os controles somem depois de um tempo parado)
@@ -704,7 +612,7 @@ pub struct Casca {
     /// A pasta da coleção mudou com a leitura em andamento: lê de novo quando ela acabar.
     pub reler_colecao: bool,
     /// O painel que desliza de trás do mini (`mini::Gaveta`), enquanto o mini está aberto.
-    pub mini_gaveta: Option<crate::mini::Gaveta>,
+    pub mini_gaveta: Option<crate::telas::mini::Gaveta>,
     /// Onde o botão desceu na capa do mini: vira arrasto da janela quando o mouse anda.
     pub mini_pega: Option<gpui_kit::Point<gpui_kit::Pixels>>,
     /// A linha do tempo do mini sendo arrastada (0 a 1) e onde ela está na janela.
@@ -760,9 +668,9 @@ pub struct Casca {
     /// o LRCLIB disse que esta faixa é instrumental
     pub letra_instrumental: Option<String>,
     /// R7.3: a rádio local, a forma de onda da faixa atual (caminho, picos) e a letra flutuante
-    pub radio: Option<crate::barra_ui::Radio>,
+    pub radio: Option<crate::telas::barra::Radio>,
     /// R7.10: o timer para dormir ligado
-    pub dormir: Option<crate::dormir_ui::Dormir>,
+    pub dormir: Option<crate::telas::barra::dormir::Dormir>,
     pub onda: Option<(String, Option<Arc<core_audio::onda::Onda>>)>,
     pub letra_flutuante: bool,
     /// R7.4: Início (modo personalizar, pílula ativa, carrosséis) e o último clique (para menus)
@@ -879,35 +787,6 @@ pub struct Casca {
 }
 
 pub use core_model::texto::dobrar;
-
-/// Todas as letras da consulta aparecem na ordem (busca aproximada da paleta). Devolve uma nota:
-/// menor é melhor (começo de palavra e letras juntas pesam).
-/// Ordem de uma faixa achada pela busca: 0 título igual, 1 começa com, 2 uma palavra começa com, 3 o resto.
-pub fn ordem_do_titulo(consulta: &str, titulo: &str) -> u8 {
-    let (q, t) = (dobrar(consulta), dobrar(titulo));
-    if t == q {
-        0
-    } else if t.starts_with(&q) {
-        1
-    } else if t.split(|c: char| !c.is_alphanumeric()).any(|w| w.starts_with(&q)) {
-        2
-    } else {
-        3
-    }
-}
-
-pub fn casar(consulta: &str, alvo: &str) -> Option<usize> {
-    let alvo = dobrar(alvo);
-    let mut nota = 0;
-    let mut pos = 0;
-    let bytes: Vec<char> = alvo.chars().collect();
-    for c in dobrar(consulta).chars().filter(|c| !c.is_whitespace()) {
-        let achou = bytes[pos..].iter().position(|x| *x == c)?;
-        nota += achou;
-        pos += achou + 1;
-    }
-    Some(nota)
-}
 
 /// Abre o gerenciador de arquivos com o arquivo selecionado.
 pub(crate) fn mostrar_na_pasta(caminho: &str) {
@@ -1409,7 +1288,7 @@ impl Casca {
                 .spawn(async move {
                     let c = motor.colecao()?;
                     let por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
-                    let ordens = crate::render::lateral::OrdensLateral::novas(&c, tipo);
+                    let ordens = crate::telas::lateral::desenho::OrdensLateral::novas(&c, tipo);
                     Ok::<_, engine::Erro>((c, por_id, ordens))
                 })
                 .await;
@@ -1462,99 +1341,6 @@ impl Casca {
         .detach();
     }
 
-    pub fn filtro_de(&self, tela: Tela) -> String {
-        self.filtros.get(&tela).cloned().unwrap_or_default()
-    }
-
-    pub fn vista_albuns(&mut self) -> Rc<Vec<usize>> {
-        let Some(c) = self.colecao.clone() else {
-            return Rc::default();
-        };
-        let f = self.filtro_de(Tela::Albuns);
-        if let Some((o, q, v)) = &self.vistas.albuns
-            && *o == self.ordem_albuns
-            && *q == f
-        {
-            return v.clone();
-        }
-        let v = Rc::new(c.albuns_em(self.ordem_albuns, &f));
-        self.vistas.albuns = Some((self.ordem_albuns, f, v.clone()));
-        v
-    }
-
-    pub fn vista_artistas(&mut self) -> Rc<Vec<usize>> {
-        let Some(c) = self.colecao.clone() else {
-            return Rc::default();
-        };
-        let f = self.filtro_de(Tela::Artistas);
-        if let Some((tp, q, v)) = &self.vistas.artistas
-            && *tp == self.tipo_artista
-            && *q == f
-        {
-            return v.clone();
-        }
-        let v = Rc::new(c.artistas_em(self.tipo_artista, &f));
-        self.vistas.artistas = Some((self.tipo_artista, f, v.clone()));
-        v
-    }
-
-    pub fn vista_generos(&mut self) -> Rc<Vec<usize>> {
-        let Some(c) = self.colecao.clone() else {
-            return Rc::default();
-        };
-        let f = self.filtro_de(Tela::Generos);
-        if let Some((q, v)) = &self.vistas.generos
-            && *q == f
-        {
-            return v.clone();
-        }
-        let v = Rc::new(c.generos_em(&f));
-        self.vistas.generos = Some((f, v.clone()));
-        v
-    }
-
-    pub fn vista_faixas(&mut self) -> Rc<Vec<usize>> {
-        let Some(c) = self.colecao.clone() else {
-            return Rc::default();
-        };
-        let f = self.filtro_de(Tela::Faixas);
-        if let Some(((col, d, q, fa), v)) = &self.vistas.faixas
-            && *col == self.coluna_faixas
-            && *d == self.faixas_desc
-            && *q == f
-            && *fa == self.facetas
-        {
-            return v.clone();
-        }
-        let mut v = c.faixas_em(self.coluna_faixas, self.faixas_desc, &f);
-        self.facetas.filtrar(&c.faixas, &mut v);
-        let v = Rc::new(v);
-        self.vistas.faixas = Some((
-            (self.coluna_faixas, self.faixas_desc, f, self.facetas.clone()),
-            v.clone(),
-        ));
-        v
-    }
-
-    /// A lista de faixas só com o texto (sem as facetas): de onde saem as opções dos filtros.
-    pub fn faixas_so_texto(&self) -> Vec<usize> {
-        let Some(c) = self.colecao.as_ref() else {
-            return Vec::new();
-        };
-        c.faixas_em(self.coluna_faixas, self.faixas_desc, &self.filtro_de(Tela::Faixas))
-    }
-
-    /// A tela cujo texto o campo de filtro edita: no Início com o chip "Faixas", é a das Faixas (a mesma
-    /// lista da biblioteca).
-    pub fn tela_do_filtro(&self) -> Tela {
-        let inicio = self.tela == Tela::Inicio || (self.tela == Tela::Tocando && self.atual.is_none());
-        if inicio && self.inicio_filtro == "faixas" {
-            Tela::Faixas
-        } else {
-            self.tela
-        }
-    }
-
     pub fn rolagem(&mut self, nome: &'static str) -> gpui_kit::UniformListScrollHandle {
         let salva = self.rolagens_salvas.remove(nome);
         self.rolagens
@@ -1569,82 +1355,6 @@ impl Casca {
                 h
             })
             .clone()
-    }
-
-    /// Lado mínimo de um cartão das grades, pelo tamanho de capa escolhido.
-    pub fn cartao_min(&self) -> f32 {
-        match self.motor.config().vista.capa.as_str() {
-            "pequena" => 124.0,
-            "grande" => 232.0,
-            _ => 172.0,
-        }
-    }
-
-    /// Rola a lista visível até a faixa que está tocando. Devolve se achou.
-    pub fn pular_para_tocando(&mut self) -> bool {
-        let Some(id) = self.atual.as_ref().map(|a| a.id) else {
-            return false;
-        };
-        let Some(&fi) = self.por_id.get(&id) else {
-            return false;
-        };
-        if self.tela == Tela::Faixas && self.detalhe.is_none() {
-            let v = self.vista_faixas();
-            if let Some(i) = v.iter().position(|&x| x == fi) {
-                self.rolagem("faixas")
-                    .scroll_to_item(i, gpui_kit::ScrollStrategy::Center);
-                return true;
-            }
-        }
-        false
-    }
-
-    /// A miniatura de grade de uma capa. Na primeira vez gera em segundo plano e devolve `None` (o
-    /// cartão mostra o esqueleto); quando fica pronta, a tela se redesenha.
-    pub fn capa_grade(&mut self, hash: &str, cx: &mut Context<Self>) -> Option<PathBuf> {
-        if let Some(r) = self.grades.get(hash) {
-            return r.clone();
-        }
-        let p = core_library::capas::miniatura_grade(&self.dir_capas, hash);
-        if p.exists() {
-            self.grades.insert(hash.to_owned(), Some(p.clone()));
-            return Some(p);
-        }
-        if self.grades_pendentes.insert(hash.to_owned()) {
-            let dir = self.dir_capas.clone();
-            let h = hash.to_owned();
-            cx.spawn(async move |this, cx| {
-                let h2 = h.clone();
-                let r = cx
-                    .background_executor()
-                    .spawn(async move { core_library::capas::garantir_grade(&dir, &h2) })
-                    .await;
-                let _ = this.update(cx, |me, cx| {
-                    me.grades_pendentes.remove(&h);
-                    me.grades.insert(h, r);
-                    cx.notify();
-                });
-            })
-            .detach();
-        }
-        None
-    }
-
-    pub fn abrir_detalhe(&mut self, d: Detalhe) {
-        for k in std::mem::take(&mut self.historias_sem_rede) {
-            self.historias.remove(&k);
-        }
-        self.detalhe = Some(d);
-        self.menu_ordem = false;
-        if let Some(m) = self.molas.get_mut("detalhe") {
-            m.pos = 0.0;
-            m.vel = 0.0;
-            m.ir(1.0);
-            if self.reduzido {
-                m.saltar();
-            }
-        }
-        self.rolagens.remove("detalhe");
     }
 
     pub fn voltar(&mut self) -> bool {
@@ -1725,33 +1435,6 @@ impl Casca {
         self.tocar_som(Som::Enviado);
     }
 
-    /// Relê o movimento reduzido da configuração.
-    pub fn reler_movimento(&mut self, cx: &App) {
-        self.movimento = self.motor.config().interface.reduzir_movimento.clone();
-        self.reduzido = self.calcular_reduzido(cx);
-    }
-
-    fn calcular_reduzido(&self, cx: &App) -> bool {
-        match self.movimento.as_str() {
-            "sim" => true,
-            "nao" => false,
-            _ => cx.reduce_motion(),
-        }
-    }
-
-    pub fn papeis_do_modo(m: ModoTema, window: &Window) -> Papeis {
-        let tk = t();
-        crate::acesso_ui::papeis(match m {
-            ModoTema::Escuro => tk.escuro,
-            ModoTema::Claro => tk.claro,
-            ModoTema::Preto => tk.preto,
-            ModoTema::Sistema => match window.appearance() {
-                gpui_kit::WindowAppearance::Light | gpui_kit::WindowAppearance::VibrantLight => tk.claro,
-                _ => tk.escuro,
-            },
-        })
-    }
-
     // ------------------------------------------------------------------ molas
 
     pub fn mola(&mut self, nome: &str, criar: impl FnOnce() -> Mola) -> &mut Mola {
@@ -1786,55 +1469,6 @@ impl Casca {
     /// Alguma mola longe do alvo (sem avançar nada).
     pub fn molas_andando(&self) -> bool {
         self.molas.values().any(|m| !m.repousou())
-    }
-
-    /// O acento quando a capa não dá cor: o escolhido, o do Windows ou o do tema.
-    pub fn acento_base(&self) -> Cor {
-        let cfg = self.motor.config();
-        match cfg.interface.acento.as_str() {
-            "" => t().acento_padrao,
-            "sistema" => self.cor_windows.unwrap_or(t().acento_padrao),
-            h => cor::hex(h).unwrap_or(t().acento_padrao),
-        }
-    }
-
-    pub fn acento(&self) -> Cor {
-        cor::de_oklab(
-            [self.v("acento0", 0.6), self.v("acento1", 0.0), self.v("acento2", 0.0)],
-            1.0,
-        )
-    }
-
-    pub fn papeis(&self) -> Papeis {
-        self.papeis_de.misturar(&self.papeis_para, self.v("tema", 1.0))
-    }
-
-    fn mudar_acento(&mut self, base: Cor) {
-        // legível sobre a superfície do tema de destino (WCAG AA para texto)
-        let alvo = cor::legivel(
-            base,
-            crate::acesso_ui::pior_superficie(&self.papeis_para),
-            crate::acesso_ui::minimo_do_texto(),
-        );
-        self.acento_alvo = base;
-        let lab = cor::oklab(alvo);
-        for (i, v) in lab.iter().enumerate() {
-            self.alvo(&format!("acento{i}"), "gentle", *v);
-        }
-    }
-
-    pub fn mudar_tema(&mut self, m: ModoTema, window: &Window) {
-        self.papeis_de = self.papeis();
-        self.papeis_para = Self::papeis_do_modo(m, window);
-        self.modo_tema = m;
-        if let Some(mm) = self.molas.get_mut("tema") {
-            mm.pos = 0.0;
-            mm.vel = 0.0;
-            mm.ir(1.0);
-        }
-        let base = self.acento_alvo;
-        self.mudar_acento(base);
-        let _ = self.motor.mudar_config(|c| c.interface.tema = m.chave().into());
     }
 
     // ------------------------------------------------------------------ navegação
@@ -1895,22 +1529,6 @@ impl Casca {
         self.sessao_mudou = true;
         self.detalhe = None;
         self.menu_ordem = false;
-    }
-
-    /// Põe no campo de filtro o texto lembrado da tela atual.
-    pub fn sincronizar_filtro(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let q = self.filtro_de(self.tela_do_filtro());
-        let ph = match self.tela_do_filtro() {
-            Tela::Albuns => tr!("Filtrar álbuns"),
-            Tela::Artistas => tr!("Filtrar artistas"),
-            Tela::Generos => tr!("Filtrar gêneros"),
-            Tela::Faixas => tr!("Filtrar faixas"),
-            _ => tr!("Filtrar"),
-        };
-        self.filtro.update(cx, |s, cx| {
-            s.set_placeholder(ph, window, cx);
-            s.set_value(q, window, cx);
-        });
     }
 
     // ------------------------------------------------------------------ player
@@ -2071,7 +1689,7 @@ impl Casca {
                     Painel::Letra => self.letra_manual_ate = None,
                     Painel::Fila => {
                         if let Some(pos) = self.fila_pos {
-                            let l = crate::fila_ui::linha_do_item(&self.linhas_fila, pos);
+                            let l = crate::telas::tocando::linha_do_item(&self.linhas_fila, pos);
                             self.rolagem("fila")
                                 .scroll_to_item(l.saturating_sub(1), gpui_kit::ScrollStrategy::Top);
                         }
@@ -2086,7 +1704,7 @@ impl Casca {
                     let (nome, ..) = self.rotulo_do_item(&it);
                     self.avisar_com_desfazer(
                         trf!("“{nome}” fora da fila", nome = nome),
-                        Acao::Fila(crate::fila_ui::AcaoFila::Devolver(vec![(*pos, it)], None)),
+                        Acao::Fila(crate::telas::tocando::AcaoFila::Devolver(vec![(*pos, it)], None)),
                     );
                 }
             }
@@ -2201,7 +1819,7 @@ impl Casca {
                 let alvo = if self.capa_cheia { 1.0 } else { 0.0 };
                 self.alvo("capa_cheia", "smooth", alvo);
             }
-            Acao::AlternarMini => crate::mini::alternar(self, window, cx),
+            Acao::AlternarMini => crate::telas::mini::alternar(self, window, cx),
             Acao::Dormir(e) => {
                 self.fechar_menu();
                 self.escolher_dormir(*e);
@@ -2430,7 +2048,7 @@ impl Casca {
         }
     }
 
-    fn meta_de(&self, caminho: &std::path::Path) -> ParaTocar {
+    pub(crate) fn meta_de(&self, caminho: &std::path::Path) -> ParaTocar {
         let s = caminho.to_string_lossy();
         self.motor
             .com_banco(|b| b.para_tocar_caminho(&s))
@@ -2469,7 +2087,7 @@ impl Casca {
         self.atual = Some(self.meta_de(std::path::Path::new(c.as_deref().unwrap_or("Música de exemplo.flac"))));
     }
 
-    fn trocar_atual(&mut self, nova: Option<ParaTocar>, cx: &mut Context<Self>) {
+    pub(crate) fn trocar_atual(&mut self, nova: Option<ParaTocar>, cx: &mut Context<Self>) {
         if self.atual.as_ref().map(|a| &a.caminho) == nova.as_ref().map(|a| &a.caminho) {
             return;
         }
@@ -2491,51 +2109,6 @@ impl Casca {
         self.renovar_radio();
         self.atualizar_midia_faixa();
         self.pular_se_oculta();
-    }
-
-    /// Lê a letra da faixa atual fora da linha da interface (`.lrc` ao lado, depois as tags).
-    pub fn carregar_letra(&mut self, cx: &mut Context<Self>) {
-        let Some(caminho) = self.atual.as_ref().map(|a| a.caminho.clone()) else {
-            self.letra = None;
-            return;
-        };
-        if self.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
-            return;
-        }
-        self.letra = Some((caminho.clone(), None));
-        self.letra_manual_ate = None;
-        self.rolagem_letra
-            .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
-        if let Some(m) = self.molas.get_mut("letra_y") {
-            m.pos = 0.0;
-            m.vel = 0.0;
-            m.ir(0.0);
-        }
-        cx.spawn(async move |this, cx| {
-            let c2 = caminho.clone();
-            let lida = cx
-                .background_executor()
-                .spawn(async move { core_meta::letras::ler(std::path::Path::new(&c2)) })
-                .await;
-            let _ = this.update(cx, |me, cx| {
-                if me.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
-                    // a simples das tags perde para uma sincronizada guardada (o `.lrc` ao lado vence tudo)
-                    let lida = match lida {
-                        Some((l, core_meta::letras::Origem::Tags)) if !l.sincronizada() => {
-                            match me.letra_do_banco_ou_pedir(&caminho) {
-                                Some(g) if g.0.sincronizada() => Some(g),
-                                _ => Some((l, core_meta::letras::Origem::Tags)),
-                            }
-                        }
-                        // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
-                        lida => lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho)),
-                    };
-                    me.letra = Some((caminho, lida.map(Rc::new)));
-                    cx.notify();
-                }
-            });
-        })
-        .detach();
     }
 
     /// Posição da música agora, interpolada entre os eventos do player (que chegam a cada ~250 ms).
@@ -2626,321 +2199,6 @@ impl Casca {
             .map(|x| x.to_string_lossy().to_string())
             .unwrap_or_default();
         (nome, String::new(), None, 0)
-    }
-
-    /// Abre o menu de contexto de uma faixa da coleção no ponto (x, y) da janela.
-    pub fn menu_da_faixa(&mut self, fi: usize, ids: Vec<i64>, x: f32, y: f32) {
-        let Some(f) = self.colecao.as_ref().and_then(|c| c.faixas.get(fi)) else {
-            return;
-        };
-        let artista = f.artistas.first().cloned();
-        let ids = if ids.is_empty() { vec![f.id] } else { ids };
-        self.menu = Some(MenuCtx {
-            titulo: f.titulo_ou_arquivo().to_owned(),
-            ids,
-            faixa: Some(f.id),
-            artista,
-            caminho: Some(f.caminho.clone()),
-            posicoes: Vec::new(),
-            x,
-            y,
-        });
-        self.listas.pagina_menu = false;
-        self.listas.menu_extras = false;
-        self.alvo("menu_ctx", "snappy", 1.0);
-    }
-
-    /// Menu de contexto de um conjunto de faixas (artista, gênero, pasta).
-    pub fn menu_de_faixas(&mut self, titulo: String, faixas: &[usize], artista: Option<String>, x: f32, y: f32) {
-        let Some(c) = &self.colecao else { return };
-        if faixas.is_empty() {
-            return;
-        }
-        let ids: Vec<i64> = faixas.iter().map(|&i| c.faixas[i].id).collect();
-        self.menu = Some(MenuCtx {
-            titulo,
-            ids,
-            faixa: None,
-            artista,
-            caminho: None,
-            posicoes: Vec::new(),
-            x,
-            y,
-        });
-        self.listas.pagina_menu = false;
-        self.listas.menu_extras = false;
-        self.alvo("menu_ctx", "snappy", 1.0);
-    }
-
-    /// Menu de contexto de um álbum.
-    pub fn menu_do_album(&mut self, ai: usize, x: f32, y: f32) {
-        let Some(c) = &self.colecao else { return };
-        let a = &c.albuns[ai];
-        let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
-        let primeira = a.faixas.first().map(|&i| &c.faixas[i]);
-        self.menu = Some(MenuCtx {
-            titulo: a.titulo.clone(),
-            ids,
-            faixa: primeira.map(|f| f.id),
-            artista: Some(a.artista.clone()),
-            caminho: primeira.map(|f| f.caminho.clone()),
-            posicoes: Vec::new(),
-            x,
-            y,
-        });
-        self.listas.pagina_menu = false;
-        self.listas.menu_extras = false;
-        self.alvo("menu_ctx", "snappy", 1.0);
-    }
-
-    /// Onde está o cursor do teclado nesta tela (só quando visível).
-    pub fn cursor_de(&self, tela: Tela) -> Option<usize> {
-        if self.cursor_visivel && self.tela == tela && self.detalhe.is_none() {
-            self.cursor.get(&tela).copied()
-        } else {
-            None
-        }
-    }
-
-    /// Pastas e faixas listadas na tela de pastas, na ordem da tela.
-    pub fn entradas_pasta(&self) -> (Vec<(String, usize)>, Vec<usize>) {
-        let Some(c) = &self.colecao else {
-            return (Vec::new(), Vec::new());
-        };
-        match &self.pasta_atual {
-            None => (
-                c.pastas.raizes.iter().map(|r| (r.clone(), c.pastas.total(r))).collect(),
-                Vec::new(),
-            ),
-            Some(d) => (c.pastas.filhas(d), c.pastas.faixas(d).to_vec()),
-        }
-    }
-
-    fn itens_na_tela(&mut self) -> usize {
-        match self.tela {
-            Tela::Albuns => self.vista_albuns().len(),
-            Tela::Artistas => self.vista_artistas().len(),
-            Tela::Generos => self.vista_generos().len(),
-            Tela::Faixas => self.vista_faixas().len(),
-            Tela::Pastas => {
-                let (p, f) = self.entradas_pasta();
-                p.len() + f.len()
-            }
-            _ => 0,
-        }
-    }
-
-    /// Setas, Home, End, PageUp e PageDown nas listas e grades da coleção. `false` se não for com ela.
-    pub fn mover_cursor(&mut self, tecla: &str) -> bool {
-        if !self.tela.e_colecao() || self.detalhe.is_some() || self.menu_ordem || self.menu.is_some() {
-            return false;
-        }
-        let n = self.itens_na_tela();
-        if n == 0 {
-            return false;
-        }
-        let grade = matches!(self.tela, Tela::Albuns | Tela::Generos);
-        let cols = if grade {
-            self.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
-        } else {
-            1
-        };
-        let c = self.cursor.get(&self.tela).copied().unwrap_or(0).min(n - 1);
-        let pagina = if grade { cols * 3 } else { 10 };
-        let novo = if !self.cursor_visivel {
-            c // a primeira tecla só mostra onde o cursor está
-        } else {
-            match tecla {
-                "down" => (c + cols).min(n - 1),
-                "up" => c.saturating_sub(cols),
-                "right" if grade => (c + 1).min(n - 1),
-                "left" if grade => c.saturating_sub(1),
-                "home" => 0,
-                "end" => n - 1,
-                "pagedown" => (c + pagina).min(n - 1),
-                "pageup" => c.saturating_sub(pagina),
-                _ => return false,
-            }
-        };
-        if !grade && matches!(tecla, "left" | "right") {
-            return false;
-        }
-        self.cursor_visivel = true;
-        self.cursor.insert(self.tela, novo);
-        let nome = match self.tela {
-            Tela::Albuns => "albuns",
-            Tela::Artistas => "artistas",
-            Tela::Generos => "generos",
-            Tela::Faixas => "faixas",
-            _ => "pastas",
-        };
-        self.rolagem(nome)
-            .scroll_to_item(novo / cols, gpui_kit::ScrollStrategy::Nearest);
-        true
-    }
-
-    /// Uma letra (ou algarismo) em Artistas ou Gêneros pula para o primeiro nome que começa com ela,
-    /// ignorando "The" e acentos como a ordem faz; repetir a letra anda entre os que começam com
-    /// ela (o "zoom semântico" do Dopamine, sem sair da lista).
-    pub fn saltar_para_letra(&mut self, tecla: &str) -> bool {
-        let mut ch = tecla.chars();
-        let (Some(letra), None) = (ch.next(), ch.next()) else {
-            return false;
-        };
-        if !letra.is_alphanumeric() || self.detalhe.is_some() || self.menu.is_some() {
-            return false;
-        }
-        let Some(c) = self.colecao.clone() else {
-            return false;
-        };
-        let prefixos = self.motor.config().biblioteca.prefixos_ordem.clone();
-        let (lista, nomes): (Rc<Vec<usize>>, Vec<&str>) = match self.tela {
-            Tela::Artistas => {
-                let l = self.vista_artistas();
-                let a = c.artistas(self.tipo_artista);
-                let n = l.iter().map(|&i| a[i].nome.as_str()).collect();
-                (l, n)
-            }
-            Tela::Generos => {
-                let l = self.vista_generos();
-                let n = l.iter().map(|&i| c.generos[i].nome.as_str()).collect();
-                (l, n)
-            }
-            _ => return false,
-        };
-        let alvo = core_store::dobrar(&letra.to_string());
-        let comeca = |n: &str| core_store::dobrar(core_library::colecao::sem_prefixo(n, &prefixos)).starts_with(&alvo);
-        let atual = self.cursor.get(&self.tela).copied();
-        // a partir do item seguinte ao cursor, dando a volta
-        let n = lista.len();
-        let inicio = match atual {
-            Some(a) if self.cursor_visivel && a < n && comeca(nomes[a]) => a + 1,
-            _ => 0,
-        };
-        let Some(k) = (0..n).map(|d| (inicio + d) % n).find(|&i| comeca(nomes[i])) else {
-            return true; // nenhuma com a letra: a tecla é desta tela, mas nada muda
-        };
-        let cols = if self.tela == Tela::Generos {
-            self.colunas.get(&self.tela).copied().unwrap_or(1).max(1)
-        } else {
-            1
-        };
-        self.cursor_visivel = true;
-        self.cursor.insert(self.tela, k);
-        let nome = if self.tela == Tela::Artistas {
-            "artistas"
-        } else {
-            "generos"
-        };
-        self.rolagem(nome)
-            .scroll_to_item(k / cols, gpui_kit::ScrollStrategy::Center);
-        true
-    }
-
-    /// Enter no item do cursor.
-    pub fn ativar_cursor(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        let Some(c) = self.cursor_de(self.tela) else {
-            return false;
-        };
-        let acao = match self.tela {
-            Tela::Albuns => self.vista_albuns().get(c).map(|&a| Acao::AbrirAlbum(a)),
-            Tela::Artistas => self
-                .vista_artistas()
-                .get(c)
-                .map(|&a| Acao::AbrirArtista(self.tipo_artista, a)),
-            Tela::Generos => self.vista_generos().get(c).map(|&g| Acao::AbrirGenero(g)),
-            Tela::Faixas => {
-                let l = self.vista_faixas();
-                self.colecao.as_ref().map(|col| Acao::TocarIds {
-                    ids: l.iter().map(|&i| col.faixas[i].id).collect(),
-                    inicio: c,
-                    aleatorio: false,
-                })
-            }
-            Tela::Pastas => {
-                let (p, f) = self.entradas_pasta();
-                if c < p.len() {
-                    Some(Acao::AbrirPasta(Some(p[c].0.clone())))
-                } else {
-                    self.colecao.as_ref().map(|col| Acao::TocarIds {
-                        ids: f.iter().map(|&i| col.faixas[i].id).collect(),
-                        inicio: c - p.len(),
-                        aleatorio: false,
-                    })
-                }
-            }
-            _ => None,
-        };
-        let Some(a) = acao else { return false };
-        if matches!(a, Acao::AbrirPasta(_)) {
-            self.cursor.insert(Tela::Pastas, 0);
-        }
-        self.executar(&a, window, cx);
-        true
-    }
-
-    fn fechar_menu(&mut self) {
-        self.listas.pagina_menu = false;
-        self.listas.menu_extras = false;
-        self.listas.nova_no_menu = false;
-        if self.menu.is_some() {
-            self.menu = None;
-            self.alvo("menu_ctx", "snappy", 0.0);
-        }
-    }
-
-    /// Acento e fundo da capa atual, calculados fora da linha da interface (com cache por capa).
-    pub fn recalcular_acento(&mut self, cx: &mut Context<Self>) {
-        let hash = self.atual.as_ref().and_then(|a| a.capa.clone());
-        let Some(hash) = hash else {
-            let base = self.acento_base();
-            self.mudar_acento(base);
-            self.trocar_fundo(None);
-            return;
-        };
-        if let Some(d) = self.derivados.get(&hash).cloned() {
-            self.aplicar_derivados(&d);
-            return;
-        }
-        let dir = self.dir_capas.clone();
-        let croma = t().croma_min;
-        cx.spawn(async move |this, cx| {
-            let h = hash.clone();
-            let d = cx
-                .background_executor()
-                .spawn(async move { crate::capa::derivar(&dir, &h, croma) })
-                .await;
-            let _ = this.update(cx, |me, cx| {
-                me.derivados.insert(hash.clone(), d.clone());
-                if me.atual.as_ref().and_then(|a| a.capa.as_ref()) == Some(&hash) {
-                    me.aplicar_derivados(&d);
-                    cx.notify();
-                }
-            });
-        })
-        .detach();
-    }
-
-    fn aplicar_derivados(&mut self, d: &crate::capa::Derivados) {
-        let base = match (self.cor_da_capa, d.acento) {
-            (true, Some(a)) => a,
-            _ => self.acento_base(),
-        };
-        self.mudar_acento(base);
-        self.trocar_fundo(d.fundo.clone());
-    }
-
-    fn trocar_fundo(&mut self, novo: Option<PathBuf>) {
-        if self.fundo_atual == novo {
-            return;
-        }
-        self.fundo_anterior = self.fundo_atual.take();
-        self.fundo_atual = novo;
-        if let Some(m) = self.molas.get_mut("fundo") {
-            m.pos = 0.0;
-            m.vel = 0.0;
-            m.ir(1.0);
-        }
     }
 
     /// Duas tarefas: uma dorme até o player mandar um evento (parado, nada acorda); a outra, a cada
@@ -3113,15 +2371,6 @@ impl Casca {
             && self.arrastando_busca.is_none()
     }
 
-    /// Parado com fila (sessão restaurada): mostra o item da posição atual.
-    fn mostrar_da_fila(&mut self, cx: &mut Context<Self>) {
-        let (itens, pos) = self.player.fila();
-        if let Some(it) = pos.and_then(|p| itens.get(p)) {
-            let m = self.meta_de(&it.caminho);
-            self.trocar_atual(Some(m), cx);
-        }
-    }
-
     fn restaurar(&mut self, s: &Sessao) {
         if s.itens.is_empty() || !self.motor.config().audio.lembrar_sessao {
             return;
@@ -3241,461 +2490,6 @@ impl Casca {
 
     // ------------------------------------------------------------------ paleta
 
-    pub fn abrir_paleta(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.paleta_aberta = true;
-        // vindo de um filtro sem resultado, a busca já começa com o que foi digitado
-        let q = if self.tela.e_colecao() {
-            self.filtro_de(self.tela)
-        } else {
-            String::new()
-        };
-        self.paleta.update(cx, |s, cx| {
-            s.set_value(q, window, cx);
-            s.focus(window, cx);
-        });
-        self.sel = 0;
-        self.atualizar_paleta(cx);
-        self.alvo("paleta", "smooth", 1.0);
-        self.alvo("paleta_sel", "snappy", 0.0);
-    }
-
-    pub fn acoes(&self) -> Vec<ItemPaleta> {
-        let mut v = Vec::new();
-        let tocando = self.inst.estado == Estado::Tocando;
-        v.push(ItemPaleta {
-            secao: tr!("Tocar"),
-            icone: if tocando { "pause" } else { "play" },
-            titulo: if tocando {
-                tr!("Pausar").into()
-            } else {
-                tr!("Tocar").into()
-            },
-            detalhe: String::new(),
-            atalho: Some(tr!("Espaço")),
-            acao: Acao::TocarPausar,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Tocar"),
-            icone: "skip-forward",
-            titulo: tr!("Próxima faixa").into(),
-            detalhe: String::new(),
-            atalho: Some(tr!("Ctrl →")),
-            acao: Acao::Proxima,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Tocar"),
-            icone: "skip-back",
-            titulo: tr!("Faixa anterior").into(),
-            detalhe: String::new(),
-            atalho: Some(tr!("Ctrl ←")),
-            acao: Acao::Anterior,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Tocar"),
-            icone: "shuffle",
-            titulo: tr!("Tocar a coleção no aleatório").into(),
-            detalhe: trf!("{a0} faixas", a0 = self.contagens.faixas),
-            atalho: None,
-            acao: Acao::TocarTudo,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Tocar"),
-            icone: "shuffle",
-            titulo: if self.inst.aleatorio {
-                tr!("Desligar o aleatório").into()
-            } else {
-                tr!("Ligar o aleatório").into()
-            },
-            detalhe: String::new(),
-            atalho: Some(tr!("Ctrl S")),
-            acao: Acao::AlternarAleatorio,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Tocar"),
-            icone: "repeat",
-            titulo: tr!("Mudar a repetição").into(),
-            detalhe: match self.inst.repetir {
-                Repetir::Desligado => tr!("agora: desligada").into(),
-                Repetir::Tudo => tr!("agora: a fila toda").into(),
-                Repetir::Uma => tr!("agora: uma faixa").into(),
-            },
-            atalho: Some(tr!("Ctrl R")),
-            acao: Acao::CiclarRepetir,
-        });
-        {
-            use crate::telas::playlists::AcaoLista as L;
-            let pasta = self.pasta_da_selecao();
-            let mut p = |icone, titulo: &str, detalhe: String, acao| {
-                v.push(ItemPaleta {
-                    secao: tr!("Playlists"),
-                    icone,
-                    titulo: titulo.into(),
-                    detalhe,
-                    atalho: None,
-                    acao: Acao::Lista(acao),
-                })
-            };
-            p(
-                "list-plus",
-                tr!("Nova playlist"),
-                String::new(),
-                L::NovaPlaylist {
-                    pasta,
-                    caminhos: Vec::new(),
-                },
-            );
-            p(
-                "sparkles",
-                tr!("Nova lista inteligente"),
-                tr!("regras que se atualizam sozinhas").into(),
-                L::NovaInteligente { pasta, modelo: None },
-            );
-            p(
-                "folder-plus",
-                tr!("Nova pasta de playlists"),
-                String::new(),
-                L::NovaPasta { pai: None },
-            );
-            p(
-                "download",
-                tr!("Importar playlist"),
-                tr!("M3U8, XSPF, CSV, JSON, TXT").into(),
-                L::Importar,
-            );
-            p(
-                "upload",
-                tr!("Fazer backup das estrelas e do “amei”"),
-                tr!("salva um JSON").into(),
-                L::ExportarAvaliacoes,
-            );
-            p(
-                "download",
-                tr!("Restaurar backup das estrelas e do “amei”"),
-                String::new(),
-                L::ImportarAvaliacoes,
-            );
-            let mut pls: Vec<_> = self.listas.playlists.iter().collect();
-            pls.sort_by_key(|x| dobrar(&x.nome));
-            for pl in pls {
-                let n = self.listas.total(pl);
-                v.push(ItemPaleta {
-                    secao: tr!("Playlists"),
-                    icone: if pl.regras.is_empty() { "list-music" } else { "sparkles" },
-                    titulo: pl.nome.clone(),
-                    detalhe: crate::telas::playlists::plural_faixas(n),
-                    atalho: None,
-                    acao: Acao::Lista(L::Selecionar(pl.id)),
-                });
-            }
-        }
-        {
-            use crate::telas::servicos::{AcaoServico as S, Opcao};
-            let c = self.motor.config();
-            let cred_lfm = c.lastfm.ligado && !c.lastfm.usuario.is_empty();
-            let cred_lb = c.listenbrainz.ligado && !c.listenbrainz.usuario.is_empty();
-            let mut p = |icone, titulo: String, detalhe: String, acao| {
-                v.push(ItemPaleta {
-                    secao: tr!("Serviços"),
-                    icone,
-                    titulo,
-                    detalhe,
-                    atalho: None,
-                    acao: Acao::Servico(acao),
-                })
-            };
-            p(
-                "plug",
-                tr!("Serviços e integração").into(),
-                tr!("Last.fm, ListenBrainz, Discord, downloads, Windows").into(),
-                S::Painel,
-            );
-            if cred_lfm {
-                p(
-                    "log-out",
-                    tr!("Sair do Last.fm").into(),
-                    c.lastfm.usuario.clone(),
-                    S::Desconectar("lastfm"),
-                );
-            } else {
-                p(
-                    "radio",
-                    tr!("Conectar ao Last.fm").into(),
-                    tr!("scrobbling e “amei”").into(),
-                    S::Conectar("lastfm"),
-                );
-            }
-            if cred_lb {
-                p(
-                    "log-out",
-                    tr!("Sair do ListenBrainz").into(),
-                    c.listenbrainz.usuario.clone(),
-                    S::Desconectar("listenbrainz"),
-                );
-            } else {
-                p(
-                    "headphones",
-                    tr!("Conectar ao ListenBrainz").into(),
-                    tr!("scrobbling aberto").into(),
-                    S::Conectar("listenbrainz"),
-                );
-            }
-            p(
-                "message-circle",
-                if c.discord.ligado {
-                    tr!("Discord: parar de mostrar").into()
-                } else {
-                    tr!("Discord: mostrar o que está tocando").into()
-                },
-                String::new(),
-                if c.discord.ligado {
-                    S::Desconectar("discord")
-                } else {
-                    S::Conectar("discord")
-                },
-            );
-            let liga = |b: bool| if b { tr!("Desligar") } else { tr!("Ligar") };
-            p(
-                "text-quote",
-                trf!("{a0} o download de letras", a0 = liga(c.servicos.baixar_letras)),
-                tr!("LRCLIB").into(),
-                S::Alternar(Opcao::Letras),
-            );
-            p(
-                "image",
-                trf!(
-                    "{a0} fotos e resumos de artistas",
-                    a0 = liga(c.servicos.imagens_de_artistas)
-                ),
-                tr!("Wikipédia e Wikimedia Commons").into(),
-                S::Alternar(Opcao::Artistas),
-            );
-            p(
-                "app-window",
-                trf!(
-                    "{a0} o ícone na área de notificação",
-                    a0 = liga(c.sistema.icone_na_bandeja)
-                ),
-                String::new(),
-                S::Alternar(Opcao::Icone),
-            );
-        }
-        v.push(ItemPaleta {
-            secao: tr!("Ir para"),
-            icone: "keyboard",
-            titulo: tr!("Atalhos do teclado").into(),
-            detalhe: String::new(),
-            atalho: Some(tr!("Ctrl /")),
-            acao: Acao::Lista(crate::telas::playlists::AcaoLista::VerAtalhos),
-        });
-        for tl in Tela::TODAS {
-            v.push(ItemPaleta {
-                secao: tr!("Ir para"),
-                icone: tl.icone(),
-                titulo: tl.nome().into(),
-                detalhe: String::new(),
-                atalho: Some(tl.atalho()),
-                acao: Acao::Ir(tl),
-            });
-        }
-        for m in ModoTema::TODOS {
-            v.push(ItemPaleta {
-                secao: tr!("Aparência"),
-                icone: match m {
-                    ModoTema::Claro => "sun",
-                    ModoTema::Sistema => "contrast",
-                    _ => "moon",
-                },
-                titulo: trf!("Tema: {a0}", a0 = m.nome()),
-                detalhe: if m == self.modo_tema {
-                    tr!("em uso").into()
-                } else {
-                    String::new()
-                },
-                atalho: None,
-                acao: Acao::Tema(m),
-            });
-        }
-        let liga = |b: bool| if b { "ligado" } else { "desligado" };
-        v.push(ItemPaleta {
-            secao: tr!("Aparência"),
-            icone: "palette",
-            titulo: tr!("Cor da capa no app").into(),
-            detalhe: liga(self.cor_da_capa).into(),
-            atalho: None,
-            acao: Acao::AlternarCorDaCapa,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Aparência"),
-            icone: "sparkles",
-            titulo: tr!("Reduzir movimento").into(),
-            detalhe: liga(self.reduzido).into(),
-            atalho: None,
-            acao: Acao::AlternarMovimento,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Aparência"),
-            icone: if self.sons_ligados { "bell" } else { "bell-off" },
-            titulo: tr!("Sons da interface").into(),
-            detalhe: liga(self.sons_ligados).into(),
-            atalho: None,
-            acao: Acao::AlternarSons,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Saída de áudio"),
-            icone: "shield-check",
-            titulo: tr!("Modo exclusivo (bit-perfect)").into(),
-            detalhe: liga(self.inst.exclusivo).into(),
-            atalho: None,
-            acao: Acao::AlternarExclusivo,
-        });
-        v.push(ItemPaleta {
-            secao: tr!("Saída de áudio"),
-            icone: "audio-waveform",
-            titulo: tr!("Manter a taxa entre faixas").into(),
-            detalhe: liga(self.inst.manter_taxa).into(),
-            atalho: None,
-            acao: Acao::AlternarManterTaxa,
-        });
-        for s in Som::TODOS {
-            v.push(ItemPaleta {
-                secao: tr!("Sons"),
-                icone: "bell",
-                titulo: trf!("Ouvir o som “{a0}”", a0 = s.nome()),
-                detalhe: String::new(),
-                atalho: None,
-                acao: Acao::TestarSom(s),
-            });
-        }
-        v
-    }
-
-    pub fn atualizar_paleta(&mut self, cx: &mut Context<Self>) {
-        let q = self.paleta.read(cx).value().to_string();
-        let q = q.trim();
-        let mut v: Vec<(usize, ItemPaleta)> = self
-            .acoes()
-            .into_iter()
-            .filter_map(|it| {
-                if q.is_empty() {
-                    return Some((0, it));
-                }
-                let alvo = format!("{} {}", it.titulo, it.secao);
-                casar(q, &alvo).map(|n| (n, it))
-            })
-            .collect();
-        if !q.is_empty() {
-            v.sort_by_key(|(n, _)| *n);
-            v.truncate(8);
-        } else {
-            // sem nada digitado: os usados por último em cima, numa seção "Recentes"
-            let mut recentes: Vec<(usize, ItemPaleta)> = Vec::new();
-            for chave in &self.paleta_recentes {
-                if let Some(i) = v.iter().position(|(_, it)| chave_paleta(&it.acao) == *chave) {
-                    let (_, mut it) = v.remove(i);
-                    it.secao = tr!("Recentes");
-                    recentes.push((0, it));
-                }
-            }
-            recentes.extend(v);
-            v = recentes;
-            v.truncate(9);
-        }
-        let mut itens: Vec<ItemPaleta> = v.into_iter().map(|x| x.1).collect();
-        if q.chars().count() >= 2
-            && let Ok(achados) = self.motor.buscar(q, 30)
-        {
-            // o FTS acha; a ordem vem do título: igual, começa com, contém palavra, o resto
-            let mut achados = achados;
-            achados.sort_by_key(|a| ordem_do_titulo(q, &a.titulo));
-            let ja: std::collections::HashSet<i64> = achados.iter().map(|a| a.id).collect();
-            for a in achados {
-                let artistas = core_library::delimitado::de_delimitado(&a.artistas).join(", ");
-                let detalhe = [artistas.as_str(), a.album.as_str()]
-                    .iter()
-                    .filter(|s| !s.is_empty())
-                    .copied()
-                    .collect::<Vec<_>>()
-                    .join(" · ");
-                itens.push(ItemPaleta {
-                    secao: tr!("Faixas"),
-                    icone: "list-music",
-                    titulo: if a.titulo.is_empty() {
-                        a.caminho.rsplit(['/', '\\']).next().unwrap_or("").to_owned()
-                    } else {
-                        a.titulo
-                    },
-                    detalhe,
-                    atalho: None,
-                    acao: Acao::TocarFaixa(a.id),
-                });
-            }
-            // depois, as que só a busca aproximada acha (um erro de digitação, ou da própria tag)
-            if let Some(col) = self.colecao.clone()
-                && col.busca_aproximada
-            {
-                let mut extras: Vec<usize> = col
-                    .faixas_em(ColunaFaixa::Titulo, false, q)
-                    .into_iter()
-                    .filter(|&i| !ja.contains(&col.faixas[i].id))
-                    .collect();
-                extras.sort_by_key(|&i| ordem_do_titulo(q, &col.faixas[i].titulo));
-                let vagas = 30usize.saturating_sub(ja.len());
-                for i in extras.into_iter().take(vagas) {
-                    let f = &col.faixas[i];
-                    let detalhe = [f.artistas.join(", "), f.album.clone()]
-                        .into_iter()
-                        .filter(|s| !s.is_empty())
-                        .collect::<Vec<_>>()
-                        .join(" · ");
-                    itens.push(ItemPaleta {
-                        secao: tr!("Faixas"),
-                        icone: "list-music",
-                        titulo: if f.titulo.is_empty() {
-                            f.caminho.rsplit(['/', '\\']).next().unwrap_or("").to_owned()
-                        } else {
-                            f.titulo.clone()
-                        },
-                        detalhe,
-                        atalho: None,
-                        acao: Acao::TocarFaixa(f.id),
-                    });
-                }
-            }
-        }
-        self.itens_paleta = itens;
-        self.sel = self.sel.min(self.itens_paleta.len().saturating_sub(1));
-        let s = self.sel as f32;
-        self.alvo("paleta_sel", "snappy", s);
-    }
-
-    pub fn mover_sel(&mut self, d: isize) {
-        let n = self.itens_paleta.len();
-        if n == 0 {
-            return;
-        }
-        self.sel = (self.sel as isize + d).rem_euclid(n as isize) as usize;
-        let s = self.sel as f32;
-        self.alvo("paleta_sel", "snappy", s);
-    }
-
-    pub fn confirmar_paleta(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(it) = self.itens_paleta.get(self.sel).cloned() {
-            // as faixas achadas pela busca não entram nos recentes: só comandos e lugares
-            if !matches!(it.acao, Acao::TocarFaixa(_)) {
-                lembrar_recente(&mut self.paleta_recentes, chave_paleta(&it.acao));
-                self.sessao_mudou = true;
-            }
-            self.fechar_paleta_com(window, cx);
-            self.executar(&it.acao, window, cx);
-        }
-    }
-
-    pub fn fechar_paleta_com(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.paleta_aberta = false;
-        self.alvo("paleta", "smooth", 0.0);
-        window.focus(&self.foco, cx);
-    }
-
     pub fn duracao(&self) -> Option<f64> {
         self.inst
             .faixa
@@ -3704,19 +2498,6 @@ impl Casca {
             .or_else(|| self.atual.as_ref().map(|a| a.duracao_ms as f64 / 1000.0))
             .filter(|d| *d > 0.0)
     }
-}
-
-/// A chave de um comando da paleta para os recentes: a ação, não o rótulo (que muda com o
-/// estado, "Tocar"/"Pausar", e com o idioma).
-fn chave_paleta(a: &Acao) -> String {
-    format!("{a:?}")
-}
-
-/// Põe a chave no começo dos recentes, sem repetir, e guarda só os 5 últimos.
-fn lembrar_recente(recentes: &mut Vec<String>, chave: String) {
-    recentes.retain(|c| *c != chave);
-    recentes.insert(0, chave);
-    recentes.truncate(5);
 }
 
 pub fn tempo(seg: f64) -> String {
@@ -3730,49 +2511,7 @@ pub fn tempo(seg: f64) -> String {
 
 #[cfg(test)]
 mod testes {
-    #[test]
-    fn recentes_da_paleta_sem_repetir_e_no_maximo_cinco() {
-        let mut r = Vec::new();
-        for c in ["a", "b", "c", "a", "d", "e", "f"] {
-            super::lembrar_recente(&mut r, c.into());
-        }
-        assert_eq!(r, ["f", "e", "d", "a", "c"]);
-        assert_eq!(super::chave_paleta(&super::Acao::Ir(super::Tela::Config)), "Ir(Config)");
-    }
-
-    #[test]
-    fn busca_ordena_pelo_titulo() {
-        let mut v = vec![
-            "Weird Fishes/Arpeggi",
-            "Alone Together",
-            "Pegasus",
-            "Peg",
-            "The Peg Leg",
-        ];
-        v.sort_by_key(|t| ordem_do_titulo("peg", t));
-        assert_eq!(
-            v,
-            [
-                "Peg",
-                "Pegasus",
-                "The Peg Leg",
-                "Weird Fishes/Arpeggi",
-                "Alone Together"
-            ]
-        );
-        assert_eq!(ordem_do_titulo("pego", "Pêgo"), 0, "sem acento");
-    }
-
     use super::*;
-
-    #[test]
-    fn busca_aproximada_da_paleta() {
-        assert!(casar("cfg", "Configurações").is_some());
-        assert!(casar("tocando", "Tocando agora").is_some());
-        assert!(casar("xyz", "Tocando agora").is_none());
-        assert!(casar("generos", "Gêneros").is_some(), "sem acento");
-        assert!(casar("alb", "Álbuns").unwrap() < casar("alb", "Tocar a coleção no aleatório").unwrap_or(99));
-    }
 
     #[test]
     fn tempo_formatado() {

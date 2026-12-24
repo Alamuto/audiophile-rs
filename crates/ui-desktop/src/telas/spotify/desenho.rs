@@ -8,9 +8,9 @@ use engine::spotify::{
     ALBUNS, Baixar, CURTIDAS, Fonte, HISTORICO, ItemSpotify, LIMITES, Linha as LinhaSpotify, Ritmo, SituacaoSpotify,
 };
 
-use crate::render::colecao::plural;
 use crate::render::dialogos::Estilo;
 use crate::render::*;
+use crate::telas::colecao::desenho::plural;
 use crate::telas::playlists::desenho::LINHA_PLAYLIST;
 use crate::telas::slsk::bytes;
 use crate::telas::slsk::desenho::AMBAR;

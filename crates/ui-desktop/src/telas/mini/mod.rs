@@ -9,6 +9,8 @@
 //! O mini não tem estado próprio: desenha a partir da `Casca` (que ele observa) e manda as ações para
 //! ela, então a fila, o volume e a faixa são sempre os mesmos em todas as janelas.
 
+pub(crate) mod desenho;
+
 use std::time::{Duration, Instant};
 
 use gpui_kit::{

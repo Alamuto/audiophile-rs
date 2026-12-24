@@ -285,7 +285,7 @@ impl Casca {
                 cx,
             );
             self.executar(&Acao::AdicionarAFila(ids_do(2)), window, cx);
-            self.executar(&Acao::Painel(crate::app::Painel::Fila), window, cx);
+            self.executar(&Acao::Painel(crate::telas::tocando::Painel::Fila), window, cx);
             return;
         }
         // R7.9: uma lista inteligente com fichas de filtro, filtrada pelo primeiro artista
@@ -357,8 +357,8 @@ impl Casca {
             return;
         }
         if qual == "menu_dormir" {
-            self.escolher_dormir(crate::dormir_ui::EscolhaDormir::Minutos(30));
-            self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Mais), window, cx);
+            self.escolher_dormir(crate::telas::barra::dormir::EscolhaDormir::Minutos(30));
+            self.executar(&Acao::Barra(crate::telas::barra::AcaoBarra::Mais), window, cx);
             return;
         }
         if qual == "letra_flut" {
@@ -367,9 +367,9 @@ impl Casca {
         }
         if qual == "radio" || qual == "barra_mais" {
             if qual == "radio" {
-                self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Radio), window, cx);
+                self.executar(&Acao::Barra(crate::telas::barra::AcaoBarra::Radio), window, cx);
             }
-            self.executar(&Acao::Barra(crate::barra_ui::AcaoBarra::Mais), window, cx);
+            self.executar(&Acao::Barra(crate::telas::barra::AcaoBarra::Mais), window, cx);
             return;
         }
         // R7.2: `abas` abre uma ferramenta, um álbum e um artista em abas (e fixa um álbum e uma playlist)

@@ -2,8 +2,12 @@
 //! fila", a Rádio) os itens ganham um número de bloco; a interface guarda o nome de cada bloco (de onde
 //! veio) e mostra um cabeçalho por bloco, com embaralhar, repetir e tirar o bloco inteiro.
 
+pub(crate) mod desenho;
+
 use core_audio::fila::Item;
+use core_meta::letras::{Letra, Origem};
 use gpui_kit::{Context, Window};
+use std::rc::Rc;
 
 use crate::abas::Aba;
 use crate::app::Casca;
@@ -195,5 +199,84 @@ mod testes {
         assert_eq!(momento(0, 2, Some(3)), "JÁ TOCOU");
         assert_eq!(momento(2, 1, Some(1)), "A SEGUIR");
         assert!(montar_linhas(&[]).is_empty());
+    }
+}
+
+/// O painel da direita no "Tocando agora".
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Painel {
+    Letra,
+    Fila,
+}
+
+impl Painel {
+    pub fn chave(self) -> &'static str {
+        match self {
+            Painel::Letra => "letra",
+            Painel::Fila => "fila",
+        }
+    }
+
+    pub fn de_chave(s: &str) -> Self {
+        if s == "fila" { Painel::Fila } else { Painel::Letra }
+    }
+}
+
+/// A letra da faixa atual: `None` enquanto lê ou quando não há.
+pub type LetraCarregada = Option<Rc<(Letra, Origem)>>;
+
+impl Casca {
+    /// Lê a letra da faixa atual fora da linha da interface (`.lrc` ao lado, depois as tags).
+    pub fn carregar_letra(&mut self, cx: &mut Context<Self>) {
+        let Some(caminho) = self.atual.as_ref().map(|a| a.caminho.clone()) else {
+            self.letra = None;
+            return;
+        };
+        if self.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
+            return;
+        }
+        self.letra = Some((caminho.clone(), None));
+        self.letra_manual_ate = None;
+        self.rolagem_letra
+            .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
+        if let Some(m) = self.molas.get_mut("letra_y") {
+            m.pos = 0.0;
+            m.vel = 0.0;
+            m.ir(0.0);
+        }
+        cx.spawn(async move |this, cx| {
+            let c2 = caminho.clone();
+            let lida = cx
+                .background_executor()
+                .spawn(async move { core_meta::letras::ler(std::path::Path::new(&c2)) })
+                .await;
+            let _ = this.update(cx, |me, cx| {
+                if me.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
+                    // a simples das tags perde para uma sincronizada guardada (o `.lrc` ao lado vence tudo)
+                    let lida = match lida {
+                        Some((l, core_meta::letras::Origem::Tags)) if !l.sincronizada() => {
+                            match me.letra_do_banco_ou_pedir(&caminho) {
+                                Some(g) if g.0.sincronizada() => Some(g),
+                                _ => Some((l, core_meta::letras::Origem::Tags)),
+                            }
+                        }
+                        // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
+                        lida => lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho)),
+                    };
+                    me.letra = Some((caminho, lida.map(Rc::new)));
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+    }
+
+    /// Parado com fila (sessão restaurada): mostra o item da posição atual.
+    pub(crate) fn mostrar_da_fila(&mut self, cx: &mut Context<Self>) {
+        let (itens, pos) = self.player.fila();
+        if let Some(it) = pos.and_then(|p| itens.get(p)) {
+            let m = self.meta_de(&it.caminho);
+            self.trocar_atual(Some(m), cx);
+        }
     }
 }

@@ -9,10 +9,10 @@ use core_library::playlist_io::Formato;
 use gpui_kit::{ClickEvent, uniform_list};
 
 use crate::dialogos::{Dialogo, ItemSuspenso};
-use crate::render::colecao::{duracao_longa, plural};
 use crate::render::dialogos::Estilo;
-use crate::render::lateral::ArrastoBib;
 use crate::render::*;
+use crate::telas::colecao::desenho::{duracao_longa, plural};
+use crate::telas::lateral::desenho::ArrastoBib;
 use crate::telas::playlists::{AcaoLista, EdicaoRegra, ItemLista, NoArvore, erro_nas_regras};
 use crate::telas::spotify::AcaoSpotify;
 

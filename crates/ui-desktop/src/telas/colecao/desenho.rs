@@ -8,8 +8,8 @@ use std::time::Instant;
 use core_library::colecao::{ColunaFaixa, OrdemAlbum, TipoArtista, nome_da_pasta};
 use gpui_kit::{ClickEvent, ScrollStrategy, uniform_list};
 
-use super::*;
 use crate::app::Detalhe;
+use crate::render::*;
 
 pub(crate) const VAO: f32 = 22.0;
 /// Colunas que a lista de faixas sabe mostrar: (chave na config, coluna, rótulo, largura fixa ou
