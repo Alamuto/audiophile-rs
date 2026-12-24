@@ -238,7 +238,9 @@ impl Casca {
             ),
             (
                 "pedidos andando na esteira",
-                self.esteira.contagem(crate::esteira_ui::Filtro::Andando).to_string(),
+                self.esteira
+                    .contagem(crate::telas::esteira::Filtro::Andando)
+                    .to_string(),
             ),
             (
                 "aberto há (min)",

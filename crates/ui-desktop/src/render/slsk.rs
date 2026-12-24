@@ -332,7 +332,7 @@ impl Casca {
             cx,
             s(AcaoSlsk::Entrar),
         );
-        let ajuda = self.link_ajuda("slsk_ajuda", crate::guia_ui::Topico::Soulseek, v, cx);
+        let ajuda = self.link_ajuda("slsk_ajuda", crate::telas::guia::Topico::Soulseek, v, cx);
         let item = |icone: &str, titulo: &str, texto: &str, v: &V| {
             div()
                 .flex()
@@ -769,7 +769,7 @@ impl Casca {
                     .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(txt))
             }),
         );
-        let ajuda = self.link_ajuda("slsk_busca_ajuda", crate::guia_ui::Topico::Resultados, v, cx);
+        let ajuda = self.link_ajuda("slsk_busca_ajuda", crate::telas::guia::Topico::Resultados, v, cx);
         let mut d = div().flex_1().flex().flex_col().items_center().child(Self::vazio_slsk(
             "search",
             tr!("O que você quer ouvir?"),

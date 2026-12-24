@@ -412,7 +412,7 @@ impl Casca {
             ItemSuspenso::novo(
                 "graduation-cap",
                 tr!("Tutorial"),
-                Acao::Guia(crate::guia_ui::AcaoGuia::Abrir),
+                Acao::Guia(crate::telas::guia::AcaoGuia::Abrir),
             )
             .com_secao(tr!("Ajuda")),
             ItemSuspenso::novo("megaphone", tr!("Feedback"), Acao::Ir(Tela::Feedback)),

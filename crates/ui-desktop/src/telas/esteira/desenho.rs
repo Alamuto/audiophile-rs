@@ -7,11 +7,11 @@ use core_pipeline::esteira::{espera_soulseek, vem_direto};
 use core_pipeline::pedidos::Pedido;
 use serde_json::Value;
 
-use super::slsk::{AMBAR, VERDE, VERMELHO, cor_tom};
-use super::*;
-use crate::esteira_ui::{AcaoEsteira, Filtro, candidatos, pronto, revisoes};
+use crate::render::slsk::{AMBAR, VERDE, VERMELHO, cor_tom};
+use crate::render::*;
 use crate::slsk_ui::{Tom, bytes, plural, velocidade};
 use crate::social_ui::ha_quanto;
+use crate::telas::esteira::{AcaoEsteira, Filtro, candidatos, pronto, revisoes};
 
 fn e(a: AcaoEsteira) -> Acao {
     Acao::Esteira(a)
@@ -102,7 +102,7 @@ impl Casca {
                     tr!("Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha."),
                 )
             };
-            let ajuda = self.link_ajuda("est_ajuda", crate::guia_ui::Topico::Esteira, v, cx);
+            let ajuda = self.link_ajuda("est_ajuda", crate::telas::guia::Topico::Esteira, v, cx);
             let pe = div()
                 .flex()
                 .flex_col()

@@ -304,7 +304,7 @@ impl Casca {
             match qual {
                 "guia_alvo_plugin" => self.abrir_para_captura("config:10", window, cx),
                 "guia_alvo" => self.abrir_para_captura("soulseek_novo", window, cx),
-                "guia_dialogo" => self.abrir_dialogo_simples(Dialogo::Ajuda(crate::guia_ui::Topico::Equivalencias)),
+                "guia_dialogo" => self.abrir_dialogo_simples(Dialogo::Ajuda(crate::telas::guia::Topico::Equivalencias)),
                 _ => {}
             }
             self.guia_demo(qual);
@@ -485,7 +485,7 @@ impl Casca {
             return;
         }
         if qual == "menu_esteira" || qual == "menu_esteira_art" {
-            use crate::esteira_ui::AlvoEsteira;
+            use crate::telas::esteira::AlvoEsteira;
             let alvo = if qual == "menu_esteira" {
                 AlvoEsteira::Album(0)
             } else {
@@ -568,7 +568,7 @@ impl Casca {
             }
             self.ir(Tela::Esteira);
             if let Some(id) = id.strip_prefix(':') {
-                self.esteira.filtro = crate::esteira_ui::Filtro::Todos;
+                self.esteira.filtro = crate::telas::esteira::Filtro::Todos;
                 self.alvo("est_filtro", "smooth", 3.0);
                 self.esteira.sel = Some(id.to_owned());
             }

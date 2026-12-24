@@ -26,7 +26,6 @@ pub(crate) use crate::tokens::{Degrau, Papeis, t};
 
 pub(crate) mod arrastar;
 pub(crate) mod atalhos;
-pub(crate) mod boas_vindas;
 pub(crate) mod colecao;
 pub use colecao::COLUNAS;
 pub(crate) mod buscar;
@@ -36,8 +35,6 @@ pub(crate) mod letras_massa;
 pub(crate) mod populares;
 pub(crate) use filtros_faixas::AcaoFacetas;
 pub(crate) use letras_massa::AcaoLetras;
-pub(crate) mod esteira;
-pub(crate) mod guia;
 pub(crate) mod inicio;
 pub(crate) mod lateral;
 pub(crate) mod mini;
@@ -304,7 +301,7 @@ impl Casca {
     /// discografia, versão melhor). No celular é o dedo segurado.
     pub(crate) fn com_esteira(
         d: Stateful<Div>,
-        alvo: Option<crate::esteira_ui::AlvoEsteira>,
+        alvo: Option<crate::telas::esteira::AlvoEsteira>,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
         match alvo {
@@ -678,7 +675,7 @@ impl Casca {
             .as_ref()
             .and_then(|a| core_library::delimitado::de_delimitado(&a.artistas).into_iter().next());
         let link = |id: &'static str, texto: String, h: Hsla, acao: Option<Acao>, cx: &mut Context<Self>| {
-            use crate::esteira_ui::AlvoEsteira;
+            use crate::telas::esteira::AlvoEsteira;
             let alvo = match &acao {
                 Some(Acao::AbrirArtistaDoNome(n)) => Some(AlvoEsteira::Artista(n.clone())),
                 Some(Acao::AbrirAlbumDaFaixa(id)) => Some(AlvoEsteira::AlbumDaFaixa(*id)),
@@ -801,7 +798,7 @@ impl Casca {
                             me.ir(Tela::Tocando);
                             cx.notify();
                         })),
-                    id_atual.map(crate::esteira_ui::AlvoEsteira::Faixa),
+                    id_atual.map(crate::telas::esteira::AlvoEsteira::Faixa),
                     cx,
                 ))
                 .child(textos)

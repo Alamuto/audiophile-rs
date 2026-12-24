@@ -13,7 +13,7 @@ use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
 use crate::config_ui::{AcaoConfig, Secao};
-use crate::esteira_ui::AcaoEsteira;
+use crate::telas::esteira::AcaoEsteira;
 
 /// Quatro segundos de silêncio, com título e (se houver) artista.
 fn faixa(c: &Path, titulo: &str, artista: &str) -> Result<(), String> {

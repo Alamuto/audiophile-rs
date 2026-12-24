@@ -5,11 +5,11 @@ use std::time::Duration;
 
 use engine::guia::{Fatos, Passo, Situacao};
 
-use super::playlists::{Estilo, l};
-use super::slsk::AMBAR;
-use super::*;
-use crate::guia_ui::{AcaoGuia, BotaoGuia, Destino, TomGuia, Topico, equivalencias};
 use crate::listas::AcaoLista;
+use crate::render::playlists::{Estilo, l};
+use crate::render::slsk::AMBAR;
+use crate::render::*;
+use crate::telas::guia::{AcaoGuia, BotaoGuia, Destino, TomGuia, Topico, equivalencias};
 
 /// Largura da coluna.
 const LARGURA: f32 = 720.0;

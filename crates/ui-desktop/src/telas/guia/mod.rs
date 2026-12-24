@@ -1,6 +1,9 @@
 //! O tutorial (AFAZERES §4): o estado da tela, o que cada passo vê agora e para onde ele leva. A regra de cada passo é
 //! do motor (`engine::guia`); aqui só se juntam os fatos da sessão e se abrem as telas de verdade.
 
+pub(crate) mod boas_vindas;
+pub(crate) mod desenho;
+
 use std::cell::Cell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};

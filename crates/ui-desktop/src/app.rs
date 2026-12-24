@@ -358,7 +358,7 @@ pub enum Acao {
     Slsk(crate::slsk_ui::AcaoSlsk),
     Social(crate::social_ui::AcaoSocial),
     // R4.8
-    Esteira(crate::esteira_ui::AcaoEsteira),
+    Esteira(crate::telas::esteira::AcaoEsteira),
     Aparelhos(crate::telas::aparelhos::AcaoAparelhos),
     // R7.2
     Aba(AcaoAba),
@@ -407,7 +407,7 @@ pub enum Acao {
     LetraMelhor(String),
     LetraNoArquivo(String),
     Estatisticas(crate::telas::estatisticas::AcaoEstatisticas),
-    Guia(crate::guia_ui::AcaoGuia),
+    Guia(crate::telas::guia::AcaoGuia),
 }
 
 /// Abas estilo navegador (R7.2).
@@ -537,7 +537,7 @@ pub struct Casca {
     pub saidas_ui: crate::telas::saidas::SaidasUi,
     pub catalogo_ui: crate::telas::catalogo::CatalogoUi,
     pub estatisticas: crate::telas::estatisticas::EstatisticasUi,
-    pub guia: crate::guia_ui::GuiaUi,
+    pub guia: crate::telas::guia::GuiaUi,
     pub foco: FocusHandle,
     /// O título "Sua biblioteca" da lateral (um botão que leva ao Início, alcançável pelo Tab).
     pub foco_biblioteca: FocusHandle,
@@ -873,7 +873,7 @@ pub struct Casca {
     // R3.6: Soulseek
     pub slsk: crate::slsk_ui::Slsk,
     pub social: crate::social_ui::Social,
-    pub esteira: crate::esteira_ui::EsteiraUi,
+    pub esteira: crate::telas::esteira::EsteiraUi,
     pub aparelhos: crate::telas::aparelhos::AparelhosUi,
 }
 
@@ -1019,8 +1019,8 @@ impl Casca {
         let slsk = crate::slsk_ui::Slsk::novo(window, cx);
         let social = crate::social_ui::Social::novo(window, cx);
         let procurar = crate::telas::procurar::ProcurarUi::novo(window, cx);
-        let esteira = crate::esteira_ui::EsteiraUi::novo();
-        let guia = crate::guia_ui::GuiaUi::novo(&motor);
+        let esteira = crate::telas::esteira::EsteiraUi::novo();
+        let guia = crate::telas::guia::GuiaUi::novo(&motor);
         let feedback = crate::telas::feedback::FeedbackUi::novo(&motor.correio(), window, cx);
 
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));

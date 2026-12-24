@@ -2,6 +2,8 @@
 //! revisão de metadados, linha do tempo) e a busca que cria pedidos. O trabalho todo é do motor; aqui
 //! só se lê o banco (fora da linha da interface) e se mandam [`Comando`]s.
 
+pub(crate) mod desenho;
+
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};

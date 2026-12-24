@@ -8,7 +8,7 @@ use super::Acao;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
-use crate::guia_ui::{AcaoGuia, Destino, GuiaUi};
+use crate::telas::guia::{AcaoGuia, Destino, GuiaUi};
 
 /// Roda um fluxo do tutorial e devolve o mundo como estava (a pasta da coleção, as marcas, a tela): os fluxos
 /// seguintes não podem herdar um perfil "novo".

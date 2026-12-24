@@ -10,8 +10,8 @@ use gpui_kit::{HighlightStyle, IntoElement, ParentElement, Render, ScrollEvent, 
 use super::*;
 use crate::app::{LetraCarregada, Painel};
 use crate::barra_ui::AcaoBarra;
-use crate::esteira_ui::AlvoEsteira;
 use crate::fila_ui::{AcaoFila, LinhaFila, momento};
+use crate::telas::esteira::AlvoEsteira;
 
 /// Tamanho base da letra rica; Configurações → Tocando agora multiplica (`letra_tamanho`).
 const LETRA_PX: f32 = 26.0;

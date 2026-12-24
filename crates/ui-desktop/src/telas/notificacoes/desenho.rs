@@ -1,7 +1,7 @@
 //! O sino: a lista do que aconteceu no app, da mais nova para a mais velha, por dia. Cada linha leva ao lugar dela.
 
-use crate::esteira_ui::Filtro;
 use crate::render::*;
+use crate::telas::esteira::Filtro;
 use crate::telas::notificacoes::{self as nu, AcaoNotif, PAGINA, Tipo, Tom};
 use gpui_kit::ElementId;
 

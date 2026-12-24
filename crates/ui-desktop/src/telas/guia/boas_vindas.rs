@@ -5,8 +5,8 @@
 
 use std::time::Duration;
 
-use super::*;
 use crate::config_ui::AcaoConfig;
+use crate::render::*;
 
 const PASSOS: usize = 3;
 /// Segundos (desde que o app abriu) em que a aura das boas-vindas se mexe.
@@ -55,7 +55,7 @@ impl Casca {
         match tecla {
             "escape" => self.passo_boas_vindas(None),
             "enter" | "right" if passo + 1 < PASSOS => self.passo_boas_vindas(Some(passo + 1)),
-            "enter" => self.executar(&Acao::Guia(crate::guia_ui::AcaoGuia::Comecar), window, cx),
+            "enter" => self.executar(&Acao::Guia(crate::telas::guia::AcaoGuia::Comecar), window, cx),
             "left" if passo > 0 => self.passo_boas_vindas(Some(passo - 1)),
             _ => return,
         }
@@ -391,7 +391,10 @@ impl Casca {
         let liga = self.linha_dados("bv_dados", v, cx);
         let pe = self.bv_rodape(
             Some(1),
-            (tr!("Começar a ouvir"), Acao::Guia(crate::guia_ui::AcaoGuia::Comecar)),
+            (
+                tr!("Começar a ouvir"),
+                Acao::Guia(crate::telas::guia::AcaoGuia::Comecar),
+            ),
             v,
             cx,
         );

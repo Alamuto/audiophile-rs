@@ -934,7 +934,7 @@ impl Casca {
             });
         let artista = Self::com_esteira(
             artista,
-            Some(crate::esteira_ui::AlvoEsteira::Artista(a.artista.clone())),
+            Some(crate::telas::esteira::AlvoEsteira::Artista(a.artista.clone())),
             cx,
         );
         let mut meta = vec![];
@@ -1076,7 +1076,7 @@ impl Casca {
                         v,
                         cx,
                     ),
-                    Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                    Some(crate::telas::esteira::AlvoEsteira::Album(ai)),
                     cx,
                 ))
                 .child(tipo(div(), t().tipo.micro).mt(px(8.0)).text_color(v.ac()).child(rotulo))
@@ -1086,7 +1086,7 @@ impl Casca {
                         .w_full()
                         .flex_none()
                         .child(a.titulo.clone()),
-                    Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                    Some(crate::telas::esteira::AlvoEsteira::Album(ai)),
                     cx,
                 ))
                 .child(artista)
@@ -1127,7 +1127,7 @@ impl Casca {
                     v,
                     cx,
                 ),
-                Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                Some(crate::telas::esteira::AlvoEsteira::Album(ai)),
                 cx,
             ))
             .child(
@@ -1144,7 +1144,7 @@ impl Casca {
                             .line_clamp(3)
                             .text_ellipsis()
                             .child(a.titulo.clone()),
-                        Some(crate::esteira_ui::AlvoEsteira::Album(ai)),
+                        Some(crate::telas::esteira::AlvoEsteira::Album(ai)),
                         cx,
                     ))
                     .child(artista)

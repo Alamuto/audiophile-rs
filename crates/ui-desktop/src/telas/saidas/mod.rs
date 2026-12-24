@@ -105,7 +105,7 @@ impl Casca {
                 let ligar = !s.manter_em_dia;
                 if ligar && !s.ligada {
                     // manter em dia é da saída ligada
-                    self.executar_esteira(&crate::esteira_ui::AcaoEsteira::LigarSaida(*i), _window, cx);
+                    self.executar_esteira(&crate::telas::esteira::AcaoEsteira::LigarSaida(*i), _window, cx);
                 }
                 if let Err(e) = self.motor.saida_manter_em_dia(*i, ligar) {
                     self.avisar(i18n::trf!("Não gravou a configuração: {e}", e = e), true);

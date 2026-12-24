@@ -247,7 +247,7 @@ impl Casca {
                     v,
                     cx,
                 ),
-                Some(crate::esteira_ui::AlvoEsteira::Artista(a.nome.clone())),
+                Some(crate::telas::esteira::AlvoEsteira::Artista(a.nome.clone())),
                 cx,
             ))
             .child(
@@ -263,7 +263,7 @@ impl Casca {
                             .id("art_nome")
                             .truncate()
                             .child(nome.clone()),
-                        Some(crate::esteira_ui::AlvoEsteira::Artista(a.nome.clone())),
+                        Some(crate::telas::esteira::AlvoEsteira::Artista(a.nome.clone())),
                         cx,
                     ))
                     .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(format!(

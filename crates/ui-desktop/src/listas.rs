@@ -280,7 +280,7 @@ pub enum Dialogo {
     /// o app caiu na sessão anterior
     Queda,
     /// uma ajuda curta do tutorial
-    Ajuda(crate::guia_ui::Topico),
+    Ajuda(crate::telas::guia::Topico),
     /// a folha de atalhos do teclado (Ctrl /)
     Atalhos,
     /// `home_env` e `home_layout` da ficha do navegador dos plugins (campos em `Casca::campos_servico`)

@@ -3899,7 +3899,7 @@ impl Casca {
 
     /// Esteira (R4.8): pastas, conferência, conversão, metadados e curadoria.
     fn blocos_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
-        use crate::esteira_ui::AcaoEsteira;
+        use crate::telas::esteira::AcaoEsteira;
         let ee = |a: AcaoEsteira| Acao::Esteira(a);
         let cfg = self.motor.config();
         let cfg = &cfg.esteira;

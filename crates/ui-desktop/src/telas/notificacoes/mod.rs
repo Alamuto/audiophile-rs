@@ -16,8 +16,8 @@ use sync::aparelhos::Aparelho;
 
 use crate::app::{Acao, Casca, Tela};
 use crate::config_ui::Secao;
-use crate::esteira_ui::Filtro;
 use crate::slsk_ui::plural;
+use crate::telas::esteira::Filtro;
 
 /// Uma série já lida ainda cresce por este tempo; depois, o que chega começa outra.
 const JUNTAR_S: i64 = 600;

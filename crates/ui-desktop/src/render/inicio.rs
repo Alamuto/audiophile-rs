@@ -146,7 +146,7 @@ impl Casca {
                 true,
                 v,
                 cx,
-                Acao::Guia(crate::guia_ui::AcaoGuia::Abrir),
+                Acao::Guia(crate::telas::guia::AcaoGuia::Abrir),
             )
         } else {
             self.botao(

@@ -283,7 +283,7 @@ impl Casca {
             cx,
             a(AcaoAparelhos::CopiarLink),
         );
-        let ajuda = self.link_ajuda("ap_ajuda", crate::guia_ui::Topico::Fora, v, cx);
+        let ajuda = self.link_ajuda("ap_ajuda", crate::telas::guia::Topico::Fora, v, cx);
         let aceita = self.motor.config().rede.aceitar_pareamento;
         let mut c = Self::cartao_ap(v).flex().flex_col().items_center().gap(px(12.0)).child(
             div()
