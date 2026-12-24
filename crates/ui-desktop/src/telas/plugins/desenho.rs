@@ -2,10 +2,10 @@
 
 use engine::plugins::{Efeito, Plugin, Situacao};
 
-use super::config::{Bloco, Linha};
-use super::playlists::Estilo;
-use super::*;
-use crate::plugins_ui::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo, pode_conferir};
+use crate::render::config::{Bloco, Linha};
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::plugins::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo, pode_conferir};
 
 fn a(x: AcaoPlugins) -> Acao {
     Acao::Plugins(x)
@@ -168,7 +168,7 @@ impl Casca {
                 .into_any_element()
             }
         });
-        let site = crate::plugins_ui::site_de(&f.descricao).map(|u| {
+        let site = crate::telas::plugins::site_de(&f.descricao).map(|u| {
             self.mini_botao(
                 ("plugin_site", i),
                 "external-link",

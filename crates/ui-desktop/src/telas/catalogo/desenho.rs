@@ -3,9 +3,9 @@
 use engine::salvos::{Album, Artista};
 
 use crate::render::playlists::Estilo;
-use crate::render::plugins::etiqueta;
 use crate::render::*;
 use crate::telas::catalogo::{AcaoCatalogo, acao as a};
+use crate::telas::plugins::desenho::etiqueta;
 
 pub(crate) fn quadrado(icone: &'static str, redondo: bool, v: &V) -> Div {
     let d = div()

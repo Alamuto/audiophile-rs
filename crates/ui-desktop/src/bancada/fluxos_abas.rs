@@ -107,7 +107,7 @@ pub fn plugin_desfazer(b: &mut Bancada) -> Result<Option<String>, String> {
 /// O Verificador com uma pasta de 40 arquivos: confere todos, ↓ anda, Limpar some com tudo sem perguntar e o
 /// "Desfazer" devolve a lista com o que já tinha sido conferido.
 pub fn verificador(b: &mut Bancada) -> Result<Option<String>, String> {
-    use crate::verificador_ui::AcaoVerificador;
+    use crate::telas::verificador::AcaoVerificador;
     const N: usize = 40;
     let mut pasta = std::path::PathBuf::new();
     // pasta só dela: a captura `verificador_pasta` enche "bancada-verificador" e pode ter rodado antes
@@ -219,7 +219,7 @@ pub fn captura(me: &mut app::Casca, qual: &str, w: &mut gpui_kit::Window, cx: &m
         let _ = super::fluxos_verif::wav(&pasta.join(format!("{i:02} Faixa da pasta.wav")));
     }
     let _ = std::fs::write(pasta.join("99 Cortada.flac"), b"isto nao e um flac");
-    let acao = crate::verificador_ui::AcaoVerificador::Abrir(vec![pasta]);
+    let acao = crate::telas::verificador::AcaoVerificador::Abrir(vec![pasta]);
     me.executar(&app::Acao::Verificador(acao), w, cx);
 }
 

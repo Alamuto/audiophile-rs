@@ -359,7 +359,7 @@ pub enum Acao {
     Social(crate::social_ui::AcaoSocial),
     // R4.8
     Esteira(crate::esteira_ui::AcaoEsteira),
-    Aparelhos(crate::aparelhos_ui::AcaoAparelhos),
+    Aparelhos(crate::telas::aparelhos::AcaoAparelhos),
     // R7.2
     Aba(AcaoAba),
     /// Fixa ou desafixa no topo da Biblioteca (`pl:ID`, `al:CHAVE`, `ar:NOME`, `ge:NOME`).
@@ -387,20 +387,20 @@ pub enum Acao {
     Fila(crate::fila_ui::AcaoFila),
     /// relatos ao desenvolvedor
     Feedback(crate::telas::feedback::AcaoFeedback),
-    Spotify(crate::spotify_ui::AcaoSpotify),
-    Plugins(crate::plugins_ui::AcaoPlugins),
-    Verificador(crate::verificador_ui::AcaoVerificador),
+    Spotify(crate::telas::spotify::AcaoSpotify),
+    Plugins(crate::telas::plugins::AcaoPlugins),
+    Verificador(crate::telas::verificador::AcaoVerificador),
     Procurar(crate::telas::procurar::AcaoProcurar),
     Editor(crate::telas::editor::AcaoEditor),
     Downloads(crate::telas::downloads::AcaoDownloads),
     Nomes(crate::telas::nomes::AcaoNomes),
     /// trocar a capa de um álbum ou a foto de um artista
     Imagens(crate::telas::imagens::AcaoImagens),
-    Repetidas(crate::repetidas_ui::AcaoRepetidas),
-    Verificacoes(crate::verificacoes_ui::AcaoVerif),
-    Saidas(crate::saidas_ui::AcaoSaida),
+    Repetidas(crate::telas::repetidas::AcaoRepetidas),
+    Verificacoes(crate::telas::verificacoes::AcaoVerif),
+    Saidas(crate::telas::saidas::AcaoSaida),
     /// O sino.
-    Notificacoes(crate::notificacoes_ui::AcaoNotif),
+    Notificacoes(crate::telas::notificacoes::AcaoNotif),
     Catalogo(crate::telas::catalogo::AcaoCatalogo),
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
@@ -523,18 +523,18 @@ pub struct Aviso {
 
 pub struct Casca {
     pub feedback: crate::telas::feedback::FeedbackUi,
-    pub spotify: crate::spotify_ui::SpotifyUi,
-    pub plugins: crate::plugins_ui::PluginsUi,
-    pub verificador: crate::verificador_ui::VerificadorUi,
+    pub spotify: crate::telas::spotify::SpotifyUi,
+    pub plugins: crate::telas::plugins::PluginsUi,
+    pub verificador: crate::telas::verificador::VerificadorUi,
     pub procurar: crate::telas::procurar::ProcurarUi,
     pub editor: Option<crate::telas::editor::EditorTags>,
     pub imagens: Option<crate::telas::imagens::EditorImagens>,
     pub downloads_ui: crate::telas::downloads::DownloadsUi,
     pub nomes_ui: crate::telas::nomes::NomesUi,
-    pub repetidas_ui: crate::repetidas_ui::RepetidasUi,
-    pub verificacoes_ui: crate::verificacoes_ui::VerificacoesUi,
-    pub notificacoes: crate::notificacoes_ui::Central,
-    pub saidas_ui: crate::saidas_ui::SaidasUi,
+    pub repetidas_ui: crate::telas::repetidas::RepetidasUi,
+    pub verificacoes_ui: crate::telas::verificacoes::VerificacoesUi,
+    pub notificacoes: crate::telas::notificacoes::Central,
+    pub saidas_ui: crate::telas::saidas::SaidasUi,
     pub catalogo_ui: crate::telas::catalogo::CatalogoUi,
     pub estatisticas: crate::telas::estatisticas::EstatisticasUi,
     pub guia: crate::guia_ui::GuiaUi,
@@ -874,7 +874,7 @@ pub struct Casca {
     pub slsk: crate::slsk_ui::Slsk,
     pub social: crate::social_ui::Social,
     pub esteira: crate::esteira_ui::EsteiraUi,
-    pub aparelhos: crate::aparelhos_ui::AparelhosUi,
+    pub aparelhos: crate::telas::aparelhos::AparelhosUi,
 }
 
 pub use core_model::texto::dobrar;
@@ -1073,7 +1073,7 @@ impl Casca {
             window,
             |this: &mut Self, _, ev: &InputEvent, window, cx| {
                 if matches!(ev, InputEvent::PressEnter { .. }) {
-                    this.executar_spotify(&crate::spotify_ui::AcaoSpotify::LerYouTube, window, cx);
+                    this.executar_spotify(&crate::telas::spotify::AcaoSpotify::LerYouTube, window, cx);
                 }
             },
         );

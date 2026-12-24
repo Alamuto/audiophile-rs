@@ -1,6 +1,9 @@
 //! O Verificador: a coleção inteira, ao fundo, ou arquivos de qualquer lugar do computador, com o espectro
 //! desenhado. O resultado de cada arquivo é um só e fica guardado ([`engine::conferencia`]). Só lê; o que se
-//! pede (uma versão melhor, buscar à mão) está em [`crate::conferir_ui`].
+//! pede (uma versão melhor, buscar à mão) está em [`crate::telas::verificador::conferir`].
+
+pub(crate) mod conferir;
+pub(crate) mod desenho;
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

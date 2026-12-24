@@ -1,5 +1,7 @@
 //! Os plugins nas Configurações: instalar, ligar, escolher as opções e as regras.
 
+pub(crate) mod desenho;
+
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 

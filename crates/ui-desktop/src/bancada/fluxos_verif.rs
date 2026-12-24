@@ -13,7 +13,7 @@ use super::Acao;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
-use crate::verificacoes_ui::AcaoVerif;
+use crate::telas::verificacoes::AcaoVerif;
 
 /// Liga os plugins falsos, roda a verificação `tipo` nestas faixas e abre a tela no filtro dela.
 fn preparar(b: &mut Bancada, faixas: Vec<Faixa>, tipo: Tipo, filtro: usize) {

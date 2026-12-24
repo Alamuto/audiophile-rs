@@ -8,7 +8,7 @@ use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Casca, Tela};
 use crate::config_ui::{AcaoConfig, Secao};
-use crate::verificador_ui::{Filtro, Modo};
+use crate::telas::verificador::{Filtro, Modo};
 
 /// (nome, até onde o som vai, em Hz)
 const FAIXAS: &[(&str, Option<f32>)] = &[
@@ -145,7 +145,7 @@ pub fn captura_do_trecho(me: &mut Casca) {
     me.trecho.demo(&caminho.to_string_lossy(), Tela::Verificador);
     me.verificador = Default::default();
     me.verificador.modo = Modo::Arquivos;
-    me.verificador.itens = vec![crate::verificador_ui::Item { caminho, resultado }];
+    me.verificador.itens = vec![crate::telas::verificador::Item { caminho, resultado }];
     me.verificador.sel = Some(0);
     // os botões ficam embaixo do espectro
     me.verificador.rolagem.scroll_to_bottom();

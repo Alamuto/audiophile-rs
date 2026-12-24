@@ -3,10 +3,10 @@
 
 use core_pipeline::espectrograma::Espectrograma;
 
-use super::plugins::etiqueta;
-use super::*;
+use crate::render::*;
 use crate::slsk_ui::Laudinho;
-use crate::verificador_ui::{AcaoVerificador, Filtro, Item, Modo};
+use crate::telas::plugins::desenho::etiqueta;
+use crate::telas::verificador::{AcaoVerificador, Filtro, Item, Modo};
 use engine::conferencia::Registro;
 use gpui_kit::uniform_list;
 

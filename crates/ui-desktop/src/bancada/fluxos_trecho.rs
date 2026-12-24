@@ -10,7 +10,7 @@ use core_audio::player::Estado;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Casca, Tela};
-use crate::verificador_ui::AcaoVerificador;
+use crate::telas::verificador::AcaoVerificador;
 
 /// `s` segundos de um tom, em WAV.
 fn tom(c: &Path, s: u32) -> Result<(), String> {

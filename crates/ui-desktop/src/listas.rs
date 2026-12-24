@@ -274,7 +274,7 @@ pub enum Dialogo {
     /// substitutas em dúvida: a entrada e a opção escolhida (`None`: deixa como está)
     Substitutas(Vec<(core_store::substitutas::Falta, Option<usize>)>),
     // R5.5: o que vai para um aparelho
-    Escolha(Box<crate::aparelhos_ui::EditorEscolha>),
+    Escolha(Box<crate::telas::aparelhos::EditorEscolha>),
     /// a prévia de um relato (em `feedback.pronto`)
     Relato,
     /// o app caiu na sessão anterior
@@ -1017,7 +1017,7 @@ impl Casca {
                 }
             }
             Some(Dialogo::PlaylistGrande { link, youtube, .. }) => {
-                use crate::spotify_ui::AcaoSpotify;
+                use crate::telas::spotify::AcaoSpotify;
                 let acao = if *youtube {
                     AcaoSpotify::AbrirYouTube(Some(link.clone()))
                 } else {
@@ -1062,7 +1062,7 @@ impl Casca {
                 }
             }
             Some(Dialogo::Escolha(_)) => {
-                self.executar_aparelhos(&crate::aparelhos_ui::AcaoAparelhos::EscSalvar, window, cx)
+                self.executar_aparelhos(&crate::telas::aparelhos::AcaoAparelhos::EscSalvar, window, cx)
             }
             Some(_) => self.confirmar_servico(window, cx),
             None => {}

@@ -1,6 +1,8 @@
 //! A tela Aparelhos (R5.5): parear pelo QR, permitir os pendentes, as permissões de cada aparelho, o que
 //! vai para ele e quanto já chegou. O canal dos aparelhos liga e desliga daqui.
 
+pub(crate) mod desenho;
+
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 

@@ -8,12 +8,12 @@ use engine::spotify::{
     ALBUNS, Baixar, CURTIDAS, Fonte, HISTORICO, ItemSpotify, LIMITES, Linha as LinhaSpotify, Ritmo, SituacaoSpotify,
 };
 
-use super::colecao::plural;
-use super::playlists::{Estilo, LINHA_PLAYLIST};
-use super::slsk::AMBAR;
-use super::*;
+use crate::render::colecao::plural;
+use crate::render::playlists::{Estilo, LINHA_PLAYLIST};
+use crate::render::slsk::AMBAR;
+use crate::render::*;
 use crate::slsk_ui::bytes;
-use crate::spotify_ui::{AcaoSpotify, Fase, botoes_do_exportify};
+use crate::telas::spotify::{AcaoSpotify, Fase, botoes_do_exportify};
 
 /// Largura da coluna.
 const LARGURA: f32 = 720.0;

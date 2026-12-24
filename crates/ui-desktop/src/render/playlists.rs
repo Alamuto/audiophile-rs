@@ -14,7 +14,7 @@ use super::*;
 use crate::listas::{AcaoLista, Dialogo, EdicaoRegra, ItemLista, ItemSuspenso, NoArvore, erro_nas_regras};
 #[cfg(feature = "bancada")]
 use crate::servicos_ui::AcaoServico;
-use crate::spotify_ui::AcaoSpotify;
+use crate::telas::spotify::AcaoSpotify;
 
 const LARGURA_ARVORE: f32 = 288.0;
 /// Com menos que isto ao lado da árvore, a página mostra uma coisa por vez: a árvore ou a playlist (U5).
@@ -620,7 +620,7 @@ impl Casca {
                     self.trecho.demo(&c.faixas[i].caminho, Tela::Repetidas);
                 }
             } else if qual != "repetidas" {
-                let acao = crate::repetidas_ui::AcaoRepetidas::Sugeridas;
+                let acao = crate::telas::repetidas::AcaoRepetidas::Sugeridas;
                 self.executar(&Acao::Repetidas(acao), window, cx);
             }
             return;
@@ -665,7 +665,7 @@ impl Casca {
         if let Some(r) = qual.strip_prefix("verificador") {
             self.ir(Tela::Verificador);
             if let Some(a) = r.strip_prefix(':') {
-                let acao = crate::verificador_ui::AcaoVerificador::Abrir(vec![a.into()]);
+                let acao = crate::telas::verificador::AcaoVerificador::Abrir(vec![a.into()]);
                 self.executar(&Acao::Verificador(acao), window, cx);
             }
             return;
@@ -718,7 +718,7 @@ impl Casca {
             if r == "_fim" {
                 self.rolar_config_fim = 3;
             }
-            use crate::plugins_ui::AcaoPlugins;
+            use crate::telas::plugins::AcaoPlugins;
             let abrir = r.strip_prefix(':').map(|a| AcaoPlugins::Abrir(a.into()));
             let navegador = r
                 .strip_prefix("_navegador:")
@@ -838,7 +838,7 @@ impl Casca {
                     titulo: trf!("Instalar {n} plugins?", n = v.len()),
                     texto: "Exemplo Um\nExemplo Dois".into(),
                     botao: tr!("Instalar todos").into(),
-                    acao: Box::new(Acao::Plugins(crate::plugins_ui::AcaoPlugins::InstalarVarios(v))),
+                    acao: Box::new(Acao::Plugins(crate::telas::plugins::AcaoPlugins::InstalarVarios(v))),
                 });
             }
             "dlg_imagens" => {
@@ -1193,7 +1193,7 @@ impl Casca {
                 self.ir(Tela::Aparelhos);
                 if qual == "escolha" {
                     self.executar(
-                        &Acao::Aparelhos(crate::aparelhos_ui::AcaoAparelhos::Escolher("b".into())),
+                        &Acao::Aparelhos(crate::telas::aparelhos::AcaoAparelhos::Escolher("b".into())),
                         window,
                         cx,
                     );

@@ -1,6 +1,8 @@
 //! As saídas extras em Configurações › Esteira: a situação de cada uma, a prévia de "Converter o que falta" e
 //! os botões de pausar, retomar e cancelar. O trabalho é do motor (`engine::saidas`).
 
+pub(crate) mod desenho;
+
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};

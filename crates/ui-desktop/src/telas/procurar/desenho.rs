@@ -2,11 +2,11 @@
 
 use engine::plugins::Tipo;
 
-use crate::render::plugins::etiqueta;
 use crate::render::*;
 use crate::servicos_ui::AcaoServico;
 use crate::telas::catalogo::desenho::quadrado;
 use crate::telas::editor::AcaoEditor;
+use crate::telas::plugins::desenho::etiqueta;
 use crate::telas::procurar::{ABAS, AcaoProcurar, Alvo, Resposta, acao as a, tem_tempo, texto_limpo};
 
 /// Linhas da letra mostradas em cada cartão.

@@ -1,10 +1,10 @@
 //! A tela Repetidas: cada música com as versões lado a lado.
 
-use super::colecao::plural;
-use super::plugins::etiqueta;
-use super::*;
-use crate::repetidas_ui::{AcaoRepetidas, Cartao, Grupo, IGNORADAS, Lote, PAGINA, VAO};
+use crate::render::colecao::plural;
+use crate::render::*;
 use crate::slsk_ui::bytes;
+use crate::telas::plugins::desenho::etiqueta;
+use crate::telas::repetidas::{AcaoRepetidas, Cartao, Grupo, IGNORADAS, Lote, PAGINA, VAO};
 use core_library::colecao::PorQue;
 
 fn a(x: AcaoRepetidas) -> Acao {

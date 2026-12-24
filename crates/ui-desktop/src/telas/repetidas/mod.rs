@@ -3,6 +3,8 @@
 //! Escolher é um clique, sem pergunta: o grupo se resolve na hora na tela, o trabalho entra numa fila
 //! ([`Op`]) e tudo volta com "Desfazer". Só a ação em massa pergunta, uma vez.
 
+pub(crate) mod desenho;
+
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
@@ -353,7 +355,7 @@ impl Casca {
                     .map(|&i| PathBuf::from(&c.faixas[i].caminho))
                     .collect();
                 self.executar(
-                    &Acao::Verificador(crate::verificador_ui::AcaoVerificador::Abrir(v)),
+                    &Acao::Verificador(crate::telas::verificador::AcaoVerificador::Abrir(v)),
                     window,
                     cx,
                 );

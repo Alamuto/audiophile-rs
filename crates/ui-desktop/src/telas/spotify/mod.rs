@@ -1,6 +1,8 @@
 //! "Trazer do Spotify" (AFAZERES §3): o estado da tela e as ações. Ler, comparar, aplicar e pedir são do motor
 //! (`engine::spotify`); aqui nada muda na coleção antes do botão da prévia.
 
+pub(crate) mod desenho;
+
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;

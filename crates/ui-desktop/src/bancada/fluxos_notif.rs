@@ -6,7 +6,7 @@ use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{Casca, Tela};
 use crate::config_ui::Secao;
-use crate::notificacoes_ui::{self as nu, Alvo, Tipo};
+use crate::telas::notificacoes::{self as nu, Alvo, Tipo};
 
 fn com<R>(b: &mut Bancada, f: impl FnOnce(&mut Casca) -> R) -> R {
     let mut r = None;

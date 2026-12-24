@@ -396,12 +396,12 @@ impl Casca {
             ItemSuspenso::novo(
                 "inbox",
                 tr!("Trazer do Spotify"),
-                Acao::Spotify(crate::spotify_ui::AcaoSpotify::Abrir),
+                Acao::Spotify(crate::telas::spotify::AcaoSpotify::Abrir),
             ),
             ItemSuspenso::novo(
                 "link",
                 tr!("Trazer do YouTube"),
-                Acao::Spotify(crate::spotify_ui::AcaoSpotify::AbrirYouTube(None)),
+                Acao::Spotify(crate::telas::spotify::AcaoSpotify::AbrirYouTube(None)),
             ),
             ItemSuspenso::novo("bell", tr!("Notificações"), Acao::Ir(Tela::Notificacoes)),
             ItemSuspenso::novo("scan-search", tr!("Verificador"), Acao::Ir(Tela::Verificador)),

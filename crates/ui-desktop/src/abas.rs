@@ -553,7 +553,9 @@ impl Casca {
             return (p.nome.clone(), "list-music");
         }
         // a mesma tela traz do YouTube
-        if l.tela == Tela::Spotify && self.spotify.youtube && self.spotify.fase() != crate::spotify_ui::Fase::Andamento
+        if l.tela == Tela::Spotify
+            && self.spotify.youtube
+            && self.spotify.fase() != crate::telas::spotify::Fase::Andamento
         {
             return (tr!("Trazer do YouTube").to_owned(), "link");
         }

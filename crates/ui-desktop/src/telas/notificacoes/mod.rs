@@ -2,6 +2,8 @@
 //! acabou de fazer fica só no aviso rápido. Eventos em série viram uma notificação só ("12 músicas chegaram"), que se
 //! atualiza. Fica no banco entre as aberturas ([`core_store::notificacoes`]), gravado fora da linha da interface.
 
+pub(crate) mod desenho;
+
 use std::collections::{BTreeSet, HashSet};
 use std::time::{Duration, Instant};
 

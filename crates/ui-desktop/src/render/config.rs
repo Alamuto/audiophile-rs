@@ -2223,7 +2223,7 @@ impl Casca {
                 false,
                 v,
                 cx,
-                Acao::Repetidas(crate::repetidas_ui::AcaoRepetidas::Exportar(f)),
+                Acao::Repetidas(crate::telas::repetidas::AcaoRepetidas::Exportar(f)),
             ));
         }
         let exportar = self.linha_cfg(
@@ -2416,8 +2416,8 @@ impl Casca {
     /// O atalho para o Verificador, com o resumo da coleção.
     fn linha_verificador(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
         let (titulo, sub) = self.verificador_situacao();
-        let abrir = Acao::Verificador(crate::verificador_ui::AcaoVerificador::Modo(
-            crate::verificador_ui::Modo::Colecao,
+        let abrir = Acao::Verificador(crate::telas::verificador::AcaoVerificador::Modo(
+            crate::telas::verificador::Modo::Colecao,
         ));
         let botao = self.botao(
             "cfg_verificador",
@@ -3380,7 +3380,7 @@ impl Casca {
 
     /// O que entra na lista do sino, por tipo. As do Windows e as das mensagens têm as opções delas no Soulseek.
     fn linhas_do_sino(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
-        use crate::notificacoes_ui::{AcaoNotif, Tipo};
+        use crate::telas::notificacoes::{AcaoNotif, Tipo};
         const IDS: [&str; 8] = [
             "cfg_sino0",
             "cfg_sino1",
@@ -3616,7 +3616,7 @@ impl Casca {
 
     /// Aparelhos (R5.5): o canal, o pareamento, o nome do PC e as pastas que não vão.
     fn blocos_aparelhos(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
-        use crate::aparelhos_ui::AcaoAparelhos;
+        use crate::telas::aparelhos::AcaoAparelhos;
         let cfg = self.motor.config();
         let cfg = &cfg.rede;
         let ligado = self.motor.remoto().is_some();

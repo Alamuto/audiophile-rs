@@ -8,7 +8,7 @@ use super::Acao;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
-use crate::repetidas_ui::AcaoRepetidas;
+use crate::telas::repetidas::AcaoRepetidas;
 
 const GRUPOS: usize = 14;
 const LISTA: &str = "Repetidas (bancada)";

@@ -1745,7 +1745,7 @@ impl Casca {
                     } else {
                         tr!("Conferir no Verificador").to_owned()
                     },
-                    Acao::Verificador(crate::verificador_ui::AcaoVerificador::Abrir(
+                    Acao::Verificador(crate::telas::verificador::AcaoVerificador::Abrir(
                         caminhos.iter().map(Into::into).collect(),
                     )),
                     true,

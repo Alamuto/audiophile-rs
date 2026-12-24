@@ -5,13 +5,13 @@ use std::sync::atomic::Ordering;
 use engine::saidas::{Fase, Item, Situacao, Tipo};
 use gpui_kit::uniform_list;
 
-use super::colecao::{duracao_longa, plural};
-use super::config::Linha;
-use super::playlists::Estilo;
-use super::*;
 use crate::esteira_ui::AcaoEsteira;
 use crate::listas::AcaoLista;
-use crate::saidas_ui::AcaoSaida;
+use crate::render::colecao::{duracao_longa, plural};
+use crate::render::config::Linha;
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::saidas::AcaoSaida;
 
 /// Quantas saídas cabem na tela.
 pub(crate) const MAX: usize = 4;

@@ -672,7 +672,7 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
 /// A página falsa da playlist do YouTube (`--abrir youtube_previa`, nada sai do PC) vira a prévia; "Trazer para o
 /// Audiophile" cria a playlist na pasta YouTube. Trazer de novo não repete a playlist.
 fn importar_do_youtube(b: &mut Bancada) -> Result<Option<String>, String> {
-    use crate::spotify_ui::{AcaoSpotify, Fase};
+    use crate::telas::spotify::{AcaoSpotify, Fase};
     use engine::spotify::{Baixar, Fonte, PASTA_YOUTUBE};
     let contar = |b: &mut Bancada| {
         let mut n = (0, false);

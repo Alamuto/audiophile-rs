@@ -3,6 +3,8 @@
 //! semanal, com o PC parado e na tomada); os resultados pendentes com filtros e ações em massa; as trocas feitas,
 //! com desfazer.
 
+pub(crate) mod desenho;
+
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};

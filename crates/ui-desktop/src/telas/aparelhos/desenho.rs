@@ -4,13 +4,13 @@
 use core_model::Permission;
 use sync::aparelhos::{Aparelho, EstadoAparelho, nome_permissao};
 
-use super::playlists::Estilo;
-use super::slsk::{AMBAR, VERDE};
-use super::*;
-use crate::aparelhos_ui::{AcaoAparelhos, gb, resumo};
 use crate::listas::{AcaoLista, Dialogo};
+use crate::render::playlists::Estilo;
+use crate::render::slsk::{AMBAR, VERDE};
+use crate::render::*;
 use crate::slsk_ui::plural;
 use crate::social_ui::ha_quanto;
+use crate::telas::aparelhos::{AcaoAparelhos, gb, resumo};
 
 fn a(x: AcaoAparelhos) -> Acao {
     Acao::Aparelhos(x)
