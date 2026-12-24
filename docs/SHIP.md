@@ -12,7 +12,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 
 ## 2.5.1 publicada (23/12)
 
-Consertos vindos dos relatos da aba Feedback, mais a reforma das travas. Notas em `docs/NOTAS-2.5.1.md`.
+Consertos vindos dos relatos da aba Feedback, mais a reforma das travas. Notas em `docs/arquivo/notas/NOTAS-2.5.1.md`.
 
 - **PC:** o menu do ícone da bandeja derrubava o app (relatos 8, 12, 13 e 14; da 2.0.0 à 2.5.0); busca fechada ou cortada
   pela queda não conta como "o Soulseek parou de responder" (relato 11).

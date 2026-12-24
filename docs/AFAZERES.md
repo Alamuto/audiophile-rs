@@ -1,18 +1,14 @@
 # Lista de afazeres
 
 O que vem a seguir, na ordem, sem datas. O que já saiu está em [SHIP.md](SHIP.md); os itens de 14 a 19/12, com as
-decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.5.1**.
+decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.6.0**.
 
-## Plano depois da 2.5.1
+## Plano depois da 2.6.0
 
-1. **As reformas grandes que faltam**, uma por vez: falta a regra única (a das travas saiu na 2.5.1; a divisão da interface está no `main`, [INTERFACE.md](INTERFACE.md)). Publicar só com o sim do usuário.
-2. **Letra palavra por palavra**: feita no `main` (24/12/2026), falta publicar. O app acha o tempo de cada palavra no
-   LRCLIB (ao tocar, no menu da faixa, em "Procurar letras" e em segundo plano) e o guarda à parte da letra, que não é
-   trocada; no celular também. Numa amostra de 30 músicas, 16 têm. Perguntas em
-   `testes\relatorios\perguntas\letra-palavra.md`.
-3. **Provar no aparelho e na rede de verdade** (lista abaixo).
-4. **Planejar as outras plataformas** (Linux, macOS, iOS), depois da passada de dívida técnica.
-5. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.
+1. **Provar no aparelho e na rede de verdade** (lista abaixo).
+2. **Planejar as outras plataformas** (Linux, macOS, iOS): as reformas saíram na 2.6.0. Antes delas, as três perguntas de
+   chaves em `testes\relatorios\perguntas\divida-i2.md`.
+3. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.
 
 ## Falta provar
 
