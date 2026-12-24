@@ -110,6 +110,18 @@ impl Prateleiras {
     }
 }
 
+/// O cabeçalho de uma seção do Início e o lugar dela na página.
+struct Prateleira<'a> {
+    chave: &'a str,
+    titulo: &'a str,
+    sub: Option<&'a str>,
+    rola: bool,
+    oculta: bool,
+    editando: bool,
+    pos: usize,
+    total: usize,
+}
+
 impl Casca {
     fn prateleiras(&mut self) -> Option<Rc<Prateleiras>> {
         let c = self.colecao.clone()?;
@@ -263,6 +275,7 @@ impl Casca {
         let pr = self.prateleiras();
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
+        let grade = Grade { util, cols, w };
         let mut usados = std::collections::HashSet::new();
         let ocultas = self.motor.config().interface.inicio_ocultas.clone();
         let ordem = self.ordem_inicio();
@@ -272,9 +285,7 @@ impl Casca {
             if (oculta && !editando) || !filtro_aceita(filtro, &chave) {
                 continue;
             }
-            let Some((titulo, sub, el, rola)) =
-                self.secao_inicio(&chave, pr.as_deref(), &mut usados, cols, w, util, ds)
-            else {
+            let Some((titulo, sub, el, rola)) = self.secao_inicio(&chave, pr.as_deref(), &mut usados, grade, ds) else {
                 continue;
             };
             // o cartão "continue" já diz o que é: fora do modo personalizar, sem título
@@ -282,15 +293,17 @@ impl Casca {
                 el
             } else {
                 self.prateleira_inicio(
-                    &chave,
-                    &titulo,
-                    sub.as_deref(),
+                    Prateleira {
+                        chave: &chave,
+                        titulo: &titulo,
+                        sub: sub.as_deref(),
+                        rola,
+                        oculta,
+                        editando,
+                        pos,
+                        total,
+                    },
                     el,
-                    rola,
-                    oculta,
-                    editando,
-                    pos,
-                    total,
                     ds,
                 )
             };
@@ -319,15 +332,12 @@ impl Casca {
     }
 
     /// Monta uma seção do Início: título, subtítulo, conteúdo e se rola de lado (carrossel).
-    #[allow(clippy::too_many_arguments)]
     fn secao_inicio(
         &mut self,
         chave: &str,
         pr: Option<&Prateleiras>,
         usados: &mut std::collections::HashSet<usize>,
-        cols: usize,
-        w: f32,
-        util: f32,
+        Grade { util, w, .. }: Grade,
         ds: &mut Desenho,
     ) -> Option<(String, Option<String>, Div, bool)> {
         let v = ds.v;
@@ -451,10 +461,7 @@ impl Casca {
                     .collect();
                 album_linha(self, l, ds).map(|e| (nome.to_owned(), Some(s(tr!("Artista"))), e, true))
             }
-            _ => {
-                let _ = cols;
-                None
-            }
+            _ => None,
         }
     }
 
@@ -521,20 +528,17 @@ impl Casca {
 
     /// O cabeçalho de uma seção do Início com as setas do carrossel e, no modo de personalizar, os
     /// controles de subir, descer, esconder e tirar.
-    #[allow(clippy::too_many_arguments)]
-    fn prateleira_inicio(
-        &mut self,
-        chave: &str,
-        titulo: &str,
-        sub: Option<&str>,
-        conteudo: Div,
-        rola: bool,
-        oculta: bool,
-        editando: bool,
-        pos: usize,
-        total: usize,
-        ds: &mut Desenho,
-    ) -> Div {
+    fn prateleira_inicio(&mut self, pr: Prateleira, conteudo: Div, ds: &mut Desenho) -> Div {
+        let Prateleira {
+            chave,
+            titulo,
+            sub,
+            rola,
+            oculta,
+            editando,
+            pos,
+            total,
+        } = pr;
         let v = ds.v;
         use crate::telas::inicio::AcaoInicio;
         let k = chave.to_owned();

@@ -31,16 +31,12 @@ impl Casca {
     }
 
     /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn publicar_prog(
         &mut self,
         ativo: bool,
         frac: f32,
         texto: String,
-        picos: Option<Arc<core_audio::onda::Onda>>,
-        cresce: f32,
-        hb: f32,
-        grossura: f32,
+        onda: crate::ilhas::OndaProg,
         ds: &mut Desenho,
     ) {
         let v = ds.v;
@@ -53,10 +49,7 @@ impl Casca {
                 rotulo: e.rotulo,
                 frac,
                 texto,
-                picos,
-                cresce,
-                hb,
-                grossura,
+                onda,
                 feito: v.ac(),
                 botao: hsla(v.p.text),
                 texto_cor: v.tenue(),
@@ -308,8 +301,7 @@ impl Casca {
         let repetir_ativo = self.inst.repetir != Repetir::Desligado;
         let b_alea = self.botao_icone(
             "alea",
-            "shuffle",
-            16.0,
+            Icone("shuffle", 16.0),
             aleatorio,
             tr!("Aleatório (Ctrl S)"),
             ds,
@@ -317,8 +309,7 @@ impl Casca {
         );
         let b_ant = self.botao_icone(
             "ant",
-            "skip-back",
-            18.0,
+            Icone("skip-back", 18.0),
             false,
             tr!("Anterior (Ctrl ←)"),
             ds,
@@ -326,8 +317,7 @@ impl Casca {
         );
         let b_prox = self.botao_icone(
             "prox",
-            "skip-forward",
-            18.0,
+            Icone("skip-forward", 18.0),
             false,
             tr!("Próxima (Ctrl →)"),
             ds,
@@ -335,8 +325,7 @@ impl Casca {
         );
         let b_rep = self.botao_icone(
             "rep",
-            repetir_icone,
-            16.0,
+            Icone(repetir_icone, 16.0),
             repetir_ativo,
             tr!("Repetir (Ctrl R)"),
             ds,
@@ -347,7 +336,7 @@ impl Casca {
             .config()
             .interface
             .botao_parar
-            .then(|| self.botao_icone("parar", "square", 15.0, false, tr!("Parar"), ds, Acao::Parar));
+            .then(|| self.botao_icone("parar", Icone("square", 15.0), false, tr!("Parar"), ds, Acao::Parar));
         // R7.13: a ordem e a presença dos controles vêm do layout
         let lay = crate::layout::atual();
         let mut pecas_ctl: Vec<(&str, AnyElement)> = vec![
@@ -390,7 +379,18 @@ impl Casca {
         let com_onda = !com_picos && onda_ligada && amp > 0.05;
         // R8.9: sem a senoide, a parte tocada, o botão e o relógio são da ilha `Progresso`
         let ilha = !com_onda && self.barra.prog.is_some();
-        self.publicar_prog(ilha, frac, tempo(pos), picos.clone(), cresce, hb, grossura, ds);
+        self.publicar_prog(
+            ilha,
+            frac,
+            tempo(pos),
+            crate::ilhas::OndaProg {
+                picos: picos.clone(),
+                cresce,
+                hb,
+                grossura,
+            },
+            ds,
+        );
         let frac_casca = if ilha { 0.0 } else { frac };
         let hb_casca = if ilha { 0.0 } else { hb };
         let fase = if self.aparencia.reduzido {
@@ -450,7 +450,7 @@ impl Casca {
                         move |b, _, w, _| {
                             let n = ((f32::from(b.size.width) / 4.0) as usize).clamp(24, 200);
                             let p = o.em(n);
-                            visual::pintar_picos(b, &p, frac_casca, cresce, -1.0, cor_onda, resto, w);
+                            visual::pintar_picos(b, &p, frac_casca, cresce, cor_onda, resto, w);
                         },
                     )
                     .absolute()
@@ -618,8 +618,7 @@ impl Casca {
         });
         let b_playlist = self.botao_icone(
             "barra_playlist",
-            "list-plus",
-            16.0,
+            Icone("list-plus", 16.0),
             false,
             tr!("Adicionar à playlist"),
             ds,
@@ -629,8 +628,7 @@ impl Casca {
         let b_radio = (!estreita).then(|| {
             self.botao_icone(
                 "barra_radio",
-                "radio-tower",
-                16.0,
+                Icone("radio-tower", 16.0),
                 radio.is_some(),
                 if radio.is_some() {
                     tr!("Rádio ligada: clique para desligar")
@@ -644,8 +642,7 @@ impl Casca {
         let b_letra = (!estreita).then(|| {
             self.botao_icone(
                 "barra_letra",
-                "mic-vocal",
-                16.0,
+                Icone("mic-vocal", 16.0),
                 self.barra.letra_flutuante,
                 tr!("Letra (Ctrl L)"),
                 ds,
@@ -656,8 +653,7 @@ impl Casca {
         let painel = self.tocando.painel;
         let b_fila = self.botao_icone(
             "barra_fila",
-            "list-music",
-            16.0,
+            Icone("list-music", 16.0),
             no_tocando && painel == crate::telas::tocando::Painel::Fila,
             tr!("Fila (Ctrl Q)"),
             ds,
@@ -665,8 +661,7 @@ impl Casca {
         );
         let b_disp = self.botao_icone(
             "barra_disp",
-            "monitor-speaker",
-            16.0,
+            Icone("monitor-speaker", 16.0),
             self.tela == Tela::Aparelhos,
             tr!("Dispositivos"),
             ds,
@@ -686,7 +681,14 @@ impl Casca {
         let celv = self.barra.volume_bounds.clone();
         let base_vol = if grossas { 7.0 } else { 4.0 };
         let alt_vol = alvo(18.0);
-        let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, tr!("Sem som"), ds, Acao::AlternarMudo);
+        let b_mudo = self.botao_icone(
+            "mudo",
+            Icone(icone_vol, 16.0),
+            false,
+            tr!("Sem som"),
+            ds,
+            Acao::AlternarMudo,
+        );
         let volume = (!apertada).then(|| {
             div()
                 .id("volume")
@@ -764,8 +766,7 @@ impl Casca {
         });
         let b_mais = self.botao_icone(
             "barra_mais",
-            "ellipsis",
-            16.0,
+            Icone("ellipsis", 16.0),
             false,
             tr!("Mais"),
             ds,
@@ -773,8 +774,7 @@ impl Casca {
         );
         let b_expandir = self.botao_icone(
             "barra_expandir",
-            if no_tocando { "minimize-2" } else { "maximize-2" },
-            15.0,
+            Icone(if no_tocando { "minimize-2" } else { "maximize-2" }, 15.0),
             no_tocando,
             if no_tocando {
                 tr!("Voltar")

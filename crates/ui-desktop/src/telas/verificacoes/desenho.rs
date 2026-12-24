@@ -23,10 +23,6 @@ fn mb(b: u64) -> String {
 
 impl Casca {
     /// Botão de texto de um item da lista (o id leva o número do item).
-    #[allow(
-        clippy::too_many_arguments,
-        reason = "um botão do design system; os parâmetros são o desenho"
-    )]
     fn botao_verif(
         &mut self,
         id: (&'static str, usize),

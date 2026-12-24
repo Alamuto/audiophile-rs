@@ -95,8 +95,7 @@ impl Casca {
 
         let b_cheia = self.botao_icone(
             "capa_cheia",
-            "maximize-2",
-            16.0,
+            Icone("maximize-2", 16.0),
             false,
             tr!("Capa cheia (F11)"),
             ds,
@@ -104,8 +103,7 @@ impl Casca {
         );
         let b_mini = self.botao_icone(
             "abrir_mini",
-            "picture-in-picture-2",
-            16.0,
+            Icone("picture-in-picture-2", 16.0),
             false,
             tr!("Miniplayer"),
             ds,
@@ -852,11 +850,17 @@ impl Casca {
         let dur = self.duracao();
         let pos = self.posicao_agora();
         let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
-        let b_ant = self.botao_icone("cc_ant", "skip-back", 22.0, false, tr!("Anterior"), ds, Acao::Anterior);
+        let b_ant = self.botao_icone(
+            "cc_ant",
+            Icone("skip-back", 22.0),
+            false,
+            tr!("Anterior"),
+            ds,
+            Acao::Anterior,
+        );
         let b_prox = self.botao_icone(
             "cc_prox",
-            "skip-forward",
-            22.0,
+            Icone("skip-forward", 22.0),
             false,
             tr!("Próxima"),
             ds,
@@ -882,8 +886,7 @@ impl Casca {
             .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
         let b_fechar = self.botao_icone(
             "cc_fechar",
-            "minimize-2",
-            18.0,
+            Icone("minimize-2", 18.0),
             false,
             tr!("Sair da capa cheia (Esc)"),
             ds,
@@ -897,8 +900,7 @@ impl Casca {
         };
         let b_mais = self.botao_icone(
             "cc_mais",
-            "circle-plus",
-            20.0,
+            Icone("circle-plus", 20.0),
             false,
             tr!("Adicionar à playlist"),
             ds,

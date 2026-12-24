@@ -948,8 +948,6 @@ impl Casca {
         meta.push(duracao_longa(a.duracao_ms));
         let fundo = a.capa.as_deref().and_then(|h| self.fundo_de(h, ds.cx));
         let ids: Rc<Vec<i64>> = Rc::new(a.faixas.iter().map(|&i| c.faixas[i].id).collect());
-        let tocando_id = self.atual.as_ref().map(|f| f.id);
-        let tocando = self.inst.estado == Estado::Tocando;
 
         let mut faixas = div().flex().flex_col().mt(px(28.0));
         let mut disco_atual = u32::MAX;
@@ -971,15 +969,7 @@ impl Casca {
                 );
             }
             let mostrar_artista = f.artistas_texto() != a.artista;
-            faixas = faixas.child(self.linha_faixa_album(
-                fi,
-                pos,
-                ids.clone(),
-                tocando_id == Some(f.id),
-                tocando,
-                mostrar_artista,
-                ds,
-            ));
+            faixas = faixas.child(self.linha_faixa_album(fi, pos, ids.clone(), mostrar_artista, ds));
         }
 
         // R7.7: duas colunas quando cabe (a lista à esquerda; capa, título, gêneros e ações à direita)
@@ -1210,32 +1200,26 @@ impl Casca {
         )
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn linha_faixa_album(
         &mut self,
         fi: usize,
         pos: usize,
         ids: Rc<Vec<i64>>,
-        esta_tocando: bool,
-        tocando: bool,
         mostrar_artista: bool,
         ds: &mut Desenho,
     ) -> Stateful<Div> {
         let v = ds.v;
-        let el = self.linha_faixa_album_base(fi, pos, ids, esta_tocando, tocando, mostrar_artista, ds);
+        let el = self.linha_faixa_album_base(fi, pos, ids, mostrar_artista, ds);
         let Some(c) = self.colecao.clone() else { return el };
         let f = &c.faixas[fi];
         self.arrastavel(el, vec![f.caminho.clone()], f.titulo_ou_arquivo().to_owned(), v)
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn linha_faixa_album_base(
         &mut self,
         fi: usize,
         pos: usize,
         ids: Rc<Vec<i64>>,
-        esta_tocando: bool,
-        tocando: bool,
         mostrar_artista: bool,
         ds: &mut Desenho,
     ) -> Stateful<Div> {
@@ -1244,6 +1228,8 @@ impl Casca {
             return div().id(("fa", fi));
         };
         let f = &c.faixas[fi];
+        let esta_tocando = self.atual.as_ref().is_some_and(|a| a.id == f.id);
+        let tocando = self.inst.estado == Estado::Tocando;
         let chave = format!("hf{fi}");
         let h = self.v(&chave, 0.0);
         // R7.7: seleção múltipla e faixas escondidas

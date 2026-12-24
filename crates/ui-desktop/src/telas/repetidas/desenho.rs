@@ -113,7 +113,7 @@ impl Casca {
                                 Self::entrar(div().pb(px(VAO)).child(c), 2 + n.min(6), p)
                             }
                             Cartao::Resolvido(chave, n, titulo, texto, altura, k) => {
-                                self.repetidas_resolvido(chave, n, titulo, texto, altura, k, ds)
+                                self.repetidas_resolvido(chave, n, (titulo, texto), altura, k, ds)
                             }
                         };
                         corpo = corpo.child(cartao);
@@ -296,13 +296,11 @@ impl Casca {
     }
 
     /// Um grupo resolvido: guarda o lugar na lista até o mouse sair de cima, com o "Desfazer".
-    #[allow(clippy::too_many_arguments)]
     fn repetidas_resolvido(
         &mut self,
         chave: i64,
         n: u64,
-        titulo: String,
-        texto: String,
+        (titulo, texto): (String, String),
         altura: f32,
         k: f32,
         ds: &mut Desenho,

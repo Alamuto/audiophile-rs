@@ -154,7 +154,6 @@ fn pt(x: f32, y: f32) -> Point<Pixels> {
 }
 
 /// A parte tocada da linha do tempo como uma senoide; `amp` 0 a deixa reta (pausa, arrasto).
-#[allow(clippy::too_many_arguments)]
 pub fn pintar_onda(b: Bounds<Pixels>, frac: f32, grossura: f32, amp: f32, fase: f32, cor: Hsla, w: &mut Window) {
     let largura = f32::from(b.size.width) * frac;
     if largura < 0.5 {
@@ -193,15 +192,12 @@ pub fn pintar_onda(b: Bounds<Pixels>, frac: f32, grossura: f32, amp: f32, fase: 
 }
 
 /// A forma de onda de verdade (R7.3): barras finas e redondas, espelhadas no meio; a parte tocada no
-/// acento, o resto apagado. `cresce` (0 a 1) faz as barras nascerem do meio quando a análise chega, e
-/// `hover` (fração ou negativo) clareia até onde o clique levaria.
-#[allow(clippy::too_many_arguments)]
+/// acento, o resto apagado. `cresce` (0 a 1) faz as barras nascerem do meio quando a análise chega.
 pub fn pintar_picos(
     b: Bounds<Pixels>,
     picos: &[f32],
     frac: f32,
     cresce: f32,
-    hover: f32,
     feito: Hsla,
     resto: Hsla,
     w: &mut Window,
@@ -215,20 +211,10 @@ pub fn pintar_picos(
     let passo = larg / n;
     let bw = (passo * 0.5).clamp(1.5, 2.0);
     let corte = lx + larg * frac;
-    let ate_hover = if hover >= 0.0 { lx + larg * hover } else { f32::MIN };
     for (i, &p) in picos.iter().enumerate() {
         let x = lx + i as f32 * passo + (passo - bw) / 2.0;
         let h = (p * alt * 0.9 * cresce).max(bw);
-        let cor = if x + bw / 2.0 <= corte {
-            feito
-        } else if x <= ate_hover {
-            Hsla {
-                a: (resto.a * 2.2).min(1.0),
-                ..resto
-            }
-        } else {
-            resto
-        };
+        let cor = if x + bw / 2.0 <= corte { feito } else { resto };
         w.paint_quad(
             fill(Bounds::new(pt(x, meio - h / 2.0), gpui_kit::size(px(bw), px(h))), cor).corner_radii(px(bw / 2.0)),
         );

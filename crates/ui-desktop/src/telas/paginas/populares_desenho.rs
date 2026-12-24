@@ -175,10 +175,6 @@ impl Casca {
         }
     }
 
-    #[allow(
-        clippy::too_many_arguments,
-        reason = "uma linha da seção: a faixa, a fila que ela toca e onde começa"
-    )]
     fn linha_popular_tem(
         &mut self,
         pos: usize,

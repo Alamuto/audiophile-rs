@@ -24,36 +24,29 @@ pub(crate) struct ExtrasSlsk {
 
 impl Casca {
     /// Liga/desliga de uma opção.
-    #[allow(clippy::too_many_arguments)]
-    fn op_sk(
-        &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: &str,
-        o: Op,
-        c: &ConfigSoulseek,
-        ds: &mut Desenho,
-    ) -> Linha {
+    fn op_sk(&mut self, r: Rotulo, o: Op, c: &ConfigSoulseek, ds: &mut Desenho) -> Linha {
+        let Rotulo { id, icone, titulo, sub } = r;
         let v = ds.v;
         let sw = self.chave_liga(id, o.ler(c), true, v).into_any_element();
-        self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(cf(AcaoCfg::Op(o))), ds)
+        self.linha_cfg(
+            Rotulo::novo(id, icone, titulo, sub),
+            Some(sw),
+            Some(cf(AcaoCfg::Op(o))),
+            ds,
+        )
     }
 
     /// Escolha entre poucos valores; um valor fora da lista marca o mais próximo.
-    #[allow(clippy::too_many_arguments)]
     fn num_sk(
         &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: &str,
+        r: Rotulo,
         n: Num,
         opcoes: &[(u32, &'static str)],
         largura: f32,
         c: &ConfigSoulseek,
         ds: &mut Desenho,
     ) -> Linha {
+        let Rotulo { id, icone, titulo, sub } = r;
         let atual = n.ler(c);
         let i = opcoes
             .iter()
@@ -63,7 +56,7 @@ impl Casca {
         let nomes: Vec<(&'static str, &'static str)> = opcoes.iter().map(|(_, r)| ("", *r)).collect();
         let acoes = opcoes.iter().map(|(x, _)| cf(AcaoCfg::Num(n, *x))).collect();
         let seg = self.segmentos(id, &nomes, i, largura, acoes, ds).into_any_element();
-        self.linha_cfg(id, icone, titulo, sub, Some(seg), None, ds)
+        self.linha_cfg(Rotulo::novo(id, icone, titulo, sub), Some(seg), None, ds)
     }
 
     /// Campo de texto com o botão de confirmar, que aparece (em mola) quando há o que gravar.
@@ -103,18 +96,9 @@ impl Casca {
     }
 
     /// Linha com texto: o campo fica embaixo do título, na largura toda.
-    #[allow(clippy::too_many_arguments)]
-    fn texto_sk(
-        &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: &str,
-        t: Texto,
-        c: &ConfigSoulseek,
-        ds: &mut Desenho,
-    ) -> Linha {
-        let topo = self.linha_cfg(id, icone, titulo, sub, None, None, ds);
+    fn texto_sk(&mut self, r: Rotulo, t: Texto, c: &ConfigSoulseek, ds: &mut Desenho) -> Linha {
+        let Rotulo { id, icone, titulo, sub } = r;
+        let topo = self.linha_cfg(Rotulo::novo(id, icone, titulo, sub), None, None, ds);
         let campo = self.campo_texto_cfg(id, t, "pencil", c, ds);
         let el = div()
             .flex()
@@ -138,23 +122,27 @@ impl Casca {
             .chave_liga("cfg_slsk_ausente", c.ausente, true, v)
             .into_any_element();
         let ausente = self.linha_cfg(
-            "cfg_slsk_ausente",
-            "moon-star",
-            tr!("Ausente"),
-            if self.slsk.ausente_auto {
-                tr!("Ausente porque ficou parado; volta sozinho quando você mexer no app")
-            } else {
-                tr!("Os outros veem que você saiu; mensagens recebem a resposta automática")
-            },
+            Rotulo::novo(
+                "cfg_slsk_ausente",
+                "moon-star",
+                tr!("Ausente"),
+                if self.slsk.ausente_auto {
+                    tr!("Ausente porque ficou parado; volta sozinho quando você mexer no app")
+                } else {
+                    tr!("Os outros veem que você saiu; mensagens recebem a resposta automática")
+                },
+            ),
             Some(sw),
             Some(cf(AcaoCfg::AlternarAusente)),
             ds,
         );
         let ausente_apos = self.num_sk(
-            "cfg_slsk_ausente_apos",
-            "timer",
-            tr!("Ficar ausente sozinho"),
-            tr!("Depois de um tempo sem mexer no Audiophile"),
+            Rotulo::novo(
+                "cfg_slsk_ausente_apos",
+                "timer",
+                tr!("Ficar ausente sozinho"),
+                tr!("Depois de um tempo sem mexer no Audiophile"),
+            ),
             Num::AusenteApos,
             &[
                 (0, tr!("Nunca")),
@@ -168,10 +156,12 @@ impl Casca {
             ds,
         );
         let resposta = self.texto_sk(
-            "cfg_slsk_resposta",
-            "message-circle",
-            tr!("Resposta automática"),
-            tr!("Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)"),
+            Rotulo::novo(
+                "cfg_slsk_resposta",
+                "message-circle",
+                tr!("Resposta automática"),
+                tr!("Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)"),
+            ),
             Texto::RespostaAutomatica,
             c,
             ds,
@@ -191,19 +181,23 @@ impl Casca {
             .segmentos("cfg_slsk_quem", &nomes, i, 84.0, acoes, ds)
             .into_any_element();
         let quem_baixa = self.linha_cfg(
-            "cfg_slsk_quem",
-            "users",
-            tr!("Quem pode baixar de você"),
-            tr!("Fora dessa turma, os pedidos são recusados com um aviso"),
+            Rotulo::novo(
+                "cfg_slsk_quem",
+                "users",
+                tr!("Quem pode baixar de você"),
+                tr!("Fora dessa turma, os pedidos são recusados com um aviso"),
+            ),
             Some(seg),
             None,
             ds,
         );
         let reescanear = self.op_sk(
-            "cfg_slsk_reescanear",
-            "refresh-cw",
-            tr!("Ler as pastas todo dia"),
-            tr!("Arquivos novos aparecem para os outros sem você pedir"),
+            Rotulo::novo(
+                "cfg_slsk_reescanear",
+                "refresh-cw",
+                tr!("Ler as pastas todo dia"),
+                tr!("Arquivos novos aparecem para os outros sem você pedir"),
+            ),
             Op::ReescanearDiario,
             c,
             ds,
@@ -211,10 +205,12 @@ impl Casca {
         let mut compartilhamento = vec![quem_baixa, reescanear];
         if t_.reescanear_diario {
             compartilhamento.push(self.num_sk(
-                "cfg_slsk_reescanear_hora",
-                "clock",
-                tr!("Hora da leitura"),
-                tr!("No horário do computador"),
+                Rotulo::novo(
+                    "cfg_slsk_reescanear_hora",
+                    "clock",
+                    tr!("Hora da leitura"),
+                    tr!("No horário do computador"),
+                ),
                 Num::ReescanearHora,
                 &[
                     (0, tr!("0 h")),
@@ -231,10 +227,12 @@ impl Casca {
 
         // downloads: filtros e comandos
         let filtros = self.op_sk(
-            "cfg_slsk_filtros",
-            "list-filter",
-            tr!("Não baixar certos arquivos"),
-            tr!("Pastas inteiras chegam sem o que casar com os padrões abaixo"),
+            Rotulo::novo(
+                "cfg_slsk_filtros",
+                "list-filter",
+                tr!("Não baixar certos arquivos"),
+                tr!("Pastas inteiras chegam sem o que casar com os padrões abaixo"),
+            ),
             Op::FiltrosDownload,
             c,
             ds,
@@ -242,29 +240,35 @@ impl Casca {
         let mut downloads = vec![filtros];
         if t_.filtros_download_ligados {
             downloads.push(self.texto_sk(
-                "cfg_slsk_filtros_txt",
-                "list-filter",
-                tr!("Padrões"),
-                tr!("Separados por vírgula; * casa qualquer coisa"),
+                Rotulo::novo(
+                    "cfg_slsk_filtros_txt",
+                    "list-filter",
+                    tr!("Padrões"),
+                    tr!("Separados por vírgula; * casa qualquer coisa"),
+                ),
                 Texto::FiltrosDownload,
                 c,
                 ds,
             ));
         }
         downloads.push(self.texto_sk(
-            "cfg_slsk_ao_terminar",
-            "terminal",
-            tr!("Ao terminar um arquivo"),
-            tr!("Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos"),
+            Rotulo::novo(
+                "cfg_slsk_ao_terminar",
+                "terminal",
+                tr!("Ao terminar um arquivo"),
+                tr!("Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos"),
+            ),
             Texto::AoTerminar,
             c,
             ds,
         ));
         downloads.push(self.texto_sk(
-            "cfg_slsk_ao_terminar_pasta",
-            "terminal",
-            tr!("Ao terminar uma pasta"),
-            tr!("O mesmo, com $ sendo a pasta"),
+            Rotulo::novo(
+                "cfg_slsk_ao_terminar_pasta",
+                "terminal",
+                tr!("Ao terminar uma pasta"),
+                tr!("O mesmo, com $ sendo a pasta"),
+            ),
             Texto::AoTerminarPasta,
             c,
             ds,
@@ -273,37 +277,45 @@ impl Casca {
         // envios
         let mut envios = vec![
             self.op_sk(
-                "cfg_slsk_fila_ordem",
-                "list-start",
-                tr!("Fila em ordem de chegada"),
-                tr!("Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)"),
+                Rotulo::novo(
+                    "cfg_slsk_fila_ordem",
+                    "list-start",
+                    tr!("Fila em ordem de chegada"),
+                    tr!("Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)"),
+                ),
                 Op::FilaEmOrdem,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_amigos_livres",
-                "zap",
-                tr!("Amigos sem limite de velocidade"),
-                tr!("O limite de envio não vale para eles"),
+                Rotulo::novo(
+                    "cfg_slsk_amigos_livres",
+                    "zap",
+                    tr!("Amigos sem limite de velocidade"),
+                    tr!("O limite de envio não vale para eles"),
+                ),
                 Op::AmigosSemLimite,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_por_transf",
-                "gauge",
-                tr!("Limite por envio"),
-                tr!("O limite vale para cada envio, não para a soma deles"),
+                Rotulo::novo(
+                    "cfg_slsk_por_transf",
+                    "gauge",
+                    tr!("Limite por envio"),
+                    tr!("O limite vale para cada envio, não para a soma deles"),
+                ),
                 Op::LimitePorTransferencia,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_por_banda",
-                "activity",
-                tr!("Vagas pela banda"),
-                tr!("Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor"),
+                Rotulo::novo(
+                    "cfg_slsk_por_banda",
+                    "activity",
+                    tr!("Vagas pela banda"),
+                    tr!("Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor"),
+                ),
                 Op::VagasPorBanda,
                 c,
                 ds,
@@ -311,10 +323,12 @@ impl Casca {
         ];
         if t_.vagas_por_banda {
             envios.push(self.num_sk(
-                "cfg_slsk_banda",
-                "gauge",
-                tr!("Banda para novas vagas"),
-                tr!("Envio total abaixo disto abre mais uma vaga"),
+                Rotulo::novo(
+                    "cfg_slsk_banda",
+                    "gauge",
+                    tr!("Banda para novas vagas"),
+                    tr!("Envio total abaixo disto abre mais uma vaga"),
+                ),
                 Num::BandaEnvio,
                 &[
                     (25, tr!("25 KiB/s")),
@@ -329,10 +343,12 @@ impl Casca {
             ));
         }
         envios.push(self.num_sk(
-            "cfg_slsk_fila_arq",
-            "list",
-            tr!("Fila por pessoa: arquivos"),
-            tr!("Pedidos acima disto são recusados (amigos não têm limite)"),
+            Rotulo::novo(
+                "cfg_slsk_fila_arq",
+                "list",
+                tr!("Fila por pessoa: arquivos"),
+                tr!("Pedidos acima disto são recusados (amigos não têm limite)"),
+            ),
             Num::FilaArquivos,
             &[(20, "20"), (50, "50"), (100, "100"), (500, "500"), (2000, "2000")],
             52.0,
@@ -340,10 +356,12 @@ impl Casca {
             ds,
         ));
         envios.push(self.num_sk(
-            "cfg_slsk_fila_mb",
-            "hard-drive",
-            tr!("Fila por pessoa: tamanho"),
-            tr!("O total que uma pessoa pode deixar esperando"),
+            Rotulo::novo(
+                "cfg_slsk_fila_mb",
+                "hard-drive",
+                tr!("Fila por pessoa: tamanho"),
+                tr!("O total que uma pessoa pode deixar esperando"),
+            ),
             Num::FilaMb,
             &[
                 (500, tr!("500 MB")),
@@ -356,20 +374,24 @@ impl Casca {
             ds,
         ));
         envios.push(self.op_sk(
-            "cfg_slsk_recebidos",
-            "inbox",
-            tr!("Aceitar arquivos mandados"),
-            tr!("Outros podem mandar arquivos direto para a pasta de recebidos"),
+            Rotulo::novo(
+                "cfg_slsk_recebidos",
+                "inbox",
+                tr!("Aceitar arquivos mandados"),
+                tr!("Outros podem mandar arquivos direto para a pasta de recebidos"),
+            ),
             Op::EnvioRemoto,
             c,
             ds,
         ));
         if t_.envio_remoto {
             envios.push(self.num_sk(
-                "cfg_slsk_quem_envia",
-                "user-round",
-                tr!("Quem pode mandar"),
-                tr!("Arquivos de fora dessa turma são recusados"),
+                Rotulo::novo(
+                    "cfg_slsk_quem_envia",
+                    "user-round",
+                    tr!("Quem pode mandar"),
+                    tr!("Arquivos de fora dessa turma são recusados"),
+                ),
                 Num::QuemEnvia,
                 &[(1, tr!("Todos")), (2, tr!("Amigos")), (3, tr!("Confiáveis"))],
                 84.0,
@@ -447,10 +469,12 @@ impl Casca {
             cf(AcaoCfg::VerAvancado),
         );
         let topo = self.linha_cfg(
-            "cfg_slsk_avancado",
-            "sliders-horizontal",
-            tr!("Opções avançadas"),
-            tr!("Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui."),
+            Rotulo::novo(
+                "cfg_slsk_avancado",
+                "sliders-horizontal",
+                tr!("Opções avançadas"),
+                tr!("Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui."),
+            ),
             Some(botao.into_any_element()),
             Some(cf(AcaoCfg::VerAvancado)),
             ds,
@@ -460,92 +484,105 @@ impl Casca {
         }
         let mut l = Vec::new();
         l.push(self.texto_sk(
-            "cfg_slsk_av_servidor",
-            "server",
-            tr!("Servidor"),
-            tr!("Endereço e porta. Vale na próxima conexão"),
+            Rotulo::novo(
+                "cfg_slsk_av_servidor",
+                "server",
+                tr!("Servidor"),
+                tr!("Endereço e porta. Vale na próxima conexão"),
+            ),
             Texto::Servidor,
             c,
             ds,
         ));
         l.push(self.texto_sk(
-            "cfg_slsk_av_portas",
-            "plug",
-            tr!("Portas de escuta"),
-            tr!("Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão"),
+            Rotulo::novo(
+                "cfg_slsk_av_portas",
+                "plug",
+                tr!("Portas de escuta"),
+                tr!("Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão"),
+            ),
             Texto::Portas,
             c,
             ds,
         ));
         l.push(self.texto_sk(
-            "cfg_slsk_av_interface",
-            "network",
-            tr!("IP local"),
-            tr!("Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe"),
+            Rotulo::novo(
+                "cfg_slsk_av_interface",
+                "network",
+                tr!("IP local"),
+                tr!("Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe"),
+            ),
             Texto::Interface,
             c,
             ds,
         ));
         l.push(self.texto_sk(
-            "cfg_slsk_av_incompletos",
-            "folder-clock",
-            tr!("Pasta dos incompletos"),
-            tr!("Onde os downloads ficam enquanto não terminam"),
+            Rotulo::novo(
+                "cfg_slsk_av_incompletos",
+                "folder-clock",
+                tr!("Pasta dos incompletos"),
+                tr!("Onde os downloads ficam enquanto não terminam"),
+            ),
             Texto::PastaIncompletos,
             c,
             ds,
         ));
         l.push(self.texto_sk(
-            "cfg_slsk_av_recebidos",
-            "inbox",
-            tr!("Pasta dos recebidos"),
-            tr!("Arquivos que outras pessoas mandam para você"),
+            Rotulo::novo(
+                "cfg_slsk_av_recebidos",
+                "inbox",
+                tr!("Pasta dos recebidos"),
+                tr!("Arquivos que outras pessoas mandam para você"),
+            ),
             Texto::PastaRecebidos,
             c,
             ds,
         ));
-        l.push(self.texto_sk(
-            "cfg_slsk_av_filtros_comp",
-            "eye-off",
-            tr!("Não compartilhar"),
-            tr!("Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas"),
+        l.push(self.texto_sk(Rotulo::novo("cfg_slsk_av_filtros_comp", "eye-off", tr!("Não compartilhar"), tr!("Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas")),
             Texto::FiltrosCompartilhar,
             c,
-            ds,
-        ));
+            ds));
         l.push(self.linha_filtros_download(c, ds));
         l.push(self.texto_sk(
-            "cfg_slsk_av_ips_ign",
-            "user-x",
-            tr!("IPs ignorados"),
-            tr!("Mensagens e buscas destes IPs não chegam"),
+            Rotulo::novo(
+                "cfg_slsk_av_ips_ign",
+                "user-x",
+                tr!("IPs ignorados"),
+                tr!("Mensagens e buscas destes IPs não chegam"),
+            ),
             Texto::IpsIgnorados,
             c,
             ds,
         ));
         l.push(self.texto_sk(
-            "cfg_slsk_av_ips_bloq",
-            "ban",
-            tr!("IPs bloqueados"),
-            tr!("Nenhuma conexão com estes IPs"),
+            Rotulo::novo(
+                "cfg_slsk_av_ips_bloq",
+                "ban",
+                tr!("IPs bloqueados"),
+                tr!("Nenhuma conexão com estes IPs"),
+            ),
             Texto::IpsBloqueados,
             c,
             ds,
         ));
         l.push(self.op_sk(
-            "cfg_slsk_av_motivo_pais",
-            "globe",
-            tr!("Explicar o bloqueio por país"),
-            tr!("Quem está num país bloqueado recebe o motivo abaixo"),
+            Rotulo::novo(
+                "cfg_slsk_av_motivo_pais",
+                "globe",
+                tr!("Explicar o bloqueio por país"),
+                tr!("Quem está num país bloqueado recebe o motivo abaixo"),
+            ),
             Op::UsarMotivoPais,
             c,
             ds,
         ));
         l.push(self.texto_sk(
-            "cfg_slsk_av_motivo_pais_t",
-            "message-square",
-            tr!("Motivo do bloqueio por país"),
-            tr!("Mandado a quem tenta baixar"),
+            Rotulo::novo(
+                "cfg_slsk_av_motivo_pais_t",
+                "message-square",
+                tr!("Motivo do bloqueio por país"),
+                tr!("Mandado a quem tenta baixar"),
+            ),
             Texto::MotivoPais,
             c,
             ds,
@@ -556,10 +593,12 @@ impl Casca {
             let ligado = t_.limite_envio == Limite::Alternativo || t_.limite_download == Limite::Alternativo;
             let sw = self.chave_liga("cfg_slsk_av_alt", ligado, true, v).into_any_element();
             l.push(self.linha_cfg(
-                "cfg_slsk_av_alt",
-                "gauge",
-                tr!("Usar o limite alternativo"),
-                tr!("Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga"),
+                Rotulo::novo(
+                    "cfg_slsk_av_alt",
+                    "gauge",
+                    tr!("Usar o limite alternativo"),
+                    tr!("Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga"),
+                ),
                 Some(sw),
                 Some(cf(AcaoCfg::AlternarLimiteAlt)),
                 ds,
@@ -567,10 +606,12 @@ impl Casca {
         }
         let vel: [(u32, &'static str); 5] = [(50, "50"), (100, "100"), (250, "250"), (500, "500"), (1000, "1000")];
         l.push(self.num_sk(
-            "cfg_slsk_av_alt_up",
-            "upload",
-            tr!("Envios no limite alternativo"),
-            tr!("KiB/s, somando todos os envios"),
+            Rotulo::novo(
+                "cfg_slsk_av_alt_up",
+                "upload",
+                tr!("Envios no limite alternativo"),
+                tr!("KiB/s, somando todos os envios"),
+            ),
             Num::EnvioAlt,
             &vel,
             50.0,
@@ -578,10 +619,12 @@ impl Casca {
             ds,
         ));
         l.push(self.num_sk(
-            "cfg_slsk_av_alt_dl",
-            "download",
-            tr!("Downloads no limite alternativo"),
-            tr!("KiB/s, somando todos os downloads"),
+            Rotulo::novo(
+                "cfg_slsk_av_alt_dl",
+                "download",
+                tr!("Downloads no limite alternativo"),
+                tr!("KiB/s, somando todos os downloads"),
+            ),
             Num::DownloadAlt,
             &vel,
             50.0,
@@ -589,10 +632,12 @@ impl Casca {
             ds,
         ));
         l.push(self.num_sk(
-            "cfg_slsk_av_mostrados",
-            "list",
-            tr!("Resultados guardados por busca"),
-            tr!("Depois disso, os que chegam são descartados"),
+            Rotulo::novo(
+                "cfg_slsk_av_mostrados",
+                "list",
+                tr!("Resultados guardados por busca"),
+                tr!("Depois disso, os que chegam são descartados"),
+            ),
             Num::MaxMostrados,
             &[(500, "500"), (1000, "1000"), (2500, "2500"), (5000, "5000")],
             50.0,
@@ -655,7 +700,12 @@ impl Casca {
                 a0 = filtros.len()
             )
         };
-        let topo = self.linha_cfg("cfg_slsk_av_fd", "list-filter", titulo, &sub, None, None, ds);
+        let topo = self.linha_cfg(
+            Rotulo::novo("cfg_slsk_av_fd", "list-filter", titulo, &sub),
+            None,
+            None,
+            ds,
+        );
         let mut fichas = div().flex().flex_wrap().gap(px(6.0));
         for (i, (p, ligado)) in filtros.iter().enumerate().take(IDS.len()) {
             let icone = if *ligado { "check" } else { "x" };
@@ -678,10 +728,12 @@ impl Casca {
 
     fn linhas_perfil(&mut self, c: &ConfigSoulseek, ds: &mut Desenho) -> Vec<Linha> {
         let descricao = self.texto_sk(
-            "cfg_slsk_descricao",
-            "file-text",
-            tr!("Descrição"),
-            tr!("Aparece para quem abre o seu perfil. Enter ou sair do campo grava"),
+            Rotulo::novo(
+                "cfg_slsk_descricao",
+                "file-text",
+                tr!("Descrição"),
+                tr!("Aparece para quem abre o seu perfil. Enter ou sair do campo grava"),
+            ),
             Texto::Descricao,
             c,
             ds,
@@ -724,10 +776,7 @@ impl Casca {
             ));
         }
         let imagem = self.linha_cfg(
-            "cfg_slsk_img_l",
-            "image",
-            tr!("Imagem"),
-            &sub,
+            Rotulo::novo("cfg_slsk_img_l", "image", tr!("Imagem"), &sub),
             Some(ctl.into_any_element()),
             None,
             ds,
@@ -759,10 +808,7 @@ impl Casca {
             Acao::Slsk(AcaoSlsk::AbrirWishlist),
         );
         let wishlist = self.linha_cfg(
-            "cfg_slsk_wish_l",
-            "star",
-            tr!("Wishlist"),
-            &sub_w,
+            Rotulo::novo("cfg_slsk_wish_l", "star", tr!("Wishlist"), &sub_w),
             Some(abrir.into_any_element()),
             None,
             ds,
@@ -770,28 +816,34 @@ impl Casca {
         vec![
             wishlist,
             self.op_sk(
-                "cfg_slsk_hist",
-                "history",
-                tr!("Guardar as buscas recentes"),
-                tr!("Aparecem quando a busca está vazia"),
+                Rotulo::novo(
+                    "cfg_slsk_hist",
+                    "history",
+                    tr!("Guardar as buscas recentes"),
+                    tr!("Aparecem quando a busca está vazia"),
+                ),
                 Op::HistoricoBusca,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_privados",
-                "lock",
-                tr!("Mostrar resultados privados"),
-                tr!("Arquivos que o dono só libera para amigos dele aparecem com um cadeado"),
+                Rotulo::novo(
+                    "cfg_slsk_privados",
+                    "lock",
+                    tr!("Mostrar resultados privados"),
+                    tr!("Arquivos que o dono só libera para amigos dele aparecem com um cadeado"),
+                ),
                 Op::MostrarPrivados,
                 c,
                 ds,
             ),
             self.num_sk(
-                "cfg_slsk_max_res",
-                "list",
-                tr!("Resultados que você manda"),
-                tr!("Máximo de arquivos por resposta a uma busca dos outros"),
+                Rotulo::novo(
+                    "cfg_slsk_max_res",
+                    "list",
+                    tr!("Resultados que você manda"),
+                    tr!("Máximo de arquivos por resposta a uma busca dos outros"),
+                ),
                 Num::MaxResultados,
                 &[(50, "50"), (100, "100"), (300, "300"), (1000, "1000")],
                 52.0,
@@ -799,10 +851,12 @@ impl Casca {
                 ds,
             ),
             self.num_sk(
-                "cfg_slsk_min_car",
-                "type",
-                tr!("Buscas curtas demais"),
-                tr!("Buscas dos outros com menos letras que isto são ignoradas"),
+                Rotulo::novo(
+                    "cfg_slsk_min_car",
+                    "type",
+                    tr!("Buscas curtas demais"),
+                    tr!("Buscas dos outros com menos letras que isto são ignoradas"),
+                ),
                 Num::MinCaracteres,
                 &[(1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5")],
                 40.0,
@@ -815,46 +869,56 @@ impl Casca {
     fn linhas_conversas(&mut self, c: &ConfigSoulseek, ds: &mut Desenho) -> Vec<Linha> {
         let mut l = vec![
             self.op_sk(
-                "cfg_slsk_convites",
-                "door-open",
-                tr!("Aceitar convites para salas privadas"),
-                tr!("Desligado, convites são recusados sem aviso"),
+                Rotulo::novo(
+                    "cfg_slsk_convites",
+                    "door-open",
+                    tr!("Aceitar convites para salas privadas"),
+                    tr!("Desligado, convites são recusados sem aviso"),
+                ),
                 Op::SalasPrivadas,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_reabrir",
-                "messages-square",
-                tr!("Reabrir as conversas privadas"),
-                tr!("As que estavam abertas voltam no próximo login"),
+                Rotulo::novo(
+                    "cfg_slsk_reabrir",
+                    "messages-square",
+                    tr!("Reabrir as conversas privadas"),
+                    tr!("As que estavam abertas voltam no próximo login"),
+                ),
                 Op::ReabrirPrivadas,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_hist_priv",
-                "scroll-text",
-                tr!("Guardar as conversas privadas"),
-                tr!("Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)"),
+                Rotulo::novo(
+                    "cfg_slsk_hist_priv",
+                    "scroll-text",
+                    tr!("Guardar as conversas privadas"),
+                    tr!("Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)"),
+                ),
                 Op::GuardarPrivadas,
                 c,
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_hist_salas",
-                "scroll-text",
-                tr!("Guardar as salas"),
-                tr!("Num arquivo por sala"),
+                Rotulo::novo(
+                    "cfg_slsk_hist_salas",
+                    "scroll-text",
+                    tr!("Guardar as salas"),
+                    tr!("Num arquivo por sala"),
+                ),
                 Op::GuardarSalas,
                 c,
                 ds,
             ),
             self.num_sk(
-                "cfg_slsk_linhas",
-                "history",
-                tr!("Histórico ao abrir uma sala"),
-                tr!("Linhas lidas do arquivo"),
+                Rotulo::novo(
+                    "cfg_slsk_linhas",
+                    "history",
+                    tr!("Histórico ao abrir uma sala"),
+                    tr!("Linhas lidas do arquivo"),
+                ),
                 Num::LinhasSalas,
                 &[(0, "0"), (50, "50"), (200, "200"), (500, "500")],
                 52.0,
@@ -862,10 +926,12 @@ impl Casca {
                 ds,
             ),
             self.num_sk(
-                "cfg_slsk_linhas_priv",
-                "history",
-                tr!("Histórico ao abrir uma conversa"),
-                tr!("Linhas lidas do arquivo"),
+                Rotulo::novo(
+                    "cfg_slsk_linhas_priv",
+                    "history",
+                    tr!("Histórico ao abrir uma conversa"),
+                    tr!("Linhas lidas do arquivo"),
+                ),
                 Num::LinhasPrivadas,
                 &[(0, "0"), (50, "50"), (200, "200"), (500, "500")],
                 52.0,
@@ -873,10 +939,12 @@ impl Casca {
                 ds,
             ),
             self.op_sk(
-                "cfg_slsk_vigiar",
-                "at-sign",
-                tr!("Vigiar palavras"),
-                tr!("Além do seu nome, estas palavras destacam a mensagem e avisam"),
+                Rotulo::novo(
+                    "cfg_slsk_vigiar",
+                    "at-sign",
+                    tr!("Vigiar palavras"),
+                    tr!("Além do seu nome, estas palavras destacam a mensagem e avisam"),
+                ),
                 Op::VigiarPalavras,
                 c,
                 ds,
@@ -884,10 +952,12 @@ impl Casca {
         ];
         if c.conversas.vigiar_palavras {
             l.push(self.texto_sk(
-                "cfg_slsk_palavras",
-                "at-sign",
-                tr!("Palavras vigiadas"),
-                tr!("Separadas por vírgula; palavra inteira, sem diferença de maiúsculas"),
+                Rotulo::novo(
+                    "cfg_slsk_palavras",
+                    "at-sign",
+                    tr!("Palavras vigiadas"),
+                    tr!("Separadas por vírgula; palavra inteira, sem diferença de maiúsculas"),
+                ),
                 Texto::PalavrasChave,
                 c,
                 ds,
@@ -899,19 +969,18 @@ impl Casca {
             None => tr!("Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração").to_owned(),
         };
         l.push(self.texto_sk(
-            "cfg_slsk_np",
-            "music",
-            tr!("Tocando agora (/np)"),
-            &previa,
+            Rotulo::novo("cfg_slsk_np", "music", tr!("Tocando agora (/np)"), &previa),
             Texto::FormatoNp,
             c,
             ds,
         ));
         l.push(self.op_sk(
-            "cfg_slsk_reg_transf",
-            "file-text",
-            tr!("Registrar transferências"),
-            tr!("Cada download e envio terminado vira uma linha em transferencias.log"),
+            Rotulo::novo(
+                "cfg_slsk_reg_transf",
+                "file-text",
+                tr!("Registrar transferências"),
+                tr!("Cada download e envio terminado vira uma linha em transferencias.log"),
+            ),
             Op::RegistrarTransferencias,
             c,
             ds,
@@ -994,7 +1063,7 @@ impl Casca {
         ];
         itens
             .into_iter()
-            .map(|(id, icone, titulo, sub, o)| self.op_sk(id, icone, titulo, sub, o, c, ds))
+            .map(|(id, icone, titulo, sub, o)| self.op_sk(Rotulo::novo(id, icone, titulo, sub), o, c, ds))
             .collect()
     }
 
@@ -1018,10 +1087,12 @@ impl Casca {
             cf(AcaoCfg::BloquearDigitado(true)),
         );
         let topo = self.linha_cfg(
-            "cfg_slsk_bloq",
-            "user-x",
-            tr!("Bloquear alguém"),
-            tr!("Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você"),
+            Rotulo::novo(
+                "cfg_slsk_bloq",
+                "user-x",
+                tr!("Bloquear alguém"),
+                tr!("Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você"),
+            ),
             None,
             None,
             ds,
@@ -1118,29 +1189,35 @@ impl Casca {
             });
         }
         l.push(self.op_sk(
-            "cfg_slsk_motivo",
-            "ban",
-            tr!("Dizer o motivo a quem está banido"),
-            tr!("Senão, o pedido só é recusado"),
+            Rotulo::novo(
+                "cfg_slsk_motivo",
+                "ban",
+                tr!("Dizer o motivo a quem está banido"),
+                tr!("Senão, o pedido só é recusado"),
+            ),
             Op::UsarMotivoBanido,
             c,
             ds,
         ));
         l.push(self.op_sk(
-            "cfg_slsk_paises",
-            "globe",
-            tr!("Bloquear países"),
-            tr!("Quem se conecta de um país da lista é tratado como banido (pelo IP)"),
+            Rotulo::novo(
+                "cfg_slsk_paises",
+                "globe",
+                tr!("Bloquear países"),
+                tr!("Quem se conecta de um país da lista é tratado como banido (pelo IP)"),
+            ),
             Op::BloqueioPaises,
             c,
             ds,
         ));
         if c.transferencias.bloqueio_paises {
             l.push(self.texto_sk(
-                "cfg_slsk_paises_txt",
-                "globe",
-                tr!("Países"),
-                tr!("Códigos ISO de duas letras, separados por vírgula"),
+                Rotulo::novo(
+                    "cfg_slsk_paises_txt",
+                    "globe",
+                    tr!("Países"),
+                    tr!("Códigos ISO de duas letras, separados por vírgula"),
+                ),
                 Texto::PaisesBloqueados,
                 c,
                 ds,
@@ -1148,10 +1225,12 @@ impl Casca {
         }
         if c.transferencias.usar_motivo_banido {
             l.push(self.texto_sk(
-                "cfg_slsk_motivo_txt",
-                "ban",
-                tr!("Motivo"),
-                tr!("Em inglês chega a mais gente"),
+                Rotulo::novo(
+                    "cfg_slsk_motivo_txt",
+                    "ban",
+                    tr!("Motivo"),
+                    tr!("Em inglês chega a mais gente"),
+                ),
                 Texto::MotivoBanido,
                 c,
                 ds,
@@ -1190,19 +1269,23 @@ impl Casca {
         let d = numero(e.downloads_concluidos, e.downloads_iniciados, e.baixado, v);
         let u = numero(e.envios_concluidos, e.envios_iniciados, e.enviado, v);
         let dl = self.linha_cfg(
-            "cfg_slsk_est_dl",
-            "download",
-            tr!("Downloads concluídos"),
-            tr!("De quantos começaram, e o tamanho"),
+            Rotulo::novo(
+                "cfg_slsk_est_dl",
+                "download",
+                tr!("Downloads concluídos"),
+                tr!("De quantos começaram, e o tamanho"),
+            ),
             Some(d),
             None,
             ds,
         );
         let up = self.linha_cfg(
-            "cfg_slsk_est_up",
-            "upload",
-            tr!("Envios concluídos"),
-            tr!("De quantos começaram, e o tamanho"),
+            Rotulo::novo(
+                "cfg_slsk_est_up",
+                "upload",
+                tr!("Envios concluídos"),
+                tr!("De quantos começaram, e o tamanho"),
+            ),
             Some(u),
             None,
             ds,
@@ -1216,10 +1299,7 @@ impl Casca {
             cf(AcaoCfg::ZerarEstatisticas),
         );
         let z = self.linha_cfg(
-            "cfg_slsk_est_z",
-            "chart-bar",
-            tr!("Contagem"),
-            &desde,
+            Rotulo::novo("cfg_slsk_est_z", "chart-bar", tr!("Contagem"), &desde),
             Some(zerar.into_any_element()),
             None,
             ds,

@@ -317,17 +317,14 @@ impl Casca {
     // ------------------------------------------------------------------ linhas
 
     /// Linha genérica: ícone, título, explicação e um controle à direita. Com `acao`, a linha toda clica.
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn linha_cfg(
         &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: &str,
+        r: Rotulo,
         controle: Option<AnyElement>,
         acao: Option<Acao>,
         ds: &mut Desenho,
     ) -> Linha {
+        let Rotulo { id, icone, titulo, sub } = r;
         let v = ds.v;
         let h = self.v(&format!("h_{id}"), 0.0);
         if h >= 0.5 {
@@ -414,20 +411,17 @@ impl Casca {
     }
 
     /// Opção liga/desliga.
-    #[allow(clippy::too_many_arguments)]
-    fn op_cfg(
-        &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: &str,
-        k: Chave,
-        ds: &mut Desenho,
-    ) -> Linha {
+    fn op_cfg(&mut self, r: Rotulo, k: Chave, ds: &mut Desenho) -> Linha {
+        let Rotulo { id, icone, titulo, sub } = r;
         let v = ds.v;
         let ligado = k.ler(&self.motor.config());
         let sw = self.chave_liga(id, ligado, true, v).into_any_element();
-        self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(c(AcaoConfig::Alternar(k))), ds)
+        self.linha_cfg(
+            Rotulo::novo(id, icone, titulo, sub),
+            Some(sw),
+            Some(c(AcaoConfig::Alternar(k))),
+            ds,
+        )
     }
 
     /// Linha que embrulha uma opção já desenhada (serviços, Windows).
@@ -893,10 +887,6 @@ impl Casca {
     }
 
     /// Escolha entre poucas opções, com o indicador deslizando em mola.
-    #[allow(
-        clippy::too_many_arguments,
-        reason = "uma peça do design system; os parâmetros são o desenho"
-    )]
     pub(crate) fn segmentos(
         &mut self,
         id: &'static str,
@@ -967,7 +957,6 @@ impl Casca {
     }
 
     /// Os mesmos segmentos com textos montados na hora (números e tamanhos).
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn segmentos_prontos(
         &mut self,
         id: &'static str,
@@ -1241,28 +1230,27 @@ impl Casca {
         let seg = self
             .segmentos("modo_toque", &nomes, i, 92.0, acoes, ds)
             .into_any_element();
-        let toque = self.linha_cfg(
-            "cfg_toque",
-            "pointer",
-            tr!("Modo toque"),
-            tr!("Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga"),
+        let toque = self.linha_cfg(Rotulo::novo("cfg_toque", "pointer", tr!("Modo toque"), tr!("Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga")),
             Some(seg),
             None,
-            ds,
-        );
+            ds);
         let alvos = self.op_cfg(
-            "cfg_alvos",
-            "maximize",
-            tr!("Alvos maiores"),
-            tr!("Botões e linhas com 44 px ou mais também com o mouse"),
+            Rotulo::novo(
+                "cfg_alvos",
+                "maximize",
+                tr!("Alvos maiores"),
+                tr!("Botões e linhas com 44 px ou mais também com o mouse"),
+            ),
             Chave::AlvosMaiores,
             ds,
         );
         let barra = self.op_cfg(
-            "cfg_barra_larga",
-            "panel-right",
-            tr!("Barra de rolagem larga"),
-            tr!("Mais fácil de ver e de agarrar"),
+            Rotulo::novo(
+                "cfg_barra_larga",
+                "panel-right",
+                tr!("Barra de rolagem larga"),
+                tr!("Mais fácil de ver e de agarrar"),
+            ),
             Chave::BarraLarga,
             ds,
         );
@@ -1277,10 +1265,12 @@ impl Casca {
             .segmentos("tam_texto", &op_tam, i_tam, 70.0, ac_tam, ds)
             .into_any_element();
         let tamanho = self.linha_cfg(
-            "cfg_tam_texto",
-            "a-large-small",
-            tr!("Tamanho do texto"),
-            tr!("Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora"),
+            Rotulo::novo(
+                "cfg_tam_texto",
+                "a-large-small",
+                tr!("Tamanho do texto"),
+                tr!("Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora"),
+            ),
             Some(seg_tam),
             None,
             ds,
@@ -1294,19 +1284,23 @@ impl Casca {
             .segmentos("contraste", &nomes, i, 92.0, acoes, ds)
             .into_any_element();
         let contraste = self.linha_cfg(
-            "cfg_contraste",
-            "contrast",
-            tr!("Alto contraste"),
-            tr!("Fundo e texto puros e contornos mais fortes, em qualquer tema"),
+            Rotulo::novo(
+                "cfg_contraste",
+                "contrast",
+                tr!("Alto contraste"),
+                tr!("Fundo e texto puros e contornos mais fortes, em qualquer tema"),
+            ),
             Some(seg),
             None,
             ds,
         );
         let foco = self.op_cfg(
-            "cfg_foco",
-            "focus",
-            tr!("Foco sempre visível"),
-            tr!("O contorno do controle em uso aparece também depois de um clique, não só pelo teclado"),
+            Rotulo::novo(
+                "cfg_foco",
+                "focus",
+                tr!("Foco sempre visível"),
+                tr!("O contorno do controle em uso aparece também depois de um clique, não só pelo teclado"),
+            ),
             Chave::FocoSempre,
             ds,
         );
@@ -1314,10 +1308,12 @@ impl Casca {
             .chave_liga("movimento", self.aparencia.reduzido, true, v)
             .into_any_element();
         let mov = self.linha_cfg(
-            "cfg_movimento",
-            "wind",
-            tr!("Reduzir movimento"),
-            tr!("Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui"),
+            Rotulo::novo(
+                "cfg_movimento",
+                "wind",
+                tr!("Reduzir movimento"),
+                tr!("Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui"),
+            ),
             Some(sw),
             Some(Acao::AlternarMovimento),
             ds,
@@ -1333,10 +1329,12 @@ impl Casca {
             )
             .into_any_element();
         let volta = self.linha_cfg(
-            "cfg_acesso_volta",
-            "rotate-ccw",
-            tr!("Voltar ao padrão"),
-            tr!("Só as opções desta página"),
+            Rotulo::novo(
+                "cfg_acesso_volta",
+                "rotate-ccw",
+                tr!("Voltar ao padrão"),
+                tr!("Só as opções desta página"),
+            ),
             Some(padrao),
             None,
             ds,
@@ -1382,10 +1380,12 @@ impl Casca {
             .segmentos("tema", &opcoes, i_tema, 96.0, acoes, ds)
             .into_any_element();
         let tema = self.linha_cfg(
-            "cfg_tema",
-            "palette",
-            tr!("Tema"),
-            tr!("Claro, escuro, preto ou o do Windows"),
+            Rotulo::novo(
+                "cfg_tema",
+                "palette",
+                tr!("Tema"),
+                tr!("Claro, escuro, preto ou o do Windows"),
+            ),
             Some(seg),
             None,
             ds,
@@ -1394,10 +1394,12 @@ impl Casca {
             .chave_liga("cor_capa", self.aparencia.cor_da_capa, true, v)
             .into_any_element();
         let cor = self.linha_cfg(
-            "cfg_cor_capa",
-            "paintbrush",
-            tr!("Cor da capa"),
-            tr!("O destaque nasce da capa que está tocando; capas sem cor usam o destaque abaixo"),
+            Rotulo::novo(
+                "cfg_cor_capa",
+                "paintbrush",
+                tr!("Cor da capa"),
+                tr!("O destaque nasce da capa que está tocando; capas sem cor usam o destaque abaixo"),
+            ),
             Some(sw),
             Some(Acao::AlternarCorDaCapa),
             ds,
@@ -1405,14 +1407,16 @@ impl Casca {
         let excl = self.inst.exclusivo;
         let sw = self.chave_liga("sons", self.sons_ligados, true, v).into_any_element();
         let sons = self.linha_cfg(
-            "cfg_sons",
-            "bell",
-            tr!("Sons da interface"),
-            if excl {
-                tr!("Mudos agora: no modo exclusivo nada se mistura à música")
-            } else {
-                tr!("Sinos discretos no Soulseek e na Comunidade, só com a música parada")
-            },
+            Rotulo::novo(
+                "cfg_sons",
+                "bell",
+                tr!("Sons da interface"),
+                if excl {
+                    tr!("Mudos agora: no modo exclusivo nada se mistura à música")
+                } else {
+                    tr!("Sinos discretos no Soulseek e na Comunidade, só com a música parada")
+                },
+            ),
             Some(sw),
             Some(Acao::AlternarSons),
             ds,
@@ -1444,10 +1448,7 @@ impl Casca {
             a0 = zoom_agora
         );
         let tamanho_ui = self.linha_cfg(
-            "cfg_tam_ui",
-            "maximize-2",
-            tr!("Tamanho da interface"),
-            &dica_zoom,
+            Rotulo::novo("cfg_tam_ui", "maximize-2", tr!("Tamanho da interface"), &dica_zoom),
             Some(seg_zoom),
             None,
             ds,
@@ -1459,10 +1460,12 @@ impl Casca {
             ds,
         );
         let idioma = self.linha_cfg(
-            "cfg_idioma",
-            "languages",
-            tr!("Idioma"),
-            tr!("Da interface; nomes de músicas, artistas e álbuns ficam como estão"),
+            Rotulo::novo(
+                "cfg_idioma",
+                "languages",
+                tr!("Idioma"),
+                tr!("Da interface; nomes de músicas, artistas e álbuns ficam como estão"),
+            ),
             Some(sel_idioma.into_any_element()),
             None,
             ds,
@@ -1471,14 +1474,16 @@ impl Casca {
         let barra = self.linhas_barra(ds);
         let pedida = self.motor.config().interface.barra_do_sistema;
         let barra_win = self.op_cfg(
-            "cfg_barra_sistema",
-            "app-window",
-            tr!("Barra de título do Windows"),
-            if pedida != self.barra_sistema {
-                tr!("Muda ao reabrir o Audiophile")
-            } else {
-                tr!("A moldura padrão do Windows no lugar da barra desenhada pelo app")
-            },
+            Rotulo::novo(
+                "cfg_barra_sistema",
+                "app-window",
+                tr!("Barra de título do Windows"),
+                if pedida != self.barra_sistema {
+                    tr!("Muda ao reabrir o Audiophile")
+                } else {
+                    tr!("A moldura padrão do Windows no lugar da barra desenhada pelo app")
+                },
+            ),
             Chave::BarraDoSistema,
             ds,
         );
@@ -1597,7 +1602,12 @@ impl Casca {
         } else {
             trf!("Agora: {nome_atual}", nome_atual = nome_atual)
         };
-        let mut l = self.linha_cfg("cfg_destaque", "droplet", tr!("Destaque"), &sub, None, None, ds);
+        let mut l = self.linha_cfg(
+            Rotulo::novo("cfg_destaque", "droplet", tr!("Destaque"), &sub),
+            None,
+            None,
+            ds,
+        );
         l.el = div()
             .flex()
             .flex_col()
@@ -1652,10 +1662,12 @@ impl Casca {
             ds,
         );
         let escolha = self.linha_cfg(
-            "cfg_pacote",
-            "package",
-            tr!("Pacote"),
-            tr!("Cores, fontes e ícones de uma pasta em temas/. Troca na hora, sem reabrir"),
+            Rotulo::novo(
+                "cfg_pacote",
+                "package",
+                tr!("Pacote"),
+                tr!("Cores, fontes e ícones de uma pasta em temas/. Troca na hora, sem reabrir"),
+            ),
             Some(sel.into_any_element()),
             None,
             ds,
@@ -1691,22 +1703,19 @@ impl Casca {
             c(AcaoConfig::AbrirTemas),
         );
         let botoes = div().flex().gap(px(8.0)).child(novo).child(abrir);
-        let fazer = self.linha_cfg(
-            "cfg_pacote_fazer",
-            "file-pen",
-            tr!("Fazer o seu"),
-            tr!("Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora"),
+        let fazer = self.linha_cfg(Rotulo::novo("cfg_pacote_fazer", "file-pen", tr!("Fazer o seu"), tr!("Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora")),
             Some(botoes.into_any_element()),
             None,
-            ds,
-        );
+            ds);
         let mut v_ = vec![escolha, galeria, fazer];
         if let Some(e) = lista.iter().find(|p| p.pasta == atual).and_then(|p| p.erro.clone()) {
             let l = self.linha_cfg(
-                "cfg_pacote_erro",
-                "circle-alert",
-                tr!("Este pacote tem um problema"),
-                &trf!("{e}. O app está usando o tema padrão até você corrigir", e = e),
+                Rotulo::novo(
+                    "cfg_pacote_erro",
+                    "circle-alert",
+                    tr!("Este pacote tem um problema"),
+                    &trf!("{e}. O app está usando o tema padrão até você corrigir", e = e),
+                ),
                 None,
                 None,
                 ds,
@@ -1884,10 +1893,7 @@ impl Casca {
                 n = crate::telas::colecao::desenho::plural(n, tr!("faixa"), tr!("faixas"))
             );
             let mut linha = self.linha_cfg(
-                "cfg_colecao",
-                "folder",
-                &col.display().to_string(),
-                &sub,
+                Rotulo::novo("cfg_colecao", "folder", &col.display().to_string(), &sub),
                 Some(trocar.into_any_element()),
                 Some(c(AcaoConfig::AbrirPasta(col.clone()))),
                 ds,
@@ -1904,10 +1910,12 @@ impl Casca {
                     c(AcaoConfig::DesfazerJuntar),
                 );
                 l.push(self.linha_cfg(
-                    "cfg_desfazer_juntar_l",
-                    "history",
-                    tr!("Voltar às pastas separadas"),
-                    tr!("Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde"),
+                    Rotulo::novo(
+                        "cfg_desfazer_juntar_l",
+                        "history",
+                        tr!("Voltar às pastas separadas"),
+                        tr!("Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde"),
+                    ),
                     Some(desfazer.into_any_element()),
                     None,
                     ds,
@@ -1924,15 +1932,10 @@ impl Casca {
                 ds,
                 c(AcaoConfig::EscolherColecao),
             );
-            l.push(self.linha_cfg(
-                "pasta_nenhuma",
-                "folder-plus",
-                tr!("Escolha a pasta da coleção"),
-                tr!("Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek"),
+            l.push(self.linha_cfg(Rotulo::novo("pasta_nenhuma", "folder-plus", tr!("Escolha a pasta da coleção"), tr!("Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek")),
                 Some(escolher.into_any_element()),
                 None,
-                ds,
-            ));
+                ds));
             return l;
         }
         if let Some(p) = self.motor.colecao_previa()
@@ -1980,10 +1983,12 @@ impl Casca {
                 ));
             }
             let mut linha = self.linha_cfg(
-                "cfg_juntar_l",
-                "folder-search",
-                tr!("Usar uma pasta só para tudo"),
-                &sub,
+                Rotulo::novo(
+                    "cfg_juntar_l",
+                    "folder-search",
+                    tr!("Usar uma pasta só para tudo"),
+                    &sub,
+                ),
                 Some(botoes.into_any_element()),
                 None,
                 ds,
@@ -2041,18 +2046,19 @@ impl Casca {
             };
             let tirar = self.botao_icone(
                 IDS_X[i],
-                "trash-2",
-                15.0,
+                Icone("trash-2", 15.0),
                 false,
                 tr!("Tirar da coleção"),
                 ds,
                 c(AcaoConfig::RemoverPasta(i)),
             );
             let mut l = self.linha_cfg(
-                IDS_P[i],
-                if existe { "folder" } else { "folder-x" },
-                &p.display().to_string(),
-                &sub,
+                Rotulo::novo(
+                    IDS_P[i],
+                    if existe { "folder" } else { "folder-x" },
+                    &p.display().to_string(),
+                    &sub,
+                ),
                 Some(tirar.into_any_element()),
                 Some(c(AcaoConfig::AbrirPasta(p.clone()))),
                 ds,
@@ -2062,10 +2068,12 @@ impl Casca {
         }
         if pastas.is_empty() {
             pastas.push(self.linha_cfg(
-                "pasta_nenhuma",
-                "folder-plus",
-                tr!("Nenhuma pasta ainda"),
-                tr!("Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção"),
+                Rotulo::novo(
+                    "pasta_nenhuma",
+                    "folder-plus",
+                    tr!("Nenhuma pasta ainda"),
+                    tr!("Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção"),
+                ),
                 None,
                 None,
                 ds,
@@ -2118,10 +2126,7 @@ impl Casca {
             .into_any_element()
         };
         let mut atualizar = self.linha_cfg(
-            "cfg_atualizar_l",
-            "refresh-cw",
-            &titulo_at,
-            &sub_at,
+            Rotulo::novo("cfg_atualizar_l", "refresh-cw", &titulo_at, &sub_at),
             Some(at_botao),
             None,
             ds,
@@ -2172,10 +2177,12 @@ impl Casca {
             ));
         }
         let exportar = self.linha_cfg(
-            "cfg_exportar",
-            "file-down",
-            tr!("Exportar a coleção"),
-            tr!("A lista das suas faixas numa planilha, em JSON ou como playlist"),
+            Rotulo::novo(
+                "cfg_exportar",
+                "file-down",
+                tr!("Exportar a coleção"),
+                tr!("A lista das suas faixas numa planilha, em JSON ou como playlist"),
+            ),
             Some(formatos.into_any_element()),
             None,
             ds,
@@ -2189,19 +2196,23 @@ impl Casca {
             Acao::Ir(Tela::Repetidas),
         );
         let repetidas = self.linha_cfg(
-            "cfg_repetidas_l",
-            "copy-check",
-            tr!("Músicas repetidas"),
-            tr!("Compare as versões e fique com a melhor"),
+            Rotulo::novo(
+                "cfg_repetidas_l",
+                "copy-check",
+                tr!("Músicas repetidas"),
+                tr!("Compare as versões e fique com a melhor"),
+            ),
             Some(repetidas_b.into_any_element()),
             None,
             ds,
         );
         let obs = self.op_cfg(
-            "cfg_observar",
-            "eye",
-            tr!("Acompanhar as pastas"),
-            tr!("Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar"),
+            Rotulo::novo(
+                "cfg_observar",
+                "eye",
+                tr!("Acompanhar as pastas"),
+                tr!("Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar"),
+            ),
             Chave::ObservarPastas,
             ds,
         );
@@ -2209,30 +2220,36 @@ impl Casca {
         let bloco_pastas = self.linhas_pasta_da_colecao(&cfg, pastas, add, n_faixas, ds);
 
         let sep = self.linha_cfg(
-            "cfg_sep",
-            "split",
-            tr!("Separar artistas em"),
-            tr!("“Fulano feat. Beltrano” vira dois artistas. Vale na hora para a coleção toda"),
+            Rotulo::novo(
+                "cfg_sep",
+                "split",
+                tr!("Separar artistas em"),
+                tr!("“Fulano feat. Beltrano” vira dois artistas. Vale na hora para a coleção toda"),
+            ),
             None,
             None,
             ds,
         );
         let sep_f = self.fichas(Lista::Separadores, ds);
         let nao = self.linha_cfg(
-            "cfg_nao_sep",
-            "link",
-            tr!("Nunca separar"),
-            tr!("Nomes que têm um separador mas são um artista só (Simon & Garfunkel)"),
+            Rotulo::novo(
+                "cfg_nao_sep",
+                "link",
+                tr!("Nunca separar"),
+                tr!("Nomes que têm um separador mas são um artista só (Simon & Garfunkel)"),
+            ),
             None,
             None,
             ds,
         );
         let nao_f = self.fichas(Lista::NaoSeparar, ds);
         let pre = self.linha_cfg(
-            "cfg_prefixos",
-            "arrow-down-a-z",
-            tr!("Ignorar ao ordenar"),
-            tr!("“The Beatles” entra no B. O nome continua igual na tela"),
+            Rotulo::novo(
+                "cfg_prefixos",
+                "arrow-down-a-z",
+                tr!("Ignorar ao ordenar"),
+                tr!("“The Beatles” entra no B. O nome continua igual na tela"),
+            ),
             None,
             None,
             ds,
@@ -2262,14 +2279,16 @@ impl Casca {
             .segmentos("albuns_por", &op, i_alb, 128.0, ac, ds)
             .into_any_element();
         let albuns_por = self.linha_cfg(
-            "cfg_albuns_por",
-            "disc-3",
-            tr!("O que forma um álbum"),
-            match cfg.biblioteca.albuns_por.as_str() {
-                "titulo" => tr!("Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes"),
-                "pasta" => tr!("Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas"),
-                _ => tr!("Mesmo nome de álbum e mesmo artista do álbum (o jeito do Dopamine)"),
-            },
+            Rotulo::novo(
+                "cfg_albuns_por",
+                "disc-3",
+                tr!("O que forma um álbum"),
+                match cfg.biblioteca.albuns_por.as_str() {
+                    "titulo" => tr!("Faixas com o mesmo nome de álbum ficam juntas, mesmo de artistas diferentes"),
+                    "pasta" => tr!("Cada pasta é um álbum: bom para coleções com etiquetas bagunçadas"),
+                    _ => tr!("Mesmo nome de álbum e mesmo artista do álbum (o jeito do Dopamine)"),
+                },
+            ),
             Some(seg),
             None,
             ds,
@@ -2291,7 +2310,11 @@ impl Casca {
         ];
         let mut linhas_telas = Vec::new();
         for (i, (k, icone, nome)) in telas.into_iter().enumerate() {
-            linhas_telas.push(self.op_cfg(IDS_T[i], icone, nome, tr!("na lateral"), Chave::Tela(k), ds));
+            linhas_telas.push(self.op_cfg(
+                Rotulo::novo(IDS_T[i], icone, nome, tr!("na lateral")),
+                Chave::Tela(k),
+                ds,
+            ));
         }
         // a coleção pela árvore de pastas saiu da lateral e mora aqui
         let ver_pastas = self.botao(
@@ -2303,10 +2326,12 @@ impl Casca {
             Acao::Ir(Tela::Pastas),
         );
         let navegar_pastas = self.linha_cfg(
-            "cfg_navegar_pastas",
-            "folder-search",
-            tr!("Navegar pelas pastas"),
-            tr!("A coleção como está no disco, pasta por pasta"),
+            Rotulo::novo(
+                "cfg_navegar_pastas",
+                "folder-search",
+                tr!("Navegar pelas pastas"),
+                tr!("A coleção como está no disco, pasta por pasta"),
+            ),
             Some(ver_pastas.into_any_element()),
             Some(Acao::Ir(Tela::Pastas)),
             ds,
@@ -2363,10 +2388,7 @@ impl Casca {
             abrir,
         );
         self.linha_cfg(
-            "cfg_verificador_l",
-            "audio-waveform",
-            &titulo,
-            &sub,
+            Rotulo::novo("cfg_verificador_l", "audio-waveform", &titulo, &sub),
             Some(botao.into_any_element()),
             None,
             ds,
@@ -2377,26 +2399,32 @@ impl Casca {
     fn linhas_barra(&mut self, ds: &mut Desenho) -> Vec<Linha> {
         let cfg = self.motor.config();
         let onda = self.op_cfg(
-            "cfg_onda",
-            "waves",
-            tr!("Onda na linha do tempo"),
-            tr!("A parte já tocada ondula enquanto a música toca e fica reta na pausa"),
+            Rotulo::novo(
+                "cfg_onda",
+                "waves",
+                tr!("Onda na linha do tempo"),
+                tr!("A parte já tocada ondula enquanto a música toca e fica reta na pausa"),
+            ),
             Chave::BarraOnda,
             ds,
         );
         let grossas = self.op_cfg(
-            "cfg_grossas",
-            "sliders-horizontal",
-            tr!("Barras grossas"),
-            tr!("Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse"),
+            Rotulo::novo(
+                "cfg_grossas",
+                "sliders-horizontal",
+                tr!("Barras grossas"),
+                tr!("Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse"),
+            ),
             Chave::BarrasGrossas,
             ds,
         );
         let vis = self.op_cfg(
-            "cfg_vis",
-            "audio-lines",
-            tr!("Visualizador"),
-            tr!("O som desenhado ao lado do título, na cor de destaque. Clicar nele troca o estilo"),
+            Rotulo::novo(
+                "cfg_vis",
+                "audio-lines",
+                tr!("Visualizador"),
+                tr!("O som desenhado ao lado do título, na cor de destaque. Clicar nele troca o estilo"),
+            ),
             Chave::Visualizador,
             ds,
         );
@@ -2420,10 +2448,12 @@ impl Casca {
                 .segmentos("vis_estilo", &op, i_est, 104.0, ac, ds)
                 .into_any_element();
             linhas.push(self.linha_cfg(
-                "cfg_vis_estilo",
-                "palette",
-                tr!("Estilo do visualizador"),
-                tr!("Chamas espelhadas, um contorno suave ou barras"),
+                Rotulo::novo(
+                    "cfg_vis_estilo",
+                    "palette",
+                    tr!("Estilo do visualizador"),
+                    tr!("Chamas espelhadas, um contorno suave ou barras"),
+                ),
                 Some(seg),
                 None,
                 ds,
@@ -2437,10 +2467,12 @@ impl Casca {
             let ac = FPS.iter().map(|(f, _)| c(AcaoConfig::FpsVis(*f))).collect();
             let seg = self.segmentos("vis_fps", &op, i_fps, 72.0, ac, ds).into_any_element();
             linhas.push(self.linha_cfg(
-                "cfg_vis_fps",
-                "gauge",
-                tr!("Quadros por segundo"),
-                tr!("Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria"),
+                Rotulo::novo(
+                    "cfg_vis_fps",
+                    "gauge",
+                    tr!("Quadros por segundo"),
+                    tr!("Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria"),
+                ),
                 Some(seg),
                 None,
                 ds,
@@ -2464,10 +2496,12 @@ impl Casca {
             .segmentos("capa_tam", &op, i_capa, 104.0, ac, ds)
             .into_any_element();
         let capas = self.linha_cfg(
-            "cfg_capas",
-            "layout-grid",
-            tr!("Capas nas grades"),
-            tr!("Álbuns, artistas e gêneros: menores cabem mais por linha"),
+            Rotulo::novo(
+                "cfg_capas",
+                "layout-grid",
+                tr!("Capas nas grades"),
+                tr!("Álbuns, artistas e gêneros: menores cabem mais por linha"),
+            ),
             Some(seg),
             None,
             ds,
@@ -2480,19 +2514,23 @@ impl Casca {
         let ac = CAPAS.iter().map(|(k, _)| c(AcaoConfig::CapaPlaylist(k))).collect();
         let seg = self.segmentos("capa_pl", &op, i_pl, 104.0, ac, ds).into_any_element();
         let capa_pl = self.linha_cfg(
-            "cfg_capa_pl",
-            "list-music",
-            tr!("Capa das playlists"),
-            tr!("O mosaico no alto de cada playlist aberta"),
+            Rotulo::novo(
+                "cfg_capa_pl",
+                "list-music",
+                tr!("Capa das playlists"),
+                tr!("O mosaico no alto de cada playlist aberta"),
+            ),
             Some(seg),
             None,
             ds,
         );
         let compactas = self.op_cfg(
-            "cfg_compactas",
-            "rows-3",
-            tr!("Lista de faixas compacta"),
-            tr!("Linhas mais baixas e sem miniatura da capa; cabe o dobro na tela"),
+            Rotulo::novo(
+                "cfg_compactas",
+                "rows-3",
+                tr!("Lista de faixas compacta"),
+                tr!("Linhas mais baixas e sem miniatura da capa; cabe o dobro na tela"),
+            ),
             Chave::FaixasCompactas,
             ds,
         );
@@ -2539,10 +2577,12 @@ impl Casca {
             );
         }
         let mut colunas = self.linha_cfg(
-            "cfg_colunas",
-            "columns-3",
-            tr!("Colunas da lista de faixas"),
-            tr!("O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista"),
+            Rotulo::novo(
+                "cfg_colunas",
+                "columns-3",
+                tr!("Colunas da lista de faixas"),
+                tr!("O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista"),
+            ),
             None,
             None,
             ds,
@@ -2554,34 +2594,42 @@ impl Casca {
             .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(fichas))
             .into_any_element();
         let aprox = self.op_cfg(
-            "cfg_aprox",
-            "spell-check",
-            tr!("Busca que perdoa erros"),
-            tr!("“Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)"),
+            Rotulo::novo(
+                "cfg_aprox",
+                "spell-check",
+                tr!("Busca que perdoa erros"),
+                tr!("“Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)"),
+            ),
             Chave::BuscaAproximada,
             ds,
         );
         let dup = self.op_cfg(
-            "cfg_dup",
-            "copy-minus",
-            tr!("Esconder faixas repetidas"),
-            tr!("Mesma música em vários álbuns aparece uma vez na lista de faixas, a de melhor qualidade"),
+            Rotulo::novo(
+                "cfg_dup",
+                "copy-minus",
+                tr!("Esconder faixas repetidas"),
+                tr!("Mesma música em vários álbuns aparece uma vez na lista de faixas, a de melhor qualidade"),
+            ),
             Chave::EsconderDuplicadas,
             ds,
         );
         let pular = self.op_cfg(
-            "cfg_pular",
-            "locate-fixed",
-            tr!("Ir até a faixa tocando"),
-            tr!("Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora"),
+            Rotulo::novo(
+                "cfg_pular",
+                "locate-fixed",
+                tr!("Ir até a faixa tocando"),
+                tr!("Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora"),
+            ),
             Chave::PularParaTocando,
             ds,
         );
         let lembrar = self.op_cfg(
-            "cfg_lembrar_rol",
-            "history",
-            tr!("Lembrar onde cada lista estava"),
-            tr!("Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou"),
+            Rotulo::novo(
+                "cfg_lembrar_rol",
+                "history",
+                tr!("Lembrar onde cada lista estava"),
+                tr!("Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou"),
+            ),
             Chave::LembrarRolagem,
             ds,
         );
@@ -2606,20 +2654,19 @@ impl Casca {
             .seletor("cfg_saida_sel", nome_saida, c(AcaoConfig::MenuSaida), ds)
             .into_any_element();
         let saida = self.linha_cfg(
-            "cfg_saida",
-            "speaker",
-            tr!("Saída"),
-            tr!("Onde o som toca"),
+            Rotulo::novo("cfg_saida", "speaker", tr!("Saída"), tr!("Onde o som toca")),
             Some(sel),
             None,
             ds,
         );
         let sw = self.chave_liga("exclusivo", excl, true, v).into_any_element();
         let exclusivo = self.linha_cfg(
-            "cfg_exclusivo",
-            "audio-waveform",
-            tr!("Modo exclusivo"),
-            tr!("Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som"),
+            Rotulo::novo(
+                "cfg_exclusivo",
+                "audio-waveform",
+                tr!("Modo exclusivo"),
+                tr!("Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som"),
+            ),
             Some(sw),
             Some(Acao::AlternarExclusivo),
             ds,
@@ -2628,10 +2675,12 @@ impl Casca {
             .chave_liga("manter_taxa", self.inst.manter_taxa, true, v)
             .into_any_element();
         let taxa = self.linha_cfg(
-            "cfg_manter_taxa",
-            "gauge",
-            tr!("Manter a taxa entre faixas"),
-            tr!("Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect"),
+            Rotulo::novo(
+                "cfg_manter_taxa",
+                "gauge",
+                tr!("Manter a taxa entre faixas"),
+                tr!("Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect"),
+            ),
             Some(sw),
             Some(Acao::AlternarManterTaxa),
             ds,
@@ -2648,10 +2697,7 @@ impl Casca {
             .child(agora)
             .into_any_element();
         let agora = self.linha_cfg(
-            "cfg_saida_agora",
-            "activity",
-            tr!("Saída agora"),
-            "",
+            Rotulo::novo("cfg_saida_agora", "activity", tr!("Saída agora"), ""),
             Some(agora_el),
             None,
             ds,
@@ -2660,10 +2706,12 @@ impl Casca {
         // transições
         let cross_ligado = Chave::Crossfade.ler(&cfg);
         let mut cross = self.op_cfg(
-            "cfg_crossfade",
-            "blend",
-            tr!("Crossfade"),
-            tr!("Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum"),
+            Rotulo::novo(
+                "cfg_crossfade",
+                "blend",
+                tr!("Crossfade"),
+                tr!("Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum"),
+            ),
             Chave::Crossfade,
             ds,
         );
@@ -2675,10 +2723,12 @@ impl Casca {
             .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
             .into_any_element();
         let lembrar = self.op_cfg(
-            "cfg_lembrar",
-            "history",
-            tr!("Voltar de onde parou"),
-            tr!("Ao abrir, a fila e a posição de quando fechou"),
+            Rotulo::novo(
+                "cfg_lembrar",
+                "history",
+                tr!("Voltar de onde parou"),
+                tr!("Ao abrir, a fila e a posição de quando fechou"),
+            ),
             Chave::LembrarSessao,
             ds,
         );
@@ -2697,20 +2747,26 @@ impl Casca {
         ];
         let seg = self.segmentos("rg", &modos, i_modo, 92.0, acoes, ds).into_any_element();
         let rg = self.linha_cfg(
-            "cfg_rg",
-            "equal",
-            tr!("Volume igual (ReplayGain)"),
-            tr!("Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco"),
+            Rotulo::novo(
+                "cfg_rg",
+                "equal",
+                tr!("Volume igual (ReplayGain)"),
+                tr!(
+                    "Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco"
+                ),
+            ),
             Some(seg),
             None,
             ds,
         );
         let rg_ligado = i_modo > 0;
         let mut preamp = self.linha_cfg(
-            "cfg_preamp",
-            "volume-2",
-            tr!("Pré-amplificação"),
-            tr!("Somada às faixas que têm ReplayGain"),
+            Rotulo::novo(
+                "cfg_preamp",
+                "volume-2",
+                tr!("Pré-amplificação"),
+                tr!("Somada às faixas que têm ReplayGain"),
+            ),
             None,
             None,
             ds,
@@ -2723,30 +2779,27 @@ impl Casca {
             .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
             .into_any_element();
         let corte = self.op_cfg(
-            "cfg_corte",
-            "shield",
-            tr!("Evitar distorção"),
-            tr!("Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação"),
+            Rotulo::novo(
+                "cfg_corte",
+                "shield",
+                tr!("Evitar distorção"),
+                tr!("Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação"),
+            ),
             Chave::EvitarCorte,
             ds,
         );
 
         // equalizador
         let eq_ligado = cfg.audio.eq_ligado;
-        let mut eq = self.op_cfg(
-            "cfg_eq",
-            "sliders-horizontal",
-            tr!("Equalizador"),
-            if !cfg.audio.eq_parametrico.is_empty() {
+        let mut eq = self.op_cfg(Rotulo::novo("cfg_eq", "sliders-horizontal", tr!("Equalizador"), if !cfg.audio.eq_parametrico.is_empty() {
                 tr!("Paramétrico: arraste os pontos (frequência e ganho); a roda do mouse num ponto muda o Q; dois cliques criam um filtro")
             } else if excl {
                 tr!("No modo exclusivo com tudo plano, o som continua bit-perfect")
             } else {
                 tr!("Paramétrico: escolha um predefinido, importe do AutoEQ ou arraste os pontos")
-            },
+            }),
             Chave::EqLigado,
-            ds,
-        );
+            ds);
         let nome_pre = if cfg.audio.eq_predefinido.is_empty() {
             tr!("Personalizado").to_owned()
         } else {
@@ -2843,50 +2896,62 @@ impl Casca {
 
     fn blocos_tocando(&mut self, ds: &mut Desenho) -> Vec<Bloco> {
         let album = self.op_cfg(
-            "cfg_mostrar_album",
-            "disc-3",
-            tr!("Mostrar o álbum"),
-            tr!("Embaixo do artista"),
+            Rotulo::novo(
+                "cfg_mostrar_album",
+                "disc-3",
+                tr!("Mostrar o álbum"),
+                tr!("Embaixo do artista"),
+            ),
             Chave::MostrarAlbum,
             ds,
         );
         let ano = self.op_cfg(
-            "cfg_mostrar_ano",
-            "calendar",
-            tr!("Mostrar o ano"),
-            tr!("Ao lado do álbum"),
+            Rotulo::novo(
+                "cfg_mostrar_ano",
+                "calendar",
+                tr!("Mostrar o ano"),
+                tr!("Ao lado do álbum"),
+            ),
             Chave::MostrarAno,
             ds,
         );
         let controles = self.op_cfg(
-            "cfg_controles",
-            "mouse-pointer",
-            tr!("Controles sempre à vista na capa cheia"),
-            tr!("Senão, somem quando o mouse para e voltam quando ele mexe"),
+            Rotulo::novo(
+                "cfg_controles",
+                "mouse-pointer",
+                tr!("Controles sempre à vista na capa cheia"),
+                tr!("Senão, somem quando o mouse para e voltam quando ele mexe"),
+            ),
             Chave::ControlesSempre,
             ds,
         );
         let parar = self.op_cfg(
-            "cfg_parar",
-            "square",
-            tr!("Botão parar"),
-            tr!("Na barra de reprodução, ao lado de tocar"),
+            Rotulo::novo(
+                "cfg_parar",
+                "square",
+                tr!("Botão parar"),
+                tr!("Na barra de reprodução, ao lado de tocar"),
+            ),
             Chave::BotaoParar,
             ds,
         );
         let palavra = self.op_cfg(
-            "cfg_palavra",
-            "text-cursor",
-            tr!("Acender palavra por palavra"),
-            tr!("Nas letras com tempo por palavra. Desligado: a linha inteira de uma vez"),
+            Rotulo::novo(
+                "cfg_palavra",
+                "text-cursor",
+                tr!("Acender palavra por palavra"),
+                tr!("Nas letras com tempo por palavra. Desligado: a linha inteira de uma vez"),
+            ),
             Chave::LetraPalavra,
             ds,
         );
         let mut tamanho = self.linha_cfg(
-            "cfg_letra_tam",
-            "a-large-small",
-            tr!("Tamanho da letra"),
-            tr!("No tocando agora e na capa cheia"),
+            Rotulo::novo(
+                "cfg_letra_tam",
+                "a-large-small",
+                tr!("Tamanho da letra"),
+                tr!("No tocando agora e na capa cheia"),
+            ),
             None,
             None,
             ds,
@@ -2899,42 +2964,52 @@ impl Casca {
             .child(div().pl(px(54.0)).pr(px(10.0)).pb(px(12.0)).child(d))
             .into_any_element();
         let estrelas = self.op_cfg(
-            "cfg_estrelas",
-            "star",
-            tr!("Mostrar as estrelas"),
-            tr!("Nas listas, no tocando agora e no menu"),
+            Rotulo::novo(
+                "cfg_estrelas",
+                "star",
+                tr!("Mostrar as estrelas"),
+                tr!("Nas listas, no tocando agora e no menu"),
+            ),
             Chave::MostrarEstrelas,
             ds,
         );
         let amei = self.op_cfg(
-            "cfg_amei",
-            "heart",
-            tr!("Mostrar o “amei”"),
-            tr!("O coração no tocando agora, na barra e no menu"),
+            Rotulo::novo(
+                "cfg_amei",
+                "heart",
+                tr!("Mostrar o “amei”"),
+                tr!("O coração no tocando agora, na barra e no menu"),
+            ),
             Chave::MostrarAmei,
             ds,
         );
         let gravar = self.op_cfg(
-            "cfg_gravar",
-            "file-pen",
-            tr!("Gravar as estrelas nos arquivos"),
-            tr!("RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; o banco guarda sempre"),
+            Rotulo::novo(
+                "cfg_gravar",
+                "file-pen",
+                tr!("Gravar as estrelas nos arquivos"),
+                tr!("RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; o banco guarda sempre"),
+            ),
             Chave::GravarNosArquivos,
             ds,
         );
         let topo = self.op_cfg(
-            "cfg_mini_topo",
-            "pin",
-            tr!("Sempre por cima"),
-            tr!("O miniplayer fica na frente das outras janelas. O alfinete no próprio mini também troca"),
+            Rotulo::novo(
+                "cfg_mini_topo",
+                "pin",
+                tr!("Sempre por cima"),
+                tr!("O miniplayer fica na frente das outras janelas. O alfinete no próprio mini também troca"),
+            ),
             Chave::MiniNoTopo,
             ds,
         );
         let travado = self.op_cfg(
-            "cfg_mini_trava",
-            "lock",
-            tr!("Travar a posição"),
-            tr!("O miniplayer não sai do lugar ao arrastar a capa; bom para não mexer sem querer"),
+            Rotulo::novo(
+                "cfg_mini_trava",
+                "lock",
+                tr!("Travar a posição"),
+                tr!("O miniplayer não sai do lugar ao arrastar a capa; bom para não mexer sem querer"),
+            ),
             Chave::MiniTravado,
             ds,
         );
@@ -2950,31 +3025,37 @@ impl Casca {
             .segmentos("mini_estilo", &op, i_est, 92.0, ac, ds)
             .into_any_element();
         let estilo = self.linha_cfg(
-            "cfg_mini_estilo",
-            "picture-in-picture-2",
-            tr!("Formato"),
-            if i_est == 1 {
-                tr!("A capa grande; os controles aparecem com o mouse em cima")
-            } else {
-                tr!("Capa pequena, nome e controles lado a lado")
-            },
+            Rotulo::novo(
+                "cfg_mini_estilo",
+                "picture-in-picture-2",
+                tr!("Formato"),
+                if i_est == 1 {
+                    tr!("A capa grande; os controles aparecem com o mouse em cima")
+                } else {
+                    tr!("Capa pequena, nome e controles lado a lado")
+                },
+            ),
             Some(seg),
             None,
             ds,
         );
         let sempre = self.op_cfg(
-            "cfg_mini_sempre",
-            "text-quote",
-            tr!("Nome da música sempre à vista"),
-            tr!("No formato capa, o título e o artista não somem quando o mouse sai"),
+            Rotulo::novo(
+                "cfg_mini_sempre",
+                "text-quote",
+                tr!("Nome da música sempre à vista"),
+                tr!("No formato capa, o título e o artista não somem quando o mouse sai"),
+            ),
             Chave::MiniSempreMusica,
             ds,
         );
         let mut opac = self.linha_cfg(
-            "cfg_mini_opac",
-            "blend",
-            tr!("Opacidade"),
-            tr!("O mini fica translúcido parado e inteiro com o mouse em cima"),
+            Rotulo::novo(
+                "cfg_mini_opac",
+                "blend",
+                tr!("Opacidade"),
+                tr!("O mini fica translúcido parado e inteiro com o mouse em cima"),
+            ),
             None,
             None,
             ds,
@@ -3123,10 +3204,7 @@ impl Casca {
         for (id, ic, titulo, sub, extra, o, hab) in defs {
             let sw = self.chave_liga(id, o.ler(&cfg0), hab, v).into_any_element();
             let mut l = self.linha_cfg(
-                id,
-                ic,
-                titulo,
-                sub,
+                Rotulo::novo(id, ic, titulo, sub),
                 Some(sw),
                 hab.then_some(Acao::Servico(AcaoServico::Alternar(o))),
                 ds,
@@ -3144,10 +3222,12 @@ impl Casca {
             .chave_liga("cfg_capa_icone", capa_icone, true, v)
             .into_any_element();
         windows.push(self.linha_cfg(
-            "cfg_capa_icone",
-            "disc-3",
-            tr!("Capa no ícone da barra de tarefas"),
-            tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela"),
+            Rotulo::novo(
+                "cfg_capa_icone",
+                "disc-3",
+                tr!("Capa no ícone da barra de tarefas"),
+                tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela"),
+            ),
             Some(sw),
             Some(Acao::Servico(AcaoServico::Alternar(Opcao::CapaNoIcone))),
             ds,
@@ -3165,14 +3245,16 @@ impl Casca {
             )
             .into_any_element();
         let mut l = self.linha_cfg(
-            "cfg_selo_icone",
-            "circle",
-            tr!("Selo na capa do ícone"),
-            if capa_icone {
-                tr!("No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra")
-            } else {
-                tr!("Precisa da capa no ícone")
-            },
+            Rotulo::novo(
+                "cfg_selo_icone",
+                "circle",
+                tr!("Selo na capa do ícone"),
+                if capa_icone {
+                    tr!("No canto de baixo: uma bolinha âmbar ou o símbolo do app, para achar o Audiophile na barra")
+                } else {
+                    tr!("Precisa da capa no ícone")
+                },
+            ),
             Some(seg_selo),
             None,
             ds,
@@ -3184,14 +3266,16 @@ impl Casca {
         let globais = cfg0.sistema.atalhos_globais;
         let sw = self.chave_liga("cfg_globais", globais, true, v).into_any_element();
         let liga_atalhos = self.linha_cfg(
-            "cfg_globais",
-            "keyboard",
-            tr!("Atalhos globais"),
-            if self.integracao.atalhos_ocupados.is_empty() || !globais {
-                tr!("Funcionam mesmo com o app em segundo plano")
-            } else {
-                tr!("Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa")
-            },
+            Rotulo::novo(
+                "cfg_globais",
+                "keyboard",
+                tr!("Atalhos globais"),
+                if self.integracao.atalhos_ocupados.is_empty() || !globais {
+                    tr!("Funcionam mesmo com o app em segundo plano")
+                } else {
+                    tr!("Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa")
+                },
+            ),
             Some(sw),
             Some(Acao::Servico(AcaoServico::Alternar(Opcao::Atalhos))),
             ds,
@@ -3222,10 +3306,7 @@ impl Casca {
                 .child(Self::tampinhas(&texto, false, v))
                 .into_any_element();
             atalhos.push(self.linha_cfg(
-                IDS_A[i],
-                "keyboard",
-                i18n::tr(nome),
-                tr!("Clique para trocar"),
+                Rotulo::novo(IDS_A[i], "keyboard", i18n::tr(nome), tr!("Clique para trocar")),
                 Some(tamp),
                 Some(c(AcaoConfig::Atalho(i))),
                 ds,
@@ -3286,10 +3367,7 @@ impl Casca {
             let ligado = !fora.iter().any(|f| f == x.chave());
             let sw = self.chave_liga(id, ligado, true, v).into_any_element();
             let mut l = self.linha_cfg(
-                id,
-                x.icone(),
-                x.nome(),
-                x.resumo(),
+                Rotulo::novo(id, x.icone(), x.nome(), x.resumo()),
                 Some(sw),
                 Some(Acao::Notificacoes(AcaoNotif::Ligar(x))),
                 ds,
@@ -3298,10 +3376,12 @@ impl Casca {
             linhas.push(l);
         }
         linhas.push(self.linha_cfg(
-            "cfg_sino_slsk",
-            "bell",
-            tr!("Notificações do Windows e das conversas"),
-            tr!("Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek"),
+            Rotulo::novo(
+                "cfg_sino_slsk",
+                "bell",
+                tr!("Notificações do Windows e das conversas"),
+                tr!("Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek"),
+            ),
             Some(ico("chevron-right", 16.0, v.fraco()).into_any_element()),
             Some(Acao::Notificacoes(AcaoNotif::Opcoes(Secao::Soulseek))),
             ds,
@@ -3322,12 +3402,14 @@ impl Casca {
         let instalado = iu::rodando_instalado();
         let inst = match &instalado {
             Some(p) => self.linha_cfg(
-                "cfg_instalado",
-                "hard-drive",
-                tr!("Instalado neste PC"),
-                &trf!(
-                    "Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam",
-                    pasta = p.display().to_string()
+                Rotulo::novo(
+                    "cfg_instalado",
+                    "hard-drive",
+                    tr!("Instalado neste PC"),
+                    &trf!(
+                        "Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam",
+                        pasta = p.display().to_string()
+                    ),
                 ),
                 None,
                 None,
@@ -3345,35 +3427,34 @@ impl Casca {
                     )
                     .into_any_element()
                 });
-                self.linha_cfg(
-                    "cfg_instalar",
-                    "hard-drive",
-                    tr!("Instalar neste PC"),
-                    if portatil {
+                self.linha_cfg(Rotulo::novo("cfg_instalar", "hard-drive", tr!("Instalar neste PC"), if portatil {
                         tr!("Não vale no modo portátil")
                     } else {
                         tr!("Copia o app para a sua pasta de programas, põe no Menu Iniciar e em Aplicativos instalados. Não pede administrador")
-                    },
+                    }),
                     b,
                     None,
-                    ds,
-                )
+                    ds)
             }
         };
         linhas.push(inst);
         linhas.push(self.op_cfg(
-            "cfg_atu_verificar",
-            "refresh-cw",
-            tr!("Procurar versões novas ao abrir"),
-            tr!("Só avisa; baixar e instalar é sempre você quem pede"),
+            Rotulo::novo(
+                "cfg_atu_verificar",
+                "refresh-cw",
+                tr!("Procurar versões novas ao abrir"),
+                tr!("Só avisa; baixar e instalar é sempre você quem pede"),
+            ),
             Chave::AtualizacoesVerificar,
             ds,
         ));
         linhas.push(self.op_cfg(
-            "cfg_atu_pre",
-            "sparkles",
-            tr!("Incluir pré-lançamentos"),
-            tr!("Versões de teste, que chegam antes e podem ter defeitos"),
+            Rotulo::novo(
+                "cfg_atu_pre",
+                "sparkles",
+                tr!("Incluir pré-lançamentos"),
+                tr!("Versões de teste, que chegam antes e podem ter defeitos"),
+            ),
             Chave::PreLancamentos,
             ds,
         ));
@@ -3387,10 +3468,12 @@ impl Casca {
             cfg.endereco.clone()
         };
         linhas.push(self.linha_cfg(
-            "cfg_atu_endereco",
-            "link",
-            tr!("Endereço das atualizações"),
-            &trf!("De onde vêm as versões novas · {e}", e = endereco),
+            Rotulo::novo(
+                "cfg_atu_endereco",
+                "link",
+                tr!("Endereço das atualizações"),
+                &trf!("De onde vêm as versões novas · {e}", e = endereco),
+            ),
             Some(tamp),
             Some(c(AcaoConfig::NovoItem(Lista::EnderecoAtualizacoes))),
             ds,
@@ -3461,10 +3544,7 @@ impl Casca {
             ));
         }
         linhas.push(self.linha_cfg(
-            "cfg_atu_estado",
-            "package",
-            &trf!("Versão {v}", v = VERSAO),
-            &sub,
+            Rotulo::novo("cfg_atu_estado", "package", &trf!("Versão {v}", v = VERSAO), &sub),
             Some(botoes.into_any_element()),
             None,
             ds,
@@ -3478,15 +3558,10 @@ impl Casca {
             ds,
             c(AcaoConfig::Diagnostico),
         );
-        linhas.push(self.linha_cfg(
-            "cfg_diagnostico",
-            "file-text",
-            tr!("Pacote de diagnóstico"),
-            tr!("Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão"),
+        linhas.push(self.linha_cfg(Rotulo::novo("cfg_diagnostico", "file-text", tr!("Pacote de diagnóstico"), tr!("Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão")),
             Some(b.into_any_element()),
             None,
-            ds,
-        ));
+            ds));
         linhas
     }
 
@@ -3501,23 +3576,27 @@ impl Casca {
             .chave_liga("cfg_rede_ligada", cfg.ligada, true, v)
             .into_any_element();
         let canal = self.linha_cfg(
-            "cfg_rede_ligada",
-            "wifi",
-            tr!("Conexão com o celular"),
-            if cfg.ligada && !ligado {
-                tr!("Ligado, mas não subiu (veja o registro)")
-            } else {
-                tr!("O celular pareia, toca a coleção do PC, pede álbuns e controla o player")
-            },
+            Rotulo::novo(
+                "cfg_rede_ligada",
+                "wifi",
+                tr!("Conexão com o celular"),
+                if cfg.ligada && !ligado {
+                    tr!("Ligado, mas não subiu (veja o registro)")
+                } else {
+                    tr!("O celular pareia, toca a coleção do PC, pede álbuns e controla o player")
+                },
+            ),
             Some(sw),
             Some(Acao::Aparelhos(AcaoAparelhos::LigarCanal(!cfg.ligada))),
             ds,
         );
         let aceitar = self.op_cfg(
-            "cfg_rede_aceitar",
-            "qr-code",
-            tr!("Aceitar pareamento"),
-            tr!("Desligado, só os aparelhos já pareados conectam"),
+            Rotulo::novo(
+                "cfg_rede_aceitar",
+                "qr-code",
+                tr!("Aceitar pareamento"),
+                tr!("Desligado, só os aparelhos já pareados conectam"),
+            ),
             Chave::AceitarPareamento,
             ds,
         );
@@ -3531,19 +3610,23 @@ impl Casca {
             .child(tr!("Mudar"))
             .into_any_element();
         let nome = self.linha_cfg(
-            "cfg_rede_nome",
-            "laptop",
-            tr!("Nome do PC"),
-            &trf!("Como o aparelho mostra este computador · {nome}", nome = nome),
+            Rotulo::novo(
+                "cfg_rede_nome",
+                "laptop",
+                tr!("Nome do PC"),
+                &trf!("Como o aparelho mostra este computador · {nome}", nome = nome),
+            ),
             Some(tamp),
             Some(c(AcaoConfig::NovoItem(Lista::NomePc))),
             ds,
         );
         let abrir = self.linha_cfg(
-            "cfg_rede_tela",
-            "smartphone",
-            tr!("Aparelhos pareados"),
-            tr!("Permitir, permissões e o que vai para cada um (Ctrl D)"),
+            Rotulo::novo(
+                "cfg_rede_tela",
+                "smartphone",
+                tr!("Aparelhos pareados"),
+                tr!("Permitir, permissões e o que vai para cada um (Ctrl D)"),
+            ),
             None,
             Some(Acao::Ir(crate::app::Tela::Aparelhos)),
             ds,
@@ -3567,10 +3650,14 @@ impl Casca {
             )
             .into_any_element();
         let acordado = self.linha_cfg(
-            "cfg_pc_acordado",
-            "laptop",
-            tr!("PC acordado"),
-            tr!("O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve"),
+            Rotulo::novo(
+                "cfg_pc_acordado",
+                "laptop",
+                tr!("PC acordado"),
+                tr!(
+                    "O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve"
+                ),
+            ),
             Some(seg),
             None,
             ds,
@@ -3612,12 +3699,14 @@ impl Casca {
         } as f64
             / 1_048_576.0;
         let cache = self.linha_cfg(
-            "cfg_cache_ouvir",
-            "database",
-            tr!("Espaço das conversões"),
-            &trf!(
-                "As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso",
-                mb = usado.ceil() as u64
+            Rotulo::novo(
+                "cfg_cache_ouvir",
+                "database",
+                tr!("Espaço das conversões"),
+                &trf!(
+                    "As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso",
+                    mb = usado.ceil() as u64
+                ),
             ),
             Some(
                 div()
@@ -3643,10 +3732,7 @@ impl Casca {
             _ => trf!("{relay} · sem resposta por enquanto; os públicos ajudam", relay = cfg.relay),
         };
         let relay = self.linha_cfg(
-            "cfg_relay",
-            "server",
-            tr!("Relay próprio"),
-            &situacao,
+            Rotulo::novo("cfg_relay", "server", tr!("Relay próprio"), &situacao),
             Some(mudar),
             Some(c(AcaoConfig::NovoItem(Lista::RelayProprio))),
             ds,
@@ -3703,7 +3789,7 @@ impl Casca {
             }
             _ => None,
         };
-        let ipv6 = self.linha_cfg("cfg_ipv6", "network", "IPv6", texto, ligar, None, ds);
+        let ipv6 = self.linha_cfg(Rotulo::novo("cfg_ipv6", "network", "IPv6", texto), ligar, None, ds);
         let ver = self
             .botao(
                 "cfg_relay_guia",
@@ -3717,19 +3803,23 @@ impl Casca {
             )
             .into_any_element();
         let guia_relay = self.linha_cfg(
-            "cfg_relay_ajuda",
-            "book-open",
-            tr!("Ouvir fora de casa"),
-            tr!("Como o celular acha o PC, o Tailscale e como montar um relay próprio"),
+            Rotulo::novo(
+                "cfg_relay_ajuda",
+                "book-open",
+                tr!("Ouvir fora de casa"),
+                tr!("Como o celular acha o PC, o Tailscale e como montar um relay próprio"),
+            ),
             Some(ver),
             None,
             ds,
         );
         let ign = self.linha_cfg(
-            "cfg_rede_ignorar",
-            "folder-x",
-            tr!("Pastas que não vão"),
-            tr!("Pastas que nunca vão para o celular, mesmo com \"tudo\""),
+            Rotulo::novo(
+                "cfg_rede_ignorar",
+                "folder-x",
+                tr!("Pastas que não vão"),
+                tr!("Pastas que nunca vão para o celular, mesmo com \"tudo\""),
+            ),
             None,
             None,
             ds,
@@ -3772,14 +3862,16 @@ impl Casca {
             .chave_liga("cfg_est_ligada", cfg.ligada, true, v)
             .into_any_element();
         let mut geral = vec![self.linha_cfg(
-            "cfg_est_ligada",
-            "zap",
-            tr!("Esteira ligada"),
-            if cfg.ligada && !ligada {
-                tr!("Ligada, mas falta a coleção")
-            } else {
-                tr!("Busca, baixa, confere, organiza e converte sozinha")
-            },
+            Rotulo::novo(
+                "cfg_est_ligada",
+                "zap",
+                tr!("Esteira ligada"),
+                if cfg.ligada && !ligada {
+                    tr!("Ligada, mas falta a coleção")
+                } else {
+                    tr!("Busca, baixa, confere, organiza e converte sozinha")
+                },
+            ),
             Some(sw),
             Some(c(AcaoConfig::Alternar(Chave::Esteira("ligada")))),
             ds,
@@ -3814,12 +3906,14 @@ impl Casca {
         let unica = !self.motor.config().biblioteca.colecao.as_os_str().is_empty();
         if unica {
             geral.push(self.linha_cfg(
-                "cfg_est_unica",
-                "folder",
-                tr!("Pasta da coleção"),
-                &trf!(
-                    "{p} · o que você baixa chega organizado aqui (troque em Coleção)",
-                    p = cfg.colecao.display().to_string()
+                Rotulo::novo(
+                    "cfg_est_unica",
+                    "folder",
+                    tr!("Pasta da coleção"),
+                    &trf!(
+                        "{p} · o que você baixa chega organizado aqui (troque em Coleção)",
+                        p = cfg.colecao.display().to_string()
+                    ),
                 ),
                 None,
                 Some(c(AcaoConfig::Secao(Secao::Colecao))),
@@ -3841,24 +3935,23 @@ impl Casca {
                 .child(if vazio { tr!("Escolher") } else { tr!("Trocar") })
                 .into_any_element();
             geral.push(self.linha_cfg(
-                id,
-                ic,
-                titulo,
-                &texto,
+                Rotulo::novo(id, ic, titulo, &texto),
                 Some(tamp),
                 Some(ee(AcaoEsteira::EscolherPasta(qual))),
                 ds,
             ));
         }
         let ffmpeg = self.linha_cfg(
-            "cfg_est_ffmpeg",
-            "audio-lines",
-            "ffmpeg",
-            if core_pipeline::ffmpeg::achar().is_some() {
-                tr!("Encontrado: o app também confere e converte APE, WMA e DSD")
-            } else {
-                tr!("Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app")
-            },
+            Rotulo::novo(
+                "cfg_est_ffmpeg",
+                "audio-lines",
+                "ffmpeg",
+                if core_pipeline::ffmpeg::achar().is_some() {
+                    tr!("Encontrado: o app também confere e converte APE, WMA e DSD")
+                } else {
+                    tr!("Recomendado para APE, WMA e DSD. No terminal: winget install Gyan.FFmpeg, e reabra o app")
+                },
+            ),
             None,
             None,
             ds,
@@ -3866,26 +3959,32 @@ impl Casca {
         let conferir = vec![
             ffmpeg,
             self.op_cfg(
-                "cfg_est_verificar",
-                "shield-check",
-                tr!("Conferir integridade"),
-                tr!("Decodifica cada arquivo antes de organizar"),
+                Rotulo::novo(
+                    "cfg_est_verificar",
+                    "shield-check",
+                    tr!("Conferir integridade"),
+                    tr!("Decodifica cada arquivo antes de organizar"),
+                ),
                 Chave::Esteira("verificar"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_falso",
-                "audio-waveform",
-                tr!("Detectar FLAC falso"),
-                tr!("Olha o espectro atrás de corte de MP3"),
+                Rotulo::novo(
+                    "cfg_est_falso",
+                    "audio-waveform",
+                    tr!("Detectar FLAC falso"),
+                    tr!("Olha o espectro atrás de corte de MP3"),
+                ),
                 Chave::Esteira("flac_falso"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_quar",
-                "shield",
-                tr!("Quarentena de FLAC falso"),
-                tr!("Segura o álbum suspeito até você decidir"),
+                Rotulo::novo(
+                    "cfg_est_quar",
+                    "shield",
+                    tr!("Quarentena de FLAC falso"),
+                    tr!("Segura o álbum suspeito até você decidir"),
+                ),
                 Chave::Esteira("quarentena_flac_falso"),
                 ds,
             ),
@@ -3935,59 +4034,71 @@ impl Casca {
             .into_any_element();
         let converter = vec![
             self.linha_cfg(
-                "cfg_est_fmt",
-                "file-music",
-                tr!("Formato para o celular"),
-                tr!("O que vai para o celular; o Opus é o menor com a mesma qualidade"),
+                Rotulo::novo(
+                    "cfg_est_fmt",
+                    "file-music",
+                    tr!("Formato para o celular"),
+                    tr!("O que vai para o celular; o Opus é o menor com a mesma qualidade"),
+                ),
                 Some(seg_fmt),
                 None,
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_recomp",
-                "refresh-cw",
-                tr!("Recomprimir o que já tem perdas"),
-                tr!("Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade"),
+                Rotulo::novo(
+                    "cfg_est_recomp",
+                    "refresh-cw",
+                    tr!("Recomprimir o que já tem perdas"),
+                    tr!("Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade"),
+                ),
                 Chave::Esteira("recomprimir_com_perdas"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_org",
-                "folder-open",
-                tr!("Organizar arquivos"),
-                tr!("Artista / (ano) Álbum / 01 - Faixa"),
+                Rotulo::novo(
+                    "cfg_est_org",
+                    "folder-open",
+                    tr!("Organizar arquivos"),
+                    tr!("Artista / (ano) Álbum / 01 - Faixa"),
+                ),
                 Chave::Esteira("organizar_arquivos"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_gen",
-                "tags",
-                tr!("Pastas por gênero"),
-                tr!("Uma pasta de gênero antes do artista"),
+                Rotulo::novo(
+                    "cfg_est_gen",
+                    "tags",
+                    tr!("Pastas por gênero"),
+                    tr!("Uma pasta de gênero antes do artista"),
+                ),
                 Chave::Esteira("organizar_generos"),
                 ds,
             ),
             self.linha_cfg(
-                "cfg_est_taxa",
-                "audio-lines",
-                tr!("Qualidade para o celular"),
-                &if fmt_p == "opus" {
-                    tr!("kbps por canal par; 160 é transparente para quase todos").to_string()
-                } else {
-                    trf!(
-                        "V0 e V2: taxa variável (V0 a melhor); padrão {q}",
-                        q = formatos::qualidade_padrao(fmt_p)
-                    )
-                },
+                Rotulo::novo(
+                    "cfg_est_taxa",
+                    "audio-lines",
+                    tr!("Qualidade para o celular"),
+                    &if fmt_p == "opus" {
+                        tr!("kbps por canal par; 160 é transparente para quase todos").to_string()
+                    } else {
+                        trf!(
+                            "V0 e V2: taxa variável (V0 a melhor); padrão {q}",
+                            q = formatos::qualidade_padrao(fmt_p)
+                        )
+                    },
+                ),
                 Some(seg_taxa),
                 None,
                 ds,
             ),
             self.linha_cfg(
-                "cfg_est_capa",
-                "image",
-                tr!("Capa embutida"),
-                tr!("Lado máximo em pixels"),
+                Rotulo::novo(
+                    "cfg_est_capa",
+                    "image",
+                    tr!("Capa embutida"),
+                    tr!("Lado máximo em pixels"),
+                ),
                 Some(seg_capa),
                 None,
                 ds,
@@ -4010,42 +4121,52 @@ impl Casca {
             .into_any_element();
         let meta = vec![
             self.op_cfg(
-                "cfg_est_meta",
-                "sparkles",
-                tr!("Completar metadados"),
-                tr!("MusicBrainz e AcoustID preenchem o que falta"),
+                Rotulo::novo(
+                    "cfg_est_meta",
+                    "sparkles",
+                    tr!("Completar metadados"),
+                    tr!("MusicBrainz e AcoustID preenchem o que falta"),
+                ),
                 Chave::Esteira("completar_metadados"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_rev",
-                "file-pen",
-                tr!("Revisar as incertas"),
-                tr!("Abaixo de 80% de certeza, espera você aprovar"),
+                Rotulo::novo(
+                    "cfg_est_rev",
+                    "file-pen",
+                    tr!("Revisar as incertas"),
+                    tr!("Abaixo de 80% de certeza, espera você aprovar"),
+                ),
                 Chave::Esteira("revisar_incertas"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_lrc",
-                "text-quote",
-                tr!("Letras em .lrc"),
-                tr!("Uma ao lado de cada faixa"),
+                Rotulo::novo(
+                    "cfg_est_lrc",
+                    "text-quote",
+                    tr!("Letras em .lrc"),
+                    tr!("Uma ao lado de cada faixa"),
+                ),
                 Chave::Esteira("letras_lrc"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_lrc_on",
-                "globe",
-                tr!("Buscar letras na internet"),
-                tr!("LRCLIB, quando o arquivo não tem"),
+                Rotulo::novo(
+                    "cfg_est_lrc_on",
+                    "globe",
+                    tr!("Buscar letras na internet"),
+                    tr!("LRCLIB, quando o arquivo não tem"),
+                ),
                 Chave::Esteira("letras_online"),
                 ds,
             ),
             self.linha_cfg(
-                "cfg_est_wish",
-                "star-plus",
-                tr!("Wishlist"),
-                tr!("De quanto em quanto tempo busca de novo"),
+                Rotulo::novo(
+                    "cfg_est_wish",
+                    "star-plus",
+                    tr!("Wishlist"),
+                    tr!("De quanto em quanto tempo busca de novo"),
+                ),
                 Some(seg_h),
                 None,
                 ds,
@@ -4062,50 +4183,62 @@ impl Casca {
         let lixeira = self.motor.lixeira();
         let curadoria = vec![
             self.op_cfg(
-                "cfg_est_rem",
-                "trash-2",
-                tr!("Remoção propagada"),
-                tr!("Apagou da coleção, sai do celular (lixeira por 30 dias)"),
+                Rotulo::novo(
+                    "cfg_est_rem",
+                    "trash-2",
+                    tr!("Remoção propagada"),
+                    tr!("Apagou da coleção, sai do celular (lixeira por 30 dias)"),
+                ),
                 Chave::Esteira("remocao_propagada"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_bib",
-                "database",
-                tr!("Índice da coleção no celular"),
-                tr!("Para o celular saber tudo o que existe no PC"),
+                Rotulo::novo(
+                    "cfg_est_bib",
+                    "database",
+                    tr!("Índice da coleção no celular"),
+                    tr!("Para o celular saber tudo o que existe no PC"),
+                ),
                 Chave::Esteira("biblioteca_json"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_pl",
-                "list-music",
-                tr!("Playlists nos dois sentidos"),
-                tr!("As do app vão ao celular; as do celular voltam"),
+                Rotulo::novo(
+                    "cfg_est_pl",
+                    "list-music",
+                    tr!("Playlists nos dois sentidos"),
+                    tr!("As do app vão ao celular; as do celular voltam"),
+                ),
                 Chave::Esteira("playlists_celular"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_stats",
-                "chart-bar",
-                tr!("Estatísticas do PC"),
-                tr!("O que você ouve aqui, para o celular somar"),
+                Rotulo::novo(
+                    "cfg_est_stats",
+                    "chart-bar",
+                    tr!("Estatísticas do PC"),
+                    tr!("O que você ouve aqui, para o celular somar"),
+                ),
                 Chave::Esteira("estatisticas_pc"),
                 ds,
             ),
             self.op_cfg(
-                "cfg_est_acordado",
-                "sun",
-                tr!("Manter o PC acordado"),
-                tr!("Enquanto a esteira trabalha, o Windows não suspende"),
+                Rotulo::novo(
+                    "cfg_est_acordado",
+                    "sun",
+                    tr!("Manter o PC acordado"),
+                    tr!("Enquanto a esteira trabalha, o Windows não suspende"),
+                ),
                 Chave::Esteira("manter_acordado"),
                 ds,
             ),
             self.linha_cfg(
-                "cfg_est_lixeira",
-                "folder-x",
-                tr!("Lixeira"),
-                &trf!("{a0} · abrir", a0 = lixeira.display()),
+                Rotulo::novo(
+                    "cfg_est_lixeira",
+                    "folder-x",
+                    tr!("Lixeira"),
+                    &trf!("{a0} · abrir", a0 = lixeira.display()),
+                ),
                 Some(rodar.into_any_element()),
                 Some(ee(AcaoEsteira::AbrirPasta(lixeira.clone()))),
                 ds,
@@ -4157,10 +4290,7 @@ impl Casca {
                     .into_any_element()
             };
             perfis.push(self.linha_cfg(
-                IDS_PERFIL[i],
-                "copy-minus",
-                nome,
-                &sub,
+                Rotulo::novo(IDS_PERFIL[i], "copy-minus", nome, &sub),
                 Some(controle),
                 (!rodando).then(|| ee(AcaoEsteira::RodarPerfil(nome.clone()))),
                 ds,
@@ -4168,10 +4298,12 @@ impl Casca {
         }
         if perfis.is_empty() {
             perfis.push(self.linha_cfg(
-                "cfg_perfil_vazio",
-                "copy-minus",
-                tr!("Nenhum perfil salvo"),
-                tr!("Crie com: audiophile converter ORIGEM DESTINO --to mp3 --save-profile NOME"),
+                Rotulo::novo(
+                    "cfg_perfil_vazio",
+                    "copy-minus",
+                    tr!("Nenhum perfil salvo"),
+                    tr!("Crie com: audiophile converter ORIGEM DESTINO --to mp3 --save-profile NOME"),
+                ),
                 None,
                 None,
                 ds,
@@ -4293,7 +4425,7 @@ impl Casca {
                         .iter()
                         .any(|p| !p.to_string_lossy().ends_with("-desfeito")));
             let b = self.botao(id, Some(ic), titulo, id == "mig_simular", ds, acao);
-            let mut l = self.linha_cfg(id, ic, titulo, sub, Some(b.into_any_element()), None, ds);
+            let mut l = self.linha_cfg(Rotulo::novo(id, ic, titulo, sub), Some(b.into_any_element()), None, ds);
             if !hab {
                 l.el = div().opacity(0.45).child(l.el).into_any_element();
             }
@@ -4434,10 +4566,12 @@ impl Casca {
             .segmentos("log", &niveis, i_nivel, 84.0, acoes, ds)
             .into_any_element();
         let log = self.linha_cfg(
-            "cfg_log",
-            "scroll-text",
-            tr!("Registro"),
-            tr!("Quanto o app anota para achar defeitos. Vale na próxima vez que abrir"),
+            Rotulo::novo(
+                "cfg_log",
+                "scroll-text",
+                tr!("Registro"),
+                tr!("Quanto o app anota para achar defeitos. Vale na próxima vez que abrir"),
+            ),
             Some(seg),
             None,
             ds,
@@ -4451,10 +4585,12 @@ impl Casca {
             c(AcaoConfig::AbrirDados),
         );
         let dados = self.linha_cfg(
-            "cfg_dados",
-            "database",
-            tr!("Pasta de dados"),
-            &self.motor.locais().dados.display().to_string(),
+            Rotulo::novo(
+                "cfg_dados",
+                "database",
+                tr!("Pasta de dados"),
+                &self.motor.locais().dados.display().to_string(),
+            ),
             Some(abrir.into_any_element()),
             None,
             ds,
@@ -4491,10 +4627,12 @@ impl Casca {
                 )
             };
             copias.push(self.linha_cfg(
-                id,
-                "history",
-                &crate::telas::colecao::desenho::data_curta(copia.quando),
-                &sub,
+                Rotulo::novo(
+                    id,
+                    "history",
+                    &crate::telas::colecao::desenho::data_curta(copia.quando),
+                    &sub,
+                ),
                 Some(botao.into_any_element()),
                 None,
                 ds,
@@ -4514,12 +4652,19 @@ impl Casca {
                 .replace('.', i18n::virgula())
             },
         );
-        let desempenho = self.linha_cfg("cfg_quadros", "activity", tr!("Desempenho"), &quadros, None, None, ds);
+        let desempenho = self.linha_cfg(
+            Rotulo::novo("cfg_quadros", "activity", tr!("Desempenho"), &quadros),
+            None,
+            None,
+            ds,
+        );
         let versao = self.linha_cfg(
-            "cfg_versao",
-            "info",
-            tr!("Audiophile"),
-            &trf!("Versão {a0} · reconstrução em Rust", a0 = env!("CARGO_PKG_VERSION")),
+            Rotulo::novo(
+                "cfg_versao",
+                "info",
+                tr!("Audiophile"),
+                &trf!("Versão {a0} · reconstrução em Rust", a0 = env!("CARGO_PKG_VERSION")),
+            ),
             None,
             None,
             ds,
@@ -4535,15 +4680,10 @@ impl Casca {
                 "https://lite.ip2location.com".into(),
             )),
         );
-        let paises = self.linha_cfg(
-            "cfg_ip2location",
-            "globe",
-            tr!("Dados de país"),
-            tr!("Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek."),
+        let paises = self.linha_cfg(Rotulo::novo("cfg_ip2location", "globe", tr!("Dados de país"), tr!("Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.")),
             Some(site.into_any_element()),
             None,
-            ds,
-        );
+            ds);
         let mut blocos = vec![Bloco {
             titulo: tr!("Diagnóstico"),
             linhas: vec![log, dados, capas, desempenho],

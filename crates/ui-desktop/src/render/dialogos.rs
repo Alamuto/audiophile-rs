@@ -539,7 +539,6 @@ impl Casca {
         self.dialogo_pergunta("trash-2", true, titulo, texto, botao, ds)
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn dialogo_pergunta(
         &mut self,
         icone: &'static str,

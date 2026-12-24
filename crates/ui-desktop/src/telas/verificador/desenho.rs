@@ -236,10 +236,12 @@ impl Casca {
         let sozinho = self.motor.config().biblioteca.conferir_novas;
         let sw = self.chave_liga("verif_novas", sozinho, true, v).into_any_element();
         let novas = self.linha_cfg(
-            "verif_novas",
-            "refresh-cw",
-            tr!("Conferir as novas sozinho"),
-            tr!("O que entrar na coleção daqui em diante é conferido quando o PC está folgado"),
+            Rotulo::novo(
+                "verif_novas",
+                "refresh-cw",
+                tr!("Conferir as novas sozinho"),
+                tr!("O que entrar na coleção daqui em diante é conferido quando o PC está folgado"),
+            ),
             Some(sw),
             Some(a(AcaoVerificador::Novas)),
             ds,

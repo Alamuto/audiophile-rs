@@ -507,7 +507,6 @@ impl Casca {
     // ------------------------------------------------------------------ peças
 
     /// Botãozinho redondo de ação numa linha (dica no hover).
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn mini_botao(
         &mut self,
         id: (&'static str, usize),
@@ -554,7 +553,6 @@ impl Casca {
     }
 
     /// Ficha liga/desliga (filtros rápidos).
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn ficha_slsk(
         &mut self,
         id: &'static str,
@@ -3306,20 +3304,11 @@ use crate::telas::slsk::{LIMITES, VAGAS};
 
 impl Casca {
     /// Linha liga/desliga do Soulseek (a configuração vai para o arquivo e para o cliente).
-    #[allow(clippy::too_many_arguments)]
-    fn op_slsk(
-        &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: &str,
-        ligado: bool,
-        acao: AcaoSlsk,
-        ds: &mut Desenho,
-    ) -> Linha {
+    fn op_slsk(&mut self, r: Rotulo, ligado: bool, acao: AcaoSlsk, ds: &mut Desenho) -> Linha {
+        let Rotulo { id, icone, titulo, sub } = r;
         let v = ds.v;
         let sw = self.chave_liga(id, ligado, true, v).into_any_element();
-        self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(s(acao)), ds)
+        self.linha_cfg(Rotulo::novo(id, icone, titulo, sub), Some(sw), Some(s(acao)), ds)
     }
 
     fn seg_limite(&mut self, id: &'static str, kib: u32, sem: bool, envio: bool, ds: &mut Desenho) -> AnyElement {
@@ -3394,19 +3383,18 @@ impl Casca {
             ));
         }
         let conta = self.linha_cfg(
-            "cfg_slsk_conta",
-            "user-round",
-            tr!("Conta"),
-            &sub_conta,
+            Rotulo::novo("cfg_slsk_conta", "user-round", tr!("Conta"), &sub_conta),
             Some(ctl.into_any_element()),
             None,
             ds,
         );
         let ao_abrir = self.op_slsk(
-            "cfg_slsk_ao_abrir",
-            "plug",
-            tr!("Conectar ao abrir o app"),
-            tr!("Entra no Soulseek sozinho quando o Audiophile abre"),
+            Rotulo::novo(
+                "cfg_slsk_ao_abrir",
+                "plug",
+                tr!("Conectar ao abrir o app"),
+                tr!("Entra no Soulseek sozinho quando o Audiophile abre"),
+            ),
             c.conectar_ao_iniciar,
             AcaoSlsk::AlternarConectarAoIniciar,
             ds,
@@ -3432,23 +3420,27 @@ impl Casca {
             s(AcaoSlsk::TestarPorta),
         );
         let linha_porta = self.linha_cfg(
-            "cfg_slsk_porta",
-            "plug",
-            tr!("Porta de escuta"),
-            &trf!(
-                "TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador",
-                porta = porta,
-                estado_porta = estado_porta
+            Rotulo::novo(
+                "cfg_slsk_porta",
+                "plug",
+                tr!("Porta de escuta"),
+                &trf!(
+                    "TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador",
+                    porta = porta,
+                    estado_porta = estado_porta
+                ),
             ),
             Some(testar.into_any_element()),
             None,
             ds,
         );
         let mapear = self.op_slsk(
-            "cfg_slsk_mapear",
-            "shield-check",
-            tr!("Abrir a porta no roteador"),
-            tr!("NAT-PMP ou UPnP; sem porta aberta, só se fala com quem tem a dele aberta"),
+            Rotulo::novo(
+                "cfg_slsk_mapear",
+                "shield-check",
+                tr!("Abrir a porta no roteador"),
+                tr!("NAT-PMP ou UPnP; sem porta aberta, só se fala com quem tem a dele aberta"),
+            ),
             c.mapear_porta,
             AcaoSlsk::AlternarMapearPorta,
             ds,
@@ -3563,10 +3555,7 @@ impl Casca {
             tr!("Outra pasta para todos verem")
         };
         comp.push(self.linha_cfg(
-            "cfg_slsk_add_l",
-            "folder-plus",
-            tr!("Compartilhar uma pasta"),
-            sub_add,
+            Rotulo::novo("cfg_slsk_add_l", "folder-plus", tr!("Compartilhar uma pasta"), sub_add),
             Some(adicionar.into_any_element()),
             None,
             ds,
@@ -3592,28 +3581,29 @@ impl Casca {
             s(AcaoSlsk::Reescanear),
         );
         comp.push(self.linha_cfg(
-            "cfg_slsk_scan",
-            "hard-drive",
-            tr!("Arquivos compartilhados"),
-            &sub_scan,
+            Rotulo::novo("cfg_slsk_scan", "hard-drive", tr!("Arquivos compartilhados"), &sub_scan),
             Some(ler.into_any_element()),
             None,
             ds,
         ));
         comp.push(self.op_slsk(
-            "cfg_slsk_responder",
-            "search",
-            tr!("Responder a buscas"),
-            tr!("Outros encontram seus arquivos quando buscam"),
+            Rotulo::novo(
+                "cfg_slsk_responder",
+                "search",
+                tr!("Responder a buscas"),
+                tr!("Outros encontram seus arquivos quando buscam"),
+            ),
             c.busca.responder,
             AcaoSlsk::AlternarResponder,
             ds,
         ));
         comp.push(self.op_slsk(
-            "cfg_slsk_revelar",
-            "lock",
-            tr!("Mostrar pastas restritas trancadas"),
-            tr!("Quem não é amigo vê que existem, mas não consegue baixar"),
+            Rotulo::novo(
+                "cfg_slsk_revelar",
+                "lock",
+                tr!("Mostrar pastas restritas trancadas"),
+                tr!("Quem não é amigo vê que existem, mas não consegue baixar"),
+            ),
             t_.revelar_amigos,
             AcaoSlsk::AlternarRevelar,
             ds,
@@ -3640,28 +3630,34 @@ impl Casca {
                 s(AcaoSlsk::AbrirPastaDownloads),
             ));
         let pasta_dl = self.linha_cfg(
-            "cfg_slsk_dl",
-            "download",
-            tr!("Pasta dos downloads"),
-            &destino.display().to_string(),
+            Rotulo::novo(
+                "cfg_slsk_dl",
+                "download",
+                tr!("Pasta dos downloads"),
+                &destino.display().to_string(),
+            ),
             Some(ctl_d.into_any_element()),
             None,
             ds,
         );
         let subpasta = self.op_slsk(
-            "cfg_slsk_subpasta",
-            "user-round",
-            tr!("Uma pasta por usuário"),
-            tr!("Separa o que veio de cada pessoa"),
+            Rotulo::novo(
+                "cfg_slsk_subpasta",
+                "user-round",
+                tr!("Uma pasta por usuário"),
+                tr!("Separa o que veio de cada pessoa"),
+            ),
             t_.subpasta_por_usuario,
             AcaoSlsk::AlternarSubpasta,
             ds,
         );
         let limpar_dl = self.op_slsk(
-            "cfg_slsk_limpar_dl",
-            "trash-2",
-            tr!("Tirar da lista ao concluir"),
-            tr!("Os arquivos ficam na pasta; só a lista fica mais curta"),
+            Rotulo::novo(
+                "cfg_slsk_limpar_dl",
+                "trash-2",
+                tr!("Tirar da lista ao concluir"),
+                tr!("Os arquivos ficam na pasta; só a lista fica mais curta"),
+            ),
             t_.limpar_downloads,
             AcaoSlsk::AlternarLimparDownloads,
             ds,
@@ -3674,10 +3670,12 @@ impl Casca {
             ds,
         );
         let limite_dl = self.linha_cfg(
-            "cfg_slsk_lim_dl",
-            "gauge",
-            tr!("Velocidade dos downloads"),
-            tr!("Limite total"),
+            Rotulo::novo(
+                "cfg_slsk_lim_dl",
+                "gauge",
+                tr!("Velocidade dos downloads"),
+                tr!("Limite total"),
+            ),
             Some(lim_dl),
             None,
             ds,
@@ -3697,10 +3695,12 @@ impl Casca {
             .segmentos("slsk_vagas", &nomes_vagas, i_vagas, 44.0, acoes_vagas, ds)
             .into_any_element();
         let vagas = self.linha_cfg(
-            "cfg_slsk_vagas",
-            "users",
-            tr!("Envios ao mesmo tempo"),
-            tr!("Um por pessoa; o resto espera na fila"),
+            Rotulo::novo(
+                "cfg_slsk_vagas",
+                "users",
+                tr!("Envios ao mesmo tempo"),
+                tr!("Um por pessoa; o resto espera na fila"),
+            ),
             Some(seg_vagas),
             None,
             ds,
@@ -3713,28 +3713,34 @@ impl Casca {
             ds,
         );
         let limite_up = self.linha_cfg(
-            "cfg_slsk_lim_up",
-            "gauge",
-            tr!("Velocidade dos envios"),
-            tr!("Limite total"),
+            Rotulo::novo(
+                "cfg_slsk_lim_up",
+                "gauge",
+                tr!("Velocidade dos envios"),
+                tr!("Limite total"),
+            ),
             Some(lim_up),
             None,
             ds,
         );
         let amigos = self.op_slsk(
-            "cfg_slsk_amigos",
-            "users",
-            tr!("Amigos furam a fila"),
-            tr!("Pedidos de amigos são atendidos antes"),
+            Rotulo::novo(
+                "cfg_slsk_amigos",
+                "users",
+                tr!("Amigos furam a fila"),
+                tr!("Pedidos de amigos são atendidos antes"),
+            ),
             t_.amigos_primeiro,
             AcaoSlsk::AlternarAmigosPrimeiro,
             ds,
         );
         let limpar_up = self.op_slsk(
-            "cfg_slsk_limpar_up",
-            "trash-2",
-            tr!("Tirar envios terminados da lista"),
-            tr!("Concluídos saem sozinhos"),
+            Rotulo::novo(
+                "cfg_slsk_limpar_up",
+                "trash-2",
+                tr!("Tirar envios terminados da lista"),
+                tr!("Concluídos saem sozinhos"),
+            ),
             t_.limpar_envios,
             AcaoSlsk::AlternarLimparEnvios,
             ds,

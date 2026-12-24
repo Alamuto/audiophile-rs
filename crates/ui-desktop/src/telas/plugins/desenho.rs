@@ -60,10 +60,12 @@ impl Casca {
                 Self::girando(18.0, v).into_any_element()
             };
             instalados.push(self.linha_cfg(
-                "plugin_todos",
-                "activity",
-                tr!("Serviços dos plugins"),
-                tr!("Pergunta a cada um se o serviço dele funciona agora"),
+                Rotulo::novo(
+                    "plugin_todos",
+                    "activity",
+                    tr!("Serviços dos plugins"),
+                    tr!("Pergunta a cada um se o serviço dele funciona agora"),
+                ),
                 Some(controle),
                 None,
                 ds,
@@ -310,10 +312,12 @@ impl Casca {
             .into_any_element()
         };
         let mut l = self.linha_cfg(
-            "plugin_novo",
-            "package",
-            tr!("Solte aqui um ou vários plugins"),
-            tr!("Serve .fext ou .zip. O app mostra o que ele faz antes de instalar"),
+            Rotulo::novo(
+                "plugin_novo",
+                "package",
+                tr!("Solte aqui um ou vários plugins"),
+                tr!("Serve .fext ou .zip. O app mostra o que ele faz antes de instalar"),
+            ),
             Some(controle),
             None,
             ds,
@@ -414,10 +418,7 @@ impl Casca {
                 .into_any_element()
         };
         self.linha_cfg(
-            "plugin_navegador",
-            icone,
-            tr!("Navegador dos plugins"),
-            &sub,
+            Rotulo::novo("plugin_navegador", icone, tr!("Navegador dos plugins"), &sub),
             Some(controle),
             None,
             ds,
@@ -430,10 +431,12 @@ impl Casca {
         let sim = q.estado.primeiro;
         let chave = self.chave_liga("plugin_primeiro", sim, true, v);
         let mut linhas = vec![self.linha_cfg(
-            "plugin_primeiro_l",
-            "list-start",
-            tr!("Baixar primeiro pelos plugins"),
-            tr!("Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham"),
+            Rotulo::novo(
+                "plugin_primeiro_l",
+                "list-start",
+                tr!("Baixar primeiro pelos plugins"),
+                tr!("Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham"),
+            ),
             Some(chave.into_any_element()),
             Some(a(AcaoPlugins::Primeiro(!sim))),
             ds,
@@ -460,19 +463,23 @@ impl Casca {
                 ds,
             );
             linhas.push(self.linha_cfg(
-                "plugin_limite_l",
-                "gauge",
-                tr!("Velocidade máxima"),
-                tr!("Vale para os plugins que aceitam um limite"),
+                Rotulo::novo(
+                    "plugin_limite_l",
+                    "gauge",
+                    tr!("Velocidade máxima"),
+                    tr!("Vale para os plugins que aceitam um limite"),
+                ),
                 Some(limite.into_any_element()),
                 None,
                 ds,
             ));
             linhas.push(self.linha_cfg(
-                "plugin_juntos_l",
-                "layers-2",
-                tr!("Ao mesmo tempo"),
-                tr!("Quantos pedidos os plugins baixam juntos"),
+                Rotulo::novo(
+                    "plugin_juntos_l",
+                    "layers-2",
+                    tr!("Ao mesmo tempo"),
+                    tr!("Quantos pedidos os plugins baixam juntos"),
+                ),
                 Some(seg.into_any_element()),
                 None,
                 ds,
@@ -502,10 +509,7 @@ impl Casca {
             ),
         };
         let mut linhas = vec![self.linha_cfg(
-            "plugin_regras_l",
-            icone,
-            tr!("Suas regras"),
-            sub,
+            Rotulo::novo("plugin_regras_l", icone, tr!("Suas regras"), sub),
             Some(abrir.into_any_element()),
             None,
             ds,
@@ -547,10 +551,7 @@ impl Casca {
             ),
         };
         linhas.push(self.linha_cfg(
-            "plugin_bloqueio_l",
-            icone,
-            tr!("Lista de bloqueio"),
-            &sub,
+            Rotulo::novo("plugin_bloqueio_l", icone, tr!("Lista de bloqueio"), &sub),
             Some(abrir.into_any_element()),
             None,
             ds,

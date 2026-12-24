@@ -88,6 +88,15 @@ fn par(titulo: String, sub: &str, v: &V) -> Div {
         })
 }
 
+/// O que uma linha da prévia mostra.
+struct LinhaPrevia<'a> {
+    chave: &'a str,
+    icone: &'static str,
+    nome: &'a str,
+    sub: String,
+    total: usize,
+}
+
 impl Casca {
     pub(crate) fn tela_spotify(&mut self, p: f32, ds: &mut Desenho) -> Div {
         let v = ds.v;
@@ -626,17 +635,14 @@ impl Casca {
     }
 
     /// Uma linha da prévia, marcada ou não.
-    #[allow(clippy::too_many_arguments)]
-    fn linha_previa(
-        &mut self,
-        n: usize,
-        chave: &str,
-        icone: &'static str,
-        nome: &str,
-        sub: String,
-        total: usize,
-        ds: &mut Desenho,
-    ) -> Stateful<Div> {
+    fn linha_previa(&mut self, n: usize, l: LinhaPrevia, ds: &mut Desenho) -> Stateful<Div> {
+        let LinhaPrevia {
+            chave,
+            icone,
+            nome,
+            sub,
+            total,
+        } = l;
         let v = ds.v;
         let k0 = if self.spotify.trazer.contains(chave) { 1.0 } else { 0.0 };
         let (hk, mk) = (format!("h_sp_l{n}"), format!("k_sp_l{n}"));
@@ -767,16 +773,28 @@ impl Casca {
             if l.apagada {
                 partes.push(tr!("você apagou esta playlist aqui").to_owned());
             }
-            lista = lista.child(self.linha_previa(n, &l.chave, icone, &nome, partes.join(" · "), l.itens.len(), ds));
+            lista = lista.child(self.linha_previa(
+                n,
+                LinhaPrevia {
+                    chave: &l.chave,
+                    icone,
+                    nome: &nome,
+                    sub: partes.join(" · "),
+                    total: l.itens.len(),
+                },
+                ds,
+            ));
         }
         if pr.ouvidas() > 0 {
             lista = lista.child(self.linha_previa(
                 pr.linhas.len(),
-                HISTORICO,
-                "history",
-                tr!("O que você já ouviu → Histórico"),
-                tr!("Entra marcado como vindo do Spotify e não vai para o Last.fm").to_owned(),
-                pr.ouvidas(),
+                LinhaPrevia {
+                    chave: HISTORICO,
+                    icone: "history",
+                    nome: tr!("O que você já ouviu → Histórico"),
+                    sub: tr!("Entra marcado como vindo do Spotify e não vai para o Last.fm").to_owned(),
+                    total: pr.ouvidas(),
+                },
                 ds,
             ));
         }

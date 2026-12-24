@@ -137,7 +137,7 @@ impl Casca {
                         |_, _, _| {},
                         move |b, _, w, _| {
                             let n = ((f32::from(b.size.width) / 4.0) as usize).clamp(24, 160);
-                            visual::pintar_picos(b, &o.em(n), frac, cresce, -1.0, cor_onda, resto, w);
+                            visual::pintar_picos(b, &o.em(n), frac, cresce, cor_onda, resto, w);
                         },
                     )
                     .absolute()

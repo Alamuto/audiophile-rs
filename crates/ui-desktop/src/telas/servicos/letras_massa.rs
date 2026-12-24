@@ -216,10 +216,7 @@ impl Casca {
         };
         // o cabeçalho é o de qualquer linha das configurações; os botões (ou o andamento) vêm embaixo
         let cab = self.linha_cfg(
-            "letras_massa",
-            "text-search",
-            tr!("Procurar letras"),
-            fontes,
+            Rotulo::novo("letras_massa", "text-search", tr!("Procurar letras"), fontes),
             None,
             None,
             ds,

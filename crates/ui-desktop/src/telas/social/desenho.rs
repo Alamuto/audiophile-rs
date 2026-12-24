@@ -381,7 +381,6 @@ impl Casca {
     }
 
     /// Campo de mensagem com o botão de mandar.
-    #[allow(clippy::too_many_arguments)]
     fn compositor(
         &mut self,
         campo: &Entity<InputState>,
@@ -448,7 +447,6 @@ impl Casca {
     }
 
     /// Ficha pequena com texto e um x (interesses, pessoas).
-    #[allow(clippy::too_many_arguments)]
     fn ficha_x(
         &mut self,
         id: (&'static str, usize),
@@ -915,9 +913,9 @@ impl Casca {
                 salas.len(),
                 ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                     r.map(|i| {
-                        let (nome, n, privada) = &salas[i];
-                        let aberta = abertas.contains(nome);
-                        me.linha_catalogo(i, nome, *n, maior, *privada, aberta, &mut Desenho { v: &vv, cx })
+                        let sala = &salas[i];
+                        let aberta = abertas.contains(&sala.0);
+                        me.linha_catalogo(i, sala, maior, aberta, &mut Desenho { v: &vv, cx })
                             .into_any_element()
                     })
                     .collect()
@@ -937,17 +935,15 @@ impl Casca {
             .child(div().flex_1().min_h_0().child(corpo))
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn linha_catalogo(
         &mut self,
         i: usize,
-        nome: &str,
-        n: u32,
+        (nome, n, privada): &(String, u32, bool),
         maior: u32,
-        privada: bool,
         aberta: bool,
         ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let (n, privada) = (*n, *privada);
         let v = ds.v;
         let chave = format!("h_social_cat{i}");
         let h = self.v(&chave, 0.0);
@@ -1195,9 +1191,7 @@ impl Casca {
                     let m = &membros[j];
                     me.linha_membro(
                         j,
-                        &m.nome,
-                        m.status,
-                        m.velocidade,
+                        m,
                         amigos.contains(&m.nome),
                         m.nome == nosso,
                         &mut Desenho { v: &vv, cx },
@@ -1259,17 +1253,15 @@ impl Casca {
             })
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn linha_membro(
         &mut self,
         j: usize,
-        nome: &str,
-        st: u32,
-        vel: u32,
+        m: &engine::soulseek::cliente::conversa::MembroSala,
         amigo: bool,
         eu: bool,
         ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let (nome, st, vel) = (m.nome.as_str(), m.status, m.velocidade);
         let v = ds.v;
         let chave = format!("h_social_mb{j}");
         let h = self.v(&chave, 0.0);
@@ -1777,8 +1769,7 @@ impl Casca {
             .child(self.ficha_amigo(
                 (ids[0], j),
                 "bell",
-                tr!("Avisar"),
-                tr!("Avisa quando entra e sai"),
+                (tr!("Avisar"), tr!("Avisa quando entra e sai")),
                 a.avisar,
                 ds,
                 so(AcaoSocial::AlternarAvisar(nome.clone())),
@@ -1786,8 +1777,7 @@ impl Casca {
             .child(self.ficha_amigo(
                 (ids[1], j),
                 "shield-check",
-                tr!("Confiável"),
-                tr!("Vê as pastas de confiança"),
+                (tr!("Confiável"), tr!("Vê as pastas de confiança")),
                 a.confiavel,
                 ds,
                 so(AcaoSocial::AlternarConfiavel(nome.clone())),
@@ -1795,8 +1785,7 @@ impl Casca {
             .child(self.ficha_amigo(
                 (ids[2], j),
                 "zap",
-                tr!("Prioridade"),
-                tr!("Os pedidos dele passam na frente"),
+                (tr!("Prioridade"), tr!("Os pedidos dele passam na frente")),
                 a.prioridade,
                 ds,
                 so(AcaoSocial::AlternarPrioridade(nome.clone())),
@@ -1878,13 +1867,11 @@ impl Casca {
     }
 
     /// Ficha liga/desliga de um amigo (com dica).
-    #[allow(clippy::too_many_arguments)]
     fn ficha_amigo(
         &mut self,
         id: (&'static str, usize),
         icone: &'static str,
-        rotulo: &'static str,
-        dica: &'static str,
+        (rotulo, dica): (&'static str, &'static str),
         ligada: bool,
         ds: &mut Desenho,
         acao: Acao,
@@ -2151,7 +2138,6 @@ impl Casca {
             .child(corpo)
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn linha_recomendacao(&mut self, i: usize, item: &str, n: i32, maior: u32, ds: &mut Desenho) -> Stateful<Div> {
         let v = ds.v;
         let chave = format!("h_social_rc{i}");
@@ -2265,7 +2251,6 @@ impl Casca {
             .child(corpo)
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn linha_semelhante(&mut self, i: usize, nome: &str, n: u32, maior: u32, ds: &mut Desenho) -> Stateful<Div> {
         let v = ds.v;
         let chave = format!("h_social_sm{i}");

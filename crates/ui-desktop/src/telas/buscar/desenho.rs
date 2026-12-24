@@ -24,15 +24,16 @@ impl Casca {
         };
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
+        let grade = Grade { util, cols, w };
         let corpo = if q.is_empty() {
             match self.buscar.categoria {
-                Some(k) => self.buscar_categoria(k, &c, p, util, cols, w, ds),
+                Some(k) => self.buscar_categoria(k, &c, p, grade, ds),
                 None => self.buscar_explorar(&c, p, util, ds),
             }
         } else if core_pipeline::esteira::e_link(&q) {
             self.buscar_link(&q, p, ds)
         } else {
-            self.buscar_resultados(&q, &c, p, util, cols, w, ds)
+            self.buscar_resultados(&q, &c, p, grade, ds)
         };
         div().size_full().image_cache(self.capas_lru.clone()).child(
             div()
@@ -97,7 +98,12 @@ impl Casca {
             ),
         ];
         for (k, (nome, sub, icone, acao)) in cartoes.into_iter().enumerate() {
-            linha = linha.child(self.cartao_explorar(&format!("exd{k}"), &nome, Some(&sub), icone, gw, acao, ds.cx));
+            linha = linha.child(self.cartao_explorar(
+                &format!("exd{k}"),
+                |h| cartao_categoria(&nome, Some(&sub), icone, gw, h),
+                acao,
+                ds.cx,
+            ));
         }
         corpo = corpo.child(Self::entrar(Self::prateleira(tr!("Descobrir"), None, linha, v), 1, p));
 
@@ -114,10 +120,7 @@ impl Casca {
             let sub = crate::telas::colecao::desenho::plural(n, tr!("álbum"), tr!("álbuns"));
             linha = linha.child(self.cartao_explorar(
                 &format!("exc{k}"),
-                &cat.titulo(),
-                Some(&sub),
-                cat.icone(),
-                gw,
+                |h| cartao_categoria(&cat.titulo(), Some(&sub), cat.icone(), gw, h),
                 Acao::Busca(AcaoBusca::Categoria(Some(cat))),
                 ds.cx,
             ));
@@ -142,7 +145,12 @@ impl Casca {
                 detalhe: Some(crate::app::Detalhe::Genero(gi)),
                 playlist: None,
             });
-            grade = grade.child(self.cartao_explorar(&format!("exg{k}"), &nome, Some(&sub), "tag", gw, acao, ds.cx));
+            grade = grade.child(self.cartao_explorar(
+                &format!("exg{k}"),
+                |h| cartao_categoria(&nome, Some(&sub), "tag", gw, h),
+                acao,
+                ds.cx,
+            ));
         }
         if !gs.is_empty() {
             corpo = corpo.child(Self::entrar(Self::prateleira(tr!("Gêneros"), None, grade, v), 3, p));
@@ -157,10 +165,7 @@ impl Casca {
                 let sub = crate::telas::colecao::desenho::plural(n, tr!("álbum"), tr!("álbuns"));
                 grade = grade.child(self.cartao_explorar(
                     &format!("exa{k}"),
-                    &cat.titulo(),
-                    Some(&sub),
-                    cat.icone(),
-                    gw,
+                    |h| cartao_categoria(&cat.titulo(), Some(&sub), cat.icone(), gw, h),
                     Acao::Busca(AcaoBusca::Categoria(Some(cat))),
                     ds.cx,
                 ));
@@ -171,15 +176,12 @@ impl Casca {
     }
 
     /// Uma categoria aberta: os álbuns dela em grade, com o "voltar".
-    #[allow(clippy::too_many_arguments)]
     fn buscar_categoria(
         &mut self,
         k: Categoria,
         c: &Arc<core_library::colecao::Colecao>,
         p: f32,
-        _util: f32,
-        cols: usize,
-        w: f32,
+        Grade { cols, w, .. }: Grade,
         ds: &mut Desenho,
     ) -> Div {
         let v = ds.v;
@@ -246,15 +248,12 @@ impl Casca {
     }
 
     /// Com texto: as abas de resultado e a aba aberta.
-    #[allow(clippy::too_many_arguments)]
     fn buscar_resultados(
         &mut self,
         q: &str,
         c: &Arc<core_library::colecao::Colecao>,
         p: f32,
-        util: f32,
-        cols: usize,
-        w: f32,
+        Grade { util, cols, w }: Grade,
         ds: &mut Desenho,
     ) -> Div {
         let v = ds.v;
@@ -666,20 +665,16 @@ impl Casca {
     }
 
     /// Um cartão colorido do Explorar (a cor vem do nome; o ícone diz o tipo).
-    #[allow(clippy::too_many_arguments)]
     fn cartao_explorar(
         &mut self,
         id: &str,
-        nome: &str,
-        sub: Option<&str>,
-        icone: &'static str,
-        largura: f32,
+        cartao: impl FnOnce(f32) -> Div,
         acao: Acao,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
         let hk = format!("h_bus_{id}");
         let h = self.v(&hk, 0.0);
-        cartao_categoria(nome, sub, icone, largura, h)
+        cartao(h)
             .id(SharedString::from(format!("bus_{id}")))
             .on_hover(cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });

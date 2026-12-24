@@ -76,6 +76,31 @@ pub(crate) struct Desenho<'a, 'b> {
     pub cx: &'a mut Context<'b, Casca>,
 }
 
+/// O que uma linha de opção mostra: ícone, título e a explicação embaixo.
+pub(crate) struct Rotulo<'a> {
+    pub id: &'static str,
+    pub icone: &'static str,
+    pub titulo: &'a str,
+    pub sub: &'a str,
+}
+
+impl<'a> Rotulo<'a> {
+    pub fn novo(id: &'static str, icone: &'static str, titulo: &'a str, sub: &'a str) -> Self {
+        Self { id, icone, titulo, sub }
+    }
+}
+
+/// O nome de um ícone e o lado dele, em px.
+pub(crate) struct Icone<'a>(pub &'a str, pub f32);
+
+/// A grade de cartões de uma página: a largura que ela tem, quantos cabem por linha e a largura de cada um.
+#[derive(Clone, Copy)]
+pub(crate) struct Grade {
+    pub util: f32,
+    pub cols: usize,
+    pub w: f32,
+}
+
 impl V {
     pub(crate) fn h(c: Cor) -> Hsla {
         hsla(c)
@@ -228,12 +253,10 @@ impl Casca {
     // ------------------------------------------------------------------ peças reutilizáveis
 
     /// Botão redondo com ícone: camada de hover 8%, pressão 14% e escala 0,92 (molas `snappy`).
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn botao_icone(
         &mut self,
         id: &'static str,
-        nome: &str,
-        tamanho: f32,
+        Icone(nome, tamanho): Icone,
         ativo: bool,
         dica: &'static str,
         ds: &mut Desenho,
@@ -359,10 +382,6 @@ impl Casca {
     }
 
     /// Botão de texto. `primario`: fundo no acento.
-    #[allow(
-        clippy::too_many_arguments,
-        reason = "um botão do design system; os parâmetros são o próprio desenho"
-    )]
     pub(crate) fn botao(
         &mut self,
         id: &'static str,

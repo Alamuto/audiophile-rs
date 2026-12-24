@@ -62,10 +62,12 @@ impl Casca {
         }
         if cfg.saidas_extras.len() < MAX {
             linhas.push(self.linha_cfg(
-                "cfg_saida_mais",
-                "folder-plus",
-                tr!("Acrescentar uma saída"),
-                tr!("Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)"),
+                Rotulo::novo(
+                    "cfg_saida_mais",
+                    "folder-plus",
+                    tr!("Acrescentar uma saída"),
+                    tr!("Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)"),
+                ),
                 None,
                 Some(ee(AcaoEsteira::AdicionarSaida)),
                 ds,
@@ -97,8 +99,7 @@ impl Casca {
             .into_any_element();
         let trocar = self.botao_icone(
             ids!("pasta_saida", i),
-            "folder-open",
-            14.0,
+            Icone("folder-open", 14.0),
             false,
             tr!("Trocar a pasta"),
             ds,
@@ -106,8 +107,7 @@ impl Casca {
         );
         let tirar = self.botao_icone(
             ids!("tira_saida", i),
-            "trash-2",
-            14.0,
+            Icone("trash-2", 14.0),
             false,
             tr!("Tirar esta saída (os arquivos ficam)"),
             ds,
@@ -122,10 +122,12 @@ impl Casca {
             .child(tirar)
             .into_any_element();
         linhas.push(self.linha_cfg(
-            ids!("cfg_saida", i),
-            "folder",
-            &trf!("Saída {n}", n = i + 1),
-            &saida.pasta.display().to_string(),
+            Rotulo::novo(
+                ids!("cfg_saida", i),
+                "folder",
+                &trf!("Saída {n}", n = i + 1),
+                &saida.pasta.display().to_string(),
+            ),
             Some(controles),
             None,
             ds,
@@ -160,10 +162,12 @@ impl Casca {
             .child(seg_c)
             .into_any_element();
         linhas.push(self.linha_cfg(
-            ids!("cfg_saida_q", i),
-            "audio-lines",
-            tr!("Qualidade e capa"),
-            tr!("Capa original guarda a imagem inteira, bom para arquivar"),
+            Rotulo::novo(
+                ids!("cfg_saida_q", i),
+                "audio-lines",
+                tr!("Qualidade e capa"),
+                tr!("Capa original guarda a imagem inteira, bom para arquivar"),
+            ),
             Some(dois),
             None,
             ds,
@@ -171,27 +175,24 @@ impl Casca {
         let id = ids!("liga_saida", i);
         let sw = self.chave_liga(id, saida.ligada, true, v).into_any_element();
         linhas.push(self.linha_cfg(
-            id,
-            "inbox",
-            tr!("Receber os pedidos novos"),
-            tr!("Cada pedido que a esteira termina também vai para esta pasta"),
+            Rotulo::novo(
+                id,
+                "inbox",
+                tr!("Receber os pedidos novos"),
+                tr!("Cada pedido que a esteira termina também vai para esta pasta"),
+            ),
             Some(sw),
             Some(ee(AcaoEsteira::LigarSaida(i))),
             ds,
         ));
         let id = ids!("emdia_saida", i);
         let sw = self.chave_liga(id, saida.manter_em_dia, true, v).into_any_element();
-        linhas.push(self.linha_cfg(
-            id,
-            "refresh-cw",
-            tr!("Manter em dia"),
-            tr!(
+        linhas.push(self.linha_cfg(Rotulo::novo(id, "refresh-cw", tr!("Manter em dia"), tr!(
                 "O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão"
-            ),
+            )),
             Some(sw),
             Some(s(AcaoSaida::EmDia(i))),
-            ds,
-        ));
+            ds));
     }
 
     /// "1.240 de 1.300 · faltam 60", com a última conversão, o erro e os botões do momento.
@@ -346,10 +347,7 @@ impl Casca {
             }
         }
         self.linha_cfg(
-            ids!("cfg_saida_s", i),
-            icone,
-            &titulo,
-            &sub,
+            Rotulo::novo(ids!("cfg_saida_s", i), icone, &titulo, &sub),
             Some(botoes.into_any_element()),
             None,
             ds,

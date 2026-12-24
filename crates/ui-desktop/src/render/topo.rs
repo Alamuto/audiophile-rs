@@ -261,7 +261,6 @@ impl Casca {
             }))
     }
 
-    #[allow(clippy::too_many_arguments)]
     fn acao_topo(
         &mut self,
         id: &'static str,

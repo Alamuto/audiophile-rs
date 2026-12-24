@@ -137,6 +137,17 @@ impl Render for Visualizador {
     }
 }
 
+/// A forma da linha do tempo.
+#[derive(Clone, Default)]
+pub struct OndaProg {
+    pub picos: Option<Arc<Onda>>,
+    /// as barras nascendo do meio (0 a 1)
+    pub cresce: f32,
+    /// o mouse em cima (0 a 1): o botão cresce
+    pub hb: f32,
+    pub grossura: f32,
+}
+
 /// O que a casca diz à ilha do progresso: onde ficam a linha do tempo e o relógio, e o que pintar.
 /// A posição (`frac`, `texto`) muda 4 vezes por segundo tocando; quem atualiza é `Casca::drenar`,
 /// que acorda só esta ilha quando a posição só aparece na barra.
@@ -148,11 +159,7 @@ pub struct EstadoProg {
     pub rotulo: Option<Bounds<Pixels>>,
     pub frac: f32,
     pub texto: String,
-    pub picos: Option<Arc<Onda>>,
-    pub cresce: f32,
-    /// o mouse em cima (0 a 1): o botão cresce
-    pub hb: f32,
-    pub grossura: f32,
+    pub onda: OndaProg,
     pub feito: Hsla,
     pub botao: Hsla,
     pub texto_cor: Hsla,
@@ -168,8 +175,12 @@ impl EstadoProg {
             self.rotulo,
             self.frac.to_bits(),
             self.texto.clone(),
-            self.picos.as_ref().map(|p| Arc::as_ptr(p) as usize),
-            (self.cresce.to_bits(), self.hb.to_bits(), self.grossura.to_bits()),
+            self.onda.picos.as_ref().map(|p| Arc::as_ptr(p) as usize),
+            (
+                self.onda.cresce.to_bits(),
+                self.onda.hb.to_bits(),
+                self.onda.grossura.to_bits(),
+            ),
             (self.feito, self.botao, self.texto_cor, self.escuro),
         )
     }
@@ -209,14 +220,14 @@ impl Render for Progresso {
         let (bx, by) = rel(b.origin);
         let (larg, alt) = (f32::from(b.size.width), f32::from(b.size.height));
         let meio = f32::from(by) + alt / 2.0;
-        let com_picos = e.picos.is_some();
+        let com_picos = e.onda.picos.is_some();
         let mut raiz = raiz.child(
             canvas(move |b, _, _| origem.set(b.origin), |_, _, _, _| {})
                 .absolute()
                 .size_full(),
         );
-        if let Some(onda) = e.picos.clone() {
-            let (frac, cresce, feito) = (e.frac, e.cresce, e.feito);
+        if let Some(onda) = e.onda.picos.clone() {
+            let (frac, cresce, feito) = (e.frac, e.onda.cresce, e.feito);
             raiz = raiz.child(
                 canvas(
                     |_, _, _| {},
@@ -224,7 +235,7 @@ impl Render for Progresso {
                         let n = ((larg / 4.0) as usize).clamp(24, 200);
                         let p = onda.em(n);
                         let nada = Hsla { a: 0.0, ..feito };
-                        crate::telas::barra::visual::pintar_picos(b, &p, frac, cresce, -1.0, feito, nada, w);
+                        crate::telas::barra::visual::pintar_picos(b, &p, frac, cresce, feito, nada, w);
                     },
                 )
                 .absolute()
@@ -235,15 +246,15 @@ impl Render for Progresso {
                 div()
                     .absolute()
                     .left(bx)
-                    .top(px(meio - e.grossura / 2.0))
+                    .top(px(meio - e.onda.grossura / 2.0))
                     .w(px(larg * e.frac))
-                    .h(px(e.grossura))
+                    .h(px(e.onda.grossura))
                     .rounded_full()
                     .bg(e.feito),
             );
         }
-        if e.hb > 0.01 {
-            let hb = e.hb;
+        if e.onda.hb > 0.01 {
+            let hb = e.onda.hb;
             let (w, h, ml) = if com_picos {
                 (3.0 * hb, 18.0 * hb, -1.5 * hb)
             } else {

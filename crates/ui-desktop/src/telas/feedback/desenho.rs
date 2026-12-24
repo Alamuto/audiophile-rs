@@ -154,10 +154,12 @@ impl Casca {
             let sw = self.chave_liga("fb_musicas", m, true, v).into_any_element();
             caixas = caixas.child(
                 self.linha_cfg(
-                    "fb_musicas",
-                    "list-music",
-                    tr!("Deixar os nomes das músicas"),
-                    tr!("Só neste relato, quando o problema é com uma faixa ou um álbum específico"),
+                    Rotulo::novo(
+                        "fb_musicas",
+                        "list-music",
+                        tr!("Deixar os nomes das músicas"),
+                        tr!("Só neste relato, quando o problema é com uma faixa ou um álbum específico"),
+                    ),
                     Some(sw),
                     Some(f(AcaoFeedback::Musicas)),
                     ds,
@@ -400,10 +402,12 @@ impl Casca {
         let inst = self.feedback.estado.instalacao.clone();
         let codigo = self
             .linha_cfg(
-                "fb_codigo_l",
-                "hash",
-                &trf!("Código desta instalação: {c}", c = inst),
-                tr!("Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem"),
+                Rotulo::novo(
+                    "fb_codigo_l",
+                    "hash",
+                    &trf!("Código desta instalação: {c}", c = inst),
+                    tr!("Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem"),
+                ),
                 Some(trocar.into_any_element()),
                 None,
                 ds,
@@ -418,10 +422,12 @@ impl Casca {
         let liga = self.motor.config().feedback.dados_anonimos;
         let sw = self.chave_liga(id, liga, true, v).into_any_element();
         self.linha_cfg(
-            id,
-            "send",
-            tr!("Enviar dados anônimos"),
-            tr!("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."),
+            Rotulo::novo(
+                id,
+                "send",
+                tr!("Enviar dados anônimos"),
+                tr!("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."),
+            ),
             Some(sw),
             Some(f(AcaoFeedback::Dados)),
             ds,

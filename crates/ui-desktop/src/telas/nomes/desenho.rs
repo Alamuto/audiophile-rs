@@ -177,10 +177,7 @@ impl Casca {
             a(AcaoNomes::Abrir),
         );
         self.linha_cfg(
-            "cfg_nomes_l",
-            "folder",
-            tr!("Pastas e nomes"),
-            &sub,
+            Rotulo::novo("cfg_nomes_l", "folder", tr!("Pastas e nomes"), &sub),
             Some(mudar.into_any_element()),
             None,
             ds,
@@ -221,6 +218,11 @@ impl Casca {
         } else {
             None
         };
-        self.linha_cfg("cfg_capas_l", "image", tr!("Capas guardadas"), &sub, controle, None, ds)
+        self.linha_cfg(
+            Rotulo::novo("cfg_capas_l", "image", tr!("Capas guardadas"), &sub),
+            controle,
+            None,
+            ds,
+        )
     }
 }

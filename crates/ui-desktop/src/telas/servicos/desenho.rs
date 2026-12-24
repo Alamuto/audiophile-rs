@@ -91,17 +91,8 @@ impl Casca {
     }
 
     /// Linha de uma opção liga/desliga: título, explicação e o interruptor. A linha toda é clicável.
-    #[allow(clippy::too_many_arguments)]
-    fn linha_opcao(
-        &mut self,
-        id: &'static str,
-        icone: &'static str,
-        titulo: &str,
-        sub: String,
-        o: Opcao,
-        habilitado: bool,
-        ds: &mut Desenho,
-    ) -> Stateful<Div> {
+    fn linha_opcao(&mut self, r: Rotulo, o: Opcao, habilitado: bool, ds: &mut Desenho) -> Stateful<Div> {
+        let Rotulo { id, icone, titulo, sub } = r;
         let v = ds.v;
         let ligado = o.ler(&self.motor.config());
         let chave = format!("h_{id}");
@@ -143,7 +134,11 @@ impl Casca {
                             .child(titulo.to_owned()),
                     )
                     .when(!sub.is_empty(), |d| {
-                        d.child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(sub))
+                        d.child(
+                            tipo(div(), t().tipo.caption)
+                                .text_color(v.fraco())
+                                .child(sub.to_owned()),
+                        )
                     }),
             )
             .child(sw)
@@ -160,17 +155,19 @@ impl Casca {
     }
 
     /// Linha de uma conta: ícone, nome, estado (com bolinha colorida) e o botão.
-    #[allow(clippy::too_many_arguments)]
     fn linha_conta(
         &mut self,
-        id: &'static str,
-        icone: &'static str,
-        nome: &str,
-        estado: String,
+        r: Rotulo,
         tom: Tom,
         botao: (&'static str, &str, Estilo, Acao),
         ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let Rotulo {
+            id,
+            icone,
+            titulo: nome,
+            sub: estado,
+        } = r;
         let v = ds.v;
         let cor_tom = match tom {
             Tom::Ok => t().tom_ok,
@@ -225,7 +222,7 @@ impl Casca {
                                     } else {
                                         v.fraco()
                                     })
-                                    .child(estado),
+                                    .child(estado.to_owned()),
                             ),
                     ),
             )
@@ -276,7 +273,12 @@ impl Casca {
                 s(AcaoServico::Conectar("lastfm")),
             )
         };
-        let lfm = self.linha_conta("conta_lfm", "radio", tr!("Last.fm"), lfm_estado, lfm_tom, lfm_botao, ds);
+        let lfm = self.linha_conta(
+            Rotulo::novo("conta_lfm", "radio", tr!("Last.fm"), &lfm_estado),
+            lfm_tom,
+            lfm_botao,
+            ds,
+        );
 
         // ListenBrainz
         let lb_conectado = c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty();
@@ -316,10 +318,7 @@ impl Casca {
             )
         };
         let lb = self.linha_conta(
-            "conta_lb",
-            "headphones",
-            tr!("ListenBrainz"),
-            lb_estado,
+            Rotulo::novo("conta_lb", "headphones", tr!("ListenBrainz"), &lb_estado),
             lb_tom,
             lb_botao,
             ds,
@@ -353,10 +352,7 @@ impl Casca {
             )
         };
         let dc = self.linha_conta(
-            "conta_dc",
-            "message-circle",
-            tr!("Discord"),
-            dc_estado,
+            Rotulo::novo("conta_dc", "message-circle", tr!("Discord"), &dc_estado),
             dc_tom,
             dc_botao,
             ds,
@@ -384,47 +380,48 @@ impl Casca {
             tr!("Wikipédia e Wikimedia Commons, pelo MusicBrainz").into()
         };
         let o_letras = self.linha_opcao(
-            "op_letras",
-            "text-quote",
-            tr!("Letras que faltam"),
-            letras_sub,
+            Rotulo::novo("op_letras", "text-quote", tr!("Letras que faltam"), &letras_sub),
             Opcao::Letras,
             true,
             ds,
         );
         let o_art = self.linha_opcao(
-            "op_art",
-            "image",
-            tr!("Fotos e resumos dos artistas"),
-            artistas_sub,
+            Rotulo::novo("op_art", "image", tr!("Fotos e resumos dos artistas"), &artistas_sub),
             Opcao::Artistas,
             true,
             ds,
         );
         let o_pop = self.linha_opcao(
-            "op_pop",
-            "flame",
-            tr!("Mais tocadas dos artistas"),
-            tr!("ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você")
-                .into(),
+            Rotulo::novo(
+                "op_pop",
+                "flame",
+                tr!("Mais tocadas dos artistas"),
+                tr!(
+                    "ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você"
+                ),
+            ),
             Opcao::MaisTocadas,
             true,
             ds,
         );
         let o_mb = self.linha_opcao(
-            "op_mb",
-            "database",
-            tr!("Dados dos álbuns"),
-            tr!("MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)").into(),
+            Rotulo::novo(
+                "op_mb",
+                "database",
+                tr!("Dados dos álbuns"),
+                tr!("MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)"),
+            ),
             Opcao::MusicBrainz,
             true,
             ds,
         );
         let o_capas = self.linha_opcao(
-            "op_capas",
-            "disc-3",
-            tr!("Capas que faltam"),
-            tr!("Cover Art Archive · quando as músicas não trazem a capa certa").into(),
+            Rotulo::novo(
+                "op_capas",
+                "disc-3",
+                tr!("Capas que faltam"),
+                tr!("Cover Art Archive · quando as músicas não trazem a capa certa"),
+            ),
             Opcao::Capas,
             true,
             ds,
@@ -450,64 +447,68 @@ impl Casca {
             )
         };
         let o_midia = self.linha_opcao(
-            "op_midia",
-            "audio-lines",
-            tr!("Controles de mídia do Windows"),
-            tr!("Teclas de mídia, painel de volume e tela de bloqueio").into(),
+            Rotulo::novo(
+                "op_midia",
+                "audio-lines",
+                tr!("Controles de mídia do Windows"),
+                tr!("Teclas de mídia, painel de volume e tela de bloqueio"),
+            ),
             Opcao::Midia,
             true,
             ds,
         );
         let o_icone = self.linha_opcao(
-            "op_icone",
-            "app-window",
-            tr!("Ícone na área de notificação"),
-            tr!("Clique mostra ou esconde; botão direito, os controles").into(),
+            Rotulo::novo(
+                "op_icone",
+                "app-window",
+                tr!("Ícone na área de notificação"),
+                tr!("Clique mostra ou esconde; botão direito, os controles"),
+            ),
             Opcao::Icone,
             true,
             ds,
         );
         let o_min = self.linha_opcao(
-            "op_min",
-            "minimize-2",
-            tr!("Minimizar para a área de notificação"),
-            String::new(),
+            Rotulo::novo("op_min", "minimize-2", tr!("Minimizar para a área de notificação"), ""),
             Opcao::Minimizar,
             icone,
             ds,
         );
         let o_fechar = self.linha_opcao(
-            "op_fechar",
-            "x",
-            tr!("Fechar para a área de notificação"),
-            tr!("A música continua; “Sair” no ícone encerra").into(),
+            Rotulo::novo(
+                "op_fechar",
+                "x",
+                tr!("Fechar para a área de notificação"),
+                tr!("A música continua; “Sair” no ícone encerra"),
+            ),
             Opcao::Fechar,
             icone,
             ds,
         );
         let o_inv = self.linha_opcao(
-            "op_inv",
-            "contrast",
-            tr!("Ícone escuro"),
-            tr!("Para barras de tarefas claras").into(),
+            Rotulo::novo(
+                "op_inv",
+                "contrast",
+                tr!("Ícone escuro"),
+                tr!("Para barras de tarefas claras"),
+            ),
             Opcao::Inverter,
             icone,
             ds,
         );
         let o_capa = self.linha_opcao(
-            "op_capa_icone",
-            "disc-3",
-            tr!("Capa no ícone da barra de tarefas"),
-            tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela").into(),
+            Rotulo::novo(
+                "op_capa_icone",
+                "disc-3",
+                tr!("Capa no ícone da barra de tarefas"),
+                tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela"),
+            ),
             Opcao::CapaNoIcone,
             true,
             ds,
         );
         let o_at = self.linha_opcao(
-            "op_at",
-            "keyboard",
-            tr!("Atalhos globais"),
-            atalhos_sub,
+            Rotulo::novo("op_at", "keyboard", tr!("Atalhos globais"), &atalhos_sub),
             Opcao::Atalhos,
             true,
             ds,

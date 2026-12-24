@@ -423,8 +423,7 @@ impl Casca {
             .child(titulo)
             .child(self.botao_icone(
                 "lat_nova",
-                "list-plus",
-                16.0,
+                Icone("list-plus", 16.0),
                 false,
                 tr!("Nova playlist"),
                 ds,
@@ -435,8 +434,7 @@ impl Casca {
             ))
             .child(self.botao_icone(
                 "lat_cheia",
-                "maximize-2",
-                16.0,
+                Icone("maximize-2", 16.0),
                 self.tela.e_biblioteca(),
                 tr!("Abrir a Biblioteca em tela cheia"),
                 ds,

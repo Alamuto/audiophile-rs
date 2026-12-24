@@ -345,7 +345,6 @@ impl Casca {
     }
 
     /// Botão de linha (id dinâmico): secundário, primário ou perigo.
-    #[allow(clippy::too_many_arguments)]
     fn botao_ap(
         &mut self,
         id: String,

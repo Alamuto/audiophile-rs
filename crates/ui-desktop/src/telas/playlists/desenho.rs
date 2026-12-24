@@ -116,10 +116,6 @@ impl Casca {
 
     /// Cinco estrelas. Passar o mouse mostra a nota que um clique dá; clicar na nota atual apaga.
     /// `vazias`: opacidade das estrelas apagadas (na tabela só aparecem com o mouse na linha).
-    #[allow(
-        clippy::too_many_arguments,
-        reason = "uma peça do design system; os parâmetros são o desenho"
-    )]
     pub(crate) fn estrelas_el(
         &mut self,
         id: SharedString,
@@ -1059,8 +1055,7 @@ impl Casca {
             .when(estreita, |d| {
                 d.child(self.botao_icone(
                     "pl_voltar",
-                    "arrow-left",
-                    18.0,
+                    Icone("arrow-left", 18.0),
                     false,
                     tr!("Ver as playlists"),
                     ds,
@@ -1081,8 +1076,7 @@ impl Casca {
             if regras.as_ref().is_some_and(|r| r.ordem == Ordem::Aleatoria) {
                 botoes = botoes.child(self.botao_icone(
                     "pl_sortear",
-                    "shuffle",
-                    16.0,
+                    Icone("shuffle", 16.0),
                     false,
                     tr!("Sortear outra ordem"),
                     ds,
@@ -2474,8 +2468,7 @@ impl Casca {
         let desc = regras.decrescente;
         let direcao = self.botao_icone(
             "rg_direcao",
-            if desc { "arrow-down" } else { "arrow-up" },
-            16.0,
+            Icone(if desc { "arrow-down" } else { "arrow-up" }, 16.0),
             false,
             if desc { tr!("Decrescente") } else { tr!("Crescente") },
             ds,
