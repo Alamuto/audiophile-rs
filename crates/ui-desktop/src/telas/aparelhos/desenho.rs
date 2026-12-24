@@ -6,11 +6,11 @@ use sync::aparelhos::{Aparelho, EstadoAparelho, nome_permissao};
 
 use crate::listas::{AcaoLista, Dialogo};
 use crate::render::playlists::Estilo;
-use crate::render::slsk::{AMBAR, VERDE};
 use crate::render::*;
-use crate::slsk_ui::plural;
-use crate::social_ui::ha_quanto;
 use crate::telas::aparelhos::{AcaoAparelhos, gb, resumo};
+use crate::telas::slsk::desenho::{AMBAR, VERDE};
+use crate::telas::slsk::plural;
+use crate::telas::social::ha_quanto;
 
 fn a(x: AcaoAparelhos) -> Acao {
     Acao::Aparelhos(x)

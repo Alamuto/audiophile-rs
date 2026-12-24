@@ -9,10 +9,10 @@ use engine::soulseek::cliente::busca::Resultado;
 use engine::soulseek::cliente::transferencia::{EstadoTransf, IdTransf};
 use gpui_kit::{ElementId, uniform_list};
 
-use super::playlists::Estilo;
-use super::*;
 use crate::listas::{AcaoLista, ItemSuspenso};
-use crate::slsk_ui::{
+use crate::render::playlists::Estilo;
+use crate::render::*;
+use crate::telas::slsk::{
     Aba, AcaoSlsk, LinhaRes, ListaUsuario, ModoBusca, Tom, bytes, plural, sem_perda, texto_conexao, texto_estado,
     velocidade,
 };
@@ -268,7 +268,11 @@ impl Casca {
                         cx.notify();
                     }))
                     .on_click(cx.listener(|me, _, w, cx| {
-                        me.executar(&s(AcaoSlsk::Cfg(crate::slsk_cfg::AcaoCfg::AlternarAusente)), w, cx)
+                        me.executar(
+                            &s(AcaoSlsk::Cfg(crate::telas::slsk::cfg::AcaoCfg::AlternarAusente)),
+                            w,
+                            cx,
+                        )
                     }))
             });
         let conectado = sl.conectado();
@@ -899,13 +903,13 @@ impl Casca {
                 ),
                 (a, Some(n)) => trf!(
                     "Guardado {a0} · {a1} na última busca",
-                    a0 = crate::social_ui::ha_quanto(a),
+                    a0 = crate::telas::social::ha_quanto(a),
                     a1 = plural(n, tr!("resultado"), tr!("resultados"))
                 ),
                 (0, None) => tr!("Ainda não buscado nesta sessão").to_owned(),
                 (a, None) => trf!(
                     "Guardado {a0} · ainda não buscado nesta sessão",
-                    a0 = crate::social_ui::ha_quanto(a)
+                    a0 = crate::telas::social::ha_quanto(a)
                 ),
             };
             let chave = format!("h_slsk_wish{i}");
@@ -1321,7 +1325,7 @@ impl Casca {
         let c = self.motor.config();
         let c = &c.soulseek.busca;
         let padrao = c.filtros_ligados && c.filtros_padrao == f && f.ativos() > 0;
-        use crate::slsk_ui::CampoFiltro as C;
+        use crate::telas::slsk::CampoFiltro as C;
         let campos = self.slsk.campos_filtro.clone();
         let celula = |campo: C, v: &V| {
             let e = campos.iter().find(|(c, _)| *c == campo).map(|(_, e)| e.clone());
@@ -2559,7 +2563,7 @@ impl Casca {
             false,
             v,
             cx,
-            Acao::Social(crate::social_ui::AcaoSocial::ConversarCom(nome.clone())),
+            Acao::Social(crate::telas::social::AcaoSocial::ConversarCom(nome.clone())),
         );
         let amizade = (!amigo).then(|| {
             self.mini_botao(
@@ -2569,10 +2573,10 @@ impl Casca {
                 false,
                 v,
                 cx,
-                Acao::Social(crate::social_ui::AcaoSocial::AdicionarAmigoNome(nome.clone())),
+                Acao::Social(crate::telas::social::AcaoSocial::AdicionarAmigoNome(nome.clone())),
             )
         });
-        use crate::slsk_cfg::AcaoCfg;
+        use crate::telas::slsk::cfg::AcaoCfg;
         let ignorar = self.mini_botao(
             ("slsk_perfil_ign", sel),
             "eye-off",
@@ -3149,7 +3153,7 @@ impl Casca {
 
     /// Por que a busca volta vazia: cada peça da rede, se está boa, e o que fazer quando não está.
     pub(crate) fn dialogo_rede_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        use crate::slsk_ui::TesteBusca;
+        use crate::telas::slsk::TesteBusca;
         let conectado = self.slsk.conectado();
         let (texto, tom_conta) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
         let mut linhas: Vec<(Tom, &str, String)> = vec![(tom_conta, tr!("Conta"), texto)];
@@ -3323,8 +3327,8 @@ fn cor_status(st: u32, v: &V) -> Hsla {
 
 // ---------------------------------------------------------------------- configurações
 
-use super::config::{Bloco, Linha};
-use crate::slsk_ui::{LIMITES, VAGAS};
+use crate::render::config::{Bloco, Linha};
+use crate::telas::slsk::{LIMITES, VAGAS};
 
 impl Casca {
     /// Linha liga/desliga do Soulseek (a configuração vai para o arquivo e para o cliente).
@@ -3516,7 +3520,11 @@ impl Casca {
                 ("shield-check", tr!("Confiáveis")),
             ];
             let acoes = (0..3u8)
-                .map(|para| s(AcaoSlsk::Cfg(crate::slsk_cfg::AcaoCfg::NivelPasta(nivel, i, para))))
+                .map(|para| {
+                    s(AcaoSlsk::Cfg(crate::telas::slsk::cfg::AcaoCfg::NivelPasta(
+                        nivel, i, para,
+                    )))
+                })
                 .collect();
             let id_seg: &'static str = [
                 "cfg_slsk_nivel0",

@@ -198,7 +198,7 @@ impl Casca {
                 }
                 self.lembrar_busca(&q);
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
-                self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(q), window, cx);
+                self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(q), window, cx);
             }
             AcaoBusca::Recente(q) => {
                 self.lembrar_busca(q);

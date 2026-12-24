@@ -7,9 +7,9 @@ use engine::guia::{Fatos, Passo, Situacao};
 
 use crate::listas::AcaoLista;
 use crate::render::playlists::{Estilo, l};
-use crate::render::slsk::AMBAR;
 use crate::render::*;
 use crate::telas::guia::{AcaoGuia, BotaoGuia, Destino, TomGuia, Topico, equivalencias};
+use crate::telas::slsk::desenho::AMBAR;
 
 /// Largura da coluna.
 const LARGURA: f32 = 720.0;

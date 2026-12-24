@@ -14,8 +14,8 @@ use gpui_kit::{Context, PathPromptOptions, ScrollHandle, Window};
 
 use crate::app::{Acao, Casca, Tela};
 use crate::listas::Dialogo;
-use crate::slsk_ui::plural;
 use crate::sons::Som;
+use crate::telas::slsk::plural;
 
 /// De quanto em quanto tempo a tela olha a pasta Downloads (só enquanto está aberta).
 const OLHAR: Duration = Duration::from_millis(1500);

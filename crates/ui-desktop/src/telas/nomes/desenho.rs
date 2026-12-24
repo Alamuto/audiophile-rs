@@ -199,7 +199,7 @@ impl Casca {
     /// Configurações › Avançado.
     pub(crate) fn linha_capas_guardadas(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
         self.medir_capas(cx);
-        let b = crate::slsk_ui::bytes;
+        let b = crate::telas::slsk::bytes;
         let (sub, sobra) = match self.nomes_ui.capas {
             None => (tr!("Medindo…").to_owned(), 0),
             Some((tudo, 0)) => (trf!("{a0} · nada sobrando", a0 = b(tudo)), 0),

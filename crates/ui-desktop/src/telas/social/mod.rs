@@ -4,6 +4,8 @@
 //! As conversas guardam no máximo [`MAX_MENSAGENS`] mensagens na memória; o resto fica no histórico
 //! em arquivo, que o cliente lê ao abrir.
 
+pub(crate) mod desenho;
+
 use std::collections::{HashMap, VecDeque};
 use std::time::Instant;
 
@@ -15,8 +17,8 @@ use gpui_kit::component::input::InputState;
 use gpui_kit::{AppContext, Context, Entity, ScrollHandle, Window};
 
 use crate::app::{Casca, Tela};
-use crate::slsk_ui::Aba;
 use crate::sons::Som;
+use crate::telas::slsk::Aba;
 
 /// Mensagens guardadas por conversa (o histórico inteiro fica no arquivo).
 pub const MAX_MENSAGENS: usize = 500;
@@ -760,7 +762,7 @@ impl Casca {
             self.tocar_som(Som::Atencao);
             return None;
         };
-        let s = crate::slsk_cfg::np_de(&self.motor.config().soulseek.tocando_agora.formato, f);
+        let s = crate::telas::slsk::cfg::np_de(&self.motor.config().soulseek.tocando_agora.formato, f);
         if s.is_empty() {
             self.recusar(tr!("O modelo do /np ficou vazio para esta faixa"));
             return None;
@@ -797,7 +799,7 @@ impl Casca {
             }
             Some(("desejo", termo)) => {
                 self.ir(Tela::Soulseek);
-                self.executar_slsk(&crate::slsk_ui::AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                self.executar_slsk(&crate::telas::slsk::AcaoSlsk::Aba(Aba::Buscar), window, cx);
                 if let Some(i) = self.slsk.buscas.iter().position(|b| b.termo == termo) {
                     self.slsk.busca_sel = i;
                     self.slsk.ver_desejos = false;
@@ -806,7 +808,7 @@ impl Casca {
             _ => {
                 let aba = if alvo == "envios" { Aba::Envios } else { Aba::Downloads };
                 self.ir(Tela::Soulseek);
-                self.executar_slsk(&crate::slsk_ui::AcaoSlsk::Aba(aba), window, cx);
+                self.executar_slsk(&crate::telas::slsk::AcaoSlsk::Aba(aba), window, cx);
             }
         }
     }

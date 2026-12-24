@@ -4,8 +4,8 @@
 use core_pipeline::espectrograma::Espectrograma;
 
 use crate::render::*;
-use crate::slsk_ui::Laudinho;
 use crate::telas::plugins::desenho::etiqueta;
+use crate::telas::slsk::Laudinho;
 use crate::telas::verificador::{AcaoVerificador, Filtro, Item, Modo};
 use engine::conferencia::Registro;
 use gpui_kit::uniform_list;
@@ -178,7 +178,7 @@ impl Casca {
             )
         } else if let Some(an) = anda {
             if let Some(f) = an.falta().filter(|_| !an.sozinha) {
-                conta = format!("{conta} · {}", crate::slsk_ui::restante(f.as_secs()));
+                conta = format!("{conta} · {}", crate::telas::slsk::restante(f.as_secs()));
             }
             (tr!("Conferindo…").to_owned(), conta)
         } else if r.conferidas == 0 {

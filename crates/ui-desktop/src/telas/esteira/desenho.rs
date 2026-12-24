@@ -7,11 +7,11 @@ use core_pipeline::esteira::{espera_soulseek, vem_direto};
 use core_pipeline::pedidos::Pedido;
 use serde_json::Value;
 
-use crate::render::slsk::{AMBAR, VERDE, VERMELHO, cor_tom};
 use crate::render::*;
-use crate::slsk_ui::{Tom, bytes, plural, velocidade};
-use crate::social_ui::ha_quanto;
 use crate::telas::esteira::{AcaoEsteira, Filtro, candidatos, pronto, revisoes};
+use crate::telas::slsk::desenho::{AMBAR, VERDE, VERMELHO, cor_tom};
+use crate::telas::slsk::{Tom, bytes, plural, velocidade};
+use crate::telas::social::ha_quanto;
 
 fn e(a: AcaoEsteira) -> Acao {
     Acao::Esteira(a)

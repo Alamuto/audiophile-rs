@@ -14,7 +14,7 @@ use sync::aparelhos::{Aparelho, EstadoAparelho};
 use sync::selecao::Selecao;
 
 use crate::app::{Acao, Casca, Tela};
-use crate::slsk_ui::plural;
+use crate::telas::slsk::plural;
 
 /// De quanto em quanto a tela relê com ela aberta (visto por último, conectados, andamento).
 const RELER: Duration = Duration::from_secs(5);
@@ -113,7 +113,7 @@ pub fn ordem(e: EstadoAparelho) -> u8 {
 
 /// "Tudo", "2 artistas, 1 playlist e as 50 músicas mais ouvidas", com o limite.
 pub fn resumo(s: &Selecao) -> String {
-    use crate::slsk_ui::plural;
+    use crate::telas::slsk::plural;
     let mut partes = Vec::new();
     if s.tudo {
         partes.push(tr!("Tudo o que a Esteira preparou").to_owned());

@@ -1514,7 +1514,7 @@ impl Casca {
                     self.avisar(
                         trf!(
                             "{a0} repetidas saíram; ficou a mais antiga de cada",
-                            a0 = crate::slsk_ui::plural(n, tr!("playlist"), tr!("playlists"))
+                            a0 = crate::telas::slsk::plural(n, tr!("playlist"), tr!("playlists"))
                         ),
                         false,
                     );

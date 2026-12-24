@@ -19,7 +19,7 @@ use i18n::{tr, trf};
 use crate::app::{Acao, Casca, Tela};
 use crate::cor::{Cor, misturar};
 use crate::mola::Mola;
-use crate::slsk_ui::plural;
+use crate::telas::slsk::plural;
 
 /// Colunas da imagem: o bastante para a janela larga, sem pesar.
 const COLUNAS: usize = 1100;

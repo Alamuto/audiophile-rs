@@ -43,9 +43,6 @@ pub(crate) mod playlists;
 pub(crate) mod topo;
 pub use inicio::Prateleiras;
 pub(crate) mod servicos;
-pub(crate) mod slsk;
-pub(crate) mod slsk_cfg;
-pub(crate) mod social;
 pub(crate) mod tocando;
 pub(crate) mod visual;
 
@@ -2460,7 +2457,7 @@ impl Render for Casca {
                     return;
                 }
                 if ctrl && k.key == "f" && me.tela == Tela::Soulseek {
-                    let alvo = if me.slsk.aba == crate::slsk_ui::Aba::Buscar && me.slsk.buscas.is_empty() {
+                    let alvo = if me.slsk.aba == crate::telas::slsk::Aba::Buscar && me.slsk.buscas.is_empty() {
                         me.slsk.campo_busca.clone()
                     } else {
                         me.slsk.filtro.clone()

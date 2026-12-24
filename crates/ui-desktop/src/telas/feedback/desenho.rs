@@ -6,10 +6,10 @@ use gpui_kit::component::input::Textarea;
 
 use crate::listas::AcaoLista;
 use crate::render::playlists::Estilo;
-use crate::render::slsk::{AMBAR, VERDE};
 use crate::render::*;
-use crate::social_ui::ha_quanto;
 use crate::telas::feedback::{AcaoFeedback, PERGUNTAS};
+use crate::telas::slsk::desenho::{AMBAR, VERDE};
+use crate::telas::social::ha_quanto;
 
 fn f(a: AcaoFeedback) -> Acao {
     Acao::Feedback(a)

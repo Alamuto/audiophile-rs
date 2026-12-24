@@ -355,8 +355,8 @@ pub enum Acao {
     Servico(crate::servicos_ui::AcaoServico),
     Config(crate::config_ui::AcaoConfig),
     // R3.6
-    Slsk(crate::slsk_ui::AcaoSlsk),
-    Social(crate::social_ui::AcaoSocial),
+    Slsk(crate::telas::slsk::AcaoSlsk),
+    Social(crate::telas::social::AcaoSocial),
     // R4.8
     Esteira(crate::telas::esteira::AcaoEsteira),
     Aparelhos(crate::telas::aparelhos::AcaoAparelhos),
@@ -871,8 +871,8 @@ pub struct Casca {
     /// O pedido de administrador para ligar o IPv6 está aberto.
     pub ipv6_ligando: bool,
     // R3.6: Soulseek
-    pub slsk: crate::slsk_ui::Slsk,
-    pub social: crate::social_ui::Social,
+    pub slsk: crate::telas::slsk::Slsk,
+    pub social: crate::telas::social::Social,
     pub esteira: crate::telas::esteira::EsteiraUi,
     pub aparelhos: crate::telas::aparelhos::AparelhosUi,
 }
@@ -1016,8 +1016,8 @@ impl Casca {
         }
         crate::config_ui::aplicar_audio(&player, &cfg.audio);
         let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar")));
-        let slsk = crate::slsk_ui::Slsk::novo(window, cx);
-        let social = crate::social_ui::Social::novo(window, cx);
+        let slsk = crate::telas::slsk::Slsk::novo(window, cx);
+        let social = crate::telas::social::Social::novo(window, cx);
         let procurar = crate::telas::procurar::ProcurarUi::novo(window, cx);
         let esteira = crate::telas::esteira::EsteiraUi::novo();
         let guia = crate::telas::guia::GuiaUi::novo(&motor);

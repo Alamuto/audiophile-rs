@@ -16,8 +16,8 @@ use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca, Tela};
 use crate::listas::Dialogo;
-use crate::slsk_ui::{bytes, plural};
 use crate::sons::Som;
+use crate::telas::slsk::{bytes, plural};
 
 /// Abaixo disto o app avisa.
 const POUCO_ESPACO: u64 = 2 * 1024 * 1024 * 1024;

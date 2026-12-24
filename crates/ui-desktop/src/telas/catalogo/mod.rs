@@ -14,7 +14,7 @@ use gpui_kit::Context;
 use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca};
-use crate::slsk_ui::plural;
+use crate::telas::slsk::plural;
 
 /// Quanto esperar a pessoa parar de digitar.
 const PAUSA: Duration = Duration::from_millis(600);

@@ -9,7 +9,7 @@ use gpui_kit::{Context, Window};
 use i18n::{tr, trf};
 
 use crate::app::{Casca, Tela};
-use crate::slsk_ui::{Laudinho, plural};
+use crate::telas::slsk::{Laudinho, plural};
 
 fn consulta_de(p: &Path) -> String {
     let f = core_pipeline::esteira::faixa_do_arquivo(p);
@@ -102,7 +102,7 @@ impl Casca {
     /// Abre a busca do Soulseek com o artista e o título do arquivo, para escolher a fonte à mão.
     pub fn buscar_arquivo_no_slsk(&mut self, p: &Path, window: &mut Window, cx: &mut Context<Self>) {
         self.ir(Tela::Soulseek);
-        self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta_de(p)), window, cx);
+        self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta_de(p)), window, cx);
     }
 
     /// Copia os que a lista mostra (veredito, motivo e caminho, um por linha).

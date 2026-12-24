@@ -76,7 +76,7 @@ impl Casca {
                     .child(ico("hard-drive", 16.0, crate::acesso_ui::tom(t().tom_aviso)))
                     .child(tipo(div(), t().tipo.callout).flex_1().child(trf!(
                         "Só restam {a0} no disco dos downloads",
-                        a0 = crate::slsk_ui::bytes(n)
+                        a0 = crate::telas::slsk::bytes(n)
                     ))),
             );
         }

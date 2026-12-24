@@ -16,8 +16,8 @@ use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca};
 use crate::listas::{Dialogo, ItemSuspenso};
-use crate::slsk_ui::plural;
 use crate::sons::Som;
+use crate::telas::slsk::plural;
 
 /// Capa maior que isto não entra: pesaria em todas as faixas do álbum.
 const CAPA_MAX: usize = 20 * 1024 * 1024;

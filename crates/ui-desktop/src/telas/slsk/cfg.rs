@@ -441,7 +441,7 @@ impl Casca {
             self.slsk.campos_cfg.push((t, e));
             self.slsk.assinaturas.push(sub);
         }
-        for c in crate::slsk_ui::CampoFiltro::TODOS {
+        for c in crate::telas::slsk::CampoFiltro::TODOS {
             let e = cx.new(|cx| InputState::new(window, cx).placeholder(c.dica()));
             let sub = cx.subscribe_in(&e, window, move |me: &mut Self, ent, ev: &InputEvent, _, cx| {
                 if let InputEvent::Change = ev {
@@ -469,7 +469,7 @@ impl Casca {
         let sub = cx.subscribe_in(&e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
             if let InputEvent::PressEnter { .. } = ev {
                 me.executar(
-                    &crate::app::Acao::Slsk(crate::slsk_ui::AcaoSlsk::AdicionarDesejo),
+                    &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::AdicionarDesejo),
                     w,
                     cx,
                 );

@@ -809,7 +809,7 @@ impl Casca {
             }
             if qual == "comunidade_nota" {
                 self.executar(
-                    &Acao::Social(crate::social_ui::AcaoSocial::EditarNota("vinil_e_cafe".into())),
+                    &Acao::Social(crate::telas::social::AcaoSocial::EditarNota("vinil_e_cafe".into())),
                     window,
                     cx,
                 );
@@ -857,11 +857,11 @@ impl Casca {
                 "soulseek_conta" => self.ir(Tela::Soulseek),
                 "soulseek_criar" => {
                     self.ir(Tela::Soulseek);
-                    self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::CriarConta), window, cx);
+                    self.executar(&Acao::Slsk(crate::telas::slsk::AcaoSlsk::CriarConta), window, cx);
                 }
                 "soulseek_rede" => {
                     self.slsk_demo("soulseek");
-                    self.slsk.teste = crate::slsk_ui::TesteBusca::Vazia(0);
+                    self.slsk.teste = crate::telas::slsk::TesteBusca::Vazia(0);
                     self.abrir_rede_slsk();
                     self.slsk.outro_programa = Some("Nicotine+");
                 }
@@ -869,14 +869,14 @@ impl Casca {
                 "soulseek_parado" => {
                     self.slsk_demo("soulseek");
                     self.slsk.buscas_paradas = true;
-                    self.slsk.teste = crate::slsk_ui::TesteBusca::Respondeu(0);
+                    self.slsk.teste = crate::telas::slsk::TesteBusca::Respondeu(0);
                     self.slsk.teste_em = std::time::Instant::now().checked_sub(std::time::Duration::from_secs(7200));
                     self.slsk.porta = Some(Err("UPnP".into()));
                     self.abrir_rede_slsk();
                 }
                 "soulseek_entrar" => {
                     self.ir(Tela::Soulseek);
-                    self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::Entrar), window, cx);
+                    self.executar(&Acao::Slsk(crate::telas::slsk::AcaoSlsk::Entrar), window, cx);
                 }
                 _ => {
                     self.slsk_demo(qual);
@@ -888,7 +888,7 @@ impl Casca {
                             b.filtros.tamanho = ">20m".into();
                             b.filtros.tipo = "flac".into();
                         }
-                        self.executar(&Acao::Slsk(crate::slsk_ui::AcaoSlsk::VerFiltros), window, cx);
+                        self.executar(&Acao::Slsk(crate::telas::slsk::AcaoSlsk::VerFiltros), window, cx);
                     }
                 }
             }

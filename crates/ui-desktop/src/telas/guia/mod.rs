@@ -15,8 +15,8 @@ use gpui_kit::{Bounds, Context, Pixels, ScrollHandle, Window};
 use crate::app::{Acao, Casca, Tela};
 use crate::config_ui::{AcaoConfig, Secao};
 use crate::listas::Dialogo;
-use crate::slsk_ui::{Aba, AcaoSlsk, TesteBusca, plural};
 use crate::sons::Som;
+use crate::telas::slsk::{Aba, AcaoSlsk, TesteBusca, plural};
 
 /// Com o tutorial à vista, o banco é relido de tempos em tempos (um evento perdido não trava um passo).
 const RELER: Duration = Duration::from_secs(5);
@@ -703,7 +703,7 @@ impl Casca {
                         Atencao,
                         trf!(
                             "O Soulseek recusou a entrada: {m}",
-                            m = crate::slsk_ui::motivo_login(motivo)
+                            m = crate::telas::slsk::motivo_login(motivo)
                         ),
                     );
                 }
@@ -711,16 +711,19 @@ impl Casca {
                 Estado::Esperando { .. } => {
                     return (
                         Atencao,
-                        crate::slsk_ui::texto_conexao(&self.slsk.estado, None).0
+                        crate::telas::slsk::texto_conexao(&self.slsk.estado, None).0
                             + ". "
                             + tr!("Confira a sua internet. O app continua tentando sozinho."),
                     );
                 }
                 Estado::Substituido => {
-                    return (Atencao, crate::slsk_ui::aviso_substituido(self.slsk.outro_programa));
+                    return (Atencao, crate::telas::slsk::aviso_substituido(self.slsk.outro_programa));
                 }
                 Estado::SemPorta { erro } => {
-                    return (Atencao, crate::slsk_ui::aviso_sem_porta(self.slsk.outro_programa, erro));
+                    return (
+                        Atencao,
+                        crate::telas::slsk::aviso_sem_porta(self.slsk.outro_programa, erro),
+                    );
                 }
                 _ => {}
             }

@@ -4,6 +4,10 @@
 //! Buscas e usuários abertos são abas; os resultados ficam guardados como vieram e a vista
 //! (filtrada, agrupada por pasta e ordenada) é refeita só quando algo muda.
 
+pub(crate) mod cfg;
+pub(crate) mod cfg_desenho;
+pub(crate) mod desenho;
+
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -426,7 +430,7 @@ pub struct Slsk {
     /// modo da próxima busca: rede inteira, amigos ou um usuário
     pub modo_busca: ModoBusca,
     /// campos de texto das configurações (criados com a janela)
-    pub campos_cfg: Vec<(crate::slsk_cfg::Texto, Entity<InputState>)>,
+    pub campos_cfg: Vec<(crate::telas::slsk::cfg::Texto, Entity<InputState>)>,
     /// bloco Avançado das configurações aberto
     pub ver_avancado: bool,
     pub campo_bloqueio: Entity<InputState>,
@@ -680,7 +684,7 @@ pub enum AcaoSlsk {
     PastaDownloads,
     AbrirPastaDownloads,
     /// opções das configurações (R3.8)
-    Cfg(crate::slsk_cfg::AcaoCfg),
+    Cfg(crate::telas::slsk::cfg::AcaoCfg),
     // wishlist
     VerDesejos,
     /// vai à aba Buscar já mostrando a wishlist

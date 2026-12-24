@@ -4,11 +4,11 @@
 
 use engine::soulseek::cliente::config::{ConfigSoulseek, QuemBaixa};
 
-use super::config::{Bloco, Linha};
-use super::*;
-use crate::slsk_cfg::{AcaoCfg, Num, Op, Texto, np_de};
-use crate::slsk_ui::{AcaoSlsk, bytes, plural};
-use crate::social_ui::ha_quanto;
+use crate::render::config::{Bloco, Linha};
+use crate::render::*;
+use crate::telas::slsk::cfg::{AcaoCfg, Num, Op, Texto, np_de};
+use crate::telas::slsk::{AcaoSlsk, bytes, plural};
+use crate::telas::social::ha_quanto;
 
 fn cf(a: AcaoCfg) -> Acao {
     Acao::Slsk(AcaoSlsk::Cfg(a))
@@ -1139,14 +1139,14 @@ impl Casca {
                         .size(px(32.0))
                         .flex_none()
                         .rounded(px(9.0))
-                        .bg(hsla(com_alfa(super::slsk::VERMELHO, 0.12)))
+                        .bg(hsla(com_alfa(crate::telas::slsk::desenho::VERMELHO, 0.12)))
                         .flex()
                         .items_center()
                         .justify_center()
                         .child(ico(
                             if banido { "ban" } else { "eye-off" },
                             15.0,
-                            crate::acesso_ui::tom(super::slsk::VERMELHO),
+                            crate::acesso_ui::tom(crate::telas::slsk::desenho::VERMELHO),
                         )),
                 )
                 .child(

@@ -16,7 +16,7 @@ use engine::esteira::Comando;
 use gpui_kit::{Context, PathPromptOptions, Window};
 
 use crate::app::{Casca, Tela};
-use crate::slsk_ui::plural;
+use crate::telas::slsk::plural;
 
 /// Quantos pedidos a tela lê de cada vez.
 const LIMITE: usize = 400;
@@ -755,7 +755,7 @@ impl Casca {
                         false,
                     );
                     self.ir(Tela::Soulseek);
-                    self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
+                    self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta), window, cx);
                 }
             }
             _ => self.recusar(trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta)),
@@ -865,7 +865,7 @@ impl Casca {
             self.fechar_dialogo(window, cx);
             self.esteira_pronta_para(&[], window, cx);
             self.ir(Tela::Soulseek);
-            self.executar_slsk(&crate::slsk_ui::AcaoSlsk::BuscarTermo(consulta), window, cx);
+            self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta), window, cx);
             return;
         }
         let titulo = a.titulo.clone();

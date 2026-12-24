@@ -221,7 +221,7 @@ impl Casca {
                 match r {
                     Ok((tudo, sobra)) => {
                         me.nomes_ui.capas = Some((tudo.saturating_sub(sobra), 0));
-                        me.avisar(trf!("{a0} liberados", a0 = crate::slsk_ui::bytes(sobra)), false);
+                        me.avisar(trf!("{a0} liberados", a0 = crate::telas::slsk::bytes(sobra)), false);
                     }
                     Err(e) => me.avisar(trf!("Não deu para limpar: {e}", e = e), true),
                 }

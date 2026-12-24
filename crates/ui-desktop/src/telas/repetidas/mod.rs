@@ -21,8 +21,8 @@ use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca, Tela};
 use crate::listas::Dialogo;
-use crate::slsk_ui::{bytes, plural};
 use crate::sons::Som;
+use crate::telas::slsk::{bytes, plural};
 
 /// Grupos por página: a lista cresce quando a pessoa pede mais.
 pub const PAGINA: usize = 60;

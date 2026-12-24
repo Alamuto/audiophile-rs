@@ -7,10 +7,10 @@ use engine::soulseek::cliente::config::Amigo;
 use gpui_kit::component::input::InputState;
 use gpui_kit::{ElementId, Entity, uniform_list};
 
-use super::slsk::{AMBAR, VERDE, VERMELHO};
-use super::*;
-use crate::slsk_ui::{AcaoSlsk, plural, velocidade};
-use crate::social_ui::{AbaSocial, AcaoSocial, Mensagem, ha_quanto};
+use crate::render::*;
+use crate::telas::slsk::desenho::{AMBAR, VERDE, VERMELHO};
+use crate::telas::slsk::{AcaoSlsk, plural, velocidade};
+use crate::telas::social::{AbaSocial, AcaoSocial, Mensagem, ha_quanto};
 
 fn so(a: AcaoSocial) -> Acao {
     Acao::Social(a)
@@ -1138,7 +1138,7 @@ impl Casca {
         };
         let conectado = self.slsk.conectado();
         let campo = self.social.campo_msg_sala.clone();
-        let dica = crate::social_ui::dividir_dica(tr!(
+        let dica = crate::telas::social::dividir_dica(tr!(
             "Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)"
         ))
         .1;
@@ -1612,7 +1612,7 @@ impl Casca {
         };
         let conectado = self.slsk.conectado();
         let campo = self.social.campo_msg_privada.clone();
-        let dica = crate::social_ui::dividir_dica(tr!("Mensagem  (/me age, /np anuncia a faixa)")).1;
+        let dica = crate::telas::social::dividir_dica(tr!("Mensagem  (/me age, /np anuncia a faixa)")).1;
         let comp = self.compositor(
             &campo,
             "social_enviar_pv",
@@ -1637,7 +1637,7 @@ impl Casca {
 
     fn aba_amigos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
         let mut amigos = self.motor.config().soulseek.amigos.clone();
-        let st = |a: &Amigo, s: &crate::social_ui::Social| s.status.get(&a.nome).copied();
+        let st = |a: &Amigo, s: &crate::telas::social::Social| s.status.get(&a.nome).copied();
         // conectados primeiro, depois ausentes, depois o resto; por nome
         amigos.sort_by(|a, b| {
             let ra = match st(a, &self.social) {

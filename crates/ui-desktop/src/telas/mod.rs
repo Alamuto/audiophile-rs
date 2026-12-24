@@ -15,6 +15,8 @@ pub(crate) mod plugins;
 pub(crate) mod procurar;
 pub(crate) mod repetidas;
 pub(crate) mod saidas;
+pub(crate) mod slsk;
+pub(crate) mod social;
 pub(crate) mod spotify;
 pub(crate) mod verificacoes;
 pub(crate) mod verificador;

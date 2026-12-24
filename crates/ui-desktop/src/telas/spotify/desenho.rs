@@ -10,9 +10,9 @@ use engine::spotify::{
 
 use crate::render::colecao::plural;
 use crate::render::playlists::{Estilo, LINHA_PLAYLIST};
-use crate::render::slsk::AMBAR;
 use crate::render::*;
-use crate::slsk_ui::bytes;
+use crate::telas::slsk::bytes;
+use crate::telas::slsk::desenho::AMBAR;
 use crate::telas::spotify::{AcaoSpotify, Fase, botoes_do_exportify};
 
 /// Largura da coluna.

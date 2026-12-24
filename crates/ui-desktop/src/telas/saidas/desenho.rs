@@ -313,7 +313,7 @@ impl Casca {
             if let Some(u) = sit.ultima {
                 partes.push(trf!(
                     "Última conversão {q}: {n}",
-                    q = crate::social_ui::ha_quanto(u.max(0) as u64),
+                    q = crate::telas::social::ha_quanto(u.max(0) as u64),
                     n = plural(sit.ultima_n, tr!("faixa"), tr!("faixas"))
                 ));
             }
