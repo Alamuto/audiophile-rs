@@ -247,6 +247,8 @@ async fn privadas_confirmadas_guardadas_e_ignoradas() {
 
     // ignorada some (mas é confirmada); a próxima de outra pessoa chega
     bia.pedir(Pedido::Ignorar { usuario: "ana".into() });
+    // o pedido e a mensagem chegam por filas diferentes: só vale para o que vier depois de ele ser atendido
+    esperar(&bia, |e| matches!(e, Evento::Config(c) if c.ignorados == ["ana"])).await;
     social(
         &ana,
         S::MandarPrivada {
