@@ -107,6 +107,26 @@ impl ModoTema {
 }
 
 impl Casca {
+    /// Liga ou desliga o movimento reduzido.
+    pub fn alternar_movimento(&mut self, cx: &mut Context<Self>) {
+        self.aparencia.movimento = if self.aparencia.reduzido {
+            "nao".into()
+        } else {
+            "sim".into()
+        };
+        self.aparencia.reduzido = self.calcular_reduzido(cx);
+        let m = self.aparencia.movimento.clone();
+        let _ = self.motor.mudar_config(|c| c.interface.reduzir_movimento = m);
+    }
+
+    /// A cor de destaque segue a capa, ou não.
+    pub fn alternar_cor_da_capa(&mut self, cx: &mut Context<Self>) {
+        self.aparencia.cor_da_capa = !self.aparencia.cor_da_capa;
+        let c = self.aparencia.cor_da_capa;
+        let _ = self.motor.mudar_config(|cf| cf.interface.cor_da_capa = c);
+        self.recalcular_acento(cx);
+    }
+
     /// Relê o movimento reduzido da configuração.
     pub fn reler_movimento(&mut self, cx: &App) {
         self.aparencia.movimento = self.motor.config().interface.reduzir_movimento.clone();

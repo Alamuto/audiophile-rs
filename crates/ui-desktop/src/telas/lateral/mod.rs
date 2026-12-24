@@ -49,6 +49,32 @@ pub fn fixar_em(fixados: &mut Vec<String>, chave: &str, antes: Option<&str>) {
 }
 
 impl Casca {
+    /// Fixa na lateral, ou solta o que já estava fixado.
+    pub fn fixar(&mut self, k: &str) {
+        let k = k.to_owned();
+        let _ = self.motor.mudar_config(|c| {
+            let f = &mut c.interface.fixados;
+            if let Some(i) = f.iter().position(|x| *x == k) {
+                f.remove(i);
+            } else {
+                f.insert(0, k);
+            }
+        });
+    }
+
+    /// Recolhe uma seção da lateral, ou abre a recolhida.
+    pub fn recolher_secao(&mut self, s: &str) {
+        let s = s.to_owned();
+        let _ = self.motor.mudar_config(|c| {
+            let r = &mut c.interface.secoes_recolhidas;
+            if let Some(i) = r.iter().position(|x| *x == s) {
+                r.remove(i);
+            } else {
+                r.push(s);
+            }
+        });
+    }
+
     pub fn fixar_em(&mut self, chave: &str, antes: Option<&str>) {
         let novo = !self.motor.config().interface.fixados.iter().any(|x| x == chave);
         let _ = self

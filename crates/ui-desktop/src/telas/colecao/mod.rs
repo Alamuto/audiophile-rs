@@ -101,6 +101,111 @@ pub struct Vistas {
 pub type ChaveFaixas = (ColunaFaixa, bool, String, core_library::facetas::Facetas);
 
 impl Casca {
+    /// Abre a página do álbum.
+    pub fn abrir_album(&mut self, a: usize, window: &mut Window, cx: &mut Context<Self>) {
+        // da página Início (ou de outra fora da coleção): abre na tela de álbuns
+        if !self.tela.e_colecao() {
+            self.ir(Tela::Albuns);
+            self.sincronizar_filtro(window, cx);
+        }
+        self.abrir_detalhe(Detalhe::Album(a));
+    }
+
+    /// Toca o álbum inteiro.
+    pub fn tocar_album(&mut self, album: usize, aleatorio: bool) {
+        if let Some(c) = self.colecao.clone()
+            && let Some(a) = c.albuns.get(album)
+        {
+            let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
+            self.tocar_ids(&ids, 0, aleatorio);
+        }
+    }
+
+    /// Escolhe a ordem da grade de álbuns e fecha o menu.
+    pub fn ordenar_albuns(&mut self, o: OrdemAlbum) {
+        self.colecao_ui.ordem_albuns = o;
+        self.colecao_ui.menu_ordem = false;
+        self.alvo("menu_ordem", "snappy", 0.0);
+        self.rolagens.remove("albuns");
+        self.sessao_mudou = true;
+    }
+
+    /// Troca a lista de artistas entre os de álbum e os de faixa.
+    pub fn mostrar_artistas(&mut self, tp: TipoArtista) {
+        self.colecao_ui.tipo_artista = tp;
+        self.rolagens.remove("artistas");
+        self.sessao_mudou = true;
+    }
+
+    /// Ordena a lista de faixas pela coluna; a mesma coluna de novo inverte.
+    pub fn ordenar_faixas(&mut self, col: ColunaFaixa) {
+        if self.colecao_ui.coluna_faixas == col {
+            self.colecao_ui.faixas_desc = !self.colecao_ui.faixas_desc;
+        } else {
+            self.colecao_ui.coluna_faixas = col;
+            self.colecao_ui.faixas_desc = false;
+        }
+        self.sessao_mudou = true;
+    }
+
+    /// Abre ou fecha o menu da ordem dos álbuns.
+    pub fn alternar_menu_ordem(&mut self) {
+        self.colecao_ui.menu_ordem = !self.colecao_ui.menu_ordem;
+        let alvo = if self.colecao_ui.menu_ordem { 1.0 } else { 0.0 };
+        self.alvo("menu_ordem", "snappy", alvo);
+    }
+
+    /// Vai para o álbum de uma faixa.
+    pub fn abrir_album_da_faixa(&mut self, id: i64, window: &mut Window, cx: &mut Context<Self>) {
+        self.fechar_menu();
+        self.tocando.capa_cheia = false;
+        if let Some(c) = self.colecao.clone()
+            && let Some(&i) = self.por_id.get(&id)
+        {
+            self.ir(Tela::Albuns);
+            self.sincronizar_filtro(window, cx);
+            self.abrir_detalhe(Detalhe::Album(c.faixas[i].album_idx));
+        }
+    }
+
+    /// Vai para a página de um artista pelo nome, se ele está na coleção.
+    pub fn abrir_artista_do_nome(&mut self, nome: &str, window: &mut Window, cx: &mut Context<Self>) {
+        self.fechar_menu();
+        self.tocando.capa_cheia = false;
+        if let Some(c) = self.colecao.clone() {
+            // sem caixa nem acento ("Vinicius" acha "Vinícius")
+            let alvo = crate::telas::playlists::dobrar_busca(nome.trim());
+            let achar = |t: TipoArtista| {
+                c.artistas(t)
+                    .iter()
+                    .position(|a| crate::telas::playlists::dobrar_busca(&a.nome) == alvo)
+            };
+            let (tipo, i) = match achar(TipoArtista::Album) {
+                Some(i) => (TipoArtista::Album, Some(i)),
+                None => (TipoArtista::Faixa, achar(TipoArtista::Faixa)),
+            };
+            if let Some(i) = i {
+                self.ir(Tela::Artistas);
+                self.sincronizar_filtro(window, cx);
+                self.abrir_detalhe(Detalhe::Artista(tipo, i));
+            }
+        }
+    }
+
+    /// Mostra na lista de faixas a que está tocando.
+    pub fn ir_para_tocando(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.atual.is_none() {
+            self.avisar(tr!("Nada tocando agora."), false);
+        } else if !self.pular_para_tocando() {
+            // fora da lista de faixas, ou filtrada sem ela: vai para a lista inteira
+            self.detalhe = None;
+            self.colecao_ui.filtros.remove(&Tela::Faixas);
+            self.ir(Tela::Faixas);
+            self.sincronizar_filtro(window, cx);
+            self.colecao_ui.pular_pendente = true;
+        }
+    }
+
     pub fn filtro_de(&self, tela: Tela) -> String {
         self.colecao_ui.filtros.get(&tela).cloned().unwrap_or_default()
     }

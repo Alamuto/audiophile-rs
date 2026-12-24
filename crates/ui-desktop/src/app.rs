@@ -1164,38 +1164,11 @@ impl Casca {
                 self.fechar_menu();
                 self.executar_barra(a, window, cx);
             }
-            Acao::Fixar(k) => {
-                let k = k.clone();
-                let _ = self.motor.mudar_config(|c| {
-                    let f = &mut c.interface.fixados;
-                    if let Some(i) = f.iter().position(|x| *x == k) {
-                        f.remove(i);
-                    } else {
-                        f.insert(0, k);
-                    }
-                });
-            }
+            Acao::Fixar(k) => self.fixar(k),
             Acao::FixarEm { chave, antes } => self.fixar_em(chave, antes.as_deref()),
-            Acao::Secao(s) => {
-                let s = (*s).to_owned();
-                let _ = self.motor.mudar_config(|c| {
-                    let r = &mut c.interface.secoes_recolhidas;
-                    if let Some(i) = r.iter().position(|x| *x == s) {
-                        r.remove(i);
-                    } else {
-                        r.push(s);
-                    }
-                });
-            }
+            Acao::Secao(s) => self.recolher_secao(s),
             Acao::AbrirAmei => self.abrir_amei(window, cx),
-            Acao::AbrirAlbum(a) => {
-                // da página Início (ou de outra fora da coleção): abre na tela de álbuns
-                if !self.tela.e_colecao() {
-                    self.ir(Tela::Albuns);
-                    self.sincronizar_filtro(window, cx);
-                }
-                self.abrir_detalhe(Detalhe::Album(*a));
-            }
+            Acao::AbrirAlbum(a) => self.abrir_album(*a, window, cx),
             Acao::AbrirArtista(tp, a) => self.abrir_detalhe(Detalhe::Artista(*tp, *a)),
             Acao::AbrirGenero(g) => self.abrir_detalhe(Detalhe::Genero(*g)),
             Acao::AbrirPasta(p) => {
@@ -1205,119 +1178,23 @@ impl Casca {
             Acao::Voltar => {
                 self.voltar_completo(window, cx);
             }
-            Acao::TocarAlbum { album, aleatorio } => {
-                if let Some(c) = self.colecao.clone()
-                    && let Some(a) = c.albuns.get(*album)
-                {
-                    let ids: Vec<i64> = a.faixas.iter().map(|&i| c.faixas[i].id).collect();
-                    self.tocar_ids(&ids, 0, *aleatorio);
-                }
-            }
+            Acao::TocarAlbum { album, aleatorio } => self.tocar_album(*album, *aleatorio),
             Acao::TocarIds { ids, inicio, aleatorio } => self.tocar_ids(ids, *inicio, *aleatorio),
-            Acao::OrdemAlbuns(o) => {
-                self.colecao_ui.ordem_albuns = *o;
-                self.colecao_ui.menu_ordem = false;
-                self.alvo("menu_ordem", "snappy", 0.0);
-                self.rolagens.remove("albuns");
-                self.sessao_mudou = true;
-            }
-            Acao::MostrarArtistas(tp) => {
-                self.colecao_ui.tipo_artista = *tp;
-                self.rolagens.remove("artistas");
-                self.sessao_mudou = true;
-            }
-            Acao::OrdenarFaixas(col) => {
-                if self.colecao_ui.coluna_faixas == *col {
-                    self.colecao_ui.faixas_desc = !self.colecao_ui.faixas_desc;
-                } else {
-                    self.colecao_ui.coluna_faixas = *col;
-                    self.colecao_ui.faixas_desc = false;
-                }
-                self.sessao_mudou = true;
-            }
-            Acao::AlternarMenuOrdem => {
-                self.colecao_ui.menu_ordem = !self.colecao_ui.menu_ordem;
-                let alvo = if self.colecao_ui.menu_ordem { 1.0 } else { 0.0 };
-                self.alvo("menu_ordem", "snappy", alvo);
-            }
-            Acao::Painel(p) => {
-                self.tocando.painel = *p;
-                self.sessao_mudou = true;
-                if self.tela != Tela::Tocando {
-                    self.ir(Tela::Tocando);
-                }
-                match p {
-                    Painel::Letra => self.letra.manual_ate = None,
-                    Painel::Fila => {
-                        if let Some(pos) = self.tocando.fila_pos {
-                            let l = crate::telas::tocando::linha_do_item(&self.tocando.linhas_fila, pos);
-                            self.rolagem("fila")
-                                .scroll_to_item(l.saturating_sub(1), gpui_kit::ScrollStrategy::Top);
-                        }
-                    }
-                }
-            }
+            Acao::OrdemAlbuns(o) => self.ordenar_albuns(*o),
+            Acao::MostrarArtistas(tp) => self.mostrar_artistas(*tp),
+            Acao::OrdenarFaixas(col) => self.ordenar_faixas(*col),
+            Acao::AlternarMenuOrdem => self.alternar_menu_ordem(),
+            Acao::Painel(p) => self.mostrar_painel(*p),
             Acao::IrNaFila(pos) => self.player.ir_para(*pos),
-            Acao::RemoverDaFila(pos) => {
-                let item = self.tocando.fila_itens.get(*pos).cloned();
-                self.player.remover_da_fila(*pos);
-                if let Some(it) = item {
-                    let (nome, ..) = self.rotulo_do_item(&it);
-                    self.avisar_com_desfazer(
-                        trf!("“{nome}” fora da fila", nome = nome),
-                        Acao::Fila(crate::telas::tocando::AcaoFila::Devolver(vec![(*pos, it)], None)),
-                    );
-                }
-            }
+            Acao::RemoverDaFila(pos) => self.remover_da_fila(*pos),
             Acao::MoverNaFila { de, para } => self.player.mover_na_fila(*de, *para),
             Acao::LimparFila => {
                 self.player.limpar_fila();
                 self.tocar_som(Som::Atencao);
             }
-            Acao::TocarEmSeguida(ids) => {
-                let bloco = self.novo_bloco(tr!("Tocar a seguir"), "list-start");
-                let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
-                let n = it.len();
-                if self.tocando.fila_itens.is_empty() {
-                    self.integracao.icone_playlist = None;
-                    self.listas.tocando = None;
-                    self.player.tocar_fila(it, 0);
-                } else {
-                    self.player.tocar_em_seguida(it);
-                }
-                self.fechar_menu();
-                self.avisar(
-                    format!(
-                        "{n} {} a seguir",
-                        if n == 1 { tr!("faixa toca") } else { tr!("faixas tocam") }
-                    ),
-                    false,
-                );
-                self.tocar_som(Som::Enviado);
-            }
+            Acao::TocarEmSeguida(ids) => self.tocar_em_seguida(ids),
             Acao::Trecho { caminho, vizinhas } => self.ouvir_trecho(caminho, vizinhas, cx),
-            Acao::AdicionarAFila(ids) => {
-                let bloco = self.novo_bloco(tr!("Postas na fila"), "list-end");
-                let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
-                let n = it.len();
-                if self.tocando.fila_itens.is_empty() {
-                    self.integracao.icone_playlist = None;
-                    self.listas.tocando = None;
-                    self.player.tocar_fila(it, 0);
-                } else {
-                    self.player.adicionar(it);
-                }
-                self.fechar_menu();
-                self.avisar(
-                    trf!(
-                        "{n} {a0} no fim da fila",
-                        n = n,
-                        a0 = if n == 1 { tr!("faixa") } else { tr!("faixas") }
-                    ),
-                    false,
-                );
-                self.tocar_som(Som::Enviado);
-            }
+            Acao::AdicionarAFila(ids) => self.adicionar_a_fila(ids),
             Acao::MostrarNaPasta(c) => {
                 self.fechar_menu();
                 mostrar_na_pasta(c);
@@ -1334,39 +1211,8 @@ impl Casca {
                 self.fechar_menu();
                 self.albuns_que_faltam(artista.clone(), window, cx);
             }
-            Acao::AbrirAlbumDaFaixa(id) => {
-                self.fechar_menu();
-                self.tocando.capa_cheia = false;
-                if let Some(c) = self.colecao.clone()
-                    && let Some(&i) = self.por_id.get(id)
-                {
-                    self.ir(Tela::Albuns);
-                    self.sincronizar_filtro(window, cx);
-                    self.abrir_detalhe(Detalhe::Album(c.faixas[i].album_idx));
-                }
-            }
-            Acao::AbrirArtistaDoNome(nome) => {
-                self.fechar_menu();
-                self.tocando.capa_cheia = false;
-                if let Some(c) = self.colecao.clone() {
-                    // sem caixa nem acento ("Vinicius" acha "Vinícius")
-                    let alvo = crate::telas::playlists::dobrar_busca(nome.trim());
-                    let achar = |t: TipoArtista| {
-                        c.artistas(t)
-                            .iter()
-                            .position(|a| crate::telas::playlists::dobrar_busca(&a.nome) == alvo)
-                    };
-                    let (tipo, i) = match achar(TipoArtista::Album) {
-                        Some(i) => (TipoArtista::Album, Some(i)),
-                        None => (TipoArtista::Faixa, achar(TipoArtista::Faixa)),
-                    };
-                    if let Some(i) = i {
-                        self.ir(Tela::Artistas);
-                        self.sincronizar_filtro(window, cx);
-                        self.abrir_detalhe(Detalhe::Artista(tipo, i));
-                    }
-                }
-            }
+            Acao::AbrirAlbumDaFaixa(id) => self.abrir_album_da_faixa(*id, window, cx),
+            Acao::AbrirArtistaDoNome(nome) => self.abrir_artista_do_nome(nome, window, cx),
             Acao::FecharMenu => self.fechar_menu(),
             Acao::BuscarPara(s) => {
                 self.player.buscar(*s);
@@ -1374,12 +1220,7 @@ impl Casca {
                 self.pos_ref = (*s, Instant::now());
                 self.letra.manual_ate = None;
             }
-            Acao::AlternarCapaCheia => {
-                self.tocando.capa_cheia = !self.tocando.capa_cheia;
-                self.tocando.capa_cheia_mov = std::time::Instant::now();
-                let alvo = if self.tocando.capa_cheia { 1.0 } else { 0.0 };
-                self.alvo("capa_cheia", "smooth", alvo);
-            }
+            Acao::AlternarCapaCheia => self.alternar_capa_cheia(),
             Acao::AlternarMini => crate::telas::mini::alternar(self, window, cx),
             Acao::Dormir(e) => {
                 self.fechar_menu();
@@ -1417,18 +1258,7 @@ impl Casca {
                 self.player.parar();
             }
             Acao::BoasVindas(passo) => self.passo_boas_vindas(*passo),
-            Acao::IrParaTocando => {
-                if self.atual.is_none() {
-                    self.avisar(tr!("Nada tocando agora."), false);
-                } else if !self.pular_para_tocando() {
-                    // fora da lista de faixas, ou filtrada sem ela: vai para a lista inteira
-                    self.detalhe = None;
-                    self.colecao_ui.filtros.remove(&Tela::Faixas);
-                    self.ir(Tela::Faixas);
-                    self.sincronizar_filtro(window, cx);
-                    self.colecao_ui.pular_pendente = true;
-                }
-            }
+            Acao::IrParaTocando => self.ir_para_tocando(window, cx),
             Acao::AlternarAleatorio => {
                 let a = !self.inst.aleatorio;
                 self.player.definir_aleatorio(a);
@@ -1460,27 +1290,13 @@ impl Casca {
                 self.player.definir_manter_taxa(m);
                 let _ = self.motor.mudar_config(|c| c.audio.manter_taxa = m);
             }
-            Acao::AlternarMovimento => {
-                self.aparencia.movimento = if self.aparencia.reduzido {
-                    "nao".into()
-                } else {
-                    "sim".into()
-                };
-                self.aparencia.reduzido = self.calcular_reduzido(cx);
-                let m = self.aparencia.movimento.clone();
-                let _ = self.motor.mudar_config(|c| c.interface.reduzir_movimento = m);
-            }
+            Acao::AlternarMovimento => self.alternar_movimento(cx),
             Acao::AlternarSons => {
                 self.sons_ligados = !self.sons_ligados;
                 let s = self.sons_ligados;
                 let _ = self.motor.mudar_config(|c| c.interface.sons = s);
             }
-            Acao::AlternarCorDaCapa => {
-                self.aparencia.cor_da_capa = !self.aparencia.cor_da_capa;
-                let c = self.aparencia.cor_da_capa;
-                let _ = self.motor.mudar_config(|cf| cf.interface.cor_da_capa = c);
-                self.recalcular_acento(cx);
-            }
+            Acao::AlternarCorDaCapa => self.alternar_cor_da_capa(cx),
             Acao::TocarTudo => self.tocar_tudo(),
             Acao::AbrirPaleta => self.abrir_paleta(window, cx),
             Acao::AlternarMudo => {

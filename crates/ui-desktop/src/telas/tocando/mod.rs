@@ -6,7 +6,10 @@ pub(crate) mod desenho;
 pub(crate) mod letra;
 pub(crate) mod letra_desenho;
 
+use crate::app::Acao;
+use crate::app::Tela;
 use crate::sessao::Sessao;
+use crate::sons::Som;
 use core_audio::fila::Item;
 use gpui_kit::Bounds;
 use gpui_kit::Pixels;
@@ -120,6 +123,93 @@ pub fn momento(inicio: usize, n: usize, pos: Option<usize>) -> &'static str {
 }
 
 impl Casca {
+    /// Mostra a letra ou a fila no "Tocando agora".
+    pub fn mostrar_painel(&mut self, p: Painel) {
+        self.tocando.painel = p;
+        self.sessao_mudou = true;
+        if self.tela != Tela::Tocando {
+            self.ir(Tela::Tocando);
+        }
+        match p {
+            Painel::Letra => self.letra.manual_ate = None,
+            Painel::Fila => {
+                if let Some(pos) = self.tocando.fila_pos {
+                    let l = crate::telas::tocando::linha_do_item(&self.tocando.linhas_fila, pos);
+                    self.rolagem("fila")
+                        .scroll_to_item(l.saturating_sub(1), gpui_kit::ScrollStrategy::Top);
+                }
+            }
+        }
+    }
+
+    /// Tira um item da fila, com desfazer.
+    pub fn remover_da_fila(&mut self, pos: usize) {
+        let item = self.tocando.fila_itens.get(pos).cloned();
+        self.player.remover_da_fila(pos);
+        if let Some(it) = item {
+            let (nome, ..) = self.rotulo_do_item(&it);
+            self.avisar_com_desfazer(
+                trf!("“{nome}” fora da fila", nome = nome),
+                Acao::Fila(crate::telas::tocando::AcaoFila::Devolver(vec![(pos, it)], None)),
+            );
+        }
+    }
+
+    /// Põe as faixas logo depois da que toca.
+    pub fn tocar_em_seguida(&mut self, ids: &[i64]) {
+        let bloco = self.novo_bloco(tr!("Tocar a seguir"), "list-start");
+        let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
+        let n = it.len();
+        if self.tocando.fila_itens.is_empty() {
+            self.integracao.icone_playlist = None;
+            self.listas.tocando = None;
+            self.player.tocar_fila(it, 0);
+        } else {
+            self.player.tocar_em_seguida(it);
+        }
+        self.fechar_menu();
+        self.avisar(
+            format!(
+                "{n} {} a seguir",
+                if n == 1 { tr!("faixa toca") } else { tr!("faixas tocam") }
+            ),
+            false,
+        );
+        self.tocar_som(Som::Enviado);
+    }
+
+    /// Põe as faixas no fim da fila.
+    pub fn adicionar_a_fila(&mut self, ids: &[i64]) {
+        let bloco = self.novo_bloco(tr!("Postas na fila"), "list-end");
+        let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
+        let n = it.len();
+        if self.tocando.fila_itens.is_empty() {
+            self.integracao.icone_playlist = None;
+            self.listas.tocando = None;
+            self.player.tocar_fila(it, 0);
+        } else {
+            self.player.adicionar(it);
+        }
+        self.fechar_menu();
+        self.avisar(
+            trf!(
+                "{n} {a0} no fim da fila",
+                n = n,
+                a0 = if n == 1 { tr!("faixa") } else { tr!("faixas") }
+            ),
+            false,
+        );
+        self.tocar_som(Som::Enviado);
+    }
+
+    /// Abre ou fecha a capa em tela cheia.
+    pub fn alternar_capa_cheia(&mut self) {
+        self.tocando.capa_cheia = !self.tocando.capa_cheia;
+        self.tocando.capa_cheia_mov = std::time::Instant::now();
+        let alvo = if self.tocando.capa_cheia { 1.0 } else { 0.0 };
+        self.alvo("capa_cheia", "smooth", alvo);
+    }
+
     /// Abre um bloco novo com um nome e devolve o número dele.
     pub fn novo_bloco(&mut self, nome: impl Into<String>, icone: &'static str) -> u32 {
         self.tocando.bloco_seq += 1;
