@@ -3,6 +3,13 @@
 O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. O que vem a seguir está em
 [AFAZERES.md](AFAZERES.md). No fim ficam o caminho até a 1.0 (plano L1–L10) e as versões 1.0.x.
 
+## No `main`, sem publicar
+
+- **Interface dividida por tela (24/12).** A `Casca` ficou só com o que é de todas as telas; cada tela tem o estado, as
+  ações e o desenho na sua pasta ([INTERFACE.md](INTERFACE.md)). O desenho recebe um contexto só, e quem decidia pelo
+  texto de um erro usa um tipo. Nada muda na tela, fora três consertos: a barra de rolagem larga não cobre mais o fim
+  dos títulos em Buscar e no Início, e artista ou aba de nome invisível aparece como "desconhecido".
+
 ## 2.5.1 publicada (23/12)
 
 Consertos vindos dos relatos da aba Feedback, mais a reforma das travas. Notas em `docs/NOTAS-2.5.1.md`.

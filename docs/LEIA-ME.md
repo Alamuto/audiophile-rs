@@ -12,6 +12,7 @@
 |---|---|
 | Notas da versão publicada | [NOTAS-2.5.1.md](NOTAS-2.5.1.md) |
 | Interface: cores, letras, movimento | [design-system.md](design-system.md) |
+| Interface: onde está cada tela e como criar uma | [INTERFACE.md](INTERFACE.md) |
 | Testes da interface | [BANCADA.md](BANCADA.md) |
 | GPUI: remendos e atualização | [GPUI.md](GPUI.md) |
 | Plugins e o navegador deles | [PLUGINS.md](PLUGINS.md), [NAVEGADOR-DOS-PLUGINS.md](NAVEGADOR-DOS-PLUGINS.md) |

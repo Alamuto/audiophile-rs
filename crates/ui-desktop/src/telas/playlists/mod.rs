@@ -1,5 +1,5 @@
 //! Playlists, pastas de playlists, listas inteligentes, estrelas e "amei" (R2.5): o estado e as ações.
-//! O desenho fica em `render/playlists.rs`.
+//! O desenho fica em `desenho.rs`.
 //!
 //! As faixas de uma playlist são guardadas pelo caminho (o banco explica por quê); aqui cada caminho
 //! vira um índice da coleção, ou `None` quando o arquivo saiu dela ("não encontrada").

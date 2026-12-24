@@ -1,5 +1,5 @@
 //! A casca do app: estado, ligação com o motor e o player, navegação, tema, paleta de comandos.
-//! O desenho fica em `render.rs`.
+//! O desenho da moldura fica em `render.rs`; cada tela, em `telas/` (docs/INTERFACE.md).
 
 use crate::aparencia::ModoTema;
 use crate::menu_ctx::MenuCtx;

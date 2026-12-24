@@ -205,7 +205,7 @@ recusado.
 ## Onde mexer quando o app cresce
 
 - Tela nova (`Tela::TODAS`) e seção nova da configuração entram sozinhas na varredura e na galeria.
-- Diálogo ou menu novo: uma chave em `CAPTURAS` (render/playlists.rs), junto do seu caso em
+- Diálogo ou menu novo: uma chave em `CAPTURAS` (bancada/capturas.rs), junto do seu caso em
   `abrir_para_captura_agora`. O diálogo aparece por `Listas::mostrar` e diz em `Dialogo::regra` se um clique fora o
   fecha (só se não guarda nada da pessoa). A bancada lê a lista de lá (`bancada::casos()`), nos dois modos.
 - Fluxo novo (clicar e conferir o resultado): um nome em `FLUXOS` e a função em `bancada/fluxos.rs`.

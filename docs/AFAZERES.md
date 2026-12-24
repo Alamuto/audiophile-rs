@@ -5,7 +5,7 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
 
 ## Plano depois da 2.5.1
 
-1. **As reformas grandes que faltam**, uma por vez: regra única e dividir a interface (a das travas saiu na 2.5.1). Publicar só com o sim do usuário.
+1. **As reformas grandes que faltam**, uma por vez: falta a regra única (a das travas saiu na 2.5.1; a divisão da interface está no `main`, [INTERFACE.md](INTERFACE.md)). Publicar só com o sim do usuário.
 2. **Letra palavra por palavra** (escolhido em 23/12/2026), depois das reformas: buscar sozinho a letra com o tempo de
    cada palavra e preferi-la à sincronizada por linha, no PC e no celular. O app já lê LRC rico e TTML e já pinta por
    palavra no PC; falta a fonte (o LRCLIB é usado por linha).

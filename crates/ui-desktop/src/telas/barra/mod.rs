@@ -1,5 +1,5 @@
 //! A barra do player da R7.3: forma de onda de verdade, Rádio local, "+ playlist", letra flutuante e o
-//! menu "Mais". O desenho fica em `render.rs` (`barra`); aqui ficam o estado e as ações.
+//! menu "Mais". O desenho fica em `desenho.rs`; aqui ficam o estado e as ações.
 
 pub(crate) mod dormir;
 
