@@ -128,7 +128,7 @@ pub fn sino(b: &mut Bancada) -> Result<Option<String>, String> {
     )?;
     b.com_casca(|me, w, cx| me.abrir_notificacao(Alvo::Config(Secao::Soulseek), w, cx));
     b.quadros(4);
-    let onde = com(b, |me| (me.tela, me.secao_config));
+    let onde = com(b, |me| (me.tela, me.config.secao));
     confere(
         onde == (Tela::Config, Secao::Soulseek),
         format!("a opção do Soulseek abriu {onde:?}"),

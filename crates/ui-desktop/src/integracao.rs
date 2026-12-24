@@ -2,6 +2,8 @@
 //! serviços (scrobbling, Discord, downloads em segundo plano), e recebe o que o motor descobre
 //! (letras, artistas, capas, estado dos serviços).
 
+use std::collections::HashMap;
+use std::collections::HashSet;
 use std::rc::Rc;
 use std::time::Instant;
 
@@ -13,6 +15,30 @@ use gpui_kit::{Context, Window};
 use crate::app::{Acao, Casca, Tela};
 use crate::sistema::{self, ComandoSistema, EstadoMidia, InfoMidia, OpcoesSistema, Sistema};
 use crate::telas::playlists::AcaoLista;
+
+/// O que já foi contado ao sistema e aos serviços, e o que eles responderam.
+#[derive(Default)]
+pub struct Integracao {
+    /// a janela principal no Windows (esconder na bandeja, mostrar de volta)
+    pub hwnd: isize,
+    pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
+    pub midia_estado: Option<Estado>,
+    pub midia_pos: Option<(f64, Instant)>,
+    /// A capa posta no ícone da janela agora (hash; os hashes do mosaico juntos), para não refazer à toa.
+    pub icone_capa: Option<String>,
+    /// A fila nasceu de uma playlist: as capas do mosaico dela e os caminhos das faixas. Enquanto toca uma
+    /// faixa dela, o ícone da janela é o mosaico da playlist; qualquer outra fila apaga.
+    pub icone_playlist: Option<(Vec<String>, HashSet<String>)>,
+    /// foto e resumo dos artistas, pela chave (nome dobrado)
+    pub artistas_info: HashMap<String, Rc<core_store::servicos::ArtistaInfo>>,
+    /// artistas já pedidos com prioridade nesta sessão
+    pub artistas_pedidos: HashSet<String>,
+    pub observador: Option<core_library::observar::Observador>,
+    /// atalhos globais que outro programa já registrou (o painel de serviços mostra)
+    pub atalhos_ocupados: Vec<String>,
+    /// o usuário acabou de ligar os atalhos: se algum estiver ocupado, avisa
+    pub avisar_atalhos: bool,
+}
 
 /// Campo delimitado (`;a;;b;`) em texto para gente ("a, b").
 pub fn juntar(campo: &str) -> String {
@@ -44,7 +70,7 @@ impl Casca {
         }
         self.motor.iniciar_saidas();
         self.motor.iniciar_conferencia();
-        self.hwnd = hwnd_de(window);
+        self.integracao.hwnd = hwnd_de(window);
         // pastas mudando no disco: a coleção se revê sozinha (e, ao abrir, revê o que mudou com o app
         // fechado; o observador liga de novo no fim)
         self.reiniciar_observador();
@@ -52,8 +78,8 @@ impl Casca {
         let cfg = self.motor.config();
         // comandos do sistema (teclas de mídia, ícone, atalhos, botões da miniatura)
         let (tx, rx) = async_channel::unbounded();
-        if self.hwnd != 0 {
-            sistema::vigiar_janela(self.hwnd, tx.clone());
+        if self.integracao.hwnd != 0 {
+            sistema::vigiar_janela(self.integracao.hwnd, tx.clone());
         }
         // R9: "Abrir com" e abrir de novo chegam aqui pela outra cópia
         crate::instancia::ouvir(tx.clone());
@@ -102,7 +128,7 @@ impl Casca {
 
         // fechar vai para a bandeja, se pedido; senão, sai. A janela guarda um tratador só: não registrar outro
         let motor = self.motor.clone();
-        let hwnd = self.hwnd;
+        let hwnd = self.integracao.hwnd;
         let eu = cx.weak_entity();
         window.on_window_should_close(cx, move |_, cx| {
             let _ = eu.update(cx, |me, _| me.salvar());
@@ -123,7 +149,7 @@ impl Casca {
     pub fn reconfigurar_integracao(&mut self) {
         let cfg = self.motor.config();
         // registra de novo: a lista de ocupados volta a ser apurada
-        self.atalhos_ocupados.clear();
+        self.integracao.atalhos_ocupados.clear();
         sistema::minimizar_para_bandeja(cfg.sistema.minimizar_para_bandeja && cfg.sistema.icone_na_bandeja);
         if let Some(s) = self.sistema.as_mut() {
             s.reconfigurar(&OpcoesSistema::de(&cfg.sistema));
@@ -134,12 +160,15 @@ impl Casca {
 
     pub fn carregar_artistas_info(&mut self) {
         let v = self.motor.com_banco(|b| b.artistas_info()).unwrap_or_default();
-        self.artistas_info = v.into_iter().map(|a| (a.chave.clone(), Rc::new(a))).collect();
+        self.integracao.artistas_info = v.into_iter().map(|a| (a.chave.clone(), Rc::new(a))).collect();
     }
 
     /// O que se sabe de um artista (foto, resumo), pelo nome.
     pub fn info_do_artista(&self, nome: &str) -> Option<Rc<core_store::servicos::ArtistaInfo>> {
-        self.artistas_info.get(&engine::fundo::chave_do_artista(nome)).cloned()
+        self.integracao
+            .artistas_info
+            .get(&engine::fundo::chave_do_artista(nome))
+            .cloned()
     }
 
     /// Caminho da foto baixada do artista, se houver.
@@ -189,22 +218,22 @@ impl Casca {
                 }
             }
             ComandoSistema::Mostrar => {
-                if self.hwnd != 0 {
-                    sistema::mostrar(self.hwnd);
+                if self.integracao.hwnd != 0 {
+                    sistema::mostrar(self.integracao.hwnd);
                 }
             }
             ComandoSistema::Abrir(p) => {
                 self.abrir_de_fora(p, cx);
-                if self.hwnd != 0 {
-                    sistema::mostrar(self.hwnd);
+                if self.integracao.hwnd != 0 {
+                    sistema::mostrar(self.integracao.hwnd);
                 }
             }
             ComandoSistema::AlternarJanela => {
-                if self.hwnd != 0 {
-                    if sistema::visivel(self.hwnd) {
-                        sistema::esconder(self.hwnd);
+                if self.integracao.hwnd != 0 {
+                    if sistema::visivel(self.integracao.hwnd) {
+                        sistema::esconder(self.integracao.hwnd);
                     } else {
-                        sistema::mostrar(self.hwnd);
+                        sistema::mostrar(self.integracao.hwnd);
                     }
                 }
             }
@@ -218,10 +247,10 @@ impl Casca {
             ComandoSistema::Aviso(alvo) => self.abrir_aviso(&alvo, window, cx),
             ComandoSistema::AtalhosOcupados(v) => {
                 // ao abrir, só guarda (o painel mostra); avisa quando o usuário acabou de ligá-los
-                if std::mem::take(&mut self.avisar_atalhos) {
+                if std::mem::take(&mut self.integracao.avisar_atalhos) {
                     self.recusar(trf!("Estes atalhos já são de outro programa: {a0}", a0 = v.join(", ")));
                 }
-                self.atalhos_ocupados = v;
+                self.integracao.atalhos_ocupados = v;
                 cx.notify();
             }
         }
@@ -277,7 +306,7 @@ impl Casca {
                 if let Ok(Some(a)) = self.motor.com_banco(|b| b.artista_info(&key)) {
                     // a foto nova pode ter o mesmo nome de arquivo de uma que não existia
                     self.existe.clear();
-                    self.artistas_info.insert(key, Rc::new(a));
+                    self.integracao.artistas_info.insert(key, Rc::new(a));
                     cx.notify();
                 }
             }
@@ -369,7 +398,7 @@ impl Casca {
         // tocando de uma playlist: o mosaico dela (4 capas; menos que isso, a primeira, como na tela)
         let capas: Vec<String> = if !self.motor.config().sistema.capa_no_icone {
             Vec::new()
-        } else if let Some((capas, caminhos)) = self.icone_playlist.as_ref()
+        } else if let Some((capas, caminhos)) = self.integracao.icone_playlist.as_ref()
             && !capas.is_empty()
             && self.atual.as_ref().is_some_and(|a| caminhos.contains(&a.caminho))
         {
@@ -384,7 +413,7 @@ impl Casca {
         let selo = self.motor.config().sistema.selo_no_icone.clone();
         // o selo entra na chave: trocar o selo redesenha o ícone
         let capa = (!capas.is_empty()).then(|| format!("{}#{selo}", capas.join("+")));
-        if capa == self.icone_capa {
+        if capa == self.integracao.icone_capa {
             return;
         }
         let caminhos: Vec<std::path::PathBuf> = capas
@@ -392,15 +421,15 @@ impl Casca {
             .map(|h| core_library::capas::miniatura(&self.dir_capas, h))
             .filter(|p| p.exists())
             .collect();
-        crate::sistema::icone_da_janela(self.hwnd, &caminhos, crate::sistema::Selo::de(&selo));
-        self.icone_capa = capa;
+        crate::sistema::icone_da_janela(self.integracao.hwnd, &caminhos, crate::sistema::Selo::de(&selo));
+        self.integracao.icone_capa = capa;
     }
 
     /// Faixa nova: o sistema e os serviços ficam sabendo.
     pub fn atualizar_midia_faixa(&mut self) {
         self.atualizar_icone_da_janela();
         let Some(a) = self.atual.clone() else {
-            self.faixa_servicos = None;
+            self.integracao.faixa_servicos = None;
             return;
         };
         let (aa, mb_g, mb_l) = self
@@ -435,7 +464,7 @@ impl Casca {
             mb_gravacao: mb_g,
             mb_lancamento: mb_l,
         };
-        self.faixa_servicos = Some(f.clone());
+        self.integracao.faixa_servicos = Some(f.clone());
         if self.inst.estado == Estado::Tocando {
             self.motor.sinal(Sinal::Tocando {
                 faixa: f,
@@ -443,7 +472,7 @@ impl Casca {
             });
         }
         // o estado vai junto (posição zerada, duração nova)
-        self.midia_estado = None;
+        self.integracao.midia_estado = None;
         self.atualizar_midia_estado();
     }
 
@@ -452,16 +481,17 @@ impl Casca {
         let e = self.inst.estado;
         let pos = self.inst.posicao;
         // pulo na faixa: a posição esperada e a real diferem
-        let pulou = self.midia_estado == Some(Estado::Tocando)
+        let pulou = self.integracao.midia_estado == Some(Estado::Tocando)
             && e == Estado::Tocando
             && self
+                .integracao
                 .midia_pos
                 .is_some_and(|(p, t)| (p + t.elapsed().as_secs_f64() - pos).abs() > 3.0);
-        if self.midia_estado == Some(e) && !pulou {
+        if self.integracao.midia_estado == Some(e) && !pulou {
             return;
         }
-        self.midia_estado = Some(e);
-        self.midia_pos = Some((pos, Instant::now()));
+        self.integracao.midia_estado = Some(e);
+        self.integracao.midia_pos = Some((pos, Instant::now()));
         // tocando, o computador não entra em suspensão no meio do disco
         sistema::impedir_suspensao(e == Estado::Tocando);
         sistema::miniatura_tocando(e == Estado::Tocando);
@@ -490,7 +520,7 @@ impl Casca {
         }
         match e {
             Estado::Tocando => {
-                if let Some(f) = self.faixa_servicos.clone() {
+                if let Some(f) = self.integracao.faixa_servicos.clone() {
                     self.motor.sinal(Sinal::Tocando {
                         faixa: f,
                         posicao_s: pos,
@@ -610,7 +640,7 @@ impl Casca {
     /// Abriu um artista: a foto e o resumo dele passam na frente na fila de downloads.
     pub fn pedir_artista(&mut self, nome: &str) {
         if self.info_do_artista(nome).is_none()
-            && self.artistas_pedidos.insert(nome.to_owned())
+            && self.integracao.artistas_pedidos.insert(nome.to_owned())
             && self.motor.config().servicos.imagens_de_artistas
         {
             self.motor.pedir(engine::fundo::Pedido::Artista(nome.to_owned()));

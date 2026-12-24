@@ -7,6 +7,7 @@
 pub(crate) mod desenho;
 pub(crate) mod letras_massa;
 
+use gpui_kit::Entity;
 use std::time::{Duration, Instant};
 
 use engine::config::Config;
@@ -16,6 +17,18 @@ use gpui_kit::{AppContext, Context, Window};
 use crate::app::Casca;
 use crate::dialogos::Dialogo;
 use crate::sons::Som;
+
+/// O estado da tela de Serviços e da procura de letras em massa.
+#[derive(Default)]
+pub struct ServicosUi {
+    /// campos dos diálogos de serviço (chave, segredo, token, ID)
+    pub campos: Vec<Entity<InputState>>,
+    /// login do Last.fm em andamento: token e quando começou
+    pub lastfm_espera: Option<(String, String, Instant)>,
+    /// A procura de letras em massa em curso (e o resumo da última).
+    pub letras_massa: Option<std::sync::Arc<engine::letras::Progresso>>,
+    pub letras_resumo: Option<String>,
+}
 
 /// Opção liga/desliga do painel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -98,7 +111,7 @@ impl Casca {
         match a {
             AcaoServico::Painel => self.abrir_dialogo_servico(Dialogo::Servicos, window, cx),
             AcaoServico::VoltarAoPainel => {
-                self.lastfm_espera = None;
+                self.servicos.lastfm_espera = None;
                 self.dialogos.erro_dialogo = None;
                 self.dialogos.mostrar(Dialogo::Servicos);
             }
@@ -147,7 +160,7 @@ impl Casca {
             }
             AcaoServico::AbrirUrl(u) => cx.open_url(u),
             AcaoServico::ReabrirLastfm => {
-                if let Some((url, _, _)) = &self.lastfm_espera {
+                if let Some((url, _, _)) = &self.servicos.lastfm_espera {
                     cx.open_url(url);
                 }
             }
@@ -168,7 +181,7 @@ impl Casca {
             return;
         }
         self.tocar_som(if novo { Som::Chegou } else { Som::Enviado });
-        self.avisar_atalhos = o == Opcao::Atalhos && novo;
+        self.integracao.avisar_atalhos = o == Opcao::Atalhos && novo;
         self.reconfigurar_integracao();
         if o == Opcao::CapaNoIcone {
             self.atualizar_icone_da_janela();
@@ -186,7 +199,7 @@ impl Casca {
             let ph = ph.to_owned();
             cx.new(|cx| InputState::new(window, cx).placeholder(ph).masked(true))
         };
-        self.campos_servico = match &d {
+        self.servicos.campos = match &d {
             Dialogo::Lastfm => vec![
                 secreto(tr!("Chave da API (32 letras e números)"), window, cx),
                 secreto(tr!("Segredo compartilhado"), window, cx),
@@ -243,7 +256,7 @@ impl Casca {
             }
             _ => Vec::new(),
         };
-        if let Some(c) = self.campos_servico.first().cloned() {
+        if let Some(c) = self.servicos.campos.first().cloned() {
             c.update(cx, |s, cx| s.focus(window, cx));
         }
         self.fechar_menu_ctx();
@@ -262,7 +275,8 @@ impl Casca {
     /// Enter / botão principal num diálogo de serviço.
     pub fn confirmar_servico(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let campo = |me: &Self, i: usize, cx: &Context<Self>| {
-            me.campos_servico
+            me.servicos
+                .campos
                 .get(i)
                 .map(|e| e.read(cx).value().trim().to_owned())
                 .unwrap_or_default()
@@ -290,7 +304,7 @@ impl Casca {
                         match r {
                             Ok((url, token)) => {
                                 me.dialogos.erro_dialogo = None;
-                                me.lastfm_espera = Some((url.clone(), token, Instant::now()));
+                                me.servicos.lastfm_espera = Some((url.clone(), token, Instant::now()));
                                 me.dialogos.mostrar(Dialogo::LastfmEspera);
                                 cx.open_url(&url);
                                 me.esperar_lastfm(cx);
@@ -309,7 +323,8 @@ impl Casca {
             Some(Dialogo::Soulseek) => {
                 let usuario = campo(self, 0, cx);
                 let senha = self
-                    .campos_servico
+                    .servicos
+                    .campos
                     .get(1)
                     .map(|e| e.read(cx).value().to_string())
                     .unwrap_or_default();
@@ -410,7 +425,8 @@ impl Casca {
             loop {
                 cx.background_executor().timer(Duration::from_millis(2500)).await;
                 let Ok(Some((token, desde, motor))) = this.update(cx, |me, _| {
-                    me.lastfm_espera
+                    me.servicos
+                        .lastfm_espera
                         .as_ref()
                         .map(|(_, t, d)| (t.clone(), *d, me.motor.clone()))
                 }) else {
@@ -418,7 +434,7 @@ impl Casca {
                 };
                 if desde.elapsed() > Duration::from_secs(300) {
                     let _ = this.update(cx, |me, cx| {
-                        me.lastfm_espera = None;
+                        me.servicos.lastfm_espera = None;
                         me.dialogos.mostrar(Dialogo::Lastfm);
                         me.dialogos.erro_dialogo =
                             Some(tr!("O tempo para autorizar acabou. Clique em Continuar para tentar de novo.").into());
@@ -431,12 +447,12 @@ impl Casca {
                     .spawn(async move { motor.lastfm_concluir(&token) })
                     .await;
                 let fim = this.update(cx, |me, cx| {
-                    if me.lastfm_espera.is_none() {
+                    if me.servicos.lastfm_espera.is_none() {
                         return true;
                     }
                     match r {
                         Ok(Some(u)) => {
-                            me.lastfm_espera = None;
+                            me.servicos.lastfm_espera = None;
                             if matches!(me.dialogos.dialogo, Some(Dialogo::LastfmEspera)) {
                                 me.dialogos.mostrar(Dialogo::Servicos);
                             }
@@ -447,7 +463,7 @@ impl Casca {
                         }
                         Ok(None) => false,
                         Err(e) => {
-                            me.lastfm_espera = None;
+                            me.servicos.lastfm_espera = None;
                             me.dialogos.mostrar(Dialogo::Lastfm);
                             me.dialogos.erro_dialogo = Some(e.to_string());
                             cx.notify();

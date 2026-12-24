@@ -374,7 +374,7 @@ impl Casca {
     fn guia_estado(&mut self, tom: TomGuia, frase: &str, v: &V, cx: &mut Context<Self>) -> Div {
         let c = cor_do_tom(tom, v);
         let simbolo = match tom {
-            TomGuia::Andando if self.reduzido => ico("loader-circle", 16.0, c),
+            TomGuia::Andando if self.aparencia.reduzido => ico("loader-circle", 16.0, c),
             TomGuia::Andando => {
                 self.agendar_tique(Duration::from_millis(33), cx);
                 Self::girando(16.0, v)
@@ -872,7 +872,7 @@ impl Casca {
 
     /// O anel em volta do alvo: pulsa devagar (parado no movimento reduzido).
     pub(crate) fn guia_anel(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<BoxShadow> {
-        let a = if self.reduzido {
+        let a = if self.aparencia.reduzido {
             // sem animação, só confere de vez em quando se o destaque já venceu
             self.agendar_tique(Duration::from_secs(2), cx);
             0.6

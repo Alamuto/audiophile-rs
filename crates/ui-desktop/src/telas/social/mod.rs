@@ -772,7 +772,7 @@ impl Casca {
 
     /// A janela não está na frente (minimizada, na bandeja ou atrás de outra).
     pub fn janela_fora(&self) -> bool {
-        self.hwnd != 0 && !crate::sistema::em_frente(self.hwnd)
+        self.integracao.hwnd != 0 && !crate::sistema::em_frente(self.integracao.hwnd)
     }
 
     /// Notificação do Windows, só com a janela fora da frente (na frente, o aviso do próprio app basta).
@@ -787,8 +787,8 @@ impl Casca {
 
     /// Clicaram numa notificação do Windows: traz a janela e abre o que ela anunciava.
     pub fn abrir_aviso(&mut self, alvo: &str, window: &mut Window, cx: &mut Context<Self>) {
-        if self.hwnd != 0 {
-            crate::sistema::mostrar(self.hwnd);
+        if self.integracao.hwnd != 0 {
+            crate::sistema::mostrar(self.integracao.hwnd);
         }
         match alvo.split_once(':') {
             Some(("privada", u)) => self.executar_social(&AcaoSocial::ConversarCom(u.to_owned()), window, cx),

@@ -611,7 +611,7 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     let mut campos = 0;
     b.com_casca(|me, _, _| {
         if matches!(me.dialogos.dialogo, Some(crate::dialogos::Dialogo::FichaNavegador)) {
-            campos = me.campos_servico.len();
+            campos = me.servicos.campos.len();
         }
     });
     if campos != 2 {
@@ -630,7 +630,8 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     b.com_casca(|me, _, cx| {
         ficou = (
             matches!(me.dialogos.dialogo, Some(crate::dialogos::Dialogo::FichaNavegador)),
-            me.campos_servico
+            me.servicos
+                .campos
                 .first()
                 .map(|c| c.read(cx).value().to_string())
                 .unwrap_or_default(),
@@ -645,7 +646,7 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     }
     b.com_casca(|me, w, cx| {
         for (i, x) in ["NAVEGADOR_EXEMPLO_HOME", "motor-{version}"].into_iter().enumerate() {
-            if let Some(c) = me.campos_servico.get(i).cloned() {
+            if let Some(c) = me.servicos.campos.get(i).cloned() {
                 c.update(cx, |s, cx| s.set_value(x, w, cx));
             }
         }

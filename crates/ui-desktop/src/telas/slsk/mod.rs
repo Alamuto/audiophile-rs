@@ -2019,7 +2019,7 @@ impl Casca {
         self.dialogos.erro_dialogo = None;
         self.dialogos.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
-        if self.reduzido {
+        if self.aparencia.reduzido {
             self.dialogos.dialogo = None;
         }
         self.slsk.testar = true;

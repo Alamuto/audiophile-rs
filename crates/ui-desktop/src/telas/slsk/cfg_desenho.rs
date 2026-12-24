@@ -444,7 +444,7 @@ impl Casca {
     /// Opções que quase ninguém mexe: fechadas por padrão, mas a busca das configurações acha todas.
     #[allow(clippy::vec_init_then_push)] // uma linha por vez: cada uma pede o self mutável
     fn linhas_avancado(&mut self, c: &ConfigSoulseek, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
-        let buscando = !self.busca_config.read(cx).value().trim().is_empty();
+        let buscando = !self.config.busca.read(cx).value().trim().is_empty();
         let aberto = self.slsk.ver_avancado || buscando;
         self.alvo("slsk_avancado", "smooth", if aberto { 1.0 } else { 0.0 });
         let k = self.v("slsk_avancado", 0.0).clamp(0.0, 1.0);

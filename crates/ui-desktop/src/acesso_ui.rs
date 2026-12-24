@@ -361,7 +361,7 @@ impl Casca {
         };
         let alto = quer_contraste(&op.alto_contraste, do_windows);
         if alto != CONTRASTE.replace(alto) {
-            let m = self.modo_tema;
+            let m = self.aparencia.modo_tema;
             self.mudar_tema(m, window);
             self.recalcular_acento(cx);
         }
@@ -404,7 +404,7 @@ impl Casca {
             return;
         }
         self.acesso.teclado = quer;
-        let hwnd = self.hwnd;
+        let hwnd = self.integracao.hwnd;
         if !quer {
             self.acesso.coberto = 0.0;
         }

@@ -31,33 +31,33 @@ fn passo_nav() -> f32 {
 
 impl Casca {
     pub(crate) fn tela_config(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        if self.rolar_config_fim > 0 {
-            self.rolar_config_fim -= 1;
-            let max = self.config_rolagem.max_offset().y;
-            self.config_rolagem.set_offset(point(px(0.0), -max));
+        if self.config.rolar_fim > 0 {
+            self.config.rolar_fim -= 1;
+            let max = self.config.rolagem.max_offset().y;
+            self.config.rolagem.set_offset(point(px(0.0), -max));
             cx.notify();
         }
         // o tutorial trouxe a pessoa até aqui: rola até o botão dele, depois de o conteúdo novo assentar
         if self.guia.rolar {
-            let (caixa, area) = (self.guia.caixa.get(), self.config_rolagem.bounds());
+            let (caixa, area) = (self.guia.caixa.get(), self.config.rolagem.bounds());
             if let Some(b) = caixa
                 && self.v("secao_cfg", 1.0) > 0.98
             {
                 let fora = f32::from(b.origin.y) - (f32::from(area.origin.y) + f32::from(area.size.height) * 0.4);
-                let y = f32::from(self.config_rolagem.offset().y) - fora;
-                let max = f32::from(self.config_rolagem.max_offset().y);
-                self.config_rolagem.set_offset(point(px(0.0), px(y.clamp(-max, 0.0))));
+                let y = f32::from(self.config.rolagem.offset().y) - fora;
+                let max = f32::from(self.config.rolagem.max_offset().y);
+                self.config.rolagem.set_offset(point(px(0.0), px(y.clamp(-max, 0.0))));
                 self.guia.rolar = false;
             }
             cx.notify();
         }
-        let consulta = crate::telas::playlists::dobrar_busca(&self.busca_config.read(cx).value());
+        let consulta = crate::telas::playlists::dobrar_busca(&self.config.busca.read(cx).value());
         let k = self.v("secao_cfg", 1.0).clamp(0.0, 1.0);
 
         // conteúdo: a seção escolhida, ou o que casa com a busca em todas
         let mut corpo = div().flex().flex_col().gap(px(18.0)).pb(px(48.0));
         if consulta.is_empty() {
-            let s = self.secao_config;
+            let s = self.config.secao;
             corpo = corpo.child(
                 div()
                     .flex()
@@ -141,7 +141,7 @@ impl Casca {
                 div()
                     .flex_1()
                     .min_w_0()
-                    .child(Entrada::nova(&self.busca_config, v).limpavel()),
+                    .child(Entrada::nova(&self.config.busca, v).limpavel()),
             );
         let cabeca = div()
             .flex()
@@ -162,7 +162,7 @@ impl Casca {
             .min_w_0()
             .h_full()
             .overflow_y_scroll()
-            .track_scroll(&self.config_rolagem)
+            .track_scroll(&self.config.rolagem)
             .pr(px(8.0))
             .child(div().max_w(px(760.0)).child(corpo));
 
@@ -186,7 +186,7 @@ impl Casca {
                             .flex_none()
                             .h_full()
                             .overflow_y_scroll()
-                            .track_scroll(&self.nav_cfg_rolagem)
+                            .track_scroll(&self.config.nav_rolagem)
                             .child(self.nav_config(!consulta.is_empty(), v, cx)),
                     )
                     .child(conteudo),
@@ -197,13 +197,13 @@ impl Casca {
 
     /// Lista das seções, com a pílula do escolhido deslizando em mola.
     fn nav_config(&mut self, buscando: bool, v: &V, cx: &mut Context<Self>) -> Div {
-        let i_sel = Secao::TODAS.iter().position(|s| *s == self.secao_config).unwrap_or(0) as f32;
+        let i_sel = Secao::TODAS.iter().position(|s| *s == self.config.secao).unwrap_or(0) as f32;
         // seção nova fora da parte visível da lista: rola até ela (só quando muda; rolar à mão continua livre)
-        if self.nav_cfg_vista != Some(i_sel as usize) {
-            let area = f32::from(self.nav_cfg_rolagem.bounds().size.height);
+        if self.config.nav_vista != Some(i_sel as usize) {
+            let area = f32::from(self.config.nav_rolagem.bounds().size.height);
             if area > 0.0 {
-                self.nav_cfg_vista = Some(i_sel as usize);
-                let y = -f32::from(self.nav_cfg_rolagem.offset().y);
+                self.config.nav_vista = Some(i_sel as usize);
+                let y = -f32::from(self.config.nav_rolagem.offset().y);
                 let (topo, fim) = (passo_nav() * i_sel, passo_nav() * i_sel + alvo(ALTURA_NAV));
                 let novo = if topo < y {
                     topo
@@ -212,7 +212,7 @@ impl Casca {
                 } else {
                     y
                 };
-                self.nav_cfg_rolagem.set_offset(point(px(0.0), px(-novo)));
+                self.config.nav_rolagem.set_offset(point(px(0.0), px(-novo)));
             }
         }
         self.alvo("nav_cfg", "smooth", i_sel);
@@ -246,7 +246,7 @@ impl Casca {
                     ),
             );
         for (i, s) in Secao::TODAS.into_iter().enumerate() {
-            let sel = s == self.secao_config && !buscando;
+            let sel = s == self.config.secao && !buscando;
             let hk = format!("h_nav_cfg{i}");
             let h = self.v(&hk, 0.0);
             nav = nav.child(
@@ -274,7 +274,7 @@ impl Casca {
                     }))
                     .on_click(cx.listener(move |me, _, w, cx| {
                         // escolher uma seção limpa a busca
-                        me.busca_config.update(cx, |b, cx| b.set_value("", w, cx));
+                        me.config.busca.update(cx, |b, cx| b.set_value("", w, cx));
                         me.executar(&c(AcaoConfig::Secao(s)), w, cx);
                     })),
             );
@@ -329,16 +329,17 @@ impl Casca {
     ) -> Linha {
         let h = self.v(&format!("h_{id}"), 0.0);
         if h >= 0.5 {
-            self.linhas_abertas.insert(id);
+            self.config.linhas_abertas.insert(id);
         }
         // com o dedo não há "passar por cima"
-        let aberta = self.linhas_abertas.contains(id) || crate::acesso_ui::toque() || crate::tokens::escala() > 1.2;
+        let aberta =
+            self.config.linhas_abertas.contains(id) || crate::acesso_ui::toque() || crate::tokens::escala() > 1.2;
         let clicavel = acao.is_some();
         let ligado = match &acao {
             Some(Acao::Config(AcaoConfig::Alternar(k))) => Some(k.ler(&self.motor.config())),
-            Some(Acao::AlternarMovimento) => Some(self.reduzido),
+            Some(Acao::AlternarMovimento) => Some(self.aparencia.reduzido),
             Some(Acao::AlternarSons) => Some(self.sons_ligados),
-            Some(Acao::AlternarCorDaCapa) => Some(self.cor_da_capa),
+            Some(Acao::AlternarCorDaCapa) => Some(self.aparencia.cor_da_capa),
             _ => None,
         };
         // retorno R9, item 23: linhas mais calmas: ícone sem caixa colorida e a explicação numa linha só,
@@ -460,19 +461,21 @@ impl Casca {
         let valor = self.valor_ajuste(aj);
         let quanto = aj.fracao(valor);
         let chave = format!("aj_{aj:?}");
-        if self.arrastando_ajuste != Some(aj) {
+        if self.config.arrastando_ajuste != Some(aj) {
             self.alvo(&chave, "snappy", quanto);
         }
-        let f = if self.arrastando_ajuste == Some(aj) {
+        let f = if self.config.arrastando_ajuste == Some(aj) {
             quanto
         } else {
             self.v(&chave, quanto).clamp(0.0, 1.0)
         };
         let hk = format!("h_{id}");
-        let h = self
-            .v(&hk, 0.0)
-            .max(if self.arrastando_ajuste == Some(aj) { 1.0 } else { 0.0 });
-        let b = self.ajuste_bounds.entry(aj).or_default().clone();
+        let h = self.v(&hk, 0.0).max(if self.config.arrastando_ajuste == Some(aj) {
+            1.0
+        } else {
+            0.0
+        });
+        let b = self.config.ajuste_bounds.entry(aj).or_default().clone();
         let alt = alvo(22.0);
         let cor_trilho = if habilitado { v.acento } else { v.p.text_muted };
         div()
@@ -543,8 +546,8 @@ impl Casca {
                             MouseButton::Left,
                             cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
                                 cx.stop_propagation();
-                                me.arrastando_ajuste = Some(aj);
-                                if let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get()) {
+                                me.config.arrastando_ajuste = Some(aj);
+                                if let Some(b) = me.config.ajuste_bounds.get(&aj).map(|b| b.get()) {
                                     let f = crate::render::fracao_ajuste(aj, &b, ev.position);
                                     me.ajustar(aj, f);
                                 }
@@ -584,9 +587,9 @@ impl Casca {
         const ALTURA: f32 = 210.0;
         let l = self.filtros_na_tela();
         let n = l.len();
-        let sel = self.eq_sel.min(n.saturating_sub(1));
+        let sel = self.config.eq_sel.min(n.saturating_sub(1));
         let curva = eq_curva(&l, 240);
-        let r = match self.eq_arrasto {
+        let r = match self.config.eq_arrasto {
             Some((_, r)) => r,
             None => eq_faixa(
                 curva
@@ -658,7 +661,7 @@ impl Casca {
             d += passo_db;
         }
         // a curva somada, com o preenchimento até o zero
-        let caixa = self.eq_caixa.clone();
+        let caixa = self.config.eq_caixa.clone();
         let pontos: Vec<(f32, f32)> = curva
             .iter()
             .enumerate()
@@ -1336,7 +1339,9 @@ impl Casca {
             v,
             cx,
         );
-        let sw = self.chave_liga("movimento", self.reduzido, true, v).into_any_element();
+        let sw = self
+            .chave_liga("movimento", self.aparencia.reduzido, true, v)
+            .into_any_element();
         let mov = self.linha_cfg(
             "cfg_movimento",
             "wind",
@@ -1385,7 +1390,10 @@ impl Casca {
     }
 
     fn blocos_aparencia(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
-        let i_tema = ModoTema::TODOS.iter().position(|m| *m == self.modo_tema).unwrap_or(0);
+        let i_tema = ModoTema::TODOS
+            .iter()
+            .position(|m| *m == self.aparencia.modo_tema)
+            .unwrap_or(0);
         let opcoes: Vec<(&'static str, &'static str)> = ModoTema::TODOS
             .iter()
             .map(|m| {
@@ -1415,7 +1423,7 @@ impl Casca {
             cx,
         );
         let sw = self
-            .chave_liga("cor_capa", self.cor_da_capa, true, v)
+            .chave_liga("cor_capa", self.aparencia.cor_da_capa, true, v)
             .into_any_element();
         let cor = self.linha_cfg(
             "cfg_cor_capa",
@@ -1554,7 +1562,7 @@ impl Casca {
             (
                 "sistema".into(),
                 tr!("Do Windows").into(),
-                self.cor_windows.unwrap_or(padrao),
+                self.aparencia.cor_windows.unwrap_or(padrao),
                 Some("monitor"),
             ),
         ];
@@ -1618,7 +1626,7 @@ impl Casca {
 
     fn linha_destaque(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
         let (fila, nome_atual) = self.bolinhas_destaque(v, cx);
-        let capa_manda = self.cor_da_capa && self.atual.is_some();
+        let capa_manda = self.aparencia.cor_da_capa && self.atual.is_some();
         let sub = if capa_manda {
             trf!(
                 "Agora: {nome_atual} · vale quando a capa não tem cor ou a cor da capa está desligada",
@@ -1641,16 +1649,17 @@ impl Casca {
     /// Pacotes de tema: seletor, galeria com amostra de cada um (clicar aplica na hora), criar e abrir.
     fn linhas_pacotes(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
         let velho = self
+            .config
             .pacotes_vistos
             .0
             .is_none_or(|t0| t0.elapsed() > std::time::Duration::from_secs(2));
         if velho {
-            self.pacotes_vistos = (
+            self.config.pacotes_vistos = (
                 Some(std::time::Instant::now()),
                 crate::pacote::todos(&self.motor.locais().temas()),
             );
         }
-        let lista = self.pacotes_vistos.1.clone();
+        let lista = self.config.pacotes_vistos.1.clone();
         // o pacote em uso (pode ter vindo de `--pacote`, sem passar pela configuração)
         let atual = crate::pacote::dir()
             .and_then(|d| d.file_name().map(|n| n.to_string_lossy().into_owned()))
@@ -3301,7 +3310,7 @@ impl Casca {
             "cfg_globais",
             "keyboard",
             tr!("Atalhos globais"),
-            if self.atalhos_ocupados.is_empty() || !globais {
+            if self.integracao.atalhos_ocupados.is_empty() || !globais {
                 tr!("Funcionam mesmo com o app em segundo plano")
             } else {
                 tr!("Funcionam mesmo com o app em segundo plano · alguns já são usados por outro programa")
@@ -3318,7 +3327,11 @@ impl Casca {
         let mut atalhos = vec![liga_atalhos];
         for (i, nome) in ATALHOS.iter().enumerate() {
             let texto = atalho(&cfg, i);
-            let ocupado = self.atalhos_ocupados.iter().any(|o| o.eq_ignore_ascii_case(&texto));
+            let ocupado = self
+                .integracao
+                .atalhos_ocupados
+                .iter()
+                .any(|o| o.eq_ignore_ascii_case(&texto));
             let tamp = div()
                 .flex()
                 .items_center()
@@ -3734,11 +3747,11 @@ impl Casca {
                 c(AcaoConfig::EsvaziarCacheDoStreaming),
             )
             .into_any_element();
-        let usado = match self.cache_ouvir {
+        let usado = match self.config.cache_ouvir {
             Some((quando, n)) if quando.elapsed().as_secs() < 5 => n,
             _ => {
                 let n = self.motor.cache_de_ouvir_bytes();
-                self.cache_ouvir = Some((Instant::now(), n));
+                self.config.cache_ouvir = Some((Instant::now(), n));
                 n
             }
         } as f64
@@ -3786,14 +3799,14 @@ impl Casca {
             cx,
         );
         use sync::ipv6::Estado as Ipv6;
-        let ipv6 = match &self.ipv6 {
+        let ipv6 = match &self.config.ipv6 {
             Some((quando, e)) if quando.elapsed().as_secs() < 5 => e.clone(),
             _ => {
                 let e = match self.motor.remoto() {
                     Some(r) => r.servidor().ipv6(),
                     None => sync::ipv6::estado_sem_canal(),
                 };
-                self.ipv6 = Some((Instant::now(), e.clone()));
+                self.config.ipv6 = Some((Instant::now(), e.clone()));
                 e
             }
         };
@@ -3818,7 +3831,7 @@ impl Casca {
         };
         let ligar = match ipv6 {
             Ipv6::DesligadoNaPlaca { guid } => {
-                let rotulo = if self.ipv6_ligando {
+                let rotulo = if self.config.ipv6_ligando {
                     tr!("Esperando o Windows…")
                 } else {
                     tr!("Ligar IPv6")
@@ -4402,6 +4415,7 @@ impl Casca {
         };
         let locais = self.motor.locais().clone();
         let origens = self
+            .config
             .migracao_origens
             .get_or_insert_with(|| migracao::descrever(&migracao::Origens::achar()))
             .clone();
@@ -4453,7 +4467,7 @@ impl Casca {
         ];
         for (id, ic, titulo, sub, acao) in defs {
             let hab = (id == "mig_simular" || !portatil)
-                && (id != "mig_simular" || !self.migracao_rodando)
+                && (id != "mig_simular" || !self.config.migracao_rodando)
                 && (id != "mig_desfazer"
                     || migracao::pontos(&locais)
                         .iter()
@@ -4481,6 +4495,7 @@ impl Casca {
         ];
 
         if let Some(u) = self
+            .config
             .migracao_ultimo
             .get_or_insert_with(|| {
                 std::fs::read_to_string(migracao::pasta_pontos(&locais).join("ultimo.txt")).unwrap_or_default()
@@ -4492,6 +4507,7 @@ impl Casca {
             && !u.is_empty()
         {
             let resumo = self
+                .config
                 .migracao_ultimo
                 .as_deref()
                 .unwrap_or("")
@@ -4531,8 +4547,8 @@ impl Casca {
             });
         }
 
-        match &self.migracao_rel {
-            _ if self.migracao_rodando => blocos.push(Bloco {
+        match &self.config.migracao_rel {
+            _ if self.config.migracao_rodando => blocos.push(Bloco {
                 titulo: tr!("Simulação"),
                 linhas: vec![texto(
                     tr!("Simulando…").into(),
@@ -4636,7 +4652,7 @@ impl Casca {
         let guardadas = core_store::copias::listar(&self.motor.locais().banco());
         let mut copias = Vec::new();
         for (copia, (id, id_botao)) in guardadas.iter().zip(IDS) {
-            let armada = self.volta_armada.as_ref() == Some(&copia.arquivo);
+            let armada = self.config.volta_armada.as_ref() == Some(&copia.arquivo);
             let botao = self.botao(
                 id_botao,
                 Some("rotate-ccw"),

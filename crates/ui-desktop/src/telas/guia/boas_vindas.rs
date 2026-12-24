@@ -76,7 +76,7 @@ impl Casca {
         // a aura do fundo respira devagar nos primeiros segundos e depois para onde está: parada, a tela não
         // redesenha (questionário R9, item 5: antes eram 30 quadros/s, 5–9% de CPU, enquanto ficava aberta)
         let t_ = segundos_desde_inicio().min(RESPIRA_S);
-        if !self.reduzido && t_ < RESPIRA_S {
+        if !self.aparencia.reduzido && t_ < RESPIRA_S {
             self.agendar_tique(Duration::from_millis(33), cx);
         }
         let ent = self.v("bv_entra", 1.0).clamp(0.0, 1.0);
@@ -100,7 +100,7 @@ impl Casca {
                     .bg(hsla(cor::misturar(com_alfa(v.p.text, 0.22), v.acento, a))),
             );
         }
-        let (ax, ay) = if self.reduzido {
+        let (ax, ay) = if self.aparencia.reduzido {
             (0.0, 0.0)
         } else {
             ((t_ * 0.21).sin() * 60.0, (t_ * 0.17).cos() * 40.0)

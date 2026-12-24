@@ -480,7 +480,8 @@ impl Casca {
             self.abrir_para_captura("config:0", window, cx);
             let acao = crate::telas::config::AcaoConfig::Pacote(id.to_owned());
             self.executar(&Acao::Config(acao), window, cx);
-            self.config_rolagem
+            self.config
+                .rolagem
                 .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-900.0)));
             return;
         }
@@ -564,9 +565,9 @@ impl Casca {
         // `plugins`: a seção; `plugins:ARQUIVO` e `plugins_navegador:ARQUIVO` perguntam se instala
         if let Some(r) = qual.strip_prefix("plugins") {
             self.ir(Tela::Config);
-            self.secao_config = crate::telas::config::Secao::Plugins;
+            self.config.secao = crate::telas::config::Secao::Plugins;
             if r == "_fim" {
-                self.rolar_config_fim = 3;
+                self.config.rolar_fim = 3;
             }
             use crate::telas::plugins::AcaoPlugins;
             let abrir = r.strip_prefix(':').map(|a| AcaoPlugins::Abrir(a.into()));
@@ -588,13 +589,14 @@ impl Casca {
                 cx,
             );
             self.saidas_demo(qual);
-            self.config_rolagem
+            self.config
+                .rolagem
                 .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-780.0)));
             return;
         }
         if qual == "config_esteira" || qual == "config_esteira_fim" {
             if qual.ends_with("_fim") {
-                self.rolar_config_fim = 3;
+                self.config.rolar_fim = 3;
             }
             self.ir(Tela::Config);
             self.executar(
@@ -617,7 +619,8 @@ impl Casca {
                 cx,
             );
             self.atualizacoes_procurar(false, qual == "atualizar_baixar", cx);
-            self.config_rolagem
+            self.config
+                .rolagem
                 .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-5000.0)));
             return;
         }
@@ -637,7 +640,8 @@ impl Casca {
                 cx,
             );
             if qual == "migracao_simular_meio" {
-                self.config_rolagem
+                self.config
+                    .rolagem
                     .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(-1150.0)));
             }
             return;
@@ -858,7 +862,8 @@ impl Casca {
                     }
                     // `cfg_autoeq:ARQUIVO`: importa o perfil e mostra o equalizador
                     _ if q.starts_with("cfg_autoeq:") => {
-                        self.busca_config
+                        self.config
+                            .busca
                             .update(cx, |i, cx| i.set_value("equalizador", window, cx));
                         let arq = std::path::PathBuf::from(&q["cfg_autoeq:".len()..]);
                         self.executar(&cfg(AcaoConfig::AutoEqDe(arq)), window, cx);
@@ -867,7 +872,7 @@ impl Casca {
                     _ if q.starts_with("cfg_busca") => {
                         let texto = q.split_once(':').map_or("crossfade", |(_, t)| t);
                         let texto = texto.strip_prefix("slsk").unwrap_or(texto).replace('_', " ");
-                        self.busca_config.update(cx, |i, cx| i.set_value(texto, window, cx));
+                        self.config.busca.update(cx, |i, cx| i.set_value(texto, window, cx));
                     }
                     _ => {
                         // `cfg3_fim`: a seção rolada até o fim
@@ -879,7 +884,7 @@ impl Casca {
                             self.slsk.ver_avancado = true;
                         }
                         if fim == "fim" || fim == "avancado" {
-                            self.rolar_config_fim = 3;
+                            self.config.rolar_fim = 3;
                         }
                     }
                 }
@@ -897,7 +902,7 @@ impl Casca {
             }
             "lastfm_espera" => {
                 self.executar(&Acao::Servico(AcaoServico::Painel), window, cx);
-                self.lastfm_espera = Some((
+                self.servicos.lastfm_espera = Some((
                     "https://www.last.fm/api/auth".into(),
                     String::new(),
                     std::time::Instant::now(),
@@ -907,6 +912,7 @@ impl Casca {
             "artista_foto" => {
                 // o primeiro artista que já tem foto baixada
                 let nome = self
+                    .integracao
                     .artistas_info
                     .values()
                     .filter(|a| !a.imagem.is_empty() && !a.bio.is_empty())

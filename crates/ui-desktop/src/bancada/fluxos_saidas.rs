@@ -113,7 +113,7 @@ pub fn faltam(b: &mut Bancada) -> Result<Option<String>, String> {
         }
         me.saidas_ui.previa = None;
         // a seção seguinte abre no alto
-        me.config_rolagem.set_offset(Default::default());
+        me.config.rolagem.set_offset(Default::default());
         if let Some(c) = antes {
             let _ = me.motor.mudar_config(|x| *x = engine::Config::clone(&c));
         }

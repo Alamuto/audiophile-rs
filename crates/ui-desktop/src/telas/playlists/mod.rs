@@ -996,7 +996,7 @@ impl Casca {
                     }
                 }
                 let caminhos = self.listas.itens.iter().map(|it| it.caminho.clone()).collect();
-                self.icone_playlist = Some((capas, caminhos));
+                self.integracao.icone_playlist = Some((capas, caminhos));
                 self.lista_tocando = self.listas.sel;
                 self.atualizar_icone_da_janela();
             }

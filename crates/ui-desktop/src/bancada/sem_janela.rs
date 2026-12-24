@@ -351,9 +351,9 @@ pub fn iniciar(p: &Pedido) -> Result<Bancada, String> {
         quadros_ms: Vec::new(),
     };
     b.com_casca(move |me, w, _| {
-        me.papeis_de = Casca::papeis_do_modo(tema, w);
-        me.papeis_para = me.papeis_de;
-        me.modo_tema = tema;
+        me.aparencia.papeis_de = Casca::papeis_do_modo(tema, w);
+        me.aparencia.papeis_para = me.aparencia.papeis_de;
+        me.aparencia.modo_tema = tema;
     });
     b.quadros(4);
     Ok(b)

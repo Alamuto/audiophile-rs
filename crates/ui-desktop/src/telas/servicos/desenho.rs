@@ -456,13 +456,13 @@ impl Casca {
             a3 = at.amei,
             a4 = at.mostrar
         );
-        let atalhos_sub = if self.atalhos_ocupados.is_empty() || !c.sistema.atalhos_globais {
+        let atalhos_sub = if self.integracao.atalhos_ocupados.is_empty() || !c.sistema.atalhos_globais {
             atalhos_sub
         } else {
             trf!(
                 "{atalhos_sub} · já usados por outro programa: {a0}",
                 atalhos_sub = atalhos_sub,
-                a0 = self.atalhos_ocupados.join(", ")
+                a0 = self.integracao.atalhos_ocupados.join(", ")
             )
         };
         let o_midia = self.linha_opcao(
@@ -746,7 +746,7 @@ impl Casca {
     }
 
     pub(crate) fn campo_servico(&mut self, i: usize, v: &V) -> Div {
-        match self.campos_servico.get(i).cloned() {
+        match self.servicos.campos.get(i).cloned() {
             Some(e) => {
                 let secreto = matches!(
                     self.dialogos.dialogo,

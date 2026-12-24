@@ -393,7 +393,11 @@ impl Casca {
         self.publicar_prog(ilha, frac, tempo(pos), picos.clone(), cresce, hb, grossura, v, cx);
         let frac_casca = if ilha { 0.0 } else { frac };
         let hb_casca = if ilha { 0.0 } else { hb };
-        let fase = if self.reduzido { 0.0 } else { visual::fase_onda() };
+        let fase = if self.aparencia.reduzido {
+            0.0
+        } else {
+            visual::fase_onda()
+        };
         let cor_onda = v.ac();
         let resto = hsla(com_alfa(v.p.text, 0.20 + 0.08 * hb));
         let cel = self.busca_bounds.clone();

@@ -192,7 +192,7 @@ impl Casca {
         {
             self.saidas_ui.vistas.remove(&p.chave);
         }
-        if self.tela != Tela::Config || self.secao_config != Secao::Esteira || self.saidas_ui.demo.is_some() {
+        if self.tela != Tela::Config || self.config.secao != Secao::Esteira || self.saidas_ui.demo.is_some() {
             return false;
         }
         let sits = self.motor.saidas_situacao();

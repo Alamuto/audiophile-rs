@@ -795,12 +795,12 @@ impl Render for Casca {
             self.pular_pendente = false;
             self.pular_para_tocando();
         }
-        if self.pacote_pendente {
-            self.pacote_pendente = false;
+        if self.aparencia.pacote_pendente {
+            self.aparencia.pacote_pendente = false;
             self.recarregar_visual(window, cx);
         }
         if self.colecao.is_some()
-            && let Some(s) = self.secao_inicial.take()
+            && let Some(s) = self.config.secao_inicial.take()
         {
             self.abrir_config_na(s, window, cx);
         }
@@ -895,7 +895,7 @@ impl Render for Casca {
             // fundo de capa desfocado e escurecido, em crossfade quando a capa troca
             let pf = self.v("fundo", 1.0).clamp(0.0, 1.0);
             let opacidade = 0.55 * p;
-            if let Some(f) = self.fundo_anterior.clone()
+            if let Some(f) = self.aparencia.fundo_anterior.clone()
                 && pf < 1.0
             {
                 conteudo = conteudo.child(
@@ -906,7 +906,7 @@ impl Render for Casca {
                         .opacity(opacidade * (1.0 - pf)),
                 );
             }
-            if let Some(f) = self.fundo_atual.clone() {
+            if let Some(f) = self.aparencia.fundo_atual.clone() {
                 conteudo = conteudo.child(
                     img(f)
                         .absolute()
@@ -1289,11 +1289,11 @@ impl Render for Casca {
                     let f = fracao(&me.volume_bounds.get(), ev.position.x);
                     me.definir_volume(f);
                     cx.notify();
-                } else if me.eq_arrasto.is_some() {
+                } else if me.config.eq_arrasto.is_some() {
                     me.arrastar_eq(ev.position);
                     cx.notify();
-                } else if let Some(aj) = me.arrastando_ajuste
-                    && let Some(b) = me.ajuste_bounds.get(&aj).map(|b| b.get())
+                } else if let Some(aj) = me.config.arrastando_ajuste
+                    && let Some(b) = me.config.ajuste_bounds.get(&aj).map(|b| b.get())
                 {
                     let f = fracao_ajuste(aj, &b, ev.position);
                     me.ajustar(aj, f);
@@ -1514,10 +1514,10 @@ impl Casca {
             self.player.buscar(f as f64 * d);
             self.inst.posicao = f as f64 * d;
         }
-        if self.arrastando_ajuste.is_some() {
+        if self.config.arrastando_ajuste.is_some() {
             self.soltar_ajuste();
         }
-        if self.eq_arrasto.is_some() {
+        if self.config.eq_arrasto.is_some() {
             self.soltar_eq();
         }
         if self.arrastando_volume {

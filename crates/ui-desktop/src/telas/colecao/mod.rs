@@ -188,7 +188,7 @@ impl Casca {
             m.pos = 0.0;
             m.vel = 0.0;
             m.ir(1.0);
-            if self.reduzido {
+            if self.aparencia.reduzido {
                 m.saltar();
             }
         }

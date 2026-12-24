@@ -281,9 +281,9 @@ fn main() {
                 let view = cx.new(|cx| app::Casca::new(motor, tela, window, cx));
                 view.update(cx, |me, cx| {
                     if let Some(m) = tema {
-                        me.papeis_de = app::Casca::papeis_do_modo(m, window);
-                        me.papeis_para = me.papeis_de;
-                        me.modo_tema = m;
+                        me.aparencia.papeis_de = app::Casca::papeis_do_modo(m, window);
+                        me.aparencia.papeis_para = me.aparencia.papeis_de;
+                        me.aparencia.modo_tema = m;
                     }
                     if demo || estresse {
                         me.demo = Some((Instant::now(), 0));
@@ -301,7 +301,7 @@ fn main() {
                     me.sincronizar_filtro(window, cx);
                     me.album_inicial = album;
                     me.menu_inicial = menu_ctx;
-                    me.secao_inicial = secao;
+                    me.config.secao_inicial = secao;
                     #[cfg(feature = "bancada")]
                     {
                         me.abrir_inicial = abrir.clone();

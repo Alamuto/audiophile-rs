@@ -619,7 +619,8 @@ impl Casca {
             return div();
         };
         let valor = |me: &Self, i: usize, cx: &Context<Self>| {
-            me.campos_servico
+            me.servicos
+                .campos
                 .get(i)
                 .map(|e| e.read(cx).value().trim().to_owned())
                 .unwrap_or_default()

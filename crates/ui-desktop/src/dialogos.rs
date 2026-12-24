@@ -295,7 +295,7 @@ impl Casca {
             self.dialogos.dialogo,
             Some(Dialogo::Lastfm | Dialogo::LastfmEspera | Dialogo::ListenBrainz | Dialogo::Discord)
         ) {
-            self.lastfm_espera = None;
+            self.servicos.lastfm_espera = None;
             self.dialogos.erro_dialogo = None;
             self.dialogos.mostrar(Dialogo::Servicos);
             return;
@@ -310,7 +310,7 @@ impl Casca {
         }
         self.dialogos.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
-        if self.reduzido {
+        if self.aparencia.reduzido {
             self.dialogos.dialogo = None;
         }
         window.focus(&self.foco, cx);

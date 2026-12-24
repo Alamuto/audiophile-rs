@@ -147,14 +147,14 @@ fn casca_nova(
     cx: &mut AsyncApp,
 ) -> Result<(), String> {
     let (motor, hwnd) = casca
-        .update(cx, |me, _| (me.motor.clone(), me.hwnd))
+        .update(cx, |me, _| (me.motor.clone(), me.integracao.hwnd))
         .map_err(|e| e.to_string())?;
     motor.mudar_config(|c| *c = cfg.clone()).map_err(|e| e.to_string())?;
     *casca = cx
         .update_window(janela, |_, w, cx| {
             let j = super::sem_janela::montar(motor, w, cx);
             let nova = j.casca.clone();
-            nova.update(cx, |me, _| me.hwnd = hwnd);
+            nova.update(cx, |me, _| me.integracao.hwnd = hwnd);
             w.replace_root(cx, |_, _| j);
             nova.downgrade()
         })
@@ -255,7 +255,7 @@ async fn atender(
         },
         "captura" => {
             quadros(cx, janela, 2).await;
-            let hwnd = casca.update(cx, |me, _| me.hwnd).unwrap_or(0);
+            let hwnd = casca.update(cx, |me, _| me.integracao.hwnd).unwrap_or(0);
             let nome = Path::new(&p.arquivo)
                 .file_name()
                 .map(|n| n.to_string_lossy().into_owned())
@@ -311,7 +311,7 @@ async fn atender(
             }
         }
         "janela" => {
-            let hwnd = casca.update(cx, |me, _| me.hwnd).unwrap_or(0);
+            let hwnd = casca.update(cx, |me, _| me.integracao.hwnd).unwrap_or(0);
             let r = posicionar(hwnd, p.x, p.y, p.largura, p.altura);
             quadros(cx, janela, 4).await;
             match r {

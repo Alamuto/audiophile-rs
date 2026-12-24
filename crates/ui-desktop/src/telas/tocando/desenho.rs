@@ -1307,7 +1307,7 @@ impl Casca {
             );
         }
         let mut fundo = div().absolute().size_full().bg(hsla(v.p.bg));
-        if let Some(f) = self.fundo_atual.clone() {
+        if let Some(f) = self.aparencia.fundo_atual.clone() {
             fundo = fundo.child(img(f).absolute().size_full().object_fit(ObjectFit::Cover).opacity(0.75));
         }
         fundo = fundo.child(div().absolute().size_full().bg(gpui_kit::linear_gradient(

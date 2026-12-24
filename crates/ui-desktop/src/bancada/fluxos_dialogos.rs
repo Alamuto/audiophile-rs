@@ -365,7 +365,7 @@ fn conferir(b: &mut Bancada, captura: &str, nome: &'static str, fecha_fora: bool
 /// Clique duplo no botão que confirma, com a animação de saída: a ação roda uma vez só.
 fn confirma_uma_vez(b: &mut Bancada) -> Result<(), String> {
     let mut antes = false;
-    b.com_casca(|me, _, _| antes = std::mem::replace(&mut me.reduzido, false));
+    b.com_casca(|me, _, _| antes = std::mem::replace(&mut me.aparencia.reduzido, false));
     abrir(b, "dlg_instalar_varios");
     b.quadros(60);
     esperar(b);
@@ -377,7 +377,7 @@ fn confirma_uma_vez(b: &mut Bancada) -> Result<(), String> {
         clicar(b, ok, 2);
     }
     let feitas = super::acoes_feitas();
-    b.com_casca(|me, _, _| me.reduzido = antes);
+    b.com_casca(|me, _, _| me.aparencia.reduzido = antes);
     b.quadros(4);
     match feitas.iter().filter(|a| *a == "Lista Confirmar").count() {
         1 => Ok(()),

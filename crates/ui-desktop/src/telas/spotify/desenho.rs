@@ -244,7 +244,7 @@ impl Casca {
                 )
         };
         // a espera respira devagar, para a pessoa ver que a tela está olhando
-        let pulso = if self.reduzido {
+        let pulso = if self.aparencia.reduzido {
             1.0
         } else {
             self.agendar_tique(TIQUE, cx);

@@ -629,7 +629,7 @@ impl Casca {
         // para trocar de lado ela recolhe primeiro, e sai pelo outro
         let trocar = certo.lado != g.encaixe.lado;
         let alvo = if trocar { 0.0 } else { self.mini_alvo(g) };
-        let saltar = self.reduzido || !cfg!(windows);
+        let saltar = self.aparencia.reduzido || !cfg!(windows);
         let Some(g) = self.mini.gaveta.as_mut() else {
             return false;
         };

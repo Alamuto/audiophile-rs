@@ -298,7 +298,7 @@ impl Casca {
                 self.tocar_som(Som::Chegou);
                 self.dialogos.dialogo_fechando = true;
                 self.alvo("dialogo", "smooth", 0.0);
-                if self.reduzido {
+                if self.aparencia.reduzido {
                     self.dialogos.dialogo = None;
                 }
             }

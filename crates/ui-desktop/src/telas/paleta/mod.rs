@@ -331,7 +331,7 @@ impl Casca {
                     _ => "moon",
                 },
                 titulo: trf!("Tema: {a0}", a0 = m.nome()),
-                detalhe: if m == self.modo_tema {
+                detalhe: if m == self.aparencia.modo_tema {
                     tr!("em uso").into()
                 } else {
                     String::new()
@@ -345,7 +345,7 @@ impl Casca {
             secao: tr!("Aparência"),
             icone: "palette",
             titulo: tr!("Cor da capa no app").into(),
-            detalhe: liga(self.cor_da_capa).into(),
+            detalhe: liga(self.aparencia.cor_da_capa).into(),
             atalho: None,
             acao: Acao::AlternarCorDaCapa,
         });
@@ -353,7 +353,7 @@ impl Casca {
             secao: tr!("Aparência"),
             icone: "sparkles",
             titulo: tr!("Reduzir movimento").into(),
-            detalhe: liga(self.reduzido).into(),
+            detalhe: liga(self.aparencia.reduzido).into(),
             atalho: None,
             acao: Acao::AlternarMovimento,
         });

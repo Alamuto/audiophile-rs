@@ -513,7 +513,7 @@ impl Casca {
             }
             _ => {
                 // o brilho corre pela área enquanto o arquivo é lido
-                let pulso = if self.reduzido {
+                let pulso = if self.aparencia.reduzido {
                     0.5
                 } else {
                     self.agendar_tique(TIQUE, cx);

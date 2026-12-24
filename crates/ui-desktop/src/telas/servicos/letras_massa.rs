@@ -36,6 +36,7 @@ impl Casca {
         match a {
             AcaoLetras::Procurar(so_sem_letra) => {
                 if self
+                    .servicos
                     .letras_massa
                     .as_ref()
                     .is_some_and(|p| !p.fim.load(Ordering::Relaxed))
@@ -43,8 +44,8 @@ impl Casca {
                     return;
                 }
                 let p = Arc::new(Progresso::default());
-                self.letras_massa = Some(p.clone());
-                self.letras_resumo = None;
+                self.servicos.letras_massa = Some(p.clone());
+                self.servicos.letras_resumo = None;
                 let motor = self.motor.clone();
                 let so = *so_sem_letra;
                 let p2 = p.clone();
@@ -73,7 +74,7 @@ impl Casca {
                 .detach();
             }
             AcaoLetras::Cancelar => {
-                if let Some(p) = &self.letras_massa {
+                if let Some(p) = &self.servicos.letras_massa {
                     p.cancelar.store(true, Ordering::Relaxed);
                 }
             }
@@ -92,8 +93,8 @@ impl Casca {
             r
         };
         self.avisar(texto.clone(), false);
-        self.letras_resumo = Some(texto);
-        self.letras_massa = None;
+        self.servicos.letras_resumo = Some(texto);
+        self.servicos.letras_massa = None;
         // a letra da faixa tocando pode ter mudado
         self.letra = None;
     }
@@ -108,7 +109,11 @@ impl Casca {
             (false, true) => tr!("No LRCLIB (instale um plugin de letra para procurar nele antes)"),
             (false, false) => tr!("Ligue as letras da internet ou instale um plugin de letra"),
         };
-        let rodando = self.letras_massa.clone().filter(|p| !p.fim.load(Ordering::Relaxed));
+        let rodando = self
+            .servicos
+            .letras_massa
+            .clone()
+            .filter(|p| !p.fim.load(Ordering::Relaxed));
         let el: AnyElement = match rodando {
             Some(p) => {
                 let total = p.total.load(Ordering::Relaxed);
@@ -200,7 +205,7 @@ impl Casca {
                     .flex_col()
                     .gap(px(8.0))
                     .child(div().flex().flex_wrap().gap(px(8.0)).child(todas).child(faltam))
-                    .when_some(self.letras_resumo.clone(), |d, r| {
+                    .when_some(self.servicos.letras_resumo.clone(), |d, r| {
                         d.child(
                             tipo(div(), t().tipo.caption)
                                 .font_features(tnum())

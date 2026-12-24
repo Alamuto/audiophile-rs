@@ -136,7 +136,7 @@ impl Casca {
     /// Pede o próximo quadro da barra quando a onda está mexendo (o visualizador anda sozinho, R8.9).
     pub(crate) fn tique_da_barra(&mut self, tocando: bool, cx: &mut Context<Self>) {
         let cfg = self.motor.config();
-        if cfg.interface.barra_onda && tocando && !self.reduzido {
+        if cfg.interface.barra_onda && tocando && !self.aparencia.reduzido {
             self.agendar_tique(Duration::from_millis(33), cx);
         }
     }

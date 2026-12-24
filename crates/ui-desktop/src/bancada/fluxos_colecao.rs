@@ -127,7 +127,7 @@ fn conferir_cabecalhos(b: &mut Bancada) -> Result<(), String> {
 pub(super) fn linha_de_config(b: &mut Bancada) -> Result<Option<String>, String> {
     b.ir(Tela::Config);
     let mut antes = Secao::default();
-    b.com_casca(|me, _, _| antes = me.secao_config);
+    b.com_casca(|me, _, _| antes = me.config.secao);
     let mut visto = Ok(0);
     for s in Secao::TODAS {
         trocar_secao(b, s);

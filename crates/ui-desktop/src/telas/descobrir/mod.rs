@@ -255,7 +255,7 @@ impl Casca {
                 self.descobrir.guardada = None;
                 self.descobrir.ativo = false;
                 self.descobrir.inicio = None;
-                self.icone_playlist = None;
+                self.integracao.icone_playlist = None;
                 self.lista_tocando = None;
                 self.player.tocar_fila(itens, inicio);
                 self.ir(Tela::Tocando);

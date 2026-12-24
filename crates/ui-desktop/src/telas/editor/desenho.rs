@@ -228,7 +228,7 @@ impl Casca {
             Acao::Lista(AcaoLista::Confirmar),
         );
         let andamento = feitos.map(|f| {
-            if !self.reduzido {
+            if !self.aparencia.reduzido {
                 self.agendar_tique(std::time::Duration::from_millis(80), cx);
             }
             let k = (f as f32 / n as f32).clamp(0.03, 1.0);

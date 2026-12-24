@@ -1,6 +1,7 @@
 //! A casca do app: estado, ligação com o motor e o player, navegação, tema, paleta de comandos.
 //! O desenho fica em `render.rs`.
 
+use crate::acesso_ui::papeis;
 use crate::aparencia::ModoTema;
 use crate::menu_ctx::MenuCtx;
 use crate::telas::colecao::Vistas;
@@ -22,9 +23,7 @@ use core_library::colecao::{Colecao, ColunaFaixa, OrdemAlbum, TipoArtista};
 use core_store::{Contagens, ParaTocar};
 use engine::Motor;
 use gpui_kit::component::input::{InputEvent, InputState};
-use gpui_kit::{
-    AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window,
-};
+use gpui_kit::{AppContext, Bounds, Context, Entity, FocusHandle, Pixels, ScrollHandle, Subscription, Window};
 
 use crate::capas_lru::CapasLru;
 use crate::cor::{self, Cor};
@@ -430,6 +429,10 @@ pub struct Aviso {
 }
 
 pub struct Casca {
+    pub aparencia: crate::aparencia::Aparencia,
+    pub integracao: crate::integracao::Integracao,
+    pub servicos: crate::telas::servicos::ServicosUi,
+    pub config: crate::telas::config::ConfigUi,
     pub paginas: crate::telas::paginas::PaginasUi,
     pub buscar: crate::telas::buscar::BuscarUi,
     pub inicio: crate::telas::inicio::InicioUi,
@@ -464,8 +467,6 @@ pub struct Casca {
     pub fila_len: usize,
     pub dir_capas: PathBuf,
     pub derivados: HashMap<String, crate::capa::Derivados>,
-    pub fundo_atual: Option<PathBuf>,
-    pub fundo_anterior: Option<PathBuf>,
 
     pub tela: Tela,
     pub tela_anterior: Option<Tela>,
@@ -475,22 +476,7 @@ pub struct Casca {
     /// Ctrl apertado no último clique (e quando): a navegação que ele causar abre numa aba nova.
     pub ctrl_clique: Option<Instant>,
 
-    pub modo_tema: ModoTema,
-    pub papeis_de: Papeis,
-    pub papeis_para: Papeis,
-    pub cor_da_capa: bool,
-    /// A cor de destaque do Windows (relida quando a janela volta ao foco ou o tema do sistema muda).
-    pub cor_windows: Option<Cor>,
-    /// Impressão digital do pacote de tema; mudou, o app relê (edição ao vivo).
-    pub pacote_assinatura: Option<(std::time::SystemTime, usize)>,
-    pub pacote_pendente: bool,
-    /// Pacotes instalados (relidos a cada 2 s com a tela de configurações aberta).
-    pub pacotes_vistos: (Option<std::time::Instant>, Vec<crate::pacote::Info>),
-    _aparencia: Vec<Subscription>,
     pub sons_ligados: bool,
-    pub movimento: String,
-    pub reduzido: bool,
-    pub acento_alvo: Cor,
 
     pub molas: HashMap<String, Mola>,
     pub ultimo_quadro: Option<Instant>,
@@ -623,29 +609,18 @@ pub struct Casca {
     /// o link da playlist do YouTube, na tela de trazer
     pub link_youtube: Entity<InputState>,
     pub ouvindo: Option<crate::telas::playlists::Ouvindo>,
-    /// a seção das configurações em que o app abre (depois de migrar, instalar ou atualizar)
-    pub secao_inicial: Option<crate::telas::config::Secao>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
     #[cfg(feature = "bancada")]
     pub abrir_inicial: Option<String>,
 
     // R2.6
     pub sistema: Option<crate::sistema::Sistema>,
-    /// a janela principal no Windows (esconder na bandeja, mostrar de volta)
-    pub hwnd: isize,
     /// Há faixas sendo arrastadas (mostra o painel de soltar numa playlist).
     pub arrasto_faixas: Rc<std::cell::Cell<bool>>,
     /// A janela abriu com a barra de título do Windows (a opção só vale ao reabrir).
     pub barra_sistema: bool,
-    /// A capa posta no ícone da janela agora (hash; os hashes do mosaico juntos), para não refazer à toa.
-    pub icone_capa: Option<String>,
-    /// A fila nasceu de uma playlist: as capas do mosaico dela e os caminhos das faixas. Enquanto toca uma
-    /// faixa dela, o ícone da janela é o mosaico da playlist; qualquer outra fila apaga.
-    pub icone_playlist: Option<(Vec<String>, HashSet<String>)>,
     /// A playlist de onde veio a fila que está tocando (a lateral e o cabeçalho dela mostram isso).
     pub lista_tocando: Option<i64>,
-    /// foto e resumo dos artistas, pela chave (nome dobrado)
-    pub artistas_info: HashMap<String, Rc<core_store::servicos::ArtistaInfo>>,
     /// letra pedida ao LRCLIB para esta faixa (a tela diz "procurando")
     pub letra_pedida: Option<(String, std::time::Instant)>,
     /// o LRCLIB disse que esta faixa é instrumental
@@ -658,9 +633,6 @@ pub struct Casca {
     pub letra_flutuante: bool,
     /// Filtros da lista de faixas além do texto (artista, álbum, gênero, estrelas, qualidade).
     pub facetas: core_library::facetas::Facetas,
-    /// A procura de letras em massa em curso (e o resumo da última).
-    pub letras_massa: Option<std::sync::Arc<engine::letras::Progresso>>,
-    pub letras_resumo: Option<String>,
     pub mouse: (f32, f32),
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
     pub descobrir: crate::telas::descobrir::Descobrir,
@@ -671,66 +643,18 @@ pub struct Casca {
     /// os últimos comandos escolhidos na paleta (a chave de cada um), o mais recente primeiro
     pub paleta_recentes: Vec<String>,
     pub arrastando_lateral: Option<(f32, f32)>,
-    pub faixa_servicos: Option<engine::servicos::FaixaTocando>,
-    pub midia_estado: Option<Estado>,
-    pub midia_pos: Option<(f64, Instant)>,
-    /// campos dos diálogos de serviço (chave, segredo, token, ID)
-    pub campos_servico: Vec<Entity<InputState>>,
-    /// login do Last.fm em andamento: token e quando começou
-    pub lastfm_espera: Option<(String, String, Instant)>,
-    /// artistas já pedidos com prioridade nesta sessão
-    pub artistas_pedidos: HashSet<String>,
     /// `Path::exists` lembrado para as fotos (a tela pergunta a cada quadro)
     pub existe: HashMap<PathBuf, bool>,
-    /// atalhos globais que outro programa já registrou (o painel de serviços mostra)
-    pub atalhos_ocupados: Vec<String>,
-    /// R8.7: a última simulação da migração (ou o erro) e se há uma rodando.
-    pub migracao_rel: Option<Result<engine::migracao::Relatorio, String>>,
-    pub migracao_rodando: bool,
-    pub migracao_origens: Option<Vec<engine::migracao::OrigemAchada>>,
-    pub migracao_ultimo: Option<String>,
     /// R8.8: procurar e baixar versões novas
     pub atualizacao: crate::instalar_ui::Atualizacao,
-    // R2.7: tela de configurações
-    pub secao_config: crate::telas::config::Secao,
-    /// As linhas das Configurações que o mouse já abriu: ficam abertas até trocar de seção ou de tela. Se
-    /// encolhessem quando ele sai, puxariam o que a pessoa ia clicar.
-    pub linhas_abertas: std::collections::HashSet<&'static str>,
-    pub config_rolagem: ScrollHandle,
-    /// a lista das seções rola numa janela baixa; a seção mostrada da última vez (para rolar até a nova)
-    pub nav_cfg_rolagem: ScrollHandle,
-    pub nav_cfg_vista: Option<usize>,
     /// a faixa das abas no topo: mede o espaço do quadro anterior para saber quantas abas cabem
     pub abas_rolagem: ScrollHandle,
-    /// capturas: quadros que faltam para rolar a configuração até o fim
-    pub rolar_config_fim: u8,
-    pub busca_config: Entity<InputState>,
     /// onde o último botão de menu foi clicado (os menus suspensos abrem ali)
     pub ponto_menu: (f32, f32),
-    /// configuração mudando enquanto um deslizador é arrastado (grava ao soltar)
-    pub config_em_edicao: Option<engine::config::Config>,
-    pub arrastando_ajuste: Option<crate::telas::config::Ajuste>,
-    /// Equalizador paramétrico: o filtro escolhido, o que está sendo arrastado (com a escala em dB do
-    /// gráfico no começo do arrasto) e a caixa do gráfico na tela.
-    pub eq_sel: usize,
-    pub eq_arrasto: Option<(usize, f64)>,
-    pub eq_caixa: Rc<Cell<Bounds<Pixels>>>,
-    pub ajuste_bounds: HashMap<crate::telas::config::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
     /// varredura da coleção andando: (pasta, feitos, total)
     pub varredura: Option<(String, u64, u64)>,
     /// "Atualizar agora" rodando (as revisões do observador não contam)
     pub atualizando: bool,
-    pub observador: Option<core_library::observar::Observador>,
-    /// o usuário acabou de ligar os atalhos: se algum estiver ocupado, avisa
-    pub avisar_atalhos: bool,
-    /// A cópia do banco com o primeiro clique em "Voltar" dado: o segundo fecha o app e volta.
-    pub volta_armada: Option<PathBuf>,
-    /// Quanto o cache das conversões ocupava, e quando foi lido (a tela não relê a pasta a cada quadro).
-    pub cache_ouvir: Option<(Instant, u64)>,
-    /// O IPv6 deste PC, e quando foi visto.
-    pub ipv6: Option<(Instant, sync::ipv6::Estado)>,
-    /// O pedido de administrador para ligar o IPv6 está aberto.
-    pub ipv6_ligando: bool,
     // R3.6: Soulseek
     pub slsk: crate::telas::slsk::Slsk,
     pub social: crate::telas::social::Social,
@@ -847,7 +771,6 @@ impl Casca {
             player.definir_dispositivo(Some(cfg.audio.dispositivo.clone()));
         }
         crate::telas::config::aplicar_audio(&player, &cfg.audio);
-        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar")));
         let slsk = crate::telas::slsk::Slsk::novo(window, cx);
         let social = crate::telas::social::Social::novo(window, cx);
         let procurar = crate::telas::procurar::ProcurarUi::novo(window, cx);
@@ -897,8 +820,6 @@ impl Casca {
             },
         );
 
-        let modo_tema = ModoTema::de_chave(&cfg.interface.tema);
-        let papeis = Self::papeis_do_modo(modo_tema, window);
         let dir_capas = motor.locais().capas();
         let sessao = Sessao::ler(&motor.locais().dados);
         let tela = tela_inicial
@@ -906,11 +827,11 @@ impl Casca {
             .unwrap_or(Tela::Inicio);
         let contagens = motor.contagens().unwrap_or_default();
         let inst = player.instantaneo();
-        let acento = t().acento_padrao;
+        let ui_aparencia = crate::aparencia::Aparencia::novo(&cfg, window, cx);
         // já legível no tema em que o app abre
         let lab = cor::oklab(cor::legivel(
-            acento,
-            crate::acesso_ui::pior_superficie(&papeis),
+            ui_aparencia.acento_alvo,
+            crate::acesso_ui::pior_superficie(&ui_aparencia.papeis_para),
             crate::acesso_ui::minimo_do_texto(),
         ));
         let mut molas = HashMap::new();
@@ -932,7 +853,12 @@ impl Casca {
         let ui_inicio = crate::telas::inicio::InicioUi::novo();
         let ui_buscar = crate::telas::buscar::BuscarUi::novo(&sessao, window, cx);
         let ui_paginas = crate::telas::paginas::PaginasUi::novo(&motor, window, cx);
+        let ui_config = crate::telas::config::ConfigUi::novo(window, cx);
         let mut me = Self {
+            aparencia: ui_aparencia,
+            integracao: Default::default(),
+            servicos: Default::default(),
+            config: ui_config,
             paginas: ui_paginas,
             buscar: ui_buscar,
             inicio: ui_inicio,
@@ -965,21 +891,12 @@ impl Casca {
             fila_len: 0,
             dir_capas,
             derivados: HashMap::new(),
-            fundo_atual: None,
-            fundo_anterior: None,
             tela,
             tela_anterior: None,
             abas: crate::abas::Abas::da_sessao(&sessao.abas, sessao.aba_ativa, tela),
             ctrl_clique: None,
             direcao: 1.0,
-            modo_tema,
-            papeis_de: papeis,
-            papeis_para: papeis,
-            cor_da_capa: cfg.interface.cor_da_capa,
             sons_ligados: cfg.interface.sons,
-            movimento: cfg.interface.reduzir_movimento.clone(),
-            reduzido: false,
-            acento_alvo: acento,
             molas,
             ultimo_quadro: None,
             animando: false,
@@ -989,32 +906,6 @@ impl Casca {
             itens_paleta: Vec::new(),
             sel: 0,
             _assinatura: assinatura,
-            cor_windows: crate::sistema::cor_do_windows(),
-            pacote_assinatura: crate::pacote::assinatura(),
-            pacote_pendente: false,
-            pacotes_vistos: (None, Vec::new()),
-            _aparencia: vec![
-                cx.observe_window_appearance(window, |me: &mut Self, window, cx| {
-                    me.cor_windows = crate::sistema::cor_do_windows();
-                    if me.modo_tema == ModoTema::Sistema {
-                        let m = me.modo_tema;
-                        me.mudar_tema(m, window);
-                    }
-                    me.recalcular_acento(cx);
-                    cx.notify();
-                }),
-                cx.observe_window_activation(window, |me: &mut Self, window, cx| {
-                    if !window.is_window_active() {
-                        return;
-                    }
-                    let c = crate::sistema::cor_do_windows();
-                    if c != me.cor_windows {
-                        me.cor_windows = c;
-                        me.recalcular_acento(cx);
-                        cx.notify();
-                    }
-                }),
-            ],
             busca_bounds: Rc::default(),
             aviso_altura: Rc::default(),
             volume_bounds: Rc::default(),
@@ -1103,17 +994,12 @@ impl Casca {
             nome_lista,
             link_youtube,
             ouvindo: None,
-            secao_inicial: None,
             #[cfg(feature = "bancada")]
             abrir_inicial: None,
             sistema: None,
-            hwnd: 0,
             arrasto_faixas: Rc::default(),
             barra_sistema: motor_barra_sistema,
-            icone_capa: None,
-            icone_playlist: None,
             lista_tocando: None,
-            artistas_info: HashMap::new(),
             letra_pedida: None,
             letra_instrumental: None,
             radio: None,
@@ -1121,8 +1007,6 @@ impl Casca {
             onda: None,
             letra_flutuante: false,
             facetas: Default::default(),
-            letras_massa: None,
-            letras_resumo: None,
             mouse: (0.0, 0.0),
             descobrir: Default::default(),
             trecho: crate::trecho_ui::Trecho::novo(saida_do_trecho),
@@ -1130,48 +1014,18 @@ impl Casca {
             paleta_recentes: sessao.paleta_recentes.clone(),
             largura_lateral: sessao.largura_lateral,
             arrastando_lateral: None,
-            faixa_servicos: None,
-            midia_estado: None,
-            midia_pos: None,
-            campos_servico: Vec::new(),
-            lastfm_espera: None,
-            artistas_pedidos: HashSet::new(),
             existe: HashMap::new(),
-            atalhos_ocupados: Vec::new(),
-            migracao_rel: None,
-            migracao_rodando: false,
-            migracao_origens: None,
-            migracao_ultimo: None,
             atualizacao: Default::default(),
-            secao_config: Default::default(),
-            linhas_abertas: Default::default(),
-            config_rolagem: ScrollHandle::new(),
-            nav_cfg_rolagem: ScrollHandle::new(),
-            nav_cfg_vista: None,
             abas_rolagem: ScrollHandle::new(),
-            rolar_config_fim: 0,
-            busca_config,
             ponto_menu: (0.0, 0.0),
-            config_em_edicao: None,
-            arrastando_ajuste: None,
-            eq_sel: 0,
-            eq_arrasto: None,
-            eq_caixa: Rc::default(),
-            ajuste_bounds: HashMap::new(),
             varredura: None,
             atualizando: false,
-            observador: None,
-            avisar_atalhos: false,
-            volta_armada: None,
-            cache_ouvir: None,
-            ipv6: None,
-            ipv6_ligando: false,
             slsk,
             social,
             esteira,
             aparelhos: Default::default(),
         };
-        me.reduzido = me.calcular_reduzido(cx);
+        me.aparencia.reduzido = me.calcular_reduzido(cx);
         me.restaurar(&sessao);
         me.bombear(cx);
         // as playlists já aparecem na lateral enquanto a coleção é montada
@@ -1293,7 +1147,7 @@ impl Casca {
             if let Some(m) = self.molas.get_mut("detalhe") {
                 m.pos = 0.0;
                 m.ir(1.0);
-                if self.reduzido {
+                if self.aparencia.reduzido {
                     m.saltar();
                 }
             }
@@ -1337,7 +1191,7 @@ impl Casca {
         };
         // a escondida que você escolheu tocar não é pulada
         self.paginas.tocar_explicito = Some(v[inicio].caminho.clone());
-        self.icone_playlist = None;
+        self.integracao.icone_playlist = None;
         self.lista_tocando = None;
         let bloco = self.bloco_daqui();
         self.player
@@ -1361,7 +1215,7 @@ impl Casca {
     /// Muda o alvo de uma mola (criando-a com `tipo` se não existe). No movimento reduzido, molas de
     /// espaço saltam; as de cor continuam.
     pub fn alvo(&mut self, nome: &str, tipo: &str, valor: f32) {
-        let reduzido = self.reduzido;
+        let reduzido = self.aparencia.reduzido;
         let m = self.mola(nome, || Mola::de(tipo, valor));
         m.ir(valor);
         if reduzido && !nome.starts_with("acento") && nome != "tema" && nome != "fundo" {
@@ -1402,7 +1256,7 @@ impl Casca {
         let volta = self.tela == Tela::Tocando;
         let pontas = f32::from(self.caixa_capa_toc.get().size.width) > 1.0
             && f32::from(self.caixa_capa_barra.get().size.width) > 1.0;
-        if (ida || volta) && pontas && self.atual.is_some() && !self.reduzido {
+        if (ida || volta) && pontas && self.atual.is_some() && !self.aparencia.reduzido {
             self.voo = Some(ida);
             if let Some(m) = self.molas.get_mut("voo") {
                 m.pos = 0.0;
@@ -1419,7 +1273,7 @@ impl Casca {
         if tela == Tela::Notificacoes {
             self.notificacoes.ver();
         }
-        self.linhas_abertas.clear();
+        self.config.linhas_abertas.clear();
         self.ao_ver_social();
         self.sel_faixas.clear();
         self.ancora_sel = None;
@@ -1435,7 +1289,7 @@ impl Casca {
             m.pos = 0.0;
             m.vel = 0.0;
             m.ir(1.0);
-            if self.reduzido {
+            if self.aparencia.reduzido {
                 m.saltar();
             }
         }
@@ -1475,7 +1329,7 @@ impl Casca {
             Acao::Verificador(a) => self.executar_verificador(a, window, cx),
             Acao::Procurar(crate::telas::procurar::AcaoProcurar::Instalar) => {
                 self.ir_pela_aba(Tela::Config, window, cx);
-                self.secao_config = crate::telas::config::Secao::Plugins;
+                self.config.secao = crate::telas::config::Secao::Plugins;
             }
             Acao::Procurar(a) => {
                 use crate::telas::procurar::AcaoProcurar::{Letras, OndeMais};
@@ -1631,7 +1485,7 @@ impl Casca {
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
-                    self.icone_playlist = None;
+                    self.integracao.icone_playlist = None;
                     self.lista_tocando = None;
                     self.player.tocar_fila(it, 0);
                 } else {
@@ -1653,7 +1507,7 @@ impl Casca {
                 let it = Self::no_bloco(self.itens_de_ids(ids), bloco);
                 let n = it.len();
                 if self.fila_itens.is_empty() {
-                    self.icone_playlist = None;
+                    self.integracao.icone_playlist = None;
                     self.lista_tocando = None;
                     self.player.tocar_fila(it, 0);
                 } else {
@@ -1813,9 +1667,13 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.audio.manter_taxa = m);
             }
             Acao::AlternarMovimento => {
-                self.movimento = if self.reduzido { "nao".into() } else { "sim".into() };
-                self.reduzido = self.calcular_reduzido(cx);
-                let m = self.movimento.clone();
+                self.aparencia.movimento = if self.aparencia.reduzido {
+                    "nao".into()
+                } else {
+                    "sim".into()
+                };
+                self.aparencia.reduzido = self.calcular_reduzido(cx);
+                let m = self.aparencia.movimento.clone();
                 let _ = self.motor.mudar_config(|c| c.interface.reduzir_movimento = m);
             }
             Acao::AlternarSons => {
@@ -1824,8 +1682,8 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.interface.sons = s);
             }
             Acao::AlternarCorDaCapa => {
-                self.cor_da_capa = !self.cor_da_capa;
-                let c = self.cor_da_capa;
+                self.aparencia.cor_da_capa = !self.aparencia.cor_da_capa;
+                let c = self.aparencia.cor_da_capa;
                 let _ = self.motor.mudar_config(|cf| cf.interface.cor_da_capa = c);
                 self.recalcular_acento(cx);
             }
@@ -1840,7 +1698,7 @@ impl Casca {
                 if let Ok(v) = self.motor.com_banco(|b| b.para_tocar(&[*id])) {
                     let itens: Vec<Item> = v.iter().map(item_de).collect();
                     if !itens.is_empty() {
-                        self.icone_playlist = None;
+                        self.integracao.icone_playlist = None;
                         self.lista_tocando = None;
                         self.player.tocar_fila(itens, 0);
                     }
@@ -1888,7 +1746,7 @@ impl Casca {
             return;
         }
         let bloco = self.novo_bloco(tr!("Embaralhando a coleção"), "shuffle");
-        self.icone_playlist = None;
+        self.integracao.icone_playlist = None;
         self.lista_tocando = None;
         self.player
             .tocar_fila(Self::no_bloco(v.iter().map(item_de).collect(), bloco), 0);
@@ -1944,7 +1802,7 @@ impl Casca {
         }
         let mut mola = Mola::de("smooth", 0.0);
         mola.ir(1.0);
-        if self.reduzido {
+        if self.aparencia.reduzido {
             mola.saltar();
         }
         self.aviso = Some(Aviso {
@@ -2009,7 +1867,7 @@ impl Casca {
             m.pos = 0.0;
             m.vel = 0.0;
             m.ir(1.0);
-            if self.reduzido {
+            if self.aparencia.reduzido {
                 m.saltar();
             }
         }
@@ -2141,10 +1999,10 @@ impl Casca {
                     // pacote de tema editado com o app aberto: relê no próximo quadro
                     if crate::pacote::dir().is_some() {
                         let a = crate::pacote::assinatura();
-                        if a != me.pacote_assinatura {
-                            me.pacote_assinatura = a;
+                        if a != me.aparencia.pacote_assinatura {
+                            me.aparencia.pacote_assinatura = a;
                             crate::pacote::tocar_icones();
-                            me.pacote_pendente = true;
+                            me.aparencia.pacote_pendente = true;
                             cx.notify();
                         }
                     }

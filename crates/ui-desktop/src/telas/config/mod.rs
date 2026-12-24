@@ -5,7 +5,17 @@
 
 pub(crate) mod desenho;
 
+use gpui_kit::AppContext;
+use gpui_kit::Bounds;
+use gpui_kit::Entity;
+use gpui_kit::Pixels;
+use gpui_kit::ScrollHandle;
+use gpui_kit::component::input::InputState;
+use std::cell::Cell;
+use std::collections::HashMap;
 use std::path::PathBuf;
+use std::rc::Rc;
+use std::time::Instant;
 
 use core_audio::dsp::{AjusteRg, ModoRg};
 use core_audio::player::Player;
@@ -15,6 +25,79 @@ use gpui_kit::{Context, PathPromptOptions, Window};
 use crate::app::Casca;
 use crate::dialogos::Dialogo;
 use crate::sons::Som;
+
+/// O estado da tela de Configurações.
+pub struct ConfigUi {
+    // R2.7: tela de configurações
+    pub secao: crate::telas::config::Secao,
+    /// a seção das configurações em que o app abre (depois de migrar, instalar ou atualizar)
+    pub secao_inicial: Option<crate::telas::config::Secao>,
+    /// As linhas das Configurações que o mouse já abriu: ficam abertas até trocar de seção ou de tela. Se
+    /// encolhessem quando ele sai, puxariam o que a pessoa ia clicar.
+    pub linhas_abertas: std::collections::HashSet<&'static str>,
+    pub rolagem: ScrollHandle,
+    /// a lista das seções rola numa janela baixa; a seção mostrada da última vez (para rolar até a nova)
+    pub nav_rolagem: ScrollHandle,
+    pub nav_vista: Option<usize>,
+    /// capturas: quadros que faltam para rolar a configuração até o fim
+    pub rolar_fim: u8,
+    pub busca: Entity<InputState>,
+    /// configuração mudando enquanto um deslizador é arrastado (grava ao soltar)
+    pub em_edicao: Option<engine::config::Config>,
+    pub arrastando_ajuste: Option<crate::telas::config::Ajuste>,
+    pub ajuste_bounds: HashMap<crate::telas::config::Ajuste, Rc<Cell<Bounds<Pixels>>>>,
+    /// Equalizador paramétrico: o filtro escolhido, o que está sendo arrastado (com a escala em dB do
+    /// gráfico no começo do arrasto) e a caixa do gráfico na tela.
+    pub eq_sel: usize,
+    pub eq_arrasto: Option<(usize, f64)>,
+    pub eq_caixa: Rc<Cell<Bounds<Pixels>>>,
+    /// A cópia do banco com o primeiro clique em "Voltar" dado: o segundo fecha o app e volta.
+    pub volta_armada: Option<PathBuf>,
+    /// Quanto o cache das conversões ocupava, e quando foi lido (a tela não relê a pasta a cada quadro).
+    pub cache_ouvir: Option<(Instant, u64)>,
+    /// O IPv6 deste PC, e quando foi visto.
+    pub ipv6: Option<(Instant, sync::ipv6::Estado)>,
+    /// O pedido de administrador para ligar o IPv6 está aberto.
+    pub ipv6_ligando: bool,
+    /// R8.7: a última simulação da migração (ou o erro) e se há uma rodando.
+    pub migracao_rel: Option<Result<engine::migracao::Relatorio, String>>,
+    pub migracao_rodando: bool,
+    pub migracao_origens: Option<Vec<engine::migracao::OrigemAchada>>,
+    pub migracao_ultimo: Option<String>,
+    /// Pacotes instalados (relidos a cada 2 s com a tela de configurações aberta).
+    pub pacotes_vistos: (Option<std::time::Instant>, Vec<crate::pacote::Info>),
+}
+
+impl ConfigUi {
+    pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let busca_config = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar")));
+        Self {
+            secao: Default::default(),
+            secao_inicial: None,
+            linhas_abertas: Default::default(),
+            rolagem: ScrollHandle::new(),
+            nav_rolagem: ScrollHandle::new(),
+            nav_vista: None,
+            rolar_fim: 0,
+            busca: busca_config,
+            em_edicao: None,
+            arrastando_ajuste: None,
+            ajuste_bounds: HashMap::new(),
+            eq_sel: 0,
+            eq_arrasto: None,
+            eq_caixa: Rc::default(),
+            volta_armada: None,
+            cache_ouvir: None,
+            ipv6: None,
+            ipv6_ligando: false,
+            migracao_rel: None,
+            migracao_rodando: false,
+            migracao_origens: None,
+            migracao_ultimo: None,
+            pacotes_vistos: (None, Vec::new()),
+        }
+    }
+}
 
 /// Seções da tela, na ordem da lateral.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
@@ -908,10 +991,11 @@ impl Casca {
     pub fn executar_config(&mut self, a: &AcaoConfig, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoConfig::Secao(s) => {
-                if self.secao_config != *s {
-                    self.secao_config = *s;
-                    self.linhas_abertas.clear();
-                    self.config_rolagem
+                if self.config.secao != *s {
+                    self.config.secao = *s;
+                    self.config.linhas_abertas.clear();
+                    self.config
+                        .rolagem
                         .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
                     // o conteúdo novo entra deslizando
                     self.mola("secao_cfg", || crate::mola::Mola::de("smooth", 0.0))
@@ -1237,7 +1321,7 @@ impl Casca {
                 let _ = self
                     .motor
                     .mudar_config(|c| c.sistema.atalhos = engine::config::Atalhos::default());
-                self.avisar_atalhos = true;
+                self.integracao.avisar_atalhos = true;
                 self.reconfigurar_integracao();
             }
             AcaoConfig::NivelLog(n) => {
@@ -1254,7 +1338,7 @@ impl Casca {
                 let _ = self.motor.mudar_config(|c| c.streaming.cache_gb = n);
             }
             AcaoConfig::LigarIpv6(guid) => {
-                if std::mem::replace(&mut self.ipv6_ligando, true) {
+                if std::mem::replace(&mut self.config.ipv6_ligando, true) {
                     return;
                 }
                 let guid = guid.clone();
@@ -1264,8 +1348,8 @@ impl Casca {
                         .spawn(async move { sync::ipv6::ligar(&guid) })
                         .await;
                     let _ = este.update(cx, |a, cx| {
-                        a.ipv6_ligando = false;
-                        a.ipv6 = None;
+                        a.config.ipv6_ligando = false;
+                        a.config.ipv6 = None;
                         match r {
                             sync::ipv6::Ligar::Feito => a.tocar_som(Som::Chegou),
                             sync::ipv6::Ligar::Recusado => {}
@@ -1278,7 +1362,7 @@ impl Casca {
                         for _ in 0..15 {
                             cx.background_executor().timer(std::time::Duration::from_secs(2)).await;
                             let _ = este.update(cx, |a, cx| {
-                                a.ipv6 = None;
+                                a.config.ipv6 = None;
                                 cx.notify();
                             });
                         }
@@ -1288,18 +1372,18 @@ impl Casca {
             }
             AcaoConfig::EsvaziarCacheDoStreaming => {
                 self.motor.esvaziar_cache_de_ouvir();
-                self.cache_ouvir = None;
+                self.config.cache_ouvir = None;
                 self.tocar_som(Som::Chegou);
             }
             AcaoConfig::VoltarCopia(p) => {
-                if self.volta_armada.as_ref() != Some(p) {
-                    self.volta_armada = Some(p.clone());
+                if self.config.volta_armada.as_ref() != Some(p) {
+                    self.config.volta_armada = Some(p.clone());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
                 let banco = self.motor.locais().banco();
                 let copia = core_store::copias::listar(&banco).into_iter().find(|c| c.arquivo == *p);
-                self.volta_armada = None;
+                self.config.volta_armada = None;
                 match copia.map(|c| core_store::copias::pedir_volta(&banco, Some(&c))) {
                     // a volta acontece com tudo fechado (main.rs); se algo ainda segurar o banco, na próxima abertura
                     Some(Ok(())) => cx.quit(),
@@ -1309,7 +1393,7 @@ impl Casca {
             AcaoConfig::Acento(a) => {
                 let a = a.clone();
                 let _ = self.motor.mudar_config(|c| c.interface.acento = a);
-                self.cor_windows = crate::sistema::cor_do_windows();
+                self.aparencia.cor_windows = crate::sistema::cor_do_windows();
                 self.tocar_som(Som::Chegou);
                 self.recalcular_acento(cx);
             }
@@ -1346,7 +1430,7 @@ impl Casca {
             }
             AcaoConfig::TamanhoInterface(k) => {
                 let _ = self.motor.mudar_config(|c| c.interface.tamanho = k.clone());
-                crate::zoom::reaplicar(k, self.motor.config().interface.tamanho_texto, self.hwnd);
+                crate::zoom::reaplicar(k, self.motor.config().interface.tamanho_texto, self.integracao.hwnd);
             }
             AcaoConfig::TamanhoTexto(k) => {
                 let k = *k;
@@ -1488,7 +1572,7 @@ impl Casca {
         }
         let dir = (!nome.trim().is_empty()).then(|| self.motor.locais().temas().join(nome.trim()));
         crate::pacote::definir(dir);
-        self.pacotes_vistos.0 = None;
+        self.config.pacotes_vistos.0 = None;
         self.tocar_som(Som::Chegou);
         self.recarregar_visual(window, cx);
     }
@@ -1496,7 +1580,7 @@ impl Casca {
     /// O tamanho do texto mudou: as letras pelos tokens, e o que passa de 140% pela escala da interface.
     fn reaplicar_tamanhos(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let c = self.motor.config();
-        crate::zoom::reaplicar(&c.interface.tamanho, c.interface.tamanho_texto, self.hwnd);
+        crate::zoom::reaplicar(&c.interface.tamanho, c.interface.tamanho_texto, self.integracao.hwnd);
         self.recarregar_visual(window, cx);
     }
 
@@ -1518,8 +1602,8 @@ impl Casca {
             aviso.get_or_insert_with(|| tr!("Uma fonte do pacote de tema não carregou; usando a Figtree.").into());
         }
         aviso = aviso.or_else(|| crate::pacote::avisos().into_iter().next());
-        self.pacote_assinatura = crate::pacote::assinatura();
-        let m = self.modo_tema;
+        self.aparencia.pacote_assinatura = crate::pacote::assinatura();
+        let m = self.aparencia.modo_tema;
         self.mudar_tema(m, window);
         self.recalcular_acento(cx);
         if let Some(a) = aviso {
@@ -1564,22 +1648,22 @@ impl Casca {
             return;
         }
         aj.mudar(&mut c, v);
-        self.config_em_edicao = Some(c.clone());
+        self.config.em_edicao = Some(c.clone());
         aplicar_audio(&self.player, &c.audio);
         self.alvo(&format!("aj_{aj:?}"), "snappy", aj.fracao(v));
     }
 
     /// Soltou o deslizador: grava.
     pub fn soltar_ajuste(&mut self) {
-        self.arrastando_ajuste = None;
-        if let Some(c) = self.config_em_edicao.take() {
+        self.config.arrastando_ajuste = None;
+        if let Some(c) = self.config.em_edicao.take() {
             let _ = self.motor.mudar_config(|x| *x = c);
         }
     }
 
     /// Valor mostrado por um deslizador (o que está sendo arrastado ganha do arquivo).
     pub fn valor_ajuste(&self, aj: Ajuste) -> f32 {
-        match &self.config_em_edicao {
+        match &self.config.em_edicao {
             Some(c) => aj.ler(c),
             None => aj.ler(&self.motor.config()),
         }
@@ -1625,7 +1709,8 @@ impl Casca {
     /// edição (o arrasto grava ao soltar). Ganhos de ±20 dB, Q de 0,1 a 10, 20 Hz a 20 kHz.
     pub fn mudar_eq(&mut self, gravar: bool, f: impl FnOnce(&mut Vec<engine::config::FiltroEqCfg>)) {
         let mut c = self
-            .config_em_edicao
+            .config
+            .em_edicao
             .clone()
             .unwrap_or_else(|| engine::Config::clone(&self.motor.config()));
         let mut l = filtros_editor(&c.audio);
@@ -1640,16 +1725,16 @@ impl Casca {
         c.audio.eq_ligado = true;
         aplicar_audio(&self.player, &c.audio);
         if gravar {
-            self.config_em_edicao = None;
+            self.config.em_edicao = None;
             let _ = self.motor.mudar_config(|x| *x = c);
         } else {
-            self.config_em_edicao = Some(c);
+            self.config.em_edicao = Some(c);
         }
     }
 
     /// Os filtros que a tela mostra agora (o arrasto em curso ganha do arquivo).
     pub fn filtros_na_tela(&self) -> Vec<engine::config::FiltroEqCfg> {
-        match &self.config_em_edicao {
+        match &self.config.em_edicao {
             Some(c) => filtros_editor(&c.audio),
             None => filtros_editor(&self.motor.config().audio),
         }
@@ -1695,14 +1780,14 @@ impl Casca {
                         q: std::f64::consts::SQRT_2,
                     });
                 });
-                self.eq_sel = n;
+                self.config.eq_sel = n;
             }
             AcaoEq::Adicionar => self.recusar(trf!("No máximo {n} filtros", n = EQ_MAX_FILTROS)),
             AcaoEq::Remover(i) if i < n => {
                 self.mudar_eq(true, |l| {
                     l.remove(i);
                 });
-                self.eq_sel = self.eq_sel.min(n.saturating_sub(2));
+                self.config.eq_sel = self.config.eq_sel.min(n.saturating_sub(2));
             }
             AcaoEq::Remover(_) => {}
         }
@@ -1711,7 +1796,7 @@ impl Casca {
     /// Clique no gráfico: pega o ponto mais perto (até 16 px) e começa a arrastar; dois cliques no vazio
     /// criam um filtro ali; o botão direito num ponto o tira.
     pub fn clique_eq(&mut self, pos: gpui_kit::Point<gpui_kit::Pixels>, direito: bool, cliques: usize) {
-        let b = self.eq_caixa.get();
+        let b = self.config.eq_caixa.get();
         let (w, h) = (f32::from(b.size.width), f32::from(b.size.height));
         if w < 1.0 || h < 1.0 {
             return;
@@ -1740,8 +1825,8 @@ impl Casca {
         match (perto, direito) {
             (Some(i), true) => self.acao_eq(AcaoEq::Remover(i)),
             (Some(i), false) => {
-                self.eq_sel = i;
-                self.eq_arrasto = Some((i, r));
+                self.config.eq_sel = i;
+                self.config.eq_arrasto = Some((i, r));
             }
             (None, false) if cliques >= 2 && l.len() < EQ_MAX_FILTROS => {
                 let (fc, g) = (eq_fc(px_ / w), eq_g(py_ / h, r));
@@ -1753,7 +1838,7 @@ impl Casca {
                         q: std::f64::consts::SQRT_2,
                     });
                 });
-                self.eq_sel = l.len();
+                self.config.eq_sel = l.len();
             }
             _ => {}
         }
@@ -1761,8 +1846,8 @@ impl Casca {
 
     /// Arrastando um ponto: frequência e ganho seguem o mouse (grava ao soltar).
     pub fn arrastar_eq(&mut self, pos: gpui_kit::Point<gpui_kit::Pixels>) {
-        let Some((i, r)) = self.eq_arrasto else { return };
-        let b = self.eq_caixa.get();
+        let Some((i, r)) = self.config.eq_arrasto else { return };
+        let b = self.config.eq_caixa.get();
         let (w, h) = (f32::from(b.size.width).max(1.0), f32::from(b.size.height).max(1.0));
         let fc = eq_fc((f32::from(pos.x) - f32::from(b.origin.x)) / w);
         let g = eq_g((f32::from(pos.y) - f32::from(b.origin.y)) / h, r);
@@ -1776,8 +1861,8 @@ impl Casca {
 
     /// Soltou o ponto: grava.
     pub fn soltar_eq(&mut self) {
-        self.eq_arrasto = None;
-        if let Some(c) = self.config_em_edicao.take() {
+        self.config.eq_arrasto = None;
+        if let Some(c) = self.config.em_edicao.take() {
             let _ = self.motor.mudar_config(|x| *x = c);
         }
     }
@@ -1785,7 +1870,7 @@ impl Casca {
     /// Roda do mouse num ponto (ou no escolhido): o Q (mais estreito para cima).
     /// A roda em cima de um ponto muda o Q dele; fora dos pontos devolve `false` e a página rola.
     pub fn roda_eq(&mut self, pos: gpui_kit::Point<gpui_kit::Pixels>, sobe: bool) -> bool {
-        let b = self.eq_caixa.get();
+        let b = self.config.eq_caixa.get();
         let (w, h) = (f32::from(b.size.width).max(1.0), f32::from(b.size.height).max(1.0));
         let l = self.filtros_na_tela();
         let r = eq_faixa(
@@ -1806,7 +1891,7 @@ impl Casca {
             .min_by(|a, b| a.1.total_cmp(&b.1))
             .map(|(i, _)| i);
         let Some(alvo) = alvo else { return false };
-        self.eq_sel = alvo;
+        self.config.eq_sel = alvo;
         self.acao_eq(AcaoEq::Passo(alvo, CampoEq::Q, if sobe { 1 } else { -1 }));
         true
     }
@@ -1929,11 +2014,11 @@ impl Casca {
 
     /// Liga (ou desliga) o observador das pastas, conforme a configuração.
     pub fn reiniciar_observador(&mut self) {
-        self.observador = None;
+        self.integracao.observador = None;
         let c = self.motor.config().biblioteca.clone();
         if c.observar_pastas && !c.pastas.is_empty() {
             match self.motor.observar() {
-                Ok(o) => self.observador = Some(o),
+                Ok(o) => self.integracao.observador = Some(o),
                 Err(e) => tracing::warn!(erro = %e, "observador das pastas"),
             }
         }
@@ -1948,7 +2033,8 @@ impl Casca {
         }) {
             Some((Some(Lista::EnderecoAtualizacoes), _)) => {
                 let texto = self
-                    .campos_servico
+                    .servicos
+                    .campos
                     .first()
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
@@ -1964,7 +2050,8 @@ impl Casca {
             }
             Some((Some(Lista::RelayProprio), _)) => {
                 let texto = self
-                    .campos_servico
+                    .servicos
+                    .campos
                     .first()
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
@@ -1988,7 +2075,8 @@ impl Casca {
             }
             Some((Some(Lista::NomePc), _)) => {
                 let texto = self
-                    .campos_servico
+                    .servicos
+                    .campos
                     .first()
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
@@ -2001,7 +2089,8 @@ impl Casca {
             }
             Some((Some(l), _)) => {
                 let texto = self
-                    .campos_servico
+                    .servicos
+                    .campos
                     .first()
                     .map(|e| e.read(cx).value().to_string())
                     .unwrap_or_default();
@@ -2062,7 +2151,7 @@ impl Casca {
                         mudar_atalho(c, i, s.clone());
                         c.sistema.atalhos_globais = true;
                     });
-                    self.avisar_atalhos = true;
+                    self.integracao.avisar_atalhos = true;
                     self.reconfigurar_integracao();
                     self.tocar_som(Som::Chegou);
                     self.fechar_dialogo(window, cx);
@@ -2098,10 +2187,10 @@ pub fn abrir_no_sistema(p: &std::path::Path) {
 impl Casca {
     /// R8.7: roda a simulação numa thread de trabalho (copia o perfil para uma pasta temporária).
     pub fn migracao_simular(&mut self, cx: &mut Context<Self>) {
-        if self.migracao_rodando {
+        if self.config.migracao_rodando {
             return;
         }
-        self.migracao_rodando = true;
+        self.config.migracao_rodando = true;
         let locais = self.motor.locais().clone();
         cx.spawn(async move |this, cx| {
             let r = cx
@@ -2111,8 +2200,8 @@ impl Casca {
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                me.migracao_rodando = false;
-                me.migracao_rel = Some(r);
+                me.config.migracao_rodando = false;
+                me.config.migracao_rel = Some(r);
                 cx.notify();
             });
         })
