@@ -3,6 +3,8 @@
 //! fica guardada e volta (pausada, no mesmo ponto) quando você sai, a menos que escolha "Tocar inteira".
 //! "Salvar" põe a faixa na playlist "Salvos" (criada na primeira vez, sincroniza com o celular).
 
+pub(crate) mod desenho;
+
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::sync::Arc;

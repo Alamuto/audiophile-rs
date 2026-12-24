@@ -6,8 +6,8 @@
 use std::collections::HashMap;
 use std::rc::Rc;
 
-use super::colecao::VAO;
-use super::*;
+use crate::render::colecao::VAO;
+use crate::render::*;
 
 /// Itens candidatos de cada prateleira, já na ordem; a tela tira quantos couberem numa linha.
 #[derive(Default)]
@@ -128,7 +128,7 @@ impl Casca {
     }
 
     pub(crate) fn tela_inicio(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        use crate::inicio_ui::{AcaoInicio, FILTROS, filtro_aceita};
+        use crate::telas::inicio::{AcaoInicio, FILTROS, filtro_aceita};
         let hora = chrono_hora();
         let saudacao = match hora {
             5..=11 => tr!("Bom dia"),
@@ -548,7 +548,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        use crate::inicio_ui::AcaoInicio;
+        use crate::telas::inicio::AcaoInicio;
         let k = chave.to_owned();
         let mut acoes = div().flex().items_center().gap(px(4.0));
         let botao = |me: &mut Self,

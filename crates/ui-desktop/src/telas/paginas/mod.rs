@@ -3,6 +3,11 @@
 //! faixa com Letra, Créditos e Parecidas; e "Ocultar faixa" (some das rádios, do Descobrir e do
 //! tocar do artista, e é pulada quando a fila chega nela sozinha).
 
+pub(crate) mod desenho;
+pub(crate) mod historia;
+pub(crate) mod populares;
+pub(crate) mod populares_desenho;
+
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -266,12 +271,12 @@ impl Casca {
                         trf!(
                             "{a0} em {a1}",
                             a0 = crate::listas::plural_faixas(n),
-                            a1 = crate::descobrir_ui::SALVOS
+                            a1 = crate::telas::descobrir::SALVOS
                         ),
                         false,
                     );
                 } else {
-                    self.avisar(trf!("Já estavam em {a0}", a0 = crate::descobrir_ui::SALVOS), false);
+                    self.avisar(trf!("Já estavam em {a0}", a0 = crate::telas::descobrir::SALVOS), false);
                 }
             }
             AcaoPagina::ParaCelular(caminhos) => {

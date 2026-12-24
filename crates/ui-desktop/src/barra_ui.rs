@@ -144,7 +144,7 @@ impl Casca {
     /// celular: Amei, playlist, Salvar, a seguir, fila, Baixar (mandar para o celular), Rádio, Timer,
     /// Ocultar, Compartilhar, álbum, artista, Créditos; depois o que é só do computador.
     fn menu_mais(&mut self, window: &Window) {
-        use crate::paginas_ui::AcaoPagina;
+        use crate::telas::paginas::AcaoPagina;
         let Some(a) = self.atual.clone() else { return };
         let radio = self.radio.is_some();
         let fi = self.indice_atual();

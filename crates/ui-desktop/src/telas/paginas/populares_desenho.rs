@@ -4,9 +4,9 @@
 
 use std::rc::Rc;
 
-use super::*;
-use crate::paginas_ui::AcaoPagina;
-use crate::populares_ui::{self, ItemPopular};
+use crate::render::*;
+use crate::telas::paginas::AcaoPagina;
+use crate::telas::paginas::populares::{self, ItemPopular};
 
 impl Casca {
     /// A seção, ou `None` quando não há nada a mostrar (nem popularidade nem faixa tocada).
@@ -21,14 +21,14 @@ impl Casca {
         let pop = self.populares_de(nome, cx);
         let carregando = pop.is_none();
         let pop = pop.unwrap_or_default();
-        let itens = populares_ui::juntar(&pop, faixas, &c, populares_ui::MOSTRAR);
+        let itens = populares::juntar(&pop, faixas, &c, populares::MOSTRAR);
         if itens.is_empty() && !carregando {
             return None;
         }
         let faltam: Vec<(String, String)> = itens
             .iter()
             .filter_map(|i| match i {
-                ItemPopular::Falta(p) => Some((populares_ui::consulta(nome, p), p.titulo.clone())),
+                ItemPopular::Falta(p) => Some((populares::consulta(nome, p), p.titulo.clone())),
                 ItemPopular::Tem { .. } => None,
             })
             .filter(|(q, _)| !self.populares.pedidas.contains(q))
@@ -145,7 +145,7 @@ impl Casca {
                     self.linha_popular_tem(pos, *fi, *escutas, ids.clone(), inicio, v, cx)
                 }
                 ItemPopular::Falta(p) => {
-                    let q = populares_ui::consulta(nome, p);
+                    let q = populares::consulta(nome, p);
                     let pedida = self.populares.pedidas.contains(&q);
                     self.linha_popular_falta(pos, p, q, pedida, v, cx)
                 }
@@ -201,7 +201,7 @@ impl Casca {
         let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, v, cx);
         // suas reproduções; a popular que você nunca tocou fica sem número (o lugar na lista já diz)
         let direita = if f.tocada_vezes > 0 {
-            super::colecao::plural(f.tocada_vezes as usize, tr!("vez"), tr!("vezes"))
+            crate::render::colecao::plural(f.tocada_vezes as usize, tr!("vez"), tr!("vezes"))
         } else {
             String::new()
         };

@@ -401,13 +401,17 @@ impl Casca {
             let (n, aba) = r.split_once(':').unwrap_or((r, "0"));
             if let Ok(n) = n.parse::<usize>() {
                 self.tela = Tela::Albuns;
-                self.executar(&Acao::Pagina(crate::paginas_ui::AcaoPagina::AbrirFaixa(n)), window, cx);
+                self.executar(
+                    &Acao::Pagina(crate::telas::paginas::AcaoPagina::AbrirFaixa(n)),
+                    window,
+                    cx,
+                );
                 self.faixa_aba = aba.parse().unwrap_or(0);
             }
             return;
         }
         if let Some(k) = qual.strip_prefix("explorar:") {
-            use crate::buscar_ui::Categoria;
+            use crate::telas::buscar::Categoria;
             self.tela = Tela::Buscar;
             self.busca_categoria = match k {
                 "chegou" => Some(Categoria::Chegou),

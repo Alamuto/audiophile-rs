@@ -1545,7 +1545,7 @@ impl Casca {
             // R7.10: a ordem do dicionário (seção 4), a mesma da folha de ações do celular (o Amei é a
             // linha de estrelas e coração lá em cima; "Tocar" fica antes, porque no computador o menu
             // de contexto é o jeito de tocar uma seleção)
-            use crate::paginas_ui::AcaoPagina;
+            use crate::telas::paginas::AcaoPagina;
             let fis: Vec<usize> = m.ids.iter().filter_map(|id| self.por_id.get(id).copied()).collect();
             let uma = m.ids.len() == 1;
             let item = |icone: &'static str, rotulo: String, acao: Acao| (icone, rotulo, acao, true, false, false);

@@ -12,7 +12,7 @@ use core_audio::saida::Abridor;
 use gpui_kit::Context;
 
 use crate::app::{Acao, Casca, Tela, erro_ao_tocar};
-use crate::descobrir_ui::{PREVIA, inicio_da_previa, ler_onda};
+use crate::telas::descobrir::{PREVIA, inicio_da_previa, ler_onda};
 
 /// O que o player sabe tocar; das outras, quem cuida é o programa do sistema.
 const TOCA: &[&str] = &[

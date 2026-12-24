@@ -2,10 +2,10 @@
 //! Parecidas). O álbum em duas colunas fica em `colecao.rs` (`detalhe_album`). Aqui também mora o
 //! jeito de desenhar abas sublinhadas, que a Buscar usa.
 
-use super::colecao::{VAO, plural};
-use super::*;
+use crate::render::colecao::{VAO, plural};
+use crate::render::*;
 
-use crate::paginas_ui::{ABAS_ARTISTA, ABAS_FAIXA, AcaoPagina};
+use crate::telas::paginas::{ABAS_ARTISTA, ABAS_FAIXA, AcaoPagina};
 use core_library::colecao::TipoArtista;
 
 /// Uma aba sublinhada: o rótulo, um ícone opcional e uma contagem opcional.
@@ -199,7 +199,7 @@ impl Casca {
         let info = self.info_do_artista(&a.nome);
         let rotulo = info
             .as_ref()
-            .map(|i| super::colecao::tipo_de_artista_mb(&i.tipo, &i.pais))
+            .map(|i| crate::render::colecao::tipo_de_artista_mb(&i.tipo, &i.pais))
             .filter(|s| !s.is_empty())
             .unwrap_or_else(|| tr!("ARTISTA").to_owned());
         let fundo = self
@@ -851,7 +851,7 @@ impl Casca {
     }
 
     /// A letra inteira, sem acompanhar a música (a que acompanha fica no "tocando agora").
-    fn letra_estatica(&self, info: &crate::paginas_ui::InfoFaixa, v: &V) -> Div {
+    fn letra_estatica(&self, info: &crate::telas::paginas::InfoFaixa, v: &V) -> Div {
         use core_meta::letras::Letra;
         let Some((letra, origem)) = &info.letra else {
             return div()
@@ -892,7 +892,7 @@ impl Casca {
     }
 
     /// Os créditos das etiquetas e de onde o arquivo veio.
-    fn creditos_da_faixa(&self, fi: usize, info: &crate::paginas_ui::InfoFaixa, v: &V) -> Div {
+    fn creditos_da_faixa(&self, fi: usize, info: &crate::telas::paginas::InfoFaixa, v: &V) -> Div {
         let Some(c) = self.colecao.as_ref() else { return div() };
         let f = &c.faixas[fi];
         let a = &c.albuns[f.album_idx];

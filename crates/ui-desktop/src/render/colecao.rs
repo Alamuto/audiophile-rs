@@ -1374,7 +1374,7 @@ impl Casca {
                     return;
                 }
                 me.executar(
-                    &Acao::Pagina(crate::paginas_ui::AcaoPagina::Selecionar {
+                    &Acao::Pagina(crate::telas::paginas::AcaoPagina::Selecionar {
                         fi,
                         ctrl: m.control || m.platform,
                         shift: m.shift,

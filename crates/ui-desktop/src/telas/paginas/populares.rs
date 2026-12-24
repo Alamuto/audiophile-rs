@@ -14,7 +14,7 @@ use engine::esteira::Comando;
 use gpui_kit::Context;
 
 use crate::app::{Acao, Casca};
-use crate::paginas_ui::AcaoPagina;
+use crate::telas::paginas::AcaoPagina;
 
 /// Quantas a seção mostra.
 pub const MOSTRAR: usize = 10;

@@ -378,11 +378,11 @@ pub enum Acao {
     // R7.3
     Barra(crate::barra_ui::AcaoBarra),
     // R7.4
-    Inicio(crate::inicio_ui::AcaoInicio),
+    Inicio(crate::telas::inicio::AcaoInicio),
     // R7.5
-    Descobrir(crate::descobrir_ui::AcaoDescobrir),
-    Busca(crate::buscar_ui::AcaoBusca),
-    Pagina(crate::paginas_ui::AcaoPagina),
+    Descobrir(crate::telas::descobrir::AcaoDescobrir),
+    Busca(crate::telas::buscar::AcaoBusca),
+    Pagina(crate::telas::paginas::AcaoPagina),
     /// R7.8: os cabeçalhos dos blocos da fila
     Fila(crate::fila_ui::AcaoFila),
     /// relatos ao desenvolvedor
@@ -772,13 +772,13 @@ pub struct Casca {
     /// A procura de letras em massa em curso (e o resumo da última).
     pub letras_massa: Option<std::sync::Arc<engine::letras::Progresso>>,
     /// "Mais tocadas" das páginas de artista (popularidade guardada, pedidos à esteira)
-    pub populares: crate::populares_ui::Populares,
+    pub populares: crate::telas::paginas::populares::Populares,
     pub letras_resumo: Option<String>,
     pub rolagens_inicio: HashMap<String, ScrollHandle>,
     pub rolagem_inicio_v: ScrollHandle,
     pub mouse: (f32, f32),
     /// R7.5: o feed de prévias e as faixas já salvas (caminhos)
-    pub descobrir: crate::descobrir_ui::Descobrir,
+    pub descobrir: crate::telas::descobrir::Descobrir,
     pub trecho: crate::trecho_ui::Trecho,
     pub descobrir_salvas: std::collections::HashSet<String>,
     /// R7.6: a aba de resultado aberta e a categoria do Explorar
@@ -791,15 +791,15 @@ pub struct Casca {
     pub paleta_recentes: Vec<String>,
     pub arrastando_lateral: Option<(f32, f32)>,
     pub buscas_todas: bool,
-    pub busca_categoria: Option<crate::buscar_ui::Categoria>,
+    pub busca_categoria: Option<crate::telas::buscar::Categoria>,
     pub rolagem_busca: ScrollHandle,
     /// R7.7: as páginas
     pub artista_aba: usize,
     pub faixa_aba: usize,
     pub rolagem_pagina: ScrollHandle,
     pub busca_artista: Entity<InputState>,
-    pub cache_artista: Option<crate::paginas_ui::CachePagina>,
-    pub info_faixa: Option<Rc<crate::paginas_ui::InfoFaixa>>,
+    pub cache_artista: Option<crate::telas::paginas::CachePagina>,
+    pub info_faixa: Option<Rc<crate::telas::paginas::InfoFaixa>>,
     pub ocultas: std::collections::HashSet<String>,
     /// a faixa escondida que o usuário mandou tocar (essa não é pulada)
     pub tocar_explicito: Option<String>,

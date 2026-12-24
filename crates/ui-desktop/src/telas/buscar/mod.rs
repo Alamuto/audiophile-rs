@@ -2,6 +2,8 @@
 //! Faixas, Álbuns, Artistas, Playlists, Catálogo e Soulseek); vazia, explora a coleção por categorias:
 //! Descobrir, Da sua coleção (chegou agora, esquecidas, nunca tocadas), Gêneros e Décadas.
 
+pub(crate) mod desenho;
+
 use core_library::colecao::Colecao;
 use gpui_kit::{Context, Window};
 

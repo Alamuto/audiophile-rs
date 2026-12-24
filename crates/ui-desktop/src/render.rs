@@ -28,19 +28,15 @@ pub(crate) mod arrastar;
 pub(crate) mod atalhos;
 pub(crate) mod colecao;
 pub use colecao::COLUNAS;
-pub(crate) mod buscar;
 pub(crate) mod filtros_faixas;
 pub(crate) mod letras_massa;
-pub(crate) mod populares;
 pub(crate) use filtros_faixas::AcaoFacetas;
 pub(crate) use letras_massa::AcaoLetras;
-pub(crate) mod inicio;
 pub(crate) mod lateral;
 pub(crate) mod mini;
-pub(crate) mod paginas;
 pub(crate) mod playlists;
 pub(crate) mod topo;
-pub use inicio::Prateleiras;
+pub use crate::telas::inicio::desenho::Prateleiras;
 pub(crate) mod tocando;
 pub(crate) mod visual;
 
@@ -2392,7 +2388,11 @@ impl Render for Casca {
                     && let Some(crate::app::Detalhe::Album(ai)) = me.detalhe
                     && !digitando_agora(me, w, cx)
                 {
-                    me.executar(&Acao::Pagina(crate::paginas_ui::AcaoPagina::SelecionarAlbum(ai)), w, cx);
+                    me.executar(
+                        &Acao::Pagina(crate::telas::paginas::AcaoPagina::SelecionarAlbum(ai)),
+                        w,
+                        cx,
+                    );
                     return;
                 }
                 if ctrl && k.key == "j" {
@@ -2425,7 +2425,7 @@ impl Render for Casca {
                 }
                 // Descobrir: setas (ou J/K) trocam de prévia, S salva, Enter toca inteira
                 if me.tela == Tela::Descobrir && !ctrl && !digitando_agora(me, w, cx) {
-                    use crate::descobrir_ui::AcaoDescobrir as D;
+                    use crate::telas::descobrir::AcaoDescobrir as D;
                     let a = match k.key.as_str() {
                         "down" | "j" => Some(D::Proxima),
                         "up" | "k" => Some(D::Anterior),

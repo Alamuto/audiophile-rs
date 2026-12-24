@@ -2,6 +2,8 @@
 //! (subir, descer, esconder, tirar e adicionar seções da biblioteca). A ordem e o que está escondido
 //! ficam na configuração (`interface.inicio_ordem`, `interface.inicio_ocultas`).
 
+pub(crate) mod desenho;
+
 use gpui_kit::{Context, ScrollHandle, Window, point, px};
 
 use crate::app::{Acao, Casca};
